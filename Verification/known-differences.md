@@ -36,7 +36,7 @@ The same cause shows in the best pattern for a skeleton with a time, in a calend
 
 In the Gregorian calendar one pattern of 79,816 differs: `fr-ML`, `yMdjm` (the "whole list" of `fr-ML` above).
 
-**ICU ships no zone names for `sr-Cyrl-ME`.** Its folder of zone names has no file for this locale (the other folders have one), so ICU4C gives the names of root: `Berlin`, `GMT+1`. The table gives the Serbian names: `Берлин`. 168 of the compared lines.
+**ICU ships no zone names for `sr-Cyrl-ME`** (in the comparison of all zones, ICU4C shows the names of Serbian in Latin script for it: `Darvin`, not `Дарвин`). Its folder of zone names has no file for this locale (the other folders have one), so ICU4C gives the names of root: `Berlin`, `GMT+1`. The table gives the Serbian names: `Берлин`. 168 of the compared lines.
 
 One thing where the code follows ICU4C and not the calendar: 1582 has 355 days, but for the week of the year ICU4C counts 365, and so does this code.
 

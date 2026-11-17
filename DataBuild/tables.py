@@ -184,6 +184,14 @@ APPEND_ITEMS = ["Era", "Year", "Quarter", "Month", "Week", "Day", "Day-Of-Week",
                 "Date-Timezone", "Time-Day-Of-Week"]
 TYPES = ["months", "days", "quarters", "eras", "dayPeriods"]
 DAY_PERIOD_RULES_KEY = 0   # dates/names: calendar 0, set 0, item 0
+def region_of_identifier(identifier):
+    """The region in a locale identifier: "GB" of "en-GB", "419" of "es-419". None when it has none."""
+    for part in identifier.split("-")[1:]:
+        if (len(part) == 2 and part.isalpha()) or (len(part) == 3 and part.isdigit()):
+            return part.upper()
+    return None
+
+
 WEEK_RULE_KEY = 1          # dates/names: calendar 0, set 0, item 1
 HOUR_CYCLE_KEY = 2         # dates/names: calendar 0, set 0, item 2
 FIELD_NAMES = ["era", "year", "quarter", "month", "week", "weekOfMonth", "weekday", "dayOfYear", "weekdayOfMonth", "day",
@@ -400,6 +408,10 @@ class Table:
                 for period in root.get(14 << 16 | index[name], "").split(";"):
                     if period and "+" + period.split(",")[0] in index:
                         keep.add("+" + period.split(",")[0])
+                # The region of the zone, for its name in the generic name of the zone.
+                region = "=" + root.get(18 << 16 | index[name], "").rstrip("!")
+                if region in index:
+                    keep.add(region)
         result = Table(self.kind)
         result.strings = sorted(keep, key=lambda name: name.encode("utf-8"))
         new_index = {index[name]: i for i, name in enumerate(result.strings)}
@@ -556,6 +568,36 @@ class DataSet:
         start = self.locales.start(identifier)
         return start == identifier and start not in self.tables[kind].partial
 
+    def reference_zones(self, zones, locales):
+        """The zones that the generic names of these zones need the rules of. The generic name of a zone
+        is the name of its metazone ("Pacific Time") when the zone has the same offset as the zone that
+        the metazone has for the region of the locale. So the rules of that zone must be there.
+
+        locales: the locales that the names are for, or None for all.
+        """
+        names = self.tables["zones/names"]
+        index = {name: i for i, name in enumerate(names.strings)}
+        root = names.entries.get("und", {})
+        regions = None
+        if locales is not None:
+            regions = {"001"}
+            for locale in locales:
+                region = region_of_identifier(locale)
+                for step in self.locales.chain(self.locales.start(locale)):
+                    if region is None:
+                        region = names.entries.get(step, {}).get(8)
+                regions.add(region or "001")
+        found = set()
+        for zone in zones:
+            if zone not in index:
+                continue
+            zone = root.get(15 << 16 | index[zone], zone)
+            for period in root.get(14 << 16 | index.get(zone, 0xFFFF), "").split(";"):
+                by_region = dict(pair.split("=") for pair in root.get(17 << 16 | index.get("+" + period.split(",")[0], 0xFFFF), "").split(";") if pair)
+                wanted = by_region.keys() if regions is None else {region if region in by_region else "001" for region in regions}
+                found.update(by_region[region] for region in wanted if region in by_region and by_region[region] != zone)
+        return sorted(found)
+
     def cut(self, requests, helpers=True):
         """The data set with only what the requests ask for.
 
@@ -585,7 +627,10 @@ class DataSet:
             if request.get("calendars") is not None and kind in CALENDAR_KINDS:
                 table = table.cut_calendars(request["calendars"])
             if request.get("zones") is not None and kind in ZONE_KINDS:
-                table = table.cut_zones(request["zones"])
+                zones = list(request["zones"])
+                if kind == "zones/rules" and "zones/names" in requests and "zones/names" in self.tables:
+                    zones += self.reference_zones(zones, requests["zones/names"].get("locales"))
+                table = table.cut_zones(zones)
             by_key[kind] = table
             if request.get("locales") is None:
                 kept[kind] = set(full.parents)

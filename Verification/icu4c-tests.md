@@ -37,7 +37,7 @@ The known differences are in `known-differences.md`.
 | `reldatefmttest.cpp` | 1,706 | relative dates ("in 3 days") | open: no relative dates yet |
 | `dayperiodrulestest.cpp` | | the rules of the day periods | open. The pattern letter B is covered through `zh-Hant`. |
 | `erarulestest.cpp` | 174 | the eras of the Japanese calendar | open |
-| `tzfmttst.cpp` | 1,469 | time zones in a format | open. 17 forms are covered in another way; the generic names are not there yet. |
+| `tzfmttst.cpp` | 1,469 | time zones in a format | open. Covered in another way: 20 forms (z, Z, O, X, x, V, v) for 38 zones at 7 points in time, and the generic names (VVVV, v, vvvv) for all 639 zones at 3 points in time, in all 907 locales, compared with ICU4C. The file itself tests parsing for the most part (round trips), which the library does not have. |
 | `tztest.cpp` | 2,731 | time zones: offsets, identifiers, the API | open. The offsets are covered in another way. |
 | `tzregts.cpp` | 1,286 | regression cases of time zones | open |
 | `tzrulets.cpp` | 2,710 | the rules of time zones as objects | not applicable: icu4s has no such API |

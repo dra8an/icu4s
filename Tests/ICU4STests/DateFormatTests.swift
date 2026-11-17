@@ -121,9 +121,9 @@ func seconds(_ year: Int, _ month: Int, _ day: Int, _ hour: Int = 0, _ minute: I
         let english = try #require(full.dateFormat.formatter(pattern: "G yy yyyy MMMMM LLL d dd D E EEEE EEEEE EEEEEE ccc Q QQQ QQQQ a aaaaa h hh H K k m s SSS SSSSS A 'at' ''", calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: "en"))
         #expect(english.format(secondsSince1970: seconds(2024, 2, 9, 0, 5, 7) + 0.25) == "AD 24 2024 F Feb 9 09 40 Fri Friday F Fr Fri 1 Q1 1st quarter AM a 12 12 0 0 24 5 7 250 25000 307250 at '")
         #expect(english.unsupportedFields.isEmpty)
-        // The generic name of a zone ("Pacific Time") is not yet there.
-        let zone = try #require(full.dateFormat.formatter(pattern: "H v", calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: "en"))
-        #expect(zone.unsupportedFields == ["v"] && zone.format(secondsSince1970: 0) == "0 ")
+        // The name of a year in a cycle (the Chinese calendar) is not yet there.
+        let cyclic = try #require(full.dateFormat.formatter(pattern: "H U", calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: "en"))
+        #expect(cyclic.unsupportedFields == ["U"] && cyclic.format(secondsSince1970: 0) == "0 ")
     }
 
     /// The pattern letters b (noon) and B (the day period of the hour, by the rule of the locale).

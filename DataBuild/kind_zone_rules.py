@@ -64,7 +64,10 @@ def parse(path):
         zones[name] = fields
     rules = {name: [int(number) for number in numbers.split(",")]
              for name, numbers in re.findall(r"(\w+):intvector \{\s*([^}]*?)\s*\}", text[text.index(" Rules {"):text.index(" Regions:array")])}
-    return names, zones, rules, version
+    regions = re.findall(r'"([^"]+)"', re.sub(r"//[^\n]*", "", text[text.index(" Regions:array"):]))
+    if len(regions) != len(names):
+        sys.exit("zoneinfo64.txt: the regions and the names do not agree")
+    return names, zones, rules, version, dict(zip(names, regions))
 
 
 def pairs(numbers):
@@ -97,7 +100,7 @@ class ZoneRules:
     kind = "zones/rules"
 
     def __init__(self, path=os.path.join(HERE, "input", "zoneinfo64.txt")):
-        self.names, self.zones, self.rules, self.version = parse(path)
+        self.names, self.zones, self.rules, self.version, self.regions = parse(path)
 
     def read(self, locale, root):
         pass

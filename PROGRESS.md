@@ -69,8 +69,10 @@ A port of the date-time pattern generator of ICU4C (`icu4c/source/i18n/dtptngen.
 - After B7: the generic names of zones (v, VVVV), the calendars that are open (islamic, islamic-rgsa, chinese, dangi), `dadrfmt.cpp` with `format.txt`, then number formatting.
 - 2026-11-17. B7 done: skeletons. `formatter(skeleton: "yMMMd", options:, calendar:, in:)`. Against ICU4C: 88 skeletons × 907 locales, Gregorian 79,815 of 79,816 the same (fr-ML known); Japanese and Hebrew: all date skeletons the same, the skeletons with a time differ in about 250 locales (known cause, `Verification/known-differences.md`). 8 tests of `dtptngts.cpp` ported (`Tests/ICU4STests/ICU4CPatternGeneratorTests.swift`). Tests: 45 + 19.
 
+- 2026-11-17. Generic zone names done (v, vvvv, VVVV). Against ICU4C: all 639 zones × 3 points in time × 907 locales, 1,736,977 of 1,738,719 lines the same (the rest: sr-Cyrl-ME, known). A cut to zones keeps the reference zones (decision 28). Found: the linker keeps all public code (decision 29, to decide with the user). Tests: 48 + 19.
+
 ### Next (in this order)
-1. Generic zone names (v, vvvv, VVVV): zone → region, primary zones, region names, the formats "{0} Time". Then the open cases of `tzfmttst.cpp`.
+1. (done) Generic zone names.
 2. The calendars that are open: islamic and islamic-rgsa (port ICU's moon age), chinese and dangi (cyclic names, leap months).
 3. `dadrfmt.cpp` with `testdata/format.txt`, `dtfmttst.cpp`, `dtfmrgts.cpp`, `calregts.cpp` and the other date tests in `Verification/icu4c-tests.md`.
 4. Number formatting, units, display names, converters.

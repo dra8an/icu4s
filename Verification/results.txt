@@ -103,15 +103,20 @@ compared: 195912 (locales: 907). The same: 195912. Different: 0
 zones: 639. Hours for each zone: 1446384. Changes of the offset that ICU4C finds: 47242
 the changes that the library finds: the same, at the same hours, with the same offsets
 
-== a time zone in a pattern: 17 forms (z, Z, O, X, x, V), 24 zones, 7 points in time from 1900 to 2038 ==
-compared: 152376 (locales: 907). The same: 152208. Different: 168
-    locales with a difference: 1. sr-Cyrl-ME 168
-    by style: HH:mm z | zzzz | Z | ZZZZ | ZZZZZ | O | OOOO | X | XX | XXX | XXXX | XXXXX | x | xxx | V | VV | VVV 168
+== a time zone in a pattern: 20 forms (z, Z, O, X, x, V, v), 38 zones, 7 points in time from 1900 to 2038 ==
+compared: 241262 (locales: 907). The same: 240996. Different: 266
+    locales with a difference: 1. sr-Cyrl-ME 266
+    by style: HH:mm z | zzzz | Z | ZZZZ | ZZZZZ | O | OOOO | X | XX | XXX | XXXX | XXXXX | x | xxx | V | VV | VVV | VVVV | v | vvvv 266
+
+== the generic names of a zone (VVVV, v, vvvv): all 639 zones, 3 points in time ==
+compared: 1738719 (locales: 907). The same: 1736977. Different: 1742
+    locales with a difference: 1. sr-Cyrl-ME 1742
+    by style: VVVV | v | vvvv 1742
 
 == skeletons: the best pattern for 88 skeletons, the calendar gregorian ==
-compared: 79816 (locales: 907). The same: 79809. Different: 7
-    locales with a difference: 3. tok 3, tok-001 3, fr-ML 1
-    by style: dMMMMy 2, yMMMMd 2, yMMMMdjmz 2, yMdjm 1
+compared: 79816 (locales: 907). The same: 79815. Different: 1
+    locales with a difference: 1. fr-ML 1
+    by style: yMdjm 1
 
 == skeletons: the best pattern for 88 skeletons, the calendar japanese ==
 compared: 79816 (locales: 907). The same: 79134. Different: 682

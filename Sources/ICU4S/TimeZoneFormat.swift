@@ -8,12 +8,17 @@ struct ZoneNames: Sendable {
     let start: Int?
     let strings: StringList?
     let digits: Digits
+    /// The region in the identifier of the locale: "GB" of "en-GB". nil when it has none.
+    let localeRegion: String?
 
     init(table: TableReader, locale: String, digits: Digits) {
         self.table = table
         self.start = LocaleStart(table: table, kind: "zones/names", identifier: locale).start
         self.strings = table.section != 0 ? StringList(bytes: table.bytes, at: table.section) : nil
         self.digits = digits
+        self.localeRegion = locale.split(separator: "-").dropFirst().first {
+            ($0.utf8.count == 2 && $0.utf8.allSatisfy { ($0 | 0x20) >= 97 && ($0 | 0x20) <= 122 }) || ($0.utf8.count == 3 && $0.utf8.allSatisfy { $0 >= 48 && $0 <= 57 })
+        }.map { $0.uppercased() }
     }
 
     /// A value of the locale: a set and an item. An empty text is "no value": the lookup stops there, with no result.
@@ -57,6 +62,91 @@ struct ZoneNames: Sendable {
         if let city = text(1, zone) { return city }
         guard zone.contains("/"), !zone.hasPrefix("Etc/"), !zone.hasPrefix("SystemV/") else { return nil }
         return zone.split(separator: "/").last.map { $0.split(separator: "_").joined(separator: " ") }
+    }
+
+    // ------------------------------------------------------------ generic names
+    // The rules are those of the class TZGNCore of ICU4C (i18n/tzgnames.cpp).
+
+    /// The region of a zone ("DE"), and whether the zone stands for the whole region. nil for a zone in no region.
+    func region(of zone: String) -> (code: String, primary: Bool)? {
+        guard let value = text(18, zone) else { return nil }
+        return value.hasSuffix("!") ? (String(value.dropLast()), true) : (value, false)
+    }
+
+    /// The name of a region in the locale, or else its code.
+    func regionName(_ code: String) -> String { text(19, "=" + code) ?? code }
+
+    /// The zone that a metazone has for a region, or else for the world.
+    func referenceZone(of metazone: String, region: String) -> String? {
+        guard let pairs = text(17, "+" + metazone) else { return nil }
+        var world: String?
+        for pair in pairs.split(separator: ";") {
+            let parts = pair.split(separator: "=", maxSplits: 1)
+            guard parts.count == 2 else { continue }
+            if parts[0] == region { return String(parts[1]) }
+            if parts[0] == "001" { world = String(parts[1]) }
+        }
+        return world
+    }
+
+    /// The name of a zone by its place: "Germany Time" for a zone that stands for its region, or else
+    /// "Los Angeles Time" with the city of the zone. nil for a zone in no region.
+    func genericLocation(of zone: String) -> String? {
+        guard let region = region(of: zone) else { return nil }
+        let place = region.primary ? regionName(region.code) : exemplarCity(of: zone) ?? ""
+        return PatternGenerator.simpleFormat(text(0, 3) ?? "{0}", [place])
+    }
+
+    /// The generic name of a zone at a point in time: "Pacific Time", "PT". nil when the locale has no such name.
+    /// `canonical`: the identifier of CLDR for the zone.
+    func generic(_ zone: ICUTimeZone, canonical: String, long: Bool, at seconds: Double, offset: (standard: Int, daylight: Int)) -> String? {
+        let type = long ? 0 : 3
+        if let own = text(2 + type, canonical) { return own }
+        guard let metazone = metazone(of: canonical, at: seconds) else { return nil }
+        let time = Int(seconds.rounded(.down))
+        var name: String?
+        // A zone with no daylight saving in the half year before and after: its standard name,
+        // unless that is the generic name of the metazone.
+        var useStandard = false
+        if offset.daylight == 0 {
+            useStandard = true
+            let range = 184
+            if let before = zone.previousChange(atOrBefore: time, days: range), time - before.time < range * 86_400, before.daylightBefore != 0 {
+                useStandard = false
+            } else if let after = zone.nextChange(after: time, days: range), after.time - time < range * 86_400, after.daylightAfter != 0 {
+                useStandard = false
+            }
+        }
+        let metazoneName = text(8 + type, "+" + metazone)
+        if useStandard, let standard = self.name(of: canonical, type: type + 1, at: seconds) {
+            name = standard
+            if let metazoneName, standard.lowercased() == metazoneName.lowercased() { name = nil }
+        }
+        if name == nil, let metazoneName {
+            // The name of the metazone, when the zone has the offset of the zone that the metazone has
+            // for the region of the locale. Otherwise the place is added: "Pacific Time (Canada)".
+            name = metazoneName
+            let target = localeRegion ?? text(0, 8) ?? ""
+            if let golden = referenceZone(of: metazone, region: target), golden != canonical,
+               let other = ICUTimeZone.find(golden, rules: zone.rules, names: zone.names) {
+                let there = other.offset(atLocalSeconds: time + offset.standard + offset.daylight)
+                if there.standard != offset.standard || there.daylight != offset.daylight {
+                    name = partialLocation(canonical, metazone: metazone, name: metazoneName)
+                }
+            }
+        }
+        return name
+    }
+
+    /// "Pacific Time (Canada)": the name of a metazone with the place of the zone.
+    private func partialLocation(_ zone: String, metazone: String, name: String) -> String {
+        var place: String
+        if let region = region(of: zone) {
+            place = referenceZone(of: metazone, region: region.code) == zone ? regionName(region.code) : exemplarCity(of: zone) ?? ""
+        } else {
+            place = exemplarCity(of: zone) ?? zone
+        }
+        return PatternGenerator.simpleFormat(text(0, 6) ?? "{1} ({0})", [place, name])
     }
 
     // ------------------------------------------------------------ offsets
@@ -158,8 +248,9 @@ struct ZoneContext: Sendable {
 
 extension ICUDateFormatter {
     /// The text of a time zone field. The letter and its count choose the form, as in ICU4C:
-    /// z a name of the zone at that time ("PST", "Pacific Standard Time"); Z, X and x an offset in digits;
-    /// O an offset with the words of the locale; V the identifier or the city of the zone.
+    /// z a name of the zone at that time ("PST", "Pacific Standard Time"); v a name of the zone for the whole year
+    /// ("PT", "Pacific Time"); Z, X and x an offset in digits; O an offset with the words of the locale;
+    /// V the identifier, the city, or the place of the zone ("Los Angeles Time").
     /// A form with no name in the data is the offset with the words of the locale.
     func zoneText(_ letter: UInt8, _ count: Int, _ context: ZoneContext) -> String {
         let names = context.zone.map { ZoneNames(table: $0.names, locale: requestedLocale, digits: digits) }
@@ -181,6 +272,17 @@ extension ICUDateFormatter {
         switch Character(UnicodeScalar(letter)) {
         case "z":
             return count < 4 ? specific(long: false) ?? gmt(short: true) : specific(long: true) ?? gmt(short: false)
+        case "v":
+            guard count == 1 || count == 4 else { return "" }
+            if let names, let zone = context.zone {
+                let canonical = names.canonical(zone.identifier)
+                let offset = (context.offset - context.daylight, context.daylight)
+                if let name = names.generic(zone, canonical: canonical, long: count == 4, at: context.seconds, offset: offset)
+                    ?? names.genericLocation(of: canonical) {
+                    return name
+                }
+            }
+            return gmt(short: count == 1)
         case "Z":
             if count < 4 { return ZoneNames.iso8601(context.offset, extended: false, zulu: false, short: false, seconds: true) }
             if count == 4 { return gmt(short: false) }
@@ -203,7 +305,7 @@ extension ICUDateFormatter {
             case 1: return names.text(16, canonical) ?? "unk"
             case 2: return zone.identifier
             case 3: return names.exemplarCity(of: canonical) ?? names.exemplarCity(of: "Etc/Unknown") ?? "Unknown"
-            default: return gmt(short: false)
+            default: return names.genericLocation(of: canonical) ?? gmt(short: false)
             }
         default:
             return ""

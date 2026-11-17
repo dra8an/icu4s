@@ -196,6 +196,9 @@ public struct Table: Equatable, Sendable {
                     let metazone = "+" + (period.split(separator: ",", omittingEmptySubsequences: false).first ?? "")
                     if index[metazone] != nil { keep.insert(metazone) }
                 }
+                // The region of the zone, for its name in the generic name of the zone.
+                let region = "=" + (text(18 << 16 | index[name]!) ?? "").filter { $0 != "!" }
+                if index[region] != nil { keep.insert(region) }
             }
         }
         var result = Table(kind: kind)
@@ -404,6 +407,57 @@ public struct DataSet: Sendable {
         return start == identifier && !(tables[kind]?.partial.contains(start) ?? true)
     }
 
+    /// The region in a locale identifier: "GB" of "en-GB", "419" of "es-419". nil when it has none.
+    public static func region(ofIdentifier identifier: String) -> String? {
+        for part in identifier.split(separator: "-").dropFirst() {
+            if (part.count == 2 && part.allSatisfy { $0.isLetter }) || (part.count == 3 && part.allSatisfy { $0.isNumber }) {
+                return part.uppercased()
+            }
+        }
+        return nil
+    }
+
+    /// The zones that the generic names of these zones need the rules of. The generic name of a zone
+    /// is the name of its metazone ("Pacific Time") when the zone has the same offset as the zone that
+    /// the metazone has for the region of the locale. So the rules of that zone must be there.
+    /// `locales`: the locales that the names are for, or nil for all.
+    public func referenceZones(_ zones: [String], locales asked: [String]?) -> [String] {
+        guard let names = tables["zones/names"] else { return [] }
+        let index = Dictionary(uniqueKeysWithValues: names.strings.enumerated().map { ($1, $0) })
+        let root = names.entries["und"] ?? [:]
+        func text(_ set: Int, _ name: String) -> String? {
+            index[name].flatMap { root[set << 16 | $0] }.map { String(decoding: $0, as: UTF8.self) }
+        }
+        var regions: Set<String>?
+        if let asked {
+            regions = ["001"]
+            for locale in asked {
+                var region = DataSet.region(ofIdentifier: locale)
+                for step in locales.chain(locales.start(locale)) where region == nil {
+                    region = names.entries[step]?[8].map { String(decoding: $0, as: UTF8.self) }
+                }
+                regions!.insert(region ?? "001")
+            }
+        }
+        var found: Set<String> = []
+        for asked in zones where index[asked] != nil {
+            let zone = text(15, asked) ?? asked
+            for period in (text(14, zone) ?? "").split(separator: ";") {
+                let metazone = "+" + (period.split(separator: ",", omittingEmptySubsequences: false).first ?? "")
+                var byRegion: [String: String] = [:]
+                for pair in (text(17, metazone) ?? "").split(separator: ";") {
+                    let parts = pair.split(separator: "=", maxSplits: 1)
+                    if parts.count == 2 { byRegion[String(parts[0])] = String(parts[1]) }
+                }
+                let wanted = regions.map { Set($0.map { byRegion[$0] != nil ? $0 : "001" }) } ?? Set(byRegion.keys)
+                for region in wanted {
+                    if let reference = byRegion[region], reference != zone { found.insert(reference) }
+                }
+            }
+        }
+        return found.sorted()
+    }
+
     /// The data set with only what the requests ask for, and the number of helper records.
     ///
     /// The list of the result has the locales that a table keeps, and helper records. A helper
@@ -422,7 +476,10 @@ public struct DataSet: Sendable {
         for (kind, request) in requests {
             guard var table = tables[kind] else { continue }
             if let calendars = request.calendars, Registry.calendarKinds.contains(kind) { table = table.cutCalendars(calendars) }
-            if let zones = request.zones, Registry.zoneKinds.contains(kind) { table = table.cutZones(zones) }
+            if var zones = request.zones, Registry.zoneKinds.contains(kind) {
+                if kind == "zones/rules", let names = requests["zones/names"] { zones += referenceZones(zones, locales: names.locales) }
+                table = table.cutZones(zones)
+            }
             byKey[kind] = table
             if let asked = request.locales {
                 var keep: Set<String> = ["und"]

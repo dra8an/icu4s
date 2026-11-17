@@ -160,10 +160,14 @@ import ICU4STestSupport
             "zones/names": CutRequest(locales: locales, zones: zones),
         ]).data
         let cut = try LoadedData(cutSet)
-        // The identifiers that the cut has: the zones, and the zones that have the rules of the aliases.
-        #expect(cut.timeZones.identifiers == ["America/Indiana/Knox", "America/Los_Angeles", "Asia/Kolkata", "Etc/UTC", "Europe/Busingen", "Europe/Zurich", "US/Pacific", "UTC"])
-        #expect(cut.timeZones.zone(identifier: "Europe/Berlin") == nil)
-        let pattern = "y-MM-dd HH:mm z | zzzz | ZZZZ | O | XXX | V | VV | VVV"
+        // The identifiers that the cut has: the zones, the zones that have the rules of the aliases, and the
+        // zones that a generic name is compared with ("Central Time" is the name of America/Indiana/Knox when
+        // its offset is that of America/Chicago; Europe/Busingen is compared with Europe/Berlin in German,
+        // and with Europe/Paris in the other locales).
+        #expect(cut.timeZones.identifiers == ["America/Chicago", "America/Indiana/Knox", "America/Los_Angeles", "America/New_York", "Asia/Kolkata",
+                                              "Etc/UTC", "Europe/Berlin", "Europe/Busingen", "Europe/Paris", "Europe/Zurich", "US/Pacific", "UTC"])
+        #expect(cut.timeZones.zone(identifier: "Asia/Tokyo") == nil)
+        let pattern = "y-MM-dd HH:mm z | zzzz | ZZZZ | O | XXX | V | VV | VVV | VVVV | v | vvvv"
         var compared = 0
         for locale in locales {
             let small = try #require(cut.dateFormat.formatter(pattern: pattern, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: locale))
@@ -177,5 +181,59 @@ import ICU4STestSupport
             }
         }
         #expect(compared == 75)
+    }
+}
+
+@Suite struct GenericZoneNameTests {
+    func text(_ pattern: String, _ zone: String, _ locale: String, _ when: Double = seconds(2024, 1, 5, 9, 7)) throws -> String {
+        let formatter = try #require(full.dateFormat.formatter(pattern: pattern, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: locale))
+        return formatter.format(secondsSince1970: when, in: try #require(full.timeZones.zone(identifier: zone)))
+    }
+
+    /// The expected values are those of ICU4C 80.
+    @Test func genericNames() throws {
+        // The name of the metazone, the same in winter and in summer.
+        #expect(try text("v | vvvv", "America/Los_Angeles", "en") == "PT | Pacific Time")
+        #expect(try text("v | vvvv", "America/Los_Angeles", "en", seconds(2024, 7, 14)) == "PT | Pacific Time")
+        #expect(try text("vvvv", "Europe/Berlin", "de") == "Mitteleuropäische Zeit")
+        // A zone with no daylight saving time: the standard name.
+        #expect(try text("vvvv", "Asia/Tokyo", "en") == "Japan Standard Time")
+        #expect(try text("vvvv", "Asia/Kolkata", "en") == "India Standard Time")
+        // A zone with another offset than the zone of the metazone for the region of the locale: the place is added.
+        #expect(try text("vvvv", "America/Phoenix", "en", seconds(2024, 7, 14)) == "Mountain Standard Time")
+        #expect(try text("vvvv", "America/Vancouver", "en") == "Pacific Time")
+        #expect(try text("v | vvvv", "America/Edmonton", "en", 688_546_800) == "MT (Canada) | Mountain Time (Canada)")
+        #expect(try text("vvvv", "America/Boise", "en", 688_546_800) == "Mountain Time (Boise)")
+        // No name of the metazone in the locale: the place of the zone.
+        #expect(try text("v", "Europe/Berlin", "en") == "Germany Time")
+        #expect(try text("v", "America/Sao_Paulo", "en") == "São Paulo Time")
+        // A zone in no region: the offset.
+        #expect(try text("v | vvvv", "Etc/GMT+5", "en") == "GMT-5 | GMT-05:00")
+    }
+
+    @Test func thePlaceOfAZone() throws {
+        // A zone that stands for its region: the name of the region. Another zone: its city.
+        #expect(try text("VVVV", "Europe/Berlin", "en") == "Germany Time" && text("VVVV", "Europe/Berlin", "de") == "Deutschland (Ortszeit)")
+        #expect(try text("VVVV", "America/Los_Angeles", "en") == "Los Angeles Time" && text("VVVV", "Europe/Busingen", "en") == "Büsingen Time")
+        #expect(try text("VVVV", "Asia/Tokyo", "ja") == "日本時間")
+        #expect(try text("VVVV", "UTC", "en") == "GMT+00:00")
+    }
+
+    @Test func theChangesOfAZone() throws {
+        let berlin = try #require(full.timeZones.zone(identifier: "Europe/Berlin"))
+        // The last change before 5 January 2024: 29 October 2023, 01:00 UTC, from daylight saving time.
+        let before = try #require(berlin.previousChange(atOrBefore: Int(seconds(2024, 1, 5)), days: 184))
+        #expect(before.time == Int(seconds(2023, 10, 29, 1)) && before.daylightBefore == 3600)
+        let after = try #require(berlin.nextChange(after: Int(seconds(2024, 1, 5)), days: 184))
+        #expect(after.time == Int(seconds(2024, 3, 31, 1)) && after.daylightAfter == 3600)
+        let tokyo = try #require(full.timeZones.zone(identifier: "Asia/Tokyo"))
+        #expect(tokyo.previousChange(atOrBefore: Int(seconds(2024, 1, 5)), days: 184) == nil && tokyo.nextChange(after: 0, days: 184) == nil)
+        // A time of the clock: 02:30 on 31 March 2024 is not on the clock in Berlin; it is taken with the offset before
+        // the change. 02:30 on 27 October 2024 is on the clock twice; it is taken with the offset after the change.
+        #expect(berlin.offset(atLocalSeconds: Int(seconds(2024, 3, 31, 2, 30))).daylight == 0)
+        #expect(berlin.offset(atLocalSeconds: Int(seconds(2024, 3, 31, 3))).daylight == 3600)
+        #expect(berlin.offset(atLocalSeconds: Int(seconds(2024, 10, 27, 1, 59))).daylight == 3600)
+        #expect(berlin.offset(atLocalSeconds: Int(seconds(2024, 10, 27, 2, 30))).daylight == 0)
+        #expect(berlin.offset(atLocalSeconds: Int(seconds(2040, 7, 1))) == (3600, 3600) && berlin.offset(atLocalSeconds: Int(seconds(2040, 1, 1))) == (3600, 0))
     }
 }

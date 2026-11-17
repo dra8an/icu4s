@@ -67,3 +67,19 @@ Each entry: the date, the decision, the reason, and how to change it. The user w
     The generator is built for each formatter with a skeleton (about 0.07 ms on this machine: 79,816 formatters in 5.4 seconds); nothing is kept between calls.
 
 26. **The hour cycle of a locale and the names of the date fields are in the table of date names,** under "no calendar" (`DataBuild/tables.py`): the preferred hour letter and the allowed forms of the region of the locale (`h|h hb H hB`), 15 field names for each locale that has them. The table grew from 440 KB to 507 KB (the field names: 66 KB for 907 locales). *Not done:* the hour cycle of a region that is not in a locale of the data (`en-BN`, `und-IN`), and the keywords `hours` and `rg` of a locale. ICU4C reads all regions at run time; that table is 3 KB and would be in every app. To decide with you.
+
+27. **The generic name of a zone ("Pacific Time", "Germany Time", "Mountain Time (Canada)") follows ICU4C's rules** (`tzgnames.cpp`), and the data for it is in the table of zone names:
+    - the region of each zone and whether the zone stands for the whole region (root, set 18);
+    - the names of the regions of the zones, in each locale (set 19). These names are also in the kind `names/regions`. They are copied so that an app with 3 zones ships 3 region names, and not the region names of a locale (about 5 KB). The full table grew from 2.9 MB to 3.9 MB; a cut to some zones grew by some bytes for each zone and locale.
+    - the region of a locale with no region in its identifier (`US` for `en`), because the name depends on it.
+
+28. **A cut to some zones also keeps the rules of the zones that their names are compared with.** "Central Time" is the name of `America/Indiana/Knox` only while its offset is that of `America/Chicago`, the zone of the metazone for the United States; otherwise the name is "Central Time (Knox, Indiana)". So the rules of `America/Chicago` must be in the app. The tool adds these zones: for each metazone of a kept zone, the zone for the region of each kept locale, and the zone for the world. When such a zone is not in the data, the library takes the offsets as the same.
+
+29. **To decide with you: one module for each feature.** The Swift compiler marks every public function "do not remove", so the linker keeps all public functions of the library and what they call, also those that an app never calls. This is the cause of decision 16 too. Measured in the example app, which formats one date with a zone: 150 KB of code, of it 25 KB for skeletons (not used by the app), 29 KB for the names and rules of zones, 10 KB for calendars. The way that works in every build is the one of decision 16: a product for each feature, and an app lists the products that it uses. My proposal, not done yet:
+    - `ICU4S`: tables, locales, digits, date formatting with patterns and styles;
+    - `ICU4SSkeletons`: `formatter(skeleton:)`;
+    - `ICU4SZones`: the rules and the names of zones (the date formatter would take a zone through a protocol);
+    - `ICU4SCalendars`: as now;
+    - then one product for each of numbers, units, display names, converters.
+    
+    The code is prepared for it (the formatter gets the pattern of a skeleton through a function value), but all of it is still in `ICU4S`.

@@ -17,8 +17,8 @@ OTHER_CALENDARS="iso8601 buddhist roc japanese coptic ethiopic ethiopic-amete-al
 # ... and 7 days of 2015 to 2025, for the months of the other calendars.
 ERA_STARTS="-3218832000 -1812153600 -1357603200 600220800 1556668800 1556582400 -2177539200 1712000000 1719800000 1727500000 1742000000 1750000000 1594000000 1420070400"
 WEEK_PATTERN="Y w W e c F D u"
-ZONE_PATTERN="HH:mm z | zzzz | Z | ZZZZ | ZZZZZ | O | OOOO | X | XX | XXX | XXXX | XXXXX | x | xxx | V | VV | VVV"
-SAMPLE_ZONES="Europe/Berlin Europe/London America/New_York America/Los_Angeles America/Sao_Paulo Australia/Sydney Asia/Kolkata Asia/Calcutta Asia/Tokyo Asia/Tehran Africa/Cairo Pacific/Apia America/St_Johns Europe/Busingen UTC Etc/GMT+5 US/Pacific Asia/Kathmandu America/Indiana/Knox Europe/Dublin Africa/Casablanca Antarctica/Troll Etc/UTC GMT"
+ZONE_PATTERN="HH:mm z | zzzz | Z | ZZZZ | ZZZZZ | O | OOOO | X | XX | XXX | XXXX | XXXXX | x | xxx | V | VV | VVV | VVVV | v | vvvv"
+SAMPLE_ZONES="Europe/Berlin Europe/London America/New_York America/Los_Angeles America/Sao_Paulo Australia/Sydney Asia/Kolkata Asia/Calcutta Asia/Tokyo Asia/Tehran Africa/Cairo Pacific/Apia America/St_Johns Europe/Busingen UTC Etc/GMT+5 US/Pacific Asia/Kathmandu America/Indiana/Knox Europe/Dublin Africa/Casablanca Antarctica/Troll Etc/UTC GMT America/Vancouver America/Phoenix America/Toronto Europe/Kiev Asia/Shanghai Pacific/Honolulu America/Halifax Australia/Perth America/Mexico_City Europe/Istanbul Atlantic/Canary America/Argentina/Buenos_Aires Europe/Lisbon Asia/Kuala_Lumpur"
 # 5 January 2024, 14 July 2024, 1970, 1900, 2 April 2006, 27 October 1991, 2038.
 ZONE_INSTANTS="1704445623 1720958400 0 -2194711200 1143961200 688546800 2174149845"
 SAMPLE="und en en-GB de de-AT fr fr-CA fr-ML es es-MX es-419 es-PY ja zh zh-Hant zh-Hant-HK ar ar-EG he hi th ru ko pt pt-PT sv fa am cs id ckb-IR haw"
@@ -95,11 +95,16 @@ DYLD_LIBRARY_PATH=$ICU/lib $W/icu_offsets -2840140800 2366841600 3600 < $W/zones
 echo "zones: $(wc -l < $W/zones.txt | tr -d ' '). Hours for each zone: 1446384. Changes of the offset that ICU4C finds: $(wc -l < $W/offsets-icu.txt | tr -d ' ')"
 echo "the changes that the library finds: $(cmp -s $W/offsets-swift.txt $W/offsets-icu.txt && echo 'the same, at the same hours, with the same offsets' || echo DIFFERENT)"
 echo
-echo "== a time zone in a pattern: 17 forms (z, Z, O, X, x, V), 24 zones, 7 points in time from 1900 to 2038 =="
+echo "== a time zone in a pattern: 20 forms (z, Z, O, X, x, V, v), 38 zones, 7 points in time from 1900 to 2038 =="
 printf '%s\n' $SAMPLE_ZONES > $W/sample-zones.txt
 $VERIFY zones "$ZONE_PATTERN" $W/sample-zones.txt $ZONE_INSTANTS < $W/locales.txt > $W/zones-swift.txt
 DYLD_LIBRARY_PATH=$ICU/lib $W/icu_zones "$ZONE_PATTERN" $W/sample-zones.txt $ZONE_INSTANTS < $W/locales.txt > $W/zones-icu.txt
 python3 -I -B Verification/compare_lines.py $W/zones-swift.txt $W/zones-icu.txt
+echo
+echo "== the generic names of a zone (VVVV, v, vvvv): all $(wc -l < $W/zones.txt | tr -d ' ') zones, 3 points in time =="
+$VERIFY zones "VVVV | v | vvvv" $W/zones.txt 1704445623 1720958400 688546800 < $W/locales.txt > $W/generic-swift.txt
+DYLD_LIBRARY_PATH=$ICU/lib $W/icu_zones "VVVV | v | vvvv" $W/zones.txt 1704445623 1720958400 688546800 < $W/locales.txt > $W/generic-icu.txt
+python3 -I -B Verification/compare_lines.py $W/generic-swift.txt $W/generic-icu.txt | cut -c1-300
 # Skeletons: the best pattern. In the calendars other than Gregorian, ICU takes the time patterns of a
 # parent locale in many locales (Verification/known-differences.md), so the patterns with a time differ there.
 for CALENDAR in gregorian japanese hebrew; do

@@ -111,7 +111,7 @@ public struct ICUDateFormatter: Sendable {
     /// The week rule of the locale, for the pattern letters Y, w, W, e and c.
     let weekRule: (firstWeekday: Int, minimalDays: Int)
 
-    static let supported = Set("GyYurMLdDFwWEecQqabBhHKkmsSAzZOXxV".utf8)
+    static let supported = Set("GyYurMLdDFwWEecQqabBhHKkmsSAzZOXxVv".utf8)
 
     /// The week fields of a date, as ICU4C computes them.
     struct Weeks {
@@ -175,9 +175,7 @@ public struct ICUDateFormatter: Sendable {
         dayPeriodRule = flexible ? names.dayPeriodRule() : nil
         var missing: [Character] = []
         for case .field(let letter, let count) in items {
-            // The generic names of a zone ("Pacific Time", "Los Angeles Time") are not yet there: v, and V 4 times.
-            let genericLocation = letter == UInt8(ascii: "V") && count >= 4
-            if !ICUDateFormatter.supported.contains(letter) || genericLocation || !(fieldDigits[letter]?.isSupported ?? true) {
+            if !ICUDateFormatter.supported.contains(letter) || !(fieldDigits[letter]?.isSupported ?? true) {
                 let character = Character(UnicodeScalar(letter))
                 if !missing.contains(character) { missing.append(character) }
             }
@@ -368,17 +366,17 @@ extension ICUDateFormat {
     /// A formatter for a skeleton: the fields to show, in any order, for example "yMMMd" or "jm".
     /// The pattern is the best one that the locale has for these fields: "d. MMM y" in German.
     public func formatter(skeleton: String, options: ICUSkeletonOptions = [], calendar: ICUCalendarIdentifier, in locale: ICULocale) -> ICUDateFormatter {
-        named(nil, nil, nil, calendar, String(cString: locale.identifier), skeleton: skeleton, options: options)
+        named(nil, nil, nil, calendar, String(cString: locale.identifier), choose: ICUDateFormat.best(skeleton, options))
     }
 
     /// A formatter for a skeleton, in a locale that is known only at run time.
     public func formatter(skeleton: String, options: ICUSkeletonOptions = [], calendar: ICUCalendarIdentifier, inLocaleIdentifier identifier: String) -> ICUDateFormatter {
-        named(nil, nil, nil, calendar, identifier, skeleton: skeleton, options: options)
+        named(nil, nil, nil, calendar, identifier, choose: ICUDateFormat.best(skeleton, options))
     }
 
     /// A formatter for a skeleton, with a calendar that is known only at run time, one of the calendars that the code names.
     public func formatter(skeleton: String, options: ICUSkeletonOptions = [], calendarIdentifier: String, among calendars: [ICUCalendarIdentifier], inLocaleIdentifier identifier: String) -> ICUDateFormatter? {
-        chosen(calendarIdentifier, calendars).flatMap { resolve(nil, nil, nil, $0, identifier, skeleton: skeleton, options: options) }
+        chosen(calendarIdentifier, calendars).flatMap { resolve(nil, nil, nil, $0, identifier, choose: ICUDateFormat.best(skeleton, options)) }
     }
 
     /// A formatter for a pattern in the syntax of CLDR, for example "d MMM y".
@@ -396,15 +394,26 @@ extension ICUDateFormat {
         return calendars.first { String(cString: $0.identifier) == wanted }
     }
 
-    func named(_ date: ICUDateStyle?, _ time: ICUDateStyle?, _ pattern: String?, _ calendar: ICUCalendarIdentifier, _ locale: String, skeleton: String? = nil, options: ICUSkeletonOptions = []) -> ICUDateFormatter {
-        guard let formatter = resolve(date, time, pattern, calendar, locale, skeleton: skeleton, options: options) else {
+    /// The pattern of a formatter from the tables of a locale. Only the functions for a skeleton make one, so
+    /// the code of the skeletons is in an app only when the app calls one of them.
+    typealias ChoosePattern = (CalendarTable, Int?, CalendarNames, NumbersTable, Int?) -> String
+
+    static func best(_ skeleton: String, _ options: ICUSkeletonOptions) -> ChoosePattern {
+        { patterns, patternsStart, names, numbers, numbersStart in
+            PatternGenerator(patterns: patterns, patternsStart: patternsStart, names: names, numbers: numbers, numbersStart: numbersStart,
+                             calendarCode: names.calendarCode).bestPattern(skeleton, options: options)
+        }
+    }
+
+    func named(_ date: ICUDateStyle?, _ time: ICUDateStyle?, _ pattern: String?, _ calendar: ICUCalendarIdentifier, _ locale: String, choose: ChoosePattern? = nil) -> ICUDateFormatter {
+        guard let formatter = resolve(date, time, pattern, calendar, locale, choose: choose) else {
             // The app linked the anchor of the calendar, so its data target says that it has the calendar.
             preconditionFailure("date formatting has no data or no code for the calendar \(String(cString: calendar.identifier))")
         }
         return formatter
     }
 
-    func resolve(_ date: ICUDateStyle?, _ time: ICUDateStyle?, _ rawPattern: String?, _ calendar: ICUCalendarIdentifier, _ locale: String, skeleton: String? = nil, options: ICUSkeletonOptions = []) -> ICUDateFormatter? {
+    func resolve(_ date: ICUDateStyle?, _ time: ICUDateStyle?, _ rawPattern: String?, _ calendar: ICUCalendarIdentifier, _ locale: String, choose: ChoosePattern? = nil) -> ICUDateFormatter? {
         let namesTable = TableReader(table: self.names, locales: self.locales, kind: 2, name: "dates/names")
         let patternsTable = TableReader(table: self.patterns, locales: self.locales, kind: 4, name: "dates/patterns")
         let numbersTable = TableReader(table: self.numbers, locales: self.locales, kind: 3, name: "numbers")
@@ -433,9 +442,8 @@ extension ICUDateFormat {
         }
 
         let pattern: String
-        if let skeleton {
-            pattern = PatternGenerator(patterns: patterns, patternsStart: place.start, names: names, numbers: numbers, numbersStart: numbersPlace.start,
-                                       calendarCode: names.calendarCode).bestPattern(skeleton, options: options)
+        if let choose {
+            pattern = choose(patterns, place.start, names, numbers, numbersPlace.start)
         } else if let rawPattern {
             pattern = rawPattern
         } else if let date, let time {

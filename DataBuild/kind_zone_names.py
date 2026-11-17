@@ -9,7 +9,9 @@ Keys: 32 bits. The set is in the bits 16 to 23, the item in the bits 0 to 15.
 
     set 0   the formats of the locale: item 0 hour format, 1 GMT format, 2 GMT zero format,
             3 region format, 4 region format for daylight time, 5 region format for standard time,
-            6 fallback format, 7 GMT unknown format
+            6 fallback format, 7 GMT unknown format.
+            Item 8 is the region of a locale that has no region in its identifier ("US" for "en"), from the
+            likely subtags of CLDR: the generic name of a zone depends on it.
     set 1   the exemplar city of a zone. The item is the index of the zone in the strings of the section.
     set 2 to 7   the names of a zone: long generic, long standard, long daylight, short generic,
             short standard, short daylight. The item is the index of the zone.
@@ -23,6 +25,14 @@ Keys: 32 bits. The set is in the bits 16 to 23, the item in the bits 0 to 15.
     set 16  the short identifier of a zone ("deber")
     set 17  the zone of a metazone for a region: the item is the index of the metazone,
             the value is "001=Europe/Paris;AD=Europe/Andorra;..."
+    set 18  the region of a zone ("DE"), with "!" after it when the zone stands for the whole region
+            ("DE!" for Europe/Berlin): the only zone of the region, or its primary zone in CLDR.
+            Only the zones with the identifier of CLDR have it, and only those in a region.
+    In each locale:
+    set 19  the name of a region, for the generic name of a zone ("Germany Time"). The item is the index
+            of the region: a region is in the strings with "=" before its code ("=DE"). Only the regions
+            of the zones. These names are also in the kind names/regions; they are here so that an app
+            with some zones ships only the names of their regions.
 
 The section is the list of strings, as in zones/rules.
 """
@@ -53,6 +63,7 @@ class ZoneNames:
     kind = "zones/names"
 
     def __init__(self, cldr_folder, zone_rules):
+        self.cldr_folder = cldr_folder
         self.own = {}      # locale -> {(set, name of a zone or "+" metazone, or an item number): text}
         self.skipped = {"draft": 0, "alt": 0, "inherit": 0}
         self.root = {}
@@ -92,9 +103,23 @@ class ZoneNames:
             regions.setdefault(element.get("other"), []).append("%s=%s" % (element.get("territory"), element.get("type")))
         for metazone, zones in regions.items():
             self.root[(17, "+" + metazone)] = ";".join(sorted(zones))
+        # The region of each zone, as ICU4C finds it: the region of the zone in the tz database. A zone stands
+        # for its region when it is the only zone of the region with an identifier of CLDR, or the primary zone.
+        primary = {element.get("iso3166"): element.text for element in meta.findall("./primaryZones/primaryZone")}
+        of_region = {}
+        for name in zone_rules.names:
+            if canonical.get(name, name) == name and zone_rules.regions[name] != "001":
+                of_region.setdefault(zone_rules.regions[name], []).append(name)
+        self.zone_regions = set(of_region)
+        for region, zones in of_region.items():
+            for name in zones:
+                self.root[(18, name)] = region + ("!" if len(zones) == 1 or primary.get(region) == name else "")
 
     def read(self, locale, root):
         entries = self.own.setdefault(locale, {})
+        for element in root.findall("./localeDisplayNames/territories/territory"):
+            if element.get("type") in self.zone_regions and element.get("alt") is None and cldr.usable(element, self.skipped):
+                entries[(19, "=" + element.get("type"))] = element.text or ""
         names = root.find("./dates/timeZoneNames")
         if names is None:
             return
@@ -119,6 +144,9 @@ class ZoneNames:
 
     def finish(self, locales):
         self.own["und"].update(self.root)
+        for locale, region in cldr.regions_of(self.cldr_folder, locales.parents, root_region=None).items():
+            if tables.region_of_identifier(locale) is None:
+                self.own.setdefault(locale, {})[(0, 8)] = region
         strings = sorted({item for entries in self.own.values() for (_, item) in entries if isinstance(item, str)},
                          key=lambda name: name.encode("utf-8"))
         index = {name: i for i, name in enumerate(strings)}

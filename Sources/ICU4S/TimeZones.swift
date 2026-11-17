@@ -15,8 +15,25 @@ public struct ICUTimeZone: Sendable {
     let bytes: Bytes
     /// The offset of the zone in the table.
     let at: Int
+    /// The table of the rules (the kind zones/rules): the generic name of a zone needs the rules of another zone.
+    let rules: TableReader
     /// The table of the names of zones (the kind zones/names), for a formatter.
     let names: TableReader
+
+    /// A zone of the table of rules by its identifier.
+    static func find(_ identifier: String, rules table: TableReader, names namesTable: TableReader) -> ICUTimeZone? {
+        guard table.section != 0, let root = table.locales.locale("und".utf8) else { return nil }
+        let names = StringList(bytes: table.bytes, at: table.section)
+        guard var index = names.index(of: identifier) else { return nil }
+        // An alias has the index of its zone as text.
+        if let alias = table.reference(locale: root, key: 1 << 16 | index) {
+            guard let target = Int(table.string(alias)) else { return nil }
+            index = target
+        }
+        guard let reference = table.reference(locale: root, key: index) else { return nil }
+        return ICUTimeZone(identifier: identifier, rulesIdentifier: String(decoding: names.string(index), as: UTF8.self),
+                           bytes: table.bytes, at: table.value(reference).at, rules: table, names: namesTable)
+    }
 
     private var typeCount: Int { bytes.u8(at + 1) }
     private var before: Int { bytes.u16(at + 2) }
@@ -58,6 +75,74 @@ public struct ICUTimeZone: Sendable {
             if transition(index) <= time { found = index; low = index + 1 } else { high = index - 1 }
         }
         return type(found < 0 ? 0 : bytes.u8(typeMap + found))
+    }
+
+    /// The offset from UTC at a time of the clock of the zone, in seconds from 1970 as if the clock showed UTC.
+    /// As ICU4C does it (getOffset with a local time): a time that the clock never shows is taken with the
+    /// offset before the change, a time that the clock shows twice with the offset after the change.
+    func offset(atLocalSeconds wall: Int) -> (standard: Int, daylight: Int) {
+        if hasFinalRule {
+            let year = signed32(finalRule + 4)
+            if wall >= GregorianCalendar.daysFromCivil(year, 1, 1) * 86_400 {
+                let raw = signed32(finalRule)
+                let first = finalOffset(wall - raw)
+                return first.daylight == 0 ? first : finalOffset(wall - raw - first.daylight)
+            }
+        }
+        var index = transitionCount - 1
+        while index >= 0 {
+            var time = transition(index)
+            if wall >= time - 86_400 {
+                let after = type(bytes.u8(typeMap + index))
+                time += after.standard + after.daylight
+            }
+            if wall >= time { break }
+            index -= 1
+        }
+        return type(index < 0 ? 0 : bytes.u8(typeMap + index))
+    }
+
+    /// The last change of the offset at or before a time, not more than `days` days before it:
+    /// the time of the change, and the daylight saving before it. nil when the offset did not change.
+    /// The search is by days: 2 changes in one day count as one.
+    func previousChange(atOrBefore time: Int, days: Int) -> (time: Int, daylightBefore: Int)? {
+        var later = time, laterOffset = offset(atSecondsSince1970: Double(time))
+        for _ in 0..<days {
+            let earlier = later - 86_400
+            let earlierOffset = offset(atSecondsSince1970: Double(earlier))
+            if earlierOffset != laterOffset {
+                let change = firstSecond(after: earlier, upTo: later, with: laterOffset)
+                return (change, offset(atSecondsSince1970: Double(change - 1)).daylight)
+            }
+            (later, laterOffset) = (earlier, earlierOffset)
+        }
+        return nil
+    }
+
+    /// The first change of the offset after a time, not more than `days` days after it:
+    /// the time of the change, and the daylight saving after it.
+    func nextChange(after time: Int, days: Int) -> (time: Int, daylightAfter: Int)? {
+        var earlier = time, earlierOffset = offset(atSecondsSince1970: Double(time))
+        for _ in 0..<days {
+            let later = earlier + 86_400
+            let laterOffset = offset(atSecondsSince1970: Double(later))
+            if earlierOffset != laterOffset {
+                let change = firstSecond(after: earlier, upTo: later, with: laterOffset)
+                return (change, offset(atSecondsSince1970: Double(change)).daylight)
+            }
+            (earlier, earlierOffset) = (later, laterOffset)
+        }
+        return nil
+    }
+
+    /// The first second after `low` with the offset that `high` has.
+    private func firstSecond(after low: Int, upTo high: Int, with wanted: (standard: Int, daylight: Int)) -> Int {
+        var low = low, high = high
+        while high - low > 1 {
+            let middle = (low + high) / 2
+            if offset(atSecondsSince1970: Double(middle)) == wanted { high = middle } else { low = middle }
+        }
+        return high
     }
 
     /// The whole offset from UTC at a point in time, in seconds.
@@ -175,19 +260,10 @@ extension ICUTimeZones {
 
     func resolve(_ identifier: String) -> ICUTimeZone? {
         let table = TableReader(table: self.rules, locales: self.locales, kind: 5, name: "zones/rules")
-        guard table.section != 0, let root = table.locales.locale("und".utf8) else { return nil }
-        let names = StringList(bytes: table.bytes, at: table.section)
-        guard var index = names.index(of: identifier) else { return nil }
-        // An alias has the index of its zone as text.
-        if let alias = table.reference(locale: root, key: 1 << 16 | index) {
-            guard let target = Int(table.string(alias)) else { return nil }
-            index = target
-        }
-        guard let reference = table.reference(locale: root, key: index) else { return nil }
+        guard let zone = ICUTimeZone.find(identifier, rules: table,
+                                          names: TableReader(table: self.names, locales: self.locales, kind: 6, name: "zones/names")) else { return nil }
         if Recorder.isOn { Recorder.write("key\tzones/rules\tzone\t\(identifier)") }
-        return ICUTimeZone(identifier: identifier, rulesIdentifier: String(decoding: names.string(index), as: UTF8.self),
-                           bytes: table.bytes, at: table.value(reference).at,
-                           names: TableReader(table: self.names, locales: self.locales, kind: 6, name: "zones/names"))
+        return zone
     }
 
     /// The identifiers of the zones that the data has, aliases too.

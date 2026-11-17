@@ -18,14 +18,14 @@ icu-data.manifest.json: written
   zones/names        locales: de en es-MX ja sv; zone: Europe/Berlin   (asked by: code)
   zones/rules        zone: Europe/Berlin   (asked by: code)
 note: the app takes locales at run time: it gets the locales of its localizations and of the configuration
-data: the locales        1,492 bytes (the full list: 9,084 bytes). 146 locales, 138 of them helper records
+data: the locales        1,476 bytes (the full list: 9,084 bytes). 145 locales, 137 of them helper records
 data: dates/names        9,620 bytes (the full table: 507,262 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: gregorian.
 data: dates/patterns     7,919 bytes (the full table: 214,297 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: gregorian.
 data: names/regions     26,473 bytes (the full table: 1,134,161 bytes). Locales with data: de en es es-419 es-MX ja sv.
 data: numbers              461 bytes (the full table: 13,835 bytes). Locales with data: de es es-419 ja sv und.
-data: zones/names        2,255 bytes (the full table: 2,896,065 bytes). Locales with data: de en es es-419 ja sv und.
-data: zones/rules          514 bytes (the full table: 131,028 bytes). Locales with data: und. Zones: 1.
-data: in total          48,734 bytes
+data: zones/names        2,449 bytes (the full table: 3,898,919 bytes). Locales with data: de en es es-419 ja sv und.
+data: zones/rules        1,191 bytes (the full table: 131,028 bytes). Locales with data: und. Zones: 3.
+data: in total          49,589 bytes
 Build complete!
 de regions: Deutschland, Japan, Vereinigte Staaten
 de gregorian: Januar, Februar, März | So. Mo. Di. Mi. Do. Fr. Sa. | v. Chr., n. Chr.
@@ -44,7 +44,7 @@ es-AR regions: Alemania, Japón, Estados Unidos   [the data is not complete for 
 es-AR date: viernes, 5 de enero de 2024, 10:07:03 a.m. hora estándar de Europa central   [the data is not complete for this locale]
 fr regions: (DE), (JP), (US)   [the data is not complete for this locale, used: und]
 fr date: 2024 M01 5, Fri 10:07:03 GMT+01:00   [the data is not complete for this locale]
-the app: 406232 bytes
+the app: 426648 bytes
 icu-data.manifest.json is what the app needs now.
 exit code: 0
 
@@ -71,14 +71,14 @@ icu-data.manifest.json: written
   numbers            locales: de en es-MX ja sv   (asked by: code)
   zones/names        locales: de en es-MX ja sv; zone: Europe/Berlin   (asked by: code)
   zones/rules        zone: Europe/Berlin   (asked by: code)
-data: the locales        1,492 bytes (the full list: 9,084 bytes). 146 locales, 138 of them helper records
+data: the locales        1,476 bytes (the full list: 9,084 bytes). 145 locales, 137 of them helper records
 data: dates/names        9,945 bytes (the full table: 507,262 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: gregorian japanese.
 data: dates/patterns    11,968 bytes (the full table: 214,297 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: gregorian japanese.
 data: names/regions     26,473 bytes (the full table: 1,134,161 bytes). Locales with data: de en es es-419 es-MX ja sv.
 data: numbers              461 bytes (the full table: 13,835 bytes). Locales with data: de es es-419 ja sv und.
-data: zones/names        2,255 bytes (the full table: 2,896,065 bytes). Locales with data: de en es es-419 ja sv und.
-data: zones/rules          514 bytes (the full table: 131,028 bytes). Locales with data: und. Zones: 1.
-data: in total          53,108 bytes
+data: zones/names        2,449 bytes (the full table: 3,898,919 bytes). Locales with data: de en es es-419 ja sv und.
+data: zones/rules        1,191 bytes (the full table: 131,028 bytes). Locales with data: und. Zones: 3.
+data: in total          53,963 bytes
 Build complete!
 ja japanese: 1月, 2月, 3月 | 日 月 火 水 木 金 土 | 平成, 令和
 
@@ -120,7 +120,7 @@ the debug build says: Precondition failed: the data table dates/names and the li
 == 7. An app that names a calendar of the product ICU4SCalendars ==
   + calendar hebrew (kind dates/names)
   + calendar hebrew (kind dates/patterns)
-data: in total          54,331 bytes
+data: in total          55,186 bytes
 -- without the product: the function of the calendar is missing
 Undefined symbols for architecture arm64:
   "_icu4s_fields_hebrew", referenced from:
@@ -128,7 +128,7 @@ error: Build failed
 -- with the product in the dependencies of the app
 Build complete!
 de date: Freitag, 24. Tevet 5784 AM
-the app: 813288 bytes
+the app: 817192 bytes
 
 == 8. An app that takes a time zone at run time ==
 -- with no list of zones
@@ -138,19 +138,19 @@ exit code: 1
 -- with a list in the configuration: Asia/Tokyo
   + zone Asia/Tokyo (kind zones/names)
   + zone Asia/Tokyo (kind zones/rules)
-data: zones/names        2,810 bytes (the full table: 2,896,065 bytes). Locales with data: de en es es-419 ja sv und.
-data: zones/rules          628 bytes (the full table: 131,028 bytes). Locales with data: und. Zones: 2.
-data: in total          49,391 bytes
+data: zones/names        3,077 bytes (the full table: 3,898,919 bytes). Locales with data: de en es es-419 ja sv und.
+data: zones/rules        1,301 bytes (the full table: 131,028 bytes). Locales with data: und. Zones: 4.
+data: in total          50,319 bytes
 Build complete!
 Asia/Tokyo: 18:07 日本標準時
 America/New_York: the data does not have this time zone
 -- with all zones asked for in the configuration
   ~ zone of zones/names: now all (before: Asia/Tokyo Europe/Berlin)
   ~ zone of zones/rules: now all (before: Asia/Tokyo Europe/Berlin)
-data: zones/names      114,791 bytes (the full table: 2,896,065 bytes). Locales with data: de en es es-419 es-MX ja sv und.
+data: zones/names      142,509 bytes (the full table: 3,898,919 bytes). Locales with data: de en es es-419 es-MX ja sv und.
 data: zones/rules      131,028 bytes (the full table: 131,028 bytes). Locales with data: und. Zones: all 639.
-data: in total         290,848 bytes
+data: in total         318,566 bytes
 Build complete!
 Asia/Tokyo: 18:07 日本標準時
 America/New_York: 04:07 米国東部標準時
-the app: 654200 bytes
+the app: 691112 bytes
