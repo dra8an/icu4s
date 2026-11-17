@@ -1,0 +1,126 @@
+{
+  "kinds": {
+    "collation": {
+      "keys": {
+        "type": [
+          "standard"
+        ]
+      },
+      "locales": {
+        "de": [
+          "recording"
+        ],
+        "sv": [
+          "recording"
+        ]
+      },
+      "sources": [
+        "recording"
+      ]
+    },
+    "currencies": {
+      "locales": {
+        "fr": [
+          "recording"
+        ]
+      },
+      "sources": [
+        "recording"
+      ]
+    },
+    "dates/names": {
+      "keys": {
+        "calendar": [
+          "gregorian"
+        ]
+      },
+      "locales": {
+        "de": [
+          "recording"
+        ],
+        "en": [
+          "recording"
+        ]
+      },
+      "sources": [
+        "recording"
+      ]
+    },
+    "dates/patterns": {
+      "keys": {
+        "calendar": [
+          "gregorian"
+        ]
+      },
+      "locales": {
+        "de": [
+          "recording"
+        ]
+      },
+      "sources": [
+        "recording"
+      ]
+    },
+    "names/regions": {
+      "locales": {
+        "de": [
+          "recording"
+        ],
+        "ja": [
+          "recording"
+        ]
+      },
+      "sources": [
+        "recording"
+      ]
+    },
+    "numbers": {
+      "keys": {
+        "numbering-system": [
+          "latn"
+        ]
+      },
+      "locales": {
+        "de": [
+          "recording"
+        ],
+        "fr": [
+          "recording"
+        ]
+      },
+      "sources": [
+        "recording"
+      ]
+    },
+    "x-icu4c/other": {
+      "keys": {
+        "locales-table": [
+          "abbreviated",
+          "contextTransforms",
+          "decimalFormat",
+          "minimumGroupingDigits"
+        ]
+      },
+      "locales": {
+        "de": [
+          "recording"
+        ]
+      },
+      "sources": [
+        "recording"
+      ]
+    },
+    "zones/names": {
+      "locales": {
+        "de": [
+          "recording"
+        ]
+      },
+      "sources": [
+        "recording"
+      ]
+    }
+  },
+  "locales": {},
+  "manifest": 1
+}

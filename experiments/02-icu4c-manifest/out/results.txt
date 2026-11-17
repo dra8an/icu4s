@@ -1,0 +1,97 @@
+ICU commit: bf835bad36a09828051dd8cc6f58bb62bac93fde
+
+== 1. Record what the app reads (full ICU, built with tracing) ==
+ICU 80.0.1
+regions:de     Deutschland, Japan, Vereinigte Staaten, Brasilien
+regions:ja     ドイツ, 日本, アメリカ合衆国, ブラジル
+dates:de       16. November 2026 um 13:00:00 MEZ
+collate:de     Apfel < Äpfel < Ärger < Azur < Oslo < Österreich < Ypsilon < zebra < Zebra < Zypern   [U_USING_DEFAULT_WARNING]
+collate:sv     Apfel < Azur < Oslo < Ypsilon < zebra < Zebra < Zypern < Äpfel < Ärger < Österreich
+currency:fr    1 234 567,89 €   [U_USING_DEFAULT_WARNING]
+recorded: 1278 data accesses, 30 files
+
+== 2. The manifest ==
+  collation                    locales: de sv; tables: collation rules/default, collation rules/standard
+  collation/ucadata            
+  core/keyTypeData             tables: typeMap
+  core/langInfo                tables: likely, match
+  core/metaZones               tables: mapTimezones, metazoneInfo
+  core/numberingSystems        tables: numberingSystems
+  core/supplementalData        tables: calendarData, calendarPreferenceData, weekData
+  core/timezoneTypes           tables: timezone, typeMap
+  core/zoneinfo64              tables: Names, Regions, Rules, Zones
+  currencies                   locales: de fr; tables: currencies, currencySpacing
+  currencies/supplementalData  tables: CurrencyMeta
+  locale                       locales: de de_DE en en_US fr; tables: numbers/default, numbers/latn, numbers/minimumGroupingDigits, abbreviated, dates/gregorian, contextTransforms, decimalFormat, minimumGroupingDigits
+  names/regions                locales: de ja; tables: regions
+  zones/names                  locales: de; tables: zone names
+wrote out/filters-files.json: 8 categories, 1 resource rules
+wrote out/filters-keys.json: 8 categories, 30 resource rules
+
+== 3. Build ICU with the data of the manifest ==
+full   data library    33833376 bytes, code libraries     5931504 bytes
+files  data library     1915680 bytes, code libraries     5913792 bytes
+keys   data library     1040544 bytes, code libraries     5913792 bytes
+
+== 4. The same app with each library ==
+app: 12e3247be799, linked with: 3 ICU libraries by name
+files: the output is the same as with the full library
+files: the app loads 3 ICU libraries from work/icu-files, 0 from the system
+keys: the output is the same as with the full library
+keys: the app loads 3 ICU libraries from work/icu-keys, 0 from the system
+
+== 5. Control: requests that are not in the manifest ==
+-- full
+regions:fr     Allemagne, Japon, États-Unis, Brésil
+languages:de   Deutsch, Japanisch, Französisch, Schwedisch
+dates:ja       2026年11月16日 13:00:00 GMT+1
+collate:ja     Apfel < Äpfel < Ärger < Azur < Oslo < Österreich < Ypsilon < zebra < Zebra < Zypern
+currency:ja    €1,234,567.89   [U_USING_DEFAULT_WARNING]
+dates:fr       16 novembre 2026 à 13:00:00 UTC+1
+-- files
+regions:fr     DE, JP, US, BR   [U_USING_DEFAULT_WARNING]
+languages:de   de, ja, fr, sv   [U_USING_DEFAULT_WARNING]
+dates:ja       November 16, 2026 at 13:00:00 GMT+1
+collate:ja     Apfel < Äpfel < Ärger < Azur < Oslo < Österreich < Ypsilon < zebra < Zebra < Zypern   [U_USING_DEFAULT_WARNING]
+currency:ja    €1,234,567.89   [U_USING_DEFAULT_WARNING]
+dates:fr       16 novembre 2026 à 13:00:00 GMT+1
+-- keys
+regions:fr     DE, JP, US, BR   [U_USING_DEFAULT_WARNING]
+languages:de   de, ja, fr, sv   [U_USING_DEFAULT_WARNING]
+dates:ja       November 16, 2026 at 1:00:00 PM GMT+1
+collate:ja     Apfel < Äpfel < Ärger < Azur < Oslo < Österreich < Ypsilon < zebra < Zebra < Zypern   [U_USING_DEFAULT_WARNING]
+currency:ja    €1,234,567.89   [U_USING_DEFAULT_WARNING]
+dates:fr       16 novembre 2026 à 13:00:00 GMT+1
+
+== 6. The data of each build, by kind ==
+-- full
+  converters                                   190 files    5,148,988 bytes
+  names/languages                              542 files    3,577,852 bytes
+  break                                         36 files    3,422,177 bytes
+  zones/names                                  550 files    3,392,204 bytes
+  collation                                    178 files    3,380,552 bytes
+  locale                                       968 files    3,371,450 bytes
+  units                                        535 files    3,204,960 bytes
+  currencies                                   618 files    3,021,652 bytes
+  numbers/spellout                             122 files    1,353,448 bytes
+  names/regions                                544 files    1,266,420 bytes
+  transforms                                     3 files    1,098,268 bytes
+  core (supplemental files)                     18 files      685,156 bytes
+  other (normalization, names, string prep)     17 files      473,464 bytes
+  TOTAL                                       4321 files   33,396,591 bytes
+-- files
+  collation                                      5 files    1,005,968 bytes
+  core (supplemental files)                      7 files      535,328 bytes
+  locale                                         8 files      206,128 bytes
+  currencies                                     6 files       97,984 bytes
+  zones/names                                    4 files       26,436 bytes
+  names/regions                                  5 files       15,000 bytes
+  TOTAL                                         35 files    1,886,844 bytes
+-- keys
+  collation                                      5 files      613,508 bytes
+  core (supplemental files)                      7 files      299,388 bytes
+  currencies                                     6 files       40,524 bytes
+  locale                                         8 files       27,308 bytes
+  zones/names                                    4 files       26,412 bytes
+  names/regions                                  5 files       14,172 bytes
+  TOTAL                                         35 files    1,021,312 bytes

@@ -1,0 +1,92 @@
+swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
+
+== 1. A new app: no manifest and no data yet ==
+icu-data.manifest.json: written
+  + kind names/regions
+  + locale de (asked by: code)
+  + locale en (asked by: localizations)
+  + locale es-MX (asked by: configuration)
+  + locale ja (asked by: localizations)
+  + locale sv (asked by: configuration)
+  names/regions      locales: de en es-MX ja sv   (asked by: code)
+note: the app takes locales at run time: it gets the locales of its localizations and of the configuration
+data: names/regions       27,826 bytes (the full table: 1,203,130 bytes). Locales with names: de en es es-419 es-MX ja sv und. Helper records: 33 whole, 21 redirects
+-- the files that the tool wrote
+   icu-data.manifest.json
+   Sources/DemoAppICUData/locales.c
+   Sources/DemoAppICUData/names_regions.c
+
+== 2. The normal build, with only that data ==
+Build complete! (2.90 sec)
+de: Deutschland, Japan, Vereinigte Staaten, Welt
+ja: ドイツ, 日本, アメリカ合衆国, 世界
+sv: Tyskland, Japan, USA, världen
+es-MX: Alemania, Japón, Estados Unidos, mundo
+de-DE: Deutschland, Japan, Vereinigte Staaten, Welt
+en-Shaw: (DE), (JP), (US), (001)
+es-AR: Alemania, Japón, Estados Unidos, mundo   [the data is not complete for this locale, used: es-419]
+en-GB: Germany, Japan, United States, world   [the data is not complete for this locale, used: en]
+fr: (DE), (JP), (US), (001)   [the data is not complete for this locale, used: und]
+the app: 104360 bytes
+
+== 3. The check for CI, and an update with nothing new ==
+icu-data.manifest.json is what the app needs now.
+exit code: 0
+icu-data.manifest.json: no change
+
+== 4. The code starts to use French, and nobody runs the update ==
+-- the normal build
+Undefined symbols for architecture arm64:
+  "_icu4s_locale_fr", referenced from:
+error: Build failed
+-- the check for CI
+icu-data: icu-data.manifest.json is not what the app needs now:
+  + locale fr (asked by: code)
+Run the update command.
+exit code: 1
+-- the update, then the build
+icu-data.manifest.json: written
+  + locale fr (asked by: code)
+  names/regions      locales: de en es-MX fr ja sv   (asked by: code)
+data: names/regions       33,763 bytes (the full table: 1,203,130 bytes). Locales with names: de en es es-419 es-MX fr ja sv und. Helper records: 77 whole, 21 redirects
+Build complete! (0.37 sec)
+fr: Allemagne, Japon, États-Unis, Monde
+
+== 5. An app that takes a locale at run time and has no list of locales ==
+icu-data: the app takes a locale at run time, and nothing says which locales to ship.
+Add them to icu-data.json, for example {"locales": ["de", "fr"]}, or use "*" for all locales.
+exit code: 1
+-- with all locales asked for in the configuration
+icu-data.manifest.json: written
+data: names/regions    1,203,130 bytes (the full table: 1,203,130 bytes). Locales with names: ady af agq ak am ar ar-LY ar-SA as asa ast az 
+
+== 6. The cut against the full table, for every locale of CLDR ==
+cut to de en ja sv es-MX             27,826 bytes,  33 whole,  21 redirects:   41 of 1148 locales complete, 338660 names compared, 0 wrong
+cut to zh-Hant-HK                     7,883 bytes,   3 whole,   0 redirects:    6 of 1148 locales complete, 338660 names compared, 0 wrong
+cut to sr pt-PT                      16,231 bytes,  13 whole,   8 redirects:   17 of 1148 locales complete, 338660 names compared, 0 wrong
+cut to en-GB                          8,743 bytes, 122 whole,   6 redirects:  126 of 1148 locales complete, 338660 names compared, 0 wrong
+cut to es-419 en-150 nb              18,737 bytes, 133 whole,  26 redirects:  141 of 1148 locales complete, 338660 names compared, 0 wrong
+cut to (root only)                       69 bytes,   0 whole,   0 redirects:    1 of 1148 locales complete, 338660 names compared, 0 wrong
+
+== 7. The same commands as a SwiftPM plugin ==
+-- swift package icu-data check
+icu-data plugin: the build succeeded
+icu-data.manifest.json is what the app needs now.
+exit code: 0
+-- swift package icu-data update, on the app of step 4 before its update
+icu-data plugin: the build did not link; reading its object files
+icu-data.manifest.json: written
+  + locale fr (asked by: code)
+  names/regions      locales: de en es-MX fr ja sv   (asked by: code)
+data: names/regions       33,763 bytes (the full table: 1,203,130 bytes). Locales with names: de en es es-419 es-MX fr ja sv und. Helper records: 77 whole, 21 redirects
+exit code: 1
+Build complete! (2.48 sec)
+-- swift package icu-data update, on a new app with no folder for its data target
+error: 'pluginfresh': Source files for target DemoAppICUData should be located under 'Sources/DemoAppICUData', or a custom sources path can be set with the 'path' propert
+exit code: 1
+
+== 8. A build plugin that writes the data files during the build ==
+Undefined symbols for architecture arm64:
+warning: C source file generation not enabled: .../generated/locales.c
+warning: C source file generation not enabled: .../generated/names_regions.c
+files that the plugin wrote: 2

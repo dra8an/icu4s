@@ -1,0 +1,4 @@
+.build*/
+work/
+# The full data of the comparison apps: about 7 MB of C text. The run script writes it again.
+Verify/Sources/VerifyICUData/

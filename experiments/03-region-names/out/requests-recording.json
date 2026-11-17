@@ -1,0 +1,19 @@
+{
+  "source": "recording",
+  "kinds": [
+    "names/regions"
+  ],
+  "locales": [
+    "de",
+    "es-MX",
+    "ja",
+    "sv"
+  ],
+  "read from": [
+    "de",
+    "es",
+    "es-419",
+    "ja",
+    "sv"
+  ]
+}

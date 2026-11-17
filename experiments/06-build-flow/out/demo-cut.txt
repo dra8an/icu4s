@@ -1,0 +1,9 @@
+de: Deutschland, Japan, Vereinigte Staaten, Welt
+ja: ドイツ, 日本, アメリカ合衆国, 世界
+sv: Tyskland, Japan, USA, världen
+es-MX: Alemania, Japón, Estados Unidos, mundo
+de-DE: Deutschland, Japan, Vereinigte Staaten, Welt
+en-Shaw: (DE), (JP), (US), (001)
+es-AR: Alemania, Japón, Estados Unidos, mundo   [the data is not complete for this locale, used: es-419]
+en-GB: Germany, Japan, United States, world   [the data is not complete for this locale, used: en]
+fr: (DE), (JP), (US), (001)   [the data is not complete for this locale, used: und]

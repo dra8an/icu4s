@@ -1,0 +1,27 @@
+{
+  "kinds": {
+    "names/regions": {
+      "sources": [
+        "code",
+        "recording"
+      ]
+    }
+  },
+  "locales": {
+    "de": [
+      "code",
+      "recording"
+    ],
+    "es-MX": [
+      "recording"
+    ],
+    "ja": [
+      "code",
+      "recording"
+    ],
+    "sv": [
+      "recording"
+    ]
+  },
+  "manifest": 1
+}

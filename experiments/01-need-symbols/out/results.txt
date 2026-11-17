@@ -1,0 +1,126 @@
+swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
+
+== 1. Full data, release, no special flags ==
+Build complete! (1.78 sec)
+-- the tables and locale anchors in each app
+AppCDynamic        tables: gregorian hebrew japanese            locales: en         file: 108904
+AppCGregorian      tables: gregorian                            locales: de         file: 73856
+AppCNone           tables: (none)                               locales: (none)     file: 56472
+AppGenericHebrew   tables: gregorian hebrew japanese            locales: (none)     file: 107984
+AppInlinableJapanese tables: japanese                             locales: (none)     file: 71464
+AppInlinableNone   tables: japanese                             locales: (none)     file: 71520
+AppSwiftDynamic    tables: gregorian hebrew japanese            locales: en         file: 112912
+AppSwiftGregorian  tables: gregorian                            locales: de         file: 77824
+AppSwiftJapanese   tables: japanese                             locales: ja         file: 77808
+AppSwiftNone       tables: (none)                               locales: (none)     file: 60432
+-- the data symbols that the object files of each target ask for
+AppCDynamic        locale_en 
+AppCGregorian      dates_names_gregorian_v1 locale_de 
+AppCNone           (none)
+AppGenericHebrew   (none)
+AppInlinableJapanese dates_names_japanese_v1 
+AppInlinableNone   (none)
+AppSwiftDynamic    locale_en 
+AppSwiftGregorian  dates_names_gregorian_v1 locale_de 
+AppSwiftJapanese   dates_names_japanese_v1 locale_ja 
+AppSwiftNone       (none)
+ICU4SShared-product (none)
+ICUDynamicC        dates_names_gregorian_v1 dates_names_hebrew_v1 dates_names_japanese_v1 
+ICUDynamicSwift    dates_names_gregorian_v1 dates_names_hebrew_v1 dates_names_japanese_v1 
+ICUGeneric         dates_names_gregorian_v1 dates_names_hebrew_v1 dates_names_japanese_v1 
+ICUValueC          (none)
+ICUValueInlinable  dates_names_japanese_v1 
+ICUValueSwift      (none)
+
+== 2. Full data, debug ==
+Build complete! (1.84 sec)
+-- the data symbols that the object files of each target ask for
+AppCDynamic        locale_en 
+AppCGregorian      dates_names_gregorian_v1 locale_de 
+AppCNone           (none)
+AppGenericHebrew   (none)
+AppInlinableJapanese (none)
+AppInlinableNone   (none)
+AppSwiftDynamic    locale_en 
+AppSwiftGregorian  dates_names_gregorian_v1 locale_de 
+AppSwiftJapanese   dates_names_japanese_v1 locale_ja 
+AppSwiftNone       (none)
+ICU4SShared-product (none)
+ICUDynamicC        dates_names_gregorian_v1 dates_names_hebrew_v1 dates_names_japanese_v1 
+ICUDynamicSwift    dates_names_gregorian_v1 dates_names_hebrew_v1 dates_names_japanese_v1 
+ICUGeneric         dates_names_gregorian_v1 dates_names_hebrew_v1 dates_names_japanese_v1 
+ICUValueC          (none)
+ICUValueInlinable  dates_names_japanese_v1 
+ICUValueSwift      dates_names_gregorian_v1 dates_names_hebrew_v1 dates_names_japanese_v1 locale_de locale_en locale_ja names_regions_v1 
+
+== 3. Data cut to the Gregorian table, static link ==
+release, data=gregorian, AppCNone: links. Output: AppCNone: experiment 01, style 3
+release, data=gregorian, AppCGregorian: links. Output: AppCGregorian: ICU4S-TABLE:dates_names_gregorian locale=de anchor=1
+release, data=gregorian, AppCDynamic: DOES NOT LINK
+          ICUDynamicC.icuCalendar(named: Swift.String) -> __C.icu4s_calendar? in ICUDynamicC.o
+      "_icu4s_dates_names_hebrew_v1", referenced from:
+      "_icu4s_dates_names_japanese_v1", referenced from:
+release, data=gregorian, AppSwiftNone: links. Output: AppSwiftNone: experiment 01
+release, data=gregorian, AppSwiftGregorian: links. Output: AppSwiftGregorian: ICU4S-TABLE:dates_names_gregorian locale=de anchor=1
+release, data=gregorian, AppInlinableNone: DOES NOT LINK
+          static ICUValueInlinable.InlinableCalendar.japanese.getter : ICUValueInlinable.InlinableCalendar in ICUValueInlinable.o
+      "_icu4s_dates_names_japanese_v1", referenced from:
+release, data=gregorian, AppGenericHebrew: DOES NOT LINK
+          protocol witness for static ICUGeneric.CalendarMarker.names.getter : Swift.UnsafePointer<Swift.UInt8> in conformance ICUGeneric.Hebrew : ICUGene
+          protocol witness for static ICUGeneric.CalendarMarker.names.getter : Swift.UnsafePointer<Swift.UInt8> in conformance ICUGeneric.Japanese : ICUGe
+          static ICUGeneric.Hebrew.names.getter : Swift.UnsafePointer<Swift.UInt8> in ICUGeneric.o
+          static ICUGeneric.Japanese.names.getter : Swift.UnsafePointer<Swift.UInt8> in ICUGeneric.o
+      "_icu4s_dates_names_hebrew_v1", referenced from:
+      "_icu4s_dates_names_japanese_v1", referenced from:
+debug, data=gregorian, AppCNone: links. Output: AppCNone: experiment 01, style 3
+debug, data=gregorian, AppCGregorian: links. Output: AppCGregorian: ICU4S-TABLE:dates_names_gregorian locale=de anchor=1
+debug, data=gregorian, AppCDynamic: DOES NOT LINK
+          l___const.icu4s_calendar_hebrew.v in ICUDynamicC.o
+          l___const.icu4s_calendar_japanese.v in ICUDynamicC.o
+      "_icu4s_dates_names_hebrew_v1", referenced from:
+      "_icu4s_dates_names_japanese_v1", referenced from:
+debug, data=gregorian, AppSwiftNone: DOES NOT LINK
+          _icu4s_get_dates_names_hebrew_v1 in ICUValueSwift.o
+          _icu4s_get_dates_names_japanese_v1 in ICUValueSwift.o
+          _icu4s_get_names_regions_v1 in ICUValueSwift.o
+      "_icu4s_dates_names_hebrew_v1", referenced from:
+      "_icu4s_dates_names_japanese_v1", referenced from:
+      "_icu4s_names_regions_v1", referenced from:
+debug, data=gregorian, AppSwiftGregorian: DOES NOT LINK
+          _icu4s_get_dates_names_hebrew_v1 in ICUValueSwift.o
+          _icu4s_get_dates_names_japanese_v1 in ICUValueSwift.o
+          _icu4s_get_names_regions_v1 in ICUValueSwift.o
+      "_icu4s_dates_names_hebrew_v1", referenced from:
+      "_icu4s_dates_names_japanese_v1", referenced from:
+      "_icu4s_names_regions_v1", referenced from:
+debug, data=gregorian, AppInlinableNone: DOES NOT LINK
+          _icu4s_get_dates_names_japanese_v1 in ICUValueInlinable.o
+      "_icu4s_dates_names_japanese_v1", referenced from:
+debug, data=gregorian, AppGenericHebrew: DOES NOT LINK
+          _icu4s_get_dates_names_hebrew_v1 in ICUGeneric.o
+          _icu4s_get_dates_names_japanese_v1 in ICUGeneric.o
+      "_icu4s_dates_names_hebrew_v1", referenced from:
+      "_icu4s_dates_names_japanese_v1", referenced from:
+-- the tables in the cut release apps
+AppCGregorian      tables: gregorian                            locales: de         file: 73872
+AppCNone           tables: (none)                               locales: (none)     file: 56488
+AppSwiftGregorian  tables: gregorian                            locales: de         file: 77840
+AppSwiftNone       tables: (none)                               locales: (none)     file: 60448
+
+== 4. The engine and the data as one shared library ==
+release, data=full, SharedGregorian: links. Output: SharedGregorian: ICU4S-TABLE:dates_names_gregorian locale=de anchor=1
+release, data=full, SharedHebrew: links. Output: SharedHebrew: ICU4S-TABLE:dates_names_hebrew locale=en anchor=1
+library, data=full: 123272 bytes, tables: dates_names_gregorian dates_names_hebrew dates_names_japanese names_regions 
+release, data=gregorian, SharedGregorian: links. Output: SharedGregorian: ICU4S-TABLE:dates_names_gregorian locale=de anchor=1
+release, data=gregorian, SharedHebrew: DOES NOT LINK
+          _main in main.o
+      "_icu4s_dates_names_hebrew_v1", referenced from:
+library, data=gregorian: 72376 bytes, tables: dates_names_gregorian 
+SharedGregorian: tables inside the app: 0, asks the library for: dates_names_gregorian_v1 locale_de 
+SharedHebrew: tables inside the app: 0, asks the library for: dates_names_hebrew_v1 locale_en 
+
+== 5. An app linked against the full library, started with the cut library ==
+SharedGregorian: ICU4S-TABLE:dates_names_gregorian locale=de anchor=1
+dyld[45339]: Symbol not found: _icu4s_dates_names_hebrew_v1
+  Referenced from: SharedHebrew
+  Expected in:     libICU4SShared.dylib

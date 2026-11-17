@@ -1,0 +1,67 @@
+swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
+CLDR: release-49, commit 96e54b273d2da4ec6fbad350ba19ff23fa24a588
+
+== 1. The full pack, from the CLDR XML ==
+CLDR: 1148 locale files, 61857 names read, skipped: {'draft': 7616, 'alt': 3185, 'inherit': 4997, 'bad code': 0}
+kept after removing names equal to the parent: 61349
+  names/regions     1148 locales   61349 names   816,618 bytes of text 1,203,130 bytes in total
+wrote Data/full: 1 tables, 1148 locale anchors, header with 1148 locales
+
+== 2. Build with the full data (release, no special flags) ==
+Build complete! (2.13 sec)
+de: Deutschland, Japan, Vereinigte Staaten, Brasilien, Welt
+ja: ドイツ, 日本, アメリカ合衆国, ブラジル, 世界
+sv: Tyskland, Japan, USA, Brasilien, världen
+es-MX: Alemania, Japón, Estados Unidos, Brasil, mundo
+RegionsDemo    1290360 bytes, holds the table: yes
+NoData           65768 bytes, holds the table: no
+
+== 3. Every name, compared with ICU4C ==
+locales of ICU4C: 542, of this pack: 1148, in both: 489. Region codes: 295
+in ICU4C only (alias locales, not in CLDR main): 53
+names compared: 144255, different: 0
+
+== 4. The two sources of the manifest ==
+code:      kinds: names/regions; locales: de ja
+(the library alone:)
+code:      kinds: none; locales: none
+recording: kinds: names/regions; locales asked: de es-MX ja sv; values came from: de es es-419 ja sv
+-- the manifest
+  names/regions (asked by: code, recording)
+      de         asked by: code, recording
+      es-MX      asked by: recording
+      ja         asked by: code, recording
+      sv         asked by: recording
+
+== 5. The cut ==
+  names/regions    asked: de es-MX ja sv; added because a lookup can reach them: es es-419 und
+  before:  names/regions     1148 locales   61349 names   816,618 bytes of text 1,203,130 bytes in total
+  after:   names/regions        7 locales    1223 names    15,075 bytes of text    22,575 bytes in total
+wrote Data/cut: 1 tables, 7 locale anchors, header with 1148 locales
+check: every locale that the recorded run read a value from is in the cut: yes
+
+== 6. Static link with the cut data ==
+release, data=cut, RegionsDemo: links
+release, data=cut, NoData: links
+release, data=cut, NamesFr: DOES NOT LINK
+          _main in main.o
+      "_icu4s_locale_fr", referenced from:
+debug, data=cut, RegionsDemo: links
+output for the locales of the manifest: the same as with the full data
+RegionsDemo: 1290360 bytes with the full data, 101480 bytes with the cut data
+
+== 7. Locales that are not in the manifest, with the cut data ==
+-- cut data
+fr: (DE), (JP), (US), (BR), (001)   [not in the data, used: und]
+de-AT: Deutschland, Japan, Vereinigte Staaten, Brasilien, Welt   [not in the data, used: de]
+es-AR: Alemania, Japón, Estados Unidos, Brasil, Mundo   [not in the data, used: es]
+-- full data
+fr: Allemagne, Japon, États-Unis, Brésil, Monde
+de-AT: Deutschland, Japan, Vereinigte Staaten, Brasilien, Welt
+es-AR: Alemania, Japón, Estados Unidos, Brasil, mundo
+
+== 8. The component and the data as one shared library ==
+data=full: library 1360600 bytes, app 55224 bytes, output the same as the static app with the full data
+data=cut: library 98712 bytes, app 55224 bytes, output the same as the static app with the full data
+the requests in the linked app:
+code:      kinds: names/regions; locales: de ja

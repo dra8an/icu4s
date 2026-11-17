@@ -1,0 +1,20 @@
+{
+  "kinds": {
+    "dates/names": {
+      "sources": [
+        "code"
+      ]
+    },
+    "names/regions": {
+      "sources": [
+        "code"
+      ]
+    }
+  },
+  "locales": {
+    "*": [
+      "configuration"
+    ]
+  },
+  "manifest": 1
+}

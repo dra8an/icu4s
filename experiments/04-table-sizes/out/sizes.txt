@@ -1,0 +1,24 @@
+kind                                       ICU tree      table     values     keys   40 locales    de only   all CLDR
+names/regions                              region    1,187,020     61,550      324      195,743      5,890  1,243,259
+names/languages                            lang      1,528,309     78,652      719      364,395     11,261  1,571,355
+names/scripts                              lang        396,589     18,201      229      107,179      3,209    420,650
+names/other (variants, keys, types)        lang      1,210,363     35,822      585      347,238      8,520  1,236,710
+dates/intervals                            locales     228,122     19,498      958       77,896      5,521    234,307
+dates/patterns                             locales     196,725     21,765      973       55,065      4,569    204,062
+dates/names                                locales     434,116     31,516    1,770       99,335      6,596    462,460
+dates/relative                             locales     682,208     31,690      705      156,331      6,374    713,812
+zones/names                                zone      2,686,152     86,706      923      520,505     12,056  2,762,576
+currencies                                 curr      2,025,547     75,733    2,304      581,347     17,907  2,085,557
+numbers                                    locales     178,628     13,521    1,446       43,472      2,194    186,248
+units                                      unit      2,605,494    150,903    9,934      791,624     28,495  2,625,200
+lists                                      locales      28,178      1,443       36        3,834        220     32,288
+other (characters, person names, labels)   locales     798,723     28,506      340      262,307      9,834    834,552
+
+ICU tree    locales ICU .res files   icu4s tables   ratio
+locales         907      2,920,324      2,546,700    0.87
+lang            487      3,572,776      3,135,261    0.88
+region          489      1,261,324      1,187,020    0.94
+curr            562      3,015,740      2,025,547    0.67
+zone            494      3,387,068      2,686,152    0.79
+unit            480      3,199,956      2,605,494    0.81
+TOTAL                   17,357,188     14,186,174    0.82

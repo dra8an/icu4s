@@ -1,0 +1,187 @@
+swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
+CLDR: release-49, commit 96e54b273d2da4ec6fbad350ba19ff23fa24a588
+
+== 1. The full pack: the locales that ICU ships, one list of locales, 2 tables ==
+locales of CLDR: 1148. Files of ICU: 962. In both, written to the list: 907. Only in ICU (alias locales): 55
+CLDR, for the locales of the list: 907 locale files, 27300 date names read, skipped: {'draft': 2453, 'alt': 950, 'inherit': 53007, 'other day period': 1278}
+kept after removing names equal to the parent: 27101
+root: 19 calendars, 509 sets that are the same as another set
+  the list of locales: 907 locales, 9,084 bytes
+  names/regions      314 locales with entries   59615 entries   774,517 bytes of text 1,134,161 bytes in total
+  dates/names        329 locales with entries   27101 entries   192,422 bytes of text   413,318 bytes in total
+wrote the header: 2 kinds, 19 calendars, 907 locales
+
+== 2. The Swift component with the full data, against ICU4C ==
+note: the app takes locales at run time: it gets the locales of its localizations and of the configuration
+note: the app takes calendars at run time: it gets the calendars of the configuration
+data: the locales        9,084 bytes (the full list: 9,084 bytes). 907 locales, 0 of them helper records
+data: dates/names      413,318 bytes (the full table: 413,318 bytes). Locales with data: 329. Calendars: all 19.
+data: names/regions  1,134,161 bytes (the full table: 1,134,161 bytes). Locales with data: 314.
+data: in total       1,556,563 bytes
+Build complete! (1.04 sec)
+-- dates/names
+locales of CLDR: 907. ICU ships 907 of them. Not compared: 0
+sets compared: 424476 (locales: 907, calendars: 18)
+names that both have: 2685627. The same: 2685423. Different: 204
+    by locale: ckb-IR 36, cs 24, cs-CZ 24, es-PY 55, es-VE 55, id 5, id-ID 5
+names that only ICU4C gives: 10830
+    chinese eras, item 0                     2694 times
+    dangi eras, item 0                       2694 times
+    japanese eras, item 0                    2721 times
+    japanese eras, item 1                    2721 times
+names that only the table gives: 2721
+    ethiopic-amete-alem eras, item 1         2721 times
+sets that ICU4C has no function for, not compared: dayPeriods/stand-alone/abbreviated, dayPeriods/stand-alone/narrow, dayPeriods/stand-alone/wide
+-- names/regions
+names compared: 144255. Different: 0
+
+== 3. The demo app: its code names the locale .de and the calendar .gregorian ==
+icu-data.manifest.json: written
+  + kind dates/names
+  + kind names/regions
+  + locale de (asked by: code)
+  + locale en (asked by: localizations)
+  + locale es-MX (asked by: configuration)
+  + locale ja (asked by: localizations)
+  + locale sv (asked by: configuration)
+  dates/names        locales: de en es-MX ja sv; calendar: gregorian   (asked by: code)
+  names/regions      locales: de en es-MX ja sv   (asked by: code)
+note: the app takes locales at run time: it gets the locales of its localizations and of the configuration
+data: the locales          596 bytes (the full list: 9,084 bytes). 57 locales, 49 of them helper records
+data: dates/names        6,256 bytes (the full table: 413,318 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: gregorian.
+data: names/regions     26,461 bytes (the full table: 1,134,161 bytes). Locales with data: de en es es-419 es-MX ja sv.
+data: in total          33,313 bytes
+Build complete! (3.07 sec)
+de regions: Deutschland, Japan, Vereinigte Staaten
+de gregorian: Januar, Februar, März | So. Mo. Di. Mi. Do. Fr. Sa. | v. Chr., n. Chr.
+ja regions: ドイツ, 日本, アメリカ合衆国
+ja gregorian: 1月, 2月, 3月 | 日 月 火 水 木 金 土 | 紀元前, 西暦
+sv regions: Tyskland, Japan, USA
+sv gregorian: januari, februari, mars | sö må ti on to fr lö | f.Kr., e.Kr.
+es-MX regions: Alemania, Japón, Estados Unidos
+es-MX gregorian: enero, febrero, marzo | DO LU MA MI JU VI SA | a.C., d.C.
+de-DE regions: Deutschland, Japan, Vereinigte Staaten
+de-DE gregorian: Januar, Februar, März | So. Mo. Di. Mi. Do. Fr. Sa. | v. Chr., n. Chr.
+de-AT regions: Deutschland, Japan, Vereinigte Staaten   [the data is not complete for this locale, used: de]
+de-AT gregorian: Januar, Februar, März | So. Mo. Di. Mi. Do. Fr. Sa. | v. Chr., n. Chr.   [the data is not complete for this locale, used: de]
+es-AR regions: Alemania, Japón, Estados Unidos   [the data is not complete for this locale, used: es-419]
+es-AR gregorian: enero, febrero, marzo | DO LU MA MI JU VI SA | a.C., d.C.   [the data is not complete for this locale, used: es-419]
+fr regions: (DE), (JP), (US)   [the data is not complete for this locale, used: und]
+fr gregorian: M01, M02, M03 | Sun Mon Tue Wed Thu Fri Sat | BCE, CE   [the data is not complete for this locale, used: und]
+the app: 146168 bytes
+icu-data.manifest.json is what the app needs now.
+exit code: 0
+
+== 4. What the one list of locales saves ==
+the full data: 907 locales, 314 with region names, 329 with date names
+-- the full data
+   experiment 07 (a list in each table): regions 1,153,116 + dates   431,998                  = 1,585,114 bytes
+   this experiment (one list):           regions 1,134,161 + dates   413,318 + list  9,084    = 1,556,563 bytes  (-28551)
+   the list: 907 locales, 0 of them helper records
+-- 5 locales (de en ja sv es-MX), Gregorian
+   experiment 07 (a list in each table): regions    27,736 + dates     7,458                  =    35,194 bytes
+   this experiment (one list):           regions    26,461 + dates     6,256 + list    596    =    33,313 bytes  (-1881)
+   the list: 57 locales, 49 of them helper records
+-- only de, Gregorian
+   experiment 07 (a list in each table): regions     5,722 + dates     1,876                  =     7,598 bytes
+   this experiment (one list):           regions     5,578 + dates     1,786 + list    100    =     7,464 bytes  (-134)
+   the list: 7 locales, 5 of them helper records
+-- root only, Gregorian
+   experiment 07 (a list in each table): regions        85 + dates       759                  =       844 bytes
+   this experiment (one list):           regions        68 + dates       750 + list     40    =       858 bytes  (+14)
+   the list: 1 locales, 0 of them helper records
+-- what one more kind costs for the locales, in the cut to 5 locales
+   names/regions  the indexes of its 7 locales with data: 48 bytes. The "not complete" bits: 8 bytes
+   dates/names    the indexes of its 8 locales with data: 52 bytes. The "not complete" bits: 8 bytes
+   the list itself, once for all kinds: 596 bytes
+
+== 5. Cuts against the full data, for every locale of the list ==
+regions: de en ja sv es-MX | dates: de en ja sv es-MX x gregorian
+    33,313 bytes, a list of 57 locales, 49 of them helper records
+    names/regions    39 of 907 locales complete,  267565 names compared, 0 wrong
+    dates/names      35 of 907 locales complete,  154190 names compared, 0 wrong
+regions: ja | dates: ja x gregorian japanese
+    9,129 bytes, a list of 3 locales, 1 of them helper records
+    names/regions     3 of 907 locales complete,  267565 names compared, 0 wrong
+    dates/names       3 of 907 locales complete,  316543 names compared, 0 wrong
+regions: ar he | dates: ar he x hebrew islamic-umalqura
+    20,681 bytes, a list of 32 locales, 29 of them helper records
+    names/regions    30 of 907 locales complete,  267565 names compared, 0 wrong
+    dates/names      32 of 907 locales complete,  316543 names compared, 0 wrong
+regions: zh-Hant-HK | dates: zh-Hant-HK x chinese dangi
+    9,795 bytes, a list of 6 locales, 3 of them helper records
+    names/regions     6 of 907 locales complete,  267565 names compared, 0 wrong
+    dates/names       6 of 907 locales complete,  297496 names compared, 0 wrong
+regions: th en-GB es-419 | dates: th en-GB es-419 x buddhist
+    29,538 bytes, a list of 158 locales, 151 of them helper records
+    names/regions   137 of 907 locales complete,  267565 names compared, 0 wrong
+    dates/names     135 of 907 locales complete,  151469 names compared, 0 wrong
+regions: de ja | dates: de ja x all calendars
+    23,485 bytes, a list of 9 locales, 6 of them helper records
+    names/regions     9 of 907 locales complete,  267565 names compared, 0 wrong
+    dates/names       7 of 907 locales complete, 2940494 names compared, 0 wrong
+regions: (root only) | dates: (root only) x gregorian
+    858 bytes, a list of 1 locales, 0 of them helper records
+    names/regions     1 of 907 locales complete,  267565 names compared, 0 wrong
+    dates/names       1 of 907 locales complete,  154190 names compared, 0 wrong
+regions: de fr es-AR | dates: ja pt-PT x japanese
+    20,102 bytes, a list of 96 locales, 87 of them helper records
+    names/regions    64 of 907 locales complete,  267565 names compared, 0 wrong
+    dates/names      16 of 907 locales complete,  162353 names compared, 0 wrong
+regions: en | dates: en-GB de-CH x gregorian
+    10,346 bytes, a list of 132 locales, 126 of them helper records
+    names/regions    15 of 907 locales complete,  267565 names compared, 0 wrong
+    dates/names     128 of 907 locales complete,  154190 names compared, 0 wrong
+
+== 6. The code starts to use the Japanese calendar, and nobody runs the update ==
+-- the normal build
+Undefined symbols for architecture arm64:
+  "_icu4s_calendar_japanese", referenced from:
+error: Build failed
+-- the check for CI
+icu-data: icu-data.manifest.json is not what the app needs now:
+  + calendar japanese (kind dates/names)
+  ~ locale ja (asked by: code, localizations, before: localizations)
+Run the update command.
+exit code: 1
+-- the update, then the build
+icu-data.manifest.json: written
+  + calendar japanese (kind dates/names)
+  ~ locale ja (asked by: code, localizations, before: localizations)
+  dates/names        locales: de en es-MX ja sv; calendar: gregorian japanese   (asked by: code)
+  names/regions      locales: de en es-MX ja sv   (asked by: code)
+data: the locales          596 bytes (the full list: 9,084 bytes). 57 locales, 49 of them helper records
+data: dates/names        6,569 bytes (the full table: 413,318 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: gregorian japanese.
+data: names/regions     26,461 bytes (the full table: 1,134,161 bytes). Locales with data: de en es es-419 es-MX ja sv.
+data: in total          33,626 bytes
+Build complete! (0.38 sec)
+ja japanese: 1月, 2月, 3月 | 日 月 火 水 木 金 土 | 平成, 令和
+
+== 7. An app that takes a calendar at run time ==
+-- with no list of calendars
+icu-data: the app takes a calendar at run time, and nothing says which calendars to ship.
+Add them to icu-data.json, for example {"keys": {"calendar": ["gregorian", "japanese"]}}, or use "*" for all calendars.
+exit code: 1
+-- with a list in the configuration: gregorian and japanese
+  + calendar japanese (kind dates/names)
+data: dates/names        6,569 bytes (the full table: 413,318 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: gregorian japanese.
+Build complete! (3.08 sec)
+ja japanese: 1月, 2月, 3月 | 日 月 火 水 木 金 土 | 平成, 令和
+hebrew: the data does not have this calendar
+-- with all calendars asked for in the configuration
+  ~ calendar of dates/names: now all (before: gregorian japanese)
+data: dates/names       21,702 bytes (the full table: 413,318 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: all 19.
+Build complete! (0.38 sec)
+ja japanese: 1月, 2月, 3月 | 日 月 火 水 木 金 土 | 平成, 令和
+ja hebrew: ティスレ, へシボン, キスレブ | 日 月 火 水 木 金 土 | AM
+
+== 8. The same check as a SwiftPM plugin ==
+icu-data plugin: the build succeeded
+icu-data.manifest.json is what the app needs now.
+exit code: 0
+
+== 9. A table that is not of the same data set as the list of locales ==
+Build complete! (3.07 sec)
+./run.sh: line 127:  7381 Trace/BPT trap: 5       work/MixedApp/.build/release/DemoApp > /dev/null 2>&1
+the release build stops with exit code 133
+the debug build says: Precondition failed: the data table dates/names and the list of locales are of 2 different data sets

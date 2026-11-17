@@ -1,0 +1,4 @@
+de: Deutschland, Japan, Vereinigte Staaten, Brasilien, Welt
+ja: ドイツ, 日本, アメリカ合衆国, ブラジル, 世界
+sv: Tyskland, Japan, USA, Brasilien, världen
+es-MX: Alemania, Japón, Estados Unidos, Brasil, mundo

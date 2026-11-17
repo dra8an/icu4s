@@ -1,0 +1,61 @@
+== 0. The tests of the manifest tool ==
+12025 checks passed
+
+== 1. Each app writes its manifest, in the same format ==
+-- the Swift app of experiment 03 (from the symbols of its code, and a recorded run)
+  names/regions      locales: de es-MX ja sv   (asked by: code, recording)
+-- the ICU4C app of experiment 02 (from a recorded run)
+  collation          locales: de sv; type: standard   (asked by: recording)
+  currencies         locales: fr   (asked by: recording)
+  dates/names        locales: de en; calendar: gregorian   (asked by: recording)
+  dates/patterns     locales: de; calendar: gregorian   (asked by: recording)
+  names/regions      locales: de ja   (asked by: recording)
+  numbers            locales: de fr; numbering-system: latn   (asked by: recording)
+  x-icu4c/other      locales: de; locales-table: abbreviated contextTransforms decimalFormat minimumGroupingDigits   (asked by: recording)
+  zones/names        locales: de   (asked by: recording)
+out/swift-app.json: valid
+out/icu4c-app.json: valid
+
+== 2. One manifest for both apps ==
+  collation          locales: de sv; type: standard   (asked by: recording)
+  currencies         locales: fr   (asked by: recording)
+  dates/names        locales: de en; calendar: gregorian   (asked by: recording)
+  dates/patterns     locales: de; calendar: gregorian   (asked by: recording)
+  names/regions      locales: de es-MX ja sv   (asked by: code, recording)
+  numbers            locales: de fr; numbering-system: latn   (asked by: recording)
+  x-icu4c/other      locales: de; locales-table: abbreviated contextTransforms decimalFormat minimumGroupingDigits   (asked by: recording)
+  zones/names        locales: de   (asked by: recording)
+
+== 3. The ICU4C side: build ICU4C with the data of that manifest ==
+wrote out/filters.json: 8 categories of ICU4C
+data library: full 33833376 bytes, from the manifest 1535904 bytes
+regions:de     Deutschland, Japan, Vereinigte Staaten, Brasilien
+regions:ja     ドイツ, 日本, アメリカ合衆国, ブラジル
+dates:de       16. November 2026 um 13:00:00 MEZ
+collate:de     Apfel < Äpfel < Ärger < Azur < Oslo < Österreich < Ypsilon < zebra < Zebra < Zypern   [U_USING_DEFAULT_WARNING]
+collate:sv     Apfel < Azur < Oslo < Ypsilon < zebra < Zebra < Zypern < Äpfel < Ärger < Österreich
+currency:fr    1 234 567,89 €   [U_USING_DEFAULT_WARNING]
+regions:sv     Tyskland, Japan, USA, Brasilien
+regions:es_MX  Alemania, Japón, Estados Unidos, Brasil
+the ICU4C app, the requests of both apps: the same output as with the full library
+
+== 4. The Swift side: cut the pack with the same manifest ==
+  collation          no table yet in this experiment: left out
+  currencies         no table yet in this experiment: left out
+  dates/names        no table yet in this experiment: left out
+  dates/patterns     no table yet in this experiment: left out
+  names/regions      asked: de es-MX ja sv; 7 locales and 22,575 bytes, from 1148 locales and 1,203,130 bytes
+  numbers            no table yet in this experiment: left out
+  zones/names        no table yet in this experiment: left out
+de: Deutschland, Japan, Vereinigte Staaten, Brasilien, Welt
+ja: ドイツ, 日本, アメリカ合衆国, ブラジル, 世界
+sv: Tyskland, Japan, USA, Brasilien, världen
+es-MX: Alemania, Japón, Estados Unidos, Brasil, mundo
+the Swift app: the same output as with the full data
+the Swift app: 1290328 bytes with the full data, 101480 bytes with the data of the manifest
+
+== 5. Both sides, cut by the one manifest, give the same region names ==
+locales of names/regions in the manifest: de es-MX ja sv. Region codes: 295
+names compared: 1180
+Swift with cut data against ICU4C with cut data: 0 different
+ICU4C with cut data against ICU4C with full data: 0 different

@@ -1,0 +1,218 @@
+{
+  "strategy": "additive",
+  "featureFilters": {
+    "coll_tree": {
+      "filterType": "locale",
+      "includelist": [
+        "de",
+        "sv"
+      ],
+      "includeChildren": false
+    },
+    "coll_ucadata": "include",
+    "curr_tree": {
+      "filterType": "locale",
+      "includelist": [
+        "de",
+        "fr"
+      ],
+      "includeChildren": false
+    },
+    "curr_supplemental": "include",
+    "locales_tree": {
+      "filterType": "locale",
+      "includelist": [
+        "de",
+        "de_DE",
+        "en",
+        "en_US",
+        "fr"
+      ],
+      "includeChildren": false
+    },
+    "region_tree": {
+      "filterType": "locale",
+      "includelist": [
+        "de",
+        "ja"
+      ],
+      "includeChildren": false
+    },
+    "zone_tree": {
+      "filterType": "locale",
+      "includelist": [
+        "de"
+      ],
+      "includeChildren": false
+    },
+    "misc": {
+      "includelist": [
+        "keyTypeData",
+        "langInfo",
+        "metaZones",
+        "numberingSystems",
+        "supplementalData",
+        "timezoneTypes",
+        "zoneinfo64"
+      ]
+    }
+  },
+  "resourceFilters": [
+    {
+      "categories": [
+        "coll_tree"
+      ],
+      "rules": [
+        "+/collations/default",
+        "+/collations/standard"
+      ]
+    },
+    {
+      "categories": [
+        "curr_tree"
+      ],
+      "rules": [
+        "+/Currencies",
+        "+/currencySpacing"
+      ]
+    },
+    {
+      "categories": [
+        "curr_supplemental"
+      ],
+      "rules": [
+        "+/CurrencyMeta"
+      ]
+    },
+    {
+      "categories": [
+        "locales_tree"
+      ],
+      "rules": [
+        "+/NumberElements/default",
+        "+/NumberElements/latn",
+        "+/NumberElements/minimumGroupingDigits",
+        "+/abbreviated",
+        "+/calendar/gregorian",
+        "+/contextTransforms",
+        "+/decimalFormat",
+        "+/minimumGroupingDigits"
+      ]
+    },
+    {
+      "categories": [
+        "region_tree"
+      ],
+      "rules": [
+        "+/Countries"
+      ]
+    },
+    {
+      "categories": [
+        "zone_tree"
+      ],
+      "rules": [
+        "+/zoneStrings"
+      ]
+    },
+    {
+      "categories": [
+        "misc"
+      ],
+      "files": {
+        "includelist": [
+          "keyTypeData"
+        ]
+      },
+      "rules": [
+        "+/typeMap"
+      ]
+    },
+    {
+      "categories": [
+        "misc"
+      ],
+      "files": {
+        "includelist": [
+          "langInfo"
+        ]
+      },
+      "rules": [
+        "+/likely",
+        "+/match"
+      ]
+    },
+    {
+      "categories": [
+        "misc"
+      ],
+      "files": {
+        "includelist": [
+          "metaZones"
+        ]
+      },
+      "rules": [
+        "+/mapTimezones",
+        "+/metazoneInfo"
+      ]
+    },
+    {
+      "categories": [
+        "misc"
+      ],
+      "files": {
+        "includelist": [
+          "numberingSystems"
+        ]
+      },
+      "rules": [
+        "+/numberingSystems"
+      ]
+    },
+    {
+      "categories": [
+        "misc"
+      ],
+      "files": {
+        "includelist": [
+          "supplementalData"
+        ]
+      },
+      "rules": [
+        "+/calendarData",
+        "+/calendarPreferenceData",
+        "+/weekData"
+      ]
+    },
+    {
+      "categories": [
+        "misc"
+      ],
+      "files": {
+        "includelist": [
+          "timezoneTypes"
+        ]
+      },
+      "rules": [
+        "+/timezone",
+        "+/typeMap"
+      ]
+    },
+    {
+      "categories": [
+        "misc"
+      ],
+      "files": {
+        "includelist": [
+          "zoneinfo64"
+        ]
+      },
+      "rules": [
+        "+/Names",
+        "+/Regions",
+        "+/Rules",
+        "+/Zones"
+      ]
+    }
+  ]
+}

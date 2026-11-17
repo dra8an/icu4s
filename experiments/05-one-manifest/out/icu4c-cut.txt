@@ -1,0 +1,9 @@
+ICU 80.0.1
+regions:de     Deutschland, Japan, Vereinigte Staaten, Brasilien
+regions:ja     ドイツ, 日本, アメリカ合衆国, ブラジル
+dates:de       16. November 2026 um 13:00:00 MEZ
+collate:de     Apfel < Äpfel < Ärger < Azur < Oslo < Österreich < Ypsilon < zebra < Zebra < Zypern   [U_USING_DEFAULT_WARNING]
+collate:sv     Apfel < Azur < Oslo < Ypsilon < zebra < Zebra < Zypern < Äpfel < Ärger < Österreich
+currency:fr    1 234 567,89 €   [U_USING_DEFAULT_WARNING]
+regions:sv     Tyskland, Japan, USA, Brasilien
+regions:es_MX  Alemania, Japón, Estados Unidos, Brasil

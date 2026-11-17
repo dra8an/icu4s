@@ -1,0 +1,37 @@
+{
+  "kinds": {
+    "dates/names": {
+      "keys": {
+        "calendar": [
+          "gregorian"
+        ]
+      },
+      "sources": [
+        "code"
+      ]
+    },
+    "names/regions": {
+      "sources": [
+        "code"
+      ]
+    }
+  },
+  "locales": {
+    "de": [
+      "code"
+    ],
+    "en": [
+      "localizations"
+    ],
+    "es-MX": [
+      "configuration"
+    ],
+    "ja": [
+      "localizations"
+    ],
+    "sv": [
+      "configuration"
+    ]
+  },
+  "manifest": 1
+}

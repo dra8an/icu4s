@@ -1,0 +1,107 @@
+{
+  "strategy": "additive",
+  "featureFilters": {
+    "coll_ucadata": "include",
+    "curr_supplemental": "include",
+    "misc": "include",
+    "coll_tree": {
+      "filterType": "locale",
+      "includelist": [
+        "de",
+        "sv"
+      ],
+      "includeChildren": false
+    },
+    "curr_tree": {
+      "filterType": "locale",
+      "includelist": [
+        "fr"
+      ],
+      "includeChildren": false
+    },
+    "locales_tree": {
+      "filterType": "locale",
+      "includelist": [
+        "de",
+        "en",
+        "fr"
+      ],
+      "includeChildren": false
+    },
+    "region_tree": {
+      "filterType": "locale",
+      "includelist": [
+        "de",
+        "es_MX",
+        "ja",
+        "sv"
+      ],
+      "includeChildren": false
+    },
+    "zone_tree": {
+      "filterType": "locale",
+      "includelist": [
+        "de"
+      ],
+      "includeChildren": false
+    }
+  },
+  "resourceFilters": [
+    {
+      "categories": [
+        "coll_ucadata",
+        "curr_supplemental",
+        "misc"
+      ],
+      "rules": [
+        "+/"
+      ]
+    },
+    {
+      "categories": [
+        "coll_tree"
+      ],
+      "rules": [
+        "+/collations/default",
+        "+/collations/standard"
+      ]
+    },
+    {
+      "categories": [
+        "curr_tree"
+      ],
+      "rules": [
+        "+/"
+      ]
+    },
+    {
+      "categories": [
+        "locales_tree"
+      ],
+      "rules": [
+        "+/NumberElements",
+        "+/abbreviated",
+        "+/calendar/gregorian",
+        "+/contextTransforms",
+        "+/decimalFormat",
+        "+/minimumGroupingDigits"
+      ]
+    },
+    {
+      "categories": [
+        "region_tree"
+      ],
+      "rules": [
+        "+/"
+      ]
+    },
+    {
+      "categories": [
+        "zone_tree"
+      ],
+      "rules": [
+        "+/"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "source": "recording trace.log",
+  "kinds": {
+    "collation": {
+      "category": "coll_tree",
+      "locales": [
+        "de",
+        "sv"
+      ],
+      "files": [],
+      "tables": [
+        "/collations/default",
+        "/collations/standard"
+      ]
+    },
+    "collation/ucadata": {
+      "category": "coll_ucadata",
+      "locales": [],
+      "files": [
+        "ucadata"
+      ],
+      "tables": []
+    },
+    "core/keyTypeData": {
+      "category": "misc",
+      "locales": [],
+      "files": [
+        "keyTypeData"
+      ],
+      "tables": [
+        "/typeMap"
+      ]
+    },
+    "core/langInfo": {
+      "category": "misc",
+      "locales": [],
+      "files": [
+        "langInfo"
+      ],
+      "tables": [
+        "/likely",
+        "/match"
+      ]
+    },
+    "core/metaZones": {
+      "category": "misc",
+      "locales": [],
+      "files": [
+        "metaZones"
+      ],
+      "tables": [
+        "/mapTimezones",
+        "/metazoneInfo"
+      ]
+    },
+    "core/numberingSystems": {
+      "category": "misc",
+      "locales": [],
+      "files": [
+        "numberingSystems"
+      ],
+      "tables": [
+        "/numberingSystems"
+      ]
+    },
+    "core/supplementalData": {
+      "category": "misc",
+      "locales": [],
+      "files": [
+        "supplementalData"
+      ],
+      "tables": [
+        "/calendarData",
+        "/calendarPreferenceData",
+        "/weekData"
+      ]
+    },
+    "core/timezoneTypes": {
+      "category": "misc",
+      "locales": [],
+      "files": [
+        "timezoneTypes"
+      ],
+      "tables": [
+        "/timezone",
+        "/typeMap"
+      ]
+    },
+    "core/zoneinfo64": {
+      "category": "misc",
+      "locales": [],
+      "files": [
+        "zoneinfo64"
+      ],
+      "tables": [
+        "/Names",
+        "/Regions",
+        "/Rules",
+        "/Zones"
+      ]
+    },
+    "currencies": {
+      "category": "curr_tree",
+      "locales": [
+        "de",
+        "fr"
+      ],
+      "files": [],
+      "tables": [
+        "/Currencies",
+        "/currencySpacing"
+      ]
+    },
+    "currencies/supplementalData": {
+      "category": "curr_supplemental",
+      "locales": [],
+      "files": [
+        "supplementalData"
+      ],
+      "tables": [
+        "/CurrencyMeta"
+      ]
+    },
+    "locale": {
+      "category": "locales_tree",
+      "locales": [
+        "de",
+        "de_DE",
+        "en",
+        "en_US",
+        "fr"
+      ],
+      "files": [],
+      "tables": [
+        "/NumberElements/default",
+        "/NumberElements/latn",
+        "/NumberElements/minimumGroupingDigits",
+        "/abbreviated",
+        "/calendar/gregorian",
+        "/contextTransforms",
+        "/decimalFormat",
+        "/minimumGroupingDigits"
+      ]
+    },
+    "names/regions": {
+      "category": "region_tree",
+      "locales": [
+        "de",
+        "ja"
+      ],
+      "files": [],
+      "tables": [
+        "/Countries"
+      ]
+    },
+    "zones/names": {
+      "category": "zone_tree",
+      "locales": [
+        "de"
+      ],
+      "files": [],
+      "tables": [
+        "/zoneStrings"
+      ]
+    }
+  },
+  "unknown": []
+}

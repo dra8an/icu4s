@@ -1,0 +1,14 @@
+de regions: Deutschland, Japan, Vereinigte Staaten
+de gregorian: Januar, Februar, März | So. Mo. Di. Mi. Do. Fr. Sa. | v. Chr., n. Chr.
+ja regions: ドイツ, 日本, アメリカ合衆国
+ja gregorian: 1月, 2月, 3月 | 日 月 火 水 木 金 土 | 紀元前, 西暦
+sv regions: Tyskland, Japan, USA
+sv gregorian: januari, februari, mars | sö må ti on to fr lö | f.Kr., e.Kr.
+es-MX regions: Alemania, Japón, Estados Unidos
+es-MX gregorian: enero, febrero, marzo | DO LU MA MI JU VI SA | a.C., d.C.
+de-AT regions: Deutschland, Japan, Vereinigte Staaten   [the data is not complete for this locale, used: de]
+de-AT gregorian: Januar, Februar, März | So. Mo. Di. Mi. Do. Fr. Sa. | v. Chr., n. Chr.   [the data is not complete for this locale, used: de]
+es-AR regions: Alemania, Japón, Estados Unidos   [the data is not complete for this locale, used: es-419]
+es-AR gregorian: enero, febrero, marzo | DO LU MA MI JU VI SA | a.C., d.C.   [the data is not complete for this locale, used: es-419]
+fr regions: (DE), (JP), (US)   [the data is not complete for this locale, used: und]
+fr gregorian: M01, M02, M03 | Sun Mon Tue Wed Thu Fri Sat | BCE, CE   [the data is not complete for this locale, used: und]

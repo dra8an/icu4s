@@ -1,0 +1,77 @@
+{
+  "strategy": "additive",
+  "featureFilters": {
+    "coll_tree": {
+      "filterType": "locale",
+      "includelist": [
+        "de",
+        "sv"
+      ],
+      "includeChildren": false
+    },
+    "coll_ucadata": "include",
+    "curr_tree": {
+      "filterType": "locale",
+      "includelist": [
+        "de",
+        "fr"
+      ],
+      "includeChildren": false
+    },
+    "curr_supplemental": "include",
+    "locales_tree": {
+      "filterType": "locale",
+      "includelist": [
+        "de",
+        "de_DE",
+        "en",
+        "en_US",
+        "fr"
+      ],
+      "includeChildren": false
+    },
+    "region_tree": {
+      "filterType": "locale",
+      "includelist": [
+        "de",
+        "ja"
+      ],
+      "includeChildren": false
+    },
+    "zone_tree": {
+      "filterType": "locale",
+      "includelist": [
+        "de"
+      ],
+      "includeChildren": false
+    },
+    "misc": {
+      "includelist": [
+        "keyTypeData",
+        "langInfo",
+        "metaZones",
+        "numberingSystems",
+        "supplementalData",
+        "timezoneTypes",
+        "zoneinfo64"
+      ]
+    }
+  },
+  "resourceFilters": [
+    {
+      "categories": [
+        "coll_tree",
+        "coll_ucadata",
+        "curr_supplemental",
+        "curr_tree",
+        "locales_tree",
+        "misc",
+        "region_tree",
+        "zone_tree"
+      ],
+      "rules": [
+        "+/"
+      ]
+    }
+  ]
+}

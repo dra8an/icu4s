@@ -1,0 +1,26 @@
+{
+  "kinds": {
+    "names/regions": {
+      "asked by": [
+        "code",
+        "recording"
+      ],
+      "locales": {
+        "de": [
+          "code",
+          "recording"
+        ],
+        "es-MX": [
+          "recording"
+        ],
+        "ja": [
+          "code",
+          "recording"
+        ],
+        "sv": [
+          "recording"
+        ]
+      }
+    }
+  }
+}
