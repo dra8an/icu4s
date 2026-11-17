@@ -18,7 +18,7 @@
 //     code            the data symbols in the object files of the build: a table (a kind), a locale, a calendar
 //     localizations   the .lproj folders of the package
 //     configuration   the file icu-data.json of the package:
-//                     {"locales": ["sv", ...], "keys": {"calendar": ["japanese", ...]}}
+//                     {"locales": ["sv", ...], "keys": {"calendar": ["japanese", ...], "zone": ["Europe/Berlin", ...]}}
 //
 // Files in the app package:
 //     icu-data.json             the configuration, written by a person (optional)
@@ -40,6 +40,7 @@ public struct Tool {
     // A part of the name of each function that takes an identifier at run time.
     static let runTimeLocale = "inLocaleIdentifier:"
     static let runTimeCalendar = "forCalendarIdentifier:"
+    static let runTimeZone = "zone(identifier:"
 
     public var command: String
     public var package: String
@@ -156,7 +157,10 @@ public struct Tool {
                 symbols.insert(name)
             }
         }
-        var calendars: Set<String> = []
+        var calendars: Set<String> = [], zones: Set<String> = []
+        // The time zones of the full data, by their symbols.
+        let zoneNames = (try Tool.readPack(pack)).tables["zones/rules"]?.strings ?? []
+        let zoneOfSymbol = Dictionary(uniqueKeysWithValues: zoneNames.map { (Registry.zoneSymbol($0), $0) })
         for name in symbols.sorted(by: byBytes) {
             if name == Registry.localeListSymbol { continue }   // every kind refers to the list of locales
             if name.hasPrefix(Registry.calendarFunctionPrefix) { continue }   // code of the library, not data
@@ -167,6 +171,8 @@ public struct Tool {
                 try result.add(source: "code", locales: [locale])
             } else if name.hasPrefix(Registry.calendarSymbolPrefix), let calendar = Registry.calendarOfSymbol[String(name.dropFirst(Registry.calendarSymbolPrefix.count))] {
                 calendars.insert(calendar)
+            } else if name.hasPrefix(Registry.zoneSymbolPrefix), let zone = zoneOfSymbol[String(name.dropFirst(Registry.zoneSymbolPrefix.count))] {
+                zones.insert(zone)
             } else {
                 throw Stop("the code names a data symbol that this tool does not know: \(name)")
             }
@@ -177,6 +183,7 @@ public struct Tool {
         let used = readable.split(separator: "\n").filter { $0.contains("ICU4S") }
         let runTimeLocale = used.contains { $0.contains(Tool.runTimeLocale) }
         let runTimeCalendar = used.contains { $0.contains(Tool.runTimeCalendar) }
+        let runTimeZone = used.contains { $0.contains(Tool.runTimeZone) }
 
         // Source 2: the localizations of the app.
         if let walker = FileManager.default.enumerator(atPath: package + "/Sources") {
@@ -188,7 +195,7 @@ public struct Tool {
         }
 
         // Source 3: the configuration.
-        var listedCalendars: [String] = []
+        var listedCalendars: [String] = [], listedZones: [String] = []
         let configurationPath = package + "/" + Tool.configurationFile
         if let text = try? String(contentsOfFile: configurationPath, encoding: .utf8) {
             guard case .object(let configuration) = try JSON.parse(text) else { throw Stop("\(Tool.configurationFile): must be an object") }
@@ -198,6 +205,12 @@ public struct Tool {
             if case .object(let keys)? = configuration["keys"], case .array(let items)? = keys["calendar"] {
                 listedCalendars = items.compactMap { if case .string(let name) = $0 { return name } else { return nil } }
             }
+            if case .object(let keys)? = configuration["keys"], case .array(let items)? = keys["zone"] {
+                listedZones = items.compactMap { if case .string(let name) = $0 { return name } else { return nil } }
+            }
+        }
+        for name in listedZones where name != Manifest.all && !zoneNames.contains(name) {
+            throw Stop("\(Tool.configurationFile): not a time zone: \(name)")
         }
         for name in listedCalendars where name != Manifest.all && Registry.calendars[name] == nil {
             throw Stop("\(Tool.configurationFile): not a calendar: \(name)")
@@ -214,6 +227,19 @@ public struct Tool {
             }
         }
 
+        // A time zone goes to the kinds of time zones.
+        for kind in result.kinds.keys.sorted(by: byBytes) where Registry.zoneKinds.contains(kind) {
+            if runTimeZone && listedZones.isEmpty {
+                throw Stop("the app takes a time zone at run time, and nothing says which zones to ship.\n"
+                    + "Add them to \(Tool.configurationFile), for example {\"keys\": {\"zone\": [\"Europe/Berlin\", \"Asia/Tokyo\"]}}, or use \"*\" for all zones.")
+            }
+            if !listedZones.contains(Manifest.all) {   // with "*", the kind has no list of zones: it gets all
+                var keys = result.kinds[kind]!.keys ?? [:]
+                keys["zone"] = zones.union(listedZones).sorted(by: byBytes)
+                result.kinds[kind]!.keys = keys
+            }
+        }
+
         result = try result.normalized()
         let listed = result.locales.filter { !Set($0.value).subtracting(["code"]).isEmpty }
         if runTimeLocale && listed.isEmpty {
@@ -222,6 +248,7 @@ public struct Tool {
         }
         if runTimeLocale { notes.append("the app takes locales at run time: it gets the locales of its localizations and of the configuration") }
         if runTimeCalendar { notes.append("the app takes calendars at run time: it gets the calendars of the configuration") }
+        if runTimeZone { notes.append("the app takes time zones at run time: it gets the zones of the configuration") }
         return (result, notes)
     }
 
@@ -239,6 +266,11 @@ public struct Tool {
                 request.calendars = calendars
             }
             request.numberingSystems = entry.keys?["numbering-system"]
+            if let zones = entry.keys?["zone"] {
+                let missing = zones.filter { !(full.tables["zones/rules"]?.strings.contains($0) ?? false) }
+                if !missing.isEmpty { throw Stop("the pack has no time zone \(missing.joined(separator: ", "))") }
+                request.zones = zones
+            }
             let asked = manifest.effectiveLocales(kind).keys.sorted(by: byBytes)
             if !asked.contains(Manifest.all) { request.locales = asked }
             requests[kind] = request
@@ -297,7 +329,7 @@ public struct Tool {
         var total = list.count
         report.append("\(Tool.padded("the locales", 14)) \(Tool.right(Tool.grouped(list.count), 9)) bytes (the full list: \(Tool.grouped(full.locales.bytes().count)) bytes). "
             + "\(smaller.locales.count) locales, \(helpers) of them helper records")
-        var localeAnchors: Set<String> = ["und"], calendarAnchors: Set<String> = []
+        var localeAnchors: Set<String> = ["und"], calendarAnchors: Set<String> = [], zoneAnchors: [String] = []
         for kind in smaller.tables.keys.sorted(by: byBytes) {
             let table = smaller.tables[kind]!
             let data = try table.bytes(smaller.locales)
@@ -306,13 +338,17 @@ public struct Tool {
             let file = String(symbol.dropFirst("icu4s_".count).dropLast("_v1".count))
             try Tool.write(Tool.cArray(symbol, data), target + "/\(file).c")
             let withEntries = table.entries.keys.sorted(by: byBytes)
-            localeAnchors.formUnion(withEntries)
+            if Manifest.localeDependent(kind) { localeAnchors.formUnion(withEntries) }
             var line = "\(Tool.padded(kind, 14)) \(Tool.right(Tool.grouped(data.count), 9)) bytes (the full table: \(Tool.grouped(try full.tables[kind]!.bytes(full.locales).count)) bytes). "
                 + "Locales with data: \(withEntries.count <= 12 ? withEntries.joined(separator: " ") : String(withEntries.count))."
             if Tool.hasCalendars(kind) {
                 let names = table.calendars.map { Registry.calendarNames[$0]! }.sorted(by: byBytes)
                 calendarAnchors.formUnion(names)
                 line += " Calendars: \(names.count < full.tables[kind]!.calendars.count ? names.joined(separator: " ") : "all \(names.count)")."
+            }
+            if kind == "zones/rules" {
+                zoneAnchors = table.strings
+                line += " Zones: \(table.strings.count < full.tables[kind]!.strings.count ? String(table.strings.count) : "all \(table.strings.count)")."
             }
             report.append(line)
         }
@@ -328,6 +364,11 @@ public struct Tool {
             anchors += "const char \(Registry.calendarSymbolPrefix)\(name.split(separator: "-").joined(separator: "_"))[] = \"\(name)\";\n"
         }
         try Tool.write(anchors, target + "/calendars.c")
+        anchors = Tool.note
+        for name in zoneAnchors {
+            anchors += "const char \(Registry.zoneSymbolPrefix)\(Registry.zoneSymbol(name))[] = \"\(name)\";\n"
+        }
+        try Tool.write(anchors, target + "/zones.c")
         return report
     }
 

@@ -3,6 +3,7 @@
 // (its classes OlsonTimeZone and SimpleTimeZone), so the offsets are the same.
 
 extension ICUTimeZones: @unchecked @retroactive Sendable {}
+extension ICUTimeZoneIdentifier: @unchecked @retroactive Sendable {}
 
 /// A time zone, for example "Europe/Berlin".
 public struct ICUTimeZone: Sendable {
@@ -154,8 +155,25 @@ public struct ICUTimeZone: Sendable {
 }
 
 extension ICUTimeZones {
+    // The 2 public functions both call `resolve`, which is internal, so the object files of an app show
+    // which of them the app uses: a zone that is known only at run time needs a list of the zones to ship.
+
+    /// A time zone that the code names, for example `.europe_berlin`.
+    public func zone(_ identifier: ICUTimeZoneIdentifier) -> ICUTimeZone {
+        let name = String(cString: identifier.identifier)
+        guard let zone = resolve(name) else {
+            // The app linked the anchor of the zone, so its data target says that it has the zone.
+            preconditionFailure("the data tables of the time zones do not have the zone \(name)")
+        }
+        return zone
+    }
+
     /// A time zone by its identifier, known only at run time. nil when the data does not have the zone.
     public func zone(identifier: String) -> ICUTimeZone? {
+        resolve(identifier)
+    }
+
+    func resolve(_ identifier: String) -> ICUTimeZone? {
         let table = TableReader(table: self.rules, locales: self.locales, kind: 5, name: "zones/rules")
         guard table.section != 0, let root = table.locales.locale("und".utf8) else { return nil }
         let names = StringList(bytes: table.bytes, at: table.section)

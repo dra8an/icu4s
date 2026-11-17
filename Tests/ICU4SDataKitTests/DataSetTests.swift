@@ -80,7 +80,8 @@ struct CutCase: Sendable, CustomStringConvertible {
     var description: String {
         requests.keys.sorted().map { kind in
             let request = requests[kind]!
-            let calendars = request.calendars.map { $0.count == 19 ? "all calendars" : $0.joined(separator: " ") } ?? ""
+            let calendars = (request.calendars.map { $0.count == 19 ? "all calendars" : $0.joined(separator: " ") } ?? "")
+                + (request.zones.map { " zones: " + $0.joined(separator: " ") } ?? "")
             return "\(kind): \(request.locales.map { $0.isEmpty ? "root only" : $0.joined(separator: " ") } ?? "all locales") \(calendars)"
         }.joined(separator: " | ")
     }
@@ -92,7 +93,7 @@ let cutCases: [CutCase] = {
     return items.map { item in
         var one = CutCase()
         for (kind, value) in item["requests"] as! [String: [String: Any]] {
-            one.requests[kind] = CutRequest(locales: value["locales"] as? [String], calendars: value["calendars"] as? [String])
+            one.requests[kind] = CutRequest(locales: value["locales"] as? [String], calendars: value["calendars"] as? [String], zones: value["zones"] as? [String])
         }
         one.list = item["list"] as! Int
         one.helpers = item["helpers"] as! Int
@@ -128,6 +129,9 @@ let five = ["de", "en", "ja", "sv", "es-MX"]
                 // Every set and every item of the calendars of the cut (all calendars: every third locale below).
                 let calendars = one.requests[kind]!.calendars ?? Registry.calendars.keys.sorted()
                 keys = groups(calendars).flatMap { group in table.items(group).map { group << 16 | $0 } } + (kind == "dates/names" ? [0] : [])
+            } else if Registry.zoneKinds.contains(kind) {
+                // The keys of a cut have other numbers than the keys of the full table: the zones are compared in another test.
+                keys = []
             } else if kind == "numbers" {
                 // What belongs to the locale. The digits of a system are in root, and a cut keeps only the systems in use.
                 keys = Set(table.entries.values.flatMap(\.keys)).filter { $0 >> 24 == 0 }.sorted()

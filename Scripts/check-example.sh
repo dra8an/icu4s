@@ -83,3 +83,29 @@ sed -i '' 's|dependencies: \[.product(name: "ICU4S", package: "icu4s"), "DemoApp
 build work/HebrewApp
 work/HebrewApp/.build/release/DemoApp | tail -1
 echo "the app: $(stat -f%z work/HebrewApp/.build/release/DemoApp) bytes"
+
+echo; echo "== 8. An app that takes a time zone at run time =="
+copy_app ZoneApp
+cat >> work/ZoneApp/Sources/DemoApp/main.swift <<'SWIFT'
+let formatter = ICUDateFormat.tables.formatter(pattern: "HH:mm zzzz", calendar: .gregorian, inLocaleIdentifier: "ja")
+for identifier in ["Asia/Tokyo", "America/New_York"] {
+    if let zone = ICUTimeZones.table.zone(identifier: identifier) {
+        print("\(identifier): \(formatter.format(secondsSince1970: moment, in: zone))")
+    } else {
+        print("\(identifier): the data does not have this time zone")
+    }
+}
+SWIFT
+echo "-- with no list of zones"
+tool work/ZoneApp update; echo "exit code: $?"
+echo "-- with a list in the configuration: Asia/Tokyo"
+echo '{"locales": ["sv", "es-MX"], "keys": {"zone": ["Asia/Tokyo"]}}' > work/ZoneApp/icu-data.json
+tool work/ZoneApp update | grep -E '^  [+~]|^data: zones|in total' | cut -c1-200
+build work/ZoneApp
+work/ZoneApp/.build/release/DemoApp | tail -2
+echo "-- with all zones asked for in the configuration"
+echo '{"locales": ["sv", "es-MX"], "keys": {"zone": ["*"]}}' > work/ZoneApp/icu-data.json
+tool work/ZoneApp update | grep -E '^  [+~]|^data: zones|in total' | cut -c1-200
+build work/ZoneApp
+work/ZoneApp/.build/release/DemoApp | tail -2
+echo "the app: $(stat -f%z work/ZoneApp/.build/release/DemoApp) bytes"

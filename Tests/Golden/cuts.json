@@ -15,7 +15,8 @@
      "ja",
      "sv",
      "es-MX"
-    ]
+    ],
+    "zones": null
    },
    "names/regions": {
     "calendars": null,
@@ -25,7 +26,8 @@
      "ja",
      "sv",
      "es-MX"
-    ]
+    ],
+    "zones": null
    }
   },
   "tables": {
@@ -46,13 +48,15 @@
     ],
     "locales": [
      "ja"
-    ]
+    ],
+    "zones": null
    },
    "names/regions": {
     "calendars": null,
     "locales": [
      "ja"
-    ]
+    ],
+    "zones": null
    }
   },
   "tables": {
@@ -74,14 +78,16 @@
     "locales": [
      "ar",
      "he"
-    ]
+    ],
+    "zones": null
    },
    "names/regions": {
     "calendars": null,
     "locales": [
      "ar",
      "he"
-    ]
+    ],
+    "zones": null
    }
   },
   "tables": {
@@ -102,13 +108,15 @@
     ],
     "locales": [
      "zh-Hant-HK"
-    ]
+    ],
+    "zones": null
    },
    "names/regions": {
     "calendars": null,
     "locales": [
      "zh-Hant-HK"
-    ]
+    ],
+    "zones": null
    }
   },
   "tables": {
@@ -130,7 +138,8 @@
      "th",
      "en-GB",
      "es-419"
-    ]
+    ],
+    "zones": null
    },
    "names/regions": {
     "calendars": null,
@@ -138,7 +147,8 @@
      "th",
      "en-GB",
      "es-419"
-    ]
+    ],
+    "zones": null
    }
   },
   "tables": {
@@ -177,14 +187,16 @@
     "locales": [
      "de",
      "ja"
-    ]
+    ],
+    "zones": null
    },
    "names/regions": {
     "calendars": null,
     "locales": [
      "de",
      "ja"
-    ]
+    ],
+    "zones": null
    }
   },
   "tables": {
@@ -202,11 +214,13 @@
     "calendars": [
      "gregorian"
     ],
-    "locales": []
+    "locales": [],
+    "zones": null
    },
    "names/regions": {
     "calendars": null,
-    "locales": []
+    "locales": [],
+    "zones": null
    }
   },
   "tables": {
@@ -227,7 +241,8 @@
     "locales": [
      "ja",
      "pt-PT"
-    ]
+    ],
+    "zones": null
    },
    "names/regions": {
     "calendars": null,
@@ -235,7 +250,8 @@
      "de",
      "fr",
      "es-AR"
-    ]
+    ],
+    "zones": null
    }
   },
   "tables": {
@@ -256,13 +272,15 @@
     "locales": [
      "en-GB",
      "de-CH"
-    ]
+    ],
+    "zones": null
    },
    "names/regions": {
     "calendars": null,
     "locales": [
      "en"
-    ]
+    ],
+    "zones": null
    }
   },
   "tables": {
@@ -286,7 +304,8 @@
      "ja",
      "sv",
      "es-MX"
-    ]
+    ],
+    "zones": null
    },
    "dates/patterns": {
     "calendars": [
@@ -298,7 +317,8 @@
      "ja",
      "sv",
      "es-MX"
-    ]
+    ],
+    "zones": null
    },
    "numbers": {
     "calendars": null,
@@ -308,7 +328,8 @@
      "ja",
      "sv",
      "es-MX"
-    ]
+    ],
+    "zones": null
    }
   },
   "tables": {
@@ -329,7 +350,8 @@
     ],
     "locales": [
      "de"
-    ]
+    ],
+    "zones": null
    },
    "dates/patterns": {
     "calendars": [
@@ -337,13 +359,15 @@
     ],
     "locales": [
      "de"
-    ]
+    ],
+    "zones": null
    },
    "numbers": {
     "calendars": null,
     "locales": [
      "de"
-    ]
+    ],
+    "zones": null
    }
   },
   "tables": {
@@ -368,7 +392,8 @@
      "ar-EG",
      "he",
      "th"
-    ]
+    ],
+    "zones": null
    },
    "dates/patterns": {
     "calendars": [
@@ -380,7 +405,8 @@
      "ar-EG",
      "he",
      "th"
-    ]
+    ],
+    "zones": null
    },
    "numbers": {
     "calendars": null,
@@ -388,7 +414,8 @@
      "ar-EG",
      "he",
      "th"
-    ]
+    ],
+    "zones": null
    }
   },
   "tables": {
@@ -411,7 +438,8 @@
     "locales": [
      "zh-Hant-TW",
      "haw"
-    ]
+    ],
+    "zones": null
    },
    "dates/patterns": {
     "calendars": [
@@ -421,14 +449,16 @@
     "locales": [
      "zh-Hant-TW",
      "haw"
-    ]
+    ],
+    "zones": null
    },
    "numbers": {
     "calendars": null,
     "locales": [
      "zh-Hant-TW",
      "haw"
-    ]
+    ],
+    "zones": null
    }
   },
   "tables": {
@@ -450,7 +480,8 @@
     "locales": [
      "en-US-posix",
      "fr-ML"
-    ]
+    ],
+    "zones": null
    },
    "dates/patterns": {
     "calendars": [
@@ -459,20 +490,23 @@
     "locales": [
      "en-US-posix",
      "fr-ML"
-    ]
+    ],
+    "zones": null
    },
    "names/regions": {
     "calendars": null,
     "locales": [
      "sv"
-    ]
+    ],
+    "zones": null
    },
    "numbers": {
     "calendars": null,
     "locales": [
      "en-US-posix",
      "fr-ML"
-    ]
+    ],
+    "zones": null
    }
   },
   "tables": {
@@ -480,6 +514,248 @@
    "dates/patterns": 4650,
    "names/regions": 5440,
    "numbers": 329
+  }
+ },
+ {
+  "crc": 1620839321,
+  "helpers": 7,
+  "list": 120,
+  "locales": 9,
+  "requests": {
+   "dates/names": {
+    "calendars": [
+     "gregorian"
+    ],
+    "locales": [
+     "de"
+    ],
+    "zones": null
+   },
+   "dates/patterns": {
+    "calendars": [
+     "gregorian"
+    ],
+    "locales": [
+     "de"
+    ],
+    "zones": null
+   },
+   "numbers": {
+    "calendars": null,
+    "locales": [
+     "de"
+    ],
+    "zones": null
+   },
+   "zones/names": {
+    "calendars": null,
+    "locales": [
+     "de"
+    ],
+    "zones": [
+     "Europe/Berlin"
+    ]
+   },
+   "zones/rules": {
+    "calendars": null,
+    "locales": [],
+    "zones": [
+     "Europe/Berlin"
+    ]
+   }
+  },
+  "tables": {
+   "dates/names": 2143,
+   "dates/patterns": 3613,
+   "numbers": 297,
+   "zones/names": 1115,
+   "zones/rules": 514
+  }
+ },
+ {
+  "crc": 3447294859,
+  "helpers": 51,
+  "list": 616,
+  "locales": 59,
+  "requests": {
+   "dates/names": {
+    "calendars": [
+     "gregorian"
+    ],
+    "locales": [
+     "de",
+     "en",
+     "ja",
+     "sv",
+     "es-MX"
+    ],
+    "zones": null
+   },
+   "dates/patterns": {
+    "calendars": [
+     "gregorian"
+    ],
+    "locales": [
+     "de",
+     "en",
+     "ja",
+     "sv",
+     "es-MX"
+    ],
+    "zones": null
+   },
+   "numbers": {
+    "calendars": null,
+    "locales": [
+     "de",
+     "en",
+     "ja",
+     "sv",
+     "es-MX"
+    ],
+    "zones": null
+   },
+   "zones/names": {
+    "calendars": null,
+    "locales": [
+     "de",
+     "en",
+     "ja",
+     "sv",
+     "es-MX"
+    ],
+    "zones": [
+     "Asia/Kolkata",
+     "US/Pacific",
+     "Europe/Busingen",
+     "UTC",
+     "America/Indiana/Knox"
+    ]
+   },
+   "zones/rules": {
+    "calendars": null,
+    "locales": [],
+    "zones": [
+     "Asia/Kolkata",
+     "US/Pacific",
+     "Europe/Busingen",
+     "UTC",
+     "America/Indiana/Knox"
+    ]
+   }
+  },
+  "tables": {
+   "dates/names": 7872,
+   "dates/patterns": 7907,
+   "numbers": 449,
+   "zones/names": 5269,
+   "zones/rules": 1987
+  }
+ },
+ {
+  "crc": 2728508411,
+  "helpers": 123,
+  "list": 1316,
+  "locales": 128,
+  "requests": {
+   "dates/names": {
+    "calendars": [
+     "gregorian"
+    ],
+    "locales": [
+     "en-GB",
+     "ja"
+    ],
+    "zones": null
+   },
+   "dates/patterns": {
+    "calendars": [
+     "gregorian"
+    ],
+    "locales": [
+     "en-GB",
+     "ja"
+    ],
+    "zones": null
+   },
+   "numbers": {
+    "calendars": null,
+    "locales": [
+     "en-GB",
+     "ja"
+    ],
+    "zones": null
+   },
+   "zones/names": {
+    "calendars": null,
+    "locales": [
+     "en-GB",
+     "ja"
+    ],
+    "zones": null
+   },
+   "zones/rules": {
+    "calendars": null,
+    "locales": [],
+    "zones": null
+   }
+  },
+  "tables": {
+   "dates/names": 3814,
+   "dates/patterns": 5789,
+   "numbers": 312,
+   "zones/names": 77871,
+   "zones/rules": 131028
+  }
+ },
+ {
+  "crc": 1726268112,
+  "helpers": 0,
+  "list": 9084,
+  "locales": 907,
+  "requests": {
+   "dates/names": {
+    "calendars": [
+     "gregorian"
+    ],
+    "locales": null,
+    "zones": null
+   },
+   "dates/patterns": {
+    "calendars": [
+     "gregorian"
+    ],
+    "locales": null,
+    "zones": null
+   },
+   "numbers": {
+    "calendars": null,
+    "locales": null,
+    "zones": null
+   },
+   "zones/names": {
+    "calendars": null,
+    "locales": null,
+    "zones": [
+     "Europe/Berlin",
+     "America/New_York"
+    ]
+   },
+   "zones/rules": {
+    "calendars": null,
+    "locales": [],
+    "zones": [
+     "Europe/Berlin",
+     "America/New_York"
+    ]
+   }
+  },
+  "tables": {
+   "dates/names": 305930,
+   "dates/patterns": 117692,
+   "numbers": 13835,
+   "zones/names": 73703,
+   "zones/rules": 1512
   }
  },
  {
@@ -492,21 +768,25 @@
     "calendars": [
      "gregorian"
     ],
-    "locales": null
+    "locales": null,
+    "zones": null
    },
    "dates/patterns": {
     "calendars": [
      "gregorian"
     ],
-    "locales": null
+    "locales": null,
+    "zones": null
    },
    "names/regions": {
     "calendars": null,
-    "locales": null
+    "locales": null,
+    "zones": null
    },
    "numbers": {
     "calendars": null,
-    "locales": null
+    "locales": null,
+    "zones": null
    }
   },
   "tables": {
@@ -524,19 +804,23 @@
   "requests": {
    "dates/names": {
     "calendars": null,
-    "locales": null
+    "locales": null,
+    "zones": null
    },
    "dates/patterns": {
     "calendars": null,
-    "locales": null
+    "locales": null,
+    "zones": null
    },
    "names/regions": {
     "calendars": null,
-    "locales": null
+    "locales": null,
+    "zones": null
    },
    "numbers": {
     "calendars": null,
-    "locales": null
+    "locales": null,
+    "zones": null
    }
   },
   "tables": {

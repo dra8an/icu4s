@@ -32,6 +32,7 @@ from kind_zone_rules import ZoneRules         # noqa: E402
 LOCALE_LIST_SYMBOL = "icu4s_locales_v1"
 LOCALE_SYMBOL = "icu4s_locale_"
 CALENDAR_SYMBOL = "icu4s_calendar_"
+ZONE_SYMBOL = "icu4s_zone_"
 CALENDAR_FUNCTION = "icu4s_fields_"    # code of the library, not data: the function of a calendar
 # kind -> symbol
 SYMBOLS = {
@@ -78,6 +79,23 @@ def info_of(data):
     print("  %-16s %55s %9s bytes" % ("in total", "", format(total, ",")))
 
 
+def zone_symbol(identifier):
+    """The symbol of a time zone, without the prefix: "Europe/Berlin" gives "Europe_Berlin", "Etc/GMT+5" gives
+    "Etc_GMT_plus_5", "Etc/GMT-5" gives "Etc_GMT_minus_5". The tool has the same rule (Registry.zoneSymbol)."""
+    out = ""
+    for index, character in enumerate(identifier):
+        digit_next = index + 1 < len(identifier) and identifier[index + 1].isdigit()
+        if character == "+":
+            out += "_plus_"
+        elif character == "-" and digit_next and identifier[max(0, index - 3):index] == "GMT":
+            out += "_minus_"
+        elif character in "/-":
+            out += "_"
+        else:
+            out += character
+    return out
+
+
 def swift_member(text):
     """de-AT gives de_AT. islamic-umalqura gives islamicUmalqura."""
     if text in tables.CALENDARS:
@@ -122,6 +140,18 @@ def header(args):
         out.append("extern void %s(double, int32_t, icu4s_date_fields * _Nonnull);" % function)
         out.append("static inline icu4s_calendar %s_value(void) ICU4S_NAME(\"getter:ICUCalendarIdentifier.%s()\") { icu4s_calendar value = { %s, %s }; return value; }"
                    % (symbol, swift_member(name), symbol, function))
+    if "zones/rules" in full.tables:
+        zones = full.tables["zones/rules"].strings
+        symbols = {zone_symbol(zone) for zone in zones}
+        if len(symbols) != len(zones) or len({symbol.lower() for symbol in symbols}) != len(zones):
+            sys.exit("2 time zones have the same symbol or the same Swift name")
+        out += ["", "// The time zones: the values of the key \"zone\".",
+                "typedef struct ICU4S_NAME(\"ICUTimeZoneIdentifier\") icu4s_zone { const char * _Nonnull identifier; } icu4s_zone;"]
+        for zone in zones:
+            symbol = ZONE_SYMBOL + zone_symbol(zone)
+            out.append("extern const char %s[];" % symbol)
+            out.append("static inline icu4s_zone %s_value(void) ICU4S_NAME(\"getter:ICUTimeZoneIdentifier.%s()\") { icu4s_zone value = { %s }; return value; }"
+                       % (symbol, zone_symbol(zone).lower(), symbol))
     out += ["", "// The locales.",
             "typedef struct ICU4S_NAME(\"ICULocale\") icu4s_locale { const char * _Nonnull identifier; } icu4s_locale;"]
     for locale in locales:

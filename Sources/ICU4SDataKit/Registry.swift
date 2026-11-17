@@ -20,6 +20,26 @@ public enum Registry {
         "zones/rules": "icu4s_zones_rules_v1",
         "zones/names": "icu4s_zones_names_v1",
     ]
+    /// The kinds that a cut can limit to some time zones.
+    public static let zoneKinds: Set<String> = ["zones/rules", "zones/names"]
+    public static let zoneSymbolPrefix = "icu4s_zone_"
+
+    /// The symbol of a time zone, without the prefix: "Europe/Berlin" gives "Europe_Berlin", "Etc/GMT+5" gives
+    /// "Etc_GMT_plus_5", "Etc/GMT-5" gives "Etc_GMT_minus_5". The data build has the same rule (DataBuild/build.py).
+    public static func zoneSymbol(_ identifier: String) -> String {
+        var out = ""
+        let scalars = Array(identifier.unicodeScalars)
+        for (index, scalar) in scalars.enumerated() {
+            let digitNext = index + 1 < scalars.count && scalars[index + 1].value >= 48 && scalars[index + 1].value <= 57
+            let afterGMT = index >= 3 && String(String.UnicodeScalarView(scalars[(index - 3)..<index])) == "GMT"
+            if scalar == "+" { out += "_plus_" }
+            else if scalar == "-" && digitNext && afterGMT { out += "_minus_" }
+            else if scalar == "/" || scalar == "-" { out += "_" }
+            else { out.unicodeScalars.append(scalar) }
+        }
+        return out
+    }
+
     /// The kinds whose keys start with a calendar and a set, and that have the fallbacks of root.
     public static let calendarKinds: Set<String> = ["dates/names", "dates/patterns"]
     public static let symbolKinds: [String: String] = Dictionary(uniqueKeysWithValues: kindSymbols.map { ($1, $0) })

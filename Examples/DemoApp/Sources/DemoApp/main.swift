@@ -1,5 +1,6 @@
-// The demo app. Its code names one locale, .de, and one calendar, .gregorian. It is
-// localized in English and Japanese. Each argument is one more locale, known only at run time.
+// The demo app. Its code names one locale, .de, one calendar, .gregorian, and one time zone,
+// .europe_berlin. It is localized in English and Japanese. Each argument is one more locale,
+// known only at run time.
 
 import ICU4S
 
@@ -22,14 +23,16 @@ func show(_ names: CalendarNames) {
     print("\(names.requestedLocale) \(names.calendar): \(months) | \(days) | \(eras)\(note(names.isComplete, names.locale))")
 }
 
+let berlin = ICUTimeZones.table.zone(.europe_berlin)
+
 func show(_ formatter: ICUDateFormatter) {
-    print("\(formatter.requestedLocale) date: \(formatter.format(secondsSince1970: moment))\(formatter.isComplete ? "" : "   [the data is not complete for this locale]")")
+    print("\(formatter.requestedLocale) date: \(formatter.format(secondsSince1970: moment, in: berlin))\(formatter.isComplete ? "" : "   [the data is not complete for this locale]")")
 }
 
 show(ICUDisplayNames.regions.names(in: .de))
 show(ICUDateNames.table.names(for: .gregorian, in: .de))
-show(ICUDateFormat.tables.formatter(date: .full, time: .short, calendar: .gregorian, in: .de))
+show(ICUDateFormat.tables.formatter(date: .full, time: .full, calendar: .gregorian, in: .de))
 for identifier in CommandLine.arguments.dropFirst() {
     show(ICUDisplayNames.regions.names(inLocaleIdentifier: identifier))
-    show(ICUDateFormat.tables.formatter(date: .full, time: .short, calendar: .gregorian, inLocaleIdentifier: identifier))
+    show(ICUDateFormat.tables.formatter(date: .full, time: .full, calendar: .gregorian, inLocaleIdentifier: identifier))
 }

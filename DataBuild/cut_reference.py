@@ -18,8 +18,16 @@ FIVE = ["de", "en", "ja", "sv", "es-MX"]
 DATES = ["dates/names", "dates/patterns", "numbers"]
 
 
-def request(locales, calendars=None):
-    return {"locales": locales, "calendars": calendars}
+def request(locales, calendars=None, zones=None):
+    return {"locales": locales, "calendars": calendars, "zones": zones}
+
+
+def with_zones(locales, zones):
+    """Date formatting with time zones: 5 kinds."""
+    result = formatting(locales, ["gregorian"])
+    result["zones/rules"] = request([], zones=zones)
+    result["zones/names"] = request(locales, zones=zones)
+    return result
 
 
 def names(regions, dates, calendars):
@@ -49,6 +57,11 @@ CUTS = [
     formatting(["ar-EG", "he", "th"], ["gregorian", "hebrew", "buddhist"]),
     formatting(["zh-Hant-TW", "haw"], ["gregorian", "chinese"]),
     dict(formatting(["en-US-posix", "fr-ML"], ["gregorian"]), **{"names/regions": request(["sv"])}),
+    # Time zones: one zone, an alias, some zones, all zones.
+    with_zones(["de"], ["Europe/Berlin"]),
+    with_zones(FIVE, ["Asia/Kolkata", "US/Pacific", "Europe/Busingen", "UTC", "America/Indiana/Knox"]),
+    with_zones(["en-GB", "ja"], None),
+    with_zones(None, ["Europe/Berlin", "America/New_York"]),
     # All 4 kinds, all locales, one calendar. And everything.
     dict(formatting(None, ["gregorian"]), **{"names/regions": request(None)}),
     dict(formatting(None, None), **{"names/regions": request(None)}),

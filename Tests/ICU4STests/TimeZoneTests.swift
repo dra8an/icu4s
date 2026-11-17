@@ -3,6 +3,7 @@
 import Foundation
 import Testing
 @testable import ICU4S
+import ICU4SDataKit
 import ICU4STestSupport
 
 @Suite struct TimeZoneTests {
@@ -143,5 +144,38 @@ import ICU4STestSupport
         }
         #expect(same > 2000)
         #expect(different.isEmpty, "\(different.prefix(2))")
+    }
+}
+
+@Suite struct TimeZoneCutTests {
+    /// A cut to some zones: a kept zone formats as with the full data, in the kept locales. Another zone is not there.
+    @Test func theLibraryOnACutToZones() throws {
+        let locales = ["de", "ja", "en-GB"]
+        let zones = ["Asia/Kolkata", "US/Pacific", "Europe/Busingen", "UTC", "America/Indiana/Knox"]
+        let cutSet = full.data.cut([
+            "dates/names": CutRequest(locales: locales, calendars: ["gregorian"]),
+            "dates/patterns": CutRequest(locales: locales, calendars: ["gregorian"]),
+            "numbers": CutRequest(locales: locales),
+            "zones/rules": CutRequest(locales: [], zones: zones),
+            "zones/names": CutRequest(locales: locales, zones: zones),
+        ]).data
+        let cut = try LoadedData(cutSet)
+        // The identifiers that the cut has: the zones, and the zones that have the rules of the aliases.
+        #expect(cut.timeZones.identifiers == ["America/Indiana/Knox", "America/Los_Angeles", "Asia/Kolkata", "Etc/UTC", "Europe/Busingen", "Europe/Zurich", "US/Pacific", "UTC"])
+        #expect(cut.timeZones.zone(identifier: "Europe/Berlin") == nil)
+        let pattern = "y-MM-dd HH:mm z | zzzz | ZZZZ | O | XXX | V | VV | VVV"
+        var compared = 0
+        for locale in locales {
+            let small = try #require(cut.dateFormat.formatter(pattern: pattern, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: locale))
+            let whole = try #require(full.dateFormat.formatter(pattern: pattern, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: locale))
+            for identifier in zones {
+                let smallZone = try #require(cut.timeZones.zone(identifier: identifier)), wholeZone = try #require(full.timeZones.zone(identifier: identifier))
+                for when in [seconds(2024, 1, 5, 9, 7), seconds(2024, 7, 14, 12), seconds(1991, 10, 27, 8), seconds(1900, 6, 15), seconds(2090, 7, 1)] {
+                    #expect(small.format(secondsSince1970: when, in: smallZone) == whole.format(secondsSince1970: when, in: wholeZone), "\(locale) \(identifier)")
+                    compared += 1
+                }
+            }
+        }
+        #expect(compared == 75)
     }
 }

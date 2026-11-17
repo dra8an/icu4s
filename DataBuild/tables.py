@@ -144,6 +144,8 @@ NO_PARENT = 0xFFFF
 KIND_CODES = {"names/regions": 1, "dates/names": 2, "numbers": 3, "dates/patterns": 4, "zones/rules": 5, "zones/names": 6}
 KIND_NAMES = {code: name for name, code in KIND_CODES.items()}
 KEY_SIZES = {"names/regions": 2, "dates/names": 4, "numbers": 4, "dates/patterns": 4, "zones/rules": 4, "zones/names": 4}
+# The kinds that a cut can limit to some time zones.
+ZONE_KINDS = {"zones/rules", "zones/names"}
 # The kinds whose values are bytes, not text.
 BINARY_KINDS = {"zones/rules"}
 # The kinds whose keys start with a calendar and a set, and that have the fallbacks of root.
@@ -363,6 +365,46 @@ class Table:
                 result.entries[locale] = left
         return result
 
+    def cut_zones(self, asked):
+        """zones/rules and zones/names: the table with these zones, what they need, and nothing of the other zones.
+
+        zones/rules: an alias needs the zone that has its rules.
+        zones/names: a zone needs its identifier of CLDR, and the metazones that it is in at any time.
+        The strings of the section are only what is kept, so the items of the keys get new numbers.
+        """
+        index = {name: i for i, name in enumerate(self.strings)}
+        root = self.entries.get("und", {})
+        keep = {name for name in asked if name in index}
+        if self.kind == "zones/rules":
+            for name in list(keep):
+                alias = root.get(1 << 16 | index[name])
+                if alias is not None:
+                    keep.add(self.strings[int(alias)])
+        else:
+            for name in list(keep):
+                if 15 << 16 | index[name] in root:
+                    keep.add(root[15 << 16 | index[name]])
+            for name in list(keep):
+                for period in root.get(14 << 16 | index[name], "").split(";"):
+                    if period and "+" + period.split(",")[0] in index:
+                        keep.add("+" + period.split(",")[0])
+        result = Table(self.kind)
+        result.strings = sorted(keep, key=lambda name: name.encode("utf-8"))
+        new_index = {index[name]: i for i, name in enumerate(result.strings)}
+        for locale, entries in self.entries.items():
+            left = {}
+            for key, text in entries.items():
+                a_set, item = key >> 16, key & 0xFFFF
+                if self.kind == "zones/names" and a_set == 0:
+                    left[key] = text                      # the formats of the locale
+                elif item in new_index:
+                    if self.kind == "zones/rules" and a_set == 1:
+                        text = str(new_index[int(text)]).encode("ascii")   # an alias: the new number of its zone
+                    left[a_set << 16 | new_index[item]] = text
+            if left:
+                result.entries[locale] = left
+        return result
+
     def section(self):
         out = bytearray()
         if self.kind in CALENDAR_KINDS:
@@ -506,6 +548,7 @@ class DataSet:
         """The data set with only what the requests ask for.
 
         requests: kind -> {"locales": a list, or None for all; "calendars": a list, or None for all;
+                           "zones": a list of time zones, or None for all;
                            "systems": for the kind numbers, more numbering systems to ship}
 
         The list of the result has the locales that a table keeps, and helper records. A helper
@@ -529,6 +572,8 @@ class DataSet:
             table = self.tables[kind]
             if request.get("calendars") is not None and kind in CALENDAR_KINDS:
                 table = table.cut_calendars(request["calendars"])
+            if request.get("zones") is not None and kind in ZONE_KINDS:
+                table = table.cut_zones(request["zones"])
             by_key[kind] = table
             if request.get("locales") is None:
                 kept[kind] = set(full.parents)

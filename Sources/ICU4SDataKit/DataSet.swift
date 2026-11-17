@@ -171,6 +171,53 @@ public struct Table: Equatable, Sendable {
         return result
     }
 
+    /// zones/rules and zones/names: the table with these zones, what they need, and nothing of the other zones.
+    ///
+    /// zones/rules: an alias needs the zone that has its rules. zones/names: a zone needs its identifier of
+    /// CLDR, and the metazones that it is in at any time. The strings of the section are only what is kept,
+    /// so the items of the keys get new numbers.
+    public func cutZones(_ asked: [String]) -> Table {
+        let index = Dictionary(uniqueKeysWithValues: strings.enumerated().map { ($1, $0) })
+        let root = entries["und"] ?? [:]
+        func text(_ key: Int) -> String? { root[key].map { String(decoding: $0, as: UTF8.self) } }
+        var keep = Set(asked.filter { index[$0] != nil })
+        if kind == "zones/rules" {
+            for name in keep {
+                if let alias = text(1 << 16 | index[name]!), let target = Int(alias) { keep.insert(strings[target]) }
+            }
+        } else {
+            for name in keep {
+                if let canonical = text(15 << 16 | index[name]!) { keep.insert(canonical) }
+            }
+            for name in keep {
+                for period in (text(14 << 16 | index[name]!) ?? "").split(separator: ";") {
+                    let metazone = "+" + (period.split(separator: ",", omittingEmptySubsequences: false).first ?? "")
+                    if index[metazone] != nil { keep.insert(metazone) }
+                }
+            }
+        }
+        var result = Table(kind: kind)
+        result.strings = keep.sorted(by: byBytes)
+        let newIndex = Dictionary(uniqueKeysWithValues: result.strings.enumerated().map { (index[$1]!, $0) })
+        for (locale, own) in entries {
+            var left: [Int: [UInt8]] = [:]
+            for (key, value) in own {
+                let set = key >> 16, item = key & 0xFFFF
+                if kind == "zones/names" && set == 0 {
+                    left[key] = value                      // the formats of the locale
+                } else if let renumbered = newIndex[item] {
+                    var value = value
+                    if kind == "zones/rules" && set == 1, let target = Int(String(decoding: value, as: UTF8.self)) {
+                        value = Array(String(newIndex[target]!).utf8)   // an alias: the new number of its zone
+                    }
+                    left[set << 16 | renumbered] = value
+                }
+            }
+            if !left.isEmpty { result.entries[locale] = left }
+        }
+        return result
+    }
+
     static let header = 64
 
     func section() -> [UInt8] {
@@ -326,10 +373,13 @@ public struct CutRequest: Sendable {
     public var calendars: [String]?
     /// For the kind numbers: more numbering systems to ship, beside the systems that the kept locales use.
     public var numberingSystems: [String]?
-    public init(locales: [String]? = nil, calendars: [String]? = nil, numberingSystems: [String]? = nil) {
+    /// For the kinds of time zones: the zones to ship. nil means all.
+    public var zones: [String]?
+    public init(locales: [String]? = nil, calendars: [String]? = nil, numberingSystems: [String]? = nil, zones: [String]? = nil) {
         self.locales = locales
         self.calendars = calendars
         self.numberingSystems = numberingSystems
+        self.zones = zones
     }
 }
 
@@ -370,6 +420,7 @@ public struct DataSet: Sendable {
         for (kind, request) in requests {
             guard var table = tables[kind] else { continue }
             if let calendars = request.calendars, Registry.calendarKinds.contains(kind) { table = table.cutCalendars(calendars) }
+            if let zones = request.zones, Registry.zoneKinds.contains(kind) { table = table.cutZones(zones) }
             byKey[kind] = table
             if let asked = request.locales {
                 var keep: Set<String> = ["und"]

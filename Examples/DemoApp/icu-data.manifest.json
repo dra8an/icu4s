@@ -29,6 +29,26 @@
       "sources": [
         "code"
       ]
+    },
+    "zones/names": {
+      "keys": {
+        "zone": [
+          "Europe/Berlin"
+        ]
+      },
+      "sources": [
+        "code"
+      ]
+    },
+    "zones/rules": {
+      "keys": {
+        "zone": [
+          "Europe/Berlin"
+        ]
+      },
+      "sources": [
+        "code"
+      ]
     }
   },
   "locales": {

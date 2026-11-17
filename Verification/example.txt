@@ -4,6 +4,8 @@ icu-data.manifest.json: written
   + kind dates/patterns
   + kind names/regions
   + kind numbers
+  + kind zones/names
+  + kind zones/rules
   + locale de (asked by: code)
   + locale en (asked by: localizations)
   + locale es-MX (asked by: configuration)
@@ -13,32 +15,36 @@ icu-data.manifest.json: written
   dates/patterns     locales: de en es-MX ja sv; calendar: gregorian   (asked by: code)
   names/regions      locales: de en es-MX ja sv   (asked by: code)
   numbers            locales: de en es-MX ja sv   (asked by: code)
+  zones/names        locales: de en es-MX ja sv; zone: Europe/Berlin   (asked by: code)
+  zones/rules        zone: Europe/Berlin   (asked by: code)
 note: the app takes locales at run time: it gets the locales of its localizations and of the configuration
-data: the locales          604 bytes (the full list: 9,084 bytes). 58 locales, 50 of them helper records
-data: dates/names        7,872 bytes (the full table: 440,288 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: gregorian.
-data: dates/patterns     7,907 bytes (the full table: 214,297 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: gregorian.
-data: names/regions     26,461 bytes (the full table: 1,134,161 bytes). Locales with data: de en es es-419 es-MX ja sv.
-data: numbers              449 bytes (the full table: 13,835 bytes). Locales with data: de es es-419 ja sv und.
-data: in total          43,293 bytes
+data: the locales        1,492 bytes (the full list: 9,084 bytes). 146 locales, 138 of them helper records
+data: dates/names        7,884 bytes (the full table: 440,288 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: gregorian.
+data: dates/patterns     7,919 bytes (the full table: 214,297 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: gregorian.
+data: names/regions     26,473 bytes (the full table: 1,134,161 bytes). Locales with data: de en es es-419 es-MX ja sv.
+data: numbers              461 bytes (the full table: 13,835 bytes). Locales with data: de es es-419 ja sv und.
+data: zones/names        2,114 bytes (the full table: 2,896,065 bytes). Locales with data: de en es es-419 ja sv und.
+data: zones/rules          514 bytes (the full table: 131,028 bytes). Locales with data: und. Zones: 1.
+data: in total          46,857 bytes
 Build complete!
 de regions: Deutschland, Japan, Vereinigte Staaten
 de gregorian: Januar, Februar, März | So. Mo. Di. Mi. Do. Fr. Sa. | v. Chr., n. Chr.
-de date: Freitag, 5. Januar 2024 um 09:07
+de date: Freitag, 5. Januar 2024 um 10:07:03 Mitteleuropäische Normalzeit
 ja regions: ドイツ, 日本, アメリカ合衆国
-ja date: 2024年1月5日金曜日 9:07
+ja date: 2024年1月5日金曜日 10時07分03秒 中央ヨーロッパ標準時
 sv regions: Tyskland, Japan, USA
-sv date: fredag 5 januari 2024 kl. 09:07
+sv date: fredag 5 januari 2024 kl. 10:07:03 centraleuropeisk normaltid
 es-MX regions: Alemania, Japón, Estados Unidos
-es-MX date: viernes, 5 de enero de 2024, 9:07 a.m.
+es-MX date: viernes, 5 de enero de 2024, 10:07:03 a.m. hora estándar de Europa central
 ar-EG regions: (DE), (JP), (US)   [the data is not complete for this locale, used: und]
-ar-EG date: 2024 M01 5, Fri 09:07   [the data is not complete for this locale]
+ar-EG date: 2024 M01 5, Fri 10:07:03 GMT+01:00   [the data is not complete for this locale]
 de-AT regions: Deutschland, Japan, Vereinigte Staaten   [the data is not complete for this locale, used: de]
-de-AT date: Freitag, 5. Januar 2024 um 09:07   [the data is not complete for this locale]
+de-AT date: Freitag, 5. Januar 2024 um 10:07:03 Mitteleuropäische Normalzeit   [the data is not complete for this locale]
 es-AR regions: Alemania, Japón, Estados Unidos   [the data is not complete for this locale, used: es-419]
-es-AR date: viernes, 5 de enero de 2024, 9:07 a.m.   [the data is not complete for this locale]
+es-AR date: viernes, 5 de enero de 2024, 10:07:03 a.m. hora estándar de Europa central   [the data is not complete for this locale]
 fr regions: (DE), (JP), (US)   [the data is not complete for this locale, used: und]
-fr date: 2024 M01 5, Fri 09:07   [the data is not complete for this locale]
-the app: 269192 bytes
+fr date: 2024 M01 5, Fri 10:07:03 GMT+01:00   [the data is not complete for this locale]
+the app: 321400 bytes
 icu-data.manifest.json is what the app needs now.
 exit code: 0
 
@@ -63,12 +69,16 @@ icu-data.manifest.json: written
   dates/patterns     locales: de en es-MX ja sv; calendar: gregorian japanese   (asked by: code)
   names/regions      locales: de en es-MX ja sv   (asked by: code)
   numbers            locales: de en es-MX ja sv   (asked by: code)
-data: the locales          604 bytes (the full list: 9,084 bytes). 58 locales, 50 of them helper records
-data: dates/names        8,197 bytes (the full table: 440,288 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: gregorian japanese.
-data: dates/patterns    11,956 bytes (the full table: 214,297 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: gregorian japanese.
-data: names/regions     26,461 bytes (the full table: 1,134,161 bytes). Locales with data: de en es es-419 es-MX ja sv.
-data: numbers              449 bytes (the full table: 13,835 bytes). Locales with data: de es es-419 ja sv und.
-data: in total          47,667 bytes
+  zones/names        locales: de en es-MX ja sv; zone: Europe/Berlin   (asked by: code)
+  zones/rules        zone: Europe/Berlin   (asked by: code)
+data: the locales        1,492 bytes (the full list: 9,084 bytes). 146 locales, 138 of them helper records
+data: dates/names        8,209 bytes (the full table: 440,288 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: gregorian japanese.
+data: dates/patterns    11,968 bytes (the full table: 214,297 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: gregorian japanese.
+data: names/regions     26,473 bytes (the full table: 1,134,161 bytes). Locales with data: de en es es-419 es-MX ja sv.
+data: numbers              461 bytes (the full table: 13,835 bytes). Locales with data: de es es-419 ja sv und.
+data: zones/names        2,114 bytes (the full table: 2,896,065 bytes). Locales with data: de en es es-419 ja sv und.
+data: zones/rules          514 bytes (the full table: 131,028 bytes). Locales with data: und. Zones: 1.
+data: in total          51,231 bytes
 Build complete!
 ja japanese: 1月, 2月, 3月 | 日 月 火 水 木 金 土 | 平成, 令和
 
@@ -80,16 +90,16 @@ exit code: 1
 -- with a list in the configuration: gregorian and japanese
   + calendar japanese (kind dates/names)
   + calendar japanese (kind dates/patterns)
-data: dates/names        8,197 bytes (the full table: 440,288 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: gregorian japanese.
-data: dates/patterns    11,956 bytes (the full table: 214,297 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: gregorian japanese.
+data: dates/names        8,209 bytes (the full table: 440,288 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: gregorian japanese.
+data: dates/patterns    11,968 bytes (the full table: 214,297 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: gregorian japanese.
 Build complete!
 ja japanese: 1月, 2月, 3月 | 日 月 火 水 木 金 土 | 平成, 令和
 hebrew: the data does not have this calendar
 -- with all calendars asked for in the configuration
   ~ calendar of dates/names: now all (before: gregorian japanese)
   ~ calendar of dates/patterns: now all (before: gregorian japanese)
-data: dates/names       23,330 bytes (the full table: 440,288 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: all 19.
-data: dates/patterns    16,725 bytes (the full table: 214,297 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: all 19.
+data: dates/names       23,342 bytes (the full table: 440,288 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: all 19.
+data: dates/patterns    16,737 bytes (the full table: 214,297 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: all 19.
 Build complete!
 ja japanese: 1月, 2月, 3月 | 日 月 火 水 木 金 土 | 平成, 令和
 ja hebrew: ティスレ, へシボン, キスレブ | 日 月 火 水 木 金 土 | AM
@@ -110,7 +120,7 @@ the debug build says: Precondition failed: the data table dates/names and the li
 == 7. An app that names a calendar of the product ICU4SCalendars ==
   + calendar hebrew (kind dates/names)
   + calendar hebrew (kind dates/patterns)
-data: in total          48,890 bytes
+data: in total          52,454 bytes
 -- without the product: the function of the calendar is missing
 Undefined symbols for architecture arm64:
   "_icu4s_fields_hebrew", referenced from:
@@ -118,4 +128,29 @@ error: Build failed
 -- with the product in the dependencies of the app
 Build complete!
 de date: Freitag, 24. Tevet 5784 AM
-the app: 676248 bytes
+the app: 728504 bytes
+
+== 8. An app that takes a time zone at run time ==
+-- with no list of zones
+icu-data: the app takes a time zone at run time, and nothing says which zones to ship.
+Add them to icu-data.json, for example {"keys": {"zone": ["Europe/Berlin", "Asia/Tokyo"]}}, or use "*" for all zones.
+exit code: 1
+-- with a list in the configuration: Asia/Tokyo
+  + zone Asia/Tokyo (kind zones/names)
+  + zone Asia/Tokyo (kind zones/rules)
+data: zones/names        2,665 bytes (the full table: 2,896,065 bytes). Locales with data: de en es es-419 ja sv und.
+data: zones/rules          628 bytes (the full table: 131,028 bytes). Locales with data: und. Zones: 2.
+data: in total          47,510 bytes
+Build complete!
+Asia/Tokyo: 18:07 日本標準時
+America/New_York: the data does not have this time zone
+-- with all zones asked for in the configuration
+  ~ zone of zones/names: now all (before: Asia/Tokyo Europe/Berlin)
+  ~ zone of zones/rules: now all (before: Asia/Tokyo Europe/Berlin)
+data: zones/names      114,791 bytes (the full table: 2,896,065 bytes). Locales with data: de en es es-419 es-MX ja sv und.
+data: zones/rules      131,028 bytes (the full table: 131,028 bytes). Locales with data: und. Zones: all 639.
+data: in total         289,112 bytes
+Build complete!
+Asia/Tokyo: 18:07 日本標準時
+America/New_York: 04:07 米国東部標準時
+the app: 569368 bytes
