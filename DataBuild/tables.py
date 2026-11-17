@@ -34,7 +34,7 @@ A table (one symbol for each kind, for example icu4s_dates_names_v1):
     0       4     magic "I4SK"
     4       2     format version (3)
     6       2     kind code (1 = names/regions, 2 = dates/names, 3 = numbers, 4 = dates/patterns, 5 = zones/rules,
-                  6 = zones/names, 7 = plurals, 8 = numbers/compact, 9 = currencies)
+                  6 = zones/names, 7 = plurals, 8 = numbers/compact, 9 = currencies, 10 = units)
     8       4     length of the table in bytes
     12      4     stamp of the list of locales that the table belongs to
     16      4     number of locales that have entries in this table
@@ -127,6 +127,7 @@ plurals: see DataBuild/kind_plurals.py. No section.
 numbers/compact: see DataBuild/kind_compact.py. No section.
 
 currencies: see DataBuild/kind_currencies.py. No section.
+units: see DataBuild/kind_units.py. No section.
 
 zones/rules: see DataBuild/kind_zone_rules.py. The values are bytes, not text. The section is the list of
     strings (as in dates/patterns, with nothing before it): the identifiers of the zones.
@@ -162,11 +163,36 @@ HEADER = 64
 NO_PARENT = 0xFFFF
 
 KIND_CODES = {"names/regions": 1, "dates/names": 2, "numbers": 3, "dates/patterns": 4, "zones/rules": 5, "zones/names": 6, "plurals": 7,
-              "numbers/compact": 8, "currencies": 9}
+              "numbers/compact": 8, "currencies": 9, "units": 10}
 KIND_NAMES = {code: name for name, code in KIND_CODES.items()}
-KEY_SIZES = {"names/regions": 2, "dates/names": 4, "numbers": 4, "dates/patterns": 4, "zones/rules": 4, "zones/names": 4, "plurals": 2, "numbers/compact": 4, "currencies": 4}
+KEY_SIZES = {"names/regions": 2, "dates/names": 4, "numbers": 4, "dates/patterns": 4, "zones/rules": 4, "zones/names": 4, "plurals": 2, "numbers/compact": 4, "currencies": 4, "units": 4}
 # The kinds that a cut can limit to some currencies.
 CURRENCY_KINDS = {"currencies"}
+# The kinds that a cut can limit to some units of measure.
+UNIT_KINDS = {"units"}
+# The prefixes of a unit, as CLDR names their patterns: 10 or 1024 to a power ("10p3" is kilo). Their place is a part of a key.
+UNIT_PREFIXES = ["10p-30", "10p-27", "10p-24", "10p-21", "10p-18", "10p-15", "10p-12", "10p-9", "10p-6", "10p-3", "10p-2", "10p-1",
+                 "10p1", "10p2", "10p3", "10p6", "10p9", "10p12", "10p15", "10p18", "10p21", "10p24", "10p27", "10p30",
+                 "1024p1", "1024p2", "1024p3", "1024p4", "1024p5", "1024p6", "1024p7", "1024p8"]
+# The grammatical cases and genders of unit patterns. Their place is a part of a key: new ones go to the end.
+UNIT_CASES = ["ablative", "accusative", "dative", "elative", "ergative", "genitive", "illative", "instrumental", "locative", "oblique",
+              "partitive", "prepositional", "sociative", "terminative", "translative", "vocative"]
+UNIT_GENDERS = ["animate", "common", "feminine", "inanimate", "masculine", "neuter", "personal"]
+UNIT_CASES_INDEX = {name: index for index, name in enumerate(UNIT_CASES)}
+UNIT_GENDERS_INDEX = {name: index for index, name in enumerate(UNIT_GENDERS)}
+
+
+def unit_number(name):
+    """The number of a unit in a key, from its letters without the category ("meter", "kilometer-per-hour"):
+    64 and up. (FNV-1a over the bytes, folded to 16 bits.) The data build stops if 2 units of CLDR get one number."""
+    value = 0x811C9DC5
+    for byte in name.encode("utf-8"):
+        value = ((value ^ byte) * 0x01000193) & 0xFFFFFFFF
+    return 64 + ((value ^ (value >> 16)) & 0xFFFF) % 65472
+
+
+def unit_key(unit, width, form=0, case=0, gender=0):
+    return unit << 16 | width << 14 | case << 9 | gender << 6 | form
 
 
 def currency_code(currency):
@@ -459,6 +485,20 @@ class Table:
                 result.entries[locale] = left
         return result
 
+    def cut_units(self, asked):
+        """units: the table with these units ("meter", or with the category: "length-meter"), and what belongs to no unit."""
+        numbers = {unit_number(name) for name in asked} | {unit_number(name.split("-", 1)[1]) for name in asked if "-" in name}
+        result = Table(self.kind)
+        for locale, entries in self.entries.items():
+            left = {key: text for key, text in entries.items() if key >> 16 < 64 or key >> 16 in numbers}
+            if left:
+                result.entries[locale] = left
+        return result
+
+    def units(self):
+        """units: the units that the table has, with their categories ("length-meter")."""
+        return sorted(text for key, text in self.entries.get("und", {}).items() if key & 0xFFFF == 1 << 14 | 9)
+
     def cut_currency_regions(self, regions):
         """currencies: the table with the currency of these regions only, and not of the other regions."""
         keep = {currency_region_key(region) for region in regions if region}
@@ -726,6 +766,8 @@ class DataSet:
                 table = table.cut_zones(zones)
             if request.get("currencies") is not None and kind in CURRENCY_KINDS:
                 table = table.cut_currencies(request["currencies"])
+            if request.get("units") is not None and kind in UNIT_KINDS:
+                table = table.cut_units(request["units"])
             if request.get("locales") is not None and kind in CURRENCY_KINDS:
                 # The currency of a region ships for the regions of the locales that are asked for.
                 table = table.cut_currency_regions({region_of_identifier(locale) for locale in request["locales"]})
