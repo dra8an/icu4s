@@ -1,0 +1,414 @@
+// The data set in format 3: one list of locales, shared by a table for each kind.
+// The layout is described in DataBuild/tables.py. This file writes the same bytes.
+
+public struct FormatError: Error, CustomStringConvertible {
+    public let description: String
+    public init(_ description: String) { self.description = description }
+}
+
+/// The locales of a data set: each with its parent.
+public struct LocaleList: Equatable, Sendable {
+    /// locale -> parent. Root ("und") has the parent "".
+    public private(set) var parentOf: [String: String] = [:]
+
+    public init() {}
+
+    public var locales: [String] { parentOf.keys.sorted(by: byBytes) }
+    public var count: Int { parentOf.count }
+    public func contains(_ locale: String) -> Bool { parentOf[locale] != nil }
+    public func parent(of locale: String) -> String? { parentOf[locale].flatMap { $0.isEmpty ? nil : $0 } }
+    public mutating func add(_ locale: String, parent: String?) { parentOf[locale] = parent ?? "" }
+
+    /// The locale, then its parent, and so on up to root.
+    public func chain(_ locale: String) -> [String] {
+        var result: [String] = []
+        var step: String? = locale
+        while let current = step {
+            result.append(current)
+            step = parent(of: current)
+        }
+        return result
+    }
+
+    /// The locale that a lookup of an identifier starts from, as the library finds it.
+    public func start(_ identifier: String) -> String {
+        var candidate = identifier
+        while !contains(candidate) {
+            guard let dash = candidate.lastIndex(of: "-") else { return "und" }
+            candidate = String(candidate[..<dash])
+        }
+        return candidate
+    }
+
+    static let header = 32
+
+    public func bytes() -> [UInt8] {
+        let order = locales
+        let index = Dictionary(uniqueKeysWithValues: order.enumerated().map { ($1, $0) })
+        var records = ByteWriter(), pool = ByteWriter()
+        for locale in order {
+            records.u16(pool.count)
+            records.u16(parent(of: locale).map { index[$0]! } ?? 0xFFFF)
+            pool.u8(locale.utf8.count)
+            pool.append(Array(locale.utf8))
+        }
+        pool.pad()
+        var out = ByteWriter()
+        out.append(Array("I4SL".utf8))
+        out.u16(Registry.format)
+        out.u16(0)
+        out.u32(LocaleList.header + records.count + pool.count)
+        out.u32(order.count)
+        out.u32(crc32(records.bytes + pool.bytes))
+        out.u32(LocaleList.header)
+        out.u32(LocaleList.header + records.count)
+        out.u32(pool.count)
+        out.append(records.bytes)
+        out.append(pool.bytes)
+        return out.bytes
+    }
+
+    public var stamp: Int { ByteReader(bytes: bytes()).u32(16) }
+
+    public init(bytes: [UInt8]) throws {
+        let data = ByteReader(bytes: bytes)
+        guard bytes.count >= LocaleList.header, Array(bytes[0..<4]) == Array("I4SL".utf8) else { throw FormatError("not a list of locales") }
+        let count = data.u32(12), recordsAt = data.u32(20), poolAt = data.u32(24)
+        guard data.u16(4) == Registry.format, data.u32(8) == bytes.count, data.u32(16) == crc32(bytes[recordsAt...]) else {
+            throw FormatError("the list of locales has a bad version, length or stamp")
+        }
+        var identifiers: [String] = []
+        for i in 0..<count {
+            let at = poolAt + data.u16(recordsAt + 4 * i)
+            identifiers.append(String(decoding: data.slice(at + 1, data.u8(at)), as: UTF8.self))
+        }
+        for i in 0..<count {
+            let parent = data.u16(recordsAt + 4 * i + 2)
+            add(identifiers[i], parent: parent == 0xFFFF ? nil : identifiers[parent])
+        }
+    }
+}
+
+/// One kind: for each locale that has any, its own entries. A text is its UTF-8 bytes.
+public struct Table: Equatable, Sendable {
+    public let kind: String
+    /// locale -> key -> text, only for the locales that have entries.
+    public var entries: [String: [Int: [UInt8]]] = [:]
+    /// The locales of the list whose data in this kind is not complete.
+    public var partial: Set<String> = []
+    /// dates/names: the calendars that the table has in full.
+    public var calendars: Set<Int> = []
+    /// dates/names: for a set (calendar * 256 + set), the set that root names as "the same".
+    public var fallbacks: [Int: Int] = [:]
+
+    public init(kind: String) { self.kind = kind }
+
+    /// The text of a key in a locale or its parents, and the locale that has it.
+    public func direct(_ locales: LocaleList, _ locale: String, _ key: Int) -> (text: [UInt8], source: String)? {
+        for step in locales.chain(locale) {
+            if let text = entries[step]?[key] { return (text, step) }
+        }
+        return nil
+    }
+
+    /// The full lookup: for dates/names it follows the fallbacks of the sets.
+    public func lookup(_ locales: LocaleList, _ locale: String, _ key: Int) -> (text: [UInt8], source: String)? {
+        var key = key
+        for _ in 0..<8 {
+            if let found = direct(locales, locale, key) { return found }
+            guard kind == "dates/names", let target = fallbacks[key >> 16] else { return nil }
+            key = target << 16 | key & 0xFFFF
+        }
+        return nil
+    }
+
+    /// dates/names: the items that a set has. Root has every item of every set, or a fallback to a set that has them.
+    public func items(_ group: Int) -> [Int] {
+        var group = group
+        for _ in 0..<8 {
+            let found = (entries["und"] ?? [:]).keys.filter { $0 >> 16 == group }.map { $0 & 0xFFFF }.sorted()
+            guard found.isEmpty, let next = fallbacks[group] else { return found }
+            group = next
+        }
+        return []
+    }
+
+    /// dates/names: the table with these calendars, and the sets that their fallbacks reach.
+    public func cutCalendars(_ asked: [String]) -> Table {
+        let codes = Set(asked.compactMap { Registry.calendars[$0] }).intersection(calendars)
+        var reached: Set<Int> = []
+        for calendar in codes {
+            for set in 0..<40 {
+                var group: Int? = calendar << 8 | set
+                while let current = group, !reached.contains(current) {
+                    reached.insert(current)
+                    group = fallbacks[current]
+                }
+            }
+        }
+        var result = Table(kind: kind)
+        result.calendars = codes
+        result.fallbacks = fallbacks.filter { reached.contains($0.key) }
+        for (locale, own) in entries {
+            let left = own.filter { reached.contains($0.key >> 16) }
+            if !left.isEmpty { result.entries[locale] = left }
+        }
+        return result
+    }
+
+    static let header = 64
+
+    func section() -> [UInt8] {
+        guard kind == "dates/names" else { return [] }
+        var out = ByteWriter()
+        out.u32(calendars.reduce(0) { $0 | 1 << $1 })
+        out.u32(fallbacks.count)
+        for (group, target) in fallbacks.sorted(by: { $0.key < $1.key }) {
+            out.u16(group)
+            out.u16(target)
+        }
+        return out.bytes
+    }
+
+    public func bytes(_ locales: LocaleList) throws -> [UInt8] {
+        guard let code = Registry.kindCodes[kind], let size = Registry.keySizes[kind] else { throw FormatError("not a kind: \(kind)") }
+        var pool = ByteWriter()
+        var placed: [[UInt8]: Int] = [:]
+        func reference(_ text: [UInt8]) -> Int {
+            if let at = placed[text] { return at }
+            placed[text] = pool.count
+            pool.u16(text.count)
+            pool.append(text)
+            return placed[text]!
+        }
+        let order = locales.locales
+        if let stray = entries.keys.first(where: { !locales.contains($0) }) {
+            throw FormatError("the table \(kind) has entries for \(stray), which is not in the list of locales")
+        }
+        var indexes = ByteWriter(), firsts = ByteWriter(), keys = ByteWriter(), references = ByteWriter()
+        var count = 0, withEntries = 0
+        // The texts of one locale are next to each other in the pool.
+        for (index, locale) in order.enumerated() {
+            guard let own = entries[locale], !own.isEmpty else { continue }
+            withEntries += 1
+            indexes.u16(index)
+            firsts.u32(count)
+            for (key, text) in own.sorted(by: { $0.key < $1.key }) {
+                if size == 2 { keys.u16(key) } else { keys.u32(key) }
+                references.u32(reference(text))
+            }
+            count += own.count
+        }
+        firsts.u32(count)
+        indexes.pad()
+        keys.pad()
+        var bits = ByteWriter()
+        if !partial.isEmpty {
+            bits.bytes = [UInt8](repeating: 0, count: (order.count + 7) / 8)
+            for (index, locale) in order.enumerated() where partial.contains(locale) {
+                bits.bytes[index / 8] |= 1 << UInt8(index % 8)
+            }
+            bits.pad()
+        }
+        let section = section()
+        let indexesAt = Table.header
+        let firstsAt = indexesAt + indexes.count
+        let keysAt = firstsAt + firsts.count
+        let referencesAt = keysAt + keys.count
+        let sectionAt = referencesAt + references.count
+        let bitsAt = sectionAt + section.count
+        let poolAt = bitsAt + bits.count
+        var out = ByteWriter()
+        out.append(Array("I4SK".utf8))
+        out.u16(Registry.format)
+        out.u16(code)
+        out.u32(poolAt + pool.count)
+        out.u32(locales.stamp)
+        out.u32(withEntries)
+        out.u32(count)
+        out.u32(indexesAt)
+        out.u32(firstsAt)
+        out.u32(keysAt)
+        out.u32(referencesAt)
+        out.u32(poolAt)
+        out.u32(pool.count)
+        out.u32(size)
+        out.u32(section.isEmpty ? 0 : sectionAt)
+        out.u32(section.count)
+        out.u32(bits.count == 0 ? 0 : bitsAt)
+        for part in [indexes, firsts, keys, references] { out.append(part.bytes) }
+        out.append(section)
+        out.append(bits.bytes)
+        out.append(pool.bytes)
+        return out.bytes
+    }
+
+    public init(bytes: [UInt8], locales: LocaleList) throws {
+        let data = ByteReader(bytes: bytes)
+        guard bytes.count >= Table.header, Array(bytes[0..<4]) == Array("I4SK".utf8) else { throw FormatError("not a table") }
+        guard data.u16(4) == Registry.format, data.u32(8) == bytes.count, let kind = Registry.kindNames[data.u16(6)] else {
+            throw FormatError("a table has a bad version, kind or length")
+        }
+        guard data.u32(12) == locales.stamp else { throw FormatError("the table \(kind) belongs to another list of locales") }
+        self.kind = kind
+        let withEntries = data.u32(16), indexesAt = data.u32(24), firstsAt = data.u32(28), keysAt = data.u32(32)
+        let referencesAt = data.u32(36), poolAt = data.u32(40), size = data.u32(48), sectionAt = data.u32(52), bitsAt = data.u32(60)
+        let order = locales.locales
+        for i in 0..<withEntries {
+            var own: [Int: [UInt8]] = [:]
+            for entry in data.u32(firstsAt + 4 * i)..<data.u32(firstsAt + 4 * i + 4) {
+                let key = size == 2 ? data.u16(keysAt + 2 * entry) : data.u32(keysAt + 4 * entry)
+                let at = poolAt + data.u32(referencesAt + 4 * entry)
+                own[key] = data.slice(at + 2, data.u16(at))
+            }
+            entries[order[data.u16(indexesAt + 2 * i)]] = own
+        }
+        if bitsAt != 0 {
+            for (index, locale) in order.enumerated() where data.u8(bitsAt + index / 8) >> (index % 8) & 1 == 1 {
+                partial.insert(locale)
+            }
+        }
+        if sectionAt != 0 {
+            let mask = data.u32(sectionAt)
+            calendars = Set((0..<32).filter { mask >> $0 & 1 == 1 })
+            for i in 0..<data.u32(sectionAt + 4) {
+                fallbacks[data.u16(sectionAt + 8 + 4 * i)] = data.u16(sectionAt + 8 + 4 * i + 2)
+            }
+        }
+    }
+}
+
+/// What a kind is asked for in a cut. nil means all.
+public struct CutRequest: Sendable {
+    public var locales: [String]?
+    public var calendars: [String]?
+    public init(locales: [String]? = nil, calendars: [String]? = nil) {
+        self.locales = locales
+        self.calendars = calendars
+    }
+}
+
+/// The list of locales and the tables that share it.
+public struct DataSet: Sendable {
+    public var locales: LocaleList
+    public var tables: [String: Table]
+
+    public init(locales: LocaleList, tables: [String: Table] = [:]) {
+        self.locales = locales
+        self.tables = tables
+    }
+
+    /// The kinds in the order of their codes: the order of the tables in a pack file.
+    public var kinds: [String] { tables.keys.sorted { Registry.kindCodes[$0]! < Registry.kindCodes[$1]! } }
+
+    /// What the library reports for a locale identifier.
+    public func isComplete(_ kind: String, _ identifier: String) -> Bool {
+        let start = locales.start(identifier)
+        return start == identifier && !(tables[kind]?.partial.contains(start) ?? true)
+    }
+
+    /// The data set with only what the requests ask for, and the number of helper records.
+    ///
+    /// The list of the result has the locales that a table keeps, and helper records. A helper
+    /// record is a locale that no table keeps. It is in the list for one of 2 reasons.
+    /// The right parent: es-AR has the parent es-419. With es-419 in the list and es-AR not, a
+    /// lookup of es-AR by its identifier alone would start at es. The record sends it to es-419.
+    /// Complete: de-DE has no entries of its own. With de in a table, the data of de-DE in that
+    /// table is complete, and the record lets the lookup say so. A locale that has nothing but
+    /// the entries of root gets no record.
+    ///
+    /// Each table then has one bit for each locale of the list: the data of the locale in this
+    /// kind is not complete. A lookup of a locale that is not in the list is never complete.
+    public func cut(_ requests: [String: CutRequest], helpers: Bool = true) -> (data: DataSet, helpers: Int) {
+        var byKey: [String: Table] = [:]
+        var kept: [String: Set<String>] = [:]
+        for (kind, request) in requests {
+            guard var table = tables[kind] else { continue }
+            if let calendars = request.calendars { table = table.cutCalendars(calendars) }
+            byKey[kind] = table
+            if let asked = request.locales {
+                var keep: Set<String> = ["und"]
+                for locale in asked { keep.formUnion(locales.chain(locales.start(locale))) }
+                kept[kind] = keep
+            } else {
+                kept[kind] = Set(locales.parentOf.keys)
+            }
+        }
+        let core = kept.values.reduce(into: Set(["und"])) { $0.formUnion($1) }
+        var members = LocaleList()
+        for locale in core { members.add(locale, parent: locales.parent(of: locale)) }
+
+        func firstCore(_ chain: [String]) -> String { chain.first { core.contains($0) }! }
+        func dashes(_ text: String) -> Int { text.utf8.reduce(0) { $0 + ($1 == 45 ? 1 : 0) } }
+
+        var count = 0
+        let rest = locales.parentOf.keys.filter { !core.contains($0) }
+            .sorted { dashes($0) != dashes($1) ? dashes($0) < dashes($1) : byBytes($0, $1) }
+        for locale in rest where helpers {
+            let chain = locales.chain(locale)
+            let start = members.start(locale)
+            let wrongStart = firstCore(locales.chain(start)) != firstCore(chain)
+            var complete = false
+            for (kind, table) in byKey {
+                let named = chain.filter { $0 != "und" && table.entries[$0] != nil }
+                if !named.isEmpty, named.allSatisfy({ kept[kind]!.contains($0) }) { complete = true }
+            }
+            if wrongStart || complete {
+                // The parent of a helper record: its first parent that the list has.
+                members.add(locale, parent: chain.dropFirst().first { members.contains($0) })
+                count += 1
+            }
+        }
+
+        var result = DataSet(locales: members)
+        for (kind, table) in byKey {
+            var smaller = Table(kind: kind)
+            smaller.calendars = table.calendars
+            smaller.fallbacks = table.fallbacks
+            smaller.entries = table.entries.filter { kept[kind]!.contains($0.key) }
+            for locale in members.parentOf.keys {
+                if locales.chain(locale).contains(where: { table.entries[$0] != nil && !kept[kind]!.contains($0) }) {
+                    smaller.partial.insert(locale)
+                }
+            }
+            result.tables[kind] = smaller
+        }
+        return (result, count)
+    }
+
+    /// A pack file: magic, format, the list, then the tables, each with its length.
+    public func bytes() throws -> [UInt8] {
+        var out = ByteWriter()
+        let list = locales.bytes()
+        out.append(Array("I4SP".utf8))
+        out.u32(Registry.format)
+        out.u32(list.count)
+        out.append(list)
+        out.u32(tables.count)
+        for kind in kinds {
+            let table = try tables[kind]!.bytes(locales)
+            out.u32(table.count)
+            out.append(table)
+        }
+        return out.bytes
+    }
+
+    public init(bytes: [UInt8]) throws {
+        let data = ByteReader(bytes: bytes)
+        guard bytes.count >= 16, Array(bytes[0..<4]) == Array("I4SP".utf8), data.u32(4) == Registry.format else {
+            throw FormatError("not a pack of format \(Registry.format)")
+        }
+        let length = data.u32(8)
+        locales = try LocaleList(bytes: data.slice(12, length))
+        tables = [:]
+        var at = 12 + length
+        let count = data.u32(at)
+        at += 4
+        for _ in 0..<count {
+            let length = data.u32(at)
+            let table = try Table(bytes: data.slice(at + 4, length), locales: locales)
+            tables[table.kind] = table
+            at += 4 + length
+        }
+    }
+}

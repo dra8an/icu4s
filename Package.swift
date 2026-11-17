@@ -1,0 +1,34 @@
+// swift-tools-version: 6.0
+import PackageDescription
+
+// ICU 4 Swift. The library holds the code and the declarations of the data symbols.
+// It holds no data tables: each app brings its own, written by the tool `icu4s-data`.
+let package = Package(
+    name: "icu4s",
+    platforms: [.macOS(.v15)],
+    products: [
+        .library(name: "ICU4S", targets: ["ICU4S"]),
+        .executable(name: "icu4s-data", targets: ["icu4s-data"]),
+        .plugin(name: "ICUDataCommand", targets: ["ICUDataCommand"]),
+    ],
+    targets: [
+        // Only the declarations of the data symbols. The data target of an app defines them.
+        .target(name: "CICU4SData"),
+        // The library.
+        .target(name: "ICU4S", dependencies: ["CICU4SData"]),
+        // The data set format, the cut and the manifest: what the tool and the tests share.
+        .target(name: "ICU4SDataKit"),
+        // The tool of an app developer: update, check, emit.
+        .executableTarget(name: "icu4s-data", dependencies: ["ICU4SDataKit"]),
+        .plugin(
+            name: "ICUDataCommand",
+            capability: .command(
+                intent: .custom(verb: "icu-data", description: "Writes the data manifest and the data of this package"),
+                permissions: [.writeToPackageDirectory(reason: "to write the data manifest and the data files")]
+            ),
+            dependencies: ["icu4s-data"]
+        ),
+        .testTarget(name: "ICU4SDataKitTests", dependencies: ["ICU4SDataKit"]),
+        .testTarget(name: "ICU4STests", dependencies: ["ICU4S", "ICU4SDataKit"]),
+    ]
+)

@@ -1,0 +1,52 @@
+// The registry: the kinds, their symbols, their keys. The data build has the same lists
+// (DataBuild/tables.py and DataBuild/build.py). A code never changes.
+
+public enum Registry {
+    public static let format = 3
+    public static let localeListSymbol = "icu4s_locales_v1"
+    public static let localeSymbolPrefix = "icu4s_locale_"
+    public static let calendarSymbolPrefix = "icu4s_calendar_"
+
+    public static let kindCodes: [String: Int] = ["names/regions": 1, "dates/names": 2]
+    public static let kindNames: [Int: String] = Dictionary(uniqueKeysWithValues: kindCodes.map { ($1, $0) })
+    public static let keySizes: [String: Int] = ["names/regions": 2, "dates/names": 4]
+    public static let kindSymbols: [String: String] = [
+        "names/regions": "icu4s_names_regions_v1",
+        "dates/names": "icu4s_dates_names_v1",
+    ]
+    public static let symbolKinds: [String: String] = Dictionary(uniqueKeysWithValues: kindSymbols.map { ($1, $0) })
+
+    public static let calendars: [String: Int] = [
+        "gregorian": 1, "buddhist": 2, "chinese": 3, "coptic": 4, "dangi": 5, "ethiopic": 6,
+        "ethiopic-amete-alem": 7, "generic": 8, "hebrew": 9, "indian": 10, "islamic": 11,
+        "islamic-civil": 12, "islamic-rgsa": 13, "islamic-tbla": 14, "islamic-umalqura": 15,
+        "iso8601": 16, "japanese": 17, "persian": 18, "roc": 19,
+    ]
+    public static let calendarNames: [Int: String] = Dictionary(uniqueKeysWithValues: calendars.map { ($1, $0) })
+    /// "islamic_umalqura", as a symbol has it, gives "islamic-umalqura".
+    public static let calendarOfSymbol: [String: String] = Dictionary(uniqueKeysWithValues: calendars.keys.map {
+        ($0.split(separator: "-").joined(separator: "_"), $0)
+    })
+
+    /// The kinds of manifest format 1: does the kind depend on the locale, and its keys.
+    public static let manifestKinds: [String: (localeDependent: Bool, keys: [String])] = [
+        "names/regions": (true, []),
+        "names/languages": (true, []),
+        "names/scripts": (true, []),
+        "dates/names": (true, ["calendar"]),
+        "dates/patterns": (true, ["calendar"]),
+        "dates/intervals": (true, ["calendar"]),
+        "dates/relative": (true, []),
+        "numbers": (true, ["numbering-system"]),
+        "numbers/spellout": (true, []),
+        "currencies": (true, ["currency"]),
+        "units": (true, ["unit"]),
+        "lists": (true, []),
+        "zones/names": (true, ["zone"]),
+        "zones/rules": (false, ["zone"]),
+        "collation": (true, ["type"]),
+        "break/rules": (true, []),
+        "break/dictionaries": (false, ["script"]),
+        "converters": (false, ["encoding"]),
+    ]
+}
