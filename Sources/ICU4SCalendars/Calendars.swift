@@ -40,7 +40,12 @@ func fields<C: CalendarProtocol>(_ calendar: C, _ seconds: Double, _ offset: Int
 /// An Islamic calendar: the related year is the Gregorian year in which the Islamic year starts, as ICU4C estimates it.
 func islamic<C: CalendarProtocol>(_ calendar: C, _ seconds: Double, _ offset: Int32) -> icu4s_date_fields {
     var fields = fields(calendar, seconds, offset, related: 0).fields
-    let year = fields.extendedYear
+    fields.relatedYear = islamicRelatedYear(fields.extendedYear)
+    return fields
+}
+
+/// The Gregorian year in which an Islamic year starts, as ICU4C estimates it.
+func islamicRelatedYear(_ year: Int32) -> Int32 {
     var shift: Int32 = 0
     if year >= 1397 {
         let cycle = (year - 1397) / 67, rest = (year - 1397) % 67
@@ -49,13 +54,11 @@ func islamic<C: CalendarProtocol>(_ calendar: C, _ seconds: Double, _ offset: In
         let cycle = (year - 1396) / 67 - 1, rest = -(year - 1396) % 67
         shift = 2 * cycle + (rest <= 33 ? 1 : 0)
     }
-    fields.relatedYear = year + 579 - shift
-    return fields
+    return year + 579 - shift
 }
 
 /// A calendar that this version has no code for: "chinese", "dangi" (they need the cyclic names and the
-/// leap month patterns in the data), "islamic" and "islamic-rgsa" (ICU4C finds the start of a month from
-/// the age of the moon; the astronomical calendar of the calendar modules gives other days).
+/// leap month patterns in the data).
 /// The era -1 says "no fields": a formatter for the calendar is nil.
 func none() -> icu4s_date_fields {
     var fields = icu4s_date_fields()
@@ -134,17 +137,21 @@ public func icu4sFieldsIslamicUmalqura(_ seconds: Double, _ offset: Int32, _ out
     out.pointee = islamic(IslamicUmmAlQura(), seconds, offset)
 }
 
-// ---------------------------------------------------------------- the calendars with no code yet
+// ---------------------------------------------------------------- the Islamic calendars by the moon
 
 @_cdecl("icu4s_fields_islamic")
 public func icu4sFieldsIslamic(_ seconds: Double, _ offset: Int32, _ out: UnsafeMutablePointer<icu4s_date_fields>) {
-    out.pointee = none()
+    out.pointee = IslamicByMoon.fields(seconds, offset)
 }
 
+/// In ICU4C this calendar has the rules of "islamic".
 @_cdecl("icu4s_fields_islamic_rgsa")
 public func icu4sFieldsIslamicRGSA(_ seconds: Double, _ offset: Int32, _ out: UnsafeMutablePointer<icu4s_date_fields>) {
-    out.pointee = none()
+    out.pointee = IslamicByMoon.fields(seconds, offset)
 }
+
+// ---------------------------------------------------------------- the calendars with no code yet
+
 
 @_cdecl("icu4s_fields_chinese")
 public func icu4sFieldsChinese(_ seconds: Double, _ offset: Int32, _ out: UnsafeMutablePointer<icu4s_date_fields>) {

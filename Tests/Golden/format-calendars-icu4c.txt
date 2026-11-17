@@ -10918,6 +10918,3126 @@ zh	islamic-civil	d3	1742000000	伊斯兰历1446/9/15
 zh	islamic-civil	d3	1750000000	伊斯兰历1446/12/18
 zh	islamic-civil	d3	1594000000	伊斯兰历1441/11/15
 zh	islamic-civil	d3	1420070400	伊斯兰历1436/3/10
+am	islamic	d0	1704445623	ዓርብ፣ 24 ጀማደል አኺር 1445 AH
+am	islamic	d0	1709164800	ሐሙስ፣ 20 ሻእባን 1445 AH
+am	islamic	d0	1720958400	እሑድ፣ 9 ሙሀረም 1446 AH
+am	islamic	d0	1735689599	ማክሰኞ፣ 1 ረጀብ 1446 AH
+am	islamic	d0	936882309	ሐሙስ፣ 29 ጀማደል አወል 1420 AH
+am	islamic	d0	951872461	ረቡዕ፣ 25 ዙልቂዳህ 1420 AH
+am	islamic	d0	0	ሐሙስ፣ 23 ሸዋል 1389 AH
+am	islamic	d0	2174149845	ማክሰኞ፣ 26 ሸዋል 1460 AH
+am	islamic	d0	-2194711200	ዓርብ፣ 18 ሳፈር 1318 AH
+am	islamic	d0	-12219292801	ሐሙስ፣ 18 ረመዳን 990 AH
+am	islamic	d0	-12219292800	ዓርብ፣ 19 ረመዳን 990 AH
+am	islamic	d0	-28502180100	ቅዳሜ፣ 22 ዙልቂዳህ 458 AH
+am	islamic	d0	-63517957200	ረቡዕ፣ 25 ረቢዑል አወል -685 AH
+am	islamic	d0	253402374020	ቅዳሜ፣ 2 ረቢዑል አኺር 9666 AH
+am	islamic	d0	1633480200	ረቡዕ፣ 29 ሳፈር 1443 AH
+am	islamic	d0	1649766600	ማክሰኞ፣ 11 ረመዳን 1443 AH
+am	islamic	d0	-3218832000	ረቡዕ፣ 7 ረመዳን 1284 AH
+am	islamic	d0	-1812153600	ማክሰኞ፣ 16 ሻእባን 1330 AH
+am	islamic	d0	-1357603200	ቅዳሜ፣ 20 ጀማደል አኺር 1345 AH
+am	islamic	d0	600220800	እሑድ፣ 1 ጀማደል አኺር 1409 AH
+am	islamic	d0	1556668800	ረቡዕ፣ 26 ሻእባን 1440 AH
+am	islamic	d0	1556582400	ማክሰኞ፣ 25 ሻእባን 1440 AH
+am	islamic	d0	-2177539200	ሰኞ፣ 9 ረመዳን 1318 AH
+am	islamic	d0	1712000000	ሰኞ፣ 22 ረመዳን 1445 AH
+am	islamic	d0	1719800000	ሰኞ፣ 25 ዙልሂጃህ 1445 AH
+am	islamic	d0	1727500000	ቅዳሜ፣ 25 ረቢዑል አወል 1446 AH
+am	islamic	d0	1742000000	ቅዳሜ፣ 15 ረመዳን 1446 AH
+am	islamic	d0	1750000000	እሑድ፣ 19 ዙልሂጃህ 1446 AH
+am	islamic	d0	1594000000	ሰኞ፣ 15 ዙልቂዳህ 1441 AH
+am	islamic	d0	1420070400	ሐሙስ፣ 10 ረቢዑል አወል 1436 AH
+am	islamic	d1	1704445623	24 ጀማደል አኺር 1445 AH
+am	islamic	d1	1709164800	20 ሻእባን 1445 AH
+am	islamic	d1	1720958400	9 ሙሀረም 1446 AH
+am	islamic	d1	1735689599	1 ረጀብ 1446 AH
+am	islamic	d1	936882309	29 ጀማደል አወል 1420 AH
+am	islamic	d1	951872461	25 ዙልቂዳህ 1420 AH
+am	islamic	d1	0	23 ሸዋል 1389 AH
+am	islamic	d1	2174149845	26 ሸዋል 1460 AH
+am	islamic	d1	-2194711200	18 ሳፈር 1318 AH
+am	islamic	d1	-12219292801	18 ረመዳን 990 AH
+am	islamic	d1	-12219292800	19 ረመዳን 990 AH
+am	islamic	d1	-28502180100	22 ዙልቂዳህ 458 AH
+am	islamic	d1	-63517957200	25 ረቢዑል አወል -685 AH
+am	islamic	d1	253402374020	2 ረቢዑል አኺር 9666 AH
+am	islamic	d1	1633480200	29 ሳፈር 1443 AH
+am	islamic	d1	1649766600	11 ረመዳን 1443 AH
+am	islamic	d1	-3218832000	7 ረመዳን 1284 AH
+am	islamic	d1	-1812153600	16 ሻእባን 1330 AH
+am	islamic	d1	-1357603200	20 ጀማደል አኺር 1345 AH
+am	islamic	d1	600220800	1 ጀማደል አኺር 1409 AH
+am	islamic	d1	1556668800	26 ሻእባን 1440 AH
+am	islamic	d1	1556582400	25 ሻእባን 1440 AH
+am	islamic	d1	-2177539200	9 ረመዳን 1318 AH
+am	islamic	d1	1712000000	22 ረመዳን 1445 AH
+am	islamic	d1	1719800000	25 ዙልሂጃህ 1445 AH
+am	islamic	d1	1727500000	25 ረቢዑል አወል 1446 AH
+am	islamic	d1	1742000000	15 ረመዳን 1446 AH
+am	islamic	d1	1750000000	19 ዙልሂጃህ 1446 AH
+am	islamic	d1	1594000000	15 ዙልቂዳህ 1441 AH
+am	islamic	d1	1420070400	10 ረቢዑል አወል 1436 AH
+am	islamic	d2	1704445623	24 Jum. II 1445 AH
+am	islamic	d2	1709164800	20 Sha. 1445 AH
+am	islamic	d2	1720958400	9 Muh. 1446 AH
+am	islamic	d2	1735689599	1 Raj. 1446 AH
+am	islamic	d2	936882309	29 Jum. I 1420 AH
+am	islamic	d2	951872461	25 Dhuʻl-Q. 1420 AH
+am	islamic	d2	0	23 Shaw. 1389 AH
+am	islamic	d2	2174149845	26 Shaw. 1460 AH
+am	islamic	d2	-2194711200	18 Saf. 1318 AH
+am	islamic	d2	-12219292801	18 Ram. 990 AH
+am	islamic	d2	-12219292800	19 Ram. 990 AH
+am	islamic	d2	-28502180100	22 Dhuʻl-Q. 458 AH
+am	islamic	d2	-63517957200	25 Rab. I -685 AH
+am	islamic	d2	253402374020	2 Rab. II 9666 AH
+am	islamic	d2	1633480200	29 Saf. 1443 AH
+am	islamic	d2	1649766600	11 Ram. 1443 AH
+am	islamic	d2	-3218832000	7 Ram. 1284 AH
+am	islamic	d2	-1812153600	16 Sha. 1330 AH
+am	islamic	d2	-1357603200	20 Jum. II 1345 AH
+am	islamic	d2	600220800	1 Jum. II 1409 AH
+am	islamic	d2	1556668800	26 Sha. 1440 AH
+am	islamic	d2	1556582400	25 Sha. 1440 AH
+am	islamic	d2	-2177539200	9 Ram. 1318 AH
+am	islamic	d2	1712000000	22 Ram. 1445 AH
+am	islamic	d2	1719800000	25 Dhuʻl-H. 1445 AH
+am	islamic	d2	1727500000	25 Rab. I 1446 AH
+am	islamic	d2	1742000000	15 Ram. 1446 AH
+am	islamic	d2	1750000000	19 Dhuʻl-H. 1446 AH
+am	islamic	d2	1594000000	15 Dhuʻl-Q. 1441 AH
+am	islamic	d2	1420070400	10 Rab. I 1436 AH
+am	islamic	d3	1704445623	24/06/1445 AH
+am	islamic	d3	1709164800	20/08/1445 AH
+am	islamic	d3	1720958400	09/01/1446 AH
+am	islamic	d3	1735689599	01/07/1446 AH
+am	islamic	d3	936882309	29/05/1420 AH
+am	islamic	d3	951872461	25/11/1420 AH
+am	islamic	d3	0	23/10/1389 AH
+am	islamic	d3	2174149845	26/10/1460 AH
+am	islamic	d3	-2194711200	18/02/1318 AH
+am	islamic	d3	-12219292801	18/09/990 AH
+am	islamic	d3	-12219292800	19/09/990 AH
+am	islamic	d3	-28502180100	22/11/458 AH
+am	islamic	d3	-63517957200	25/03/-685 AH
+am	islamic	d3	253402374020	02/04/9666 AH
+am	islamic	d3	1633480200	29/02/1443 AH
+am	islamic	d3	1649766600	11/09/1443 AH
+am	islamic	d3	-3218832000	07/09/1284 AH
+am	islamic	d3	-1812153600	16/08/1330 AH
+am	islamic	d3	-1357603200	20/06/1345 AH
+am	islamic	d3	600220800	01/06/1409 AH
+am	islamic	d3	1556668800	26/08/1440 AH
+am	islamic	d3	1556582400	25/08/1440 AH
+am	islamic	d3	-2177539200	09/09/1318 AH
+am	islamic	d3	1712000000	22/09/1445 AH
+am	islamic	d3	1719800000	25/12/1445 AH
+am	islamic	d3	1727500000	25/03/1446 AH
+am	islamic	d3	1742000000	15/09/1446 AH
+am	islamic	d3	1750000000	19/12/1446 AH
+am	islamic	d3	1594000000	15/11/1441 AH
+am	islamic	d3	1420070400	10/03/1436 AH
+ar	islamic	d0	1704445623	الجمعة، 24 جمادى الآخرة 1445 هـ
+ar	islamic	d0	1709164800	الخميس، 20 شعبان 1445 هـ
+ar	islamic	d0	1720958400	الأحد، 9 محرم 1446 هـ
+ar	islamic	d0	1735689599	الثلاثاء، 1 رجب 1446 هـ
+ar	islamic	d0	936882309	الخميس، 29 جمادى الأولى 1420 هـ
+ar	islamic	d0	951872461	الأربعاء، 25 ذو القعدة 1420 هـ
+ar	islamic	d0	0	الخميس، 23 شوال 1389 هـ
+ar	islamic	d0	2174149845	الثلاثاء، 26 شوال 1460 هـ
+ar	islamic	d0	-2194711200	الجمعة، 18 صفر 1318 هـ
+ar	islamic	d0	-12219292801	الخميس، 18 رمضان 990 هـ
+ar	islamic	d0	-12219292800	الجمعة، 19 رمضان 990 هـ
+ar	islamic	d0	-28502180100	السبت، 22 ذو القعدة 458 هـ
+ar	islamic	d0	-63517957200	الأربعاء، 25 ربيع الأول ‎-685 هـ
+ar	islamic	d0	253402374020	السبت، 2 ربيع الآخر 9666 هـ
+ar	islamic	d0	1633480200	الأربعاء، 29 صفر 1443 هـ
+ar	islamic	d0	1649766600	الثلاثاء، 11 رمضان 1443 هـ
+ar	islamic	d0	-3218832000	الأربعاء، 7 رمضان 1284 هـ
+ar	islamic	d0	-1812153600	الثلاثاء، 16 شعبان 1330 هـ
+ar	islamic	d0	-1357603200	السبت، 20 جمادى الآخرة 1345 هـ
+ar	islamic	d0	600220800	الأحد، 1 جمادى الآخرة 1409 هـ
+ar	islamic	d0	1556668800	الأربعاء، 26 شعبان 1440 هـ
+ar	islamic	d0	1556582400	الثلاثاء، 25 شعبان 1440 هـ
+ar	islamic	d0	-2177539200	الاثنين، 9 رمضان 1318 هـ
+ar	islamic	d0	1712000000	الاثنين، 22 رمضان 1445 هـ
+ar	islamic	d0	1719800000	الاثنين، 25 ذو الحجة 1445 هـ
+ar	islamic	d0	1727500000	السبت، 25 ربيع الأول 1446 هـ
+ar	islamic	d0	1742000000	السبت، 15 رمضان 1446 هـ
+ar	islamic	d0	1750000000	الأحد، 19 ذو الحجة 1446 هـ
+ar	islamic	d0	1594000000	الاثنين، 15 ذو القعدة 1441 هـ
+ar	islamic	d0	1420070400	الخميس، 10 ربيع الأول 1436 هـ
+ar	islamic	d1	1704445623	24 جمادى الآخرة 1445 هـ
+ar	islamic	d1	1709164800	20 شعبان 1445 هـ
+ar	islamic	d1	1720958400	9 محرم 1446 هـ
+ar	islamic	d1	1735689599	1 رجب 1446 هـ
+ar	islamic	d1	936882309	29 جمادى الأولى 1420 هـ
+ar	islamic	d1	951872461	25 ذو القعدة 1420 هـ
+ar	islamic	d1	0	23 شوال 1389 هـ
+ar	islamic	d1	2174149845	26 شوال 1460 هـ
+ar	islamic	d1	-2194711200	18 صفر 1318 هـ
+ar	islamic	d1	-12219292801	18 رمضان 990 هـ
+ar	islamic	d1	-12219292800	19 رمضان 990 هـ
+ar	islamic	d1	-28502180100	22 ذو القعدة 458 هـ
+ar	islamic	d1	-63517957200	25 ربيع الأول ‎-685 هـ
+ar	islamic	d1	253402374020	2 ربيع الآخر 9666 هـ
+ar	islamic	d1	1633480200	29 صفر 1443 هـ
+ar	islamic	d1	1649766600	11 رمضان 1443 هـ
+ar	islamic	d1	-3218832000	7 رمضان 1284 هـ
+ar	islamic	d1	-1812153600	16 شعبان 1330 هـ
+ar	islamic	d1	-1357603200	20 جمادى الآخرة 1345 هـ
+ar	islamic	d1	600220800	1 جمادى الآخرة 1409 هـ
+ar	islamic	d1	1556668800	26 شعبان 1440 هـ
+ar	islamic	d1	1556582400	25 شعبان 1440 هـ
+ar	islamic	d1	-2177539200	9 رمضان 1318 هـ
+ar	islamic	d1	1712000000	22 رمضان 1445 هـ
+ar	islamic	d1	1719800000	25 ذو الحجة 1445 هـ
+ar	islamic	d1	1727500000	25 ربيع الأول 1446 هـ
+ar	islamic	d1	1742000000	15 رمضان 1446 هـ
+ar	islamic	d1	1750000000	19 ذو الحجة 1446 هـ
+ar	islamic	d1	1594000000	15 ذو القعدة 1441 هـ
+ar	islamic	d1	1420070400	10 ربيع الأول 1436 هـ
+ar	islamic	d2	1704445623	24 جمادى الآخرة 1445 هـ
+ar	islamic	d2	1709164800	20 شعبان 1445 هـ
+ar	islamic	d2	1720958400	9 محرم 1446 هـ
+ar	islamic	d2	1735689599	1 رجب 1446 هـ
+ar	islamic	d2	936882309	29 جمادى الأولى 1420 هـ
+ar	islamic	d2	951872461	25 ذو القعدة 1420 هـ
+ar	islamic	d2	0	23 شوال 1389 هـ
+ar	islamic	d2	2174149845	26 شوال 1460 هـ
+ar	islamic	d2	-2194711200	18 صفر 1318 هـ
+ar	islamic	d2	-12219292801	18 رمضان 990 هـ
+ar	islamic	d2	-12219292800	19 رمضان 990 هـ
+ar	islamic	d2	-28502180100	22 ذو القعدة 458 هـ
+ar	islamic	d2	-63517957200	25 ربيع الأول ‎-685 هـ
+ar	islamic	d2	253402374020	2 ربيع الآخر 9666 هـ
+ar	islamic	d2	1633480200	29 صفر 1443 هـ
+ar	islamic	d2	1649766600	11 رمضان 1443 هـ
+ar	islamic	d2	-3218832000	7 رمضان 1284 هـ
+ar	islamic	d2	-1812153600	16 شعبان 1330 هـ
+ar	islamic	d2	-1357603200	20 جمادى الآخرة 1345 هـ
+ar	islamic	d2	600220800	1 جمادى الآخرة 1409 هـ
+ar	islamic	d2	1556668800	26 شعبان 1440 هـ
+ar	islamic	d2	1556582400	25 شعبان 1440 هـ
+ar	islamic	d2	-2177539200	9 رمضان 1318 هـ
+ar	islamic	d2	1712000000	22 رمضان 1445 هـ
+ar	islamic	d2	1719800000	25 ذو الحجة 1445 هـ
+ar	islamic	d2	1727500000	25 ربيع الأول 1446 هـ
+ar	islamic	d2	1742000000	15 رمضان 1446 هـ
+ar	islamic	d2	1750000000	19 ذو الحجة 1446 هـ
+ar	islamic	d2	1594000000	15 ذو القعدة 1441 هـ
+ar	islamic	d2	1420070400	10 ربيع الأول 1436 هـ
+ar	islamic	d3	1704445623	24‏/6‏/1445 هـ
+ar	islamic	d3	1709164800	20‏/8‏/1445 هـ
+ar	islamic	d3	1720958400	9‏/1‏/1446 هـ
+ar	islamic	d3	1735689599	1‏/7‏/1446 هـ
+ar	islamic	d3	936882309	29‏/5‏/1420 هـ
+ar	islamic	d3	951872461	25‏/11‏/1420 هـ
+ar	islamic	d3	0	23‏/10‏/1389 هـ
+ar	islamic	d3	2174149845	26‏/10‏/1460 هـ
+ar	islamic	d3	-2194711200	18‏/2‏/1318 هـ
+ar	islamic	d3	-12219292801	18‏/9‏/990 هـ
+ar	islamic	d3	-12219292800	19‏/9‏/990 هـ
+ar	islamic	d3	-28502180100	22‏/11‏/458 هـ
+ar	islamic	d3	-63517957200	25‏/3‏/‎-685 هـ
+ar	islamic	d3	253402374020	2‏/4‏/9666 هـ
+ar	islamic	d3	1633480200	29‏/2‏/1443 هـ
+ar	islamic	d3	1649766600	11‏/9‏/1443 هـ
+ar	islamic	d3	-3218832000	7‏/9‏/1284 هـ
+ar	islamic	d3	-1812153600	16‏/8‏/1330 هـ
+ar	islamic	d3	-1357603200	20‏/6‏/1345 هـ
+ar	islamic	d3	600220800	1‏/6‏/1409 هـ
+ar	islamic	d3	1556668800	26‏/8‏/1440 هـ
+ar	islamic	d3	1556582400	25‏/8‏/1440 هـ
+ar	islamic	d3	-2177539200	9‏/9‏/1318 هـ
+ar	islamic	d3	1712000000	22‏/9‏/1445 هـ
+ar	islamic	d3	1719800000	25‏/12‏/1445 هـ
+ar	islamic	d3	1727500000	25‏/3‏/1446 هـ
+ar	islamic	d3	1742000000	15‏/9‏/1446 هـ
+ar	islamic	d3	1750000000	19‏/12‏/1446 هـ
+ar	islamic	d3	1594000000	15‏/11‏/1441 هـ
+ar	islamic	d3	1420070400	10‏/3‏/1436 هـ
+de	islamic	d0	1704445623	Freitag, 24. Dschumada II 1445 AH
+de	islamic	d0	1709164800	Donnerstag, 20. Shaʻban 1445 AH
+de	islamic	d0	1720958400	Sonntag, 9. Muharram 1446 AH
+de	islamic	d0	1735689599	Dienstag, 1. Radschab 1446 AH
+de	islamic	d0	936882309	Donnerstag, 29. Dschumada I 1420 AH
+de	islamic	d0	951872461	Mittwoch, 25. Dhu l-qaʿda 1420 AH
+de	islamic	d0	0	Donnerstag, 23. Shawwal 1389 AH
+de	islamic	d0	2174149845	Dienstag, 26. Shawwal 1460 AH
+de	islamic	d0	-2194711200	Freitag, 18. Safar 1318 AH
+de	islamic	d0	-12219292801	Donnerstag, 18. Ramadan 990 AH
+de	islamic	d0	-12219292800	Freitag, 19. Ramadan 990 AH
+de	islamic	d0	-28502180100	Samstag, 22. Dhu l-qaʿda 458 AH
+de	islamic	d0	-63517957200	Mittwoch, 25. Rabiʻ I -685 AH
+de	islamic	d0	253402374020	Samstag, 2. Rabiʻ II 9666 AH
+de	islamic	d0	1633480200	Mittwoch, 29. Safar 1443 AH
+de	islamic	d0	1649766600	Dienstag, 11. Ramadan 1443 AH
+de	islamic	d0	-3218832000	Mittwoch, 7. Ramadan 1284 AH
+de	islamic	d0	-1812153600	Dienstag, 16. Shaʻban 1330 AH
+de	islamic	d0	-1357603200	Samstag, 20. Dschumada II 1345 AH
+de	islamic	d0	600220800	Sonntag, 1. Dschumada II 1409 AH
+de	islamic	d0	1556668800	Mittwoch, 26. Shaʻban 1440 AH
+de	islamic	d0	1556582400	Dienstag, 25. Shaʻban 1440 AH
+de	islamic	d0	-2177539200	Montag, 9. Ramadan 1318 AH
+de	islamic	d0	1712000000	Montag, 22. Ramadan 1445 AH
+de	islamic	d0	1719800000	Montag, 25. Dhu l-Hiddscha 1445 AH
+de	islamic	d0	1727500000	Samstag, 25. Rabiʻ I 1446 AH
+de	islamic	d0	1742000000	Samstag, 15. Ramadan 1446 AH
+de	islamic	d0	1750000000	Sonntag, 19. Dhu l-Hiddscha 1446 AH
+de	islamic	d0	1594000000	Montag, 15. Dhu l-qaʿda 1441 AH
+de	islamic	d0	1420070400	Donnerstag, 10. Rabiʻ I 1436 AH
+de	islamic	d1	1704445623	24. Dschumada II 1445 AH
+de	islamic	d1	1709164800	20. Shaʻban 1445 AH
+de	islamic	d1	1720958400	9. Muharram 1446 AH
+de	islamic	d1	1735689599	1. Radschab 1446 AH
+de	islamic	d1	936882309	29. Dschumada I 1420 AH
+de	islamic	d1	951872461	25. Dhu l-qaʿda 1420 AH
+de	islamic	d1	0	23. Shawwal 1389 AH
+de	islamic	d1	2174149845	26. Shawwal 1460 AH
+de	islamic	d1	-2194711200	18. Safar 1318 AH
+de	islamic	d1	-12219292801	18. Ramadan 990 AH
+de	islamic	d1	-12219292800	19. Ramadan 990 AH
+de	islamic	d1	-28502180100	22. Dhu l-qaʿda 458 AH
+de	islamic	d1	-63517957200	25. Rabiʻ I -685 AH
+de	islamic	d1	253402374020	2. Rabiʻ II 9666 AH
+de	islamic	d1	1633480200	29. Safar 1443 AH
+de	islamic	d1	1649766600	11. Ramadan 1443 AH
+de	islamic	d1	-3218832000	7. Ramadan 1284 AH
+de	islamic	d1	-1812153600	16. Shaʻban 1330 AH
+de	islamic	d1	-1357603200	20. Dschumada II 1345 AH
+de	islamic	d1	600220800	1. Dschumada II 1409 AH
+de	islamic	d1	1556668800	26. Shaʻban 1440 AH
+de	islamic	d1	1556582400	25. Shaʻban 1440 AH
+de	islamic	d1	-2177539200	9. Ramadan 1318 AH
+de	islamic	d1	1712000000	22. Ramadan 1445 AH
+de	islamic	d1	1719800000	25. Dhu l-Hiddscha 1445 AH
+de	islamic	d1	1727500000	25. Rabiʻ I 1446 AH
+de	islamic	d1	1742000000	15. Ramadan 1446 AH
+de	islamic	d1	1750000000	19. Dhu l-Hiddscha 1446 AH
+de	islamic	d1	1594000000	15. Dhu l-qaʿda 1441 AH
+de	islamic	d1	1420070400	10. Rabiʻ I 1436 AH
+de	islamic	d2	1704445623	24.06.1445 AH
+de	islamic	d2	1709164800	20.08.1445 AH
+de	islamic	d2	1720958400	09.01.1446 AH
+de	islamic	d2	1735689599	01.07.1446 AH
+de	islamic	d2	936882309	29.05.1420 AH
+de	islamic	d2	951872461	25.11.1420 AH
+de	islamic	d2	0	23.10.1389 AH
+de	islamic	d2	2174149845	26.10.1460 AH
+de	islamic	d2	-2194711200	18.02.1318 AH
+de	islamic	d2	-12219292801	18.09.990 AH
+de	islamic	d2	-12219292800	19.09.990 AH
+de	islamic	d2	-28502180100	22.11.458 AH
+de	islamic	d2	-63517957200	25.03.-685 AH
+de	islamic	d2	253402374020	02.04.9666 AH
+de	islamic	d2	1633480200	29.02.1443 AH
+de	islamic	d2	1649766600	11.09.1443 AH
+de	islamic	d2	-3218832000	07.09.1284 AH
+de	islamic	d2	-1812153600	16.08.1330 AH
+de	islamic	d2	-1357603200	20.06.1345 AH
+de	islamic	d2	600220800	01.06.1409 AH
+de	islamic	d2	1556668800	26.08.1440 AH
+de	islamic	d2	1556582400	25.08.1440 AH
+de	islamic	d2	-2177539200	09.09.1318 AH
+de	islamic	d2	1712000000	22.09.1445 AH
+de	islamic	d2	1719800000	25.12.1445 AH
+de	islamic	d2	1727500000	25.03.1446 AH
+de	islamic	d2	1742000000	15.09.1446 AH
+de	islamic	d2	1750000000	19.12.1446 AH
+de	islamic	d2	1594000000	15.11.1441 AH
+de	islamic	d2	1420070400	10.03.1436 AH
+de	islamic	d3	1704445623	24.06.45 AH
+de	islamic	d3	1709164800	20.08.45 AH
+de	islamic	d3	1720958400	09.01.46 AH
+de	islamic	d3	1735689599	01.07.46 AH
+de	islamic	d3	936882309	29.05.20 AH
+de	islamic	d3	951872461	25.11.20 AH
+de	islamic	d3	0	23.10.89 AH
+de	islamic	d3	2174149845	26.10.60 AH
+de	islamic	d3	-2194711200	18.02.18 AH
+de	islamic	d3	-12219292801	18.09.90 AH
+de	islamic	d3	-12219292800	19.09.90 AH
+de	islamic	d3	-28502180100	22.11.58 AH
+de	islamic	d3	-63517957200	25.03.-85 AH
+de	islamic	d3	253402374020	02.04.66 AH
+de	islamic	d3	1633480200	29.02.43 AH
+de	islamic	d3	1649766600	11.09.43 AH
+de	islamic	d3	-3218832000	07.09.84 AH
+de	islamic	d3	-1812153600	16.08.30 AH
+de	islamic	d3	-1357603200	20.06.45 AH
+de	islamic	d3	600220800	01.06.09 AH
+de	islamic	d3	1556668800	26.08.40 AH
+de	islamic	d3	1556582400	25.08.40 AH
+de	islamic	d3	-2177539200	09.09.18 AH
+de	islamic	d3	1712000000	22.09.45 AH
+de	islamic	d3	1719800000	25.12.45 AH
+de	islamic	d3	1727500000	25.03.46 AH
+de	islamic	d3	1742000000	15.09.46 AH
+de	islamic	d3	1750000000	19.12.46 AH
+de	islamic	d3	1594000000	15.11.41 AH
+de	islamic	d3	1420070400	10.03.36 AH
+en	islamic	d0	1704445623	Friday, Jumada II 24, 1445 AH
+en	islamic	d0	1709164800	Thursday, Shaʻban 20, 1445 AH
+en	islamic	d0	1720958400	Sunday, Muharram 9, 1446 AH
+en	islamic	d0	1735689599	Tuesday, Rajab 1, 1446 AH
+en	islamic	d0	936882309	Thursday, Jumada I 29, 1420 AH
+en	islamic	d0	951872461	Wednesday, Dhuʻl-Qiʻdah 25, 1420 AH
+en	islamic	d0	0	Thursday, Shawwal 23, 1389 AH
+en	islamic	d0	2174149845	Tuesday, Shawwal 26, 1460 AH
+en	islamic	d0	-2194711200	Friday, Safar 18, 1318 AH
+en	islamic	d0	-12219292801	Thursday, Ramadan 18, 990 AH
+en	islamic	d0	-12219292800	Friday, Ramadan 19, 990 AH
+en	islamic	d0	-28502180100	Saturday, Dhuʻl-Qiʻdah 22, 458 AH
+en	islamic	d0	-63517957200	Wednesday, Rabiʻ I 25, -685 AH
+en	islamic	d0	253402374020	Saturday, Rabiʻ II 2, 9666 AH
+en	islamic	d0	1633480200	Wednesday, Safar 29, 1443 AH
+en	islamic	d0	1649766600	Tuesday, Ramadan 11, 1443 AH
+en	islamic	d0	-3218832000	Wednesday, Ramadan 7, 1284 AH
+en	islamic	d0	-1812153600	Tuesday, Shaʻban 16, 1330 AH
+en	islamic	d0	-1357603200	Saturday, Jumada II 20, 1345 AH
+en	islamic	d0	600220800	Sunday, Jumada II 1, 1409 AH
+en	islamic	d0	1556668800	Wednesday, Shaʻban 26, 1440 AH
+en	islamic	d0	1556582400	Tuesday, Shaʻban 25, 1440 AH
+en	islamic	d0	-2177539200	Monday, Ramadan 9, 1318 AH
+en	islamic	d0	1712000000	Monday, Ramadan 22, 1445 AH
+en	islamic	d0	1719800000	Monday, Dhuʻl-Hijjah 25, 1445 AH
+en	islamic	d0	1727500000	Saturday, Rabiʻ I 25, 1446 AH
+en	islamic	d0	1742000000	Saturday, Ramadan 15, 1446 AH
+en	islamic	d0	1750000000	Sunday, Dhuʻl-Hijjah 19, 1446 AH
+en	islamic	d0	1594000000	Monday, Dhuʻl-Qiʻdah 15, 1441 AH
+en	islamic	d0	1420070400	Thursday, Rabiʻ I 10, 1436 AH
+en	islamic	d1	1704445623	Jumada II 24, 1445 AH
+en	islamic	d1	1709164800	Shaʻban 20, 1445 AH
+en	islamic	d1	1720958400	Muharram 9, 1446 AH
+en	islamic	d1	1735689599	Rajab 1, 1446 AH
+en	islamic	d1	936882309	Jumada I 29, 1420 AH
+en	islamic	d1	951872461	Dhuʻl-Qiʻdah 25, 1420 AH
+en	islamic	d1	0	Shawwal 23, 1389 AH
+en	islamic	d1	2174149845	Shawwal 26, 1460 AH
+en	islamic	d1	-2194711200	Safar 18, 1318 AH
+en	islamic	d1	-12219292801	Ramadan 18, 990 AH
+en	islamic	d1	-12219292800	Ramadan 19, 990 AH
+en	islamic	d1	-28502180100	Dhuʻl-Qiʻdah 22, 458 AH
+en	islamic	d1	-63517957200	Rabiʻ I 25, -685 AH
+en	islamic	d1	253402374020	Rabiʻ II 2, 9666 AH
+en	islamic	d1	1633480200	Safar 29, 1443 AH
+en	islamic	d1	1649766600	Ramadan 11, 1443 AH
+en	islamic	d1	-3218832000	Ramadan 7, 1284 AH
+en	islamic	d1	-1812153600	Shaʻban 16, 1330 AH
+en	islamic	d1	-1357603200	Jumada II 20, 1345 AH
+en	islamic	d1	600220800	Jumada II 1, 1409 AH
+en	islamic	d1	1556668800	Shaʻban 26, 1440 AH
+en	islamic	d1	1556582400	Shaʻban 25, 1440 AH
+en	islamic	d1	-2177539200	Ramadan 9, 1318 AH
+en	islamic	d1	1712000000	Ramadan 22, 1445 AH
+en	islamic	d1	1719800000	Dhuʻl-Hijjah 25, 1445 AH
+en	islamic	d1	1727500000	Rabiʻ I 25, 1446 AH
+en	islamic	d1	1742000000	Ramadan 15, 1446 AH
+en	islamic	d1	1750000000	Dhuʻl-Hijjah 19, 1446 AH
+en	islamic	d1	1594000000	Dhuʻl-Qiʻdah 15, 1441 AH
+en	islamic	d1	1420070400	Rabiʻ I 10, 1436 AH
+en	islamic	d2	1704445623	Jum. II 24, 1445 AH
+en	islamic	d2	1709164800	Sha. 20, 1445 AH
+en	islamic	d2	1720958400	Muh. 9, 1446 AH
+en	islamic	d2	1735689599	Raj. 1, 1446 AH
+en	islamic	d2	936882309	Jum. I 29, 1420 AH
+en	islamic	d2	951872461	Dhuʻl-Q. 25, 1420 AH
+en	islamic	d2	0	Shaw. 23, 1389 AH
+en	islamic	d2	2174149845	Shaw. 26, 1460 AH
+en	islamic	d2	-2194711200	Saf. 18, 1318 AH
+en	islamic	d2	-12219292801	Ram. 18, 990 AH
+en	islamic	d2	-12219292800	Ram. 19, 990 AH
+en	islamic	d2	-28502180100	Dhuʻl-Q. 22, 458 AH
+en	islamic	d2	-63517957200	Rab. I 25, -685 AH
+en	islamic	d2	253402374020	Rab. II 2, 9666 AH
+en	islamic	d2	1633480200	Saf. 29, 1443 AH
+en	islamic	d2	1649766600	Ram. 11, 1443 AH
+en	islamic	d2	-3218832000	Ram. 7, 1284 AH
+en	islamic	d2	-1812153600	Sha. 16, 1330 AH
+en	islamic	d2	-1357603200	Jum. II 20, 1345 AH
+en	islamic	d2	600220800	Jum. II 1, 1409 AH
+en	islamic	d2	1556668800	Sha. 26, 1440 AH
+en	islamic	d2	1556582400	Sha. 25, 1440 AH
+en	islamic	d2	-2177539200	Ram. 9, 1318 AH
+en	islamic	d2	1712000000	Ram. 22, 1445 AH
+en	islamic	d2	1719800000	Dhuʻl-H. 25, 1445 AH
+en	islamic	d2	1727500000	Rab. I 25, 1446 AH
+en	islamic	d2	1742000000	Ram. 15, 1446 AH
+en	islamic	d2	1750000000	Dhuʻl-H. 19, 1446 AH
+en	islamic	d2	1594000000	Dhuʻl-Q. 15, 1441 AH
+en	islamic	d2	1420070400	Rab. I 10, 1436 AH
+en	islamic	d3	1704445623	6/24/1445 AH
+en	islamic	d3	1709164800	8/20/1445 AH
+en	islamic	d3	1720958400	1/9/1446 AH
+en	islamic	d3	1735689599	7/1/1446 AH
+en	islamic	d3	936882309	5/29/1420 AH
+en	islamic	d3	951872461	11/25/1420 AH
+en	islamic	d3	0	10/23/1389 AH
+en	islamic	d3	2174149845	10/26/1460 AH
+en	islamic	d3	-2194711200	2/18/1318 AH
+en	islamic	d3	-12219292801	9/18/990 AH
+en	islamic	d3	-12219292800	9/19/990 AH
+en	islamic	d3	-28502180100	11/22/458 AH
+en	islamic	d3	-63517957200	3/25/-685 AH
+en	islamic	d3	253402374020	4/2/9666 AH
+en	islamic	d3	1633480200	2/29/1443 AH
+en	islamic	d3	1649766600	9/11/1443 AH
+en	islamic	d3	-3218832000	9/7/1284 AH
+en	islamic	d3	-1812153600	8/16/1330 AH
+en	islamic	d3	-1357603200	6/20/1345 AH
+en	islamic	d3	600220800	6/1/1409 AH
+en	islamic	d3	1556668800	8/26/1440 AH
+en	islamic	d3	1556582400	8/25/1440 AH
+en	islamic	d3	-2177539200	9/9/1318 AH
+en	islamic	d3	1712000000	9/22/1445 AH
+en	islamic	d3	1719800000	12/25/1445 AH
+en	islamic	d3	1727500000	3/25/1446 AH
+en	islamic	d3	1742000000	9/15/1446 AH
+en	islamic	d3	1750000000	12/19/1446 AH
+en	islamic	d3	1594000000	11/15/1441 AH
+en	islamic	d3	1420070400	3/10/1436 AH
+fa	islamic	d0	1704445623	جمعه ۲۴ جمادی‌الثانی ۱۴۴۵ ه‍.ق.
+fa	islamic	d0	1709164800	پنجشنبه ۲۰ شعبان ۱۴۴۵ ه‍.ق.
+fa	islamic	d0	1720958400	یکشنبه ۹ محرم ۱۴۴۶ ه‍.ق.
+fa	islamic	d0	1735689599	سه‌شنبه ۱ رجب ۱۴۴۶ ه‍.ق.
+fa	islamic	d0	936882309	پنجشنبه ۲۹ جمادی‌الاول ۱۴۲۰ ه‍.ق.
+fa	islamic	d0	951872461	چهارشنبه ۲۵ ذیقعده ۱۴۲۰ ه‍.ق.
+fa	islamic	d0	0	پنجشنبه ۲۳ شوال ۱۳۸۹ ه‍.ق.
+fa	islamic	d0	2174149845	سه‌شنبه ۲۶ شوال ۱۴۶۰ ه‍.ق.
+fa	islamic	d0	-2194711200	جمعه ۱۸ صفر ۱۳۱۸ ه‍.ق.
+fa	islamic	d0	-12219292801	پنجشنبه ۱۸ رمضان ۹۹۰ ه‍.ق.
+fa	islamic	d0	-12219292800	جمعه ۱۹ رمضان ۹۹۰ ه‍.ق.
+fa	islamic	d0	-28502180100	شنبه ۲۲ ذیقعده ۴۵۸ ه‍.ق.
+fa	islamic	d0	-63517957200	چهارشنبه ۲۵ ربیع‌الاول ‎−۶۸۵ ه‍.ق.
+fa	islamic	d0	253402374020	شنبه ۲ ربیع‌الثانی ۹۶۶۶ ه‍.ق.
+fa	islamic	d0	1633480200	چهارشنبه ۲۹ صفر ۱۴۴۳ ه‍.ق.
+fa	islamic	d0	1649766600	سه‌شنبه ۱۱ رمضان ۱۴۴۳ ه‍.ق.
+fa	islamic	d0	-3218832000	چهارشنبه ۷ رمضان ۱۲۸۴ ه‍.ق.
+fa	islamic	d0	-1812153600	سه‌شنبه ۱۶ شعبان ۱۳۳۰ ه‍.ق.
+fa	islamic	d0	-1357603200	شنبه ۲۰ جمادی‌الثانی ۱۳۴۵ ه‍.ق.
+fa	islamic	d0	600220800	یکشنبه ۱ جمادی‌الثانی ۱۴۰۹ ه‍.ق.
+fa	islamic	d0	1556668800	چهارشنبه ۲۶ شعبان ۱۴۴۰ ه‍.ق.
+fa	islamic	d0	1556582400	سه‌شنبه ۲۵ شعبان ۱۴۴۰ ه‍.ق.
+fa	islamic	d0	-2177539200	دوشنبه ۹ رمضان ۱۳۱۸ ه‍.ق.
+fa	islamic	d0	1712000000	دوشنبه ۲۲ رمضان ۱۴۴۵ ه‍.ق.
+fa	islamic	d0	1719800000	دوشنبه ۲۵ ذیحجه ۱۴۴۵ ه‍.ق.
+fa	islamic	d0	1727500000	شنبه ۲۵ ربیع‌الاول ۱۴۴۶ ه‍.ق.
+fa	islamic	d0	1742000000	شنبه ۱۵ رمضان ۱۴۴۶ ه‍.ق.
+fa	islamic	d0	1750000000	یکشنبه ۱۹ ذیحجه ۱۴۴۶ ه‍.ق.
+fa	islamic	d0	1594000000	دوشنبه ۱۵ ذیقعده ۱۴۴۱ ه‍.ق.
+fa	islamic	d0	1420070400	پنجشنبه ۱۰ ربیع‌الاول ۱۴۳۶ ه‍.ق.
+fa	islamic	d1	1704445623	۲۴ جمادی‌الثانی ۱۴۴۵ ه‍.ق.
+fa	islamic	d1	1709164800	۲۰ شعبان ۱۴۴۵ ه‍.ق.
+fa	islamic	d1	1720958400	۹ محرم ۱۴۴۶ ه‍.ق.
+fa	islamic	d1	1735689599	۱ رجب ۱۴۴۶ ه‍.ق.
+fa	islamic	d1	936882309	۲۹ جمادی‌الاول ۱۴۲۰ ه‍.ق.
+fa	islamic	d1	951872461	۲۵ ذیقعده ۱۴۲۰ ه‍.ق.
+fa	islamic	d1	0	۲۳ شوال ۱۳۸۹ ه‍.ق.
+fa	islamic	d1	2174149845	۲۶ شوال ۱۴۶۰ ه‍.ق.
+fa	islamic	d1	-2194711200	۱۸ صفر ۱۳۱۸ ه‍.ق.
+fa	islamic	d1	-12219292801	۱۸ رمضان ۹۹۰ ه‍.ق.
+fa	islamic	d1	-12219292800	۱۹ رمضان ۹۹۰ ه‍.ق.
+fa	islamic	d1	-28502180100	۲۲ ذیقعده ۴۵۸ ه‍.ق.
+fa	islamic	d1	-63517957200	۲۵ ربیع‌الاول ‎−۶۸۵ ه‍.ق.
+fa	islamic	d1	253402374020	۲ ربیع‌الثانی ۹۶۶۶ ه‍.ق.
+fa	islamic	d1	1633480200	۲۹ صفر ۱۴۴۳ ه‍.ق.
+fa	islamic	d1	1649766600	۱۱ رمضان ۱۴۴۳ ه‍.ق.
+fa	islamic	d1	-3218832000	۷ رمضان ۱۲۸۴ ه‍.ق.
+fa	islamic	d1	-1812153600	۱۶ شعبان ۱۳۳۰ ه‍.ق.
+fa	islamic	d1	-1357603200	۲۰ جمادی‌الثانی ۱۳۴۵ ه‍.ق.
+fa	islamic	d1	600220800	۱ جمادی‌الثانی ۱۴۰۹ ه‍.ق.
+fa	islamic	d1	1556668800	۲۶ شعبان ۱۴۴۰ ه‍.ق.
+fa	islamic	d1	1556582400	۲۵ شعبان ۱۴۴۰ ه‍.ق.
+fa	islamic	d1	-2177539200	۹ رمضان ۱۳۱۸ ه‍.ق.
+fa	islamic	d1	1712000000	۲۲ رمضان ۱۴۴۵ ه‍.ق.
+fa	islamic	d1	1719800000	۲۵ ذیحجه ۱۴۴۵ ه‍.ق.
+fa	islamic	d1	1727500000	۲۵ ربیع‌الاول ۱۴۴۶ ه‍.ق.
+fa	islamic	d1	1742000000	۱۵ رمضان ۱۴۴۶ ه‍.ق.
+fa	islamic	d1	1750000000	۱۹ ذیحجه ۱۴۴۶ ه‍.ق.
+fa	islamic	d1	1594000000	۱۵ ذیقعده ۱۴۴۱ ه‍.ق.
+fa	islamic	d1	1420070400	۱۰ ربیع‌الاول ۱۴۳۶ ه‍.ق.
+fa	islamic	d2	1704445623	۲۴ جمادی‌الثانی ۱۴۴۵ ه‍.ق.
+fa	islamic	d2	1709164800	۲۰ شعبان ۱۴۴۵ ه‍.ق.
+fa	islamic	d2	1720958400	۹ محرم ۱۴۴۶ ه‍.ق.
+fa	islamic	d2	1735689599	۱ رجب ۱۴۴۶ ه‍.ق.
+fa	islamic	d2	936882309	۲۹ جمادی‌الاول ۱۴۲۰ ه‍.ق.
+fa	islamic	d2	951872461	۲۵ ذیقعده ۱۴۲۰ ه‍.ق.
+fa	islamic	d2	0	۲۳ شوال ۱۳۸۹ ه‍.ق.
+fa	islamic	d2	2174149845	۲۶ شوال ۱۴۶۰ ه‍.ق.
+fa	islamic	d2	-2194711200	۱۸ صفر ۱۳۱۸ ه‍.ق.
+fa	islamic	d2	-12219292801	۱۸ رمضان ۹۹۰ ه‍.ق.
+fa	islamic	d2	-12219292800	۱۹ رمضان ۹۹۰ ه‍.ق.
+fa	islamic	d2	-28502180100	۲۲ ذیقعده ۴۵۸ ه‍.ق.
+fa	islamic	d2	-63517957200	۲۵ ربیع‌الاول ‎−۶۸۵ ه‍.ق.
+fa	islamic	d2	253402374020	۲ ربیع‌الثانی ۹۶۶۶ ه‍.ق.
+fa	islamic	d2	1633480200	۲۹ صفر ۱۴۴۳ ه‍.ق.
+fa	islamic	d2	1649766600	۱۱ رمضان ۱۴۴۳ ه‍.ق.
+fa	islamic	d2	-3218832000	۷ رمضان ۱۲۸۴ ه‍.ق.
+fa	islamic	d2	-1812153600	۱۶ شعبان ۱۳۳۰ ه‍.ق.
+fa	islamic	d2	-1357603200	۲۰ جمادی‌الثانی ۱۳۴۵ ه‍.ق.
+fa	islamic	d2	600220800	۱ جمادی‌الثانی ۱۴۰۹ ه‍.ق.
+fa	islamic	d2	1556668800	۲۶ شعبان ۱۴۴۰ ه‍.ق.
+fa	islamic	d2	1556582400	۲۵ شعبان ۱۴۴۰ ه‍.ق.
+fa	islamic	d2	-2177539200	۹ رمضان ۱۳۱۸ ه‍.ق.
+fa	islamic	d2	1712000000	۲۲ رمضان ۱۴۴۵ ه‍.ق.
+fa	islamic	d2	1719800000	۲۵ ذیحجه ۱۴۴۵ ه‍.ق.
+fa	islamic	d2	1727500000	۲۵ ربیع‌الاول ۱۴۴۶ ه‍.ق.
+fa	islamic	d2	1742000000	۱۵ رمضان ۱۴۴۶ ه‍.ق.
+fa	islamic	d2	1750000000	۱۹ ذیحجه ۱۴۴۶ ه‍.ق.
+fa	islamic	d2	1594000000	۱۵ ذیقعده ۱۴۴۱ ه‍.ق.
+fa	islamic	d2	1420070400	۱۰ ربیع‌الاول ۱۴۳۶ ه‍.ق.
+fa	islamic	d3	1704445623	۱۴۴۵/۶/۲۴ ه‍.ق.
+fa	islamic	d3	1709164800	۱۴۴۵/۸/۲۰ ه‍.ق.
+fa	islamic	d3	1720958400	۱۴۴۶/۱/۹ ه‍.ق.
+fa	islamic	d3	1735689599	۱۴۴۶/۷/۱ ه‍.ق.
+fa	islamic	d3	936882309	۱۴۲۰/۵/۲۹ ه‍.ق.
+fa	islamic	d3	951872461	۱۴۲۰/۱۱/۲۵ ه‍.ق.
+fa	islamic	d3	0	۱۳۸۹/۱۰/۲۳ ه‍.ق.
+fa	islamic	d3	2174149845	۱۴۶۰/۱۰/۲۶ ه‍.ق.
+fa	islamic	d3	-2194711200	۱۳۱۸/۲/۱۸ ه‍.ق.
+fa	islamic	d3	-12219292801	۹۹۰/۹/۱۸ ه‍.ق.
+fa	islamic	d3	-12219292800	۹۹۰/۹/۱۹ ه‍.ق.
+fa	islamic	d3	-28502180100	۴۵۸/۱۱/۲۲ ه‍.ق.
+fa	islamic	d3	-63517957200	‎−۶۸۵/۳/۲۵ ه‍.ق.
+fa	islamic	d3	253402374020	۹۶۶۶/۴/۲ ه‍.ق.
+fa	islamic	d3	1633480200	۱۴۴۳/۲/۲۹ ه‍.ق.
+fa	islamic	d3	1649766600	۱۴۴۳/۹/۱۱ ه‍.ق.
+fa	islamic	d3	-3218832000	۱۲۸۴/۹/۷ ه‍.ق.
+fa	islamic	d3	-1812153600	۱۳۳۰/۸/۱۶ ه‍.ق.
+fa	islamic	d3	-1357603200	۱۳۴۵/۶/۲۰ ه‍.ق.
+fa	islamic	d3	600220800	۱۴۰۹/۶/۱ ه‍.ق.
+fa	islamic	d3	1556668800	۱۴۴۰/۸/۲۶ ه‍.ق.
+fa	islamic	d3	1556582400	۱۴۴۰/۸/۲۵ ه‍.ق.
+fa	islamic	d3	-2177539200	۱۳۱۸/۹/۹ ه‍.ق.
+fa	islamic	d3	1712000000	۱۴۴۵/۹/۲۲ ه‍.ق.
+fa	islamic	d3	1719800000	۱۴۴۵/۱۲/۲۵ ه‍.ق.
+fa	islamic	d3	1727500000	۱۴۴۶/۳/۲۵ ه‍.ق.
+fa	islamic	d3	1742000000	۱۴۴۶/۹/۱۵ ه‍.ق.
+fa	islamic	d3	1750000000	۱۴۴۶/۱۲/۱۹ ه‍.ق.
+fa	islamic	d3	1594000000	۱۴۴۱/۱۱/۱۵ ه‍.ق.
+fa	islamic	d3	1420070400	۱۴۳۶/۳/۱۰ ه‍.ق.
+fr	islamic	d0	1704445623	vendredi 24 joumada ath-thania 1445 AH
+fr	islamic	d0	1709164800	jeudi 20 chaabane 1445 AH
+fr	islamic	d0	1720958400	dimanche 9 mouharram 1446 AH
+fr	islamic	d0	1735689599	mardi 1 rajab 1446 AH
+fr	islamic	d0	936882309	jeudi 29 joumada al oula 1420 AH
+fr	islamic	d0	951872461	mercredi 25 dhou al qi`da 1420 AH
+fr	islamic	d0	0	jeudi 23 chawwal 1389 AH
+fr	islamic	d0	2174149845	mardi 26 chawwal 1460 AH
+fr	islamic	d0	-2194711200	vendredi 18 safar 1318 AH
+fr	islamic	d0	-12219292801	jeudi 18 ramadan 990 AH
+fr	islamic	d0	-12219292800	vendredi 19 ramadan 990 AH
+fr	islamic	d0	-28502180100	samedi 22 dhou al qi`da 458 AH
+fr	islamic	d0	-63517957200	mercredi 25 rabia al awal -685 AH
+fr	islamic	d0	253402374020	samedi 2 rabia ath-thani 9666 AH
+fr	islamic	d0	1633480200	mercredi 29 safar 1443 AH
+fr	islamic	d0	1649766600	mardi 11 ramadan 1443 AH
+fr	islamic	d0	-3218832000	mercredi 7 ramadan 1284 AH
+fr	islamic	d0	-1812153600	mardi 16 chaabane 1330 AH
+fr	islamic	d0	-1357603200	samedi 20 joumada ath-thania 1345 AH
+fr	islamic	d0	600220800	dimanche 1 joumada ath-thania 1409 AH
+fr	islamic	d0	1556668800	mercredi 26 chaabane 1440 AH
+fr	islamic	d0	1556582400	mardi 25 chaabane 1440 AH
+fr	islamic	d0	-2177539200	lundi 9 ramadan 1318 AH
+fr	islamic	d0	1712000000	lundi 22 ramadan 1445 AH
+fr	islamic	d0	1719800000	lundi 25 dhou al-hijja 1445 AH
+fr	islamic	d0	1727500000	samedi 25 rabia al awal 1446 AH
+fr	islamic	d0	1742000000	samedi 15 ramadan 1446 AH
+fr	islamic	d0	1750000000	dimanche 19 dhou al-hijja 1446 AH
+fr	islamic	d0	1594000000	lundi 15 dhou al qi`da 1441 AH
+fr	islamic	d0	1420070400	jeudi 10 rabia al awal 1436 AH
+fr	islamic	d1	1704445623	24 joumada ath-thania 1445 AH
+fr	islamic	d1	1709164800	20 chaabane 1445 AH
+fr	islamic	d1	1720958400	9 mouharram 1446 AH
+fr	islamic	d1	1735689599	1 rajab 1446 AH
+fr	islamic	d1	936882309	29 joumada al oula 1420 AH
+fr	islamic	d1	951872461	25 dhou al qi`da 1420 AH
+fr	islamic	d1	0	23 chawwal 1389 AH
+fr	islamic	d1	2174149845	26 chawwal 1460 AH
+fr	islamic	d1	-2194711200	18 safar 1318 AH
+fr	islamic	d1	-12219292801	18 ramadan 990 AH
+fr	islamic	d1	-12219292800	19 ramadan 990 AH
+fr	islamic	d1	-28502180100	22 dhou al qi`da 458 AH
+fr	islamic	d1	-63517957200	25 rabia al awal -685 AH
+fr	islamic	d1	253402374020	2 rabia ath-thani 9666 AH
+fr	islamic	d1	1633480200	29 safar 1443 AH
+fr	islamic	d1	1649766600	11 ramadan 1443 AH
+fr	islamic	d1	-3218832000	7 ramadan 1284 AH
+fr	islamic	d1	-1812153600	16 chaabane 1330 AH
+fr	islamic	d1	-1357603200	20 joumada ath-thania 1345 AH
+fr	islamic	d1	600220800	1 joumada ath-thania 1409 AH
+fr	islamic	d1	1556668800	26 chaabane 1440 AH
+fr	islamic	d1	1556582400	25 chaabane 1440 AH
+fr	islamic	d1	-2177539200	9 ramadan 1318 AH
+fr	islamic	d1	1712000000	22 ramadan 1445 AH
+fr	islamic	d1	1719800000	25 dhou al-hijja 1445 AH
+fr	islamic	d1	1727500000	25 rabia al awal 1446 AH
+fr	islamic	d1	1742000000	15 ramadan 1446 AH
+fr	islamic	d1	1750000000	19 dhou al-hijja 1446 AH
+fr	islamic	d1	1594000000	15 dhou al qi`da 1441 AH
+fr	islamic	d1	1420070400	10 rabia al awal 1436 AH
+fr	islamic	d2	1704445623	24 joum. tha. 1445 AH
+fr	islamic	d2	1709164800	20 chaa. 1445 AH
+fr	islamic	d2	1720958400	9 mouh. 1446 AH
+fr	islamic	d2	1735689599	1 raj. 1446 AH
+fr	islamic	d2	936882309	29 joum. oul. 1420 AH
+fr	islamic	d2	951872461	25 dhou. q. 1420 AH
+fr	islamic	d2	0	23 chaw. 1389 AH
+fr	islamic	d2	2174149845	26 chaw. 1460 AH
+fr	islamic	d2	-2194711200	18 saf. 1318 AH
+fr	islamic	d2	-12219292801	18 ram. 990 AH
+fr	islamic	d2	-12219292800	19 ram. 990 AH
+fr	islamic	d2	-28502180100	22 dhou. q. 458 AH
+fr	islamic	d2	-63517957200	25 rab. aw. -685 AH
+fr	islamic	d2	253402374020	2 rab. th. 9666 AH
+fr	islamic	d2	1633480200	29 saf. 1443 AH
+fr	islamic	d2	1649766600	11 ram. 1443 AH
+fr	islamic	d2	-3218832000	7 ram. 1284 AH
+fr	islamic	d2	-1812153600	16 chaa. 1330 AH
+fr	islamic	d2	-1357603200	20 joum. tha. 1345 AH
+fr	islamic	d2	600220800	1 joum. tha. 1409 AH
+fr	islamic	d2	1556668800	26 chaa. 1440 AH
+fr	islamic	d2	1556582400	25 chaa. 1440 AH
+fr	islamic	d2	-2177539200	9 ram. 1318 AH
+fr	islamic	d2	1712000000	22 ram. 1445 AH
+fr	islamic	d2	1719800000	25 dhou. h. 1445 AH
+fr	islamic	d2	1727500000	25 rab. aw. 1446 AH
+fr	islamic	d2	1742000000	15 ram. 1446 AH
+fr	islamic	d2	1750000000	19 dhou. h. 1446 AH
+fr	islamic	d2	1594000000	15 dhou. q. 1441 AH
+fr	islamic	d2	1420070400	10 rab. aw. 1436 AH
+fr	islamic	d3	1704445623	24/06/1445 H
+fr	islamic	d3	1709164800	20/08/1445 H
+fr	islamic	d3	1720958400	09/01/1446 H
+fr	islamic	d3	1735689599	01/07/1446 H
+fr	islamic	d3	936882309	29/05/1420 H
+fr	islamic	d3	951872461	25/11/1420 H
+fr	islamic	d3	0	23/10/1389 H
+fr	islamic	d3	2174149845	26/10/1460 H
+fr	islamic	d3	-2194711200	18/02/1318 H
+fr	islamic	d3	-12219292801	18/09/990 H
+fr	islamic	d3	-12219292800	19/09/990 H
+fr	islamic	d3	-28502180100	22/11/458 H
+fr	islamic	d3	-63517957200	25/03/-685 H
+fr	islamic	d3	253402374020	02/04/9666 H
+fr	islamic	d3	1633480200	29/02/1443 H
+fr	islamic	d3	1649766600	11/09/1443 H
+fr	islamic	d3	-3218832000	07/09/1284 H
+fr	islamic	d3	-1812153600	16/08/1330 H
+fr	islamic	d3	-1357603200	20/06/1345 H
+fr	islamic	d3	600220800	01/06/1409 H
+fr	islamic	d3	1556668800	26/08/1440 H
+fr	islamic	d3	1556582400	25/08/1440 H
+fr	islamic	d3	-2177539200	09/09/1318 H
+fr	islamic	d3	1712000000	22/09/1445 H
+fr	islamic	d3	1719800000	25/12/1445 H
+fr	islamic	d3	1727500000	25/03/1446 H
+fr	islamic	d3	1742000000	15/09/1446 H
+fr	islamic	d3	1750000000	19/12/1446 H
+fr	islamic	d3	1594000000	15/11/1441 H
+fr	islamic	d3	1420070400	10/03/1436 H
+he	islamic	d0	1704445623	יום שישי, 24 בג׳ומאדא א-ת׳אניה 1445 הג׳רה
+he	islamic	d0	1709164800	יום חמישי, 20 בשעבאן 1445 הג׳רה
+he	islamic	d0	1720958400	יום ראשון, 9 במוחרם 1446 הג׳רה
+he	islamic	d0	1735689599	יום שלישי, 1 ברג׳ב 1446 הג׳רה
+he	islamic	d0	936882309	יום חמישי, 29 בג׳ומאדא אל-אולא 1420 הג׳רה
+he	islamic	d0	951872461	יום רביעי, 25 בד׳ו אל־קעדה 1420 הג׳רה
+he	islamic	d0	0	יום חמישי, 23 בשוואל 1389 הג׳רה
+he	islamic	d0	2174149845	יום שלישי, 26 בשוואל 1460 הג׳רה
+he	islamic	d0	-2194711200	יום שישי, 18 בצפר 1318 הג׳רה
+he	islamic	d0	-12219292801	יום חמישי, 18 ברמדאן 990 הג׳רה
+he	islamic	d0	-12219292800	יום שישי, 19 ברמדאן 990 הג׳רה
+he	islamic	d0	-28502180100	יום שבת, 22 בד׳ו אל־קעדה 458 הג׳רה
+he	islamic	d0	-63517957200	יום רביעי, 25 ברביע אל-אוול ‎-685 הג׳רה
+he	islamic	d0	253402374020	יום שבת, 2 ברביע א-ת׳אני 9666 הג׳רה
+he	islamic	d0	1633480200	יום רביעי, 29 בצפר 1443 הג׳רה
+he	islamic	d0	1649766600	יום שלישי, 11 ברמדאן 1443 הג׳רה
+he	islamic	d0	-3218832000	יום רביעי, 7 ברמדאן 1284 הג׳רה
+he	islamic	d0	-1812153600	יום שלישי, 16 בשעבאן 1330 הג׳רה
+he	islamic	d0	-1357603200	יום שבת, 20 בג׳ומאדא א-ת׳אניה 1345 הג׳רה
+he	islamic	d0	600220800	יום ראשון, 1 בג׳ומאדא א-ת׳אניה 1409 הג׳רה
+he	islamic	d0	1556668800	יום רביעי, 26 בשעבאן 1440 הג׳רה
+he	islamic	d0	1556582400	יום שלישי, 25 בשעבאן 1440 הג׳רה
+he	islamic	d0	-2177539200	יום שני, 9 ברמדאן 1318 הג׳רה
+he	islamic	d0	1712000000	יום שני, 22 ברמדאן 1445 הג׳רה
+he	islamic	d0	1719800000	יום שני, 25 בד׳ו אל־חיג׳ה 1445 הג׳רה
+he	islamic	d0	1727500000	יום שבת, 25 ברביע אל-אוול 1446 הג׳רה
+he	islamic	d0	1742000000	יום שבת, 15 ברמדאן 1446 הג׳רה
+he	islamic	d0	1750000000	יום ראשון, 19 בד׳ו אל־חיג׳ה 1446 הג׳רה
+he	islamic	d0	1594000000	יום שני, 15 בד׳ו אל־קעדה 1441 הג׳רה
+he	islamic	d0	1420070400	יום חמישי, 10 ברביע אל-אוול 1436 הג׳רה
+he	islamic	d1	1704445623	24 בג׳ומאדא א-ת׳אניה 1445 הג׳רה
+he	islamic	d1	1709164800	20 בשעבאן 1445 הג׳רה
+he	islamic	d1	1720958400	9 במוחרם 1446 הג׳רה
+he	islamic	d1	1735689599	1 ברג׳ב 1446 הג׳רה
+he	islamic	d1	936882309	29 בג׳ומאדא אל-אולא 1420 הג׳רה
+he	islamic	d1	951872461	25 בד׳ו אל־קעדה 1420 הג׳רה
+he	islamic	d1	0	23 בשוואל 1389 הג׳רה
+he	islamic	d1	2174149845	26 בשוואל 1460 הג׳רה
+he	islamic	d1	-2194711200	18 בצפר 1318 הג׳רה
+he	islamic	d1	-12219292801	18 ברמדאן 990 הג׳רה
+he	islamic	d1	-12219292800	19 ברמדאן 990 הג׳רה
+he	islamic	d1	-28502180100	22 בד׳ו אל־קעדה 458 הג׳רה
+he	islamic	d1	-63517957200	25 ברביע אל-אוול ‎-685 הג׳רה
+he	islamic	d1	253402374020	2 ברביע א-ת׳אני 9666 הג׳רה
+he	islamic	d1	1633480200	29 בצפר 1443 הג׳רה
+he	islamic	d1	1649766600	11 ברמדאן 1443 הג׳רה
+he	islamic	d1	-3218832000	7 ברמדאן 1284 הג׳רה
+he	islamic	d1	-1812153600	16 בשעבאן 1330 הג׳רה
+he	islamic	d1	-1357603200	20 בג׳ומאדא א-ת׳אניה 1345 הג׳רה
+he	islamic	d1	600220800	1 בג׳ומאדא א-ת׳אניה 1409 הג׳רה
+he	islamic	d1	1556668800	26 בשעבאן 1440 הג׳רה
+he	islamic	d1	1556582400	25 בשעבאן 1440 הג׳רה
+he	islamic	d1	-2177539200	9 ברמדאן 1318 הג׳רה
+he	islamic	d1	1712000000	22 ברמדאן 1445 הג׳רה
+he	islamic	d1	1719800000	25 בד׳ו אל־חיג׳ה 1445 הג׳רה
+he	islamic	d1	1727500000	25 ברביע אל-אוול 1446 הג׳רה
+he	islamic	d1	1742000000	15 ברמדאן 1446 הג׳רה
+he	islamic	d1	1750000000	19 בד׳ו אל־חיג׳ה 1446 הג׳רה
+he	islamic	d1	1594000000	15 בד׳ו אל־קעדה 1441 הג׳רה
+he	islamic	d1	1420070400	10 ברביע אל-אוול 1436 הג׳רה
+he	islamic	d2	1704445623	24 בג׳ומאדא ב׳ 1445 הג׳רה
+he	islamic	d2	1709164800	20 בשעבאן 1445 הג׳רה
+he	islamic	d2	1720958400	9 במוחרם 1446 הג׳רה
+he	islamic	d2	1735689599	1 ברג׳ב 1446 הג׳רה
+he	islamic	d2	936882309	29 בג׳ומאדא א׳ 1420 הג׳רה
+he	islamic	d2	951872461	25 בד׳ו אל-קעדה 1420 הג׳רה
+he	islamic	d2	0	23 בשוואל 1389 הג׳רה
+he	islamic	d2	2174149845	26 בשוואל 1460 הג׳רה
+he	islamic	d2	-2194711200	18 בצפר 1318 הג׳רה
+he	islamic	d2	-12219292801	18 ברמדאן 990 הג׳רה
+he	islamic	d2	-12219292800	19 ברמדאן 990 הג׳רה
+he	islamic	d2	-28502180100	22 בד׳ו אל-קעדה 458 הג׳רה
+he	islamic	d2	-63517957200	25 ברביע א׳ ‎-685 הג׳רה
+he	islamic	d2	253402374020	2 ברביע ב׳ 9666 הג׳רה
+he	islamic	d2	1633480200	29 בצפר 1443 הג׳רה
+he	islamic	d2	1649766600	11 ברמדאן 1443 הג׳רה
+he	islamic	d2	-3218832000	7 ברמדאן 1284 הג׳רה
+he	islamic	d2	-1812153600	16 בשעבאן 1330 הג׳רה
+he	islamic	d2	-1357603200	20 בג׳ומאדא ב׳ 1345 הג׳רה
+he	islamic	d2	600220800	1 בג׳ומאדא ב׳ 1409 הג׳רה
+he	islamic	d2	1556668800	26 בשעבאן 1440 הג׳רה
+he	islamic	d2	1556582400	25 בשעבאן 1440 הג׳רה
+he	islamic	d2	-2177539200	9 ברמדאן 1318 הג׳רה
+he	islamic	d2	1712000000	22 ברמדאן 1445 הג׳רה
+he	islamic	d2	1719800000	25 בד׳ו אל-חיג׳ה 1445 הג׳רה
+he	islamic	d2	1727500000	25 ברביע א׳ 1446 הג׳רה
+he	islamic	d2	1742000000	15 ברמדאן 1446 הג׳רה
+he	islamic	d2	1750000000	19 בד׳ו אל-חיג׳ה 1446 הג׳רה
+he	islamic	d2	1594000000	15 בד׳ו אל-קעדה 1441 הג׳רה
+he	islamic	d2	1420070400	10 ברביע א׳ 1436 הג׳רה
+he	islamic	d3	1704445623	24/06/45 הג׳רה
+he	islamic	d3	1709164800	20/08/45 הג׳רה
+he	islamic	d3	1720958400	09/01/46 הג׳רה
+he	islamic	d3	1735689599	01/07/46 הג׳רה
+he	islamic	d3	936882309	29/05/20 הג׳רה
+he	islamic	d3	951872461	25/11/20 הג׳רה
+he	islamic	d3	0	23/10/89 הג׳רה
+he	islamic	d3	2174149845	26/10/60 הג׳רה
+he	islamic	d3	-2194711200	18/02/18 הג׳רה
+he	islamic	d3	-12219292801	18/09/90 הג׳רה
+he	islamic	d3	-12219292800	19/09/90 הג׳רה
+he	islamic	d3	-28502180100	22/11/58 הג׳רה
+he	islamic	d3	-63517957200	25/03/‎-85 הג׳רה
+he	islamic	d3	253402374020	02/04/66 הג׳רה
+he	islamic	d3	1633480200	29/02/43 הג׳רה
+he	islamic	d3	1649766600	11/09/43 הג׳רה
+he	islamic	d3	-3218832000	07/09/84 הג׳רה
+he	islamic	d3	-1812153600	16/08/30 הג׳רה
+he	islamic	d3	-1357603200	20/06/45 הג׳רה
+he	islamic	d3	600220800	01/06/09 הג׳רה
+he	islamic	d3	1556668800	26/08/40 הג׳רה
+he	islamic	d3	1556582400	25/08/40 הג׳רה
+he	islamic	d3	-2177539200	09/09/18 הג׳רה
+he	islamic	d3	1712000000	22/09/45 הג׳רה
+he	islamic	d3	1719800000	25/12/45 הג׳רה
+he	islamic	d3	1727500000	25/03/46 הג׳רה
+he	islamic	d3	1742000000	15/09/46 הג׳רה
+he	islamic	d3	1750000000	19/12/46 הג׳רה
+he	islamic	d3	1594000000	15/11/41 הג׳רה
+he	islamic	d3	1420070400	10/03/36 הג׳רה
+hi	islamic	d0	1704445623	AH शुक्रवार, 24 जुम्डा द्वितीय 1445
+hi	islamic	d0	1709164800	AH गुरुवार, 20 शावन 1445
+hi	islamic	d0	1720958400	AH रविवार, 9 मुहर्रम 1446
+hi	islamic	d0	1735689599	AH मंगलवार, 1 रजब 1446
+hi	islamic	d0	936882309	AH गुरुवार, 29 जुम्डा प्रथम 1420
+hi	islamic	d0	951872461	AH बुधवार, 25 जिल-क्दाह 1420
+hi	islamic	d0	0	AH गुरुवार, 23 शव्व्ल 1389
+hi	islamic	d0	2174149845	AH मंगलवार, 26 शव्व्ल 1460
+hi	islamic	d0	-2194711200	AH शुक्रवार, 18 सफर 1318
+hi	islamic	d0	-12219292801	AH गुरुवार, 18 रमजान 990
+hi	islamic	d0	-12219292800	AH शुक्रवार, 19 रमजान 990
+hi	islamic	d0	-28502180100	AH शनिवार, 22 जिल-क्दाह 458
+hi	islamic	d0	-63517957200	AH बुधवार, 25 राबी प्रथम -685
+hi	islamic	d0	253402374020	AH शनिवार, 2 राबी द्वितीय 9666
+hi	islamic	d0	1633480200	AH बुधवार, 29 सफर 1443
+hi	islamic	d0	1649766600	AH मंगलवार, 11 रमजान 1443
+hi	islamic	d0	-3218832000	AH बुधवार, 7 रमजान 1284
+hi	islamic	d0	-1812153600	AH मंगलवार, 16 शावन 1330
+hi	islamic	d0	-1357603200	AH शनिवार, 20 जुम्डा द्वितीय 1345
+hi	islamic	d0	600220800	AH रविवार, 1 जुम्डा द्वितीय 1409
+hi	islamic	d0	1556668800	AH बुधवार, 26 शावन 1440
+hi	islamic	d0	1556582400	AH मंगलवार, 25 शावन 1440
+hi	islamic	d0	-2177539200	AH सोमवार, 9 रमजान 1318
+hi	islamic	d0	1712000000	AH सोमवार, 22 रमजान 1445
+hi	islamic	d0	1719800000	AH सोमवार, 25 जिल्-हिज्जाह 1445
+hi	islamic	d0	1727500000	AH शनिवार, 25 राबी प्रथम 1446
+hi	islamic	d0	1742000000	AH शनिवार, 15 रमजान 1446
+hi	islamic	d0	1750000000	AH रविवार, 19 जिल्-हिज्जाह 1446
+hi	islamic	d0	1594000000	AH सोमवार, 15 जिल-क्दाह 1441
+hi	islamic	d0	1420070400	AH गुरुवार, 10 राबी प्रथम 1436
+hi	islamic	d1	1704445623	AH 24 जुम्डा द्वितीय 1445
+hi	islamic	d1	1709164800	AH 20 शावन 1445
+hi	islamic	d1	1720958400	AH 9 मुहर्रम 1446
+hi	islamic	d1	1735689599	AH 1 रजब 1446
+hi	islamic	d1	936882309	AH 29 जुम्डा प्रथम 1420
+hi	islamic	d1	951872461	AH 25 जिल-क्दाह 1420
+hi	islamic	d1	0	AH 23 शव्व्ल 1389
+hi	islamic	d1	2174149845	AH 26 शव्व्ल 1460
+hi	islamic	d1	-2194711200	AH 18 सफर 1318
+hi	islamic	d1	-12219292801	AH 18 रमजान 990
+hi	islamic	d1	-12219292800	AH 19 रमजान 990
+hi	islamic	d1	-28502180100	AH 22 जिल-क्दाह 458
+hi	islamic	d1	-63517957200	AH 25 राबी प्रथम -685
+hi	islamic	d1	253402374020	AH 2 राबी द्वितीय 9666
+hi	islamic	d1	1633480200	AH 29 सफर 1443
+hi	islamic	d1	1649766600	AH 11 रमजान 1443
+hi	islamic	d1	-3218832000	AH 7 रमजान 1284
+hi	islamic	d1	-1812153600	AH 16 शावन 1330
+hi	islamic	d1	-1357603200	AH 20 जुम्डा द्वितीय 1345
+hi	islamic	d1	600220800	AH 1 जुम्डा द्वितीय 1409
+hi	islamic	d1	1556668800	AH 26 शावन 1440
+hi	islamic	d1	1556582400	AH 25 शावन 1440
+hi	islamic	d1	-2177539200	AH 9 रमजान 1318
+hi	islamic	d1	1712000000	AH 22 रमजान 1445
+hi	islamic	d1	1719800000	AH 25 जिल्-हिज्जाह 1445
+hi	islamic	d1	1727500000	AH 25 राबी प्रथम 1446
+hi	islamic	d1	1742000000	AH 15 रमजान 1446
+hi	islamic	d1	1750000000	AH 19 जिल्-हिज्जाह 1446
+hi	islamic	d1	1594000000	AH 15 जिल-क्दाह 1441
+hi	islamic	d1	1420070400	AH 10 राबी प्रथम 1436
+hi	islamic	d2	1704445623	AH 24 Jum. II 1445
+hi	islamic	d2	1709164800	AH 20 Sha. 1445
+hi	islamic	d2	1720958400	AH 9 Muh. 1446
+hi	islamic	d2	1735689599	AH 1 Raj. 1446
+hi	islamic	d2	936882309	AH 29 Jum. I 1420
+hi	islamic	d2	951872461	AH 25 Dhuʻl-Q. 1420
+hi	islamic	d2	0	AH 23 Shaw. 1389
+hi	islamic	d2	2174149845	AH 26 Shaw. 1460
+hi	islamic	d2	-2194711200	AH 18 Saf. 1318
+hi	islamic	d2	-12219292801	AH 18 Ram. 990
+hi	islamic	d2	-12219292800	AH 19 Ram. 990
+hi	islamic	d2	-28502180100	AH 22 Dhuʻl-Q. 458
+hi	islamic	d2	-63517957200	AH 25 Rab. I -685
+hi	islamic	d2	253402374020	AH 2 Rab. II 9666
+hi	islamic	d2	1633480200	AH 29 Saf. 1443
+hi	islamic	d2	1649766600	AH 11 Ram. 1443
+hi	islamic	d2	-3218832000	AH 7 Ram. 1284
+hi	islamic	d2	-1812153600	AH 16 Sha. 1330
+hi	islamic	d2	-1357603200	AH 20 Jum. II 1345
+hi	islamic	d2	600220800	AH 1 Jum. II 1409
+hi	islamic	d2	1556668800	AH 26 Sha. 1440
+hi	islamic	d2	1556582400	AH 25 Sha. 1440
+hi	islamic	d2	-2177539200	AH 9 Ram. 1318
+hi	islamic	d2	1712000000	AH 22 Ram. 1445
+hi	islamic	d2	1719800000	AH 25 Dhuʻl-H. 1445
+hi	islamic	d2	1727500000	AH 25 Rab. I 1446
+hi	islamic	d2	1742000000	AH 15 Ram. 1446
+hi	islamic	d2	1750000000	AH 19 Dhuʻl-H. 1446
+hi	islamic	d2	1594000000	AH 15 Dhuʻl-Q. 1441
+hi	islamic	d2	1420070400	AH 10 Rab. I 1436
+hi	islamic	d3	1704445623	AH 24/6/1445
+hi	islamic	d3	1709164800	AH 20/8/1445
+hi	islamic	d3	1720958400	AH 9/1/1446
+hi	islamic	d3	1735689599	AH 1/7/1446
+hi	islamic	d3	936882309	AH 29/5/1420
+hi	islamic	d3	951872461	AH 25/11/1420
+hi	islamic	d3	0	AH 23/10/1389
+hi	islamic	d3	2174149845	AH 26/10/1460
+hi	islamic	d3	-2194711200	AH 18/2/1318
+hi	islamic	d3	-12219292801	AH 18/9/990
+hi	islamic	d3	-12219292800	AH 19/9/990
+hi	islamic	d3	-28502180100	AH 22/11/458
+hi	islamic	d3	-63517957200	AH 25/3/-685
+hi	islamic	d3	253402374020	AH 2/4/9666
+hi	islamic	d3	1633480200	AH 29/2/1443
+hi	islamic	d3	1649766600	AH 11/9/1443
+hi	islamic	d3	-3218832000	AH 7/9/1284
+hi	islamic	d3	-1812153600	AH 16/8/1330
+hi	islamic	d3	-1357603200	AH 20/6/1345
+hi	islamic	d3	600220800	AH 1/6/1409
+hi	islamic	d3	1556668800	AH 26/8/1440
+hi	islamic	d3	1556582400	AH 25/8/1440
+hi	islamic	d3	-2177539200	AH 9/9/1318
+hi	islamic	d3	1712000000	AH 22/9/1445
+hi	islamic	d3	1719800000	AH 25/12/1445
+hi	islamic	d3	1727500000	AH 25/3/1446
+hi	islamic	d3	1742000000	AH 15/9/1446
+hi	islamic	d3	1750000000	AH 19/12/1446
+hi	islamic	d3	1594000000	AH 15/11/1441
+hi	islamic	d3	1420070400	AH 10/3/1436
+ja	islamic	d0	1704445623	AH1445年6月24日金曜日
+ja	islamic	d0	1709164800	AH1445年8月20日木曜日
+ja	islamic	d0	1720958400	AH1446年1月9日日曜日
+ja	islamic	d0	1735689599	AH1446年7月1日火曜日
+ja	islamic	d0	936882309	AH1420年5月29日木曜日
+ja	islamic	d0	951872461	AH1420年11月25日水曜日
+ja	islamic	d0	0	AH1389年10月23日木曜日
+ja	islamic	d0	2174149845	AH1460年10月26日火曜日
+ja	islamic	d0	-2194711200	AH1318年2月18日金曜日
+ja	islamic	d0	-12219292801	AH990年9月18日木曜日
+ja	islamic	d0	-12219292800	AH990年9月19日金曜日
+ja	islamic	d0	-28502180100	AH458年11月22日土曜日
+ja	islamic	d0	-63517957200	AH-685年3月25日水曜日
+ja	islamic	d0	253402374020	AH9666年4月2日土曜日
+ja	islamic	d0	1633480200	AH1443年2月29日水曜日
+ja	islamic	d0	1649766600	AH1443年9月11日火曜日
+ja	islamic	d0	-3218832000	AH1284年9月7日水曜日
+ja	islamic	d0	-1812153600	AH1330年8月16日火曜日
+ja	islamic	d0	-1357603200	AH1345年6月20日土曜日
+ja	islamic	d0	600220800	AH1409年6月1日日曜日
+ja	islamic	d0	1556668800	AH1440年8月26日水曜日
+ja	islamic	d0	1556582400	AH1440年8月25日火曜日
+ja	islamic	d0	-2177539200	AH1318年9月9日月曜日
+ja	islamic	d0	1712000000	AH1445年9月22日月曜日
+ja	islamic	d0	1719800000	AH1445年12月25日月曜日
+ja	islamic	d0	1727500000	AH1446年3月25日土曜日
+ja	islamic	d0	1742000000	AH1446年9月15日土曜日
+ja	islamic	d0	1750000000	AH1446年12月19日日曜日
+ja	islamic	d0	1594000000	AH1441年11月15日月曜日
+ja	islamic	d0	1420070400	AH1436年3月10日木曜日
+ja	islamic	d1	1704445623	AH1445年6月24日
+ja	islamic	d1	1709164800	AH1445年8月20日
+ja	islamic	d1	1720958400	AH1446年1月9日
+ja	islamic	d1	1735689599	AH1446年7月1日
+ja	islamic	d1	936882309	AH1420年5月29日
+ja	islamic	d1	951872461	AH1420年11月25日
+ja	islamic	d1	0	AH1389年10月23日
+ja	islamic	d1	2174149845	AH1460年10月26日
+ja	islamic	d1	-2194711200	AH1318年2月18日
+ja	islamic	d1	-12219292801	AH990年9月18日
+ja	islamic	d1	-12219292800	AH990年9月19日
+ja	islamic	d1	-28502180100	AH458年11月22日
+ja	islamic	d1	-63517957200	AH-685年3月25日
+ja	islamic	d1	253402374020	AH9666年4月2日
+ja	islamic	d1	1633480200	AH1443年2月29日
+ja	islamic	d1	1649766600	AH1443年9月11日
+ja	islamic	d1	-3218832000	AH1284年9月7日
+ja	islamic	d1	-1812153600	AH1330年8月16日
+ja	islamic	d1	-1357603200	AH1345年6月20日
+ja	islamic	d1	600220800	AH1409年6月1日
+ja	islamic	d1	1556668800	AH1440年8月26日
+ja	islamic	d1	1556582400	AH1440年8月25日
+ja	islamic	d1	-2177539200	AH1318年9月9日
+ja	islamic	d1	1712000000	AH1445年9月22日
+ja	islamic	d1	1719800000	AH1445年12月25日
+ja	islamic	d1	1727500000	AH1446年3月25日
+ja	islamic	d1	1742000000	AH1446年9月15日
+ja	islamic	d1	1750000000	AH1446年12月19日
+ja	islamic	d1	1594000000	AH1441年11月15日
+ja	islamic	d1	1420070400	AH1436年3月10日
+ja	islamic	d2	1704445623	AH1445/06/24
+ja	islamic	d2	1709164800	AH1445/08/20
+ja	islamic	d2	1720958400	AH1446/01/09
+ja	islamic	d2	1735689599	AH1446/07/01
+ja	islamic	d2	936882309	AH1420/05/29
+ja	islamic	d2	951872461	AH1420/11/25
+ja	islamic	d2	0	AH1389/10/23
+ja	islamic	d2	2174149845	AH1460/10/26
+ja	islamic	d2	-2194711200	AH1318/02/18
+ja	islamic	d2	-12219292801	AH990/09/18
+ja	islamic	d2	-12219292800	AH990/09/19
+ja	islamic	d2	-28502180100	AH458/11/22
+ja	islamic	d2	-63517957200	AH-685/03/25
+ja	islamic	d2	253402374020	AH9666/04/02
+ja	islamic	d2	1633480200	AH1443/02/29
+ja	islamic	d2	1649766600	AH1443/09/11
+ja	islamic	d2	-3218832000	AH1284/09/07
+ja	islamic	d2	-1812153600	AH1330/08/16
+ja	islamic	d2	-1357603200	AH1345/06/20
+ja	islamic	d2	600220800	AH1409/06/01
+ja	islamic	d2	1556668800	AH1440/08/26
+ja	islamic	d2	1556582400	AH1440/08/25
+ja	islamic	d2	-2177539200	AH1318/09/09
+ja	islamic	d2	1712000000	AH1445/09/22
+ja	islamic	d2	1719800000	AH1445/12/25
+ja	islamic	d2	1727500000	AH1446/03/25
+ja	islamic	d2	1742000000	AH1446/09/15
+ja	islamic	d2	1750000000	AH1446/12/19
+ja	islamic	d2	1594000000	AH1441/11/15
+ja	islamic	d2	1420070400	AH1436/03/10
+ja	islamic	d3	1704445623	AH1445/06/24
+ja	islamic	d3	1709164800	AH1445/08/20
+ja	islamic	d3	1720958400	AH1446/01/09
+ja	islamic	d3	1735689599	AH1446/07/01
+ja	islamic	d3	936882309	AH1420/05/29
+ja	islamic	d3	951872461	AH1420/11/25
+ja	islamic	d3	0	AH1389/10/23
+ja	islamic	d3	2174149845	AH1460/10/26
+ja	islamic	d3	-2194711200	AH1318/02/18
+ja	islamic	d3	-12219292801	AH990/09/18
+ja	islamic	d3	-12219292800	AH990/09/19
+ja	islamic	d3	-28502180100	AH458/11/22
+ja	islamic	d3	-63517957200	AH-685/03/25
+ja	islamic	d3	253402374020	AH9666/04/02
+ja	islamic	d3	1633480200	AH1443/02/29
+ja	islamic	d3	1649766600	AH1443/09/11
+ja	islamic	d3	-3218832000	AH1284/09/07
+ja	islamic	d3	-1812153600	AH1330/08/16
+ja	islamic	d3	-1357603200	AH1345/06/20
+ja	islamic	d3	600220800	AH1409/06/01
+ja	islamic	d3	1556668800	AH1440/08/26
+ja	islamic	d3	1556582400	AH1440/08/25
+ja	islamic	d3	-2177539200	AH1318/09/09
+ja	islamic	d3	1712000000	AH1445/09/22
+ja	islamic	d3	1719800000	AH1445/12/25
+ja	islamic	d3	1727500000	AH1446/03/25
+ja	islamic	d3	1742000000	AH1446/09/15
+ja	islamic	d3	1750000000	AH1446/12/19
+ja	islamic	d3	1594000000	AH1441/11/15
+ja	islamic	d3	1420070400	AH1436/03/10
+ru	islamic	d0	1704445623	пятница, 24 джумад-уль-ахир 1445 г. AH
+ru	islamic	d0	1709164800	четверг, 20 шаабан 1445 г. AH
+ru	islamic	d0	1720958400	воскресенье, 9 мухаррам 1446 г. AH
+ru	islamic	d0	1735689599	вторник, 1 раджаб 1446 г. AH
+ru	islamic	d0	936882309	четверг, 29 джумад-уль-авваль 1420 г. AH
+ru	islamic	d0	951872461	среда, 25 зуль-каада 1420 г. AH
+ru	islamic	d0	0	четверг, 23 шавваль 1389 г. AH
+ru	islamic	d0	2174149845	вторник, 26 шавваль 1460 г. AH
+ru	islamic	d0	-2194711200	пятница, 18 сафар 1318 г. AH
+ru	islamic	d0	-12219292801	четверг, 18 рамадан 990 г. AH
+ru	islamic	d0	-12219292800	пятница, 19 рамадан 990 г. AH
+ru	islamic	d0	-28502180100	суббота, 22 зуль-каада 458 г. AH
+ru	islamic	d0	-63517957200	среда, 25 раби-уль-авваль -685 г. AH
+ru	islamic	d0	253402374020	суббота, 2 раби-уль-ахир 9666 г. AH
+ru	islamic	d0	1633480200	среда, 29 сафар 1443 г. AH
+ru	islamic	d0	1649766600	вторник, 11 рамадан 1443 г. AH
+ru	islamic	d0	-3218832000	среда, 7 рамадан 1284 г. AH
+ru	islamic	d0	-1812153600	вторник, 16 шаабан 1330 г. AH
+ru	islamic	d0	-1357603200	суббота, 20 джумад-уль-ахир 1345 г. AH
+ru	islamic	d0	600220800	воскресенье, 1 джумад-уль-ахир 1409 г. AH
+ru	islamic	d0	1556668800	среда, 26 шаабан 1440 г. AH
+ru	islamic	d0	1556582400	вторник, 25 шаабан 1440 г. AH
+ru	islamic	d0	-2177539200	понедельник, 9 рамадан 1318 г. AH
+ru	islamic	d0	1712000000	понедельник, 22 рамадан 1445 г. AH
+ru	islamic	d0	1719800000	понедельник, 25 зуль-хиджжа 1445 г. AH
+ru	islamic	d0	1727500000	суббота, 25 раби-уль-авваль 1446 г. AH
+ru	islamic	d0	1742000000	суббота, 15 рамадан 1446 г. AH
+ru	islamic	d0	1750000000	воскресенье, 19 зуль-хиджжа 1446 г. AH
+ru	islamic	d0	1594000000	понедельник, 15 зуль-каада 1441 г. AH
+ru	islamic	d0	1420070400	четверг, 10 раби-уль-авваль 1436 г. AH
+ru	islamic	d1	1704445623	24 джумад-уль-ахир 1445 г. AH
+ru	islamic	d1	1709164800	20 шаабан 1445 г. AH
+ru	islamic	d1	1720958400	9 мухаррам 1446 г. AH
+ru	islamic	d1	1735689599	1 раджаб 1446 г. AH
+ru	islamic	d1	936882309	29 джумад-уль-авваль 1420 г. AH
+ru	islamic	d1	951872461	25 зуль-каада 1420 г. AH
+ru	islamic	d1	0	23 шавваль 1389 г. AH
+ru	islamic	d1	2174149845	26 шавваль 1460 г. AH
+ru	islamic	d1	-2194711200	18 сафар 1318 г. AH
+ru	islamic	d1	-12219292801	18 рамадан 990 г. AH
+ru	islamic	d1	-12219292800	19 рамадан 990 г. AH
+ru	islamic	d1	-28502180100	22 зуль-каада 458 г. AH
+ru	islamic	d1	-63517957200	25 раби-уль-авваль -685 г. AH
+ru	islamic	d1	253402374020	2 раби-уль-ахир 9666 г. AH
+ru	islamic	d1	1633480200	29 сафар 1443 г. AH
+ru	islamic	d1	1649766600	11 рамадан 1443 г. AH
+ru	islamic	d1	-3218832000	7 рамадан 1284 г. AH
+ru	islamic	d1	-1812153600	16 шаабан 1330 г. AH
+ru	islamic	d1	-1357603200	20 джумад-уль-ахир 1345 г. AH
+ru	islamic	d1	600220800	1 джумад-уль-ахир 1409 г. AH
+ru	islamic	d1	1556668800	26 шаабан 1440 г. AH
+ru	islamic	d1	1556582400	25 шаабан 1440 г. AH
+ru	islamic	d1	-2177539200	9 рамадан 1318 г. AH
+ru	islamic	d1	1712000000	22 рамадан 1445 г. AH
+ru	islamic	d1	1719800000	25 зуль-хиджжа 1445 г. AH
+ru	islamic	d1	1727500000	25 раби-уль-авваль 1446 г. AH
+ru	islamic	d1	1742000000	15 рамадан 1446 г. AH
+ru	islamic	d1	1750000000	19 зуль-хиджжа 1446 г. AH
+ru	islamic	d1	1594000000	15 зуль-каада 1441 г. AH
+ru	islamic	d1	1420070400	10 раби-уль-авваль 1436 г. AH
+ru	islamic	d2	1704445623	24 джум. II 1445 г. AH
+ru	islamic	d2	1709164800	20 шааб. 1445 г. AH
+ru	islamic	d2	1720958400	9 мух. 1446 г. AH
+ru	islamic	d2	1735689599	1 радж. 1446 г. AH
+ru	islamic	d2	936882309	29 джум. I 1420 г. AH
+ru	islamic	d2	951872461	25 зуль-к. 1420 г. AH
+ru	islamic	d2	0	23 шав. 1389 г. AH
+ru	islamic	d2	2174149845	26 шав. 1460 г. AH
+ru	islamic	d2	-2194711200	18 саф. 1318 г. AH
+ru	islamic	d2	-12219292801	18 рам. 990 г. AH
+ru	islamic	d2	-12219292800	19 рам. 990 г. AH
+ru	islamic	d2	-28502180100	22 зуль-к. 458 г. AH
+ru	islamic	d2	-63517957200	25 раб. I -685 г. AH
+ru	islamic	d2	253402374020	2 раб. II 9666 г. AH
+ru	islamic	d2	1633480200	29 саф. 1443 г. AH
+ru	islamic	d2	1649766600	11 рам. 1443 г. AH
+ru	islamic	d2	-3218832000	7 рам. 1284 г. AH
+ru	islamic	d2	-1812153600	16 шааб. 1330 г. AH
+ru	islamic	d2	-1357603200	20 джум. II 1345 г. AH
+ru	islamic	d2	600220800	1 джум. II 1409 г. AH
+ru	islamic	d2	1556668800	26 шааб. 1440 г. AH
+ru	islamic	d2	1556582400	25 шааб. 1440 г. AH
+ru	islamic	d2	-2177539200	9 рам. 1318 г. AH
+ru	islamic	d2	1712000000	22 рам. 1445 г. AH
+ru	islamic	d2	1719800000	25 зуль-х. 1445 г. AH
+ru	islamic	d2	1727500000	25 раб. I 1446 г. AH
+ru	islamic	d2	1742000000	15 рам. 1446 г. AH
+ru	islamic	d2	1750000000	19 зуль-х. 1446 г. AH
+ru	islamic	d2	1594000000	15 зуль-к. 1441 г. AH
+ru	islamic	d2	1420070400	10 раб. I 1436 г. AH
+ru	islamic	d3	1704445623	24.06.1445 AH
+ru	islamic	d3	1709164800	20.08.1445 AH
+ru	islamic	d3	1720958400	09.01.1446 AH
+ru	islamic	d3	1735689599	01.07.1446 AH
+ru	islamic	d3	936882309	29.05.1420 AH
+ru	islamic	d3	951872461	25.11.1420 AH
+ru	islamic	d3	0	23.10.1389 AH
+ru	islamic	d3	2174149845	26.10.1460 AH
+ru	islamic	d3	-2194711200	18.02.1318 AH
+ru	islamic	d3	-12219292801	18.09.990 AH
+ru	islamic	d3	-12219292800	19.09.990 AH
+ru	islamic	d3	-28502180100	22.11.458 AH
+ru	islamic	d3	-63517957200	25.03.-685 AH
+ru	islamic	d3	253402374020	02.04.9666 AH
+ru	islamic	d3	1633480200	29.02.1443 AH
+ru	islamic	d3	1649766600	11.09.1443 AH
+ru	islamic	d3	-3218832000	07.09.1284 AH
+ru	islamic	d3	-1812153600	16.08.1330 AH
+ru	islamic	d3	-1357603200	20.06.1345 AH
+ru	islamic	d3	600220800	01.06.1409 AH
+ru	islamic	d3	1556668800	26.08.1440 AH
+ru	islamic	d3	1556582400	25.08.1440 AH
+ru	islamic	d3	-2177539200	09.09.1318 AH
+ru	islamic	d3	1712000000	22.09.1445 AH
+ru	islamic	d3	1719800000	25.12.1445 AH
+ru	islamic	d3	1727500000	25.03.1446 AH
+ru	islamic	d3	1742000000	15.09.1446 AH
+ru	islamic	d3	1750000000	19.12.1446 AH
+ru	islamic	d3	1594000000	15.11.1441 AH
+ru	islamic	d3	1420070400	10.03.1436 AH
+th	islamic	d0	1704445623	วันศุกร์ที่ 24 จุมาดา II ฮ.ศ. 1445
+th	islamic	d0	1709164800	วันพฤหัสบดีที่ 20 ชะอะบาน ฮ.ศ. 1445
+th	islamic	d0	1720958400	วันอาทิตย์ที่ 9 มุฮะร์รอม ฮ.ศ. 1446
+th	islamic	d0	1735689599	วันอังคารที่ 1 รอจับ ฮ.ศ. 1446
+th	islamic	d0	936882309	วันพฤหัสบดีที่ 29 จุมาดา I ฮ.ศ. 1420
+th	islamic	d0	951872461	วันพุธที่ 25 ซุลกิอฺดะฮฺ ฮ.ศ. 1420
+th	islamic	d0	0	วันพฤหัสบดีที่ 23 เชาวัล ฮ.ศ. 1389
+th	islamic	d0	2174149845	วันอังคารที่ 26 เชาวัล ฮ.ศ. 1460
+th	islamic	d0	-2194711200	วันศุกร์ที่ 18 ซอฟาร์ ฮ.ศ. 1318
+th	islamic	d0	-12219292801	วันพฤหัสบดีที่ 18 รอมะดอน ฮ.ศ. 990
+th	islamic	d0	-12219292800	วันศุกร์ที่ 19 รอมะดอน ฮ.ศ. 990
+th	islamic	d0	-28502180100	วันเสาร์ที่ 22 ซุลกิอฺดะฮฺ ฮ.ศ. 458
+th	islamic	d0	-63517957200	วันพุธที่ 25 รอบี I ฮ.ศ. -685
+th	islamic	d0	253402374020	วันเสาร์ที่ 2 รอบี II ฮ.ศ. 9666
+th	islamic	d0	1633480200	วันพุธที่ 29 ซอฟาร์ ฮ.ศ. 1443
+th	islamic	d0	1649766600	วันอังคารที่ 11 รอมะดอน ฮ.ศ. 1443
+th	islamic	d0	-3218832000	วันพุธที่ 7 รอมะดอน ฮ.ศ. 1284
+th	islamic	d0	-1812153600	วันอังคารที่ 16 ชะอะบาน ฮ.ศ. 1330
+th	islamic	d0	-1357603200	วันเสาร์ที่ 20 จุมาดา II ฮ.ศ. 1345
+th	islamic	d0	600220800	วันอาทิตย์ที่ 1 จุมาดา II ฮ.ศ. 1409
+th	islamic	d0	1556668800	วันพุธที่ 26 ชะอะบาน ฮ.ศ. 1440
+th	islamic	d0	1556582400	วันอังคารที่ 25 ชะอะบาน ฮ.ศ. 1440
+th	islamic	d0	-2177539200	วันจันทร์ที่ 9 รอมะดอน ฮ.ศ. 1318
+th	islamic	d0	1712000000	วันจันทร์ที่ 22 รอมะดอน ฮ.ศ. 1445
+th	islamic	d0	1719800000	วันจันทร์ที่ 25 ซุลหิจญะฮฺ ฮ.ศ. 1445
+th	islamic	d0	1727500000	วันเสาร์ที่ 25 รอบี I ฮ.ศ. 1446
+th	islamic	d0	1742000000	วันเสาร์ที่ 15 รอมะดอน ฮ.ศ. 1446
+th	islamic	d0	1750000000	วันอาทิตย์ที่ 19 ซุลหิจญะฮฺ ฮ.ศ. 1446
+th	islamic	d0	1594000000	วันจันทร์ที่ 15 ซุลกิอฺดะฮฺ ฮ.ศ. 1441
+th	islamic	d0	1420070400	วันพฤหัสบดีที่ 10 รอบี I ฮ.ศ. 1436
+th	islamic	d1	1704445623	24 จุมาดา II ฮ.ศ. 1445
+th	islamic	d1	1709164800	20 ชะอะบาน ฮ.ศ. 1445
+th	islamic	d1	1720958400	9 มุฮะร์รอม ฮ.ศ. 1446
+th	islamic	d1	1735689599	1 รอจับ ฮ.ศ. 1446
+th	islamic	d1	936882309	29 จุมาดา I ฮ.ศ. 1420
+th	islamic	d1	951872461	25 ซุลกิอฺดะฮฺ ฮ.ศ. 1420
+th	islamic	d1	0	23 เชาวัล ฮ.ศ. 1389
+th	islamic	d1	2174149845	26 เชาวัล ฮ.ศ. 1460
+th	islamic	d1	-2194711200	18 ซอฟาร์ ฮ.ศ. 1318
+th	islamic	d1	-12219292801	18 รอมะดอน ฮ.ศ. 990
+th	islamic	d1	-12219292800	19 รอมะดอน ฮ.ศ. 990
+th	islamic	d1	-28502180100	22 ซุลกิอฺดะฮฺ ฮ.ศ. 458
+th	islamic	d1	-63517957200	25 รอบี I ฮ.ศ. -685
+th	islamic	d1	253402374020	2 รอบี II ฮ.ศ. 9666
+th	islamic	d1	1633480200	29 ซอฟาร์ ฮ.ศ. 1443
+th	islamic	d1	1649766600	11 รอมะดอน ฮ.ศ. 1443
+th	islamic	d1	-3218832000	7 รอมะดอน ฮ.ศ. 1284
+th	islamic	d1	-1812153600	16 ชะอะบาน ฮ.ศ. 1330
+th	islamic	d1	-1357603200	20 จุมาดา II ฮ.ศ. 1345
+th	islamic	d1	600220800	1 จุมาดา II ฮ.ศ. 1409
+th	islamic	d1	1556668800	26 ชะอะบาน ฮ.ศ. 1440
+th	islamic	d1	1556582400	25 ชะอะบาน ฮ.ศ. 1440
+th	islamic	d1	-2177539200	9 รอมะดอน ฮ.ศ. 1318
+th	islamic	d1	1712000000	22 รอมะดอน ฮ.ศ. 1445
+th	islamic	d1	1719800000	25 ซุลหิจญะฮฺ ฮ.ศ. 1445
+th	islamic	d1	1727500000	25 รอบี I ฮ.ศ. 1446
+th	islamic	d1	1742000000	15 รอมะดอน ฮ.ศ. 1446
+th	islamic	d1	1750000000	19 ซุลหิจญะฮฺ ฮ.ศ. 1446
+th	islamic	d1	1594000000	15 ซุลกิอฺดะฮฺ ฮ.ศ. 1441
+th	islamic	d1	1420070400	10 รอบี I ฮ.ศ. 1436
+th	islamic	d2	1704445623	24 จุมาดา II ฮ.ศ. 1445
+th	islamic	d2	1709164800	20 ชะอ์. ฮ.ศ. 1445
+th	islamic	d2	1720958400	9 มุฮัร. ฮ.ศ. 1446
+th	islamic	d2	1735689599	1 เราะ. ฮ.ศ. 1446
+th	islamic	d2	936882309	29 จุมาดา I ฮ.ศ. 1420
+th	islamic	d2	951872461	25 ซุลกิอฺ. ฮ.ศ. 1420
+th	islamic	d2	0	23 เชาว. ฮ.ศ. 1389
+th	islamic	d2	2174149845	26 เชาว. ฮ.ศ. 1460
+th	islamic	d2	-2194711200	18 เศาะ. ฮ.ศ. 1318
+th	islamic	d2	-12219292801	18 เราะมะ. ฮ.ศ. 990
+th	islamic	d2	-12219292800	19 เราะมะ. ฮ.ศ. 990
+th	islamic	d2	-28502180100	22 ซุลกิอฺ. ฮ.ศ. 458
+th	islamic	d2	-63517957200	25 รอบี I ฮ.ศ. -685
+th	islamic	d2	253402374020	2 รอบี II ฮ.ศ. 9666
+th	islamic	d2	1633480200	29 เศาะ. ฮ.ศ. 1443
+th	islamic	d2	1649766600	11 เราะมะ. ฮ.ศ. 1443
+th	islamic	d2	-3218832000	7 เราะมะ. ฮ.ศ. 1284
+th	islamic	d2	-1812153600	16 ชะอ์. ฮ.ศ. 1330
+th	islamic	d2	-1357603200	20 จุมาดา II ฮ.ศ. 1345
+th	islamic	d2	600220800	1 จุมาดา II ฮ.ศ. 1409
+th	islamic	d2	1556668800	26 ชะอ์. ฮ.ศ. 1440
+th	islamic	d2	1556582400	25 ชะอ์. ฮ.ศ. 1440
+th	islamic	d2	-2177539200	9 เราะมะ. ฮ.ศ. 1318
+th	islamic	d2	1712000000	22 เราะมะ. ฮ.ศ. 1445
+th	islamic	d2	1719800000	25 ซุลหิจ. ฮ.ศ. 1445
+th	islamic	d2	1727500000	25 รอบี I ฮ.ศ. 1446
+th	islamic	d2	1742000000	15 เราะมะ. ฮ.ศ. 1446
+th	islamic	d2	1750000000	19 ซุลหิจ. ฮ.ศ. 1446
+th	islamic	d2	1594000000	15 ซุลกิอฺ. ฮ.ศ. 1441
+th	islamic	d2	1420070400	10 รอบี I ฮ.ศ. 1436
+th	islamic	d3	1704445623	24/6/1445 ฮ.ศ.
+th	islamic	d3	1709164800	20/8/1445 ฮ.ศ.
+th	islamic	d3	1720958400	9/1/1446 ฮ.ศ.
+th	islamic	d3	1735689599	1/7/1446 ฮ.ศ.
+th	islamic	d3	936882309	29/5/1420 ฮ.ศ.
+th	islamic	d3	951872461	25/11/1420 ฮ.ศ.
+th	islamic	d3	0	23/10/1389 ฮ.ศ.
+th	islamic	d3	2174149845	26/10/1460 ฮ.ศ.
+th	islamic	d3	-2194711200	18/2/1318 ฮ.ศ.
+th	islamic	d3	-12219292801	18/9/990 ฮ.ศ.
+th	islamic	d3	-12219292800	19/9/990 ฮ.ศ.
+th	islamic	d3	-28502180100	22/11/458 ฮ.ศ.
+th	islamic	d3	-63517957200	25/3/-685 ฮ.ศ.
+th	islamic	d3	253402374020	2/4/9666 ฮ.ศ.
+th	islamic	d3	1633480200	29/2/1443 ฮ.ศ.
+th	islamic	d3	1649766600	11/9/1443 ฮ.ศ.
+th	islamic	d3	-3218832000	7/9/1284 ฮ.ศ.
+th	islamic	d3	-1812153600	16/8/1330 ฮ.ศ.
+th	islamic	d3	-1357603200	20/6/1345 ฮ.ศ.
+th	islamic	d3	600220800	1/6/1409 ฮ.ศ.
+th	islamic	d3	1556668800	26/8/1440 ฮ.ศ.
+th	islamic	d3	1556582400	25/8/1440 ฮ.ศ.
+th	islamic	d3	-2177539200	9/9/1318 ฮ.ศ.
+th	islamic	d3	1712000000	22/9/1445 ฮ.ศ.
+th	islamic	d3	1719800000	25/12/1445 ฮ.ศ.
+th	islamic	d3	1727500000	25/3/1446 ฮ.ศ.
+th	islamic	d3	1742000000	15/9/1446 ฮ.ศ.
+th	islamic	d3	1750000000	19/12/1446 ฮ.ศ.
+th	islamic	d3	1594000000	15/11/1441 ฮ.ศ.
+th	islamic	d3	1420070400	10/3/1436 ฮ.ศ.
+und	islamic	d0	1704445623	AH 1445 Jumada II 24, Fri
+und	islamic	d0	1709164800	AH 1445 Shaʻban 20, Thu
+und	islamic	d0	1720958400	AH 1446 Muharram 9, Sun
+und	islamic	d0	1735689599	AH 1446 Rajab 1, Tue
+und	islamic	d0	936882309	AH 1420 Jumada I 29, Thu
+und	islamic	d0	951872461	AH 1420 Dhuʻl-Qiʻdah 25, Wed
+und	islamic	d0	0	AH 1389 Shawwal 23, Thu
+und	islamic	d0	2174149845	AH 1460 Shawwal 26, Tue
+und	islamic	d0	-2194711200	AH 1318 Safar 18, Fri
+und	islamic	d0	-12219292801	AH 990 Ramadan 18, Thu
+und	islamic	d0	-12219292800	AH 990 Ramadan 19, Fri
+und	islamic	d0	-28502180100	AH 458 Dhuʻl-Qiʻdah 22, Sat
+und	islamic	d0	-63517957200	AH -685 Rabiʻ I 25, Wed
+und	islamic	d0	253402374020	AH 9666 Rabiʻ II 2, Sat
+und	islamic	d0	1633480200	AH 1443 Safar 29, Wed
+und	islamic	d0	1649766600	AH 1443 Ramadan 11, Tue
+und	islamic	d0	-3218832000	AH 1284 Ramadan 7, Wed
+und	islamic	d0	-1812153600	AH 1330 Shaʻban 16, Tue
+und	islamic	d0	-1357603200	AH 1345 Jumada II 20, Sat
+und	islamic	d0	600220800	AH 1409 Jumada II 1, Sun
+und	islamic	d0	1556668800	AH 1440 Shaʻban 26, Wed
+und	islamic	d0	1556582400	AH 1440 Shaʻban 25, Tue
+und	islamic	d0	-2177539200	AH 1318 Ramadan 9, Mon
+und	islamic	d0	1712000000	AH 1445 Ramadan 22, Mon
+und	islamic	d0	1719800000	AH 1445 Dhuʻl-Hijjah 25, Mon
+und	islamic	d0	1727500000	AH 1446 Rabiʻ I 25, Sat
+und	islamic	d0	1742000000	AH 1446 Ramadan 15, Sat
+und	islamic	d0	1750000000	AH 1446 Dhuʻl-Hijjah 19, Sun
+und	islamic	d0	1594000000	AH 1441 Dhuʻl-Qiʻdah 15, Mon
+und	islamic	d0	1420070400	AH 1436 Rabiʻ I 10, Thu
+und	islamic	d1	1704445623	AH 1445 Jumada II 24
+und	islamic	d1	1709164800	AH 1445 Shaʻban 20
+und	islamic	d1	1720958400	AH 1446 Muharram 9
+und	islamic	d1	1735689599	AH 1446 Rajab 1
+und	islamic	d1	936882309	AH 1420 Jumada I 29
+und	islamic	d1	951872461	AH 1420 Dhuʻl-Qiʻdah 25
+und	islamic	d1	0	AH 1389 Shawwal 23
+und	islamic	d1	2174149845	AH 1460 Shawwal 26
+und	islamic	d1	-2194711200	AH 1318 Safar 18
+und	islamic	d1	-12219292801	AH 990 Ramadan 18
+und	islamic	d1	-12219292800	AH 990 Ramadan 19
+und	islamic	d1	-28502180100	AH 458 Dhuʻl-Qiʻdah 22
+und	islamic	d1	-63517957200	AH -685 Rabiʻ I 25
+und	islamic	d1	253402374020	AH 9666 Rabiʻ II 2
+und	islamic	d1	1633480200	AH 1443 Safar 29
+und	islamic	d1	1649766600	AH 1443 Ramadan 11
+und	islamic	d1	-3218832000	AH 1284 Ramadan 7
+und	islamic	d1	-1812153600	AH 1330 Shaʻban 16
+und	islamic	d1	-1357603200	AH 1345 Jumada II 20
+und	islamic	d1	600220800	AH 1409 Jumada II 1
+und	islamic	d1	1556668800	AH 1440 Shaʻban 26
+und	islamic	d1	1556582400	AH 1440 Shaʻban 25
+und	islamic	d1	-2177539200	AH 1318 Ramadan 9
+und	islamic	d1	1712000000	AH 1445 Ramadan 22
+und	islamic	d1	1719800000	AH 1445 Dhuʻl-Hijjah 25
+und	islamic	d1	1727500000	AH 1446 Rabiʻ I 25
+und	islamic	d1	1742000000	AH 1446 Ramadan 15
+und	islamic	d1	1750000000	AH 1446 Dhuʻl-Hijjah 19
+und	islamic	d1	1594000000	AH 1441 Dhuʻl-Qiʻdah 15
+und	islamic	d1	1420070400	AH 1436 Rabiʻ I 10
+und	islamic	d2	1704445623	AH 1445 Jum. II 24
+und	islamic	d2	1709164800	AH 1445 Sha. 20
+und	islamic	d2	1720958400	AH 1446 Muh. 9
+und	islamic	d2	1735689599	AH 1446 Raj. 1
+und	islamic	d2	936882309	AH 1420 Jum. I 29
+und	islamic	d2	951872461	AH 1420 Dhuʻl-Q. 25
+und	islamic	d2	0	AH 1389 Shaw. 23
+und	islamic	d2	2174149845	AH 1460 Shaw. 26
+und	islamic	d2	-2194711200	AH 1318 Saf. 18
+und	islamic	d2	-12219292801	AH 990 Ram. 18
+und	islamic	d2	-12219292800	AH 990 Ram. 19
+und	islamic	d2	-28502180100	AH 458 Dhuʻl-Q. 22
+und	islamic	d2	-63517957200	AH -685 Rab. I 25
+und	islamic	d2	253402374020	AH 9666 Rab. II 2
+und	islamic	d2	1633480200	AH 1443 Saf. 29
+und	islamic	d2	1649766600	AH 1443 Ram. 11
+und	islamic	d2	-3218832000	AH 1284 Ram. 7
+und	islamic	d2	-1812153600	AH 1330 Sha. 16
+und	islamic	d2	-1357603200	AH 1345 Jum. II 20
+und	islamic	d2	600220800	AH 1409 Jum. II 1
+und	islamic	d2	1556668800	AH 1440 Sha. 26
+und	islamic	d2	1556582400	AH 1440 Sha. 25
+und	islamic	d2	-2177539200	AH 1318 Ram. 9
+und	islamic	d2	1712000000	AH 1445 Ram. 22
+und	islamic	d2	1719800000	AH 1445 Dhuʻl-H. 25
+und	islamic	d2	1727500000	AH 1446 Rab. I 25
+und	islamic	d2	1742000000	AH 1446 Ram. 15
+und	islamic	d2	1750000000	AH 1446 Dhuʻl-H. 19
+und	islamic	d2	1594000000	AH 1441 Dhuʻl-Q. 15
+und	islamic	d2	1420070400	AH 1436 Rab. I 10
+und	islamic	d3	1704445623	AH 1445-06-24
+und	islamic	d3	1709164800	AH 1445-08-20
+und	islamic	d3	1720958400	AH 1446-01-09
+und	islamic	d3	1735689599	AH 1446-07-01
+und	islamic	d3	936882309	AH 1420-05-29
+und	islamic	d3	951872461	AH 1420-11-25
+und	islamic	d3	0	AH 1389-10-23
+und	islamic	d3	2174149845	AH 1460-10-26
+und	islamic	d3	-2194711200	AH 1318-02-18
+und	islamic	d3	-12219292801	AH 990-09-18
+und	islamic	d3	-12219292800	AH 990-09-19
+und	islamic	d3	-28502180100	AH 458-11-22
+und	islamic	d3	-63517957200	AH -685-03-25
+und	islamic	d3	253402374020	AH 9666-04-02
+und	islamic	d3	1633480200	AH 1443-02-29
+und	islamic	d3	1649766600	AH 1443-09-11
+und	islamic	d3	-3218832000	AH 1284-09-07
+und	islamic	d3	-1812153600	AH 1330-08-16
+und	islamic	d3	-1357603200	AH 1345-06-20
+und	islamic	d3	600220800	AH 1409-06-01
+und	islamic	d3	1556668800	AH 1440-08-26
+und	islamic	d3	1556582400	AH 1440-08-25
+und	islamic	d3	-2177539200	AH 1318-09-09
+und	islamic	d3	1712000000	AH 1445-09-22
+und	islamic	d3	1719800000	AH 1445-12-25
+und	islamic	d3	1727500000	AH 1446-03-25
+und	islamic	d3	1742000000	AH 1446-09-15
+und	islamic	d3	1750000000	AH 1446-12-19
+und	islamic	d3	1594000000	AH 1441-11-15
+und	islamic	d3	1420070400	AH 1436-03-10
+zh	islamic	d0	1704445623	伊斯兰历1445年6月24日星期五
+zh	islamic	d0	1709164800	伊斯兰历1445年8月20日星期四
+zh	islamic	d0	1720958400	伊斯兰历1446年1月9日星期日
+zh	islamic	d0	1735689599	伊斯兰历1446年7月1日星期二
+zh	islamic	d0	936882309	伊斯兰历1420年5月29日星期四
+zh	islamic	d0	951872461	伊斯兰历1420年11月25日星期三
+zh	islamic	d0	0	伊斯兰历1389年10月23日星期四
+zh	islamic	d0	2174149845	伊斯兰历1460年10月26日星期二
+zh	islamic	d0	-2194711200	伊斯兰历1318年2月18日星期五
+zh	islamic	d0	-12219292801	伊斯兰历990年9月18日星期四
+zh	islamic	d0	-12219292800	伊斯兰历990年9月19日星期五
+zh	islamic	d0	-28502180100	伊斯兰历458年11月22日星期六
+zh	islamic	d0	-63517957200	伊斯兰历-685年3月25日星期三
+zh	islamic	d0	253402374020	伊斯兰历9666年4月2日星期六
+zh	islamic	d0	1633480200	伊斯兰历1443年2月29日星期三
+zh	islamic	d0	1649766600	伊斯兰历1443年9月11日星期二
+zh	islamic	d0	-3218832000	伊斯兰历1284年9月7日星期三
+zh	islamic	d0	-1812153600	伊斯兰历1330年8月16日星期二
+zh	islamic	d0	-1357603200	伊斯兰历1345年6月20日星期六
+zh	islamic	d0	600220800	伊斯兰历1409年6月1日星期日
+zh	islamic	d0	1556668800	伊斯兰历1440年8月26日星期三
+zh	islamic	d0	1556582400	伊斯兰历1440年8月25日星期二
+zh	islamic	d0	-2177539200	伊斯兰历1318年9月9日星期一
+zh	islamic	d0	1712000000	伊斯兰历1445年9月22日星期一
+zh	islamic	d0	1719800000	伊斯兰历1445年12月25日星期一
+zh	islamic	d0	1727500000	伊斯兰历1446年3月25日星期六
+zh	islamic	d0	1742000000	伊斯兰历1446年9月15日星期六
+zh	islamic	d0	1750000000	伊斯兰历1446年12月19日星期日
+zh	islamic	d0	1594000000	伊斯兰历1441年11月15日星期一
+zh	islamic	d0	1420070400	伊斯兰历1436年3月10日星期四
+zh	islamic	d1	1704445623	伊斯兰历1445年6月24日
+zh	islamic	d1	1709164800	伊斯兰历1445年8月20日
+zh	islamic	d1	1720958400	伊斯兰历1446年1月9日
+zh	islamic	d1	1735689599	伊斯兰历1446年7月1日
+zh	islamic	d1	936882309	伊斯兰历1420年5月29日
+zh	islamic	d1	951872461	伊斯兰历1420年11月25日
+zh	islamic	d1	0	伊斯兰历1389年10月23日
+zh	islamic	d1	2174149845	伊斯兰历1460年10月26日
+zh	islamic	d1	-2194711200	伊斯兰历1318年2月18日
+zh	islamic	d1	-12219292801	伊斯兰历990年9月18日
+zh	islamic	d1	-12219292800	伊斯兰历990年9月19日
+zh	islamic	d1	-28502180100	伊斯兰历458年11月22日
+zh	islamic	d1	-63517957200	伊斯兰历-685年3月25日
+zh	islamic	d1	253402374020	伊斯兰历9666年4月2日
+zh	islamic	d1	1633480200	伊斯兰历1443年2月29日
+zh	islamic	d1	1649766600	伊斯兰历1443年9月11日
+zh	islamic	d1	-3218832000	伊斯兰历1284年9月7日
+zh	islamic	d1	-1812153600	伊斯兰历1330年8月16日
+zh	islamic	d1	-1357603200	伊斯兰历1345年6月20日
+zh	islamic	d1	600220800	伊斯兰历1409年6月1日
+zh	islamic	d1	1556668800	伊斯兰历1440年8月26日
+zh	islamic	d1	1556582400	伊斯兰历1440年8月25日
+zh	islamic	d1	-2177539200	伊斯兰历1318年9月9日
+zh	islamic	d1	1712000000	伊斯兰历1445年9月22日
+zh	islamic	d1	1719800000	伊斯兰历1445年12月25日
+zh	islamic	d1	1727500000	伊斯兰历1446年3月25日
+zh	islamic	d1	1742000000	伊斯兰历1446年9月15日
+zh	islamic	d1	1750000000	伊斯兰历1446年12月19日
+zh	islamic	d1	1594000000	伊斯兰历1441年11月15日
+zh	islamic	d1	1420070400	伊斯兰历1436年3月10日
+zh	islamic	d2	1704445623	伊斯兰历1445年6月24日
+zh	islamic	d2	1709164800	伊斯兰历1445年8月20日
+zh	islamic	d2	1720958400	伊斯兰历1446年1月9日
+zh	islamic	d2	1735689599	伊斯兰历1446年7月1日
+zh	islamic	d2	936882309	伊斯兰历1420年5月29日
+zh	islamic	d2	951872461	伊斯兰历1420年11月25日
+zh	islamic	d2	0	伊斯兰历1389年10月23日
+zh	islamic	d2	2174149845	伊斯兰历1460年10月26日
+zh	islamic	d2	-2194711200	伊斯兰历1318年2月18日
+zh	islamic	d2	-12219292801	伊斯兰历990年9月18日
+zh	islamic	d2	-12219292800	伊斯兰历990年9月19日
+zh	islamic	d2	-28502180100	伊斯兰历458年11月22日
+zh	islamic	d2	-63517957200	伊斯兰历-685年3月25日
+zh	islamic	d2	253402374020	伊斯兰历9666年4月2日
+zh	islamic	d2	1633480200	伊斯兰历1443年2月29日
+zh	islamic	d2	1649766600	伊斯兰历1443年9月11日
+zh	islamic	d2	-3218832000	伊斯兰历1284年9月7日
+zh	islamic	d2	-1812153600	伊斯兰历1330年8月16日
+zh	islamic	d2	-1357603200	伊斯兰历1345年6月20日
+zh	islamic	d2	600220800	伊斯兰历1409年6月1日
+zh	islamic	d2	1556668800	伊斯兰历1440年8月26日
+zh	islamic	d2	1556582400	伊斯兰历1440年8月25日
+zh	islamic	d2	-2177539200	伊斯兰历1318年9月9日
+zh	islamic	d2	1712000000	伊斯兰历1445年9月22日
+zh	islamic	d2	1719800000	伊斯兰历1445年12月25日
+zh	islamic	d2	1727500000	伊斯兰历1446年3月25日
+zh	islamic	d2	1742000000	伊斯兰历1446年9月15日
+zh	islamic	d2	1750000000	伊斯兰历1446年12月19日
+zh	islamic	d2	1594000000	伊斯兰历1441年11月15日
+zh	islamic	d2	1420070400	伊斯兰历1436年3月10日
+zh	islamic	d3	1704445623	伊斯兰历1445/6/24
+zh	islamic	d3	1709164800	伊斯兰历1445/8/20
+zh	islamic	d3	1720958400	伊斯兰历1446/1/9
+zh	islamic	d3	1735689599	伊斯兰历1446/7/1
+zh	islamic	d3	936882309	伊斯兰历1420/5/29
+zh	islamic	d3	951872461	伊斯兰历1420/11/25
+zh	islamic	d3	0	伊斯兰历1389/10/23
+zh	islamic	d3	2174149845	伊斯兰历1460/10/26
+zh	islamic	d3	-2194711200	伊斯兰历1318/2/18
+zh	islamic	d3	-12219292801	伊斯兰历990/9/18
+zh	islamic	d3	-12219292800	伊斯兰历990/9/19
+zh	islamic	d3	-28502180100	伊斯兰历458/11/22
+zh	islamic	d3	-63517957200	伊斯兰历-685/3/25
+zh	islamic	d3	253402374020	伊斯兰历9666/4/2
+zh	islamic	d3	1633480200	伊斯兰历1443/2/29
+zh	islamic	d3	1649766600	伊斯兰历1443/9/11
+zh	islamic	d3	-3218832000	伊斯兰历1284/9/7
+zh	islamic	d3	-1812153600	伊斯兰历1330/8/16
+zh	islamic	d3	-1357603200	伊斯兰历1345/6/20
+zh	islamic	d3	600220800	伊斯兰历1409/6/1
+zh	islamic	d3	1556668800	伊斯兰历1440/8/26
+zh	islamic	d3	1556582400	伊斯兰历1440/8/25
+zh	islamic	d3	-2177539200	伊斯兰历1318/9/9
+zh	islamic	d3	1712000000	伊斯兰历1445/9/22
+zh	islamic	d3	1719800000	伊斯兰历1445/12/25
+zh	islamic	d3	1727500000	伊斯兰历1446/3/25
+zh	islamic	d3	1742000000	伊斯兰历1446/9/15
+zh	islamic	d3	1750000000	伊斯兰历1446/12/19
+zh	islamic	d3	1594000000	伊斯兰历1441/11/15
+zh	islamic	d3	1420070400	伊斯兰历1436/3/10
+am	islamic-rgsa	d0	1704445623	ዓርብ፣ 24 ጀማደል አኺር 1445 AH
+am	islamic-rgsa	d0	1709164800	ሐሙስ፣ 20 ሻእባን 1445 AH
+am	islamic-rgsa	d0	1720958400	እሑድ፣ 9 ሙሀረም 1446 AH
+am	islamic-rgsa	d0	1735689599	ማክሰኞ፣ 1 ረጀብ 1446 AH
+am	islamic-rgsa	d0	936882309	ሐሙስ፣ 29 ጀማደል አወል 1420 AH
+am	islamic-rgsa	d0	951872461	ረቡዕ፣ 25 ዙልቂዳህ 1420 AH
+am	islamic-rgsa	d0	0	ሐሙስ፣ 23 ሸዋል 1389 AH
+am	islamic-rgsa	d0	2174149845	ማክሰኞ፣ 26 ሸዋል 1460 AH
+am	islamic-rgsa	d0	-2194711200	ዓርብ፣ 18 ሳፈር 1318 AH
+am	islamic-rgsa	d0	-12219292801	ሐሙስ፣ 18 ረመዳን 990 AH
+am	islamic-rgsa	d0	-12219292800	ዓርብ፣ 19 ረመዳን 990 AH
+am	islamic-rgsa	d0	-28502180100	ቅዳሜ፣ 22 ዙልቂዳህ 458 AH
+am	islamic-rgsa	d0	-63517957200	ረቡዕ፣ 25 ረቢዑል አወል -685 AH
+am	islamic-rgsa	d0	253402374020	ቅዳሜ፣ 2 ረቢዑል አኺር 9666 AH
+am	islamic-rgsa	d0	1633480200	ረቡዕ፣ 29 ሳፈር 1443 AH
+am	islamic-rgsa	d0	1649766600	ማክሰኞ፣ 11 ረመዳን 1443 AH
+am	islamic-rgsa	d0	-3218832000	ረቡዕ፣ 7 ረመዳን 1284 AH
+am	islamic-rgsa	d0	-1812153600	ማክሰኞ፣ 16 ሻእባን 1330 AH
+am	islamic-rgsa	d0	-1357603200	ቅዳሜ፣ 20 ጀማደል አኺር 1345 AH
+am	islamic-rgsa	d0	600220800	እሑድ፣ 1 ጀማደል አኺር 1409 AH
+am	islamic-rgsa	d0	1556668800	ረቡዕ፣ 26 ሻእባን 1440 AH
+am	islamic-rgsa	d0	1556582400	ማክሰኞ፣ 25 ሻእባን 1440 AH
+am	islamic-rgsa	d0	-2177539200	ሰኞ፣ 9 ረመዳን 1318 AH
+am	islamic-rgsa	d0	1712000000	ሰኞ፣ 22 ረመዳን 1445 AH
+am	islamic-rgsa	d0	1719800000	ሰኞ፣ 25 ዙልሂጃህ 1445 AH
+am	islamic-rgsa	d0	1727500000	ቅዳሜ፣ 25 ረቢዑል አወል 1446 AH
+am	islamic-rgsa	d0	1742000000	ቅዳሜ፣ 15 ረመዳን 1446 AH
+am	islamic-rgsa	d0	1750000000	እሑድ፣ 19 ዙልሂጃህ 1446 AH
+am	islamic-rgsa	d0	1594000000	ሰኞ፣ 15 ዙልቂዳህ 1441 AH
+am	islamic-rgsa	d0	1420070400	ሐሙስ፣ 10 ረቢዑል አወል 1436 AH
+am	islamic-rgsa	d1	1704445623	24 ጀማደል አኺር 1445 AH
+am	islamic-rgsa	d1	1709164800	20 ሻእባን 1445 AH
+am	islamic-rgsa	d1	1720958400	9 ሙሀረም 1446 AH
+am	islamic-rgsa	d1	1735689599	1 ረጀብ 1446 AH
+am	islamic-rgsa	d1	936882309	29 ጀማደል አወል 1420 AH
+am	islamic-rgsa	d1	951872461	25 ዙልቂዳህ 1420 AH
+am	islamic-rgsa	d1	0	23 ሸዋል 1389 AH
+am	islamic-rgsa	d1	2174149845	26 ሸዋል 1460 AH
+am	islamic-rgsa	d1	-2194711200	18 ሳፈር 1318 AH
+am	islamic-rgsa	d1	-12219292801	18 ረመዳን 990 AH
+am	islamic-rgsa	d1	-12219292800	19 ረመዳን 990 AH
+am	islamic-rgsa	d1	-28502180100	22 ዙልቂዳህ 458 AH
+am	islamic-rgsa	d1	-63517957200	25 ረቢዑል አወል -685 AH
+am	islamic-rgsa	d1	253402374020	2 ረቢዑል አኺር 9666 AH
+am	islamic-rgsa	d1	1633480200	29 ሳፈር 1443 AH
+am	islamic-rgsa	d1	1649766600	11 ረመዳን 1443 AH
+am	islamic-rgsa	d1	-3218832000	7 ረመዳን 1284 AH
+am	islamic-rgsa	d1	-1812153600	16 ሻእባን 1330 AH
+am	islamic-rgsa	d1	-1357603200	20 ጀማደል አኺር 1345 AH
+am	islamic-rgsa	d1	600220800	1 ጀማደል አኺር 1409 AH
+am	islamic-rgsa	d1	1556668800	26 ሻእባን 1440 AH
+am	islamic-rgsa	d1	1556582400	25 ሻእባን 1440 AH
+am	islamic-rgsa	d1	-2177539200	9 ረመዳን 1318 AH
+am	islamic-rgsa	d1	1712000000	22 ረመዳን 1445 AH
+am	islamic-rgsa	d1	1719800000	25 ዙልሂጃህ 1445 AH
+am	islamic-rgsa	d1	1727500000	25 ረቢዑል አወል 1446 AH
+am	islamic-rgsa	d1	1742000000	15 ረመዳን 1446 AH
+am	islamic-rgsa	d1	1750000000	19 ዙልሂጃህ 1446 AH
+am	islamic-rgsa	d1	1594000000	15 ዙልቂዳህ 1441 AH
+am	islamic-rgsa	d1	1420070400	10 ረቢዑል አወል 1436 AH
+am	islamic-rgsa	d2	1704445623	24 Jum. II 1445 AH
+am	islamic-rgsa	d2	1709164800	20 Sha. 1445 AH
+am	islamic-rgsa	d2	1720958400	9 Muh. 1446 AH
+am	islamic-rgsa	d2	1735689599	1 Raj. 1446 AH
+am	islamic-rgsa	d2	936882309	29 Jum. I 1420 AH
+am	islamic-rgsa	d2	951872461	25 Dhuʻl-Q. 1420 AH
+am	islamic-rgsa	d2	0	23 Shaw. 1389 AH
+am	islamic-rgsa	d2	2174149845	26 Shaw. 1460 AH
+am	islamic-rgsa	d2	-2194711200	18 Saf. 1318 AH
+am	islamic-rgsa	d2	-12219292801	18 Ram. 990 AH
+am	islamic-rgsa	d2	-12219292800	19 Ram. 990 AH
+am	islamic-rgsa	d2	-28502180100	22 Dhuʻl-Q. 458 AH
+am	islamic-rgsa	d2	-63517957200	25 Rab. I -685 AH
+am	islamic-rgsa	d2	253402374020	2 Rab. II 9666 AH
+am	islamic-rgsa	d2	1633480200	29 Saf. 1443 AH
+am	islamic-rgsa	d2	1649766600	11 Ram. 1443 AH
+am	islamic-rgsa	d2	-3218832000	7 Ram. 1284 AH
+am	islamic-rgsa	d2	-1812153600	16 Sha. 1330 AH
+am	islamic-rgsa	d2	-1357603200	20 Jum. II 1345 AH
+am	islamic-rgsa	d2	600220800	1 Jum. II 1409 AH
+am	islamic-rgsa	d2	1556668800	26 Sha. 1440 AH
+am	islamic-rgsa	d2	1556582400	25 Sha. 1440 AH
+am	islamic-rgsa	d2	-2177539200	9 Ram. 1318 AH
+am	islamic-rgsa	d2	1712000000	22 Ram. 1445 AH
+am	islamic-rgsa	d2	1719800000	25 Dhuʻl-H. 1445 AH
+am	islamic-rgsa	d2	1727500000	25 Rab. I 1446 AH
+am	islamic-rgsa	d2	1742000000	15 Ram. 1446 AH
+am	islamic-rgsa	d2	1750000000	19 Dhuʻl-H. 1446 AH
+am	islamic-rgsa	d2	1594000000	15 Dhuʻl-Q. 1441 AH
+am	islamic-rgsa	d2	1420070400	10 Rab. I 1436 AH
+am	islamic-rgsa	d3	1704445623	24/06/1445 AH
+am	islamic-rgsa	d3	1709164800	20/08/1445 AH
+am	islamic-rgsa	d3	1720958400	09/01/1446 AH
+am	islamic-rgsa	d3	1735689599	01/07/1446 AH
+am	islamic-rgsa	d3	936882309	29/05/1420 AH
+am	islamic-rgsa	d3	951872461	25/11/1420 AH
+am	islamic-rgsa	d3	0	23/10/1389 AH
+am	islamic-rgsa	d3	2174149845	26/10/1460 AH
+am	islamic-rgsa	d3	-2194711200	18/02/1318 AH
+am	islamic-rgsa	d3	-12219292801	18/09/990 AH
+am	islamic-rgsa	d3	-12219292800	19/09/990 AH
+am	islamic-rgsa	d3	-28502180100	22/11/458 AH
+am	islamic-rgsa	d3	-63517957200	25/03/-685 AH
+am	islamic-rgsa	d3	253402374020	02/04/9666 AH
+am	islamic-rgsa	d3	1633480200	29/02/1443 AH
+am	islamic-rgsa	d3	1649766600	11/09/1443 AH
+am	islamic-rgsa	d3	-3218832000	07/09/1284 AH
+am	islamic-rgsa	d3	-1812153600	16/08/1330 AH
+am	islamic-rgsa	d3	-1357603200	20/06/1345 AH
+am	islamic-rgsa	d3	600220800	01/06/1409 AH
+am	islamic-rgsa	d3	1556668800	26/08/1440 AH
+am	islamic-rgsa	d3	1556582400	25/08/1440 AH
+am	islamic-rgsa	d3	-2177539200	09/09/1318 AH
+am	islamic-rgsa	d3	1712000000	22/09/1445 AH
+am	islamic-rgsa	d3	1719800000	25/12/1445 AH
+am	islamic-rgsa	d3	1727500000	25/03/1446 AH
+am	islamic-rgsa	d3	1742000000	15/09/1446 AH
+am	islamic-rgsa	d3	1750000000	19/12/1446 AH
+am	islamic-rgsa	d3	1594000000	15/11/1441 AH
+am	islamic-rgsa	d3	1420070400	10/03/1436 AH
+ar	islamic-rgsa	d0	1704445623	الجمعة، 24 جمادى الآخرة 1445 هـ
+ar	islamic-rgsa	d0	1709164800	الخميس، 20 شعبان 1445 هـ
+ar	islamic-rgsa	d0	1720958400	الأحد، 9 محرم 1446 هـ
+ar	islamic-rgsa	d0	1735689599	الثلاثاء، 1 رجب 1446 هـ
+ar	islamic-rgsa	d0	936882309	الخميس، 29 جمادى الأولى 1420 هـ
+ar	islamic-rgsa	d0	951872461	الأربعاء، 25 ذو القعدة 1420 هـ
+ar	islamic-rgsa	d0	0	الخميس، 23 شوال 1389 هـ
+ar	islamic-rgsa	d0	2174149845	الثلاثاء، 26 شوال 1460 هـ
+ar	islamic-rgsa	d0	-2194711200	الجمعة، 18 صفر 1318 هـ
+ar	islamic-rgsa	d0	-12219292801	الخميس، 18 رمضان 990 هـ
+ar	islamic-rgsa	d0	-12219292800	الجمعة، 19 رمضان 990 هـ
+ar	islamic-rgsa	d0	-28502180100	السبت، 22 ذو القعدة 458 هـ
+ar	islamic-rgsa	d0	-63517957200	الأربعاء، 25 ربيع الأول ‎-685 هـ
+ar	islamic-rgsa	d0	253402374020	السبت، 2 ربيع الآخر 9666 هـ
+ar	islamic-rgsa	d0	1633480200	الأربعاء، 29 صفر 1443 هـ
+ar	islamic-rgsa	d0	1649766600	الثلاثاء، 11 رمضان 1443 هـ
+ar	islamic-rgsa	d0	-3218832000	الأربعاء، 7 رمضان 1284 هـ
+ar	islamic-rgsa	d0	-1812153600	الثلاثاء، 16 شعبان 1330 هـ
+ar	islamic-rgsa	d0	-1357603200	السبت، 20 جمادى الآخرة 1345 هـ
+ar	islamic-rgsa	d0	600220800	الأحد، 1 جمادى الآخرة 1409 هـ
+ar	islamic-rgsa	d0	1556668800	الأربعاء، 26 شعبان 1440 هـ
+ar	islamic-rgsa	d0	1556582400	الثلاثاء، 25 شعبان 1440 هـ
+ar	islamic-rgsa	d0	-2177539200	الاثنين، 9 رمضان 1318 هـ
+ar	islamic-rgsa	d0	1712000000	الاثنين، 22 رمضان 1445 هـ
+ar	islamic-rgsa	d0	1719800000	الاثنين، 25 ذو الحجة 1445 هـ
+ar	islamic-rgsa	d0	1727500000	السبت، 25 ربيع الأول 1446 هـ
+ar	islamic-rgsa	d0	1742000000	السبت، 15 رمضان 1446 هـ
+ar	islamic-rgsa	d0	1750000000	الأحد، 19 ذو الحجة 1446 هـ
+ar	islamic-rgsa	d0	1594000000	الاثنين، 15 ذو القعدة 1441 هـ
+ar	islamic-rgsa	d0	1420070400	الخميس، 10 ربيع الأول 1436 هـ
+ar	islamic-rgsa	d1	1704445623	24 جمادى الآخرة 1445 هـ
+ar	islamic-rgsa	d1	1709164800	20 شعبان 1445 هـ
+ar	islamic-rgsa	d1	1720958400	9 محرم 1446 هـ
+ar	islamic-rgsa	d1	1735689599	1 رجب 1446 هـ
+ar	islamic-rgsa	d1	936882309	29 جمادى الأولى 1420 هـ
+ar	islamic-rgsa	d1	951872461	25 ذو القعدة 1420 هـ
+ar	islamic-rgsa	d1	0	23 شوال 1389 هـ
+ar	islamic-rgsa	d1	2174149845	26 شوال 1460 هـ
+ar	islamic-rgsa	d1	-2194711200	18 صفر 1318 هـ
+ar	islamic-rgsa	d1	-12219292801	18 رمضان 990 هـ
+ar	islamic-rgsa	d1	-12219292800	19 رمضان 990 هـ
+ar	islamic-rgsa	d1	-28502180100	22 ذو القعدة 458 هـ
+ar	islamic-rgsa	d1	-63517957200	25 ربيع الأول ‎-685 هـ
+ar	islamic-rgsa	d1	253402374020	2 ربيع الآخر 9666 هـ
+ar	islamic-rgsa	d1	1633480200	29 صفر 1443 هـ
+ar	islamic-rgsa	d1	1649766600	11 رمضان 1443 هـ
+ar	islamic-rgsa	d1	-3218832000	7 رمضان 1284 هـ
+ar	islamic-rgsa	d1	-1812153600	16 شعبان 1330 هـ
+ar	islamic-rgsa	d1	-1357603200	20 جمادى الآخرة 1345 هـ
+ar	islamic-rgsa	d1	600220800	1 جمادى الآخرة 1409 هـ
+ar	islamic-rgsa	d1	1556668800	26 شعبان 1440 هـ
+ar	islamic-rgsa	d1	1556582400	25 شعبان 1440 هـ
+ar	islamic-rgsa	d1	-2177539200	9 رمضان 1318 هـ
+ar	islamic-rgsa	d1	1712000000	22 رمضان 1445 هـ
+ar	islamic-rgsa	d1	1719800000	25 ذو الحجة 1445 هـ
+ar	islamic-rgsa	d1	1727500000	25 ربيع الأول 1446 هـ
+ar	islamic-rgsa	d1	1742000000	15 رمضان 1446 هـ
+ar	islamic-rgsa	d1	1750000000	19 ذو الحجة 1446 هـ
+ar	islamic-rgsa	d1	1594000000	15 ذو القعدة 1441 هـ
+ar	islamic-rgsa	d1	1420070400	10 ربيع الأول 1436 هـ
+ar	islamic-rgsa	d2	1704445623	24 جمادى الآخرة 1445 هـ
+ar	islamic-rgsa	d2	1709164800	20 شعبان 1445 هـ
+ar	islamic-rgsa	d2	1720958400	9 محرم 1446 هـ
+ar	islamic-rgsa	d2	1735689599	1 رجب 1446 هـ
+ar	islamic-rgsa	d2	936882309	29 جمادى الأولى 1420 هـ
+ar	islamic-rgsa	d2	951872461	25 ذو القعدة 1420 هـ
+ar	islamic-rgsa	d2	0	23 شوال 1389 هـ
+ar	islamic-rgsa	d2	2174149845	26 شوال 1460 هـ
+ar	islamic-rgsa	d2	-2194711200	18 صفر 1318 هـ
+ar	islamic-rgsa	d2	-12219292801	18 رمضان 990 هـ
+ar	islamic-rgsa	d2	-12219292800	19 رمضان 990 هـ
+ar	islamic-rgsa	d2	-28502180100	22 ذو القعدة 458 هـ
+ar	islamic-rgsa	d2	-63517957200	25 ربيع الأول ‎-685 هـ
+ar	islamic-rgsa	d2	253402374020	2 ربيع الآخر 9666 هـ
+ar	islamic-rgsa	d2	1633480200	29 صفر 1443 هـ
+ar	islamic-rgsa	d2	1649766600	11 رمضان 1443 هـ
+ar	islamic-rgsa	d2	-3218832000	7 رمضان 1284 هـ
+ar	islamic-rgsa	d2	-1812153600	16 شعبان 1330 هـ
+ar	islamic-rgsa	d2	-1357603200	20 جمادى الآخرة 1345 هـ
+ar	islamic-rgsa	d2	600220800	1 جمادى الآخرة 1409 هـ
+ar	islamic-rgsa	d2	1556668800	26 شعبان 1440 هـ
+ar	islamic-rgsa	d2	1556582400	25 شعبان 1440 هـ
+ar	islamic-rgsa	d2	-2177539200	9 رمضان 1318 هـ
+ar	islamic-rgsa	d2	1712000000	22 رمضان 1445 هـ
+ar	islamic-rgsa	d2	1719800000	25 ذو الحجة 1445 هـ
+ar	islamic-rgsa	d2	1727500000	25 ربيع الأول 1446 هـ
+ar	islamic-rgsa	d2	1742000000	15 رمضان 1446 هـ
+ar	islamic-rgsa	d2	1750000000	19 ذو الحجة 1446 هـ
+ar	islamic-rgsa	d2	1594000000	15 ذو القعدة 1441 هـ
+ar	islamic-rgsa	d2	1420070400	10 ربيع الأول 1436 هـ
+ar	islamic-rgsa	d3	1704445623	24‏/6‏/1445 هـ
+ar	islamic-rgsa	d3	1709164800	20‏/8‏/1445 هـ
+ar	islamic-rgsa	d3	1720958400	9‏/1‏/1446 هـ
+ar	islamic-rgsa	d3	1735689599	1‏/7‏/1446 هـ
+ar	islamic-rgsa	d3	936882309	29‏/5‏/1420 هـ
+ar	islamic-rgsa	d3	951872461	25‏/11‏/1420 هـ
+ar	islamic-rgsa	d3	0	23‏/10‏/1389 هـ
+ar	islamic-rgsa	d3	2174149845	26‏/10‏/1460 هـ
+ar	islamic-rgsa	d3	-2194711200	18‏/2‏/1318 هـ
+ar	islamic-rgsa	d3	-12219292801	18‏/9‏/990 هـ
+ar	islamic-rgsa	d3	-12219292800	19‏/9‏/990 هـ
+ar	islamic-rgsa	d3	-28502180100	22‏/11‏/458 هـ
+ar	islamic-rgsa	d3	-63517957200	25‏/3‏/‎-685 هـ
+ar	islamic-rgsa	d3	253402374020	2‏/4‏/9666 هـ
+ar	islamic-rgsa	d3	1633480200	29‏/2‏/1443 هـ
+ar	islamic-rgsa	d3	1649766600	11‏/9‏/1443 هـ
+ar	islamic-rgsa	d3	-3218832000	7‏/9‏/1284 هـ
+ar	islamic-rgsa	d3	-1812153600	16‏/8‏/1330 هـ
+ar	islamic-rgsa	d3	-1357603200	20‏/6‏/1345 هـ
+ar	islamic-rgsa	d3	600220800	1‏/6‏/1409 هـ
+ar	islamic-rgsa	d3	1556668800	26‏/8‏/1440 هـ
+ar	islamic-rgsa	d3	1556582400	25‏/8‏/1440 هـ
+ar	islamic-rgsa	d3	-2177539200	9‏/9‏/1318 هـ
+ar	islamic-rgsa	d3	1712000000	22‏/9‏/1445 هـ
+ar	islamic-rgsa	d3	1719800000	25‏/12‏/1445 هـ
+ar	islamic-rgsa	d3	1727500000	25‏/3‏/1446 هـ
+ar	islamic-rgsa	d3	1742000000	15‏/9‏/1446 هـ
+ar	islamic-rgsa	d3	1750000000	19‏/12‏/1446 هـ
+ar	islamic-rgsa	d3	1594000000	15‏/11‏/1441 هـ
+ar	islamic-rgsa	d3	1420070400	10‏/3‏/1436 هـ
+de	islamic-rgsa	d0	1704445623	Freitag, 24. Dschumada II 1445 AH
+de	islamic-rgsa	d0	1709164800	Donnerstag, 20. Shaʻban 1445 AH
+de	islamic-rgsa	d0	1720958400	Sonntag, 9. Muharram 1446 AH
+de	islamic-rgsa	d0	1735689599	Dienstag, 1. Radschab 1446 AH
+de	islamic-rgsa	d0	936882309	Donnerstag, 29. Dschumada I 1420 AH
+de	islamic-rgsa	d0	951872461	Mittwoch, 25. Dhu l-qaʿda 1420 AH
+de	islamic-rgsa	d0	0	Donnerstag, 23. Shawwal 1389 AH
+de	islamic-rgsa	d0	2174149845	Dienstag, 26. Shawwal 1460 AH
+de	islamic-rgsa	d0	-2194711200	Freitag, 18. Safar 1318 AH
+de	islamic-rgsa	d0	-12219292801	Donnerstag, 18. Ramadan 990 AH
+de	islamic-rgsa	d0	-12219292800	Freitag, 19. Ramadan 990 AH
+de	islamic-rgsa	d0	-28502180100	Samstag, 22. Dhu l-qaʿda 458 AH
+de	islamic-rgsa	d0	-63517957200	Mittwoch, 25. Rabiʻ I -685 AH
+de	islamic-rgsa	d0	253402374020	Samstag, 2. Rabiʻ II 9666 AH
+de	islamic-rgsa	d0	1633480200	Mittwoch, 29. Safar 1443 AH
+de	islamic-rgsa	d0	1649766600	Dienstag, 11. Ramadan 1443 AH
+de	islamic-rgsa	d0	-3218832000	Mittwoch, 7. Ramadan 1284 AH
+de	islamic-rgsa	d0	-1812153600	Dienstag, 16. Shaʻban 1330 AH
+de	islamic-rgsa	d0	-1357603200	Samstag, 20. Dschumada II 1345 AH
+de	islamic-rgsa	d0	600220800	Sonntag, 1. Dschumada II 1409 AH
+de	islamic-rgsa	d0	1556668800	Mittwoch, 26. Shaʻban 1440 AH
+de	islamic-rgsa	d0	1556582400	Dienstag, 25. Shaʻban 1440 AH
+de	islamic-rgsa	d0	-2177539200	Montag, 9. Ramadan 1318 AH
+de	islamic-rgsa	d0	1712000000	Montag, 22. Ramadan 1445 AH
+de	islamic-rgsa	d0	1719800000	Montag, 25. Dhu l-Hiddscha 1445 AH
+de	islamic-rgsa	d0	1727500000	Samstag, 25. Rabiʻ I 1446 AH
+de	islamic-rgsa	d0	1742000000	Samstag, 15. Ramadan 1446 AH
+de	islamic-rgsa	d0	1750000000	Sonntag, 19. Dhu l-Hiddscha 1446 AH
+de	islamic-rgsa	d0	1594000000	Montag, 15. Dhu l-qaʿda 1441 AH
+de	islamic-rgsa	d0	1420070400	Donnerstag, 10. Rabiʻ I 1436 AH
+de	islamic-rgsa	d1	1704445623	24. Dschumada II 1445 AH
+de	islamic-rgsa	d1	1709164800	20. Shaʻban 1445 AH
+de	islamic-rgsa	d1	1720958400	9. Muharram 1446 AH
+de	islamic-rgsa	d1	1735689599	1. Radschab 1446 AH
+de	islamic-rgsa	d1	936882309	29. Dschumada I 1420 AH
+de	islamic-rgsa	d1	951872461	25. Dhu l-qaʿda 1420 AH
+de	islamic-rgsa	d1	0	23. Shawwal 1389 AH
+de	islamic-rgsa	d1	2174149845	26. Shawwal 1460 AH
+de	islamic-rgsa	d1	-2194711200	18. Safar 1318 AH
+de	islamic-rgsa	d1	-12219292801	18. Ramadan 990 AH
+de	islamic-rgsa	d1	-12219292800	19. Ramadan 990 AH
+de	islamic-rgsa	d1	-28502180100	22. Dhu l-qaʿda 458 AH
+de	islamic-rgsa	d1	-63517957200	25. Rabiʻ I -685 AH
+de	islamic-rgsa	d1	253402374020	2. Rabiʻ II 9666 AH
+de	islamic-rgsa	d1	1633480200	29. Safar 1443 AH
+de	islamic-rgsa	d1	1649766600	11. Ramadan 1443 AH
+de	islamic-rgsa	d1	-3218832000	7. Ramadan 1284 AH
+de	islamic-rgsa	d1	-1812153600	16. Shaʻban 1330 AH
+de	islamic-rgsa	d1	-1357603200	20. Dschumada II 1345 AH
+de	islamic-rgsa	d1	600220800	1. Dschumada II 1409 AH
+de	islamic-rgsa	d1	1556668800	26. Shaʻban 1440 AH
+de	islamic-rgsa	d1	1556582400	25. Shaʻban 1440 AH
+de	islamic-rgsa	d1	-2177539200	9. Ramadan 1318 AH
+de	islamic-rgsa	d1	1712000000	22. Ramadan 1445 AH
+de	islamic-rgsa	d1	1719800000	25. Dhu l-Hiddscha 1445 AH
+de	islamic-rgsa	d1	1727500000	25. Rabiʻ I 1446 AH
+de	islamic-rgsa	d1	1742000000	15. Ramadan 1446 AH
+de	islamic-rgsa	d1	1750000000	19. Dhu l-Hiddscha 1446 AH
+de	islamic-rgsa	d1	1594000000	15. Dhu l-qaʿda 1441 AH
+de	islamic-rgsa	d1	1420070400	10. Rabiʻ I 1436 AH
+de	islamic-rgsa	d2	1704445623	24.06.1445 AH
+de	islamic-rgsa	d2	1709164800	20.08.1445 AH
+de	islamic-rgsa	d2	1720958400	09.01.1446 AH
+de	islamic-rgsa	d2	1735689599	01.07.1446 AH
+de	islamic-rgsa	d2	936882309	29.05.1420 AH
+de	islamic-rgsa	d2	951872461	25.11.1420 AH
+de	islamic-rgsa	d2	0	23.10.1389 AH
+de	islamic-rgsa	d2	2174149845	26.10.1460 AH
+de	islamic-rgsa	d2	-2194711200	18.02.1318 AH
+de	islamic-rgsa	d2	-12219292801	18.09.990 AH
+de	islamic-rgsa	d2	-12219292800	19.09.990 AH
+de	islamic-rgsa	d2	-28502180100	22.11.458 AH
+de	islamic-rgsa	d2	-63517957200	25.03.-685 AH
+de	islamic-rgsa	d2	253402374020	02.04.9666 AH
+de	islamic-rgsa	d2	1633480200	29.02.1443 AH
+de	islamic-rgsa	d2	1649766600	11.09.1443 AH
+de	islamic-rgsa	d2	-3218832000	07.09.1284 AH
+de	islamic-rgsa	d2	-1812153600	16.08.1330 AH
+de	islamic-rgsa	d2	-1357603200	20.06.1345 AH
+de	islamic-rgsa	d2	600220800	01.06.1409 AH
+de	islamic-rgsa	d2	1556668800	26.08.1440 AH
+de	islamic-rgsa	d2	1556582400	25.08.1440 AH
+de	islamic-rgsa	d2	-2177539200	09.09.1318 AH
+de	islamic-rgsa	d2	1712000000	22.09.1445 AH
+de	islamic-rgsa	d2	1719800000	25.12.1445 AH
+de	islamic-rgsa	d2	1727500000	25.03.1446 AH
+de	islamic-rgsa	d2	1742000000	15.09.1446 AH
+de	islamic-rgsa	d2	1750000000	19.12.1446 AH
+de	islamic-rgsa	d2	1594000000	15.11.1441 AH
+de	islamic-rgsa	d2	1420070400	10.03.1436 AH
+de	islamic-rgsa	d3	1704445623	24.06.45 AH
+de	islamic-rgsa	d3	1709164800	20.08.45 AH
+de	islamic-rgsa	d3	1720958400	09.01.46 AH
+de	islamic-rgsa	d3	1735689599	01.07.46 AH
+de	islamic-rgsa	d3	936882309	29.05.20 AH
+de	islamic-rgsa	d3	951872461	25.11.20 AH
+de	islamic-rgsa	d3	0	23.10.89 AH
+de	islamic-rgsa	d3	2174149845	26.10.60 AH
+de	islamic-rgsa	d3	-2194711200	18.02.18 AH
+de	islamic-rgsa	d3	-12219292801	18.09.90 AH
+de	islamic-rgsa	d3	-12219292800	19.09.90 AH
+de	islamic-rgsa	d3	-28502180100	22.11.58 AH
+de	islamic-rgsa	d3	-63517957200	25.03.-85 AH
+de	islamic-rgsa	d3	253402374020	02.04.66 AH
+de	islamic-rgsa	d3	1633480200	29.02.43 AH
+de	islamic-rgsa	d3	1649766600	11.09.43 AH
+de	islamic-rgsa	d3	-3218832000	07.09.84 AH
+de	islamic-rgsa	d3	-1812153600	16.08.30 AH
+de	islamic-rgsa	d3	-1357603200	20.06.45 AH
+de	islamic-rgsa	d3	600220800	01.06.09 AH
+de	islamic-rgsa	d3	1556668800	26.08.40 AH
+de	islamic-rgsa	d3	1556582400	25.08.40 AH
+de	islamic-rgsa	d3	-2177539200	09.09.18 AH
+de	islamic-rgsa	d3	1712000000	22.09.45 AH
+de	islamic-rgsa	d3	1719800000	25.12.45 AH
+de	islamic-rgsa	d3	1727500000	25.03.46 AH
+de	islamic-rgsa	d3	1742000000	15.09.46 AH
+de	islamic-rgsa	d3	1750000000	19.12.46 AH
+de	islamic-rgsa	d3	1594000000	15.11.41 AH
+de	islamic-rgsa	d3	1420070400	10.03.36 AH
+en	islamic-rgsa	d0	1704445623	Friday, Jumada II 24, 1445 AH
+en	islamic-rgsa	d0	1709164800	Thursday, Shaʻban 20, 1445 AH
+en	islamic-rgsa	d0	1720958400	Sunday, Muharram 9, 1446 AH
+en	islamic-rgsa	d0	1735689599	Tuesday, Rajab 1, 1446 AH
+en	islamic-rgsa	d0	936882309	Thursday, Jumada I 29, 1420 AH
+en	islamic-rgsa	d0	951872461	Wednesday, Dhuʻl-Qiʻdah 25, 1420 AH
+en	islamic-rgsa	d0	0	Thursday, Shawwal 23, 1389 AH
+en	islamic-rgsa	d0	2174149845	Tuesday, Shawwal 26, 1460 AH
+en	islamic-rgsa	d0	-2194711200	Friday, Safar 18, 1318 AH
+en	islamic-rgsa	d0	-12219292801	Thursday, Ramadan 18, 990 AH
+en	islamic-rgsa	d0	-12219292800	Friday, Ramadan 19, 990 AH
+en	islamic-rgsa	d0	-28502180100	Saturday, Dhuʻl-Qiʻdah 22, 458 AH
+en	islamic-rgsa	d0	-63517957200	Wednesday, Rabiʻ I 25, -685 AH
+en	islamic-rgsa	d0	253402374020	Saturday, Rabiʻ II 2, 9666 AH
+en	islamic-rgsa	d0	1633480200	Wednesday, Safar 29, 1443 AH
+en	islamic-rgsa	d0	1649766600	Tuesday, Ramadan 11, 1443 AH
+en	islamic-rgsa	d0	-3218832000	Wednesday, Ramadan 7, 1284 AH
+en	islamic-rgsa	d0	-1812153600	Tuesday, Shaʻban 16, 1330 AH
+en	islamic-rgsa	d0	-1357603200	Saturday, Jumada II 20, 1345 AH
+en	islamic-rgsa	d0	600220800	Sunday, Jumada II 1, 1409 AH
+en	islamic-rgsa	d0	1556668800	Wednesday, Shaʻban 26, 1440 AH
+en	islamic-rgsa	d0	1556582400	Tuesday, Shaʻban 25, 1440 AH
+en	islamic-rgsa	d0	-2177539200	Monday, Ramadan 9, 1318 AH
+en	islamic-rgsa	d0	1712000000	Monday, Ramadan 22, 1445 AH
+en	islamic-rgsa	d0	1719800000	Monday, Dhuʻl-Hijjah 25, 1445 AH
+en	islamic-rgsa	d0	1727500000	Saturday, Rabiʻ I 25, 1446 AH
+en	islamic-rgsa	d0	1742000000	Saturday, Ramadan 15, 1446 AH
+en	islamic-rgsa	d0	1750000000	Sunday, Dhuʻl-Hijjah 19, 1446 AH
+en	islamic-rgsa	d0	1594000000	Monday, Dhuʻl-Qiʻdah 15, 1441 AH
+en	islamic-rgsa	d0	1420070400	Thursday, Rabiʻ I 10, 1436 AH
+en	islamic-rgsa	d1	1704445623	Jumada II 24, 1445 AH
+en	islamic-rgsa	d1	1709164800	Shaʻban 20, 1445 AH
+en	islamic-rgsa	d1	1720958400	Muharram 9, 1446 AH
+en	islamic-rgsa	d1	1735689599	Rajab 1, 1446 AH
+en	islamic-rgsa	d1	936882309	Jumada I 29, 1420 AH
+en	islamic-rgsa	d1	951872461	Dhuʻl-Qiʻdah 25, 1420 AH
+en	islamic-rgsa	d1	0	Shawwal 23, 1389 AH
+en	islamic-rgsa	d1	2174149845	Shawwal 26, 1460 AH
+en	islamic-rgsa	d1	-2194711200	Safar 18, 1318 AH
+en	islamic-rgsa	d1	-12219292801	Ramadan 18, 990 AH
+en	islamic-rgsa	d1	-12219292800	Ramadan 19, 990 AH
+en	islamic-rgsa	d1	-28502180100	Dhuʻl-Qiʻdah 22, 458 AH
+en	islamic-rgsa	d1	-63517957200	Rabiʻ I 25, -685 AH
+en	islamic-rgsa	d1	253402374020	Rabiʻ II 2, 9666 AH
+en	islamic-rgsa	d1	1633480200	Safar 29, 1443 AH
+en	islamic-rgsa	d1	1649766600	Ramadan 11, 1443 AH
+en	islamic-rgsa	d1	-3218832000	Ramadan 7, 1284 AH
+en	islamic-rgsa	d1	-1812153600	Shaʻban 16, 1330 AH
+en	islamic-rgsa	d1	-1357603200	Jumada II 20, 1345 AH
+en	islamic-rgsa	d1	600220800	Jumada II 1, 1409 AH
+en	islamic-rgsa	d1	1556668800	Shaʻban 26, 1440 AH
+en	islamic-rgsa	d1	1556582400	Shaʻban 25, 1440 AH
+en	islamic-rgsa	d1	-2177539200	Ramadan 9, 1318 AH
+en	islamic-rgsa	d1	1712000000	Ramadan 22, 1445 AH
+en	islamic-rgsa	d1	1719800000	Dhuʻl-Hijjah 25, 1445 AH
+en	islamic-rgsa	d1	1727500000	Rabiʻ I 25, 1446 AH
+en	islamic-rgsa	d1	1742000000	Ramadan 15, 1446 AH
+en	islamic-rgsa	d1	1750000000	Dhuʻl-Hijjah 19, 1446 AH
+en	islamic-rgsa	d1	1594000000	Dhuʻl-Qiʻdah 15, 1441 AH
+en	islamic-rgsa	d1	1420070400	Rabiʻ I 10, 1436 AH
+en	islamic-rgsa	d2	1704445623	Jum. II 24, 1445 AH
+en	islamic-rgsa	d2	1709164800	Sha. 20, 1445 AH
+en	islamic-rgsa	d2	1720958400	Muh. 9, 1446 AH
+en	islamic-rgsa	d2	1735689599	Raj. 1, 1446 AH
+en	islamic-rgsa	d2	936882309	Jum. I 29, 1420 AH
+en	islamic-rgsa	d2	951872461	Dhuʻl-Q. 25, 1420 AH
+en	islamic-rgsa	d2	0	Shaw. 23, 1389 AH
+en	islamic-rgsa	d2	2174149845	Shaw. 26, 1460 AH
+en	islamic-rgsa	d2	-2194711200	Saf. 18, 1318 AH
+en	islamic-rgsa	d2	-12219292801	Ram. 18, 990 AH
+en	islamic-rgsa	d2	-12219292800	Ram. 19, 990 AH
+en	islamic-rgsa	d2	-28502180100	Dhuʻl-Q. 22, 458 AH
+en	islamic-rgsa	d2	-63517957200	Rab. I 25, -685 AH
+en	islamic-rgsa	d2	253402374020	Rab. II 2, 9666 AH
+en	islamic-rgsa	d2	1633480200	Saf. 29, 1443 AH
+en	islamic-rgsa	d2	1649766600	Ram. 11, 1443 AH
+en	islamic-rgsa	d2	-3218832000	Ram. 7, 1284 AH
+en	islamic-rgsa	d2	-1812153600	Sha. 16, 1330 AH
+en	islamic-rgsa	d2	-1357603200	Jum. II 20, 1345 AH
+en	islamic-rgsa	d2	600220800	Jum. II 1, 1409 AH
+en	islamic-rgsa	d2	1556668800	Sha. 26, 1440 AH
+en	islamic-rgsa	d2	1556582400	Sha. 25, 1440 AH
+en	islamic-rgsa	d2	-2177539200	Ram. 9, 1318 AH
+en	islamic-rgsa	d2	1712000000	Ram. 22, 1445 AH
+en	islamic-rgsa	d2	1719800000	Dhuʻl-H. 25, 1445 AH
+en	islamic-rgsa	d2	1727500000	Rab. I 25, 1446 AH
+en	islamic-rgsa	d2	1742000000	Ram. 15, 1446 AH
+en	islamic-rgsa	d2	1750000000	Dhuʻl-H. 19, 1446 AH
+en	islamic-rgsa	d2	1594000000	Dhuʻl-Q. 15, 1441 AH
+en	islamic-rgsa	d2	1420070400	Rab. I 10, 1436 AH
+en	islamic-rgsa	d3	1704445623	6/24/1445 AH
+en	islamic-rgsa	d3	1709164800	8/20/1445 AH
+en	islamic-rgsa	d3	1720958400	1/9/1446 AH
+en	islamic-rgsa	d3	1735689599	7/1/1446 AH
+en	islamic-rgsa	d3	936882309	5/29/1420 AH
+en	islamic-rgsa	d3	951872461	11/25/1420 AH
+en	islamic-rgsa	d3	0	10/23/1389 AH
+en	islamic-rgsa	d3	2174149845	10/26/1460 AH
+en	islamic-rgsa	d3	-2194711200	2/18/1318 AH
+en	islamic-rgsa	d3	-12219292801	9/18/990 AH
+en	islamic-rgsa	d3	-12219292800	9/19/990 AH
+en	islamic-rgsa	d3	-28502180100	11/22/458 AH
+en	islamic-rgsa	d3	-63517957200	3/25/-685 AH
+en	islamic-rgsa	d3	253402374020	4/2/9666 AH
+en	islamic-rgsa	d3	1633480200	2/29/1443 AH
+en	islamic-rgsa	d3	1649766600	9/11/1443 AH
+en	islamic-rgsa	d3	-3218832000	9/7/1284 AH
+en	islamic-rgsa	d3	-1812153600	8/16/1330 AH
+en	islamic-rgsa	d3	-1357603200	6/20/1345 AH
+en	islamic-rgsa	d3	600220800	6/1/1409 AH
+en	islamic-rgsa	d3	1556668800	8/26/1440 AH
+en	islamic-rgsa	d3	1556582400	8/25/1440 AH
+en	islamic-rgsa	d3	-2177539200	9/9/1318 AH
+en	islamic-rgsa	d3	1712000000	9/22/1445 AH
+en	islamic-rgsa	d3	1719800000	12/25/1445 AH
+en	islamic-rgsa	d3	1727500000	3/25/1446 AH
+en	islamic-rgsa	d3	1742000000	9/15/1446 AH
+en	islamic-rgsa	d3	1750000000	12/19/1446 AH
+en	islamic-rgsa	d3	1594000000	11/15/1441 AH
+en	islamic-rgsa	d3	1420070400	3/10/1436 AH
+fa	islamic-rgsa	d0	1704445623	جمعه ۲۴ جمادی‌الثانی ۱۴۴۵ ه‍.ق.
+fa	islamic-rgsa	d0	1709164800	پنجشنبه ۲۰ شعبان ۱۴۴۵ ه‍.ق.
+fa	islamic-rgsa	d0	1720958400	یکشنبه ۹ محرم ۱۴۴۶ ه‍.ق.
+fa	islamic-rgsa	d0	1735689599	سه‌شنبه ۱ رجب ۱۴۴۶ ه‍.ق.
+fa	islamic-rgsa	d0	936882309	پنجشنبه ۲۹ جمادی‌الاول ۱۴۲۰ ه‍.ق.
+fa	islamic-rgsa	d0	951872461	چهارشنبه ۲۵ ذیقعده ۱۴۲۰ ه‍.ق.
+fa	islamic-rgsa	d0	0	پنجشنبه ۲۳ شوال ۱۳۸۹ ه‍.ق.
+fa	islamic-rgsa	d0	2174149845	سه‌شنبه ۲۶ شوال ۱۴۶۰ ه‍.ق.
+fa	islamic-rgsa	d0	-2194711200	جمعه ۱۸ صفر ۱۳۱۸ ه‍.ق.
+fa	islamic-rgsa	d0	-12219292801	پنجشنبه ۱۸ رمضان ۹۹۰ ه‍.ق.
+fa	islamic-rgsa	d0	-12219292800	جمعه ۱۹ رمضان ۹۹۰ ه‍.ق.
+fa	islamic-rgsa	d0	-28502180100	شنبه ۲۲ ذیقعده ۴۵۸ ه‍.ق.
+fa	islamic-rgsa	d0	-63517957200	چهارشنبه ۲۵ ربیع‌الاول ‎−۶۸۵ ه‍.ق.
+fa	islamic-rgsa	d0	253402374020	شنبه ۲ ربیع‌الثانی ۹۶۶۶ ه‍.ق.
+fa	islamic-rgsa	d0	1633480200	چهارشنبه ۲۹ صفر ۱۴۴۳ ه‍.ق.
+fa	islamic-rgsa	d0	1649766600	سه‌شنبه ۱۱ رمضان ۱۴۴۳ ه‍.ق.
+fa	islamic-rgsa	d0	-3218832000	چهارشنبه ۷ رمضان ۱۲۸۴ ه‍.ق.
+fa	islamic-rgsa	d0	-1812153600	سه‌شنبه ۱۶ شعبان ۱۳۳۰ ه‍.ق.
+fa	islamic-rgsa	d0	-1357603200	شنبه ۲۰ جمادی‌الثانی ۱۳۴۵ ه‍.ق.
+fa	islamic-rgsa	d0	600220800	یکشنبه ۱ جمادی‌الثانی ۱۴۰۹ ه‍.ق.
+fa	islamic-rgsa	d0	1556668800	چهارشنبه ۲۶ شعبان ۱۴۴۰ ه‍.ق.
+fa	islamic-rgsa	d0	1556582400	سه‌شنبه ۲۵ شعبان ۱۴۴۰ ه‍.ق.
+fa	islamic-rgsa	d0	-2177539200	دوشنبه ۹ رمضان ۱۳۱۸ ه‍.ق.
+fa	islamic-rgsa	d0	1712000000	دوشنبه ۲۲ رمضان ۱۴۴۵ ه‍.ق.
+fa	islamic-rgsa	d0	1719800000	دوشنبه ۲۵ ذیحجه ۱۴۴۵ ه‍.ق.
+fa	islamic-rgsa	d0	1727500000	شنبه ۲۵ ربیع‌الاول ۱۴۴۶ ه‍.ق.
+fa	islamic-rgsa	d0	1742000000	شنبه ۱۵ رمضان ۱۴۴۶ ه‍.ق.
+fa	islamic-rgsa	d0	1750000000	یکشنبه ۱۹ ذیحجه ۱۴۴۶ ه‍.ق.
+fa	islamic-rgsa	d0	1594000000	دوشنبه ۱۵ ذیقعده ۱۴۴۱ ه‍.ق.
+fa	islamic-rgsa	d0	1420070400	پنجشنبه ۱۰ ربیع‌الاول ۱۴۳۶ ه‍.ق.
+fa	islamic-rgsa	d1	1704445623	۲۴ جمادی‌الثانی ۱۴۴۵ ه‍.ق.
+fa	islamic-rgsa	d1	1709164800	۲۰ شعبان ۱۴۴۵ ه‍.ق.
+fa	islamic-rgsa	d1	1720958400	۹ محرم ۱۴۴۶ ه‍.ق.
+fa	islamic-rgsa	d1	1735689599	۱ رجب ۱۴۴۶ ه‍.ق.
+fa	islamic-rgsa	d1	936882309	۲۹ جمادی‌الاول ۱۴۲۰ ه‍.ق.
+fa	islamic-rgsa	d1	951872461	۲۵ ذیقعده ۱۴۲۰ ه‍.ق.
+fa	islamic-rgsa	d1	0	۲۳ شوال ۱۳۸۹ ه‍.ق.
+fa	islamic-rgsa	d1	2174149845	۲۶ شوال ۱۴۶۰ ه‍.ق.
+fa	islamic-rgsa	d1	-2194711200	۱۸ صفر ۱۳۱۸ ه‍.ق.
+fa	islamic-rgsa	d1	-12219292801	۱۸ رمضان ۹۹۰ ه‍.ق.
+fa	islamic-rgsa	d1	-12219292800	۱۹ رمضان ۹۹۰ ه‍.ق.
+fa	islamic-rgsa	d1	-28502180100	۲۲ ذیقعده ۴۵۸ ه‍.ق.
+fa	islamic-rgsa	d1	-63517957200	۲۵ ربیع‌الاول ‎−۶۸۵ ه‍.ق.
+fa	islamic-rgsa	d1	253402374020	۲ ربیع‌الثانی ۹۶۶۶ ه‍.ق.
+fa	islamic-rgsa	d1	1633480200	۲۹ صفر ۱۴۴۳ ه‍.ق.
+fa	islamic-rgsa	d1	1649766600	۱۱ رمضان ۱۴۴۳ ه‍.ق.
+fa	islamic-rgsa	d1	-3218832000	۷ رمضان ۱۲۸۴ ه‍.ق.
+fa	islamic-rgsa	d1	-1812153600	۱۶ شعبان ۱۳۳۰ ه‍.ق.
+fa	islamic-rgsa	d1	-1357603200	۲۰ جمادی‌الثانی ۱۳۴۵ ه‍.ق.
+fa	islamic-rgsa	d1	600220800	۱ جمادی‌الثانی ۱۴۰۹ ه‍.ق.
+fa	islamic-rgsa	d1	1556668800	۲۶ شعبان ۱۴۴۰ ه‍.ق.
+fa	islamic-rgsa	d1	1556582400	۲۵ شعبان ۱۴۴۰ ه‍.ق.
+fa	islamic-rgsa	d1	-2177539200	۹ رمضان ۱۳۱۸ ه‍.ق.
+fa	islamic-rgsa	d1	1712000000	۲۲ رمضان ۱۴۴۵ ه‍.ق.
+fa	islamic-rgsa	d1	1719800000	۲۵ ذیحجه ۱۴۴۵ ه‍.ق.
+fa	islamic-rgsa	d1	1727500000	۲۵ ربیع‌الاول ۱۴۴۶ ه‍.ق.
+fa	islamic-rgsa	d1	1742000000	۱۵ رمضان ۱۴۴۶ ه‍.ق.
+fa	islamic-rgsa	d1	1750000000	۱۹ ذیحجه ۱۴۴۶ ه‍.ق.
+fa	islamic-rgsa	d1	1594000000	۱۵ ذیقعده ۱۴۴۱ ه‍.ق.
+fa	islamic-rgsa	d1	1420070400	۱۰ ربیع‌الاول ۱۴۳۶ ه‍.ق.
+fa	islamic-rgsa	d2	1704445623	۲۴ جمادی‌الثانی ۱۴۴۵ ه‍.ق.
+fa	islamic-rgsa	d2	1709164800	۲۰ شعبان ۱۴۴۵ ه‍.ق.
+fa	islamic-rgsa	d2	1720958400	۹ محرم ۱۴۴۶ ه‍.ق.
+fa	islamic-rgsa	d2	1735689599	۱ رجب ۱۴۴۶ ه‍.ق.
+fa	islamic-rgsa	d2	936882309	۲۹ جمادی‌الاول ۱۴۲۰ ه‍.ق.
+fa	islamic-rgsa	d2	951872461	۲۵ ذیقعده ۱۴۲۰ ه‍.ق.
+fa	islamic-rgsa	d2	0	۲۳ شوال ۱۳۸۹ ه‍.ق.
+fa	islamic-rgsa	d2	2174149845	۲۶ شوال ۱۴۶۰ ه‍.ق.
+fa	islamic-rgsa	d2	-2194711200	۱۸ صفر ۱۳۱۸ ه‍.ق.
+fa	islamic-rgsa	d2	-12219292801	۱۸ رمضان ۹۹۰ ه‍.ق.
+fa	islamic-rgsa	d2	-12219292800	۱۹ رمضان ۹۹۰ ه‍.ق.
+fa	islamic-rgsa	d2	-28502180100	۲۲ ذیقعده ۴۵۸ ه‍.ق.
+fa	islamic-rgsa	d2	-63517957200	۲۵ ربیع‌الاول ‎−۶۸۵ ه‍.ق.
+fa	islamic-rgsa	d2	253402374020	۲ ربیع‌الثانی ۹۶۶۶ ه‍.ق.
+fa	islamic-rgsa	d2	1633480200	۲۹ صفر ۱۴۴۳ ه‍.ق.
+fa	islamic-rgsa	d2	1649766600	۱۱ رمضان ۱۴۴۳ ه‍.ق.
+fa	islamic-rgsa	d2	-3218832000	۷ رمضان ۱۲۸۴ ه‍.ق.
+fa	islamic-rgsa	d2	-1812153600	۱۶ شعبان ۱۳۳۰ ه‍.ق.
+fa	islamic-rgsa	d2	-1357603200	۲۰ جمادی‌الثانی ۱۳۴۵ ه‍.ق.
+fa	islamic-rgsa	d2	600220800	۱ جمادی‌الثانی ۱۴۰۹ ه‍.ق.
+fa	islamic-rgsa	d2	1556668800	۲۶ شعبان ۱۴۴۰ ه‍.ق.
+fa	islamic-rgsa	d2	1556582400	۲۵ شعبان ۱۴۴۰ ه‍.ق.
+fa	islamic-rgsa	d2	-2177539200	۹ رمضان ۱۳۱۸ ه‍.ق.
+fa	islamic-rgsa	d2	1712000000	۲۲ رمضان ۱۴۴۵ ه‍.ق.
+fa	islamic-rgsa	d2	1719800000	۲۵ ذیحجه ۱۴۴۵ ه‍.ق.
+fa	islamic-rgsa	d2	1727500000	۲۵ ربیع‌الاول ۱۴۴۶ ه‍.ق.
+fa	islamic-rgsa	d2	1742000000	۱۵ رمضان ۱۴۴۶ ه‍.ق.
+fa	islamic-rgsa	d2	1750000000	۱۹ ذیحجه ۱۴۴۶ ه‍.ق.
+fa	islamic-rgsa	d2	1594000000	۱۵ ذیقعده ۱۴۴۱ ه‍.ق.
+fa	islamic-rgsa	d2	1420070400	۱۰ ربیع‌الاول ۱۴۳۶ ه‍.ق.
+fa	islamic-rgsa	d3	1704445623	۱۴۴۵/۶/۲۴ ه‍.ق.
+fa	islamic-rgsa	d3	1709164800	۱۴۴۵/۸/۲۰ ه‍.ق.
+fa	islamic-rgsa	d3	1720958400	۱۴۴۶/۱/۹ ه‍.ق.
+fa	islamic-rgsa	d3	1735689599	۱۴۴۶/۷/۱ ه‍.ق.
+fa	islamic-rgsa	d3	936882309	۱۴۲۰/۵/۲۹ ه‍.ق.
+fa	islamic-rgsa	d3	951872461	۱۴۲۰/۱۱/۲۵ ه‍.ق.
+fa	islamic-rgsa	d3	0	۱۳۸۹/۱۰/۲۳ ه‍.ق.
+fa	islamic-rgsa	d3	2174149845	۱۴۶۰/۱۰/۲۶ ه‍.ق.
+fa	islamic-rgsa	d3	-2194711200	۱۳۱۸/۲/۱۸ ه‍.ق.
+fa	islamic-rgsa	d3	-12219292801	۹۹۰/۹/۱۸ ه‍.ق.
+fa	islamic-rgsa	d3	-12219292800	۹۹۰/۹/۱۹ ه‍.ق.
+fa	islamic-rgsa	d3	-28502180100	۴۵۸/۱۱/۲۲ ه‍.ق.
+fa	islamic-rgsa	d3	-63517957200	‎−۶۸۵/۳/۲۵ ه‍.ق.
+fa	islamic-rgsa	d3	253402374020	۹۶۶۶/۴/۲ ه‍.ق.
+fa	islamic-rgsa	d3	1633480200	۱۴۴۳/۲/۲۹ ه‍.ق.
+fa	islamic-rgsa	d3	1649766600	۱۴۴۳/۹/۱۱ ه‍.ق.
+fa	islamic-rgsa	d3	-3218832000	۱۲۸۴/۹/۷ ه‍.ق.
+fa	islamic-rgsa	d3	-1812153600	۱۳۳۰/۸/۱۶ ه‍.ق.
+fa	islamic-rgsa	d3	-1357603200	۱۳۴۵/۶/۲۰ ه‍.ق.
+fa	islamic-rgsa	d3	600220800	۱۴۰۹/۶/۱ ه‍.ق.
+fa	islamic-rgsa	d3	1556668800	۱۴۴۰/۸/۲۶ ه‍.ق.
+fa	islamic-rgsa	d3	1556582400	۱۴۴۰/۸/۲۵ ه‍.ق.
+fa	islamic-rgsa	d3	-2177539200	۱۳۱۸/۹/۹ ه‍.ق.
+fa	islamic-rgsa	d3	1712000000	۱۴۴۵/۹/۲۲ ه‍.ق.
+fa	islamic-rgsa	d3	1719800000	۱۴۴۵/۱۲/۲۵ ه‍.ق.
+fa	islamic-rgsa	d3	1727500000	۱۴۴۶/۳/۲۵ ه‍.ق.
+fa	islamic-rgsa	d3	1742000000	۱۴۴۶/۹/۱۵ ه‍.ق.
+fa	islamic-rgsa	d3	1750000000	۱۴۴۶/۱۲/۱۹ ه‍.ق.
+fa	islamic-rgsa	d3	1594000000	۱۴۴۱/۱۱/۱۵ ه‍.ق.
+fa	islamic-rgsa	d3	1420070400	۱۴۳۶/۳/۱۰ ه‍.ق.
+fr	islamic-rgsa	d0	1704445623	vendredi 24 joumada ath-thania 1445 AH
+fr	islamic-rgsa	d0	1709164800	jeudi 20 chaabane 1445 AH
+fr	islamic-rgsa	d0	1720958400	dimanche 9 mouharram 1446 AH
+fr	islamic-rgsa	d0	1735689599	mardi 1 rajab 1446 AH
+fr	islamic-rgsa	d0	936882309	jeudi 29 joumada al oula 1420 AH
+fr	islamic-rgsa	d0	951872461	mercredi 25 dhou al qi`da 1420 AH
+fr	islamic-rgsa	d0	0	jeudi 23 chawwal 1389 AH
+fr	islamic-rgsa	d0	2174149845	mardi 26 chawwal 1460 AH
+fr	islamic-rgsa	d0	-2194711200	vendredi 18 safar 1318 AH
+fr	islamic-rgsa	d0	-12219292801	jeudi 18 ramadan 990 AH
+fr	islamic-rgsa	d0	-12219292800	vendredi 19 ramadan 990 AH
+fr	islamic-rgsa	d0	-28502180100	samedi 22 dhou al qi`da 458 AH
+fr	islamic-rgsa	d0	-63517957200	mercredi 25 rabia al awal -685 AH
+fr	islamic-rgsa	d0	253402374020	samedi 2 rabia ath-thani 9666 AH
+fr	islamic-rgsa	d0	1633480200	mercredi 29 safar 1443 AH
+fr	islamic-rgsa	d0	1649766600	mardi 11 ramadan 1443 AH
+fr	islamic-rgsa	d0	-3218832000	mercredi 7 ramadan 1284 AH
+fr	islamic-rgsa	d0	-1812153600	mardi 16 chaabane 1330 AH
+fr	islamic-rgsa	d0	-1357603200	samedi 20 joumada ath-thania 1345 AH
+fr	islamic-rgsa	d0	600220800	dimanche 1 joumada ath-thania 1409 AH
+fr	islamic-rgsa	d0	1556668800	mercredi 26 chaabane 1440 AH
+fr	islamic-rgsa	d0	1556582400	mardi 25 chaabane 1440 AH
+fr	islamic-rgsa	d0	-2177539200	lundi 9 ramadan 1318 AH
+fr	islamic-rgsa	d0	1712000000	lundi 22 ramadan 1445 AH
+fr	islamic-rgsa	d0	1719800000	lundi 25 dhou al-hijja 1445 AH
+fr	islamic-rgsa	d0	1727500000	samedi 25 rabia al awal 1446 AH
+fr	islamic-rgsa	d0	1742000000	samedi 15 ramadan 1446 AH
+fr	islamic-rgsa	d0	1750000000	dimanche 19 dhou al-hijja 1446 AH
+fr	islamic-rgsa	d0	1594000000	lundi 15 dhou al qi`da 1441 AH
+fr	islamic-rgsa	d0	1420070400	jeudi 10 rabia al awal 1436 AH
+fr	islamic-rgsa	d1	1704445623	24 joumada ath-thania 1445 AH
+fr	islamic-rgsa	d1	1709164800	20 chaabane 1445 AH
+fr	islamic-rgsa	d1	1720958400	9 mouharram 1446 AH
+fr	islamic-rgsa	d1	1735689599	1 rajab 1446 AH
+fr	islamic-rgsa	d1	936882309	29 joumada al oula 1420 AH
+fr	islamic-rgsa	d1	951872461	25 dhou al qi`da 1420 AH
+fr	islamic-rgsa	d1	0	23 chawwal 1389 AH
+fr	islamic-rgsa	d1	2174149845	26 chawwal 1460 AH
+fr	islamic-rgsa	d1	-2194711200	18 safar 1318 AH
+fr	islamic-rgsa	d1	-12219292801	18 ramadan 990 AH
+fr	islamic-rgsa	d1	-12219292800	19 ramadan 990 AH
+fr	islamic-rgsa	d1	-28502180100	22 dhou al qi`da 458 AH
+fr	islamic-rgsa	d1	-63517957200	25 rabia al awal -685 AH
+fr	islamic-rgsa	d1	253402374020	2 rabia ath-thani 9666 AH
+fr	islamic-rgsa	d1	1633480200	29 safar 1443 AH
+fr	islamic-rgsa	d1	1649766600	11 ramadan 1443 AH
+fr	islamic-rgsa	d1	-3218832000	7 ramadan 1284 AH
+fr	islamic-rgsa	d1	-1812153600	16 chaabane 1330 AH
+fr	islamic-rgsa	d1	-1357603200	20 joumada ath-thania 1345 AH
+fr	islamic-rgsa	d1	600220800	1 joumada ath-thania 1409 AH
+fr	islamic-rgsa	d1	1556668800	26 chaabane 1440 AH
+fr	islamic-rgsa	d1	1556582400	25 chaabane 1440 AH
+fr	islamic-rgsa	d1	-2177539200	9 ramadan 1318 AH
+fr	islamic-rgsa	d1	1712000000	22 ramadan 1445 AH
+fr	islamic-rgsa	d1	1719800000	25 dhou al-hijja 1445 AH
+fr	islamic-rgsa	d1	1727500000	25 rabia al awal 1446 AH
+fr	islamic-rgsa	d1	1742000000	15 ramadan 1446 AH
+fr	islamic-rgsa	d1	1750000000	19 dhou al-hijja 1446 AH
+fr	islamic-rgsa	d1	1594000000	15 dhou al qi`da 1441 AH
+fr	islamic-rgsa	d1	1420070400	10 rabia al awal 1436 AH
+fr	islamic-rgsa	d2	1704445623	24 joum. tha. 1445 AH
+fr	islamic-rgsa	d2	1709164800	20 chaa. 1445 AH
+fr	islamic-rgsa	d2	1720958400	9 mouh. 1446 AH
+fr	islamic-rgsa	d2	1735689599	1 raj. 1446 AH
+fr	islamic-rgsa	d2	936882309	29 joum. oul. 1420 AH
+fr	islamic-rgsa	d2	951872461	25 dhou. q. 1420 AH
+fr	islamic-rgsa	d2	0	23 chaw. 1389 AH
+fr	islamic-rgsa	d2	2174149845	26 chaw. 1460 AH
+fr	islamic-rgsa	d2	-2194711200	18 saf. 1318 AH
+fr	islamic-rgsa	d2	-12219292801	18 ram. 990 AH
+fr	islamic-rgsa	d2	-12219292800	19 ram. 990 AH
+fr	islamic-rgsa	d2	-28502180100	22 dhou. q. 458 AH
+fr	islamic-rgsa	d2	-63517957200	25 rab. aw. -685 AH
+fr	islamic-rgsa	d2	253402374020	2 rab. th. 9666 AH
+fr	islamic-rgsa	d2	1633480200	29 saf. 1443 AH
+fr	islamic-rgsa	d2	1649766600	11 ram. 1443 AH
+fr	islamic-rgsa	d2	-3218832000	7 ram. 1284 AH
+fr	islamic-rgsa	d2	-1812153600	16 chaa. 1330 AH
+fr	islamic-rgsa	d2	-1357603200	20 joum. tha. 1345 AH
+fr	islamic-rgsa	d2	600220800	1 joum. tha. 1409 AH
+fr	islamic-rgsa	d2	1556668800	26 chaa. 1440 AH
+fr	islamic-rgsa	d2	1556582400	25 chaa. 1440 AH
+fr	islamic-rgsa	d2	-2177539200	9 ram. 1318 AH
+fr	islamic-rgsa	d2	1712000000	22 ram. 1445 AH
+fr	islamic-rgsa	d2	1719800000	25 dhou. h. 1445 AH
+fr	islamic-rgsa	d2	1727500000	25 rab. aw. 1446 AH
+fr	islamic-rgsa	d2	1742000000	15 ram. 1446 AH
+fr	islamic-rgsa	d2	1750000000	19 dhou. h. 1446 AH
+fr	islamic-rgsa	d2	1594000000	15 dhou. q. 1441 AH
+fr	islamic-rgsa	d2	1420070400	10 rab. aw. 1436 AH
+fr	islamic-rgsa	d3	1704445623	24/06/1445 H
+fr	islamic-rgsa	d3	1709164800	20/08/1445 H
+fr	islamic-rgsa	d3	1720958400	09/01/1446 H
+fr	islamic-rgsa	d3	1735689599	01/07/1446 H
+fr	islamic-rgsa	d3	936882309	29/05/1420 H
+fr	islamic-rgsa	d3	951872461	25/11/1420 H
+fr	islamic-rgsa	d3	0	23/10/1389 H
+fr	islamic-rgsa	d3	2174149845	26/10/1460 H
+fr	islamic-rgsa	d3	-2194711200	18/02/1318 H
+fr	islamic-rgsa	d3	-12219292801	18/09/990 H
+fr	islamic-rgsa	d3	-12219292800	19/09/990 H
+fr	islamic-rgsa	d3	-28502180100	22/11/458 H
+fr	islamic-rgsa	d3	-63517957200	25/03/-685 H
+fr	islamic-rgsa	d3	253402374020	02/04/9666 H
+fr	islamic-rgsa	d3	1633480200	29/02/1443 H
+fr	islamic-rgsa	d3	1649766600	11/09/1443 H
+fr	islamic-rgsa	d3	-3218832000	07/09/1284 H
+fr	islamic-rgsa	d3	-1812153600	16/08/1330 H
+fr	islamic-rgsa	d3	-1357603200	20/06/1345 H
+fr	islamic-rgsa	d3	600220800	01/06/1409 H
+fr	islamic-rgsa	d3	1556668800	26/08/1440 H
+fr	islamic-rgsa	d3	1556582400	25/08/1440 H
+fr	islamic-rgsa	d3	-2177539200	09/09/1318 H
+fr	islamic-rgsa	d3	1712000000	22/09/1445 H
+fr	islamic-rgsa	d3	1719800000	25/12/1445 H
+fr	islamic-rgsa	d3	1727500000	25/03/1446 H
+fr	islamic-rgsa	d3	1742000000	15/09/1446 H
+fr	islamic-rgsa	d3	1750000000	19/12/1446 H
+fr	islamic-rgsa	d3	1594000000	15/11/1441 H
+fr	islamic-rgsa	d3	1420070400	10/03/1436 H
+he	islamic-rgsa	d0	1704445623	יום שישי, 24 בג׳ומאדא א-ת׳אניה 1445 הג׳רה
+he	islamic-rgsa	d0	1709164800	יום חמישי, 20 בשעבאן 1445 הג׳רה
+he	islamic-rgsa	d0	1720958400	יום ראשון, 9 במוחרם 1446 הג׳רה
+he	islamic-rgsa	d0	1735689599	יום שלישי, 1 ברג׳ב 1446 הג׳רה
+he	islamic-rgsa	d0	936882309	יום חמישי, 29 בג׳ומאדא אל-אולא 1420 הג׳רה
+he	islamic-rgsa	d0	951872461	יום רביעי, 25 בד׳ו אל־קעדה 1420 הג׳רה
+he	islamic-rgsa	d0	0	יום חמישי, 23 בשוואל 1389 הג׳רה
+he	islamic-rgsa	d0	2174149845	יום שלישי, 26 בשוואל 1460 הג׳רה
+he	islamic-rgsa	d0	-2194711200	יום שישי, 18 בצפר 1318 הג׳רה
+he	islamic-rgsa	d0	-12219292801	יום חמישי, 18 ברמדאן 990 הג׳רה
+he	islamic-rgsa	d0	-12219292800	יום שישי, 19 ברמדאן 990 הג׳רה
+he	islamic-rgsa	d0	-28502180100	יום שבת, 22 בד׳ו אל־קעדה 458 הג׳רה
+he	islamic-rgsa	d0	-63517957200	יום רביעי, 25 ברביע אל-אוול ‎-685 הג׳רה
+he	islamic-rgsa	d0	253402374020	יום שבת, 2 ברביע א-ת׳אני 9666 הג׳רה
+he	islamic-rgsa	d0	1633480200	יום רביעי, 29 בצפר 1443 הג׳רה
+he	islamic-rgsa	d0	1649766600	יום שלישי, 11 ברמדאן 1443 הג׳רה
+he	islamic-rgsa	d0	-3218832000	יום רביעי, 7 ברמדאן 1284 הג׳רה
+he	islamic-rgsa	d0	-1812153600	יום שלישי, 16 בשעבאן 1330 הג׳רה
+he	islamic-rgsa	d0	-1357603200	יום שבת, 20 בג׳ומאדא א-ת׳אניה 1345 הג׳רה
+he	islamic-rgsa	d0	600220800	יום ראשון, 1 בג׳ומאדא א-ת׳אניה 1409 הג׳רה
+he	islamic-rgsa	d0	1556668800	יום רביעי, 26 בשעבאן 1440 הג׳רה
+he	islamic-rgsa	d0	1556582400	יום שלישי, 25 בשעבאן 1440 הג׳רה
+he	islamic-rgsa	d0	-2177539200	יום שני, 9 ברמדאן 1318 הג׳רה
+he	islamic-rgsa	d0	1712000000	יום שני, 22 ברמדאן 1445 הג׳רה
+he	islamic-rgsa	d0	1719800000	יום שני, 25 בד׳ו אל־חיג׳ה 1445 הג׳רה
+he	islamic-rgsa	d0	1727500000	יום שבת, 25 ברביע אל-אוול 1446 הג׳רה
+he	islamic-rgsa	d0	1742000000	יום שבת, 15 ברמדאן 1446 הג׳רה
+he	islamic-rgsa	d0	1750000000	יום ראשון, 19 בד׳ו אל־חיג׳ה 1446 הג׳רה
+he	islamic-rgsa	d0	1594000000	יום שני, 15 בד׳ו אל־קעדה 1441 הג׳רה
+he	islamic-rgsa	d0	1420070400	יום חמישי, 10 ברביע אל-אוול 1436 הג׳רה
+he	islamic-rgsa	d1	1704445623	24 בג׳ומאדא א-ת׳אניה 1445 הג׳רה
+he	islamic-rgsa	d1	1709164800	20 בשעבאן 1445 הג׳רה
+he	islamic-rgsa	d1	1720958400	9 במוחרם 1446 הג׳רה
+he	islamic-rgsa	d1	1735689599	1 ברג׳ב 1446 הג׳רה
+he	islamic-rgsa	d1	936882309	29 בג׳ומאדא אל-אולא 1420 הג׳רה
+he	islamic-rgsa	d1	951872461	25 בד׳ו אל־קעדה 1420 הג׳רה
+he	islamic-rgsa	d1	0	23 בשוואל 1389 הג׳רה
+he	islamic-rgsa	d1	2174149845	26 בשוואל 1460 הג׳רה
+he	islamic-rgsa	d1	-2194711200	18 בצפר 1318 הג׳רה
+he	islamic-rgsa	d1	-12219292801	18 ברמדאן 990 הג׳רה
+he	islamic-rgsa	d1	-12219292800	19 ברמדאן 990 הג׳רה
+he	islamic-rgsa	d1	-28502180100	22 בד׳ו אל־קעדה 458 הג׳רה
+he	islamic-rgsa	d1	-63517957200	25 ברביע אל-אוול ‎-685 הג׳רה
+he	islamic-rgsa	d1	253402374020	2 ברביע א-ת׳אני 9666 הג׳רה
+he	islamic-rgsa	d1	1633480200	29 בצפר 1443 הג׳רה
+he	islamic-rgsa	d1	1649766600	11 ברמדאן 1443 הג׳רה
+he	islamic-rgsa	d1	-3218832000	7 ברמדאן 1284 הג׳רה
+he	islamic-rgsa	d1	-1812153600	16 בשעבאן 1330 הג׳רה
+he	islamic-rgsa	d1	-1357603200	20 בג׳ומאדא א-ת׳אניה 1345 הג׳רה
+he	islamic-rgsa	d1	600220800	1 בג׳ומאדא א-ת׳אניה 1409 הג׳רה
+he	islamic-rgsa	d1	1556668800	26 בשעבאן 1440 הג׳רה
+he	islamic-rgsa	d1	1556582400	25 בשעבאן 1440 הג׳רה
+he	islamic-rgsa	d1	-2177539200	9 ברמדאן 1318 הג׳רה
+he	islamic-rgsa	d1	1712000000	22 ברמדאן 1445 הג׳רה
+he	islamic-rgsa	d1	1719800000	25 בד׳ו אל־חיג׳ה 1445 הג׳רה
+he	islamic-rgsa	d1	1727500000	25 ברביע אל-אוול 1446 הג׳רה
+he	islamic-rgsa	d1	1742000000	15 ברמדאן 1446 הג׳רה
+he	islamic-rgsa	d1	1750000000	19 בד׳ו אל־חיג׳ה 1446 הג׳רה
+he	islamic-rgsa	d1	1594000000	15 בד׳ו אל־קעדה 1441 הג׳רה
+he	islamic-rgsa	d1	1420070400	10 ברביע אל-אוול 1436 הג׳רה
+he	islamic-rgsa	d2	1704445623	24 בג׳ומאדא ב׳ 1445 הג׳רה
+he	islamic-rgsa	d2	1709164800	20 בשעבאן 1445 הג׳רה
+he	islamic-rgsa	d2	1720958400	9 במוחרם 1446 הג׳רה
+he	islamic-rgsa	d2	1735689599	1 ברג׳ב 1446 הג׳רה
+he	islamic-rgsa	d2	936882309	29 בג׳ומאדא א׳ 1420 הג׳רה
+he	islamic-rgsa	d2	951872461	25 בד׳ו אל-קעדה 1420 הג׳רה
+he	islamic-rgsa	d2	0	23 בשוואל 1389 הג׳רה
+he	islamic-rgsa	d2	2174149845	26 בשוואל 1460 הג׳רה
+he	islamic-rgsa	d2	-2194711200	18 בצפר 1318 הג׳רה
+he	islamic-rgsa	d2	-12219292801	18 ברמדאן 990 הג׳רה
+he	islamic-rgsa	d2	-12219292800	19 ברמדאן 990 הג׳רה
+he	islamic-rgsa	d2	-28502180100	22 בד׳ו אל-קעדה 458 הג׳רה
+he	islamic-rgsa	d2	-63517957200	25 ברביע א׳ ‎-685 הג׳רה
+he	islamic-rgsa	d2	253402374020	2 ברביע ב׳ 9666 הג׳רה
+he	islamic-rgsa	d2	1633480200	29 בצפר 1443 הג׳רה
+he	islamic-rgsa	d2	1649766600	11 ברמדאן 1443 הג׳רה
+he	islamic-rgsa	d2	-3218832000	7 ברמדאן 1284 הג׳רה
+he	islamic-rgsa	d2	-1812153600	16 בשעבאן 1330 הג׳רה
+he	islamic-rgsa	d2	-1357603200	20 בג׳ומאדא ב׳ 1345 הג׳רה
+he	islamic-rgsa	d2	600220800	1 בג׳ומאדא ב׳ 1409 הג׳רה
+he	islamic-rgsa	d2	1556668800	26 בשעבאן 1440 הג׳רה
+he	islamic-rgsa	d2	1556582400	25 בשעבאן 1440 הג׳רה
+he	islamic-rgsa	d2	-2177539200	9 ברמדאן 1318 הג׳רה
+he	islamic-rgsa	d2	1712000000	22 ברמדאן 1445 הג׳רה
+he	islamic-rgsa	d2	1719800000	25 בד׳ו אל-חיג׳ה 1445 הג׳רה
+he	islamic-rgsa	d2	1727500000	25 ברביע א׳ 1446 הג׳רה
+he	islamic-rgsa	d2	1742000000	15 ברמדאן 1446 הג׳רה
+he	islamic-rgsa	d2	1750000000	19 בד׳ו אל-חיג׳ה 1446 הג׳רה
+he	islamic-rgsa	d2	1594000000	15 בד׳ו אל-קעדה 1441 הג׳רה
+he	islamic-rgsa	d2	1420070400	10 ברביע א׳ 1436 הג׳רה
+he	islamic-rgsa	d3	1704445623	24/06/45 הג׳רה
+he	islamic-rgsa	d3	1709164800	20/08/45 הג׳רה
+he	islamic-rgsa	d3	1720958400	09/01/46 הג׳רה
+he	islamic-rgsa	d3	1735689599	01/07/46 הג׳רה
+he	islamic-rgsa	d3	936882309	29/05/20 הג׳רה
+he	islamic-rgsa	d3	951872461	25/11/20 הג׳רה
+he	islamic-rgsa	d3	0	23/10/89 הג׳רה
+he	islamic-rgsa	d3	2174149845	26/10/60 הג׳רה
+he	islamic-rgsa	d3	-2194711200	18/02/18 הג׳רה
+he	islamic-rgsa	d3	-12219292801	18/09/90 הג׳רה
+he	islamic-rgsa	d3	-12219292800	19/09/90 הג׳רה
+he	islamic-rgsa	d3	-28502180100	22/11/58 הג׳רה
+he	islamic-rgsa	d3	-63517957200	25/03/‎-85 הג׳רה
+he	islamic-rgsa	d3	253402374020	02/04/66 הג׳רה
+he	islamic-rgsa	d3	1633480200	29/02/43 הג׳רה
+he	islamic-rgsa	d3	1649766600	11/09/43 הג׳רה
+he	islamic-rgsa	d3	-3218832000	07/09/84 הג׳רה
+he	islamic-rgsa	d3	-1812153600	16/08/30 הג׳רה
+he	islamic-rgsa	d3	-1357603200	20/06/45 הג׳רה
+he	islamic-rgsa	d3	600220800	01/06/09 הג׳רה
+he	islamic-rgsa	d3	1556668800	26/08/40 הג׳רה
+he	islamic-rgsa	d3	1556582400	25/08/40 הג׳רה
+he	islamic-rgsa	d3	-2177539200	09/09/18 הג׳רה
+he	islamic-rgsa	d3	1712000000	22/09/45 הג׳רה
+he	islamic-rgsa	d3	1719800000	25/12/45 הג׳רה
+he	islamic-rgsa	d3	1727500000	25/03/46 הג׳רה
+he	islamic-rgsa	d3	1742000000	15/09/46 הג׳רה
+he	islamic-rgsa	d3	1750000000	19/12/46 הג׳רה
+he	islamic-rgsa	d3	1594000000	15/11/41 הג׳רה
+he	islamic-rgsa	d3	1420070400	10/03/36 הג׳רה
+hi	islamic-rgsa	d0	1704445623	AH शुक्रवार, 24 जुम्डा द्वितीय 1445
+hi	islamic-rgsa	d0	1709164800	AH गुरुवार, 20 शावन 1445
+hi	islamic-rgsa	d0	1720958400	AH रविवार, 9 मुहर्रम 1446
+hi	islamic-rgsa	d0	1735689599	AH मंगलवार, 1 रजब 1446
+hi	islamic-rgsa	d0	936882309	AH गुरुवार, 29 जुम्डा प्रथम 1420
+hi	islamic-rgsa	d0	951872461	AH बुधवार, 25 जिल-क्दाह 1420
+hi	islamic-rgsa	d0	0	AH गुरुवार, 23 शव्व्ल 1389
+hi	islamic-rgsa	d0	2174149845	AH मंगलवार, 26 शव्व्ल 1460
+hi	islamic-rgsa	d0	-2194711200	AH शुक्रवार, 18 सफर 1318
+hi	islamic-rgsa	d0	-12219292801	AH गुरुवार, 18 रमजान 990
+hi	islamic-rgsa	d0	-12219292800	AH शुक्रवार, 19 रमजान 990
+hi	islamic-rgsa	d0	-28502180100	AH शनिवार, 22 जिल-क्दाह 458
+hi	islamic-rgsa	d0	-63517957200	AH बुधवार, 25 राबी प्रथम -685
+hi	islamic-rgsa	d0	253402374020	AH शनिवार, 2 राबी द्वितीय 9666
+hi	islamic-rgsa	d0	1633480200	AH बुधवार, 29 सफर 1443
+hi	islamic-rgsa	d0	1649766600	AH मंगलवार, 11 रमजान 1443
+hi	islamic-rgsa	d0	-3218832000	AH बुधवार, 7 रमजान 1284
+hi	islamic-rgsa	d0	-1812153600	AH मंगलवार, 16 शावन 1330
+hi	islamic-rgsa	d0	-1357603200	AH शनिवार, 20 जुम्डा द्वितीय 1345
+hi	islamic-rgsa	d0	600220800	AH रविवार, 1 जुम्डा द्वितीय 1409
+hi	islamic-rgsa	d0	1556668800	AH बुधवार, 26 शावन 1440
+hi	islamic-rgsa	d0	1556582400	AH मंगलवार, 25 शावन 1440
+hi	islamic-rgsa	d0	-2177539200	AH सोमवार, 9 रमजान 1318
+hi	islamic-rgsa	d0	1712000000	AH सोमवार, 22 रमजान 1445
+hi	islamic-rgsa	d0	1719800000	AH सोमवार, 25 जिल्-हिज्जाह 1445
+hi	islamic-rgsa	d0	1727500000	AH शनिवार, 25 राबी प्रथम 1446
+hi	islamic-rgsa	d0	1742000000	AH शनिवार, 15 रमजान 1446
+hi	islamic-rgsa	d0	1750000000	AH रविवार, 19 जिल्-हिज्जाह 1446
+hi	islamic-rgsa	d0	1594000000	AH सोमवार, 15 जिल-क्दाह 1441
+hi	islamic-rgsa	d0	1420070400	AH गुरुवार, 10 राबी प्रथम 1436
+hi	islamic-rgsa	d1	1704445623	AH 24 जुम्डा द्वितीय 1445
+hi	islamic-rgsa	d1	1709164800	AH 20 शावन 1445
+hi	islamic-rgsa	d1	1720958400	AH 9 मुहर्रम 1446
+hi	islamic-rgsa	d1	1735689599	AH 1 रजब 1446
+hi	islamic-rgsa	d1	936882309	AH 29 जुम्डा प्रथम 1420
+hi	islamic-rgsa	d1	951872461	AH 25 जिल-क्दाह 1420
+hi	islamic-rgsa	d1	0	AH 23 शव्व्ल 1389
+hi	islamic-rgsa	d1	2174149845	AH 26 शव्व्ल 1460
+hi	islamic-rgsa	d1	-2194711200	AH 18 सफर 1318
+hi	islamic-rgsa	d1	-12219292801	AH 18 रमजान 990
+hi	islamic-rgsa	d1	-12219292800	AH 19 रमजान 990
+hi	islamic-rgsa	d1	-28502180100	AH 22 जिल-क्दाह 458
+hi	islamic-rgsa	d1	-63517957200	AH 25 राबी प्रथम -685
+hi	islamic-rgsa	d1	253402374020	AH 2 राबी द्वितीय 9666
+hi	islamic-rgsa	d1	1633480200	AH 29 सफर 1443
+hi	islamic-rgsa	d1	1649766600	AH 11 रमजान 1443
+hi	islamic-rgsa	d1	-3218832000	AH 7 रमजान 1284
+hi	islamic-rgsa	d1	-1812153600	AH 16 शावन 1330
+hi	islamic-rgsa	d1	-1357603200	AH 20 जुम्डा द्वितीय 1345
+hi	islamic-rgsa	d1	600220800	AH 1 जुम्डा द्वितीय 1409
+hi	islamic-rgsa	d1	1556668800	AH 26 शावन 1440
+hi	islamic-rgsa	d1	1556582400	AH 25 शावन 1440
+hi	islamic-rgsa	d1	-2177539200	AH 9 रमजान 1318
+hi	islamic-rgsa	d1	1712000000	AH 22 रमजान 1445
+hi	islamic-rgsa	d1	1719800000	AH 25 जिल्-हिज्जाह 1445
+hi	islamic-rgsa	d1	1727500000	AH 25 राबी प्रथम 1446
+hi	islamic-rgsa	d1	1742000000	AH 15 रमजान 1446
+hi	islamic-rgsa	d1	1750000000	AH 19 जिल्-हिज्जाह 1446
+hi	islamic-rgsa	d1	1594000000	AH 15 जिल-क्दाह 1441
+hi	islamic-rgsa	d1	1420070400	AH 10 राबी प्रथम 1436
+hi	islamic-rgsa	d2	1704445623	AH 24 Jum. II 1445
+hi	islamic-rgsa	d2	1709164800	AH 20 Sha. 1445
+hi	islamic-rgsa	d2	1720958400	AH 9 Muh. 1446
+hi	islamic-rgsa	d2	1735689599	AH 1 Raj. 1446
+hi	islamic-rgsa	d2	936882309	AH 29 Jum. I 1420
+hi	islamic-rgsa	d2	951872461	AH 25 Dhuʻl-Q. 1420
+hi	islamic-rgsa	d2	0	AH 23 Shaw. 1389
+hi	islamic-rgsa	d2	2174149845	AH 26 Shaw. 1460
+hi	islamic-rgsa	d2	-2194711200	AH 18 Saf. 1318
+hi	islamic-rgsa	d2	-12219292801	AH 18 Ram. 990
+hi	islamic-rgsa	d2	-12219292800	AH 19 Ram. 990
+hi	islamic-rgsa	d2	-28502180100	AH 22 Dhuʻl-Q. 458
+hi	islamic-rgsa	d2	-63517957200	AH 25 Rab. I -685
+hi	islamic-rgsa	d2	253402374020	AH 2 Rab. II 9666
+hi	islamic-rgsa	d2	1633480200	AH 29 Saf. 1443
+hi	islamic-rgsa	d2	1649766600	AH 11 Ram. 1443
+hi	islamic-rgsa	d2	-3218832000	AH 7 Ram. 1284
+hi	islamic-rgsa	d2	-1812153600	AH 16 Sha. 1330
+hi	islamic-rgsa	d2	-1357603200	AH 20 Jum. II 1345
+hi	islamic-rgsa	d2	600220800	AH 1 Jum. II 1409
+hi	islamic-rgsa	d2	1556668800	AH 26 Sha. 1440
+hi	islamic-rgsa	d2	1556582400	AH 25 Sha. 1440
+hi	islamic-rgsa	d2	-2177539200	AH 9 Ram. 1318
+hi	islamic-rgsa	d2	1712000000	AH 22 Ram. 1445
+hi	islamic-rgsa	d2	1719800000	AH 25 Dhuʻl-H. 1445
+hi	islamic-rgsa	d2	1727500000	AH 25 Rab. I 1446
+hi	islamic-rgsa	d2	1742000000	AH 15 Ram. 1446
+hi	islamic-rgsa	d2	1750000000	AH 19 Dhuʻl-H. 1446
+hi	islamic-rgsa	d2	1594000000	AH 15 Dhuʻl-Q. 1441
+hi	islamic-rgsa	d2	1420070400	AH 10 Rab. I 1436
+hi	islamic-rgsa	d3	1704445623	AH 24/6/1445
+hi	islamic-rgsa	d3	1709164800	AH 20/8/1445
+hi	islamic-rgsa	d3	1720958400	AH 9/1/1446
+hi	islamic-rgsa	d3	1735689599	AH 1/7/1446
+hi	islamic-rgsa	d3	936882309	AH 29/5/1420
+hi	islamic-rgsa	d3	951872461	AH 25/11/1420
+hi	islamic-rgsa	d3	0	AH 23/10/1389
+hi	islamic-rgsa	d3	2174149845	AH 26/10/1460
+hi	islamic-rgsa	d3	-2194711200	AH 18/2/1318
+hi	islamic-rgsa	d3	-12219292801	AH 18/9/990
+hi	islamic-rgsa	d3	-12219292800	AH 19/9/990
+hi	islamic-rgsa	d3	-28502180100	AH 22/11/458
+hi	islamic-rgsa	d3	-63517957200	AH 25/3/-685
+hi	islamic-rgsa	d3	253402374020	AH 2/4/9666
+hi	islamic-rgsa	d3	1633480200	AH 29/2/1443
+hi	islamic-rgsa	d3	1649766600	AH 11/9/1443
+hi	islamic-rgsa	d3	-3218832000	AH 7/9/1284
+hi	islamic-rgsa	d3	-1812153600	AH 16/8/1330
+hi	islamic-rgsa	d3	-1357603200	AH 20/6/1345
+hi	islamic-rgsa	d3	600220800	AH 1/6/1409
+hi	islamic-rgsa	d3	1556668800	AH 26/8/1440
+hi	islamic-rgsa	d3	1556582400	AH 25/8/1440
+hi	islamic-rgsa	d3	-2177539200	AH 9/9/1318
+hi	islamic-rgsa	d3	1712000000	AH 22/9/1445
+hi	islamic-rgsa	d3	1719800000	AH 25/12/1445
+hi	islamic-rgsa	d3	1727500000	AH 25/3/1446
+hi	islamic-rgsa	d3	1742000000	AH 15/9/1446
+hi	islamic-rgsa	d3	1750000000	AH 19/12/1446
+hi	islamic-rgsa	d3	1594000000	AH 15/11/1441
+hi	islamic-rgsa	d3	1420070400	AH 10/3/1436
+ja	islamic-rgsa	d0	1704445623	AH1445年6月24日金曜日
+ja	islamic-rgsa	d0	1709164800	AH1445年8月20日木曜日
+ja	islamic-rgsa	d0	1720958400	AH1446年1月9日日曜日
+ja	islamic-rgsa	d0	1735689599	AH1446年7月1日火曜日
+ja	islamic-rgsa	d0	936882309	AH1420年5月29日木曜日
+ja	islamic-rgsa	d0	951872461	AH1420年11月25日水曜日
+ja	islamic-rgsa	d0	0	AH1389年10月23日木曜日
+ja	islamic-rgsa	d0	2174149845	AH1460年10月26日火曜日
+ja	islamic-rgsa	d0	-2194711200	AH1318年2月18日金曜日
+ja	islamic-rgsa	d0	-12219292801	AH990年9月18日木曜日
+ja	islamic-rgsa	d0	-12219292800	AH990年9月19日金曜日
+ja	islamic-rgsa	d0	-28502180100	AH458年11月22日土曜日
+ja	islamic-rgsa	d0	-63517957200	AH-685年3月25日水曜日
+ja	islamic-rgsa	d0	253402374020	AH9666年4月2日土曜日
+ja	islamic-rgsa	d0	1633480200	AH1443年2月29日水曜日
+ja	islamic-rgsa	d0	1649766600	AH1443年9月11日火曜日
+ja	islamic-rgsa	d0	-3218832000	AH1284年9月7日水曜日
+ja	islamic-rgsa	d0	-1812153600	AH1330年8月16日火曜日
+ja	islamic-rgsa	d0	-1357603200	AH1345年6月20日土曜日
+ja	islamic-rgsa	d0	600220800	AH1409年6月1日日曜日
+ja	islamic-rgsa	d0	1556668800	AH1440年8月26日水曜日
+ja	islamic-rgsa	d0	1556582400	AH1440年8月25日火曜日
+ja	islamic-rgsa	d0	-2177539200	AH1318年9月9日月曜日
+ja	islamic-rgsa	d0	1712000000	AH1445年9月22日月曜日
+ja	islamic-rgsa	d0	1719800000	AH1445年12月25日月曜日
+ja	islamic-rgsa	d0	1727500000	AH1446年3月25日土曜日
+ja	islamic-rgsa	d0	1742000000	AH1446年9月15日土曜日
+ja	islamic-rgsa	d0	1750000000	AH1446年12月19日日曜日
+ja	islamic-rgsa	d0	1594000000	AH1441年11月15日月曜日
+ja	islamic-rgsa	d0	1420070400	AH1436年3月10日木曜日
+ja	islamic-rgsa	d1	1704445623	AH1445年6月24日
+ja	islamic-rgsa	d1	1709164800	AH1445年8月20日
+ja	islamic-rgsa	d1	1720958400	AH1446年1月9日
+ja	islamic-rgsa	d1	1735689599	AH1446年7月1日
+ja	islamic-rgsa	d1	936882309	AH1420年5月29日
+ja	islamic-rgsa	d1	951872461	AH1420年11月25日
+ja	islamic-rgsa	d1	0	AH1389年10月23日
+ja	islamic-rgsa	d1	2174149845	AH1460年10月26日
+ja	islamic-rgsa	d1	-2194711200	AH1318年2月18日
+ja	islamic-rgsa	d1	-12219292801	AH990年9月18日
+ja	islamic-rgsa	d1	-12219292800	AH990年9月19日
+ja	islamic-rgsa	d1	-28502180100	AH458年11月22日
+ja	islamic-rgsa	d1	-63517957200	AH-685年3月25日
+ja	islamic-rgsa	d1	253402374020	AH9666年4月2日
+ja	islamic-rgsa	d1	1633480200	AH1443年2月29日
+ja	islamic-rgsa	d1	1649766600	AH1443年9月11日
+ja	islamic-rgsa	d1	-3218832000	AH1284年9月7日
+ja	islamic-rgsa	d1	-1812153600	AH1330年8月16日
+ja	islamic-rgsa	d1	-1357603200	AH1345年6月20日
+ja	islamic-rgsa	d1	600220800	AH1409年6月1日
+ja	islamic-rgsa	d1	1556668800	AH1440年8月26日
+ja	islamic-rgsa	d1	1556582400	AH1440年8月25日
+ja	islamic-rgsa	d1	-2177539200	AH1318年9月9日
+ja	islamic-rgsa	d1	1712000000	AH1445年9月22日
+ja	islamic-rgsa	d1	1719800000	AH1445年12月25日
+ja	islamic-rgsa	d1	1727500000	AH1446年3月25日
+ja	islamic-rgsa	d1	1742000000	AH1446年9月15日
+ja	islamic-rgsa	d1	1750000000	AH1446年12月19日
+ja	islamic-rgsa	d1	1594000000	AH1441年11月15日
+ja	islamic-rgsa	d1	1420070400	AH1436年3月10日
+ja	islamic-rgsa	d2	1704445623	AH1445/06/24
+ja	islamic-rgsa	d2	1709164800	AH1445/08/20
+ja	islamic-rgsa	d2	1720958400	AH1446/01/09
+ja	islamic-rgsa	d2	1735689599	AH1446/07/01
+ja	islamic-rgsa	d2	936882309	AH1420/05/29
+ja	islamic-rgsa	d2	951872461	AH1420/11/25
+ja	islamic-rgsa	d2	0	AH1389/10/23
+ja	islamic-rgsa	d2	2174149845	AH1460/10/26
+ja	islamic-rgsa	d2	-2194711200	AH1318/02/18
+ja	islamic-rgsa	d2	-12219292801	AH990/09/18
+ja	islamic-rgsa	d2	-12219292800	AH990/09/19
+ja	islamic-rgsa	d2	-28502180100	AH458/11/22
+ja	islamic-rgsa	d2	-63517957200	AH-685/03/25
+ja	islamic-rgsa	d2	253402374020	AH9666/04/02
+ja	islamic-rgsa	d2	1633480200	AH1443/02/29
+ja	islamic-rgsa	d2	1649766600	AH1443/09/11
+ja	islamic-rgsa	d2	-3218832000	AH1284/09/07
+ja	islamic-rgsa	d2	-1812153600	AH1330/08/16
+ja	islamic-rgsa	d2	-1357603200	AH1345/06/20
+ja	islamic-rgsa	d2	600220800	AH1409/06/01
+ja	islamic-rgsa	d2	1556668800	AH1440/08/26
+ja	islamic-rgsa	d2	1556582400	AH1440/08/25
+ja	islamic-rgsa	d2	-2177539200	AH1318/09/09
+ja	islamic-rgsa	d2	1712000000	AH1445/09/22
+ja	islamic-rgsa	d2	1719800000	AH1445/12/25
+ja	islamic-rgsa	d2	1727500000	AH1446/03/25
+ja	islamic-rgsa	d2	1742000000	AH1446/09/15
+ja	islamic-rgsa	d2	1750000000	AH1446/12/19
+ja	islamic-rgsa	d2	1594000000	AH1441/11/15
+ja	islamic-rgsa	d2	1420070400	AH1436/03/10
+ja	islamic-rgsa	d3	1704445623	AH1445/06/24
+ja	islamic-rgsa	d3	1709164800	AH1445/08/20
+ja	islamic-rgsa	d3	1720958400	AH1446/01/09
+ja	islamic-rgsa	d3	1735689599	AH1446/07/01
+ja	islamic-rgsa	d3	936882309	AH1420/05/29
+ja	islamic-rgsa	d3	951872461	AH1420/11/25
+ja	islamic-rgsa	d3	0	AH1389/10/23
+ja	islamic-rgsa	d3	2174149845	AH1460/10/26
+ja	islamic-rgsa	d3	-2194711200	AH1318/02/18
+ja	islamic-rgsa	d3	-12219292801	AH990/09/18
+ja	islamic-rgsa	d3	-12219292800	AH990/09/19
+ja	islamic-rgsa	d3	-28502180100	AH458/11/22
+ja	islamic-rgsa	d3	-63517957200	AH-685/03/25
+ja	islamic-rgsa	d3	253402374020	AH9666/04/02
+ja	islamic-rgsa	d3	1633480200	AH1443/02/29
+ja	islamic-rgsa	d3	1649766600	AH1443/09/11
+ja	islamic-rgsa	d3	-3218832000	AH1284/09/07
+ja	islamic-rgsa	d3	-1812153600	AH1330/08/16
+ja	islamic-rgsa	d3	-1357603200	AH1345/06/20
+ja	islamic-rgsa	d3	600220800	AH1409/06/01
+ja	islamic-rgsa	d3	1556668800	AH1440/08/26
+ja	islamic-rgsa	d3	1556582400	AH1440/08/25
+ja	islamic-rgsa	d3	-2177539200	AH1318/09/09
+ja	islamic-rgsa	d3	1712000000	AH1445/09/22
+ja	islamic-rgsa	d3	1719800000	AH1445/12/25
+ja	islamic-rgsa	d3	1727500000	AH1446/03/25
+ja	islamic-rgsa	d3	1742000000	AH1446/09/15
+ja	islamic-rgsa	d3	1750000000	AH1446/12/19
+ja	islamic-rgsa	d3	1594000000	AH1441/11/15
+ja	islamic-rgsa	d3	1420070400	AH1436/03/10
+ru	islamic-rgsa	d0	1704445623	пятница, 24 джумад-уль-ахир 1445 г. AH
+ru	islamic-rgsa	d0	1709164800	четверг, 20 шаабан 1445 г. AH
+ru	islamic-rgsa	d0	1720958400	воскресенье, 9 мухаррам 1446 г. AH
+ru	islamic-rgsa	d0	1735689599	вторник, 1 раджаб 1446 г. AH
+ru	islamic-rgsa	d0	936882309	четверг, 29 джумад-уль-авваль 1420 г. AH
+ru	islamic-rgsa	d0	951872461	среда, 25 зуль-каада 1420 г. AH
+ru	islamic-rgsa	d0	0	четверг, 23 шавваль 1389 г. AH
+ru	islamic-rgsa	d0	2174149845	вторник, 26 шавваль 1460 г. AH
+ru	islamic-rgsa	d0	-2194711200	пятница, 18 сафар 1318 г. AH
+ru	islamic-rgsa	d0	-12219292801	четверг, 18 рамадан 990 г. AH
+ru	islamic-rgsa	d0	-12219292800	пятница, 19 рамадан 990 г. AH
+ru	islamic-rgsa	d0	-28502180100	суббота, 22 зуль-каада 458 г. AH
+ru	islamic-rgsa	d0	-63517957200	среда, 25 раби-уль-авваль -685 г. AH
+ru	islamic-rgsa	d0	253402374020	суббота, 2 раби-уль-ахир 9666 г. AH
+ru	islamic-rgsa	d0	1633480200	среда, 29 сафар 1443 г. AH
+ru	islamic-rgsa	d0	1649766600	вторник, 11 рамадан 1443 г. AH
+ru	islamic-rgsa	d0	-3218832000	среда, 7 рамадан 1284 г. AH
+ru	islamic-rgsa	d0	-1812153600	вторник, 16 шаабан 1330 г. AH
+ru	islamic-rgsa	d0	-1357603200	суббота, 20 джумад-уль-ахир 1345 г. AH
+ru	islamic-rgsa	d0	600220800	воскресенье, 1 джумад-уль-ахир 1409 г. AH
+ru	islamic-rgsa	d0	1556668800	среда, 26 шаабан 1440 г. AH
+ru	islamic-rgsa	d0	1556582400	вторник, 25 шаабан 1440 г. AH
+ru	islamic-rgsa	d0	-2177539200	понедельник, 9 рамадан 1318 г. AH
+ru	islamic-rgsa	d0	1712000000	понедельник, 22 рамадан 1445 г. AH
+ru	islamic-rgsa	d0	1719800000	понедельник, 25 зуль-хиджжа 1445 г. AH
+ru	islamic-rgsa	d0	1727500000	суббота, 25 раби-уль-авваль 1446 г. AH
+ru	islamic-rgsa	d0	1742000000	суббота, 15 рамадан 1446 г. AH
+ru	islamic-rgsa	d0	1750000000	воскресенье, 19 зуль-хиджжа 1446 г. AH
+ru	islamic-rgsa	d0	1594000000	понедельник, 15 зуль-каада 1441 г. AH
+ru	islamic-rgsa	d0	1420070400	четверг, 10 раби-уль-авваль 1436 г. AH
+ru	islamic-rgsa	d1	1704445623	24 джумад-уль-ахир 1445 г. AH
+ru	islamic-rgsa	d1	1709164800	20 шаабан 1445 г. AH
+ru	islamic-rgsa	d1	1720958400	9 мухаррам 1446 г. AH
+ru	islamic-rgsa	d1	1735689599	1 раджаб 1446 г. AH
+ru	islamic-rgsa	d1	936882309	29 джумад-уль-авваль 1420 г. AH
+ru	islamic-rgsa	d1	951872461	25 зуль-каада 1420 г. AH
+ru	islamic-rgsa	d1	0	23 шавваль 1389 г. AH
+ru	islamic-rgsa	d1	2174149845	26 шавваль 1460 г. AH
+ru	islamic-rgsa	d1	-2194711200	18 сафар 1318 г. AH
+ru	islamic-rgsa	d1	-12219292801	18 рамадан 990 г. AH
+ru	islamic-rgsa	d1	-12219292800	19 рамадан 990 г. AH
+ru	islamic-rgsa	d1	-28502180100	22 зуль-каада 458 г. AH
+ru	islamic-rgsa	d1	-63517957200	25 раби-уль-авваль -685 г. AH
+ru	islamic-rgsa	d1	253402374020	2 раби-уль-ахир 9666 г. AH
+ru	islamic-rgsa	d1	1633480200	29 сафар 1443 г. AH
+ru	islamic-rgsa	d1	1649766600	11 рамадан 1443 г. AH
+ru	islamic-rgsa	d1	-3218832000	7 рамадан 1284 г. AH
+ru	islamic-rgsa	d1	-1812153600	16 шаабан 1330 г. AH
+ru	islamic-rgsa	d1	-1357603200	20 джумад-уль-ахир 1345 г. AH
+ru	islamic-rgsa	d1	600220800	1 джумад-уль-ахир 1409 г. AH
+ru	islamic-rgsa	d1	1556668800	26 шаабан 1440 г. AH
+ru	islamic-rgsa	d1	1556582400	25 шаабан 1440 г. AH
+ru	islamic-rgsa	d1	-2177539200	9 рамадан 1318 г. AH
+ru	islamic-rgsa	d1	1712000000	22 рамадан 1445 г. AH
+ru	islamic-rgsa	d1	1719800000	25 зуль-хиджжа 1445 г. AH
+ru	islamic-rgsa	d1	1727500000	25 раби-уль-авваль 1446 г. AH
+ru	islamic-rgsa	d1	1742000000	15 рамадан 1446 г. AH
+ru	islamic-rgsa	d1	1750000000	19 зуль-хиджжа 1446 г. AH
+ru	islamic-rgsa	d1	1594000000	15 зуль-каада 1441 г. AH
+ru	islamic-rgsa	d1	1420070400	10 раби-уль-авваль 1436 г. AH
+ru	islamic-rgsa	d2	1704445623	24 джум. II 1445 г. AH
+ru	islamic-rgsa	d2	1709164800	20 шааб. 1445 г. AH
+ru	islamic-rgsa	d2	1720958400	9 мух. 1446 г. AH
+ru	islamic-rgsa	d2	1735689599	1 радж. 1446 г. AH
+ru	islamic-rgsa	d2	936882309	29 джум. I 1420 г. AH
+ru	islamic-rgsa	d2	951872461	25 зуль-к. 1420 г. AH
+ru	islamic-rgsa	d2	0	23 шав. 1389 г. AH
+ru	islamic-rgsa	d2	2174149845	26 шав. 1460 г. AH
+ru	islamic-rgsa	d2	-2194711200	18 саф. 1318 г. AH
+ru	islamic-rgsa	d2	-12219292801	18 рам. 990 г. AH
+ru	islamic-rgsa	d2	-12219292800	19 рам. 990 г. AH
+ru	islamic-rgsa	d2	-28502180100	22 зуль-к. 458 г. AH
+ru	islamic-rgsa	d2	-63517957200	25 раб. I -685 г. AH
+ru	islamic-rgsa	d2	253402374020	2 раб. II 9666 г. AH
+ru	islamic-rgsa	d2	1633480200	29 саф. 1443 г. AH
+ru	islamic-rgsa	d2	1649766600	11 рам. 1443 г. AH
+ru	islamic-rgsa	d2	-3218832000	7 рам. 1284 г. AH
+ru	islamic-rgsa	d2	-1812153600	16 шааб. 1330 г. AH
+ru	islamic-rgsa	d2	-1357603200	20 джум. II 1345 г. AH
+ru	islamic-rgsa	d2	600220800	1 джум. II 1409 г. AH
+ru	islamic-rgsa	d2	1556668800	26 шааб. 1440 г. AH
+ru	islamic-rgsa	d2	1556582400	25 шааб. 1440 г. AH
+ru	islamic-rgsa	d2	-2177539200	9 рам. 1318 г. AH
+ru	islamic-rgsa	d2	1712000000	22 рам. 1445 г. AH
+ru	islamic-rgsa	d2	1719800000	25 зуль-х. 1445 г. AH
+ru	islamic-rgsa	d2	1727500000	25 раб. I 1446 г. AH
+ru	islamic-rgsa	d2	1742000000	15 рам. 1446 г. AH
+ru	islamic-rgsa	d2	1750000000	19 зуль-х. 1446 г. AH
+ru	islamic-rgsa	d2	1594000000	15 зуль-к. 1441 г. AH
+ru	islamic-rgsa	d2	1420070400	10 раб. I 1436 г. AH
+ru	islamic-rgsa	d3	1704445623	24.06.1445 AH
+ru	islamic-rgsa	d3	1709164800	20.08.1445 AH
+ru	islamic-rgsa	d3	1720958400	09.01.1446 AH
+ru	islamic-rgsa	d3	1735689599	01.07.1446 AH
+ru	islamic-rgsa	d3	936882309	29.05.1420 AH
+ru	islamic-rgsa	d3	951872461	25.11.1420 AH
+ru	islamic-rgsa	d3	0	23.10.1389 AH
+ru	islamic-rgsa	d3	2174149845	26.10.1460 AH
+ru	islamic-rgsa	d3	-2194711200	18.02.1318 AH
+ru	islamic-rgsa	d3	-12219292801	18.09.990 AH
+ru	islamic-rgsa	d3	-12219292800	19.09.990 AH
+ru	islamic-rgsa	d3	-28502180100	22.11.458 AH
+ru	islamic-rgsa	d3	-63517957200	25.03.-685 AH
+ru	islamic-rgsa	d3	253402374020	02.04.9666 AH
+ru	islamic-rgsa	d3	1633480200	29.02.1443 AH
+ru	islamic-rgsa	d3	1649766600	11.09.1443 AH
+ru	islamic-rgsa	d3	-3218832000	07.09.1284 AH
+ru	islamic-rgsa	d3	-1812153600	16.08.1330 AH
+ru	islamic-rgsa	d3	-1357603200	20.06.1345 AH
+ru	islamic-rgsa	d3	600220800	01.06.1409 AH
+ru	islamic-rgsa	d3	1556668800	26.08.1440 AH
+ru	islamic-rgsa	d3	1556582400	25.08.1440 AH
+ru	islamic-rgsa	d3	-2177539200	09.09.1318 AH
+ru	islamic-rgsa	d3	1712000000	22.09.1445 AH
+ru	islamic-rgsa	d3	1719800000	25.12.1445 AH
+ru	islamic-rgsa	d3	1727500000	25.03.1446 AH
+ru	islamic-rgsa	d3	1742000000	15.09.1446 AH
+ru	islamic-rgsa	d3	1750000000	19.12.1446 AH
+ru	islamic-rgsa	d3	1594000000	15.11.1441 AH
+ru	islamic-rgsa	d3	1420070400	10.03.1436 AH
+th	islamic-rgsa	d0	1704445623	วันศุกร์ที่ 24 จุมาดา II ฮ.ศ. 1445
+th	islamic-rgsa	d0	1709164800	วันพฤหัสบดีที่ 20 ชะอะบาน ฮ.ศ. 1445
+th	islamic-rgsa	d0	1720958400	วันอาทิตย์ที่ 9 มุฮะร์รอม ฮ.ศ. 1446
+th	islamic-rgsa	d0	1735689599	วันอังคารที่ 1 รอจับ ฮ.ศ. 1446
+th	islamic-rgsa	d0	936882309	วันพฤหัสบดีที่ 29 จุมาดา I ฮ.ศ. 1420
+th	islamic-rgsa	d0	951872461	วันพุธที่ 25 ซุลกิอฺดะฮฺ ฮ.ศ. 1420
+th	islamic-rgsa	d0	0	วันพฤหัสบดีที่ 23 เชาวัล ฮ.ศ. 1389
+th	islamic-rgsa	d0	2174149845	วันอังคารที่ 26 เชาวัล ฮ.ศ. 1460
+th	islamic-rgsa	d0	-2194711200	วันศุกร์ที่ 18 ซอฟาร์ ฮ.ศ. 1318
+th	islamic-rgsa	d0	-12219292801	วันพฤหัสบดีที่ 18 รอมะดอน ฮ.ศ. 990
+th	islamic-rgsa	d0	-12219292800	วันศุกร์ที่ 19 รอมะดอน ฮ.ศ. 990
+th	islamic-rgsa	d0	-28502180100	วันเสาร์ที่ 22 ซุลกิอฺดะฮฺ ฮ.ศ. 458
+th	islamic-rgsa	d0	-63517957200	วันพุธที่ 25 รอบี I ฮ.ศ. -685
+th	islamic-rgsa	d0	253402374020	วันเสาร์ที่ 2 รอบี II ฮ.ศ. 9666
+th	islamic-rgsa	d0	1633480200	วันพุธที่ 29 ซอฟาร์ ฮ.ศ. 1443
+th	islamic-rgsa	d0	1649766600	วันอังคารที่ 11 รอมะดอน ฮ.ศ. 1443
+th	islamic-rgsa	d0	-3218832000	วันพุธที่ 7 รอมะดอน ฮ.ศ. 1284
+th	islamic-rgsa	d0	-1812153600	วันอังคารที่ 16 ชะอะบาน ฮ.ศ. 1330
+th	islamic-rgsa	d0	-1357603200	วันเสาร์ที่ 20 จุมาดา II ฮ.ศ. 1345
+th	islamic-rgsa	d0	600220800	วันอาทิตย์ที่ 1 จุมาดา II ฮ.ศ. 1409
+th	islamic-rgsa	d0	1556668800	วันพุธที่ 26 ชะอะบาน ฮ.ศ. 1440
+th	islamic-rgsa	d0	1556582400	วันอังคารที่ 25 ชะอะบาน ฮ.ศ. 1440
+th	islamic-rgsa	d0	-2177539200	วันจันทร์ที่ 9 รอมะดอน ฮ.ศ. 1318
+th	islamic-rgsa	d0	1712000000	วันจันทร์ที่ 22 รอมะดอน ฮ.ศ. 1445
+th	islamic-rgsa	d0	1719800000	วันจันทร์ที่ 25 ซุลหิจญะฮฺ ฮ.ศ. 1445
+th	islamic-rgsa	d0	1727500000	วันเสาร์ที่ 25 รอบี I ฮ.ศ. 1446
+th	islamic-rgsa	d0	1742000000	วันเสาร์ที่ 15 รอมะดอน ฮ.ศ. 1446
+th	islamic-rgsa	d0	1750000000	วันอาทิตย์ที่ 19 ซุลหิจญะฮฺ ฮ.ศ. 1446
+th	islamic-rgsa	d0	1594000000	วันจันทร์ที่ 15 ซุลกิอฺดะฮฺ ฮ.ศ. 1441
+th	islamic-rgsa	d0	1420070400	วันพฤหัสบดีที่ 10 รอบี I ฮ.ศ. 1436
+th	islamic-rgsa	d1	1704445623	24 จุมาดา II ฮ.ศ. 1445
+th	islamic-rgsa	d1	1709164800	20 ชะอะบาน ฮ.ศ. 1445
+th	islamic-rgsa	d1	1720958400	9 มุฮะร์รอม ฮ.ศ. 1446
+th	islamic-rgsa	d1	1735689599	1 รอจับ ฮ.ศ. 1446
+th	islamic-rgsa	d1	936882309	29 จุมาดา I ฮ.ศ. 1420
+th	islamic-rgsa	d1	951872461	25 ซุลกิอฺดะฮฺ ฮ.ศ. 1420
+th	islamic-rgsa	d1	0	23 เชาวัล ฮ.ศ. 1389
+th	islamic-rgsa	d1	2174149845	26 เชาวัล ฮ.ศ. 1460
+th	islamic-rgsa	d1	-2194711200	18 ซอฟาร์ ฮ.ศ. 1318
+th	islamic-rgsa	d1	-12219292801	18 รอมะดอน ฮ.ศ. 990
+th	islamic-rgsa	d1	-12219292800	19 รอมะดอน ฮ.ศ. 990
+th	islamic-rgsa	d1	-28502180100	22 ซุลกิอฺดะฮฺ ฮ.ศ. 458
+th	islamic-rgsa	d1	-63517957200	25 รอบี I ฮ.ศ. -685
+th	islamic-rgsa	d1	253402374020	2 รอบี II ฮ.ศ. 9666
+th	islamic-rgsa	d1	1633480200	29 ซอฟาร์ ฮ.ศ. 1443
+th	islamic-rgsa	d1	1649766600	11 รอมะดอน ฮ.ศ. 1443
+th	islamic-rgsa	d1	-3218832000	7 รอมะดอน ฮ.ศ. 1284
+th	islamic-rgsa	d1	-1812153600	16 ชะอะบาน ฮ.ศ. 1330
+th	islamic-rgsa	d1	-1357603200	20 จุมาดา II ฮ.ศ. 1345
+th	islamic-rgsa	d1	600220800	1 จุมาดา II ฮ.ศ. 1409
+th	islamic-rgsa	d1	1556668800	26 ชะอะบาน ฮ.ศ. 1440
+th	islamic-rgsa	d1	1556582400	25 ชะอะบาน ฮ.ศ. 1440
+th	islamic-rgsa	d1	-2177539200	9 รอมะดอน ฮ.ศ. 1318
+th	islamic-rgsa	d1	1712000000	22 รอมะดอน ฮ.ศ. 1445
+th	islamic-rgsa	d1	1719800000	25 ซุลหิจญะฮฺ ฮ.ศ. 1445
+th	islamic-rgsa	d1	1727500000	25 รอบี I ฮ.ศ. 1446
+th	islamic-rgsa	d1	1742000000	15 รอมะดอน ฮ.ศ. 1446
+th	islamic-rgsa	d1	1750000000	19 ซุลหิจญะฮฺ ฮ.ศ. 1446
+th	islamic-rgsa	d1	1594000000	15 ซุลกิอฺดะฮฺ ฮ.ศ. 1441
+th	islamic-rgsa	d1	1420070400	10 รอบี I ฮ.ศ. 1436
+th	islamic-rgsa	d2	1704445623	24 จุมาดา II ฮ.ศ. 1445
+th	islamic-rgsa	d2	1709164800	20 ชะอ์. ฮ.ศ. 1445
+th	islamic-rgsa	d2	1720958400	9 มุฮัร. ฮ.ศ. 1446
+th	islamic-rgsa	d2	1735689599	1 เราะ. ฮ.ศ. 1446
+th	islamic-rgsa	d2	936882309	29 จุมาดา I ฮ.ศ. 1420
+th	islamic-rgsa	d2	951872461	25 ซุลกิอฺ. ฮ.ศ. 1420
+th	islamic-rgsa	d2	0	23 เชาว. ฮ.ศ. 1389
+th	islamic-rgsa	d2	2174149845	26 เชาว. ฮ.ศ. 1460
+th	islamic-rgsa	d2	-2194711200	18 เศาะ. ฮ.ศ. 1318
+th	islamic-rgsa	d2	-12219292801	18 เราะมะ. ฮ.ศ. 990
+th	islamic-rgsa	d2	-12219292800	19 เราะมะ. ฮ.ศ. 990
+th	islamic-rgsa	d2	-28502180100	22 ซุลกิอฺ. ฮ.ศ. 458
+th	islamic-rgsa	d2	-63517957200	25 รอบี I ฮ.ศ. -685
+th	islamic-rgsa	d2	253402374020	2 รอบี II ฮ.ศ. 9666
+th	islamic-rgsa	d2	1633480200	29 เศาะ. ฮ.ศ. 1443
+th	islamic-rgsa	d2	1649766600	11 เราะมะ. ฮ.ศ. 1443
+th	islamic-rgsa	d2	-3218832000	7 เราะมะ. ฮ.ศ. 1284
+th	islamic-rgsa	d2	-1812153600	16 ชะอ์. ฮ.ศ. 1330
+th	islamic-rgsa	d2	-1357603200	20 จุมาดา II ฮ.ศ. 1345
+th	islamic-rgsa	d2	600220800	1 จุมาดา II ฮ.ศ. 1409
+th	islamic-rgsa	d2	1556668800	26 ชะอ์. ฮ.ศ. 1440
+th	islamic-rgsa	d2	1556582400	25 ชะอ์. ฮ.ศ. 1440
+th	islamic-rgsa	d2	-2177539200	9 เราะมะ. ฮ.ศ. 1318
+th	islamic-rgsa	d2	1712000000	22 เราะมะ. ฮ.ศ. 1445
+th	islamic-rgsa	d2	1719800000	25 ซุลหิจ. ฮ.ศ. 1445
+th	islamic-rgsa	d2	1727500000	25 รอบี I ฮ.ศ. 1446
+th	islamic-rgsa	d2	1742000000	15 เราะมะ. ฮ.ศ. 1446
+th	islamic-rgsa	d2	1750000000	19 ซุลหิจ. ฮ.ศ. 1446
+th	islamic-rgsa	d2	1594000000	15 ซุลกิอฺ. ฮ.ศ. 1441
+th	islamic-rgsa	d2	1420070400	10 รอบี I ฮ.ศ. 1436
+th	islamic-rgsa	d3	1704445623	24/6/1445 ฮ.ศ.
+th	islamic-rgsa	d3	1709164800	20/8/1445 ฮ.ศ.
+th	islamic-rgsa	d3	1720958400	9/1/1446 ฮ.ศ.
+th	islamic-rgsa	d3	1735689599	1/7/1446 ฮ.ศ.
+th	islamic-rgsa	d3	936882309	29/5/1420 ฮ.ศ.
+th	islamic-rgsa	d3	951872461	25/11/1420 ฮ.ศ.
+th	islamic-rgsa	d3	0	23/10/1389 ฮ.ศ.
+th	islamic-rgsa	d3	2174149845	26/10/1460 ฮ.ศ.
+th	islamic-rgsa	d3	-2194711200	18/2/1318 ฮ.ศ.
+th	islamic-rgsa	d3	-12219292801	18/9/990 ฮ.ศ.
+th	islamic-rgsa	d3	-12219292800	19/9/990 ฮ.ศ.
+th	islamic-rgsa	d3	-28502180100	22/11/458 ฮ.ศ.
+th	islamic-rgsa	d3	-63517957200	25/3/-685 ฮ.ศ.
+th	islamic-rgsa	d3	253402374020	2/4/9666 ฮ.ศ.
+th	islamic-rgsa	d3	1633480200	29/2/1443 ฮ.ศ.
+th	islamic-rgsa	d3	1649766600	11/9/1443 ฮ.ศ.
+th	islamic-rgsa	d3	-3218832000	7/9/1284 ฮ.ศ.
+th	islamic-rgsa	d3	-1812153600	16/8/1330 ฮ.ศ.
+th	islamic-rgsa	d3	-1357603200	20/6/1345 ฮ.ศ.
+th	islamic-rgsa	d3	600220800	1/6/1409 ฮ.ศ.
+th	islamic-rgsa	d3	1556668800	26/8/1440 ฮ.ศ.
+th	islamic-rgsa	d3	1556582400	25/8/1440 ฮ.ศ.
+th	islamic-rgsa	d3	-2177539200	9/9/1318 ฮ.ศ.
+th	islamic-rgsa	d3	1712000000	22/9/1445 ฮ.ศ.
+th	islamic-rgsa	d3	1719800000	25/12/1445 ฮ.ศ.
+th	islamic-rgsa	d3	1727500000	25/3/1446 ฮ.ศ.
+th	islamic-rgsa	d3	1742000000	15/9/1446 ฮ.ศ.
+th	islamic-rgsa	d3	1750000000	19/12/1446 ฮ.ศ.
+th	islamic-rgsa	d3	1594000000	15/11/1441 ฮ.ศ.
+th	islamic-rgsa	d3	1420070400	10/3/1436 ฮ.ศ.
+und	islamic-rgsa	d0	1704445623	AH 1445 Jumada II 24, Fri
+und	islamic-rgsa	d0	1709164800	AH 1445 Shaʻban 20, Thu
+und	islamic-rgsa	d0	1720958400	AH 1446 Muharram 9, Sun
+und	islamic-rgsa	d0	1735689599	AH 1446 Rajab 1, Tue
+und	islamic-rgsa	d0	936882309	AH 1420 Jumada I 29, Thu
+und	islamic-rgsa	d0	951872461	AH 1420 Dhuʻl-Qiʻdah 25, Wed
+und	islamic-rgsa	d0	0	AH 1389 Shawwal 23, Thu
+und	islamic-rgsa	d0	2174149845	AH 1460 Shawwal 26, Tue
+und	islamic-rgsa	d0	-2194711200	AH 1318 Safar 18, Fri
+und	islamic-rgsa	d0	-12219292801	AH 990 Ramadan 18, Thu
+und	islamic-rgsa	d0	-12219292800	AH 990 Ramadan 19, Fri
+und	islamic-rgsa	d0	-28502180100	AH 458 Dhuʻl-Qiʻdah 22, Sat
+und	islamic-rgsa	d0	-63517957200	AH -685 Rabiʻ I 25, Wed
+und	islamic-rgsa	d0	253402374020	AH 9666 Rabiʻ II 2, Sat
+und	islamic-rgsa	d0	1633480200	AH 1443 Safar 29, Wed
+und	islamic-rgsa	d0	1649766600	AH 1443 Ramadan 11, Tue
+und	islamic-rgsa	d0	-3218832000	AH 1284 Ramadan 7, Wed
+und	islamic-rgsa	d0	-1812153600	AH 1330 Shaʻban 16, Tue
+und	islamic-rgsa	d0	-1357603200	AH 1345 Jumada II 20, Sat
+und	islamic-rgsa	d0	600220800	AH 1409 Jumada II 1, Sun
+und	islamic-rgsa	d0	1556668800	AH 1440 Shaʻban 26, Wed
+und	islamic-rgsa	d0	1556582400	AH 1440 Shaʻban 25, Tue
+und	islamic-rgsa	d0	-2177539200	AH 1318 Ramadan 9, Mon
+und	islamic-rgsa	d0	1712000000	AH 1445 Ramadan 22, Mon
+und	islamic-rgsa	d0	1719800000	AH 1445 Dhuʻl-Hijjah 25, Mon
+und	islamic-rgsa	d0	1727500000	AH 1446 Rabiʻ I 25, Sat
+und	islamic-rgsa	d0	1742000000	AH 1446 Ramadan 15, Sat
+und	islamic-rgsa	d0	1750000000	AH 1446 Dhuʻl-Hijjah 19, Sun
+und	islamic-rgsa	d0	1594000000	AH 1441 Dhuʻl-Qiʻdah 15, Mon
+und	islamic-rgsa	d0	1420070400	AH 1436 Rabiʻ I 10, Thu
+und	islamic-rgsa	d1	1704445623	AH 1445 Jumada II 24
+und	islamic-rgsa	d1	1709164800	AH 1445 Shaʻban 20
+und	islamic-rgsa	d1	1720958400	AH 1446 Muharram 9
+und	islamic-rgsa	d1	1735689599	AH 1446 Rajab 1
+und	islamic-rgsa	d1	936882309	AH 1420 Jumada I 29
+und	islamic-rgsa	d1	951872461	AH 1420 Dhuʻl-Qiʻdah 25
+und	islamic-rgsa	d1	0	AH 1389 Shawwal 23
+und	islamic-rgsa	d1	2174149845	AH 1460 Shawwal 26
+und	islamic-rgsa	d1	-2194711200	AH 1318 Safar 18
+und	islamic-rgsa	d1	-12219292801	AH 990 Ramadan 18
+und	islamic-rgsa	d1	-12219292800	AH 990 Ramadan 19
+und	islamic-rgsa	d1	-28502180100	AH 458 Dhuʻl-Qiʻdah 22
+und	islamic-rgsa	d1	-63517957200	AH -685 Rabiʻ I 25
+und	islamic-rgsa	d1	253402374020	AH 9666 Rabiʻ II 2
+und	islamic-rgsa	d1	1633480200	AH 1443 Safar 29
+und	islamic-rgsa	d1	1649766600	AH 1443 Ramadan 11
+und	islamic-rgsa	d1	-3218832000	AH 1284 Ramadan 7
+und	islamic-rgsa	d1	-1812153600	AH 1330 Shaʻban 16
+und	islamic-rgsa	d1	-1357603200	AH 1345 Jumada II 20
+und	islamic-rgsa	d1	600220800	AH 1409 Jumada II 1
+und	islamic-rgsa	d1	1556668800	AH 1440 Shaʻban 26
+und	islamic-rgsa	d1	1556582400	AH 1440 Shaʻban 25
+und	islamic-rgsa	d1	-2177539200	AH 1318 Ramadan 9
+und	islamic-rgsa	d1	1712000000	AH 1445 Ramadan 22
+und	islamic-rgsa	d1	1719800000	AH 1445 Dhuʻl-Hijjah 25
+und	islamic-rgsa	d1	1727500000	AH 1446 Rabiʻ I 25
+und	islamic-rgsa	d1	1742000000	AH 1446 Ramadan 15
+und	islamic-rgsa	d1	1750000000	AH 1446 Dhuʻl-Hijjah 19
+und	islamic-rgsa	d1	1594000000	AH 1441 Dhuʻl-Qiʻdah 15
+und	islamic-rgsa	d1	1420070400	AH 1436 Rabiʻ I 10
+und	islamic-rgsa	d2	1704445623	AH 1445 Jum. II 24
+und	islamic-rgsa	d2	1709164800	AH 1445 Sha. 20
+und	islamic-rgsa	d2	1720958400	AH 1446 Muh. 9
+und	islamic-rgsa	d2	1735689599	AH 1446 Raj. 1
+und	islamic-rgsa	d2	936882309	AH 1420 Jum. I 29
+und	islamic-rgsa	d2	951872461	AH 1420 Dhuʻl-Q. 25
+und	islamic-rgsa	d2	0	AH 1389 Shaw. 23
+und	islamic-rgsa	d2	2174149845	AH 1460 Shaw. 26
+und	islamic-rgsa	d2	-2194711200	AH 1318 Saf. 18
+und	islamic-rgsa	d2	-12219292801	AH 990 Ram. 18
+und	islamic-rgsa	d2	-12219292800	AH 990 Ram. 19
+und	islamic-rgsa	d2	-28502180100	AH 458 Dhuʻl-Q. 22
+und	islamic-rgsa	d2	-63517957200	AH -685 Rab. I 25
+und	islamic-rgsa	d2	253402374020	AH 9666 Rab. II 2
+und	islamic-rgsa	d2	1633480200	AH 1443 Saf. 29
+und	islamic-rgsa	d2	1649766600	AH 1443 Ram. 11
+und	islamic-rgsa	d2	-3218832000	AH 1284 Ram. 7
+und	islamic-rgsa	d2	-1812153600	AH 1330 Sha. 16
+und	islamic-rgsa	d2	-1357603200	AH 1345 Jum. II 20
+und	islamic-rgsa	d2	600220800	AH 1409 Jum. II 1
+und	islamic-rgsa	d2	1556668800	AH 1440 Sha. 26
+und	islamic-rgsa	d2	1556582400	AH 1440 Sha. 25
+und	islamic-rgsa	d2	-2177539200	AH 1318 Ram. 9
+und	islamic-rgsa	d2	1712000000	AH 1445 Ram. 22
+und	islamic-rgsa	d2	1719800000	AH 1445 Dhuʻl-H. 25
+und	islamic-rgsa	d2	1727500000	AH 1446 Rab. I 25
+und	islamic-rgsa	d2	1742000000	AH 1446 Ram. 15
+und	islamic-rgsa	d2	1750000000	AH 1446 Dhuʻl-H. 19
+und	islamic-rgsa	d2	1594000000	AH 1441 Dhuʻl-Q. 15
+und	islamic-rgsa	d2	1420070400	AH 1436 Rab. I 10
+und	islamic-rgsa	d3	1704445623	AH 1445-06-24
+und	islamic-rgsa	d3	1709164800	AH 1445-08-20
+und	islamic-rgsa	d3	1720958400	AH 1446-01-09
+und	islamic-rgsa	d3	1735689599	AH 1446-07-01
+und	islamic-rgsa	d3	936882309	AH 1420-05-29
+und	islamic-rgsa	d3	951872461	AH 1420-11-25
+und	islamic-rgsa	d3	0	AH 1389-10-23
+und	islamic-rgsa	d3	2174149845	AH 1460-10-26
+und	islamic-rgsa	d3	-2194711200	AH 1318-02-18
+und	islamic-rgsa	d3	-12219292801	AH 990-09-18
+und	islamic-rgsa	d3	-12219292800	AH 990-09-19
+und	islamic-rgsa	d3	-28502180100	AH 458-11-22
+und	islamic-rgsa	d3	-63517957200	AH -685-03-25
+und	islamic-rgsa	d3	253402374020	AH 9666-04-02
+und	islamic-rgsa	d3	1633480200	AH 1443-02-29
+und	islamic-rgsa	d3	1649766600	AH 1443-09-11
+und	islamic-rgsa	d3	-3218832000	AH 1284-09-07
+und	islamic-rgsa	d3	-1812153600	AH 1330-08-16
+und	islamic-rgsa	d3	-1357603200	AH 1345-06-20
+und	islamic-rgsa	d3	600220800	AH 1409-06-01
+und	islamic-rgsa	d3	1556668800	AH 1440-08-26
+und	islamic-rgsa	d3	1556582400	AH 1440-08-25
+und	islamic-rgsa	d3	-2177539200	AH 1318-09-09
+und	islamic-rgsa	d3	1712000000	AH 1445-09-22
+und	islamic-rgsa	d3	1719800000	AH 1445-12-25
+und	islamic-rgsa	d3	1727500000	AH 1446-03-25
+und	islamic-rgsa	d3	1742000000	AH 1446-09-15
+und	islamic-rgsa	d3	1750000000	AH 1446-12-19
+und	islamic-rgsa	d3	1594000000	AH 1441-11-15
+und	islamic-rgsa	d3	1420070400	AH 1436-03-10
+zh	islamic-rgsa	d0	1704445623	伊斯兰历1445年6月24日星期五
+zh	islamic-rgsa	d0	1709164800	伊斯兰历1445年8月20日星期四
+zh	islamic-rgsa	d0	1720958400	伊斯兰历1446年1月9日星期日
+zh	islamic-rgsa	d0	1735689599	伊斯兰历1446年7月1日星期二
+zh	islamic-rgsa	d0	936882309	伊斯兰历1420年5月29日星期四
+zh	islamic-rgsa	d0	951872461	伊斯兰历1420年11月25日星期三
+zh	islamic-rgsa	d0	0	伊斯兰历1389年10月23日星期四
+zh	islamic-rgsa	d0	2174149845	伊斯兰历1460年10月26日星期二
+zh	islamic-rgsa	d0	-2194711200	伊斯兰历1318年2月18日星期五
+zh	islamic-rgsa	d0	-12219292801	伊斯兰历990年9月18日星期四
+zh	islamic-rgsa	d0	-12219292800	伊斯兰历990年9月19日星期五
+zh	islamic-rgsa	d0	-28502180100	伊斯兰历458年11月22日星期六
+zh	islamic-rgsa	d0	-63517957200	伊斯兰历-685年3月25日星期三
+zh	islamic-rgsa	d0	253402374020	伊斯兰历9666年4月2日星期六
+zh	islamic-rgsa	d0	1633480200	伊斯兰历1443年2月29日星期三
+zh	islamic-rgsa	d0	1649766600	伊斯兰历1443年9月11日星期二
+zh	islamic-rgsa	d0	-3218832000	伊斯兰历1284年9月7日星期三
+zh	islamic-rgsa	d0	-1812153600	伊斯兰历1330年8月16日星期二
+zh	islamic-rgsa	d0	-1357603200	伊斯兰历1345年6月20日星期六
+zh	islamic-rgsa	d0	600220800	伊斯兰历1409年6月1日星期日
+zh	islamic-rgsa	d0	1556668800	伊斯兰历1440年8月26日星期三
+zh	islamic-rgsa	d0	1556582400	伊斯兰历1440年8月25日星期二
+zh	islamic-rgsa	d0	-2177539200	伊斯兰历1318年9月9日星期一
+zh	islamic-rgsa	d0	1712000000	伊斯兰历1445年9月22日星期一
+zh	islamic-rgsa	d0	1719800000	伊斯兰历1445年12月25日星期一
+zh	islamic-rgsa	d0	1727500000	伊斯兰历1446年3月25日星期六
+zh	islamic-rgsa	d0	1742000000	伊斯兰历1446年9月15日星期六
+zh	islamic-rgsa	d0	1750000000	伊斯兰历1446年12月19日星期日
+zh	islamic-rgsa	d0	1594000000	伊斯兰历1441年11月15日星期一
+zh	islamic-rgsa	d0	1420070400	伊斯兰历1436年3月10日星期四
+zh	islamic-rgsa	d1	1704445623	伊斯兰历1445年6月24日
+zh	islamic-rgsa	d1	1709164800	伊斯兰历1445年8月20日
+zh	islamic-rgsa	d1	1720958400	伊斯兰历1446年1月9日
+zh	islamic-rgsa	d1	1735689599	伊斯兰历1446年7月1日
+zh	islamic-rgsa	d1	936882309	伊斯兰历1420年5月29日
+zh	islamic-rgsa	d1	951872461	伊斯兰历1420年11月25日
+zh	islamic-rgsa	d1	0	伊斯兰历1389年10月23日
+zh	islamic-rgsa	d1	2174149845	伊斯兰历1460年10月26日
+zh	islamic-rgsa	d1	-2194711200	伊斯兰历1318年2月18日
+zh	islamic-rgsa	d1	-12219292801	伊斯兰历990年9月18日
+zh	islamic-rgsa	d1	-12219292800	伊斯兰历990年9月19日
+zh	islamic-rgsa	d1	-28502180100	伊斯兰历458年11月22日
+zh	islamic-rgsa	d1	-63517957200	伊斯兰历-685年3月25日
+zh	islamic-rgsa	d1	253402374020	伊斯兰历9666年4月2日
+zh	islamic-rgsa	d1	1633480200	伊斯兰历1443年2月29日
+zh	islamic-rgsa	d1	1649766600	伊斯兰历1443年9月11日
+zh	islamic-rgsa	d1	-3218832000	伊斯兰历1284年9月7日
+zh	islamic-rgsa	d1	-1812153600	伊斯兰历1330年8月16日
+zh	islamic-rgsa	d1	-1357603200	伊斯兰历1345年6月20日
+zh	islamic-rgsa	d1	600220800	伊斯兰历1409年6月1日
+zh	islamic-rgsa	d1	1556668800	伊斯兰历1440年8月26日
+zh	islamic-rgsa	d1	1556582400	伊斯兰历1440年8月25日
+zh	islamic-rgsa	d1	-2177539200	伊斯兰历1318年9月9日
+zh	islamic-rgsa	d1	1712000000	伊斯兰历1445年9月22日
+zh	islamic-rgsa	d1	1719800000	伊斯兰历1445年12月25日
+zh	islamic-rgsa	d1	1727500000	伊斯兰历1446年3月25日
+zh	islamic-rgsa	d1	1742000000	伊斯兰历1446年9月15日
+zh	islamic-rgsa	d1	1750000000	伊斯兰历1446年12月19日
+zh	islamic-rgsa	d1	1594000000	伊斯兰历1441年11月15日
+zh	islamic-rgsa	d1	1420070400	伊斯兰历1436年3月10日
+zh	islamic-rgsa	d2	1704445623	伊斯兰历1445年6月24日
+zh	islamic-rgsa	d2	1709164800	伊斯兰历1445年8月20日
+zh	islamic-rgsa	d2	1720958400	伊斯兰历1446年1月9日
+zh	islamic-rgsa	d2	1735689599	伊斯兰历1446年7月1日
+zh	islamic-rgsa	d2	936882309	伊斯兰历1420年5月29日
+zh	islamic-rgsa	d2	951872461	伊斯兰历1420年11月25日
+zh	islamic-rgsa	d2	0	伊斯兰历1389年10月23日
+zh	islamic-rgsa	d2	2174149845	伊斯兰历1460年10月26日
+zh	islamic-rgsa	d2	-2194711200	伊斯兰历1318年2月18日
+zh	islamic-rgsa	d2	-12219292801	伊斯兰历990年9月18日
+zh	islamic-rgsa	d2	-12219292800	伊斯兰历990年9月19日
+zh	islamic-rgsa	d2	-28502180100	伊斯兰历458年11月22日
+zh	islamic-rgsa	d2	-63517957200	伊斯兰历-685年3月25日
+zh	islamic-rgsa	d2	253402374020	伊斯兰历9666年4月2日
+zh	islamic-rgsa	d2	1633480200	伊斯兰历1443年2月29日
+zh	islamic-rgsa	d2	1649766600	伊斯兰历1443年9月11日
+zh	islamic-rgsa	d2	-3218832000	伊斯兰历1284年9月7日
+zh	islamic-rgsa	d2	-1812153600	伊斯兰历1330年8月16日
+zh	islamic-rgsa	d2	-1357603200	伊斯兰历1345年6月20日
+zh	islamic-rgsa	d2	600220800	伊斯兰历1409年6月1日
+zh	islamic-rgsa	d2	1556668800	伊斯兰历1440年8月26日
+zh	islamic-rgsa	d2	1556582400	伊斯兰历1440年8月25日
+zh	islamic-rgsa	d2	-2177539200	伊斯兰历1318年9月9日
+zh	islamic-rgsa	d2	1712000000	伊斯兰历1445年9月22日
+zh	islamic-rgsa	d2	1719800000	伊斯兰历1445年12月25日
+zh	islamic-rgsa	d2	1727500000	伊斯兰历1446年3月25日
+zh	islamic-rgsa	d2	1742000000	伊斯兰历1446年9月15日
+zh	islamic-rgsa	d2	1750000000	伊斯兰历1446年12月19日
+zh	islamic-rgsa	d2	1594000000	伊斯兰历1441年11月15日
+zh	islamic-rgsa	d2	1420070400	伊斯兰历1436年3月10日
+zh	islamic-rgsa	d3	1704445623	伊斯兰历1445/6/24
+zh	islamic-rgsa	d3	1709164800	伊斯兰历1445/8/20
+zh	islamic-rgsa	d3	1720958400	伊斯兰历1446/1/9
+zh	islamic-rgsa	d3	1735689599	伊斯兰历1446/7/1
+zh	islamic-rgsa	d3	936882309	伊斯兰历1420/5/29
+zh	islamic-rgsa	d3	951872461	伊斯兰历1420/11/25
+zh	islamic-rgsa	d3	0	伊斯兰历1389/10/23
+zh	islamic-rgsa	d3	2174149845	伊斯兰历1460/10/26
+zh	islamic-rgsa	d3	-2194711200	伊斯兰历1318/2/18
+zh	islamic-rgsa	d3	-12219292801	伊斯兰历990/9/18
+zh	islamic-rgsa	d3	-12219292800	伊斯兰历990/9/19
+zh	islamic-rgsa	d3	-28502180100	伊斯兰历458/11/22
+zh	islamic-rgsa	d3	-63517957200	伊斯兰历-685/3/25
+zh	islamic-rgsa	d3	253402374020	伊斯兰历9666/4/2
+zh	islamic-rgsa	d3	1633480200	伊斯兰历1443/2/29
+zh	islamic-rgsa	d3	1649766600	伊斯兰历1443/9/11
+zh	islamic-rgsa	d3	-3218832000	伊斯兰历1284/9/7
+zh	islamic-rgsa	d3	-1812153600	伊斯兰历1330/8/16
+zh	islamic-rgsa	d3	-1357603200	伊斯兰历1345/6/20
+zh	islamic-rgsa	d3	600220800	伊斯兰历1409/6/1
+zh	islamic-rgsa	d3	1556668800	伊斯兰历1440/8/26
+zh	islamic-rgsa	d3	1556582400	伊斯兰历1440/8/25
+zh	islamic-rgsa	d3	-2177539200	伊斯兰历1318/9/9
+zh	islamic-rgsa	d3	1712000000	伊斯兰历1445/9/22
+zh	islamic-rgsa	d3	1719800000	伊斯兰历1445/12/25
+zh	islamic-rgsa	d3	1727500000	伊斯兰历1446/3/25
+zh	islamic-rgsa	d3	1742000000	伊斯兰历1446/9/15
+zh	islamic-rgsa	d3	1750000000	伊斯兰历1446/12/19
+zh	islamic-rgsa	d3	1594000000	伊斯兰历1441/11/15
+zh	islamic-rgsa	d3	1420070400	伊斯兰历1436/3/10
 am	islamic-tbla	d0	1704445623	ዓርብ፣ 24 ጀማደል አኺር 1445 AH
 am	islamic-tbla	d0	1709164800	ሐሙስ፣ 20 ሻእባን 1445 AH
 am	islamic-tbla	d0	1720958400	እሑድ፣ 8 ሙሀረም 1446 AH

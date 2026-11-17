@@ -83,3 +83,5 @@ Each entry: the date, the decision, the reason, and how to change it. The user w
     - then one product for each of numbers, units, display names, converters.
     
     The code is prepared for it (the formatter gets the pattern of a skeleton through a function value), but all of it is still in `ICU4S`.
+
+30. **The calendars `islamic` and `islamic-rgsa` are a port of ICU4C's code** (`Sources/ICU4SCalendars/IslamicAstronomical.swift` from `islamcal.cpp` and `astro.cpp`): the start of a month from the age of the moon, with ICU's formulas for the sun and the moon. The module of `icu-swift` for this calendar computes the moon in another way and is 1 or 2 days off ICU4C in some months, so it is not used here. Compared with ICU4C for 63,961 days from the year 601 to 3010: all the same. Nothing is kept between calls (ICU4C keeps the starts of the months); one date takes 6 month starts.

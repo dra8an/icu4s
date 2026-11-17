@@ -55,7 +55,6 @@ The 2 Gregorian eras of the Japanese calendar are not in this list any more: CLD
 
 | What | Why |
 |---|---|
-| The calendars `islamic` and `islamic-rgsa` | ICU4C finds the start of a month from the age of the moon. The astronomical calendar of the calendar modules gives a day that is 1 or 2 days off, so these 2 calendars have no formatter yet. |
 | The calendars `chinese` and `dangi` | they need the cyclic names of years and the patterns for leap months in the data. |
 
 ## 4. Not compared

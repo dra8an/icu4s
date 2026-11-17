@@ -145,7 +145,6 @@ func seconds(_ year: Int, _ month: Int, _ day: Int, _ hour: Int = 0, _ minute: I
 
     @Test func calendarsWithNoFieldsYet() {
         #expect(full.dateFormat.formatter(date: .full, calendarIdentifier: "chinese", among: allCalendars, inLocaleIdentifier: "zh") == nil)
-        #expect(full.dateFormat.formatter(date: .full, calendarIdentifier: "islamic", among: allCalendars, inLocaleIdentifier: "ar") == nil)
         #expect(full.dateFormat.formatter(date: .full, calendarIdentifier: "martian", among: allCalendars, inLocaleIdentifier: "ja") == nil)
     }
 
@@ -270,5 +269,30 @@ func seconds(_ year: Int, _ month: Int, _ day: Int, _ hour: Int = 0, _ minute: I
         #expect(same > 6000)
         // fr-ML: a known difference (Verification/known-differences.md).
         #expect(different == ["fr-ML": 32])
+    }
+}
+
+@Suite struct IslamicByMoonTests {
+    /// The calendars "islamic" and "islamic-rgsa": ICU4C 80 for 3,199 days from the year 601 to 3010
+    /// (the era, the year, the month, the day, the day of the year, the related year, the weeks).
+    @Test func againstICU4C() throws {
+        let pattern = "G y-M-d D r Y w W"
+        for calendar in ["islamic", "islamic-rgsa"] {
+            let formatter = try #require(full.dateFormat.formatter(pattern: pattern, calendarIdentifier: calendar, among: allCalendars, inLocaleIdentifier: "en"))
+            #expect(formatter.unsupportedFields.isEmpty)
+            var same = 0, different = 0
+            for line in golden("islamic-days-icu4c.txt") {
+                let fields = line.split(separator: "\t", omittingEmptySubsequences: false)
+                if formatter.format(secondsSince1970: Double(fields[3])!) == fields[4] { same += 1 } else { different += 1 }
+            }
+            #expect(same == 3199 && different == 0, "\(calendar)")
+        }
+    }
+
+    @Test func someDates() throws {
+        let formatter = try #require(full.dateFormat.formatter(date: .long, calendarIdentifier: "islamic", among: allCalendars, inLocaleIdentifier: "en"))
+        // The values are those of ICU4C 80.
+        #expect(formatter.format(secondsSince1970: seconds(2024, 1, 5)) == "Jumada II 24, 1445 AH")
+        #expect(formatter.format(secondsSince1970: seconds(2024, 3, 11)) == "Ramadan 1, 1445 AH")
     }
 }

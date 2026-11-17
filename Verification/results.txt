@@ -84,6 +84,22 @@ compared: 108840 (locales: 907). The same: 108810. Different: 30
     locales with a difference: 1. nl-BE 30
     by style: d3 30
 
+== date formatting: the calendar islamic, 4 date styles, 30 points in time ==
+compared: 108840 (locales: 907). The same: 108810. Different: 30
+    locales with a difference: 1. nl-BE 30
+    by style: d3 30
+
+== date formatting: the calendar islamic-rgsa, 4 date styles, 30 points in time ==
+compared: 108840 (locales: 907). The same: 108810. Different: 30
+    locales with a difference: 1. nl-BE 30
+    by style: d3 30
+
+== the calendar islamic day by day: the pattern "G y-M-d D r Y w W", 63961 points in time from the year 601 to 3010 ==
+compared: 63961 (locales: 1). The same: 63961. Different: 0
+
+== the calendar islamic-rgsa day by day: the pattern "G y-M-d D r Y w W", 63961 points in time from the year 601 to 3010 ==
+compared: 63961 (locales: 1). The same: 63961. Different: 0
+
 == the pattern "Y w W e c F D u" in the calendar gregorian, 232 points in time at the starts and ends of years ==
 compared: 195912 (locales: 907). The same: 195912. Different: 0
 
