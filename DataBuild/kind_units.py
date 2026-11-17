@@ -40,6 +40,7 @@ import tables
 WIDTHS = {"long": 0, "short": 1, "narrow": 2}
 PLURALS = {"zero": 0, "one": 1, "two": 2, "few": 3, "many": 4, "other": 5}
 NAME, PER, GENDER, IDENTIFIER, SAME_AS = 6, 7, 8, 9, 10
+NO_COUNT = 15       # only inside the build
 COMPOUND = {"per": 1, "times": 2, "power2": 3, "power3": 4}
 
 key = tables.unit_key
@@ -113,7 +114,11 @@ class Units:
                         put(key(number, width), element)
                     elif element.tag == "compoundUnitPattern1":
                         if element.get("count") is None:
-                            continue    # the pattern with no plural form: the data of ICU4C does not have it
+                            # The pattern with no plural form: the data of ICU4C does not have it, but a mark for a
+                            # plural form can stand for it. It is here until finish(), as the form NO_COUNT.
+                            put(key(number, width, NO_COUNT, number_of(tables.UNIT_CASES_INDEX, element.get("case"), "case"),
+                                    number_of(tables.UNIT_GENDERS_INDEX, element.get("gender"), "gender")), element)
+                            continue
                         if element.get("count") not in PLURALS:
                             sys.exit("%s: a pattern of %s for the plural form %s" % (locale, name, element.get("count")))
                         put(key(number, width, PLURALS[element.get("count")], number_of(tables.UNIT_CASES_INDEX, element.get("case"), "case"),
@@ -152,10 +157,13 @@ class Units:
     #    root says: the long and the narrow patterns are the short patterns, and a few units are the same as another
     #    unit - both from the locale itself again, where a mark stands for its value; then the value with no gender;
     #    then with no case; then for the plural form "other".
-    # 2. A mark becomes its value when the locale has a pattern of its own (a value that is not the inherited one)
-    #    for the same unit, width, case and gender; or for the same unit and width, when no parent has the pattern
-    #    in its finished data. Only for the plural forms, the cases and the genders that the locale has
-    #    (plurals.xml by language; grammaticalFeatures.xml by the locale and its parents). Every other mark is gone.
+    #    A pattern for a square or a cube: at the end, the pattern that CLDR has with no plural form.
+    # 2. A mark becomes its value when the locale has a pattern of its own (a value that is not the inherited one,
+    #    or that no parent has)
+    #    for the same unit, width, case and gender. A mark with a case or a gender also when the locale has a pattern
+    #    of its own for the same unit and width, no parent has the pattern in its finished data, and the locale or
+    #    a parent (not only its language) has grammatical features in CLDR.
+    #    Only for the plural forms, the cases and the genders that the locale has. Every other mark is gone.
 
     def direct(self, locales, locale, final, memo, unit, width, form, case, gender, above=False):
         """The value of one path of CLDR. `above`: not the value of the locale itself."""
@@ -191,6 +199,8 @@ class Units:
             return self.bailey(locales, locale, final, memo, unit, width, form, 0, gender)
         if form < 5:
             return self.bailey(locales, locale, final, memo, unit, width, 5, case, gender)
+        if form == 5 and unit < 64:
+            return self.bailey(locales, locale, final, memo, unit, width, NO_COUNT, case, gender)
         return None
 
     def finish(self, locales):
@@ -199,28 +209,38 @@ class Units:
         for locale in sorted(locales.parents, key=lambda value: len(list(locales.chain(value)))):
             own, memo, out = self.own.get(locale, {}), {}, {}
             categories = self.plural_categories.get(locale.split("-")[0], {"other"})
-            features = next((step.replace("-", "_") for step in locales.chain(locale) if step.replace("-", "_") in self.unit_cases), None)
+            # The cases and genders of the locale: of the locale or a parent, else of its language. (Serbian in Latin
+            # script has root as its parent; it has the cases of Serbian only by its language.)
+            by_parents = next((step for step in locales.chain(locale) if step in self.unit_cases), None)
+            features = by_parents or locale.split("-")[0]
             cases, genders = self.unit_cases.get(features, set()), self.unit_genders.get(features, set())
 
             def valid(a_key):
                 case, gender = a_key >> 9 & 31, a_key >> 6 & 7
-                return (names[a_key & 63] in categories and (case == 0 or tables.UNIT_CASES[case - 1] in cases)
+                return ((a_key & 63 == NO_COUNT or names[a_key & 63] in categories) and (case == 0 or tables.UNIT_CASES[case - 1] in cases)
                         and (gender == 0 or tables.UNIT_GENDERS[gender - 1] in genders))
 
             inherited = {}
+            plural_forms = (0, 1, 2, 3, 4, 5, NO_COUNT)
             for a_key, text in own.items():
-                if a_key & 63 < 6:
+                if a_key & 63 in plural_forms:
                     inherited[a_key] = self.bailey(locales, locale, final, memo, a_key >> 16, a_key >> 14 & 3, a_key & 63, a_key >> 9 & 31,
                                                    a_key >> 6 & 7, above=True)
-            its_own = {a_key for a_key, text in own.items() if a_key & 63 < 6 and text != cldr.INHERIT and valid(a_key)
-                       and (locale == "und" or text != inherited[a_key])}
+            def in_parents(a_key):
+                return any(a_key in final.get(step, {}) for step in list(locales.chain(locale))[1:])
+
+            its_own = {a_key for a_key, text in own.items() if a_key & 63 in plural_forms and text != cldr.INHERIT and valid(a_key)
+                       and (locale == "und" or text != inherited[a_key] or not in_parents(a_key))}
             by_case, by_width = {a_key >> 6 for a_key in its_own}, {a_key >> 14 for a_key in its_own}
             for a_key, text in own.items():
+                if a_key & 63 == NO_COUNT:
+                    continue
                 if text != cldr.INHERIT:
                     out[a_key] = text
                 elif a_key & 63 < 6 and valid(a_key) and inherited[a_key] is not None:
                     above = any(a_key in final.get(step, {}) for step in list(locales.chain(locale))[1:])
-                    if a_key >> 6 in by_case or (a_key >> 14 in by_width and not above):
+                    sideways = by_parents is not None
+                    if a_key >> 6 in by_case or (a_key >> 14 in by_width and not above and sideways):
                         out[a_key] = inherited[a_key]
                     else:
                         self.skipped["inherit"] += 1

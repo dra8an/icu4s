@@ -173,6 +173,10 @@ echo "== currencies: the symbol, 3 more symbols, the name, and the name for 6 pl
 $VERIFY currencies Verification/currency-codes.txt < $W/locales.txt > $W/currencies-swift.txt
 DYLD_LIBRARY_PATH=$ICU/lib $W/icu_currencies Verification/currency-codes.txt < $W/locales.txt > $W/currencies-icu.txt
 python3 -I -B Verification/compare_lines.py $W/currencies-swift.txt $W/currencies-icu.txt | cut -c1-300
+# The unit data: the kind units of the pack, value by value, with the unit data files of ICU4C.
+echo
+echo "== the patterns and names of units, with the data files of ICU4C =="
+python3 -I -B Verification/units_icu_data.py Data/full.pack $ICU_DATA/unit | cut -c1-400
 # The currency of the region of a locale (ucurr_forLocale of ICU4C): every locale, and "und" with each pair of letters as a region.
 echo
 echo "== the currency of the region of a locale =="

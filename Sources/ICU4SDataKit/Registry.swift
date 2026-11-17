@@ -28,6 +28,17 @@ public enum Registry {
     public static let currencyKinds: Set<String> = ["currencies"]
     public static let currencySymbolPrefix = "icu4s_currency_"
 
+    /// The kinds that a cut can limit to some units of measure.
+    public static let unitKinds: Set<String> = ["units"]
+
+    /// The number of a unit in a key, from its letters without the category ("meter", "kilometer-per-hour"):
+    /// 64 and up. (FNV-1a over the bytes, folded to 16 bits.)
+    public static func unitNumber(_ name: String) -> Int {
+        var value: UInt32 = 0x811C9DC5
+        for byte in name.utf8 { value = (value ^ UInt32(byte)) &* 0x01000193 }
+        return 64 + Int((value ^ (value >> 16)) & 0xFFFF) % 65472
+    }
+
     /// The first of the sets of the kind currencies that have the currency of each region.
     public static let currencyRegionSet = 6
 

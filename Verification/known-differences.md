@@ -62,6 +62,10 @@ Compared with ICU4C: 133 skeletons × 88 numbers × 960 identifiers (11,235,840 
 
 Number patterns and the styles of a locale (`DecimalFormat` of ICU4C): 71 patterns and styles × 88 numbers × 960 identifiers (5,998,080 texts). The same 3 cases: 4,112 texts with an exponent in digits outside of the first plane; 1,920 with the largest double to an increment (the patterns `#,##0.25`, where ICU4C loses digits, and `#,##0.015`, where ICU4C gives an error and no text; the library writes every digit); 88 with the name of a currency in `sr-Cyrl-ME`.
 
+## Units: the data
+
+The kind `units` of the pack, compared value by value with ICU4C's unit data files (`icu4c/source/data/unit`): 1,373,271 values the same for the 960 identifiers. 24 values are in ICU4C's data and not in the pack: the short pattern for a minute in Serbian in Latin script (`sr-Latn` and its 11 children), for the plural forms "one" and "few". Their text is the text of the pattern for "other", which the library takes when a form has none, so no number is written differently.
+
 ## 3. Not yet done
 
 | What | Why |

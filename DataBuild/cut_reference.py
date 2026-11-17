@@ -18,8 +18,13 @@ FIVE = ["de", "en", "ja", "sv", "es-MX"]
 DATES = ["dates/names", "dates/patterns", "numbers"]
 
 
-def request(locales, calendars=None, zones=None, currencies=None):
-    return {"locales": locales, "calendars": calendars, "zones": zones, "currencies": currencies}
+def request(locales, calendars=None, zones=None, currencies=None, units=None):
+    return {"locales": locales, "calendars": calendars, "zones": zones, "currencies": currencies, "units": units}
+
+
+def measures(locales, units):
+    """Numbers with a unit of measure: 3 kinds."""
+    return {"numbers": request(locales), "plurals": request(locales), "units": request(locales, units=units)}
 
 
 def money(locales, currencies):
@@ -71,6 +76,10 @@ CUTS = [
     money(["de"], ["EUR"]),
     money(["en", "ja", "pt-CV"], ["USD", "JPY", "PTE", "XYZ"]),
     money(["fr-CA"], None),
+    # Units of measure: one unit, some units (one with its category), all units.
+    measures(["de"], ["meter"]),
+    measures(["en", "ru", "sr-Latn-BA"], ["kilometer-per-hour", "duration-year", "celsius", "no-such-unit"]),
+    measures(["fr-CA"], None),
     # All 4 kinds, all locales, one calendar. And everything.
     dict(formatting(None, ["gregorian"]), **{"names/regions": request(None)}),
     dict(formatting(None, None), **{"names/regions": request(None)}),

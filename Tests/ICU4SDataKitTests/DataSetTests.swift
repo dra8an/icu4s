@@ -83,6 +83,7 @@ struct CutCase: Sendable, CustomStringConvertible {
             let calendars = (request.calendars.map { $0.count == 19 ? "all calendars" : $0.joined(separator: " ") } ?? "")
                 + (request.zones.map { " zones: " + $0.joined(separator: " ") } ?? "")
                 + (request.currencies.map { " currencies: " + $0.joined(separator: " ") } ?? "")
+                + (request.units.map { " units: " + $0.joined(separator: " ") } ?? "")
             return "\(kind): \(request.locales.map { $0.isEmpty ? "root only" : $0.joined(separator: " ") } ?? "all locales") \(calendars)"
         }.joined(separator: " | ")
     }
@@ -95,7 +96,7 @@ let cutCases: [CutCase] = {
         var one = CutCase()
         for (kind, value) in item["requests"] as! [String: [String: Any]] {
             one.requests[kind] = CutRequest(locales: value["locales"] as? [String], calendars: value["calendars"] as? [String], zones: value["zones"] as? [String],
-                                                    currencies: value["currencies"] as? [String])
+                                                    currencies: value["currencies"] as? [String], units: value["units"] as? [String])
         }
         one.list = item["list"] as! Int
         one.helpers = item["helpers"] as! Int
@@ -147,6 +148,10 @@ let five = ["de", "en", "ja", "sv", "es-MX"]
                     if let regions, key >> 16 == 0, regionSets.contains(key >> 8), !regions.contains(key) { return false }
                     return true
                 }.sorted()
+            } else if Registry.unitKinds.contains(kind), let units = one.requests[kind]!.units {
+                // The units of the cut, and what belongs to no unit.
+                let numbers = Set(units.flatMap { [Registry.unitNumber($0), Registry.unitNumber(String($0.split(separator: "-", maxSplits: 1).last!))] })
+                keys = Set(table.entries.values.flatMap(\.keys)).filter { $0 >> 16 < 64 || numbers.contains($0 >> 16) }.sorted()
             } else {
                 keys = Set(table.entries.values.flatMap(\.keys)).sorted()
             }

@@ -297,6 +297,7 @@ public struct Tool {
                 request.zones = zones
             }
             request.currencies = entry.keys?["currency"]
+            request.units = entry.keys?["unit"]
             let asked = manifest.effectiveLocales(kind).keys.sorted(by: byBytes)
             if !asked.contains(Manifest.all) { request.locales = asked }
             requests[kind] = request

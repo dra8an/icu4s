@@ -183,6 +183,26 @@ public struct Table: Equatable, Sendable {
         return result
     }
 
+    /// units: the table with these units ("meter", or with the category: "length-meter"), and what belongs to no unit.
+    public func cutUnits(_ asked: [String]) -> Table {
+        var numbers: Set<Int> = []
+        for name in asked {
+            numbers.insert(Registry.unitNumber(name))
+            if let dash = name.firstIndex(of: "-") { numbers.insert(Registry.unitNumber(String(name[name.index(after: dash)...]))) }
+        }
+        var result = Table(kind: kind)
+        for (locale, own) in entries {
+            let left = own.filter { $0.key >> 16 < 64 || numbers.contains($0.key >> 16) }
+            if !left.isEmpty { result.entries[locale] = left }
+        }
+        return result
+    }
+
+    /// units: the units that the table has, with their categories ("length-meter").
+    public var units: [String] {
+        (entries["und"] ?? [:]).filter { $0.key & 0xFFFF == 1 << 14 | 9 }.map { String(decoding: $0.value, as: UTF8.self) }.sorted(by: byBytes)
+    }
+
     /// currencies: the table with the currency of these regions only, and not of the other regions.
     public func cutCurrencyRegions(_ regions: Set<String>) -> Table {
         let keep = Set(regions.compactMap(Registry.currencyRegionKey))
@@ -414,8 +434,12 @@ public struct CutRequest: Sendable {
     public var zones: [String]?
     /// For the kind of currencies: the currencies to ship. nil means all.
     public var currencies: [String]?
-    public init(locales: [String]? = nil, calendars: [String]? = nil, numberingSystems: [String]? = nil, zones: [String]? = nil, currencies: [String]? = nil) {
+    /// For the kind of units: the units to ship ("meter", or with the category: "length-meter"). nil means all.
+    public var units: [String]?
+    public init(locales: [String]? = nil, calendars: [String]? = nil, numberingSystems: [String]? = nil, zones: [String]? = nil, currencies: [String]? = nil,
+                units: [String]? = nil) {
         self.currencies = currencies
+        self.units = units
         self.locales = locales
         self.calendars = calendars
         self.numberingSystems = numberingSystems
@@ -516,6 +540,7 @@ public struct DataSet: Sendable {
                 table = table.cutZones(zones)
             }
             if let currencies = request.currencies, Registry.currencyKinds.contains(kind) { table = table.cutCurrencies(currencies) }
+            if let units = request.units, Registry.unitKinds.contains(kind) { table = table.cutUnits(units) }
             if let asked = request.locales, Registry.currencyKinds.contains(kind) {
                 // The currency of a region ships for the regions of the locales that are asked for.
                 table = table.cutCurrencyRegions(Set(asked.compactMap { DataSet.region(ofIdentifier: $0) }))
