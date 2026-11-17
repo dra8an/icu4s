@@ -124,6 +124,26 @@ extension ICUCurrencyFormat {
 }
 
 extension ICUCurrencyFormat {
+    /// The currency of a region: "EUR" for "DE". nil for a region that the data does not have.
+    /// (An app with a list of locales has the regions of these locales.)
+    public func currencyCode(ofRegion region: String) -> String? {
+        let bytes = Array(region.uppercased().utf8)
+        guard bytes.count == 2, bytes.allSatisfy({ $0 >= 65 && $0 <= 90 }) else { return nil }
+        let number = (Int(bytes[0]) - 65) * 26 + (Int(bytes[1]) - 65)
+        let table = TableReader(table: self.currencies, locales: self.locales, kind: 9, name: "currencies")
+        return table.find(from: LocaleStart(table: table, kind: "currencies", identifier: "und").start, key: (6 + (number >> 8)) << 8 | number & 255)
+            .map { table.string($0.reference) }
+    }
+
+    /// The currency of the region of a locale: "USD" for "en-US". nil for a locale with no region ("en"), as in ICU4C.
+    /// To format amounts in it: `formatter(currencyCode:inLocaleIdentifier:)`.
+    public func localCurrencyCode(inLocaleIdentifier identifier: String) -> String? {
+        // The region: a part of 2 letters after the language.
+        let parts = identifier.split(whereSeparator: { $0 == "-" || $0 == "_" }).dropFirst()
+        guard let region = parts.first(where: { $0.utf8.count == 2 && $0.utf8.allSatisfy { ($0 | 0x20) >= 97 && ($0 | 0x20) <= 122 } }) else { return nil }
+        return currencyCode(ofRegion: String(region))
+    }
+
     /// The symbols and the names of a currency in a locale: the symbol, the narrow, formal and variant symbols,
     /// the name, and the name with a number for each plural form (zero, one, two, few, many, other).
     /// For the comparison with ICU4C.

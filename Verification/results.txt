@@ -180,5 +180,8 @@ compared: 3252480 (locales: 960). The same: 3250474. Different: 2006
     locales with a difference: 1. sr-Cyrl-ME 2006
     by style: few 286, formal 1, many 286, name 286, narrow 1, one 286, other 286, symbol 1, two 286, variant 1, zero 286
 
+== the currency of the region of a locale ==
+compared: 1636 (locales: 1636). The same: 1636. Different: 0
+
 == plural rules: the category of 255 numbers, cardinal and ordinal ==
 compared: 489600 (locales: 960). The same: 489600. Different: 0

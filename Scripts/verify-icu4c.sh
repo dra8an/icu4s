@@ -35,6 +35,7 @@ c++ -std=c++17 -O2 -o $W/icu_skeletons Verification/oracle/icu_skeletons.cpp -I$
 c++ -std=c++17 -O2 -o $W/icu_resolve Verification/oracle/icu_resolve.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
 c++ -std=c++17 -O2 -o $W/icu_numbers Verification/oracle/icu_numbers.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
 c++ -std=c++17 -O2 -o $W/icu_patterns Verification/oracle/icu_patterns.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
+c++ -std=c++17 -O2 -o $W/icu_region_currency Verification/oracle/icu_region_currency.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
 c++ -std=c++17 -O2 -o $W/icu_plurals Verification/oracle/icu_plurals.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
 c++ -std=c++17 -O2 -o $W/icu_currencies Verification/oracle/icu_currencies.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
 
@@ -172,6 +173,15 @@ echo "== currencies: the symbol, 3 more symbols, the name, and the name for 6 pl
 $VERIFY currencies Verification/currency-codes.txt < $W/locales.txt > $W/currencies-swift.txt
 DYLD_LIBRARY_PATH=$ICU/lib $W/icu_currencies Verification/currency-codes.txt < $W/locales.txt > $W/currencies-icu.txt
 python3 -I -B Verification/compare_lines.py $W/currencies-swift.txt $W/currencies-icu.txt | cut -c1-300
+# The currency of the region of a locale (ucurr_forLocale of ICU4C): every locale, and "und" with each pair of letters as a region.
+echo
+echo "== the currency of the region of a locale =="
+python3 -I -B -c "
+import string
+print('\n'.join('und-%s%s' % (a, b) for a in string.ascii_uppercase for b in string.ascii_uppercase))" | cat $W/locales.txt - > $W/region-locales.txt
+$VERIFY regioncurrency < $W/region-locales.txt > $W/regioncurrency-swift.txt
+DYLD_LIBRARY_PATH=$ICU/lib $W/icu_region_currency < $W/region-locales.txt > $W/regioncurrency-icu.txt
+python3 -I -B Verification/compare_lines.py $W/regioncurrency-swift.txt $W/regioncurrency-icu.txt | cut -c1-300
 echo
 echo "== plural rules: the category of $(wc -l < Verification/plural-numbers.txt | tr -d ' ') numbers, cardinal and ordinal =="
 $VERIFY plurals Verification/plural-numbers.txt < $W/locales.txt > $W/plurals-swift.txt

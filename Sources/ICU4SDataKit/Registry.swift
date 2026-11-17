@@ -27,6 +27,17 @@ public enum Registry {
     public static let currencyKinds: Set<String> = ["currencies"]
     public static let currencySymbolPrefix = "icu4s_currency_"
 
+    /// The first of the sets of the kind currencies that have the currency of each region.
+    public static let currencyRegionSet = 6
+
+    /// The key of the currency of a region ("DE") in the kind currencies. nil for a region that is not 2 letters.
+    public static func currencyRegionKey(_ region: String) -> Int? {
+        let bytes = Array(region.uppercased().utf8)
+        guard bytes.count == 2, bytes.allSatisfy({ $0 >= 65 && $0 <= 90 }) else { return nil }
+        let number = (Int(bytes[0]) - 65) * 26 + (Int(bytes[1]) - 65)
+        return (currencyRegionSet + (number >> 8)) << 8 | number & 255
+    }
+
     /// The number of a currency in a key: 1 + its 3 letters as a number in base 26. nil for a text that is not 3 capital letters.
     public static func currencyCode(_ currency: String) -> Int? {
         let bytes = Array(currency.utf8)

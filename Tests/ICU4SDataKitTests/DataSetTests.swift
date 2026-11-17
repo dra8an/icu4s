@@ -137,10 +137,16 @@ let five = ["de", "en", "ja", "sv", "es-MX"]
             } else if kind == "numbers" {
                 // What belongs to the locale. The digits of a system are in root, and a cut keeps only the systems in use.
                 keys = Set(table.entries.values.flatMap(\.keys)).filter { $0 >> 24 == 0 }.sorted()
-            } else if Registry.currencyKinds.contains(kind), let currencies = one.requests[kind]!.currencies {
-                // The currencies of the cut, and what belongs to no currency.
-                let codes = Set(currencies.compactMap(Registry.currencyCode) + [0])
-                keys = Set(table.entries.values.flatMap(\.keys)).filter { codes.contains($0 >> 16) }.sorted()
+            } else if Registry.currencyKinds.contains(kind) {
+                // The currencies of the cut, and what belongs to no currency; the currency of a region only for the regions of the locales.
+                let codes = one.requests[kind]!.currencies.map { Set($0.compactMap(Registry.currencyCode) + [0]) }
+                let regions = one.requests[kind]!.locales.map { Set($0.compactMap { DataSet.region(ofIdentifier: $0) }.compactMap(Registry.currencyRegionKey)) }
+                let regionSets = Registry.currencyRegionSet...Registry.currencyRegionSet + 2
+                keys = Set(table.entries.values.flatMap(\.keys)).filter { key in
+                    if let codes, !codes.contains(key >> 16) { return false }
+                    if let regions, key >> 16 == 0, regionSets.contains(key >> 8), !regions.contains(key) { return false }
+                    return true
+                }.sorted()
             } else {
                 keys = Set(table.entries.values.flatMap(\.keys)).sorted()
             }

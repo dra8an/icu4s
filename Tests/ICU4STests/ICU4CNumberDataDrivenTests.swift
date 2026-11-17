@@ -100,8 +100,11 @@ import ICU4STestSupport
         } else {
             let hasSign = [properties.positivePrefixPattern, properties.positiveSuffixPattern, properties.negativePrefixPattern, properties.negativeSuffixPattern]
                 .contains { $0?.contains("\u{A4}") ?? false }
-            if (hasSign || properties.currencyCash != nil) && locale.contains("-") { return "-the currency of a region" }
-            formatter = full.numberFormat.resolve(options, locale)
+            if hasSign || properties.currencyCash != nil, let code = full.currencyFormat.localCurrencyCode(inLocaleIdentifier: locale) {
+                formatter = full.currencyFormat.resolve(code, options, locale)
+            } else {
+                formatter = full.numberFormat.resolve(options, locale)
+            }
         }
         let input = tuple["format"]!, expected = tuple["output"]!
         let special: [String: Double] = ["NaN": .nan, "Inf": .infinity, "-Inf": -.infinity]
@@ -165,9 +168,9 @@ import ICU4STestSupport
     @Test func formatting() {
         let outcome = ICU4CNumberDataDrivenTests.outcome
         #expect(outcome.wrong.isEmpty, "\(outcome.wrong.prefix(20).joined(separator: "\n"))")
-        // 378 cases in 63 tests of the file. 5 are cases that ICU4C does not pass. 3 need the currency of a region.
-        #expect(outcome.passed == 378 && outcome.byTest.count == 63 && outcome.leftOutByICU4C == 5)
-        #expect(outcome.notDone == ["the currency of a region": 3])
+        // 381 cases in 63 tests of the file. 5 are cases that ICU4C does not pass.
+        #expect(outcome.passed == 381 && outcome.byTest.count == 63 && outcome.leftOutByICU4C == 5)
+        #expect(outcome.notDone.isEmpty)
         // The other cases of the file: parsing (not done yet), writing a pattern, plural forms.
         #expect(outcome.otherKinds == 573)
         // Some tests of the file by name.

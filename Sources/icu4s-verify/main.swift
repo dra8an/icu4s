@@ -169,6 +169,12 @@ case "patterns":
         }
         print(out, terminator: "")
     }
+case "regioncurrency":
+    // icu4s-verify regioncurrency     standard input: one locale on each line
+    // Each line of the output: locale, "currency", the currency of the region of the locale, or "-".
+    while let locale = readLine() {
+        print("\(locale)\tcurrency\t\(data.currencyFormat.localCurrencyCode(inLocaleIdentifier: locale) ?? "-")")
+    }
 case "plurals":
     // icu4s-verify plurals <numbers file>     standard input: one locale on each line
     // Each line of the output: locale, "cardinal" or "ordinal", number, the category.

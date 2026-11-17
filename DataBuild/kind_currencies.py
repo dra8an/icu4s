@@ -20,6 +20,10 @@ A key is 32 bits: currency (16 bits), set (8 bits), item (8 bits).
     set 5       how the currency is rounded: "digits,rounding,cashDigits,cashRounding" ("2,0,2,0": 2 digits after
                 the decimal point; "2,5,..." rounds to 0.05). Only the currencies that are not "2,0,2,0".
                 The currency 0 has the value for the currencies that are not named.
+    sets 6 to 8, currency 0     the currency of a region ("EUR" for DE): the first currency of the region in
+                currencyData/region, as ICU4C takes it. The region is a number, 26 * first letter + second letter;
+                the set is 6 + number / 256, the item is number % 256. A cut by locales keeps the regions of
+                the locales that are asked for.
 
 The set 3 follows the data of ICU4C, where a currency of a locale is one list: the symbol, the name, and
 sometimes a third part with the pattern and the 2 separators.
@@ -71,6 +75,11 @@ class Currencies:
                 self.root[key(None, 5)] = value
             else:
                 self.root[key(info.get("iso4217"), 5)] = value
+        for region in supplemental.findall("./currencyData/region"):
+            first = region.find("currency")
+            region_key = tables.currency_region_key(region.get("iso3166"))
+            if first is not None and region_key is not None:
+                self.root[region_key] = first.get("iso4217")
         if key(None, 5) not in self.root:
             sys.exit("the currency data has no default for the digits of a currency")
 

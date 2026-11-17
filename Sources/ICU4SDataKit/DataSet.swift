@@ -183,6 +183,19 @@ public struct Table: Equatable, Sendable {
         return result
     }
 
+    /// currencies: the table with the currency of these regions only, and not of the other regions.
+    public func cutCurrencyRegions(_ regions: Set<String>) -> Table {
+        let keep = Set(regions.compactMap(Registry.currencyRegionKey))
+        var result = Table(kind: kind)
+        for (locale, own) in entries {
+            let left = own.filter { key, _ in
+                key >> 16 != 0 || !(Registry.currencyRegionSet...Registry.currencyRegionSet + 2).contains(key >> 8) || keep.contains(key)
+            }
+            if !left.isEmpty { result.entries[locale] = left }
+        }
+        return result
+    }
+
     /// currencies: the codes that the table has.
     public var currencies: [String] {
         var codes: Set<Int> = []
@@ -503,6 +516,10 @@ public struct DataSet: Sendable {
                 table = table.cutZones(zones)
             }
             if let currencies = request.currencies, Registry.currencyKinds.contains(kind) { table = table.cutCurrencies(currencies) }
+            if let asked = request.locales, Registry.currencyKinds.contains(kind) {
+                // The currency of a region ships for the regions of the locales that are asked for.
+                table = table.cutCurrencyRegions(Set(asked.compactMap { DataSet.region(ofIdentifier: $0) }))
+            }
             byKey[kind] = table
             if let asked = request.locales {
                 var keep: Set<String> = ["und"]

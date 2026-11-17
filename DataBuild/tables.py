@@ -176,6 +176,18 @@ def currency_code(currency):
     return 1 + (ord(currency[0]) - 65) * 676 + (ord(currency[1]) - 65) * 26 + (ord(currency[2]) - 65)
 
 
+# The first of the sets of the kind currencies that have the currency of each region.
+CURRENCY_REGION_SET = 6
+
+
+def currency_region_key(region):
+    """The key of the currency of a region ("DE") in the kind currencies. None for a region that is not 2 letters."""
+    if len(region) != 2 or not region.isascii() or not region.isalpha():
+        return None
+    number = (ord(region[0].upper()) - 65) * 26 + (ord(region[1].upper()) - 65)
+    return (CURRENCY_REGION_SET + (number >> 8)) << 8 | number & 255
+
+
 def currency_name(code):
     code -= 1
     return chr(65 + code // 676) + chr(65 + code // 26 % 26) + chr(65 + code % 26)
@@ -447,6 +459,17 @@ class Table:
                 result.entries[locale] = left
         return result
 
+    def cut_currency_regions(self, regions):
+        """currencies: the table with the currency of these regions only, and not of the other regions."""
+        keep = {currency_region_key(region) for region in regions if region}
+        result = Table(self.kind)
+        for locale, entries in self.entries.items():
+            left = {key: text for key, text in entries.items()
+                    if key >> 16 or not CURRENCY_REGION_SET <= key >> 8 <= CURRENCY_REGION_SET + 2 or key in keep}
+            if left:
+                result.entries[locale] = left
+        return result
+
     def currencies(self):
         """currencies: the codes that the table has."""
         return sorted({currency_name(key >> 16) for entries in self.entries.values() for key in entries if key >> 16})
@@ -703,6 +726,9 @@ class DataSet:
                 table = table.cut_zones(zones)
             if request.get("currencies") is not None and kind in CURRENCY_KINDS:
                 table = table.cut_currencies(request["currencies"])
+            if request.get("locales") is not None and kind in CURRENCY_KINDS:
+                # The currency of a region ships for the regions of the locales that are asked for.
+                table = table.cut_currency_regions({region_of_identifier(locale) for locale in request["locales"]})
             by_key[kind] = table
             if request.get("locales") is None:
                 kept[kind] = set(full.parents)

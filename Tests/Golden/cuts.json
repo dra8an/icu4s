@@ -852,7 +852,7 @@
   }
  },
  {
-  "crc": 3181402047,
+  "crc": 1642548175,
   "helpers": 139,
   "list": 1484,
   "locales": 145,
@@ -894,13 +894,13 @@
    }
   },
   "tables": {
-   "currencies": 1038,
+   "currencies": 1051,
    "numbers": 764,
    "plurals": 452
   }
  },
  {
-  "crc": 1810332713,
+  "crc": 324551191,
   "helpers": 45,
   "list": 508,
   "locales": 48,
@@ -931,7 +931,7 @@
    }
   },
   "tables": {
-   "currencies": 24371,
+   "currencies": 24384,
    "numbers": 604,
    "plurals": 196
   }

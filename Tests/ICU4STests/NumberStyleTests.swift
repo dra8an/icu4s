@@ -112,3 +112,18 @@ import ICU4STestSupport
         #expect(same == 37_476 && different == 12)
     }
 }
+
+@Suite struct RegionCurrencyTests {
+    /// The values are those of ICU4C 80 (ucurr_forLocale).
+    @Test func theCurrencyOfARegion() {
+        let money = full.currencyFormat
+        #expect(money.currencyCode(ofRegion: "DE") == "EUR" && money.currencyCode(ofRegion: "jp") == "JPY" && money.currencyCode(ofRegion: "ZW") == "ZWG")
+        #expect(money.currencyCode(ofRegion: "QQ") == nil && money.currencyCode(ofRegion: "419") == nil)
+        #expect(money.localCurrencyCode(inLocaleIdentifier: "en-US") == "USD" && money.localCurrencyCode(inLocaleIdentifier: "zh-Hant-TW") == "TWD")
+        #expect(money.localCurrencyCode(inLocaleIdentifier: "sr_Latn_RS") == "RSD")
+        // A locale with no region has no currency, as in ICU4C.
+        #expect(money.localCurrencyCode(inLocaleIdentifier: "en") == nil && money.localCurrencyCode(inLocaleIdentifier: "es-419") == nil)
+        let code = money.localCurrencyCode(inLocaleIdentifier: "de-CH") ?? "XXX"
+        #expect(money.formatter(style: .standard, currencyCode: code, inLocaleIdentifier: "de-CH").format(1234.5) == "CHF\u{A0}1'234.50")
+    }
+}
