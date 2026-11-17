@@ -53,7 +53,8 @@ open(work + "/calendars.txt", "w").write(" ".join(sorted(name for name in tables
 # The region names: only the locales that ICU ships region names for.
 shipped = {cldr.locale_of_file(name[:-4]) for name in os.listdir(data_folder + "/region") if name.endswith(".txt")}
 regions = full.tables["names/regions"]
-codes = sorted(tables.region_text(key) for key in {key for entries in regions.entries.values() for key in entries})
+# The plain names: a key below 2048. (Above it: the short and variant forms of a name, the context transforms.)
+codes = sorted(tables.region_text(key) for key in {key for entries in regions.entries.values() for key in entries if key < 2048})
 open(work + "/zones.txt", "w").write("\n".join(full.tables["zones/rules"].strings) + "\n")
 open(work + "/regions-input.txt", "w").write(" ".join(codes) + "\n" + "\n".join(sorted(set(full.locales.parents) & shipped)) + "\n")
 PYEND
