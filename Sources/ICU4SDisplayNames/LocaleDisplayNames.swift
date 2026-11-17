@@ -153,13 +153,23 @@ public struct ICULocaleNames: Sendable {
         return localeIdName(code, substitute: options.substitute).map { adjusted($0, usage: ICULocaleNames.usages.language) }
     }
 
-    func scriptName(_ code: String) -> String? {
+    /// The key of a script. "Latn": a capital and 3 small letters. As in ICU4C, a code in another form has no name.
+    static func scriptKey(_ code: String) -> Int? {
         let bytes = Array(code.utf8)
-        var key: Int?
-        // "Latn": a capital and 3 small letters. As in ICU4C, a code in another form has no name.
-        if bytes.count == 4, bytes[0] >= 65 && bytes[0] <= 90, bytes.dropFirst().allSatisfy({ $0 >= 97 && $0 <= 122 }) {
-            key = bytes.reduce(0) { $0 * 26 + Int($1 & 0xDF) - 65 }
-        }
+        guard bytes.count == 4, bytes[0] >= 65 && bytes[0] <= 90, bytes.dropFirst().allSatisfy({ $0 >= 97 && $0 <= 122 }) else { return nil }
+        return bytes.reduce(0) { $0 * 26 + Int($1 & 0xDF) - 65 }
+    }
+
+    /// The key of a region: 2 capital letters or 3 digits. As in ICU4C, a code in small letters has no name.
+    static func regionKey(_ code: String) -> Int? {
+        let bytes = Array(code.utf8)
+        if bytes.count == 2, bytes.allSatisfy({ $0 >= 65 && $0 <= 90 }) { return (Int(bytes[0]) - 65) * 26 + Int(bytes[1]) - 65 }
+        if bytes.count == 3, bytes.allSatisfy({ $0 >= 48 && $0 <= 57 }) { return 676 + bytes.reduce(0) { $0 * 10 + Int($1) - 48 } }
+        return nil
+    }
+
+    func scriptName(_ code: String) -> String? {
+        let key = ICULocaleNames.scriptKey(code)
         func find(_ form: Int) -> String? { key.flatMap { scripts?.text(form << 28 | $0) } }
         if options.shortNames, let found = find(1) { return found }
         return find(0) ?? (options.substitute ? code : nil)
@@ -171,19 +181,12 @@ public struct ICULocaleNames: Sendable {
     }
 
     func regionName(_ code: String) -> String? {
-        let bytes = Array(code.utf8)
-        var key: Int?
-        // Capital letters. As in ICU4C, a code in small letters has no name.
-        if bytes.count == 2, bytes.allSatisfy({ $0 >= 65 && $0 <= 90 }) {
-            key = (Int(bytes[0]) - 65) * 26 + Int(bytes[1]) - 65
-        } else if bytes.count == 3, bytes.allSatisfy({ $0 >= 48 && $0 <= 57 }) {
-            key = 676 + bytes.reduce(0) { $0 * 10 + Int($1) - 48 }
-        }
+        let key = ICULocaleNames.regionKey(code)
         func find(_ form: Int, _ key: Int?) -> String? { key.flatMap { regions?.text(form << 11 | $0) } }
         if options.shortNames, let found = find(1, key) { return found }
         if let found = find(0, key) { return found }
         // An old code that ICU4C's code knows (uloc_getCurrentCountryID): the name of the code in its place.
-        if let current = ICULocaleNames.currentRegions[code], let found = find(0, (Int(current.utf8.first!) - 65) * 26 + Int(current.utf8.last!) - 65) { return found }
+        if let current = ICULocaleNames.currentRegions[code], let found = find(0, ICULocaleNames.regionKey(current)) { return found }
         return options.substitute ? code : nil
     }
 

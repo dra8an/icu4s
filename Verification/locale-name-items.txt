@@ -2724,3 +2724,2431 @@ key efg
 keyvalue ca ijk
 language en-GB
 language i-klingon
+uname af
+uname af-NA
+uname af-ZA
+uname agq
+uname agq-CM
+uname ak
+uname ak-GH
+uname am
+uname am-ET
+uname ar
+uname ar-001
+uname ar-AE
+uname ar-BH
+uname ar-DJ
+uname ar-DZ
+uname ar-EG
+uname ar-EH
+uname ar-ER
+uname ar-IL
+uname ar-IQ
+uname ar-JO
+uname ar-KM
+uname ar-KW
+uname ar-LB
+uname ar-LY
+uname ar-MA
+uname ar-MR
+uname ar-OM
+uname ar-PS
+uname ar-QA
+uname ar-SA
+uname ar-SD
+uname ar-SO
+uname ar-SS
+uname ar-SY
+uname ar-TD
+uname ar-TN
+uname ar-YE
+uname ars
+uname as
+uname as-IN
+uname asa
+uname asa-TZ
+uname ast
+uname ast-ES
+uname az
+uname az-AZ
+uname az-Cyrl
+uname az-Cyrl-AZ
+uname az-Latn
+uname az-Latn-AZ
+uname ba
+uname ba-RU
+uname bas
+uname bas-CM
+uname be
+uname be-BY
+uname bem
+uname bem-ZM
+uname bez
+uname bez-TZ
+uname bg
+uname bg-BG
+uname bgc
+uname bgc-IN
+uname bho
+uname bho-IN
+uname blo
+uname blo-BJ
+uname bm
+uname bm-ML
+uname bn
+uname bn-BD
+uname bn-IN
+uname bo
+uname bo-CN
+uname bo-IN
+uname br
+uname br-FR
+uname brx
+uname brx-IN
+uname bs
+uname bs-BA
+uname bs-Cyrl
+uname bs-Cyrl-BA
+uname bs-Latn
+uname bs-Latn-BA
+uname bua
+uname bua-RU
+uname ca
+uname ca-AD
+uname ca-ES
+uname ca-FR
+uname ca-IT
+uname ccp
+uname ccp-BD
+uname ccp-IN
+uname ce
+uname ce-RU
+uname ceb
+uname ceb-PH
+uname cgg
+uname cgg-UG
+uname chr
+uname chr-US
+uname ckb
+uname ckb-IQ
+uname ckb-IR
+uname cs
+uname cs-CZ
+uname csw
+uname csw-CA
+uname cv
+uname cv-RU
+uname cy
+uname cy-GB
+uname da
+uname da-DK
+uname da-GL
+uname dav
+uname dav-KE
+uname de
+uname de-AT
+uname de-BE
+uname de-CH
+uname de-DE
+uname de-IT
+uname de-LI
+uname de-LU
+uname dje
+uname dje-NE
+uname doi
+uname doi-IN
+uname dsb
+uname dsb-DE
+uname dua
+uname dua-CM
+uname dyo
+uname dyo-SN
+uname dz
+uname dz-BT
+uname ebu
+uname ebu-KE
+uname ee
+uname ee-GH
+uname ee-TG
+uname el
+uname el-CY
+uname el-GR
+uname en
+uname en-001
+uname en-150
+uname en-AE
+uname en-AG
+uname en-AI
+uname en-AS
+uname en-AT
+uname en-AU
+uname en-BB
+uname en-BE
+uname en-BI
+uname en-BM
+uname en-BS
+uname en-BW
+uname en-BZ
+uname en-CA
+uname en-CC
+uname en-CH
+uname en-CK
+uname en-CM
+uname en-CX
+uname en-CY
+uname en-CZ
+uname en-DE
+uname en-DG
+uname en-DK
+uname en-DM
+uname en-EE
+uname en-ER
+uname en-ES
+uname en-FI
+uname en-FJ
+uname en-FK
+uname en-FM
+uname en-FR
+uname en-GB
+uname en-GD
+uname en-GE
+uname en-GG
+uname en-GH
+uname en-GI
+uname en-GM
+uname en-GS
+uname en-GU
+uname en-GY
+uname en-HK
+uname en-HU
+uname en-ID
+uname en-IE
+uname en-IL
+uname en-IM
+uname en-IN
+uname en-IO
+uname en-IT
+uname en-JE
+uname en-JM
+uname en-JP
+uname en-KE
+uname en-KI
+uname en-KN
+uname en-KY
+uname en-LC
+uname en-LR
+uname en-LS
+uname en-LT
+uname en-LV
+uname en-MG
+uname en-MH
+uname en-MO
+uname en-MP
+uname en-MS
+uname en-MT
+uname en-MU
+uname en-MV
+uname en-MW
+uname en-MY
+uname en-NA
+uname en-NF
+uname en-NG
+uname en-NH
+uname en-NL
+uname en-NO
+uname en-NR
+uname en-NU
+uname en-NZ
+uname en-PG
+uname en-PH
+uname en-PK
+uname en-PL
+uname en-PN
+uname en-PR
+uname en-PT
+uname en-PW
+uname en-RH
+uname en-RO
+uname en-RW
+uname en-SB
+uname en-SC
+uname en-SD
+uname en-SE
+uname en-SG
+uname en-SH
+uname en-SI
+uname en-SK
+uname en-SL
+uname en-SS
+uname en-SX
+uname en-SZ
+uname en-TC
+uname en-TK
+uname en-TO
+uname en-TT
+uname en-TV
+uname en-TZ
+uname en-UA
+uname en-UG
+uname en-UM
+uname en-US
+uname en-US-posix
+uname en-VC
+uname en-VG
+uname en-VI
+uname en-VU
+uname en-WS
+uname en-ZA
+uname en-ZM
+uname en-ZW
+uname eo
+uname eo-001
+uname es
+uname es-419
+uname es-AR
+uname es-BO
+uname es-BR
+uname es-BZ
+uname es-CL
+uname es-CO
+uname es-CR
+uname es-CU
+uname es-DO
+uname es-EA
+uname es-EC
+uname es-ES
+uname es-GQ
+uname es-GT
+uname es-HN
+uname es-IC
+uname es-MX
+uname es-NI
+uname es-PA
+uname es-PE
+uname es-PH
+uname es-PR
+uname es-PY
+uname es-SV
+uname es-US
+uname es-UY
+uname es-VE
+uname et
+uname et-EE
+uname eu
+uname eu-ES
+uname ewo
+uname ewo-CM
+uname fa
+uname fa-AF
+uname fa-IR
+uname ff
+uname ff-Adlm
+uname ff-Adlm-BF
+uname ff-Adlm-CM
+uname ff-Adlm-GH
+uname ff-Adlm-GM
+uname ff-Adlm-GN
+uname ff-Adlm-GW
+uname ff-Adlm-LR
+uname ff-Adlm-MR
+uname ff-Adlm-NE
+uname ff-Adlm-NG
+uname ff-Adlm-SL
+uname ff-Adlm-SN
+uname ff-CM
+uname ff-GN
+uname ff-Latn
+uname ff-Latn-BF
+uname ff-Latn-CM
+uname ff-Latn-GH
+uname ff-Latn-GM
+uname ff-Latn-GN
+uname ff-Latn-GW
+uname ff-Latn-LR
+uname ff-Latn-MR
+uname ff-Latn-NE
+uname ff-Latn-NG
+uname ff-Latn-SL
+uname ff-Latn-SN
+uname ff-MR
+uname ff-SN
+uname fi
+uname fi-FI
+uname fil
+uname fil-PH
+uname fo
+uname fo-DK
+uname fo-FO
+uname fr
+uname fr-BE
+uname fr-BF
+uname fr-BI
+uname fr-BJ
+uname fr-BL
+uname fr-CA
+uname fr-CD
+uname fr-CF
+uname fr-CG
+uname fr-CH
+uname fr-CI
+uname fr-CM
+uname fr-DJ
+uname fr-DZ
+uname fr-FR
+uname fr-GA
+uname fr-GF
+uname fr-GN
+uname fr-GP
+uname fr-GQ
+uname fr-HT
+uname fr-KM
+uname fr-LU
+uname fr-MA
+uname fr-MC
+uname fr-MF
+uname fr-MG
+uname fr-ML
+uname fr-MQ
+uname fr-MR
+uname fr-MU
+uname fr-NC
+uname fr-NE
+uname fr-PF
+uname fr-PM
+uname fr-RE
+uname fr-RW
+uname fr-SC
+uname fr-SN
+uname fr-SY
+uname fr-TD
+uname fr-TG
+uname fr-TN
+uname fr-VU
+uname fr-WF
+uname fr-YT
+uname fur
+uname fur-IT
+uname fy
+uname fy-NL
+uname ga
+uname ga-GB
+uname ga-IE
+uname gaa
+uname gaa-GH
+uname gd
+uname gd-GB
+uname gl
+uname gl-ES
+uname gsw
+uname gsw-CH
+uname gsw-FR
+uname gsw-LI
+uname gu
+uname gu-IN
+uname guz
+uname guz-KE
+uname gv
+uname gv-IM
+uname ha
+uname ha-GH
+uname ha-NE
+uname ha-NG
+uname haw
+uname haw-US
+uname he
+uname he-IL
+uname hi
+uname hi-IN
+uname hi-Latn
+uname hi-Latn-IN
+uname hr
+uname hr-BA
+uname hr-HR
+uname hsb
+uname hsb-DE
+uname hu
+uname hu-HU
+uname hy
+uname hy-AM
+uname ia
+uname ia-001
+uname id
+uname id-ID
+uname ie
+uname ie-EE
+uname ig
+uname ig-NG
+uname ii
+uname ii-CN
+uname in
+uname in-ID
+uname is
+uname is-IS
+uname it
+uname it-CH
+uname it-IT
+uname it-SM
+uname it-VA
+uname iw
+uname iw-IL
+uname ja
+uname ja-JP
+uname jgo
+uname jgo-CM
+uname jmc
+uname jmc-TZ
+uname jv
+uname jv-ID
+uname ka
+uname ka-GE
+uname kab
+uname kab-DZ
+uname kam
+uname kam-KE
+uname kde
+uname kde-TZ
+uname kea
+uname kea-CV
+uname kgp
+uname kgp-BR
+uname khq
+uname khq-ML
+uname ki
+uname ki-KE
+uname kk
+uname kk-Arab
+uname kk-Arab-CN
+uname kk-Cyrl
+uname kk-Cyrl-KZ
+uname kk-KZ
+uname kkj
+uname kkj-CM
+uname kl
+uname kl-GL
+uname kln
+uname kln-KE
+uname km
+uname km-KH
+uname kn
+uname kn-IN
+uname ko
+uname ko-CN
+uname ko-KP
+uname ko-KR
+uname kok
+uname kok-Deva
+uname kok-Deva-IN
+uname kok-Latn
+uname kok-Latn-IN
+uname ks
+uname ks-Arab
+uname ks-Arab-IN
+uname ks-Deva
+uname ks-Deva-IN
+uname ks-IN
+uname ksb
+uname ksb-TZ
+uname ksf
+uname ksf-CM
+uname ksh
+uname ksh-DE
+uname ku
+uname ku-Latn
+uname ku-Latn-IQ
+uname ku-Latn-SY
+uname ku-Latn-TR
+uname ku-SY
+uname ku-TR
+uname kw
+uname kw-GB
+uname kxv
+uname kxv-Deva
+uname kxv-Deva-IN
+uname kxv-IN
+uname kxv-Latn
+uname kxv-Latn-IN
+uname kxv-Orya
+uname kxv-Orya-IN
+uname kxv-Telu
+uname kxv-Telu-IN
+uname ky
+uname ky-KG
+uname lag
+uname lag-TZ
+uname lb
+uname lb-LU
+uname lg
+uname lg-UG
+uname lij
+uname lij-IT
+uname lkt
+uname lkt-US
+uname lmo
+uname lmo-IT
+uname ln
+uname ln-AO
+uname ln-CD
+uname ln-CF
+uname ln-CG
+uname lo
+uname lo-LA
+uname lrc
+uname lrc-IQ
+uname lrc-IR
+uname lt
+uname lt-LT
+uname lu
+uname lu-CD
+uname luo
+uname luo-KE
+uname luy
+uname luy-KE
+uname lv
+uname lv-LV
+uname mai
+uname mai-IN
+uname mas
+uname mas-KE
+uname mas-TZ
+uname mer
+uname mer-KE
+uname mfe
+uname mfe-MU
+uname mg
+uname mg-MG
+uname mgh
+uname mgh-MZ
+uname mgo
+uname mgo-CM
+uname mi
+uname mi-NZ
+uname mk
+uname mk-MK
+uname ml
+uname ml-IN
+uname mn
+uname mn-MN
+uname mni
+uname mni-Beng
+uname mni-Beng-IN
+uname mni-IN
+uname mo
+uname mr
+uname mr-IN
+uname ms
+uname ms-BN
+uname ms-ID
+uname ms-MY
+uname ms-SG
+uname mt
+uname mt-MT
+uname mua
+uname mua-CM
+uname my
+uname my-MM
+uname mzn
+uname mzn-IR
+uname naq
+uname naq-NA
+uname nb
+uname nb-NO
+uname nb-SJ
+uname nd
+uname nd-ZW
+uname nds
+uname nds-DE
+uname nds-NL
+uname ne
+uname ne-IN
+uname ne-NP
+uname nl
+uname nl-AW
+uname nl-BE
+uname nl-BQ
+uname nl-CW
+uname nl-NL
+uname nl-SR
+uname nl-SX
+uname nmg
+uname nmg-CM
+uname nn
+uname nn-NO
+uname nnh
+uname nnh-CM
+uname no
+uname no-NO
+uname no-NO-NY
+uname nqo
+uname nqo-GN
+uname nso
+uname nso-ZA
+uname nus
+uname nus-SS
+uname nyn
+uname nyn-UG
+uname oc
+uname oc-ES
+uname oc-FR
+uname om
+uname om-ET
+uname om-KE
+uname or
+uname or-IN
+uname os
+uname os-GE
+uname os-RU
+uname pa
+uname pa-Arab
+uname pa-Arab-PK
+uname pa-Guru
+uname pa-Guru-IN
+uname pa-IN
+uname pa-PK
+uname pcm
+uname pcm-NG
+uname pl
+uname pl-PL
+uname pms
+uname pms-IT
+uname prg
+uname prg-PL
+uname ps
+uname ps-AF
+uname ps-PK
+uname pt
+uname pt-AO
+uname pt-BR
+uname pt-CH
+uname pt-CV
+uname pt-GQ
+uname pt-GW
+uname pt-LU
+uname pt-MO
+uname pt-MZ
+uname pt-PT
+uname pt-ST
+uname pt-TL
+uname qu
+uname qu-BO
+uname qu-EC
+uname qu-PE
+uname raj
+uname raj-IN
+uname rm
+uname rm-CH
+uname rn
+uname rn-BI
+uname ro
+uname ro-MD
+uname ro-RO
+uname rof
+uname rof-TZ
+uname ru
+uname ru-BY
+uname ru-KG
+uname ru-KZ
+uname ru-MD
+uname ru-RU
+uname ru-UA
+uname rw
+uname rw-RW
+uname rwk
+uname rwk-TZ
+uname sa
+uname sa-IN
+uname sah
+uname sah-RU
+uname saq
+uname saq-KE
+uname sat
+uname sat-IN
+uname sat-Olck
+uname sat-Olck-IN
+uname sbp
+uname sbp-TZ
+uname sc
+uname sc-IT
+uname scn
+uname scn-IT
+uname sd
+uname sd-Arab
+uname sd-Arab-PK
+uname sd-Deva
+uname sd-Deva-IN
+uname sd-IN
+uname sd-PK
+uname se
+uname se-FI
+uname se-NO
+uname se-SE
+uname seh
+uname seh-MZ
+uname ses
+uname ses-ML
+uname sg
+uname sg-CF
+uname sh
+uname sh-BA
+uname sh-CS
+uname sh-YU
+uname shi
+uname shi-Latn
+uname shi-Latn-MA
+uname shi-MA
+uname shi-Tfng
+uname shi-Tfng-MA
+uname shn
+uname shn-MM
+uname shn-TH
+uname si
+uname si-LK
+uname sk
+uname sk-SK
+uname sl
+uname sl-SI
+uname smn
+uname smn-FI
+uname sn
+uname sn-ZW
+uname so
+uname so-DJ
+uname so-ET
+uname so-KE
+uname so-SO
+uname sq
+uname sq-AL
+uname sq-MK
+uname sq-XK
+uname sr
+uname sr-BA
+uname sr-CS
+uname sr-Cyrl
+uname sr-Cyrl-BA
+uname sr-Cyrl-CS
+uname sr-Cyrl-ME
+uname sr-Cyrl-RS
+uname sr-Cyrl-XK
+uname sr-Cyrl-YU
+uname sr-Latn
+uname sr-Latn-BA
+uname sr-Latn-CS
+uname sr-Latn-ME
+uname sr-Latn-RS
+uname sr-Latn-XK
+uname sr-Latn-YU
+uname sr-ME
+uname sr-RS
+uname sr-XK
+uname sr-YU
+uname st
+uname st-LS
+uname st-ZA
+uname su
+uname su-ID
+uname su-Latn
+uname su-Latn-ID
+uname sv
+uname sv-AX
+uname sv-FI
+uname sv-SE
+uname sw
+uname sw-CD
+uname sw-KE
+uname sw-TZ
+uname sw-UG
+uname syr
+uname syr-IQ
+uname syr-SY
+uname szl
+uname szl-PL
+uname ta
+uname ta-IN
+uname ta-LK
+uname ta-MY
+uname ta-SG
+uname te
+uname te-IN
+uname teo
+uname teo-KE
+uname teo-UG
+uname tg
+uname tg-TJ
+uname th
+uname th-TH
+uname ti
+uname ti-ER
+uname ti-ET
+uname tk
+uname tk-TM
+uname tl
+uname tl-PH
+uname tn
+uname tn-BW
+uname tn-ZA
+uname to
+uname to-TO
+uname tok
+uname tok-001
+uname tr
+uname tr-CY
+uname tr-TR
+uname tt
+uname tt-RU
+uname twq
+uname twq-NE
+uname tyv
+uname tyv-RU
+uname tzm
+uname tzm-MA
+uname ug
+uname ug-CN
+uname uk
+uname uk-UA
+uname und
+uname ur
+uname ur-IN
+uname ur-PK
+uname uz
+uname uz-AF
+uname uz-Arab
+uname uz-Arab-AF
+uname uz-Cyrl
+uname uz-Cyrl-UZ
+uname uz-Latn
+uname uz-Latn-UZ
+uname uz-UZ
+uname vai
+uname vai-LR
+uname vai-Latn
+uname vai-Latn-LR
+uname vai-Vaii
+uname vai-Vaii-LR
+uname vec
+uname vec-IT
+uname vi
+uname vi-VN
+uname vmw
+uname vmw-MZ
+uname vun
+uname vun-TZ
+uname wae
+uname wae-CH
+uname wo
+uname wo-SN
+uname xh
+uname xh-ZA
+uname xnr
+uname xnr-IN
+uname xog
+uname xog-UG
+uname yav
+uname yav-CM
+uname yi
+uname yi-UA
+uname yo
+uname yo-BJ
+uname yo-NG
+uname yrl
+uname yrl-BR
+uname yrl-CO
+uname yrl-VE
+uname yue
+uname yue-CN
+uname yue-HK
+uname yue-Hans
+uname yue-Hans-CN
+uname yue-Hant
+uname yue-Hant-CN
+uname yue-Hant-HK
+uname yue-Hant-MO
+uname za
+uname za-CN
+uname zgh
+uname zgh-MA
+uname zh
+uname zh-CN
+uname zh-HK
+uname zh-Hans
+uname zh-Hans-CN
+uname zh-Hans-HK
+uname zh-Hans-MO
+uname zh-Hans-MY
+uname zh-Hans-SG
+uname zh-Hant
+uname zh-Hant-HK
+uname zh-Hant-MO
+uname zh-Hant-MY
+uname zh-Hant-TW
+uname zh-MO
+uname zh-SG
+uname zh-TW
+uname zu
+uname zu-ZA
+uname ca-ES-valencia
+uname de-1996
+uname xx-Qaai-ZZ
+uname root
+uname de-Latn-DE-1901
+uname zz
+uname sl-rozaj
+uname ja-JP-x-private
+uname en-u-ca-gregory
+uname pt-Latn-BR
+uname en-u-ca-japanese-nu-arab
+uname de-u-co-phonebk
+uname en-u-kn
+uname en-u-kn-true
+uname en-u-cu-usd
+uname en-u-tz-usnyc
+uname fr-u-nu-latn-ca-islamic-civil
+uname en-u-foo-bar-ca-buddhist
+uname en-t-hi-h0-hybrid
+uname en-a-bbb-x-a-ccc
+uname en-u-va-posix
+uname en-US-u-va-posix
+uname en@calendar=japanese;numbers=arab
+uname de@collation=phonebook
+uname en_US@currency=EUR
+uname en@x=y
+uname en@numbers=thai;calendar=buddhist
+uname zh-Hant-TW-u-ca-roc
+uname x-private
+uname und-u-ca-gregory
+uname en-u-hc-h23-ms-metric
+uname en-u-em-emoji-lb-strict-fw-mon
+uname sl-rozaj-biske-1994
+uname en-US-POSIX
+uname english (United States) [w
+uname eng-USA
+uname deu-DE
+uname fra
+uname en-840
+uname en_Hant_US_VALLEY@calendar=gregorian;collation=phonebook
+uname @collation=phonebook
+uname de@foo=bar
+uname de@x=foobar
+uname de@currency=XYZ
+uname ja@currency=JPY
+uname xy-wxyz-US
+uname en-wxyz-wx
+uname abcdefghijkl
+uname abcdefghijk
+uname abcdefghi-US
+uname en-Latn-US-POSIX-FOO
+uname EN-latn-us
+uname en--US
+uname en__US
+uname en_US_
+uname -US
+uname _Latn
+uname en-US-1
+uname en-U
+uname 12
+uname e
+uname en-US.UTF-8
+uname en_US.UTF-8@calendar=buddhist
+uname de-DE-u-co-phonebk-x-foo
+uname i-klingon
+uname zh-min-nan
+uname en-GB-oed
+uname art-lojban
+uname sgn-BE-FR
+uname en-USA-posix
+uname srp-Latn
+uname en_US_PREEURO
+uname es_ES_PREEURO
+uname de__PHONEBOOK
+uname zh-yue
+uname en-latn-us-u-ca-gregory
+uname und-US
+uname und-Latn-US
+uname mul
+uname en@collation=standard
+uname en@a=b;c=d;A=e
+uname en@=b
+uname en@a
+uname en@calendar = gregorian
+uname eng_USA
+uname deu_DE
+uname en_840
+uname xy_wxyz_US
+uname en_wxyz_wx
+uname abcdefghi_US
+uname en_Latn_US_POSIX_FOO
+uname EN_latn_us
+uname _US
+uname en_US_1
+uname en_U
+uname en_US.UTF_8
+uname de_DE_u_co_phonebk_x_foo
+uname i_klingon
+uname zh_min_nan
+uname en_GB_oed
+uname art_lojban
+uname sgn_BE_FR
+uname no_NO_NY
+uname en_USA_posix
+uname srp_Latn
+uname zh_yue
+uname en_latn_us_u_ca_gregory
+uname und_US
+uname und_Latn_US
+uname x_private
+uname X-foo-bar
+uname i-klingon-u-ca-gregory
+uname zh-min-nan-u-nu-thai
+uname en-u-ca-gregory-ca-japanese
+uname en-a-foo-a-bar
+uname en-u-ca
+uname en-u
+uname en-x
+uname en-u-1k-foo
+uname en-u-nu-thai-x-lvariant-foo-bar
+uname en-x-lvariant-foo
+uname en-1996-u-va-posix
+uname en_US_POSIX-u-ca-gregory
+uname de-DE_1901-u-co-phonebk
+uname en-US-u-rg-gbzzzz-sd-usca
+uname en-u-ks-level1-kf-upper
+uname en-t-ja-m0-true
+uname zh-yue-HK-u-ca-chinese
+uname en-Latn-US-1694acad-u-nu-latn
+uname und-x-private
+uname en-u-tz-usnyc-cu-eur
+uname en_US@calendar=gregorian;calendar=japanese
+uname en@Calendar=Gregorian
+uname en@a=b;
+uname en@;a=b
+uname en@a=b;c
+uname en@a= ;b=c
+uname en.UTF-8
+uname en_US_POSIX.UTF-8
+uname en@FOO
+uname en_US@FOO
+uname root@calendar=gregorian
+uname ROOT
+uname Root_US
+uname UND_US
+uname undx
+uname en_Latn_US_
+uname en_US__FOO
+uname en___FOO
+uname en_Latnx_US
+uname en_Lat1_US
+uname en_USAA
+uname en_1_2_3_4_5_6
+uname e-US
+uname en@calendar=buddhist
+uname uz_Latn
+uname xx_YY
+uname zh_Hans_CN
+uname el_GR
+uname ca_ES
+uname fr_FR
+uname xy-wxyz-wx
+uname xy-Latn-wx
+uname en-Latn-US
+ulanguage ca-ES-valencia
+uscript ca-ES-valencia
+ucountry ca-ES-valencia
+uvariant ca-ES-valencia
+ulanguage de-1996
+uscript de-1996
+ucountry de-1996
+uvariant de-1996
+ulanguage xx-Qaai-ZZ
+uscript xx-Qaai-ZZ
+ucountry xx-Qaai-ZZ
+uvariant xx-Qaai-ZZ
+ulanguage root
+uscript root
+ucountry root
+uvariant root
+ulanguage de-Latn-DE-1901
+uscript de-Latn-DE-1901
+ucountry de-Latn-DE-1901
+uvariant de-Latn-DE-1901
+ulanguage zz
+uscript zz
+ucountry zz
+uvariant zz
+ulanguage sl-rozaj
+uscript sl-rozaj
+ucountry sl-rozaj
+uvariant sl-rozaj
+ulanguage ja-JP-x-private
+uscript ja-JP-x-private
+ucountry ja-JP-x-private
+uvariant ja-JP-x-private
+uvalue calendar ja-JP-x-private
+uvalue collation ja-JP-x-private
+uvalue currency ja-JP-x-private
+uvalue numbers ja-JP-x-private
+uvalue x ja-JP-x-private
+uvalue CALENDAR ja-JP-x-private
+uvalue nosuch ja-JP-x-private
+uvalue colnumeric ja-JP-x-private
+uvalue timezone ja-JP-x-private
+ulanguage en-u-ca-gregory
+uscript en-u-ca-gregory
+ucountry en-u-ca-gregory
+uvariant en-u-ca-gregory
+uvalue calendar en-u-ca-gregory
+uvalue collation en-u-ca-gregory
+uvalue currency en-u-ca-gregory
+uvalue numbers en-u-ca-gregory
+uvalue x en-u-ca-gregory
+uvalue CALENDAR en-u-ca-gregory
+uvalue nosuch en-u-ca-gregory
+uvalue colnumeric en-u-ca-gregory
+uvalue timezone en-u-ca-gregory
+ulanguage pt-Latn-BR
+uscript pt-Latn-BR
+ucountry pt-Latn-BR
+uvariant pt-Latn-BR
+ulanguage en-u-ca-japanese-nu-arab
+uscript en-u-ca-japanese-nu-arab
+ucountry en-u-ca-japanese-nu-arab
+uvariant en-u-ca-japanese-nu-arab
+uvalue calendar en-u-ca-japanese-nu-arab
+uvalue collation en-u-ca-japanese-nu-arab
+uvalue currency en-u-ca-japanese-nu-arab
+uvalue numbers en-u-ca-japanese-nu-arab
+uvalue x en-u-ca-japanese-nu-arab
+uvalue CALENDAR en-u-ca-japanese-nu-arab
+uvalue nosuch en-u-ca-japanese-nu-arab
+uvalue colnumeric en-u-ca-japanese-nu-arab
+uvalue timezone en-u-ca-japanese-nu-arab
+ulanguage de-u-co-phonebk
+uscript de-u-co-phonebk
+ucountry de-u-co-phonebk
+uvariant de-u-co-phonebk
+uvalue calendar de-u-co-phonebk
+uvalue collation de-u-co-phonebk
+uvalue currency de-u-co-phonebk
+uvalue numbers de-u-co-phonebk
+uvalue x de-u-co-phonebk
+uvalue CALENDAR de-u-co-phonebk
+uvalue nosuch de-u-co-phonebk
+uvalue colnumeric de-u-co-phonebk
+uvalue timezone de-u-co-phonebk
+ulanguage en-u-kn
+uscript en-u-kn
+ucountry en-u-kn
+uvariant en-u-kn
+uvalue calendar en-u-kn
+uvalue collation en-u-kn
+uvalue currency en-u-kn
+uvalue numbers en-u-kn
+uvalue x en-u-kn
+uvalue CALENDAR en-u-kn
+uvalue nosuch en-u-kn
+uvalue colnumeric en-u-kn
+uvalue timezone en-u-kn
+ulanguage en-u-kn-true
+uscript en-u-kn-true
+ucountry en-u-kn-true
+uvariant en-u-kn-true
+uvalue calendar en-u-kn-true
+uvalue collation en-u-kn-true
+uvalue currency en-u-kn-true
+uvalue numbers en-u-kn-true
+uvalue x en-u-kn-true
+uvalue CALENDAR en-u-kn-true
+uvalue nosuch en-u-kn-true
+uvalue colnumeric en-u-kn-true
+uvalue timezone en-u-kn-true
+ulanguage en-u-cu-usd
+uscript en-u-cu-usd
+ucountry en-u-cu-usd
+uvariant en-u-cu-usd
+uvalue calendar en-u-cu-usd
+uvalue collation en-u-cu-usd
+uvalue currency en-u-cu-usd
+uvalue numbers en-u-cu-usd
+uvalue x en-u-cu-usd
+uvalue CALENDAR en-u-cu-usd
+uvalue nosuch en-u-cu-usd
+uvalue colnumeric en-u-cu-usd
+uvalue timezone en-u-cu-usd
+ulanguage en-u-tz-usnyc
+uscript en-u-tz-usnyc
+ucountry en-u-tz-usnyc
+uvariant en-u-tz-usnyc
+uvalue calendar en-u-tz-usnyc
+uvalue collation en-u-tz-usnyc
+uvalue currency en-u-tz-usnyc
+uvalue numbers en-u-tz-usnyc
+uvalue x en-u-tz-usnyc
+uvalue CALENDAR en-u-tz-usnyc
+uvalue nosuch en-u-tz-usnyc
+uvalue colnumeric en-u-tz-usnyc
+uvalue timezone en-u-tz-usnyc
+ulanguage fr-u-nu-latn-ca-islamic-civil
+uscript fr-u-nu-latn-ca-islamic-civil
+ucountry fr-u-nu-latn-ca-islamic-civil
+uvariant fr-u-nu-latn-ca-islamic-civil
+uvalue calendar fr-u-nu-latn-ca-islamic-civil
+uvalue collation fr-u-nu-latn-ca-islamic-civil
+uvalue currency fr-u-nu-latn-ca-islamic-civil
+uvalue numbers fr-u-nu-latn-ca-islamic-civil
+uvalue x fr-u-nu-latn-ca-islamic-civil
+uvalue CALENDAR fr-u-nu-latn-ca-islamic-civil
+uvalue nosuch fr-u-nu-latn-ca-islamic-civil
+uvalue colnumeric fr-u-nu-latn-ca-islamic-civil
+uvalue timezone fr-u-nu-latn-ca-islamic-civil
+ulanguage en-u-foo-bar-ca-buddhist
+uscript en-u-foo-bar-ca-buddhist
+ucountry en-u-foo-bar-ca-buddhist
+uvariant en-u-foo-bar-ca-buddhist
+uvalue calendar en-u-foo-bar-ca-buddhist
+uvalue collation en-u-foo-bar-ca-buddhist
+uvalue currency en-u-foo-bar-ca-buddhist
+uvalue numbers en-u-foo-bar-ca-buddhist
+uvalue x en-u-foo-bar-ca-buddhist
+uvalue CALENDAR en-u-foo-bar-ca-buddhist
+uvalue nosuch en-u-foo-bar-ca-buddhist
+uvalue colnumeric en-u-foo-bar-ca-buddhist
+uvalue timezone en-u-foo-bar-ca-buddhist
+ulanguage en-t-hi-h0-hybrid
+uscript en-t-hi-h0-hybrid
+ucountry en-t-hi-h0-hybrid
+uvariant en-t-hi-h0-hybrid
+uvalue calendar en-t-hi-h0-hybrid
+uvalue collation en-t-hi-h0-hybrid
+uvalue currency en-t-hi-h0-hybrid
+uvalue numbers en-t-hi-h0-hybrid
+uvalue x en-t-hi-h0-hybrid
+uvalue CALENDAR en-t-hi-h0-hybrid
+uvalue nosuch en-t-hi-h0-hybrid
+uvalue colnumeric en-t-hi-h0-hybrid
+uvalue timezone en-t-hi-h0-hybrid
+ulanguage en-a-bbb-x-a-ccc
+uscript en-a-bbb-x-a-ccc
+ucountry en-a-bbb-x-a-ccc
+uvariant en-a-bbb-x-a-ccc
+uvalue calendar en-a-bbb-x-a-ccc
+uvalue collation en-a-bbb-x-a-ccc
+uvalue currency en-a-bbb-x-a-ccc
+uvalue numbers en-a-bbb-x-a-ccc
+uvalue x en-a-bbb-x-a-ccc
+uvalue CALENDAR en-a-bbb-x-a-ccc
+uvalue nosuch en-a-bbb-x-a-ccc
+uvalue colnumeric en-a-bbb-x-a-ccc
+uvalue timezone en-a-bbb-x-a-ccc
+ulanguage en-u-va-posix
+uscript en-u-va-posix
+ucountry en-u-va-posix
+uvariant en-u-va-posix
+uvalue calendar en-u-va-posix
+uvalue collation en-u-va-posix
+uvalue currency en-u-va-posix
+uvalue numbers en-u-va-posix
+uvalue x en-u-va-posix
+uvalue CALENDAR en-u-va-posix
+uvalue nosuch en-u-va-posix
+uvalue colnumeric en-u-va-posix
+uvalue timezone en-u-va-posix
+ulanguage en-US-u-va-posix
+uscript en-US-u-va-posix
+ucountry en-US-u-va-posix
+uvariant en-US-u-va-posix
+uvalue calendar en-US-u-va-posix
+uvalue collation en-US-u-va-posix
+uvalue currency en-US-u-va-posix
+uvalue numbers en-US-u-va-posix
+uvalue x en-US-u-va-posix
+uvalue CALENDAR en-US-u-va-posix
+uvalue nosuch en-US-u-va-posix
+uvalue colnumeric en-US-u-va-posix
+uvalue timezone en-US-u-va-posix
+ulanguage en@calendar=japanese;numbers=arab
+uscript en@calendar=japanese;numbers=arab
+ucountry en@calendar=japanese;numbers=arab
+uvariant en@calendar=japanese;numbers=arab
+uvalue calendar en@calendar=japanese;numbers=arab
+uvalue collation en@calendar=japanese;numbers=arab
+uvalue currency en@calendar=japanese;numbers=arab
+uvalue numbers en@calendar=japanese;numbers=arab
+uvalue x en@calendar=japanese;numbers=arab
+uvalue CALENDAR en@calendar=japanese;numbers=arab
+uvalue nosuch en@calendar=japanese;numbers=arab
+uvalue colnumeric en@calendar=japanese;numbers=arab
+uvalue timezone en@calendar=japanese;numbers=arab
+ulanguage de@collation=phonebook
+uscript de@collation=phonebook
+ucountry de@collation=phonebook
+uvariant de@collation=phonebook
+uvalue calendar de@collation=phonebook
+uvalue collation de@collation=phonebook
+uvalue currency de@collation=phonebook
+uvalue numbers de@collation=phonebook
+uvalue x de@collation=phonebook
+uvalue CALENDAR de@collation=phonebook
+uvalue nosuch de@collation=phonebook
+uvalue colnumeric de@collation=phonebook
+uvalue timezone de@collation=phonebook
+ulanguage en_US@currency=EUR
+uscript en_US@currency=EUR
+ucountry en_US@currency=EUR
+uvariant en_US@currency=EUR
+uvalue calendar en_US@currency=EUR
+uvalue collation en_US@currency=EUR
+uvalue currency en_US@currency=EUR
+uvalue numbers en_US@currency=EUR
+uvalue x en_US@currency=EUR
+uvalue CALENDAR en_US@currency=EUR
+uvalue nosuch en_US@currency=EUR
+uvalue colnumeric en_US@currency=EUR
+uvalue timezone en_US@currency=EUR
+ulanguage en@x=y
+uscript en@x=y
+ucountry en@x=y
+uvariant en@x=y
+uvalue calendar en@x=y
+uvalue collation en@x=y
+uvalue currency en@x=y
+uvalue numbers en@x=y
+uvalue x en@x=y
+uvalue CALENDAR en@x=y
+uvalue nosuch en@x=y
+uvalue colnumeric en@x=y
+uvalue timezone en@x=y
+ulanguage en@numbers=thai;calendar=buddhist
+uscript en@numbers=thai;calendar=buddhist
+ucountry en@numbers=thai;calendar=buddhist
+uvariant en@numbers=thai;calendar=buddhist
+uvalue calendar en@numbers=thai;calendar=buddhist
+uvalue collation en@numbers=thai;calendar=buddhist
+uvalue currency en@numbers=thai;calendar=buddhist
+uvalue numbers en@numbers=thai;calendar=buddhist
+uvalue x en@numbers=thai;calendar=buddhist
+uvalue CALENDAR en@numbers=thai;calendar=buddhist
+uvalue nosuch en@numbers=thai;calendar=buddhist
+uvalue colnumeric en@numbers=thai;calendar=buddhist
+uvalue timezone en@numbers=thai;calendar=buddhist
+ulanguage zh-Hant-TW-u-ca-roc
+uscript zh-Hant-TW-u-ca-roc
+ucountry zh-Hant-TW-u-ca-roc
+uvariant zh-Hant-TW-u-ca-roc
+uvalue calendar zh-Hant-TW-u-ca-roc
+uvalue collation zh-Hant-TW-u-ca-roc
+uvalue currency zh-Hant-TW-u-ca-roc
+uvalue numbers zh-Hant-TW-u-ca-roc
+uvalue x zh-Hant-TW-u-ca-roc
+uvalue CALENDAR zh-Hant-TW-u-ca-roc
+uvalue nosuch zh-Hant-TW-u-ca-roc
+uvalue colnumeric zh-Hant-TW-u-ca-roc
+uvalue timezone zh-Hant-TW-u-ca-roc
+ulanguage x-private
+uscript x-private
+ucountry x-private
+uvariant x-private
+ulanguage und-u-ca-gregory
+uscript und-u-ca-gregory
+ucountry und-u-ca-gregory
+uvariant und-u-ca-gregory
+uvalue calendar und-u-ca-gregory
+uvalue collation und-u-ca-gregory
+uvalue currency und-u-ca-gregory
+uvalue numbers und-u-ca-gregory
+uvalue x und-u-ca-gregory
+uvalue CALENDAR und-u-ca-gregory
+uvalue nosuch und-u-ca-gregory
+uvalue colnumeric und-u-ca-gregory
+uvalue timezone und-u-ca-gregory
+ulanguage en-u-hc-h23-ms-metric
+uscript en-u-hc-h23-ms-metric
+ucountry en-u-hc-h23-ms-metric
+uvariant en-u-hc-h23-ms-metric
+uvalue calendar en-u-hc-h23-ms-metric
+uvalue collation en-u-hc-h23-ms-metric
+uvalue currency en-u-hc-h23-ms-metric
+uvalue numbers en-u-hc-h23-ms-metric
+uvalue x en-u-hc-h23-ms-metric
+uvalue CALENDAR en-u-hc-h23-ms-metric
+uvalue nosuch en-u-hc-h23-ms-metric
+uvalue colnumeric en-u-hc-h23-ms-metric
+uvalue timezone en-u-hc-h23-ms-metric
+ulanguage en-u-em-emoji-lb-strict-fw-mon
+uscript en-u-em-emoji-lb-strict-fw-mon
+ucountry en-u-em-emoji-lb-strict-fw-mon
+uvariant en-u-em-emoji-lb-strict-fw-mon
+uvalue calendar en-u-em-emoji-lb-strict-fw-mon
+uvalue collation en-u-em-emoji-lb-strict-fw-mon
+uvalue currency en-u-em-emoji-lb-strict-fw-mon
+uvalue numbers en-u-em-emoji-lb-strict-fw-mon
+uvalue x en-u-em-emoji-lb-strict-fw-mon
+uvalue CALENDAR en-u-em-emoji-lb-strict-fw-mon
+uvalue nosuch en-u-em-emoji-lb-strict-fw-mon
+uvalue colnumeric en-u-em-emoji-lb-strict-fw-mon
+uvalue timezone en-u-em-emoji-lb-strict-fw-mon
+ulanguage sl-rozaj-biske-1994
+uscript sl-rozaj-biske-1994
+ucountry sl-rozaj-biske-1994
+uvariant sl-rozaj-biske-1994
+ulanguage en-US-POSIX
+uscript en-US-POSIX
+ucountry en-US-POSIX
+uvariant en-US-POSIX
+ulanguage english (United States) [w
+uscript english (United States) [w
+ucountry english (United States) [w
+uvariant english (United States) [w
+ulanguage eng-USA
+uscript eng-USA
+ucountry eng-USA
+uvariant eng-USA
+ulanguage deu-DE
+uscript deu-DE
+ucountry deu-DE
+uvariant deu-DE
+ulanguage fra
+uscript fra
+ucountry fra
+uvariant fra
+ulanguage en-840
+uscript en-840
+ucountry en-840
+uvariant en-840
+ulanguage en_Hant_US_VALLEY@calendar=gregorian;collation=phonebook
+uscript en_Hant_US_VALLEY@calendar=gregorian;collation=phonebook
+ucountry en_Hant_US_VALLEY@calendar=gregorian;collation=phonebook
+uvariant en_Hant_US_VALLEY@calendar=gregorian;collation=phonebook
+uvalue calendar en_Hant_US_VALLEY@calendar=gregorian;collation=phonebook
+uvalue collation en_Hant_US_VALLEY@calendar=gregorian;collation=phonebook
+uvalue currency en_Hant_US_VALLEY@calendar=gregorian;collation=phonebook
+uvalue numbers en_Hant_US_VALLEY@calendar=gregorian;collation=phonebook
+uvalue x en_Hant_US_VALLEY@calendar=gregorian;collation=phonebook
+uvalue CALENDAR en_Hant_US_VALLEY@calendar=gregorian;collation=phonebook
+uvalue nosuch en_Hant_US_VALLEY@calendar=gregorian;collation=phonebook
+uvalue colnumeric en_Hant_US_VALLEY@calendar=gregorian;collation=phonebook
+uvalue timezone en_Hant_US_VALLEY@calendar=gregorian;collation=phonebook
+ulanguage @collation=phonebook
+uscript @collation=phonebook
+ucountry @collation=phonebook
+uvariant @collation=phonebook
+uvalue calendar @collation=phonebook
+uvalue collation @collation=phonebook
+uvalue currency @collation=phonebook
+uvalue numbers @collation=phonebook
+uvalue x @collation=phonebook
+uvalue CALENDAR @collation=phonebook
+uvalue nosuch @collation=phonebook
+uvalue colnumeric @collation=phonebook
+uvalue timezone @collation=phonebook
+ulanguage de@foo=bar
+uscript de@foo=bar
+ucountry de@foo=bar
+uvariant de@foo=bar
+uvalue calendar de@foo=bar
+uvalue collation de@foo=bar
+uvalue currency de@foo=bar
+uvalue numbers de@foo=bar
+uvalue x de@foo=bar
+uvalue CALENDAR de@foo=bar
+uvalue nosuch de@foo=bar
+uvalue colnumeric de@foo=bar
+uvalue timezone de@foo=bar
+ulanguage de@x=foobar
+uscript de@x=foobar
+ucountry de@x=foobar
+uvariant de@x=foobar
+uvalue calendar de@x=foobar
+uvalue collation de@x=foobar
+uvalue currency de@x=foobar
+uvalue numbers de@x=foobar
+uvalue x de@x=foobar
+uvalue CALENDAR de@x=foobar
+uvalue nosuch de@x=foobar
+uvalue colnumeric de@x=foobar
+uvalue timezone de@x=foobar
+ulanguage de@currency=XYZ
+uscript de@currency=XYZ
+ucountry de@currency=XYZ
+uvariant de@currency=XYZ
+uvalue calendar de@currency=XYZ
+uvalue collation de@currency=XYZ
+uvalue currency de@currency=XYZ
+uvalue numbers de@currency=XYZ
+uvalue x de@currency=XYZ
+uvalue CALENDAR de@currency=XYZ
+uvalue nosuch de@currency=XYZ
+uvalue colnumeric de@currency=XYZ
+uvalue timezone de@currency=XYZ
+ulanguage ja@currency=JPY
+uscript ja@currency=JPY
+ucountry ja@currency=JPY
+uvariant ja@currency=JPY
+uvalue calendar ja@currency=JPY
+uvalue collation ja@currency=JPY
+uvalue currency ja@currency=JPY
+uvalue numbers ja@currency=JPY
+uvalue x ja@currency=JPY
+uvalue CALENDAR ja@currency=JPY
+uvalue nosuch ja@currency=JPY
+uvalue colnumeric ja@currency=JPY
+uvalue timezone ja@currency=JPY
+ulanguage xy-wxyz-US
+uscript xy-wxyz-US
+ucountry xy-wxyz-US
+uvariant xy-wxyz-US
+ulanguage en-wxyz-wx
+uscript en-wxyz-wx
+ucountry en-wxyz-wx
+uvariant en-wxyz-wx
+ulanguage abcdefghijkl
+uscript abcdefghijkl
+ucountry abcdefghijkl
+uvariant abcdefghijkl
+ulanguage abcdefghijk
+uscript abcdefghijk
+ucountry abcdefghijk
+uvariant abcdefghijk
+ulanguage abcdefghi-US
+uscript abcdefghi-US
+ucountry abcdefghi-US
+uvariant abcdefghi-US
+ulanguage en-Latn-US-POSIX-FOO
+uscript en-Latn-US-POSIX-FOO
+ucountry en-Latn-US-POSIX-FOO
+uvariant en-Latn-US-POSIX-FOO
+ulanguage EN-latn-us
+uscript EN-latn-us
+ucountry EN-latn-us
+uvariant EN-latn-us
+ulanguage en--US
+uscript en--US
+ucountry en--US
+uvariant en--US
+ulanguage en__US
+uscript en__US
+ucountry en__US
+uvariant en__US
+ulanguage en_US_
+uscript en_US_
+ucountry en_US_
+uvariant en_US_
+ulanguage -US
+uscript -US
+ucountry -US
+uvariant -US
+ulanguage _Latn
+uscript _Latn
+ucountry _Latn
+uvariant _Latn
+ulanguage en-US-1
+uscript en-US-1
+ucountry en-US-1
+uvariant en-US-1
+ulanguage en-U
+uscript en-U
+ucountry en-U
+uvariant en-U
+ulanguage 12
+uscript 12
+ucountry 12
+uvariant 12
+ulanguage e
+uscript e
+ucountry e
+uvariant e
+ulanguage en-US.UTF-8
+uscript en-US.UTF-8
+ucountry en-US.UTF-8
+uvariant en-US.UTF-8
+ulanguage en_US.UTF-8@calendar=buddhist
+uscript en_US.UTF-8@calendar=buddhist
+ucountry en_US.UTF-8@calendar=buddhist
+uvariant en_US.UTF-8@calendar=buddhist
+uvalue calendar en_US.UTF-8@calendar=buddhist
+uvalue collation en_US.UTF-8@calendar=buddhist
+uvalue currency en_US.UTF-8@calendar=buddhist
+uvalue numbers en_US.UTF-8@calendar=buddhist
+uvalue x en_US.UTF-8@calendar=buddhist
+uvalue CALENDAR en_US.UTF-8@calendar=buddhist
+uvalue nosuch en_US.UTF-8@calendar=buddhist
+uvalue colnumeric en_US.UTF-8@calendar=buddhist
+uvalue timezone en_US.UTF-8@calendar=buddhist
+ulanguage de-DE-u-co-phonebk-x-foo
+uscript de-DE-u-co-phonebk-x-foo
+ucountry de-DE-u-co-phonebk-x-foo
+uvariant de-DE-u-co-phonebk-x-foo
+uvalue calendar de-DE-u-co-phonebk-x-foo
+uvalue collation de-DE-u-co-phonebk-x-foo
+uvalue currency de-DE-u-co-phonebk-x-foo
+uvalue numbers de-DE-u-co-phonebk-x-foo
+uvalue x de-DE-u-co-phonebk-x-foo
+uvalue CALENDAR de-DE-u-co-phonebk-x-foo
+uvalue nosuch de-DE-u-co-phonebk-x-foo
+uvalue colnumeric de-DE-u-co-phonebk-x-foo
+uvalue timezone de-DE-u-co-phonebk-x-foo
+ulanguage i-klingon
+uscript i-klingon
+ucountry i-klingon
+uvariant i-klingon
+ulanguage zh-min-nan
+uscript zh-min-nan
+ucountry zh-min-nan
+uvariant zh-min-nan
+ulanguage en-GB-oed
+uscript en-GB-oed
+ucountry en-GB-oed
+uvariant en-GB-oed
+ulanguage art-lojban
+uscript art-lojban
+ucountry art-lojban
+uvariant art-lojban
+ulanguage sgn-BE-FR
+uscript sgn-BE-FR
+ucountry sgn-BE-FR
+uvariant sgn-BE-FR
+ulanguage en-USA-posix
+uscript en-USA-posix
+ucountry en-USA-posix
+uvariant en-USA-posix
+ulanguage srp-Latn
+uscript srp-Latn
+ucountry srp-Latn
+uvariant srp-Latn
+ulanguage en_US_PREEURO
+uscript en_US_PREEURO
+ucountry en_US_PREEURO
+uvariant en_US_PREEURO
+ulanguage es_ES_PREEURO
+uscript es_ES_PREEURO
+ucountry es_ES_PREEURO
+uvariant es_ES_PREEURO
+ulanguage de__PHONEBOOK
+uscript de__PHONEBOOK
+ucountry de__PHONEBOOK
+uvariant de__PHONEBOOK
+ulanguage zh-yue
+uscript zh-yue
+ucountry zh-yue
+uvariant zh-yue
+ulanguage en-latn-us-u-ca-gregory
+uscript en-latn-us-u-ca-gregory
+ucountry en-latn-us-u-ca-gregory
+uvariant en-latn-us-u-ca-gregory
+uvalue calendar en-latn-us-u-ca-gregory
+uvalue collation en-latn-us-u-ca-gregory
+uvalue currency en-latn-us-u-ca-gregory
+uvalue numbers en-latn-us-u-ca-gregory
+uvalue x en-latn-us-u-ca-gregory
+uvalue CALENDAR en-latn-us-u-ca-gregory
+uvalue nosuch en-latn-us-u-ca-gregory
+uvalue colnumeric en-latn-us-u-ca-gregory
+uvalue timezone en-latn-us-u-ca-gregory
+ulanguage und-US
+uscript und-US
+ucountry und-US
+uvariant und-US
+ulanguage und-Latn-US
+uscript und-Latn-US
+ucountry und-Latn-US
+uvariant und-Latn-US
+ulanguage mul
+uscript mul
+ucountry mul
+uvariant mul
+ulanguage en@collation=standard
+uscript en@collation=standard
+ucountry en@collation=standard
+uvariant en@collation=standard
+uvalue calendar en@collation=standard
+uvalue collation en@collation=standard
+uvalue currency en@collation=standard
+uvalue numbers en@collation=standard
+uvalue x en@collation=standard
+uvalue CALENDAR en@collation=standard
+uvalue nosuch en@collation=standard
+uvalue colnumeric en@collation=standard
+uvalue timezone en@collation=standard
+ulanguage en@a=b;c=d;A=e
+uscript en@a=b;c=d;A=e
+ucountry en@a=b;c=d;A=e
+uvariant en@a=b;c=d;A=e
+uvalue calendar en@a=b;c=d;A=e
+uvalue collation en@a=b;c=d;A=e
+uvalue currency en@a=b;c=d;A=e
+uvalue numbers en@a=b;c=d;A=e
+uvalue x en@a=b;c=d;A=e
+uvalue CALENDAR en@a=b;c=d;A=e
+uvalue nosuch en@a=b;c=d;A=e
+uvalue colnumeric en@a=b;c=d;A=e
+uvalue timezone en@a=b;c=d;A=e
+ulanguage en@=b
+uscript en@=b
+ucountry en@=b
+uvariant en@=b
+uvalue calendar en@=b
+uvalue collation en@=b
+uvalue currency en@=b
+uvalue numbers en@=b
+uvalue x en@=b
+uvalue CALENDAR en@=b
+uvalue nosuch en@=b
+uvalue colnumeric en@=b
+uvalue timezone en@=b
+ulanguage en@a
+uscript en@a
+ucountry en@a
+uvariant en@a
+uvalue calendar en@a
+uvalue collation en@a
+uvalue currency en@a
+uvalue numbers en@a
+uvalue x en@a
+uvalue CALENDAR en@a
+uvalue nosuch en@a
+uvalue colnumeric en@a
+uvalue timezone en@a
+ulanguage en@calendar = gregorian
+uscript en@calendar = gregorian
+ucountry en@calendar = gregorian
+uvariant en@calendar = gregorian
+uvalue calendar en@calendar = gregorian
+uvalue collation en@calendar = gregorian
+uvalue currency en@calendar = gregorian
+uvalue numbers en@calendar = gregorian
+uvalue x en@calendar = gregorian
+uvalue CALENDAR en@calendar = gregorian
+uvalue nosuch en@calendar = gregorian
+uvalue colnumeric en@calendar = gregorian
+uvalue timezone en@calendar = gregorian
+ulanguage eng_USA
+uscript eng_USA
+ucountry eng_USA
+uvariant eng_USA
+ulanguage deu_DE
+uscript deu_DE
+ucountry deu_DE
+uvariant deu_DE
+ulanguage en_840
+uscript en_840
+ucountry en_840
+uvariant en_840
+ulanguage xy_wxyz_US
+uscript xy_wxyz_US
+ucountry xy_wxyz_US
+uvariant xy_wxyz_US
+ulanguage en_wxyz_wx
+uscript en_wxyz_wx
+ucountry en_wxyz_wx
+uvariant en_wxyz_wx
+ulanguage abcdefghi_US
+uscript abcdefghi_US
+ucountry abcdefghi_US
+uvariant abcdefghi_US
+ulanguage en_Latn_US_POSIX_FOO
+uscript en_Latn_US_POSIX_FOO
+ucountry en_Latn_US_POSIX_FOO
+uvariant en_Latn_US_POSIX_FOO
+ulanguage EN_latn_us
+uscript EN_latn_us
+ucountry EN_latn_us
+uvariant EN_latn_us
+ulanguage _US
+uscript _US
+ucountry _US
+uvariant _US
+ulanguage en_US_1
+uscript en_US_1
+ucountry en_US_1
+uvariant en_US_1
+ulanguage en_U
+uscript en_U
+ucountry en_U
+uvariant en_U
+ulanguage en_US.UTF_8
+uscript en_US.UTF_8
+ucountry en_US.UTF_8
+uvariant en_US.UTF_8
+ulanguage de_DE_u_co_phonebk_x_foo
+uscript de_DE_u_co_phonebk_x_foo
+ucountry de_DE_u_co_phonebk_x_foo
+uvariant de_DE_u_co_phonebk_x_foo
+ulanguage i_klingon
+uscript i_klingon
+ucountry i_klingon
+uvariant i_klingon
+ulanguage zh_min_nan
+uscript zh_min_nan
+ucountry zh_min_nan
+uvariant zh_min_nan
+ulanguage en_GB_oed
+uscript en_GB_oed
+ucountry en_GB_oed
+uvariant en_GB_oed
+ulanguage art_lojban
+uscript art_lojban
+ucountry art_lojban
+uvariant art_lojban
+ulanguage sgn_BE_FR
+uscript sgn_BE_FR
+ucountry sgn_BE_FR
+uvariant sgn_BE_FR
+ulanguage no_NO_NY
+uscript no_NO_NY
+ucountry no_NO_NY
+uvariant no_NO_NY
+ulanguage en_USA_posix
+uscript en_USA_posix
+ucountry en_USA_posix
+uvariant en_USA_posix
+ulanguage srp_Latn
+uscript srp_Latn
+ucountry srp_Latn
+uvariant srp_Latn
+ulanguage zh_yue
+uscript zh_yue
+ucountry zh_yue
+uvariant zh_yue
+ulanguage en_latn_us_u_ca_gregory
+uscript en_latn_us_u_ca_gregory
+ucountry en_latn_us_u_ca_gregory
+uvariant en_latn_us_u_ca_gregory
+ulanguage und_US
+uscript und_US
+ucountry und_US
+uvariant und_US
+ulanguage und_Latn_US
+uscript und_Latn_US
+ucountry und_Latn_US
+uvariant und_Latn_US
+ulanguage x_private
+uscript x_private
+ucountry x_private
+uvariant x_private
+ulanguage X-foo-bar
+uscript X-foo-bar
+ucountry X-foo-bar
+uvariant X-foo-bar
+ulanguage i-klingon-u-ca-gregory
+uscript i-klingon-u-ca-gregory
+ucountry i-klingon-u-ca-gregory
+uvariant i-klingon-u-ca-gregory
+uvalue calendar i-klingon-u-ca-gregory
+uvalue collation i-klingon-u-ca-gregory
+uvalue currency i-klingon-u-ca-gregory
+uvalue numbers i-klingon-u-ca-gregory
+uvalue x i-klingon-u-ca-gregory
+uvalue CALENDAR i-klingon-u-ca-gregory
+uvalue nosuch i-klingon-u-ca-gregory
+uvalue colnumeric i-klingon-u-ca-gregory
+uvalue timezone i-klingon-u-ca-gregory
+ulanguage zh-min-nan-u-nu-thai
+uscript zh-min-nan-u-nu-thai
+ucountry zh-min-nan-u-nu-thai
+uvariant zh-min-nan-u-nu-thai
+uvalue calendar zh-min-nan-u-nu-thai
+uvalue collation zh-min-nan-u-nu-thai
+uvalue currency zh-min-nan-u-nu-thai
+uvalue numbers zh-min-nan-u-nu-thai
+uvalue x zh-min-nan-u-nu-thai
+uvalue CALENDAR zh-min-nan-u-nu-thai
+uvalue nosuch zh-min-nan-u-nu-thai
+uvalue colnumeric zh-min-nan-u-nu-thai
+uvalue timezone zh-min-nan-u-nu-thai
+ulanguage en-u-ca-gregory-ca-japanese
+uscript en-u-ca-gregory-ca-japanese
+ucountry en-u-ca-gregory-ca-japanese
+uvariant en-u-ca-gregory-ca-japanese
+uvalue calendar en-u-ca-gregory-ca-japanese
+uvalue collation en-u-ca-gregory-ca-japanese
+uvalue currency en-u-ca-gregory-ca-japanese
+uvalue numbers en-u-ca-gregory-ca-japanese
+uvalue x en-u-ca-gregory-ca-japanese
+uvalue CALENDAR en-u-ca-gregory-ca-japanese
+uvalue nosuch en-u-ca-gregory-ca-japanese
+uvalue colnumeric en-u-ca-gregory-ca-japanese
+uvalue timezone en-u-ca-gregory-ca-japanese
+ulanguage en-a-foo-a-bar
+uscript en-a-foo-a-bar
+ucountry en-a-foo-a-bar
+uvariant en-a-foo-a-bar
+ulanguage en-u-ca
+uscript en-u-ca
+ucountry en-u-ca
+uvariant en-u-ca
+uvalue calendar en-u-ca
+uvalue collation en-u-ca
+uvalue currency en-u-ca
+uvalue numbers en-u-ca
+uvalue x en-u-ca
+uvalue CALENDAR en-u-ca
+uvalue nosuch en-u-ca
+uvalue colnumeric en-u-ca
+uvalue timezone en-u-ca
+ulanguage en-u
+uscript en-u
+ucountry en-u
+uvariant en-u
+ulanguage en-x
+uscript en-x
+ucountry en-x
+uvariant en-x
+ulanguage en-u-1k-foo
+uscript en-u-1k-foo
+ucountry en-u-1k-foo
+uvariant en-u-1k-foo
+uvalue calendar en-u-1k-foo
+uvalue collation en-u-1k-foo
+uvalue currency en-u-1k-foo
+uvalue numbers en-u-1k-foo
+uvalue x en-u-1k-foo
+uvalue CALENDAR en-u-1k-foo
+uvalue nosuch en-u-1k-foo
+uvalue colnumeric en-u-1k-foo
+uvalue timezone en-u-1k-foo
+ulanguage en-u-nu-thai-x-lvariant-foo-bar
+uscript en-u-nu-thai-x-lvariant-foo-bar
+ucountry en-u-nu-thai-x-lvariant-foo-bar
+uvariant en-u-nu-thai-x-lvariant-foo-bar
+uvalue calendar en-u-nu-thai-x-lvariant-foo-bar
+uvalue collation en-u-nu-thai-x-lvariant-foo-bar
+uvalue currency en-u-nu-thai-x-lvariant-foo-bar
+uvalue numbers en-u-nu-thai-x-lvariant-foo-bar
+uvalue x en-u-nu-thai-x-lvariant-foo-bar
+uvalue CALENDAR en-u-nu-thai-x-lvariant-foo-bar
+uvalue nosuch en-u-nu-thai-x-lvariant-foo-bar
+uvalue colnumeric en-u-nu-thai-x-lvariant-foo-bar
+uvalue timezone en-u-nu-thai-x-lvariant-foo-bar
+ulanguage en-x-lvariant-foo
+uscript en-x-lvariant-foo
+ucountry en-x-lvariant-foo
+uvariant en-x-lvariant-foo
+uvalue calendar en-x-lvariant-foo
+uvalue collation en-x-lvariant-foo
+uvalue currency en-x-lvariant-foo
+uvalue numbers en-x-lvariant-foo
+uvalue x en-x-lvariant-foo
+uvalue CALENDAR en-x-lvariant-foo
+uvalue nosuch en-x-lvariant-foo
+uvalue colnumeric en-x-lvariant-foo
+uvalue timezone en-x-lvariant-foo
+ulanguage en-1996-u-va-posix
+uscript en-1996-u-va-posix
+ucountry en-1996-u-va-posix
+uvariant en-1996-u-va-posix
+uvalue calendar en-1996-u-va-posix
+uvalue collation en-1996-u-va-posix
+uvalue currency en-1996-u-va-posix
+uvalue numbers en-1996-u-va-posix
+uvalue x en-1996-u-va-posix
+uvalue CALENDAR en-1996-u-va-posix
+uvalue nosuch en-1996-u-va-posix
+uvalue colnumeric en-1996-u-va-posix
+uvalue timezone en-1996-u-va-posix
+ulanguage en_US_POSIX-u-ca-gregory
+uscript en_US_POSIX-u-ca-gregory
+ucountry en_US_POSIX-u-ca-gregory
+uvariant en_US_POSIX-u-ca-gregory
+uvalue calendar en_US_POSIX-u-ca-gregory
+uvalue collation en_US_POSIX-u-ca-gregory
+uvalue currency en_US_POSIX-u-ca-gregory
+uvalue numbers en_US_POSIX-u-ca-gregory
+uvalue x en_US_POSIX-u-ca-gregory
+uvalue CALENDAR en_US_POSIX-u-ca-gregory
+uvalue nosuch en_US_POSIX-u-ca-gregory
+uvalue colnumeric en_US_POSIX-u-ca-gregory
+uvalue timezone en_US_POSIX-u-ca-gregory
+ulanguage de-DE_1901-u-co-phonebk
+uscript de-DE_1901-u-co-phonebk
+ucountry de-DE_1901-u-co-phonebk
+uvariant de-DE_1901-u-co-phonebk
+uvalue calendar de-DE_1901-u-co-phonebk
+uvalue collation de-DE_1901-u-co-phonebk
+uvalue currency de-DE_1901-u-co-phonebk
+uvalue numbers de-DE_1901-u-co-phonebk
+uvalue x de-DE_1901-u-co-phonebk
+uvalue CALENDAR de-DE_1901-u-co-phonebk
+uvalue nosuch de-DE_1901-u-co-phonebk
+uvalue colnumeric de-DE_1901-u-co-phonebk
+uvalue timezone de-DE_1901-u-co-phonebk
+ulanguage en-US-u-rg-gbzzzz-sd-usca
+uscript en-US-u-rg-gbzzzz-sd-usca
+ucountry en-US-u-rg-gbzzzz-sd-usca
+uvariant en-US-u-rg-gbzzzz-sd-usca
+uvalue calendar en-US-u-rg-gbzzzz-sd-usca
+uvalue collation en-US-u-rg-gbzzzz-sd-usca
+uvalue currency en-US-u-rg-gbzzzz-sd-usca
+uvalue numbers en-US-u-rg-gbzzzz-sd-usca
+uvalue x en-US-u-rg-gbzzzz-sd-usca
+uvalue CALENDAR en-US-u-rg-gbzzzz-sd-usca
+uvalue nosuch en-US-u-rg-gbzzzz-sd-usca
+uvalue colnumeric en-US-u-rg-gbzzzz-sd-usca
+uvalue timezone en-US-u-rg-gbzzzz-sd-usca
+ulanguage en-u-ks-level1-kf-upper
+uscript en-u-ks-level1-kf-upper
+ucountry en-u-ks-level1-kf-upper
+uvariant en-u-ks-level1-kf-upper
+uvalue calendar en-u-ks-level1-kf-upper
+uvalue collation en-u-ks-level1-kf-upper
+uvalue currency en-u-ks-level1-kf-upper
+uvalue numbers en-u-ks-level1-kf-upper
+uvalue x en-u-ks-level1-kf-upper
+uvalue CALENDAR en-u-ks-level1-kf-upper
+uvalue nosuch en-u-ks-level1-kf-upper
+uvalue colnumeric en-u-ks-level1-kf-upper
+uvalue timezone en-u-ks-level1-kf-upper
+ulanguage en-t-ja-m0-true
+uscript en-t-ja-m0-true
+ucountry en-t-ja-m0-true
+uvariant en-t-ja-m0-true
+uvalue calendar en-t-ja-m0-true
+uvalue collation en-t-ja-m0-true
+uvalue currency en-t-ja-m0-true
+uvalue numbers en-t-ja-m0-true
+uvalue x en-t-ja-m0-true
+uvalue CALENDAR en-t-ja-m0-true
+uvalue nosuch en-t-ja-m0-true
+uvalue colnumeric en-t-ja-m0-true
+uvalue timezone en-t-ja-m0-true
+ulanguage zh-yue-HK-u-ca-chinese
+uscript zh-yue-HK-u-ca-chinese
+ucountry zh-yue-HK-u-ca-chinese
+uvariant zh-yue-HK-u-ca-chinese
+uvalue calendar zh-yue-HK-u-ca-chinese
+uvalue collation zh-yue-HK-u-ca-chinese
+uvalue currency zh-yue-HK-u-ca-chinese
+uvalue numbers zh-yue-HK-u-ca-chinese
+uvalue x zh-yue-HK-u-ca-chinese
+uvalue CALENDAR zh-yue-HK-u-ca-chinese
+uvalue nosuch zh-yue-HK-u-ca-chinese
+uvalue colnumeric zh-yue-HK-u-ca-chinese
+uvalue timezone zh-yue-HK-u-ca-chinese
+ulanguage en-Latn-US-1694acad-u-nu-latn
+uscript en-Latn-US-1694acad-u-nu-latn
+ucountry en-Latn-US-1694acad-u-nu-latn
+uvariant en-Latn-US-1694acad-u-nu-latn
+uvalue calendar en-Latn-US-1694acad-u-nu-latn
+uvalue collation en-Latn-US-1694acad-u-nu-latn
+uvalue currency en-Latn-US-1694acad-u-nu-latn
+uvalue numbers en-Latn-US-1694acad-u-nu-latn
+uvalue x en-Latn-US-1694acad-u-nu-latn
+uvalue CALENDAR en-Latn-US-1694acad-u-nu-latn
+uvalue nosuch en-Latn-US-1694acad-u-nu-latn
+uvalue colnumeric en-Latn-US-1694acad-u-nu-latn
+uvalue timezone en-Latn-US-1694acad-u-nu-latn
+ulanguage und-x-private
+uscript und-x-private
+ucountry und-x-private
+uvariant und-x-private
+uvalue calendar und-x-private
+uvalue collation und-x-private
+uvalue currency und-x-private
+uvalue numbers und-x-private
+uvalue x und-x-private
+uvalue CALENDAR und-x-private
+uvalue nosuch und-x-private
+uvalue colnumeric und-x-private
+uvalue timezone und-x-private
+ulanguage en-u-tz-usnyc-cu-eur
+uscript en-u-tz-usnyc-cu-eur
+ucountry en-u-tz-usnyc-cu-eur
+uvariant en-u-tz-usnyc-cu-eur
+uvalue calendar en-u-tz-usnyc-cu-eur
+uvalue collation en-u-tz-usnyc-cu-eur
+uvalue currency en-u-tz-usnyc-cu-eur
+uvalue numbers en-u-tz-usnyc-cu-eur
+uvalue x en-u-tz-usnyc-cu-eur
+uvalue CALENDAR en-u-tz-usnyc-cu-eur
+uvalue nosuch en-u-tz-usnyc-cu-eur
+uvalue colnumeric en-u-tz-usnyc-cu-eur
+uvalue timezone en-u-tz-usnyc-cu-eur
+ulanguage en_US@calendar=gregorian;calendar=japanese
+uscript en_US@calendar=gregorian;calendar=japanese
+ucountry en_US@calendar=gregorian;calendar=japanese
+uvariant en_US@calendar=gregorian;calendar=japanese
+uvalue calendar en_US@calendar=gregorian;calendar=japanese
+uvalue collation en_US@calendar=gregorian;calendar=japanese
+uvalue currency en_US@calendar=gregorian;calendar=japanese
+uvalue numbers en_US@calendar=gregorian;calendar=japanese
+uvalue x en_US@calendar=gregorian;calendar=japanese
+uvalue CALENDAR en_US@calendar=gregorian;calendar=japanese
+uvalue nosuch en_US@calendar=gregorian;calendar=japanese
+uvalue colnumeric en_US@calendar=gregorian;calendar=japanese
+uvalue timezone en_US@calendar=gregorian;calendar=japanese
+ulanguage en@Calendar=Gregorian
+uscript en@Calendar=Gregorian
+ucountry en@Calendar=Gregorian
+uvariant en@Calendar=Gregorian
+uvalue calendar en@Calendar=Gregorian
+uvalue collation en@Calendar=Gregorian
+uvalue currency en@Calendar=Gregorian
+uvalue numbers en@Calendar=Gregorian
+uvalue x en@Calendar=Gregorian
+uvalue CALENDAR en@Calendar=Gregorian
+uvalue nosuch en@Calendar=Gregorian
+uvalue colnumeric en@Calendar=Gregorian
+uvalue timezone en@Calendar=Gregorian
+ulanguage en@a=b;
+uscript en@a=b;
+ucountry en@a=b;
+uvariant en@a=b;
+uvalue calendar en@a=b;
+uvalue collation en@a=b;
+uvalue currency en@a=b;
+uvalue numbers en@a=b;
+uvalue x en@a=b;
+uvalue CALENDAR en@a=b;
+uvalue nosuch en@a=b;
+uvalue colnumeric en@a=b;
+uvalue timezone en@a=b;
+ulanguage en@;a=b
+uscript en@;a=b
+ucountry en@;a=b
+uvariant en@;a=b
+uvalue calendar en@;a=b
+uvalue collation en@;a=b
+uvalue currency en@;a=b
+uvalue numbers en@;a=b
+uvalue x en@;a=b
+uvalue CALENDAR en@;a=b
+uvalue nosuch en@;a=b
+uvalue colnumeric en@;a=b
+uvalue timezone en@;a=b
+ulanguage en@a=b;c
+uscript en@a=b;c
+ucountry en@a=b;c
+uvariant en@a=b;c
+uvalue calendar en@a=b;c
+uvalue collation en@a=b;c
+uvalue currency en@a=b;c
+uvalue numbers en@a=b;c
+uvalue x en@a=b;c
+uvalue CALENDAR en@a=b;c
+uvalue nosuch en@a=b;c
+uvalue colnumeric en@a=b;c
+uvalue timezone en@a=b;c
+ulanguage en@a= ;b=c
+uscript en@a= ;b=c
+ucountry en@a= ;b=c
+uvariant en@a= ;b=c
+uvalue calendar en@a= ;b=c
+uvalue collation en@a= ;b=c
+uvalue currency en@a= ;b=c
+uvalue numbers en@a= ;b=c
+uvalue x en@a= ;b=c
+uvalue CALENDAR en@a= ;b=c
+uvalue nosuch en@a= ;b=c
+uvalue colnumeric en@a= ;b=c
+uvalue timezone en@a= ;b=c
+ulanguage en.UTF-8
+uscript en.UTF-8
+ucountry en.UTF-8
+uvariant en.UTF-8
+ulanguage en_US_POSIX.UTF-8
+uscript en_US_POSIX.UTF-8
+ucountry en_US_POSIX.UTF-8
+uvariant en_US_POSIX.UTF-8
+ulanguage en@FOO
+uscript en@FOO
+ucountry en@FOO
+uvariant en@FOO
+uvalue calendar en@FOO
+uvalue collation en@FOO
+uvalue currency en@FOO
+uvalue numbers en@FOO
+uvalue x en@FOO
+uvalue CALENDAR en@FOO
+uvalue nosuch en@FOO
+uvalue colnumeric en@FOO
+uvalue timezone en@FOO
+ulanguage en_US@FOO
+uscript en_US@FOO
+ucountry en_US@FOO
+uvariant en_US@FOO
+uvalue calendar en_US@FOO
+uvalue collation en_US@FOO
+uvalue currency en_US@FOO
+uvalue numbers en_US@FOO
+uvalue x en_US@FOO
+uvalue CALENDAR en_US@FOO
+uvalue nosuch en_US@FOO
+uvalue colnumeric en_US@FOO
+uvalue timezone en_US@FOO
+ulanguage root@calendar=gregorian
+uscript root@calendar=gregorian
+ucountry root@calendar=gregorian
+uvariant root@calendar=gregorian
+uvalue calendar root@calendar=gregorian
+uvalue collation root@calendar=gregorian
+uvalue currency root@calendar=gregorian
+uvalue numbers root@calendar=gregorian
+uvalue x root@calendar=gregorian
+uvalue CALENDAR root@calendar=gregorian
+uvalue nosuch root@calendar=gregorian
+uvalue colnumeric root@calendar=gregorian
+uvalue timezone root@calendar=gregorian
+ulanguage ROOT
+uscript ROOT
+ucountry ROOT
+uvariant ROOT
+ulanguage Root_US
+uscript Root_US
+ucountry Root_US
+uvariant Root_US
+ulanguage UND_US
+uscript UND_US
+ucountry UND_US
+uvariant UND_US
+ulanguage undx
+uscript undx
+ucountry undx
+uvariant undx
+ulanguage en_Latn_US_
+uscript en_Latn_US_
+ucountry en_Latn_US_
+uvariant en_Latn_US_
+ulanguage en_US__FOO
+uscript en_US__FOO
+ucountry en_US__FOO
+uvariant en_US__FOO
+ulanguage en___FOO
+uscript en___FOO
+ucountry en___FOO
+uvariant en___FOO
+ulanguage en_Latnx_US
+uscript en_Latnx_US
+ucountry en_Latnx_US
+uvariant en_Latnx_US
+ulanguage en_Lat1_US
+uscript en_Lat1_US
+ucountry en_Lat1_US
+uvariant en_Lat1_US
+ulanguage en_USAA
+uscript en_USAA
+ucountry en_USAA
+uvariant en_USAA
+ulanguage en_1_2_3_4_5_6
+uscript en_1_2_3_4_5_6
+ucountry en_1_2_3_4_5_6
+uvariant en_1_2_3_4_5_6
+ulanguage e-US
+uscript e-US
+ucountry e-US
+uvariant e-US
+ulanguage en@calendar=buddhist
+uscript en@calendar=buddhist
+ucountry en@calendar=buddhist
+uvariant en@calendar=buddhist
+uvalue calendar en@calendar=buddhist
+uvalue collation en@calendar=buddhist
+uvalue currency en@calendar=buddhist
+uvalue numbers en@calendar=buddhist
+uvalue x en@calendar=buddhist
+uvalue CALENDAR en@calendar=buddhist
+uvalue nosuch en@calendar=buddhist
+uvalue colnumeric en@calendar=buddhist
+uvalue timezone en@calendar=buddhist
+ulanguage uz_Latn
+uscript uz_Latn
+ucountry uz_Latn
+uvariant uz_Latn
+ulanguage xx_YY
+uscript xx_YY
+ucountry xx_YY
+uvariant xx_YY
+ulanguage zh_Hans_CN
+uscript zh_Hans_CN
+ucountry zh_Hans_CN
+uvariant zh_Hans_CN
+ulanguage el_GR
+uscript el_GR
+ucountry el_GR
+uvariant el_GR
+ulanguage ca_ES
+uscript ca_ES
+ucountry ca_ES
+uvariant ca_ES
+ulanguage fr_FR
+uscript fr_FR
+ucountry fr_FR
+uvariant fr_FR
+ulanguage xy-wxyz-wx
+uscript xy-wxyz-wx
+ucountry xy-wxyz-wx
+uvariant xy-wxyz-wx
+ulanguage xy-Latn-wx
+uscript xy-Latn-wx
+ucountry xy-Latn-wx
+uvariant xy-Latn-wx
+ulanguage en-Latn-US
+uscript en-Latn-US
+ucountry en-Latn-US
+uvariant en-Latn-US
+ulanguage zh-Hans-CN
+uscript zh-Hans-CN
+ucountry zh-Hans-CN
+uvariant zh-Hans-CN
+ulanguage zh-Hant
+uscript zh-Hant
+ucountry zh-Hant
+uvariant zh-Hant
+ulanguage sr-Latn-BA
+uscript sr-Latn-BA
+ucountry sr-Latn-BA
+uvariant sr-Latn-BA
+ulanguage en-US
+uscript en-US
+ucountry en-US
+uvariant en-US
+ulanguage de-CH
+uscript de-CH
+ucountry de-CH
+uvariant de-CH
+ulanguage pt-BR
+uscript pt-BR
+ucountry pt-BR
+uvariant pt-BR
+ulanguage es-419
+uscript es-419
+ucountry es-419
+uvariant es-419
+ulanguage uz-Arab-AF
+uscript uz-Arab-AF
+ucountry uz-Arab-AF
+uvariant uz-Arab-AF
+ukeyword calendar
+ukeyword cf
+ukeyword colAlternate
+ukeyword colBackwards
+ukeyword colCaseFirst
+ukeyword colCaseLevel
+ukeyword colNormalization
+ukeyword colNumeric
+ukeyword colReorder
+ukeyword colStrength
+ukeyword collation
+ukeyword currency
+ukeyword d0
+ukeyword dx
+ukeyword em
+ukeyword fw
+ukeyword h0
+ukeyword hc
+ukeyword i0
+ukeyword k0
+ukeyword kv
+ukeyword lb
+ukeyword lw
+ukeyword m0
+ukeyword ms
+ukeyword mu
+ukeyword numbers
+ukeyword rg
+ukeyword s0
+ukeyword sd
+ukeyword ss
+ukeyword t
+ukeyword t0
+ukeyword timezone
+ukeyword va
+ukeyword x
+ukeyword x0
+ukeyword nosuch
+ukeyword efg
+ukeyword CALENDAR

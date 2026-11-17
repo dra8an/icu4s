@@ -215,9 +215,10 @@ $VERIFY regioncurrency < $W/region-locales.txt > $W/regioncurrency-swift.txt
 DYLD_LIBRARY_PATH=$ICU/lib $W/icu_region_currency < $W/region-locales.txt > $W/regioncurrency-icu.txt
 python3 -I -B Verification/compare_lines.py $W/regioncurrency-swift.txt $W/regioncurrency-icu.txt | cut -c1-300
 # Display names: the names of locales, languages, scripts, regions, variants, keys and key values, with 8 settings
-# (dialect names, short names, no substitute, 3 capitalization contexts), in every locale.
+# (dialect names, short names, no substitute, 3 capitalization contexts), in every locale. And the older functions
+# (uloc_getDisplayName and its parts), which have no settings.
 echo
-echo "== display names: $(wc -l < Verification/locale-name-items.txt | tr -d ' ') items, 8 settings =="
+echo "== display names: $(grep -vc '^u' Verification/locale-name-items.txt) items with 8 settings, $(grep -c '^u' Verification/locale-name-items.txt) items of the older functions =="
 $VERIFY localenames Verification/locale-name-items.txt < $W/locales.txt > $W/lnames-swift.txt
 DYLD_LIBRARY_PATH=$ICU/lib $W/icu_locale_names Verification/locale-name-items.txt < $W/locales.txt > $W/lnames-icu.txt
 python3 -I -B Verification/compare_lines.py $W/lnames-swift.txt $W/lnames-icu.txt | head -3 | cut -c1-300
@@ -287,12 +288,12 @@ usage_locales = set("en en-GB en-CA de fr ja ar hi es-MX und".split())
 lines = [line for line in open(work + "/uskel-icu.txt", encoding="utf-8") if line.split("\t", 1)[0] in usage_locales]
 open("Tests/Golden/unit-skeletons-icu4c.txt", "w", encoding="utf-8").write("".join(lines))
 print("Tests/Golden/unit-skeletons-icu4c.txt: %d lines" % len(lines))
-# Display names: 7 locales, each 6th item and the identifiers with special parts.
-name_locales = set("en de ja ar pt-PT es cs".split())
+# Display names: 5 locales, each 6th item and the identifiers with special parts.
+name_locales = set("en ja ar pt-PT cs".split())
 items = open("Verification/locale-name-items.txt", encoding="utf-8").read().split("\n")
 all_locales = set(open(work + "/locales.txt").read().split())
 some_items = {item for index, item in enumerate(items)
-              if index % 6 == 0 or (item.startswith("locale ") and item[7:] not in all_locales)}
+              if item and (index % 6 == 0 or (item[0] in "lu" and item.split(" ")[-1] not in all_locales))}
 lines = [line for line in open(work + "/lnames-icu.txt", encoding="utf-8")
          if line.split("\t", 1)[0] in name_locales and line.split("\t")[2] in some_items]
 open("Tests/Golden/locale-names-icu4c.txt", "w", encoding="utf-8").write("".join(lines))

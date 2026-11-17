@@ -3,6 +3,9 @@
 //   locale <identifier>      the name of a whole locale ("zh-Hant-TW"); ICU4C gets the identifier as it is
 //   language <code>          script <code>      region <code>      variant <code>      key <key>
 //   keyvalue <key> <value>
+// and for the older functions of ICU4C (uloc_getDisplayName and its parts), which have no settings:
+//   uname <identifier>       ulanguage <identifier>      uscript <identifier>      ucountry <identifier>
+//   uvariant <identifier>    ukeyword <keyword>          uvalue <keyword> <identifier>
 // Standard input: one display locale on each line (BCP 47, root is "und").
 // Each line of the output: display locale, settings, item, the name. "NULL": no name.
 // The settings: std, dialect, short, dialect-short, nosub (no code in the place of a name), menu, alone, sentence
@@ -16,6 +19,7 @@
 #include <vector>
 
 #include "unicode/locdspnm.h"
+#include "unicode/uloc.h"
 #include "unicode/unistr.h"
 
 using namespace icu;
@@ -58,7 +62,31 @@ int main(int argc, char **argv) {
                 size_t space = item.find(' ');
                 std::string kind = item.substr(0, space), code = item.substr(space + 1);
                 UnicodeString text;
-                if (kind == "locale") {
+                if (kind[0] == 'u') {
+                    // The older functions: once for each display locale.
+                    if (strcmp(settings.name, "std") != 0) { continue; }
+                    static UChar buffer[1024];
+                    UErrorCode status = U_ZERO_ERROR;
+                    int32_t length = 0;
+                    const char *in = display.getName();
+                    if (kind == "uname") {
+                        length = uloc_getDisplayName(code.c_str(), in, buffer, 1024, &status);
+                    } else if (kind == "ulanguage") {
+                        length = uloc_getDisplayLanguage(code.c_str(), in, buffer, 1024, &status);
+                    } else if (kind == "uscript") {
+                        length = uloc_getDisplayScript(code.c_str(), in, buffer, 1024, &status);
+                    } else if (kind == "ucountry") {
+                        length = uloc_getDisplayCountry(code.c_str(), in, buffer, 1024, &status);
+                    } else if (kind == "uvariant") {
+                        length = uloc_getDisplayVariant(code.c_str(), in, buffer, 1024, &status);
+                    } else if (kind == "ukeyword") {
+                        length = uloc_getDisplayKeyword(code.c_str(), in, buffer, 1024, &status);
+                    } else {
+                        size_t second = code.find(' ');
+                        length = uloc_getDisplayKeywordValue(code.substr(second + 1).c_str(), code.substr(0, second).c_str(), in, buffer, 1024, &status);
+                    }
+                    if (U_FAILURE(status)) { text.setToBogus(); } else { text.setTo(buffer, length); }
+                } else if (kind == "locale") {
                     names->localeDisplayName(code.c_str(), text);
                 } else if (kind == "language") {
                     names->languageDisplayName(code.c_str(), text);

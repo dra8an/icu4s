@@ -80,7 +80,7 @@ The kinds `names/languages`, `names/scripts`, `names/regions` and `names/locales
 
 ## Display names: the texts
 
-`Scripts/verify-icu4c.sh` compares 2,726 items (the name of each of the 960 locales and of 200 identifiers with special parts or unusual forms, of each language, script, region, variant, key and key value that English has a name for, and codes with no name) with 8 settings in the 960 locales: 20,928,000 names. 32 differ, all in `sr-Cyrl-ME`: the name of a currency in the name of a locale ("en-u-cu-usd") is Latin in ICU4C and Cyrillic here, the difference of the currency data that section "Number formatting" describes.
+`Scripts/verify-icu4c.sh` compares 2,726 items (the name of each of the 960 locales and of 200 identifiers with special parts or unusual forms, of each language, script, region, variant, key and key value that English has a name for, and codes with no name) with 8 settings, and 2,428 items of the older functions (`uloc_getDisplayName` and its parts), in the 960 locales: 23,258,880 names. 36 differ, all in `sr-Cyrl-ME`: the name of a currency in the name of a locale ("en-u-cu-usd") is Latin in ICU4C and Cyrillic here, the difference of the currency data that section "Number formatting" describes.
 
 A code of 3 letters in an identifier ("eng-USA") becomes the code of 2 letters by CLDR's aliases; ICU4C has 2 older lists in its code. 2 languages and 52 regions differ (decision 51); `Verification/three_letter_codes.py` prints them. These codes are not in the comparison above.
 

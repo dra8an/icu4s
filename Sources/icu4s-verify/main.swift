@@ -224,9 +224,18 @@ case "localenames":
             names.currencyName = { currencies.displayName(ofCurrencyCode: $0, inLocaleIdentifier: locale) }
             for item in items {
                 // An identifier of a locale can have spaces: it is all that follows "locale ".
-                let parts = item.split(separator: " ", maxSplits: item.hasPrefix("keyvalue ") ? 2 : 1, omittingEmptySubsequences: false).map(String.init)
+                let parts = item.split(separator: " ", maxSplits: item.hasPrefix("keyvalue ") || item.hasPrefix("uvalue ") ? 2 : 1, omittingEmptySubsequences: false).map(String.init)
+                // The older functions have no settings: once for each display locale.
+                if parts[0].hasPrefix("u") && name != "std" { continue }
                 let text: String?
                 switch parts[0] {
+                case "uname": text = names.displayName(ofLocaleIdentifier: parts[1])
+                case "ulanguage": text = names.displayLanguage(ofLocaleIdentifier: parts[1])
+                case "uscript": text = names.displayScript(ofLocaleIdentifier: parts[1])
+                case "ucountry": text = names.displayRegion(ofLocaleIdentifier: parts[1])
+                case "uvariant": text = names.displayVariant(ofLocaleIdentifier: parts[1])
+                case "ukeyword": text = names.displayKeyword(parts[1])
+                case "uvalue": text = names.displayKeywordValue(ofLocaleIdentifier: parts[2], keyword: parts[1])
                 case "locale": text = names.localeDisplayName(parts[1])
                 case "language": text = names.languageDisplayName(parts[1])
                 case "script": text = names.scriptDisplayName(parts[1])

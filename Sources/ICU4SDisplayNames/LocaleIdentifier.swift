@@ -67,16 +67,16 @@ struct LocaleParts {
     static func isLetter(_ byte: UInt8) -> Bool { (byte | 0x20) >= 97 && (byte | 0x20) <= 122 }
     static func isDigit(_ byte: UInt8) -> Bool { byte >= 48 && byte <= 57 }
     static func isSeparator(_ byte: UInt8) -> Bool { byte == 95 || byte == 45 }
-    static func isTerminator(_ byte: UInt8) -> Bool { byte == 0 || byte == 46 || byte == 64 }
+    static func isTerminator(_ byte: UInt8) -> Bool { byte == 46 || byte == 64 }
     static func lower(_ byte: UInt8) -> UInt8 { byte >= 65 && byte <= 90 ? byte + 32 : byte }
     static func upper(_ byte: UInt8) -> UInt8 { byte >= 97 && byte <= 122 ? byte - 32 : byte }
     static func text(_ bytes: some Sequence<UInt8>) -> String { String(decoding: Array(bytes), as: UTF8.self) }
 
-    /// "-u-", "_t_", "-x-": the start of an extension.
+    /// "-u-", "-t-", "-x-": the start of an extension. (With "-" only, as in ICU4C.)
     static func isExtension(_ bytes: Bytes) -> Bool {
         guard bytes.count >= 3 else { return false }
         let first = bytes.startIndex
-        return isSeparator(bytes[first]) && [116, 117, 120].contains(lower(bytes[first + 1])) && isSeparator(bytes[first + 2])
+        return bytes[first] == 45 && [116, 117, 120].contains(lower(bytes[first + 1])) && bytes[first + 2] == 45
     }
 
     /// _hasBCP47Extension: no "@", and a part of one character (the last part does not count, as in ICU4C).
