@@ -174,13 +174,16 @@ public struct Table: Equatable, Sendable {
     static let header = 64
 
     func section() -> [UInt8] {
-        guard Registry.calendarKinds.contains(kind) else { return [] }
         var out = ByteWriter()
-        out.u32(calendars.reduce(0) { $0 | 1 << $1 })
-        out.u32(fallbacks.count)
-        for (group, target) in fallbacks.sorted(by: { $0.key < $1.key }) {
-            out.u16(group)
-            out.u16(target)
+        if Registry.calendarKinds.contains(kind) {
+            out.u32(calendars.reduce(0) { $0 | 1 << $1 })
+            out.u32(fallbacks.count)
+            for (group, target) in fallbacks.sorted(by: { $0.key < $1.key }) {
+                out.u16(group)
+                out.u16(target)
+            }
+        } else if strings.isEmpty {
+            return []
         }
         if !strings.isEmpty {
             var offsets = ByteWriter(), texts = ByteWriter()
@@ -296,14 +299,18 @@ public struct Table: Equatable, Sendable {
             }
         }
         if sectionAt != 0 {
-            let mask = data.u32(sectionAt)
-            calendars = Set((0..<32).filter { mask >> $0 & 1 == 1 })
-            let count = data.u32(sectionAt + 4)
-            for i in 0..<count {
-                fallbacks[data.u16(sectionAt + 8 + 4 * i)] = data.u16(sectionAt + 8 + 4 * i + 2)
+            // Kinds with calendars: the calendars and the fallbacks. Then, for the kinds that have them, the strings.
+            var stringsAt = sectionAt
+            if Registry.calendarKinds.contains(kind) {
+                let mask = data.u32(sectionAt)
+                calendars = Set((0..<32).filter { mask >> $0 & 1 == 1 })
+                let count = data.u32(sectionAt + 4)
+                for i in 0..<count {
+                    fallbacks[data.u16(sectionAt + 8 + 4 * i)] = data.u16(sectionAt + 8 + 4 * i + 2)
+                }
+                stringsAt = sectionAt + 8 + 4 * count
             }
-            let stringsAt = sectionAt + 8 + 4 * count
-            if data.u32(56) > 8 + 4 * count {
+            if sectionAt + data.u32(56) > stringsAt {
                 for i in 0..<data.u32(stringsAt) {
                     let at = stringsAt + 4 + data.u16(stringsAt + 4 + 2 * i)
                     strings.append(String(decoding: data.slice(at + 1, data.u8(at)), as: UTF8.self))

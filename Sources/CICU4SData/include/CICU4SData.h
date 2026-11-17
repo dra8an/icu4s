@@ -16,6 +16,7 @@ extern const uint8_t icu4s_names_regions_v1[];   // names/regions
 extern const uint8_t icu4s_dates_names_v1[];   // dates/names
 extern const uint8_t icu4s_numbers_v1[];   // numbers
 extern const uint8_t icu4s_dates_patterns_v1[];   // dates/patterns
+extern const uint8_t icu4s_zones_rules_v1[];   // zones/rules
 
 // The display names of regions: names/regions.
 typedef struct ICU4S_NAME("ICUDisplayNames") icu4s_display_names { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_display_names;
@@ -28,6 +29,10 @@ static inline icu4s_date_names icu4s_date_names_table(void) ICU4S_NAME("getter:I
 // Date formatting: dates/names, dates/patterns, numbers.
 typedef struct ICU4S_NAME("ICUDateFormat") icu4s_date_format { const uint8_t * _Nonnull names; const uint8_t * _Nonnull patterns; const uint8_t * _Nonnull numbers; const uint8_t * _Nonnull locales; } icu4s_date_format;
 static inline icu4s_date_format icu4s_date_format_tables(void) ICU4S_NAME("getter:ICUDateFormat.tables()") { icu4s_date_format value = { icu4s_dates_names_v1, icu4s_dates_patterns_v1, icu4s_numbers_v1, icu4s_locales_v1 }; return value; }
+
+// Time zones: zones/rules.
+typedef struct ICU4S_NAME("ICUTimeZones") icu4s_time_zones { const uint8_t * _Nonnull rules; const uint8_t * _Nonnull locales; } icu4s_time_zones;
+static inline icu4s_time_zones icu4s_time_zones_table(void) ICU4S_NAME("getter:ICUTimeZones.table()") { icu4s_time_zones value = { icu4s_zones_rules_v1, icu4s_locales_v1 }; return value; }
 
 // The calendars: the values of the key "calendar".
 // A value refers to 2 symbols: the anchor of the calendar in the data, and the function of the library

@@ -25,6 +25,7 @@ c++ -std=c++17 -O2 -o $W/icu_dates Verification/oracle/icu_dates.cpp -I$ICU/incl
 cc -O2 -o $W/icu_regions Verification/oracle/icu_regions.c -I$ICU/include -L$ICU/lib -licuuc -licudata
 c++ -std=c++17 -O2 -o $W/icu_format Verification/oracle/icu_format.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
 c++ -std=c++17 -O2 -o $W/icu_pattern Verification/oracle/icu_pattern.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
+c++ -std=c++17 -O2 -o $W/icu_offsets Verification/oracle/icu_offsets.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
 
 python3 -I -B - "$ICU_DATA" $W <<'PYEND'
 import os, sys
@@ -39,6 +40,7 @@ open(work + "/calendars.txt", "w").write(" ".join(sorted(name for name in tables
 shipped = {cldr.locale_of_file(name[:-4]) for name in os.listdir(data_folder + "/region") if name.endswith(".txt")}
 regions = full.tables["names/regions"]
 codes = sorted(tables.region_text(key) for key in {key for entries in regions.entries.values() for key in entries})
+open(work + "/zones.txt", "w").write("\n".join(full.tables["zones/rules"].strings) + "\n")
 open(work + "/regions-input.txt", "w").write(" ".join(codes) + "\n" + "\n".join(sorted(set(full.locales.parents) & shipped)) + "\n")
 PYEND
 read -r -a CALENDARS < $W/calendars.txt
@@ -80,7 +82,16 @@ for CALENDAR in gregorian iso8601 hebrew persian islamic-umalqura; do
     DYLD_LIBRARY_PATH=$ICU/lib $W/icu_pattern $CALENDAR "$WEEK_PATTERN" $(cat $W/week-instants.txt) < $W/locales.txt > $W/weeks-$CALENDAR-icu.txt
     python3 -I -B Verification/compare_lines.py $W/weeks-$CALENDAR-swift.txt $W/weeks-$CALENDAR-icu.txt
 done
+echo
+echo "== zones/rules: the offset of each zone from UTC, at each hour from 1880 to 2045 =="
+$VERIFY offsets -2840140800 2366841600 3600 < $W/zones.txt > $W/offsets-swift.txt
+DYLD_LIBRARY_PATH=$ICU/lib $W/icu_offsets -2840140800 2366841600 3600 < $W/zones.txt > $W/offsets-icu.txt
+echo "zones: $(wc -l < $W/zones.txt | tr -d ' '). Hours for each zone: 1446384. Changes of the offset that ICU4C finds: $(wc -l < $W/offsets-icu.txt | tr -d ' ')"
+echo "the changes that the library finds: $(cmp -s $W/offsets-swift.txt $W/offsets-icu.txt && echo 'the same, at the same hours, with the same offsets' || echo DIFFERENT)"
 } | tee Verification/results.txt
+# For the tests: some zones, at each third hour.
+printf '%s\n' Europe/Berlin Europe/London America/New_York America/Sao_Paulo Australia/Sydney Australia/Lord_Howe Asia/Kolkata Asia/Kathmandu Asia/Tokyo Asia/Tehran Asia/Gaza Africa/Cairo Africa/Casablanca Pacific/Apia Pacific/Chatham America/St_Johns America/Havana Europe/Dublin Europe/Busingen UTC Etc/GMT+5 US/Pacific Antarctica/Troll | DYLD_LIBRARY_PATH=$ICU/lib $W/icu_offsets -2840140800 2366841600 10800 > Tests/Golden/zone-offsets-icu4c.txt
+echo "Tests/Golden/zone-offsets-icu4c.txt: $(wc -l < Tests/Golden/zone-offsets-icu4c.txt | tr -d ' ') lines"
 
 # The samples for the tests: the output of ICU4C for some locales.
 python3 -I -B - $W "$SAMPLE" <<'PYEND'

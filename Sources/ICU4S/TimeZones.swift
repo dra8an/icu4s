@@ -1,0 +1,179 @@
+// Time zones: the kind "zones/rules". The offset of a zone from UTC at a point in time.
+// The layout of a zone is in DataBuild/kind_zone_rules.py. The rules are those of ICU4C
+// (its classes OlsonTimeZone and SimpleTimeZone), so the offsets are the same.
+
+extension ICUTimeZones: @unchecked @retroactive Sendable {}
+
+/// A time zone, for example "Europe/Berlin".
+public struct ICUTimeZone: Sendable {
+    /// The identifier that the caller asked for.
+    public let identifier: String
+    /// The identifier of the zone that has the rules, when the identifier is an alias: "Europe/Busingen" has the rules of "Europe/Zurich".
+    public let rulesIdentifier: String
+
+    let bytes: Bytes
+    /// The offset of the zone in the table.
+    let at: Int
+
+    private var typeCount: Int { bytes.u8(at + 1) }
+    private var before: Int { bytes.u16(at + 2) }
+    private var middle: Int { bytes.u16(at + 4) }
+    private var after: Int { bytes.u16(at + 6) }
+    private var hasFinalRule: Bool { bytes.u8(at + 8) == 1 }
+    private var types: Int { at + 12 }
+    private var transitions: Int { types + 8 * typeCount }
+    private var transitionCount: Int { before + middle + after }
+    private var typeMap: Int { transitions + 8 * before + 4 * middle + 8 * after }
+    /// After the types of the transitions, at the next multiple of 4 from the start of the zone.
+    private var finalRule: Int { at + (typeMap - at + transitionCount + 3) / 4 * 4 }
+
+    private func signed32(_ offset: Int) -> Int { Int(Int32(truncatingIfNeeded: bytes.u32(offset))) }
+    private func signed64(_ offset: Int) -> Int { Int(Int64(bitPattern: UInt64(bytes.u32(offset)) | UInt64(bytes.u32(offset + 4)) << 32)) }
+
+    /// The time of a transition, in seconds from 1970.
+    private func transition(_ index: Int) -> Int {
+        if index < before { return signed64(transitions + 8 * index) }
+        if index < before + middle { return signed32(transitions + 8 * before + 4 * (index - before)) }
+        return signed64(transitions + 8 * before + 4 * middle + 8 * (index - before - middle))
+    }
+
+    private func type(_ index: Int) -> (standard: Int, daylight: Int) {
+        (signed32(types + 8 * index), signed32(types + 8 * index + 4))
+    }
+
+    /// The offset from UTC at a point in time, in seconds: the standard offset of the zone, and the daylight saving.
+    public func offset(atSecondsSince1970 seconds: Double) -> (standard: Int, daylight: Int) {
+        let time = Int(seconds.rounded(.down))
+        if hasFinalRule {
+            let year = signed32(finalRule + 4)
+            if time >= GregorianCalendar.daysFromCivil(year, 1, 1) * 86_400 { return finalOffset(time) }
+        }
+        // The last transition at or before the time. Before the first one: the first type.
+        var low = 0, high = transitionCount - 1, found = -1
+        while low <= high {
+            let index = (low + high) / 2
+            if transition(index) <= time { found = index; low = index + 1 } else { high = index - 1 }
+        }
+        return type(found < 0 ? 0 : bytes.u8(typeMap + found))
+    }
+
+    /// The whole offset from UTC at a point in time, in seconds.
+    public func totalOffset(atSecondsSince1970 seconds: Double) -> Int {
+        let offset = offset(atSecondsSince1970: seconds)
+        return offset.standard + offset.daylight
+    }
+
+    /// One end of the final rule: a day of a month by a rule, and a time of day.
+    private struct RuleEnd {
+        var month: Int, day: Int, weekday: Int, time: Int, timeMode: Int
+        /// 0 an exact day; 1 the n-th weekday of the month (from the end when the day is below 0);
+        /// 2 the first weekday on or after the day; 3 the last weekday on or before the day.
+        var mode: Int
+
+        init(month: Int, day: Int, weekday: Int, time: Int, timeMode: Int) {
+            self.month = month; self.time = time; self.timeMode = timeMode
+            if weekday == 0 {
+                (self.mode, self.day, self.weekday) = (0, day, 0)
+            } else if weekday > 0 {
+                (self.mode, self.day, self.weekday) = (1, day, weekday)
+            } else if day > 0 {
+                (self.mode, self.day, self.weekday) = (2, day, -weekday)
+            } else {
+                (self.mode, self.day, self.weekday) = (3, -day, -weekday)
+            }
+        }
+
+        /// Compares a time with the rule: below 0 before it, 0 at it, above 0 after it. The month is from 0,
+        /// the day of the week from 1 (Sunday), the time in seconds of the day; `delta` is added to the time first.
+        func compare(month: Int, monthLength: Int, previousMonthLength: Int, day: Int, weekday: Int, seconds: Int, delta: Int) -> Int {
+            var month = month, day = day, weekday = weekday, seconds = seconds + delta
+            while seconds >= 86_400 {
+                seconds -= 86_400
+                day += 1
+                weekday = 1 + weekday % 7
+                if day > monthLength { day = 1; month += 1 }
+            }
+            while seconds < 0 {
+                seconds += 86_400
+                day -= 1
+                weekday = 1 + (weekday + 5) % 7
+                if day < 1 { day = previousMonthLength; month -= 1 }
+            }
+            if month != self.month { return month < self.month ? -1 : 1 }
+            let ruleDay = min(self.day, monthLength)
+            let dayOfRule: Int
+            switch mode {
+            case 0: dayOfRule = ruleDay
+            case 1:
+                if ruleDay > 0 {
+                    dayOfRule = 1 + (ruleDay - 1) * 7 + (7 + self.weekday - (weekday - day + 1)) % 7
+                } else {
+                    dayOfRule = monthLength + (ruleDay + 1) * 7 - (7 + (weekday + monthLength - day) - self.weekday) % 7
+                }
+            case 2: dayOfRule = ruleDay + (49 + self.weekday - ruleDay - weekday + day) % 7
+            default: dayOfRule = ruleDay - (49 - self.weekday + ruleDay + weekday - day) % 7
+            }
+            if day != dayOfRule { return day < dayOfRule ? -1 : 1 }
+            return seconds < time ? -1 : seconds > time ? 1 : 0
+        }
+    }
+
+    /// The offset by the final rule of the zone: a rule for daylight saving that repeats each year.
+    private func finalOffset(_ time: Int) -> (standard: Int, daylight: Int) {
+        let rule = finalRule
+        let raw = signed32(rule)
+        func number(_ index: Int) -> Int { signed32(rule + 8 + 4 * index) }
+        let start = RuleEnd(month: number(0), day: number(1), weekday: number(2), time: number(3), timeMode: number(4))
+        let end = RuleEnd(month: number(5), day: number(6), weekday: number(7), time: number(8), timeMode: number(9))
+        let saving = number(10)
+        // The fields of the time in the standard time of the zone, in the Gregorian calendar.
+        let local = time + raw
+        let days = GregorianCalendar.floorDivide(local, 86_400)
+        let (year, month, day) = GregorianCalendar.gregorianDate(days.quotient)
+        let weekday = GregorianCalendar.floorDivide(days.quotient + 4, 7).remainder + 1
+        func length(_ month: Int) -> Int {   // the month is from 1; 0 is the December before
+            let month = month == 0 ? 12 : month
+            return month == 2 ? (GregorianCalendar.isLeap(year, julian: false) ? 29 : 28) : [4, 6, 9, 11].contains(month) ? 30 : 31
+        }
+        func compare(_ end: RuleEnd, _ delta: Int) -> Int {
+            end.compare(month: month - 1, monthLength: length(month), previousMonthLength: length(month - 1), day: day, weekday: weekday,
+                        seconds: days.remainder, delta: delta)
+        }
+        // Time modes: 0 the wall clock, 1 the standard time, 2 UTC.
+        let southern = start.month > end.month
+        let afterStart = compare(start, start.timeMode == 2 ? -raw : 0) >= 0
+        var beforeEnd = false
+        if southern != afterStart {
+            beforeEnd = compare(end, end.timeMode == 0 ? saving : end.timeMode == 2 ? -raw : 0) < 0
+        }
+        let daylight = (!southern && afterStart && beforeEnd) || (southern && (afterStart || beforeEnd))
+        return (raw, daylight ? saving : 0)
+    }
+}
+
+extension ICUTimeZones {
+    /// A time zone by its identifier, known only at run time. nil when the data does not have the zone.
+    public func zone(identifier: String) -> ICUTimeZone? {
+        let table = TableReader(table: self.rules, locales: self.locales, kind: 5, name: "zones/rules")
+        guard table.section != 0, let root = table.locales.locale("und".utf8) else { return nil }
+        let names = StringList(bytes: table.bytes, at: table.section)
+        guard var index = names.index(of: identifier) else { return nil }
+        // An alias has the index of its zone as text.
+        if let alias = table.reference(locale: root, key: 1 << 16 | index) {
+            guard let target = Int(table.string(alias)) else { return nil }
+            index = target
+        }
+        guard let reference = table.reference(locale: root, key: index) else { return nil }
+        if Recorder.isOn { Recorder.write("key\tzones/rules\tzone\t\(identifier)") }
+        return ICUTimeZone(identifier: identifier, rulesIdentifier: String(decoding: names.string(index), as: UTF8.self),
+                           bytes: table.bytes, at: table.value(reference).at)
+    }
+
+    /// The identifiers of the zones that the data has, aliases too.
+    public var identifiers: [String] {
+        let table = TableReader(table: self.rules, locales: self.locales, kind: 5, name: "zones/rules")
+        guard table.section != 0 else { return [] }
+        let names = StringList(bytes: table.bytes, at: table.section)
+        return (0..<names.count).map { String(decoding: names.string($0), as: UTF8.self) }
+    }
+}

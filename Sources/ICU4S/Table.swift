@@ -83,6 +83,11 @@ struct TableReader: Sendable {
         return String(decoding: UnsafeRawBufferPointer(start: bytes.base + start + 2, count: bytes.u16(start)), as: UTF8.self)
     }
 
+    /// The offset in the table of a value that is bytes, not text, and its length.
+    func value(_ reference: Int) -> (at: Int, count: Int) {
+        (pool + reference + 2, bytes.u16(pool + reference))
+    }
+
     /// The entries of a locale, or nil when the locale has none in this table.
     func entries(_ locale: Int) -> Range<Int>? {
         var low = 0, high = localeCount - 1
@@ -253,12 +258,28 @@ struct CalendarTable: Sendable {
     func index(ofString wanted: String) -> Int? {
         let section = table.section
         guard section != 0, table.sectionLength > 8 + 4 * fallbackCount else { return nil }
-        let strings = section + 8 + 4 * fallbackCount
-        var low = 0, high = table.bytes.u32(strings) - 1
+        return StringList(bytes: table.bytes, at: section + 8 + 4 * fallbackCount).index(of: wanted)
+    }
+}
+
+/// A sorted list of strings in the section of a table: the identifiers of skeletons, or of time zones.
+struct StringList: Sendable {
+    let bytes: Bytes
+    let at: Int
+
+    var count: Int { bytes.u32(at) }
+
+    func string(_ index: Int) -> UnsafeRawBufferPointer {
+        let start = at + 4 + bytes.u16(at + 4 + 2 * index)
+        return UnsafeRawBufferPointer(start: bytes.base + start + 1, count: bytes.u8(start))
+    }
+
+    /// The index of a string, by a binary search on its bytes.
+    func index(of wanted: String) -> Int? {
+        var low = 0, high = count - 1
         while low <= high {
             let middle = (low + high) / 2
-            let at = strings + 4 + table.bytes.u16(strings + 4 + 2 * middle)
-            let candidate = UnsafeRawBufferPointer(start: table.bytes.base + at + 1, count: table.bytes.u8(at))
+            let candidate = string(middle)
             if candidate.elementsEqual(wanted.utf8) { return middle }
             if candidate.lexicographicallyPrecedes(wanted.utf8) { low = middle + 1 } else { high = middle - 1 }
         }

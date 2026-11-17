@@ -25,6 +25,7 @@ from kind_date_names import DateNames         # noqa: E402
 from kind_date_patterns import DatePatterns   # noqa: E402
 from kind_numbers import Numbers              # noqa: E402
 from kind_regions import Regions              # noqa: E402
+from kind_zone_rules import ZoneRules         # noqa: E402
 
 # The registry of the symbols. The app-side tool has the same list (Sources/ICU4SDataKit/Registry.swift).
 LOCALE_LIST_SYMBOL = "icu4s_locales_v1"
@@ -37,6 +38,7 @@ SYMBOLS = {
     "dates/names": "icu4s_dates_names_v1",
     "numbers": "icu4s_numbers_v1",
     "dates/patterns": "icu4s_dates_patterns_v1",
+    "zones/rules": "icu4s_zones_rules_v1",
 }
 # The values that app code names: (Swift type, C type, Swift name of the value, what it is, [(field, kind)]).
 # A value refers to the tables of its kinds and to the list of locales.
@@ -45,13 +47,14 @@ VALUES = [
     ("ICUDateNames", "icu4s_date_names", "table", "The names of months, days, quarters and eras", [("table", "dates/names")]),
     ("ICUDateFormat", "icu4s_date_format", "tables", "Date formatting",
      [("names", "dates/names"), ("patterns", "dates/patterns"), ("numbers", "numbers")]),
+    ("ICUTimeZones", "icu4s_time_zones", "table", "Time zones", [("rules", "zones/rules")]),
 ]
 
 
 def pack(args):
     shipped = set(open(args.locales).read().split())
     locales = tables.LocaleList(cldr.parents_of(args.cldr, shipped))
-    kinds = [Regions(), DateNames(args.cldr), Numbers(args.cldr), DatePatterns()]
+    kinds = [Regions(), DateNames(args.cldr), Numbers(args.cldr), DatePatterns(), ZoneRules()]
     for locale, root in cldr.main_files(args.cldr, shipped):
         for kind in kinds:
             kind.read(locale, root)

@@ -65,6 +65,25 @@ case "pattern":
         }
         print(out, terminator: "")
     }
+case "offsets":
+    // icu4s-verify offsets <first> <last> <step>     standard input: one zone identifier on each line
+    // For each zone: a line for the first point in time, and a line where the offset is not the offset of the point before.
+    let first = Int(arguments[1])!, last = Int(arguments[2])!, step = Int(arguments[3])!
+    while let identifier = readLine() {
+        guard let zone = data.timeZones.zone(identifier: identifier) else { fatalError("the data has no zone \(identifier)") }
+        var out = ""
+        var before: (standard: Int, daylight: Int)? = nil
+        var seconds = first
+        while seconds <= last {
+            let offset = zone.offset(atSecondsSince1970: Double(seconds))
+            if before == nil || before! != offset {
+                out += "\(identifier)\t\(seconds)\t\(offset.standard)\t\(offset.daylight)\n"
+                before = offset
+            }
+            seconds += step
+        }
+        print(out, terminator: "")
+    }
 default:
     print("usage: icu4s-verify dates <calendar>... | regions | format <calendar> <seconds>... | pattern <calendar> <pattern> <seconds>...")
 }

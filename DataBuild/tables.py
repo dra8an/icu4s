@@ -33,7 +33,7 @@ A table (one symbol for each kind, for example icu4s_dates_names_v1):
     offset  size  field
     0       4     magic "I4SK"
     4       2     format version (3)
-    6       2     kind code (1 = names/regions, 2 = dates/names, 3 = numbers, 4 = dates/patterns)
+    6       2     kind code (1 = names/regions, 2 = dates/names, 3 = numbers, 4 = dates/patterns, 5 = zones/rules)
     8       4     length of the table in bytes
     12      4     stamp of the list of locales that the table belongs to
     16      4     number of locales that have entries in this table
@@ -111,6 +111,9 @@ dates/patterns: a key is 32 bits: calendar (8 bits), set (8 bits), item (16 bits
     A string of this kind is the identifier of a skeleton, for example "yMMMd". A skeleton
     with a plural form is "MMMMW|one".
 
+zones/rules: see DataBuild/kind_zone_rules.py. The values are bytes, not text. The section is the list of
+    strings (as in dates/patterns, with nothing before it): the identifiers of the zones.
+
 numbers: a key is 32 bits: numbering system (8 bits), set (8 bits), item (16 bits).
         numbering system   0 for what belongs to the locale and to no system; else see NUMBERING_SYSTEMS
         set 0, system 0    item 0: the default numbering system of the locale, for example "latn"
@@ -135,9 +138,11 @@ LIST_HEADER = 32
 HEADER = 64
 NO_PARENT = 0xFFFF
 
-KIND_CODES = {"names/regions": 1, "dates/names": 2, "numbers": 3, "dates/patterns": 4}
+KIND_CODES = {"names/regions": 1, "dates/names": 2, "numbers": 3, "dates/patterns": 4, "zones/rules": 5}
 KIND_NAMES = {code: name for name, code in KIND_CODES.items()}
-KEY_SIZES = {"names/regions": 2, "dates/names": 4, "numbers": 4, "dates/patterns": 4}
+KEY_SIZES = {"names/regions": 2, "dates/names": 4, "numbers": 4, "dates/patterns": 4, "zones/rules": 4}
+# The kinds whose values are bytes, not text.
+BINARY_KINDS = {"zones/rules"}
 # The kinds whose keys start with a calendar and a set, and that have the fallbacks of root.
 CALENDAR_KINDS = {"dates/names", "dates/patterns"}
 
@@ -293,7 +298,7 @@ class Table:
         self.partial = set()     # the locales of the list whose data in this kind is not complete
         self.calendars = set()   # kinds with calendars: the calendars that the table has in full
         self.fallbacks = {}      # kinds with calendars: group -> group
-        self.strings = []        # dates/patterns: the identifiers of the skeletons
+        self.strings = []        # dates/patterns: the identifiers of the skeletons. zones/rules: of the zones
 
     def direct(self, locales, locale, key):
         """The text of a key in a locale or its parents, and the locale that has it."""
@@ -356,12 +361,14 @@ class Table:
         return result
 
     def section(self):
-        if self.kind not in CALENDAR_KINDS:
+        out = bytearray()
+        if self.kind in CALENDAR_KINDS:
+            mask = sum(1 << code for code in self.calendars)
+            out.extend(struct.pack("<II", mask, len(self.fallbacks)))
+            for group, target in sorted(self.fallbacks.items()):
+                out.extend(struct.pack("<HH", group, target))
+        elif not self.strings:
             return b""
-        mask = sum(1 << code for code in self.calendars)
-        out = bytearray(struct.pack("<II", mask, len(self.fallbacks)))
-        for group, target in sorted(self.fallbacks.items()):
-            out.extend(struct.pack("<HH", group, target))
         if self.strings:
             offsets, texts = bytearray(), bytearray()
             for text in self.strings:
@@ -378,7 +385,7 @@ class Table:
 
         def text_ref(text):
             if text not in placed:
-                data = text.encode("utf-8")
+                data = text if isinstance(text, bytes) else text.encode("utf-8")
                 placed[text] = len(pool)
                 pool.extend(struct.pack("<H", len(data)) + data)
             return placed[text]
@@ -440,7 +447,8 @@ class Table:
 
         def text(ref):
             (length,) = struct.unpack_from("<H", data, pool_at + ref)
-            return data[pool_at + ref + 2:pool_at + ref + 2 + length].decode("utf-8")
+            value = data[pool_at + ref + 2:pool_at + ref + 2 + length]
+            return bytes(value) if KIND_NAMES[kind] in BINARY_KINDS else value.decode("utf-8")
 
         table = Table(KIND_NAMES[kind])
         key_format = "<H" if size == 2 else "<I"
@@ -455,13 +463,15 @@ class Table:
         if bits_at:
             table.partial = {locale for index, locale in enumerate(order) if data[bits_at + index // 8] >> index % 8 & 1}
         if section_at:
-            mask, fallbacks = struct.unpack_from("<II", data, section_at)
-            table.calendars = {code for code in range(32) if mask >> code & 1}
-            for i in range(fallbacks):
-                group, target = struct.unpack_from("<HH", data, section_at + 8 + 4 * i)
-                table.fallbacks[group] = target
-            strings_at = section_at + 8 + 4 * fallbacks
-            if section_length > 8 + 4 * fallbacks:
+            fallbacks, strings_at = 0, section_at
+            if table.kind in CALENDAR_KINDS:
+                mask, fallbacks = struct.unpack_from("<II", data, section_at)
+                table.calendars = {code for code in range(32) if mask >> code & 1}
+                for i in range(fallbacks):
+                    group, target = struct.unpack_from("<HH", data, section_at + 8 + 4 * i)
+                    table.fallbacks[group] = target
+                strings_at = section_at + 8 + 4 * fallbacks
+            if section_at + section_length > strings_at:
                 (count,) = struct.unpack_from("<I", data, strings_at)
                 for i in range(count):
                     (offset,) = struct.unpack_from("<H", data, strings_at + 4 + 2 * i)

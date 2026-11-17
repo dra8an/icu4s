@@ -43,3 +43,9 @@ Each entry: the date, the decision, the reason, and how to change it. The user w
     I first tried to rely on the linker to remove the calendars that an app does not name. That does not work for Swift code: the app kept all of it. Two products are coarser, but they work in every build. *This is one answer to the open question "identifier values or calendar types"; it keeps identifier values.* Inside `ICU4SCalendars` an app still gets all 9 calendars (about 530 KB with symbols).
 
 17. **The eras of the Japanese calendar are a table in the code** (5 eras with their first days, `CalendarSystem.japaneseEras`). They are data of CLDR (`supplementalData.xml`) and should come from the data, so that a new era needs no new code. Not done yet.
+
+18. **The rules of the time zones come from the ICU source**, the file `icu4c/source/data/misc/zoneinfo64.txt` (a copy is in `DataBuild/input`). CLDR has no rules of time zones. The file is the tz database (2026f) as the tool tz2icu of ICU compiled it. *Reason:* the comparison with ICU4C then has the same tz version on both sides. *To change:* write a compiler from the tz database itself; the layout of a zone in the table (`DataBuild/kind_zone_rules.py`) does not depend on where the numbers come from.
+
+19. **The values of the kind `zones/rules` are bytes, not text.** A table can now hold either. The rules of a zone are read in place, as ICU4C reads them: a binary search in the transitions, and after the last one a rule that repeats each year.
+
+20. **1582 has 365 days for the week of the year.** It had 355 (10 days were skipped), but ICU4C counts 365 there, and the week numbers at the end of 1582 follow from it. The code does what ICU4C does.

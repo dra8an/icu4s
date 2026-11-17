@@ -69,6 +69,14 @@ enum GregorianCalendar {
         return (yearOfCycle + cycle * 4 + (month <= 2 ? 1 : 0), month, day)
     }
 
+    /// The days from 1 January 1970 of a date of the Gregorian calendar, for any year. The month is from 1.
+    static func daysFromCivil(_ year: Int, _ month: Int, _ day: Int) -> Int {
+        let y = month <= 2 ? year - 1 : year
+        let (era, yearOfEra) = floorDivide(y, 400)
+        let dayOfYear = (153 * (month + (month > 2 ? -3 : 9)) + 2) / 5 + day - 1
+        return era * 146_097 + yearOfEra * 365 + yearOfEra / 4 - yearOfEra / 100 + dayOfYear - 719_468
+    }
+
     static func isLeap(_ year: Int, julian: Bool) -> Bool {
         year % 4 == 0 && (julian || year % 100 != 0 || year % 400 == 0)
     }

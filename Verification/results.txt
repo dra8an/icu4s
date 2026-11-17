@@ -98,3 +98,7 @@ compared: 195912 (locales: 907). The same: 195912. Different: 0
 
 == the pattern "Y w W e c F D u" in the calendar islamic-umalqura, 232 points in time at the starts and ends of years ==
 compared: 195912 (locales: 907). The same: 195912. Different: 0
+
+== zones/rules: the offset of each zone from UTC, at each hour from 1880 to 2045 ==
+zones: 639. Hours for each zone: 1446384. Changes of the offset that ICU4C finds: 47242
+the changes that the library finds: the same, at the same hours, with the same offsets

@@ -20,7 +20,10 @@ func groups(_ calendars: [String]) -> [Int] {
 
     @Test func fullPack() throws {
         #expect(full.locales.count == 907)
-        #expect(full.kinds == ["names/regions", "dates/names", "numbers", "dates/patterns"])
+        #expect(full.kinds == ["names/regions", "dates/names", "numbers", "dates/patterns", "zones/rules"])
+        // The time zones: 639 identifiers, 359 zones with rules and 280 aliases, all in root. Their values are bytes.
+        #expect(full.tables["zones/rules"]!.strings.count == 639 && full.tables["zones/rules"]!.entries.keys.sorted() == ["und"])
+        #expect(full.tables["zones/rules"]!.entries["und"]!.keys.filter { $0 >> 16 == 0 }.count == 359)
         #expect(full.tables["names/regions"]!.entries.count == 314)
         #expect(full.tables["dates/names"]!.calendars.count == 19)
         // 509 aliases of root, and 3 inheritances: the eras of the Japanese calendar, in 3 widths.
