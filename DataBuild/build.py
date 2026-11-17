@@ -30,6 +30,7 @@ from kind_regions import Regions              # noqa: E402
 LOCALE_LIST_SYMBOL = "icu4s_locales_v1"
 LOCALE_SYMBOL = "icu4s_locale_"
 CALENDAR_SYMBOL = "icu4s_calendar_"
+CALENDAR_FUNCTION = "icu4s_fields_"    # code of the library, not data: the function of a calendar
 # kind -> symbol
 SYMBOLS = {
     "names/regions": "icu4s_names_regions_v1",
@@ -99,12 +100,20 @@ def header(args):
                 "static inline %s %s_%s(void) ICU4S_NAME(\"getter:%s.%s()\") { %s value = { %s, %s }; return value; }" % (
                     c_type, c_type, member, swift_type, member, c_type, symbols, LOCALE_LIST_SYMBOL)]
     out += ["", "// The calendars: the values of the key \"calendar\".",
-            "typedef struct ICU4S_NAME(\"ICUCalendarIdentifier\") icu4s_calendar { const char * _Nonnull identifier; } icu4s_calendar;"]
+            "// A value refers to 2 symbols: the anchor of the calendar in the data, and the function of the library",
+            "// that computes the fields of the calendar. So an app links the code of the calendars that it names, and no other.",
+            "typedef struct icu4s_date_fields { int32_t era, year, extendedYear, month, monthName, day, weekday, dayOfYear, "
+            "hour, minute, second, millisecond, offset, relatedYear; } icu4s_date_fields;",
+            "typedef void (*icu4s_calendar_function)(double secondsSince1970, int32_t offset, icu4s_date_fields * _Nonnull fields);",
+            "typedef struct ICU4S_NAME(\"ICUCalendarIdentifier\") icu4s_calendar { const char * _Nonnull identifier; "
+            "icu4s_calendar_function _Nonnull fields; } icu4s_calendar;"]
     for name in calendars:
         symbol = CALENDAR_SYMBOL + name.replace("-", "_")
+        function = CALENDAR_FUNCTION + name.replace("-", "_")
         out.append("extern const char %s[];" % symbol)
-        out.append("static inline icu4s_calendar %s_value(void) ICU4S_NAME(\"getter:ICUCalendarIdentifier.%s()\") { icu4s_calendar value = { %s }; return value; }"
-                   % (symbol, swift_member(name), symbol))
+        out.append("extern void %s(double, int32_t, icu4s_date_fields * _Nonnull);" % function)
+        out.append("static inline icu4s_calendar %s_value(void) ICU4S_NAME(\"getter:ICUCalendarIdentifier.%s()\") { icu4s_calendar value = { %s, %s }; return value; }"
+                   % (symbol, swift_member(name), symbol, function))
     out += ["", "// The locales.",
             "typedef struct ICU4S_NAME(\"ICULocale\") icu4s_locale { const char * _Nonnull identifier; } icu4s_locale;"]
     for locale in locales:

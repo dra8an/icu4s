@@ -30,45 +30,68 @@ typedef struct ICU4S_NAME("ICUDateFormat") icu4s_date_format { const uint8_t * _
 static inline icu4s_date_format icu4s_date_format_tables(void) ICU4S_NAME("getter:ICUDateFormat.tables()") { icu4s_date_format value = { icu4s_dates_names_v1, icu4s_dates_patterns_v1, icu4s_numbers_v1, icu4s_locales_v1 }; return value; }
 
 // The calendars: the values of the key "calendar".
-typedef struct ICU4S_NAME("ICUCalendarIdentifier") icu4s_calendar { const char * _Nonnull identifier; } icu4s_calendar;
+// A value refers to 2 symbols: the anchor of the calendar in the data, and the function of the library
+// that computes the fields of the calendar. So an app links the code of the calendars that it names, and no other.
+typedef struct icu4s_date_fields { int32_t era, year, extendedYear, month, monthName, day, weekday, dayOfYear, hour, minute, second, millisecond, offset, relatedYear; } icu4s_date_fields;
+typedef void (*icu4s_calendar_function)(double secondsSince1970, int32_t offset, icu4s_date_fields * _Nonnull fields);
+typedef struct ICU4S_NAME("ICUCalendarIdentifier") icu4s_calendar { const char * _Nonnull identifier; icu4s_calendar_function _Nonnull fields; } icu4s_calendar;
 extern const char icu4s_calendar_buddhist[];
-static inline icu4s_calendar icu4s_calendar_buddhist_value(void) ICU4S_NAME("getter:ICUCalendarIdentifier.buddhist()") { icu4s_calendar value = { icu4s_calendar_buddhist }; return value; }
+extern void icu4s_fields_buddhist(double, int32_t, icu4s_date_fields * _Nonnull);
+static inline icu4s_calendar icu4s_calendar_buddhist_value(void) ICU4S_NAME("getter:ICUCalendarIdentifier.buddhist()") { icu4s_calendar value = { icu4s_calendar_buddhist, icu4s_fields_buddhist }; return value; }
 extern const char icu4s_calendar_chinese[];
-static inline icu4s_calendar icu4s_calendar_chinese_value(void) ICU4S_NAME("getter:ICUCalendarIdentifier.chinese()") { icu4s_calendar value = { icu4s_calendar_chinese }; return value; }
+extern void icu4s_fields_chinese(double, int32_t, icu4s_date_fields * _Nonnull);
+static inline icu4s_calendar icu4s_calendar_chinese_value(void) ICU4S_NAME("getter:ICUCalendarIdentifier.chinese()") { icu4s_calendar value = { icu4s_calendar_chinese, icu4s_fields_chinese }; return value; }
 extern const char icu4s_calendar_coptic[];
-static inline icu4s_calendar icu4s_calendar_coptic_value(void) ICU4S_NAME("getter:ICUCalendarIdentifier.coptic()") { icu4s_calendar value = { icu4s_calendar_coptic }; return value; }
+extern void icu4s_fields_coptic(double, int32_t, icu4s_date_fields * _Nonnull);
+static inline icu4s_calendar icu4s_calendar_coptic_value(void) ICU4S_NAME("getter:ICUCalendarIdentifier.coptic()") { icu4s_calendar value = { icu4s_calendar_coptic, icu4s_fields_coptic }; return value; }
 extern const char icu4s_calendar_dangi[];
-static inline icu4s_calendar icu4s_calendar_dangi_value(void) ICU4S_NAME("getter:ICUCalendarIdentifier.dangi()") { icu4s_calendar value = { icu4s_calendar_dangi }; return value; }
+extern void icu4s_fields_dangi(double, int32_t, icu4s_date_fields * _Nonnull);
+static inline icu4s_calendar icu4s_calendar_dangi_value(void) ICU4S_NAME("getter:ICUCalendarIdentifier.dangi()") { icu4s_calendar value = { icu4s_calendar_dangi, icu4s_fields_dangi }; return value; }
 extern const char icu4s_calendar_ethiopic[];
-static inline icu4s_calendar icu4s_calendar_ethiopic_value(void) ICU4S_NAME("getter:ICUCalendarIdentifier.ethiopic()") { icu4s_calendar value = { icu4s_calendar_ethiopic }; return value; }
+extern void icu4s_fields_ethiopic(double, int32_t, icu4s_date_fields * _Nonnull);
+static inline icu4s_calendar icu4s_calendar_ethiopic_value(void) ICU4S_NAME("getter:ICUCalendarIdentifier.ethiopic()") { icu4s_calendar value = { icu4s_calendar_ethiopic, icu4s_fields_ethiopic }; return value; }
 extern const char icu4s_calendar_ethiopic_amete_alem[];
-static inline icu4s_calendar icu4s_calendar_ethiopic_amete_alem_value(void) ICU4S_NAME("getter:ICUCalendarIdentifier.ethiopicAmeteAlem()") { icu4s_calendar value = { icu4s_calendar_ethiopic_amete_alem }; return value; }
+extern void icu4s_fields_ethiopic_amete_alem(double, int32_t, icu4s_date_fields * _Nonnull);
+static inline icu4s_calendar icu4s_calendar_ethiopic_amete_alem_value(void) ICU4S_NAME("getter:ICUCalendarIdentifier.ethiopicAmeteAlem()") { icu4s_calendar value = { icu4s_calendar_ethiopic_amete_alem, icu4s_fields_ethiopic_amete_alem }; return value; }
 extern const char icu4s_calendar_generic[];
-static inline icu4s_calendar icu4s_calendar_generic_value(void) ICU4S_NAME("getter:ICUCalendarIdentifier.generic()") { icu4s_calendar value = { icu4s_calendar_generic }; return value; }
+extern void icu4s_fields_generic(double, int32_t, icu4s_date_fields * _Nonnull);
+static inline icu4s_calendar icu4s_calendar_generic_value(void) ICU4S_NAME("getter:ICUCalendarIdentifier.generic()") { icu4s_calendar value = { icu4s_calendar_generic, icu4s_fields_generic }; return value; }
 extern const char icu4s_calendar_gregorian[];
-static inline icu4s_calendar icu4s_calendar_gregorian_value(void) ICU4S_NAME("getter:ICUCalendarIdentifier.gregorian()") { icu4s_calendar value = { icu4s_calendar_gregorian }; return value; }
+extern void icu4s_fields_gregorian(double, int32_t, icu4s_date_fields * _Nonnull);
+static inline icu4s_calendar icu4s_calendar_gregorian_value(void) ICU4S_NAME("getter:ICUCalendarIdentifier.gregorian()") { icu4s_calendar value = { icu4s_calendar_gregorian, icu4s_fields_gregorian }; return value; }
 extern const char icu4s_calendar_hebrew[];
-static inline icu4s_calendar icu4s_calendar_hebrew_value(void) ICU4S_NAME("getter:ICUCalendarIdentifier.hebrew()") { icu4s_calendar value = { icu4s_calendar_hebrew }; return value; }
+extern void icu4s_fields_hebrew(double, int32_t, icu4s_date_fields * _Nonnull);
+static inline icu4s_calendar icu4s_calendar_hebrew_value(void) ICU4S_NAME("getter:ICUCalendarIdentifier.hebrew()") { icu4s_calendar value = { icu4s_calendar_hebrew, icu4s_fields_hebrew }; return value; }
 extern const char icu4s_calendar_indian[];
-static inline icu4s_calendar icu4s_calendar_indian_value(void) ICU4S_NAME("getter:ICUCalendarIdentifier.indian()") { icu4s_calendar value = { icu4s_calendar_indian }; return value; }
+extern void icu4s_fields_indian(double, int32_t, icu4s_date_fields * _Nonnull);
+static inline icu4s_calendar icu4s_calendar_indian_value(void) ICU4S_NAME("getter:ICUCalendarIdentifier.indian()") { icu4s_calendar value = { icu4s_calendar_indian, icu4s_fields_indian }; return value; }
 extern const char icu4s_calendar_islamic[];
-static inline icu4s_calendar icu4s_calendar_islamic_value(void) ICU4S_NAME("getter:ICUCalendarIdentifier.islamic()") { icu4s_calendar value = { icu4s_calendar_islamic }; return value; }
+extern void icu4s_fields_islamic(double, int32_t, icu4s_date_fields * _Nonnull);
+static inline icu4s_calendar icu4s_calendar_islamic_value(void) ICU4S_NAME("getter:ICUCalendarIdentifier.islamic()") { icu4s_calendar value = { icu4s_calendar_islamic, icu4s_fields_islamic }; return value; }
 extern const char icu4s_calendar_islamic_civil[];
-static inline icu4s_calendar icu4s_calendar_islamic_civil_value(void) ICU4S_NAME("getter:ICUCalendarIdentifier.islamicCivil()") { icu4s_calendar value = { icu4s_calendar_islamic_civil }; return value; }
+extern void icu4s_fields_islamic_civil(double, int32_t, icu4s_date_fields * _Nonnull);
+static inline icu4s_calendar icu4s_calendar_islamic_civil_value(void) ICU4S_NAME("getter:ICUCalendarIdentifier.islamicCivil()") { icu4s_calendar value = { icu4s_calendar_islamic_civil, icu4s_fields_islamic_civil }; return value; }
 extern const char icu4s_calendar_islamic_rgsa[];
-static inline icu4s_calendar icu4s_calendar_islamic_rgsa_value(void) ICU4S_NAME("getter:ICUCalendarIdentifier.islamicRgsa()") { icu4s_calendar value = { icu4s_calendar_islamic_rgsa }; return value; }
+extern void icu4s_fields_islamic_rgsa(double, int32_t, icu4s_date_fields * _Nonnull);
+static inline icu4s_calendar icu4s_calendar_islamic_rgsa_value(void) ICU4S_NAME("getter:ICUCalendarIdentifier.islamicRgsa()") { icu4s_calendar value = { icu4s_calendar_islamic_rgsa, icu4s_fields_islamic_rgsa }; return value; }
 extern const char icu4s_calendar_islamic_tbla[];
-static inline icu4s_calendar icu4s_calendar_islamic_tbla_value(void) ICU4S_NAME("getter:ICUCalendarIdentifier.islamicTbla()") { icu4s_calendar value = { icu4s_calendar_islamic_tbla }; return value; }
+extern void icu4s_fields_islamic_tbla(double, int32_t, icu4s_date_fields * _Nonnull);
+static inline icu4s_calendar icu4s_calendar_islamic_tbla_value(void) ICU4S_NAME("getter:ICUCalendarIdentifier.islamicTbla()") { icu4s_calendar value = { icu4s_calendar_islamic_tbla, icu4s_fields_islamic_tbla }; return value; }
 extern const char icu4s_calendar_islamic_umalqura[];
-static inline icu4s_calendar icu4s_calendar_islamic_umalqura_value(void) ICU4S_NAME("getter:ICUCalendarIdentifier.islamicUmalqura()") { icu4s_calendar value = { icu4s_calendar_islamic_umalqura }; return value; }
+extern void icu4s_fields_islamic_umalqura(double, int32_t, icu4s_date_fields * _Nonnull);
+static inline icu4s_calendar icu4s_calendar_islamic_umalqura_value(void) ICU4S_NAME("getter:ICUCalendarIdentifier.islamicUmalqura()") { icu4s_calendar value = { icu4s_calendar_islamic_umalqura, icu4s_fields_islamic_umalqura }; return value; }
 extern const char icu4s_calendar_iso8601[];
-static inline icu4s_calendar icu4s_calendar_iso8601_value(void) ICU4S_NAME("getter:ICUCalendarIdentifier.iso8601()") { icu4s_calendar value = { icu4s_calendar_iso8601 }; return value; }
+extern void icu4s_fields_iso8601(double, int32_t, icu4s_date_fields * _Nonnull);
+static inline icu4s_calendar icu4s_calendar_iso8601_value(void) ICU4S_NAME("getter:ICUCalendarIdentifier.iso8601()") { icu4s_calendar value = { icu4s_calendar_iso8601, icu4s_fields_iso8601 }; return value; }
 extern const char icu4s_calendar_japanese[];
-static inline icu4s_calendar icu4s_calendar_japanese_value(void) ICU4S_NAME("getter:ICUCalendarIdentifier.japanese()") { icu4s_calendar value = { icu4s_calendar_japanese }; return value; }
+extern void icu4s_fields_japanese(double, int32_t, icu4s_date_fields * _Nonnull);
+static inline icu4s_calendar icu4s_calendar_japanese_value(void) ICU4S_NAME("getter:ICUCalendarIdentifier.japanese()") { icu4s_calendar value = { icu4s_calendar_japanese, icu4s_fields_japanese }; return value; }
 extern const char icu4s_calendar_persian[];
-static inline icu4s_calendar icu4s_calendar_persian_value(void) ICU4S_NAME("getter:ICUCalendarIdentifier.persian()") { icu4s_calendar value = { icu4s_calendar_persian }; return value; }
+extern void icu4s_fields_persian(double, int32_t, icu4s_date_fields * _Nonnull);
+static inline icu4s_calendar icu4s_calendar_persian_value(void) ICU4S_NAME("getter:ICUCalendarIdentifier.persian()") { icu4s_calendar value = { icu4s_calendar_persian, icu4s_fields_persian }; return value; }
 extern const char icu4s_calendar_roc[];
-static inline icu4s_calendar icu4s_calendar_roc_value(void) ICU4S_NAME("getter:ICUCalendarIdentifier.roc()") { icu4s_calendar value = { icu4s_calendar_roc }; return value; }
+extern void icu4s_fields_roc(double, int32_t, icu4s_date_fields * _Nonnull);
+static inline icu4s_calendar icu4s_calendar_roc_value(void) ICU4S_NAME("getter:ICUCalendarIdentifier.roc()") { icu4s_calendar value = { icu4s_calendar_roc, icu4s_fields_roc }; return value; }
 
 // The locales.
 typedef struct ICU4S_NAME("ICULocale") icu4s_locale { const char * _Nonnull identifier; } icu4s_locale;

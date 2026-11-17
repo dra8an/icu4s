@@ -97,7 +97,7 @@ func seconds(_ year: Int, _ month: Int, _ day: Int, _ hour: Int = 0, _ minute: I
 
 @Suite struct DateFormatterTests {
     func formatter(_ date: ICUDateStyle?, _ time: ICUDateStyle?, _ locale: String) throws -> ICUDateFormatter {
-        try #require(full.dateFormat.formatter(date: date, time: time, forCalendarIdentifier: "gregorian", inLocaleIdentifier: locale))
+        try #require(full.dateFormat.formatter(date: date, time: time, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: locale))
     }
 
     @Test func someDates() throws {
@@ -118,17 +118,17 @@ func seconds(_ year: Int, _ month: Int, _ day: Int, _ hour: Int = 0, _ minute: I
     }
 
     @Test func aPattern() throws {
-        let english = try #require(full.dateFormat.formatter(pattern: "G yy yyyy MMMMM LLL d dd D E EEEE EEEEE EEEEEE ccc Q QQQ QQQQ a aaaaa h hh H K k m s SSS SSSSS A 'at' ''", forCalendarIdentifier: "gregorian", inLocaleIdentifier: "en"))
+        let english = try #require(full.dateFormat.formatter(pattern: "G yy yyyy MMMMM LLL d dd D E EEEE EEEEE EEEEEE ccc Q QQQ QQQQ a aaaaa h hh H K k m s SSS SSSSS A 'at' ''", calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: "en"))
         #expect(english.format(secondsSince1970: seconds(2024, 2, 9, 0, 5, 7) + 0.25) == "AD 24 2024 F Feb 9 09 40 Fri Friday F Fr Fri 1 Q1 1st quarter AM a 12 12 0 0 24 5 7 250 25000 307250 at '")
         #expect(english.unsupportedFields.isEmpty)
-        let zone = try #require(full.dateFormat.formatter(pattern: "H z", forCalendarIdentifier: "gregorian", inLocaleIdentifier: "en"))
+        let zone = try #require(full.dateFormat.formatter(pattern: "H z", calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: "en"))
         #expect(zone.unsupportedFields == ["z"] && zone.format(secondsSince1970: 0) == "0 ")
     }
 
     /// The pattern letters b (noon) and B (the day period of the hour, by the rule of the locale).
     @Test func dayPeriods() {
         func text(_ pattern: String, _ locale: String, _ hour: Int, _ minute: Int = 0) -> String {
-            full.dateFormat.formatter(pattern: pattern, forCalendarIdentifier: "gregorian", inLocaleIdentifier: locale)!.format(secondsSince1970: seconds(2024, 1, 5, hour, minute))
+            full.dateFormat.formatter(pattern: pattern, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: locale)!.format(secondsSince1970: seconds(2024, 1, 5, hour, minute))
         }
         #expect(text("h:mm b", "en", 12) == "12:00 noon" && text("h:mm b", "en", 12, 30) == "12:30 PM" && text("h:mm b", "en", 0) == "12:00 AM")
         // With no minutes in the pattern, 12:30 is shown as 12, so it is "noon".
@@ -143,15 +143,15 @@ func seconds(_ year: Int, _ month: Int, _ day: Int, _ hour: Int = 0, _ minute: I
     }
 
     @Test func calendarsWithNoFieldsYet() {
-        #expect(full.dateFormat.formatter(date: .full, forCalendarIdentifier: "chinese", inLocaleIdentifier: "zh") == nil)
-        #expect(full.dateFormat.formatter(date: .full, forCalendarIdentifier: "islamic", inLocaleIdentifier: "ar") == nil)
-        #expect(full.dateFormat.formatter(date: .full, forCalendarIdentifier: "martian", inLocaleIdentifier: "ja") == nil)
+        #expect(full.dateFormat.formatter(date: .full, calendarIdentifier: "chinese", among: allCalendars, inLocaleIdentifier: "zh") == nil)
+        #expect(full.dateFormat.formatter(date: .full, calendarIdentifier: "islamic", among: allCalendars, inLocaleIdentifier: "ar") == nil)
+        #expect(full.dateFormat.formatter(date: .full, calendarIdentifier: "martian", among: allCalendars, inLocaleIdentifier: "ja") == nil)
     }
 
     /// The calendars that ICU4C builds on its Gregorian calendar.
     @Test func gregorianBasedCalendars() throws {
         func text(_ calendar: String, _ locale: String, _ style: ICUDateStyle, _ when: Double) throws -> String {
-            try #require(full.dateFormat.formatter(date: style, forCalendarIdentifier: calendar, inLocaleIdentifier: locale)).format(secondsSince1970: when)
+            try #require(full.dateFormat.formatter(date: style, calendarIdentifier: calendar, among: allCalendars, inLocaleIdentifier: locale)).format(secondsSince1970: when)
         }
         let day = seconds(2024, 1, 5)
         #expect(try text("buddhist", "th", .long, day) == "5 มกราคม 2567")
@@ -166,14 +166,15 @@ func seconds(_ year: Int, _ month: Int, _ day: Int, _ hour: Int = 0, _ minute: I
         #expect(try text("japanese", "en", .medium, seconds(1989, 1, 7)) == "Jan 7, 64 Shōwa")
         // Before the era Meiji, the Japanese calendar has the eras of the Gregorian calendar.
         #expect(try text("japanese", "en", .medium, seconds(1868, 1, 1)) == "Jan 1, 1868 AD")
-        #expect(CalendarSystem.fields(calendar: "japanese", secondsSince1970: seconds(1868, 10, 23), offset: 0).era == 232)
-        #expect(CalendarSystem.fields(calendar: "japanese", secondsSince1970: seconds(1868, 10, 22), offset: 0).era == 1)
+        let japanese = allCalendars.first { String(cString: $0.identifier) == "japanese" }!
+        #expect(japanese.fields(secondsSince1970: seconds(1868, 10, 23), offset: 0)?.era == 232)
+        #expect(japanese.fields(secondsSince1970: seconds(1868, 10, 22), offset: 0)?.era == 1)
     }
 
     /// The calendars of the calendar modules.
     @Test func otherCalendars() throws {
         func text(_ calendar: String, _ locale: String, _ style: ICUDateStyle, _ when: Double) throws -> String {
-            try #require(full.dateFormat.formatter(date: style, forCalendarIdentifier: calendar, inLocaleIdentifier: locale)).format(secondsSince1970: when)
+            try #require(full.dateFormat.formatter(date: style, calendarIdentifier: calendar, among: allCalendars, inLocaleIdentifier: locale)).format(secondsSince1970: when)
         }
         // The expected texts are what ICU4C 80 gives.
         let day = seconds(2024, 1, 5)
@@ -204,7 +205,7 @@ func seconds(_ year: Int, _ month: Int, _ day: Int, _ hour: Int = 0, _ minute: I
             let key = "\(fields[0]) \(fields[1]) \(fields[2])"
             if cache[key] == nil {
                 let style = ICUDateStyle(rawValue: Int(fields[2].dropFirst())!)!
-                cache[key] = try #require(full.dateFormat.formatter(date: style, forCalendarIdentifier: String(fields[1]), inLocaleIdentifier: String(fields[0])))
+                cache[key] = try #require(full.dateFormat.formatter(date: style, calendarIdentifier: String(fields[1]), among: allCalendars, inLocaleIdentifier: String(fields[0])))
             }
             if cache[key]!.format(secondsSince1970: Double(fields[3])!) == fields[4] { same += 1 } else { different["\(fields[0]) \(fields[1])", default: 0] += 1 }
         }

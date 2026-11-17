@@ -71,3 +71,15 @@ tool work/MixedApp update > /dev/null
 cp Examples/DemoApp/Sources/DemoAppICUData/dates_names.c work/MixedApp/Sources/DemoAppICUData/dates_names.c
 (cd work/MixedApp && swift build 2>&1 | plain | grep -E 'error' | head -3)
 echo "the debug build says: $(work/MixedApp/.build/debug/DemoApp 2>&1 | grep -o 'Precondition failed.*' | head -1)"
+
+echo; echo "== 7. An app that names a calendar of the product ICU4SCalendars =="
+copy_app HebrewApp
+echo 'show(ICUDateFormat.tables.formatter(date: .full, calendar: .hebrew, in: .de))' >> work/HebrewApp/Sources/DemoApp/main.swift
+tool work/HebrewApp update | grep -E '^  [+~]|in total'
+echo "-- without the product: the function of the calendar is missing"
+build work/HebrewApp
+echo "-- with the product in the dependencies of the app"
+sed -i '' 's|dependencies: \[.product(name: "ICU4S", package: "icu4s"), "DemoAppICUData"\]|dependencies: [.product(name: "ICU4S", package: "icu4s"), .product(name: "ICU4SCalendars", package: "icu4s"), "DemoAppICUData"]|' work/HebrewApp/Package.swift
+build work/HebrewApp
+work/HebrewApp/.build/release/DemoApp | tail -1
+echo "the app: $(stat -f%z work/HebrewApp/.build/release/DemoApp) bytes"

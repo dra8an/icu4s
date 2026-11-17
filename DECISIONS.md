@@ -34,6 +34,12 @@ Each entry: the date, the decision, the reason, and how to change it. The user w
 
 15. **The Gregorian, ISO 8601, Buddhist, ROC and Japanese calendars are not from those modules.** ICU4C builds these 5 on its Gregorian calendar with the Julian calendar before 1582; the modules use the Gregorian calendar for all time. To give the dates of ICU4C, `ICU4S` has its own small Gregorian calendar and builds the other 4 on it.
 
-16. **Every app that formats dates links the code of all calendars** (the choice of a calendar is by its identifier, at run time). The data is cut by calendar; the code is not. This is the open question "identifier values or calendar types" of the design: with calendar types, an app would link only the calendars that it names. I did not decide it; the measured cost is in `Verification/example.txt` (the size of the example app).
+16. **The code of a calendar is in an app only when the app asks for it.** First every app with a date linked the code of all calendars: the example app grew from 237 KB to 791 KB, with 43 KB of data. Now:
+    - A calendar value (`.hebrew`) refers to 2 symbols: the anchor of the calendar in the data, and the function of the library that computes its fields (`icu4s_fields_hebrew`).
+    - The library `ICU4S` has the functions of the calendars that are built on the Gregorian calendar (Gregorian, ISO 8601, Buddhist, ROC, Japanese). The functions of the other calendars are in a second product, `ICU4SCalendars`. An app that names `.hebrew` and does not add that product does not link, and the linker names `_icu4s_fields_hebrew`.
+    - A calendar that is known only at run time is chosen from calendars that the code names: `formatter(date:calendarIdentifier:among: [.gregorian, .japanese], ...)`. So no code of the library refers to all calendars.
+    - The example app is 265 KB again (194 KB without symbols).
+    
+    I first tried to rely on the linker to remove the calendars that an app does not name. That does not work for Swift code: the app kept all of it. Two products are coarser, but they work in every build. *This is one answer to the open question "identifier values or calendar types"; it keeps identifier values.* Inside `ICU4SCalendars` an app still gets all 9 calendars (about 530 KB with symbols).
 
 17. **The eras of the Japanese calendar are a table in the code** (5 eras with their first days, `CalendarSystem.japaneseEras`). They are data of CLDR (`supplementalData.xml`) and should come from the data, so that a new era needs no new code. Not done yet.

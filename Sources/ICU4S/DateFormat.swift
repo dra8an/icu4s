@@ -97,6 +97,8 @@ public struct ICUDateFormatter: Sendable {
     let items: [PatternItem]
     let names: CalendarNames
     let digits: Digits
+    /// The function of the calendar: the fields of a point in time.
+    let calendarFunction: icu4s_calendar_function
     /// The numbering systems that CLDR gives for single fields of the pattern, for example the months of Hawaiian in roman numerals.
     let fieldDigits: [UInt8: Digits]
 
@@ -109,7 +111,8 @@ public struct ICUDateFormatter: Sendable {
     static let supported = Set("GyurMLdDEcQqabBhHKkmsSA".utf8)
     static let dateLetters = Set("GyYuUrQqMLlwWdDFgEec".utf8)
 
-    init(pattern: String, names: CalendarNames, digits: Digits, fieldDigits: [UInt8: Digits] = [:], isComplete: Bool) {
+    init(pattern: String, names: CalendarNames, digits: Digits, fieldDigits: [UInt8: Digits] = [:], calendarFunction: @escaping icu4s_calendar_function, isComplete: Bool) {
+        self.calendarFunction = calendarFunction
         self.pattern = pattern
         self.calendar = names.calendar
         self.requestedLocale = names.requestedLocale
@@ -155,7 +158,9 @@ public struct ICUDateFormatter: Sendable {
 
     /// The text of a point in time: seconds from 1 January 1970 UTC, shown at an offset from UTC in seconds.
     public func format(secondsSince1970: Double, offsetFromUTC: Int = 0) -> String {
-        format(CalendarSystem.fields(calendar: calendar, secondsSince1970: secondsSince1970, offset: offsetFromUTC))
+        var fields = icu4s_date_fields()
+        calendarFunction(secondsSince1970, Int32(offsetFromUTC), &fields)
+        return format(ICUDateFields(fields))
     }
 
     public func format(_ fields: ICUDateFields) -> String {
@@ -254,60 +259,67 @@ public struct ICUDateFormatter: Sendable {
 
 extension ICUDateFormat {
     // The public functions below all call `resolve`, which is internal. So the object files of an
-    // app show which of them the app uses. The manifest tool reads that: a function that takes an
-    // identifier at run time needs a list of the locales or calendars to ship.
+    // app show which of them the app uses. The manifest tool reads that: a function that takes a
+    // locale identifier at run time needs a list of the locales to ship.
+    //
+    // A calendar is always a value that the code names (`.gregorian`): the value brings the code of
+    // the calendar into the app. For a calendar that is known only at run time, the app gives the
+    // calendars to choose from (`among: [.gregorian, .japanese]`); these are the calendars that ship.
 
     /// A formatter for a date style, a time style, or both, with a calendar and a locale that the code names.
     public func formatter(date: ICUDateStyle? = nil, time: ICUDateStyle? = nil, calendar: ICUCalendarIdentifier, in locale: ICULocale) -> ICUDateFormatter {
-        named(date, time, calendar, String(cString: locale.identifier))
+        named(date, time, nil, calendar, String(cString: locale.identifier))
     }
 
     /// A formatter with a calendar that the code names, in a locale that is known only at run time.
     public func formatter(date: ICUDateStyle? = nil, time: ICUDateStyle? = nil, calendar: ICUCalendarIdentifier, inLocaleIdentifier identifier: String) -> ICUDateFormatter {
-        named(date, time, calendar, identifier)
+        named(date, time, nil, calendar, identifier)
     }
 
-    /// A formatter with a calendar that is known only at run time. The result is nil when the data does not have the calendar.
-    public func formatter(date: ICUDateStyle? = nil, time: ICUDateStyle? = nil, forCalendarIdentifier calendar: String, in locale: ICULocale) -> ICUDateFormatter? {
-        resolve(date, time, nil, calendar, String(cString: locale.identifier))
+    /// A formatter with a calendar that is known only at run time, one of the calendars that the code names.
+    /// The result is nil when the identifier is none of them.
+    public func formatter(date: ICUDateStyle? = nil, time: ICUDateStyle? = nil, calendarIdentifier: String, among calendars: [ICUCalendarIdentifier], in locale: ICULocale) -> ICUDateFormatter? {
+        chosen(calendarIdentifier, calendars).flatMap { resolve(date, time, nil, $0, String(cString: locale.identifier)) }
     }
 
-    /// A formatter with a calendar and a locale that are known only at run time. The result is nil when the data does not have the calendar.
-    public func formatter(date: ICUDateStyle? = nil, time: ICUDateStyle? = nil, forCalendarIdentifier calendar: String, inLocaleIdentifier identifier: String) -> ICUDateFormatter? {
-        resolve(date, time, nil, calendar, identifier)
+    /// A formatter with a calendar and a locale that are known only at run time. The calendar is one of the
+    /// calendars that the code names. The result is nil when the identifier is none of them.
+    public func formatter(date: ICUDateStyle? = nil, time: ICUDateStyle? = nil, calendarIdentifier: String, among calendars: [ICUCalendarIdentifier], inLocaleIdentifier identifier: String) -> ICUDateFormatter? {
+        chosen(calendarIdentifier, calendars).flatMap { resolve(date, time, nil, $0, identifier) }
     }
 
     /// A formatter for a pattern in the syntax of CLDR, for example "d MMM y".
     public func formatter(pattern: String, calendar: ICUCalendarIdentifier, inLocaleIdentifier identifier: String) -> ICUDateFormatter {
-        guard let formatter = resolve(nil, nil, pattern, String(cString: calendar.identifier), identifier) else {
-            preconditionFailure("the data tables for date formatting do not have the calendar \(String(cString: calendar.identifier))")
-        }
-        return formatter
+        named(nil, nil, pattern, calendar, identifier)
     }
 
-    /// A formatter for a pattern, with a calendar and a locale that are known only at run time.
-    public func formatter(pattern: String, forCalendarIdentifier calendar: String, inLocaleIdentifier identifier: String) -> ICUDateFormatter? {
-        resolve(nil, nil, pattern, calendar, identifier)
+    /// A formatter for a pattern, with a calendar that is known only at run time, one of the calendars that the code names.
+    public func formatter(pattern: String, calendarIdentifier: String, among calendars: [ICUCalendarIdentifier], inLocaleIdentifier identifier: String) -> ICUDateFormatter? {
+        chosen(calendarIdentifier, calendars).flatMap { resolve(nil, nil, pattern, $0, identifier) }
     }
 
-    func named(_ date: ICUDateStyle?, _ time: ICUDateStyle?, _ calendar: ICUCalendarIdentifier, _ locale: String) -> ICUDateFormatter {
-        let name = String(cString: calendar.identifier)
-        guard let formatter = resolve(date, time, nil, name, locale) else {
+    func chosen(_ identifier: String, _ calendars: [ICUCalendarIdentifier]) -> ICUCalendarIdentifier? {
+        let wanted = identifier.lowercased()
+        return calendars.first { String(cString: $0.identifier) == wanted }
+    }
+
+    func named(_ date: ICUDateStyle?, _ time: ICUDateStyle?, _ pattern: String?, _ calendar: ICUCalendarIdentifier, _ locale: String) -> ICUDateFormatter {
+        guard let formatter = resolve(date, time, pattern, calendar, locale) else {
             // The app linked the anchor of the calendar, so its data target says that it has the calendar.
-            preconditionFailure("the data tables for date formatting do not have the calendar \(name)")
+            preconditionFailure("date formatting has no data or no code for the calendar \(String(cString: calendar.identifier))")
         }
         return formatter
     }
 
-    func resolve(_ date: ICUDateStyle?, _ time: ICUDateStyle?, _ rawPattern: String?, _ calendar: String, _ locale: String) -> ICUDateFormatter? {
+    func resolve(_ date: ICUDateStyle?, _ time: ICUDateStyle?, _ rawPattern: String?, _ calendar: ICUCalendarIdentifier, _ locale: String) -> ICUDateFormatter? {
         let namesTable = TableReader(table: self.names, locales: self.locales, kind: 2, name: "dates/names")
         let patternsTable = TableReader(table: self.patterns, locales: self.locales, kind: 4, name: "dates/patterns")
         let numbersTable = TableReader(table: self.numbers, locales: self.locales, kind: 3, name: "numbers")
-        guard let names = CalendarNames(table: namesTable, calendar: calendar, locale: locale) else { return nil }
+        guard let names = CalendarNames(table: namesTable, calendar: String(cString: calendar.identifier), locale: locale) else { return nil }
         let patterns = CalendarTable(table: patternsTable)
         guard patterns.has(calendar: names.calendarCode) else { return nil }
-        // Not every calendar has its fields in this version.
-        guard CalendarSystem.supported.contains(names.calendar) else { return nil }
+        // Not every calendar has its code in this version.
+        guard calendar.fields(secondsSince1970: 0, offset: 0) != nil else { return nil }
         let place = LocaleStart(table: patternsTable, kind: "dates/patterns", identifier: locale)
         let numbersPlace = LocaleStart(table: numbersTable, kind: "numbers", identifier: locale)
         if Recorder.isOn { Recorder.write("key\tdates/patterns\tcalendar\t\(names.calendar)") }
@@ -341,6 +353,6 @@ extension ICUDateFormat {
             pattern = ""
         }
         return ICUDateFormatter(pattern: pattern, names: names, digits: numbers.defaultDigits(from: numbersPlace.start), fieldDigits: fieldDigits,
-                                isComplete: names.isComplete && place.isComplete && numbersPlace.isComplete)
+                                calendarFunction: calendar.fields, isComplete: names.isComplete && place.isComplete && numbersPlace.isComplete)
     }
 }

@@ -6,6 +6,8 @@ public enum Registry {
     public static let localeListSymbol = "icu4s_locales_v1"
     public static let localeSymbolPrefix = "icu4s_locale_"
     public static let calendarSymbolPrefix = "icu4s_calendar_"
+    /// The functions of the calendars. They are code of the library, not data: the tool passes over them.
+    public static let calendarFunctionPrefix = "icu4s_fields_"
 
     public static let kindCodes: [String: Int] = ["names/regions": 1, "dates/names": 2, "numbers": 3, "dates/patterns": 4]
     public static let kindNames: [Int: String] = Dictionary(uniqueKeysWithValues: kindCodes.map { ($1, $0) })

@@ -159,6 +159,7 @@ public struct Tool {
         var calendars: Set<String> = []
         for name in symbols.sorted(by: byBytes) {
             if name == Registry.localeListSymbol { continue }   // every kind refers to the list of locales
+            if name.hasPrefix(Registry.calendarFunctionPrefix) { continue }   // code of the library, not data
             if let kind = Registry.symbolKinds[name] {
                 try result.add(source: "code", kind: kind)
             } else if name.hasPrefix(Registry.localeSymbolPrefix) {

@@ -8,6 +8,7 @@ let package = Package(
     platforms: [.macOS(.v15)],
     products: [
         .library(name: "ICU4S", targets: ["ICU4S"]),
+        .library(name: "ICU4SCalendars", targets: ["ICU4SCalendars"]),
         .executable(name: "icu4s-data", targets: ["icu4s-data"]),
         .plugin(name: "ICUDataCommand", targets: ["ICUDataCommand"]),
     ],
@@ -19,9 +20,15 @@ let package = Package(
         .target(name: "CalendarSimple", dependencies: ["CalendarCore"], path: "Sources/Calendars/CalendarSimple"),
         .target(name: "CalendarComplex", dependencies: ["CalendarCore", "CalendarSimple"], path: "Sources/Calendars/CalendarComplex"),
         .target(name: "AstronomicalEngine", dependencies: ["CalendarCore"], path: "Sources/Calendars/AstronomicalEngine"),
-        .target(name: "CalendarAstronomical", dependencies: ["CalendarCore", "CalendarSimple", "AstronomicalEngine"], path: "Sources/Calendars/CalendarAstronomical"),
-        // The library.
-        .target(name: "ICU4S", dependencies: ["CICU4SData", "CalendarCore", "CalendarSimple", "CalendarComplex", "CalendarAstronomical"]),
+        // The folder CalendarAstronomical of icu-swift is 2 targets here: the Islamic calendars need no astronomy.
+        .target(name: "CalendarIslamic", dependencies: ["CalendarCore", "CalendarSimple"], path: "Sources/Calendars/CalendarAstronomical",
+                sources: ["IslamicTabular.swift", "IslamicUmmAlQura.swift", "IslamicAstronomical.swift"]),
+        .target(name: "CalendarAstronomical", dependencies: ["CalendarCore", "CalendarSimple", "AstronomicalEngine"], path: "Sources/Calendars/CalendarAstronomical",
+                sources: ["ChineseCalendar.swift", "PackedChineseYear.swift"]),
+        // The library. It has the calendars that are built on the Gregorian calendar.
+        .target(name: "ICU4S", dependencies: ["CICU4SData"]),
+        // The functions of the other calendars. An app adds this product when it names one of them.
+        .target(name: "ICU4SCalendars", dependencies: ["ICU4S", "CICU4SData", "CalendarCore", "CalendarComplex", "CalendarIslamic"]),
         // The data set format, the cut and the manifest: what the tool and the tests share.
         .target(name: "ICU4SDataKit"),
         // The tool of an app developer: update, check, emit.
@@ -35,7 +42,7 @@ let package = Package(
             dependencies: ["icu4s-data"]
         ),
         // For tests and for the comparison with ICU4C: the library on a data set that is loaded at run time.
-        .target(name: "ICU4STestSupport", dependencies: ["ICU4S", "ICU4SDataKit"]),
+        .target(name: "ICU4STestSupport", dependencies: ["ICU4S", "ICU4SCalendars", "ICU4SDataKit"]),
         // Prints what the library gives, in the form of the ICU4C programs of Verification/oracle.
         .executableTarget(name: "icu4s-verify", dependencies: ["ICU4S", "ICU4STestSupport"]),
         .testTarget(name: "ICU4SDataKitTests", dependencies: ["ICU4SDataKit"]),

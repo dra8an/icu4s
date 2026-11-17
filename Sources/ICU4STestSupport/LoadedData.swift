@@ -43,6 +43,21 @@ public final class LoadedData: @unchecked Sendable {
     }
 }
 
+/// Every calendar, as a value: for tests and for the comparison with ICU4C, where the data is not linked.
+/// An app writes `.gregorian`; that needs the anchor of the calendar in the linked data.
+public let allCalendars: [ICUCalendarIdentifier] = {
+    let functions: [(String, icu4s_calendar_function)] = [
+        ("gregorian", icu4s_fields_gregorian), ("iso8601", icu4s_fields_iso8601), ("generic", icu4s_fields_generic),
+        ("buddhist", icu4s_fields_buddhist), ("roc", icu4s_fields_roc), ("japanese", icu4s_fields_japanese),
+        ("coptic", icu4s_fields_coptic), ("ethiopic", icu4s_fields_ethiopic), ("ethiopic-amete-alem", icu4s_fields_ethiopic_amete_alem),
+        ("indian", icu4s_fields_indian), ("persian", icu4s_fields_persian), ("hebrew", icu4s_fields_hebrew),
+        ("islamic-civil", icu4s_fields_islamic_civil), ("islamic-tbla", icu4s_fields_islamic_tbla),
+        ("islamic-umalqura", icu4s_fields_islamic_umalqura), ("islamic", icu4s_fields_islamic),
+        ("islamic-rgsa", icu4s_fields_islamic_rgsa), ("chinese", icu4s_fields_chinese), ("dangi", icu4s_fields_dangi),
+    ]
+    return functions.map { ICUCalendarIdentifier(identifier: UnsafePointer(strdup($0.0)!), fields: $0.1) }
+}()
+
 /// The names of the sets of date names, as the ICU4C programs print them.
 public enum DateNameSets {
     public static let types = ["months", "days", "quarters", "eras", "dayPeriods"]

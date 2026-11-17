@@ -38,7 +38,7 @@ es-AR regions: Alemania, Japón, Estados Unidos   [the data is not complete for 
 es-AR date: viernes, 5 de enero de 2024, 9:07 a.m.   [the data is not complete for this locale]
 fr regions: (DE), (JP), (US)   [the data is not complete for this locale, used: und]
 fr date: 2024 M01 5, Fri 09:07   [the data is not complete for this locale]
-the app: 790968 bytes
+the app: 265000 bytes
 icu-data.manifest.json is what the app needs now.
 exit code: 0
 
@@ -106,3 +106,16 @@ exit code: 0
 
 == 6. A table that is not of the same data set as the list of locales ==
 the debug build says: Precondition failed: the data table dates/names and the list of locales are of 2 different data sets
+
+== 7. An app that names a calendar of the product ICU4SCalendars ==
+  + calendar hebrew (kind dates/names)
+  + calendar hebrew (kind dates/patterns)
+data: in total          48,502 bytes
+-- without the product: the function of the calendar is missing
+Undefined symbols for architecture arm64:
+  "_icu4s_fields_hebrew", referenced from:
+error: Build failed
+-- with the product in the dependencies of the app
+Build complete!
+de date: Freitag, 24. Tevet 5784 AM
+the app: 654408 bytes

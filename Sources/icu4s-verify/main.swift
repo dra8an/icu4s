@@ -40,7 +40,7 @@ case "format":
         var out = ""
         for date in dates {
             for time in times where date != nil || time != nil {
-                guard let formatter = data.dateFormat.formatter(date: date, time: time, forCalendarIdentifier: calendar, inLocaleIdentifier: locale) else {
+                guard let formatter = data.dateFormat.formatter(date: date, time: time, calendarIdentifier: calendar, among: allCalendars, inLocaleIdentifier: locale) else {
                     fatalError("no formatter for the calendar \(calendar)")
                 }
                 let styles = (date.map { "d\($0.rawValue)" } ?? "") + (time.map { "t\($0.rawValue)" } ?? "")

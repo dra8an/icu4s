@@ -30,6 +30,8 @@ swift build
 
 `update` compiles the app, reads which kinds, calendars and locales the code names, adds the localizations of the app and the file `icu-data.json`, writes `icu-data.manifest.json`, and writes the data. `check` does the same with no change of a file, for CI. Both are also a SwiftPM command: `swift package --allow-writing-to-package-directory icu-data update`.
 
+The library `ICU4S` has the calendars that are built on the Gregorian calendar (Gregorian, ISO 8601, Buddhist, ROC, Japanese). An app that names another calendar (`.hebrew`, `.persian`, `.islamic_umalqura`, ...) adds the product `ICU4SCalendars` to its dependencies.
+
 Code that names a locale or a calendar that the data does not have does not link. `Verification/example.txt` shows each case.
 
 ## The parts
@@ -37,6 +39,8 @@ Code that names a locale or a calendar that the data does not have does not link
 | Path | Content |
 |---|---|
 | `Sources/ICU4S` | the library |
+| `Sources/ICU4SCalendars` | the functions of the calendars that are not built on the Gregorian calendar |
+| `Sources/Calendars` | the calendar code, a copy from `icu-swift` |
 | `Sources/CICU4SData` | the declarations of the data symbols (generated) |
 | `Sources/ICU4SDataKit` | the data set format, the cut, the manifest |
 | `Sources/icu4s-data` | the tool of an app developer: `update`, `check`, `emit` |
