@@ -79,3 +79,20 @@ A port of the date-time pattern generator of ICU4C (`icu4c/source/i18n/dtptngen.
 1. The date tests of ICU4C: `dadrfmt.cpp` with `testdata/format.txt`, then `dtfmttst.cpp`, `dtfmrgts.cpp`, `calregts.cpp` and the rest of the table in `Verification/icu4c-tests.md`.
 2. Number formatting, units, display names, converters.
 - 2026-11-17. `dadrfmt.cpp` with `format.txt` ported (decision 33). It found that `zh-TW` went to `zh`: ICU's 53 alias locales are now in the list (decision 32), 960 identifiers. Tests: 60 + 19.
+- 2026-11-17. `dtfmttst.cpp`: 36 of its 100 tests ported, 1,040 cases from the C++ file by scripts and 20 tests by hand; `erarulestest.cpp` in part. All pass. Tests: 94 + 19.
+
+### The state of date formatting (2026-11-17)
+Done: names, styles, patterns, skeletons, 19 calendars, weeks, time zones (rules, all name forms), alias locales; compared with ICU4C for 960 identifiers; ICU4C's own tests where they format (`format.txt`, `dtptngts.cpp` in part, `dtfmttst.cpp` in part, `erarulestest.cpp` in part).
+
+Open, in the order that I would do them:
+1. The day of the month as "1st" (`ddd`): needs the ordinal plural rules. With number formatting.
+2. Relative dates ("tomorrow", "in 3 days"; `reldatefmttest.cpp`, `TestRelative*`, the relative styles of `format.txt`): needs plural rules.
+3. Date intervals (`dtifmtts.cpp`).
+4. The keywords of a locale: `-u-ca-`, `-u-nu-`, `-u-hc-`, `-u-rg-`; the calendar of a locale (`fa` is Persian); the hour cycle of a region that is not a locale of the data.
+5. Capitalization context (`TestContext`).
+6. Calendars as objects: from fields to a point in time, add, roll (`caltest.cpp`, `calregts.cpp`, `incaltst.cpp`, `dadrcal.cpp`): the library has only the way from a point in time to fields.
+7. Parsing: not planned yet.
+8. The modules (decision 29), the Japanese eras as data (decision 17).
+
+### Next: number formatting
+The plan comes here when the work starts.

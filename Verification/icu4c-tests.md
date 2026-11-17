@@ -10,13 +10,18 @@ These are comparisons with ICU4C 80 itself (`Scripts/verify-icu4c.sh`), not port
 
 | Area | Compared with ICU4C | Result |
 |---|---|---|
-| Region names | 144,255 names, the locales that ICU ships region names for | 0 different |
-| Date names | 2,691,069 names, 907 locales, 18 calendars, 26 sets | 204 different, known |
-| Date and time styles, Gregorian | 203,168 dates, 907 locales | 32 different, known |
-| Date styles, 13 more calendars | 108,840 dates for each calendar | 0 to 180 different for each, known |
-| Week fields | 195,912 dates for each of 5 calendars | 0 different |
+| Region names | 159,890 names, the identifiers that ICU has region names for | 0 different |
+| Date names | 449,280 sets of names, 960 identifiers, 18 calendars | 204 names different, known |
+| Date and time styles, Gregorian | 215,040 dates, 960 identifiers | 32 different, known |
+| Date styles, 18 more calendars | 115,200 dates for each calendar | 0 to 150 different for each, known |
+| The calendars by the moon, day by day | islamic, islamic-rgsa: 63,961 days each; chinese, dangi: 96,832 days each | 0 different |
+| Week fields | 207,360 dates for each of 5 calendars | 0 different |
 | Time zone offsets | 639 identifiers, each hour from 1880 to 2045 | 0 different |
-| Time zones in a pattern | 152,376 lines of 17 forms, 907 locales, 24 zones | 168 different, known |
+| Time zones in a pattern | 255,360 lines of 20 forms, 960 identifiers, 38 zones | 266 different, known |
+| Generic names of zones | 1,840,320 lines, all 639 zones, 960 identifiers | 1,742 different, known |
+| The best pattern for a skeleton | 84,480 patterns for each of 3 calendars | Gregorian 1 different; Japanese and Hebrew about 700 each, known |
+
+An identifier is a locale that ICU ships (907) or one of ICU's alias locales (53).
 
 The known differences are in `known-differences.md`.
 
@@ -35,8 +40,8 @@ The known differences are in `known-differences.md`.
 | `dtptngts.cpp` | 1,927 | the best pattern for a skeleton | **ported in part**: `Tests/ICU4STests/ICU4CPatternGeneratorTests.swift` has `testOptions`, `testAllFieldPatterns`, `testC`, `testSkeletonsWithDayPeriods`, `testBestPattern`, `testISO8601`, `testAlphabeticSubstitution23114`, `testTwoDigitYear`, with the cases and values of ICU4C. Left out of them: the cases of the Chinese calendar (the calendar is open), and `en-BN` and `und-IN` of `testC` (see below). Open: `testAPI` (it formats with generic zone names and needs `addPattern`, `getSkeleton`, `replaceFieldTypes` as public API), `testStaticGetSkeleton`, `testGetFieldDisplayNames`, `testJjMapping`, `test20640_HourCyclArsEnNH`, `testFallbackWithDefaultRootLocale`, `testGetDefaultHourCycle_OnEmptyInstance`, `test_jConsistencyOddLocales`, `testDateTimePatterns`, `testRegionOverride`: they need the hour cycle of a region that is not a locale of the data, the keywords `hours` and `rg` of a locale, or setters. Beside the port: the best pattern for 88 skeletons in all 907 locales is compared with ICU4C (`Scripts/verify-icu4c.sh`). |
 | `dtifmtts.cpp` | 2,480 | date intervals | open: no date intervals yet |
 | `reldatefmttest.cpp` | 1,706 | relative dates ("in 3 days") | open: no relative dates yet |
-| `dayperiodrulestest.cpp` | | the rules of the day periods | open. The pattern letter B is covered through `zh-Hant`. |
-| `erarulestest.cpp` | 174 | the eras of the Japanese calendar | open |
+| the rules of the day periods | | (ICU4C 80 has no separate test file) | covered by `TestFlexibleDayPeriod` and `TestDayPeriodWithLocales` of `dtfmttst.cpp`, which are ported |
+| `erarulestest.cpp` | 174 | the eras of the Japanese calendar | **ported in part**: `testJapanese`, through the fields of the Japanese calendar (the library has no object for era rules). `testAPIs` is not applicable. |
 | `tzfmttst.cpp` | 1,469 | time zones in a format | open. Covered in another way: 20 forms (z, Z, O, X, x, V, v) for 38 zones at 7 points in time, and the generic names (VVVV, v, vvvv) for all 639 zones at 3 points in time, in all 907 locales, compared with ICU4C. The file itself tests parsing for the most part (round trips), which the library does not have. |
 | `tztest.cpp` | 2,731 | time zones: offsets, identifiers, the API | open. The offsets are covered in another way. |
 | `tzregts.cpp` | 1,286 | regression cases of time zones | open |

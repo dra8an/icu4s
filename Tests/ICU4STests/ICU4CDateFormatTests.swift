@@ -362,3 +362,25 @@ extension ICU4CDateFormatTests {
         #expect(wrong == [], "\(wrong.count) wrong")
     }
 }
+
+/// erarulestest.cpp, the test of the Japanese eras. ICU4C asks its era rules for the era of a date; the
+/// library has no such object, so the era is the one of the fields of the Japanese calendar.
+@Suite struct ICU4CEraRulesTests {
+    @Test func testJapanese() throws {
+        let japanese = try #require(allCalendars.first { String(cString: $0.identifier) == "japanese" })
+        func era(_ year: Int, _ month: Int, _ day: Int) throws -> (era: Int, year: Int) {
+            let fields = try #require(japanese.fields(secondsSince1970: Double(ICU4CSetup.day(year, month, day) * 86_400), offset: 0))
+            return (fields.era, fields.year)
+        }
+        let meiji = 232, heisei = 235
+        // The era after Heisei starts in 2019.
+        #expect(try era(2019, 4, 30).era == heisei && era(2019, 5, 1) == (heisei + 1, 1))
+        #expect(try era(1868, 10, 23).era == meiji)
+        #expect(try era(1868, 10, 22).era == 1 && era(1, 1, 1).era == 1)
+        #expect(try era(0, 12, 31).era == 0 && era(-1000, 1, 1).era == 0)
+        // The eras in their order: 0, 1, 232 to 236.
+        let names = try #require(full.dateNames.names(forCalendarIdentifier: "japanese", inLocaleIdentifier: "en"))
+        #expect(names.eras().map(\.era).filter { $0 < 2 || $0 >= meiji } == [0, 1, 232, 233, 234, 235, 236])
+        #expect(CalendarSystem.japaneseEras.map(\.era) == [232, 233, 234, 235, 236])
+    }
+}
