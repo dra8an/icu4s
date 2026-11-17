@@ -299,6 +299,8 @@ wc -l Tests/Golden/dtfmttst-*.tsv | sed 's/^ *//'
 python3 -I -B Verification/numbertest_api_cases.py $ICU_DATA/../test/intltest/numbertest_api.cpp > Tests/Golden/numbertest-api.tsv
 # The lists of valid and of invalid skeletons of ICU4C's skeleton test (intltest/numbertest_skeletons.cpp).
 python3 -I -B Verification/numbertest_skeleton_lists.py $ICU_DATA/../test/intltest/numbertest_skeletons.cpp > Tests/Golden/numbertest-skeletons.tsv
+# The unit identifiers of ICU4C's MeasureFormat test (intltest/measfmttest.cpp), for its port.
+python3 -I -B Verification/measfmttest_identifiers.py $ICU_DATA/../test/intltest/measfmttest.cpp > Tests/Golden/measfmttest-identifiers.tsv
 # The data file of ICU4C's number permutation test, for its port.
 cp $ICU_DATA/../test/testdata/numberpermutationtest.txt Tests/Golden/numberpermutationtest.txt
 # The data file of ICU4C's data-driven test of DecimalFormat, for its port.

@@ -1,0 +1,97 @@
+valid		
+valid	square-meter-per-square-meter	square-meter-per-square-meter
+valid	kilogram-meter-per-square-meter-square-second	kilogram-meter-per-square-meter-square-second
+valid	square-mile-and-square-foot	square-mile-and-square-foot
+valid	square-foot-and-square-mile	square-foot-and-square-mile
+valid	per-cubic-centimeter	per-cubic-centimeter
+valid	per-kilometer	per-kilometer
+valid	pow2-foot-and-pow2-mile	square-foot-and-square-mile
+valid	gram-square-gram-per-dekagram	cubic-gram-per-dekagram
+valid	kilogram-per-meter-per-second	kilogram-per-meter-second
+valid	kilometer-per-second-per-megaparsec	kilometer-per-megaparsec-second
+valid	newton-meter	newton-meter
+valid	meter-newton	newton-meter
+valid	pound-force-foot	pound-force-foot
+valid	foot-pound-force	pound-force-foot
+valid	kilowatt-hour	kilowatt-hour
+valid	hour-kilowatt	kilowatt-hour
+valid	yoctofoot	yoctofoot
+valid	zeptofoot	zeptofoot
+valid	attofoot	attofoot
+valid	femtofoot	femtofoot
+valid	picofoot	picofoot
+valid	nanofoot	nanofoot
+valid	microfoot	microfoot
+valid	millifoot	millifoot
+valid	centifoot	centifoot
+valid	decifoot	decifoot
+valid	foot	foot
+valid	dekafoot	dekafoot
+valid	hectofoot	hectofoot
+valid	kilofoot	kilofoot
+valid	megafoot	megafoot
+valid	gigafoot	gigafoot
+valid	terafoot	terafoot
+valid	petafoot	petafoot
+valid	exafoot	exafoot
+valid	zettafoot	zettafoot
+valid	yottafoot	yottafoot
+valid	kibibyte	kibibyte
+valid	mebibyte	mebibyte
+valid	gibibyte	gibibyte
+valid	tebibyte	tebibyte
+valid	pebibyte	pebibyte
+valid	exbibyte	exbibyte
+valid	zebibyte	zebibyte
+valid	yobibyte	yobibyte
+valid	foodcalorie	foodcalorie
+valid	dot-per-centimeter	dot-per-centimeter
+valid	dot-per-inch	dot-per-inch
+valid	dot	dot
+valid	megafoot-mebifoot-kibifoot-kilofoot	mebifoot-megafoot-kibifoot-kilofoot
+valid	per-megafoot-mebifoot-kibifoot-kilofoot	per-mebifoot-megafoot-kibifoot-kilofoot
+valid	megafoot-mebifoot-kibifoot-kilofoot-per-megafoot-mebifoot-kibifoot-kilofoot	mebifoot-megafoot-kibifoot-kilofoot-per-mebifoot-megafoot-kibifoot-kilofoot
+valid	microfoot-millifoot-megafoot-mebifoot-kibifoot-kilofoot	mebifoot-megafoot-kibifoot-kilofoot-millifoot-microfoot
+valid	per-microfoot-millifoot-megafoot-mebifoot-kibifoot-kilofoot	per-mebifoot-megafoot-kibifoot-kilofoot-millifoot-microfoot
+invalid	kilo
+invalid	kilokilo
+invalid	onekilo
+invalid	meterkilo
+invalid	meter-kilo
+invalid	k
+invalid	meter-
+invalid	meter+
+invalid	-meter
+invalid	+meter
+invalid	-kilometer
+invalid	+kilometer
+invalid	-pow2-meter
+invalid	+pow2-meter
+invalid	p2-meter
+invalid	p4-meter
+invalid	+
+invalid	-
+invalid	-mile
+invalid	-and-mile
+invalid	-per-mile
+invalid	one
+invalid	one-one
+invalid	one-per-mile
+invalid	one-per-cubic-centimeter
+invalid	square--per-meter
+invalid	metersecond
+invalid	per-hour-and-hertz
+invalid	hertz-and-per-hour
+invalid	kilonewton-meter-and-newton-meter
+invalid	meter-per--20--second
+invalid	meter-per-1000-1e9-second
+invalid	meter-per-1e20-second
+invalid	per-1000
+invalid	meter-per-1000-1000
+invalid	meter-per-1000-second-1000-kilometer
+invalid	1000-meter
+invalid	meter-1000
+invalid	meter-per-1000-1000
+invalid	meter-per-1000-second-1000-kilometer
+invalid	per-1000-and-per-1000
+invalid	meter-per-100-100-kilometer

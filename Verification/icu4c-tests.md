@@ -83,4 +83,15 @@ Compared with ICU4C itself (`Scripts/verify-icu4c.sh`): 133 number skeletons × 
 | `plurults.cpp`, `plurfmts.cpp`, `pluralmaptest.cpp` | | the plural rules, plural format | open. The rules are covered in another way. |
 | `numbertest_doubleconversion.cpp`, `numbertest_simple.cpp` | | helpers of ICU4C | not applicable |
 
-Units, display names and converters are not started. Their test files come here when the work on each starts.
+### Units
+
+Compared with ICU4C itself (`Scripts/verify-icu4c.sh`): the unit data of the pack with ICU4C's unit data files (1,373,271 values); every unit of CLDR in 3 widths with 14 numbers, and the names (10,281,600 texts); 40 compound units, old names and texts that are no units (1,612,800 texts). The known differences are in `known-differences.md`.
+
+| File | Lines | What it tests | State |
+|---|---|---|---|
+| `numbertest_api.cpp` (the unit tests) | | `unitMeasure`, `unitCompoundMeasure`, `unitArbitraryMeasureUnits`, `unitPercent`, `unitUsage` | see the row of the file above: all cases but mixed units (7) and usage (85) |
+| `numbertest_skeletons.cpp` (the unit tests) | | unit stems of a skeleton | see the row of the file above |
+| `measfmttest.cpp` | 7,872 | `MeasureFormat`, `MeasureUnit`: 59 tests | **ported in part**: `ICU4CMeasureUnitTests` has `TestIdentifiers` (54 identifiers and their one form, taken from the C++ file by a script), `TestInvalidIdentifiers` (42), `TestParseBuiltIns` (every unit of CLDR), `TestKilogramIdentifier`. Open: the tests of `MeasureFormat` (the older API: several measures in one text, numeric time "1:02:03", per-unit, display names, field positions), the 20 `TestCompatible…` tests (the list of unit constants of each ICU release: not applicable, the units are data), and the operations on units (`TestCompoundUnitOperations`, `TestPrefixes`, `TestIdentifierDetails`). |
+| `units_test.cpp`, `units_data_test.cpp`, `units_router_test.cpp` | 1,520 | conversion of units, the unit of a region for a usage | open: step U4 |
+
+Display names and converters are not started. Their test files come here when the work on each starts.
