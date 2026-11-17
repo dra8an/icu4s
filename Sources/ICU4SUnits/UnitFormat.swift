@@ -52,7 +52,7 @@ struct UnitData {
 
     /// A unit without its category: "meter" for "length-meter". A text that is no unit of the data stays as it is.
     func name(_ identifier: String) -> String {
-        guard let number = unit(identifier), let full = text(UnitData.key(number, 1, UnitData.identifier)) else { return identifier }
+        guard let number = known(identifier).number, let full = text(UnitData.key(number, 1, UnitData.identifier)) else { return identifier }
         return full.split(separator: "-", maxSplits: 1).last.map(String.init) ?? identifier
     }
 
@@ -67,24 +67,35 @@ struct UnitData {
         return nil
     }
 
+    /// The unit of CLDR for an identifier: by its name ("meter", "length-meter"), or by the one form of the
+    /// identifier ("metric-ton" and "mass-metric-ton" are "tonne"). `compound`: the unit as it was read, when the
+    /// identifier is a unit but no unit of CLDR.
+    func known(_ identifier: String) -> (number: Int?, compound: MeasureUnit?) {
+        // ICU4C writes a unit for the age of a person ("year-person") with the patterns of the plain unit.
+        func plain(_ name: String) -> Int? { unit(name.hasSuffix("-person") ? String(name.dropLast(7)) : name) }
+        if let number = plain(identifier) { return (number, nil) }
+        if let parsed = MeasureUnit(identifier, data: self) {
+            guard !parsed.isMixed, let normal = parsed.serialized() else { return (nil, nil) }
+            if let number = plain(normal) { return (number, nil) }
+            return (nil, parsed)
+        }
+        // With a category: the rest is an identifier of a unit of this category.
+        if let dash = identifier.firstIndex(of: "-"), let normal = MeasureUnit(String(identifier[identifier.index(after: dash)...]), data: self)?.serialized(),
+           let number = plain(normal), text(UnitData.key(number, 1, UnitData.identifier)) == identifier[..<dash] + "-" + normal {
+            return (number, nil)
+        }
+        return (nil, nil)
+    }
+
     /// The patterns of a unit for the 6 plural forms: of a unit of CLDR, or made for a compound unit.
     /// nil for a unit that the data does not have.
     func patterns(of identifier: String, width: Int, locale: String) -> [String?]? {
-        // ICU4C writes a unit for the age of a person ("year-person") with the patterns of the plain unit.
-        func known(_ name: String) -> Int? { unit(name.hasSuffix("-person") ? String(name.dropLast(7)) : name) }
-        var number = known(identifier)
-        var parsed: MeasureUnit?
-        if number == nil {
-            // The identifier in its one form ("metric-ton" is "tonne"): a unit of CLDR, or else a compound unit.
-            parsed = MeasureUnit(identifier, data: self)
-            guard let unit = parsed, !unit.isMixed, let normal = unit.serialized() else { return nil }
-            number = known(normal)
-        }
+        let (number, compound) = known(identifier)
         if let number {
             let patterns = (0..<6).map { form(number, width: width, $0) }
             return patterns[5] == nil ? nil : patterns
         }
-        return parsed.flatMap { patterns(ofCompound: $0, width: width, locale: locale) }
+        return compound.flatMap { patterns(ofCompound: $0, width: width, locale: locale) }
     }
 }
 
@@ -160,10 +171,8 @@ extension ICUUnitFormat {
     /// The name of a unit: "meters", "m". nil for a unit that the data does not have.
     public func displayName(ofUnitIdentifier unit: String, width: ICUNumberOptions.CurrencyWidth = .short, inLocaleIdentifier identifier: String) -> String? {
         let data = UnitData(table: TableReader(table: self.units, locales: self.locales, kind: 10, name: "units"), locale: identifier)
-        func known(_ name: String) -> Int? { data.unit(name.hasSuffix("-person") ? String(name.dropLast(7)) : name) }
         // A unit of CLDR, also by an old name ("metric-ton"). A compound unit has no name.
-        let number = known(unit) ?? MeasureUnit(unit, data: data)?.serialized().flatMap(known)
-        return number.flatMap { data.form($0, width: width.unitWidth, UnitData.name) }
+        return data.known(unit).number.flatMap { data.form($0, width: width.unitWidth, UnitData.name) }
     }
 
     func resolve(_ unit: String?, _ options: ICUNumberOptions, _ locale: String) -> ICUNumberFormatter {

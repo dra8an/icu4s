@@ -79,6 +79,36 @@ import ICU4STestSupport
         }
     }
 
+    /// Each pair of 43 units, one divided by the other, in Arabic: the formatter has patterns for it.
+    /// (ICU4C leaves the units of volume out, for a known problem there. The library does them too.)
+    @Test func perUnitInArabic() throws {
+        let units = ["area-acre", "digital-bit", "digital-byte", "temperature-celsius", "length-centimeter", "duration-day", "angle-degree",
+                     "temperature-fahrenheit", "volume-fluid-ounce", "length-foot", "volume-gallon", "digital-gigabit", "digital-gigabyte", "mass-gram",
+                     "area-hectare", "duration-hour", "length-inch", "digital-kilobit", "digital-kilobyte", "mass-kilogram", "length-kilometer",
+                     "volume-liter", "digital-megabit", "digital-megabyte", "length-meter", "length-mile", "length-mile-scandinavian",
+                     "volume-milliliter", "length-millimeter", "duration-millisecond", "duration-minute", "duration-month", "mass-ounce",
+                     "concentr-percent", "digital-petabyte", "mass-pound", "duration-second", "mass-stone", "digital-terabit", "digital-terabyte",
+                     "duration-week", "length-yard", "duration-year"]
+        var made = 0
+        for unit in units {
+            for per in units {
+                let formatter = try #require(numberFormatter(skeleton: "measure-unit/\(unit) per-measure-unit/\(per)", locale: "ar"), "\(unit) per \(per)")
+                if !formatter.format(5142.3).isEmpty { made += 1 }
+            }
+        }
+        #expect(made == 43 * 43)
+    }
+
+    /// An old name of a unit is the unit.
+    @Test func unitAliases() throws {
+        for (skeleton, expected) in [("measure-unit/concentr-part-per-1e6", "3.14 ppm"), ("measure-unit/concentr-part-per-million", "3.14 ppm"),
+                                     ("measure-unit/concentr-permillion", "3.14 ppm"), ("measure-unit/concentr-milligram-ofglucose-per-deciliter", "3.14 mg/dL"),
+                                     ("measure-unit/concentr-milligram-per-deciliter", "3.14 mg/dL"), ("measure-unit/mass-tonne", "3.14 t"),
+                                     ("measure-unit/mass-metric-ton", "3.14 t")] {
+            #expect(try #require(numberFormatter(skeleton: skeleton, locale: "en-US"), "\(skeleton)").format(3.14) == expected, "\(skeleton)")
+        }
+    }
+
     /// A skeleton of a million characters does not crash.
     @Test func longSkeletonCrash() {
         #expect(ICUNumberOptions(skeleton: String(repeating: "x", count: 1_000_000)) == nil)
