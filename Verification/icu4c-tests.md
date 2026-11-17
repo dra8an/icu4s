@@ -98,7 +98,7 @@ Compared with ICU4C itself (`Scripts/verify-icu4c.sh`): the unit data of the pac
 
 ### Display names
 
-Compared with ICU4C itself (`Scripts/verify-icu4c.sh`): the 4 kinds of names with ICU4C's data files `lang/*.txt`, `region/*.txt` and the context transforms of `locales/*.txt` (897,566 values, 2 only in ICU4C); `LocaleDisplayNames` for 2,586 codes and identifiers with 8 settings in 960 locales (19,860,480 names, 16 different: see `known-differences.md`).
+Compared with ICU4C itself (`Scripts/verify-icu4c.sh`): the 4 kinds of names with ICU4C's data files `lang/*.txt`, `region/*.txt` and the context transforms of `locales/*.txt` (897,566 values, 2 only in ICU4C); `LocaleDisplayNames` for 2,726 codes and identifiers with 8 settings in 960 locales (20,928,000 names, 32 different: see `known-differences.md`).
 
 | File | Lines | What it tests | State |
 |---|---|---|---|

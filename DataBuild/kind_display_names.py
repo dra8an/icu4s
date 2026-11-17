@@ -120,8 +120,9 @@ class Languages(Names):
         self.aliases = {}
         for alias in metadata.iter("languageAlias"):
             # Only an old code that is one language subtag: ICU4C looks for a new code only then.
-            if re.fullmatch(r"[a-z]{2,8}", alias.get("type")) and " " not in alias.get("replacement"):
-                self.aliases[15 << 28 | self.number(alias.get("type"))] = alias.get("replacement")
+            # Or an old code with "i" or "x" before it, which ICU4C reads as one language: "i-klingon".
+            if re.fullmatch(r"[a-z]{2,8}|[ix]_[a-z0-9]+", alias.get("type")) and " " not in alias.get("replacement"):
+                self.aliases[15 << 28 | self.number(alias.get("type").replace("_", "-"))] = alias.get("replacement")
 
     def finish(self, locales):
         self.own.setdefault("und", {}).update(self.aliases)
@@ -160,7 +161,10 @@ class LocaleNames(Names):
     def __init__(self, cldr_folder):
         """In root, from CLDR's folder bcp47: group 7, the key of a Unicode extension ("ca") and the key that the
         names have ("calendar"); group 8, a key and a value of an extension ("ca/gregory") and the value that the
-        names have ("gregorian"). Only where the 2 are not the same. As ICU4C's keyTypeData."""
+        names have ("gregorian"). Only where the 2 are not the same. As ICU4C's keyTypeData.
+        From CLDR's aliases (supplementalMetadata.xml, the reason "overlong"): group 9, a language of 3 letters
+        and its code of 2 letters ("eng", "en"); group 10, the same for a region ("USA", "US"). ICU4C has 2 lists
+        for that in its code (uloc.cpp), which are not the same in every code: see known-differences.md."""
         super().__init__()
         self.extension_names = {}
         folder = os.path.join(cldr_folder, "bcp47")
@@ -175,6 +179,11 @@ class LocaleNames(Names):
                 for a_type in key.findall("type"):
                     if a_type.get("alias"):
                         self.extension_names[8 << 28 | self.number(key.get("name") + "/" + a_type.get("name"))] = a_type.get("alias").split()[0]
+        metadata = ElementTree.parse(os.path.join(cldr_folder, "supplemental", "supplementalMetadata.xml")).getroot()
+        for group, tag, old, new in ((9, "languageAlias", r"[a-z]{3}", r"[a-z]{2}"), (10, "territoryAlias", r"[A-Z]{3}", r"[A-Z]{2}")):
+            for alias in metadata.iter(tag):
+                if alias.get("reason") == "overlong" and re.fullmatch(old, alias.get("type")) and re.fullmatch(new, alias.get("replacement")):
+                    self.extension_names[group << 28 | self.number(alias.get("type"))] = alias.get("replacement")
 
     def finish(self, locales):
         self.own.setdefault("und", {}).update(self.extension_names)

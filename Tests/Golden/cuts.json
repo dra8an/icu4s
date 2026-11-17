@@ -1188,7 +1188,7 @@
   }
  },
  {
-  "crc": 3855680346,
+  "crc": 2747503062,
   "helpers": 13,
   "list": 216,
   "locales": 17,
@@ -1205,11 +1205,11 @@
    }
   },
   "tables": {
-   "names/languages": 28864
+   "names/languages": 29052
   }
  },
  {
-  "crc": 815141874,
+  "crc": 317280512,
   "helpers": 127,
   "list": 1356,
   "locales": 132,
@@ -1256,8 +1256,8 @@
    }
   },
   "tables": {
-   "names/languages": 36166,
-   "names/locales": 31897,
+   "names/languages": 36354,
+   "names/locales": 37657,
    "names/regions": 13927,
    "names/scripts": 9511
   }

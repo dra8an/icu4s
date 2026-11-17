@@ -221,6 +221,8 @@ echo "== display names: $(wc -l < Verification/locale-name-items.txt | tr -d ' '
 $VERIFY localenames Verification/locale-name-items.txt < $W/locales.txt > $W/lnames-swift.txt
 DYLD_LIBRARY_PATH=$ICU/lib $W/icu_locale_names Verification/locale-name-items.txt < $W/locales.txt > $W/lnames-icu.txt
 python3 -I -B Verification/compare_lines.py $W/lnames-swift.txt $W/lnames-icu.txt | head -3 | cut -c1-300
+# The codes of 3 letters in an identifier ("eng-USA"): CLDR's aliases and the 2 lists in ICU4C's code.
+python3 -I -B Verification/three_letter_codes.py Data/full.pack $ICU_DATA/../common/uloc.cpp | cut -c1-700
 echo
 echo "== plural rules: the category of $(wc -l < Verification/plural-numbers.txt | tr -d ' ') numbers, cardinal and ordinal =="
 $VERIFY plurals Verification/plural-numbers.txt < $W/locales.txt > $W/plurals-swift.txt

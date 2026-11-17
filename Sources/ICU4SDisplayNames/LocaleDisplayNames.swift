@@ -31,97 +31,6 @@ public struct ICUDisplayNameOptions: Sendable {
     public init() {}
 }
 
-/// The parts of a locale identifier, as ICU4C's Locale has them: "zh-Hant-TW" is zh, Hant, TW; "ca-ES-valencia" has
-/// the variant VALENCIA; "en-u-ca-gregory" and "en@calendar=gregorian" have the keyword calendar with the value
-/// gregorian. (uloc.cpp and, for an identifier with an extension, uloc_tag.cpp of ICU4C.)
-struct LocaleParts {
-    var language = "", script = "", region = "", variant = ""
-    /// The keywords, in the order of their keys.
-    var keywords: [(key: String, value: String)] = []
-
-    /// `legacy`: for the key of a Unicode extension (group 7, "ca") or a key and a value (group 8, "ca/gregory"),
-    /// the name that ICU4C's keywords have ("calendar", "gregorian"), from the data. nil: the same.
-    init(_ identifier: String, legacy: (Int, String) -> String? = { _, _ in nil }) {
-        let halves = identifier.split(separator: "@", maxSplits: 1, omittingEmptySubsequences: false).map(String.init)
-        let subtags = (halves.first ?? "").split(whereSeparator: { $0 == "-" || $0 == "_" }).map(String.init)
-        var parts = subtags[...]
-        func letters(_ text: String) -> Bool { text.utf8.allSatisfy { ($0 | 0x20) >= 97 && ($0 | 0x20) <= 122 } }
-        func digits(_ text: String) -> Bool { text.utf8.allSatisfy { $0 >= 48 && $0 <= 57 } }
-        // An identifier with a part of one letter and no "@" is a language tag with extensions.
-        let isTag = halves.count == 1 && subtags.contains { $0.utf8.count == 1 }
-        if let first = parts.first, letters(first), first.utf8.count != 1 {
-            language = first.lowercased()
-            parts = parts.dropFirst()
-        } else if let first = parts.first?.lowercased(), first == "x" || first == "i", parts.count > 1 {
-            // An old form of a language of one's own: "x-private", "i-klingon".
-            language = first + "-" + parts.dropFirst().first!.lowercased()
-            parts = parts.dropFirst(2)
-        }
-        if language == "root" || language == "und" { language = "" }
-        if let next = parts.first, next.utf8.count == 4, letters(next) {
-            script = next.prefix(1).uppercased() + next.dropFirst().lowercased()
-            parts = parts.dropFirst()
-        }
-        if let next = parts.first, (next.utf8.count == 2 && letters(next)) || (next.utf8.count == 3 && digits(next)) {
-            region = next.uppercased()
-            parts = parts.dropFirst()
-        }
-        var variants: [String] = []
-        while let part = parts.first, part.utf8.count != 1 {
-            variants.append(part.uppercased())
-            parts = parts.dropFirst()
-        }
-        var found: [String: String] = [:]
-        if isTag {
-            // The extensions: a letter, and the parts up to the next letter. After "x": all that follows.
-            while let letter = parts.first?.lowercased() {
-                parts = parts.dropFirst()
-                var values: [String] = []
-                while let part = parts.first, letter == "x" || part.utf8.count != 1 {
-                    values.append(part.lowercased())
-                    parts = parts.dropFirst()
-                }
-                if letter != "u" {
-                    if found[letter] == nil { found[letter] = values.joined(separator: "-") }
-                    continue
-                }
-                // The Unicode extension: attributes, then keys (2 characters), each with its value.
-                var attributes: [String] = [], key: String?, type: [String] = []
-                func emit() {
-                    guard let bcp = key else { return }
-                    let name = (legacy(7, bcp) ?? bcp).lowercased()
-                    let value = type.isEmpty ? "yes" : legacy(8, bcp + "/" + type.joined(separator: "-")) ?? type.joined(separator: "-")
-                    if name == "va" && value == "posix" && variants.isEmpty {
-                        variants.append("POSIX")
-                    } else if found[name] == nil {
-                        found[name] = value
-                    }
-                }
-                for value in values {
-                    if value.utf8.count == 2 {
-                        emit()
-                        (key, type) = (value, [])
-                    } else if key == nil {
-                        attributes.append(value)
-                    } else {
-                        type.append(value)
-                    }
-                }
-                emit()
-                if !attributes.isEmpty, found["attribute"] == nil { found["attribute"] = attributes.sorted().joined(separator: "-") }
-            }
-        } else if halves.count == 2 {
-            // ICU4C's own form: "@calendar=gregorian;collation=phonebook".
-            for pair in halves[1].split(separator: ";") {
-                let sides = pair.split(separator: "=", maxSplits: 1, omittingEmptySubsequences: false).map { $0.filter { $0 != " " } }
-                if sides.count == 2, !sides[0].isEmpty, !sides[1].isEmpty, found[sides[0].lowercased()] == nil { found[sides[0].lowercased()] = sides[1] }
-            }
-        }
-        variant = variants.joined(separator: "_")
-        keywords = found.sorted { $0.key.utf8.lexicographicallyPrecedes($1.key.utf8) }.map { (key: $0.key, value: $0.value) }
-    }
-}
-
 /// The names of one kind in one locale.
 struct NameSource: Sendable {
     let table: TableReader, start: Int?, requested: String, isComplete: Bool
@@ -176,7 +85,7 @@ public struct ICULocaleNames: Sendable {
         let sources = [self.languages, self.scripts, self.regions, self.names].compactMap { $0 }
         requestedLocale = sources.first?.requested ?? locale
         isComplete = sources.allSatisfy(\.isComplete)
-        language = LocaleParts(locale).language
+        language = LocaleParts(locale)?.language ?? ""
         pattern = self.names?.text(5 << 28 | 0) ?? "{0} ({1})"
         separator = self.names?.text(5 << 28 | 1) ?? "{0}, {1}"
         keyTypePattern = self.names?.text(5 << 28 | 2) ?? "{0}={1}"
@@ -228,7 +137,9 @@ public struct ICULocaleNames: Sendable {
         if let found = languageName(code, form: 0) { return found }
         // An old code that ICU4C's code knows (uloc_getCurrentLanguageID): the name of the code in its place.
         if let current = ["in": "id", "iw": "he", "ji": "yi", "jw": "jv", "mo": "ro"][code], let found = languageName(current, form: 0) { return found }
-        if !code.contains("_"), let canonical = languageName(code, form: 15) {
+        // (Locale::createCanonical of ICU4C. Of what it does, 2 things are here: the old codes of CLDR, and the
+        // form of the identifier, "en-GB" as "en_GB".)
+        if !code.contains("_"), let canonical = languageName(code, form: 15) ?? LocaleParts(code)?.name, canonical != code {
             // An old code: the name of the code that took its place.
             if options.shortNames, let found = languageName(canonical, form: 1) { return found }
             if let found = languageName(canonical, form: 0) { return found }
@@ -320,7 +231,8 @@ public struct ICULocaleNames: Sendable {
     /// The name of a locale: "English (United States)", "Chinese (Traditional, Taiwan)". nil for an identifier
     /// with a part that has no name, when the settings ask for that.
     public func localeDisplayName(_ identifier: String) -> String? {
-        let parts = LocaleParts(identifier) { group, name in self.name(group: group, name) }
+        // An identifier that ICU4C does not take has no name.
+        guard let parts = LocaleParts(identifier, legacy: { group, name in self.name(group: group, name) }) else { return nil }
         let language = parts.language.isEmpty ? "root" : parts.language
         var hasScript = !parts.script.isEmpty, hasRegion = !parts.region.isEmpty
         var result: String?
@@ -373,6 +285,9 @@ public struct ICULocaleNames: Sendable {
                 remainder += "=" + valueText
             }
         }
+        // As ICU4C 80: an identifier with "@" and no keyword after it ("en_US@FOO") and more than a language has
+        // an empty name (the list of its keywords is an error, and the error stops the pattern).
+        if !remainder.isEmpty, parts.keywords.isEmpty, parts.name.contains("@") { return adjusted("", usage: ICULocaleNames.usages.language) }
         let whole = remainder.isEmpty ? result! : icuSimpleFormat(pattern, [result!, remainder])
         return adjusted(whole, usage: ICULocaleNames.usages.language)
     }

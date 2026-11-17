@@ -223,7 +223,8 @@ case "localenames":
             let currencies = data.currencyFormat
             names.currencyName = { currencies.displayName(ofCurrencyCode: $0, inLocaleIdentifier: locale) }
             for item in items {
-                let parts = item.split(separator: " ", maxSplits: 2).map(String.init)
+                // An identifier of a locale can have spaces: it is all that follows "locale ".
+                let parts = item.split(separator: " ", maxSplits: item.hasPrefix("keyvalue ") ? 2 : 1, omittingEmptySubsequences: false).map(String.init)
                 let text: String?
                 switch parts[0] {
                 case "locale": text = names.localeDisplayName(parts[1])

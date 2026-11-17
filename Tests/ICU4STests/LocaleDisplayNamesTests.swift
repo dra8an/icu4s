@@ -79,18 +79,26 @@ import ICU4STestSupport
         #expect(names("cs") { $0.capitalization = .middleOfSentence }.languageDisplayName("de") == "němčina")
     }
 
+    /// The parts of an identifier, as ICU4C's Locale has them (the same identifiers are compared with ICU4C in againstICU4C).
     @Test func thePartsOfAnIdentifier() {
-        func parts(_ identifier: String) -> [String] {
-            let found = LocaleParts(identifier) { group, name in ["7/ca": "calendar", "8/ca/gregory": "gregorian", "7/kn": "colNumeric"]["\(group)/\(name)"] }
+        func parts(_ identifier: String) -> [String]? {
+            let names = ["7/ca": "calendar", "8/ca/gregory": "gregorian", "7/kn": "colNumeric", "9/eng": "en", "10/USA": "US"]
+            guard let found = LocaleParts(identifier, legacy: { group, name in names["\(group)/\(name)"] }) else { return nil }
             return [found.language, found.script, found.region, found.variant] + found.keywords.map { "\($0.key)=\($0.value)" }
         }
         #expect(parts("zh-hant-tw") == ["zh", "Hant", "TW", ""] && parts("de_DE_1901") == ["de", "", "DE", "1901"] && parts("es-419") == ["es", "", "419", ""])
         #expect(parts("root") == ["", "", "", ""] && parts("und-Latn") == ["", "Latn", "", ""] && parts("sl-rozaj-biske") == ["sl", "", "", "ROZAJ_BISKE"])
+        #expect(parts("de__PHONEBOOK") == ["de", "", "", "PHONEBOOK"] && parts("eng-USA") == ["en", "", "US", ""] && parts("en-wx") == ["en", "", "WX", ""])
+        // A language tag with extensions; ICU4C's own form of keywords.
         #expect(parts("en-u-nu-thai-ca-gregory") == ["en", "", "", "", "calendar=gregorian", "nu=thai"])
         #expect(parts("en-u-kn") == ["en", "", "", "", "colnumeric=yes"] && parts("en-u-va-posix") == ["en", "", "", "POSIX"])
         #expect(parts("en-t-hi-x-a-b") == ["en", "", "", "", "t=hi", "x=a-b"] && parts("en-u-foo-bar-ca-gregory") == ["en", "", "", "", "attribute=bar-foo", "calendar=gregorian"])
-        #expect(parts("en_US@Numbers=thai;calendar=buddhist") == ["en", "", "US", "", "calendar=buddhist", "numbers=thai"])
-        #expect(parts("x-private") == ["x-private", "", "", ""])
+        #expect(parts("en_US@Numbers=thai;calendar = buddhist") == ["en", "", "US", "", "calendar=buddhist", "numbers=thai"])
+        // Old forms.
+        #expect(parts("x-private") == ["", "", "", "", "x=private"] && parts("x_private") == ["x-private", "", "", ""] && parts("i-klingon") == ["tlh", "", "", ""])
+        #expect(parts("en_US.UTF-8") == ["en", "", "US", ""] && parts("en_US.UTF_8") == ["en", "", "", "US.UTF_8"] && parts("en@FOO") == ["en", "", "", ""])
+        // What ICU4C does not take.
+        #expect(parts("en@=b") == nil && parts("abcdefghijkl") == nil && parts("english (United States) [w") == nil)
     }
 
     /// The values for one kind of names: the same names as the value for all 4 kinds gives.
@@ -129,7 +137,7 @@ import ICU4STestSupport
         #expect(!other.isComplete && other.localeDisplayName("en-US") == "en (US)")
     }
 
-    /// ICU4C 80: each 6th of 2,586 items and the identifiers with special parts, with 8 settings, in 7 locales.
+    /// ICU4C 80: each 6th of 2,726 items and the identifiers with special parts, with 8 settings, in 7 locales.
     @Test func againstICU4C() {
         var sets: [String: ICULocaleNames] = [:]
         var same = 0, different: [String] = []
@@ -154,7 +162,7 @@ import ICU4STestSupport
                 sets[key] = names
             }
             let names = sets[key]!
-            let item = fields[2].split(separator: " ", maxSplits: 2).map(String.init)
+            let item = fields[2].split(separator: " ", maxSplits: fields[2].hasPrefix("keyvalue ") ? 2 : 1, omittingEmptySubsequences: false).map(String.init)
             let text: String?
             switch item[0] {
             case "locale": text = names.localeDisplayName(item[1])
@@ -167,6 +175,6 @@ import ICU4STestSupport
             }
             if (text ?? "NULL") == fields[3] { same += 1 } else if different.count < 5 { different.append("\(line): \(text ?? "NULL")") }
         }
-        #expect(different == [] && same == 25_704)
+        #expect(different == [] && same == 33_096)
     }
 }

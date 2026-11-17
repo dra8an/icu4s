@@ -1,6 +1,6 @@
 // Prints display names as ICU4C's LocaleDisplayNames gives them, in the same form as "icu4s-verify localenames".
 // Argument: a file with one item on each line:
-//   locale <identifier>      the name of a whole locale ("zh-Hant-TW")
+//   locale <identifier>      the name of a whole locale ("zh-Hant-TW"); ICU4C gets the identifier as it is
 //   language <code>          script <code>      region <code>      variant <code>      key <key>
 //   keyvalue <key> <value>
 // Standard input: one display locale on each line (BCP 47, root is "und").
@@ -59,7 +59,7 @@ int main(int argc, char **argv) {
                 std::string kind = item.substr(0, space), code = item.substr(space + 1);
                 UnicodeString text;
                 if (kind == "locale") {
-                    names->localeDisplayName(icuName(code).c_str(), text);
+                    names->localeDisplayName(code.c_str(), text);
                 } else if (kind == "language") {
                     names->languageDisplayName(code.c_str(), text);
                 } else if (kind == "script") {

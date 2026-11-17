@@ -123,7 +123,7 @@ def main():
         for locale in sorted(parents):
             # Not in the name files of ICU4C: the old codes of languages (form 15 of names/languages).
             a = {key: text for key, text in resolved(lambda one: ours.get(one, {}), locale, caches[0]).items()
-                 if not (kind == "names/languages" and key >> 28 == 15) and not (kind == "names/locales" and key >> 28 in (7, 8))}
+                 if not (kind == "names/languages" and key >> 28 == 15) and not (kind == "names/locales" and key >> 28 in (7, 8, 9, 10))}
             b = resolved(lambda one: theirs[one][kind], locale, caches[1])
             for key in set(a) | set(b):
                 # No transform is the same as the transform "no-change".
