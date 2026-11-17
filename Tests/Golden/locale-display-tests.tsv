@@ -1,0 +1,432 @@
+loctest.cpp TestDisplayNames	en_US	ulanguage	en_US	English
+loctest.cpp TestDisplayNames	en_US	uscript	en_US	
+loctest.cpp TestDisplayNames	en_US	ucountry	en_US	United States
+loctest.cpp TestDisplayNames	en_US	uvariant	en_US	
+loctest.cpp TestDisplayNames	en_US	uname	en_US	English (United States)
+loctest.cpp TestDisplayNames	en_US	ulanguage	fr_FR	French
+loctest.cpp TestDisplayNames	en_US	uscript	fr_FR	
+loctest.cpp TestDisplayNames	en_US	ucountry	fr_FR	France
+loctest.cpp TestDisplayNames	en_US	uvariant	fr_FR	
+loctest.cpp TestDisplayNames	en_US	uname	fr_FR	French (France)
+loctest.cpp TestDisplayNames	en_US	ulanguage	ca_ES	Catalan
+loctest.cpp TestDisplayNames	en_US	uscript	ca_ES	
+loctest.cpp TestDisplayNames	en_US	ucountry	ca_ES	Spain
+loctest.cpp TestDisplayNames	en_US	uvariant	ca_ES	
+loctest.cpp TestDisplayNames	en_US	uname	ca_ES	Catalan (Spain)
+loctest.cpp TestDisplayNames	en_US	ulanguage	el_GR	Greek
+loctest.cpp TestDisplayNames	en_US	uscript	el_GR	
+loctest.cpp TestDisplayNames	en_US	ucountry	el_GR	Greece
+loctest.cpp TestDisplayNames	en_US	uvariant	el_GR	
+loctest.cpp TestDisplayNames	en_US	uname	el_GR	Greek (Greece)
+loctest.cpp TestDisplayNames	en_US	ulanguage	no_NO_NY	Norwegian
+loctest.cpp TestDisplayNames	en_US	uscript	no_NO_NY	
+loctest.cpp TestDisplayNames	en_US	ucountry	no_NO_NY	Norway
+loctest.cpp TestDisplayNames	en_US	uvariant	no_NO_NY	NY
+loctest.cpp TestDisplayNames	en_US	uname	no_NO_NY	Norwegian (Norway, NY)
+loctest.cpp TestDisplayNames	en_US	ulanguage	it	Italian
+loctest.cpp TestDisplayNames	en_US	uscript	it	
+loctest.cpp TestDisplayNames	en_US	ucountry	it	
+loctest.cpp TestDisplayNames	en_US	uvariant	it	
+loctest.cpp TestDisplayNames	en_US	uname	it	Italian
+loctest.cpp TestDisplayNames	en_US	ulanguage	xx_YY	xx
+loctest.cpp TestDisplayNames	en_US	uscript	xx_YY	
+loctest.cpp TestDisplayNames	en_US	ucountry	xx_YY	YY
+loctest.cpp TestDisplayNames	en_US	uvariant	xx_YY	
+loctest.cpp TestDisplayNames	en_US	uname	xx_YY	xx (YY)
+loctest.cpp TestDisplayNames	en_US	ulanguage	zh_Hans_CN	Chinese
+loctest.cpp TestDisplayNames	en_US	uscript	zh_Hans_CN	Simplified Han
+loctest.cpp TestDisplayNames	en_US	ucountry	zh_Hans_CN	China
+loctest.cpp TestDisplayNames	en_US	uvariant	zh_Hans_CN	
+loctest.cpp TestDisplayNames	en_US	uname	zh_Hans_CN	Chinese (Simplified, China)
+loctest.cpp TestDisplayNames	fr_FR	ulanguage	en_US	anglais
+loctest.cpp TestDisplayNames	fr_FR	uscript	en_US	
+loctest.cpp TestDisplayNames	fr_FR	ucountry	en_US	États-Unis
+loctest.cpp TestDisplayNames	fr_FR	uvariant	en_US	
+loctest.cpp TestDisplayNames	fr_FR	uname	en_US	anglais (États-Unis)
+loctest.cpp TestDisplayNames	fr_FR	ulanguage	fr_FR	français
+loctest.cpp TestDisplayNames	fr_FR	uscript	fr_FR	
+loctest.cpp TestDisplayNames	fr_FR	ucountry	fr_FR	France
+loctest.cpp TestDisplayNames	fr_FR	uvariant	fr_FR	
+loctest.cpp TestDisplayNames	fr_FR	uname	fr_FR	français (France)
+loctest.cpp TestDisplayNames	fr_FR	ulanguage	ca_ES	catalan
+loctest.cpp TestDisplayNames	fr_FR	uscript	ca_ES	
+loctest.cpp TestDisplayNames	fr_FR	ucountry	ca_ES	Espagne
+loctest.cpp TestDisplayNames	fr_FR	uvariant	ca_ES	
+loctest.cpp TestDisplayNames	fr_FR	uname	ca_ES	catalan (Espagne)
+loctest.cpp TestDisplayNames	fr_FR	ulanguage	el_GR	grec
+loctest.cpp TestDisplayNames	fr_FR	uscript	el_GR	
+loctest.cpp TestDisplayNames	fr_FR	ucountry	el_GR	Grèce
+loctest.cpp TestDisplayNames	fr_FR	uvariant	el_GR	
+loctest.cpp TestDisplayNames	fr_FR	uname	el_GR	grec (Grèce)
+loctest.cpp TestDisplayNames	fr_FR	ulanguage	no_NO_NY	norvégien
+loctest.cpp TestDisplayNames	fr_FR	uscript	no_NO_NY	
+loctest.cpp TestDisplayNames	fr_FR	ucountry	no_NO_NY	Norvège
+loctest.cpp TestDisplayNames	fr_FR	uvariant	no_NO_NY	NY
+loctest.cpp TestDisplayNames	fr_FR	uname	no_NO_NY	norvégien (Norvège, NY)
+loctest.cpp TestDisplayNames	fr_FR	ulanguage	it	italien
+loctest.cpp TestDisplayNames	fr_FR	uscript	it	
+loctest.cpp TestDisplayNames	fr_FR	ucountry	it	
+loctest.cpp TestDisplayNames	fr_FR	uvariant	it	
+loctest.cpp TestDisplayNames	fr_FR	uname	it	italien
+loctest.cpp TestDisplayNames	fr_FR	ulanguage	xx_YY	xx
+loctest.cpp TestDisplayNames	fr_FR	uscript	xx_YY	
+loctest.cpp TestDisplayNames	fr_FR	ucountry	xx_YY	YY
+loctest.cpp TestDisplayNames	fr_FR	uvariant	xx_YY	
+loctest.cpp TestDisplayNames	fr_FR	uname	xx_YY	xx (YY)
+loctest.cpp TestDisplayNames	fr_FR	ulanguage	zh_Hans_CN	chinois
+loctest.cpp TestDisplayNames	fr_FR	uscript	zh_Hans_CN	sinogrammes simplifiés
+loctest.cpp TestDisplayNames	fr_FR	ucountry	zh_Hans_CN	Chine
+loctest.cpp TestDisplayNames	fr_FR	uvariant	zh_Hans_CN	
+loctest.cpp TestDisplayNames	fr_FR	uname	zh_Hans_CN	chinois (simplifié, Chine)
+loctest.cpp TestDisplayNames	ca_ES	ulanguage	en_US	anglès
+loctest.cpp TestDisplayNames	ca_ES	uscript	en_US	
+loctest.cpp TestDisplayNames	ca_ES	ucountry	en_US	Estats Units
+loctest.cpp TestDisplayNames	ca_ES	uvariant	en_US	
+loctest.cpp TestDisplayNames	ca_ES	uname	en_US	anglès (Estats Units)
+loctest.cpp TestDisplayNames	ca_ES	ulanguage	fr_FR	francès
+loctest.cpp TestDisplayNames	ca_ES	uscript	fr_FR	
+loctest.cpp TestDisplayNames	ca_ES	ucountry	fr_FR	França
+loctest.cpp TestDisplayNames	ca_ES	uvariant	fr_FR	
+loctest.cpp TestDisplayNames	ca_ES	uname	fr_FR	francès (França)
+loctest.cpp TestDisplayNames	ca_ES	ulanguage	ca_ES	català
+loctest.cpp TestDisplayNames	ca_ES	uscript	ca_ES	
+loctest.cpp TestDisplayNames	ca_ES	ucountry	ca_ES	Espanya
+loctest.cpp TestDisplayNames	ca_ES	uvariant	ca_ES	
+loctest.cpp TestDisplayNames	ca_ES	uname	ca_ES	català (Espanya)
+loctest.cpp TestDisplayNames	ca_ES	ulanguage	el_GR	grec
+loctest.cpp TestDisplayNames	ca_ES	uscript	el_GR	
+loctest.cpp TestDisplayNames	ca_ES	ucountry	el_GR	Grècia
+loctest.cpp TestDisplayNames	ca_ES	uvariant	el_GR	
+loctest.cpp TestDisplayNames	ca_ES	uname	el_GR	grec (Grècia)
+loctest.cpp TestDisplayNames	ca_ES	ulanguage	no_NO_NY	noruec
+loctest.cpp TestDisplayNames	ca_ES	uscript	no_NO_NY	
+loctest.cpp TestDisplayNames	ca_ES	ucountry	no_NO_NY	Noruega
+loctest.cpp TestDisplayNames	ca_ES	uvariant	no_NO_NY	NY
+loctest.cpp TestDisplayNames	ca_ES	uname	no_NO_NY	noruec (Noruega, NY)
+loctest.cpp TestDisplayNames	ca_ES	ulanguage	it	italià
+loctest.cpp TestDisplayNames	ca_ES	uscript	it	
+loctest.cpp TestDisplayNames	ca_ES	ucountry	it	
+loctest.cpp TestDisplayNames	ca_ES	uvariant	it	
+loctest.cpp TestDisplayNames	ca_ES	uname	it	italià
+loctest.cpp TestDisplayNames	ca_ES	ulanguage	xx_YY	xx
+loctest.cpp TestDisplayNames	ca_ES	uscript	xx_YY	
+loctest.cpp TestDisplayNames	ca_ES	ucountry	xx_YY	YY
+loctest.cpp TestDisplayNames	ca_ES	uvariant	xx_YY	
+loctest.cpp TestDisplayNames	ca_ES	uname	xx_YY	xx (YY)
+loctest.cpp TestDisplayNames	ca_ES	ulanguage	zh_Hans_CN	xinès
+loctest.cpp TestDisplayNames	ca_ES	uscript	zh_Hans_CN	han simplificat
+loctest.cpp TestDisplayNames	ca_ES	ucountry	zh_Hans_CN	Xina
+loctest.cpp TestDisplayNames	ca_ES	uvariant	zh_Hans_CN	
+loctest.cpp TestDisplayNames	ca_ES	uname	zh_Hans_CN	xinès (simplificat, Xina)
+loctest.cpp TestDisplayNames	el_GR	ulanguage	en_US	Αγγλικά
+loctest.cpp TestDisplayNames	el_GR	uscript	en_US	
+loctest.cpp TestDisplayNames	el_GR	ucountry	en_US	Ηνωμένες Πολιτείες
+loctest.cpp TestDisplayNames	el_GR	uvariant	en_US	
+loctest.cpp TestDisplayNames	el_GR	uname	en_US	Αγγλικά (Ηνωμένες Πολιτείες)
+loctest.cpp TestDisplayNames	el_GR	ulanguage	fr_FR	Γαλλικά
+loctest.cpp TestDisplayNames	el_GR	uscript	fr_FR	
+loctest.cpp TestDisplayNames	el_GR	ucountry	fr_FR	Γαλλία
+loctest.cpp TestDisplayNames	el_GR	uvariant	fr_FR	
+loctest.cpp TestDisplayNames	el_GR	uname	fr_FR	Γαλλικά (Γαλλία)
+loctest.cpp TestDisplayNames	el_GR	ulanguage	ca_ES	Καταλανικά
+loctest.cpp TestDisplayNames	el_GR	uscript	ca_ES	
+loctest.cpp TestDisplayNames	el_GR	ucountry	ca_ES	Ισπανία
+loctest.cpp TestDisplayNames	el_GR	uvariant	ca_ES	
+loctest.cpp TestDisplayNames	el_GR	uname	ca_ES	Καταλανικά (Ισπανία)
+loctest.cpp TestDisplayNames	el_GR	ulanguage	el_GR	Ελληνικά
+loctest.cpp TestDisplayNames	el_GR	uscript	el_GR	
+loctest.cpp TestDisplayNames	el_GR	ucountry	el_GR	Ελλάδα
+loctest.cpp TestDisplayNames	el_GR	uvariant	el_GR	
+loctest.cpp TestDisplayNames	el_GR	uname	el_GR	Ελληνικά (Ελλάδα)
+loctest.cpp TestDisplayNames	el_GR	ulanguage	no_NO_NY	Νορβηγικά
+loctest.cpp TestDisplayNames	el_GR	uscript	no_NO_NY	
+loctest.cpp TestDisplayNames	el_GR	ucountry	no_NO_NY	Νορβηγία
+loctest.cpp TestDisplayNames	el_GR	uvariant	no_NO_NY	NY
+loctest.cpp TestDisplayNames	el_GR	uname	no_NO_NY	Νορβηγικά (Νορβηγία, NY)
+loctest.cpp TestDisplayNames	el_GR	ulanguage	it	Ιταλικά
+loctest.cpp TestDisplayNames	el_GR	uscript	it	
+loctest.cpp TestDisplayNames	el_GR	ucountry	it	
+loctest.cpp TestDisplayNames	el_GR	uvariant	it	
+loctest.cpp TestDisplayNames	el_GR	uname	it	Ιταλικά
+loctest.cpp TestDisplayNames	el_GR	ulanguage	xx_YY	xx
+loctest.cpp TestDisplayNames	el_GR	uscript	xx_YY	
+loctest.cpp TestDisplayNames	el_GR	ucountry	xx_YY	YY
+loctest.cpp TestDisplayNames	el_GR	uvariant	xx_YY	
+loctest.cpp TestDisplayNames	el_GR	uname	xx_YY	xx (YY)
+loctest.cpp TestDisplayNames	el_GR	ulanguage	zh_Hans_CN	Κινεζικά
+loctest.cpp TestDisplayNames	el_GR	uscript	zh_Hans_CN	Απλοποιημένο Χαν
+loctest.cpp TestDisplayNames	el_GR	ucountry	zh_Hans_CN	Κίνα
+loctest.cpp TestDisplayNames	el_GR	uvariant	zh_Hans_CN	
+loctest.cpp TestDisplayNames	el_GR	uname	zh_Hans_CN	Κινεζικά (Απλοποιημένο, Κίνα)
+cloctst.c TestDisplayNames	en_US	ulanguage	en_US	English
+cloctst.c TestDisplayNames	en_US	uscript	en_US	
+cloctst.c TestDisplayNames	en_US	ucountry	en_US	United States
+cloctst.c TestDisplayNames	en_US	uvariant	en_US	
+cloctst.c TestDisplayNames	en_US	uname	en_US	English (United States)
+cloctst.c TestDisplayNames	en_US	ulanguage	fr_FR	French
+cloctst.c TestDisplayNames	en_US	uscript	fr_FR	
+cloctst.c TestDisplayNames	en_US	ucountry	fr_FR	France
+cloctst.c TestDisplayNames	en_US	uvariant	fr_FR	
+cloctst.c TestDisplayNames	en_US	uname	fr_FR	French (France)
+cloctst.c TestDisplayNames	en_US	ulanguage	ca_ES	Catalan
+cloctst.c TestDisplayNames	en_US	uscript	ca_ES	
+cloctst.c TestDisplayNames	en_US	ucountry	ca_ES	Spain
+cloctst.c TestDisplayNames	en_US	uvariant	ca_ES	
+cloctst.c TestDisplayNames	en_US	uname	ca_ES	Catalan (Spain)
+cloctst.c TestDisplayNames	en_US	ulanguage	el_GR	Greek
+cloctst.c TestDisplayNames	en_US	uscript	el_GR	
+cloctst.c TestDisplayNames	en_US	ucountry	el_GR	Greece
+cloctst.c TestDisplayNames	en_US	uvariant	el_GR	
+cloctst.c TestDisplayNames	en_US	uname	el_GR	Greek (Greece)
+cloctst.c TestDisplayNames	en_US	ulanguage	no_NO_NY	Norwegian
+cloctst.c TestDisplayNames	en_US	uscript	no_NO_NY	
+cloctst.c TestDisplayNames	en_US	ucountry	no_NO_NY	Norway
+cloctst.c TestDisplayNames	en_US	uvariant	no_NO_NY	NY
+cloctst.c TestDisplayNames	en_US	uname	no_NO_NY	Norwegian (Norway, NY)
+cloctst.c TestDisplayNames	en_US	ulanguage	zh_Hans_CN	Chinese
+cloctst.c TestDisplayNames	en_US	uscript	zh_Hans_CN	Simplified Han
+cloctst.c TestDisplayNames	en_US	ucountry	zh_Hans_CN	China
+cloctst.c TestDisplayNames	en_US	uvariant	zh_Hans_CN	
+cloctst.c TestDisplayNames	en_US	uname	zh_Hans_CN	Chinese (Simplified, China)
+cloctst.c TestDisplayNames	en_US	ulanguage	de_DE@collation=phonebook	German
+cloctst.c TestDisplayNames	en_US	uscript	de_DE@collation=phonebook	
+cloctst.c TestDisplayNames	en_US	ucountry	de_DE@collation=phonebook	Germany
+cloctst.c TestDisplayNames	en_US	uvariant	de_DE@collation=phonebook	
+cloctst.c TestDisplayNames	en_US	uname	de_DE@collation=phonebook	German (Germany, Sort Order=Phonebook Sort Order)
+cloctst.c TestDisplayNames	en_US	ulanguage	es@collation=traditional	Spanish
+cloctst.c TestDisplayNames	en_US	uscript	es@collation=traditional	
+cloctst.c TestDisplayNames	en_US	ucountry	es@collation=traditional	
+cloctst.c TestDisplayNames	en_US	uvariant	es@collation=traditional	
+cloctst.c TestDisplayNames	en_US	uname	es@collation=traditional	Spanish (Sort Order=Traditional Sort Order)
+cloctst.c TestDisplayNames	en_US	ulanguage	ja_JP@calendar=japanese	Japanese
+cloctst.c TestDisplayNames	en_US	uscript	ja_JP@calendar=japanese	
+cloctst.c TestDisplayNames	en_US	ucountry	ja_JP@calendar=japanese	Japan
+cloctst.c TestDisplayNames	en_US	uvariant	ja_JP@calendar=japanese	
+cloctst.c TestDisplayNames	en_US	uname	ja_JP@calendar=japanese	Japanese (Japan, Calendar=Japanese Calendar)
+cloctst.c TestDisplayNames	fr_FR	ulanguage	en_US	anglais
+cloctst.c TestDisplayNames	fr_FR	uscript	en_US	
+cloctst.c TestDisplayNames	fr_FR	ucountry	en_US	États-Unis
+cloctst.c TestDisplayNames	fr_FR	uvariant	en_US	
+cloctst.c TestDisplayNames	fr_FR	uname	en_US	anglais (États-Unis)
+cloctst.c TestDisplayNames	fr_FR	ulanguage	fr_FR	français
+cloctst.c TestDisplayNames	fr_FR	uscript	fr_FR	
+cloctst.c TestDisplayNames	fr_FR	ucountry	fr_FR	France
+cloctst.c TestDisplayNames	fr_FR	uvariant	fr_FR	
+cloctst.c TestDisplayNames	fr_FR	uname	fr_FR	français (France)
+cloctst.c TestDisplayNames	fr_FR	ulanguage	ca_ES	catalan
+cloctst.c TestDisplayNames	fr_FR	uscript	ca_ES	
+cloctst.c TestDisplayNames	fr_FR	ucountry	ca_ES	Espagne
+cloctst.c TestDisplayNames	fr_FR	uvariant	ca_ES	
+cloctst.c TestDisplayNames	fr_FR	uname	ca_ES	catalan (Espagne)
+cloctst.c TestDisplayNames	fr_FR	ulanguage	el_GR	grec
+cloctst.c TestDisplayNames	fr_FR	uscript	el_GR	
+cloctst.c TestDisplayNames	fr_FR	ucountry	el_GR	Grèce
+cloctst.c TestDisplayNames	fr_FR	uvariant	el_GR	
+cloctst.c TestDisplayNames	fr_FR	uname	el_GR	grec (Grèce)
+cloctst.c TestDisplayNames	fr_FR	ulanguage	no_NO_NY	norvégien
+cloctst.c TestDisplayNames	fr_FR	uscript	no_NO_NY	
+cloctst.c TestDisplayNames	fr_FR	ucountry	no_NO_NY	Norvège
+cloctst.c TestDisplayNames	fr_FR	uvariant	no_NO_NY	NY
+cloctst.c TestDisplayNames	fr_FR	uname	no_NO_NY	norvégien (Norvège, NY)
+cloctst.c TestDisplayNames	fr_FR	ulanguage	zh_Hans_CN	chinois
+cloctst.c TestDisplayNames	fr_FR	uscript	zh_Hans_CN	sinogrammes simplifiés
+cloctst.c TestDisplayNames	fr_FR	ucountry	zh_Hans_CN	Chine
+cloctst.c TestDisplayNames	fr_FR	uvariant	zh_Hans_CN	
+cloctst.c TestDisplayNames	fr_FR	uname	zh_Hans_CN	chinois (simplifié, Chine)
+cloctst.c TestDisplayNames	fr_FR	ulanguage	de_DE@collation=phonebook	allemand
+cloctst.c TestDisplayNames	fr_FR	uscript	de_DE@collation=phonebook	
+cloctst.c TestDisplayNames	fr_FR	ucountry	de_DE@collation=phonebook	Allemagne
+cloctst.c TestDisplayNames	fr_FR	uvariant	de_DE@collation=phonebook	
+cloctst.c TestDisplayNames	fr_FR	uname	de_DE@collation=phonebook	allemand (Allemagne, ordre de tri=ordre de l’annuaire)
+cloctst.c TestDisplayNames	fr_FR	ulanguage	es@collation=traditional	espagnol
+cloctst.c TestDisplayNames	fr_FR	uscript	es@collation=traditional	
+cloctst.c TestDisplayNames	fr_FR	ucountry	es@collation=traditional	
+cloctst.c TestDisplayNames	fr_FR	uvariant	es@collation=traditional	
+cloctst.c TestDisplayNames	fr_FR	uname	es@collation=traditional	espagnol (ordre de tri=ordre traditionnel)
+cloctst.c TestDisplayNames	fr_FR	ulanguage	ja_JP@calendar=japanese	japonais
+cloctst.c TestDisplayNames	fr_FR	uscript	ja_JP@calendar=japanese	
+cloctst.c TestDisplayNames	fr_FR	ucountry	ja_JP@calendar=japanese	Japon
+cloctst.c TestDisplayNames	fr_FR	uvariant	ja_JP@calendar=japanese	
+cloctst.c TestDisplayNames	fr_FR	uname	ja_JP@calendar=japanese	japonais (Japon, calendrier=calendrier japonais)
+cloctst.c TestDisplayNames	ca_ES	ulanguage	en_US	anglès
+cloctst.c TestDisplayNames	ca_ES	uscript	en_US	
+cloctst.c TestDisplayNames	ca_ES	ucountry	en_US	Estats Units
+cloctst.c TestDisplayNames	ca_ES	uvariant	en_US	
+cloctst.c TestDisplayNames	ca_ES	uname	en_US	anglès (Estats Units)
+cloctst.c TestDisplayNames	ca_ES	ulanguage	fr_FR	francès
+cloctst.c TestDisplayNames	ca_ES	uscript	fr_FR	
+cloctst.c TestDisplayNames	ca_ES	ucountry	fr_FR	França
+cloctst.c TestDisplayNames	ca_ES	uvariant	fr_FR	
+cloctst.c TestDisplayNames	ca_ES	uname	fr_FR	francès (França)
+cloctst.c TestDisplayNames	ca_ES	ulanguage	ca_ES	català
+cloctst.c TestDisplayNames	ca_ES	uscript	ca_ES	
+cloctst.c TestDisplayNames	ca_ES	ucountry	ca_ES	Espanya
+cloctst.c TestDisplayNames	ca_ES	uvariant	ca_ES	
+cloctst.c TestDisplayNames	ca_ES	uname	ca_ES	català (Espanya)
+cloctst.c TestDisplayNames	ca_ES	ulanguage	el_GR	grec
+cloctst.c TestDisplayNames	ca_ES	uscript	el_GR	
+cloctst.c TestDisplayNames	ca_ES	ucountry	el_GR	Grècia
+cloctst.c TestDisplayNames	ca_ES	uvariant	el_GR	
+cloctst.c TestDisplayNames	ca_ES	uname	el_GR	grec (Grècia)
+cloctst.c TestDisplayNames	ca_ES	ulanguage	no_NO_NY	noruec
+cloctst.c TestDisplayNames	ca_ES	uscript	no_NO_NY	
+cloctst.c TestDisplayNames	ca_ES	ucountry	no_NO_NY	Noruega
+cloctst.c TestDisplayNames	ca_ES	uvariant	no_NO_NY	NY
+cloctst.c TestDisplayNames	ca_ES	uname	no_NO_NY	noruec (Noruega, NY)
+cloctst.c TestDisplayNames	ca_ES	ulanguage	zh_Hans_CN	xinès
+cloctst.c TestDisplayNames	ca_ES	uscript	zh_Hans_CN	han simplificat
+cloctst.c TestDisplayNames	ca_ES	ucountry	zh_Hans_CN	Xina
+cloctst.c TestDisplayNames	ca_ES	uvariant	zh_Hans_CN	
+cloctst.c TestDisplayNames	ca_ES	uname	zh_Hans_CN	xinès (simplificat, Xina)
+cloctst.c TestDisplayNames	ca_ES	ulanguage	de_DE@collation=phonebook	alemany
+cloctst.c TestDisplayNames	ca_ES	uscript	de_DE@collation=phonebook	
+cloctst.c TestDisplayNames	ca_ES	ucountry	de_DE@collation=phonebook	Alemanya
+cloctst.c TestDisplayNames	ca_ES	uvariant	de_DE@collation=phonebook	
+cloctst.c TestDisplayNames	ca_ES	uname	de_DE@collation=phonebook	alemany (Alemanya, ordre=ordre de la guia telefònica)
+cloctst.c TestDisplayNames	ca_ES	ulanguage	es@collation=traditional	espanyol
+cloctst.c TestDisplayNames	ca_ES	uscript	es@collation=traditional	
+cloctst.c TestDisplayNames	ca_ES	ucountry	es@collation=traditional	
+cloctst.c TestDisplayNames	ca_ES	uvariant	es@collation=traditional	
+cloctst.c TestDisplayNames	ca_ES	uname	es@collation=traditional	espanyol (ordre=ordre tradicional)
+cloctst.c TestDisplayNames	ca_ES	ulanguage	ja_JP@calendar=japanese	japonès
+cloctst.c TestDisplayNames	ca_ES	uscript	ja_JP@calendar=japanese	
+cloctst.c TestDisplayNames	ca_ES	ucountry	ja_JP@calendar=japanese	Japó
+cloctst.c TestDisplayNames	ca_ES	uvariant	ja_JP@calendar=japanese	
+cloctst.c TestDisplayNames	ca_ES	uname	ja_JP@calendar=japanese	japonès (Japó, calendari=calendari japonès)
+cloctst.c TestDisplayNames	el_GR	ulanguage	en_US	Αγγλικά
+cloctst.c TestDisplayNames	el_GR	uscript	en_US	
+cloctst.c TestDisplayNames	el_GR	ucountry	en_US	Ηνωμένες Πολιτείες
+cloctst.c TestDisplayNames	el_GR	uvariant	en_US	
+cloctst.c TestDisplayNames	el_GR	uname	en_US	Αγγλικά (Ηνωμένες Πολιτείες)
+cloctst.c TestDisplayNames	el_GR	ulanguage	fr_FR	Γαλλικά
+cloctst.c TestDisplayNames	el_GR	uscript	fr_FR	
+cloctst.c TestDisplayNames	el_GR	ucountry	fr_FR	Γαλλία
+cloctst.c TestDisplayNames	el_GR	uvariant	fr_FR	
+cloctst.c TestDisplayNames	el_GR	uname	fr_FR	Γαλλικά (Γαλλία)
+cloctst.c TestDisplayNames	el_GR	ulanguage	ca_ES	Καταλανικά
+cloctst.c TestDisplayNames	el_GR	uscript	ca_ES	
+cloctst.c TestDisplayNames	el_GR	ucountry	ca_ES	Ισπανία
+cloctst.c TestDisplayNames	el_GR	uvariant	ca_ES	
+cloctst.c TestDisplayNames	el_GR	uname	ca_ES	Καταλανικά (Ισπανία)
+cloctst.c TestDisplayNames	el_GR	ulanguage	el_GR	Ελληνικά
+cloctst.c TestDisplayNames	el_GR	uscript	el_GR	
+cloctst.c TestDisplayNames	el_GR	ucountry	el_GR	Ελλάδα
+cloctst.c TestDisplayNames	el_GR	uvariant	el_GR	
+cloctst.c TestDisplayNames	el_GR	uname	el_GR	Ελληνικά (Ελλάδα)
+cloctst.c TestDisplayNames	el_GR	ulanguage	no_NO_NY	Νορβηγικά
+cloctst.c TestDisplayNames	el_GR	uscript	no_NO_NY	
+cloctst.c TestDisplayNames	el_GR	ucountry	no_NO_NY	Νορβηγία
+cloctst.c TestDisplayNames	el_GR	uvariant	no_NO_NY	NY
+cloctst.c TestDisplayNames	el_GR	uname	no_NO_NY	Νορβηγικά (Νορβηγία, NY)
+cloctst.c TestDisplayNames	el_GR	ulanguage	zh_Hans_CN	Κινεζικά
+cloctst.c TestDisplayNames	el_GR	uscript	zh_Hans_CN	Απλοποιημένο Χαν
+cloctst.c TestDisplayNames	el_GR	ucountry	zh_Hans_CN	Κίνα
+cloctst.c TestDisplayNames	el_GR	uvariant	zh_Hans_CN	
+cloctst.c TestDisplayNames	el_GR	uname	zh_Hans_CN	Κινεζικά (Απλοποιημένο, Κίνα)
+cloctst.c TestDisplayNames	el_GR	ulanguage	de_DE@collation=phonebook	Γερμανικά
+cloctst.c TestDisplayNames	el_GR	uscript	de_DE@collation=phonebook	
+cloctst.c TestDisplayNames	el_GR	ucountry	de_DE@collation=phonebook	Γερμανία
+cloctst.c TestDisplayNames	el_GR	uvariant	de_DE@collation=phonebook	
+cloctst.c TestDisplayNames	el_GR	uname	de_DE@collation=phonebook	Γερμανικά (Γερμανία, Σειρά ταξινόμησης=Σειρά ταξινόμησης τηλεφωνικού καταλόγου)
+cloctst.c TestDisplayNames	el_GR	ulanguage	es@collation=traditional	Ισπανικά
+cloctst.c TestDisplayNames	el_GR	uscript	es@collation=traditional	
+cloctst.c TestDisplayNames	el_GR	ucountry	es@collation=traditional	
+cloctst.c TestDisplayNames	el_GR	uvariant	es@collation=traditional	
+cloctst.c TestDisplayNames	el_GR	uname	es@collation=traditional	Ισπανικά (Σειρά ταξινόμησης=Παραδοσιακή σειρά ταξινόμησης)
+cloctst.c TestDisplayNames	el_GR	ulanguage	ja_JP@calendar=japanese	Ιαπωνικά
+cloctst.c TestDisplayNames	el_GR	uscript	ja_JP@calendar=japanese	
+cloctst.c TestDisplayNames	el_GR	ucountry	ja_JP@calendar=japanese	Ιαπωνία
+cloctst.c TestDisplayNames	el_GR	uvariant	ja_JP@calendar=japanese	
+cloctst.c TestDisplayNames	el_GR	uname	ja_JP@calendar=japanese	Ιαπωνικά (Ιαπωνία, Ημερολόγιο=Ιαπωνικό ημερολόγιο)
+cloctst.c TestDisplayNames	en_US	uname	es@collation=traditional;calendar=japanese	Spanish (Calendar=Japanese Calendar, Sort Order=Traditional Sort Order)
+cloctst.c TestDisplayNames	fr_FR	uname	es@collation=traditional;calendar=japanese	espagnol (calendrier=calendrier japonais, ordre de tri=ordre traditionnel)
+cloctst.c TestDisplayNames	ca_ES	uname	es@collation=traditional;calendar=japanese	espanyol (calendari=calendari japonès, ordre=ordre tradicional)
+cloctst.c TestDisplayNames	el_GR	uname	es@collation=traditional;calendar=japanese	Ισπανικά (Ημερολόγιο=Ιαπωνικό ημερολόγιο, Σειρά ταξινόμησης=Παραδοσιακή σειρά ταξινόμησης)
+cloctst.c TestDisplayNames	ja	uname	az_Cyrl	アゼルバイジャン語 (キリル文字)
+cloctst.c TestDisplayNameBrackets	en	ucountry	en_CC	Cocos (Keeling) Islands
+cloctst.c TestDisplayNameBrackets	en	uname	en_CC	English (Cocos [Keeling] Islands)
+cloctst.c TestDisplayNameBrackets	en	region	CC	Cocos (Keeling) Islands
+cloctst.c TestDisplayNameBrackets	en	locale	en_CC	English (Cocos [Keeling] Islands)
+cloctst.c TestDisplayNameBrackets	en	ucountry	my_MM	Myanmar (Burma)
+cloctst.c TestDisplayNameBrackets	en	uname	my_MM	Burmese (Myanmar [Burma])
+cloctst.c TestDisplayNameBrackets	en	region	MM	Myanmar (Burma)
+cloctst.c TestDisplayNameBrackets	en	locale	my_MM	Burmese (Myanmar [Burma])
+cloctst.c TestDisplayNameBrackets	en	ucountry	my_Mymr_MM	Myanmar (Burma)
+cloctst.c TestDisplayNameBrackets	en	uname	my_Mymr_MM	Burmese (Myanmar, Myanmar [Burma])
+cloctst.c TestDisplayNameBrackets	en	region	MM	Myanmar (Burma)
+cloctst.c TestDisplayNameBrackets	en	locale	my_Mymr_MM	Burmese (Myanmar, Myanmar [Burma])
+cloctst.c TestDisplayNameBrackets	zh	ucountry	en_CC	科科斯（基林）群岛
+cloctst.c TestDisplayNameBrackets	zh	uname	en_CC	英语（科科斯［基林］群岛）
+cloctst.c TestDisplayNameBrackets	zh	region	CC	科科斯（基林）群岛
+cloctst.c TestDisplayNameBrackets	zh	locale	en_CC	英语（科科斯［基林］群岛）
+cloctst.c TestDisplayNameBrackets	zh	ucountry	fr_CG	刚果（布）
+cloctst.c TestDisplayNameBrackets	zh	uname	fr_CG	法语（刚果［布］）
+cloctst.c TestDisplayNameBrackets	zh	region	CG	刚果（布）
+cloctst.c TestDisplayNameBrackets	zh	locale	fr_CG	法语（刚果［布］）
+cloctst.c TestDisplayKeywords	de_AT	ukeyword	currency	Währung
+cloctst.c TestDisplayKeywords	de	ukeyword	calendar	Kalender
+cloctst.c TestDisplayKeywords	de_DE	ukeyword	collation	Sortierung
+cloctst.c TestDisplayKeywordValues	de_AT	uvalue currency	ca_ES@currency=ESP	Spanische Peseta
+cloctst.c TestDisplayKeywordValues	fr_FR	uvalue currency	de_AT@currency=ATS	schilling autrichien
+cloctst.c TestDisplayKeywordValues	it	uvalue currency	de_DE@currency=DEM	marco tedesco
+cloctst.c TestDisplayKeywordValues	en	uvalue currency	el_GR@currency=GRD	Greek Drachma
+cloctst.c TestDisplayKeywordValues	it_IT	uvalue currency	eu_ES@currency=ESP	peseta spagnola
+cloctst.c TestDisplayKeywordValues	es	uvalue collation	de@collation=phonebook	orden de listín telefónico
+cloctst.c TestDisplayKeywordValues	es	uvalue collation	de_DE@collation=phonebook	orden de listín telefónico
+cloctst.c TestDisplayKeywordValues	de	uvalue collation	es_ES@collation=traditional	Traditionelle Sortierung
+cloctst.c TestDisplayKeywordValues	de	uvalue calendar	ja_JP@calendar=japanese	Japanischer Kalender
+cloctst.c TestDisplayKeywordValues	de	uvalue calendar	es@collation=phonebook;calendar=buddhist;currency=DEM	Buddhistischer Kalender
+cloctst.c TestDisplayKeywordValues	de	uvalue collation	es@collation=phonebook;calendar=buddhist;currency=DEM	Telefonbuch-Sortierung
+cloctst.c TestDisplayKeywordValues	de	uvalue currency	es@collation=phonebook;calendar=buddhist;currency=DEM	Deutsche Mark
+cloctst.c TestDisplayName	*	same in	id	
+cloctst.c TestDisplayName	*	same in_ID	id_ID	
+cloctst.c TestDisplayName	*	same iw	he	
+cloctst.c TestDisplayName	*	same iw_IL	he_IL	
+cloctst.c TestDisplayName	*	same ji	yi	
+cloctst.c TestDisplayName	*	same en_BU	en_MM	
+cloctst.c TestDisplayName	*	same en_DY	en_BJ	
+cloctst.c TestDisplayName	*	same en_HV	en_BF	
+cloctst.c TestDisplayName	*	same en_NH	en_VU	
+cloctst.c TestDisplayName	*	same en_RH	en_ZW	
+cloctst.c TestDisplayName	*	same en_TP	en_TL	
+cloctst.c TestDisplayName	*	same en_ZR	en_CD	
+locnmtst.cpp TestUldnDisplayContext	da	locale STANDARD_NAMES MIDDLE_OF_SENTENCE FULL	en	engelsk
+locnmtst.cpp TestUldnDisplayContext	da	locale STANDARD_NAMES MIDDLE_OF_SENTENCE FULL	en@calendar=buddhist	engelsk (buddhistisk kalender)
+locnmtst.cpp TestUldnDisplayContext	da	locale STANDARD_NAMES MIDDLE_OF_SENTENCE FULL	en_GB	engelsk (Storbritannien)
+locnmtst.cpp TestUldnDisplayContext	da	locale STANDARD_NAMES MIDDLE_OF_SENTENCE SHORT	en_GB	engelsk (Storbritannien)
+locnmtst.cpp TestUldnDisplayContext	da	locale DIALECT_NAMES MIDDLE_OF_SENTENCE FULL	en_GB	britisk engelsk
+locnmtst.cpp TestUldnDisplayContext	es	locale STANDARD_NAMES MIDDLE_OF_SENTENCE FULL	en	inglés
+locnmtst.cpp TestUldnDisplayContext	es	locale STANDARD_NAMES MIDDLE_OF_SENTENCE FULL	en_GB	inglés (Reino Unido)
+locnmtst.cpp TestUldnDisplayContext	es	locale STANDARD_NAMES MIDDLE_OF_SENTENCE SHORT	en_GB	inglés (RU)
+locnmtst.cpp TestUldnDisplayContext	es	locale DIALECT_NAMES MIDDLE_OF_SENTENCE FULL	en_GB	inglés británico
+locnmtst.cpp TestUldnDisplayContext	ru	locale STANDARD_NAMES MIDDLE_OF_SENTENCE FULL	uz_Latn	узбекский (латиница)
+locnmtst.cpp TestUldnDisplayContext	da	locale STANDARD_NAMES BEGINNING_OF_SENTENCE FULL	en	Engelsk
+locnmtst.cpp TestUldnDisplayContext	da	locale STANDARD_NAMES BEGINNING_OF_SENTENCE FULL	en@calendar=buddhist	Engelsk (buddhistisk kalender)
+locnmtst.cpp TestUldnDisplayContext	da	locale STANDARD_NAMES BEGINNING_OF_SENTENCE FULL	en_GB	Engelsk (Storbritannien)
+locnmtst.cpp TestUldnDisplayContext	da	locale STANDARD_NAMES BEGINNING_OF_SENTENCE SHORT	en_GB	Engelsk (Storbritannien)
+locnmtst.cpp TestUldnDisplayContext	da	locale DIALECT_NAMES BEGINNING_OF_SENTENCE FULL	en_GB	Britisk engelsk
+locnmtst.cpp TestUldnDisplayContext	es	locale STANDARD_NAMES BEGINNING_OF_SENTENCE FULL	en	Inglés
+locnmtst.cpp TestUldnDisplayContext	es	locale STANDARD_NAMES BEGINNING_OF_SENTENCE FULL	en_GB	Inglés (Reino Unido)
+locnmtst.cpp TestUldnDisplayContext	es	locale STANDARD_NAMES BEGINNING_OF_SENTENCE SHORT	en_GB	Inglés (RU)
+locnmtst.cpp TestUldnDisplayContext	es	locale DIALECT_NAMES BEGINNING_OF_SENTENCE FULL	en_GB	Inglés británico
+locnmtst.cpp TestUldnDisplayContext	ru	locale STANDARD_NAMES BEGINNING_OF_SENTENCE FULL	uz_Latn	Узбекский (латиница)
+locnmtst.cpp TestUldnDisplayContext	da	locale STANDARD_NAMES UI_LIST_OR_MENU FULL	en	Engelsk
+locnmtst.cpp TestUldnDisplayContext	da	locale STANDARD_NAMES UI_LIST_OR_MENU FULL	en@calendar=buddhist	Engelsk (buddhistisk kalender)
+locnmtst.cpp TestUldnDisplayContext	da	locale STANDARD_NAMES UI_LIST_OR_MENU FULL	en_GB	Engelsk (Storbritannien)
+locnmtst.cpp TestUldnDisplayContext	da	locale STANDARD_NAMES UI_LIST_OR_MENU SHORT	en_GB	Engelsk (Storbritannien)
+locnmtst.cpp TestUldnDisplayContext	da	locale DIALECT_NAMES UI_LIST_OR_MENU FULL	en_GB	Britisk engelsk
+locnmtst.cpp TestUldnDisplayContext	es	locale STANDARD_NAMES UI_LIST_OR_MENU FULL	en	Inglés
+locnmtst.cpp TestUldnDisplayContext	es	locale STANDARD_NAMES UI_LIST_OR_MENU FULL	en_GB	Inglés (Reino Unido)
+locnmtst.cpp TestUldnDisplayContext	es	locale STANDARD_NAMES UI_LIST_OR_MENU SHORT	en_GB	Inglés (RU)
+locnmtst.cpp TestUldnDisplayContext	es	locale DIALECT_NAMES UI_LIST_OR_MENU FULL	en_GB	Inglés británico
+locnmtst.cpp TestUldnDisplayContext	ru	locale STANDARD_NAMES UI_LIST_OR_MENU FULL	uz_Latn	Узбекский (латиница)
+locnmtst.cpp TestUldnDisplayContext	da	locale STANDARD_NAMES STANDALONE FULL	en	engelsk
+locnmtst.cpp TestUldnDisplayContext	da	locale STANDARD_NAMES STANDALONE FULL	en@calendar=buddhist	engelsk (buddhistisk kalender)
+locnmtst.cpp TestUldnDisplayContext	da	locale STANDARD_NAMES STANDALONE FULL	en_GB	engelsk (Storbritannien)
+locnmtst.cpp TestUldnDisplayContext	da	locale STANDARD_NAMES STANDALONE SHORT	en_GB	engelsk (Storbritannien)
+locnmtst.cpp TestUldnDisplayContext	da	locale DIALECT_NAMES STANDALONE FULL	en_GB	britisk engelsk
+locnmtst.cpp TestUldnDisplayContext	es	locale STANDARD_NAMES STANDALONE FULL	en	Inglés
+locnmtst.cpp TestUldnDisplayContext	es	locale STANDARD_NAMES STANDALONE FULL	en_GB	Inglés (Reino Unido)
+locnmtst.cpp TestUldnDisplayContext	es	locale STANDARD_NAMES STANDALONE SHORT	en_GB	Inglés (RU)
+locnmtst.cpp TestUldnDisplayContext	es	locale DIALECT_NAMES STANDALONE FULL	en_GB	Inglés británico
+locnmtst.cpp TestUldnDisplayContext	ru	locale STANDARD_NAMES STANDALONE FULL	uz_Latn	Узбекский (латиница)

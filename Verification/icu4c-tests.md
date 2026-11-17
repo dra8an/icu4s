@@ -102,8 +102,8 @@ Compared with ICU4C itself (`Scripts/verify-icu4c.sh`): the 4 kinds of names wit
 
 | File | Lines | What it tests | State |
 |---|---|---|---|
-| `locnmtst.cpp` | | `LocaleDisplayNames`: 16 tests | open (step D4) |
-| `loctest.cpp` (the display name tests) | | `Locale::getDisplayName` and its parts | open (step D4) |
-| `cintltst/cloctst.c` (the display name tests) | | `uloc_getDisplayName` and its parts | open (step D4) |
+| `locnmtst.cpp` | 598 | `LocaleDisplayNames`: 16 tests | **ported**, all 16 (`ICU4CLocaleDisplayNamesTests`): `TestCreate`, `TestCreateDialect`, `TestWithKeywordsAndEverything`, `TestUldnOpen`, `TestUldnOpenDialect`, `TestUldnWithKeywordsAndEverything` (the same case as the test before it), `TestUldnComponents`, `TestRootEtc`, `TestCurrencyKeyword`, `TestUnknownCurrencyKeyword`, `TestUntranslatedKeywords`, `TestPrivateUse`, `TestUldnDisplayContext` (the 40 cases of the table, taken out by a script), `TestUldnWithGarbage`, `TestSubstituteHandling`, `TestNumericRegionID`. Not there: the default locale of the process (`uldn_open(nullptr)`), a script as a number (`UScriptCode`). |
+| `loctest.cpp` (the display name tests) | | `Locale::getDisplayName` and its parts | **ported** (`ICU4CLocaleTestDisplayNames`): `TestDisplayNames` (the table: 8 locales in 4 languages, 160 names), `TestSimpleDisplayNames`. Not there: the names in the default locale of the process. The other tests of the file are about `Locale` itself (its parts, ISO codes, LCIDs, keywords, likely subtags, canonical forms): open, with the public type for a locale. |
+| `cintltst/cloctst.c` (the display name tests) | | `uloc_getDisplayName` and its parts | **ported** (`ICU4CLocaleCTestDisplayNames`): `TestDisplayNames` (the table: 9 locales in 4 languages, 185 names), `TestGetDisplayScriptPreFlighting21160`, `TestDisplayNameBrackets` (20), `TestIllegalArgumentWhenNoDataWithNoSubstitute`, `TestSimpleDisplayNames`, `TestDisplayKeywords` (3), `TestDisplayKeywordValues` (12), `TestDisplayNameWarning`, `TestDisplayName` (12 pairs of an old and a new identifier in every locale). Not there: the sizes of buffers and the warnings of the C functions. |
 
 Converters are not started. Their test files come here when the work starts.
