@@ -89,8 +89,8 @@ package struct BytesOutput: Sendable {
 package protocol ToUnicodeMachine: Sendable {
     /// The bytes of a character that is not complete yet; after an error, the bytes of the error (ICU4C's toUBytes).
     var pending: [UInt8] { get set }
-    /// Converts `source` from `position` on, up to its end or to an error.
-    mutating func toUnicode(_ source: [UInt8], _ position: inout Int, _ out: inout UnicodeOutput) -> ICUConversionError?
+    /// Converts `source` from `position` on, up to its end or to an error. `flush`: no more input comes.
+    mutating func toUnicode(_ source: [UInt8], _ position: inout Int, flush: Bool, _ out: inout UnicodeOutput) -> ICUConversionError?
     /// Back to the state of a new converter.
     mutating func reset()
     /// True for a charset with a substitution character of one byte: one bad byte is then U+001A and not U+FFFD.
@@ -101,7 +101,7 @@ package protocol ToUnicodeMachine: Sendable {
 package protocol FromUnicodeMachine: Sendable {
     /// A lead surrogate at the end of a piece of input; after an error, the code point of the error (ICU4C's fromUChar32).
     var pending: UInt32 { get set }
-    mutating func fromUnicode(_ source: [UInt16], _ position: inout Int, _ out: inout BytesOutput) -> ICUConversionError?
+    mutating func fromUnicode(_ source: [UInt16], _ position: inout Int, flush: Bool, _ out: inout BytesOutput) -> ICUConversionError?
     mutating func reset()
 }
 
@@ -130,7 +130,7 @@ package struct ToUnicodeConversion: Sendable {
     package mutating func convert(_ source: [UInt8], flush: Bool, into out: inout UnicodeOutput) -> (error: ICUConversionError?, consumed: Int) {
         var position = 0
         while true {
-            var problem = machine.toUnicode(source, &position, &out)
+            var problem = machine.toUnicode(source, &position, flush: flush, &out)
             if problem == nil {
                 if flush && !machine.pending.isEmpty {
                     // The input ends in the middle of a character.
@@ -219,7 +219,7 @@ package struct FromUnicodeConversion: Sendable {
     package mutating func convert(_ source: [UInt16], flush: Bool, into out: inout BytesOutput) -> (error: ICUConversionError?, consumed: Int) {
         var position = 0
         while true {
-            var problem = machine.fromUnicode(source, &position, &out)
+            var problem = machine.fromUnicode(source, &position, flush: flush, &out)
             if problem == nil {
                 if flush && machine.pending != 0 {
                     // The input ends with a lead surrogate.

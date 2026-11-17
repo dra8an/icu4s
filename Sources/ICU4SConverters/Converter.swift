@@ -25,8 +25,28 @@ public struct ICUConverter: Sendable {
     public static let latin1 = ICUConverter("ISO-8859-1", substitute: [0x1A], to: { Latin1ToUnicode(isASCII: false) }, from: { Latin1FromUnicode(isASCII: false) })
     public static let ascii = ICUConverter("US-ASCII", substitute: [0x1A], to: { Latin1ToUnicode(isASCII: true) }, from: { Latin1FromUnicode(isASCII: true) })
 
+    /// UTF-16 with the byte order of a byte order mark, or else big endian. It writes the byte order of the machine, with a mark.
+    public static let utf16 = ICUConverter("UTF-16", substitute: platformIsLittleEndian ? [0xFD, 0xFF] : [0xFF, 0xFD],
+                                           to: { UTF16ToUnicode(.detect) }, from: { UTF16FromUnicode(bigEndian: !platformIsLittleEndian, mark: true) })
+    public static let utf16BE = ICUConverter("UTF-16BE", substitute: [0xFF, 0xFD], to: { UTF16ToUnicode(.big) }, from: { UTF16FromUnicode(bigEndian: true, mark: false) })
+    public static let utf16LE = ICUConverter("UTF-16LE", substitute: [0xFD, 0xFF], to: { UTF16ToUnicode(.little) }, from: { UTF16FromUnicode(bigEndian: false, mark: false) })
+    public static let utf32 = ICUConverter("UTF-32", substitute: platformIsLittleEndian ? [0xFD, 0xFF, 0, 0] : [0, 0, 0xFF, 0xFD],
+                                           to: { UTF32ToUnicode(.detect) }, from: { UTF32FromUnicode(bigEndian: !platformIsLittleEndian, mark: true) })
+    public static let utf32BE = ICUConverter("UTF-32BE", substitute: [0, 0, 0xFF, 0xFD], to: { UTF32ToUnicode(.big) }, from: { UTF32FromUnicode(bigEndian: true, mark: false) })
+    public static let utf32LE = ICUConverter("UTF-32LE", substitute: [0xFD, 0xFF, 0, 0], to: { UTF32ToUnicode(.little) }, from: { UTF32FromUnicode(bigEndian: false, mark: false) })
+
+    /// ICU4C's variants for the charsets of Java: "Unicode" (a byte order mark must be there), "UnicodeBig" and
+    /// "UnicodeLittle" (a mark of the other byte order is an error; they write a mark), and UTF-16 that writes big endian.
+    static let javaVariants: [ICUConverter] = [
+        ICUConverter("UTF-16,version=1", substitute: platformIsLittleEndian ? [0xFD, 0xFF] : [0xFF, 0xFD],
+                     to: { UTF16ToUnicode(.detect, version: 1) }, from: { UTF16FromUnicode(bigEndian: !platformIsLittleEndian, mark: true) }),
+        ICUConverter("UTF-16,version=2", substitute: [0xFF, 0xFD], to: { UTF16ToUnicode(.detect, version: 2) }, from: { UTF16FromUnicode(bigEndian: true, mark: true) }),
+        ICUConverter("UTF-16BE,version=1", substitute: [0xFF, 0xFD], to: { UTF16ToUnicode(.big, version: 1) }, from: { UTF16FromUnicode(bigEndian: true, mark: true) }),
+        ICUConverter("UTF-16LE,version=1", substitute: [0xFD, 0xFF], to: { UTF16ToUnicode(.little, version: 1) }, from: { UTF16FromUnicode(bigEndian: false, mark: true) }),
+    ]
+
     /// The converters that need no data.
-    public static let algorithmic: [ICUConverter] = [.utf8, .cesu8, .latin1, .ascii]
+    public static let algorithmic: [ICUConverter] = [.utf8, .cesu8, .latin1, .ascii, .utf16, .utf16BE, .utf16LE, .utf32, .utf32BE, .utf32LE] + javaVariants
 
     /// A converter that needs no data, by ICU4C's name of it. nil: no such converter.
     public static func algorithmic(named name: String) -> ICUConverter? {
