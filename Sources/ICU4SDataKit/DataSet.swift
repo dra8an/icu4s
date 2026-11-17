@@ -186,6 +186,8 @@ public struct Table: Equatable, Sendable {
                 if let alias = text(1 << 16 | index[name]!), let target = Int(alias) { keep.insert(strings[target]) }
             }
         } else {
+            // The city of a zone with no city is the city of the zone "unknown": that name always stays.
+            if index["Etc/Unknown"] != nil { keep.insert("Etc/Unknown") }
             for name in keep {
                 if let canonical = text(15 << 16 | index[name]!) { keep.insert(canonical) }
             }

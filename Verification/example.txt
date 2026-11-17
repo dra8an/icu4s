@@ -23,9 +23,9 @@ data: dates/names        7,884 bytes (the full table: 440,288 bytes). Locales wi
 data: dates/patterns     7,919 bytes (the full table: 214,297 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: gregorian.
 data: names/regions     26,473 bytes (the full table: 1,134,161 bytes). Locales with data: de en es es-419 es-MX ja sv.
 data: numbers              461 bytes (the full table: 13,835 bytes). Locales with data: de es es-419 ja sv und.
-data: zones/names        2,114 bytes (the full table: 2,896,065 bytes). Locales with data: de en es es-419 ja sv und.
+data: zones/names        2,255 bytes (the full table: 2,896,065 bytes). Locales with data: de en es es-419 ja sv und.
 data: zones/rules          514 bytes (the full table: 131,028 bytes). Locales with data: und. Zones: 1.
-data: in total          46,857 bytes
+data: in total          46,998 bytes
 Build complete!
 de regions: Deutschland, Japan, Vereinigte Staaten
 de gregorian: Januar, Februar, März | So. Mo. Di. Mi. Do. Fr. Sa. | v. Chr., n. Chr.
@@ -76,9 +76,9 @@ data: dates/names        8,209 bytes (the full table: 440,288 bytes). Locales wi
 data: dates/patterns    11,968 bytes (the full table: 214,297 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: gregorian japanese.
 data: names/regions     26,473 bytes (the full table: 1,134,161 bytes). Locales with data: de en es es-419 es-MX ja sv.
 data: numbers              461 bytes (the full table: 13,835 bytes). Locales with data: de es es-419 ja sv und.
-data: zones/names        2,114 bytes (the full table: 2,896,065 bytes). Locales with data: de en es es-419 ja sv und.
+data: zones/names        2,255 bytes (the full table: 2,896,065 bytes). Locales with data: de en es es-419 ja sv und.
 data: zones/rules          514 bytes (the full table: 131,028 bytes). Locales with data: und. Zones: 1.
-data: in total          51,231 bytes
+data: in total          51,372 bytes
 Build complete!
 ja japanese: 1月, 2月, 3月 | 日 月 火 水 木 金 土 | 平成, 令和
 
@@ -120,7 +120,7 @@ the debug build says: Precondition failed: the data table dates/names and the li
 == 7. An app that names a calendar of the product ICU4SCalendars ==
   + calendar hebrew (kind dates/names)
   + calendar hebrew (kind dates/patterns)
-data: in total          52,454 bytes
+data: in total          52,595 bytes
 -- without the product: the function of the calendar is missing
 Undefined symbols for architecture arm64:
   "_icu4s_fields_hebrew", referenced from:
@@ -138,9 +138,9 @@ exit code: 1
 -- with a list in the configuration: Asia/Tokyo
   + zone Asia/Tokyo (kind zones/names)
   + zone Asia/Tokyo (kind zones/rules)
-data: zones/names        2,665 bytes (the full table: 2,896,065 bytes). Locales with data: de en es es-419 ja sv und.
+data: zones/names        2,810 bytes (the full table: 2,896,065 bytes). Locales with data: de en es es-419 ja sv und.
 data: zones/rules          628 bytes (the full table: 131,028 bytes). Locales with data: und. Zones: 2.
-data: in total          47,510 bytes
+data: in total          47,655 bytes
 Build complete!
 Asia/Tokyo: 18:07 日本標準時
 America/New_York: the data does not have this time zone

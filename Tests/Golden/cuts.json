@@ -517,7 +517,7 @@
   }
  },
  {
-  "crc": 1620839321,
+  "crc": 1115112440,
   "helpers": 7,
   "list": 120,
   "locales": 9,
@@ -568,12 +568,12 @@
    "dates/names": 2143,
    "dates/patterns": 3613,
    "numbers": 297,
-   "zones/names": 1115,
+   "zones/names": 1159,
    "zones/rules": 514
   }
  },
  {
-  "crc": 3447294859,
+  "crc": 2112388210,
   "helpers": 51,
   "list": 616,
   "locales": 59,
@@ -648,7 +648,7 @@
    "dates/names": 7872,
    "dates/patterns": 7907,
    "numbers": 449,
-   "zones/names": 5269,
+   "zones/names": 5414,
    "zones/rules": 1987
   }
  },
@@ -709,7 +709,7 @@
   }
  },
  {
-  "crc": 1726268112,
+  "crc": 1559194471,
   "helpers": 0,
   "list": 9084,
   "locales": 907,
@@ -754,7 +754,7 @@
    "dates/names": 305930,
    "dates/patterns": 117692,
    "numbers": 13835,
-   "zones/names": 73703,
+   "zones/names": 79095,
    "zones/rules": 1512
   }
  },

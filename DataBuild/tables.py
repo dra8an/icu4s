@@ -381,6 +381,9 @@ class Table:
                 if alias is not None:
                     keep.add(self.strings[int(alias)])
         else:
+            # The city of a zone with no city is the city of the zone "unknown": that name always stays.
+            if "Etc/Unknown" in index:
+                keep.add("Etc/Unknown")
             for name in list(keep):
                 if 15 << 16 | index[name] in root:
                     keep.add(root[15 << 16 | index[name]])
