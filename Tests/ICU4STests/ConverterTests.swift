@@ -21,6 +21,10 @@ import ICU4STestSupport
         #expect(try ICUConverter.utf7.encode("Hi Mom -☺-!") == Array("Hi Mom -+Jjo--!".utf8) && ICUConverter.utf7.decode(Array("Hi Mom -+Jjo--!".utf8)) == "Hi Mom -☺-!")
         #expect(try ICUConverter.imapMailboxName.encode("~peter/mail/日本語") == Array("~peter/mail/&ZeVnLIqe-".utf8))
         #expect(try ICUConverter.imapMailboxName.decode(Array("~peter/mail/&ZeVnLIqe-/&U,BTFw-".utf8)) == "~peter/mail/日本語/台北")
+        // BOCU-1: text of one script is one byte for each character; there and back.
+        let russian = "Привет, мир"
+        let bytes: [UInt8] = [0xD3, 0xD3, 0x90, 0x88, 0x82, 0x85, 0x92, 0x4B, 0xF8, 0x20, 0xD3, 0xF0, 0x88, 0x90]
+        #expect(try ICUConverter.bocu1.encode(russian) == bytes && ICUConverter.bocu1.decode(bytes) == russian)
     }
 
     @Test func whatCannotBeConverted() throws {
@@ -64,11 +68,11 @@ import ICU4STestSupport
     }
 
     @Test func namesOfTheConverters() {
-        #expect(ICUConverter.algorithmic.count == 17 && Set(ICUConverter.algorithmic.map(\.name)).count == 17)
+        #expect(ICUConverter.algorithmic.count == 18 && Set(ICUConverter.algorithmic.map(\.name)).count == 18)
         #expect(ICUConverter.algorithmic(named: "UTF-16BE")?.name == "UTF-16BE" && ICUConverter.algorithmic(named: "no-such") == nil)
     }
 
-    /// ICU4C 80: each 37th of 248,727 conversions with 17 converters (the result, the offsets, the error and its input).
+    /// ICU4C 80: each 61st of 436,002 conversions with 18 converters (the result, the offsets, the error and its input).
     @Test func againstICU4C() {
         var same = 0, different: [String] = []
         for line in golden("conversions-icu4c.txt") {
@@ -76,6 +80,6 @@ import ICU4STestSupport
             let ours = conversionCase(fields[0..<5].joined(separator: "\t"))
             if ours == line { same += 1 } else if different.count < 5 { different.append("\(line): \(ours)") }
         }
-        #expect(different == [] && same == 6_723)
+        #expect(different == [] && same == 7_148)
     }
 }

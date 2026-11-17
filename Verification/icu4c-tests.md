@@ -108,7 +108,7 @@ Compared with ICU4C itself (`Scripts/verify-icu4c.sh`): the 4 kinds of names wit
 
 ### Converters
 
-Compared with ICU4C itself (`Scripts/verify-icu4c.sh`): the 17 converters with no data that exist so far (UTF-8, CESU-8, ISO-8859-1, US-ASCII, UTF-16 and UTF-32 in all their forms, UTF-7, IMAP-mailbox-name): 248,727 conversions (to Unicode and from it; texts, bytes that are not valid, surrogates with no partner; 9 or 12 callbacks; all at once with offsets, and in pieces), all the same.
+Compared with ICU4C itself (`Scripts/verify-icu4c.sh`): the 18 converters with no data that exist so far (UTF-8, CESU-8, ISO-8859-1, US-ASCII, UTF-16 and UTF-32 in all their forms, UTF-7, IMAP-mailbox-name, BOCU-1): 436,002 conversions (to Unicode and from it; texts, bytes that are not valid, surrogates with no partner, what ICU4C itself wrote and the same damaged; 9 or 12 callbacks; all at once with offsets, and in pieces), all the same.
 
 | File | Lines | What it tests | State |
 |---|---|---|---|

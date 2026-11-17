@@ -53,9 +53,12 @@ public struct ICUConverter: Sendable {
     /// The names of mailboxes in IMAP (RFC 2060): a stricter UTF-7.
     public static let imapMailboxName = ICUConverter("IMAP-mailbox-name", substitute: [0x3F], to: { IMAPToUnicode() }, from: { IMAPFromUnicode() })
 
+    /// BOCU-1: a compact form of Unicode whose bytes sort as the code points do.
+    public static let bocu1 = ICUConverter("BOCU-1", substitute: [0x1A], to: { BOCU1ToUnicode() }, from: { BOCU1FromUnicode() })
+
     /// The converters that need no data.
     public static let algorithmic: [ICUConverter] = [.utf8, .cesu8, .latin1, .ascii, .utf16, .utf16BE, .utf16LE, .utf32, .utf32BE, .utf32LE, .utf7, .utf7Restricted,
-                                                     .imapMailboxName]
+                                                     .imapMailboxName, .bocu1]
         + javaVariants
 
     /// A converter that needs no data, by ICU4C's name of it. nil: no such converter.

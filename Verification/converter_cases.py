@@ -2,6 +2,11 @@
 "icu4s-verify convert"): for each converter, inputs in both directions, with each callback, all at once and in pieces.
 
     python3 converter_cases.py <converter>... > cases.txt
+    python3 converter_cases.py --back <ICU4C's output for cases.txt> > more-cases.txt
+
+The second form makes cases for the way back: what ICU4C wrote from Unicode, as input to Unicode, whole and with
+one byte changed, left out, or cut off. So a converter with states (UTF-7, BOCU-1, SCSU) gets valid input in its
+own form, which bytes by chance do not give.
 
 A line: the converter, "to" or "from", the callback, the size of the pieces, the input in hex.
 The inputs are made with a fixed seed, so the file is the same each time.
@@ -25,7 +30,35 @@ def units(text):
     return [int.from_bytes(data[i:i + 2], "big") for i in range(0, len(data), 2)]
 
 
+def back(path):
+    rng = random.Random(20261118)
+    out = []
+    seen = set()
+    for line in open(path, encoding="utf-8"):
+        fields = line.rstrip("\n").split("\t")
+        if len(fields) < 6 or fields[1] != "from" or fields[2] != "?" or fields[3] != "0" or not fields[5] or (fields[0], fields[5]) in seen:
+            continue
+        seen.add((fields[0], fields[5]))
+        data = bytes.fromhex(fields[5])
+        inputs = [data]
+        changed = bytearray(data)
+        changed[rng.randrange(len(changed))] = rng.randint(0, 255)
+        inputs.append(bytes(changed))
+        if len(data) > 1:
+            at = rng.randrange(len(data))
+            inputs += [data[:at] + data[at + 1:], data[:rng.randint(1, len(data) - 1)]]
+        for one in inputs:
+            for callback in TO_CALLBACKS:
+                for step in (0, 1, 2, 3):
+                    if step == 0 or (callback in ("?", ".", "&") and len(one) > step):
+                        out.append("\t".join([fields[0], "to", callback, str(step), one.hex()]))
+    print("\n".join(dict.fromkeys(out)))
+
+
 def main():
+    if sys.argv[1] == "--back":
+        back(sys.argv[2])
+        return
     rng = random.Random(20261117)
     out = []
     unit_inputs = [units(text) for text in TEXTS]
