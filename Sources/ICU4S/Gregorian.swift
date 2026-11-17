@@ -36,6 +36,15 @@ public struct ICUDateFields: Sendable {
     public var weekRule: (firstWeekday: Int, minimalDays: Int)?
 }
 
+extension ICUDateFields {
+    /// A point in time in whole milliseconds, from seconds. A time with milliseconds is seldom exact as seconds
+    /// (16:36:31.567 is 31.566999... seconds), so a time that is less than half a microsecond before a
+    /// millisecond is that millisecond. Without this, such a time would show 566 milliseconds.
+    public static func milliseconds(_ secondsSince1970: Double) -> Double {
+        (secondsSince1970 * 1000 + 0.0005).rounded(.down)
+    }
+}
+
 enum GregorianCalendar {
     /// 15 October 1582, as days from 1 January 1970.
     static let cutover = -141_427
@@ -85,7 +94,7 @@ enum GregorianCalendar {
 
     /// The fields of a point in time: seconds from 1 January 1970 UTC, at an offset from UTC in seconds.
     static func fields(secondsSince1970: Double, offset: Int) -> ICUDateFields {
-        let local = (secondsSince1970 * 1000).rounded(.down) + Double(offset) * 1000
+        let local = ICUDateFields.milliseconds(secondsSince1970) + Double(offset) * 1000
         let dayNumber = (local / 86_400_000).rounded(.down)
         let millisecondsOfDay = Int(local - dayNumber * 86_400_000)
         let days = Int(dayNumber)

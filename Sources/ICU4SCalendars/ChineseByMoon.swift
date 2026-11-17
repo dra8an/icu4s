@@ -115,7 +115,7 @@ struct ChineseByMoon {
         // The time of day and the day of the week are the same in every calendar.
         var fields = icu4s_date_fields()
         icu4s_fields_gregorian(seconds, zoneOffset, &fields)
-        let time = (seconds * 1000).rounded(.down)
+        let time = ICUDateFields.milliseconds(seconds)
         let days = Int(((time + Double(zoneOffset) * 1000) / ChineseByMoon.dayMillis).rounded(.down))
         let (gregorianYear, gregorianMonth) = ChineseByMoon.yearAndMonth(ofDay: days)
 

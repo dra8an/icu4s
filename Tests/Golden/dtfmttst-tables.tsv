@@ -1,0 +1,251 @@
+TestGeneral	en	yyyy MM dd HH:mm:ss.SSS	y/M/d H:mm:ss.S	2004 03 10 16:36:31.567	2004/3/10 16:36:31.5
+TestGeneral	en	yyyy MM dd HH:mm:ss.SSS	y/M/d H:mm:ss.SS	2004 03 10 16:36:31.567	2004/3/10 16:36:31.56
+TestGeneral	en	yyyy MM dd HH:mm:ss.SSS	y/M/d H:mm:ss.SSS	2004 03 10 16:36:31.567	2004/3/10 16:36:31.567
+TestGeneral	en	yyyy MM dd HH:mm:ss.SSS	y/M/d H:mm:ss.SSSS	2004 03 10 16:36:31.567	2004/3/10 16:36:31.5670
+TestStandAloneMonths	en	yyyy MM dd HH:mm:ss	yyyy LLLL dd H:mm:ss	2004 03 10 16:36:31	2004 March 10 16:36:31
+TestStandAloneMonths	en	yyyy MM dd HH:mm:ss	yyyy LLL dd H:mm:ss	2004 03 10 16:36:31	2004 Mar 10 16:36:31
+TestStandAloneMonths	en	yyyy MM dd HH:mm:ss	yyyy LLLL dd H:mm:ss	2004 03 10 16:36:31	2004 March 10 16:36:31
+TestStandAloneMonths	en	yyyy MM dd HH:mm:ss	yyyy LLL dd H:mm:ss	2004 03 10 16:36:31	2004 Mar 10 16:36:31
+TestStandAloneMonths	en	yyyy MM dd HH:mm:ss	LLLL	1970 01 01 0:00:00	January
+TestStandAloneMonths	en	yyyy MM dd HH:mm:ss	LLLL	1970 02 01 0:00:00	February
+TestStandAloneMonths	en	yyyy MM dd HH:mm:ss	LLLL	1970 03 01 0:00:00	March
+TestStandAloneMonths	en	yyyy MM dd HH:mm:ss	LLLL	1970 04 01 0:00:00	April
+TestStandAloneMonths	en	yyyy MM dd HH:mm:ss	LLLL	1970 05 01 0:00:00	May
+TestStandAloneMonths	en	yyyy MM dd HH:mm:ss	LLLL	1970 06 01 0:00:00	June
+TestStandAloneMonths	en	yyyy MM dd HH:mm:ss	LLLL	1970 07 01 0:00:00	July
+TestStandAloneMonths	en	yyyy MM dd HH:mm:ss	LLLL	1970 08 01 0:00:00	August
+TestStandAloneMonths	en	yyyy MM dd HH:mm:ss	LLLL	1970 09 01 0:00:00	September
+TestStandAloneMonths	en	yyyy MM dd HH:mm:ss	LLLL	1970 10 01 0:00:00	October
+TestStandAloneMonths	en	yyyy MM dd HH:mm:ss	LLLL	1970 11 01 0:00:00	November
+TestStandAloneMonths	en	yyyy MM dd HH:mm:ss	LLLL	1970 12 01 0:00:00	December
+TestStandAloneMonths	en	yyyy MM dd HH:mm:ss	LLL	1970 01 01 0:00:00	Jan
+TestStandAloneMonths	en	yyyy MM dd HH:mm:ss	LLL	1970 02 01 0:00:00	Feb
+TestStandAloneMonths	en	yyyy MM dd HH:mm:ss	LLL	1970 03 01 0:00:00	Mar
+TestStandAloneMonths	en	yyyy MM dd HH:mm:ss	LLL	1970 04 01 0:00:00	Apr
+TestStandAloneMonths	en	yyyy MM dd HH:mm:ss	LLL	1970 05 01 0:00:00	May
+TestStandAloneMonths	en	yyyy MM dd HH:mm:ss	LLL	1970 06 01 0:00:00	Jun
+TestStandAloneMonths	en	yyyy MM dd HH:mm:ss	LLL	1970 07 01 0:00:00	Jul
+TestStandAloneMonths	en	yyyy MM dd HH:mm:ss	LLL	1970 08 01 0:00:00	Aug
+TestStandAloneMonths	en	yyyy MM dd HH:mm:ss	LLL	1970 09 01 0:00:00	Sep
+TestStandAloneMonths	en	yyyy MM dd HH:mm:ss	LLL	1970 10 01 0:00:00	Oct
+TestStandAloneMonths	en	yyyy MM dd HH:mm:ss	LLL	1970 11 01 0:00:00	Nov
+TestStandAloneMonths	en	yyyy MM dd HH:mm:ss	LLL	1970 12 01 0:00:00	Dec
+TestStandAloneMonths	cs	yyyy MM dd HH:mm:ss	yyyy LLLL dd H:mm:ss	2004 04 10 16:36:31	2004 duben 10 16:36:31
+TestStandAloneMonths	cs	yyyy MM dd HH:mm:ss	yyyy MMMM dd H:mm:ss	2004 04 10 16:36:31	2004 dubna 10 16:36:31
+TestStandAloneMonths	cs	yyyy MM dd HH:mm:ss	yyyy LLL dd H:mm:ss	2004 04 10 16:36:31	2004 dub 10 16:36:31
+TestStandAloneMonths	cs	yyyy MM dd HH:mm:ss	yyyy LLLL dd H:mm:ss	2004 04 10 16:36:31	2004 duben 10 16:36:31
+TestStandAloneMonths	cs	yyyy MM dd HH:mm:ss	yyyy MMMM dd H:mm:ss	2004 04 10 16:36:31	2004 dubna 10 16:36:31
+TestStandAloneMonths	cs	yyyy MM dd HH:mm:ss	yyyy LLLL dd H:mm:ss	2004 04 10 16:36:31	2004 duben 10 16:36:31
+TestStandAloneMonths	cs	yyyy MM dd HH:mm:ss	yyyy MMMM dd H:mm:ss	2004 04 10 16:36:31	2004 dubna 10 16:36:31
+TestStandAloneMonths	cs	yyyy MM dd HH:mm:ss	LLLL	1970 01 01 0:00:00	leden
+TestStandAloneMonths	cs	yyyy MM dd HH:mm:ss	LLLL	1970 02 01 0:00:00	únor
+TestStandAloneMonths	cs	yyyy MM dd HH:mm:ss	LLLL	1970 03 01 0:00:00	březen
+TestStandAloneMonths	cs	yyyy MM dd HH:mm:ss	LLLL	1970 04 01 0:00:00	duben
+TestStandAloneMonths	cs	yyyy MM dd HH:mm:ss	LLLL	1970 05 01 0:00:00	květen
+TestStandAloneMonths	cs	yyyy MM dd HH:mm:ss	LLLL	1970 06 01 0:00:00	červen
+TestStandAloneMonths	cs	yyyy MM dd HH:mm:ss	LLLL	1970 07 01 0:00:00	červenec
+TestStandAloneMonths	cs	yyyy MM dd HH:mm:ss	LLLL	1970 08 01 0:00:00	srpen
+TestStandAloneMonths	cs	yyyy MM dd HH:mm:ss	LLLL	1970 09 01 0:00:00	září
+TestStandAloneMonths	cs	yyyy MM dd HH:mm:ss	LLLL	1970 10 01 0:00:00	říjen
+TestStandAloneMonths	cs	yyyy MM dd HH:mm:ss	LLLL	1970 11 01 0:00:00	listopad
+TestStandAloneMonths	cs	yyyy MM dd HH:mm:ss	LLLL	1970 12 01 0:00:00	prosinec
+TestStandAloneMonths	cs	yyyy MM dd HH:mm:ss	LLL	1970 01 01 0:00:00	led
+TestStandAloneMonths	cs	yyyy MM dd HH:mm:ss	LLL	1970 02 01 0:00:00	úno
+TestStandAloneMonths	cs	yyyy MM dd HH:mm:ss	LLL	1970 03 01 0:00:00	bře
+TestStandAloneMonths	cs	yyyy MM dd HH:mm:ss	LLL	1970 04 01 0:00:00	dub
+TestStandAloneMonths	cs	yyyy MM dd HH:mm:ss	LLL	1970 05 01 0:00:00	kvě
+TestStandAloneMonths	cs	yyyy MM dd HH:mm:ss	LLL	1970 06 01 0:00:00	čvn
+TestStandAloneMonths	cs	yyyy MM dd HH:mm:ss	LLL	1970 07 01 0:00:00	čvc
+TestStandAloneMonths	cs	yyyy MM dd HH:mm:ss	LLL	1970 08 01 0:00:00	srp
+TestStandAloneMonths	cs	yyyy MM dd HH:mm:ss	LLL	1970 09 01 0:00:00	zář
+TestStandAloneMonths	cs	yyyy MM dd HH:mm:ss	LLL	1970 10 01 0:00:00	říj
+TestStandAloneMonths	cs	yyyy MM dd HH:mm:ss	LLL	1970 11 01 0:00:00	lis
+TestStandAloneMonths	cs	yyyy MM dd HH:mm:ss	LLL	1970 12 01 0:00:00	pro
+TestStandAloneDays	en	yyyy MM dd HH:mm:ss	cccc	1970 01 04 0:00:00	Sunday
+TestStandAloneDays	en	yyyy MM dd HH:mm:ss	cccc	1970 01 05 0:00:00	Monday
+TestStandAloneDays	en	yyyy MM dd HH:mm:ss	cccc	1970 01 06 0:00:00	Tuesday
+TestStandAloneDays	en	yyyy MM dd HH:mm:ss	cccc	1970 01 07 0:00:00	Wednesday
+TestStandAloneDays	en	yyyy MM dd HH:mm:ss	cccc	1970 01 01 0:00:00	Thursday
+TestStandAloneDays	en	yyyy MM dd HH:mm:ss	cccc	1970 01 02 0:00:00	Friday
+TestStandAloneDays	en	yyyy MM dd HH:mm:ss	cccc	1970 01 03 0:00:00	Saturday
+TestStandAloneDays	en	yyyy MM dd HH:mm:ss	ccc	1970 01 04 0:00:00	Sun
+TestStandAloneDays	en	yyyy MM dd HH:mm:ss	ccc	1970 01 05 0:00:00	Mon
+TestStandAloneDays	en	yyyy MM dd HH:mm:ss	ccc	1970 01 06 0:00:00	Tue
+TestStandAloneDays	en	yyyy MM dd HH:mm:ss	ccc	1970 01 07 0:00:00	Wed
+TestStandAloneDays	en	yyyy MM dd HH:mm:ss	ccc	1970 01 01 0:00:00	Thu
+TestStandAloneDays	en	yyyy MM dd HH:mm:ss	ccc	1970 01 02 0:00:00	Fri
+TestStandAloneDays	en	yyyy MM dd HH:mm:ss	ccc	1970 01 03 0:00:00	Sat
+TestStandAloneDays	cs	yyyy MM dd HH:mm:ss	cccc	1970 01 04 0:00:00	neděle
+TestStandAloneDays	cs	yyyy MM dd HH:mm:ss	cccc	1970 01 05 0:00:00	pondělí
+TestStandAloneDays	cs	yyyy MM dd HH:mm:ss	cccc	1970 01 06 0:00:00	úterý
+TestStandAloneDays	cs	yyyy MM dd HH:mm:ss	cccc	1970 01 07 0:00:00	středa
+TestStandAloneDays	cs	yyyy MM dd HH:mm:ss	cccc	1970 01 01 0:00:00	čtvrtek
+TestStandAloneDays	cs	yyyy MM dd HH:mm:ss	cccc	1970 01 02 0:00:00	pátek
+TestStandAloneDays	cs	yyyy MM dd HH:mm:ss	cccc	1970 01 03 0:00:00	sobota
+TestStandAloneDays	cs	yyyy MM dd HH:mm:ss	ccc	1970 01 04 0:00:00	ne
+TestStandAloneDays	cs	yyyy MM dd HH:mm:ss	ccc	1970 01 05 0:00:00	po
+TestStandAloneDays	cs	yyyy MM dd HH:mm:ss	ccc	1970 01 06 0:00:00	út
+TestStandAloneDays	cs	yyyy MM dd HH:mm:ss	ccc	1970 01 07 0:00:00	st
+TestStandAloneDays	cs	yyyy MM dd HH:mm:ss	ccc	1970 01 01 0:00:00	čt
+TestStandAloneDays	cs	yyyy MM dd HH:mm:ss	ccc	1970 01 02 0:00:00	pá
+TestStandAloneDays	cs	yyyy MM dd HH:mm:ss	ccc	1970 01 03 0:00:00	so
+TestShortDays	en	yyyy MM dd HH:mm:ss	EEEEEE, MMM d y	2013 01 13 0:00:00	Su, Jan 13 2013
+TestShortDays	en	yyyy MM dd HH:mm:ss	EEEEEE, MMM d y	2013 01 16 0:00:00	We, Jan 16 2013
+TestShortDays	en	yyyy MM dd HH:mm:ss	EEEEEE d	1970 01 17 0:00:00	Sa 17
+TestShortDays	en	yyyy MM dd HH:mm:ss	cccccc d	1970 01 17 0:00:00	Sa 17
+TestShortDays	en	yyyy MM dd HH:mm:ss	cccccc	1970 01 03 0:00:00	Sa
+TestShortDays	sv	yyyy MM dd HH:mm:ss	EEEEEE d MMM y	2013 01 13 0:00:00	sö 13 jan. 2013
+TestShortDays	sv	yyyy MM dd HH:mm:ss	EEEEEE d MMM y	2013 01 16 0:00:00	on 16 jan. 2013
+TestShortDays	sv	yyyy MM dd HH:mm:ss	EEEEEE d	1970 01 17 0:00:00	lö 17
+TestShortDays	sv	yyyy MM dd HH:mm:ss	cccccc d	1970 01 17 0:00:00	lö 17
+TestShortDays	sv	yyyy MM dd HH:mm:ss	cccccc	1970 01 03 0:00:00	lö
+TestNarrowNames	en	yyyy MM dd HH:mm:ss	yyyy MMMMM dd H:mm:ss	2004 03 10 16:36:31	2004 M 10 16:36:31
+TestNarrowNames	en	yyyy MM dd HH:mm:ss	yyyy LLLLL dd H:mm:ss	2004 03 10 16:36:31	2004 M 10 16:36:31
+TestNarrowNames	en	yyyy MM dd HH:mm:ss	MMMMM	1970 01 01 0:00:00	J
+TestNarrowNames	en	yyyy MM dd HH:mm:ss	MMMMM	1970 02 01 0:00:00	F
+TestNarrowNames	en	yyyy MM dd HH:mm:ss	MMMMM	1970 03 01 0:00:00	M
+TestNarrowNames	en	yyyy MM dd HH:mm:ss	MMMMM	1970 04 01 0:00:00	A
+TestNarrowNames	en	yyyy MM dd HH:mm:ss	MMMMM	1970 05 01 0:00:00	M
+TestNarrowNames	en	yyyy MM dd HH:mm:ss	MMMMM	1970 06 01 0:00:00	J
+TestNarrowNames	en	yyyy MM dd HH:mm:ss	MMMMM	1970 07 01 0:00:00	J
+TestNarrowNames	en	yyyy MM dd HH:mm:ss	MMMMM	1970 08 01 0:00:00	A
+TestNarrowNames	en	yyyy MM dd HH:mm:ss	MMMMM	1970 09 01 0:00:00	S
+TestNarrowNames	en	yyyy MM dd HH:mm:ss	MMMMM	1970 10 01 0:00:00	O
+TestNarrowNames	en	yyyy MM dd HH:mm:ss	MMMMM	1970 11 01 0:00:00	N
+TestNarrowNames	en	yyyy MM dd HH:mm:ss	MMMMM	1970 12 01 0:00:00	D
+TestNarrowNames	en	yyyy MM dd HH:mm:ss	LLLLL	1970 01 01 0:00:00	J
+TestNarrowNames	en	yyyy MM dd HH:mm:ss	LLLLL	1970 02 01 0:00:00	F
+TestNarrowNames	en	yyyy MM dd HH:mm:ss	LLLLL	1970 03 01 0:00:00	M
+TestNarrowNames	en	yyyy MM dd HH:mm:ss	LLLLL	1970 04 01 0:00:00	A
+TestNarrowNames	en	yyyy MM dd HH:mm:ss	LLLLL	1970 05 01 0:00:00	M
+TestNarrowNames	en	yyyy MM dd HH:mm:ss	LLLLL	1970 06 01 0:00:00	J
+TestNarrowNames	en	yyyy MM dd HH:mm:ss	LLLLL	1970 07 01 0:00:00	J
+TestNarrowNames	en	yyyy MM dd HH:mm:ss	LLLLL	1970 08 01 0:00:00	A
+TestNarrowNames	en	yyyy MM dd HH:mm:ss	LLLLL	1970 09 01 0:00:00	S
+TestNarrowNames	en	yyyy MM dd HH:mm:ss	LLLLL	1970 10 01 0:00:00	O
+TestNarrowNames	en	yyyy MM dd HH:mm:ss	LLLLL	1970 11 01 0:00:00	N
+TestNarrowNames	en	yyyy MM dd HH:mm:ss	LLLLL	1970 12 01 0:00:00	D
+TestNarrowNames	en	yyyy MM dd HH:mm:ss	EEEEE	1970 01 04 0:00:00	S
+TestNarrowNames	en	yyyy MM dd HH:mm:ss	EEEEE	1970 01 05 0:00:00	M
+TestNarrowNames	en	yyyy MM dd HH:mm:ss	EEEEE	1970 01 06 0:00:00	T
+TestNarrowNames	en	yyyy MM dd HH:mm:ss	EEEEE	1970 01 07 0:00:00	W
+TestNarrowNames	en	yyyy MM dd HH:mm:ss	EEEEE	1970 01 01 0:00:00	T
+TestNarrowNames	en	yyyy MM dd HH:mm:ss	EEEEE	1970 01 02 0:00:00	F
+TestNarrowNames	en	yyyy MM dd HH:mm:ss	EEEEE	1970 01 03 0:00:00	S
+TestNarrowNames	en	yyyy MM dd HH:mm:ss	ccccc	1970 01 04 0:00:00	S
+TestNarrowNames	en	yyyy MM dd HH:mm:ss	ccccc	1970 01 05 0:00:00	M
+TestNarrowNames	en	yyyy MM dd HH:mm:ss	ccccc	1970 01 06 0:00:00	T
+TestNarrowNames	en	yyyy MM dd HH:mm:ss	ccccc	1970 01 07 0:00:00	W
+TestNarrowNames	en	yyyy MM dd HH:mm:ss	ccccc	1970 01 01 0:00:00	T
+TestNarrowNames	en	yyyy MM dd HH:mm:ss	ccccc	1970 01 02 0:00:00	F
+TestNarrowNames	en	yyyy MM dd HH:mm:ss	ccccc	1970 01 03 0:00:00	S
+TestNarrowNames	en	yyyy MM dd HH:mm:ss	h:mm a	2015 01 01 10:00:00	10:00 AM
+TestNarrowNames	en	yyyy MM dd HH:mm:ss	h:mm a	2015 01 01 22:00:00	10:00 PM
+TestNarrowNames	en	yyyy MM dd HH:mm:ss	h:mm aaaaa	2015 01 01 10:00:00	10:00 a
+TestNarrowNames	en	yyyy MM dd HH:mm:ss	h:mm aaaaa	2015 01 01 22:00:00	10:00 p
+TestNarrowNames	cs	yyyy MM dd HH:mm:ss	yyyy LLLLL dd H:mm:ss	2004 04 10 16:36:31	2004 4 10 16:36:31
+TestNarrowNames	cs	yyyy MM dd HH:mm:ss	yyyy MMMMM dd H:mm:ss	2004 04 10 16:36:31	2004 4 10 16:36:31
+TestNarrowNames	cs	yyyy MM dd HH:mm:ss	MMMMM	1970 01 01 0:00:00	1
+TestNarrowNames	cs	yyyy MM dd HH:mm:ss	MMMMM	1970 02 01 0:00:00	2
+TestNarrowNames	cs	yyyy MM dd HH:mm:ss	MMMMM	1970 03 01 0:00:00	3
+TestNarrowNames	cs	yyyy MM dd HH:mm:ss	MMMMM	1970 04 01 0:00:00	4
+TestNarrowNames	cs	yyyy MM dd HH:mm:ss	MMMMM	1970 05 01 0:00:00	5
+TestNarrowNames	cs	yyyy MM dd HH:mm:ss	MMMMM	1970 06 01 0:00:00	6
+TestNarrowNames	cs	yyyy MM dd HH:mm:ss	MMMMM	1970 07 01 0:00:00	7
+TestNarrowNames	cs	yyyy MM dd HH:mm:ss	MMMMM	1970 08 01 0:00:00	8
+TestNarrowNames	cs	yyyy MM dd HH:mm:ss	MMMMM	1970 09 01 0:00:00	9
+TestNarrowNames	cs	yyyy MM dd HH:mm:ss	MMMMM	1970 10 01 0:00:00	10
+TestNarrowNames	cs	yyyy MM dd HH:mm:ss	MMMMM	1970 11 01 0:00:00	11
+TestNarrowNames	cs	yyyy MM dd HH:mm:ss	MMMMM	1970 12 01 0:00:00	12
+TestNarrowNames	cs	yyyy MM dd HH:mm:ss	LLLLL	1970 01 01 0:00:00	1
+TestNarrowNames	cs	yyyy MM dd HH:mm:ss	LLLLL	1970 02 01 0:00:00	2
+TestNarrowNames	cs	yyyy MM dd HH:mm:ss	LLLLL	1970 03 01 0:00:00	3
+TestNarrowNames	cs	yyyy MM dd HH:mm:ss	LLLLL	1970 04 01 0:00:00	4
+TestNarrowNames	cs	yyyy MM dd HH:mm:ss	LLLLL	1970 05 01 0:00:00	5
+TestNarrowNames	cs	yyyy MM dd HH:mm:ss	LLLLL	1970 06 01 0:00:00	6
+TestNarrowNames	cs	yyyy MM dd HH:mm:ss	LLLLL	1970 07 01 0:00:00	7
+TestNarrowNames	cs	yyyy MM dd HH:mm:ss	LLLLL	1970 08 01 0:00:00	8
+TestNarrowNames	cs	yyyy MM dd HH:mm:ss	LLLLL	1970 09 01 0:00:00	9
+TestNarrowNames	cs	yyyy MM dd HH:mm:ss	LLLLL	1970 10 01 0:00:00	10
+TestNarrowNames	cs	yyyy MM dd HH:mm:ss	LLLLL	1970 11 01 0:00:00	11
+TestNarrowNames	cs	yyyy MM dd HH:mm:ss	LLLLL	1970 12 01 0:00:00	12
+TestNarrowNames	cs	yyyy MM dd HH:mm:ss	EEEEE	1970 01 04 0:00:00	N
+TestNarrowNames	cs	yyyy MM dd HH:mm:ss	EEEEE	1970 01 05 0:00:00	P
+TestNarrowNames	cs	yyyy MM dd HH:mm:ss	EEEEE	1970 01 06 0:00:00	Ú
+TestNarrowNames	cs	yyyy MM dd HH:mm:ss	EEEEE	1970 01 07 0:00:00	S
+TestNarrowNames	cs	yyyy MM dd HH:mm:ss	EEEEE	1970 01 01 0:00:00	Č
+TestNarrowNames	cs	yyyy MM dd HH:mm:ss	EEEEE	1970 01 02 0:00:00	P
+TestNarrowNames	cs	yyyy MM dd HH:mm:ss	EEEEE	1970 01 03 0:00:00	S
+TestNarrowNames	cs	yyyy MM dd HH:mm:ss	ccccc	1970 01 04 0:00:00	N
+TestNarrowNames	cs	yyyy MM dd HH:mm:ss	ccccc	1970 01 05 0:00:00	P
+TestNarrowNames	cs	yyyy MM dd HH:mm:ss	ccccc	1970 01 06 0:00:00	Ú
+TestNarrowNames	cs	yyyy MM dd HH:mm:ss	ccccc	1970 01 07 0:00:00	S
+TestNarrowNames	cs	yyyy MM dd HH:mm:ss	ccccc	1970 01 01 0:00:00	Č
+TestNarrowNames	cs	yyyy MM dd HH:mm:ss	ccccc	1970 01 02 0:00:00	P
+TestNarrowNames	cs	yyyy MM dd HH:mm:ss	ccccc	1970 01 03 0:00:00	S
+TestNarrowNames	cs	yyyy MM dd HH:mm:ss	h:mm a	2015 01 01 10:00:00	10:00 dop.
+TestNarrowNames	cs	yyyy MM dd HH:mm:ss	h:mm a	2015 01 01 22:00:00	10:00 odp.
+TestNarrowNames	cs	yyyy MM dd HH:mm:ss	h:mm aaaaa	2015 01 01 10:00:00	10:00 dop.
+TestNarrowNames	cs	yyyy MM dd HH:mm:ss	h:mm aaaaa	2015 01 01 22:00:00	10:00 odp.
+TestNarrowNames	ca	yyyy MM dd HH:mm:ss	h:mm a	2015 01 01 10:00:00	10:00 a. m.
+TestNarrowNames	ca	yyyy MM dd HH:mm:ss	h:mm a	2015 01 01 22:00:00	10:00 p. m.
+TestNarrowNames	ca	yyyy MM dd HH:mm:ss	h:mm aaaaa	2015 01 01 10:00:00	10:00 a. m.
+TestNarrowNames	ca	yyyy MM dd HH:mm:ss	h:mm aaaaa	2015 01 01 22:00:00	10:00 p. m.
+TestEras	en	yyyy MM dd	MMMM dd yyyy G	1951 07 17	July 17 1951 AD
+TestEras	en	yyyy MM dd	MMMM dd yyyy GG	1951 07 17	July 17 1951 AD
+TestEras	en	yyyy MM dd	MMMM dd yyyy GGG	1951 07 17	July 17 1951 AD
+TestEras	en	yyyy MM dd	MMMM dd yyyy GGGG	1951 07 17	July 17 1951 Anno Domini
+TestEras	en	yyyy MM dd	MMMM dd yyyy G	-438 07 17	July 17 0439 BC
+TestEras	en	yyyy MM dd	MMMM dd yyyy GG	-438 07 17	July 17 0439 BC
+TestEras	en	yyyy MM dd	MMMM dd yyyy GGG	-438 07 17	July 17 0439 BC
+TestEras	en	yyyy MM dd	MMMM dd yyyy GGGG	-438 07 17	July 17 0439 Before Christ
+TestQuarters	en	yyyy MM dd	Q	1970 01 01	1
+TestQuarters	en	yyyy MM dd	QQ	1970 04 01	02
+TestQuarters	en	yyyy MM dd	QQQ	1970 07 01	Q3
+TestQuarters	en	yyyy MM dd	QQQQ	1970 10 01	4th quarter
+TestQuarters	en	yyyy MM dd	QQQQQ	1970 10 01	4
+TestQuarters	en	yyyy MM dd	q	1970 01 01	1
+TestQuarters	en	yyyy MM dd	qq	1970 04 01	02
+TestQuarters	en	yyyy MM dd	qqq	1970 07 01	Q3
+TestQuarters	en	yyyy MM dd	qqqq	1970 10 01	4th quarter
+TestQuarters	en	yyyy MM dd	qqqqq	1970 10 01	4
+TestQuarters	en	yyyy MM dd	Qyy	2015 04 01	215
+TestQuarters	en	yyyy MM dd	QQyy	2015 07 01	0315
+TestQuarters	es_MX	yyyy MM dd	QQQQ y	1970 01 01	1.º trimestre 1970
+TestQuarters	es_MX	yyyy MM dd	QQQ y	1970 01 01	T1 1970
+TestQuarters	es_MX	yyyy MM dd	QQQQQ y	1970 01 01	1 1970
+TestQuarters	es_MX	yyyy MM dd	qqqq	1970 01 01	1.º trimestre
+TestQuarters	es_MX	yyyy MM dd	qqq	1970 01 01	T1
+TestQuarters	es_MX	yyyy MM dd	qqqqq	1970 01 01	1
+TestGenericTime	en	yyyy MM dd HH:mm zzz	y/M/d H:mm zzzz	2004 01 01 01:00 PST	2004/1/1 1:00 Pacific Standard Time
+TestGenericTime	en	yyyy MM dd HH:mm zzz	y/M/d H:mm zzz	2004 01 01 01:00 PST	2004/1/1 1:00 PST
+TestGenericTime	en	yyyy MM dd HH:mm zzz	y/M/d H:mm vvvv	2004 01 01 01:00 PST	2004/1/1 1:00 Pacific Time
+TestGenericTime	en	yyyy MM dd HH:mm zzz	y/M/d H:mm v	2004 01 01 01:00 PST	2004/1/1 1:00 PT
+TestGenericTime	en	yyyy MM dd HH:mm zzz	y/M/d H:mm zzz	2004 01 01 01:00 PDT	2004/1/1 0:00 PST
+TestGenericTime	en	yyyy MM dd HH:mm zzz	y/M/d H:mm zzz	2004 07 01 02:00 PDT	2004/7/1 2:00 PDT
+TestGenericTime	en	yyyy MM dd HH:mm zzz	y/M/d H:mm zzz	2004 01 01 01:00 PST	2004/1/1 1:00 PST
+TestGenericTime	en	yyyy MM dd HH:mm zzz	y/M/d H:mm vvvv	2004 01 01 01:00 PST	2004/1/1 1:00 Pacific Time
+TestGenericTime	en	yyyy MM dd HH:mm zzz	y/M/d H:mm zzz	2004 07 01 01:00 PDT	2004/7/1 1:00 PDT
+TestGenericTime	en	yyyy MM dd HH:mm zzz	y/M/d H:mm vvvv	2004 07 01 01:00 PDT	2004/7/1 1:00 Pacific Time
+TestGenericTime	en	yyyy MM dd HH:mm zzz	y/M/d H:mm zzz	2005 04 03 03:30 PDT	2005/4/3 3:30 PDT
+TestGenericTime	en	yyyy MM dd HH:mm zzz	y/M/d H:mm zzz	2005 04 03 01:30 PST	2005/4/3 1:30 PST
+TestGenericTime	en	yyyy MM dd HH:mm zzz	y/M/d H:mm v	2005 04 03 03:30 PDT	2005/4/3 3:30 PT
+TestGenericTime	en	yyyy MM dd HH:mm zzz	y/M/d H:mm	2005 04 03 03:30 PDT	2005/4/3 3:30
+TestGenericTime	en	yyyy MM dd HH:mm zzz	y/M/d H:mm v	2005 10 30  01:30 PST	2005/10/30 1:30 PT
+TestGenericTime	en	yyyy MM dd HH:mm zzz	y/M/d H:mm	2005 10 30 01:30 PST	2005/10/30 1:30
+TestGenericTime	en	yyyy MM dd HH:mm zzz	y/M/d H:mm zzz	2004 10 31 01:30 PST	2004/10/31 1:30 PST
+TestGenericTime	en	yyyy MM dd HH:mm zzz	y/M/d H:mm zzz	2004 10 31 01:30 PDT	2004/10/31 1:30 PDT
+TestGenericTime	en	yyyy MM dd HH:mm zzz	y/M/d H:mm v	2004 10 31 01:30 PST	2004/10/31 1:30 PT
+TestGenericTime	en	yyyy MM dd HH:mm zzz	y/M/d H:mm	2004 10 31 01:30 PST	2004/10/31 1:30
+TestGenericTimeZoneOrder	en	yyyy MM dd HH:mm zzz	y/M/d H:mm zzz	2004 01 01 01:00 PST	2004/1/1 1:00 PST
+TestGenericTimeZoneOrder	en	yyyy MM dd HH:mm zzz	y/M/d zzz H:mm	2004 01 01 01:00 PST	2004/1/1 PST 1:00
+TestGenericTimeZoneOrder	en	yyyy MM dd HH:mm zzz	zzz y/M/d H:mm	2004 01 01 01:00 PST	PST 2004/1/1 1:00
+TestGenericTimeZoneOrder	en	yyyy MM dd HH:mm zzz	y/M/d H:mm vvvv	2004 01 01 01:00 PST	2004/1/1 1:00 Pacific Time
+TestGenericTimeZoneOrder	en	yyyy MM dd HH:mm zzz	y/M/d vvvv H:mm	2004 01 01 01:00 PST	2004/1/1 Pacific Time 1:00
+TestGenericTimeZoneOrder	en	yyyy MM dd HH:mm zzz	vvvv y/M/d H:mm	2004 01 01 01:00 PST	Pacific Time 2004/1/1 1:00
+TestGenericTimeZoneOrder	en	yyyy MM dd HH:mm zzz	y/M/d H:mm zzz	2004 07 01 01:00 PDT	2004/7/1 1:00 PDT
+TestGenericTimeZoneOrder	en	yyyy MM dd HH:mm zzz	y/M/d zzz H:mm	2004 07 01 01:00 PDT	2004/7/1 PDT 1:00
+TestGenericTimeZoneOrder	en	yyyy MM dd HH:mm zzz	zzz y/M/d H:mm	2004 07 01 01:00 PDT	PDT 2004/7/1 1:00
+TestGenericTimeZoneOrder	en	yyyy MM dd HH:mm zzz	y/M/d H:mm v	2004 07 01 01:00 PDT	2004/7/1 1:00 PT
+TestGenericTimeZoneOrder	en	yyyy MM dd HH:mm zzz	y/M/d v H:mm	2004 07 01 01:00 PDT	2004/7/1 PT 1:00
+TestGenericTimeZoneOrder	en	yyyy MM dd HH:mm zzz	v y/M/d H:mm	2004 07 01 01:00 PDT	PT 2004/7/1 1:00
