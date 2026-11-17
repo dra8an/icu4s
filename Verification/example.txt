@@ -207,20 +207,20 @@ unit: 5
 == 11. An app that shows the names of languages and of locales ==
 -- the code shows only the names of languages
   + kind names/languages
-data: names/languages    69,757 bytes (the full table: 1,684,935 bytes). Locales with data: de en es es-419 es-MX ja sv und.
+data: names/languages    69,945 bytes (the full table: 1,685,118 bytes). Locales with data: de en es es-419 es-MX ja sv und.
 data: names/regions     28,095 bytes (the full table: 1,181,068 bytes). Locales with data: de en es es-419 es-MX ja sv.
-data: in total         121,569 bytes
+data: in total         121,757 bytes
 Build complete!
 de languages: Englisch, Französisch, Japanisch
-the app: 660152 bytes
+the app: 767656 bytes
 -- the code shows the name of a whole locale: 4 kinds of names
   + kind names/locales
   + kind names/scripts
-data: names/languages    69,757 bytes (the full table: 1,684,935 bytes). Locales with data: de en es es-419 es-MX ja sv und.
-data: names/locales     52,977 bytes (the full table: 920,055 bytes). Locales with data: de en es es-419 es-MX ja sv und.
+data: names/languages    69,945 bytes (the full table: 1,685,118 bytes). Locales with data: de en es es-419 es-MX ja sv und.
+data: names/locales     58,737 bytes (the full table: 925,815 bytes). Locales with data: de en es es-419 es-MX ja sv und.
 data: names/regions     28,095 bytes (the full table: 1,181,068 bytes). Locales with data: de en es es-419 es-MX ja sv.
 data: names/scripts     18,748 bytes (the full table: 426,512 bytes). Locales with data: de en es es-419 ja sv.
-data: in total         193,294 bytes
+data: in total         199,242 bytes
 Build complete!
 de locale: Chinesisch (Traditionell, Taiwan)
-the app: 743688 bytes
+the app: 851192 bytes
