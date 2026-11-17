@@ -183,16 +183,27 @@ public struct Table: Equatable, Sendable {
         return result
     }
 
-    /// units: the table with these units ("meter", or with the category: "length-meter"), and what belongs to no unit.
+    /// units: the table with these units ("meter", or with the category: "length-meter").
+    /// What belongs to no unit (the patterns that make a compound unit: "per", square, "kilo") stays only when
+    /// a unit that is asked for is not a unit of the table: then it is a compound unit.
     public func cutUnits(_ asked: [String]) -> Table {
+        let known = Set(units.map { Registry.unitNumber(String($0.split(separator: "-", maxSplits: 1).last!)) })
         var numbers: Set<Int> = []
+        var compound = false
         for name in asked {
-            numbers.insert(Registry.unitNumber(name))
-            if let dash = name.firstIndex(of: "-") { numbers.insert(Registry.unitNumber(String(name[name.index(after: dash)...]))) }
+            let whole = Registry.unitNumber(name)
+            numbers.insert(whole)
+            var isKnown = known.contains(whole)
+            if let dash = name.firstIndex(of: "-") {
+                let short = Registry.unitNumber(String(name[name.index(after: dash)...]))
+                numbers.insert(short)
+                isKnown = isKnown || known.contains(short)
+            }
+            if !isKnown { compound = true }
         }
         var result = Table(kind: kind)
         for (locale, own) in entries {
-            let left = own.filter { $0.key >> 16 < 64 || numbers.contains($0.key >> 16) }
+            let left = own.filter { ($0.key >> 16 < 64 && compound) || numbers.contains($0.key >> 16) }
             if !left.isEmpty { result.entries[locale] = left }
         }
         return result

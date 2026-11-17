@@ -133,3 +133,29 @@ tool work/MoneyApp update | grep -E '^  [+~]|^data: currencies|in total' | cut -
 build work/MoneyApp
 work/MoneyApp/.build/release/DemoApp JPY | tail -1
 work/MoneyApp/.build/release/DemoApp CHF | tail -1
+
+echo
+echo "== 10. An app that writes numbers with a unit of measure =="
+copy_app UnitApp
+sed -i '' 's|dependencies: \[.product(name: "ICU4S", package: "icu4s"), "DemoAppICUData"\]|dependencies: [.product(name: "ICU4S", package: "icu4s"), .product(name: "ICU4SNumbers", package: "icu4s"), .product(name: "ICU4SUnits", package: "icu4s"), "DemoAppICUData"]|' work/UnitApp/Package.swift
+sed -i '' 's|^import ICU4S$|import ICU4S\nimport ICU4SNumbers\nimport ICU4SUnits|' work/UnitApp/Sources/DemoApp/main.swift
+cat >> work/UnitApp/Sources/DemoApp/main.swift <<'SWIFT'
+var long = ICUNumberOptions()
+long.currencyWidth = .fullName
+print("de unit: " + ICUUnitFormat.tables.formatter(unit: .kilometerPerHour, in: .de).format(120) + ", "
+      + ICUUnitFormat.tables.formatter(unit: .meter, long, in: .de).format(1.5))
+SWIFT
+echo "-- the code names the units .kilometerPerHour and .meter"
+tool work/UnitApp update | grep -E '^  [+~]|^data: (units|numbers|plurals)|in total' | cut -c1-200
+build work/UnitApp
+work/UnitApp/.build/release/DemoApp | tail -1
+echo "the app: $(stat -f%z work/UnitApp/.build/release/DemoApp) bytes"
+echo "-- the code takes a unit at run time, with no list of units"
+echo 'print("unit: " + ICUUnitFormat.tables.formatter(unitIdentifier: CommandLine.arguments.last, in: .de).format(5))' >> work/UnitApp/Sources/DemoApp/main.swift
+tool work/UnitApp update; echo "exit code: $?"
+echo "-- with a list in the configuration: liter and celsius"
+echo '{"locales": ["sv", "es-MX"], "keys": {"unit": ["liter", "celsius"]}}' > work/UnitApp/icu-data.json
+tool work/UnitApp update | grep -E '^  [+~]|^data: units|in total' | cut -c1-200
+build work/UnitApp
+work/UnitApp/.build/release/DemoApp celsius | tail -1
+work/UnitApp/.build/release/DemoApp mile | tail -1

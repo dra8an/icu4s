@@ -58,7 +58,14 @@ public struct ICUNumberOptions: Sendable {
         /// An amount of money, with the 3 letters of the currency ("EUR"). Only a formatter of `ICUCurrencyFormat` has
         /// the data for it.
         case currency(String)
+        /// A unit of measure, as CLDR names it: "meter", "kilometer-per-hour"; or with its category: "length-meter".
+        /// Only a formatter of `ICUUnitFormat`
+        /// (the product ICU4SUnits) has the data for it.
+        case measure(String)
     }
+
+    /// With a unit of measure: the unit that it is divided by ("second" for meters per second).
+    public var perUnit: String?
 
     /// How a currency is written. The names are those of ICU4C's unit width.
     public enum CurrencyWidth: Sendable {
@@ -124,6 +131,20 @@ public struct ICUNumberOptions: Sendable {
 }
 
 /// A formatter of numbers in one locale.
+extension ICUNumberOptions {
+    /// Is the unit written with the unit patterns of the locale? A unit of measure; and a percentage or a per mille
+    /// with its name or in compact notation (as in ICU4C).
+    package var isUnitOfMeasure: Bool {
+        switch unit {
+        case .measure: return true
+        case .percent, .permille:
+            if case .compact = notation { return true }
+            return currencyWidth == .fullName
+        case .none, .currency: return false
+        }
+    }
+}
+
 public struct ICUNumberFormatter: Sendable {
     public let options: ICUNumberOptions
     /// The locale that the caller asked for, in canonical form.
@@ -147,10 +168,12 @@ public struct ICUNumberFormatter: Sendable {
     let currency: CurrencyData?
     /// What the formatter cannot do, because its data does not have it: "compact notation" for a formatter
     /// that is not from `ICUCompactNumberFormat`. Such a formatter writes the number in simple notation.
-    public let missing: [String]
+    public package(set) var missing: [String]
+    /// For a unit of measure: the pattern for each plural form ("{0} meters"), from the product ICU4SUnits.
+    package var unitPatterns: [String?]?
 
-    init(numbers: NumbersTable, locale: String, options given: ICUNumberOptions, compact compactTable: TableReader? = nil, plurals: TableReader? = nil,
-         currencies: TableReader? = nil) {
+    package init(numbers: NumbersTable, locale: String, options given: ICUNumberOptions, compact compactTable: TableReader? = nil, plurals: TableReader? = nil,
+                 currencies: TableReader? = nil) {
         var options = given
         var currency: CurrencyData?
         if case .currency(let code) = options.unit, let currencies {
@@ -205,8 +228,9 @@ public struct ICUNumberFormatter: Sendable {
         // (but a pattern of the currency itself also then, as in ICU4C).
         var item = 0
         switch options.unit {
-        case .none: item = 0
-        case .percent, .permille: item = 1
+        case .none, .measure: item = 0
+        // A percentage with its name, or in compact notation, is a unit of measure (as in ICU4C).
+        case .percent, .permille: item = options.isUnitOfMeasure ? 0 : 1
         case .currency: item = currency == nil || options.currencyWidth == .fullName ? 0 : options.sign.isAccounting ? 4 : 3
         }
         let text = currency?.ownPattern ?? numbers.pattern(item, system: numberingSystem, from: place.start)
@@ -240,7 +264,7 @@ public struct ICUNumberFormatter: Sendable {
             compact = CompactData(table: compactTable, start: start, system: numberingSystem, long: long,
                                   currency: currency != nil && options.currencyWidth != .fullName)
         }
-        if let plurals, compact != nil || currency != nil {
+        if let plurals, compact != nil || currency != nil || options.isUnitOfMeasure {
             let text = plurals.find(from: LocaleStart(table: plurals, kind: "plurals", identifier: locale).start, key: 0).map { plurals.string($0.reference) }
             pluralRules = PluralRuleSet(text ?? "")
         }
@@ -248,12 +272,8 @@ public struct ICUNumberFormatter: Sendable {
         self.pluralRules = pluralRules
         var missing: [String] = []
         if isCompact && compact == nil { missing.append("compact notation") }
-        // A percentage in compact notation, or with its name ("5 percent"), is written as a unit of measure in ICU4C,
-        // with the unit patterns of the locale.
-        if options.unit == .percent || options.unit == .permille {
-            if isCompact { missing.append("a unit in compact notation") }
-            if options.currencyWidth == .fullName { missing.append("the name of a unit") }
-        }
+        // A unit of measure: the product ICU4SUnits gives the patterns, and takes this away.
+        if options.isUnitOfMeasure { missing.append("units") }
         if case .currency = options.unit, currency == nil { missing.append("currencies") }
         self.missing = missing
     }
@@ -343,7 +363,7 @@ public struct ICUNumberFormatter: Sendable {
         var omitsNumber = false
         // The name of a currency depends on the plural form of the number as it is rounded, before a compact notation moves it.
         var nameOperands: PluralOperands?
-        if currency != nil, options.currencyWidth == .fullName, options.notation == .simple || compact != nil {
+        if (currency != nil && options.currencyWidth == .fullName) || unitPatterns != nil, options.notation == .simple || compact != nil {
             var copy = value
             round(&copy)
             nameOperands = copy.pluralOperands()
@@ -480,6 +500,12 @@ public struct ICUNumberFormatter: Sendable {
             // A number that is not finite is "other".
             let category = value.isNaN || value.isInfinite ? .other : pluralRules?.category(operands) ?? .other
             joining = currency.unitPattern(category).map { $0.replacing("{1}", with: currency.name(category)) }
+        }
+        // The pattern of a unit of measure for the plural form of the number: "{0} meters".
+        if let unitPatterns {
+            let operands = nameOperands ?? value.pluralOperands()
+            let category = value.isNaN || value.isInfinite ? .other : pluralRules?.category(operands) ?? .other
+            joining = unitPatterns[ICUPluralCategory.allCases.firstIndex(of: category) ?? 5] ?? unitPatterns[5]
         }
         // Padding to a width (Padder::padAndApply of ICU4C): the width counts the number and what is around it,
         // but not the space between a currency and a digit. Padding next to the number goes in before that space is looked for.

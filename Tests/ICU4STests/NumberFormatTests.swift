@@ -59,7 +59,7 @@ import ICU4STestSupport
 
     @Test func skeletons() {
         // A skeleton with an error, or with a setting that the library does not have yet.
-        for skeleton in ["nonsense", ".00 .0", "@@@/x", "precision-increment/abc", "scale/x", "compact-short/x", "currency/us", "currency/us1", "currency", "measure-unit/length-meter", "sign-always sign-never", ".0#0"] {
+        for skeleton in ["nonsense", ".00 .0", "@@@/x", "precision-increment/abc", "scale/x", "compact-short/x", "currency/us", "currency/us1", "currency", "measure-unit/meter", "measure-unit", "unit", "sign-always sign-never", ".0#0"] {
             #expect(ICUNumberOptions(skeleton: skeleton) == nil, "\(skeleton)")
         }
         #expect(ICUNumberOptions(skeleton: "")?.precision == nil && ICUNumberOptions(skeleton: "  .00   group-off ")?.precision == .fraction(min: 2, max: 2))
@@ -148,7 +148,8 @@ import ICU4STestSupport
         let formatter = full.numberFormat.formatter(try #require(ICUNumberOptions(skeleton: "compact-short")), inLocaleIdentifier: "en")
         #expect(formatter.missing == ["compact notation"] && formatter.format(1234) == "1234" && formatter.format(12345) == "12,345")
         let percent = full.compactNumberFormat.formatter(try #require(ICUNumberOptions(skeleton: "compact-short percent")), inLocaleIdentifier: "en")
-        #expect(percent.missing == ["a unit in compact notation"])
+        // A percentage in compact notation is written as a unit of measure: the formatter of the product ICU4SUnits has it.
+        #expect(percent.missing == ["units"])
     }
 
     @Test func thePatternsOfALocale() throws {

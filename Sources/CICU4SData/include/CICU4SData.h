@@ -55,6 +55,14 @@ static inline icu4s_currency_format icu4s_currency_format_tables(void) ICU4S_NAM
 typedef struct ICU4S_NAME("ICUCompactCurrencyFormat") icu4s_compact_currency_format { const uint8_t * _Nonnull numbers; const uint8_t * _Nonnull currencies; const uint8_t * _Nonnull plurals; const uint8_t * _Nonnull compact; const uint8_t * _Nonnull locales; } icu4s_compact_currency_format;
 static inline icu4s_compact_currency_format icu4s_compact_currency_format_tables(void) ICU4S_NAME("getter:ICUCompactCurrencyFormat.tables()") { icu4s_compact_currency_format value = { icu4s_numbers_v1, icu4s_currencies_v1, icu4s_plurals_v1, icu4s_numbers_compact_v1, icu4s_locales_v1 }; return value; }
 
+// Numbers with a unit of measure (5 meters): numbers, units, plurals.
+typedef struct ICU4S_NAME("ICUUnitFormat") icu4s_unit_format { const uint8_t * _Nonnull numbers; const uint8_t * _Nonnull units; const uint8_t * _Nonnull plurals; const uint8_t * _Nonnull locales; } icu4s_unit_format;
+static inline icu4s_unit_format icu4s_unit_format_tables(void) ICU4S_NAME("getter:ICUUnitFormat.tables()") { icu4s_unit_format value = { icu4s_numbers_v1, icu4s_units_v1, icu4s_plurals_v1, icu4s_locales_v1 }; return value; }
+
+// Numbers with a unit of measure in compact notation (5K meters): numbers, units, plurals, numbers/compact.
+typedef struct ICU4S_NAME("ICUCompactUnitFormat") icu4s_compact_unit_format { const uint8_t * _Nonnull numbers; const uint8_t * _Nonnull units; const uint8_t * _Nonnull plurals; const uint8_t * _Nonnull compact; const uint8_t * _Nonnull locales; } icu4s_compact_unit_format;
+static inline icu4s_compact_unit_format icu4s_compact_unit_format_tables(void) ICU4S_NAME("getter:ICUCompactUnitFormat.tables()") { icu4s_compact_unit_format value = { icu4s_numbers_v1, icu4s_units_v1, icu4s_plurals_v1, icu4s_numbers_compact_v1, icu4s_locales_v1 }; return value; }
+
 // The plural rules: which form of a word goes with a number: plurals.
 typedef struct ICU4S_NAME("ICUPluralRules") icu4s_plural_rules { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_plural_rules;
 static inline icu4s_plural_rules icu4s_plural_rules_table(void) ICU4S_NAME("getter:ICUPluralRules.table()") { icu4s_plural_rules value = { icu4s_plurals_v1, icu4s_locales_v1 }; return value; }
@@ -2023,6 +2031,485 @@ extern const char icu4s_currency_ZWL[];
 static inline icu4s_currency icu4s_currency_ZWL_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.zwl()") { icu4s_currency value = { icu4s_currency_ZWL }; return value; }
 extern const char icu4s_currency_ZWR[];
 static inline icu4s_currency icu4s_currency_ZWR_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.zwr()") { icu4s_currency value = { icu4s_currency_ZWR }; return value; }
+
+// The units of measure: the values of the key "unit".
+typedef struct ICU4S_NAME("ICUUnitIdentifier") icu4s_unit { const char * _Nonnull identifier; } icu4s_unit;
+extern const char icu4s_unit_acre[];
+static inline icu4s_unit icu4s_unit_acre_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.acre()") { icu4s_unit value = { icu4s_unit_acre }; return value; }
+extern const char icu4s_unit_acre_foot[];
+static inline icu4s_unit icu4s_unit_acre_foot_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.acreFoot()") { icu4s_unit value = { icu4s_unit_acre_foot }; return value; }
+extern const char icu4s_unit_ampere[];
+static inline icu4s_unit icu4s_unit_ampere_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.ampere()") { icu4s_unit value = { icu4s_unit_ampere }; return value; }
+extern const char icu4s_unit_arc_minute[];
+static inline icu4s_unit icu4s_unit_arc_minute_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.arcMinute()") { icu4s_unit value = { icu4s_unit_arc_minute }; return value; }
+extern const char icu4s_unit_arc_second[];
+static inline icu4s_unit icu4s_unit_arc_second_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.arcSecond()") { icu4s_unit value = { icu4s_unit_arc_second }; return value; }
+extern const char icu4s_unit_astronomical_unit[];
+static inline icu4s_unit icu4s_unit_astronomical_unit_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.astronomicalUnit()") { icu4s_unit value = { icu4s_unit_astronomical_unit }; return value; }
+extern const char icu4s_unit_atmosphere[];
+static inline icu4s_unit icu4s_unit_atmosphere_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.atmosphere()") { icu4s_unit value = { icu4s_unit_atmosphere }; return value; }
+extern const char icu4s_unit_bar[];
+static inline icu4s_unit icu4s_unit_bar_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.bar()") { icu4s_unit value = { icu4s_unit_bar }; return value; }
+extern const char icu4s_unit_barrel[];
+static inline icu4s_unit icu4s_unit_barrel_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.barrel()") { icu4s_unit value = { icu4s_unit_barrel }; return value; }
+extern const char icu4s_unit_beaufort[];
+static inline icu4s_unit icu4s_unit_beaufort_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.beaufort()") { icu4s_unit value = { icu4s_unit_beaufort }; return value; }
+extern const char icu4s_unit_becquerel[];
+static inline icu4s_unit icu4s_unit_becquerel_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.becquerel()") { icu4s_unit value = { icu4s_unit_becquerel }; return value; }
+extern const char icu4s_unit_bit[];
+static inline icu4s_unit icu4s_unit_bit_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.bit()") { icu4s_unit value = { icu4s_unit_bit }; return value; }
+extern const char icu4s_unit_british_thermal_unit[];
+static inline icu4s_unit icu4s_unit_british_thermal_unit_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.britishThermalUnit()") { icu4s_unit value = { icu4s_unit_british_thermal_unit }; return value; }
+extern const char icu4s_unit_british_thermal_unit_it[];
+static inline icu4s_unit icu4s_unit_british_thermal_unit_it_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.britishThermalUnitIt()") { icu4s_unit value = { icu4s_unit_british_thermal_unit_it }; return value; }
+extern const char icu4s_unit_bu_jp[];
+static inline icu4s_unit icu4s_unit_bu_jp_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.buJp()") { icu4s_unit value = { icu4s_unit_bu_jp }; return value; }
+extern const char icu4s_unit_bushel[];
+static inline icu4s_unit icu4s_unit_bushel_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.bushel()") { icu4s_unit value = { icu4s_unit_bushel }; return value; }
+extern const char icu4s_unit_byte[];
+static inline icu4s_unit icu4s_unit_byte_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.byte()") { icu4s_unit value = { icu4s_unit_byte }; return value; }
+extern const char icu4s_unit_calorie[];
+static inline icu4s_unit icu4s_unit_calorie_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.calorie()") { icu4s_unit value = { icu4s_unit_calorie }; return value; }
+extern const char icu4s_unit_calorie_it[];
+static inline icu4s_unit icu4s_unit_calorie_it_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.calorieIt()") { icu4s_unit value = { icu4s_unit_calorie_it }; return value; }
+extern const char icu4s_unit_candela[];
+static inline icu4s_unit icu4s_unit_candela_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.candela()") { icu4s_unit value = { icu4s_unit_candela }; return value; }
+extern const char icu4s_unit_carat[];
+static inline icu4s_unit icu4s_unit_carat_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.carat()") { icu4s_unit value = { icu4s_unit_carat }; return value; }
+extern const char icu4s_unit_celsius[];
+static inline icu4s_unit icu4s_unit_celsius_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.celsius()") { icu4s_unit value = { icu4s_unit_celsius }; return value; }
+extern const char icu4s_unit_centiliter[];
+static inline icu4s_unit icu4s_unit_centiliter_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.centiliter()") { icu4s_unit value = { icu4s_unit_centiliter }; return value; }
+extern const char icu4s_unit_centimeter[];
+static inline icu4s_unit icu4s_unit_centimeter_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.centimeter()") { icu4s_unit value = { icu4s_unit_centimeter }; return value; }
+extern const char icu4s_unit_century[];
+static inline icu4s_unit icu4s_unit_century_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.century()") { icu4s_unit value = { icu4s_unit_century }; return value; }
+extern const char icu4s_unit_chain[];
+static inline icu4s_unit icu4s_unit_chain_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.chain()") { icu4s_unit value = { icu4s_unit_chain }; return value; }
+extern const char icu4s_unit_cho[];
+static inline icu4s_unit icu4s_unit_cho_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.cho()") { icu4s_unit value = { icu4s_unit_cho }; return value; }
+extern const char icu4s_unit_coulomb[];
+static inline icu4s_unit icu4s_unit_coulomb_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.coulomb()") { icu4s_unit value = { icu4s_unit_coulomb }; return value; }
+extern const char icu4s_unit_cubic_centimeter[];
+static inline icu4s_unit icu4s_unit_cubic_centimeter_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.cubicCentimeter()") { icu4s_unit value = { icu4s_unit_cubic_centimeter }; return value; }
+extern const char icu4s_unit_cubic_foot[];
+static inline icu4s_unit icu4s_unit_cubic_foot_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.cubicFoot()") { icu4s_unit value = { icu4s_unit_cubic_foot }; return value; }
+extern const char icu4s_unit_cubic_inch[];
+static inline icu4s_unit icu4s_unit_cubic_inch_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.cubicInch()") { icu4s_unit value = { icu4s_unit_cubic_inch }; return value; }
+extern const char icu4s_unit_cubic_kilometer[];
+static inline icu4s_unit icu4s_unit_cubic_kilometer_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.cubicKilometer()") { icu4s_unit value = { icu4s_unit_cubic_kilometer }; return value; }
+extern const char icu4s_unit_cubic_meter[];
+static inline icu4s_unit icu4s_unit_cubic_meter_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.cubicMeter()") { icu4s_unit value = { icu4s_unit_cubic_meter }; return value; }
+extern const char icu4s_unit_cubic_mile[];
+static inline icu4s_unit icu4s_unit_cubic_mile_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.cubicMile()") { icu4s_unit value = { icu4s_unit_cubic_mile }; return value; }
+extern const char icu4s_unit_cubic_yard[];
+static inline icu4s_unit icu4s_unit_cubic_yard_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.cubicYard()") { icu4s_unit value = { icu4s_unit_cubic_yard }; return value; }
+extern const char icu4s_unit_cup[];
+static inline icu4s_unit icu4s_unit_cup_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.cup()") { icu4s_unit value = { icu4s_unit_cup }; return value; }
+extern const char icu4s_unit_cup_imperial[];
+static inline icu4s_unit icu4s_unit_cup_imperial_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.cupImperial()") { icu4s_unit value = { icu4s_unit_cup_imperial }; return value; }
+extern const char icu4s_unit_cup_jp[];
+static inline icu4s_unit icu4s_unit_cup_jp_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.cupJp()") { icu4s_unit value = { icu4s_unit_cup_jp }; return value; }
+extern const char icu4s_unit_cup_metric[];
+static inline icu4s_unit icu4s_unit_cup_metric_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.cupMetric()") { icu4s_unit value = { icu4s_unit_cup_metric }; return value; }
+extern const char icu4s_unit_dalton[];
+static inline icu4s_unit icu4s_unit_dalton_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.dalton()") { icu4s_unit value = { icu4s_unit_dalton }; return value; }
+extern const char icu4s_unit_day[];
+static inline icu4s_unit icu4s_unit_day_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.day()") { icu4s_unit value = { icu4s_unit_day }; return value; }
+extern const char icu4s_unit_day_person[];
+static inline icu4s_unit icu4s_unit_day_person_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.dayPerson()") { icu4s_unit value = { icu4s_unit_day_person }; return value; }
+extern const char icu4s_unit_decade[];
+static inline icu4s_unit icu4s_unit_decade_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.decade()") { icu4s_unit value = { icu4s_unit_decade }; return value; }
+extern const char icu4s_unit_deciliter[];
+static inline icu4s_unit icu4s_unit_deciliter_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.deciliter()") { icu4s_unit value = { icu4s_unit_deciliter }; return value; }
+extern const char icu4s_unit_decimeter[];
+static inline icu4s_unit icu4s_unit_decimeter_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.decimeter()") { icu4s_unit value = { icu4s_unit_decimeter }; return value; }
+extern const char icu4s_unit_degree[];
+static inline icu4s_unit icu4s_unit_degree_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.degree()") { icu4s_unit value = { icu4s_unit_degree }; return value; }
+extern const char icu4s_unit_dessert_spoon[];
+static inline icu4s_unit icu4s_unit_dessert_spoon_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.dessertSpoon()") { icu4s_unit value = { icu4s_unit_dessert_spoon }; return value; }
+extern const char icu4s_unit_dessert_spoon_imperial[];
+static inline icu4s_unit icu4s_unit_dessert_spoon_imperial_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.dessertSpoonImperial()") { icu4s_unit value = { icu4s_unit_dessert_spoon_imperial }; return value; }
+extern const char icu4s_unit_dot[];
+static inline icu4s_unit icu4s_unit_dot_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.dot()") { icu4s_unit value = { icu4s_unit_dot }; return value; }
+extern const char icu4s_unit_dot_per_centimeter[];
+static inline icu4s_unit icu4s_unit_dot_per_centimeter_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.dotPerCentimeter()") { icu4s_unit value = { icu4s_unit_dot_per_centimeter }; return value; }
+extern const char icu4s_unit_dot_per_inch[];
+static inline icu4s_unit icu4s_unit_dot_per_inch_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.dotPerInch()") { icu4s_unit value = { icu4s_unit_dot_per_inch }; return value; }
+extern const char icu4s_unit_dram[];
+static inline icu4s_unit icu4s_unit_dram_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.dram()") { icu4s_unit value = { icu4s_unit_dram }; return value; }
+extern const char icu4s_unit_drop[];
+static inline icu4s_unit icu4s_unit_drop_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.drop()") { icu4s_unit value = { icu4s_unit_drop }; return value; }
+extern const char icu4s_unit_dunam[];
+static inline icu4s_unit icu4s_unit_dunam_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.dunam()") { icu4s_unit value = { icu4s_unit_dunam }; return value; }
+extern const char icu4s_unit_dyne[];
+static inline icu4s_unit icu4s_unit_dyne_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.dyne()") { icu4s_unit value = { icu4s_unit_dyne }; return value; }
+extern const char icu4s_unit_earth_mass[];
+static inline icu4s_unit icu4s_unit_earth_mass_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.earthMass()") { icu4s_unit value = { icu4s_unit_earth_mass }; return value; }
+extern const char icu4s_unit_earth_radius[];
+static inline icu4s_unit icu4s_unit_earth_radius_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.earthRadius()") { icu4s_unit value = { icu4s_unit_earth_radius }; return value; }
+extern const char icu4s_unit_electronvolt[];
+static inline icu4s_unit icu4s_unit_electronvolt_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.electronvolt()") { icu4s_unit value = { icu4s_unit_electronvolt }; return value; }
+extern const char icu4s_unit_em[];
+static inline icu4s_unit icu4s_unit_em_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.em()") { icu4s_unit value = { icu4s_unit_em }; return value; }
+extern const char icu4s_unit_fahrenheit[];
+static inline icu4s_unit icu4s_unit_fahrenheit_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.fahrenheit()") { icu4s_unit value = { icu4s_unit_fahrenheit }; return value; }
+extern const char icu4s_unit_farad[];
+static inline icu4s_unit icu4s_unit_farad_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.farad()") { icu4s_unit value = { icu4s_unit_farad }; return value; }
+extern const char icu4s_unit_fathom[];
+static inline icu4s_unit icu4s_unit_fathom_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.fathom()") { icu4s_unit value = { icu4s_unit_fathom }; return value; }
+extern const char icu4s_unit_fluid_ounce[];
+static inline icu4s_unit icu4s_unit_fluid_ounce_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.fluidOunce()") { icu4s_unit value = { icu4s_unit_fluid_ounce }; return value; }
+extern const char icu4s_unit_fluid_ounce_imperial[];
+static inline icu4s_unit icu4s_unit_fluid_ounce_imperial_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.fluidOunceImperial()") { icu4s_unit value = { icu4s_unit_fluid_ounce_imperial }; return value; }
+extern const char icu4s_unit_fluid_ounce_metric[];
+static inline icu4s_unit icu4s_unit_fluid_ounce_metric_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.fluidOunceMetric()") { icu4s_unit value = { icu4s_unit_fluid_ounce_metric }; return value; }
+extern const char icu4s_unit_foodcalorie[];
+static inline icu4s_unit icu4s_unit_foodcalorie_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.foodcalorie()") { icu4s_unit value = { icu4s_unit_foodcalorie }; return value; }
+extern const char icu4s_unit_foot[];
+static inline icu4s_unit icu4s_unit_foot_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.foot()") { icu4s_unit value = { icu4s_unit_foot }; return value; }
+extern const char icu4s_unit_fortnight[];
+static inline icu4s_unit icu4s_unit_fortnight_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.fortnight()") { icu4s_unit value = { icu4s_unit_fortnight }; return value; }
+extern const char icu4s_unit_fun[];
+static inline icu4s_unit icu4s_unit_fun_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.fun()") { icu4s_unit value = { icu4s_unit_fun }; return value; }
+extern const char icu4s_unit_furlong[];
+static inline icu4s_unit icu4s_unit_furlong_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.furlong()") { icu4s_unit value = { icu4s_unit_furlong }; return value; }
+extern const char icu4s_unit_g_force[];
+static inline icu4s_unit icu4s_unit_g_force_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.gForce()") { icu4s_unit value = { icu4s_unit_g_force }; return value; }
+extern const char icu4s_unit_gallon[];
+static inline icu4s_unit icu4s_unit_gallon_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.gallon()") { icu4s_unit value = { icu4s_unit_gallon }; return value; }
+extern const char icu4s_unit_gallon_imperial[];
+static inline icu4s_unit icu4s_unit_gallon_imperial_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.gallonImperial()") { icu4s_unit value = { icu4s_unit_gallon_imperial }; return value; }
+extern const char icu4s_unit_gasoline_energy_density[];
+static inline icu4s_unit icu4s_unit_gasoline_energy_density_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.gasolineEnergyDensity()") { icu4s_unit value = { icu4s_unit_gasoline_energy_density }; return value; }
+extern const char icu4s_unit_generic[];
+static inline icu4s_unit icu4s_unit_generic_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.generic()") { icu4s_unit value = { icu4s_unit_generic }; return value; }
+extern const char icu4s_unit_gigabit[];
+static inline icu4s_unit icu4s_unit_gigabit_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.gigabit()") { icu4s_unit value = { icu4s_unit_gigabit }; return value; }
+extern const char icu4s_unit_gigabyte[];
+static inline icu4s_unit icu4s_unit_gigabyte_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.gigabyte()") { icu4s_unit value = { icu4s_unit_gigabyte }; return value; }
+extern const char icu4s_unit_gigahertz[];
+static inline icu4s_unit icu4s_unit_gigahertz_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.gigahertz()") { icu4s_unit value = { icu4s_unit_gigahertz }; return value; }
+extern const char icu4s_unit_gigawatt[];
+static inline icu4s_unit icu4s_unit_gigawatt_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.gigawatt()") { icu4s_unit value = { icu4s_unit_gigawatt }; return value; }
+extern const char icu4s_unit_grain[];
+static inline icu4s_unit icu4s_unit_grain_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.grain()") { icu4s_unit value = { icu4s_unit_grain }; return value; }
+extern const char icu4s_unit_gram[];
+static inline icu4s_unit icu4s_unit_gram_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.gram()") { icu4s_unit value = { icu4s_unit_gram }; return value; }
+extern const char icu4s_unit_gray[];
+static inline icu4s_unit icu4s_unit_gray_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.gray()") { icu4s_unit value = { icu4s_unit_gray }; return value; }
+extern const char icu4s_unit_hectare[];
+static inline icu4s_unit icu4s_unit_hectare_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.hectare()") { icu4s_unit value = { icu4s_unit_hectare }; return value; }
+extern const char icu4s_unit_hectoliter[];
+static inline icu4s_unit icu4s_unit_hectoliter_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.hectoliter()") { icu4s_unit value = { icu4s_unit_hectoliter }; return value; }
+extern const char icu4s_unit_hectopascal[];
+static inline icu4s_unit icu4s_unit_hectopascal_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.hectopascal()") { icu4s_unit value = { icu4s_unit_hectopascal }; return value; }
+extern const char icu4s_unit_henry[];
+static inline icu4s_unit icu4s_unit_henry_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.henry()") { icu4s_unit value = { icu4s_unit_henry }; return value; }
+extern const char icu4s_unit_hertz[];
+static inline icu4s_unit icu4s_unit_hertz_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.hertz()") { icu4s_unit value = { icu4s_unit_hertz }; return value; }
+extern const char icu4s_unit_horsepower[];
+static inline icu4s_unit icu4s_unit_horsepower_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.horsepower()") { icu4s_unit value = { icu4s_unit_horsepower }; return value; }
+extern const char icu4s_unit_hour[];
+static inline icu4s_unit icu4s_unit_hour_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.hour()") { icu4s_unit value = { icu4s_unit_hour }; return value; }
+extern const char icu4s_unit_inch[];
+static inline icu4s_unit icu4s_unit_inch_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.inch()") { icu4s_unit value = { icu4s_unit_inch }; return value; }
+extern const char icu4s_unit_inch_ofhg[];
+static inline icu4s_unit icu4s_unit_inch_ofhg_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.inchOfhg()") { icu4s_unit value = { icu4s_unit_inch_ofhg }; return value; }
+extern const char icu4s_unit_item[];
+static inline icu4s_unit icu4s_unit_item_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.item()") { icu4s_unit value = { icu4s_unit_item }; return value; }
+extern const char icu4s_unit_jigger[];
+static inline icu4s_unit icu4s_unit_jigger_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.jigger()") { icu4s_unit value = { icu4s_unit_jigger }; return value; }
+extern const char icu4s_unit_jo_jp[];
+static inline icu4s_unit icu4s_unit_jo_jp_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.joJp()") { icu4s_unit value = { icu4s_unit_jo_jp }; return value; }
+extern const char icu4s_unit_joule[];
+static inline icu4s_unit icu4s_unit_joule_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.joule()") { icu4s_unit value = { icu4s_unit_joule }; return value; }
+extern const char icu4s_unit_karat[];
+static inline icu4s_unit icu4s_unit_karat_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.karat()") { icu4s_unit value = { icu4s_unit_karat }; return value; }
+extern const char icu4s_unit_katal[];
+static inline icu4s_unit icu4s_unit_katal_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.katal()") { icu4s_unit value = { icu4s_unit_katal }; return value; }
+extern const char icu4s_unit_kelvin[];
+static inline icu4s_unit icu4s_unit_kelvin_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.kelvin()") { icu4s_unit value = { icu4s_unit_kelvin }; return value; }
+extern const char icu4s_unit_ken[];
+static inline icu4s_unit icu4s_unit_ken_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.ken()") { icu4s_unit value = { icu4s_unit_ken }; return value; }
+extern const char icu4s_unit_kilobit[];
+static inline icu4s_unit icu4s_unit_kilobit_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.kilobit()") { icu4s_unit value = { icu4s_unit_kilobit }; return value; }
+extern const char icu4s_unit_kilobyte[];
+static inline icu4s_unit icu4s_unit_kilobyte_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.kilobyte()") { icu4s_unit value = { icu4s_unit_kilobyte }; return value; }
+extern const char icu4s_unit_kilocalorie[];
+static inline icu4s_unit icu4s_unit_kilocalorie_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.kilocalorie()") { icu4s_unit value = { icu4s_unit_kilocalorie }; return value; }
+extern const char icu4s_unit_kilogram[];
+static inline icu4s_unit icu4s_unit_kilogram_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.kilogram()") { icu4s_unit value = { icu4s_unit_kilogram }; return value; }
+extern const char icu4s_unit_kilogram_force[];
+static inline icu4s_unit icu4s_unit_kilogram_force_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.kilogramForce()") { icu4s_unit value = { icu4s_unit_kilogram_force }; return value; }
+extern const char icu4s_unit_kilohertz[];
+static inline icu4s_unit icu4s_unit_kilohertz_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.kilohertz()") { icu4s_unit value = { icu4s_unit_kilohertz }; return value; }
+extern const char icu4s_unit_kilojoule[];
+static inline icu4s_unit icu4s_unit_kilojoule_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.kilojoule()") { icu4s_unit value = { icu4s_unit_kilojoule }; return value; }
+extern const char icu4s_unit_kilometer[];
+static inline icu4s_unit icu4s_unit_kilometer_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.kilometer()") { icu4s_unit value = { icu4s_unit_kilometer }; return value; }
+extern const char icu4s_unit_kilometer_per_hour[];
+static inline icu4s_unit icu4s_unit_kilometer_per_hour_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.kilometerPerHour()") { icu4s_unit value = { icu4s_unit_kilometer_per_hour }; return value; }
+extern const char icu4s_unit_kilopascal[];
+static inline icu4s_unit icu4s_unit_kilopascal_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.kilopascal()") { icu4s_unit value = { icu4s_unit_kilopascal }; return value; }
+extern const char icu4s_unit_kilowatt[];
+static inline icu4s_unit icu4s_unit_kilowatt_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.kilowatt()") { icu4s_unit value = { icu4s_unit_kilowatt }; return value; }
+extern const char icu4s_unit_kilowatt_hour[];
+static inline icu4s_unit icu4s_unit_kilowatt_hour_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.kilowattHour()") { icu4s_unit value = { icu4s_unit_kilowatt_hour }; return value; }
+extern const char icu4s_unit_kilowatt_hour_per_100_kilometer[];
+static inline icu4s_unit icu4s_unit_kilowatt_hour_per_100_kilometer_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.kilowattHourPer100Kilometer()") { icu4s_unit value = { icu4s_unit_kilowatt_hour_per_100_kilometer }; return value; }
+extern const char icu4s_unit_knot[];
+static inline icu4s_unit icu4s_unit_knot_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.knot()") { icu4s_unit value = { icu4s_unit_knot }; return value; }
+extern const char icu4s_unit_koku[];
+static inline icu4s_unit icu4s_unit_koku_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.koku()") { icu4s_unit value = { icu4s_unit_koku }; return value; }
+extern const char icu4s_unit_kosaji[];
+static inline icu4s_unit icu4s_unit_kosaji_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.kosaji()") { icu4s_unit value = { icu4s_unit_kosaji }; return value; }
+extern const char icu4s_unit_light_speed[];
+static inline icu4s_unit icu4s_unit_light_speed_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.lightSpeed()") { icu4s_unit value = { icu4s_unit_light_speed }; return value; }
+extern const char icu4s_unit_light_year[];
+static inline icu4s_unit icu4s_unit_light_year_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.lightYear()") { icu4s_unit value = { icu4s_unit_light_year }; return value; }
+extern const char icu4s_unit_liter[];
+static inline icu4s_unit icu4s_unit_liter_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.liter()") { icu4s_unit value = { icu4s_unit_liter }; return value; }
+extern const char icu4s_unit_liter_per_100_kilometer[];
+static inline icu4s_unit icu4s_unit_liter_per_100_kilometer_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.literPer100Kilometer()") { icu4s_unit value = { icu4s_unit_liter_per_100_kilometer }; return value; }
+extern const char icu4s_unit_liter_per_kilometer[];
+static inline icu4s_unit icu4s_unit_liter_per_kilometer_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.literPerKilometer()") { icu4s_unit value = { icu4s_unit_liter_per_kilometer }; return value; }
+extern const char icu4s_unit_lumen[];
+static inline icu4s_unit icu4s_unit_lumen_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.lumen()") { icu4s_unit value = { icu4s_unit_lumen }; return value; }
+extern const char icu4s_unit_lux[];
+static inline icu4s_unit icu4s_unit_lux_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.lux()") { icu4s_unit value = { icu4s_unit_lux }; return value; }
+extern const char icu4s_unit_megabit[];
+static inline icu4s_unit icu4s_unit_megabit_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.megabit()") { icu4s_unit value = { icu4s_unit_megabit }; return value; }
+extern const char icu4s_unit_megabyte[];
+static inline icu4s_unit icu4s_unit_megabyte_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.megabyte()") { icu4s_unit value = { icu4s_unit_megabyte }; return value; }
+extern const char icu4s_unit_megahertz[];
+static inline icu4s_unit icu4s_unit_megahertz_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.megahertz()") { icu4s_unit value = { icu4s_unit_megahertz }; return value; }
+extern const char icu4s_unit_megaliter[];
+static inline icu4s_unit icu4s_unit_megaliter_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.megaliter()") { icu4s_unit value = { icu4s_unit_megaliter }; return value; }
+extern const char icu4s_unit_megapascal[];
+static inline icu4s_unit icu4s_unit_megapascal_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.megapascal()") { icu4s_unit value = { icu4s_unit_megapascal }; return value; }
+extern const char icu4s_unit_megapixel[];
+static inline icu4s_unit icu4s_unit_megapixel_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.megapixel()") { icu4s_unit value = { icu4s_unit_megapixel }; return value; }
+extern const char icu4s_unit_megawatt[];
+static inline icu4s_unit icu4s_unit_megawatt_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.megawatt()") { icu4s_unit value = { icu4s_unit_megawatt }; return value; }
+extern const char icu4s_unit_meter[];
+static inline icu4s_unit icu4s_unit_meter_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.meter()") { icu4s_unit value = { icu4s_unit_meter }; return value; }
+extern const char icu4s_unit_meter_per_second[];
+static inline icu4s_unit icu4s_unit_meter_per_second_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.meterPerSecond()") { icu4s_unit value = { icu4s_unit_meter_per_second }; return value; }
+extern const char icu4s_unit_meter_per_square_second[];
+static inline icu4s_unit icu4s_unit_meter_per_square_second_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.meterPerSquareSecond()") { icu4s_unit value = { icu4s_unit_meter_per_square_second }; return value; }
+extern const char icu4s_unit_microgram[];
+static inline icu4s_unit icu4s_unit_microgram_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.microgram()") { icu4s_unit value = { icu4s_unit_microgram }; return value; }
+extern const char icu4s_unit_micrometer[];
+static inline icu4s_unit icu4s_unit_micrometer_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.micrometer()") { icu4s_unit value = { icu4s_unit_micrometer }; return value; }
+extern const char icu4s_unit_microsecond[];
+static inline icu4s_unit icu4s_unit_microsecond_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.microsecond()") { icu4s_unit value = { icu4s_unit_microsecond }; return value; }
+extern const char icu4s_unit_mile[];
+static inline icu4s_unit icu4s_unit_mile_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.mile()") { icu4s_unit value = { icu4s_unit_mile }; return value; }
+extern const char icu4s_unit_mile_per_gallon[];
+static inline icu4s_unit icu4s_unit_mile_per_gallon_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.milePerGallon()") { icu4s_unit value = { icu4s_unit_mile_per_gallon }; return value; }
+extern const char icu4s_unit_mile_per_gallon_imperial[];
+static inline icu4s_unit icu4s_unit_mile_per_gallon_imperial_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.milePerGallonImperial()") { icu4s_unit value = { icu4s_unit_mile_per_gallon_imperial }; return value; }
+extern const char icu4s_unit_mile_per_hour[];
+static inline icu4s_unit icu4s_unit_mile_per_hour_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.milePerHour()") { icu4s_unit value = { icu4s_unit_mile_per_hour }; return value; }
+extern const char icu4s_unit_mile_scandinavian[];
+static inline icu4s_unit icu4s_unit_mile_scandinavian_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.mileScandinavian()") { icu4s_unit value = { icu4s_unit_mile_scandinavian }; return value; }
+extern const char icu4s_unit_milliampere[];
+static inline icu4s_unit icu4s_unit_milliampere_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.milliampere()") { icu4s_unit value = { icu4s_unit_milliampere }; return value; }
+extern const char icu4s_unit_millibar[];
+static inline icu4s_unit icu4s_unit_millibar_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.millibar()") { icu4s_unit value = { icu4s_unit_millibar }; return value; }
+extern const char icu4s_unit_milligram[];
+static inline icu4s_unit icu4s_unit_milligram_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.milligram()") { icu4s_unit value = { icu4s_unit_milligram }; return value; }
+extern const char icu4s_unit_milligram_ofglucose_per_deciliter[];
+static inline icu4s_unit icu4s_unit_milligram_ofglucose_per_deciliter_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.milligramOfglucosePerDeciliter()") { icu4s_unit value = { icu4s_unit_milligram_ofglucose_per_deciliter }; return value; }
+extern const char icu4s_unit_milliinch[];
+static inline icu4s_unit icu4s_unit_milliinch_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.milliinch()") { icu4s_unit value = { icu4s_unit_milliinch }; return value; }
+extern const char icu4s_unit_milliliter[];
+static inline icu4s_unit icu4s_unit_milliliter_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.milliliter()") { icu4s_unit value = { icu4s_unit_milliliter }; return value; }
+extern const char icu4s_unit_millimeter[];
+static inline icu4s_unit icu4s_unit_millimeter_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.millimeter()") { icu4s_unit value = { icu4s_unit_millimeter }; return value; }
+extern const char icu4s_unit_millimeter_ofhg[];
+static inline icu4s_unit icu4s_unit_millimeter_ofhg_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.millimeterOfhg()") { icu4s_unit value = { icu4s_unit_millimeter_ofhg }; return value; }
+extern const char icu4s_unit_millimole_per_liter[];
+static inline icu4s_unit icu4s_unit_millimole_per_liter_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.millimolePerLiter()") { icu4s_unit value = { icu4s_unit_millimole_per_liter }; return value; }
+extern const char icu4s_unit_millisecond[];
+static inline icu4s_unit icu4s_unit_millisecond_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.millisecond()") { icu4s_unit value = { icu4s_unit_millisecond }; return value; }
+extern const char icu4s_unit_milliwatt[];
+static inline icu4s_unit icu4s_unit_milliwatt_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.milliwatt()") { icu4s_unit value = { icu4s_unit_milliwatt }; return value; }
+extern const char icu4s_unit_minute[];
+static inline icu4s_unit icu4s_unit_minute_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.minute()") { icu4s_unit value = { icu4s_unit_minute }; return value; }
+extern const char icu4s_unit_mole[];
+static inline icu4s_unit icu4s_unit_mole_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.mole()") { icu4s_unit value = { icu4s_unit_mole }; return value; }
+extern const char icu4s_unit_month[];
+static inline icu4s_unit icu4s_unit_month_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.month()") { icu4s_unit value = { icu4s_unit_month }; return value; }
+extern const char icu4s_unit_month_person[];
+static inline icu4s_unit icu4s_unit_month_person_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.monthPerson()") { icu4s_unit value = { icu4s_unit_month_person }; return value; }
+extern const char icu4s_unit_nanometer[];
+static inline icu4s_unit icu4s_unit_nanometer_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.nanometer()") { icu4s_unit value = { icu4s_unit_nanometer }; return value; }
+extern const char icu4s_unit_nanosecond[];
+static inline icu4s_unit icu4s_unit_nanosecond_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.nanosecond()") { icu4s_unit value = { icu4s_unit_nanosecond }; return value; }
+extern const char icu4s_unit_nautical_mile[];
+static inline icu4s_unit icu4s_unit_nautical_mile_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.nauticalMile()") { icu4s_unit value = { icu4s_unit_nautical_mile }; return value; }
+extern const char icu4s_unit_newton[];
+static inline icu4s_unit icu4s_unit_newton_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.newton()") { icu4s_unit value = { icu4s_unit_newton }; return value; }
+extern const char icu4s_unit_newton_meter[];
+static inline icu4s_unit icu4s_unit_newton_meter_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.newtonMeter()") { icu4s_unit value = { icu4s_unit_newton_meter }; return value; }
+extern const char icu4s_unit_night[];
+static inline icu4s_unit icu4s_unit_night_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.night()") { icu4s_unit value = { icu4s_unit_night }; return value; }
+extern const char icu4s_unit_ofglucose[];
+static inline icu4s_unit icu4s_unit_ofglucose_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.ofglucose()") { icu4s_unit value = { icu4s_unit_ofglucose }; return value; }
+extern const char icu4s_unit_ofhg[];
+static inline icu4s_unit icu4s_unit_ofhg_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.ofhg()") { icu4s_unit value = { icu4s_unit_ofhg }; return value; }
+extern const char icu4s_unit_ohm[];
+static inline icu4s_unit icu4s_unit_ohm_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.ohm()") { icu4s_unit value = { icu4s_unit_ohm }; return value; }
+extern const char icu4s_unit_osaji[];
+static inline icu4s_unit icu4s_unit_osaji_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.osaji()") { icu4s_unit value = { icu4s_unit_osaji }; return value; }
+extern const char icu4s_unit_ounce[];
+static inline icu4s_unit icu4s_unit_ounce_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.ounce()") { icu4s_unit value = { icu4s_unit_ounce }; return value; }
+extern const char icu4s_unit_ounce_troy[];
+static inline icu4s_unit icu4s_unit_ounce_troy_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.ounceTroy()") { icu4s_unit value = { icu4s_unit_ounce_troy }; return value; }
+extern const char icu4s_unit_parsec[];
+static inline icu4s_unit icu4s_unit_parsec_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.parsec()") { icu4s_unit value = { icu4s_unit_parsec }; return value; }
+extern const char icu4s_unit_part[];
+static inline icu4s_unit icu4s_unit_part_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.part()") { icu4s_unit value = { icu4s_unit_part }; return value; }
+extern const char icu4s_unit_part_per_1e6[];
+static inline icu4s_unit icu4s_unit_part_per_1e6_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.partPer1e6()") { icu4s_unit value = { icu4s_unit_part_per_1e6 }; return value; }
+extern const char icu4s_unit_part_per_1e9[];
+static inline icu4s_unit icu4s_unit_part_per_1e9_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.partPer1e9()") { icu4s_unit value = { icu4s_unit_part_per_1e9 }; return value; }
+extern const char icu4s_unit_pascal[];
+static inline icu4s_unit icu4s_unit_pascal_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.pascal()") { icu4s_unit value = { icu4s_unit_pascal }; return value; }
+extern const char icu4s_unit_percent[];
+static inline icu4s_unit icu4s_unit_percent_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.percent()") { icu4s_unit value = { icu4s_unit_percent }; return value; }
+extern const char icu4s_unit_permille[];
+static inline icu4s_unit icu4s_unit_permille_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.permille()") { icu4s_unit value = { icu4s_unit_permille }; return value; }
+extern const char icu4s_unit_permyriad[];
+static inline icu4s_unit icu4s_unit_permyriad_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.permyriad()") { icu4s_unit value = { icu4s_unit_permyriad }; return value; }
+extern const char icu4s_unit_petabyte[];
+static inline icu4s_unit icu4s_unit_petabyte_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.petabyte()") { icu4s_unit value = { icu4s_unit_petabyte }; return value; }
+extern const char icu4s_unit_picometer[];
+static inline icu4s_unit icu4s_unit_picometer_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.picometer()") { icu4s_unit value = { icu4s_unit_picometer }; return value; }
+extern const char icu4s_unit_pinch[];
+static inline icu4s_unit icu4s_unit_pinch_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.pinch()") { icu4s_unit value = { icu4s_unit_pinch }; return value; }
+extern const char icu4s_unit_pint[];
+static inline icu4s_unit icu4s_unit_pint_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.pint()") { icu4s_unit value = { icu4s_unit_pint }; return value; }
+extern const char icu4s_unit_pint_imperial[];
+static inline icu4s_unit icu4s_unit_pint_imperial_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.pintImperial()") { icu4s_unit value = { icu4s_unit_pint_imperial }; return value; }
+extern const char icu4s_unit_pint_metric[];
+static inline icu4s_unit icu4s_unit_pint_metric_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.pintMetric()") { icu4s_unit value = { icu4s_unit_pint_metric }; return value; }
+extern const char icu4s_unit_pixel[];
+static inline icu4s_unit icu4s_unit_pixel_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.pixel()") { icu4s_unit value = { icu4s_unit_pixel }; return value; }
+extern const char icu4s_unit_pixel_per_centimeter[];
+static inline icu4s_unit icu4s_unit_pixel_per_centimeter_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.pixelPerCentimeter()") { icu4s_unit value = { icu4s_unit_pixel_per_centimeter }; return value; }
+extern const char icu4s_unit_pixel_per_inch[];
+static inline icu4s_unit icu4s_unit_pixel_per_inch_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.pixelPerInch()") { icu4s_unit value = { icu4s_unit_pixel_per_inch }; return value; }
+extern const char icu4s_unit_point[];
+static inline icu4s_unit icu4s_unit_point_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.point()") { icu4s_unit value = { icu4s_unit_point }; return value; }
+extern const char icu4s_unit_pound[];
+static inline icu4s_unit icu4s_unit_pound_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.pound()") { icu4s_unit value = { icu4s_unit_pound }; return value; }
+extern const char icu4s_unit_pound_force[];
+static inline icu4s_unit icu4s_unit_pound_force_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.poundForce()") { icu4s_unit value = { icu4s_unit_pound_force }; return value; }
+extern const char icu4s_unit_pound_force_foot[];
+static inline icu4s_unit icu4s_unit_pound_force_foot_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.poundForceFoot()") { icu4s_unit value = { icu4s_unit_pound_force_foot }; return value; }
+extern const char icu4s_unit_pound_force_per_square_inch[];
+static inline icu4s_unit icu4s_unit_pound_force_per_square_inch_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.poundForcePerSquareInch()") { icu4s_unit value = { icu4s_unit_pound_force_per_square_inch }; return value; }
+extern const char icu4s_unit_poundal[];
+static inline icu4s_unit icu4s_unit_poundal_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.poundal()") { icu4s_unit value = { icu4s_unit_poundal }; return value; }
+extern const char icu4s_unit_quart[];
+static inline icu4s_unit icu4s_unit_quart_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.quart()") { icu4s_unit value = { icu4s_unit_quart }; return value; }
+extern const char icu4s_unit_quart_imperial[];
+static inline icu4s_unit icu4s_unit_quart_imperial_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.quartImperial()") { icu4s_unit value = { icu4s_unit_quart_imperial }; return value; }
+extern const char icu4s_unit_quarter[];
+static inline icu4s_unit icu4s_unit_quarter_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.quarter()") { icu4s_unit value = { icu4s_unit_quarter }; return value; }
+extern const char icu4s_unit_radian[];
+static inline icu4s_unit icu4s_unit_radian_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.radian()") { icu4s_unit value = { icu4s_unit_radian }; return value; }
+extern const char icu4s_unit_rankine[];
+static inline icu4s_unit icu4s_unit_rankine_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.rankine()") { icu4s_unit value = { icu4s_unit_rankine }; return value; }
+extern const char icu4s_unit_revolution[];
+static inline icu4s_unit icu4s_unit_revolution_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.revolution()") { icu4s_unit value = { icu4s_unit_revolution }; return value; }
+extern const char icu4s_unit_ri_jp[];
+static inline icu4s_unit icu4s_unit_ri_jp_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.riJp()") { icu4s_unit value = { icu4s_unit_ri_jp }; return value; }
+extern const char icu4s_unit_rin[];
+static inline icu4s_unit icu4s_unit_rin_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.rin()") { icu4s_unit value = { icu4s_unit_rin }; return value; }
+extern const char icu4s_unit_rod[];
+static inline icu4s_unit icu4s_unit_rod_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.rod()") { icu4s_unit value = { icu4s_unit_rod }; return value; }
+extern const char icu4s_unit_sai[];
+static inline icu4s_unit icu4s_unit_sai_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.sai()") { icu4s_unit value = { icu4s_unit_sai }; return value; }
+extern const char icu4s_unit_se_jp[];
+static inline icu4s_unit icu4s_unit_se_jp_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.seJp()") { icu4s_unit value = { icu4s_unit_se_jp }; return value; }
+extern const char icu4s_unit_second[];
+static inline icu4s_unit icu4s_unit_second_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.second()") { icu4s_unit value = { icu4s_unit_second }; return value; }
+extern const char icu4s_unit_shaku[];
+static inline icu4s_unit icu4s_unit_shaku_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.shaku()") { icu4s_unit value = { icu4s_unit_shaku }; return value; }
+extern const char icu4s_unit_shaku_cloth[];
+static inline icu4s_unit icu4s_unit_shaku_cloth_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.shakuCloth()") { icu4s_unit value = { icu4s_unit_shaku_cloth }; return value; }
+extern const char icu4s_unit_shaku_length[];
+static inline icu4s_unit icu4s_unit_shaku_length_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.shakuLength()") { icu4s_unit value = { icu4s_unit_shaku_length }; return value; }
+extern const char icu4s_unit_siemens[];
+static inline icu4s_unit icu4s_unit_siemens_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.siemens()") { icu4s_unit value = { icu4s_unit_siemens }; return value; }
+extern const char icu4s_unit_sievert[];
+static inline icu4s_unit icu4s_unit_sievert_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.sievert()") { icu4s_unit value = { icu4s_unit_sievert }; return value; }
+extern const char icu4s_unit_slug[];
+static inline icu4s_unit icu4s_unit_slug_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.slug()") { icu4s_unit value = { icu4s_unit_slug }; return value; }
+extern const char icu4s_unit_solar_luminosity[];
+static inline icu4s_unit icu4s_unit_solar_luminosity_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.solarLuminosity()") { icu4s_unit value = { icu4s_unit_solar_luminosity }; return value; }
+extern const char icu4s_unit_solar_mass[];
+static inline icu4s_unit icu4s_unit_solar_mass_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.solarMass()") { icu4s_unit value = { icu4s_unit_solar_mass }; return value; }
+extern const char icu4s_unit_solar_radius[];
+static inline icu4s_unit icu4s_unit_solar_radius_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.solarRadius()") { icu4s_unit value = { icu4s_unit_solar_radius }; return value; }
+extern const char icu4s_unit_square_centimeter[];
+static inline icu4s_unit icu4s_unit_square_centimeter_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.squareCentimeter()") { icu4s_unit value = { icu4s_unit_square_centimeter }; return value; }
+extern const char icu4s_unit_square_foot[];
+static inline icu4s_unit icu4s_unit_square_foot_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.squareFoot()") { icu4s_unit value = { icu4s_unit_square_foot }; return value; }
+extern const char icu4s_unit_square_inch[];
+static inline icu4s_unit icu4s_unit_square_inch_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.squareInch()") { icu4s_unit value = { icu4s_unit_square_inch }; return value; }
+extern const char icu4s_unit_square_kilometer[];
+static inline icu4s_unit icu4s_unit_square_kilometer_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.squareKilometer()") { icu4s_unit value = { icu4s_unit_square_kilometer }; return value; }
+extern const char icu4s_unit_square_meter[];
+static inline icu4s_unit icu4s_unit_square_meter_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.squareMeter()") { icu4s_unit value = { icu4s_unit_square_meter }; return value; }
+extern const char icu4s_unit_square_mile[];
+static inline icu4s_unit icu4s_unit_square_mile_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.squareMile()") { icu4s_unit value = { icu4s_unit_square_mile }; return value; }
+extern const char icu4s_unit_square_yard[];
+static inline icu4s_unit icu4s_unit_square_yard_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.squareYard()") { icu4s_unit value = { icu4s_unit_square_yard }; return value; }
+extern const char icu4s_unit_steradian[];
+static inline icu4s_unit icu4s_unit_steradian_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.steradian()") { icu4s_unit value = { icu4s_unit_steradian }; return value; }
+extern const char icu4s_unit_stone[];
+static inline icu4s_unit icu4s_unit_stone_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.stone()") { icu4s_unit value = { icu4s_unit_stone }; return value; }
+extern const char icu4s_unit_sun[];
+static inline icu4s_unit icu4s_unit_sun_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.sun()") { icu4s_unit value = { icu4s_unit_sun }; return value; }
+extern const char icu4s_unit_tablespoon[];
+static inline icu4s_unit icu4s_unit_tablespoon_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.tablespoon()") { icu4s_unit value = { icu4s_unit_tablespoon }; return value; }
+extern const char icu4s_unit_teaspoon[];
+static inline icu4s_unit icu4s_unit_teaspoon_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.teaspoon()") { icu4s_unit value = { icu4s_unit_teaspoon }; return value; }
+extern const char icu4s_unit_terabit[];
+static inline icu4s_unit icu4s_unit_terabit_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.terabit()") { icu4s_unit value = { icu4s_unit_terabit }; return value; }
+extern const char icu4s_unit_terabyte[];
+static inline icu4s_unit icu4s_unit_terabyte_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.terabyte()") { icu4s_unit value = { icu4s_unit_terabyte }; return value; }
+extern const char icu4s_unit_tesla[];
+static inline icu4s_unit icu4s_unit_tesla_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.tesla()") { icu4s_unit value = { icu4s_unit_tesla }; return value; }
+extern const char icu4s_unit_therm_us[];
+static inline icu4s_unit icu4s_unit_therm_us_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.thermUs()") { icu4s_unit value = { icu4s_unit_therm_us }; return value; }
+extern const char icu4s_unit_to_jp[];
+static inline icu4s_unit icu4s_unit_to_jp_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.toJp()") { icu4s_unit value = { icu4s_unit_to_jp }; return value; }
+extern const char icu4s_unit_ton[];
+static inline icu4s_unit icu4s_unit_ton_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.ton()") { icu4s_unit value = { icu4s_unit_ton }; return value; }
+extern const char icu4s_unit_tonne[];
+static inline icu4s_unit icu4s_unit_tonne_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.tonne()") { icu4s_unit value = { icu4s_unit_tonne }; return value; }
+extern const char icu4s_unit_volt[];
+static inline icu4s_unit icu4s_unit_volt_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.volt()") { icu4s_unit value = { icu4s_unit_volt }; return value; }
+extern const char icu4s_unit_watt[];
+static inline icu4s_unit icu4s_unit_watt_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.watt()") { icu4s_unit value = { icu4s_unit_watt }; return value; }
+extern const char icu4s_unit_weber[];
+static inline icu4s_unit icu4s_unit_weber_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.weber()") { icu4s_unit value = { icu4s_unit_weber }; return value; }
+extern const char icu4s_unit_week[];
+static inline icu4s_unit icu4s_unit_week_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.week()") { icu4s_unit value = { icu4s_unit_week }; return value; }
+extern const char icu4s_unit_week_person[];
+static inline icu4s_unit icu4s_unit_week_person_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.weekPerson()") { icu4s_unit value = { icu4s_unit_week_person }; return value; }
+extern const char icu4s_unit_yard[];
+static inline icu4s_unit icu4s_unit_yard_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.yard()") { icu4s_unit value = { icu4s_unit_yard }; return value; }
+extern const char icu4s_unit_year[];
+static inline icu4s_unit icu4s_unit_year_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.year()") { icu4s_unit value = { icu4s_unit_year }; return value; }
+extern const char icu4s_unit_year_person[];
+static inline icu4s_unit icu4s_unit_year_person_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.yearPerson()") { icu4s_unit value = { icu4s_unit_year_person }; return value; }
 
 // The locales.
 typedef struct ICU4S_NAME("ICULocale") icu4s_locale { const char * _Nonnull identifier; } icu4s_locale;

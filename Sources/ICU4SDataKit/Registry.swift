@@ -30,6 +30,7 @@ public enum Registry {
 
     /// The kinds that a cut can limit to some units of measure.
     public static let unitKinds: Set<String> = ["units"]
+    public static let unitSymbolPrefix = "icu4s_unit_"
 
     /// The number of a unit in a key, from its letters without the category ("meter", "kilometer-per-hour"):
     /// 64 and up. (FNV-1a over the bytes, folded to 16 bits.)

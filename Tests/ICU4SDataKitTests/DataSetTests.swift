@@ -149,9 +149,9 @@ let five = ["de", "en", "ja", "sv", "es-MX"]
                     return true
                 }.sorted()
             } else if Registry.unitKinds.contains(kind), let units = one.requests[kind]!.units {
-                // The units of the cut, and what belongs to no unit.
+                // The units of the cut.
                 let numbers = Set(units.flatMap { [Registry.unitNumber($0), Registry.unitNumber(String($0.split(separator: "-", maxSplits: 1).last!))] })
-                keys = Set(table.entries.values.flatMap(\.keys)).filter { $0 >> 16 < 64 || numbers.contains($0 >> 16) }.sorted()
+                keys = Set(table.entries.values.flatMap(\.keys)).filter { numbers.contains($0 >> 16) }.sorted()
             } else {
                 keys = Set(table.entries.values.flatMap(\.keys)).sorted()
             }

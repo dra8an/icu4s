@@ -39,6 +39,7 @@ LOCALE_SYMBOL = "icu4s_locale_"
 CALENDAR_SYMBOL = "icu4s_calendar_"
 ZONE_SYMBOL = "icu4s_zone_"
 CURRENCY_SYMBOL = "icu4s_currency_"
+UNIT_SYMBOL = "icu4s_unit_"
 CALENDAR_FUNCTION = "icu4s_fields_"    # code of the library, not data: the function of a calendar
 # kind -> symbol
 SYMBOLS = {
@@ -68,6 +69,10 @@ VALUES = [
      [("numbers", "numbers"), ("currencies", "currencies"), ("plurals", "plurals")]),
     ("ICUCompactCurrencyFormat", "icu4s_compact_currency_format", "tables", "Amounts of money in compact notation ($1.2K)",
      [("numbers", "numbers"), ("currencies", "currencies"), ("plurals", "plurals"), ("compact", "numbers/compact")]),
+    ("ICUUnitFormat", "icu4s_unit_format", "tables", "Numbers with a unit of measure (5 meters)",
+     [("numbers", "numbers"), ("units", "units"), ("plurals", "plurals")]),
+    ("ICUCompactUnitFormat", "icu4s_compact_unit_format", "tables", "Numbers with a unit of measure in compact notation (5K meters)",
+     [("numbers", "numbers"), ("units", "units"), ("plurals", "plurals"), ("compact", "numbers/compact")]),
     ("ICUPluralRules", "icu4s_plural_rules", "table", "The plural rules: which form of a word goes with a number", [("table", "plurals")]),
 ]
 
@@ -205,6 +210,17 @@ def header(args):
             out.append("extern const char %s[];" % symbol)
             out.append("static inline icu4s_currency %s_value(void) ICU4S_NAME(\"getter:ICUCurrencyIdentifier.%s()\") { icu4s_currency value = { %s }; return value; }"
                        % (symbol, code.lower(), symbol))
+    if "units" in full.tables:
+        out += ["", "// The units of measure: the values of the key \"unit\".",
+                "typedef struct ICU4S_NAME(\"ICUUnitIdentifier\") icu4s_unit { const char * _Nonnull identifier; } icu4s_unit;"]
+        for name in sorted(unit.split("-", 1)[1] for unit in full.tables["units"].units()):
+            # "kilometer-per-hour" is kilometerPerHour in Swift.
+            parts = name.split("-")
+            member = parts[0] + "".join(part.capitalize() for part in parts[1:])
+            symbol = UNIT_SYMBOL + name.replace("-", "_")
+            out.append("extern const char %s[];" % symbol)
+            out.append("static inline icu4s_unit %s_value(void) ICU4S_NAME(\"getter:ICUUnitIdentifier.%s()\") { icu4s_unit value = { %s }; return value; }"
+                       % (symbol, member, symbol))
     out += ["", "// The locales.",
             "typedef struct ICU4S_NAME(\"ICULocale\") icu4s_locale { const char * _Nonnull identifier; } icu4s_locale;"]
     for locale in locales:

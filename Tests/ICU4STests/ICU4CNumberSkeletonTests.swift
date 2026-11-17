@@ -5,6 +5,7 @@ import Foundation
 import Testing
 @testable import ICU4S
 @testable import ICU4SNumbers
+import ICU4SUnits
 import ICU4STestSupport
 
 @Suite struct ICU4CNumberSkeletonTests {
@@ -15,16 +16,13 @@ import ICU4STestSupport
         }
     }
 
-    /// A skeleton that is valid in ICU4C is taken by the library, but those with something that the library
-    /// does not have yet: units of measure, and "rounding-mode-unnecessary" (it is an error to round at all).
+    /// A skeleton that is valid in ICU4C is taken by the library.
     @Test func validTokens() {
         var taken = 0, notTaken: [String] = []
         for skeleton in ICU4CNumberSkeletonTests.cases("validTokens") {
             if ICUNumberOptions(skeleton: skeleton) != nil { taken += 1 } else { notTaken.append(skeleton) }
         }
-        let later = ["measure-unit", "per-measure-unit", "unit/", "usage", "rounding-mode-unnecessary"]
-        #expect(notTaken.allSatisfy { skeleton in later.contains { skeleton.contains($0) } }, "\(notTaken)")
-        #expect(taken == 97 && notTaken.count == 4, "\(taken) taken, \(notTaken.count) not")
+        #expect(taken == 101 && notTaken.isEmpty, "\(taken) taken, not: \(notTaken)")
     }
 
     @Test func invalidTokens() {
@@ -34,9 +32,13 @@ import ICU4STestSupport
     }
 
     @Test func unknownTokens() {
-        for skeleton in ["maesure-unit", "measure-unit/foo-bar", "numbering-system/dummy", "français", "measure-unit/français-français", "numbering-system/français", "currency-USD"] {
+        for skeleton in ["maesure-unit", "numbering-system/dummy", "français", "measure-unit/français-français", "numbering-system/français", "currency-USD"] {
             #expect(ICUNumberOptions(skeleton: skeleton) == nil, "\(skeleton)")
         }
+        // The library knows a unit only from its data: the skeleton is read, and the formatter says that it has no such unit.
+        #expect(numberFormatter(skeleton: "measure-unit/foo-bar", locale: "en") == nil)
+        let options = ICUNumberOptions(skeleton: "measure-unit/foo-bar")
+        #expect(options.map { full.unitFormat.formatter(unitIdentifier: nil, $0, inLocaleIdentifier: "en").missing } == ["the unit foo-bar"])
     }
 
     @Test func unexpectedTokens() {

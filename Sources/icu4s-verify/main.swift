@@ -7,6 +7,7 @@
 import Foundation
 import ICU4S
 import ICU4SNumbers
+import ICU4SUnits
 import ICU4STestSupport
 
 let arguments = Array(CommandLine.arguments.dropFirst())
@@ -165,6 +166,29 @@ case "patterns":
                     }
                 }
                 out += "\(locale)\t\(item)\t\(number)\t\(text)\n"
+            }
+        }
+        print(out, terminator: "")
+    }
+case "units":
+    // icu4s-verify units <units file> <numbers file>     standard input: one locale on each line
+    // Each line of the output: locale, unit and width ("meter|short"), number, the text; and with "name" in the
+    // place of the number, the name of the unit. "ERROR": the data does not have the unit.
+    let units = try! String(contentsOfFile: arguments[1], encoding: .utf8).split(separator: "\n").map(String.init)
+    let numbers = try! String(contentsOfFile: arguments[2], encoding: .utf8).split(separator: "\n").map(String.init)
+    let widths: [(String, ICUNumberOptions.CurrencyWidth)] = [("long", .fullName), ("short", .short), ("narrow", .narrow)]
+    while let locale = readLine() {
+        var out = ""
+        for unit in units {
+            for (name, width) in widths {
+                var options = ICUNumberOptions()
+                options.currencyWidth = width
+                let formatter = data.unitFormat.formatter(unitIdentifier: unit, options, inLocaleIdentifier: locale)
+                for number in numbers {
+                    let text = formatter.missing.isEmpty ? formatter.format(decimal: number) ?? "ERROR" : "ERROR"
+                    out += "\(locale)\t\(unit)|\(name)\t\(number)\t\(text)\n"
+                }
+                out += "\(locale)\t\(unit)|\(name)\tname\t\(data.unitFormat.displayName(ofUnitIdentifier: unit, width: width, inLocaleIdentifier: locale) ?? "ERROR")\n"
             }
         }
         print(out, terminator: "")

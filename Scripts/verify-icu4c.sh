@@ -35,6 +35,7 @@ c++ -std=c++17 -O2 -o $W/icu_skeletons Verification/oracle/icu_skeletons.cpp -I$
 c++ -std=c++17 -O2 -o $W/icu_resolve Verification/oracle/icu_resolve.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
 c++ -std=c++17 -O2 -o $W/icu_numbers Verification/oracle/icu_numbers.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
 c++ -std=c++17 -O2 -o $W/icu_patterns Verification/oracle/icu_patterns.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
+c++ -std=c++17 -O2 -o $W/icu_units Verification/oracle/icu_units.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
 c++ -std=c++17 -O2 -o $W/icu_region_currency Verification/oracle/icu_region_currency.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
 c++ -std=c++17 -O2 -o $W/icu_plurals Verification/oracle/icu_plurals.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
 c++ -std=c++17 -O2 -o $W/icu_currencies Verification/oracle/icu_currencies.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
@@ -177,6 +178,13 @@ python3 -I -B Verification/compare_lines.py $W/currencies-swift.txt $W/currencie
 echo
 echo "== the patterns and names of units, with the data files of ICU4C =="
 python3 -I -B Verification/units_icu_data.py Data/full.pack $ICU_DATA/unit | cut -c1-400
+# Numbers with a unit of measure: every unit of CLDR in 3 widths, and the names of the units.
+# ICU4C ships no unit data for sr-Cyrl-ME: it has the texts of Serbian in Latin script (Verification/known-differences.md).
+echo
+echo "== units: $(wc -l < Verification/units.txt | tr -d ' ') units, 3 widths, $(wc -l < Verification/unit-numbers.txt | tr -d ' ') numbers, and the names =="
+$VERIFY units Verification/units.txt Verification/unit-numbers.txt < $W/locales.txt > $W/units-swift.txt
+DYLD_LIBRARY_PATH=$ICU/lib $W/icu_units Verification/units.txt Verification/unit-numbers.txt < $W/locales.txt > $W/units-icu.txt
+python3 -I -B Verification/compare_lines.py $W/units-swift.txt $W/units-icu.txt | head -2 | cut -c1-300
 # The currency of the region of a locale (ucurr_forLocale of ICU4C): every locale, and "und" with each pair of letters as a region.
 echo
 echo "== the currency of the region of a locale =="
@@ -233,6 +241,13 @@ pattern_locales = set("en fr hi ar es de-CH".split())
 lines = [line for line in open(work + "/patterns-icu.txt", encoding="utf-8") if line.split("\t", 1)[0] in pattern_locales]
 open("Tests/Golden/patterns-icu4c.txt", "w", encoding="utf-8").write("".join(lines))
 print("Tests/Golden/patterns-icu4c.txt: %d lines" % len(lines))
+# Units: 5 locales, each 4th unit.
+unit_locales = set("en de ru ar ja".split())
+some_units = set(open("Verification/units.txt").read().split()[::4])
+lines = [line for line in open(work + "/units-icu.txt", encoding="utf-8")
+         if line.split("\t", 1)[0] in unit_locales and line.split("\t")[1].split("|")[0] in some_units]
+open("Tests/Golden/units-icu4c.txt", "w", encoding="utf-8").write("".join(lines))
+print("Tests/Golden/units-icu4c.txt: %d lines" % len(lines))
 # The Islamic calendar by the moon: each 20th of the days.
 lines = open(work + "/days-islamic-icu.txt", encoding="utf-8").readlines()[::20]
 open("Tests/Golden/islamic-days-icu4c.txt", "w", encoding="utf-8").write("".join(lines))

@@ -486,11 +486,15 @@ class Table:
         return result
 
     def cut_units(self, asked):
-        """units: the table with these units ("meter", or with the category: "length-meter"), and what belongs to no unit."""
+        """units: the table with these units ("meter", or with the category: "length-meter").
+        What belongs to no unit (the patterns that make a compound unit: "per", square, "kilo") stays only when
+        a unit that is asked for is not a unit of the table: then it is a compound unit."""
+        known = {unit_number(name.split("-", 1)[1]) for name in self.units()}
         numbers = {unit_number(name) for name in asked} | {unit_number(name.split("-", 1)[1]) for name in asked if "-" in name}
+        compound = any(unit_number(name) not in known and ("-" not in name or unit_number(name.split("-", 1)[1]) not in known) for name in asked)
         result = Table(self.kind)
         for locale, entries in self.entries.items():
-            left = {key: text for key, text in entries.items() if key >> 16 < 64 or key >> 16 in numbers}
+            left = {key: text for key, text in entries.items() if (key >> 16 < 64 and compound) or key >> 16 in numbers}
             if left:
                 result.entries[locale] = left
         return result

@@ -166,7 +166,7 @@ data: in total          51,271 bytes
 Build complete!
 de money: 1.234,50 €
 de number: 1.234,5
-the app: 748088 bytes
+the app: 751768 bytes
 -- the code takes a currency at run time, with no list of currencies
 icu-data: the app takes a currency at run time, and nothing says which currencies to ship.
 Add them to icu-data.json, for example {"keys": {"currency": ["EUR", "USD"]}}, or use "*" for all currencies.
@@ -179,3 +179,27 @@ data: in total          51,896 bytes
 Build complete!
 money: 5 ¥
 money: 5,00 CHF
+
+== 10. An app that writes numbers with a unit of measure ==
+-- the code names the units .kilometerPerHour and .meter
+  + kind plurals
+  + kind units
+data: numbers              926 bytes (the full table: 40,043 bytes). Locales with data: de en es es-419 ja sv und.
+data: plurals              454 bytes (the full table: 6,742 bytes). Locales with data: de en es sv und.
+data: units              1,544 bytes (the full table: 3,102,888 bytes). Locales with data: de en es es-MX ja sv und. Units: kilometer-per-hour meter.
+data: in total          52,456 bytes
+Build complete!
+de unit: 120 km/h, 1,5 Meter
+the app: 793016 bytes
+-- the code takes a unit at run time, with no list of units
+icu-data: the app takes a unit of measure at run time, and nothing says which units to ship.
+Add them to icu-data.json, for example {"keys": {"unit": ["meter", "kilometer-per-hour"]}}, or use "*" for all units.
+exit code: 1
+-- with a list in the configuration: liter and celsius
+  + unit celsius (kind units)
+  + unit liter (kind units)
+data: units              2,863 bytes (the full table: 3,102,888 bytes). Locales with data: de en es es-MX ja sv und. Units: celsius kilometer-per-hour liter meter.
+data: in total          53,775 bytes
+Build complete!
+unit: 5 °C
+unit: 5

@@ -90,6 +90,24 @@ extension ICUNumberOptions {
             guard stemOptions.count == 1, stemOptions[0].utf8.count == 3, stemOptions[0].utf8.allSatisfy({ ($0 | 0x20) >= 97 && ($0 | 0x20) <= 122 }) else { return nil }
             unit = .currency(stemOptions[0].uppercased())
             return "unit"
+        case "measure-unit", "per-measure-unit":
+            // The category and the unit: "length-meter". The library knows a unit only from its data, so every
+            // text of this form is taken here; a formatter with a unit that the data does not have says so.
+            guard stemOptions.count == 1, let dash = stemOptions[0].firstIndex(of: "-"), dash != stemOptions[0].startIndex,
+                  stemOptions[0].utf8.allSatisfy({ ($0 >= 97 && $0 <= 122) || ($0 >= 48 && $0 <= 57) || $0 == 45 }) else { return nil }
+            guard stemOptions[0].index(after: dash) != stemOptions[0].endIndex else { return nil }
+            if stem == "measure-unit" {
+                unit = .measure(stemOptions[0])
+                return "unit"
+            }
+            perUnit = stemOptions[0]
+            return "per-unit"
+        case "unit":
+            // A unit as CLDR names it: "meter", "meter-per-second".
+            guard stemOptions.count == 1, !stemOptions[0].isEmpty,
+                  stemOptions[0].utf8.allSatisfy({ ($0 >= 97 && $0 <= 122) || ($0 >= 48 && $0 <= 57) || $0 == 45 }) else { return nil }
+            unit = .measure(stemOptions[0])
+            return "unit"
         case "unit-width-narrow", "unit-width-short", "unit-width-full-name", "unit-width-iso-code", "unit-width-formal", "unit-width-variant", "unit-width-hidden":
             guard stemOptions.isEmpty else { return nil }
             let widths: [String: CurrencyWidth] = ["narrow": .narrow, "short": .short, "full-name": .fullName, "iso-code": .isoCode, "formal": .formal,

@@ -5,6 +5,7 @@ import Foundation
 import Testing
 @testable import ICU4S
 @testable import ICU4SNumbers
+import ICU4SUnits
 import ICU4STestSupport
 
 /// The formatter of the library for a number skeleton of ICU. nil: the library does not take the skeleton,
@@ -14,7 +15,10 @@ func numberFormatter(skeleton: String, locale: String) -> ICUNumberFormatter? {
     var isCompact = false
     if case .compact = options.notation { isCompact = true }
     let formatter: ICUNumberFormatter
-    if case .currency = options.unit {
+    if options.isUnitOfMeasure {
+        formatter = isCompact ? full.compactUnitFormat.formatter(unitIdentifier: nil, options, inLocaleIdentifier: locale)
+            : full.unitFormat.formatter(unitIdentifier: nil, options, inLocaleIdentifier: locale)
+    } else if case .currency = options.unit {
         formatter = isCompact ? full.compactCurrencyFormat.formatter(currencyCode: nil, options, inLocaleIdentifier: locale)
             : full.currencyFormat.formatter(currencyCode: nil, options, inLocaleIdentifier: locale)
     } else {
@@ -45,11 +49,8 @@ func numberFormatter(skeleton: String, locale: String) -> ICUNumberFormatter? {
             }
         }
         #expect(wrong == [], "\(wrong.count) wrong")
-        // The skeletons that the library does not do yet: with a unit of measure, or a percentage that ICU4C writes
-        // as a unit (with compact notation, or with the full name).
-        #expect(notDone.allSatisfy { $0.contains("measure-unit") || ($0.contains("percent") && ($0.contains("compact") || $0.contains("full-name"))) }, "\(notDone.sorted().prefix(5))")
-        // 528 of the 650 skeletons, each with 9 texts.
-        #expect(done == 4752 && notDone.count == 122, "\(done) texts compared, \(notDone.count) skeletons not done")
+        // All 650 skeletons, each with 9 texts.
+        #expect(done == 5850 && notDone.isEmpty, "\(done) texts compared, \(notDone.count) skeletons not done")
     }
 }
 
@@ -87,8 +88,8 @@ func numberFormatter(skeleton: String, locale: String) -> ICUNumberFormatter? {
     @Test func notationScientific() { check("notationScientific", done: 37) }
     @Test func notationCompact() { check("notationCompact", done: 83) }
     @Test func unitCurrency() { check("unitCurrency", done: 54) }
-    /// Not done: 28 cases with a percentage in compact notation or with a unit of measure.
-    @Test func unitPercent() { check("unitPercent", done: 20, notDone: 28) }
+    /// Not done: 1 case with a compound unit that CLDR does not have.
+    @Test func unitPercent() { check("unitPercent", done: 47, notDone: 1) }
     @Test func roundingFraction() { check("roundingFraction", done: 49) }
     @Test func roundingFigures() { check("roundingFigures", done: 9) }
     @Test func roundingFractionFigures() { check("roundingFractionFigures", done: 60) }
@@ -99,18 +100,13 @@ func numberFormatter(skeleton: String, locale: String) -> ICUNumberFormatter? {
     @Test func sign() { check("sign", done: 32) }
     @Test func decimal() { check("decimal", done: 18) }
     @Test func scale() { check("scale", done: 58) }
-    /// The formatting part of the tests of field positions. Not done: 4 cases with a unit of measure.
-    @Test func fieldPositionCases() { check("fieldPositionCoverage", done: 3, notDone: 4); check("fieldPositionLogic", done: 1) }
-    /// The tests of units of measure, and the 2 cases of "locale" (they have a unit): not done yet.
-    @Test func unitTests() {
-        var done = 0, notDone = 0
-        for test in ["unitMeasure", "unitCompoundMeasure", "unitArbitraryMeasureUnits", "unitUsage", "unitUsageSkeletons", "locale"] {
-            let result = ICU4CNumberFormatterApiTests.results[test] ?? Result()
-            #expect(result.wrong == [], "\(test)")
-            done += result.done
-            notDone += result.notDone
-        }
-        // One of their cases has no unit.
-        #expect(done == 1 && notDone == 224)
-    }
+    /// The formatting part of the tests of field positions. Not done: 1 case with a compound unit that CLDR does not have.
+    @Test func fieldPositionCases() { check("fieldPositionCoverage", done: 6, notDone: 1); check("fieldPositionLogic", done: 1) }
+    @Test func locale() { check("locale", done: 2) }
+    // The tests of units of measure. Not done yet: the compound units that CLDR does not have as one unit,
+    // mixed units, and the unit of a region for a usage.
+    @Test func unitMeasure() { check("unitMeasure", done: 40, notDone: 17) }
+    @Test func unitCompoundMeasure() { check("unitCompoundMeasure", done: 36, notDone: 30) }
+    @Test func unitArbitraryMeasureUnits() { check("unitArbitraryMeasureUnits", done: 1, notDone: 14) }
+    @Test func unitUsage() { check("unitUsage", done: 0, notDone: 76); check("unitUsageSkeletons", done: 0, notDone: 9) }
 }

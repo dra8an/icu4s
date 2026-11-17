@@ -66,6 +66,10 @@ Number patterns and the styles of a locale (`DecimalFormat` of ICU4C): 71 patter
 
 The kind `units` of the pack, compared value by value with ICU4C's unit data files (`icu4c/source/data/unit`): 1,373,271 values the same for the 960 identifiers. 24 values are in ICU4C's data and not in the pack: the short pattern for a minute in Serbian in Latin script (`sr-Latn` and its 11 children), for the plural forms "one" and "few". Their text is the text of the pattern for "other", which the library takes when a form has none, so no number is written differently.
 
+## Units: the texts
+
+Every unit of CLDR (238) in 3 widths with 14 numbers, and the names of the units, for the 960 identifiers: 10,281,600 texts. The same but 3,995 in `sr-Cyrl-ME`: ICU4C ships no unit data for it and writes the texts of Serbian in Latin script (as for its currency names and zone names).
+
 ## 3. Not yet done
 
 | What | Why |
