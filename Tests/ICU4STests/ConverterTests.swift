@@ -25,6 +25,9 @@ import ICU4STestSupport
         let russian = "Привет, мир"
         let bytes: [UInt8] = [0xD3, 0xD3, 0x90, 0x88, 0x82, 0x85, 0x92, 0x4B, 0xF8, 0x20, 0xD3, 0xF0, 0x88, 0x90]
         #expect(try ICUConverter.bocu1.encode(russian) == bytes && ICUConverter.bocu1.decode(bytes) == russian)
+        // SCSU: the same text is a command for the Cyrillic window and then one byte for each character.
+        let compressed: [UInt8] = [0x12, 0x9F, 0xC0, 0xB8, 0xB2, 0xB5, 0xC2, 0x2C, 0x20, 0xBC, 0xB8, 0xC0]
+        #expect(try ICUConverter.scsu.encode(russian) == compressed && ICUConverter.scsu.decode(compressed) == russian)
     }
 
     @Test func whatCannotBeConverted() throws {
@@ -68,11 +71,11 @@ import ICU4STestSupport
     }
 
     @Test func namesOfTheConverters() {
-        #expect(ICUConverter.algorithmic.count == 18 && Set(ICUConverter.algorithmic.map(\.name)).count == 18)
+        #expect(ICUConverter.algorithmic.count == 20 && Set(ICUConverter.algorithmic.map(\.name)).count == 20)
         #expect(ICUConverter.algorithmic(named: "UTF-16BE")?.name == "UTF-16BE" && ICUConverter.algorithmic(named: "no-such") == nil)
     }
 
-    /// ICU4C 80: each 61st of 436,002 conversions with 18 converters (the result, the offsets, the error and its input).
+    /// ICU4C 80: each 97th of 767,826 conversions with 20 converters (the result, the offsets, the error and its input).
     @Test func againstICU4C() {
         var same = 0, different: [String] = []
         for line in golden("conversions-icu4c.txt") {
@@ -80,6 +83,6 @@ import ICU4STestSupport
             let ours = conversionCase(fields[0..<5].joined(separator: "\t"))
             if ours == line { same += 1 } else if different.count < 5 { different.append("\(line): \(ours)") }
         }
-        #expect(different == [] && same == 7_148)
+        #expect(different == [] && same == 7_916)
     }
 }

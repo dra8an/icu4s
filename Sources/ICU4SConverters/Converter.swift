@@ -16,8 +16,9 @@ public struct ICUConverter: Sendable {
     let toUnicodeMachine: @Sendable () -> any ToUnicodeMachine
     let fromUnicodeMachine: @Sendable () -> any FromUnicodeMachine
 
-    init(_ name: String, substitute: [UInt8], to: @escaping @Sendable () -> any ToUnicodeMachine, from: @escaping @Sendable () -> any FromUnicodeMachine) {
-        (self.name, self.substitute, toUnicodeMachine, fromUnicodeMachine) = (name, substitute, to, from)
+    init(_ name: String, substitute: [UInt8], substituteText: String? = nil,
+         to: @escaping @Sendable () -> any ToUnicodeMachine, from: @escaping @Sendable () -> any FromUnicodeMachine) {
+        (self.name, self.substitute, self.substituteText, toUnicodeMachine, fromUnicodeMachine) = (name, substitute, substituteText, to, from)
     }
 
     public static let utf8 = ICUConverter("UTF-8", substitute: [0xEF, 0xBF, 0xBD], to: { UTF8ToUnicode() }, from: { UTF8FromUnicode() })
@@ -56,9 +57,16 @@ public struct ICUConverter: Sendable {
     /// BOCU-1: a compact form of Unicode whose bytes sort as the code points do.
     public static let bocu1 = ICUConverter("BOCU-1", substitute: [0x1A], to: { BOCU1ToUnicode() }, from: { BOCU1FromUnicode() })
 
+    /// SCSU, the Standard Compression Scheme for Unicode. Its substitution is U+FFFD, as a text.
+    public static let scsu = ICUConverter("SCSU", substitute: [0x0E, 0xFF, 0xFD], substituteText: "\u{FFFD}",
+                                          to: { SCSUToUnicode() }, from: { SCSUFromUnicode(japanese: false) })
+    /// SCSU that keeps the windows that Japanese text needs for longer.
+    public static let scsuJapanese = ICUConverter("SCSU,locale=ja", substitute: [0x0E, 0xFF, 0xFD], substituteText: "\u{FFFD}",
+                                                  to: { SCSUToUnicode() }, from: { SCSUFromUnicode(japanese: true) })
+
     /// The converters that need no data.
     public static let algorithmic: [ICUConverter] = [.utf8, .cesu8, .latin1, .ascii, .utf16, .utf16BE, .utf16LE, .utf32, .utf32BE, .utf32LE, .utf7, .utf7Restricted,
-                                                     .imapMailboxName, .bocu1]
+                                                     .imapMailboxName, .bocu1, .scsu, .scsuJapanese]
         + javaVariants
 
     /// A converter that needs no data, by ICU4C's name of it. nil: no such converter.

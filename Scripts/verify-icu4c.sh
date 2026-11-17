@@ -228,7 +228,7 @@ python3 -I -B Verification/compare_lines.py $W/lnames-swift.txt $W/lnames-icu.tx
 # each callback; all at once (with the offsets) and in pieces of 1, 2 and 3.
 echo
 CONVERTERS=(UTF-8 CESU-8 ISO-8859-1 US-ASCII UTF-16 UTF-16BE UTF-16LE UTF-32 UTF-32BE UTF-32LE "UTF-16,version=1" "UTF-16,version=2" "UTF-16BE,version=1"
-            "UTF-16LE,version=1" UTF-7 "UTF-7,version=1" IMAP-mailbox-name BOCU-1)
+            "UTF-16LE,version=1" UTF-7 "UTF-7,version=1" IMAP-mailbox-name BOCU-1 SCSU "SCSU,locale=ja")
 echo "== converters with no data: ${#CONVERTERS[@]} converters =="
 python3 -I -B Verification/converter_cases.py "${CONVERTERS[@]}" > $W/convert-cases1.txt
 DYLD_LIBRARY_PATH=$ICU/lib $W/icu_convert < $W/convert-cases1.txt > $W/convert-icu1.txt
@@ -304,8 +304,8 @@ usage_locales = set("en en-GB en-CA de fr ja ar hi es-MX und".split())
 lines = [line for line in open(work + "/uskel-icu.txt", encoding="utf-8") if line.split("\t", 1)[0] in usage_locales]
 open("Tests/Golden/unit-skeletons-icu4c.txt", "w", encoding="utf-8").write("".join(lines))
 print("Tests/Golden/unit-skeletons-icu4c.txt: %d lines" % len(lines))
-# Converters: each 61st conversion.
-lines = open(work + "/convert-icu.txt", encoding="utf-8").readlines()[::61]
+# Converters: each 97th conversion.
+lines = open(work + "/convert-icu.txt", encoding="utf-8").readlines()[::97]
 open("Tests/Golden/conversions-icu4c.txt", "w", encoding="utf-8").write("".join(lines))
 print("Tests/Golden/conversions-icu4c.txt: %d lines" % len(lines))
 # Display names: 5 locales, each 6th item and the identifiers with special parts.

@@ -69,6 +69,21 @@ def main():
         length = rng.randint(1, 12)
         unit_inputs.append([rng.choice([rng.randint(0, 0x7F), rng.randint(0x80, 0x7FF), rng.randint(0x800, 0xFFFF), rng.randint(0xD800, 0xDFFF),
                                         rng.randint(0, 0xFFFF)]) for _ in range(length)])
+    # Runs of text in one script after another, for the converters that compress (SCSU, BOCU-1): more scripts than
+    # SCSU has windows, scripts above U+FFFF, ideographs between letters, private use characters.
+    blocks = [0x41, 0xC0, 0x100, 0x250, 0x370, 0x400, 0x530, 0x5D0, 0x620, 0x900, 0xE00, 0x10A0, 0x1E00, 0x2000, 0x20A0, 0x2100, 0x2500, 0x3040, 0x30A0,
+              0x3400, 0x4E00, 0x9F00, 0xAC00, 0xD7A0, 0xE000, 0xF200, 0xF300, 0xFB00, 0xFF00, 0xFF60, 0xFFF0, 0x10330, 0x10400, 0x1D400, 0x1F600, 0x20000,
+              0x2FA00, 0xE0020, 0xF0000, 0x10FF80]
+    for _ in range(160):
+        text = []
+        for _ in range(rng.randint(1, 5)):
+            block = rng.choice(blocks)
+            for _ in range(rng.randint(1, 5)):
+                c = block + rng.randint(0, 0x5F)
+                if 0xD800 <= c <= 0xDFFF:
+                    c = 0xD7A3
+                text.append(rng.choice([c, c, c, 0x20, 0x2E, 0x0A]))
+        unit_inputs.append(units("".join(chr(c) for c in text)))
     byte_inputs = []
     for text in TEXTS:
         for encoding in ("utf-8", "utf-16-be", "utf-16-le", "utf-16", "utf-32-be", "utf-32-le", "utf-32", "latin-1", "utf-7"):
