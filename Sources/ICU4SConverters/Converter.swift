@@ -45,8 +45,14 @@ public struct ICUConverter: Sendable {
         ICUConverter("UTF-16LE,version=1", substitute: [0xFD, 0xFF], to: { UTF16ToUnicode(.little, version: 1) }, from: { UTF16FromUnicode(bigEndian: false, mark: true) }),
     ]
 
+    /// UTF-7. It writes the optional signs of RFC 2152 ("!", "#", ...) as themselves.
+    public static let utf7 = ICUConverter("UTF-7", substitute: [0x3F], to: { UTF7ToUnicode() }, from: { UTF7FromUnicode(version: 0) })
+    /// UTF-7 that writes the optional signs in base64, as mail headers need it.
+    public static let utf7Restricted = ICUConverter("UTF-7,version=1", substitute: [0x3F], to: { UTF7ToUnicode() }, from: { UTF7FromUnicode(version: 1) })
+
     /// The converters that need no data.
-    public static let algorithmic: [ICUConverter] = [.utf8, .cesu8, .latin1, .ascii, .utf16, .utf16BE, .utf16LE, .utf32, .utf32BE, .utf32LE] + javaVariants
+    public static let algorithmic: [ICUConverter] = [.utf8, .cesu8, .latin1, .ascii, .utf16, .utf16BE, .utf16LE, .utf32, .utf32BE, .utf32LE, .utf7, .utf7Restricted]
+        + javaVariants
 
     /// A converter that needs no data, by ICU4C's name of it. nil: no such converter.
     public static func algorithmic(named name: String) -> ICUConverter? {

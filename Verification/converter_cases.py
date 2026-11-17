@@ -65,6 +65,13 @@ def main():
         else:
             data = data[:rng.randint(1, len(data))]
         byte_inputs.append(bytes(data))
+    # Texts of the characters that matter in UTF-7 and in IMAP mailbox names: the signs that start and end base64
+    # text, base64 characters, and characters that are not legal there.
+    for _ in range(300):
+        byte_inputs.append(bytes(rng.choice(b"++--&&,/AQgwZz09 a~\\\r\x00\x7f\x80!=") for _ in range(rng.randint(1, 14))))
+    for _ in range(60):
+        unit_inputs.append([rng.choice([0x2B, 0x2D, 0x26, 0x2C, 0x2F, 0x41, 0x7E, 0x5C, 0x20, 0x0D, 0x21, 0x3D, 0xE9, 0x20AC, 0xD83D, 0xDE00, 0x7F, 0x1F])
+                            for _ in range(rng.randint(1, 10))])
     for converter in sys.argv[1:]:
         for data in byte_inputs:
             for callback in TO_CALLBACKS:

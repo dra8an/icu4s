@@ -1,0 +1,216 @@
+// UTF-7 (RFC 2152; ICU4C: common/ucnv_u7.cpp). ASCII letters, digits and some signs are themselves; all else is
+// UTF-16 in base64 between "+" and "-". "version=1" also writes the signs of the RFC's set O in base64.
+
+/// The tables of ICU4C's UTF-7.
+enum UTF7 {
+    static let plus: UInt8 = 43, minus: UInt8 = 45
+
+    /// A byte that UTF-7 can have: ASCII from the space to before the tilde, but not the backslash; CR, LF, TAB.
+    static func isLegal(_ b: UInt8) -> Bool { (b >= 32 && b < 126 && b != 92) || b == 13 || b == 10 || b == 9 }
+
+    static let toBase64: [UInt8] = Array("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/".utf8)
+
+    /// For a byte below 128: its base64 value; -1 a legal character that is not base64; -2 the minus sign; -3 not legal.
+    static let fromBase64: [Int] = {
+        var table = [Int](repeating: -1, count: 128)
+        for b in 0..<128 where !isLegal(UInt8(b)) { table[b] = -3 }
+        for (value, b) in toBase64.enumerated() { table[Int(b)] = value }
+        table[Int(minus)] = -2
+        return table
+    }()
+
+    /// The characters that are written as themselves: the sets D and O of the RFC, the space, CR, LF, TAB.
+    /// `restricted`: without the set O.
+    static func direct(restricted: Bool) -> [Bool] {
+        var table = [Bool](repeating: false, count: 128)
+        for b in Array("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'(),-./:? \r\n\t".utf8) { table[Int(b)] = true }
+        if !restricted {
+            for b in Array("!\"#$%&*;<=>@[]^_`{|}".utf8) { table[Int(b)] = true }
+        }
+        return table
+    }
+}
+
+/// UTF-7 to Unicode.
+struct UTF7ToUnicode: ToUnicodeMachine {
+    var pending: [UInt8] = []
+    var inDirectMode = true
+    /// In base64: -1 right after the "+", then the place in a group of 8 base64 characters (3 units of UTF-16).
+    var base64Counter = 0
+    var bits: UInt16 = 0
+
+    mutating func reset() { (pending, inDirectMode, base64Counter, bits) = ([], true, 0, 0) }
+
+    mutating func toUnicode(_ source: [UInt8], _ position: inout Int, flush: Bool, _ out: inout UnicodeOutput) -> ICUConversionError? {
+        // The index of the start of the current character, -1 if it began in an earlier piece; the index of the next byte.
+        var sourceIndex = pending.isEmpty ? position : -1
+        var nextSourceIndex = position
+        var error: ICUConversionError?
+        modes: while true {
+            if inDirectMode {
+                pending = []
+                while position < source.count {
+                    let b = source[position]
+                    position += 1
+                    if !UTF7.isLegal(b) {
+                        pending = [b]
+                        error = .illegalCharacter
+                        break modes
+                    } else if b != UTF7.plus {
+                        out.append(UInt16(b), sourceIndex)
+                        sourceIndex += 1
+                    } else {
+                        sourceIndex += 1
+                        nextSourceIndex = sourceIndex
+                        (inDirectMode, pending, bits, base64Counter) = (false, [], 0, -1)
+                        continue modes
+                    }
+                }
+                break modes
+            }
+            while position < source.count {
+                let b = source[position]
+                position += 1
+                pending.append(b)
+                nextSourceIndex += 1
+                let value = b >= 126 ? -3 : UTF7.fromBase64[Int(b)]
+                if value == -3 || value == -1 {
+                    // A character that is not base64 ends the base64 text.
+                    inDirectMode = true
+                    if base64Counter == -1 {
+                        // "+" with no base64 after it: the "+" is the error, the character is read again.
+                        position -= 1
+                        pending = [UTF7.plus]
+                        error = .illegalCharacter
+                        break modes
+                    } else if bits != 0 {
+                        // Bits of a unit that is not complete: they are the error, the character is read again.
+                        position -= 1
+                        pending.removeLast()
+                        error = .illegalCharacter
+                        break modes
+                    } else if value == -3 {
+                        error = .illegalCharacter
+                        break modes
+                    }
+                    position -= 1
+                    sourceIndex = nextSourceIndex - 1
+                    continue modes
+                } else if value >= 0 {
+                    let six = UInt16(value)
+                    switch base64Counter {
+                    case -1, 0:
+                        (bits, base64Counter) = (six, 1)
+                    case 1, 3, 4, 6:
+                        bits = bits << 6 | six
+                        base64Counter += 1
+                    case 2:
+                        out.append(bits << 4 | six >> 2, sourceIndex)
+                        sourceIndex = nextSourceIndex - 1
+                        (pending, bits, base64Counter) = ([b], six & 3, 3)
+                    case 5:
+                        out.append(bits << 2 | six >> 4, sourceIndex)
+                        sourceIndex = nextSourceIndex - 1
+                        (pending, bits, base64Counter) = ([b], six & 15, 6)
+                    default:
+                        out.append(bits << 6 | six, sourceIndex)
+                        sourceIndex = nextSourceIndex
+                        (pending, bits, base64Counter) = ([], 0, 0)
+                    }
+                } else {
+                    // The minus sign ends the base64 text and is not a part of the text. "+-" is a plus sign.
+                    inDirectMode = true
+                    if base64Counter == -1 {
+                        out.append(UInt16(UTF7.plus), sourceIndex - 1)
+                    } else if bits != 0 {
+                        error = .illegalCharacter
+                        break modes
+                    }
+                    sourceIndex = nextSourceIndex
+                    continue modes
+                }
+            }
+            break modes
+        }
+        // At the end of the input, base64 text with no bits left over is complete.
+        if error == nil && flush && position == source.count && bits == 0 { pending = [] }
+        return error
+    }
+}
+
+/// Unicode to UTF-7. Every unit of UTF-16 can be written, so there are no errors.
+struct UTF7FromUnicode: FromUnicodeMachine {
+    var pending: UInt32 = 0
+    let direct: [Bool]
+    var inDirectMode = true
+    var base64Counter = 0
+    var bits: UInt8 = 0
+
+    init(version: Int) { direct = UTF7.direct(restricted: version == 1) }
+
+    mutating func reset() { (pending, inDirectMode, base64Counter, bits) = (0, true, 0, 0) }
+
+    mutating func fromUnicode(_ source: [UInt16], _ position: inout Int, flush: Bool, _ out: inout BytesOutput) -> ICUConversionError? {
+        var sourceIndex = position
+        modes: while true {
+            if inDirectMode {
+                while position < source.count {
+                    let c = source[position]
+                    if c <= 127 && direct[Int(c)] {
+                        position += 1
+                        out.append(UInt8(c), sourceIndex)
+                        sourceIndex += 1
+                    } else if c == UInt16(UTF7.plus) {
+                        position += 1
+                        out.append(UTF7.plus, sourceIndex)
+                        out.append(UTF7.minus, sourceIndex)
+                        sourceIndex += 1
+                    } else {
+                        out.append(UTF7.plus, sourceIndex)
+                        (inDirectMode, base64Counter) = (false, 0)
+                        continue modes
+                    }
+                }
+                break modes
+            }
+            while position < source.count {
+                let c = source[position]
+                if c <= 127 && direct[Int(c)] {
+                    // The base64 text ends: its last bits, and a minus sign if the character could be base64.
+                    inDirectMode = true
+                    if base64Counter != 0 { out.append(UTF7.toBase64[Int(bits)], sourceIndex - 1) }
+                    if UTF7.fromBase64[Int(c)] != -1 { out.append(UTF7.minus, sourceIndex - 1) }
+                    continue modes
+                }
+                position += 1
+                let value = Int(c)
+                switch base64Counter {
+                case 0:
+                    out.append(UTF7.toBase64[value >> 10], sourceIndex)
+                    out.append(UTF7.toBase64[value >> 4 & 0x3F], sourceIndex)
+                    (bits, base64Counter) = (UInt8((value & 15) << 2), 1)
+                case 1:
+                    out.append(UTF7.toBase64[Int(bits) | value >> 14], sourceIndex)
+                    out.append(UTF7.toBase64[value >> 8 & 0x3F], sourceIndex)
+                    out.append(UTF7.toBase64[value >> 2 & 0x3F], sourceIndex)
+                    (bits, base64Counter) = (UInt8((value & 3) << 4), 2)
+                default:
+                    out.append(UTF7.toBase64[Int(bits) | value >> 12], sourceIndex)
+                    out.append(UTF7.toBase64[value >> 6 & 0x3F], sourceIndex)
+                    out.append(UTF7.toBase64[value & 0x3F], sourceIndex)
+                    (bits, base64Counter) = (0, 0)
+                }
+                sourceIndex += 1
+            }
+            break modes
+        }
+        if flush && position >= source.count {
+            if !inDirectMode {
+                if base64Counter != 0 { out.append(UTF7.toBase64[Int(bits)], sourceIndex - 1) }
+                out.append(UTF7.minus, sourceIndex - 1)
+            }
+            (inDirectMode, base64Counter, bits) = (true, 0, 0)
+        }
+        return nil
+    }
+}
