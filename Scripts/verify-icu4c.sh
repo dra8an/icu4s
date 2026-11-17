@@ -241,5 +241,7 @@ python3 -I -B Verification/dtfmttst_asserts.py $DTFMTTST TestAmPmMidnightNoon Te
 python3 -I -B Verification/dtfmttst_zones.py $DTFMTTST > Tests/Golden/dtfmttst-zones.tsv
 python3 -I -B Verification/dtfmttst_fields.py $DTFMTTST | DYLD_LIBRARY_PATH=$ICU/lib $W/icu_resolve > Tests/Golden/dtfmttst-fields.tsv
 wc -l Tests/Golden/dtfmttst-*.tsv | sed 's/^ *//'
+# The cases of ICU4C's number formatter test (intltest/numbertest_api.cpp), for its port.
+python3 -I -B Verification/numbertest_api_cases.py $ICU_DATA/../test/intltest/numbertest_api.cpp > Tests/Golden/numbertest-api.tsv
 # The data file of ICU4C's number permutation test, for its port.
 cp $ICU_DATA/../test/testdata/numberpermutationtest.txt Tests/Golden/numberpermutationtest.txt

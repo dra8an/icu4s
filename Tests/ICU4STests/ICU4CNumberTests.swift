@@ -52,3 +52,65 @@ func numberFormatter(skeleton: String, locale: String) -> ICUNumberFormatter? {
         #expect(done == 4752 && notDone.count == 122, "\(done) texts compared, \(notDone.count) skeletons not done")
     }
 }
+
+/// numbertest_api.cpp: the cases of its tests that give a number skeleton, a locale, numbers and the expected texts
+/// (Tests/Golden/numbertest-api.tsv, which Verification/numbertest_api_cases.py takes from the C++ file).
+/// Each case is formatted with the skeleton and with the short form of the skeleton, as ICU4C does.
+@Suite struct ICU4CNumberFormatterApiTests {
+    struct Result { var done = 0, notDone = 0, wrong: [String] = [] }
+
+    static let results: [String: Result] = {
+        var results: [String: Result] = [:]
+        for line in golden("numbertest-api.tsv") {
+            let fields = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
+            let (test, message, skeleton, concise, locale, number, expected) = (fields[0], fields[1], fields[2], fields[3], fields[4], fields[5], fields[6])
+            guard let formatter = numberFormatter(skeleton: skeleton, locale: locale), let short = numberFormatter(skeleton: concise, locale: locale) else {
+                results[test, default: Result()].notDone += 1
+                continue
+            }
+            let value = ["NaN": Double.nan, "Infinity": .infinity, "-Infinity": -.infinity][number] ?? Double(number)!
+            for (path, text) in [("skeleton", formatter.format(value)), ("short skeleton", short.format(value))] where text != expected {
+                results[test, default: Result()].wrong.append("\(message) [\(path) \(path == "skeleton" ? skeleton : concise)] \(locale) \(number): \(text), expected \(expected)")
+            }
+            results[test, default: Result()].done += 1
+        }
+        return results
+    }()
+
+    func check(_ test: String, done: Int, notDone: Int = 0) {
+        let result = ICU4CNumberFormatterApiTests.results[test] ?? Result()
+        #expect(result.wrong == [], "\(test): \(result.wrong.count) wrong")
+        #expect(result.done == done && result.notDone == notDone, "\(test): \(result.done) done, \(result.notDone) not done")
+    }
+
+    @Test func notationSimple() { check("notationSimple", done: 19) }
+    @Test func notationScientific() { check("notationScientific", done: 37) }
+    @Test func notationCompact() { check("notationCompact", done: 83) }
+    @Test func unitCurrency() { check("unitCurrency", done: 54) }
+    /// Not done: 28 cases with a percentage in compact notation or with a unit of measure.
+    @Test func unitPercent() { check("unitPercent", done: 20, notDone: 28) }
+    @Test func roundingFraction() { check("roundingFraction", done: 49) }
+    @Test func roundingFigures() { check("roundingFigures", done: 9) }
+    @Test func roundingFractionFigures() { check("roundingFractionFigures", done: 60) }
+    @Test func roundingOther() { check("roundingOther", done: 157) }
+    @Test func grouping() { check("grouping", done: 99) }
+    @Test func integerWidth() { check("integerWidth", done: 92) }
+    @Test func symbols() { check("symbols", done: 21) }
+    @Test func sign() { check("sign", done: 32) }
+    @Test func decimal() { check("decimal", done: 18) }
+    @Test func scale() { check("scale", done: 58) }
+    /// The formatting part of the tests of field positions. Not done: 4 cases with a unit of measure.
+    @Test func fieldPositionCases() { check("fieldPositionCoverage", done: 3, notDone: 4); check("fieldPositionLogic", done: 1) }
+    /// The tests of units of measure, and the 2 cases of "locale" (they have a unit): not done yet.
+    @Test func unitTests() {
+        var done = 0, notDone = 0
+        for test in ["unitMeasure", "unitCompoundMeasure", "unitArbitraryMeasureUnits", "unitUsage", "unitUsageSkeletons", "locale"] {
+            let result = ICU4CNumberFormatterApiTests.results[test] ?? Result()
+            #expect(result.wrong == [], "\(test)")
+            done += result.done
+            notDone += result.notDone
+        }
+        // One of their cases has no unit.
+        #expect(done == 1 && notDone == 224)
+    }
+}

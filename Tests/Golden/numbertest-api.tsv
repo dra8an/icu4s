@@ -1,0 +1,1069 @@
+notationSimple	Basic			en	87650	87,650
+notationSimple	Basic			en	8765	8,765
+notationSimple	Basic			en	876.5	876.5
+notationSimple	Basic			en	87.65	87.65
+notationSimple	Basic			en	8.765	8.765
+notationSimple	Basic			en	0.8765	0.8765
+notationSimple	Basic			en	0.08765	0.08765
+notationSimple	Basic			en	0.008765	0.008765
+notationSimple	Basic			en	0	0
+notationSimple	Big Simple	notation-simple		en	87650000	87,650,000
+notationSimple	Big Simple	notation-simple		en	8765000	8,765,000
+notationSimple	Big Simple	notation-simple		en	876500	876,500
+notationSimple	Big Simple	notation-simple		en	87650	87,650
+notationSimple	Big Simple	notation-simple		en	8765	8,765
+notationSimple	Big Simple	notation-simple		en	876.5	876.5
+notationSimple	Big Simple	notation-simple		en	87.65	87.65
+notationSimple	Big Simple	notation-simple		en	8.765	8.765
+notationSimple	Big Simple	notation-simple		en	0	0
+notationSimple	Basic with Negative Sign			en	-9876543.21	-9,876,543.21
+notationScientific	Scientific	scientific	E0	en	87650	8.765E4
+notationScientific	Scientific	scientific	E0	en	8765	8.765E3
+notationScientific	Scientific	scientific	E0	en	876.5	8.765E2
+notationScientific	Scientific	scientific	E0	en	87.65	8.765E1
+notationScientific	Scientific	scientific	E0	en	8.765	8.765E0
+notationScientific	Scientific	scientific	E0	en	0.8765	8.765E-1
+notationScientific	Scientific	scientific	E0	en	0.08765	8.765E-2
+notationScientific	Scientific	scientific	E0	en	0.008765	8.765E-3
+notationScientific	Scientific	scientific	E0	en	0	0E0
+notationScientific	Engineering	engineering	EE0	en	87650	87.65E3
+notationScientific	Engineering	engineering	EE0	en	8765	8.765E3
+notationScientific	Engineering	engineering	EE0	en	876.5	876.5E0
+notationScientific	Engineering	engineering	EE0	en	87.65	87.65E0
+notationScientific	Engineering	engineering	EE0	en	8.765	8.765E0
+notationScientific	Engineering	engineering	EE0	en	0.8765	876.5E-3
+notationScientific	Engineering	engineering	EE0	en	0.08765	87.65E-3
+notationScientific	Engineering	engineering	EE0	en	0.008765	8.765E-3
+notationScientific	Engineering	engineering	EE0	en	0	0E0
+notationScientific	Scientific sign always shown	scientific/sign-always	E+!0	en	87650	8.765E+4
+notationScientific	Scientific sign always shown	scientific/sign-always	E+!0	en	8765	8.765E+3
+notationScientific	Scientific sign always shown	scientific/sign-always	E+!0	en	876.5	8.765E+2
+notationScientific	Scientific sign always shown	scientific/sign-always	E+!0	en	87.65	8.765E+1
+notationScientific	Scientific sign always shown	scientific/sign-always	E+!0	en	8.765	8.765E+0
+notationScientific	Scientific sign always shown	scientific/sign-always	E+!0	en	0.8765	8.765E-1
+notationScientific	Scientific sign always shown	scientific/sign-always	E+!0	en	0.08765	8.765E-2
+notationScientific	Scientific sign always shown	scientific/sign-always	E+!0	en	0.008765	8.765E-3
+notationScientific	Scientific sign always shown	scientific/sign-always	E+!0	en	0	0E+0
+notationScientific	Scientific min exponent digits	scientific/*ee	E00	en	87650	8.765E04
+notationScientific	Scientific min exponent digits	scientific/*ee	E00	en	8765	8.765E03
+notationScientific	Scientific min exponent digits	scientific/*ee	E00	en	876.5	8.765E02
+notationScientific	Scientific min exponent digits	scientific/*ee	E00	en	87.65	8.765E01
+notationScientific	Scientific min exponent digits	scientific/*ee	E00	en	8.765	8.765E00
+notationScientific	Scientific min exponent digits	scientific/*ee	E00	en	0.8765	8.765E-01
+notationScientific	Scientific min exponent digits	scientific/*ee	E00	en	0.08765	8.765E-02
+notationScientific	Scientific min exponent digits	scientific/*ee	E00	en	0.008765	8.765E-03
+notationScientific	Scientific min exponent digits	scientific/*ee	E00	en	0	0E00
+notationScientific	Scientific Negative	scientific	E0	en	-1000000	-1E6
+notationCompact	Compact Short	compact-short	K	en	87650	88K
+notationCompact	Compact Short	compact-short	K	en	8765	8.8K
+notationCompact	Compact Short	compact-short	K	en	876.5	876
+notationCompact	Compact Short	compact-short	K	en	87.65	88
+notationCompact	Compact Short	compact-short	K	en	8.765	8.8
+notationCompact	Compact Short	compact-short	K	en	0.8765	0.88
+notationCompact	Compact Short	compact-short	K	en	0.08765	0.088
+notationCompact	Compact Short	compact-short	K	en	0.008765	0.0088
+notationCompact	Compact Short	compact-short	K	en	0	0
+notationCompact	Compact Long	compact-long	KK	en	87650	88 thousand
+notationCompact	Compact Long	compact-long	KK	en	8765	8.8 thousand
+notationCompact	Compact Long	compact-long	KK	en	876.5	876
+notationCompact	Compact Long	compact-long	KK	en	87.65	88
+notationCompact	Compact Long	compact-long	KK	en	8.765	8.8
+notationCompact	Compact Long	compact-long	KK	en	0.8765	0.88
+notationCompact	Compact Long	compact-long	KK	en	0.08765	0.088
+notationCompact	Compact Long	compact-long	KK	en	0.008765	0.0088
+notationCompact	Compact Long	compact-long	KK	en	0	0
+notationCompact	Compact Short Currency	compact-short currency/USD	K currency/USD	en	87650	$88K
+notationCompact	Compact Short Currency	compact-short currency/USD	K currency/USD	en	8765	$8.8K
+notationCompact	Compact Short Currency	compact-short currency/USD	K currency/USD	en	876.5	$876
+notationCompact	Compact Short Currency	compact-short currency/USD	K currency/USD	en	87.65	$88
+notationCompact	Compact Short Currency	compact-short currency/USD	K currency/USD	en	8.765	$8.8
+notationCompact	Compact Short Currency	compact-short currency/USD	K currency/USD	en	0.8765	$0.88
+notationCompact	Compact Short Currency	compact-short currency/USD	K currency/USD	en	0.08765	$0.088
+notationCompact	Compact Short Currency	compact-short currency/USD	K currency/USD	en	0.008765	$0.0088
+notationCompact	Compact Short Currency	compact-short currency/USD	K currency/USD	en	0	$0
+notationCompact	Compact Short with ISO Currency	compact-short currency/USD unit-width-iso-code	K currency/USD unit-width-iso-code	en	87650	USD 88K
+notationCompact	Compact Short with ISO Currency	compact-short currency/USD unit-width-iso-code	K currency/USD unit-width-iso-code	en	8765	USD 8.8K
+notationCompact	Compact Short with ISO Currency	compact-short currency/USD unit-width-iso-code	K currency/USD unit-width-iso-code	en	876.5	USD 876
+notationCompact	Compact Short with ISO Currency	compact-short currency/USD unit-width-iso-code	K currency/USD unit-width-iso-code	en	87.65	USD 88
+notationCompact	Compact Short with ISO Currency	compact-short currency/USD unit-width-iso-code	K currency/USD unit-width-iso-code	en	8.765	USD 8.8
+notationCompact	Compact Short with ISO Currency	compact-short currency/USD unit-width-iso-code	K currency/USD unit-width-iso-code	en	0.8765	USD 0.88
+notationCompact	Compact Short with ISO Currency	compact-short currency/USD unit-width-iso-code	K currency/USD unit-width-iso-code	en	0.08765	USD 0.088
+notationCompact	Compact Short with ISO Currency	compact-short currency/USD unit-width-iso-code	K currency/USD unit-width-iso-code	en	0.008765	USD 0.0088
+notationCompact	Compact Short with ISO Currency	compact-short currency/USD unit-width-iso-code	K currency/USD unit-width-iso-code	en	0	USD 0
+notationCompact	Compact Short with Long Name Currency	compact-short currency/USD unit-width-full-name	K currency/USD unit-width-full-name	en	87650	88K US dollars
+notationCompact	Compact Short with Long Name Currency	compact-short currency/USD unit-width-full-name	K currency/USD unit-width-full-name	en	8765	8.8K US dollars
+notationCompact	Compact Short with Long Name Currency	compact-short currency/USD unit-width-full-name	K currency/USD unit-width-full-name	en	876.5	876 US dollars
+notationCompact	Compact Short with Long Name Currency	compact-short currency/USD unit-width-full-name	K currency/USD unit-width-full-name	en	87.65	88 US dollars
+notationCompact	Compact Short with Long Name Currency	compact-short currency/USD unit-width-full-name	K currency/USD unit-width-full-name	en	8.765	8.8 US dollars
+notationCompact	Compact Short with Long Name Currency	compact-short currency/USD unit-width-full-name	K currency/USD unit-width-full-name	en	0.8765	0.88 US dollars
+notationCompact	Compact Short with Long Name Currency	compact-short currency/USD unit-width-full-name	K currency/USD unit-width-full-name	en	0.08765	0.088 US dollars
+notationCompact	Compact Short with Long Name Currency	compact-short currency/USD unit-width-full-name	K currency/USD unit-width-full-name	en	0.008765	0.0088 US dollars
+notationCompact	Compact Short with Long Name Currency	compact-short currency/USD unit-width-full-name	K currency/USD unit-width-full-name	en	0	0 US dollars
+notationCompact	Compact Long Currency	compact-long currency/USD	KK currency/USD	en	87650	$88K
+notationCompact	Compact Long Currency	compact-long currency/USD	KK currency/USD	en	8765	$8.8K
+notationCompact	Compact Long Currency	compact-long currency/USD	KK currency/USD	en	876.5	$876
+notationCompact	Compact Long Currency	compact-long currency/USD	KK currency/USD	en	87.65	$88
+notationCompact	Compact Long Currency	compact-long currency/USD	KK currency/USD	en	8.765	$8.8
+notationCompact	Compact Long Currency	compact-long currency/USD	KK currency/USD	en	0.8765	$0.88
+notationCompact	Compact Long Currency	compact-long currency/USD	KK currency/USD	en	0.08765	$0.088
+notationCompact	Compact Long Currency	compact-long currency/USD	KK currency/USD	en	0.008765	$0.0088
+notationCompact	Compact Long Currency	compact-long currency/USD	KK currency/USD	en	0	$0
+notationCompact	Compact Long with ISO Currency	compact-long currency/USD unit-width-iso-code	KK currency/USD unit-width-iso-code	en	87650	USD 88K
+notationCompact	Compact Long with ISO Currency	compact-long currency/USD unit-width-iso-code	KK currency/USD unit-width-iso-code	en	8765	USD 8.8K
+notationCompact	Compact Long with ISO Currency	compact-long currency/USD unit-width-iso-code	KK currency/USD unit-width-iso-code	en	876.5	USD 876
+notationCompact	Compact Long with ISO Currency	compact-long currency/USD unit-width-iso-code	KK currency/USD unit-width-iso-code	en	87.65	USD 88
+notationCompact	Compact Long with ISO Currency	compact-long currency/USD unit-width-iso-code	KK currency/USD unit-width-iso-code	en	8.765	USD 8.8
+notationCompact	Compact Long with ISO Currency	compact-long currency/USD unit-width-iso-code	KK currency/USD unit-width-iso-code	en	0.8765	USD 0.88
+notationCompact	Compact Long with ISO Currency	compact-long currency/USD unit-width-iso-code	KK currency/USD unit-width-iso-code	en	0.08765	USD 0.088
+notationCompact	Compact Long with ISO Currency	compact-long currency/USD unit-width-iso-code	KK currency/USD unit-width-iso-code	en	0.008765	USD 0.0088
+notationCompact	Compact Long with ISO Currency	compact-long currency/USD unit-width-iso-code	KK currency/USD unit-width-iso-code	en	0	USD 0
+notationCompact	Compact Long with Long Name Currency	compact-long currency/USD unit-width-full-name	KK currency/USD unit-width-full-name	en	87650	88 thousand US dollars
+notationCompact	Compact Long with Long Name Currency	compact-long currency/USD unit-width-full-name	KK currency/USD unit-width-full-name	en	8765	8.8 thousand US dollars
+notationCompact	Compact Long with Long Name Currency	compact-long currency/USD unit-width-full-name	KK currency/USD unit-width-full-name	en	876.5	876 US dollars
+notationCompact	Compact Long with Long Name Currency	compact-long currency/USD unit-width-full-name	KK currency/USD unit-width-full-name	en	87.65	88 US dollars
+notationCompact	Compact Long with Long Name Currency	compact-long currency/USD unit-width-full-name	KK currency/USD unit-width-full-name	en	8.765	8.8 US dollars
+notationCompact	Compact Long with Long Name Currency	compact-long currency/USD unit-width-full-name	KK currency/USD unit-width-full-name	en	0.8765	0.88 US dollars
+notationCompact	Compact Long with Long Name Currency	compact-long currency/USD unit-width-full-name	KK currency/USD unit-width-full-name	en	0.08765	0.088 US dollars
+notationCompact	Compact Long with Long Name Currency	compact-long currency/USD unit-width-full-name	KK currency/USD unit-width-full-name	en	0.008765	0.0088 US dollars
+notationCompact	Compact Long with Long Name Currency	compact-long currency/USD unit-width-full-name	KK currency/USD unit-width-full-name	en	0	0 US dollars
+notationCompact	Compact Plural One	compact-long	KK	es	1000000	1 millón
+notationCompact	Compact Plural Other	compact-long	KK	es	2000000	2 millones
+notationCompact	Compact with Negative Sign	compact-short	K	en	-9876543.21	-9.9M
+notationCompact	Compact Rounding	compact-short	K	en	990000	990K
+notationCompact	Compact Rounding	compact-short	K	en	999000	999K
+notationCompact	Compact Rounding	compact-short	K	en	999900	1M
+notationCompact	Compact Rounding	compact-short	K	en	9900000	9.9M
+notationCompact	Compact Rounding	compact-short	K	en	9990000	10M
+notationCompact	Compact in zh-Hant-HK	compact-short	K	zh-Hant-HK	1e7	10M
+notationCompact	Compact in zh-Hant	compact-short	K	zh-Hant	1e7	1000萬
+notationCompact	Compact with plural form =1 (ICU-21258)	compact-long	KK	fr-FR	1e3	mille
+unitMeasure	Meters Short and unit() method	measure-unit/length-meter	unit/meter	en	87650	87,650 m
+unitMeasure	Meters Short and unit() method	measure-unit/length-meter	unit/meter	en	8765	8,765 m
+unitMeasure	Meters Short and unit() method	measure-unit/length-meter	unit/meter	en	876.5	876.5 m
+unitMeasure	Meters Short and unit() method	measure-unit/length-meter	unit/meter	en	87.65	87.65 m
+unitMeasure	Meters Short and unit() method	measure-unit/length-meter	unit/meter	en	8.765	8.765 m
+unitMeasure	Meters Short and unit() method	measure-unit/length-meter	unit/meter	en	0.8765	0.8765 m
+unitMeasure	Meters Short and unit() method	measure-unit/length-meter	unit/meter	en	0.08765	0.08765 m
+unitMeasure	Meters Short and unit() method	measure-unit/length-meter	unit/meter	en	0.008765	0.008765 m
+unitMeasure	Meters Short and unit() method	measure-unit/length-meter	unit/meter	en	0	0 m
+unitMeasure	Meters Long and adoptUnit() method	measure-unit/length-meter unit-width-full-name	unit/meter unit-width-full-name	en	87650	87,650 meters
+unitMeasure	Meters Long and adoptUnit() method	measure-unit/length-meter unit-width-full-name	unit/meter unit-width-full-name	en	8765	8,765 meters
+unitMeasure	Meters Long and adoptUnit() method	measure-unit/length-meter unit-width-full-name	unit/meter unit-width-full-name	en	876.5	876.5 meters
+unitMeasure	Meters Long and adoptUnit() method	measure-unit/length-meter unit-width-full-name	unit/meter unit-width-full-name	en	87.65	87.65 meters
+unitMeasure	Meters Long and adoptUnit() method	measure-unit/length-meter unit-width-full-name	unit/meter unit-width-full-name	en	8.765	8.765 meters
+unitMeasure	Meters Long and adoptUnit() method	measure-unit/length-meter unit-width-full-name	unit/meter unit-width-full-name	en	0.8765	0.8765 meters
+unitMeasure	Meters Long and adoptUnit() method	measure-unit/length-meter unit-width-full-name	unit/meter unit-width-full-name	en	0.08765	0.08765 meters
+unitMeasure	Meters Long and adoptUnit() method	measure-unit/length-meter unit-width-full-name	unit/meter unit-width-full-name	en	0.008765	0.008765 meters
+unitMeasure	Meters Long and adoptUnit() method	measure-unit/length-meter unit-width-full-name	unit/meter unit-width-full-name	en	0	0 meters
+unitMeasure	Compact Meters Long	compact-long measure-unit/length-meter unit-width-full-name	KK unit/meter unit-width-full-name	en	87650	88 thousand meters
+unitMeasure	Compact Meters Long	compact-long measure-unit/length-meter unit-width-full-name	KK unit/meter unit-width-full-name	en	8765	8.8 thousand meters
+unitMeasure	Compact Meters Long	compact-long measure-unit/length-meter unit-width-full-name	KK unit/meter unit-width-full-name	en	876.5	876 meters
+unitMeasure	Compact Meters Long	compact-long measure-unit/length-meter unit-width-full-name	KK unit/meter unit-width-full-name	en	87.65	88 meters
+unitMeasure	Compact Meters Long	compact-long measure-unit/length-meter unit-width-full-name	KK unit/meter unit-width-full-name	en	8.765	8.8 meters
+unitMeasure	Compact Meters Long	compact-long measure-unit/length-meter unit-width-full-name	KK unit/meter unit-width-full-name	en	0.8765	0.88 meters
+unitMeasure	Compact Meters Long	compact-long measure-unit/length-meter unit-width-full-name	KK unit/meter unit-width-full-name	en	0.08765	0.088 meters
+unitMeasure	Compact Meters Long	compact-long measure-unit/length-meter unit-width-full-name	KK unit/meter unit-width-full-name	en	0.008765	0.0088 meters
+unitMeasure	Compact Meters Long	compact-long measure-unit/length-meter unit-width-full-name	KK unit/meter unit-width-full-name	en	0	0 meters
+unitMeasure	Hectometers	unit/hectometer	unit/hectometer	en	87650	87,650 hm
+unitMeasure	Hectometers	unit/hectometer	unit/hectometer	en	8765	8,765 hm
+unitMeasure	Hectometers	unit/hectometer	unit/hectometer	en	876.5	876.5 hm
+unitMeasure	Hectometers	unit/hectometer	unit/hectometer	en	87.65	87.65 hm
+unitMeasure	Hectometers	unit/hectometer	unit/hectometer	en	8.765	8.765 hm
+unitMeasure	Hectometers	unit/hectometer	unit/hectometer	en	0.8765	0.8765 hm
+unitMeasure	Hectometers	unit/hectometer	unit/hectometer	en	0.08765	0.08765 hm
+unitMeasure	Hectometers	unit/hectometer	unit/hectometer	en	0.008765	0.008765 hm
+unitMeasure	Hectometers	unit/hectometer	unit/hectometer	en	0	0 hm
+unitMeasure	Meters with Negative Sign	measure-unit/length-meter	unit/meter	en	-9876543.21	-9,876,543.21 m
+unitMeasure	Interesting Data Fallback 1	measure-unit/duration-day unit-width-full-name	unit/day unit-width-full-name	brx	5.43	5.43 सान
+unitMeasure	Interesting Data Fallback 2	measure-unit/duration-day unit-width-narrow	unit/day unit-width-narrow	brx	5.43	5.43 d
+unitMeasure	Interesting Data Fallback 3	measure-unit/area-square-meter unit-width-narrow	unit/square-meter unit-width-narrow	en-GB	5.43	5.43m²
+unitMeasure	Interesting Data Fallback 4	measure-unit/area-square-meter unit-width-narrow	unit/square-meter unit-width-narrow	root	5.43	5.43 m²
+unitMeasure	Difference between Narrow and Short (Narrow Version)	measure-unit/temperature-fahrenheit unit-width-narrow	unit/fahrenheit unit-width-narrow	es-US	5.43	5.43°
+unitMeasure	Difference between Narrow and Short (Short Version)	measure-unit/temperature-fahrenheit unit-width-short	unit/fahrenheit unit-width-short	es-US	5.43	5.43 °F
+unitMeasure	MeasureUnit form without {0} in CLDR pattern	measure-unit/temperature-kelvin unit-width-full-name	unit/kelvin unit-width-full-name	es-MX	1	kelvin
+unitMeasure	MeasureUnit form without {0} in CLDR pattern and wide base form	measure-unit/temperature-kelvin .00000000000000000000 unit-width-full-name	unit/kelvin .00000000000000000000 unit-width-full-name	es-MX	1	kelvin
+unitMeasure	Person unit not in short form	measure-unit/duration-year-person unit-width-full-name	unit/year-person unit-width-full-name	es-MX	5	5 años
+unitMeasure	Hubble Constant - usually expressed in km/s/Mpc	unit/kilometer-per-megaparsec-second	unit/kilometer-per-megaparsec-second	en	74	74 km/Mpc⋅sec
+unitMeasure	Mixed unit	unit/yard-and-foot-and-inch	unit/yard-and-foot-and-inch	en-US	3.65	3 yd, 1 ft, 11.4 in
+unitMeasure	Mixed unit, Scientific	unit/yard-and-foot-and-inch E0	unit/yard-and-foot-and-inch E0	en-US	3.65	3 yd, 1 ft, 1.14E1 in
+unitMeasure	Mixed Unit (Narrow Version)	unit/tonne-and-kilogram-and-gram unit-width-narrow	unit/tonne-and-kilogram-and-gram unit-width-narrow	en-US	4.28571	4t 285kg 710g
+unitMeasure	Mixed Unit (Short Version)	unit/tonne-and-kilogram-and-gram unit-width-short	unit/tonne-and-kilogram-and-gram unit-width-short	en-US	4.28571	4 t, 285 kg, 710 g
+unitMeasure	Mixed Unit (Full Name Version)	unit/tonne-and-kilogram-and-gram unit-width-full-name	unit/tonne-and-kilogram-and-gram unit-width-full-name	en-US	4.28571	4 metric tons, 285 kilograms, 710 grams
+unitMeasure	Testing  "1 foot 12 inches"	unit/foot-and-inch @### unit-width-full-name	unit/foot-and-inch @### unit-width-full-name	en-US	1.9999	2 feet, 0 inches
+unitMeasure	Negative numbers: temperature	measure-unit/temperature-celsius	unit/celsius	nl-NL	-6.5	-6,5°C
+unitMeasure	Negative numbers: time	unit/hour-and-minute-and-second	unit/hour-and-minute-and-second	de-DE	-1.24	-1 Std., 14 Min. und 24 Sek.
+unitMeasure	Zero out the unit field			en	100	100
+unitMeasure	One of the latest unit, volume-teaspoon	measure-unit/volume-teaspoon	unit/teaspoon	en-US	100	100 tsp
+unitCompoundMeasure	Meters Per Second Short (unit that simplifies) and perUnit method	measure-unit/length-meter per-measure-unit/duration-second	unit/meter-per-second	en	87650	87,650 m/s
+unitCompoundMeasure	Meters Per Second Short (unit that simplifies) and perUnit method	measure-unit/length-meter per-measure-unit/duration-second	unit/meter-per-second	en	8765	8,765 m/s
+unitCompoundMeasure	Meters Per Second Short (unit that simplifies) and perUnit method	measure-unit/length-meter per-measure-unit/duration-second	unit/meter-per-second	en	876.5	876.5 m/s
+unitCompoundMeasure	Meters Per Second Short (unit that simplifies) and perUnit method	measure-unit/length-meter per-measure-unit/duration-second	unit/meter-per-second	en	87.65	87.65 m/s
+unitCompoundMeasure	Meters Per Second Short (unit that simplifies) and perUnit method	measure-unit/length-meter per-measure-unit/duration-second	unit/meter-per-second	en	8.765	8.765 m/s
+unitCompoundMeasure	Meters Per Second Short (unit that simplifies) and perUnit method	measure-unit/length-meter per-measure-unit/duration-second	unit/meter-per-second	en	0.8765	0.8765 m/s
+unitCompoundMeasure	Meters Per Second Short (unit that simplifies) and perUnit method	measure-unit/length-meter per-measure-unit/duration-second	unit/meter-per-second	en	0.08765	0.08765 m/s
+unitCompoundMeasure	Meters Per Second Short (unit that simplifies) and perUnit method	measure-unit/length-meter per-measure-unit/duration-second	unit/meter-per-second	en	0.008765	0.008765 m/s
+unitCompoundMeasure	Meters Per Second Short (unit that simplifies) and perUnit method	measure-unit/length-meter per-measure-unit/duration-second	unit/meter-per-second	en	0	0 m/s
+unitCompoundMeasure	Meters Per Second Short, built-in m/s	measure-unit/speed-meter-per-second	unit/meter-per-second	en	87650	87,650 m/s
+unitCompoundMeasure	Meters Per Second Short, built-in m/s	measure-unit/speed-meter-per-second	unit/meter-per-second	en	8765	8,765 m/s
+unitCompoundMeasure	Meters Per Second Short, built-in m/s	measure-unit/speed-meter-per-second	unit/meter-per-second	en	876.5	876.5 m/s
+unitCompoundMeasure	Meters Per Second Short, built-in m/s	measure-unit/speed-meter-per-second	unit/meter-per-second	en	87.65	87.65 m/s
+unitCompoundMeasure	Meters Per Second Short, built-in m/s	measure-unit/speed-meter-per-second	unit/meter-per-second	en	8.765	8.765 m/s
+unitCompoundMeasure	Meters Per Second Short, built-in m/s	measure-unit/speed-meter-per-second	unit/meter-per-second	en	0.8765	0.8765 m/s
+unitCompoundMeasure	Meters Per Second Short, built-in m/s	measure-unit/speed-meter-per-second	unit/meter-per-second	en	0.08765	0.08765 m/s
+unitCompoundMeasure	Meters Per Second Short, built-in m/s	measure-unit/speed-meter-per-second	unit/meter-per-second	en	0.008765	0.008765 m/s
+unitCompoundMeasure	Meters Per Second Short, built-in m/s	measure-unit/speed-meter-per-second	unit/meter-per-second	en	0	0 m/s
+unitCompoundMeasure	Pounds Per Square Mile Short (secondary unit has per-format) and adoptPerUnit method	measure-unit/mass-pound per-measure-unit/area-square-mile	unit/pound-per-square-mile	en	87650	87,650 lb/mi²
+unitCompoundMeasure	Pounds Per Square Mile Short (secondary unit has per-format) and adoptPerUnit method	measure-unit/mass-pound per-measure-unit/area-square-mile	unit/pound-per-square-mile	en	8765	8,765 lb/mi²
+unitCompoundMeasure	Pounds Per Square Mile Short (secondary unit has per-format) and adoptPerUnit method	measure-unit/mass-pound per-measure-unit/area-square-mile	unit/pound-per-square-mile	en	876.5	876.5 lb/mi²
+unitCompoundMeasure	Pounds Per Square Mile Short (secondary unit has per-format) and adoptPerUnit method	measure-unit/mass-pound per-measure-unit/area-square-mile	unit/pound-per-square-mile	en	87.65	87.65 lb/mi²
+unitCompoundMeasure	Pounds Per Square Mile Short (secondary unit has per-format) and adoptPerUnit method	measure-unit/mass-pound per-measure-unit/area-square-mile	unit/pound-per-square-mile	en	8.765	8.765 lb/mi²
+unitCompoundMeasure	Pounds Per Square Mile Short (secondary unit has per-format) and adoptPerUnit method	measure-unit/mass-pound per-measure-unit/area-square-mile	unit/pound-per-square-mile	en	0.8765	0.8765 lb/mi²
+unitCompoundMeasure	Pounds Per Square Mile Short (secondary unit has per-format) and adoptPerUnit method	measure-unit/mass-pound per-measure-unit/area-square-mile	unit/pound-per-square-mile	en	0.08765	0.08765 lb/mi²
+unitCompoundMeasure	Pounds Per Square Mile Short (secondary unit has per-format) and adoptPerUnit method	measure-unit/mass-pound per-measure-unit/area-square-mile	unit/pound-per-square-mile	en	0.008765	0.008765 lb/mi²
+unitCompoundMeasure	Pounds Per Square Mile Short (secondary unit has per-format) and adoptPerUnit method	measure-unit/mass-pound per-measure-unit/area-square-mile	unit/pound-per-square-mile	en	0	0 lb/mi²
+unitCompoundMeasure	Joules Per Furlong Short (unit with no simplifications or special patterns)	measure-unit/energy-joule per-measure-unit/length-furlong	unit/joule-per-furlong	en	87650	87,650 J/fur
+unitCompoundMeasure	Joules Per Furlong Short (unit with no simplifications or special patterns)	measure-unit/energy-joule per-measure-unit/length-furlong	unit/joule-per-furlong	en	8765	8,765 J/fur
+unitCompoundMeasure	Joules Per Furlong Short (unit with no simplifications or special patterns)	measure-unit/energy-joule per-measure-unit/length-furlong	unit/joule-per-furlong	en	876.5	876.5 J/fur
+unitCompoundMeasure	Joules Per Furlong Short (unit with no simplifications or special patterns)	measure-unit/energy-joule per-measure-unit/length-furlong	unit/joule-per-furlong	en	87.65	87.65 J/fur
+unitCompoundMeasure	Joules Per Furlong Short (unit with no simplifications or special patterns)	measure-unit/energy-joule per-measure-unit/length-furlong	unit/joule-per-furlong	en	8.765	8.765 J/fur
+unitCompoundMeasure	Joules Per Furlong Short (unit with no simplifications or special patterns)	measure-unit/energy-joule per-measure-unit/length-furlong	unit/joule-per-furlong	en	0.8765	0.8765 J/fur
+unitCompoundMeasure	Joules Per Furlong Short (unit with no simplifications or special patterns)	measure-unit/energy-joule per-measure-unit/length-furlong	unit/joule-per-furlong	en	0.08765	0.08765 J/fur
+unitCompoundMeasure	Joules Per Furlong Short (unit with no simplifications or special patterns)	measure-unit/energy-joule per-measure-unit/length-furlong	unit/joule-per-furlong	en	0.008765	0.008765 J/fur
+unitCompoundMeasure	Joules Per Furlong Short (unit with no simplifications or special patterns)	measure-unit/energy-joule per-measure-unit/length-furlong	unit/joule-per-furlong	en	0	0 J/fur
+unitCompoundMeasure	Joules Per Furlong Short with unit identifier via API	measure-unit/energy-joule per-measure-unit/length-furlong	unit/joule-per-furlong	en	87650	87,650 J/fur
+unitCompoundMeasure	Joules Per Furlong Short with unit identifier via API	measure-unit/energy-joule per-measure-unit/length-furlong	unit/joule-per-furlong	en	8765	8,765 J/fur
+unitCompoundMeasure	Joules Per Furlong Short with unit identifier via API	measure-unit/energy-joule per-measure-unit/length-furlong	unit/joule-per-furlong	en	876.5	876.5 J/fur
+unitCompoundMeasure	Joules Per Furlong Short with unit identifier via API	measure-unit/energy-joule per-measure-unit/length-furlong	unit/joule-per-furlong	en	87.65	87.65 J/fur
+unitCompoundMeasure	Joules Per Furlong Short with unit identifier via API	measure-unit/energy-joule per-measure-unit/length-furlong	unit/joule-per-furlong	en	8.765	8.765 J/fur
+unitCompoundMeasure	Joules Per Furlong Short with unit identifier via API	measure-unit/energy-joule per-measure-unit/length-furlong	unit/joule-per-furlong	en	0.8765	0.8765 J/fur
+unitCompoundMeasure	Joules Per Furlong Short with unit identifier via API	measure-unit/energy-joule per-measure-unit/length-furlong	unit/joule-per-furlong	en	0.08765	0.08765 J/fur
+unitCompoundMeasure	Joules Per Furlong Short with unit identifier via API	measure-unit/energy-joule per-measure-unit/length-furlong	unit/joule-per-furlong	en	0.008765	0.008765 J/fur
+unitCompoundMeasure	Joules Per Furlong Short with unit identifier via API	measure-unit/energy-joule per-measure-unit/length-furlong	unit/joule-per-furlong	en	0	0 J/fur
+unitCompoundMeasure	Pounds per Square Inch: composed	measure-unit/force-pound-force per-measure-unit/area-square-inch	unit/pound-force-per-square-inch	en	87650	87,650 psi
+unitCompoundMeasure	Pounds per Square Inch: composed	measure-unit/force-pound-force per-measure-unit/area-square-inch	unit/pound-force-per-square-inch	en	8765	8,765 psi
+unitCompoundMeasure	Pounds per Square Inch: composed	measure-unit/force-pound-force per-measure-unit/area-square-inch	unit/pound-force-per-square-inch	en	876.5	876.5 psi
+unitCompoundMeasure	Pounds per Square Inch: composed	measure-unit/force-pound-force per-measure-unit/area-square-inch	unit/pound-force-per-square-inch	en	87.65	87.65 psi
+unitCompoundMeasure	Pounds per Square Inch: composed	measure-unit/force-pound-force per-measure-unit/area-square-inch	unit/pound-force-per-square-inch	en	8.765	8.765 psi
+unitCompoundMeasure	Pounds per Square Inch: composed	measure-unit/force-pound-force per-measure-unit/area-square-inch	unit/pound-force-per-square-inch	en	0.8765	0.8765 psi
+unitCompoundMeasure	Pounds per Square Inch: composed	measure-unit/force-pound-force per-measure-unit/area-square-inch	unit/pound-force-per-square-inch	en	0.08765	0.08765 psi
+unitCompoundMeasure	Pounds per Square Inch: composed	measure-unit/force-pound-force per-measure-unit/area-square-inch	unit/pound-force-per-square-inch	en	0.008765	0.008765 psi
+unitCompoundMeasure	Pounds per Square Inch: composed	measure-unit/force-pound-force per-measure-unit/area-square-inch	unit/pound-force-per-square-inch	en	0	0 psi
+unitCompoundMeasure	Pounds per Square Inch: built-in	measure-unit/force-pound-force per-measure-unit/area-square-inch	unit/pound-force-per-square-inch	en	87650	87,650 psi
+unitCompoundMeasure	Pounds per Square Inch: built-in	measure-unit/force-pound-force per-measure-unit/area-square-inch	unit/pound-force-per-square-inch	en	8765	8,765 psi
+unitCompoundMeasure	Pounds per Square Inch: built-in	measure-unit/force-pound-force per-measure-unit/area-square-inch	unit/pound-force-per-square-inch	en	876.5	876.5 psi
+unitCompoundMeasure	Pounds per Square Inch: built-in	measure-unit/force-pound-force per-measure-unit/area-square-inch	unit/pound-force-per-square-inch	en	87.65	87.65 psi
+unitCompoundMeasure	Pounds per Square Inch: built-in	measure-unit/force-pound-force per-measure-unit/area-square-inch	unit/pound-force-per-square-inch	en	8.765	8.765 psi
+unitCompoundMeasure	Pounds per Square Inch: built-in	measure-unit/force-pound-force per-measure-unit/area-square-inch	unit/pound-force-per-square-inch	en	0.8765	0.8765 psi
+unitCompoundMeasure	Pounds per Square Inch: built-in	measure-unit/force-pound-force per-measure-unit/area-square-inch	unit/pound-force-per-square-inch	en	0.08765	0.08765 psi
+unitCompoundMeasure	Pounds per Square Inch: built-in	measure-unit/force-pound-force per-measure-unit/area-square-inch	unit/pound-force-per-square-inch	en	0.008765	0.008765 psi
+unitCompoundMeasure	Pounds per Square Inch: built-in	measure-unit/force-pound-force per-measure-unit/area-square-inch	unit/pound-force-per-square-inch	en	0	0 psi
+unitCompoundMeasure	m/s/s simplifies to m/s^2	measure-unit/speed-meter-per-second per-measure-unit/duration-second	unit/meter-per-square-second	en-GB	2.4	2.4 m/s²
+unitCompoundMeasure	Negative numbers: acceleration	measure-unit/acceleration-meter-per-square-second	unit/meter-per-second-second	af-ZA	-9.81	-9,81 m/s²
+unitCompoundMeasure	meter per square-second works as a composed unit	measure-unit/speed-meter-per-second per-measure-unit/duration-second	unit/meter-per-square-second	en-GB	2.4	2.4 m/s²
+unitArbitraryMeasureUnits	Binary unit prefix: kibibyte full-name	unit/kibibyte unit-width-full-name	unit/kibibyte unit-width-full-name	en-GB	2.4	2.4 kibibytes
+unitArbitraryMeasureUnits	Binary unit prefix: kibibyte full-name	unit/kibibyte unit-width-full-name	unit/kibibyte unit-width-full-name	de	2.4	2,4 Kibibyte
+unitArbitraryMeasureUnits	Binary prefix for non-digital units: kibimeter	unit/kibimeter	unit/kibimeter	en-GB	2.4	2.4 Kim
+unitArbitraryMeasureUnits	Extra-large prefix: exabyte	unit/exabyte	unit/exabyte	en-GB	2.4	2.4 Ebyte
+unitArbitraryMeasureUnits	Extra-large prefix: exabyte (full-name)	unit/exabyte unit-width-full-name	unit/exabyte unit-width-full-name	en-GB	2.4	2.4 exabytes
+unitArbitraryMeasureUnits	SI prefix falling back to root: microohm	unit/microohm	unit/microohm	de-CH	2.4	2.4 μΩ
+unitArbitraryMeasureUnits	de-CH fallback to de: microohm unit-width-full-name	unit/microohm unit-width-full-name	unit/microohm unit-width-full-name	de-CH	2.4	2.4 Mikroohm
+unitArbitraryMeasureUnits	No prefixes, 'times' pattern: joule-furlong	unit/joule-furlong	unit/joule-furlong	en	2.4	2.4 J⋅fur
+unitArbitraryMeasureUnits	No numeratorUnitString: per-second	unit/per-second	unit/per-second	de-CH	2.4	2.4/s
+unitArbitraryMeasureUnits	No numeratorUnitString: per-second unit-width-full-name	unit/per-second unit-width-full-name	unit/per-second unit-width-full-name	de-CH	2.4	2.4 pro Sekunde
+unitArbitraryMeasureUnits	Prefix in the denominator: nanogram-per-picobarrel	unit/nanogram-per-picobarrel	unit/nanogram-per-picobarrel	en-ZA	2.4	2,4 ng/pbbl
+unitArbitraryMeasureUnits	Prefix in the denominator: nanogram-per-picobarrel unit-width-full-name	unit/nanogram-per-picobarrel unit-width-full-name	unit/nanogram-per-picobarrel unit-width-full-name	en-ZA	2.4	2,4 nanograms per picobarrel
+unitArbitraryMeasureUnits	kibijoule-foot-per-cubic-gigafurlong-square-second unit-width-full-name	unit/kibijoule-foot-per-cubic-gigafurlong-square-second unit-width-full-name	unit/kibijoule-foot-per-cubic-gigafurlong-square-second unit-width-full-name	en-ZA	2.4	2,4 kibijoule-feet per cubic gigafurlong-square second
+unitArbitraryMeasureUnits	kibijoule-foot-per-cubic-gigafurlong-square-second unit-width-full-name	unit/kibijoule-foot-per-cubic-gigafurlong-square-second unit-width-full-name	unit/kibijoule-foot-per-cubic-gigafurlong-square-second unit-width-full-name	de-CH	2.4	2.4 Kibijoule⋅Fuss pro Kubikgigafurlong⋅Quadratsekunde
+unitArbitraryMeasureUnits	kilowatt-hour-per-100-kilometer unit-width-full-name	unit/kilowatt-hour-per-100-kilometer unit-width-full-name	unit/kilowatt-hour-per-100-kilometer unit-width-full-name	en-ZA	2.4	2,4 kilowatt-hours per 100 kilometres
+unitUsage		measure-unit/length-meter usage/road	unit/meter usage/road	en-ZA	87650000	87 650 km
+unitUsage		measure-unit/length-meter usage/road	unit/meter usage/road	en-ZA	8765000	8 765 km
+unitUsage		measure-unit/length-meter usage/road	unit/meter usage/road	en-ZA	876500	876 km
+unitUsage		measure-unit/length-meter usage/road	unit/meter usage/road	en-ZA	87650	88 km
+unitUsage		measure-unit/length-meter usage/road	unit/meter usage/road	en-ZA	8765	8,8 km
+unitUsage		measure-unit/length-meter usage/road	unit/meter usage/road	en-ZA	876.5	900 m
+unitUsage		measure-unit/length-meter usage/road	unit/meter usage/road	en-ZA	87.65	90 m
+unitUsage		measure-unit/length-meter usage/road	unit/meter usage/road	en-ZA	8.765	9 m
+unitUsage		measure-unit/length-meter usage/road	unit/meter usage/road	en-ZA	0	0 m
+unitUsage		measure-unit/length-meter usage/road	unit/meter usage/road	en-GB	87650000	54,463 mi
+unitUsage		measure-unit/length-meter usage/road	unit/meter usage/road	en-GB	8765000	5,446 mi
+unitUsage		measure-unit/length-meter usage/road	unit/meter usage/road	en-GB	876500	545 mi
+unitUsage		measure-unit/length-meter usage/road	unit/meter usage/road	en-GB	87650	54 mi
+unitUsage		measure-unit/length-meter usage/road	unit/meter usage/road	en-GB	8765	5.4 mi
+unitUsage		measure-unit/length-meter usage/road	unit/meter usage/road	en-GB	876.5	0.54 mi
+unitUsage		measure-unit/length-meter usage/road	unit/meter usage/road	en-GB	87.65	100 yd
+unitUsage		measure-unit/length-meter usage/road	unit/meter usage/road	en-GB	8.765	10 yd
+unitUsage		measure-unit/length-meter usage/road	unit/meter usage/road	en-GB	0	0 yd
+unitUsage		measure-unit/length-meter usage/road	unit/meter usage/road	en-US	87650000	54,463 mi
+unitUsage		measure-unit/length-meter usage/road	unit/meter usage/road	en-US	8765000	5,446 mi
+unitUsage		measure-unit/length-meter usage/road	unit/meter usage/road	en-US	876500	545 mi
+unitUsage		measure-unit/length-meter usage/road	unit/meter usage/road	en-US	87650	54 mi
+unitUsage		measure-unit/length-meter usage/road	unit/meter usage/road	en-US	8765	5.4 mi
+unitUsage		measure-unit/length-meter usage/road	unit/meter usage/road	en-US	876.5	0.54 mi
+unitUsage		measure-unit/length-meter usage/road	unit/meter usage/road	en-US	87.65	300 ft
+unitUsage		measure-unit/length-meter usage/road	unit/meter usage/road	en-US	8.765	30 ft
+unitUsage		measure-unit/length-meter usage/road	unit/meter usage/road	en-US	0	0 ft
+unitUsage		measure-unit/mass-kilogram usage/person	unit/kilogram usage/person	en-GB	87650	13,802 st, 7.2 lb
+unitUsage		measure-unit/mass-kilogram usage/person	unit/kilogram usage/person	en-GB	8765	1,380 st, 3.5 lb
+unitUsage		measure-unit/mass-kilogram usage/person	unit/kilogram usage/person	en-GB	876.5	138 st, 0.35 lb
+unitUsage		measure-unit/mass-kilogram usage/person	unit/kilogram usage/person	en-GB	87.65	13 st, 11 lb
+unitUsage		measure-unit/mass-kilogram usage/person	unit/kilogram usage/person	en-GB	8.765	1 st, 5.3 lb
+unitUsage		measure-unit/mass-kilogram usage/person	unit/kilogram usage/person	en-GB	0.8765	1 lb, 15 oz
+unitUsage		measure-unit/mass-kilogram usage/person	unit/kilogram usage/person	en-GB	0.08765	0 lb, 3.1 oz
+unitUsage		measure-unit/mass-kilogram usage/person	unit/kilogram usage/person	en-GB	0.008765	0 lb, 0.31 oz
+unitUsage		measure-unit/mass-kilogram usage/person	unit/kilogram usage/person	en-GB	0	0 lb, 0 oz
+unitUsage		usage/person unit-width-narrow measure-unit/mass-kilogram	usage/person unit-width-narrow unit/kilogram	en-GB	87650	13,802st 7.2lb
+unitUsage		usage/person unit-width-narrow measure-unit/mass-kilogram	usage/person unit-width-narrow unit/kilogram	en-GB	8765	1,380st 3.5lb
+unitUsage		usage/person unit-width-narrow measure-unit/mass-kilogram	usage/person unit-width-narrow unit/kilogram	en-GB	876.5	138st 0.35lb
+unitUsage		usage/person unit-width-narrow measure-unit/mass-kilogram	usage/person unit-width-narrow unit/kilogram	en-GB	87.65	13st 11lb
+unitUsage		usage/person unit-width-narrow measure-unit/mass-kilogram	usage/person unit-width-narrow unit/kilogram	en-GB	8.765	1st 5.3lb
+unitUsage		usage/person unit-width-narrow measure-unit/mass-kilogram	usage/person unit-width-narrow unit/kilogram	en-GB	0.8765	1lb 15oz
+unitUsage		usage/person unit-width-narrow measure-unit/mass-kilogram	usage/person unit-width-narrow unit/kilogram	en-GB	0.08765	0lb 3.1oz
+unitUsage		usage/person unit-width-narrow measure-unit/mass-kilogram	usage/person unit-width-narrow unit/kilogram	en-GB	0.008765	0lb 0.31oz
+unitUsage		usage/person unit-width-narrow measure-unit/mass-kilogram	usage/person unit-width-narrow unit/kilogram	en-GB	0	0lb 0oz
+unitUsage		usage/person unit-width-short measure-unit/mass-kilogram	usage/person unit-width-short unit/kilogram	en-GB	87650	13,802 st, 7.2 lb
+unitUsage		usage/person unit-width-short measure-unit/mass-kilogram	usage/person unit-width-short unit/kilogram	en-GB	8765	1,380 st, 3.5 lb
+unitUsage		usage/person unit-width-short measure-unit/mass-kilogram	usage/person unit-width-short unit/kilogram	en-GB	876.5	138 st, 0.35 lb
+unitUsage		usage/person unit-width-short measure-unit/mass-kilogram	usage/person unit-width-short unit/kilogram	en-GB	87.65	13 st, 11 lb
+unitUsage		usage/person unit-width-short measure-unit/mass-kilogram	usage/person unit-width-short unit/kilogram	en-GB	8.765	1 st, 5.3 lb
+unitUsage		usage/person unit-width-short measure-unit/mass-kilogram	usage/person unit-width-short unit/kilogram	en-GB	0.8765	1 lb, 15 oz
+unitUsage		usage/person unit-width-short measure-unit/mass-kilogram	usage/person unit-width-short unit/kilogram	en-GB	0.08765	0 lb, 3.1 oz
+unitUsage		usage/person unit-width-short measure-unit/mass-kilogram	usage/person unit-width-short unit/kilogram	en-GB	0.008765	0 lb, 0.31 oz
+unitUsage		usage/person unit-width-short measure-unit/mass-kilogram	usage/person unit-width-short unit/kilogram	en-GB	0	0 lb, 0 oz
+unitUsage		usage/person unit-width-full-name measure-unit/mass-kilogram	usage/person unit-width-full-name unit/kilogram	en-GB	87650	13,802 stone, 7.2 pounds
+unitUsage		usage/person unit-width-full-name measure-unit/mass-kilogram	usage/person unit-width-full-name unit/kilogram	en-GB	8765	1,380 stone, 3.5 pounds
+unitUsage		usage/person unit-width-full-name measure-unit/mass-kilogram	usage/person unit-width-full-name unit/kilogram	en-GB	876.5	138 stone, 0.35 pounds
+unitUsage		usage/person unit-width-full-name measure-unit/mass-kilogram	usage/person unit-width-full-name unit/kilogram	en-GB	87.65	13 stone, 11 pounds
+unitUsage		usage/person unit-width-full-name measure-unit/mass-kilogram	usage/person unit-width-full-name unit/kilogram	en-GB	8.765	1 stone, 5.3 pounds
+unitUsage		usage/person unit-width-full-name measure-unit/mass-kilogram	usage/person unit-width-full-name unit/kilogram	en-GB	0.8765	1 pound, 15 ounces
+unitUsage		usage/person unit-width-full-name measure-unit/mass-kilogram	usage/person unit-width-full-name unit/kilogram	en-GB	0.08765	0 pounds, 3.1 ounces
+unitUsage		usage/person unit-width-full-name measure-unit/mass-kilogram	usage/person unit-width-full-name unit/kilogram	en-GB	0.008765	0 pounds, 0.31 ounces
+unitUsage		usage/person unit-width-full-name measure-unit/mass-kilogram	usage/person unit-width-full-name unit/kilogram	en-GB	0	0 pounds, 0 ounces
+unitUsage	Scientific notation with Usage: possible when using a reasonable Precision	scientific @### usage/default measure-unit/area-square-meter unit-width-full-name	scientific @### usage/default unit/square-meter unit-width-full-name	en-ZA	87650000	8,765E1 square kilometres
+unitUsage	Scientific notation with Usage: possible when using a reasonable Precision	scientific @### usage/default measure-unit/area-square-meter unit-width-full-name	scientific @### usage/default unit/square-meter unit-width-full-name	en-ZA	8765000	8,765E0 square kilometres
+unitUsage	Scientific notation with Usage: possible when using a reasonable Precision	scientific @### usage/default measure-unit/area-square-meter unit-width-full-name	scientific @### usage/default unit/square-meter unit-width-full-name	en-ZA	876500	8,765E1 hectares
+unitUsage	Scientific notation with Usage: possible when using a reasonable Precision	scientific @### usage/default measure-unit/area-square-meter unit-width-full-name	scientific @### usage/default unit/square-meter unit-width-full-name	en-ZA	87650	8,765E0 hectares
+unitUsage	Scientific notation with Usage: possible when using a reasonable Precision	scientific @### usage/default measure-unit/area-square-meter unit-width-full-name	scientific @### usage/default unit/square-meter unit-width-full-name	en-ZA	8765	8,765E3 square metres
+unitUsage	Scientific notation with Usage: possible when using a reasonable Precision	scientific @### usage/default measure-unit/area-square-meter unit-width-full-name	scientific @### usage/default unit/square-meter unit-width-full-name	en-ZA	876.5	8,765E2 square metres
+unitUsage	Scientific notation with Usage: possible when using a reasonable Precision	scientific @### usage/default measure-unit/area-square-meter unit-width-full-name	scientific @### usage/default unit/square-meter unit-width-full-name	en-ZA	87.65	8,765E1 square metres
+unitUsage	Scientific notation with Usage: possible when using a reasonable Precision	scientific @### usage/default measure-unit/area-square-meter unit-width-full-name	scientific @### usage/default unit/square-meter unit-width-full-name	en-ZA	8.765	8,765E0 square metres
+unitUsage	Scientific notation with Usage: possible when using a reasonable Precision	scientific @### usage/default measure-unit/area-square-meter unit-width-full-name	scientific @### usage/default unit/square-meter unit-width-full-name	en-ZA	0	0E0 square centimetres
+unitUsage	Negative numbers: minute-and-second	measure-unit/duration-second usage/media	unit/second usage/media	nl-NL	-77.7	-1 min, 18 sec
+unitUsage	Negative numbers: media seconds	measure-unit/duration-second usage/media	unit/second usage/media	nl-NL	-2.7	-2,7 sec
+unitUsage	Rounding Mode propagates: rounding down	usage/road measure-unit/length-centimeter rounding-mode-floor	usage/road unit/centimeter rounding-mode-floor	en-ZA	34500	300 m
+unitUsage	Rounding Mode propagates: rounding up	usage/road measure-unit/length-centimeter rounding-mode-ceiling	usage/road unit/centimeter rounding-mode-ceiling	en-ZA	30500	350 m
+unitUsageSkeletons	Default >300m road preference skeletons round to 50m	usage/road measure-unit/length-meter	usage/road unit/meter	en-ZA	321	300 m
+unitUsageSkeletons	Precision can be overridden: override takes precedence	usage/road measure-unit/length-meter @#	usage/road unit/meter @#	en-ZA	321	320 m
+unitUsageSkeletons	Compact notation with Usage: bizarre, but possible (short)	compact-short usage/road measure-unit/length-meter	compact-short usage/road unit/meter	en-ZA	987654321	988K km
+unitUsageSkeletons	Compact notation with Usage: bizarre, but possible (short, precision override)	compact-short usage/road measure-unit/length-meter @#	compact-short usage/road unit/meter @#	en-ZA	987654321	990K km
+unitUsageSkeletons	Compact notation with Usage: unusual but possible (long)	compact-long usage/road measure-unit/length-meter @#	compact-long usage/road unit/meter @#	en-ZA	987654321	990 thousand km
+unitUsageSkeletons	Compact notation with Usage: unusual but possible (long, precision override)	compact-long usage/road measure-unit/length-meter @#	compact-long usage/road unit/meter @#	en-ZA	987654321	990 thousand km
+unitUsageSkeletons	Scientific notation, not recommended, requires precision override for road	scientific usage/road measure-unit/length-meter	scientific usage/road unit/meter	en-ZA	321.45	0E2 m
+unitUsageSkeletons	Scientific notation with Usage: possible when using a reasonable Precision	scientific usage/road measure-unit/length-meter @###	scientific usage/road unit/meter @###	en-ZA	321.45	3,214E2 m
+unitUsageSkeletons	Scientific notation with Usage: possible when using a reasonable Precision	scientific usage/default measure-unit/length-astronomical-unit unit-width-full-name	scientific usage/default unit/astronomical-unit unit-width-full-name	en-ZA	1e20	1,5E28 kilometres
+unitCurrency	Currency	currency/GBP	currency/GBP	en	87650	£87,650.00
+unitCurrency	Currency	currency/GBP	currency/GBP	en	8765	£8,765.00
+unitCurrency	Currency	currency/GBP	currency/GBP	en	876.5	£876.50
+unitCurrency	Currency	currency/GBP	currency/GBP	en	87.65	£87.65
+unitCurrency	Currency	currency/GBP	currency/GBP	en	8.765	£8.76
+unitCurrency	Currency	currency/GBP	currency/GBP	en	0.8765	£0.88
+unitCurrency	Currency	currency/GBP	currency/GBP	en	0.08765	£0.09
+unitCurrency	Currency	currency/GBP	currency/GBP	en	0.008765	£0.01
+unitCurrency	Currency	currency/GBP	currency/GBP	en	0	£0.00
+unitCurrency	Currency ISO	currency/GBP unit-width-iso-code	currency/GBP unit-width-iso-code	en	87650	GBP 87,650.00
+unitCurrency	Currency ISO	currency/GBP unit-width-iso-code	currency/GBP unit-width-iso-code	en	8765	GBP 8,765.00
+unitCurrency	Currency ISO	currency/GBP unit-width-iso-code	currency/GBP unit-width-iso-code	en	876.5	GBP 876.50
+unitCurrency	Currency ISO	currency/GBP unit-width-iso-code	currency/GBP unit-width-iso-code	en	87.65	GBP 87.65
+unitCurrency	Currency ISO	currency/GBP unit-width-iso-code	currency/GBP unit-width-iso-code	en	8.765	GBP 8.76
+unitCurrency	Currency ISO	currency/GBP unit-width-iso-code	currency/GBP unit-width-iso-code	en	0.8765	GBP 0.88
+unitCurrency	Currency ISO	currency/GBP unit-width-iso-code	currency/GBP unit-width-iso-code	en	0.08765	GBP 0.09
+unitCurrency	Currency ISO	currency/GBP unit-width-iso-code	currency/GBP unit-width-iso-code	en	0.008765	GBP 0.01
+unitCurrency	Currency ISO	currency/GBP unit-width-iso-code	currency/GBP unit-width-iso-code	en	0	GBP 0.00
+unitCurrency	Currency Long Name	currency/GBP unit-width-full-name	currency/GBP unit-width-full-name	en	87650	87,650.00 British pounds
+unitCurrency	Currency Long Name	currency/GBP unit-width-full-name	currency/GBP unit-width-full-name	en	8765	8,765.00 British pounds
+unitCurrency	Currency Long Name	currency/GBP unit-width-full-name	currency/GBP unit-width-full-name	en	876.5	876.50 British pounds
+unitCurrency	Currency Long Name	currency/GBP unit-width-full-name	currency/GBP unit-width-full-name	en	87.65	87.65 British pounds
+unitCurrency	Currency Long Name	currency/GBP unit-width-full-name	currency/GBP unit-width-full-name	en	8.765	8.76 British pounds
+unitCurrency	Currency Long Name	currency/GBP unit-width-full-name	currency/GBP unit-width-full-name	en	0.8765	0.88 British pounds
+unitCurrency	Currency Long Name	currency/GBP unit-width-full-name	currency/GBP unit-width-full-name	en	0.08765	0.09 British pounds
+unitCurrency	Currency Long Name	currency/GBP unit-width-full-name	currency/GBP unit-width-full-name	en	0.008765	0.01 British pounds
+unitCurrency	Currency Long Name	currency/GBP unit-width-full-name	currency/GBP unit-width-full-name	en	0	0.00 British pounds
+unitCurrency	Currency Hidden	currency/GBP unit-width-hidden	currency/GBP unit-width-hidden	en	87650	87,650.00
+unitCurrency	Currency Hidden	currency/GBP unit-width-hidden	currency/GBP unit-width-hidden	en	8765	8,765.00
+unitCurrency	Currency Hidden	currency/GBP unit-width-hidden	currency/GBP unit-width-hidden	en	876.5	876.50
+unitCurrency	Currency Hidden	currency/GBP unit-width-hidden	currency/GBP unit-width-hidden	en	87.65	87.65
+unitCurrency	Currency Hidden	currency/GBP unit-width-hidden	currency/GBP unit-width-hidden	en	8.765	8.76
+unitCurrency	Currency Hidden	currency/GBP unit-width-hidden	currency/GBP unit-width-hidden	en	0.8765	0.88
+unitCurrency	Currency Hidden	currency/GBP unit-width-hidden	currency/GBP unit-width-hidden	en	0.08765	0.09
+unitCurrency	Currency Hidden	currency/GBP unit-width-hidden	currency/GBP unit-width-hidden	en	0.008765	0.01
+unitCurrency	Currency Hidden	currency/GBP unit-width-hidden	currency/GBP unit-width-hidden	en	0	0.00
+unitCurrency	Currency with Negative Sign	currency/GBP	currency/GBP	en	-9876543.21	-£9,876,543.21
+unitCurrency	Currency Difference between Narrow and Short (Narrow Version)	currency/USD unit-width-narrow	currency/USD unit-width-narrow	en-CA	5.43	$5.43
+unitCurrency	Currency Difference between Narrow and Short (Short Version)	currency/USD unit-width-short	currency/USD unit-width-short	en-CA	5.43	US$5.43
+unitCurrency	Currency Difference between Formal and Short (Formal Version)	currency/TWD unit-width-formal	currency/TWD unit-width-formal	zh-TW	5.43	NT$5.43
+unitCurrency	Currency Difference between Formal and Short (Short Version)	currency/TWD unit-width-short	currency/TWD unit-width-short	zh-TW	5.43	$5.43
+unitCurrency	Currency Difference between Variant and Short (Formal Version)	currency/TRY unit-width-variant	currency/TRY unit-width-variant	tr-TR	5.43	TL 5,43
+unitCurrency	Currency Difference between Variant and Short (Short Version)	currency/TRY unit-width-short	currency/TRY unit-width-short	tr-TR	5.43	₺5,43
+unitCurrency	Currency-dependent format (Control)	currency/USD unit-width-short	currency/USD unit-width-short	ca	444444.55	444.444,55 USD
+unitCurrency	Currency-dependent format (Test)	currency/ESP unit-width-short	currency/ESP unit-width-short	ca	444444.55	₧ 444.445
+unitCurrency	Currency-dependent symbols (Control)	currency/USD unit-width-short	currency/USD unit-width-short	pt-PT	444444.55	444 444,55 US$
+unitCurrency	Currency-dependent symbols (Test Short)	currency/PTE unit-width-short	currency/PTE unit-width-short	pt-PT	444444.55	444,444$55 ​
+unitCurrency	Currency-dependent symbols (Test Narrow)	currency/PTE unit-width-narrow	currency/PTE unit-width-narrow	pt-PT	444444.55	444,444$55 ​
+unitCurrency	Currency-dependent symbols (Test ISO Code)	currency/PTE unit-width-iso-code	currency/PTE unit-width-iso-code	pt-PT	444444.55	444,444$55 PTE
+unitCurrency	Plural form depending on visible digits (ICU-20499)	currency/RON unit-width-full-name	currency/RON unit-width-full-name	ro-RO	24	24,00 lei românești
+unitCurrency	Swiss long currency (ICU-23503)	currency/CHF unit-width-full-name	currency/CHF unit-width-full-name	en-DE	5.43	5,43 Swiss francs
+unitCurrency	Currency spacing in suffix (ICU-20954)	currency/CNY	currency/CNY	lu	123.12	123,12 CN¥
+unitCurrency	Sign position on negative number with pattern spacing	currency/RON	currency/RON	de-CH	-123.12	RON-123.12
+unitCurrency	Sign position on negative number with currency spacing	currency/RON	currency/RON	en	-123.12	-RON 123.12
+unitPercent	Percent	percent	%	en	87650	87,650%
+unitPercent	Percent	percent	%	en	8765	8,765%
+unitPercent	Percent	percent	%	en	876.5	876.5%
+unitPercent	Percent	percent	%	en	87.65	87.65%
+unitPercent	Percent	percent	%	en	8.765	8.765%
+unitPercent	Percent	percent	%	en	0.8765	0.8765%
+unitPercent	Percent	percent	%	en	0.08765	0.08765%
+unitPercent	Percent	percent	%	en	0.008765	0.008765%
+unitPercent	Percent	percent	%	en	0	0%
+unitPercent	Permille	permille	permille	en	87650	87,650‰
+unitPercent	Permille	permille	permille	en	8765	8,765‰
+unitPercent	Permille	permille	permille	en	876.5	876.5‰
+unitPercent	Permille	permille	permille	en	87.65	87.65‰
+unitPercent	Permille	permille	permille	en	8.765	8.765‰
+unitPercent	Permille	permille	permille	en	0.8765	0.8765‰
+unitPercent	Permille	permille	permille	en	0.08765	0.08765‰
+unitPercent	Permille	permille	permille	en	0.008765	0.008765‰
+unitPercent	Permille	permille	permille	en	0	0‰
+unitPercent	NoUnit Base	base-unit		en	51423	51,423
+unitPercent	Percent with Negative Sign	percent	%	en	-98.7654321	-98.765432%
+unitPercent	Compact Percent	compact-short percent	K %	en	87650000	88M%
+unitPercent	Compact Percent	compact-short percent	K %	en	8765000	8.8M%
+unitPercent	Compact Percent	compact-short percent	K %	en	876500	876K%
+unitPercent	Compact Percent	compact-short percent	K %	en	87650	88K%
+unitPercent	Compact Percent	compact-short percent	K %	en	8765	8.8K%
+unitPercent	Compact Percent	compact-short percent	K %	en	876.5	876%
+unitPercent	Compact Percent	compact-short percent	K %	en	87.65	88%
+unitPercent	Compact Percent	compact-short percent	K %	en	8.765	8.8%
+unitPercent	Compact Percent	compact-short percent	K %	en	0	0%
+unitPercent	Compact Percent with Scale	compact-short percent scale/100	K %x100	en	87650000	8.8B%
+unitPercent	Compact Percent with Scale	compact-short percent scale/100	K %x100	en	8765000	876M%
+unitPercent	Compact Percent with Scale	compact-short percent scale/100	K %x100	en	876500	88M%
+unitPercent	Compact Percent with Scale	compact-short percent scale/100	K %x100	en	87650	8.8M%
+unitPercent	Compact Percent with Scale	compact-short percent scale/100	K %x100	en	8765	876K%
+unitPercent	Compact Percent with Scale	compact-short percent scale/100	K %x100	en	876.5	88K%
+unitPercent	Compact Percent with Scale	compact-short percent scale/100	K %x100	en	87.65	8.8K%
+unitPercent	Compact Percent with Scale	compact-short percent scale/100	K %x100	en	8.765	876%
+unitPercent	Compact Percent with Scale	compact-short percent scale/100	K %x100	en	0	0%
+unitPercent	Compact Percent Long Name	compact-short percent unit-width-full-name	K % unit-width-full-name	en	87650000	88M percent
+unitPercent	Compact Percent Long Name	compact-short percent unit-width-full-name	K % unit-width-full-name	en	8765000	8.8M percent
+unitPercent	Compact Percent Long Name	compact-short percent unit-width-full-name	K % unit-width-full-name	en	876500	876K percent
+unitPercent	Compact Percent Long Name	compact-short percent unit-width-full-name	K % unit-width-full-name	en	87650	88K percent
+unitPercent	Compact Percent Long Name	compact-short percent unit-width-full-name	K % unit-width-full-name	en	8765	8.8K percent
+unitPercent	Compact Percent Long Name	compact-short percent unit-width-full-name	K % unit-width-full-name	en	876.5	876 percent
+unitPercent	Compact Percent Long Name	compact-short percent unit-width-full-name	K % unit-width-full-name	en	87.65	88 percent
+unitPercent	Compact Percent Long Name	compact-short percent unit-width-full-name	K % unit-width-full-name	en	8.765	8.8 percent
+unitPercent	Compact Percent Long Name	compact-short percent unit-width-full-name	K % unit-width-full-name	en	0	0 percent
+unitPercent	Per Percent	measure-unit/length-meter per-measure-unit/concentr-percent unit-width-full-name	measure-unit/length-meter per-measure-unit/concentr-percent unit-width-full-name	en	50	50 meters per percent
+roundingFraction	Integer	precision-integer	.	en	87650	87,650
+roundingFraction	Integer	precision-integer	.	en	8765	8,765
+roundingFraction	Integer	precision-integer	.	en	876.5	876
+roundingFraction	Integer	precision-integer	.	en	87.65	88
+roundingFraction	Integer	precision-integer	.	en	8.765	9
+roundingFraction	Integer	precision-integer	.	en	0.8765	1
+roundingFraction	Integer	precision-integer	.	en	0.08765	0
+roundingFraction	Integer	precision-integer	.	en	0.008765	0
+roundingFraction	Integer	precision-integer	.	en	0	0
+roundingFraction	Fixed Fraction	.000	.000	en	87650	87,650.000
+roundingFraction	Fixed Fraction	.000	.000	en	8765	8,765.000
+roundingFraction	Fixed Fraction	.000	.000	en	876.5	876.500
+roundingFraction	Fixed Fraction	.000	.000	en	87.65	87.650
+roundingFraction	Fixed Fraction	.000	.000	en	8.765	8.765
+roundingFraction	Fixed Fraction	.000	.000	en	0.8765	0.876
+roundingFraction	Fixed Fraction	.000	.000	en	0.08765	0.088
+roundingFraction	Fixed Fraction	.000	.000	en	0.008765	0.009
+roundingFraction	Fixed Fraction	.000	.000	en	0	0.000
+roundingFraction	Min Fraction	.0*	.0+	en	87650	87,650.0
+roundingFraction	Min Fraction	.0*	.0+	en	8765	8,765.0
+roundingFraction	Min Fraction	.0*	.0+	en	876.5	876.5
+roundingFraction	Min Fraction	.0*	.0+	en	87.65	87.65
+roundingFraction	Min Fraction	.0*	.0+	en	8.765	8.765
+roundingFraction	Min Fraction	.0*	.0+	en	0.8765	0.8765
+roundingFraction	Min Fraction	.0*	.0+	en	0.08765	0.08765
+roundingFraction	Min Fraction	.0*	.0+	en	0.008765	0.008765
+roundingFraction	Min Fraction	.0*	.0+	en	0	0.0
+roundingFraction	Max Fraction	.#	.#	en	87650	87,650
+roundingFraction	Max Fraction	.#	.#	en	8765	8,765
+roundingFraction	Max Fraction	.#	.#	en	876.5	876.5
+roundingFraction	Max Fraction	.#	.#	en	87.65	87.6
+roundingFraction	Max Fraction	.#	.#	en	8.765	8.8
+roundingFraction	Max Fraction	.#	.#	en	0.8765	0.9
+roundingFraction	Max Fraction	.#	.#	en	0.08765	0.1
+roundingFraction	Max Fraction	.#	.#	en	0.008765	0
+roundingFraction	Max Fraction	.#	.#	en	0	0
+roundingFraction	Min/Max Fraction	.0##	.0##	en	87650	87,650.0
+roundingFraction	Min/Max Fraction	.0##	.0##	en	8765	8,765.0
+roundingFraction	Min/Max Fraction	.0##	.0##	en	876.5	876.5
+roundingFraction	Min/Max Fraction	.0##	.0##	en	87.65	87.65
+roundingFraction	Min/Max Fraction	.0##	.0##	en	8.765	8.765
+roundingFraction	Min/Max Fraction	.0##	.0##	en	0.8765	0.876
+roundingFraction	Min/Max Fraction	.0##	.0##	en	0.08765	0.088
+roundingFraction	Min/Max Fraction	.0##	.0##	en	0.008765	0.009
+roundingFraction	Min/Max Fraction	.0##	.0##	en	0	0.0
+roundingFraction	Hide If Whole A	.00/w	.00/w	en	1.2	1.20
+roundingFraction	Hide If Whole B	.00/w	.00/w	en	1	1
+roundingFraction	Hide If Whole with Rounding Mode A (ICU-21881)	.00/w rounding-mode-floor	.00/w rounding-mode-floor	en	3.009	3
+roundingFraction	Hide If Whole with Rounding Mode B (ICU-21881)	.00/w rounding-mode-half-up	.00/w rounding-mode-half-up	en	3.001	3
+roundingFigures	Fixed Significant	@@@	@@@	en	-98	-98.0
+roundingFigures	Fixed Significant Rounding	@@@	@@@	en	-98.7654321	-98.8
+roundingFigures	Fixed Significant at rounding boundary	@@@	@@@	en	9.999	10.0
+roundingFigures	Fixed Significant Zero	@@@	@@@	en	0	0.00
+roundingFigures	Min Significant	@@*	@@+	en	-9	-9.0
+roundingFigures	Max Significant	@###	@###	en	98.7654321	98.77
+roundingFigures	Min/Max Significant	@@@#	@@@#	en	9.99999	10.0
+roundingFigures	Fixed Significant on zero with lots of integer width	@ integer-width/+000	@ 000	en	0	000
+roundingFigures	Fixed Significant on zero with zero integer width	@ integer-width/*	@ integer-width/+	en	0	0
+roundingFractionFigures	Basic Significant	@#	@#	en	87650	88,000
+roundingFractionFigures	Basic Significant	@#	@#	en	8765	8,800
+roundingFractionFigures	Basic Significant	@#	@#	en	876.5	880
+roundingFractionFigures	Basic Significant	@#	@#	en	87.65	88
+roundingFractionFigures	Basic Significant	@#	@#	en	8.765	8.8
+roundingFractionFigures	Basic Significant	@#	@#	en	0.8765	0.88
+roundingFractionFigures	Basic Significant	@#	@#	en	0.08765	0.088
+roundingFractionFigures	Basic Significant	@#	@#	en	0.008765	0.0088
+roundingFractionFigures	Basic Significant	@#	@#	en	0	0
+roundingFractionFigures	FracSig minMaxFrac minSig	.0#/@@@*	.0#/@@@+	en	87650	87,650.0
+roundingFractionFigures	FracSig minMaxFrac minSig	.0#/@@@*	.0#/@@@+	en	8765	8,765.0
+roundingFractionFigures	FracSig minMaxFrac minSig	.0#/@@@*	.0#/@@@+	en	876.5	876.5
+roundingFractionFigures	FracSig minMaxFrac minSig	.0#/@@@*	.0#/@@@+	en	87.65	87.65
+roundingFractionFigures	FracSig minMaxFrac minSig	.0#/@@@*	.0#/@@@+	en	8.765	8.76
+roundingFractionFigures	FracSig minMaxFrac minSig	.0#/@@@*	.0#/@@@+	en	0.8765	0.876
+roundingFractionFigures	FracSig minMaxFrac minSig	.0#/@@@*	.0#/@@@+	en	0.08765	0.0876
+roundingFractionFigures	FracSig minMaxFrac minSig	.0#/@@@*	.0#/@@@+	en	0.008765	0.00876
+roundingFractionFigures	FracSig minMaxFrac minSig	.0#/@@@*	.0#/@@@+	en	0	0.0
+roundingFractionFigures	FracSig minMaxFrac maxSig A	.0##/@#	.0##/@#	en	87650	88,000.0
+roundingFractionFigures	FracSig minMaxFrac maxSig A	.0##/@#	.0##/@#	en	8765	8,800.0
+roundingFractionFigures	FracSig minMaxFrac maxSig A	.0##/@#	.0##/@#	en	876.5	880.0
+roundingFractionFigures	FracSig minMaxFrac maxSig A	.0##/@#	.0##/@#	en	87.65	88.0
+roundingFractionFigures	FracSig minMaxFrac maxSig A	.0##/@#	.0##/@#	en	8.765	8.8
+roundingFractionFigures	FracSig minMaxFrac maxSig A	.0##/@#	.0##/@#	en	0.8765	0.88
+roundingFractionFigures	FracSig minMaxFrac maxSig A	.0##/@#	.0##/@#	en	0.08765	0.088
+roundingFractionFigures	FracSig minMaxFrac maxSig A	.0##/@#	.0##/@#	en	0.008765	0.009
+roundingFractionFigures	FracSig minMaxFrac maxSig A	.0##/@#	.0##/@#	en	0	0.0
+roundingFractionFigures	FracSig minMaxFrac maxSig B	.00/@#	.00/@#	en	87650	88,000.00
+roundingFractionFigures	FracSig minMaxFrac maxSig B	.00/@#	.00/@#	en	8765	8,800.00
+roundingFractionFigures	FracSig minMaxFrac maxSig B	.00/@#	.00/@#	en	876.5	880.00
+roundingFractionFigures	FracSig minMaxFrac maxSig B	.00/@#	.00/@#	en	87.65	88.00
+roundingFractionFigures	FracSig minMaxFrac maxSig B	.00/@#	.00/@#	en	8.765	8.80
+roundingFractionFigures	FracSig minMaxFrac maxSig B	.00/@#	.00/@#	en	0.8765	0.88
+roundingFractionFigures	FracSig minMaxFrac maxSig B	.00/@#	.00/@#	en	0.08765	0.09
+roundingFractionFigures	FracSig minMaxFrac maxSig B	.00/@#	.00/@#	en	0.008765	0.01
+roundingFractionFigures	FracSig minMaxFrac maxSig B	.00/@#	.00/@#	en	0	0.00
+roundingFractionFigures	FracSig with trailing zeros A	.00/@@@*	.00/@@@+	en	0.1	0.10
+roundingFractionFigures	FracSig with trailing zeros B	.00/@@@*	.00/@@@+	en	0.0999999	0.10
+roundingFractionFigures	FracSig withSignificantDigits RELAXED	precision-integer/@#r	./@#r	en	87650	87,650
+roundingFractionFigures	FracSig withSignificantDigits RELAXED	precision-integer/@#r	./@#r	en	8765	8,765
+roundingFractionFigures	FracSig withSignificantDigits RELAXED	precision-integer/@#r	./@#r	en	876.5	876
+roundingFractionFigures	FracSig withSignificantDigits RELAXED	precision-integer/@#r	./@#r	en	87.65	88
+roundingFractionFigures	FracSig withSignificantDigits RELAXED	precision-integer/@#r	./@#r	en	8.765	8.8
+roundingFractionFigures	FracSig withSignificantDigits RELAXED	precision-integer/@#r	./@#r	en	0.8765	0.88
+roundingFractionFigures	FracSig withSignificantDigits RELAXED	precision-integer/@#r	./@#r	en	0.08765	0.088
+roundingFractionFigures	FracSig withSignificantDigits RELAXED	precision-integer/@#r	./@#r	en	0.008765	0.0088
+roundingFractionFigures	FracSig withSignificantDigits RELAXED	precision-integer/@#r	./@#r	en	0	0
+roundingFractionFigures	FracSig withSignificantDigits STRICT	precision-integer/@#s	./@#s	en	87650	88,000
+roundingFractionFigures	FracSig withSignificantDigits STRICT	precision-integer/@#s	./@#s	en	8765	8,800
+roundingFractionFigures	FracSig withSignificantDigits STRICT	precision-integer/@#s	./@#s	en	876.5	880
+roundingFractionFigures	FracSig withSignificantDigits STRICT	precision-integer/@#s	./@#s	en	87.65	88
+roundingFractionFigures	FracSig withSignificantDigits STRICT	precision-integer/@#s	./@#s	en	8.765	9
+roundingFractionFigures	FracSig withSignificantDigits STRICT	precision-integer/@#s	./@#s	en	0.8765	1
+roundingFractionFigures	FracSig withSignificantDigits STRICT	precision-integer/@#s	./@#s	en	0.08765	0
+roundingFractionFigures	FracSig withSignificantDigits STRICT	precision-integer/@#s	./@#s	en	0.008765	0
+roundingFractionFigures	FracSig withSignificantDigits STRICT	precision-integer/@#s	./@#s	en	0	0
+roundingFractionFigures	FracSig withSignificantDigits Trailing Zeros RELAXED	.0/@@@r	.0/@@@r	en	1	1.00
+roundingFractionFigures	FracSig withSignificantDigits Trailing Zeros STRICT	.0/@@@s	.0/@@@s	en	1	1.0
+roundingFractionFigures	FracSig withSignificantDigits at rounding boundary	precision-integer/@@@s	./@@@s	en	9.99	10
+roundingFractionFigures	FracSig with Trailing Zero Display	.00/@@@*/w	.00/@@@+/w	en	1	1
+roundingOther	Rounding None	precision-unlimited	.+	en	87650	87,650
+roundingOther	Rounding None	precision-unlimited	.+	en	8765	8,765
+roundingOther	Rounding None	precision-unlimited	.+	en	876.5	876.5
+roundingOther	Rounding None	precision-unlimited	.+	en	87.65	87.65
+roundingOther	Rounding None	precision-unlimited	.+	en	8.765	8.765
+roundingOther	Rounding None	precision-unlimited	.+	en	0.8765	0.8765
+roundingOther	Rounding None	precision-unlimited	.+	en	0.08765	0.08765
+roundingOther	Rounding None	precision-unlimited	.+	en	0.008765	0.008765
+roundingOther	Rounding None	precision-unlimited	.+	en	0	0
+roundingOther	Increment	precision-increment/0.5	precision-increment/0.5	en	87650	87,650.0
+roundingOther	Increment	precision-increment/0.5	precision-increment/0.5	en	8765	8,765.0
+roundingOther	Increment	precision-increment/0.5	precision-increment/0.5	en	876.5	876.5
+roundingOther	Increment	precision-increment/0.5	precision-increment/0.5	en	87.65	87.5
+roundingOther	Increment	precision-increment/0.5	precision-increment/0.5	en	8.765	9.0
+roundingOther	Increment	precision-increment/0.5	precision-increment/0.5	en	0.8765	1.0
+roundingOther	Increment	precision-increment/0.5	precision-increment/0.5	en	0.08765	0.0
+roundingOther	Increment	precision-increment/0.5	precision-increment/0.5	en	0.008765	0.0
+roundingOther	Increment	precision-increment/0.5	precision-increment/0.5	en	0	0.0
+roundingOther	Increment with Min Fraction	precision-increment/0.50	precision-increment/0.50	en	87650	87,650.00
+roundingOther	Increment with Min Fraction	precision-increment/0.50	precision-increment/0.50	en	8765	8,765.00
+roundingOther	Increment with Min Fraction	precision-increment/0.50	precision-increment/0.50	en	876.5	876.50
+roundingOther	Increment with Min Fraction	precision-increment/0.50	precision-increment/0.50	en	87.65	87.50
+roundingOther	Increment with Min Fraction	precision-increment/0.50	precision-increment/0.50	en	8.765	9.00
+roundingOther	Increment with Min Fraction	precision-increment/0.50	precision-increment/0.50	en	0.8765	1.00
+roundingOther	Increment with Min Fraction	precision-increment/0.50	precision-increment/0.50	en	0.08765	0.00
+roundingOther	Increment with Min Fraction	precision-increment/0.50	precision-increment/0.50	en	0.008765	0.00
+roundingOther	Increment with Min Fraction	precision-increment/0.50	precision-increment/0.50	en	0	0.00
+roundingOther	Strange Increment	precision-increment/3.140	precision-increment/3.140	en	87650	87,649.960
+roundingOther	Strange Increment	precision-increment/3.140	precision-increment/3.140	en	8765	8,763.740
+roundingOther	Strange Increment	precision-increment/3.140	precision-increment/3.140	en	876.5	876.060
+roundingOther	Strange Increment	precision-increment/3.140	precision-increment/3.140	en	87.65	87.920
+roundingOther	Strange Increment	precision-increment/3.140	precision-increment/3.140	en	8.765	9.420
+roundingOther	Strange Increment	precision-increment/3.140	precision-increment/3.140	en	0.8765	0.000
+roundingOther	Strange Increment	precision-increment/3.140	precision-increment/3.140	en	0.08765	0.000
+roundingOther	Strange Increment	precision-increment/3.140	precision-increment/3.140	en	0.008765	0.000
+roundingOther	Strange Increment	precision-increment/3.140	precision-increment/3.140	en	0	0.000
+roundingOther	Medium nickel increment with rounding mode ceiling (ICU-21668)	precision-increment/50 rounding-mode-ceiling	precision-increment/50 rounding-mode-ceiling	en	87650	87,650
+roundingOther	Medium nickel increment with rounding mode ceiling (ICU-21668)	precision-increment/50 rounding-mode-ceiling	precision-increment/50 rounding-mode-ceiling	en	8765	8,800
+roundingOther	Medium nickel increment with rounding mode ceiling (ICU-21668)	precision-increment/50 rounding-mode-ceiling	precision-increment/50 rounding-mode-ceiling	en	876.5	900
+roundingOther	Medium nickel increment with rounding mode ceiling (ICU-21668)	precision-increment/50 rounding-mode-ceiling	precision-increment/50 rounding-mode-ceiling	en	87.65	100
+roundingOther	Medium nickel increment with rounding mode ceiling (ICU-21668)	precision-increment/50 rounding-mode-ceiling	precision-increment/50 rounding-mode-ceiling	en	8.765	50
+roundingOther	Medium nickel increment with rounding mode ceiling (ICU-21668)	precision-increment/50 rounding-mode-ceiling	precision-increment/50 rounding-mode-ceiling	en	0.8765	50
+roundingOther	Medium nickel increment with rounding mode ceiling (ICU-21668)	precision-increment/50 rounding-mode-ceiling	precision-increment/50 rounding-mode-ceiling	en	0.08765	50
+roundingOther	Medium nickel increment with rounding mode ceiling (ICU-21668)	precision-increment/50 rounding-mode-ceiling	precision-increment/50 rounding-mode-ceiling	en	0.008765	50
+roundingOther	Medium nickel increment with rounding mode ceiling (ICU-21668)	precision-increment/50 rounding-mode-ceiling	precision-increment/50 rounding-mode-ceiling	en	0	0
+roundingOther	Large nickel increment with rounding mode up (ICU-21668)	precision-increment/5000 rounding-mode-up	precision-increment/5000 rounding-mode-up	en	87650	90,000
+roundingOther	Large nickel increment with rounding mode up (ICU-21668)	precision-increment/5000 rounding-mode-up	precision-increment/5000 rounding-mode-up	en	8765	10,000
+roundingOther	Large nickel increment with rounding mode up (ICU-21668)	precision-increment/5000 rounding-mode-up	precision-increment/5000 rounding-mode-up	en	876.5	5,000
+roundingOther	Large nickel increment with rounding mode up (ICU-21668)	precision-increment/5000 rounding-mode-up	precision-increment/5000 rounding-mode-up	en	87.65	5,000
+roundingOther	Large nickel increment with rounding mode up (ICU-21668)	precision-increment/5000 rounding-mode-up	precision-increment/5000 rounding-mode-up	en	8.765	5,000
+roundingOther	Large nickel increment with rounding mode up (ICU-21668)	precision-increment/5000 rounding-mode-up	precision-increment/5000 rounding-mode-up	en	0.8765	5,000
+roundingOther	Large nickel increment with rounding mode up (ICU-21668)	precision-increment/5000 rounding-mode-up	precision-increment/5000 rounding-mode-up	en	0.08765	5,000
+roundingOther	Large nickel increment with rounding mode up (ICU-21668)	precision-increment/5000 rounding-mode-up	precision-increment/5000 rounding-mode-up	en	0.008765	5,000
+roundingOther	Large nickel increment with rounding mode up (ICU-21668)	precision-increment/5000 rounding-mode-up	precision-increment/5000 rounding-mode-up	en	0	0
+roundingOther	Large dime increment with rounding mode up (ICU-21668)	precision-increment/10000 rounding-mode-up	precision-increment/10000 rounding-mode-up	en	87650	90,000
+roundingOther	Large dime increment with rounding mode up (ICU-21668)	precision-increment/10000 rounding-mode-up	precision-increment/10000 rounding-mode-up	en	8765	10,000
+roundingOther	Large dime increment with rounding mode up (ICU-21668)	precision-increment/10000 rounding-mode-up	precision-increment/10000 rounding-mode-up	en	876.5	10,000
+roundingOther	Large dime increment with rounding mode up (ICU-21668)	precision-increment/10000 rounding-mode-up	precision-increment/10000 rounding-mode-up	en	87.65	10,000
+roundingOther	Large dime increment with rounding mode up (ICU-21668)	precision-increment/10000 rounding-mode-up	precision-increment/10000 rounding-mode-up	en	8.765	10,000
+roundingOther	Large dime increment with rounding mode up (ICU-21668)	precision-increment/10000 rounding-mode-up	precision-increment/10000 rounding-mode-up	en	0.8765	10,000
+roundingOther	Large dime increment with rounding mode up (ICU-21668)	precision-increment/10000 rounding-mode-up	precision-increment/10000 rounding-mode-up	en	0.08765	10,000
+roundingOther	Large dime increment with rounding mode up (ICU-21668)	precision-increment/10000 rounding-mode-up	precision-increment/10000 rounding-mode-up	en	0.008765	10,000
+roundingOther	Large dime increment with rounding mode up (ICU-21668)	precision-increment/10000 rounding-mode-up	precision-increment/10000 rounding-mode-up	en	0	0
+roundingOther	Large non-nickel increment with rounding mode up (ICU-21668)	precision-increment/15000 rounding-mode-up	precision-increment/15000 rounding-mode-up	en	87650	90,000
+roundingOther	Large non-nickel increment with rounding mode up (ICU-21668)	precision-increment/15000 rounding-mode-up	precision-increment/15000 rounding-mode-up	en	8765	15,000
+roundingOther	Large non-nickel increment with rounding mode up (ICU-21668)	precision-increment/15000 rounding-mode-up	precision-increment/15000 rounding-mode-up	en	876.5	15,000
+roundingOther	Large non-nickel increment with rounding mode up (ICU-21668)	precision-increment/15000 rounding-mode-up	precision-increment/15000 rounding-mode-up	en	87.65	15,000
+roundingOther	Large non-nickel increment with rounding mode up (ICU-21668)	precision-increment/15000 rounding-mode-up	precision-increment/15000 rounding-mode-up	en	8.765	15,000
+roundingOther	Large non-nickel increment with rounding mode up (ICU-21668)	precision-increment/15000 rounding-mode-up	precision-increment/15000 rounding-mode-up	en	0.8765	15,000
+roundingOther	Large non-nickel increment with rounding mode up (ICU-21668)	precision-increment/15000 rounding-mode-up	precision-increment/15000 rounding-mode-up	en	0.08765	15,000
+roundingOther	Large non-nickel increment with rounding mode up (ICU-21668)	precision-increment/15000 rounding-mode-up	precision-increment/15000 rounding-mode-up	en	0.008765	15,000
+roundingOther	Large non-nickel increment with rounding mode up (ICU-21668)	precision-increment/15000 rounding-mode-up	precision-increment/15000 rounding-mode-up	en	0	0
+roundingOther	Increment Resolving to Power of 10	precision-increment/0.010	precision-increment/0.010	en	87650	87,650.000
+roundingOther	Increment Resolving to Power of 10	precision-increment/0.010	precision-increment/0.010	en	8765	8,765.000
+roundingOther	Increment Resolving to Power of 10	precision-increment/0.010	precision-increment/0.010	en	876.5	876.500
+roundingOther	Increment Resolving to Power of 10	precision-increment/0.010	precision-increment/0.010	en	87.65	87.650
+roundingOther	Increment Resolving to Power of 10	precision-increment/0.010	precision-increment/0.010	en	8.765	8.760
+roundingOther	Increment Resolving to Power of 10	precision-increment/0.010	precision-increment/0.010	en	0.8765	0.880
+roundingOther	Increment Resolving to Power of 10	precision-increment/0.010	precision-increment/0.010	en	0.08765	0.090
+roundingOther	Increment Resolving to Power of 10	precision-increment/0.010	precision-increment/0.010	en	0.008765	0.010
+roundingOther	Increment Resolving to Power of 10	precision-increment/0.010	precision-increment/0.010	en	0	0.000
+roundingOther	Integer increment with trailing zeros (ICU-21654)	precision-increment/50	precision-increment/50	en	87650	87,650
+roundingOther	Integer increment with trailing zeros (ICU-21654)	precision-increment/50	precision-increment/50	en	8765	8,750
+roundingOther	Integer increment with trailing zeros (ICU-21654)	precision-increment/50	precision-increment/50	en	876.5	900
+roundingOther	Integer increment with trailing zeros (ICU-21654)	precision-increment/50	precision-increment/50	en	87.65	100
+roundingOther	Integer increment with trailing zeros (ICU-21654)	precision-increment/50	precision-increment/50	en	8.765	0
+roundingOther	Integer increment with trailing zeros (ICU-21654)	precision-increment/50	precision-increment/50	en	0.8765	0
+roundingOther	Integer increment with trailing zeros (ICU-21654)	precision-increment/50	precision-increment/50	en	0.08765	0
+roundingOther	Integer increment with trailing zeros (ICU-21654)	precision-increment/50	precision-increment/50	en	0.008765	0
+roundingOther	Integer increment with trailing zeros (ICU-21654)	precision-increment/50	precision-increment/50	en	0	0
+roundingOther	Integer increment with minFraction (ICU-21654)	precision-increment/5.0	precision-increment/5.0	en	87650	87,650.0
+roundingOther	Integer increment with minFraction (ICU-21654)	precision-increment/5.0	precision-increment/5.0	en	8765	8,765.0
+roundingOther	Integer increment with minFraction (ICU-21654)	precision-increment/5.0	precision-increment/5.0	en	876.5	875.0
+roundingOther	Integer increment with minFraction (ICU-21654)	precision-increment/5.0	precision-increment/5.0	en	87.65	90.0
+roundingOther	Integer increment with minFraction (ICU-21654)	precision-increment/5.0	precision-increment/5.0	en	8.765	10.0
+roundingOther	Integer increment with minFraction (ICU-21654)	precision-increment/5.0	precision-increment/5.0	en	0.8765	0.0
+roundingOther	Integer increment with minFraction (ICU-21654)	precision-increment/5.0	precision-increment/5.0	en	0.08765	0.0
+roundingOther	Integer increment with minFraction (ICU-21654)	precision-increment/5.0	precision-increment/5.0	en	0.008765	0.0
+roundingOther	Integer increment with minFraction (ICU-21654)	precision-increment/5.0	precision-increment/5.0	en	0	0.0
+roundingOther	Large integer increment	precision-increment/24000000000000000000000	precision-increment/24000000000000000000000	en	3.1e22	24,000,000,000,000,000,000,000
+roundingOther	Quarter rounding	precision-increment/250	precision-increment/250	en	700	750
+roundingOther	ECMA-402 limit	precision-increment/.00000000000000000020	precision-increment/.00000000000000000020	en	333e-20	0.00000000000000000340
+roundingOther	ECMA-402 limit with increment = 1	precision-increment/.00000000000000000001	precision-increment/.00000000000000000001	en	4321e-21	0.00000000000000000432
+roundingOther	Currency Standard	currency/CZK precision-currency-standard	currency/CZK precision-currency-standard	en	87650	CZK 87,650.00
+roundingOther	Currency Standard	currency/CZK precision-currency-standard	currency/CZK precision-currency-standard	en	8765	CZK 8,765.00
+roundingOther	Currency Standard	currency/CZK precision-currency-standard	currency/CZK precision-currency-standard	en	876.5	CZK 876.50
+roundingOther	Currency Standard	currency/CZK precision-currency-standard	currency/CZK precision-currency-standard	en	87.65	CZK 87.65
+roundingOther	Currency Standard	currency/CZK precision-currency-standard	currency/CZK precision-currency-standard	en	8.765	CZK 8.76
+roundingOther	Currency Standard	currency/CZK precision-currency-standard	currency/CZK precision-currency-standard	en	0.8765	CZK 0.88
+roundingOther	Currency Standard	currency/CZK precision-currency-standard	currency/CZK precision-currency-standard	en	0.08765	CZK 0.09
+roundingOther	Currency Standard	currency/CZK precision-currency-standard	currency/CZK precision-currency-standard	en	0.008765	CZK 0.01
+roundingOther	Currency Standard	currency/CZK precision-currency-standard	currency/CZK precision-currency-standard	en	0	CZK 0.00
+roundingOther	Currency Cash	currency/CZK precision-currency-cash	currency/CZK precision-currency-cash	en	87650	CZK 87,650
+roundingOther	Currency Cash	currency/CZK precision-currency-cash	currency/CZK precision-currency-cash	en	8765	CZK 8,765
+roundingOther	Currency Cash	currency/CZK precision-currency-cash	currency/CZK precision-currency-cash	en	876.5	CZK 876
+roundingOther	Currency Cash	currency/CZK precision-currency-cash	currency/CZK precision-currency-cash	en	87.65	CZK 88
+roundingOther	Currency Cash	currency/CZK precision-currency-cash	currency/CZK precision-currency-cash	en	8.765	CZK 9
+roundingOther	Currency Cash	currency/CZK precision-currency-cash	currency/CZK precision-currency-cash	en	0.8765	CZK 1
+roundingOther	Currency Cash	currency/CZK precision-currency-cash	currency/CZK precision-currency-cash	en	0.08765	CZK 0
+roundingOther	Currency Cash	currency/CZK precision-currency-cash	currency/CZK precision-currency-cash	en	0.008765	CZK 0
+roundingOther	Currency Cash	currency/CZK precision-currency-cash	currency/CZK precision-currency-cash	en	0	CZK 0
+roundingOther	Currency Standard with Trailing Zero Display	currency/CZK precision-currency-standard/w	currency/CZK precision-currency-standard/w	en	87650	CZK 87,650
+roundingOther	Currency Standard with Trailing Zero Display	currency/CZK precision-currency-standard/w	currency/CZK precision-currency-standard/w	en	8765	CZK 8,765
+roundingOther	Currency Standard with Trailing Zero Display	currency/CZK precision-currency-standard/w	currency/CZK precision-currency-standard/w	en	876.5	CZK 876.50
+roundingOther	Currency Standard with Trailing Zero Display	currency/CZK precision-currency-standard/w	currency/CZK precision-currency-standard/w	en	87.65	CZK 87.65
+roundingOther	Currency Standard with Trailing Zero Display	currency/CZK precision-currency-standard/w	currency/CZK precision-currency-standard/w	en	8.765	CZK 8.76
+roundingOther	Currency Standard with Trailing Zero Display	currency/CZK precision-currency-standard/w	currency/CZK precision-currency-standard/w	en	0.8765	CZK 0.88
+roundingOther	Currency Standard with Trailing Zero Display	currency/CZK precision-currency-standard/w	currency/CZK precision-currency-standard/w	en	0.08765	CZK 0.09
+roundingOther	Currency Standard with Trailing Zero Display	currency/CZK precision-currency-standard/w	currency/CZK precision-currency-standard/w	en	0.008765	CZK 0.01
+roundingOther	Currency Standard with Trailing Zero Display	currency/CZK precision-currency-standard/w	currency/CZK precision-currency-standard/w	en	0	CZK 0
+roundingOther	Currency Cash with Nickel Rounding	currency/CAD precision-currency-cash	currency/CAD precision-currency-cash	en	87650	CA$87,650.00
+roundingOther	Currency Cash with Nickel Rounding	currency/CAD precision-currency-cash	currency/CAD precision-currency-cash	en	8765	CA$8,765.00
+roundingOther	Currency Cash with Nickel Rounding	currency/CAD precision-currency-cash	currency/CAD precision-currency-cash	en	876.5	CA$876.50
+roundingOther	Currency Cash with Nickel Rounding	currency/CAD precision-currency-cash	currency/CAD precision-currency-cash	en	87.65	CA$87.65
+roundingOther	Currency Cash with Nickel Rounding	currency/CAD precision-currency-cash	currency/CAD precision-currency-cash	en	8.765	CA$8.75
+roundingOther	Currency Cash with Nickel Rounding	currency/CAD precision-currency-cash	currency/CAD precision-currency-cash	en	0.8765	CA$0.90
+roundingOther	Currency Cash with Nickel Rounding	currency/CAD precision-currency-cash	currency/CAD precision-currency-cash	en	0.08765	CA$0.10
+roundingOther	Currency Cash with Nickel Rounding	currency/CAD precision-currency-cash	currency/CAD precision-currency-cash	en	0.008765	CA$0.00
+roundingOther	Currency Cash with Nickel Rounding	currency/CAD precision-currency-cash	currency/CAD precision-currency-cash	en	0	CA$0.00
+roundingOther	Currency not in top-level fluent chain	precision-integer	.	en	87650	87,650
+roundingOther	Currency not in top-level fluent chain	precision-integer	.	en	8765	8,765
+roundingOther	Currency not in top-level fluent chain	precision-integer	.	en	876.5	876
+roundingOther	Currency not in top-level fluent chain	precision-integer	.	en	87.65	88
+roundingOther	Currency not in top-level fluent chain	precision-integer	.	en	8.765	9
+roundingOther	Currency not in top-level fluent chain	precision-integer	.	en	0.8765	1
+roundingOther	Currency not in top-level fluent chain	precision-integer	.	en	0.08765	0
+roundingOther	Currency not in top-level fluent chain	precision-integer	.	en	0.008765	0
+roundingOther	Currency not in top-level fluent chain	precision-integer	.	en	0	0
+roundingOther	Rounding Mode CEILING	precision-integer rounding-mode-ceiling	. rounding-mode-ceiling	en	87650	87,650
+roundingOther	Rounding Mode CEILING	precision-integer rounding-mode-ceiling	. rounding-mode-ceiling	en	8765	8,765
+roundingOther	Rounding Mode CEILING	precision-integer rounding-mode-ceiling	. rounding-mode-ceiling	en	876.5	877
+roundingOther	Rounding Mode CEILING	precision-integer rounding-mode-ceiling	. rounding-mode-ceiling	en	87.65	88
+roundingOther	Rounding Mode CEILING	precision-integer rounding-mode-ceiling	. rounding-mode-ceiling	en	8.765	9
+roundingOther	Rounding Mode CEILING	precision-integer rounding-mode-ceiling	. rounding-mode-ceiling	en	0.8765	1
+roundingOther	Rounding Mode CEILING	precision-integer rounding-mode-ceiling	. rounding-mode-ceiling	en	0.08765	1
+roundingOther	Rounding Mode CEILING	precision-integer rounding-mode-ceiling	. rounding-mode-ceiling	en	0.008765	1
+roundingOther	Rounding Mode CEILING	precision-integer rounding-mode-ceiling	. rounding-mode-ceiling	en	0	0
+grouping	Western Grouping	group-auto		en	87650000	87,650,000
+grouping	Western Grouping	group-auto		en	8765000	8,765,000
+grouping	Western Grouping	group-auto		en	876500	876,500
+grouping	Western Grouping	group-auto		en	87650	87,650
+grouping	Western Grouping	group-auto		en	8765	8,765
+grouping	Western Grouping	group-auto		en	876.5	876.5
+grouping	Western Grouping	group-auto		en	87.65	87.65
+grouping	Western Grouping	group-auto		en	8.765	8.765
+grouping	Western Grouping	group-auto		en	0	0
+grouping	Indic Grouping	group-auto		en-IN	87650000	8,76,50,000
+grouping	Indic Grouping	group-auto		en-IN	8765000	87,65,000
+grouping	Indic Grouping	group-auto		en-IN	876500	8,76,500
+grouping	Indic Grouping	group-auto		en-IN	87650	87,650
+grouping	Indic Grouping	group-auto		en-IN	8765	8,765
+grouping	Indic Grouping	group-auto		en-IN	876.5	876.5
+grouping	Indic Grouping	group-auto		en-IN	87.65	87.65
+grouping	Indic Grouping	group-auto		en-IN	8.765	8.765
+grouping	Indic Grouping	group-auto		en-IN	0	0
+grouping	Western Grouping, Min 2	group-min2	,?	en	87650000	87,650,000
+grouping	Western Grouping, Min 2	group-min2	,?	en	8765000	8,765,000
+grouping	Western Grouping, Min 2	group-min2	,?	en	876500	876,500
+grouping	Western Grouping, Min 2	group-min2	,?	en	87650	87,650
+grouping	Western Grouping, Min 2	group-min2	,?	en	8765	8765
+grouping	Western Grouping, Min 2	group-min2	,?	en	876.5	876.5
+grouping	Western Grouping, Min 2	group-min2	,?	en	87.65	87.65
+grouping	Western Grouping, Min 2	group-min2	,?	en	8.765	8.765
+grouping	Western Grouping, Min 2	group-min2	,?	en	0	0
+grouping	Indic Grouping, Min 2	group-min2	,?	en-IN	87650000	8,76,50,000
+grouping	Indic Grouping, Min 2	group-min2	,?	en-IN	8765000	87,65,000
+grouping	Indic Grouping, Min 2	group-min2	,?	en-IN	876500	8,76,500
+grouping	Indic Grouping, Min 2	group-min2	,?	en-IN	87650	87,650
+grouping	Indic Grouping, Min 2	group-min2	,?	en-IN	8765	8765
+grouping	Indic Grouping, Min 2	group-min2	,?	en-IN	876.5	876.5
+grouping	Indic Grouping, Min 2	group-min2	,?	en-IN	87.65	87.65
+grouping	Indic Grouping, Min 2	group-min2	,?	en-IN	8.765	8.765
+grouping	Indic Grouping, Min 2	group-min2	,?	en-IN	0	0
+grouping	No Grouping	group-off	,_	en-IN	87650000	87650000
+grouping	No Grouping	group-off	,_	en-IN	8765000	8765000
+grouping	No Grouping	group-off	,_	en-IN	876500	876500
+grouping	No Grouping	group-off	,_	en-IN	87650	87650
+grouping	No Grouping	group-off	,_	en-IN	8765	8765
+grouping	No Grouping	group-off	,_	en-IN	876.5	876.5
+grouping	No Grouping	group-off	,_	en-IN	87.65	87.65
+grouping	No Grouping	group-off	,_	en-IN	8.765	8.765
+grouping	No Grouping	group-off	,_	en-IN	0	0
+grouping	Indic locale with THOUSANDS grouping	group-thousands	group-thousands	en-IN	87650000	87,650,000
+grouping	Indic locale with THOUSANDS grouping	group-thousands	group-thousands	en-IN	8765000	8,765,000
+grouping	Indic locale with THOUSANDS grouping	group-thousands	group-thousands	en-IN	876500	876,500
+grouping	Indic locale with THOUSANDS grouping	group-thousands	group-thousands	en-IN	87650	87,650
+grouping	Indic locale with THOUSANDS grouping	group-thousands	group-thousands	en-IN	8765	8,765
+grouping	Indic locale with THOUSANDS grouping	group-thousands	group-thousands	en-IN	876.5	876.5
+grouping	Indic locale with THOUSANDS grouping	group-thousands	group-thousands	en-IN	87.65	87.65
+grouping	Indic locale with THOUSANDS grouping	group-thousands	group-thousands	en-IN	8.765	8.765
+grouping	Indic locale with THOUSANDS grouping	group-thousands	group-thousands	en-IN	0	0
+grouping	Polish Grouping	group-auto		pl	87650000	87 650 000
+grouping	Polish Grouping	group-auto		pl	8765000	8 765 000
+grouping	Polish Grouping	group-auto		pl	876500	876 500
+grouping	Polish Grouping	group-auto		pl	87650	87 650
+grouping	Polish Grouping	group-auto		pl	8765	8765
+grouping	Polish Grouping	group-auto		pl	876.5	876,5
+grouping	Polish Grouping	group-auto		pl	87.65	87,65
+grouping	Polish Grouping	group-auto		pl	8.765	8,765
+grouping	Polish Grouping	group-auto		pl	0	0
+grouping	Polish Grouping, Min 2	group-min2	,?	pl	87650000	87 650 000
+grouping	Polish Grouping, Min 2	group-min2	,?	pl	8765000	8 765 000
+grouping	Polish Grouping, Min 2	group-min2	,?	pl	876500	876 500
+grouping	Polish Grouping, Min 2	group-min2	,?	pl	87650	87 650
+grouping	Polish Grouping, Min 2	group-min2	,?	pl	8765	8765
+grouping	Polish Grouping, Min 2	group-min2	,?	pl	876.5	876,5
+grouping	Polish Grouping, Min 2	group-min2	,?	pl	87.65	87,65
+grouping	Polish Grouping, Min 2	group-min2	,?	pl	8.765	8,765
+grouping	Polish Grouping, Min 2	group-min2	,?	pl	0	0
+grouping	Polish Grouping, Always	group-on-aligned	,!	pl	87650000	87 650 000
+grouping	Polish Grouping, Always	group-on-aligned	,!	pl	8765000	8 765 000
+grouping	Polish Grouping, Always	group-on-aligned	,!	pl	876500	876 500
+grouping	Polish Grouping, Always	group-on-aligned	,!	pl	87650	87 650
+grouping	Polish Grouping, Always	group-on-aligned	,!	pl	8765	8 765
+grouping	Polish Grouping, Always	group-on-aligned	,!	pl	876.5	876,5
+grouping	Polish Grouping, Always	group-on-aligned	,!	pl	87.65	87,65
+grouping	Polish Grouping, Always	group-on-aligned	,!	pl	8.765	8,765
+grouping	Polish Grouping, Always	group-on-aligned	,!	pl	0	0
+grouping	en_US_POSIX Currency Grouping	currency/USD group-auto	currency/USD	en-US-POSIX	87650000	$ 87650000.00
+grouping	en_US_POSIX Currency Grouping	currency/USD group-auto	currency/USD	en-US-POSIX	8765000	$ 8765000.00
+grouping	en_US_POSIX Currency Grouping	currency/USD group-auto	currency/USD	en-US-POSIX	876500	$ 876500.00
+grouping	en_US_POSIX Currency Grouping	currency/USD group-auto	currency/USD	en-US-POSIX	87650	$ 87650.00
+grouping	en_US_POSIX Currency Grouping	currency/USD group-auto	currency/USD	en-US-POSIX	8765	$ 8765.00
+grouping	en_US_POSIX Currency Grouping	currency/USD group-auto	currency/USD	en-US-POSIX	876.5	$ 876.50
+grouping	en_US_POSIX Currency Grouping	currency/USD group-auto	currency/USD	en-US-POSIX	87.65	$ 87.65
+grouping	en_US_POSIX Currency Grouping	currency/USD group-auto	currency/USD	en-US-POSIX	8.765	$ 8.76
+grouping	en_US_POSIX Currency Grouping	currency/USD group-auto	currency/USD	en-US-POSIX	0	$ 0.00
+grouping	en_US_POSIX Currency Grouping, Always	currency/USD group-on-aligned	currency/USD ,!	en-US-POSIX	87650000	$ 87,650,000.00
+grouping	en_US_POSIX Currency Grouping, Always	currency/USD group-on-aligned	currency/USD ,!	en-US-POSIX	8765000	$ 8,765,000.00
+grouping	en_US_POSIX Currency Grouping, Always	currency/USD group-on-aligned	currency/USD ,!	en-US-POSIX	876500	$ 876,500.00
+grouping	en_US_POSIX Currency Grouping, Always	currency/USD group-on-aligned	currency/USD ,!	en-US-POSIX	87650	$ 87,650.00
+grouping	en_US_POSIX Currency Grouping, Always	currency/USD group-on-aligned	currency/USD ,!	en-US-POSIX	8765	$ 8,765.00
+grouping	en_US_POSIX Currency Grouping, Always	currency/USD group-on-aligned	currency/USD ,!	en-US-POSIX	876.5	$ 876.50
+grouping	en_US_POSIX Currency Grouping, Always	currency/USD group-on-aligned	currency/USD ,!	en-US-POSIX	87.65	$ 87.65
+grouping	en_US_POSIX Currency Grouping, Always	currency/USD group-on-aligned	currency/USD ,!	en-US-POSIX	8.765	$ 8.76
+grouping	en_US_POSIX Currency Grouping, Always	currency/USD group-on-aligned	currency/USD ,!	en-US-POSIX	0	$ 0.00
+integerWidth	Integer Width Default	integer-width/+0	0	en	87650	87,650
+integerWidth	Integer Width Default	integer-width/+0	0	en	8765	8,765
+integerWidth	Integer Width Default	integer-width/+0	0	en	876.5	876.5
+integerWidth	Integer Width Default	integer-width/+0	0	en	87.65	87.65
+integerWidth	Integer Width Default	integer-width/+0	0	en	8.765	8.765
+integerWidth	Integer Width Default	integer-width/+0	0	en	0.8765	0.8765
+integerWidth	Integer Width Default	integer-width/+0	0	en	0.08765	0.08765
+integerWidth	Integer Width Default	integer-width/+0	0	en	0.008765	0.008765
+integerWidth	Integer Width Default	integer-width/+0	0	en	0	0
+integerWidth	Integer Width Zero Fill 0	integer-width/*	integer-width/+	en	87650	87,650
+integerWidth	Integer Width Zero Fill 0	integer-width/*	integer-width/+	en	8765	8,765
+integerWidth	Integer Width Zero Fill 0	integer-width/*	integer-width/+	en	876.5	876.5
+integerWidth	Integer Width Zero Fill 0	integer-width/*	integer-width/+	en	87.65	87.65
+integerWidth	Integer Width Zero Fill 0	integer-width/*	integer-width/+	en	8.765	8.765
+integerWidth	Integer Width Zero Fill 0	integer-width/*	integer-width/+	en	0.8765	.8765
+integerWidth	Integer Width Zero Fill 0	integer-width/*	integer-width/+	en	0.08765	.08765
+integerWidth	Integer Width Zero Fill 0	integer-width/*	integer-width/+	en	0.008765	.008765
+integerWidth	Integer Width Zero Fill 0	integer-width/*	integer-width/+	en	0	0
+integerWidth	Integer Width Zero Fill 3	integer-width/+000	000	en	87650	87,650
+integerWidth	Integer Width Zero Fill 3	integer-width/+000	000	en	8765	8,765
+integerWidth	Integer Width Zero Fill 3	integer-width/+000	000	en	876.5	876.5
+integerWidth	Integer Width Zero Fill 3	integer-width/+000	000	en	87.65	087.65
+integerWidth	Integer Width Zero Fill 3	integer-width/+000	000	en	8.765	008.765
+integerWidth	Integer Width Zero Fill 3	integer-width/+000	000	en	0.8765	000.8765
+integerWidth	Integer Width Zero Fill 3	integer-width/+000	000	en	0.08765	000.08765
+integerWidth	Integer Width Zero Fill 3	integer-width/+000	000	en	0.008765	000.008765
+integerWidth	Integer Width Zero Fill 3	integer-width/+000	000	en	0	000
+integerWidth	Integer Width Max 3	integer-width/##0	integer-width/##0	en	87650	650
+integerWidth	Integer Width Max 3	integer-width/##0	integer-width/##0	en	8765	765
+integerWidth	Integer Width Max 3	integer-width/##0	integer-width/##0	en	876.5	876.5
+integerWidth	Integer Width Max 3	integer-width/##0	integer-width/##0	en	87.65	87.65
+integerWidth	Integer Width Max 3	integer-width/##0	integer-width/##0	en	8.765	8.765
+integerWidth	Integer Width Max 3	integer-width/##0	integer-width/##0	en	0.8765	0.8765
+integerWidth	Integer Width Max 3	integer-width/##0	integer-width/##0	en	0.08765	0.08765
+integerWidth	Integer Width Max 3	integer-width/##0	integer-width/##0	en	0.008765	0.008765
+integerWidth	Integer Width Max 3	integer-width/##0	integer-width/##0	en	0	0
+integerWidth	Integer Width Fixed 2	integer-width/00	integer-width/00	en	87650	50
+integerWidth	Integer Width Fixed 2	integer-width/00	integer-width/00	en	8765	65
+integerWidth	Integer Width Fixed 2	integer-width/00	integer-width/00	en	876.5	76.5
+integerWidth	Integer Width Fixed 2	integer-width/00	integer-width/00	en	87.65	87.65
+integerWidth	Integer Width Fixed 2	integer-width/00	integer-width/00	en	8.765	08.765
+integerWidth	Integer Width Fixed 2	integer-width/00	integer-width/00	en	0.8765	00.8765
+integerWidth	Integer Width Fixed 2	integer-width/00	integer-width/00	en	0.08765	00.08765
+integerWidth	Integer Width Fixed 2	integer-width/00	integer-width/00	en	0.008765	00.008765
+integerWidth	Integer Width Fixed 2	integer-width/00	integer-width/00	en	0	00
+integerWidth	Integer Width Compact	compact-short integer-width/000	compact-short integer-width/000	en	87650	088K
+integerWidth	Integer Width Compact	compact-short integer-width/000	compact-short integer-width/000	en	8765	008.8K
+integerWidth	Integer Width Compact	compact-short integer-width/000	compact-short integer-width/000	en	876.5	876
+integerWidth	Integer Width Compact	compact-short integer-width/000	compact-short integer-width/000	en	87.65	088
+integerWidth	Integer Width Compact	compact-short integer-width/000	compact-short integer-width/000	en	8.765	008.8
+integerWidth	Integer Width Compact	compact-short integer-width/000	compact-short integer-width/000	en	0.8765	000.88
+integerWidth	Integer Width Compact	compact-short integer-width/000	compact-short integer-width/000	en	0.08765	000.088
+integerWidth	Integer Width Compact	compact-short integer-width/000	compact-short integer-width/000	en	0.008765	000.0088
+integerWidth	Integer Width Compact	compact-short integer-width/000	compact-short integer-width/000	en	0	000
+integerWidth	Integer Width Scientific	scientific integer-width/000	scientific integer-width/000	en	87650	008.765E4
+integerWidth	Integer Width Scientific	scientific integer-width/000	scientific integer-width/000	en	8765	008.765E3
+integerWidth	Integer Width Scientific	scientific integer-width/000	scientific integer-width/000	en	876.5	008.765E2
+integerWidth	Integer Width Scientific	scientific integer-width/000	scientific integer-width/000	en	87.65	008.765E1
+integerWidth	Integer Width Scientific	scientific integer-width/000	scientific integer-width/000	en	8.765	008.765E0
+integerWidth	Integer Width Scientific	scientific integer-width/000	scientific integer-width/000	en	0.8765	008.765E-1
+integerWidth	Integer Width Scientific	scientific integer-width/000	scientific integer-width/000	en	0.08765	008.765E-2
+integerWidth	Integer Width Scientific	scientific integer-width/000	scientific integer-width/000	en	0.008765	008.765E-3
+integerWidth	Integer Width Scientific	scientific integer-width/000	scientific integer-width/000	en	0	000E0
+integerWidth	Integer Width Engineering	engineering integer-width/000	engineering integer-width/000	en	87650	087.65E3
+integerWidth	Integer Width Engineering	engineering integer-width/000	engineering integer-width/000	en	8765	008.765E3
+integerWidth	Integer Width Engineering	engineering integer-width/000	engineering integer-width/000	en	876.5	876.5E0
+integerWidth	Integer Width Engineering	engineering integer-width/000	engineering integer-width/000	en	87.65	087.65E0
+integerWidth	Integer Width Engineering	engineering integer-width/000	engineering integer-width/000	en	8.765	008.765E0
+integerWidth	Integer Width Engineering	engineering integer-width/000	engineering integer-width/000	en	0.8765	876.5E-3
+integerWidth	Integer Width Engineering	engineering integer-width/000	engineering integer-width/000	en	0.08765	087.65E-3
+integerWidth	Integer Width Engineering	engineering integer-width/000	engineering integer-width/000	en	0.008765	008.765E-3
+integerWidth	Integer Width Engineering	engineering integer-width/000	engineering integer-width/000	en	0	000E0
+integerWidth	Integer Width Remove All A	integer-width/00	integer-width/00	en	2500	00
+integerWidth	Integer Width Remove All B	integer-width/00	integer-width/00	en	25000	00
+integerWidth	Integer Width Double Zero (ICU-21590)	integer-width-trunc	integer-width-trunc	en	87650	0
+integerWidth	Integer Width Double Zero (ICU-21590)	integer-width-trunc	integer-width-trunc	en	8765	0
+integerWidth	Integer Width Double Zero (ICU-21590)	integer-width-trunc	integer-width-trunc	en	876.5	.5
+integerWidth	Integer Width Double Zero (ICU-21590)	integer-width-trunc	integer-width-trunc	en	87.65	.65
+integerWidth	Integer Width Double Zero (ICU-21590)	integer-width-trunc	integer-width-trunc	en	8.765	.765
+integerWidth	Integer Width Double Zero (ICU-21590)	integer-width-trunc	integer-width-trunc	en	0.8765	.8765
+integerWidth	Integer Width Double Zero (ICU-21590)	integer-width-trunc	integer-width-trunc	en	0.08765	.08765
+integerWidth	Integer Width Double Zero (ICU-21590)	integer-width-trunc	integer-width-trunc	en	0.008765	.008765
+integerWidth	Integer Width Double Zero (ICU-21590)	integer-width-trunc	integer-width-trunc	en	0	0
+integerWidth	Integer Width Double Zero with minFraction (ICU-21590)	integer-width-trunc .0*	integer-width-trunc .0*	en	87650	.0
+integerWidth	Integer Width Double Zero with minFraction (ICU-21590)	integer-width-trunc .0*	integer-width-trunc .0*	en	8765	.0
+integerWidth	Integer Width Double Zero with minFraction (ICU-21590)	integer-width-trunc .0*	integer-width-trunc .0*	en	876.5	.5
+integerWidth	Integer Width Double Zero with minFraction (ICU-21590)	integer-width-trunc .0*	integer-width-trunc .0*	en	87.65	.65
+integerWidth	Integer Width Double Zero with minFraction (ICU-21590)	integer-width-trunc .0*	integer-width-trunc .0*	en	8.765	.765
+integerWidth	Integer Width Double Zero with minFraction (ICU-21590)	integer-width-trunc .0*	integer-width-trunc .0*	en	0.8765	.8765
+integerWidth	Integer Width Double Zero with minFraction (ICU-21590)	integer-width-trunc .0*	integer-width-trunc .0*	en	0.08765	.08765
+integerWidth	Integer Width Double Zero with minFraction (ICU-21590)	integer-width-trunc .0*	integer-width-trunc .0*	en	0.008765	.008765
+integerWidth	Integer Width Double Zero with minFraction (ICU-21590)	integer-width-trunc .0*	integer-width-trunc .0*	en	0	.0
+symbols	Latin Numbering System with Arabic Data	currency/USD latin	currency/USD latin	ar	87650	‏87,650.00 US$
+symbols	Latin Numbering System with Arabic Data	currency/USD latin	currency/USD latin	ar	8765	‏8,765.00 US$
+symbols	Latin Numbering System with Arabic Data	currency/USD latin	currency/USD latin	ar	876.5	‏876.50 US$
+symbols	Latin Numbering System with Arabic Data	currency/USD latin	currency/USD latin	ar	87.65	‏87.65 US$
+symbols	Latin Numbering System with Arabic Data	currency/USD latin	currency/USD latin	ar	8.765	‏8.76 US$
+symbols	Latin Numbering System with Arabic Data	currency/USD latin	currency/USD latin	ar	0.8765	‏0.88 US$
+symbols	Latin Numbering System with Arabic Data	currency/USD latin	currency/USD latin	ar	0.08765	‏0.09 US$
+symbols	Latin Numbering System with Arabic Data	currency/USD latin	currency/USD latin	ar	0.008765	‏0.01 US$
+symbols	Latin Numbering System with Arabic Data	currency/USD latin	currency/USD latin	ar	0	‏0.00 US$
+symbols	Math Numbering System with French Data	numbering-system/mathsanb	numbering-system/mathsanb	fr	87650	𝟴𝟳 𝟲𝟱𝟬
+symbols	Math Numbering System with French Data	numbering-system/mathsanb	numbering-system/mathsanb	fr	8765	𝟴 𝟳𝟲𝟱
+symbols	Math Numbering System with French Data	numbering-system/mathsanb	numbering-system/mathsanb	fr	876.5	𝟴𝟳𝟲,𝟱
+symbols	Math Numbering System with French Data	numbering-system/mathsanb	numbering-system/mathsanb	fr	87.65	𝟴𝟳,𝟲𝟱
+symbols	Math Numbering System with French Data	numbering-system/mathsanb	numbering-system/mathsanb	fr	8.765	𝟴,𝟳𝟲𝟱
+symbols	Math Numbering System with French Data	numbering-system/mathsanb	numbering-system/mathsanb	fr	0.8765	𝟬,𝟴𝟳𝟲𝟱
+symbols	Math Numbering System with French Data	numbering-system/mathsanb	numbering-system/mathsanb	fr	0.08765	𝟬,𝟬𝟴𝟳𝟲𝟱
+symbols	Math Numbering System with French Data	numbering-system/mathsanb	numbering-system/mathsanb	fr	0.008765	𝟬,𝟬𝟬𝟴𝟳𝟲𝟱
+symbols	Math Numbering System with French Data	numbering-system/mathsanb	numbering-system/mathsanb	fr	0	𝟬
+symbols	Currency symbol should follow number in ar with NS latn	currency/USD latin	currency/USD latin	ar	12345.67	‏12,345.67 US$
+symbols	Currency symbol should follow number in ar-EG with NS arab	currency/USD	currency/USD	ar-EG	12345.67	‏١٢٬٣٤٥٫٦٧ US$
+symbols	The last symbols setter wins	latin	latin	en	12345.67	12,345.67
+sign	Sign Auto Positive	sign-auto		en	444444	444,444
+sign	Sign Auto Negative	sign-auto		en	-444444	-444,444
+sign	Sign Auto Zero	sign-auto		en	0	0
+sign	Sign Always Positive	sign-always	+!	en	444444	+444,444
+sign	Sign Always Negative	sign-always	+!	en	-444444	-444,444
+sign	Sign Always Zero	sign-always	+!	en	0	+0
+sign	Sign Never Positive	sign-never	+_	en	444444	444,444
+sign	Sign Never Negative	sign-never	+_	en	-444444	444,444
+sign	Sign Never Zero	sign-never	+_	en	0	0
+sign	Sign Accounting Positive	currency/USD sign-accounting	currency/USD ()	en	444444	$444,444.00
+sign	Sign Accounting Negative	currency/USD sign-accounting	currency/USD ()	en	-444444	($444,444.00)
+sign	Sign Accounting Zero	currency/USD sign-accounting	currency/USD ()	en	0	$0.00
+sign	Sign Accounting-Always Positive	currency/USD sign-accounting-always	currency/USD ()!	en	444444	+$444,444.00
+sign	Sign Accounting-Always Negative	currency/USD sign-accounting-always	currency/USD ()!	en	-444444	($444,444.00)
+sign	Sign Accounting-Always Zero	currency/USD sign-accounting-always	currency/USD ()!	en	0	+$0.00
+sign	Sign Except-Zero Positive	sign-except-zero	+?	en	444444	+444,444
+sign	Sign Except-Zero Negative	sign-except-zero	+?	en	-444444	-444,444
+sign	Sign Except-Zero Zero	sign-except-zero	+?	en	0	0
+sign	Sign Accounting-Except-Zero Positive	currency/USD sign-accounting-except-zero	currency/USD ()?	en	444444	+$444,444.00
+sign	Sign Accounting-Except-Zero Negative	currency/USD sign-accounting-except-zero	currency/USD ()?	en	-444444	($444,444.00)
+sign	Sign Accounting-Except-Zero Zero	currency/USD sign-accounting-except-zero	currency/USD ()?	en	0	$0.00
+sign	Sign Negative Positive	sign-negative	+-	en	444444	444,444
+sign	Sign Negative Negative	sign-negative	+-	en	-444444	-444,444
+sign	Sign Negative Negative Zero	sign-negative	+-	en	-0.0000001	0
+sign	Sign Accounting-Negative Positive	currency/USD sign-accounting-negative	currency/USD ()-	en	444444	$444,444.00
+sign	Sign Accounting-Negative Negative	currency/USD sign-accounting-negative	currency/USD ()-	en	-444444	($444,444.00)
+sign	Sign Accounting-Negative Negative Zero	currency/USD sign-accounting-negative	currency/USD ()-	en	-0.0000001	$0.00
+sign	Sign Accounting Negative Hidden	currency/USD unit-width-hidden sign-accounting	currency/USD unit-width-hidden ()	en	-444444	(444,444.00)
+sign	Sign Accounting Negative Narrow	currency/USD unit-width-narrow sign-accounting	currency/USD unit-width-narrow ()	en-CA	-444444	($444,444.00)
+sign	Sign Accounting Negative Short	currency/USD sign-accounting	currency/USD ()	en-CA	-444444	(US$444,444.00)
+sign	Sign Accounting Negative Iso Code	currency/USD unit-width-iso-code sign-accounting	currency/USD unit-width-iso-code ()	en-CA	-444444	(USD 444,444.00)
+sign	Sign Accounting Negative Full Name	currency/USD unit-width-full-name sign-accounting	currency/USD unit-width-full-name ()	en-CA	-444444	-444,444.00 US dollars
+decimal	Decimal Default	decimal-auto		en	87650	87,650
+decimal	Decimal Default	decimal-auto		en	8765	8,765
+decimal	Decimal Default	decimal-auto		en	876.5	876.5
+decimal	Decimal Default	decimal-auto		en	87.65	87.65
+decimal	Decimal Default	decimal-auto		en	8.765	8.765
+decimal	Decimal Default	decimal-auto		en	0.8765	0.8765
+decimal	Decimal Default	decimal-auto		en	0.08765	0.08765
+decimal	Decimal Default	decimal-auto		en	0.008765	0.008765
+decimal	Decimal Default	decimal-auto		en	0	0
+decimal	Decimal Always Shown	decimal-always	decimal-always	en	87650	87,650.
+decimal	Decimal Always Shown	decimal-always	decimal-always	en	8765	8,765.
+decimal	Decimal Always Shown	decimal-always	decimal-always	en	876.5	876.5
+decimal	Decimal Always Shown	decimal-always	decimal-always	en	87.65	87.65
+decimal	Decimal Always Shown	decimal-always	decimal-always	en	8.765	8.765
+decimal	Decimal Always Shown	decimal-always	decimal-always	en	0.8765	0.8765
+decimal	Decimal Always Shown	decimal-always	decimal-always	en	0.08765	0.08765
+decimal	Decimal Always Shown	decimal-always	decimal-always	en	0.008765	0.008765
+decimal	Decimal Always Shown	decimal-always	decimal-always	en	0	0.
+scale	Multiplier None	scale/1		en	87650	87,650
+scale	Multiplier None	scale/1		en	8765	8,765
+scale	Multiplier None	scale/1		en	876.5	876.5
+scale	Multiplier None	scale/1		en	87.65	87.65
+scale	Multiplier None	scale/1		en	8.765	8.765
+scale	Multiplier None	scale/1		en	0.8765	0.8765
+scale	Multiplier None	scale/1		en	0.08765	0.08765
+scale	Multiplier None	scale/1		en	0.008765	0.008765
+scale	Multiplier None	scale/1		en	0	0
+scale	Multiplier Power of Ten	scale/1000000	scale/1E6	en	87650	87,650,000,000
+scale	Multiplier Power of Ten	scale/1000000	scale/1E6	en	8765	8,765,000,000
+scale	Multiplier Power of Ten	scale/1000000	scale/1E6	en	876.5	876,500,000
+scale	Multiplier Power of Ten	scale/1000000	scale/1E6	en	87.65	87,650,000
+scale	Multiplier Power of Ten	scale/1000000	scale/1E6	en	8.765	8,765,000
+scale	Multiplier Power of Ten	scale/1000000	scale/1E6	en	0.8765	876,500
+scale	Multiplier Power of Ten	scale/1000000	scale/1E6	en	0.08765	87,650
+scale	Multiplier Power of Ten	scale/1000000	scale/1E6	en	0.008765	8,765
+scale	Multiplier Power of Ten	scale/1000000	scale/1E6	en	0	0
+scale	Multiplier Arbitrary Double	scale/5.2	scale/5.2	en	87650	455,780
+scale	Multiplier Arbitrary Double	scale/5.2	scale/5.2	en	8765	45,578
+scale	Multiplier Arbitrary Double	scale/5.2	scale/5.2	en	876.5	4,557.8
+scale	Multiplier Arbitrary Double	scale/5.2	scale/5.2	en	87.65	455.78
+scale	Multiplier Arbitrary Double	scale/5.2	scale/5.2	en	8.765	45.578
+scale	Multiplier Arbitrary Double	scale/5.2	scale/5.2	en	0.8765	4.5578
+scale	Multiplier Arbitrary Double	scale/5.2	scale/5.2	en	0.08765	0.45578
+scale	Multiplier Arbitrary Double	scale/5.2	scale/5.2	en	0.008765	0.045578
+scale	Multiplier Arbitrary Double	scale/5.2	scale/5.2	en	0	0
+scale	Multiplier Arbitrary BigDecimal	scale/5.2	scale/5.2	en	87650	455,780
+scale	Multiplier Arbitrary BigDecimal	scale/5.2	scale/5.2	en	8765	45,578
+scale	Multiplier Arbitrary BigDecimal	scale/5.2	scale/5.2	en	876.5	4,557.8
+scale	Multiplier Arbitrary BigDecimal	scale/5.2	scale/5.2	en	87.65	455.78
+scale	Multiplier Arbitrary BigDecimal	scale/5.2	scale/5.2	en	8.765	45.578
+scale	Multiplier Arbitrary BigDecimal	scale/5.2	scale/5.2	en	0.8765	4.5578
+scale	Multiplier Arbitrary BigDecimal	scale/5.2	scale/5.2	en	0.08765	0.45578
+scale	Multiplier Arbitrary BigDecimal	scale/5.2	scale/5.2	en	0.008765	0.045578
+scale	Multiplier Arbitrary BigDecimal	scale/5.2	scale/5.2	en	0	0
+scale	Multiplier Arbitrary Double And Power Of Ten	scale/5200	scale/5200	en	87650	455,780,000
+scale	Multiplier Arbitrary Double And Power Of Ten	scale/5200	scale/5200	en	8765	45,578,000
+scale	Multiplier Arbitrary Double And Power Of Ten	scale/5200	scale/5200	en	876.5	4,557,800
+scale	Multiplier Arbitrary Double And Power Of Ten	scale/5200	scale/5200	en	87.65	455,780
+scale	Multiplier Arbitrary Double And Power Of Ten	scale/5200	scale/5200	en	8.765	45,578
+scale	Multiplier Arbitrary Double And Power Of Ten	scale/5200	scale/5200	en	0.8765	4,557.8
+scale	Multiplier Arbitrary Double And Power Of Ten	scale/5200	scale/5200	en	0.08765	455.78
+scale	Multiplier Arbitrary Double And Power Of Ten	scale/5200	scale/5200	en	0.008765	45.578
+scale	Multiplier Arbitrary Double And Power Of Ten	scale/5200	scale/5200	en	0	0
+scale	Multiplier Zero	scale/0	scale/0	en	87650	0
+scale	Multiplier Zero	scale/0	scale/0	en	8765	0
+scale	Multiplier Zero	scale/0	scale/0	en	876.5	0
+scale	Multiplier Zero	scale/0	scale/0	en	87.65	0
+scale	Multiplier Zero	scale/0	scale/0	en	8.765	0
+scale	Multiplier Zero	scale/0	scale/0	en	0.8765	0
+scale	Multiplier Zero	scale/0	scale/0	en	0.08765	0
+scale	Multiplier Zero	scale/0	scale/0	en	0.008765	0
+scale	Multiplier Zero	scale/0	scale/0	en	0	0
+scale	Multiplier Skeleton Scientific Notation and Percent	percent scale/1E2	%x100	en	0.5	50%
+scale	Negative Multiplier	scale/-5.2	scale/-5.2	en	2	-10.4
+scale	Negative One Multiplier	scale/-1	scale/-1	en	444444	-444,444
+scale	Two-Type Multiplier with Overlap	scale/10000	scale/1E4	en	2	20,000
+locale	Formatter after withoutLocale A	unit/meter unit-width-full-name scale/100	unit/meter unit-width-full-name scale/100	it-IT	2	200 metri
+locale	Formatter after withoutLocale B	compact-long unit/meter unit-width-full-name	compact-long unit/meter unit-width-full-name	ja-JP	2	2 メートル
+fieldPositionLogic				en	-9876543210.12	-9,876,543,210.12
+fieldPositionCoverage		measure-unit/temperature-fahrenheit	unit/fahrenheit	en	68	68°F
+fieldPositionCoverage		measure-unit/temperature-fahrenheit per-measure-unit/duration-day	unit/fahrenheit-per-day	en	68	68°F/d
+fieldPositionCoverage		measure-unit/length-meter unit-width-full-name	unit/meter unit-width-full-name	en	68	68 meters
+fieldPositionCoverage		compact-short	K	en-US	65000	65K
+fieldPositionCoverage		compact-long	KK	en-US	65000	65 thousand
+fieldPositionCoverage		currency/USD unit-width-full-name	currency/USD unit-width-full-name	en	12345	12,345.00 US dollars
+fieldPositionCoverage		compact-long measure-unit/length-meter unit-width-full-name	KK unit/meter unit-width-full-name	en-US	65000	65 thousand meters
