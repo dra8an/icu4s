@@ -1,0 +1,54 @@
+// The number format tests of ICU4C. Each test has the name of the test of ICU4C, with its cases and its expected values.
+// What is not here, and why, is in Verification/icu4c-tests.md.
+
+import Foundation
+import Testing
+@testable import ICU4S
+@testable import ICU4SNumbers
+import ICU4STestSupport
+
+/// The formatter of the library for a number skeleton of ICU. nil: the library does not take the skeleton,
+/// or its formatter says that it cannot do a part of it (a unit of measure, a percentage as a unit).
+func numberFormatter(skeleton: String, locale: String) -> ICUNumberFormatter? {
+    guard let options = ICUNumberOptions(skeleton: skeleton) else { return nil }
+    var isCompact = false
+    if case .compact = options.notation { isCompact = true }
+    let formatter: ICUNumberFormatter
+    if case .currency = options.unit {
+        formatter = isCompact ? full.compactCurrencyFormat.formatter(currencyCode: nil, options, inLocaleIdentifier: locale)
+            : full.currencyFormat.formatter(currencyCode: nil, options, inLocaleIdentifier: locale)
+    } else {
+        formatter = isCompact ? full.compactNumberFormat.formatter(options, inLocaleIdentifier: locale) : full.numberFormat.formatter(options, inLocaleIdentifier: locale)
+    }
+    return formatter.missing.isEmpty ? formatter : nil
+}
+
+@Suite struct ICU4CNumberPermutationTests {
+    /// numbertest_permutation.cpp with testdata/numberpermutationtest.txt: each skeleton is 3 settings; for each, 3 locales
+    /// and the numbers 0, 91827.3645 and -0.22222. Tests/Golden/numberpermutationtest.txt is the file of ICU4C.
+    @Test func testPermutations() throws {
+        let numbers = [0, 91827.3645, -0.22222]
+        var skeleton = "", locale = "", index = 0
+        var done = 0, notDone: Set<String> = [], wrong: [String] = []
+        for line in golden("numberpermutationtest.txt") where !line.hasPrefix("#") {
+            if line.hasPrefix("    ") {
+                defer { index += 1 }
+                guard let formatter = numberFormatter(skeleton: skeleton, locale: locale) else { notDone.insert(skeleton); continue }
+                let text = formatter.format(numbers[index])
+                if text != line.dropFirst(4) { wrong.append("\(skeleton) | \(locale) | \(numbers[index]): \(text), expected \(line.dropFirst(4))") }
+                done += 1
+            } else if line.hasPrefix("  ") {
+                locale = String(line.dropFirst(2))
+                index = 0
+            } else {
+                skeleton = String(line)
+            }
+        }
+        #expect(wrong == [], "\(wrong.count) wrong")
+        // The skeletons that the library does not do yet: with a unit of measure, or a percentage that ICU4C writes
+        // as a unit (with compact notation, or with the full name).
+        #expect(notDone.allSatisfy { $0.contains("measure-unit") || ($0.contains("percent") && ($0.contains("compact") || $0.contains("full-name"))) }, "\(notDone.sorted().prefix(5))")
+        // 528 of the 650 skeletons, each with 9 texts.
+        #expect(done == 4752 && notDone.count == 122, "\(done) texts compared, \(notDone.count) skeletons not done")
+    }
+}

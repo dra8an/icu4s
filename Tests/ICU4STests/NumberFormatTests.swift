@@ -59,7 +59,7 @@ import ICU4STestSupport
 
     @Test func skeletons() {
         // A skeleton with an error, or with a setting that the library does not have yet.
-        for skeleton in ["nonsense", ".00 .0", "@@@/x", "precision-increment/abc", "scale/3", "compact-short/x", "currency/usd", "currency", "measure-unit/length-meter", "sign-always sign-never", ".0#0"] {
+        for skeleton in ["nonsense", ".00 .0", "@@@/x", "precision-increment/abc", "scale/x", "compact-short/x", "currency/usd", "currency", "measure-unit/length-meter", "sign-always sign-never", ".0#0"] {
             #expect(ICUNumberOptions(skeleton: skeleton) == nil, "\(skeleton)")
         }
         #expect(ICUNumberOptions(skeleton: "")?.precision == nil && ICUNumberOptions(skeleton: "  .00   group-off ")?.precision == .fraction(min: 2, max: 2))

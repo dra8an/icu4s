@@ -60,4 +60,23 @@ The known differences are in `known-differences.md`.
 
 ## The other components
 
-Number formatting, units, display names and converters are not started. Their test files come here when the work on each starts.
+### Number formatting
+
+Compared with ICU4C itself (`Scripts/verify-icu4c.sh`): 133 number skeletons × 91 numbers × 960 identifiers (11,235,840 texts); the plural category of 255 numbers, cardinal and ordinal (489,600); the symbols and names of 308 currency codes (3,252,480). The known differences are in `known-differences.md`.
+
+`icu4c/source/test/intltest` and `testdata`:
+
+| File | Lines | What it tests | State |
+|---|---|---|---|
+| `numbertest_permutation.cpp` with `testdata/numberpermutationtest.txt` | 9,103 | 650 skeletons of 3 settings, 3 locales, 3 numbers | **ported**: `ICU4CNumberPermutationTests`. 528 skeletons (4,752 texts) run and pass. The other 122 have a unit of measure, or a percentage that ICU4C writes as a unit (in compact notation, or with its name): units are not done yet. |
+| `numbertest_api.cpp` | 6,548 | the number formatter: every setting | open: the next file to port |
+| `numbertest_skeletons.cpp` | 625 | which skeletons are valid | open |
+| `numbertest_decimalquantity.cpp`, `numbertest_patternstring.cpp`, `numbertest_affixutils.cpp`, `numbertest_patternmodifier.cpp`, `numbertest_modifiers.cpp` | | the parts of the formatter | open |
+| `numbertest_range.cpp` | | ranges of numbers ("3–5") | open: no ranges yet |
+| `numbertest_parse.cpp`, `numfmtdatadriventest.cpp` with `numberformattestspecification.txt` | 1,891 | parsing, and data-driven cases of `DecimalFormat` | open: the formatting cases need the styles and patterns of `DecimalFormat` (step N6) |
+| `numfmtst.cpp`, `numrgts.cpp`, `dcfmapts.cpp`, `dcfmtest.cpp`, `numfmtspectest.cpp` | 10,000+ | `NumberFormat` and `DecimalFormat` | open: step N6 first |
+| `compactdecimalformattest.cpp` | | compact notation through `CompactDecimalFormat` | open. Compact notation is covered in another way. |
+| `plurults.cpp`, `plurfmts.cpp`, `pluralmaptest.cpp` | | the plural rules, plural format | open. The rules are covered in another way. |
+| `numbertest_doubleconversion.cpp`, `numbertest_simple.cpp` | | helpers of ICU4C | not applicable |
+
+Units, display names and converters are not started. Their test files come here when the work on each starts.

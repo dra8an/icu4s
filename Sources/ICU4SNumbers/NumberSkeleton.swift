@@ -152,10 +152,13 @@ extension ICUNumberOptions {
             maxIntegerDigits = maximum.map { $0 + zeros }
             return "integer width"
         case "scale":
-            // A power of 10 moves the decimal point. Another factor: this version does not have it.
-            guard stemOptions.count == 1, let factor = DecimalQuantity(decimal: stemOptions[0]), !factor.isZeroish, !factor.isNaN, !factor.isInfinite,
-                  !factor.isNegative, factor.precision == 1, factor.digit(factor.magnitude) == 1 else { return nil }
-            scalePowerOfTen = factor.magnitude
+            // A power of 10 moves the decimal point. Another factor is multiplied.
+            guard stemOptions.count == 1, let factor = DecimalQuantity(decimal: stemOptions[0]), !factor.isNaN, !factor.isInfinite else { return nil }
+            if !factor.isNegative && factor.precision == 1 && factor.digit(factor.magnitude) == 1 {
+                scalePowerOfTen = factor.magnitude
+            } else {
+                scaleFactor = stemOptions[0]
+            }
             return "scale"
         case "numbering-system":
             guard stemOptions.count == 1, numberingSystemCodes[stemOptions[0]] != nil else { return nil }

@@ -109,3 +109,4 @@ A port of ICU4C's number formatter (decision 35). Steps:
 - 2026-11-17. Compact notation done (decision 39): 8,110,080 texts the same as ICU4C but the 2 known cases. Tests: 110 + 19.
 - 2026-11-17. Currencies done (decision 40) but the cut by currency. Numbers: 133 skeletons × 91 numbers × 960 identifiers = 11,235,840 texts, the same as ICU4C but 3 known cases. Tests: 114 + 19.
 - 2026-11-17. The cut by currency done: currency values in the code (`.eur`), the manifest key `currency`, `currencyCode:` at run time with a list in the configuration. The example check has a money app (case 9). Tests: 114 + 19.
+- 2026-11-17. A scale by any factor (`scale/0.5`). ICU4C's number permutation test ported: 4,752 texts of 528 skeletons pass. Tests: 115 + 19.

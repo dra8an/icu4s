@@ -78,6 +78,8 @@ public struct ICUNumberOptions: Sendable {
 
     public var notation = Notation.simple
     public var unit = Unit.none
+    /// How the currency is written. (In a number skeleton this is the unit width; for a percentage, only the
+    /// full name differs, and the library does not have it yet.)
     public var currencyWidth = CurrencyWidth.short
     /// nil: at most 6 digits after the decimal point. In compact notation: a whole number, but at least 2 digits ("1.2K", "12K").
     /// For a currency: the digits of the currency.
@@ -95,6 +97,8 @@ public struct ICUNumberOptions: Sendable {
     public var decimalSeparatorAlways = false
     /// The number is multiplied by 10 to this power before it is formatted (2 for a percentage of a fraction).
     public var scalePowerOfTen = 0
+    /// The number is also multiplied by this factor, a number in decimal notation ("0.5", "1024"). nil: no factor.
+    public var scaleFactor: String?
     /// The numbering system, for example "arab". nil: the default system of the locale.
     public var numberingSystem: String?
 
@@ -204,8 +208,12 @@ public struct ICUNumberFormatter: Sendable {
         self.pluralRules = pluralRules
         var missing: [String] = []
         if isCompact && compact == nil { missing.append("compact notation") }
-        // A percentage in compact notation is written as a unit of measure in ICU4C, with the unit patterns of the locale.
-        if isCompact && (options.unit == .percent || options.unit == .permille) { missing.append("a unit in compact notation") }
+        // A percentage in compact notation, or with its name ("5 percent"), is written as a unit of measure in ICU4C,
+        // with the unit patterns of the locale.
+        if options.unit == .percent || options.unit == .permille {
+            if isCompact { missing.append("a unit in compact notation") }
+            if options.currencyWidth == .fullName { missing.append("the name of a unit") }
+        }
         if case .currency = options.unit, currency == nil { missing.append("currencies") }
         self.missing = missing
     }
@@ -286,7 +294,10 @@ public struct ICUNumberFormatter: Sendable {
 
     func format(_ input: DecimalQuantity) -> String {
         var value = input
-        if !value.isNaN && !value.isInfinite { value.adjustMagnitude(options.scalePowerOfTen) }
+        if !value.isNaN && !value.isInfinite {
+            value.adjustMagnitude(options.scalePowerOfTen)
+            if let factor = options.scaleFactor.flatMap(DecimalQuantity.init(decimal:)) { value.multiply(by: factor) }
+        }
         var exponentText = ""
         var pattern = self.pattern
         var omitsNumber = false

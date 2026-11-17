@@ -277,6 +277,37 @@ struct DecimalQuantity: Sendable {
         compact()
     }
 
+    /// Multiplies by another number, digit by digit: the result is exact.
+    mutating func multiply(by other: DecimalQuantity) {
+        guard !isNaN, !isInfinite, !other.isNaN, !other.isInfinite else { return }
+        if other.isNegative { isNegative.toggle() }
+        if digits.isEmpty { return }
+        if other.digits.isEmpty {
+            digits = []
+            scale = 0
+            return
+        }
+        var product = [Int](repeating: 0, count: digits.count + other.digits.count)
+        for (i, a) in digits.enumerated() {
+            var carry = 0
+            for (j, b) in other.digits.enumerated() {
+                let value = product[i + j] + Int(a) * Int(b) + carry
+                product[i + j] = value % 10
+                carry = value / 10
+            }
+            var at = i + other.digits.count
+            while carry > 0 {
+                let value = product[at] + carry
+                product[at] = value % 10
+                carry = value / 10
+                at += 1
+            }
+        }
+        digits = product.map(UInt8.init)
+        scale += other.scale
+        compact()
+    }
+
     /// The value as a Double, for the plural rules.
     var doubleValue: Double {
         if isNaN { return .nan }
