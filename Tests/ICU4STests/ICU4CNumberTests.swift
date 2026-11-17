@@ -88,8 +88,7 @@ func numberFormatter(skeleton: String, locale: String) -> ICUNumberFormatter? {
     @Test func notationScientific() { check("notationScientific", done: 37) }
     @Test func notationCompact() { check("notationCompact", done: 83) }
     @Test func unitCurrency() { check("unitCurrency", done: 54) }
-    /// Not done: 1 case with a compound unit that CLDR does not have.
-    @Test func unitPercent() { check("unitPercent", done: 47, notDone: 1) }
+    @Test func unitPercent() { check("unitPercent", done: 48) }
     @Test func roundingFraction() { check("roundingFraction", done: 49) }
     @Test func roundingFigures() { check("roundingFigures", done: 9) }
     @Test func roundingFractionFigures() { check("roundingFractionFigures", done: 60) }
@@ -100,13 +99,12 @@ func numberFormatter(skeleton: String, locale: String) -> ICUNumberFormatter? {
     @Test func sign() { check("sign", done: 32) }
     @Test func decimal() { check("decimal", done: 18) }
     @Test func scale() { check("scale", done: 58) }
-    /// The formatting part of the tests of field positions. Not done: 1 case with a compound unit that CLDR does not have.
-    @Test func fieldPositionCases() { check("fieldPositionCoverage", done: 6, notDone: 1); check("fieldPositionLogic", done: 1) }
+    /// The formatting part of the tests of field positions.
+    @Test func fieldPositionCases() { check("fieldPositionCoverage", done: 7); check("fieldPositionLogic", done: 1) }
     @Test func locale() { check("locale", done: 2) }
-    // The tests of units of measure. Not done yet: the compound units that CLDR does not have as one unit,
-    // mixed units, and the unit of a region for a usage.
-    @Test func unitMeasure() { check("unitMeasure", done: 40, notDone: 17) }
-    @Test func unitCompoundMeasure() { check("unitCompoundMeasure", done: 36, notDone: 30) }
-    @Test func unitArbitraryMeasureUnits() { check("unitArbitraryMeasureUnits", done: 1, notDone: 14) }
+    // The tests of units of measure. Not done yet: mixed units ("5 ft, 3 in"), and the unit of a region for a usage.
+    @Test func unitMeasure() { check("unitMeasure", done: 50, notDone: 7) }
+    @Test func unitCompoundMeasure() { check("unitCompoundMeasure", done: 66) }
+    @Test func unitArbitraryMeasureUnits() { check("unitArbitraryMeasureUnits", done: 15) }
     @Test func unitUsage() { check("unitUsage", done: 0, notDone: 76); check("unitUsageSkeletons", done: 0, notDone: 9) }
 }

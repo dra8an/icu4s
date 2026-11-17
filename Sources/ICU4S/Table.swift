@@ -128,6 +128,9 @@ package struct TableReader: Sendable {
         return bytes.u32(references + 4 * entry)
     }
 
+    /// The parent of a locale of the list: the next place where a lookup goes on.
+    package func parent(_ locale: Int) -> Int? { locales.parent(locale) }
+
     /// The text of a key in a locale or its parents, and the locale that has it.
     package func find(from start: Int?, key: Int) -> (reference: Int, locale: Int)? {
         var step = start

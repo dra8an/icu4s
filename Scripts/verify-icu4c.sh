@@ -185,6 +185,13 @@ echo "== units: $(wc -l < Verification/units.txt | tr -d ' ') units, 3 widths, $
 $VERIFY units Verification/units.txt Verification/unit-numbers.txt < $W/locales.txt > $W/units-swift.txt
 DYLD_LIBRARY_PATH=$ICU/lib $W/icu_units Verification/units.txt Verification/unit-numbers.txt < $W/locales.txt > $W/units-icu.txt
 python3 -I -B Verification/compare_lines.py $W/units-swift.txt $W/units-icu.txt | head -2 | cut -c1-300
+# Compound units that CLDR does not have as one unit, old names of units, and units that are no units.
+# (Not the names: ICU4C gives an empty name for a compound unit, the library gives none.)
+echo
+echo "== compound units: $(wc -l < Verification/compound-units.txt | tr -d ' ') units, 3 widths, $(wc -l < Verification/unit-numbers.txt | tr -d ' ') numbers =="
+$VERIFY units Verification/compound-units.txt Verification/unit-numbers.txt < $W/locales.txt | grep -v "	name	" > $W/cunits-swift.txt
+DYLD_LIBRARY_PATH=$ICU/lib $W/icu_units Verification/compound-units.txt Verification/unit-numbers.txt < $W/locales.txt | grep -v "	name	" > $W/cunits-icu.txt
+python3 -I -B Verification/compare_lines.py $W/cunits-swift.txt $W/cunits-icu.txt | head -2 | cut -c1-300
 # The currency of the region of a locale (ucurr_forLocale of ICU4C): every locale, and "und" with each pair of letters as a region.
 echo
 echo "== the currency of the region of a locale =="
@@ -248,6 +255,11 @@ lines = [line for line in open(work + "/units-icu.txt", encoding="utf-8")
          if line.split("\t", 1)[0] in unit_locales and line.split("\t")[1].split("|")[0] in some_units]
 open("Tests/Golden/units-icu4c.txt", "w", encoding="utf-8").write("".join(lines))
 print("Tests/Golden/units-icu4c.txt: %d lines" % len(lines))
+# Compound units: 6 locales.
+compound_locales = set("en de ru ar fr pl".split())
+lines = [line for line in open(work + "/cunits-icu.txt", encoding="utf-8") if line.split("\t", 1)[0] in compound_locales]
+open("Tests/Golden/compound-units-icu4c.txt", "w", encoding="utf-8").write("".join(lines))
+print("Tests/Golden/compound-units-icu4c.txt: %d lines" % len(lines))
 # The Islamic calendar by the moon: each 20th of the days.
 lines = open(work + "/days-islamic-icu.txt", encoding="utf-8").readlines()[::20]
 open("Tests/Golden/islamic-days-icu4c.txt", "w", encoding="utf-8").write("".join(lines))

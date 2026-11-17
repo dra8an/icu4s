@@ -55,6 +55,52 @@ import ICU4STestSupport
         #expect(units.displayName(ofUnitIdentifier: "no-such-unit", inLocaleIdentifier: "en") == nil)
     }
 
+    @Test func compoundUnits() {
+        // Made from the patterns of the simple units, the prefixes, the powers, and "per" and "times".
+        #expect(text("square-kilometer-per-hour", .fullName, 5) == "5 square kilometers per hour" && text("square-kilometer-per-hour", .short, 5) == "5 km²/h")
+        #expect(text("kilometer-second", .fullName, 1) == "1 kilometer-second" && text("joule-furlong", .short, 2.4) == "2.4 J⋅fur" && text("per-second", .short, 2.4, "de-CH") == "2.4/s")
+        // The parts in the order of CLDR; an old name of a unit.
+        #expect(text("second-meter", .fullName, 3) == "3 meter-seconds" && text("metric-ton", .fullName, 3) == "3 metric tons")
+        // No unit: the formatter says so.
+        let formatter = full.unitFormat.formatter(unitIdentifier: "pow4-meter", inLocaleIdentifier: "en")
+        #expect(formatter.missing == ["the unit pow4-meter"])
+    }
+
+    @Test func unitIdentifiers() throws {
+        let data = UnitData(table: TableReader(table: full.unitFormat.units, locales: full.unitFormat.locales, kind: 10, name: "units"), locale: "en")
+        func normal(_ identifier: String) -> String? { MeasureUnit(identifier, data: data)?.serialized() }
+        #expect(normal("meter") == "meter" && normal("kilometer-per-hour") == "kilometer-per-hour" && normal("second-meter") == "meter-second")
+        #expect(normal("square-meter-per-square-meter") == "square-meter-per-square-meter" && normal("meter-meter") == "square-meter" && normal("per-second") == "per-second")
+        #expect(normal("liter-per-100-kilometer") == "liter-per-100-kilometer" && normal("part-per-1000000") == "part-per-1e6" && normal("metric-ton") == "tonne")
+        #expect(normal("foot-and-inch") == "foot-and-inch" && normal("kilogram") == "kilogram" && normal("pow4-meter") == "pow4-meter")
+        // No identifiers.
+        for text in ["", "meters", "kilo", "meter-per", "square-kilo", "kilo-meter", "foot-and-inch-per-second", "meter-per-100-per-200", "length-meter", "100-meter"] {
+            #expect(normal(text) == nil, "\(text)")
+        }
+        let unit = try #require(MeasureUnit("kilowatt-hour-per-100-kilometer", data: data))
+        #expect(unit.singles.map(\.prefixedName) == ["kilowatt", "hour", "kilometer"] && unit.constantDenominator == 100 && unit.singles.map(\.dimensionality) == [1, 1, -1])
+    }
+
+    /// ICU4C 80: 40 compound units, old names and texts that are no units, in 3 widths with 14 numbers, in 6 locales.
+    @Test func compoundUnitsAgainstICU4C() {
+        var formatters: [String: ICUNumberFormatter] = [:]
+        var same = 0, different: [String] = []
+        let widths: [String: ICUNumberOptions.CurrencyWidth] = ["long": .fullName, "short": .short, "narrow": .narrow]
+        for line in golden("compound-units-icu4c.txt") {
+            let fields = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
+            let parts = fields[1].split(separator: "|").map(String.init)
+            let key = fields[0] + "\t" + fields[1]
+            if formatters[key] == nil {
+                var options = ICUNumberOptions()
+                options.currencyWidth = widths[parts[1]]!
+                formatters[key] = full.unitFormat.formatter(unitIdentifier: parts[0], options, inLocaleIdentifier: fields[0])
+            }
+            let text = formatters[key]!.missing.isEmpty ? formatters[key]!.format(decimal: fields[2]) ?? "ERROR" : "ERROR"
+            if text == fields[3] { same += 1 } else if different.count < 5 { different.append("\(line): \(text)") }
+        }
+        #expect(different == [] && same == 10_080)
+    }
+
     /// The number of a unit in a key is the same in the library and in the tool.
     @Test func theNumberOfAUnit() {
         for name in ["meter", "kilometer-per-hour", "liter-per-100-kilometer"] { #expect(UnitData.number(name) == Registry.unitNumber(name)) }

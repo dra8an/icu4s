@@ -30,7 +30,7 @@ A key is 32 bits: unit (16 bits), width (2 bits), case (5 bits), gender (3 bits)
                 11      a simple unit, of which compound units are made (units.xml: convertUnits): the number
                         of its quantity, its own number (both give the order of the parts of a compound unit, as
                         in ICU4C), and its name: "13 82 meter"
-                12      an old name of a unit ("metric-ton"): the name that takes its place ("tonne")
+                12      an old name of a unit, and the name that takes its place: "metric-ton tonne"
 
 What a locale does not have in the long or in the narrow width, it has in the short width: CLDR says so in
 root. The library looks there, form by form, as ICU4C does. So a table has no entry for it.
@@ -72,7 +72,7 @@ class Units:
         for index, name in enumerate(sorted(name for name in targets if name != "kilogram")):
             self.root[key(self.number(name), 1, SIMPLE)] = "%d %d %s" % (quantities.index(targets[name]), index, name)
         for alias in units.iter("unitAlias"):
-            self.root[key(self.number(alias.get("type")), 1, OLD_NAME)] = alias.get("replacement")
+            self.root[key(self.number(alias.get("type")), 1, OLD_NAME)] = "%s %s" % (alias.get("type"), alias.get("replacement"))
         # The rules for the parts of a compound unit, by language. A language with rules that lacks one of them
         # has no value there (as ICU4C reads it), not the value of root.
         self.derivations = {}

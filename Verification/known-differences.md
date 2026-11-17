@@ -70,6 +70,8 @@ The kind `units` of the pack, compared value by value with ICU4C's unit data fil
 
 Every unit of CLDR (238) in 3 widths with 14 numbers, and the names of the units, for the 960 identifiers: 10,281,600 texts. The same but 3,995 in `sr-Cyrl-ME`: ICU4C ships no unit data for it and writes the texts of Serbian in Latin script (as for its currency names and zone names).
 
+Compound units that CLDR does not have as one unit ("square-kilometer-per-hour"), old names of units and texts that are no units: 40 identifiers in 3 widths with 14 numbers for the 960 identifiers, 1,612,800 texts. The same but 980 in `sr-Cyrl-ME` (as above). Not compared: the name of a compound unit (ICU4C gives an empty name, the library gives none).
+
 ## 3. Not yet done
 
 | What | Why |

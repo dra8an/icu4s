@@ -11,7 +11,7 @@ struct UnitData {
     let table: TableReader
     let start: Int?
 
-    static let name = 6, per = 7, gender = 8, identifier = 9, sameAs = 10
+    static let name = 6, per = 7, gender = 8, identifier = 9, sameAs = 10, simple = 11, oldName = 12
 
     init(table: TableReader, locale: String) {
         self.table = table
@@ -67,13 +67,24 @@ struct UnitData {
         return nil
     }
 
-    /// The patterns of a unit for the 6 plural forms. nil for a unit that the data does not have.
-    func patterns(of identifier: String, width: Int) -> [String?]? {
+    /// The patterns of a unit for the 6 plural forms: of a unit of CLDR, or made for a compound unit.
+    /// nil for a unit that the data does not have.
+    func patterns(of identifier: String, width: Int, locale: String) -> [String?]? {
         // ICU4C writes a unit for the age of a person ("year-person") with the patterns of the plain unit.
-        let name = identifier.hasSuffix("-person") ? String(identifier.dropLast(7)) : identifier
-        guard let unit = unit(name) else { return nil }
-        let patterns = (0..<6).map { form(unit, width: width, $0) }
-        return patterns[5] == nil ? nil : patterns
+        func known(_ name: String) -> Int? { unit(name.hasSuffix("-person") ? String(name.dropLast(7)) : name) }
+        var number = known(identifier)
+        var parsed: MeasureUnit?
+        if number == nil {
+            // The identifier in its one form ("metric-ton" is "tonne"): a unit of CLDR, or else a compound unit.
+            parsed = MeasureUnit(identifier, data: self)
+            guard let unit = parsed, !unit.isMixed, let normal = unit.serialized() else { return nil }
+            number = known(normal)
+        }
+        if let number {
+            let patterns = (0..<6).map { form(number, width: width, $0) }
+            return patterns[5] == nil ? nil : patterns
+        }
+        return parsed.flatMap { patterns(ofCompound: $0, width: width, locale: locale) }
     }
 }
 
@@ -106,9 +117,13 @@ func unitFormatter(_ unit: String?, _ given: ICUNumberOptions, _ locale: String,
     }
     let data = UnitData(table: TableReader(table: units, locales: locales, kind: 10, name: "units"), locale: locale)
     // A unit divided by a unit: "meter" and "second" are "meter-per-second" (without the categories).
-    if let per = options.perUnit { name = data.name(name) + "-per-" + data.name(per) }
+    if let per = options.perUnit {
+        let upper = data.name(name), lower = data.name(per)
+        name = upper + "-per-" + lower
+        if let a = MeasureUnit(upper, data: data), let b = MeasureUnit(lower, data: data), let both = a.divided(by: b)?.serialized() { name = both }
+    }
     formatter.missing.removeAll { $0 == "units" }
-    if let patterns = data.patterns(of: name, width: options.currencyWidth.unitWidth) {
+    if let patterns = data.patterns(of: name, width: options.currencyWidth.unitWidth, locale: locale) {
         formatter.unitPatterns = patterns
     } else {
         formatter.missing.append("the unit \(name)")
@@ -145,8 +160,10 @@ extension ICUUnitFormat {
     /// The name of a unit: "meters", "m". nil for a unit that the data does not have.
     public func displayName(ofUnitIdentifier unit: String, width: ICUNumberOptions.CurrencyWidth = .short, inLocaleIdentifier identifier: String) -> String? {
         let data = UnitData(table: TableReader(table: self.units, locales: self.locales, kind: 10, name: "units"), locale: identifier)
-        let name = unit.hasSuffix("-person") ? String(unit.dropLast(7)) : unit
-        return data.unit(name).flatMap { data.form($0, width: width.unitWidth, UnitData.name) }
+        func known(_ name: String) -> Int? { data.unit(name.hasSuffix("-person") ? String(name.dropLast(7)) : name) }
+        // A unit of CLDR, also by an old name ("metric-ton"). A compound unit has no name.
+        let number = known(unit) ?? MeasureUnit(unit, data: data)?.serialized().flatMap(known)
+        return number.flatMap { data.form($0, width: width.unitWidth, UnitData.name) }
     }
 
     func resolve(_ unit: String?, _ options: ICUNumberOptions, _ locale: String) -> ICUNumberFormatter {

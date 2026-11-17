@@ -229,7 +229,9 @@ public struct Tool {
            case .object(let keys)? = configuration["keys"], case .array(let items)? = keys["unit"] {
             listedUnits = items.compactMap { if case .string(let name) = $0 { return name } else { return nil } }
         }
-        for name in listedUnits where name != Manifest.all && !unitNames.contains(name) {
+        // A unit of the data, or a compound unit of such units ("square-kilometer-per-hour"): the cut keeps its simple units.
+        for name in listedUnits where name != Manifest.all && !unitNames.contains(name)
+            && !(name.contains("-") && name.utf8.allSatisfy { ($0 >= 97 && $0 <= 122) || ($0 >= 48 && $0 <= 57) || $0 == 45 }) {
             throw Stop("\(Tool.configurationFile): not a unit of the data (for example \"meter\", \"kilometer-per-hour\"): \(name)")
         }
         for name in listedCurrencies where name != Manifest.all && Registry.currencyCode(name) == nil {
