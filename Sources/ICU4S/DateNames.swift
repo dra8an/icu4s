@@ -71,6 +71,11 @@ public struct CalendarNames: Sendable {
     /// The items that a set has.
     func items(_ group: Int) -> [Int] { CalendarTable(table: table).items(group) }
 
+    /// The plural rules of the locale for ordinal numbers. nil: the locale has no names for the days of a month.
+    func ordinalRules() -> PluralRuleSet? {
+        table.find(from: start, key: 3).map { PluralRuleSet(table.string($0.reference)) }
+    }
+
     /// The rule that says which day period an hour is in: 26 letters (see DataBuild/tables.py). nil: the locale has no rule.
     func dayPeriodRule() -> [UInt8]? {
         guard let found = table.find(from: start, key: 0) else { return nil }

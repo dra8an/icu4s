@@ -11,6 +11,7 @@ import sys
 import xml.etree.ElementTree as ElementTree
 
 import cldr
+import kind_plurals
 import tables
 
 DAYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"]
@@ -29,7 +30,8 @@ SHAPES = {
 
 
 YEAR_NAMES_PATH = [("cyclicNameSets", None), ("cyclicNameSet", "years"), ("cyclicNameContext", "format"), ("cyclicNameWidth", "abbreviated")]
-LEAVES = {"eras": "era", "cyclicNameSets": "cyclicName", "monthPatterns": "monthPattern"}
+DAY_OF_MONTH_PATH = [("dayOfMonths", None), ("dayOfMonthContext", "format"), ("dayOfMonthWidth", "abbreviated")]
+LEAVES = {"eras": "era", "cyclicNameSets": "cyclicName", "monthPatterns": "monthPattern", "dayOfMonths": "dayOfMonth"}
 
 
 def all_sets():
@@ -46,6 +48,8 @@ def all_sets():
     yield tables.YEAR_NAMES_SET, YEAR_NAMES_PATH
     for (context, width), a_set in tables.LEAP_PATTERN_SETS.items():
         yield a_set, [("monthPatterns", None), ("monthPatternContext", context), ("monthPatternWidth", width)]
+    # The day of a month as a name ("1st"). ICU4C has only this width.
+    yield tables.DAY_OF_MONTH_SET, DAY_OF_MONTH_PATH
 
 
 def set_of_path(path):
@@ -58,12 +62,20 @@ def set_of_path(path):
         return tables.YEAR_NAMES_SET
     if path[0][0] == "monthPatterns":
         return tables.LEAP_PATTERN_SETS[(path[1][1], path[2][1])]
+    if path[0][0] == "dayOfMonths":
+        if path != DAY_OF_MONTH_PATH:
+            sys.exit("an alias to names of days of the month that the table does not have: %s" % path)
+        return tables.DAY_OF_MONTH_SET
     return tables.set_id(path[0][0], path[1][1], path[2][1])
 
 
 def item_of(kind, element, skipped):
     """The item number of a leaf element, or None when the table does not take it."""
     value = element.get("type")
+    if kind == "dayOfMonths":
+        if element.get("ordinal"):
+            return tables.ORDINAL_CATEGORIES.index(element.get("ordinal"))
+        return 100 + int(value)
     if kind == "months":
         if element.get("yeartype") == "leap":
             if value != "7":
@@ -250,6 +262,12 @@ class DateNames:
             if locale == "und":
                 region = "001"   # root has the hour cycle of the world, as in ICU4C
             self.own[locale][tables.HOUR_CYCLE_KEY] = self.hours.get("%s_%s" % (language, region), self.hours.get(region, "H|H"))
+        # The plural rules for ordinal numbers, for the locales that have names for the days of a month.
+        ordinals = kind_plurals.Plurals(self.cldr_folder)
+        has_names = {locale for locale, entries in self.own.items() if any(key >> 16 & 0xFF == tables.DAY_OF_MONTH_SET for key in entries)}
+        for locale in locales.parents:
+            if any(step in has_names for step in locales.chain(locale)):
+                self.own[locale][tables.ORDINAL_RULES_KEY] = ordinals.rule_for(1, locale)
         table = tables.Table(self.kind)
         table.calendars = self.calendars
         table.fallbacks = self.fallbacks

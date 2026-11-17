@@ -275,7 +275,16 @@ public struct ICUDateFormatter: Sendable {
             guard let pattern = names.name(names.calendarCode << 8 | set, 0) else { return month }
             return DatePattern.combine(glue: pattern, date: "", time: month)
         case "d":
-            return digits.text(fields.day, minimum: count)
+            guard count >= 3, fields.day >= 1 else { return digits.text(fields.day, minimum: count) }
+            // The day as a name ("1st", "1er"), in the locales that have such names: the name of the day itself, or
+            // else the pattern for the plural category of the day as an ordinal number, or else for "other".
+            let group = names.calendarCode << 8 | 48
+            if let name = names.name(group, 100 + fields.day), !name.isEmpty { return name }
+            let number = digits.text(fields.day)
+            let category = names.ordinalRules()?.category(PluralOperands(fields.day)) ?? .other
+            let index = ICUPluralCategory.allCases.firstIndex(of: category) ?? 5
+            guard let pattern = [names.name(group, index), names.name(group, 5)].compactMap({ $0 }).first(where: { !$0.isEmpty }) else { return number }
+            return DatePattern.combine(glue: pattern, date: "", time: number)
         case "D":
             return digits.text(fields.dayOfYear, minimum: count)
         case "E":

@@ -85,7 +85,7 @@ A port of the date-time pattern generator of ICU4C (`icu4c/source/i18n/dtptngen.
 Done: names, styles, patterns, skeletons, 19 calendars, weeks, time zones (rules, all name forms), alias locales; compared with ICU4C for 960 identifiers; ICU4C's own tests where they format (`format.txt`, `dtptngts.cpp` in part, `dtfmttst.cpp` in part, `erarulestest.cpp` in part).
 
 Open, in the order that I would do them:
-1. The day of the month as "1st" (`ddd`): needs the ordinal plural rules. With number formatting.
+1. (done) The day of the month as "1st" (`ddd`).
 2. Relative dates ("tomorrow", "in 3 days"; `reldatefmttest.cpp`, `TestRelative*`, the relative styles of `format.txt`): needs plural rules.
 3. Date intervals (`dtifmtts.cpp`).
 4. The keywords of a locale: `-u-ca-`, `-u-nu-`, `-u-hc-`, `-u-rg-`; the calendar of a locale (`fa` is Persian); the hour cycle of a region that is not a locale of the data.
@@ -98,10 +98,11 @@ Open, in the order that I would do them:
 A port of ICU4C's number formatter (decision 35). Steps:
 - [x] N1. Data: the number patterns and the minimum grouping digits in the kind `numbers`.
 - [x] N2. The core: `DecimalQuantity.swift`, `NumberPattern.swift`, `NumberFormat.swift`, `NumberSkeleton.swift`. Against ICU4C: 84 skeletons × 63 numbers × 960 identifiers = 5,080,320 texts, all the same but 2 known cases where ICU4C is wrong (decision 36).
-- [x] N3 (first part: the rules; the day of the month in dates is still open). The plural rules (cardinal and ordinal): a new kind `plurals`, from `supplemental/plurals.xml` and `ordinals.xml`. ICU4C: `plurrule.cpp`; tests `plurults.cpp`. Then the day of the month as "1st" in dates (`ddd`, `TestDayNames`).
+- [x] N3. The plural rules (cardinal and ordinal): a new kind `plurals`, from `supplemental/plurals.xml` and `ordinals.xml`. ICU4C: `plurrule.cpp`; tests `plurults.cpp`. Then the day of the month as "1st" in dates (`ddd`, `TestDayNames`).
 - [ ] N4. Compact notation (`compact-short`, `compact-long`): a new kind with the compact patterns. ICU4C: `number_compact.cpp`.
 - [ ] N5. Currencies: names and symbols (a new kind, cut by currency), the digits and rounding of each currency (`supplementalData.xml`), the currency patterns and spacing, `unit-width-*`. ICU4C: `number_currencysymbols.cpp`, `ucurr.cpp`.
 - [ ] N6. A scale by any factor; the styles and patterns of `DecimalFormat` (`number_mapper.cpp`): decimal, percent, scientific, currency, a pattern as text, padding.
 - [ ] N7. ICU4C's tests: `numbertest_api.cpp`, `numbertest_skeletons.cpp`, `numbertest_decimalquantity.cpp`, `numbertest_patternstring.cpp`, `numberpermutationtest.txt`, `numberformattestspecification.txt`, `numfmtst.cpp`.
 - 2026-11-17. Number formatting N1 and N2 done. Tests: 102 + 19.
 - 2026-11-17. Number formatting is the module `ICU4SNumbers` (decision 37). The plural rules are done (decision 38): 489,600 categories the same as ICU4C. Tests: 106 + 19.
+- 2026-11-17. The day of the month as a name in dates (`ddd`: "Jan 1st", "1er avr."): the same as ICU4C for 31 days in 960 identifiers and 3 calendars; `TestDayNames` of `dtfmttst.cpp` ported. Tests: 107 + 19.

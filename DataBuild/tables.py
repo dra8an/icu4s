@@ -87,6 +87,8 @@ dates/names: a key is 32 bits: calendar (8 bits), set (8 bits), item (16 bits).
         (0 Sunday to 6 Saturday), and how many days of a year its first week must have (1 to 7).
         Its set 0, item 2 is the hour cycle of the locale, for skeletons: the preferred hour letter
         and the allowed forms, "H|H h hB".
+        Its set 0, item 3 is the plural rules for ordinal numbers of the locale, as in the kind plurals, for
+        the day of a month as a name ("1st"). Only the locales with such names have it.
         Its set 1 is the names of the fields of a date ("year", "month"), for a skeleton with a field
         that no pattern of the locale has. The item is the number of the field in ICU: 0 era, 1 year,
         2 quarter, 3 month, 4 week of year, 5 week of month, 6 weekday, 7 day of year, 8 weekday of
@@ -205,6 +207,7 @@ def region_of_identifier(identifier):
 
 WEEK_RULE_KEY = 1          # dates/names: calendar 0, set 0, item 1
 HOUR_CYCLE_KEY = 2         # dates/names: calendar 0, set 0, item 2
+ORDINAL_RULES_KEY = 3      # dates/names: calendar 0, set 0, item 3
 FIELD_NAMES = ["era", "year", "quarter", "month", "week", "weekOfMonth", "weekday", "dayOfYear", "weekdayOfMonth", "day",
                "dayperiod", "hour", "minute", "second", None, "zone"]
 INHERITS = 128             # a fallback from "set + 128": the set inherits the items of the target
@@ -240,7 +243,15 @@ LEAP_PATTERN_SETS = {("format", "wide"): 41, ("format", "abbreviated"): 42, ("fo
                      ("numeric", "all"): 47}
 
 
+# The day of a month as a name: "1st", "1er". The items 0 to 5 are a pattern for each plural category of ordinal
+# numbers (zero, one, two, few, many, other: "{0}st"); the item 100 + n is the name of the day n itself.
+DAY_OF_MONTH_SET = 48
+ORDINAL_CATEGORIES = ["zero", "one", "two", "few", "many", "other"]
+
+
 def set_text(value):
+    if value == DAY_OF_MONTH_SET:
+        return "dayOfMonths/format/abbreviated"
     if value == YEAR_NAMES_SET:
         return "yearNames/format/abbreviated"
     if value > YEAR_NAMES_SET:

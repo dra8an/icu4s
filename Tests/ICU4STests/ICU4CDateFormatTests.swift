@@ -384,3 +384,25 @@ extension ICU4CDateFormatTests {
         #expect(CalendarSystem.japaneseEras.map(\.era) == [232, 233, 234, 235, 236])
     }
 }
+
+extension ICU4CDateFormatTests {
+    /// The day of the month as a name, from the pattern for a skeleton with "ddd". The zone is GMT.
+    @Test func testDayNames() throws {
+        let cases: [(String, String, Int, Int, String)] = [
+            ("en", "yMMMddd", 1, 1, "Jan 1st, 2026"), ("en", "yMMMddd", 1, 2, "Jan 2nd, 2026"), ("en", "yMMMddd", 1, 3, "Jan 3rd, 2026"),
+            ("en", "yMMMddd", 1, 4, "Jan 4th, 2026"), ("en", "yMMMddd", 1, 5, "Jan 5th, 2026"), ("en", "yMMMddd", 1, 7, "Jan 7th, 2026"),
+            ("en", "yMMMddd", 1, 9, "Jan 9th, 2026"), ("en", "yMMMddd", 1, 11, "Jan 11th, 2026"), ("en", "yMMMddd", 1, 12, "Jan 12th, 2026"),
+            ("en", "yMMMddd", 1, 13, "Jan 13th, 2026"), ("en", "yMMMddd", 1, 21, "Jan 21st, 2026"), ("en", "yMMMddd", 1, 22, "Jan 22nd, 2026"),
+            ("en", "yMMMddd", 1, 23, "Jan 23rd, 2026"), ("en", "yMMMddd", 1, 30, "Jan 30th, 2026"), ("en", "yMMMddd", 1, 31, "Jan 31st, 2026"),
+            ("en", "yMMMdddd", 1, 31, "Jan 31st, 2026"), ("en", "yMMMddddd", 1, 31, "Jan 31st, 2026"),
+            ("fr", "yMMMddd", 4, 1, "1er avr. 2026"), ("fr", "yMMMddd", 4, 2, "2 avr. 2026"), ("fr", "yMMMddd", 4, 3, "3 avr. 2026"),
+            ("fr", "yMMMddd", 4, 5, "5 avr. 2026"), ("fr", "yMMMddd", 4, 10, "10 avr. 2026"), ("fr", "yMMMddd", 4, 11, "11 avr. 2026"),
+            ("fr", "yMMMddd", 4, 21, "21 avr. 2026"),
+        ]
+        for (locale, skeleton, month, day, expected) in cases {
+            let formatter = try #require(full.dateFormat.formatter(skeleton: skeleton, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: locale))
+            let date = Double(ICU4CSetup.day(2026, month, day) * 86_400)
+            #expect(formatter.format(secondsSince1970: date) == expected, "\(locale) \(skeleton) \(month)/\(day)")
+        }
+    }
+}

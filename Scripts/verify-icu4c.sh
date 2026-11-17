@@ -139,6 +139,15 @@ for CALENDAR in gregorian japanese hebrew; do
     DYLD_LIBRARY_PATH=$ICU/lib $W/icu_skeletons $CALENDAR Verification/skeletons.txt < $W/locales.txt > $W/skeletons-$CALENDAR-icu.txt
     python3 -I -B Verification/compare_lines.py $W/skeletons-$CALENDAR-swift.txt $W/skeletons-$CALENDAR-icu.txt | cut -c1-400
 done
+# The day of the month as a name ("1st", "1er"): the 31 days of January 2026.
+DAYS=$(python3 -I -B -c "print(' '.join(str(1767268800 + 86400 * d) for d in range(31)))")
+for CALENDAR in gregorian japanese hebrew; do
+    echo
+    echo "== the day of the month as a name: the pattern \"ddd | dddd | d\", 31 days, the calendar $CALENDAR =="
+    $VERIFY pattern $CALENDAR "ddd | dddd | d" $DAYS < $W/locales.txt > $W/daynames-$CALENDAR-swift.txt
+    DYLD_LIBRARY_PATH=$ICU/lib $W/icu_pattern $CALENDAR "ddd | dddd | d" $DAYS < $W/locales.txt > $W/daynames-$CALENDAR-icu.txt
+    python3 -I -B Verification/compare_lines.py $W/daynames-$CALENDAR-swift.txt $W/daynames-$CALENDAR-icu.txt | cut -c1-300
+done
 # Number formatting: skeletons of ICU (precision, rounding, grouping, signs, percent, scientific notation, numbering
 # systems) with numbers as decimal texts and as doubles. 2 differences are known (Verification/known-differences.md):
 # an exponent of 2 digits in digits outside of the first plane of Unicode, and a number above 10 to the power 34
