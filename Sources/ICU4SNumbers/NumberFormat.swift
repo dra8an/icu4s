@@ -43,6 +43,8 @@ public struct ICUNumberOptions: Sendable {
         case simple
         /// "1.234E3". `engineering`: the exponent is a multiple of 3.
         case scientific(engineering: Bool = false, minExponentDigits: Int = 1, exponentSign: ICUSignDisplay = .auto)
+        /// "1.2K", or with `long` "1.2 thousand". Only a formatter of `ICUCompactNumberFormat` has the data for it.
+        case compact(long: Bool = false)
     }
 
     public enum Unit: Sendable, Equatable {
@@ -54,12 +56,13 @@ public struct ICUNumberOptions: Sendable {
 
     public var notation = Notation.simple
     public var unit = Unit.none
-    /// nil: at most 6 digits after the decimal point.
+    /// nil: at most 6 digits after the decimal point. In compact notation: a whole number, but at least 2 digits ("1.2K", "12K").
     public var precision: ICUNumberPrecision?
     /// True: no decimal point and no zeros after it when the rounded number is whole.
     public var hideTrailingZerosIfWhole = false
     public var roundingMode = ICURoundingMode.halfEven
-    public var grouping = ICUNumberGrouping.auto
+    /// nil: `auto`. In compact notation: `min2`.
+    public var grouping: ICUNumberGrouping?
     /// The digits before the decimal point: at least this many (with zeros), and at most this many (nil: no limit).
     public var minIntegerDigits = 1
     public var maxIntegerDigits: Int?
@@ -91,8 +94,14 @@ public struct ICUNumberFormatter: Sendable {
     let groupingPrimary: Int
     let groupingSecondary: Int
     let minGrouping: Int
+    /// For compact notation: the patterns, and the plural rules that choose among them.
+    let compact: CompactData?
+    let pluralRules: PluralRuleSet?
+    /// What the formatter cannot do, because its data does not have it: "compact notation" for a formatter
+    /// that is not from `ICUCompactNumberFormat`. Such a formatter writes the number in simple notation.
+    public let missing: [String]
 
-    init(numbers: NumbersTable, locale: String, options: ICUNumberOptions) {
+    init(numbers: NumbersTable, locale: String, options: ICUNumberOptions, compact compactTable: TableReader? = nil, plurals: TableReader? = nil) {
         self.options = options
         let place = LocaleStart(table: numbers.table, kind: "numbers", identifier: locale)
         requestedLocale = place.requested
@@ -117,17 +126,33 @@ public struct ICUNumberFormatter: Sendable {
         let text = numbers.pattern(item, system: numberingSystem, from: place.start) ?? (item == 0 ? "#,##0.###" : "#,##0%")
         pattern = NumberPattern(text) ?? NumberPattern("#,##0.###")!
         // Grouper::setLocaleData of ICU4C.
-        let locale = Int(numbers.minimumGrouping(from: place.start) ?? "1") ?? 1
+        let localeMinimum = Int(numbers.minimumGrouping(from: place.start) ?? "1") ?? 1
         var primary = pattern.positive.grouping.primary, secondary = pattern.positive.grouping.secondary
         if secondary == -1 { primary = options.grouping == .onAligned ? 3 : -1 }
         if pattern.positive.grouping.tertiary == -1 { secondary = primary }
-        switch options.grouping {
+        var isCompact = false
+        if case .compact = options.notation { isCompact = true }
+        switch options.grouping ?? (isCompact ? .min2 : .auto) {
         case .off: (groupingPrimary, groupingSecondary, minGrouping) = (-1, -1, 1)
-        case .auto: (groupingPrimary, groupingSecondary, minGrouping) = (primary, secondary, locale)
-        case .min2: (groupingPrimary, groupingSecondary, minGrouping) = (primary, secondary, max(2, locale))
+        case .auto: (groupingPrimary, groupingSecondary, minGrouping) = (primary, secondary, localeMinimum)
+        case .min2: (groupingPrimary, groupingSecondary, minGrouping) = (primary, secondary, max(2, localeMinimum))
         case .onAligned: (groupingPrimary, groupingSecondary, minGrouping) = (primary, secondary, 1)
         case .thousands: (groupingPrimary, groupingSecondary, minGrouping) = (3, 3, 1)
         }
+        // Compact notation.
+        var compact: CompactData?, pluralRules: PluralRuleSet?
+        if case .compact(let long) = options.notation, let compactTable {
+            let start = LocaleStart(table: compactTable, kind: "numbers/compact", identifier: locale).start
+            compact = CompactData(table: compactTable, start: start, system: numberingSystem, long: long, currency: false)
+            if let plurals {
+                let text = plurals.find(from: LocaleStart(table: plurals, kind: "plurals", identifier: locale).start, key: 0).map { plurals.string($0.reference) }
+                pluralRules = PluralRuleSet(text ?? "")
+            }
+        }
+        self.compact = compact
+        self.pluralRules = pluralRules
+        // A percentage in compact notation is written as a unit of measure in ICU4C, with the unit patterns of the locale.
+        missing = (isCompact && compact == nil ? ["compact notation"] : []) + (isCompact && options.unit != .none ? ["a unit in compact notation"] : [])
     }
 
     public func format(_ value: Double) -> String { format(DecimalQuantity(value)) }
@@ -148,7 +173,11 @@ public struct ICUNumberFormatter: Sendable {
         func displayFraction(_ min: Int) -> Int { min == 0 ? Int.max : -min }
         func displaySignificant(_ min: Int) -> Int { (value.isZeroish ? 0 : value.magnitude) - min + 1 }
         var minFraction = 0
-        switch options.precision ?? .fraction(min: 0, max: 6) {
+        var precision = options.precision ?? .fraction(min: 0, max: 6)
+        if options.precision == nil, compact != nil {
+            precision = .fractionAndSignificant(minFraction: 0, maxFraction: 0, minSignificant: 1, maxSignificant: 2, relaxed: true, retainTrailingZeros: true)
+        }
+        switch precision {
         case .unlimited:
             break
         case .fraction(let min, let max):
@@ -197,9 +226,39 @@ public struct ICUNumberFormatter: Sendable {
         var value = input
         if !value.isNaN && !value.isInfinite { value.adjustMagnitude(options.scalePowerOfTen) }
         var exponentText = ""
+        var pattern = self.pattern
+        var omitsNumber = false
         switch options.notation {
         case .simple:
             round(&value)
+        case .compact:
+            // CompactHandler of ICU4C: the number is moved by the zeros of the pattern for its magnitude ("00K": by 3),
+            // then rounded; when the rounding gives one digit more (999,999 is 1,000K), moved again for the next magnitude.
+            guard let compact, !value.isNaN, !value.isInfinite else { round(&value); break }
+            var magnitude = 0
+            if value.isZeroish {
+                round(&value)
+            } else {
+                let before = value.magnitude
+                var chosen = compact.multiplier(before)
+                value.adjustMagnitude(chosen)
+                round(&value)
+                if !value.isZeroish && value.magnitude != before + chosen {
+                    let other = compact.multiplier(before + 1)
+                    if other != chosen {
+                        value.adjustMagnitude(other - chosen)
+                        round(&value)
+                        chosen = other
+                    }
+                }
+                magnitude = (value.isZeroish ? 0 : value.magnitude) - chosen
+                value.exponent = -chosen
+            }
+            if let text = compact.pattern(magnitude, value, pluralRules), let parsed = compact.parsed[text] {
+                pattern = parsed
+                // A pattern with no place for the number ("mille" for exactly 1000 in French): the text alone.
+                omitsNumber = parsed.positive.integerTotal == 0
+            }
         case .scientific(let engineering, let minExponentDigits, let exponentSign):
             // ScientificHandler of ICU4C: the number is moved so that it has one digit before the decimal point
             // (1 to 3 digits with "engineering"), then rounded; when the rounding gives one digit more, moved again.
@@ -267,6 +326,7 @@ public struct ICUNumberFormatter: Sendable {
             if number.isEmpty { number = digits[0] }
         }
         number += exponentText
+        if omitsNumber { number = "" }
         // "Not a number" counts as zero for the sign, as in ICU4C.
         let sign = NumberPattern.signType(options.sign, negative: value.isNegative && !value.isNaN, zero: value.isZeroish && !value.isInfinite)
         let perMille = options.unit == .permille

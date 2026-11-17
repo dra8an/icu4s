@@ -31,6 +31,7 @@ KINDS = {
     "numbers": (True, ("numbering-system",)),
     "numbers/spellout": (True, ()),
     "plurals": (True, ()),
+    "numbers/compact": (True, ()),
     "currencies": (True, ("currency",)),
     "units": (True, ("unit",)),
     "lists": (True, ()),

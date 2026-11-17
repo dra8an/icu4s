@@ -19,6 +19,7 @@ extern const uint8_t icu4s_dates_patterns_v1[];   // dates/patterns
 extern const uint8_t icu4s_zones_rules_v1[];   // zones/rules
 extern const uint8_t icu4s_zones_names_v1[];   // zones/names
 extern const uint8_t icu4s_plurals_v1[];   // plurals
+extern const uint8_t icu4s_numbers_compact_v1[];   // numbers/compact
 
 // The display names of regions: names/regions.
 typedef struct ICU4S_NAME("ICUDisplayNames") icu4s_display_names { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_display_names;
@@ -39,6 +40,10 @@ static inline icu4s_time_zones icu4s_time_zones_table(void) ICU4S_NAME("getter:I
 // Number formatting: numbers.
 typedef struct ICU4S_NAME("ICUNumberFormat") icu4s_number_format { const uint8_t * _Nonnull numbers; const uint8_t * _Nonnull locales; } icu4s_number_format;
 static inline icu4s_number_format icu4s_number_format_tables(void) ICU4S_NAME("getter:ICUNumberFormat.tables()") { icu4s_number_format value = { icu4s_numbers_v1, icu4s_locales_v1 }; return value; }
+
+// Number formatting in compact notation (1.2K): numbers, numbers/compact, plurals.
+typedef struct ICU4S_NAME("ICUCompactNumberFormat") icu4s_compact_number_format { const uint8_t * _Nonnull numbers; const uint8_t * _Nonnull compact; const uint8_t * _Nonnull plurals; const uint8_t * _Nonnull locales; } icu4s_compact_number_format;
+static inline icu4s_compact_number_format icu4s_compact_number_format_tables(void) ICU4S_NAME("getter:ICUCompactNumberFormat.tables()") { icu4s_compact_number_format value = { icu4s_numbers_v1, icu4s_numbers_compact_v1, icu4s_plurals_v1, icu4s_locales_v1 }; return value; }
 
 // The plural rules: which form of a word goes with a number: plurals.
 typedef struct ICU4S_NAME("ICUPluralRules") icu4s_plural_rules { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_plural_rules;

@@ -22,6 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import cldr                 # noqa: E402
 import tables               # noqa: E402
+from kind_compact import Compact              # noqa: E402
 from kind_date_names import DateNames         # noqa: E402
 from kind_date_patterns import DatePatterns   # noqa: E402
 from kind_numbers import Numbers              # noqa: E402
@@ -45,6 +46,7 @@ SYMBOLS = {
     "zones/rules": "icu4s_zones_rules_v1",
     "zones/names": "icu4s_zones_names_v1",
     "plurals": "icu4s_plurals_v1",
+    "numbers/compact": "icu4s_numbers_compact_v1",
 }
 # The values that app code names: (Swift type, C type, Swift name of the value, what it is, [(field, kind)]).
 # A value refers to the tables of its kinds and to the list of locales.
@@ -55,6 +57,8 @@ VALUES = [
      [("names", "dates/names"), ("patterns", "dates/patterns"), ("numbers", "numbers")]),
     ("ICUTimeZones", "icu4s_time_zones", "table", "Time zones", [("rules", "zones/rules"), ("names", "zones/names")]),
     ("ICUNumberFormat", "icu4s_number_format", "tables", "Number formatting", [("numbers", "numbers")]),
+    ("ICUCompactNumberFormat", "icu4s_compact_number_format", "tables", "Number formatting in compact notation (1.2K)",
+     [("numbers", "numbers"), ("compact", "numbers/compact"), ("plurals", "plurals")]),
     ("ICUPluralRules", "icu4s_plural_rules", "table", "The plural rules: which form of a word goes with a number", [("table", "plurals")]),
 ]
 
@@ -63,7 +67,7 @@ def pack(args):
     shipped = set(open(args.locales).read().split())
     locales = tables.LocaleList(cldr.parents_of(args.cldr, shipped))
     rules = ZoneRules()
-    kinds = [Regions(), DateNames(args.cldr), Numbers(args.cldr), DatePatterns(), rules, ZoneNames(args.cldr, rules), Plurals(args.cldr)]
+    kinds = [Regions(), DateNames(args.cldr), Numbers(args.cldr), DatePatterns(), rules, ZoneNames(args.cldr, rules), Plurals(args.cldr), Compact()]
     for locale, root in cldr.main_files(args.cldr, shipped):
         for kind in kinds:
             kind.read(locale, root)

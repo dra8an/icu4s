@@ -82,3 +82,15 @@ numbering-system/arab
 numbering-system/deva
 numbering-system/thai percent scale/100
 numbering-system/arab scientific
+compact-short
+compact-long
+K
+KK
+compact-short .00
+compact-short @@@
+compact-long precision-integer
+compact-short sign-always
+compact-short group-auto
+compact-long rounding-mode-up
+compact-short numbering-system/arab
+compact-short integer-width/*000

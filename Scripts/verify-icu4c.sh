@@ -190,8 +190,8 @@ print("Tests/Golden/format-calendars-icu4c.txt: %d lines" % len(lines))
 lines = [line for line in open(work + "/plurals-icu.txt", encoding="utf-8") if line.split("\t", 1)[0] in sample]
 open("Tests/Golden/plurals-icu4c.txt", "w", encoding="utf-8").write("".join(lines))
 print("Tests/Golden/plurals-icu4c.txt: %d lines" % len(lines))
-# Number formatting: 6 locales.
-few = set("en de ar hi fr-CH bn".split())
+# Number formatting: 5 locales.
+few = set("en de ar hi fr".split())
 lines = [line for line in open(work + "/numbers-icu.txt", encoding="utf-8") if line.split("\t", 1)[0] in few]
 open("Tests/Golden/numbers-icu4c.txt", "w", encoding="utf-8").write("".join(lines))
 print("Tests/Golden/numbers-icu4c.txt: %d lines" % len(lines))

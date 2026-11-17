@@ -117,3 +117,9 @@ Each entry: the date, the decision, the reason, and how to change it. The user w
     - The rules are text, as in CLDR without the samples (`one:i = 1 and v = 0`); the library reads the text when a formatter is made.
     - The manifest format has a new kind name, `plurals`. The document "Data manifest format" does not have it yet.
     - Against ICU4C: 255 numbers × 2 types × 960 identifiers = 489,600 categories, all the same.
+
+39. **Compact notation ("1.2K", "1.2 thousand") is a new kind, `numbers/compact`** (158 KB for all locales), and a value of its own: `ICUCompactNumberFormat.tables.formatter(in: .en).format(1234)`. An app that does not write compact numbers does not ship these patterns. A formatter of `ICUNumberFormat` with a compact notation in its settings writes simple notation and says so (`formatter.missing`).
+    - The value also names the kind `plurals`: the pattern depends on the plural category ("1 millier", "2 mille").
+    - CLDR's "inherit" mark in a compact pattern is not the same as no pattern, because of the rule "with no pattern for *one*, take the pattern for *other*". The data build finds the pattern that the mark stands for, as CLDR defines it (parents, then "the long patterns are the short patterns", then "other"), and the table has it as an entry, as the data of ICU4C has it. One thing follows the data of ICU4C 80 and not the mark: above the largest magnitude that a locale has a long pattern for, ICU has no entry, so 10 to the power 21 in the long form of Asturian is "… millones".
+    - A percentage in compact notation is not done: ICU4C writes it as a unit of measure, with the unit patterns. It comes with the units.
+    - Against ICU4C: 96 skeletons × 91 numbers × 960 identifiers = 8,110,080 texts; the same but the 2 known cases of decision 36.

@@ -195,7 +195,7 @@ struct Random {
         #expect(try data.tables["dates/names"]!.bytes(data.locales).count == cutCases[0].tables["dates/names"])
         #expect(try data.tables["names/regions"]!.bytes(data.locales).count == cutCases[0].tables["names/regions"])
         // All locales and no list of calendars: the full tables.
-        let everything = try Manifest(text: #"{"manifest": 1, "locales": {"*": ["configuration"]}, "kinds": {"dates/names": {"sources": ["code"]}, "names/regions": {"sources": ["code"]}, "numbers": {"sources": ["code"]}, "plurals": {"sources": ["code"]}, "dates/patterns": {"sources": ["code"]}, "zones/rules": {"sources": ["code"]}, "zones/names": {"sources": ["code"]}}}"#)
+        let everything = try Manifest(text: #"{"manifest": 1, "locales": {"*": ["configuration"]}, "kinds": {"dates/names": {"sources": ["code"]}, "names/regions": {"sources": ["code"]}, "numbers": {"sources": ["code"]}, "plurals": {"sources": ["code"]}, "numbers/compact": {"sources": ["code"]}, "dates/patterns": {"sources": ["code"]}, "zones/rules": {"sources": ["code"]}, "zones/names": {"sources": ["code"]}}}"#)
         #expect(try Tool.cut(full, everything).data.bytes() == fullPackBytes)
         // A calendar that the data does not have, and a kind with no table.
         let missing = try Manifest(text: #"{"manifest": 1, "kinds": {"lists": {"sources": ["code"]}}}"#)

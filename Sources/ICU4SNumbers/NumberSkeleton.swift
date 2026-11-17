@@ -6,7 +6,7 @@ import ICU4S
 
 extension ICUNumberOptions {
     /// The settings that a number skeleton gives. nil for a skeleton with an error, and for a setting that
-    /// this version does not have (compact notation, currencies, units of measure).
+    /// this version does not have (currencies, units of measure).
     public init?(skeleton: String) {
         self.init()
         var seen: Set<String> = []
@@ -58,6 +58,10 @@ extension ICUNumberOptions {
         case "notation-simple":
             guard stemOptions.isEmpty else { return nil }
             notation = .simple
+            return "notation"
+        case "compact-short", "compact-long", "K", "KK":
+            guard stemOptions.isEmpty else { return nil }
+            notation = .compact(long: stem == "compact-long" || stem == "KK")
             return "notation"
         case "scientific", "engineering":
             var minExponentDigits = 1, exponentSign = ICUSignDisplay.auto

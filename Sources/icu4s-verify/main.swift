@@ -105,7 +105,11 @@ case "numbers":
     while let locale = readLine() {
         var out = ""
         for skeleton in skeletons {
-            let formatter = ICUNumberOptions(skeleton: skeleton).map { data.numberFormat.formatter($0, inLocaleIdentifier: locale) }
+            // A skeleton with compact notation: the formatter with the compact patterns.
+            let formatter = ICUNumberOptions(skeleton: skeleton).map { options -> ICUNumberFormatter in
+                if case .compact = options.notation { return data.compactNumberFormat.formatter(options, inLocaleIdentifier: locale) }
+                return data.numberFormat.formatter(options, inLocaleIdentifier: locale)
+            }
             for number in numbers {
                 var text = "ERROR"
                 if let formatter {
