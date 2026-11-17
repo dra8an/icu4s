@@ -13,10 +13,17 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "DataBuild"))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cldr  # noqa: E402
+import kind_display_names  # noqa: E402
 import tables  # noqa: E402
 from icu_resource import parse  # noqa: E402
 
-USAGES = ["languages", "script", "territory", "variant", "key", "keyValue"]
+USAGES = kind_display_names.USAGES
+# The keys of the context transforms, for each kind.
+TRANSFORMS = {kind: set() for kind in ("names/languages", "names/scripts", "names/regions", "names/locales")}
+for a_usage in USAGES:
+    for a_place in (0, 1):
+        a_kind, a_key = kind_display_names.transform_key(a_usage, a_place)
+        TRANSFORMS[a_kind].add(a_key)
 
 
 def form_of(table_name):
@@ -76,7 +83,8 @@ def read_transforms(text, out):
             if usage in USAGES:
                 # ICU4C has 2 flags for each usage. A locale that turns a transform of its parent off has 0 there.
                 for place, flag in ((0, menu), (1, alone)):
-                    out["names/locales"][6 << 28 | 2 * USAGES.index(usage) + place] = "titlecase-firstword" if flag == "1" else "no-change"
+                    kind, key = kind_display_names.transform_key(usage, place)
+                    out[kind][key] = "titlecase-firstword" if flag == "1" else "no-change"
 
 
 def main():
@@ -113,11 +121,13 @@ def main():
         same = 0
         counts, by_locale, examples = collections.Counter(), collections.Counter(), []
         for locale in sorted(parents):
-            a = resolved(lambda one: ours.get(one, {}), locale, caches[0])
+            # Not in the name files of ICU4C: the old codes of languages (form 15 of names/languages).
+            a = {key: text for key, text in resolved(lambda one: ours.get(one, {}), locale, caches[0]).items()
+                 if not (kind == "names/languages" and key >> 28 == 15) and not (kind == "names/locales" and key >> 28 in (7, 8))}
             b = resolved(lambda one: theirs[one][kind], locale, caches[1])
             for key in set(a) | set(b):
                 # No transform is the same as the transform "no-change".
-                if a.get(key) == b.get(key) or (kind == "names/locales" and key >> 28 == 6 and {a.get(key), b.get(key)} == {None, "no-change"}):
+                if a.get(key) == b.get(key) or (key in TRANSFORMS[kind] and {a.get(key), b.get(key)} == {None, "no-change"}):
                     same += 1
                 else:
                     counts["only ours" if key not in b else "only ICU4C" if key not in a else "another text"] += 1

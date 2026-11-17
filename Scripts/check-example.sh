@@ -159,3 +159,23 @@ tool work/UnitApp update | grep -E '^  [+~]|^data: units|in total' | cut -c1-200
 build work/UnitApp
 work/UnitApp/.build/release/DemoApp celsius | tail -1
 work/UnitApp/.build/release/DemoApp mile | tail -1
+
+echo
+echo "== 11. An app that shows the names of languages and of locales =="
+copy_app NamesApp
+sed -i '' 's|dependencies: \[.product(name: "ICU4S", package: "icu4s"), "DemoAppICUData"\]|dependencies: [.product(name: "ICU4S", package: "icu4s"), .product(name: "ICU4SDisplayNames", package: "icu4s"), "DemoAppICUData"]|' work/NamesApp/Package.swift
+sed -i '' 's|^import ICU4S$|import ICU4S\nimport ICU4SDisplayNames|' work/NamesApp/Sources/DemoApp/main.swift
+cat >> work/NamesApp/Sources/DemoApp/main.swift <<'SWIFT'
+print("de languages: " + ["en", "fr", "ja"].map { ICULanguageNames.table.names(in: .de)[$0] ?? "?" }.joined(separator: ", "))
+SWIFT
+echo "-- the code shows only the names of languages"
+tool work/NamesApp update | grep -E '^  [+~]|^data: names|in total' | cut -c1-200
+build work/NamesApp
+work/NamesApp/.build/release/DemoApp | tail -1
+echo "the app: $(stat -f%z work/NamesApp/.build/release/DemoApp) bytes"
+echo "-- the code shows the name of a whole locale: 4 kinds of names"
+echo 'print("de locale: " + (ICULocaleDisplayNames.tables.names(in: .de).localeDisplayName("zh-Hant-TW") ?? "?"))' >> work/NamesApp/Sources/DemoApp/main.swift
+tool work/NamesApp update | grep -E '^  [+~]|^data: names|in total' | cut -c1-200
+build work/NamesApp
+work/NamesApp/.build/release/DemoApp | tail -1
+echo "the app: $(stat -f%z work/NamesApp/.build/release/DemoApp) bytes"

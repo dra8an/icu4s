@@ -1,7 +1,7 @@
 """The kind names/regions: the display names of regions, from localeDisplayNames/territories.
 
 A key is 16 bits: form (4 bits: tables.NAME_FORMS; 0 the name, 1 "short", 3 "variant"), then the region (11 bits):
-2 letters as a number in base 26, or 676 + the 3 digits.
+2 letters as a number in base 26, or 676 + the 3 digits. Form 15: the context transforms (kind_display_names.py).
 """
 import re
 
@@ -31,6 +31,8 @@ class Regions:
                 self.skipped["bad code"] += 1
             else:
                 names[tables.NAME_FORMS.index(form) << 11 | tables.region_key(code)] = element.text
+        # Form 15: whether the name of a region gets a capital letter in a menu (item 0) or alone (item 1).
+        kind_display_names.read_transforms(root, self.kind, names, self.skipped)
 
     def finish(self, locales):
         kind_display_names.drop_same_forms(self.own, locales, 11)

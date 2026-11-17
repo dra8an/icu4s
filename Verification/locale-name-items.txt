@@ -1,0 +1,2586 @@
+locale af
+locale af-NA
+locale af-ZA
+locale agq
+locale agq-CM
+locale ak
+locale ak-GH
+locale am
+locale am-ET
+locale ar
+locale ar-001
+locale ar-AE
+locale ar-BH
+locale ar-DJ
+locale ar-DZ
+locale ar-EG
+locale ar-EH
+locale ar-ER
+locale ar-IL
+locale ar-IQ
+locale ar-JO
+locale ar-KM
+locale ar-KW
+locale ar-LB
+locale ar-LY
+locale ar-MA
+locale ar-MR
+locale ar-OM
+locale ar-PS
+locale ar-QA
+locale ar-SA
+locale ar-SD
+locale ar-SO
+locale ar-SS
+locale ar-SY
+locale ar-TD
+locale ar-TN
+locale ar-YE
+locale ars
+locale as
+locale as-IN
+locale asa
+locale asa-TZ
+locale ast
+locale ast-ES
+locale az
+locale az-AZ
+locale az-Cyrl
+locale az-Cyrl-AZ
+locale az-Latn
+locale az-Latn-AZ
+locale ba
+locale ba-RU
+locale bas
+locale bas-CM
+locale be
+locale be-BY
+locale bem
+locale bem-ZM
+locale bez
+locale bez-TZ
+locale bg
+locale bg-BG
+locale bgc
+locale bgc-IN
+locale bho
+locale bho-IN
+locale blo
+locale blo-BJ
+locale bm
+locale bm-ML
+locale bn
+locale bn-BD
+locale bn-IN
+locale bo
+locale bo-CN
+locale bo-IN
+locale br
+locale br-FR
+locale brx
+locale brx-IN
+locale bs
+locale bs-BA
+locale bs-Cyrl
+locale bs-Cyrl-BA
+locale bs-Latn
+locale bs-Latn-BA
+locale bua
+locale bua-RU
+locale ca
+locale ca-AD
+locale ca-ES
+locale ca-FR
+locale ca-IT
+locale ccp
+locale ccp-BD
+locale ccp-IN
+locale ce
+locale ce-RU
+locale ceb
+locale ceb-PH
+locale cgg
+locale cgg-UG
+locale chr
+locale chr-US
+locale ckb
+locale ckb-IQ
+locale ckb-IR
+locale cs
+locale cs-CZ
+locale csw
+locale csw-CA
+locale cv
+locale cv-RU
+locale cy
+locale cy-GB
+locale da
+locale da-DK
+locale da-GL
+locale dav
+locale dav-KE
+locale de
+locale de-AT
+locale de-BE
+locale de-CH
+locale de-DE
+locale de-IT
+locale de-LI
+locale de-LU
+locale dje
+locale dje-NE
+locale doi
+locale doi-IN
+locale dsb
+locale dsb-DE
+locale dua
+locale dua-CM
+locale dyo
+locale dyo-SN
+locale dz
+locale dz-BT
+locale ebu
+locale ebu-KE
+locale ee
+locale ee-GH
+locale ee-TG
+locale el
+locale el-CY
+locale el-GR
+locale en
+locale en-001
+locale en-150
+locale en-AE
+locale en-AG
+locale en-AI
+locale en-AS
+locale en-AT
+locale en-AU
+locale en-BB
+locale en-BE
+locale en-BI
+locale en-BM
+locale en-BS
+locale en-BW
+locale en-BZ
+locale en-CA
+locale en-CC
+locale en-CH
+locale en-CK
+locale en-CM
+locale en-CX
+locale en-CY
+locale en-CZ
+locale en-DE
+locale en-DG
+locale en-DK
+locale en-DM
+locale en-EE
+locale en-ER
+locale en-ES
+locale en-FI
+locale en-FJ
+locale en-FK
+locale en-FM
+locale en-FR
+locale en-GB
+locale en-GD
+locale en-GE
+locale en-GG
+locale en-GH
+locale en-GI
+locale en-GM
+locale en-GS
+locale en-GU
+locale en-GY
+locale en-HK
+locale en-HU
+locale en-ID
+locale en-IE
+locale en-IL
+locale en-IM
+locale en-IN
+locale en-IO
+locale en-IT
+locale en-JE
+locale en-JM
+locale en-JP
+locale en-KE
+locale en-KI
+locale en-KN
+locale en-KY
+locale en-LC
+locale en-LR
+locale en-LS
+locale en-LT
+locale en-LV
+locale en-MG
+locale en-MH
+locale en-MO
+locale en-MP
+locale en-MS
+locale en-MT
+locale en-MU
+locale en-MV
+locale en-MW
+locale en-MY
+locale en-NA
+locale en-NF
+locale en-NG
+locale en-NH
+locale en-NL
+locale en-NO
+locale en-NR
+locale en-NU
+locale en-NZ
+locale en-PG
+locale en-PH
+locale en-PK
+locale en-PL
+locale en-PN
+locale en-PR
+locale en-PT
+locale en-PW
+locale en-RH
+locale en-RO
+locale en-RW
+locale en-SB
+locale en-SC
+locale en-SD
+locale en-SE
+locale en-SG
+locale en-SH
+locale en-SI
+locale en-SK
+locale en-SL
+locale en-SS
+locale en-SX
+locale en-SZ
+locale en-TC
+locale en-TK
+locale en-TO
+locale en-TT
+locale en-TV
+locale en-TZ
+locale en-UA
+locale en-UG
+locale en-UM
+locale en-US
+locale en-US-posix
+locale en-VC
+locale en-VG
+locale en-VI
+locale en-VU
+locale en-WS
+locale en-ZA
+locale en-ZM
+locale en-ZW
+locale eo
+locale eo-001
+locale es
+locale es-419
+locale es-AR
+locale es-BO
+locale es-BR
+locale es-BZ
+locale es-CL
+locale es-CO
+locale es-CR
+locale es-CU
+locale es-DO
+locale es-EA
+locale es-EC
+locale es-ES
+locale es-GQ
+locale es-GT
+locale es-HN
+locale es-IC
+locale es-MX
+locale es-NI
+locale es-PA
+locale es-PE
+locale es-PH
+locale es-PR
+locale es-PY
+locale es-SV
+locale es-US
+locale es-UY
+locale es-VE
+locale et
+locale et-EE
+locale eu
+locale eu-ES
+locale ewo
+locale ewo-CM
+locale fa
+locale fa-AF
+locale fa-IR
+locale ff
+locale ff-Adlm
+locale ff-Adlm-BF
+locale ff-Adlm-CM
+locale ff-Adlm-GH
+locale ff-Adlm-GM
+locale ff-Adlm-GN
+locale ff-Adlm-GW
+locale ff-Adlm-LR
+locale ff-Adlm-MR
+locale ff-Adlm-NE
+locale ff-Adlm-NG
+locale ff-Adlm-SL
+locale ff-Adlm-SN
+locale ff-CM
+locale ff-GN
+locale ff-Latn
+locale ff-Latn-BF
+locale ff-Latn-CM
+locale ff-Latn-GH
+locale ff-Latn-GM
+locale ff-Latn-GN
+locale ff-Latn-GW
+locale ff-Latn-LR
+locale ff-Latn-MR
+locale ff-Latn-NE
+locale ff-Latn-NG
+locale ff-Latn-SL
+locale ff-Latn-SN
+locale ff-MR
+locale ff-SN
+locale fi
+locale fi-FI
+locale fil
+locale fil-PH
+locale fo
+locale fo-DK
+locale fo-FO
+locale fr
+locale fr-BE
+locale fr-BF
+locale fr-BI
+locale fr-BJ
+locale fr-BL
+locale fr-CA
+locale fr-CD
+locale fr-CF
+locale fr-CG
+locale fr-CH
+locale fr-CI
+locale fr-CM
+locale fr-DJ
+locale fr-DZ
+locale fr-FR
+locale fr-GA
+locale fr-GF
+locale fr-GN
+locale fr-GP
+locale fr-GQ
+locale fr-HT
+locale fr-KM
+locale fr-LU
+locale fr-MA
+locale fr-MC
+locale fr-MF
+locale fr-MG
+locale fr-ML
+locale fr-MQ
+locale fr-MR
+locale fr-MU
+locale fr-NC
+locale fr-NE
+locale fr-PF
+locale fr-PM
+locale fr-RE
+locale fr-RW
+locale fr-SC
+locale fr-SN
+locale fr-SY
+locale fr-TD
+locale fr-TG
+locale fr-TN
+locale fr-VU
+locale fr-WF
+locale fr-YT
+locale fur
+locale fur-IT
+locale fy
+locale fy-NL
+locale ga
+locale ga-GB
+locale ga-IE
+locale gaa
+locale gaa-GH
+locale gd
+locale gd-GB
+locale gl
+locale gl-ES
+locale gsw
+locale gsw-CH
+locale gsw-FR
+locale gsw-LI
+locale gu
+locale gu-IN
+locale guz
+locale guz-KE
+locale gv
+locale gv-IM
+locale ha
+locale ha-GH
+locale ha-NE
+locale ha-NG
+locale haw
+locale haw-US
+locale he
+locale he-IL
+locale hi
+locale hi-IN
+locale hi-Latn
+locale hi-Latn-IN
+locale hr
+locale hr-BA
+locale hr-HR
+locale hsb
+locale hsb-DE
+locale hu
+locale hu-HU
+locale hy
+locale hy-AM
+locale ia
+locale ia-001
+locale id
+locale id-ID
+locale ie
+locale ie-EE
+locale ig
+locale ig-NG
+locale ii
+locale ii-CN
+locale in
+locale in-ID
+locale is
+locale is-IS
+locale it
+locale it-CH
+locale it-IT
+locale it-SM
+locale it-VA
+locale iw
+locale iw-IL
+locale ja
+locale ja-JP
+locale jgo
+locale jgo-CM
+locale jmc
+locale jmc-TZ
+locale jv
+locale jv-ID
+locale ka
+locale ka-GE
+locale kab
+locale kab-DZ
+locale kam
+locale kam-KE
+locale kde
+locale kde-TZ
+locale kea
+locale kea-CV
+locale kgp
+locale kgp-BR
+locale khq
+locale khq-ML
+locale ki
+locale ki-KE
+locale kk
+locale kk-Arab
+locale kk-Arab-CN
+locale kk-Cyrl
+locale kk-Cyrl-KZ
+locale kk-KZ
+locale kkj
+locale kkj-CM
+locale kl
+locale kl-GL
+locale kln
+locale kln-KE
+locale km
+locale km-KH
+locale kn
+locale kn-IN
+locale ko
+locale ko-CN
+locale ko-KP
+locale ko-KR
+locale kok
+locale kok-Deva
+locale kok-Deva-IN
+locale kok-Latn
+locale kok-Latn-IN
+locale ks
+locale ks-Arab
+locale ks-Arab-IN
+locale ks-Deva
+locale ks-Deva-IN
+locale ks-IN
+locale ksb
+locale ksb-TZ
+locale ksf
+locale ksf-CM
+locale ksh
+locale ksh-DE
+locale ku
+locale ku-Latn
+locale ku-Latn-IQ
+locale ku-Latn-SY
+locale ku-Latn-TR
+locale ku-SY
+locale ku-TR
+locale kw
+locale kw-GB
+locale kxv
+locale kxv-Deva
+locale kxv-Deva-IN
+locale kxv-IN
+locale kxv-Latn
+locale kxv-Latn-IN
+locale kxv-Orya
+locale kxv-Orya-IN
+locale kxv-Telu
+locale kxv-Telu-IN
+locale ky
+locale ky-KG
+locale lag
+locale lag-TZ
+locale lb
+locale lb-LU
+locale lg
+locale lg-UG
+locale lij
+locale lij-IT
+locale lkt
+locale lkt-US
+locale lmo
+locale lmo-IT
+locale ln
+locale ln-AO
+locale ln-CD
+locale ln-CF
+locale ln-CG
+locale lo
+locale lo-LA
+locale lrc
+locale lrc-IQ
+locale lrc-IR
+locale lt
+locale lt-LT
+locale lu
+locale lu-CD
+locale luo
+locale luo-KE
+locale luy
+locale luy-KE
+locale lv
+locale lv-LV
+locale mai
+locale mai-IN
+locale mas
+locale mas-KE
+locale mas-TZ
+locale mer
+locale mer-KE
+locale mfe
+locale mfe-MU
+locale mg
+locale mg-MG
+locale mgh
+locale mgh-MZ
+locale mgo
+locale mgo-CM
+locale mi
+locale mi-NZ
+locale mk
+locale mk-MK
+locale ml
+locale ml-IN
+locale mn
+locale mn-MN
+locale mni
+locale mni-Beng
+locale mni-Beng-IN
+locale mni-IN
+locale mo
+locale mr
+locale mr-IN
+locale ms
+locale ms-BN
+locale ms-ID
+locale ms-MY
+locale ms-SG
+locale mt
+locale mt-MT
+locale mua
+locale mua-CM
+locale my
+locale my-MM
+locale mzn
+locale mzn-IR
+locale naq
+locale naq-NA
+locale nb
+locale nb-NO
+locale nb-SJ
+locale nd
+locale nd-ZW
+locale nds
+locale nds-DE
+locale nds-NL
+locale ne
+locale ne-IN
+locale ne-NP
+locale nl
+locale nl-AW
+locale nl-BE
+locale nl-BQ
+locale nl-CW
+locale nl-NL
+locale nl-SR
+locale nl-SX
+locale nmg
+locale nmg-CM
+locale nn
+locale nn-NO
+locale nnh
+locale nnh-CM
+locale no
+locale no-NO
+locale no-NO-NY
+locale nqo
+locale nqo-GN
+locale nso
+locale nso-ZA
+locale nus
+locale nus-SS
+locale nyn
+locale nyn-UG
+locale oc
+locale oc-ES
+locale oc-FR
+locale om
+locale om-ET
+locale om-KE
+locale or
+locale or-IN
+locale os
+locale os-GE
+locale os-RU
+locale pa
+locale pa-Arab
+locale pa-Arab-PK
+locale pa-Guru
+locale pa-Guru-IN
+locale pa-IN
+locale pa-PK
+locale pcm
+locale pcm-NG
+locale pl
+locale pl-PL
+locale pms
+locale pms-IT
+locale prg
+locale prg-PL
+locale ps
+locale ps-AF
+locale ps-PK
+locale pt
+locale pt-AO
+locale pt-BR
+locale pt-CH
+locale pt-CV
+locale pt-GQ
+locale pt-GW
+locale pt-LU
+locale pt-MO
+locale pt-MZ
+locale pt-PT
+locale pt-ST
+locale pt-TL
+locale qu
+locale qu-BO
+locale qu-EC
+locale qu-PE
+locale raj
+locale raj-IN
+locale rm
+locale rm-CH
+locale rn
+locale rn-BI
+locale ro
+locale ro-MD
+locale ro-RO
+locale rof
+locale rof-TZ
+locale ru
+locale ru-BY
+locale ru-KG
+locale ru-KZ
+locale ru-MD
+locale ru-RU
+locale ru-UA
+locale rw
+locale rw-RW
+locale rwk
+locale rwk-TZ
+locale sa
+locale sa-IN
+locale sah
+locale sah-RU
+locale saq
+locale saq-KE
+locale sat
+locale sat-IN
+locale sat-Olck
+locale sat-Olck-IN
+locale sbp
+locale sbp-TZ
+locale sc
+locale sc-IT
+locale scn
+locale scn-IT
+locale sd
+locale sd-Arab
+locale sd-Arab-PK
+locale sd-Deva
+locale sd-Deva-IN
+locale sd-IN
+locale sd-PK
+locale se
+locale se-FI
+locale se-NO
+locale se-SE
+locale seh
+locale seh-MZ
+locale ses
+locale ses-ML
+locale sg
+locale sg-CF
+locale sh
+locale sh-BA
+locale sh-CS
+locale sh-YU
+locale shi
+locale shi-Latn
+locale shi-Latn-MA
+locale shi-MA
+locale shi-Tfng
+locale shi-Tfng-MA
+locale shn
+locale shn-MM
+locale shn-TH
+locale si
+locale si-LK
+locale sk
+locale sk-SK
+locale sl
+locale sl-SI
+locale smn
+locale smn-FI
+locale sn
+locale sn-ZW
+locale so
+locale so-DJ
+locale so-ET
+locale so-KE
+locale so-SO
+locale sq
+locale sq-AL
+locale sq-MK
+locale sq-XK
+locale sr
+locale sr-BA
+locale sr-CS
+locale sr-Cyrl
+locale sr-Cyrl-BA
+locale sr-Cyrl-CS
+locale sr-Cyrl-ME
+locale sr-Cyrl-RS
+locale sr-Cyrl-XK
+locale sr-Cyrl-YU
+locale sr-Latn
+locale sr-Latn-BA
+locale sr-Latn-CS
+locale sr-Latn-ME
+locale sr-Latn-RS
+locale sr-Latn-XK
+locale sr-Latn-YU
+locale sr-ME
+locale sr-RS
+locale sr-XK
+locale sr-YU
+locale st
+locale st-LS
+locale st-ZA
+locale su
+locale su-ID
+locale su-Latn
+locale su-Latn-ID
+locale sv
+locale sv-AX
+locale sv-FI
+locale sv-SE
+locale sw
+locale sw-CD
+locale sw-KE
+locale sw-TZ
+locale sw-UG
+locale syr
+locale syr-IQ
+locale syr-SY
+locale szl
+locale szl-PL
+locale ta
+locale ta-IN
+locale ta-LK
+locale ta-MY
+locale ta-SG
+locale te
+locale te-IN
+locale teo
+locale teo-KE
+locale teo-UG
+locale tg
+locale tg-TJ
+locale th
+locale th-TH
+locale ti
+locale ti-ER
+locale ti-ET
+locale tk
+locale tk-TM
+locale tl
+locale tl-PH
+locale tn
+locale tn-BW
+locale tn-ZA
+locale to
+locale to-TO
+locale tok
+locale tok-001
+locale tr
+locale tr-CY
+locale tr-TR
+locale tt
+locale tt-RU
+locale twq
+locale twq-NE
+locale tyv
+locale tyv-RU
+locale tzm
+locale tzm-MA
+locale ug
+locale ug-CN
+locale uk
+locale uk-UA
+locale und
+locale ur
+locale ur-IN
+locale ur-PK
+locale uz
+locale uz-AF
+locale uz-Arab
+locale uz-Arab-AF
+locale uz-Cyrl
+locale uz-Cyrl-UZ
+locale uz-Latn
+locale uz-Latn-UZ
+locale uz-UZ
+locale vai
+locale vai-LR
+locale vai-Latn
+locale vai-Latn-LR
+locale vai-Vaii
+locale vai-Vaii-LR
+locale vec
+locale vec-IT
+locale vi
+locale vi-VN
+locale vmw
+locale vmw-MZ
+locale vun
+locale vun-TZ
+locale wae
+locale wae-CH
+locale wo
+locale wo-SN
+locale xh
+locale xh-ZA
+locale xnr
+locale xnr-IN
+locale xog
+locale xog-UG
+locale yav
+locale yav-CM
+locale yi
+locale yi-UA
+locale yo
+locale yo-BJ
+locale yo-NG
+locale yrl
+locale yrl-BR
+locale yrl-CO
+locale yrl-VE
+locale yue
+locale yue-CN
+locale yue-HK
+locale yue-Hans
+locale yue-Hans-CN
+locale yue-Hant
+locale yue-Hant-CN
+locale yue-Hant-HK
+locale yue-Hant-MO
+locale za
+locale za-CN
+locale zgh
+locale zgh-MA
+locale zh
+locale zh-CN
+locale zh-HK
+locale zh-Hans
+locale zh-Hans-CN
+locale zh-Hans-HK
+locale zh-Hans-MO
+locale zh-Hans-MY
+locale zh-Hans-SG
+locale zh-Hant
+locale zh-Hant-HK
+locale zh-Hant-MO
+locale zh-Hant-MY
+locale zh-Hant-TW
+locale zh-MO
+locale zh-SG
+locale zh-TW
+locale zu
+locale zu-ZA
+locale ca-ES-valencia
+locale de-1996
+locale xx-Qaai-ZZ
+locale root
+locale de-Latn-DE-1901
+locale zz
+locale sl-rozaj
+locale ja-JP-x-private
+locale en-u-ca-gregory
+locale pt-Latn-BR
+language aa
+language ab
+language ace
+language ach
+language ada
+language ady
+language ae
+language aeb
+language af
+language afh
+language agq
+language ain
+language ak
+language akk
+language akz
+language ale
+language aln
+language alt
+language am
+language an
+language ang
+language ann
+language anp
+language apw
+language ar
+language ar_001
+language arc
+language arn
+language aro
+language arp
+language arq
+language ars
+language arw
+language ary
+language arz
+language as
+language asa
+language ase
+language ast
+language atj
+language av
+language avk
+language awa
+language ay
+language az
+language ba
+language bal
+language ban
+language bar
+language bas
+language bax
+language bbc
+language bbj
+language be
+language bej
+language bem
+language bew
+language bez
+language bfd
+language bfq
+language bg
+language bgc
+language bgn
+language bho
+language bi
+language bik
+language bin
+language bjn
+language bkm
+language bla
+language blo
+language blt
+language bm
+language bn
+language bo
+language bpy
+language bqi
+language br
+language bra
+language brh
+language brx
+language bs
+language bss
+language bua
+language bug
+language bum
+language byn
+language byv
+language ca
+language cad
+language car
+language cay
+language cch
+language ccp
+language ce
+language ceb
+language cgg
+language ch
+language chb
+language chg
+language chk
+language chm
+language chn
+language cho
+language chp
+language chr
+language chy
+language cic
+language ckb
+language clc
+language co
+language cop
+language cps
+language cr
+language crg
+language crh
+language crj
+language crk
+language crl
+language crm
+language crr
+language crs
+language cs
+language csb
+language csw
+language cu
+language cv
+language cy
+language da
+language dak
+language dar
+language dav
+language de
+language de_AT
+language de_CH
+language del
+language den
+language dgr
+language din
+language dje
+language doi
+language dsb
+language dtp
+language dua
+language dum
+language dv
+language dyo
+language dyu
+language dz
+language dzg
+language ebu
+language ee
+language efi
+language egl
+language egy
+language eka
+language el
+language elx
+language en
+language en_AU
+language en_CA
+language en_GB
+language en_US
+language enm
+language eo
+language es
+language es_419
+language es_ES
+language es_MX
+language esu
+language et
+language eu
+language ewo
+language ext
+language fa
+language fa_AF
+language fan
+language fat
+language ff
+language fi
+language fil
+language fit
+language fj
+language fo
+language fon
+language fr
+language fr_CA
+language fr_CH
+language frc
+language frm
+language fro
+language frp
+language frr
+language frs
+language fur
+language fy
+language ga
+language gaa
+language gag
+language gan
+language gay
+language gba
+language gbz
+language gd
+language gez
+language gil
+language gl
+language glk
+language gmh
+language gn
+language goh
+language gon
+language gor
+language got
+language grb
+language grc
+language gsw
+language gu
+language guc
+language gur
+language guz
+language gv
+language gwi
+language ha
+language hai
+language hak
+language haw
+language hax
+language he
+language hi
+language hi_Latn
+language hif
+language hil
+language hit
+language hmn
+language hnj
+language ho
+language hr
+language hsb
+language hsn
+language ht
+language hu
+language hup
+language hur
+language hy
+language hz
+language ia
+language iba
+language ibb
+language id
+language ie
+language ig
+language ii
+language ik
+language ikt
+language ilo
+language inh
+language io
+language is
+language it
+language iu
+language izh
+language ja
+language jam
+language jbo
+language jgo
+language jmc
+language jpr
+language jrb
+language jut
+language jv
+language ka
+language kaa
+language kab
+language kac
+language kaj
+language kam
+language kaw
+language kbd
+language kbl
+language kcg
+language kde
+language kea
+language kek
+language ken
+language kfo
+language kg
+language kgp
+language kha
+language kho
+language khq
+language khw
+language ki
+language kiu
+language kj
+language kk
+language kkj
+language kl
+language kln
+language km
+language kmb
+language kn
+language ko
+language koi
+language kok
+language kos
+language kpe
+language kr
+language krc
+language kri
+language krj
+language krl
+language kru
+language ks
+language ksb
+language ksf
+language ksh
+language ku
+language kum
+language kut
+language kv
+language kw
+language kwk
+language kxv
+language ky
+language la
+language lad
+language lag
+language lah
+language lam
+language lb
+language lez
+language lfn
+language lg
+language li
+language lij
+language lil
+language liv
+language lkt
+language lld
+language lmo
+language ln
+language lo
+language lol
+language lou
+language loz
+language lrc
+language lsm
+language lt
+language ltg
+language lu
+language lua
+language lui
+language lun
+language luo
+language lus
+language luy
+language lv
+language lzh
+language lzz
+language mad
+language maf
+language mag
+language mai
+language mak
+language man
+language mas
+language mde
+language mdf
+language mdr
+language men
+language mer
+language mfe
+language mg
+language mga
+language mgh
+language mgo
+language mh
+language mi
+language mic
+language mid
+language min
+language mk
+language ml
+language mn
+language mnc
+language mni
+language moe
+language moh
+language mos
+language mr
+language mrj
+language ms
+language mt
+language mua
+language mul
+language mus
+language mwl
+language mwr
+language mwv
+language my
+language mye
+language myv
+language mzn
+language na
+language nan
+language nap
+language naq
+language nb
+language nd
+language nds
+language nds_NL
+language ne
+language new
+language ng
+language nia
+language niu
+language njo
+language nl
+language nl_BE
+language nmg
+language nn
+language nnh
+language nnp
+language no
+language nog
+language non
+language nov
+language nqo
+language nr
+language nso
+language nus
+language nv
+language nwc
+language ny
+language nym
+language nyn
+language nyo
+language nzi
+language oc
+language oj
+language ojb
+language ojc
+language ojs
+language ojw
+language oka
+language om
+language or
+language os
+language osa
+language ota
+language pa
+language pag
+language pal
+language pam
+language pap
+language pau
+language pcd
+language pcm
+language pdc
+language pdt
+language peo
+language pfl
+language phn
+language pi
+language pis
+language pl
+language pms
+language pnt
+language pon
+language pqm
+language prg
+language pro
+language ps
+language pt
+language pt_BR
+language pt_PT
+language qu
+language quc
+language qug
+language raj
+language rap
+language rar
+language rej
+language rgn
+language rhg
+language rif
+language rm
+language rn
+language ro
+language ro_MD
+language rof
+language rom
+language rtm
+language ru
+language rue
+language rug
+language rup
+language rw
+language rwk
+language sa
+language sad
+language sah
+language sam
+language saq
+language sas
+language sat
+language saz
+language sba
+language sbp
+language sc
+language scn
+language sco
+language sd
+language sdc
+language sdh
+language se
+language see
+language seh
+language sei
+language sel
+language ses
+language sg
+language sga
+language sgs
+language sh
+language shi
+language shn
+language shu
+language si
+language sid
+language sjd
+language sje
+language sju
+language sk
+language sl
+language slh
+language sli
+language sly
+language sm
+language sma
+language smj
+language smn
+language sms
+language sn
+language snk
+language so
+language sog
+language sq
+language sr
+language sr_ME
+language srn
+language srr
+language ss
+language ssy
+language st
+language stq
+language str
+language su
+language suk
+language sus
+language sux
+language sv
+language sw
+language sw_CD
+language swb
+language syc
+language syr
+language szl
+language ta
+language tce
+language tcy
+language te
+language tem
+language teo
+language ter
+language tet
+language tg
+language tgx
+language th
+language tht
+language ti
+language tig
+language tiv
+language tk
+language tkl
+language tkr
+language tl
+language tlh
+language tli
+language tly
+language tmh
+language tn
+language to
+language tog
+language tok
+language tpi
+language tr
+language tru
+language trv
+language trw
+language ts
+language tsd
+language tsi
+language tt
+language ttm
+language ttt
+language tum
+language tvl
+language tw
+language twq
+language ty
+language tyv
+language tzm
+language udm
+language ug
+language uga
+language uk
+language umb
+language und
+language ur
+language uz
+language vai
+language ve
+language vec
+language vep
+language vi
+language vls
+language vmf
+language vmw
+language vo
+language vot
+language vro
+language vun
+language wa
+language wae
+language wal
+language war
+language was
+language wbp
+language wo
+language wuu
+language xal
+language xh
+language xmf
+language xnr
+language xog
+language yao
+language yap
+language yav
+language ybb
+language yi
+language yo
+language yrl
+language yue
+language za
+language zap
+language zbl
+language zea
+language zen
+language zgh
+language zh
+language zh_Hans
+language zh_Hant
+language zu
+language zun
+language zxx
+language zza
+language iw
+language in
+language ji
+language jw
+language mo
+language zz
+language root
+language eng
+script Adlm
+script Afak
+script Aghb
+script Ahom
+script Arab
+script Aran
+script Armi
+script Armn
+script Avst
+script Bali
+script Bamu
+script Bass
+script Batk
+script Beng
+script Berf
+script Bhks
+script Blis
+script Bopo
+script Brah
+script Brai
+script Bugi
+script Buhd
+script Cakm
+script Cans
+script Cari
+script Cham
+script Cher
+script Chrs
+script Cirt
+script Copt
+script Cpmn
+script Cprt
+script Cyrl
+script Cyrs
+script Deva
+script Diak
+script Dogr
+script Dsrt
+script Dupl
+script Egyd
+script Egyh
+script Egyp
+script Elba
+script Elym
+script Ethi
+script Gara
+script Geok
+script Geor
+script Glag
+script Gong
+script Gonm
+script Goth
+script Gran
+script Grek
+script Gujr
+script Gukh
+script Guru
+script Hanb
+script Hang
+script Hani
+script Hano
+script Hans
+script Hant
+script Hatr
+script Hebr
+script Hira
+script Hluw
+script Hmng
+script Hmnp
+script Hrkt
+script Hung
+script Inds
+script Ital
+script Jamo
+script Java
+script Jpan
+script Jurc
+script Kali
+script Kana
+script Kawi
+script Khar
+script Khmr
+script Khoj
+script Kits
+script Knda
+script Kore
+script Kpel
+script Krai
+script Kthi
+script Lana
+script Laoo
+script Latf
+script Latg
+script Latn
+script Lepc
+script Limb
+script Lina
+script Linb
+script Lisu
+script Loma
+script Lyci
+script Lydi
+script Mahj
+script Maka
+script Mand
+script Mani
+script Marc
+script Maya
+script Medf
+script Mend
+script Merc
+script Mero
+script Mlym
+script Modi
+script Mong
+script Moon
+script Mroo
+script Mtei
+script Mult
+script Mymr
+script Nagm
+script Nand
+script Narb
+script Nbat
+script Newa
+script Nkgb
+script Nkoo
+script Nshu
+script Ogam
+script Olck
+script Onao
+script Orkh
+script Orya
+script Osge
+script Osma
+script Ougr
+script Palm
+script Pauc
+script Pcun
+script Perm
+script Phag
+script Phli
+script Phlp
+script Phlv
+script Phnx
+script Plrd
+script Prti
+script Qaag
+script Rjng
+script Rohg
+script Roro
+script Runr
+script Samr
+script Sara
+script Sarb
+script Saur
+script Seal
+script Sgnw
+script Shaw
+script Shrd
+script Sidd
+script Sidt
+script Sind
+script Sinh
+script Sogd
+script Sogo
+script Sora
+script Soyo
+script Sund
+script Sunu
+script Sylo
+script Syrc
+script Syre
+script Syrj
+script Syrn
+script Tagb
+script Takr
+script Tale
+script Talu
+script Taml
+script Tang
+script Tavt
+script Tayo
+script Telu
+script Teng
+script Tfng
+script Tglg
+script Thaa
+script Thai
+script Tibt
+script Tirh
+script Tnsa
+script Todr
+script Tols
+script Toto
+script Tutg
+script Ugar
+script Vaii
+script Visp
+script Vith
+script Wara
+script Wcho
+script Wole
+script Xpeo
+script Xsux
+script Yezi
+script Yiii
+script Zanb
+script Zinh
+script Zmth
+script Zsye
+script Zsym
+script Zxxx
+script Zyyy
+script Zzzz
+script Xxxx
+script latn
+region 001
+region 002
+region 003
+region 005
+region 009
+region 011
+region 013
+region 014
+region 015
+region 017
+region 018
+region 019
+region 021
+region 029
+region 030
+region 034
+region 035
+region 039
+region 053
+region 054
+region 057
+region 061
+region 142
+region 143
+region 145
+region 150
+region 151
+region 154
+region 155
+region 202
+region 419
+region AC
+region AD
+region AE
+region AF
+region AG
+region AI
+region AL
+region AM
+region AO
+region AQ
+region AR
+region AS
+region AT
+region AU
+region AW
+region AX
+region AZ
+region BA
+region BB
+region BD
+region BE
+region BF
+region BG
+region BH
+region BI
+region BJ
+region BL
+region BM
+region BN
+region BO
+region BQ
+region BR
+region BS
+region BT
+region BV
+region BW
+region BY
+region BZ
+region CA
+region CC
+region CD
+region CF
+region CG
+region CH
+region CI
+region CK
+region CL
+region CM
+region CN
+region CO
+region CP
+region CQ
+region CR
+region CU
+region CV
+region CW
+region CX
+region CY
+region CZ
+region DE
+region DG
+region DJ
+region DK
+region DM
+region DO
+region DZ
+region EA
+region EC
+region EE
+region EG
+region EH
+region ER
+region ES
+region ET
+region EU
+region EZ
+region FI
+region FJ
+region FK
+region FM
+region FO
+region FR
+region GA
+region GB
+region GD
+region GE
+region GF
+region GG
+region GH
+region GI
+region GL
+region GM
+region GN
+region GP
+region GQ
+region GR
+region GS
+region GT
+region GU
+region GW
+region GY
+region HK
+region HM
+region HN
+region HR
+region HT
+region HU
+region IC
+region ID
+region IE
+region IL
+region IM
+region IN
+region IO
+region IQ
+region IR
+region IS
+region IT
+region JE
+region JM
+region JO
+region JP
+region KE
+region KG
+region KH
+region KI
+region KM
+region KN
+region KP
+region KR
+region KW
+region KY
+region KZ
+region LA
+region LB
+region LC
+region LI
+region LK
+region LR
+region LS
+region LT
+region LU
+region LV
+region LY
+region MA
+region MC
+region MD
+region ME
+region MF
+region MG
+region MH
+region MK
+region ML
+region MM
+region MN
+region MO
+region MP
+region MQ
+region MR
+region MS
+region MT
+region MU
+region MV
+region MW
+region MX
+region MY
+region MZ
+region NA
+region NC
+region NE
+region NF
+region NG
+region NI
+region NL
+region NO
+region NP
+region NR
+region NU
+region NZ
+region OM
+region PA
+region PE
+region PF
+region PG
+region PH
+region PK
+region PL
+region PM
+region PN
+region PR
+region PS
+region PT
+region PW
+region PY
+region QA
+region QO
+region RE
+region RO
+region RS
+region RU
+region RW
+region SA
+region SB
+region SC
+region SD
+region SE
+region SG
+region SH
+region SI
+region SJ
+region SK
+region SL
+region SM
+region SN
+region SO
+region SR
+region SS
+region ST
+region SV
+region SX
+region SY
+region SZ
+region TA
+region TC
+region TD
+region TF
+region TG
+region TH
+region TJ
+region TK
+region TL
+region TM
+region TN
+region TO
+region TR
+region TT
+region TV
+region TW
+region TZ
+region UA
+region UG
+region UM
+region UN
+region US
+region UY
+region UZ
+region VA
+region VC
+region VE
+region VG
+region VI
+region VN
+region VU
+region WF
+region WS
+region XA
+region XB
+region XK
+region YE
+region YT
+region ZA
+region ZM
+region ZW
+region ZZ
+region QQ
+region us
+region 999
+variant 1606NICT
+variant 1694ACAD
+variant 1901
+variant 1959ACAD
+variant 1994
+variant 1996
+variant ABL1943
+variant ALALC97
+variant ALUKU
+variant AO1990
+variant AREVELA
+variant AREVMDA
+variant BAKU1926
+variant BALANKA
+variant BARLA
+variant BISKE
+variant BOHORIC
+variant BOONT
+variant COLB1945
+variant DAJNKO
+variant EKAVSK
+variant EMODENG
+variant FONIPA
+variant FONUPA
+variant HEPBURN
+variant IJEKAVSK
+variant KKCOR
+variant KSCOR
+variant LIPAW
+variant METELKO
+variant MONOTON
+variant NDYUKA
+variant NEDIS
+variant NJIVA
+variant NULIK
+variant OSOJS
+variant OXENDICT
+variant PAMAKA
+variant PINYIN
+variant POLYTON
+variant POSIX
+variant REVISED
+variant RIGIK
+variant ROZAJ
+variant SAAHO
+variant SCOTLAND
+variant SCOUSE
+variant SOLBA
+variant SOTAV
+variant TARASK
+variant UCCOR
+variant UCRCOR
+variant UNIFON
+variant VALENCIA
+variant WADEGILE
+variant valencia
+variant NOSUCH
+key calendar
+key cf
+key colAlternate
+key colBackwards
+key colCaseFirst
+key colCaseLevel
+key colNormalization
+key colNumeric
+key colReorder
+key colStrength
+key collation
+key currency
+key d0
+key dx
+key em
+key fw
+key h0
+key hc
+key i0
+key k0
+key kv
+key lb
+key lw
+key m0
+key ms
+key mu
+key numbers
+key rg
+key s0
+key sd
+key ss
+key t
+key t0
+key timezone
+key va
+key x
+key x0
+key nosuch
+keyvalue calendar buddhist
+keyvalue calendar chinese
+keyvalue calendar coptic
+keyvalue calendar dangi
+keyvalue calendar ethiopic
+keyvalue calendar ethiopic-amete-alem
+keyvalue calendar gregorian
+keyvalue calendar hebrew
+keyvalue calendar indian
+keyvalue calendar islamic
+keyvalue calendar islamic-civil
+keyvalue calendar islamic-rgsa
+keyvalue calendar islamic-tbla
+keyvalue calendar islamic-umalqura
+keyvalue calendar iso8601
+keyvalue calendar japanese
+keyvalue calendar persian
+keyvalue calendar roc
+keyvalue cf account
+keyvalue cf standard
+keyvalue colAlternate non-ignorable
+keyvalue colAlternate shifted
+keyvalue colBackwards no
+keyvalue colBackwards yes
+keyvalue colCaseFirst lower
+keyvalue colCaseFirst no
+keyvalue colCaseFirst upper
+keyvalue colCaseLevel no
+keyvalue colCaseLevel yes
+keyvalue colNormalization no
+keyvalue colNormalization yes
+keyvalue colNumeric no
+keyvalue colNumeric yes
+keyvalue colReorder currency
+keyvalue colReorder digit
+keyvalue colReorder punct
+keyvalue colReorder space
+keyvalue colReorder symbol
+keyvalue colStrength identical
+keyvalue colStrength primary
+keyvalue colStrength quaternary
+keyvalue colStrength secondary
+keyvalue colStrength tertiary
+keyvalue collation compat
+keyvalue collation dictionary
+keyvalue collation ducet
+keyvalue collation emoji
+keyvalue collation eor
+keyvalue collation phonebook
+keyvalue collation phonetic
+keyvalue collation pinyin
+keyvalue collation search
+keyvalue collation searchjl
+keyvalue collation standard
+keyvalue collation stroke
+keyvalue collation traditional
+keyvalue collation unihan
+keyvalue collation zhuyin
+keyvalue d0 accents
+keyvalue d0 ascii
+keyvalue d0 casefold
+keyvalue d0 charname
+keyvalue d0 digit
+keyvalue d0 fcc
+keyvalue d0 fcd
+keyvalue d0 fwidth
+keyvalue d0 hex
+keyvalue d0 hwidth
+keyvalue d0 lower
+keyvalue d0 morse
+keyvalue d0 nfc
+keyvalue d0 nfd
+keyvalue d0 nfkc
+keyvalue d0 nfkd
+keyvalue d0 npinyin
+keyvalue d0 null
+keyvalue d0 publish
+keyvalue d0 remove
+keyvalue d0 title
+keyvalue d0 upper
+keyvalue d0 zawgyi
+keyvalue em default
+keyvalue em emoji
+keyvalue em text
+keyvalue fw fri
+keyvalue fw mon
+keyvalue fw sat
+keyvalue fw sun
+keyvalue fw thu
+keyvalue fw tue
+keyvalue fw wed
+keyvalue h0 hybrid
+keyvalue hc c12
+keyvalue hc c24
+keyvalue hc h11
+keyvalue hc h12
+keyvalue hc h23
+keyvalue hc h24
+keyvalue i0 handwrit
+keyvalue i0 pinyin
+keyvalue i0 und
+keyvalue i0 wubi
+keyvalue k0 101key
+keyvalue k0 102key
+keyvalue k0 600dpi
+keyvalue k0 768dpi
+keyvalue k0 android
+keyvalue k0 azerty
+keyvalue k0 chromeos
+keyvalue k0 colemak
+keyvalue k0 dvorak
+keyvalue k0 dvorakl
+keyvalue k0 dvorakr
+keyvalue k0 el220
+keyvalue k0 el319
+keyvalue k0 extended
+keyvalue k0 googlevk
+keyvalue k0 isiri
+keyvalue k0 legacy
+keyvalue k0 lt1205
+keyvalue k0 lt1582
+keyvalue k0 nutaaq
+keyvalue k0 osx
+keyvalue k0 patta
+keyvalue k0 qwerty
+keyvalue k0 qwertz
+keyvalue k0 ta99
+keyvalue k0 und
+keyvalue k0 var
+keyvalue k0 viqr
+keyvalue k0 windows
+keyvalue ka noignore
+keyvalue ka shifted
+keyvalue kf lower
+keyvalue kf upper
+keyvalue kr currency
+keyvalue kr digit
+keyvalue kr punct
+keyvalue kr space
+keyvalue kr symbol
+keyvalue ks identic
+keyvalue ks level1
+keyvalue ks level2
+keyvalue ks level3
+keyvalue ks level4
+keyvalue kv currency
+keyvalue kv punct
+keyvalue kv space
+keyvalue kv symbol
+keyvalue lb loose
+keyvalue lb normal
+keyvalue lb strict
+keyvalue lw breakall
+keyvalue lw keepall
+keyvalue lw normal
+keyvalue lw phrase
+keyvalue m0 aethiopi
+keyvalue m0 alaloc
+keyvalue m0 betamets
+keyvalue m0 bgn
+keyvalue m0 buckwalt
+keyvalue m0 c11
+keyvalue m0 css
+keyvalue m0 din
+keyvalue m0 es3842
+keyvalue m0 ewts
+keyvalue m0 gost
+keyvalue m0 gurage
+keyvalue m0 gutgarts
+keyvalue m0 iast
+keyvalue m0 iesjes
+keyvalue m0 iso
+keyvalue m0 java
+keyvalue m0 lambdin
+keyvalue m0 mcst
+keyvalue m0 mns
+keyvalue m0 percent
+keyvalue m0 perl
+keyvalue m0 plain
+keyvalue m0 prprname
+keyvalue m0 satts
+keyvalue m0 sera
+keyvalue m0 tekieali
+keyvalue m0 ungegn
+keyvalue m0 unicode
+keyvalue m0 xaleget
+keyvalue m0 xml
+keyvalue m0 xml10
+keyvalue ms metric
+keyvalue ms uksystem
+keyvalue ms ussystem
+keyvalue mu celsius
+keyvalue mu fahrenhe
+keyvalue mu kelvin
+keyvalue numbers adlm
+keyvalue numbers ahom
+keyvalue numbers arab
+keyvalue numbers arabext
+keyvalue numbers armn
+keyvalue numbers armnlow
+keyvalue numbers bali
+keyvalue numbers beng
+keyvalue numbers bhks
+keyvalue numbers brah
+keyvalue numbers cakm
+keyvalue numbers cham
+keyvalue numbers cyrl
+keyvalue numbers deva
+keyvalue numbers diak
+keyvalue numbers ethi
+keyvalue numbers finance
+keyvalue numbers fullwide
+keyvalue numbers gara
+keyvalue numbers geor
+keyvalue numbers gong
+keyvalue numbers gonm
+keyvalue numbers grek
+keyvalue numbers greklow
+keyvalue numbers gujr
+keyvalue numbers gukh
+keyvalue numbers guru
+keyvalue numbers hanidays
+keyvalue numbers hanidec
+keyvalue numbers hans
+keyvalue numbers hansfin
+keyvalue numbers hant
+keyvalue numbers hantfin
+keyvalue numbers hebr
+keyvalue numbers hmng
+keyvalue numbers hmnp
+keyvalue numbers java
+keyvalue numbers jpan
+keyvalue numbers jpanfin
+keyvalue numbers jpanyear
+keyvalue numbers kali
+keyvalue numbers kawi
+keyvalue numbers khmr
+keyvalue numbers knda
+keyvalue numbers krai
+keyvalue numbers lana
+keyvalue numbers lanatham
+keyvalue numbers laoo
+keyvalue numbers latn
+keyvalue numbers lepc
+keyvalue numbers limb
+keyvalue numbers mathbold
+keyvalue numbers mathdbl
+keyvalue numbers mathmono
+keyvalue numbers mathsanb
+keyvalue numbers mathsans
+keyvalue numbers mlym
+keyvalue numbers modi
+keyvalue numbers mong
+keyvalue numbers mroo
+keyvalue numbers mtei
+keyvalue numbers mymr
+keyvalue numbers mymrepka
+keyvalue numbers mymrpao
+keyvalue numbers mymrshan
+keyvalue numbers mymrtlng
+keyvalue numbers nagm
+keyvalue numbers native
+keyvalue numbers newa
+keyvalue numbers nkoo
+keyvalue numbers olck
+keyvalue numbers onao
+keyvalue numbers orya
+keyvalue numbers osma
+keyvalue numbers outlined
+keyvalue numbers rohg
+keyvalue numbers roman
+keyvalue numbers romanlow
+keyvalue numbers saur
+keyvalue numbers segment
+keyvalue numbers shrd
+keyvalue numbers sind
+keyvalue numbers sinh
+keyvalue numbers sora
+keyvalue numbers sund
+keyvalue numbers sunu
+keyvalue numbers takr
+keyvalue numbers talu
+keyvalue numbers taml
+keyvalue numbers tamldec
+keyvalue numbers telu
+keyvalue numbers thai
+keyvalue numbers tibt
+keyvalue numbers tirh
+keyvalue numbers tnsa
+keyvalue numbers tols
+keyvalue numbers traditional
+keyvalue numbers vaii
+keyvalue numbers wara
+keyvalue numbers wcho
+keyvalue s0 accents
+keyvalue s0 ascii
+keyvalue s0 hex
+keyvalue s0 morse
+keyvalue s0 npinyin
+keyvalue s0 publish
+keyvalue s0 zawgyi
+keyvalue ss none
+keyvalue ss standard
+keyvalue t0 und
+keyvalue va posix
+keyvalue calendar nosuch
+locale en-u-ca-japanese-nu-arab
+locale de-u-co-phonebk
+locale en-u-kn
+locale en-u-kn-true
+locale en-u-cu-usd
+locale en-u-tz-usnyc
+locale fr-u-nu-latn-ca-islamic-civil
+locale en-u-foo-bar-ca-buddhist
+locale en-t-hi-h0-hybrid
+locale en-a-bbb-x-a-ccc
+locale en-u-va-posix
+locale en-US-u-va-posix
+locale en@calendar=japanese;numbers=arab
+locale de@collation=phonebook
+locale en_US@currency=EUR
+locale en@x=y
+locale en@numbers=thai;calendar=buddhist
+locale zh-Hant-TW-u-ca-roc
+locale x-private
+locale und-u-ca-gregory
+locale en-u-hc-h23-ms-metric
+locale en-u-em-emoji-lb-strict-fw-mon
+locale sl-rozaj-biske-1994
+locale en-US-POSIX

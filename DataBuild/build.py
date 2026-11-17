@@ -64,6 +64,10 @@ SYMBOLS = {
 # A value refers to the tables of its kinds and to the list of locales.
 VALUES = [
     ("ICUDisplayNames", "icu4s_display_names", "regions", "The display names of regions", [("table", "names/regions")]),
+    ("ICULanguageNames", "icu4s_language_names", "table", "The display names of languages", [("table", "names/languages")]),
+    ("ICUScriptNames", "icu4s_script_names", "table", "The display names of scripts", [("table", "names/scripts")]),
+    ("ICULocaleDisplayNames", "icu4s_locale_display_names", "tables", "The display name of a locale: English (United States)",
+     [("languages", "names/languages"), ("scripts", "names/scripts"), ("regions", "names/regions"), ("names", "names/locales")]),
     ("ICUDateNames", "icu4s_date_names", "table", "The names of months, days, quarters and eras", [("table", "dates/names")]),
     ("ICUDateFormat", "icu4s_date_format", "tables", "Date formatting",
      [("names", "dates/names"), ("patterns", "dates/patterns"), ("numbers", "numbers")]),
@@ -94,7 +98,7 @@ def pack(args):
     rules = ZoneRules()
     numbers = Numbers(args.cldr)
     kinds = [Regions(), DateNames(args.cldr), numbers, DatePatterns(), rules, ZoneNames(args.cldr, rules), Plurals(args.cldr), Compact(),
-             Currencies(args.cldr, numbers), Units(args.cldr), UnitConversion(args.cldr), Languages(), Scripts(), LocaleNames()]
+             Currencies(args.cldr, numbers), Units(args.cldr), UnitConversion(args.cldr), Languages(args.cldr), Scripts(), LocaleNames(args.cldr)]
     for locale, root in cldr.main_files(args.cldr, shipped):
         for kind in kinds:
             kind.read(locale, root)

@@ -96,4 +96,14 @@ Compared with ICU4C itself (`Scripts/verify-icu4c.sh`): the unit data of the pac
 | `units_data_test.cpp` | 167 | the conversion data | **ported**: `testGetUnitCategory`, `testGetAllConversionRates`, `testGetPreferencesFor`. The data is also compared with ICU4C's `units.txt` by `Verification/units_conversion_icu_data.py`. |
 | `units_router_test.cpp` | 33 | the router | not applicable: its one test is empty in ICU4C |
 
-Display names and converters are not started. Their test files come here when the work on each starts.
+### Display names
+
+Compared with ICU4C itself (`Scripts/verify-icu4c.sh`): the 4 kinds of names with ICU4C's data files `lang/*.txt`, `region/*.txt` and the context transforms of `locales/*.txt` (897,566 values, 2 only in ICU4C); `LocaleDisplayNames` for 2,586 codes and identifiers with 8 settings in 960 locales (19,860,480 names, 16 different: see `known-differences.md`).
+
+| File | Lines | What it tests | State |
+|---|---|---|---|
+| `locnmtst.cpp` | | `LocaleDisplayNames`: 16 tests | open (step D4) |
+| `loctest.cpp` (the display name tests) | | `Locale::getDisplayName` and its parts | open (step D4) |
+| `cintltst/cloctst.c` (the display name tests) | | `uloc_getDisplayName` and its parts | open (step D4) |
+
+Converters are not started. Their test files come here when the work starts.

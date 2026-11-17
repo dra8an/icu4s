@@ -31,6 +31,18 @@ extern const uint8_t icu4s_names_locales_v1[];   // names/locales
 typedef struct ICU4S_NAME("ICUDisplayNames") icu4s_display_names { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_display_names;
 static inline icu4s_display_names icu4s_display_names_regions(void) ICU4S_NAME("getter:ICUDisplayNames.regions()") { icu4s_display_names value = { icu4s_names_regions_v1, icu4s_locales_v1 }; return value; }
 
+// The display names of languages: names/languages.
+typedef struct ICU4S_NAME("ICULanguageNames") icu4s_language_names { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_language_names;
+static inline icu4s_language_names icu4s_language_names_table(void) ICU4S_NAME("getter:ICULanguageNames.table()") { icu4s_language_names value = { icu4s_names_languages_v1, icu4s_locales_v1 }; return value; }
+
+// The display names of scripts: names/scripts.
+typedef struct ICU4S_NAME("ICUScriptNames") icu4s_script_names { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_script_names;
+static inline icu4s_script_names icu4s_script_names_table(void) ICU4S_NAME("getter:ICUScriptNames.table()") { icu4s_script_names value = { icu4s_names_scripts_v1, icu4s_locales_v1 }; return value; }
+
+// The display name of a locale: English (United States): names/languages, names/scripts, names/regions, names/locales.
+typedef struct ICU4S_NAME("ICULocaleDisplayNames") icu4s_locale_display_names { const uint8_t * _Nonnull languages; const uint8_t * _Nonnull scripts; const uint8_t * _Nonnull regions; const uint8_t * _Nonnull names; const uint8_t * _Nonnull locales; } icu4s_locale_display_names;
+static inline icu4s_locale_display_names icu4s_locale_display_names_tables(void) ICU4S_NAME("getter:ICULocaleDisplayNames.tables()") { icu4s_locale_display_names value = { icu4s_names_languages_v1, icu4s_names_scripts_v1, icu4s_names_regions_v1, icu4s_names_locales_v1, icu4s_locales_v1 }; return value; }
+
 // The names of months, days, quarters and eras: dates/names.
 typedef struct ICU4S_NAME("ICUDateNames") icu4s_date_names { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_date_names;
 static inline icu4s_date_names icu4s_date_names_table(void) ICU4S_NAME("getter:ICUDateNames.table()") { icu4s_date_names value = { icu4s_dates_names_v1, icu4s_locales_v1 }; return value; }

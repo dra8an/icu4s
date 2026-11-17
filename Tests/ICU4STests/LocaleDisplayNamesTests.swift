@@ -1,0 +1,172 @@
+// The display names of locales, languages, scripts and regions (the product ICU4SDisplayNames).
+// The values are those of ICU4C 80.
+
+import Foundation
+import Testing
+@testable import ICU4S
+@testable import ICU4SDisplayNames
+import ICU4SNumbers
+import ICU4SDataKit
+import ICU4STestSupport
+
+@Suite struct LocaleDisplayNamesTests {
+    func names(_ locale: String = "en", _ change: (inout ICUDisplayNameOptions) -> Void = { _ in }) -> ICULocaleNames {
+        var options = ICUDisplayNameOptions()
+        change(&options)
+        return full.localeDisplayNames.names(options, inLocaleIdentifier: locale)
+    }
+
+    @Test func theNameOfALocale() {
+        let english = names()
+        #expect(english.localeDisplayName("zh-Hant-TW") == "Chinese (Traditional, Taiwan)" && english.localeDisplayName("sr-Latn-BA") == "Serbian (Latin, Bosnia & Herzegovina)")
+        #expect(english.localeDisplayName("ca-ES-valencia") == "Catalan (Spain, Valencian)" && english.localeDisplayName("de") == "German")
+        // ICU4C's form of an identifier is read too.
+        #expect(english.localeDisplayName("zh_Hant_TW") == "Chinese (Traditional, Taiwan)")
+        #expect(names("ja").localeDisplayName("zh-Hant-TW") == "中国語 (繁体字、台湾)" && names("de").localeDisplayName("en-US") == "Englisch (Vereinigte Staaten)")
+    }
+
+    @Test func dialectNamesAndShortNames() {
+        let dialect = names { $0.dialectNames = true }
+        #expect(dialect.localeDisplayName("en-GB") == "British English" && dialect.localeDisplayName("es-419") == "Latin American Spanish")
+        // As ICU4C 80: with a script and a region, only a name for all 3 parts counts.
+        #expect(dialect.localeDisplayName("zh-Hant-TW") == "Chinese (Traditional, Taiwan)")
+        let short = names { $0.shortNames = true }
+        #expect(short.localeDisplayName("en-GB") == "English (UK)" && short.localeDisplayName("en-US") == "English (US)")
+        #expect(short.regionDisplayName("US") == "US" && names().regionDisplayName("US") == "United States")
+    }
+
+    @Test func theKeywordsOfALocale() {
+        let english = names()
+        #expect(english.localeDisplayName("en-u-ca-japanese-nu-arab") == "English (Japanese Calendar, Arabic-Indic Digits)")
+        #expect(english.localeDisplayName("en@calendar=japanese;numbers=arab") == "English (Japanese Calendar, Arabic-Indic Digits)")
+        #expect(english.localeDisplayName("ja-JP-x-private") == "Japanese (Japan, Private-Use: private)")
+        // The name of a currency comes from the caller: the data of currencies is another kind.
+        #expect(english.localeDisplayName("en_US@currency=EUR") == "English (United States, Currency: EUR)")
+        var withCurrencies = english
+        withCurrencies.currencyName = { full.currencyFormat.displayName(ofCurrencyCode: $0, inLocaleIdentifier: "en") }
+        #expect(withCurrencies.localeDisplayName("en_US@currency=EUR") == "English (United States, Euro)" && withCurrencies.localeDisplayName("en-u-cu-usd") == "English (US Dollar)")
+    }
+
+    @Test func theNamesOfTheParts() {
+        let german = names("de")
+        #expect(german.languageDisplayName("fr") == "Französisch" && german.languageDisplayName("sh") == "Serbo-Kroatisch")
+        #expect(german.scriptDisplayName("Latn") == "Lateinisch" && german.regionDisplayName("419") == "Lateinamerika" && german.regionDisplayName("JP") == "Japan")
+        #expect(german.variantDisplayName("VALENCIA") == "Valencianisch" && german.keyDisplayName("calendar") == "Kalender")
+        #expect(german.keyValueDisplayName(key: "calendar", value: "gregorian") == "Gregorianischer Kalender")
+        // As in ICU4C, a code has one form: "us" and "latn" have no name.
+        #expect(german.regionDisplayName("us") == "us" && german.scriptDisplayName("latn") == "latn")
+    }
+
+    @Test func oldCodes() {
+        let english = names()
+        // An old code of a language or a region has the name of the code in its place.
+        #expect(english.languageDisplayName("iw") == "Hebrew" && english.languageDisplayName("in") == "Indonesian")
+        #expect(english.localeDisplayName("sr-YU") == "Serbian (Serbia)" && english.localeDisplayName("en-RH") == "English (Zimbabwe)")
+    }
+
+    @Test func aCodeWithNoName() {
+        #expect(names().languageDisplayName("zz") == "zz" && names().regionDisplayName("QQ") == "QQ" && names().localeDisplayName("zz-QQ") == "zz (QQ)")
+        let strict = names { $0.substitute = false }
+        #expect(strict.languageDisplayName("zz") == nil && strict.regionDisplayName("QQ") == nil && strict.localeDisplayName("zz-QQ") == nil)
+        #expect(strict.localeDisplayName("de-DE") == "German (Germany)")
+    }
+
+    @Test func aCapitalLetterForTheContext() {
+        // Czech names of languages have a small letter; in a menu and at the start of a sentence a capital.
+        #expect(names("cs").languageDisplayName("de") == "němčina")
+        #expect(names("cs") { $0.capitalization = .uiListOrMenu }.languageDisplayName("de") == "Němčina")
+        #expect(names("cs") { $0.capitalization = .beginningOfSentence }.languageDisplayName("de") == "Němčina")
+        #expect(names("cs") { $0.capitalization = .middleOfSentence }.languageDisplayName("de") == "němčina")
+    }
+
+    @Test func thePartsOfAnIdentifier() {
+        func parts(_ identifier: String) -> [String] {
+            let found = LocaleParts(identifier) { group, name in ["7/ca": "calendar", "8/ca/gregory": "gregorian", "7/kn": "colNumeric"]["\(group)/\(name)"] }
+            return [found.language, found.script, found.region, found.variant] + found.keywords.map { "\($0.key)=\($0.value)" }
+        }
+        #expect(parts("zh-hant-tw") == ["zh", "Hant", "TW", ""] && parts("de_DE_1901") == ["de", "", "DE", "1901"] && parts("es-419") == ["es", "", "419", ""])
+        #expect(parts("root") == ["", "", "", ""] && parts("und-Latn") == ["", "Latn", "", ""] && parts("sl-rozaj-biske") == ["sl", "", "", "ROZAJ_BISKE"])
+        #expect(parts("en-u-nu-thai-ca-gregory") == ["en", "", "", "", "calendar=gregorian", "nu=thai"])
+        #expect(parts("en-u-kn") == ["en", "", "", "", "colnumeric=yes"] && parts("en-u-va-posix") == ["en", "", "", "POSIX"])
+        #expect(parts("en-t-hi-x-a-b") == ["en", "", "", "", "t=hi", "x=a-b"] && parts("en-u-foo-bar-ca-gregory") == ["en", "", "", "", "attribute=bar-foo", "calendar=gregorian"])
+        #expect(parts("en_US@Numbers=thai;calendar=buddhist") == ["en", "", "US", "", "calendar=buddhist", "numbers=thai"])
+        #expect(parts("x-private") == ["x-private", "", "", ""])
+    }
+
+    /// The values for one kind of names: the same names as the value for all 4 kinds gives.
+    @Test func oneKindOfNames() {
+        var short = ICUDisplayNameOptions()
+        short.shortNames = true
+        for locale in ["en", "de", "cs", "ja", "pt-PT"] {
+            for options in [ICUDisplayNameOptions(), short] {
+                let all = full.localeDisplayNames.names(options, inLocaleIdentifier: locale)
+                let languages = full.languageNames.names(options, inLocaleIdentifier: locale), scripts = full.scriptNames.names(options, inLocaleIdentifier: locale)
+                let regions = full.regions.regionNames(options, inLocaleIdentifier: locale)
+                for code in ["de", "en", "zh", "iw", "zz"] { #expect(languages[code] == all.languageDisplayName(code)) }
+                for code in ["Latn", "Hant", "Cyrl", "Xxxx"] { #expect(scripts[code] == all.scriptDisplayName(code)) }
+                for code in ["US", "GB", "HK", "419", "YU", "QQ"] { #expect(regions[code] == all.regionDisplayName(code)) }
+                #expect(languages.isComplete && scripts.isComplete && regions.isComplete && all.isComplete)
+            }
+        }
+        var menu = ICUDisplayNameOptions()
+        menu.capitalization = .uiListOrMenu
+        #expect(full.languageNames.names(menu, inLocaleIdentifier: "cs")["de"] == "Němčina")
+    }
+
+    /// Data for 2 locales: their names are those of the full data; another locale has the names of root, and says so.
+    @Test func cutData() throws {
+        let two = ["de", "ja"]
+        let request = CutRequest(locales: two)
+        let cut = try LoadedData(full.data.cut(["names/languages": request, "names/scripts": request, "names/regions": request, "names/locales": request]).data)
+        for locale in two {
+            let all = full.localeDisplayNames.names(inLocaleIdentifier: locale), some = cut.localeDisplayNames.names(inLocaleIdentifier: locale)
+            #expect(some.isComplete)
+            for identifier in ["en-US", "zh-Hant-TW", "sr-Latn-BA", "ca-ES-valencia", "en-u-ca-japanese", "fr-CA"] {
+                #expect(some.localeDisplayName(identifier) == all.localeDisplayName(identifier))
+            }
+        }
+        let other = cut.localeDisplayNames.names(inLocaleIdentifier: "fr")
+        #expect(!other.isComplete && other.localeDisplayName("en-US") == "en (US)")
+    }
+
+    /// ICU4C 80: each 6th of 2,586 items and the identifiers with special parts, with 8 settings, in 7 locales.
+    @Test func againstICU4C() {
+        var sets: [String: ICULocaleNames] = [:]
+        var same = 0, different: [String] = []
+        for line in golden("locale-names-icu4c.txt") {
+            let fields = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
+            let key = fields[0] + "\t" + fields[1]
+            if sets[key] == nil {
+                var options = ICUDisplayNameOptions()
+                switch fields[1] {
+                case "dialect": options.dialectNames = true
+                case "short": options.shortNames = true
+                case "dialect-short": (options.dialectNames, options.shortNames) = (true, true)
+                case "nosub": options.substitute = false
+                case "menu": options.capitalization = .uiListOrMenu
+                case "alone": options.capitalization = .standalone
+                case "sentence": options.capitalization = .beginningOfSentence
+                default: break
+                }
+                var names = full.localeDisplayNames.names(options, inLocaleIdentifier: fields[0])
+                let locale = fields[0]
+                names.currencyName = { full.currencyFormat.displayName(ofCurrencyCode: $0, inLocaleIdentifier: locale) }
+                sets[key] = names
+            }
+            let names = sets[key]!
+            let item = fields[2].split(separator: " ", maxSplits: 2).map(String.init)
+            let text: String?
+            switch item[0] {
+            case "locale": text = names.localeDisplayName(item[1])
+            case "language": text = names.languageDisplayName(item[1])
+            case "script": text = names.scriptDisplayName(item[1])
+            case "region": text = names.regionDisplayName(item[1])
+            case "variant": text = names.variantDisplayName(item[1])
+            case "key": text = names.keyDisplayName(item[1])
+            default: text = names.keyValueDisplayName(key: item[1], value: item[2])
+            }
+            if (text ?? "NULL") == fields[3] { same += 1 } else if different.count < 5 { different.append("\(line): \(text ?? "NULL")") }
+        }
+        #expect(different == [] && same == 25_704)
+    }
+}

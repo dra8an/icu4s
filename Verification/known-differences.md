@@ -78,6 +78,12 @@ Mixed units and the unit of a region for a usage: 38 number skeletons with 13 nu
 
 The kinds `names/languages`, `names/scripts`, `names/regions` and `names/locales`, compared value by value with ICU4C's data files (`lang/*.txt`, `region/*.txt`, the context transforms of `locales/*.txt`): 897,566 values the same for the 960 identifiers. 2 values are in ICU4C's data and not in the pack: the short name of Hong Kong in `oc-ES` and of the United States in `sw-KE`. Both are the same as the plain name of the region there, so a text is the same with or without them.
 
+## Display names: the texts
+
+`Scripts/verify-icu4c.sh` compares 2,586 items (the name of each of the 960 locales and of 77 identifiers with special parts, of each language, script, region, variant, key and key value that English has a name for, and codes with no name) with 8 settings in the 960 locales: 19,860,480 names. 16 differ, all in `sr-Cyrl-ME`: the name of a currency in the name of a locale ("en-u-cu-usd") is Latin in ICU4C and Cyrillic here, the difference of the currency data that section "Number formatting" describes.
+
+One thing is the same as ICU4C 80 and not as CLDR describes it: with dialect names, a locale with a script and a region gets a dialect name only for all 3 parts (decision 50).
+
 ## 3. Not yet done
 
 | What | Why |

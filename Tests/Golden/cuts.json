@@ -1188,6 +1188,81 @@
   }
  },
  {
+  "crc": 3855680346,
+  "helpers": 13,
+  "list": 216,
+  "locales": 17,
+  "requests": {
+   "names/languages": {
+    "calendars": null,
+    "currencies": null,
+    "locales": [
+     "de",
+     "sr-Latn-BA"
+    ],
+    "units": null,
+    "zones": null
+   }
+  },
+  "tables": {
+   "names/languages": 28864
+  }
+ },
+ {
+  "crc": 815141874,
+  "helpers": 127,
+  "list": 1356,
+  "locales": 132,
+  "requests": {
+   "names/languages": {
+    "calendars": null,
+    "currencies": null,
+    "locales": [
+     "en-GB",
+     "ja"
+    ],
+    "units": null,
+    "zones": null
+   },
+   "names/locales": {
+    "calendars": null,
+    "currencies": null,
+    "locales": [
+     "en-GB",
+     "ja"
+    ],
+    "units": null,
+    "zones": null
+   },
+   "names/regions": {
+    "calendars": null,
+    "currencies": null,
+    "locales": [
+     "en-GB",
+     "ja"
+    ],
+    "units": null,
+    "zones": null
+   },
+   "names/scripts": {
+    "calendars": null,
+    "currencies": null,
+    "locales": [
+     "en-GB",
+     "ja"
+    ],
+    "units": null,
+    "zones": null
+   }
+  },
+  "tables": {
+   "names/languages": 36166,
+   "names/locales": 31897,
+   "names/regions": 13927,
+   "names/scripts": 9511
+  }
+ },
+ {
   "crc": 3383022185,
   "helpers": 0,
   "list": 9628,

@@ -144,6 +144,13 @@ extension ICUCurrencyFormat {
         return currencyCode(ofRegion: String(region))
     }
 
+    /// The name of a currency in a locale: "US Dollar" for "USD" (in any case of letters). nil for a currency that
+    /// has no name there.
+    public func displayName(ofCurrencyCode code: String, inLocaleIdentifier locale: String) -> String? {
+        let table = TableReader(table: self.currencies, locales: self.locales, kind: 9, name: "currencies")
+        return CurrencyData(table: table, start: LocaleStart(table: table, kind: "currencies", identifier: locale).start, code: code).displayName
+    }
+
     /// The symbols and the names of a currency in a locale: the symbol, the narrow, formal and variant symbols,
     /// the name, and the name with a number for each plural form (zero, one, two, few, many, other).
     /// For the comparison with ICU4C.

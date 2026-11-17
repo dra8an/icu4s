@@ -5,6 +5,10 @@ the other parts of a locale identifier. From common/main of CLDR (localeDisplayN
 names/languages. A key is 32 bits: form (4 bits), then a number of 28 bits made from the code of the language as
 CLDR writes it ("de", "en_GB", "zh_Hans": tables.name_number28()). The forms are tables.NAME_FORMS: 0 the name,
 1 "short", 2 "long", 3 "variant", 4 "menu", 5 "core", 6 "extension" (the last 2 are CLDR's attribute "menu").
+Form 14, in names/languages and names/scripts: the context transforms (see transform_key).
+In root, form 15: an old code of a language ("iw") and the code that takes its place ("he"; it can have 2 parts:
+"sr_Latn" for "sh"), from the language aliases of CLDR (supplementalMetadata.xml). ICU4C looks for the name of the
+new code when the old one has no name.
 
 names/scripts. A key is 32 bits: form (4 bits), then the 4 letters of the script as a number in base 26.
 
@@ -21,14 +25,40 @@ names/locales. A key is 32 bits: group (4 bits), then an item of 28 bits.
 
 No section.
 """
+import os
 import re
 import sys
+import xml.etree.ElementTree as ElementTree
 
 import cldr
 import tables
 
 USAGES = ["languages", "script", "territory", "variant", "key", "keyValue"]
 PLACES = ["uiListOrMenu", "stand-alone"]
+
+
+def transform_key(usage, place):
+    """The kind and the key of a context transform: whether a name gets a capital letter in a menu (place 0) or
+    alone (place 1). It is in the kind of the names that it is for, so that an app with a list of languages has
+    all that the list needs in names/languages."""
+    if usage == "languages":
+        return "names/languages", 14 << 28 | place
+    if usage == "script":
+        return "names/scripts", 14 << 28 | place
+    if usage == "territory":
+        return "names/regions", 15 << 11 | place
+    return "names/locales", 6 << 28 | 2 * USAGES.index(usage) + place
+
+
+def read_transforms(root, kind, names, skipped):
+    """The context transforms of a locale file that belong to a kind, into `names`."""
+    for usage in root.findall("./contextTransforms/contextTransformUsage"):
+        if usage.get("type") in USAGES:
+            for element in usage.findall("contextTransform"):
+                if element.get("type") in PLACES:
+                    its_kind, a_key = transform_key(usage.get("type"), PLACES.index(element.get("type")))
+                    if its_kind == kind and cldr.usable(element, skipped):
+                        names[a_key] = element.text or ""
 
 
 def form_of(element, locale, what):
@@ -84,6 +114,19 @@ class Names:
 class Languages(Names):
     kind = "names/languages"
 
+    def __init__(self, cldr_folder):
+        super().__init__()
+        metadata = ElementTree.parse(os.path.join(cldr_folder, "supplemental", "supplementalMetadata.xml")).getroot()
+        self.aliases = {}
+        for alias in metadata.iter("languageAlias"):
+            # Only an old code that is one language subtag: ICU4C looks for a new code only then.
+            if re.fullmatch(r"[a-z]{2,8}", alias.get("type")) and " " not in alias.get("replacement"):
+                self.aliases[15 << 28 | self.number(alias.get("type"))] = alias.get("replacement")
+
+    def finish(self, locales):
+        self.own.setdefault("und", {}).update(self.aliases)
+        return super().finish(locales)
+
     def read(self, locale, root):
         names = self.own.setdefault(locale, {})
         for element in root.findall("./localeDisplayNames/languages/language"):
@@ -92,6 +135,7 @@ class Languages(Names):
                 self.skipped["form"] += 1
             elif cldr.usable(element, self.skipped, alt_is_part_of_the_name=True):
                 names[form << 28 | self.number(element.get("type"))] = element.text or ""
+        read_transforms(root, self.kind, names, self.skipped)
 
 
 class Scripts(Names):
@@ -107,10 +151,34 @@ class Scripts(Names):
                 self.skipped["bad code"] += 1
             elif cldr.usable(element, self.skipped, alt_is_part_of_the_name=True):
                 names[form << 28 | tables.script_key(code)] = element.text or ""
+        read_transforms(root, self.kind, names, self.skipped)
 
 
 class LocaleNames(Names):
     kind = "names/locales"
+
+    def __init__(self, cldr_folder):
+        """In root, from CLDR's folder bcp47: group 7, the key of a Unicode extension ("ca") and the key that the
+        names have ("calendar"); group 8, a key and a value of an extension ("ca/gregory") and the value that the
+        names have ("gregorian"). Only where the 2 are not the same. As ICU4C's keyTypeData."""
+        super().__init__()
+        self.extension_names = {}
+        folder = os.path.join(cldr_folder, "bcp47")
+        for name in sorted(os.listdir(folder)):
+            if not name.endswith(".xml"):
+                continue
+            for key in ElementTree.parse(os.path.join(folder, name)).getroot().iter("key"):
+                if key.get("extension", "u") != "u":
+                    continue
+                if key.get("alias"):
+                    self.extension_names[7 << 28 | self.number(key.get("name"))] = key.get("alias").split()[0]
+                for a_type in key.findall("type"):
+                    if a_type.get("alias"):
+                        self.extension_names[8 << 28 | self.number(key.get("name") + "/" + a_type.get("name"))] = a_type.get("alias").split()[0]
+
+    def finish(self, locales):
+        self.own.setdefault("und", {}).update(self.extension_names)
+        return super().finish(locales)
 
     def read(self, locale, root):
         names = self.own.setdefault(locale, {})
@@ -134,8 +202,4 @@ class LocaleNames(Names):
             for element in root.findall("./localeDisplayNames/localeDisplayPattern/" + tag):
                 if cldr.usable(element, self.skipped):
                     names[5 << 28 | item] = element.text or ""
-        for usage in root.findall("./contextTransforms/contextTransformUsage"):
-            if usage.get("type") in USAGES:
-                for element in usage.findall("contextTransform"):
-                    if element.get("type") in PLACES and cldr.usable(element, self.skipped):
-                        names[6 << 28 | 2 * USAGES.index(usage.get("type")) + PLACES.index(element.get("type"))] = element.text or ""
+        read_transforms(root, self.kind, names, self.skipped)

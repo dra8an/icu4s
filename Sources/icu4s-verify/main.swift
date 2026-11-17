@@ -8,6 +8,7 @@ import Foundation
 import ICU4S
 import ICU4SNumbers
 import ICU4SUnits
+import ICU4SDisplayNames
 import ICU4STestSupport
 
 let arguments = Array(CommandLine.arguments.dropFirst())
@@ -197,6 +198,43 @@ case "units":
                     out += "\(locale)\t\(unit)|\(name)\t\(number)\t\(text)\n"
                 }
                 out += "\(locale)\t\(unit)|\(name)\tname\t\(data.unitFormat.displayName(ofUnitIdentifier: unit, width: width, inLocaleIdentifier: locale) ?? "ERROR")\n"
+            }
+        }
+        print(out, terminator: "")
+    }
+case "localenames":
+    // icu4s-verify localenames <items file>     standard input: one display locale on each line
+    // An item: "locale <identifier>", "language <code>", "script <code>", "region <code>", "variant <code>",
+    // "key <key>", "keyvalue <key> <value>". Each line of the output: display locale, settings, item, the name ("NULL": none).
+    let items = try! String(contentsOfFile: arguments[1], encoding: .utf8).split(separator: "\n").map(String.init)
+    var settings: [(String, ICUDisplayNameOptions)] = []
+    for (name, change) in [("std", { (_: inout ICUDisplayNameOptions) in }), ("dialect", { $0.dialectNames = true }), ("short", { $0.shortNames = true }),
+                           ("dialect-short", { $0.dialectNames = true; $0.shortNames = true }), ("nosub", { $0.substitute = false }),
+                           ("menu", { $0.capitalization = .uiListOrMenu }), ("alone", { $0.capitalization = .standalone }),
+                           ("sentence", { $0.capitalization = .beginningOfSentence })] as [(String, (inout ICUDisplayNameOptions) -> Void)] {
+        var options = ICUDisplayNameOptions()
+        change(&options)
+        settings.append((name, options))
+    }
+    while let locale = readLine() {
+        var out = ""
+        for (name, options) in settings {
+            var names = data.localeDisplayNames.names(options, inLocaleIdentifier: locale)
+            let currencies = data.currencyFormat
+            names.currencyName = { currencies.displayName(ofCurrencyCode: $0, inLocaleIdentifier: locale) }
+            for item in items {
+                let parts = item.split(separator: " ", maxSplits: 2).map(String.init)
+                let text: String?
+                switch parts[0] {
+                case "locale": text = names.localeDisplayName(parts[1])
+                case "language": text = names.languageDisplayName(parts[1])
+                case "script": text = names.scriptDisplayName(parts[1])
+                case "region": text = names.regionDisplayName(parts[1])
+                case "variant": text = names.variantDisplayName(parts[1])
+                case "key": text = names.keyDisplayName(parts[1])
+                default: text = names.keyValueDisplayName(key: parts[1], value: parts[2])
+                }
+                out += "\(locale)\t\(name)\t\(item)\t\(text ?? "NULL")\n"
             }
         }
         print(out, terminator: "")

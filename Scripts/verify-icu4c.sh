@@ -37,6 +37,7 @@ c++ -std=c++17 -O2 -o $W/icu_numbers Verification/oracle/icu_numbers.cpp -I$ICU/
 c++ -std=c++17 -O2 -o $W/icu_patterns Verification/oracle/icu_patterns.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
 c++ -std=c++17 -O2 -o $W/icu_units Verification/oracle/icu_units.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
 c++ -std=c++17 -O2 -o $W/icu_region_currency Verification/oracle/icu_region_currency.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
+c++ -std=c++17 -O2 -o $W/icu_locale_names Verification/oracle/icu_locale_names.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
 c++ -std=c++17 -O2 -o $W/icu_plurals Verification/oracle/icu_plurals.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
 c++ -std=c++17 -O2 -o $W/icu_currencies Verification/oracle/icu_currencies.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
 
@@ -213,6 +214,13 @@ print('\n'.join('und-%s%s' % (a, b) for a in string.ascii_uppercase for b in str
 $VERIFY regioncurrency < $W/region-locales.txt > $W/regioncurrency-swift.txt
 DYLD_LIBRARY_PATH=$ICU/lib $W/icu_region_currency < $W/region-locales.txt > $W/regioncurrency-icu.txt
 python3 -I -B Verification/compare_lines.py $W/regioncurrency-swift.txt $W/regioncurrency-icu.txt | cut -c1-300
+# Display names: the names of locales, languages, scripts, regions, variants, keys and key values, with 8 settings
+# (dialect names, short names, no substitute, 3 capitalization contexts), in every locale.
+echo
+echo "== display names: $(wc -l < Verification/locale-name-items.txt | tr -d ' ') items, 8 settings =="
+$VERIFY localenames Verification/locale-name-items.txt < $W/locales.txt > $W/lnames-swift.txt
+DYLD_LIBRARY_PATH=$ICU/lib $W/icu_locale_names Verification/locale-name-items.txt < $W/locales.txt > $W/lnames-icu.txt
+python3 -I -B Verification/compare_lines.py $W/lnames-swift.txt $W/lnames-icu.txt | head -3 | cut -c1-300
 echo
 echo "== plural rules: the category of $(wc -l < Verification/plural-numbers.txt | tr -d ' ') numbers, cardinal and ordinal =="
 $VERIFY plurals Verification/plural-numbers.txt < $W/locales.txt > $W/plurals-swift.txt
@@ -277,6 +285,16 @@ usage_locales = set("en en-GB en-CA de fr ja ar hi es-MX und".split())
 lines = [line for line in open(work + "/uskel-icu.txt", encoding="utf-8") if line.split("\t", 1)[0] in usage_locales]
 open("Tests/Golden/unit-skeletons-icu4c.txt", "w", encoding="utf-8").write("".join(lines))
 print("Tests/Golden/unit-skeletons-icu4c.txt: %d lines" % len(lines))
+# Display names: 7 locales, each 6th item and the identifiers with special parts.
+name_locales = set("en de ja ar pt-PT es cs".split())
+items = open("Verification/locale-name-items.txt", encoding="utf-8").read().split("\n")
+all_locales = set(open(work + "/locales.txt").read().split())
+some_items = {item for index, item in enumerate(items)
+              if index % 6 == 0 or (item.startswith("locale ") and item[7:] not in all_locales)}
+lines = [line for line in open(work + "/lnames-icu.txt", encoding="utf-8")
+         if line.split("\t", 1)[0] in name_locales and line.split("\t")[2] in some_items]
+open("Tests/Golden/locale-names-icu4c.txt", "w", encoding="utf-8").write("".join(lines))
+print("Tests/Golden/locale-names-icu4c.txt: %d lines" % len(lines))
 # The Islamic calendar by the moon: each 20th of the days.
 lines = open(work + "/days-islamic-icu.txt", encoding="utf-8").readlines()[::20]
 open("Tests/Golden/islamic-days-icu4c.txt", "w", encoding="utf-8").write("".join(lines))

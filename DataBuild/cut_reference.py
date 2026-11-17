@@ -82,6 +82,10 @@ CUTS = [
     measures(["fr-CA"], None),
     # Units with conversion: the list of simple units stays.
     dict(measures(["en-US", "de"], ["foot", "inch", "meter"]), **{"units/conversion": request(None)}),
+    # Display names: the names of languages alone, and the 4 kinds of the name of a locale.
+    {"names/languages": request(["de", "sr-Latn-BA"])},
+    {"names/languages": request(["en-GB", "ja"]), "names/scripts": request(["en-GB", "ja"]), "names/regions": request(["en-GB", "ja"]),
+     "names/locales": request(["en-GB", "ja"])},
     # All 4 kinds, all locales, one calendar. And everything.
     dict(formatting(None, ["gregorian"]), **{"names/regions": request(None)}),
     dict(formatting(None, None), **{"names/regions": request(None)}),
