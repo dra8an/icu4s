@@ -216,3 +216,127 @@ extension ICU4CDateFormatTests {
         #expect(formatter.format(secondsSince1970: ICU4CSetup.date(1999, 10, 13, 23, 58, 59), in: ICU4CSetup.zone) == "11:58 PM")
     }
 }
+
+extension ICU4CDateFormatTests {
+    func bestPattern(_ skeleton: String, _ locale: String) throws -> String {
+        try #require(full.dateFormat.formatter(skeleton: skeleton, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: locale)).pattern
+    }
+
+    /// The skeletons that ICU4C has names for (UDAT_YEAR_QUARTER is "yQQQQ"), and their patterns in English.
+    @Test func testPatterns() throws {
+        let cases = [
+            ("y", "y"), ("QQQQ", "QQQQ"), ("QQQ", "QQQ"), ("yQQQQ", "QQQQ y"), ("yQQQ", "QQQ y"), ("M", "L"), ("MMM", "LLL"), ("MMMM", "LLLL"),
+            ("yM", "M/y"), ("yMMM", "MMM y"), ("yMMMM", "MMMM y"), ("d", "d"), ("yMd", "M/d/y"), ("yMMMd", "MMM d, y"), ("yMMMMd", "MMMM d, y"),
+            ("yMEd", "EEE, M/d/y"), ("yMMMEd", "EEE, MMM d, y"), ("yMMMMEEEEd", "EEEE, MMMM d, y"), ("Md", "M/d"), ("MMMd", "MMM d"),
+            ("MMMMd", "MMMM d"), ("MEd", "EEE, M/d"), ("MMMEd", "EEE, MMM d"), ("MMMMEEEEd", "EEEE, MMMM d"),
+            ("j", "h\u{202F}a"), ("H", "HH"), ("m", "m"), ("jm", "h:mm\u{202F}a"), ("Hm", "HH:mm"), ("s", "s"), ("jms", "h:mm:ss\u{202F}a"),
+            ("Hms", "HH:mm:ss"), ("ms", "mm:ss"), ("VVVV", "VVVV"), ("vvvv", "vvvv"), ("v", "v"), ("zzzz", "zzzz"), ("z", "z"), ("ZZZZ", "ZZZZ"),
+            ("yMdZZZZ", "M/d/y, ZZZZ"), ("MMMMdVVVV", "MMMM d 'at' VVVV"),
+        ]
+        for (skeleton, expected) in cases {
+            #expect(try bestPattern(skeleton, "en") == expected, "\(skeleton)")
+        }
+    }
+
+    @Test func testQuotePattern161() throws {
+        let text = try ICU4CSetup.formatter("MM/dd/yyyy 'at' hh:mm:ss a zzz", "en-US").format(secondsSince1970: ICU4CSetup.date(1997, 8, 13, 10, 42, 28), in: ICU4CSetup.zone)
+        #expect(text.hasPrefix("08/13/1997 at 10:42:28 AM "))
+    }
+
+    /// 4 April 1997, 23:00 in the zone GMT.
+    @Test func testDateFormatZone146() throws {
+        let zone = try #require(full.timeZones.zone(identifier: "GMT"))
+        let date = ICU4CSetup.date(1997, 4, 4, 23, 0, 0, in: zone)
+        let cases = [
+            ("04/04/97 23:00 GMT", "MM/dd/yy HH:mm z"), ("Friday, April 4, 1997 11:00:00 o'clock PM GMT", "EEEE, MMMM d, yyyy h:mm:ss 'o''clock' a z"),
+            ("April 4, 1997 11:00:00 PM GMT", "MMMM d, yyyy h:mm:ss a z"), ("04-Apr-97 11:00:00 PM", "dd-MMM-yy h:mm:ss a"), ("4/4/97 11:00 PM", "M/d/yy h:mm a"),
+        ]
+        for (expected, pattern) in cases {
+            #expect(try ICU4CSetup.formatter(pattern, "en").format(secondsSince1970: date, in: zone) == expected, "\(pattern)")
+        }
+    }
+
+    @Test func testLocaleDateFormat() throws {
+        let date = ICU4CSetup.date(1997, 9, 15)
+        func text(_ locale: String) throws -> String {
+            try #require(full.dateFormat.formatter(date: .full, time: .full, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: locale))
+                .format(secondsSince1970: date, in: ICU4CSetup.zone)
+        }
+        #expect(try text("fr") == "lundi 15 septembre 1997 à 00:00:00 heure d’été du Pacifique nord-américain")
+        #expect(try text("en-US") == "Monday, September 15, 1997 at 12:00:00\u{202F}AM Pacific Daylight Time")
+    }
+
+    /// The case with Arabic digits. The other case has the keyword "numbers" in the locale, which the library does not read.
+    @Test func testFormattingLocaleTimeSeparator() throws {
+        let zone = try #require(full.timeZones.zone(identifier: "CET"))
+        let formatter = try #require(full.dateFormat.formatter(time: .short, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: "ar-EG"))
+        #expect(formatter.format(secondsSince1970: 874_266_720, in: zone) == "٩:٥٢ م")
+    }
+
+    /// In Japanese, the medium and the short date are 10 characters, and a space is before the time.
+    @Test func test6726() throws {
+        let date = ICU4CSetup.date(2008, 6, 10, 12, 0)
+        for style in [ICUDateStyle.medium, .short] {
+            let formatter = try #require(full.dateFormat.formatter(date: style, time: .full, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: "ja"))
+            let text = Array(formatter.format(secondsSince1970: date, in: ICU4CSetup.zone).utf16)
+            #expect(text[10] == 0x20, "\(style)")
+        }
+    }
+
+    /// ICU4C parses the first text of each pair and formats the date again. Here the date of the first text is
+    /// given as numbers: the year -4004 with no era is the year 4005 BC.
+    @Test func testISOEra() throws {
+        let formatter = try ICU4CSetup.formatter("GGG yyyy-MM-dd'T'HH:mm:ss'Z", "en-US")
+        let cases = [(-4003, "BC 4004-10-23T07:00:00Z"), (4004, "AD 4004-10-23T07:00:00Z"), (-4004, "BC 4005-10-23T07:00:00Z"), (4004, "AD 4004-10-23T07:00:00Z")]
+        for (year, expected) in cases {
+            #expect(formatter.format(secondsSince1970: ICU4CSetup.date(year, 10, 23, 7, 0, 0), in: ICU4CSetup.zone) == expected, "\(year)")
+        }
+    }
+
+    @Test func testCreateInstanceForSkeleton() throws {
+        let date = ICU4CSetup.date(1998, 5, 25)
+        func text(_ skeleton: String, _ locale: String, _ calendar: String = "gregorian") throws -> String {
+            try #require(full.dateFormat.formatter(skeleton: skeleton, calendarIdentifier: calendar, among: allCalendars, inLocaleIdentifier: locale))
+                .format(secondsSince1970: date, in: ICU4CSetup.zone)
+        }
+        #expect(try text("yMMMMd", "en") == "May 25, 1998")
+        #expect(try text("yMd", "en") == "5/25/1998")
+        #expect(try text("yMd", "en", "ethiopic-amete-alem") == "9/17/7490 AA")
+        #expect(try text("uMd", "en", "ethiopic-amete-alem") == "9/17/7490 AA")
+        // TestCreateInstanceForSkeletonDefault: the locale is that of the United States.
+        #expect(try text("yMMMd", "en-US") == "May 25, 1998")
+    }
+
+    /// Midnight at 7 hours behind UTC, written at 3 hours behind UTC.
+    @Test func testCreateInstanceForSkeletonWithCalendar() throws {
+        let formatter = try #require(full.dateFormat.formatter(skeleton: "yMdHm", calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: "en"))
+        let date = Double(ICU4CSetup.day(1998, 5, 25) * 86_400 + 7 * 3600)
+        #expect(formatter.format(secondsSince1970: date, offsetFromUTC: -3 * 3600) == "5/25/1998, 04:00")
+    }
+
+    /// ICU4C asks for the names of a locale and gets those of the calendar of the locale. The library has no
+    /// calendar of a locale, so the calendar is named here: Persian for "fa".
+    @Test func testDFSCreateForLocale() throws {
+        let persian = try #require(full.dateNames.names(forCalendarIdentifier: "persian", inLocaleIdentifier: "fa"))
+        #expect(persian.months(.abbreviated)[0] == "فروردین")
+        let hebrew = try #require(full.dateNames.names(forCalendarIdentifier: "hebrew", inLocaleIdentifier: "en"))
+        #expect(hebrew.months(.abbreviated)[0] == "Tishri")
+    }
+
+    /// The pattern of English for the Gregorian calendar, with the Hebrew calendar.
+    @Test func testChangeCalendar() throws {
+        let pattern = try bestPattern("yMMMd", "en")
+        let formatter = try #require(full.dateFormat.formatter(pattern: pattern, calendarIdentifier: "hebrew", among: allCalendars, inLocaleIdentifier: "en"))
+        #expect(formatter.format(secondsSince1970: ICU4CSetup.date(1998, 5, 25), in: ICU4CSetup.zone) == "Iyar 29, 5758")
+    }
+
+    /// A locale that is no language, and one of 1023 characters: a formatter, with the data of root, and no crash.
+    @Test func testBogusLocaleAndLongLocale() throws {
+        var long = [Character](repeating: " ", count: 1023)
+        long[1] = "-"
+        for locale in ["notalanguage", String(long)] {
+            let formatter = try #require(full.dateFormat.formatter(time: .medium, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: locale))
+            #expect(formatter.format(secondsSince1970: 0, in: ICU4CSetup.zone) == "16:00:00" && !formatter.isComplete)
+        }
+    }
+}
