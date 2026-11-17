@@ -223,6 +223,10 @@ class DateNames:
                     if cldr.usable(element, self.skipped):
                         entries[1 << 16 | tables.FIELD_NAMES.index(field.get("type"))] = element.text or ""
 
+    def week_rule(self, region):
+        """The week rule of a region, or else of the world: the first day of the week and the days of the first week."""
+        return "%d%d" % (self.first_day.get(region, self.first_day["001"]), self.min_days.get(region, self.min_days["001"]))
+
     def finish(self, locales):
         # The rules of the day periods: ICU finds them by the identifier without its last part,
         # again and again, and never takes the rules of root. A locale with no rules has "".
@@ -238,9 +242,7 @@ class DateNames:
             self.own.setdefault(locale, {})[tables.DAY_PERIOD_RULES_KEY] = rule
         # The week rule of each locale, from its region.
         for locale, region in cldr.regions_of(self.cldr_folder, locales.parents).items():
-            first = self.first_day.get(region, self.first_day["001"])
-            minimum = self.min_days.get(region, self.min_days["001"])
-            self.own[locale][tables.WEEK_RULE_KEY] = "%d%d" % (first, minimum)
+            self.own[locale][tables.WEEK_RULE_KEY] = self.week_rule(region)
         # The hour cycle of each locale, as ICU4C finds it: by language and region, then by region.
         # With no region in the identifier, the language and the region are those of the likely subtags.
         for locale, region in cldr.regions_of(self.cldr_folder, locales.parents, root_region=None).items():

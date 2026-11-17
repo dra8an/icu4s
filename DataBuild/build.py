@@ -7,6 +7,7 @@
 
 The file of locales lists the locales to ship, one on each line. The default is
 icu-locales.txt: the locales that ICU ships (decided on 2026-11-16).
+icu-locale-aliases.txt: the alias locales of ICU, each with the locale that it is another name for.
 
 Each kind is a class in kind_<name>.py with read(locale, root element of the CLDR file)
 and finish(list of locales), which gives its table. To add a kind: write its class, add it
@@ -62,7 +63,30 @@ def pack(args):
     for locale, root in cldr.main_files(args.cldr, shipped):
         for kind in kinds:
             kind.read(locale, root)
-    result = tables.DataSet(locales, {kind.kind: kind.finish(locales) for kind in kinds})
+    finished = {kind.kind: kind.finish(locales) for kind in kinds}
+    # The alias locales of ICU ("zh-TW" is "zh-Hant-TW"): in the list, with the locale that they are a name for
+    # as their parent. They have no entries. A lookup of an alias goes on at once in its locale.
+    aliases = dict(line.split("\t") for line in open(args.aliases, encoding="utf-8").read().splitlines())
+    locales.parents.update(aliases)
+    # 2 values of a locale are from its region, and ICU4C takes the region of the identifier that the caller
+    # gave. So an alias has an entry where the region of its own identifier gives another value.
+    names, zones = finished["dates/names"], finished["zones/names"]
+    for alias in aliases:
+        region = tables.region_of_identifier(alias)
+        if region:
+            # The week rule: "en-RH" is "en-ZW", but CLDR has no week rule for RH, so it has the rule of the world.
+            rule = kinds[1].week_rule(region)
+            if names.lookup(locales, alias, tables.WEEK_RULE_KEY)[0] != rule:
+                names.entries.setdefault(alias, {})[tables.WEEK_RULE_KEY] = rule
+        else:
+            # The region for the generic names of zones: "ars" is "ar-SA", so its region is SA, not the one of "ar".
+            for step in locales.chain(alias):
+                wanted = tables.region_of_identifier(step) or zones.entries.get(step, {}).get(8)
+                if wanted:
+                    break
+            if zones.lookup(locales, alias, 8)[0] != wanted:
+                zones.entries.setdefault(alias, {})[8] = wanted
+    result = tables.DataSet(locales, finished)
     with open(args.out, "wb") as output:
         output.write(result.to_bytes())
     info_of(result)
@@ -172,6 +196,7 @@ if __name__ == "__main__":
     parser.add_argument("command", choices=["pack", "header", "info"])
     parser.add_argument("--cldr")
     parser.add_argument("--locales", default=os.path.join(HERE, "icu-locales.txt"))
+    parser.add_argument("--aliases", default=os.path.join(HERE, "icu-locale-aliases.txt"))
     parser.add_argument("--pack")
     parser.add_argument("--out")
     arguments = parser.parse_args()

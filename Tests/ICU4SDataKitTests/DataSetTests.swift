@@ -19,7 +19,7 @@ func groups(_ calendars: [String]) -> [Int] {
     }
 
     @Test func fullPack() throws {
-        #expect(full.locales.count == 907)
+        #expect(full.locales.count == 960)
         #expect(full.kinds == ["names/regions", "dates/names", "numbers", "dates/patterns", "zones/rules", "zones/names"])
         // The time zones: 639 identifiers, 359 zones with rules and 280 aliases, all in root. Their values are bytes.
         #expect(full.tables["zones/rules"]!.strings.count == 639 && full.tables["zones/rules"]!.entries.keys.sorted() == ["und"])

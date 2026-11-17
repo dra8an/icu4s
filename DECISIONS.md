@@ -92,3 +92,12 @@ Each entry: the date, the decision, the reason, and how to change it. The user w
     - `U` is the name of the year. In a calendar with no such names it is the year as a number, as in ICU4C. `G` is the number of the cycle.
     - The numbering system `hanidays` (初七, 廿四, 三十) is code in the library, for 0 to 99, from the rules of CLDR for Chinese. ICU4C reads these rules at run time with its rule-based number format, which the library does not have.
     - Nothing is kept between calls. ICU4C keeps the solstices and new years that it found. One date takes about 13 microseconds on this machine (6,000 dates: 0.08 seconds more than in the Gregorian calendar).
+
+32. **ICU's 53 alias locales are in the list of locales.** `zh-TW` is another name for `zh-Hant-TW`, `iw` for `he`, `sr-CS` for `sr-Cyrl-RS`. Before, `zh-TW` went to `zh` (Chinese in simplified script); ICU4C's own test (`format.txt`) found it. An alias is a record of the list with its locale as the parent, and has no entries; the list grew from 907 to 960 records (9.6 KB). The aliases are in `DataBuild/icu-locale-aliases.txt`, from the alias files of the ICU source (`DataBuild/icu_locales.py`).
+    - A cut keeps the aliases of the locales that it keeps (12 bytes each), through the helper records that it already had. An app can also name the alias itself (`.zh_TW`).
+    - 2 aliases have one entry of their own, because ICU4C takes the region of the identifier that the caller gave: the week rule of `en-RH` (CLDR has none for RH: the rule of the world, not that of `en-ZW`), and the region of `ars` for the generic names of zones (SA).
+    - All comparisons with ICU4C now run over the 960 identifiers. The aliases bring no new difference.
+
+33. **The data-driven date test of ICU4C (`dadrfmt.cpp`, `format.txt`) runs with ICU4C's help for one step.** A case of `format.txt` gives its date as fields of a calendar (`YEAR=2007,MONTH=AUGUST,DATE=8`). The library has no way from fields to a point in time, so ICU4C turns the date of each case into milliseconds (`Verification/oracle/icu_resolve.cpp`), and the test of the library formats that. The expected text is the one of `format.txt`. 35 of the 53 cases run and pass. The other 18 need relative dates ("tomorrow"), which the library does not have yet.
+
+34. **After the year 9999 a zone has no metazone,** as in ICU4C (a period of a metazone with no end ends there). So a date in the year 103217 has the zone as `GMT-08:00`; a case of `format.txt` expects it.

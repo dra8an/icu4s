@@ -2,156 +2,164 @@ The library against ICU4C. Written by Scripts/verify-icu4c.sh.
 ICU4C: U_ICU_VERSION "80.0.1". CLDR of the data build: 96e54b273d2da4ec6fbad350ba19ff23fa24a588
 
 == dates/names ==
-locales of CLDR: 907. ICU ships 907 of them. Not compared: 0
-sets compared: 424476 (locales: 907, calendars: 18)
-names that both have: 2691069. The same: 2690865. Different: 204
-    by locale: ckb-IR 36, cs 24, cs-CZ 24, es-PY 55, es-VE 55, id 5, id-ID 5
-names that only ICU4C gives: 5388
-    chinese eras, item 0                     2694 times
-    dangi eras, item 0                       2694 times
-names that only the table gives: 2721
-    ethiopic-amete-alem eras, item 1         2721 times
+locales of CLDR: 960. ICU ships 960 of them. Not compared: 0
+sets compared: 449280 (locales: 960, calendars: 18)
+names that both have: 2848320. The same: 2848106. Different: 214
+    by locale: ckb-IR 36, cs 24, cs-CZ 24, es-PY 55, es-VE 55, id 5, id-ID 5, in 5, in-ID 5
+names that only ICU4C gives: 5706
+    chinese eras, item 0                     2853 times
+    dangi eras, item 0                       2853 times
+names that only the table gives: 2880
+    ethiopic-amete-alem eras, item 1         2880 times
 sets that ICU4C has no function for, not compared: dayPeriods/stand-alone/abbreviated, dayPeriods/stand-alone/narrow, dayPeriods/stand-alone/wide
 
 == names/regions ==
-names compared: 144255. Different: 0
+names compared: 159890. Different: 0
 
 == date formatting: the Gregorian calendar, 4 date styles, medium and short time, and each pair, 16 points in time, UTC ==
-compared: 203168 (locales: 907). The same: 203136. Different: 32
+compared: 215040 (locales: 960). The same: 215008. Different: 32
     locales with a difference: 1. fr-ML 32
     by style: d3t2 16, d3t3 16
 
 == date formatting: the calendar iso8601, 4 date styles, 30 points in time ==
-compared: 108840 (locales: 907). The same: 108840. Different: 0
+compared: 115200 (locales: 960). The same: 115200. Different: 0
 
 == date formatting: the calendar buddhist, 4 date styles, 30 points in time ==
-compared: 108840 (locales: 907). The same: 108780. Different: 60
+compared: 115200 (locales: 960). The same: 115140. Different: 60
     locales with a difference: 2. nl-BE 30, sv-AX 30
     by style: d2 30, d3 30
 
 == date formatting: the calendar roc, 4 date styles, 30 points in time ==
-compared: 108840 (locales: 907). The same: 108810. Different: 30
+compared: 115200 (locales: 960). The same: 115170. Different: 30
     locales with a difference: 1. nl-BE 30
     by style: d3 30
 
 == date formatting: the calendar japanese, 4 date styles, 30 points in time ==
-compared: 108840 (locales: 907). The same: 108766. Different: 74
+compared: 115200 (locales: 960). The same: 115126. Different: 74
     locales with a difference: 2. es-HN 44, nl-BE 30
     by style: d0 30, d1 14, d3 30
 
 == date formatting: the calendar coptic, 4 date styles, 30 points in time ==
-compared: 108840 (locales: 907). The same: 108720. Different: 120
-    locales with a difference: 4. nl-BE 30, zh-Hans-HK 30, zh-Hans-MO 30, zh-Hans-SG 30
-    by style: d3 120
+compared: 115200 (locales: 960). The same: 115050. Different: 150
+    locales with a difference: 5. nl-BE 30, zh-Hans-HK 30, zh-Hans-MO 30, zh-Hans-SG 30, zh-SG 30
+    by style: d3 150
 
 == date formatting: the calendar ethiopic, 4 date styles, 30 points in time ==
-compared: 108840 (locales: 907). The same: 108720. Different: 120
-    locales with a difference: 4. nl-BE 30, zh-Hans-HK 30, zh-Hans-MO 30, zh-Hans-SG 30
-    by style: d3 120
+compared: 115200 (locales: 960). The same: 115050. Different: 150
+    locales with a difference: 5. nl-BE 30, zh-Hans-HK 30, zh-Hans-MO 30, zh-Hans-SG 30, zh-SG 30
+    by style: d3 150
 
 == date formatting: the calendar ethiopic-amete-alem, 4 date styles, 30 points in time ==
-compared: 108840 (locales: 907). The same: 108720. Different: 120
-    locales with a difference: 4. nl-BE 30, zh-Hans-HK 30, zh-Hans-MO 30, zh-Hans-SG 30
-    by style: d3 120
+compared: 115200 (locales: 960). The same: 115050. Different: 150
+    locales with a difference: 5. nl-BE 30, zh-Hans-HK 30, zh-Hans-MO 30, zh-Hans-SG 30, zh-SG 30
+    by style: d3 150
 
 == date formatting: the calendar indian, 4 date styles, 30 points in time ==
-compared: 108840 (locales: 907). The same: 108810. Different: 30
+compared: 115200 (locales: 960). The same: 115170. Different: 30
     locales with a difference: 1. nl-BE 30
     by style: d3 30
 
 == date formatting: the calendar persian, 4 date styles, 30 points in time ==
-compared: 108840 (locales: 907). The same: 108738. Different: 102
+compared: 115200 (locales: 960). The same: 115098. Different: 102
     locales with a difference: 2. ckb-IR 72, nl-BE 30
     by style: d0 24, d1 24, d2 24, d3 30
 
 == date formatting: the calendar hebrew, 4 date styles, 30 points in time ==
-compared: 108840 (locales: 907). The same: 108716. Different: 124
+compared: 115200 (locales: 960). The same: 115076. Different: 124
     locales with a difference: 3. ms-ID 64, ms-BN 30, nl-BE 30
     by style: d0 34, d2 30, d3 60
 
 == date formatting: the calendar islamic-civil, 4 date styles, 30 points in time ==
-compared: 108840 (locales: 907). The same: 108810. Different: 30
+compared: 115200 (locales: 960). The same: 115170. Different: 30
     locales with a difference: 1. nl-BE 30
     by style: d3 30
 
 == date formatting: the calendar islamic-tbla, 4 date styles, 30 points in time ==
-compared: 108840 (locales: 907). The same: 108810. Different: 30
+compared: 115200 (locales: 960). The same: 115170. Different: 30
     locales with a difference: 1. nl-BE 30
     by style: d3 30
 
 == date formatting: the calendar islamic-umalqura, 4 date styles, 30 points in time ==
-compared: 108840 (locales: 907). The same: 108810. Different: 30
+compared: 115200 (locales: 960). The same: 115170. Different: 30
     locales with a difference: 1. nl-BE 30
     by style: d3 30
 
 == date formatting: the calendar islamic, 4 date styles, 30 points in time ==
-compared: 108840 (locales: 907). The same: 108810. Different: 30
+compared: 115200 (locales: 960). The same: 115170. Different: 30
     locales with a difference: 1. nl-BE 30
     by style: d3 30
 
 == date formatting: the calendar islamic-rgsa, 4 date styles, 30 points in time ==
-compared: 108840 (locales: 907). The same: 108810. Different: 30
+compared: 115200 (locales: 960). The same: 115170. Different: 30
     locales with a difference: 1. nl-BE 30
     by style: d3 30
 
 == date formatting: the calendar chinese, 4 date styles, 30 points in time ==
-compared: 108840 (locales: 907). The same: 108840. Different: 0
+compared: 115200 (locales: 960). The same: 115200. Different: 0
 
 == date formatting: the calendar dangi, 4 date styles, 30 points in time ==
-compared: 108840 (locales: 907). The same: 108840. Different: 0
+compared: 115200 (locales: 960). The same: 115200. Different: 0
 
-== the calendar islamic day by day: the pattern "G y-M-d D r Y w W", 63961 points in time from the year 601 to 3010 ==
+== the calendar islamic day by day: the pattern "G y-M-d D r Y w W", points in time from the year 601 to 3010 ==
 compared: 63961 (locales: 1). The same: 63961. Different: 0
 
-== the calendar islamic-rgsa day by day: the pattern "G y-M-d D r Y w W", 63961 points in time from the year 601 to 3010 ==
+== the calendar islamic-rgsa day by day: the pattern "G y-M-d D r Y w W", points in time from the year 601 to 3010 ==
 compared: 63961 (locales: 1). The same: 63961. Different: 0
 
-== the calendar chinese day by day: the pattern "G y-M-d D r U MMM LLL MMMMM Y w W", 96833 points in time from the year 601 to 3010 ==
+== the calendar chinese day by day: the pattern "G y-M-d D r U MMM LLL MMMMM Y w W", points in time from the year 601 to 3010 ==
 compared: 96832 (locales: 1). The same: 96832. Different: 0
 
-== the calendar dangi day by day: the pattern "G y-M-d D r U MMM LLL MMMMM Y w W", 96833 points in time from the year 601 to 3010 ==
+== the calendar dangi day by day: the pattern "G y-M-d D r U MMM LLL MMMMM Y w W", points in time from the year 601 to 3010 ==
 compared: 96832 (locales: 1). The same: 96832. Different: 0
 
 == the pattern "Y w W e c F D u" in the calendar gregorian, 232 points in time at the starts and ends of years ==
-compared: 195912 (locales: 907). The same: 195912. Different: 0
+compared: 207360 (locales: 960). The same: 207144. Different: 216
+    locales with a difference: 1. en-RH 216
+    by style: Y w W e c F D u 216
 
 == the pattern "Y w W e c F D u" in the calendar iso8601, 232 points in time at the starts and ends of years ==
-compared: 195912 (locales: 907). The same: 195912. Different: 0
+compared: 207360 (locales: 960). The same: 207360. Different: 0
 
 == the pattern "Y w W e c F D u" in the calendar hebrew, 232 points in time at the starts and ends of years ==
-compared: 195912 (locales: 907). The same: 195912. Different: 0
+compared: 207360 (locales: 960). The same: 207144. Different: 216
+    locales with a difference: 1. en-RH 216
+    by style: Y w W e c F D u 216
 
 == the pattern "Y w W e c F D u" in the calendar persian, 232 points in time at the starts and ends of years ==
-compared: 195912 (locales: 907). The same: 195912. Different: 0
+compared: 207360 (locales: 960). The same: 207144. Different: 216
+    locales with a difference: 1. en-RH 216
+    by style: Y w W e c F D u 216
 
 == the pattern "Y w W e c F D u" in the calendar islamic-umalqura, 232 points in time at the starts and ends of years ==
-compared: 195912 (locales: 907). The same: 195912. Different: 0
+compared: 207360 (locales: 960). The same: 207144. Different: 216
+    locales with a difference: 1. en-RH 216
+    by style: Y w W e c F D u 216
 
 == zones/rules: the offset of each zone from UTC, at each hour from 1880 to 2045 ==
 zones: 639. Hours for each zone: 1446384. Changes of the offset that ICU4C finds: 47242
 the changes that the library finds: the same, at the same hours, with the same offsets
 
 == a time zone in a pattern: 20 forms (z, Z, O, X, x, V, v), 38 zones, 7 points in time from 1900 to 2038 ==
-compared: 241262 (locales: 907). The same: 240996. Different: 266
-    locales with a difference: 1. sr-Cyrl-ME 266
-    by style: HH:mm z | zzzz | Z | ZZZZ | ZZZZZ | O | OOOO | X | XX | XXX | XXXX | XXXXX | x | xxx | V | VV | VVV | VVVV | v | vvvv 266
+compared: 255360 (locales: 960). The same: 255091. Different: 269
+    locales with a difference: 2. sr-Cyrl-ME 266, ars 3
+    by style: HH:mm z | zzzz | Z | ZZZZ | ZZZZZ | O | OOOO | X | XX | XXX | XXXX | XXXXX | x | xxx | V | VV | VVV | VVVV | v | vvvv 269
 
 == the generic names of a zone (VVVV, v, vvvv): all 639 zones, 3 points in time ==
-compared: 1738719 (locales: 907). The same: 1736977. Different: 1742
+compared: 1840320 (locales: 960). The same: 1838578. Different: 1742
     locales with a difference: 1. sr-Cyrl-ME 1742
     by style: VVVV | v | vvvv 1742
 
 == skeletons: the best pattern for 88 skeletons, the calendar gregorian ==
-compared: 79816 (locales: 907). The same: 79815. Different: 1
+compared: 84480 (locales: 960). The same: 84479. Different: 1
     locales with a difference: 1. fr-ML 1
     by style: yMdjm 1
 
 == skeletons: the best pattern for 88 skeletons, the calendar japanese ==
-compared: 79816 (locales: 907). The same: 79134. Different: 682
-    locales with a difference: 250. es-MX 7, ha-GH 7, so-KE 7, ak 6, ak-GH 6, fa 6, fa-AF 6, fa-IR 6, kk-Arab 6, kk-Arab-CN 6, mk 6, mk-MK 6, ar-IL 5, es-AR 5, es-BR 5, es-BZ 5, es-CL 5, es-PY 5, es-UY 5, so 5, so-DJ 5, so-ET 5, so-SO 5, af-NA 4, ca 4, ca-AD 4, ca-ES 4, ca-FR 4, ca-IT 4, csw 4, csw-CA 4, ff-Latn-GH 4, ff-Latn-GM 4, ff-Latn-LR 4, ff-Latn-MR 4, ff-Latn-SL 4, gaa 4, gaa-GH 4, kl 4, k
-    by style: HHmm 29, MMMdjm 91, hhmm 20, hmsz 23, jjmm 25, jmmss 25, yMMMMEEEEdHHmmss 112, yMMMMEEEEdjms 108, yMMMMdjmz 79, yMMMdjm 91, yMdjm 79
+compared: 84480 (locales: 960). The same: 83778. Different: 702
+    locales with a difference: 258. es-MX 7, ha-GH 7, so-KE 7, ak 6, ak-GH 6, fa 6, fa-AF 6, fa-IR 6, kk-Arab 6, kk-Arab-CN 6, mk 6, mk-MK 6, ar-IL 5, es-AR 5, es-BR 5, es-BZ 5, es-CL 5, es-PY 5, es-UY 5, so 5, so-DJ 5, so-ET 5, so-SO 5, af-NA 4, ca 4, ca-AD 4, ca-ES 4, ca-FR 4, ca-IT 4, csw 4, csw-CA 4, ff-Latn-GH 4, ff-Latn-GM 4, ff-Latn-LR 4, ff-Latn-MR 4, ff-Latn-SL 4, ff-MR 4, gaa 4, gaa-GH 4
+    by style: HHmm 29, MMMdjm 95, hhmm 21, hmsz 24, jjmm 26, jmmss 26, yMMMMEEEEdHHmmss 113, yMMMMEEEEdjms 109, yMMMMdjmz 80, yMMMdjm 95, yMdjm 84
 
 == skeletons: the best pattern for 88 skeletons, the calendar hebrew ==
-compared: 79816 (locales: 907). The same: 79148. Different: 668
-    locales with a difference: 260. ha-GH 7, ak 6, ak-GH 6, fa 6, fa-AF 6, fa-IR 6, kk-Arab 6, kk-Arab-CN 6, mk 6, mk-MK 6, yue-Hant-CN 6, ar-IL 5, es-AR 5, af-NA 4, ca 4, ca-AD 4, ca-ES 4, ca-FR 4, ca-IT 4, csw 4, csw-CA 4, ff-Latn-GH 4, ff-Latn-GM 4, ff-Latn-LR 4, ff-Latn-MR 4, ff-Latn-SL 4, gaa 4, gaa-GH 4, kl 4, kl-GL 4, lkt 4, lkt-US 4, ms-ID 4, ps-PK 4, st-LS 4, sv-FI 4, as 3, as-IN 3, bg 3,
-    by style: HHmm 9, MMMdjm 86, hhmm 19, hmsz 22, jjmm 21, jmmss 21, yMMMMEEEEdHHmmss 122, yMMMMEEEEdjms 116, yMMMMdjmz 87, yMMMdjm 86, yMdjm 79
+compared: 84480 (locales: 960). The same: 83792. Different: 688
+    locales with a difference: 268. ha-GH 7, ak 6, ak-GH 6, fa 6, fa-AF 6, fa-IR 6, kk-Arab 6, kk-Arab-CN 6, mk 6, mk-MK 6, yue-Hant-CN 6, ar-IL 5, es-AR 5, af-NA 4, ca 4, ca-AD 4, ca-ES 4, ca-FR 4, ca-IT 4, csw 4, csw-CA 4, ff-Latn-GH 4, ff-Latn-GM 4, ff-Latn-LR 4, ff-Latn-MR 4, ff-Latn-SL 4, ff-MR 4, gaa 4, gaa-GH 4, kl 4, kl-GL 4, lkt 4, lkt-US 4, ms-ID 4, ps-PK 4, st-LS 4, sv-FI 4, as 3, as-IN
+    by style: HHmm 9, MMMdjm 90, hhmm 20, hmsz 23, jjmm 22, jmmss 22, yMMMMEEEEdHHmmss 123, yMMMMEEEEdjms 117, yMMMMdjmz 88, yMMMdjm 90, yMdjm 84

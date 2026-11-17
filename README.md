@@ -47,7 +47,7 @@ Code that names a locale or a calendar that the data does not have does not link
 | `Sources/ICU4SDataKit` | the data set format, the cut, the manifest |
 | `Sources/icu4s-data` | the tool of an app developer: `update`, `check`, `emit` |
 | `Plugins/ICUDataCommand` | the tool as a SwiftPM command |
-| `Data/full.pack` | the full data: 907 locales (the locales that ICU ships), CLDR 49 |
+| `Data/full.pack` | the full data: 907 locales (the locales that ICU ships) and ICU's 53 alias locales (`zh-TW` is `zh-Hant-TW`), CLDR 49 |
 | `DataBuild` | the data build, in Python: CLDR XML to `Data/full.pack` and to the C header |
 | `Tests` | the tests (`swift test`), and samples of ICU4C output in `Tests/Golden` |
 | `Verification` | the comparison with ICU4C for every locale, and its last results |

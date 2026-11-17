@@ -40,10 +40,11 @@ struct ZoneNames: Sendable {
     func metazone(of zone: String, at seconds: Double) -> String? {
         guard let periods = text(14, zone) else { return nil }
         // A period with no start is from 1970, as in ICU4C: before it, a zone has no metazone unless CLDR says so.
+        // A period with no end is to the end of the year 9999, as in ICU4C: after it, a zone has no metazone.
         for period in periods.split(separator: ";") {
             let parts = period.split(separator: ",", omittingEmptySubsequences: false)
             let from = parts.count > 1 ? Double(parts[1]) ?? 0 : 0
-            let to = parts.count > 2 ? Double(parts[2]) ?? .infinity : .infinity
+            let to = parts.count > 2 ? Double(parts[2]) ?? 253_402_300_740 : 253_402_300_740
             if seconds >= from && seconds < to { return String(parts[0]) }
         }
         return nil

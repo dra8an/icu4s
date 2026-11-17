@@ -78,3 +78,4 @@ A port of the date-time pattern generator of ICU4C (`icu4c/source/i18n/dtptngen.
 ### Next (in this order)
 1. The date tests of ICU4C: `dadrfmt.cpp` with `testdata/format.txt`, then `dtfmttst.cpp`, `dtfmrgts.cpp`, `calregts.cpp` and the rest of the table in `Verification/icu4c-tests.md`.
 2. Number formatting, units, display names, converters.
+- 2026-11-17. `dadrfmt.cpp` with `format.txt` ported (decision 33). It found that `zh-TW` went to `zh`: ICU's 53 alias locales are now in the list (decision 32), 960 identifiers. Tests: 60 + 19.

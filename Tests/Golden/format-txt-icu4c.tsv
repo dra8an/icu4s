@@ -1,0 +1,53 @@
+TestDateFormatBasic	1	en_US@calendar=gregorian		DATE=SHORT,TIME=SHORT	1186624440000	8/8/07, 6:54 PM
+TestDateFormatBasic	2	zh_TW@calendar=roc		DATE=LONG	1232784000000	民國98年1月24日
+TestDateFormatBasic	3	zh_TW@calendar=roc		DATE=LONG	-1891440000000	民國前2年1月24日
+TestFormatRelative	1	en_US@calendar=gregorian		DATE=RELATIVE_SHORT	now	tomorrow
+TestFormatRelative	2	en_US@calendar=gregorian		DATE=RELATIVE_SHORT	now	today
+TestFormatRelative	3	en_US@calendar=gregorian		DATE=RELATIVE_SHORT	now	yesterday
+TestFormatRelative	4	en_US@calendar=gregorian	GMT	DATE=RELATIVE_FULL	1349740740000	Monday, October 8, 2012
+TestFormatRelative	5	en_US@calendar=gregorian	GMT	TIME=LONG	1349740740000	11:59:00 PM GMT
+TestFormatRelative	6	en_US@calendar=gregorian	GMT	TIME=LONG	now	5:00:00 PM GMT
+TestFormatRelative	7	en_US@calendar=gregorian	GMT	DATE=RELATIVE_FULL,TIME=LONG	1349740740000	Monday, October 8, 2012, 11:59:00 PM GMT
+TestFormatRelative	8	en_US@calendar=gregorian	GMT	DATE=RELATIVE_MEDIUM,TIME=SHORT	1349740740000	Oct 8, 2012, 11:59 PM
+TestFormatRelative	9	en_US@calendar=gregorian	GMT	DATE=RELATIVE_FULL,TIME=LONG	now	yesterday, 5:00:00 PM GMT
+TestFormatRelative	10	en_US@calendar=gregorian	GMT	DATE=RELATIVE_MEDIUM,TIME=SHORT	now	yesterday, 5:00 PM
+TestFormatRelative	11	pt@calendar=gregorian	GMT	DATE=RELATIVE_FULL,TIME=LONG	1349740740000	segunda-feira, 8 de outubro de 2012 23:59:00 +0 GMT
+TestFormatRelative	12	vi@calendar=gregorian	GMT	DATE=RELATIVE_LONG,TIME=MEDIUM	1349740740000	23:59:00 8 tháng 10, 2012
+TestFormatRelative	13	vi@calendar=gregorian	GMT	DATE=RELATIVE_LONG,TIME=MEDIUM	now	17:00:00 hôm qua
+TestFormatRelative	14	el@calendar=gregorian	GMT	DATE=RELATIVE_LONG,TIME=MEDIUM	1349740740000	8 Οκτωβρίου 2012 - 11:59:00 μ.μ.
+TestFormatRelative	15	el@calendar=gregorian	GMT	DATE=RELATIVE_LONG,TIME=MEDIUM	now	χθες - 5:00:00 μ.μ.
+TestFormatRelative	16	mt_MT@calendar=gregorian		DATE=RELATIVE_SHORT	now	għada
+TestFormatRelative	17	mt_MT@calendar=gregorian		DATE=RELATIVE_SHORT	now	illum
+TestFormatRelative	18	mt_MT@calendar=gregorian		DATE=RELATIVE_SHORT	now	lbieraħ
+TestFormatRelative	19	ru		DATE=RELATIVE_SHORT	now	позавчера
+TestYearLengths	1	en_US@calendar=gregorian		PATTERN=G y	-62135741222000	AD 1
+TestYearLengths	2	en_US@calendar=gregorian		PATTERN=G yy	-62135741222000	AD 01
+TestYearLengths	3	en_US@calendar=gregorian		PATTERN=G yyy	-62135741222000	AD 001
+TestYearLengths	4	en_US@calendar=gregorian		PATTERN=G yyyy	-62135741222000	AD 0001
+TestYearLengths	5	en_US@calendar=gregorian		PATTERN=G yyyyy	-62135741222000	AD 00001
+TestYearLengths	6	en_US@calendar=gregorian		PATTERN=G y	-61788672422000	AD 12
+TestYearLengths	7	en_US@calendar=gregorian		PATTERN=G yy	-61788672422000	AD 12
+TestYearLengths	8	en_US@calendar=gregorian		PATTERN=G yyy	-61788672422000	AD 012
+TestYearLengths	9	en_US@calendar=gregorian		PATTERN=G yyyy	-61788672422000	AD 0012
+TestYearLengths	10	en_US@calendar=gregorian		PATTERN=G yyyyy	-61788672422000	AD 00012
+TestYearLengths	11	en_US@calendar=gregorian		PATTERN=G y	-58285757222000	AD 123
+TestYearLengths	12	en_US@calendar=gregorian		PATTERN=G yy	-58285757222000	AD 23
+TestYearLengths	13	en_US@calendar=gregorian		PATTERN=G yyy	-58285757222000	AD 123
+TestYearLengths	14	en_US@calendar=gregorian		PATTERN=G yyyy	-58285757222000	AD 0123
+TestYearLengths	15	en_US@calendar=gregorian		PATTERN=G yyyyy	-58285757222000	AD 00123
+TestYearLengths	16	en_US@calendar=gregorian		PATTERN=G y	-23225242022000	AD 1234
+TestYearLengths	17	en_US@calendar=gregorian		PATTERN=G yy	-23225242022000	AD 34
+TestYearLengths	18	en_US@calendar=gregorian		PATTERN=G yyy	-23225242022000	AD 1234
+TestYearLengths	19	en_US@calendar=gregorian		PATTERN=G yyyy	-23225242022000	AD 1234
+TestYearLengths	20	en_US@calendar=gregorian		PATTERN=G yyyyy	-23225242022000	AD 01234
+TestYearLengths	21	en_US@calendar=gregorian		PATTERN=G y	327403411200000	AD 12345
+TestYearLengths	22	en_US@calendar=gregorian		PATTERN=G yy	327403411200000	AD 45
+TestYearLengths	23	en_US@calendar=gregorian		PATTERN=G yyy	327403411200000	AD 12345
+TestYearLengths	24	en_US@calendar=gregorian		PATTERN=G yyyy	327403411200000	AD 12345
+TestYearLengths	25	en_US@calendar=gregorian		PATTERN=G yyyyy	327403411200000	AD 12345
+TestConsistentPivot	1	en_US@calendar=gregorian		PATTERN=G y	1199174400000	AD 2008
+TestConsistentPivot	2	en_US@calendar=gregorian		PATTERN=G yy	1199174400000	AD 08
+TestConsistentPivot	3	en_US@calendar=gregorian		PATTERN=G yyy	1199174400000	AD 2008
+TestConsistentPivot	4	en_US@calendar=gregorian		PATTERN=G yyyy	1199174400000	AD 2008
+TestConsistentPivot	5	en_US@calendar=gregorian		PATTERN=G yyyyy	1199174400000	AD 02008
+TestHebrew	1	en_US@calendar=hebrew		DATE=FULL,TIME=FULL	3076424179200000	Friday, 3 Heshvan 103217 at 12:00:00 AM GMT-08:00

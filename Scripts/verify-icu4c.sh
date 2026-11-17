@@ -32,6 +32,7 @@ c++ -std=c++17 -O2 -o $W/icu_pattern Verification/oracle/icu_pattern.cpp -I$ICU/
 c++ -std=c++17 -O2 -o $W/icu_offsets Verification/oracle/icu_offsets.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
 c++ -std=c++17 -O2 -o $W/icu_zones Verification/oracle/icu_zones.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
 c++ -std=c++17 -O2 -o $W/icu_skeletons Verification/oracle/icu_skeletons.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
+c++ -std=c++17 -O2 -o $W/icu_resolve Verification/oracle/icu_resolve.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
 
 python3 -I -B - "$ICU_DATA" $W <<'PYEND'
 import os, sys
@@ -182,3 +183,7 @@ lines = [line for line in open(work + "/zones-icu.txt", encoding="utf-8") if lin
 open("Tests/Golden/zones-icu4c.txt", "w", encoding="utf-8").write("".join(lines))
 print("Tests/Golden/zones-icu4c.txt: %d lines" % len(lines))
 PYEND
+# The cases of ICU4C's data-driven date format test (testdata/format.txt), for the port of dadrfmt.cpp:
+# ICU4C turns the date of each case into a point in time. The expected texts are those of the file.
+python3 -I -B Verification/format_txt.py $ICU_DATA/../test/testdata/format.txt | DYLD_LIBRARY_PATH=$ICU/lib $W/icu_resolve > Tests/Golden/format-txt-icu4c.tsv
+echo "Tests/Golden/format-txt-icu4c.tsv: $(wc -l < Tests/Golden/format-txt-icu4c.tsv | tr -d ' ') lines"

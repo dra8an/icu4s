@@ -44,7 +44,7 @@ func golden(_ name: String) -> [Substring] {
                 if names[regionText(key)] != expected { wrong += 1 }
             }
         }
-        #expect(compared == 907 * 295 && wrong == 0)
+        #expect(compared == 960 * 295 && wrong == 0)
     }
 
     /// The names that ICU4C 80 gives for the sample locales.
@@ -178,5 +178,31 @@ func golden(_ name: String) -> [Substring] {
         #expect(!argentine.isComplete && argentine.locale == "es-419")
         // A calendar that the cut does not have.
         #expect(cut.dateNames.names(forCalendarIdentifier: "japanese", inLocaleIdentifier: "ja") == nil)
+    }
+}
+
+@Suite struct AliasLocaleTests {
+    /// ICU has 53 locales that are another name for a locale: "zh-TW" is "zh-Hant-TW", "iw" is "he", "sr-CS" is "sr-Cyrl-RS".
+    @Test func anAliasHasTheDataOfItsLocale() throws {
+        for (alias, locale) in [("zh-TW", "zh-Hant-TW"), ("zh_TW", "zh-Hant-TW"), ("iw", "he"), ("sr-ME", "sr-Latn-ME"), ("sr-CS", "sr-Cyrl-RS"), ("no-NO-NY", "nn-NO"), ("pa-PK", "pa-Arab-PK")] {
+            let one = try #require(full.dateFormat.formatter(date: .full, time: .short, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: alias))
+            let other = try #require(full.dateFormat.formatter(date: .full, time: .short, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: locale))
+            #expect(one.format(secondsSince1970: 1_704_445_623) == other.format(secondsSince1970: 1_704_445_623), "\(alias)")
+            #expect(one.isComplete)
+            #expect(full.regions.names(inLocaleIdentifier: alias)["DE"] == full.regions.names(inLocaleIdentifier: locale)["DE"])
+        }
+        // Without the alias, "zh-TW" would be "zh": Chinese in simplified script.
+        #expect(full.regions.names(inLocaleIdentifier: "zh-TW")["US"] == "美國" && full.regions.names(inLocaleIdentifier: "zh")["US"] == "美国")
+    }
+
+    /// A cut keeps the alias of a locale that it keeps, and no other alias.
+    @Test func aCutKeepsTheAliasesOfItsLocales() throws {
+        let cutSet = full.data.cut(["names/regions": CutRequest(locales: ["zh-Hant-TW", "de"])]).data
+        #expect(cutSet.locales.locales.contains("zh-TW") && !cutSet.locales.locales.contains("zh-CN") && !cutSet.locales.locales.contains("iw"))
+        let cut = try LoadedData(cutSet)
+        #expect(cut.regions.names(inLocaleIdentifier: "zh-TW")["US"] == "美國")
+        // An app can also name the alias.
+        let other = full.data.cut(["names/regions": CutRequest(locales: ["zh-TW"])]).data
+        #expect(try LoadedData(other).regions.names(inLocaleIdentifier: "zh-Hant-TW")["US"] == "美國")
     }
 }
