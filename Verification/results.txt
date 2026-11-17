@@ -21,20 +21,65 @@ compared: 203168 (locales: 907). The same: 203136. Different: 32
     locales with a difference: 1. fr-ML 32
     by style: d3t2 16, d3t3 16
 
-== date formatting: the calendar iso8601, 4 date styles, 23 points in time ==
-compared: 83444 (locales: 907). The same: 83444. Different: 0
+== date formatting: the calendar iso8601, 4 date styles, 30 points in time ==
+compared: 108840 (locales: 907). The same: 108840. Different: 0
 
-== date formatting: the calendar buddhist, 4 date styles, 23 points in time ==
-compared: 83444 (locales: 907). The same: 83352. Different: 92
-    locales with a difference: 4. gl 23, gl-ES 23, nl-BE 23, sv-AX 23
-    by style: d0 46, d2 23, d3 23
+== date formatting: the calendar buddhist, 4 date styles, 30 points in time ==
+compared: 108840 (locales: 907). The same: 108720. Different: 120
+    locales with a difference: 4. gl 30, gl-ES 30, nl-BE 30, sv-AX 30
+    by style: d0 60, d2 30, d3 30
 
-== date formatting: the calendar roc, 4 date styles, 23 points in time ==
-compared: 83444 (locales: 907). The same: 83375. Different: 69
-    locales with a difference: 3. gl 23, gl-ES 23, nl-BE 23
-    by style: d0 46, d3 23
+== date formatting: the calendar roc, 4 date styles, 30 points in time ==
+compared: 108840 (locales: 907). The same: 108750. Different: 90
+    locales with a difference: 3. gl 30, gl-ES 30, nl-BE 30
+    by style: d0 60, d3 30
 
-== date formatting: the calendar japanese, 4 date styles, 23 points in time ==
-compared: 83444 (locales: 907). The same: 83342. Different: 102
-    locales with a difference: 4. es-HN 33, gl 23, gl-ES 23, nl-BE 23
-    by style: d0 69, d1 10, d3 23
+== date formatting: the calendar japanese, 4 date styles, 30 points in time ==
+compared: 108840 (locales: 907). The same: 108706. Different: 134
+    locales with a difference: 4. es-HN 44, gl 30, gl-ES 30, nl-BE 30
+    by style: d0 90, d1 14, d3 30
+
+== date formatting: the calendar coptic, 4 date styles, 30 points in time ==
+compared: 108840 (locales: 907). The same: 108660. Different: 180
+    locales with a difference: 6. gl 30, gl-ES 30, nl-BE 30, zh-Hans-HK 30, zh-Hans-MO 30, zh-Hans-SG 30
+    by style: d0 60, d3 120
+
+== date formatting: the calendar ethiopic, 4 date styles, 30 points in time ==
+compared: 108840 (locales: 907). The same: 108660. Different: 180
+    locales with a difference: 6. gl 30, gl-ES 30, nl-BE 30, zh-Hans-HK 30, zh-Hans-MO 30, zh-Hans-SG 30
+    by style: d0 60, d3 120
+
+== date formatting: the calendar ethiopic-amete-alem, 4 date styles, 30 points in time ==
+compared: 108840 (locales: 907). The same: 108660. Different: 180
+    locales with a difference: 6. gl 30, gl-ES 30, nl-BE 30, zh-Hans-HK 30, zh-Hans-MO 30, zh-Hans-SG 30
+    by style: d0 60, d3 120
+
+== date formatting: the calendar indian, 4 date styles, 30 points in time ==
+compared: 108840 (locales: 907). The same: 108374. Different: 466
+    locales with a difference: 97. gl 30, gl-ES 30, nl-BE 30, ar 4, ar-001 4, ar-AE 4, ar-BH 4, ar-DJ 4, ar-DZ 4, ar-EG 4, ar-EH 4, ar-ER 4, ar-IL 4, ar-IQ 4, ar-JO 4, ar-KM 4, ar-KW 4, ar-LB 4, ar-LY 4, ar-MA 4, ar-MR 4, ar-OM 4, ar-PS 4, ar-QA 4, ar-SA 4, ar-SD 4, ar-SO 4, ar-SS 4, ar-SY 4, ar-TD 4, ar-TN 4, ar-YE 4, ckb 4, ckb-IQ 4, ckb-IR 4, et 4, et-EE 4, eu 4, eu-ES 4, fa 4
+    by style: d0 154, d1 94, d2 94, d3 124
+
+== date formatting: the calendar persian, 4 date styles, 30 points in time ==
+compared: 108840 (locales: 907). The same: 108302. Different: 538
+    locales with a difference: 97. ckb-IR 76, gl 30, gl-ES 30, nl-BE 30, ar 4, ar-001 4, ar-AE 4, ar-BH 4, ar-DJ 4, ar-DZ 4, ar-EG 4, ar-EH 4, ar-ER 4, ar-IL 4, ar-IQ 4, ar-JO 4, ar-KM 4, ar-KW 4, ar-LB 4, ar-LY 4, ar-MA 4, ar-MR 4, ar-OM 4, ar-PS 4, ar-QA 4, ar-SA 4, ar-SD 4, ar-SO 4, ar-SS 4, ar-SY 4, ar-TD 4, ar-TN 4, ar-YE 4, ckb 4, ckb-IQ 4, et 4, et-EE 4, eu 4, eu-ES 4, fa 4
+    by style: d0 178, d1 118, d2 118, d3 124
+
+== date formatting: the calendar hebrew, 4 date styles, 30 points in time ==
+compared: 108840 (locales: 907). The same: 108592. Different: 248
+    locales with a difference: 9. ms-ID 64, gl 30, gl-ES 30, ms-BN 30, nl-BE 30, he 16, he-IL 16, yi 16, yi-UA 16
+    by style: d0 110, d1 16, d2 46, d3 76
+
+== date formatting: the calendar islamic-civil, 4 date styles, 30 points in time ==
+compared: 108840 (locales: 907). The same: 108374. Different: 466
+    locales with a difference: 97. gl 30, gl-ES 30, nl-BE 30, ar 4, ar-001 4, ar-AE 4, ar-BH 4, ar-DJ 4, ar-DZ 4, ar-EG 4, ar-EH 4, ar-ER 4, ar-IL 4, ar-IQ 4, ar-JO 4, ar-KM 4, ar-KW 4, ar-LB 4, ar-LY 4, ar-MA 4, ar-MR 4, ar-OM 4, ar-PS 4, ar-QA 4, ar-SA 4, ar-SD 4, ar-SO 4, ar-SS 4, ar-SY 4, ar-TD 4, ar-TN 4, ar-YE 4, ckb 4, ckb-IQ 4, ckb-IR 4, et 4, et-EE 4, eu 4, eu-ES 4, fa 4
+    by style: d0 154, d1 94, d2 94, d3 124
+
+== date formatting: the calendar islamic-tbla, 4 date styles, 30 points in time ==
+compared: 108840 (locales: 907). The same: 108374. Different: 466
+    locales with a difference: 97. gl 30, gl-ES 30, nl-BE 30, ar 4, ar-001 4, ar-AE 4, ar-BH 4, ar-DJ 4, ar-DZ 4, ar-EG 4, ar-EH 4, ar-ER 4, ar-IL 4, ar-IQ 4, ar-JO 4, ar-KM 4, ar-KW 4, ar-LB 4, ar-LY 4, ar-MA 4, ar-MR 4, ar-OM 4, ar-PS 4, ar-QA 4, ar-SA 4, ar-SD 4, ar-SO 4, ar-SS 4, ar-SY 4, ar-TD 4, ar-TN 4, ar-YE 4, ckb 4, ckb-IQ 4, ckb-IR 4, et 4, et-EE 4, eu 4, eu-ES 4, fa 4
+    by style: d0 154, d1 94, d2 94, d3 124
+
+== date formatting: the calendar islamic-umalqura, 4 date styles, 30 points in time ==
+compared: 108840 (locales: 907). The same: 108374. Different: 466
+    locales with a difference: 97. gl 30, gl-ES 30, nl-BE 30, ar 4, ar-001 4, ar-AE 4, ar-BH 4, ar-DJ 4, ar-DZ 4, ar-EG 4, ar-EH 4, ar-ER 4, ar-IL 4, ar-IQ 4, ar-JO 4, ar-KM 4, ar-KW 4, ar-LB 4, ar-LY 4, ar-MA 4, ar-MR 4, ar-OM 4, ar-PS 4, ar-QA 4, ar-SA 4, ar-SD 4, ar-SO 4, ar-SS 4, ar-SY 4, ar-TD 4, ar-TN 4, ar-YE 4, ckb 4, ckb-IQ 4, ckb-IR 4, et 4, et-EE 4, eu 4, eu-ES 4, fa 4
+    by style: d0 154, d1 94, d2 94, d3 124

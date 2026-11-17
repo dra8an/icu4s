@@ -15,8 +15,8 @@ icu-data.manifest.json: written
   numbers            locales: de en es-MX ja sv   (asked by: code)
 note: the app takes locales at run time: it gets the locales of its localizations and of the configuration
 data: the locales          604 bytes (the full list: 9,084 bytes). 58 locales, 50 of them helper records
-data: dates/names        7,800 bytes (the full table: 436,792 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: gregorian.
-data: dates/patterns     7,907 bytes (the full table: 214,289 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: gregorian.
+data: dates/names        7,800 bytes (the full table: 436,804 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: gregorian.
+data: dates/patterns     7,907 bytes (the full table: 214,297 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: gregorian.
 data: names/regions     26,461 bytes (the full table: 1,134,161 bytes). Locales with data: de en es es-419 es-MX ja sv.
 data: numbers              133 bytes (the full table: 5,210 bytes). Locales with data: ja und.
 data: in total          42,905 bytes
@@ -38,7 +38,7 @@ es-AR regions: Alemania, Japón, Estados Unidos   [the data is not complete for 
 es-AR date: viernes, 5 de enero de 2024, 9:07 a.m.   [the data is not complete for this locale]
 fr regions: (DE), (JP), (US)   [the data is not complete for this locale, used: und]
 fr date: 2024 M01 5, Fri 09:07   [the data is not complete for this locale]
-the app: 237224 bytes
+the app: 790968 bytes
 icu-data.manifest.json is what the app needs now.
 exit code: 0
 
@@ -64,11 +64,11 @@ icu-data.manifest.json: written
   names/regions      locales: de en es-MX ja sv   (asked by: code)
   numbers            locales: de en es-MX ja sv   (asked by: code)
 data: the locales          604 bytes (the full list: 9,084 bytes). 58 locales, 50 of them helper records
-data: dates/names        8,113 bytes (the full table: 436,792 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: gregorian japanese.
-data: dates/patterns    11,948 bytes (the full table: 214,289 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: gregorian japanese.
+data: dates/names        8,125 bytes (the full table: 436,804 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: gregorian japanese.
+data: dates/patterns    11,956 bytes (the full table: 214,297 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: gregorian japanese.
 data: names/regions     26,461 bytes (the full table: 1,134,161 bytes). Locales with data: de en es es-419 es-MX ja sv.
 data: numbers              133 bytes (the full table: 5,210 bytes). Locales with data: ja und.
-data: in total          47,259 bytes
+data: in total          47,279 bytes
 Build complete!
 ja japanese: 1月, 2月, 3月 | 日 月 火 水 木 金 土 | 平成, 令和
 
@@ -80,16 +80,16 @@ exit code: 1
 -- with a list in the configuration: gregorian and japanese
   + calendar japanese (kind dates/names)
   + calendar japanese (kind dates/patterns)
-data: dates/names        8,113 bytes (the full table: 436,792 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: gregorian japanese.
-data: dates/patterns    11,948 bytes (the full table: 214,289 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: gregorian japanese.
+data: dates/names        8,125 bytes (the full table: 436,804 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: gregorian japanese.
+data: dates/patterns    11,956 bytes (the full table: 214,297 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: gregorian japanese.
 Build complete!
 ja japanese: 1月, 2月, 3月 | 日 月 火 水 木 金 土 | 平成, 令和
 hebrew: the data does not have this calendar
 -- with all calendars asked for in the configuration
   ~ calendar of dates/names: now all (before: gregorian japanese)
   ~ calendar of dates/patterns: now all (before: gregorian japanese)
-data: dates/names       23,246 bytes (the full table: 436,792 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: all 19.
-data: dates/patterns    16,717 bytes (the full table: 214,289 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: all 19.
+data: dates/names       23,258 bytes (the full table: 436,804 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: all 19.
+data: dates/patterns    16,725 bytes (the full table: 214,297 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: all 19.
 Build complete!
 ja japanese: 1月, 2月, 3月 | 日 月 火 水 木 金 土 | 平成, 令和
 ja hebrew: ティスレ, へシボン, キスレブ | 日 月 火 水 木 金 土 | AM

@@ -143,7 +143,8 @@ func seconds(_ year: Int, _ month: Int, _ day: Int, _ hour: Int = 0, _ minute: I
     }
 
     @Test func calendarsWithNoFieldsYet() {
-        #expect(full.dateFormat.formatter(date: .full, forCalendarIdentifier: "hebrew", inLocaleIdentifier: "he") == nil)
+        #expect(full.dateFormat.formatter(date: .full, forCalendarIdentifier: "chinese", inLocaleIdentifier: "zh") == nil)
+        #expect(full.dateFormat.formatter(date: .full, forCalendarIdentifier: "islamic", inLocaleIdentifier: "ar") == nil)
         #expect(full.dateFormat.formatter(date: .full, forCalendarIdentifier: "martian", inLocaleIdentifier: "ja") == nil)
     }
 
@@ -169,9 +170,34 @@ func seconds(_ year: Int, _ month: Int, _ day: Int, _ hour: Int = 0, _ minute: I
         #expect(CalendarSystem.fields(calendar: "japanese", secondsSince1970: seconds(1868, 10, 22), offset: 0).era == 1)
     }
 
+    /// The calendars of the calendar modules.
+    @Test func otherCalendars() throws {
+        func text(_ calendar: String, _ locale: String, _ style: ICUDateStyle, _ when: Double) throws -> String {
+            try #require(full.dateFormat.formatter(date: style, forCalendarIdentifier: calendar, inLocaleIdentifier: locale)).format(secondsSince1970: when)
+        }
+        // The expected texts are what ICU4C 80 gives.
+        let day = seconds(2024, 1, 5)
+        #expect(try text("hebrew", "en", .long, day) == "24 Tevet 5784")
+        // In Hebrew the day and the year are in Hebrew letters, and the year is without its 5000.
+        #expect(try text("hebrew", "he", .long, day) == "כ״ד בטבת תשפ״ד")
+        // 5784 is a leap year: it has Adar I, and its Adar is "Adar II". 5783 is not: its Adar is "Adar".
+        #expect(try text("hebrew", "en", .long, seconds(2024, 2, 15)) == "6 Adar I 5784")
+        #expect(try text("hebrew", "en", .long, seconds(2024, 3, 15)) == "5 Adar II 5784")
+        #expect(try text("hebrew", "he", .long, seconds(2024, 3, 15)) == "ה׳ באדר ב׳ תשפ״ד")
+        #expect(try text("hebrew", "en", .long, seconds(2023, 3, 1)) == "8 Adar 5783")
+        #expect(try text("islamic-civil", "en", .long, day) == "Jumada II 23, 1445 AH")
+        #expect(try text("islamic-umalqura", "ar", .long, seconds(2023, 3, 1)) == "9 شعبان 1444 هـ")
+        #expect(try text("persian", "fa", .long, day) == "۱۵ دی ۱۴۰۲")
+        #expect(try text("coptic", "en", .long, day) == "Kiahk 26, 1740 AM")
+        #expect(try text("ethiopic", "am", .long, day) == "26 ታኅሣሥ 2016 AM")
+        #expect(try text("ethiopic-amete-alem", "en", .medium, day) == "Tahsas 26, 7516 AA")
+        #expect(try text("indian", "en", .long, day) == "Pausa 15, 1945 Śaka")
+        #expect(Digits.hebrew(15) == "ט״ו" && Digits.hebrew(16) == "ט״ז" && Digits.hebrew(5) == "ה׳" && Digits.hebrew(784) == "תשפ״ד" && Digits.hebrew(1000) == nil)
+    }
+
     /// The date styles of the other calendars, as ICU4C 80 formats them for the sample locales.
     @Test func otherCalendarsAgainstICU4C() throws {
-        var same = 0, different: [String] = []
+        var same = 0, different: [String: Int] = [:]
         var cache: [String: ICUDateFormatter] = [:]
         for line in golden("format-calendars-icu4c.txt") {
             let fields = line.split(separator: "\t", omittingEmptySubsequences: false)
@@ -180,10 +206,16 @@ func seconds(_ year: Int, _ month: Int, _ day: Int, _ hour: Int = 0, _ minute: I
                 let style = ICUDateStyle(rawValue: Int(fields[2].dropFirst())!)!
                 cache[key] = try #require(full.dateFormat.formatter(date: style, forCalendarIdentifier: String(fields[1]), inLocaleIdentifier: String(fields[0])))
             }
-            if cache[key]!.format(secondsSince1970: Double(fields[3])!) == fields[4] { same += 1 } else { different.append(String(line)) }
+            if cache[key]!.format(secondsSince1970: Double(fields[3])!) == fields[4] { same += 1 } else { different["\(fields[0]) \(fields[1])", default: 0] += 1 }
         }
-        #expect(same > 10_000)
-        #expect(different.isEmpty, "\(different.prefix(3))")
+        #expect(same > 20_000)
+        // Known and not yet done (Verification/known-differences.md): a year below 1 needs the minus sign of the
+        // locale (Arabic, Persian, Hebrew: 4 date styles of 15 March 44 BC), and a Hebrew year outside 5001 to 5999 in Hebrew letters.
+        var expected = ["he hebrew": 16]
+        for calendar in ["indian", "persian", "islamic-civil", "islamic-tbla", "islamic-umalqura"] {
+            for locale in ["ar", "fa", "he"] { expected["\(locale) \(calendar)"] = 4 }
+        }
+        #expect(different == expected)
     }
 
     /// What ICU4C 80 formats for the sample locales: 4 date styles, medium and short time, and each pair,

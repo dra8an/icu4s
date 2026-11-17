@@ -8,7 +8,27 @@ struct Digits: Sendable {
     /// The 10 digits, from 0 to 9. nil for the digits of ASCII.
     let digits: [String]?
     /// True when this version can write numbers in the system.
-    var isSupported: Bool { digits != nil || ["latn", "roman", "romanlow", "jpanyear"].contains(system) }
+    var isSupported: Bool { digits != nil || ["latn", "roman", "romanlow", "jpanyear", "hebr"].contains(system) }
+
+    /// A number in Hebrew letters, as the rules of CLDR for "hebr" write it: a geresh after one letter,
+    /// gershayim before the last of more letters; 15 and 16 are 9 + 6 and 9 + 7. From 1 to 999 here.
+    static func hebrew(_ value: Int) -> String? {
+        guard value >= 1 && value <= 999 else { return nil }
+        let hundreds = ["", "ק", "ר", "ש", "ת", "תק", "תר", "תש", "תת", "תתק"]
+        let tens = ["", "י", "כ", "ל", "מ", "נ", "ס", "ע", "פ", "צ"]
+        let ones = ["", "א", "ב", "ג", "ד", "ה", "ו", "ז", "ח", "ט"]
+        let rest = value % 100
+        var letters = hundreds[value / 100]
+        letters += rest == 15 ? "טו" : rest == 16 ? "טז" : tens[rest / 10] + ones[rest % 10]
+        let scalars = Array(letters.unicodeScalars)
+        if scalars.count == 1 { return letters + "\u{05F3}" }
+        var out = ""
+        for (index, scalar) in scalars.enumerated() {
+            if index == scalars.count - 1 { out += "\u{05F4}" }
+            out.unicodeScalars.append(scalar)
+        }
+        return out
+    }
 
     static let latin = Digits(system: "latn", digits: nil)
 
@@ -28,6 +48,7 @@ struct Digits: Sendable {
     func text(_ value: Int, minimum: Int = 1) -> String {
         if system == "roman", let roman = Digits.roman(value) { return roman }
         if system == "romanlow", let roman = Digits.roman(value) { return roman.lowercased() }
+        if system == "hebr", let hebrew = Digits.hebrew(value) { return hebrew }
         // The first year of a Japanese era is written with the sign for "origin".
         if system == "jpanyear", value == 1 { return "元" }
         var plain = String(value)

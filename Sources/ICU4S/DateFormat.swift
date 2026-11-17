@@ -180,6 +180,8 @@ public struct ICUDateFormatter: Sendable {
         case "G":
             return names.name(type: 3, .format, width(min(count, 5)), item: fields.era) ?? ""
         case "y":
+            // In Hebrew letters, a year of the current thousand is written without the 5000, as ICU4C does.
+            if digits.system == "hebr", fields.year > 5000, fields.year < 6000 { return digits.text(fields.year - 5000) }
             return count == 2 ? digits.text(fields.year % 100, minimum: 2) : digits.text(fields.year, minimum: count)
         case "u":
             return (fields.extendedYear < 0 ? "-" : "") + digits.text(abs(fields.extendedYear), minimum: count)
@@ -187,7 +189,7 @@ public struct ICUDateFormatter: Sendable {
             return (fields.relatedYear < 0 ? "-" : "") + digits.text(abs(fields.relatedYear), minimum: count)
         case "M", "L":
             if count <= 2 { return digits.text(fields.month, minimum: count) }
-            return names.name(type: 0, letter == UInt8(ascii: "M") ? .format : .standalone, width(min(count, 5)), item: fields.month - 1) ?? ""
+            return names.name(type: 0, letter == UInt8(ascii: "M") ? .format : .standalone, width(min(count, 5)), item: fields.monthName ?? fields.month - 1) ?? ""
         case "d":
             return digits.text(fields.day, minimum: count)
         case "D":

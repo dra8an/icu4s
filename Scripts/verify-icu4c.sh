@@ -13,8 +13,9 @@ W=work/verify
 mkdir -p $W Tests/Golden
 # The calendars of date formatting beside the Gregorian calendar, and more points in time for them:
 # 1868-01-01, the first days of the eras Taisho, Showa, Heisei and Reiwa, the last day of Heisei, 1900-12-31.
-OTHER_CALENDARS="iso8601 buddhist roc japanese"
-ERA_STARTS="-3218832000 -1812153600 -1357603200 600220800 1556668800 1556582400 -2177539200"
+OTHER_CALENDARS="iso8601 buddhist roc japanese coptic ethiopic ethiopic-amete-alem indian persian hebrew islamic-civil islamic-tbla islamic-umalqura"
+# ... and 7 days of 2015 to 2025, for the months of the other calendars.
+ERA_STARTS="-3218832000 -1812153600 -1357603200 600220800 1556668800 1556582400 -2177539200 1712000000 1719800000 1727500000 1742000000 1750000000 1594000000 1420070400"
 SAMPLE="und en en-GB de de-AT fr fr-CA fr-ML es es-MX es-419 es-PY ja zh zh-Hant zh-Hant-HK ar ar-EG he hi th ru ko pt pt-PT sv fa am cs id ckb-IR haw"
 
 swift build -c release --product icu4s-verify 2>&1 | grep -E "error|Build complete" || true
@@ -63,7 +64,7 @@ python3 -I -B Verification/compare_lines.py $W/format-swift.txt $W/format-icu.tx
 # a time, ICU takes the patterns of a parent locale in many locales (Verification/known-differences.md).
 for CALENDAR in $OTHER_CALENDARS; do
     echo
-    echo "== date formatting: the calendar $CALENDAR, 4 date styles, 23 points in time =="
+    echo "== date formatting: the calendar $CALENDAR, 4 date styles, 30 points in time =="
     $VERIFY format $CALENDAR $(cat $W/instants.txt) $ERA_STARTS < $W/locales.txt | grep "	d[0-3]	" > $W/format-$CALENDAR-swift.txt
     DYLD_LIBRARY_PATH=$ICU/lib $W/icu_format $CALENDAR $(cat $W/instants.txt) $ERA_STARTS < $W/locales.txt | grep "	d[0-3]	" > $W/format-$CALENDAR-icu.txt
     python3 -I -B Verification/compare_lines.py $W/format-$CALENDAR-swift.txt $W/format-$CALENDAR-icu.txt
@@ -81,10 +82,11 @@ for source, target in sources:
     lines = [line for line in open(work + "/" + source, encoding="utf-8") if line.split("\t", 1)[0] in sample]
     open(target, "w", encoding="utf-8").write("".join(lines))
     print("%s: %d lines" % (target, len(lines)))
-# The other calendars: one file, the date styles of the sample locales.
+# The other calendars: one file, the date styles of a part of the sample locales.
+few = set("und en de fr ja zh ar he fa th am hi ru".split())
 lines = []
 for path in sorted(glob.glob(work + "/format-*-icu.txt")):
-    lines += [line for line in open(path, encoding="utf-8") if line.split("\t", 1)[0] in sample]
+    lines += [line for line in open(path, encoding="utf-8") if line.split("\t", 1)[0] in few]
 open("Tests/Golden/format-calendars-icu4c.txt", "w", encoding="utf-8").write("".join(lines))
 print("Tests/Golden/format-calendars-icu4c.txt: %d lines" % len(lines))
 PYEND

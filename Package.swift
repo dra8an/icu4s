@@ -14,8 +14,14 @@ let package = Package(
     targets: [
         // Only the declarations of the data symbols. The data target of an app defines them.
         .target(name: "CICU4SData"),
+        // The calendar code, a copy from the repository icu-swift (see Sources/Calendars/README.md).
+        .target(name: "CalendarCore", path: "Sources/Calendars/CalendarCore"),
+        .target(name: "CalendarSimple", dependencies: ["CalendarCore"], path: "Sources/Calendars/CalendarSimple"),
+        .target(name: "CalendarComplex", dependencies: ["CalendarCore", "CalendarSimple"], path: "Sources/Calendars/CalendarComplex"),
+        .target(name: "AstronomicalEngine", dependencies: ["CalendarCore"], path: "Sources/Calendars/AstronomicalEngine"),
+        .target(name: "CalendarAstronomical", dependencies: ["CalendarCore", "CalendarSimple", "AstronomicalEngine"], path: "Sources/Calendars/CalendarAstronomical"),
         // The library.
-        .target(name: "ICU4S", dependencies: ["CICU4SData"]),
+        .target(name: "ICU4S", dependencies: ["CICU4SData", "CalendarCore", "CalendarSimple", "CalendarComplex", "CalendarAstronomical"]),
         // The data set format, the cut and the manifest: what the tool and the tests share.
         .target(name: "ICU4SDataKit"),
         // The tool of an app developer: update, check, emit.

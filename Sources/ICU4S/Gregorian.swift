@@ -23,6 +23,9 @@ public struct ICUDateFields: Sendable, Equatable {
     public var offset: Int
     /// The year of the Gregorian calendar in which the year of this calendar starts (the pattern letter r).
     public var relatedYear: Int = 0
+    /// The name of the month: its item in the names of the months, from 0. nil: the month number less 1.
+    /// The Hebrew calendar needs it: its month 7 has another name in a leap year.
+    public var monthName: Int?
 }
 
 enum GregorianCalendar {

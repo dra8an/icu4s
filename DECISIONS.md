@@ -29,3 +29,11 @@ Each entry: the date, the decision, the reason, and how to change it. The user w
 12. **The pattern that joins a date and a time is always the "at time" form,** as in ICU4C (`5. Januar 2024 um 09:07`). CLDR also has a plain form and a "relative" form; they are in the data and not used yet.
 
 13. **Differences from ICU4C that have a known cause are listed in `Verification/known-differences.md`,** and the tests expect exactly them. A new difference fails a test.
+
+14. **The calendar code is a copy of 5 modules of `icu-swift`** (`Sources/Calendars`, with a README that names the commit). `icu-swift` is frozen and has no license file; it is your repository. *Reason:* the package must build on its own, and the calendars there are verified. *To change:* replace `Sources/Calendars` with a dependency (swift-foundation, when its calendars are public), and adapt the one file that uses it, `Sources/ICU4S/CalendarSystem.swift`.
+
+15. **The Gregorian, ISO 8601, Buddhist, ROC and Japanese calendars are not from those modules.** ICU4C builds these 5 on its Gregorian calendar with the Julian calendar before 1582; the modules use the Gregorian calendar for all time. To give the dates of ICU4C, `ICU4S` has its own small Gregorian calendar and builds the other 4 on it.
+
+16. **Every app that formats dates links the code of all calendars** (the choice of a calendar is by its identifier, at run time). The data is cut by calendar; the code is not. This is the open question "identifier values or calendar types" of the design: with calendar types, an app would link only the calendars that it names. I did not decide it; the measured cost is in `Verification/example.txt` (the size of the example app).
+
+17. **The eras of the Japanese calendar are a table in the code** (5 eras with their first days, `CalendarSystem.japaneseEras`). They are data of CLDR (`supplementalData.xml`) and should come from the data, so that a new era needs no new code. Not done yet.
