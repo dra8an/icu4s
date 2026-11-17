@@ -75,6 +75,11 @@ VALUES = [
      [("numbers", "numbers"), ("units", "units"), ("plurals", "plurals")]),
     ("ICUCompactUnitFormat", "icu4s_compact_unit_format", "tables", "Numbers with a unit of measure in compact notation (5K meters)",
      [("numbers", "numbers"), ("units", "units"), ("plurals", "plurals"), ("compact", "numbers/compact")]),
+    ("ICUUnitConversion", "icu4s_unit_conversion", "tables", "The conversion of units of measure",
+     [("units", "units"), ("conversion", "units/conversion")]),
+    ("ICUConvertedUnitFormat", "icu4s_converted_unit_format", "tables",
+     "Numbers with a unit of measure that are converted: mixed units (5 ft, 3 in), and the unit that a region prefers",
+     [("numbers", "numbers"), ("units", "units"), ("plurals", "plurals"), ("conversion", "units/conversion")]),
     ("ICUPluralRules", "icu4s_plural_rules", "table", "The plural rules: which form of a word goes with a number", [("table", "plurals")]),
 ]
 

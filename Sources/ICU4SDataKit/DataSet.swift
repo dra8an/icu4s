@@ -186,7 +186,9 @@ public struct Table: Equatable, Sendable {
     /// units: the table with these units ("meter", or with the category: "length-meter").
     /// What belongs to no unit (the patterns that make a compound unit: "per", square, "kilo") stays only when
     /// a unit that is asked for is not a unit of the table: then it is a compound unit.
-    public func cutUnits(_ asked: [String]) -> Table {
+    /// `conversion`: the data set has the kind units/conversion; then the list of the simple units stays, for
+    /// reading the units of a conversion.
+    public func cutUnits(_ asked: [String], conversion: Bool = false) -> Table {
         let known = Set(units.map { Registry.unitNumber(String($0.split(separator: "-", maxSplits: 1).last!)) })
         var numbers: Set<Int> = []
         var compounds: [String] = []
@@ -211,7 +213,8 @@ public struct Table: Equatable, Sendable {
         var result = Table(kind: kind)
         for (locale, own) in entries {
             let left = own.filter { key, _ in
-                (!compounds.isEmpty && (key >> 16 < 64 || key & 0xFFFF == simpleKey || key & 0xFFFF == oldNameKey)) || numbers.contains(key >> 16)
+                (!compounds.isEmpty && key >> 16 < 64) || ((!compounds.isEmpty || conversion) && (key & 0xFFFF == simpleKey || key & 0xFFFF == oldNameKey))
+                    || numbers.contains(key >> 16)
             }
             if !left.isEmpty { result.entries[locale] = left }
         }
@@ -560,7 +563,7 @@ public struct DataSet: Sendable {
                 table = table.cutZones(zones)
             }
             if let currencies = request.currencies, Registry.currencyKinds.contains(kind) { table = table.cutCurrencies(currencies) }
-            if let units = request.units, Registry.unitKinds.contains(kind) { table = table.cutUnits(units) }
+            if let units = request.units, Registry.unitKinds.contains(kind) { table = table.cutUnits(units, conversion: requests["units/conversion"] != nil) }
             if let asked = request.locales, Registry.currencyKinds.contains(kind) {
                 // The currency of a region ships for the regions of the locales that are asked for.
                 table = table.cutCurrencyRegions(Set(asked.compactMap { DataSet.region(ofIdentifier: $0) }))

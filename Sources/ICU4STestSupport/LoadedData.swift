@@ -63,6 +63,13 @@ public final class LoadedData: @unchecked Sendable {
         ICUCompactUnitFormat(numbers: UnsafePointer(tables["numbers"]!), units: UnsafePointer(tables["units"]!),
                              plurals: UnsafePointer(tables["plurals"]!), compact: UnsafePointer(tables["numbers/compact"]!), locales: UnsafePointer(list))
     }
+    public var unitConversion: ICUUnitConversion {
+        ICUUnitConversion(units: UnsafePointer(tables["units"]!), conversion: UnsafePointer(tables["units/conversion"]!), locales: UnsafePointer(list))
+    }
+    public var convertedUnitFormat: ICUConvertedUnitFormat {
+        ICUConvertedUnitFormat(numbers: UnsafePointer(tables["numbers"]!), units: UnsafePointer(tables["units"]!),
+                               plurals: UnsafePointer(tables["plurals"]!), conversion: UnsafePointer(tables["units/conversion"]!), locales: UnsafePointer(list))
+    }
     public var numberFormat: ICUNumberFormat {
         ICUNumberFormat(numbers: UnsafePointer(tables["numbers"]!), locales: UnsafePointer(list))
     }

@@ -1133,6 +1133,61 @@
   }
  },
  {
+  "crc": 779698002,
+  "helpers": 0,
+  "list": 9628,
+  "locales": 960,
+  "requests": {
+   "numbers": {
+    "calendars": null,
+    "currencies": null,
+    "locales": [
+     "en-US",
+     "de"
+    ],
+    "units": null,
+    "zones": null
+   },
+   "plurals": {
+    "calendars": null,
+    "currencies": null,
+    "locales": [
+     "en-US",
+     "de"
+    ],
+    "units": null,
+    "zones": null
+   },
+   "units": {
+    "calendars": null,
+    "currencies": null,
+    "locales": [
+     "en-US",
+     "de"
+    ],
+    "units": [
+     "foot",
+     "inch",
+     "meter"
+    ],
+    "zones": null
+   },
+   "units/conversion": {
+    "calendars": null,
+    "currencies": null,
+    "locales": null,
+    "units": null,
+    "zones": null
+   }
+  },
+  "tables": {
+   "numbers": 743,
+   "plurals": 363,
+   "units": 5427,
+   "units/conversion": 25329
+  }
+ },
+ {
   "crc": 3709829282,
   "helpers": 0,
   "list": 9628,

@@ -80,6 +80,8 @@ CUTS = [
     measures(["de"], ["meter"]),
     measures(["en", "ru", "sr-Latn-BA"], ["kilometer-per-hour", "duration-year", "celsius", "no-such-unit"]),
     measures(["fr-CA"], None),
+    # Units with conversion: the list of simple units stays.
+    dict(measures(["en-US", "de"], ["foot", "inch", "meter"]), **{"units/conversion": request(None)}),
     # All 4 kinds, all locales, one calendar. And everything.
     dict(formatting(None, ["gregorian"]), **{"names/regions": request(None)}),
     dict(formatting(None, None), **{"names/regions": request(None)}),

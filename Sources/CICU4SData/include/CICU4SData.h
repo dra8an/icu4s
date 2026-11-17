@@ -64,6 +64,14 @@ static inline icu4s_unit_format icu4s_unit_format_tables(void) ICU4S_NAME("gette
 typedef struct ICU4S_NAME("ICUCompactUnitFormat") icu4s_compact_unit_format { const uint8_t * _Nonnull numbers; const uint8_t * _Nonnull units; const uint8_t * _Nonnull plurals; const uint8_t * _Nonnull compact; const uint8_t * _Nonnull locales; } icu4s_compact_unit_format;
 static inline icu4s_compact_unit_format icu4s_compact_unit_format_tables(void) ICU4S_NAME("getter:ICUCompactUnitFormat.tables()") { icu4s_compact_unit_format value = { icu4s_numbers_v1, icu4s_units_v1, icu4s_plurals_v1, icu4s_numbers_compact_v1, icu4s_locales_v1 }; return value; }
 
+// The conversion of units of measure: units, units/conversion.
+typedef struct ICU4S_NAME("ICUUnitConversion") icu4s_unit_conversion { const uint8_t * _Nonnull units; const uint8_t * _Nonnull conversion; const uint8_t * _Nonnull locales; } icu4s_unit_conversion;
+static inline icu4s_unit_conversion icu4s_unit_conversion_tables(void) ICU4S_NAME("getter:ICUUnitConversion.tables()") { icu4s_unit_conversion value = { icu4s_units_v1, icu4s_units_conversion_v1, icu4s_locales_v1 }; return value; }
+
+// Numbers with a unit of measure that are converted: mixed units (5 ft, 3 in), and the unit that a region prefers: numbers, units, plurals, units/conversion.
+typedef struct ICU4S_NAME("ICUConvertedUnitFormat") icu4s_converted_unit_format { const uint8_t * _Nonnull numbers; const uint8_t * _Nonnull units; const uint8_t * _Nonnull plurals; const uint8_t * _Nonnull conversion; const uint8_t * _Nonnull locales; } icu4s_converted_unit_format;
+static inline icu4s_converted_unit_format icu4s_converted_unit_format_tables(void) ICU4S_NAME("getter:ICUConvertedUnitFormat.tables()") { icu4s_converted_unit_format value = { icu4s_numbers_v1, icu4s_units_v1, icu4s_plurals_v1, icu4s_units_conversion_v1, icu4s_locales_v1 }; return value; }
+
 // The plural rules: which form of a word goes with a number: plurals.
 typedef struct ICU4S_NAME("ICUPluralRules") icu4s_plural_rules { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_plural_rules;
 static inline icu4s_plural_rules icu4s_plural_rules_table(void) ICU4S_NAME("getter:ICUPluralRules.table()") { icu4s_plural_rules value = { icu4s_plurals_v1, icu4s_locales_v1 }; return value; }

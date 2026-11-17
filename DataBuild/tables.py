@@ -496,10 +496,12 @@ class Table:
                 result.entries[locale] = left
         return result
 
-    def cut_units(self, asked):
+    def cut_units(self, asked, conversion=False):
         """units: the table with these units ("meter", or with the category: "length-meter").
         What belongs to no unit (the patterns that make a compound unit: "per", square, "kilo") stays only when
-        a unit that is asked for is not a unit of the table: then it is a compound unit."""
+        a unit that is asked for is not a unit of the table: then it is a compound unit.
+        `conversion`: the data set has the kind units/conversion; then the list of the simple units stays, for
+        reading the units of a conversion."""
         known = {unit_number(name.split("-", 1)[1]) for name in self.units()}
         numbers = {unit_number(name) for name in asked} | {unit_number(name.split("-", 1)[1]) for name in asked if "-" in name}
         compounds = [name for name in asked if unit_number(name) not in known and ("-" not in name or unit_number(name.split("-", 1)[1]) not in known)]
@@ -510,7 +512,8 @@ class Table:
         result = Table(self.kind)
         for locale, entries in self.entries.items():
             left = {key: text for key, text in entries.items()
-                    if (compounds and (key >> 16 < 64 or key & 0xFFFF in (1 << 14 | 11, 1 << 14 | 12))) or key >> 16 in numbers}
+                    if (compounds and key >> 16 < 64) or ((compounds or conversion) and key & 0xFFFF in (1 << 14 | 11, 1 << 14 | 12))
+                    or key >> 16 in numbers}
             if left:
                 result.entries[locale] = left
         return result
@@ -787,7 +790,7 @@ class DataSet:
             if request.get("currencies") is not None and kind in CURRENCY_KINDS:
                 table = table.cut_currencies(request["currencies"])
             if request.get("units") is not None and kind in UNIT_KINDS:
-                table = table.cut_units(request["units"])
+                table = table.cut_units(request["units"], conversion="units/conversion" in requests)
             if request.get("locales") is not None and kind in CURRENCY_KINDS:
                 # The currency of a region ships for the regions of the locales that are asked for.
                 table = table.cut_currency_regions({region_of_identifier(locale) for locale in request["locales"]})
