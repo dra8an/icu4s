@@ -83,6 +83,9 @@ struct TableReader: Sendable {
         return String(decoding: UnsafeRawBufferPointer(start: bytes.base + start + 2, count: bytes.u16(start)), as: UTF8.self)
     }
 
+    /// The text reference of an entry.
+    func referenceOf(entry: Int) -> Int { bytes.u32(references + 4 * entry) }
+
     /// The offset in the table of a value that is bytes, not text, and its length.
     func value(_ reference: Int) -> (at: Int, count: Int) {
         (pool + reference + 2, bytes.u16(pool + reference))
@@ -254,11 +257,11 @@ struct CalendarTable: Sendable {
         return result
     }
 
-    /// The index of a string of the section (the identifier of a skeleton), by a binary search.
-    func index(ofString wanted: String) -> Int? {
+    /// The strings of the section: the identifiers of the skeletons. nil when the table has none.
+    var strings: StringList? {
         let section = table.section
         guard section != 0, table.sectionLength > 8 + 4 * fallbackCount else { return nil }
-        return StringList(bytes: table.bytes, at: section + 8 + 4 * fallbackCount).index(of: wanted)
+        return StringList(bytes: table.bytes, at: section + 8 + 4 * fallbackCount)
     }
 }
 

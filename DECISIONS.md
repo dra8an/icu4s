@@ -56,4 +56,14 @@ Each entry: the date, the decision, the reason, and how to change it. The user w
 
 23. **CLDR's "no value" marker (∅∅∅) is an empty text in the table.** English of the world has it for `EST`, so that the name of the United States is not inherited. A lookup stops at the empty text and finds no name; the formatter then writes the offset.
 
+25. **The best pattern for a skeleton is a port of ICU4C's generator, function by function** (`Sources/ICU4S/Skeleton.swift` from `dtptngen.cpp`), with its odd parts, because the result must be the same pattern:
+    - a pattern is read up to 50 tokens (the long date of Toki Pona has 57, so ICU does not use it for `yMMMMd`);
+    - a skeleton that CLDR has only with plural forms (`yw`, `MMMMW`) gives an empty pattern;
+    - a field that CLDR has no pattern to add (a day of the year) is added as `├'day of year': D┤`;
+    - `Jm` gives `hh:mm` in English.
+    
+    The generator is built for each formatter with a skeleton (0.06 ms to 6 ms for a locale); nothing is kept between calls yet.
+
+26. **The hour cycle of a locale and the names of the date fields are in the table of date names,** under "no calendar" (`DataBuild/tables.py`): the preferred hour letter and the allowed forms of the region of the locale (`h|h hb H hB`), 15 field names for each locale that has them. The table grew from 440 KB to 507 KB (the field names: 66 KB for 907 locales). *Not done:* the hour cycle of a region that is not in a locale of the data (`en-BN`, `und-IN`), and the keywords `hours` and `rg` of a locale. ICU4C reads all regions at run time; that table is 3 KB and would be in every app. To decide with you.
+
 24. **Before 1970 a zone has no metazone, unless CLDR gives a start for it.** This is what ICU4C does, and it follows from how ICU stores the metazones. So `Europe/Berlin` in 1960 is `GMT+01:00`, not "Central European Standard Time".

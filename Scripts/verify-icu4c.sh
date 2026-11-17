@@ -31,6 +31,7 @@ c++ -std=c++17 -O2 -o $W/icu_format Verification/oracle/icu_format.cpp -I$ICU/in
 c++ -std=c++17 -O2 -o $W/icu_pattern Verification/oracle/icu_pattern.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
 c++ -std=c++17 -O2 -o $W/icu_offsets Verification/oracle/icu_offsets.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
 c++ -std=c++17 -O2 -o $W/icu_zones Verification/oracle/icu_zones.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
+c++ -std=c++17 -O2 -o $W/icu_skeletons Verification/oracle/icu_skeletons.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
 
 python3 -I -B - "$ICU_DATA" $W <<'PYEND'
 import os, sys
@@ -99,6 +100,15 @@ printf '%s\n' $SAMPLE_ZONES > $W/sample-zones.txt
 $VERIFY zones "$ZONE_PATTERN" $W/sample-zones.txt $ZONE_INSTANTS < $W/locales.txt > $W/zones-swift.txt
 DYLD_LIBRARY_PATH=$ICU/lib $W/icu_zones "$ZONE_PATTERN" $W/sample-zones.txt $ZONE_INSTANTS < $W/locales.txt > $W/zones-icu.txt
 python3 -I -B Verification/compare_lines.py $W/zones-swift.txt $W/zones-icu.txt
+# Skeletons: the best pattern. In the calendars other than Gregorian, ICU takes the time patterns of a
+# parent locale in many locales (Verification/known-differences.md), so the patterns with a time differ there.
+for CALENDAR in gregorian japanese hebrew; do
+    echo
+    echo "== skeletons: the best pattern for $(wc -l < Verification/skeletons.txt | tr -d ' ') skeletons, the calendar $CALENDAR =="
+    $VERIFY skeletons $CALENDAR Verification/skeletons.txt < $W/locales.txt > $W/skeletons-$CALENDAR-swift.txt
+    DYLD_LIBRARY_PATH=$ICU/lib $W/icu_skeletons $CALENDAR Verification/skeletons.txt < $W/locales.txt > $W/skeletons-$CALENDAR-icu.txt
+    python3 -I -B Verification/compare_lines.py $W/skeletons-$CALENDAR-swift.txt $W/skeletons-$CALENDAR-icu.txt | cut -c1-400
+done
 } | tee Verification/results.txt
 # For the tests: some zones, at each third hour.
 printf '%s\n' Europe/Berlin Europe/London America/New_York America/Sao_Paulo Australia/Sydney Australia/Lord_Howe Asia/Kolkata Asia/Kathmandu Asia/Tokyo Asia/Tehran Asia/Gaza Africa/Cairo Africa/Casablanca Pacific/Apia Pacific/Chatham America/St_Johns America/Havana Europe/Dublin Europe/Busingen UTC Etc/GMT+5 US/Pacific Antarctica/Troll | DYLD_LIBRARY_PATH=$ICU/lib $W/icu_offsets -2840140800 2366841600 10800 > Tests/Golden/zone-offsets-icu4c.txt
@@ -128,6 +138,9 @@ for path in (work + "/weeks-gregorian-icu.txt", work + "/weeks-iso8601-icu.txt")
     lines += [line for line in open(path, encoding="utf-8") if line.split("\t", 1)[0] in few]
 open("Tests/Golden/weeks-icu4c.txt", "w", encoding="utf-8").write("".join(lines))
 print("Tests/Golden/weeks-icu4c.txt: %d lines" % len(lines))
+lines = [line for line in open(work + "/skeletons-gregorian-icu.txt", encoding="utf-8") if line.split("\t", 1)[0] in sample]
+open("Tests/Golden/skeletons-icu4c.txt", "w", encoding="utf-8").write("".join(lines))
+print("Tests/Golden/skeletons-icu4c.txt: %d lines" % len(lines))
 lines = [line for line in open(work + "/zones-icu.txt", encoding="utf-8") if line.split("\t", 1)[0] in few]
 open("Tests/Golden/zones-icu4c.txt", "w", encoding="utf-8").write("".join(lines))
 print("Tests/Golden/zones-icu4c.txt: %d lines" % len(lines))

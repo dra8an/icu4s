@@ -103,9 +103,10 @@ def without_inherited(own, parents, same_as_parent=None):
     return result
 
 
-def regions_of(cldr, locales):
+def regions_of(cldr, locales, root_region="001"):
     """The region of each locale, for the data of CLDR that is by region (the week rules): the region
-    of the identifier, or else the region that the likely subtags of CLDR give for its language and script."""
+    of the identifier, or else the region that the likely subtags of CLDR give for its language and script.
+    `root_region`: the region of root. None: the region that the likely subtags give for "und"."""
     likely = {}
     root = ElementTree.parse(os.path.join(cldr, "supplemental", "likelySubtags.xml")).getroot()
     for element in root.findall("./likelySubtags/likelySubtag"):
@@ -118,8 +119,8 @@ def regions_of(cldr, locales):
         region = next((part for part in parts[1:] if (len(part) == 2 and part.isalpha()) or (len(part) == 3 and part.isdigit())), None)
         if region:
             return region
-        if locale == "und":
-            return "001"   # root has the rules of the world, as in ICU4C
+        if locale == "und" and root_region:
+            return root_region   # root has the rules of the world, as in ICU4C
         for key in ([language + "-" + script] if script else []) + [language] + (["und-" + script] if script else []) + ["und"]:
             if key in likely:
                 return next(part for part in likely[key].split("-")[1:] if len(part) == 2 or part.isdigit())

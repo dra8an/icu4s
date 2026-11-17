@@ -1,0 +1,2816 @@
+am	gregorian	y	y
+am	gregorian	yM	M/y
+am	gregorian	yMd	d/M/y
+am	gregorian	yMMM	MMM y
+am	gregorian	yMMMd	MMM d y
+am	gregorian	yMMMEd	EEE፣ MMM d y
+am	gregorian	yMMMM	MMMM y
+am	gregorian	yMMMMd	MMMM d y
+am	gregorian	yMMMMEEEEd	EEEE d MMMM y
+am	gregorian	yMEd	EEE፣ d/M/y
+am	gregorian	yQ	y QQQ
+am	gregorian	yQQQ	y QQQ
+am	gregorian	yQQQQ	y QQQQ
+am	gregorian	M	L
+am	gregorian	MMM	LLL
+am	gregorian	MMMM	LLLL
+am	gregorian	Md	d/M
+am	gregorian	MEd	EEE፣ d/M
+am	gregorian	MMMd	MMM d
+am	gregorian	MMMEd	EEE፣ MMM d
+am	gregorian	MMMMd	MMMM d
+am	gregorian	MMMMEEEEd	EEEE፣ MMMM d
+am	gregorian	d	d
+am	gregorian	E	ccc
+am	gregorian	EEEE	cccc
+am	gregorian	Ed	EEE d
+am	gregorian	Gy	y G
+am	gregorian	GyMMM	MMM y G
+am	gregorian	GyMMMd	MMM d y G
+am	gregorian	GyMMMEd	EEE MMM d y G
+am	gregorian	yw	
+am	gregorian	MMMMW	
+am	gregorian	j	a h
+am	gregorian	jm	a h:mm
+am	gregorian	jms	a h:mm:ss
+am	gregorian	H	H
+am	gregorian	Hm	HH:mm
+am	gregorian	Hms	HH:mm:ss
+am	gregorian	h	a h
+am	gregorian	hm	a h:mm
+am	gregorian	hms	a h:mm:ss
+am	gregorian	ms	mm:ss
+am	gregorian	jmz	h:mm a z
+am	gregorian	jmv	h:mm a v
+am	gregorian	Hmz	HH:mm z
+am	gregorian	hmsz	h:mm:ss a z
+am	gregorian	jmsSSS	a h:mm:ss.SSS
+am	gregorian	yMdjm	d/M/y a h:mm
+am	gregorian	yMMMdjm	MMM d y a h:mm
+am	gregorian	yMMMMEEEEdjms	EEEE d MMMM y a h:mm:ss
+am	gregorian	MMMdjm	MMM d a h:mm
+am	gregorian	Ejm	EEE a h:mm
+am	gregorian	EEEEjm	EEEE a h:mm
+am	gregorian	yMMMMdjmz	MMMM d y h:mm a z
+am	gregorian	jj	a h
+am	gregorian	jjmm	h:mm a
+am	gregorian	J	h
+am	gregorian	Jm	hh:mm
+am	gregorian	C	B h
+am	gregorian	Cm	B h:mm
+am	gregorian	CCCm	BBBB h:mm
+am	gregorian	yyMd	d/M/yy
+am	gregorian	yyyyMMdd	dd/MM/yyyy
+am	gregorian	yMMdd	dd/MM/y
+am	gregorian	MMdd	dd/MM
+am	gregorian	dMMMMy	MMMM d y
+am	gregorian	Bhm	B h:mm
+am	gregorian	EBhm	EEE B h:mm
+am	gregorian	yD	y ├'የዓመቱ ቀን': D┤
+am	gregorian	hhmm	h:mm a
+am	gregorian	HHmm	HH:mm
+am	gregorian	QQQ	QQQ
+am	gregorian	yyyy	yyyy
+am	gregorian	yMMMMEEEEdHHmmss	EEEE d MMMM y HH:mm:ss
+am	gregorian	Ehm	EEE a h:mm
+am	gregorian	EHm	EEE HH:mm
+am	gregorian	yQQQQQ	y QQQQQ
+am	gregorian	MMMMM	LLLLL
+am	gregorian	GGGGyMd	d/M/y GGGG
+am	gregorian	yMMMMdE	EEE፣ MMMM d y
+am	gregorian	dd	dd
+am	gregorian	MM	LL
+am	gregorian	LLL	LLL
+am	gregorian	LLLL	LLLL
+am	gregorian	ccc	ccc
+am	gregorian	cccc	cccc
+am	gregorian	yMMMMccccd	EEEE d MMMM y
+am	gregorian	jmmss	h:mm:ss a
+ar	gregorian	y	y
+ar	gregorian	yM	M‏/y
+ar	gregorian	yMd	d‏/M‏/y
+ar	gregorian	yMMM	MMM y
+ar	gregorian	yMMMd	d MMM y
+ar	gregorian	yMMMEd	EEE، d MMM y
+ar	gregorian	yMMMM	MMMM y
+ar	gregorian	yMMMMd	d MMMM y
+ar	gregorian	yMMMMEEEEd	EEEE، d MMMM y
+ar	gregorian	yMEd	EEE، d‏/M‏/y
+ar	gregorian	yQ	QQQ y
+ar	gregorian	yQQQ	QQQ y
+ar	gregorian	yQQQQ	QQQQ y
+ar	gregorian	M	L
+ar	gregorian	MMM	LLL
+ar	gregorian	MMMM	LLLL
+ar	gregorian	Md	d‏/M
+ar	gregorian	MEd	EEE، d‏/M
+ar	gregorian	MMMd	d MMM
+ar	gregorian	MMMEd	EEE، d MMM
+ar	gregorian	MMMMd	d MMMM
+ar	gregorian	MMMMEEEEd	EEEE، d MMMM
+ar	gregorian	d	d
+ar	gregorian	E	ccc
+ar	gregorian	EEEE	cccc
+ar	gregorian	Ed	EEE، d
+ar	gregorian	Gy	y G
+ar	gregorian	GyMMM	MMM y G
+ar	gregorian	GyMMMd	d MMM y G
+ar	gregorian	GyMMMEd	EEE، d MMM y G
+ar	gregorian	yw	
+ar	gregorian	MMMMW	
+ar	gregorian	j	h a
+ar	gregorian	jm	h:mm a
+ar	gregorian	jms	h:mm:ss a
+ar	gregorian	H	HH
+ar	gregorian	Hm	HH:mm
+ar	gregorian	Hms	HH:mm:ss
+ar	gregorian	h	h a
+ar	gregorian	hm	h:mm a
+ar	gregorian	hms	h:mm:ss a
+ar	gregorian	ms	mm:ss
+ar	gregorian	jmz	h:mm a z
+ar	gregorian	jmv	h:mm a v
+ar	gregorian	Hmz	HH:mm z
+ar	gregorian	hmsz	h:mm:ss a z
+ar	gregorian	jmsSSS	h:mm:ss.SSS a
+ar	gregorian	yMdjm	d‏/M‏/y، h:mm a
+ar	gregorian	yMMMdjm	d MMM y، h:mm a
+ar	gregorian	yMMMMEEEEdjms	EEEE، d MMMM y في h:mm:ss a
+ar	gregorian	MMMdjm	d MMM، h:mm a
+ar	gregorian	Ejm	EEE h:mm a
+ar	gregorian	EEEEjm	EEEE h:mm a
+ar	gregorian	yMMMMdjmz	d MMMM y في h:mm a z
+ar	gregorian	jj	h a
+ar	gregorian	jjmm	h:mm a
+ar	gregorian	J	hh
+ar	gregorian	Jm	hh:mm
+ar	gregorian	C	h a
+ar	gregorian	Cm	h:mm a
+ar	gregorian	CCCm	h:mm aaaa
+ar	gregorian	yyMd	d‏/M‏/yy
+ar	gregorian	yyyyMMdd	dd‏/MM‏/yyyy
+ar	gregorian	yMMdd	dd‏/MM‏/y
+ar	gregorian	MMdd	dd‏/MM
+ar	gregorian	dMMMMy	d MMMM y
+ar	gregorian	Bhm	h:mm B
+ar	gregorian	EBhm	EEE h:mm B
+ar	gregorian	yD	y ├'يوم من السنة': D┤
+ar	gregorian	hhmm	h:mm a
+ar	gregorian	HHmm	HH:mm
+ar	gregorian	QQQ	QQQ
+ar	gregorian	yyyy	yyyy
+ar	gregorian	yMMMMEEEEdHHmmss	EEEE، d MMMM y في HH:mm:ss
+ar	gregorian	Ehm	EEE h:mm a
+ar	gregorian	EHm	EEE HH:mm
+ar	gregorian	yQQQQQ	QQQQQ y
+ar	gregorian	MMMMM	LLLLL
+ar	gregorian	GGGGyMd	dd-MM-y GGGG
+ar	gregorian	yMMMMdE	EEE، d MMMM y
+ar	gregorian	dd	dd
+ar	gregorian	MM	LL
+ar	gregorian	LLL	LLL
+ar	gregorian	LLLL	LLLL
+ar	gregorian	ccc	ccc
+ar	gregorian	cccc	cccc
+ar	gregorian	yMMMMccccd	EEEE، d MMMM y
+ar	gregorian	jmmss	h:mm:ss a
+ar-EG	gregorian	y	y
+ar-EG	gregorian	yM	M‏/y
+ar-EG	gregorian	yMd	d‏/M‏/y
+ar-EG	gregorian	yMMM	MMM y
+ar-EG	gregorian	yMMMd	d MMM y
+ar-EG	gregorian	yMMMEd	EEE، d MMM y
+ar-EG	gregorian	yMMMM	MMMM y
+ar-EG	gregorian	yMMMMd	d MMMM y
+ar-EG	gregorian	yMMMMEEEEd	EEEE، d MMMM y
+ar-EG	gregorian	yMEd	EEE، d‏/M‏/y
+ar-EG	gregorian	yQ	QQQ y
+ar-EG	gregorian	yQQQ	QQQ y
+ar-EG	gregorian	yQQQQ	QQQQ y
+ar-EG	gregorian	M	L
+ar-EG	gregorian	MMM	LLL
+ar-EG	gregorian	MMMM	LLLL
+ar-EG	gregorian	Md	d‏/M
+ar-EG	gregorian	MEd	EEE، d‏/M
+ar-EG	gregorian	MMMd	d MMM
+ar-EG	gregorian	MMMEd	EEE، d MMM
+ar-EG	gregorian	MMMMd	d MMMM
+ar-EG	gregorian	MMMMEEEEd	EEEE، d MMMM
+ar-EG	gregorian	d	d
+ar-EG	gregorian	E	ccc
+ar-EG	gregorian	EEEE	cccc
+ar-EG	gregorian	Ed	EEE، d
+ar-EG	gregorian	Gy	y G
+ar-EG	gregorian	GyMMM	MMM y G
+ar-EG	gregorian	GyMMMd	d MMM y G
+ar-EG	gregorian	GyMMMEd	EEE، d MMM y G
+ar-EG	gregorian	yw	
+ar-EG	gregorian	MMMMW	
+ar-EG	gregorian	j	h a
+ar-EG	gregorian	jm	h:mm a
+ar-EG	gregorian	jms	h:mm:ss a
+ar-EG	gregorian	H	HH
+ar-EG	gregorian	Hm	HH:mm
+ar-EG	gregorian	Hms	HH:mm:ss
+ar-EG	gregorian	h	h a
+ar-EG	gregorian	hm	h:mm a
+ar-EG	gregorian	hms	h:mm:ss a
+ar-EG	gregorian	ms	mm:ss
+ar-EG	gregorian	jmz	h:mm a z
+ar-EG	gregorian	jmv	h:mm a v
+ar-EG	gregorian	Hmz	HH:mm z
+ar-EG	gregorian	hmsz	h:mm:ss a z
+ar-EG	gregorian	jmsSSS	h:mm:ss٫SSS a
+ar-EG	gregorian	yMdjm	d‏/M‏/y، h:mm a
+ar-EG	gregorian	yMMMdjm	d MMM y، h:mm a
+ar-EG	gregorian	yMMMMEEEEdjms	EEEE، d MMMM y في h:mm:ss a
+ar-EG	gregorian	MMMdjm	d MMM، h:mm a
+ar-EG	gregorian	Ejm	EEE h:mm a
+ar-EG	gregorian	EEEEjm	EEEE h:mm a
+ar-EG	gregorian	yMMMMdjmz	d MMMM y في h:mm a z
+ar-EG	gregorian	jj	h a
+ar-EG	gregorian	jjmm	h:mm a
+ar-EG	gregorian	J	hh
+ar-EG	gregorian	Jm	hh:mm
+ar-EG	gregorian	C	h a
+ar-EG	gregorian	Cm	h:mm a
+ar-EG	gregorian	CCCm	h:mm aaaa
+ar-EG	gregorian	yyMd	d‏/M‏/yy
+ar-EG	gregorian	yyyyMMdd	dd‏/MM‏/yyyy
+ar-EG	gregorian	yMMdd	dd‏/MM‏/y
+ar-EG	gregorian	MMdd	dd‏/MM
+ar-EG	gregorian	dMMMMy	d MMMM y
+ar-EG	gregorian	Bhm	h:mm B
+ar-EG	gregorian	EBhm	EEE h:mm B
+ar-EG	gregorian	yD	y ├'يوم من السنة': D┤
+ar-EG	gregorian	hhmm	h:mm a
+ar-EG	gregorian	HHmm	HH:mm
+ar-EG	gregorian	QQQ	QQQ
+ar-EG	gregorian	yyyy	yyyy
+ar-EG	gregorian	yMMMMEEEEdHHmmss	EEEE، d MMMM y في HH:mm:ss
+ar-EG	gregorian	Ehm	EEE h:mm a
+ar-EG	gregorian	EHm	EEE HH:mm
+ar-EG	gregorian	yQQQQQ	QQQQQ y
+ar-EG	gregorian	MMMMM	LLLLL
+ar-EG	gregorian	GGGGyMd	dd-MM-y GGGG
+ar-EG	gregorian	yMMMMdE	EEE، d MMMM y
+ar-EG	gregorian	dd	dd
+ar-EG	gregorian	MM	LL
+ar-EG	gregorian	LLL	LLL
+ar-EG	gregorian	LLLL	LLLL
+ar-EG	gregorian	ccc	ccc
+ar-EG	gregorian	cccc	cccc
+ar-EG	gregorian	yMMMMccccd	EEEE، d MMMM y
+ar-EG	gregorian	jmmss	h:mm:ss a
+ckb-IR	gregorian	y	y
+ckb-IR	gregorian	yM	M/y
+ckb-IR	gregorian	yMd	d/M/y
+ckb-IR	gregorian	yMMM	MMMی y
+ckb-IR	gregorian	yMMMd	dی MMMی y
+ckb-IR	gregorian	yMMMEd	EEE، dی MMMی y
+ckb-IR	gregorian	yMMMM	y MMMM
+ckb-IR	gregorian	yMMMMd	dی MMMMی y
+ckb-IR	gregorian	yMMMMEEEEd	y MMMM d, EEEE
+ckb-IR	gregorian	yMEd	EEE، d/M/y
+ckb-IR	gregorian	yQ	y QQQ
+ckb-IR	gregorian	yQQQ	y QQQ
+ckb-IR	gregorian	yQQQQ	y QQQQ
+ckb-IR	gregorian	M	L
+ckb-IR	gregorian	MMM	LLL
+ckb-IR	gregorian	MMMM	LLLL
+ckb-IR	gregorian	Md	MM-dd
+ckb-IR	gregorian	MEd	EEE، M/d
+ckb-IR	gregorian	MMMd	dی MMM
+ckb-IR	gregorian	MMMEd	EEE، dی MMM
+ckb-IR	gregorian	MMMMd	MMMM d
+ckb-IR	gregorian	MMMMEEEEd	MMMM d, EEEE
+ckb-IR	gregorian	d	d
+ckb-IR	gregorian	E	ccc
+ckb-IR	gregorian	EEEE	cccc
+ckb-IR	gregorian	Ed	EEE dھەم
+ckb-IR	gregorian	Gy	G y
+ckb-IR	gregorian	GyMMM	G y MMM
+ckb-IR	gregorian	GyMMMd	G y MMM d
+ckb-IR	gregorian	GyMMMEd	G y MMM d, EEE
+ckb-IR	gregorian	yw	
+ckb-IR	gregorian	MMMMW	
+ckb-IR	gregorian	j	HH
+ckb-IR	gregorian	jm	HH:mm
+ckb-IR	gregorian	jms	HH:mm:ss
+ckb-IR	gregorian	H	HH
+ckb-IR	gregorian	Hm	HH:mm
+ckb-IR	gregorian	Hms	HH:mm:ss
+ckb-IR	gregorian	h	hی a
+ckb-IR	gregorian	hm	h:mm a
+ckb-IR	gregorian	hms	h:mm:ss a
+ckb-IR	gregorian	ms	mm:ss
+ckb-IR	gregorian	jmz	HH:mm z
+ckb-IR	gregorian	jmv	HH:mm v
+ckb-IR	gregorian	Hmz	HH:mm z
+ckb-IR	gregorian	hmsz	h:mm:ss a z
+ckb-IR	gregorian	jmsSSS	HH:mm:ss٫SSS
+ckb-IR	gregorian	yMdjm	d/M/y HH:mm
+ckb-IR	gregorian	yMMMdjm	dی MMMی y HH:mm
+ckb-IR	gregorian	yMMMMEEEEdjms	y MMMM d, EEEE HH:mm:ss
+ckb-IR	gregorian	MMMdjm	dی MMM HH:mm
+ckb-IR	gregorian	Ejm	EEE HH:mm
+ckb-IR	gregorian	EEEEjm	EEEE HH:mm
+ckb-IR	gregorian	yMMMMdjmz	dی MMMMی y HH:mm z
+ckb-IR	gregorian	jj	HH
+ckb-IR	gregorian	jjmm	HH:mm
+ckb-IR	gregorian	J	HH
+ckb-IR	gregorian	Jm	HH:mm
+ckb-IR	gregorian	C	h B
+ckb-IR	gregorian	Cm	h:mm B
+ckb-IR	gregorian	CCCm	h:mm BBBB
+ckb-IR	gregorian	yyMd	d/M/yy
+ckb-IR	gregorian	yyyyMMdd	yyyy-MM-dd
+ckb-IR	gregorian	yMMdd	y-MM-dd
+ckb-IR	gregorian	MMdd	MM-dd
+ckb-IR	gregorian	dMMMMy	dی MMMMی y
+ckb-IR	gregorian	Bhm	h:mm B
+ckb-IR	gregorian	EBhm	EEE h:mm B
+ckb-IR	gregorian	yD	y ├'Day Of Year': D┤
+ckb-IR	gregorian	hhmm	h:mm a
+ckb-IR	gregorian	HHmm	HH:mm
+ckb-IR	gregorian	QQQ	QQQ
+ckb-IR	gregorian	yyyy	yyyy
+ckb-IR	gregorian	yMMMMEEEEdHHmmss	y MMMM d, EEEE HH:mm:ss
+ckb-IR	gregorian	Ehm	EEE h:mm a
+ckb-IR	gregorian	EHm	EEE HH:mm
+ckb-IR	gregorian	yQQQQQ	y QQQQQ
+ckb-IR	gregorian	MMMMM	LLLLL
+ckb-IR	gregorian	GGGGyMd	GGGG y-MM-dd
+ckb-IR	gregorian	yMMMMdE	y MMMM d, EEE
+ckb-IR	gregorian	dd	dd
+ckb-IR	gregorian	MM	LL
+ckb-IR	gregorian	LLL	LLL
+ckb-IR	gregorian	LLLL	LLLL
+ckb-IR	gregorian	ccc	ccc
+ckb-IR	gregorian	cccc	cccc
+ckb-IR	gregorian	yMMMMccccd	y MMMM d, EEEE
+ckb-IR	gregorian	jmmss	HH:mm:ss
+cs	gregorian	y	y
+cs	gregorian	yM	M/y
+cs	gregorian	yMd	d. M. y
+cs	gregorian	yMMM	LLLL y
+cs	gregorian	yMMMd	d. M. y
+cs	gregorian	yMMMEd	EEE d. M. y
+cs	gregorian	yMMMM	LLLL y
+cs	gregorian	yMMMMd	d. MMMM y
+cs	gregorian	yMMMMEEEEd	EEEE d. MMMM y
+cs	gregorian	yMEd	EEE d. M. y
+cs	gregorian	yQ	QQQ y
+cs	gregorian	yQQQ	QQQ y
+cs	gregorian	yQQQQ	QQQQ y
+cs	gregorian	M	L
+cs	gregorian	MMM	LLL
+cs	gregorian	MMMM	LLLL
+cs	gregorian	Md	d. M.
+cs	gregorian	MEd	EEE d. M.
+cs	gregorian	MMMd	d. M.
+cs	gregorian	MMMEd	EEE d. M.
+cs	gregorian	MMMMd	d. MMMM
+cs	gregorian	MMMMEEEEd	EEEE d. MMMM
+cs	gregorian	d	d.
+cs	gregorian	E	ccc
+cs	gregorian	EEEE	cccc
+cs	gregorian	Ed	EEE d.
+cs	gregorian	Gy	y G
+cs	gregorian	GyMMM	LLLL y G
+cs	gregorian	GyMMMd	d. M. y G
+cs	gregorian	GyMMMEd	EEE d. M. y G
+cs	gregorian	yw	
+cs	gregorian	MMMMW	
+cs	gregorian	j	H
+cs	gregorian	jm	H:mm
+cs	gregorian	jms	H:mm:ss
+cs	gregorian	H	H
+cs	gregorian	Hm	H:mm
+cs	gregorian	Hms	H:mm:ss
+cs	gregorian	h	h a
+cs	gregorian	hm	h:mm a
+cs	gregorian	hms	h:mm:ss a
+cs	gregorian	ms	mm:ss
+cs	gregorian	jmz	H:mm z
+cs	gregorian	jmv	H:mm v
+cs	gregorian	Hmz	H:mm z
+cs	gregorian	hmsz	h:mm:ss a z
+cs	gregorian	jmsSSS	H:mm:ss,SSS
+cs	gregorian	yMdjm	d. M. y H:mm
+cs	gregorian	yMMMdjm	d. M. y H:mm
+cs	gregorian	yMMMMEEEEdjms	EEEE d. MMMM y 'v' H:mm:ss
+cs	gregorian	MMMdjm	d. M. H:mm
+cs	gregorian	Ejm	EEE H:mm
+cs	gregorian	EEEEjm	EEEE H:mm
+cs	gregorian	yMMMMdjmz	d. MMMM y 'v' H:mm z
+cs	gregorian	jj	H
+cs	gregorian	jjmm	H:mm
+cs	gregorian	J	H
+cs	gregorian	Jm	H:mm
+cs	gregorian	C	H
+cs	gregorian	Cm	H:mm
+cs	gregorian	CCCm	H:mm
+cs	gregorian	yyMd	d. M. yy
+cs	gregorian	yyyyMMdd	dd. MM. yyyy
+cs	gregorian	yMMdd	dd. MM. y
+cs	gregorian	MMdd	dd. MM.
+cs	gregorian	dMMMMy	d. MMMM y
+cs	gregorian	Bhm	h:mm B
+cs	gregorian	EBhm	EEE h:mm B
+cs	gregorian	yD	y ├'den v roce': D┤
+cs	gregorian	hhmm	h:mm a
+cs	gregorian	HHmm	H:mm
+cs	gregorian	QQQ	QQQ
+cs	gregorian	yyyy	yyyy
+cs	gregorian	yMMMMEEEEdHHmmss	EEEE d. MMMM y 'v' H:mm:ss
+cs	gregorian	Ehm	EEE h:mm a
+cs	gregorian	EHm	EEE H:mm
+cs	gregorian	yQQQQQ	QQQQQ y
+cs	gregorian	MMMMM	LLLLL
+cs	gregorian	GGGGyMd	d. M. y GGGG
+cs	gregorian	yMMMMdE	EEE d. MMMM y
+cs	gregorian	dd	dd.
+cs	gregorian	MM	LL
+cs	gregorian	LLL	LLL
+cs	gregorian	LLLL	LLLL
+cs	gregorian	ccc	ccc
+cs	gregorian	cccc	cccc
+cs	gregorian	yMMMMccccd	EEEE d. MMMM y
+cs	gregorian	jmmss	H:mm:ss
+de	gregorian	y	y
+de	gregorian	yM	M/y
+de	gregorian	yMd	d.M.y
+de	gregorian	yMMM	MMM y
+de	gregorian	yMMMd	d. MMM y
+de	gregorian	yMMMEd	EEE, d. MMM y
+de	gregorian	yMMMM	MMMM y
+de	gregorian	yMMMMd	d. MMMM y
+de	gregorian	yMMMMEEEEd	EEEE, d. MMMM y
+de	gregorian	yMEd	EEE, d.M.y
+de	gregorian	yQ	QQQ y
+de	gregorian	yQQQ	QQQ y
+de	gregorian	yQQQQ	QQQQ y
+de	gregorian	M	L
+de	gregorian	MMM	LLL
+de	gregorian	MMMM	LLLL
+de	gregorian	Md	d.M.
+de	gregorian	MEd	EEE, d.M.
+de	gregorian	MMMd	d. MMM
+de	gregorian	MMMEd	EEE, d. MMM
+de	gregorian	MMMMd	d. MMMM
+de	gregorian	MMMMEEEEd	EEEE, d. MMMM
+de	gregorian	d	d
+de	gregorian	E	ccc
+de	gregorian	EEEE	cccc
+de	gregorian	Ed	EEE, d.
+de	gregorian	Gy	y G
+de	gregorian	GyMMM	MMM y G
+de	gregorian	GyMMMd	d. MMM y G
+de	gregorian	GyMMMEd	EEE, d. MMM y G
+de	gregorian	yw	
+de	gregorian	MMMMW	
+de	gregorian	j	HH 'Uhr'
+de	gregorian	jm	HH:mm
+de	gregorian	jms	HH:mm:ss
+de	gregorian	H	HH 'Uhr'
+de	gregorian	Hm	HH:mm
+de	gregorian	Hms	HH:mm:ss
+de	gregorian	h	h a
+de	gregorian	hm	h:mm a
+de	gregorian	hms	h:mm:ss a
+de	gregorian	ms	mm:ss
+de	gregorian	jmz	HH:mm z
+de	gregorian	jmv	HH:mm v
+de	gregorian	Hmz	HH:mm z
+de	gregorian	hmsz	h:mm:ss a z
+de	gregorian	jmsSSS	HH:mm:ss,SSS
+de	gregorian	yMdjm	d.M.y, HH:mm
+de	gregorian	yMMMdjm	d. MMM y, HH:mm
+de	gregorian	yMMMMEEEEdjms	EEEE, d. MMMM y 'um' HH:mm:ss
+de	gregorian	MMMdjm	d. MMM, HH:mm
+de	gregorian	Ejm	EEE, HH:mm
+de	gregorian	EEEEjm	EEEE, HH:mm
+de	gregorian	yMMMMdjmz	d. MMMM y 'um' HH:mm z
+de	gregorian	jj	HH 'Uhr'
+de	gregorian	jjmm	HH:mm
+de	gregorian	J	HH 'Uhr'
+de	gregorian	Jm	HH:mm
+de	gregorian	C	HH 'Uhr'
+de	gregorian	Cm	HH:mm
+de	gregorian	CCCm	HH:mm
+de	gregorian	yyMd	d.M.yy
+de	gregorian	yyyyMMdd	dd.MM.yyyy
+de	gregorian	yMMdd	dd.MM.y
+de	gregorian	MMdd	dd.MM.
+de	gregorian	dMMMMy	d. MMMM y
+de	gregorian	Bhm	h:mm B
+de	gregorian	EBhm	EEE, h:mm 'Uhr' B
+de	gregorian	yD	y ├'Tag des Jahres': D┤
+de	gregorian	hhmm	h:mm a
+de	gregorian	HHmm	HH:mm
+de	gregorian	QQQ	QQQ
+de	gregorian	yyyy	yyyy
+de	gregorian	yMMMMEEEEdHHmmss	EEEE, d. MMMM y 'um' HH:mm:ss
+de	gregorian	Ehm	EEE h:mm a
+de	gregorian	EHm	EEE, HH:mm
+de	gregorian	yQQQQQ	QQQQQ y
+de	gregorian	MMMMM	LLLLL
+de	gregorian	GGGGyMd	dd.MM.y GGGG
+de	gregorian	yMMMMdE	EEE, d. MMMM y
+de	gregorian	dd	dd
+de	gregorian	MM	LL
+de	gregorian	LLL	LLL
+de	gregorian	LLLL	LLLL
+de	gregorian	ccc	ccc
+de	gregorian	cccc	cccc
+de	gregorian	yMMMMccccd	EEEE, d. MMMM y
+de	gregorian	jmmss	HH:mm:ss
+de-AT	gregorian	y	y
+de-AT	gregorian	yM	M/y
+de-AT	gregorian	yMd	d.M.y
+de-AT	gregorian	yMMM	MMM y
+de-AT	gregorian	yMMMd	d. MMM y
+de-AT	gregorian	yMMMEd	EEE, d. MMM y
+de-AT	gregorian	yMMMM	MMMM y
+de-AT	gregorian	yMMMMd	d. MMMM y
+de-AT	gregorian	yMMMMEEEEd	EEEE, d. MMMM y
+de-AT	gregorian	yMEd	EEE, d.M.y
+de-AT	gregorian	yQ	QQQ y
+de-AT	gregorian	yQQQ	QQQ y
+de-AT	gregorian	yQQQQ	QQQQ y
+de-AT	gregorian	M	L
+de-AT	gregorian	MMM	LLL
+de-AT	gregorian	MMMM	LLLL
+de-AT	gregorian	Md	d.M.
+de-AT	gregorian	MEd	EEE, d.M.
+de-AT	gregorian	MMMd	d. MMM
+de-AT	gregorian	MMMEd	EEE, d. MMM
+de-AT	gregorian	MMMMd	d. MMMM
+de-AT	gregorian	MMMMEEEEd	EEEE, d. MMMM
+de-AT	gregorian	d	d
+de-AT	gregorian	E	ccc
+de-AT	gregorian	EEEE	cccc
+de-AT	gregorian	Ed	EEE, d.
+de-AT	gregorian	Gy	y G
+de-AT	gregorian	GyMMM	MMM y G
+de-AT	gregorian	GyMMMd	d. MMM y G
+de-AT	gregorian	GyMMMEd	EEE, d. MMM y G
+de-AT	gregorian	yw	
+de-AT	gregorian	MMMMW	
+de-AT	gregorian	j	HH 'Uhr'
+de-AT	gregorian	jm	HH:mm
+de-AT	gregorian	jms	HH:mm:ss
+de-AT	gregorian	H	HH 'Uhr'
+de-AT	gregorian	Hm	HH:mm
+de-AT	gregorian	Hms	HH:mm:ss
+de-AT	gregorian	h	h a
+de-AT	gregorian	hm	h:mm a
+de-AT	gregorian	hms	h:mm:ss a
+de-AT	gregorian	ms	mm:ss
+de-AT	gregorian	jmz	HH:mm z
+de-AT	gregorian	jmv	HH:mm v
+de-AT	gregorian	Hmz	HH:mm z
+de-AT	gregorian	hmsz	h:mm:ss a z
+de-AT	gregorian	jmsSSS	HH:mm:ss,SSS
+de-AT	gregorian	yMdjm	d.M.y, HH:mm
+de-AT	gregorian	yMMMdjm	d. MMM y, HH:mm
+de-AT	gregorian	yMMMMEEEEdjms	EEEE, d. MMMM y 'um' HH:mm:ss
+de-AT	gregorian	MMMdjm	d. MMM, HH:mm
+de-AT	gregorian	Ejm	EEE, HH:mm
+de-AT	gregorian	EEEEjm	EEEE, HH:mm
+de-AT	gregorian	yMMMMdjmz	d. MMMM y 'um' HH:mm z
+de-AT	gregorian	jj	HH 'Uhr'
+de-AT	gregorian	jjmm	HH:mm
+de-AT	gregorian	J	HH 'Uhr'
+de-AT	gregorian	Jm	HH:mm
+de-AT	gregorian	C	HH 'Uhr'
+de-AT	gregorian	Cm	HH:mm
+de-AT	gregorian	CCCm	HH:mm
+de-AT	gregorian	yyMd	d.M.yy
+de-AT	gregorian	yyyyMMdd	dd.MM.yyyy
+de-AT	gregorian	yMMdd	dd.MM.y
+de-AT	gregorian	MMdd	dd.MM.
+de-AT	gregorian	dMMMMy	d. MMMM y
+de-AT	gregorian	Bhm	h:mm B
+de-AT	gregorian	EBhm	EEE, h:mm 'Uhr' B
+de-AT	gregorian	yD	y ├'Tag des Jahres': D┤
+de-AT	gregorian	hhmm	h:mm a
+de-AT	gregorian	HHmm	HH:mm
+de-AT	gregorian	QQQ	QQQ
+de-AT	gregorian	yyyy	yyyy
+de-AT	gregorian	yMMMMEEEEdHHmmss	EEEE, d. MMMM y 'um' HH:mm:ss
+de-AT	gregorian	Ehm	EEE h:mm a
+de-AT	gregorian	EHm	EEE, HH:mm
+de-AT	gregorian	yQQQQQ	QQQQQ y
+de-AT	gregorian	MMMMM	LLLLL
+de-AT	gregorian	GGGGyMd	dd.MM.y GGGG
+de-AT	gregorian	yMMMMdE	EEE, d. MMMM y
+de-AT	gregorian	dd	dd
+de-AT	gregorian	MM	LL
+de-AT	gregorian	LLL	LLL
+de-AT	gregorian	LLLL	LLLL
+de-AT	gregorian	ccc	ccc
+de-AT	gregorian	cccc	cccc
+de-AT	gregorian	yMMMMccccd	EEEE, d. MMMM y
+de-AT	gregorian	jmmss	HH:mm:ss
+en	gregorian	y	y
+en	gregorian	yM	M/y
+en	gregorian	yMd	M/d/y
+en	gregorian	yMMM	MMM y
+en	gregorian	yMMMd	MMM d, y
+en	gregorian	yMMMEd	EEE, MMM d, y
+en	gregorian	yMMMM	MMMM y
+en	gregorian	yMMMMd	MMMM d, y
+en	gregorian	yMMMMEEEEd	EEEE, MMMM d, y
+en	gregorian	yMEd	EEE, M/d/y
+en	gregorian	yQ	QQQ y
+en	gregorian	yQQQ	QQQ y
+en	gregorian	yQQQQ	QQQQ y
+en	gregorian	M	L
+en	gregorian	MMM	LLL
+en	gregorian	MMMM	LLLL
+en	gregorian	Md	M/d
+en	gregorian	MEd	EEE, M/d
+en	gregorian	MMMd	MMM d
+en	gregorian	MMMEd	EEE, MMM d
+en	gregorian	MMMMd	MMMM d
+en	gregorian	MMMMEEEEd	EEEE, MMMM d
+en	gregorian	d	d
+en	gregorian	E	ccc
+en	gregorian	EEEE	cccc
+en	gregorian	Ed	d EEE
+en	gregorian	Gy	y G
+en	gregorian	GyMMM	MMM y G
+en	gregorian	GyMMMd	MMM d, y G
+en	gregorian	GyMMMEd	EEE, MMM d, y G
+en	gregorian	yw	
+en	gregorian	MMMMW	
+en	gregorian	j	h a
+en	gregorian	jm	h:mm a
+en	gregorian	jms	h:mm:ss a
+en	gregorian	H	HH
+en	gregorian	Hm	HH:mm
+en	gregorian	Hms	HH:mm:ss
+en	gregorian	h	h a
+en	gregorian	hm	h:mm a
+en	gregorian	hms	h:mm:ss a
+en	gregorian	ms	mm:ss
+en	gregorian	jmz	h:mm a z
+en	gregorian	jmv	h:mm a v
+en	gregorian	Hmz	HH:mm z
+en	gregorian	hmsz	h:mm:ss a z
+en	gregorian	jmsSSS	h:mm:ss.SSS a
+en	gregorian	yMdjm	M/d/y, h:mm a
+en	gregorian	yMMMdjm	MMM d, y, h:mm a
+en	gregorian	yMMMMEEEEdjms	EEEE, MMMM d, y 'at' h:mm:ss a
+en	gregorian	MMMdjm	MMM d, h:mm a
+en	gregorian	Ejm	EEE h:mm a
+en	gregorian	EEEEjm	EEEE h:mm a
+en	gregorian	yMMMMdjmz	MMMM d, y 'at' h:mm a z
+en	gregorian	jj	h a
+en	gregorian	jjmm	h:mm a
+en	gregorian	J	hh
+en	gregorian	Jm	hh:mm
+en	gregorian	C	h a
+en	gregorian	Cm	h:mm a
+en	gregorian	CCCm	h:mm aaaa
+en	gregorian	yyMd	M/d/yy
+en	gregorian	yyyyMMdd	MM/dd/yyyy
+en	gregorian	yMMdd	MM/dd/y
+en	gregorian	MMdd	MM/dd
+en	gregorian	dMMMMy	MMMM d, y
+en	gregorian	Bhm	h:mm B
+en	gregorian	EBhm	EEE h:mm B
+en	gregorian	yD	y ├'day of year': D┤
+en	gregorian	hhmm	h:mm a
+en	gregorian	HHmm	HH:mm
+en	gregorian	QQQ	QQQ
+en	gregorian	yyyy	yyyy
+en	gregorian	yMMMMEEEEdHHmmss	EEEE, MMMM d, y 'at' HH:mm:ss
+en	gregorian	Ehm	EEE h:mm a
+en	gregorian	EHm	EEE HH:mm
+en	gregorian	yQQQQQ	QQQQQ y
+en	gregorian	MMMMM	LLLLL
+en	gregorian	GGGGyMd	M/d/y GGGG
+en	gregorian	yMMMMdE	EEE, MMMM d, y
+en	gregorian	dd	dd
+en	gregorian	MM	LL
+en	gregorian	LLL	LLL
+en	gregorian	LLLL	LLLL
+en	gregorian	ccc	ccc
+en	gregorian	cccc	cccc
+en	gregorian	yMMMMccccd	EEEE, MMMM d, y
+en	gregorian	jmmss	h:mm:ss a
+en-GB	gregorian	y	y
+en-GB	gregorian	yM	MM/y
+en-GB	gregorian	yMd	dd/MM/y
+en-GB	gregorian	yMMM	MMM y
+en-GB	gregorian	yMMMd	d MMM y
+en-GB	gregorian	yMMMEd	EEE, d MMM y
+en-GB	gregorian	yMMMM	MMMM y
+en-GB	gregorian	yMMMMd	d MMMM y
+en-GB	gregorian	yMMMMEEEEd	EEEE, d MMMM y
+en-GB	gregorian	yMEd	EEE, dd/MM/y
+en-GB	gregorian	yQ	QQQ y
+en-GB	gregorian	yQQQ	QQQ y
+en-GB	gregorian	yQQQQ	QQQQ y
+en-GB	gregorian	M	L
+en-GB	gregorian	MMM	LLL
+en-GB	gregorian	MMMM	LLLL
+en-GB	gregorian	Md	dd/MM
+en-GB	gregorian	MEd	EEE dd/MM
+en-GB	gregorian	MMMd	d MMM
+en-GB	gregorian	MMMEd	EEE d MMM
+en-GB	gregorian	MMMMd	d MMMM
+en-GB	gregorian	MMMMEEEEd	EEEE d MMMM
+en-GB	gregorian	d	d
+en-GB	gregorian	E	ccc
+en-GB	gregorian	EEEE	cccc
+en-GB	gregorian	Ed	EEE d
+en-GB	gregorian	Gy	y G
+en-GB	gregorian	GyMMM	MMM y G
+en-GB	gregorian	GyMMMd	d MMM y G
+en-GB	gregorian	GyMMMEd	EEE, d MMM y G
+en-GB	gregorian	yw	
+en-GB	gregorian	MMMMW	
+en-GB	gregorian	j	HH
+en-GB	gregorian	jm	HH:mm
+en-GB	gregorian	jms	HH:mm:ss
+en-GB	gregorian	H	HH
+en-GB	gregorian	Hm	HH:mm
+en-GB	gregorian	Hms	HH:mm:ss
+en-GB	gregorian	h	h a
+en-GB	gregorian	hm	h:mm a
+en-GB	gregorian	hms	h:mm:ss a
+en-GB	gregorian	ms	mm:ss
+en-GB	gregorian	jmz	HH:mm z
+en-GB	gregorian	jmv	HH:mm v
+en-GB	gregorian	Hmz	HH:mm z
+en-GB	gregorian	hmsz	h:mm:ss a z
+en-GB	gregorian	jmsSSS	HH:mm:ss.SSS
+en-GB	gregorian	yMdjm	dd/MM/y, HH:mm
+en-GB	gregorian	yMMMdjm	d MMM y, HH:mm
+en-GB	gregorian	yMMMMEEEEdjms	EEEE, d MMMM y 'at' HH:mm:ss
+en-GB	gregorian	MMMdjm	d MMM, HH:mm
+en-GB	gregorian	Ejm	EEE HH:mm
+en-GB	gregorian	EEEEjm	EEEE HH:mm
+en-GB	gregorian	yMMMMdjmz	d MMMM y 'at' HH:mm z
+en-GB	gregorian	jj	HH
+en-GB	gregorian	jjmm	HH:mm
+en-GB	gregorian	J	HH
+en-GB	gregorian	Jm	HH:mm
+en-GB	gregorian	C	HH
+en-GB	gregorian	Cm	HH:mm
+en-GB	gregorian	CCCm	HH:mm
+en-GB	gregorian	yyMd	dd/MM/yy
+en-GB	gregorian	yyyyMMdd	dd/MM/yyyy
+en-GB	gregorian	yMMdd	dd/MM/y
+en-GB	gregorian	MMdd	dd/MM
+en-GB	gregorian	dMMMMy	d MMMM y
+en-GB	gregorian	Bhm	h:mm B
+en-GB	gregorian	EBhm	EEE h:mm B
+en-GB	gregorian	yD	y ├'day of year': D┤
+en-GB	gregorian	hhmm	h:mm a
+en-GB	gregorian	HHmm	HH:mm
+en-GB	gregorian	QQQ	QQQ
+en-GB	gregorian	yyyy	yyyy
+en-GB	gregorian	yMMMMEEEEdHHmmss	EEEE, d MMMM y 'at' HH:mm:ss
+en-GB	gregorian	Ehm	EEE h:mm a
+en-GB	gregorian	EHm	EEE HH:mm
+en-GB	gregorian	yQQQQQ	QQQQQ y
+en-GB	gregorian	MMMMM	LLLLL
+en-GB	gregorian	GGGGyMd	dd/MM/y GGGG
+en-GB	gregorian	yMMMMdE	EEE, d MMMM y
+en-GB	gregorian	dd	dd
+en-GB	gregorian	MM	LL
+en-GB	gregorian	LLL	LLL
+en-GB	gregorian	LLLL	LLLL
+en-GB	gregorian	ccc	ccc
+en-GB	gregorian	cccc	cccc
+en-GB	gregorian	yMMMMccccd	EEEE, d MMMM y
+en-GB	gregorian	jmmss	HH:mm:ss
+es	gregorian	y	y
+es	gregorian	yM	M/y
+es	gregorian	yMd	d/M/y
+es	gregorian	yMMM	MMM y
+es	gregorian	yMMMd	d MMM y
+es	gregorian	yMMMEd	EEE, d MMM y
+es	gregorian	yMMMM	MMMM 'de' y
+es	gregorian	yMMMMd	d 'de' MMMM 'de' y
+es	gregorian	yMMMMEEEEd	EEEE, d 'de' MMMM 'de' y
+es	gregorian	yMEd	EEE, d/M/y
+es	gregorian	yQ	QQQ y
+es	gregorian	yQQQ	QQQ y
+es	gregorian	yQQQQ	QQQQ 'de' y
+es	gregorian	M	L
+es	gregorian	MMM	LLL
+es	gregorian	MMMM	LLLL
+es	gregorian	Md	d/M
+es	gregorian	MEd	EEE, d/M
+es	gregorian	MMMd	d MMM
+es	gregorian	MMMEd	EEE, d MMM
+es	gregorian	MMMMd	d 'de' MMMM
+es	gregorian	MMMMEEEEd	EEEE, d 'de' MMMM
+es	gregorian	d	d
+es	gregorian	E	ccc
+es	gregorian	EEEE	cccc
+es	gregorian	Ed	EEE d
+es	gregorian	Gy	y G
+es	gregorian	GyMMM	MMM y G
+es	gregorian	GyMMMd	d MMM y G
+es	gregorian	GyMMMEd	EEE, d MMM y G
+es	gregorian	yw	
+es	gregorian	MMMMW	
+es	gregorian	j	H
+es	gregorian	jm	H:mm
+es	gregorian	jms	H:mm:ss
+es	gregorian	H	H
+es	gregorian	Hm	H:mm
+es	gregorian	Hms	H:mm:ss
+es	gregorian	h	h a
+es	gregorian	hm	h:mm a
+es	gregorian	hms	h:mm:ss a
+es	gregorian	ms	mm:ss
+es	gregorian	jmz	H:mm z
+es	gregorian	jmv	H:mm v
+es	gregorian	Hmz	H:mm z
+es	gregorian	hmsz	h:mm:ss a z
+es	gregorian	jmsSSS	H:mm:ss,SSS
+es	gregorian	yMdjm	d/M/y, H:mm
+es	gregorian	yMMMdjm	d MMM y, H:mm
+es	gregorian	yMMMMEEEEdjms	EEEE, d 'de' MMMM 'de' y, H:mm:ss
+es	gregorian	MMMdjm	d MMM, H:mm
+es	gregorian	Ejm	EEE, H:mm
+es	gregorian	EEEEjm	EEEE, H:mm
+es	gregorian	yMMMMdjmz	d 'de' MMMM 'de' y 'a' 'las' H:mm z
+es	gregorian	jj	H
+es	gregorian	jjmm	H:mm
+es	gregorian	J	H
+es	gregorian	Jm	H:mm
+es	gregorian	C	H
+es	gregorian	Cm	H:mm
+es	gregorian	CCCm	H:mm
+es	gregorian	yyMd	d/M/yy
+es	gregorian	yyyyMMdd	dd/MM/yyyy
+es	gregorian	yMMdd	dd/MM/y
+es	gregorian	MMdd	d/M
+es	gregorian	dMMMMy	d 'de' MMMM 'de' y
+es	gregorian	Bhm	h:mm B
+es	gregorian	EBhm	EEE h:mm B
+es	gregorian	yD	y ├'día del año': D┤
+es	gregorian	hhmm	h:mm a
+es	gregorian	HHmm	H:mm
+es	gregorian	QQQ	QQQ
+es	gregorian	yyyy	yyyy
+es	gregorian	yMMMMEEEEdHHmmss	EEEE, d 'de' MMMM 'de' y, H:mm:ss
+es	gregorian	Ehm	EEE, h:mm a
+es	gregorian	EHm	EEE, H:mm
+es	gregorian	yQQQQQ	QQQQQ y
+es	gregorian	MMMMM	LLLLL
+es	gregorian	GGGGyMd	d/M/y GGGG
+es	gregorian	yMMMMdE	EEE, d 'de' MMMM 'de' y
+es	gregorian	dd	dd
+es	gregorian	MM	LL
+es	gregorian	LLL	LLL
+es	gregorian	LLLL	LLLL
+es	gregorian	ccc	ccc
+es	gregorian	cccc	cccc
+es	gregorian	yMMMMccccd	EEEE, d 'de' MMMM 'de' y
+es	gregorian	jmmss	H:mm:ss
+es-419	gregorian	y	y
+es-419	gregorian	yM	M/y
+es-419	gregorian	yMd	d/M/y
+es-419	gregorian	yMMM	MMM y
+es-419	gregorian	yMMMd	d MMM y
+es-419	gregorian	yMMMEd	EEE, d MMM y
+es-419	gregorian	yMMMM	MMMM 'de' y
+es-419	gregorian	yMMMMd	d 'de' MMMM 'de' y
+es-419	gregorian	yMMMMEEEEd	EEEE, d 'de' MMMM 'de' y
+es-419	gregorian	yMEd	EEE d/M/y
+es-419	gregorian	yQ	QQQ 'de' y
+es-419	gregorian	yQQQ	QQQ 'de' y
+es-419	gregorian	yQQQQ	QQQQ 'de' y
+es-419	gregorian	M	L
+es-419	gregorian	MMM	LLL
+es-419	gregorian	MMMM	LLLL
+es-419	gregorian	Md	d/M
+es-419	gregorian	MEd	EEE, d/M
+es-419	gregorian	MMMd	d MMM
+es-419	gregorian	MMMEd	EEE, d MMM
+es-419	gregorian	MMMMd	d 'de' MMMM
+es-419	gregorian	MMMMEEEEd	EEEE, d 'de' MMMM
+es-419	gregorian	d	d
+es-419	gregorian	E	ccc
+es-419	gregorian	EEEE	cccc
+es-419	gregorian	Ed	EEE d
+es-419	gregorian	Gy	y G
+es-419	gregorian	GyMMM	MMM y G
+es-419	gregorian	GyMMMd	d 'de' MMM 'de' y G
+es-419	gregorian	GyMMMEd	EEE, d MMM y G
+es-419	gregorian	yw	
+es-419	gregorian	MMMMW	
+es-419	gregorian	j	h a
+es-419	gregorian	jm	h:mm a
+es-419	gregorian	jms	h:mm:ss a
+es-419	gregorian	H	HH
+es-419	gregorian	Hm	HH:mm
+es-419	gregorian	Hms	HH:mm:ss
+es-419	gregorian	h	h a
+es-419	gregorian	hm	h:mm a
+es-419	gregorian	hms	h:mm:ss a
+es-419	gregorian	ms	mm:ss
+es-419	gregorian	jmz	h:mm a z
+es-419	gregorian	jmv	h:mm a v
+es-419	gregorian	Hmz	HH:mm z
+es-419	gregorian	hmsz	h:mm:ss a z
+es-419	gregorian	jmsSSS	h:mm:ss.SSS a
+es-419	gregorian	yMdjm	d/M/y, h:mm a
+es-419	gregorian	yMMMdjm	d MMM y, h:mm a
+es-419	gregorian	yMMMMEEEEdjms	EEEE, d 'de' MMMM 'de' y, h:mm:ss a
+es-419	gregorian	MMMdjm	d MMM, h:mm a
+es-419	gregorian	Ejm	EEE, h:mm a
+es-419	gregorian	EEEEjm	EEEE, h:mm a
+es-419	gregorian	yMMMMdjmz	d 'de' MMMM 'de' y 'a' 'las' h:mm a z
+es-419	gregorian	jj	h a
+es-419	gregorian	jjmm	h:mm a
+es-419	gregorian	J	hh
+es-419	gregorian	Jm	hh:mm
+es-419	gregorian	C	h a
+es-419	gregorian	Cm	h:mm a
+es-419	gregorian	CCCm	h:mm aaaa
+es-419	gregorian	yyMd	d/M/yy
+es-419	gregorian	yyyyMMdd	dd/MM/yyyy
+es-419	gregorian	yMMdd	dd/MM/y
+es-419	gregorian	MMdd	d/M
+es-419	gregorian	dMMMMy	d 'de' MMMM 'de' y
+es-419	gregorian	Bhm	h:mm B
+es-419	gregorian	EBhm	EEE h:mm B
+es-419	gregorian	yD	y ├'día del año': D┤
+es-419	gregorian	hhmm	h:mm a
+es-419	gregorian	HHmm	HH:mm
+es-419	gregorian	QQQ	QQQ
+es-419	gregorian	yyyy	yyyy
+es-419	gregorian	yMMMMEEEEdHHmmss	EEEE, d 'de' MMMM 'de' y, HH:mm:ss
+es-419	gregorian	Ehm	EEE, h:mm a
+es-419	gregorian	EHm	EEE, HH:mm
+es-419	gregorian	yQQQQQ	QQQQQ 'de' y
+es-419	gregorian	MMMMM	LLLLL
+es-419	gregorian	GGGGyMd	d/M/y GGGG
+es-419	gregorian	yMMMMdE	EEE, d 'de' MMMM 'de' y
+es-419	gregorian	dd	dd
+es-419	gregorian	MM	LL
+es-419	gregorian	LLL	LLL
+es-419	gregorian	LLLL	LLLL
+es-419	gregorian	ccc	ccc
+es-419	gregorian	cccc	cccc
+es-419	gregorian	yMMMMccccd	EEEE, d 'de' MMMM 'de' y
+es-419	gregorian	jmmss	h:mm:ss a
+es-MX	gregorian	y	y
+es-MX	gregorian	yM	M/y
+es-MX	gregorian	yMd	d/M/y
+es-MX	gregorian	yMMM	MMM y
+es-MX	gregorian	yMMMd	d MMM y
+es-MX	gregorian	yMMMEd	EEE, d 'de' MMM 'de' y
+es-MX	gregorian	yMMMM	MMMM 'de' y
+es-MX	gregorian	yMMMMd	d 'de' MMMM 'de' y
+es-MX	gregorian	yMMMMEEEEd	EEEE, d 'de' MMMM 'de' y
+es-MX	gregorian	yMEd	EEE, d/M/y
+es-MX	gregorian	yQ	QQQ y
+es-MX	gregorian	yQQQ	QQQ y
+es-MX	gregorian	yQQQQ	QQQQ 'de' y
+es-MX	gregorian	M	L
+es-MX	gregorian	MMM	LLL
+es-MX	gregorian	MMMM	LLLL
+es-MX	gregorian	Md	d/M
+es-MX	gregorian	MEd	EEE, d/M
+es-MX	gregorian	MMMd	d MMM
+es-MX	gregorian	MMMEd	EEE d 'de' MMM
+es-MX	gregorian	MMMMd	d 'de' MMMM
+es-MX	gregorian	MMMMEEEEd	EEEE, d 'de' MMMM
+es-MX	gregorian	d	d
+es-MX	gregorian	E	ccc
+es-MX	gregorian	EEEE	cccc
+es-MX	gregorian	Ed	EEE d
+es-MX	gregorian	Gy	y G
+es-MX	gregorian	GyMMM	MMM y G
+es-MX	gregorian	GyMMMd	d MMM y G
+es-MX	gregorian	GyMMMEd	EEE, d MMM y G
+es-MX	gregorian	yw	
+es-MX	gregorian	MMMMW	
+es-MX	gregorian	j	h a
+es-MX	gregorian	jm	h:mm a
+es-MX	gregorian	jms	h:mm:ss a
+es-MX	gregorian	H	HH
+es-MX	gregorian	Hm	HH:mm
+es-MX	gregorian	Hms	HH:mm:ss
+es-MX	gregorian	h	h a
+es-MX	gregorian	hm	h:mm a
+es-MX	gregorian	hms	h:mm:ss a
+es-MX	gregorian	ms	mm:ss
+es-MX	gregorian	jmz	h:mm a z
+es-MX	gregorian	jmv	h:mm a v
+es-MX	gregorian	Hmz	HH:mm z
+es-MX	gregorian	hmsz	h:mm:ss a z
+es-MX	gregorian	jmsSSS	h:mm:ss.SSS a
+es-MX	gregorian	yMdjm	d/M/y, h:mm a
+es-MX	gregorian	yMMMdjm	d MMM y, h:mm a
+es-MX	gregorian	yMMMMEEEEdjms	EEEE, d 'de' MMMM 'de' y, h:mm:ss a
+es-MX	gregorian	MMMdjm	d MMM, h:mm a
+es-MX	gregorian	Ejm	EEE h:mm a
+es-MX	gregorian	EEEEjm	EEEE h:mm a
+es-MX	gregorian	yMMMMdjmz	d 'de' MMMM 'de' y 'a' 'las' h:mm a z
+es-MX	gregorian	jj	h a
+es-MX	gregorian	jjmm	h:mm a
+es-MX	gregorian	J	hh
+es-MX	gregorian	Jm	hh:mm
+es-MX	gregorian	C	h a
+es-MX	gregorian	Cm	h:mm a
+es-MX	gregorian	CCCm	h:mm aaaa
+es-MX	gregorian	yyMd	d/M/yy
+es-MX	gregorian	yyyyMMdd	dd/MM/yyyy
+es-MX	gregorian	yMMdd	dd/MM/y
+es-MX	gregorian	MMdd	dd/MM
+es-MX	gregorian	dMMMMy	d 'de' MMMM 'de' y
+es-MX	gregorian	Bhm	h:mm B
+es-MX	gregorian	EBhm	EEE h:mm B
+es-MX	gregorian	yD	y ├'día del año': D┤
+es-MX	gregorian	hhmm	h:mm a
+es-MX	gregorian	HHmm	HH:mm
+es-MX	gregorian	QQQ	QQQ
+es-MX	gregorian	yyyy	yyyy
+es-MX	gregorian	yMMMMEEEEdHHmmss	EEEE, d 'de' MMMM 'de' y, HH:mm:ss
+es-MX	gregorian	Ehm	EEE h:mm a
+es-MX	gregorian	EHm	EEE HH:mm
+es-MX	gregorian	yQQQQQ	QQQQQ y
+es-MX	gregorian	MMMMM	LLLLL
+es-MX	gregorian	GGGGyMd	d/M/y GGGG
+es-MX	gregorian	yMMMMdE	EEE, d 'de' MMMM 'de' y
+es-MX	gregorian	dd	dd
+es-MX	gregorian	MM	LL
+es-MX	gregorian	LLL	LLL
+es-MX	gregorian	LLLL	LLLL
+es-MX	gregorian	ccc	ccc
+es-MX	gregorian	cccc	cccc
+es-MX	gregorian	yMMMMccccd	EEEE, d 'de' MMMM 'de' y
+es-MX	gregorian	jmmss	h:mm:ss a
+es-PY	gregorian	y	y
+es-PY	gregorian	yM	M/y
+es-PY	gregorian	yMd	d/M/y
+es-PY	gregorian	yMMM	MMM y
+es-PY	gregorian	yMMMd	d MMM y
+es-PY	gregorian	yMMMEd	EEE, d MMM y
+es-PY	gregorian	yMMMM	MMMM 'de' y
+es-PY	gregorian	yMMMMd	d 'de' MMMM 'de' y
+es-PY	gregorian	yMMMMEEEEd	EEEE, d 'de' MMMM 'de' y
+es-PY	gregorian	yMEd	EEE d/M/y
+es-PY	gregorian	yQ	QQQ 'de' y
+es-PY	gregorian	yQQQ	QQQ 'de' y
+es-PY	gregorian	yQQQQ	QQQQ 'de' y
+es-PY	gregorian	M	L
+es-PY	gregorian	MMM	LLL
+es-PY	gregorian	MMMM	LLLL
+es-PY	gregorian	Md	d/M
+es-PY	gregorian	MEd	EEE, d/M
+es-PY	gregorian	MMMd	d MMM
+es-PY	gregorian	MMMEd	EEE, d MMM
+es-PY	gregorian	MMMMd	d 'de' MMMM
+es-PY	gregorian	MMMMEEEEd	EEEE, d 'de' MMMM
+es-PY	gregorian	d	d
+es-PY	gregorian	E	ccc
+es-PY	gregorian	EEEE	cccc
+es-PY	gregorian	Ed	EEE d
+es-PY	gregorian	Gy	y G
+es-PY	gregorian	GyMMM	MMM y G
+es-PY	gregorian	GyMMMd	d 'de' MMM 'de' y G
+es-PY	gregorian	GyMMMEd	EEE, d MMM y G
+es-PY	gregorian	yw	
+es-PY	gregorian	MMMMW	
+es-PY	gregorian	j	HH
+es-PY	gregorian	jm	HH:mm
+es-PY	gregorian	jms	HH:mm:ss
+es-PY	gregorian	H	HH
+es-PY	gregorian	Hm	HH:mm
+es-PY	gregorian	Hms	HH:mm:ss
+es-PY	gregorian	h	h a
+es-PY	gregorian	hm	h:mm a
+es-PY	gregorian	hms	h:mm:ss a
+es-PY	gregorian	ms	mm:ss
+es-PY	gregorian	jmz	HH:mm z
+es-PY	gregorian	jmv	HH:mm v
+es-PY	gregorian	Hmz	HH:mm z
+es-PY	gregorian	hmsz	h:mm:ss a z
+es-PY	gregorian	jmsSSS	HH:mm:ss,SSS
+es-PY	gregorian	yMdjm	d/M/y, HH:mm
+es-PY	gregorian	yMMMdjm	d MMM y, HH:mm
+es-PY	gregorian	yMMMMEEEEdjms	EEEE, d 'de' MMMM 'de' y, HH:mm:ss
+es-PY	gregorian	MMMdjm	d MMM, HH:mm
+es-PY	gregorian	Ejm	EEE, HH:mm
+es-PY	gregorian	EEEEjm	EEEE, HH:mm
+es-PY	gregorian	yMMMMdjmz	d 'de' MMMM 'de' y 'a' 'las' HH:mm z
+es-PY	gregorian	jj	HH
+es-PY	gregorian	jjmm	HH:mm
+es-PY	gregorian	J	HH
+es-PY	gregorian	Jm	HH:mm
+es-PY	gregorian	C	HH
+es-PY	gregorian	Cm	HH:mm
+es-PY	gregorian	CCCm	HH:mm
+es-PY	gregorian	yyMd	d/M/yy
+es-PY	gregorian	yyyyMMdd	dd/MM/yyyy
+es-PY	gregorian	yMMdd	dd/MM/y
+es-PY	gregorian	MMdd	d/M
+es-PY	gregorian	dMMMMy	d 'de' MMMM 'de' y
+es-PY	gregorian	Bhm	h:mm B
+es-PY	gregorian	EBhm	EEE h:mm B
+es-PY	gregorian	yD	y ├'día del año': D┤
+es-PY	gregorian	hhmm	h:mm a
+es-PY	gregorian	HHmm	HH:mm
+es-PY	gregorian	QQQ	QQQ
+es-PY	gregorian	yyyy	yyyy
+es-PY	gregorian	yMMMMEEEEdHHmmss	EEEE, d 'de' MMMM 'de' y, HH:mm:ss
+es-PY	gregorian	Ehm	EEE, h:mm a
+es-PY	gregorian	EHm	EEE, HH:mm
+es-PY	gregorian	yQQQQQ	QQQQQ 'de' y
+es-PY	gregorian	MMMMM	LLLLL
+es-PY	gregorian	GGGGyMd	d/M/y GGGG
+es-PY	gregorian	yMMMMdE	EEE, d 'de' MMMM 'de' y
+es-PY	gregorian	dd	dd
+es-PY	gregorian	MM	LL
+es-PY	gregorian	LLL	LLL
+es-PY	gregorian	LLLL	LLLL
+es-PY	gregorian	ccc	ccc
+es-PY	gregorian	cccc	cccc
+es-PY	gregorian	yMMMMccccd	EEEE, d 'de' MMMM 'de' y
+es-PY	gregorian	jmmss	HH:mm:ss
+fa	gregorian	y	y
+fa	gregorian	yM	y/M
+fa	gregorian	yMd	y/M/d
+fa	gregorian	yMMM	MMM y
+fa	gregorian	yMMMd	d MMM y
+fa	gregorian	yMMMEd	EEE d MMM y
+fa	gregorian	yMMMM	MMMM y
+fa	gregorian	yMMMMd	d MMMM y
+fa	gregorian	yMMMMEEEEd	EEEE d MMMM y
+fa	gregorian	yMEd	EEE y/M/d
+fa	gregorian	yQ	QQQQ y
+fa	gregorian	yQQQ	QQQQ y
+fa	gregorian	yQQQQ	QQQQ y
+fa	gregorian	M	L
+fa	gregorian	MMM	LLL
+fa	gregorian	MMMM	LLLL
+fa	gregorian	Md	M/d
+fa	gregorian	MEd	EEE M/d
+fa	gregorian	MMMd	d LLL
+fa	gregorian	MMMEd	EEE d LLL
+fa	gregorian	MMMMd	d LLLL
+fa	gregorian	MMMMEEEEd	EEEE d LLLL
+fa	gregorian	d	d
+fa	gregorian	E	ccc
+fa	gregorian	EEEE	cccc
+fa	gregorian	Ed	EEE d
+fa	gregorian	Gy	y G
+fa	gregorian	GyMMM	MMM y G
+fa	gregorian	GyMMMd	d MMM y G
+fa	gregorian	GyMMMEd	EEE d MMM y G
+fa	gregorian	yw	
+fa	gregorian	MMMMW	
+fa	gregorian	j	H
+fa	gregorian	jm	H:mm
+fa	gregorian	jms	H:mm:ss
+fa	gregorian	H	H
+fa	gregorian	Hm	H:mm
+fa	gregorian	Hms	H:mm:ss
+fa	gregorian	h	h a
+fa	gregorian	hm	h:mm a
+fa	gregorian	hms	h:mm:ss a
+fa	gregorian	ms	m:ss
+fa	gregorian	jmz	H:mm z
+fa	gregorian	jmv	H:mm v
+fa	gregorian	Hmz	H:mm z
+fa	gregorian	hmsz	h:mm:ss a z
+fa	gregorian	jmsSSS	H:mm:ss٫SSS
+fa	gregorian	yMdjm	y/M/d, H:mm
+fa	gregorian	yMMMdjm	d MMM y، H:mm
+fa	gregorian	yMMMMEEEEdjms	EEEE d MMMM y ساعت H:mm:ss
+fa	gregorian	MMMdjm	d LLL، H:mm
+fa	gregorian	Ejm	EEE H:mm
+fa	gregorian	EEEEjm	EEEE H:mm
+fa	gregorian	yMMMMdjmz	d MMMM y ساعت H:mm z
+fa	gregorian	jj	H
+fa	gregorian	jjmm	H:mm
+fa	gregorian	J	H
+fa	gregorian	Jm	H:mm
+fa	gregorian	C	h B
+fa	gregorian	Cm	h:mm B
+fa	gregorian	CCCm	h:mm BBBB
+fa	gregorian	yyMd	yy/M/d
+fa	gregorian	yyyyMMdd	yyyy/MM/dd
+fa	gregorian	yMMdd	y/MM/dd
+fa	gregorian	MMdd	MM/dd
+fa	gregorian	dMMMMy	d MMMM y
+fa	gregorian	Bhm	h:mm B
+fa	gregorian	EBhm	EEE h:mm B
+fa	gregorian	yD	y ├'روز سال': D┤
+fa	gregorian	hhmm	h:mm a
+fa	gregorian	HHmm	H:mm
+fa	gregorian	QQQ	QQQ
+fa	gregorian	yyyy	yyyy
+fa	gregorian	yMMMMEEEEdHHmmss	EEEE d MMMM y ساعت H:mm:ss
+fa	gregorian	Ehm	EEE h:mm a
+fa	gregorian	EHm	EEE H:mm
+fa	gregorian	yQQQQQ	QQQQQ y
+fa	gregorian	MMMMM	LLLLL
+fa	gregorian	GGGGyMd	y/M/d GGGG
+fa	gregorian	yMMMMdE	EEE، d MMMM y
+fa	gregorian	dd	dd
+fa	gregorian	MM	LL
+fa	gregorian	LLL	LLL
+fa	gregorian	LLLL	LLLL
+fa	gregorian	ccc	ccc
+fa	gregorian	cccc	cccc
+fa	gregorian	yMMMMccccd	EEEE d MMMM y
+fa	gregorian	jmmss	H:mm:ss
+fr	gregorian	y	y
+fr	gregorian	yM	MM/y
+fr	gregorian	yMd	dd/MM/y
+fr	gregorian	yMMM	MMM y
+fr	gregorian	yMMMd	d MMM y
+fr	gregorian	yMMMEd	EEE d MMM y
+fr	gregorian	yMMMM	MMMM y
+fr	gregorian	yMMMMd	d MMMM y
+fr	gregorian	yMMMMEEEEd	EEEE d MMMM y
+fr	gregorian	yMEd	EEE dd/MM/y
+fr	gregorian	yQ	QQQ y
+fr	gregorian	yQQQ	QQQ y
+fr	gregorian	yQQQQ	QQQQ y
+fr	gregorian	M	L
+fr	gregorian	MMM	LLL
+fr	gregorian	MMMM	LLLL
+fr	gregorian	Md	dd/MM
+fr	gregorian	MEd	EEE dd/MM
+fr	gregorian	MMMd	d MMM
+fr	gregorian	MMMEd	EEE d MMM
+fr	gregorian	MMMMd	d MMMM
+fr	gregorian	MMMMEEEEd	EEEE d MMMM
+fr	gregorian	d	d
+fr	gregorian	E	EEE
+fr	gregorian	EEEE	EEEE
+fr	gregorian	Ed	EEE d
+fr	gregorian	Gy	y G
+fr	gregorian	GyMMM	MMM y G
+fr	gregorian	GyMMMd	d MMM y G
+fr	gregorian	GyMMMEd	EEE d MMM y G
+fr	gregorian	yw	
+fr	gregorian	MMMMW	
+fr	gregorian	j	HH
+fr	gregorian	jm	HH:mm
+fr	gregorian	jms	HH:mm:ss
+fr	gregorian	H	HH
+fr	gregorian	Hm	HH:mm
+fr	gregorian	Hms	HH:mm:ss
+fr	gregorian	h	h a
+fr	gregorian	hm	h:mm a
+fr	gregorian	hms	h:mm:ss a
+fr	gregorian	ms	mm:ss
+fr	gregorian	jmz	HH:mm z
+fr	gregorian	jmv	HH:mm v
+fr	gregorian	Hmz	HH:mm z
+fr	gregorian	hmsz	h:mm:ss a z
+fr	gregorian	jmsSSS	HH:mm:ss,SSS
+fr	gregorian	yMdjm	dd/MM/y HH:mm
+fr	gregorian	yMMMdjm	d MMM y, HH:mm
+fr	gregorian	yMMMMEEEEdjms	EEEE d MMMM y 'à' HH:mm:ss
+fr	gregorian	MMMdjm	d MMM, HH:mm
+fr	gregorian	Ejm	EEE HH:mm
+fr	gregorian	EEEEjm	EEEE HH:mm
+fr	gregorian	yMMMMdjmz	d MMMM y 'à' HH:mm z
+fr	gregorian	jj	HH
+fr	gregorian	jjmm	HH:mm
+fr	gregorian	J	HH
+fr	gregorian	Jm	HH:mm
+fr	gregorian	C	HH
+fr	gregorian	Cm	HH:mm
+fr	gregorian	CCCm	HH:mm
+fr	gregorian	yyMd	dd/MM/yy
+fr	gregorian	yyyyMMdd	dd/MM/yyyy
+fr	gregorian	yMMdd	dd/MM/y
+fr	gregorian	MMdd	dd/MM
+fr	gregorian	dMMMMy	d MMMM y
+fr	gregorian	Bhm	h:mm B
+fr	gregorian	EBhm	EEE h:mm B
+fr	gregorian	yD	y ├'jour (année)': D┤
+fr	gregorian	hhmm	h:mm a
+fr	gregorian	HHmm	HH:mm
+fr	gregorian	QQQ	QQQ
+fr	gregorian	yyyy	yyyy
+fr	gregorian	yMMMMEEEEdHHmmss	EEEE d MMMM y 'à' HH:mm:ss
+fr	gregorian	Ehm	EEE h:mm a
+fr	gregorian	EHm	EEE HH:mm
+fr	gregorian	yQQQQQ	QQQQQ y
+fr	gregorian	MMMMM	LLLLL
+fr	gregorian	GGGGyMd	dd/MM/y GGGG
+fr	gregorian	yMMMMdE	EEE d MMMM y
+fr	gregorian	dd	dd
+fr	gregorian	MM	LL
+fr	gregorian	LLL	LLL
+fr	gregorian	LLLL	LLLL
+fr	gregorian	ccc	EEE
+fr	gregorian	cccc	EEEE
+fr	gregorian	yMMMMccccd	EEEE d MMMM y
+fr	gregorian	jmmss	HH:mm:ss
+fr-CA	gregorian	y	y
+fr-CA	gregorian	yM	y-MM
+fr-CA	gregorian	yMd	y-MM-dd
+fr-CA	gregorian	yMMM	MMM y
+fr-CA	gregorian	yMMMd	d MMM y
+fr-CA	gregorian	yMMMEd	EEE d MMM y
+fr-CA	gregorian	yMMMM	MMMM y
+fr-CA	gregorian	yMMMMd	d MMMM y
+fr-CA	gregorian	yMMMMEEEEd	EEEE d MMMM y
+fr-CA	gregorian	yMEd	EEE y-MM-dd
+fr-CA	gregorian	yQ	QQQ y
+fr-CA	gregorian	yQQQ	QQQ y
+fr-CA	gregorian	yQQQQ	QQQQ y
+fr-CA	gregorian	M	L
+fr-CA	gregorian	MMM	LLL
+fr-CA	gregorian	MMMM	LLLL
+fr-CA	gregorian	Md	MM-dd
+fr-CA	gregorian	MEd	EEE MM-dd
+fr-CA	gregorian	MMMd	d MMM
+fr-CA	gregorian	MMMEd	EEE d MMM
+fr-CA	gregorian	MMMMd	d MMMM
+fr-CA	gregorian	MMMMEEEEd	EEEE d MMMM
+fr-CA	gregorian	d	d
+fr-CA	gregorian	E	EEE
+fr-CA	gregorian	EEEE	EEEE
+fr-CA	gregorian	Ed	EEE d
+fr-CA	gregorian	Gy	y G
+fr-CA	gregorian	GyMMM	MMM y G
+fr-CA	gregorian	GyMMMd	d MMM y G
+fr-CA	gregorian	GyMMMEd	EEE d MMM y G
+fr-CA	gregorian	yw	
+fr-CA	gregorian	MMMMW	
+fr-CA	gregorian	j	HH
+fr-CA	gregorian	jm	HH 'h' mm
+fr-CA	gregorian	jms	HH 'h' mm 'min' ss 's'
+fr-CA	gregorian	H	HH
+fr-CA	gregorian	Hm	HH 'h' mm
+fr-CA	gregorian	Hms	HH 'h' mm 'min' ss 's'
+fr-CA	gregorian	h	h 'h' a
+fr-CA	gregorian	hm	h 'h' mm a
+fr-CA	gregorian	hms	h 'h' mm 'min' ss 's' a
+fr-CA	gregorian	ms	mm 'min' ss 's'
+fr-CA	gregorian	jmz	HH 'h' mm z
+fr-CA	gregorian	jmv	HH 'h' mm v
+fr-CA	gregorian	Hmz	HH 'h' mm z
+fr-CA	gregorian	hmsz	h 'h' mm 'min' ss 's' a z
+fr-CA	gregorian	jmsSSS	HH 'h' mm 'min' ss,SSS 's'
+fr-CA	gregorian	yMdjm	y-MM-dd HH 'h' mm
+fr-CA	gregorian	yMMMdjm	d MMM y, HH 'h' mm
+fr-CA	gregorian	yMMMMEEEEdjms	EEEE d MMMM y 'à' HH 'h' mm 'min' ss 's'
+fr-CA	gregorian	MMMdjm	d MMM, HH 'h' mm
+fr-CA	gregorian	Ejm	EEE HH 'h' mm
+fr-CA	gregorian	EEEEjm	EEEE HH 'h' mm
+fr-CA	gregorian	yMMMMdjmz	d MMMM y 'à' HH 'h' mm z
+fr-CA	gregorian	jj	HH
+fr-CA	gregorian	jjmm	HH 'h' mm
+fr-CA	gregorian	J	HH
+fr-CA	gregorian	Jm	HH 'h' mm
+fr-CA	gregorian	C	HH
+fr-CA	gregorian	Cm	HH 'h' mm
+fr-CA	gregorian	CCCm	HH 'h' mm
+fr-CA	gregorian	yyMd	yy-MM-dd
+fr-CA	gregorian	yyyyMMdd	yyyy-MM-dd
+fr-CA	gregorian	yMMdd	y-MM-dd
+fr-CA	gregorian	MMdd	MM-dd
+fr-CA	gregorian	dMMMMy	d MMMM y
+fr-CA	gregorian	Bhm	h 'h' mm B
+fr-CA	gregorian	EBhm	EEE h 'h' mm B
+fr-CA	gregorian	yD	y ├'jour de l’année': D┤
+fr-CA	gregorian	hhmm	h 'h' mm a
+fr-CA	gregorian	HHmm	HH 'h' mm
+fr-CA	gregorian	QQQ	QQQ
+fr-CA	gregorian	yyyy	yyyy
+fr-CA	gregorian	yMMMMEEEEdHHmmss	EEEE d MMMM y 'à' HH 'h' mm 'min' ss 's'
+fr-CA	gregorian	Ehm	EEE h 'h' mm a
+fr-CA	gregorian	EHm	EEE HH 'h' mm
+fr-CA	gregorian	yQQQQQ	QQQQQ y
+fr-CA	gregorian	MMMMM	LLLLL
+fr-CA	gregorian	GGGGyMd	y-MM-dd GGGG
+fr-CA	gregorian	yMMMMdE	EEE d MMMM y
+fr-CA	gregorian	dd	dd
+fr-CA	gregorian	MM	LL
+fr-CA	gregorian	LLL	LLL
+fr-CA	gregorian	LLLL	LLLL
+fr-CA	gregorian	ccc	EEE
+fr-CA	gregorian	cccc	EEEE
+fr-CA	gregorian	yMMMMccccd	EEEE d MMMM y
+fr-CA	gregorian	jmmss	HH 'h' mm 'min' ss 's'
+fr-ML	gregorian	y	y
+fr-ML	gregorian	yM	MM/y
+fr-ML	gregorian	yMd	dd/MM/y
+fr-ML	gregorian	yMMM	MMM y
+fr-ML	gregorian	yMMMd	d MMM y
+fr-ML	gregorian	yMMMEd	EEE d MMM y
+fr-ML	gregorian	yMMMM	MMMM y
+fr-ML	gregorian	yMMMMd	d MMMM y
+fr-ML	gregorian	yMMMMEEEEd	EEEE d MMMM y
+fr-ML	gregorian	yMEd	EEE dd/MM/y
+fr-ML	gregorian	yQ	QQQ y
+fr-ML	gregorian	yQQQ	QQQ y
+fr-ML	gregorian	yQQQQ	QQQQ y
+fr-ML	gregorian	M	L
+fr-ML	gregorian	MMM	LLL
+fr-ML	gregorian	MMMM	LLLL
+fr-ML	gregorian	Md	dd/MM
+fr-ML	gregorian	MEd	EEE dd/MM
+fr-ML	gregorian	MMMd	d MMM
+fr-ML	gregorian	MMMEd	EEE d MMM
+fr-ML	gregorian	MMMMd	d MMMM
+fr-ML	gregorian	MMMMEEEEd	EEEE d MMMM
+fr-ML	gregorian	d	d
+fr-ML	gregorian	E	EEE
+fr-ML	gregorian	EEEE	EEEE
+fr-ML	gregorian	Ed	EEE d
+fr-ML	gregorian	Gy	y G
+fr-ML	gregorian	GyMMM	MMM y G
+fr-ML	gregorian	GyMMMd	d MMM y G
+fr-ML	gregorian	GyMMMEd	EEE d MMM y G
+fr-ML	gregorian	yw	
+fr-ML	gregorian	MMMMW	
+fr-ML	gregorian	j	HH
+fr-ML	gregorian	jm	HH:mm
+fr-ML	gregorian	jms	HH:mm:ss
+fr-ML	gregorian	H	HH
+fr-ML	gregorian	Hm	HH:mm
+fr-ML	gregorian	Hms	HH:mm:ss
+fr-ML	gregorian	h	h a
+fr-ML	gregorian	hm	h:mm a
+fr-ML	gregorian	hms	h:mm:ss a
+fr-ML	gregorian	ms	mm:ss
+fr-ML	gregorian	jmz	HH:mm z
+fr-ML	gregorian	jmv	HH:mm v
+fr-ML	gregorian	Hmz	HH:mm z
+fr-ML	gregorian	hmsz	h:mm:ss a z
+fr-ML	gregorian	jmsSSS	HH:mm:ss,SSS
+fr-ML	gregorian	yMdjm	dd/MM/y HH:mm
+fr-ML	gregorian	yMMMdjm	d MMM y, HH:mm
+fr-ML	gregorian	yMMMMEEEEdjms	EEEE d MMMM y 'à' HH:mm:ss
+fr-ML	gregorian	MMMdjm	d MMM, HH:mm
+fr-ML	gregorian	Ejm	EEE HH:mm
+fr-ML	gregorian	EEEEjm	EEEE HH:mm
+fr-ML	gregorian	yMMMMdjmz	d MMMM y 'à' HH:mm z
+fr-ML	gregorian	jj	HH
+fr-ML	gregorian	jjmm	HH:mm
+fr-ML	gregorian	J	HH
+fr-ML	gregorian	Jm	HH:mm
+fr-ML	gregorian	C	HH
+fr-ML	gregorian	Cm	HH:mm
+fr-ML	gregorian	CCCm	HH:mm
+fr-ML	gregorian	yyMd	dd/MM/yy
+fr-ML	gregorian	yyyyMMdd	dd/MM/yyyy
+fr-ML	gregorian	yMMdd	dd/MM/y
+fr-ML	gregorian	MMdd	dd/MM
+fr-ML	gregorian	dMMMMy	d MMMM y
+fr-ML	gregorian	Bhm	h:mm B
+fr-ML	gregorian	EBhm	EEE h:mm B
+fr-ML	gregorian	yD	y ├'jour (année)': D┤
+fr-ML	gregorian	hhmm	h:mm a
+fr-ML	gregorian	HHmm	HH:mm
+fr-ML	gregorian	QQQ	QQQ
+fr-ML	gregorian	yyyy	yyyy
+fr-ML	gregorian	yMMMMEEEEdHHmmss	EEEE d MMMM y 'à' HH:mm:ss
+fr-ML	gregorian	Ehm	EEE h:mm a
+fr-ML	gregorian	EHm	EEE HH:mm
+fr-ML	gregorian	yQQQQQ	QQQQQ y
+fr-ML	gregorian	MMMMM	LLLLL
+fr-ML	gregorian	GGGGyMd	dd/MM/y GGGG
+fr-ML	gregorian	yMMMMdE	EEE d MMMM y
+fr-ML	gregorian	dd	dd
+fr-ML	gregorian	MM	LL
+fr-ML	gregorian	LLL	LLL
+fr-ML	gregorian	LLLL	LLLL
+fr-ML	gregorian	ccc	EEE
+fr-ML	gregorian	cccc	EEEE
+fr-ML	gregorian	yMMMMccccd	EEEE d MMMM y
+fr-ML	gregorian	jmmss	HH:mm:ss
+haw	gregorian	y	y
+haw	gregorian	yM	M/y
+haw	gregorian	yMd	d/M/y
+haw	gregorian	yMMM	MMM y
+haw	gregorian	yMMMd	d MMM y
+haw	gregorian	yMMMEd	EEE, d MMM y
+haw	gregorian	yMMMM	y MMMM
+haw	gregorian	yMMMMd	d MMMM y
+haw	gregorian	yMMMMEEEEd	EEEE, d MMMM y
+haw	gregorian	yMEd	EEE, d/M/y
+haw	gregorian	yQ	y QQQ
+haw	gregorian	yQQQ	y QQQ
+haw	gregorian	yQQQQ	y QQQQ
+haw	gregorian	M	L
+haw	gregorian	MMM	LLL
+haw	gregorian	MMMM	LLLL
+haw	gregorian	Md	d/M
+haw	gregorian	MEd	EEE, d/M
+haw	gregorian	MMMd	d MMM
+haw	gregorian	MMMEd	EEE, d MMM
+haw	gregorian	MMMMd	MMMM d
+haw	gregorian	MMMMEEEEd	MMMM d, EEEE
+haw	gregorian	d	d
+haw	gregorian	E	ccc
+haw	gregorian	EEEE	cccc
+haw	gregorian	Ed	EEE d
+haw	gregorian	Gy	y G
+haw	gregorian	GyMMM	MMM y G
+haw	gregorian	GyMMMd	d MMM y G
+haw	gregorian	GyMMMEd	EEE, d MMM y G
+haw	gregorian	yw	
+haw	gregorian	MMMMW	
+haw	gregorian	j	h a
+haw	gregorian	jm	h:mm a
+haw	gregorian	jms	h:mm:ss a
+haw	gregorian	H	HH
+haw	gregorian	Hm	HH:mm
+haw	gregorian	Hms	HH:mm:ss
+haw	gregorian	h	h a
+haw	gregorian	hm	h:mm a
+haw	gregorian	hms	h:mm:ss a
+haw	gregorian	ms	mm:ss
+haw	gregorian	jmz	h:mm a z
+haw	gregorian	jmv	h:mm a v
+haw	gregorian	Hmz	HH:mm z
+haw	gregorian	hmsz	h:mm:ss a z
+haw	gregorian	jmsSSS	h:mm:ss.SSS a
+haw	gregorian	yMdjm	d/M/y h:mm a
+haw	gregorian	yMMMdjm	d MMM y h:mm a
+haw	gregorian	yMMMMEEEEdjms	EEEE, d MMMM y h:mm:ss a
+haw	gregorian	MMMdjm	d MMM h:mm a
+haw	gregorian	Ejm	EEE h:mm a
+haw	gregorian	EEEEjm	EEEE h:mm a
+haw	gregorian	yMMMMdjmz	d MMMM y h:mm a z
+haw	gregorian	jj	h a
+haw	gregorian	jjmm	h:mm a
+haw	gregorian	J	hh
+haw	gregorian	Jm	hh:mm
+haw	gregorian	C	h a
+haw	gregorian	Cm	h:mm a
+haw	gregorian	CCCm	h:mm aaaa
+haw	gregorian	yyMd	d/M/yy
+haw	gregorian	yyyyMMdd	dd/MM/yyyy
+haw	gregorian	yMMdd	dd/MM/y
+haw	gregorian	MMdd	dd/MM
+haw	gregorian	dMMMMy	d MMMM y
+haw	gregorian	Bhm	h:mm B
+haw	gregorian	EBhm	EEE h:mm B
+haw	gregorian	yD	y ├'Day Of Year': D┤
+haw	gregorian	hhmm	h:mm a
+haw	gregorian	HHmm	HH:mm
+haw	gregorian	QQQ	QQQ
+haw	gregorian	yyyy	yyyy
+haw	gregorian	yMMMMEEEEdHHmmss	EEEE, d MMMM y HH:mm:ss
+haw	gregorian	Ehm	EEE h:mm a
+haw	gregorian	EHm	EEE HH:mm
+haw	gregorian	yQQQQQ	y QQQQQ
+haw	gregorian	MMMMM	LLLLL
+haw	gregorian	GGGGyMd	GGGG y-MM-dd
+haw	gregorian	yMMMMdE	EEE, d MMMM y
+haw	gregorian	dd	dd
+haw	gregorian	MM	LL
+haw	gregorian	LLL	LLL
+haw	gregorian	LLLL	LLLL
+haw	gregorian	ccc	ccc
+haw	gregorian	cccc	cccc
+haw	gregorian	yMMMMccccd	EEEE, d MMMM y
+haw	gregorian	jmmss	h:mm:ss a
+he	gregorian	y	y
+he	gregorian	yM	M.y
+he	gregorian	yMd	d.M.y
+he	gregorian	yMMM	MMM y
+he	gregorian	yMMMd	d בMMM y
+he	gregorian	yMMMEd	EEE, d בMMM y
+he	gregorian	yMMMM	MMMM y
+he	gregorian	yMMMMd	d בMMMM y
+he	gregorian	yMMMMEEEEd	EEEE, d בMMMM y
+he	gregorian	yMEd	EEE, d.M.y
+he	gregorian	yQ	QQQ y
+he	gregorian	yQQQ	QQQ y
+he	gregorian	yQQQQ	QQQQ y
+he	gregorian	M	L
+he	gregorian	MMM	LLL
+he	gregorian	MMMM	LLLL
+he	gregorian	Md	d.M
+he	gregorian	MEd	EEE, d.M
+he	gregorian	MMMd	d בMMM
+he	gregorian	MMMEd	EEE, d בMMM
+he	gregorian	MMMMd	d בMMMM
+he	gregorian	MMMMEEEEd	EEEE, d בMMMM
+he	gregorian	d	d
+he	gregorian	E	ccc
+he	gregorian	EEEE	cccc
+he	gregorian	Ed	EEE ה-d
+he	gregorian	Gy	y G
+he	gregorian	GyMMM	MMM y G
+he	gregorian	GyMMMd	d בMMM y G
+he	gregorian	GyMMMEd	EEE, d בMMM y G
+he	gregorian	yw	
+he	gregorian	MMMMW	
+he	gregorian	j	H
+he	gregorian	jm	H:mm
+he	gregorian	jms	H:mm:ss
+he	gregorian	H	H
+he	gregorian	Hm	H:mm
+he	gregorian	Hms	H:mm:ss
+he	gregorian	h	‏h a
+he	gregorian	hm	h:mm a
+he	gregorian	hms	h:mm:ss a
+he	gregorian	ms	mm:ss
+he	gregorian	jmz	HH:mm z
+he	gregorian	jmv	HH:mm v
+he	gregorian	Hmz	HH:mm z
+he	gregorian	hmsz	h:mm:ss a z
+he	gregorian	jmsSSS	H:mm:ss.SSS
+he	gregorian	yMdjm	d.M.y, H:mm
+he	gregorian	yMMMdjm	d בMMM y, H:mm
+he	gregorian	yMMMMEEEEdjms	EEEE, d בMMMM y בשעה H:mm:ss
+he	gregorian	MMMdjm	d בMMM, H:mm
+he	gregorian	Ejm	EEE H:mm
+he	gregorian	EEEEjm	EEEE H:mm
+he	gregorian	yMMMMdjmz	d בMMMM y בשעה HH:mm z
+he	gregorian	jj	H
+he	gregorian	jjmm	H:mm
+he	gregorian	J	H
+he	gregorian	Jm	H:mm
+he	gregorian	C	H
+he	gregorian	Cm	H:mm
+he	gregorian	CCCm	H:mm
+he	gregorian	yyMd	d.M.yy
+he	gregorian	yyyyMMdd	dd.MM.yyyy
+he	gregorian	yMMdd	dd.MM.y
+he	gregorian	MMdd	dd.MM
+he	gregorian	dMMMMy	d בMMMM y
+he	gregorian	Bhm	h:mm B
+he	gregorian	EBhm	EEE h:mm B
+he	gregorian	yD	y ├'יום בשנה': D┤
+he	gregorian	hhmm	h:mm a
+he	gregorian	HHmm	H:mm
+he	gregorian	QQQ	QQQ
+he	gregorian	yyyy	yyyy
+he	gregorian	yMMMMEEEEdHHmmss	EEEE, d בMMMM y בשעה H:mm:ss
+he	gregorian	Ehm	EEE h:mm a
+he	gregorian	EHm	EEE H:mm
+he	gregorian	yQQQQQ	QQQQQ y
+he	gregorian	MMMMM	LLLLL
+he	gregorian	GGGGyMd	d/M/y GGGG
+he	gregorian	yMMMMdE	EEE, d בMMMM y
+he	gregorian	dd	dd
+he	gregorian	MM	LL
+he	gregorian	LLL	LLL
+he	gregorian	LLLL	LLLL
+he	gregorian	ccc	ccc
+he	gregorian	cccc	cccc
+he	gregorian	yMMMMccccd	EEEE, d בMMMM y
+he	gregorian	jmmss	H:mm:ss
+hi	gregorian	y	y
+hi	gregorian	yM	M/y
+hi	gregorian	yMd	d/M/y
+hi	gregorian	yMMM	MMM y
+hi	gregorian	yMMMd	d MMM y
+hi	gregorian	yMMMEd	EEE, d MMM y
+hi	gregorian	yMMMM	MMMM y
+hi	gregorian	yMMMMd	d MMMM, y
+hi	gregorian	yMMMMEEEEd	EEEE, d MMMM y
+hi	gregorian	yMEd	EEE, d/M/y
+hi	gregorian	yQ	QQQ y
+hi	gregorian	yQQQ	QQQ y
+hi	gregorian	yQQQQ	QQQQ y
+hi	gregorian	M	L
+hi	gregorian	MMM	LLL
+hi	gregorian	MMMM	LLLL
+hi	gregorian	Md	d/M
+hi	gregorian	MEd	EEE, d/M
+hi	gregorian	MMMd	d MMM
+hi	gregorian	MMMEd	EEE, d MMM
+hi	gregorian	MMMMd	d MMMM
+hi	gregorian	MMMMEEEEd	EEEE, d MMMM
+hi	gregorian	d	d
+hi	gregorian	E	ccc
+hi	gregorian	EEEE	cccc
+hi	gregorian	Ed	EEE d
+hi	gregorian	Gy	y G
+hi	gregorian	GyMMM	MMM G y
+hi	gregorian	GyMMMd	d MMM y G
+hi	gregorian	GyMMMEd	EEE, d MMM y G
+hi	gregorian	yw	
+hi	gregorian	MMMMW	
+hi	gregorian	j	h a
+hi	gregorian	jm	h:mm a
+hi	gregorian	jms	h:mm:ss a
+hi	gregorian	H	HH
+hi	gregorian	Hm	HH:mm
+hi	gregorian	Hms	HH:mm:ss
+hi	gregorian	h	h a
+hi	gregorian	hm	h:mm a
+hi	gregorian	hms	h:mm:ss a
+hi	gregorian	ms	mm:ss
+hi	gregorian	jmz	h:mm a z
+hi	gregorian	jmv	h:mm a v
+hi	gregorian	Hmz	HH:mm z
+hi	gregorian	hmsz	h:mm:ss a z
+hi	gregorian	jmsSSS	h:mm:ss.SSS a
+hi	gregorian	yMdjm	d/M/y, h:mm a
+hi	gregorian	yMMMdjm	d MMM y, h:mm a
+hi	gregorian	yMMMMEEEEdjms	EEEE, d MMMM y को h:mm:ss a बजे
+hi	gregorian	MMMdjm	d MMM, h:mm a
+hi	gregorian	Ejm	EEE h:mm a
+hi	gregorian	EEEEjm	EEEE h:mm a
+hi	gregorian	yMMMMdjmz	d MMMM, y को h:mm a z बजे
+hi	gregorian	jj	h a
+hi	gregorian	jjmm	h:mm a
+hi	gregorian	J	hh
+hi	gregorian	Jm	hh:mm
+hi	gregorian	C	B h
+hi	gregorian	Cm	B h:mm
+hi	gregorian	CCCm	BBBB h:mm
+hi	gregorian	yyMd	d/M/yy
+hi	gregorian	yyyyMMdd	dd/MM/yyyy
+hi	gregorian	yMMdd	dd/MM/y
+hi	gregorian	MMdd	dd/MM
+hi	gregorian	dMMMMy	d MMMM, y
+hi	gregorian	Bhm	B h:mm
+hi	gregorian	EBhm	EEE B h:mm
+hi	gregorian	yD	y ├'वर्ष का दिन': D┤
+hi	gregorian	hhmm	h:mm a
+hi	gregorian	HHmm	HH:mm
+hi	gregorian	QQQ	QQQ
+hi	gregorian	yyyy	yyyy
+hi	gregorian	yMMMMEEEEdHHmmss	EEEE, d MMMM y को HH:mm:ss बजे
+hi	gregorian	Ehm	EEE h:mm a
+hi	gregorian	EHm	EEE HH:mm
+hi	gregorian	yQQQQQ	QQQQQ y
+hi	gregorian	MMMMM	LLLLL
+hi	gregorian	GGGGyMd	GGGG d/M/y
+hi	gregorian	yMMMMdE	EEE, d MMMM, y
+hi	gregorian	dd	dd
+hi	gregorian	MM	LL
+hi	gregorian	LLL	LLL
+hi	gregorian	LLLL	LLLL
+hi	gregorian	ccc	ccc
+hi	gregorian	cccc	cccc
+hi	gregorian	yMMMMccccd	EEEE, d MMMM y
+hi	gregorian	jmmss	h:mm:ss a
+id	gregorian	y	y
+id	gregorian	yM	M/y
+id	gregorian	yMd	d/M/y
+id	gregorian	yMMM	MMM y
+id	gregorian	yMMMd	d MMM y
+id	gregorian	yMMMEd	EEE, d MMM y
+id	gregorian	yMMMM	MMMM y
+id	gregorian	yMMMMd	d MMMM y
+id	gregorian	yMMMMEEEEd	EEEE, d MMMM y
+id	gregorian	yMEd	EEE, d/M/y
+id	gregorian	yQ	QQQ y
+id	gregorian	yQQQ	QQQ y
+id	gregorian	yQQQQ	QQQQ y
+id	gregorian	M	L
+id	gregorian	MMM	LLL
+id	gregorian	MMMM	LLLL
+id	gregorian	Md	d/M
+id	gregorian	MEd	EEE, d/M
+id	gregorian	MMMd	d MMM
+id	gregorian	MMMEd	EEE, d MMM
+id	gregorian	MMMMd	d MMMM
+id	gregorian	MMMMEEEEd	EEEE, d MMMM
+id	gregorian	d	d
+id	gregorian	E	ccc
+id	gregorian	EEEE	cccc
+id	gregorian	Ed	EEE, d
+id	gregorian	Gy	y G
+id	gregorian	GyMMM	MMM y G
+id	gregorian	GyMMMd	d MMM y G
+id	gregorian	GyMMMEd	EEE, d MMM y G
+id	gregorian	yw	
+id	gregorian	MMMMW	
+id	gregorian	j	HH
+id	gregorian	jm	HH.mm
+id	gregorian	jms	HH.mm.ss
+id	gregorian	H	HH
+id	gregorian	Hm	HH.mm
+id	gregorian	Hms	HH.mm.ss
+id	gregorian	h	h a
+id	gregorian	hm	h.mm a
+id	gregorian	hms	h.mm.ss a
+id	gregorian	ms	mm.ss
+id	gregorian	jmz	HH.mm z
+id	gregorian	jmv	HH.mm v
+id	gregorian	Hmz	HH.mm z
+id	gregorian	hmsz	h.mm.ss. a z
+id	gregorian	jmsSSS	HH.mm.ss,SSS
+id	gregorian	yMdjm	d/M/y, HH.mm
+id	gregorian	yMMMdjm	d MMM y, HH.mm
+id	gregorian	yMMMMEEEEdjms	EEEE, d MMMM y 'pukul' HH.mm.ss
+id	gregorian	MMMdjm	d MMM, HH.mm
+id	gregorian	Ejm	EEE HH.mm
+id	gregorian	EEEEjm	EEEE HH.mm
+id	gregorian	yMMMMdjmz	d MMMM y 'pukul' HH.mm z
+id	gregorian	jj	HH
+id	gregorian	jjmm	HH.mm
+id	gregorian	J	HH
+id	gregorian	Jm	HH.mm
+id	gregorian	C	HH
+id	gregorian	Cm	HH.mm
+id	gregorian	CCCm	HH.mm
+id	gregorian	yyMd	d/M/yy
+id	gregorian	yyyyMMdd	dd/MM/yyyy
+id	gregorian	yMMdd	dd/MM/y
+id	gregorian	MMdd	dd/MM
+id	gregorian	dMMMMy	d MMMM y
+id	gregorian	Bhm	h.mm B
+id	gregorian	EBhm	EEE h.mm B
+id	gregorian	yD	y ├'hari dalam setahun': D┤
+id	gregorian	hhmm	h.mm a
+id	gregorian	HHmm	HH.mm
+id	gregorian	QQQ	QQQ
+id	gregorian	yyyy	yyyy
+id	gregorian	yMMMMEEEEdHHmmss	EEEE, d MMMM y 'pukul' HH.mm.ss
+id	gregorian	Ehm	EEE h.mm a
+id	gregorian	EHm	EEE HH.mm
+id	gregorian	yQQQQQ	QQQQQ y
+id	gregorian	MMMMM	LLLLL
+id	gregorian	GGGGyMd	d/M/y GGGG
+id	gregorian	yMMMMdE	EEE, d MMMM y
+id	gregorian	dd	dd
+id	gregorian	MM	LL
+id	gregorian	LLL	LLL
+id	gregorian	LLLL	LLLL
+id	gregorian	ccc	ccc
+id	gregorian	cccc	cccc
+id	gregorian	yMMMMccccd	EEEE, d MMMM y
+id	gregorian	jmmss	HH.mm.ss
+ja	gregorian	y	y年
+ja	gregorian	yM	y/M
+ja	gregorian	yMd	y/M/d
+ja	gregorian	yMMM	y年M月
+ja	gregorian	yMMMd	y年M月d日
+ja	gregorian	yMMMEd	y年M月d日(EEE)
+ja	gregorian	yMMMM	y年M月
+ja	gregorian	yMMMMd	y年M月d日
+ja	gregorian	yMMMMEEEEd	y年M月d日EEEE
+ja	gregorian	yMEd	y/M/d(EEE)
+ja	gregorian	yQ	y/QQQ
+ja	gregorian	yQQQ	y/QQQ
+ja	gregorian	yQQQQ	y年QQQQ
+ja	gregorian	M	M月
+ja	gregorian	MMM	M月
+ja	gregorian	MMMM	M月
+ja	gregorian	Md	M/d
+ja	gregorian	MEd	M/d(EEE)
+ja	gregorian	MMMd	M月d日
+ja	gregorian	MMMEd	M月d日(EEE)
+ja	gregorian	MMMMd	M月d日
+ja	gregorian	MMMMEEEEd	M月d日EEEE
+ja	gregorian	d	d日
+ja	gregorian	E	ccc
+ja	gregorian	EEEE	cccc
+ja	gregorian	Ed	d日(EEE)
+ja	gregorian	Gy	Gy年
+ja	gregorian	GyMMM	Gy年M月
+ja	gregorian	GyMMMd	Gy年M月d日
+ja	gregorian	GyMMMEd	Gy年M月d日(EEE)
+ja	gregorian	yw	
+ja	gregorian	MMMMW	
+ja	gregorian	j	H時
+ja	gregorian	jm	H:mm
+ja	gregorian	jms	H:mm:ss
+ja	gregorian	H	H時
+ja	gregorian	Hm	H:mm
+ja	gregorian	Hms	H:mm:ss
+ja	gregorian	h	aK時
+ja	gregorian	hm	aK:mm
+ja	gregorian	hms	aK:mm:ss
+ja	gregorian	ms	mm:ss
+ja	gregorian	jmz	H:mm z
+ja	gregorian	jmv	H:mm v
+ja	gregorian	Hmz	H:mm z
+ja	gregorian	hmsz	aK:mm:ss z
+ja	gregorian	jmsSSS	H:mm:ss.SSS
+ja	gregorian	yMdjm	y/M/d H:mm
+ja	gregorian	yMMMdjm	y年M月d日 H:mm
+ja	gregorian	yMMMMEEEEdjms	y年M月d日EEEE H:mm:ss
+ja	gregorian	MMMdjm	M月d日 H:mm
+ja	gregorian	Ejm	H:mm (EEE)
+ja	gregorian	EEEEjm	H:mm (EEEE)
+ja	gregorian	yMMMMdjmz	y年M月d日 H:mm z
+ja	gregorian	jj	H時
+ja	gregorian	jjmm	H:mm
+ja	gregorian	J	H時
+ja	gregorian	Jm	H:mm
+ja	gregorian	C	H時
+ja	gregorian	Cm	H:mm
+ja	gregorian	CCCm	H:mm
+ja	gregorian	yyMd	yy/M/d
+ja	gregorian	yyyyMMdd	yyyy/MM/dd
+ja	gregorian	yMMdd	y/MM/dd
+ja	gregorian	MMdd	MM/dd
+ja	gregorian	dMMMMy	y年M月d日
+ja	gregorian	Bhm	BK:mm
+ja	gregorian	EBhm	BK:mm (EEE)
+ja	gregorian	yD	y年 ├'年の通日': D┤
+ja	gregorian	hhmm	aK:mm
+ja	gregorian	HHmm	H:mm
+ja	gregorian	QQQ	QQQ
+ja	gregorian	yyyy	yyyy年
+ja	gregorian	yMMMMEEEEdHHmmss	y年M月d日EEEE H:mm:ss
+ja	gregorian	Ehm	aK:mm (EEE)
+ja	gregorian	EHm	H:mm (EEE)
+ja	gregorian	yQQQQQ	y/QQQQQ
+ja	gregorian	MMMMM	M月
+ja	gregorian	GGGGyMd	GGGGy/M/d
+ja	gregorian	yMMMMdE	y年M月d日(EEE)
+ja	gregorian	dd	dd日
+ja	gregorian	MM	MM月
+ja	gregorian	LLL	M月
+ja	gregorian	LLLL	M月
+ja	gregorian	ccc	ccc
+ja	gregorian	cccc	cccc
+ja	gregorian	yMMMMccccd	y年M月d日EEEE
+ja	gregorian	jmmss	H:mm:ss
+ko	gregorian	y	y년
+ko	gregorian	yM	y/M
+ko	gregorian	yMd	y/M/d
+ko	gregorian	yMMM	y년 MMM
+ko	gregorian	yMMMd	y년 MMM d일
+ko	gregorian	yMMMEd	y년 MMM d일 (EEE)
+ko	gregorian	yMMMM	y년 MMMM
+ko	gregorian	yMMMMd	y년 MMMM d일
+ko	gregorian	yMMMMEEEEd	y년 MMMM d일 EEEE
+ko	gregorian	yMEd	y/M/d EEE
+ko	gregorian	yQ	y년 QQQ
+ko	gregorian	yQQQ	y년 QQQ
+ko	gregorian	yQQQQ	y년 QQQQ
+ko	gregorian	M	M월
+ko	gregorian	MMM	LLL
+ko	gregorian	MMMM	LLLL
+ko	gregorian	Md	M. d.
+ko	gregorian	MEd	M. d. (EEE)
+ko	gregorian	MMMd	MMM d일
+ko	gregorian	MMMEd	MMM d일 (EEE)
+ko	gregorian	MMMMd	MMMM d일
+ko	gregorian	MMMMEEEEd	MMMM d일 EEEE
+ko	gregorian	d	d일
+ko	gregorian	E	ccc
+ko	gregorian	EEEE	cccc
+ko	gregorian	Ed	d일 (EEE)
+ko	gregorian	Gy	G y년
+ko	gregorian	GyMMM	G y년 MMM
+ko	gregorian	GyMMMd	G y년 MMM d일
+ko	gregorian	GyMMMEd	G y년 MMM d일 (EEE)
+ko	gregorian	yw	
+ko	gregorian	MMMMW	
+ko	gregorian	j	a h시
+ko	gregorian	jm	a h:mm
+ko	gregorian	jms	a h:mm:ss
+ko	gregorian	H	H시
+ko	gregorian	Hm	HH:mm
+ko	gregorian	Hms	HH:mm:ss
+ko	gregorian	h	a h시
+ko	gregorian	hm	a h:mm
+ko	gregorian	hms	a h:mm:ss
+ko	gregorian	ms	mm:ss
+ko	gregorian	jmz	a h:mm z
+ko	gregorian	jmv	a h:mm v
+ko	gregorian	Hmz	HH:mm z
+ko	gregorian	hmsz	a h시 m분 s초 z
+ko	gregorian	jmsSSS	a h:mm:ss.SSS
+ko	gregorian	yMdjm	y/M/d a h:mm
+ko	gregorian	yMMMdjm	y년 MMM d일 a h:mm
+ko	gregorian	yMMMMEEEEdjms	y년 MMMM d일 EEEE a h:mm:ss
+ko	gregorian	MMMdjm	MMM d일 a h:mm
+ko	gregorian	Ejm	(EEE) a h:mm
+ko	gregorian	EEEEjm	(EEEE) a h:mm
+ko	gregorian	yMMMMdjmz	y년 MMMM d일 a h:mm z
+ko	gregorian	jj	a h시
+ko	gregorian	jjmm	a h:mm
+ko	gregorian	J	h시
+ko	gregorian	Jm	hh:mm
+ko	gregorian	C	a h시
+ko	gregorian	Cm	a h:mm
+ko	gregorian	CCCm	aaaa h:mm
+ko	gregorian	yyMd	yy/M/d
+ko	gregorian	yyyyMMdd	yyyy/MM/dd
+ko	gregorian	yMMdd	y/MM/dd
+ko	gregorian	MMdd	MM. dd.
+ko	gregorian	dMMMMy	y년 MMMM d일
+ko	gregorian	Bhm	B h:mm
+ko	gregorian	EBhm	(EEE) B h:mm
+ko	gregorian	yD	y년 ├'년의 일': D┤
+ko	gregorian	hhmm	a h:mm
+ko	gregorian	HHmm	HH:mm
+ko	gregorian	QQQ	QQQ
+ko	gregorian	yyyy	yyyy년
+ko	gregorian	yMMMMEEEEdHHmmss	y년 MMMM d일 EEEE HH:mm:ss
+ko	gregorian	Ehm	(EEE) a h:mm
+ko	gregorian	EHm	(EEE) HH:mm
+ko	gregorian	yQQQQQ	y년 QQQQQ
+ko	gregorian	MMMMM	LLLLL
+ko	gregorian	GGGGyMd	GGGG y/M/d
+ko	gregorian	yMMMMdE	y년 MMMM d일 (EEE)
+ko	gregorian	dd	dd일
+ko	gregorian	MM	MM월
+ko	gregorian	LLL	LLL
+ko	gregorian	LLLL	LLLL
+ko	gregorian	ccc	ccc
+ko	gregorian	cccc	cccc
+ko	gregorian	yMMMMccccd	y년 MMMM d일 EEEE
+ko	gregorian	jmmss	a h:mm:ss
+pt	gregorian	y	y
+pt	gregorian	yM	MM/y
+pt	gregorian	yMd	dd/MM/y
+pt	gregorian	yMMM	MMM 'de' y
+pt	gregorian	yMMMd	d 'de' MMM 'de' y
+pt	gregorian	yMMMEd	EEE, d 'de' MMM 'de' y
+pt	gregorian	yMMMM	MMMM 'de' y
+pt	gregorian	yMMMMd	d 'de' MMMM 'de' y
+pt	gregorian	yMMMMEEEEd	EEEE, d 'de' MMMM 'de' y
+pt	gregorian	yMEd	EEE, dd/MM/y
+pt	gregorian	yQ	QQQ 'de' y
+pt	gregorian	yQQQ	QQQ 'de' y
+pt	gregorian	yQQQQ	QQQQ 'de' y
+pt	gregorian	M	L
+pt	gregorian	MMM	LLL
+pt	gregorian	MMMM	LLLL
+pt	gregorian	Md	dd/MM
+pt	gregorian	MEd	EEE, dd/MM
+pt	gregorian	MMMd	d 'de' MMM
+pt	gregorian	MMMEd	EEE, d 'de' MMM
+pt	gregorian	MMMMd	d 'de' MMMM
+pt	gregorian	MMMMEEEEd	EEEE, d 'de' MMMM
+pt	gregorian	d	d
+pt	gregorian	E	ccc
+pt	gregorian	EEEE	cccc
+pt	gregorian	Ed	EEE, d
+pt	gregorian	Gy	y G
+pt	gregorian	GyMMM	MMM 'de' y G
+pt	gregorian	GyMMMd	d 'de' MMM 'de' y G
+pt	gregorian	GyMMMEd	EEE, d 'de' MMM 'de' y G
+pt	gregorian	yw	
+pt	gregorian	MMMMW	
+pt	gregorian	j	HH
+pt	gregorian	jm	HH:mm
+pt	gregorian	jms	HH:mm:ss
+pt	gregorian	H	HH
+pt	gregorian	Hm	HH:mm
+pt	gregorian	Hms	HH:mm:ss
+pt	gregorian	h	h a
+pt	gregorian	hm	h:mm a
+pt	gregorian	hms	h:mm:ss a
+pt	gregorian	ms	mm:ss
+pt	gregorian	jmz	HH:mm z
+pt	gregorian	jmv	HH:mm v
+pt	gregorian	Hmz	HH:mm z
+pt	gregorian	hmsz	h:mm:ss a z
+pt	gregorian	jmsSSS	HH:mm:ss,SSS
+pt	gregorian	yMdjm	dd/MM/y, HH:mm
+pt	gregorian	yMMMdjm	d 'de' MMM 'de' y, HH:mm
+pt	gregorian	yMMMMEEEEdjms	EEEE, d 'de' MMMM 'de' y 'às' HH:mm:ss
+pt	gregorian	MMMdjm	d 'de' MMM, HH:mm
+pt	gregorian	Ejm	EEE, HH:mm
+pt	gregorian	EEEEjm	EEEE, HH:mm
+pt	gregorian	yMMMMdjmz	d 'de' MMMM 'de' y 'às' HH:mm z
+pt	gregorian	jj	HH
+pt	gregorian	jjmm	HH:mm
+pt	gregorian	J	HH
+pt	gregorian	Jm	HH:mm
+pt	gregorian	C	HH
+pt	gregorian	Cm	HH:mm
+pt	gregorian	CCCm	HH:mm
+pt	gregorian	yyMd	dd/MM/yy
+pt	gregorian	yyyyMMdd	dd/MM/yyyy
+pt	gregorian	yMMdd	dd/MM/y
+pt	gregorian	MMdd	dd/MM
+pt	gregorian	dMMMMy	d 'de' MMMM 'de' y
+pt	gregorian	Bhm	h:mm B
+pt	gregorian	EBhm	EEE h:mm B
+pt	gregorian	yD	y ├'dia do ano': D┤
+pt	gregorian	hhmm	h:mm a
+pt	gregorian	HHmm	HH:mm
+pt	gregorian	QQQ	QQQ
+pt	gregorian	yyyy	yyyy
+pt	gregorian	yMMMMEEEEdHHmmss	EEEE, d 'de' MMMM 'de' y 'às' HH:mm:ss
+pt	gregorian	Ehm	EEE, h:mm a
+pt	gregorian	EHm	EEE, HH:mm
+pt	gregorian	yQQQQQ	QQQQQ 'de' y
+pt	gregorian	MMMMM	LLLLL
+pt	gregorian	GGGGyMd	dd/MM/y GGGG
+pt	gregorian	yMMMMdE	EEE, d 'de' MMMM 'de' y
+pt	gregorian	dd	dd
+pt	gregorian	MM	LL
+pt	gregorian	LLL	LLL
+pt	gregorian	LLLL	LLLL
+pt	gregorian	ccc	ccc
+pt	gregorian	cccc	cccc
+pt	gregorian	yMMMMccccd	EEEE, d 'de' MMMM 'de' y
+pt	gregorian	jmmss	HH:mm:ss
+pt-PT	gregorian	y	y
+pt-PT	gregorian	yM	MM/y
+pt-PT	gregorian	yMd	dd/MM/y
+pt-PT	gregorian	yMMM	MMM 'de' y
+pt-PT	gregorian	yMMMd	d/MM/y
+pt-PT	gregorian	yMMMEd	EEE, d/MM/y
+pt-PT	gregorian	yMMMM	MMMM 'de' y
+pt-PT	gregorian	yMMMMd	d 'de' MMMM 'de' y
+pt-PT	gregorian	yMMMMEEEEd	EEEE, d 'de' MMMM 'de' y
+pt-PT	gregorian	yMEd	EEE, dd/MM/y
+pt-PT	gregorian	yQ	QQQQ 'de' y
+pt-PT	gregorian	yQQQ	QQQQ 'de' y
+pt-PT	gregorian	yQQQQ	QQQQ 'de' y
+pt-PT	gregorian	M	MM
+pt-PT	gregorian	MMM	LLL
+pt-PT	gregorian	MMMM	LLLL
+pt-PT	gregorian	Md	dd/MM
+pt-PT	gregorian	MEd	EEE, dd/MM
+pt-PT	gregorian	MMMd	d 'de' MMM
+pt-PT	gregorian	MMMEd	EEE, d/MM
+pt-PT	gregorian	MMMMd	d 'de' MMMM
+pt-PT	gregorian	MMMMEEEEd	EEEE, d 'de' MMMM
+pt-PT	gregorian	d	d
+pt-PT	gregorian	E	ccc
+pt-PT	gregorian	EEEE	cccc
+pt-PT	gregorian	Ed	EEE, d
+pt-PT	gregorian	Gy	y G
+pt-PT	gregorian	GyMMM	MMM 'de' y G
+pt-PT	gregorian	GyMMMd	d 'de' MMM 'de' y G
+pt-PT	gregorian	GyMMMEd	EEE, d 'de' MMM 'de' y G
+pt-PT	gregorian	yw	
+pt-PT	gregorian	MMMMW	
+pt-PT	gregorian	j	HH
+pt-PT	gregorian	jm	HH:mm
+pt-PT	gregorian	jms	HH:mm:ss
+pt-PT	gregorian	H	HH
+pt-PT	gregorian	Hm	HH:mm
+pt-PT	gregorian	Hms	HH:mm:ss
+pt-PT	gregorian	h	h a
+pt-PT	gregorian	hm	h:mm a
+pt-PT	gregorian	hms	h:mm:ss a
+pt-PT	gregorian	ms	mm:ss
+pt-PT	gregorian	jmz	HH:mm z
+pt-PT	gregorian	jmv	HH:mm v
+pt-PT	gregorian	Hmz	HH:mm z
+pt-PT	gregorian	hmsz	h:mm:ss a z
+pt-PT	gregorian	jmsSSS	HH:mm:ss,SSS
+pt-PT	gregorian	yMdjm	dd/MM/y, HH:mm
+pt-PT	gregorian	yMMMdjm	d/MM/y, HH:mm
+pt-PT	gregorian	yMMMMEEEEdjms	EEEE, d 'de' MMMM 'de' y 'às' HH:mm:ss
+pt-PT	gregorian	MMMdjm	d 'de' MMM, HH:mm
+pt-PT	gregorian	Ejm	EEE, HH:mm
+pt-PT	gregorian	EEEEjm	EEEE, HH:mm
+pt-PT	gregorian	yMMMMdjmz	d 'de' MMMM 'de' y 'às' HH:mm z
+pt-PT	gregorian	jj	HH
+pt-PT	gregorian	jjmm	HH:mm
+pt-PT	gregorian	J	HH
+pt-PT	gregorian	Jm	HH:mm
+pt-PT	gregorian	C	HH
+pt-PT	gregorian	Cm	HH:mm
+pt-PT	gregorian	CCCm	HH:mm
+pt-PT	gregorian	yyMd	dd/MM/yy
+pt-PT	gregorian	yyyyMMdd	dd/MM/yyyy
+pt-PT	gregorian	yMMdd	dd/MM/y
+pt-PT	gregorian	MMdd	dd/MM
+pt-PT	gregorian	dMMMMy	d 'de' MMMM 'de' y
+pt-PT	gregorian	Bhm	h:mm B
+pt-PT	gregorian	EBhm	EEE h:mm B
+pt-PT	gregorian	yD	y ├'dia do ano': D┤
+pt-PT	gregorian	hhmm	h:mm a
+pt-PT	gregorian	HHmm	HH:mm
+pt-PT	gregorian	QQQ	QQQ
+pt-PT	gregorian	yyyy	yyyy
+pt-PT	gregorian	yMMMMEEEEdHHmmss	EEEE, d 'de' MMMM 'de' y 'às' HH:mm:ss
+pt-PT	gregorian	Ehm	EEE, h:mm a
+pt-PT	gregorian	EHm	EEE, HH:mm
+pt-PT	gregorian	yQQQQQ	QQQQQ 'de' y
+pt-PT	gregorian	MMMMM	LLLLL
+pt-PT	gregorian	GGGGyMd	dd/MM/y GGGG
+pt-PT	gregorian	yMMMMdE	EEE, d 'de' MMMM 'de' y
+pt-PT	gregorian	dd	dd
+pt-PT	gregorian	MM	MM
+pt-PT	gregorian	LLL	LLL
+pt-PT	gregorian	LLLL	LLLL
+pt-PT	gregorian	ccc	ccc
+pt-PT	gregorian	cccc	cccc
+pt-PT	gregorian	yMMMMccccd	EEEE, d 'de' MMMM 'de' y
+pt-PT	gregorian	jmmss	HH:mm:ss
+ru	gregorian	y	y
+ru	gregorian	yM	MM.y
+ru	gregorian	yMd	dd.MM.y
+ru	gregorian	yMMM	LLL y 'г'.
+ru	gregorian	yMMMd	d MMM y 'г'.
+ru	gregorian	yMMMEd	EEE, d MMM y 'г'.
+ru	gregorian	yMMMM	LLLL y 'г'.
+ru	gregorian	yMMMMd	d MMMM y 'г'.
+ru	gregorian	yMMMMEEEEd	EEEE, d MMMM y 'г'.
+ru	gregorian	yMEd	ccc, dd.MM.y
+ru	gregorian	yQ	QQQ y 'г'.
+ru	gregorian	yQQQ	QQQ y 'г'.
+ru	gregorian	yQQQQ	QQQQ y 'г'.
+ru	gregorian	M	L
+ru	gregorian	MMM	LLL
+ru	gregorian	MMMM	LLLL
+ru	gregorian	Md	dd.MM
+ru	gregorian	MEd	EEE, dd.MM
+ru	gregorian	MMMd	d MMM
+ru	gregorian	MMMEd	ccc, d MMM
+ru	gregorian	MMMMd	d MMMM
+ru	gregorian	MMMMEEEEd	EEEE, d MMMM
+ru	gregorian	d	d
+ru	gregorian	E	ccc
+ru	gregorian	EEEE	cccc
+ru	gregorian	Ed	ccc, d
+ru	gregorian	Gy	y 'г'. G
+ru	gregorian	GyMMM	LLL y 'г'. G
+ru	gregorian	GyMMMd	d MMM y 'г'. G
+ru	gregorian	GyMMMEd	EEE, d MMM y 'г'. G
+ru	gregorian	yw	
+ru	gregorian	MMMMW	
+ru	gregorian	j	H
+ru	gregorian	jm	HH:mm
+ru	gregorian	jms	HH:mm:ss
+ru	gregorian	H	H
+ru	gregorian	Hm	HH:mm
+ru	gregorian	Hms	HH:mm:ss
+ru	gregorian	h	h a
+ru	gregorian	hm	h:mm a
+ru	gregorian	hms	h:mm:ss a
+ru	gregorian	ms	mm:ss
+ru	gregorian	jmz	HH:mm z
+ru	gregorian	jmv	HH:mm v
+ru	gregorian	Hmz	HH:mm z
+ru	gregorian	hmsz	h:mm:ss a z
+ru	gregorian	jmsSSS	HH:mm:ss,SSS
+ru	gregorian	yMdjm	dd.MM.y, HH:mm
+ru	gregorian	yMMMdjm	d MMM y 'г'., HH:mm
+ru	gregorian	yMMMMEEEEdjms	EEEE, d MMMM y 'г'. 'в' HH:mm:ss
+ru	gregorian	MMMdjm	d MMM, HH:mm
+ru	gregorian	Ejm	EEE HH:mm
+ru	gregorian	EEEEjm	EEEE HH:mm
+ru	gregorian	yMMMMdjmz	d MMMM y 'г'. 'в' HH:mm z
+ru	gregorian	jj	H
+ru	gregorian	jjmm	HH:mm
+ru	gregorian	J	H
+ru	gregorian	Jm	HH:mm
+ru	gregorian	C	H
+ru	gregorian	Cm	HH:mm
+ru	gregorian	CCCm	HH:mm
+ru	gregorian	yyMd	dd.MM.yy
+ru	gregorian	yyyyMMdd	dd.MM.yyyy
+ru	gregorian	yMMdd	dd.MM.y
+ru	gregorian	MMdd	dd.MM
+ru	gregorian	dMMMMy	d MMMM y 'г'.
+ru	gregorian	Bhm	h:mm B
+ru	gregorian	EBhm	ccc, h:mm B
+ru	gregorian	yD	y ├'день года': D┤
+ru	gregorian	hhmm	h:mm a
+ru	gregorian	HHmm	HH:mm
+ru	gregorian	QQQ	QQQ
+ru	gregorian	yyyy	yyyy
+ru	gregorian	yMMMMEEEEdHHmmss	EEEE, d MMMM y 'г'. 'в' HH:mm:ss
+ru	gregorian	Ehm	EEE h:mm a
+ru	gregorian	EHm	EEE HH:mm
+ru	gregorian	yQQQQQ	QQQQQ y 'г'.
+ru	gregorian	MMMMM	LLLLL
+ru	gregorian	GGGGyMd	dd.MM.y GGGG
+ru	gregorian	yMMMMdE	EEE, d MMMM y 'г'.
+ru	gregorian	dd	dd
+ru	gregorian	MM	LL
+ru	gregorian	LLL	LLL
+ru	gregorian	LLLL	LLLL
+ru	gregorian	ccc	ccc
+ru	gregorian	cccc	cccc
+ru	gregorian	yMMMMccccd	EEEE, d MMMM y 'г'.
+ru	gregorian	jmmss	HH:mm:ss
+sv	gregorian	y	y
+sv	gregorian	yM	y-MM
+sv	gregorian	yMd	y-MM-dd
+sv	gregorian	yMMM	MMM y
+sv	gregorian	yMMMd	d MMM y
+sv	gregorian	yMMMEd	EEE d MMM y
+sv	gregorian	yMMMM	MMMM y
+sv	gregorian	yMMMMd	d MMMM y
+sv	gregorian	yMMMMEEEEd	EEEE d MMMM y
+sv	gregorian	yMEd	EEE, y-MM-dd
+sv	gregorian	yQ	QQQ y
+sv	gregorian	yQQQ	QQQ y
+sv	gregorian	yQQQQ	QQQQ y
+sv	gregorian	M	L
+sv	gregorian	MMM	LLL
+sv	gregorian	MMMM	LLLL
+sv	gregorian	Md	d/M
+sv	gregorian	MEd	EEE d/M
+sv	gregorian	MMMd	d MMM
+sv	gregorian	MMMEd	EEE d MMM
+sv	gregorian	MMMMd	d MMMM
+sv	gregorian	MMMMEEEEd	EEEE d MMMM
+sv	gregorian	d	d
+sv	gregorian	E	ccc
+sv	gregorian	EEEE	cccc
+sv	gregorian	Ed	EEE d
+sv	gregorian	Gy	y G
+sv	gregorian	GyMMM	MMM y G
+sv	gregorian	GyMMMd	d MMM y G
+sv	gregorian	GyMMMEd	EEE d MMM y G
+sv	gregorian	yw	
+sv	gregorian	MMMMW	
+sv	gregorian	j	HH
+sv	gregorian	jm	HH:mm
+sv	gregorian	jms	HH:mm:ss
+sv	gregorian	H	HH
+sv	gregorian	Hm	HH:mm
+sv	gregorian	Hms	HH:mm:ss
+sv	gregorian	h	h a
+sv	gregorian	hm	h:mm a
+sv	gregorian	hms	h:mm:ss a
+sv	gregorian	ms	mm:ss
+sv	gregorian	jmz	HH:mm z
+sv	gregorian	jmv	HH:mm v
+sv	gregorian	Hmz	HH:mm z
+sv	gregorian	hmsz	h:mm:ss a z
+sv	gregorian	jmsSSS	HH:mm:ss,SSS
+sv	gregorian	yMdjm	y-MM-dd HH:mm
+sv	gregorian	yMMMdjm	d MMM y HH:mm
+sv	gregorian	yMMMMEEEEdjms	EEEE d MMMM y 'kl'. HH:mm:ss
+sv	gregorian	MMMdjm	d MMM HH:mm
+sv	gregorian	Ejm	EEE HH:mm
+sv	gregorian	EEEEjm	EEEE HH:mm
+sv	gregorian	yMMMMdjmz	d MMMM y 'kl'. HH:mm z
+sv	gregorian	jj	HH
+sv	gregorian	jjmm	HH:mm
+sv	gregorian	J	HH
+sv	gregorian	Jm	HH:mm
+sv	gregorian	C	HH
+sv	gregorian	Cm	HH:mm
+sv	gregorian	CCCm	HH:mm
+sv	gregorian	yyMd	yy-MM-dd
+sv	gregorian	yyyyMMdd	yyyy-MM-dd
+sv	gregorian	yMMdd	y-MM-dd
+sv	gregorian	MMdd	dd/MM
+sv	gregorian	dMMMMy	d MMMM y
+sv	gregorian	Bhm	h:mm B
+sv	gregorian	EBhm	EEE h:mm B
+sv	gregorian	yD	y ├'dag under året': D┤
+sv	gregorian	hhmm	h:mm a
+sv	gregorian	HHmm	HH:mm
+sv	gregorian	QQQ	QQQ
+sv	gregorian	yyyy	yyyy
+sv	gregorian	yMMMMEEEEdHHmmss	EEEE d MMMM y 'kl'. HH:mm:ss
+sv	gregorian	Ehm	EEE h:mm a
+sv	gregorian	EHm	EEE HH:mm
+sv	gregorian	yQQQQQ	QQQQQ y
+sv	gregorian	MMMMM	LLLLL
+sv	gregorian	GGGGyMd	y-MM-dd GGGG
+sv	gregorian	yMMMMdE	EEE d MMMM y
+sv	gregorian	dd	dd
+sv	gregorian	MM	LL
+sv	gregorian	LLL	LLL
+sv	gregorian	LLLL	LLLL
+sv	gregorian	ccc	ccc
+sv	gregorian	cccc	cccc
+sv	gregorian	yMMMMccccd	EEEE d MMMM y
+sv	gregorian	jmmss	HH:mm:ss
+th	gregorian	y	y
+th	gregorian	yM	M/y
+th	gregorian	yMd	d/M/y
+th	gregorian	yMMM	MMM y
+th	gregorian	yMMMd	d MMM y
+th	gregorian	yMMMEd	EEE d MMM y
+th	gregorian	yMMMM	MMMM y
+th	gregorian	yMMMMd	d MMMM y
+th	gregorian	yMMMMEEEEd	EEEEที่ d MMMM y
+th	gregorian	yMEd	EEE d/M/y
+th	gregorian	yQ	QQQ y
+th	gregorian	yQQQ	QQQ y
+th	gregorian	yQQQQ	QQQQ G y
+th	gregorian	M	L
+th	gregorian	MMM	LLL
+th	gregorian	MMMM	LLLL
+th	gregorian	Md	d/M
+th	gregorian	MEd	EEE d/M
+th	gregorian	MMMd	d MMM
+th	gregorian	MMMEd	EEE d MMM
+th	gregorian	MMMMd	d MMMM
+th	gregorian	MMMMEEEEd	EEEEที่ d MMMM
+th	gregorian	d	d
+th	gregorian	E	ccc
+th	gregorian	EEEE	cccc
+th	gregorian	Ed	EEE d
+th	gregorian	Gy	G y
+th	gregorian	GyMMM	MMM G y
+th	gregorian	GyMMMd	d MMM G y
+th	gregorian	GyMMMEd	EEE d MMM G y
+th	gregorian	yw	
+th	gregorian	MMMMW	
+th	gregorian	j	HH
+th	gregorian	jm	HH:mm น.
+th	gregorian	jms	HH:mm:ss
+th	gregorian	H	HH
+th	gregorian	Hm	HH:mm น.
+th	gregorian	Hms	HH:mm:ss
+th	gregorian	h	h a
+th	gregorian	hm	h:mm a
+th	gregorian	hms	h:mm:ss a
+th	gregorian	ms	mm:ss
+th	gregorian	jmz	HH:mm z
+th	gregorian	jmv	HH:mm v
+th	gregorian	Hmz	HH:mm z
+th	gregorian	hmsz	h:mm:ss a z
+th	gregorian	jmsSSS	HH:mm:ss.SSS
+th	gregorian	yMdjm	d/M/y HH:mm น.
+th	gregorian	yMMMdjm	d MMM y HH:mm น.
+th	gregorian	yMMMMEEEEdjms	EEEEที่ d MMMM y เวลา HH:mm:ss
+th	gregorian	MMMdjm	d MMM HH:mm น.
+th	gregorian	Ejm	EEE HH:mm น.
+th	gregorian	EEEEjm	EEEE HH:mm น.
+th	gregorian	yMMMMdjmz	d MMMM y เวลา HH:mm z
+th	gregorian	jj	HH
+th	gregorian	jjmm	HH:mm น.
+th	gregorian	J	HH
+th	gregorian	Jm	HH:mm น.
+th	gregorian	C	HH
+th	gregorian	Cm	HH:mm น.
+th	gregorian	CCCm	HH:mm น.
+th	gregorian	yyMd	d/M/yy
+th	gregorian	yyyyMMdd	dd/MM/yyyy
+th	gregorian	yMMdd	dd/MM/y
+th	gregorian	MMdd	dd/MM
+th	gregorian	dMMMMy	d MMMM y
+th	gregorian	Bhm	h:mm B
+th	gregorian	EBhm	EEE h:mm B
+th	gregorian	yD	y ├'วันของปี': D┤
+th	gregorian	hhmm	h:mm a
+th	gregorian	HHmm	HH:mm น.
+th	gregorian	QQQ	QQQ
+th	gregorian	yyyy	yyyy
+th	gregorian	yMMMMEEEEdHHmmss	EEEEที่ d MMMM y เวลา HH:mm:ss
+th	gregorian	Ehm	EEE h:mm a
+th	gregorian	EHm	EEE HH:mm น.
+th	gregorian	yQQQQQ	QQQQQ y
+th	gregorian	MMMMM	LLLLL
+th	gregorian	GGGGyMd	d/M/GGGG y
+th	gregorian	yMMMMdE	EEE d MMMM y
+th	gregorian	dd	dd
+th	gregorian	MM	LL
+th	gregorian	LLL	LLL
+th	gregorian	LLLL	LLLL
+th	gregorian	ccc	ccc
+th	gregorian	cccc	cccc
+th	gregorian	yMMMMccccd	EEEEที่ d MMMM y
+th	gregorian	jmmss	HH:mm:ss
+und	gregorian	y	y
+und	gregorian	yM	y-MM
+und	gregorian	yMd	y-MM-dd
+und	gregorian	yMMM	y MMM
+und	gregorian	yMMMd	y MMM d
+und	gregorian	yMMMEd	y MMM d, EEE
+und	gregorian	yMMMM	y MMMM
+und	gregorian	yMMMMd	y MMMM d
+und	gregorian	yMMMMEEEEd	y MMMM d, EEEE
+und	gregorian	yMEd	y-MM-dd, EEE
+und	gregorian	yQ	y QQQ
+und	gregorian	yQQQ	y QQQ
+und	gregorian	yQQQQ	y QQQQ
+und	gregorian	M	L
+und	gregorian	MMM	LLL
+und	gregorian	MMMM	LLLL
+und	gregorian	Md	MM-dd
+und	gregorian	MEd	MM-dd, EEE
+und	gregorian	MMMd	MMM d
+und	gregorian	MMMEd	MMM d, EEE
+und	gregorian	MMMMd	MMMM d
+und	gregorian	MMMMEEEEd	MMMM d, EEEE
+und	gregorian	d	d
+und	gregorian	E	ccc
+und	gregorian	EEEE	cccc
+und	gregorian	Ed	d, EEE
+und	gregorian	Gy	G y
+und	gregorian	GyMMM	G y MMM
+und	gregorian	GyMMMd	G y MMM d
+und	gregorian	GyMMMEd	G y MMM d, EEE
+und	gregorian	yw	
+und	gregorian	MMMMW	
+und	gregorian	j	HH
+und	gregorian	jm	HH:mm
+und	gregorian	jms	HH:mm:ss
+und	gregorian	H	HH
+und	gregorian	Hm	HH:mm
+und	gregorian	Hms	HH:mm:ss
+und	gregorian	h	h a
+und	gregorian	hm	h:mm a
+und	gregorian	hms	h:mm:ss a
+und	gregorian	ms	mm:ss
+und	gregorian	jmz	HH:mm z
+und	gregorian	jmv	HH:mm v
+und	gregorian	Hmz	HH:mm z
+und	gregorian	hmsz	h:mm:ss a z
+und	gregorian	jmsSSS	HH:mm:ss.SSS
+und	gregorian	yMdjm	y-MM-dd HH:mm
+und	gregorian	yMMMdjm	y MMM d HH:mm
+und	gregorian	yMMMMEEEEdjms	y MMMM d, EEEE HH:mm:ss
+und	gregorian	MMMdjm	MMM d HH:mm
+und	gregorian	Ejm	EEE HH:mm
+und	gregorian	EEEEjm	EEEE HH:mm
+und	gregorian	yMMMMdjmz	y MMMM d HH:mm z
+und	gregorian	jj	HH
+und	gregorian	jjmm	HH:mm
+und	gregorian	J	HH
+und	gregorian	Jm	HH:mm
+und	gregorian	C	HH
+und	gregorian	Cm	HH:mm
+und	gregorian	CCCm	HH:mm
+und	gregorian	yyMd	yy-MM-dd
+und	gregorian	yyyyMMdd	yyyy-MM-dd
+und	gregorian	yMMdd	y-MM-dd
+und	gregorian	MMdd	MM-dd
+und	gregorian	dMMMMy	y MMMM d
+und	gregorian	Bhm	h:mm B
+und	gregorian	EBhm	EEE h:mm B
+und	gregorian	yD	y ├'Day Of Year': D┤
+und	gregorian	hhmm	h:mm a
+und	gregorian	HHmm	HH:mm
+und	gregorian	QQQ	QQQ
+und	gregorian	yyyy	yyyy
+und	gregorian	yMMMMEEEEdHHmmss	y MMMM d, EEEE HH:mm:ss
+und	gregorian	Ehm	EEE h:mm a
+und	gregorian	EHm	EEE HH:mm
+und	gregorian	yQQQQQ	y QQQQQ
+und	gregorian	MMMMM	LLLLL
+und	gregorian	GGGGyMd	GGGG y-MM-dd
+und	gregorian	yMMMMdE	y MMMM d, EEE
+und	gregorian	dd	dd
+und	gregorian	MM	LL
+und	gregorian	LLL	LLL
+und	gregorian	LLLL	LLLL
+und	gregorian	ccc	ccc
+und	gregorian	cccc	cccc
+und	gregorian	yMMMMccccd	y MMMM d, EEEE
+und	gregorian	jmmss	HH:mm:ss
+zh	gregorian	y	y年
+zh	gregorian	yM	y/M
+zh	gregorian	yMd	y/M/d
+zh	gregorian	yMMM	y年M月
+zh	gregorian	yMMMd	y年M月d日
+zh	gregorian	yMMMEd	y年M月d日EEE
+zh	gregorian	yMMMM	y年M月
+zh	gregorian	yMMMMd	y年M月d日
+zh	gregorian	yMMMMEEEEd	y年M月d日EEEE
+zh	gregorian	yMEd	y/M/dEEE
+zh	gregorian	yQ	y年第Q季度
+zh	gregorian	yQQQ	y年第Q季度
+zh	gregorian	yQQQQ	y年第Q季度
+zh	gregorian	M	M月
+zh	gregorian	MMM	LLL
+zh	gregorian	MMMM	LLLL
+zh	gregorian	Md	M/d
+zh	gregorian	MEd	M/dEEE
+zh	gregorian	MMMd	M月d日
+zh	gregorian	MMMEd	M月d日EEE
+zh	gregorian	MMMMd	M月d日
+zh	gregorian	MMMMEEEEd	M月d日EEEE
+zh	gregorian	d	d日
+zh	gregorian	E	ccc
+zh	gregorian	EEEE	cccc
+zh	gregorian	Ed	d日EEE
+zh	gregorian	Gy	Gy年
+zh	gregorian	GyMMM	Gy年M月
+zh	gregorian	GyMMMd	Gy年M月d日
+zh	gregorian	GyMMMEd	Gy年M月d日EEE
+zh	gregorian	yw	
+zh	gregorian	MMMMW	
+zh	gregorian	j	H时
+zh	gregorian	jm	HH:mm
+zh	gregorian	jms	HH:mm:ss
+zh	gregorian	H	H时
+zh	gregorian	Hm	HH:mm
+zh	gregorian	Hms	HH:mm:ss
+zh	gregorian	h	ah时
+zh	gregorian	hm	ah:mm
+zh	gregorian	hms	ah:mm:ss
+zh	gregorian	ms	mm:ss
+zh	gregorian	jmz	z HH:mm
+zh	gregorian	jmv	v HH:mm
+zh	gregorian	Hmz	z HH:mm
+zh	gregorian	hmsz	zah:mm:ss
+zh	gregorian	jmsSSS	HH:mm:ss.SSS
+zh	gregorian	yMdjm	y/M/d HH:mm
+zh	gregorian	yMMMdjm	y年M月d日 HH:mm
+zh	gregorian	yMMMMEEEEdjms	y年M月d日EEEE HH:mm:ss
+zh	gregorian	MMMdjm	M月d日 HH:mm
+zh	gregorian	Ejm	EEEHH:mm
+zh	gregorian	EEEEjm	EEEEHH:mm
+zh	gregorian	yMMMMdjmz	y年M月d日 z HH:mm
+zh	gregorian	jj	H时
+zh	gregorian	jjmm	HH:mm
+zh	gregorian	J	H时
+zh	gregorian	Jm	HH:mm
+zh	gregorian	C	H时
+zh	gregorian	Cm	HH:mm
+zh	gregorian	CCCm	HH:mm
+zh	gregorian	yyMd	yy/M/d
+zh	gregorian	yyyyMMdd	yyyy/MM/dd
+zh	gregorian	yMMdd	y/MM/dd
+zh	gregorian	MMdd	MM/dd
+zh	gregorian	dMMMMy	y年M月d日
+zh	gregorian	Bhm	Bh:mm
+zh	gregorian	EBhm	EEEBh:mm
+zh	gregorian	yD	y年 ├'年中日': D┤
+zh	gregorian	hhmm	ah:mm
+zh	gregorian	HHmm	HH:mm
+zh	gregorian	QQQ	QQQ
+zh	gregorian	yyyy	yyyy年
+zh	gregorian	yMMMMEEEEdHHmmss	y年M月d日EEEE HH:mm:ss
+zh	gregorian	Ehm	EEEah:mm
+zh	gregorian	EHm	EEEHH:mm
+zh	gregorian	yQQQQQ	y年第Q季度
+zh	gregorian	MMMMM	LLLLL
+zh	gregorian	GGGGyMd	GGGGy-MM-dd
+zh	gregorian	yMMMMdE	y年M月d日EEE
+zh	gregorian	dd	dd日
+zh	gregorian	MM	MM月
+zh	gregorian	LLL	LLL
+zh	gregorian	LLLL	LLLL
+zh	gregorian	ccc	ccc
+zh	gregorian	cccc	cccc
+zh	gregorian	yMMMMccccd	y年M月d日EEEE
+zh	gregorian	jmmss	HH:mm:ss
+zh-Hant	gregorian	y	y年
+zh-Hant	gregorian	yM	y/M
+zh-Hant	gregorian	yMd	y/M/d
+zh-Hant	gregorian	yMMM	y年M月
+zh-Hant	gregorian	yMMMd	y年M月d日
+zh-Hant	gregorian	yMMMEd	y年M月d日EEE
+zh-Hant	gregorian	yMMMM	y年M月
+zh-Hant	gregorian	yMMMMd	y年M月d日
+zh-Hant	gregorian	yMMMMEEEEd	y年M月d日 EEEE
+zh-Hant	gregorian	yMEd	y/M/d（EEE）
+zh-Hant	gregorian	yQ	y年QQQ
+zh-Hant	gregorian	yQQQ	y年QQQ
+zh-Hant	gregorian	yQQQQ	y年QQQQ
+zh-Hant	gregorian	M	M月
+zh-Hant	gregorian	MMM	LLL
+zh-Hant	gregorian	MMMM	LLLL
+zh-Hant	gregorian	Md	M/d
+zh-Hant	gregorian	MEd	M/d（EEE）
+zh-Hant	gregorian	MMMd	M月d日
+zh-Hant	gregorian	MMMEd	M月d日EEE
+zh-Hant	gregorian	MMMMd	M月d日
+zh-Hant	gregorian	MMMMEEEEd	M月d日EEEE
+zh-Hant	gregorian	d	d日
+zh-Hant	gregorian	E	ccc
+zh-Hant	gregorian	EEEE	cccc
+zh-Hant	gregorian	Ed	d EEE
+zh-Hant	gregorian	Gy	Gy年
+zh-Hant	gregorian	GyMMM	Gy年M月
+zh-Hant	gregorian	GyMMMd	Gy年M月d日
+zh-Hant	gregorian	GyMMMEd	Gy年M月d日 EEE
+zh-Hant	gregorian	yw	
+zh-Hant	gregorian	MMMMW	
+zh-Hant	gregorian	j	ah時
+zh-Hant	gregorian	jm	ah:mm
+zh-Hant	gregorian	jms	ah:mm:ss
+zh-Hant	gregorian	H	H時
+zh-Hant	gregorian	Hm	HH:mm
+zh-Hant	gregorian	Hms	HH:mm:ss
+zh-Hant	gregorian	h	ah時
+zh-Hant	gregorian	hm	ah:mm
+zh-Hant	gregorian	hms	ah:mm:ss
+zh-Hant	gregorian	ms	mm:ss
+zh-Hant	gregorian	jmz	ah:mm [z]
+zh-Hant	gregorian	jmv	ah:mm [v]
+zh-Hant	gregorian	Hmz	HH:mm [z]
+zh-Hant	gregorian	hmsz	ah:mm:ss [z]
+zh-Hant	gregorian	jmsSSS	ah:mm:ss.SSS
+zh-Hant	gregorian	yMdjm	y/M/d ah:mm
+zh-Hant	gregorian	yMMMdjm	y年M月d日 ah:mm
+zh-Hant	gregorian	yMMMMEEEEdjms	y年M月d日 EEEE ah:mm:ss
+zh-Hant	gregorian	MMMdjm	M月d日 ah:mm
+zh-Hant	gregorian	Ejm	EEEah:mm
+zh-Hant	gregorian	EEEEjm	EEEEah:mm
+zh-Hant	gregorian	yMMMMdjmz	y年M月d日 ah:mm [z]
+zh-Hant	gregorian	jj	ah時
+zh-Hant	gregorian	jjmm	ah:mm
+zh-Hant	gregorian	J	h時
+zh-Hant	gregorian	Jm	hh:mm
+zh-Hant	gregorian	C	Bh時
+zh-Hant	gregorian	Cm	Bh:mm
+zh-Hant	gregorian	CCCm	BBBBh:mm
+zh-Hant	gregorian	yyMd	yy/M/d
+zh-Hant	gregorian	yyyyMMdd	yyyy/MM/dd
+zh-Hant	gregorian	yMMdd	y/MM/dd
+zh-Hant	gregorian	MMdd	MM/dd
+zh-Hant	gregorian	dMMMMy	y年M月d日
+zh-Hant	gregorian	Bhm	Bh:mm
+zh-Hant	gregorian	EBhm	EEEBh:mm
+zh-Hant	gregorian	yD	y年 ├'該年第幾天': D┤
+zh-Hant	gregorian	hhmm	ah:mm
+zh-Hant	gregorian	HHmm	HH:mm
+zh-Hant	gregorian	QQQ	QQQ
+zh-Hant	gregorian	yyyy	yyyy年
+zh-Hant	gregorian	yMMMMEEEEdHHmmss	y年M月d日 EEEE HH:mm:ss
+zh-Hant	gregorian	Ehm	EEEah:mm
+zh-Hant	gregorian	EHm	EEE HH:mm
+zh-Hant	gregorian	yQQQQQ	y年QQQQQ
+zh-Hant	gregorian	MMMMM	LLLLL
+zh-Hant	gregorian	GGGGyMd	GGGG y/M/d
+zh-Hant	gregorian	yMMMMdE	y年M月d日 EEE
+zh-Hant	gregorian	dd	dd日
+zh-Hant	gregorian	MM	MM月
+zh-Hant	gregorian	LLL	LLL
+zh-Hant	gregorian	LLLL	LLLL
+zh-Hant	gregorian	ccc	ccc
+zh-Hant	gregorian	cccc	cccc
+zh-Hant	gregorian	yMMMMccccd	y年M月d日 EEEE
+zh-Hant	gregorian	jmmss	ah:mm:ss
+zh-Hant-HK	gregorian	y	y年
+zh-Hant-HK	gregorian	yM	M/y
+zh-Hant-HK	gregorian	yMd	d/M/y
+zh-Hant-HK	gregorian	yMMM	y年M月
+zh-Hant-HK	gregorian	yMMMd	y年M月d日
+zh-Hant-HK	gregorian	yMMMEd	y年M月d日EEE
+zh-Hant-HK	gregorian	yMMMM	y年M月
+zh-Hant-HK	gregorian	yMMMMd	y年M月d日
+zh-Hant-HK	gregorian	yMMMMEEEEd	y年M月d日 EEEE
+zh-Hant-HK	gregorian	yMEd	d/M/y（EEE）
+zh-Hant-HK	gregorian	yQ	y年QQQ
+zh-Hant-HK	gregorian	yQQQ	y年QQQ
+zh-Hant-HK	gregorian	yQQQQ	y年QQQQ
+zh-Hant-HK	gregorian	M	M月
+zh-Hant-HK	gregorian	MMM	LLL
+zh-Hant-HK	gregorian	MMMM	LLLL
+zh-Hant-HK	gregorian	Md	d/M
+zh-Hant-HK	gregorian	MEd	d/M（EEE）
+zh-Hant-HK	gregorian	MMMd	M月d日
+zh-Hant-HK	gregorian	MMMEd	M月d日EEE
+zh-Hant-HK	gregorian	MMMMd	M月d日
+zh-Hant-HK	gregorian	MMMMEEEEd	M月d日EEEE
+zh-Hant-HK	gregorian	d	d日
+zh-Hant-HK	gregorian	E	ccc
+zh-Hant-HK	gregorian	EEEE	cccc
+zh-Hant-HK	gregorian	Ed	d EEE
+zh-Hant-HK	gregorian	Gy	Gy年
+zh-Hant-HK	gregorian	GyMMM	Gy年M月
+zh-Hant-HK	gregorian	GyMMMd	Gy年M月d日
+zh-Hant-HK	gregorian	GyMMMEd	Gy年M月d日EEE
+zh-Hant-HK	gregorian	yw	
+zh-Hant-HK	gregorian	MMMMW	
+zh-Hant-HK	gregorian	j	ah時
+zh-Hant-HK	gregorian	jm	ah:mm
+zh-Hant-HK	gregorian	jms	ah:mm:ss
+zh-Hant-HK	gregorian	H	H時
+zh-Hant-HK	gregorian	Hm	HH:mm
+zh-Hant-HK	gregorian	Hms	HH:mm:ss
+zh-Hant-HK	gregorian	h	ah時
+zh-Hant-HK	gregorian	hm	ah:mm
+zh-Hant-HK	gregorian	hms	ah:mm:ss
+zh-Hant-HK	gregorian	ms	mm:ss
+zh-Hant-HK	gregorian	jmz	ah:mm [z]
+zh-Hant-HK	gregorian	jmv	ah:mm [v]
+zh-Hant-HK	gregorian	Hmz	HH:mm [z]
+zh-Hant-HK	gregorian	hmsz	ah:mm:ss [z]
+zh-Hant-HK	gregorian	jmsSSS	ah:mm:ss.SSS
+zh-Hant-HK	gregorian	yMdjm	d/M/y ah:mm
+zh-Hant-HK	gregorian	yMMMdjm	y年M月d日 ah:mm
+zh-Hant-HK	gregorian	yMMMMEEEEdjms	y年M月d日 EEEE ah:mm:ss
+zh-Hant-HK	gregorian	MMMdjm	M月d日 ah:mm
+zh-Hant-HK	gregorian	Ejm	EEE ah:mm
+zh-Hant-HK	gregorian	EEEEjm	EEEE ah:mm
+zh-Hant-HK	gregorian	yMMMMdjmz	y年M月d日 ah:mm [z]
+zh-Hant-HK	gregorian	jj	ah時
+zh-Hant-HK	gregorian	jjmm	ah:mm
+zh-Hant-HK	gregorian	J	h時
+zh-Hant-HK	gregorian	Jm	hh:mm
+zh-Hant-HK	gregorian	C	ah時
+zh-Hant-HK	gregorian	Cm	ah:mm
+zh-Hant-HK	gregorian	CCCm	aaaah:mm
+zh-Hant-HK	gregorian	yyMd	d/M/yy
+zh-Hant-HK	gregorian	yyyyMMdd	dd/MM/yyyy
+zh-Hant-HK	gregorian	yMMdd	dd/MM/y
+zh-Hant-HK	gregorian	MMdd	dd/MM
+zh-Hant-HK	gregorian	dMMMMy	y年M月d日
+zh-Hant-HK	gregorian	Bhm	Bh:mm
+zh-Hant-HK	gregorian	EBhm	EEEBh:mm
+zh-Hant-HK	gregorian	yD	y年 ├'該年第幾天': D┤
+zh-Hant-HK	gregorian	hhmm	ah:mm
+zh-Hant-HK	gregorian	HHmm	HH:mm
+zh-Hant-HK	gregorian	QQQ	QQQ
+zh-Hant-HK	gregorian	yyyy	yyyy年
+zh-Hant-HK	gregorian	yMMMMEEEEdHHmmss	y年M月d日 EEEE HH:mm:ss
+zh-Hant-HK	gregorian	Ehm	EEE ah:mm
+zh-Hant-HK	gregorian	EHm	EEE HH:mm
+zh-Hant-HK	gregorian	yQQQQQ	y年QQQQQ
+zh-Hant-HK	gregorian	MMMMM	LLLLL
+zh-Hant-HK	gregorian	GGGGyMd	GGGG y/M/d
+zh-Hant-HK	gregorian	yMMMMdE	y年M月d日 EEE
+zh-Hant-HK	gregorian	dd	dd日
+zh-Hant-HK	gregorian	MM	MM月
+zh-Hant-HK	gregorian	LLL	LLL
+zh-Hant-HK	gregorian	LLLL	LLLL
+zh-Hant-HK	gregorian	ccc	ccc
+zh-Hant-HK	gregorian	cccc	cccc
+zh-Hant-HK	gregorian	yMMMMccccd	y年M月d日 EEEE
+zh-Hant-HK	gregorian	jmmss	ah:mm:ss

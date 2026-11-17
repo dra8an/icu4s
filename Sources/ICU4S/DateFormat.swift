@@ -365,6 +365,22 @@ extension ICUDateFormat {
         chosen(calendarIdentifier, calendars).flatMap { resolve(date, time, nil, $0, identifier) }
     }
 
+    /// A formatter for a skeleton: the fields to show, in any order, for example "yMMMd" or "jm".
+    /// The pattern is the best one that the locale has for these fields: "d. MMM y" in German.
+    public func formatter(skeleton: String, options: ICUSkeletonOptions = [], calendar: ICUCalendarIdentifier, in locale: ICULocale) -> ICUDateFormatter {
+        named(nil, nil, nil, calendar, String(cString: locale.identifier), skeleton: skeleton, options: options)
+    }
+
+    /// A formatter for a skeleton, in a locale that is known only at run time.
+    public func formatter(skeleton: String, options: ICUSkeletonOptions = [], calendar: ICUCalendarIdentifier, inLocaleIdentifier identifier: String) -> ICUDateFormatter {
+        named(nil, nil, nil, calendar, identifier, skeleton: skeleton, options: options)
+    }
+
+    /// A formatter for a skeleton, with a calendar that is known only at run time, one of the calendars that the code names.
+    public func formatter(skeleton: String, options: ICUSkeletonOptions = [], calendarIdentifier: String, among calendars: [ICUCalendarIdentifier], inLocaleIdentifier identifier: String) -> ICUDateFormatter? {
+        chosen(calendarIdentifier, calendars).flatMap { resolve(nil, nil, nil, $0, identifier, skeleton: skeleton, options: options) }
+    }
+
     /// A formatter for a pattern in the syntax of CLDR, for example "d MMM y".
     public func formatter(pattern: String, calendar: ICUCalendarIdentifier, inLocaleIdentifier identifier: String) -> ICUDateFormatter {
         named(nil, nil, pattern, calendar, identifier)
@@ -380,15 +396,15 @@ extension ICUDateFormat {
         return calendars.first { String(cString: $0.identifier) == wanted }
     }
 
-    func named(_ date: ICUDateStyle?, _ time: ICUDateStyle?, _ pattern: String?, _ calendar: ICUCalendarIdentifier, _ locale: String) -> ICUDateFormatter {
-        guard let formatter = resolve(date, time, pattern, calendar, locale) else {
+    func named(_ date: ICUDateStyle?, _ time: ICUDateStyle?, _ pattern: String?, _ calendar: ICUCalendarIdentifier, _ locale: String, skeleton: String? = nil, options: ICUSkeletonOptions = []) -> ICUDateFormatter {
+        guard let formatter = resolve(date, time, pattern, calendar, locale, skeleton: skeleton, options: options) else {
             // The app linked the anchor of the calendar, so its data target says that it has the calendar.
             preconditionFailure("date formatting has no data or no code for the calendar \(String(cString: calendar.identifier))")
         }
         return formatter
     }
 
-    func resolve(_ date: ICUDateStyle?, _ time: ICUDateStyle?, _ rawPattern: String?, _ calendar: ICUCalendarIdentifier, _ locale: String) -> ICUDateFormatter? {
+    func resolve(_ date: ICUDateStyle?, _ time: ICUDateStyle?, _ rawPattern: String?, _ calendar: ICUCalendarIdentifier, _ locale: String, skeleton: String? = nil, options: ICUSkeletonOptions = []) -> ICUDateFormatter? {
         let namesTable = TableReader(table: self.names, locales: self.locales, kind: 2, name: "dates/names")
         let patternsTable = TableReader(table: self.patterns, locales: self.locales, kind: 4, name: "dates/patterns")
         let numbersTable = TableReader(table: self.numbers, locales: self.locales, kind: 3, name: "numbers")
@@ -417,7 +433,10 @@ extension ICUDateFormat {
         }
 
         let pattern: String
-        if let rawPattern {
+        if let skeleton {
+            pattern = PatternGenerator(patterns: patterns, patternsStart: place.start, names: names, numbers: numbers, numbersStart: numbersPlace.start,
+                                       calendarCode: names.calendarCode).bestPattern(skeleton, options: options)
+        } else if let rawPattern {
             pattern = rawPattern
         } else if let date, let time {
             // ICU4C always takes the "at time" form of the pattern that joins a date and a time.

@@ -29,6 +29,13 @@ The tables follow CLDR: a value is looked up in the locale and its parents, and 
 | `es-HN`, `nl-BE`, `sv-AX`, `ms-ID`, `ms-BN`, `zh-Hans-HK`, `zh-Hans-MO`, `zh-Hans-SG` | a date style of a calendar other than Gregorian: ICU the pattern of the parent locale | 30 to 64 dates for each calendar |
 | `ckb-IR` | the Persian calendar: the month names of the first group | 72 dates |
 
+The same cause shows in the best pattern for a skeleton with a time, in a calendar other than Gregorian (about 680 of 79,816 patterns for each calendar, in about 250 locales; the skeletons with only a date are all the same):
+
+- the time patterns that the generator starts from are those of the parent list (`af-NA`: ICU has `HH:mm` from `af`, the table `h:mm a` of `af-NA` itself, so `hhmm` gives `hh:mm a` in ICU and `h:mm a` here);
+- the pattern that joins a date and a time: ICU's root has no "same as" rule for the "at time" patterns of a calendar, so its generator takes the Gregorian ones. The table follows CLDR, where the patterns of these calendars are those of the generic calendar (`ca`, Hebrew calendar, `yMdjm`: ICU `d/M/y G H:mm`, the table `d/M/y G, H:mm`).
+
+In the Gregorian calendar one pattern of 79,816 differs: `fr-ML`, `yMdjm` (the "whole list" of `fr-ML` above).
+
 **ICU ships no zone names for `sr-Cyrl-ME`.** Its folder of zone names has no file for this locale (the other folders have one), so ICU4C gives the names of root: `Berlin`, `GMT+1`. The table gives the Serbian names: `Берлин`. 168 of the compared lines.
 
 One thing where the code follows ICU4C and not the calendar: 1582 has 355 days, but for the week of the year ICU4C counts 365, and so does this code.

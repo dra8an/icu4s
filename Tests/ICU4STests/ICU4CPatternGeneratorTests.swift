@@ -1,0 +1,150 @@
+// The tests of ICU4C for the best pattern of a skeleton: icu4c/source/test/intltest/dtptngts.cpp.
+// Each test has the name of the test of ICU4C, with its cases and its expected values.
+// What is not here, and why, is in Verification/icu4c-tests.md.
+
+import Foundation
+import Testing
+@testable import ICU4S
+import ICU4STestSupport
+
+@Suite struct ICU4CPatternGeneratorTests {
+    /// The best pattern. `locale` is as in ICU4C: "en_GB@calendar=coptic".
+    func best(_ locale: String, _ skeleton: String, _ options: ICUSkeletonOptions = []) throws -> String {
+        let parts = locale.split(separator: "@")
+        let calendar = parts.count > 1 ? String(parts[1].dropFirst("calendar=".count)) : "gregorian"
+        let identifier = parts[0] == "root" ? "und" : parts[0].replacingOccurrences(of: "_", with: "-")
+        return try #require(full.dateFormat.formatter(skeleton: skeleton, options: options, calendarIdentifier: calendar, among: allCalendars,
+                                                      inLocaleIdentifier: identifier)).pattern
+    }
+
+    @Test func testOptions() throws {
+        let cases: [(String, String, String, ICUSkeletonOptions)] = [
+            ("en", "Hmm", "HH:mm", []), ("en", "HHmm", "HH:mm", []), ("en", "hhmm", "h:mm\u{202F}a", []),
+            ("en", "Hmm", "HH:mm", .hourLength), ("en", "HHmm", "HH:mm", .hourLength), ("en", "hhmm", "hh:mm\u{202F}a", .hourLength),
+            ("da", "Hmm", "HH.mm", []), ("da", "HHmm", "HH.mm", []), ("da", "hhmm", "h.mm\u{202F}a", []),
+            ("da", "Hmm", "H.mm", .hourLength), ("da", "HHmm", "HH.mm", .hourLength), ("da", "hhmm", "hh.mm\u{202F}a", .hourLength),
+            ("en", "yyyy", "yyyy", []), ("en", "YYYY", "YYYY", []), ("en", "U", "y", []),
+            ("en@calendar=japanese", "yyyy", "y G", []), ("en@calendar=japanese", "YYYY", "Y G", []), ("en@calendar=japanese", "U", "y G", []),
+            // The 16 cases of the Chinese calendar are not here: the calendar is open.
+        ]
+        for (locale, skeleton, expected, options) in cases {
+            #expect(try best(locale, skeleton, options) == expected, "\(locale) \(skeleton)")
+        }
+    }
+
+    @Test func testAllFieldPatterns() throws {
+        // The Chinese calendar is not here: the calendar is open.
+        let locales = ["root", "root@calendar=japanese", "en", "en@calendar=japanese"]
+        let cases: [(Character, [Int], String)] = [
+            ("G", [1, 2, 3, 4, 5], "G"),
+            ("y", [1, 2, 3, 4], "yU"), ("Y", [1, 2, 3, 4], "Y"), ("u", [1, 2, 3, 4, 5], "yuU"), ("U", [1, 2, 3, 4, 5], "yU"),
+            ("Q", [1, 2, 3, 4], "Qq"), ("q", [1, 2, 3, 4], "Qq"),
+            ("M", [1, 2, 3, 4, 5], "ML"), ("L", [1, 2, 3, 4, 5], "ML"),
+            ("w", [1, 2], "w"), ("W", [1], "W"),
+            ("d", [1, 2], "d"), ("D", [1, 2, 3], "D"), ("F", [1], "F"), ("g", [7], "g"),
+            ("E", [1, 2, 3, 4, 5, 6], "Eec"), ("e", [1, 2, 3, 4, 5, 6], "Eec"), ("c", [1, 2, 3, 4, 5, 6], "Eec"),
+            ("a", [1, 2, 3, 4, 5], "a"), ("b", [1, 2, 3, 4, 5], "b"), ("B", [1, 2, 3, 4, 5], "B"),
+            ("h", [1, 2], "hK"), ("H", [1, 2], "Hk"), ("K", [1, 2], "hK"), ("k", [1, 2], "Hk"),
+            ("j", [1, 2], "hHKk"), ("J", [1, 2], "hHKk"), ("C", [1, 2], "hHKk"),
+            ("m", [1, 2], "m"), ("s", [1, 2], "s"), ("S", [1, 2, 3, 4], "S"), ("A", [8], "A"),
+            ("z", [1, 2, 3, 4], "z"), ("Z", [1, 2, 3, 4, 5], "Z"), ("O", [1, 4], "O"), ("v", [1, 4], "v"), ("V", [1, 2, 3, 4], "V"),
+            ("X", [1, 2, 3, 4, 5], "X"), ("x", [1, 2, 3, 4, 5], "x"),
+        ]
+        for locale in locales {
+            for (letter, lengths, oneOf) in cases {
+                for length in lengths {
+                    let skeleton = String(repeating: letter, count: length)
+                    let pattern = try best(locale, skeleton)
+                    #expect(!pattern.isEmpty, "\(locale) \(skeleton)")
+                    // The pattern has one of the letters, outside of quotes.
+                    var quoted = false, found = false
+                    for character in pattern {
+                        if character == "'" { quoted.toggle() } else if !quoted, oneOf.contains(character) { found = true }
+                    }
+                    #expect(found, "\(locale) \(skeleton): \(pattern)")
+                }
+            }
+        }
+    }
+
+    @Test func testC() throws {
+        let cases = [
+            ("zh-Hant-TW", "Cm", "Bh:mm"), ("zh-Hant-TW", "CCm", "Bhh:mm"), ("zh-Hant-TW", "CCCm", "BBBBh:mm"), ("zh-Hant-TW", "CCCCm", "BBBBhh:mm"),
+            ("zh-Hant-TW", "CCCCCm", "BBBBBh:mm"), ("zh-Hant-TW", "CCCCCCm", "BBBBBhh:mm"),
+            ("de", "Cm", "HH:mm"), ("de", "CCm", "HH:mm"), ("de", "CCCm", "HH:mm"), ("de", "CCCCm", "HH:mm"),
+            ("en", "Cm", "h:mm\u{202F}a"), ("en", "CCm", "hh:mm\u{202F}a"), ("en", "CCCm", "h:mm\u{202F}aaaa"), ("en", "CCCCm", "hh:mm\u{202F}aaaa"),
+            ("en", "CCCCCm", "h:mm\u{202F}aaaaa"), ("en", "CCCCCCm", "hh:mm\u{202F}aaaaa"),
+            ("gu-IN", "Cm", "h:mm B"), ("fi", "Cm", "H.mm"),
+            // Not here: "en-BN" and "und-IN". The data has no such locales, and the hour cycle of a region
+            // is stored with the locales of the data (Verification/icu4c-tests.md).
+        ]
+        for (locale, skeleton, expected) in cases {
+            #expect(try best(locale, skeleton, .hourLength) == expected, "\(locale) \(skeleton)")
+        }
+    }
+
+    @Test func testSkeletonsWithDayPeriods() {
+        var generator = PatternGenerator()
+        for pattern in ["a", "H", "m", "s", "h a", "B h"] { generator.addPattern(pattern, override: true) }
+        let cases = [
+            ("H", "H"), ("HH", "HH"), ("aH", "H"), ("aHH", "HH"), ("BH", "H"), ("BHH", "HH"), ("BBBBH", "H"),
+            ("h", "h a"), ("hh", "hh a"), ("ah", "h a"), ("ahh", "hh a"), ("aaaah", "h aaaa"), ("aaaahh", "hh aaaa"),
+            ("bh", "h b"), ("bhh", "hh b"), ("bbbbh", "h bbbb"),
+            ("Bh", "B h"), ("Bhh", "B hh"), ("BBBBh", "BBBB h"), ("BBBBhh", "BBBB hh"),
+            ("a", "a"), ("aaaaa", "aaaaa"), ("b", "b"), ("bbbb", "bbbb"), ("B", "B"), ("BBBB", "BBBB"),
+        ]
+        for (skeleton, expected) in cases {
+            #expect(generator.bestPattern(skeleton, options: .hourLength) == expected, "\(skeleton)")
+        }
+    }
+
+    @Test func testBestPattern() throws {
+        let cases = [
+            ("en_US", "E", "ccc"), ("en_US", "c", "c"), ("en_US", "e", "c"), ("en_US", "EE", "ccc"), ("en_US", "cc", "cc"), ("en_US", "ee", "cc"),
+            ("en_US", "EEE", "ccc"), ("en_US", "ccc", "ccc"), ("en_US", "eee", "ccc"),
+            ("en_US", "yMEd", "EEE, M/d/y"), ("en_US", "yMcd", "e, M/d/y"), ("en_US", "yMed", "e, M/d/y"),
+            ("en_US", "yMMEEdd", "EEE, MM/dd/y"), ("en_US", "yMMccdd", "ee, MM/dd/y"), ("en_US", "yMMeedd", "ee, MM/dd/y"),
+            ("en_US", "yMMMEd", "EEE, MMM d, y"), ("en_US", "yMMMcccd", "EEE, MMM d, y"), ("en_US", "yMMMeeed", "EEE, MMM d, y"),
+            ("en_US", "yMMMMEEEEd", "EEEE, MMMM d, y"), ("en_US", "yMMMMccccd", "EEEE, MMMM d, y"), ("en_US", "yMMMMeeeed", "EEEE, MMMM d, y"),
+            ("en_GB", "yMd", "dd/MM/y"), ("en_GB@calendar=coptic", "yMd", "dd/MM/y GGGGG"), ("en_GB@calendar=japanese", "yMd", "d/M/y GGGGG"),
+            ("en_GB@calendar=buddhist", "yMd", "dd/MM/y GGGGG"), ("sv_SE", "yMd", "y-MM-dd"),
+            ("ckb_IR", "mmSSS", "mm:ss\u{066B}SSS"), ("ckb_IR", "BSSS", "SSS \u{251C}'Dayperiod': B\u{2524}"),
+            ("en", "yMMMd", "MMM d, y"), ("en", "yMMMddd", "MMM ddd, y"), ("en", "yMMMEd", "EEE, MMM d, y"), ("en", "yMMMEddd", "EEE, MMM ddd, y"),
+            ("en", "MMMd", "MMM d"), ("en", "MMMddd", "MMM ddd"), ("en", "MMMMddd", "MMMM ddd"), ("en", "MMMMEddd", "EEE, MMMM ddd"),
+            ("fr", "yMMMd", "d MMM y"), ("fr", "yMMMddd", "ddd MMM y"), ("fr", "MMMd", "d MMM"), ("fr", "MMMddd", "ddd MMM"),
+            ("de", "MMMd", "d. MMM"), ("de", "MMMdd", "dd. MMM"),
+        ]
+        for (locale, skeleton, expected) in cases {
+            #expect(try best(locale, skeleton) == expected, "\(locale) \(skeleton)")
+        }
+    }
+
+    @Test func testISO8601() throws {
+        for locale in ["de-AT", "de-CH"] {
+            let formatter = try #require(full.dateFormat.formatter(skeleton: "jms", calendarIdentifier: "iso8601", among: allCalendars, inLocaleIdentifier: locale))
+            #expect(!formatter.pattern.contains("\u{251C}") && !formatter.pattern.contains("Minute"))
+            let medium = try #require(full.dateFormat.formatter(date: nil, time: .medium, calendarIdentifier: "iso8601", among: allCalendars, inLocaleIdentifier: locale))
+            let text = medium.format(secondsSince1970: 1_700_000_000)
+            #expect(!text.contains("\u{251C}") && !text.contains("Minute"))
+        }
+    }
+
+    @Test func testAlphabeticSubstitution23114() {
+        var generator = PatternGenerator()
+        for (pattern, skeleton) in [("y G", "Gy"), ("M/d/y G", "GyMd"), ("MMM y G", "GyMMM"), ("MMM d, y G", "GyMMMd"), ("EEE, MMM d, y G", "GyMMMEd")] {
+            generator.addPattern(pattern, skeleton: skeleton, override: true)
+        }
+        // An alphabetic month does not become a numeric one.
+        #expect(generator.bestPattern("GyMEd") == "EEE, MMM d, y G")
+    }
+
+    @Test func testTwoDigitYear() throws {
+        let cases = [
+            ("en", "yMMMd", "MMM d, y"), ("en", "yyMMMd", "MMM d, \u{2019}yy"), ("en", "yyyyMMMd", "MMM d, yyyy"),
+            ("de", "yMMMd", "d. MMM y"), ("de", "yyMMMd", "d. MMM yy"), ("de", "yyyyMMMd", "d. MMM yyyy"),
+        ]
+        for (locale, skeleton, expected) in cases {
+            #expect(try best(locale, skeleton) == expected, "\(locale) \(skeleton)")
+        }
+    }
+}

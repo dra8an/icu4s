@@ -41,7 +41,7 @@ Each step ends with tests and, where ICU4C has the function, a comparison for ev
 - [x] B4. The other day periods (noon, morning, ...): names and rules, for the pattern letters b and B
 - [ ] B5. The other calendars, with the calendar code of `icu-swift`
 - [ ] B6. Time zones: names (`zones/names`) and rules (`zones/rules`); full and long time styles
-- [ ] B7. Skeletons: the best pattern for a skeleton (the date-time pattern generator of ICU), hour cycles
+- [x] B7. Skeletons: the best pattern for a skeleton (the date-time pattern generator of ICU), hour cycles
 - [ ] B8. The tests of ICU4C for date formatting, file by file, listed in `Verification/icu4c-tests.md`
 - 2026-11-16 17:50. B1 to B4 done. Date formatting against ICU4C (Gregorian, 4 date styles, medium and short time, each pair, 16 points in time, all 907 locales): 203,136 of 203,168 the same; the 32 others are fr-ML (known). `swift test`: 38 tests. The cut tests now read `Tests/Golden/cuts.json`, written by `DataBuild/cut_reference.py` (run it after a change of the data). Next: B5, the other calendars.
 - 2026-11-16 18:25. B5 first part: the calendars iso8601, buddhist, roc, japanese (built on the Gregorian calendar, as in ICU4C). Date styles against ICU4C, 907 locales, 23 points in time each: iso8601 all the same; buddhist, roc, japanese the same except known causes (Verification/known-differences.md). The Japanese calendar inherits the Gregorian eras (new rule in the table: a fallback with the bit 128). `swift test`: 40 tests. Next in B5: bring the calendar code of icu-swift (coptic, ethiopic, hebrew, indian, persian, islamic, chinese, dangi). Then weeks (letter Y, w, e), B6, B7.
@@ -63,7 +63,14 @@ Each step ends with tests and, where ICU4C has the function, a comparison for ev
 
 A port of the date-time pattern generator of ICU4C (`icu4c/source/i18n/dtptngen.cpp` in `experiments/02-icu4c-manifest/work/src`): the table `dtTypes`, `DateTimeMatcher::set` and `getDistance`, `getBestRaw`, `adjustFieldTypes`, `getBestAppending`, `getBestPattern`, `addICUPatterns`, `addCanonicalItems`, `mapSkeletonMetacharacters`.
 
-- [ ] B7a. Data: the hour cycle of each locale (supplemental `timeData`: preferred and allowed, by region) in the table of date names under the calendar 0, as the week rule is. The skeleton patterns and the append items are already in `dates/patterns`.
-- [ ] B7b. `Sources/ICU4S/Skeleton.swift`: the matcher and the best pattern. API: `ICUDateFormat.tables.formatter(skeleton: "yMMMd", calendar: .gregorian, in: .de)`.
-- [ ] B7c. Against ICU4C: an oracle with `udatpg_getBestPattern` for about 60 skeletons, all locales, the Gregorian calendar and 3 others. Then the cases of `dtptngts.cpp`.
+- [x] B7a. Data: the hour cycle of each locale (supplemental `timeData`: preferred and allowed, by region) in the table of date names under the calendar 0, as the week rule is. The skeleton patterns and the append items are already in `dates/patterns`.
+- [x] B7b. `Sources/ICU4S/Skeleton.swift`: the matcher and the best pattern. API: `ICUDateFormat.tables.formatter(skeleton: "yMMMd", calendar: .gregorian, in: .de)`.
+- [x] B7c. Against ICU4C: an oracle with `udatpg_getBestPattern` for about 60 skeletons, all locales, the Gregorian calendar and 3 others. Then the cases of `dtptngts.cpp`.
 - After B7: the generic names of zones (v, VVVV), the calendars that are open (islamic, islamic-rgsa, chinese, dangi), `dadrfmt.cpp` with `format.txt`, then number formatting.
+- 2026-11-17. B7 done: skeletons. `formatter(skeleton: "yMMMd", options:, calendar:, in:)`. Against ICU4C: 88 skeletons × 907 locales, Gregorian 79,815 of 79,816 the same (fr-ML known); Japanese and Hebrew: all date skeletons the same, the skeletons with a time differ in about 250 locales (known cause, `Verification/known-differences.md`). 8 tests of `dtptngts.cpp` ported (`Tests/ICU4STests/ICU4CPatternGeneratorTests.swift`). Tests: 45 + 19.
+
+### Next (in this order)
+1. Generic zone names (v, vvvv, VVVV): zone → region, primary zones, region names, the formats "{0} Time". Then the open cases of `tzfmttst.cpp`.
+2. The calendars that are open: islamic and islamic-rgsa (port ICU's moon age), chinese and dangi (cyclic names, leap months).
+3. `dadrfmt.cpp` with `testdata/format.txt`, `dtfmttst.cpp`, `dtfmrgts.cpp`, `calregts.cpp` and the other date tests in `Verification/icu4c-tests.md`.
+4. Number formatting, units, display names, converters.

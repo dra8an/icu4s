@@ -82,6 +82,19 @@ case "zones":
         }
         print(out, terminator: "")
     }
+case "skeletons":
+    // icu4s-verify skeletons <calendar> <skeletons file>     standard input: one locale on each line
+    // Each line of the output: locale, calendar, skeleton, the best pattern.
+    let calendar = arguments[1]
+    let skeletons = try! String(contentsOfFile: arguments[2], encoding: .utf8).split(separator: "\n").map(String.init)
+    while let locale = readLine() {
+        var out = ""
+        for skeleton in skeletons {
+            let formatter = data.dateFormat.formatter(skeleton: skeleton, calendarIdentifier: calendar, among: allCalendars, inLocaleIdentifier: locale)!
+            out += "\(locale)\t\(calendar)\t\(skeleton)\t\(formatter.pattern)\n"
+        }
+        print(out, terminator: "")
+    }
 case "offsets":
     // icu4s-verify offsets <first> <last> <step>     standard input: one zone identifier on each line
     // For each zone: a line for the first point in time, and a line where the offset is not the offset of the point before.

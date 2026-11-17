@@ -85,6 +85,12 @@ dates/names: a key is 32 bits: calendar (8 bits), set (8 bits), item (16 bits).
         "a" + the item of its day period. The text is empty when the locale has no rule.
         Its set 0, item 1 is the week rule of the locale: 2 digits. The first day of the week
         (0 Sunday to 6 Saturday), and how many days of a year its first week must have (1 to 7).
+        Its set 0, item 2 is the hour cycle of the locale, for skeletons: the preferred hour letter
+        and the allowed forms, "H|H h hB".
+        Its set 1 is the names of the fields of a date ("year", "month"), for a skeleton with a field
+        that no pattern of the locale has. The item is the number of the field in ICU: 0 era, 1 year,
+        2 quarter, 3 month, 4 week of year, 5 week of month, 6 weekday, 7 day of year, 8 weekday of
+        month, 9 day, 10 day period, 11 hour, 12 minute, 13 second, 15 zone.
     Section:
         4  the calendars that the table has in full: bit n is set for the calendar with the code n
         4  number of fallbacks
@@ -179,6 +185,9 @@ APPEND_ITEMS = ["Era", "Year", "Quarter", "Month", "Week", "Day", "Day-Of-Week",
 TYPES = ["months", "days", "quarters", "eras", "dayPeriods"]
 DAY_PERIOD_RULES_KEY = 0   # dates/names: calendar 0, set 0, item 0
 WEEK_RULE_KEY = 1          # dates/names: calendar 0, set 0, item 1
+HOUR_CYCLE_KEY = 2         # dates/names: calendar 0, set 0, item 2
+FIELD_NAMES = ["era", "year", "quarter", "month", "week", "weekOfMonth", "weekday", "dayOfYear", "weekdayOfMonth", "day",
+               "dayperiod", "hour", "minute", "second", None, "zone"]
 INHERITS = 128             # a fallback from "set + 128": the set inherits the items of the target
 CONTEXTS = ["format", "stand-alone"]
 WIDTHS = ["wide", "abbreviated", "narrow", "short"]

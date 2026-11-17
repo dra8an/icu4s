@@ -174,6 +174,11 @@ class DateNames:
             if not element.get("alt"):
                 for territory in element.get("territories").split():
                     self.min_days[territory] = int(element.get("count"))
+        # The hour cycle: by region, or by language and region. The preferred hour letter and the allowed forms.
+        self.hours = {}
+        for element in supplemental.findall("./timeData/hours"):
+            for region in element.get("regions").split():
+                self.hours[region] = "%s|%s" % (element.get("preferred"), element.get("allowed"))
         # A calendar can inherit the eras of another one (the Japanese calendar: the Gregorian eras).
         self.inherited_eras = {}
         supplemental = ElementTree.parse(os.path.join(cldr_folder, "supplemental", "supplementalData.xml")).getroot()
@@ -193,6 +198,12 @@ class DateNames:
             self.fallbacks = read_fallbacks(calendars)
         elif any(next(calendar.iter("alias"), None) is not None for calendar in calendars):
             sys.exit("%s: an alias outside of root" % locale)
+        # The names of the fields of a date.
+        for field in root.findall("./dates/fields/field"):
+            if field.get("type") in tables.FIELD_NAMES:
+                for element in field.findall("displayName"):
+                    if cldr.usable(element, self.skipped):
+                        entries[1 << 16 | tables.FIELD_NAMES.index(field.get("type"))] = element.text or ""
 
     def finish(self, locales):
         # The rules of the day periods: ICU finds them by the identifier without its last part,
@@ -212,6 +223,13 @@ class DateNames:
             first = self.first_day.get(region, self.first_day["001"])
             minimum = self.min_days.get(region, self.min_days["001"])
             self.own[locale][tables.WEEK_RULE_KEY] = "%d%d" % (first, minimum)
+        # The hour cycle of each locale, as ICU4C finds it: by language and region, then by region.
+        # With no region in the identifier, the language and the region are those of the likely subtags.
+        for locale, region in cldr.regions_of(self.cldr_folder, locales.parents, root_region=None).items():
+            language = locale.split("-")[0]
+            if locale == "und":
+                region = "001"   # root has the hour cycle of the world, as in ICU4C
+            self.own[locale][tables.HOUR_CYCLE_KEY] = self.hours.get("%s_%s" % (language, region), self.hours.get(region, "H|H"))
         table = tables.Table(self.kind)
         table.calendars = self.calendars
         table.fallbacks = self.fallbacks
