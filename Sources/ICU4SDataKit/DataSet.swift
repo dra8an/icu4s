@@ -115,37 +115,49 @@ public struct Table: Equatable, Sendable {
 
     /// The full lookup: for dates/names it follows the fallbacks of the sets.
     public func lookup(_ locales: LocaleList, _ locale: String, _ key: Int) -> (text: [UInt8], source: String)? {
+        let first = key >> 16
         var key = key
         for _ in 0..<8 {
             if let found = direct(locales, locale, key) { return found }
-            guard Registry.calendarKinds.contains(kind), let target = fallbacks[key >> 16] else { return nil }
+            guard Registry.calendarKinds.contains(kind), let target = fallbacks[key >> 16] else { break }
             key = target << 16 | key & 0xFFFF
         }
+        // A set can inherit the items of another set: the eras of the Japanese calendar.
+        if let inherited = fallbacks[first | Table.inherits] { return lookup(locales, locale, inherited << 16 | key & 0xFFFF) }
         return nil
     }
 
-    /// dates/names: the items that a set has. Root has every item of every set, or a fallback to a set that has them.
+    /// The bit of a set in the "from" of a fallback that makes it an inheritance (see DataBuild/tables.py).
+    public static let inherits = 128
+
+    /// Kinds with calendars: the items that a set has. Root has every item of every set, or a fallback
+    /// to a set that has them. The items of a set that it inherits are added.
     public func items(_ group: Int) -> [Int] {
-        var group = group
+        let first = group
+        var group = group, found: [Int] = []
         for _ in 0..<8 {
-            let found = (entries["und"] ?? [:]).keys.filter { $0 >> 16 == group }.map { $0 & 0xFFFF }.sorted()
-            guard found.isEmpty, let next = fallbacks[group] else { return found }
+            found = (entries["und"] ?? [:]).keys.filter { $0 >> 16 == group }.map { $0 & 0xFFFF }.sorted()
+            guard found.isEmpty, let next = fallbacks[group] else { break }
             group = next
         }
-        return []
+        if let inherited = fallbacks[first | Table.inherits] { found = Set(found).union(items(inherited)).sorted() }
+        return found
     }
 
     /// dates/names: the table with these calendars, and the sets that their fallbacks reach.
     public func cutCalendars(_ asked: [String]) -> Table {
         let codes = Set(asked.compactMap { Registry.calendars[$0] }).intersection(calendars)
         var reached = Set(0..<256)   // calendar 0: what belongs to no calendar
-        for calendar in codes {
-            for set in 0..<40 {
-                var group: Int? = calendar << 8 | set
-                while let current = group, !reached.contains(current) {
-                    reached.insert(current)
-                    group = fallbacks[current]
+        var groups = codes.flatMap { calendar in (0..<40).map { calendar << 8 | $0 } }
+        while let start = groups.popLast() {
+            var group: Int? = start
+            while let current = group, !reached.contains(current) {
+                reached.insert(current)
+                if let inherited = fallbacks[current | Table.inherits] {
+                    reached.insert(current | Table.inherits)
+                    groups.append(inherited)
                 }
+                group = fallbacks[current]
             }
         }
         var result = Table(kind: kind)

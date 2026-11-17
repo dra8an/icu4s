@@ -79,7 +79,8 @@ func golden(_ name: String) -> [Substring] {
         let hebrew = try #require(full.dateNames.names(forCalendarIdentifier: "hebrew", inLocaleIdentifier: "en"))
         #expect(hebrew.months().count == 14 && hebrew.months()[13] == "Adar II")
         let japanese = try #require(full.dateNames.names(forCalendarIdentifier: "japanese", inLocaleIdentifier: "ja"))
-        #expect(japanese.eras().map(\.era) == [232, 233, 234, 235, 236] && japanese.eras().last?.name == "令和")
+        // The Japanese calendar inherits the 2 eras of the Gregorian calendar, for the time before its own eras.
+        #expect(japanese.eras().map(\.era) == [0, 1, 232, 233, 234, 235, 236] && japanese.eras().last?.name == "令和" && japanese.eras().first?.name == "紀元前")
         #expect(full.dateNames.names(forCalendarIdentifier: "martian", inLocaleIdentifier: "de") == nil)
         #expect(full.dateNames.names(forCalendarIdentifier: "Gregorian", inLocaleIdentifier: "de") != nil)
     }
@@ -137,7 +138,7 @@ func golden(_ name: String) -> [Substring] {
         }
         #expect(same > 85_000)
         #expect(different == ["ckb-IR": 36, "cs": 24, "es-PY": 55, "id": 5])
-        #expect(Set(onlyICU.keys) == ["japanese eras 0", "japanese eras 1", "chinese eras 0", "dangi eras 0"])
+        #expect(Set(onlyICU.keys) == ["chinese eras 0", "dangi eras 0"])
         #expect(Set(onlyTable.keys) == ["ethiopic-amete-alem eras 1"])
     }
 }

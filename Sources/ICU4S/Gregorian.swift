@@ -21,6 +21,8 @@ public struct ICUDateFields: Sendable, Equatable {
     public var millisecond: Int
     /// The offset from UTC of these fields, in seconds.
     public var offset: Int
+    /// The year of the Gregorian calendar in which the year of this calendar starts (the pattern letter r).
+    public var relatedYear: Int = 0
 }
 
 enum GregorianCalendar {
@@ -77,6 +79,7 @@ enum GregorianCalendar {
         return ICUDateFields(era: year > 0 ? 1 : 0, year: year > 0 ? year : 1 - year, extendedYear: year, month: month, day: day,
                              weekday: floorDivide(days + 4, 7).remainder, dayOfYear: dayOfYear,
                              hour: millisecondsOfDay / 3_600_000, minute: millisecondsOfDay / 60_000 % 60,
-                             second: millisecondsOfDay / 1000 % 60, millisecond: millisecondsOfDay % 1000, offset: offset)
+                             second: millisecondsOfDay / 1000 % 60, millisecond: millisecondsOfDay % 1000, offset: offset,
+                             relatedYear: year)
     }
 }

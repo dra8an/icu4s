@@ -89,6 +89,10 @@ dates/names: a key is 32 bits: calendar (8 bits), set (8 bits), item (16 bits).
     A lookup of (calendar, set, item) in a locale tries the locale and its parents. When none has
     the key, and the set has a fallback, the lookup starts again at the same locale with the
     set of the fallback. This is the rule of CLDR for an alias.
+    A fallback whose "from" has the bit 128 of the set is an inheritance: when the lookup of the
+    set (the same number without the bit) found nothing, also through its fallbacks, the lookup
+    starts again with the target. The Japanese calendar inherits the eras of the Gregorian
+    calendar in this way: the era 1 of the Japanese calendar is the era 1 of the Gregorian calendar.
 
 dates/patterns: a key is 32 bits: calendar (8 bits), set (8 bits), item (16 bits), as in dates/names.
         set       0 date formats, 1 time formats, 2 date-time formats, 3 date-time formats "at time",
@@ -154,6 +158,7 @@ APPEND_ITEMS = ["Era", "Year", "Quarter", "Month", "Week", "Day", "Day-Of-Week",
                 "Date-Timezone", "Time-Day-Of-Week"]
 TYPES = ["months", "days", "quarters", "eras", "dayPeriods"]
 DAY_PERIOD_RULES_KEY = 0   # dates/names: calendar 0, set 0, item 0
+INHERITS = 128             # a fallback from "set + 128": the set inherits the items of the target
 CONTEXTS = ["format", "stand-alone"]
 WIDTHS = ["wide", "abbreviated", "narrow", "short"]
 
@@ -288,33 +293,46 @@ class Table:
 
     def lookup(self, locales, locale, key):
         """The full lookup: for dates/names it follows the fallbacks of the sets."""
+        first = date_group(key)
         for _ in range(8):
             text, source = self.direct(locales, locale, key)
             if text is not None or self.kind not in CALENDAR_KINDS:
                 return text, source
             target = self.fallbacks.get(date_group(key))
             if target is None:
-                return None, None
+                break
             key = target << 16 | key & 0xFFFF
-        raise ValueError("the fallbacks of %s do not end" % group_text(date_group(key)))
+        else:
+            raise ValueError("the fallbacks of %s do not end" % group_text(date_group(key)))
+        if first | INHERITS in self.fallbacks:
+            return self.lookup(locales, locale, self.fallbacks[first | INHERITS] << 16 | key & 0xFFFF)
+        return None, None
 
     def items(self, group):
-        """dates/names: the items that a set has. Root has every item of every set, or a fallback to a set that has them."""
+        """Kinds with calendars: the items that a set has. Root has every item of every set, or a
+        fallback to a set that has them. The items of a set that it inherits are added."""
+        first, found = group, []
         for _ in range(8):
             found = sorted(key & 0xFFFF for key in self.entries.get("und", ()) if date_group(key) == group)
             if found or group not in self.fallbacks:
-                return found
+                break
             group = self.fallbacks[group]
-        return []
+        if first | INHERITS in self.fallbacks:
+            found = sorted(set(found) | set(self.items(self.fallbacks[first | INHERITS])))
+        return found
 
     def cut_calendars(self, asked):
         """dates/names: the table with these calendars, and the sets that their fallbacks reach."""
         asked = {CALENDARS[name] for name in asked} & self.calendars
-        groups = {calendar << 8 | a_set for calendar in asked for a_set in range(40)}
+        groups = [calendar << 8 | a_set for calendar in asked for a_set in range(40)]
         reached = set(range(256))   # calendar 0: what belongs to no calendar
-        for group in groups:
+        while groups:
+            group = groups.pop()
             while group is not None and group not in reached:
                 reached.add(group)
+                if group | INHERITS in self.fallbacks:
+                    reached.add(group | INHERITS)
+                    groups.append(self.fallbacks[group | INHERITS])
                 group = self.fallbacks.get(group)
         result = Table(self.kind)
         result.calendars = asked

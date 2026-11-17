@@ -142,9 +142,48 @@ func seconds(_ year: Int, _ month: Int, _ day: Int, _ hour: Int = 0, _ minute: I
         #expect(text("h B", "haw", 15) == "3 PM")
     }
 
-    @Test func otherCalendarsAreNotYetThere() {
-        #expect(full.dateFormat.formatter(date: .full, forCalendarIdentifier: "japanese", inLocaleIdentifier: "ja") == nil)
+    @Test func calendarsWithNoFieldsYet() {
+        #expect(full.dateFormat.formatter(date: .full, forCalendarIdentifier: "hebrew", inLocaleIdentifier: "he") == nil)
         #expect(full.dateFormat.formatter(date: .full, forCalendarIdentifier: "martian", inLocaleIdentifier: "ja") == nil)
+    }
+
+    /// The calendars that ICU4C builds on its Gregorian calendar.
+    @Test func gregorianBasedCalendars() throws {
+        func text(_ calendar: String, _ locale: String, _ style: ICUDateStyle, _ when: Double) throws -> String {
+            try #require(full.dateFormat.formatter(date: style, forCalendarIdentifier: calendar, inLocaleIdentifier: locale)).format(secondsSince1970: when)
+        }
+        let day = seconds(2024, 1, 5)
+        #expect(try text("buddhist", "th", .long, day) == "5 มกราคม 2567")
+        #expect(try text("buddhist", "en", .medium, day) == "Jan 5, 2567 BE")
+        #expect(try text("roc", "zh-Hant", .long, day) == "民國113年1月5日")
+        #expect(try text("roc", "en", .medium, seconds(1911, 12, 31)) == "Dec 31, 1 B.R.O.C.")
+        #expect(try text("iso8601", "en", .short, day) == "2024-01-05")
+        // The Japanese calendar: the first year of an era is written with the sign for "origin" in Japanese.
+        #expect(try text("japanese", "ja", .long, seconds(2019, 5, 1)) == "令和元年5月1日")
+        #expect(try text("japanese", "ja", .long, seconds(2019, 4, 30)) == "平成31年4月30日")
+        #expect(try text("japanese", "ja", .short, day) == "R6/1/5")
+        #expect(try text("japanese", "en", .medium, seconds(1989, 1, 7)) == "Jan 7, 64 Shōwa")
+        // Before the era Meiji, the Japanese calendar has the eras of the Gregorian calendar.
+        #expect(try text("japanese", "en", .medium, seconds(1868, 1, 1)) == "Jan 1, 1868 AD")
+        #expect(CalendarSystem.fields(calendar: "japanese", secondsSince1970: seconds(1868, 10, 23), offset: 0).era == 232)
+        #expect(CalendarSystem.fields(calendar: "japanese", secondsSince1970: seconds(1868, 10, 22), offset: 0).era == 1)
+    }
+
+    /// The date styles of the other calendars, as ICU4C 80 formats them for the sample locales.
+    @Test func otherCalendarsAgainstICU4C() throws {
+        var same = 0, different: [String] = []
+        var cache: [String: ICUDateFormatter] = [:]
+        for line in golden("format-calendars-icu4c.txt") {
+            let fields = line.split(separator: "\t", omittingEmptySubsequences: false)
+            let key = "\(fields[0]) \(fields[1]) \(fields[2])"
+            if cache[key] == nil {
+                let style = ICUDateStyle(rawValue: Int(fields[2].dropFirst())!)!
+                cache[key] = try #require(full.dateFormat.formatter(date: style, forCalendarIdentifier: String(fields[1]), inLocaleIdentifier: String(fields[0])))
+            }
+            if cache[key]!.format(secondsSince1970: Double(fields[3])!) == fields[4] { same += 1 } else { different.append(String(line)) }
+        }
+        #expect(same > 10_000)
+        #expect(different.isEmpty, "\(different.prefix(3))")
     }
 
     /// What ICU4C 80 formats for the sample locales: 4 date styles, medium and short time, and each pair,

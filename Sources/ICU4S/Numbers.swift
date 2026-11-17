@@ -8,7 +8,7 @@ struct Digits: Sendable {
     /// The 10 digits, from 0 to 9. nil for the digits of ASCII.
     let digits: [String]?
     /// True when this version can write numbers in the system.
-    var isSupported: Bool { digits != nil || system == "latn" || system == "roman" || system == "romanlow" }
+    var isSupported: Bool { digits != nil || ["latn", "roman", "romanlow", "jpanyear"].contains(system) }
 
     static let latin = Digits(system: "latn", digits: nil)
 
@@ -28,6 +28,8 @@ struct Digits: Sendable {
     func text(_ value: Int, minimum: Int = 1) -> String {
         if system == "roman", let roman = Digits.roman(value) { return roman }
         if system == "romanlow", let roman = Digits.roman(value) { return roman.lowercased() }
+        // The first year of a Japanese era is written with the sign for "origin".
+        if system == "jpanyear", value == 1 { return "元" }
         var plain = String(value)
         if plain.count < minimum { plain = String(repeating: "0", count: minimum - plain.count) + plain }
         guard let digits else { return plain }

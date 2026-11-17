@@ -11,6 +11,10 @@ ICU_DATA=${2:-experiments/02-icu4c-manifest/work/src/icu4c/source/data}
 [ -f "$ICU/lib/libicui18n.dylib" ] || { echo "no ICU4C in $ICU"; exit 1; }
 W=work/verify
 mkdir -p $W Tests/Golden
+# The calendars of date formatting beside the Gregorian calendar, and more points in time for them:
+# 1868-01-01, the first days of the eras Taisho, Showa, Heisei and Reiwa, the last day of Heisei, 1900-12-31.
+OTHER_CALENDARS="iso8601 buddhist roc japanese"
+ERA_STARTS="-3218832000 -1812153600 -1357603200 600220800 1556668800 1556582400 -2177539200"
 SAMPLE="und en en-GB de de-AT fr fr-CA fr-ML es es-MX es-419 es-PY ja zh zh-Hant zh-Hant-HK ar ar-EG he hi th ru ko pt pt-PT sv fa am cs id ckb-IR haw"
 
 swift build -c release --product icu4s-verify 2>&1 | grep -E "error|Build complete" || true
@@ -55,15 +59,32 @@ python3 -I -B Verification/instants.py > $W/instants.txt
 $VERIFY format gregorian $(cat $W/instants.txt) < $W/locales.txt > $W/format-swift.txt
 DYLD_LIBRARY_PATH=$ICU/lib $W/icu_format gregorian $(cat $W/instants.txt) < $W/locales.txt > $W/format-icu.txt
 python3 -I -B Verification/compare_lines.py $W/format-swift.txt $W/format-icu.txt
+# The other calendars: only the date styles. For the time and for the pattern that joins a date and
+# a time, ICU takes the patterns of a parent locale in many locales (Verification/known-differences.md).
+for CALENDAR in $OTHER_CALENDARS; do
+    echo
+    echo "== date formatting: the calendar $CALENDAR, 4 date styles, 23 points in time =="
+    $VERIFY format $CALENDAR $(cat $W/instants.txt) $ERA_STARTS < $W/locales.txt | grep "	d[0-3]	" > $W/format-$CALENDAR-swift.txt
+    DYLD_LIBRARY_PATH=$ICU/lib $W/icu_format $CALENDAR $(cat $W/instants.txt) $ERA_STARTS < $W/locales.txt | grep "	d[0-3]	" > $W/format-$CALENDAR-icu.txt
+    python3 -I -B Verification/compare_lines.py $W/format-$CALENDAR-swift.txt $W/format-$CALENDAR-icu.txt
+done
 } | tee Verification/results.txt
 
 # The samples for the tests: the output of ICU4C for some locales.
 python3 -I -B - $W "$SAMPLE" <<'PYEND'
 import sys
 work, sample = sys.argv[1], set(sys.argv[2].split())
-for source, target in (("dates-icu.txt", "Tests/Golden/date-names-icu4c.txt"), ("regions-icu.tsv", "Tests/Golden/regions-icu4c.tsv"),
-                       ("format-icu.txt", "Tests/Golden/format-icu4c.txt")):
+import glob
+sources = [("dates-icu.txt", "Tests/Golden/date-names-icu4c.txt"), ("regions-icu.tsv", "Tests/Golden/regions-icu4c.tsv"),
+           ("format-icu.txt", "Tests/Golden/format-icu4c.txt")]
+for source, target in sources:
     lines = [line for line in open(work + "/" + source, encoding="utf-8") if line.split("\t", 1)[0] in sample]
     open(target, "w", encoding="utf-8").write("".join(lines))
     print("%s: %d lines" % (target, len(lines)))
+# The other calendars: one file, the date styles of the sample locales.
+lines = []
+for path in sorted(glob.glob(work + "/format-*-icu.txt")):
+    lines += [line for line in open(path, encoding="utf-8") if line.split("\t", 1)[0] in sample]
+open("Tests/Golden/format-calendars-icu4c.txt", "w", encoding="utf-8").write("".join(lines))
+print("Tests/Golden/format-calendars-icu4c.txt: %d lines" % len(lines))
 PYEND

@@ -23,7 +23,8 @@ func groups(_ calendars: [String]) -> [Int] {
         #expect(full.kinds == ["names/regions", "dates/names", "numbers", "dates/patterns"])
         #expect(full.tables["names/regions"]!.entries.count == 314)
         #expect(full.tables["dates/names"]!.calendars.count == 19)
-        #expect(full.tables["dates/names"]!.fallbacks.count == 509)
+        // 509 aliases of root, and 3 inheritances: the eras of the Japanese calendar, in 3 widths.
+        #expect(full.tables["dates/names"]!.fallbacks.count == 512)
         #expect(full.tables["dates/patterns"]!.calendars.count == 19)
         #expect(full.tables["dates/patterns"]!.strings.contains("yMMMd"))
         #expect(full.tables["dates/patterns"]!.strings == full.tables["dates/patterns"]!.strings.sorted { $0.utf8.lexicographicallyPrecedes($1.utf8) })
@@ -62,7 +63,8 @@ func groups(_ calendars: [String]) -> [Int] {
         #expect(text(dates.lookup(full.locales, "de-AT", monthsWide << 16)) == "Jänner")
         #expect(dates.items(monthsWide) == Array(0..<12))
         #expect(dates.items(Registry.calendars["hebrew"]! << 8 | 0).count == 14)
-        #expect(dates.items(Registry.calendars["japanese"]! << 8 | 3 << 3 | 1) == [232, 233, 234, 235, 236])
+        #expect(dates.items(Registry.calendars["japanese"]! << 8 | 3 << 3 | 1) == [0, 1, 232, 233, 234, 235, 236])
+        #expect(text(dates.lookup(full.locales, "en", (Registry.calendars["japanese"]! << 8 | 3 << 3 | 0) << 16 | 1)) == "Anno Domini")
     }
 }
 
@@ -165,14 +167,19 @@ let five = ["de", "en", "ja", "sv", "es-MX"]
     }
 
     @Test func calendarCutFollowsTheFallbacks() {
-        let dates = full.tables["dates/names"]!.cutCalendars(["japanese"])
-        let gregorian = Registry.calendars["gregorian"]!, japanese = Registry.calendars["japanese"]!
-        #expect(dates.calendars == [japanese])
-        let kept = Set(dates.entries["und"]!.keys.map { $0 >> 16 })
-        // The Japanese calendar uses the Gregorian months, and not the Gregorian eras.
+        let gregorian = Registry.calendars["gregorian"]!, japanese = Registry.calendars["japanese"]!, buddhist = Registry.calendars["buddhist"]!
+        func isEras(_ group: Int, _ calendar: Int) -> Bool { group >> 8 == calendar && (group & 255) >> 3 == 3 }
+        // The Buddhist calendar uses the Gregorian months, and not the Gregorian eras.
+        var dates = full.tables["dates/names"]!.cutCalendars(["buddhist"])
+        var kept = Set(dates.entries["und"]!.keys.map { $0 >> 16 })
+        #expect(dates.calendars == [buddhist])
         #expect(kept.contains(gregorian << 8 | 0))            // the months of the Gregorian calendar: format, wide
-        #expect(!kept.contains { $0 >> 8 == gregorian && ($0 & 255) >> 3 == 3 })
-        #expect(kept.contains { $0 >> 8 == japanese && ($0 & 255) >> 3 == 3 })
+        #expect(!kept.contains { isEras($0, gregorian) } && kept.contains { isEras($0, buddhist) })
+        // The Japanese calendar has its own eras, and it inherits the Gregorian eras.
+        dates = full.tables["dates/names"]!.cutCalendars(["japanese"])
+        kept = Set(dates.entries["und"]!.keys.map { $0 >> 16 })
+        #expect(kept.contains { isEras($0, gregorian) } && kept.contains { isEras($0, japanese) })
+        #expect(dates.fallbacks[japanese << 8 | 3 << 3 | 1 | Table.inherits] == gregorian << 8 | 3 << 3 | 1)
         // What belongs to no calendar stays: the rule of the day periods.
         #expect(dates.entries["ja"]?[0] != nil)
     }

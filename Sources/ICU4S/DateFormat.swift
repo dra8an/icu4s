@@ -106,7 +106,7 @@ public struct ICUDateFormatter: Sendable {
     /// Which day period each hour is in, for the pattern letter B (see DataBuild/tables.py). nil: the locale has no rule.
     let dayPeriodRule: [UInt8]?
 
-    static let supported = Set("GyuMLdDEcQqabBhHKkmsSA".utf8)
+    static let supported = Set("GyurMLdDEcQqabBhHKkmsSA".utf8)
     static let dateLetters = Set("GyYuUrQqMLlwWdDFgEec".utf8)
 
     init(pattern: String, names: CalendarNames, digits: Digits, fieldDigits: [UInt8: Digits] = [:], isComplete: Bool) {
@@ -155,7 +155,7 @@ public struct ICUDateFormatter: Sendable {
 
     /// The text of a point in time: seconds from 1 January 1970 UTC, shown at an offset from UTC in seconds.
     public func format(secondsSince1970: Double, offsetFromUTC: Int = 0) -> String {
-        format(GregorianCalendar.fields(secondsSince1970: secondsSince1970, offset: offsetFromUTC))
+        format(CalendarSystem.fields(calendar: calendar, secondsSince1970: secondsSince1970, offset: offsetFromUTC))
     }
 
     public func format(_ fields: ICUDateFields) -> String {
@@ -183,6 +183,8 @@ public struct ICUDateFormatter: Sendable {
             return count == 2 ? digits.text(fields.year % 100, minimum: 2) : digits.text(fields.year, minimum: count)
         case "u":
             return (fields.extendedYear < 0 ? "-" : "") + digits.text(abs(fields.extendedYear), minimum: count)
+        case "r":
+            return (fields.relatedYear < 0 ? "-" : "") + digits.text(abs(fields.relatedYear), minimum: count)
         case "M", "L":
             if count <= 2 { return digits.text(fields.month, minimum: count) }
             return names.name(type: 0, letter == UInt8(ascii: "M") ? .format : .standalone, width(min(count, 5)), item: fields.month - 1) ?? ""
@@ -302,8 +304,8 @@ extension ICUDateFormat {
         guard let names = CalendarNames(table: namesTable, calendar: calendar, locale: locale) else { return nil }
         let patterns = CalendarTable(table: patternsTable)
         guard patterns.has(calendar: names.calendarCode) else { return nil }
-        // Only the Gregorian calendar has its fields in this version.
-        guard names.calendar == "gregorian" else { return nil }
+        // Not every calendar has its fields in this version.
+        guard CalendarSystem.supported.contains(names.calendar) else { return nil }
         let place = LocaleStart(table: patternsTable, kind: "dates/patterns", identifier: locale)
         let numbersPlace = LocaleStart(table: numbersTable, kind: "numbers", identifier: locale)
         if Recorder.isOn { Recorder.write("key\tdates/patterns\tcalendar\t\(names.calendar)") }

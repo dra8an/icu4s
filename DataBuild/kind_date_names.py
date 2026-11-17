@@ -162,6 +162,12 @@ class DateNames:
         self.calendars = set()
         self.fallbacks = {}
         self.rules = day_period_rules(cldr_folder)
+        # A calendar can inherit the eras of another one (the Japanese calendar: the Gregorian eras).
+        self.inherited_eras = {}
+        supplemental = ElementTree.parse(os.path.join(cldr_folder, "supplemental", "supplementalData.xml")).getroot()
+        for calendar in supplemental.findall("./calendarData/calendar"):
+            for element in calendar.findall("inheritEras"):
+                self.inherited_eras[calendar.get("type")] = element.get("calendar")
 
     def read(self, locale, root):
         entries = self.own.setdefault(locale, {})
@@ -192,6 +198,10 @@ class DateNames:
         table = tables.Table(self.kind)
         table.calendars = self.calendars
         table.fallbacks = self.fallbacks
+        for calendar, other in self.inherited_eras.items():
+            for width in ERA_ELEMENTS:
+                a_set = tables.set_id("eras", "format", width)
+                table.fallbacks[tables.CALENDARS[calendar] << 8 | a_set | tables.INHERITS] = tables.CALENDARS[other] << 8 | a_set
         table.entries = cldr.without_inherited(self.own, locales.parents)
         print("dates/names: %d names read, skipped: %s. Root: %d calendars, %d sets that are the same as another set" % (
             sum(len(v) for v in self.own.values()), self.skipped, len(self.calendars), len(self.fallbacks)))

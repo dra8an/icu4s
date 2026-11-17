@@ -222,28 +222,31 @@ struct CalendarTable: Sendable {
                 if Recorder.isOn { Recorder.write("read\t\(kind)\t\(table.locales.name(found.locale))\t\(group >> 8)\t\(group & 255)\t\(item)") }
                 return table.string(found.reference)
             }
-            guard let next = fallback(group) else { return nil }
+            guard let next = fallback(group) else { break }
             group = next
         }
+        // A set can inherit the items of another set: the eras of the Japanese calendar.
+        if let inherited = fallback(wanted | 128) { return text(from: start, group: inherited, item: item, kind: kind) }
         return nil
     }
 
     /// The items that a set has. Root has every item of every set, or a fallback to a set that has them.
+    /// The items of a set that it inherits are added.
     func items(_ wanted: Int) -> [Int] {
         guard let root = table.locales.locale("und".utf8), let range = table.entries(root) else { return [] }
         var group = wanted
+        var result: [Int] = []
         for _ in 0..<8 {
             var entry = table.lowerBound(range, key: group << 16)
-            var result: [Int] = []
             while entry < range.upperBound, table.key(entry) >> 16 == group {
                 result.append(table.key(entry) & 0xFFFF)
                 entry += 1
             }
-            if !result.isEmpty { return result }
-            guard let next = fallback(group) else { return [] }
+            guard result.isEmpty, let next = fallback(group) else { break }
             group = next
         }
-        return []
+        if let inherited = fallback(wanted | 128) { result = Set(result).union(items(inherited)).sorted() }
+        return result
     }
 
     /// The index of a string of the section (the identifier of a skeleton), by a binary search.
