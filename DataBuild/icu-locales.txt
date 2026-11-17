@@ -261,7 +261,7 @@ en-UA
 en-UG
 en-UM
 en-US
-en-US-POSIX
+en-US-posix
 en-VC
 en-VG
 en-VI

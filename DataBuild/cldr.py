@@ -1,17 +1,29 @@
 """What every kind needs from CLDR: the locales, their parents, and which values to skip."""
 import os
+import re
 import xml.etree.ElementTree as ElementTree
 
 SKIPPED_DRAFTS = {"unconfirmed", "provisional"}   # as the data build of ICU does
 INHERIT = "↑↑↑"                     # the CLDR marker for "use the value that is inherited"
 
 
+def canonical(identifier):
+    """The one form of a locale identifier in the data, the manifest and the library (BCP 47):
+    "de_at" gives "de-AT", "zh_hant_HK" gives "zh-Hant-HK", "ca_ES_VALENCIA" gives "ca-ES-valencia"."""
+    parts = re.split(r"[-_]", identifier)
+    result = [parts[0].lower()]
+    for part in parts[1:]:
+        if len(part) == 4 and part.isalpha():
+            result.append(part.title())
+        elif len(part) == 2 or (len(part) == 3 and part.isdigit()):
+            result.append(part.upper())
+        else:
+            result.append(part.lower())
+    return "-".join(result)
+
+
 def locale_of_file(stem):
-    return "und" if stem == "root" else stem.replace("_", "-")
-
-
-def file_of_locale(locale):
-    return "root" if locale == "und" else locale.replace("-", "_")
+    return "und" if stem == "root" else canonical(stem)
 
 
 def usable(element, skipped):
@@ -59,11 +71,11 @@ def parents_of(cldr, locales):
 def main_files(cldr, locales):
     """Each locale of the list with the root element of its file in common/main."""
     main = os.path.join(cldr, "main")
+    files = {locale_of_file(name[:-4]): name for name in os.listdir(main) if name.endswith(".xml")}
     for locale in sorted(locales):
-        path = os.path.join(main, file_of_locale(locale) + ".xml")
-        if not os.path.exists(path):
+        if locale not in files:
             raise SystemExit("CLDR has no file for the locale %s" % locale)
-        yield locale, ElementTree.parse(path).getroot()
+        yield locale, ElementTree.parse(os.path.join(main, files[locale])).getroot()
 
 
 def without_inherited(own, parents, same_as_parent=None):

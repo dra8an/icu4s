@@ -1,0 +1,82 @@
+// The library on a data set that is loaded at run time, not linked into the program.
+// An app links its data (see Examples/DemoApp). Tests and the comparison with ICU4C use this:
+// they need the full data, and many different cuts, in one program.
+
+import Foundation
+import ICU4S
+import ICU4SDataKit
+
+public final class LoadedData: @unchecked Sendable {
+    public let data: DataSet
+    private let list: UnsafeMutablePointer<UInt8>
+    private var tables: [String: UnsafeMutablePointer<UInt8>] = [:]
+
+    /// The root of the checkout that this file was compiled in.
+    public static let checkout: String = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().path
+    public static let fullPackPath = checkout + "/Data/full.pack"
+
+    private static func copy(_ bytes: [UInt8]) -> UnsafeMutablePointer<UInt8> {
+        let pointer = UnsafeMutablePointer<UInt8>.allocate(capacity: bytes.count)
+        pointer.initialize(from: bytes, count: bytes.count)
+        return pointer
+    }
+
+    /// The bytes stay in memory for the life of the program: values of the library point into them.
+    public init(_ data: DataSet) throws {
+        self.data = data
+        list = LoadedData.copy(data.locales.bytes())
+        for (kind, table) in data.tables { tables[kind] = LoadedData.copy(try table.bytes(data.locales)) }
+    }
+
+    public convenience init(packPath: String = LoadedData.fullPackPath) throws {
+        try self.init(try Tool.readPack(packPath))
+    }
+
+    /// The full data of the checkout, read once.
+    public static let full: LoadedData = try! LoadedData()
+
+    public var regions: ICUDisplayNames { ICUDisplayNames(table: UnsafePointer(tables["names/regions"]!), locales: UnsafePointer(list)) }
+    public var dateNames: ICUDateNames { ICUDateNames(table: UnsafePointer(tables["dates/names"]!), locales: UnsafePointer(list)) }
+}
+
+/// The names of the sets of date names, as the ICU4C programs print them.
+public enum DateNameSets {
+    public static let types = ["months", "days", "quarters", "eras", "dayPeriods"]
+    public static let contexts = ["format", "stand-alone"]
+    public static let widths = ["wide", "abbreviated", "narrow", "short"]
+
+    /// Every set that exists: (type, context, width, name).
+    public static let all: [(type: Int, context: ICUNameContext, width: ICUNameWidth, name: String)] = {
+        var result: [(Int, ICUNameContext, ICUNameWidth, String)] = []
+        for (type, typeName) in types.enumerated() {
+            for context in ICUNameContext.allCases where !(typeName == "eras" && context == .standalone) {
+                for width in ICUNameWidth.allCases where !(width == .short && typeName != "days") {
+                    result.append((type, context, width, "\(typeName)/\(contexts[context.rawValue])/\(widths[width.rawValue])"))
+                }
+            }
+        }
+        return result
+    }()
+
+    /// The key of a set in the table: calendar * 256 + type * 8 + context * 4 + width.
+    public static func group(calendar: Int, type: Int, context: ICUNameContext, width: ICUNameWidth) -> Int {
+        calendar << 8 | type << 3 | context.rawValue << 2 | width.rawValue
+    }
+}
+
+/// The text of a region key: 82 gives "DE", 677 gives "001".
+public func regionText(_ key: Int) -> String {
+    if key < 676 { return String(UnicodeScalar(UInt8(65 + key / 26))) + String(UnicodeScalar(UInt8(65 + key % 26))) }
+    let number = String(key - 676)
+    return String(repeating: "0", count: 3 - number.count) + number
+}
+
+/// One line of date names in the form of Verification/oracle/icu_dates.cpp:
+/// locale, calendar, set, then "item=name" for each name that is not empty, with the separator U+001F.
+public func dateNamesLine(_ names: CalendarNames, locale: String, set: (type: Int, context: ICUNameContext, width: ICUNameWidth, name: String)) -> String {
+    var line = "\(locale)\t\(names.calendar)\t\(set.name)\t"
+    for (item, name) in names.names(type: set.type, set.context, set.width) where !name.isEmpty {
+        line += "\u{1F}\(item)=\(name)"
+    }
+    return line
+}

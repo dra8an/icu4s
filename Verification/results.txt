@@ -1,0 +1,19 @@
+The library against ICU4C. Written by Scripts/verify-icu4c.sh.
+ICU4C: U_ICU_VERSION "80.0.1". CLDR of the data build: 96e54b273d2da4ec6fbad350ba19ff23fa24a588
+
+== dates/names ==
+locales of CLDR: 907. ICU ships 907 of them. Not compared: 0
+sets compared: 424476 (locales: 907, calendars: 18)
+names that both have: 2685627. The same: 2685423. Different: 204
+    by locale: ckb-IR 36, cs 24, cs-CZ 24, es-PY 55, es-VE 55, id 5, id-ID 5
+names that only ICU4C gives: 10830
+    chinese eras, item 0                     2694 times
+    dangi eras, item 0                       2694 times
+    japanese eras, item 0                    2721 times
+    japanese eras, item 1                    2721 times
+names that only the table gives: 2721
+    ethiopic-amete-alem eras, item 1         2721 times
+sets that ICU4C has no function for, not compared: dayPeriods/stand-alone/abbreviated, dayPeriods/stand-alone/narrow, dayPeriods/stand-alone/wide
+
+== names/regions ==
+names compared: 144255. Different: 0

@@ -14,13 +14,13 @@ Rules of the run: `DECISIONS.md` gets every decision made without the user. Comm
 
 ## Phase A: the repository
 
-- [ ] A1. git repository with the experiments as they are
-- [ ] A2. The package at the root: library, C declarations, data build (Python), full data
-- [ ] A3. The app-side tool in Swift (`icu4s-data`): update, check, emit. Same bytes as the Python tool of experiment 08
-- [ ] A4. Tests: the format, the cut, the manifest, the library with the full data
-- [ ] A5. The comparison with ICU4C as a script, with its result checked in
-- [ ] A6. The example app and the SwiftPM plugin on the Swift tool
-- [ ] A7. README of the repository
+- [x] A1. git repository with the experiments as they are
+- [x] A2. The package at the root: library, C declarations, data build (Python), full data
+- [x] A3. The app-side tool in Swift (`icu4s-data`): update, check, emit. Same bytes as the Python tool of experiment 08
+- [x] A4. Tests: the format, the cut, the manifest, the library with the full data
+- [x] A5. The comparison with ICU4C as a script, with its result checked in
+- [x] A6. The example app and the SwiftPM plugin on the Swift tool
+- [x] A7. README of the repository
 
 ## Phase B: date formatting
 
@@ -28,3 +28,5 @@ Rules of the run: `DECISIONS.md` gets every decision made without the user. Comm
 
 ## Log
 
+- 2026-11-16 17:10. A1 to A3 done. The Swift tool writes the same bytes as the Python tool of experiment 08 (checked with diff on Examples/DemoApp).
+- 2026-11-16 17:20. Phase A done. `swift test`: 25 tests pass. `Scripts/verify-icu4c.sh`: date names 2,685,423 of 2,685,627 the same, regions 144,255 with 0 different. `Scripts/check-example.sh`: 6 cases as expected, plugin on the Swift tool.

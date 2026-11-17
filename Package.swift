@@ -28,7 +28,11 @@ let package = Package(
             ),
             dependencies: ["icu4s-data"]
         ),
+        // For tests and for the comparison with ICU4C: the library on a data set that is loaded at run time.
+        .target(name: "ICU4STestSupport", dependencies: ["ICU4S", "ICU4SDataKit"]),
+        // Prints what the library gives, in the form of the ICU4C programs of Verification/oracle.
+        .executableTarget(name: "icu4s-verify", dependencies: ["ICU4S", "ICU4STestSupport"]),
         .testTarget(name: "ICU4SDataKitTests", dependencies: ["ICU4SDataKit"]),
-        .testTarget(name: "ICU4STests", dependencies: ["ICU4S", "ICU4SDataKit"]),
+        .testTarget(name: "ICU4STests", dependencies: ["ICU4S", "ICU4SDataKit", "ICU4STestSupport"]),
     ]
 )

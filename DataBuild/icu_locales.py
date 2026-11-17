@@ -8,9 +8,13 @@ import os
 import sys
 
 
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cldr  # noqa: E402
+
+
 def locales(folder, extension):
-    names = {name[:-len(extension)] for name in os.listdir(folder) if name.endswith(extension)}
-    return {"und" if name == "root" else name.replace("_", "-") for name in names}
+    return {cldr.locale_of_file(name[:-len(extension)]) for name in os.listdir(folder) if name.endswith(extension)}
 
 
 icu, cldr = locales(sys.argv[1], ".txt"), locales(sys.argv[2], ".xml")

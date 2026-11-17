@@ -1,0 +1,181 @@
+// The library on the full data and on cuts: against the model of ICU4SDataKit, which reads the
+// same bytes with other code, and against samples of what ICU4C gives (Tests/Golden).
+
+import Foundation
+import Testing
+import ICU4S
+import ICU4SDataKit
+import ICU4STestSupport
+
+let full = LoadedData.full
+
+func golden(_ name: String) -> [Substring] {
+    let text = try! String(contentsOfFile: LoadedData.checkout + "/Tests/Golden/" + name, encoding: .utf8)
+    return text.split(separator: "\n", omittingEmptySubsequences: true)
+}
+
+@Suite struct RegionNameTests {
+    @Test func someNames() {
+        let german = full.regions.names(inLocaleIdentifier: "de")
+        #expect(german["DE"] == "Deutschland" && german["001"] == "Welt" && german["jp"] == "Japan")
+        #expect(german.isComplete && german.locale == "de" && german.requestedLocale == "de")
+        #expect(german["XX"] == nil && german["D"] == nil && german["1234"] == nil)
+        #expect(full.regions.names(inLocaleIdentifier: "de_at").requestedLocale == "de-AT")
+        let austrian = full.regions.names(inLocaleIdentifier: "de-AT")
+        #expect(austrian.name(for: "DE")?.locale == "de")
+        // A locale that CLDR does not have: the names of the language, and "not complete".
+        let unknown = full.regions.names(inLocaleIdentifier: "de-XX")
+        #expect(unknown["DE"] == "Deutschland" && !unknown.isComplete && unknown.locale == "de")
+        let nothing = full.regions.names(inLocaleIdentifier: "xx")
+        #expect(nothing["DE"] == nil && !nothing.isComplete && nothing.locale == "und")
+    }
+
+    /// Every name of every locale: the library gives what the model gives.
+    @Test func everyNameAgainstTheModel() {
+        let table = full.data.tables["names/regions"]!
+        let keys = Set(table.entries.values.flatMap(\.keys)).sorted()
+        var compared = 0, wrong = 0
+        for locale in full.data.locales.locales {
+            let names = full.regions.names(inLocaleIdentifier: locale)
+            if !names.isComplete { wrong += 1 }
+            for key in keys {
+                let expected = table.lookup(full.data.locales, locale, key).map { String(decoding: $0.text, as: UTF8.self) }
+                compared += 1
+                if names[regionText(key)] != expected { wrong += 1 }
+            }
+        }
+        #expect(compared == 907 * 295 && wrong == 0)
+    }
+
+    /// The names that ICU4C 80 gives for the sample locales.
+    @Test func againstICU4C() {
+        var compared = 0, different: [String] = []
+        var names: LocalizedNames?
+        for line in golden("regions-icu4c.tsv") {
+            let fields = line.split(separator: "\t", omittingEmptySubsequences: false)
+            if names?.requestedLocale != String(fields[0]) { names = full.regions.names(inLocaleIdentifier: String(fields[0])) }
+            compared += 1
+            // ICU4C gives the code when it has no name.
+            if (names![String(fields[1])] ?? String(fields[1])) != fields[2] { different.append(String(line)) }
+        }
+        #expect(compared == 8260)
+        #expect(different.isEmpty, "\(different.prefix(5))")
+    }
+}
+
+@Suite struct DateNameTests {
+    @Test func someNames() throws {
+        let german = try #require(full.dateNames.names(forCalendarIdentifier: "gregorian", inLocaleIdentifier: "de"))
+        #expect(german.months() == ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"])
+        #expect(german.months(.abbreviated, context: .standalone).prefix(3) == ["Jan", "Feb", "Mär"])
+        #expect(german.weekdays(.short) == ["So.", "Mo.", "Di.", "Mi.", "Do.", "Fr.", "Sa."])
+        #expect(german.quarters(.abbreviated) == ["Q1", "Q2", "Q3", "Q4"])
+        #expect(german.eras().map(\.name) == ["v. Chr.", "n. Chr."] && german.eras().map(\.era) == [0, 1])
+        #expect(german.dayPeriods() == ["AM", "PM"])
+        #expect(german.isComplete && german.calendar == "gregorian")
+        // The Austrian January, also in a calendar that takes its months from the Gregorian calendar.
+        let austrian = try #require(full.dateNames.names(forCalendarIdentifier: "buddhist", inLocaleIdentifier: "de-AT"))
+        #expect(austrian.months().first == "Jänner")
+        let hebrew = try #require(full.dateNames.names(forCalendarIdentifier: "hebrew", inLocaleIdentifier: "en"))
+        #expect(hebrew.months().count == 14 && hebrew.months()[13] == "Adar II")
+        let japanese = try #require(full.dateNames.names(forCalendarIdentifier: "japanese", inLocaleIdentifier: "ja"))
+        #expect(japanese.eras().map(\.era) == [232, 233, 234, 235, 236] && japanese.eras().last?.name == "令和")
+        #expect(full.dateNames.names(forCalendarIdentifier: "martian", inLocaleIdentifier: "de") == nil)
+        #expect(full.dateNames.names(forCalendarIdentifier: "Gregorian", inLocaleIdentifier: "de") != nil)
+    }
+
+    /// Every set of every calendar: the library gives what the model gives. All locales for 7 calendars
+    /// that cover each kind of fallback, and every seventh locale for all calendars.
+    @Test func everyNameAgainstTheModel() throws {
+        let table = full.data.tables["dates/names"]!
+        let main = ["gregorian", "japanese", "hebrew", "islamic-umalqura", "chinese", "dangi", "ethiopic-amete-alem"]
+        var compared = 0, wrong = 0
+        for (index, locale) in full.data.locales.locales.enumerated() {
+            for calendar in index % 7 == 0 ? Registry.calendars.keys.sorted() : main {
+                let names = try #require(full.dateNames.names(forCalendarIdentifier: calendar, inLocaleIdentifier: locale))
+                for set in DateNameSets.all {
+                    let group = DateNameSets.group(calendar: Registry.calendars[calendar]!, type: set.type, context: set.context, width: set.width)
+                    let expected = table.items(group).compactMap { item in
+                        table.lookup(full.data.locales, locale, group << 16 | item).map { (item, String(decoding: $0.text, as: UTF8.self)) }
+                    }
+                    let got = names.names(type: set.type, set.context, set.width)
+                    compared += expected.count
+                    if got.map(\.item) != expected.map(\.0) || got.map(\.name) != expected.map(\.1) { wrong += 1 }
+                }
+            }
+        }
+        #expect(compared > 1_000_000 && wrong == 0, "\(compared) names, \(wrong) sets wrong")
+    }
+
+    /// The names that ICU4C 80 gives for the sample locales, 18 calendars, 26 sets.
+    /// The known differences are in README of Verification: ICU4C does not follow the lookup rule of CLDR
+    /// item by item in these locales, and its calendar code adds eras that CLDR does not have.
+    @Test func againstICU4C() throws {
+        var same = 0, different: [String: Int] = [:], onlyICU: [String: Int] = [:], onlyTable: [String: Int] = [:]
+        var names: CalendarNames?
+        for line in golden("date-names-icu4c.txt") {
+            let fields = line.split(separator: "\t", omittingEmptySubsequences: false)
+            let locale = String(fields[0]), calendar = String(fields[1])
+            if names?.requestedLocale != locale || names?.calendar != calendar {
+                names = try #require(full.dateNames.names(forCalendarIdentifier: calendar, inLocaleIdentifier: locale))
+            }
+            let set = try #require(DateNameSets.all.first { $0.name == fields[2] })
+            var icu: [Int: String] = [:]
+            for item in fields[3].split(separator: "\u{1F}") {
+                let parts = item.split(separator: "=", maxSplits: 1, omittingEmptySubsequences: false)
+                icu[Int(parts[0])!] = String(parts[1])
+            }
+            var mine: [Int: String] = [:]
+            for (item, name) in names!.names(type: set.type, set.context, set.width) where !name.isEmpty { mine[item] = name }
+            for item in Set(icu.keys).union(mine.keys) {
+                let type = fields[2].split(separator: "/")[0]
+                if mine[item] == nil { onlyICU["\(calendar) \(type) \(item)", default: 0] += 1 }
+                else if icu[item] == nil { onlyTable["\(calendar) \(type) \(item)", default: 0] += 1 }
+                else if mine[item] == icu[item] { same += 1 }
+                else { different[locale, default: 0] += 1 }
+            }
+        }
+        #expect(same > 85_000)
+        #expect(different == ["ckb-IR": 36, "cs": 24, "es-PY": 55, "id": 5])
+        #expect(Set(onlyICU.keys) == ["japanese eras 0", "japanese eras 1", "chinese eras 0", "dangi eras 0"])
+        #expect(Set(onlyTable.keys) == ["ethiopic-amete-alem eras 1"])
+    }
+}
+
+@Suite struct CutDataTests {
+    /// The library on cut data: it reports "complete" for the locales that the model says, and a complete
+    /// locale gives every name of the full data.
+    @Test func theLibraryOnACut() throws {
+        let five = ["de", "en", "ja", "sv", "es-MX"]
+        let cutSet = full.data.cut(["names/regions": CutRequest(locales: five), "dates/names": CutRequest(locales: five, calendars: ["gregorian"])]).data
+        let cut = try LoadedData(cutSet)
+        let keys = Set(full.data.tables["names/regions"]!.entries.values.flatMap(\.keys)).sorted().map(regionText)
+        var complete = 0, wrong = 0
+        for locale in full.data.locales.locales {
+            let names = cut.regions.names(inLocaleIdentifier: locale), all = full.regions.names(inLocaleIdentifier: locale)
+            if names.isComplete != cutSet.isComplete("names/regions", locale) { wrong += 1 }
+            let dates = try #require(cut.dateNames.names(forCalendarIdentifier: "gregorian", inLocaleIdentifier: locale))
+            if dates.isComplete != cutSet.isComplete("dates/names", locale) { wrong += 1 }
+            if names.isComplete {
+                complete += 1
+                for key in keys where names[key] != all[key] { wrong += 1 }
+            }
+            if dates.isComplete {
+                let whole = try #require(full.dateNames.names(forCalendarIdentifier: "gregorian", inLocaleIdentifier: locale))
+                for set in DateNameSets.all where dates.names(type: set.type, set.context, set.width).map(\.name) != whole.names(type: set.type, set.context, set.width).map(\.name) {
+                    wrong += 1
+                }
+            }
+        }
+        #expect(complete == 39 && wrong == 0)
+        // What a cut says about a locale that it does not have.
+        let french = cut.regions.names(inLocaleIdentifier: "fr")
+        #expect(!french.isComplete && french.locale == "und" && french["DE"] == nil)
+        let austrian = cut.regions.names(inLocaleIdentifier: "de-AT")
+        #expect(!austrian.isComplete && austrian.locale == "de" && austrian["DE"] == "Deutschland")
+        let argentine = cut.regions.names(inLocaleIdentifier: "es-AR")
+        #expect(!argentine.isComplete && argentine.locale == "es-419")
+        // A calendar that the cut does not have.
+        #expect(cut.dateNames.names(forCalendarIdentifier: "japanese", inLocaleIdentifier: "ja") == nil)
+    }
+}

@@ -1,0 +1,69 @@
+# ICU 4 Swift (icu4s)
+
+A modular ICU in Swift. An app ships only the data that it uses: the kinds of data (region names, date names, ...), the keys inside a kind (the calendars), and the locales.
+
+**State (2026-11-16):** 2 kinds of data, names only. See `PROGRESS.md` for what is done and what is next, and `DECISIONS.md` for decisions that wait for a review.
+
+## For an app
+
+`Examples/DemoApp` is a complete app. Its code:
+
+```swift
+import ICU4S
+
+let regions = ICUDisplayNames.regions.names(in: .de)
+regions["JP"]                     // "Japan"
+
+let names = ICUDateNames.table.names(for: .gregorian, in: .de)
+names.months()                    // Januar, Februar, März, ...
+```
+
+The app has one more target for its data, with files that a tool writes:
+
+```
+swift run --package-path <icu4s> icu4s-data update --package . --data-target DemoAppICUData
+swift build
+```
+
+`update` compiles the app, reads which kinds, calendars and locales the code names, adds the localizations of the app and the file `icu-data.json`, writes `icu-data.manifest.json`, and writes the data. `check` does the same with no change of a file, for CI. Both are also a SwiftPM command: `swift package --allow-writing-to-package-directory icu-data update`.
+
+Code that names a locale or a calendar that the data does not have does not link. `Verification/example.txt` shows each case.
+
+## The parts
+
+| Path | Content |
+|---|---|
+| `Sources/ICU4S` | the library |
+| `Sources/CICU4SData` | the declarations of the data symbols (generated) |
+| `Sources/ICU4SDataKit` | the data set format, the cut, the manifest |
+| `Sources/icu4s-data` | the tool of an app developer: `update`, `check`, `emit` |
+| `Plugins/ICUDataCommand` | the tool as a SwiftPM command |
+| `Data/full.pack` | the full data: 907 locales (the locales that ICU ships), CLDR 49 |
+| `DataBuild` | the data build, in Python: CLDR XML to `Data/full.pack` and to the C header |
+| `Tests` | the tests (`swift test`), and samples of ICU4C output in `Tests/Golden` |
+| `Verification` | the comparison with ICU4C for every locale, and its last results |
+| `Examples/DemoApp` | an app |
+| `experiments` | the 8 experiments that led here, each with a README of its results |
+| `manifest` | the first implementation of the manifest format, in Python |
+
+## The checks
+
+| Command | What it checks | Needs |
+|---|---|---|
+| `swift test` | the format, the cut, the manifest, the library against a second reader of the same bytes, and against samples of ICU4C | nothing |
+| `Scripts/check-example.sh` | the tool on the example app: a new app, code that is ahead of its data, identifiers at run time, the plugin | nothing |
+| `Scripts/verify-icu4c.sh` | every name of every locale against ICU4C | a build of ICU4C with its full data |
+
+## The data build
+
+```
+Scripts/get-cldr.sh ../cldr release-49          # the CLDR files, into work/cldr
+python3 DataBuild/build.py pack --cldr work/cldr/common --out Data/full.pack
+python3 DataBuild/build.py header --pack Data/full.pack --out Sources/CICU4SData/include/CICU4SData.h
+```
+
+The layout of the data is in the first comment of `DataBuild/tables.py`.
+
+## The design
+
+The design documents are outside this repository: "Data management design" and "Data manifest format" (PDF copies in `../Docs/Icu4Swift`).

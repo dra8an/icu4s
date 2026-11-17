@@ -590,8 +590,8 @@ extern const char icu4s_locale_en_UM[];
 static inline icu4s_locale icu4s_locale_en_UM_value(void) ICU4S_NAME("getter:ICULocale.en_UM()") { icu4s_locale value = { icu4s_locale_en_UM }; return value; }
 extern const char icu4s_locale_en_US[];
 static inline icu4s_locale icu4s_locale_en_US_value(void) ICU4S_NAME("getter:ICULocale.en_US()") { icu4s_locale value = { icu4s_locale_en_US }; return value; }
-extern const char icu4s_locale_en_US_POSIX[];
-static inline icu4s_locale icu4s_locale_en_US_POSIX_value(void) ICU4S_NAME("getter:ICULocale.en_US_POSIX()") { icu4s_locale value = { icu4s_locale_en_US_POSIX }; return value; }
+extern const char icu4s_locale_en_US_posix[];
+static inline icu4s_locale icu4s_locale_en_US_posix_value(void) ICU4S_NAME("getter:ICULocale.en_US_posix()") { icu4s_locale value = { icu4s_locale_en_US_posix }; return value; }
 extern const char icu4s_locale_en_VC[];
 static inline icu4s_locale icu4s_locale_en_VC_value(void) ICU4S_NAME("getter:ICULocale.en_VC()") { icu4s_locale value = { icu4s_locale_en_VC }; return value; }
 extern const char icu4s_locale_en_VG[];

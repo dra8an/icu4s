@@ -1,0 +1,91 @@
+== 1. A new app: its code names the locale .de and the calendar .gregorian ==
+icu-data.manifest.json: written
+  + kind dates/names
+  + kind names/regions
+  + locale de (asked by: code)
+  + locale en (asked by: localizations)
+  + locale es-MX (asked by: configuration)
+  + locale ja (asked by: localizations)
+  + locale sv (asked by: configuration)
+  dates/names        locales: de en es-MX ja sv; calendar: gregorian   (asked by: code)
+  names/regions      locales: de en es-MX ja sv   (asked by: code)
+note: the app takes locales at run time: it gets the locales of its localizations and of the configuration
+data: the locales          596 bytes (the full list: 9,084 bytes). 57 locales, 49 of them helper records
+data: dates/names        6,256 bytes (the full table: 413,318 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: gregorian.
+data: names/regions     26,461 bytes (the full table: 1,134,161 bytes). Locales with data: de en es es-419 es-MX ja sv.
+data: in total          33,313 bytes
+Build complete!
+de regions: Deutschland, Japan, Vereinigte Staaten
+de gregorian: Januar, Februar, März | So. Mo. Di. Mi. Do. Fr. Sa. | v. Chr., n. Chr.
+ja regions: ドイツ, 日本, アメリカ合衆国
+ja gregorian: 1月, 2月, 3月 | 日 月 火 水 木 金 土 | 紀元前, 西暦
+sv regions: Tyskland, Japan, USA
+sv gregorian: januari, februari, mars | sö må ti on to fr lö | f.Kr., e.Kr.
+es-MX regions: Alemania, Japón, Estados Unidos
+es-MX gregorian: enero, febrero, marzo | DO LU MA MI JU VI SA | a.C., d.C.
+de-DE regions: Deutschland, Japan, Vereinigte Staaten
+de-DE gregorian: Januar, Februar, März | So. Mo. Di. Mi. Do. Fr. Sa. | v. Chr., n. Chr.
+de-AT regions: Deutschland, Japan, Vereinigte Staaten   [the data is not complete for this locale, used: de]
+de-AT gregorian: Januar, Februar, März | So. Mo. Di. Mi. Do. Fr. Sa. | v. Chr., n. Chr.   [the data is not complete for this locale, used: de]
+es-AR regions: Alemania, Japón, Estados Unidos   [the data is not complete for this locale, used: es-419]
+es-AR gregorian: enero, febrero, marzo | DO LU MA MI JU VI SA | a.C., d.C.   [the data is not complete for this locale, used: es-419]
+fr regions: (DE), (JP), (US)   [the data is not complete for this locale, used: und]
+fr gregorian: M01, M02, M03 | Sun Mon Tue Wed Thu Fri Sat | BCE, CE   [the data is not complete for this locale, used: und]
+the app: 145672 bytes
+icu-data.manifest.json is what the app needs now.
+exit code: 0
+
+== 2. The code starts to use the Japanese calendar, and nobody runs the update ==
+-- the normal build
+Undefined symbols for architecture arm64:
+  "_icu4s_calendar_japanese", referenced from:
+error: Build failed
+-- the check for CI
+icu-data: icu-data.manifest.json is not what the app needs now:
+  + calendar japanese (kind dates/names)
+  ~ locale ja (asked by: code, localizations, before: localizations)
+Run the update command.
+exit code: 1
+-- the update, then the build
+icu-data.manifest.json: written
+  + calendar japanese (kind dates/names)
+  ~ locale ja (asked by: code, localizations, before: localizations)
+  dates/names        locales: de en es-MX ja sv; calendar: gregorian japanese   (asked by: code)
+  names/regions      locales: de en es-MX ja sv   (asked by: code)
+data: the locales          596 bytes (the full list: 9,084 bytes). 57 locales, 49 of them helper records
+data: dates/names        6,569 bytes (the full table: 413,318 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: gregorian japanese.
+data: names/regions     26,461 bytes (the full table: 1,134,161 bytes). Locales with data: de en es es-419 es-MX ja sv.
+data: in total          33,626 bytes
+Build complete!
+ja japanese: 1月, 2月, 3月 | 日 月 火 水 木 金 土 | 平成, 令和
+
+== 3. An app that takes a calendar at run time ==
+-- with no list of calendars
+icu-data: the app takes a calendar at run time, and nothing says which calendars to ship.
+Add them to icu-data.json, for example {"keys": {"calendar": ["gregorian", "japanese"]}}, or use "*" for all calendars.
+exit code: 1
+-- with a list in the configuration: gregorian and japanese
+  + calendar japanese (kind dates/names)
+data: dates/names        6,569 bytes (the full table: 413,318 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: gregorian japanese.
+Build complete!
+ja japanese: 1月, 2月, 3月 | 日 月 火 水 木 金 土 | 平成, 令和
+hebrew: the data does not have this calendar
+-- with all calendars asked for in the configuration
+  ~ calendar of dates/names: now all (before: gregorian japanese)
+data: dates/names       21,702 bytes (the full table: 413,318 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: all 19.
+Build complete!
+ja japanese: 1月, 2月, 3月 | 日 月 火 水 木 金 土 | 平成, 令和
+ja hebrew: ティスレ, へシボン, キスレブ | 日 月 火 水 木 金 土 | AM
+
+== 4. An app that takes a locale at run time and has no list of locales ==
+icu-data: the app takes a locale at run time, and nothing says which locales to ship.
+Add them to icu-data.json, for example {"locales": ["de", "fr"]}, or use "*" for all locales.
+exit code: 1
+
+== 5. The same commands as a SwiftPM plugin ==
+icu-data plugin: the build succeeded
+icu-data.manifest.json is what the app needs now.
+exit code: 0
+
+== 6. A table that is not of the same data set as the list of locales ==
+the debug build says: Precondition failed: the data table dates/names and the list of locales are of 2 different data sets

@@ -1,0 +1,73 @@
+#!/bin/bash
+# Runs the tool on the example app, in the cases that an app developer meets.
+# It writes Verification/example.txt. Usage: Scripts/check-example.sh
+cd "$(dirname "$0")/.."
+ROOT=$PWD
+plain() { sed 's/\x1b\[[0-9;]*m//g'; }
+swift build 2>&1 | plain | grep -E "error|Build complete"
+TOOL=$ROOT/.build/debug/icu4s-data
+tool() { local package=$1; shift; $TOOL "$@" --package "$package" --data-target DemoAppICUData; }
+build() { (cd "$1" && swift build -c release 2>&1 | plain | grep -E 'Undefined symbols|^  "_|Build complete|error: [^L]' | grep -v 'linker command failed' | sed 's/ ([0-9.]* sec)//' | cut -c1-150 | head -6); }
+copy_app() { rm -rf "work/$1" && rsync -a --exclude .build Examples/DemoApp/ "work/$1/"; }
+mkdir -p work
+exec > >(tee Verification/example.txt) 2>&1
+
+echo "== 1. A new app: its code names the locale .de and the calendar .gregorian =="
+rm -rf Examples/DemoApp/.build Examples/DemoApp/icu-data.manifest.json Examples/DemoApp/Sources/DemoAppICUData
+tool Examples/DemoApp update
+build Examples/DemoApp
+Examples/DemoApp/.build/release/DemoApp ja sv es-MX de-DE de-AT es-AR fr
+echo "the app: $(stat -f%z Examples/DemoApp/.build/release/DemoApp) bytes"
+tool Examples/DemoApp check; echo "exit code: $?"
+
+echo; echo "== 2. The code starts to use the Japanese calendar, and nobody runs the update =="
+copy_app StaleApp
+echo 'show(ICUDateNames.table.names(for: .japanese, in: .ja))' >> work/StaleApp/Sources/DemoApp/main.swift
+echo "-- the normal build"
+build work/StaleApp
+echo "-- the check for CI"
+tool work/StaleApp check; echo "exit code: $?"
+echo "-- the update, then the build"
+tool work/StaleApp update | grep -v '^note'
+build work/StaleApp
+work/StaleApp/.build/release/DemoApp | tail -1
+
+echo; echo "== 3. An app that takes a calendar at run time =="
+copy_app RunTimeApp
+cat >> work/RunTimeApp/Sources/DemoApp/main.swift <<'SWIFT'
+for calendar in ["japanese", "hebrew"] {
+    if let names = ICUDateNames.table.names(forCalendarIdentifier: calendar, inLocaleIdentifier: "ja") {
+        show(names)
+    } else {
+        print("\(calendar): the data does not have this calendar")
+    }
+}
+SWIFT
+echo "-- with no list of calendars"
+tool work/RunTimeApp update; echo "exit code: $?"
+echo "-- with a list in the configuration: gregorian and japanese"
+echo '{"locales": ["sv", "es-MX"], "keys": {"calendar": ["gregorian", "japanese"]}}' > work/RunTimeApp/icu-data.json
+tool work/RunTimeApp update | grep -E '^  [+~]|^data: dates' | cut -c1-200
+build work/RunTimeApp
+work/RunTimeApp/.build/release/DemoApp | tail -2
+echo "-- with all calendars asked for in the configuration"
+echo '{"locales": ["sv", "es-MX"], "keys": {"calendar": ["*"]}}' > work/RunTimeApp/icu-data.json
+tool work/RunTimeApp update | grep -E '^  [+~]|^data: dates' | cut -c1-200
+build work/RunTimeApp
+work/RunTimeApp/.build/release/DemoApp | tail -2
+
+echo; echo "== 4. An app that takes a locale at run time and has no list of locales =="
+rm -rf work/NoListApp && rsync -a --exclude .build --exclude '*.lproj' --exclude icu-data.json --exclude icu-data.manifest.json Examples/DemoApp/ work/NoListApp/
+sed -i '' 's|defaultLocalization: "en",||; s|resources: \[.process("Resources")\]||' work/NoListApp/Package.swift
+tool work/NoListApp update; echo "exit code: $?"
+
+echo; echo "== 5. The same commands as a SwiftPM plugin =="
+(cd Examples/DemoApp && swift package --allow-writing-to-package-directory icu-data check 2>&1 | plain | grep -v '^note' | cut -c1-170 | tail -2; echo "exit code: ${PIPESTATUS[0]}")
+
+echo; echo "== 6. A table that is not of the same data set as the list of locales =="
+copy_app MixedApp
+echo '{"locales": ["fr"]}' > work/MixedApp/icu-data.json
+tool work/MixedApp update > /dev/null
+cp Examples/DemoApp/Sources/DemoAppICUData/dates_names.c work/MixedApp/Sources/DemoAppICUData/dates_names.c
+(cd work/MixedApp && swift build 2>&1 | plain | grep -E 'error' | head -3)
+echo "the debug build says: $(work/MixedApp/.build/debug/DemoApp 2>&1 | grep -o 'Precondition failed.*' | head -1)"
