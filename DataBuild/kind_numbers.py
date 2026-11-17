@@ -32,6 +32,16 @@ class Numbers:
         for element in root.findall("./numbers/otherNumberingSystems/*"):
             if element.tag in OTHERS and cldr.usable(element, self.skipped):
                 entries[tables.number_key(None, 0, OTHERS[element.tag])] = element.text
+        for symbols in root.findall("./numbers/symbols"):
+            system = symbols.get("numberSystem")
+            if symbols.find("alias") is not None:
+                # Only root has these, and each says "the symbols of latn". The reader has this rule.
+                if locale != "und" or symbols.find("alias").get("path") != "../symbols[@numberSystem='latn']":
+                    sys.exit("%s: an alias of number symbols that the reader does not know" % locale)
+                continue
+            for element in symbols:
+                if element.tag in tables.NUMBER_SYMBOLS and cldr.usable(element, self.skipped):
+                    entries[tables.number_key(system, 2, tables.NUMBER_SYMBOLS.index(element.tag))] = element.text or ""
         if locale == "und":
             for name, digits in self.digits.items():
                 entries[tables.number_key(name, 1, 0)] = digits
@@ -43,6 +53,6 @@ class Numbers:
                     sys.exit("%s names a numbering system with no code: %s" % (locale, name))
         table = tables.Table(self.kind)
         table.entries = cldr.without_inherited(self.own, locales.parents)
-        print("numbers: %d systems with digits, %d values read, skipped: %s" % (
+        print("numbers: %d systems with digits, %d values read (numbering systems and symbols), skipped: %s" % (
             len(self.digits), sum(len(v) for v in self.own.values()) - len(self.digits), self.skipped))
         return table

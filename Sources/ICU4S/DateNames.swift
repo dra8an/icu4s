@@ -78,6 +78,13 @@ public struct CalendarNames: Sendable {
         return rule.count == 26 ? rule : nil
     }
 
+    /// The week rule of the locale: the first day of the week (0 is Sunday) and the days that the first week of a year must have.
+    func weekRule() -> (firstWeekday: Int, minimalDays: Int) {
+        guard let found = table.find(from: start, key: 1) else { return (1, 1) }
+        let digits = Array(table.string(found.reference).utf8)
+        return digits.count == 2 ? (Int(digits[0]) - 48, Int(digits[1]) - 48) : (1, 1)
+    }
+
     /// One name by its type (0 months, 1 days, 2 quarters, 3 eras, 4 day periods), for the formatter.
     func name(type: Int, _ context: ICUNameContext, _ width: ICUNameWidth, item: Int) -> String? {
         name(calendarCode << 8 | type << 3 | context.rawValue << 2 | width.rawValue, item)

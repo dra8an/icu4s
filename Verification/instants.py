@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Prints the points in time of the comparison of date formatting: seconds from 1 January 1970 UTC."""
+"""Prints the points in time of the comparison of date formatting: seconds from 1 January 1970 UTC.
+
+    instants.py            16 points, from 44 BC to the year 10000
+    instants.py --weeks    232 points at the starts and ends of years, for the week fields
+"""
 
 
 def days(year, month, day):
@@ -33,4 +37,20 @@ POINTS = [
     at(2021, 10, 6, 0, 30),            # after midnight
     at(2022, 4, 12, 12, 30),           # after noon
 ]
-print(" ".join(str(point) for point in POINTS))
+
+def week_points():
+    """The first and last 8 days of 12 years, and a day in each month of 2 years: where the week of the year is hard."""
+    points = []
+    for year in (1582, 1583, 1999, 2000, 2004, 2015, 2020, 2021, 2024, 2025, 2026, 2032):
+        for day in range(1, 9):
+            points.append(at(year, 1, day, 12))
+            points.append(at(year, 12, 24 + day - 1, 12))
+    for year in (2023, 2024):
+        for month in range(1, 13):
+            points.append(at(year, month, 1 + month, 7))
+    return points
+
+
+if __name__ == "__main__":
+    import sys
+    print(" ".join(str(point) for point in (week_points() if "--weeks" in sys.argv else POINTS)))

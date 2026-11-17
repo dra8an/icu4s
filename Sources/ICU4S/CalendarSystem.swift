@@ -15,14 +15,17 @@ extension ICUDateFields {
         self.init(era: Int(c.era), year: Int(c.year), extendedYear: Int(c.extendedYear), month: Int(c.month), day: Int(c.day),
                   weekday: Int(c.weekday), dayOfYear: Int(c.dayOfYear), hour: Int(c.hour), minute: Int(c.minute), second: Int(c.second),
                   millisecond: Int(c.millisecond), offset: Int(c.offset), relatedYear: Int(c.relatedYear),
-                  monthName: c.monthName < 0 ? nil : Int(c.monthName))
+                  monthName: c.monthName < 0 ? nil : Int(c.monthName), daysInYear: Int(c.daysInYear), daysInPreviousYear: Int(c.daysInPreviousYear),
+                  weekRule: c.firstWeekday < 0 ? nil : (Int(c.firstWeekday), Int(c.minimalDays)))
     }
 
     var c: icu4s_date_fields {
         icu4s_date_fields(era: Int32(era), year: Int32(year), extendedYear: Int32(extendedYear), month: Int32(month),
                           monthName: Int32(monthName ?? -1), day: Int32(day), weekday: Int32(weekday), dayOfYear: Int32(dayOfYear),
                           hour: Int32(hour), minute: Int32(minute), second: Int32(second), millisecond: Int32(millisecond),
-                          offset: Int32(offset), relatedYear: Int32(relatedYear))
+                          offset: Int32(offset), relatedYear: Int32(relatedYear), daysInYear: Int32(daysInYear),
+                          daysInPreviousYear: Int32(daysInPreviousYear), firstWeekday: Int32(weekRule?.firstWeekday ?? -1),
+                          minimalDays: Int32(weekRule?.minimalDays ?? -1))
     }
 }
 
@@ -56,7 +59,10 @@ public func icu4sFieldsGregorian(_ seconds: Double, _ offset: Int32, _ out: Unsa
 
 @_cdecl("icu4s_fields_iso8601")
 public func icu4sFieldsISO8601(_ seconds: Double, _ offset: Int32, _ out: UnsafeMutablePointer<icu4s_date_fields>) {
-    out.pointee = CalendarSystem.gregorian(seconds, Int(offset)).c
+    // The weeks of ISO 8601 start on Monday, and the first week of a year has 4 days of it, in every locale.
+    var fields = CalendarSystem.gregorian(seconds, Int(offset))
+    fields.weekRule = (1, 4)
+    out.pointee = fields.c
 }
 
 /// CLDR has patterns and names for a calendar "generic". It has no rules of its own: the fields are Gregorian.

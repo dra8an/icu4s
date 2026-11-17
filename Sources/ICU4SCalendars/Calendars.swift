@@ -30,6 +30,10 @@ func fields<C: CalendarProtocol>(_ calendar: C, _ seconds: Double, _ offset: Int
     fields.day = Int32(date.dayOfMonth)
     fields.dayOfYear = Int32(date.dayOfYear)
     fields.relatedYear = date.extendedYear + related
+    // The days of this year and of the year before, for the week of the year.
+    fields.daysInYear = Int32(date.daysInYear)
+    let lastDayBefore = Date.fromRataDie(date.rataDie - Int64(date.dayOfYear), calendar: calendar)
+    fields.daysInPreviousYear = Int32(lastDayBefore.daysInYear)
     return (fields, date)
 }
 
@@ -56,6 +60,7 @@ func islamic<C: CalendarProtocol>(_ calendar: C, _ seconds: Double, _ offset: In
 func none() -> icu4s_date_fields {
     var fields = icu4s_date_fields()
     fields.era = -1
+    fields.firstWeekday = -1
     return fields
 }
 
@@ -79,10 +84,11 @@ public func icu4sFieldsEthiopic(_ seconds: Double, _ offset: Int32, _ out: Unsaf
 
 @_cdecl("icu4s_fields_ethiopic_amete_alem")
 public func icu4sFieldsEthiopicAmeteAlem(_ seconds: Double, _ offset: Int32, _ out: UnsafeMutablePointer<icu4s_date_fields>) {
-    // One era, 5500 years before the era of the incarnation.
+    // One era, 5500 years before the era of the incarnation. The year with no era counts from it too, as in ICU4C.
     var fields = fields(Ethiopian(), seconds, offset, related: 8).fields
     fields.era = 0
     fields.year = fields.extendedYear + 5500
+    fields.extendedYear = fields.year
     out.pointee = fields
 }
 

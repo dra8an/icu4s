@@ -102,6 +102,31 @@ def without_inherited(own, parents, same_as_parent=None):
     return result
 
 
+def regions_of(cldr, locales):
+    """The region of each locale, for the data of CLDR that is by region (the week rules): the region
+    of the identifier, or else the region that the likely subtags of CLDR give for its language and script."""
+    likely = {}
+    root = ElementTree.parse(os.path.join(cldr, "supplemental", "likelySubtags.xml")).getroot()
+    for element in root.findall("./likelySubtags/likelySubtag"):
+        likely[canonical(element.get("from"))] = canonical(element.get("to"))
+
+    def region_of(locale):
+        parts = locale.split("-")
+        language = parts[0]
+        script = next((part for part in parts[1:] if len(part) == 4 and part.isalpha()), None)
+        region = next((part for part in parts[1:] if (len(part) == 2 and part.isalpha()) or (len(part) == 3 and part.isdigit())), None)
+        if region:
+            return region
+        if locale == "und":
+            return "001"   # root has the rules of the world, as in ICU4C
+        for key in ([language + "-" + script] if script else []) + [language] + (["und-" + script] if script else []) + ["und"]:
+            if key in likely:
+                return next(part for part in likely[key].split("-")[1:] if len(part) == 2 or part.isdigit())
+        return "001"
+
+    return {locale: region_of(locale) for locale in locales}
+
+
 def set_fallbacks(calendars, sets, code_of_calendar, default_types=None):
     """The aliases of root for the sets of a kind with calendars: calendar * 256 + set -> calendar * 256 + set.
 

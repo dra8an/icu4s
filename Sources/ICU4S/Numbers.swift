@@ -1,33 +1,47 @@
 // The kind "numbers", first part: the numbering system of a locale and its digits.
 // A key is a numbering system (0: none), a set and an item (see DataBuild/tables.py).
 
-/// The digits of one numbering system.
+/// The digits of one numbering system, and the minus sign of the locale for it.
 struct Digits: Sendable {
     /// The name of the system, for example "latn".
     let system: String
     /// The 10 digits, from 0 to 9. nil for the digits of ASCII.
     let digits: [String]?
+    /// The minus sign of the locale for the system. In Arabic it has a mark for the direction of the text.
+    var minusSign = "-"
+
+    /// A whole number, with the minus sign of the locale when it is below 0.
+    func signed(_ value: Int, minimum: Int = 1) -> String {
+        value < 0 ? minusSign + text(-value, minimum: minimum) : text(value, minimum: minimum)
+    }
     /// True when this version can write numbers in the system.
     var isSupported: Bool { digits != nil || ["latn", "roman", "romanlow", "jpanyear", "hebr"].contains(system) }
 
     /// A number in Hebrew letters, as the rules of CLDR for "hebr" write it: a geresh after one letter,
-    /// gershayim before the last of more letters; 15 and 16 are 9 + 6 and 9 + 7. From 1 to 999 here.
+    /// gershayim before the last of more letters; 15 and 16 are 9 + 6 and 9 + 7; the last of more letters
+    /// has its final form; the thousands come first, with a geresh after them. From 1 to 999,999.
     static func hebrew(_ value: Int) -> String? {
-        guard value >= 1 && value <= 999 else { return nil }
-        let hundreds = ["", "ק", "ר", "ש", "ת", "תק", "תר", "תש", "תת", "תתק"]
-        let tens = ["", "י", "כ", "ל", "מ", "נ", "ס", "ע", "פ", "צ"]
-        let ones = ["", "א", "ב", "ג", "ד", "ה", "ו", "ז", "ח", "ט"]
-        let rest = value % 100
-        var letters = hundreds[value / 100]
-        letters += rest == 15 ? "טו" : rest == 16 ? "טז" : tens[rest / 10] + ones[rest % 10]
-        let scalars = Array(letters.unicodeScalars)
-        if scalars.count == 1 { return letters + "\u{05F3}" }
-        var out = ""
-        for (index, scalar) in scalars.enumerated() {
-            if index == scalars.count - 1 { out += "\u{05F4}" }
-            out.unicodeScalars.append(scalar)
+        guard value >= 1 && value <= 999_999 else { return nil }
+        /// The letters of a number from 1 to 999, with the marks. A single letter gets a geresh only when `alone`.
+        func letters(_ value: Int, alone: Bool) -> String {
+            let hundreds = ["", "ק", "ר", "ש", "ת", "תק", "תר", "תש", "תת", "תתק"]
+            let tens = ["", "י", "כ", "ל", "מ", "נ", "ס", "ע", "פ", "צ"]
+            let ones = ["", "א", "ב", "ג", "ד", "ה", "ו", "ז", "ח", "ט"]
+            let finals: [UnicodeScalar: UnicodeScalar] = ["כ": "ך", "מ": "ם", "נ": "ן", "פ": "ף", "צ": "ץ"]
+            let rest = value % 100
+            let text = hundreds[value / 100] + (rest == 15 ? "טו" : rest == 16 ? "טז" : tens[rest / 10] + ones[rest % 10])
+            var scalars = Array(text.unicodeScalars)
+            if scalars.count == 1 { return text + (alone ? "\u{05F3}" : "") }
+            if let final = finals[scalars[scalars.count - 1]] { scalars[scalars.count - 1] = final }
+            var out = ""
+            for (index, scalar) in scalars.enumerated() {
+                if index == scalars.count - 1 { out += "\u{05F4}" }
+                out.unicodeScalars.append(scalar)
+            }
+            return out
         }
-        return out
+        if value < 1000 { return letters(value, alone: true) }
+        return letters(value / 1000, alone: false) + "\u{05F3}" + (value % 1000 == 0 ? "" : letters(value % 1000, alone: true))
     }
 
     static let latin = Digits(system: "latn", digits: nil)
@@ -65,16 +79,31 @@ struct NumbersTable: Sendable {
 
     /// The default numbering system of a locale, with its digits.
     func defaultDigits(from start: Int?) -> Digits {
-        guard let found = table.find(from: start, key: 0) else { return .latin }
-        return digits(of: table.string(found.reference))
+        guard let found = table.find(from: start, key: 0) else { return digits(of: "latn", from: start) }
+        return digits(of: table.string(found.reference), from: start)
     }
 
-    /// The digits of a system. A system with no digits (roman numerals, ...) gives the digits of ASCII for now.
-    func digits(of system: String) -> Digits {
-        guard system != "latn", let code = numberingSystemCodes[system], let root = table.locales.locale("und".utf8),
-              let reference = table.reference(locale: root, key: code << 24 | 1 << 16) else { return Digits(system: system, digits: nil) }
-        let digits = table.string(reference).map(String.init)
-        return Digits(system: system, digits: digits.count == 10 ? digits : nil)
+    /// A symbol of the locale for a numbering system (item 5 is the minus sign; see DataBuild/tables.py).
+    /// A system with no symbol of its own in the locale and its parents has the symbol of "latn".
+    func symbol(_ item: Int, system: String, from start: Int?) -> String? {
+        for name in system == "latn" ? ["latn"] : [system, "latn"] {
+            guard let code = numberingSystemCodes[name] else { continue }
+            if let found = table.find(from: start, key: code << 24 | 2 << 16 | item) { return table.string(found.reference) }
+        }
+        return nil
+    }
+
+    /// The digits of a system, with the minus sign of the locale. A system with no digits (roman numerals, ...)
+    /// gives the digits of ASCII, or its own rule (see `Digits.text`).
+    func digits(of system: String, from start: Int?) -> Digits {
+        var result = Digits(system: system, digits: nil)
+        if system != "latn", let code = numberingSystemCodes[system], let root = table.locales.locale("und".utf8),
+           let reference = table.reference(locale: root, key: code << 24 | 1 << 16) {
+            let digits = table.string(reference).map(String.init)
+            if digits.count == 10 { result = Digits(system: system, digits: digits) }
+        }
+        result.minusSign = symbol(5, system: system, from: start) ?? "-"
+        return result
     }
 }
 

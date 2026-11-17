@@ -51,6 +51,20 @@ case "format":
         }
         print(out, terminator: "")
     }
+case "pattern":
+    // icu4s-verify pattern <calendar> <pattern> <seconds>...     standard input: one locale on each line
+    let calendar = arguments[1], pattern = arguments[2]
+    let instants = arguments.dropFirst(3).map { Double($0)! }
+    while let locale = readLine() {
+        guard let formatter = data.dateFormat.formatter(pattern: pattern, calendarIdentifier: calendar, among: allCalendars, inLocaleIdentifier: locale) else {
+            fatalError("no formatter for the calendar \(calendar)")
+        }
+        var out = ""
+        for seconds in instants {
+            out += "\(locale)\t\(calendar)\t\(pattern)\t\(Int(seconds))\t\(formatter.format(secondsSince1970: seconds))\n"
+        }
+        print(out, terminator: "")
+    }
 default:
-    print("usage: icu4s-verify dates <calendar>... | regions | format <calendar> <seconds>...")
+    print("usage: icu4s-verify dates <calendar>... | regions | format <calendar> <seconds>... | pattern <calendar> <pattern> <seconds>...")
 }

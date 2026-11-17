@@ -32,7 +32,9 @@ static inline icu4s_date_format icu4s_date_format_tables(void) ICU4S_NAME("gette
 // The calendars: the values of the key "calendar".
 // A value refers to 2 symbols: the anchor of the calendar in the data, and the function of the library
 // that computes the fields of the calendar. So an app links the code of the calendars that it names, and no other.
-typedef struct icu4s_date_fields { int32_t era, year, extendedYear, month, monthName, day, weekday, dayOfYear, hour, minute, second, millisecond, offset, relatedYear; } icu4s_date_fields;
+// daysInYear and daysInPreviousYear are for the week of the year. firstWeekday and minimalDays are -1,
+// or the week rule of the calendar itself (ISO 8601: Monday, 4 days) in place of the rule of the locale.
+typedef struct icu4s_date_fields { int32_t era, year, extendedYear, month, monthName, day, weekday, dayOfYear, hour, minute, second, millisecond, offset, relatedYear, daysInYear, daysInPreviousYear, firstWeekday, minimalDays; } icu4s_date_fields;
 typedef void (*icu4s_calendar_function)(double secondsSince1970, int32_t offset, icu4s_date_fields * _Nonnull fields);
 typedef struct ICU4S_NAME("ICUCalendarIdentifier") icu4s_calendar { const char * _Nonnull identifier; icu4s_calendar_function _Nonnull fields; } icu4s_calendar;
 extern const char icu4s_calendar_buddhist[];

@@ -162,6 +162,18 @@ class DateNames:
         self.calendars = set()
         self.fallbacks = {}
         self.rules = day_period_rules(cldr_folder)
+        # The week rules: by region. The first day of the week, and the days that the first week of a year must have.
+        self.cldr_folder = cldr_folder
+        self.first_day, self.min_days = {}, {}
+        supplemental = ElementTree.parse(os.path.join(cldr_folder, "supplemental", "supplementalData.xml")).getroot()
+        for element in supplemental.findall("./weekData/firstDay"):
+            if not element.get("alt"):
+                for territory in element.get("territories").split():
+                    self.first_day[territory] = DAYS.index(element.get("day"))
+        for element in supplemental.findall("./weekData/minDays"):
+            if not element.get("alt"):
+                for territory in element.get("territories").split():
+                    self.min_days[territory] = int(element.get("count"))
         # A calendar can inherit the eras of another one (the Japanese calendar: the Gregorian eras).
         self.inherited_eras = {}
         supplemental = ElementTree.parse(os.path.join(cldr_folder, "supplemental", "supplementalData.xml")).getroot()
@@ -195,6 +207,11 @@ class DateNames:
                     break
                 name = name.rsplit("-", 1)[0]
             self.own.setdefault(locale, {})[tables.DAY_PERIOD_RULES_KEY] = rule
+        # The week rule of each locale, from its region.
+        for locale, region in cldr.regions_of(self.cldr_folder, locales.parents).items():
+            first = self.first_day.get(region, self.first_day["001"])
+            minimum = self.min_days.get(region, self.min_days["001"])
+            self.own[locale][tables.WEEK_RULE_KEY] = "%d%d" % (first, minimum)
         table = tables.Table(self.kind)
         table.calendars = self.calendars
         table.fallbacks = self.fallbacks

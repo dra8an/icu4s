@@ -1,7 +1,7 @@
 // The Gregorian calendar as ICU4C has it by default: the Julian calendar before 15 October 1582.
 
 /// The fields of a point in time, in one calendar and at one offset from UTC.
-public struct ICUDateFields: Sendable, Equatable {
+public struct ICUDateFields: Sendable {
     /// 0 is the era before the year 1 (BC), 1 is the era from the year 1 (AD).
     public var era: Int
     /// The year of the era: from 1.
@@ -26,6 +26,12 @@ public struct ICUDateFields: Sendable, Equatable {
     /// The name of the month: its item in the names of the months, from 0. nil: the month number less 1.
     /// The Hebrew calendar needs it: its month 7 has another name in a leap year.
     public var monthName: Int?
+    /// The days of the year of the date, and of the year before it: for the week of the year. 0: not known.
+    public var daysInYear: Int = 0
+    public var daysInPreviousYear: Int = 0
+    /// The week rule of the calendar itself, in place of the rule of the locale: the first day of the week
+    /// (0 is Sunday) and the days that the first week of a year must have. nil: the rule of the locale.
+    public var weekRule: (firstWeekday: Int, minimalDays: Int)?
 }
 
 enum GregorianCalendar {
@@ -79,10 +85,13 @@ enum GregorianCalendar {
         var dayOfYear = before + day + (month > 2 && isLeap(year, julian: julian) ? 1 : 0)
         // In the year of the change of calendars, 10 days are missing.
         if year == 1582 && !julian { dayOfYear -= 10 }
+        // The days of a year, for the week of the year. 1582, the year of the change of calendars, has 355 days,
+        // but ICU4C counts 365 for it here, and so does this code. A year before 1582 is Julian.
+        func length(_ year: Int) -> Int { isLeap(year, julian: year < 1582) ? 366 : 365 }
         return ICUDateFields(era: year > 0 ? 1 : 0, year: year > 0 ? year : 1 - year, extendedYear: year, month: month, day: day,
                              weekday: floorDivide(days + 4, 7).remainder, dayOfYear: dayOfYear,
                              hour: millisecondsOfDay / 3_600_000, minute: millisecondsOfDay / 60_000 % 60,
                              second: millisecondsOfDay / 1000 % 60, millisecond: millisecondsOfDay % 1000, offset: offset,
-                             relatedYear: year)
+                             relatedYear: year, daysInYear: length(year), daysInPreviousYear: length(year - 1))
     }
 }

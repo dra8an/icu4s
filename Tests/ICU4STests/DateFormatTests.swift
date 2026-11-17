@@ -193,7 +193,43 @@ func seconds(_ year: Int, _ month: Int, _ day: Int, _ hour: Int = 0, _ minute: I
         #expect(try text("ethiopic", "am", .long, day) == "26 ታኅሣሥ 2016 AM")
         #expect(try text("ethiopic-amete-alem", "en", .medium, day) == "Tahsas 26, 7516 AA")
         #expect(try text("indian", "en", .long, day) == "Pausa 15, 1945 Śaka")
-        #expect(Digits.hebrew(15) == "ט״ו" && Digits.hebrew(16) == "ט״ז" && Digits.hebrew(5) == "ה׳" && Digits.hebrew(784) == "תשפ״ד" && Digits.hebrew(1000) == nil)
+        #expect(Digits.hebrew(15) == "ט״ו" && Digits.hebrew(16) == "ט״ז" && Digits.hebrew(5) == "ה׳" && Digits.hebrew(784) == "תשפ״ד")
+        // The last of more letters has its final form. The thousands come first, with a geresh.
+        #expect(Digits.hebrew(780) == "תש״ף" && Digits.hebrew(20) == "כ׳" && Digits.hebrew(4827) == "ד׳תתכ״ז" && Digits.hebrew(13760) == "י״ג׳תש״ס")
+        // A year below 1 has the minus sign of the locale; in Arabic that sign has a mark for the direction.
+        #expect(try text("persian", "ar", .long, seconds(-43, 3, 13)) == "22 اسفندار \u{200E}-665 ه\u{200D}.ش")
+        #expect(try text("indian", "de", .short, seconds(-43, 3, 13)) == "22.12.-22 Śaka")
+    }
+
+    /// The week fields, as ICU4C 80 gives them: the pattern "Y w W e c F D u" at the starts and ends of 12 years,
+    /// in the Gregorian calendar (the week rule of the locale) and the ISO 8601 calendar (Monday, 4 days).
+    @Test func weeksAgainstICU4C() throws {
+        var same = 0, different: [String] = []
+        var cache: [String: ICUDateFormatter] = [:]
+        for line in golden("weeks-icu4c.txt") {
+            let fields = line.split(separator: "\t", omittingEmptySubsequences: false)
+            let key = "\(fields[0]) \(fields[1])"
+            if cache[key] == nil {
+                cache[key] = try #require(full.dateFormat.formatter(pattern: String(fields[2]), calendarIdentifier: String(fields[1]), among: allCalendars, inLocaleIdentifier: String(fields[0])))
+            }
+            if cache[key]!.format(secondsSince1970: Double(fields[3])!) == fields[4] { same += 1 } else { different.append(String(line)) }
+        }
+        #expect(same > 5000)
+        #expect(different.isEmpty, "\(different.prefix(3))")
+    }
+
+    @Test func weeks() throws {
+        func text(_ locale: String, _ calendar: String, _ when: Double) throws -> String {
+            try #require(full.dateFormat.formatter(pattern: "Y-'W'ww-e", calendarIdentifier: calendar, among: allCalendars, inLocaleIdentifier: locale)).format(secondsSince1970: when)
+        }
+        // 29 December 2024 is a Sunday. In the United States the week starts on Sunday and the first week of a year
+        // can have 1 day: it is the first day of week 1 of 2025. In Germany (Monday, 4 days) it is the last day of week 52.
+        #expect(try text("en", "gregorian", seconds(2024, 12, 29)) == "2025-W01-1")
+        #expect(try text("de", "gregorian", seconds(2024, 12, 29)) == "2024-W52-7")
+        // 1 January 2021 is a Friday: in Germany it is in week 53 of 2020.
+        #expect(try text("de", "gregorian", seconds(2021, 1, 1)) == "2020-W53-5")
+        // The ISO 8601 calendar has its own rule in every locale.
+        #expect(try text("en", "iso8601", seconds(2024, 12, 29)) == "2024-W52-7")
     }
 
     /// The date styles of the other calendars, as ICU4C 80 formats them for the sample locales.
@@ -210,13 +246,7 @@ func seconds(_ year: Int, _ month: Int, _ day: Int, _ hour: Int = 0, _ minute: I
             if cache[key]!.format(secondsSince1970: Double(fields[3])!) == fields[4] { same += 1 } else { different["\(fields[0]) \(fields[1])", default: 0] += 1 }
         }
         #expect(same > 20_000)
-        // Known and not yet done (Verification/known-differences.md): a year below 1 needs the minus sign of the
-        // locale (Arabic, Persian, Hebrew: 4 date styles of 15 March 44 BC), and a Hebrew year outside 5001 to 5999 in Hebrew letters.
-        var expected = ["he hebrew": 16]
-        for calendar in ["indian", "persian", "islamic-civil", "islamic-tbla", "islamic-umalqura"] {
-            for locale in ["ar", "fa", "he"] { expected["\(locale) \(calendar)"] = 4 }
-        }
-        #expect(different == expected)
+        #expect(different.isEmpty, "\(different)")
     }
 
     /// What ICU4C 80 formats for the sample locales: 4 date styles, medium and short time, and each pair,

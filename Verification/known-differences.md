@@ -27,6 +27,9 @@ The tables follow CLDR: a value is looked up in the locale and its parents, and 
 |---|---|---|
 | 345 locales, for example `af-NA`, `en-GB` | time and date-time styles in the calendars other than Gregorian: ICU `00:00:00` from the parent, the table the 12-hour pattern of the locale itself | not compared: the script compares only the date styles of these calendars |
 | `es-HN`, `nl-BE`, `sv-AX`, `ms-ID`, `ms-BN`, `zh-Hans-HK`, `zh-Hans-MO`, `zh-Hans-SG` | a date style of a calendar other than Gregorian: ICU the pattern of the parent locale | 30 to 64 dates for each calendar |
+| `ckb-IR` | the Persian calendar: the month names of the first group | 72 dates |
+
+One thing where the code follows ICU4C and not the calendar: 1582 has 355 days, but for the week of the year ICU4C counts 365, and so does this code.
 
 ## 2. Eras that the calendar code of ICU4C adds
 
@@ -41,13 +44,10 @@ The 2 Gregorian eras of the Japanese calendar are not in this list any more: CLD
 
 ## 3. Not yet done
 
-| Locales | What |
+| What | Why |
 |---|---|
-| Arabic, Persian, Hebrew and 90 more locales | a year below 1 (15 March 44 BC in the Indian, Persian and Islamic calendars): ICU4C writes the minus sign of the locale, which is in the number symbols (number formatting). 4 dates for each locale and calendar. |
-| `he`, `yi` | a Hebrew year outside 5001 to 5999 in Hebrew letters (the letters for thousands). 16 dates. |
-| all | the calendars `islamic` and `islamic-rgsa`: ICU4C finds the start of a month from the age of the moon. The astronomical calendar of the calendar modules gives a day that is 1 or 2 days off, so these 2 calendars have no formatter yet. |
-| all | the calendars `chinese` and `dangi`: they need the cyclic names of years and the patterns for leap months in the data. |
-| `gl`, `gl-ES` | the full date of the generic calendar has the letter Y (the year of the week), which needs the week rules (step B7). Its place is empty: 23 dates for each of the Buddhist, ROC and Japanese calendars. |
+| The calendars `islamic` and `islamic-rgsa` | ICU4C finds the start of a month from the age of the moon. The astronomical calendar of the calendar modules gives a day that is 1 or 2 days off, so these 2 calendars have no formatter yet. |
+| The calendars `chinese` and `dangi` | they need the cyclic names of years and the patterns for leap months in the data. |
 
 ## 4. Not compared
 

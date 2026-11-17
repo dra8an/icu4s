@@ -390,9 +390,11 @@ public struct DataSet: Sendable {
                 }
             }
             let codes = Set(used.filter { $0 != "latn" }.compactMap { Registry.numberingSystems[$0] })
+            let latin = Registry.numberingSystems["latn"]!
             var smaller = Table(kind: "numbers")
             for (locale, own) in numbers.entries {
-                let left = own.filter { $0.key >> 24 == 0 || codes.contains($0.key >> 24) }
+                // The symbols of "latn" always stay: every system falls back to them. Its digits need no data.
+                let left = own.filter { $0.key >> 24 == 0 || codes.contains($0.key >> 24) || ($0.key >> 24 == latin && $0.key >> 16 & 255 != 1) }
                 if !left.isEmpty { smaller.entries[locale] = left }
             }
             byKey["numbers"] = smaller

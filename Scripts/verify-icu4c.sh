@@ -16,6 +16,7 @@ mkdir -p $W Tests/Golden
 OTHER_CALENDARS="iso8601 buddhist roc japanese coptic ethiopic ethiopic-amete-alem indian persian hebrew islamic-civil islamic-tbla islamic-umalqura"
 # ... and 7 days of 2015 to 2025, for the months of the other calendars.
 ERA_STARTS="-3218832000 -1812153600 -1357603200 600220800 1556668800 1556582400 -2177539200 1712000000 1719800000 1727500000 1742000000 1750000000 1594000000 1420070400"
+WEEK_PATTERN="Y w W e c F D u"
 SAMPLE="und en en-GB de de-AT fr fr-CA fr-ML es es-MX es-419 es-PY ja zh zh-Hant zh-Hant-HK ar ar-EG he hi th ru ko pt pt-PT sv fa am cs id ckb-IR haw"
 
 swift build -c release --product icu4s-verify 2>&1 | grep -E "error|Build complete" || true
@@ -23,6 +24,7 @@ VERIFY=.build/release/icu4s-verify
 c++ -std=c++17 -O2 -o $W/icu_dates Verification/oracle/icu_dates.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
 cc -O2 -o $W/icu_regions Verification/oracle/icu_regions.c -I$ICU/include -L$ICU/lib -licuuc -licudata
 c++ -std=c++17 -O2 -o $W/icu_format Verification/oracle/icu_format.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
+c++ -std=c++17 -O2 -o $W/icu_pattern Verification/oracle/icu_pattern.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
 
 python3 -I -B - "$ICU_DATA" $W <<'PYEND'
 import os, sys
@@ -69,6 +71,15 @@ for CALENDAR in $OTHER_CALENDARS; do
     DYLD_LIBRARY_PATH=$ICU/lib $W/icu_format $CALENDAR $(cat $W/instants.txt) $ERA_STARTS < $W/locales.txt | grep "	d[0-3]	" > $W/format-$CALENDAR-icu.txt
     python3 -I -B Verification/compare_lines.py $W/format-$CALENDAR-swift.txt $W/format-$CALENDAR-icu.txt
 done
+# The week fields: the year of the week, the week of the year and of the month, the day of the week as a number.
+python3 -I -B Verification/instants.py --weeks > $W/week-instants.txt
+for CALENDAR in gregorian iso8601 hebrew persian islamic-umalqura; do
+    echo
+    echo "== the pattern \"$WEEK_PATTERN\" in the calendar $CALENDAR, 232 points in time at the starts and ends of years =="
+    $VERIFY pattern $CALENDAR "$WEEK_PATTERN" $(cat $W/week-instants.txt) < $W/locales.txt > $W/weeks-$CALENDAR-swift.txt
+    DYLD_LIBRARY_PATH=$ICU/lib $W/icu_pattern $CALENDAR "$WEEK_PATTERN" $(cat $W/week-instants.txt) < $W/locales.txt > $W/weeks-$CALENDAR-icu.txt
+    python3 -I -B Verification/compare_lines.py $W/weeks-$CALENDAR-swift.txt $W/weeks-$CALENDAR-icu.txt
+done
 } | tee Verification/results.txt
 
 # The samples for the tests: the output of ICU4C for some locales.
@@ -89,4 +100,10 @@ for path in sorted(glob.glob(work + "/format-*-icu.txt")):
     lines += [line for line in open(path, encoding="utf-8") if line.split("\t", 1)[0] in few]
 open("Tests/Golden/format-calendars-icu4c.txt", "w", encoding="utf-8").write("".join(lines))
 print("Tests/Golden/format-calendars-icu4c.txt: %d lines" % len(lines))
+# The week fields: the sample locales, 2 calendars.
+lines = []
+for path in (work + "/weeks-gregorian-icu.txt", work + "/weeks-iso8601-icu.txt"):
+    lines += [line for line in open(path, encoding="utf-8") if line.split("\t", 1)[0] in few]
+open("Tests/Golden/weeks-icu4c.txt", "w", encoding="utf-8").write("".join(lines))
+print("Tests/Golden/weeks-icu4c.txt: %d lines" % len(lines))
 PYEND

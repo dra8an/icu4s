@@ -186,7 +186,8 @@ let five = ["de", "en", "ja", "sv", "es-MX"]
 
     @Test func theDigitsOfACut() {
         func systems(_ data: DataSet) -> Set<String> {
-            Set((data.tables["numbers"]!.entries["und"] ?? [:]).keys.filter { $0 >> 24 != 0 }.map { key in Registry.numberingSystems.first { $0.value == key >> 24 }!.key })
+            // The systems whose digits are in the data (the set 1 of a system, in root).
+            Set((data.tables["numbers"]!.entries["und"] ?? [:]).keys.filter { $0 >> 24 != 0 && $0 >> 16 & 255 == 1 }.map { key in Registry.numberingSystems.first { $0.value == key >> 24 }!.key })
         }
         func cut(_ locales: [String], _ calendars: [String], more: [String]? = nil) -> DataSet {
             full.cut(["dates/patterns": CutRequest(locales: locales, calendars: calendars),
@@ -202,5 +203,12 @@ let five = ["de", "en", "ja", "sv", "es-MX"]
         #expect(systems(cut(["ja"], ["chinese"])) == ["hanidec"])
         #expect(systems(cut(["ja"], ["gregorian"])) == [])
         #expect(systems(cut(["de"], ["gregorian"], more: ["thai"])) == ["thai"])
+        // The symbols: those of "latn" always stay, those of another system only when the system is in use.
+        func symbols(_ data: DataSet, _ locale: String) -> Set<String> {
+            Set((data.tables["numbers"]!.entries[locale] ?? [:]).keys.filter { $0 >> 16 & 255 == 2 }.map { key in Registry.numberingSystems.first { $0.value == key >> 24 }!.key })
+        }
+        #expect(symbols(full, "ar") == ["arab", "arabext", "latn"])
+        #expect(symbols(cut(["ar"], ["gregorian"]), "ar") == ["latn"])           // the default of "ar" is "latn"
+        #expect(symbols(cut(["ar-EG"], ["gregorian"]), "ar") == ["arab", "latn"])  // the default of "ar-EG" is "arab"
     }
 }

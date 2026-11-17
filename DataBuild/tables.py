@@ -82,6 +82,8 @@ dates/names: a key is 32 bits: calendar (8 bits), set (8 bits), item (16 bits).
         which day period an hour is in: 26 letters. Letter 1 is M when the locale has "midnight",
         letter 2 is N when it has "noon", else "-". Then one letter for each hour from 0 to 23:
         "a" + the item of its day period. The text is empty when the locale has no rule.
+        Its set 0, item 1 is the week rule of the locale: 2 digits. The first day of the week
+        (0 Sunday to 6 Saturday), and how many days of a year its first week must have (1 to 7).
     Section:
         4  the calendars that the table has in full: bit n is set for the calendar with the code n
         4  number of fallbacks
@@ -114,6 +116,12 @@ numbers: a key is 32 bits: numbering system (8 bits), set (8 bits), item (16 bit
         set 0, system 0    item 0: the default numbering system of the locale, for example "latn"
                            item 1 native, 2 traditional, 3 finance: the other numbering systems
         set 1, in root     item 0: the 10 digits of the system (only for systems with digits)
+        set 2              the symbols of the locale for the system: item 0 decimal, 1 group, 2 list, 3 percent sign,
+                           4 plus sign, 5 minus sign, 6 approximately sign, 7 exponential, 8 superscripting exponent,
+                           9 per mille, 10 infinity, 11 not a number, 12 time separator, 13 currency decimal,
+                           14 currency group
+                           When no locale of the chain has a symbol for the system, the symbol is the one for
+                           "latn": root says so for each system that has no symbols of its own.
     No section.
 """
 import struct
@@ -151,6 +159,8 @@ NUMBERING_SYSTEMS = {name: code + 1 for code, name in enumerate("""
     tirh tnsa tols vaii wara wcho
 """.split())}
 NUMBERING_SYSTEM_NAMES = {code: name for name, code in NUMBERING_SYSTEMS.items()}
+NUMBER_SYMBOLS = ["decimal", "group", "list", "percentSign", "plusSign", "minusSign", "approximatelySign", "exponential",
+                  "superscriptingExponent", "perMille", "infinity", "nan", "timeSeparator", "currencyDecimal", "currencyGroup"]
 PATTERN_SETS = ["dateFormats", "timeFormats", "dateTimeFormats", "dateTimeFormats-atTime", "dateTimeFormats-relative",
                 "availableFormats", "appendItems"]
 LENGTHS = ["full", "long", "medium", "short"]
@@ -158,6 +168,7 @@ APPEND_ITEMS = ["Era", "Year", "Quarter", "Month", "Week", "Day", "Day-Of-Week",
                 "Date-Timezone", "Time-Day-Of-Week"]
 TYPES = ["months", "days", "quarters", "eras", "dayPeriods"]
 DAY_PERIOD_RULES_KEY = 0   # dates/names: calendar 0, set 0, item 0
+WEEK_RULE_KEY = 1          # dates/names: calendar 0, set 0, item 1
 INHERITS = 128             # a fallback from "set + 128": the set inherits the items of the target
 CONTEXTS = ["format", "stand-alone"]
 WIDTHS = ["wide", "abbreviated", "narrow", "short"]
@@ -524,9 +535,12 @@ class DataSet:
                         if "\x1f" in text:
                             used.update(part.split("=")[-1] for part in text.split("\x1f")[1].split(";"))
             codes = {NUMBERING_SYSTEMS[name] for name in used if name in NUMBERING_SYSTEMS and name != "latn"}
+            latin = NUMBERING_SYSTEMS["latn"]
             smaller = Table("numbers")
             for locale, entries in numbers.entries.items():
-                left = {key: text for key, text in entries.items() if key >> 24 == 0 or key >> 24 in codes}
+                # The symbols of "latn" always stay: every system falls back to them. Its digits need no data.
+                left = {key: text for key, text in entries.items()
+                        if key >> 24 == 0 or key >> 24 in codes or (key >> 24 == latin and key >> 16 & 255 != 1)}
                 if left:
                     smaller.entries[locale] = left
             by_key["numbers"] = smaller

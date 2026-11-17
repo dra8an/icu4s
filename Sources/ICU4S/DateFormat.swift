@@ -108,7 +108,49 @@ public struct ICUDateFormatter: Sendable {
     /// Which day period each hour is in, for the pattern letter B (see DataBuild/tables.py). nil: the locale has no rule.
     let dayPeriodRule: [UInt8]?
 
-    static let supported = Set("GyurMLdDEcQqabBhHKkmsSA".utf8)
+    /// The week rule of the locale, for the pattern letters Y, w, W, e and c.
+    let weekRule: (firstWeekday: Int, minimalDays: Int)
+
+    static let supported = Set("GyYurMLdDFwWEecQqabBhHKkmsSA".utf8)
+
+    /// The week fields of a date, as ICU4C computes them.
+    struct Weeks {
+        var weekOfYear = 0, yearOfWeek = 0, weekOfMonth = 0, localWeekday = 0
+
+        init(_ fields: ICUDateFields, _ rule: (firstWeekday: Int, minimalDays: Int)) {
+            let first = rule.firstWeekday, minimal = rule.minimalDays
+            /// The week number of a day in a period (a year or a month), from the day in the period and its day of the week.
+            func weekNumber(_ desiredDay: Int, _ dayOfPeriod: Int, _ weekday: Int) -> Int {
+                var periodStart = (weekday - first - dayOfPeriod + 1) % 7
+                if periodStart < 0 { periodStart += 7 }
+                let week = (desiredDay + periodStart - 1) / 7
+                return 7 - periodStart >= minimal ? week + 1 : week
+            }
+            let weekday = fields.weekday, dayOfYear = fields.dayOfYear
+            let relative = (weekday + 7 - first) % 7
+            localWeekday = relative + 1
+            let relativeOfFirstDay = (weekday - (dayOfYear - 1) % 7 + 14 - first) % 7
+            var week = (dayOfYear - 1 + relativeOfFirstDay) / 7
+            if 7 - relativeOfFirstDay >= minimal { week += 1 }
+            yearOfWeek = fields.extendedYear
+            if week == 0 {
+                // The day is in the last week of the year before.
+                week = weekNumber(dayOfYear + fields.daysInPreviousYear, dayOfYear + fields.daysInPreviousYear, weekday)
+                yearOfWeek -= 1
+            } else if dayOfYear >= fields.daysInYear - 5 {
+                // The day can be in the first week of the next year.
+                var lastRelative = (relative + fields.daysInYear - dayOfYear) % 7
+                if lastRelative < 0 { lastRelative += 7 }
+                if 6 - lastRelative >= minimal && dayOfYear + 7 - relative > fields.daysInYear {
+                    week = 1
+                    yearOfWeek += 1
+                }
+            }
+            weekOfYear = week
+            weekOfMonth = weekNumber(fields.day, fields.day, weekday)
+        }
+    }
+
     static let dateLetters = Set("GyYuUrQqMLlwWdDFgEec".utf8)
 
     init(pattern: String, names: CalendarNames, digits: Digits, fieldDigits: [UInt8: Digits] = [:], calendarFunction: @escaping icu4s_calendar_function, isComplete: Bool) {
@@ -129,11 +171,11 @@ public struct ICUDateFormatter: Sendable {
         }
         hasMinute = minute
         hasSecond = second
+        weekRule = names.weekRule()
         dayPeriodRule = flexible ? names.dayPeriodRule() : nil
         var missing: [Character] = []
         for case .field(let letter, let count) in items {
-            let numericDay = (letter == UInt8(ascii: "c") || letter == UInt8(ascii: "e")) && count <= 2
-            if !ICUDateFormatter.supported.contains(letter) || numericDay || !(fieldDigits[letter]?.isSupported ?? true) {
+            if !ICUDateFormatter.supported.contains(letter) || !(fieldDigits[letter]?.isSupported ?? true) {
                 let character = Character(UnicodeScalar(letter))
                 if !missing.contains(character) { missing.append(character) }
             }
@@ -143,14 +185,14 @@ public struct ICUDateFormatter: Sendable {
 
     /// The numbering systems of a pattern, from the text that CLDR has for it: "hebr" is for every
     /// field of the pattern, "M=romanlow" for one letter, "y=jpanyear;d=hanidays" for 2.
-    static func fieldDigits(_ numbers: String, letters: Set<UInt8>, pattern: String, table: NumbersTable) -> [UInt8: Digits] {
+    static func fieldDigits(_ numbers: String, letters: Set<UInt8>, pattern: String, table: NumbersTable, from start: Int?) -> [UInt8: Digits] {
         var result: [UInt8: Digits] = [:]
         for part in numbers.split(separator: ";") {
             let sides = part.split(separator: "=", maxSplits: 1).map(String.init)
             if sides.count == 2, let letter = sides[0].utf8.first {
-                result[letter] = table.digits(of: sides[1])
+                result[letter] = table.digits(of: sides[1], from: start)
             } else if sides.count == 1 {
-                for case .field(let letter, _) in DatePattern.parse(pattern) where letters.contains(letter) { result[letter] = table.digits(of: sides[0]) }
+                for case .field(let letter, _) in DatePattern.parse(pattern) where letters.contains(letter) { result[letter] = table.digits(of: sides[0], from: start) }
             }
         }
         return result
@@ -187,11 +229,13 @@ public struct ICUDateFormatter: Sendable {
         case "y":
             // In Hebrew letters, a year of the current thousand is written without the 5000, as ICU4C does.
             if digits.system == "hebr", fields.year > 5000, fields.year < 6000 { return digits.text(fields.year - 5000) }
-            return count == 2 ? digits.text(fields.year % 100, minimum: 2) : digits.text(fields.year, minimum: count)
+            // 2 letters: the last 2 digits. A year below 1 keeps its sign, as in ICU4C.
+            if count == 2 { return (fields.year < 0 ? digits.minusSign : "") + digits.text(abs(fields.year) % 100, minimum: 2) }
+            return digits.signed(fields.year, minimum: count)
         case "u":
-            return (fields.extendedYear < 0 ? "-" : "") + digits.text(abs(fields.extendedYear), minimum: count)
+            return digits.signed(fields.extendedYear, minimum: count)
         case "r":
-            return (fields.relatedYear < 0 ? "-" : "") + digits.text(abs(fields.relatedYear), minimum: count)
+            return digits.signed(fields.relatedYear, minimum: count)
         case "M", "L":
             if count <= 2 { return digits.text(fields.month, minimum: count) }
             return names.name(type: 0, letter == UInt8(ascii: "M") ? .format : .standalone, width(min(count, 5)), item: fields.monthName ?? fields.month - 1) ?? ""
@@ -201,8 +245,20 @@ public struct ICUDateFormatter: Sendable {
             return digits.text(fields.dayOfYear, minimum: count)
         case "E":
             return names.name(type: 1, .format, width(count), item: fields.weekday) ?? ""
-        case "c":
-            return count <= 2 ? "" : names.name(type: 1, .standalone, width(count), item: fields.weekday) ?? ""
+        case "e", "c":
+            // 1 or 2 letters: the number of the day in the week of the locale, from 1.
+            if count <= 2 { return digits.text(Weeks(fields, fields.weekRule ?? weekRule).localWeekday, minimum: count) }
+            return names.name(type: 1, letter == UInt8(ascii: "e") ? .format : .standalone, width(count), item: fields.weekday) ?? ""
+        case "Y":
+            // The year of the week: the last days of a year can be in the first week of the next year.
+            let year = Weeks(fields, fields.weekRule ?? weekRule).yearOfWeek
+            return count == 2 ? digits.text(abs(year) % 100, minimum: 2) : digits.signed(year, minimum: count)
+        case "w":
+            return digits.text(Weeks(fields, fields.weekRule ?? weekRule).weekOfYear, minimum: count)
+        case "W":
+            return digits.text(Weeks(fields, fields.weekRule ?? weekRule).weekOfMonth, minimum: count)
+        case "F":
+            return digits.text((fields.day - 1) / 7 + 1, minimum: count)
         case "Q", "q":
             let quarter = (fields.month - 1) / 3
             if count <= 2 { return digits.text(quarter + 1, minimum: count) }
@@ -334,7 +390,7 @@ extension ICUDateFormat {
             let parts = text.split(separator: "\u{1F}", maxSplits: 1, omittingEmptySubsequences: false).map(String.init)
             if parts.count == 2, set <= 1 {
                 let letters = set == 0 ? ICUDateFormatter.dateLetters : Set("abBhHKkjmsSA".utf8)
-                fieldDigits.merge(ICUDateFormatter.fieldDigits(parts[1], letters: letters, pattern: parts[0], table: numbers)) { _, new in new }
+                fieldDigits.merge(ICUDateFormatter.fieldDigits(parts[1], letters: letters, pattern: parts[0], table: numbers, from: numbersPlace.start)) { _, new in new }
             }
             return parts.first ?? ""
         }
