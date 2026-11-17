@@ -2,11 +2,11 @@
 // A key is a numbering system (0: none), a set and an item (see DataBuild/tables.py).
 
 /// The digits of one numbering system, and the minus sign of the locale for it.
-struct Digits: Sendable {
+package struct Digits: Sendable {
     /// The name of the system, for example "latn".
-    let system: String
+    package let system: String
     /// The 10 digits, from 0 to 9. nil for the digits of ASCII.
-    let digits: [String]?
+    package let digits: [String]?
     /// The minus sign of the locale for the system. In Arabic it has a mark for the direction of the text.
     var minusSign = "-"
 
@@ -95,18 +95,20 @@ struct Digits: Sendable {
     }
 }
 
-struct NumbersTable: Sendable {
-    let table: TableReader
+package struct NumbersTable: Sendable {
+    package let table: TableReader
+
+    package init(table: TableReader) { self.table = table }
 
     /// The default numbering system of a locale, with its digits.
-    func defaultDigits(from start: Int?) -> Digits {
+    package func defaultDigits(from start: Int?) -> Digits {
         guard let found = table.find(from: start, key: 0) else { return digits(of: "latn", from: start) }
         return digits(of: table.string(found.reference), from: start)
     }
 
     /// A symbol of the locale for a numbering system (item 5 is the minus sign; see DataBuild/tables.py).
     /// A system with no symbol of its own in the locale and its parents has the symbol of "latn".
-    func symbol(_ item: Int, system: String, from start: Int?) -> String? {
+    package func symbol(_ item: Int, system: String, from start: Int?) -> String? {
         for name in system == "latn" ? ["latn"] : [system, "latn"] {
             guard let code = numberingSystemCodes[name] else { continue }
             if let found = table.find(from: start, key: code << 24 | 2 << 16 | item) { return table.string(found.reference) }
@@ -116,7 +118,7 @@ struct NumbersTable: Sendable {
 
     /// The digits of a system, with the minus sign of the locale. A system with no digits (roman numerals, ...)
     /// gives the digits of ASCII, or its own rule (see `Digits.text`).
-    func digits(of system: String, from start: Int?) -> Digits {
+    package func digits(of system: String, from start: Int?) -> Digits {
         var result = Digits(system: system, digits: nil)
         if system != "latn", let code = numberingSystemCodes[system], let root = table.locales.locale("und".utf8),
            let reference = table.reference(locale: root, key: code << 24 | 1 << 16) {
@@ -129,7 +131,7 @@ struct NumbersTable: Sendable {
 }
 
 /// The codes of the numbering systems. The same list as in DataBuild/tables.py. A code never changes.
-let numberingSystemCodes: [String: Int] = {
+package let numberingSystemCodes: [String: Int] = {
     let names = """
         adlm ahom arab arabext armn armnlow bali beng bhks brah cakm cham cyrl deva diak ethi fullwide gara geor gong
         gonm grek greklow gujr gukh guru hanidays hanidec hans hansfin hant hantfin hebr hmng hmnp java jpan jpanfin

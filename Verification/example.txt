@@ -44,7 +44,7 @@ es-AR regions: Alemania, Japón, Estados Unidos   [the data is not complete for 
 es-AR date: viernes, 5 de enero de 2024, 10:07:03 a.m. hora estándar de Europa central   [the data is not complete for this locale]
 fr regions: (DE), (JP), (US)   [the data is not complete for this locale, used: und]
 fr date: 2024 M01 5, Fri 10:07:03 GMT+01:00   [the data is not complete for this locale]
-the app: 533112 bytes
+the app: 433384 bytes
 icu-data.manifest.json is what the app needs now.
 exit code: 0
 
@@ -128,7 +128,7 @@ error: Build failed
 -- with the product in the dependencies of the app
 Build complete!
 de date: Freitag, 24. Tevet 5784 AM
-the app: 961448 bytes
+the app: 845128 bytes
 
 == 8. An app that takes a time zone at run time ==
 -- with no list of zones
@@ -153,4 +153,4 @@ data: in total         319,931 bytes
 Build complete!
 Asia/Tokyo: 18:07 日本標準時
 America/New_York: 04:07 米国東部標準時
-the app: 814072 bytes
+the app: 697880 bytes

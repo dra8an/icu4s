@@ -2,6 +2,9 @@
 // the kind "numbers". The steps are those of the number formatter of ICU4C (i18n/number_formatimpl.cpp,
 // number_rounding.cpp, number_grouping.cpp, number_scientific.cpp), so that the text is the same.
 
+import CICU4SData
+import ICU4S
+
 extension ICUNumberFormat: @unchecked @retroactive Sendable {}
 
 /// How many digits a number has after rounding. The names are those of ICU4C.

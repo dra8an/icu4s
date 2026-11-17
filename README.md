@@ -34,6 +34,8 @@ swift build
 
 The library `ICU4S` has the calendars that are built on the Gregorian calendar (Gregorian, ISO 8601, Buddhist, ROC, Japanese). An app that names another calendar (`.hebrew`, `.persian`, `.islamic_umalqura`, ...) adds the product `ICU4SCalendars` to its dependencies.
 
+Number formatting is the product `ICU4SNumbers`: an app that formats numbers adds it to its dependencies and writes `import ICU4SNumbers`.
+
 Code that names a locale or a calendar that the data does not have does not link. `Verification/example.txt` shows each case.
 
 ## The parts

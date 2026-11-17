@@ -9,7 +9,7 @@
 extension ICULocale: @unchecked @retroactive Sendable {}
 
 /// A reader of bytes in place. All numbers are little-endian.
-struct Bytes: @unchecked Sendable {
+package struct Bytes: @unchecked Sendable {
     let base: UnsafeRawPointer
 
     func u8(_ offset: Int) -> Int { Int(base.load(fromByteOffset: offset, as: UInt8.self)) }
@@ -18,7 +18,7 @@ struct Bytes: @unchecked Sendable {
 }
 
 /// The list of the locales of a data set, in format 3 (see tools/tables.py). Every table of the data set shares it.
-struct LocaleList: Sendable {
+package struct LocaleList: Sendable {
     let bytes: Bytes
 
     init(_ pointer: UnsafePointer<UInt8>) { bytes = Bytes(base: UnsafeRawPointer(pointer)) }
@@ -40,7 +40,7 @@ struct LocaleList: Sendable {
     func parent(_ locale: Int) -> Int? { let value = bytes.u16(records + 4 * locale + 2); return value == 0xFFFF ? nil : value }
 
     /// The index of a locale, by a binary search on the bytes of its identifier.
-    func locale(_ wanted: String.UTF8View) -> Int? {
+    package func locale(_ wanted: String.UTF8View) -> Int? {
         var low = 0, high = count - 1
         while low <= high {
             let middle = (low + high) / 2
@@ -53,12 +53,12 @@ struct LocaleList: Sendable {
 }
 
 /// A reader of one table in format 3 (see tools/tables.py).
-struct TableReader: Sendable {
+package struct TableReader: Sendable {
     let bytes: Bytes
-    let locales: LocaleList
+    package let locales: LocaleList
 
     /// Stops when the bytes are not a table of this kind, or when the table and the list are of 2 different data sets.
-    init(table: UnsafePointer<UInt8>, locales list: UnsafePointer<UInt8>, kind: Int, name: String) {
+    package init(table: UnsafePointer<UInt8>, locales list: UnsafePointer<UInt8>, kind: Int, name: String) {
         bytes = Bytes(base: UnsafeRawPointer(table))
         locales = LocaleList(list)
         precondition(locales.isValid, "the list of locales of the data has an unknown format")
@@ -78,7 +78,7 @@ struct TableReader: Sendable {
     var sectionLength: Int { bytes.u32(56) }
     private var notComplete: Int { bytes.u32(60) }
 
-    func string(_ reference: Int) -> String {
+    package func string(_ reference: Int) -> String {
         let start = pool + reference
         return String(decoding: UnsafeRawBufferPointer(start: bytes.base + start + 2, count: bytes.u16(start)), as: UTF8.self)
     }
@@ -121,7 +121,7 @@ struct TableReader: Sendable {
     }
 
     /// The text reference of a key in the own entries of one locale.
-    func reference(locale: Int, key wanted: Int) -> Int? {
+    package func reference(locale: Int, key wanted: Int) -> Int? {
         guard let range = entries(locale) else { return nil }
         let entry = lowerBound(range, key: wanted)
         guard entry < range.upperBound, key(entry) == wanted else { return nil }
@@ -129,7 +129,7 @@ struct TableReader: Sendable {
     }
 
     /// The text of a key in a locale or its parents, and the locale that has it.
-    func find(from start: Int?, key: Int) -> (reference: Int, locale: Int)? {
+    package func find(from start: Int?, key: Int) -> (reference: Int, locale: Int)? {
         var step = start
         while let current = step {
             if let reference = reference(locale: current, key: key) { return (reference, current) }
@@ -140,17 +140,17 @@ struct TableReader: Sendable {
 }
 
 /// Where the lookups of one locale identifier start in one table.
-struct LocaleStart: Sendable {
+package struct LocaleStart: Sendable {
     /// The index of the locale that a lookup starts from.
-    let start: Int?
+    package let start: Int?
     /// The locale that the caller asked for, in canonical form.
-    let requested: String
+    package let requested: String
     /// The locale of the data that the texts start from. It is "und" when the data has nothing for the language.
     let source: String
     /// True when the texts are the same as the full data gives for the locale that the caller asked for.
-    let isComplete: Bool
+    package let isComplete: Bool
 
-    init(table: TableReader, kind: String, identifier: String) {
+    package init(table: TableReader, kind: String, identifier: String) {
         let list = table.locales
         let requested = canonicalLocale(identifier)
         // The lookup starts at the longest prefix of the identifier that the list has.

@@ -6,6 +6,7 @@
 
 import Foundation
 import ICU4S
+import ICU4SNumbers
 import ICU4STestSupport
 
 let arguments = Array(CommandLine.arguments.dropFirst())

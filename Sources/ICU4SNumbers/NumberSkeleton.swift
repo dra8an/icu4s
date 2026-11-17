@@ -2,6 +2,8 @@
 // "percent .00 rounding-mode-half-up", "scientific/+ee/sign-always", "@@# group-off".
 // The rules are those of ICU4C (i18n/number_skeletons.cpp).
 
+import ICU4S
+
 extension ICUNumberOptions {
     /// The settings that a number skeleton gives. nil for a skeleton with an error, and for a setting that
     /// this version does not have (compact notation, currencies, units of measure).
