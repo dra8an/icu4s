@@ -20,9 +20,10 @@ struct CompactData: Sendable {
     static let maxDigits = 20
 
     /// nil when the locale has no compact patterns at all.
-    init?(table: TableReader, start: Int?, system: String, long: Bool, currency: Bool, lettersCurrency: Bool = false) {
+    init?(table: TableReader, start: Int?, system: String, long: Bool, currency: Bool) {
         guard let root = table.locales.locale("und".utf8) else { return nil }
-        let group = currency ? (lettersCurrency ? 3 : 2) : (long ? 1 : 0)
+        // An amount of money has only short patterns.
+        let group = currency ? 2 : (long ? 1 : 0)
         // The groups to look in: the group itself, then where root says "the same as".
         func sources(_ system: String, _ group: Int) -> [(code: Int, group: Int)] {
             var result: [(Int, Int)] = []
@@ -91,7 +92,7 @@ struct CompactData: Sendable {
     func pattern(_ magnitude: Int, _ value: DecimalQuantity, _ rules: PluralRuleSet?) -> String? {
         guard magnitude >= 0 else { return nil }
         let forms = patterns[min(magnitude, largestMagnitude)]
-        let operands = value.pluralOperands(exponent: 0)
+        let operands = value.pluralOperands()
         // A whole number that is exactly 0 or 1 can have a pattern of its own.
         var text: String?
         if value.lowerDisplayMagnitudeOfDigits >= 0 {
@@ -106,8 +107,9 @@ struct CompactData: Sendable {
 }
 
 extension DecimalQuantity {
-    /// What the plural rules look at, for the number as it will be written.
-    func pluralOperands(exponent: Int) -> PluralOperands {
+    /// What the plural rules look at, for the number as it will be written. With an exponent that a notation took
+    /// out of the number, the digits are those of the whole number (1.2 with the exponent 6 is 1200000).
+    func pluralOperands() -> PluralOperands {
         var digits: [UInt8] = []
         if !isZeroish {
             var magnitude = self.magnitude
@@ -116,7 +118,8 @@ extension DecimalQuantity {
                 magnitude -= 1
             }
         }
-        return PluralOperands(digits: digits, scale: isZeroish ? 0 : lowerDisplayMagnitudeOfDigits, visibleFraction: max(0, -lowerDisplayMagnitude), exponent: exponent)
+        return PluralOperands(digits: digits, scale: (isZeroish ? 0 : lowerDisplayMagnitudeOfDigits) + exponent,
+                              visibleFraction: max(0, -lowerDisplayMagnitude - exponent), exponent: exponent)
     }
 }
 

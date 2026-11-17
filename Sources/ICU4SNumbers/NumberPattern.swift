@@ -258,9 +258,17 @@ extension NumberPattern {
         }
     }
 
-    /// The prefix or the suffix for a number, with the signs of the locale (patternInfoToStringBuilder and unescape of ICU4C).
+    /// The prefix or the suffix for a number, with the signs of the locale.
     func affix(prefix isPrefix: Bool, _ sign: SignType, approximately: Bool = false, perMilleReplacesPercent: Bool = false,
                dropCurrencySigns: Bool = false, _ symbols: NumberAffixSymbols) -> String {
+        affixText(prefix: isPrefix, sign, approximately: approximately, perMilleReplacesPercent: perMilleReplacesPercent,
+                  dropCurrencySigns: dropCurrencySigns, symbols).text
+    }
+
+    /// The prefix or the suffix for a number, with the signs of the locale (patternInfoToStringBuilder and unescape of ICU4C),
+    /// and whether it starts or ends with the currency: the space between a currency and a number depends on it.
+    func affixText(prefix isPrefix: Bool, _ sign: SignType, approximately: Bool = false, perMilleReplacesPercent: Bool = false,
+                   dropCurrencySigns: Bool = false, _ symbols: NumberAffixSymbols) -> (text: String, startsWithCurrency: Bool, endsWithCurrency: Bool) {
         // Does "+" take the place of "-"?
         let plusReplacesMinus = sign == .positiveWithSign && !positive.hasPlusSign
         let useNegative = negative != nil && (sign == .negative || (negative!.hasMinusSign && (plusReplacesMinus || approximately)))
@@ -277,9 +285,19 @@ extension NumberPattern {
         var out = ""
         let scalars = Array(raw.unicodeScalars)
         var index = 0, quoted = false
+        var startsWithCurrency = false, endsWithCurrency = false
         while index < scalars.count {
             let scalar = scalars[index]
             index += 1
+            let before = out.unicodeScalars.count
+            defer {
+                // What this step added: was it the currency?
+                if out.unicodeScalars.count > before {
+                    let isCurrency = scalar == "\u{A4}" && !quoted
+                    if before == 0 { startsWithCurrency = isCurrency }
+                    endsWithCurrency = isCurrency
+                }
+            }
             if scalar == "'" {
                 if index < scalars.count, scalars[index] == "'" {
                     out += "'"
@@ -306,6 +324,6 @@ extension NumberPattern {
             default: out.unicodeScalars.append(scalar)
             }
         }
-        return out
+        return (out, startsWithCurrency, endsWithCurrency)
     }
 }

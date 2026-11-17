@@ -23,6 +23,7 @@ sys.path.insert(0, HERE)
 import cldr                 # noqa: E402
 import tables               # noqa: E402
 from kind_compact import Compact              # noqa: E402
+from kind_currencies import Currencies        # noqa: E402
 from kind_date_names import DateNames         # noqa: E402
 from kind_date_patterns import DatePatterns   # noqa: E402
 from kind_numbers import Numbers              # noqa: E402
@@ -47,6 +48,7 @@ SYMBOLS = {
     "zones/names": "icu4s_zones_names_v1",
     "plurals": "icu4s_plurals_v1",
     "numbers/compact": "icu4s_numbers_compact_v1",
+    "currencies": "icu4s_currencies_v1",
 }
 # The values that app code names: (Swift type, C type, Swift name of the value, what it is, [(field, kind)]).
 # A value refers to the tables of its kinds and to the list of locales.
@@ -59,6 +61,10 @@ VALUES = [
     ("ICUNumberFormat", "icu4s_number_format", "tables", "Number formatting", [("numbers", "numbers")]),
     ("ICUCompactNumberFormat", "icu4s_compact_number_format", "tables", "Number formatting in compact notation (1.2K)",
      [("numbers", "numbers"), ("compact", "numbers/compact"), ("plurals", "plurals")]),
+    ("ICUCurrencyFormat", "icu4s_currency_format", "tables", "Amounts of money",
+     [("numbers", "numbers"), ("currencies", "currencies"), ("plurals", "plurals")]),
+    ("ICUCompactCurrencyFormat", "icu4s_compact_currency_format", "tables", "Amounts of money in compact notation ($1.2K)",
+     [("numbers", "numbers"), ("currencies", "currencies"), ("plurals", "plurals"), ("compact", "numbers/compact")]),
     ("ICUPluralRules", "icu4s_plural_rules", "table", "The plural rules: which form of a word goes with a number", [("table", "plurals")]),
 ]
 
@@ -67,7 +73,9 @@ def pack(args):
     shipped = set(open(args.locales).read().split())
     locales = tables.LocaleList(cldr.parents_of(args.cldr, shipped))
     rules = ZoneRules()
-    kinds = [Regions(), DateNames(args.cldr), Numbers(args.cldr), DatePatterns(), rules, ZoneNames(args.cldr, rules), Plurals(args.cldr), Compact()]
+    numbers = Numbers(args.cldr)
+    kinds = [Regions(), DateNames(args.cldr), numbers, DatePatterns(), rules, ZoneNames(args.cldr, rules), Plurals(args.cldr), Compact(),
+             Currencies(args.cldr, numbers)]
     for locale, root in cldr.main_files(args.cldr, shipped):
         for kind in kinds:
             kind.read(locale, root)

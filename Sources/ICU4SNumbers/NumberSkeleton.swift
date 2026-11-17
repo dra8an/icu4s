@@ -6,7 +6,7 @@ import ICU4S
 
 extension ICUNumberOptions {
     /// The settings that a number skeleton gives. nil for a skeleton with an error, and for a setting that
-    /// this version does not have (currencies, units of measure).
+    /// this version does not have (units of measure).
     public init?(skeleton: String) {
         self.init()
         var seen: Set<String> = []
@@ -85,6 +85,19 @@ extension ICUNumberOptions {
             unit = .percent
             if stem == "%x100" { scalePowerOfTen = 2 }
             return "unit"
+        case "currency":
+            guard stemOptions.count == 1, stemOptions[0].utf8.count == 3, stemOptions[0].utf8.allSatisfy({ $0 >= 65 && $0 <= 90 }) else { return nil }
+            unit = .currency(stemOptions[0])
+            return "unit"
+        case "unit-width-narrow", "unit-width-short", "unit-width-full-name", "unit-width-iso-code", "unit-width-formal", "unit-width-variant", "unit-width-hidden":
+            guard stemOptions.isEmpty else { return nil }
+            let widths: [String: CurrencyWidth] = ["narrow": .narrow, "short": .short, "full-name": .fullName, "iso-code": .isoCode, "formal": .formal,
+                                                   "variant": .variant, "hidden": .hidden]
+            currencyWidth = widths[String(stem.dropFirst("unit-width-".count))]!
+            return "unit width"
+        case "precision-currency-standard", "precision-currency-cash":
+            precision = .currency(cash: stem == "precision-currency-cash")
+            return precisionOptions(stemOptions, fraction: false)
         case "precision-integer":
             precision = .integer
             return precisionOptions(stemOptions, fraction: true)

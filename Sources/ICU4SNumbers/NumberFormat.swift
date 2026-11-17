@@ -20,6 +20,9 @@ public enum ICUNumberPrecision: Sendable, Equatable {
     case fractionAndSignificant(minFraction: Int, maxFraction: Int?, minSignificant: Int, maxSignificant: Int?, relaxed: Bool, retainTrailingZeros: Bool)
     /// A multiple of an increment: 5 at the magnitude -2 is 0.05. `minFraction`: digits after the decimal point.
     case increment(UInt64, magnitude: Int, minFraction: Int)
+    /// The digits and the rounding of the currency: 2 digits for most, none for the yen. `cash`: as it is paid
+    /// in cash (the Swiss franc to 0.05). Only for a formatter with a currency.
+    case currency(cash: Bool)
 
     public static let integer = ICUNumberPrecision.fraction(min: 0, max: 0)
 }
@@ -52,11 +55,32 @@ public struct ICUNumberOptions: Sendable {
         /// The percent sign of the locale. The number is not multiplied by 100: see `scale`.
         case percent
         case permille
+        /// An amount of money, with the 3 letters of the currency ("EUR"). Only a formatter of `ICUCurrencyFormat` has
+        /// the data for it.
+        case currency(String)
+    }
+
+    /// How a currency is written. The names are those of ICU4C's unit width.
+    public enum CurrencyWidth: Sendable {
+        /// The symbol of the locale for the currency: "$", "US$". The default.
+        case short
+        /// The shortest symbol: "$" for every dollar.
+        case narrow
+        /// The 3 letters: "USD".
+        case isoCode
+        /// The name: "3.00 US dollars".
+        case fullName
+        case formal
+        case variant
+        /// No symbol and no name: only the number, with the digits of the currency.
+        case hidden
     }
 
     public var notation = Notation.simple
     public var unit = Unit.none
+    public var currencyWidth = CurrencyWidth.short
     /// nil: at most 6 digits after the decimal point. In compact notation: a whole number, but at least 2 digits ("1.2K", "12K").
+    /// For a currency: the digits of the currency.
     public var precision: ICUNumberPrecision?
     /// True: no decimal point and no zeros after it when the rounded number is whole.
     public var hideTrailingZerosIfWhole = false
@@ -97,12 +121,20 @@ public struct ICUNumberFormatter: Sendable {
     /// For compact notation: the patterns, and the plural rules that choose among them.
     let compact: CompactData?
     let pluralRules: PluralRuleSet?
+    /// For an amount of money: the symbols, the names and the digits of the currency.
+    let currency: CurrencyData?
     /// What the formatter cannot do, because its data does not have it: "compact notation" for a formatter
     /// that is not from `ICUCompactNumberFormat`. Such a formatter writes the number in simple notation.
     public let missing: [String]
 
-    init(numbers: NumbersTable, locale: String, options: ICUNumberOptions, compact compactTable: TableReader? = nil, plurals: TableReader? = nil) {
+    init(numbers: NumbersTable, locale: String, options: ICUNumberOptions, compact compactTable: TableReader? = nil, plurals: TableReader? = nil,
+         currencies: TableReader? = nil) {
         self.options = options
+        var currency: CurrencyData?
+        if case .currency(let code) = options.unit, let currencies {
+            currency = CurrencyData(table: currencies, start: LocaleStart(table: currencies, kind: "currencies", identifier: locale).start, code: code)
+        }
+        self.currency = currency
         let place = LocaleStart(table: numbers.table, kind: "numbers", identifier: locale)
         requestedLocale = place.requested
         isComplete = place.isComplete
@@ -119,11 +151,28 @@ public struct ICUNumberFormatter: Sendable {
         for (item, other) in [(13, 0), (14, 1)] where numbers.symbol(item, system: numberingSystem, from: place.start) == nil {
             symbols[item] = symbols[other]
         }
+        // A few currencies have separators of their own in a locale.
+        if let currency {
+            if let decimal = currency.ownDecimal { symbols[13] = decimal }
+            if let group = currency.ownGroup { symbols[14] = group }
+        }
         self.symbols = symbols
-        affixSymbols = NumberAffixSymbols(minus: symbols[5], plus: symbols[4], percent: symbols[3], perMille: symbols[9], approximately: symbols[6])
-        // The pattern gives the places of the signs and the sizes of the groups.
-        let item = options.unit == .none ? 0 : 1
-        let text = numbers.pattern(item, system: numberingSystem, from: place.start) ?? (item == 0 ? "#,##0.###" : "#,##0%")
+        var affixSymbols = NumberAffixSymbols(minus: symbols[5], plus: symbols[4], percent: symbols[3], perMille: symbols[9], approximately: symbols[6])
+        if let currency {
+            affixSymbols.currency = [currency.symbol(options.currencyWidth), currency.code, currency.name(.other), "\u{FFFD}", currency.symbol(.narrow)]
+        }
+        self.affixSymbols = affixSymbols
+        // The pattern gives the places of the signs and the sizes of the groups: the pattern of the currency itself, or
+        // the pattern for the kind of number. A currency with its name has the pattern of a plain number
+        // (but a pattern of the currency itself also then, as in ICU4C).
+        var item = 0
+        switch options.unit {
+        case .none: item = 0
+        case .percent, .permille: item = 1
+        case .currency: item = currency == nil || options.currencyWidth == .fullName ? 0 : options.sign.isAccounting ? 4 : 3
+        }
+        let text = currency?.ownPattern ?? numbers.pattern(item, system: numberingSystem, from: place.start)
+            ?? (item == 0 ? "#,##0.###" : item == 1 ? "#,##0%" : "\u{A4}\u{A0}#,##0.00")
         pattern = NumberPattern(text) ?? NumberPattern("#,##0.###")!
         // Grouper::setLocaleData of ICU4C.
         let localeMinimum = Int(numbers.minimumGrouping(from: place.start) ?? "1") ?? 1
@@ -143,16 +192,22 @@ public struct ICUNumberFormatter: Sendable {
         var compact: CompactData?, pluralRules: PluralRuleSet?
         if case .compact(let long) = options.notation, let compactTable {
             let start = LocaleStart(table: compactTable, kind: "numbers/compact", identifier: locale).start
-            compact = CompactData(table: compactTable, start: start, system: numberingSystem, long: long, currency: false)
-            if let plurals {
-                let text = plurals.find(from: LocaleStart(table: plurals, kind: "plurals", identifier: locale).start, key: 0).map { plurals.string($0.reference) }
-                pluralRules = PluralRuleSet(text ?? "")
-            }
+            // An amount of money has compact patterns of its own ("$0K"), but not with the name of the currency.
+            compact = CompactData(table: compactTable, start: start, system: numberingSystem, long: long,
+                                  currency: currency != nil && options.currencyWidth != .fullName)
+        }
+        if let plurals, compact != nil || currency != nil {
+            let text = plurals.find(from: LocaleStart(table: plurals, kind: "plurals", identifier: locale).start, key: 0).map { plurals.string($0.reference) }
+            pluralRules = PluralRuleSet(text ?? "")
         }
         self.compact = compact
         self.pluralRules = pluralRules
+        var missing: [String] = []
+        if isCompact && compact == nil { missing.append("compact notation") }
         // A percentage in compact notation is written as a unit of measure in ICU4C, with the unit patterns of the locale.
-        missing = (isCompact && compact == nil ? ["compact notation"] : []) + (isCompact && options.unit != .none ? ["a unit in compact notation"] : [])
+        if isCompact && (options.unit == .percent || options.unit == .permille) { missing.append("a unit in compact notation") }
+        if case .currency = options.unit, currency == nil { missing.append("currencies") }
+        self.missing = missing
     }
 
     public func format(_ value: Double) -> String { format(DecimalQuantity(value)) }
@@ -174,9 +229,14 @@ public struct ICUNumberFormatter: Sendable {
         func displaySignificant(_ min: Int) -> Int { (value.isZeroish ? 0 : value.magnitude) - min + 1 }
         var minFraction = 0
         var precision = options.precision ?? .fraction(min: 0, max: 6)
-        if options.precision == nil, compact != nil {
-            precision = .fractionAndSignificant(minFraction: 0, maxFraction: 0, minSignificant: 1, maxSignificant: 2, relaxed: true, retainTrailingZeros: true)
+        if options.precision == nil {
+            if compact != nil {
+                precision = .fractionAndSignificant(minFraction: 0, maxFraction: 0, minSignificant: 1, maxSignificant: 2, relaxed: true, retainTrailingZeros: true)
+            } else if currency != nil {
+                precision = .currency(cash: false)
+            }
         }
+        if case .currency(let cash) = precision { precision = currency?.precision(cash: cash) ?? .fraction(min: 2, max: 2) }
         switch precision {
         case .unlimited:
             break
@@ -206,6 +266,8 @@ public struct ICUNumberFormatter: Sendable {
                 display = bySignificant <= byFraction ? displayByFraction : displayBySignificant
             }
             minFraction = Swift.max(0, -display)
+        case .currency:
+            break
         case .increment(let increment, let magnitude, let min):
             if increment == 1 {
                 value.round(toMagnitude: magnitude, mode)
@@ -228,6 +290,13 @@ public struct ICUNumberFormatter: Sendable {
         var exponentText = ""
         var pattern = self.pattern
         var omitsNumber = false
+        // The name of a currency depends on the plural form of the number as it is rounded, before a compact notation moves it.
+        var nameOperands: PluralOperands?
+        if currency != nil, options.currencyWidth == .fullName, options.notation == .simple || compact != nil {
+            var copy = value
+            round(&copy)
+            nameOperands = copy.pluralOperands()
+        }
         switch options.notation {
         case .simple:
             round(&value)
@@ -235,7 +304,8 @@ public struct ICUNumberFormatter: Sendable {
             // CompactHandler of ICU4C: the number is moved by the zeros of the pattern for its magnitude ("00K": by 3),
             // then rounded; when the rounding gives one digit more (999,999 is 1,000K), moved again for the next magnitude.
             guard let compact, !value.isNaN, !value.isInfinite else { round(&value); break }
-            var magnitude = 0
+            var magnitude = 0, compactExponent = 0
+            defer { value.exponent = compactExponent }
             if value.isZeroish {
                 round(&value)
             } else {
@@ -252,8 +322,9 @@ public struct ICUNumberFormatter: Sendable {
                     }
                 }
                 magnitude = (value.isZeroish ? 0 : value.magnitude) - chosen
-                value.exponent = -chosen
+                compactExponent = -chosen
             }
+            value.exponent = 0
             if let text = compact.pattern(magnitude, value, pluralRules), let parsed = compact.parsed[text] {
                 pattern = parsed
                 // A pattern with no place for the number ("mille" for exactly 1000 in French): the text alone.
@@ -289,6 +360,7 @@ public struct ICUNumberFormatter: Sendable {
             }
             // A number that is not finite has no exponent.
             if value.isNaN || value.isInfinite { break }
+            value.exponent = exponent
             exponentText = symbols[7]
             if exponent < 0 && exponentSign != .never { exponentText += symbols[5] } else if exponent >= 0 && exponentSign == .always { exponentText += symbols[4] }
             var left = abs(exponent), written: [String] = []
@@ -313,11 +385,14 @@ public struct ICUNumberFormatter: Sendable {
             while magnitude >= 0 {
                 number += digits[Int(value.digit(magnitude))]
                 // A group separator after the digit at `magnitude`.
-                if magnitude > 0 && groupsAt(magnitude, upper) { number += symbols[1] }
+                if magnitude > 0 && groupsAt(magnitude, upper) { number += symbols[currency != nil ? 14 : 1] }
                 magnitude -= 1
             }
             let lower = value.lowerDisplayMagnitude
-            if lower < 0 || options.decimalSeparatorAlways { number += symbols[0] }
+            if lower < 0 || options.decimalSeparatorAlways {
+                // A pattern can have the currency sign in the place of the decimal separator.
+                number += pattern.positive.hasCurrencyDecimal ? affixSymbols.currency[0] : symbols[currency != nil ? 13 : 0]
+            }
             magnitude = -1
             while magnitude >= lower {
                 number += digits[Int(value.digit(magnitude))]
@@ -330,8 +405,40 @@ public struct ICUNumberFormatter: Sendable {
         // "Not a number" counts as zero for the sign, as in ICU4C.
         let sign = NumberPattern.signType(options.sign, negative: value.isNegative && !value.isNaN, zero: value.isZeroish && !value.isInfinite)
         let perMille = options.unit == .permille
-        return pattern.affix(prefix: true, sign, perMilleReplacesPercent: perMille, affixSymbols) + number
-            + pattern.affix(prefix: false, sign, perMilleReplacesPercent: perMille, affixSymbols)
+        let hidden = currency != nil && options.currencyWidth == .hidden
+        var prefix = pattern.affixText(prefix: true, sign, perMilleReplacesPercent: perMille, dropCurrencySigns: hidden, affixSymbols)
+        var suffix = pattern.affixText(prefix: false, sign, perMilleReplacesPercent: perMille, dropCurrencySigns: hidden, affixSymbols)
+        // A space between a currency and a digit, when the currency does not end with a symbol: "USD 12", but "$12".
+        // The rule is the one of root in CLDR; no locale has another.
+        if currency != nil, !number.isEmpty {
+            if prefix.endsWithCurrency, let last = prefix.text.unicodeScalars.last, ICUNumberFormatter.isNoSymbolOrSpace(last),
+               let first = number.unicodeScalars.first, first.properties.generalCategory == .decimalNumber {
+                prefix.text += "\u{A0}"
+            }
+            if suffix.startsWithCurrency, let first = suffix.text.unicodeScalars.first, ICUNumberFormatter.isNoSymbolOrSpace(first),
+               let last = number.unicodeScalars.last, last.properties.generalCategory == .decimalNumber {
+                suffix.text = "\u{A0}" + suffix.text
+            }
+        }
+        var text = prefix.text + number + suffix.text
+        // The name of the currency, with the pattern of the locale for a number and a name: "{0} {1}".
+        if let currency, options.currencyWidth == .fullName {
+            let operands = nameOperands ?? value.pluralOperands()
+            // A number that is not finite is "other".
+            let category = value.isNaN || value.isInfinite ? .other : pluralRules?.category(operands) ?? .other
+            if let joining = currency.unitPattern(category) {
+                text = icuSimpleFormat(joining.replacing("{1}", with: currency.name(category)), [text])
+            }
+        }
+        return text
+    }
+
+    /// The set "not a symbol and not a separator" of CLDR's rule for the space after a currency.
+    static func isNoSymbolOrSpace(_ scalar: Unicode.Scalar) -> Bool {
+        switch scalar.properties.generalCategory {
+        case .mathSymbol, .currencySymbol, .modifierSymbol, .otherSymbol, .spaceSeparator, .lineSeparator, .paragraphSeparator: return false
+        default: return true
+        }
     }
 
     /// Grouper::groupAtPosition of ICU4C: a separator at the left of the digit at a power of 10.

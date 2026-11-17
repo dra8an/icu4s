@@ -107,8 +107,12 @@ case "numbers":
         for skeleton in skeletons {
             // A skeleton with compact notation: the formatter with the compact patterns.
             let formatter = ICUNumberOptions(skeleton: skeleton).map { options -> ICUNumberFormatter in
-                if case .compact = options.notation { return data.compactNumberFormat.formatter(options, inLocaleIdentifier: locale) }
-                return data.numberFormat.formatter(options, inLocaleIdentifier: locale)
+                var isCompact = false
+                if case .compact = options.notation { isCompact = true }
+                if case .currency = options.unit {
+                    return isCompact ? data.compactCurrencyFormat.formatter(options, inLocaleIdentifier: locale) : data.currencyFormat.formatter(options, inLocaleIdentifier: locale)
+                }
+                return isCompact ? data.compactNumberFormat.formatter(options, inLocaleIdentifier: locale) : data.numberFormat.formatter(options, inLocaleIdentifier: locale)
             }
             for number in numbers {
                 var text = "ERROR"
@@ -135,6 +139,20 @@ case "plurals":
             let rules = data.pluralRules.rules(type, inLocaleIdentifier: locale)
             for number in numbers {
                 out += "\(locale)\t\(type == .cardinal ? "cardinal" : "ordinal")\t\(number)\t\(rules.category(forDecimal: number)?.rawValue ?? "ERROR")\n"
+            }
+        }
+        print(out, terminator: "")
+    }
+case "currencies":
+    // icu4s-verify currencies <currency codes file>     standard input: one locale on each line
+    // Each line of the output: locale, currency, what (symbol, narrow, formal, variant, name, or a plural form), the text.
+    let codes = try! String(contentsOfFile: arguments[1], encoding: .utf8).split(separator: "\n").map(String.init)
+    while let locale = readLine() {
+        var out = ""
+        for code in codes {
+            let texts = data.currencyFormat.texts(ofCurrency: code, inLocaleIdentifier: locale)
+            for (what, text) in zip(["symbol", "narrow", "formal", "variant", "name", "zero", "one", "two", "few", "many", "other"], texts) {
+                out += "\(locale)\t\(code)\t\(what)\t\(text)\n"
             }
         }
         print(out, terminator: "")

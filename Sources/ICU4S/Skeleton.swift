@@ -213,6 +213,11 @@ public struct ICUSkeletonOptions: OptionSet, Sendable {
     public static let allLengths: ICUSkeletonOptions = [.hourLength, .minuteLength, .secondLength]
 }
 
+/// The simple formatter of ICU with any number of arguments: "{0} ({2}: {1})".
+package func icuSimpleFormat(_ format: String, _ values: [String]) -> String {
+    PatternGenerator.simpleFormat(format, values)
+}
+
 /// The patterns of one locale and one calendar, and the best pattern for a skeleton.
 struct PatternGenerator {
     private struct Entry {

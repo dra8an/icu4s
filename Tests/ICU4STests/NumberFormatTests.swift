@@ -59,7 +59,7 @@ import ICU4STestSupport
 
     @Test func skeletons() {
         // A skeleton with an error, or with a setting that the library does not have yet.
-        for skeleton in ["nonsense", ".00 .0", "@@@/x", "precision-increment/abc", "scale/3", "compact-short/x", "currency/USD", "sign-always sign-never", ".0#0"] {
+        for skeleton in ["nonsense", ".00 .0", "@@@/x", "precision-increment/abc", "scale/3", "compact-short/x", "currency/usd", "currency", "measure-unit/length-meter", "sign-always sign-never", ".0#0"] {
             #expect(ICUNumberOptions(skeleton: skeleton) == nil, "\(skeleton)")
         }
         #expect(ICUNumberOptions(skeleton: "")?.precision == nil && ICUNumberOptions(skeleton: "  .00   group-off ")?.precision == .fraction(min: 2, max: 2))
@@ -91,7 +91,7 @@ import ICU4STestSupport
         #expect(DecimalQuantity(5e-324).magnitude == -324 && DecimalQuantity(1.7976931348623157e308).magnitude == 308 && DecimalQuantity(Int.min).precision == 19)
     }
 
-    /// ICU4C 80 for 96 skeletons and 91 numbers in 5 locales.
+    /// ICU4C 80 for 133 skeletons and 91 numbers in 3 locales.
     @Test func againstICU4C() throws {
         var formatters: [String: ICUNumberFormatter] = [:]
         var same = 0, different = 0
@@ -100,10 +100,14 @@ import ICU4STestSupport
             let key = fields[0] + "\t" + fields[1]
             if formatters[key] == nil {
                 let options = try #require(ICUNumberOptions(skeleton: fields[1]))
-                if case .compact = options.notation {
-                    formatters[key] = full.compactNumberFormat.formatter(options, inLocaleIdentifier: fields[0])
+                var isCompact = false
+                if case .compact = options.notation { isCompact = true }
+                if case .currency = options.unit {
+                    formatters[key] = isCompact ? full.compactCurrencyFormat.formatter(options, inLocaleIdentifier: fields[0])
+                        : full.currencyFormat.formatter(options, inLocaleIdentifier: fields[0])
                 } else {
-                    formatters[key] = full.numberFormat.formatter(options, inLocaleIdentifier: fields[0])
+                    formatters[key] = isCompact ? full.compactNumberFormat.formatter(options, inLocaleIdentifier: fields[0])
+                        : full.numberFormat.formatter(options, inLocaleIdentifier: fields[0])
                 }
             }
             let formatter = formatters[key]!
@@ -112,8 +116,8 @@ import ICU4STestSupport
                 : try #require(formatter.format(decimal: fields[2]))
             if text == fields[3] { same += 1 } else { different += 1 }
         }
-        // The largest double to an increment: 3 skeletons in 5 locales (Verification/known-differences.md).
-        #expect(same == 43665 && different == 15)
+        // The largest double to an increment: 3 skeletons in 3 locales (Verification/known-differences.md).
+        #expect(same == 36300 && different == 9)
     }
 }
 
@@ -160,5 +164,63 @@ import ICU4STestSupport
         #expect(konkani.patterns[3][1] == "0हज" && konkani.patterns[3][5] == "0 हजार")
         // Asturian has long patterns up to 10 to the power 8: a larger number has the pattern of that magnitude.
         #expect(try #require(data("ast", long: true)).largestMagnitude == 8)
+    }
+}
+
+@Suite struct CurrencyFormatTests {
+    func text(_ skeleton: String, _ number: String, _ locale: String = "en") throws -> String {
+        let options = try #require(ICUNumberOptions(skeleton: skeleton), "\(skeleton)")
+        var isCompact = false
+        if case .compact = options.notation { isCompact = true }
+        let formatter = isCompact ? full.compactCurrencyFormat.formatter(options, inLocaleIdentifier: locale) : full.currencyFormat.formatter(options, inLocaleIdentifier: locale)
+        return try #require(formatter.format(decimal: number))
+    }
+
+    /// The values are those of ICU4C 80.
+    @Test func amounts() throws {
+        let dollars = full.currencyFormat.formatter(currency: "USD", inLocaleIdentifier: "en")
+        #expect(dollars.format(1234.5) == "$1,234.50" && dollars.format(-5) == "-$5.00" && dollars.missing.isEmpty)
+        #expect(full.currencyFormat.formatter(currency: "EUR", inLocaleIdentifier: "de").format(1234.5) == "1.234,50\u{A0}€")
+        // The digits of the currency: none for the yen, 3 for the dinar of Bahrain.
+        #expect(try text("currency/JPY", "1234.5") == "¥1,234" && text("currency/BHD", "1234.5") == "BHD\u{A0}1,234.500")
+        // The widths. A space after a currency that ends with a letter.
+        #expect(try text("currency/USD unit-width-iso-code", "5") == "USD\u{A0}5.00" && text("currency/CAD unit-width-narrow", "5") == "$5.00" && text("currency/CAD", "5") == "CA$5.00")
+        #expect(try text("currency/USD unit-width-full-name", "1") == "1.00 US dollars" && text("currency/USD unit-width-full-name precision-integer", "1") == "1 US dollar")
+        #expect(try text("currency/EUR unit-width-full-name", "2.5", "fr") == "2,50 euros" && text("currency/USD unit-width-hidden", "5") == "5.00")
+        // Accounting: a negative amount in parentheses.
+        #expect(try text("currency/USD sign-accounting", "-5") == "($5.00)" && text("currency/USD sign-accounting", "-5", "de") == "-5,00\u{A0}$")
+        // Cash: the Swiss franc to 0.05.
+        #expect(try text("currency/CHF precision-currency-cash", "1.23") == "CHF\u{A0}1.25" && text("currency/CHF", "1.23") == "CHF\u{A0}1.23")
+        // Compact.
+        #expect(try text("currency/USD compact-short", "1234") == "$1.2K" && text("currency/EUR compact-short", "1234567", "de") == "1,2\u{A0}Mio.\u{A0}€")
+        #expect(try text("currency/USD compact-short unit-width-full-name", "1234") == "1.2K US dollars")
+        // A code that is no currency of the data: the 3 letters.
+        #expect(try text("currency/XYZ", "5") == "XYZ\u{A0}5.00")
+    }
+
+    @Test func aCurrencyWithSeparatorsOfItsOwn() throws {
+        // The Portuguese escudo has "$" as its decimal separator in Portugal, but not in Cape Verde.
+        #expect(try text("currency/PTE", "1.5", "pt-PT") == "1$50\u{A0}\u{200B}" && text("currency/PTE", "1.5", "pt-CV") == "1,50\u{A0}PTE")
+        // English of Europe has a pattern for the euro: "." and "," also where a number has "," and ".".
+        #expect(try text("currency/EUR", "1234.5", "en-BE") == "€1,234.50" && text("currency/USD", "1234.5", "en-BE") == "1.234,50\u{A0}US$")
+    }
+
+    @Test func aFormatterWithNoCurrencyData() throws {
+        let formatter = full.numberFormat.formatter(try #require(ICUNumberOptions(skeleton: "currency/USD")), inLocaleIdentifier: "en")
+        #expect(formatter.missing == ["currencies"] && formatter.format(5) == "5")
+    }
+
+    /// The symbols and the names of 43 currencies in the sample locales, from ICU4C 80.
+    @Test func namesAgainstICU4C() {
+        var texts: [String: [String]] = [:]
+        let whats = ["symbol", "narrow", "formal", "variant", "name", "zero", "one", "two", "few", "many", "other"]
+        var same = 0, different = 0
+        for line in golden("currencies-icu4c.txt") {
+            let fields = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
+            let key = fields[0] + "\t" + fields[1]
+            if texts[key] == nil { texts[key] = full.currencyFormat.texts(ofCurrency: fields[1], inLocaleIdentifier: fields[0]) }
+            if texts[key]![whats.firstIndex(of: fields[2])!] == fields[3] { same += 1 } else { different += 1 }
+        }
+        #expect(same == 15_488 && different == 0)
     }
 }

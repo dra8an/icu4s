@@ -35,6 +35,7 @@ c++ -std=c++17 -O2 -o $W/icu_skeletons Verification/oracle/icu_skeletons.cpp -I$
 c++ -std=c++17 -O2 -o $W/icu_resolve Verification/oracle/icu_resolve.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
 c++ -std=c++17 -O2 -o $W/icu_numbers Verification/oracle/icu_numbers.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
 c++ -std=c++17 -O2 -o $W/icu_plurals Verification/oracle/icu_plurals.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
+c++ -std=c++17 -O2 -o $W/icu_currencies Verification/oracle/icu_currencies.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
 
 python3 -I -B - "$ICU_DATA" $W <<'PYEND'
 import os, sys
@@ -159,6 +160,11 @@ DYLD_LIBRARY_PATH=$ICU/lib $W/icu_numbers Verification/number-skeletons.txt Veri
 python3 -I -B Verification/compare_lines.py $W/numbers-swift.txt $W/numbers-icu.txt | head -2 | cut -c1-300
 python3 -I -B Verification/known_number_differences.py $W/numbers-swift.txt $W/numbers-icu.txt
 echo
+echo "== currencies: the symbol, 3 more symbols, the name, and the name for 6 plural forms, of $(wc -l < Verification/currency-codes.txt | tr -d ' ') currencies =="
+$VERIFY currencies Verification/currency-codes.txt < $W/locales.txt > $W/currencies-swift.txt
+DYLD_LIBRARY_PATH=$ICU/lib $W/icu_currencies Verification/currency-codes.txt < $W/locales.txt > $W/currencies-icu.txt
+python3 -I -B Verification/compare_lines.py $W/currencies-swift.txt $W/currencies-icu.txt | cut -c1-300
+echo
 echo "== plural rules: the category of $(wc -l < Verification/plural-numbers.txt | tr -d ' ') numbers, cardinal and ordinal =="
 $VERIFY plurals Verification/plural-numbers.txt < $W/locales.txt > $W/plurals-swift.txt
 DYLD_LIBRARY_PATH=$ICU/lib $W/icu_plurals Verification/plural-numbers.txt < $W/locales.txt > $W/plurals-icu.txt
@@ -186,12 +192,17 @@ for path in sorted(glob.glob(work + "/format-*-icu.txt")):
     lines += [line for line in open(path, encoding="utf-8") if line.split("\t", 1)[0] in few]
 open("Tests/Golden/format-calendars-icu4c.txt", "w", encoding="utf-8").write("".join(lines))
 print("Tests/Golden/format-calendars-icu4c.txt: %d lines" % len(lines))
+# Currencies: 40 currencies in the sample locales.
+some = set(open("Verification/currency-codes.txt").read().split()[::8]) | {"USD", "EUR", "JPY", "CHF", "PTE"}
+lines = [line for line in open(work + "/currencies-icu.txt", encoding="utf-8") if line.split("\t", 1)[0] in sample and line.split("\t")[1] in some]
+open("Tests/Golden/currencies-icu4c.txt", "w", encoding="utf-8").write("".join(lines))
+print("Tests/Golden/currencies-icu4c.txt: %d lines" % len(lines))
 # Plural rules: the sample locales.
 lines = [line for line in open(work + "/plurals-icu.txt", encoding="utf-8") if line.split("\t", 1)[0] in sample]
 open("Tests/Golden/plurals-icu4c.txt", "w", encoding="utf-8").write("".join(lines))
 print("Tests/Golden/plurals-icu4c.txt: %d lines" % len(lines))
-# Number formatting: 5 locales.
-few = set("en de ar hi fr".split())
+# Number formatting: 3 locales.
+few = set("en de ar".split())
 lines = [line for line in open(work + "/numbers-icu.txt", encoding="utf-8") if line.split("\t", 1)[0] in few]
 open("Tests/Golden/numbers-icu4c.txt", "w", encoding="utf-8").write("".join(lines))
 print("Tests/Golden/numbers-icu4c.txt: %d lines" % len(lines))

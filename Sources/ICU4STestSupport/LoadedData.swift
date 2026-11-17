@@ -47,6 +47,14 @@ public final class LoadedData: @unchecked Sendable {
         ICUCompactNumberFormat(numbers: UnsafePointer(tables["numbers"]!), compact: UnsafePointer(tables["numbers/compact"]!),
                                plurals: UnsafePointer(tables["plurals"]!), locales: UnsafePointer(list))
     }
+    public var currencyFormat: ICUCurrencyFormat {
+        ICUCurrencyFormat(numbers: UnsafePointer(tables["numbers"]!), currencies: UnsafePointer(tables["currencies"]!),
+                          plurals: UnsafePointer(tables["plurals"]!), locales: UnsafePointer(list))
+    }
+    public var compactCurrencyFormat: ICUCompactCurrencyFormat {
+        ICUCompactCurrencyFormat(numbers: UnsafePointer(tables["numbers"]!), currencies: UnsafePointer(tables["currencies"]!),
+                                 plurals: UnsafePointer(tables["plurals"]!), compact: UnsafePointer(tables["numbers/compact"]!), locales: UnsafePointer(list))
+    }
     public var numberFormat: ICUNumberFormat {
         ICUNumberFormat(numbers: UnsafePointer(tables["numbers"]!), locales: UnsafePointer(list))
     }

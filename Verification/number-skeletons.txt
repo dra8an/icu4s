@@ -94,3 +94,40 @@ compact-short group-auto
 compact-long rounding-mode-up
 compact-short numbering-system/arab
 compact-short integer-width/*000
+currency/USD
+currency/EUR
+currency/JPY
+currency/CHF
+currency/BHD
+currency/INR
+currency/CAD
+currency/PTE
+currency/XXX
+currency/XYZ
+currency/USD unit-width-narrow
+currency/USD unit-width-iso-code
+currency/USD unit-width-full-name
+currency/EUR unit-width-full-name
+currency/JPY unit-width-full-name
+currency/TWD unit-width-formal
+currency/TRY unit-width-variant
+currency/USD unit-width-hidden
+currency/USD sign-accounting
+currency/EUR sign-accounting-always
+currency/EUR unit-width-iso-code sign-accounting
+currency/CHF precision-currency-cash
+currency/DKK precision-currency-cash
+currency/USD precision-currency-standard/w
+currency/USD precision-integer
+currency/EUR .000
+currency/GBP unit-width-full-name .00
+currency/USD group-off
+currency/USD numbering-system/arab
+currency/USD scientific
+currency/USD compact-short
+currency/EUR compact-short
+currency/JPY compact-short unit-width-iso-code
+currency/USD compact-long
+currency/USD compact-short unit-width-full-name
+currency/EUR compact-long unit-width-full-name
+currency/USD sign-always
