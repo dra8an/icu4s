@@ -8,6 +8,10 @@ A key is 32 bits: unit (16 bits), width (2 bits), case (5 bits), gender (3 bits)
                 1 "per", 2 "times": the patterns that join 2 units ("{0} per {1}", "{0}⋅{1}"), form 0
                 3 "power2", 4 "power3": the patterns for a square and a cube ("square {0}"), by plural form,
                   gender and case
+                5 the rules of the language for the parts of a compound unit (grammaticalFeatures.xml), width 0:
+                  form 0 the case of the 2 parts of "a per b", form 1 the plural form of the 2 parts of "a times b",
+                  form 2 the case of the 2 parts of "a times b", form 3 the case of the 2 parts of a power.
+                  The text is the 2 values with a comma: "compound,accusative" ("compound": as the whole unit).
                 8 and up: a prefix ("kilo{0}"), form 0: 8 + its place in PREFIXES
                 64 and up: a unit: see unit_number() of tables.py. The number is made from the letters of the
                   unit ("meter", "kilometer-per-hour"), without its category ("length-").
@@ -23,6 +27,10 @@ A key is 32 bits: unit (16 bits), width (2 bits), case (5 bits), gender (3 bits)
                 9       the unit as CLDR writes it, with its category ("length-meter"). The library checks
                         with it that a unit is the one that it asked for.
                 10      "the same as this other unit": its name with its category ("duration-year")
+                11      a simple unit, of which compound units are made (units.xml: convertUnits): the number
+                        of its quantity, its own number (both give the order of the parts of a compound unit, as
+                        in ICU4C), and its name: "13 82 meter"
+                12      an old name of a unit ("metric-ton"): the name that takes its place ("tonne")
 
 What a locale does not have in the long or in the narrow width, it has in the short width: CLDR says so in
 root. The library looks there, form by form, as ICU4C does. So a table has no entry for it.
@@ -39,7 +47,9 @@ import tables
 
 WIDTHS = {"long": 0, "short": 1, "narrow": 2}
 PLURALS = {"zero": 0, "one": 1, "two": 2, "few": 3, "many": 4, "other": 5}
-NAME, PER, GENDER, IDENTIFIER, SAME_AS = 6, 7, 8, 9, 10
+NAME, PER, GENDER, IDENTIFIER, SAME_AS, SIMPLE, OLD_NAME = 6, 7, 8, 9, 10, 11, 12
+DERIVATIONS = 5
+RULES = [("case", "per"), ("plural", "times"), ("case", "times"), ("case", "power")]
 NO_COUNT = 15       # only inside the build
 COMPOUND = {"per": 1, "times": 2, "power2": 3, "power3": 4}
 
@@ -53,6 +63,25 @@ class Units:
         self.own = {}
         self.skipped = {"draft": 0, "alt": 0, "inherit": 0}
         self.units = {}     # number -> the unit with its category
+        self.names = {}     # number -> the name that has it
+        self.root = {}      # what root has from the supplemental data
+        units = ElementTree.parse(os.path.join(cldr_folder, "supplemental", "units.xml")).getroot()
+        # The simple units, in the order of ICU4C: by name, and the kilogram is not one of them (the gram is).
+        quantities = [element.get("baseUnit") for element in units.iter("unitQuantity")]
+        targets = {element.get("source"): element.get("baseUnit") for element in units.iter("convertUnit")}
+        for index, name in enumerate(sorted(name for name in targets if name != "kilogram")):
+            self.root[key(self.number(name), 1, SIMPLE)] = "%d %d %s" % (quantities.index(targets[name]), index, name)
+        for alias in units.iter("unitAlias"):
+            self.root[key(self.number(alias.get("type")), 1, OLD_NAME)] = alias.get("replacement")
+        # The rules for the parts of a compound unit, by language. A language with rules that lacks one of them
+        # has no value there (as ICU4C reads it), not the value of root.
+        self.derivations = {}
+        features = ElementTree.parse(os.path.join(cldr_folder, "supplemental", "grammaticalFeatures.xml")).getroot()
+        for block in features.findall("./grammaticalData/grammaticalDerivations"):
+            rules = {(element.get("feature"), element.get("structure")): "%s,%s" % (element.get("value0"), element.get("value1"))
+                     for element in block.findall("deriveComponent")}
+            for language in block.get("locales").split():
+                self.derivations[cldr.locale_of_file(language)] = {key(DERIVATIONS, 0, form): rules.get(rule, ",") for form, rule in enumerate(RULES)}
         # What a language has: its plural forms, and the cases of its units (rule 2 of the marks, below).
         self.plural_categories, self.unit_cases, self.unit_genders = {}, {}, {}
         supplemental = os.path.join(cldr_folder, "supplemental")
@@ -72,9 +101,15 @@ class Units:
 
     def unit(self, name):
         """The number of a unit of CLDR ("length-meter"). Two units with one number stop the build."""
-        number = tables.unit_number(name.split("-", 1)[1])
-        if self.units.setdefault(number, name) != name:
-            sys.exit("the units %s and %s have the same number: tables.unit_number() needs another rule" % (name, self.units[number]))
+        number = self.number(name.split("-", 1)[1])
+        self.units.setdefault(number, name)
+        return number
+
+    def number(self, name):
+        """The number of a name of a unit ("meter"). Two names with one number stop the build."""
+        number = tables.unit_number(name)
+        if self.names.setdefault(number, name) != name:
+            sys.exit("the units %s and %s have the same number: tables.unit_number() needs another rule" % (name, self.names[number]))
         return number
 
     def read(self, locale, root):
@@ -251,6 +286,17 @@ class Units:
         root = self.own.setdefault("und", {})
         for number, name in self.units.items():
             root[key(number, 1, IDENTIFIER)] = name
+        root.update(self.root)
+        for locale, rules in self.derivations.items():
+            if locale in locales.parents:
+                self.own.setdefault(locale, {}).update(rules)
+        # ICU4C takes the rules of the language of a locale. The table gives the rules of the locale and its parents:
+        # that must be the same.
+        for locale in locales.parents:
+            by_language = self.derivations.get(locale.split("-")[0], self.derivations["und"])
+            by_parents = next(self.derivations[step] for step in locales.chain(locale) if step in self.derivations)
+            if by_language != by_parents:
+                sys.exit("%s: the rules for compound units of its language are not those of its parents" % locale)
         table = tables.Table(self.kind)
         table.entries = cldr.without_inherited(self.own, locales.parents)
         print("units: %d units, %d values read, skipped: %s" % (len(self.units), sum(len(v) for v in self.own.values()), self.skipped))

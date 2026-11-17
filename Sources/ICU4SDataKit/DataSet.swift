@@ -189,7 +189,7 @@ public struct Table: Equatable, Sendable {
     public func cutUnits(_ asked: [String]) -> Table {
         let known = Set(units.map { Registry.unitNumber(String($0.split(separator: "-", maxSplits: 1).last!)) })
         var numbers: Set<Int> = []
-        var compound = false
+        var compounds: [String] = []
         for name in asked {
             let whole = Registry.unitNumber(name)
             numbers.insert(whole)
@@ -199,11 +199,20 @@ public struct Table: Equatable, Sendable {
                 numbers.insert(short)
                 isKnown = isKnown || known.contains(short)
             }
-            if !isKnown { compound = true }
+            if !isKnown { compounds.append(name) }
+        }
+        // A compound unit is made of simple units: every simple unit whose name is in the name of the compound unit
+        // stays, and the list of the simple units and of the old names, which the library reads a compound unit with.
+        let simpleKey = 1 << 14 | 11, oldNameKey = 1 << 14 | 12
+        for (key, value) in entries["und"] ?? [:] where key & 0xFFFF == simpleKey {
+            let name = String(decoding: value, as: UTF8.self).split(separator: " ").last.map(String.init) ?? ""
+            if compounds.contains(where: { $0.contains(name) }) { numbers.insert(Registry.unitNumber(name)) }
         }
         var result = Table(kind: kind)
         for (locale, own) in entries {
-            let left = own.filter { ($0.key >> 16 < 64 && compound) || numbers.contains($0.key >> 16) }
+            let left = own.filter { key, _ in
+                (!compounds.isEmpty && (key >> 16 < 64 || key & 0xFFFF == simpleKey || key & 0xFFFF == oldNameKey)) || numbers.contains(key >> 16)
+            }
             if !left.isEmpty { result.entries[locale] = left }
         }
         return result

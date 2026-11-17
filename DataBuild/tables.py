@@ -491,10 +491,15 @@ class Table:
         a unit that is asked for is not a unit of the table: then it is a compound unit."""
         known = {unit_number(name.split("-", 1)[1]) for name in self.units()}
         numbers = {unit_number(name) for name in asked} | {unit_number(name.split("-", 1)[1]) for name in asked if "-" in name}
-        compound = any(unit_number(name) not in known and ("-" not in name or unit_number(name.split("-", 1)[1]) not in known) for name in asked)
+        compounds = [name for name in asked if unit_number(name) not in known and ("-" not in name or unit_number(name.split("-", 1)[1]) not in known)]
+        # A compound unit is made of simple units: every simple unit whose name is in the name of the compound unit
+        # stays, and the list of the simple units and of the old names, which the library reads a compound unit with.
+        simple = [text.split(" ")[2] for key, text in self.entries.get("und", {}).items() if key & 0xFFFF == 1 << 14 | 11]
+        numbers |= {unit_number(name) for name in simple if any(name in compound for compound in compounds)}
         result = Table(self.kind)
         for locale, entries in self.entries.items():
-            left = {key: text for key, text in entries.items() if (key >> 16 < 64 and compound) or key >> 16 in numbers}
+            left = {key: text for key, text in entries.items()
+                    if (compounds and (key >> 16 < 64 or key & 0xFFFF in (1 << 14 | 11, 1 << 14 | 12))) or key >> 16 in numbers}
             if left:
                 result.entries[locale] = left
         return result

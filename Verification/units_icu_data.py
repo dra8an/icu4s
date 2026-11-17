@@ -182,7 +182,8 @@ def main():
     compared = different = 0
     by_locale, by_form, examples = collections.Counter(), collections.Counter(), []
     for locale in sorted(parents):
-        a = {key: value for key, value in resolved(ours, locale, ours_cache).items() if key & 63 != IDENTIFIER}
+        # Not in the unit files of ICU4C: the names of the units, the simple units, the old names, the rules for compound units.
+        a = {key: value for key, value in resolved(ours, locale, ours_cache).items() if key & 63 not in (IDENTIFIER, 11, 12) and key >> 16 != 5}
         b = resolved(theirs, locale, theirs_cache)
         for key in set(a) | set(b):
             compared += 1
