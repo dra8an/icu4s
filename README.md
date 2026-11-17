@@ -34,7 +34,7 @@ swift build
 
 The library `ICU4S` has the calendars that are built on the Gregorian calendar (Gregorian, ISO 8601, Buddhist, ROC, Japanese). An app that names another calendar (`.hebrew`, `.persian`, `.islamic_umalqura`, ...) adds the product `ICU4SCalendars` to its dependencies.
 
-The names of languages, scripts and whole locales ("Chinese (Traditional, Taiwan)") are the product `ICU4SDisplayNames`: `ICULanguageNames.table.names(in: .de)["fr"]` for a list of languages (the app then has only the names of languages in its data), `ICULocaleDisplayNames.tables.names(in: .de).localeDisplayName("zh-Hant-TW")` for the name of a locale.
+The names of languages, scripts and regions are the product `ICU4SDisplayNames`: `ICULanguageNames.table.names(in: .de)["fr"]` for a list of languages (the app then has only the names of languages in its data). The name of a whole locale ("Chinese (Traditional, Taiwan)") is the product `ICU4SLocaleNames`: `ICULocaleDisplayNames.tables.names(in: .de).localeDisplayName("zh-Hant-TW")`.
 
 Numbers with a unit of measure are the product `ICU4SUnits` (`ICUUnitFormat.tables.formatter(unit: .meter, in: .de)`). Number formatting is the product `ICU4SNumbers`: an app that formats numbers adds it to its dependencies and writes `import ICU4SNumbers`. A formatter is made from settings (`ICUNumberOptions`, or a number skeleton of ICU), from a style of the locale (`formatter(style: .percent, in: .de)`), or from a number pattern (`formatter(pattern: "#,##0.00", in: .de)`).
 

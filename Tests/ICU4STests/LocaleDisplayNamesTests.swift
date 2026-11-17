@@ -5,6 +5,7 @@ import Foundation
 import Testing
 @testable import ICU4S
 @testable import ICU4SDisplayNames
+@testable import ICU4SLocaleNames
 import ICU4SNumbers
 import ICU4SDataKit
 import ICU4STestSupport

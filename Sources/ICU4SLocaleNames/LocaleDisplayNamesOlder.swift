@@ -4,6 +4,7 @@
 // locale with no language is "Unknown language", and the parts of the identifier are read one by one.
 
 import ICU4S
+import ICU4SDisplayNames
 
 extension ICULocaleNames {
     /// The language, script, region and variant of an identifier, as ulocimp_getLanguage and the others of ICU4C
@@ -39,7 +40,7 @@ extension ICULocaleNames {
         let digits = code.drop(while: { $0 == " " || $0 == "+" || $0 == "-" }).prefix(while: { $0.isASCII && $0.isNumber })
         if digits.contains(where: { $0 != "0" }) { return code }
         if let found = languageName(code, form: 0) { return found }
-        if let current = ["in": "id", "iw": "he", "ji": "yi", "jw": "jv", "mo": "ro"][code], let found = languageName(current, form: 0) { return found }
+        if let current = CodeNameLookup.currentLanguages[code], let found = languageName(current, form: 0) { return found }
         // Locale::createCanonical: an old code, or another form of the code.
         if let canonical = languageName(code, form: 15) ?? LocaleParts(code)?.name, let found = languageName(canonical, form: 0) { return found }
         return code

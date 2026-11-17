@@ -174,6 +174,8 @@ build work/NamesApp
 work/NamesApp/.build/release/DemoApp | tail -1
 echo "the app: $(stat -f%z work/NamesApp/.build/release/DemoApp) bytes"
 echo "-- the code shows the name of a whole locale: 4 kinds of names"
+sed -i '' 's|.product(name: "ICU4SDisplayNames", package: "icu4s"), |.product(name: "ICU4SDisplayNames", package: "icu4s"), .product(name: "ICU4SLocaleNames", package: "icu4s"), |' work/NamesApp/Package.swift
+sed -i '' 's|^import ICU4SDisplayNames$|import ICU4SDisplayNames\nimport ICU4SLocaleNames|' work/NamesApp/Sources/DemoApp/main.swift
 echo 'print("de locale: " + (ICULocaleDisplayNames.tables.names(in: .de).localeDisplayName("zh-Hant-TW") ?? "?"))' >> work/NamesApp/Sources/DemoApp/main.swift
 tool work/NamesApp update | grep -E '^  [+~]|^data: names|in total' | cut -c1-200
 build work/NamesApp

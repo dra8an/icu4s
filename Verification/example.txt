@@ -212,7 +212,7 @@ data: names/regions     28,095 bytes (the full table: 1,181,068 bytes). Locales 
 data: in total         121,757 bytes
 Build complete!
 de languages: Englisch, Französisch, Japanisch
-the app: 767656 bytes
+the app: 617544 bytes
 -- the code shows the name of a whole locale: 4 kinds of names
   + kind names/locales
   + kind names/scripts
@@ -223,4 +223,4 @@ data: names/scripts     18,748 bytes (the full table: 426,512 bytes). Locales wi
 data: in total         199,242 bytes
 Build complete!
 de locale: Chinesisch (Traditionell, Taiwan)
-the app: 851192 bytes
+the app: 866664 bytes

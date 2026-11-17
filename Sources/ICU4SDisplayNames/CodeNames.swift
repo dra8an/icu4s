@@ -1,0 +1,261 @@
+// The display names of languages, of scripts and of regions: "German", "Latin", "Japan". As the functions for one
+// code of ICU4C's LocaleDisplayNames (common/locdspnm.cpp). The names are data of the kinds names/languages,
+// names/scripts and names/regions (DataBuild/kind_display_names.py, kind_regions.py).
+//
+// An app that shows a list of languages has this product and the names of languages in its data, and no more.
+// The name of a whole locale ("Chinese (Traditional, Taiwan)") is the product ICU4SLocaleNames.
+
+import CICU4SData
+import ICU4S
+
+/// Where a name is shown: it decides whether its first letter becomes a capital. The names are those of ICU4C.
+public enum ICUDisplayNameCapitalization: Sendable {
+    /// As the data has the name. The default.
+    case none
+    case beginningOfSentence
+    case middleOfSentence
+    /// In a list or a menu: a capital where the locale wants one there.
+    case uiListOrMenu
+    /// Alone, as a label: a capital where the locale wants one there.
+    case standalone
+}
+
+/// The settings of display names. The defaults are those of ICU4C.
+public struct ICUDisplayNameOptions: Sendable {
+    /// A name of its own for a language with a script or a region, where the locale has one: "British English"
+    /// for en-GB, and not "English (United Kingdom)". For the name of a locale (the product ICU4SLocaleNames).
+    public var dialectNames = false
+    /// The short form of a name, where the locale has one: "US" for the United States.
+    public var shortNames = false
+    public var capitalization = ICUDisplayNameCapitalization.none
+    /// For a code with no name: the code itself (true), or no name (false).
+    public var substitute = true
+
+    public init() {}
+}
+
+/// The names of one kind in one locale.
+package struct NameSource: Sendable {
+    package let table: TableReader, start: Int?, requested: String, isComplete: Bool
+
+    package init(_ table: TableReader, kind: String, locale: String) {
+        let place = LocaleStart(table: table, kind: kind, identifier: locale)
+        (self.table, start, requested, isComplete) = (table, place.start, place.requested, place.isComplete)
+    }
+
+    package func text(_ key: Int) -> String? { table.find(from: start, key: key).map { table.string($0.reference) } }
+
+    /// A context transform: true when the locale or one of its parents asks for a capital letter (ICU4C reads
+    /// every level, and a level that says "no change" does not take it back).
+    package func capital(_ key: Int) -> Bool {
+        var step = start
+        while let level = step {
+            if let reference = table.reference(locale: level, key: key), table.string(reference) == "titlecase-firstword" { return true }
+            step = table.parent(level)
+        }
+        return false
+    }
+}
+
+/// The names of languages, scripts and regions in one locale, with settings: what the public values are made of.
+package struct CodeNameLookup: Sendable {
+    package let options: ICUDisplayNameOptions
+    /// The kinds of names that the value has.
+    package let languages: NameSource?, scripts: NameSource?, regions: NameSource?
+    /// A capital in the context of the settings: for languages, for scripts, for regions.
+    package let capitalize: [Bool]
+    /// The language of the locale of the names, for its rules of capital letters.
+    package let language: String
+    /// Another form of a code of a language that has no name ("en-GB" as "en_GB"). The product ICU4SLocaleNames
+    /// gives the one of ICU4C; without it, a simple one.
+    package var canonical: (@Sendable (String) -> String?)?
+
+    package init(languages: TableReader? = nil, scripts: TableReader? = nil, regions: TableReader? = nil, locale: String, options: ICUDisplayNameOptions) {
+        self.options = options
+        self.languages = languages.map { NameSource($0, kind: "names/languages", locale: locale) }
+        self.scripts = scripts.map { NameSource($0, kind: "names/scripts", locale: locale) }
+        self.regions = regions.map { NameSource($0, kind: "names/regions", locale: locale) }
+        language = String(locale.prefix(while: { $0 != "-" && $0 != "_" && $0 != "@" })).lowercased()
+        // The context transforms. Each is in the kind of the names that it is for.
+        var flags = [false, false, false]
+        if options.capitalization == .uiListOrMenu || options.capitalization == .standalone {
+            let place = options.capitalization == .uiListOrMenu ? 0 : 1
+            flags[0] = self.languages?.capital(14 << 28 | place) ?? false
+            flags[1] = self.scripts?.capital(14 << 28 | place) ?? false
+            flags[2] = self.regions?.capital(15 << 11 | place) ?? false
+        }
+        capitalize = flags
+    }
+
+    /// The number of a code in a key (the same as name_number28 of DataBuild/tables.py).
+    package static func number(_ name: String) -> Int {
+        var value: UInt32 = 0x811C9DC5
+        for byte in name.utf8 { value = (value ^ UInt32(byte)) &* 0x01000193 }
+        return Int((value ^ (value >> 28)) & 0xFFF_FFFF)
+    }
+
+    package func languageName(_ code: String, form: Int) -> String? {
+        languages?.text(form << 28 | CodeNameLookup.number(code))
+    }
+
+    /// adjustForUsageAndContext of ICU4C: a capital first letter, for the context. `capital`: the locale wants one
+    /// for names of this kind in the context of the settings.
+    package func adjusted(_ text: String, capital: Bool) -> String {
+        guard let first = text.unicodeScalars.first, first.properties.isLowercase,
+              options.capitalization == .beginningOfSentence || capital else { return text }
+        var scalars = text.unicodeScalars
+        scalars.removeFirst()
+        // The rules of the locale: the Turkish and Azerbaijani i, the Dutch ij.
+        if first == "i" && (language == "tr" || language == "az") { return "\u{130}" + String(scalars) }
+        if language == "nl", first == "i", scalars.first == "j" {
+            scalars.removeFirst()
+            return "IJ" + String(scalars)
+        }
+        return first.properties.titlecaseMapping + String(scalars)
+    }
+
+    /// "en-GB" as "en_GB", "zh-hant" as "zh_Hant": the usual form of a code with more parts.
+    static func usualForm(_ code: String) -> String? {
+        let parts = code.split(separator: "-", omittingEmptySubsequences: false)
+        guard parts.count > 1, parts.allSatisfy({ !$0.isEmpty && $0.utf8.count <= 8 }) else { return nil }
+        return parts.enumerated().map { index, part in
+            index == 0 ? part.lowercased() : part.utf8.count == 4 ? part.prefix(1).uppercased() + part.dropFirst().lowercased() : part.uppercased()
+        }.joined(separator: "_")
+    }
+
+    /// localeIdName of ICU4C: the name of a language code, or of a code with more parts ("en_GB") as a dialect.
+    package func localeIdName(_ code: String, substitute: Bool) -> String? {
+        if options.shortNames, let found = languageName(code, form: 1) { return found }
+        if let found = languageName(code, form: 0) { return found }
+        // An old code that ICU4C's code knows (uloc_getCurrentLanguageID): the name of the code in its place.
+        if let current = CodeNameLookup.currentLanguages[code], let found = languageName(current, form: 0) { return found }
+        // (Locale::createCanonical of ICU4C. Of what it does, 2 things are here: the old codes of CLDR, and the
+        // form of the identifier, "en-GB" as "en_GB".)
+        if !code.contains("_"), let other = languageName(code, form: 15) ?? (canonical ?? CodeNameLookup.usualForm)(code), other != code {
+            if options.shortNames, let found = languageName(other, form: 1) { return found }
+            if let found = languageName(other, form: 0) { return found }
+        }
+        return substitute ? code : nil
+    }
+
+    package func languageDisplayName(_ code: String) -> String? {
+        if code == "root" || code.contains("_") { return code }
+        return localeIdName(code, substitute: options.substitute).map { adjusted($0, capital: capitalize[0]) }
+    }
+
+    /// The key of a script. "Latn": a capital and 3 small letters. As in ICU4C, a code in another form has no name.
+    package static func scriptKey(_ code: String) -> Int? {
+        let bytes = Array(code.utf8)
+        guard bytes.count == 4, bytes[0] >= 65 && bytes[0] <= 90, bytes.dropFirst().allSatisfy({ $0 >= 97 && $0 <= 122 }) else { return nil }
+        return bytes.reduce(0) { $0 * 26 + Int($1 & 0xDF) - 65 }
+    }
+
+    /// The key of a region: 2 capital letters or 3 digits. As in ICU4C, a code in small letters has no name.
+    package static func regionKey(_ code: String) -> Int? {
+        let bytes = Array(code.utf8)
+        if bytes.count == 2, bytes.allSatisfy({ $0 >= 65 && $0 <= 90 }) { return (Int(bytes[0]) - 65) * 26 + Int(bytes[1]) - 65 }
+        if bytes.count == 3, bytes.allSatisfy({ $0 >= 48 && $0 <= 57 }) { return 676 + bytes.reduce(0) { $0 * 10 + Int($1) - 48 } }
+        return nil
+    }
+
+    package func scriptName(_ code: String) -> String? {
+        let key = CodeNameLookup.scriptKey(code)
+        func find(_ form: Int) -> String? { key.flatMap { scripts?.text(form << 28 | $0) } }
+        if options.shortNames, let found = find(1) { return found }
+        return find(0) ?? (options.substitute ? code : nil)
+    }
+
+    package func scriptDisplayName(_ code: String) -> String? {
+        scriptName(code).map { adjusted($0, capital: capitalize[1]) }
+    }
+
+    package func regionName(_ code: String) -> String? {
+        let key = CodeNameLookup.regionKey(code)
+        func find(_ form: Int, _ key: Int?) -> String? { key.flatMap { regions?.text(form << 11 | $0) } }
+        if options.shortNames, let found = find(1, key) { return found }
+        if let found = find(0, key) { return found }
+        // An old code that ICU4C's code knows (uloc_getCurrentCountryID): the name of the code in its place.
+        if let current = CodeNameLookup.currentRegions[code], let found = find(0, CodeNameLookup.regionKey(current)) { return found }
+        return options.substitute ? code : nil
+    }
+
+    package func regionDisplayName(_ code: String) -> String? {
+        regionName(code).map { adjusted($0, capital: capitalize[2]) }
+    }
+
+    /// The old codes that ICU4C has in its code (uloc.cpp), and the codes in their place.
+    package static let currentLanguages = ["in": "id", "iw": "he", "ji": "yi", "jw": "jv", "mo": "ro"]
+    package static let currentRegions = ["AN": "CW", "BU": "MM", "CS": "RS", "DD": "DE", "DY": "BJ", "FX": "FR", "HV": "BF", "NH": "VU", "RH": "ZW", "SU": "RU",
+                                         "TP": "TL", "UK": "GB", "VD": "VN", "YD": "YE", "YU": "RS", "ZR": "CD"]
+}
+
+/// The names of the codes of one kind (languages, scripts or regions) in one locale, with settings.
+public struct ICUCodeNames: Sendable {
+    let lookup: CodeNameLookup
+    let find: @Sendable (CodeNameLookup, String) -> String?
+
+    public var options: ICUDisplayNameOptions { lookup.options }
+    /// The locale that the caller asked for, in canonical form.
+    public var requestedLocale: String { (lookup.languages ?? lookup.scripts ?? lookup.regions)!.requested }
+    /// True when the data has all that the full data has for the locale.
+    public var isComplete: Bool { (lookup.languages ?? lookup.scripts ?? lookup.regions)!.isComplete }
+
+    /// The name of a code: "German" for "de", "Latin" for "Latn", "Japan" for "JP". For a code with no name:
+    /// the code, or nil when the settings ask for that.
+    public func name(for code: String) -> String? { find(lookup, code) }
+    public subscript(code: String) -> String? { find(lookup, code) }
+}
+
+extension ICULanguageNames: @unchecked @retroactive Sendable {}
+extension ICUScriptNames: @unchecked @retroactive Sendable {}
+
+extension ICULanguageNames {
+    /// The names of languages in a locale that the code names.
+    public func names(_ options: ICUDisplayNameOptions = ICUDisplayNameOptions(), in locale: ICULocale) -> ICUCodeNames {
+        resolve(options, String(cString: locale.identifier))
+    }
+
+    /// The names of languages in a locale that is known only at run time.
+    public func names(_ options: ICUDisplayNameOptions = ICUDisplayNameOptions(), inLocaleIdentifier identifier: String) -> ICUCodeNames {
+        resolve(options, identifier)
+    }
+
+    func resolve(_ options: ICUDisplayNameOptions, _ locale: String) -> ICUCodeNames {
+        ICUCodeNames(lookup: CodeNameLookup(languages: TableReader(table: self.table, locales: self.locales, kind: 12, name: "names/languages"), locale: locale, options: options),
+                     find: { $0.languageDisplayName($1) })
+    }
+}
+
+extension ICUScriptNames {
+    /// The names of scripts in a locale that the code names.
+    public func names(_ options: ICUDisplayNameOptions = ICUDisplayNameOptions(), in locale: ICULocale) -> ICUCodeNames {
+        resolve(options, String(cString: locale.identifier))
+    }
+
+    /// The names of scripts in a locale that is known only at run time.
+    public func names(_ options: ICUDisplayNameOptions = ICUDisplayNameOptions(), inLocaleIdentifier identifier: String) -> ICUCodeNames {
+        resolve(options, identifier)
+    }
+
+    func resolve(_ options: ICUDisplayNameOptions, _ locale: String) -> ICUCodeNames {
+        ICUCodeNames(lookup: CodeNameLookup(scripts: TableReader(table: self.table, locales: self.locales, kind: 13, name: "names/scripts"), locale: locale, options: options),
+                     find: { $0.scriptDisplayName($1) })
+    }
+}
+
+extension ICUDisplayNames {
+    /// The names of regions, with settings (the short names, a capital letter for a menu), in a locale that the code names.
+    public func regionNames(_ options: ICUDisplayNameOptions, in locale: ICULocale) -> ICUCodeNames {
+        resolveRegions(options, String(cString: locale.identifier))
+    }
+
+    /// The names of regions, with settings, in a locale that is known only at run time.
+    public func regionNames(_ options: ICUDisplayNameOptions, inLocaleIdentifier identifier: String) -> ICUCodeNames {
+        resolveRegions(options, identifier)
+    }
+
+    func resolveRegions(_ options: ICUDisplayNameOptions, _ locale: String) -> ICUCodeNames {
+        ICUCodeNames(lookup: CodeNameLookup(regions: TableReader(table: self.table, locales: self.locales, kind: 1, name: "names/regions"), locale: locale, options: options),
+                     find: { $0.regionDisplayName($1) })
+    }
+}

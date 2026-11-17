@@ -9,6 +9,7 @@ import ICU4S
 import ICU4SNumbers
 import ICU4SUnits
 import ICU4SDisplayNames
+import ICU4SLocaleNames
 import ICU4STestSupport
 
 let arguments = Array(CommandLine.arguments.dropFirst())
