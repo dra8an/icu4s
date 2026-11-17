@@ -57,16 +57,6 @@ func islamicRelatedYear(_ year: Int32) -> Int32 {
     return year + 579 - shift
 }
 
-/// A calendar that this version has no code for: "chinese", "dangi" (they need the cyclic names and the
-/// leap month patterns in the data).
-/// The era -1 says "no fields": a formatter for the calendar is nil.
-func none() -> icu4s_date_fields {
-    var fields = icu4s_date_fields()
-    fields.era = -1
-    fields.firstWeekday = -1
-    return fields
-}
-
 @_cdecl("icu4s_fields_coptic")
 public func icu4sFieldsCoptic(_ seconds: Double, _ offset: Int32, _ out: UnsafeMutablePointer<icu4s_date_fields>) {
     // The era 1 is from the year 1. Before it, the years count back from 1.
@@ -150,15 +140,15 @@ public func icu4sFieldsIslamicRGSA(_ seconds: Double, _ offset: Int32, _ out: Un
     out.pointee = IslamicByMoon.fields(seconds, offset)
 }
 
-// ---------------------------------------------------------------- the calendars with no code yet
+// ---------------------------------------------------------------- the Chinese calendar and the Korean one
 
 
 @_cdecl("icu4s_fields_chinese")
 public func icu4sFieldsChinese(_ seconds: Double, _ offset: Int32, _ out: UnsafeMutablePointer<icu4s_date_fields>) {
-    out.pointee = none()
+    out.pointee = ChineseByMoon.chinese.fields(seconds, offset)
 }
 
 @_cdecl("icu4s_fields_dangi")
 public func icu4sFieldsDangi(_ seconds: Double, _ offset: Int32, _ out: UnsafeMutablePointer<icu4s_date_fields>) {
-    out.pointee = none()
+    out.pointee = ChineseByMoon.dangi.fields(seconds, offset)
 }

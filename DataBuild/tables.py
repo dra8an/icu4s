@@ -221,7 +221,19 @@ def set_id(kind, context, width):
     return TYPES.index(kind) * 8 + CONTEXTS.index(context) * 4 + WIDTHS.index(width)
 
 
+# The sets of the Chinese calendar, after the 40 sets of the 5 types.
+YEAR_NAMES_SET = 40        # the names of the 60 years of a cycle: item 0 is the year 1 ("jia-zi")
+# The pattern of a leap month ("{0}bis", "闰{0}"): one set for each, with the item 0.
+LEAP_PATTERN_SETS = {("format", "wide"): 41, ("format", "abbreviated"): 42, ("format", "narrow"): 43,
+                     ("stand-alone", "wide"): 44, ("stand-alone", "abbreviated"): 45, ("stand-alone", "narrow"): 46,
+                     ("numeric", "all"): 47}
+
+
 def set_text(value):
+    if value == YEAR_NAMES_SET:
+        return "yearNames/format/abbreviated"
+    if value > YEAR_NAMES_SET:
+        return "leapMonthPattern/%s/%s" % next(pair for pair, a_set in LEAP_PATTERN_SETS.items() if a_set == value)
     return "%s/%s/%s" % (TYPES[value // 8], CONTEXTS[value // 4 % 2], WIDTHS[value % 4])
 
 

@@ -13,7 +13,7 @@ W=work/verify
 mkdir -p $W Tests/Golden
 # The calendars of date formatting beside the Gregorian calendar, and more points in time for them:
 # 1868-01-01, the first days of the eras Taisho, Showa, Heisei and Reiwa, the last day of Heisei, 1900-12-31.
-OTHER_CALENDARS="iso8601 buddhist roc japanese coptic ethiopic ethiopic-amete-alem indian persian hebrew islamic-civil islamic-tbla islamic-umalqura islamic islamic-rgsa"
+OTHER_CALENDARS="iso8601 buddhist roc japanese coptic ethiopic ethiopic-amete-alem indian persian hebrew islamic-civil islamic-tbla islamic-umalqura islamic islamic-rgsa chinese dangi"
 # ... and 7 days of 2015 to 2025, for the months of the other calendars.
 ERA_STARTS="-3218832000 -1812153600 -1357603200 600220800 1556668800 1556582400 -2177539200 1712000000 1719800000 1727500000 1742000000 1750000000 1594000000 1420070400"
 WEEK_PATTERN="Y w W e c F D u"
@@ -79,23 +79,28 @@ for CALENDAR in $OTHER_CALENDARS; do
     DYLD_LIBRARY_PATH=$ICU/lib $W/icu_format $CALENDAR $(cat $W/instants.txt) $ERA_STARTS < $W/locales.txt | grep "	d[0-3]	" > $W/format-$CALENDAR-icu.txt
     python3 -I -B Verification/compare_lines.py $W/format-$CALENDAR-swift.txt $W/format-$CALENDAR-icu.txt
 done
-# The Islamic calendar by the moon: each day from 1950 to 2059 at a time of day that changes, and each 37th day
-# from the year 601 to 3010. The year, the month, the day, the day of the year, the related year, the weeks.
-python3 -I -B -c "
-out = [str(day * 86400 + day * 7919 % 86400) for day in range(-7305, 32872)]
+# The calendars by the moon, day by day, in English: the era, the year, the month, the day, the day of the
+# year, the related year, the weeks; for the Chinese calendars also the name of the year and the leap months.
+# Each day of some years at a time of day that changes, and each 37th day from the year 601 to 3010.
+for CALENDAR in islamic islamic-rgsa chinese dangi; do
+    case $CALENDAR in
+        islamic*) FIRST=-7305; LAST=32872; DAY_PATTERN="G y-M-d D r Y w W";;                      # 1950 to 2059
+        *)        FIRST=-25567; LAST=47482; DAY_PATTERN="G y-M-d D r U MMM LLL MMMMM Y w W";;   # 1900 to 2099
+    esac
+    python3 -I -B -c "
+out = [str(day * 86400 + day * 7919 % 86400) for day in range($FIRST, $LAST)]
 out += [str(day * 86400 + day * 104729 % 86400) for day in range(-500000, 380000, 37)]
 print('\n'.join(out))" | split -l 6000 - $W/moon-chunk-
-for CALENDAR in islamic islamic-rgsa; do
-    echo
-    echo "== the calendar $CALENDAR day by day: the pattern \"G y-M-d D r Y w W\", 63961 points in time from the year 601 to 3010 =="
     : > $W/days-$CALENDAR-swift.txt; : > $W/days-$CALENDAR-icu.txt
     for CHUNK in $W/moon-chunk-*; do
-        echo en | $VERIFY pattern $CALENDAR "G y-M-d D r Y w W" $(cat $CHUNK) >> $W/days-$CALENDAR-swift.txt
-        echo en | DYLD_LIBRARY_PATH=$ICU/lib $W/icu_pattern $CALENDAR "G y-M-d D r Y w W" $(cat $CHUNK) >> $W/days-$CALENDAR-icu.txt
+        echo en | $VERIFY pattern $CALENDAR "$DAY_PATTERN" $(cat $CHUNK) >> $W/days-$CALENDAR-swift.txt
+        echo en | DYLD_LIBRARY_PATH=$ICU/lib $W/icu_pattern $CALENDAR "$DAY_PATTERN" $(cat $CHUNK) >> $W/days-$CALENDAR-icu.txt
     done
+    rm -f $W/moon-chunk-*
+    echo
+    echo "== the calendar $CALENDAR day by day: the pattern \"$DAY_PATTERN\", points in time from the year 601 to 3010 =="
     python3 -I -B Verification/compare_lines.py $W/days-$CALENDAR-swift.txt $W/days-$CALENDAR-icu.txt
 done
-rm -f $W/moon-chunk-*
 # The week fields: the year of the week, the week of the year and of the month, the day of the week as a number.
 python3 -I -B Verification/instants.py --weeks > $W/week-instants.txt
 for CALENDAR in gregorian iso8601 hebrew persian islamic-umalqura; do
@@ -158,6 +163,12 @@ print("Tests/Golden/format-calendars-icu4c.txt: %d lines" % len(lines))
 lines = open(work + "/days-islamic-icu.txt", encoding="utf-8").readlines()[::20]
 open("Tests/Golden/islamic-days-icu4c.txt", "w", encoding="utf-8").write("".join(lines))
 print("Tests/Golden/islamic-days-icu4c.txt: %d lines" % len(lines))
+# The Chinese calendar and the Korean one: each 30th of the days, and 150 days in leap months.
+for name in ("chinese", "dangi"):
+    lines = open(work + "/days-%s-icu.txt" % name, encoding="utf-8").readlines()
+    lines = lines[::30] + [line for line in lines if "bis" in line][::19][:150]
+    open("Tests/Golden/%s-days-icu4c.txt" % name, "w", encoding="utf-8").write("".join(lines))
+    print("Tests/Golden/%s-days-icu4c.txt: %d lines" % (name, len(lines)))
 # The week fields: the sample locales, 2 calendars.
 lines = []
 for path in (work + "/weeks-gregorian-icu.txt", work + "/weeks-iso8601-icu.txt"):

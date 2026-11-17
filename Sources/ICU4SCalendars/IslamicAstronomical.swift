@@ -1,10 +1,8 @@
 // The calendars "islamic" and "islamic-rgsa": a month starts when the new moon was seen.
 //
-// ICU4C finds the start of a month from the age of the moon, with formulas of its own for the place
-// of the sun and of the moon (i18n/islamcal.cpp, i18n/astro.cpp). This file is a port of them, with the
-// same constants and the same order of the operations, because a date must be the same as in ICU4C:
-// another way to compute the moon gives another day for some months. In ICU4C the 2 calendars have
-// the same rules.
+// ICU4C finds the start of a month from the age of the moon (i18n/islamcal.cpp), with formulas of its
+// own for the place of the sun and of the moon (Astronomer.swift). This file is a port of it.
+// In ICU4C the 2 calendars have the same rules.
 
 import CICU4SData
 import Foundation
@@ -14,57 +12,10 @@ enum IslamicByMoon {
     static let hijraMillis = -42521587200000.0     // 16 July 622, 00:00
     static let synodicMonth = 29.530588853
     static let dayMillis = 86_400_000.0
-    private static let julianEpochMillis = -210866760000000.0
-    private static let epochJulianDay = 2447891.5
-    private static let tropicalYear = 365.242191
-    private static let sunLongitudeAtEpoch = 279.403303 * Double.pi / 180
-    private static let sunPerigee = 282.768422 * Double.pi / 180
-    private static let sunEccentricity = 0.016713
-    private static let moonLongitudeAtEpoch = 318.351648 * Double.pi / 180
-    private static let moonPerigee = 36.340410 * Double.pi / 180
-    private static let moonNode = 318.510107 * Double.pi / 180
-    private static let moonInclination = 5.145366 * Double.pi / 180
-
-    private static func normalized(_ angle: Double) -> Double {
-        angle - Double.pi * 2.0 * (angle / (Double.pi * 2.0)).rounded(.down)
-    }
-
-    private static func trueAnomaly(_ meanAnomaly: Double, _ eccentricity: Double) -> Double {
-        var delta = 0.0
-        var e = meanAnomaly
-        repeat {
-            delta = e - eccentricity * sin(e) - meanAnomaly
-            e = e - delta / (1 - eccentricity * cos(e))
-        } while abs(delta) > 1e-5
-        return 2.0 * atan(tan(e / 2) * sqrt((1 + eccentricity) / (1 - eccentricity)))
-    }
-
     /// The age of the moon at a time (milliseconds from 1970): the angle from the sun to the moon,
     /// in degrees from -180 to 180. It is 0 at the new moon.
     static func moonAge(_ time: Double) -> Double {
-        let day = (time - julianEpochMillis) / dayMillis - epochJulianDay
-        // The sun.
-        let epochAngle = normalized(Double.pi * 2.0 / tropicalYear * day)
-        let meanAnomalySun = normalized(epochAngle + sunLongitudeAtEpoch - sunPerigee)
-        let sunLongitude = normalized(trueAnomaly(meanAnomalySun, sunEccentricity) + sunPerigee)
-        // The moon.
-        let meanLongitude = normalized(13.1763966 * Double.pi / 180 * day + moonLongitudeAtEpoch)
-        var meanAnomalyMoon = normalized(meanLongitude - 0.1114041 * Double.pi / 180 * day - moonPerigee)
-        let evection = 1.2739 * Double.pi / 180 * sin(2 * (meanLongitude - sunLongitude) - meanAnomalyMoon)
-        let annual = 0.1858 * Double.pi / 180 * sin(meanAnomalySun)
-        let a3 = 0.3700 * Double.pi / 180 * sin(meanAnomalySun)
-        meanAnomalyMoon += evection - annual - a3
-        let center = 6.2886 * Double.pi / 180 * sin(meanAnomalyMoon)
-        let a4 = 0.2140 * Double.pi / 180 * sin(2 * meanAnomalyMoon)
-        var moonLongitude = meanLongitude + evection + center - annual + a4
-        let variation = 0.6583 * Double.pi / 180 * sin(2 * (moonLongitude - sunLongitude))
-        moonLongitude += variation
-        var nodeLongitude = normalized(moonNode - 0.0529539 * Double.pi / 180 * day)
-        nodeLongitude -= 0.16 * Double.pi / 180 * sin(meanAnomalySun)
-        let y = sin(moonLongitude - nodeLongitude)
-        let x = cos(moonLongitude - nodeLongitude)
-        let moonEclipticLongitude = atan2(y * cos(moonInclination), x) + nodeLongitude
-        let age = normalized(moonEclipticLongitude - sunLongitude) * 180 / Double.pi
+        let age = Astronomer(time: time).moonAge() * 180 / Double.pi
         return age > 180 ? age - 360 : age
     }
 

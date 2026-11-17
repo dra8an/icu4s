@@ -28,6 +28,10 @@ SHAPES = {
 }
 
 
+YEAR_NAMES_PATH = [("cyclicNameSets", None), ("cyclicNameSet", "years"), ("cyclicNameContext", "format"), ("cyclicNameWidth", "abbreviated")]
+LEAVES = {"eras": "era", "cyclicNameSets": "cyclicName", "monthPatterns": "monthPattern"}
+
+
 def all_sets():
     """Every set, with its path below a calendar element: a list of (element, type)."""
     for kind, (context_element, width_element, _) in SHAPES.items():
@@ -38,12 +42,22 @@ def all_sets():
                 yield tables.set_id(kind, context, width), [(kind, None), (context_element, context), (width_element, width)]
     for width, element in ERA_ELEMENTS.items():
         yield tables.set_id("eras", "format", width), [("eras", None), (element, None)]
+    # The Chinese calendar: the names of the years of a cycle (ICU4C has only this width), the patterns of a leap month.
+    yield tables.YEAR_NAMES_SET, YEAR_NAMES_PATH
+    for (context, width), a_set in tables.LEAP_PATTERN_SETS.items():
+        yield a_set, [("monthPatterns", None), ("monthPatternContext", context), ("monthPatternWidth", width)]
 
 
 def set_of_path(path):
     """The reverse of all_sets: a path below a calendar gives the set."""
     if path[0][0] == "eras":
         return tables.set_id("eras", "format", ERA_WIDTHS[path[1][0]])
+    if path[0][0] == "cyclicNameSets":
+        if path != YEAR_NAMES_PATH:
+            sys.exit("an alias to cyclic names that the table does not have: %s" % path)
+        return tables.YEAR_NAMES_SET
+    if path[0][0] == "monthPatterns":
+        return tables.LEAP_PATTERN_SETS[(path[1][1], path[2][1])]
     return tables.set_id(path[0][0], path[1][1], path[2][1])
 
 
@@ -62,6 +76,10 @@ def item_of(kind, element, skipped):
         return int(value) - 1
     if kind == "eras":
         return int(value)
+    if kind == "cyclicNameSets":
+        return int(value) - 1
+    if kind == "monthPatterns":
+        return 0 if value == "leap" else None
     if value not in DAY_PERIODS:
         skipped["other day period"] += 1
         return None
@@ -74,7 +92,7 @@ def read_calendar(calendar, entries, skipped):
     for a_set, path in all_sets():
         kind = path[0][0]
         xpath = "/".join(step if value is None else "%s[@type='%s']" % (step, value) for step, value in path)
-        leaf = "era" if kind == "eras" else SHAPES[kind][2]
+        leaf = LEAVES[kind] if kind in LEAVES else SHAPES[kind][2]
         for element in calendar.findall("./%s/%s" % (xpath, leaf)):
             if cldr.usable(element, skipped):
                 item = item_of(kind, element, skipped)

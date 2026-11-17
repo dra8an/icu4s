@@ -17,6 +17,7 @@ extension ICUDateFields {
                   millisecond: Int(c.millisecond), offset: Int(c.offset), relatedYear: Int(c.relatedYear),
                   monthName: c.monthName < 0 ? nil : Int(c.monthName), daysInYear: Int(c.daysInYear), daysInPreviousYear: Int(c.daysInPreviousYear),
                   weekRule: c.firstWeekday < 0 ? nil : (Int(c.firstWeekday), Int(c.minimalDays)))
+        isLeapMonth = c.leapMonth != 0
     }
 
     var c: icu4s_date_fields {
@@ -25,7 +26,7 @@ extension ICUDateFields {
                           hour: Int32(hour), minute: Int32(minute), second: Int32(second), millisecond: Int32(millisecond),
                           offset: Int32(offset), relatedYear: Int32(relatedYear), daysInYear: Int32(daysInYear),
                           daysInPreviousYear: Int32(daysInPreviousYear), firstWeekday: Int32(weekRule?.firstWeekday ?? -1),
-                          minimalDays: Int32(weekRule?.minimalDays ?? -1))
+                          minimalDays: Int32(weekRule?.minimalDays ?? -1), leapMonth: isLeapMonth ? 1 : 0)
     }
 }
 

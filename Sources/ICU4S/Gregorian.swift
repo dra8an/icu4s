@@ -26,6 +26,8 @@ public struct ICUDateFields: Sendable {
     /// The name of the month: its item in the names of the months, from 0. nil: the month number less 1.
     /// The Hebrew calendar needs it: its month 7 has another name in a leap year.
     public var monthName: Int?
+    /// A leap month of the Chinese calendar: it has the number of the month before it, and the name with the leap pattern of the locale.
+    public var isLeapMonth = false
     /// The days of the year of the date, and of the year before it: for the week of the year. 0: not known.
     public var daysInYear: Int = 0
     public var daysInPreviousYear: Int = 0

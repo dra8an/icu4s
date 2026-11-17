@@ -121,9 +121,12 @@ func seconds(_ year: Int, _ month: Int, _ day: Int, _ hour: Int = 0, _ minute: I
         let english = try #require(full.dateFormat.formatter(pattern: "G yy yyyy MMMMM LLL d dd D E EEEE EEEEE EEEEEE ccc Q QQQ QQQQ a aaaaa h hh H K k m s SSS SSSSS A 'at' ''", calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: "en"))
         #expect(english.format(secondsSince1970: seconds(2024, 2, 9, 0, 5, 7) + 0.25) == "AD 24 2024 F Feb 9 09 40 Fri Friday F Fr Fri 1 Q1 1st quarter AM a 12 12 0 0 24 5 7 250 25000 307250 at '")
         #expect(english.unsupportedFields.isEmpty)
-        // The name of a year in a cycle (the Chinese calendar) is not yet there.
+        // The name of a year in a cycle: a calendar with no such names has the year, as ICU4C does.
         let cyclic = try #require(full.dateFormat.formatter(pattern: "H U", calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: "en"))
-        #expect(cyclic.unsupportedFields == ["U"] && cyclic.format(secondsSince1970: 0) == "0 ")
+        #expect(cyclic.unsupportedFields.isEmpty && cyclic.format(secondsSince1970: 0) == "0 1970")
+        // A letter with no code: it writes nothing, and the formatter says so.
+        let other = try #require(full.dateFormat.formatter(pattern: "H g", calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: "en"))
+        #expect(other.unsupportedFields == ["g"] && other.format(secondsSince1970: 0) == "0 ")
     }
 
     /// The pattern letters b (noon) and B (the day period of the hour, by the rule of the locale).
@@ -143,8 +146,7 @@ func seconds(_ year: Int, _ month: Int, _ day: Int, _ hour: Int = 0, _ minute: I
         #expect(text("h B", "haw", 15) == "3 PM")
     }
 
-    @Test func calendarsWithNoFieldsYet() {
-        #expect(full.dateFormat.formatter(date: .full, calendarIdentifier: "chinese", among: allCalendars, inLocaleIdentifier: "zh") == nil)
+    @Test func aCalendarThatIsNotThere() {
         #expect(full.dateFormat.formatter(date: .full, calendarIdentifier: "martian", among: allCalendars, inLocaleIdentifier: "ja") == nil)
     }
 
@@ -294,5 +296,51 @@ func seconds(_ year: Int, _ month: Int, _ day: Int, _ hour: Int = 0, _ minute: I
         // The values are those of ICU4C 80.
         #expect(formatter.format(secondsSince1970: seconds(2024, 1, 5)) == "Jumada II 24, 1445 AH")
         #expect(formatter.format(secondsSince1970: seconds(2024, 3, 11)) == "Ramadan 1, 1445 AH")
+    }
+}
+
+@Suite struct ChineseCalendarTests {
+    /// The calendars "chinese" and "dangi": ICU4C 80 for each 30th day from the year 601 to 3010 and for 150 days in
+    /// leap months (the cycle, the year, the month with the leap pattern, the day, the name of the year, the weeks).
+    @Test func againstICU4C() throws {
+        for calendar in ["chinese", "dangi"] {
+            var formatter: ICUDateFormatter?
+            var same = 0, different = 0
+            for line in golden("\(calendar)-days-icu4c.txt") {
+                let fields = line.split(separator: "\t", omittingEmptySubsequences: false)
+                if formatter == nil {
+                    formatter = try #require(full.dateFormat.formatter(pattern: String(fields[2]), calendarIdentifier: calendar, among: allCalendars, inLocaleIdentifier: "en"))
+                }
+                if formatter!.format(secondsSince1970: Double(fields[3])!) == fields[4] { same += 1 } else { different += 1 }
+            }
+            #expect(formatter?.unsupportedFields.isEmpty == true)
+            #expect(same > 3300 && different == 0, "\(calendar): \(same) the same, \(different) different")
+        }
+    }
+
+    /// The values are those of ICU4C 80.
+    @Test func someDates() throws {
+        func text(_ calendar: String, _ locale: String, _ style: ICUDateStyle, _ when: Double) throws -> String {
+            try #require(full.dateFormat.formatter(date: style, calendarIdentifier: calendar, among: allCalendars, inLocaleIdentifier: locale)).format(secondsSince1970: when)
+        }
+        let winter = 1_704_412_800.0, summer = 1_721_000_000.0, leap = 1_680_000_000.0
+        // The related year, the name of the year, the name of the month, the day in Chinese numerals.
+        #expect(try text("chinese", "zh", .full, winter) == "2023癸卯年十一月廿四星期五")
+        #expect(try text("chinese", "zh", .long, summer) == "2024甲辰年六月初九")
+        #expect(try text("chinese", "zh", .short, winter) == "2023/11/24")
+        #expect(try text("chinese", "zh-Hant", .long, winter) == "2023癸卯年冬月廿四")
+        // A leap month: the second month of 2023 came twice.
+        #expect(try text("chinese", "zh", .long, leap) == "2023癸卯年闰二月初七")
+        #expect(try text("chinese", "en", .full, winter) == "Friday, Eleventh Month 24, 2023(gui-mao)")
+        #expect(try text("chinese", "en", .medium, summer) == "Mo6 9, 2024")
+        #expect(try text("chinese", "ja", .full, winter) == "癸卯年十一月二四日金曜日")
+        // The year of the cycle of 60 years.
+        #expect(try text("chinese", "ko", .medium, summer) == "41. 6. 9.")
+        #expect(try text("dangi", "ko", .full, winter) == "계묘년 11월 24일 금요일")
+    }
+
+    @Test func theDaysOfAMonthInChinese() {
+        #expect([1, 10, 11, 20, 21, 29, 30, 31].map { Digits.chineseDay($0)! } == ["初一", "初十", "十一", "二十", "廿一", "廿九", "三十", "卅一"])
+        #expect(Digits.chineseDay(0) == "〇" && Digits.chineseDay(45) == "卌五" && Digits.chineseDay(57) == "五十七" && Digits.chineseDay(100) == nil)
     }
 }

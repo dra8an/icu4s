@@ -15,7 +15,7 @@ struct Digits: Sendable {
         value < 0 ? minusSign + text(-value, minimum: minimum) : text(value, minimum: minimum)
     }
     /// True when this version can write numbers in the system.
-    var isSupported: Bool { digits != nil || ["latn", "roman", "romanlow", "jpanyear", "hebr"].contains(system) }
+    var isSupported: Bool { digits != nil || ["latn", "roman", "romanlow", "jpanyear", "hebr", "hanidays"].contains(system) }
 
     /// A number in Hebrew letters, as the rules of CLDR for "hebr" write it: a geresh after one letter,
     /// gershayim before the last of more letters; 15 and 16 are 9 + 6 and 9 + 7; the last of more letters
@@ -46,6 +46,26 @@ struct Digits: Sendable {
 
     static let latin = Digits(system: "latn", digits: nil)
 
+    /// A day of a month of the Chinese calendar, as the rules of CLDR for "hanidays" write it:
+    /// 初一 to 初十, 十一 to 二十, 廿一 to 廿九, 三十, 卅一. nil above 99: then the digits of ASCII.
+    static func chineseDay(_ value: Int) -> String? {
+        let digits = ["〇", "一", "二", "三", "四", "五", "六", "七", "八", "九"]
+        /// The spelled number of the rules, 1 to 99.
+        func spelled(_ value: Int) -> String {
+            if value < 10 { return digits[value] }
+            return (value < 20 ? "" : digits[value / 10]) + "十" + (value % 10 == 0 ? "" : digits[value % 10])
+        }
+        switch value {
+        case 0: return "〇"
+        case 1...10: return "初" + spelled(value)
+        case 11...20, 30, 40, 50...99: return spelled(value)
+        case 21...29: return "廿" + digits[value - 20]
+        case 31...39: return "卅" + digits[value - 30]
+        case 41...49: return "卌" + digits[value - 40]
+        default: return nil
+        }
+    }
+
     /// A number in roman numerals, as the rules of CLDR for "roman" write it (1 to 3999; else the digits of ASCII).
     static func roman(_ value: Int) -> String? {
         guard value >= 1 && value <= 3999 else { return nil }
@@ -65,6 +85,7 @@ struct Digits: Sendable {
         if system == "hebr", let hebrew = Digits.hebrew(value) { return hebrew }
         // The first year of a Japanese era is written with the sign for "origin".
         if system == "jpanyear", value == 1 { return "元" }
+        if system == "hanidays", let day = Digits.chineseDay(value) { return day }
         var plain = String(value)
         if plain.count < minimum { plain = String(repeating: "0", count: minimum - plain.count) + plain }
         guard let digits else { return plain }

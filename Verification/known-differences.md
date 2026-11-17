@@ -55,7 +55,6 @@ The 2 Gregorian eras of the Japanese calendar are not in this list any more: CLD
 
 | What | Why |
 |---|---|
-| The calendars `chinese` and `dangi` | they need the cyclic names of years and the patterns for leap months in the data. |
 
 ## 4. Not compared
 

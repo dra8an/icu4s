@@ -111,7 +111,7 @@ public struct ICUDateFormatter: Sendable {
     /// The week rule of the locale, for the pattern letters Y, w, W, e and c.
     let weekRule: (firstWeekday: Int, minimalDays: Int)
 
-    static let supported = Set("GyYurMLdDFwWEecQqabBhHKkmsSAzZOXxVv".utf8)
+    static let supported = Set("GyYuUrMLdDFwWEecQqabBhHKkmsSAzZOXxVv".utf8)
 
     /// The week fields of a date, as ICU4C computes them.
     struct Weeks {
@@ -244,7 +244,13 @@ public struct ICUDateFormatter: Sendable {
         let digits = fieldDigits[letter] ?? self.digits
         switch Character(UnicodeScalar(letter)) {
         case "G":
+            // The era of the Chinese calendar is a cycle of 60 years. It has no name: ICU4C writes its number.
+            if names.calendar == "chinese" || names.calendar == "dangi" { return digits.text(fields.era) }
             return names.name(type: 3, .format, width(min(count, 5)), item: fields.era) ?? ""
+        case "U":
+            // The name of the year in its cycle of 60 years. A calendar with no such names: the year, as for "y".
+            if let name = names.name(names.calendarCode << 8 | 40, fields.year - 1) { return name }
+            return text(of: UInt8(ascii: "y"), count, fields)
         case "y":
             // In Hebrew letters, a year of the current thousand is written without the 5000, as ICU4C does.
             if digits.system == "hebr", fields.year > 5000, fields.year < 6000 { return digits.text(fields.year - 5000) }
@@ -256,8 +262,15 @@ public struct ICUDateFormatter: Sendable {
         case "r":
             return digits.signed(fields.relatedYear, minimum: count)
         case "M", "L":
-            if count <= 2 { return digits.text(fields.month, minimum: count) }
-            return names.name(type: 0, letter == UInt8(ascii: "M") ? .format : .standalone, width(min(count, 5)), item: fields.monthName ?? fields.month - 1) ?? ""
+            let standalone = letter == UInt8(ascii: "L")
+            let month = count <= 2 ? digits.text(fields.month, minimum: count)
+                : names.name(type: 0, standalone ? .standalone : .format, width(min(count, 5)), item: fields.monthName ?? fields.month - 1) ?? ""
+            guard fields.isLeapMonth else { return month }
+            // A leap month of the Chinese calendar: the pattern of the locale around the number or the name ("闰{0}", "{0}bis").
+            // The sets: 41 to 43 in a date (wide, abbreviated, narrow), 44 to 46 alone, 47 for a number.
+            let set = count <= 2 ? 47 : (standalone ? 44 : 41) + (count == 3 ? 1 : count == 4 ? 0 : 2)
+            guard let pattern = names.name(names.calendarCode << 8 | set, 0) else { return month }
+            return DatePattern.combine(glue: pattern, date: "", time: month)
         case "d":
             return digits.text(fields.day, minimum: count)
         case "D":
