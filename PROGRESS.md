@@ -102,7 +102,7 @@ A port of ICU4C's number formatter (decision 35). Steps:
 - [x] N4. Compact notation (`compact-short`, `compact-long`): a new kind with the compact patterns. ICU4C: `number_compact.cpp`.
 - [x] N5. Currencies: names and symbols (a new kind, cut by currency), the digits and rounding of each currency (`supplementalData.xml`), the currency patterns and spacing, `unit-width-*`. ICU4C: `number_currencysymbols.cpp`, `ucurr.cpp`.
 - [x] N6. A scale by any factor; the styles and patterns of `DecimalFormat` (`number_mapper.cpp`): decimal, percent, scientific, currency, a pattern as text, padding (decision 42).
-- [ ] N7. ICU4C's tests: `numbertest_api.cpp`, `numbertest_skeletons.cpp`, `numbertest_decimalquantity.cpp`, `numbertest_patternstring.cpp`, `numberpermutationtest.txt`, `numberformattestspecification.txt`, `numfmtst.cpp`.
+- [x] N7 (the formatting; see `Verification/icu4c-tests.md` for what is open). ICU4C's tests: `numbertest_api.cpp`, `numbertest_skeletons.cpp`, `numbertest_decimalquantity.cpp`, `numbertest_patternstring.cpp`, `numberpermutationtest.txt`, `numberformattestspecification.txt`, `numfmtst.cpp`.
 - 2026-11-17. Number formatting N1 and N2 done. Tests: 102 + 19.
 - 2026-11-17. Number formatting is the module `ICU4SNumbers` (decision 37). The plural rules are done (decision 38): 489,600 categories the same as ICU4C. Tests: 106 + 19.
 - 2026-11-17. The day of the month as a name in dates (`ddd`: "Jan 1st", "1er avr."): the same as ICU4C for 31 days in 960 identifiers and 3 calendars; `TestDayNames` of `dtfmttst.cpp` ported. Tests: 107 + 19.
@@ -116,3 +116,4 @@ A port of ICU4C's number formatter (decision 35). Steps:
 - 2026-11-17. `numberformattestspecification.txt`: 378 formatting cases pass (decision 43: the properties and setters of `DecimalFormat`, internal). Tests: 152 + 19.
 - 2026-11-17. The currency of a region (decision 44): data in root of `currencies`, cut by the regions of the locales, the same as ICU4C; the data-driven test has 381 cases, none not done. Tests: 153 + 19.
 - 2026-11-17. `numfmtst.cpp`: the formatting of 29 tests ported (`ICU4CNumberFormatTests`), all pass. Tests: 182 + 19. N7 is done as far as formatting goes; open in numbers: parsing, ranges, symbols set by code, units (percent in compact notation), the keywords of a locale. Next: units.
+- 2026-11-17. `numbertest_patternstring.cpp` (3 tests) and `numbertest_decimalquantity.cpp` (4 tests) ported. Tests: 189 + 19. Number formatting is done but: parsing, ranges, symbols set by code, the keywords of a locale, percent in compact notation (with units). **Next component: units.**

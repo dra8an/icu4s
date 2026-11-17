@@ -408,3 +408,93 @@ struct DecimalFormatModel {
         for number in numbers { #expect(format.format(number) == formatter.format(number), "\(number)") }
     }
 }
+
+/// numbertest_patternstring.cpp and numbertest_decimalquantity.cpp of ICU4C: the tests of what the library has.
+/// (Not here: writing a pattern, and the storage of ICU4C's DecimalQuantity.)
+@Suite struct ICU4CNumberPartsTests {
+    /// The text of a number with every digit.
+    func plain(_ quantity: DecimalQuantity) -> String { ICU4CNumberDataDrivenTests.plain.format(quantity) }
+
+    // numbertest_patternstring.cpp
+
+    @Test func testExceptionOnInvalid() {
+        for pattern in ["#.#.#", "0#", "0#.", ".#0", "0#.#0", "@0", "0@", "0,", "0,,", "0,,0", "0,,0,", "#,##0E0"] {
+            #expect(NumberPattern(pattern) == nil, "\(pattern)")
+        }
+    }
+
+    /// "0;" is "0": an empty part for negative numbers is no part.
+    @Test func testBug13117() throws {
+        let one = try #require(NumberPattern("0")), other = try #require(NumberPattern("0;"))
+        #expect(other.negative == nil && one.positive.prefix == other.positive.prefix && one.positive.integerNumerals == other.positive.integerNumerals)
+        for number in ["-12.5", "0", "7"] {
+            #expect(full.numberFormat.formatter(pattern: "0", inLocaleIdentifier: "en")?.format(decimal: number)
+                    == full.numberFormat.formatter(pattern: "0;", inLocaleIdentifier: "en")?.format(decimal: number))
+        }
+    }
+
+    @Test func testCurrencyDecimal() {
+        #expect(full.currencyFormat.formatter(pattern: "a0\u{A4}00b", currencyCode: "EUR", inLocaleIdentifier: "und")?.format(3.14) == "a3\u{20AC}14b")
+    }
+
+    // numbertest_decimalquantity.cpp
+
+    @Test func testNickelRounding() {
+        let cases: [(Double, Int, ICURoundingMode, String)] = [
+            (1.000, -2, .halfEven, "1"), (1.001, -2, .halfEven, "1"), (1.010, -2, .halfEven, "1"), (1.020, -2, .halfEven, "1"),
+            (1.024, -2, .halfEven, "1"), (1.025, -2, .halfEven, "1"), (1.025, -2, .halfDown, "1"), (1.025, -2, .halfOdd, "1.05"),
+            (1.025, -2, .halfCeiling, "1.05"), (1.025, -2, .halfFloor, "1"), (1.025, -2, .halfUp, "1.05"), (1.026, -2, .halfEven, "1.05"),
+            (1.030, -2, .halfEven, "1.05"), (1.040, -2, .halfEven, "1.05"), (1.050, -2, .halfEven, "1.05"), (1.060, -2, .halfEven, "1.05"),
+            (1.070, -2, .halfEven, "1.05"), (1.074, -2, .halfEven, "1.05"), (1.075, -2, .halfDown, "1.05"), (1.075, -2, .halfOdd, "1.05"),
+            (1.075, -2, .halfCeiling, "1.1"), (1.075, -2, .halfFloor, "1.05"), (1.075, -2, .halfUp, "1.1"), (1.075, -2, .halfEven, "1.1"),
+            (1.076, -2, .halfEven, "1.1"), (1.080, -2, .halfEven, "1.1"), (1.090, -2, .halfEven, "1.1"), (1.099, -2, .halfEven, "1.1"),
+            (1.999, -2, .halfEven, "2"), (2.25, -1, .halfEven, "2"), (2.25, -1, .halfUp, "2.5"), (2.75, -1, .halfDown, "2.5"),
+            (2.75, -1, .halfOdd, "2.5"), (2.75, -1, .halfCeiling, "3"), (2.75, -1, .halfFloor, "2.5"), (2.75, -1, .halfEven, "3"),
+            (3.00, -1, .ceiling, "3"), (3.25, -1, .ceiling, "3.5"), (3.50, -1, .ceiling, "3.5"), (3.75, -1, .ceiling, "4"),
+            (4.00, -1, .floor, "4"), (4.25, -1, .floor, "4"), (4.50, -1, .floor, "4.5"), (4.75, -1, .floor, "4.5"),
+            (5.00, -1, .up, "5"), (5.25, -1, .up, "5.5"), (5.50, -1, .up, "5.5"), (5.75, -1, .up, "6"),
+            (6.00, -1, .down, "6"), (6.25, -1, .down, "6"), (6.50, -1, .down, "6.5"), (6.75, -1, .down, "6.5"),
+            (999999999999999.8, -1, .halfEven, "1000000000000000"),
+        ]
+        for (input, magnitude, mode, expected) in cases {
+            var quantity = DecimalQuantity(input)
+            quantity.round(toMagnitude: magnitude, mode, nickel: true)
+            #expect(plain(quantity) == expected, "\(input) \(magnitude) \(mode)")
+        }
+    }
+
+    @Test func testHardDoubleConversion() {
+        for (input, expected) in [(512.0000000000017, "512.0000000000017"), (4095.9999999999977, "4095.9999999999977"), (4095.999999999998, "4095.999999999998"),
+                                  (4095.9999999999986, "4095.9999999999986"), (4095.999999999999, "4095.999999999999"), (4095.9999999999995, "4095.9999999999995"),
+                                  (4096.000000000001, "4096.000000000001"), (4096.000000000002, "4096.000000000002"), (4096.000000000003, "4096.000000000003"),
+                                  (4096.000000000004, "4096.000000000004"), (4096.000000000005, "4096.000000000005"), (4096.0000000000055, "4096.0000000000055"),
+                                  (4096.000000000006, "4096.000000000006"), (4096.000000000007, "4096.000000000007")] {
+            #expect(plain(DecimalQuantity(input)) == expected)
+        }
+    }
+
+    @Test func testToDouble() {
+        for (input, expected) in [("0", 0.0), ("514.23", 514.23), ("-3.142E-271", -3.142e-271)] {
+            #expect(DecimalQuantity(decimal: input)?.doubleValue == expected, "\(input)")
+        }
+    }
+
+    /// The texts of testScientificAndCompactSuppressedExponent, in French of France.
+    @Test func testScientificAndCompactSuppressedExponent() throws {
+        let cases: [(String, Double, String)] = [
+            ("", 123456789, "123\u{202F}456\u{202F}789"), ("compact-long", 123456789, "123 millions"), ("compact-short", 123456789, "123\u{A0}M"), ("scientific", 123456789, "1,234568E8"),
+            ("", 1234567, "1\u{202F}234\u{202F}567"), ("compact-long", 1234567, "1,2 million"), ("compact-short", 1234567, "1,2\u{A0}M"), ("scientific", 1234567, "1,234567E6"),
+            ("", 123456, "123\u{202F}456"), ("compact-long", 123456, "123 mille"), ("compact-short", 123456, "123\u{A0}k"), ("scientific", 123456, "1,23456E5"),
+            ("", 123, "123"), ("compact-long", 123, "123"), ("compact-short", 123, "123"), ("scientific", 123, "1,23E2"),
+            ("", 1.2, "1,2"), ("compact-long", 1.2, "1,2"), ("compact-short", 1.2, "1,2"), ("scientific", 1.2, "1,2E0"),
+            ("", 0.12, "0,12"), ("compact-long", 0.12, "0,12"), ("compact-short", 0.12, "0,12"), ("scientific", 0.12, "1,2E-1"),
+            ("", 0.012, "0,012"), ("compact-long", 0.012, "0,012"), ("compact-short", 0.012, "0,012"), ("scientific", 0.012, "1,2E-2"),
+            ("", 999.9, "999,9"), ("compact-long", 999.9, "mille"), ("compact-short", 999.9, "1\u{A0}k"), ("scientific", 999.9, "9,999E2"),
+            ("", 1000.0, "1\u{202F}000"), ("compact-long", 1000.0, "mille"), ("compact-short", 1000.0, "1\u{A0}k"), ("scientific", 1000.0, "1E3"),
+        ]
+        for (skeleton, input, expected) in cases {
+            let formatter = try #require(numberFormatter(skeleton: skeleton, locale: "fr-FR"), "\(skeleton)")
+            #expect(formatter.format(input) == expected, "\(skeleton) \(input)")
+        }
+    }
+}
