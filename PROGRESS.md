@@ -117,3 +117,13 @@ A port of ICU4C's number formatter (decision 35). Steps:
 - 2026-11-17. The currency of a region (decision 44): data in root of `currencies`, cut by the regions of the locales, the same as ICU4C; the data-driven test has 381 cases, none not done. Tests: 153 + 19.
 - 2026-11-17. `numfmtst.cpp`: the formatting of 29 tests ported (`ICU4CNumberFormatTests`), all pass. Tests: 182 + 19. N7 is done as far as formatting goes; open in numbers: parsing, ranges, symbols set by code, units (percent in compact notation), the keywords of a locale. Next: units.
 - 2026-11-17. `numbertest_patternstring.cpp` (3 tests) and `numbertest_decimalquantity.cpp` (4 tests) ported. Tests: 189 + 19. Number formatting is done but: parsing, ranges, symbols set by code, the keywords of a locale, percent in compact notation (with units). **Next component: units.**
+
+## Units (plan of 2026-11-17)
+
+What ICU4C has: `number_longnames.cpp` (the patterns of a unit and of compound units), `measunit_extra.cpp` (unit identifiers: `meter-per-second`, `square-kilometer`), `units_*.cpp` and `number_usageprefs.cpp` (conversion, and the unit that a region prefers for a usage), `measfmt.cpp` (the older `MeasureFormat`). Data: `units` of each locale in CLDR (long, short, narrow; plural forms; grammatical cases and gender for compound units), `units.xml` (conversion, preferences), `grammaticalFeatures.xml`.
+
+- [ ] U1. Data: a new kind `units` (number 10). For a unit, a width and a plural form: the pattern; the display name; the "per" pattern; gender. For compound units: the patterns `per`, `times`, `power2`, `power3`, and the prefixes (`kilo{0}`). The cases of a language (for the parts of a compound unit). Cut by locale and by unit (a unit is a value that the code names, as a currency).
+- [ ] U2. A new product `ICU4SUnits` (it uses `ICU4SNumbers`): a number with a unit that CLDR has ("5 meters", "5 m", "5m"), 3 widths; percent and permille as units (in compact notation, with their names). Oracle: every unit of CLDR × 3 widths × numbers × 960 identifiers.
+- [ ] U3. Compound units that CLDR does not have as one unit (`meter-per-second-squared` by rule; `per`, `times`, powers, prefixes), as `LongNameHandler::forArbitraryUnit`; unit identifiers as `measunit_extra.cpp`; the skeleton stems `measure-unit/`, `per-measure-unit/`, `unit/`.
+- [ ] U4. Mixed units ("5 ft, 3 in"; needs list patterns); conversion; the unit of a region for a usage (`usage-road`).
+- [ ] U5. ICU4C's tests: the unit tests of `numbertest_api.cpp` (256 numbers wait for this), `measfmttest.cpp`, `units_test.cpp`, `units_data_test.cpp`, `units_router_test.cpp`, `numbertest_skeletons.cpp` (the unit tests).
