@@ -72,6 +72,8 @@ Every unit of CLDR (238) in 3 widths with 14 numbers, and the names of the units
 
 Compound units that CLDR does not have as one unit ("square-kilometer-per-hour"), old names of units and texts that are no units: 40 identifiers in 3 widths with 14 numbers for the 960 identifiers, 1,612,800 texts. The same but 980 in `sr-Cyrl-ME` (as above). Not compared: the name of a compound unit (ICU4C gives an empty name, the library gives none).
 
+Mixed units and the unit of a region for a usage: 38 number skeletons with 13 numbers for the 960 identifiers, 474,240 texts. The same but 143 in `sr-Cyrl-ME` (as above).
+
 ## 3. Not yet done
 
 | What | Why |

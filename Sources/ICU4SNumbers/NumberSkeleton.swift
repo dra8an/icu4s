@@ -102,6 +102,10 @@ extension ICUNumberOptions {
             }
             perUnit = stemOptions[0]
             return "per-unit"
+        case "usage":
+            guard stemOptions.count == 1, !stemOptions[0].isEmpty else { return nil }
+            usage = stemOptions[0]
+            return "usage"
         case "unit":
             // A unit as CLDR names it: "meter", "meter-per-second".
             guard stemOptions.count == 1, !stemOptions[0].isEmpty,

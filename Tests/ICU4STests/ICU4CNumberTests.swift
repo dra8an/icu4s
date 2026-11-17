@@ -15,7 +15,11 @@ func numberFormatter(skeleton: String, locale: String) -> ICUNumberFormatter? {
     var isCompact = false
     if case .compact = options.notation { isCompact = true }
     let formatter: ICUNumberFormatter
-    if options.isUnitOfMeasure {
+    var isMixed = false
+    if case .measure(let name) = options.unit { isMixed = name.contains("-and-") }
+    if options.usage != nil || isMixed {
+        formatter = full.convertedUnitFormat.formatter(unitIdentifier: nil, options, inLocaleIdentifier: locale)
+    } else if options.isUnitOfMeasure {
         formatter = isCompact ? full.compactUnitFormat.formatter(unitIdentifier: nil, options, inLocaleIdentifier: locale)
             : full.unitFormat.formatter(unitIdentifier: nil, options, inLocaleIdentifier: locale)
     } else if case .currency = options.unit {
@@ -102,9 +106,13 @@ func numberFormatter(skeleton: String, locale: String) -> ICUNumberFormatter? {
     /// The formatting part of the tests of field positions.
     @Test func fieldPositionCases() { check("fieldPositionCoverage", done: 7); check("fieldPositionLogic", done: 1) }
     @Test func locale() { check("locale", done: 2) }
-    // The tests of units of measure. Not done yet: mixed units ("5 ft, 3 in"), and the unit of a region for a usage.
-    @Test func unitMeasure() { check("unitMeasure", done: 50, notDone: 7) }
+    // The tests of units of measure.
+    @Test func unitMeasure() { check("unitMeasure", done: 57) }
     @Test func unitCompoundMeasure() { check("unitCompoundMeasure", done: 66) }
     @Test func unitArbitraryMeasureUnits() { check("unitArbitraryMeasureUnits", done: 15) }
-    @Test func unitUsage() { check("unitUsage", done: 0, notDone: 76); check("unitUsageSkeletons", done: 0, notDone: 9) }
+    @Test func unitUsage() {
+        check("unitUsage", done: 76)
+        // Not done: 4 cases with a usage in compact notation.
+        check("unitUsageSkeletons", done: 5, notDone: 4)
+    }
 }

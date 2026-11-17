@@ -12,6 +12,13 @@ A key is 32 bits: unit (16 bits), width (2 bits), case (5 bits), gender (3 bits)
                   form 0 the case of the 2 parts of "a per b", form 1 the plural form of the 2 parts of "a times b",
                   form 2 the case of the 2 parts of "a times b", form 3 the case of the 2 parts of a power.
                   The text is the 2 values with a comma: "compound,accusative" ("compound": as the whole unit).
+                6 the patterns that join the parts of a mixed unit ("5 ft, 3 in"): the list patterns of CLDR of the
+                  types unit (width 0), unit-short (width 1), unit-narrow (width 2), and the standard list
+                  pattern (width 3). Form 0 for 2 parts ("{0}, {1}"), 1 for the start of a list, 2 for its
+                  middle, 3 for its end. Root says: what the types unit and unit-narrow do not have is in
+                  unit-short, and what that does not have is in the standard pattern; the library looks there.
+                7 the region of a locale with no region in its identifier ("US" for "en"), from the likely subtags
+                  of CLDR: width 0, form 0. The unit that a number is written in for a usage is by region.
                 8 and up: a prefix ("kilo{0}"), form 0: 8 + its place in PREFIXES
                 64 and up: a unit: see unit_number() of tables.py. The number is made from the letters of the
                   unit ("meter", "kilometer-per-hour"), without its category ("length-").
@@ -49,6 +56,10 @@ WIDTHS = {"long": 0, "short": 1, "narrow": 2}
 PLURALS = {"zero": 0, "one": 1, "two": 2, "few": 3, "many": 4, "other": 5}
 NAME, PER, GENDER, IDENTIFIER, SAME_AS, SIMPLE, OLD_NAME = 6, 7, 8, 9, 10, 11, 12
 DERIVATIONS = 5
+LISTS = 6
+REGION = 7
+LIST_TYPES = {"unit": 0, "unit-short": 1, "unit-narrow": 2, None: 3}
+LIST_PARTS = {"2": 0, "start": 1, "middle": 2, "end": 3}
 RULES = [("case", "per"), ("plural", "times"), ("case", "times"), ("case", "power")]
 NO_COUNT = 15       # only inside the build
 COMPOUND = {"per": 1, "times": 2, "power2": 3, "power3": 4}
@@ -65,6 +76,7 @@ class Units:
         self.units = {}     # number -> the unit with its category
         self.names = {}     # number -> the name that has it
         self.root = {}      # what root has from the supplemental data
+        self.cldr_folder = cldr_folder
         units = ElementTree.parse(os.path.join(cldr_folder, "supplemental", "units.xml")).getroot()
         # The simple units, in the order of ICU4C: by name, and the kilogram is not one of them (the gram is).
         quantities = [element.get("baseUnit") for element in units.iter("unitQuantity")]
@@ -128,6 +140,19 @@ class Units:
                 sys.exit("%s: a unit pattern with the %s %s" % (locale, what, value))
             return 1 + mapping[value]
 
+        for pattern in root.findall("./listPatterns/listPattern"):
+            if pattern.get("type") not in LIST_TYPES:
+                continue
+            if pattern.find("alias") is not None:
+                # Root: unit and unit-narrow are unit-short, unit-short is the standard pattern. In the code of the library.
+                expected = {"unit": "../listPattern[@type='unit-short']", "unit-narrow": "../listPattern[@type='unit-short']",
+                            "unit-short": "../listPattern"}
+                if locale != "und" or pattern.find("alias").get("path") != expected.get(pattern.get("type")):
+                    sys.exit("%s: an alias of list patterns that the reader does not know" % locale)
+                continue
+            for part in pattern.findall("listPatternPart"):
+                if part.get("type") in LIST_PARTS and cldr.usable(part, self.skipped):
+                    entries[key(LISTS, LIST_TYPES[pattern.get("type")], LIST_PARTS[part.get("type")])] = part.text or ""
         for length in root.findall("./units/unitLength"):
             width = WIDTHS[length.get("type")]
             alias = length.find("alias")
@@ -287,6 +312,11 @@ class Units:
         for number, name in self.units.items():
             root[key(number, 1, IDENTIFIER)] = name
         root.update(self.root)
+        # The region of each locale with none in its identifier (also of root: the one that the likely subtags give).
+        regions = cldr.regions_of(self.cldr_folder, locales.parents, root_region=None)
+        for locale in locales.parents:
+            if tables.region_of_identifier(locale) is None:
+                self.own.setdefault(locale, {})[key(REGION, 0, 0)] = regions[locale]
         for locale, rules in self.derivations.items():
             if locale in locales.parents:
                 self.own.setdefault(locale, {}).update(rules)

@@ -44,7 +44,7 @@ es-AR regions: Alemania, Japón, Estados Unidos   [the data is not complete for 
 es-AR date: viernes, 5 de enero de 2024, 10:07:03 a.m. hora estándar de Europa central   [the data is not complete for this locale]
 fr regions: (DE), (JP), (US)   [the data is not complete for this locale, used: und]
 fr date: 2024 M01 5, Fri 10:07:03 GMT+01:00   [the data is not complete for this locale]
-the app: 482536 bytes
+the app: 482680 bytes
 icu-data.manifest.json is what the app needs now.
 exit code: 0
 
@@ -128,7 +128,7 @@ error: Build failed
 -- with the product in the dependencies of the app
 Build complete!
 de date: Freitag, 24. Tevet 5784 AM
-the app: 894392 bytes
+the app: 894536 bytes
 
 == 8. An app that takes a time zone at run time ==
 -- with no list of zones
@@ -153,7 +153,7 @@ data: in total         320,039 bytes
 Build complete!
 Asia/Tokyo: 18:07 日本標準時
 America/New_York: 04:07 米国東部標準時
-the app: 763512 bytes
+the app: 763656 bytes
 
 == 9. An app that writes amounts of money ==
 -- the code names the currency .eur
@@ -166,7 +166,7 @@ data: in total          51,271 bytes
 Build complete!
 de money: 1.234,50 €
 de number: 1.234,5
-the app: 751768 bytes
+the app: 772328 bytes
 -- the code takes a currency at run time, with no list of currencies
 icu-data: the app takes a currency at run time, and nothing says which currencies to ship.
 Add them to icu-data.json, for example {"keys": {"currency": ["EUR", "USD"]}}, or use "*" for all currencies.
@@ -186,11 +186,11 @@ money: 5,00 CHF
   + kind units
 data: numbers              926 bytes (the full table: 40,043 bytes). Locales with data: de en es es-419 ja sv und.
 data: plurals              454 bytes (the full table: 6,742 bytes). Locales with data: de en es sv und.
-data: units              1,544 bytes (the full table: 3,102,888 bytes). Locales with data: de en es es-MX ja sv und. Units: kilometer-per-hour meter.
-data: in total          52,456 bytes
+data: units              1,565 bytes (the full table: 3,120,185 bytes). Locales with data: de en es es-MX ja sv und. Units: kilometer-per-hour meter.
+data: in total          52,477 bytes
 Build complete!
 de unit: 120 km/h, 1,5 Meter
-the app: 793016 bytes
+the app: 1017624 bytes
 -- the code takes a unit at run time, with no list of units
 icu-data: the app takes a unit of measure at run time, and nothing says which units to ship.
 Add them to icu-data.json, for example {"keys": {"unit": ["meter", "kilometer-per-hour"]}}, or use "*" for all units.
@@ -198,8 +198,8 @@ exit code: 1
 -- with a list in the configuration: liter and celsius
   + unit celsius (kind units)
   + unit liter (kind units)
-data: units              2,863 bytes (the full table: 3,102,888 bytes). Locales with data: de en es es-MX ja sv und. Units: celsius kilometer-per-hour liter meter.
-data: in total          53,775 bytes
+data: units              2,928 bytes (the full table: 3,120,185 bytes). Locales with data: de en es es-MX ja sv und. Units: celsius kilometer-per-hour liter meter.
+data: in total          53,840 bytes
 Build complete!
 unit: 5 °C
 unit: 5

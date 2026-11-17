@@ -187,7 +187,7 @@ public struct Table: Equatable, Sendable {
     /// What belongs to no unit (the patterns that make a compound unit: "per", square, "kilo") stays only when
     /// a unit that is asked for is not a unit of the table: then it is a compound unit.
     /// `conversion`: the data set has the kind units/conversion; then the list of the simple units stays, for
-    /// reading the units of a conversion.
+    /// reading the units of a conversion, and the list patterns of mixed units and the regions of the locales.
     public func cutUnits(_ asked: [String], conversion: Bool = false) -> Table {
         let known = Set(units.map { Registry.unitNumber(String($0.split(separator: "-", maxSplits: 1).last!)) })
         var numbers: Set<Int> = []
@@ -213,7 +213,8 @@ public struct Table: Equatable, Sendable {
         var result = Table(kind: kind)
         for (locale, own) in entries {
             let left = own.filter { key, _ in
-                (!compounds.isEmpty && key >> 16 < 64) || ((!compounds.isEmpty || conversion) && (key & 0xFFFF == simpleKey || key & 0xFFFF == oldNameKey))
+                (!compounds.isEmpty && key >> 16 < 64) || (conversion && (key >> 16 == 6 || key >> 16 == 7))
+                    || ((!compounds.isEmpty || conversion) && (key & 0xFFFF == simpleKey || key & 0xFFFF == oldNameKey))
                     || numbers.contains(key >> 16)
             }
             if !left.isEmpty { result.entries[locale] = left }

@@ -1042,7 +1042,7 @@
   }
  },
  {
-  "crc": 4119238518,
+  "crc": 1012895291,
   "helpers": 144,
   "list": 1556,
   "locales": 149,
@@ -1089,11 +1089,11 @@
   "tables": {
    "numbers": 750,
    "plurals": 613,
-   "units": 12656
+   "units": 12969
   }
  },
  {
-  "crc": 3647507423,
+  "crc": 2898650005,
   "helpers": 45,
   "list": 508,
   "locales": 48,
@@ -1129,11 +1129,11 @@
   "tables": {
    "numbers": 604,
    "plurals": 196,
-   "units": 59112
+   "units": 59247
   }
  },
  {
-  "crc": 779698002,
+  "crc": 3861194789,
   "helpers": 0,
   "list": 9628,
   "locales": 960,
@@ -1183,7 +1183,7 @@
   "tables": {
    "numbers": 743,
    "plurals": 363,
-   "units": 5427,
+   "units": 5678,
    "units/conversion": 25329
   }
  },

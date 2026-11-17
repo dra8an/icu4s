@@ -260,9 +260,10 @@ extension MeasureUnit {
         return result
     }
 
-    /// Each simple unit of a mixed unit as a unit of its own.
+    /// Each simple unit of a mixed unit as a unit of its own. A unit that is not mixed is one unit.
     var individualUnits: [MeasureUnit] {
-        singles.map { single in
+        if !isMixed { return [self] }
+        return singles.map { single in
             var unit = MeasureUnit()
             unit.append(single)
             if single.dimensionality < 0 { unit.isCompound = true }
@@ -272,7 +273,7 @@ extension MeasureUnit {
 }
 
 /// The conversion of one unit to another (UnitsConverter of ICU4C).
-struct UnitsConverter {
+struct UnitsConverter: Sendable {
     var factorNumerator = 1.0
     var factorDenominator = 1.0
     var sourceOffset = 0.0
@@ -399,7 +400,7 @@ struct UnitsConverter {
 
 /// The conversion of a number of one unit to a mixed unit: 5.25 feet to 5 feet and 3 inches
 /// (ComplexUnitsConverter of ICU4C).
-struct ComplexUnitsConverter {
+struct ComplexUnitsConverter: Sendable {
     /// The units from the largest to the smallest, each with its place in the mixed unit.
     var units: [(unit: MeasureUnit, index: Int)] = []
     var converters: [UnitsConverter] = []

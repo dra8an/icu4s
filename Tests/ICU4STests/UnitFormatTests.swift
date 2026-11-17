@@ -101,6 +101,47 @@ import ICU4STestSupport
         #expect(different == [] && same == 10_080)
     }
 
+    @Test func mixedUnits() {
+        let units = full.convertedUnitFormat
+        // The number is of the largest part.
+        #expect(units.formatter(unitIdentifier: "foot-and-inch", inLocaleIdentifier: "en").format(5.25) == "5 ft, 3 in")
+        var long = ICUNumberOptions()
+        long.currencyWidth = .fullName
+        #expect(units.formatter(unitIdentifier: "foot-and-inch", long, inLocaleIdentifier: "en").format(1.5) == "1 foot, 6 inches")
+        #expect(units.formatter(unitIdentifier: "hour-and-minute-and-second", long, inLocaleIdentifier: "de").format(2.75) == "2 Stunden, 45 Minuten und 0 Sekunden")
+        // Only the first number has the sign.
+        #expect(units.formatter(unitIdentifier: "foot-and-inch", inLocaleIdentifier: "en").format(-3.5) == "-3 ft, 6 in")
+        // The formatter of plain units has no conversion: it says so.
+        #expect(full.unitFormat.formatter(unitIdentifier: "foot-and-inch", inLocaleIdentifier: "en").missing == ["the unit foot-and-inch"])
+    }
+
+    @Test func theUnitOfARegionForAUsage() {
+        let units = full.convertedUnitFormat
+        func road(_ meters: Double, _ locale: String) -> String { units.formatter(unitIdentifier: "meter", usage: "road", inLocaleIdentifier: locale).format(meters) }
+        #expect(road(300, "en") == "1,000 ft" && road(300, "en-GB") == "350 yd" && road(300, "de") == "300 m" && road(98765.4321, "en") == "61 mi")
+        // The height of a person: feet and inches in the United States, centimeters in Germany.
+        func height(_ meters: Double, _ locale: String) -> String { units.formatter(unitIdentifier: "meter", usage: "person-height", inLocaleIdentifier: locale).format(meters) }
+        #expect(height(1.5, "en") == "4 ft, 11 in" && height(1.5, "de") == "150 cm")
+        // A usage that CLDR does not have is the usage "default".
+        #expect(units.formatter(unitIdentifier: "meter", usage: "nonsense", inLocaleIdentifier: "de").format(1234.5) == "1,2 km")
+        // A unit with no preferences for its quantity: the formatter says so.
+        #expect(!units.formatter(unitIdentifier: "no-such-unit", usage: "road", inLocaleIdentifier: "en").missing.isEmpty)
+    }
+
+    /// ICU4C 80: 38 skeletons with a mixed unit or a usage, 13 numbers, 10 locales with different regions.
+    @Test func mixedUnitsAndUsageAgainstICU4C() throws {
+        var formatters: [String: ICUNumberFormatter?] = [:]
+        var same = 0, different: [String] = []
+        for line in golden("unit-skeletons-icu4c.txt") {
+            let fields = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
+            let key = fields[0] + "\t" + fields[1]
+            if formatters[key] == nil { formatters[key] = .some(numberFormatter(skeleton: fields[1], locale: fields[0])) }
+            let text = formatters[key]!.flatMap { $0.format(decimal: fields[2]) } ?? "ERROR"
+            if text == fields[3] { same += 1 } else if different.count < 5 { different.append("\(line): \(text)") }
+        }
+        #expect(different == [] && same == 4_940)
+    }
+
     /// The number of a unit in a key is the same in the library and in the tool.
     @Test func theNumberOfAUnit() {
         for name in ["meter", "kilometer-per-hour", "liter-per-100-kilometer"] { #expect(UnitData.number(name) == Registry.unitNumber(name)) }

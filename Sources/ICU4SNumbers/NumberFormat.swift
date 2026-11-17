@@ -66,6 +66,9 @@ public struct ICUNumberOptions: Sendable {
 
     /// With a unit of measure: the unit that it is divided by ("second" for meters per second).
     public var perUnit: String?
+    /// With a unit of measure: what the number is for ("road", "person-height"). The number is converted to the unit
+    /// that the region of the locale prefers for it. Only a formatter of `ICUConvertedUnitFormat` has the data for it.
+    public var usage: String?
 
     /// How a currency is written. The names are those of ICU4C's unit width.
     public enum CurrencyWidth: Sendable {
@@ -171,6 +174,13 @@ public struct ICUNumberFormatter: Sendable {
     public package(set) var missing: [String]
     /// For a unit of measure: the pattern for each plural form ("{0} meters"), from the product ICU4SUnits.
     package var unitPatterns: [String?]?
+    /// For a unit that is converted before it is written (a mixed unit, the unit of a region for a usage), from the
+    /// product ICU4SUnits: it takes the number, and gives the number to write, the pattern of the unit or units
+    /// around it ("5 ft, {0} in"), and a precision when the unit has one of its own.
+    package var unitConversion: (@Sendable (Double, ICUNumberFormatter) -> (value: Double, pattern: String?, precision: ICUNumberPrecision?))?
+    /// The pattern around the number, and the precision, that a conversion gave for one number.
+    var convertedPattern: String?
+    var convertedPrecision: ICUNumberPrecision?
 
     package init(numbers: NumbersTable, locale: String, options given: ICUNumberOptions, compact compactTable: TableReader? = nil, plurals: TableReader? = nil,
                  currencies: TableReader? = nil) {
@@ -296,8 +306,8 @@ public struct ICUNumberFormatter: Sendable {
         func displayFraction(_ min: Int) -> Int { min == 0 ? Int.max : -min }
         func displaySignificant(_ min: Int) -> Int { (value.isZeroish ? 0 : value.magnitude) - min + 1 }
         var minFraction = 0
-        var precision = options.precision ?? .fraction(min: 0, max: 6)
-        if options.precision == nil {
+        var precision = convertedPrecision ?? options.precision ?? .fraction(min: 0, max: 6)
+        if options.precision == nil && convertedPrecision == nil {
             if compact != nil {
                 precision = .fractionAndSignificant(minFraction: 0, maxFraction: 0, minSignificant: 1, maxSignificant: 2, relaxed: true, retainTrailingZeros: true)
             } else if currency != nil {
@@ -352,7 +362,40 @@ public struct ICUNumberFormatter: Sendable {
 
     // ------------------------------------------------------------ the text
 
+    /// A number as the formatter rounds it, for a conversion that needs it before the number is written.
+    package func rounded(_ value: Double, precision: ICUNumberPrecision?) -> Double {
+        var copy = self
+        copy.convertedPrecision = precision
+        var quantity = DecimalQuantity(value)
+        copy.round(&quantity)
+        return quantity.doubleValue
+    }
+
+    /// The plural form of a number as the formatter rounds it; "other" for a number that is not finite.
+    package func pluralCategory(ofRounded value: Double, precision: ICUNumberPrecision?) -> ICUPluralCategory {
+        if value.isNaN || value.isInfinite { return .other }
+        var copy = self
+        copy.convertedPrecision = precision
+        var quantity = DecimalQuantity(value)
+        copy.round(&quantity)
+        return pluralRules?.category(quantity.pluralOperands()) ?? .other
+    }
+
+    /// The plural form of a whole number.
+    package func pluralCategory(of value: Int) -> ICUPluralCategory {
+        pluralRules?.category(DecimalQuantity(value).pluralOperands()) ?? .other
+    }
+
     func format(_ input: DecimalQuantity) -> String {
+        if let unitConversion {
+            let converted = unitConversion(input.doubleValue, self)
+            var plain = self
+            plain.unitConversion = nil
+            plain.unitPatterns = nil
+            plain.convertedPattern = converted.pattern
+            plain.convertedPrecision = converted.precision
+            return plain.format(DecimalQuantity(converted.value))
+        }
         var value = input
         if !value.isNaN && !value.isInfinite {
             value.adjustMagnitude(options.scalePowerOfTen)
@@ -501,6 +544,7 @@ public struct ICUNumberFormatter: Sendable {
             let category = value.isNaN || value.isInfinite ? .other : pluralRules?.category(operands) ?? .other
             joining = currency.unitPattern(category).map { $0.replacing("{1}", with: currency.name(category)) }
         }
+        if let convertedPattern { joining = convertedPattern }
         // The pattern of a unit of measure for the plural form of the number: "{0} meters".
         if let unitPatterns {
             let operands = nameOperands ?? value.pluralOperands()

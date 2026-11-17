@@ -193,6 +193,12 @@ echo "== compound units: $(wc -l < Verification/compound-units.txt | tr -d ' ') 
 $VERIFY units Verification/compound-units.txt Verification/unit-numbers.txt < $W/locales.txt | grep -v "	name	" > $W/cunits-swift.txt
 DYLD_LIBRARY_PATH=$ICU/lib $W/icu_units Verification/compound-units.txt Verification/unit-numbers.txt < $W/locales.txt | grep -v "	name	" > $W/cunits-icu.txt
 python3 -I -B Verification/compare_lines.py $W/cunits-swift.txt $W/cunits-icu.txt | head -2 | cut -c1-300
+# Mixed units ("5 ft, 3 in") and the unit of a region for a usage, as number skeletons.
+echo
+echo "== mixed units and usage: $(wc -l < Verification/unit-skeletons.txt | tr -d ' ') skeletons, $(wc -l < Verification/unit-skeleton-numbers.txt | tr -d ' ') numbers =="
+$VERIFY numbers Verification/unit-skeletons.txt Verification/unit-skeleton-numbers.txt < $W/locales.txt > $W/uskel-swift.txt
+DYLD_LIBRARY_PATH=$ICU/lib $W/icu_numbers Verification/unit-skeletons.txt Verification/unit-skeleton-numbers.txt < $W/locales.txt > $W/uskel-icu.txt
+python3 -I -B Verification/compare_lines.py $W/uskel-swift.txt $W/uskel-icu.txt | head -2 | cut -c1-300
 # The currency of the region of a locale (ucurr_forLocale of ICU4C): every locale, and "und" with each pair of letters as a region.
 echo
 echo "== the currency of the region of a locale =="
@@ -261,6 +267,11 @@ compound_locales = set("en de ru ar fr pl".split())
 lines = [line for line in open(work + "/cunits-icu.txt", encoding="utf-8") if line.split("\t", 1)[0] in compound_locales]
 open("Tests/Golden/compound-units-icu4c.txt", "w", encoding="utf-8").write("".join(lines))
 print("Tests/Golden/compound-units-icu4c.txt: %d lines" % len(lines))
+# Mixed units and usage: 10 locales with different regions.
+usage_locales = set("en en-GB en-CA de fr ja ar hi es-MX und".split())
+lines = [line for line in open(work + "/uskel-icu.txt", encoding="utf-8") if line.split("\t", 1)[0] in usage_locales]
+open("Tests/Golden/unit-skeletons-icu4c.txt", "w", encoding="utf-8").write("".join(lines))
+print("Tests/Golden/unit-skeletons-icu4c.txt: %d lines" % len(lines))
 # The Islamic calendar by the moon: each 20th of the days.
 lines = open(work + "/days-islamic-icu.txt", encoding="utf-8").readlines()[::20]
 open("Tests/Golden/islamic-days-icu4c.txt", "w", encoding="utf-8").write("".join(lines))

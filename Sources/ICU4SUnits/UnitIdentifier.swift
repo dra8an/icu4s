@@ -5,7 +5,7 @@
 import ICU4S
 
 /// A prefix of a unit: kilo is 10 to the power 3, kibi is 1024 to the power 1.
-struct UnitPrefix: Equatable {
+struct UnitPrefix: Equatable, Sendable {
     let name: String
     let base: Int
     let power: Int
@@ -24,7 +24,7 @@ struct UnitPrefix: Equatable {
 
 /// One simple unit with its prefix and its power: "square-kilometer" is meter, kilo, 2. A unit after "per" has a
 /// power below 0.
-struct SingleUnit {
+struct SingleUnit: Sendable {
     var name = ""
     /// The numbers of its quantity and of the unit itself: they give the order of the parts of a compound unit.
     var quantity = 0
@@ -63,7 +63,7 @@ struct SingleUnit {
 }
 
 /// A unit: one simple unit, a compound unit ("meter-per-second"), or a mixed unit ("foot-and-inch").
-struct MeasureUnit {
+struct MeasureUnit: Sendable {
     var singles: [SingleUnit] = []
     /// The number of "per-100-kilometer". 0: none.
     var constantDenominator: UInt64 = 0

@@ -113,11 +113,19 @@ case "numbers":
                 if case .currency = options.unit {
                     return isCompact ? data.compactCurrencyFormat.formatter(currencyCode: nil, options, inLocaleIdentifier: locale) : data.currencyFormat.formatter(currencyCode: nil, options, inLocaleIdentifier: locale)
                 }
+                // A unit of measure: converted for a usage and for a mixed unit ("foot-and-inch").
+                var isMixed = false
+                if case .measure(let name) = options.unit { isMixed = name.contains("-and-") }
+                if options.usage != nil || isMixed { return data.convertedUnitFormat.formatter(unitIdentifier: nil, options, inLocaleIdentifier: locale) }
+                if options.isUnitOfMeasure {
+                    return isCompact ? data.compactUnitFormat.formatter(unitIdentifier: nil, options, inLocaleIdentifier: locale)
+                        : data.unitFormat.formatter(unitIdentifier: nil, options, inLocaleIdentifier: locale)
+                }
                 return isCompact ? data.compactNumberFormat.formatter(options, inLocaleIdentifier: locale) : data.numberFormat.formatter(options, inLocaleIdentifier: locale)
             }
             for number in numbers {
                 var text = "ERROR"
-                if let formatter {
+                if let formatter, formatter.missing.isEmpty || !formatter.options.isUnitOfMeasure {
                     if number.hasPrefix("d:") {
                         let value = number.dropFirst(2)
                         text = formatter.format(value == "NaN" ? Double.nan : value == "Infinity" ? .infinity : value == "-Infinity" ? -.infinity : Double(value)!)

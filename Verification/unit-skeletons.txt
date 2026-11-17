@@ -1,0 +1,38 @@
+unit/foot-and-inch
+unit/foot-and-inch unit-width-full-name
+unit/foot-and-inch unit-width-narrow
+unit/mile-and-foot-and-inch .00
+unit/hour-and-minute-and-second unit-width-full-name
+unit/meter-and-centimeter precision-integer
+unit/inch-and-foot
+unit/kilometer-and-meter .0
+unit/stone-and-pound
+unit/pound-and-ounce unit-width-narrow
+usage/road measure-unit/length-meter
+usage/road measure-unit/length-meter unit-width-full-name
+usage/person-height measure-unit/length-meter
+usage/person-height measure-unit/length-meter unit-width-full-name
+usage/person measure-unit/mass-kilogram
+usage/default measure-unit/length-meter
+usage/default measure-unit/area-square-meter
+usage/default measure-unit/volume-liter .0
+usage/weather measure-unit/temperature-celsius
+usage/weather unit/fahrenheit unit-width-full-name
+usage/vehicle-fuel unit/liter-per-100-kilometer
+usage/vehicle-fuel unit/mile-per-gallon
+usage/wind measure-unit/speed-meter-per-second
+usage/rainfall unit/millimeter
+usage/snowfall unit/centimeter
+usage/media unit/second
+usage/default unit/gram
+usage/default unit/kilometer-per-hour
+usage/road unit/mile @@@
+usage/nonsense unit/meter
+usage/food unit/kilojoule
+usage/floor unit/square-meter
+usage/land unit/square-kilometer
+usage/person-height-child unit/centimeter
+usage/default unit/year
+usage/baro-pressure unit/hectopascal
+usage/visiblty unit/meter
+usage/default unit/watt
