@@ -50,8 +50,12 @@ public struct ICUConverter: Sendable {
     /// UTF-7 that writes the optional signs in base64, as mail headers need it.
     public static let utf7Restricted = ICUConverter("UTF-7,version=1", substitute: [0x3F], to: { UTF7ToUnicode() }, from: { UTF7FromUnicode(version: 1) })
 
+    /// The names of mailboxes in IMAP (RFC 2060): a stricter UTF-7.
+    public static let imapMailboxName = ICUConverter("IMAP-mailbox-name", substitute: [0x3F], to: { IMAPToUnicode() }, from: { IMAPFromUnicode() })
+
     /// The converters that need no data.
-    public static let algorithmic: [ICUConverter] = [.utf8, .cesu8, .latin1, .ascii, .utf16, .utf16BE, .utf16LE, .utf32, .utf32BE, .utf32LE, .utf7, .utf7Restricted]
+    public static let algorithmic: [ICUConverter] = [.utf8, .cesu8, .latin1, .ascii, .utf16, .utf16BE, .utf16LE, .utf32, .utf32BE, .utf32LE, .utf7, .utf7Restricted,
+                                                     .imapMailboxName]
         + javaVariants
 
     /// A converter that needs no data, by ICU4C's name of it. nil: no such converter.

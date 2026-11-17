@@ -214,3 +214,199 @@ struct UTF7FromUnicode: FromUnicodeMachine {
         return nil
     }
 }
+
+// IMAP mailbox names (RFC 2060, 5.1.3; ICU4C: the second half of ucnv_u7.cpp): a stricter UTF-7. Printable ASCII
+// is itself, "&" starts base64 text and "-" ends it, the base64 has "," in the place of "/", and what can be
+// written as itself must not be in base64.
+
+enum IMAP {
+    static let ampersand: UInt8 = 0x26
+
+    /// Printable ASCII.
+    static func isLegal(_ c: UInt16) -> Bool { c >= 0x20 && c <= 0x7E }
+    static func toBase64(_ value: Int) -> UInt8 { value < 63 ? UTF7.toBase64[value] : 0x2C }
+    static func fromBase64(_ b: UInt8) -> Int { b == 0x2C ? 63 : b == 0x2F ? -1 : UTF7.fromBase64[Int(b)] }
+}
+
+/// An IMAP mailbox name to Unicode.
+struct IMAPToUnicode: ToUnicodeMachine {
+    var pending: [UInt8] = []
+    var inDirectMode = true
+    var base64Counter = 0
+    var bits: UInt16 = 0
+
+    mutating func reset() { (pending, inDirectMode, base64Counter, bits) = ([], true, 0, 0) }
+
+    mutating func toUnicode(_ source: [UInt8], _ position: inout Int, flush: Bool, _ out: inout UnicodeOutput) -> ICUConversionError? {
+        var sourceIndex = pending.isEmpty ? position : -1
+        var nextSourceIndex = position
+        var error: ICUConversionError?
+        modes: while true {
+            if inDirectMode {
+                pending = []
+                while position < source.count {
+                    let b = source[position]
+                    position += 1
+                    if !IMAP.isLegal(UInt16(b)) {
+                        pending = [b]
+                        error = .illegalCharacter
+                        break modes
+                    } else if b != IMAP.ampersand {
+                        out.append(UInt16(b), sourceIndex)
+                        sourceIndex += 1
+                    } else {
+                        sourceIndex += 1
+                        nextSourceIndex = sourceIndex
+                        (inDirectMode, pending, bits, base64Counter) = (false, [], 0, -1)
+                        continue modes
+                    }
+                }
+                break modes
+            }
+            while position < source.count {
+                let b = source[position]
+                position += 1
+                pending.append(b)
+                nextSourceIndex += 1
+                if b > 0x7E {
+                    inDirectMode = true
+                    error = .illegalCharacter
+                    break modes
+                }
+                let value = IMAP.fromBase64(b)
+                if value >= 0 {
+                    let six = UInt16(value)
+                    var unit: UInt16?
+                    switch base64Counter {
+                    case -1, 0:
+                        (bits, base64Counter) = (six, 1)
+                    case 1, 3, 4, 6:
+                        bits = bits << 6 | six
+                        base64Counter += 1
+                    case 2: unit = bits << 4 | six >> 2
+                    case 5: unit = bits << 2 | six >> 4
+                    default: unit = bits << 6 | six
+                    }
+                    guard let c = unit else { continue }
+                    // What can be written as itself must not be in base64.
+                    if IMAP.isLegal(c) {
+                        inDirectMode = true
+                        error = .illegalCharacter
+                        break modes
+                    }
+                    out.append(c, sourceIndex)
+                    switch base64Counter {
+                    case 2:
+                        sourceIndex = nextSourceIndex - 1
+                        (pending, bits, base64Counter) = ([b], six & 3, 3)
+                    case 5:
+                        sourceIndex = nextSourceIndex - 1
+                        (pending, bits, base64Counter) = ([b], six & 15, 6)
+                    default:
+                        sourceIndex = nextSourceIndex
+                        (pending, bits, base64Counter) = ([], 0, 0)
+                    }
+                } else if value == -2 {
+                    // The minus sign ends the base64 text. "&-" is an ampersand.
+                    inDirectMode = true
+                    if base64Counter == -1 {
+                        out.append(UInt16(IMAP.ampersand), sourceIndex - 1)
+                    } else if bits != 0 || (base64Counter != 0 && base64Counter != 3 && base64Counter != 6) {
+                        // Bits left over, or more padding than needed.
+                        error = .illegalCharacter
+                        break modes
+                    }
+                    sourceIndex = nextSourceIndex
+                    continue modes
+                } else {
+                    // "&" with something after it that is no base64 and no minus sign: both are the error.
+                    if base64Counter == -1 { pending = [IMAP.ampersand, b] }
+                    inDirectMode = true
+                    error = .illegalCharacter
+                    break modes
+                }
+            }
+            break modes
+        }
+        // A name must not end in base64 text.
+        if error == nil && !inDirectMode && pending.isEmpty && flush && position >= source.count {
+            if base64Counter == -1 { pending = [IMAP.ampersand] }
+            inDirectMode = true
+            error = .truncatedCharacter
+        }
+        return error
+    }
+}
+
+/// Unicode to an IMAP mailbox name. Every unit of UTF-16 can be written, so there are no errors.
+struct IMAPFromUnicode: FromUnicodeMachine {
+    var pending: UInt32 = 0
+    var inDirectMode = true
+    var base64Counter = 0
+    var bits: UInt8 = 0
+
+    mutating func reset() { (pending, inDirectMode, base64Counter, bits) = (0, true, 0, 0) }
+
+    mutating func fromUnicode(_ source: [UInt16], _ position: inout Int, flush: Bool, _ out: inout BytesOutput) -> ICUConversionError? {
+        var sourceIndex = position
+        modes: while true {
+            if inDirectMode {
+                while position < source.count {
+                    let c = source[position]
+                    if IMAP.isLegal(c) && c != UInt16(IMAP.ampersand) {
+                        position += 1
+                        out.append(UInt8(c), sourceIndex)
+                        sourceIndex += 1
+                    } else if c == UInt16(IMAP.ampersand) {
+                        position += 1
+                        out.append(IMAP.ampersand, sourceIndex)
+                        out.append(UTF7.minus, sourceIndex)
+                        sourceIndex += 1
+                    } else {
+                        out.append(IMAP.ampersand, sourceIndex)
+                        (inDirectMode, base64Counter) = (false, 0)
+                        continue modes
+                    }
+                }
+                break modes
+            }
+            while position < source.count {
+                let c = source[position]
+                if IMAP.isLegal(c) {
+                    inDirectMode = true
+                    if base64Counter != 0 { out.append(IMAP.toBase64(Int(bits)), sourceIndex - 1) }
+                    out.append(UTF7.minus, sourceIndex - 1)
+                    continue modes
+                }
+                position += 1
+                let value = Int(c)
+                switch base64Counter {
+                case 0:
+                    out.append(IMAP.toBase64(value >> 10), sourceIndex)
+                    out.append(IMAP.toBase64(value >> 4 & 0x3F), sourceIndex)
+                    (bits, base64Counter) = (UInt8((value & 15) << 2), 1)
+                case 1:
+                    out.append(IMAP.toBase64(Int(bits) | value >> 14), sourceIndex)
+                    out.append(IMAP.toBase64(value >> 8 & 0x3F), sourceIndex)
+                    out.append(IMAP.toBase64(value >> 2 & 0x3F), sourceIndex)
+                    (bits, base64Counter) = (UInt8((value & 3) << 4), 2)
+                default:
+                    out.append(IMAP.toBase64(Int(bits) | value >> 12), sourceIndex)
+                    out.append(IMAP.toBase64(value >> 6 & 0x3F), sourceIndex)
+                    out.append(IMAP.toBase64(value & 0x3F), sourceIndex)
+                    (bits, base64Counter) = (0, 0)
+                }
+                sourceIndex += 1
+            }
+            break modes
+        }
+        if flush && position >= source.count {
+            if !inDirectMode {
+                if base64Counter != 0 { out.append(IMAP.toBase64(Int(bits)), sourceIndex - 1) }
+                out.append(UTF7.minus, sourceIndex - 1)
+            }
+            (inDirectMode, base64Counter, bits) = (true, 0, 0)
+        }
+        return nil
+    }
+}

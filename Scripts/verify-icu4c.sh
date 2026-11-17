@@ -38,6 +38,7 @@ c++ -std=c++17 -O2 -o $W/icu_patterns Verification/oracle/icu_patterns.cpp -I$IC
 c++ -std=c++17 -O2 -o $W/icu_units Verification/oracle/icu_units.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
 c++ -std=c++17 -O2 -o $W/icu_region_currency Verification/oracle/icu_region_currency.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
 c++ -std=c++17 -O2 -o $W/icu_locale_names Verification/oracle/icu_locale_names.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
+c++ -std=c++17 -O2 -o $W/icu_convert Verification/oracle/icu_convert.cpp -I$ICU/include -L$ICU/lib -licuuc -licudata
 c++ -std=c++17 -O2 -o $W/icu_plurals Verification/oracle/icu_plurals.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
 c++ -std=c++17 -O2 -o $W/icu_currencies Verification/oracle/icu_currencies.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
 
@@ -223,6 +224,16 @@ echo "== display names: $(grep -vc '^u' Verification/locale-name-items.txt) item
 $VERIFY localenames Verification/locale-name-items.txt < $W/locales.txt > $W/lnames-swift.txt
 DYLD_LIBRARY_PATH=$ICU/lib $W/icu_locale_names Verification/locale-name-items.txt < $W/locales.txt > $W/lnames-icu.txt
 python3 -I -B Verification/compare_lines.py $W/lnames-swift.txt $W/lnames-icu.txt | head -3 | cut -c1-300
+# Converters with no data: texts, bytes that are not valid, surrogates with no partner; to Unicode and from it; with
+# each callback; all at once (with the offsets) and in pieces of 1, 2 and 3.
+echo
+CONVERTERS=(UTF-8 CESU-8 ISO-8859-1 US-ASCII UTF-16 UTF-16BE UTF-16LE UTF-32 UTF-32BE UTF-32LE "UTF-16,version=1" "UTF-16,version=2" "UTF-16BE,version=1"
+            "UTF-16LE,version=1" UTF-7 "UTF-7,version=1" IMAP-mailbox-name)
+echo "== converters with no data: ${#CONVERTERS[@]} converters =="
+python3 -I -B Verification/converter_cases.py "${CONVERTERS[@]}" > $W/convert-cases.txt
+$VERIFY convert < $W/convert-cases.txt > $W/convert-swift.txt
+DYLD_LIBRARY_PATH=$ICU/lib $W/icu_convert < $W/convert-cases.txt > $W/convert-icu.txt
+python3 -I -B Verification/compare_conversions.py $W/convert-swift.txt $W/convert-icu.txt | cut -c1-300
 # The codes of 3 letters in an identifier ("eng-USA"): CLDR's aliases and the 2 lists in ICU4C's code.
 python3 -I -B Verification/three_letter_codes.py Data/full.pack $ICU_DATA/../common/uloc.cpp | cut -c1-700
 echo
@@ -289,6 +300,10 @@ usage_locales = set("en en-GB en-CA de fr ja ar hi es-MX und".split())
 lines = [line for line in open(work + "/uskel-icu.txt", encoding="utf-8") if line.split("\t", 1)[0] in usage_locales]
 open("Tests/Golden/unit-skeletons-icu4c.txt", "w", encoding="utf-8").write("".join(lines))
 print("Tests/Golden/unit-skeletons-icu4c.txt: %d lines" % len(lines))
+# Converters: each 37th conversion.
+lines = open(work + "/convert-icu.txt", encoding="utf-8").readlines()[::37]
+open("Tests/Golden/conversions-icu4c.txt", "w", encoding="utf-8").write("".join(lines))
+print("Tests/Golden/conversions-icu4c.txt: %d lines" % len(lines))
 # Display names: 5 locales, each 6th item and the identifiers with special parts.
 name_locales = set("en ja ar pt-PT cs".split())
 items = open("Verification/locale-name-items.txt", encoding="utf-8").read().split("\n")

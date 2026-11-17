@@ -106,4 +106,18 @@ Compared with ICU4C itself (`Scripts/verify-icu4c.sh`): the 4 kinds of names wit
 | `loctest.cpp` (the display name tests) | | `Locale::getDisplayName` and its parts | **ported** (`ICU4CLocaleTestDisplayNames`): `TestDisplayNames` (the table: 8 locales in 4 languages, 160 names), `TestSimpleDisplayNames`. Not there: the names in the default locale of the process. The other tests of the file are about `Locale` itself (its parts, ISO codes, LCIDs, keywords, likely subtags, canonical forms): open, with the public type for a locale. |
 | `cintltst/cloctst.c` (the display name tests) | | `uloc_getDisplayName` and its parts | **ported** (`ICU4CLocaleCTestDisplayNames`): `TestDisplayNames` (the table: 9 locales in 4 languages, 185 names), `TestGetDisplayScriptPreFlighting21160`, `TestDisplayNameBrackets` (20), `TestIllegalArgumentWhenNoDataWithNoSubstitute`, `TestSimpleDisplayNames`, `TestDisplayKeywords` (3), `TestDisplayKeywordValues` (12), `TestDisplayNameWarning`, `TestDisplayName` (12 pairs of an old and a new identifier in every locale). Not there: the sizes of buffers and the warnings of the C functions. |
 
-Converters are not started. Their test files come here when the work starts.
+### Converters
+
+Compared with ICU4C itself (`Scripts/verify-icu4c.sh`): the 17 converters with no data that exist so far (UTF-8, CESU-8, ISO-8859-1, US-ASCII, UTF-16 and UTF-32 in all their forms, UTF-7, IMAP-mailbox-name): 248,727 conversions (to Unicode and from it; texts, bytes that are not valid, surrogates with no partner; 9 or 12 callbacks; all at once with offsets, and in pieces), all the same.
+
+| File | Lines | What it tests | State |
+|---|---|---|---|
+| `intltest/convtest.cpp` with `testdata/conversion.txt` | 1,866 + 2,123 | data-driven: 306 cases for toUnicode, fromUnicode, getUnicodeSet | open (step C6) |
+| `cintltst/nucnvtst.c` | 5,638 | each converter | open |
+| `cintltst/ccapitst.c` | 3,892 | the API | open |
+| `cintltst/ncnvtst.c` | 2,094 | errors, input in pieces | open |
+| `cintltst/nccbtst.c` | 3,388 | callbacks | open |
+| `cintltst/ncnvfbts.c` | 754 | fallbacks | open |
+| `cintltst/bocu1tst.c` | 1,042 | BOCU-1 | open |
+| `cintltst/stdnmtst.c` | 309 | names of converters | open |
+| `cintltst/ucnvseltst.c` | 541 | selectors | open |
