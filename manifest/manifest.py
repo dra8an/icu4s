@@ -30,6 +30,7 @@ KINDS = {
     "dates/relative": (True, ()),
     "numbers": (True, ("numbering-system",)),
     "numbers/spellout": (True, ()),
+    "plurals": (True, ()),
     "currencies": (True, ("currency",)),
     "units": (True, ("unit",)),
     "lists": (True, ()),

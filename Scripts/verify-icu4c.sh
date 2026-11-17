@@ -34,6 +34,7 @@ c++ -std=c++17 -O2 -o $W/icu_zones Verification/oracle/icu_zones.cpp -I$ICU/incl
 c++ -std=c++17 -O2 -o $W/icu_skeletons Verification/oracle/icu_skeletons.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
 c++ -std=c++17 -O2 -o $W/icu_resolve Verification/oracle/icu_resolve.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
 c++ -std=c++17 -O2 -o $W/icu_numbers Verification/oracle/icu_numbers.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
+c++ -std=c++17 -O2 -o $W/icu_plurals Verification/oracle/icu_plurals.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
 
 python3 -I -B - "$ICU_DATA" $W <<'PYEND'
 import os, sys
@@ -148,6 +149,11 @@ $VERIFY numbers Verification/number-skeletons.txt Verification/numbers.txt < $W/
 DYLD_LIBRARY_PATH=$ICU/lib $W/icu_numbers Verification/number-skeletons.txt Verification/numbers.txt < $W/locales.txt > $W/numbers-icu.txt
 python3 -I -B Verification/compare_lines.py $W/numbers-swift.txt $W/numbers-icu.txt | head -2 | cut -c1-300
 python3 -I -B Verification/known_number_differences.py $W/numbers-swift.txt $W/numbers-icu.txt
+echo
+echo "== plural rules: the category of $(wc -l < Verification/plural-numbers.txt | tr -d ' ') numbers, cardinal and ordinal =="
+$VERIFY plurals Verification/plural-numbers.txt < $W/locales.txt > $W/plurals-swift.txt
+DYLD_LIBRARY_PATH=$ICU/lib $W/icu_plurals Verification/plural-numbers.txt < $W/locales.txt > $W/plurals-icu.txt
+python3 -I -B Verification/compare_lines.py $W/plurals-swift.txt $W/plurals-icu.txt | cut -c1-300
 } | tee Verification/results.txt
 # For the tests: some zones, at each third hour.
 printf '%s\n' Europe/Berlin Europe/London America/New_York America/Sao_Paulo Australia/Sydney Australia/Lord_Howe Asia/Kolkata Asia/Kathmandu Asia/Tokyo Asia/Tehran Asia/Gaza Africa/Cairo Africa/Casablanca Pacific/Apia Pacific/Chatham America/St_Johns America/Havana Europe/Dublin Europe/Busingen UTC Etc/GMT+5 US/Pacific Antarctica/Troll | DYLD_LIBRARY_PATH=$ICU/lib $W/icu_offsets -2840140800 2366841600 10800 > Tests/Golden/zone-offsets-icu4c.txt
@@ -171,6 +177,10 @@ for path in sorted(glob.glob(work + "/format-*-icu.txt")):
     lines += [line for line in open(path, encoding="utf-8") if line.split("\t", 1)[0] in few]
 open("Tests/Golden/format-calendars-icu4c.txt", "w", encoding="utf-8").write("".join(lines))
 print("Tests/Golden/format-calendars-icu4c.txt: %d lines" % len(lines))
+# Plural rules: the sample locales.
+lines = [line for line in open(work + "/plurals-icu.txt", encoding="utf-8") if line.split("\t", 1)[0] in sample]
+open("Tests/Golden/plurals-icu4c.txt", "w", encoding="utf-8").write("".join(lines))
+print("Tests/Golden/plurals-icu4c.txt: %d lines" % len(lines))
 # Number formatting: 6 locales.
 few = set("en de ar hi fr-CH bn".split())
 lines = [line for line in open(work + "/numbers-icu.txt", encoding="utf-8") if line.split("\t", 1)[0] in few]

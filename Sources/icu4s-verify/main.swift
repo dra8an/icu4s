@@ -121,6 +121,20 @@ case "numbers":
         }
         print(out, terminator: "")
     }
+case "plurals":
+    // icu4s-verify plurals <numbers file>     standard input: one locale on each line
+    // Each line of the output: locale, "cardinal" or "ordinal", number, the category.
+    let numbers = try! String(contentsOfFile: arguments[1], encoding: .utf8).split(separator: "\n").map(String.init)
+    while let locale = readLine() {
+        var out = ""
+        for type in [ICUPluralType.cardinal, .ordinal] {
+            let rules = data.pluralRules.rules(type, inLocaleIdentifier: locale)
+            for number in numbers {
+                out += "\(locale)\t\(type == .cardinal ? "cardinal" : "ordinal")\t\(number)\t\(rules.category(forDecimal: number)?.rawValue ?? "ERROR")\n"
+            }
+        }
+        print(out, terminator: "")
+    }
 case "offsets":
     // icu4s-verify offsets <first> <last> <step>     standard input: one zone identifier on each line
     // For each zone: a line for the first point in time, and a line where the offset is not the offset of the point before.
