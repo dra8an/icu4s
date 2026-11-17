@@ -111,3 +111,4 @@ A port of ICU4C's number formatter (decision 35). Steps:
 - 2026-11-17. The cut by currency done: currency values in the code (`.eur`), the manifest key `currency`, `currencyCode:` at run time with a list in the configuration. The example check has a money app (case 9). Tests: 114 + 19.
 - 2026-11-17. A scale by any factor (`scale/0.5`). ICU4C's number permutation test ported: 4,752 texts of 528 skeletons pass. Tests: 115 + 19.
 - 2026-11-17. `numbertest_api.cpp` ported in part: 813 numbers of ICU4C's own cases pass (with the skeleton and its short form); 256 need units. Tests: 132 + 19.
+- 2026-11-17. `numbertest_skeletons.cpp` ported in part (9 tests). Tests: 141 + 19.

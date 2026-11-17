@@ -243,5 +243,7 @@ python3 -I -B Verification/dtfmttst_fields.py $DTFMTTST | DYLD_LIBRARY_PATH=$ICU
 wc -l Tests/Golden/dtfmttst-*.tsv | sed 's/^ *//'
 # The cases of ICU4C's number formatter test (intltest/numbertest_api.cpp), for its port.
 python3 -I -B Verification/numbertest_api_cases.py $ICU_DATA/../test/intltest/numbertest_api.cpp > Tests/Golden/numbertest-api.tsv
+# The lists of valid and of invalid skeletons of ICU4C's skeleton test (intltest/numbertest_skeletons.cpp).
+python3 -I -B Verification/numbertest_skeleton_lists.py $ICU_DATA/../test/intltest/numbertest_skeletons.cpp > Tests/Golden/numbertest-skeletons.tsv
 # The data file of ICU4C's number permutation test, for its port.
 cp $ICU_DATA/../test/testdata/numberpermutationtest.txt Tests/Golden/numberpermutationtest.txt

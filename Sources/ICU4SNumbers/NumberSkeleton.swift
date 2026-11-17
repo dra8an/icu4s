@@ -86,8 +86,9 @@ extension ICUNumberOptions {
             if stem == "%x100" { scalePowerOfTen = 2 }
             return "unit"
         case "currency":
-            guard stemOptions.count == 1, stemOptions[0].utf8.count == 3, stemOptions[0].utf8.allSatisfy({ $0 >= 65 && $0 <= 90 }) else { return nil }
-            unit = .currency(stemOptions[0])
+            // 3 letters, capital or small.
+            guard stemOptions.count == 1, stemOptions[0].utf8.count == 3, stemOptions[0].utf8.allSatisfy({ ($0 | 0x20) >= 97 && ($0 | 0x20) <= 122 }) else { return nil }
+            unit = .currency(stemOptions[0].uppercased())
             return "unit"
         case "unit-width-narrow", "unit-width-short", "unit-width-full-name", "unit-width-iso-code", "unit-width-formal", "unit-width-variant", "unit-width-hidden":
             guard stemOptions.isEmpty else { return nil }
