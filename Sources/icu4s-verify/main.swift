@@ -110,7 +110,7 @@ case "numbers":
                 var isCompact = false
                 if case .compact = options.notation { isCompact = true }
                 if case .currency = options.unit {
-                    return isCompact ? data.compactCurrencyFormat.formatter(options, inLocaleIdentifier: locale) : data.currencyFormat.formatter(options, inLocaleIdentifier: locale)
+                    return isCompact ? data.compactCurrencyFormat.formatter(currencyCode: nil, options, inLocaleIdentifier: locale) : data.currencyFormat.formatter(currencyCode: nil, options, inLocaleIdentifier: locale)
                 }
                 return isCompact ? data.compactNumberFormat.formatter(options, inLocaleIdentifier: locale) : data.numberFormat.formatter(options, inLocaleIdentifier: locale)
             }

@@ -47,10 +47,7 @@ PLURALS = {"zero": 0, "one": 1, "two": 2, "few": 3, "many": 4, "other": 5}
 OWN = {"pattern": 0, "decimal": 1, "group": 2}
 
 
-def code_of(currency):
-    if len(currency) != 3 or not currency.isascii() or not currency.isalpha() or not currency.isupper():
-        return None
-    return 1 + (ord(currency[0]) - 65) * 676 + (ord(currency[1]) - 65) * 26 + (ord(currency[2]) - 65)
+code_of = tables.currency_code
 
 
 def key(currency, a_set, item=0):

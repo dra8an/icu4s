@@ -165,6 +165,22 @@ KIND_CODES = {"names/regions": 1, "dates/names": 2, "numbers": 3, "dates/pattern
               "numbers/compact": 8, "currencies": 9}
 KIND_NAMES = {code: name for name, code in KIND_CODES.items()}
 KEY_SIZES = {"names/regions": 2, "dates/names": 4, "numbers": 4, "dates/patterns": 4, "zones/rules": 4, "zones/names": 4, "plurals": 2, "numbers/compact": 4, "currencies": 4}
+# The kinds that a cut can limit to some currencies.
+CURRENCY_KINDS = {"currencies"}
+
+
+def currency_code(currency):
+    """The number of a currency in a key: 1 + its 3 letters as a number in base 26. None for a text that is not 3 capital letters."""
+    if len(currency) != 3 or not currency.isascii() or not currency.isalpha() or not currency.isupper():
+        return None
+    return 1 + (ord(currency[0]) - 65) * 676 + (ord(currency[1]) - 65) * 26 + (ord(currency[2]) - 65)
+
+
+def currency_name(code):
+    code -= 1
+    return chr(65 + code // 676) + chr(65 + code // 26 % 26) + chr(65 + code % 26)
+
+
 # The kinds that a cut can limit to some time zones.
 ZONE_KINDS = {"zones/rules", "zones/names"}
 # The kinds whose values are bytes, not text.
@@ -421,6 +437,20 @@ class Table:
                 result.entries[locale] = left
         return result
 
+    def cut_currencies(self, asked):
+        """currencies: the table with these currencies, and what belongs to no currency."""
+        codes = {currency_code(name) for name in asked} | {0}
+        result = Table(self.kind)
+        for locale, entries in self.entries.items():
+            left = {key: text for key, text in entries.items() if key >> 16 in codes}
+            if left:
+                result.entries[locale] = left
+        return result
+
+    def currencies(self):
+        """currencies: the codes that the table has."""
+        return sorted({currency_name(key >> 16) for entries in self.entries.values() for key in entries if key >> 16})
+
     def cut_zones(self, asked):
         """zones/rules and zones/names: the table with these zones, what they need, and nothing of the other zones.
 
@@ -642,6 +672,7 @@ class DataSet:
 
         requests: kind -> {"locales": a list, or None for all; "calendars": a list, or None for all;
                            "zones": a list of time zones, or None for all;
+                           "currencies": a list of currencies, or None for all;
                            "systems": for the kind numbers, more numbering systems to ship}
 
         The list of the result has the locales that a table keeps, and helper records. A helper
@@ -670,6 +701,8 @@ class DataSet:
                 if kind == "zones/rules" and "zones/names" in requests and "zones/names" in self.tables:
                     zones += self.reference_zones(zones, requests["zones/names"].get("locales"))
                 table = table.cut_zones(zones)
+            if request.get("currencies") is not None and kind in CURRENCY_KINDS:
+                table = table.cut_currencies(request["currencies"])
             by_key[kind] = table
             if request.get("locales") is None:
                 kept[kind] = set(full.parents)

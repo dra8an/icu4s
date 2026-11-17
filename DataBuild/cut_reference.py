@@ -18,8 +18,13 @@ FIVE = ["de", "en", "ja", "sv", "es-MX"]
 DATES = ["dates/names", "dates/patterns", "numbers"]
 
 
-def request(locales, calendars=None, zones=None):
-    return {"locales": locales, "calendars": calendars, "zones": zones}
+def request(locales, calendars=None, zones=None, currencies=None):
+    return {"locales": locales, "calendars": calendars, "zones": zones, "currencies": currencies}
+
+
+def money(locales, currencies):
+    """Amounts of money: 3 kinds."""
+    return {"numbers": request(locales), "plurals": request(locales), "currencies": request(locales, currencies=currencies)}
 
 
 def with_zones(locales, zones):
@@ -62,6 +67,10 @@ CUTS = [
     with_zones(FIVE, ["Asia/Kolkata", "US/Pacific", "Europe/Busingen", "UTC", "America/Indiana/Knox"]),
     with_zones(["en-GB", "ja"], None),
     with_zones(None, ["Europe/Berlin", "America/New_York"]),
+    # Amounts of money: one currency, some currencies, all currencies.
+    money(["de"], ["EUR"]),
+    money(["en", "ja", "pt-CV"], ["USD", "JPY", "PTE", "XYZ"]),
+    money(["fr-CA"], None),
     # All 4 kinds, all locales, one calendar. And everything.
     dict(formatting(None, ["gregorian"]), **{"names/regions": request(None)}),
     dict(formatting(None, None), **{"names/regions": request(None)}),

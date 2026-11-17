@@ -109,3 +109,27 @@ tool work/ZoneApp update | grep -E '^  [+~]|^data: zones|in total' | cut -c1-200
 build work/ZoneApp
 work/ZoneApp/.build/release/DemoApp | tail -2
 echo "the app: $(stat -f%z work/ZoneApp/.build/release/DemoApp) bytes"
+
+echo
+echo "== 9. An app that writes amounts of money =="
+copy_app MoneyApp
+sed -i '' 's|dependencies: \[.product(name: "ICU4S", package: "icu4s"), "DemoAppICUData"\]|dependencies: [.product(name: "ICU4S", package: "icu4s"), .product(name: "ICU4SNumbers", package: "icu4s"), "DemoAppICUData"]|' work/MoneyApp/Package.swift
+sed -i '' 's|^import ICU4S$|import ICU4S\nimport ICU4SNumbers|' work/MoneyApp/Sources/DemoApp/main.swift
+cat >> work/MoneyApp/Sources/DemoApp/main.swift <<'SWIFT'
+print("de money: " + ICUCurrencyFormat.tables.formatter(currency: .eur, in: .de).format(1234.5))
+print("de number: " + ICUNumberFormat.tables.formatter(in: .de).format(1234.5))
+SWIFT
+echo "-- the code names the currency .eur"
+tool work/MoneyApp update | grep -E '^  [+~]|^data: (currencies|numbers|plurals)|in total' | cut -c1-200
+build work/MoneyApp
+work/MoneyApp/.build/release/DemoApp | tail -2
+echo "the app: $(stat -f%z work/MoneyApp/.build/release/DemoApp) bytes"
+echo "-- the code takes a currency at run time, with no list of currencies"
+echo 'print("money: " + ICUCurrencyFormat.tables.formatter(currencyCode: CommandLine.arguments.last, in: .de).format(5))' >> work/MoneyApp/Sources/DemoApp/main.swift
+tool work/MoneyApp update; echo "exit code: $?"
+echo "-- with a list in the configuration: USD and JPY"
+echo '{"locales": ["sv", "es-MX"], "keys": {"currency": ["USD", "JPY"]}}' > work/MoneyApp/icu-data.json
+tool work/MoneyApp update | grep -E '^  [+~]|^data: currencies|in total' | cut -c1-200
+build work/MoneyApp
+work/MoneyApp/.build/release/DemoApp JPY | tail -1
+work/MoneyApp/.build/release/DemoApp CHF | tail -1

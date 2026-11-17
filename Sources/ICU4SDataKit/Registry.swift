@@ -23,6 +23,22 @@ public enum Registry {
         "numbers/compact": "icu4s_numbers_compact_v1",
         "currencies": "icu4s_currencies_v1",
     ]
+    /// The kinds that a cut can limit to some currencies.
+    public static let currencyKinds: Set<String> = ["currencies"]
+    public static let currencySymbolPrefix = "icu4s_currency_"
+
+    /// The number of a currency in a key: 1 + its 3 letters as a number in base 26. nil for a text that is not 3 capital letters.
+    public static func currencyCode(_ currency: String) -> Int? {
+        let bytes = Array(currency.utf8)
+        guard bytes.count == 3, bytes.allSatisfy({ $0 >= 65 && $0 <= 90 }) else { return nil }
+        return 1 + (Int(bytes[0]) - 65) * 676 + (Int(bytes[1]) - 65) * 26 + (Int(bytes[2]) - 65)
+    }
+
+    public static func currencyName(_ code: Int) -> String {
+        let value = code - 1
+        return String(decoding: [UInt8(65 + value / 676), UInt8(65 + value / 26 % 26), UInt8(65 + value % 26)], as: UTF8.self)
+    }
+
     /// The kinds that a cut can limit to some time zones.
     public static let zoneKinds: Set<String> = ["zones/rules", "zones/names"]
     public static let zoneSymbolPrefix = "icu4s_zone_"

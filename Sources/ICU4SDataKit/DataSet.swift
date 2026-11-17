@@ -171,6 +171,25 @@ public struct Table: Equatable, Sendable {
         return result
     }
 
+    /// currencies: the table with these currencies, and what belongs to no currency.
+    public func cutCurrencies(_ asked: [String]) -> Table {
+        var codes: Set<Int> = [0]
+        for name in asked { if let code = Registry.currencyCode(name) { codes.insert(code) } }
+        var result = Table(kind: kind)
+        for (locale, own) in entries {
+            let left = own.filter { codes.contains($0.key >> 16) }
+            if !left.isEmpty { result.entries[locale] = left }
+        }
+        return result
+    }
+
+    /// currencies: the codes that the table has.
+    public var currencies: [String] {
+        var codes: Set<Int> = []
+        for own in entries.values { for key in own.keys where key >> 16 != 0 { codes.insert(key >> 16) } }
+        return codes.map(Registry.currencyName).sorted(by: byBytes)
+    }
+
     /// zones/rules and zones/names: the table with these zones, what they need, and nothing of the other zones.
     ///
     /// zones/rules: an alias needs the zone that has its rules. zones/names: a zone needs its identifier of
@@ -380,7 +399,10 @@ public struct CutRequest: Sendable {
     public var numberingSystems: [String]?
     /// For the kinds of time zones: the zones to ship. nil means all.
     public var zones: [String]?
-    public init(locales: [String]? = nil, calendars: [String]? = nil, numberingSystems: [String]? = nil, zones: [String]? = nil) {
+    /// For the kind of currencies: the currencies to ship. nil means all.
+    public var currencies: [String]?
+    public init(locales: [String]? = nil, calendars: [String]? = nil, numberingSystems: [String]? = nil, zones: [String]? = nil, currencies: [String]? = nil) {
+        self.currencies = currencies
         self.locales = locales
         self.calendars = calendars
         self.numberingSystems = numberingSystems
@@ -480,6 +502,7 @@ public struct DataSet: Sendable {
                 if kind == "zones/rules", let names = requests["zones/names"] { zones += referenceZones(zones, locales: names.locales) }
                 table = table.cutZones(zones)
             }
+            if let currencies = request.currencies, Registry.currencyKinds.contains(kind) { table = table.cutCurrencies(currencies) }
             byKey[kind] = table
             if let asked = request.locales {
                 var keep: Set<String> = ["und"]

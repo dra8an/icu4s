@@ -154,3 +154,28 @@ Build complete!
 Asia/Tokyo: 18:07 日本標準時
 America/New_York: 04:07 米国東部標準時
 the app: 763064 bytes
+
+== 9. An app that writes amounts of money ==
+-- the code names the currency .eur
+  + kind currencies
+  + kind plurals
+data: currencies           330 bytes (the full table: 2,216,769 bytes). Locales with data: de en es es-419 ja sv und. Currencies: EUR.
+data: numbers              926 bytes (the full table: 40,043 bytes). Locales with data: de en es es-419 ja sv und.
+data: plurals              454 bytes (the full table: 6,742 bytes). Locales with data: de en es sv und.
+data: in total          51,258 bytes
+Build complete!
+de money: 1.234,50 €
+de number: 1.234,5
+the app: 692648 bytes
+-- the code takes a currency at run time, with no list of currencies
+icu-data: the app takes a currency at run time, and nothing says which currencies to ship.
+Add them to icu-data.json, for example {"keys": {"currency": ["EUR", "USD"]}}, or use "*" for all currencies.
+exit code: 1
+-- with a list in the configuration: USD and JPY
+  + currency JPY (kind currencies)
+  + currency USD (kind currencies)
+data: currencies           971 bytes (the full table: 2,216,769 bytes). Locales with data: de en es es-419 ja sv und. Currencies: EUR JPY USD.
+data: in total          51,883 bytes
+Build complete!
+money: 5 ¥
+money: 5,00 CHF

@@ -41,6 +41,7 @@ public struct Tool {
     static let runTimeLocale = "inLocaleIdentifier:"
     static let runTimeCalendar = "forCalendarIdentifier:"
     static let runTimeZone = "zone(identifier:"
+    static let runTimeCurrency = "currencyCode:"
 
     public var command: String
     public var package: String
@@ -157,7 +158,7 @@ public struct Tool {
                 symbols.insert(name)
             }
         }
-        var calendars: Set<String> = [], zones: Set<String> = []
+        var calendars: Set<String> = [], zones: Set<String> = [], currencies: Set<String> = []
         // The time zones of the full data, by their symbols.
         let zoneNames = (try Tool.readPack(pack)).tables["zones/rules"]?.strings ?? []
         let zoneOfSymbol = Dictionary(uniqueKeysWithValues: zoneNames.map { (Registry.zoneSymbol($0), $0) })
@@ -173,6 +174,8 @@ public struct Tool {
                 calendars.insert(calendar)
             } else if name.hasPrefix(Registry.zoneSymbolPrefix), let zone = zoneOfSymbol[String(name.dropFirst(Registry.zoneSymbolPrefix.count))] {
                 zones.insert(zone)
+            } else if name.hasPrefix(Registry.currencySymbolPrefix), Registry.currencyCode(String(name.dropFirst(Registry.currencySymbolPrefix.count))) != nil {
+                currencies.insert(String(name.dropFirst(Registry.currencySymbolPrefix.count)))
             } else {
                 throw Stop("the code names a data symbol that this tool does not know: \(name)")
             }
@@ -184,6 +187,7 @@ public struct Tool {
         let runTimeLocale = used.contains { $0.contains(Tool.runTimeLocale) }
         let runTimeCalendar = used.contains { $0.contains(Tool.runTimeCalendar) }
         let runTimeZone = used.contains { $0.contains(Tool.runTimeZone) }
+        let runTimeCurrency = used.contains { $0.contains(Tool.runTimeCurrency) }
 
         // Source 2: the localizations of the app.
         if let walker = FileManager.default.enumerator(atPath: package + "/Sources") {
@@ -195,7 +199,7 @@ public struct Tool {
         }
 
         // Source 3: the configuration.
-        var listedCalendars: [String] = [], listedZones: [String] = []
+        var listedCalendars: [String] = [], listedZones: [String] = [], listedCurrencies: [String] = []
         let configurationPath = package + "/" + Tool.configurationFile
         if let text = try? String(contentsOfFile: configurationPath, encoding: .utf8) {
             guard case .object(let configuration) = try JSON.parse(text) else { throw Stop("\(Tool.configurationFile): must be an object") }
@@ -208,6 +212,13 @@ public struct Tool {
             if case .object(let keys)? = configuration["keys"], case .array(let items)? = keys["zone"] {
                 listedZones = items.compactMap { if case .string(let name) = $0 { return name } else { return nil } }
             }
+        }
+        if let text = try? String(contentsOfFile: configurationPath, encoding: .utf8), case .object(let configuration) = try JSON.parse(text),
+           case .object(let keys)? = configuration["keys"], case .array(let items)? = keys["currency"] {
+            listedCurrencies = items.compactMap { if case .string(let name) = $0 { return name } else { return nil } }
+        }
+        for name in listedCurrencies where name != Manifest.all && Registry.currencyCode(name) == nil {
+            throw Stop("\(Tool.configurationFile): not a currency (3 capital letters): \(name)")
         }
         for name in listedZones where name != Manifest.all && !zoneNames.contains(name) {
             throw Stop("\(Tool.configurationFile): not a time zone: \(name)")
@@ -240,6 +251,19 @@ public struct Tool {
             }
         }
 
+        // A currency goes to the kind of currencies.
+        for kind in result.kinds.keys.sorted(by: byBytes) where Registry.currencyKinds.contains(kind) {
+            if runTimeCurrency && listedCurrencies.isEmpty {
+                throw Stop("the app takes a currency at run time, and nothing says which currencies to ship.\n"
+                    + "Add them to \(Tool.configurationFile), for example {\"keys\": {\"currency\": [\"EUR\", \"USD\"]}}, or use \"*\" for all currencies.")
+            }
+            if !listedCurrencies.contains(Manifest.all) {   // with "*", the kind has no list of currencies: it gets all
+                var keys = result.kinds[kind]!.keys ?? [:]
+                keys["currency"] = currencies.union(listedCurrencies).sorted(by: byBytes)
+                result.kinds[kind]!.keys = keys
+            }
+        }
+
         result = try result.normalized()
         let listed = result.locales.filter { !Set($0.value).subtracting(["code"]).isEmpty }
         if runTimeLocale && listed.isEmpty {
@@ -249,6 +273,7 @@ public struct Tool {
         if runTimeLocale { notes.append("the app takes locales at run time: it gets the locales of its localizations and of the configuration") }
         if runTimeCalendar { notes.append("the app takes calendars at run time: it gets the calendars of the configuration") }
         if runTimeZone { notes.append("the app takes time zones at run time: it gets the zones of the configuration") }
+        if runTimeCurrency { notes.append("the app takes currencies at run time: it gets the currencies of the configuration") }
         return (result, notes)
     }
 
@@ -271,6 +296,7 @@ public struct Tool {
                 if !missing.isEmpty { throw Stop("the pack has no time zone \(missing.joined(separator: ", "))") }
                 request.zones = zones
             }
+            request.currencies = entry.keys?["currency"]
             let asked = manifest.effectiveLocales(kind).keys.sorted(by: byBytes)
             if !asked.contains(Manifest.all) { request.locales = asked }
             requests[kind] = request
@@ -329,7 +355,7 @@ public struct Tool {
         var total = list.count
         report.append("\(Tool.padded("the locales", 14)) \(Tool.right(Tool.grouped(list.count), 9)) bytes (the full list: \(Tool.grouped(full.locales.bytes().count)) bytes). "
             + "\(smaller.locales.count) locales, \(helpers) of them helper records")
-        var localeAnchors: Set<String> = ["und"], calendarAnchors: Set<String> = [], zoneAnchors: [String] = []
+        var localeAnchors: Set<String> = ["und"], calendarAnchors: Set<String> = [], zoneAnchors: [String] = [], currencyAnchors: [String] = []
         for kind in smaller.tables.keys.sorted(by: byBytes) {
             let table = smaller.tables[kind]!
             let data = try table.bytes(smaller.locales)
@@ -350,6 +376,12 @@ public struct Tool {
                 zoneAnchors = table.strings
                 line += " Zones: \(table.strings.count < full.tables[kind]!.strings.count ? String(table.strings.count) : "all \(table.strings.count)")."
             }
+            if Registry.currencyKinds.contains(kind) {
+                // An anchor for each currency that the app asked for, also one with no data: its amounts have the 3 letters.
+                let all = full.tables[kind]!.currencies
+                currencyAnchors = manifest.kinds[kind]?.keys?["currency"] ?? all
+                line += " Currencies: \(currencyAnchors.count < all.count ? currencyAnchors.joined(separator: " ") : "all \(all.count)")."
+            }
             report.append(line)
         }
         report.append("\(Tool.padded("in total", 14)) \(Tool.right(Tool.grouped(total), 9)) bytes")
@@ -369,6 +401,11 @@ public struct Tool {
             anchors += "const char \(Registry.zoneSymbolPrefix)\(Registry.zoneSymbol(name))[] = \"\(name)\";\n"
         }
         try Tool.write(anchors, target + "/zones.c")
+        anchors = Tool.note
+        for name in currencyAnchors {
+            anchors += "const char \(Registry.currencySymbolPrefix)\(name)[] = \"\(name)\";\n"
+        }
+        try Tool.write(anchors, target + "/currency_codes.c")
         return report
     }
 

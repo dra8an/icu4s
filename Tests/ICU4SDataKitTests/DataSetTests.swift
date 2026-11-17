@@ -82,6 +82,7 @@ struct CutCase: Sendable, CustomStringConvertible {
             let request = requests[kind]!
             let calendars = (request.calendars.map { $0.count == 19 ? "all calendars" : $0.joined(separator: " ") } ?? "")
                 + (request.zones.map { " zones: " + $0.joined(separator: " ") } ?? "")
+                + (request.currencies.map { " currencies: " + $0.joined(separator: " ") } ?? "")
             return "\(kind): \(request.locales.map { $0.isEmpty ? "root only" : $0.joined(separator: " ") } ?? "all locales") \(calendars)"
         }.joined(separator: " | ")
     }
@@ -93,7 +94,8 @@ let cutCases: [CutCase] = {
     return items.map { item in
         var one = CutCase()
         for (kind, value) in item["requests"] as! [String: [String: Any]] {
-            one.requests[kind] = CutRequest(locales: value["locales"] as? [String], calendars: value["calendars"] as? [String], zones: value["zones"] as? [String])
+            one.requests[kind] = CutRequest(locales: value["locales"] as? [String], calendars: value["calendars"] as? [String], zones: value["zones"] as? [String],
+                                                    currencies: value["currencies"] as? [String])
         }
         one.list = item["list"] as! Int
         one.helpers = item["helpers"] as! Int
@@ -135,6 +137,10 @@ let five = ["de", "en", "ja", "sv", "es-MX"]
             } else if kind == "numbers" {
                 // What belongs to the locale. The digits of a system are in root, and a cut keeps only the systems in use.
                 keys = Set(table.entries.values.flatMap(\.keys)).filter { $0 >> 24 == 0 }.sorted()
+            } else if Registry.currencyKinds.contains(kind), let currencies = one.requests[kind]!.currencies {
+                // The currencies of the cut, and what belongs to no currency.
+                let codes = Set(currencies.compactMap(Registry.currencyCode) + [0])
+                keys = Set(table.entries.values.flatMap(\.keys)).filter { codes.contains($0 >> 16) }.sorted()
             } else {
                 keys = Set(table.entries.values.flatMap(\.keys)).sorted()
             }

@@ -129,10 +129,12 @@ package struct PluralRuleSet: Sendable {
             guard pair.count == 2, let category = ICUPluralCategory(rawValue: String(pair[0])) else { continue }
             var conditions: [[Relation]] = []
             var readable = true
-            for condition in pair[1].replacing(" or ", with: "|").split(separator: "|") {
+            // The words of the rule: "or" between the conditions, "and" between the relations of a condition.
+            let words = pair[1].split(separator: " ").map(String.init)
+            for condition in words.split(separator: "or", omittingEmptySubsequences: false) {
                 var relations: [Relation] = []
-                for relation in condition.replacing(" and ", with: "&").split(separator: "&") {
-                    guard let parsed = PluralRuleSet.relation(relation.split(separator: " ").map(String.init)) else { readable = false; break }
+                for relation in condition.split(separator: "and", omittingEmptySubsequences: false) {
+                    guard let parsed = PluralRuleSet.relation(Array(relation)) else { readable = false; break }
                     relations.append(parsed)
                 }
                 conditions.append(relations)
@@ -170,8 +172,13 @@ package struct PluralRuleSet: Sendable {
         }
         guard tokens.count == 1, let list = tokens.first else { return nil }
         for range in list.split(separator: ",") {
-            let ends = range.replacing("..", with: "|").split(separator: "|")
-            guard ends.count == 1 || ends.count == 2, let low = Double(ends[0]), let high = Double(ends[ends.count - 1]) else { return nil }
+            // "3", or "3..10": a "." alone is a part of a number ("0.5").
+            var ends = [String(range)]
+            let bytes = Array(range.utf8)
+            if let at = bytes.indices.dropLast().first(where: { bytes[$0] == 46 && bytes[$0 + 1] == 46 }) {
+                ends = [String(decoding: bytes[..<at], as: UTF8.self), String(decoding: bytes[(at + 2)...], as: UTF8.self)]
+            }
+            guard let low = Double(ends[0]), let high = Double(ends[ends.count - 1]) else { return nil }
             result.ranges.append((low, high))
         }
         return result.ranges.isEmpty ? nil : result

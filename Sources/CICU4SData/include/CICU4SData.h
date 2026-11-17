@@ -1406,6 +1406,623 @@ static inline icu4s_zone icu4s_zone_WET_value(void) ICU4S_NAME("getter:ICUTimeZo
 extern const char icu4s_zone_Zulu[];
 static inline icu4s_zone icu4s_zone_Zulu_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.zulu()") { icu4s_zone value = { icu4s_zone_Zulu }; return value; }
 
+// The currencies: the values of the key "currency".
+typedef struct ICU4S_NAME("ICUCurrencyIdentifier") icu4s_currency { const char * _Nonnull code; } icu4s_currency;
+extern const char icu4s_currency_ADP[];
+static inline icu4s_currency icu4s_currency_ADP_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.adp()") { icu4s_currency value = { icu4s_currency_ADP }; return value; }
+extern const char icu4s_currency_AED[];
+static inline icu4s_currency icu4s_currency_AED_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.aed()") { icu4s_currency value = { icu4s_currency_AED }; return value; }
+extern const char icu4s_currency_AFA[];
+static inline icu4s_currency icu4s_currency_AFA_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.afa()") { icu4s_currency value = { icu4s_currency_AFA }; return value; }
+extern const char icu4s_currency_AFN[];
+static inline icu4s_currency icu4s_currency_AFN_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.afn()") { icu4s_currency value = { icu4s_currency_AFN }; return value; }
+extern const char icu4s_currency_ALK[];
+static inline icu4s_currency icu4s_currency_ALK_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.alk()") { icu4s_currency value = { icu4s_currency_ALK }; return value; }
+extern const char icu4s_currency_ALL[];
+static inline icu4s_currency icu4s_currency_ALL_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.all()") { icu4s_currency value = { icu4s_currency_ALL }; return value; }
+extern const char icu4s_currency_AMD[];
+static inline icu4s_currency icu4s_currency_AMD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.amd()") { icu4s_currency value = { icu4s_currency_AMD }; return value; }
+extern const char icu4s_currency_ANG[];
+static inline icu4s_currency icu4s_currency_ANG_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.ang()") { icu4s_currency value = { icu4s_currency_ANG }; return value; }
+extern const char icu4s_currency_AOA[];
+static inline icu4s_currency icu4s_currency_AOA_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.aoa()") { icu4s_currency value = { icu4s_currency_AOA }; return value; }
+extern const char icu4s_currency_AOK[];
+static inline icu4s_currency icu4s_currency_AOK_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.aok()") { icu4s_currency value = { icu4s_currency_AOK }; return value; }
+extern const char icu4s_currency_AON[];
+static inline icu4s_currency icu4s_currency_AON_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.aon()") { icu4s_currency value = { icu4s_currency_AON }; return value; }
+extern const char icu4s_currency_AOR[];
+static inline icu4s_currency icu4s_currency_AOR_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.aor()") { icu4s_currency value = { icu4s_currency_AOR }; return value; }
+extern const char icu4s_currency_ARA[];
+static inline icu4s_currency icu4s_currency_ARA_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.ara()") { icu4s_currency value = { icu4s_currency_ARA }; return value; }
+extern const char icu4s_currency_ARL[];
+static inline icu4s_currency icu4s_currency_ARL_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.arl()") { icu4s_currency value = { icu4s_currency_ARL }; return value; }
+extern const char icu4s_currency_ARM[];
+static inline icu4s_currency icu4s_currency_ARM_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.arm()") { icu4s_currency value = { icu4s_currency_ARM }; return value; }
+extern const char icu4s_currency_ARP[];
+static inline icu4s_currency icu4s_currency_ARP_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.arp()") { icu4s_currency value = { icu4s_currency_ARP }; return value; }
+extern const char icu4s_currency_ARS[];
+static inline icu4s_currency icu4s_currency_ARS_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.ars()") { icu4s_currency value = { icu4s_currency_ARS }; return value; }
+extern const char icu4s_currency_ATS[];
+static inline icu4s_currency icu4s_currency_ATS_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.ats()") { icu4s_currency value = { icu4s_currency_ATS }; return value; }
+extern const char icu4s_currency_AUD[];
+static inline icu4s_currency icu4s_currency_AUD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.aud()") { icu4s_currency value = { icu4s_currency_AUD }; return value; }
+extern const char icu4s_currency_AWG[];
+static inline icu4s_currency icu4s_currency_AWG_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.awg()") { icu4s_currency value = { icu4s_currency_AWG }; return value; }
+extern const char icu4s_currency_AZM[];
+static inline icu4s_currency icu4s_currency_AZM_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.azm()") { icu4s_currency value = { icu4s_currency_AZM }; return value; }
+extern const char icu4s_currency_AZN[];
+static inline icu4s_currency icu4s_currency_AZN_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.azn()") { icu4s_currency value = { icu4s_currency_AZN }; return value; }
+extern const char icu4s_currency_BAD[];
+static inline icu4s_currency icu4s_currency_BAD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.bad()") { icu4s_currency value = { icu4s_currency_BAD }; return value; }
+extern const char icu4s_currency_BAM[];
+static inline icu4s_currency icu4s_currency_BAM_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.bam()") { icu4s_currency value = { icu4s_currency_BAM }; return value; }
+extern const char icu4s_currency_BAN[];
+static inline icu4s_currency icu4s_currency_BAN_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.ban()") { icu4s_currency value = { icu4s_currency_BAN }; return value; }
+extern const char icu4s_currency_BBD[];
+static inline icu4s_currency icu4s_currency_BBD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.bbd()") { icu4s_currency value = { icu4s_currency_BBD }; return value; }
+extern const char icu4s_currency_BDT[];
+static inline icu4s_currency icu4s_currency_BDT_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.bdt()") { icu4s_currency value = { icu4s_currency_BDT }; return value; }
+extern const char icu4s_currency_BEC[];
+static inline icu4s_currency icu4s_currency_BEC_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.bec()") { icu4s_currency value = { icu4s_currency_BEC }; return value; }
+extern const char icu4s_currency_BEF[];
+static inline icu4s_currency icu4s_currency_BEF_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.bef()") { icu4s_currency value = { icu4s_currency_BEF }; return value; }
+extern const char icu4s_currency_BEL[];
+static inline icu4s_currency icu4s_currency_BEL_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.bel()") { icu4s_currency value = { icu4s_currency_BEL }; return value; }
+extern const char icu4s_currency_BGL[];
+static inline icu4s_currency icu4s_currency_BGL_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.bgl()") { icu4s_currency value = { icu4s_currency_BGL }; return value; }
+extern const char icu4s_currency_BGM[];
+static inline icu4s_currency icu4s_currency_BGM_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.bgm()") { icu4s_currency value = { icu4s_currency_BGM }; return value; }
+extern const char icu4s_currency_BGN[];
+static inline icu4s_currency icu4s_currency_BGN_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.bgn()") { icu4s_currency value = { icu4s_currency_BGN }; return value; }
+extern const char icu4s_currency_BGO[];
+static inline icu4s_currency icu4s_currency_BGO_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.bgo()") { icu4s_currency value = { icu4s_currency_BGO }; return value; }
+extern const char icu4s_currency_BHD[];
+static inline icu4s_currency icu4s_currency_BHD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.bhd()") { icu4s_currency value = { icu4s_currency_BHD }; return value; }
+extern const char icu4s_currency_BIF[];
+static inline icu4s_currency icu4s_currency_BIF_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.bif()") { icu4s_currency value = { icu4s_currency_BIF }; return value; }
+extern const char icu4s_currency_BMD[];
+static inline icu4s_currency icu4s_currency_BMD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.bmd()") { icu4s_currency value = { icu4s_currency_BMD }; return value; }
+extern const char icu4s_currency_BND[];
+static inline icu4s_currency icu4s_currency_BND_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.bnd()") { icu4s_currency value = { icu4s_currency_BND }; return value; }
+extern const char icu4s_currency_BOB[];
+static inline icu4s_currency icu4s_currency_BOB_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.bob()") { icu4s_currency value = { icu4s_currency_BOB }; return value; }
+extern const char icu4s_currency_BOL[];
+static inline icu4s_currency icu4s_currency_BOL_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.bol()") { icu4s_currency value = { icu4s_currency_BOL }; return value; }
+extern const char icu4s_currency_BOP[];
+static inline icu4s_currency icu4s_currency_BOP_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.bop()") { icu4s_currency value = { icu4s_currency_BOP }; return value; }
+extern const char icu4s_currency_BOV[];
+static inline icu4s_currency icu4s_currency_BOV_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.bov()") { icu4s_currency value = { icu4s_currency_BOV }; return value; }
+extern const char icu4s_currency_BRB[];
+static inline icu4s_currency icu4s_currency_BRB_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.brb()") { icu4s_currency value = { icu4s_currency_BRB }; return value; }
+extern const char icu4s_currency_BRC[];
+static inline icu4s_currency icu4s_currency_BRC_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.brc()") { icu4s_currency value = { icu4s_currency_BRC }; return value; }
+extern const char icu4s_currency_BRE[];
+static inline icu4s_currency icu4s_currency_BRE_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.bre()") { icu4s_currency value = { icu4s_currency_BRE }; return value; }
+extern const char icu4s_currency_BRL[];
+static inline icu4s_currency icu4s_currency_BRL_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.brl()") { icu4s_currency value = { icu4s_currency_BRL }; return value; }
+extern const char icu4s_currency_BRN[];
+static inline icu4s_currency icu4s_currency_BRN_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.brn()") { icu4s_currency value = { icu4s_currency_BRN }; return value; }
+extern const char icu4s_currency_BRR[];
+static inline icu4s_currency icu4s_currency_BRR_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.brr()") { icu4s_currency value = { icu4s_currency_BRR }; return value; }
+extern const char icu4s_currency_BRZ[];
+static inline icu4s_currency icu4s_currency_BRZ_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.brz()") { icu4s_currency value = { icu4s_currency_BRZ }; return value; }
+extern const char icu4s_currency_BSD[];
+static inline icu4s_currency icu4s_currency_BSD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.bsd()") { icu4s_currency value = { icu4s_currency_BSD }; return value; }
+extern const char icu4s_currency_BTN[];
+static inline icu4s_currency icu4s_currency_BTN_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.btn()") { icu4s_currency value = { icu4s_currency_BTN }; return value; }
+extern const char icu4s_currency_BUK[];
+static inline icu4s_currency icu4s_currency_BUK_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.buk()") { icu4s_currency value = { icu4s_currency_BUK }; return value; }
+extern const char icu4s_currency_BWP[];
+static inline icu4s_currency icu4s_currency_BWP_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.bwp()") { icu4s_currency value = { icu4s_currency_BWP }; return value; }
+extern const char icu4s_currency_BYB[];
+static inline icu4s_currency icu4s_currency_BYB_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.byb()") { icu4s_currency value = { icu4s_currency_BYB }; return value; }
+extern const char icu4s_currency_BYN[];
+static inline icu4s_currency icu4s_currency_BYN_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.byn()") { icu4s_currency value = { icu4s_currency_BYN }; return value; }
+extern const char icu4s_currency_BYR[];
+static inline icu4s_currency icu4s_currency_BYR_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.byr()") { icu4s_currency value = { icu4s_currency_BYR }; return value; }
+extern const char icu4s_currency_BZD[];
+static inline icu4s_currency icu4s_currency_BZD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.bzd()") { icu4s_currency value = { icu4s_currency_BZD }; return value; }
+extern const char icu4s_currency_CAD[];
+static inline icu4s_currency icu4s_currency_CAD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.cad()") { icu4s_currency value = { icu4s_currency_CAD }; return value; }
+extern const char icu4s_currency_CDF[];
+static inline icu4s_currency icu4s_currency_CDF_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.cdf()") { icu4s_currency value = { icu4s_currency_CDF }; return value; }
+extern const char icu4s_currency_CHE[];
+static inline icu4s_currency icu4s_currency_CHE_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.che()") { icu4s_currency value = { icu4s_currency_CHE }; return value; }
+extern const char icu4s_currency_CHF[];
+static inline icu4s_currency icu4s_currency_CHF_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.chf()") { icu4s_currency value = { icu4s_currency_CHF }; return value; }
+extern const char icu4s_currency_CHW[];
+static inline icu4s_currency icu4s_currency_CHW_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.chw()") { icu4s_currency value = { icu4s_currency_CHW }; return value; }
+extern const char icu4s_currency_CLE[];
+static inline icu4s_currency icu4s_currency_CLE_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.cle()") { icu4s_currency value = { icu4s_currency_CLE }; return value; }
+extern const char icu4s_currency_CLF[];
+static inline icu4s_currency icu4s_currency_CLF_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.clf()") { icu4s_currency value = { icu4s_currency_CLF }; return value; }
+extern const char icu4s_currency_CLP[];
+static inline icu4s_currency icu4s_currency_CLP_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.clp()") { icu4s_currency value = { icu4s_currency_CLP }; return value; }
+extern const char icu4s_currency_CNH[];
+static inline icu4s_currency icu4s_currency_CNH_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.cnh()") { icu4s_currency value = { icu4s_currency_CNH }; return value; }
+extern const char icu4s_currency_CNY[];
+static inline icu4s_currency icu4s_currency_CNY_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.cny()") { icu4s_currency value = { icu4s_currency_CNY }; return value; }
+extern const char icu4s_currency_COP[];
+static inline icu4s_currency icu4s_currency_COP_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.cop()") { icu4s_currency value = { icu4s_currency_COP }; return value; }
+extern const char icu4s_currency_COU[];
+static inline icu4s_currency icu4s_currency_COU_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.cou()") { icu4s_currency value = { icu4s_currency_COU }; return value; }
+extern const char icu4s_currency_CRC[];
+static inline icu4s_currency icu4s_currency_CRC_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.crc()") { icu4s_currency value = { icu4s_currency_CRC }; return value; }
+extern const char icu4s_currency_CSD[];
+static inline icu4s_currency icu4s_currency_CSD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.csd()") { icu4s_currency value = { icu4s_currency_CSD }; return value; }
+extern const char icu4s_currency_CSK[];
+static inline icu4s_currency icu4s_currency_CSK_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.csk()") { icu4s_currency value = { icu4s_currency_CSK }; return value; }
+extern const char icu4s_currency_CUC[];
+static inline icu4s_currency icu4s_currency_CUC_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.cuc()") { icu4s_currency value = { icu4s_currency_CUC }; return value; }
+extern const char icu4s_currency_CUP[];
+static inline icu4s_currency icu4s_currency_CUP_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.cup()") { icu4s_currency value = { icu4s_currency_CUP }; return value; }
+extern const char icu4s_currency_CVE[];
+static inline icu4s_currency icu4s_currency_CVE_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.cve()") { icu4s_currency value = { icu4s_currency_CVE }; return value; }
+extern const char icu4s_currency_CYP[];
+static inline icu4s_currency icu4s_currency_CYP_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.cyp()") { icu4s_currency value = { icu4s_currency_CYP }; return value; }
+extern const char icu4s_currency_CZK[];
+static inline icu4s_currency icu4s_currency_CZK_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.czk()") { icu4s_currency value = { icu4s_currency_CZK }; return value; }
+extern const char icu4s_currency_DDM[];
+static inline icu4s_currency icu4s_currency_DDM_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.ddm()") { icu4s_currency value = { icu4s_currency_DDM }; return value; }
+extern const char icu4s_currency_DEM[];
+static inline icu4s_currency icu4s_currency_DEM_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.dem()") { icu4s_currency value = { icu4s_currency_DEM }; return value; }
+extern const char icu4s_currency_DJF[];
+static inline icu4s_currency icu4s_currency_DJF_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.djf()") { icu4s_currency value = { icu4s_currency_DJF }; return value; }
+extern const char icu4s_currency_DKK[];
+static inline icu4s_currency icu4s_currency_DKK_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.dkk()") { icu4s_currency value = { icu4s_currency_DKK }; return value; }
+extern const char icu4s_currency_DOP[];
+static inline icu4s_currency icu4s_currency_DOP_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.dop()") { icu4s_currency value = { icu4s_currency_DOP }; return value; }
+extern const char icu4s_currency_DZD[];
+static inline icu4s_currency icu4s_currency_DZD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.dzd()") { icu4s_currency value = { icu4s_currency_DZD }; return value; }
+extern const char icu4s_currency_ECS[];
+static inline icu4s_currency icu4s_currency_ECS_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.ecs()") { icu4s_currency value = { icu4s_currency_ECS }; return value; }
+extern const char icu4s_currency_ECV[];
+static inline icu4s_currency icu4s_currency_ECV_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.ecv()") { icu4s_currency value = { icu4s_currency_ECV }; return value; }
+extern const char icu4s_currency_EEK[];
+static inline icu4s_currency icu4s_currency_EEK_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.eek()") { icu4s_currency value = { icu4s_currency_EEK }; return value; }
+extern const char icu4s_currency_EGP[];
+static inline icu4s_currency icu4s_currency_EGP_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.egp()") { icu4s_currency value = { icu4s_currency_EGP }; return value; }
+extern const char icu4s_currency_ERN[];
+static inline icu4s_currency icu4s_currency_ERN_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.ern()") { icu4s_currency value = { icu4s_currency_ERN }; return value; }
+extern const char icu4s_currency_ESA[];
+static inline icu4s_currency icu4s_currency_ESA_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.esa()") { icu4s_currency value = { icu4s_currency_ESA }; return value; }
+extern const char icu4s_currency_ESB[];
+static inline icu4s_currency icu4s_currency_ESB_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.esb()") { icu4s_currency value = { icu4s_currency_ESB }; return value; }
+extern const char icu4s_currency_ESP[];
+static inline icu4s_currency icu4s_currency_ESP_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.esp()") { icu4s_currency value = { icu4s_currency_ESP }; return value; }
+extern const char icu4s_currency_ETB[];
+static inline icu4s_currency icu4s_currency_ETB_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.etb()") { icu4s_currency value = { icu4s_currency_ETB }; return value; }
+extern const char icu4s_currency_EUR[];
+static inline icu4s_currency icu4s_currency_EUR_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.eur()") { icu4s_currency value = { icu4s_currency_EUR }; return value; }
+extern const char icu4s_currency_FIM[];
+static inline icu4s_currency icu4s_currency_FIM_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.fim()") { icu4s_currency value = { icu4s_currency_FIM }; return value; }
+extern const char icu4s_currency_FJD[];
+static inline icu4s_currency icu4s_currency_FJD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.fjd()") { icu4s_currency value = { icu4s_currency_FJD }; return value; }
+extern const char icu4s_currency_FKP[];
+static inline icu4s_currency icu4s_currency_FKP_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.fkp()") { icu4s_currency value = { icu4s_currency_FKP }; return value; }
+extern const char icu4s_currency_FRF[];
+static inline icu4s_currency icu4s_currency_FRF_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.frf()") { icu4s_currency value = { icu4s_currency_FRF }; return value; }
+extern const char icu4s_currency_GBP[];
+static inline icu4s_currency icu4s_currency_GBP_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.gbp()") { icu4s_currency value = { icu4s_currency_GBP }; return value; }
+extern const char icu4s_currency_GEK[];
+static inline icu4s_currency icu4s_currency_GEK_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.gek()") { icu4s_currency value = { icu4s_currency_GEK }; return value; }
+extern const char icu4s_currency_GEL[];
+static inline icu4s_currency icu4s_currency_GEL_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.gel()") { icu4s_currency value = { icu4s_currency_GEL }; return value; }
+extern const char icu4s_currency_GHC[];
+static inline icu4s_currency icu4s_currency_GHC_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.ghc()") { icu4s_currency value = { icu4s_currency_GHC }; return value; }
+extern const char icu4s_currency_GHS[];
+static inline icu4s_currency icu4s_currency_GHS_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.ghs()") { icu4s_currency value = { icu4s_currency_GHS }; return value; }
+extern const char icu4s_currency_GIP[];
+static inline icu4s_currency icu4s_currency_GIP_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.gip()") { icu4s_currency value = { icu4s_currency_GIP }; return value; }
+extern const char icu4s_currency_GMD[];
+static inline icu4s_currency icu4s_currency_GMD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.gmd()") { icu4s_currency value = { icu4s_currency_GMD }; return value; }
+extern const char icu4s_currency_GNF[];
+static inline icu4s_currency icu4s_currency_GNF_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.gnf()") { icu4s_currency value = { icu4s_currency_GNF }; return value; }
+extern const char icu4s_currency_GNS[];
+static inline icu4s_currency icu4s_currency_GNS_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.gns()") { icu4s_currency value = { icu4s_currency_GNS }; return value; }
+extern const char icu4s_currency_GQE[];
+static inline icu4s_currency icu4s_currency_GQE_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.gqe()") { icu4s_currency value = { icu4s_currency_GQE }; return value; }
+extern const char icu4s_currency_GRD[];
+static inline icu4s_currency icu4s_currency_GRD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.grd()") { icu4s_currency value = { icu4s_currency_GRD }; return value; }
+extern const char icu4s_currency_GTQ[];
+static inline icu4s_currency icu4s_currency_GTQ_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.gtq()") { icu4s_currency value = { icu4s_currency_GTQ }; return value; }
+extern const char icu4s_currency_GWE[];
+static inline icu4s_currency icu4s_currency_GWE_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.gwe()") { icu4s_currency value = { icu4s_currency_GWE }; return value; }
+extern const char icu4s_currency_GWP[];
+static inline icu4s_currency icu4s_currency_GWP_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.gwp()") { icu4s_currency value = { icu4s_currency_GWP }; return value; }
+extern const char icu4s_currency_GYD[];
+static inline icu4s_currency icu4s_currency_GYD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.gyd()") { icu4s_currency value = { icu4s_currency_GYD }; return value; }
+extern const char icu4s_currency_HKD[];
+static inline icu4s_currency icu4s_currency_HKD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.hkd()") { icu4s_currency value = { icu4s_currency_HKD }; return value; }
+extern const char icu4s_currency_HNL[];
+static inline icu4s_currency icu4s_currency_HNL_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.hnl()") { icu4s_currency value = { icu4s_currency_HNL }; return value; }
+extern const char icu4s_currency_HRD[];
+static inline icu4s_currency icu4s_currency_HRD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.hrd()") { icu4s_currency value = { icu4s_currency_HRD }; return value; }
+extern const char icu4s_currency_HRK[];
+static inline icu4s_currency icu4s_currency_HRK_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.hrk()") { icu4s_currency value = { icu4s_currency_HRK }; return value; }
+extern const char icu4s_currency_HTG[];
+static inline icu4s_currency icu4s_currency_HTG_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.htg()") { icu4s_currency value = { icu4s_currency_HTG }; return value; }
+extern const char icu4s_currency_HUF[];
+static inline icu4s_currency icu4s_currency_HUF_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.huf()") { icu4s_currency value = { icu4s_currency_HUF }; return value; }
+extern const char icu4s_currency_IDR[];
+static inline icu4s_currency icu4s_currency_IDR_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.idr()") { icu4s_currency value = { icu4s_currency_IDR }; return value; }
+extern const char icu4s_currency_IEP[];
+static inline icu4s_currency icu4s_currency_IEP_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.iep()") { icu4s_currency value = { icu4s_currency_IEP }; return value; }
+extern const char icu4s_currency_ILP[];
+static inline icu4s_currency icu4s_currency_ILP_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.ilp()") { icu4s_currency value = { icu4s_currency_ILP }; return value; }
+extern const char icu4s_currency_ILR[];
+static inline icu4s_currency icu4s_currency_ILR_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.ilr()") { icu4s_currency value = { icu4s_currency_ILR }; return value; }
+extern const char icu4s_currency_ILS[];
+static inline icu4s_currency icu4s_currency_ILS_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.ils()") { icu4s_currency value = { icu4s_currency_ILS }; return value; }
+extern const char icu4s_currency_INR[];
+static inline icu4s_currency icu4s_currency_INR_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.inr()") { icu4s_currency value = { icu4s_currency_INR }; return value; }
+extern const char icu4s_currency_IQD[];
+static inline icu4s_currency icu4s_currency_IQD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.iqd()") { icu4s_currency value = { icu4s_currency_IQD }; return value; }
+extern const char icu4s_currency_IRR[];
+static inline icu4s_currency icu4s_currency_IRR_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.irr()") { icu4s_currency value = { icu4s_currency_IRR }; return value; }
+extern const char icu4s_currency_ISJ[];
+static inline icu4s_currency icu4s_currency_ISJ_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.isj()") { icu4s_currency value = { icu4s_currency_ISJ }; return value; }
+extern const char icu4s_currency_ISK[];
+static inline icu4s_currency icu4s_currency_ISK_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.isk()") { icu4s_currency value = { icu4s_currency_ISK }; return value; }
+extern const char icu4s_currency_ITL[];
+static inline icu4s_currency icu4s_currency_ITL_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.itl()") { icu4s_currency value = { icu4s_currency_ITL }; return value; }
+extern const char icu4s_currency_JMD[];
+static inline icu4s_currency icu4s_currency_JMD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.jmd()") { icu4s_currency value = { icu4s_currency_JMD }; return value; }
+extern const char icu4s_currency_JOD[];
+static inline icu4s_currency icu4s_currency_JOD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.jod()") { icu4s_currency value = { icu4s_currency_JOD }; return value; }
+extern const char icu4s_currency_JPY[];
+static inline icu4s_currency icu4s_currency_JPY_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.jpy()") { icu4s_currency value = { icu4s_currency_JPY }; return value; }
+extern const char icu4s_currency_KES[];
+static inline icu4s_currency icu4s_currency_KES_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.kes()") { icu4s_currency value = { icu4s_currency_KES }; return value; }
+extern const char icu4s_currency_KGS[];
+static inline icu4s_currency icu4s_currency_KGS_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.kgs()") { icu4s_currency value = { icu4s_currency_KGS }; return value; }
+extern const char icu4s_currency_KHR[];
+static inline icu4s_currency icu4s_currency_KHR_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.khr()") { icu4s_currency value = { icu4s_currency_KHR }; return value; }
+extern const char icu4s_currency_KMF[];
+static inline icu4s_currency icu4s_currency_KMF_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.kmf()") { icu4s_currency value = { icu4s_currency_KMF }; return value; }
+extern const char icu4s_currency_KPW[];
+static inline icu4s_currency icu4s_currency_KPW_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.kpw()") { icu4s_currency value = { icu4s_currency_KPW }; return value; }
+extern const char icu4s_currency_KRH[];
+static inline icu4s_currency icu4s_currency_KRH_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.krh()") { icu4s_currency value = { icu4s_currency_KRH }; return value; }
+extern const char icu4s_currency_KRO[];
+static inline icu4s_currency icu4s_currency_KRO_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.kro()") { icu4s_currency value = { icu4s_currency_KRO }; return value; }
+extern const char icu4s_currency_KRW[];
+static inline icu4s_currency icu4s_currency_KRW_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.krw()") { icu4s_currency value = { icu4s_currency_KRW }; return value; }
+extern const char icu4s_currency_KWD[];
+static inline icu4s_currency icu4s_currency_KWD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.kwd()") { icu4s_currency value = { icu4s_currency_KWD }; return value; }
+extern const char icu4s_currency_KYD[];
+static inline icu4s_currency icu4s_currency_KYD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.kyd()") { icu4s_currency value = { icu4s_currency_KYD }; return value; }
+extern const char icu4s_currency_KZT[];
+static inline icu4s_currency icu4s_currency_KZT_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.kzt()") { icu4s_currency value = { icu4s_currency_KZT }; return value; }
+extern const char icu4s_currency_LAK[];
+static inline icu4s_currency icu4s_currency_LAK_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.lak()") { icu4s_currency value = { icu4s_currency_LAK }; return value; }
+extern const char icu4s_currency_LBP[];
+static inline icu4s_currency icu4s_currency_LBP_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.lbp()") { icu4s_currency value = { icu4s_currency_LBP }; return value; }
+extern const char icu4s_currency_LKR[];
+static inline icu4s_currency icu4s_currency_LKR_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.lkr()") { icu4s_currency value = { icu4s_currency_LKR }; return value; }
+extern const char icu4s_currency_LRD[];
+static inline icu4s_currency icu4s_currency_LRD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.lrd()") { icu4s_currency value = { icu4s_currency_LRD }; return value; }
+extern const char icu4s_currency_LSL[];
+static inline icu4s_currency icu4s_currency_LSL_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.lsl()") { icu4s_currency value = { icu4s_currency_LSL }; return value; }
+extern const char icu4s_currency_LTL[];
+static inline icu4s_currency icu4s_currency_LTL_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.ltl()") { icu4s_currency value = { icu4s_currency_LTL }; return value; }
+extern const char icu4s_currency_LTT[];
+static inline icu4s_currency icu4s_currency_LTT_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.ltt()") { icu4s_currency value = { icu4s_currency_LTT }; return value; }
+extern const char icu4s_currency_LUC[];
+static inline icu4s_currency icu4s_currency_LUC_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.luc()") { icu4s_currency value = { icu4s_currency_LUC }; return value; }
+extern const char icu4s_currency_LUF[];
+static inline icu4s_currency icu4s_currency_LUF_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.luf()") { icu4s_currency value = { icu4s_currency_LUF }; return value; }
+extern const char icu4s_currency_LUL[];
+static inline icu4s_currency icu4s_currency_LUL_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.lul()") { icu4s_currency value = { icu4s_currency_LUL }; return value; }
+extern const char icu4s_currency_LVL[];
+static inline icu4s_currency icu4s_currency_LVL_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.lvl()") { icu4s_currency value = { icu4s_currency_LVL }; return value; }
+extern const char icu4s_currency_LVR[];
+static inline icu4s_currency icu4s_currency_LVR_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.lvr()") { icu4s_currency value = { icu4s_currency_LVR }; return value; }
+extern const char icu4s_currency_LYD[];
+static inline icu4s_currency icu4s_currency_LYD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.lyd()") { icu4s_currency value = { icu4s_currency_LYD }; return value; }
+extern const char icu4s_currency_MAD[];
+static inline icu4s_currency icu4s_currency_MAD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.mad()") { icu4s_currency value = { icu4s_currency_MAD }; return value; }
+extern const char icu4s_currency_MAF[];
+static inline icu4s_currency icu4s_currency_MAF_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.maf()") { icu4s_currency value = { icu4s_currency_MAF }; return value; }
+extern const char icu4s_currency_MCF[];
+static inline icu4s_currency icu4s_currency_MCF_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.mcf()") { icu4s_currency value = { icu4s_currency_MCF }; return value; }
+extern const char icu4s_currency_MDC[];
+static inline icu4s_currency icu4s_currency_MDC_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.mdc()") { icu4s_currency value = { icu4s_currency_MDC }; return value; }
+extern const char icu4s_currency_MDL[];
+static inline icu4s_currency icu4s_currency_MDL_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.mdl()") { icu4s_currency value = { icu4s_currency_MDL }; return value; }
+extern const char icu4s_currency_MGA[];
+static inline icu4s_currency icu4s_currency_MGA_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.mga()") { icu4s_currency value = { icu4s_currency_MGA }; return value; }
+extern const char icu4s_currency_MGF[];
+static inline icu4s_currency icu4s_currency_MGF_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.mgf()") { icu4s_currency value = { icu4s_currency_MGF }; return value; }
+extern const char icu4s_currency_MKD[];
+static inline icu4s_currency icu4s_currency_MKD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.mkd()") { icu4s_currency value = { icu4s_currency_MKD }; return value; }
+extern const char icu4s_currency_MKN[];
+static inline icu4s_currency icu4s_currency_MKN_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.mkn()") { icu4s_currency value = { icu4s_currency_MKN }; return value; }
+extern const char icu4s_currency_MLF[];
+static inline icu4s_currency icu4s_currency_MLF_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.mlf()") { icu4s_currency value = { icu4s_currency_MLF }; return value; }
+extern const char icu4s_currency_MMK[];
+static inline icu4s_currency icu4s_currency_MMK_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.mmk()") { icu4s_currency value = { icu4s_currency_MMK }; return value; }
+extern const char icu4s_currency_MNT[];
+static inline icu4s_currency icu4s_currency_MNT_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.mnt()") { icu4s_currency value = { icu4s_currency_MNT }; return value; }
+extern const char icu4s_currency_MOP[];
+static inline icu4s_currency icu4s_currency_MOP_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.mop()") { icu4s_currency value = { icu4s_currency_MOP }; return value; }
+extern const char icu4s_currency_MRO[];
+static inline icu4s_currency icu4s_currency_MRO_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.mro()") { icu4s_currency value = { icu4s_currency_MRO }; return value; }
+extern const char icu4s_currency_MRU[];
+static inline icu4s_currency icu4s_currency_MRU_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.mru()") { icu4s_currency value = { icu4s_currency_MRU }; return value; }
+extern const char icu4s_currency_MTL[];
+static inline icu4s_currency icu4s_currency_MTL_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.mtl()") { icu4s_currency value = { icu4s_currency_MTL }; return value; }
+extern const char icu4s_currency_MTP[];
+static inline icu4s_currency icu4s_currency_MTP_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.mtp()") { icu4s_currency value = { icu4s_currency_MTP }; return value; }
+extern const char icu4s_currency_MUR[];
+static inline icu4s_currency icu4s_currency_MUR_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.mur()") { icu4s_currency value = { icu4s_currency_MUR }; return value; }
+extern const char icu4s_currency_MVP[];
+static inline icu4s_currency icu4s_currency_MVP_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.mvp()") { icu4s_currency value = { icu4s_currency_MVP }; return value; }
+extern const char icu4s_currency_MVR[];
+static inline icu4s_currency icu4s_currency_MVR_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.mvr()") { icu4s_currency value = { icu4s_currency_MVR }; return value; }
+extern const char icu4s_currency_MWK[];
+static inline icu4s_currency icu4s_currency_MWK_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.mwk()") { icu4s_currency value = { icu4s_currency_MWK }; return value; }
+extern const char icu4s_currency_MXN[];
+static inline icu4s_currency icu4s_currency_MXN_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.mxn()") { icu4s_currency value = { icu4s_currency_MXN }; return value; }
+extern const char icu4s_currency_MXP[];
+static inline icu4s_currency icu4s_currency_MXP_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.mxp()") { icu4s_currency value = { icu4s_currency_MXP }; return value; }
+extern const char icu4s_currency_MXV[];
+static inline icu4s_currency icu4s_currency_MXV_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.mxv()") { icu4s_currency value = { icu4s_currency_MXV }; return value; }
+extern const char icu4s_currency_MYR[];
+static inline icu4s_currency icu4s_currency_MYR_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.myr()") { icu4s_currency value = { icu4s_currency_MYR }; return value; }
+extern const char icu4s_currency_MZE[];
+static inline icu4s_currency icu4s_currency_MZE_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.mze()") { icu4s_currency value = { icu4s_currency_MZE }; return value; }
+extern const char icu4s_currency_MZM[];
+static inline icu4s_currency icu4s_currency_MZM_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.mzm()") { icu4s_currency value = { icu4s_currency_MZM }; return value; }
+extern const char icu4s_currency_MZN[];
+static inline icu4s_currency icu4s_currency_MZN_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.mzn()") { icu4s_currency value = { icu4s_currency_MZN }; return value; }
+extern const char icu4s_currency_NAD[];
+static inline icu4s_currency icu4s_currency_NAD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.nad()") { icu4s_currency value = { icu4s_currency_NAD }; return value; }
+extern const char icu4s_currency_NGN[];
+static inline icu4s_currency icu4s_currency_NGN_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.ngn()") { icu4s_currency value = { icu4s_currency_NGN }; return value; }
+extern const char icu4s_currency_NIC[];
+static inline icu4s_currency icu4s_currency_NIC_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.nic()") { icu4s_currency value = { icu4s_currency_NIC }; return value; }
+extern const char icu4s_currency_NIO[];
+static inline icu4s_currency icu4s_currency_NIO_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.nio()") { icu4s_currency value = { icu4s_currency_NIO }; return value; }
+extern const char icu4s_currency_NLG[];
+static inline icu4s_currency icu4s_currency_NLG_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.nlg()") { icu4s_currency value = { icu4s_currency_NLG }; return value; }
+extern const char icu4s_currency_NOK[];
+static inline icu4s_currency icu4s_currency_NOK_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.nok()") { icu4s_currency value = { icu4s_currency_NOK }; return value; }
+extern const char icu4s_currency_NPR[];
+static inline icu4s_currency icu4s_currency_NPR_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.npr()") { icu4s_currency value = { icu4s_currency_NPR }; return value; }
+extern const char icu4s_currency_NZD[];
+static inline icu4s_currency icu4s_currency_NZD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.nzd()") { icu4s_currency value = { icu4s_currency_NZD }; return value; }
+extern const char icu4s_currency_OMR[];
+static inline icu4s_currency icu4s_currency_OMR_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.omr()") { icu4s_currency value = { icu4s_currency_OMR }; return value; }
+extern const char icu4s_currency_PAB[];
+static inline icu4s_currency icu4s_currency_PAB_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.pab()") { icu4s_currency value = { icu4s_currency_PAB }; return value; }
+extern const char icu4s_currency_PEI[];
+static inline icu4s_currency icu4s_currency_PEI_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.pei()") { icu4s_currency value = { icu4s_currency_PEI }; return value; }
+extern const char icu4s_currency_PEN[];
+static inline icu4s_currency icu4s_currency_PEN_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.pen()") { icu4s_currency value = { icu4s_currency_PEN }; return value; }
+extern const char icu4s_currency_PES[];
+static inline icu4s_currency icu4s_currency_PES_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.pes()") { icu4s_currency value = { icu4s_currency_PES }; return value; }
+extern const char icu4s_currency_PGK[];
+static inline icu4s_currency icu4s_currency_PGK_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.pgk()") { icu4s_currency value = { icu4s_currency_PGK }; return value; }
+extern const char icu4s_currency_PHP[];
+static inline icu4s_currency icu4s_currency_PHP_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.php()") { icu4s_currency value = { icu4s_currency_PHP }; return value; }
+extern const char icu4s_currency_PKR[];
+static inline icu4s_currency icu4s_currency_PKR_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.pkr()") { icu4s_currency value = { icu4s_currency_PKR }; return value; }
+extern const char icu4s_currency_PLN[];
+static inline icu4s_currency icu4s_currency_PLN_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.pln()") { icu4s_currency value = { icu4s_currency_PLN }; return value; }
+extern const char icu4s_currency_PLZ[];
+static inline icu4s_currency icu4s_currency_PLZ_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.plz()") { icu4s_currency value = { icu4s_currency_PLZ }; return value; }
+extern const char icu4s_currency_PTE[];
+static inline icu4s_currency icu4s_currency_PTE_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.pte()") { icu4s_currency value = { icu4s_currency_PTE }; return value; }
+extern const char icu4s_currency_PYG[];
+static inline icu4s_currency icu4s_currency_PYG_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.pyg()") { icu4s_currency value = { icu4s_currency_PYG }; return value; }
+extern const char icu4s_currency_QAR[];
+static inline icu4s_currency icu4s_currency_QAR_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.qar()") { icu4s_currency value = { icu4s_currency_QAR }; return value; }
+extern const char icu4s_currency_RHD[];
+static inline icu4s_currency icu4s_currency_RHD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.rhd()") { icu4s_currency value = { icu4s_currency_RHD }; return value; }
+extern const char icu4s_currency_ROL[];
+static inline icu4s_currency icu4s_currency_ROL_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.rol()") { icu4s_currency value = { icu4s_currency_ROL }; return value; }
+extern const char icu4s_currency_RON[];
+static inline icu4s_currency icu4s_currency_RON_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.ron()") { icu4s_currency value = { icu4s_currency_RON }; return value; }
+extern const char icu4s_currency_RSD[];
+static inline icu4s_currency icu4s_currency_RSD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.rsd()") { icu4s_currency value = { icu4s_currency_RSD }; return value; }
+extern const char icu4s_currency_RUB[];
+static inline icu4s_currency icu4s_currency_RUB_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.rub()") { icu4s_currency value = { icu4s_currency_RUB }; return value; }
+extern const char icu4s_currency_RUR[];
+static inline icu4s_currency icu4s_currency_RUR_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.rur()") { icu4s_currency value = { icu4s_currency_RUR }; return value; }
+extern const char icu4s_currency_RWF[];
+static inline icu4s_currency icu4s_currency_RWF_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.rwf()") { icu4s_currency value = { icu4s_currency_RWF }; return value; }
+extern const char icu4s_currency_SAR[];
+static inline icu4s_currency icu4s_currency_SAR_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.sar()") { icu4s_currency value = { icu4s_currency_SAR }; return value; }
+extern const char icu4s_currency_SBD[];
+static inline icu4s_currency icu4s_currency_SBD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.sbd()") { icu4s_currency value = { icu4s_currency_SBD }; return value; }
+extern const char icu4s_currency_SCR[];
+static inline icu4s_currency icu4s_currency_SCR_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.scr()") { icu4s_currency value = { icu4s_currency_SCR }; return value; }
+extern const char icu4s_currency_SDD[];
+static inline icu4s_currency icu4s_currency_SDD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.sdd()") { icu4s_currency value = { icu4s_currency_SDD }; return value; }
+extern const char icu4s_currency_SDG[];
+static inline icu4s_currency icu4s_currency_SDG_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.sdg()") { icu4s_currency value = { icu4s_currency_SDG }; return value; }
+extern const char icu4s_currency_SDP[];
+static inline icu4s_currency icu4s_currency_SDP_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.sdp()") { icu4s_currency value = { icu4s_currency_SDP }; return value; }
+extern const char icu4s_currency_SEK[];
+static inline icu4s_currency icu4s_currency_SEK_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.sek()") { icu4s_currency value = { icu4s_currency_SEK }; return value; }
+extern const char icu4s_currency_SGD[];
+static inline icu4s_currency icu4s_currency_SGD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.sgd()") { icu4s_currency value = { icu4s_currency_SGD }; return value; }
+extern const char icu4s_currency_SHP[];
+static inline icu4s_currency icu4s_currency_SHP_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.shp()") { icu4s_currency value = { icu4s_currency_SHP }; return value; }
+extern const char icu4s_currency_SIT[];
+static inline icu4s_currency icu4s_currency_SIT_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.sit()") { icu4s_currency value = { icu4s_currency_SIT }; return value; }
+extern const char icu4s_currency_SKK[];
+static inline icu4s_currency icu4s_currency_SKK_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.skk()") { icu4s_currency value = { icu4s_currency_SKK }; return value; }
+extern const char icu4s_currency_SLE[];
+static inline icu4s_currency icu4s_currency_SLE_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.sle()") { icu4s_currency value = { icu4s_currency_SLE }; return value; }
+extern const char icu4s_currency_SLL[];
+static inline icu4s_currency icu4s_currency_SLL_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.sll()") { icu4s_currency value = { icu4s_currency_SLL }; return value; }
+extern const char icu4s_currency_SOS[];
+static inline icu4s_currency icu4s_currency_SOS_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.sos()") { icu4s_currency value = { icu4s_currency_SOS }; return value; }
+extern const char icu4s_currency_SRD[];
+static inline icu4s_currency icu4s_currency_SRD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.srd()") { icu4s_currency value = { icu4s_currency_SRD }; return value; }
+extern const char icu4s_currency_SRG[];
+static inline icu4s_currency icu4s_currency_SRG_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.srg()") { icu4s_currency value = { icu4s_currency_SRG }; return value; }
+extern const char icu4s_currency_SSP[];
+static inline icu4s_currency icu4s_currency_SSP_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.ssp()") { icu4s_currency value = { icu4s_currency_SSP }; return value; }
+extern const char icu4s_currency_STD[];
+static inline icu4s_currency icu4s_currency_STD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.std()") { icu4s_currency value = { icu4s_currency_STD }; return value; }
+extern const char icu4s_currency_STN[];
+static inline icu4s_currency icu4s_currency_STN_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.stn()") { icu4s_currency value = { icu4s_currency_STN }; return value; }
+extern const char icu4s_currency_SUR[];
+static inline icu4s_currency icu4s_currency_SUR_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.sur()") { icu4s_currency value = { icu4s_currency_SUR }; return value; }
+extern const char icu4s_currency_SVC[];
+static inline icu4s_currency icu4s_currency_SVC_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.svc()") { icu4s_currency value = { icu4s_currency_SVC }; return value; }
+extern const char icu4s_currency_SYP[];
+static inline icu4s_currency icu4s_currency_SYP_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.syp()") { icu4s_currency value = { icu4s_currency_SYP }; return value; }
+extern const char icu4s_currency_SZL[];
+static inline icu4s_currency icu4s_currency_SZL_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.szl()") { icu4s_currency value = { icu4s_currency_SZL }; return value; }
+extern const char icu4s_currency_THB[];
+static inline icu4s_currency icu4s_currency_THB_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.thb()") { icu4s_currency value = { icu4s_currency_THB }; return value; }
+extern const char icu4s_currency_TJR[];
+static inline icu4s_currency icu4s_currency_TJR_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.tjr()") { icu4s_currency value = { icu4s_currency_TJR }; return value; }
+extern const char icu4s_currency_TJS[];
+static inline icu4s_currency icu4s_currency_TJS_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.tjs()") { icu4s_currency value = { icu4s_currency_TJS }; return value; }
+extern const char icu4s_currency_TMM[];
+static inline icu4s_currency icu4s_currency_TMM_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.tmm()") { icu4s_currency value = { icu4s_currency_TMM }; return value; }
+extern const char icu4s_currency_TMT[];
+static inline icu4s_currency icu4s_currency_TMT_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.tmt()") { icu4s_currency value = { icu4s_currency_TMT }; return value; }
+extern const char icu4s_currency_TND[];
+static inline icu4s_currency icu4s_currency_TND_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.tnd()") { icu4s_currency value = { icu4s_currency_TND }; return value; }
+extern const char icu4s_currency_TOP[];
+static inline icu4s_currency icu4s_currency_TOP_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.top()") { icu4s_currency value = { icu4s_currency_TOP }; return value; }
+extern const char icu4s_currency_TPE[];
+static inline icu4s_currency icu4s_currency_TPE_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.tpe()") { icu4s_currency value = { icu4s_currency_TPE }; return value; }
+extern const char icu4s_currency_TRL[];
+static inline icu4s_currency icu4s_currency_TRL_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.trl()") { icu4s_currency value = { icu4s_currency_TRL }; return value; }
+extern const char icu4s_currency_TRY[];
+static inline icu4s_currency icu4s_currency_TRY_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.try()") { icu4s_currency value = { icu4s_currency_TRY }; return value; }
+extern const char icu4s_currency_TTD[];
+static inline icu4s_currency icu4s_currency_TTD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.ttd()") { icu4s_currency value = { icu4s_currency_TTD }; return value; }
+extern const char icu4s_currency_TWD[];
+static inline icu4s_currency icu4s_currency_TWD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.twd()") { icu4s_currency value = { icu4s_currency_TWD }; return value; }
+extern const char icu4s_currency_TZS[];
+static inline icu4s_currency icu4s_currency_TZS_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.tzs()") { icu4s_currency value = { icu4s_currency_TZS }; return value; }
+extern const char icu4s_currency_UAH[];
+static inline icu4s_currency icu4s_currency_UAH_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.uah()") { icu4s_currency value = { icu4s_currency_UAH }; return value; }
+extern const char icu4s_currency_UAK[];
+static inline icu4s_currency icu4s_currency_UAK_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.uak()") { icu4s_currency value = { icu4s_currency_UAK }; return value; }
+extern const char icu4s_currency_UGS[];
+static inline icu4s_currency icu4s_currency_UGS_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.ugs()") { icu4s_currency value = { icu4s_currency_UGS }; return value; }
+extern const char icu4s_currency_UGX[];
+static inline icu4s_currency icu4s_currency_UGX_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.ugx()") { icu4s_currency value = { icu4s_currency_UGX }; return value; }
+extern const char icu4s_currency_USD[];
+static inline icu4s_currency icu4s_currency_USD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.usd()") { icu4s_currency value = { icu4s_currency_USD }; return value; }
+extern const char icu4s_currency_USN[];
+static inline icu4s_currency icu4s_currency_USN_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.usn()") { icu4s_currency value = { icu4s_currency_USN }; return value; }
+extern const char icu4s_currency_USS[];
+static inline icu4s_currency icu4s_currency_USS_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.uss()") { icu4s_currency value = { icu4s_currency_USS }; return value; }
+extern const char icu4s_currency_UYI[];
+static inline icu4s_currency icu4s_currency_UYI_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.uyi()") { icu4s_currency value = { icu4s_currency_UYI }; return value; }
+extern const char icu4s_currency_UYP[];
+static inline icu4s_currency icu4s_currency_UYP_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.uyp()") { icu4s_currency value = { icu4s_currency_UYP }; return value; }
+extern const char icu4s_currency_UYU[];
+static inline icu4s_currency icu4s_currency_UYU_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.uyu()") { icu4s_currency value = { icu4s_currency_UYU }; return value; }
+extern const char icu4s_currency_UYW[];
+static inline icu4s_currency icu4s_currency_UYW_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.uyw()") { icu4s_currency value = { icu4s_currency_UYW }; return value; }
+extern const char icu4s_currency_UZS[];
+static inline icu4s_currency icu4s_currency_UZS_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.uzs()") { icu4s_currency value = { icu4s_currency_UZS }; return value; }
+extern const char icu4s_currency_VEB[];
+static inline icu4s_currency icu4s_currency_VEB_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.veb()") { icu4s_currency value = { icu4s_currency_VEB }; return value; }
+extern const char icu4s_currency_VED[];
+static inline icu4s_currency icu4s_currency_VED_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.ved()") { icu4s_currency value = { icu4s_currency_VED }; return value; }
+extern const char icu4s_currency_VEF[];
+static inline icu4s_currency icu4s_currency_VEF_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.vef()") { icu4s_currency value = { icu4s_currency_VEF }; return value; }
+extern const char icu4s_currency_VES[];
+static inline icu4s_currency icu4s_currency_VES_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.ves()") { icu4s_currency value = { icu4s_currency_VES }; return value; }
+extern const char icu4s_currency_VND[];
+static inline icu4s_currency icu4s_currency_VND_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.vnd()") { icu4s_currency value = { icu4s_currency_VND }; return value; }
+extern const char icu4s_currency_VNN[];
+static inline icu4s_currency icu4s_currency_VNN_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.vnn()") { icu4s_currency value = { icu4s_currency_VNN }; return value; }
+extern const char icu4s_currency_VUV[];
+static inline icu4s_currency icu4s_currency_VUV_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.vuv()") { icu4s_currency value = { icu4s_currency_VUV }; return value; }
+extern const char icu4s_currency_WST[];
+static inline icu4s_currency icu4s_currency_WST_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.wst()") { icu4s_currency value = { icu4s_currency_WST }; return value; }
+extern const char icu4s_currency_XAD[];
+static inline icu4s_currency icu4s_currency_XAD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.xad()") { icu4s_currency value = { icu4s_currency_XAD }; return value; }
+extern const char icu4s_currency_XAF[];
+static inline icu4s_currency icu4s_currency_XAF_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.xaf()") { icu4s_currency value = { icu4s_currency_XAF }; return value; }
+extern const char icu4s_currency_XAG[];
+static inline icu4s_currency icu4s_currency_XAG_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.xag()") { icu4s_currency value = { icu4s_currency_XAG }; return value; }
+extern const char icu4s_currency_XAU[];
+static inline icu4s_currency icu4s_currency_XAU_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.xau()") { icu4s_currency value = { icu4s_currency_XAU }; return value; }
+extern const char icu4s_currency_XBA[];
+static inline icu4s_currency icu4s_currency_XBA_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.xba()") { icu4s_currency value = { icu4s_currency_XBA }; return value; }
+extern const char icu4s_currency_XBB[];
+static inline icu4s_currency icu4s_currency_XBB_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.xbb()") { icu4s_currency value = { icu4s_currency_XBB }; return value; }
+extern const char icu4s_currency_XBC[];
+static inline icu4s_currency icu4s_currency_XBC_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.xbc()") { icu4s_currency value = { icu4s_currency_XBC }; return value; }
+extern const char icu4s_currency_XBD[];
+static inline icu4s_currency icu4s_currency_XBD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.xbd()") { icu4s_currency value = { icu4s_currency_XBD }; return value; }
+extern const char icu4s_currency_XCD[];
+static inline icu4s_currency icu4s_currency_XCD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.xcd()") { icu4s_currency value = { icu4s_currency_XCD }; return value; }
+extern const char icu4s_currency_XCG[];
+static inline icu4s_currency icu4s_currency_XCG_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.xcg()") { icu4s_currency value = { icu4s_currency_XCG }; return value; }
+extern const char icu4s_currency_XDR[];
+static inline icu4s_currency icu4s_currency_XDR_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.xdr()") { icu4s_currency value = { icu4s_currency_XDR }; return value; }
+extern const char icu4s_currency_XEU[];
+static inline icu4s_currency icu4s_currency_XEU_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.xeu()") { icu4s_currency value = { icu4s_currency_XEU }; return value; }
+extern const char icu4s_currency_XFO[];
+static inline icu4s_currency icu4s_currency_XFO_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.xfo()") { icu4s_currency value = { icu4s_currency_XFO }; return value; }
+extern const char icu4s_currency_XFU[];
+static inline icu4s_currency icu4s_currency_XFU_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.xfu()") { icu4s_currency value = { icu4s_currency_XFU }; return value; }
+extern const char icu4s_currency_XOF[];
+static inline icu4s_currency icu4s_currency_XOF_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.xof()") { icu4s_currency value = { icu4s_currency_XOF }; return value; }
+extern const char icu4s_currency_XPD[];
+static inline icu4s_currency icu4s_currency_XPD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.xpd()") { icu4s_currency value = { icu4s_currency_XPD }; return value; }
+extern const char icu4s_currency_XPF[];
+static inline icu4s_currency icu4s_currency_XPF_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.xpf()") { icu4s_currency value = { icu4s_currency_XPF }; return value; }
+extern const char icu4s_currency_XPT[];
+static inline icu4s_currency icu4s_currency_XPT_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.xpt()") { icu4s_currency value = { icu4s_currency_XPT }; return value; }
+extern const char icu4s_currency_XRE[];
+static inline icu4s_currency icu4s_currency_XRE_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.xre()") { icu4s_currency value = { icu4s_currency_XRE }; return value; }
+extern const char icu4s_currency_XSU[];
+static inline icu4s_currency icu4s_currency_XSU_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.xsu()") { icu4s_currency value = { icu4s_currency_XSU }; return value; }
+extern const char icu4s_currency_XTS[];
+static inline icu4s_currency icu4s_currency_XTS_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.xts()") { icu4s_currency value = { icu4s_currency_XTS }; return value; }
+extern const char icu4s_currency_XUA[];
+static inline icu4s_currency icu4s_currency_XUA_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.xua()") { icu4s_currency value = { icu4s_currency_XUA }; return value; }
+extern const char icu4s_currency_XXX[];
+static inline icu4s_currency icu4s_currency_XXX_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.xxx()") { icu4s_currency value = { icu4s_currency_XXX }; return value; }
+extern const char icu4s_currency_YDD[];
+static inline icu4s_currency icu4s_currency_YDD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.ydd()") { icu4s_currency value = { icu4s_currency_YDD }; return value; }
+extern const char icu4s_currency_YER[];
+static inline icu4s_currency icu4s_currency_YER_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.yer()") { icu4s_currency value = { icu4s_currency_YER }; return value; }
+extern const char icu4s_currency_YUD[];
+static inline icu4s_currency icu4s_currency_YUD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.yud()") { icu4s_currency value = { icu4s_currency_YUD }; return value; }
+extern const char icu4s_currency_YUM[];
+static inline icu4s_currency icu4s_currency_YUM_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.yum()") { icu4s_currency value = { icu4s_currency_YUM }; return value; }
+extern const char icu4s_currency_YUN[];
+static inline icu4s_currency icu4s_currency_YUN_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.yun()") { icu4s_currency value = { icu4s_currency_YUN }; return value; }
+extern const char icu4s_currency_YUR[];
+static inline icu4s_currency icu4s_currency_YUR_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.yur()") { icu4s_currency value = { icu4s_currency_YUR }; return value; }
+extern const char icu4s_currency_ZAL[];
+static inline icu4s_currency icu4s_currency_ZAL_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.zal()") { icu4s_currency value = { icu4s_currency_ZAL }; return value; }
+extern const char icu4s_currency_ZAR[];
+static inline icu4s_currency icu4s_currency_ZAR_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.zar()") { icu4s_currency value = { icu4s_currency_ZAR }; return value; }
+extern const char icu4s_currency_ZMK[];
+static inline icu4s_currency icu4s_currency_ZMK_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.zmk()") { icu4s_currency value = { icu4s_currency_ZMK }; return value; }
+extern const char icu4s_currency_ZMW[];
+static inline icu4s_currency icu4s_currency_ZMW_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.zmw()") { icu4s_currency value = { icu4s_currency_ZMW }; return value; }
+extern const char icu4s_currency_ZRN[];
+static inline icu4s_currency icu4s_currency_ZRN_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.zrn()") { icu4s_currency value = { icu4s_currency_ZRN }; return value; }
+extern const char icu4s_currency_ZRZ[];
+static inline icu4s_currency icu4s_currency_ZRZ_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.zrz()") { icu4s_currency value = { icu4s_currency_ZRZ }; return value; }
+extern const char icu4s_currency_ZWD[];
+static inline icu4s_currency icu4s_currency_ZWD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.zwd()") { icu4s_currency value = { icu4s_currency_ZWD }; return value; }
+extern const char icu4s_currency_ZWG[];
+static inline icu4s_currency icu4s_currency_ZWG_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.zwg()") { icu4s_currency value = { icu4s_currency_ZWG }; return value; }
+extern const char icu4s_currency_ZWL[];
+static inline icu4s_currency icu4s_currency_ZWL_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.zwl()") { icu4s_currency value = { icu4s_currency_ZWL }; return value; }
+extern const char icu4s_currency_ZWR[];
+static inline icu4s_currency icu4s_currency_ZWR_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.zwr()") { icu4s_currency value = { icu4s_currency_ZWR }; return value; }
+
 // The locales.
 typedef struct ICU4S_NAME("ICULocale") icu4s_locale { const char * _Nonnull identifier; } icu4s_locale;
 extern const char icu4s_locale_af[];

@@ -9,6 +9,7 @@
     "calendars": [
      "gregorian"
     ],
+    "currencies": null,
     "locales": [
      "de",
      "en",
@@ -20,6 +21,7 @@
    },
    "names/regions": {
     "calendars": null,
+    "currencies": null,
     "locales": [
      "de",
      "en",
@@ -46,6 +48,7 @@
      "gregorian",
      "japanese"
     ],
+    "currencies": null,
     "locales": [
      "ja"
     ],
@@ -53,6 +56,7 @@
    },
    "names/regions": {
     "calendars": null,
+    "currencies": null,
     "locales": [
      "ja"
     ],
@@ -75,6 +79,7 @@
      "hebrew",
      "islamic-umalqura"
     ],
+    "currencies": null,
     "locales": [
      "ar",
      "he"
@@ -83,6 +88,7 @@
    },
    "names/regions": {
     "calendars": null,
+    "currencies": null,
     "locales": [
      "ar",
      "he"
@@ -106,6 +112,7 @@
      "chinese",
      "dangi"
     ],
+    "currencies": null,
     "locales": [
      "zh-Hant-HK"
     ],
@@ -113,6 +120,7 @@
    },
    "names/regions": {
     "calendars": null,
+    "currencies": null,
     "locales": [
      "zh-Hant-HK"
     ],
@@ -134,6 +142,7 @@
     "calendars": [
      "buddhist"
     ],
+    "currencies": null,
     "locales": [
      "th",
      "en-GB",
@@ -143,6 +152,7 @@
    },
    "names/regions": {
     "calendars": null,
+    "currencies": null,
     "locales": [
      "th",
      "en-GB",
@@ -184,6 +194,7 @@
      "persian",
      "roc"
     ],
+    "currencies": null,
     "locales": [
      "de",
      "ja"
@@ -192,6 +203,7 @@
    },
    "names/regions": {
     "calendars": null,
+    "currencies": null,
     "locales": [
      "de",
      "ja"
@@ -214,11 +226,13 @@
     "calendars": [
      "gregorian"
     ],
+    "currencies": null,
     "locales": [],
     "zones": null
    },
    "names/regions": {
     "calendars": null,
+    "currencies": null,
     "locales": [],
     "zones": null
    }
@@ -238,6 +252,7 @@
     "calendars": [
      "japanese"
     ],
+    "currencies": null,
     "locales": [
      "ja",
      "pt-PT"
@@ -246,6 +261,7 @@
    },
    "names/regions": {
     "calendars": null,
+    "currencies": null,
     "locales": [
      "de",
      "fr",
@@ -269,6 +285,7 @@
     "calendars": [
      "gregorian"
     ],
+    "currencies": null,
     "locales": [
      "en-GB",
      "de-CH"
@@ -277,6 +294,7 @@
    },
    "names/regions": {
     "calendars": null,
+    "currencies": null,
     "locales": [
      "en"
     ],
@@ -298,6 +316,7 @@
     "calendars": [
      "gregorian"
     ],
+    "currencies": null,
     "locales": [
      "de",
      "en",
@@ -311,6 +330,7 @@
     "calendars": [
      "gregorian"
     ],
+    "currencies": null,
     "locales": [
      "de",
      "en",
@@ -322,6 +342,7 @@
    },
    "numbers": {
     "calendars": null,
+    "currencies": null,
     "locales": [
      "de",
      "en",
@@ -348,6 +369,7 @@
     "calendars": [
      "gregorian"
     ],
+    "currencies": null,
     "locales": [
      "de"
     ],
@@ -357,6 +379,7 @@
     "calendars": [
      "gregorian"
     ],
+    "currencies": null,
     "locales": [
      "de"
     ],
@@ -364,6 +387,7 @@
    },
    "numbers": {
     "calendars": null,
+    "currencies": null,
     "locales": [
      "de"
     ],
@@ -388,6 +412,7 @@
      "hebrew",
      "buddhist"
     ],
+    "currencies": null,
     "locales": [
      "ar-EG",
      "he",
@@ -401,6 +426,7 @@
      "hebrew",
      "buddhist"
     ],
+    "currencies": null,
     "locales": [
      "ar-EG",
      "he",
@@ -410,6 +436,7 @@
    },
    "numbers": {
     "calendars": null,
+    "currencies": null,
     "locales": [
      "ar-EG",
      "he",
@@ -435,6 +462,7 @@
      "gregorian",
      "chinese"
     ],
+    "currencies": null,
     "locales": [
      "zh-Hant-TW",
      "haw"
@@ -446,6 +474,7 @@
      "gregorian",
      "chinese"
     ],
+    "currencies": null,
     "locales": [
      "zh-Hant-TW",
      "haw"
@@ -454,6 +483,7 @@
    },
    "numbers": {
     "calendars": null,
+    "currencies": null,
     "locales": [
      "zh-Hant-TW",
      "haw"
@@ -477,6 +507,7 @@
     "calendars": [
      "gregorian"
     ],
+    "currencies": null,
     "locales": [
      "en-US-posix",
      "fr-ML"
@@ -487,6 +518,7 @@
     "calendars": [
      "gregorian"
     ],
+    "currencies": null,
     "locales": [
      "en-US-posix",
      "fr-ML"
@@ -495,6 +527,7 @@
    },
    "names/regions": {
     "calendars": null,
+    "currencies": null,
     "locales": [
      "sv"
     ],
@@ -502,6 +535,7 @@
    },
    "numbers": {
     "calendars": null,
+    "currencies": null,
     "locales": [
      "en-US-posix",
      "fr-ML"
@@ -526,6 +560,7 @@
     "calendars": [
      "gregorian"
     ],
+    "currencies": null,
     "locales": [
      "de"
     ],
@@ -535,6 +570,7 @@
     "calendars": [
      "gregorian"
     ],
+    "currencies": null,
     "locales": [
      "de"
     ],
@@ -542,6 +578,7 @@
    },
    "numbers": {
     "calendars": null,
+    "currencies": null,
     "locales": [
      "de"
     ],
@@ -549,6 +586,7 @@
    },
    "zones/names": {
     "calendars": null,
+    "currencies": null,
     "locales": [
      "de"
     ],
@@ -558,6 +596,7 @@
    },
    "zones/rules": {
     "calendars": null,
+    "currencies": null,
     "locales": [],
     "zones": [
      "Europe/Berlin"
@@ -582,6 +621,7 @@
     "calendars": [
      "gregorian"
     ],
+    "currencies": null,
     "locales": [
      "de",
      "en",
@@ -595,6 +635,7 @@
     "calendars": [
      "gregorian"
     ],
+    "currencies": null,
     "locales": [
      "de",
      "en",
@@ -606,6 +647,7 @@
    },
    "numbers": {
     "calendars": null,
+    "currencies": null,
     "locales": [
      "de",
      "en",
@@ -617,6 +659,7 @@
    },
    "zones/names": {
     "calendars": null,
+    "currencies": null,
     "locales": [
      "de",
      "en",
@@ -634,6 +677,7 @@
    },
    "zones/rules": {
     "calendars": null,
+    "currencies": null,
     "locales": [],
     "zones": [
      "Asia/Kolkata",
@@ -662,6 +706,7 @@
     "calendars": [
      "gregorian"
     ],
+    "currencies": null,
     "locales": [
      "en-GB",
      "ja"
@@ -672,6 +717,7 @@
     "calendars": [
      "gregorian"
     ],
+    "currencies": null,
     "locales": [
      "en-GB",
      "ja"
@@ -680,6 +726,7 @@
    },
    "numbers": {
     "calendars": null,
+    "currencies": null,
     "locales": [
      "en-GB",
      "ja"
@@ -688,6 +735,7 @@
    },
    "zones/names": {
     "calendars": null,
+    "currencies": null,
     "locales": [
      "en-GB",
      "ja"
@@ -696,6 +744,7 @@
    },
    "zones/rules": {
     "calendars": null,
+    "currencies": null,
     "locales": [],
     "zones": null
    }
@@ -718,6 +767,7 @@
     "calendars": [
      "gregorian"
     ],
+    "currencies": null,
     "locales": null,
     "zones": null
    },
@@ -725,16 +775,19 @@
     "calendars": [
      "gregorian"
     ],
+    "currencies": null,
     "locales": null,
     "zones": null
    },
    "numbers": {
     "calendars": null,
+    "currencies": null,
     "locales": null,
     "zones": null
    },
    "zones/names": {
     "calendars": null,
+    "currencies": null,
     "locales": null,
     "zones": [
      "Europe/Berlin",
@@ -743,6 +796,7 @@
    },
    "zones/rules": {
     "calendars": null,
+    "currencies": null,
     "locales": [],
     "zones": [
      "Europe/Berlin",
@@ -759,6 +813,130 @@
   }
  },
  {
+  "crc": 4165377649,
+  "helpers": 7,
+  "list": 120,
+  "locales": 9,
+  "requests": {
+   "currencies": {
+    "calendars": null,
+    "currencies": [
+     "EUR"
+    ],
+    "locales": [
+     "de"
+    ],
+    "zones": null
+   },
+   "numbers": {
+    "calendars": null,
+    "currencies": null,
+    "locales": [
+     "de"
+    ],
+    "zones": null
+   },
+   "plurals": {
+    "calendars": null,
+    "currencies": null,
+    "locales": [
+     "de"
+    ],
+    "zones": null
+   }
+  },
+  "tables": {
+   "currencies": 153,
+   "numbers": 500,
+   "plurals": 123
+  }
+ },
+ {
+  "crc": 3181402047,
+  "helpers": 139,
+  "list": 1484,
+  "locales": 145,
+  "requests": {
+   "currencies": {
+    "calendars": null,
+    "currencies": [
+     "USD",
+     "JPY",
+     "PTE",
+     "XYZ"
+    ],
+    "locales": [
+     "en",
+     "ja",
+     "pt-CV"
+    ],
+    "zones": null
+   },
+   "numbers": {
+    "calendars": null,
+    "currencies": null,
+    "locales": [
+     "en",
+     "ja",
+     "pt-CV"
+    ],
+    "zones": null
+   },
+   "plurals": {
+    "calendars": null,
+    "currencies": null,
+    "locales": [
+     "en",
+     "ja",
+     "pt-CV"
+    ],
+    "zones": null
+   }
+  },
+  "tables": {
+   "currencies": 1038,
+   "numbers": 764,
+   "plurals": 452
+  }
+ },
+ {
+  "crc": 1810332713,
+  "helpers": 45,
+  "list": 508,
+  "locales": 48,
+  "requests": {
+   "currencies": {
+    "calendars": null,
+    "currencies": null,
+    "locales": [
+     "fr-CA"
+    ],
+    "zones": null
+   },
+   "numbers": {
+    "calendars": null,
+    "currencies": null,
+    "locales": [
+     "fr-CA"
+    ],
+    "zones": null
+   },
+   "plurals": {
+    "calendars": null,
+    "currencies": null,
+    "locales": [
+     "fr-CA"
+    ],
+    "zones": null
+   }
+  },
+  "tables": {
+   "currencies": 24371,
+   "numbers": 604,
+   "plurals": 196
+  }
+ },
+ {
   "crc": 3709829282,
   "helpers": 0,
   "list": 9628,
@@ -768,6 +946,7 @@
     "calendars": [
      "gregorian"
     ],
+    "currencies": null,
     "locales": null,
     "zones": null
    },
@@ -775,16 +954,19 @@
     "calendars": [
      "gregorian"
     ],
+    "currencies": null,
     "locales": null,
     "zones": null
    },
    "names/regions": {
     "calendars": null,
+    "currencies": null,
     "locales": null,
     "zones": null
    },
    "numbers": {
     "calendars": null,
+    "currencies": null,
     "locales": null,
     "zones": null
    }
@@ -804,21 +986,25 @@
   "requests": {
    "dates/names": {
     "calendars": null,
+    "currencies": null,
     "locales": null,
     "zones": null
    },
    "dates/patterns": {
     "calendars": null,
+    "currencies": null,
     "locales": null,
     "zones": null
    },
    "names/regions": {
     "calendars": null,
+    "currencies": null,
     "locales": null,
     "zones": null
    },
    "numbers": {
     "calendars": null,
+    "currencies": null,
     "locales": null,
     "zones": null
    }

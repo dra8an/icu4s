@@ -37,6 +37,7 @@ LOCALE_LIST_SYMBOL = "icu4s_locales_v1"
 LOCALE_SYMBOL = "icu4s_locale_"
 CALENDAR_SYMBOL = "icu4s_calendar_"
 ZONE_SYMBOL = "icu4s_zone_"
+CURRENCY_SYMBOL = "icu4s_currency_"
 CALENDAR_FUNCTION = "icu4s_fields_"    # code of the library, not data: the function of a calendar
 # kind -> symbol
 SYMBOLS = {
@@ -194,6 +195,14 @@ def header(args):
             out.append("extern const char %s[];" % symbol)
             out.append("static inline icu4s_zone %s_value(void) ICU4S_NAME(\"getter:ICUTimeZoneIdentifier.%s()\") { icu4s_zone value = { %s }; return value; }"
                        % (symbol, zone_symbol(zone).lower(), symbol))
+    if "currencies" in full.tables:
+        out += ["", "// The currencies: the values of the key \"currency\".",
+                "typedef struct ICU4S_NAME(\"ICUCurrencyIdentifier\") icu4s_currency { const char * _Nonnull code; } icu4s_currency;"]
+        for code in full.tables["currencies"].currencies():
+            symbol = CURRENCY_SYMBOL + code
+            out.append("extern const char %s[];" % symbol)
+            out.append("static inline icu4s_currency %s_value(void) ICU4S_NAME(\"getter:ICUCurrencyIdentifier.%s()\") { icu4s_currency value = { %s }; return value; }"
+                       % (symbol, code.lower(), symbol))
     out += ["", "// The locales.",
             "typedef struct ICU4S_NAME(\"ICULocale\") icu4s_locale { const char * _Nonnull identifier; } icu4s_locale;"]
     for locale in locales:

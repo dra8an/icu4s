@@ -103,8 +103,8 @@ import ICU4STestSupport
                 var isCompact = false
                 if case .compact = options.notation { isCompact = true }
                 if case .currency = options.unit {
-                    formatters[key] = isCompact ? full.compactCurrencyFormat.formatter(options, inLocaleIdentifier: fields[0])
-                        : full.currencyFormat.formatter(options, inLocaleIdentifier: fields[0])
+                    formatters[key] = isCompact ? full.compactCurrencyFormat.formatter(currencyCode: nil, options, inLocaleIdentifier: fields[0])
+                        : full.currencyFormat.formatter(currencyCode: nil, options, inLocaleIdentifier: fields[0])
                 } else {
                     formatters[key] = isCompact ? full.compactNumberFormat.formatter(options, inLocaleIdentifier: fields[0])
                         : full.numberFormat.formatter(options, inLocaleIdentifier: fields[0])
@@ -172,15 +172,15 @@ import ICU4STestSupport
         let options = try #require(ICUNumberOptions(skeleton: skeleton), "\(skeleton)")
         var isCompact = false
         if case .compact = options.notation { isCompact = true }
-        let formatter = isCompact ? full.compactCurrencyFormat.formatter(options, inLocaleIdentifier: locale) : full.currencyFormat.formatter(options, inLocaleIdentifier: locale)
+        let formatter = isCompact ? full.compactCurrencyFormat.formatter(currencyCode: nil, options, inLocaleIdentifier: locale) : full.currencyFormat.formatter(currencyCode: nil, options, inLocaleIdentifier: locale)
         return try #require(formatter.format(decimal: number))
     }
 
     /// The values are those of ICU4C 80.
     @Test func amounts() throws {
-        let dollars = full.currencyFormat.formatter(currency: "USD", inLocaleIdentifier: "en")
+        let dollars = full.currencyFormat.formatter(currencyCode: "USD", inLocaleIdentifier: "en")
         #expect(dollars.format(1234.5) == "$1,234.50" && dollars.format(-5) == "-$5.00" && dollars.missing.isEmpty)
-        #expect(full.currencyFormat.formatter(currency: "EUR", inLocaleIdentifier: "de").format(1234.5) == "1.234,50\u{A0}€")
+        #expect(full.currencyFormat.formatter(currencyCode: "EUR", inLocaleIdentifier: "de").format(1234.5) == "1.234,50\u{A0}€")
         // The digits of the currency: none for the yen, 3 for the dinar of Bahrain.
         #expect(try text("currency/JPY", "1234.5") == "¥1,234" && text("currency/BHD", "1234.5") == "BHD\u{A0}1,234.500")
         // The widths. A space after a currency that ends with a letter.

@@ -100,7 +100,7 @@ A port of ICU4C's number formatter (decision 35). Steps:
 - [x] N2. The core: `DecimalQuantity.swift`, `NumberPattern.swift`, `NumberFormat.swift`, `NumberSkeleton.swift`. Against ICU4C: 84 skeletons × 63 numbers × 960 identifiers = 5,080,320 texts, all the same but 2 known cases where ICU4C is wrong (decision 36).
 - [x] N3. The plural rules (cardinal and ordinal): a new kind `plurals`, from `supplemental/plurals.xml` and `ordinals.xml`. ICU4C: `plurrule.cpp`; tests `plurults.cpp`. Then the day of the month as "1st" in dates (`ddd`, `TestDayNames`).
 - [x] N4. Compact notation (`compact-short`, `compact-long`): a new kind with the compact patterns. ICU4C: `number_compact.cpp`.
-- [x] N5 (but the cut by currency: next). Currencies: names and symbols (a new kind, cut by currency), the digits and rounding of each currency (`supplementalData.xml`), the currency patterns and spacing, `unit-width-*`. ICU4C: `number_currencysymbols.cpp`, `ucurr.cpp`.
+- [x] N5. Currencies: names and symbols (a new kind, cut by currency), the digits and rounding of each currency (`supplementalData.xml`), the currency patterns and spacing, `unit-width-*`. ICU4C: `number_currencysymbols.cpp`, `ucurr.cpp`.
 - [ ] N6. A scale by any factor; the styles and patterns of `DecimalFormat` (`number_mapper.cpp`): decimal, percent, scientific, currency, a pattern as text, padding.
 - [ ] N7. ICU4C's tests: `numbertest_api.cpp`, `numbertest_skeletons.cpp`, `numbertest_decimalquantity.cpp`, `numbertest_patternstring.cpp`, `numberpermutationtest.txt`, `numberformattestspecification.txt`, `numfmtst.cpp`.
 - 2026-11-17. Number formatting N1 and N2 done. Tests: 102 + 19.
@@ -108,3 +108,4 @@ A port of ICU4C's number formatter (decision 35). Steps:
 - 2026-11-17. The day of the month as a name in dates (`ddd`: "Jan 1st", "1er avr."): the same as ICU4C for 31 days in 960 identifiers and 3 calendars; `TestDayNames` of `dtfmttst.cpp` ported. Tests: 107 + 19.
 - 2026-11-17. Compact notation done (decision 39): 8,110,080 texts the same as ICU4C but the 2 known cases. Tests: 110 + 19.
 - 2026-11-17. Currencies done (decision 40) but the cut by currency. Numbers: 133 skeletons × 91 numbers × 960 identifiers = 11,235,840 texts, the same as ICU4C but 3 known cases. Tests: 114 + 19.
+- 2026-11-17. The cut by currency done: currency values in the code (`.eur`), the manifest key `currency`, `currencyCode:` at run time with a list in the configuration. The example check has a money app (case 9). Tests: 114 + 19.
