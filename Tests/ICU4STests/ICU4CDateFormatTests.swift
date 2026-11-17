@@ -79,3 +79,140 @@ enum ICU4CSetup {
     @Test func testGenericTime() throws { try run("TestGenericTime", count: 20) }
     @Test func testGenericTimeZoneOrder() throws { try run("TestGenericTimeZoneOrder", count: 12) }
 }
+
+/// The tests of dtfmttst.cpp that are a list of checks, each a pattern, a point in time and the expected text
+/// (Tests/Golden/dtfmttst-asserts.tsv, which Verification/dtfmttst_asserts.py takes from the C++ file). The zone is GMT.
+@Suite struct ICU4CDateFormatCheckTests {
+    func run(_ test: String, count: Int) throws {
+        let zone = try #require(full.timeZones.zone(identifier: "GMT"))
+        var done = 0
+        for line in golden("dtfmttst-asserts.tsv") {
+            let fields = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
+            guard fields[0] == test else { continue }
+            let formatter = try ICU4CSetup.formatter(fields[2], fields[1] == "root" ? "und" : fields[1])
+            let text = formatter.format(secondsSince1970: Double(fields[3])! / 1000, in: zone)
+            #expect(text == fields[4], "\(test), \(fields[1]): \"\(fields[2])\" at \(fields[3])")
+            done += 1
+        }
+        #expect(done == count)
+    }
+
+    @Test func testAmPmMidnightNoon() throws { try run("TestAmPmMidnightNoon", count: 36) }
+    @Test func testFlexibleDayPeriod() throws { try run("TestFlexibleDayPeriod", count: 36) }
+    @Test func testDayPeriodWithLocales() throws { try run("TestDayPeriodWithLocales", count: 15) }
+    @Test func testMinuteSecondFieldsInOddPlaces() throws { try run("TestMinuteSecondFieldsInOddPlaces", count: 17) }
+}
+
+@Suite struct ICU4CDateFormatTests {
+    @Test func testPatternFromSkeleton() throws {
+        let cases = [
+            ("en", "jjmm", "h:mm\u{202F}a"), ("en", "JJmm", "hh:mm"), ("de", "jjmm", "HH:mm"), ("de", "JJmm", "HH:mm"),
+            ("en", "SSSSm", "mm:ss.SSSS"), ("en", "mSSSS", "mm:ss.SSSS"), ("en", "SSSm", "mm:ss.SSS"), ("en", "mSSS", "mm:ss.SSS"),
+            ("en", "SSm", "mm:ss.SS"), ("en", "mSS", "mm:ss.SS"), ("en", "Sm", "mm:ss.S"), ("en", "mS", "mm:ss.S"),
+            ("en", "S", "S"), ("en", "SS", "SS"), ("en", "SSS", "SSS"), ("en", "SSSS", "SSSS"),
+            ("en", "jmsSSS", "h:mm:ss.SSS\u{202F}a"), ("en", "jmSSS", "h:mm:ss.SSS\u{202F}a"),
+            ("en", "sS", "s.S"), ("en", "sSS", "s.SS"), ("en", "sSSS", "s.SSS"), ("en", "sSSSS", "s.SSSS"), ("en", "sS", "s.S"),
+            ("en", "msS", "mm:ss.S"), ("en", "msSS", "mm:ss.SS"), ("en", "msSSS", "mm:ss.SSS"), ("en", "msSSSS", "mm:ss.SSSS"),
+        ]
+        for (locale, skeleton, expected) in cases {
+            let formatter = try #require(full.dateFormat.formatter(skeleton: skeleton, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: locale))
+            #expect(formatter.pattern == expected, "\(locale) \(skeleton)")
+        }
+    }
+}
+
+extension ICU4CDateFormatTests {
+    /// The 3 dates are 2 of the fourth month of the year 29 of the cycle 78, the leap month after it, and the
+    /// fifth month: 22 April, 22 May and 20 June 2012 (the comments of ICU4C give these dates).
+    @Test func testMonthPatterns() throws {
+        let dates = [ICU4CSetup.date(2012, 4, 22), ICU4CSetup.date(2012, 5, 22), ICU4CSetup.date(2012, 6, 20)]
+        // A style of ICU4C, or the number of a pattern: "y-Ml-d", "G'x'y-Ml-d", "U-M-d", "U MMM d".
+        let patterns = [1: "y-Ml-d", 2: "G'x'y-Ml-d", 3: "U-M-d", 4: "U MMM d"]
+        let long = 0, short = -1
+        let items: [(String, Int, [String])] = [
+            ("root@calendar=chinese", long, ["2012(ren-chen) M04 2", "2012(ren-chen) M04bis 2", "2012(ren-chen) M05 2"]),
+            ("root@calendar=chinese", short, ["2012-04-02", "2012-04bis-02", "2012-05-02"]),
+            ("root@calendar=chinese", 1, ["29-4-2", "29-4bis-2", "29-5-2"]),
+            ("root@calendar=chinese", 2, ["78x29-4-2", "78x29-4bis-2", "78x29-5-2"]),
+            ("root@calendar=chinese", 3, ["ren-chen-4-2", "ren-chen-4bis-2", "ren-chen-5-2"]),
+            ("root@calendar=chinese", 4, ["ren-chen M04 2", "ren-chen M04bis 2", "ren-chen M05 2"]),
+            ("en@calendar=gregorian", 3, ["2012-4-22", "2012-5-22", "2012-6-20"]),
+            ("en@calendar=chinese", long, ["Fourth Month 2, 2012(ren-chen)", "Fourth Monthbis 2, 2012(ren-chen)", "Fifth Month 2, 2012(ren-chen)"]),
+            ("en@calendar=chinese", short, ["4/2/2012", "4bis/2/2012", "5/2/2012"]),
+            ("zh@calendar=chinese", long, ["2012壬辰年四月初二", "2012壬辰年闰四月初二", "2012壬辰年五月初二"]),
+            ("zh@calendar=chinese", short, ["2012/4/2", "2012/闰4/2", "2012/5/2"]),
+            ("zh@calendar=chinese", 3, ["壬辰-4-2", "壬辰-闰4-2", "壬辰-5-2"]),
+            ("zh@calendar=chinese", 4, ["壬辰 四月 2", "壬辰 闰四月 2", "壬辰 五月 2"]),
+            ("zh_Hant@calendar=chinese", long, ["2012壬辰年四月初二", "2012壬辰年閏四月初二", "2012壬辰年五月初二"]),
+            ("zh_Hant@calendar=chinese", short, ["2012/4/2", "2012/閏4/2", "2012/5/2"]),
+            ("fr@calendar=chinese", long, ["2 sìyuè ren-chen", "2 sìyuèbis ren-chen", "2 wǔyuè ren-chen"]),
+            ("fr@calendar=chinese", short, ["2/4/29", "2/4bis/29", "2/5/29"]),
+            ("en@calendar=dangi", long, ["Third Monthbis 2, 2012(ren-chen)", "Fourth Month 2, 2012(ren-chen)", "Fifth Month 1, 2012(ren-chen)"]),
+            ("en@calendar=dangi", short, ["3bis/2/2012", "4/2/2012", "5/1/2012"]),
+            ("en@calendar=dangi", 2, ["78x29-3bis-2", "78x29-4-2", "78x29-5-1"]),
+            ("ko@calendar=dangi", long, ["임진년 윤3월 2일", "임진년 4월 2일", "임진년 5월 1일"]),
+            ("ko@calendar=dangi", short, ["29. 윤3. 2.", "29. 4. 2.", "29. 5. 1."]),
+        ]
+        for (locale, style, expected) in items {
+            let parts = locale.split(separator: "@")
+            let identifier = parts[0] == "root" ? "und" : parts[0].replacingOccurrences(of: "_", with: "-")
+            let calendar = String(parts[1].dropFirst("calendar=".count))
+            let formatter: ICUDateFormatter
+            if let pattern = patterns[style] {
+                formatter = try #require(full.dateFormat.formatter(pattern: pattern, calendarIdentifier: calendar, among: allCalendars, inLocaleIdentifier: identifier))
+            } else {
+                formatter = try #require(full.dateFormat.formatter(date: style == long ? .long : .short, calendarIdentifier: calendar, among: allCalendars, inLocaleIdentifier: identifier))
+            }
+            #expect(dates.map { formatter.format(secondsSince1970: $0, in: ICU4CSetup.zone) } == expected, "\(locale), style \(style)")
+            #expect(formatter.unsupportedFields.isEmpty)
+        }
+    }
+
+    @Test func testFormatsWithNumberSystems() throws {
+        // In UTC: 31 December 2015, 10:00; 19 Tevet 5776; the day 21 of the month 11 of the year yi-wei.
+        let date = 1_451_556_000.0
+        let zone = try #require(full.timeZones.zone(identifier: "UTC"))
+        let items: [(String, String, ICUDateStyle, String, String)] = [
+            ("haw", "gregorian", .short, "d/M/yy", "31/xii/15"),
+            ("he", "hebrew", .long, "d בMMMM y", "י״ט בטבת תשע״ו"),
+            ("zh", "chinese", .long, "rU年MMMd", "2015乙未年十一月廿一"),
+            ("zh-Hant", "chinese", .long, "rU年MMMd", "2015乙未年冬月廿一"),
+            ("ja", "chinese", .long, "U年MMMd日", "乙未年十一月二一日"),
+        ]
+        for (locale, calendar, style, pattern, expected) in items {
+            let formatter = try #require(full.dateFormat.formatter(date: style, calendarIdentifier: calendar, among: allCalendars, inLocaleIdentifier: locale))
+            #expect(formatter.format(secondsSince1970: date, in: zone) == expected, "\(locale) \(calendar)")
+            #expect(formatter.pattern == pattern, "\(locale) \(calendar)")
+        }
+    }
+
+    /// The first 6 cases. The other 10 have the keywords "rg" and "hc" in the locale, which the library does not read.
+    @Test func testHourCycle() throws {
+        let date = -845_601_267.742   // 16 March 1943, 3:45 PM
+        let cases = [
+            ("en-US", "Tuesday, March 16, 1943 at 3:45:32\u{202F}PM"), ("en-CA", "Tuesday, March 16, 1943 at 3:45:32\u{202F}p.m."),
+            ("en-GB", "Tuesday, 16 March 1943 at 15:45:32"), ("en-AU", "Tuesday, 16 March 1943 at 3:45:32\u{202F}pm"),
+            ("en-CO", "Tuesday, March 16, 1943 at 3:45:32\u{202F}PM"), ("en-MX", "Tuesday, March 16, 1943 at 3:45:32\u{202F}PM"),
+        ]
+        for (locale, expected) in cases {
+            let formatter = try #require(full.dateFormat.formatter(date: .full, time: .medium, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: locale))
+            #expect(formatter.format(secondsSince1970: date, in: ICU4CSetup.zone) == expected, "\(locale)")
+        }
+    }
+
+    /// The checks that format, and the names of am and pm. Not here: the checks that set other names.
+    @Test func testAmPmLengths23114() throws {
+        let date = ICU4CSetup.date(1999, 10, 13, 23, 58, 59)
+        for (pattern, expected) in [("h:mm:ss a", "11:58:59 PM"), ("h:mm:ss aaaa", "11:58:59 หลังเที่ยง"), ("h:mm:ss aaaaa", "11:58:59 p")] {
+            #expect(try ICU4CSetup.formatter(pattern, "th").format(secondsSince1970: date, in: ICU4CSetup.zone) == expected, "\(pattern)")
+        }
+        let names = try #require(full.dateNames.names(forCalendarIdentifier: "gregorian", inLocaleIdentifier: "th"))
+        #expect(names.dayPeriods(.abbreviated)[0] == "AM" && names.dayPeriods(.wide)[0] == "ก่อนเที่ยง" && names.dayPeriods(.narrow)[0] == "a")
+    }
+
+    /// Navajo has no rules for the day periods: "B" is written as am and pm.
+    @Test func testDayPeriodFallback() throws {
+        let formatter = try #require(full.dateFormat.formatter(skeleton: "Bhm", calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: "nv"))
+        #expect(formatter.format(secondsSince1970: ICU4CSetup.date(1999, 10, 13, 23, 58, 59), in: ICU4CSetup.zone) == "11:58 PM")
+    }
+}

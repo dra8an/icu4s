@@ -187,3 +187,10 @@ PYEND
 # ICU4C turns the date of each case into a point in time. The expected texts are those of the file.
 python3 -I -B Verification/format_txt.py $ICU_DATA/../test/testdata/format.txt | DYLD_LIBRARY_PATH=$ICU/lib $W/icu_resolve > Tests/Golden/format-txt-icu4c.tsv
 echo "Tests/Golden/format-txt-icu4c.tsv: $(wc -l < Tests/Golden/format-txt-icu4c.tsv | tr -d ' ') lines"
+# The cases of ICU4C's date format test (intltest/dtfmttst.cpp), for its port: the data tables, the tests that
+# are a list of checks, and the dates that are fields of a calendar (ICU4C turns them into points in time).
+DTFMTTST=$ICU_DATA/../test/intltest/dtfmttst.cpp
+python3 -I -B Verification/dtfmttst_tables.py $DTFMTTST > Tests/Golden/dtfmttst-tables.tsv
+python3 -I -B Verification/dtfmttst_asserts.py $DTFMTTST TestAmPmMidnightNoon TestFlexibleDayPeriod TestDayPeriodWithLocales TestMinuteSecondFieldsInOddPlaces > Tests/Golden/dtfmttst-asserts.tsv
+python3 -I -B Verification/dtfmttst_fields.py $DTFMTTST | DYLD_LIBRARY_PATH=$ICU/lib $W/icu_resolve > Tests/Golden/dtfmttst-fields.tsv
+wc -l Tests/Golden/dtfmttst-*.tsv | sed 's/^ *//'

@@ -50,11 +50,9 @@ import ICU4STestSupport
         }
     }
 
-    static let cases = golden("format-txt-icu4c.tsv").map(Case.init)
-
-    func run(_ test: String, expectedCount: Int, skipped: Int = 0) throws {
+    func run(_ test: String, expectedCount: Int, skipped: Int = 0, file: String = "format-txt-icu4c.tsv") throws {
         var done = 0, notDone = 0
-        for one in ICU4CDataDrivenFormatTests.cases where one.test == test {
+        for one in golden(file).map(Case.init) where one.test == test {
             guard let text = try one.text() else { notDone += 1; continue }
             #expect(text == one.expected, "\(test), case \(one.number): \(one.locale) \(one.spec)")
             done += 1
@@ -66,6 +64,10 @@ import ICU4STestSupport
     @Test func testYearLengths() throws { try run("TestYearLengths", expectedCount: 25) }
     @Test func testConsistentPivot() throws { try run("TestConsistentPivot", expectedCount: 5) }
     @Test func testHebrew() throws { try run("TestHebrew", expectedCount: 1) }
+
+    /// TestNonGregoFmtParse of dtfmttst.cpp: dates of the Hebrew, Chinese, Japanese and Islamic calendars, given
+    /// as fields of the calendar. ICU4C turned them into points in time (Tests/Golden/dtfmttst-fields.tsv).
+    @Test func testNonGregoFmtParse() throws { try run("TestNonGregoFmtParse", expectedCount: 16, file: "dtfmttst-fields.tsv") }
 
     /// 18 of the 19 cases have a relative style or a date from the current time ("tomorrow", "yesterday, 5:00 PM"):
     /// the library has no relative styles yet. One case is a time style at a fixed time.

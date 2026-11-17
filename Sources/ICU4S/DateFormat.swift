@@ -111,7 +111,7 @@ public struct ICUDateFormatter: Sendable {
     /// The week rule of the locale, for the pattern letters Y, w, W, e and c.
     let weekRule: (firstWeekday: Int, minimalDays: Int)
 
-    static let supported = Set("GyYuUrMLdDFwWEecQqabBhHKkmsSAzZOXxVv".utf8)
+    static let supported = Set("GyYuUrMLldDFwWEecQqabBhHKkmsSAzZOXxVv".utf8)
 
     /// The week fields of a date, as ICU4C computes them.
     struct Weeks {
@@ -247,6 +247,9 @@ public struct ICUDateFormatter: Sendable {
             // The era of the Chinese calendar is a cycle of 60 years. It has no name: ICU4C writes its number.
             if names.calendar == "chinese" || names.calendar == "dangi" { return digits.text(fields.era) }
             return names.name(type: 3, .format, width(min(count, 5)), item: fields.era) ?? ""
+        case "l":
+            // An old letter for the leap month of the Chinese calendar. ICU4C reads it and writes nothing.
+            return ""
         case "U":
             // The name of the year in its cycle of 60 years. A calendar with no such names: the year, as for "y".
             if let name = names.name(names.calendarCode << 8 | 40, fields.year - 1) { return name }

@@ -1,0 +1,16 @@
+TestNonGregoFmtParse	1	he@calendar=hebrew		DATE=LONG	-23046523622000	כ״ט באלול ד׳תתקצ״ט
+TestNonGregoFmtParse	2	he@calendar=hebrew		DATE=LONG	-19890418022000	א׳ בתשרי ק׳
+TestNonGregoFmtParse	3	he@calendar=hebrew		DATE=LONG	1391284800000	א׳ באדר א׳ תשע״ד
+TestNonGregoFmtParse	4	he@calendar=hebrew		DATE=LONG	8512282800000	כ״ט באלול תתקצ״ט
+TestNonGregoFmtParse	5	he@calendar=hebrew		DATE=LONG	11668474800000	א׳ בתשרי ו׳ק׳
+TestNonGregoFmtParse	6	zh@calendar=chinese		PATTERN=rU年MMMd	1391198400000	2014甲午年正月1
+TestNonGregoFmtParse	7	zh@calendar=chinese		PATTERN=rU年MMMd	-501912000000	1954甲午年正月1
+TestNonGregoFmtParse	8	zh@calendar=chinese		PATTERN=r年MMMd	1391198400000	2014年正月1
+TestNonGregoFmtParse	9	zh@calendar=chinese		PATTERN=r年MMMd	-501912000000	1954年正月1
+TestNonGregoFmtParse	10	ja@calendar=japanese		PATTERN=r(Gy)年M月d日	1394049600000	2014(平成26)年3月5日
+TestNonGregoFmtParse	11	ja@calendar=japanese		PATTERN=r(Gy)年M月d日	478900800000	1985(昭和60)年3月5日
+TestNonGregoFmtParse	12	ja@calendar=japanese		PATTERN=r年M月d日	1394049600000	2014年3月5日
+TestNonGregoFmtParse	13	ja@calendar=japanese		PATTERN=r年M月d日	478900800000	1985年3月5日
+TestNonGregoFmtParse	14	en@calendar=islamic		PATTERN=d MMM y G, r	-177915600000	1 Muh. 1384 AH, 1964
+TestNonGregoFmtParse	15	en@calendar=islamic		PATTERN=d MMM y G, r	1414177200000	1 Muh. 1436 AH, 2014
+TestNonGregoFmtParse	16	en@calendar=islamic		PATTERN=d MMM y G, r	2975684400000	1 Muh. 1487 AH, 2064

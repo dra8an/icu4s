@@ -1,0 +1,104 @@
+TestAmPmMidnightNoon	en_US	hh:mm:ss bbb	1447372800000	12:00:00 AM
+TestAmPmMidnightNoon	en_US	hh:mm:ss bbb	1447372830000	12:00:30 AM
+TestAmPmMidnightNoon	en_US	hh:mm:ss bbb	1447374600000	12:30:00 AM
+TestAmPmMidnightNoon	en_US	hh:mm:ss bbb	1447394400000	06:00:00 AM
+TestAmPmMidnightNoon	en_US	hh:mm:ss bbb	1447416000000	12:00:00 noon
+TestAmPmMidnightNoon	en_US	hh:mm:ss bbb	1447437600000	06:00:00 PM
+TestAmPmMidnightNoon	en_US	hh:mm bbb	1447372800000	12:00 AM
+TestAmPmMidnightNoon	en_US	hh:mm bbb	1447372830000	12:00 AM
+TestAmPmMidnightNoon	en_US	hh:mm bbb	1447374600000	12:30 AM
+TestAmPmMidnightNoon	en_US	hh bbb	1447372800000	12 AM
+TestAmPmMidnightNoon	en_US	hh bbb	1447372830000	12 AM
+TestAmPmMidnightNoon	en_US	hh bbb	1447374600000	12 AM
+TestAmPmMidnightNoon	en_US	hh:mm:ss bbbb	1447372800000	12:00:00 AM
+TestAmPmMidnightNoon	en_US	hh:mm:ss bbbb	1447372830000	12:00:30 AM
+TestAmPmMidnightNoon	en_US	hh:mm:ss bbbb	1447374600000	12:30:00 AM
+TestAmPmMidnightNoon	en_US	hh:mm:ss bbbb	1447394400000	06:00:00 AM
+TestAmPmMidnightNoon	en_US	hh:mm:ss bbbb	1447416000000	12:00:00 noon
+TestAmPmMidnightNoon	en_US	hh:mm:ss bbbb	1447437600000	06:00:00 PM
+TestAmPmMidnightNoon	en_US	hh:mm bbbb	1447372800000	12:00 AM
+TestAmPmMidnightNoon	en_US	hh:mm bbbb	1447372830000	12:00 AM
+TestAmPmMidnightNoon	en_US	hh:mm bbbb	1447374600000	12:30 AM
+TestAmPmMidnightNoon	en_US	hh bbbb	1447372800000	12 AM
+TestAmPmMidnightNoon	en_US	hh bbbb	1447372830000	12 AM
+TestAmPmMidnightNoon	en_US	hh bbbb	1447374600000	12 AM
+TestAmPmMidnightNoon	en_US	hh:mm:ss bbbbb	1447372800000	12:00:00 a
+TestAmPmMidnightNoon	en_US	hh:mm:ss bbbbb	1447372830000	12:00:30 a
+TestAmPmMidnightNoon	en_US	hh:mm:ss bbbbb	1447374600000	12:30:00 a
+TestAmPmMidnightNoon	en_US	hh:mm:ss bbbbb	1447394400000	06:00:00 a
+TestAmPmMidnightNoon	en_US	hh:mm:ss bbbbb	1447416000000	12:00:00 n
+TestAmPmMidnightNoon	en_US	hh:mm:ss bbbbb	1447437600000	06:00:00 p
+TestAmPmMidnightNoon	en_US	hh:mm bbbbb	1447372800000	12:00 a
+TestAmPmMidnightNoon	en_US	hh:mm bbbbb	1447372830000	12:00 a
+TestAmPmMidnightNoon	en_US	hh:mm bbbbb	1447374600000	12:30 a
+TestAmPmMidnightNoon	en_US	hh bbbbb	1447372800000	12 a
+TestAmPmMidnightNoon	en_US	hh bbbbb	1447372830000	12 a
+TestAmPmMidnightNoon	en_US	hh bbbbb	1447374600000	12 a
+TestFlexibleDayPeriod	en_US	hh:mm:ss BBB	1447372800000	12:00:00 in the morning
+TestFlexibleDayPeriod	en_US	hh:mm:ss BBB	1447372830000	12:00:30 in the morning
+TestFlexibleDayPeriod	en_US	hh:mm:ss BBB	1447374600000	12:30:00 in the morning
+TestFlexibleDayPeriod	en_US	hh:mm:ss BBB	1447394400000	06:00:00 in the morning
+TestFlexibleDayPeriod	en_US	hh:mm:ss BBB	1447416000000	12:00:00 noon
+TestFlexibleDayPeriod	en_US	hh:mm:ss BBB	1447437600000	06:00:00 in the evening
+TestFlexibleDayPeriod	en_US	hh:mm BBB	1447372800000	12:00 in the morning
+TestFlexibleDayPeriod	en_US	hh:mm BBB	1447372800000	12:00 in the morning
+TestFlexibleDayPeriod	en_US	hh:mm BBB	1447374600000	12:30 in the morning
+TestFlexibleDayPeriod	en_US	hh BBB	1447372830000	12 in the morning
+TestFlexibleDayPeriod	en_US	hh BBB	1447372830000	12 in the morning
+TestFlexibleDayPeriod	en_US	hh BBB	1447374600000	12 in the morning
+TestFlexibleDayPeriod	en_US	hh:mm:ss BBBB	1447372800000	12:00:00 in the morning
+TestFlexibleDayPeriod	en_US	hh:mm:ss BBBB	1447372830000	12:00:30 in the morning
+TestFlexibleDayPeriod	en_US	hh:mm:ss BBBB	1447374600000	12:30:00 in the morning
+TestFlexibleDayPeriod	en_US	hh:mm:ss BBBB	1447394400000	06:00:00 in the morning
+TestFlexibleDayPeriod	en_US	hh:mm:ss BBBB	1447416000000	12:00:00 noon
+TestFlexibleDayPeriod	en_US	hh:mm:ss BBBB	1447437600000	06:00:00 in the evening
+TestFlexibleDayPeriod	en_US	hh:mm BBBB	1447372800000	12:00 in the morning
+TestFlexibleDayPeriod	en_US	hh:mm BBBB	1447372830000	12:00 in the morning
+TestFlexibleDayPeriod	en_US	hh:mm BBBB	1447374600000	12:30 in the morning
+TestFlexibleDayPeriod	en_US	hh BBBB	1447372800000	12 in the morning
+TestFlexibleDayPeriod	en_US	hh BBBB	1447372800000	12 in the morning
+TestFlexibleDayPeriod	en_US	hh BBBB	1447372800000	12 in the morning
+TestFlexibleDayPeriod	en_US	hh:mm:ss BBBBB	1447372800000	12:00:00 in the morning
+TestFlexibleDayPeriod	en_US	hh:mm:ss BBBBB	1447372830000	12:00:30 in the morning
+TestFlexibleDayPeriod	en_US	hh:mm:ss BBBBB	1447374600000	12:30:00 in the morning
+TestFlexibleDayPeriod	en_US	hh:mm:ss BBBBB	1447394400000	06:00:00 in the morning
+TestFlexibleDayPeriod	en_US	hh:mm:ss BBBBB	1447416000000	12:00:00 n
+TestFlexibleDayPeriod	en_US	hh:mm:ss BBBBB	1447437600000	06:00:00 in the evening
+TestFlexibleDayPeriod	en_US	hh:mm BBBBB	1447372800000	12:00 in the morning
+TestFlexibleDayPeriod	en_US	hh:mm BBBBB	1447372830000	12:00 in the morning
+TestFlexibleDayPeriod	en_US	hh:mm BBBBB	1447374600000	12:30 in the morning
+TestFlexibleDayPeriod	en_US	hh BBBBB	1447372800000	12 in the morning
+TestFlexibleDayPeriod	en_US	hh BBBBB	1447372830000	12 in the morning
+TestFlexibleDayPeriod	en_US	hh BBBBB	1447374600000	12 in the morning
+TestDayPeriodWithLocales	de_DE	hh:mm:ss bbbb	1447372800000	12:00:00 AM
+TestDayPeriodWithLocales	de_DE	hh:mm:ss bbbb	1447416000000	12:00:00 PM
+TestDayPeriodWithLocales	ee	hh:mm:ss BBBB	1447452000000	10:00:00 zã
+TestDayPeriodWithLocales	ee	hh:mm:ss BBBB	1447372800000	12:00:00 zã
+TestDayPeriodWithLocales	ee	hh:mm:ss BBBB	1447376400000	01:00:00 zã
+TestDayPeriodWithLocales	root	hh:mm:ss BBBB	1447372800000	12:00:00 AM
+TestDayPeriodWithLocales	root	hh:mm:ss BBBB	1447416000000	12:00:00 PM
+TestDayPeriodWithLocales	root	hh:mm:ss BBBB	1447372800000	12:00:00 AM
+TestDayPeriodWithLocales	root	hh:mm:ss BBBB	1447416000000	12:00:00 PM
+TestDayPeriodWithLocales	en_US	hh:mm:ss BBBB	1447372800000	12:00:00 in the morning
+TestDayPeriodWithLocales	en_US	hh:mm:ss BBBB	1447376400000	01:00:00 in the morning
+TestDayPeriodWithLocales	en_US	hh:mm:ss BBBB	1447416000000	12:00:00 noon
+TestDayPeriodWithLocales	es_CO	hh:mm:ss BBBB	1447376400000	01:00:00 de la mañana
+TestDayPeriodWithLocales	es	hh:mm:ss BBBB	1447376400000	01:00:00 de la madrugada
+TestDayPeriodWithLocales	en@calendar=buddhist	hh:mm:ss BBBB	1447376400000	01:00:00 in the morning
+TestMinuteSecondFieldsInOddPlaces	en_US	hh:mm 'ss' bbbb	1447372830000	12:00 ss AM
+TestMinuteSecondFieldsInOddPlaces	en_US	hh:mm 'ss' bbbb	1447394430000	06:00 ss AM
+TestMinuteSecondFieldsInOddPlaces	en_US	hh:mm 'ss' BBBB	1447372830000	12:00 ss in the morning
+TestMinuteSecondFieldsInOddPlaces	en_US	hh:mm 'ss' BBBB	1447394430000	06:00 ss in the morning
+TestMinuteSecondFieldsInOddPlaces	en_US	hh 'mm ss' bbbb	1447374600000	12 mm ss AM
+TestMinuteSecondFieldsInOddPlaces	en_US	hh 'mm ss' bbbb	1447396200000	06 mm ss AM
+TestMinuteSecondFieldsInOddPlaces	en_US	hh 'mm ss' BBBB	1447374600000	12 mm ss in the morning
+TestMinuteSecondFieldsInOddPlaces	en_US	hh 'mm ss' BBBB	1447396200000	06 mm ss in the morning
+TestMinuteSecondFieldsInOddPlaces	en_US	bbbb hh:mm:ss	1447372800000	AM 12:00:00
+TestMinuteSecondFieldsInOddPlaces	en_US	bbbb hh:mm:ss	1447372830000	AM 12:00:30
+TestMinuteSecondFieldsInOddPlaces	en_US	bbbb hh:mm:ss	1447374600000	AM 12:30:00
+TestMinuteSecondFieldsInOddPlaces	en_US	BBBB hh:mm:ss	1447372800000	in the morning 12:00:00
+TestMinuteSecondFieldsInOddPlaces	en_US	BBBB hh:mm:ss	1447372830000	in the morning 12:00:30
+TestMinuteSecondFieldsInOddPlaces	en_US	BBBB hh:mm:ss	1447374600000	in the morning 12:30:00
+TestMinuteSecondFieldsInOddPlaces	en_US	BBBB hh	1447372830000	in the morning 12
+TestMinuteSecondFieldsInOddPlaces	en_US	BBBB hh:mm:'ss'	1447372830000	in the morning 12:00:ss
+TestMinuteSecondFieldsInOddPlaces	en_US	BBBB hh:mm:ss	1447372830000	in the morning 12:00:30
