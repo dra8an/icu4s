@@ -33,7 +33,8 @@ func golden(_ name: String) -> [Substring] {
     /// Every name of every locale: the library gives what the model gives.
     @Test func everyNameAgainstTheModel() {
         let table = full.data.tables["names/regions"]!
-        let keys = Set(table.entries.values.flatMap(\.keys)).sorted()
+        // The plain names: a key below 2048. (Above it: the short and the variant forms of a name.)
+        let keys = Set(table.entries.values.flatMap(\.keys)).filter { $0 < 2048 }.sorted()
         var compared = 0, wrong = 0
         for locale in full.data.locales.locales {
             let names = full.regions.names(inLocaleIdentifier: locale)
@@ -150,7 +151,7 @@ func golden(_ name: String) -> [Substring] {
         let five = ["de", "en", "ja", "sv", "es-MX"]
         let cutSet = full.data.cut(["names/regions": CutRequest(locales: five), "dates/names": CutRequest(locales: five, calendars: ["gregorian"])]).data
         let cut = try LoadedData(cutSet)
-        let keys = Set(full.data.tables["names/regions"]!.entries.values.flatMap(\.keys)).sorted().map(regionText)
+        let keys = Set(full.data.tables["names/regions"]!.entries.values.flatMap(\.keys)).filter { $0 < 2048 }.sorted().map(regionText)
         var complete = 0, wrong = 0
         for locale in full.data.locales.locales {
             let names = cut.regions.names(inLocaleIdentifier: locale), all = full.regions.names(inLocaleIdentifier: locale)

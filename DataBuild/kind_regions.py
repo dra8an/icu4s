@@ -1,7 +1,12 @@
-"""The kind names/regions: the display names of regions, from localeDisplayNames/territories."""
+"""The kind names/regions: the display names of regions, from localeDisplayNames/territories.
+
+A key is 16 bits: form (4 bits: tables.NAME_FORMS; 0 the name, 1 "short", 3 "variant"), then the region (11 bits):
+2 letters as a number in base 26, or 676 + the 3 digits.
+"""
 import re
 
 import cldr
+import kind_display_names
 import tables
 
 
@@ -16,14 +21,19 @@ class Regions:
         names = self.own.setdefault(locale, {})
         for element in root.findall("./localeDisplayNames/territories/territory"):
             code = element.get("type")
-            if not cldr.usable(element, self.skipped):
+            form = element.get("alt") or ""
+            if form not in tables.NAME_FORMS:
+                self.skipped["alt"] += 1
+                continue
+            if not cldr.usable(element, self.skipped, alt_is_part_of_the_name=True):
                 continue
             if not re.fullmatch(r"[A-Z]{2}|[0-9]{3}", code):
                 self.skipped["bad code"] += 1
             else:
-                names[tables.region_key(code)] = element.text
+                names[tables.NAME_FORMS.index(form) << 11 | tables.region_key(code)] = element.text
 
     def finish(self, locales):
+        kind_display_names.drop_same_forms(self.own, locales, 11)
         table = tables.Table(self.kind)
         table.entries = cldr.without_inherited(self.own, locales.parents)
         print("names/regions: %d names read, skipped: %s" % (sum(len(v) for v in self.own.values()), self.skipped))

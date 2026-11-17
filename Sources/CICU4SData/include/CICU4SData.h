@@ -23,6 +23,9 @@ extern const uint8_t icu4s_numbers_compact_v1[];   // numbers/compact
 extern const uint8_t icu4s_currencies_v1[];   // currencies
 extern const uint8_t icu4s_units_v1[];   // units
 extern const uint8_t icu4s_units_conversion_v1[];   // units/conversion
+extern const uint8_t icu4s_names_languages_v1[];   // names/languages
+extern const uint8_t icu4s_names_scripts_v1[];   // names/scripts
+extern const uint8_t icu4s_names_locales_v1[];   // names/locales
 
 // The display names of regions: names/regions.
 typedef struct ICU4S_NAME("ICUDisplayNames") icu4s_display_names { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_display_names;

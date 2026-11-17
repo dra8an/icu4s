@@ -9,9 +9,9 @@ public enum Registry {
     /// The functions of the calendars. They are code of the library, not data: the tool passes over them.
     public static let calendarFunctionPrefix = "icu4s_fields_"
 
-    public static let kindCodes: [String: Int] = ["names/regions": 1, "dates/names": 2, "numbers": 3, "dates/patterns": 4, "zones/rules": 5, "zones/names": 6, "plurals": 7, "numbers/compact": 8, "currencies": 9, "units": 10, "units/conversion": 11]
+    public static let kindCodes: [String: Int] = ["names/regions": 1, "dates/names": 2, "numbers": 3, "dates/patterns": 4, "zones/rules": 5, "zones/names": 6, "plurals": 7, "numbers/compact": 8, "currencies": 9, "units": 10, "units/conversion": 11, "names/languages": 12, "names/scripts": 13, "names/locales": 14]
     public static let kindNames: [Int: String] = Dictionary(uniqueKeysWithValues: kindCodes.map { ($1, $0) })
-    public static let keySizes: [String: Int] = ["names/regions": 2, "dates/names": 4, "numbers": 4, "dates/patterns": 4, "zones/rules": 4, "zones/names": 4, "plurals": 2, "numbers/compact": 4, "currencies": 4, "units": 4, "units/conversion": 4]
+    public static let keySizes: [String: Int] = ["names/regions": 2, "dates/names": 4, "numbers": 4, "dates/patterns": 4, "zones/rules": 4, "zones/names": 4, "plurals": 2, "numbers/compact": 4, "currencies": 4, "units": 4, "units/conversion": 4, "names/languages": 4, "names/scripts": 4, "names/locales": 4]
     public static let kindSymbols: [String: String] = [
         "names/regions": "icu4s_names_regions_v1",
         "dates/names": "icu4s_dates_names_v1",
@@ -24,6 +24,9 @@ public enum Registry {
         "currencies": "icu4s_currencies_v1",
         "units": "icu4s_units_v1",
         "units/conversion": "icu4s_units_conversion_v1",
+        "names/languages": "icu4s_names_languages_v1",
+        "names/scripts": "icu4s_names_scripts_v1",
+        "names/locales": "icu4s_names_locales_v1",
     ]
     /// The kinds that a cut can limit to some currencies.
     public static let currencyKinds: Set<String> = ["currencies"]
@@ -118,6 +121,7 @@ public enum Registry {
         "names/regions": (true, []),
         "names/languages": (true, []),
         "names/scripts": (true, []),
+        "names/locales": (true, []),
         "dates/names": (true, ["calendar"]),
         "dates/patterns": (true, ["calendar"]),
         "dates/intervals": (true, ["calendar"]),

@@ -26,6 +26,7 @@ from kind_compact import Compact              # noqa: E402
 from kind_currencies import Currencies        # noqa: E402
 from kind_units import Units                  # noqa: E402
 from kind_unit_conversion import UnitConversion  # noqa: E402
+from kind_display_names import Languages, Scripts, LocaleNames  # noqa: E402
 from kind_date_names import DateNames         # noqa: E402
 from kind_date_patterns import DatePatterns   # noqa: E402
 from kind_numbers import Numbers              # noqa: E402
@@ -55,6 +56,9 @@ SYMBOLS = {
     "currencies": "icu4s_currencies_v1",
     "units": "icu4s_units_v1",
     "units/conversion": "icu4s_units_conversion_v1",
+    "names/languages": "icu4s_names_languages_v1",
+    "names/scripts": "icu4s_names_scripts_v1",
+    "names/locales": "icu4s_names_locales_v1",
 }
 # The values that app code names: (Swift type, C type, Swift name of the value, what it is, [(field, kind)]).
 # A value refers to the tables of its kinds and to the list of locales.
@@ -90,7 +94,7 @@ def pack(args):
     rules = ZoneRules()
     numbers = Numbers(args.cldr)
     kinds = [Regions(), DateNames(args.cldr), numbers, DatePatterns(), rules, ZoneNames(args.cldr, rules), Plurals(args.cldr), Compact(),
-             Currencies(args.cldr, numbers), Units(args.cldr), UnitConversion(args.cldr)]
+             Currencies(args.cldr, numbers), Units(args.cldr), UnitConversion(args.cldr), Languages(), Scripts(), LocaleNames()]
     for locale, root in cldr.main_files(args.cldr, shipped):
         for kind in kinds:
             kind.read(locale, root)

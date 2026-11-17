@@ -74,6 +74,10 @@ Compound units that CLDR does not have as one unit ("square-kilometer-per-hour")
 
 Mixed units and the unit of a region for a usage: 38 number skeletons with 13 numbers for the 960 identifiers, 474,240 texts. The same but 143 in `sr-Cyrl-ME` (as above).
 
+## Display names: the data
+
+The kinds `names/languages`, `names/scripts`, `names/regions` and `names/locales`, compared value by value with ICU4C's data files (`lang/*.txt`, `region/*.txt`, the context transforms of `locales/*.txt`): 897,566 values the same for the 960 identifiers. 2 values are in ICU4C's data and not in the pack: the short name of Hong Kong in `oc-ES` and of the United States in `sw-KE`. Both are the same as the plain name of the region there, so a text is the same with or without them.
+
 ## 3. Not yet done
 
 | What | Why |

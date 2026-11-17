@@ -179,6 +179,11 @@ echo
 echo "== the patterns and names of units, with the data files of ICU4C =="
 python3 -I -B Verification/units_icu_data.py Data/full.pack $ICU_DATA/unit | cut -c1-400
 python3 -I -B Verification/units_conversion_icu_data.py Data/full.pack $ICU_DATA/misc/units.txt | cut -c1-400
+# The display names: the kinds names/languages, names/scripts, names/regions, names/locales, value by value, with
+# the language and region data files of ICU4C.
+echo
+echo "== the display names, with the data files of ICU4C =="
+python3 -I -B Verification/names_icu_data.py Data/full.pack $ICU_DATA | cut -c1-400
 # Numbers with a unit of measure: every unit of CLDR in 3 widths, and the names of the units.
 # ICU4C ships no unit data for sr-Cyrl-ME: it has the texts of Serbian in Latin script (Verification/known-differences.md).
 echo
