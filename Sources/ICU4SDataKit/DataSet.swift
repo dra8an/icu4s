@@ -96,10 +96,12 @@ public struct Table: Equatable, Sendable {
     public var entries: [String: [Int: [UInt8]]] = [:]
     /// The locales of the list whose data in this kind is not complete.
     public var partial: Set<String> = []
-    /// dates/names: the calendars that the table has in full.
+    /// Kinds with calendars: the calendars that the table has in full.
     public var calendars: Set<Int> = []
-    /// dates/names: for a set (calendar * 256 + set), the set that root names as "the same".
+    /// Kinds with calendars: for a set (calendar * 256 + set), the set that root names as "the same".
     public var fallbacks: [Int: Int] = [:]
+    /// dates/patterns: the identifiers of the skeletons.
+    public var strings: [String] = []
 
     public init(kind: String) { self.kind = kind }
 
@@ -116,7 +118,7 @@ public struct Table: Equatable, Sendable {
         var key = key
         for _ in 0..<8 {
             if let found = direct(locales, locale, key) { return found }
-            guard kind == "dates/names", let target = fallbacks[key >> 16] else { return nil }
+            guard Registry.calendarKinds.contains(kind), let target = fallbacks[key >> 16] else { return nil }
             key = target << 16 | key & 0xFFFF
         }
         return nil
@@ -136,7 +138,7 @@ public struct Table: Equatable, Sendable {
     /// dates/names: the table with these calendars, and the sets that their fallbacks reach.
     public func cutCalendars(_ asked: [String]) -> Table {
         let codes = Set(asked.compactMap { Registry.calendars[$0] }).intersection(calendars)
-        var reached: Set<Int> = []
+        var reached = Set(0..<256)   // calendar 0: what belongs to no calendar
         for calendar in codes {
             for set in 0..<40 {
                 var group: Int? = calendar << 8 | set
@@ -148,6 +150,7 @@ public struct Table: Equatable, Sendable {
         }
         var result = Table(kind: kind)
         result.calendars = codes
+        result.strings = strings
         result.fallbacks = fallbacks.filter { reached.contains($0.key) }
         for (locale, own) in entries {
             let left = own.filter { reached.contains($0.key >> 16) }
@@ -159,13 +162,25 @@ public struct Table: Equatable, Sendable {
     static let header = 64
 
     func section() -> [UInt8] {
-        guard kind == "dates/names" else { return [] }
+        guard Registry.calendarKinds.contains(kind) else { return [] }
         var out = ByteWriter()
         out.u32(calendars.reduce(0) { $0 | 1 << $1 })
         out.u32(fallbacks.count)
         for (group, target) in fallbacks.sorted(by: { $0.key < $1.key }) {
             out.u16(group)
             out.u16(target)
+        }
+        if !strings.isEmpty {
+            var offsets = ByteWriter(), texts = ByteWriter()
+            for text in strings {
+                offsets.u16(2 * strings.count + texts.count)
+                texts.u8(text.utf8.count)
+                texts.append(Array(text.utf8))
+            }
+            out.u32(strings.count)
+            out.append(offsets.bytes)
+            out.append(texts.bytes)
+            out.pad()
         }
         return out.bytes
     }
@@ -271,8 +286,16 @@ public struct Table: Equatable, Sendable {
         if sectionAt != 0 {
             let mask = data.u32(sectionAt)
             calendars = Set((0..<32).filter { mask >> $0 & 1 == 1 })
-            for i in 0..<data.u32(sectionAt + 4) {
+            let count = data.u32(sectionAt + 4)
+            for i in 0..<count {
                 fallbacks[data.u16(sectionAt + 8 + 4 * i)] = data.u16(sectionAt + 8 + 4 * i + 2)
+            }
+            let stringsAt = sectionAt + 8 + 4 * count
+            if data.u32(56) > 8 + 4 * count {
+                for i in 0..<data.u32(stringsAt) {
+                    let at = stringsAt + 4 + data.u16(stringsAt + 4 + 2 * i)
+                    strings.append(String(decoding: data.slice(at + 1, data.u8(at)), as: UTF8.self))
+                }
             }
         }
     }
@@ -282,9 +305,12 @@ public struct Table: Equatable, Sendable {
 public struct CutRequest: Sendable {
     public var locales: [String]?
     public var calendars: [String]?
-    public init(locales: [String]? = nil, calendars: [String]? = nil) {
+    /// For the kind numbers: more numbering systems to ship, beside the systems that the kept locales use.
+    public var numberingSystems: [String]?
+    public init(locales: [String]? = nil, calendars: [String]? = nil, numberingSystems: [String]? = nil) {
         self.locales = locales
         self.calendars = calendars
+        self.numberingSystems = numberingSystems
     }
 }
 
@@ -324,7 +350,7 @@ public struct DataSet: Sendable {
         var kept: [String: Set<String>] = [:]
         for (kind, request) in requests {
             guard var table = tables[kind] else { continue }
-            if let calendars = request.calendars { table = table.cutCalendars(calendars) }
+            if let calendars = request.calendars, Registry.calendarKinds.contains(kind) { table = table.cutCalendars(calendars) }
             byKey[kind] = table
             if let asked = request.locales {
                 var keep: Set<String> = ["und"]
@@ -333,6 +359,31 @@ public struct DataSet: Sendable {
             } else {
                 kept[kind] = Set(locales.parentOf.keys)
             }
+        }
+        // The digits of a numbering system ship when a kept locale has the system as its default,
+        // or a kept pattern names it (the months of Hawaiian in roman numerals), or the request names it.
+        if let numbers = byKey["numbers"], requests["numbers"]?.locales != nil {
+            var used = Set(requests["numbers"]?.numberingSystems ?? [])
+            for locale in kept["numbers"]! {
+                if let name = numbers.entries[locale]?[0] { used.insert(String(decoding: name, as: UTF8.self)) }
+            }
+            if let patterns = byKey["dates/patterns"] {
+                for locale in kept["dates/patterns"]! {
+                    for text in (patterns.entries[locale] ?? [:]).values {
+                        guard let mark = text.firstIndex(of: 0x1F) else { continue }
+                        for part in String(decoding: text[(mark + 1)...], as: UTF8.self).split(separator: ";") {
+                            used.insert(String(part.split(separator: "=").last ?? ""))
+                        }
+                    }
+                }
+            }
+            let codes = Set(used.filter { $0 != "latn" }.compactMap { Registry.numberingSystems[$0] })
+            var smaller = Table(kind: "numbers")
+            for (locale, own) in numbers.entries {
+                let left = own.filter { $0.key >> 24 == 0 || codes.contains($0.key >> 24) }
+                if !left.isEmpty { smaller.entries[locale] = left }
+            }
+            byKey["numbers"] = smaller
         }
         let core = kept.values.reduce(into: Set(["und"])) { $0.formUnion($1) }
         var members = LocaleList()
@@ -365,6 +416,7 @@ public struct DataSet: Sendable {
             var smaller = Table(kind: kind)
             smaller.calendars = table.calendars
             smaller.fallbacks = table.fallbacks
+            smaller.strings = table.strings
             smaller.entries = table.entries.filter { kept[kind]!.contains($0.key) }
             for locale in members.parentOf.keys {
                 if locales.chain(locale).contains(where: { table.entries[$0] != nil && !kept[kind]!.contains($0) }) {

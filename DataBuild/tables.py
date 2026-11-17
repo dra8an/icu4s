@@ -33,7 +33,7 @@ A table (one symbol for each kind, for example icu4s_dates_names_v1):
     offset  size  field
     0       4     magic "I4SK"
     4       2     format version (3)
-    6       2     kind code (1 = names/regions, 2 = dates/names)
+    6       2     kind code (1 = names/regions, 2 = dates/names, 3 = numbers, 4 = dates/patterns)
     8       4     length of the table in bytes
     12      4     stamp of the list of locales that the table belongs to
     16      4     number of locales that have entries in this table
@@ -76,7 +76,12 @@ dates/names: a key is 32 bits: calendar (8 bits), set (8 bits), item (16 bits).
                   width: 0 wide, 1 abbreviated, 2 narrow, 3 short
         item      months: 0 to 12 for the months 1 to 13, 13 for the month 7 of a leap year (Hebrew)
                   days: 0 Sunday to 6 Saturday. quarters: 0 to 3. eras: the number of the era.
-                  day periods: 0 am, 1 pm
+                  day periods: 0 am, 1 pm, 2 midnight, 3 noon, 4 morning1, 5 afternoon1, 6 evening1,
+                  7 night1, 8 morning2, 9 afternoon2, 10 evening2, 11 night2
+        calendar 0 is for what belongs to no calendar. Its set 0, item 0 is the rule that says
+        which day period an hour is in: 26 letters. Letter 1 is M when the locale has "midnight",
+        letter 2 is N when it has "noon", else "-". Then one letter for each hour from 0 to 23:
+        "a" + the item of its day period. The text is empty when the locale has no rule.
     Section:
         4  the calendars that the table has in full: bit n is set for the calendar with the code n
         4  number of fallbacks
@@ -84,6 +89,28 @@ dates/names: a key is 32 bits: calendar (8 bits), set (8 bits), item (16 bits).
     A lookup of (calendar, set, item) in a locale tries the locale and its parents. When none has
     the key, and the set has a fallback, the lookup starts again at the same locale with the
     set of the fallback. This is the rule of CLDR for an alias.
+
+dates/patterns: a key is 32 bits: calendar (8 bits), set (8 bits), item (16 bits), as in dates/names.
+        set       0 date formats, 1 time formats, 2 date-time formats, 3 date-time formats "at time",
+                  4 date-time formats "relative", 5 skeleton patterns, 6 append items
+        item      sets 0 to 4: 0 full, 1 long, 2 medium, 3 short
+                  set 5: the index of the skeleton in the list of strings of the section
+                  set 6: the index of the request, see APPEND_ITEMS
+        text      the pattern. When CLDR gives numbering systems for it (numbers="hebr"), the
+                  pattern, then U+001F, then that text.
+    Section: as in dates/names, and then the list of strings:
+        4  number of strings
+        2 for each string: its offset from the start of the offsets
+        the strings: each is a length of 8 bits and UTF-8 bytes
+    A string of this kind is the identifier of a skeleton, for example "yMMMd". A skeleton
+    with a plural form is "MMMMW|one".
+
+numbers: a key is 32 bits: numbering system (8 bits), set (8 bits), item (16 bits).
+        numbering system   0 for what belongs to the locale and to no system; else see NUMBERING_SYSTEMS
+        set 0, system 0    item 0: the default numbering system of the locale, for example "latn"
+                           item 1 native, 2 traditional, 3 finance: the other numbering systems
+        set 1, in root     item 0: the 10 digits of the system (only for systems with digits)
+    No section.
 """
 import struct
 import zlib
@@ -96,9 +123,11 @@ LIST_HEADER = 32
 HEADER = 64
 NO_PARENT = 0xFFFF
 
-KIND_CODES = {"names/regions": 1, "dates/names": 2}
+KIND_CODES = {"names/regions": 1, "dates/names": 2, "numbers": 3, "dates/patterns": 4}
 KIND_NAMES = {code: name for name, code in KIND_CODES.items()}
-KEY_SIZES = {"names/regions": 2, "dates/names": 4}
+KEY_SIZES = {"names/regions": 2, "dates/names": 4, "numbers": 4, "dates/patterns": 4}
+# The kinds whose keys start with a calendar and a set, and that have the fallbacks of root.
+CALENDAR_KINDS = {"dates/names", "dates/patterns"}
 
 # The codes of the calendars. A code never changes. A new calendar gets the next number.
 CALENDARS = {
@@ -108,7 +137,23 @@ CALENDARS = {
     "iso8601": 16, "japanese": 17, "persian": 18, "roc": 19,
 }
 CALENDAR_NAMES = {code: name for name, code in CALENDARS.items()}
+# The codes of the numbering systems. A code never changes. A new system gets the next number. 0 is "no system".
+NUMBERING_SYSTEMS = {name: code + 1 for code, name in enumerate("""
+    adlm ahom arab arabext armn armnlow bali beng bhks brah cakm cham cyrl deva diak ethi fullwide gara geor gong
+    gonm grek greklow gujr gukh guru hanidays hanidec hans hansfin hant hantfin hebr hmng hmnp java jpan jpanfin
+    jpanyear kali kawi khmr knda krai lana lanatham laoo latn lepc limb mathbold mathdbl mathmono mathsanb
+    mathsans mlym modi mong mroo mtei mymr mymrepka mymrpao mymrshan mymrtlng nagm newa nkoo olck onao orya osma
+    outlined rohg roman romanlow saur segment shrd sind sinh sora sund sunu takr talu taml tamldec telu thai tibt
+    tirh tnsa tols vaii wara wcho
+""".split())}
+NUMBERING_SYSTEM_NAMES = {code: name for name, code in NUMBERING_SYSTEMS.items()}
+PATTERN_SETS = ["dateFormats", "timeFormats", "dateTimeFormats", "dateTimeFormats-atTime", "dateTimeFormats-relative",
+                "availableFormats", "appendItems"]
+LENGTHS = ["full", "long", "medium", "short"]
+APPEND_ITEMS = ["Era", "Year", "Quarter", "Month", "Week", "Day", "Day-Of-Week", "Hour", "Minute", "Second", "Timezone",
+                "Date-Timezone", "Time-Day-Of-Week"]
 TYPES = ["months", "days", "quarters", "eras", "dayPeriods"]
+DAY_PERIOD_RULES_KEY = 0   # dates/names: calendar 0, set 0, item 0
 CONTEXTS = ["format", "stand-alone"]
 WIDTHS = ["wide", "abbreviated", "narrow", "short"]
 
@@ -148,6 +193,15 @@ def date_group(key):
 
 def group_text(group):
     return "%s %s" % (CALENDAR_NAMES[group >> 8], set_text(group & 255))
+
+
+def calendar_key(calendar, a_set, item):
+    """The key of a kind with calendars: the code of the calendar, the set, the item."""
+    return CALENDARS[calendar] << 24 | a_set << 16 | item
+
+
+def number_key(system, a_set, item):
+    return (NUMBERING_SYSTEMS[system] if system else 0) << 24 | a_set << 16 | item
 
 
 def pad(data):
@@ -221,8 +275,9 @@ class Table:
         self.kind = kind
         self.entries = {}        # locale -> {key: text}, only for the locales that have entries
         self.partial = set()     # the locales of the list whose data in this kind is not complete
-        self.calendars = set()   # dates/names: the calendars that the table has in full
-        self.fallbacks = {}      # dates/names: group -> group
+        self.calendars = set()   # kinds with calendars: the calendars that the table has in full
+        self.fallbacks = {}      # kinds with calendars: group -> group
+        self.strings = []        # dates/patterns: the identifiers of the skeletons
 
     def direct(self, locales, locale, key):
         """The text of a key in a locale or its parents, and the locale that has it."""
@@ -235,7 +290,7 @@ class Table:
         """The full lookup: for dates/names it follows the fallbacks of the sets."""
         for _ in range(8):
             text, source = self.direct(locales, locale, key)
-            if text is not None or self.kind != "dates/names":
+            if text is not None or self.kind not in CALENDAR_KINDS:
                 return text, source
             target = self.fallbacks.get(date_group(key))
             if target is None:
@@ -256,13 +311,14 @@ class Table:
         """dates/names: the table with these calendars, and the sets that their fallbacks reach."""
         asked = {CALENDARS[name] for name in asked} & self.calendars
         groups = {calendar << 8 | a_set for calendar in asked for a_set in range(40)}
-        reached = set()
+        reached = set(range(256))   # calendar 0: what belongs to no calendar
         for group in groups:
             while group is not None and group not in reached:
                 reached.add(group)
                 group = self.fallbacks.get(group)
         result = Table(self.kind)
         result.calendars = asked
+        result.strings = list(self.strings)
         result.fallbacks = {group: target for group, target in self.fallbacks.items() if group in reached}
         for locale, entries in self.entries.items():
             left = {key: text for key, text in entries.items() if date_group(key) in reached}
@@ -271,12 +327,20 @@ class Table:
         return result
 
     def section(self):
-        if self.kind != "dates/names":
+        if self.kind not in CALENDAR_KINDS:
             return b""
         mask = sum(1 << code for code in self.calendars)
         out = bytearray(struct.pack("<II", mask, len(self.fallbacks)))
         for group, target in sorted(self.fallbacks.items()):
             out.extend(struct.pack("<HH", group, target))
+        if self.strings:
+            offsets, texts = bytearray(), bytearray()
+            for text in self.strings:
+                data = text.encode("utf-8")
+                offsets.extend(struct.pack("<H", 2 * len(self.strings) + len(texts)))
+                texts.extend(bytes([len(data)]) + data)
+            out.extend(struct.pack("<I", len(self.strings)) + offsets + texts)
+            pad(out)
         return bytes(out)
 
     def to_bytes(self, locales):
@@ -367,6 +431,13 @@ class Table:
             for i in range(fallbacks):
                 group, target = struct.unpack_from("<HH", data, section_at + 8 + 4 * i)
                 table.fallbacks[group] = target
+            strings_at = section_at + 8 + 4 * fallbacks
+            if section_length > 8 + 4 * fallbacks:
+                (count,) = struct.unpack_from("<I", data, strings_at)
+                for i in range(count):
+                    (offset,) = struct.unpack_from("<H", data, strings_at + 4 + 2 * i)
+                    at = strings_at + 4 + offset
+                    table.strings.append(data[at + 1:at + 1 + data[at]].decode("utf-8"))
         return table
 
     def stats(self, locales):
@@ -392,7 +463,8 @@ class DataSet:
     def cut(self, requests, helpers=True):
         """The data set with only what the requests ask for.
 
-        requests: kind -> {"locales": a list, or None for all; "calendars": a list, or None for all}
+        requests: kind -> {"locales": a list, or None for all; "calendars": a list, or None for all;
+                           "systems": for the kind numbers, more numbering systems to ship}
 
         The list of the result has the locales that a table keeps, and helper records. A helper
         record is a locale that no table keeps. It is in the list for one of 2 reasons:
@@ -413,7 +485,7 @@ class DataSet:
         by_key, kept = {}, {}
         for kind, request in requests.items():
             table = self.tables[kind]
-            if request.get("calendars") is not None:
+            if request.get("calendars") is not None and kind in CALENDAR_KINDS:
                 table = table.cut_calendars(request["calendars"])
             by_key[kind] = table
             if request.get("locales") is None:
@@ -422,6 +494,24 @@ class DataSet:
                 kept[kind] = {"und"}
                 for locale in request["locales"]:
                     kept[kind].update(full.chain(full.start(locale)))
+        # The digits of a numbering system ship when a kept locale has the system as its default,
+        # or a kept pattern names it (the months of Hawaiian in roman numerals), or the request names it.
+        if "numbers" in by_key and requests["numbers"].get("locales") is not None:
+            numbers = by_key["numbers"]
+            used = set(requests["numbers"].get("systems") or [])
+            used.update(numbers.entries[locale][0] for locale in kept["numbers"] if 0 in numbers.entries.get(locale, {}))
+            if "dates/patterns" in by_key:
+                for locale in kept["dates/patterns"]:
+                    for text in by_key["dates/patterns"].entries.get(locale, {}).values():
+                        if "\x1f" in text:
+                            used.update(part.split("=")[-1] for part in text.split("\x1f")[1].split(";"))
+            codes = {NUMBERING_SYSTEMS[name] for name in used if name in NUMBERING_SYSTEMS and name != "latn"}
+            smaller = Table("numbers")
+            for locale, entries in numbers.entries.items():
+                left = {key: text for key, text in entries.items() if key >> 24 == 0 or key >> 24 in codes}
+                if left:
+                    smaller.entries[locale] = left
+            by_key["numbers"] = smaller
         core = set().union(*kept.values()) if kept else {"und"}
         members = LocaleList({locale: full.parents[locale] for locale in core})
 
@@ -449,6 +539,7 @@ class DataSet:
             smaller = Table(kind)
             smaller.calendars = set(table.calendars)
             smaller.fallbacks = dict(table.fallbacks)
+            smaller.strings = list(table.strings)
             smaller.entries = {locale: dict(entries) for locale, entries in table.entries.items() if locale in kept[kind]}
             smaller.partial = {locale for locale in members.parents
                                if any(step in table.entries and step not in kept[kind] for step in full.chain(locale))}

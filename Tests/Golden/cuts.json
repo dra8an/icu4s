@@ -1,0 +1,549 @@
+[
+ {
+  "crc": 3262465712,
+  "helpers": 49,
+  "list": 596,
+  "locales": 57,
+  "requests": {
+   "dates/names": {
+    "calendars": [
+     "gregorian"
+    ],
+    "locales": [
+     "de",
+     "en",
+     "ja",
+     "sv",
+     "es-MX"
+    ]
+   },
+   "names/regions": {
+    "calendars": null,
+    "locales": [
+     "de",
+     "en",
+     "ja",
+     "sv",
+     "es-MX"
+    ]
+   }
+  },
+  "tables": {
+   "dates/names": 7800,
+   "names/regions": 26461
+  }
+ },
+ {
+  "crc": 4283634587,
+  "helpers": 1,
+  "list": 60,
+  "locales": 3,
+  "requests": {
+   "dates/names": {
+    "calendars": [
+     "gregorian",
+     "japanese"
+    ],
+    "locales": [
+     "ja"
+    ]
+   },
+   "names/regions": {
+    "calendars": null,
+    "locales": [
+     "ja"
+    ]
+   }
+  },
+  "tables": {
+   "dates/names": 1885,
+   "names/regions": 7336
+  }
+ },
+ {
+  "crc": 3957473417,
+  "helpers": 27,
+  "list": 328,
+  "locales": 30,
+  "requests": {
+   "dates/names": {
+    "calendars": [
+     "hebrew",
+     "islamic-umalqura"
+    ],
+    "locales": [
+     "ar",
+     "he"
+    ]
+   },
+   "names/regions": {
+    "calendars": null,
+    "locales": [
+     "ar",
+     "he"
+    ]
+   }
+  },
+  "tables": {
+   "dates/names": 5412,
+   "names/regions": 15529
+  }
+ },
+ {
+  "crc": 2073597679,
+  "helpers": 3,
+  "list": 112,
+  "locales": 6,
+  "requests": {
+   "dates/names": {
+    "calendars": [
+     "chinese",
+     "dangi"
+    ],
+    "locales": [
+     "zh-Hant-HK"
+    ]
+   },
+   "names/regions": {
+    "calendars": null,
+    "locales": [
+     "zh-Hant-HK"
+    ]
+   }
+  },
+  "tables": {
+   "dates/names": 2084,
+   "names/regions": 7757
+  }
+ },
+ {
+  "crc": 3958446413,
+  "helpers": 151,
+  "list": 1612,
+  "locales": 158,
+  "requests": {
+   "dates/names": {
+    "calendars": [
+     "buddhist"
+    ],
+    "locales": [
+     "th",
+     "en-GB",
+     "es-419"
+    ]
+   },
+   "names/regions": {
+    "calendars": null,
+    "locales": [
+     "th",
+     "en-GB",
+     "es-419"
+    ]
+   }
+  },
+  "tables": {
+   "dates/names": 6508,
+   "names/regions": 22614
+  }
+ },
+ {
+  "crc": 2350806194,
+  "helpers": 6,
+  "list": 116,
+  "locales": 9,
+  "requests": {
+   "dates/names": {
+    "calendars": [
+     "buddhist",
+     "chinese",
+     "coptic",
+     "dangi",
+     "ethiopic",
+     "ethiopic-amete-alem",
+     "generic",
+     "gregorian",
+     "hebrew",
+     "indian",
+     "islamic",
+     "islamic-civil",
+     "islamic-rgsa",
+     "islamic-tbla",
+     "islamic-umalqura",
+     "iso8601",
+     "japanese",
+     "persian",
+     "roc"
+    ],
+    "locales": [
+     "de",
+     "ja"
+    ]
+   },
+   "names/regions": {
+    "calendars": null,
+    "locales": [
+     "de",
+     "ja"
+    ]
+   }
+  },
+  "tables": {
+   "dates/names": 11010,
+   "names/regions": 12838
+  }
+ },
+ {
+  "crc": 1652542918,
+  "helpers": 0,
+  "list": 40,
+  "locales": 1,
+  "requests": {
+   "dates/names": {
+    "calendars": [
+     "gregorian"
+    ],
+    "locales": []
+   },
+   "names/regions": {
+    "calendars": null,
+    "locales": []
+   }
+  },
+  "tables": {
+   "dates/names": 760,
+   "names/regions": 68
+  }
+ },
+ {
+  "crc": 751384774,
+  "helpers": 87,
+  "list": 976,
+  "locales": 96,
+  "requests": {
+   "dates/names": {
+    "calendars": [
+     "japanese"
+    ],
+    "locales": [
+     "ja",
+     "pt-PT"
+    ]
+   },
+   "names/regions": {
+    "calendars": null,
+    "locales": [
+     "de",
+     "fr",
+     "es-AR"
+    ]
+   }
+  },
+  "tables": {
+   "dates/names": 3276,
+   "names/regions": 16214
+  }
+ },
+ {
+  "crc": 3140524690,
+  "helpers": 126,
+  "list": 1356,
+  "locales": 132,
+  "requests": {
+   "dates/names": {
+    "calendars": [
+     "gregorian"
+    ],
+    "locales": [
+     "en-GB",
+     "de-CH"
+    ]
+   },
+   "names/regions": {
+    "calendars": null,
+    "locales": [
+     "en"
+    ]
+   }
+  },
+  "tables": {
+   "dates/names": 4278,
+   "names/regions": 5492
+  }
+ },
+ {
+  "crc": 4075177171,
+  "helpers": 49,
+  "list": 596,
+  "locales": 57,
+  "requests": {
+   "dates/names": {
+    "calendars": [
+     "gregorian"
+    ],
+    "locales": [
+     "de",
+     "en",
+     "ja",
+     "sv",
+     "es-MX"
+    ]
+   },
+   "dates/patterns": {
+    "calendars": [
+     "gregorian"
+    ],
+    "locales": [
+     "de",
+     "en",
+     "ja",
+     "sv",
+     "es-MX"
+    ]
+   },
+   "numbers": {
+    "calendars": null,
+    "locales": [
+     "de",
+     "en",
+     "ja",
+     "sv",
+     "es-MX"
+    ]
+   }
+  },
+  "tables": {
+   "dates/names": 7800,
+   "dates/patterns": 7907,
+   "numbers": 133
+  }
+ },
+ {
+  "crc": 2557705381,
+  "helpers": 6,
+  "list": 108,
+  "locales": 8,
+  "requests": {
+   "dates/names": {
+    "calendars": [
+     "gregorian"
+    ],
+    "locales": [
+     "de"
+    ]
+   },
+   "dates/patterns": {
+    "calendars": [
+     "gregorian"
+    ],
+    "locales": [
+     "de"
+    ]
+   },
+   "numbers": {
+    "calendars": null,
+    "locales": [
+     "de"
+    ]
+   }
+  },
+  "tables": {
+   "dates/names": 2123,
+   "dates/patterns": 3609,
+   "numbers": 98
+  }
+ },
+ {
+  "crc": 2371551545,
+  "helpers": 29,
+  "list": 364,
+  "locales": 34,
+  "requests": {
+   "dates/names": {
+    "calendars": [
+     "gregorian",
+     "hebrew",
+     "buddhist"
+    ],
+    "locales": [
+     "ar-EG",
+     "he",
+     "th"
+    ]
+   },
+   "dates/patterns": {
+    "calendars": [
+     "gregorian",
+     "hebrew",
+     "buddhist"
+    ],
+    "locales": [
+     "ar-EG",
+     "he",
+     "th"
+    ]
+   },
+   "numbers": {
+    "calendars": null,
+    "locales": [
+     "ar-EG",
+     "he",
+     "th"
+    ]
+   }
+  },
+  "tables": {
+   "dates/names": 7665,
+   "dates/patterns": 7307,
+   "numbers": 210
+  }
+ },
+ {
+  "crc": 3569419269,
+  "helpers": 4,
+  "list": 132,
+  "locales": 8,
+  "requests": {
+   "dates/names": {
+    "calendars": [
+     "gregorian",
+     "chinese"
+    ],
+    "locales": [
+     "zh-Hant-TW",
+     "haw"
+    ]
+   },
+   "dates/patterns": {
+    "calendars": [
+     "gregorian",
+     "chinese"
+    ],
+    "locales": [
+     "zh-Hant-TW",
+     "haw"
+    ]
+   },
+   "numbers": {
+    "calendars": null,
+    "locales": [
+     "zh-Hant-TW",
+     "haw"
+    ]
+   }
+  },
+  "tables": {
+   "dates/names": 2792,
+   "dates/patterns": 5425,
+   "numbers": 150
+  }
+ },
+ {
+  "crc": 599373718,
+  "helpers": 57,
+  "list": 672,
+  "locales": 64,
+  "requests": {
+   "dates/names": {
+    "calendars": [
+     "gregorian"
+    ],
+    "locales": [
+     "en-US-posix",
+     "fr-ML"
+    ]
+   },
+   "dates/patterns": {
+    "calendars": [
+     "gregorian"
+    ],
+    "locales": [
+     "en-US-posix",
+     "fr-ML"
+    ]
+   },
+   "names/regions": {
+    "calendars": null,
+    "locales": [
+     "sv"
+    ]
+   },
+   "numbers": {
+    "calendars": null,
+    "locales": [
+     "en-US-posix",
+     "fr-ML"
+    ]
+   }
+  },
+  "tables": {
+   "dates/names": 4284,
+   "dates/patterns": 4650,
+   "names/regions": 5440,
+   "numbers": 98
+  }
+ },
+ {
+  "crc": 3582866633,
+  "helpers": 0,
+  "list": 9084,
+  "locales": 907,
+  "requests": {
+   "dates/names": {
+    "calendars": [
+     "gregorian"
+    ],
+    "locales": null
+   },
+   "dates/patterns": {
+    "calendars": [
+     "gregorian"
+    ],
+    "locales": null
+   },
+   "names/regions": {
+    "calendars": null,
+    "locales": null
+   },
+   "numbers": {
+    "calendars": null,
+    "locales": null
+   }
+  },
+  "tables": {
+   "dates/names": 302438,
+   "dates/patterns": 117692,
+   "names/regions": 1134161,
+   "numbers": 5210
+  }
+ },
+ {
+  "crc": 2770145156,
+  "helpers": 0,
+  "list": 9084,
+  "locales": 907,
+  "requests": {
+   "dates/names": {
+    "calendars": null,
+    "locales": null
+   },
+   "dates/patterns": {
+    "calendars": null,
+    "locales": null
+   },
+   "names/regions": {
+    "calendars": null,
+    "locales": null
+   },
+   "numbers": {
+    "calendars": null,
+    "locales": null
+   }
+  },
+  "tables": {
+   "dates/names": 436792,
+   "dates/patterns": 214289,
+   "names/regions": 1134161,
+   "numbers": 5210
+  }
+ }
+]

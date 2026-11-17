@@ -237,6 +237,7 @@ public struct Tool {
                 if !missing.isEmpty { throw Stop("the pack has no data for the calendar \(missing.joined(separator: ", "))") }
                 request.calendars = calendars
             }
+            request.numberingSystems = entry.keys?["numbering-system"]
             let asked = manifest.effectiveLocales(kind).keys.sorted(by: byBytes)
             if !asked.contains(Manifest.all) { request.locales = asked }
             requests[kind] = request

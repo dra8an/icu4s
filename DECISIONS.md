@@ -15,3 +15,17 @@ Each entry: the date, the decision, the reason, and how to change it. The user w
 5. **The library can read a data set that is loaded at run time** (`Sources/ICU4STestSupport`). Tests and the comparison need the full data and many cuts in one program. This is not a product for apps yet; the design names "a data file" as the third form, and this is its start.
 
 6. **"Cover ALL tests in ICU4C".** The test suites of ICU4C for the 5 components are tens of thousands of lines of C and C++. I do it in this order for each component: first the comparison of every locale with ICU4C itself (this covers the data), then the data-driven test files of ICU (they need only a reader), then the test functions of the C++ suites, ported one file at a time. `Verification/icu4c-tests.md` lists each test file of ICU4C with its state: ported, not applicable, or open.
+
+7. **Date formatting: the API.** `ICUDateFormat.tables.formatter(date: .full, time: .short, calendar: .gregorian, in: .de)`, in the same style as the names. `ICUDateFormat.tables` is one value that refers to 3 tables (date names, date patterns, numbers), so one expression in the app pulls in all the data of date formatting. A point in time is `secondsSince1970` with an offset from UTC; the library does not use Foundation. A layer for `Foundation.Date` can come on top. *To change:* the names are in `DataBuild/build.py` (`VALUES`) and `Sources/ICU4S/DateFormat.swift`.
+
+8. **The Gregorian calendar is the one of ICU4C: the Julian calendar before 15 October 1582.** So the dates are the same as ICU4C for every year.
+
+9. **Two new kinds: `dates/patterns` (code 4) and `numbers` (code 3).** The names are from the list of the manifest format. `numbers` has only its first part: the numbering system of each locale and the digits of each system.
+
+10. **A cut keeps the digits of a numbering system only when something uses the system:** a kept locale has it as its default, or a kept pattern names it, or the manifest names it (key `numbering-system`). Without this, every app with a date would ship the digits of all 78 systems (3.5 KB); with it, the numbers of German are 98 bytes.
+
+11. **The rules of the day periods ("3 in the afternoon") are in the table of date names,** under the calendar 0, which means "no calendar". They are found as ICU4C finds them, by the identifier without its last part, not by the parents of CLDR.
+
+12. **The pattern that joins a date and a time is always the "at time" form,** as in ICU4C (`5. Januar 2024 um 09:07`). CLDR also has a plain form and a "relative" form; they are in the data and not used yet.
+
+13. **Differences from ICU4C that have a known cause are listed in `Verification/known-differences.md`,** and the tests expect exactly them. A new difference fails a test.

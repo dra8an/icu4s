@@ -37,6 +37,10 @@ public final class LoadedData: @unchecked Sendable {
 
     public var regions: ICUDisplayNames { ICUDisplayNames(table: UnsafePointer(tables["names/regions"]!), locales: UnsafePointer(list)) }
     public var dateNames: ICUDateNames { ICUDateNames(table: UnsafePointer(tables["dates/names"]!), locales: UnsafePointer(list)) }
+    public var dateFormat: ICUDateFormat {
+        ICUDateFormat(names: UnsafePointer(tables["dates/names"]!), patterns: UnsafePointer(tables["dates/patterns"]!),
+                      numbers: UnsafePointer(tables["numbers"]!), locales: UnsafePointer(list))
+    }
 }
 
 /// The names of the sets of date names, as the ICU4C programs print them.

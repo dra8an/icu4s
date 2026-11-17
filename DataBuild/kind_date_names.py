@@ -5,14 +5,18 @@ does, up to root. When no locale of that chain holds it, root can say "the same 
 (an alias, for example: the months of the Buddhist calendar are the months of the Gregorian
 calendar). Then the search starts again at the first locale, for the other set.
 """
+import os
 import re
 import sys
+import xml.etree.ElementTree as ElementTree
 
 import cldr
 import tables
 
 DAYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"]
-DAY_PERIODS = {"am": 0, "pm": 1}
+# The items of the day periods: am and pm, then the others in the order that ICU has them.
+DAY_PERIODS = {name: index for index, name in enumerate(
+    ["am", "pm", "midnight", "noon", "morning1", "afternoon1", "evening1", "night1", "morning2", "afternoon2", "evening2", "night2"])}
 ERA_WIDTHS = {"eraNames": "wide", "eraAbbr": "abbreviated", "eraNarrow": "narrow"}
 ERA_ELEMENTS = {width: element for element, width in ERA_WIDTHS.items()}
 # type -> (the element of the context, the element of the width, the element of the item)
@@ -116,14 +120,48 @@ def read_fallbacks(calendars):
     return fallbacks
 
 
+def day_period_rules(cldr_folder):
+    """The rules that say which day period an hour is in, for each locale that CLDR names: locale -> text.
+
+    The text has 26 letters. Letter 1 is M when the locale has "midnight", letter 2 is N when it
+    has "noon", else "-". Then one letter for each hour from 0 to 23: "a" + the item of its day period.
+    """
+    root = ElementTree.parse(os.path.join(cldr_folder, "supplemental", "dayPeriods.xml")).getroot()
+    rule_set = next(element for element in root.findall("dayPeriodRuleSet") if element.get("type") is None)
+    result = {}
+    for rules in rule_set.findall("dayPeriodRules"):
+        hours = [None] * 24
+        flags = ["-", "-"]
+        for rule in rules.findall("dayPeriodRule"):
+            name = rule.get("type")
+            if rule.get("at"):
+                flags[0 if name == "midnight" else 1] = "M" if name == "midnight" else "N"
+                continue
+            start, end = int(rule.get("from")[:2]), int(rule.get("before")[:2])
+            if rule.get("from")[3:] != "00" or rule.get("before")[3:] != "00":
+                sys.exit("a day period that does not start at a full hour: %s" % rules.get("locales"))
+            hour = start
+            while hour != end % 24 or (start == end % 24 and hours[hour] is None):
+                hours[hour] = chr(ord("a") + DAY_PERIODS[name])
+                hour = (hour + 1) % 24
+                if hour == start:
+                    break
+        if None in hours:
+            sys.exit("the day periods of %s do not cover the day" % rules.get("locales"))
+        for locale in rules.get("locales").split():
+            result[cldr.locale_of_file(locale)] = "".join(flags) + "".join(hours)
+    return result
+
+
 class DateNames:
     kind = "dates/names"
 
-    def __init__(self):
+    def __init__(self, cldr_folder):
         self.own = {}
         self.skipped = {"draft": 0, "alt": 0, "inherit": 0, "other day period": 0}
         self.calendars = set()
         self.fallbacks = {}
+        self.rules = day_period_rules(cldr_folder)
 
     def read(self, locale, root):
         entries = self.own.setdefault(locale, {})
@@ -139,6 +177,18 @@ class DateNames:
             sys.exit("%s: an alias outside of root" % locale)
 
     def finish(self, locales):
+        # The rules of the day periods: ICU finds them by the identifier without its last part,
+        # again and again, and never takes the rules of root. A locale with no rules has "".
+        for locale in locales.parents:
+            name, rule = locale, ""
+            while True:
+                if name in self.rules and name != "und":
+                    rule = self.rules[name]
+                    break
+                if "-" not in name:
+                    break
+                name = name.rsplit("-", 1)[0]
+            self.own.setdefault(locale, {})[tables.DAY_PERIOD_RULES_KEY] = rule
         table = tables.Table(self.kind)
         table.calendars = self.calendars
         table.fallbacks = self.fallbacks

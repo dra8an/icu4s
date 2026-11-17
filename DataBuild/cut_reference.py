@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+"""Writes Tests/Golden/cuts.json: what this implementation of the cut gives for a list of cuts.
+
+The tests of the Swift implementation read the file and must get the same numbers of bytes
+and of helper records. Run it again after a change of the data: python3 DataBuild/cut_reference.py
+"""
+import json
+import os
+import sys
+
+sys.dont_write_bytecode = True
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import tables  # noqa: E402
+
+ALL = sorted(tables.CALENDARS)
+FIVE = ["de", "en", "ja", "sv", "es-MX"]
+DATES = ["dates/names", "dates/patterns", "numbers"]
+
+
+def request(locales, calendars=None):
+    return {"locales": locales, "calendars": calendars}
+
+
+def names(regions, dates, calendars):
+    return {"names/regions": request(regions), "dates/names": request(dates, calendars)}
+
+
+def formatting(locales, calendars):
+    result = {kind: request(locales, calendars) for kind in DATES}
+    result["numbers"] = request(locales)
+    return result
+
+
+CUTS = [
+    names(FIVE, FIVE, ["gregorian"]),
+    names(["ja"], ["ja"], ["gregorian", "japanese"]),
+    names(["ar", "he"], ["ar", "he"], ["hebrew", "islamic-umalqura"]),
+    names(["zh-Hant-HK"], ["zh-Hant-HK"], ["chinese", "dangi"]),
+    names(["th", "en-GB", "es-419"], ["th", "en-GB", "es-419"], ["buddhist"]),
+    names(["de", "ja"], ["de", "ja"], ALL),
+    names([], [], ["gregorian"]),
+    # The 2 kinds ask for different locales, and they still share one list.
+    names(["de", "fr", "es-AR"], ["ja", "pt-PT"], ["japanese"]),
+    names(["en"], ["en-GB", "de-CH"], ["gregorian"]),
+    # Date formatting: 3 kinds.
+    formatting(FIVE, ["gregorian"]),
+    formatting(["de"], ["gregorian"]),
+    formatting(["ar-EG", "he", "th"], ["gregorian", "hebrew", "buddhist"]),
+    formatting(["zh-Hant-TW", "haw"], ["gregorian", "chinese"]),
+    dict(formatting(["en-US-posix", "fr-ML"], ["gregorian"]), **{"names/regions": request(["sv"])}),
+    # All 4 kinds, all locales, one calendar. And everything.
+    dict(formatting(None, ["gregorian"]), **{"names/regions": request(None)}),
+    dict(formatting(None, None), **{"names/regions": request(None)}),
+]
+
+full = tables.read_pack(os.path.join(HERE, "..", "Data", "full.pack"))
+result = []
+for requests in CUTS:
+    cut, helpers = full.cut(requests)
+    sizes = {kind: len(table.to_bytes(cut.locales)) for kind, table in cut.tables.items()}
+    result.append({"requests": requests, "helpers": helpers, "locales": len(cut.locales.parents),
+                   "list": len(cut.locales.to_bytes()), "tables": sizes, "crc": __import__("zlib").crc32(cut.to_bytes())})
+with open(os.path.join(HERE, "..", "Tests", "Golden", "cuts.json"), "w") as output:
+    json.dump(result, output, indent=1, sort_keys=True)
+    output.write("\n")
+print("wrote %d cuts" % len(result))
+for one in result[:1] + result[9:11]:
+    print("  list %d bytes, %d helpers, tables %s" % (one["list"], one["helpers"], one["tables"]))

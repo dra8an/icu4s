@@ -2,6 +2,7 @@
 //
 //     icu4s-verify dates <calendar>...     standard input: one locale on each line
 //     icu4s-verify regions                 standard input: line 1 the region codes, then one locale on each line
+//     icu4s-verify format <calendar> <seconds>...   standard input: one locale on each line
 
 import ICU4S
 import ICU4STestSupport
@@ -29,6 +30,27 @@ case "regions":
         for code in codes { out += "\(locale)\t\(code)\t\(names[code] ?? code)\n" }
         print(out, terminator: "")
     }
+case "format":
+    // icu4s-verify format <calendar> <seconds>...     standard input: one locale on each line
+    let calendar = arguments[1]
+    let instants = arguments.dropFirst(2).map { Double($0)! }
+    let dates: [ICUDateStyle?] = [nil, .full, .long, .medium, .short]
+    let times: [ICUDateStyle?] = [nil, .medium, .short]
+    while let locale = readLine() {
+        var out = ""
+        for date in dates {
+            for time in times where date != nil || time != nil {
+                guard let formatter = data.dateFormat.formatter(date: date, time: time, forCalendarIdentifier: calendar, inLocaleIdentifier: locale) else {
+                    fatalError("no formatter for the calendar \(calendar)")
+                }
+                let styles = (date.map { "d\($0.rawValue)" } ?? "") + (time.map { "t\($0.rawValue)" } ?? "")
+                for seconds in instants {
+                    out += "\(locale)\t\(calendar)\t\(styles)\t\(Int(seconds))\t\(formatter.format(secondsSince1970: seconds))\n"
+                }
+            }
+        }
+        print(out, terminator: "")
+    }
 default:
-    print("usage: icu4s-verify dates <calendar>... | regions")
+    print("usage: icu4s-verify dates <calendar>... | regions | format <calendar> <seconds>...")
 }

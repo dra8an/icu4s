@@ -189,12 +189,13 @@ struct Random {
     @Test func theDataOfAManifest() throws {
         let manifest = try Manifest(text: #"{"manifest": 1, "locales": {"de": ["code"], "en": ["localizations"], "es-MX": ["configuration"], "ja": ["localizations"], "sv": ["configuration"]}, "kinds": {"dates/names": {"sources": ["code"], "keys": {"calendar": ["gregorian"]}}, "names/regions": {"sources": ["code"]}}}"#)
         let (data, helpers) = try Tool.cut(full, manifest)
-        #expect(helpers == 49)
-        #expect(data.locales.bytes().count == 596)
-        #expect(try data.tables["dates/names"]!.bytes(data.locales).count == 6256)
-        #expect(try data.tables["names/regions"]!.bytes(data.locales).count == 26461)
-        // All locales: the full tables.
-        let everything = try Manifest(text: #"{"manifest": 1, "locales": {"*": ["configuration"]}, "kinds": {"dates/names": {"sources": ["code"]}, "names/regions": {"sources": ["code"]}}}"#)
+        // The first cut of Tests/Golden/cuts.json.
+        #expect(helpers == cutCases[0].helpers)
+        #expect(data.locales.bytes().count == cutCases[0].list)
+        #expect(try data.tables["dates/names"]!.bytes(data.locales).count == cutCases[0].tables["dates/names"])
+        #expect(try data.tables["names/regions"]!.bytes(data.locales).count == cutCases[0].tables["names/regions"])
+        // All locales and no list of calendars: the full tables.
+        let everything = try Manifest(text: #"{"manifest": 1, "locales": {"*": ["configuration"]}, "kinds": {"dates/names": {"sources": ["code"]}, "names/regions": {"sources": ["code"]}, "numbers": {"sources": ["code"]}, "dates/patterns": {"sources": ["code"]}}}"#)
         #expect(try Tool.cut(full, everything).data.bytes() == fullPackBytes)
         // A calendar that the data does not have, and a kind with no table.
         let missing = try Manifest(text: #"{"manifest": 1, "kinds": {"lists": {"sources": ["code"]}}}"#)

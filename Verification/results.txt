@@ -17,3 +17,8 @@ sets that ICU4C has no function for, not compared: dayPeriods/stand-alone/abbrev
 
 == names/regions ==
 names compared: 144255. Different: 0
+
+== date formatting: the Gregorian calendar, 4 date styles, medium and short time, and each pair, 16 points in time, UTC ==
+compared: 203168 (locales: 907). The same: 203136. Different: 32
+    locales with a difference: 1. fr-ML 32
+    by style: d3t2 16, d3t3 16

@@ -100,3 +100,53 @@ def without_inherited(own, parents, same_as_parent=None):
     for locale in parents:
         resolve(locale)
     return result
+
+
+def set_fallbacks(calendars, sets, code_of_calendar, default_types=None):
+    """The aliases of root for the sets of a kind with calendars: calendar * 256 + set -> calendar * 256 + set.
+
+    calendars: the calendar elements of root. sets: (set id, path below a calendar), where a path
+    is a list of (element, type). An alias can be at any element of a path. Its target is that
+    place with the alias path applied, and then the rest of the path.
+    default_types: for an element, the type that it has when the attribute is missing.
+    """
+    default_types = default_types or {}
+    by_name = {calendar.get("type"): calendar for calendar in calendars}
+    set_of_path = {tuple(path): a_set for a_set, path in sets}
+    fallbacks = {}
+
+    def type_of(element):
+        return element.get("type") or default_types.get(element.tag)
+
+    for name, calendar in by_name.items():
+        for a_set, path in sets:
+            full = [("calendar", name)] + path
+            element, alias, depth = calendar, None, 1
+            while True:
+                found = element.find("alias")
+                if found is not None:
+                    alias = found
+                    break
+                if depth == len(full):
+                    break
+                step, value = full[depth]
+                element = next((child for child in element if child.tag == step and type_of(child) == value), None)
+                if element is None:
+                    break
+                depth += 1
+            if alias is None:
+                continue
+            if alias.get("source") != "locale":
+                raise SystemExit("an alias with another source: %s" % alias.get("source"))
+            target = full[:depth]            # the element that holds the alias
+            for token in alias.get("path").split("/"):
+                if token == "..":
+                    target.pop()
+                else:
+                    match = re.fullmatch(r"(\w+)(?:\[@type='([^']+)'\])?", token)
+                    target.append((match.group(1), match.group(2) or default_types.get(match.group(1))))
+            target += full[depth:]
+            if target[0][0] != "calendar" or target[0][1] not in by_name or tuple(target[1:]) not in set_of_path:
+                raise SystemExit("an alias of %s that leaves the sets of the kind: %s" % (name, alias.get("path")))
+            fallbacks[code_of_calendar[name] << 8 | a_set] = code_of_calendar[target[0][1]] << 8 | set_of_path[tuple(target[1:])]
+    return fallbacks

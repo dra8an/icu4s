@@ -16,7 +16,7 @@ echo "== 1. A new app: its code names the locale .de and the calendar .gregorian
 rm -rf Examples/DemoApp/.build Examples/DemoApp/icu-data.manifest.json Examples/DemoApp/Sources/DemoAppICUData
 tool Examples/DemoApp update
 build Examples/DemoApp
-Examples/DemoApp/.build/release/DemoApp ja sv es-MX de-DE de-AT es-AR fr
+Examples/DemoApp/.build/release/DemoApp ja sv es-MX ar-EG de-AT es-AR fr
 echo "the app: $(stat -f%z Examples/DemoApp/.build/release/DemoApp) bytes"
 tool Examples/DemoApp check; echo "exit code: $?"
 

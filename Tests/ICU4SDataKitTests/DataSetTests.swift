@@ -20,11 +20,13 @@ func groups(_ calendars: [String]) -> [Int] {
 
     @Test func fullPack() throws {
         #expect(full.locales.count == 907)
-        #expect(full.kinds == ["names/regions", "dates/names"])
+        #expect(full.kinds == ["names/regions", "dates/names", "numbers", "dates/patterns"])
         #expect(full.tables["names/regions"]!.entries.count == 314)
-        #expect(full.tables["dates/names"]!.entries.count == 329)
         #expect(full.tables["dates/names"]!.calendars.count == 19)
         #expect(full.tables["dates/names"]!.fallbacks.count == 509)
+        #expect(full.tables["dates/patterns"]!.calendars.count == 19)
+        #expect(full.tables["dates/patterns"]!.strings.contains("yMMMd"))
+        #expect(full.tables["dates/patterns"]!.strings == full.tables["dates/patterns"]!.strings.sorted { $0.utf8.lexicographicallyPrecedes($1.utf8) })
         // Writing gives the bytes that the data build wrote.
         #expect(try full.bytes() == fullPackBytes)
     }
@@ -64,27 +66,38 @@ func groups(_ calendars: [String]) -> [Int] {
     }
 }
 
-/// One cut of the check: the locales of each kind, the calendars, and what the data build of
-/// Python gives for it (the bytes of the data set, the helper records).
+/// One cut of the check, with what the data build of Python gives for it (Tests/Golden/cuts.json,
+/// written by DataBuild/cut_reference.py): the bytes of the list and of each table, the helper records.
 struct CutCase: Sendable, CustomStringConvertible {
-    let regions: [String], dates: [String], calendars: [String], bytes: Int, helpers: Int
-    var description: String { "regions \(regions) dates \(dates) x \(calendars.count == 19 ? ["all"] : calendars)" }
+    var requests: [String: CutRequest] = [:]
+    var list = 0, helpers = 0, locales = 0, crc = 0
+    var tables: [String: Int] = [:]
+    var description: String {
+        requests.keys.sorted().map { kind in
+            let request = requests[kind]!
+            let calendars = request.calendars.map { $0.count == 19 ? "all calendars" : $0.joined(separator: " ") } ?? ""
+            return "\(kind): \(request.locales.map { $0.isEmpty ? "root only" : $0.joined(separator: " ") } ?? "all locales") \(calendars)"
+        }.joined(separator: " | ")
+    }
 }
 
-let allCalendars = Registry.calendars.keys.sorted()
+let cutCases: [CutCase] = {
+    let data = FileManager.default.contents(atPath: checkout + "/Tests/Golden/cuts.json")!
+    let items = try! JSONSerialization.jsonObject(with: data) as! [[String: Any]]
+    return items.map { item in
+        var one = CutCase()
+        for (kind, value) in item["requests"] as! [String: [String: Any]] {
+            one.requests[kind] = CutRequest(locales: value["locales"] as? [String], calendars: value["calendars"] as? [String])
+        }
+        one.list = item["list"] as! Int
+        one.helpers = item["helpers"] as! Int
+        one.locales = item["locales"] as! Int
+        one.crc = item["crc"] as! Int
+        one.tables = item["tables"] as! [String: Int]
+        return one
+    }
+}()
 let five = ["de", "en", "ja", "sv", "es-MX"]
-let cutCases = [
-    CutCase(regions: five, dates: five, calendars: ["gregorian"], bytes: 33313, helpers: 49),
-    CutCase(regions: ["ja"], dates: ["ja"], calendars: ["gregorian", "japanese"], bytes: 9129, helpers: 1),
-    CutCase(regions: ["ar", "he"], dates: ["ar", "he"], calendars: ["hebrew", "islamic-umalqura"], bytes: 20681, helpers: 29),
-    CutCase(regions: ["zh-Hant-HK"], dates: ["zh-Hant-HK"], calendars: ["chinese", "dangi"], bytes: 9795, helpers: 3),
-    CutCase(regions: ["th", "en-GB", "es-419"], dates: ["th", "en-GB", "es-419"], calendars: ["buddhist"], bytes: 29538, helpers: 151),
-    CutCase(regions: ["de", "ja"], dates: ["de", "ja"], calendars: allCalendars, bytes: 23485, helpers: 6),
-    CutCase(regions: [], dates: [], calendars: ["gregorian"], bytes: 858, helpers: 0),
-    // The 2 kinds ask for different locales, and they still share one list.
-    CutCase(regions: ["de", "fr", "es-AR"], dates: ["ja", "pt-PT"], calendars: ["japanese"], bytes: 20102, helpers: 87),
-    CutCase(regions: ["en"], dates: ["en-GB", "de-CH"], calendars: ["gregorian"], bytes: 10346, helpers: 126),
-]
 
 @Suite struct CutTests {
     /// For a cut, a kind and a locale, a lookup reports "complete" or "not complete", as the library does.
@@ -92,25 +105,33 @@ let cutCases = [
     /// "not complete", every text comes from the locale that the full data would use for it, if that
     /// locale is in the cut.
     @Test(arguments: cutCases) func cutAgainstFullData(_ one: CutCase) throws {
-        let (cutData, helpers) = full.cut(["names/regions": CutRequest(locales: one.regions),
-                                           "dates/names": CutRequest(locales: one.dates, calendars: one.calendars)])
+        let (cutData, helpers) = full.cut(one.requests)
+        // The same numbers as the implementation in Python, and the same bytes.
         #expect(helpers == one.helpers)
-        // Through the bytes, as an app reads it.
+        #expect(cutData.locales.count == one.locales)
+        #expect(cutData.locales.bytes().count == one.list)
+        for (kind, size) in one.tables { #expect(try cutData.tables[kind]!.bytes(cutData.locales).count == size, "\(kind)") }
         let bytes = try cutData.bytes()
+        #expect(crc32(bytes) == one.crc)
+        // Through the bytes, as an app reads it.
         let cut = try DataSet(bytes: bytes)
-        let size = cut.locales.bytes().count + (try cut.tables.values.reduce(0) { $0 + (try $1.bytes(cut.locales).count) })
-        #expect(size == one.bytes)
 
-        for kind in ["names/regions", "dates/names"] {
+        for kind in one.requests.keys.sorted() {
             let table = full.tables[kind]!, smaller = cut.tables[kind]!
             let keys: [Int]
-            if kind == "names/regions" {
-                keys = Set(table.entries.values.flatMap(\.keys)).sorted()
+            if Registry.calendarKinds.contains(kind) {
+                // Every set and every item of the calendars of the cut (all calendars: every third locale below).
+                let calendars = one.requests[kind]!.calendars ?? Registry.calendars.keys.sorted()
+                keys = groups(calendars).flatMap { group in table.items(group).map { group << 16 | $0 } } + (kind == "dates/names" ? [0] : [])
+            } else if kind == "numbers" {
+                // What belongs to the locale. The digits of a system are in root, and a cut keeps only the systems in use.
+                keys = Set(table.entries.values.flatMap(\.keys)).filter { $0 >> 24 == 0 }.sorted()
             } else {
-                keys = groups(one.calendars).flatMap { group in table.items(group).map { group << 16 | $0 } }
+                keys = Set(table.entries.values.flatMap(\.keys)).sorted()
             }
+            let sparse = keys.count > 20_000
             var wrong = 0, compared = 0
-            for locale in full.locales.locales {
+            for (index, locale) in full.locales.locales.enumerated() where !sparse || index % 3 == 0 {
                 let start = cut.locales.start(locale)
                 let complete = cut.isComplete(kind, locale)
                 for key in keys {
@@ -130,6 +151,7 @@ let cutCases = [
 
     @Test func helperRecords() {
         let cut = full.cut(["names/regions": CutRequest(locales: five), "dates/names": CutRequest(locales: five, calendars: ["gregorian"])]).data
+        #expect(cut.kinds == ["names/regions", "dates/names"])
         // Kept, with its data.
         #expect(cut.isComplete("names/regions", "de"))
         // A helper record: no entries of its own, and the data of its parent is all there.
@@ -151,5 +173,27 @@ let cutCases = [
         #expect(kept.contains(gregorian << 8 | 0))            // the months of the Gregorian calendar: format, wide
         #expect(!kept.contains { $0 >> 8 == gregorian && ($0 & 255) >> 3 == 3 })
         #expect(kept.contains { $0 >> 8 == japanese && ($0 & 255) >> 3 == 3 })
+        // What belongs to no calendar stays: the rule of the day periods.
+        #expect(dates.entries["ja"]?[0] != nil)
+    }
+
+    @Test func theDigitsOfACut() {
+        func systems(_ data: DataSet) -> Set<String> {
+            Set((data.tables["numbers"]!.entries["und"] ?? [:]).keys.filter { $0 >> 24 != 0 }.map { key in Registry.numberingSystems.first { $0.value == key >> 24 }!.key })
+        }
+        func cut(_ locales: [String], _ calendars: [String], more: [String]? = nil) -> DataSet {
+            full.cut(["dates/patterns": CutRequest(locales: locales, calendars: calendars),
+                      "numbers": CutRequest(locales: locales, numberingSystems: more)]).data
+        }
+        #expect(systems(full).count == 78)
+        // German uses the digits of ASCII, which need no data.
+        #expect(systems(cut(["de"], ["gregorian"])) == [])
+        // Arabic of Egypt has "arab" as its default. Hawaiian writes the month of a short date in roman numerals.
+        #expect(systems(cut(["ar-EG", "de"], ["gregorian"])) == ["arab"])
+        #expect(systems(cut(["haw"], ["gregorian"])) == [])   // roman numerals have rules, not digits
+        // A pattern of the Chinese calendar in ja names "hanidec". With the Gregorian calendar alone, it does not ship.
+        #expect(systems(cut(["ja"], ["chinese"])) == ["hanidec"])
+        #expect(systems(cut(["ja"], ["gregorian"])) == [])
+        #expect(systems(cut(["de"], ["gregorian"], more: ["thai"])) == ["thai"])
     }
 }

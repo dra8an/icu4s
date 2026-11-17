@@ -2,7 +2,7 @@
 
 A modular ICU in Swift. An app ships only the data that it uses: the kinds of data (region names, date names, ...), the keys inside a kind (the calendars), and the locales.
 
-**State (2026-11-16):** 2 kinds of data, names only. See `PROGRESS.md` for what is done and what is next, and `DECISIONS.md` for decisions that wait for a review.
+**State (2026-11-16):** region names, date names, and date formatting in the Gregorian calendar (4 date styles, medium and short time, patterns), compared with ICU4C for 907 locales. See `PROGRESS.md` for what is done and what is next, and `DECISIONS.md` for decisions that wait for a review.
 
 ## For an app
 
@@ -16,6 +16,9 @@ regions["JP"]                     // "Japan"
 
 let names = ICUDateNames.table.names(for: .gregorian, in: .de)
 names.months()                    // Januar, Februar, März, ...
+
+let formatter = ICUDateFormat.tables.formatter(date: .full, time: .short, calendar: .gregorian, in: .de)
+formatter.format(secondsSince1970: 1_704_445_623)    // Freitag, 5. Januar 2024 um 09:07
 ```
 
 The app has one more target for its data, with files that a tool writes:

@@ -30,3 +30,17 @@ Rules of the run: `DECISIONS.md` gets every decision made without the user. Comm
 
 - 2026-11-16 17:10. A1 to A3 done. The Swift tool writes the same bytes as the Python tool of experiment 08 (checked with diff on Examples/DemoApp).
 - 2026-11-16 17:20. Phase A done. `swift test`: 25 tests pass. `Scripts/verify-icu4c.sh`: date names 2,685,423 of 2,685,627 the same, regions 144,255 with 0 different. `Scripts/check-example.sh`: 6 cases as expected, plugin on the Swift tool.
+
+## Phase B: date formatting (plan of 2026-11-16)
+
+Each step ends with tests and, where ICU4C has the function, a comparison for every locale.
+
+- [x] B1. Kind `numbers`, first part: the default numbering system of each locale, and the digits of each system
+- [x] B2. Kind `dates/patterns`: the date, time and date-time patterns of every calendar, with the fallbacks of root; the skeleton patterns (availableFormats) as data
+- [x] B3. The Gregorian calendar from an instant; the pattern engine for the fields with no time zone; `ICUDateFormat`; against ICU4C: 4 date styles, medium and short time, in UTC, all locales
+- [x] B4. The other day periods (noon, morning, ...): names and rules, for the pattern letters b and B
+- [ ] B5. The other calendars, with the calendar code of `icu-swift`
+- [ ] B6. Time zones: names (`zones/names`) and rules (`zones/rules`); full and long time styles
+- [ ] B7. Skeletons: the best pattern for a skeleton (the date-time pattern generator of ICU), hour cycles
+- [ ] B8. The tests of ICU4C for date formatting, file by file, listed in `Verification/icu4c-tests.md`
+- 2026-11-16 17:50. B1 to B4 done. Date formatting against ICU4C (Gregorian, 4 date styles, medium and short time, each pair, 16 points in time, all 907 locales): 203,136 of 203,168 the same; the 32 others are fr-ML (known). `swift test`: 38 tests. The cut tests now read `Tests/Golden/cuts.json`, written by `DataBuild/cut_reference.py` (run it after a change of the data). Next: B5, the other calendars.

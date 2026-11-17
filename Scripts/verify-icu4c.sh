@@ -11,12 +11,13 @@ ICU_DATA=${2:-experiments/02-icu4c-manifest/work/src/icu4c/source/data}
 [ -f "$ICU/lib/libicui18n.dylib" ] || { echo "no ICU4C in $ICU"; exit 1; }
 W=work/verify
 mkdir -p $W Tests/Golden
-SAMPLE="und en en-GB de de-AT fr fr-CA es es-MX es-419 es-PY ja zh zh-Hant zh-Hant-HK ar ar-EG he hi th ru ko pt pt-PT sv fa am cs id ckb-IR"
+SAMPLE="und en en-GB de de-AT fr fr-CA fr-ML es es-MX es-419 es-PY ja zh zh-Hant zh-Hant-HK ar ar-EG he hi th ru ko pt pt-PT sv fa am cs id ckb-IR haw"
 
 swift build -c release --product icu4s-verify 2>&1 | grep -E "error|Build complete" || true
 VERIFY=.build/release/icu4s-verify
 c++ -std=c++17 -O2 -o $W/icu_dates Verification/oracle/icu_dates.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
 cc -O2 -o $W/icu_regions Verification/oracle/icu_regions.c -I$ICU/include -L$ICU/lib -licuuc -licudata
+c++ -std=c++17 -O2 -o $W/icu_format Verification/oracle/icu_format.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
 
 python3 -I -B - "$ICU_DATA" $W <<'PYEND'
 import os, sys
@@ -48,13 +49,20 @@ echo "== names/regions =="
 $VERIFY regions < $W/regions-input.txt > $W/regions-swift.tsv
 DYLD_LIBRARY_PATH=$ICU/lib $W/icu_regions < $W/regions-input.txt > $W/regions-icu.tsv
 echo "names compared: $(wc -l < $W/regions-swift.tsv | tr -d ' '). Different: $(paste -d'|' $W/regions-swift.tsv $W/regions-icu.tsv | awk -F'|' '$1 != $2' | wc -l | tr -d ' ')"
+echo
+echo "== date formatting: the Gregorian calendar, 4 date styles, medium and short time, and each pair, 16 points in time, UTC =="
+python3 -I -B Verification/instants.py > $W/instants.txt
+$VERIFY format gregorian $(cat $W/instants.txt) < $W/locales.txt > $W/format-swift.txt
+DYLD_LIBRARY_PATH=$ICU/lib $W/icu_format gregorian $(cat $W/instants.txt) < $W/locales.txt > $W/format-icu.txt
+python3 -I -B Verification/compare_lines.py $W/format-swift.txt $W/format-icu.txt
 } | tee Verification/results.txt
 
 # The samples for the tests: the output of ICU4C for some locales.
 python3 -I -B - $W "$SAMPLE" <<'PYEND'
 import sys
 work, sample = sys.argv[1], set(sys.argv[2].split())
-for source, target in (("dates-icu.txt", "Tests/Golden/date-names-icu4c.txt"), ("regions-icu.tsv", "Tests/Golden/regions-icu4c.tsv")):
+for source, target in (("dates-icu.txt", "Tests/Golden/date-names-icu4c.txt"), ("regions-icu.tsv", "Tests/Golden/regions-icu4c.tsv"),
+                       ("format-icu.txt", "Tests/Golden/format-icu4c.txt")):
     lines = [line for line in open(work + "/" + source, encoding="utf-8") if line.split("\t", 1)[0] in sample]
     open(target, "w", encoding="utf-8").write("".join(lines))
     print("%s: %d lines" % (target, len(lines)))

@@ -75,6 +75,7 @@ struct TableReader: Sendable {
     private var keySize: Int { bytes.u32(48) }
     /// The offset of the section of the kind, or 0.
     var section: Int { bytes.u32(52) }
+    var sectionLength: Int { bytes.u32(56) }
     private var notComplete: Int { bytes.u32(60) }
 
     func string(_ reference: Int) -> String {
@@ -185,4 +186,79 @@ func canonicalLocale(_ identifier: String) -> String {
         }
     }
     return result.joined(separator: "-")
+}
+
+/// A table of a kind with calendars (dates/names, dates/patterns): a key is a calendar, a set and
+/// an item, and the section has the calendars of the table, the fallbacks of root, and a list of strings.
+struct CalendarTable: Sendable {
+    let table: TableReader
+
+    /// True when the table has the calendar in full.
+    func has(calendar code: Int) -> Bool {
+        table.section != 0 && table.bytes.u32(table.section) >> code & 1 == 1
+    }
+
+    private var fallbackCount: Int { table.bytes.u32(table.section + 4) }
+
+    /// The set that root names as "the same as this set", by a binary search in the section.
+    func fallback(_ group: Int) -> Int? {
+        let section = table.section
+        guard section != 0 else { return nil }
+        var low = 0, high = fallbackCount - 1
+        while low <= high {
+            let middle = (low + high) / 2
+            let candidate = table.bytes.u16(section + 8 + 4 * middle)
+            if candidate == group { return table.bytes.u16(section + 8 + 4 * middle + 2) }
+            if candidate < group { low = middle + 1 } else { high = middle - 1 }
+        }
+        return nil
+    }
+
+    /// The text of one item: the locale and its parents, then the same for the fallback of the set.
+    func text(from start: Int?, group wanted: Int, item: Int, kind: String) -> String? {
+        var group = wanted
+        for _ in 0..<8 {
+            if let found = table.find(from: start, key: group << 16 | item) {
+                if Recorder.isOn { Recorder.write("read\t\(kind)\t\(table.locales.name(found.locale))\t\(group >> 8)\t\(group & 255)\t\(item)") }
+                return table.string(found.reference)
+            }
+            guard let next = fallback(group) else { return nil }
+            group = next
+        }
+        return nil
+    }
+
+    /// The items that a set has. Root has every item of every set, or a fallback to a set that has them.
+    func items(_ wanted: Int) -> [Int] {
+        guard let root = table.locales.locale("und".utf8), let range = table.entries(root) else { return [] }
+        var group = wanted
+        for _ in 0..<8 {
+            var entry = table.lowerBound(range, key: group << 16)
+            var result: [Int] = []
+            while entry < range.upperBound, table.key(entry) >> 16 == group {
+                result.append(table.key(entry) & 0xFFFF)
+                entry += 1
+            }
+            if !result.isEmpty { return result }
+            guard let next = fallback(group) else { return [] }
+            group = next
+        }
+        return []
+    }
+
+    /// The index of a string of the section (the identifier of a skeleton), by a binary search.
+    func index(ofString wanted: String) -> Int? {
+        let section = table.section
+        guard section != 0, table.sectionLength > 8 + 4 * fallbackCount else { return nil }
+        let strings = section + 8 + 4 * fallbackCount
+        var low = 0, high = table.bytes.u32(strings) - 1
+        while low <= high {
+            let middle = (low + high) / 2
+            let at = strings + 4 + table.bytes.u16(strings + 4 + 2 * middle)
+            let candidate = UnsafeRawBufferPointer(start: table.bytes.base + at + 1, count: table.bytes.u8(at))
+            if candidate.elementsEqual(wanted.utf8) { return middle }
+            if candidate.lexicographicallyPrecedes(wanted.utf8) { low = middle + 1 } else { high = middle - 1 }
+        }
+        return nil
+    }
 }

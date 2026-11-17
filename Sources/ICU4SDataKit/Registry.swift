@@ -7,13 +7,17 @@ public enum Registry {
     public static let localeSymbolPrefix = "icu4s_locale_"
     public static let calendarSymbolPrefix = "icu4s_calendar_"
 
-    public static let kindCodes: [String: Int] = ["names/regions": 1, "dates/names": 2]
+    public static let kindCodes: [String: Int] = ["names/regions": 1, "dates/names": 2, "numbers": 3, "dates/patterns": 4]
     public static let kindNames: [Int: String] = Dictionary(uniqueKeysWithValues: kindCodes.map { ($1, $0) })
-    public static let keySizes: [String: Int] = ["names/regions": 2, "dates/names": 4]
+    public static let keySizes: [String: Int] = ["names/regions": 2, "dates/names": 4, "numbers": 4, "dates/patterns": 4]
     public static let kindSymbols: [String: String] = [
         "names/regions": "icu4s_names_regions_v1",
         "dates/names": "icu4s_dates_names_v1",
+        "numbers": "icu4s_numbers_v1",
+        "dates/patterns": "icu4s_dates_patterns_v1",
     ]
+    /// The kinds whose keys start with a calendar and a set, and that have the fallbacks of root.
+    public static let calendarKinds: Set<String> = ["dates/names", "dates/patterns"]
     public static let symbolKinds: [String: String] = Dictionary(uniqueKeysWithValues: kindSymbols.map { ($1, $0) })
 
     public static let calendars: [String: Int] = [
@@ -23,6 +27,19 @@ public enum Registry {
         "iso8601": 16, "japanese": 17, "persian": 18, "roc": 19,
     ]
     public static let calendarNames: [Int: String] = Dictionary(uniqueKeysWithValues: calendars.map { ($1, $0) })
+
+    /// The codes of the numbering systems, from 1. The same list as in DataBuild/tables.py.
+    public static let numberingSystems: [String: Int] = {
+        let names = """
+            adlm ahom arab arabext armn armnlow bali beng bhks brah cakm cham cyrl deva diak ethi fullwide gara geor gong
+            gonm grek greklow gujr gukh guru hanidays hanidec hans hansfin hant hantfin hebr hmng hmnp java jpan jpanfin
+            jpanyear kali kawi khmr knda krai lana lanatham laoo latn lepc limb mathbold mathdbl mathmono mathsanb
+            mathsans mlym modi mong mroo mtei mymr mymrepka mymrpao mymrshan mymrtlng nagm newa nkoo olck onao orya osma
+            outlined rohg roman romanlow saur segment shrd sind sinh sora sund sunu takr talu taml tamldec telu thai tibt
+            tirh tnsa tols vaii wara wcho
+            """.split(whereSeparator: { $0 == " " || $0 == "\n" })
+        return Dictionary(uniqueKeysWithValues: names.enumerated().map { (String($1), $0 + 1) })
+    }()
     /// "islamic_umalqura", as a symbol has it, gives "islamic-umalqura".
     public static let calendarOfSymbol: [String: String] = Dictionary(uniqueKeysWithValues: calendars.keys.map {
         ($0.split(separator: "-").joined(separator: "_"), $0)

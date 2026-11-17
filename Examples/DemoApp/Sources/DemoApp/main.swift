@@ -3,6 +3,9 @@
 
 import ICU4S
 
+/// 5 January 2024, 09:07:03 UTC.
+let moment = 1_704_445_623.0
+
 func note(_ complete: Bool, _ used: String) -> String {
     complete ? "" : "   [the data is not complete for this locale, used: \(used)]"
 }
@@ -19,9 +22,14 @@ func show(_ names: CalendarNames) {
     print("\(names.requestedLocale) \(names.calendar): \(months) | \(days) | \(eras)\(note(names.isComplete, names.locale))")
 }
 
+func show(_ formatter: ICUDateFormatter) {
+    print("\(formatter.requestedLocale) date: \(formatter.format(secondsSince1970: moment))\(formatter.isComplete ? "" : "   [the data is not complete for this locale]")")
+}
+
 show(ICUDisplayNames.regions.names(in: .de))
 show(ICUDateNames.table.names(for: .gregorian, in: .de))
+show(ICUDateFormat.tables.formatter(date: .full, time: .short, calendar: .gregorian, in: .de))
 for identifier in CommandLine.arguments.dropFirst() {
     show(ICUDisplayNames.regions.names(inLocaleIdentifier: identifier))
-    show(ICUDateNames.table.names(for: .gregorian, inLocaleIdentifier: identifier))
+    show(ICUDateFormat.tables.formatter(date: .full, time: .short, calendar: .gregorian, inLocaleIdentifier: identifier))
 }

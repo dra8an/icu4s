@@ -1,0 +1,82 @@
+// The Gregorian calendar as ICU4C has it by default: the Julian calendar before 15 October 1582.
+
+/// The fields of a point in time, in one calendar and at one offset from UTC.
+public struct ICUDateFields: Sendable, Equatable {
+    /// 0 is the era before the year 1 (BC), 1 is the era from the year 1 (AD).
+    public var era: Int
+    /// The year of the era: from 1.
+    public var year: Int
+    /// The year with no era: 0 is 1 BC, -1 is 2 BC.
+    public var extendedYear: Int
+    /// From 1.
+    public var month: Int
+    public var day: Int
+    /// 0 is Sunday.
+    public var weekday: Int
+    /// From 1.
+    public var dayOfYear: Int
+    public var hour: Int
+    public var minute: Int
+    public var second: Int
+    public var millisecond: Int
+    /// The offset from UTC of these fields, in seconds.
+    public var offset: Int
+}
+
+enum GregorianCalendar {
+    /// 15 October 1582, as days from 1 January 1970.
+    static let cutover = -141_427
+
+    static func floorDivide(_ a: Int, _ b: Int) -> (quotient: Int, remainder: Int) {
+        let quotient = a >= 0 ? a / b : -((-a + b - 1) / b)
+        return (quotient, a - quotient * b)
+    }
+
+    /// The year, the month (from 1) and the day of a day number (days from 1 January 1970), in the Gregorian calendar.
+    static func gregorianDate(_ days: Int) -> (year: Int, month: Int, day: Int) {
+        // The algorithm with eras of 400 years, from 1 March of the year 0.
+        let shifted = days + 719_468
+        let (era, dayOfEra) = floorDivide(shifted, 146_097)
+        let yearOfEra = (dayOfEra - dayOfEra / 1460 + dayOfEra / 36_524 - dayOfEra / 146_096) / 365
+        let dayOfYear = dayOfEra - (365 * yearOfEra + yearOfEra / 4 - yearOfEra / 100)
+        let monthIndex = (5 * dayOfYear + 2) / 153
+        let day = dayOfYear - (153 * monthIndex + 2) / 5 + 1
+        let month = monthIndex < 10 ? monthIndex + 3 : monthIndex - 9
+        return (yearOfEra + era * 400 + (month <= 2 ? 1 : 0), month, day)
+    }
+
+    /// The same in the Julian calendar.
+    static func julianDate(_ days: Int) -> (year: Int, month: Int, day: Int) {
+        // Days from 1 March of the year 0 of the Julian calendar.
+        let shifted = days + 719_470
+        let (cycle, dayOfCycle) = floorDivide(shifted, 1461)
+        let yearOfCycle = min(dayOfCycle / 365, 3)
+        let dayOfYear = dayOfCycle - 365 * yearOfCycle
+        let monthIndex = (5 * dayOfYear + 2) / 153
+        let day = dayOfYear - (153 * monthIndex + 2) / 5 + 1
+        let month = monthIndex < 10 ? monthIndex + 3 : monthIndex - 9
+        return (yearOfCycle + cycle * 4 + (month <= 2 ? 1 : 0), month, day)
+    }
+
+    static func isLeap(_ year: Int, julian: Bool) -> Bool {
+        year % 4 == 0 && (julian || year % 100 != 0 || year % 400 == 0)
+    }
+
+    /// The fields of a point in time: seconds from 1 January 1970 UTC, at an offset from UTC in seconds.
+    static func fields(secondsSince1970: Double, offset: Int) -> ICUDateFields {
+        let local = (secondsSince1970 * 1000).rounded(.down) + Double(offset) * 1000
+        let dayNumber = (local / 86_400_000).rounded(.down)
+        let millisecondsOfDay = Int(local - dayNumber * 86_400_000)
+        let days = Int(dayNumber)
+        let julian = days < cutover
+        let (year, month, day) = julian ? julianDate(days) : gregorianDate(days)
+        let before = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334][month - 1]
+        var dayOfYear = before + day + (month > 2 && isLeap(year, julian: julian) ? 1 : 0)
+        // In the year of the change of calendars, 10 days are missing.
+        if year == 1582 && !julian { dayOfYear -= 10 }
+        return ICUDateFields(era: year > 0 ? 1 : 0, year: year > 0 ? year : 1 - year, extendedYear: year, month: month, day: day,
+                             weekday: floorDivide(days + 4, 7).remainder, dayOfYear: dayOfYear,
+                             hour: millisecondsOfDay / 3_600_000, minute: millisecondsOfDay / 60_000 % 60,
+                             second: millisecondsOfDay / 1000 % 60, millisecond: millisecondsOfDay % 1000, offset: offset)
+    }
+}

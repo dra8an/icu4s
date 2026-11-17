@@ -7486,6 +7486,942 @@ fr-CA	roc	dayPeriods/format/wide	0=a.m.1=p.m.
 fr-CA	roc	dayPeriods/format/abbreviated	0=a.m.1=p.m.
 fr-CA	roc	dayPeriods/format/narrow	0=a1=p
 fr-CA	roc	eras/format/narrow	0=av. RdC1=RdC
+fr-ML	buddhist	months/format/wide	0=janvier1=février2=mars3=avril4=mai5=juin6=juillet7=août8=septembre9=octobre10=novembre11=décembre
+fr-ML	buddhist	months/format/abbreviated	0=janv.1=févr.2=mars3=avr.4=mai5=juin6=juil.7=août8=sept.9=oct.10=nov.11=déc.
+fr-ML	buddhist	months/format/narrow	0=J1=F2=M3=A4=M5=J6=J7=A8=S9=O10=N11=D
+fr-ML	buddhist	months/stand-alone/wide	0=janvier1=février2=mars3=avril4=mai5=juin6=juillet7=août8=septembre9=octobre10=novembre11=décembre
+fr-ML	buddhist	months/stand-alone/abbreviated	0=janv.1=févr.2=mars3=avr.4=mai5=juin6=juil.7=août8=sept.9=oct.10=nov.11=déc.
+fr-ML	buddhist	months/stand-alone/narrow	0=J1=F2=M3=A4=M5=J6=J7=A8=S9=O10=N11=D
+fr-ML	buddhist	days/format/wide	0=dimanche1=lundi2=mardi3=mercredi4=jeudi5=vendredi6=samedi
+fr-ML	buddhist	days/format/abbreviated	0=dim.1=lun.2=mar.3=mer.4=jeu.5=ven.6=sam.
+fr-ML	buddhist	days/format/narrow	0=D1=L2=M3=M4=J5=V6=S
+fr-ML	buddhist	days/format/short	0=di1=lu2=ma3=me4=je5=ve6=sa
+fr-ML	buddhist	days/stand-alone/wide	0=dimanche1=lundi2=mardi3=mercredi4=jeudi5=vendredi6=samedi
+fr-ML	buddhist	days/stand-alone/abbreviated	0=dim.1=lun.2=mar.3=mer.4=jeu.5=ven.6=sam.
+fr-ML	buddhist	days/stand-alone/narrow	0=D1=L2=M3=M4=J5=V6=S
+fr-ML	buddhist	days/stand-alone/short	0=di1=lu2=ma3=me4=je5=ve6=sa
+fr-ML	buddhist	quarters/format/wide	0=le 1er trimestre1=le 2ème trimestre2=le 3ème trimestre3=le 4ème trimestre
+fr-ML	buddhist	quarters/format/abbreviated	0=T11=T22=T33=T4
+fr-ML	buddhist	quarters/format/narrow	0=11=22=33=4
+fr-ML	buddhist	quarters/stand-alone/wide	0=1er trimestre1=2ème trimestre2=3ème trimestre3=4ème trimestre
+fr-ML	buddhist	quarters/stand-alone/abbreviated	0=T11=T22=T33=T4
+fr-ML	buddhist	quarters/stand-alone/narrow	0=11=22=33=4
+fr-ML	buddhist	eras/format/wide	0=ère bouddhique
+fr-ML	buddhist	eras/format/abbreviated	0=E. B.
+fr-ML	buddhist	dayPeriods/format/wide	0=AM1=PM
+fr-ML	buddhist	dayPeriods/format/abbreviated	0=AM1=PM
+fr-ML	buddhist	dayPeriods/format/narrow	0=AM1=PM
+fr-ML	buddhist	eras/format/narrow	0=EB
+fr-ML	chinese	months/format/wide	0=zhēngyuè1=èryuè2=sānyuè3=sìyuè4=wǔyuè5=liùyuè6=qīyuè7=bāyuè8=jiǔyuè9=shíyuè10=shíyīyuè11=shí’èryuè
+fr-ML	chinese	months/format/abbreviated	0=1yuè1=2yuè2=3yuè3=4yuè4=5yuè5=6yuè6=7yuè7=8yuè8=9yuè9=10yuè10=11yuè11=12yuè
+fr-ML	chinese	months/format/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=12
+fr-ML	chinese	months/stand-alone/wide	0=zhēngyuè1=èryuè2=sānyuè3=sìyuè4=wǔyuè5=liùyuè6=qīyuè7=bāyuè8=jiǔyuè9=shíyuè10=shíyīyuè11=shí’èryuè
+fr-ML	chinese	months/stand-alone/abbreviated	0=1yuè1=2yuè2=3yuè3=4yuè4=5yuè5=6yuè6=7yuè7=8yuè8=9yuè9=10yuè10=11yuè11=12yuè
+fr-ML	chinese	months/stand-alone/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=12
+fr-ML	chinese	days/format/wide	0=dimanche1=lundi2=mardi3=mercredi4=jeudi5=vendredi6=samedi
+fr-ML	chinese	days/format/abbreviated	0=dim.1=lun.2=mar.3=mer.4=jeu.5=ven.6=sam.
+fr-ML	chinese	days/format/narrow	0=D1=L2=M3=M4=J5=V6=S
+fr-ML	chinese	days/format/short	0=di1=lu2=ma3=me4=je5=ve6=sa
+fr-ML	chinese	days/stand-alone/wide	0=dimanche1=lundi2=mardi3=mercredi4=jeudi5=vendredi6=samedi
+fr-ML	chinese	days/stand-alone/abbreviated	0=dim.1=lun.2=mar.3=mer.4=jeu.5=ven.6=sam.
+fr-ML	chinese	days/stand-alone/narrow	0=D1=L2=M3=M4=J5=V6=S
+fr-ML	chinese	days/stand-alone/short	0=di1=lu2=ma3=me4=je5=ve6=sa
+fr-ML	chinese	quarters/format/wide	0=le 1er trimestre1=le 2ème trimestre2=le 3ème trimestre3=le 4ème trimestre
+fr-ML	chinese	quarters/format/abbreviated	0=T11=T22=T33=T4
+fr-ML	chinese	quarters/format/narrow	0=11=22=33=4
+fr-ML	chinese	quarters/stand-alone/wide	0=1er trimestre1=2ème trimestre2=3ème trimestre3=4ème trimestre
+fr-ML	chinese	quarters/stand-alone/abbreviated	0=T11=T22=T33=T4
+fr-ML	chinese	quarters/stand-alone/narrow	0=11=22=33=4
+fr-ML	chinese	eras/format/wide	0=avant Jésus-Christ
+fr-ML	chinese	eras/format/abbreviated	0=av. J.-C.
+fr-ML	chinese	dayPeriods/format/wide	0=AM1=PM
+fr-ML	chinese	dayPeriods/format/abbreviated	0=AM1=PM
+fr-ML	chinese	dayPeriods/format/narrow	0=AM1=PM
+fr-ML	chinese	eras/format/narrow	0=av. J.-C.
+fr-ML	coptic	months/format/wide	0=tout1=bâbâ2=hâtour3=kyahk4=toubah5=amshîr6=barmahât7=barmoudah8=bashans9=ba’ounah10=abîb11=misra12=al-nasi
+fr-ML	coptic	months/format/abbreviated	0=tout1=bâb.2=hât.3=kya.4=toub.5=amsh.6=barma.7=barmo.8=bash.9=ba’o.10=abî.11=mis.12=al-n.
+fr-ML	coptic	months/format/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=1212=13
+fr-ML	coptic	months/stand-alone/wide	0=tout1=bâbâ2=hâtour3=kyahk4=toubah5=amshîr6=barmahât7=barmoudah8=bashans9=ba’ounah10=abîb11=misra12=al-nasi
+fr-ML	coptic	months/stand-alone/abbreviated	0=tout1=bâb.2=hât.3=kya.4=toub.5=amsh.6=barma.7=barmo.8=bash.9=ba’o.10=abî.11=mis.12=al-n.
+fr-ML	coptic	months/stand-alone/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=1212=13
+fr-ML	coptic	days/format/wide	0=dimanche1=lundi2=mardi3=mercredi4=jeudi5=vendredi6=samedi
+fr-ML	coptic	days/format/abbreviated	0=dim.1=lun.2=mar.3=mer.4=jeu.5=ven.6=sam.
+fr-ML	coptic	days/format/narrow	0=D1=L2=M3=M4=J5=V6=S
+fr-ML	coptic	days/format/short	0=di1=lu2=ma3=me4=je5=ve6=sa
+fr-ML	coptic	days/stand-alone/wide	0=dimanche1=lundi2=mardi3=mercredi4=jeudi5=vendredi6=samedi
+fr-ML	coptic	days/stand-alone/abbreviated	0=dim.1=lun.2=mar.3=mer.4=jeu.5=ven.6=sam.
+fr-ML	coptic	days/stand-alone/narrow	0=D1=L2=M3=M4=J5=V6=S
+fr-ML	coptic	days/stand-alone/short	0=di1=lu2=ma3=me4=je5=ve6=sa
+fr-ML	coptic	quarters/format/wide	0=le 1er trimestre1=le 2ème trimestre2=le 3ème trimestre3=le 4ème trimestre
+fr-ML	coptic	quarters/format/abbreviated	0=T11=T22=T33=T4
+fr-ML	coptic	quarters/format/narrow	0=11=22=33=4
+fr-ML	coptic	quarters/stand-alone/wide	0=1er trimestre1=2ème trimestre2=3ème trimestre3=4ème trimestre
+fr-ML	coptic	quarters/stand-alone/abbreviated	0=T11=T22=T33=T4
+fr-ML	coptic	quarters/stand-alone/narrow	0=11=22=33=4
+fr-ML	coptic	eras/format/wide	1=après Dioclétien
+fr-ML	coptic	eras/format/abbreviated	1=ap. D.
+fr-ML	coptic	dayPeriods/format/wide	0=AM1=PM
+fr-ML	coptic	dayPeriods/format/abbreviated	0=AM1=PM
+fr-ML	coptic	dayPeriods/format/narrow	0=AM1=PM
+fr-ML	coptic	eras/format/narrow	1=ap. D.
+fr-ML	dangi	months/format/wide	0=zhēngyuè1=èryuè2=sānyuè3=sìyuè4=wǔyuè5=liùyuè6=qīyuè7=bāyuè8=jiǔyuè9=shíyuè10=shíyīyuè11=shí’èryuè
+fr-ML	dangi	months/format/abbreviated	0=1yuè1=2yuè2=3yuè3=4yuè4=5yuè5=6yuè6=7yuè7=8yuè8=9yuè9=10yuè10=11yuè11=12yuè
+fr-ML	dangi	months/format/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=12
+fr-ML	dangi	months/stand-alone/wide	0=zhēngyuè1=èryuè2=sānyuè3=sìyuè4=wǔyuè5=liùyuè6=qīyuè7=bāyuè8=jiǔyuè9=shíyuè10=shíyīyuè11=shí’èryuè
+fr-ML	dangi	months/stand-alone/abbreviated	0=1yuè1=2yuè2=3yuè3=4yuè4=5yuè5=6yuè6=7yuè7=8yuè8=9yuè9=10yuè10=11yuè11=12yuè
+fr-ML	dangi	months/stand-alone/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=12
+fr-ML	dangi	days/format/wide	0=dimanche1=lundi2=mardi3=mercredi4=jeudi5=vendredi6=samedi
+fr-ML	dangi	days/format/abbreviated	0=dim.1=lun.2=mar.3=mer.4=jeu.5=ven.6=sam.
+fr-ML	dangi	days/format/narrow	0=D1=L2=M3=M4=J5=V6=S
+fr-ML	dangi	days/format/short	0=di1=lu2=ma3=me4=je5=ve6=sa
+fr-ML	dangi	days/stand-alone/wide	0=dimanche1=lundi2=mardi3=mercredi4=jeudi5=vendredi6=samedi
+fr-ML	dangi	days/stand-alone/abbreviated	0=dim.1=lun.2=mar.3=mer.4=jeu.5=ven.6=sam.
+fr-ML	dangi	days/stand-alone/narrow	0=D1=L2=M3=M4=J5=V6=S
+fr-ML	dangi	days/stand-alone/short	0=di1=lu2=ma3=me4=je5=ve6=sa
+fr-ML	dangi	quarters/format/wide	0=le 1er trimestre1=le 2ème trimestre2=le 3ème trimestre3=le 4ème trimestre
+fr-ML	dangi	quarters/format/abbreviated	0=T11=T22=T33=T4
+fr-ML	dangi	quarters/format/narrow	0=11=22=33=4
+fr-ML	dangi	quarters/stand-alone/wide	0=1er trimestre1=2ème trimestre2=3ème trimestre3=4ème trimestre
+fr-ML	dangi	quarters/stand-alone/abbreviated	0=T11=T22=T33=T4
+fr-ML	dangi	quarters/stand-alone/narrow	0=11=22=33=4
+fr-ML	dangi	eras/format/wide	0=avant Jésus-Christ
+fr-ML	dangi	eras/format/abbreviated	0=av. J.-C.
+fr-ML	dangi	dayPeriods/format/wide	0=AM1=PM
+fr-ML	dangi	dayPeriods/format/abbreviated	0=AM1=PM
+fr-ML	dangi	dayPeriods/format/narrow	0=AM1=PM
+fr-ML	dangi	eras/format/narrow	0=av. J.-C.
+fr-ML	ethiopic	months/format/wide	0=mäskäräm1=teqemt2=hedar3=tahesas4=ter5=yäkatit6=mägabit7=miyazya8=guenbot9=säné10=hamlé11=nähasé12=pagumén
+fr-ML	ethiopic	months/format/abbreviated	0=mäs.1=teq.2=hed.3=tah.4=ter5=yäk.6=mäg.7=miy.8=gue.9=sän.10=ham.11=näh.12=pag.
+fr-ML	ethiopic	months/format/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=1212=13
+fr-ML	ethiopic	months/stand-alone/wide	0=mäskäräm1=teqemt2=hedar3=tahesas4=ter5=yäkatit6=mägabit7=miyazya8=guenbot9=säné10=hamlé11=nähasé12=pagumén
+fr-ML	ethiopic	months/stand-alone/abbreviated	0=mäs.1=teq.2=hed.3=tah.4=ter5=yäk.6=mäg.7=miy.8=gue.9=sän.10=ham.11=näh.12=pag.
+fr-ML	ethiopic	months/stand-alone/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=1212=13
+fr-ML	ethiopic	days/format/wide	0=dimanche1=lundi2=mardi3=mercredi4=jeudi5=vendredi6=samedi
+fr-ML	ethiopic	days/format/abbreviated	0=dim.1=lun.2=mar.3=mer.4=jeu.5=ven.6=sam.
+fr-ML	ethiopic	days/format/narrow	0=D1=L2=M3=M4=J5=V6=S
+fr-ML	ethiopic	days/format/short	0=di1=lu2=ma3=me4=je5=ve6=sa
+fr-ML	ethiopic	days/stand-alone/wide	0=dimanche1=lundi2=mardi3=mercredi4=jeudi5=vendredi6=samedi
+fr-ML	ethiopic	days/stand-alone/abbreviated	0=dim.1=lun.2=mar.3=mer.4=jeu.5=ven.6=sam.
+fr-ML	ethiopic	days/stand-alone/narrow	0=D1=L2=M3=M4=J5=V6=S
+fr-ML	ethiopic	days/stand-alone/short	0=di1=lu2=ma3=me4=je5=ve6=sa
+fr-ML	ethiopic	quarters/format/wide	0=le 1er trimestre1=le 2ème trimestre2=le 3ème trimestre3=le 4ème trimestre
+fr-ML	ethiopic	quarters/format/abbreviated	0=T11=T22=T33=T4
+fr-ML	ethiopic	quarters/format/narrow	0=11=22=33=4
+fr-ML	ethiopic	quarters/stand-alone/wide	0=1er trimestre1=2ème trimestre2=3ème trimestre3=4ème trimestre
+fr-ML	ethiopic	quarters/stand-alone/abbreviated	0=T11=T22=T33=T4
+fr-ML	ethiopic	quarters/stand-alone/narrow	0=11=22=33=4
+fr-ML	ethiopic	eras/format/wide	0=AA1=AM
+fr-ML	ethiopic	eras/format/abbreviated	0=AA1=AM
+fr-ML	ethiopic	dayPeriods/format/wide	0=AM1=PM
+fr-ML	ethiopic	dayPeriods/format/abbreviated	0=AM1=PM
+fr-ML	ethiopic	dayPeriods/format/narrow	0=AM1=PM
+fr-ML	ethiopic	eras/format/narrow	0=AA1=AM
+fr-ML	ethiopic-amete-alem	months/format/wide	0=mäskäräm1=teqemt2=hedar3=tahesas4=ter5=yäkatit6=mägabit7=miyazya8=guenbot9=säné10=hamlé11=nähasé12=pagumén
+fr-ML	ethiopic-amete-alem	months/format/abbreviated	0=mäs.1=teq.2=hed.3=tah.4=ter5=yäk.6=mäg.7=miy.8=gue.9=sän.10=ham.11=näh.12=pag.
+fr-ML	ethiopic-amete-alem	months/format/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=1212=13
+fr-ML	ethiopic-amete-alem	months/stand-alone/wide	0=mäskäräm1=teqemt2=hedar3=tahesas4=ter5=yäkatit6=mägabit7=miyazya8=guenbot9=säné10=hamlé11=nähasé12=pagumén
+fr-ML	ethiopic-amete-alem	months/stand-alone/abbreviated	0=mäs.1=teq.2=hed.3=tah.4=ter5=yäk.6=mäg.7=miy.8=gue.9=sän.10=ham.11=näh.12=pag.
+fr-ML	ethiopic-amete-alem	months/stand-alone/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=1212=13
+fr-ML	ethiopic-amete-alem	days/format/wide	0=dimanche1=lundi2=mardi3=mercredi4=jeudi5=vendredi6=samedi
+fr-ML	ethiopic-amete-alem	days/format/abbreviated	0=dim.1=lun.2=mar.3=mer.4=jeu.5=ven.6=sam.
+fr-ML	ethiopic-amete-alem	days/format/narrow	0=D1=L2=M3=M4=J5=V6=S
+fr-ML	ethiopic-amete-alem	days/format/short	0=di1=lu2=ma3=me4=je5=ve6=sa
+fr-ML	ethiopic-amete-alem	days/stand-alone/wide	0=dimanche1=lundi2=mardi3=mercredi4=jeudi5=vendredi6=samedi
+fr-ML	ethiopic-amete-alem	days/stand-alone/abbreviated	0=dim.1=lun.2=mar.3=mer.4=jeu.5=ven.6=sam.
+fr-ML	ethiopic-amete-alem	days/stand-alone/narrow	0=D1=L2=M3=M4=J5=V6=S
+fr-ML	ethiopic-amete-alem	days/stand-alone/short	0=di1=lu2=ma3=me4=je5=ve6=sa
+fr-ML	ethiopic-amete-alem	quarters/format/wide	0=le 1er trimestre1=le 2ème trimestre2=le 3ème trimestre3=le 4ème trimestre
+fr-ML	ethiopic-amete-alem	quarters/format/abbreviated	0=T11=T22=T33=T4
+fr-ML	ethiopic-amete-alem	quarters/format/narrow	0=11=22=33=4
+fr-ML	ethiopic-amete-alem	quarters/stand-alone/wide	0=1er trimestre1=2ème trimestre2=3ème trimestre3=4ème trimestre
+fr-ML	ethiopic-amete-alem	quarters/stand-alone/abbreviated	0=T11=T22=T33=T4
+fr-ML	ethiopic-amete-alem	quarters/stand-alone/narrow	0=11=22=33=4
+fr-ML	ethiopic-amete-alem	eras/format/wide	0=AA
+fr-ML	ethiopic-amete-alem	eras/format/abbreviated	0=AA
+fr-ML	ethiopic-amete-alem	dayPeriods/format/wide	0=AM1=PM
+fr-ML	ethiopic-amete-alem	dayPeriods/format/abbreviated	0=AM1=PM
+fr-ML	ethiopic-amete-alem	dayPeriods/format/narrow	0=AM1=PM
+fr-ML	ethiopic-amete-alem	eras/format/narrow	0=AA
+fr-ML	gregorian	months/format/wide	0=janvier1=février2=mars3=avril4=mai5=juin6=juillet7=août8=septembre9=octobre10=novembre11=décembre
+fr-ML	gregorian	months/format/abbreviated	0=janv.1=févr.2=mars3=avr.4=mai5=juin6=juil.7=août8=sept.9=oct.10=nov.11=déc.
+fr-ML	gregorian	months/format/narrow	0=J1=F2=M3=A4=M5=J6=J7=A8=S9=O10=N11=D
+fr-ML	gregorian	months/stand-alone/wide	0=janvier1=février2=mars3=avril4=mai5=juin6=juillet7=août8=septembre9=octobre10=novembre11=décembre
+fr-ML	gregorian	months/stand-alone/abbreviated	0=janv.1=févr.2=mars3=avr.4=mai5=juin6=juil.7=août8=sept.9=oct.10=nov.11=déc.
+fr-ML	gregorian	months/stand-alone/narrow	0=J1=F2=M3=A4=M5=J6=J7=A8=S9=O10=N11=D
+fr-ML	gregorian	days/format/wide	0=dimanche1=lundi2=mardi3=mercredi4=jeudi5=vendredi6=samedi
+fr-ML	gregorian	days/format/abbreviated	0=dim.1=lun.2=mar.3=mer.4=jeu.5=ven.6=sam.
+fr-ML	gregorian	days/format/narrow	0=D1=L2=M3=M4=J5=V6=S
+fr-ML	gregorian	days/format/short	0=di1=lu2=ma3=me4=je5=ve6=sa
+fr-ML	gregorian	days/stand-alone/wide	0=dimanche1=lundi2=mardi3=mercredi4=jeudi5=vendredi6=samedi
+fr-ML	gregorian	days/stand-alone/abbreviated	0=dim.1=lun.2=mar.3=mer.4=jeu.5=ven.6=sam.
+fr-ML	gregorian	days/stand-alone/narrow	0=D1=L2=M3=M4=J5=V6=S
+fr-ML	gregorian	days/stand-alone/short	0=di1=lu2=ma3=me4=je5=ve6=sa
+fr-ML	gregorian	quarters/format/wide	0=le 1er trimestre1=le 2ème trimestre2=le 3ème trimestre3=le 4ème trimestre
+fr-ML	gregorian	quarters/format/abbreviated	0=T11=T22=T33=T4
+fr-ML	gregorian	quarters/format/narrow	0=11=22=33=4
+fr-ML	gregorian	quarters/stand-alone/wide	0=1er trimestre1=2ème trimestre2=3ème trimestre3=4ème trimestre
+fr-ML	gregorian	quarters/stand-alone/abbreviated	0=T11=T22=T33=T4
+fr-ML	gregorian	quarters/stand-alone/narrow	0=11=22=33=4
+fr-ML	gregorian	eras/format/wide	0=avant Jésus-Christ1=après Jésus-Christ
+fr-ML	gregorian	eras/format/abbreviated	0=av. J.-C.1=ap. J.-C.
+fr-ML	gregorian	dayPeriods/format/wide	0=AM1=PM
+fr-ML	gregorian	dayPeriods/format/abbreviated	0=AM1=PM
+fr-ML	gregorian	dayPeriods/format/narrow	0=AM1=PM
+fr-ML	gregorian	eras/format/narrow	0=av. J.-C.1=ap. J.-C.
+fr-ML	hebrew	months/format/wide	0=tichri1=hèchvan2=kislev3=téveth4=chevat5=adar I6=adar7=nissan8=iyar9=sivan10=tamouz11=av12=éloul13=adar II
+fr-ML	hebrew	months/format/abbreviated	0=tich.1=hèch.2=kis.3=tév.4=chev.5=ad.I6=adar7=nis.8=iyar9=siv.10=tam.11=av12=él.13=ad.II
+fr-ML	hebrew	months/format/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=1212=1313=7
+fr-ML	hebrew	months/stand-alone/wide	0=tichri1=hèchvan2=kislev3=téveth4=chevat5=adar I6=adar7=nissan8=iyar9=sivan10=tamouz11=av12=éloul13=adar II
+fr-ML	hebrew	months/stand-alone/abbreviated	0=tich.1=hèch.2=kis.3=tév.4=chev.5=ad.I6=adar7=nis.8=iyar9=siv.10=tam.11=av12=él.13=ad.II
+fr-ML	hebrew	months/stand-alone/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=1212=1313=7
+fr-ML	hebrew	days/format/wide	0=dimanche1=lundi2=mardi3=mercredi4=jeudi5=vendredi6=samedi
+fr-ML	hebrew	days/format/abbreviated	0=dim.1=lun.2=mar.3=mer.4=jeu.5=ven.6=sam.
+fr-ML	hebrew	days/format/narrow	0=D1=L2=M3=M4=J5=V6=S
+fr-ML	hebrew	days/format/short	0=di1=lu2=ma3=me4=je5=ve6=sa
+fr-ML	hebrew	days/stand-alone/wide	0=dimanche1=lundi2=mardi3=mercredi4=jeudi5=vendredi6=samedi
+fr-ML	hebrew	days/stand-alone/abbreviated	0=dim.1=lun.2=mar.3=mer.4=jeu.5=ven.6=sam.
+fr-ML	hebrew	days/stand-alone/narrow	0=D1=L2=M3=M4=J5=V6=S
+fr-ML	hebrew	days/stand-alone/short	0=di1=lu2=ma3=me4=je5=ve6=sa
+fr-ML	hebrew	quarters/format/wide	0=le 1er trimestre1=le 2ème trimestre2=le 3ème trimestre3=le 4ème trimestre
+fr-ML	hebrew	quarters/format/abbreviated	0=T11=T22=T33=T4
+fr-ML	hebrew	quarters/format/narrow	0=11=22=33=4
+fr-ML	hebrew	quarters/stand-alone/wide	0=1er trimestre1=2ème trimestre2=3ème trimestre3=4ème trimestre
+fr-ML	hebrew	quarters/stand-alone/abbreviated	0=T11=T22=T33=T4
+fr-ML	hebrew	quarters/stand-alone/narrow	0=11=22=33=4
+fr-ML	hebrew	eras/format/wide	0=Anno Mundi
+fr-ML	hebrew	eras/format/abbreviated	0=A. M.
+fr-ML	hebrew	dayPeriods/format/wide	0=AM1=PM
+fr-ML	hebrew	dayPeriods/format/abbreviated	0=AM1=PM
+fr-ML	hebrew	dayPeriods/format/narrow	0=AM1=PM
+fr-ML	hebrew	eras/format/narrow	0=A. M.
+fr-ML	indian	months/format/wide	0=chaitra1=vaishākh2=jyaishtha3=āshādha4=shrāvana5=bhādrapad6=āshwin7=kārtik8=mārgashīrsha9=paush10=māgh11=phālgun
+fr-ML	indian	months/format/abbreviated	0=chai.1=vai.2=jyai.3=āsha.4=shrā.5=bhā.6=āshw.7=kār.8=mār.9=pau.10=māgh11=phāl.
+fr-ML	indian	months/format/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=12
+fr-ML	indian	months/stand-alone/wide	0=chaitra1=vaishākh2=jyaishtha3=āshādha4=shrāvana5=bhādrapad6=āshwin7=kārtik8=mārgashīrsha9=paush10=māgh11=phālgun
+fr-ML	indian	months/stand-alone/abbreviated	0=chai.1=vai.2=jyai.3=āsha.4=shrā.5=bhā.6=āshw.7=kār.8=mār.9=pau.10=māgh11=phāl.
+fr-ML	indian	months/stand-alone/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=12
+fr-ML	indian	days/format/wide	0=dimanche1=lundi2=mardi3=mercredi4=jeudi5=vendredi6=samedi
+fr-ML	indian	days/format/abbreviated	0=dim.1=lun.2=mar.3=mer.4=jeu.5=ven.6=sam.
+fr-ML	indian	days/format/narrow	0=D1=L2=M3=M4=J5=V6=S
+fr-ML	indian	days/format/short	0=di1=lu2=ma3=me4=je5=ve6=sa
+fr-ML	indian	days/stand-alone/wide	0=dimanche1=lundi2=mardi3=mercredi4=jeudi5=vendredi6=samedi
+fr-ML	indian	days/stand-alone/abbreviated	0=dim.1=lun.2=mar.3=mer.4=jeu.5=ven.6=sam.
+fr-ML	indian	days/stand-alone/narrow	0=D1=L2=M3=M4=J5=V6=S
+fr-ML	indian	days/stand-alone/short	0=di1=lu2=ma3=me4=je5=ve6=sa
+fr-ML	indian	quarters/format/wide	0=le 1er trimestre1=le 2ème trimestre2=le 3ème trimestre3=le 4ème trimestre
+fr-ML	indian	quarters/format/abbreviated	0=T11=T22=T33=T4
+fr-ML	indian	quarters/format/narrow	0=11=22=33=4
+fr-ML	indian	quarters/stand-alone/wide	0=1er trimestre1=2ème trimestre2=3ème trimestre3=4ème trimestre
+fr-ML	indian	quarters/stand-alone/abbreviated	0=T11=T22=T33=T4
+fr-ML	indian	quarters/stand-alone/narrow	0=11=22=33=4
+fr-ML	indian	eras/format/wide	0=ère Saka
+fr-ML	indian	eras/format/abbreviated	0=Śaka
+fr-ML	indian	dayPeriods/format/wide	0=AM1=PM
+fr-ML	indian	dayPeriods/format/abbreviated	0=AM1=PM
+fr-ML	indian	dayPeriods/format/narrow	0=AM1=PM
+fr-ML	indian	eras/format/narrow	0=Śaka
+fr-ML	islamic	months/format/wide	0=mouharram1=safar2=rabia al awal3=rabia ath-thani4=joumada al oula5=joumada ath-thania6=rajab7=chaabane8=ramadan9=chawwal10=dhou al qi`da11=dhou al-hijja
+fr-ML	islamic	months/format/abbreviated	0=mouh.1=saf.2=rab. aw.3=rab. th.4=joum. oul.5=joum. tha.6=raj.7=chaa.8=ram.9=chaw.10=dhou. q.11=dhou. h.
+fr-ML	islamic	months/format/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=12
+fr-ML	islamic	months/stand-alone/wide	0=mouharram1=safar2=rabia al awal3=rabia ath-thani4=joumada al oula5=joumada ath-thania6=rajab7=chaabane8=ramadan9=chawwal10=dhou al qi`da11=dhou al-hijja
+fr-ML	islamic	months/stand-alone/abbreviated	0=mouh.1=saf.2=rab. aw.3=rab. th.4=joum. ou.5=joum. th.6=raj.7=chaa.8=ram.9=chaw.10=dhou. qi.11=dhou. hi.
+fr-ML	islamic	months/stand-alone/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=12
+fr-ML	islamic	days/format/wide	0=dimanche1=lundi2=mardi3=mercredi4=jeudi5=vendredi6=samedi
+fr-ML	islamic	days/format/abbreviated	0=dim.1=lun.2=mar.3=mer.4=jeu.5=ven.6=sam.
+fr-ML	islamic	days/format/narrow	0=D1=L2=M3=M4=J5=V6=S
+fr-ML	islamic	days/format/short	0=di1=lu2=ma3=me4=je5=ve6=sa
+fr-ML	islamic	days/stand-alone/wide	0=dimanche1=lundi2=mardi3=mercredi4=jeudi5=vendredi6=samedi
+fr-ML	islamic	days/stand-alone/abbreviated	0=dim.1=lun.2=mar.3=mer.4=jeu.5=ven.6=sam.
+fr-ML	islamic	days/stand-alone/narrow	0=D1=L2=M3=M4=J5=V6=S
+fr-ML	islamic	days/stand-alone/short	0=di1=lu2=ma3=me4=je5=ve6=sa
+fr-ML	islamic	quarters/format/wide	0=le 1er trimestre1=le 2ème trimestre2=le 3ème trimestre3=le 4ème trimestre
+fr-ML	islamic	quarters/format/abbreviated	0=T11=T22=T33=T4
+fr-ML	islamic	quarters/format/narrow	0=11=22=33=4
+fr-ML	islamic	quarters/stand-alone/wide	0=1er trimestre1=2ème trimestre2=3ème trimestre3=4ème trimestre
+fr-ML	islamic	quarters/stand-alone/abbreviated	0=T11=T22=T33=T4
+fr-ML	islamic	quarters/stand-alone/narrow	0=11=22=33=4
+fr-ML	islamic	eras/format/wide	0=ère de l’Hégire1=BH
+fr-ML	islamic	eras/format/abbreviated	0=AH1=BH
+fr-ML	islamic	dayPeriods/format/wide	0=AM1=PM
+fr-ML	islamic	dayPeriods/format/abbreviated	0=AM1=PM
+fr-ML	islamic	dayPeriods/format/narrow	0=AM1=PM
+fr-ML	islamic	eras/format/narrow	0=H1=BH
+fr-ML	islamic-civil	months/format/wide	0=mouharram1=safar2=rabia al awal3=rabia ath-thani4=joumada al oula5=joumada ath-thania6=rajab7=chaabane8=ramadan9=chawwal10=dhou al qi`da11=dhou al-hijja
+fr-ML	islamic-civil	months/format/abbreviated	0=mouh.1=saf.2=rab. aw.3=rab. th.4=joum. oul.5=joum. tha.6=raj.7=chaa.8=ram.9=chaw.10=dhou. q.11=dhou. h.
+fr-ML	islamic-civil	months/format/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=12
+fr-ML	islamic-civil	months/stand-alone/wide	0=mouharram1=safar2=rabia al awal3=rabia ath-thani4=joumada al oula5=joumada ath-thania6=rajab7=chaabane8=ramadan9=chawwal10=dhou al qi`da11=dhou al-hijja
+fr-ML	islamic-civil	months/stand-alone/abbreviated	0=mouh.1=saf.2=rab. aw.3=rab. th.4=joum. ou.5=joum. th.6=raj.7=chaa.8=ram.9=chaw.10=dhou. qi.11=dhou. hi.
+fr-ML	islamic-civil	months/stand-alone/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=12
+fr-ML	islamic-civil	days/format/wide	0=dimanche1=lundi2=mardi3=mercredi4=jeudi5=vendredi6=samedi
+fr-ML	islamic-civil	days/format/abbreviated	0=dim.1=lun.2=mar.3=mer.4=jeu.5=ven.6=sam.
+fr-ML	islamic-civil	days/format/narrow	0=D1=L2=M3=M4=J5=V6=S
+fr-ML	islamic-civil	days/format/short	0=di1=lu2=ma3=me4=je5=ve6=sa
+fr-ML	islamic-civil	days/stand-alone/wide	0=dimanche1=lundi2=mardi3=mercredi4=jeudi5=vendredi6=samedi
+fr-ML	islamic-civil	days/stand-alone/abbreviated	0=dim.1=lun.2=mar.3=mer.4=jeu.5=ven.6=sam.
+fr-ML	islamic-civil	days/stand-alone/narrow	0=D1=L2=M3=M4=J5=V6=S
+fr-ML	islamic-civil	days/stand-alone/short	0=di1=lu2=ma3=me4=je5=ve6=sa
+fr-ML	islamic-civil	quarters/format/wide	0=le 1er trimestre1=le 2ème trimestre2=le 3ème trimestre3=le 4ème trimestre
+fr-ML	islamic-civil	quarters/format/abbreviated	0=T11=T22=T33=T4
+fr-ML	islamic-civil	quarters/format/narrow	0=11=22=33=4
+fr-ML	islamic-civil	quarters/stand-alone/wide	0=1er trimestre1=2ème trimestre2=3ème trimestre3=4ème trimestre
+fr-ML	islamic-civil	quarters/stand-alone/abbreviated	0=T11=T22=T33=T4
+fr-ML	islamic-civil	quarters/stand-alone/narrow	0=11=22=33=4
+fr-ML	islamic-civil	eras/format/wide	0=ère de l’Hégire1=BH
+fr-ML	islamic-civil	eras/format/abbreviated	0=AH1=BH
+fr-ML	islamic-civil	dayPeriods/format/wide	0=AM1=PM
+fr-ML	islamic-civil	dayPeriods/format/abbreviated	0=AM1=PM
+fr-ML	islamic-civil	dayPeriods/format/narrow	0=AM1=PM
+fr-ML	islamic-civil	eras/format/narrow	0=H1=BH
+fr-ML	islamic-rgsa	months/format/wide	0=mouharram1=safar2=rabia al awal3=rabia ath-thani4=joumada al oula5=joumada ath-thania6=rajab7=chaabane8=ramadan9=chawwal10=dhou al qi`da11=dhou al-hijja
+fr-ML	islamic-rgsa	months/format/abbreviated	0=mouh.1=saf.2=rab. aw.3=rab. th.4=joum. oul.5=joum. tha.6=raj.7=chaa.8=ram.9=chaw.10=dhou. q.11=dhou. h.
+fr-ML	islamic-rgsa	months/format/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=12
+fr-ML	islamic-rgsa	months/stand-alone/wide	0=mouharram1=safar2=rabia al awal3=rabia ath-thani4=joumada al oula5=joumada ath-thania6=rajab7=chaabane8=ramadan9=chawwal10=dhou al qi`da11=dhou al-hijja
+fr-ML	islamic-rgsa	months/stand-alone/abbreviated	0=mouh.1=saf.2=rab. aw.3=rab. th.4=joum. ou.5=joum. th.6=raj.7=chaa.8=ram.9=chaw.10=dhou. qi.11=dhou. hi.
+fr-ML	islamic-rgsa	months/stand-alone/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=12
+fr-ML	islamic-rgsa	days/format/wide	0=dimanche1=lundi2=mardi3=mercredi4=jeudi5=vendredi6=samedi
+fr-ML	islamic-rgsa	days/format/abbreviated	0=dim.1=lun.2=mar.3=mer.4=jeu.5=ven.6=sam.
+fr-ML	islamic-rgsa	days/format/narrow	0=D1=L2=M3=M4=J5=V6=S
+fr-ML	islamic-rgsa	days/format/short	0=di1=lu2=ma3=me4=je5=ve6=sa
+fr-ML	islamic-rgsa	days/stand-alone/wide	0=dimanche1=lundi2=mardi3=mercredi4=jeudi5=vendredi6=samedi
+fr-ML	islamic-rgsa	days/stand-alone/abbreviated	0=dim.1=lun.2=mar.3=mer.4=jeu.5=ven.6=sam.
+fr-ML	islamic-rgsa	days/stand-alone/narrow	0=D1=L2=M3=M4=J5=V6=S
+fr-ML	islamic-rgsa	days/stand-alone/short	0=di1=lu2=ma3=me4=je5=ve6=sa
+fr-ML	islamic-rgsa	quarters/format/wide	0=le 1er trimestre1=le 2ème trimestre2=le 3ème trimestre3=le 4ème trimestre
+fr-ML	islamic-rgsa	quarters/format/abbreviated	0=T11=T22=T33=T4
+fr-ML	islamic-rgsa	quarters/format/narrow	0=11=22=33=4
+fr-ML	islamic-rgsa	quarters/stand-alone/wide	0=1er trimestre1=2ème trimestre2=3ème trimestre3=4ème trimestre
+fr-ML	islamic-rgsa	quarters/stand-alone/abbreviated	0=T11=T22=T33=T4
+fr-ML	islamic-rgsa	quarters/stand-alone/narrow	0=11=22=33=4
+fr-ML	islamic-rgsa	eras/format/wide	0=ère de l’Hégire1=BH
+fr-ML	islamic-rgsa	eras/format/abbreviated	0=AH1=BH
+fr-ML	islamic-rgsa	dayPeriods/format/wide	0=AM1=PM
+fr-ML	islamic-rgsa	dayPeriods/format/abbreviated	0=AM1=PM
+fr-ML	islamic-rgsa	dayPeriods/format/narrow	0=AM1=PM
+fr-ML	islamic-rgsa	eras/format/narrow	0=H1=BH
+fr-ML	islamic-tbla	months/format/wide	0=mouharram1=safar2=rabia al awal3=rabia ath-thani4=joumada al oula5=joumada ath-thania6=rajab7=chaabane8=ramadan9=chawwal10=dhou al qi`da11=dhou al-hijja
+fr-ML	islamic-tbla	months/format/abbreviated	0=mouh.1=saf.2=rab. aw.3=rab. th.4=joum. oul.5=joum. tha.6=raj.7=chaa.8=ram.9=chaw.10=dhou. q.11=dhou. h.
+fr-ML	islamic-tbla	months/format/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=12
+fr-ML	islamic-tbla	months/stand-alone/wide	0=mouharram1=safar2=rabia al awal3=rabia ath-thani4=joumada al oula5=joumada ath-thania6=rajab7=chaabane8=ramadan9=chawwal10=dhou al qi`da11=dhou al-hijja
+fr-ML	islamic-tbla	months/stand-alone/abbreviated	0=mouh.1=saf.2=rab. aw.3=rab. th.4=joum. ou.5=joum. th.6=raj.7=chaa.8=ram.9=chaw.10=dhou. qi.11=dhou. hi.
+fr-ML	islamic-tbla	months/stand-alone/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=12
+fr-ML	islamic-tbla	days/format/wide	0=dimanche1=lundi2=mardi3=mercredi4=jeudi5=vendredi6=samedi
+fr-ML	islamic-tbla	days/format/abbreviated	0=dim.1=lun.2=mar.3=mer.4=jeu.5=ven.6=sam.
+fr-ML	islamic-tbla	days/format/narrow	0=D1=L2=M3=M4=J5=V6=S
+fr-ML	islamic-tbla	days/format/short	0=di1=lu2=ma3=me4=je5=ve6=sa
+fr-ML	islamic-tbla	days/stand-alone/wide	0=dimanche1=lundi2=mardi3=mercredi4=jeudi5=vendredi6=samedi
+fr-ML	islamic-tbla	days/stand-alone/abbreviated	0=dim.1=lun.2=mar.3=mer.4=jeu.5=ven.6=sam.
+fr-ML	islamic-tbla	days/stand-alone/narrow	0=D1=L2=M3=M4=J5=V6=S
+fr-ML	islamic-tbla	days/stand-alone/short	0=di1=lu2=ma3=me4=je5=ve6=sa
+fr-ML	islamic-tbla	quarters/format/wide	0=le 1er trimestre1=le 2ème trimestre2=le 3ème trimestre3=le 4ème trimestre
+fr-ML	islamic-tbla	quarters/format/abbreviated	0=T11=T22=T33=T4
+fr-ML	islamic-tbla	quarters/format/narrow	0=11=22=33=4
+fr-ML	islamic-tbla	quarters/stand-alone/wide	0=1er trimestre1=2ème trimestre2=3ème trimestre3=4ème trimestre
+fr-ML	islamic-tbla	quarters/stand-alone/abbreviated	0=T11=T22=T33=T4
+fr-ML	islamic-tbla	quarters/stand-alone/narrow	0=11=22=33=4
+fr-ML	islamic-tbla	eras/format/wide	0=ère de l’Hégire1=BH
+fr-ML	islamic-tbla	eras/format/abbreviated	0=AH1=BH
+fr-ML	islamic-tbla	dayPeriods/format/wide	0=AM1=PM
+fr-ML	islamic-tbla	dayPeriods/format/abbreviated	0=AM1=PM
+fr-ML	islamic-tbla	dayPeriods/format/narrow	0=AM1=PM
+fr-ML	islamic-tbla	eras/format/narrow	0=H1=BH
+fr-ML	islamic-umalqura	months/format/wide	0=mouharram1=safar2=rabia al awal3=rabia ath-thani4=joumada al oula5=joumada ath-thania6=rajab7=chaabane8=ramadan9=chawwal10=dhou al qi`da11=dhou al-hijja
+fr-ML	islamic-umalqura	months/format/abbreviated	0=mouh.1=saf.2=rab. aw.3=rab. th.4=joum. oul.5=joum. tha.6=raj.7=chaa.8=ram.9=chaw.10=dhou. q.11=dhou. h.
+fr-ML	islamic-umalqura	months/format/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=12
+fr-ML	islamic-umalqura	months/stand-alone/wide	0=mouharram1=safar2=rabia al awal3=rabia ath-thani4=joumada al oula5=joumada ath-thania6=rajab7=chaabane8=ramadan9=chawwal10=dhou al qi`da11=dhou al-hijja
+fr-ML	islamic-umalqura	months/stand-alone/abbreviated	0=mouh.1=saf.2=rab. aw.3=rab. th.4=joum. ou.5=joum. th.6=raj.7=chaa.8=ram.9=chaw.10=dhou. qi.11=dhou. hi.
+fr-ML	islamic-umalqura	months/stand-alone/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=12
+fr-ML	islamic-umalqura	days/format/wide	0=dimanche1=lundi2=mardi3=mercredi4=jeudi5=vendredi6=samedi
+fr-ML	islamic-umalqura	days/format/abbreviated	0=dim.1=lun.2=mar.3=mer.4=jeu.5=ven.6=sam.
+fr-ML	islamic-umalqura	days/format/narrow	0=D1=L2=M3=M4=J5=V6=S
+fr-ML	islamic-umalqura	days/format/short	0=di1=lu2=ma3=me4=je5=ve6=sa
+fr-ML	islamic-umalqura	days/stand-alone/wide	0=dimanche1=lundi2=mardi3=mercredi4=jeudi5=vendredi6=samedi
+fr-ML	islamic-umalqura	days/stand-alone/abbreviated	0=dim.1=lun.2=mar.3=mer.4=jeu.5=ven.6=sam.
+fr-ML	islamic-umalqura	days/stand-alone/narrow	0=D1=L2=M3=M4=J5=V6=S
+fr-ML	islamic-umalqura	days/stand-alone/short	0=di1=lu2=ma3=me4=je5=ve6=sa
+fr-ML	islamic-umalqura	quarters/format/wide	0=le 1er trimestre1=le 2ème trimestre2=le 3ème trimestre3=le 4ème trimestre
+fr-ML	islamic-umalqura	quarters/format/abbreviated	0=T11=T22=T33=T4
+fr-ML	islamic-umalqura	quarters/format/narrow	0=11=22=33=4
+fr-ML	islamic-umalqura	quarters/stand-alone/wide	0=1er trimestre1=2ème trimestre2=3ème trimestre3=4ème trimestre
+fr-ML	islamic-umalqura	quarters/stand-alone/abbreviated	0=T11=T22=T33=T4
+fr-ML	islamic-umalqura	quarters/stand-alone/narrow	0=11=22=33=4
+fr-ML	islamic-umalqura	eras/format/wide	0=ère de l’Hégire1=BH
+fr-ML	islamic-umalqura	eras/format/abbreviated	0=AH1=BH
+fr-ML	islamic-umalqura	dayPeriods/format/wide	0=AM1=PM
+fr-ML	islamic-umalqura	dayPeriods/format/abbreviated	0=AM1=PM
+fr-ML	islamic-umalqura	dayPeriods/format/narrow	0=AM1=PM
+fr-ML	islamic-umalqura	eras/format/narrow	0=H1=BH
+fr-ML	iso8601	months/format/wide	0=janvier1=février2=mars3=avril4=mai5=juin6=juillet7=août8=septembre9=octobre10=novembre11=décembre
+fr-ML	iso8601	months/format/abbreviated	0=janv.1=févr.2=mars3=avr.4=mai5=juin6=juil.7=août8=sept.9=oct.10=nov.11=déc.
+fr-ML	iso8601	months/format/narrow	0=J1=F2=M3=A4=M5=J6=J7=A8=S9=O10=N11=D
+fr-ML	iso8601	months/stand-alone/wide	0=janvier1=février2=mars3=avril4=mai5=juin6=juillet7=août8=septembre9=octobre10=novembre11=décembre
+fr-ML	iso8601	months/stand-alone/abbreviated	0=janv.1=févr.2=mars3=avr.4=mai5=juin6=juil.7=août8=sept.9=oct.10=nov.11=déc.
+fr-ML	iso8601	months/stand-alone/narrow	0=J1=F2=M3=A4=M5=J6=J7=A8=S9=O10=N11=D
+fr-ML	iso8601	days/format/wide	0=dimanche1=lundi2=mardi3=mercredi4=jeudi5=vendredi6=samedi
+fr-ML	iso8601	days/format/abbreviated	0=dim.1=lun.2=mar.3=mer.4=jeu.5=ven.6=sam.
+fr-ML	iso8601	days/format/narrow	0=D1=L2=M3=M4=J5=V6=S
+fr-ML	iso8601	days/format/short	0=di1=lu2=ma3=me4=je5=ve6=sa
+fr-ML	iso8601	days/stand-alone/wide	0=dimanche1=lundi2=mardi3=mercredi4=jeudi5=vendredi6=samedi
+fr-ML	iso8601	days/stand-alone/abbreviated	0=dim.1=lun.2=mar.3=mer.4=jeu.5=ven.6=sam.
+fr-ML	iso8601	days/stand-alone/narrow	0=D1=L2=M3=M4=J5=V6=S
+fr-ML	iso8601	days/stand-alone/short	0=di1=lu2=ma3=me4=je5=ve6=sa
+fr-ML	iso8601	quarters/format/wide	0=le 1er trimestre1=le 2ème trimestre2=le 3ème trimestre3=le 4ème trimestre
+fr-ML	iso8601	quarters/format/abbreviated	0=T11=T22=T33=T4
+fr-ML	iso8601	quarters/format/narrow	0=11=22=33=4
+fr-ML	iso8601	quarters/stand-alone/wide	0=1er trimestre1=2ème trimestre2=3ème trimestre3=4ème trimestre
+fr-ML	iso8601	quarters/stand-alone/abbreviated	0=T11=T22=T33=T4
+fr-ML	iso8601	quarters/stand-alone/narrow	0=11=22=33=4
+fr-ML	iso8601	eras/format/wide	0=avant Jésus-Christ1=après Jésus-Christ
+fr-ML	iso8601	eras/format/abbreviated	0=av. J.-C.1=ap. J.-C.
+fr-ML	iso8601	dayPeriods/format/wide	0=AM1=PM
+fr-ML	iso8601	dayPeriods/format/abbreviated	0=AM1=PM
+fr-ML	iso8601	dayPeriods/format/narrow	0=AM1=PM
+fr-ML	iso8601	eras/format/narrow	0=av. J.-C.1=ap. J.-C.
+fr-ML	japanese	months/format/wide	0=janvier1=février2=mars3=avril4=mai5=juin6=juillet7=août8=septembre9=octobre10=novembre11=décembre
+fr-ML	japanese	months/format/abbreviated	0=janv.1=févr.2=mars3=avr.4=mai5=juin6=juil.7=août8=sept.9=oct.10=nov.11=déc.
+fr-ML	japanese	months/format/narrow	0=J1=F2=M3=A4=M5=J6=J7=A8=S9=O10=N11=D
+fr-ML	japanese	months/stand-alone/wide	0=janvier1=février2=mars3=avril4=mai5=juin6=juillet7=août8=septembre9=octobre10=novembre11=décembre
+fr-ML	japanese	months/stand-alone/abbreviated	0=janv.1=févr.2=mars3=avr.4=mai5=juin6=juil.7=août8=sept.9=oct.10=nov.11=déc.
+fr-ML	japanese	months/stand-alone/narrow	0=J1=F2=M3=A4=M5=J6=J7=A8=S9=O10=N11=D
+fr-ML	japanese	days/format/wide	0=dimanche1=lundi2=mardi3=mercredi4=jeudi5=vendredi6=samedi
+fr-ML	japanese	days/format/abbreviated	0=dim.1=lun.2=mar.3=mer.4=jeu.5=ven.6=sam.
+fr-ML	japanese	days/format/narrow	0=D1=L2=M3=M4=J5=V6=S
+fr-ML	japanese	days/format/short	0=di1=lu2=ma3=me4=je5=ve6=sa
+fr-ML	japanese	days/stand-alone/wide	0=dimanche1=lundi2=mardi3=mercredi4=jeudi5=vendredi6=samedi
+fr-ML	japanese	days/stand-alone/abbreviated	0=dim.1=lun.2=mar.3=mer.4=jeu.5=ven.6=sam.
+fr-ML	japanese	days/stand-alone/narrow	0=D1=L2=M3=M4=J5=V6=S
+fr-ML	japanese	days/stand-alone/short	0=di1=lu2=ma3=me4=je5=ve6=sa
+fr-ML	japanese	quarters/format/wide	0=le 1er trimestre1=le 2ème trimestre2=le 3ème trimestre3=le 4ème trimestre
+fr-ML	japanese	quarters/format/abbreviated	0=T11=T22=T33=T4
+fr-ML	japanese	quarters/format/narrow	0=11=22=33=4
+fr-ML	japanese	quarters/stand-alone/wide	0=1er trimestre1=2ème trimestre2=3ème trimestre3=4ème trimestre
+fr-ML	japanese	quarters/stand-alone/abbreviated	0=T11=T22=T33=T4
+fr-ML	japanese	quarters/stand-alone/narrow	0=11=22=33=4
+fr-ML	japanese	eras/format/wide	0=avant Jésus-Christ1=après Jésus-Christ232=Meiji233=Taishō234=Shōwa235=Heisei236=Reiwa
+fr-ML	japanese	eras/format/abbreviated	0=av. J.-C.1=ap. J.-C.232=Meiji233=Taishō234=Shōwa235=Heisei236=Reiwa
+fr-ML	japanese	dayPeriods/format/wide	0=AM1=PM
+fr-ML	japanese	dayPeriods/format/abbreviated	0=AM1=PM
+fr-ML	japanese	dayPeriods/format/narrow	0=AM1=PM
+fr-ML	japanese	eras/format/narrow	0=av. J.-C.1=ap. J.-C.232=M233=T234=S235=H236=R
+fr-ML	persian	months/format/wide	0=farvardin1=ordibehešt2=khordâd3=tir4=mordâd5=šahrivar6=mehr7=âbân8=âzar9=dey10=bahman11=esfand
+fr-ML	persian	months/format/abbreviated	0=far.1=ord.2=kho.3=tir4=mor.5=šah.6=mehr7=âbân8=âzar9=dey10=bah.11=esf.
+fr-ML	persian	months/format/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=12
+fr-ML	persian	months/stand-alone/wide	0=farvardin1=ordibehešt2=khordâd3=tir4=mordâd5=šahrivar6=mehr7=âbân8=âzar9=dey10=bahman11=esfand
+fr-ML	persian	months/stand-alone/abbreviated	0=far.1=ord.2=kho.3=tir4=mor.5=šah.6=mehr7=âbân8=âzar9=dey10=bah.11=esf.
+fr-ML	persian	months/stand-alone/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=12
+fr-ML	persian	days/format/wide	0=dimanche1=lundi2=mardi3=mercredi4=jeudi5=vendredi6=samedi
+fr-ML	persian	days/format/abbreviated	0=dim.1=lun.2=mar.3=mer.4=jeu.5=ven.6=sam.
+fr-ML	persian	days/format/narrow	0=D1=L2=M3=M4=J5=V6=S
+fr-ML	persian	days/format/short	0=di1=lu2=ma3=me4=je5=ve6=sa
+fr-ML	persian	days/stand-alone/wide	0=dimanche1=lundi2=mardi3=mercredi4=jeudi5=vendredi6=samedi
+fr-ML	persian	days/stand-alone/abbreviated	0=dim.1=lun.2=mar.3=mer.4=jeu.5=ven.6=sam.
+fr-ML	persian	days/stand-alone/narrow	0=D1=L2=M3=M4=J5=V6=S
+fr-ML	persian	days/stand-alone/short	0=di1=lu2=ma3=me4=je5=ve6=sa
+fr-ML	persian	quarters/format/wide	0=le 1er trimestre1=le 2ème trimestre2=le 3ème trimestre3=le 4ème trimestre
+fr-ML	persian	quarters/format/abbreviated	0=T11=T22=T33=T4
+fr-ML	persian	quarters/format/narrow	0=11=22=33=4
+fr-ML	persian	quarters/stand-alone/wide	0=1er trimestre1=2ème trimestre2=3ème trimestre3=4ème trimestre
+fr-ML	persian	quarters/stand-alone/abbreviated	0=T11=T22=T33=T4
+fr-ML	persian	quarters/stand-alone/narrow	0=11=22=33=4
+fr-ML	persian	eras/format/wide	0=Anno Persico
+fr-ML	persian	eras/format/abbreviated	0=A. P.
+fr-ML	persian	dayPeriods/format/wide	0=AM1=PM
+fr-ML	persian	dayPeriods/format/abbreviated	0=AM1=PM
+fr-ML	persian	dayPeriods/format/narrow	0=AM1=PM
+fr-ML	persian	eras/format/narrow	0=A. P.
+fr-ML	roc	months/format/wide	0=janvier1=février2=mars3=avril4=mai5=juin6=juillet7=août8=septembre9=octobre10=novembre11=décembre
+fr-ML	roc	months/format/abbreviated	0=janv.1=févr.2=mars3=avr.4=mai5=juin6=juil.7=août8=sept.9=oct.10=nov.11=déc.
+fr-ML	roc	months/format/narrow	0=J1=F2=M3=A4=M5=J6=J7=A8=S9=O10=N11=D
+fr-ML	roc	months/stand-alone/wide	0=janvier1=février2=mars3=avril4=mai5=juin6=juillet7=août8=septembre9=octobre10=novembre11=décembre
+fr-ML	roc	months/stand-alone/abbreviated	0=janv.1=févr.2=mars3=avr.4=mai5=juin6=juil.7=août8=sept.9=oct.10=nov.11=déc.
+fr-ML	roc	months/stand-alone/narrow	0=J1=F2=M3=A4=M5=J6=J7=A8=S9=O10=N11=D
+fr-ML	roc	days/format/wide	0=dimanche1=lundi2=mardi3=mercredi4=jeudi5=vendredi6=samedi
+fr-ML	roc	days/format/abbreviated	0=dim.1=lun.2=mar.3=mer.4=jeu.5=ven.6=sam.
+fr-ML	roc	days/format/narrow	0=D1=L2=M3=M4=J5=V6=S
+fr-ML	roc	days/format/short	0=di1=lu2=ma3=me4=je5=ve6=sa
+fr-ML	roc	days/stand-alone/wide	0=dimanche1=lundi2=mardi3=mercredi4=jeudi5=vendredi6=samedi
+fr-ML	roc	days/stand-alone/abbreviated	0=dim.1=lun.2=mar.3=mer.4=jeu.5=ven.6=sam.
+fr-ML	roc	days/stand-alone/narrow	0=D1=L2=M3=M4=J5=V6=S
+fr-ML	roc	days/stand-alone/short	0=di1=lu2=ma3=me4=je5=ve6=sa
+fr-ML	roc	quarters/format/wide	0=le 1er trimestre1=le 2ème trimestre2=le 3ème trimestre3=le 4ème trimestre
+fr-ML	roc	quarters/format/abbreviated	0=T11=T22=T33=T4
+fr-ML	roc	quarters/format/narrow	0=11=22=33=4
+fr-ML	roc	quarters/stand-alone/wide	0=1er trimestre1=2ème trimestre2=3ème trimestre3=4ème trimestre
+fr-ML	roc	quarters/stand-alone/abbreviated	0=T11=T22=T33=T4
+fr-ML	roc	quarters/stand-alone/narrow	0=11=22=33=4
+fr-ML	roc	eras/format/wide	0=avant RdC1=RdC
+fr-ML	roc	eras/format/abbreviated	0=av. RdC1=RdC
+fr-ML	roc	dayPeriods/format/wide	0=AM1=PM
+fr-ML	roc	dayPeriods/format/abbreviated	0=AM1=PM
+fr-ML	roc	dayPeriods/format/narrow	0=AM1=PM
+fr-ML	roc	eras/format/narrow	0=av. RdC1=RdC
+haw	buddhist	months/format/wide	0=Ianuali1=Pepeluali2=Malaki3=ʻApelila4=Mei5=Iune6=Iulai7=ʻAukake8=Kepakemapa9=ʻOkakopa10=Nowemapa11=Kekemapa
+haw	buddhist	months/format/abbreviated	0=Ian.1=Pep.2=Mal.3=ʻAp.4=Mei5=Iun.6=Iul.7=ʻAu.8=Kep.9=ʻOk.10=Now.11=Kek.
+haw	buddhist	months/format/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=12
+haw	buddhist	months/stand-alone/wide	0=Ianuali1=Pepeluali2=Malaki3=ʻApelila4=Mei5=Iune6=Iulai7=ʻAukake8=Kepakemapa9=ʻOkakopa10=Nowemapa11=Kekemapa
+haw	buddhist	months/stand-alone/abbreviated	0=Ian.1=Pep.2=Mal.3=ʻAp.4=Mei5=Iun.6=Iul.7=ʻAu.8=Kep.9=ʻOk.10=Now.11=Kek.
+haw	buddhist	months/stand-alone/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=12
+haw	buddhist	days/format/wide	0=Lāpule1=Poʻakahi2=Poʻalua3=Poʻakolu4=Poʻahā5=Poʻalima6=Poʻaono
+haw	buddhist	days/format/abbreviated	0=LP1=P12=P23=P34=P45=P56=P6
+haw	buddhist	days/format/narrow	0=S1=M2=T3=W4=T5=F6=S
+haw	buddhist	days/format/short	0=LP1=P12=P23=P34=P45=P56=P6
+haw	buddhist	days/stand-alone/wide	0=Lāpule1=Poʻakahi2=Poʻalua3=Poʻakolu4=Poʻahā5=Poʻalima6=Poʻaono
+haw	buddhist	days/stand-alone/abbreviated	0=LP1=P12=P23=P34=P45=P56=P6
+haw	buddhist	days/stand-alone/narrow	0=S1=M2=T3=W4=T5=F6=S
+haw	buddhist	days/stand-alone/short	0=LP1=P12=P23=P34=P45=P56=P6
+haw	buddhist	quarters/format/wide	0=Q11=Q22=Q33=Q4
+haw	buddhist	quarters/format/abbreviated	0=Q11=Q22=Q33=Q4
+haw	buddhist	quarters/format/narrow	0=11=22=33=4
+haw	buddhist	quarters/stand-alone/wide	0=Q11=Q22=Q33=Q4
+haw	buddhist	quarters/stand-alone/abbreviated	0=Q11=Q22=Q33=Q4
+haw	buddhist	quarters/stand-alone/narrow	0=11=22=33=4
+haw	buddhist	eras/format/wide	0=BE
+haw	buddhist	eras/format/abbreviated	0=BE
+haw	buddhist	dayPeriods/format/wide	0=AM1=PM
+haw	buddhist	dayPeriods/format/abbreviated	0=AM1=PM
+haw	buddhist	dayPeriods/format/narrow	0=AM1=PM
+haw	buddhist	eras/format/narrow	0=BE
+haw	chinese	months/format/wide	0=M011=M022=M033=M044=M055=M066=M077=M088=M099=M1010=M1111=M12
+haw	chinese	months/format/abbreviated	0=M011=M022=M033=M044=M055=M066=M077=M088=M099=M1010=M1111=M12
+haw	chinese	months/format/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=12
+haw	chinese	months/stand-alone/wide	0=M011=M022=M033=M044=M055=M066=M077=M088=M099=M1010=M1111=M12
+haw	chinese	months/stand-alone/abbreviated	0=M011=M022=M033=M044=M055=M066=M077=M088=M099=M1010=M1111=M12
+haw	chinese	months/stand-alone/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=12
+haw	chinese	days/format/wide	0=Lāpule1=Poʻakahi2=Poʻalua3=Poʻakolu4=Poʻahā5=Poʻalima6=Poʻaono
+haw	chinese	days/format/abbreviated	0=LP1=P12=P23=P34=P45=P56=P6
+haw	chinese	days/format/narrow	0=S1=M2=T3=W4=T5=F6=S
+haw	chinese	days/format/short	0=LP1=P12=P23=P34=P45=P56=P6
+haw	chinese	days/stand-alone/wide	0=Lāpule1=Poʻakahi2=Poʻalua3=Poʻakolu4=Poʻahā5=Poʻalima6=Poʻaono
+haw	chinese	days/stand-alone/abbreviated	0=LP1=P12=P23=P34=P45=P56=P6
+haw	chinese	days/stand-alone/narrow	0=S1=M2=T3=W4=T5=F6=S
+haw	chinese	days/stand-alone/short	0=LP1=P12=P23=P34=P45=P56=P6
+haw	chinese	quarters/format/wide	0=Q11=Q22=Q33=Q4
+haw	chinese	quarters/format/abbreviated	0=Q11=Q22=Q33=Q4
+haw	chinese	quarters/format/narrow	0=11=22=33=4
+haw	chinese	quarters/stand-alone/wide	0=Q11=Q22=Q33=Q4
+haw	chinese	quarters/stand-alone/abbreviated	0=Q11=Q22=Q33=Q4
+haw	chinese	quarters/stand-alone/narrow	0=11=22=33=4
+haw	chinese	eras/format/wide	0=BCE
+haw	chinese	eras/format/abbreviated	0=BCE
+haw	chinese	dayPeriods/format/wide	0=AM1=PM
+haw	chinese	dayPeriods/format/abbreviated	0=AM1=PM
+haw	chinese	dayPeriods/format/narrow	0=AM1=PM
+haw	chinese	eras/format/narrow	0=BCE
+haw	coptic	months/format/wide	0=Tout1=Baba2=Hator3=Kiahk4=Toba5=Amshir6=Baramhat7=Baramouda8=Bashans9=Paona10=Epep11=Mesra12=Nasie
+haw	coptic	months/format/abbreviated	0=Tout1=Baba2=Hator3=Kiahk4=Toba5=Amshir6=Baramhat7=Baramouda8=Bashans9=Paona10=Epep11=Mesra12=Nasie
+haw	coptic	months/format/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=1212=13
+haw	coptic	months/stand-alone/wide	0=Tout1=Baba2=Hator3=Kiahk4=Toba5=Amshir6=Baramhat7=Baramouda8=Bashans9=Paona10=Epep11=Mesra12=Nasie
+haw	coptic	months/stand-alone/abbreviated	0=Tout1=Baba2=Hator3=Kiahk4=Toba5=Amshir6=Baramhat7=Baramouda8=Bashans9=Paona10=Epep11=Mesra12=Nasie
+haw	coptic	months/stand-alone/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=1212=13
+haw	coptic	days/format/wide	0=Lāpule1=Poʻakahi2=Poʻalua3=Poʻakolu4=Poʻahā5=Poʻalima6=Poʻaono
+haw	coptic	days/format/abbreviated	0=LP1=P12=P23=P34=P45=P56=P6
+haw	coptic	days/format/narrow	0=S1=M2=T3=W4=T5=F6=S
+haw	coptic	days/format/short	0=LP1=P12=P23=P34=P45=P56=P6
+haw	coptic	days/stand-alone/wide	0=Lāpule1=Poʻakahi2=Poʻalua3=Poʻakolu4=Poʻahā5=Poʻalima6=Poʻaono
+haw	coptic	days/stand-alone/abbreviated	0=LP1=P12=P23=P34=P45=P56=P6
+haw	coptic	days/stand-alone/narrow	0=S1=M2=T3=W4=T5=F6=S
+haw	coptic	days/stand-alone/short	0=LP1=P12=P23=P34=P45=P56=P6
+haw	coptic	quarters/format/wide	0=Q11=Q22=Q33=Q4
+haw	coptic	quarters/format/abbreviated	0=Q11=Q22=Q33=Q4
+haw	coptic	quarters/format/narrow	0=11=22=33=4
+haw	coptic	quarters/stand-alone/wide	0=Q11=Q22=Q33=Q4
+haw	coptic	quarters/stand-alone/abbreviated	0=Q11=Q22=Q33=Q4
+haw	coptic	quarters/stand-alone/narrow	0=11=22=33=4
+haw	coptic	eras/format/wide	1=AM
+haw	coptic	eras/format/abbreviated	1=AM
+haw	coptic	dayPeriods/format/wide	0=AM1=PM
+haw	coptic	dayPeriods/format/abbreviated	0=AM1=PM
+haw	coptic	dayPeriods/format/narrow	0=AM1=PM
+haw	coptic	eras/format/narrow	1=AM
+haw	dangi	months/format/wide	0=M011=M022=M033=M044=M055=M066=M077=M088=M099=M1010=M1111=M12
+haw	dangi	months/format/abbreviated	0=M011=M022=M033=M044=M055=M066=M077=M088=M099=M1010=M1111=M12
+haw	dangi	months/format/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=12
+haw	dangi	months/stand-alone/wide	0=M011=M022=M033=M044=M055=M066=M077=M088=M099=M1010=M1111=M12
+haw	dangi	months/stand-alone/abbreviated	0=M011=M022=M033=M044=M055=M066=M077=M088=M099=M1010=M1111=M12
+haw	dangi	months/stand-alone/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=12
+haw	dangi	days/format/wide	0=Lāpule1=Poʻakahi2=Poʻalua3=Poʻakolu4=Poʻahā5=Poʻalima6=Poʻaono
+haw	dangi	days/format/abbreviated	0=LP1=P12=P23=P34=P45=P56=P6
+haw	dangi	days/format/narrow	0=S1=M2=T3=W4=T5=F6=S
+haw	dangi	days/format/short	0=LP1=P12=P23=P34=P45=P56=P6
+haw	dangi	days/stand-alone/wide	0=Lāpule1=Poʻakahi2=Poʻalua3=Poʻakolu4=Poʻahā5=Poʻalima6=Poʻaono
+haw	dangi	days/stand-alone/abbreviated	0=LP1=P12=P23=P34=P45=P56=P6
+haw	dangi	days/stand-alone/narrow	0=S1=M2=T3=W4=T5=F6=S
+haw	dangi	days/stand-alone/short	0=LP1=P12=P23=P34=P45=P56=P6
+haw	dangi	quarters/format/wide	0=Q11=Q22=Q33=Q4
+haw	dangi	quarters/format/abbreviated	0=Q11=Q22=Q33=Q4
+haw	dangi	quarters/format/narrow	0=11=22=33=4
+haw	dangi	quarters/stand-alone/wide	0=Q11=Q22=Q33=Q4
+haw	dangi	quarters/stand-alone/abbreviated	0=Q11=Q22=Q33=Q4
+haw	dangi	quarters/stand-alone/narrow	0=11=22=33=4
+haw	dangi	eras/format/wide	0=BCE
+haw	dangi	eras/format/abbreviated	0=BCE
+haw	dangi	dayPeriods/format/wide	0=AM1=PM
+haw	dangi	dayPeriods/format/abbreviated	0=AM1=PM
+haw	dangi	dayPeriods/format/narrow	0=AM1=PM
+haw	dangi	eras/format/narrow	0=BCE
+haw	ethiopic	months/format/wide	0=Meskerem1=Tekemt2=Hedar3=Tahsas4=Ter5=Yekatit6=Megabit7=Miazia8=Genbot9=Sene10=Hamle11=Nehasse12=Pagumen
+haw	ethiopic	months/format/abbreviated	0=Meskerem1=Tekemt2=Hedar3=Tahsas4=Ter5=Yekatit6=Megabit7=Miazia8=Genbot9=Sene10=Hamle11=Nehasse12=Pagumen
+haw	ethiopic	months/format/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=1212=13
+haw	ethiopic	months/stand-alone/wide	0=Meskerem1=Tekemt2=Hedar3=Tahsas4=Ter5=Yekatit6=Megabit7=Miazia8=Genbot9=Sene10=Hamle11=Nehasse12=Pagumen
+haw	ethiopic	months/stand-alone/abbreviated	0=Meskerem1=Tekemt2=Hedar3=Tahsas4=Ter5=Yekatit6=Megabit7=Miazia8=Genbot9=Sene10=Hamle11=Nehasse12=Pagumen
+haw	ethiopic	months/stand-alone/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=1212=13
+haw	ethiopic	days/format/wide	0=Lāpule1=Poʻakahi2=Poʻalua3=Poʻakolu4=Poʻahā5=Poʻalima6=Poʻaono
+haw	ethiopic	days/format/abbreviated	0=LP1=P12=P23=P34=P45=P56=P6
+haw	ethiopic	days/format/narrow	0=S1=M2=T3=W4=T5=F6=S
+haw	ethiopic	days/format/short	0=LP1=P12=P23=P34=P45=P56=P6
+haw	ethiopic	days/stand-alone/wide	0=Lāpule1=Poʻakahi2=Poʻalua3=Poʻakolu4=Poʻahā5=Poʻalima6=Poʻaono
+haw	ethiopic	days/stand-alone/abbreviated	0=LP1=P12=P23=P34=P45=P56=P6
+haw	ethiopic	days/stand-alone/narrow	0=S1=M2=T3=W4=T5=F6=S
+haw	ethiopic	days/stand-alone/short	0=LP1=P12=P23=P34=P45=P56=P6
+haw	ethiopic	quarters/format/wide	0=Q11=Q22=Q33=Q4
+haw	ethiopic	quarters/format/abbreviated	0=Q11=Q22=Q33=Q4
+haw	ethiopic	quarters/format/narrow	0=11=22=33=4
+haw	ethiopic	quarters/stand-alone/wide	0=Q11=Q22=Q33=Q4
+haw	ethiopic	quarters/stand-alone/abbreviated	0=Q11=Q22=Q33=Q4
+haw	ethiopic	quarters/stand-alone/narrow	0=11=22=33=4
+haw	ethiopic	eras/format/wide	0=AA1=AM
+haw	ethiopic	eras/format/abbreviated	0=AA1=AM
+haw	ethiopic	dayPeriods/format/wide	0=AM1=PM
+haw	ethiopic	dayPeriods/format/abbreviated	0=AM1=PM
+haw	ethiopic	dayPeriods/format/narrow	0=AM1=PM
+haw	ethiopic	eras/format/narrow	0=AA1=AM
+haw	ethiopic-amete-alem	months/format/wide	0=Meskerem1=Tekemt2=Hedar3=Tahsas4=Ter5=Yekatit6=Megabit7=Miazia8=Genbot9=Sene10=Hamle11=Nehasse12=Pagumen
+haw	ethiopic-amete-alem	months/format/abbreviated	0=Meskerem1=Tekemt2=Hedar3=Tahsas4=Ter5=Yekatit6=Megabit7=Miazia8=Genbot9=Sene10=Hamle11=Nehasse12=Pagumen
+haw	ethiopic-amete-alem	months/format/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=1212=13
+haw	ethiopic-amete-alem	months/stand-alone/wide	0=Meskerem1=Tekemt2=Hedar3=Tahsas4=Ter5=Yekatit6=Megabit7=Miazia8=Genbot9=Sene10=Hamle11=Nehasse12=Pagumen
+haw	ethiopic-amete-alem	months/stand-alone/abbreviated	0=Meskerem1=Tekemt2=Hedar3=Tahsas4=Ter5=Yekatit6=Megabit7=Miazia8=Genbot9=Sene10=Hamle11=Nehasse12=Pagumen
+haw	ethiopic-amete-alem	months/stand-alone/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=1212=13
+haw	ethiopic-amete-alem	days/format/wide	0=Lāpule1=Poʻakahi2=Poʻalua3=Poʻakolu4=Poʻahā5=Poʻalima6=Poʻaono
+haw	ethiopic-amete-alem	days/format/abbreviated	0=LP1=P12=P23=P34=P45=P56=P6
+haw	ethiopic-amete-alem	days/format/narrow	0=S1=M2=T3=W4=T5=F6=S
+haw	ethiopic-amete-alem	days/format/short	0=LP1=P12=P23=P34=P45=P56=P6
+haw	ethiopic-amete-alem	days/stand-alone/wide	0=Lāpule1=Poʻakahi2=Poʻalua3=Poʻakolu4=Poʻahā5=Poʻalima6=Poʻaono
+haw	ethiopic-amete-alem	days/stand-alone/abbreviated	0=LP1=P12=P23=P34=P45=P56=P6
+haw	ethiopic-amete-alem	days/stand-alone/narrow	0=S1=M2=T3=W4=T5=F6=S
+haw	ethiopic-amete-alem	days/stand-alone/short	0=LP1=P12=P23=P34=P45=P56=P6
+haw	ethiopic-amete-alem	quarters/format/wide	0=Q11=Q22=Q33=Q4
+haw	ethiopic-amete-alem	quarters/format/abbreviated	0=Q11=Q22=Q33=Q4
+haw	ethiopic-amete-alem	quarters/format/narrow	0=11=22=33=4
+haw	ethiopic-amete-alem	quarters/stand-alone/wide	0=Q11=Q22=Q33=Q4
+haw	ethiopic-amete-alem	quarters/stand-alone/abbreviated	0=Q11=Q22=Q33=Q4
+haw	ethiopic-amete-alem	quarters/stand-alone/narrow	0=11=22=33=4
+haw	ethiopic-amete-alem	eras/format/wide	0=AA
+haw	ethiopic-amete-alem	eras/format/abbreviated	0=AA
+haw	ethiopic-amete-alem	dayPeriods/format/wide	0=AM1=PM
+haw	ethiopic-amete-alem	dayPeriods/format/abbreviated	0=AM1=PM
+haw	ethiopic-amete-alem	dayPeriods/format/narrow	0=AM1=PM
+haw	ethiopic-amete-alem	eras/format/narrow	0=AA
+haw	gregorian	months/format/wide	0=Ianuali1=Pepeluali2=Malaki3=ʻApelila4=Mei5=Iune6=Iulai7=ʻAukake8=Kepakemapa9=ʻOkakopa10=Nowemapa11=Kekemapa
+haw	gregorian	months/format/abbreviated	0=Ian.1=Pep.2=Mal.3=ʻAp.4=Mei5=Iun.6=Iul.7=ʻAu.8=Kep.9=ʻOk.10=Now.11=Kek.
+haw	gregorian	months/format/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=12
+haw	gregorian	months/stand-alone/wide	0=Ianuali1=Pepeluali2=Malaki3=ʻApelila4=Mei5=Iune6=Iulai7=ʻAukake8=Kepakemapa9=ʻOkakopa10=Nowemapa11=Kekemapa
+haw	gregorian	months/stand-alone/abbreviated	0=Ian.1=Pep.2=Mal.3=ʻAp.4=Mei5=Iun.6=Iul.7=ʻAu.8=Kep.9=ʻOk.10=Now.11=Kek.
+haw	gregorian	months/stand-alone/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=12
+haw	gregorian	days/format/wide	0=Lāpule1=Poʻakahi2=Poʻalua3=Poʻakolu4=Poʻahā5=Poʻalima6=Poʻaono
+haw	gregorian	days/format/abbreviated	0=LP1=P12=P23=P34=P45=P56=P6
+haw	gregorian	days/format/narrow	0=S1=M2=T3=W4=T5=F6=S
+haw	gregorian	days/format/short	0=LP1=P12=P23=P34=P45=P56=P6
+haw	gregorian	days/stand-alone/wide	0=Lāpule1=Poʻakahi2=Poʻalua3=Poʻakolu4=Poʻahā5=Poʻalima6=Poʻaono
+haw	gregorian	days/stand-alone/abbreviated	0=LP1=P12=P23=P34=P45=P56=P6
+haw	gregorian	days/stand-alone/narrow	0=S1=M2=T3=W4=T5=F6=S
+haw	gregorian	days/stand-alone/short	0=LP1=P12=P23=P34=P45=P56=P6
+haw	gregorian	quarters/format/wide	0=Q11=Q22=Q33=Q4
+haw	gregorian	quarters/format/abbreviated	0=Q11=Q22=Q33=Q4
+haw	gregorian	quarters/format/narrow	0=11=22=33=4
+haw	gregorian	quarters/stand-alone/wide	0=Q11=Q22=Q33=Q4
+haw	gregorian	quarters/stand-alone/abbreviated	0=Q11=Q22=Q33=Q4
+haw	gregorian	quarters/stand-alone/narrow	0=11=22=33=4
+haw	gregorian	eras/format/wide	0=BCE1=CE
+haw	gregorian	eras/format/abbreviated	0=BCE1=CE
+haw	gregorian	dayPeriods/format/wide	0=AM1=PM
+haw	gregorian	dayPeriods/format/abbreviated	0=AM1=PM
+haw	gregorian	dayPeriods/format/narrow	0=AM1=PM
+haw	gregorian	eras/format/narrow	0=BCE1=CE
+haw	hebrew	months/format/wide	0=Tishri1=Heshvan2=Kislev3=Tevet4=Shevat5=Adar I6=Adar7=Nisan8=Iyar9=Sivan10=Tamuz11=Av12=Elul13=Adar II
+haw	hebrew	months/format/abbreviated	0=Tishri1=Heshvan2=Kislev3=Tevet4=Shevat5=Adar I6=Adar7=Nisan8=Iyar9=Sivan10=Tamuz11=Av12=Elul13=Adar II
+haw	hebrew	months/format/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=1212=1313=7
+haw	hebrew	months/stand-alone/wide	0=Tishri1=Heshvan2=Kislev3=Tevet4=Shevat5=Adar I6=Adar7=Nisan8=Iyar9=Sivan10=Tamuz11=Av12=Elul13=Adar II
+haw	hebrew	months/stand-alone/abbreviated	0=Tishri1=Heshvan2=Kislev3=Tevet4=Shevat5=Adar I6=Adar7=Nisan8=Iyar9=Sivan10=Tamuz11=Av12=Elul13=Adar II
+haw	hebrew	months/stand-alone/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=1212=1313=7
+haw	hebrew	days/format/wide	0=Lāpule1=Poʻakahi2=Poʻalua3=Poʻakolu4=Poʻahā5=Poʻalima6=Poʻaono
+haw	hebrew	days/format/abbreviated	0=LP1=P12=P23=P34=P45=P56=P6
+haw	hebrew	days/format/narrow	0=S1=M2=T3=W4=T5=F6=S
+haw	hebrew	days/format/short	0=LP1=P12=P23=P34=P45=P56=P6
+haw	hebrew	days/stand-alone/wide	0=Lāpule1=Poʻakahi2=Poʻalua3=Poʻakolu4=Poʻahā5=Poʻalima6=Poʻaono
+haw	hebrew	days/stand-alone/abbreviated	0=LP1=P12=P23=P34=P45=P56=P6
+haw	hebrew	days/stand-alone/narrow	0=S1=M2=T3=W4=T5=F6=S
+haw	hebrew	days/stand-alone/short	0=LP1=P12=P23=P34=P45=P56=P6
+haw	hebrew	quarters/format/wide	0=Q11=Q22=Q33=Q4
+haw	hebrew	quarters/format/abbreviated	0=Q11=Q22=Q33=Q4
+haw	hebrew	quarters/format/narrow	0=11=22=33=4
+haw	hebrew	quarters/stand-alone/wide	0=Q11=Q22=Q33=Q4
+haw	hebrew	quarters/stand-alone/abbreviated	0=Q11=Q22=Q33=Q4
+haw	hebrew	quarters/stand-alone/narrow	0=11=22=33=4
+haw	hebrew	eras/format/wide	0=AM
+haw	hebrew	eras/format/abbreviated	0=AM
+haw	hebrew	dayPeriods/format/wide	0=AM1=PM
+haw	hebrew	dayPeriods/format/abbreviated	0=AM1=PM
+haw	hebrew	dayPeriods/format/narrow	0=AM1=PM
+haw	hebrew	eras/format/narrow	0=AM
+haw	indian	months/format/wide	0=Chaitra1=Vaisakha2=Jyaistha3=Asadha4=Sravana5=Bhadra6=Asvina7=Kartika8=Agrahayana9=Pausa10=Magha11=Phalguna
+haw	indian	months/format/abbreviated	0=Chaitra1=Vaisakha2=Jyaistha3=Asadha4=Sravana5=Bhadra6=Asvina7=Kartika8=Agrahayana9=Pausa10=Magha11=Phalguna
+haw	indian	months/format/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=12
+haw	indian	months/stand-alone/wide	0=Chaitra1=Vaisakha2=Jyaistha3=Asadha4=Sravana5=Bhadra6=Asvina7=Kartika8=Agrahayana9=Pausa10=Magha11=Phalguna
+haw	indian	months/stand-alone/abbreviated	0=Chaitra1=Vaisakha2=Jyaistha3=Asadha4=Sravana5=Bhadra6=Asvina7=Kartika8=Agrahayana9=Pausa10=Magha11=Phalguna
+haw	indian	months/stand-alone/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=12
+haw	indian	days/format/wide	0=Lāpule1=Poʻakahi2=Poʻalua3=Poʻakolu4=Poʻahā5=Poʻalima6=Poʻaono
+haw	indian	days/format/abbreviated	0=LP1=P12=P23=P34=P45=P56=P6
+haw	indian	days/format/narrow	0=S1=M2=T3=W4=T5=F6=S
+haw	indian	days/format/short	0=LP1=P12=P23=P34=P45=P56=P6
+haw	indian	days/stand-alone/wide	0=Lāpule1=Poʻakahi2=Poʻalua3=Poʻakolu4=Poʻahā5=Poʻalima6=Poʻaono
+haw	indian	days/stand-alone/abbreviated	0=LP1=P12=P23=P34=P45=P56=P6
+haw	indian	days/stand-alone/narrow	0=S1=M2=T3=W4=T5=F6=S
+haw	indian	days/stand-alone/short	0=LP1=P12=P23=P34=P45=P56=P6
+haw	indian	quarters/format/wide	0=Q11=Q22=Q33=Q4
+haw	indian	quarters/format/abbreviated	0=Q11=Q22=Q33=Q4
+haw	indian	quarters/format/narrow	0=11=22=33=4
+haw	indian	quarters/stand-alone/wide	0=Q11=Q22=Q33=Q4
+haw	indian	quarters/stand-alone/abbreviated	0=Q11=Q22=Q33=Q4
+haw	indian	quarters/stand-alone/narrow	0=11=22=33=4
+haw	indian	eras/format/wide	0=Śaka
+haw	indian	eras/format/abbreviated	0=Śaka
+haw	indian	dayPeriods/format/wide	0=AM1=PM
+haw	indian	dayPeriods/format/abbreviated	0=AM1=PM
+haw	indian	dayPeriods/format/narrow	0=AM1=PM
+haw	indian	eras/format/narrow	0=Śaka
+haw	islamic	months/format/wide	0=Muharram1=Safar2=Rabiʻ I3=Rabiʻ II4=Jumada I5=Jumada II6=Rajab7=Shaʻban8=Ramadan9=Shawwal10=Dhuʻl-Qiʻdah11=Dhuʻl-Hijjah
+haw	islamic	months/format/abbreviated	0=Muh.1=Saf.2=Rab. I3=Rab. II4=Jum. I5=Jum. II6=Raj.7=Sha.8=Ram.9=Shaw.10=Dhuʻl-Q.11=Dhuʻl-H.
+haw	islamic	months/format/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=12
+haw	islamic	months/stand-alone/wide	0=Muharram1=Safar2=Rabiʻ I3=Rabiʻ II4=Jumada I5=Jumada II6=Rajab7=Shaʻban8=Ramadan9=Shawwal10=Dhuʻl-Qiʻdah11=Dhuʻl-Hijjah
+haw	islamic	months/stand-alone/abbreviated	0=Muh.1=Saf.2=Rab. I3=Rab. II4=Jum. I5=Jum. II6=Raj.7=Sha.8=Ram.9=Shaw.10=Dhuʻl-Q.11=Dhuʻl-H.
+haw	islamic	months/stand-alone/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=12
+haw	islamic	days/format/wide	0=Lāpule1=Poʻakahi2=Poʻalua3=Poʻakolu4=Poʻahā5=Poʻalima6=Poʻaono
+haw	islamic	days/format/abbreviated	0=LP1=P12=P23=P34=P45=P56=P6
+haw	islamic	days/format/narrow	0=S1=M2=T3=W4=T5=F6=S
+haw	islamic	days/format/short	0=LP1=P12=P23=P34=P45=P56=P6
+haw	islamic	days/stand-alone/wide	0=Lāpule1=Poʻakahi2=Poʻalua3=Poʻakolu4=Poʻahā5=Poʻalima6=Poʻaono
+haw	islamic	days/stand-alone/abbreviated	0=LP1=P12=P23=P34=P45=P56=P6
+haw	islamic	days/stand-alone/narrow	0=S1=M2=T3=W4=T5=F6=S
+haw	islamic	days/stand-alone/short	0=LP1=P12=P23=P34=P45=P56=P6
+haw	islamic	quarters/format/wide	0=Q11=Q22=Q33=Q4
+haw	islamic	quarters/format/abbreviated	0=Q11=Q22=Q33=Q4
+haw	islamic	quarters/format/narrow	0=11=22=33=4
+haw	islamic	quarters/stand-alone/wide	0=Q11=Q22=Q33=Q4
+haw	islamic	quarters/stand-alone/abbreviated	0=Q11=Q22=Q33=Q4
+haw	islamic	quarters/stand-alone/narrow	0=11=22=33=4
+haw	islamic	eras/format/wide	0=AH1=BH
+haw	islamic	eras/format/abbreviated	0=AH1=BH
+haw	islamic	dayPeriods/format/wide	0=AM1=PM
+haw	islamic	dayPeriods/format/abbreviated	0=AM1=PM
+haw	islamic	dayPeriods/format/narrow	0=AM1=PM
+haw	islamic	eras/format/narrow	0=AH1=BH
+haw	islamic-civil	months/format/wide	0=Muharram1=Safar2=Rabiʻ I3=Rabiʻ II4=Jumada I5=Jumada II6=Rajab7=Shaʻban8=Ramadan9=Shawwal10=Dhuʻl-Qiʻdah11=Dhuʻl-Hijjah
+haw	islamic-civil	months/format/abbreviated	0=Muh.1=Saf.2=Rab. I3=Rab. II4=Jum. I5=Jum. II6=Raj.7=Sha.8=Ram.9=Shaw.10=Dhuʻl-Q.11=Dhuʻl-H.
+haw	islamic-civil	months/format/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=12
+haw	islamic-civil	months/stand-alone/wide	0=Muharram1=Safar2=Rabiʻ I3=Rabiʻ II4=Jumada I5=Jumada II6=Rajab7=Shaʻban8=Ramadan9=Shawwal10=Dhuʻl-Qiʻdah11=Dhuʻl-Hijjah
+haw	islamic-civil	months/stand-alone/abbreviated	0=Muh.1=Saf.2=Rab. I3=Rab. II4=Jum. I5=Jum. II6=Raj.7=Sha.8=Ram.9=Shaw.10=Dhuʻl-Q.11=Dhuʻl-H.
+haw	islamic-civil	months/stand-alone/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=12
+haw	islamic-civil	days/format/wide	0=Lāpule1=Poʻakahi2=Poʻalua3=Poʻakolu4=Poʻahā5=Poʻalima6=Poʻaono
+haw	islamic-civil	days/format/abbreviated	0=LP1=P12=P23=P34=P45=P56=P6
+haw	islamic-civil	days/format/narrow	0=S1=M2=T3=W4=T5=F6=S
+haw	islamic-civil	days/format/short	0=LP1=P12=P23=P34=P45=P56=P6
+haw	islamic-civil	days/stand-alone/wide	0=Lāpule1=Poʻakahi2=Poʻalua3=Poʻakolu4=Poʻahā5=Poʻalima6=Poʻaono
+haw	islamic-civil	days/stand-alone/abbreviated	0=LP1=P12=P23=P34=P45=P56=P6
+haw	islamic-civil	days/stand-alone/narrow	0=S1=M2=T3=W4=T5=F6=S
+haw	islamic-civil	days/stand-alone/short	0=LP1=P12=P23=P34=P45=P56=P6
+haw	islamic-civil	quarters/format/wide	0=Q11=Q22=Q33=Q4
+haw	islamic-civil	quarters/format/abbreviated	0=Q11=Q22=Q33=Q4
+haw	islamic-civil	quarters/format/narrow	0=11=22=33=4
+haw	islamic-civil	quarters/stand-alone/wide	0=Q11=Q22=Q33=Q4
+haw	islamic-civil	quarters/stand-alone/abbreviated	0=Q11=Q22=Q33=Q4
+haw	islamic-civil	quarters/stand-alone/narrow	0=11=22=33=4
+haw	islamic-civil	eras/format/wide	0=AH1=BH
+haw	islamic-civil	eras/format/abbreviated	0=AH1=BH
+haw	islamic-civil	dayPeriods/format/wide	0=AM1=PM
+haw	islamic-civil	dayPeriods/format/abbreviated	0=AM1=PM
+haw	islamic-civil	dayPeriods/format/narrow	0=AM1=PM
+haw	islamic-civil	eras/format/narrow	0=AH1=BH
+haw	islamic-rgsa	months/format/wide	0=Muharram1=Safar2=Rabiʻ I3=Rabiʻ II4=Jumada I5=Jumada II6=Rajab7=Shaʻban8=Ramadan9=Shawwal10=Dhuʻl-Qiʻdah11=Dhuʻl-Hijjah
+haw	islamic-rgsa	months/format/abbreviated	0=Muh.1=Saf.2=Rab. I3=Rab. II4=Jum. I5=Jum. II6=Raj.7=Sha.8=Ram.9=Shaw.10=Dhuʻl-Q.11=Dhuʻl-H.
+haw	islamic-rgsa	months/format/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=12
+haw	islamic-rgsa	months/stand-alone/wide	0=Muharram1=Safar2=Rabiʻ I3=Rabiʻ II4=Jumada I5=Jumada II6=Rajab7=Shaʻban8=Ramadan9=Shawwal10=Dhuʻl-Qiʻdah11=Dhuʻl-Hijjah
+haw	islamic-rgsa	months/stand-alone/abbreviated	0=Muh.1=Saf.2=Rab. I3=Rab. II4=Jum. I5=Jum. II6=Raj.7=Sha.8=Ram.9=Shaw.10=Dhuʻl-Q.11=Dhuʻl-H.
+haw	islamic-rgsa	months/stand-alone/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=12
+haw	islamic-rgsa	days/format/wide	0=Lāpule1=Poʻakahi2=Poʻalua3=Poʻakolu4=Poʻahā5=Poʻalima6=Poʻaono
+haw	islamic-rgsa	days/format/abbreviated	0=LP1=P12=P23=P34=P45=P56=P6
+haw	islamic-rgsa	days/format/narrow	0=S1=M2=T3=W4=T5=F6=S
+haw	islamic-rgsa	days/format/short	0=LP1=P12=P23=P34=P45=P56=P6
+haw	islamic-rgsa	days/stand-alone/wide	0=Lāpule1=Poʻakahi2=Poʻalua3=Poʻakolu4=Poʻahā5=Poʻalima6=Poʻaono
+haw	islamic-rgsa	days/stand-alone/abbreviated	0=LP1=P12=P23=P34=P45=P56=P6
+haw	islamic-rgsa	days/stand-alone/narrow	0=S1=M2=T3=W4=T5=F6=S
+haw	islamic-rgsa	days/stand-alone/short	0=LP1=P12=P23=P34=P45=P56=P6
+haw	islamic-rgsa	quarters/format/wide	0=Q11=Q22=Q33=Q4
+haw	islamic-rgsa	quarters/format/abbreviated	0=Q11=Q22=Q33=Q4
+haw	islamic-rgsa	quarters/format/narrow	0=11=22=33=4
+haw	islamic-rgsa	quarters/stand-alone/wide	0=Q11=Q22=Q33=Q4
+haw	islamic-rgsa	quarters/stand-alone/abbreviated	0=Q11=Q22=Q33=Q4
+haw	islamic-rgsa	quarters/stand-alone/narrow	0=11=22=33=4
+haw	islamic-rgsa	eras/format/wide	0=AH1=BH
+haw	islamic-rgsa	eras/format/abbreviated	0=AH1=BH
+haw	islamic-rgsa	dayPeriods/format/wide	0=AM1=PM
+haw	islamic-rgsa	dayPeriods/format/abbreviated	0=AM1=PM
+haw	islamic-rgsa	dayPeriods/format/narrow	0=AM1=PM
+haw	islamic-rgsa	eras/format/narrow	0=AH1=BH
+haw	islamic-tbla	months/format/wide	0=Muharram1=Safar2=Rabiʻ I3=Rabiʻ II4=Jumada I5=Jumada II6=Rajab7=Shaʻban8=Ramadan9=Shawwal10=Dhuʻl-Qiʻdah11=Dhuʻl-Hijjah
+haw	islamic-tbla	months/format/abbreviated	0=Muh.1=Saf.2=Rab. I3=Rab. II4=Jum. I5=Jum. II6=Raj.7=Sha.8=Ram.9=Shaw.10=Dhuʻl-Q.11=Dhuʻl-H.
+haw	islamic-tbla	months/format/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=12
+haw	islamic-tbla	months/stand-alone/wide	0=Muharram1=Safar2=Rabiʻ I3=Rabiʻ II4=Jumada I5=Jumada II6=Rajab7=Shaʻban8=Ramadan9=Shawwal10=Dhuʻl-Qiʻdah11=Dhuʻl-Hijjah
+haw	islamic-tbla	months/stand-alone/abbreviated	0=Muh.1=Saf.2=Rab. I3=Rab. II4=Jum. I5=Jum. II6=Raj.7=Sha.8=Ram.9=Shaw.10=Dhuʻl-Q.11=Dhuʻl-H.
+haw	islamic-tbla	months/stand-alone/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=12
+haw	islamic-tbla	days/format/wide	0=Lāpule1=Poʻakahi2=Poʻalua3=Poʻakolu4=Poʻahā5=Poʻalima6=Poʻaono
+haw	islamic-tbla	days/format/abbreviated	0=LP1=P12=P23=P34=P45=P56=P6
+haw	islamic-tbla	days/format/narrow	0=S1=M2=T3=W4=T5=F6=S
+haw	islamic-tbla	days/format/short	0=LP1=P12=P23=P34=P45=P56=P6
+haw	islamic-tbla	days/stand-alone/wide	0=Lāpule1=Poʻakahi2=Poʻalua3=Poʻakolu4=Poʻahā5=Poʻalima6=Poʻaono
+haw	islamic-tbla	days/stand-alone/abbreviated	0=LP1=P12=P23=P34=P45=P56=P6
+haw	islamic-tbla	days/stand-alone/narrow	0=S1=M2=T3=W4=T5=F6=S
+haw	islamic-tbla	days/stand-alone/short	0=LP1=P12=P23=P34=P45=P56=P6
+haw	islamic-tbla	quarters/format/wide	0=Q11=Q22=Q33=Q4
+haw	islamic-tbla	quarters/format/abbreviated	0=Q11=Q22=Q33=Q4
+haw	islamic-tbla	quarters/format/narrow	0=11=22=33=4
+haw	islamic-tbla	quarters/stand-alone/wide	0=Q11=Q22=Q33=Q4
+haw	islamic-tbla	quarters/stand-alone/abbreviated	0=Q11=Q22=Q33=Q4
+haw	islamic-tbla	quarters/stand-alone/narrow	0=11=22=33=4
+haw	islamic-tbla	eras/format/wide	0=AH1=BH
+haw	islamic-tbla	eras/format/abbreviated	0=AH1=BH
+haw	islamic-tbla	dayPeriods/format/wide	0=AM1=PM
+haw	islamic-tbla	dayPeriods/format/abbreviated	0=AM1=PM
+haw	islamic-tbla	dayPeriods/format/narrow	0=AM1=PM
+haw	islamic-tbla	eras/format/narrow	0=AH1=BH
+haw	islamic-umalqura	months/format/wide	0=Muharram1=Safar2=Rabiʻ I3=Rabiʻ II4=Jumada I5=Jumada II6=Rajab7=Shaʻban8=Ramadan9=Shawwal10=Dhuʻl-Qiʻdah11=Dhuʻl-Hijjah
+haw	islamic-umalqura	months/format/abbreviated	0=Muh.1=Saf.2=Rab. I3=Rab. II4=Jum. I5=Jum. II6=Raj.7=Sha.8=Ram.9=Shaw.10=Dhuʻl-Q.11=Dhuʻl-H.
+haw	islamic-umalqura	months/format/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=12
+haw	islamic-umalqura	months/stand-alone/wide	0=Muharram1=Safar2=Rabiʻ I3=Rabiʻ II4=Jumada I5=Jumada II6=Rajab7=Shaʻban8=Ramadan9=Shawwal10=Dhuʻl-Qiʻdah11=Dhuʻl-Hijjah
+haw	islamic-umalqura	months/stand-alone/abbreviated	0=Muh.1=Saf.2=Rab. I3=Rab. II4=Jum. I5=Jum. II6=Raj.7=Sha.8=Ram.9=Shaw.10=Dhuʻl-Q.11=Dhuʻl-H.
+haw	islamic-umalqura	months/stand-alone/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=12
+haw	islamic-umalqura	days/format/wide	0=Lāpule1=Poʻakahi2=Poʻalua3=Poʻakolu4=Poʻahā5=Poʻalima6=Poʻaono
+haw	islamic-umalqura	days/format/abbreviated	0=LP1=P12=P23=P34=P45=P56=P6
+haw	islamic-umalqura	days/format/narrow	0=S1=M2=T3=W4=T5=F6=S
+haw	islamic-umalqura	days/format/short	0=LP1=P12=P23=P34=P45=P56=P6
+haw	islamic-umalqura	days/stand-alone/wide	0=Lāpule1=Poʻakahi2=Poʻalua3=Poʻakolu4=Poʻahā5=Poʻalima6=Poʻaono
+haw	islamic-umalqura	days/stand-alone/abbreviated	0=LP1=P12=P23=P34=P45=P56=P6
+haw	islamic-umalqura	days/stand-alone/narrow	0=S1=M2=T3=W4=T5=F6=S
+haw	islamic-umalqura	days/stand-alone/short	0=LP1=P12=P23=P34=P45=P56=P6
+haw	islamic-umalqura	quarters/format/wide	0=Q11=Q22=Q33=Q4
+haw	islamic-umalqura	quarters/format/abbreviated	0=Q11=Q22=Q33=Q4
+haw	islamic-umalqura	quarters/format/narrow	0=11=22=33=4
+haw	islamic-umalqura	quarters/stand-alone/wide	0=Q11=Q22=Q33=Q4
+haw	islamic-umalqura	quarters/stand-alone/abbreviated	0=Q11=Q22=Q33=Q4
+haw	islamic-umalqura	quarters/stand-alone/narrow	0=11=22=33=4
+haw	islamic-umalqura	eras/format/wide	0=AH1=BH
+haw	islamic-umalqura	eras/format/abbreviated	0=AH1=BH
+haw	islamic-umalqura	dayPeriods/format/wide	0=AM1=PM
+haw	islamic-umalqura	dayPeriods/format/abbreviated	0=AM1=PM
+haw	islamic-umalqura	dayPeriods/format/narrow	0=AM1=PM
+haw	islamic-umalqura	eras/format/narrow	0=AH1=BH
+haw	iso8601	months/format/wide	0=Ianuali1=Pepeluali2=Malaki3=ʻApelila4=Mei5=Iune6=Iulai7=ʻAukake8=Kepakemapa9=ʻOkakopa10=Nowemapa11=Kekemapa
+haw	iso8601	months/format/abbreviated	0=Ian.1=Pep.2=Mal.3=ʻAp.4=Mei5=Iun.6=Iul.7=ʻAu.8=Kep.9=ʻOk.10=Now.11=Kek.
+haw	iso8601	months/format/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=12
+haw	iso8601	months/stand-alone/wide	0=Ianuali1=Pepeluali2=Malaki3=ʻApelila4=Mei5=Iune6=Iulai7=ʻAukake8=Kepakemapa9=ʻOkakopa10=Nowemapa11=Kekemapa
+haw	iso8601	months/stand-alone/abbreviated	0=Ian.1=Pep.2=Mal.3=ʻAp.4=Mei5=Iun.6=Iul.7=ʻAu.8=Kep.9=ʻOk.10=Now.11=Kek.
+haw	iso8601	months/stand-alone/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=12
+haw	iso8601	days/format/wide	0=Lāpule1=Poʻakahi2=Poʻalua3=Poʻakolu4=Poʻahā5=Poʻalima6=Poʻaono
+haw	iso8601	days/format/abbreviated	0=LP1=P12=P23=P34=P45=P56=P6
+haw	iso8601	days/format/narrow	0=S1=M2=T3=W4=T5=F6=S
+haw	iso8601	days/format/short	0=LP1=P12=P23=P34=P45=P56=P6
+haw	iso8601	days/stand-alone/wide	0=Lāpule1=Poʻakahi2=Poʻalua3=Poʻakolu4=Poʻahā5=Poʻalima6=Poʻaono
+haw	iso8601	days/stand-alone/abbreviated	0=LP1=P12=P23=P34=P45=P56=P6
+haw	iso8601	days/stand-alone/narrow	0=S1=M2=T3=W4=T5=F6=S
+haw	iso8601	days/stand-alone/short	0=LP1=P12=P23=P34=P45=P56=P6
+haw	iso8601	quarters/format/wide	0=Q11=Q22=Q33=Q4
+haw	iso8601	quarters/format/abbreviated	0=Q11=Q22=Q33=Q4
+haw	iso8601	quarters/format/narrow	0=11=22=33=4
+haw	iso8601	quarters/stand-alone/wide	0=Q11=Q22=Q33=Q4
+haw	iso8601	quarters/stand-alone/abbreviated	0=Q11=Q22=Q33=Q4
+haw	iso8601	quarters/stand-alone/narrow	0=11=22=33=4
+haw	iso8601	eras/format/wide	0=BCE1=CE
+haw	iso8601	eras/format/abbreviated	0=BCE1=CE
+haw	iso8601	dayPeriods/format/wide	0=AM1=PM
+haw	iso8601	dayPeriods/format/abbreviated	0=AM1=PM
+haw	iso8601	dayPeriods/format/narrow	0=AM1=PM
+haw	iso8601	eras/format/narrow	0=BCE1=CE
+haw	japanese	months/format/wide	0=Ianuali1=Pepeluali2=Malaki3=ʻApelila4=Mei5=Iune6=Iulai7=ʻAukake8=Kepakemapa9=ʻOkakopa10=Nowemapa11=Kekemapa
+haw	japanese	months/format/abbreviated	0=Ian.1=Pep.2=Mal.3=ʻAp.4=Mei5=Iun.6=Iul.7=ʻAu.8=Kep.9=ʻOk.10=Now.11=Kek.
+haw	japanese	months/format/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=12
+haw	japanese	months/stand-alone/wide	0=Ianuali1=Pepeluali2=Malaki3=ʻApelila4=Mei5=Iune6=Iulai7=ʻAukake8=Kepakemapa9=ʻOkakopa10=Nowemapa11=Kekemapa
+haw	japanese	months/stand-alone/abbreviated	0=Ian.1=Pep.2=Mal.3=ʻAp.4=Mei5=Iun.6=Iul.7=ʻAu.8=Kep.9=ʻOk.10=Now.11=Kek.
+haw	japanese	months/stand-alone/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=12
+haw	japanese	days/format/wide	0=Lāpule1=Poʻakahi2=Poʻalua3=Poʻakolu4=Poʻahā5=Poʻalima6=Poʻaono
+haw	japanese	days/format/abbreviated	0=LP1=P12=P23=P34=P45=P56=P6
+haw	japanese	days/format/narrow	0=S1=M2=T3=W4=T5=F6=S
+haw	japanese	days/format/short	0=LP1=P12=P23=P34=P45=P56=P6
+haw	japanese	days/stand-alone/wide	0=Lāpule1=Poʻakahi2=Poʻalua3=Poʻakolu4=Poʻahā5=Poʻalima6=Poʻaono
+haw	japanese	days/stand-alone/abbreviated	0=LP1=P12=P23=P34=P45=P56=P6
+haw	japanese	days/stand-alone/narrow	0=S1=M2=T3=W4=T5=F6=S
+haw	japanese	days/stand-alone/short	0=LP1=P12=P23=P34=P45=P56=P6
+haw	japanese	quarters/format/wide	0=Q11=Q22=Q33=Q4
+haw	japanese	quarters/format/abbreviated	0=Q11=Q22=Q33=Q4
+haw	japanese	quarters/format/narrow	0=11=22=33=4
+haw	japanese	quarters/stand-alone/wide	0=Q11=Q22=Q33=Q4
+haw	japanese	quarters/stand-alone/abbreviated	0=Q11=Q22=Q33=Q4
+haw	japanese	quarters/stand-alone/narrow	0=11=22=33=4
+haw	japanese	eras/format/wide	0=BCE1=CE232=Meiji233=Taishō234=Shōwa235=Heisei236=Reiwa
+haw	japanese	eras/format/abbreviated	0=BCE1=CE232=Meiji233=Taishō234=Shōwa235=Heisei236=Reiwa
+haw	japanese	dayPeriods/format/wide	0=AM1=PM
+haw	japanese	dayPeriods/format/abbreviated	0=AM1=PM
+haw	japanese	dayPeriods/format/narrow	0=AM1=PM
+haw	japanese	eras/format/narrow	0=BCE1=CE232=M233=T234=S235=H236=R
+haw	persian	months/format/wide	0=Farvardin1=Ordibehesht2=Khordad3=Tir4=Mordad5=Shahrivar6=Mehr7=Aban8=Azar9=Dey10=Bahman11=Esfand
+haw	persian	months/format/abbreviated	0=Farvardin1=Ordibehesht2=Khordad3=Tir4=Mordad5=Shahrivar6=Mehr7=Aban8=Azar9=Dey10=Bahman11=Esfand
+haw	persian	months/format/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=12
+haw	persian	months/stand-alone/wide	0=Farvardin1=Ordibehesht2=Khordad3=Tir4=Mordad5=Shahrivar6=Mehr7=Aban8=Azar9=Dey10=Bahman11=Esfand
+haw	persian	months/stand-alone/abbreviated	0=Farvardin1=Ordibehesht2=Khordad3=Tir4=Mordad5=Shahrivar6=Mehr7=Aban8=Azar9=Dey10=Bahman11=Esfand
+haw	persian	months/stand-alone/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=12
+haw	persian	days/format/wide	0=Lāpule1=Poʻakahi2=Poʻalua3=Poʻakolu4=Poʻahā5=Poʻalima6=Poʻaono
+haw	persian	days/format/abbreviated	0=LP1=P12=P23=P34=P45=P56=P6
+haw	persian	days/format/narrow	0=S1=M2=T3=W4=T5=F6=S
+haw	persian	days/format/short	0=LP1=P12=P23=P34=P45=P56=P6
+haw	persian	days/stand-alone/wide	0=Lāpule1=Poʻakahi2=Poʻalua3=Poʻakolu4=Poʻahā5=Poʻalima6=Poʻaono
+haw	persian	days/stand-alone/abbreviated	0=LP1=P12=P23=P34=P45=P56=P6
+haw	persian	days/stand-alone/narrow	0=S1=M2=T3=W4=T5=F6=S
+haw	persian	days/stand-alone/short	0=LP1=P12=P23=P34=P45=P56=P6
+haw	persian	quarters/format/wide	0=Q11=Q22=Q33=Q4
+haw	persian	quarters/format/abbreviated	0=Q11=Q22=Q33=Q4
+haw	persian	quarters/format/narrow	0=11=22=33=4
+haw	persian	quarters/stand-alone/wide	0=Q11=Q22=Q33=Q4
+haw	persian	quarters/stand-alone/abbreviated	0=Q11=Q22=Q33=Q4
+haw	persian	quarters/stand-alone/narrow	0=11=22=33=4
+haw	persian	eras/format/wide	0=AP
+haw	persian	eras/format/abbreviated	0=AP
+haw	persian	dayPeriods/format/wide	0=AM1=PM
+haw	persian	dayPeriods/format/abbreviated	0=AM1=PM
+haw	persian	dayPeriods/format/narrow	0=AM1=PM
+haw	persian	eras/format/narrow	0=AP
+haw	roc	months/format/wide	0=Ianuali1=Pepeluali2=Malaki3=ʻApelila4=Mei5=Iune6=Iulai7=ʻAukake8=Kepakemapa9=ʻOkakopa10=Nowemapa11=Kekemapa
+haw	roc	months/format/abbreviated	0=Ian.1=Pep.2=Mal.3=ʻAp.4=Mei5=Iun.6=Iul.7=ʻAu.8=Kep.9=ʻOk.10=Now.11=Kek.
+haw	roc	months/format/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=12
+haw	roc	months/stand-alone/wide	0=Ianuali1=Pepeluali2=Malaki3=ʻApelila4=Mei5=Iune6=Iulai7=ʻAukake8=Kepakemapa9=ʻOkakopa10=Nowemapa11=Kekemapa
+haw	roc	months/stand-alone/abbreviated	0=Ian.1=Pep.2=Mal.3=ʻAp.4=Mei5=Iun.6=Iul.7=ʻAu.8=Kep.9=ʻOk.10=Now.11=Kek.
+haw	roc	months/stand-alone/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=12
+haw	roc	days/format/wide	0=Lāpule1=Poʻakahi2=Poʻalua3=Poʻakolu4=Poʻahā5=Poʻalima6=Poʻaono
+haw	roc	days/format/abbreviated	0=LP1=P12=P23=P34=P45=P56=P6
+haw	roc	days/format/narrow	0=S1=M2=T3=W4=T5=F6=S
+haw	roc	days/format/short	0=LP1=P12=P23=P34=P45=P56=P6
+haw	roc	days/stand-alone/wide	0=Lāpule1=Poʻakahi2=Poʻalua3=Poʻakolu4=Poʻahā5=Poʻalima6=Poʻaono
+haw	roc	days/stand-alone/abbreviated	0=LP1=P12=P23=P34=P45=P56=P6
+haw	roc	days/stand-alone/narrow	0=S1=M2=T3=W4=T5=F6=S
+haw	roc	days/stand-alone/short	0=LP1=P12=P23=P34=P45=P56=P6
+haw	roc	quarters/format/wide	0=Q11=Q22=Q33=Q4
+haw	roc	quarters/format/abbreviated	0=Q11=Q22=Q33=Q4
+haw	roc	quarters/format/narrow	0=11=22=33=4
+haw	roc	quarters/stand-alone/wide	0=Q11=Q22=Q33=Q4
+haw	roc	quarters/stand-alone/abbreviated	0=Q11=Q22=Q33=Q4
+haw	roc	quarters/stand-alone/narrow	0=11=22=33=4
+haw	roc	eras/format/wide	0=BROC1=ROC
+haw	roc	eras/format/abbreviated	0=BROC1=ROC
+haw	roc	dayPeriods/format/wide	0=AM1=PM
+haw	roc	dayPeriods/format/abbreviated	0=AM1=PM
+haw	roc	dayPeriods/format/narrow	0=AM1=PM
+haw	roc	eras/format/narrow	0=BROC1=ROC
 he	buddhist	months/format/wide	0=ינואר1=פברואר2=מרץ3=אפריל4=מאי5=יוני6=יולי7=אוגוסט8=ספטמבר9=אוקטובר10=נובמבר11=דצמבר
 he	buddhist	months/format/abbreviated	0=ינו׳1=פבר׳2=מרץ3=אפר׳4=מאי5=יוני6=יולי7=אוג׳8=ספט׳9=אוק׳10=נוב׳11=דצמ׳
 he	buddhist	months/format/narrow	0=11=22=33=44=55=66=77=88=99=1010=1111=12

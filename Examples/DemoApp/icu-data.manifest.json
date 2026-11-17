@@ -10,7 +10,22 @@
         "code"
       ]
     },
+    "dates/patterns": {
+      "keys": {
+        "calendar": [
+          "gregorian"
+        ]
+      },
+      "sources": [
+        "code"
+      ]
+    },
     "names/regions": {
+      "sources": [
+        "code"
+      ]
+    },
+    "numbers": {
       "sources": [
         "code"
       ]

@@ -11,15 +11,23 @@
 // The list of the locales of the data. Every table shares it.
 extern const uint8_t icu4s_locales_v1[];
 
-// The kind names/regions.
+// The tables, one for each kind.
+extern const uint8_t icu4s_names_regions_v1[];   // names/regions
+extern const uint8_t icu4s_dates_names_v1[];   // dates/names
+extern const uint8_t icu4s_numbers_v1[];   // numbers
+extern const uint8_t icu4s_dates_patterns_v1[];   // dates/patterns
+
+// The display names of regions: names/regions.
 typedef struct ICU4S_NAME("ICUDisplayNames") icu4s_display_names { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_display_names;
-extern const uint8_t icu4s_names_regions_v1[];
 static inline icu4s_display_names icu4s_display_names_regions(void) ICU4S_NAME("getter:ICUDisplayNames.regions()") { icu4s_display_names value = { icu4s_names_regions_v1, icu4s_locales_v1 }; return value; }
 
-// The kind dates/names.
+// The names of months, days, quarters and eras: dates/names.
 typedef struct ICU4S_NAME("ICUDateNames") icu4s_date_names { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_date_names;
-extern const uint8_t icu4s_dates_names_v1[];
 static inline icu4s_date_names icu4s_date_names_table(void) ICU4S_NAME("getter:ICUDateNames.table()") { icu4s_date_names value = { icu4s_dates_names_v1, icu4s_locales_v1 }; return value; }
+
+// Date formatting: dates/names, dates/patterns, numbers.
+typedef struct ICU4S_NAME("ICUDateFormat") icu4s_date_format { const uint8_t * _Nonnull names; const uint8_t * _Nonnull patterns; const uint8_t * _Nonnull numbers; const uint8_t * _Nonnull locales; } icu4s_date_format;
+static inline icu4s_date_format icu4s_date_format_tables(void) ICU4S_NAME("getter:ICUDateFormat.tables()") { icu4s_date_format value = { icu4s_dates_names_v1, icu4s_dates_patterns_v1, icu4s_numbers_v1, icu4s_locales_v1 }; return value; }
 
 // The calendars: the values of the key "calendar".
 typedef struct ICU4S_NAME("ICUCalendarIdentifier") icu4s_calendar { const char * _Nonnull identifier; } icu4s_calendar;

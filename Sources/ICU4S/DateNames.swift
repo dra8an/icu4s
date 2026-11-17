@@ -64,51 +64,23 @@ public struct CalendarNames: Sendable {
     }
 
     /// The name of one item: the locale and its parents, then the same for the fallback of the set.
-    func name(_ wanted: Int, _ item: Int) -> String? {
-        var group = wanted
-        for _ in 0..<8 {
-            if let found = table.find(from: start, key: group << 16 | item) {
-                if Recorder.isOn {
-                    Recorder.write("read\tdates/names\t\(table.locales.name(found.locale))\t\(group >> 8)\t\(group & 255)\t\(item)")
-                }
-                return table.string(found.reference)
-            }
-            guard let next = fallback(group) else { return nil }
-            group = next
-        }
-        return nil
+    func name(_ group: Int, _ item: Int) -> String? {
+        CalendarTable(table: table).text(from: start, group: group, item: item, kind: "dates/names")
     }
 
-    /// The items that a set has. Root has every item of every set, or a fallback to a set that has them.
-    func items(_ wanted: Int) -> [Int] {
-        guard let root = table.locales.locale("und".utf8), let range = table.entries(root) else { return [] }
-        var group = wanted
-        for _ in 0..<8 {
-            var entry = table.lowerBound(range, key: group << 16)
-            var result: [Int] = []
-            while entry < range.upperBound, table.key(entry) >> 16 == group {
-                result.append(table.key(entry) & 0xFFFF)
-                entry += 1
-            }
-            if !result.isEmpty { return result }
-            guard let next = fallback(group) else { return [] }
-            group = next
-        }
-        return []
+    /// The items that a set has.
+    func items(_ group: Int) -> [Int] { CalendarTable(table: table).items(group) }
+
+    /// The rule that says which day period an hour is in: 26 letters (see DataBuild/tables.py). nil: the locale has no rule.
+    func dayPeriodRule() -> [UInt8]? {
+        guard let found = table.find(from: start, key: 0) else { return nil }
+        let rule = Array(table.string(found.reference).utf8)
+        return rule.count == 26 ? rule : nil
     }
 
-    /// The set that root names as "the same as this set", by a binary search in the section of the kind.
-    func fallback(_ group: Int) -> Int? {
-        let section = table.section
-        guard section != 0 else { return nil }
-        var low = 0, high = table.bytes.u32(section + 4) - 1
-        while low <= high {
-            let middle = (low + high) / 2
-            let candidate = table.bytes.u16(section + 8 + 4 * middle)
-            if candidate == group { return table.bytes.u16(section + 8 + 4 * middle + 2) }
-            if candidate < group { low = middle + 1 } else { high = middle - 1 }
-        }
-        return nil
+    /// One name by its type (0 months, 1 days, 2 quarters, 3 eras, 4 day periods), for the formatter.
+    func name(type: Int, _ context: ICUNameContext, _ width: ICUNameWidth, item: Int) -> String? {
+        name(calendarCode << 8 | type << 3 | context.rawValue << 2 | width.rawValue, item)
     }
 }
 
@@ -147,13 +119,19 @@ extension ICUDateNames {
     }
 
     func resolve(_ calendar: String, _ locale: String) -> CalendarNames? {
-        let table = TableReader(table: self.table, locales: self.locales, kind: 2, name: "dates/names")
+        CalendarNames(table: TableReader(table: self.table, locales: self.locales, kind: 2, name: "dates/names"), calendar: calendar, locale: locale)
+    }
+}
+
+extension CalendarNames {
+    /// The names of a calendar in a table of the kind dates/names. nil when the table does not have the calendar.
+    init?(table: TableReader, calendar: String, locale: String) {
         let name = calendar.lowercased()
-        guard let code = calendarCodes[name], table.section != 0, table.bytes.u32(table.section) >> code & 1 == 1 else { return nil }
+        guard let code = calendarCodes[name], CalendarTable(table: table).has(calendar: code) else { return nil }
         let place = LocaleStart(table: table, kind: "dates/names", identifier: locale)
         if Recorder.isOn { Recorder.write("key\tdates/names\tcalendar\t\(name)") }
-        return CalendarNames(table: table, start: place.start, calendarCode: code, calendar: name,
-                             requestedLocale: place.requested, locale: place.source, isComplete: place.isComplete)
+        self.init(table: table, start: place.start, calendarCode: code, calendar: name,
+                  requestedLocale: place.requested, locale: place.source, isComplete: place.isComplete)
     }
 }
 
