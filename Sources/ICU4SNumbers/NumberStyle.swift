@@ -43,6 +43,8 @@ struct DecimalFormatProperties: Sendable {
     var minimumIntegerDigits = -1
     var minimumSignificantDigits = -1
     var multiplier = 1
+    /// A power of 10 to multiply by, beside the multiplier (`setMultiplierScale`).
+    var multiplierScale = 0
     /// The text around the number as the setters give it (plain text), and as the pattern gives it (with quotes and signs).
     var negativePrefix: String?
     var negativePrefixPattern: String?
@@ -397,7 +399,7 @@ extension ICUNumberOptions {
             }
         }
         // The multiplier.
-        scalePowerOfTen = properties.magnitudeMultiplier
+        scalePowerOfTen = properties.magnitudeMultiplier + properties.multiplierScale
         scaleFactor = properties.multiplier != 1 ? String(properties.multiplier) : nil
     }
 }

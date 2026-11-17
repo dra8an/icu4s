@@ -1,0 +1,410 @@
+// numfmtst.cpp of ICU4C: the tests that format a number with a NumberFormat or a DecimalFormat.
+// Each test has the name of the ICU4C test; the expected texts are those of the C++ file.
+// What a test does beside formatting (parsing, writing a pattern, the getters) is not here.
+
+import Foundation
+import Testing
+@testable import ICU4S
+@testable import ICU4SNumbers
+import ICU4STestSupport
+
+/// ICU4C's DecimalFormat, for the tests: a locale, the properties, and a currency that is set.
+struct DecimalFormatModel {
+    var locale: String
+    var properties: DecimalFormatProperties
+    var currency: String?
+
+    /// `DecimalFormat(pattern, DecimalFormatSymbols(locale))`.
+    init(_ pattern: String, _ locale: String = "en-US") throws {
+        self.locale = locale
+        properties = try #require(DecimalFormatProperties(pattern: pattern), "\(pattern)")
+    }
+
+    /// A DecimalFormat with no pattern.
+    init(locale: String) {
+        self.locale = locale
+        properties = DecimalFormatProperties()
+    }
+
+    /// `NumberFormat::createInstance(locale, style)`: 0 decimal, 1 percent, 2 scientific, 3 currency, 4 accounting.
+    /// A currency style has the currency of the region of the locale, or the one of the keyword "currency".
+    init(style: Int, _ locale: String, currencyKeyword: String? = nil) {
+        self.locale = locale
+        let made: ICUNumberFormatter
+        if style >= 3 {
+            currency = currencyKeyword ?? full.currencyFormat.localCurrencyCode(inLocaleIdentifier: locale) ?? "XXX"
+            made = full.currencyFormat.formatter(style: style == 3 ? .standard : .accounting, currencyCode: currency!, inLocaleIdentifier: locale)
+        } else {
+            made = full.numberFormat.formatter(style: ICUNumberStyle(rawValue: style)!, inLocaleIdentifier: locale)
+        }
+        properties = made.options.decimalFormat ?? DecimalFormatProperties()
+    }
+
+    /// `applyPattern`: the digits of the pattern count also for money.
+    mutating func applyPattern(_ pattern: String) throws {
+        properties.apply(try #require(NumberPattern(pattern)), ignoreRounding: .never)
+    }
+
+    var formatter: ICUNumberFormatter {
+        var options = ICUNumberOptions()
+        options.decimalFormat = properties
+        return currency.map { full.currencyFormat.resolve($0, options, locale) } ?? full.numberFormat.resolve(options, locale)
+    }
+
+    func format(_ value: Double) -> String { formatter.format(value) }
+    func format(_ value: Int) -> String { formatter.format(value) }
+    func format(decimal: String) -> String { formatter.format(decimal: decimal) ?? "ERROR" }
+}
+
+@Suite struct ICU4CNumberFormatTests {
+    @Test func TestQuotes() throws {
+        #expect(try DecimalFormatModel("a'fo''o'b#").format(123) == "afo'ob123")
+        #expect(try DecimalFormatModel("a''b#").format(123) == "a'b123")
+    }
+
+    @Test func TestPerMill() throws {
+        #expect(try DecimalFormatModel("###.###\u{2030}").format(0.4857) == "485.7\u{2030}")
+    }
+
+    @Test func TestSecondaryGrouping() throws {
+        var format = try DecimalFormatModel("#,##,###")
+        #expect(format.format(123456789) == "12,34,56,789")
+        try format.applyPattern("#,###")
+        format.properties.secondaryGroupingSize = 4
+        #expect(format.format(123456789) == "12,3456,789")
+        #expect(DecimalFormatModel(style: 0, "hi-IN").format(1876543210) == "1,87,65,43,210")
+    }
+
+    @Test func TestExponent() throws {
+        #expect(try DecimalFormatModel("0.###E0").format(1234) == "1.234E3" && DecimalFormatModel("0.###E+0").format(1234) == "1.234E+3")
+    }
+
+    @Test func TestRounding487() {
+        var format = DecimalFormatModel(style: 0, "en-US")
+        for (value, digits, expected) in [(0.00159999, 4, "0.0016"), (0.00995, 4, "0.01"), (12.3995, 3, "12.4"), (12.4999, 0, "12"), (-19.5, 0, "-20")] {
+            format.properties.setMaximumFractionDigits(digits)
+            #expect(format.format(value) == expected)
+        }
+    }
+
+    @Test func TestInt64() throws {
+        var format = try DecimalFormatModel("#.#E0")
+        format.properties.setMaximumFractionDigits(20)
+        for (value, expected) in [(0, "0E0"), (-1, "-1E0"), (1, "1E0"), (2147483647, "2.147483647E9"), (-2147483648, "-2.147483648E9"),
+                                  (Int.max, "9.223372036854775807E18"), (Int.min, "-9.223372036854775808E18")] {
+            #expect(format.format(value) == expected)
+        }
+    }
+
+    @Test func TestPad() throws {
+        func text(_ pattern: String, _ value: Double) throws -> String { try DecimalFormatModel(pattern).format(value) }
+        #expect(try text("*^##.##", 0) == "^^^^0" && text("*^##.##", -1.3) == "^-1.3")
+        #expect(try text("##0.0####E0*_ 'g-m/s^2'", 0) == "0.0E0______ g-m/s^2" && text("##0.0####E0*_ 'g-m/s^2'", 1.0 / 3) == "333.333E-3_ g-m/s^2")
+        #expect(try text("##0.0####*_ 'g-m/s^2'", 0) == "0.0______ g-m/s^2" && text("##0.0####*_ 'g-m/s^2'", 1.0 / 3) == "0.33333__ g-m/s^2")
+        let before = "*x#,###,###,##0.0#;*x(###,###,##0.0#)"
+        for (value, expected) in [(-10, "xxxxxxxxxx(10.0)"), (-1000, "xxxxxxx(1,000.0)"), (-1000000, "xxx(1,000,000.0)"), (-100.37, "xxxxxxxx(100.37)"),
+                                  (-10456.37, "xxxxx(10,456.37)"), (-1120456.37, "xx(1,120,456.37)"), (-112045600.37, "(112,045,600.37)"),
+                                  (-1252045600.37, "(1,252,045,600.37)"), (10, "xxxxxxxxxxxx10.0"), (1000, "xxxxxxxxx1,000.0"), (1000000, "xxxxx1,000,000.0"),
+                                  (100.37, "xxxxxxxxxx100.37"), (10456.37, "xxxxxxx10,456.37"), (1120456.37, "xxxx1,120,456.37"),
+                                  (112045600.37, "xx112,045,600.37"), (10252045600.37, "10,252,045,600.37")] {
+            #expect(try text(before, value) == expected)
+        }
+        let after = "#,###,###,##0.0#*x;(###,###,##0.0#*x)"
+        for (value, expected) in [(-10, "(10.0xxxxxxxxxx)"), (-1000, "(1,000.0xxxxxxx)"), (-1000000, "(1,000,000.0xxx)"), (-100.37, "(100.37xxxxxxxx)"),
+                                  (-10456.37, "(10,456.37xxxxx)"), (-1120456.37, "(1,120,456.37xx)"), (-112045600.37, "(112,045,600.37)"),
+                                  (-1252045600.37, "(1,252,045,600.37)"), (10, "10.0xxxxxxxxxxxx"), (1000, "1,000.0xxxxxxxxx"), (1000000, "1,000,000.0xxxxx"),
+                                  (100.37, "100.37xxxxxxxxxx"), (10456.37, "10,456.37xxxxxxx"), (1120456.37, "1,120,456.37xxxx"),
+                                  (112045600.37, "112,045,600.37xx"), (10252045600.37, "10,252,045,600.37")] {
+            #expect(try text(after, value) == expected)
+        }
+    }
+
+    /// The patterns with padding that are not valid.
+    @Test func TestPatterns2() {
+        #expect(DecimalFormatProperties(pattern: "$*^$#") == nil && DecimalFormatProperties(pattern: "#$*^$") == nil)
+        for (pattern, position, width, pad) in [("*^#", 0, 1, "^"), ("$*^#", 1, 2, "^"), ("#*^", 2, 1, "^"), ("#$*^", 3, 2, "^"),
+                                                ("'pre'#,##0*x'post'", 2, 12, "x"), ("''#0*x", 2, 3, "x"), ("'I''ll'*a###.##", 1, 10, "a")] {
+            let properties = DecimalFormatProperties(pattern: pattern)
+            #expect(properties?.padPosition == position && properties?.formatWidth == width && properties?.padString == pad, "\(pattern)")
+        }
+    }
+
+    @Test func TestCurrencyObject() {
+        // expectCurrency of ICU4C: the currency of a locale is set, and a no-break space counts as a space.
+        func text(_ format: DecimalFormatModel, _ currencyOf: String?) -> String {
+            var changed = format
+            if let currencyOf { changed.currency = full.currencyFormat.localCurrencyCode(inLocaleIdentifier: currencyOf) }
+            return changed.format(1234.56).replacing("\u{A0}", with: " ")
+        }
+        let american = DecimalFormatModel(style: 3, "en-US")
+        #expect(text(american, nil) == "$1,234.56" && text(american, "fr-FR") == "\u{20AC}1,234.56" && text(american, "ja-JP") == "\u{A5}1,235")
+        #expect(text(american, "fr-CH") == "CHF 1,234.56" && text(american, "en-US") == "$1,234.56")
+        let french = DecimalFormatModel(style: 3, "fr-FR")
+        #expect(text(french, nil) == "1\u{202F}234,56 \u{20AC}" && text(french, "ja-JP") == "1\u{202F}235 JPY" && text(french, "fr-CH") == "1\u{202F}234,56 CHF")
+        #expect(text(french, "en-US") == "1\u{202F}234,56 $US" && text(french, "fr-FR") == "1\u{202F}234,56 \u{20AC}")
+    }
+
+    @Test func TestSignificantDigits() {
+        let input: [Double] = [0, 0, 0.1, -0.1, 123, -123, 12345, -12345, 123.45, -123.45, 123.44501, -123.44501, 0.001234, -0.001234,
+                               0.00000000123, -0.00000000123, 0.0000000000000000000123, -0.0000000000000000000123, 1.2, -1.2,
+                               0.0000000012344501, -0.0000000012344501, 123445.01, -123445.01,
+                               12344501000000000000000000000000000.0, -12344501000000000000000000000000000.0]
+        let expected = ["0.00", "0.00", "0.100", "-0.100", "123", "-123", "12345", "-12345", "123.45", "-123.45", "123.45", "-123.45",
+                        "0.001234", "-0.001234", "0.00000000123", "-0.00000000123", "0.0000000000000000000123", "-0.0000000000000000000123",
+                        "1.20", "-1.20", "0.0000000012345", "-0.0000000012345", "123450", "-123450",
+                        "12345000000000000000000000000000000", "-12345000000000000000000000000000000"]
+        var format = DecimalFormatModel(style: 0, "en-US")
+        format.properties.setSignificantDigitsUsed(true)
+        format.properties.setMinimumSignificantDigits(3)
+        format.properties.setMaximumSignificantDigits(5)
+        format.properties.groupingUsed = false
+        for (value, text) in zip(input, expected) { #expect(format.format(value) == text) }
+        // A DecimalFormat with no pattern.
+        var plain = DecimalFormatModel(locale: "en-US")
+        plain.properties.setSignificantDigitsUsed(true)
+        #expect(plain.format(9.87654321) == "9.87654")
+        plain.properties.setMaximumSignificantDigits(3)
+        #expect(plain.format(9.87654321) == "9.88")
+        plain.properties.setSignificantDigitsUsed(true)
+        #expect(plain.format(9.87654321) == "9.88")
+        plain.properties.setMinimumSignificantDigits(2)
+        #expect(plain.format(9) == "9.0")
+        plain.properties.setSignificantDigitsUsed(true)
+        #expect(plain.format(9) == "9.0")
+        plain.properties.setSignificantDigitsUsed(false)
+        #expect(plain.format(9.87654321) == "9.876543" && plain.format(9) == "9")
+        plain.properties.setSignificantDigitsUsed(true)
+        plain.properties.setMinimumSignificantDigits(2)
+        #expect(plain.format(9.87654321) == "9.87654" && plain.format(9) == "9.0")
+        plain.properties.setSignificantDigitsUsed(true)
+        #expect(plain.format(9.87654321) == "9.87654" && plain.format(9) == "9.0")
+    }
+
+    @Test func TestShowZero() {
+        var format = DecimalFormatModel(style: 0, "en-US")
+        format.properties.setSignificantDigitsUsed(true)
+        format.properties.setMaximumSignificantDigits(3)
+        #expect(format.format(0.0) == "0")
+    }
+
+    @Test func TestNonpositiveMultiplier() throws {
+        var format = try DecimalFormatModel("0")
+        // A multiplier of 0 is the multiplier 1.
+        format.properties.setMultiplier(0)
+        #expect(format.properties.multiplier == 1 && format.properties.magnitudeMultiplier == 0)
+        format.properties.setMultiplier(-1)
+        #expect(format.properties.multiplier == -1)
+        for (value, expected) in [(Int.min, "9223372036854775808"), (Int.min + 1, "9223372036854775807"), (-123, "123"), (123, "-123"),
+                                  (Int.max - 1, "-9223372036854775806"), (Int.max, "-9223372036854775807")] {
+            #expect(format.format(value) == expected)
+        }
+        format.properties.setMultiplier(-2)
+        for (value, expected) in [(-(Int.min / 2) - 1, "-9223372036854775806"), (-(Int.min / 2), "-9223372036854775808"), (-(Int.min / 2) + 1, "-9223372036854775810")] {
+            #expect(format.format(value) == expected)
+        }
+        format.properties.setMultiplier(-7)
+        for (value, expected) in [(-(Int.max / 7) - 1, "9223372036854775814"), (-(Int.max / 7), "9223372036854775807"), (-(Int.max / 7) + 1, "9223372036854775800")] {
+            #expect(format.format(value) == expected)
+        }
+    }
+
+    @Test func TestMultiplierWithScale() throws {
+        var format = try DecimalFormatModel("0", "en")
+        format.properties.setMultiplier(5)
+        format.properties.multiplierScale = -1
+        #expect(format.format(100) == "50")
+    }
+
+    @Test func Test10419RoundingWith0FractionDigits() {
+        var format = DecimalFormatModel(style: 0, "en-US")
+        for (mode, value, expected) in [(ICURoundingMode.ceiling, 1.488, "2"), (.down, 1.588, "1"), (.floor, 1.888, "1"), (.halfDown, 1.5, "1"),
+                                        (.halfEven, 2.5, "2"), (.halfUp, 2.5, "3"), (.up, 1.5, "2")] {
+            format.properties.roundingMode = mode
+            format.properties.setMaximumFractionDigits(0)
+            #expect(format.format(value) == expected)
+        }
+    }
+
+    @Test func TestRoundingScientific10542() throws {
+        var format = try DecimalFormatModel("0.00E0")
+        let modes: [ICURoundingMode] = [.ceiling, .down, .floor, .halfDown, .halfEven, .halfUp, .up]
+        func verify(_ values: [Double], _ expected: [String]) {
+            for (row, mode) in modes.enumerated() {
+                format.properties.roundingMode = mode
+                for (column, value) in values.enumerated() {
+                    #expect(format.format(value) == expected[row * values.count + column], "\(mode) \(value)")
+                }
+            }
+        }
+        verify([-0.003006, -0.003005, -0.003004, 0.003014, 0.003015, 0.003016], [
+            "-3.00E-3", "-3.00E-3", "-3.00E-3", "3.02E-3", "3.02E-3", "3.02E-3",
+            "-3.00E-3", "-3.00E-3", "-3.00E-3", "3.01E-3", "3.01E-3", "3.01E-3",
+            "-3.01E-3", "-3.01E-3", "-3.01E-3", "3.01E-3", "3.01E-3", "3.01E-3",
+            "-3.01E-3", "-3.00E-3", "-3.00E-3", "3.01E-3", "3.01E-3", "3.02E-3",
+            "-3.01E-3", "-3.00E-3", "-3.00E-3", "3.01E-3", "3.02E-3", "3.02E-3",
+            "-3.01E-3", "-3.01E-3", "-3.00E-3", "3.01E-3", "3.02E-3", "3.02E-3",
+            "-3.01E-3", "-3.01E-3", "-3.01E-3", "3.02E-3", "3.02E-3", "3.02E-3"])
+        verify([-3006.0, -3005, -3004, 3014, 3015, 3016], [
+            "-3.00E3", "-3.00E3", "-3.00E3", "3.02E3", "3.02E3", "3.02E3",
+            "-3.00E3", "-3.00E3", "-3.00E3", "3.01E3", "3.01E3", "3.01E3",
+            "-3.01E3", "-3.01E3", "-3.01E3", "3.01E3", "3.01E3", "3.01E3",
+            "-3.01E3", "-3.00E3", "-3.00E3", "3.01E3", "3.01E3", "3.02E3",
+            "-3.01E3", "-3.00E3", "-3.00E3", "3.01E3", "3.02E3", "3.02E3",
+            "-3.01E3", "-3.01E3", "-3.00E3", "3.01E3", "3.02E3", "3.02E3",
+            "-3.01E3", "-3.01E3", "-3.01E3", "3.02E3", "3.02E3", "3.02E3"])
+        verify([1e25, 1e25 + 1e15, 1e25 - 1e15], [
+            "1.00E25", "1.01E25", "1.00E25",
+            "1.00E25", "1.00E25", "9.99E24",
+            "1.00E25", "1.00E25", "9.99E24",
+            "1.00E25", "1.00E25", "1.00E25",
+            "1.00E25", "1.00E25", "1.00E25",
+            "1.00E25", "1.00E25", "1.00E25",
+            "1.00E25", "1.01E25", "1.00E25"])
+        verify([-1e25, -1e25 + 1e15, -1e25 - 1e15], [
+            "-1.00E25", "-9.99E24", "-1.00E25",
+            "-1.00E25", "-9.99E24", "-1.00E25",
+            "-1.00E25", "-1.00E25", "-1.01E25",
+            "-1.00E25", "-1.00E25", "-1.00E25",
+            "-1.00E25", "-1.00E25", "-1.00E25",
+            "-1.00E25", "-1.00E25", "-1.00E25",
+            "-1.00E25", "-1.00E25", "-1.01E25"])
+        verify([1e-25, 1e-25 + 1e-35, 1e-25 - 1e-35], [
+            "1.00E-25", "1.01E-25", "1.00E-25",
+            "1.00E-25", "1.00E-25", "9.99E-26",
+            "1.00E-25", "1.00E-25", "9.99E-26",
+            "1.00E-25", "1.00E-25", "1.00E-25",
+            "1.00E-25", "1.00E-25", "1.00E-25",
+            "1.00E-25", "1.00E-25", "1.00E-25",
+            "1.00E-25", "1.01E-25", "1.00E-25"])
+        verify([-1e-25, -1e-25 + 1e-35, -1e-25 - 1e-35], [
+            "-1.00E-25", "-9.99E-26", "-1.00E-25",
+            "-1.00E-25", "-9.99E-26", "-1.00E-25",
+            "-1.00E-25", "-1.00E-25", "-1.01E-25",
+            "-1.00E-25", "-1.00E-25", "-1.00E-25",
+            "-1.00E-25", "-1.00E-25", "-1.00E-25",
+            "-1.00E-25", "-1.00E-25", "-1.00E-25",
+            "-1.00E-25", "-1.00E-25", "-1.01E-25"])
+    }
+
+    @Test func TestZeroScientific10547() throws {
+        #expect(try DecimalFormatModel("0.00E0").format(-0.0) == "-0.00E0")
+    }
+
+    @Test func TestAccountingCurrency() {
+        for (locale, value, expected) in [("en-US", 1234.5, "$1,234.50"), ("en-US", -1234.5, "($1,234.50)"), ("en-US", 0, "$0.00"), ("en-US", -0.2, "($0.20)"),
+                                          ("ja-JP", 10000, "\u{FFE5}10,000"), ("ja-JP", -1000.5, "(\u{FFE5}1,000)"),
+                                          ("de-DE", -23456.7, "-23.456,70\u{A0}\u{20AC}"), ("en-ID", 0, "Rp\u{A0}0"), ("en-ID", -0.2, "(Rp\u{A0}0)"),
+                                          ("sh-ME", 0, "0,00\u{A0}\u{20AC}"), ("sh-ME", -0.2, "(0,20\u{A0}\u{20AC})")] {
+            #expect(DecimalFormatModel(style: 4, locale).format(value) == expected, "\(locale) \(value)")
+        }
+    }
+
+    @Test func TestCurrencyUsage() {
+        let agent = 123.567
+        // The Icelandic krona has no digits after the decimal point, for cash as well.
+        var krona = DecimalFormatModel(style: 3, "en-US", currencyKeyword: "ISK")
+        #expect(krona.format(agent) == "ISK\u{A0}124")
+        krona.properties.currencyCash = true
+        #expect(krona.format(agent) == "ISK\u{A0}124")
+        // The Canadian dollar in cash is rounded to 0.05.
+        var dollar = DecimalFormatModel(style: 3, "en-US", currencyKeyword: "CAD")
+        #expect(dollar.format(agent) == "CA$123.57")
+        dollar.properties.currencyCash = true
+        #expect(dollar.format(agent) == "CA$123.55")
+        dollar.properties.currencyCash = false
+        #expect(dollar.format(agent) == "CA$123.57")
+        dollar.currency = "PKR"
+        #expect(dollar.format(agent) == "PKR\u{A0}123.57")
+    }
+
+    @Test func Test10727_RoundingZero() {
+        var quantity = DecimalQuantity(-0.0)
+        #expect(quantity.isNegative)
+        quantity.round(toMagnitude: 0, .halfEven)
+        #expect(quantity.isNegative)
+    }
+
+    @Test func TestSignAlwaysShown() throws {
+        var format = try DecimalFormatModel("0")
+        format.properties.signAlwaysShown = true
+        #expect(format.format(1234) == "+1234")
+    }
+
+    @Test func TestMinimumGroupingDigits() throws {
+        var format = try DecimalFormatModel("#,##0")
+        #expect(format.properties.minimumGroupingDigits == -1)
+        format.properties.minimumGroupingDigits = 2
+        #expect(format.format(1234) == "1234" && format.format(12345) == "12,345")
+        // -2: the rule of the locale; -3: that rule, but at least 2 digits.
+        for (locale, minimum, value, expected) in [("en-US", 1, 1000, "1,000"), ("en-US", 1, 10000, "10,000"), ("en-US", -2, 1000, "1,000"),
+                                                   ("en-US", -2, 10000, "10,000"), ("en-US", -3, 1000, "1000"), ("en-US", -3, 10000, "10,000"),
+                                                   ("es", 1, 1000, "1.000"), ("es", 1, 10000, "10.000"), ("es", -2, 1000, "1000"),
+                                                   ("es", -2, 10000, "10.000"), ("es", -3, 1000, "1000"), ("es", -3, 10000, "10.000")] {
+            var one = try DecimalFormatModel("#,##0", locale)
+            one.properties.minimumGroupingDigits = minimum
+            #expect(one.format(value) == expected, "\(locale) \(minimum) \(value)")
+        }
+    }
+
+    @Test func Test13055_PercentageRounding() {
+        var format = DecimalFormatModel(style: 1, "en-US")
+        format.properties.setMaximumFractionDigits(0)
+        format.properties.roundingMode = .halfEven
+        #expect(format.format(2.155) == "216%")
+    }
+
+    @Test func Test11025_CurrencyPadding() throws {
+        var format = try DecimalFormatModel("\u{A4}\u{A4} **####0.00", "fr-FR")
+        format.currency = full.currencyFormat.localCurrencyCode(inLocaleIdentifier: "fr-FR")
+        #expect(format.format(433.0) == "EUR *433,00")
+    }
+
+    @Test func Test20358_GroupingInPattern() {
+        var format = DecimalFormatModel(style: 0, "en")
+        #expect(format.properties.groupingUsed && format.format(54321) == "54,321")
+        format.properties.groupingUsed = false
+        #expect(format.format(54321) == "54321")
+        format.properties.groupingUsed = true
+        #expect(format.format(54321) == "54,321")
+    }
+
+    @Test func Test20425_IntegerIncrement() throws {
+        var format = try DecimalFormatModel("##00")
+        format.properties.roundingIncrement = 1
+        #expect(format.format(1235.5) == "1236")
+    }
+
+    @Test func Test20425_FractionWithIntegerIncrement() throws {
+        var format = try DecimalFormatModel("0.0")
+        format.properties.roundingIncrement = 1
+        #expect(format.format(8.6) == "9.0")
+    }
+
+    @Test func Test10997_FormatCurrency() {
+        var format = DecimalFormatModel(style: 3, "en-US")
+        format.properties.setMinimumFractionDigits(4)
+        format.properties.setMaximumFractionDigits(4)
+        #expect(format.format(123.45) == "$123.4500")
+        // An amount in another currency.
+        format.currency = "EUR"
+        #expect(format.format(123.45) == "\u{20AC}123.4500")
+    }
+
+    @Test func Test21556_CurrencyAsDecimal() throws {
+        var format = try DecimalFormatModel("a0\u{A4}00b")
+        format.currency = "EUR"
+        #expect(format.format(3.141) == "a3\u{20AC}14b")
+        var british = DecimalFormatModel(style: 3, "en-GB")
+        try british.applyPattern("a0\u{A4}00b")
+        #expect(british.format(3.141) == "a3\u{A3}14b")
+    }
+
+    /// A DecimalFormat for a locale writes these numbers as the number formatter does.
+    @Test func TestFastFormatInt32() {
+        let format = DecimalFormatModel(style: 0, "en"), formatter = full.numberFormat.formatter(inLocaleIdentifier: "en")
+        let numbers: [Double] = [0.0, -0.0, .nan, .infinity, 0.1, 1.0, 1.1, 2.0, 3.0, 9.0, 10.0, 99.0, 100.0, 999.0, 1000.0, 9999.0, 10000.0, 99999.0,
+                                 100000.0, 999999.0, 1000000.0, Double(Int32.max) - 1, Double(Int32.max), Double(Int32.max) + 1,
+                                 Double(Int32.min) - 1, Double(Int32.min), Double(Int32.min) + 1]
+        for number in numbers { #expect(format.format(number) == formatter.format(number), "\(number)") }
+    }
+}
