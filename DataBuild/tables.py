@@ -34,7 +34,8 @@ A table (one symbol for each kind, for example icu4s_dates_names_v1):
     0       4     magic "I4SK"
     4       2     format version (3)
     6       2     kind code (1 = names/regions, 2 = dates/names, 3 = numbers, 4 = dates/patterns, 5 = zones/rules,
-                  6 = zones/names, 7 = plurals, 8 = numbers/compact, 9 = currencies, 10 = units)
+                  6 = zones/names, 7 = plurals, 8 = numbers/compact, 9 = currencies, 10 = units,
+                  11 = units/conversion)
     8       4     length of the table in bytes
     12      4     stamp of the list of locales that the table belongs to
     16      4     number of locales that have entries in this table
@@ -128,6 +129,7 @@ numbers/compact: see DataBuild/kind_compact.py. No section.
 
 currencies: see DataBuild/kind_currencies.py. No section.
 units: see DataBuild/kind_units.py. No section.
+units/conversion: see DataBuild/kind_unit_conversion.py. No section.
 
 zones/rules: see DataBuild/kind_zone_rules.py. The values are bytes, not text. The section is the list of
     strings (as in dates/patterns, with nothing before it): the identifiers of the zones.
@@ -163,9 +165,9 @@ HEADER = 64
 NO_PARENT = 0xFFFF
 
 KIND_CODES = {"names/regions": 1, "dates/names": 2, "numbers": 3, "dates/patterns": 4, "zones/rules": 5, "zones/names": 6, "plurals": 7,
-              "numbers/compact": 8, "currencies": 9, "units": 10}
+              "numbers/compact": 8, "currencies": 9, "units": 10, "units/conversion": 11}
 KIND_NAMES = {code: name for name, code in KIND_CODES.items()}
-KEY_SIZES = {"names/regions": 2, "dates/names": 4, "numbers": 4, "dates/patterns": 4, "zones/rules": 4, "zones/names": 4, "plurals": 2, "numbers/compact": 4, "currencies": 4, "units": 4}
+KEY_SIZES = {"names/regions": 2, "dates/names": 4, "numbers": 4, "dates/patterns": 4, "zones/rules": 4, "zones/names": 4, "plurals": 2, "numbers/compact": 4, "currencies": 4, "units": 4, "units/conversion": 4}
 # The kinds that a cut can limit to some currencies.
 CURRENCY_KINDS = {"currencies"}
 # The kinds that a cut can limit to some units of measure.
@@ -189,6 +191,15 @@ def unit_number(name):
     for byte in name.encode("utf-8"):
         value = ((value ^ byte) * 0x01000193) & 0xFFFFFFFF
     return 64 + ((value ^ (value >> 16)) & 0xFFFF) % 65472
+
+
+def name_number(name):
+    """A number of 24 bits for a name (FNV-1a over the bytes, folded). The data build stops if 2 names of one
+    group get one number."""
+    value = 0x811C9DC5
+    for byte in name.encode("utf-8"):
+        value = ((value ^ byte) * 0x01000193) & 0xFFFFFFFF
+    return (value ^ (value >> 24)) & 0xFFFFFF
 
 
 def unit_key(unit, width, form=0, case=0, gender=0):
