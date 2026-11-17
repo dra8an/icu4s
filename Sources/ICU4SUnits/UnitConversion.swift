@@ -310,6 +310,11 @@ struct UnitsConverter: Sendable {
         }
     }
 
+    /// The conversion as one factor and one number to add (getConversionInfo of ICU4C).
+    var info: (rate: Double, offset: Double, reciprocal: Bool) {
+        (factorNumerator / factorDenominator, sourceOffset * (factorNumerator / factorDenominator) - targetOffset, reciprocal)
+    }
+
     /// 1: the first unit is larger; -1: smaller; 0: the same. nil for units that cannot be compared.
     static func compare(_ first: MeasureUnit, _ second: MeasureUnit, _ data: ConversionData) -> Int? {
         guard data.convertibility(first, second) == .convertible else { return nil }

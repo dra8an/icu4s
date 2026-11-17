@@ -265,7 +265,7 @@ extension MeasureUnit {
             }
             // A number: "100", "1e6".
             let end = source[start...].firstIndex(of: 45) ?? source.count
-            guard end > start, source[start..<end].allSatisfy({ ($0 >= 48 && $0 <= 57) || $0 == 101 || $0 == 46 }),
+            guard end > start, source[start..<end].allSatisfy({ ($0 >= 48 && $0 <= 57) || $0 == 101 || $0 == 69 || $0 == 46 }),
                   let value = Double(String(decoding: source[start..<end], as: UTF8.self)), value >= 1, value <= 9.2e18,
                   abs(value - Double(UInt64(value))) <= 1e-9 else { return nil }
             index = end

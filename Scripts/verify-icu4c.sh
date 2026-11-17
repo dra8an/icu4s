@@ -313,6 +313,9 @@ python3 -I -B Verification/numbertest_api_cases.py $ICU_DATA/../test/intltest/nu
 python3 -I -B Verification/numbertest_skeleton_lists.py $ICU_DATA/../test/intltest/numbertest_skeletons.cpp > Tests/Golden/numbertest-skeletons.tsv
 # CLDR's test data for the conversion of units, which ICU4C's units_test.cpp reads.
 cp $ICU_DATA/../test/testdata/cldr/units/unitsTest.txt Tests/Golden/cldr-unitsTest.txt
+cp $ICU_DATA/../test/testdata/cldr/units/unitPreferencesTest.txt Tests/Golden/cldr-unitPreferencesTest.txt
+# The cases of 4 tests of ICU4C's units test (intltest/units_test.cpp), for their port.
+python3 -I -B Verification/units_test_cases.py $ICU_DATA/../test/intltest/units_test.cpp > Tests/Golden/units-test-cases.tsv
 # The unit identifiers of ICU4C's MeasureFormat test (intltest/measfmttest.cpp), for its port.
 python3 -I -B Verification/measfmttest_identifiers.py $ICU_DATA/../test/intltest/measfmttest.cpp > Tests/Golden/measfmttest-identifiers.tsv
 # The data file of ICU4C's number permutation test, for its port.

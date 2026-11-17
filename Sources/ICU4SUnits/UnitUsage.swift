@@ -116,13 +116,31 @@ struct MixedUnitPatterns: Sendable {
 /// The units that a number can be written in, for a usage in a region (UnitsRouter of ICU4C).
 struct UnitsRouter: Sendable {
     struct Route: Sendable {
+        var unit: MeasureUnit
         var converter: ComplexUnitsConverter
         var limit: Double
+        /// A number skeleton with the precision for the unit; empty for none.
+        var skeleton: String
+        // For a formatter: the precision, and the patterns of the unit.
         var precision: ICUNumberPrecision?
         var patterns: [String?]?
         var mixed: MixedUnitPatterns?
     }
     var routes: [Route] = []
+
+    init() {}
+
+    /// The units for a unit, a usage and a region. nil when the data has no preferences for the quantity of the unit,
+    /// or a unit of the preferences cannot be converted to.
+    init?(input: MeasureUnit, usage: String, region: String, _ data: ConversionData) {
+        guard let base = data.baseUnit(input), let category = data.quantity(of: base),
+              let preferences = data.preferences(category: category, usage: usage, region: region) else { return nil }
+        for preference in preferences {
+            guard let target = data.unit(preference.unit), let converter = ComplexUnitsConverter(input: input, output: target, data) else { return nil }
+            routes.append(Route(unit: target, converter: converter, limit: preference.limit, skeleton: preference.skeleton))
+        }
+        if routes.isEmpty { return nil }
+    }
 
     /// The route for a number: the first unit whose least number it reaches, or else the last unit.
     func route(_ quantity: Double) -> Route {
@@ -167,22 +185,19 @@ func convertedUnitFormatter(_ unit: String?, usage given: String?, _ given2: ICU
 
     if let usage = options.usage {
         // The units that the region prefers for the usage, for the quantity of the unit.
-        var router = UnitsRouter()
-        if let base = data.baseUnit(parsed), let category = data.quantity(of: base),
-           let preferences = data.preferences(category: category, usage: usage, region: unitData.region(ofLocaleIdentifier: locale)) {
-            for preference in preferences {
-                guard let target = data.unit(preference.unit), let converter = ComplexUnitsConverter(input: parsed, output: target, data),
-                      let found = patterns(target) else {
-                    router.routes = []
-                    break
-                }
-                // The precision of the unit: of the data, or else a whole number, with 2 digits for a number below 10.
-                var precision: ICUNumberPrecision?
-                if options.precision == nil {
-                    precision = preference.skeleton.isEmpty ? nil : ICUNumberOptions(skeleton: preference.skeleton)?.precision
-                    precision = precision ?? .fractionAndSignificant(minFraction: 0, maxFraction: 0, minSignificant: 1, maxSignificant: 2, relaxed: true, retainTrailingZeros: false)
-                }
-                router.routes.append(UnitsRouter.Route(converter: converter, limit: preference.limit, precision: precision, patterns: found.plain, mixed: found.mixed))
+        var router = UnitsRouter(input: parsed, usage: usage, region: unitData.region(ofLocaleIdentifier: locale), data) ?? UnitsRouter()
+        for index in router.routes.indices {
+            guard let found = patterns(router.routes[index].unit) else {
+                router.routes = []
+                break
+            }
+            router.routes[index].patterns = found.plain
+            router.routes[index].mixed = found.mixed
+            // The precision of the unit: of the data, or else a whole number, with 2 digits for a number below 10.
+            if options.precision == nil {
+                let skeleton = router.routes[index].skeleton
+                router.routes[index].precision = (skeleton.isEmpty ? nil : ICUNumberOptions(skeleton: skeleton)?.precision)
+                    ?? .fractionAndSignificant(minFraction: 0, maxFraction: 0, minSignificant: 1, maxSignificant: 2, relaxed: true, retainTrailingZeros: false)
             }
         }
         guard !router.routes.isEmpty else {

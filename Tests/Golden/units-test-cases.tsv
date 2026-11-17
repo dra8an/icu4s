@@ -1,0 +1,179 @@
+convertibility	meter	foot	CONVERTIBLE
+convertibility	kilometer	foot	CONVERTIBLE
+convertibility	hectare	square-foot	CONVERTIBLE
+convertibility	kilometer-per-second	second-per-meter	RECIPROCAL
+convertibility	square-meter	square-foot	CONVERTIBLE
+convertibility	kilometer-per-second	foot-per-second	CONVERTIBLE
+convertibility	square-hectare	pow4-foot	CONVERTIBLE
+convertibility	square-kilometer-per-second	second-per-square-meter	RECIPROCAL
+convertibility	cubic-kilometer-per-second-meter	second-per-square-meter	RECIPROCAL
+convertibility	square-meter-per-square-hour	hectare-per-square-second	CONVERTIBLE
+convertibility	hertz	revolution-per-second	CONVERTIBLE
+convertibility	millimeter	meter	CONVERTIBLE
+convertibility	yard	meter	CONVERTIBLE
+convertibility	ounce-troy	kilogram	CONVERTIBLE
+convertibility	percent	part	CONVERTIBLE
+convertibility	ofhg	kilogram-per-square-meter-square-second	CONVERTIBLE
+convertibility	second-per-meter	meter-per-second	RECIPROCAL
+convertibility	mile-per-hour	meter-per-second	CONVERTIBLE
+convertibility	knot	meter-per-second	CONVERTIBLE
+convertibility	beaufort	meter-per-second	CONVERTIBLE
+constant	meter-per-1000	1000
+constant	liter-per-1000-kiloliter	1000
+constant	meter-per-100-kilometer	100
+constant	liter-per-kilometer	0
+constant	second-per-1000-minute	1000
+constant	gram-per-1000-kilogram	1000
+constant	meter-per-100	100
+constant	part-per-1	1
+constant	part-per-2	2
+constant	part-per-3	3
+constant	part-per-4	4
+constant	part-per-5	5
+constant	part-per-6	6
+constant	part-per-7	7
+constant	part-per-8	8
+constant	part-per-9	9
+constant	part-per-10	10
+constant	part-per-100	100
+constant	part-per-1000	1000
+constant	part-per-10000	10000
+constant	part-per-100000	100000
+constant	part-per-1000000	1000000
+constant	part-per-10000000	10000000
+constant	part-per-100000000	100000000
+constant	part-per-1000000000	1000000000
+constant	part-per-10000000000	10000000000
+constant	part-per-100000000000	100000000000
+constant	part-per-1000000000000	1000000000000
+constant	part-per-10000000000000	10000000000000
+constant	part-per-100000000000000	100000000000000
+constant	part-per-1000000000000000	1000000000000000
+constant	part-per-10000000000000000	10000000000000000
+constant	part-per-100000000000000000	100000000000000000
+constant	part-per-1000000000000000000	1000000000000000000
+constant	part-per-1e3-kilometer	1000
+constant	part-per-1e1	10
+constant	part-per-1E1	10
+constant	part-per-1e2	100
+constant	part-per-1E2	100
+constant	part-per-1e3	1000
+constant	part-per-1E3	1000
+constant	part-per-1e4	10000
+constant	part-per-1E4	10000
+constant	part-per-1e5	100000
+constant	part-per-1E5	100000
+constant	part-per-1e6	1000000
+constant	part-per-1E6	1000000
+constant	part-per-1e9	1000000000
+constant	part-per-1E9	1000000000
+constant	part-per-1e10	10000000000
+constant	part-per-1E10	10000000000
+constant	part-per-1e18	1000000000000000000
+constant	part-per-1E18	1000000000000000000
+constant	liter-per-12345-kilometer	12345
+constant	per-1000-kilometer	1000
+constant	liter-per-1000-kiloliter	1000
+constant	meter	0
+constant	meter-per-second	0
+constant	meter-per-square-second	0
+identifier	meter-per-1000	meter-per-1000
+identifier	meter-per-1000-kilometer	meter-per-1000-kilometer
+identifier	meter-per-1000000	meter-per-1e6
+identifier	meter-per-1000000-kilometer	meter-per-1e6-kilometer
+identifier	meter-per-1000000000	meter-per-1e9
+identifier	meter-per-1000000000-kilometer	meter-per-1e9-kilometer
+identifier	meter-per-1000000000000	meter-per-1e12
+identifier	meter-per-1000000000000-kilometer	meter-per-1e12-kilometer
+identifier	meter-per-1000000000000000	meter-per-1e15
+identifier	meter-per-1e15-kilometer	meter-per-1e15-kilometer
+identifier	meter-per-1000000000000000000	meter-per-1e18
+identifier	meter-per-1e18-kilometer	meter-per-1e18-kilometer
+identifier	per-100-kilometer	per-100-kilometer
+identifier	per-1000-kilometer	per-1000-kilometer
+identifier	per-1000000-kilometer	per-1e6-kilometer
+identifier	meter-per-1000000000000001	meter-per-1000000000000001
+identifier	meter-per-1000000000000001-kilometer	meter-per-1000000000000001-kilometer
+converter	gram	kilogram	1.0	0.001
+converter	milligram	kilogram	1.0	1e-06
+converter	microgram	kilogram	1.0	1e-09
+converter	megagram	gram	1.0	1000000.0
+converter	megagram	kilogram	1.0	1000.0
+converter	gigabyte	byte	1.0	1000000000.0
+converter	megawatt	watt	1.0	1000000.0
+converter	megawatt	kilowatt	1.0	1000.0
+converter	kilobyte	byte	1.0	1000.0
+converter	kibibyte	byte	1.0	1024.0
+converter	mebibyte	byte	1.0	1048576.0
+converter	gibibyte	kibibyte	1.0	1048576.0
+converter	pebibyte	tebibyte	4.0	4096.0
+converter	zebibyte	pebibyte	0.0625	65536.0
+converter	yobibyte	exbibyte	1.0	1048576.0
+converter	gram	kilogram	1.0	0.001
+converter	pound	kilogram	1.0	0.453592
+converter	pound	kilogram	2.0	0.907185
+converter	ounce	pound	16.0	1.0
+converter	ounce	kilogram	16.0	0.453592
+converter	ton	pound	1.0	2000.0
+converter	stone	pound	1.0	14.0
+converter	stone	kilogram	1.0	6.35029
+converter	mile-per-hour	meter-per-second	1.0	0.44704
+converter	knot	meter-per-second	1.0	0.514444
+converter	beaufort	meter-per-second	1.0	0.95
+converter	beaufort	meter-per-second	4.0	6.75
+converter	beaufort	meter-per-second	7.0	15.55
+converter	beaufort	meter-per-second	10.0	26.5
+converter	beaufort	meter-per-second	13.0	39.15
+converter	beaufort	mile-per-hour	1.0	2.12509
+converter	beaufort	mile-per-hour	4.0	15.099319971367215
+converter	beaufort	mile-per-hour	7.0	34.784359341445956
+converter	beaufort	mile-per-hour	10.0	59.2788
+converter	beaufort	mile-per-hour	13.0	87.5761
+converter	celsius	fahrenheit	0.0	32.0
+converter	celsius	fahrenheit	10.0	50.0
+converter	celsius	fahrenheit	1000.0	1832.0
+converter	fahrenheit	celsius	32.0	0.0
+converter	fahrenheit	celsius	89.6	32.0
+converter	fahrenheit	fahrenheit	1000.0	1000.0
+converter	kelvin	fahrenheit	0.0	-459.67
+converter	kelvin	fahrenheit	300.0	80.33
+converter	kelvin	celsius	0.0	-273.15
+converter	kelvin	celsius	300.0	26.85
+converter	square-meter	square-yard	10.0	11.9599
+converter	hectare	square-yard	1.0	11959.9
+converter	square-mile	square-foot	0.0001	2787.84
+converter	hectare	square-yard	1.0	11959.9
+converter	hectare	square-meter	1.0	10000.0
+converter	hectare	square-meter	0.0	0.0
+converter	square-mile	square-foot	0.0001	2787.84
+converter	square-yard	square-foot	10.0	90.0
+converter	square-yard	square-foot	0.0	0.0
+converter	square-yard	square-foot	1e-06	9e-06
+converter	square-mile	square-foot	0.0	0.0
+converter	cubic-meter-per-meter	mile-per-gallon	2.1383143939394e-06	1.1
+converter	cubic-meter-per-meter	mile-per-gallon	2.6134953703704e-06	0.9
+converter	liter-per-100-kilometer	mile-per-gallon	6.6	35.6386
+converter	liter-per-100-kilometer	mile-per-gallon	0.0	inf
+converter	mile-per-gallon	liter-per-100-kilometer	0.0	inf
+converter	mile-per-gallon	liter-per-100-kilometer	inf	0.0
+converter	foodcalorie	kilocalorie	1.0	1.0
+converter	dot-per-centimeter	pixel-per-centimeter	1.0	1.0
+converter	dot-per-inch	pixel-per-inch	1.0	1.0
+converter	dot	pixel	1.0	1.0
+converter	meter-per-10	foot	1.0	0.328084
+converter	meter	foot-per-10	1.0	32.8084
+converter	meter	foot-per-100	1.0	328.084
+converter	part	part-per-1000	1.0	1000.0
+converter	part	part-per-10000	1.0	10000.0
+converter	part	part-per-100000	1.0	100000.0
+converter	part	part-per-1000000	1.0	1000000.0
+converter	part-per-10	part	1.0	0.1
+converter	part-per-100	part	1.0	0.01
+converter	part-per-1000	part	1.0	0.001
+converter	part-per-10000	part	1.0	0.0001
+converter	part-per-100000	part	1.0	1e-05
+converter	part-per-1000000	part	1.0	1e-06
+converter	mile-per-hour	meter-per-second	1.0	0.44704
+converter	mile-per-100-hour	meter-per-100-second	1.0	0.44704
+converter	mile-per-hour	meter-per-100-second	1.0	44.704
+converter	mile-per-100-hour	meter-per-second	1.0	0.0044704
