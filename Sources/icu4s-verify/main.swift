@@ -129,6 +129,46 @@ case "numbers":
         }
         print(out, terminator: "")
     }
+case "patterns":
+    // icu4s-verify patterns <items file> <numbers file>     standard input: one locale on each line
+    // An item: a number pattern, "style:decimal" (or percent, scientific), "style:currency:EUR" (or accounting),
+    // "currency:EUR:<pattern>". The output is as that of "numbers".
+    let items = try! String(contentsOfFile: arguments[1], encoding: .utf8).split(separator: "\n").map(String.init)
+    let numbers = try! String(contentsOfFile: arguments[2], encoding: .utf8).split(separator: "\n").map(String.init)
+    while let locale = readLine() {
+        var out = ""
+        for item in items {
+            let formatter: ICUNumberFormatter?
+            if item.hasPrefix("style:") {
+                let parts = item.split(separator: ":").map(String.init)
+                switch parts[1] {
+                case "decimal": formatter = data.numberFormat.formatter(style: .decimal, inLocaleIdentifier: locale)
+                case "percent": formatter = data.numberFormat.formatter(style: .percent, inLocaleIdentifier: locale)
+                case "scientific": formatter = data.numberFormat.formatter(style: .scientific, inLocaleIdentifier: locale)
+                case "currency": formatter = data.currencyFormat.formatter(style: .standard, currencyCode: parts[2], inLocaleIdentifier: locale)
+                default: formatter = data.currencyFormat.formatter(style: .accounting, currencyCode: parts[2], inLocaleIdentifier: locale)
+                }
+            } else if item.hasPrefix("currency:") {
+                let code = String(item.dropFirst(9).prefix(3))
+                formatter = data.currencyFormat.formatter(pattern: String(item.dropFirst(13)), currencyCode: code, inLocaleIdentifier: locale)
+            } else {
+                formatter = data.numberFormat.formatter(pattern: item, inLocaleIdentifier: locale)
+            }
+            for number in numbers {
+                var text = "ERROR"
+                if let formatter {
+                    if number.hasPrefix("d:") {
+                        let value = number.dropFirst(2)
+                        text = formatter.format(value == "NaN" ? Double.nan : value == "Infinity" ? .infinity : value == "-Infinity" ? -.infinity : Double(value)!)
+                    } else {
+                        text = formatter.format(decimal: number) ?? "ERROR"
+                    }
+                }
+                out += "\(locale)\t\(item)\t\(number)\t\(text)\n"
+            }
+        }
+        print(out, terminator: "")
+    }
 case "plurals":
     // icu4s-verify plurals <numbers file>     standard input: one locale on each line
     // Each line of the output: locale, "cardinal" or "ordinal", number, the category.

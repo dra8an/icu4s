@@ -113,36 +113,28 @@ compared: 96832 (locales: 1). The same: 96832. Different: 0
 compared: 96832 (locales: 1). The same: 96832. Different: 0
 
 == the pattern "Y w W e c F D u" in the calendar gregorian, 232 points in time at the starts and ends of years ==
-compared: 207360 (locales: 960). The same: 207144. Different: 216
-    locales with a difference: 1. en-RH 216
-    by style: Y w W e c F D u 216
+compared: 207360 (locales: 960). The same: 207360. Different: 0
 
 == the pattern "Y w W e c F D u" in the calendar iso8601, 232 points in time at the starts and ends of years ==
 compared: 207360 (locales: 960). The same: 207360. Different: 0
 
 == the pattern "Y w W e c F D u" in the calendar hebrew, 232 points in time at the starts and ends of years ==
-compared: 207360 (locales: 960). The same: 207144. Different: 216
-    locales with a difference: 1. en-RH 216
-    by style: Y w W e c F D u 216
+compared: 207360 (locales: 960). The same: 207360. Different: 0
 
 == the pattern "Y w W e c F D u" in the calendar persian, 232 points in time at the starts and ends of years ==
-compared: 207360 (locales: 960). The same: 207144. Different: 216
-    locales with a difference: 1. en-RH 216
-    by style: Y w W e c F D u 216
+compared: 207360 (locales: 960). The same: 207360. Different: 0
 
 == the pattern "Y w W e c F D u" in the calendar islamic-umalqura, 232 points in time at the starts and ends of years ==
-compared: 207360 (locales: 960). The same: 207144. Different: 216
-    locales with a difference: 1. en-RH 216
-    by style: Y w W e c F D u 216
+compared: 207360 (locales: 960). The same: 207360. Different: 0
 
 == zones/rules: the offset of each zone from UTC, at each hour from 1880 to 2045 ==
 zones: 639. Hours for each zone: 1446384. Changes of the offset that ICU4C finds: 47242
 the changes that the library finds: the same, at the same hours, with the same offsets
 
 == a time zone in a pattern: 20 forms (z, Z, O, X, x, V, v), 38 zones, 7 points in time from 1900 to 2038 ==
-compared: 255360 (locales: 960). The same: 255091. Different: 269
-    locales with a difference: 2. sr-Cyrl-ME 266, ars 3
-    by style: HH:mm z | zzzz | Z | ZZZZ | ZZZZZ | O | OOOO | X | XX | XXX | XXXX | XXXXX | x | xxx | V | VV | VVV | VVVV | v | vvvv 269
+compared: 255360 (locales: 960). The same: 255094. Different: 266
+    locales with a difference: 1. sr-Cyrl-ME 266
+    by style: HH:mm z | zzzz | Z | ZZZZ | ZZZZZ | O | OOOO | X | XX | XXX | XXXX | XXXXX | x | xxx | V | VV | VVV | VVVV | v | vvvv 266
 
 == the generic names of a zone (VVVV, v, vvvv): all 639 zones, 3 points in time ==
 compared: 1840320 (locales: 960). The same: 1838578. Different: 1742
@@ -163,3 +155,30 @@ compared: 84480 (locales: 960). The same: 83778. Different: 702
 compared: 84480 (locales: 960). The same: 83792. Different: 688
     locales with a difference: 268. ha-GH 7, ak 6, ak-GH 6, fa 6, fa-AF 6, fa-IR 6, kk-Arab 6, kk-Arab-CN 6, mk 6, mk-MK 6, yue-Hant-CN 6, ar-IL 5, es-AR 5, af-NA 4, ca 4, ca-AD 4, ca-ES 4, ca-FR 4, ca-IT 4, csw 4, csw-CA 4, ff-Latn-GH 4, ff-Latn-GM 4, ff-Latn-LR 4, ff-Latn-MR 4, ff-Latn-SL 4, ff-MR 4, gaa 4, gaa-GH 4, kl 4, kl-GL 4, lkt 4, lkt-US 4, ms-ID 4, ps-PK 4, st-LS 4, sv-FI 4, as 3, as-IN
     by style: HHmm 9, MMMdjm 90, hhmm 20, hmsz 23, jjmm 22, jmmss 22, yMMMMEEEEdHHmmss 123, yMMMMEEEEdjms 117, yMMMMdjmz 88, yMMMdjm 90, yMdjm 84
+
+== the day of the month as a name: the pattern "ddd | dddd | d", 31 days, the calendar gregorian ==
+compared: 29760 (locales: 960). The same: 29760. Different: 0
+
+== the day of the month as a name: the pattern "ddd | dddd | d", 31 days, the calendar japanese ==
+compared: 29760 (locales: 960). The same: 29760. Different: 0
+
+== the day of the month as a name: the pattern "ddd | dddd | d", 31 days, the calendar hebrew ==
+compared: 29760 (locales: 960). The same: 29760. Different: 0
+
+== number formatting: 133 skeletons, 88 numbers ==
+compared: 11235840 (locales: 960). The same: 11226720. Different: 9120
+    locales with a difference: 960. sr-Cyrl-ME 531, ccp 360, ccp-BD 360, ccp-IN 360, ff-Adlm 360, ff-Adlm-BF 360, ff-Adlm-CM 360, ff-Adlm-GH 360, ff-Adlm-GM 360, ff-Adlm-GN 360, ff-Adlm-GW 360, ff-Adlm-LR 360, ff-Adlm-MR 360, ff-Adlm-NE 360, ff-Adlm-NG 360, ff-Adlm-SL 360, ff-Adlm-SN 360, af 3, af-N
+of them known: 5712 (an exponent in digits outside of the first plane) + 2880 (a very large number to an increment) + 528 (the currency names of sr-Cyrl-ME). Not known: 0
+
+== number patterns and styles: 71 patterns and styles, 88 numbers ==
+compared: 5998080 (locales: 960). The same: 5991960. Different: 6120
+    locales with a difference: 960. ccp 259, ccp-BD 259, ccp-IN 259, ff-Adlm 259, ff-Adlm-BF 259, ff-Adlm-CM 259, ff-Adlm-GH 259, ff-Adlm-GM 259, ff-Adlm-GN 259, ff-Adlm-GW 259, ff-Adlm-LR 259, ff-Adlm-MR 259, ff-Adlm-NE 259, ff-Adlm-NG 259, ff-Adlm-SL 259, ff-Adlm-SN 259, sr-Cyrl-ME 90, af 2, af-NA
+of them known: 4112 (an exponent in digits outside of the first plane) + 1920 (a very large number to an increment) + 88 (the currency names of sr-Cyrl-ME). Not known: 0
+
+== currencies: the symbol, 3 more symbols, the name, and the name for 6 plural forms, of 308 currencies ==
+compared: 3252480 (locales: 960). The same: 3250474. Different: 2006
+    locales with a difference: 1. sr-Cyrl-ME 2006
+    by style: few 286, formal 1, many 286, name 286, narrow 1, one 286, other 286, symbol 1, two 286, variant 1, zero 286
+
+== plural rules: the category of 255 numbers, cardinal and ordinal ==
+compared: 489600 (locales: 960). The same: 489600. Different: 0

@@ -34,7 +34,7 @@ swift build
 
 The library `ICU4S` has the calendars that are built on the Gregorian calendar (Gregorian, ISO 8601, Buddhist, ROC, Japanese). An app that names another calendar (`.hebrew`, `.persian`, `.islamic_umalqura`, ...) adds the product `ICU4SCalendars` to its dependencies.
 
-Number formatting is the product `ICU4SNumbers`: an app that formats numbers adds it to its dependencies and writes `import ICU4SNumbers`.
+Number formatting is the product `ICU4SNumbers`: an app that formats numbers adds it to its dependencies and writes `import ICU4SNumbers`. A formatter is made from settings (`ICUNumberOptions`, or a number skeleton of ICU), from a style of the locale (`formatter(style: .percent, in: .de)`), or from a number pattern (`formatter(pattern: "#,##0.00", in: .de)`).
 
 Code that names a locale or a calendar that the data does not have does not link. `Verification/example.txt` shows each case.
 

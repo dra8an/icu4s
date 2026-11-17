@@ -34,6 +34,7 @@ c++ -std=c++17 -O2 -o $W/icu_zones Verification/oracle/icu_zones.cpp -I$ICU/incl
 c++ -std=c++17 -O2 -o $W/icu_skeletons Verification/oracle/icu_skeletons.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
 c++ -std=c++17 -O2 -o $W/icu_resolve Verification/oracle/icu_resolve.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
 c++ -std=c++17 -O2 -o $W/icu_numbers Verification/oracle/icu_numbers.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
+c++ -std=c++17 -O2 -o $W/icu_patterns Verification/oracle/icu_patterns.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
 c++ -std=c++17 -O2 -o $W/icu_plurals Verification/oracle/icu_plurals.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
 c++ -std=c++17 -O2 -o $W/icu_currencies Verification/oracle/icu_currencies.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
 
@@ -159,6 +160,13 @@ $VERIFY numbers Verification/number-skeletons.txt Verification/numbers.txt < $W/
 DYLD_LIBRARY_PATH=$ICU/lib $W/icu_numbers Verification/number-skeletons.txt Verification/numbers.txt < $W/locales.txt > $W/numbers-icu.txt
 python3 -I -B Verification/compare_lines.py $W/numbers-swift.txt $W/numbers-icu.txt | head -2 | cut -c1-300
 python3 -I -B Verification/known_number_differences.py $W/numbers-swift.txt $W/numbers-icu.txt
+# Number patterns and the styles of a locale, as ICU4C's DecimalFormat writes them.
+echo
+echo "== number patterns and styles: $(wc -l < Verification/number-patterns.txt | tr -d ' ') patterns and styles, $(wc -l < Verification/numbers.txt | tr -d ' ') numbers =="
+$VERIFY patterns Verification/number-patterns.txt Verification/numbers.txt < $W/locales.txt > $W/patterns-swift.txt
+DYLD_LIBRARY_PATH=$ICU/lib $W/icu_patterns Verification/number-patterns.txt Verification/numbers.txt < $W/locales.txt > $W/patterns-icu.txt
+python3 -I -B Verification/compare_lines.py $W/patterns-swift.txt $W/patterns-icu.txt | head -2 | cut -c1-300
+python3 -I -B Verification/known_number_differences.py $W/patterns-swift.txt $W/patterns-icu.txt
 echo
 echo "== currencies: the symbol, 3 more symbols, the name, and the name for 6 plural forms, of $(wc -l < Verification/currency-codes.txt | tr -d ' ') currencies =="
 $VERIFY currencies Verification/currency-codes.txt < $W/locales.txt > $W/currencies-swift.txt
@@ -202,10 +210,15 @@ lines = [line for line in open(work + "/plurals-icu.txt", encoding="utf-8") if l
 open("Tests/Golden/plurals-icu4c.txt", "w", encoding="utf-8").write("".join(lines))
 print("Tests/Golden/plurals-icu4c.txt: %d lines" % len(lines))
 # Number formatting: 3 locales.
-few = set("en de ar".split())
-lines = [line for line in open(work + "/numbers-icu.txt", encoding="utf-8") if line.split("\t", 1)[0] in few]
+number_locales = set("en de ar".split())
+lines = [line for line in open(work + "/numbers-icu.txt", encoding="utf-8") if line.split("\t", 1)[0] in number_locales]
 open("Tests/Golden/numbers-icu4c.txt", "w", encoding="utf-8").write("".join(lines))
 print("Tests/Golden/numbers-icu4c.txt: %d lines" % len(lines))
+# Number patterns and styles: 6 locales.
+pattern_locales = set("en fr hi ar es de-CH".split())
+lines = [line for line in open(work + "/patterns-icu.txt", encoding="utf-8") if line.split("\t", 1)[0] in pattern_locales]
+open("Tests/Golden/patterns-icu4c.txt", "w", encoding="utf-8").write("".join(lines))
+print("Tests/Golden/patterns-icu4c.txt: %d lines" % len(lines))
 # The Islamic calendar by the moon: each 20th of the days.
 lines = open(work + "/days-islamic-icu.txt", encoding="utf-8").readlines()[::20]
 open("Tests/Golden/islamic-days-icu4c.txt", "w", encoding="utf-8").write("".join(lines))

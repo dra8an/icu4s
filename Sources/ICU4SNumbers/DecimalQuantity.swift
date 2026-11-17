@@ -232,7 +232,8 @@ struct DecimalQuantity: Sendable {
     /// Rounds to a multiple of an increment: 5 at the magnitude -2 is 0.05.
     mutating func round(toIncrement increment: UInt64, magnitude: Int, _ mode: ICURoundingMode) {
         guard !digits.isEmpty, increment > 0 else { return }
-        // The value divided by the increment, to 40 digits; a rest that is not zero is one more digit, so the rounding is exact.
+        // The value divided by the increment, down to 2 digits after the decimal point; a rest that is not zero is one
+        // more digit, so the rounding is exact.
         var quotient: [UInt8] = []          // the most significant digit first
         var rest: UInt64 = 0
         var quotientScale = scale - magnitude
@@ -243,13 +244,11 @@ struct DecimalQuantity: Sendable {
             quotient.append(UInt8(rest / increment))
             rest %= increment
         }
-        var more = 0
-        while rest != 0 && more < 40 {
+        while rest != 0 && quotientScale > -2 {
             rest *= 10
             quotient.append(UInt8(rest / increment))
             rest %= increment
             quotientScale -= 1
-            more += 1
         }
         if rest != 0 {
             quotient.append(1)

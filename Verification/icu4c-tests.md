@@ -62,7 +62,7 @@ The known differences are in `known-differences.md`.
 
 ### Number formatting
 
-Compared with ICU4C itself (`Scripts/verify-icu4c.sh`): 133 number skeletons × 91 numbers × 960 identifiers (11,235,840 texts); the plural category of 255 numbers, cardinal and ordinal (489,600); the symbols and names of 308 currency codes (3,252,480). The known differences are in `known-differences.md`.
+Compared with ICU4C itself (`Scripts/verify-icu4c.sh`): 133 number skeletons × 88 numbers × 960 identifiers (11,235,840 texts); the plural category of 255 numbers, cardinal and ordinal (489,600); the symbols and names of 308 currency codes (3,252,480); 71 number patterns and styles of `DecimalFormat` × 88 numbers × 960 identifiers (5,998,080). The known differences are in `known-differences.md`.
 
 `icu4c/source/test/intltest` and `testdata`:
 

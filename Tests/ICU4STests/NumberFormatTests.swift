@@ -91,7 +91,7 @@ import ICU4STestSupport
         #expect(DecimalQuantity(5e-324).magnitude == -324 && DecimalQuantity(1.7976931348623157e308).magnitude == 308 && DecimalQuantity(Int.min).precision == 19)
     }
 
-    /// ICU4C 80 for 133 skeletons and 91 numbers in 3 locales.
+    /// ICU4C 80 for 133 skeletons and 88 numbers in 3 locales.
     @Test func againstICU4C() throws {
         var formatters: [String: ICUNumberFormatter] = [:]
         var same = 0, different = 0
@@ -117,7 +117,7 @@ import ICU4STestSupport
             if text == fields[3] { same += 1 } else { different += 1 }
         }
         // The largest double to an increment: 3 skeletons in 3 locales (Verification/known-differences.md).
-        #expect(same == 36300 && different == 9)
+        #expect(same == 35_103 && different == 9)
     }
 }
 

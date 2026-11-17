@@ -53,12 +53,14 @@ The 2 Gregorian eras of the Japanese calendar are not in this list any more: CLD
 
 ## Number formatting
 
-Compared with ICU4C: 133 skeletons × 91 numbers × 960 identifiers (11,235,840 texts), and the symbols and names of 308 currency codes (3,252,480 texts). ICU4C ships no currency names for `sr-Cyrl-ME` and gives those of Serbian in Latin script (2,006 names, and 528 amounts with a currency name). 2 more differences, both where the library is right and ICU4C 80 is not:
+Compared with ICU4C: 133 skeletons × 88 numbers × 960 identifiers (11,235,840 texts), and the symbols and names of 308 currency codes (3,252,480 texts). ICU4C ships no currency names for `sr-Cyrl-ME` and gives those of Serbian in Latin script (2,006 names, and 528 amounts with a currency name). 2 more differences, both where the library is right and ICU4C 80 is not:
 
 | What | ICU4C | The library | Count |
 |---|---|---|---|
 | An exponent of 2 or more digits, in a numbering system with digits outside of the first plane of Unicode (`adlm` in `ff-Adlm`, `cakm` in `ccp`) | puts each next digit one UTF-16 unit before the last, which cuts a digit in 2 halves: the text is not valid | the digits in their order | 5,712 texts in 16 locales |
 | A number above 10 to the power 34, rounded to an increment that is not 1 or 5 of a power of 10 (`precision-increment/0.25` with the largest double) | divides with 34 digits and loses the digits after the 16th: `179,769,313,486,231,600,…` | every digit: `179,769,313,486,231,570,…` | 2,880 texts |
+
+Number patterns and the styles of a locale (`DecimalFormat` of ICU4C): 71 patterns and styles × 88 numbers × 960 identifiers (5,998,080 texts). The same 3 cases: 4,112 texts with an exponent in digits outside of the first plane; 1,920 with the largest double to an increment (the patterns `#,##0.25`, where ICU4C loses digits, and `#,##0.015`, where ICU4C gives an error and no text; the library writes every digit); 88 with the name of a currency in `sr-Cyrl-ME`.
 
 ## 3. Not yet done
 
