@@ -78,3 +78,12 @@ A port of the date-time pattern generator of ICU4C (`icu4c/source/i18n/dtptngen.
 2. (rest) The calendars that are open: islamic and islamic-rgsa (port ICU's moon age), chinese and dangi (cyclic names, leap months).
 3. `dadrfmt.cpp` with `testdata/format.txt`, `dtfmttst.cpp`, `dtfmrgts.cpp`, `calregts.cpp` and the other date tests in `Verification/icu4c-tests.md`.
 4. Number formatting, units, display names, converters.
+
+### Where the work stopped (usage limit reached, 2026-11-17)
+Everything above is committed; the tests pass (50 + 19). The next step is the calendars chinese and dangi. Nothing of it is written yet. What I read and planned:
+- The rules: a port of `chnsecal.cpp` (winterSolstice, newMoonNear, majorSolarTerm, hasNoMajorSolarTerm, isLeapMonthBetween, computeMonthInfo, newYear, handleComputeFields) and `dangical.cpp` (the zone of Korea with its old offsets). It needs 2 more functions of `astro.cpp`: getSunTime and getMoonTime (timeOfAngle). The sun and moon formulas are already in `Sources/ICU4SCalendars/IslamicAstronomical.swift`. The zone of the Chinese calendar is UTC+8, fixed.
+- The fields: era = the cycle, year = the year of the cycle (1 to 60), extended year = Gregorian year + 2637 (dangi: + 2333), month, leap month (a new field in `icu4s_date_fields`), related year.
+- The data (dates/names): the names of the 60 years (`cyclicNameSets/years/format/abbreviated`, a new set), the patterns of a leap month (`monthPatterns`: format and stand-alone in 3 widths, numeric; 7 new sets with one item), with the aliases of root (dangi is the same as chinese).
+- The formatter: `U` the name of the year (in a calendar with no such names: the year as a number, as ICU4C), `G` the cycle as a number, `M`/`L` with the leap pattern, the numbering system `hanidays` for the day in Chinese (1 to 30: 初一, 十五, 廿四, 三十), `hanidec` in Japanese.
+- Expected values of ICU4C for zh, en, ja, ko, zh-Hant: run `work/verify/icu_format chinese <seconds>`.
+
