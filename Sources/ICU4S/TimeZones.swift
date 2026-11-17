@@ -14,6 +14,8 @@ public struct ICUTimeZone: Sendable {
     let bytes: Bytes
     /// The offset of the zone in the table.
     let at: Int
+    /// The table of the names of zones (the kind zones/names), for a formatter.
+    let names: TableReader
 
     private var typeCount: Int { bytes.u8(at + 1) }
     private var before: Int { bytes.u16(at + 2) }
@@ -166,7 +168,8 @@ extension ICUTimeZones {
         guard let reference = table.reference(locale: root, key: index) else { return nil }
         if Recorder.isOn { Recorder.write("key\tzones/rules\tzone\t\(identifier)") }
         return ICUTimeZone(identifier: identifier, rulesIdentifier: String(decoding: names.string(index), as: UTF8.self),
-                           bytes: table.bytes, at: table.value(reference).at)
+                           bytes: table.bytes, at: table.value(reference).at,
+                           names: TableReader(table: self.names, locales: self.locales, kind: 6, name: "zones/names"))
     }
 
     /// The identifiers of the zones that the data has, aliases too.

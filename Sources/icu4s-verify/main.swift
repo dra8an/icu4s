@@ -4,6 +4,7 @@
 //     icu4s-verify regions                 standard input: line 1 the region codes, then one locale on each line
 //     icu4s-verify format <calendar> <seconds>...   standard input: one locale on each line
 
+import Foundation
 import ICU4S
 import ICU4STestSupport
 
@@ -62,6 +63,22 @@ case "pattern":
         var out = ""
         for seconds in instants {
             out += "\(locale)\t\(calendar)\t\(pattern)\t\(Int(seconds))\t\(formatter.format(secondsSince1970: seconds))\n"
+        }
+        print(out, terminator: "")
+    }
+case "zones":
+    // icu4s-verify zones <pattern> <zones file> <seconds>...     standard input: one locale on each line
+    // Each line of the output: locale, zone, the pattern, seconds, the text. The calendar is Gregorian.
+    let pattern = arguments[1]
+    let zones = try! String(contentsOfFile: arguments[2], encoding: .utf8).split(separator: "\n").map { data.timeZones.zone(identifier: String($0))! }
+    let instants = arguments.dropFirst(3).map { Double($0)! }
+    while let locale = readLine() {
+        let formatter = data.dateFormat.formatter(pattern: pattern, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: locale)!
+        var out = ""
+        for zone in zones {
+            for seconds in instants {
+                out += "\(locale)\t\(zone.identifier)\t\(pattern)\t\(Int(seconds))\t\(formatter.format(secondsSince1970: seconds, in: zone))\n"
+            }
         }
         print(out, terminator: "")
     }

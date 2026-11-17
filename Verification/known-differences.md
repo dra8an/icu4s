@@ -29,6 +29,8 @@ The tables follow CLDR: a value is looked up in the locale and its parents, and 
 | `es-HN`, `nl-BE`, `sv-AX`, `ms-ID`, `ms-BN`, `zh-Hans-HK`, `zh-Hans-MO`, `zh-Hans-SG` | a date style of a calendar other than Gregorian: ICU the pattern of the parent locale | 30 to 64 dates for each calendar |
 | `ckb-IR` | the Persian calendar: the month names of the first group | 72 dates |
 
+**ICU ships no zone names for `sr-Cyrl-ME`.** Its folder of zone names has no file for this locale (the other folders have one), so ICU4C gives the names of root: `Berlin`, `GMT+1`. The table gives the Serbian names: `Берлин`. 168 of the compared lines.
+
 One thing where the code follows ICU4C and not the calendar: 1582 has 355 days, but for the week of the year ICU4C counts 365, and so does this code.
 
 ## 2. Eras that the calendar code of ICU4C adds
@@ -55,4 +57,4 @@ The 2 Gregorian eras of the Japanese calendar are not in this list any more: CLD
 |---|---|
 | The calendar `generic` | ICU4C has no such calendar |
 | Stand-alone am/pm and the other day periods as names | ICU4C has no function that gives them. The pattern letter B is compared through the time formats of `zh-Hant`. |
-| Full and long time styles | they need time zones (step B6) |
+| The generic names of a zone (the letters v and VVVV) | not yet done (step B6c) |

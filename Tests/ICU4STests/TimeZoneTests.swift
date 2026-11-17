@@ -68,3 +68,80 @@ import ICU4STestSupport
         }
     }
 }
+
+@Suite struct TimeZoneFormatTests {
+    func text(_ pattern: String, _ locale: String, _ zone: String, _ when: Double) throws -> String {
+        let formatter = try #require(full.dateFormat.formatter(pattern: pattern, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: locale))
+        return formatter.format(secondsSince1970: when, in: try #require(full.timeZones.zone(identifier: zone)))
+    }
+
+    @Test func aZoneInAPattern() throws {
+        let winter = seconds(2024, 1, 5, 9, 7), summer = seconds(2024, 7, 14, 12)
+        // The time is the time of the zone.
+        #expect(try text("HH:mm", "en", "Europe/Berlin", winter) == "10:07" && text("HH:mm", "en", "Europe/Berlin", summer) == "14:00")
+        #expect(try text("d MMM, HH:mm", "en", "Pacific/Apia", seconds(2024, 1, 5, 12)) == "6 Jan, 01:00")
+        // The names of the zone at that time.
+        #expect(try text("zzzz", "en", "Europe/Berlin", winter) == "Central European Standard Time")
+        #expect(try text("zzzz", "en", "Europe/Berlin", summer) == "Central European Summer Time")
+        #expect(try text("zzzz", "de", "America/Los_Angeles", summer) == "Nordamerikanische Westküsten-Sommerzeit")
+        #expect(try text("z", "en", "America/Los_Angeles", winter) == "PST" && text("z", "en", "America/Los_Angeles", summer) == "PDT")
+        // English of the world has no "PST": the short name is the offset.
+        #expect(try text("z", "en-GB", "America/Los_Angeles", winter) == "GMT-8")
+        #expect(try text("z", "en", "Europe/Berlin", winter) == "GMT+1")
+        // An identifier of the tz database that has another identifier in CLDR.
+        #expect(try text("zzzz", "en", "Asia/Kolkata", winter) == "India Standard Time")
+        #expect(try text("zzzz", "en", "UTC", winter) == "Coordinated Universal Time")
+        // Before 1970 a zone has no metazone, unless CLDR says so: the offset.
+        #expect(try text("zzzz", "en", "Europe/Berlin", seconds(1900, 6, 15)) == "GMT+01:00")
+        #expect(try text("zzzz", "en", "Europe/Berlin", seconds(1880, 6, 15)) == "GMT+00:53:28")
+    }
+
+    @Test func offsets() throws {
+        let winter = seconds(2024, 1, 5, 9, 7)
+        #expect(try text("Z | ZZZZ | ZZZZZ", "en", "Europe/Berlin", winter) == "+0100 | GMT+01:00 | +01:00")
+        #expect(try text("O | OOOO", "en", "Asia/Kolkata", winter) == "GMT+5:30 | GMT+05:30")
+        #expect(try text("O | OOOO", "fr", "America/New_York", winter) == "UTC−5 | UTC−05:00")
+        #expect(try text("X | XX | XXX | XXXX | XXXXX", "en", "Asia/Kolkata", winter) == "+0530 | +0530 | +05:30 | +0530 | +05:30")
+        #expect(try text("X | XX | XXX | x | xx | xxx", "en", "UTC", winter) == "Z | Z | Z | +00 | +0000 | +00:00")
+        #expect(try text("X | x", "en", "America/New_York", winter) == "-05 | -05")
+        // An offset with seconds, from the time before standard time.
+        #expect(try text("ZZZZZ | XXX | XXXXX | O", "en", "Europe/Berlin", seconds(1880, 1, 1)) == "+00:53:28 | +00:53 | +00:53:28 | GMT+0:53:28")
+        // The digits of the locale.
+        #expect(try text("OOOO", "ar-EG", "Africa/Cairo", winter) == "غرينتش+٠٢:٠٠")
+        #expect(ZoneNames.iso8601(-45, extended: true, zulu: true, short: false, seconds: false) == "Z")
+        #expect(ZoneNames.iso8601(-45, extended: true, zulu: true, short: false, seconds: true) == "-00:00:45")
+    }
+
+    @Test func identifiersAndCities() throws {
+        let winter = seconds(2024, 1, 5, 9, 7)
+        #expect(try text("V | VV | VVV", "en", "Europe/Berlin", winter) == "deber | Europe/Berlin | Berlin")
+        #expect(try text("V | VV | VVV", "ja", "Asia/Kolkata", winter) == "inccu | Asia/Kolkata | コルカタ")
+        #expect(try text("VVV", "en", "America/Indiana/Knox", winter) == "Knox, Indiana")
+        #expect(try text("VVV", "de", "America/Sao_Paulo", winter) == "São Paulo")
+    }
+
+    /// With no zone, a zone field is the offset in the words of root.
+    @Test func noZone() throws {
+        let formatter = try #require(full.dateFormat.formatter(pattern: "HH:mm z | zzzz | XXX", calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: "de"))
+        #expect(formatter.format(secondsSince1970: 0, offsetFromUTC: 19800) == "05:30 GMT+5:30 | GMT+05:30 | +05:30")
+        #expect(formatter.format(secondsSince1970: 0) == "00:00 GMT+0 | GMT+00:00 | Z")
+    }
+
+    /// 17 forms of a zone in a pattern, as ICU4C 80 writes them: 24 zones, 7 points in time, 13 locales.
+    @Test func againstICU4C() throws {
+        var same = 0, different: [String] = []
+        var formatters: [String: ICUDateFormatter] = [:]
+        var zones: [String: ICUTimeZone] = [:]
+        for line in golden("zones-icu4c.txt") {
+            let fields = line.split(separator: "\t", omittingEmptySubsequences: false)
+            let locale = String(fields[0]), identifier = String(fields[1])
+            if formatters[locale] == nil {
+                formatters[locale] = try #require(full.dateFormat.formatter(pattern: String(fields[2]), calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: locale))
+            }
+            if zones[identifier] == nil { zones[identifier] = try #require(full.timeZones.zone(identifier: identifier)) }
+            if formatters[locale]!.format(secondsSince1970: Double(fields[3])!, in: zones[identifier]!) == fields[4] { same += 1 } else { different.append(String(line)) }
+        }
+        #expect(same > 2000)
+        #expect(different.isEmpty, "\(different.prefix(2))")
+    }
+}

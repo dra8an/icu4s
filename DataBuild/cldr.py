@@ -5,6 +5,7 @@ import xml.etree.ElementTree as ElementTree
 
 SKIPPED_DRAFTS = {"unconfirmed", "provisional"}   # as the data build of ICU does
 INHERIT = "↑↑↑"                     # the CLDR marker for "use the value that is inherited"
+NO_VALUE = "∅∅∅"                    # the CLDR marker for "no value here, and none from the parent"
 
 
 def canonical(identifier):

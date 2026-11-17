@@ -111,7 +111,7 @@ public struct ICUDateFormatter: Sendable {
     /// The week rule of the locale, for the pattern letters Y, w, W, e and c.
     let weekRule: (firstWeekday: Int, minimalDays: Int)
 
-    static let supported = Set("GyYurMLdDFwWEecQqabBhHKkmsSA".utf8)
+    static let supported = Set("GyYurMLdDFwWEecQqabBhHKkmsSAzZOXxV".utf8)
 
     /// The week fields of a date, as ICU4C computes them.
     struct Weeks {
@@ -175,7 +175,9 @@ public struct ICUDateFormatter: Sendable {
         dayPeriodRule = flexible ? names.dayPeriodRule() : nil
         var missing: [Character] = []
         for case .field(let letter, let count) in items {
-            if !ICUDateFormatter.supported.contains(letter) || !(fieldDigits[letter]?.isSupported ?? true) {
+            // The generic names of a zone ("Pacific Time", "Los Angeles Time") are not yet there: v, and V 4 times.
+            let genericLocation = letter == UInt8(ascii: "V") && count >= 4
+            if !ICUDateFormatter.supported.contains(letter) || genericLocation || !(fieldDigits[letter]?.isSupported ?? true) {
                 let character = Character(UnicodeScalar(letter))
                 if !missing.contains(character) { missing.append(character) }
             }
@@ -199,22 +201,41 @@ public struct ICUDateFormatter: Sendable {
     }
 
     /// The text of a point in time: seconds from 1 January 1970 UTC, shown at an offset from UTC in seconds.
+    /// A time zone field of the pattern (z, O, ...) is the offset with the words of root: "GMT+01:00".
     public func format(secondsSince1970: Double, offsetFromUTC: Int = 0) -> String {
         var fields = icu4s_date_fields()
         calendarFunction(secondsSince1970, Int32(offsetFromUTC), &fields)
-        return format(ICUDateFields(fields))
+        return format(ICUDateFields(fields), ZoneContext(zone: nil, seconds: secondsSince1970, offset: offsetFromUTC, daylight: 0))
     }
 
+    /// The text of a point in time in a time zone: seconds from 1 January 1970 UTC.
+    /// A time zone field of the pattern is a name of the zone in the locale, or its offset.
+    public func format(secondsSince1970: Double, in zone: ICUTimeZone) -> String {
+        let offset = zone.offset(atSecondsSince1970: secondsSince1970)
+        let total = offset.standard + offset.daylight
+        var fields = icu4s_date_fields()
+        calendarFunction(secondsSince1970, Int32(total), &fields)
+        return format(ICUDateFields(fields), ZoneContext(zone: zone, seconds: secondsSince1970, offset: total, daylight: offset.daylight))
+    }
+
+    /// The text of the fields of a date. A time zone field of the pattern is the offset of the fields.
     public func format(_ fields: ICUDateFields) -> String {
+        format(fields, ZoneContext(zone: nil, seconds: 0, offset: fields.offset, daylight: 0))
+    }
+
+    func format(_ fields: ICUDateFields, _ zone: ZoneContext) -> String {
         var out = ""
         for item in items {
             switch item {
             case .literal(let text): out += text
-            case .field(let letter, let count): out += text(of: letter, count, fields)
+            case .field(let letter, let count):
+                out += ICUDateFormatter.zoneLetters.contains(letter) ? zoneText(letter, count, zone) : text(of: letter, count, fields)
             }
         }
         return out
     }
+
+    static let zoneLetters = Set("zZOvVXx".utf8)
 
     /// The width of a name for a count of letters: 4 is wide, 5 is narrow, 6 is short, less is abbreviated.
     private func width(_ count: Int) -> ICUNameWidth {

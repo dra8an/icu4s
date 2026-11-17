@@ -102,3 +102,8 @@ compared: 195912 (locales: 907). The same: 195912. Different: 0
 == zones/rules: the offset of each zone from UTC, at each hour from 1880 to 2045 ==
 zones: 639. Hours for each zone: 1446384. Changes of the offset that ICU4C finds: 47242
 the changes that the library finds: the same, at the same hours, with the same offsets
+
+== a time zone in a pattern: 17 forms (z, Z, O, X, x, V), 24 zones, 7 points in time from 1900 to 2038 ==
+compared: 152376 (locales: 907). The same: 152208. Different: 168
+    locales with a difference: 1. sr-Cyrl-ME 168
+    by style: HH:mm z | zzzz | Z | ZZZZ | ZZZZZ | O | OOOO | X | XX | XXX | XXXX | XXXXX | x | xxx | V | VV | VVV 168

@@ -49,3 +49,11 @@ Each entry: the date, the decision, the reason, and how to change it. The user w
 19. **The values of the kind `zones/rules` are bytes, not text.** A table can now hold either. The rules of a zone are read in place, as ICU4C reads them: a binary search in the transitions, and after the last one a rule that repeats each year.
 
 20. **1582 has 365 days for the week of the year.** It had 355 (10 days were skipped), but ICU4C counts 365 there, and the week numbers at the end of 1582 follow from it. The code does what ICU4C does.
+
+21. **A time zone is a value that carries its rules and the table of zone names.** `ICUTimeZones.table.zone(identifier:)` gives an `ICUTimeZone`; `formatter.format(secondsSince1970:in: zone)` formats in it. `ICUTimeZones.table` refers to 2 tables (`zones/rules`, `zones/names`), so an app that formats dates with no zone (a date alone, or a fixed offset) ships neither. With no zone, a zone field of a pattern is the offset in the words of root (`GMT+05:30`).
+
+22. **The offset 0 is written `GMT+0` and `GMT+00:00`,** as ICU4C 80 writes it. CLDR 49 has no format for the offset 0 any more; when a locale has one, the code uses it.
+
+23. **CLDR's "no value" marker (∅∅∅) is an empty text in the table.** English of the world has it for `EST`, so that the name of the United States is not inherited. A lookup stops at the empty text and finds no name; the formatter then writes the offset.
+
+24. **Before 1970 a zone has no metazone, unless CLDR gives a start for it.** This is what ICU4C does, and it follows from how ICU stores the metazones. So `Europe/Berlin` in 1960 is `GMT+01:00`, not "Central European Standard Time".

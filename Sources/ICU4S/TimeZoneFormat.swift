@@ -1,0 +1,212 @@
+// How a date pattern writes a time zone: the kind "zones/names" (see DataBuild/kind_zone_names.py).
+// The rules are those of the class TimeZoneFormat of ICU4C.
+
+/// The names of zones in one locale.
+struct ZoneNames: Sendable {
+    let table: TableReader
+    /// Where the lookups of the locale start.
+    let start: Int?
+    let strings: StringList?
+    let digits: Digits
+
+    init(table: TableReader, locale: String, digits: Digits) {
+        self.table = table
+        self.start = LocaleStart(table: table, kind: "zones/names", identifier: locale).start
+        self.strings = table.section != 0 ? StringList(bytes: table.bytes, at: table.section) : nil
+        self.digits = digits
+    }
+
+    /// A value of the locale: a set and an item. An empty text is "no value": the lookup stops there, with no result.
+    func text(_ set: Int, _ item: Int) -> String? {
+        guard let found = table.find(from: start, key: set << 16 | item) else { return nil }
+        let text = table.string(found.reference)
+        return text.isEmpty ? nil : text
+    }
+
+    /// A value of the locale for a zone, or for a metazone ("+" and its name).
+    func text(_ set: Int, _ name: String) -> String? {
+        strings?.index(of: name).flatMap { text(set, $0) }
+    }
+
+    /// The identifier of CLDR for an identifier of the tz database: "Asia/Kolkata" is "Asia/Calcutta".
+    func canonical(_ identifier: String) -> String { text(15, identifier) ?? identifier }
+
+    /// The metazone of a zone at a point in time: "Europe_Central" for "Europe/Berlin".
+    func metazone(of zone: String, at seconds: Double) -> String? {
+        guard let periods = text(14, zone) else { return nil }
+        // A period with no start is from 1970, as in ICU4C: before it, a zone has no metazone unless CLDR says so.
+        for period in periods.split(separator: ";") {
+            let parts = period.split(separator: ",", omittingEmptySubsequences: false)
+            let from = parts.count > 1 ? Double(parts[1]) ?? 0 : 0
+            let to = parts.count > 2 ? Double(parts[2]) ?? .infinity : .infinity
+            if seconds >= from && seconds < to { return String(parts[0]) }
+        }
+        return nil
+    }
+
+    /// A name of a zone at a point in time: its own name, or the name of its metazone.
+    /// Type: 0 long generic, 1 long standard, 2 long daylight, 3 short generic, 4 short standard, 5 short daylight.
+    func name(of zone: String, type: Int, at seconds: Double) -> String? {
+        if let own = text(2 + type, zone) { return own }
+        guard let metazone = metazone(of: zone, at: seconds) else { return nil }
+        return text(8 + type, "+" + metazone)
+    }
+
+    /// The city of a zone: the name that the locale has for it, or else the last part of the identifier.
+    func exemplarCity(of zone: String) -> String? {
+        if let city = text(1, zone) { return city }
+        guard zone.contains("/"), !zone.hasPrefix("Etc/"), !zone.hasPrefix("SystemV/") else { return nil }
+        return zone.split(separator: "/").last.map { $0.split(separator: "_").joined(separator: " ") }
+    }
+
+    // ------------------------------------------------------------ offsets
+
+    /// The parts of an offset pattern: "+HH:mm" is "+", hours, ":", minutes.
+    private enum OffsetPart { case literal(String), hours, minutes, seconds }
+
+    private static func parts(_ pattern: String) -> [OffsetPart] {
+        var parts: [OffsetPart] = [], literal = ""
+        var last: Character?
+        func flush() { if !literal.isEmpty { parts.append(.literal(literal)); literal = "" } }
+        var quoted = false
+        for character in pattern {
+            if character == "'" { quoted.toggle(); last = nil; continue }
+            if !quoted, character == "H" || character == "m" || character == "s" {
+                if last != character {
+                    flush()
+                    parts.append(character == "H" ? .hours : character == "m" ? .minutes : .seconds)
+                }
+                last = character
+            } else {
+                literal.append(character)
+                last = nil
+            }
+        }
+        flush()
+        return parts
+    }
+
+    /// An offset from UTC with the words of the locale: "GMT+01:00", or "GMT+1" in the short form.
+    func localizedGMT(_ offset: Int, short: Bool) -> String {
+        let gmt = text(0, 1) ?? "GMT{0}"
+        // The offset 0 has a format of its own only when the locale gives one. CLDR 49 has none, and
+        // ICU4C 80 then writes "GMT+0" and "GMT+00:00".
+        if offset == 0, let zero = text(0, 2) { return zero }
+        let patterns = (text(0, 0) ?? "+HH:mm;-HH:mm").split(separator: ";", omittingEmptySubsequences: false).map(String.init)
+        let pattern = offset < 0 && patterns.count > 1 ? patterns[1] : patterns[0]
+        let value = abs(offset)
+        let hours = value / 3600, minutes = value / 60 % 60, seconds = value % 60
+        var parts = ZoneNames.parts(pattern)
+        let minutesAt = parts.firstIndex { if case .minutes = $0 { return true } else { return false } }
+        let hoursAt = parts.lastIndex { if case .hours = $0 { return true } else { return false } }
+        if seconds != 0, let minutesAt {
+            // Seconds come after the minutes, with what is between the hours and the minutes before them.
+            var added: [OffsetPart] = [.seconds]
+            if minutesAt > 0, case .literal(let text) = parts[minutesAt - 1] { added.insert(.literal(text), at: 0) }
+            parts.insert(contentsOf: added, at: minutesAt + 1)
+        } else if short && minutes == 0, let hoursAt {
+            // The short form of a whole hour: the pattern up to its hours, and nothing after them.
+            parts = Array(parts[...hoursAt])
+        }
+        var out = ""
+        for part in parts {
+            switch part {
+            case .literal(let text): out += text
+            case .hours: out += digits.text(hours, minimum: short ? 1 : 2)
+            case .minutes: out += digits.text(minutes, minimum: 2)
+            case .seconds: out += digits.text(seconds, minimum: 2)
+            }
+        }
+        return gmt.split(separator: "{0}", omittingEmptySubsequences: false).joined(separator: out)
+    }
+
+    /// An offset from UTC in the form of ISO 8601: "+0100", "+01:00", "Z". The digits are those of ASCII.
+    /// `short`: a whole hour has no minutes. `seconds`: an offset with seconds shows them.
+    static func iso8601(_ offset: Int, extended: Bool, zulu: Bool, short: Bool, seconds withSeconds: Bool) -> String {
+        let value = abs(offset)
+        if zulu && (value == 0 || (!withSeconds && value < 60)) { return "Z" }
+        let fields = [value / 3600, value / 60 % 60, value % 60]
+        var last = withSeconds ? 2 : 1
+        while last > (short ? 0 : 1) && fields[last] == 0 { last -= 1 }
+        let negative = offset < 0 && fields[...last].contains { $0 != 0 }
+        var out = negative ? "-" : "+"
+        for index in 0...last {
+            if index > 0 && extended { out += ":" }
+            out += Digits.latin.text(fields[index], minimum: 2)
+        }
+        return out
+    }
+}
+
+extension String {
+    func trimmingSpaces() -> String {
+        var text = Substring(self)
+        while text.first == " " { text = text.dropFirst() }
+        while text.last == " " { text = text.dropLast() }
+        return String(text)
+    }
+}
+
+/// What a formatter knows of the time zone of a date: the offset, and the zone when the caller gave one.
+struct ZoneContext: Sendable {
+    let zone: ICUTimeZone?
+    let seconds: Double
+    /// The whole offset from UTC, and the part of it that is daylight saving, in seconds.
+    let offset: Int
+    let daylight: Int
+}
+
+extension ICUDateFormatter {
+    /// The text of a time zone field. The letter and its count choose the form, as in ICU4C:
+    /// z a name of the zone at that time ("PST", "Pacific Standard Time"); Z, X and x an offset in digits;
+    /// O an offset with the words of the locale; V the identifier or the city of the zone.
+    /// A form with no name in the data is the offset with the words of the locale.
+    func zoneText(_ letter: UInt8, _ count: Int, _ context: ZoneContext) -> String {
+        let names = context.zone.map { ZoneNames(table: $0.names, locale: requestedLocale, digits: digits) }
+        func gmt(short: Bool) -> String {
+            if let names { return names.localizedGMT(context.offset, short: short) }
+            // No zone, so no table of names: the format of root.
+            let value = abs(context.offset)
+            var text = (context.offset < 0 ? "-" : "+") + digits.text(value / 3600, minimum: short ? 1 : 2)
+            if !short || value % 3600 != 0 { text += ":" + digits.text(value / 60 % 60, minimum: 2) }
+            if value % 60 != 0 { text += ":" + digits.text(value % 60, minimum: 2) }
+            return "GMT" + text
+        }
+        /// A name of the zone at that time: 1 long standard, 2 long daylight, 4 short standard, 5 short daylight.
+        func specific(long: Bool) -> String? {
+            guard let names, let zone = context.zone else { return nil }
+            let type = (long ? 1 : 4) + (context.daylight != 0 ? 1 : 0)
+            return names.name(of: names.canonical(zone.identifier), type: type, at: context.seconds)
+        }
+        switch Character(UnicodeScalar(letter)) {
+        case "z":
+            return count < 4 ? specific(long: false) ?? gmt(short: true) : specific(long: true) ?? gmt(short: false)
+        case "Z":
+            if count < 4 { return ZoneNames.iso8601(context.offset, extended: false, zulu: false, short: false, seconds: true) }
+            if count == 4 { return gmt(short: false) }
+            return ZoneNames.iso8601(context.offset, extended: true, zulu: true, short: false, seconds: true)
+        case "O":
+            return gmt(short: count < 4)
+        case "X", "x":
+            let zulu = letter == UInt8(ascii: "X")
+            switch count {
+            case 1: return ZoneNames.iso8601(context.offset, extended: false, zulu: zulu, short: true, seconds: false)
+            case 2: return ZoneNames.iso8601(context.offset, extended: false, zulu: zulu, short: false, seconds: false)
+            case 3: return ZoneNames.iso8601(context.offset, extended: true, zulu: zulu, short: false, seconds: false)
+            case 4: return ZoneNames.iso8601(context.offset, extended: false, zulu: zulu, short: false, seconds: true)
+            default: return ZoneNames.iso8601(context.offset, extended: true, zulu: zulu, short: false, seconds: true)
+            }
+        case "V":
+            guard let names, let zone = context.zone else { return gmt(short: false) }
+            let canonical = names.canonical(zone.identifier)
+            switch count {
+            case 1: return names.text(16, canonical) ?? "unk"
+            case 2: return zone.identifier
+            case 3: return names.exemplarCity(of: canonical) ?? names.exemplarCity(of: "Etc/Unknown") ?? "Unknown"
+            default: return gmt(short: false)
+            }
+        default:
+            return ""
+        }
+    }
+}

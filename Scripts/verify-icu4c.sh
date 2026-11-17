@@ -17,6 +17,10 @@ OTHER_CALENDARS="iso8601 buddhist roc japanese coptic ethiopic ethiopic-amete-al
 # ... and 7 days of 2015 to 2025, for the months of the other calendars.
 ERA_STARTS="-3218832000 -1812153600 -1357603200 600220800 1556668800 1556582400 -2177539200 1712000000 1719800000 1727500000 1742000000 1750000000 1594000000 1420070400"
 WEEK_PATTERN="Y w W e c F D u"
+ZONE_PATTERN="HH:mm z | zzzz | Z | ZZZZ | ZZZZZ | O | OOOO | X | XX | XXX | XXXX | XXXXX | x | xxx | V | VV | VVV"
+SAMPLE_ZONES="Europe/Berlin Europe/London America/New_York America/Los_Angeles America/Sao_Paulo Australia/Sydney Asia/Kolkata Asia/Calcutta Asia/Tokyo Asia/Tehran Africa/Cairo Pacific/Apia America/St_Johns Europe/Busingen UTC Etc/GMT+5 US/Pacific Asia/Kathmandu America/Indiana/Knox Europe/Dublin Africa/Casablanca Antarctica/Troll Etc/UTC GMT"
+# 5 January 2024, 14 July 2024, 1970, 1900, 2 April 2006, 27 October 1991, 2038.
+ZONE_INSTANTS="1704445623 1720958400 0 -2194711200 1143961200 688546800 2174149845"
 SAMPLE="und en en-GB de de-AT fr fr-CA fr-ML es es-MX es-419 es-PY ja zh zh-Hant zh-Hant-HK ar ar-EG he hi th ru ko pt pt-PT sv fa am cs id ckb-IR haw"
 
 swift build -c release --product icu4s-verify 2>&1 | grep -E "error|Build complete" || true
@@ -26,6 +30,7 @@ cc -O2 -o $W/icu_regions Verification/oracle/icu_regions.c -I$ICU/include -L$ICU
 c++ -std=c++17 -O2 -o $W/icu_format Verification/oracle/icu_format.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
 c++ -std=c++17 -O2 -o $W/icu_pattern Verification/oracle/icu_pattern.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
 c++ -std=c++17 -O2 -o $W/icu_offsets Verification/oracle/icu_offsets.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
+c++ -std=c++17 -O2 -o $W/icu_zones Verification/oracle/icu_zones.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
 
 python3 -I -B - "$ICU_DATA" $W <<'PYEND'
 import os, sys
@@ -88,6 +93,12 @@ $VERIFY offsets -2840140800 2366841600 3600 < $W/zones.txt > $W/offsets-swift.tx
 DYLD_LIBRARY_PATH=$ICU/lib $W/icu_offsets -2840140800 2366841600 3600 < $W/zones.txt > $W/offsets-icu.txt
 echo "zones: $(wc -l < $W/zones.txt | tr -d ' '). Hours for each zone: 1446384. Changes of the offset that ICU4C finds: $(wc -l < $W/offsets-icu.txt | tr -d ' ')"
 echo "the changes that the library finds: $(cmp -s $W/offsets-swift.txt $W/offsets-icu.txt && echo 'the same, at the same hours, with the same offsets' || echo DIFFERENT)"
+echo
+echo "== a time zone in a pattern: 17 forms (z, Z, O, X, x, V), 24 zones, 7 points in time from 1900 to 2038 =="
+printf '%s\n' $SAMPLE_ZONES > $W/sample-zones.txt
+$VERIFY zones "$ZONE_PATTERN" $W/sample-zones.txt $ZONE_INSTANTS < $W/locales.txt > $W/zones-swift.txt
+DYLD_LIBRARY_PATH=$ICU/lib $W/icu_zones "$ZONE_PATTERN" $W/sample-zones.txt $ZONE_INSTANTS < $W/locales.txt > $W/zones-icu.txt
+python3 -I -B Verification/compare_lines.py $W/zones-swift.txt $W/zones-icu.txt
 } | tee Verification/results.txt
 # For the tests: some zones, at each third hour.
 printf '%s\n' Europe/Berlin Europe/London America/New_York America/Sao_Paulo Australia/Sydney Australia/Lord_Howe Asia/Kolkata Asia/Kathmandu Asia/Tokyo Asia/Tehran Asia/Gaza Africa/Cairo Africa/Casablanca Pacific/Apia Pacific/Chatham America/St_Johns America/Havana Europe/Dublin Europe/Busingen UTC Etc/GMT+5 US/Pacific Antarctica/Troll | DYLD_LIBRARY_PATH=$ICU/lib $W/icu_offsets -2840140800 2366841600 10800 > Tests/Golden/zone-offsets-icu4c.txt
@@ -117,4 +128,7 @@ for path in (work + "/weeks-gregorian-icu.txt", work + "/weeks-iso8601-icu.txt")
     lines += [line for line in open(path, encoding="utf-8") if line.split("\t", 1)[0] in few]
 open("Tests/Golden/weeks-icu4c.txt", "w", encoding="utf-8").write("".join(lines))
 print("Tests/Golden/weeks-icu4c.txt: %d lines" % len(lines))
+lines = [line for line in open(work + "/zones-icu.txt", encoding="utf-8") if line.split("\t", 1)[0] in few]
+open("Tests/Golden/zones-icu4c.txt", "w", encoding="utf-8").write("".join(lines))
+print("Tests/Golden/zones-icu4c.txt: %d lines" % len(lines))
 PYEND
