@@ -364,6 +364,8 @@ cp $ICU_DATA/../test/testdata/cldr/units/unitPreferencesTest.txt Tests/Golden/cl
 python3 -I -B Verification/units_test_cases.py $ICU_DATA/../test/intltest/units_test.cpp > Tests/Golden/units-test-cases.tsv
 # The cases of ICU4C's display name tests (intltest/locnmtst.cpp, loctest.cpp, cintltst/cloctst.c), for their port.
 python3 -I -B Verification/locale_display_test_cases.py $ICU_DATA/../test > Tests/Golden/locale-display-tests.tsv
+# The cases of ICU4C's data-driven conversion test (testdata/conversion.txt), for its port.
+python3 -I -B Verification/conversion_txt_cases.py $ICU_DATA/.. > Tests/Golden/conversion-txt.tsv
 # The unit identifiers of ICU4C's MeasureFormat test (intltest/measfmttest.cpp), for its port.
 python3 -I -B Verification/measfmttest_identifiers.py $ICU_DATA/../test/intltest/measfmttest.cpp > Tests/Golden/measfmttest-identifiers.tsv
 # The data file of ICU4C's number permutation test, for its port.

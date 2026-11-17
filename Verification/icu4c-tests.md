@@ -112,7 +112,7 @@ Compared with ICU4C itself (`Scripts/verify-icu4c.sh`): the 20 converters with n
 
 | File | Lines | What it tests | State |
 |---|---|---|---|
-| `intltest/convtest.cpp` with `testdata/conversion.txt` | 1,866 + 2,123 | data-driven: 306 cases for toUnicode, fromUnicode, getUnicodeSet | open (step C6) |
+| `intltest/convtest.cpp` with `testdata/conversion.txt` | 1,866 + 2,123 | data-driven: 299 cases (152 toUnicode, 118 fromUnicode, 29 getUnicodeSet) | **ported in part** (`ICU4CConversionTests`): `TestToUnicode`, `TestFromUnicode`, `TestGetUnicodeSet` run every case whose converter exists, with the input all at once (with offsets) and in pieces of 1, 3 and 7: 44, 25 and 13 cases pass; 108, 93 and 16 wait for the converters with tables and with states. The cases are taken out of `conversion.txt` by a script. Not there: `ucnv_getNextUChar`, conversion from UTF-8 with a pivot (`ucnv_convertEx`), sizes of buffers; `TestGetUnicodeSet2`, `TestDefaultIgnorableCallback`, `TestUTF8ToUTF8Overflow` and the other tests of the file: open. |
 | `cintltst/nucnvtst.c` | 5,638 | each converter | open |
 | `cintltst/ccapitst.c` | 3,892 | the API | open |
 | `cintltst/ncnvtst.c` | 2,094 | errors, input in pieces | open |
