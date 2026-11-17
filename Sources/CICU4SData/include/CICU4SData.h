@@ -35,6 +35,10 @@ static inline icu4s_date_format icu4s_date_format_tables(void) ICU4S_NAME("gette
 typedef struct ICU4S_NAME("ICUTimeZones") icu4s_time_zones { const uint8_t * _Nonnull rules; const uint8_t * _Nonnull names; const uint8_t * _Nonnull locales; } icu4s_time_zones;
 static inline icu4s_time_zones icu4s_time_zones_table(void) ICU4S_NAME("getter:ICUTimeZones.table()") { icu4s_time_zones value = { icu4s_zones_rules_v1, icu4s_zones_names_v1, icu4s_locales_v1 }; return value; }
 
+// Number formatting: numbers.
+typedef struct ICU4S_NAME("ICUNumberFormat") icu4s_number_format { const uint8_t * _Nonnull numbers; const uint8_t * _Nonnull locales; } icu4s_number_format;
+static inline icu4s_number_format icu4s_number_format_tables(void) ICU4S_NAME("getter:ICUNumberFormat.tables()") { icu4s_number_format value = { icu4s_numbers_v1, icu4s_locales_v1 }; return value; }
+
 // The calendars: the values of the key "calendar".
 // A value refers to 2 symbols: the anchor of the calendar in the data, and the function of the library
 // that computes the fields of the calendar. So an app links the code of the calendars that it names, and no other.

@@ -33,6 +33,7 @@ c++ -std=c++17 -O2 -o $W/icu_offsets Verification/oracle/icu_offsets.cpp -I$ICU/
 c++ -std=c++17 -O2 -o $W/icu_zones Verification/oracle/icu_zones.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
 c++ -std=c++17 -O2 -o $W/icu_skeletons Verification/oracle/icu_skeletons.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
 c++ -std=c++17 -O2 -o $W/icu_resolve Verification/oracle/icu_resolve.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
+c++ -std=c++17 -O2 -o $W/icu_numbers Verification/oracle/icu_numbers.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
 
 python3 -I -B - "$ICU_DATA" $W <<'PYEND'
 import os, sys
@@ -137,6 +138,16 @@ for CALENDAR in gregorian japanese hebrew; do
     DYLD_LIBRARY_PATH=$ICU/lib $W/icu_skeletons $CALENDAR Verification/skeletons.txt < $W/locales.txt > $W/skeletons-$CALENDAR-icu.txt
     python3 -I -B Verification/compare_lines.py $W/skeletons-$CALENDAR-swift.txt $W/skeletons-$CALENDAR-icu.txt | cut -c1-400
 done
+# Number formatting: skeletons of ICU (precision, rounding, grouping, signs, percent, scientific notation, numbering
+# systems) with numbers as decimal texts and as doubles. 2 differences are known (Verification/known-differences.md):
+# an exponent of 2 digits in digits outside of the first plane of Unicode, and a number above 10 to the power 34
+# rounded to an increment.
+echo
+echo "== number formatting: $(wc -l < Verification/number-skeletons.txt | tr -d ' ') skeletons, $(wc -l < Verification/numbers.txt | tr -d ' ') numbers =="
+$VERIFY numbers Verification/number-skeletons.txt Verification/numbers.txt < $W/locales.txt > $W/numbers-swift.txt
+DYLD_LIBRARY_PATH=$ICU/lib $W/icu_numbers Verification/number-skeletons.txt Verification/numbers.txt < $W/locales.txt > $W/numbers-icu.txt
+python3 -I -B Verification/compare_lines.py $W/numbers-swift.txt $W/numbers-icu.txt | head -2 | cut -c1-300
+python3 -I -B Verification/known_number_differences.py $W/numbers-swift.txt $W/numbers-icu.txt
 } | tee Verification/results.txt
 # For the tests: some zones, at each third hour.
 printf '%s\n' Europe/Berlin Europe/London America/New_York America/Sao_Paulo Australia/Sydney Australia/Lord_Howe Asia/Kolkata Asia/Kathmandu Asia/Tokyo Asia/Tehran Asia/Gaza Africa/Cairo Africa/Casablanca Pacific/Apia Pacific/Chatham America/St_Johns America/Havana Europe/Dublin Europe/Busingen UTC Etc/GMT+5 US/Pacific Antarctica/Troll | DYLD_LIBRARY_PATH=$ICU/lib $W/icu_offsets -2840140800 2366841600 10800 > Tests/Golden/zone-offsets-icu4c.txt
@@ -160,6 +171,11 @@ for path in sorted(glob.glob(work + "/format-*-icu.txt")):
     lines += [line for line in open(path, encoding="utf-8") if line.split("\t", 1)[0] in few]
 open("Tests/Golden/format-calendars-icu4c.txt", "w", encoding="utf-8").write("".join(lines))
 print("Tests/Golden/format-calendars-icu4c.txt: %d lines" % len(lines))
+# Number formatting: 6 locales.
+few = set("en de ar hi fr-CH bn".split())
+lines = [line for line in open(work + "/numbers-icu.txt", encoding="utf-8") if line.split("\t", 1)[0] in few]
+open("Tests/Golden/numbers-icu4c.txt", "w", encoding="utf-8").write("".join(lines))
+print("Tests/Golden/numbers-icu4c.txt: %d lines" % len(lines))
 # The Islamic calendar by the moon: each 20th of the days.
 lines = open(work + "/days-islamic-icu.txt", encoding="utf-8").readlines()[::20]
 open("Tests/Golden/islamic-days-icu4c.txt", "w", encoding="utf-8").write("".join(lines))

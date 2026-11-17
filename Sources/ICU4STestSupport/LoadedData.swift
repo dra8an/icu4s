@@ -40,6 +40,9 @@ public final class LoadedData: @unchecked Sendable {
     public var timeZones: ICUTimeZones {
         ICUTimeZones(rules: UnsafePointer(tables["zones/rules"]!), names: UnsafePointer(tables["zones/names"]!), locales: UnsafePointer(list))
     }
+    public var numberFormat: ICUNumberFormat {
+        ICUNumberFormat(numbers: UnsafePointer(tables["numbers"]!), locales: UnsafePointer(list))
+    }
     public var dateFormat: ICUDateFormat {
         ICUDateFormat(names: UnsafePointer(tables["dates/names"]!), patterns: UnsafePointer(tables["dates/patterns"]!),
                       numbers: UnsafePointer(tables["numbers"]!), locales: UnsafePointer(list))

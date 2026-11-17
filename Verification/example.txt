@@ -18,14 +18,14 @@ icu-data.manifest.json: written
   zones/names        locales: de en es-MX ja sv; zone: Europe/Berlin   (asked by: code)
   zones/rules        zone: Europe/Berlin   (asked by: code)
 note: the app takes locales at run time: it gets the locales of its localizations and of the configuration
-data: the locales        1,496 bytes (the full list: 9,628 bytes). 147 locales, 139 of them helper records
+data: the locales        1,508 bytes (the full list: 9,628 bytes). 148 locales, 140 of them helper records
 data: dates/names        9,620 bytes (the full table: 522,496 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: gregorian.
 data: dates/patterns     7,919 bytes (the full table: 214,297 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: gregorian.
 data: names/regions     26,473 bytes (the full table: 1,134,161 bytes). Locales with data: de en es es-419 es-MX ja sv.
-data: numbers              461 bytes (the full table: 13,835 bytes). Locales with data: de es es-419 ja sv und.
+data: numbers              922 bytes (the full table: 40,043 bytes). Locales with data: de en es es-419 ja sv und.
 data: zones/names        2,449 bytes (the full table: 3,898,935 bytes). Locales with data: de en es es-419 ja sv und.
 data: zones/rules        1,191 bytes (the full table: 131,028 bytes). Locales with data: und. Zones: 3.
-data: in total          49,609 bytes
+data: in total          50,082 bytes
 Build complete!
 de regions: Deutschland, Japan, Vereinigte Staaten
 de gregorian: Januar, Februar, März | So. Mo. Di. Mi. Do. Fr. Sa. | v. Chr., n. Chr.
@@ -44,7 +44,7 @@ es-AR regions: Alemania, Japón, Estados Unidos   [the data is not complete for 
 es-AR date: viernes, 5 de enero de 2024, 10:07:03 a.m. hora estándar de Europa central   [the data is not complete for this locale]
 fr regions: (DE), (JP), (US)   [the data is not complete for this locale, used: und]
 fr date: 2024 M01 5, Fri 10:07:03 GMT+01:00   [the data is not complete for this locale]
-the app: 427944 bytes
+the app: 533112 bytes
 icu-data.manifest.json is what the app needs now.
 exit code: 0
 
@@ -71,14 +71,14 @@ icu-data.manifest.json: written
   numbers            locales: de en es-MX ja sv   (asked by: code)
   zones/names        locales: de en es-MX ja sv; zone: Europe/Berlin   (asked by: code)
   zones/rules        zone: Europe/Berlin   (asked by: code)
-data: the locales        1,496 bytes (the full list: 9,628 bytes). 147 locales, 139 of them helper records
+data: the locales        1,508 bytes (the full list: 9,628 bytes). 148 locales, 140 of them helper records
 data: dates/names        9,945 bytes (the full table: 522,496 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: gregorian japanese.
 data: dates/patterns    11,968 bytes (the full table: 214,297 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: gregorian japanese.
 data: names/regions     26,473 bytes (the full table: 1,134,161 bytes). Locales with data: de en es es-419 es-MX ja sv.
-data: numbers              461 bytes (the full table: 13,835 bytes). Locales with data: de es es-419 ja sv und.
+data: numbers              922 bytes (the full table: 40,043 bytes). Locales with data: de en es es-419 ja sv und.
 data: zones/names        2,449 bytes (the full table: 3,898,935 bytes). Locales with data: de en es es-419 ja sv und.
 data: zones/rules        1,191 bytes (the full table: 131,028 bytes). Locales with data: und. Zones: 3.
-data: in total          53,983 bytes
+data: in total          54,456 bytes
 Build complete!
 ja japanese: 1月, 2月, 3月 | 日 月 火 水 木 金 土 | 平成, 令和
 
@@ -120,7 +120,7 @@ the debug build says: Precondition failed: the data table dates/names and the li
 == 7. An app that names a calendar of the product ICU4SCalendars ==
   + calendar hebrew (kind dates/names)
   + calendar hebrew (kind dates/patterns)
-data: in total          55,206 bytes
+data: in total          55,679 bytes
 -- without the product: the function of the calendar is missing
 Undefined symbols for architecture arm64:
   "_icu4s_fields_hebrew", referenced from:
@@ -128,7 +128,7 @@ error: Build failed
 -- with the product in the dependencies of the app
 Build complete!
 de date: Freitag, 24. Tevet 5784 AM
-the app: 839608 bytes
+the app: 961448 bytes
 
 == 8. An app that takes a time zone at run time ==
 -- with no list of zones
@@ -140,17 +140,17 @@ exit code: 1
   + zone Asia/Tokyo (kind zones/rules)
 data: zones/names        3,077 bytes (the full table: 3,898,935 bytes). Locales with data: de en es es-419 ja sv und.
 data: zones/rules        1,301 bytes (the full table: 131,028 bytes). Locales with data: und. Zones: 4.
-data: in total          50,339 bytes
+data: in total          50,808 bytes
 Build complete!
 Asia/Tokyo: 18:07 日本標準時
 America/New_York: the data does not have this time zone
 -- with all zones asked for in the configuration
   ~ zone of zones/names: now all (before: Asia/Tokyo Europe/Berlin)
   ~ zone of zones/rules: now all (before: Asia/Tokyo Europe/Berlin)
-data: zones/names      142,509 bytes (the full table: 3,898,935 bytes). Locales with data: de en es es-419 es-MX ja sv und.
+data: zones/names      142,521 bytes (the full table: 3,898,935 bytes). Locales with data: de en es es-419 es-MX ja sv und.
 data: zones/rules      131,028 bytes (the full table: 131,028 bytes). Locales with data: und. Zones: all 639.
-data: in total         318,566 bytes
+data: in total         319,931 bytes
 Build complete!
 Asia/Tokyo: 18:07 日本標準時
 America/New_York: 04:07 米国東部標準時
-the app: 692408 bytes
+the app: 814072 bytes

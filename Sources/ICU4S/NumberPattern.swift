@@ -1,0 +1,311 @@
+// A number pattern of CLDR ("#,##0.00 ¤;(#,##0.00 ¤)"), read as ICU4C reads it
+// (i18n/number_patternstring.cpp, i18n/number_affixutils.cpp).
+
+struct NumberPattern: Sendable {
+    /// One half of a pattern: the part for positive numbers, or the part after ";" for negative numbers.
+    struct Part: Sendable {
+        /// The text before and after the digits, as it is in the pattern (with quotes and signs).
+        var prefix = ""
+        var suffix = ""
+        /// The sizes of the groups from the right, -1 where the pattern has none: "#,##,##0" is 3, 2, 1.
+        var grouping = (primary: 0, secondary: -1, tertiary: -1)
+        var integerLeadingHashSigns = 0
+        var integerTrailingHashSigns = 0
+        var integerNumerals = 0
+        var integerAtSigns = 0
+        var integerTotal = 0
+        var fractionNumerals = 0
+        var fractionHashSigns = 0
+        var fractionTotal = 0
+        var hasDecimal = false
+        var hasCurrencyDecimal = false
+        var widthExceptAffixes = 0
+        /// The digits of the pattern when they are not all 0: an increment to round to ("0.05").
+        var increment: DecimalQuantity?
+        var hasExponent = false
+        var exponentHasPlusSign = false
+        var exponentZeros = 0
+        /// Padding ("*x"): where it is (0 before the prefix, 1 after it, 2 before the suffix, 3 after it), and the character.
+        var paddingLocation: Int?
+        var paddingText = ""
+        var hasPercentSign = false
+        var hasPerMilleSign = false
+        var hasCurrencySign = false
+        var hasMinusSign = false
+        var hasPlusSign = false
+    }
+
+    var positive = Part()
+    var negative: Part?
+
+    /// nil for a pattern that ICU4C does not take.
+    init?(_ pattern: String) {
+        var parser = Parser(scalars: Array(pattern.unicodeScalars))
+        guard let positive = parser.part() else { return nil }
+        self.positive = positive
+        if parser.peek == ";" {
+            parser.offset += 1
+            if parser.peek != nil {
+                guard let negative = parser.part() else { return nil }
+                self.negative = negative
+            }
+        }
+        if parser.peek != nil { return nil }
+    }
+
+    private struct Parser {
+        let scalars: [UnicodeScalar]
+        var offset = 0
+
+        var peek: UnicodeScalar? { offset < scalars.count ? scalars[offset] : nil }
+        var peek2: UnicodeScalar? { offset + 1 < scalars.count ? scalars[offset + 1] : nil }
+
+        func text(_ range: Range<Int>) -> String {
+            var out = String.UnicodeScalarView()
+            out.append(contentsOf: scalars[range])
+            return String(out)
+        }
+
+        static func isDigit(_ scalar: UnicodeScalar?) -> Bool {
+            guard let scalar else { return false }
+            return scalar.value >= 48 && scalar.value <= 57
+        }
+
+        /// One character, or a quoted text. False at the end, or for a quote that does not close.
+        mutating func literal() -> Bool {
+            guard let next = peek else { return false }
+            offset += 1
+            if next == "'" {
+                while peek != "'" {
+                    if peek == nil { return false }
+                    offset += 1
+                }
+                offset += 1
+            }
+            return true
+        }
+
+        mutating func padding(_ location: Int, _ part: inout Part) -> Bool {
+            guard peek == "*" else { return true }
+            if part.paddingLocation != nil { return false }
+            part.paddingLocation = location
+            offset += 1
+            let start = offset
+            guard literal() else { return false }
+            part.paddingText = text(start..<offset)
+            return true
+        }
+
+        mutating func affix(_ part: inout Part) -> String? {
+            let start = offset
+            while let next = peek {
+                if "#@;*.,".unicodeScalars.contains(next) || Parser.isDigit(next) { break }
+                switch next {
+                case "%": part.hasPercentSign = true
+                case "\u{2030}": part.hasPerMilleSign = true
+                case "\u{A4}": part.hasCurrencySign = true
+                case "-": part.hasMinusSign = true
+                case "+": part.hasPlusSign = true
+                default: break
+                }
+                guard literal() else { return nil }
+            }
+            return text(start..<offset)
+        }
+
+        mutating func part() -> Part? {
+            var part = Part()
+            guard padding(0, &part), let prefix = affix(&part), padding(1, &part) else { return nil }
+            part.prefix = prefix
+            var incrementDigits = "", incrementIsZero = true
+            // The digits before the decimal point.
+            loop: while let next = peek {
+                switch next {
+                case ",":
+                    part.widthExceptAffixes += 1
+                    part.grouping = (0, part.grouping.primary, part.grouping.secondary)
+                case "#":
+                    if part.integerNumerals > 0 { return nil }
+                    part.widthExceptAffixes += 1
+                    part.grouping.primary += 1
+                    if part.integerAtSigns > 0 { part.integerTrailingHashSigns += 1 } else { part.integerLeadingHashSigns += 1 }
+                    part.integerTotal += 1
+                case "@":
+                    if part.integerNumerals > 0 || part.integerTrailingHashSigns > 0 { return nil }
+                    part.widthExceptAffixes += 1
+                    part.grouping.primary += 1
+                    part.integerAtSigns += 1
+                    part.integerTotal += 1
+                default:
+                    guard Parser.isDigit(next) else { break loop }
+                    if part.integerAtSigns > 0 { return nil }
+                    part.widthExceptAffixes += 1
+                    part.grouping.primary += 1
+                    part.integerNumerals += 1
+                    part.integerTotal += 1
+                    incrementDigits.unicodeScalars.append(next)
+                    if next != "0" { incrementIsZero = false }
+                }
+                offset += 1
+            }
+            if part.grouping.primary == 0 && part.grouping.secondary != -1 { return nil }
+            if part.grouping.secondary == 0 && part.grouping.tertiary != -1 { return nil }
+            // The digits after it.
+            var hasFraction = false
+            if peek == "." {
+                offset += 1
+                hasFraction = true
+            } else if peek == "\u{A4}", peek2 == "#" || Parser.isDigit(peek2) {
+                part.hasCurrencySign = true
+                part.hasCurrencyDecimal = true
+                offset += 1
+                hasFraction = true
+            }
+            if hasFraction {
+                part.hasDecimal = true
+                part.widthExceptAffixes += 1
+                incrementDigits += "."
+                while let next = peek {
+                    if next == "#" {
+                        part.fractionHashSigns += 1
+                    } else if Parser.isDigit(next) {
+                        if part.fractionHashSigns > 0 { return nil }
+                        part.fractionNumerals += 1
+                        incrementDigits.unicodeScalars.append(next)
+                        if next != "0" { incrementIsZero = false }
+                    } else {
+                        break
+                    }
+                    part.widthExceptAffixes += 1
+                    part.fractionTotal += 1
+                    offset += 1
+                }
+            }
+            if !incrementIsZero { part.increment = DecimalQuantity(decimal: incrementDigits.hasSuffix(".") ? String(incrementDigits.dropLast()) : incrementDigits) }
+            // The exponent.
+            if peek == "E" {
+                if part.grouping.secondary != -1 { return nil }
+                offset += 1
+                part.hasExponent = true
+                part.widthExceptAffixes += 1
+                if peek == "+" {
+                    offset += 1
+                    part.exponentHasPlusSign = true
+                    part.widthExceptAffixes += 1
+                }
+                while peek == "0" {
+                    offset += 1
+                    part.exponentZeros += 1
+                    part.widthExceptAffixes += 1
+                }
+            }
+            guard padding(2, &part), let suffix = affix(&part), padding(3, &part) else { return nil }
+            part.suffix = suffix
+            return part
+        }
+    }
+}
+
+/// What to do with the sign of a number. The names are those of ICU4C.
+public enum ICUSignDisplay: Sendable {
+    /// A minus sign for a negative number. The default.
+    case auto
+    /// A sign for every number: "+5", "-5", "+0".
+    case always
+    case never
+    /// A negative number in the form of accounting, when the locale has one: "(5)".
+    case accounting
+    case accountingAlways
+    /// A sign for every number but zero.
+    case exceptZero
+    case accountingExceptZero
+    /// As auto, but no sign for a negative number that rounds to zero.
+    case negative
+    case accountingNegative
+
+    var isAccounting: Bool {
+        self == .accounting || self == .accountingAlways || self == .accountingExceptZero || self == .accountingNegative
+    }
+}
+
+/// The symbols that take the place of the signs of a pattern.
+struct NumberAffixSymbols: Sendable {
+    var minus = "-"
+    var plus = "+"
+    var percent = "%"
+    var perMille = "\u{2030}"
+    var approximately = "~"
+    /// The text for 1 to 5 currency signs: the symbol, the ISO code, the long name, the formal symbol, the narrow symbol.
+    var currency: [String] = ["\u{A4}", "XXX", "XXX", "\u{A4}", "\u{A4}"]
+}
+
+extension NumberPattern {
+    enum SignType { case positive, positiveWithSign, negative }
+
+    /// resolveSignDisplay of ICU4C. `signum`: -1 negative, 0 zero (with `negativeZero`), 1 positive.
+    static func signType(_ display: ICUSignDisplay, negative: Bool, zero: Bool) -> SignType {
+        switch display {
+        case .auto, .accounting:
+            return negative ? .negative : .positive
+        case .always, .accountingAlways:
+            return negative ? .negative : .positiveWithSign
+        case .exceptZero, .accountingExceptZero:
+            return zero ? .positive : negative ? .negative : .positiveWithSign
+        case .negative, .accountingNegative:
+            return negative && !zero ? .negative : .positive
+        case .never:
+            return .positive
+        }
+    }
+
+    /// The prefix or the suffix for a number, with the signs of the locale (patternInfoToStringBuilder and unescape of ICU4C).
+    func affix(prefix isPrefix: Bool, _ sign: SignType, approximately: Bool = false, perMilleReplacesPercent: Bool = false,
+               dropCurrencySigns: Bool = false, _ symbols: NumberAffixSymbols) -> String {
+        // Does "+" take the place of "-"?
+        let plusReplacesMinus = sign == .positiveWithSign && !positive.hasPlusSign
+        let useNegative = negative != nil && (sign == .negative || (negative!.hasMinusSign && (plusReplacesMinus || approximately)))
+        let part = useNegative ? negative! : positive
+        var raw = isPrefix ? part.prefix : part.suffix
+        // A pattern with no part for negative numbers: the sign goes before the prefix.
+        if isPrefix && !useNegative && (sign == .negative || plusReplacesMinus || approximately) { raw = "-" + raw }
+        var signSymbols = symbols.minus
+        if approximately {
+            signSymbols = symbols.approximately + (plusReplacesMinus ? symbols.plus : sign == .negative ? symbols.minus : "")
+        } else if plusReplacesMinus {
+            signSymbols = symbols.plus
+        }
+        var out = ""
+        let scalars = Array(raw.unicodeScalars)
+        var index = 0, quoted = false
+        while index < scalars.count {
+            let scalar = scalars[index]
+            index += 1
+            if scalar == "'" {
+                if index < scalars.count, scalars[index] == "'" {
+                    out += "'"
+                    index += 1
+                } else {
+                    quoted.toggle()
+                }
+                continue
+            }
+            if quoted {
+                out.unicodeScalars.append(scalar)
+                continue
+            }
+            switch scalar {
+            case "-": out += signSymbols
+            case "+": out += symbols.plus
+            case "~": out += symbols.approximately
+            case "%": out += perMilleReplacesPercent ? symbols.perMille : symbols.percent
+            case "\u{2030}": out += symbols.perMille
+            case "\u{A4}":
+                var count = 1
+                while index < scalars.count, scalars[index] == "\u{A4}" { count += 1; index += 1 }
+                if !dropCurrencySigns { out += count <= 5 ? symbols.currency[count - 1] : "\u{FFFD}" }
+            default: out.unicodeScalars.append(scalar)
+            }
+        }
+        return out
+    }
+}

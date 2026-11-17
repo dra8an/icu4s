@@ -1,5 +1,7 @@
-"""The kind numbers, first part: the numbering systems of each locale, and the digits of each system."""
+"""The kind numbers: the numbering systems of each locale, the digits of each system, the symbols and the
+patterns of numbers."""
 import os
+import re
 import sys
 import xml.etree.ElementTree as ElementTree
 
@@ -7,6 +9,8 @@ import cldr
 import tables
 
 OTHERS = {"native": 1, "traditional": 2, "finance": 3}
+# The element of each kind of pattern, and the names of its patterns (tables.NUMBER_PATTERNS, before a "-").
+PATTERN_KINDS = {"decimal": ["decimal"], "percent": ["percent"], "scientific": ["scientific"], "currency": ["currency", "accounting"]}
 
 
 class Numbers:
@@ -42,14 +46,52 @@ class Numbers:
             for element in symbols:
                 if element.tag in tables.NUMBER_SYMBOLS and cldr.usable(element, self.skipped):
                     entries[tables.number_key(system, 2, tables.NUMBER_SYMBOLS.index(element.tag))] = element.text or ""
+        for element in root.findall("./numbers/minimumGroupingDigits"):
+            if cldr.usable(element, self.skipped):
+                entries[tables.number_key(None, 0, tables.MINIMUM_GROUPING_ITEM)] = element.text
+        # The patterns. Each is at numbers/<kind>Formats[@numberSystem]/<kind>FormatLength (with no type)/<kind>Format/pattern.
+        for kind in PATTERN_KINDS:
+            for formats in root.findall("./numbers/%sFormats" % kind):
+                system = formats.get("numberSystem")
+                if formats.find("alias") is not None:
+                    self.alias(locale, formats.find("alias"), kind, system, [name for name in tables.NUMBER_PATTERNS if name.split("-")[0] in PATTERN_KINDS[kind]])
+                    continue
+                for length in formats.findall("%sFormatLength" % kind):
+                    if length.get("type") is not None:
+                        continue                      # the compact patterns: another kind
+                    for form in length.findall("%sFormat" % kind):
+                        name = "accounting" if form.get("type") == "accounting" else PATTERN_KINDS[kind][0]
+                        if form.find("alias") is not None:
+                            self.alias(locale, form.find("alias"), kind, system, [n for n in tables.NUMBER_PATTERNS if n.split("-")[0] == name])
+                            continue
+                        for element in form.findall("pattern"):
+                            if element.get("count") is not None or element.get("type") is not None:
+                                continue
+                            item = name + ("-" + element.get("alt") if element.get("alt") else "")
+                            if item in tables.NUMBER_PATTERNS and cldr.usable(element, self.skipped, alt_is_part_of_the_name=True):
+                                entries[tables.number_key(system, 3, tables.NUMBER_PATTERNS.index(item))] = element.text or ""
         if locale == "und":
             for name, digits in self.digits.items():
                 entries[tables.number_key(name, 1, 0)] = digits
 
+    def alias(self, locale, alias, kind, system, names):
+        """A "same as" rule of root, for some patterns of a system: an entry of the set 4 for each."""
+        if locale != "und":
+            sys.exit("%s: an alias of number patterns outside of root" % locale)
+        path = alias.get("path")
+        to_system = re.fullmatch(r"\.\./%sFormats\[@numberSystem='(\w+)'\]" % kind, path)
+        to_standard = path == "../currencyFormat[@type='standard']"
+        if not to_system and not to_standard:
+            sys.exit("an alias of number patterns that the reader does not know: %s" % path)
+        for name in names:
+            target = "%s/%d" % (to_system.group(1), tables.NUMBER_PATTERNS.index(name)) if to_system else \
+                "%s/%d" % (system, tables.NUMBER_PATTERNS.index(name.replace("accounting", "currency")))
+            self.own["und"][tables.number_key(system, 4, tables.NUMBER_PATTERNS.index(name))] = target
+
     def finish(self, locales):
         for locale, entries in self.own.items():
             for key, name in entries.items():
-                if key >> 24 == 0 and name not in tables.NUMBERING_SYSTEMS:
+                if key >> 24 == 0 and key & 0xFFFF < tables.MINIMUM_GROUPING_ITEM and name not in tables.NUMBERING_SYSTEMS:
                     sys.exit("%s names a numbering system with no code: %s" % (locale, name))
         table = tables.Table(self.kind)
         table.entries = cldr.without_inherited(self.own, locales.parents)

@@ -289,10 +289,10 @@
   }
  },
  {
-  "crc": 2513478120,
-  "helpers": 46,
-  "list": 564,
-  "locales": 54,
+  "crc": 3671587052,
+  "helpers": 133,
+  "list": 1436,
+  "locales": 141,
   "requests": {
    "dates/names": {
     "calendars": [
@@ -333,13 +333,13 @@
    }
   },
   "tables": {
-   "dates/names": 9608,
-   "dates/patterns": 7907,
-   "numbers": 449
+   "dates/names": 9620,
+   "dates/patterns": 7919,
+   "numbers": 922
   }
  },
  {
-  "crc": 465074901,
+  "crc": 1123442899,
   "helpers": 6,
   "list": 108,
   "locales": 8,
@@ -373,11 +373,11 @@
   "tables": {
    "dates/names": 2674,
    "dates/patterns": 3609,
-   "numbers": 297
+   "numbers": 500
   }
  },
  {
-  "crc": 1263460067,
+  "crc": 3938665598,
   "helpers": 29,
   "list": 360,
   "locales": 34,
@@ -421,11 +421,11 @@
   "tables": {
    "dates/names": 9186,
    "dates/patterns": 7299,
-   "numbers": 613
+   "numbers": 1325
   }
  },
  {
-  "crc": 4074011214,
+  "crc": 2649943376,
   "helpers": 7,
   "list": 164,
   "locales": 11,
@@ -464,14 +464,14 @@
   "tables": {
    "dates/names": 3367,
    "dates/patterns": 5425,
-   "numbers": 319
+   "numbers": 617
   }
  },
  {
-  "crc": 2385311171,
-  "helpers": 55,
-  "list": 652,
-  "locales": 62,
+  "crc": 1925222914,
+  "helpers": 142,
+  "list": 1520,
+  "locales": 149,
   "requests": {
    "dates/names": {
     "calendars": [
@@ -510,14 +510,14 @@
    }
   },
   "tables": {
-   "dates/names": 5184,
-   "dates/patterns": 4650,
-   "names/regions": 5440,
-   "numbers": 329
+   "dates/names": 5196,
+   "dates/patterns": 4662,
+   "names/regions": 5452,
+   "numbers": 813
   }
  },
  {
-  "crc": 3724697619,
+  "crc": 2271556712,
   "helpers": 7,
   "list": 120,
   "locales": 9,
@@ -567,16 +567,16 @@
   "tables": {
    "dates/names": 2674,
    "dates/patterns": 3613,
-   "numbers": 297,
+   "numbers": 500,
    "zones/names": 1225,
    "zones/rules": 1160
   }
  },
  {
-  "crc": 1657582688,
-  "helpers": 50,
-  "list": 604,
-  "locales": 58,
+  "crc": 564399860,
+  "helpers": 135,
+  "list": 1456,
+  "locales": 143,
   "requests": {
    "dates/names": {
     "calendars": [
@@ -645,18 +645,18 @@
    }
   },
   "tables": {
-   "dates/names": 9608,
-   "dates/patterns": 7907,
-   "numbers": 449,
-   "zones/names": 5798,
+   "dates/names": 9620,
+   "dates/patterns": 7919,
+   "numbers": 922,
+   "zones/names": 5810,
    "zones/rules": 6307
   }
  },
  {
-  "crc": 160656976,
-  "helpers": 124,
-  "list": 1324,
-  "locales": 129,
+  "crc": 3864862300,
+  "helpers": 127,
+  "list": 1356,
+  "locales": 132,
   "requests": {
    "dates/names": {
     "calendars": [
@@ -703,13 +703,13 @@
   "tables": {
    "dates/names": 4690,
    "dates/patterns": 5793,
-   "numbers": 316,
+   "numbers": 630,
    "zones/names": 94429,
    "zones/rules": 131028
   }
  },
  {
-  "crc": 2394704138,
+  "crc": 94305669,
   "helpers": 0,
   "list": 9628,
   "locales": 960,
@@ -753,13 +753,13 @@
   "tables": {
    "dates/names": 372972,
    "dates/patterns": 117692,
-   "numbers": 13835,
+   "numbers": 40043,
    "zones/names": 92967,
    "zones/rules": 10628
   }
  },
  {
-  "crc": 2345262725,
+  "crc": 3078999712,
   "helpers": 0,
   "list": 9628,
   "locales": 960,
@@ -793,11 +793,11 @@
    "dates/names": 372972,
    "dates/patterns": 117692,
    "names/regions": 1134161,
-   "numbers": 13835
+   "numbers": 40043
   }
  },
  {
-  "crc": 2042285189,
+  "crc": 2823227749,
   "helpers": 0,
   "list": 9628,
   "locales": 960,
@@ -827,7 +827,7 @@
    "dates/names": 522496,
    "dates/patterns": 214297,
    "names/regions": 1134161,
-   "numbers": 13835
+   "numbers": 40043
   }
  }
 ]

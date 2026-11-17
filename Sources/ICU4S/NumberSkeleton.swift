@@ -1,0 +1,216 @@
+// The settings of a number formatter as a text, in the syntax of ICU's number skeletons:
+// "percent .00 rounding-mode-half-up", "scientific/+ee/sign-always", "@@# group-off".
+// The rules are those of ICU4C (i18n/number_skeletons.cpp).
+
+extension ICUNumberOptions {
+    /// The settings that a number skeleton gives. nil for a skeleton with an error, and for a setting that
+    /// this version does not have (compact notation, currencies, units of measure).
+    public init?(skeleton: String) {
+        self.init()
+        var seen: Set<String> = []
+        for token in skeleton.split(whereSeparator: { $0 == " " || $0 == "\t" || $0 == "\n" }) {
+            let parts = token.split(separator: "/", omittingEmptySubsequences: false).map(String.init)
+            guard let stem = parts.first, !stem.isEmpty, let kind = apply(stem, Array(parts.dropFirst())) else { return nil }
+            // A setting can be in a skeleton only once.
+            guard seen.insert(kind).inserted else { return nil }
+        }
+    }
+
+    private static let signs: [String: ICUSignDisplay] = [
+        "sign-auto": .auto, "sign-always": .always, "sign-never": .never, "sign-accounting": .accounting,
+        "sign-accounting-always": .accountingAlways, "sign-except-zero": .exceptZero, "sign-accounting-except-zero": .accountingExceptZero,
+        "sign-negative": .negative, "sign-accounting-negative": .accountingNegative,
+        "+!": .always, "+_": .never, "()": .accounting, "()!": .accountingAlways, "+?": .exceptZero, "()?": .accountingExceptZero,
+        "+-": .negative, "()-": .accountingNegative,
+    ]
+    private static let roundingModes: [String: ICURoundingMode] = [
+        "rounding-mode-ceiling": .ceiling, "rounding-mode-floor": .floor, "rounding-mode-down": .down, "rounding-mode-up": .up,
+        "rounding-mode-half-even": .halfEven, "rounding-mode-half-odd": .halfOdd, "rounding-mode-half-ceiling": .halfCeiling,
+        "rounding-mode-half-floor": .halfFloor, "rounding-mode-half-down": .halfDown, "rounding-mode-half-up": .halfUp,
+    ]
+    private static let groupings: [String: ICUNumberGrouping] = [
+        "group-off": .off, "group-min2": .min2, "group-auto": .auto, "group-on-aligned": .onAligned, "group-thousands": .thousands,
+        ",_": .off, ",?": .min2, ",!": .onAligned, ",=": .thousands,
+    ]
+
+    /// The count of a character at the start of a text, and the rest.
+    private static func run(_ character: Character, _ text: Substring) -> (count: Int, rest: Substring) {
+        let rest = text.drop { $0 == character }
+        return (text.count - rest.count, rest)
+    }
+
+    /// "00##" or "00*": the fewest and the most (nil: no limit). nil for another form.
+    private static func minMax(_ text: Substring, required: Character) -> (min: Int, max: Int?, rest: Substring)? {
+        let (min, afterMin) = run(required, text)
+        if afterMin.first == "*" || afterMin.first == "+" { return (min, nil, afterMin.dropFirst()) }
+        let (more, rest) = run("#", afterMin)
+        return (min, min + more, rest)
+    }
+
+    /// Applies one token. Returns the kind of setting that it is, or nil for an error.
+    private mutating func apply(_ stem: String, _ stemOptions: [String]) -> String? {
+        if let sign = ICUNumberOptions.signs[stem], stemOptions.isEmpty { self.sign = sign; return "sign" }
+        if let mode = ICUNumberOptions.roundingModes[stem], stemOptions.isEmpty { roundingMode = mode; return "rounding mode" }
+        if let grouping = ICUNumberOptions.groupings[stem], stemOptions.isEmpty { self.grouping = grouping; return "grouping" }
+        switch stem {
+        case "notation-simple":
+            guard stemOptions.isEmpty else { return nil }
+            notation = .simple
+            return "notation"
+        case "scientific", "engineering":
+            var minExponentDigits = 1, exponentSign = ICUSignDisplay.auto
+            for option in stemOptions {
+                if option.first == "*" || option.first == "+", option.dropFirst().allSatisfy({ $0 == "e" }), option.count > 1 {
+                    minExponentDigits = option.count - 1
+                } else if let sign = ICUNumberOptions.signs[option], option.hasPrefix("sign-") {
+                    exponentSign = sign
+                } else {
+                    return nil
+                }
+            }
+            notation = .scientific(engineering: stem == "engineering", minExponentDigits: minExponentDigits, exponentSign: exponentSign)
+            return "notation"
+        case "percent", "permille", "base-unit":
+            guard stemOptions.isEmpty else { return nil }
+            unit = stem == "percent" ? .percent : stem == "permille" ? .permille : .none
+            return "unit"
+        case "%", "%x100":
+            guard stemOptions.isEmpty else { return nil }
+            unit = .percent
+            if stem == "%x100" { scalePowerOfTen = 2 }
+            return "unit"
+        case "precision-integer":
+            precision = .integer
+            return precisionOptions(stemOptions, fraction: true)
+        case "precision-unlimited":
+            precision = .unlimited
+            return precisionOptions(stemOptions, fraction: false)
+        case "precision-increment":
+            // "0.05": 5 at the magnitude -2. The digits after the decimal point are shown as they are written ("0.050": 3).
+            guard let text = stemOptions.first, let value = DecimalQuantity(decimal: text), !value.isNaN, !value.isInfinite, !value.isZeroish, !value.isNegative,
+                  text.allSatisfy({ $0.isNumber || $0 == "." }) else { return nil }
+            var magnitude = value.magnitude - value.precision + 1
+            var increment: UInt64 = 0
+            for power in stride(from: value.magnitude, through: magnitude, by: -1) {
+                let (product, overflow) = increment.multipliedReportingOverflow(by: 10)
+                if overflow { return nil }
+                increment = product + UInt64(value.digit(power))
+            }
+            if let point = text.firstIndex(of: ".") {
+                let written = -text.distance(from: point, to: text.endIndex) + 1
+                for _ in 0..<(magnitude - written) {
+                    let (product, overflow) = increment.multipliedReportingOverflow(by: 10)
+                    if overflow { return nil }
+                    increment = product
+                }
+                magnitude = written
+            }
+            precision = .increment(increment, magnitude: magnitude, minFraction: max(0, -magnitude))
+            return precisionOptions(Array(stemOptions.dropFirst()), fraction: false)
+        case "decimal-auto", "decimal-always":
+            guard stemOptions.isEmpty else { return nil }
+            decimalSeparatorAlways = stem == "decimal-always"
+            return "decimal"
+        case "integer-width-trunc":
+            guard stemOptions.isEmpty else { return nil }
+            (minIntegerDigits, maxIntegerDigits) = (0, 0)
+            return "integer width"
+        case "integer-width":
+            // "*000": at least 3. "##00": at least 2, at most 4.
+            guard stemOptions.count == 1, let option = stemOptions.first else { return nil }
+            var text = Substring(option)
+            var maximum: Int?
+            if text.first == "*" || text.first == "+" {
+                text = text.dropFirst()
+            } else {
+                let (hashes, rest) = ICUNumberOptions.run("#", text)
+                maximum = hashes
+                text = rest
+            }
+            let (zeros, rest) = ICUNumberOptions.run("0", text)
+            guard rest.isEmpty else { return nil }
+            minIntegerDigits = zeros
+            maxIntegerDigits = maximum.map { $0 + zeros }
+            return "integer width"
+        case "scale":
+            // A power of 10 moves the decimal point. Another factor: this version does not have it.
+            guard stemOptions.count == 1, let factor = DecimalQuantity(decimal: stemOptions[0]), !factor.isZeroish, !factor.isNaN, !factor.isInfinite,
+                  !factor.isNegative, factor.precision == 1, factor.digit(factor.magnitude) == 1 else { return nil }
+            scalePowerOfTen = factor.magnitude
+            return "scale"
+        case "numbering-system":
+            guard stemOptions.count == 1, numberingSystemCodes[stemOptions[0]] != nil else { return nil }
+            numberingSystem = stemOptions[0]
+            return "numbering system"
+        case "latin":
+            guard stemOptions.isEmpty else { return nil }
+            numberingSystem = "latn"
+            return "numbering system"
+        default:
+            break
+        }
+        let text = Substring(stem)
+        if stem.first == "." {
+            // ".00", ".0#", ".00*", ".": the digits after the decimal point.
+            guard let (min, max, rest) = ICUNumberOptions.minMax(text.dropFirst(), required: "0"), rest.isEmpty else { return nil }
+            precision = max == nil && min == 0 ? .unlimited : .fraction(min: min, max: max)
+            return precisionOptions(stemOptions, fraction: true)
+        }
+        if stem.first == "@" {
+            // "@@@", "@@#", "@@*": the significant digits.
+            guard let (min, max, rest) = ICUNumberOptions.minMax(text, required: "@"), rest.isEmpty else { return nil }
+            precision = .significant(min: min, max: max)
+            return precisionOptions(stemOptions, fraction: false)
+        }
+        if stem.first == "0", stem.allSatisfy({ $0 == "0" }), stemOptions.isEmpty {
+            // "000": at least 3 digits before the decimal point.
+            (minIntegerDigits, maxIntegerDigits) = (stem.count, nil)
+            return "integer width"
+        }
+        if stem.first == "E" {
+            // "E0", "EE00", "E+!0", "E+?0": scientific notation in short.
+            var rest = text.dropFirst()
+            var engineering = false, exponentSign = ICUSignDisplay.auto
+            if rest.first == "E" { engineering = true; rest = rest.dropFirst() }
+            if rest.first == "+" {
+                rest = rest.dropFirst()
+                if rest.first == "!" { exponentSign = .always } else if rest.first == "?" { exponentSign = .exceptZero } else { return nil }
+                rest = rest.dropFirst()
+            }
+            guard !rest.isEmpty, rest.allSatisfy({ $0 == "0" }), stemOptions.isEmpty else { return nil }
+            notation = .scientific(engineering: engineering, minExponentDigits: rest.count, exponentSign: exponentSign)
+            return "notation"
+        }
+        return nil
+    }
+
+    /// The options after a precision: significant digits for a precision in fraction digits ("@@", "@@*", "@##r"),
+    /// and "w" (no zeros after a whole number).
+    private mutating func precisionOptions(_ given: [String], fraction: Bool) -> String? {
+        var options = given
+        if fraction, let option = options.first, option.first == "@", case .fraction(let minFraction, let maxFraction) = precision {
+            options.removeFirst()
+            guard let (minSig, maxSig, rest) = ICUNumberOptions.minMax(Substring(option), required: "@") else { return nil }
+            if !rest.isEmpty {
+                // "@@#r", "@@#s": both limits, and which of them wins.
+                guard maxSig != nil, rest == "r" || rest == "s" else { return nil }
+                precision = .fractionAndSignificant(minFraction: minFraction, maxFraction: maxFraction, minSignificant: minSig, maxSignificant: maxSig,
+                                                    relaxed: rest == "r", retainTrailingZeros: false)
+            } else if let maxSig {
+                // "@##": at most 3 significant digits.
+                guard minSig == 1 else { return nil }
+                precision = .fractionAndSignificant(minFraction: minFraction, maxFraction: maxFraction, minSignificant: 1, maxSignificant: maxSig,
+                                                    relaxed: false, retainTrailingZeros: true)
+            } else {
+                // "@@*": at least 2 significant digits.
+                precision = .fractionAndSignificant(minFraction: minFraction, maxFraction: maxFraction, minSignificant: 1, maxSignificant: minSig,
+                                                    relaxed: true, retainTrailingZeros: true)
+            }
+        }
+        if options.first == "w" {
+            options.removeFirst()
+            hideTrailingZerosIfWhole = true
+        }
+        return options.isEmpty ? "precision" : nil
+    }
+}

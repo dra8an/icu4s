@@ -95,6 +95,31 @@ case "skeletons":
         }
         print(out, terminator: "")
     }
+case "numbers":
+    // icu4s-verify numbers <skeletons file> <numbers file>     standard input: one locale on each line
+    // A number with "d:" before it is formatted as a Double, else with every digit of its text.
+    // Each line of the output: locale, skeleton, number, the text. "ERROR": the library does not take the skeleton.
+    let skeletons = try! String(contentsOfFile: arguments[1], encoding: .utf8).split(separator: "\n").map(String.init)
+    let numbers = try! String(contentsOfFile: arguments[2], encoding: .utf8).split(separator: "\n").map(String.init)
+    while let locale = readLine() {
+        var out = ""
+        for skeleton in skeletons {
+            let formatter = ICUNumberOptions(skeleton: skeleton).map { data.numberFormat.formatter($0, inLocaleIdentifier: locale) }
+            for number in numbers {
+                var text = "ERROR"
+                if let formatter {
+                    if number.hasPrefix("d:") {
+                        let value = number.dropFirst(2)
+                        text = formatter.format(value == "NaN" ? Double.nan : value == "Infinity" ? .infinity : value == "-Infinity" ? -.infinity : Double(value)!)
+                    } else {
+                        text = formatter.format(decimal: number) ?? "ERROR"
+                    }
+                }
+                out += "\(locale)\t\(skeleton)\t\(number)\t\(text)\n"
+            }
+        }
+        print(out, terminator: "")
+    }
 case "offsets":
     // icu4s-verify offsets <first> <last> <step>     standard input: one zone identifier on each line
     // For each zone: a line for the first point in time, and a line where the offset is not the offset of the point before.

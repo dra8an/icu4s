@@ -127,6 +127,7 @@ numbers: a key is 32 bits: numbering system (8 bits), set (8 bits), item (16 bit
         numbering system   0 for what belongs to the locale and to no system; else see NUMBERING_SYSTEMS
         set 0, system 0    item 0: the default numbering system of the locale, for example "latn"
                            item 1 native, 2 traditional, 3 finance: the other numbering systems
+                           item 4: the minimum grouping digits ("2": 1000 has no group separator, 10,000 has)
         set 1, in root     item 0: the 10 digits of the system (only for systems with digits)
         set 2              the symbols of the locale for the system: item 0 decimal, 1 group, 2 list, 3 percent sign,
                            4 plus sign, 5 minus sign, 6 approximately sign, 7 exponential, 8 superscripting exponent,
@@ -134,6 +135,11 @@ numbers: a key is 32 bits: numbering system (8 bits), set (8 bits), item (16 bit
                            14 currency group
                            When no locale of the chain has a symbol for the system, the symbol is the one for
                            "latn": root says so for each system that has no symbols of its own.
+        set 3              the number patterns of the locale for the system: item 0 decimal, 1 percent, 2 scientific,
+                           3 currency, 4 currency for accounting; 5 and 6: the same 2 with no currency sign;
+                           7 and 8: the same 2 for a currency sign that is letters
+        set 4, in root     where to look when no locale of the chain has a pattern (set 3) for the system:
+                           "latn/3" is the item 3 of the system "latn". These are the "same as" rules of root.
     No section.
 """
 import struct
@@ -175,6 +181,9 @@ NUMBERING_SYSTEMS = {name: code + 1 for code, name in enumerate("""
     tirh tnsa tols vaii wara wcho
 """.split())}
 NUMBERING_SYSTEM_NAMES = {code: name for name, code in NUMBERING_SYSTEMS.items()}
+NUMBER_PATTERNS = ["decimal", "percent", "scientific", "currency", "accounting", "currency-noCurrency", "accounting-noCurrency",
+                   "currency-alphaNextToNumber", "accounting-alphaNextToNumber"]
+MINIMUM_GROUPING_ITEM = 4  # numbers: system 0, set 0
 NUMBER_SYMBOLS = ["decimal", "group", "list", "percentSign", "plusSign", "minusSign", "approximatelySign", "exponential",
                   "superscriptingExponent", "perMille", "infinity", "nan", "timeSeparator", "currencyDecimal", "currencyGroup"]
 PATTERN_SETS = ["dateFormats", "timeFormats", "dateTimeFormats", "dateTimeFormats-atTime", "dateTimeFormats-relative",

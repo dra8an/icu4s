@@ -1,0 +1,288 @@
+// A number as decimal digits, for formatting: what ICU4C calls a DecimalQuantity
+// (i18n/number_decimalquantity.cpp). Rounding works on these digits, so the result is exact:
+// 0.15 with one digit after the decimal point is 0.2 (the half goes to the even digit),
+// and not 0.1, which the binary value of 0.15 (0.1499999...) would give.
+
+/// How to round. The names are those of ICU4C.
+public enum ICURoundingMode: Sendable {
+    /// To the next number toward positive infinity.
+    case ceiling
+    /// To the next number toward negative infinity.
+    case floor
+    /// Toward zero.
+    case down
+    /// Away from zero.
+    case up
+    /// To the nearest number; a half goes to the even digit. The default.
+    case halfEven
+    case halfOdd
+    /// To the nearest number; a half goes toward zero.
+    case halfDown
+    /// To the nearest number; a half goes away from zero.
+    case halfUp
+    case halfCeiling
+    case halfFloor
+}
+
+struct DecimalQuantity: Sendable {
+    /// The digits, the least significant first, with no zero at either end. Empty: the value is zero.
+    private(set) var digits: [UInt8] = []
+    /// The power of 10 of the least significant digit. 0 for the value zero.
+    private(set) var scale = 0
+    var isNegative = false
+    var isInfinite = false
+    var isNaN = false
+    /// The fewest digits to show before and after the decimal point.
+    var minInteger = 0
+    var minFraction = 0
+    /// The exponent that a notation took out of the number (scientific, compact), for the plural rules.
+    var exponent = 0
+
+    var precision: Int { digits.count }
+    var isZeroish: Bool { digits.isEmpty }
+    /// The power of 10 of the most significant digit. Only for a value that is not zero.
+    var magnitude: Int { scale + digits.count - 1 }
+
+    private func digit(atPosition position: Int) -> UInt8 {
+        position >= 0 && position < digits.count ? digits[position] : 0
+    }
+
+    /// The digit at a power of 10: 0 where the number has none.
+    func digit(_ magnitude: Int) -> UInt8 { digit(atPosition: magnitude - scale) }
+
+    /// The highest and the lowest power of 10 to show.
+    var upperDisplayMagnitude: Int { max(minInteger, scale + digits.count) - 1 }
+    var lowerDisplayMagnitude: Int { min(-minFraction, scale) }
+
+    init() {}
+
+    init(_ value: Int) {
+        isNegative = value < 0
+        var left = value.magnitude
+        while left > 0 {
+            digits.append(UInt8(left % 10))
+            left /= 10
+        }
+        compact()
+    }
+
+    /// The shortest decimal digits that give this value back, as ICU4C takes them.
+    init(_ value: Double) {
+        isNegative = value.sign == .minus
+        if value.isNaN { isNaN = true; isNegative = false; return }
+        if value.isInfinite { isInfinite = true; return }
+        if value == 0 { return }
+        // The description of a Double in Swift is these digits: "123.456", "1e-05", "1.5e+20".
+        self.set(Array("\(value.magnitude)".utf8))
+    }
+
+    /// A number in decimal notation: "-12.50", "1e-7". nil when the text is not a number.
+    init?(decimal text: String) {
+        var bytes = Array(text.utf8)
+        if bytes.first == UInt8(ascii: "-") { isNegative = true; bytes.removeFirst() } else if bytes.first == UInt8(ascii: "+") { bytes.removeFirst() }
+        if bytes == Array("NaN".utf8) { isNaN = true; isNegative = false; return }
+        if bytes == Array("Infinity".utf8) || bytes == Array("inf".utf8) { isInfinite = true; return }
+        guard !bytes.isEmpty, set(bytes) else { return nil }
+    }
+
+    /// Reads "digits[.digits][e[+-]digits]". False when the text is not of this form.
+    @discardableResult private mutating func set(_ bytes: [UInt8]) -> Bool {
+        var mantissa: [UInt8] = [], fraction = 0, seenPoint = false, exponent = 0, index = 0, seenDigit = false
+        while index < bytes.count {
+            let byte = bytes[index]
+            if byte >= 48 && byte <= 57 {
+                mantissa.append(byte - 48)
+                if seenPoint { fraction += 1 }
+                seenDigit = true
+            } else if byte == UInt8(ascii: "."), !seenPoint {
+                seenPoint = true
+            } else if byte == UInt8(ascii: "e") || byte == UInt8(ascii: "E") {
+                guard let value = Int(String(decoding: bytes[(index + 1)...], as: UTF8.self)) else { return false }
+                exponent = value
+                break
+            } else {
+                return false
+            }
+            index += 1
+        }
+        guard seenDigit else { return false }
+        digits = mantissa.reversed()
+        scale = exponent - fraction
+        compact()
+        return true
+    }
+
+    /// Takes the zeros away from both ends. The value zero has no digits and the scale 0.
+    private mutating func compact() {
+        while let last = digits.last, last == 0 { digits.removeLast() }
+        var zeros = 0
+        while zeros < digits.count, digits[zeros] == 0 { zeros += 1 }
+        if zeros > 0 {
+            digits.removeFirst(zeros)
+            scale += zeros
+        }
+        if digits.isEmpty { scale = 0 }
+    }
+
+    /// Multiplies by a power of 10.
+    mutating func adjustMagnitude(_ delta: Int) {
+        if !digits.isEmpty { scale += delta }
+    }
+
+    /// Takes away the lowest digits.
+    private mutating func shiftRight(_ count: Int) {
+        digits.removeFirst(min(count, digits.count))
+        scale += count
+    }
+
+    private mutating func setLowestDigit(_ digit: UInt8) {
+        if digits.isEmpty { digits.append(digit) } else { digits[0] = digit }
+    }
+
+    /// Keeps at most this many digits before the decimal point: the higher ones are cut off (12345 with 3 is 345).
+    mutating func applyMaxInteger(_ maximum: Int) {
+        guard !digits.isEmpty else { return }
+        if maximum <= scale {
+            digits = []
+            scale = 0
+            return
+        }
+        if maximum <= magnitude {
+            digits.removeLast(magnitude - maximum + 1)
+            compact()
+        }
+    }
+
+    private enum Section { case lower, midpoint, upper }
+
+    /// True to round toward zero (getRoundingDirection of ICU4C).
+    private static func roundsDown(_ mode: ICURoundingMode, isEven: Bool, isNegative: Bool, _ section: Section) -> Bool {
+        switch mode {
+        case .up: return false
+        case .down: return true
+        case .ceiling: return isNegative
+        case .floor: return !isNegative
+        case .halfUp: return section == .lower
+        case .halfDown: return section != .upper
+        case .halfEven: return section == .lower || (section == .midpoint && isEven)
+        case .halfOdd: return section == .lower || (section == .midpoint && !isEven)
+        case .halfCeiling: return section == .lower || (section == .midpoint && isNegative)
+        case .halfFloor: return section == .lower || (section == .midpoint && !isNegative)
+        }
+    }
+
+    /// Rounds to a power of 10: -2 keeps 2 digits after the decimal point. `nickel`: to 5 of that power (0.05).
+    mutating func round(toMagnitude magnitude: Int, _ mode: ICURoundingMode, nickel: Bool = false) {
+        // The digits below this position are rounded away.
+        guard magnitude > Int.min / 2 else { return }
+        let position = magnitude - scale
+        var trailing = digit(atPosition: position)
+        if position <= 0 && (!nickel || trailing == 0 || trailing == 5) { return }
+        if digits.isEmpty { return }
+        let leading = digit(atPosition: position - 1)
+        var section: Section
+        if nickel && trailing != 2 && trailing != 7 {
+            section = trailing < 2 ? .lower : trailing < 5 ? .upper : trailing < 7 ? .lower : .upper
+        } else if leading < 5 {
+            section = .lower
+        } else if leading > 5 {
+            section = .upper
+        } else {
+            section = .midpoint
+            var lower = position - 2
+            while lower >= 0 {
+                if digit(atPosition: lower) != 0 { section = .upper; break }
+                lower -= 1
+            }
+        }
+        let isEven = nickel
+            ? trailing < 2 || trailing > 7 || (trailing == 2 && section != .upper) || (trailing == 7 && section == .upper)
+            : trailing % 2 == 0
+        let down = DecimalQuantity.roundsDown(mode, isEven: isEven, isNegative: isNegative, section)
+        if position >= digits.count {
+            digits = []
+            scale = magnitude
+        } else {
+            shiftRight(position)
+        }
+        if nickel {
+            if trailing < 5 && down {
+                setLowestDigit(0)
+                compact()
+                return
+            } else if trailing >= 5 && !down {
+                setLowestDigit(9)
+                trailing = 9
+            } else {
+                setLowestDigit(5)
+                return
+            }
+        }
+        if !down {
+            if trailing == 9 {
+                var nines = 0
+                while digit(atPosition: nines) == 9 { nines += 1 }
+                shiftRight(nines)
+            }
+            setLowestDigit(digit(atPosition: 0) + 1)
+        }
+        compact()
+    }
+
+    /// Rounds to a multiple of an increment: 5 at the magnitude -2 is 0.05.
+    mutating func round(toIncrement increment: UInt64, magnitude: Int, _ mode: ICURoundingMode) {
+        guard !digits.isEmpty, increment > 0 else { return }
+        // The value divided by the increment, to 40 digits; a rest that is not zero is one more digit, so the rounding is exact.
+        var quotient: [UInt8] = []          // the most significant digit first
+        var rest: UInt64 = 0
+        var quotientScale = scale - magnitude
+        for digit in digits.reversed() {
+            let (high, low) = rest.multipliedFullWidth(by: 10)
+            precondition(high == 0, "the increment is too large")
+            rest = low + UInt64(digit)
+            quotient.append(UInt8(rest / increment))
+            rest %= increment
+        }
+        var more = 0
+        while rest != 0 && more < 40 {
+            rest *= 10
+            quotient.append(UInt8(rest / increment))
+            rest %= increment
+            quotientScale -= 1
+            more += 1
+        }
+        if rest != 0 {
+            quotient.append(1)
+            quotientScale -= 1
+        }
+        digits = quotient.reversed()
+        scale = quotientScale
+        compact()
+        round(toMagnitude: 0, mode)
+        // Times the increment.
+        var carry: UInt64 = 0
+        var product: [UInt8] = []
+        for digit in digits {
+            let value = UInt64(digit) * increment + carry
+            product.append(UInt8(value % 10))
+            carry = value / 10
+        }
+        while carry > 0 {
+            product.append(UInt8(carry % 10))
+            carry /= 10
+        }
+        let productScale = scale + magnitude
+        digits = product
+        scale = digits.isEmpty ? 0 : productScale
+        compact()
+    }
+
+    /// The value as a Double, for the plural rules.
+    var doubleValue: Double {
+        if isNaN { return .nan }
+        if isInfinite { return isNegative ? -.infinity : .infinity }
+        if digits.isEmpty { return isNegative ? -0.0 : 0 }
+        let text = String(decoding: digits.reversed().map { $0 + 48 }, as: UTF8.self) + "e\(scale)"
+        return (isNegative ? -1 : 1) * (Double(text) ?? 0)
+    }
+}

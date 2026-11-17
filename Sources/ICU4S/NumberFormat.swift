@@ -1,0 +1,327 @@
+// Number formatting: a number as text in a locale, with the patterns, the symbols and the digits of
+// the kind "numbers". The steps are those of the number formatter of ICU4C (i18n/number_formatimpl.cpp,
+// number_rounding.cpp, number_grouping.cpp, number_scientific.cpp), so that the text is the same.
+
+extension ICUNumberFormat: @unchecked @retroactive Sendable {}
+
+/// How many digits a number has after rounding. The names are those of ICU4C.
+public enum ICUNumberPrecision: Sendable, Equatable {
+    /// No rounding: every digit of the number.
+    case unlimited
+    /// Digits after the decimal point: at least `min`, at most `max` (nil: no limit).
+    case fraction(min: Int, max: Int?)
+    /// Significant digits: at least `min`, at most `max` (nil: no limit).
+    case significant(min: Int, max: Int?)
+    /// Both limits. `relaxed`: the limit that keeps more digits wins. Otherwise the one that keeps fewer.
+    /// `retainTrailingZeros`: the zeros that either limit asks for stay.
+    case fractionAndSignificant(minFraction: Int, maxFraction: Int?, minSignificant: Int, maxSignificant: Int?, relaxed: Bool, retainTrailingZeros: Bool)
+    /// A multiple of an increment: 5 at the magnitude -2 is 0.05. `minFraction`: digits after the decimal point.
+    case increment(UInt64, magnitude: Int, minFraction: Int)
+
+    public static let integer = ICUNumberPrecision.fraction(min: 0, max: 0)
+}
+
+/// Where a number has group separators. The names are those of ICU4C.
+public enum ICUNumberGrouping: Sendable {
+    case off
+    /// As the locale has it, but not in a number with only 4 digits before the decimal point (and 5 in some locales).
+    case min2
+    /// As the locale has it. The default.
+    case auto
+    /// Always, in the groups of the locale.
+    case onAligned
+    /// Always, in groups of 3.
+    case thousands
+}
+
+/// The settings of a number formatter. The defaults are those of ICU4C's NumberFormatter.
+public struct ICUNumberOptions: Sendable {
+    public enum Notation: Sendable, Equatable {
+        case simple
+        /// "1.234E3". `engineering`: the exponent is a multiple of 3.
+        case scientific(engineering: Bool = false, minExponentDigits: Int = 1, exponentSign: ICUSignDisplay = .auto)
+    }
+
+    public enum Unit: Sendable, Equatable {
+        case none
+        /// The percent sign of the locale. The number is not multiplied by 100: see `scale`.
+        case percent
+        case permille
+    }
+
+    public var notation = Notation.simple
+    public var unit = Unit.none
+    /// nil: at most 6 digits after the decimal point.
+    public var precision: ICUNumberPrecision?
+    /// True: no decimal point and no zeros after it when the rounded number is whole.
+    public var hideTrailingZerosIfWhole = false
+    public var roundingMode = ICURoundingMode.halfEven
+    public var grouping = ICUNumberGrouping.auto
+    /// The digits before the decimal point: at least this many (with zeros), and at most this many (nil: no limit).
+    public var minIntegerDigits = 1
+    public var maxIntegerDigits: Int?
+    public var sign = ICUSignDisplay.auto
+    /// True: a decimal point also after a whole number.
+    public var decimalSeparatorAlways = false
+    /// The number is multiplied by 10 to this power before it is formatted (2 for a percentage of a fraction).
+    public var scalePowerOfTen = 0
+    /// The numbering system, for example "arab". nil: the default system of the locale.
+    public var numberingSystem: String?
+
+    public init() {}
+}
+
+/// A formatter of numbers in one locale.
+public struct ICUNumberFormatter: Sendable {
+    public let options: ICUNumberOptions
+    /// The locale that the caller asked for, in canonical form.
+    public let requestedLocale: String
+    /// True when the data has all that the full data has for the locale.
+    public let isComplete: Bool
+    /// The numbering system of the digits, for example "latn".
+    public let numberingSystem: String
+
+    let digits: [String]
+    let symbols: [String]           // by the item numbers of the table (see DataBuild/tables.py)
+    let affixSymbols: NumberAffixSymbols
+    let pattern: NumberPattern
+    let groupingPrimary: Int
+    let groupingSecondary: Int
+    let minGrouping: Int
+
+    init(numbers: NumbersTable, locale: String, options: ICUNumberOptions) {
+        self.options = options
+        let place = LocaleStart(table: numbers.table, kind: "numbers", identifier: locale)
+        requestedLocale = place.requested
+        isComplete = place.isComplete
+        let system = options.numberingSystem ?? numbers.defaultDigits(from: place.start).system
+        let found = numbers.digits(of: system, from: place.start)
+        numberingSystem = found.digits == nil && system != "latn" ? "latn" : system     // a system with no digits: those of ASCII
+        digits = found.digits ?? (0...9).map(String.init)
+        let defaults = [".", ",", ";", "%", "+", "-", "~", "E", "\u{D7}", "\u{2030}", "\u{221E}", "NaN", ":", ".", ","]
+        var symbols = defaults
+        for item in 0..<defaults.count {
+            if let text = numbers.symbol(item, system: numberingSystem, from: place.start) { symbols[item] = text }
+        }
+        // The decimal and group separators for currencies are those for numbers when the locale has none.
+        for (item, other) in [(13, 0), (14, 1)] where numbers.symbol(item, system: numberingSystem, from: place.start) == nil {
+            symbols[item] = symbols[other]
+        }
+        self.symbols = symbols
+        affixSymbols = NumberAffixSymbols(minus: symbols[5], plus: symbols[4], percent: symbols[3], perMille: symbols[9], approximately: symbols[6])
+        // The pattern gives the places of the signs and the sizes of the groups.
+        let item = options.unit == .none ? 0 : 1
+        let text = numbers.pattern(item, system: numberingSystem, from: place.start) ?? (item == 0 ? "#,##0.###" : "#,##0%")
+        pattern = NumberPattern(text) ?? NumberPattern("#,##0.###")!
+        // Grouper::setLocaleData of ICU4C.
+        let locale = Int(numbers.minimumGrouping(from: place.start) ?? "1") ?? 1
+        var primary = pattern.positive.grouping.primary, secondary = pattern.positive.grouping.secondary
+        if secondary == -1 { primary = options.grouping == .onAligned ? 3 : -1 }
+        if pattern.positive.grouping.tertiary == -1 { secondary = primary }
+        switch options.grouping {
+        case .off: (groupingPrimary, groupingSecondary, minGrouping) = (-1, -1, 1)
+        case .auto: (groupingPrimary, groupingSecondary, minGrouping) = (primary, secondary, locale)
+        case .min2: (groupingPrimary, groupingSecondary, minGrouping) = (primary, secondary, max(2, locale))
+        case .onAligned: (groupingPrimary, groupingSecondary, minGrouping) = (primary, secondary, 1)
+        case .thousands: (groupingPrimary, groupingSecondary, minGrouping) = (3, 3, 1)
+        }
+    }
+
+    public func format(_ value: Double) -> String { format(DecimalQuantity(value)) }
+    public func format(_ value: Int) -> String { format(DecimalQuantity(value)) }
+
+    /// A number in decimal notation, with every digit of it: "1234567890.0123456789". nil when the text is not a number.
+    public func format(decimal text: String) -> String? { DecimalQuantity(decimal: text).map(format) }
+
+    // ------------------------------------------------------------ rounding
+
+    /// RoundingImpl::apply of ICU4C.
+    func round(_ value: inout DecimalQuantity) {
+        if value.isNaN || value.isInfinite { return }
+        let mode = options.roundingMode
+        let noLimit = Int.min
+        func fractionMagnitude(_ max: Int?) -> Int { max.map { -$0 } ?? noLimit }
+        func significantMagnitude(_ max: Int?) -> Int { max.map { (value.isZeroish ? 0 : value.magnitude) - $0 + 1 } ?? noLimit }
+        func displayFraction(_ min: Int) -> Int { min == 0 ? Int.max : -min }
+        func displaySignificant(_ min: Int) -> Int { (value.isZeroish ? 0 : value.magnitude) - min + 1 }
+        var minFraction = 0
+        switch options.precision ?? .fraction(min: 0, max: 6) {
+        case .unlimited:
+            break
+        case .fraction(let min, let max):
+            value.round(toMagnitude: fractionMagnitude(max), mode)
+            minFraction = Swift.max(0, -displayFraction(min))
+        case .significant(let min, let max):
+            value.round(toMagnitude: significantMagnitude(max), mode)
+            minFraction = Swift.max(0, -displaySignificant(min))
+            if value.isZeroish && min > 0 { value.minInteger = Swift.max(value.minInteger, 1) }
+        case .fractionAndSignificant(let minFrac, let maxFrac, let minSig, let maxSig, let relaxed, let retain):
+            let byFraction = fractionMagnitude(maxFrac)
+            var bySignificant = significantMagnitude(maxSig)
+            let magnitude = relaxed ? Swift.min(byFraction, bySignificant) : Swift.max(byFraction, bySignificant)
+            if !value.isZeroish {
+                let upper = value.magnitude
+                value.round(toMagnitude: magnitude, mode)
+                if !value.isZeroish && value.magnitude != upper && byFraction == bySignificant { bySignificant += 1 }
+            }
+            let displayByFraction = displayFraction(minFrac), displayBySignificant = displaySignificant(minSig)
+            let display: Int
+            if retain {
+                display = Swift.min(displayByFraction, displayBySignificant)
+            } else if relaxed {
+                display = bySignificant <= byFraction ? displayBySignificant : displayByFraction
+            } else {
+                display = bySignificant <= byFraction ? displayByFraction : displayBySignificant
+            }
+            minFraction = Swift.max(0, -display)
+        case .increment(let increment, let magnitude, let min):
+            if increment == 1 {
+                value.round(toMagnitude: magnitude, mode)
+            } else if increment == 5 {
+                value.round(toMagnitude: magnitude, mode, nickel: true)
+            } else {
+                value.round(toIncrement: increment, magnitude: magnitude, mode)
+            }
+            minFraction = min
+        }
+        // With "hide trailing zeros if whole", the zeros stay only when the number has a fraction.
+        if !options.hideTrailingZerosIfWhole || value.lowerDisplayMagnitudeOfDigits < 0 { value.minFraction = minFraction }
+    }
+
+    // ------------------------------------------------------------ the text
+
+    func format(_ input: DecimalQuantity) -> String {
+        var value = input
+        if !value.isNaN && !value.isInfinite { value.adjustMagnitude(options.scalePowerOfTen) }
+        var exponentText = ""
+        switch options.notation {
+        case .simple:
+            round(&value)
+        case .scientific(let engineering, let minExponentDigits, let exponentSign):
+            // ScientificHandler of ICU4C: the number is moved so that it has one digit before the decimal point
+            // (1 to 3 digits with "engineering"), then rounded; when the rounding gives one digit more, moved again.
+            var exponent = 0
+            if value.isNaN || value.isInfinite {
+                break
+            } else if value.isZeroish {
+                round(&value)
+            } else {
+                let interval = engineering ? 3 : 1
+                func multiplier(_ magnitude: Int) -> Int {
+                    let shown = interval <= 1 ? 1 : ((magnitude % interval + interval) % interval) + 1
+                    return shown - magnitude - 1
+                }
+                let magnitude = value.magnitude
+                var chosen = multiplier(magnitude)
+                value.adjustMagnitude(chosen)
+                round(&value)
+                if !value.isZeroish && value.magnitude != magnitude + chosen {
+                    let other = multiplier(magnitude + 1)
+                    if other != chosen {
+                        value.adjustMagnitude(other - chosen)
+                        round(&value)
+                        chosen = other
+                    }
+                }
+                exponent = -chosen
+            }
+            // A number that is not finite has no exponent.
+            if value.isNaN || value.isInfinite { break }
+            exponentText = symbols[7]
+            if exponent < 0 && exponentSign != .never { exponentText += symbols[5] } else if exponent >= 0 && exponentSign == .always { exponentText += symbols[4] }
+            var left = abs(exponent), written: [String] = []
+            while written.count < minExponentDigits || left > 0 {
+                written.append(digits[left % 10])
+                left /= 10
+            }
+            exponentText += written.reversed().joined()
+        }
+        // The width of the whole part.
+        value.minInteger = max(value.minInteger, options.minIntegerDigits)
+        if let maximum = options.maxIntegerDigits { value.applyMaxInteger(maximum) }
+
+        var number = ""
+        if value.isInfinite {
+            number = symbols[10]
+        } else if value.isNaN {
+            number = symbols[11]
+        } else {
+            let upper = value.upperDisplayMagnitude
+            var magnitude = upper
+            while magnitude >= 0 {
+                number += digits[Int(value.digit(magnitude))]
+                // A group separator after the digit at `magnitude`.
+                if magnitude > 0 && groupsAt(magnitude, upper) { number += symbols[1] }
+                magnitude -= 1
+            }
+            let lower = value.lowerDisplayMagnitude
+            if lower < 0 || options.decimalSeparatorAlways { number += symbols[0] }
+            magnitude = -1
+            while magnitude >= lower {
+                number += digits[Int(value.digit(magnitude))]
+                magnitude -= 1
+            }
+            if number.isEmpty { number = digits[0] }
+        }
+        number += exponentText
+        // "Not a number" counts as zero for the sign, as in ICU4C.
+        let sign = NumberPattern.signType(options.sign, negative: value.isNegative && !value.isNaN, zero: value.isZeroish && !value.isInfinite)
+        let perMille = options.unit == .permille
+        return pattern.affix(prefix: true, sign, perMilleReplacesPercent: perMille, affixSymbols) + number
+            + pattern.affix(prefix: false, sign, perMilleReplacesPercent: perMille, affixSymbols)
+    }
+
+    /// Grouper::groupAtPosition of ICU4C: a separator at the left of the digit at a power of 10.
+    private func groupsAt(_ position: Int, _ upperDisplayMagnitude: Int) -> Bool {
+        if groupingPrimary == -1 || groupingPrimary == 0 { return false }
+        let beyond = position - groupingPrimary
+        return beyond >= 0 && beyond % groupingSecondary == 0 && upperDisplayMagnitude - groupingPrimary + 1 >= minGrouping
+    }
+}
+
+extension DecimalQuantity {
+    /// The lowest power of 10 that has a digit: below 0 when the number has a fraction.
+    var lowerDisplayMagnitudeOfDigits: Int { isZeroish ? 0 : magnitude - precision + 1 }
+}
+
+extension NumbersTable {
+    /// A pattern of the locale for a numbering system (see DataBuild/tables.py: the set 3). When no locale of the
+    /// chain has it, root says where else to look (the set 4): the pattern of "latn", or the currency pattern.
+    func pattern(_ item: Int, system: String, from start: Int?) -> String? {
+        guard var code = numberingSystemCodes[system], let root = table.locales.locale("und".utf8) else { return nil }
+        var item = item
+        for _ in 0..<4 {
+            if let found = table.find(from: start, key: code << 24 | 3 << 16 | item) { return table.string(found.reference) }
+            guard let reference = table.reference(locale: root, key: code << 24 | 4 << 16 | item) else { return nil }
+            let parts = table.string(reference).split(separator: "/")
+            guard parts.count == 2, let nextCode = numberingSystemCodes[String(parts[0])], let nextItem = Int(parts[1]) else { return nil }
+            (code, item) = (nextCode, nextItem)
+        }
+        return nil
+    }
+
+    /// The fewest digits before the first group separator that a number must have to get separators at all.
+    func minimumGrouping(from start: Int?) -> String? {
+        table.find(from: start, key: 4).map { table.string($0.reference) }
+    }
+}
+
+extension ICUNumberFormat {
+    // The public functions call `resolve`, which is internal, so the object files of an app show which of
+    // them the app uses (see the same note in DateFormat.swift).
+
+    /// A formatter of numbers in a locale that the code names.
+    public func formatter(_ options: ICUNumberOptions = ICUNumberOptions(), in locale: ICULocale) -> ICUNumberFormatter {
+        resolve(options, String(cString: locale.identifier))
+    }
+
+    /// A formatter of numbers in a locale that is known only at run time.
+    public func formatter(_ options: ICUNumberOptions = ICUNumberOptions(), inLocaleIdentifier identifier: String) -> ICUNumberFormatter {
+        resolve(options, identifier)
+    }
+
+    func resolve(_ options: ICUNumberOptions, _ locale: String) -> ICUNumberFormatter {
+        let table = TableReader(table: self.numbers, locales: self.locales, kind: 3, name: "numbers")
+        return ICUNumberFormatter(numbers: NumbersTable(table: table), locale: locale, options: options)
+    }
+}

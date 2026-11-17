@@ -27,9 +27,10 @@ def locale_of_file(stem):
     return "und" if stem == "root" else canonical(stem)
 
 
-def usable(element, skipped):
-    """True for a value that the data takes. It counts each reason to skip a value."""
-    if element.get("alt"):
+def usable(element, skipped, alt_is_part_of_the_name=False):
+    """True for a value that the data takes. It counts each reason to skip a value.
+    alt_is_part_of_the_name: the caller takes the forms of a value ("alt") as values of their own."""
+    if element.get("alt") and not alt_is_part_of_the_name:
         skipped["alt"] += 1
     elif element.get("draft") in SKIPPED_DRAFTS:
         skipped["draft"] += 1

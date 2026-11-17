@@ -52,6 +52,7 @@ VALUES = [
     ("ICUDateFormat", "icu4s_date_format", "tables", "Date formatting",
      [("names", "dates/names"), ("patterns", "dates/patterns"), ("numbers", "numbers")]),
     ("ICUTimeZones", "icu4s_time_zones", "table", "Time zones", [("rules", "zones/rules"), ("names", "zones/names")]),
+    ("ICUNumberFormat", "icu4s_number_format", "tables", "Number formatting", [("numbers", "numbers")]),
 ]
 
 

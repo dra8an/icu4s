@@ -1,0 +1,84 @@
+notation-simple
+precision-integer
+.00
+.0#
+.##
+.00*
+.
+precision-unlimited
+@@@
+@@#
+@@*
+@#
+.00/@@*
+.##/@##
+.0/@@#r
+.0/@@#s
+.##/@@@r
+.00/w
+.000#/w
+precision-increment/0.05
+precision-increment/0.5
+precision-increment/0.25
+precision-increment/0.050
+precision-increment/1
+precision-increment/20
+precision-increment/100
+rounding-mode-ceiling .0
+rounding-mode-floor .0
+rounding-mode-down .0
+rounding-mode-up .0
+rounding-mode-half-even .0
+rounding-mode-half-odd .0
+rounding-mode-half-ceiling .0
+rounding-mode-half-floor .0
+rounding-mode-half-down .0
+rounding-mode-half-up .0
+rounding-mode-half-up precision-increment/0.05
+rounding-mode-down precision-increment/0.5
+group-off
+group-min2
+group-auto
+group-on-aligned
+group-thousands
+integer-width/*000
+integer-width/##00
+integer-width-trunc
+0000
+sign-always
+sign-never
+sign-except-zero
+sign-negative
+sign-accounting
+sign-accounting-always
+sign-accounting-except-zero
+sign-accounting-negative
+decimal-always
+decimal-always precision-integer
+percent
+percent scale/100
+percent scale/100 .00
+%x100
+permille scale/1000
+percent sign-always scale/100 .0
+scale/1000
+scale/0.01
+scientific
+engineering
+scientific/+ee
+scientific/sign-always
+scientific/*eee/sign-except-zero
+engineering/sign-never
+scientific .00
+scientific @@@
+engineering @@#
+E0
+EE0
+E+!00
+scientific precision-integer
+scientific sign-always .0
+latin
+numbering-system/arab
+numbering-system/deva
+numbering-system/thai percent scale/100
+numbering-system/arab scientific
