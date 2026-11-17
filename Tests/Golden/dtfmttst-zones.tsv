@@ -1,0 +1,669 @@
+en	America/Los_Angeles	2004-01-15T00:00:00Z	Z	-0800
+en	America/Los_Angeles	2004-01-15T00:00:00Z	ZZZZ	GMT-08:00
+en	America/Los_Angeles	2004-01-15T00:00:00Z	ZZZZZ	-08:00
+en	America/Los_Angeles	2004-01-15T00:00:00Z	z	PST
+en	America/Los_Angeles	2004-01-15T00:00:00Z	zzzz	Pacific Standard Time
+en	America/Los_Angeles	2004-07-15T00:00:00Z	Z	-0700
+en	America/Los_Angeles	2004-07-15T00:00:00Z	ZZZZ	GMT-07:00
+en	America/Los_Angeles	2004-07-15T00:00:00Z	z	PDT
+en	America/Los_Angeles	2004-07-15T00:00:00Z	zzzz	Pacific Daylight Time
+en	America/Los_Angeles	2004-07-15T00:00:00Z	v	PT
+en	America/Los_Angeles	2004-07-15T00:00:00Z	vvvv	Pacific Time
+en	America/Los_Angeles	2004-07-15T00:00:00Z	VVVV	Los Angeles Time
+en_GB	America/Los_Angeles	2004-01-15T12:00:00Z	z	GMT-8
+en	America/Phoenix	2004-01-15T00:00:00Z	Z	-0700
+en	America/Phoenix	2004-01-15T00:00:00Z	ZZZZ	GMT-07:00
+en	America/Phoenix	2004-01-15T00:00:00Z	z	MST
+en	America/Phoenix	2004-01-15T00:00:00Z	zzzz	Mountain Standard Time
+en	America/Phoenix	2004-07-15T00:00:00Z	Z	-0700
+en	America/Phoenix	2004-07-15T00:00:00Z	ZZZZ	GMT-07:00
+en	America/Phoenix	2004-07-15T00:00:00Z	z	MST
+en	America/Phoenix	2004-07-15T00:00:00Z	zzzz	Mountain Standard Time
+en	America/Phoenix	2004-07-15T00:00:00Z	v	MST
+en	America/Phoenix	2004-07-15T00:00:00Z	vvvv	Mountain Standard Time
+en	America/Phoenix	2004-07-15T00:00:00Z	VVVV	Phoenix Time
+en	America/Argentina/Buenos_Aires	2004-01-15T00:00:00Z	Z	-0300
+en	America/Argentina/Buenos_Aires	2004-01-15T00:00:00Z	ZZZZ	GMT-03:00
+en	America/Argentina/Buenos_Aires	2004-01-15T00:00:00Z	z	GMT-3
+en	America/Argentina/Buenos_Aires	2004-01-15T00:00:00Z	zzzz	Argentina Standard Time
+en	America/Argentina/Buenos_Aires	2004-07-15T00:00:00Z	Z	-0300
+en	America/Argentina/Buenos_Aires	2004-07-15T00:00:00Z	ZZZZ	GMT-03:00
+en	America/Argentina/Buenos_Aires	2004-07-15T00:00:00Z	z	GMT-3
+en	America/Argentina/Buenos_Aires	2004-07-15T00:00:00Z	zzzz	Argentina Standard Time
+en	America/Argentina/Buenos_Aires	2004-07-15T00:00:00Z	v	Buenos Aires Time
+en	America/Argentina/Buenos_Aires	2004-07-15T00:00:00Z	vvvv	Argentina Standard Time
+en	America/Argentina/Buenos_Aires	2004-07-15T00:00:00Z	VVVV	Buenos Aires Time
+en	America/Buenos_Aires	2004-01-15T00:00:00Z	Z	-0300
+en	America/Buenos_Aires	2004-01-15T00:00:00Z	ZZZZ	GMT-03:00
+en	America/Buenos_Aires	2004-01-15T00:00:00Z	z	GMT-3
+en	America/Buenos_Aires	2004-01-15T00:00:00Z	zzzz	Argentina Standard Time
+en	America/Buenos_Aires	2004-07-15T00:00:00Z	Z	-0300
+en	America/Buenos_Aires	2004-07-15T00:00:00Z	ZZZZ	GMT-03:00
+en	America/Buenos_Aires	2004-07-15T00:00:00Z	z	GMT-3
+en	America/Buenos_Aires	2004-07-15T00:00:00Z	zzzz	Argentina Standard Time
+en	America/Buenos_Aires	2004-07-15T00:00:00Z	v	Buenos Aires Time
+en	America/Buenos_Aires	2004-07-15T00:00:00Z	vvvv	Argentina Standard Time
+en	America/Buenos_Aires	2004-07-15T00:00:00Z	VVVV	Buenos Aires Time
+en	America/Havana	2004-01-15T00:00:00Z	Z	-0500
+en	America/Havana	2004-01-15T00:00:00Z	ZZZZ	GMT-05:00
+en	America/Havana	2004-01-15T00:00:00Z	z	GMT-5
+en	America/Havana	2004-01-15T00:00:00Z	zzzz	Cuba Standard Time
+en	America/Havana	2004-07-15T00:00:00Z	Z	-0400
+en	America/Havana	2004-07-15T00:00:00Z	ZZZZ	GMT-04:00
+en	America/Havana	2004-07-15T00:00:00Z	z	GMT-4
+en	America/Havana	2004-07-15T00:00:00Z	zzzz	Cuba Daylight Time
+en	America/Havana	2004-07-15T00:00:00Z	v	Cuba Time
+en	America/Havana	2004-07-15T00:00:00Z	vvvv	Cuba Time
+en	America/Havana	2004-07-15T00:00:00Z	VVVV	Cuba Time
+en	Australia/ACT	2004-01-15T00:00:00Z	Z	+1100
+en	Australia/ACT	2004-01-15T00:00:00Z	ZZZZ	GMT+11:00
+en	Australia/ACT	2004-01-15T00:00:00Z	z	GMT+11
+en	Australia/ACT	2004-01-15T00:00:00Z	zzzz	Australian Eastern Daylight Time
+en	Australia/ACT	2004-07-15T00:00:00Z	Z	+1000
+en	Australia/ACT	2004-07-15T00:00:00Z	ZZZZ	GMT+10:00
+en	Australia/ACT	2004-07-15T00:00:00Z	z	GMT+10
+en	Australia/ACT	2004-07-15T00:00:00Z	zzzz	Australian Eastern Standard Time
+en	Australia/ACT	2004-07-15T00:00:00Z	v	Sydney Time
+en	Australia/ACT	2004-07-15T00:00:00Z	vvvv	Australian Eastern Time
+en	Australia/ACT	2004-07-15T00:00:00Z	VVVV	Sydney Time
+en	Australia/Sydney	2004-01-15T00:00:00Z	Z	+1100
+en	Australia/Sydney	2004-01-15T00:00:00Z	ZZZZ	GMT+11:00
+en	Australia/Sydney	2004-01-15T00:00:00Z	z	GMT+11
+en	Australia/Sydney	2004-01-15T00:00:00Z	zzzz	Australian Eastern Daylight Time
+en	Australia/Sydney	2004-07-15T00:00:00Z	Z	+1000
+en	Australia/Sydney	2004-07-15T00:00:00Z	ZZZZ	GMT+10:00
+en	Australia/Sydney	2004-07-15T00:00:00Z	z	GMT+10
+en	Australia/Sydney	2004-07-15T00:00:00Z	zzzz	Australian Eastern Standard Time
+en	Australia/Sydney	2004-07-15T00:00:00Z	v	Sydney Time
+en	Australia/Sydney	2004-07-15T00:00:00Z	vvvv	Australian Eastern Time
+en	Australia/Sydney	2004-07-15T00:00:00Z	VVVV	Sydney Time
+en	Europe/London	2004-01-15T00:00:00Z	Z	+0000
+en	Europe/London	2004-01-15T00:00:00Z	ZZZZ	GMT+00:00
+en	Europe/London	2004-01-15T00:00:00Z	z	GMT+0
+en	Europe/London	2004-01-15T00:00:00Z	zzzz	GMT+00:00
+en	Europe/London	2004-07-15T00:00:00Z	Z	+0100
+en	Europe/London	2004-07-15T00:00:00Z	ZZZZ	GMT+01:00
+en	Europe/London	2004-07-15T00:00:00Z	z	GMT+1
+en	Europe/London	2004-07-15T00:00:00Z	zzzz	British Summer Time
+en	Europe/London	2004-07-15T00:00:00Z	v	United Kingdom Time
+en	Europe/London	2004-07-15T00:00:00Z	vvvv	British Time
+en	Europe/London	2004-07-15T00:00:00Z	VVVV	United Kingdom Time
+en	Etc/GMT+3	2004-01-15T00:00:00Z	Z	-0300
+en	Etc/GMT+3	2004-01-15T00:00:00Z	ZZZZ	GMT-03:00
+en	Etc/GMT+3	2004-01-15T00:00:00Z	z	GMT-3
+en	Etc/GMT+3	2004-01-15T00:00:00Z	zzzz	GMT-03:00
+en	Etc/GMT+3	2004-07-15T00:00:00Z	Z	-0300
+en	Etc/GMT+3	2004-07-15T00:00:00Z	ZZZZ	GMT-03:00
+en	Etc/GMT+3	2004-07-15T00:00:00Z	z	GMT-3
+en	Etc/GMT+3	2004-07-15T00:00:00Z	zzzz	GMT-03:00
+en	Etc/GMT+3	2004-07-15T00:00:00Z	v	GMT-3
+en	Etc/GMT+3	2004-07-15T00:00:00Z	vvvv	GMT-03:00
+en	Asia/Calcutta	2004-01-15T00:00:00Z	Z	+0530
+en	Asia/Calcutta	2004-01-15T00:00:00Z	ZZZZ	GMT+05:30
+en	Asia/Calcutta	2004-01-15T00:00:00Z	z	GMT+5:30
+en	Asia/Calcutta	2004-01-15T00:00:00Z	zzzz	India Standard Time
+en	Asia/Calcutta	2004-07-15T00:00:00Z	Z	+0530
+en	Asia/Calcutta	2004-07-15T00:00:00Z	ZZZZ	GMT+05:30
+en	Asia/Calcutta	2004-07-15T00:00:00Z	z	GMT+5:30
+en	Asia/Calcutta	2004-07-15T00:00:00Z	zzzz	India Standard Time
+en	Asia/Calcutta	2004-07-15T00:00:00Z	v	India Time
+en	Asia/Calcutta	2004-07-15T00:00:00Z	vvvv	India Standard Time
+en	America/Santiago	2013-01-01T00:00:00Z	VVVV	Chile Time
+en	Pacific/Easter	2013-01-01T00:00:00Z	VVVV	Easter Island Time
+de	America/Los_Angeles	2004-01-15T00:00:00Z	Z	-0800
+de	America/Los_Angeles	2004-01-15T00:00:00Z	ZZZZ	GMT-08:00
+de	America/Los_Angeles	2004-01-15T00:00:00Z	z	GMT-8
+de	America/Los_Angeles	2004-01-15T00:00:00Z	zzzz	Nordamerikanische Westküsten-Normalzeit
+de	America/Los_Angeles	2004-07-15T00:00:00Z	Z	-0700
+de	America/Los_Angeles	2004-07-15T00:00:00Z	ZZZZ	GMT-07:00
+de	America/Los_Angeles	2004-07-15T00:00:00Z	z	GMT-7
+de	America/Los_Angeles	2004-07-15T00:00:00Z	zzzz	Nordamerikanische Westküsten-Sommerzeit
+de	America/Los_Angeles	2004-07-15T00:00:00Z	v	Los Angeles (Ortszeit)
+de	America/Los_Angeles	2004-07-15T00:00:00Z	vvvv	Nordamerikanische Westküstenzeit
+de	America/Argentina/Buenos_Aires	2004-01-15T00:00:00Z	Z	-0300
+de	America/Argentina/Buenos_Aires	2004-01-15T00:00:00Z	ZZZZ	GMT-03:00
+de	America/Argentina/Buenos_Aires	2004-01-15T00:00:00Z	z	GMT-3
+de	America/Argentina/Buenos_Aires	2004-01-15T00:00:00Z	zzzz	Argentinische Normalzeit
+de	America/Argentina/Buenos_Aires	2004-07-15T00:00:00Z	Z	-0300
+de	America/Argentina/Buenos_Aires	2004-07-15T00:00:00Z	ZZZZ	GMT-03:00
+de	America/Argentina/Buenos_Aires	2004-07-15T00:00:00Z	z	GMT-3
+de	America/Argentina/Buenos_Aires	2004-07-15T00:00:00Z	zzzz	Argentinische Normalzeit
+de	America/Argentina/Buenos_Aires	2004-07-15T00:00:00Z	v	Buenos Aires (Ortszeit)
+de	America/Argentina/Buenos_Aires	2004-07-15T00:00:00Z	vvvv	Argentinische Normalzeit
+de	America/Buenos_Aires	2004-01-15T00:00:00Z	Z	-0300
+de	America/Buenos_Aires	2004-01-15T00:00:00Z	ZZZZ	GMT-03:00
+de	America/Buenos_Aires	2004-01-15T00:00:00Z	z	GMT-3
+de	America/Buenos_Aires	2004-01-15T00:00:00Z	zzzz	Argentinische Normalzeit
+de	America/Buenos_Aires	2004-07-15T00:00:00Z	Z	-0300
+de	America/Buenos_Aires	2004-07-15T00:00:00Z	ZZZZ	GMT-03:00
+de	America/Buenos_Aires	2004-07-15T00:00:00Z	z	GMT-3
+de	America/Buenos_Aires	2004-07-15T00:00:00Z	zzzz	Argentinische Normalzeit
+de	America/Buenos_Aires	2004-07-15T00:00:00Z	v	Buenos Aires (Ortszeit)
+de	America/Buenos_Aires	2004-07-15T00:00:00Z	vvvv	Argentinische Normalzeit
+de	America/Havana	2004-01-15T00:00:00Z	Z	-0500
+de	America/Havana	2004-01-15T00:00:00Z	ZZZZ	GMT-05:00
+de	America/Havana	2004-01-15T00:00:00Z	z	GMT-5
+de	America/Havana	2004-01-15T00:00:00Z	zzzz	Kubanische Normalzeit
+de	America/Havana	2004-07-15T00:00:00Z	Z	-0400
+de	America/Havana	2004-07-15T00:00:00Z	ZZZZ	GMT-04:00
+de	America/Havana	2004-07-15T00:00:00Z	z	GMT-4
+de	America/Havana	2004-07-15T00:00:00Z	zzzz	Kubanische Sommerzeit
+de	America/Havana	2004-07-15T00:00:00Z	v	Kuba (Ortszeit)
+de	America/Havana	2004-07-15T00:00:00Z	vvvv	Kubanische Zeit
+de_CH	America/Havana	2004-07-15T00:00:00Z	v	Kuba (Ortszeit)
+de_CH	America/Havana	2004-07-15T00:00:00Z	vvvv	Kubanische Zeit
+de	Australia/ACT	2004-01-15T00:00:00Z	Z	+1100
+de	Australia/ACT	2004-01-15T00:00:00Z	ZZZZ	GMT+11:00
+de	Australia/ACT	2004-01-15T00:00:00Z	z	GMT+11
+de	Australia/ACT	2004-01-15T00:00:00Z	zzzz	Ostaustralische Sommerzeit
+de	Australia/ACT	2004-07-15T00:00:00Z	Z	+1000
+de	Australia/ACT	2004-07-15T00:00:00Z	ZZZZ	GMT+10:00
+de	Australia/ACT	2004-07-15T00:00:00Z	z	GMT+10
+de	Australia/ACT	2004-07-15T00:00:00Z	zzzz	Ostaustralische Normalzeit
+de	Australia/ACT	2004-07-15T00:00:00Z	v	Sydney (Ortszeit)
+de	Australia/ACT	2004-07-15T00:00:00Z	vvvv	Ostaustralische Zeit
+de	Australia/Sydney	2004-01-15T00:00:00Z	Z	+1100
+de	Australia/Sydney	2004-01-15T00:00:00Z	ZZZZ	GMT+11:00
+de	Australia/Sydney	2004-01-15T00:00:00Z	z	GMT+11
+de	Australia/Sydney	2004-01-15T00:00:00Z	zzzz	Ostaustralische Sommerzeit
+de	Australia/Sydney	2004-07-15T00:00:00Z	Z	+1000
+de	Australia/Sydney	2004-07-15T00:00:00Z	ZZZZ	GMT+10:00
+de	Australia/Sydney	2004-07-15T00:00:00Z	z	GMT+10
+de	Australia/Sydney	2004-07-15T00:00:00Z	zzzz	Ostaustralische Normalzeit
+de	Australia/Sydney	2004-07-15T00:00:00Z	v	Sydney (Ortszeit)
+de	Australia/Sydney	2004-07-15T00:00:00Z	vvvv	Ostaustralische Zeit
+de	Europe/London	2004-01-15T00:00:00Z	Z	+0000
+de	Europe/London	2004-01-15T00:00:00Z	ZZZZ	GMT+00:00
+de	Europe/London	2004-01-15T00:00:00Z	z	GMT+0
+de	Europe/London	2004-01-15T00:00:00Z	zzzz	GMT+00:00
+de	Europe/London	2004-07-15T00:00:00Z	Z	+0100
+de	Europe/London	2004-07-15T00:00:00Z	ZZZZ	GMT+01:00
+de	Europe/London	2004-07-15T00:00:00Z	z	GMT+1
+de	Europe/London	2004-07-15T00:00:00Z	zzzz	Britische Sommerzeit
+de	Europe/London	2004-07-15T00:00:00Z	v	Vereinigtes Königreich (Ortszeit)
+de	Europe/London	2004-07-15T00:00:00Z	vvvv	Britische Zeit
+de	Etc/GMT+3	2004-01-15T00:00:00Z	Z	-0300
+de	Etc/GMT+3	2004-01-15T00:00:00Z	ZZZZ	GMT-03:00
+de	Etc/GMT+3	2004-01-15T00:00:00Z	z	GMT-3
+de	Etc/GMT+3	2004-01-15T00:00:00Z	zzzz	GMT-03:00
+de	Etc/GMT+3	2004-07-15T00:00:00Z	Z	-0300
+de	Etc/GMT+3	2004-07-15T00:00:00Z	ZZZZ	GMT-03:00
+de	Etc/GMT+3	2004-07-15T00:00:00Z	z	GMT-3
+de	Etc/GMT+3	2004-07-15T00:00:00Z	zzzz	GMT-03:00
+de	Etc/GMT+3	2004-07-15T00:00:00Z	v	GMT-3
+de	Etc/GMT+3	2004-07-15T00:00:00Z	vvvv	GMT-03:00
+de	Asia/Calcutta	2004-01-15T00:00:00Z	Z	+0530
+de	Asia/Calcutta	2004-01-15T00:00:00Z	ZZZZ	GMT+05:30
+de	Asia/Calcutta	2004-01-15T00:00:00Z	z	GMT+5:30
+de	Asia/Calcutta	2004-01-15T00:00:00Z	zzzz	Indische Normalzeit
+de	Asia/Calcutta	2004-07-15T00:00:00Z	Z	+0530
+de	Asia/Calcutta	2004-07-15T00:00:00Z	ZZZZ	GMT+05:30
+de	Asia/Calcutta	2004-07-15T00:00:00Z	z	GMT+5:30
+de	Asia/Calcutta	2004-07-15T00:00:00Z	zzzz	Indische Normalzeit
+de	Asia/Calcutta	2004-07-15T00:00:00Z	v	Indien (Ortszeit)
+de	Asia/Calcutta	2004-07-15T00:00:00Z	vvvv	Indische Normalzeit
+zh	America/Los_Angeles	2004-01-15T00:00:00Z	Z	-0800
+zh	America/Los_Angeles	2004-01-15T00:00:00Z	ZZZZ	GMT-08:00
+zh	America/Los_Angeles	2004-01-15T00:00:00Z	z	GMT-8
+zh	America/Los_Angeles	2004-01-15T00:00:00Z	zzzz	北美太平洋标准时间
+zh	America/Los_Angeles	2004-07-15T00:00:00Z	Z	-0700
+zh	America/Los_Angeles	2004-07-15T00:00:00Z	ZZZZ	GMT-07:00
+zh	America/Los_Angeles	2004-07-15T00:00:00Z	z	GMT-7
+zh	America/Los_Angeles	2004-07-15T00:00:00Z	zzzz	北美太平洋夏令时间
+zh	America/Los_Angeles	2004-07-15T00:00:00Z	v	洛杉矶时间
+zh	America/Los_Angeles	2004-07-15T00:00:00Z	vvvv	北美太平洋时间
+zh	America/Argentina/Buenos_Aires	2004-01-15T00:00:00Z	Z	-0300
+zh	America/Argentina/Buenos_Aires	2004-01-15T00:00:00Z	ZZZZ	GMT-03:00
+zh	America/Argentina/Buenos_Aires	2004-01-15T00:00:00Z	z	GMT-3
+zh	America/Argentina/Buenos_Aires	2004-01-15T00:00:00Z	zzzz	阿根廷标准时间
+zh	America/Argentina/Buenos_Aires	2004-07-15T00:00:00Z	Z	-0300
+zh	America/Argentina/Buenos_Aires	2004-07-15T00:00:00Z	ZZZZ	GMT-03:00
+zh	America/Argentina/Buenos_Aires	2004-07-15T00:00:00Z	z	GMT-3
+zh	America/Argentina/Buenos_Aires	2004-07-15T00:00:00Z	zzzz	阿根廷标准时间
+zh	America/Argentina/Buenos_Aires	2004-07-15T00:00:00Z	v	布宜诺斯艾利斯时间
+zh	America/Argentina/Buenos_Aires	2004-07-15T00:00:00Z	vvvv	阿根廷标准时间
+zh	America/Buenos_Aires	2004-01-15T00:00:00Z	Z	-0300
+zh	America/Buenos_Aires	2004-01-15T00:00:00Z	ZZZZ	GMT-03:00
+zh	America/Buenos_Aires	2004-01-15T00:00:00Z	z	GMT-3
+zh	America/Buenos_Aires	2004-01-15T00:00:00Z	zzzz	阿根廷标准时间
+zh	America/Buenos_Aires	2004-07-15T00:00:00Z	Z	-0300
+zh	America/Buenos_Aires	2004-07-15T00:00:00Z	ZZZZ	GMT-03:00
+zh	America/Buenos_Aires	2004-07-15T00:00:00Z	z	GMT-3
+zh	America/Buenos_Aires	2004-07-15T00:00:00Z	zzzz	阿根廷标准时间
+zh	America/Buenos_Aires	2004-07-15T00:00:00Z	v	布宜诺斯艾利斯时间
+zh	America/Buenos_Aires	2004-07-15T00:00:00Z	vvvv	阿根廷标准时间
+zh	America/Havana	2004-01-15T00:00:00Z	Z	-0500
+zh	America/Havana	2004-01-15T00:00:00Z	ZZZZ	GMT-05:00
+zh	America/Havana	2004-01-15T00:00:00Z	z	GMT-5
+zh	America/Havana	2004-01-15T00:00:00Z	zzzz	古巴标准时间
+zh	America/Havana	2004-07-15T00:00:00Z	Z	-0400
+zh	America/Havana	2004-07-15T00:00:00Z	ZZZZ	GMT-04:00
+zh	America/Havana	2004-07-15T00:00:00Z	z	GMT-4
+zh	America/Havana	2004-07-15T00:00:00Z	zzzz	古巴夏令时间
+zh	America/Havana	2004-07-15T00:00:00Z	v	古巴时间
+zh	America/Havana	2004-07-15T00:00:00Z	vvvv	古巴时间
+zh	Australia/ACT	2004-01-15T00:00:00Z	Z	+1100
+zh	Australia/ACT	2004-01-15T00:00:00Z	ZZZZ	GMT+11:00
+zh	Australia/ACT	2004-01-15T00:00:00Z	z	GMT+11
+zh	Australia/ACT	2004-01-15T00:00:00Z	zzzz	澳大利亚东部夏令时间
+zh	Australia/ACT	2004-07-15T00:00:00Z	Z	+1000
+zh	Australia/ACT	2004-07-15T00:00:00Z	ZZZZ	GMT+10:00
+zh	Australia/ACT	2004-07-15T00:00:00Z	z	GMT+10
+zh	Australia/ACT	2004-07-15T00:00:00Z	zzzz	澳大利亚东部标准时间
+zh	Australia/ACT	2004-07-15T00:00:00Z	v	悉尼时间
+zh	Australia/ACT	2004-07-15T00:00:00Z	vvvv	澳大利亚东部时间
+zh	Australia/Sydney	2004-01-15T00:00:00Z	Z	+1100
+zh	Australia/Sydney	2004-01-15T00:00:00Z	ZZZZ	GMT+11:00
+zh	Australia/Sydney	2004-01-15T00:00:00Z	z	GMT+11
+zh	Australia/Sydney	2004-01-15T00:00:00Z	zzzz	澳大利亚东部夏令时间
+zh	Australia/Sydney	2004-07-15T00:00:00Z	Z	+1000
+zh	Australia/Sydney	2004-07-15T00:00:00Z	ZZZZ	GMT+10:00
+zh	Australia/Sydney	2004-07-15T00:00:00Z	z	GMT+10
+zh	Australia/Sydney	2004-07-15T00:00:00Z	zzzz	澳大利亚东部标准时间
+zh	Australia/Sydney	2004-07-15T00:00:00Z	v	悉尼时间
+zh	Australia/Sydney	2004-07-15T00:00:00Z	vvvv	澳大利亚东部时间
+zh	Europe/London	2004-01-15T00:00:00Z	Z	+0000
+zh	Europe/London	2004-01-15T00:00:00Z	ZZZZ	GMT+00:00
+zh	Europe/London	2004-01-15T00:00:00Z	z	GMT+0
+zh	Europe/London	2004-01-15T00:00:00Z	ZZZZ	GMT+00:00
+zh	Europe/London	2004-01-15T00:00:00Z	z	GMT+0
+zh	Europe/London	2004-01-15T00:00:00Z	zzzz	GMT+00:00
+zh	Europe/London	2004-07-15T00:00:00Z	Z	+0100
+zh	Europe/London	2004-07-15T00:00:00Z	ZZZZ	GMT+01:00
+zh	Europe/London	2004-07-15T00:00:00Z	z	GMT+1
+zh	Europe/London	2004-07-15T00:00:00Z	zzzz	英国夏令时间
+zh	Europe/London	2004-07-15T00:00:00Z	v	英国时间
+zh	Europe/London	2004-07-15T00:00:00Z	vvvv	英国时间
+zh	Europe/London	2004-07-15T00:00:00Z	VVVV	英国时间
+zh	Etc/GMT+3	2004-01-15T00:00:00Z	Z	-0300
+zh	Etc/GMT+3	2004-01-15T00:00:00Z	ZZZZ	GMT-03:00
+zh	Etc/GMT+3	2004-01-15T00:00:00Z	z	GMT-3
+zh	Etc/GMT+3	2004-01-15T00:00:00Z	zzzz	GMT-03:00
+zh	Etc/GMT+3	2004-07-15T00:00:00Z	Z	-0300
+zh	Etc/GMT+3	2004-07-15T00:00:00Z	ZZZZ	GMT-03:00
+zh	Etc/GMT+3	2004-07-15T00:00:00Z	z	GMT-3
+zh	Etc/GMT+3	2004-07-15T00:00:00Z	zzzz	GMT-03:00
+zh	Etc/GMT+3	2004-07-15T00:00:00Z	v	GMT-3
+zh	Etc/GMT+3	2004-07-15T00:00:00Z	vvvv	GMT-03:00
+zh	Asia/Calcutta	2004-01-15T00:00:00Z	Z	+0530
+zh	Asia/Calcutta	2004-01-15T00:00:00Z	ZZZZ	GMT+05:30
+zh	Asia/Calcutta	2004-01-15T00:00:00Z	z	GMT+5:30
+zh	Asia/Calcutta	2004-01-15T00:00:00Z	zzzz	印度时间
+zh	Asia/Calcutta	2004-07-15T00:00:00Z	Z	+0530
+zh	Asia/Calcutta	2004-07-15T00:00:00Z	ZZZZ	GMT+05:30
+zh	Asia/Calcutta	2004-07-15T00:00:00Z	z	GMT+5:30
+zh	Asia/Calcutta	2004-07-15T00:00:00Z	zzzz	印度时间
+zh	Asia/Calcutta	2004-07-15T00:00:00Z	v	印度时间
+zh	Asia/Calcutta	2004-07-15T00:00:00Z	vvvv	印度时间
+hi	America/Los_Angeles	2004-01-15T00:00:00Z	Z	-0800
+hi	America/Los_Angeles	2004-01-15T00:00:00Z	ZZZZ	GMT-08:00
+hi	America/Los_Angeles	2004-01-15T00:00:00Z	z	GMT-8
+hi	America/Los_Angeles	2004-01-15T00:00:00Z	zzzz	उत्तरी अमेरिकी प्रशांत मानक समय
+hi	America/Los_Angeles	2004-07-15T00:00:00Z	Z	-0700
+hi	America/Los_Angeles	2004-07-15T00:00:00Z	ZZZZ	GMT-07:00
+hi	America/Los_Angeles	2004-07-15T00:00:00Z	z	GMT-7
+hi	America/Los_Angeles	2004-07-15T00:00:00Z	zzzz	उत्तरी अमेरिकी प्रशांत डेलाइट समय
+hi	America/Los_Angeles	2004-07-15T00:00:00Z	v	लॉस एंजिल्स समय
+hi	America/Los_Angeles	2004-07-15T00:00:00Z	vvvv	उत्तरी अमेरिकी प्रशांत समय
+hi	America/Argentina/Buenos_Aires	2004-01-15T00:00:00Z	Z	-0300
+hi	America/Argentina/Buenos_Aires	2004-01-15T00:00:00Z	ZZZZ	GMT-03:00
+hi	America/Argentina/Buenos_Aires	2004-01-15T00:00:00Z	z	GMT-3
+hi	America/Argentina/Buenos_Aires	2004-01-15T00:00:00Z	zzzz	अर्जेंटीना मानक समय
+hi	America/Argentina/Buenos_Aires	2004-07-15T00:00:00Z	Z	-0300
+hi	America/Argentina/Buenos_Aires	2004-07-15T00:00:00Z	ZZZZ	GMT-03:00
+hi	America/Argentina/Buenos_Aires	2004-07-15T00:00:00Z	z	GMT-3
+hi	America/Argentina/Buenos_Aires	2004-07-15T00:00:00Z	zzzz	अर्जेंटीना मानक समय
+hi	America/Argentina/Buenos_Aires	2004-07-15T00:00:00Z	v	ब्यूनस आयरस समय
+hi	America/Argentina/Buenos_Aires	2004-07-15T00:00:00Z	vvvv	अर्जेंटीना मानक समय
+hi	America/Buenos_Aires	2004-01-15T00:00:00Z	Z	-0300
+hi	America/Buenos_Aires	2004-01-15T00:00:00Z	ZZZZ	GMT-03:00
+hi	America/Buenos_Aires	2004-01-15T00:00:00Z	z	GMT-3
+hi	America/Buenos_Aires	2004-01-15T00:00:00Z	zzzz	अर्जेंटीना मानक समय
+hi	America/Buenos_Aires	2004-07-15T00:00:00Z	Z	-0300
+hi	America/Buenos_Aires	2004-07-15T00:00:00Z	ZZZZ	GMT-03:00
+hi	America/Buenos_Aires	2004-07-15T00:00:00Z	z	GMT-3
+hi	America/Buenos_Aires	2004-07-15T00:00:00Z	zzzz	अर्जेंटीना मानक समय
+hi	America/Buenos_Aires	2004-07-15T00:00:00Z	v	ब्यूनस आयरस समय
+hi	America/Buenos_Aires	2004-07-15T00:00:00Z	vvvv	अर्जेंटीना मानक समय
+hi	America/Havana	2004-01-15T00:00:00Z	Z	-0500
+hi	America/Havana	2004-01-15T00:00:00Z	ZZZZ	GMT-05:00
+hi	America/Havana	2004-01-15T00:00:00Z	z	GMT-5
+hi	America/Havana	2004-01-15T00:00:00Z	zzzz	क्यूबा मानक समय
+hi	America/Havana	2004-07-15T00:00:00Z	Z	-0400
+hi	America/Havana	2004-07-15T00:00:00Z	ZZZZ	GMT-04:00
+hi	America/Havana	2004-07-15T00:00:00Z	z	GMT-4
+hi	America/Havana	2004-07-15T00:00:00Z	zzzz	क्यूबा डेलाइट समय
+hi	America/Havana	2004-07-15T00:00:00Z	v	क्यूबा समय
+hi	America/Havana	2004-07-15T00:00:00Z	vvvv	क्यूबा समय
+hi	Australia/ACT	2004-01-15T00:00:00Z	Z	+1100
+hi	Australia/ACT	2004-01-15T00:00:00Z	ZZZZ	GMT+11:00
+hi	Australia/ACT	2004-01-15T00:00:00Z	z	GMT+11
+hi	Australia/ACT	2004-01-15T00:00:00Z	zzzz	ऑस्‍ट्रेलियाई पूर्वी डेलाइट समय
+hi	Australia/ACT	2004-07-15T00:00:00Z	Z	+1000
+hi	Australia/ACT	2004-07-15T00:00:00Z	ZZZZ	GMT+10:00
+hi	Australia/ACT	2004-07-15T00:00:00Z	z	GMT+10
+hi	Australia/ACT	2004-07-15T00:00:00Z	zzzz	ऑस्‍ट्रेलियाई पूर्वी मानक समय
+hi	Australia/ACT	2004-07-15T00:00:00Z	v	सिडनी समय
+hi	Australia/ACT	2004-07-15T00:00:00Z	vvvv	पूर्वी ऑस्ट्रेलिया समय
+hi	Australia/Sydney	2004-01-15T00:00:00Z	Z	+1100
+hi	Australia/Sydney	2004-01-15T00:00:00Z	ZZZZ	GMT+11:00
+hi	Australia/Sydney	2004-01-15T00:00:00Z	z	GMT+11
+hi	Australia/Sydney	2004-01-15T00:00:00Z	zzzz	ऑस्‍ट्रेलियाई पूर्वी डेलाइट समय
+hi	Australia/Sydney	2004-07-15T00:00:00Z	Z	+1000
+hi	Australia/Sydney	2004-07-15T00:00:00Z	ZZZZ	GMT+10:00
+hi	Australia/Sydney	2004-07-15T00:00:00Z	z	GMT+10
+hi	Australia/Sydney	2004-07-15T00:00:00Z	zzzz	ऑस्‍ट्रेलियाई पूर्वी मानक समय
+hi	Australia/Sydney	2004-07-15T00:00:00Z	v	सिडनी समय
+hi	Australia/Sydney	2004-07-15T00:00:00Z	vvvv	पूर्वी ऑस्ट्रेलिया समय
+hi	Europe/London	2004-01-15T00:00:00Z	Z	+0000
+hi	Europe/London	2004-01-15T00:00:00Z	ZZZZ	GMT+00:00
+hi	Europe/London	2004-01-15T00:00:00Z	z	GMT+0
+hi	Europe/London	2004-01-15T00:00:00Z	zzzz	GMT+00:00
+hi	Europe/London	2004-07-15T00:00:00Z	Z	+0100
+hi	Europe/London	2004-07-15T00:00:00Z	ZZZZ	GMT+01:00
+hi	Europe/London	2004-07-15T00:00:00Z	z	GMT+1
+hi	Europe/London	2004-07-15T00:00:00Z	zzzz	ब्रिटिश ग्रीष्मकालीन समय
+hi	Europe/London	2004-07-15T00:00:00Z	v	यूनाइटेड किंगडम समय
+hi	Europe/London	2004-07-15T00:00:00Z	vvvv	ब्रिटिश समय
+hi	Etc/GMT+3	2004-01-15T00:00:00Z	Z	-0300
+hi	Etc/GMT+3	2004-01-15T00:00:00Z	ZZZZ	GMT-03:00
+hi	Etc/GMT+3	2004-01-15T00:00:00Z	z	GMT-3
+hi	Etc/GMT+3	2004-01-15T00:00:00Z	zzzz	GMT-03:00
+hi	Etc/GMT+3	2004-07-15T00:00:00Z	Z	-0300
+hi	Etc/GMT+3	2004-07-15T00:00:00Z	ZZZZ	GMT-03:00
+hi	Etc/GMT+3	2004-07-15T00:00:00Z	z	GMT-3
+hi	Etc/GMT+3	2004-07-15T00:00:00Z	zzzz	GMT-03:00
+hi	Etc/GMT+3	2004-07-15T00:00:00Z	v	GMT-3
+hi	Etc/GMT+3	2004-07-15T00:00:00Z	vvvv	GMT-03:00
+hi	Asia/Calcutta	2004-01-15T00:00:00Z	Z	+0530
+hi	Asia/Calcutta	2004-01-15T00:00:00Z	ZZZZ	GMT+05:30
+hi	Asia/Calcutta	2004-01-15T00:00:00Z	z	IST
+hi	Asia/Calcutta	2004-01-15T00:00:00Z	zzzz	भारतीय मानक समय
+hi	Asia/Calcutta	2004-07-15T00:00:00Z	Z	+0530
+hi	Asia/Calcutta	2004-07-15T00:00:00Z	ZZZZ	GMT+05:30
+hi	Asia/Calcutta	2004-07-15T00:00:00Z	z	IST
+hi	Asia/Calcutta	2004-07-15T00:00:00Z	zzzz	भारतीय मानक समय
+hi	Asia/Calcutta	2004-07-15T00:00:00Z	v	IST
+hi	Asia/Calcutta	2004-07-15T00:00:00Z	vvvv	भारतीय मानक समय
+bg	America/Los_Angeles	2004-01-15T00:00:00Z	Z	-0800
+bg	America/Los_Angeles	2004-01-15T00:00:00Z	ZZZZ	Гринуич-08:00
+bg	America/Los_Angeles	2004-01-15T00:00:00Z	z	Гринуич-8
+bg	America/Los_Angeles	2004-01-15T00:00:00Z	zzzz	Северноамериканско тихоокеанско стандартно време
+bg	America/Los_Angeles	2004-07-15T00:00:00Z	Z	-0700
+bg	America/Los_Angeles	2004-07-15T00:00:00Z	ZZZZ	Гринуич-07:00
+bg	America/Los_Angeles	2004-07-15T00:00:00Z	z	Гринуич-7
+bg	America/Los_Angeles	2004-07-15T00:00:00Z	zzzz	Северноамериканско тихоокеанско лятно часово време
+bg	America/Los_Angeles	2004-07-15T00:00:00Z	v	Лос Анджелис
+bg	America/Los_Angeles	2004-07-15T00:00:00Z	vvvv	Северноамериканско тихоокеанско време
+bg	America/Los_Angeles	2004-07-15T00:00:00Z	VVVV	Лос Анджелис
+bg	America/Argentina/Buenos_Aires	2004-01-15T00:00:00Z	Z	-0300
+bg	America/Argentina/Buenos_Aires	2004-01-15T00:00:00Z	ZZZZ	Гринуич-03:00
+bg	America/Argentina/Buenos_Aires	2004-01-15T00:00:00Z	z	Гринуич-3
+bg	America/Argentina/Buenos_Aires	2004-01-15T00:00:00Z	zzzz	Аржентинско стандартно време
+bg	America/Argentina/Buenos_Aires	2004-07-15T00:00:00Z	Z	-0300
+bg	America/Argentina/Buenos_Aires	2004-07-15T00:00:00Z	ZZZZ	Гринуич-03:00
+bg	America/Argentina/Buenos_Aires	2004-07-15T00:00:00Z	z	Гринуич-3
+bg	America/Argentina/Buenos_Aires	2004-07-15T00:00:00Z	zzzz	Аржентинско стандартно време
+bg	America/Argentina/Buenos_Aires	2004-07-15T00:00:00Z	v	Буенос Айрес
+bg	America/Argentina/Buenos_Aires	2004-07-15T00:00:00Z	vvvv	Аржентинско стандартно време
+bg	America/Buenos_Aires	2004-01-15T00:00:00Z	Z	-0300
+bg	America/Buenos_Aires	2004-01-15T00:00:00Z	ZZZZ	Гринуич-03:00
+bg	America/Buenos_Aires	2004-01-15T00:00:00Z	z	Гринуич-3
+bg	America/Buenos_Aires	2004-01-15T00:00:00Z	zzzz	Аржентинско стандартно време
+bg	America/Buenos_Aires	2004-07-15T00:00:00Z	Z	-0300
+bg	America/Buenos_Aires	2004-07-15T00:00:00Z	ZZZZ	Гринуич-03:00
+bg	America/Buenos_Aires	2004-07-15T00:00:00Z	z	Гринуич-3
+bg	America/Buenos_Aires	2004-07-15T00:00:00Z	zzzz	Аржентинско стандартно време
+bg	America/Buenos_Aires	2004-07-15T00:00:00Z	v	Буенос Айрес
+bg	America/Buenos_Aires	2004-07-15T00:00:00Z	vvvv	Аржентинско стандартно време
+bg	America/Havana	2004-01-15T00:00:00Z	Z	-0500
+bg	America/Havana	2004-01-15T00:00:00Z	ZZZZ	Гринуич-05:00
+bg	America/Havana	2004-01-15T00:00:00Z	z	Гринуич-5
+bg	America/Havana	2004-01-15T00:00:00Z	zzzz	Кубинско стандартно време
+bg	America/Havana	2004-07-15T00:00:00Z	Z	-0400
+bg	America/Havana	2004-07-15T00:00:00Z	ZZZZ	Гринуич-04:00
+bg	America/Havana	2004-07-15T00:00:00Z	z	Гринуич-4
+bg	America/Havana	2004-07-15T00:00:00Z	zzzz	Кубинско лятно часово време
+bg	America/Havana	2004-07-15T00:00:00Z	v	Куба
+bg	America/Havana	2004-07-15T00:00:00Z	vvvv	Кубинско време
+bg	Australia/ACT	2004-01-15T00:00:00Z	Z	+1100
+bg	Australia/ACT	2004-01-15T00:00:00Z	ZZZZ	Гринуич+11:00
+bg	Australia/ACT	2004-01-15T00:00:00Z	z	Гринуич+11
+bg	Australia/ACT	2004-01-15T00:00:00Z	zzzz	Източноавстралийско лятно часово време
+bg	Australia/ACT	2004-07-15T00:00:00Z	Z	+1000
+bg	Australia/ACT	2004-07-15T00:00:00Z	ZZZZ	Гринуич+10:00
+bg	Australia/ACT	2004-07-15T00:00:00Z	z	Гринуич+10
+bg	Australia/ACT	2004-07-15T00:00:00Z	zzzz	Източноавстралийско стандартно време
+bg	Australia/ACT	2004-07-15T00:00:00Z	v	Сидни
+bg	Australia/ACT	2004-07-15T00:00:00Z	vvvv	Източноавстралийско време
+bg	Australia/Sydney	2004-01-15T00:00:00Z	Z	+1100
+bg	Australia/Sydney	2004-01-15T00:00:00Z	ZZZZ	Гринуич+11:00
+bg	Australia/Sydney	2004-01-15T00:00:00Z	z	Гринуич+11
+bg	Australia/Sydney	2004-01-15T00:00:00Z	zzzz	Източноавстралийско лятно часово време
+bg	Australia/Sydney	2004-07-15T00:00:00Z	Z	+1000
+bg	Australia/Sydney	2004-07-15T00:00:00Z	ZZZZ	Гринуич+10:00
+bg	Australia/Sydney	2004-07-15T00:00:00Z	z	Гринуич+10
+bg	Australia/Sydney	2004-07-15T00:00:00Z	zzzz	Източноавстралийско стандартно време
+bg	Australia/Sydney	2004-07-15T00:00:00Z	v	Сидни
+bg	Australia/Sydney	2004-07-15T00:00:00Z	vvvv	Източноавстралийско време
+bg	Europe/London	2004-01-15T00:00:00Z	Z	+0000
+bg	Europe/London	2004-01-15T00:00:00Z	ZZZZ	Гринуич+00:00
+bg	Europe/London	2004-01-15T00:00:00Z	z	Гринуич+0
+bg	Europe/London	2004-01-15T00:00:00Z	zzzz	Гринуич+00:00
+bg	Europe/London	2004-07-15T00:00:00Z	Z	+0100
+bg	Europe/London	2004-07-15T00:00:00Z	ZZZZ	Гринуич+01:00
+bg	Europe/London	2004-07-15T00:00:00Z	z	Гринуич+1
+bg	Europe/London	2004-07-15T00:00:00Z	zzzz	Британско лятно часово време
+bg	Europe/London	2004-07-15T00:00:00Z	v	Обединеното кралство
+bg	Europe/London	2004-07-15T00:00:00Z	vvvv	Британско време
+bg	Etc/GMT+3	2004-01-15T00:00:00Z	Z	-0300
+bg	Etc/GMT+3	2004-01-15T00:00:00Z	ZZZZ	Гринуич-03:00
+bg	Etc/GMT+3	2004-01-15T00:00:00Z	z	Гринуич-3
+bg	Etc/GMT+3	2004-01-15T00:00:00Z	zzzz	Гринуич-03:00
+bg	Etc/GMT+3	2004-07-15T00:00:00Z	Z	-0300
+bg	Etc/GMT+3	2004-07-15T00:00:00Z	ZZZZ	Гринуич-03:00
+bg	Etc/GMT+3	2004-07-15T00:00:00Z	z	Гринуич-3
+bg	Etc/GMT+3	2004-07-15T00:00:00Z	zzzz	Гринуич-03:00
+bg	Etc/GMT+3	2004-07-15T00:00:00Z	v	Гринуич-3
+bg	Etc/GMT+3	2004-07-15T00:00:00Z	vvvv	Гринуич-03:00
+bg	Asia/Calcutta	2004-01-15T00:00:00Z	Z	+0530
+bg	Asia/Calcutta	2004-01-15T00:00:00Z	ZZZZ	Гринуич+05:30
+bg	Asia/Calcutta	2004-01-15T00:00:00Z	z	Гринуич+5:30
+bg	Asia/Calcutta	2004-01-15T00:00:00Z	zzzz	Индийско време
+bg	Asia/Calcutta	2004-07-15T00:00:00Z	Z	+0530
+bg	Asia/Calcutta	2004-07-15T00:00:00Z	ZZZZ	Гринуич+05:30
+bg	Asia/Calcutta	2004-07-15T00:00:00Z	z	Гринуич+5:30
+bg	Asia/Calcutta	2004-07-15T00:00:00Z	zzzz	Индийско време
+bg	Asia/Calcutta	2004-07-15T00:00:00Z	v	Индия
+bg	Asia/Calcutta	2004-07-15T00:00:00Z	vvvv	Индийско време
+ja	America/Los_Angeles	2004-01-15T00:00:00Z	Z	-0800
+ja	America/Los_Angeles	2004-01-15T00:00:00Z	ZZZZ	GMT-08:00
+ja	America/Los_Angeles	2004-01-15T00:00:00Z	z	GMT-8
+ja	America/Los_Angeles	2004-01-15T00:00:00Z	zzzz	米国太平洋標準時
+ja	America/Los_Angeles	2004-07-15T00:00:00Z	Z	-0700
+ja	America/Los_Angeles	2004-07-15T00:00:00Z	ZZZZ	GMT-07:00
+ja	America/Los_Angeles	2004-07-15T00:00:00Z	z	GMT-7
+ja	America/Los_Angeles	2004-07-15T00:00:00Z	zzzz	米国太平洋夏時間
+ja	America/Los_Angeles	2004-07-15T00:00:00Z	v	ロサンゼルス時間
+ja	America/Los_Angeles	2004-07-15T00:00:00Z	vvvv	米国太平洋時間
+ja	America/Los_Angeles	2004-07-15T00:00:00Z	VVVV	ロサンゼルス時間
+ja	America/Argentina/Buenos_Aires	2004-01-15T00:00:00Z	Z	-0300
+ja	America/Argentina/Buenos_Aires	2004-01-15T00:00:00Z	ZZZZ	GMT-03:00
+ja	America/Argentina/Buenos_Aires	2004-01-15T00:00:00Z	z	GMT-3
+ja	America/Argentina/Buenos_Aires	2004-01-15T00:00:00Z	zzzz	アルゼンチン標準時
+ja	America/Argentina/Buenos_Aires	2004-07-15T00:00:00Z	Z	-0300
+ja	America/Argentina/Buenos_Aires	2004-07-15T00:00:00Z	ZZZZ	GMT-03:00
+ja	America/Argentina/Buenos_Aires	2004-07-15T00:00:00Z	z	GMT-3
+ja	America/Argentina/Buenos_Aires	2004-07-15T00:00:00Z	zzzz	アルゼンチン標準時
+ja	America/Argentina/Buenos_Aires	2004-07-15T00:00:00Z	v	ブエノスアイレス時間
+ja	America/Argentina/Buenos_Aires	2004-07-15T00:00:00Z	vvvv	アルゼンチン標準時
+ja	America/Buenos_Aires	2004-01-15T00:00:00Z	Z	-0300
+ja	America/Buenos_Aires	2004-01-15T00:00:00Z	ZZZZ	GMT-03:00
+ja	America/Buenos_Aires	2004-01-15T00:00:00Z	z	GMT-3
+ja	America/Buenos_Aires	2004-01-15T00:00:00Z	zzzz	アルゼンチン標準時
+ja	America/Buenos_Aires	2004-07-15T00:00:00Z	Z	-0300
+ja	America/Buenos_Aires	2004-07-15T00:00:00Z	ZZZZ	GMT-03:00
+ja	America/Buenos_Aires	2004-07-15T00:00:00Z	z	GMT-3
+ja	America/Buenos_Aires	2004-07-15T00:00:00Z	zzzz	アルゼンチン標準時
+ja	America/Buenos_Aires	2004-07-15T00:00:00Z	v	ブエノスアイレス時間
+ja	America/Buenos_Aires	2004-07-15T00:00:00Z	vvvv	アルゼンチン標準時
+ja	America/Havana	2004-01-15T00:00:00Z	Z	-0500
+ja	America/Havana	2004-01-15T00:00:00Z	ZZZZ	GMT-05:00
+ja	America/Havana	2004-01-15T00:00:00Z	z	GMT-5
+ja	America/Havana	2004-01-15T00:00:00Z	zzzz	キューバ標準時
+ja	America/Havana	2004-07-15T00:00:00Z	Z	-0400
+ja	America/Havana	2004-07-15T00:00:00Z	ZZZZ	GMT-04:00
+ja	America/Havana	2004-07-15T00:00:00Z	z	GMT-4
+ja	America/Havana	2004-07-15T00:00:00Z	zzzz	キューバ夏時間
+ja	America/Havana	2004-07-15T00:00:00Z	v	キューバ時間
+ja	America/Havana	2004-07-15T00:00:00Z	vvvv	キューバ時間
+ja	Australia/ACT	2004-01-15T00:00:00Z	Z	+1100
+ja	Australia/ACT	2004-01-15T00:00:00Z	ZZZZ	GMT+11:00
+ja	Australia/ACT	2004-01-15T00:00:00Z	z	GMT+11
+ja	Australia/ACT	2004-01-15T00:00:00Z	zzzz	オーストラリア東部夏時間
+ja	Australia/ACT	2004-07-15T00:00:00Z	Z	+1000
+ja	Australia/ACT	2004-07-15T00:00:00Z	ZZZZ	GMT+10:00
+ja	Australia/ACT	2004-07-15T00:00:00Z	z	GMT+10
+ja	Australia/ACT	2004-07-15T00:00:00Z	zzzz	オーストラリア東部標準時
+ja	Australia/ACT	2004-07-15T00:00:00Z	v	シドニー時間
+ja	Australia/ACT	2004-07-15T00:00:00Z	vvvv	オーストラリア東部時間
+ja	Australia/Sydney	2004-01-15T00:00:00Z	Z	+1100
+ja	Australia/Sydney	2004-01-15T00:00:00Z	ZZZZ	GMT+11:00
+ja	Australia/Sydney	2004-01-15T00:00:00Z	z	GMT+11
+ja	Australia/Sydney	2004-01-15T00:00:00Z	zzzz	オーストラリア東部夏時間
+ja	Australia/Sydney	2004-07-15T00:00:00Z	Z	+1000
+ja	Australia/Sydney	2004-07-15T00:00:00Z	ZZZZ	GMT+10:00
+ja	Australia/Sydney	2004-07-15T00:00:00Z	z	GMT+10
+ja	Australia/Sydney	2004-07-15T00:00:00Z	zzzz	オーストラリア東部標準時
+ja	Australia/Sydney	2004-07-15T00:00:00Z	v	シドニー時間
+ja	Australia/Sydney	2004-07-15T00:00:00Z	vvvv	オーストラリア東部時間
+ja	Europe/London	2004-01-15T00:00:00Z	Z	+0000
+ja	Europe/London	2004-01-15T00:00:00Z	ZZZZ	GMT+00:00
+ja	Europe/London	2004-01-15T00:00:00Z	z	GMT+0
+ja	Europe/London	2004-01-15T00:00:00Z	zzzz	GMT+00:00
+ja	Europe/London	2004-07-15T00:00:00Z	Z	+0100
+ja	Europe/London	2004-07-15T00:00:00Z	ZZZZ	GMT+01:00
+ja	Europe/London	2004-07-15T00:00:00Z	z	GMT+1
+ja	Europe/London	2004-07-15T00:00:00Z	zzzz	英国夏時間
+ja	Europe/London	2004-07-15T00:00:00Z	v	イギリス時間
+ja	Europe/London	2004-07-15T00:00:00Z	vvvv	英国時間
+ja	Europe/London	2004-07-15T00:00:00Z	VVVV	イギリス時間
+ja	Etc/GMT+3	2004-01-15T00:00:00Z	Z	-0300
+ja	Etc/GMT+3	2004-01-15T00:00:00Z	ZZZZ	GMT-03:00
+ja	Etc/GMT+3	2004-01-15T00:00:00Z	z	GMT-3
+ja	Etc/GMT+3	2004-01-15T00:00:00Z	zzzz	GMT-03:00
+ja	Etc/GMT+3	2004-07-15T00:00:00Z	Z	-0300
+ja	Etc/GMT+3	2004-07-15T00:00:00Z	ZZZZ	GMT-03:00
+ja	Etc/GMT+3	2004-07-15T00:00:00Z	z	GMT-3
+ja	Etc/GMT+3	2004-07-15T00:00:00Z	zzzz	GMT-03:00
+ja	Etc/GMT+3	2004-07-15T00:00:00Z	v	GMT-3
+ja	Etc/GMT+3	2004-07-15T00:00:00Z	vvvv	GMT-03:00
+ja	Asia/Calcutta	2004-01-15T00:00:00Z	Z	+0530
+ja	Asia/Calcutta	2004-01-15T00:00:00Z	ZZZZ	GMT+05:30
+ja	Asia/Calcutta	2004-01-15T00:00:00Z	z	GMT+5:30
+ja	Asia/Calcutta	2004-01-15T00:00:00Z	zzzz	インド標準時
+ja	Asia/Calcutta	2004-07-15T00:00:00Z	Z	+0530
+ja	Asia/Calcutta	2004-07-15T00:00:00Z	ZZZZ	GMT+05:30
+ja	Asia/Calcutta	2004-07-15T00:00:00Z	z	GMT+5:30
+ja	Asia/Calcutta	2004-07-15T00:00:00Z	zzzz	インド標準時
+ja	Asia/Calcutta	2004-07-15T00:00:00Z	v	インド時間
+ja	Asia/Calcutta	2004-07-15T00:00:00Z	vvvv	インド標準時
+ti	America/Los_Angeles	2004-01-15T00:00:00Z	Z	-0800
+ti	America/Los_Angeles	2004-01-15T00:00:00Z	ZZZZ	GMT-08:00
+ti	America/Los_Angeles	2004-01-15T00:00:00Z	z	GMT-8
+ti	America/Los_Angeles	2004-01-15T00:00:00Z	zzzz	ናይ መደበኛ ግዘ ፓስፊክ
+ti	America/Los_Angeles	2004-07-15T00:00:00Z	Z	-0700
+ti	America/Los_Angeles	2004-07-15T00:00:00Z	ZZZZ	GMT-07:00
+ti	America/Los_Angeles	2004-07-15T00:00:00Z	z	GMT-7
+ti	America/Los_Angeles	2004-07-15T00:00:00Z	zzzz	ናይ መዓልቲ ግዘ ፓስፊክ
+ti	America/Los_Angeles	2004-07-15T00:00:00Z	v	ግዘ ሎስ ኣንጀለስ
+ti	America/Los_Angeles	2004-07-15T00:00:00Z	vvvv	ናይ ፓስፊክ ግዘ
+ti	America/Argentina/Buenos_Aires	2004-01-15T00:00:00Z	Z	-0300
+ti	America/Argentina/Buenos_Aires	2004-01-15T00:00:00Z	ZZZZ	GMT-03:00
+ti	America/Argentina/Buenos_Aires	2004-01-15T00:00:00Z	z	GMT-3
+ti	America/Argentina/Buenos_Aires	2004-01-15T00:00:00Z	zzzz	ናይ መደበኛ ግዘ ኣርጀንቲና
+ti	America/Argentina/Buenos_Aires	2004-07-15T00:00:00Z	Z	-0300
+ti	America/Argentina/Buenos_Aires	2004-07-15T00:00:00Z	ZZZZ	GMT-03:00
+ti	America/Argentina/Buenos_Aires	2004-07-15T00:00:00Z	z	GMT-3
+ti	America/Argentina/Buenos_Aires	2004-07-15T00:00:00Z	zzzz	ናይ መደበኛ ግዘ ኣርጀንቲና
+ti	America/Argentina/Buenos_Aires	2004-07-15T00:00:00Z	v	ግዘ ብወኖስ ኣይረስ
+ti	America/Argentina/Buenos_Aires	2004-07-15T00:00:00Z	vvvv	ናይ መደበኛ ግዘ ኣርጀንቲና
+ti	America/Buenos_Aires	2004-01-15T00:00:00Z	Z	-0300
+ti	America/Buenos_Aires	2004-01-15T00:00:00Z	ZZZZ	GMT-03:00
+ti	America/Buenos_Aires	2004-01-15T00:00:00Z	z	GMT-3
+ti	America/Buenos_Aires	2004-01-15T00:00:00Z	zzzz	ናይ መደበኛ ግዘ ኣርጀንቲና
+ti	America/Buenos_Aires	2004-07-15T00:00:00Z	Z	-0300
+ti	America/Buenos_Aires	2004-07-15T00:00:00Z	ZZZZ	GMT-03:00
+ti	America/Buenos_Aires	2004-07-15T00:00:00Z	z	GMT-3
+ti	America/Buenos_Aires	2004-07-15T00:00:00Z	zzzz	ናይ መደበኛ ግዘ ኣርጀንቲና
+ti	America/Buenos_Aires	2004-07-15T00:00:00Z	v	ግዘ ብወኖስ ኣይረስ
+ti	America/Buenos_Aires	2004-07-15T00:00:00Z	vvvv	ናይ መደበኛ ግዘ ኣርጀንቲና
+ti	America/Havana	2004-01-15T00:00:00Z	Z	-0500
+ti	America/Havana	2004-01-15T00:00:00Z	ZZZZ	GMT-05:00
+ti	America/Havana	2004-01-15T00:00:00Z	z	GMT-5
+ti	America/Havana	2004-01-15T00:00:00Z	zzzz	ናይ መደበኛ ግዘ ኩባ
+ti	America/Havana	2004-07-15T00:00:00Z	Z	-0400
+ti	America/Havana	2004-07-15T00:00:00Z	ZZZZ	GMT-04:00
+ti	America/Havana	2004-07-15T00:00:00Z	z	GMT-4
+ti	America/Havana	2004-07-15T00:00:00Z	zzzz	ናይ መዓልቲ ግዘ ኩባ
+ti	America/Havana	2004-07-15T00:00:00Z	v	ግዘ ኩባ
+ti	America/Havana	2004-07-15T00:00:00Z	vvvv	ናይ ኩባ ግዘ
+ti	Australia/ACT	2004-01-15T00:00:00Z	Z	+1100
+ti	Australia/ACT	2004-01-15T00:00:00Z	ZZZZ	GMT+11:00
+ti	Australia/ACT	2004-01-15T00:00:00Z	z	GMT+11
+ti	Australia/ACT	2004-01-15T00:00:00Z	zzzz	ናይ ምብራቓዊ መዓልቲ ኣውስትራልያ ግዘ
+ti	Australia/ACT	2004-07-15T00:00:00Z	Z	+1000
+ti	Australia/ACT	2004-07-15T00:00:00Z	ZZZZ	GMT+10:00
+ti	Australia/ACT	2004-07-15T00:00:00Z	z	GMT+10
+ti	Australia/ACT	2004-07-15T00:00:00Z	zzzz	ናይ ምብራቓዊ መደበኛ ኣውስትራልያ ግዘ
+ti	Australia/ACT	2004-07-15T00:00:00Z	v	ግዘ ሲድኒ
+ti	Australia/ACT	2004-07-15T00:00:00Z	vvvv	ናይ ምብራቓዊ ኣውስትራልያ ግዘ
+ti	Australia/Sydney	2004-01-15T00:00:00Z	Z	+1100
+ti	Australia/Sydney	2004-01-15T00:00:00Z	ZZZZ	GMT+11:00
+ti	Australia/Sydney	2004-01-15T00:00:00Z	z	GMT+11
+ti	Australia/Sydney	2004-01-15T00:00:00Z	zzzz	ናይ ምብራቓዊ መዓልቲ ኣውስትራልያ ግዘ
+ti	Australia/Sydney	2004-07-15T00:00:00Z	Z	+1000
+ti	Australia/Sydney	2004-07-15T00:00:00Z	ZZZZ	GMT+10:00
+ti	Australia/Sydney	2004-07-15T00:00:00Z	z	GMT+10
+ti	Australia/Sydney	2004-07-15T00:00:00Z	zzzz	ናይ ምብራቓዊ መደበኛ ኣውስትራልያ ግዘ
+ti	Australia/Sydney	2004-07-15T00:00:00Z	v	ግዘ ሲድኒ
+ti	Australia/Sydney	2004-07-15T00:00:00Z	vvvv	ናይ ምብራቓዊ ኣውስትራልያ ግዘ
+ti	Europe/London	2004-01-15T00:00:00Z	Z	+0000
+ti	Europe/London	2004-01-15T00:00:00Z	ZZZZ	GMT+00:00
+ti	Europe/London	2004-01-15T00:00:00Z	z	GMT+0
+ti	Europe/London	2004-01-15T00:00:00Z	zzzz	GMT+00:00
+ti	Europe/London	2004-07-15T00:00:00Z	Z	+0100
+ti	Europe/London	2004-07-15T00:00:00Z	ZZZZ	GMT+01:00
+ti	Europe/London	2004-07-15T00:00:00Z	z	GMT+1
+ti	Europe/London	2004-07-15T00:00:00Z	zzzz	ግዜ ክረምቲ ብሪጣንያ
+ti	Europe/London	2004-07-15T00:00:00Z	v	ግዘ ብሪጣንያ
+ti	Europe/London	2004-07-15T00:00:00Z	vvvv	ብግዜ እንግሊዝ
+ti	Etc/GMT+3	2004-01-15T00:00:00Z	Z	-0300
+ti	Etc/GMT+3	2004-01-15T00:00:00Z	ZZZZ	GMT-03:00
+ti	Etc/GMT+3	2004-01-15T00:00:00Z	z	GMT-3
+ti	Etc/GMT+3	2004-01-15T00:00:00Z	zzzz	GMT-03:00
+ti	Etc/GMT+3	2004-07-15T00:00:00Z	Z	-0300
+ti	Etc/GMT+3	2004-07-15T00:00:00Z	ZZZZ	GMT-03:00
+ti	Etc/GMT+3	2004-07-15T00:00:00Z	z	GMT-3
+ti	Etc/GMT+3	2004-07-15T00:00:00Z	zzzz	GMT-03:00
+ti	Etc/GMT+3	2004-07-15T00:00:00Z	v	GMT-3
+ti	Etc/GMT+3	2004-07-15T00:00:00Z	vvvv	GMT-03:00
+ti	Asia/Calcutta	2004-01-15T00:00:00Z	Z	+0530
+ti	Asia/Calcutta	2004-01-15T00:00:00Z	ZZZZ	GMT+05:30
+ti	Asia/Calcutta	2004-01-15T00:00:00Z	z	GMT+5:30
+ti	Asia/Calcutta	2004-01-15T00:00:00Z	zzzz	ናይ መደበኛ ህንድ ግዘ
+ti	Asia/Calcutta	2004-07-15T00:00:00Z	Z	+0530
+ti	Asia/Calcutta	2004-07-15T00:00:00Z	ZZZZ	GMT+05:30
+ti	Asia/Calcutta	2004-07-15T00:00:00Z	z	GMT+5:30
+ti	Asia/Calcutta	2004-07-15T00:00:00Z	zzzz	ናይ መደበኛ ህንድ ግዘ
+ti	Asia/Calcutta	2004-07-15T00:00:00Z	v	ግዘ ህንዲ
+ti	Asia/Calcutta	2004-07-15T00:00:00Z	vvvv	ናይ መደበኛ ህንድ ግዘ
+en_MX	America/Chicago	1995-07-15T00:00:00Z	vvvv	Central Time (United States)
+en_GB	Europe/Paris	2004-01-15T00:00:00Z	zzzz	Central European Standard Time
+en_GB	Europe/Paris	2004-07-15T00:00:00Z	zzzz	Central European Summer Time
+en_GB	Europe/Paris	2004-01-15T00:00:00Z	z	CET
+en_GB	Europe/Paris	2004-07-15T00:00:00Z	z	CEST
+en_HK	Europe/Paris	2004-01-15T00:00:00Z	zzzz	Central European Standard Time
+en_HK	Europe/Paris	2004-07-15T00:00:00Z	zzzz	Central European Summer Time
+en_HK	Europe/Paris	2004-01-15T00:00:00Z	z	GMT+1
+en_HK	Europe/Paris	2004-07-15T00:00:00Z	z	GMT+2

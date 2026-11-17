@@ -192,5 +192,6 @@ echo "Tests/Golden/format-txt-icu4c.tsv: $(wc -l < Tests/Golden/format-txt-icu4c
 DTFMTTST=$ICU_DATA/../test/intltest/dtfmttst.cpp
 python3 -I -B Verification/dtfmttst_tables.py $DTFMTTST > Tests/Golden/dtfmttst-tables.tsv
 python3 -I -B Verification/dtfmttst_asserts.py $DTFMTTST TestAmPmMidnightNoon TestFlexibleDayPeriod TestDayPeriodWithLocales TestMinuteSecondFieldsInOddPlaces > Tests/Golden/dtfmttst-asserts.tsv
+python3 -I -B Verification/dtfmttst_zones.py $DTFMTTST > Tests/Golden/dtfmttst-zones.tsv
 python3 -I -B Verification/dtfmttst_fields.py $DTFMTTST | DYLD_LIBRARY_PATH=$ICU/lib $W/icu_resolve > Tests/Golden/dtfmttst-fields.tsv
 wc -l Tests/Golden/dtfmttst-*.tsv | sed 's/^ *//'

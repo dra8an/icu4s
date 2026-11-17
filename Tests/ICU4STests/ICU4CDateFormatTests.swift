@@ -340,3 +340,25 @@ extension ICU4CDateFormatTests {
         }
     }
 }
+
+/// TestTimeZoneDisplayName of dtfmttst.cpp: 669 cases, each a locale, a zone, a point in time, a pattern with one
+/// zone field, and the expected text (Tests/Golden/dtfmttst-zones.tsv, which Verification/dtfmttst_zones.py takes
+/// from the C++ file).
+@Suite struct ICU4CTimeZoneDisplayNameTests {
+    @Test func testTimeZoneDisplayName() throws {
+        var done = 0
+        var wrong: [String] = []
+        for line in golden("dtfmttst-zones.tsv") {
+            let fields = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
+            // "2004-01-15T00:00:00Z"
+            let numbers = fields[2].split(whereSeparator: { "-T:Z".contains($0) }).map { Int($0)! }
+            let date = Double(GregorianCalendar.daysFromCivil(numbers[0], numbers[1], numbers[2]) * 86_400 + numbers[3] * 3600 + numbers[4] * 60 + numbers[5])
+            let zone = try #require(full.timeZones.zone(identifier: fields[1]), "\(fields[1])")
+            let text = try ICU4CSetup.formatter(fields[3], fields[0]).format(secondsSince1970: date, in: zone)
+            if text != fields[4] { wrong.append("\(fields[0]) \(fields[1]) \(fields[2]) \(fields[3]): \(text), expected \(fields[4])") }
+            done += 1
+        }
+        #expect(done == 669)
+        #expect(wrong == [], "\(wrong.count) wrong")
+    }
+}
