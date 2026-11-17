@@ -13,6 +13,7 @@ let package = Package(
         .library(name: "ICU4SUnits", targets: ["ICU4SUnits"]),
         .library(name: "ICU4SDisplayNames", targets: ["ICU4SDisplayNames"]),
         .library(name: "ICU4SLocaleNames", targets: ["ICU4SLocaleNames"]),
+        .library(name: "ICU4SConverters", targets: ["ICU4SConverters"]),
         .executable(name: "icu4s-data", targets: ["icu4s-data"]),
         .plugin(name: "ICUDataCommand", targets: ["ICUDataCommand"]),
     ],
@@ -43,6 +44,8 @@ let package = Package(
         // The display name of a whole locale, and the reading of a locale identifier. A product of its own: an app
         // that shows a list of languages does not carry it.
         .target(name: "ICU4SLocaleNames", dependencies: ["ICU4S", "ICU4SDisplayNames", "CICU4SData"]),
+        // Conversion between Unicode and other charsets. A product of its own.
+        .target(name: "ICU4SConverters", dependencies: []),
         // The data set format, the cut and the manifest: what the tool and the tests share.
         .target(name: "ICU4SDataKit"),
         // The tool of an app developer: update, check, emit.
@@ -58,8 +61,8 @@ let package = Package(
         // For tests and for the comparison with ICU4C: the library on a data set that is loaded at run time.
         .target(name: "ICU4STestSupport", dependencies: ["ICU4S", "ICU4SCalendars", "ICU4SNumbers", "ICU4SUnits", "ICU4SDisplayNames", "ICU4SLocaleNames", "ICU4SDataKit"]),
         // Prints what the library gives, in the form of the ICU4C programs of Verification/oracle.
-        .executableTarget(name: "icu4s-verify", dependencies: ["ICU4S", "ICU4SNumbers", "ICU4SUnits", "ICU4SDisplayNames", "ICU4SLocaleNames", "ICU4STestSupport"]),
+        .executableTarget(name: "icu4s-verify", dependencies: ["ICU4S", "ICU4SNumbers", "ICU4SUnits", "ICU4SDisplayNames", "ICU4SLocaleNames", "ICU4SConverters", "ICU4STestSupport"]),
         .testTarget(name: "ICU4SDataKitTests", dependencies: ["ICU4SDataKit"]),
-        .testTarget(name: "ICU4STests", dependencies: ["ICU4S", "ICU4SNumbers", "ICU4SUnits", "ICU4SDisplayNames", "ICU4SLocaleNames", "ICU4SDataKit", "ICU4STestSupport"]),
+        .testTarget(name: "ICU4STests", dependencies: ["ICU4S", "ICU4SNumbers", "ICU4SUnits", "ICU4SDisplayNames", "ICU4SLocaleNames", "ICU4SConverters", "ICU4SDataKit", "ICU4STestSupport"]),
     ]
 )

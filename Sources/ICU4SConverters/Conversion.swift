@@ -1,0 +1,269 @@
+// Conversion between Unicode and other charsets, as ICU4C's converters (common/ucnv.cpp and the files beside it).
+// This file: what a caller sees, and the engine that every converter runs in (ICU4C's _toUnicodeWithCallback and
+// _fromUnicodeWithCallback, and the callbacks of ucnv_err.cpp). The engine works on UTF-16, as ICU4C does, and
+// gives for each unit of the result the place in the input that it comes from, so that ICU4C's own tests can run.
+// A result has no limit of size here, so the parts of ICU4C's code for a full target buffer have no counterpart.
+
+/// Why a part of the input cannot be converted. The cases are ICU4C's error codes.
+public enum ICUConversionError: Error, Sendable, Equatable {
+    /// Input that is not valid in the charset (U_ILLEGAL_CHAR_FOUND).
+    case illegalCharacter
+    /// Valid input with no counterpart on the other side (U_INVALID_CHAR_FOUND).
+    case invalidCharacter
+    /// The input ends in the middle of a character (U_TRUNCATED_CHAR_FOUND).
+    case truncatedCharacter
+    case illegalEscapeSequence
+    case unsupportedEscapeSequence
+}
+
+/// How a part of the input that cannot be converted is written, for `ICUConversionCallback.escape`.
+/// From Unicode: the code units or the code point. To Unicode: the bytes.
+public enum ICUConversionEscape: Sendable, Equatable {
+    /// "%U20AC" for a code unit; "%XE4" for a byte. ICU4C's default.
+    case icu
+    /// "€", "\U0001F600"; "\xE4".
+    case c
+    /// "&#8364;"; "&#228;".
+    case xmlDecimal
+    /// "&#x20AC;"; "&#xE4;".
+    case xmlHex
+    /// "€" for each code unit. From Unicode only.
+    case java
+    /// "{U+20AC}". From Unicode only.
+    case unicode
+    /// "\20AC ". From Unicode only.
+    case css2
+}
+
+/// What a converter does with a part of the input that cannot be converted. ICU4C's callbacks.
+public enum ICUConversionCallback: Sendable, Equatable {
+    /// The conversion stops with the error.
+    case stop
+    /// The part is left out. `onlyUnassigned`: only a character with no counterpart; input that is not valid stops.
+    case skip(onlyUnassigned: Bool = false)
+    /// The substitution character takes its place: U+FFFD, or the substitution bytes of the charset.
+    case substitute(onlyUnassigned: Bool = false)
+    /// A text with the numbers of the part takes its place.
+    case escape(ICUConversionEscape = .icu)
+}
+
+/// The result of a conversion to Unicode, with the place of each unit.
+package struct UnicodeOutput: Sendable {
+    package var units: [UInt16] = []
+    /// For each unit: the index in the input of the first byte of its character. -1: not known.
+    package var offsets: [Int32] = []
+
+    package init() {}
+
+    package mutating func append(_ unit: UInt16, _ offset: Int) {
+        units.append(unit)
+        offsets.append(Int32(max(offset, -1)))
+    }
+
+    /// A code point as 1 or 2 units.
+    package mutating func append(codePoint: UInt32, _ offset: Int) {
+        if codePoint <= 0xFFFF {
+            append(UInt16(codePoint), offset)
+        } else {
+            append(UInt16(0xD7C0 + (codePoint >> 10)), offset)
+            append(UInt16(0xDC00 | (codePoint & 0x3FF)), offset)
+        }
+    }
+}
+
+/// The result of a conversion from Unicode, with the place of each byte.
+package struct BytesOutput: Sendable {
+    package var bytes: [UInt8] = []
+    /// For each byte: the index in the input of the first unit of its character. -1: not known.
+    package var offsets: [Int32] = []
+
+    package init() {}
+
+    package mutating func append(_ byte: UInt8, _ offset: Int) {
+        bytes.append(byte)
+        offsets.append(Int32(max(offset, -1)))
+    }
+}
+
+/// One charset in the direction to Unicode. It keeps what a piece of input leaves open for the next piece.
+package protocol ToUnicodeMachine: Sendable {
+    /// The bytes of a character that is not complete yet; after an error, the bytes of the error (ICU4C's toUBytes).
+    var pending: [UInt8] { get set }
+    /// Converts `source` from `position` on, up to its end or to an error.
+    mutating func toUnicode(_ source: [UInt8], _ position: inout Int, _ out: inout UnicodeOutput) -> ICUConversionError?
+    /// Back to the state of a new converter.
+    mutating func reset()
+    /// True for a charset with a substitution character of one byte: one bad byte is then U+001A and not U+FFFD.
+    var hasSingleByteSubstitute: Bool { get }
+}
+
+/// One charset in the direction from Unicode.
+package protocol FromUnicodeMachine: Sendable {
+    /// A lead surrogate at the end of a piece of input; after an error, the code point of the error (ICU4C's fromUChar32).
+    var pending: UInt32 { get set }
+    mutating func fromUnicode(_ source: [UInt16], _ position: inout Int, _ out: inout BytesOutput) -> ICUConversionError?
+    mutating func reset()
+}
+
+extension ToUnicodeMachine {
+    package var hasSingleByteSubstitute: Bool { false }
+}
+
+/// A conversion to Unicode in pieces: ICU4C's ucnv_toUnicode.
+package struct ToUnicodeConversion: Sendable {
+    package var machine: any ToUnicodeMachine
+    package var callback: ICUConversionCallback
+    /// The bytes of the last error (ucnv_getInvalidChars).
+    package private(set) var invalidBytes: [UInt8] = []
+
+    package init(machine: any ToUnicodeMachine, callback: ICUConversionCallback = .substitute()) {
+        (self.machine, self.callback) = (machine, callback)
+    }
+
+    package mutating func reset() {
+        machine.reset()
+        invalidBytes = []
+    }
+
+    /// Converts a piece of input. `flush`: it is the last one. The result is added to `out`. With an error, the
+    /// conversion stops after the part that cannot be converted, and `consumed` says where.
+    package mutating func convert(_ source: [UInt8], flush: Bool, into out: inout UnicodeOutput) -> (error: ICUConversionError?, consumed: Int) {
+        var position = 0
+        while true {
+            var problem = machine.toUnicode(source, &position, &out)
+            if problem == nil {
+                if flush && !machine.pending.isEmpty {
+                    // The input ends in the middle of a character.
+                    problem = .truncatedCharacter
+                } else {
+                    if flush { machine.reset() }
+                    return (nil, position)
+                }
+            }
+            let invalid = machine.pending
+            machine.pending = []
+            invalidBytes = invalid
+            let unassigned = problem == .invalidCharacter
+            let start = position - invalid.count
+            switch callback {
+            case .stop:
+                return (problem, position)
+            case .skip(let onlyUnassigned):
+                if onlyUnassigned && !unassigned { return (problem, position) }
+            case .substitute(let onlyUnassigned):
+                if onlyUnassigned && !unassigned { return (problem, position) }
+                out.append(invalid.count == 1 && machine.hasSingleByteSubstitute ? 0x1A : 0xFFFD, start)
+            case .escape(let style):
+                for byte in invalid {
+                    let text: String
+                    switch style {
+                    case .xmlDecimal: text = "&#\(byte);"
+                    case .xmlHex: text = "&#x" + String(byte, radix: 16, uppercase: true) + ";"
+                    case .c: text = "\\x" + hex(UInt32(byte), 2)
+                    default: text = "%X" + hex(UInt32(byte), 2)
+                    }
+                    for unit in text.utf16 { out.append(unit, start) }
+                }
+            }
+        }
+    }
+}
+
+/// A number in capital hexadecimal digits, with zeros up to `width` digits.
+func hex(_ value: UInt32, _ width: Int) -> String {
+    let digits = String(value, radix: 16, uppercase: true)
+    return String(repeating: "0", count: max(0, width - digits.count)) + digits
+}
+
+/// The code points that the callbacks leave out when a charset does not have them (ICU4C's
+/// IS_DEFAULT_IGNORABLE_CODE_POINT, a list in its code).
+func isDefaultIgnorable(_ c: UInt32) -> Bool {
+    c == 0x00AD || c == 0x034F || c == 0x061C || c == 0x115F || c == 0x1160 || (0x17B4...0x17B5).contains(c) || (0x180B...0x180F).contains(c)
+        || (0x200B...0x200F).contains(c) || (0x202A...0x202E).contains(c) || (0x2060...0x206F).contains(c) || c == 0x3164
+        || (0xFE00...0xFE0F).contains(c) || c == 0xFEFF || c == 0xFFA0 || (0xFFF0...0xFFF8).contains(c) || (0x1BCA0...0x1BCA3).contains(c)
+        || (0x1D173...0x1D17A).contains(c) || (0xE0000...0xE0FFF).contains(c)
+}
+
+/// A conversion from Unicode in pieces: ICU4C's ucnv_fromUnicode.
+package struct FromUnicodeConversion: Sendable {
+    package var machine: any FromUnicodeMachine
+    package var callback: ICUConversionCallback
+    /// The substitution bytes of the charset (ucnv_setSubstChars).
+    package var substitute: [UInt8]
+    /// A substitution byte for a character below U+0100, in charsets that have one (ICU4C's subChar1). 0: none.
+    package var substitute1: UInt8 = 0
+    /// A text in the place of the substitution bytes (ucnv_setSubstString).
+    package var substituteText: [UInt16]?
+    /// The units of the last error (ucnv_getInvalidUChars).
+    package private(set) var invalidUnits: [UInt16] = []
+
+    package init(machine: any FromUnicodeMachine, substitute: [UInt8], callback: ICUConversionCallback = .substitute()) {
+        (self.machine, self.substitute, self.callback) = (machine, substitute, callback)
+    }
+
+    package mutating func reset() {
+        machine.reset()
+        invalidUnits = []
+    }
+
+    /// A text that a callback writes: through the charset, and what it cannot convert as substitution bytes.
+    mutating func write(_ units: [UInt16], _ offset: Int, into out: inout BytesOutput) {
+        var inner = BytesOutput()
+        let kept = callback
+        callback = .substitute()
+        _ = convert(units, flush: false, into: &inner)
+        callback = kept
+        for byte in inner.bytes { out.append(byte, offset) }
+    }
+
+    package mutating func convert(_ source: [UInt16], flush: Bool, into out: inout BytesOutput) -> (error: ICUConversionError?, consumed: Int) {
+        var position = 0
+        while true {
+            var problem = machine.fromUnicode(source, &position, &out)
+            if problem == nil {
+                if flush && machine.pending != 0 {
+                    // The input ends with a lead surrogate.
+                    problem = .truncatedCharacter
+                } else {
+                    if flush { machine.reset() }
+                    return (nil, position)
+                }
+            }
+            let codePoint = machine.pending
+            machine.pending = 0
+            let units: [UInt16] = codePoint <= 0xFFFF ? [UInt16(codePoint)] : [UInt16(0xD7C0 + (codePoint >> 10)), UInt16(0xDC00 | (codePoint & 0x3FF))]
+            invalidUnits = units
+            let unassigned = problem == .invalidCharacter
+            let start = position - units.count
+            // A character that a reader does not see is left out, whatever the callback.
+            if unassigned && isDefaultIgnorable(codePoint) { continue }
+            switch callback {
+            case .stop:
+                return (problem, position)
+            case .skip(let onlyUnassigned):
+                if onlyUnassigned && !unassigned { return (problem, position) }
+            case .substitute(let onlyUnassigned):
+                if onlyUnassigned && !unassigned { return (problem, position) }
+                if let substituteText {
+                    write(substituteText, start, into: &out)
+                } else if substitute1 != 0 && units[0] <= 0xFF {
+                    out.append(substitute1, start)
+                } else {
+                    for byte in substitute { out.append(byte, start) }
+                }
+            case .escape(let style):
+                var text = ""
+                switch style {
+                case .java: for unit in units { text += "\\u" + hex(UInt32(unit), 4) }
+                case .c: text = units.count == 2 ? "\\U" + hex(codePoint, 8) : "\\u" + hex(UInt32(units[0]), 4)
+                case .xmlDecimal: text = "&#\(units.count == 2 ? codePoint : UInt32(units[0]));"
+                case .xmlHex: text = "&#x" + hex(units.count == 2 ? codePoint : UInt32(units[0]), 0) + ";"
+                case .unicode: text = "{U+" + hex(units.count == 2 ? codePoint : UInt32(units[0]), 4) + "}"
+                case .css2: text = "\\" + hex(codePoint, 0) + " "
+                case .icu: for unit in units { text += "%U" + hex(UInt32(unit), 4) }
+                }
+                write(Array(text.utf16), start, into: &out)
+            }
+        }
+    }
+}

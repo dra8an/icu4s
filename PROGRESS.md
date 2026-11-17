@@ -175,4 +175,5 @@ ICU4C's tests: `intltest/convtest.cpp` with `testdata/conversion.txt` (data-driv
 - [ ] C4. The names: canonical name, aliases, the name in a standard.
 - [ ] C5. The converters with states: ISO-2022, HZ, LMBCS, ISCII, compound text.
 - [ ] C6. ICU4C's tests: `convtest.cpp` with `conversion.txt` first (it runs as soon as a converter is there), then the C tests in the order above.
+- 2026-11-17. C1 started: product `ICU4SConverters` (`Sources/ICU4SConverters`: `Conversion.swift` the engine with ICU4C's callbacks and offsets, `Converter.swift` the public `ICUConverter`, `UTF8.swift` UTF-8, CESU-8, ISO-8859-1, US-ASCII). Oracle `Verification/oracle/icu_convert.cpp`, `icu4s-verify convert`, cases by `Verification/converter_cases.py <converter>...` (fixed seed). 34,596 cases for the 4 converters: all the same as ICU4C (result, offsets, error, the input of the error). Next in C1: UTF-16 and UTF-32 (`ucnv_u16.cpp`, `ucnv_u32.cpp`: BE, LE, with BOM, the platform's), then UTF-7, IMAP, BOCU-1, SCSU; add each to `ICUConverter.algorithmic` and to the cases; then the script section, golden file, tests, decision record.
 
