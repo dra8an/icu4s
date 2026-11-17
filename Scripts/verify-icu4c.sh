@@ -260,3 +260,5 @@ python3 -I -B Verification/numbertest_api_cases.py $ICU_DATA/../test/intltest/nu
 python3 -I -B Verification/numbertest_skeleton_lists.py $ICU_DATA/../test/intltest/numbertest_skeletons.cpp > Tests/Golden/numbertest-skeletons.tsv
 # The data file of ICU4C's number permutation test, for its port.
 cp $ICU_DATA/../test/testdata/numberpermutationtest.txt Tests/Golden/numberpermutationtest.txt
+# The data file of ICU4C's data-driven test of DecimalFormat, for its port.
+cp $ICU_DATA/../test/testdata/numberformattestspecification.txt Tests/Golden/numberformattestspecification.txt

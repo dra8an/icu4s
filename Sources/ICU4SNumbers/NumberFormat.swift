@@ -103,12 +103,16 @@ public struct ICUNumberOptions: Sendable {
     public var numberingSystem: String?
 
     // What a pattern sets, beside the settings above (see NumberStyle.swift).
+    /// The properties of a formatter that is made from a pattern, as those of ICU4C's DecimalFormat. They become
+    /// settings when the formatter is made: the digits of a currency are known only then.
+    var decimalFormat: DecimalFormatProperties?
     /// The pattern of a formatter that is made from a pattern or a style: its affixes take the place of the locale's.
     var affixPattern: NumberPattern?
     /// A style of the locale: the item of its pattern in the data (0 decimal, 1 percent, 2 scientific, 3 currency, 4 accounting).
     var patternStyle: Int?
-    /// The group sizes of a pattern (-1: none). nil: those of the locale.
-    var patternGrouping: (primary: Int, secondary: Int)?
+    /// The group sizes of a pattern (-1: none), and the least number of digits before the first separator
+    /// (-2: that of the locale; -3: that of the locale, but at least 2). nil: those of the locale.
+    var patternGrouping: (primary: Int, secondary: Int, minimum: Int)?
     /// Padding to a width: the text of one character, and where (0 before the prefix, 1 after it, 2 before the suffix, 3 after it).
     var padding: (width: Int, text: String, position: Int)?
     /// Scientific notation of a pattern: the digits before the decimal point ("##0.0E0": 3), and whether the
@@ -162,7 +166,17 @@ public struct ICUNumberFormatter: Sendable {
         // A style of the locale: its pattern gives the settings (the digits, the groups, the notation).
         if let item = options.patternStyle {
             let text = (item >= 3 ? currency?.ownPattern : nil) ?? numbers.pattern(item, system: numberingSystem, from: place.start)
-            if let pattern = text.flatMap(NumberPattern.init) { options.apply(pattern) }
+            if let pattern = text.flatMap(NumberPattern.init) {
+                // The pattern of a currency style says nothing about the digits: the currency does.
+                var properties = DecimalFormatProperties()
+                properties.apply(pattern, ignoreRounding: item >= 3 ? .always : .ifCurrency)
+                options.decimalFormat = properties
+            }
+        }
+        if let properties = options.decimalFormat {
+            var hasCurrency = false
+            if case .currency = options.unit { hasCurrency = true }
+            options.resolve(properties, hasCurrency: hasCurrency) { cash in currency.map { $0.digits[cash ? 2 : 0] } ?? 2 }
         }
         self.options = options
         digits = found.digits ?? (0...9).map(String.init)
@@ -206,10 +220,9 @@ public struct ICUNumberFormatter: Sendable {
         var isCompact = false
         if case .compact = options.notation { isCompact = true }
         if let sizes = options.patternGrouping, options.grouping == nil {
-            // The groups of a pattern (Grouper::forProperties of ICU4C). The locale's rule for numbers with 4 digits does not count.
-            let first = sizes.primary > 0 ? sizes.primary : sizes.secondary > 0 ? sizes.secondary : sizes.primary
-            (primary, secondary) = (first, sizes.secondary > 0 ? sizes.secondary : first)
-            (groupingPrimary, groupingSecondary, minGrouping) = (primary, secondary, 1)
+            // The groups of a pattern. The locale's rule for numbers with 4 digits does not count, if it is not asked for.
+            let minimum = sizes.minimum == -2 ? localeMinimum : sizes.minimum == -3 ? max(2, localeMinimum) : max(1, sizes.minimum)
+            (groupingPrimary, groupingSecondary, minGrouping) = (sizes.primary, sizes.secondary, minimum)
         } else {
         switch options.grouping ?? (isCompact ? .min2 : .auto) {
         case .off: (groupingPrimary, groupingSecondary, minGrouping) = (-1, -1, 1)
@@ -337,7 +350,8 @@ public struct ICUNumberFormatter: Sendable {
         }
         // A pattern with the name of the currency in it ("#,##0.00 ¤¤¤"): the name in the plural form of the rounded number.
         var affixSymbols = self.affixSymbols
-        if let currency, [pattern.positive.prefix, pattern.positive.suffix].contains(where: { $0.contains("\u{A4}\u{A4}\u{A4}") }) {
+        if let currency, [pattern.positive.prefix, pattern.positive.suffix, pattern.negative?.prefix ?? "", pattern.negative?.suffix ?? ""]
+            .contains(where: { $0.contains("\u{A4}\u{A4}\u{A4}") }) {
             var copy = value
             round(&copy)
             let category = copy.isNaN || copy.isInfinite ? .other : pluralRules?.category(copy.pluralOperands()) ?? .other

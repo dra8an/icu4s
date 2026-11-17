@@ -1,0 +1,176 @@
+// numfmtdatadriventest.cpp of ICU4C with testdata/numberformattestspecification.txt: the cases that format a number
+// with a DecimalFormat made from a pattern and changed by its setters.
+// The file is read as ICU4C reads it (datadrivennumberformattestsuite.cpp); the setters are applied in the order
+// of adjustDecimalFormat. A case with "C" in the field "breaks" is one that ICU4C does not pass: it is left out, as there.
+
+import Foundation
+import Testing
+@testable import ICU4S
+@testable import ICU4SNumbers
+import ICU4STestSupport
+
+@Suite struct ICU4CNumberDataDrivenTests {
+    struct Outcome {
+        var passed = 0
+        var byTest: [String: Int] = [:]
+        var leftOutByICU4C = 0
+        var notDone: [String: Int] = [:]
+        var wrong: [String] = []
+        /// The cases that are not formatting: parsing, writing a pattern, plural forms.
+        var otherKinds = 0
+    }
+
+    /// UnicodeString::unescape of ICU4C, for what the file has.
+    static func unescape(_ text: String) -> String {
+        guard text.contains("\\") else { return text }
+        var out = String.UnicodeScalarView()
+        let scalars = Array(text.unicodeScalars)
+        var index = 0
+        while index < scalars.count {
+            let scalar = scalars[index]
+            index += 1
+            guard scalar == "\\", index < scalars.count else { out.append(scalar); continue }
+            let next = scalars[index]
+            index += 1
+            let length = next == "u" ? 4 : next == "U" ? 8 : 0
+            if length > 0, index + length <= scalars.count, let value = UInt32(String(String.UnicodeScalarView(scalars[index..<index + length])), radix: 16),
+               let made = Unicode.Scalar(value) {
+                out.append(made)
+                index += length
+            } else {
+                out.append(next)
+            }
+        }
+        return String(out)
+    }
+
+    static let roundingModes: [String: ICURoundingMode] = [
+        "ceiling": .ceiling, "floor": .floor, "down": .down, "up": .up, "halfEven": .halfEven, "halfDown": .halfDown,
+        "halfUp": .halfUp, "halfOdd": .halfOdd, "halfCeiling": .halfCeiling, "halfFloor": .halfFloor,
+    ]
+
+    /// The text of a number with every digit: 2 numbers with the same text are the same number.
+    static let plain = full.numberFormat.formatter(ICUNumberOptions(skeleton: "precision-unlimited group-off")!, inLocaleIdentifier: "en")
+
+    /// One case. nil: passed. Else why it is not done ("-" before the reason), or what is wrong.
+    static func run(_ tuple: [String: String]) -> String? {
+        let locale = (tuple["locale"] ?? "en").replacing("_", with: "-")
+        if locale.contains("@") { return "-a locale with keywords" }
+        guard var properties = DecimalFormatProperties(pattern: tuple["pattern"] ?? "0") else {
+            return tuple["output"] == "fail" ? nil : "the pattern is not taken"
+        }
+        func number(_ name: String) -> Int? { tuple[name].flatMap { Int($0) } }
+        if let value = number("minIntegerDigits") { properties.setMinimumIntegerDigits(value) }
+        if let value = number("maxIntegerDigits") { properties.setMaximumIntegerDigits(value) }
+        if let value = number("minFractionDigits") { properties.setMinimumFractionDigits(value) }
+        if let value = number("maxFractionDigits") { properties.setMaximumFractionDigits(value) }
+        if let value = number("minGroupingDigits") { properties.minimumGroupingDigits = value }
+        if let value = number("useSigDigits") { properties.setSignificantDigitsUsed(value != 0) }
+        if let value = number("minSigDigits") { properties.setMinimumSignificantDigits(value) }
+        if let value = number("maxSigDigits") { properties.setMaximumSignificantDigits(value) }
+        if let value = number("useGrouping") { properties.groupingUsed = value != 0 }
+        if let value = number("multiplier") { properties.setMultiplier(value) }
+        if let value = tuple["roundingIncrement"].flatMap({ Double($0) }) { properties.roundingIncrement = value }
+        if let value = number("formatWidth") { properties.formatWidth = value }
+        if let value = tuple["padCharacter"] { properties.setPadCharacter(value) }
+        if let value = number("useScientific") { properties.setScientificNotation(value != 0) }
+        if let value = number("grouping") { properties.groupingSize = value }
+        if let value = number("grouping2") { properties.secondaryGroupingSize = value }
+        if let name = tuple["roundingMode"] {
+            guard let mode = roundingModes[name] else { return "-the rounding mode \"\(name)\"" }
+            properties.roundingMode = mode
+        }
+        if let usage = tuple["currencyUsage"] { properties.currencyCash = usage == "cash" }
+        if let value = number("minimumExponentDigits") { properties.minimumExponentDigits = value }
+        if let value = number("exponentSignAlwaysShown") { properties.exponentSignAlwaysShown = value != 0 }
+        if let value = number("decimalSeparatorAlwaysShown") { properties.decimalSeparatorAlwaysShown = value != 0 }
+        if let name = tuple["padPosition"] { properties.padPosition = ["beforePrefix": 0, "afterPrefix": 1, "beforeSuffix": 2, "afterSuffix": 3][name] }
+        if let value = tuple["positivePrefix"] { properties.positivePrefix = value }
+        if let value = tuple["positiveSuffix"] { properties.positiveSuffix = value }
+        if let value = tuple["negativePrefix"] { properties.negativePrefix = value }
+        if let value = tuple["negativeSuffix"] { properties.negativeSuffix = value }
+        if let value = number("signAlwaysShown") { properties.signAlwaysShown = value != 0 }
+        if tuple["localizedPattern"] != nil { return "-a pattern with the symbols of the locale" }
+        var options = ICUNumberOptions()
+        options.decimalFormat = properties
+        // The currency: the one that is set. A pattern with a currency sign and no currency has the currency of the region of the locale.
+        let formatter: ICUNumberFormatter
+        if let code = tuple["currency"] {
+            formatter = full.currencyFormat.resolve(code, options, locale)
+        } else {
+            let hasSign = [properties.positivePrefixPattern, properties.positiveSuffixPattern, properties.negativePrefixPattern, properties.negativeSuffixPattern]
+                .contains { $0?.contains("\u{A4}") ?? false }
+            if (hasSign || properties.currencyCash != nil) && locale.contains("-") { return "-the currency of a region" }
+            formatter = full.numberFormat.resolve(options, locale)
+        }
+        let input = tuple["format"]!, expected = tuple["output"]!
+        let special: [String: Double] = ["NaN": .nan, "Inf": .infinity, "-Inf": -.infinity]
+        let text: String
+        if let value = special[input] {
+            text = formatter.format(value)
+        } else {
+            guard let made = formatter.format(decimal: input) else { return expected == "fail" ? nil : "the number is not taken" }
+            text = made
+            // The same number as a Double, when the Double is that number.
+            if let double = Double(input), plain.format(double) == plain.format(decimal: input), formatter.format(double) != text {
+                return "as a Double: \(formatter.format(double)), as a decimal: \(text)"
+            }
+        }
+        if expected == "fail" { return "an error is expected, got \(text)" }
+        return text == expected ? nil : "got \(text), expected \(expected)"
+    }
+
+    static let outcome: Outcome = {
+        var outcome = Outcome()
+        let path = LoadedData.checkout + "/Tests/Golden/numberformattestspecification.txt"
+        var lines = try! String(contentsOfFile: path, encoding: .utf8).split(separator: "\n", omittingEmptySubsequences: false).map(String.init)
+        var state = 0, name = "", fields: [String: String] = [:], columns: [String] = []
+        for (index, raw) in lines.enumerated() {
+            var line = raw
+            while line.last == "\r" { line.removeLast() }
+            if line.allSatisfy({ $0 == " " || $0 == "\t" }) {
+                if state == 2 { state = 0 }
+                continue
+            }
+            if line.hasPrefix("//") { continue }
+            if state == 0 {
+                if line.hasPrefix("test ") {
+                    name = line
+                    fields = [:]
+                } else if line.hasPrefix("set ") {
+                    let parts = line.split(separator: " ", maxSplits: 2, omittingEmptySubsequences: false).map(String.init)
+                    if parts.count == 3 { fields[parts[1]] = unescape(parts[2]) }
+                } else if line.hasPrefix("begin") {
+                    state = 1
+                }
+            } else if state == 1 {
+                columns = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
+                state = 2
+            } else {
+                let values = line.split(separator: "\t", maxSplits: columns.count - 1, omittingEmptySubsequences: false).map(String.init)
+                for (column, title) in columns.enumerated() { fields[title] = column < values.count ? unescape(values[column]) : nil }
+                guard fields["format"] != nil, fields["output"] != nil else { outcome.otherKinds += 1; continue }
+                if (fields["breaks"] ?? "").uppercased().contains("C") { outcome.leftOutByICU4C += 1; continue }
+                switch run(fields) {
+                case nil: outcome.passed += 1; outcome.byTest[name, default: 0] += 1
+                case let reason? where reason.hasPrefix("-"): outcome.notDone[String(reason.dropFirst()), default: 0] += 1
+                case let problem?: outcome.wrong.append("line \(index + 1) [\(name)] \(line.replacing("\t", with: " | ")): \(problem)")
+                }
+            }
+        }
+        lines = []
+        return outcome
+    }()
+
+    @Test func formatting() {
+        let outcome = ICU4CNumberDataDrivenTests.outcome
+        #expect(outcome.wrong.isEmpty, "\(outcome.wrong.prefix(20).joined(separator: "\n"))")
+        // 378 cases in 63 tests of the file. 5 are cases that ICU4C does not pass. 3 need the currency of a region.
+        #expect(outcome.passed == 378 && outcome.byTest.count == 63 && outcome.leftOutByICU4C == 5)
+        #expect(outcome.notDone == ["the currency of a region": 3])
+        // The other cases of the file: parsing (not done yet), writing a pattern, plural forms.
+        #expect(outcome.otherKinds == 573)
+        // Some tests of the file by name.
+        #expect(outcome.byTest["test rounding mode setters"] == 11 && outcome.byTest["test scientific notation"] == 23 && outcome.byTest["test affix setters"] == 8)
+    }
+}
