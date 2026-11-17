@@ -204,5 +204,5 @@ Each entry: the date, the decision, the reason, and how to change it. The user w
     - Inside, each converter is ICU4C's code for it in Swift, working on UTF-16 with input in pieces, and it gives for each unit of the result the place in the input that it comes from (ICU4C's offsets). That is more than an app needs, and it is there for the comparison: ICU4C's own tests check the offsets and feed the input in pieces. The comparison runs every case with 9 or 12 callbacks, all at once and in pieces of 1, 2 and 3.
     - What is not ported: ICU4C's code for a target buffer that is full. A result has no limit of size here.
     - "UTF-16" and "UTF-32" write the byte order of the machine, as in ICU4C (little endian on all of Apple's machines).
-    - The converters with no data are in the product itself; an app that uses only UTF-8 still links the others (40 KB for all 17). *To check with you:* whether each family should be a product of its own, as for calendars.
+    - The converters with no data are in the product itself; an app that uses only UTF-8 still links the others (the object file of the product is 62 KB of code and constants for all 17). *To check with you:* whether each family should be a product of its own, as for calendars.
 
