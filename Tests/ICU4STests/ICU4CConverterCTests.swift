@@ -174,7 +174,7 @@ import ICU4STestSupport
             }
         }
         #expect(wrong == [])
-        #expect(ICU4CConverterCTests.roundtripCases.count == 16)
+        #expect(ICU4CConverterCTests.roundtripCases.count == 17)
     }
 }
 

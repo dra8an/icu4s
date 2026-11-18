@@ -94,5 +94,28 @@ import ICU4STestSupport
         let converter = try #require(open("iscii-gur"))
         #expect(try converter.decodeUnits(data) == expected)
     }
+
+    /// ibm-1363: a2 ae, then a2 cut off: getNextUChar gives U+00A1, a substitution, and then no more input.
+    @Test func TestICCRunout() throws {
+        let converter = try #require(open("ibm-1363"))
+        let bytes: [UInt8] = [0xa2, 0xae, 0xa2]
+        var conversion = converter.toUnicode(), position = 0
+        let first = conversion.nextCodePoint(bytes, &position), second = conversion.nextCodePoint(bytes, &position)
+        let third = conversion.nextCodePoint(bytes, &position)
+        #expect(first.0 == 0xa1 && first.1 == nil && second.0 == 0x1a && second.1 == nil)
+        #expect(third.0 == nil && third.1 == nil)  // U_INDEX_OUTOFBOUNDS_ERROR, 0xFFFF
+    }
+
+    /// Jitterbug 930: one offset for each byte written, in a call that does not flush and in the one that does.
+    @Test func TestJitterbug930() throws {
+        for name in ["csISO2022JP", "csISO2022KR", "csISO2022CN"] {
+            let converter = try #require(open(name))
+            var conversion = converter.fromUnicode(), out = BytesOutput()
+            _ = conversion.convert([0x41, 0x4E01, 0x4E02], flush: false, into: &out)
+            #expect(out.offsets.count == out.bytes.count, "\(name)")
+            _ = conversion.convert([0x4E03], flush: true, into: &out)
+            #expect(out.offsets.count == out.bytes.count, "\(name)")
+        }
+    }
 }
 

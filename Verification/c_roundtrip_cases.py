@@ -54,4 +54,20 @@ def main():
             print("%s: not taken: %s(%s) (%s)" % (function, call.group(1), " ".join(" ".join(args).split())[:80], error), file=sys.stderr)
 
 
+def loops(text):
+    """The functions that make their own round trip of a text `in` (ucnv_fromUnicode, ucnv_toUnicode, and a comparison
+    with the text) and call no helper for it: one "uchars" case each."""
+    for m in re.finditer(r"\n(?:static\s+)?void\s*\n?\s*(\w+)\s*\(\s*void\s*\)\s*\{", text):
+        end = text.find("\n}\n", m.end())
+        body = text[m.end():end]
+        if "TestToAndFromUChars(" in body or "TestConv(" in body:
+            continue
+        found = re.search(r"static const uint16_t in\[\]\s*=\s*\{(.*?)\}\s*;", body, flags=re.S)
+        opened = re.findall(r'ucnv_open\s*\(\s*"([^"]+)"', body)
+        if found and opened and "ucnv_fromUnicode" in body and "ucnv_toUnicode" in body and "*test!=*uSource" in body:
+            units = values(found.group(1))
+            print("\t".join([m.group(1), "uchars", opened[0], "".join("%04x" % (u & 0xffff) for u in units), ""]))
+
+
 main()
+loops(re.sub(r"/\*.*?\*/", "", strip_generic(open(os.path.join(sys.argv[1], "test/cintltst/nucnvtst.c"), encoding="utf-8", errors="replace").read()), flags=re.S))
