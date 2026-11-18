@@ -1,8 +1,9 @@
 // ICU4C's data-driven conversion test (intltest/convtest.cpp with testdata/conversion.txt), in Swift.
 // The cases are taken out of conversion.txt by Verification/conversion_txt_cases.py (Tests/Golden/conversion-txt.tsv).
 // A case runs when its converter is there; the tests count the cases that wait for a converter.
-// Not here: reading one character at a time (ucnv_getNextUChar), conversion from UTF-8 with a pivot buffer
-// (ucnv_convertEx), and the sizes of target buffers; this library has none of the 3.
+// Also: one code point at a time (ucnv_getNextUChar, "getNext"), and from UTF-8 through a pivot ("utf8" with
+// ucnv_convertEx). Not here: the sizes of target buffers (and so the steps that mix getNextUChar with toUnicode
+// into one unit of output), which this library has not.
 
 import Foundation
 import Testing
@@ -33,7 +34,7 @@ import ICU4STestSupport
 
     /// The cases of TestToUnicode, with the input all at once and in pieces of 1, 3 and 7 bytes.
     @Test func TestToUnicode() {
-        var ran = 0, waiting = 0, wrong: [String] = []
+        var ran = 0, waiting = 0, getNext = 0, wrong: [String] = []
         for one in ICU4CConversionTests.cases where one.section == "toUnicode" {
             guard var converter = ICUConversionTestsConverter(one.charset) else {
                 waiting += 1
@@ -60,14 +61,28 @@ import ICU4STestSupport
                 if !problems.isEmpty { wrong.append("\(one.charset) \(one.fields[3]) step \(step): \(problems.joined(separator: ", "))") }
                 if error != nil || !one.finalFlush { conversion.reset() }
             }
+            // getNext: ucnv_getNextUChar to the end of the input, which always flushes.
+            guard one.finalFlush else { continue }
+            var next = converter.toUnicode(), position = 0, units: [UInt16] = [], error: ICUConversionError?
+            while true {
+                let (c, problem) = next.nextCodePoint(source, &position)
+                if let problem { error = problem; break }
+                guard let c else { break }
+                units += c > 0xFFFF ? [UInt16(0xD7C0 + (c >> 10)), UInt16(0xDC00 | (c & 0x3FF))] : [UInt16(c)]
+            }
+            if units != expected || error != one.error {
+                wrong.append("\(one.charset) \(one.fields[3]) getNext: text \(units.map { String($0, radix: 16) }), error \(String(describing: error))")
+            }
+            getNext += 1
         }
         #expect(wrong == [])
         #expect(ran == 152 && waiting == 0)
+        #expect(getNext == 145)
     }
 
     /// The cases of TestFromUnicode, with the input all at once and in pieces of 1, 3 and 7 units.
     @Test func TestFromUnicode() {
-        var ran = 0, waiting = 0, wrong: [String] = []
+        var ran = 0, waiting = 0, fromUTF8 = 0, wrong: [String] = []
         for one in ICU4CConversionTests.cases where one.section == "fromUnicode" {
             guard var converter = ICUConversionTestsConverter(one.charset) else {
                 waiting += 1
@@ -103,10 +118,31 @@ import ICU4STestSupport
                 if error != nil && conversion.invalidUnits != ICU4CConversionTests.units(one.fields[10]) { problems.append("invalid \(conversion.invalidUnits)") }
                 if !problems.isEmpty { wrong.append("\(one.charset) \(one.fields[3]) step \(step): \(problems.joined(separator: ", "))") }
                 if error != nil || !one.finalFlush { conversion.reset() }
+
+                // utf8: the text as UTF-8 (when it has no surrogate alone), through the UTF-8 converter with the stop
+                // callback and a pivot, in pieces of `step` bytes.
+                guard let utf8 = String(validating: source.map { $0 }, as: UTF16.self).map({ Array($0.utf8) }) else { continue }
+                fromUTF8 += step == 0 ? 1 : 0
+                var reader = ICUConverter.utf8
+                reader.toUnicodeCallback = .stop
+                var toU = reader.toUnicode(), fromU = converter.fromUnicode(), bytes = BytesOutput()
+                error = nil
+                start = 0
+                repeat {
+                    let end = step == 0 ? utf8.count : min(utf8.count, start + step), flush = one.finalFlush && end == utf8.count
+                    var pivot = UnicodeOutput()
+                    let toError = toU.convert(Array(utf8[start..<end]), flush: flush, into: &pivot).error
+                    error = toError ?? fromU.convert(pivot.units, flush: flush, into: &bytes).error
+                    start = error == nil ? end : utf8.count
+                } while start < utf8.count
+                if bytes.bytes != expected || error != one.error || (error != nil && fromU.invalidUnits != ICU4CConversionTests.units(one.fields[10])) {
+                    wrong.append("\(one.charset) \(one.fields[3]) utf8 step \(step): bytes \(bytes.bytes.map { String($0, radix: 16) }), error \(String(describing: error))")
+                }
             }
         }
         #expect(wrong == [])
         #expect(ran == 118 && waiting == 0)
+        #expect(fromUTF8 == 93)
     }
 
     /// A set of ICU4C's UnicodeSet patterns as these cases write them: "[a-bc{ab}]", as ranges and strings.

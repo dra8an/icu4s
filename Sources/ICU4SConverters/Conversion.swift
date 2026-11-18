@@ -299,6 +299,9 @@ package struct FromUnicodeConversion: Sendable {
     package var substituteText: [UInt16]?
     /// The units of the last error (ucnv_getInvalidUChars).
     package private(set) var invalidUnits: [UInt16] = []
+    /// ICU4C's own callbacks leave out an unassigned default ignorable code point; a callback of an app's own sees
+    /// it. True: the callback sees it too (for tests that stand for such a callback, as ICU4C's tests have).
+    package var callbackSeesDefaultIgnorables = false
 
     package init(machine: any FromUnicodeMachine, substitute: [UInt8], callback: ICUConversionCallback = .substitute()) {
         (self.machine, self.substitute, self.callback) = (machine, substitute, callback)
@@ -355,7 +358,7 @@ package struct FromUnicodeConversion: Sendable {
             let unassigned = problem == .invalidCharacter
             let start = position - units.count
             // A character that a reader does not see is left out, whatever the callback.
-            if unassigned && isDefaultIgnorable(codePoint) { continue }
+            if unassigned && !callbackSeesDefaultIgnorables && isDefaultIgnorable(codePoint) { continue }
             switch callback {
             case .stop:
                 return (problem, position)
