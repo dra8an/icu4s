@@ -282,6 +282,22 @@ case "converter-info":
                hex(converter.substituteChars), starters].joined(separator: "\t"))
     }
 
+case "converter-selector":
+    // icu4s-verify converter-selector <file>   the output as Verification/oracle/icu_converter_selector.cpp.
+    var text = [UInt8](FileManager.default.contents(atPath: arguments[1])!)
+    if text.starts(with: [0xEF, 0xBB, 0xBF]) { text.removeFirst(3) }
+    let strings = text.split(separator: 0x23, omittingEmptySubsequences: false).map { Array($0) }
+    for (kind, kindName) in [(ICUUnicodeSetKind.roundtrip, "0"), (.roundtripAndFallback, "1")] {
+        for excludedID in 0..<3 {
+            let excluded: [ClosedRange<UInt32>] = excludedID == 0 ? [] : [UInt32(excludedID * 30)...UInt32(excludedID * 30 + 500)]
+            let selector = ICUConverterSelector(excluding: excluded, kind: kind, converterNames: data.converterNames, tables: data.converterTables)!
+            for (i, string) in strings.enumerated() {
+                print("\(kindName)\t\(excludedID)\t\(i)\tutf8\t" + selector.select(utf8: string).joined(separator: " "))
+                print("\(kindName)\t\(excludedID)\t\(i)\tutf16\t" + selector.select(units: Array(String(decoding: string, as: UTF8.self).utf16)).joined(separator: " "))
+            }
+        }
+    }
+
 case "next-uchar":
     // icu4s-verify next-uchar   standard input: a converter, a callback ("?", "0", "."), bytes in hex; the output as
     // Verification/oracle/icu_next_uchar.cpp.

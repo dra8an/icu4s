@@ -403,6 +403,12 @@ $VERIFY converter-info < $W/converter-info-cases.txt > $W/converter-info-swift.t
 icu $W/icu_converter_info < $W/converter-info-cases.txt > $W/converter-info-icu.txt
 python3 -I -B Verification/compare_lines.py $W/converter-info-swift.txt $W/converter-info-icu.txt | cut -c1-300
 echo
+echo "== the converter selector (ucnvsel) of all converters, on ICU4C's ConverterSelectorTestUTF8.txt =="
+oracle icu_converter_selector.cpp "$ICUUC"
+$VERIFY converter-selector Tests/Golden/ConverterSelectorTestUTF8.txt > $W/converter-selector-swift.txt
+icu $W/icu_converter_selector Tests/Golden/ConverterSelectorTestUTF8.txt > $W/converter-selector-icu.txt
+python3 -I -B Verification/compare_lines.py $W/converter-selector-swift.txt $W/converter-selector-icu.txt | cut -c1-300
+echo
 echo "== the Unicode sets of all converters, roundtrip and with fallbacks =="
 oracle icu_unicode_set.cpp "$ICUUC"
 for NAME in "${TABLES[@]}" "${CONVERTERS[@]}" "${STATEFUL[@]}" gb18030; do printf '%s\t0\n%s\t1\n' "$NAME" "$NAME"; done > $W/unicode-set-cases.txt
