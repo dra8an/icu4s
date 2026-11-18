@@ -1,0 +1,288 @@
+ar	d0	-1	أمس
+ar	d0	0	اليوم
+ar	d0	1	غدًا
+ar	d0 cap	-1	أمس
+ar	d0 cap	0	اليوم
+ar	d0 cap	1	غدًا
+ar	d0t2	-1	أمس، 10:30:00 ص
+ar	d0t2	0	اليوم، 10:30:00 ص
+ar	d0t2	1	غدًا، 10:30:00 ص
+ar	d0t2 cap	-1	أمس، 10:30:00 ص
+ar	d0t2 cap	0	اليوم، 10:30:00 ص
+ar	d0t2 cap	1	غدًا، 10:30:00 ص
+ar	d0t3	-1	أمس، 10:30 ص
+ar	d0t3	0	اليوم، 10:30 ص
+ar	d0t3	1	غدًا، 10:30 ص
+ar	d0t3 cap	-1	أمس، 10:30 ص
+ar	d0t3 cap	0	اليوم، 10:30 ص
+ar	d0t3 cap	1	غدًا، 10:30 ص
+ar	d1	-1	أمس
+ar	d1	0	اليوم
+ar	d1	1	غدًا
+ar	d1 cap	-1	أمس
+ar	d1 cap	0	اليوم
+ar	d1 cap	1	غدًا
+ar	d1t2	-1	أمس، 10:30:00 ص
+ar	d1t2	0	اليوم، 10:30:00 ص
+ar	d1t2	1	غدًا، 10:30:00 ص
+ar	d1t2 cap	-1	أمس، 10:30:00 ص
+ar	d1t2 cap	0	اليوم، 10:30:00 ص
+ar	d1t2 cap	1	غدًا، 10:30:00 ص
+ar	d1t3	-1	أمس، 10:30 ص
+ar	d1t3	0	اليوم، 10:30 ص
+ar	d1t3	1	غدًا، 10:30 ص
+ar	d1t3 cap	-1	أمس، 10:30 ص
+ar	d1t3 cap	0	اليوم، 10:30 ص
+ar	d1t3 cap	1	غدًا، 10:30 ص
+ar	d2	-1	أمس
+ar	d2	0	اليوم
+ar	d2	1	غدًا
+ar	d2 cap	-1	أمس
+ar	d2 cap	0	اليوم
+ar	d2 cap	1	غدًا
+ar	d2t2	-1	أمس، 10:30:00 ص
+ar	d2t2	0	اليوم، 10:30:00 ص
+ar	d2t2	1	غدًا، 10:30:00 ص
+ar	d2t2 cap	-1	أمس، 10:30:00 ص
+ar	d2t2 cap	0	اليوم، 10:30:00 ص
+ar	d2t2 cap	1	غدًا، 10:30:00 ص
+ar	d2t3	-1	أمس، 10:30 ص
+ar	d2t3	0	اليوم، 10:30 ص
+ar	d2t3	1	غدًا، 10:30 ص
+ar	d2t3 cap	-1	أمس، 10:30 ص
+ar	d2t3 cap	0	اليوم، 10:30 ص
+ar	d2t3 cap	1	غدًا، 10:30 ص
+ar	d3	-1	أمس
+ar	d3	0	اليوم
+ar	d3	1	غدًا
+ar	d3 cap	-1	أمس
+ar	d3 cap	0	اليوم
+ar	d3 cap	1	غدًا
+ar	d3t2	-1	أمس، 10:30:00 ص
+ar	d3t2	0	اليوم، 10:30:00 ص
+ar	d3t2	1	غدًا، 10:30:00 ص
+ar	d3t2 cap	-1	أمس، 10:30:00 ص
+ar	d3t2 cap	0	اليوم، 10:30:00 ص
+ar	d3t2 cap	1	غدًا، 10:30:00 ص
+ar	d3t3	-1	أمس، 10:30 ص
+ar	d3t3	0	اليوم، 10:30 ص
+ar	d3t3	1	غدًا، 10:30 ص
+ar	d3t3 cap	-1	أمس، 10:30 ص
+ar	d3t3 cap	0	اليوم، 10:30 ص
+ar	d3t3 cap	1	غدًا، 10:30 ص
+de	d0	-1	gestern
+de	d0	0	heute
+de	d0	1	morgen
+de	d0 cap	-1	Gestern
+de	d0 cap	0	Heute
+de	d0 cap	1	Morgen
+de	d0t2	-1	gestern, 10:30:00
+de	d0t2	0	heute, 10:30:00
+de	d0t2	1	morgen, 10:30:00
+de	d0t2 cap	-1	Gestern, 10:30:00
+de	d0t2 cap	0	Heute, 10:30:00
+de	d0t2 cap	1	Morgen, 10:30:00
+de	d0t3	-1	gestern, 10:30
+de	d0t3	0	heute, 10:30
+de	d0t3	1	morgen, 10:30
+de	d0t3 cap	-1	Gestern, 10:30
+de	d0t3 cap	0	Heute, 10:30
+de	d0t3 cap	1	Morgen, 10:30
+de	d1	-1	gestern
+de	d1	0	heute
+de	d1	1	morgen
+de	d1 cap	-1	Gestern
+de	d1 cap	0	Heute
+de	d1 cap	1	Morgen
+de	d1t2	-1	gestern, 10:30:00
+de	d1t2	0	heute, 10:30:00
+de	d1t2	1	morgen, 10:30:00
+de	d1t2 cap	-1	Gestern, 10:30:00
+de	d1t2 cap	0	Heute, 10:30:00
+de	d1t2 cap	1	Morgen, 10:30:00
+de	d1t3	-1	gestern, 10:30
+de	d1t3	0	heute, 10:30
+de	d1t3	1	morgen, 10:30
+de	d1t3 cap	-1	Gestern, 10:30
+de	d1t3 cap	0	Heute, 10:30
+de	d1t3 cap	1	Morgen, 10:30
+de	d2	-1	gestern
+de	d2	0	heute
+de	d2	1	morgen
+de	d2 cap	-1	Gestern
+de	d2 cap	0	Heute
+de	d2 cap	1	Morgen
+de	d2t2	-1	gestern, 10:30:00
+de	d2t2	0	heute, 10:30:00
+de	d2t2	1	morgen, 10:30:00
+de	d2t2 cap	-1	Gestern, 10:30:00
+de	d2t2 cap	0	Heute, 10:30:00
+de	d2t2 cap	1	Morgen, 10:30:00
+de	d2t3	-1	gestern, 10:30
+de	d2t3	0	heute, 10:30
+de	d2t3	1	morgen, 10:30
+de	d2t3 cap	-1	Gestern, 10:30
+de	d2t3 cap	0	Heute, 10:30
+de	d2t3 cap	1	Morgen, 10:30
+de	d3	-1	gestern
+de	d3	0	heute
+de	d3	1	morgen
+de	d3 cap	-1	Gestern
+de	d3 cap	0	Heute
+de	d3 cap	1	Morgen
+de	d3t2	-1	gestern, 10:30:00
+de	d3t2	0	heute, 10:30:00
+de	d3t2	1	morgen, 10:30:00
+de	d3t2 cap	-1	Gestern, 10:30:00
+de	d3t2 cap	0	Heute, 10:30:00
+de	d3t2 cap	1	Morgen, 10:30:00
+de	d3t3	-1	gestern, 10:30
+de	d3t3	0	heute, 10:30
+de	d3t3	1	morgen, 10:30
+de	d3t3 cap	-1	Gestern, 10:30
+de	d3t3 cap	0	Heute, 10:30
+de	d3t3 cap	1	Morgen, 10:30
+en	d0	-1	yesterday
+en	d0	0	today
+en	d0	1	tomorrow
+en	d0 cap	-1	Yesterday
+en	d0 cap	0	Today
+en	d0 cap	1	Tomorrow
+en	d0t2	-1	yesterday, 10:30:00 AM
+en	d0t2	0	today, 10:30:00 AM
+en	d0t2	1	tomorrow, 10:30:00 AM
+en	d0t2 cap	-1	Yesterday, 10:30:00 AM
+en	d0t2 cap	0	Today, 10:30:00 AM
+en	d0t2 cap	1	Tomorrow, 10:30:00 AM
+en	d0t3	-1	yesterday, 10:30 AM
+en	d0t3	0	today, 10:30 AM
+en	d0t3	1	tomorrow, 10:30 AM
+en	d0t3 cap	-1	Yesterday, 10:30 AM
+en	d0t3 cap	0	Today, 10:30 AM
+en	d0t3 cap	1	Tomorrow, 10:30 AM
+en	d1	-1	yesterday
+en	d1	0	today
+en	d1	1	tomorrow
+en	d1 cap	-1	Yesterday
+en	d1 cap	0	Today
+en	d1 cap	1	Tomorrow
+en	d1t2	-1	yesterday, 10:30:00 AM
+en	d1t2	0	today, 10:30:00 AM
+en	d1t2	1	tomorrow, 10:30:00 AM
+en	d1t2 cap	-1	Yesterday, 10:30:00 AM
+en	d1t2 cap	0	Today, 10:30:00 AM
+en	d1t2 cap	1	Tomorrow, 10:30:00 AM
+en	d1t3	-1	yesterday, 10:30 AM
+en	d1t3	0	today, 10:30 AM
+en	d1t3	1	tomorrow, 10:30 AM
+en	d1t3 cap	-1	Yesterday, 10:30 AM
+en	d1t3 cap	0	Today, 10:30 AM
+en	d1t3 cap	1	Tomorrow, 10:30 AM
+en	d2	-1	yesterday
+en	d2	0	today
+en	d2	1	tomorrow
+en	d2 cap	-1	Yesterday
+en	d2 cap	0	Today
+en	d2 cap	1	Tomorrow
+en	d2t2	-1	yesterday, 10:30:00 AM
+en	d2t2	0	today, 10:30:00 AM
+en	d2t2	1	tomorrow, 10:30:00 AM
+en	d2t2 cap	-1	Yesterday, 10:30:00 AM
+en	d2t2 cap	0	Today, 10:30:00 AM
+en	d2t2 cap	1	Tomorrow, 10:30:00 AM
+en	d2t3	-1	yesterday, 10:30 AM
+en	d2t3	0	today, 10:30 AM
+en	d2t3	1	tomorrow, 10:30 AM
+en	d2t3 cap	-1	Yesterday, 10:30 AM
+en	d2t3 cap	0	Today, 10:30 AM
+en	d2t3 cap	1	Tomorrow, 10:30 AM
+en	d3	-1	yesterday
+en	d3	0	today
+en	d3	1	tomorrow
+en	d3 cap	-1	Yesterday
+en	d3 cap	0	Today
+en	d3 cap	1	Tomorrow
+en	d3t2	-1	yesterday, 10:30:00 AM
+en	d3t2	0	today, 10:30:00 AM
+en	d3t2	1	tomorrow, 10:30:00 AM
+en	d3t2 cap	-1	Yesterday, 10:30:00 AM
+en	d3t2 cap	0	Today, 10:30:00 AM
+en	d3t2 cap	1	Tomorrow, 10:30:00 AM
+en	d3t3	-1	yesterday, 10:30 AM
+en	d3t3	0	today, 10:30 AM
+en	d3t3	1	tomorrow, 10:30 AM
+en	d3t3 cap	-1	Yesterday, 10:30 AM
+en	d3t3 cap	0	Today, 10:30 AM
+en	d3t3 cap	1	Tomorrow, 10:30 AM
+ja	d0	-1	昨日
+ja	d0	0	今日
+ja	d0	1	明日
+ja	d0 cap	-1	昨日
+ja	d0 cap	0	今日
+ja	d0 cap	1	明日
+ja	d0t2	-1	昨日 10:30:00
+ja	d0t2	0	今日 10:30:00
+ja	d0t2	1	明日 10:30:00
+ja	d0t2 cap	-1	昨日 10:30:00
+ja	d0t2 cap	0	今日 10:30:00
+ja	d0t2 cap	1	明日 10:30:00
+ja	d0t3	-1	昨日 10:30
+ja	d0t3	0	今日 10:30
+ja	d0t3	1	明日 10:30
+ja	d0t3 cap	-1	昨日 10:30
+ja	d0t3 cap	0	今日 10:30
+ja	d0t3 cap	1	明日 10:30
+ja	d1	-1	昨日
+ja	d1	0	今日
+ja	d1	1	明日
+ja	d1 cap	-1	昨日
+ja	d1 cap	0	今日
+ja	d1 cap	1	明日
+ja	d1t2	-1	昨日 10:30:00
+ja	d1t2	0	今日 10:30:00
+ja	d1t2	1	明日 10:30:00
+ja	d1t2 cap	-1	昨日 10:30:00
+ja	d1t2 cap	0	今日 10:30:00
+ja	d1t2 cap	1	明日 10:30:00
+ja	d1t3	-1	昨日 10:30
+ja	d1t3	0	今日 10:30
+ja	d1t3	1	明日 10:30
+ja	d1t3 cap	-1	昨日 10:30
+ja	d1t3 cap	0	今日 10:30
+ja	d1t3 cap	1	明日 10:30
+ja	d2	-1	昨日
+ja	d2	0	今日
+ja	d2	1	明日
+ja	d2 cap	-1	昨日
+ja	d2 cap	0	今日
+ja	d2 cap	1	明日
+ja	d2t2	-1	昨日 10:30:00
+ja	d2t2	0	今日 10:30:00
+ja	d2t2	1	明日 10:30:00
+ja	d2t2 cap	-1	昨日 10:30:00
+ja	d2t2 cap	0	今日 10:30:00
+ja	d2t2 cap	1	明日 10:30:00
+ja	d2t3	-1	昨日 10:30
+ja	d2t3	0	今日 10:30
+ja	d2t3	1	明日 10:30
+ja	d2t3 cap	-1	昨日 10:30
+ja	d2t3 cap	0	今日 10:30
+ja	d2t3 cap	1	明日 10:30
+ja	d3	-1	昨日
+ja	d3	0	今日
+ja	d3	1	明日
+ja	d3 cap	-1	昨日
+ja	d3 cap	0	今日
+ja	d3 cap	1	明日
+ja	d3t2	-1	昨日 10:30:00
+ja	d3t2	0	今日 10:30:00
+ja	d3t2	1	明日 10:30:00
+ja	d3t2 cap	-1	昨日 10:30:00
+ja	d3t2 cap	0	今日 10:30:00
+ja	d3t2 cap	1	明日 10:30:00
+ja	d3t3	-1	昨日 10:30
+ja	d3t3	0	今日 10:30
+ja	d3t3	1	明日 10:30
+ja	d3t3 cap	-1	昨日 10:30
+ja	d3t3 cap	0	今日 10:30
+ja	d3t3 cap	1	明日 10:30

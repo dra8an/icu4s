@@ -1,0 +1,96 @@
+// The relative styles of the date format: "today", "yesterday, 10:30" (ICU4C: UDAT_FULL_RELATIVE ... with
+// udat_open, the class RelativeDateFormat of icu4c/source/i18n/reldtfmt.cpp).
+//
+// A date that is up to 2 days before or after "now" (in the zone of the date) is the text of the long field "day" of
+// the kind dates/relative ("yesterday"); any other date is the date style. With a time, the glue of the date style
+// joins the two: the standard date-time pattern of the Gregorian calendar (not the "at time" one), as ICU4C's
+// RelativeDateFormat::loadDates takes it.
+
+import CICU4SData
+
+extension ICURelativeDateStyleFormat {
+    // The C value has the 4 tables; the date format reads 3 of them.
+    var dateFormat: ICUDateFormat { ICUDateFormat(names: names, patterns: patterns, numbers: numbers, locales: locales) }
+
+    /// A formatter of the relative date style with an optional time style, in a calendar among those that the code
+    /// names and a locale that is known only at run time. nil: the calendar is none of them.
+    public func formatter(date: ICUDateStyle?, time: ICUDateStyle? = nil, capitalization: ICUDateCapitalization = .none,
+                          calendarIdentifier: String = "gregorian", among calendars: [ICUCalendarIdentifier],
+                          inLocaleIdentifier identifier: String) -> ICURelativeDateStyleFormatter? {
+        let format = dateFormat
+        guard let calendar = format.chosen(calendarIdentifier, calendars) else { return nil }
+        return ICURelativeDateStyleFormatter(format: format, relative: relative, date: date, time: time, capitalization: capitalization,
+                                             calendar: calendar, locale: identifier)
+    }
+}
+
+/// How a text starts: as the data has it, or with a capital letter at the start of a sentence (UDisplayContext).
+public enum ICUDateCapitalization: Sendable {
+    case none, beginningOfSentence
+}
+
+public struct ICURelativeDateStyleFormatter: Sendable {
+    /// The date style alone, the time style alone, and the glue of the date style (nil where there is none).
+    let dateFormatter: ICUDateFormatter?, timeFormatter: ICUDateFormatter?
+    let glue: String?
+    /// The texts of the days -2 to 3 from today (only -2 to 2 are in CLDR): "the day before yesterday" ... .
+    let days: [Int: String]
+    let capitalization: ICUDateCapitalization
+    let format: ICUDateFormat, calendar: ICUCalendarIdentifier, locale: String
+
+    init?(format: ICUDateFormat, relative: UnsafePointer<UInt8>, date: ICUDateStyle?, time: ICUDateStyle?, capitalization: ICUDateCapitalization,
+          calendar: ICUCalendarIdentifier, locale: String) {
+        guard date != nil || time != nil else { return nil }
+        (self.format, self.calendar, self.locale, self.capitalization) = (format, calendar, locale, capitalization)
+        dateFormatter = date.flatMap { format.resolve($0, nil, nil, calendar, locale) }
+        timeFormatter = time.flatMap { format.resolve(nil, $0, nil, calendar, locale) }
+        if let date, time != nil {
+            // DateTimePatterns 9 to 12 of the Gregorian calendar (set 2 of dates/patterns, calendar 1).
+            glue = format.resolve(nil, nil, nil, calendar, locale, choose: { patterns, start, _, _, _ in
+                patterns.text(from: start, group: 1 << 8 | 2, item: date.rawValue, kind: "dates/patterns")
+                    .map { String($0.split(separator: "\u{1F}", maxSplits: 1, omittingEmptySubsequences: false)[0]) } ?? "{1} {0}"
+            })?.pattern
+        } else {
+            glue = nil
+        }
+        // fields/day/relative of the locale and its parents, long width (DataBuild/kind_relative_dates.py: field 7).
+        let table = TableReader(table: relative, locales: format.locales, kind: 17, name: "dates/relative")
+        let start = LocaleStart(table: table, kind: "dates/relative", identifier: locale).start
+        var days: [Int: String] = [:]
+        for offset in -2...3 {
+            if let found = table.find(from: start, key: 7 << 16 | (4 + offset)) { days[offset] = table.string(found.reference) }
+        }
+        self.days = days
+    }
+
+    /// The text of a point in time in a zone, with "now" for the day difference (ICU4C takes the clock).
+    public func format(secondsSince1970 seconds: Double, in zone: ICUTimeZone, now: Double) -> String {
+        func localDay(_ value: Double) -> Int {
+            let pinned = ICUDateFormatter.pinned(value)
+            return Int(((pinned + Double(zone.totalOffset(atSecondsSince1970: pinned))) / 86_400).rounded(.down))
+        }
+        var relativeDay = days[localDay(seconds) - localDay(now)] ?? ""
+        let datePattern = dateFormatter?.pattern
+        let timePattern = timeFormatter?.pattern
+        // The capital: on the relative text where it starts the result; else the date format capitalizes its first field.
+        var context = capitalization
+        if !relativeDay.isEmpty, datePattern != nil, timePattern == nil || glue == nil || glue!.hasPrefix("{1}") {
+            if capitalization == .beginningOfSentence { relativeDay = ICUDateFormatter.titlecased(relativeDay, language: locale) }
+            context = .none
+        }
+        guard let datePattern, var dateFormatter else {
+            var formatter = timeFormatter!
+            formatter.capitalization = context
+            return formatter.format(secondsSince1970: seconds, in: zone)
+        }
+        dateFormatter.capitalization = context
+        guard let timePattern, let glue, let timeFormatter else {
+            return relativeDay.isEmpty ? dateFormatter.format(secondsSince1970: seconds, in: zone) : relativeDay
+        }
+        // With a time: the relative text, quoted, in the place of the date pattern. The fields keep the numbering
+        // systems of both styles.
+        let date = relativeDay.isEmpty ? datePattern : "'" + relativeDay.split(separator: "'", omittingEmptySubsequences: false).joined(separator: "''") + "'"
+        let combined = icuSimpleFormat(glue, [timePattern, date])
+        return dateFormatter.replacingPattern(combined, adding: timeFormatter.fieldDigits).format(secondsSince1970: seconds, in: zone)
+    }
+}

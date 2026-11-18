@@ -3,6 +3,7 @@
 // identifiers is in Scripts/verify-icu4c.sh dates.
 
 import Testing
+import ICU4S
 import ICU4SNumbers
 import ICU4SRelativeDates
 import ICU4STestSupport
@@ -104,6 +105,32 @@ import ICU4STestSupport
             LoadedData.full.relativeDateFormat.formatter(inLocaleIdentifier: $0).format(3, .next, .days)?.isEmpty != false
         }
         #expect(empty.isEmpty, "\(empty.prefix(5))")
+    }
+
+    /// The relative date styles of the date format against ICU4C (Tests/Golden/relative-styles-icu4c.txt: yesterday,
+    /// today and tomorrow at 10:30 UTC, all date styles with no, the medium and the short time, with and without the
+    /// capital at the start of a sentence, in en, de, ar, ja).
+    @Test func relativeStyles() throws {
+        let data = LoadedData.full
+        let tables = ICURelativeDateStyleFormat(names: data.dateFormat.names, patterns: data.dateFormat.patterns, numbers: data.dateFormat.numbers,
+                                                relative: data.relativeDateFormat.relative, locales: data.dateFormat.locales)
+        let utc = try #require(data.timeZones.zone(identifier: "UTC"))
+        let now = 1_763_000_000.0, today = (now / 86_400).rounded(.down) * 86_400
+        var wrong: [String] = [], count = 0
+        for line in golden("relative-styles-icu4c.txt") {
+            let f = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
+            let styles = f[1].split(separator: " ")
+            let code = Array(styles[0].utf8)
+            let date = ICUDateStyle(rawValue: Int(code[1]) - 48)!
+            let time = code.count > 2 ? ICUDateStyle(rawValue: Int(code[3]) - 48) : nil
+            let formatter = try #require(tables.formatter(date: date, time: time, capitalization: styles.count > 1 ? .beginningOfSentence : .none,
+                                                          among: allCalendars, inLocaleIdentifier: f[0]))
+            let text = formatter.format(secondsSince1970: today + Double(Int(f[2])!) * 86_400 + 37_800, in: utc, now: now)
+            if text != f[3] { wrong.append("\(f[0]) \(f[1]) \(f[2]): \(text) | ICU4C \(f[3])") }
+            count += 1
+        }
+        #expect(wrong.isEmpty, "\(wrong.prefix(5))")
+        #expect(count == 288)
     }
 }
 

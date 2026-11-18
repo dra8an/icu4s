@@ -90,6 +90,31 @@ case "zones":
         }
         print(out, terminator: "")
     }
+case "relative-styles":
+    // icu4s-verify relative-styles <now>     standard input: one locale on each line; the output as
+    // Verification/oracle/icu_relative_styles.cpp.
+    let now = Double(arguments[1])!
+    let today = (now / 86_400).rounded(.down) * 86_400
+    let utc = data.timeZones.zone(identifier: "UTC")!
+    let tables = ICURelativeDateStyleFormat(names: data.dateFormat.names, patterns: data.dateFormat.patterns, numbers: data.dateFormat.numbers,
+                                            relative: data.relativeDateFormat.relative, locales: data.dateFormat.locales)
+    while let locale = readLine() {
+        var out = ""
+        for date in ICUDateStyle.allCases {
+            for time in [nil, ICUDateStyle.medium, .short] {
+                for cap in [false, true] {
+                    let formatter = tables.formatter(date: date, time: time, capitalization: cap ? .beginningOfSentence : .none,
+                                                     among: allCalendars, inLocaleIdentifier: locale)!
+                    let styles = "d\(date.rawValue)" + (time.map { "t\($0.rawValue)" } ?? "") + (cap ? " cap" : "")
+                    for day in -3...3 {
+                        out += "\(locale)\t\(styles)\t\(day)\t\(formatter.format(secondsSince1970: today + Double(day) * 86_400 + 37_800, in: utc, now: now))\n"
+                    }
+                }
+            }
+        }
+        print(out, terminator: "")
+    }
+
 case "relative":
     // icu4s-verify relative     standard input: one locale on each line; the output as Verification/oracle/icu_relative.cpp.
     let quantities: [Double] = [0, 1, 2, 3.5, 5, 21, 1234.5], offsets: [Double] = [-2, -1, 0, 1, 2, 5, -3.5, 1234.5]

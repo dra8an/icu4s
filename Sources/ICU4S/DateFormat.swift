@@ -110,6 +110,8 @@ public struct ICUDateFormatter: Sendable {
     let calendarFunction: icu4s_calendar_function
     /// The numbering systems that CLDR gives for single fields of the pattern, for example the months of Hawaiian in roman numerals.
     let fieldDigits: [UInt8: Digits]
+    /// At the start of a sentence: the first field's text starts with a capital (SimpleDateFormat::subFormat, field 0).
+    var capitalization = ICUDateCapitalization.none
 
     /// True when the pattern shows minutes, and seconds. "Noon" is only for 12:00 as the pattern shows it.
     let hasMinute: Bool
@@ -240,15 +242,34 @@ public struct ICUDateFormatter: Sendable {
     }
 
     func format(_ fields: ICUDateFields, _ zone: ZoneContext) -> String {
-        var out = ""
+        var out = "", first = true
         for item in items {
             switch item {
             case .literal(let text): out += text
             case .field(let letter, let count):
-                out += ICUDateFormatter.zoneLetters.contains(letter) ? zoneText(letter, count, zone) : text(of: letter, count, fields)
+                var text = ICUDateFormatter.zoneLetters.contains(letter) ? zoneText(letter, count, zone) : self.text(of: letter, count, fields)
+                if first && capitalization == .beginningOfSentence { text = ICUDateFormatter.titlecased(text, language: names.requestedLocale) }
+                first = false
+                out += text
             }
         }
         return out
+    }
+
+    /// toTitle of ICU4C for the first letter of a text that starts in lower case, with the rules of tr and az ("i" is "İ").
+    static func titlecased(_ text: String, language locale: String) -> String {
+        guard let first = text.unicodeScalars.first, first.properties.isLowercase else { return text }
+        let language = locale.split(whereSeparator: { $0 == "-" || $0 == "_" }).first ?? ""
+        let rest = text.unicodeScalars.dropFirst()
+        return (first == "i" && (language == "tr" || language == "az") ? "\u{130}" : first.properties.titlecaseMapping) + String(rest)
+    }
+
+    /// The same formatter with another pattern; the numbering systems of fields stay (applyPattern of ICU4C).
+    func replacingPattern(_ pattern: String, adding more: [UInt8: Digits] = [:]) -> ICUDateFormatter {
+        var copy = ICUDateFormatter(pattern: pattern, names: names, digits: digits, fieldDigits: fieldDigits.merging(more) { old, _ in old },
+                                    calendarFunction: calendarFunction, isComplete: isComplete)
+        copy.capitalization = capitalization
+        return copy
     }
 
     static let zoneLetters = Set("zZOvVXx".utf8)

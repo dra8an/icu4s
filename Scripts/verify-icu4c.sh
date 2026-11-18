@@ -89,7 +89,7 @@ read -r -a CALENDARS < $W/calendars.txt
 
 # ---------------------------------------------------------------------------------------------------- dates
 dates() {
-oracle icu_dates.cpp "$I18N"; oracle icu_relative.cpp "$I18N"; oracle icu_format.cpp "$I18N"; oracle icu_pattern.cpp "$I18N"; oracle icu_skeletons.cpp "$I18N"; oracle icu_resolve.cpp "$I18N"
+oracle icu_dates.cpp "$I18N"; oracle icu_relative.cpp "$I18N"; oracle icu_relative_styles.cpp "$I18N"; oracle icu_format.cpp "$I18N"; oracle icu_pattern.cpp "$I18N"; oracle icu_skeletons.cpp "$I18N"; oracle icu_resolve.cpp "$I18N"
 {
 echo "== dates/names =="
 $VERIFY dates "${CALENDARS[@]}" < $W/locales.txt > $W/dates-swift.txt
@@ -105,6 +105,14 @@ icu $W/icu_relative < $W/locales.txt > $W/relative-icu.txt
 python3 -I -B Verification/compare_lines.py $W/relative-swift.txt $W/relative-icu.txt | cut -c1-300
 # For the tests: en, ar, pl.
 grep -P "^(en|ar|pl)\t" $W/relative-icu.txt > Tests/Golden/relative-icu4c.txt
+echo
+echo "== the relative date styles (UDAT_*_RELATIVE): 4 date styles, 3 time styles, the capital, 7 days around today =="
+NOW=$(date +%s)
+$VERIFY relative-styles $NOW < $W/locales.txt > $W/relstyles-swift.txt
+icu $W/icu_relative_styles $NOW < $W/locales.txt > $W/relstyles-icu.txt
+python3 -I -B Verification/compare_lines.py $W/relstyles-swift.txt $W/relstyles-icu.txt | cut -c1-300
+# For the tests: yesterday, today, tomorrow in en, de, ar, ja (texts that do not depend on the date).
+awk -F'\t' '($1=="en" || $1=="de" || $1=="ar" || $1=="ja") && $3>=-1 && $3<=1' $W/relstyles-icu.txt > Tests/Golden/relative-styles-icu4c.txt
 echo
 echo "== date formatting: the Gregorian calendar, 4 date styles, medium and short time, and each pair, 16 points in time, UTC =="
 python3 -I -B Verification/instants.py > $W/instants.txt

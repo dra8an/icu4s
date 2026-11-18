@@ -100,6 +100,8 @@ VALUES = [
      [("table", "converters/names")]),
     ("ICURelativeDateFormat", "icu4s_relative_date_format", "tables", "Relative dates and times (yesterday, in 3 days, last Monday)",
      [("relative", "dates/relative"), ("numbers", "numbers"), ("plurals", "plurals")]),
+    ("ICURelativeDateStyleFormat", "icu4s_relative_date_style_format", "tables", "Date formatting with relative days (today, yesterday, 10:30)",
+     [("names", "dates/names"), ("patterns", "dates/patterns"), ("numbers", "numbers"), ("relative", "dates/relative")]),
 ]
 
 
