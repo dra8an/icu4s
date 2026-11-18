@@ -110,7 +110,7 @@ def pack(args):
     numbers = Numbers(args.cldr)
     kinds = [Regions(), DateNames(args.cldr), numbers, DatePatterns(), rules, ZoneNames(args.cldr, rules), Plurals(args.cldr), Compact(),
              Currencies(args.cldr, numbers), Units(args.cldr), UnitConversion(args.cldr), Languages(args.cldr), Scripts(), LocaleNames(args.cldr),
-             Converters(args.mappings), ConverterNames(args.mappings), RelativeDates()]
+             Converters(args.mappings), ConverterNames(args.mappings), RelativeDates(args.cldr)]
     for locale, root in cldr.main_files(args.cldr, shipped):
         for kind in kinds:
             kind.read(locale, root)

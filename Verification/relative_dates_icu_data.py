@@ -76,17 +76,17 @@ def main():
 
     def effective(chain, key):
         """A value as ICU4C finds it: the locale chain, then root's width aliases (narrow is short, short is
-        long); a plural form that no width has is the form "other" (ICU4C fills a missing form with it)."""
+        long); a plural form that no width has is the form "other", from the width asked for."""
         field, width, item = key >> 16, key >> 8 & 255, key & 255
         for w in range(width, -1, -1):
             value = chain.get(field << 16 | w << 8 | item)
             if value is not None:
                 return value
-        # A plural form that no width has: the form "other", from the width where the search of widths ended
-        # (the long width), as CLDR resolves its inheritance marks and ICU4C's data has them.
+        # A plural form that no width has: the form "other", from the width asked for
+        # (RelativeDateTimeCacheData::getRelativeDateTimeUnitFormatter).
         base = kind.FUTURE if kind.FUTURE <= item < kind.FUTURE + 6 else kind.PAST if kind.PAST <= item < kind.PAST + 6 else None
         if base is not None and item != base + kind.PLURALS["other"]:
-            return effective(chain, field << 16 | 0 << 8 | base + kind.PLURALS["other"])
+            return effective(chain, field << 16 | width << 8 | base + kind.PLURALS["other"])
         return None
     compared = different = 0
     by_locale, by_form, examples = collections.Counter(), collections.Counter(), []

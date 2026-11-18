@@ -11,16 +11,23 @@ A key is 32 bits: field << 16 | width << 8 | item.
             24 to 29    relativeTime "past", the same
             32          relativePeriod ("the week of {0}")
 
-How the library finds a text, as ICU4C's data gives it: the locale and its parents; then, as root says, the
-narrow width is the short width and the short width is the long width (ICU4C's root has "day-narrow:alias{day-short}"),
-so a table has no entry for it. A plural form that no width has is the form "other" of the long width: CLDR's files
-mark such a form as inherited (↑↑↑), and CLDR resolves the mark through the widths first, then to "other".
+How the library finds a text, as ICU4C does: the locale and its parents; then, as root says, the narrow width is
+the short width and the short width is the long width (ICU4C's root has "day-narrow:alias{day-short}"), so a table has
+no entry for it. A plural form that no width has is the form "other", again from the width asked for
+(RelativeDateTimeCacheData::getRelativeDateTimeUnitFormatter).
+
+A plural form that CLDR's file marks as inherited (↑↑↑) is resolved by CLDR through the widths first, and then to the
+form "other" of the long width; ICU4C's data has the result. Where that is not what the rule above gives, the table
+has the form, so that the library finds what ICU4C finds; only for the plural forms that the locale's plural rules have
+(a form that a number never takes is never asked for).
 
 No section.
 """
+import os
 import sys
 
 import cldr
+import kind_plurals
 import tables
 
 FIELDS = ["era", "year", "quarter", "month", "week", "weekOfMonth", "day", "dayOfYear", "weekday", "weekdayOfMonth",
@@ -37,8 +44,11 @@ def key(field, width, item):
 class RelativeDates:
     kind = "dates/relative"
 
-    def __init__(self):
+    def __init__(self, cldr_folder):
+        # The plural rules of CLDR by locale, to know the forms that a locale has.
+        self.plural_rules = kind_plurals.rules_of(os.path.join(cldr_folder, "supplemental", "plurals.xml"))
         self.own = {}
+        self.marked = {}    # locale -> the keys of plural forms that CLDR marks as inherited
         self.skipped = {"draft": 0, "alt": 0, "inherit": 0, "unknown field": 0}
 
     def read(self, locale, root):
@@ -69,12 +79,58 @@ class RelativeDates:
                 elif child.tag == "relativeTime":
                     base = FUTURE if child.get("type") == "future" else PAST
                     for pattern in child.findall("relativeTimePattern"):
+                        item = key(name, width, base + PLURALS[pattern.get("count")])
                         if cldr.usable(pattern, self.skipped):
-                            entries[key(name, width, base + PLURALS[pattern.get("count")])] = pattern.text or ""
+                            entries[item] = pattern.text or ""
+                        elif pattern.text == cldr.INHERIT and pattern.get("draft") not in cldr.SKIPPED_DRAFTS and not pattern.get("alt"):
+                            self.marked.setdefault(locale, set()).add(item)
                 elif child.tag == "relativePeriod":
                     entries[key(name, width, PERIOD)] = child.text or ""
 
     def finish(self, locales):
+        chains = {}
+
+        def chain(locale):
+            if locale not in chains:
+                parent = locales.parents[locale]
+                chains[locale] = dict(chain(parent)) if parent else {}
+                chains[locale].update(self.own.get(locale, {}))
+            return chains[locale]
+
+        def lookup(values, item, other_from_long):
+            field, width, number = item >> 16, item >> 8 & 255, item & 255
+            for w in range(width, -1, -1):
+                if values.get(field << 16 | w << 8 | number) is not None:
+                    return values[field << 16 | w << 8 | number]
+            base = FUTURE if number < PAST else PAST
+            if number == base + PLURALS["other"]:
+                return None
+            return lookup(values, field << 16 | (0 if other_from_long else width) << 8 | base + PLURALS["other"], other_from_long)
+
+        def forms(locale):
+            """The plural forms of a locale: its rules, found as ICU4C finds them (the identifier without its last
+            part, again and again), and "other"."""
+            step = locale
+            while step and step not in self.plural_rules:
+                step = step.rpartition("-")[0]
+            text = self.plural_rules.get(step, "")
+            return {part.split(":")[0] for part in text.split(";") if part} | {"other"}
+
+        names = {number: name for name, number in PLURALS.items()}
+        added = 0
+        for locale, items in self.marked.items():
+            if locale not in locales.parents:
+                continue
+            values, has = chain(locale), forms(locale)
+            for item in sorted(items):
+                number = item & 255
+                if names[number - (FUTURE if number < PAST else PAST)] not in has:
+                    continue
+                wanted = lookup(values, item, True)
+                if wanted is not None and wanted != lookup(values, item, False):
+                    self.own.setdefault(locale, {})[item] = wanted
+                    added += 1
+        print("dates/relative: %d plural forms that CLDR marks as inherited, written out" % added)
         table = tables.Table(self.kind)
         table.entries = cldr.without_inherited(self.own, locales.parents)
         print("dates/relative: %d texts read, skipped: %s" % (sum(len(v) for v in self.own.values()), self.skipped))
