@@ -32,6 +32,8 @@ public struct CalendarNames: Sendable {
     /// True when the names are the same as the full data gives for the locale that the caller asked for.
     /// False when the data does not have the locale, or when a cut removed a part of its data.
     public let isComplete: Bool
+    /// The keywords of the identifier that the caller gave (`-u-hc-`, `-u-fw-`, ...).
+    var keywords = LocaleKeywords("")
 
     /// The names of the months, in the order of the calendar. The Hebrew calendar has 14: the last is the month 7 of a leap year.
     public func months(_ width: ICUNameWidth = .wide, context: ICUNameContext = .format) -> [String] {
@@ -85,9 +87,14 @@ public struct CalendarNames: Sendable {
 
     /// The week rule of the locale: the first day of the week (0 is Sunday) and the days that the first week of a year must have.
     func weekRule() -> (firstWeekday: Int, minimalDays: Int) {
-        guard let found = table.find(from: start, key: 1) else { return (1, 1) }
-        let digits = Array(table.string(found.reference).utf8)
-        return digits.count == 2 ? (Int(digits[0]) - 48, Int(digits[1]) - 48) : (1, 1)
+        var rule = (firstWeekday: 1, minimalDays: 1)
+        if let found = table.find(from: start, key: 1) {
+            let digits = Array(table.string(found.reference).utf8)
+            if digits.count == 2 { rule = (Int(digits[0]) - 48, Int(digits[1]) - 48) }
+        }
+        // The keyword fw names the first day of the week (Calendar::setWeekData of ICU4C); the days of the first week stay.
+        if let day = keywords["fw"].flatMap({ ["sun", "mon", "tue", "wed", "thu", "fri", "sat"].firstIndex(of: $0) }) { rule.firstWeekday = day }
+        return rule
     }
 
     /// One name by its type (0 months, 1 days, 2 quarters, 3 eras, 4 day periods), for the formatter.
@@ -144,6 +151,7 @@ extension CalendarNames {
         if Recorder.isOn { Recorder.write("key\tdates/names\tcalendar\t\(name)") }
         self.init(table: table, start: place.start, calendarCode: code, calendar: name,
                   requestedLocale: place.requested, locale: place.source, isComplete: place.isComplete)
+        keywords = LocaleKeywords(locale)
     }
 }
 

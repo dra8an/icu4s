@@ -271,7 +271,9 @@ struct PatternGenerator {
 
     /// The generator of a calendar in a locale, from the tables of patterns, names and numbers.
     /// `start`: where the lookups of the locale start in each table.
-    init(patterns: CalendarTable, patternsStart: Int?, names: CalendarNames, numbers: NumbersTable, numbersStart: Int?, calendarCode: Int) {
+    /// `standardPatterns`: false for createInstanceNoStdPat of ICU4C, a generator without the date and time styles of the locale.
+    init(patterns: CalendarTable, patternsStart: Int?, names: CalendarNames, numbers: NumbersTable, numbersStart: Int?, calendarCode: Int,
+         standardPatterns: Bool = true) {
         // addCanonicalItems: each of these letters alone is a pattern.
         for letter in "GyQMwWEDFdaHmsSv" { add(String(letter), skeleton: nil, override: false) }
         // addICUPatterns: the 4 time patterns and the 4 date patterns.
@@ -279,7 +281,7 @@ struct PatternGenerator {
             patterns.text(from: patternsStart, group: calendarCode << 8 | set, item: item, kind: "dates/patterns")
                 .map { String($0.split(separator: "\u{1F}", maxSplits: 1, omittingEmptySubsequences: false)[0]) }
         }
-        for set in [1, 0] {
+        for set in [1, 0] where standardPatterns {
             for style in 0..<4 {
                 if let pattern = stored(set, style) { add(pattern, skeleton: nil, override: false) }
             }
@@ -338,6 +340,9 @@ struct PatternGenerator {
             if let letter = parts.first?.utf8.first { defaultHour = letter }
             if parts.count > 1, let first = parts[1].split(separator: " ").first { firstAllowed = String(first) }
         }
+        // The keyword hc names the hour letter of j (getAllowedHourFormats of ICU4C); C keeps the first allowed form.
+        let hourLetters: [String: UnicodeScalar] = ["h24": "k", "h23": "H", "h12": "h", "h11": "K"]
+        if let letter = hourLetters[names.keywords["hc"] ?? ""] { defaultHour = UInt8(ascii: letter) }
     }
 
     /// mapSkeletonMetacharacters of ICU4C: "j" is the hour of the locale, "C" its first allowed form, "J" an hour with no day period.

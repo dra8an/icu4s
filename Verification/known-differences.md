@@ -46,6 +46,8 @@ In the Gregorian calendar one pattern of 79,816 differs: `fr-ML`, `yMdjm` (the "
 
 **Date intervals** (`ICUDateIntervalFormat`): besides the line above, the differences of the Gregorian comparison (430 of 549,120) are those of the pattern generator and the names above: `fr-ML` 128 (the pattern that joins a short date and a time), `es-PY`/`es-VE` 16 (short months), `sr-Cyrl-ME` 22 (zone names). In the other calendars, every difference is in a skeleton with a time (about 3,400 of 211,200 lines in the Japanese and Hebrew calendars, 11,500 in the Chinese one, where the times of more locales differ): the pattern generator's time patterns and joining patterns of these calendars, as described above. The skeletons with only a date are all the same.
 
+**Root with a keyword** (`und-u-hc-h11`): ICU4C reads the identifier as an empty language, and its pattern generator then finds the hour formats of a region through likely subtags (`en-US`: "h"), so "C" gives "K a"; plain root has the hour formats of the world ("H"), and so has the library for both. 12 of the 337,568 best patterns with `hc`. The same need as above: likely subtags at run time.
+
 **11 texts of relative dates** (the kind `dates/relative`) in `ckb`, `fr-CA`, `ur-IN`: CLDR's file marks an approved item as inherited (↑↑↑) where the value that it inherits is unconfirmed (`ckb` "this year" in the short width; `fr` "ce trim." for `fr-CA`). CLDR's production data, and so ICU4C, keeps that value; the data build leaves unconfirmed values out, so the library takes the next one ("this year" of root). 11 of 195,624 values.
 
 One thing where the code follows ICU4C and not the calendar: 1582 has 355 days, but for the week of the year ICU4C counts 365, and so does this code.

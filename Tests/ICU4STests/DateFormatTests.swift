@@ -103,6 +103,19 @@ func seconds(_ year: Int, _ month: Int, _ day: Int, _ hour: Int = 0, _ minute: I
         #expect(canonicalLocale("th_th@calendar=buddhist") == "th-TH" && canonicalLocale("en-u-hc-h23") == "en")
     }
 
+    /// The keyword fw: the first day of the week changes the week fields; the days of the first week stay
+    /// (values of ICU4C 80, the comparison in Scripts/verify-icu4c.sh dates).
+    @Test func firstDayKeyword() throws {
+        func text(_ locale: String, _ seconds: Double) throws -> String {
+            try #require(full.dateFormat.formatter(pattern: "Y w W e c F D u EEEE", calendarIdentifier: "gregorian", among: allCalendars,
+                                                   inLocaleIdentifier: locale)).format(secondsSince1970: seconds)
+        }
+        #expect(try text("de-u-fw-sun", 1_608_897_600) == "2020 52 4 6 6 4 360 2020 Freitag")
+        #expect(try text("de-u-fw-sun", 1_691_564_400) == "2023 32 2 4 4 2 221 2023 Mittwoch")
+        #expect(try text("en-u-fw-mon", 1_451_044_800) == "2015 52 4 5 5 4 359 2015 Friday")
+        #expect(try text("af-u-fw-mon", -12_244_046_400) == "1581 52 4 5 5 4 356 1581 Vrydag")
+    }
+
     @Test func digits() {
         #expect(Digits.latin.text(7, minimum: 2) == "07" && Digits.latin.text(2024) == "2024" && Digits.latin.text(0) == "0")
         // ICU4C's rules %roman-upper and %roman-lower (data/rbnf/root.txt).
@@ -291,9 +304,9 @@ func seconds(_ year: Int, _ month: Int, _ day: Int, _ hour: Int = 0, _ minute: I
         #expect(different == ["fr-ML": 32])
     }
 
-    /// The keyword nu (Tests/Golden/format-keywords-icu4c.txt: the identifiers of Verification/keyword-identifiers.txt,
-    /// the styles of againstICU4C, 2 points in time, UTC): the digits of the keyword; the numbering of single fields
-    /// that the pattern names stays.
+    /// The keywords nu and hc (Tests/Golden/format-keywords-icu4c.txt: the identifiers of Verification/keyword-identifiers.txt,
+    /// the styles of againstICU4C, 2 points in time, UTC): the digits of the keyword, and the numbering of single
+    /// fields that the pattern names stays; the time styles of a locale with hc come from the pattern generator.
     @Test func keywordsAgainstICU4C() throws {
         var count = 0, different: [String] = []
         for line in golden("format-keywords-icu4c.txt") {
@@ -304,7 +317,7 @@ func seconds(_ year: Int, _ month: Int, _ day: Int, _ hour: Int = 0, _ minute: I
             count += 1
         }
         #expect(different.isEmpty, "\(different.prefix(5))")
-        #expect(count == 336)
+        #expect(count == 448)
     }
 }
 

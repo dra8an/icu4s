@@ -48,7 +48,9 @@ import ICU4STestSupport
     @Test func TestHourCycle() throws {
         let cases = [("en-US", "Tuesday, March 16, 1943 at 3:45:32\u{202F}PM"), ("en-CA", "Tuesday, March 16, 1943 at 3:45:32\u{202F}p.m."),
                      ("en-GB", "Tuesday, 16 March 1943 at 15:45:32"), ("en-AU", "Tuesday, 16 March 1943 at 3:45:32\u{202F}pm"),
-                     ("en-CO", "Tuesday, March 16, 1943 at 3:45:32\u{202F}PM"), ("en-MX", "Tuesday, March 16, 1943 at 3:45:32\u{202F}PM")]
+                     ("en-CO", "Tuesday, March 16, 1943 at 3:45:32\u{202F}PM"), ("en-MX", "Tuesday, March 16, 1943 at 3:45:32\u{202F}PM"),
+                     // The keyword hc (B11b). The cases with rg wait for B11d.
+                     ("en_US@hours=h23", "Tuesday, March 16, 1943 at 15:45:32"), ("en_GB@hours=h12", "Tuesday, 16 March 1943 at 3:45:32\u{202F}pm")]
         let losAngeles = try zone("America/Los_Angeles")
         for (locale, expected) in cases {
             let text = try styles(.full, .medium, locale).format(secondsSince1970: -845_601_267.742, in: losAngeles)

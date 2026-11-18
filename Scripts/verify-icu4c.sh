@@ -151,6 +151,15 @@ $VERIFY format gregorian 0 1700000000 < $W/keywords.txt > $W/keywords-swift.txt
 icu $W/icu_format gregorian 0 1700000000 < $W/keywords.txt > $W/keywords-icu.txt
 python3 -I -B Verification/compare_lines.py $W/keywords-swift.txt $W/keywords-icu.txt | cut -c1-300
 awk -F'\t' 'NR==FNR {wanted[$1]=1; next} ($1 in wanted)' Verification/keyword-identifiers.txt $W/keywords-icu.txt > Tests/Golden/format-keywords-icu4c.txt
+echo
+echo "== the keyword hc: every identifier with h11, h12, h23, h24; the date and time styles, and the best pattern for $(wc -l < Verification/skeletons.txt | tr -d ' ') skeletons =="
+awk '!/-NY$/ {print $0"-u-hc-h11"; print $0"-u-hc-h12"; print $0"-u-hc-h23"; print $0"-u-hc-h24"}' $W/locales.txt > $W/hc.txt
+$VERIFY format gregorian 0 1700000000 < $W/hc.txt > $W/hc-swift.txt
+icu $W/icu_format gregorian 0 1700000000 < $W/hc.txt > $W/hc-icu.txt
+python3 -I -B Verification/compare_lines.py $W/hc-swift.txt $W/hc-icu.txt | cut -c1-300
+$VERIFY skeletons gregorian Verification/skeletons.txt < $W/hc.txt > $W/hc-skeletons-swift.txt
+icu $W/icu_skeletons gregorian Verification/skeletons.txt < $W/hc.txt > $W/hc-skeletons-icu.txt
+python3 -I -B Verification/compare_lines.py $W/hc-skeletons-swift.txt $W/hc-skeletons-icu.txt | cut -c1-300
 # The other calendars: only the date styles. For the time and for the pattern that joins a date and
 # a time, ICU takes the patterns of a parent locale in many locales (Verification/known-differences.md).
 for CALENDAR in $OTHER_CALENDARS; do
@@ -191,6 +200,13 @@ for CALENDAR in gregorian iso8601 hebrew persian islamic-umalqura; do
     icu $W/icu_pattern $CALENDAR "$WEEK_PATTERN" $(cat $W/week-instants.txt) < $W/locales.txt > $W/weeks-$CALENDAR-icu.txt
     python3 -I -B Verification/compare_lines.py $W/weeks-$CALENDAR-swift.txt $W/weeks-$CALENDAR-icu.txt
 done
+# The keyword fw: the first day of the week, every identifier with 3 values.
+echo
+echo "== the keyword fw: the pattern \"$WEEK_PATTERN EEEE\", every identifier with fw mon, sat, sun, the Gregorian calendar =="
+awk '!/-NY$/ {print $0"-u-fw-mon"; print $0"-u-fw-sat"; print $0"-u-fw-sun"}' $W/locales.txt > $W/fw.txt
+$VERIFY pattern gregorian "$WEEK_PATTERN EEEE" $(cat $W/week-instants.txt) < $W/fw.txt > $W/fw-swift.txt
+icu $W/icu_pattern gregorian "$WEEK_PATTERN EEEE" $(cat $W/week-instants.txt) < $W/fw.txt > $W/fw-icu.txt
+python3 -I -B Verification/compare_lines.py $W/fw-swift.txt $W/fw-icu.txt
 # Skeletons: the best pattern. In the calendars other than Gregorian, ICU takes the time patterns of a
 # parent locale in many locales (Verification/known-differences.md), so the patterns with a time differ there.
 for CALENDAR in gregorian japanese hebrew; do

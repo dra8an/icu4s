@@ -35,9 +35,8 @@ import ICU4STestSupport
         var done = 0, wrong: [String] = []
         for line in golden("dtifmtts-cases.tsv") {
             let f = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
-            // The keyword hc (the hour cycle) in a locale is not read yet (PROGRESS.md, the open items of dates), nor
-            // the capitalization for a list or menu and for a text alone (they need CLDR's contextTransforms).
-            guard f[0] == test, !f[1].contains("-u-hc-"), f[4] == "none" || f[4] == "begin" else { continue }
+            // The capitalization for a list or menu and for a text alone is not done (it needs CLDR's contextTransforms).
+            guard f[0] == test, f[4] == "none" || f[4] == "begin" else { continue }
             let zone = try #require(Self.data.timeZones.zone(identifier: f[3]))
             let formatter = try Self.formatter(f[1], f[5], calendar: f[2], capitalization: f[4] == "begin" ? .beginningOfSentence : .none)
             let text = Self.format(formatter, Double(f[6])!, Double(f[7])!, in: zone)
@@ -49,8 +48,7 @@ import ICU4STestSupport
     }
 
     @Test func testFormat() throws { try run("testFormat", count: 305) }
-    /// 58 of 70 cases: the other 12 have the keyword hc (8 of them give another hour without it).
-    @Test func testHourMetacharacters() throws { try run("testHourMetacharacters", count: 58) }
+    @Test func testHourMetacharacters() throws { try run("testHourMetacharacters", count: 70) }
     @Test func testFormatMillisecond() throws { try run("testFormatMillisecond", count: 47) }
     /// cdateintervalformattest.c: 14 of 20 cases; the other 6 are the capitalization for a list and for a text alone.
     @Test func TestDateIntervalFormat() throws { try run("TestDateIntervalFormat", count: 14) }
@@ -104,12 +102,18 @@ import ICU4STestSupport
         }
     }
 
-    /// The text of each hour skeleton at 2019-07-16 00:00 UTC, in the locales with no keyword hc.
+    /// The text of each hour skeleton at 2019-07-16 00:00 UTC, with each value of the keyword hc.
     @Test func testTicket20707() throws {
         let utc = try #require(Self.data.timeZones.zone(identifier: "UTC"))
         let skeletons = ["hh", "HH", "kk", "KK", "jj", "JJs", "CC"]
         let expected: [String: [String]] = [
+            "en-u-hc-h24": ["12\u{202F}AM", "24", "24", "12\u{202F}AM", "24", "0 (hour: 24)", "12\u{202F}AM"],
+            "en-u-hc-h23": ["12\u{202F}AM", "00", "00", "12\u{202F}AM", "00", "0 (hour: 00)", "12\u{202F}AM"],
+            "en-u-hc-h12": ["12\u{202F}AM", "00", "00", "12\u{202F}AM", "12\u{202F}AM", "0 (hour: 12)", "12\u{202F}AM"],
+            "en-u-hc-h11": ["0\u{202F}AM", "00", "00", "0\u{202F}AM", "0\u{202F}AM", "0 (hour: 00)", "0\u{202F}AM"],
             "en": ["12\u{202F}AM", "00", "00", "12\u{202F}AM", "12\u{202F}AM", "0 (hour: 12)", "12\u{202F}AM"],
+            "en-u-hc-h25": ["12\u{202F}AM", "00", "00", "12\u{202F}AM", "12\u{202F}AM", "0 (hour: 12)", "12\u{202F}AM"],
+            "hi-IN-u-hc-h11": ["0\u{202F}am", "00", "00", "0\u{202F}am", "0\u{202F}am", "0 (\u{0918}\u{0902}\u{091F}\u{093E}: 00)", "\u{0930}\u{093E}\u{0924} 0"],
         ]
         for (locale, texts) in expected {
             for (skeleton, text) in zip(skeletons, texts) {

@@ -334,3 +334,115 @@ ar-EG-u-nu-default	gregorian	d3t2	0	١‏/١‏/١٩٧٠، ١٢:٠٠:٠٠ ص
 ar-EG-u-nu-default	gregorian	d3t2	1700000000	١٤‏/١١‏/٢٠٢٣، ١٠:١٣:٢٠ م
 ar-EG-u-nu-default	gregorian	d3t3	0	١‏/١‏/١٩٧٠، ١٢:٠٠ ص
 ar-EG-u-nu-default	gregorian	d3t3	1700000000	١٤‏/١١‏/٢٠٢٣، ١٠:١٣ م
+en-u-hc-h23	gregorian	t2	0	00:00:00
+en-u-hc-h23	gregorian	t2	1700000000	22:13:20
+en-u-hc-h23	gregorian	t3	0	00:00
+en-u-hc-h23	gregorian	t3	1700000000	22:13
+en-u-hc-h23	gregorian	d0	0	Thursday, January 1, 1970
+en-u-hc-h23	gregorian	d0	1700000000	Tuesday, November 14, 2023
+en-u-hc-h23	gregorian	d0t2	0	Thursday, January 1, 1970 at 00:00:00
+en-u-hc-h23	gregorian	d0t2	1700000000	Tuesday, November 14, 2023 at 22:13:20
+en-u-hc-h23	gregorian	d0t3	0	Thursday, January 1, 1970 at 00:00
+en-u-hc-h23	gregorian	d0t3	1700000000	Tuesday, November 14, 2023 at 22:13
+en-u-hc-h23	gregorian	d1	0	January 1, 1970
+en-u-hc-h23	gregorian	d1	1700000000	November 14, 2023
+en-u-hc-h23	gregorian	d1t2	0	January 1, 1970 at 00:00:00
+en-u-hc-h23	gregorian	d1t2	1700000000	November 14, 2023 at 22:13:20
+en-u-hc-h23	gregorian	d1t3	0	January 1, 1970 at 00:00
+en-u-hc-h23	gregorian	d1t3	1700000000	November 14, 2023 at 22:13
+en-u-hc-h23	gregorian	d2	0	Jan 1, 1970
+en-u-hc-h23	gregorian	d2	1700000000	Nov 14, 2023
+en-u-hc-h23	gregorian	d2t2	0	Jan 1, 1970, 00:00:00
+en-u-hc-h23	gregorian	d2t2	1700000000	Nov 14, 2023, 22:13:20
+en-u-hc-h23	gregorian	d2t3	0	Jan 1, 1970, 00:00
+en-u-hc-h23	gregorian	d2t3	1700000000	Nov 14, 2023, 22:13
+en-u-hc-h23	gregorian	d3	0	1/1/70
+en-u-hc-h23	gregorian	d3	1700000000	11/14/23
+en-u-hc-h23	gregorian	d3t2	0	1/1/70, 00:00:00
+en-u-hc-h23	gregorian	d3t2	1700000000	11/14/23, 22:13:20
+en-u-hc-h23	gregorian	d3t3	0	1/1/70, 00:00
+en-u-hc-h23	gregorian	d3t3	1700000000	11/14/23, 22:13
+ja-u-hc-h11	gregorian	t2	0	午前0:00:00
+ja-u-hc-h11	gregorian	t2	1700000000	午後10:13:20
+ja-u-hc-h11	gregorian	t3	0	午前0:00
+ja-u-hc-h11	gregorian	t3	1700000000	午後10:13
+ja-u-hc-h11	gregorian	d0	0	1970年1月1日木曜日
+ja-u-hc-h11	gregorian	d0	1700000000	2023年11月14日火曜日
+ja-u-hc-h11	gregorian	d0t2	0	1970年1月1日木曜日 午前0:00:00
+ja-u-hc-h11	gregorian	d0t2	1700000000	2023年11月14日火曜日 午後10:13:20
+ja-u-hc-h11	gregorian	d0t3	0	1970年1月1日木曜日 午前0:00
+ja-u-hc-h11	gregorian	d0t3	1700000000	2023年11月14日火曜日 午後10:13
+ja-u-hc-h11	gregorian	d1	0	1970年1月1日
+ja-u-hc-h11	gregorian	d1	1700000000	2023年11月14日
+ja-u-hc-h11	gregorian	d1t2	0	1970年1月1日 午前0:00:00
+ja-u-hc-h11	gregorian	d1t2	1700000000	2023年11月14日 午後10:13:20
+ja-u-hc-h11	gregorian	d1t3	0	1970年1月1日 午前0:00
+ja-u-hc-h11	gregorian	d1t3	1700000000	2023年11月14日 午後10:13
+ja-u-hc-h11	gregorian	d2	0	1970/01/01
+ja-u-hc-h11	gregorian	d2	1700000000	2023/11/14
+ja-u-hc-h11	gregorian	d2t2	0	1970/01/01 午前0:00:00
+ja-u-hc-h11	gregorian	d2t2	1700000000	2023/11/14 午後10:13:20
+ja-u-hc-h11	gregorian	d2t3	0	1970/01/01 午前0:00
+ja-u-hc-h11	gregorian	d2t3	1700000000	2023/11/14 午後10:13
+ja-u-hc-h11	gregorian	d3	0	1970/01/01
+ja-u-hc-h11	gregorian	d3	1700000000	2023/11/14
+ja-u-hc-h11	gregorian	d3t2	0	1970/01/01 午前0:00:00
+ja-u-hc-h11	gregorian	d3t2	1700000000	2023/11/14 午後10:13:20
+ja-u-hc-h11	gregorian	d3t3	0	1970/01/01 午前0:00
+ja-u-hc-h11	gregorian	d3t3	1700000000	2023/11/14 午後10:13
+de-u-hc-h12	gregorian	t2	0	12:00:00 AM
+de-u-hc-h12	gregorian	t2	1700000000	10:13:20 PM
+de-u-hc-h12	gregorian	t3	0	12:00 AM
+de-u-hc-h12	gregorian	t3	1700000000	10:13 PM
+de-u-hc-h12	gregorian	d0	0	Donnerstag, 1. Januar 1970
+de-u-hc-h12	gregorian	d0	1700000000	Dienstag, 14. November 2023
+de-u-hc-h12	gregorian	d0t2	0	Donnerstag, 1. Januar 1970 um 12:00:00 AM
+de-u-hc-h12	gregorian	d0t2	1700000000	Dienstag, 14. November 2023 um 10:13:20 PM
+de-u-hc-h12	gregorian	d0t3	0	Donnerstag, 1. Januar 1970 um 12:00 AM
+de-u-hc-h12	gregorian	d0t3	1700000000	Dienstag, 14. November 2023 um 10:13 PM
+de-u-hc-h12	gregorian	d1	0	1. Januar 1970
+de-u-hc-h12	gregorian	d1	1700000000	14. November 2023
+de-u-hc-h12	gregorian	d1t2	0	1. Januar 1970 um 12:00:00 AM
+de-u-hc-h12	gregorian	d1t2	1700000000	14. November 2023 um 10:13:20 PM
+de-u-hc-h12	gregorian	d1t3	0	1. Januar 1970 um 12:00 AM
+de-u-hc-h12	gregorian	d1t3	1700000000	14. November 2023 um 10:13 PM
+de-u-hc-h12	gregorian	d2	0	01.01.1970
+de-u-hc-h12	gregorian	d2	1700000000	14.11.2023
+de-u-hc-h12	gregorian	d2t2	0	01.01.1970, 12:00:00 AM
+de-u-hc-h12	gregorian	d2t2	1700000000	14.11.2023, 10:13:20 PM
+de-u-hc-h12	gregorian	d2t3	0	01.01.1970, 12:00 AM
+de-u-hc-h12	gregorian	d2t3	1700000000	14.11.2023, 10:13 PM
+de-u-hc-h12	gregorian	d3	0	01.01.70
+de-u-hc-h12	gregorian	d3	1700000000	14.11.23
+de-u-hc-h12	gregorian	d3t2	0	01.01.70, 12:00:00 AM
+de-u-hc-h12	gregorian	d3t2	1700000000	14.11.23, 10:13:20 PM
+de-u-hc-h12	gregorian	d3t3	0	01.01.70, 12:00 AM
+de-u-hc-h12	gregorian	d3t3	1700000000	14.11.23, 10:13 PM
+en-GB-u-hc-h24	gregorian	t2	0	24:00:00
+en-GB-u-hc-h24	gregorian	t2	1700000000	22:13:20
+en-GB-u-hc-h24	gregorian	t3	0	24:00
+en-GB-u-hc-h24	gregorian	t3	1700000000	22:13
+en-GB-u-hc-h24	gregorian	d0	0	Thursday, 1 January 1970
+en-GB-u-hc-h24	gregorian	d0	1700000000	Tuesday, 14 November 2023
+en-GB-u-hc-h24	gregorian	d0t2	0	Thursday, 1 January 1970 at 24:00:00
+en-GB-u-hc-h24	gregorian	d0t2	1700000000	Tuesday, 14 November 2023 at 22:13:20
+en-GB-u-hc-h24	gregorian	d0t3	0	Thursday, 1 January 1970 at 24:00
+en-GB-u-hc-h24	gregorian	d0t3	1700000000	Tuesday, 14 November 2023 at 22:13
+en-GB-u-hc-h24	gregorian	d1	0	1 January 1970
+en-GB-u-hc-h24	gregorian	d1	1700000000	14 November 2023
+en-GB-u-hc-h24	gregorian	d1t2	0	1 January 1970 at 24:00:00
+en-GB-u-hc-h24	gregorian	d1t2	1700000000	14 November 2023 at 22:13:20
+en-GB-u-hc-h24	gregorian	d1t3	0	1 January 1970 at 24:00
+en-GB-u-hc-h24	gregorian	d1t3	1700000000	14 November 2023 at 22:13
+en-GB-u-hc-h24	gregorian	d2	0	1 Jan 1970
+en-GB-u-hc-h24	gregorian	d2	1700000000	14 Nov 2023
+en-GB-u-hc-h24	gregorian	d2t2	0	1 Jan 1970, 24:00:00
+en-GB-u-hc-h24	gregorian	d2t2	1700000000	14 Nov 2023, 22:13:20
+en-GB-u-hc-h24	gregorian	d2t3	0	1 Jan 1970, 24:00
+en-GB-u-hc-h24	gregorian	d2t3	1700000000	14 Nov 2023, 22:13
+en-GB-u-hc-h24	gregorian	d3	0	01/01/1970
+en-GB-u-hc-h24	gregorian	d3	1700000000	14/11/2023
+en-GB-u-hc-h24	gregorian	d3t2	0	01/01/1970, 24:00:00
+en-GB-u-hc-h24	gregorian	d3t2	1700000000	14/11/2023, 22:13:20
+en-GB-u-hc-h24	gregorian	d3t3	0	01/01/1970, 24:00
+en-GB-u-hc-h24	gregorian	d3t3	1700000000	14/11/2023, 22:13

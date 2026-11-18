@@ -529,6 +529,17 @@ extension ICUDateFormat {
             return parts.first ?? ""
         }
 
+        /// The time style when the identifier has the keyword hc or rg: ICU4C's SimpleDateFormat then makes it with a
+        /// pattern generator without the standard patterns, from the skeleton of the style. (ICU4C leaves out an
+        /// identifier that is literally "und"; "und-u-hc-h23" is root in BCP 47, "" for ICU4C, and has the generator.)
+        func generatedTime(_ style: ICUDateStyle) -> String? {
+            let keywords = LocaleKeywords(locale)
+            guard keywords["hc"] != nil || keywords["rg"] != nil else { return nil }
+            let generator = PatternGenerator(patterns: patterns, patternsStart: place.start, names: names, numbers: numbers,
+                                             numbersStart: numbersPlace.start, calendarCode: names.calendarCode, standardPatterns: false)
+            return generator.bestPattern(["jmmsszzzz", "jmmssz", "jmmss", "jmm"][style.rawValue])
+        }
+
         let pattern: String
         if let choose {
             pattern = choose(patterns, place.start, names, numbers, numbersPlace.start)
@@ -536,11 +547,11 @@ extension ICUDateFormat {
             pattern = rawPattern
         } else if let date, let time {
             // ICU4C always takes the "at time" form of the pattern that joins a date and a time.
-            pattern = DatePattern.combine(glue: stored(3, date), date: stored(0, date), time: stored(1, time))
+            pattern = DatePattern.combine(glue: stored(3, date), date: stored(0, date), time: generatedTime(time) ?? stored(1, time))
         } else if let date {
             pattern = stored(0, date)
         } else if let time {
-            pattern = stored(1, time)
+            pattern = generatedTime(time) ?? stored(1, time)
         } else {
             pattern = ""
         }

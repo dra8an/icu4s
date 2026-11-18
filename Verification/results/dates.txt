@@ -67,9 +67,17 @@ compared: 215040 (locales: 960). The same: 215008. Different: 32
     by style: d3t2 16, d3t3 16
 
 == date formatting with the keyword nu: every identifier with -u-nu-native, -u-nu-latn, -u-nu-arab; special identifiers ==
-compared: 80752 (locales: 2884). The same: 80740. Different: 12
+compared: 80864 (locales: 2888). The same: 80852. Different: 12
     locales with a difference: 3. fr-ML-u-nu-arab 4, fr-ML-u-nu-latn 4, fr-ML-u-nu-native 4
     by style: d3t2 6, d3t3 6
+
+== the keyword hc: every identifier with h11, h12, h23, h24; the date and time styles, and the best pattern for 88 skeletons ==
+compared: 107408 (locales: 3836). The same: 107392. Different: 16
+    locales with a difference: 4. fr-ML-u-hc-h11 4, fr-ML-u-hc-h12 4, fr-ML-u-hc-h23 4, fr-ML-u-hc-h24 4
+    by style: d3t2 8, d3t3 8
+compared: 337568 (locales: 3836). The same: 337552. Different: 16
+    locales with a difference: 8. und-u-hc-h11 3, und-u-hc-h12 3, und-u-hc-h23 3, und-u-hc-h24 3, fr-ML-u-hc-h11 1, fr-ML-u-hc-h12 1, fr-ML-u-hc-h23 1, fr-ML-u-hc-h24 1
+    by style: C 4, CCCm 4, Cm 4, yMdjm 4
 
 == date formatting: the calendar iso8601, 4 date styles, 30 points in time ==
 compared: 115200 (locales: 960). The same: 115200. Different: 0
@@ -176,6 +184,9 @@ compared: 207360 (locales: 960). The same: 207360. Different: 0
 
 == the pattern "Y w W e c F D u" in the calendar islamic-umalqura, 232 points in time at the starts and ends of years ==
 compared: 207360 (locales: 960). The same: 207360. Different: 0
+
+== the keyword fw: the pattern "Y w W e c F D u EEEE", every identifier with fw mon, sat, sun, the Gregorian calendar ==
+compared: 621432 (locales: 2877). The same: 621432. Different: 0
 
 == skeletons: the best pattern for 88 skeletons, the calendar gregorian ==
 compared: 84480 (locales: 960). The same: 84479. Different: 1

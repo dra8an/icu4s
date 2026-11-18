@@ -54,6 +54,29 @@ enum ICU4CSetup {
     }
 }
 
+/// TestHCInLocale: the keyword hc in the time styles and the date-time styles, at midnight and at noon (2020-01-01, the zone of the tests).
+@Suite struct ICU4CHourCycleKeywordTests {
+    @Test func TestHCInLocale() throws {
+        let midnight = ICU4CSetup.date(2020, 1, 1, 0, 0), noon = ICU4CSetup.date(2020, 1, 1, 12, 0)
+        // Midnight contains "12:", midnight contains "24:", noon contains "12:".
+        let expected: [(String, Bool, Bool, Bool)] = [("en-u-hc-h11", false, false, false), ("en-u-hc-h12", true, false, true),
+                                                      ("en-u-hc-h23", false, false, true), ("en-u-hc-h24", false, true, true)]
+        for (locale, midnight12, midnight24, noon12) in expected {
+            for style in ICUDateStyle.allCases {
+                for date in [nil, style] {
+                    let formatter = try #require(full.dateFormat.formatter(date: date, time: style, calendarIdentifier: "gregorian", among: allCalendars,
+                                                                           inLocaleIdentifier: locale))
+                    let atMidnight = formatter.format(secondsSince1970: midnight, in: ICU4CSetup.zone)
+                    let atNoon = formatter.format(secondsSince1970: noon, in: ICU4CSetup.zone)
+                    #expect(atMidnight.contains("12:") == midnight12, "\(locale) \(style): \(atMidnight)")
+                    #expect(atMidnight.contains("24:") == midnight24, "\(locale) \(style): \(atMidnight)")
+                    #expect(atNoon.contains("12:") == noon12, "\(locale) \(style): \(atNoon)")
+                }
+            }
+        }
+    }
+}
+
 @Suite struct ICU4CDateFormatTableTests {
     /// The cases of one test of ICU4C: each formats a date with a pattern, in the zone of ICU4C's tests.
     func run(_ test: String, count: Int) throws {

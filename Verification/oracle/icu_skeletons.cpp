@@ -10,6 +10,7 @@
 #include <vector>
 
 #include "unicode/udatpg.h"
+#include "unicode/uloc.h"
 #include "unicode/unistr.h"
 
 using namespace icu;
@@ -22,9 +23,18 @@ int main(int argc, char **argv) {
     for (std::string line; std::getline(file, line);) { if (!line.empty()) { skeletons.push_back(line); } }
     while (fgets(locale, sizeof(locale), stdin) != nullptr) {
         locale[strcspn(locale, "\n")] = 0;
-        std::string icuLocale = strcmp(locale, "und") == 0 ? "root" : locale;
-        for (char &c : icuLocale) { if (c == '-') { c = '_'; } }
-        icuLocale += std::string("@calendar=") + calendar;
+        // An identifier with keywords ("en-u-hc-h23") is read as BCP 47; the calendar of the argument replaces a keyword ca.
+        char converted[256];
+        UErrorCode convertStatus = U_ZERO_ERROR;
+        if (strstr(locale, "-u-") != nullptr) {
+            uloc_forLanguageTag(locale, converted, sizeof converted, nullptr, &convertStatus);
+        } else {
+            std::string name = strcmp(locale, "und") == 0 ? "root" : locale;
+            for (char &c : name) { if (c == '-') { c = '_'; } }
+            snprintf(converted, sizeof converted, "%s", name.c_str());
+        }
+        uloc_setKeywordValue("calendar", calendar, converted, sizeof converted, &convertStatus);
+        std::string icuLocale = converted;
         UErrorCode status = U_ZERO_ERROR;
         UDateTimePatternGenerator *generator = udatpg_open(icuLocale.c_str(), &status);
         if (U_FAILURE(status)) { fprintf(stderr, "%s: %s\n", icuLocale.c_str(), u_errorName(status)); return 1; }
