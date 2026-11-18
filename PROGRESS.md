@@ -85,7 +85,7 @@ A port of the date-time pattern generator of ICU4C (`icu4c/source/i18n/dtptngen.
 
 ICU4C: `reldatefmt.cpp` (RelativeDateTimeFormatter: "in 3 days", "yesterday", "last Monday"), `reldtfmt.cpp` (the relative date styles of DateFormat: "today, 10:30"). Data: `fields` of each locale in CLDR (`relative`, `relativeTime`, `relativePeriod`; long, short, narrow), as ICU4C's `fields` resource of its locale files.
 
-- [ ] B9a. Data: a new kind `dates/relative` (code 17), cut by locale; compared with ICU4C's `fields` resources value by value. Size for all locales, and for one.
+- [x] B9a. Data: a new kind `dates/relative` (code 17), cut by locale; compared with ICU4C's `fields` resources value by value. Size for all locales, and for one.
 - [ ] B9b. A new product `ICU4SRelativeDates` (it uses `ICU4SNumbers` for the number and the plural form): `ICURelativeDateFormat`, a port of RelativeDateTimeFormatter: format with a direction ("last", "this", "next"), numeric ("in 3 days"), `formatNumeric`, styles long/short/narrow, combining with a time. Oracle: all fields × numbers × styles × 960 identifiers.
 - [ ] B9c. The relative date styles of DateFormat (`UDAT_RELATIVE`: "today", "yesterday" with a time), as `reldtfmt.cpp`.
 - [ ] B9d. ICU4C's tests: `reldatefmttest.cpp`, `crelativedateformattest.c`, the relative cases of `format.txt` and `cdattst.c` (TestRelativeDateFormat).
@@ -232,4 +232,5 @@ ICU4C's tests: `intltest/convtest.cpp` with `testdata/conversion.txt` (data-driv
 - 2026-11-18. U5: several measures in one text, `ICUUnitFormat.format(measures:…)` (decision 65), and 5 more tests of `measfmttest.cpp`, all pass. Open in U5: numeric time (needs CLDR's duration patterns in the data), TestDisplayNames, field positions.
 - 2026-11-18. U5: `format(measures:)` compared with ICU4C's `MeasureFormat::formatMeasures` (8 lists, 3 widths, 960 identifiers): 23,021 of 23,040 the same, the rest `sr-Cyrl-ME` (known). It found that MeasureFormat groups as a DecimalFormat (the locale pattern's groups, minimum 1); now the same. In `Scripts/verify-icu4c.sh units`.
 - 2026-11-18. U5: `TestDisplayNames` of `measfmttest.cpp` (21 unit names), all pass. Open in U5: numeric time (CLDR's duration patterns are not in the data yet), field positions.
+- 2026-11-18. B9a done (decision 66): the kind `dates/relative` (732,792 bytes for all locales, 7,034 for `de`), `DataBuild/kind_relative_dates.py`; the same as ICU4C's `fields` resources for 195,613 of 195,624 values (`Verification/relative_dates_icu_data.py`, in `Scripts/verify-icu4c.sh dates`); registered in both tools, the header, `cuts.json` (2 new cuts). Next: B9b, the formatter.
 

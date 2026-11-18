@@ -96,6 +96,9 @@ $VERIFY dates "${CALENDARS[@]}" < $W/locales.txt > $W/dates-swift.txt
 icu $W/icu_dates "${CALENDARS[@]}" < $W/locales.txt > $W/dates-icu.txt
 python3 -I -B Verification/compare_date_names.py $W/dates-swift.txt $W/dates-icu.txt --icu-locales "$ICU_DATA/locales"
 echo
+echo "== dates/relative: the texts of relative dates, with the fields of ICU4C's locale files =="
+python3 -I -B Verification/relative_dates_icu_data.py Data/full.pack $ICU_DATA/locales --show 11
+echo
 echo "== date formatting: the Gregorian calendar, 4 date styles, medium and short time, and each pair, 16 points in time, UTC =="
 python3 -I -B Verification/instants.py > $W/instants.txt
 $VERIFY format gregorian $(cat $W/instants.txt) < $W/locales.txt > $W/format-swift.txt

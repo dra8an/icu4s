@@ -28,6 +28,7 @@ extern const uint8_t icu4s_names_scripts_v1[];   // names/scripts
 extern const uint8_t icu4s_names_locales_v1[];   // names/locales
 extern const uint8_t icu4s_converters_v1[];   // converters
 extern const uint8_t icu4s_converters_names_v1[];   // converters/names
+extern const uint8_t icu4s_dates_relative_v1[];   // dates/relative
 
 // The display names of regions: names/regions.
 typedef struct ICU4S_NAME("ICUDisplayNames") icu4s_display_names { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_display_names;
@@ -100,6 +101,10 @@ static inline icu4s_converter_tables icu4s_converter_tables_table(void) ICU4S_NA
 // The names of the converters: aliases, and the names in standards (IANA, MIME, ...): converters/names.
 typedef struct ICU4S_NAME("ICUConverterNames") icu4s_converter_names { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_converter_names;
 static inline icu4s_converter_names icu4s_converter_names_table(void) ICU4S_NAME("getter:ICUConverterNames.table()") { icu4s_converter_names value = { icu4s_converters_names_v1, icu4s_locales_v1 }; return value; }
+
+// Relative dates and times (yesterday, in 3 days, last Monday): dates/relative, numbers, plurals.
+typedef struct ICU4S_NAME("ICURelativeDateFormat") icu4s_relative_date_format { const uint8_t * _Nonnull relative; const uint8_t * _Nonnull numbers; const uint8_t * _Nonnull plurals; const uint8_t * _Nonnull locales; } icu4s_relative_date_format;
+static inline icu4s_relative_date_format icu4s_relative_date_format_tables(void) ICU4S_NAME("getter:ICURelativeDateFormat.tables()") { icu4s_relative_date_format value = { icu4s_dates_relative_v1, icu4s_numbers_v1, icu4s_plurals_v1, icu4s_locales_v1 }; return value; }
 
 // The calendars: the values of the key "calendar".
 // A value refers to 2 symbols: the anchor of the calendar in the data, and the function of the library

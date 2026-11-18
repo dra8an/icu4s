@@ -42,6 +42,8 @@ In the Gregorian calendar one pattern of 79,816 differs: `fr-ML`, `yMdjm` (the "
 
 **The week rule of a locale outside the data** (`dv`, `und-Thaa`, `und-Hira`): ICU4C finds the region of a locale through its likely subtags at run time (`dv` → `dv-Thaa-MV`: the week starts on Friday; `und-Hira` → `ja-Hira-JP`: Sunday). The library has the week rule of each locale of its data, so such a locale falls back to root (Monday). Found by `TestFirstDayOfWeek` of `caltest.cpp`. The same need as the hour cycle of a region that is not a locale of the data (item 4 of "Open" in `PROGRESS.md`): likely subtags in the data.
 
+**11 texts of relative dates** (the kind `dates/relative`) in `ckb`, `fr-CA`, `ur-IN`: CLDR's file marks an approved item as inherited (↑↑↑) where the value that it inherits is unconfirmed (`ckb` "this year" in the short width; `fr` "ce trim." for `fr-CA`). CLDR's production data, and so ICU4C, keeps that value; the data build leaves unconfirmed values out, so the library takes the next one ("this year" of root). 11 of 195,624 values.
+
 One thing where the code follows ICU4C and not the calendar: 1582 has 355 days, but for the week of the year ICU4C counts 365, and so does this code.
 
 ## 2. Eras that the calendar code of ICU4C adds

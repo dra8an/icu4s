@@ -34,6 +34,7 @@ from kind_date_patterns import DatePatterns   # noqa: E402
 from kind_numbers import Numbers              # noqa: E402
 from kind_plurals import Plurals              # noqa: E402
 from kind_regions import Regions              # noqa: E402
+from kind_relative_dates import RelativeDates  # noqa: E402
 from kind_zone_names import ZoneNames         # noqa: E402
 from kind_zone_rules import ZoneRules         # noqa: E402
 
@@ -63,6 +64,7 @@ SYMBOLS = {
     "names/locales": "icu4s_names_locales_v1",
     "converters": "icu4s_converters_v1",
     "converters/names": "icu4s_converters_names_v1",
+    "dates/relative": "icu4s_dates_relative_v1",
 }
 # The values that app code names: (Swift type, C type, Swift name of the value, what it is, [(field, kind)]).
 # A value refers to the tables of its kinds and to the list of locales.
@@ -96,6 +98,8 @@ VALUES = [
     ("ICUConverterTables", "icu4s_converter_tables", "table", "The tables of the converters between Unicode and other charsets", [("table", "converters")]),
     ("ICUConverterNames", "icu4s_converter_names", "table", "The names of the converters: aliases, and the names in standards (IANA, MIME, ...)",
      [("table", "converters/names")]),
+    ("ICURelativeDateFormat", "icu4s_relative_date_format", "tables", "Relative dates and times (yesterday, in 3 days, last Monday)",
+     [("relative", "dates/relative"), ("numbers", "numbers"), ("plurals", "plurals")]),
 ]
 
 
@@ -106,7 +110,7 @@ def pack(args):
     numbers = Numbers(args.cldr)
     kinds = [Regions(), DateNames(args.cldr), numbers, DatePatterns(), rules, ZoneNames(args.cldr, rules), Plurals(args.cldr), Compact(),
              Currencies(args.cldr, numbers), Units(args.cldr), UnitConversion(args.cldr), Languages(args.cldr), Scripts(), LocaleNames(args.cldr),
-             Converters(args.mappings), ConverterNames(args.mappings)]
+             Converters(args.mappings), ConverterNames(args.mappings), RelativeDates()]
     for locale, root in cldr.main_files(args.cldr, shipped):
         for kind in kinds:
             kind.read(locale, root)
