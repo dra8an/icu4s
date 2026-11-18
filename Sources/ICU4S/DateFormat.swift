@@ -299,8 +299,11 @@ public struct ICUDateFormatter: Sendable {
         case "E":
             return names.name(type: 1, .format, width(count), item: fields.weekday) ?? ""
         case "e", "c":
-            // 1 or 2 letters: the number of the day in the week of the locale, from 1.
-            if count <= 2 { return digits.text(Weeks(fields, fields.weekRule ?? weekRule).localWeekday, minimum: count) }
+            // 1 or 2 letters: the number of the day in the week of the locale, from 1. ICU4C pads "ee" to 2 digits
+            // but not "cc".
+            if count <= 2 {
+                return digits.text(Weeks(fields, fields.weekRule ?? weekRule).localWeekday, minimum: letter == UInt8(ascii: "c") ? 1 : count)
+            }
             return names.name(type: 1, letter == UInt8(ascii: "e") ? .format : .standalone, width(count), item: fields.weekday) ?? ""
         case "Y":
             // The year of the week: the last days of a year can be in the first week of the next year.

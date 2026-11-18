@@ -56,7 +56,16 @@ The known differences are in `known-differences.md`.
 | `incaltst.cpp` | 1,702 | the international calendars | **ported** where it reads fields or formats (`ICU4CInternationalCalendarTests`, 8 tests): the tables of quasiGregorianTest (TestGregorian, TestBuddhist, TestTaiwan, TestJapanese: 23 dates), TestPersian (44), TestPersianJulianDayToYMD and TestPersianYMDToJulianDay (26 R.D. days), TestPersianJan1ToGregorian and TestGregorianToPersian (293 years, with leap years), taken out by `Verification/incaltst_cases.py`; TestBuddhistFormat, TestJapaneseFormat (with its 5 full dates), TestForceGannenNumbering (its first two parts; it found that ICU4C writes 元 for any pattern with 年 in the Japanese calendar of ja, now the same), TestPersianFormat. All pass. Not applicable: the parsing halves, TestTypes and the th_TH_TRADITIONAL cases (the calendar of a locale: the caller names the calendar here), checkConsistency and its 18 tests, TestBug21043–21046, TestIslamicUmalquraCalendarSlow, TestJapaneseLargeEra (setting fields, add, roll), TestJapanese3860 (parsing). |
 | `dadrcal.cpp` with `testdata/calendar.txt` | 482 | data-driven calendar cases | **ported**, the conversion cases (`ICU4CCalendarDataDrivenTests`): all 27 (ROC, Chinese, Dangi with the Gregorian calendar), taken out by `Verification/calendar_txt_cases.py`; both directions are one check, from the point in time of the Gregorian fields. All pass. Not applicable: the operation cases (add, roll), as the library has no calendar arithmetic. |
 
-`icu4c/source/test/cintltst` (the C API): `cdattst.c` (2,286 lines), `cdtdptst.c` (392), `cdtrgtst.c` (671), `ccaltst.c` (2,960), `cdateintervalformattest.c` (563), `crelativedateformattest.c` (683): all open.
+`icu4c/source/test/cintltst` (the C API):
+
+| File | Lines | What it tests | State |
+|---|---|---|---|
+| `cdtdptst.c` | 392 | regression cases, mostly of parsing | **ported**, the parts that format (`ICU4CDateFormatCTests`): TestQuotePattern161, TestCzechMonths459 (the format half). All pass. Not applicable: TestTwoDigitYearDSTParse, TestPartialParse994, TestRunTogetherPattern985 (parsing), TestBooleanAttributes (the attributes of a format object). |
+| `cdattst.c` | 2,286 | the C API of the date format | **ported in part** (`ICU4CDateFormatCTests`): TestNarrowQuarters (the 12 formats), TestHourCycle (the 6 locales with no keywords), TestBadErasMakesBadMonthNamesBug, TestForceGannenNumbering. All pass. Open: the keyword cases of TestHourCycle (rg, hours), TestRelativeDateFormat (relative dates), TestContext (capitalization), TestSymbols, TestDateFormat, TestDateFormatCalendar, TestFormatForFields, TestDayNames, TestExtremeDates, TestAllLocales. Not applicable: parsing, number formats set into a date format, the C API's own errors. |
+| `cdtrgtst.c` | 671 | regression cases of the C API | **ported**, the parts that format (`ICU4CDateFormatCTests`): Test714, Test_GEec (16 patterns of G, E, e, c, w, Y, H, s, S; it found that ICU4C writes "cc" with 1 digit, now the same). All pass. Not applicable: the 8 tests that parse. |
+| `ccaltst.c` | 2,960 | the C API of calendars | open |
+| `cdateintervalformattest.c` | 563 | date intervals | open: no date intervals yet |
+| `crelativedateformattest.c` | 683 | relative dates | open: no relative dates yet |
 
 ## The other components
 
