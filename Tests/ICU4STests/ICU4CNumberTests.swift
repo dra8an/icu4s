@@ -101,6 +101,51 @@ import ICU4STestSupport
     }
 }
 
+/// compactdecimalformattest.cpp of ICU4C: the tables of CheckLocale and CheckLocaleWithCurrency
+/// (Tests/Golden/compactdecimalformattest-cases.tsv, taken out by Verification/compactdecimalformattest_cases.py): a
+/// CompactDecimalFormat with at most 2 significant digits is the skeleton "compact-short @#".
+@Suite struct ICU4CCompactDecimalFormatTests {
+    func run(_ test: String, count: Int) throws {
+        var done = 0, wrong: [String] = []
+        for line in golden("compactdecimalformattest-cases.tsv") {
+            let f = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
+            guard f[0] == test else { continue }
+            let formatter = try #require(numberFormatter(skeleton: f[2], locale: f[1]), "\(f[1]) \(f[2])")
+            let text = formatter.format(Double(f[3])!)
+            if text != f[4] { wrong.append("\(f[1]) \(f[2]) \(f[3]): \(text) | ICU4C \(f[4])") }
+            done += 1
+        }
+        #expect(wrong.isEmpty, "\(wrong.count) wrong: \(wrong.prefix(6))")
+        #expect(done == count)
+    }
+
+    @Test func TestEnglishShort() throws { try run("TestEnglishShort", count: 16) }
+    @Test func TestSerbianShort() throws { try run("TestSerbianShort", count: 14) }
+    @Test func TestSerbianLong() throws { try run("TestSerbianLong", count: 17) }
+    @Test func TestSerbianLongNegative() throws { try run("TestSerbianLongNegative", count: 17) }
+    @Test func TestJapaneseShort() throws { try run("TestJapaneseShort", count: 17) }
+    @Test func TestSwahiliShort() throws { try run("TestSwahiliShort", count: 12) }
+    @Test func TestEnglishCurrency() throws { try run("TestEnglishCurrency", count: 15) }
+    @Test func TestGermanCurrency() throws { try run("TestGermanCurrency", count: 15) }
+    @Test func TestChineseCurrency() throws { try run("TestChineseCurrency", count: 15) }
+    @Test func TestCsShort() throws { try run("TestCsShort", count: 14) }
+    @Test func TestSkLong() throws { try run("TestSkLong", count: 3) }
+    @Test func TestSwahiliShortNegative() throws { try run("TestSwahiliShortNegative", count: 12) }
+    @Test func TestArabicLong() throws { try run("TestArabicLong", count: 1) }
+
+    /// The default precision of compact notation: a whole number, but 2 significant digits for a small one.
+    @Test func TestDefaultSignificantDigits() throws {
+        let formatter = try #require(numberFormatter(skeleton: "compact-short", locale: "en"))
+        #expect(formatter.format(123456) == "123K" && formatter.format(12345) == "12K" && formatter.format(1234) == "1.2K" && formatter.format(123) == "123")
+    }
+
+    /// The text of each variant (Double, Int32, Int64); not the field positions.
+    @Test func TestAPIVariants() throws {
+        let formatter = try #require(numberFormatter(skeleton: "compact-short", locale: "en"))
+        #expect(formatter.format(123456.0) == "123K" && formatter.format(123456) == "123K" && formatter.format(Int(Int64(123456))) == "123K")
+    }
+}
+
 @Suite struct ICU4CNumberPermutationTests {
     /// numbertest_permutation.cpp with testdata/numberpermutationtest.txt: each skeleton is 3 settings; for each, 3 locales
     /// and the numbers 0, 91827.3645 and -0.22222. Tests/Golden/numberpermutationtest.txt is the file of ICU4C.
