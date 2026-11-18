@@ -1,0 +1,64 @@
+# CLAUDE.md
+
+ICU 4 Swift: a modular, pure-Swift ICU. An app ships exactly the data it uses: data kinds × keys × locales. `README.md` covers what the project is and how an app uses it. This file covers how to work on it.
+
+## Read first
+
+- `PROGRESS.md`: the plan and the log. The first unchecked `[ ]` step is where work goes on. Each component has its own plan section, with dated log lines under it.
+- `DECISIONS.md`: numbered decisions made for the user, and questions still open for the user. Add a new number for each decision. Do not renumber.
+- `Verification/icu4c-tests.md`: which ICU4C test files are ported and what is left.
+- `Verification/known-differences.md`: every known difference from ICU4C, with its reason.
+
+## Rules of the project
+
+- **Data size comes first.** Storage may be limited, not only memory. A feature that adds data must say how many bytes, and an app must get only what it calls.
+- **The bar is ICU4C 80 (CLDR 49).** Take expected values from ICU4C's output (the oracles below), never from memory or by hand. Port ICU4C's own tests. Where we differ, record it in `known-differences.md`.
+- **Never rewrite the user's design documents of 2026-10-19.** A change of design goes into a new document that says it extends the old one.
+- Commit locally after each finished step, and update `PROGRESS.md` in the same commit. Do not push or add a remote.
+
+## Layout
+
+| Path | What |
+|---|---|
+| `Sources/ICU4S` | core: locales, tables, region names, date formatting with the Gregorian-based calendars |
+| `Sources/ICU4SCalendars`, `ICU4SNumbers`, `ICU4SUnits`, `ICU4SDisplayNames`, `ICU4SLocaleNames`, `ICU4SConverters` | one SwiftPM product per feature. Public symbols stay in an app, so a feature that not every app needs is a product of its own. Internals are shared with `package` access. |
+| `Sources/CICU4SData` | the C declarations of the data symbols. `include/CICU4SData.h` is generated; do not edit it by hand. |
+| `Sources/ICU4SDataKit`, `icu4s-data` | the app-side tool in Swift: reads the pack and cuts it. Its output must be byte-identical to the Python build's. |
+| `Sources/icu4s-verify` | prints what the library gives, in the same line form as the C++ oracles |
+| `Sources/ICU4STestSupport` | test helpers: `LoadedData`, and the case runners shared by `icu4s-verify` and the tests |
+| `DataBuild/` | the Python data build: `build.py`, `tables.py` (format, keys, hashes), `cldr.py`, one `kind_*.py` per data kind |
+| `Data/full.pack` | all data (~14.5 MB), built from CLDR |
+| `Verification/` | lists of inputs, comparison scripts (`compare_lines.py`, `*_icu_data.py`), the C++ oracles in `oracle/`, and the scripts that take test cases out of ICU4C's test files |
+| `Tests/Golden/` | samples of ICU4C output, and cases taken from ICU4C's tests. `Scripts/verify-icu4c.sh` writes most of them. |
+| `work/` | not in git: CLDR (`work/cldr`), the verify run (`work/verify`), the example apps |
+| `experiments/02-icu4c-manifest/work/` | the ICU4C build used as oracle: `icu-full` (install) and `src/icu4c/source` (sources, data, tests) |
+
+## Commands
+
+```sh
+swift build
+swift test 2>&1 | sed 's/\x1b\[[0-9;]*m//g' | grep -E "error:|✘ Test.*(recorded)|Test run|Fatal|^↳   .* → "
+# Run Python as `python3 -I -B`: no user site packages, no .pyc files.
+python3 -I -B DataBuild/build.py pack --cldr work/cldr/common --out Data/full.pack                  # after a change in DataBuild
+python3 -I -B DataBuild/build.py header --pack Data/full.pack --out Sources/CICU4SData/include/CICU4SData.h
+python3 -I -B DataBuild/cut_reference.py              # Tests/Golden/cuts.json: the reference cuts that both tools must match
+Scripts/verify-icu4c.sh                               # the full comparison with ICU4C (~10 min). It writes Verification/results.txt and Tests/Golden
+Scripts/check-example.sh                              # the tool on example apps. It writes Verification/example.txt
+```
+
+For a quick check of one component, run its section of `verify-icu4c.sh` by hand. The pattern is: build the oracle with `c++ … -I$ICU/include -L$ICU/lib`, then run `icu4s-verify` and the oracle on the same input, then compare with `compare_lines.py`. Prefix the oracle run with `DYLD_LIBRARY_PATH=$ICU/lib`.
+
+## Working practices
+
+- **After a change to the pack**, regenerate the header and `cuts.json`. Then fix the tests that pin counts (kind lists in `DataSetTests`/`ManifestTests`, entry counts, golden line counts).
+- **When you regenerate a golden file**, also update the test that pins its line count (`same == N`).
+- **To add a data kind:** add it to `KIND_CODES` in `tables.py`, `build.py`, `Registry.swift` (kindCodes, keySizes, kindSymbols, manifestKinds), `DataSetTests`, `ManifestTests` and `cut_reference.py`. Add a comparison with ICU4C's own data files (see `Verification/*_icu_data.py`).
+- **CLDR's files are the vetting form, with `↑↑↑` marks.** ICU's data comes from the production form, so the rules for marks and inheritance must be found per kind by comparison with ICU4C's `.txt` data files.
+- **Never `git checkout` a file that has edits you want.** It has thrown away uncommitted work before.
+- **The shell is zsh, which does not split `$var` into words.** Wrap loops that need splitting in `bash -c '…'`.
+- **Make scripted edits with an exact-match assert** (`assert s.count(old) == 1`), so that an edit that matches nothing, or matches twice, fails loudly.
+- **Keep comments and documents in plain, simple English sentences**, as the existing files are written.
+
+## Commits
+
+End each commit message with the attribution line that the session gives.
