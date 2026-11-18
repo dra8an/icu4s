@@ -32,6 +32,75 @@ import ICU4STestSupport
     }
 }
 
+/// numbertest_range.cpp of ICU4C: the calls of assertFormatRange (Tests/Golden/numbertest-range-cases.tsv, taken out by
+/// Verification/numbertest_range_cases.py; the settings of each range formatter as a number skeleton).
+@Suite struct ICU4CNumberRangeTests {
+    func run(_ test: String, count: Int) throws {
+        let collapses: [String: ICURangeCollapse] = ["auto": .auto, "none": .none, "unit": .unit, "all": .all]
+        let fallbacks: [String: ICURangeIdentityFallback] = ["single": .singleValue, "approxOrSingle": .approximatelyOrSingleValue,
+                                                             "approx": .approximately, "range": .range]
+        var done = 0, wrong: [String] = []
+        for line in golden("numbertest-range-cases.tsv") {
+            let f = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
+            guard f[0] == test else { continue }
+            let formatter = try #require(numberFormatter(skeleton: f[3], locale: f[2]), "\(f[2]) \(f[3])")
+            let text = formatter.formatRange(Double(f[6])!, Double(f[7])!, collapse: collapses[f[4]]!, identityFallback: fallbacks[f[5]]!)
+            if text != f[8] { wrong.append("\(f[1]) \(f[2]) \(f[3]) \(f[6])–\(f[7]): \(text) | ICU4C \(f[8])") }
+            done += 1
+        }
+        #expect(wrong.isEmpty, "\(wrong.count) wrong: \(wrong.prefix(6))")
+        #expect(done == count)
+    }
+
+    @Test func testBasic() throws { try run("testBasic", count: 80) }
+    @Test func testCollapse() throws { try run("testCollapse", count: 200) }
+    @Test func testIdentity() throws { try run("testIdentity", count: 50) }
+    @Test func test21358_SignPosition() throws { try run("test21358_SignPosition", count: 20) }
+    @Test func test23110_PercentApproximately() throws { try run("test23110_PercentApproximately", count: 10) }
+
+    @Test func testNaNInfinity() throws {
+        let formatter = try #require(numberFormatter(skeleton: "", locale: "en"))
+        #expect(formatter.formatRange(-.infinity, 0) == "-\u{221E} \u{2013} 0")
+        #expect(formatter.formatRange(0, .infinity) == "0\u{2013}\u{221E}")
+        #expect(formatter.formatRange(-.infinity, .infinity) == "-\u{221E} \u{2013} \u{221E}")
+        #expect(formatter.formatRange(.nan, 0) == "NaN\u{2013}0")
+        #expect(formatter.formatRange(0, .nan) == "0\u{2013}NaN")
+        #expect(formatter.formatRange(.nan, .nan) == "~NaN")
+        #expect(formatter.formatRange(decimal: "1000", decimal: "Infinity") == "1,000\u{2013}\u{221E}")
+        #expect(formatter.formatRange(decimal: "-Infinity", decimal: "NaN") == "-\u{221E} \u{2013} NaN")
+    }
+
+    /// The numbering system of the skeleton gives the digits and the range pattern of that system (Thai has "-").
+    /// Not the 2 cases with 2 formatters: the library has one formatter for both numbers.
+    @Test func testCreateLNRFFromNumberingSystemInSkeleton() throws {
+        let cases = [("en", ".### rounding-mode-half-up", "1\u{2013}234"), ("th", ".### rounding-mode-half-up numbering-system/thai", "\u{E51}-\u{E52}\u{E53}\u{E54}"),
+                     ("en", ".### rounding-mode-half-up numbering-system/arab", "\u{661}\u{2013}\u{662}\u{663}\u{664}")]
+        for (locale, skeleton, expected) in cases {
+            #expect(try #require(numberFormatter(skeleton: skeleton, locale: locale)).formatRange(1, 234) == expected, "\(locale) \(skeleton)")
+        }
+    }
+
+    /// The text of the 2 ranges (not the field positions).
+    @Test func test21683_StateLeak() throws {
+        let formatter = try #require(numberFormatter(skeleton: "", locale: "en"))
+        #expect(formatter.formatRange(1, 2) == "1\u{2013}2")
+        #expect(formatter.formatRange(1, 1) == "~1")
+    }
+
+    /// The plural form of a range: Slovenian, a pound in its full name, each pair of the forms one, two, few, other.
+    @Test func testPlurals() throws {
+        let formatter = try #require(numberFormatter(skeleton: "currency/GBP unit-width-full-name precision-integer", locale: "sl"))
+        #expect(formatter.format(1) == "1 britanski funt" && formatter.format(2) == "2 britanska funta")
+        #expect(formatter.format(3) == "3 britanski funti" && formatter.format(5) == "5 britanskih funtov")
+        let names = [1: "britanski funti", 2: "britanska funta", 3: "britanski funti", 5: "britanskih funtov"]
+        let expected: [(Double, Double, Int)] = [(1, 1, 3), (1, 2, 2), (1, 3, 3), (1, 5, 5), (2, 1, 3), (2, 2, 2), (2, 3, 3), (2, 5, 5),
+                                                 (3, 1, 3), (3, 2, 2), (3, 3, 3), (3, 5, 5), (5, 1, 3), (5, 2, 2), (5, 3, 3), (5, 5, 5)]
+        for (first, second, form) in expected {
+            #expect(formatter.formatRange(first, second, identityFallback: .range) == "\(Int(first))\u{2013}\(Int(second)) \(names[form]!)", "\(first) \(second)")
+        }
+    }
+}
+
 @Suite struct ICU4CNumberPermutationTests {
     /// numbertest_permutation.cpp with testdata/numberpermutationtest.txt: each skeleton is 3 settings; for each, 3 locales
     /// and the numbers 0, 91827.3645 and -0.22222. Tests/Golden/numberpermutationtest.txt is the file of ICU4C.

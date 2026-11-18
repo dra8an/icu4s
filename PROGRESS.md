@@ -162,7 +162,7 @@ ICU4C: `numrange_impl.cpp` (NumberRangeFormatter: "3–5 kg", "~5 kg"), `pluralr
 
 - [x] N8a. Data: the range and "approximately" patterns of each numbering system (CLDR's miscPatterns) in the kind `numbers`; the plural ranges of each language (`supplemental/pluralRanges.xml`) in the kind `plurals`. Compared with ICU4C's locale files and `misc/pluralRanges.txt`.
 - [x] N8b. The formatter (`ICU4SNumbers`): a range of 2 numbers with the settings of a formatter, the collapse of units and currencies (auto, none, unit, all), what an equal or approximately equal pair gives (single value, approximately, range). Oracle: `unumrf` for skeletons × pairs of numbers × 960 identifiers.
-- [ ] N8c. ICU4C's tests: `numbertest_range.cpp`.
+- [x] N8c. ICU4C's tests: `numbertest_range.cpp`.
 
 ## Units (plan of 2026-11-17)
 
@@ -289,4 +289,5 @@ ICU4C's tests: `intltest/convtest.cpp` with `testdata/conversion.txt` (data-driv
 - 2026-11-18. U5 done (decision 78): `ICUMeasureUnit` (`Sources/ICU4SUnits/MeasureUnitValue.swift`) with ICU4C's operations on units; `measfmttest.cpp` TestCompoundUnitOperations, TestDimensionlessBehaviour, TestIdentifierDetails, TestPrefixes pass. Open in `measfmttest.cpp`: field positions only (and the TestCompatible… tests, not applicable).
 - 2026-11-18. N8a done: the pattern of a range in `numbers` (set 5, item 0; a system with none takes latn's, as root says) and the plural ranges in `plurals` (key 2, by language as ICU4C finds them; the alias records have their own language's); `Verification/number_ranges_icu_data.py` (in the `numbers` component): 1,058 range patterns and 960 locales' plural ranges, all the same as ICU4C.
 - 2026-11-18. N8b done (decision 79): `formatRange` in `ICU4SNumbers` on the pieces of a formatted number (`NumberPieces`); oracle `icu_ranges.cpp` (`unumrf`, doubles), mode `ranges`, lists `Verification/range-skeletons.txt` and `range-pairs.txt`; in `Scripts/verify-icu4c.sh numbers`: 12 skeletons × 4 collapses × 4 fallbacks × 10 pairs × 960 identifiers, 1,842,720 of 1,843,200 the same (sr-Cyrl-ME, known). Golden `ranges-icu4c.txt` (en, de, ar), `NumberRangeTests`. The test helper `numberFormatter(skeleton:locale:)` is in ICU4STestSupport now.
+- 2026-11-18. N8c done: `numbertest_range.cpp` ported (`ICU4CNumberRangeTests`, 9 tests, all pass; 360 cases taken out by `Verification/numbertest_range_cases.py`). Not done: 2 different formatters for the 2 numbers. N8 is done.
 

@@ -1,0 +1,360 @@
+testBasic	Basic	en-us		auto	approx	1	5	1–5
+testBasic	Basic	en-us		auto	approx	4.9999999	5.0000001	~5
+testBasic	Basic	en-us		auto	approx	5	5	~5
+testBasic	Basic	en-us		auto	approx	0	3	0–3
+testBasic	Basic	en-us		auto	approx	0	0	~0
+testBasic	Basic	en-us		auto	approx	3	3000	3–3,000
+testBasic	Basic	en-us		auto	approx	3000	5000	3,000–5,000
+testBasic	Basic	en-us		auto	approx	4999	5001	4,999–5,001
+testBasic	Basic	en-us		auto	approx	5000	5000	~5,000
+testBasic	Basic	en-us		auto	approx	5e3	5e6	5,000–5,000,000
+testBasic	Basic with units	en-us	measure-unit/length-meter	auto	approx	1	5	1–5 m
+testBasic	Basic with units	en-us	measure-unit/length-meter	auto	approx	4.9999999	5.0000001	~5 m
+testBasic	Basic with units	en-us	measure-unit/length-meter	auto	approx	5	5	~5 m
+testBasic	Basic with units	en-us	measure-unit/length-meter	auto	approx	0	3	0–3 m
+testBasic	Basic with units	en-us	measure-unit/length-meter	auto	approx	0	0	~0 m
+testBasic	Basic with units	en-us	measure-unit/length-meter	auto	approx	3	3000	3–3,000 m
+testBasic	Basic with units	en-us	measure-unit/length-meter	auto	approx	3000	5000	3,000–5,000 m
+testBasic	Basic with units	en-us	measure-unit/length-meter	auto	approx	4999	5001	4,999–5,001 m
+testBasic	Basic with units	en-us	measure-unit/length-meter	auto	approx	5000	5000	~5,000 m
+testBasic	Basic with units	en-us	measure-unit/length-meter	auto	approx	5e3	5e6	5,000–5,000,000 m
+testBasic	Basic long unit	en-us	measure-unit/length-meter unit-width-full-name	auto	approx	1	5	1–5 meters
+testBasic	Basic long unit	en-us	measure-unit/length-meter unit-width-full-name	auto	approx	4.9999999	5.0000001	~5 meters
+testBasic	Basic long unit	en-us	measure-unit/length-meter unit-width-full-name	auto	approx	5	5	~5 meters
+testBasic	Basic long unit	en-us	measure-unit/length-meter unit-width-full-name	auto	approx	0	3	0–3 meters
+testBasic	Basic long unit	en-us	measure-unit/length-meter unit-width-full-name	auto	approx	0	0	~0 meters
+testBasic	Basic long unit	en-us	measure-unit/length-meter unit-width-full-name	auto	approx	3	3000	3–3,000 meters
+testBasic	Basic long unit	en-us	measure-unit/length-meter unit-width-full-name	auto	approx	3000	5000	3,000–5,000 meters
+testBasic	Basic long unit	en-us	measure-unit/length-meter unit-width-full-name	auto	approx	4999	5001	4,999–5,001 meters
+testBasic	Basic long unit	en-us	measure-unit/length-meter unit-width-full-name	auto	approx	5000	5000	~5,000 meters
+testBasic	Basic long unit	en-us	measure-unit/length-meter unit-width-full-name	auto	approx	5e3	5e6	5,000–5,000,000 meters
+testBasic	Non-English locale and unit	fr-FR	measure-unit/temperature-fahrenheit unit-width-full-name	auto	approx	1	5	1–5 degrés Fahrenheit
+testBasic	Non-English locale and unit	fr-FR	measure-unit/temperature-fahrenheit unit-width-full-name	auto	approx	4.9999999	5.0000001	≃5 degrés Fahrenheit
+testBasic	Non-English locale and unit	fr-FR	measure-unit/temperature-fahrenheit unit-width-full-name	auto	approx	5	5	≃5 degrés Fahrenheit
+testBasic	Non-English locale and unit	fr-FR	measure-unit/temperature-fahrenheit unit-width-full-name	auto	approx	0	3	0–3 degrés Fahrenheit
+testBasic	Non-English locale and unit	fr-FR	measure-unit/temperature-fahrenheit unit-width-full-name	auto	approx	0	0	≃0 degré Fahrenheit
+testBasic	Non-English locale and unit	fr-FR	measure-unit/temperature-fahrenheit unit-width-full-name	auto	approx	3	3000	3–3 000 degrés Fahrenheit
+testBasic	Non-English locale and unit	fr-FR	measure-unit/temperature-fahrenheit unit-width-full-name	auto	approx	3000	5000	3 000–5 000 degrés Fahrenheit
+testBasic	Non-English locale and unit	fr-FR	measure-unit/temperature-fahrenheit unit-width-full-name	auto	approx	4999	5001	4 999–5 001 degrés Fahrenheit
+testBasic	Non-English locale and unit	fr-FR	measure-unit/temperature-fahrenheit unit-width-full-name	auto	approx	5000	5000	≃5 000 degrés Fahrenheit
+testBasic	Non-English locale and unit	fr-FR	measure-unit/temperature-fahrenheit unit-width-full-name	auto	approx	5e3	5e6	5 000–5 000 000 degrés Fahrenheit
+testBasic	Locale with custom range separator	ja		auto	approx	1	5	1～5
+testBasic	Locale with custom range separator	ja		auto	approx	4.9999999	5.0000001	約5
+testBasic	Locale with custom range separator	ja		auto	approx	5	5	約5
+testBasic	Locale with custom range separator	ja		auto	approx	0	3	0～3
+testBasic	Locale with custom range separator	ja		auto	approx	0	0	約0
+testBasic	Locale with custom range separator	ja		auto	approx	3	3000	3～3,000
+testBasic	Locale with custom range separator	ja		auto	approx	3000	5000	3,000～5,000
+testBasic	Locale with custom range separator	ja		auto	approx	4999	5001	4,999～5,001
+testBasic	Locale with custom range separator	ja		auto	approx	5000	5000	約5,000
+testBasic	Locale with custom range separator	ja		auto	approx	5e3	5e6	5,000～5,000,000
+testBasic	Locale that already has spaces around range separator	hr	measure-unit/temperature-kelvin	none	approx	1	5	1 K – 5 K
+testBasic	Locale that already has spaces around range separator	hr	measure-unit/temperature-kelvin	none	approx	4.9999999	5.0000001	~5 K
+testBasic	Locale that already has spaces around range separator	hr	measure-unit/temperature-kelvin	none	approx	5	5	~5 K
+testBasic	Locale that already has spaces around range separator	hr	measure-unit/temperature-kelvin	none	approx	0	3	0 K – 3 K
+testBasic	Locale that already has spaces around range separator	hr	measure-unit/temperature-kelvin	none	approx	0	0	~0 K
+testBasic	Locale that already has spaces around range separator	hr	measure-unit/temperature-kelvin	none	approx	3	3000	3 K – 3.000 K
+testBasic	Locale that already has spaces around range separator	hr	measure-unit/temperature-kelvin	none	approx	3000	5000	3.000 K – 5.000 K
+testBasic	Locale that already has spaces around range separator	hr	measure-unit/temperature-kelvin	none	approx	4999	5001	4.999 K – 5.001 K
+testBasic	Locale that already has spaces around range separator	hr	measure-unit/temperature-kelvin	none	approx	5000	5000	~5.000 K
+testBasic	Locale that already has spaces around range separator	hr	measure-unit/temperature-kelvin	none	approx	5e3	5e6	5.000 K – 5.000.000 K
+testBasic	Locale with custom numbering system and no plural ranges data	shn@numbers=beng		auto	approx	1	5	১–৫
+testBasic	Locale with custom numbering system and no plural ranges data	shn@numbers=beng		auto	approx	4.9999999	5.0000001	~৫
+testBasic	Locale with custom numbering system and no plural ranges data	shn@numbers=beng		auto	approx	5	5	~৫
+testBasic	Locale with custom numbering system and no plural ranges data	shn@numbers=beng		auto	approx	0	3	০–৩
+testBasic	Locale with custom numbering system and no plural ranges data	shn@numbers=beng		auto	approx	0	0	~০
+testBasic	Locale with custom numbering system and no plural ranges data	shn@numbers=beng		auto	approx	3	3000	৩–৩,০০০
+testBasic	Locale with custom numbering system and no plural ranges data	shn@numbers=beng		auto	approx	3000	5000	৩,০০০–৫,০০০
+testBasic	Locale with custom numbering system and no plural ranges data	shn@numbers=beng		auto	approx	4999	5001	৪,৯৯৯–৫,০০১
+testBasic	Locale with custom numbering system and no plural ranges data	shn@numbers=beng		auto	approx	5000	5000	~৫,০০০
+testBasic	Locale with custom numbering system and no plural ranges data	shn@numbers=beng		auto	approx	5e3	5e6	৫,০০০–৫,০০০,০০০
+testBasic	Portuguese currency	pt-PT	currency/PTE	auto	approx	1	5	1$00 - 5$00 ​
+testBasic	Portuguese currency	pt-PT	currency/PTE	auto	approx	4.9999999	5.0000001	~5$00 ​
+testBasic	Portuguese currency	pt-PT	currency/PTE	auto	approx	5	5	~5$00 ​
+testBasic	Portuguese currency	pt-PT	currency/PTE	auto	approx	0	3	0$00 - 3$00 ​
+testBasic	Portuguese currency	pt-PT	currency/PTE	auto	approx	0	0	~0$00 ​
+testBasic	Portuguese currency	pt-PT	currency/PTE	auto	approx	3	3000	3$00 - 3000$00 ​
+testBasic	Portuguese currency	pt-PT	currency/PTE	auto	approx	3000	5000	3000$00 - 5000$00 ​
+testBasic	Portuguese currency	pt-PT	currency/PTE	auto	approx	4999	5001	4999$00 - 5001$00 ​
+testBasic	Portuguese currency	pt-PT	currency/PTE	auto	approx	5000	5000	~5000$00 ​
+testBasic	Portuguese currency	pt-PT	currency/PTE	auto	approx	5e3	5e6	5000$00 - 5,000,000$00 ​
+testCollapse	Default collapse on currency (default rounding)	en-us	currency/USD	auto	approx	1	5	$1.00 – $5.00
+testCollapse	Default collapse on currency (default rounding)	en-us	currency/USD	auto	approx	4.9999999	5.0000001	~$5.00
+testCollapse	Default collapse on currency (default rounding)	en-us	currency/USD	auto	approx	5	5	~$5.00
+testCollapse	Default collapse on currency (default rounding)	en-us	currency/USD	auto	approx	0	3	$0.00 – $3.00
+testCollapse	Default collapse on currency (default rounding)	en-us	currency/USD	auto	approx	0	0	~$0.00
+testCollapse	Default collapse on currency (default rounding)	en-us	currency/USD	auto	approx	3	3000	$3.00 – $3,000.00
+testCollapse	Default collapse on currency (default rounding)	en-us	currency/USD	auto	approx	3000	5000	$3,000.00 – $5,000.00
+testCollapse	Default collapse on currency (default rounding)	en-us	currency/USD	auto	approx	4999	5001	$4,999.00 – $5,001.00
+testCollapse	Default collapse on currency (default rounding)	en-us	currency/USD	auto	approx	5000	5000	~$5,000.00
+testCollapse	Default collapse on currency (default rounding)	en-us	currency/USD	auto	approx	5e3	5e6	$5,000.00 – $5,000,000.00
+testCollapse	Default collapse on currency	en-us	currency/USD precision-integer	auto	approx	1	5	$1 – $5
+testCollapse	Default collapse on currency	en-us	currency/USD precision-integer	auto	approx	4.9999999	5.0000001	~$5
+testCollapse	Default collapse on currency	en-us	currency/USD precision-integer	auto	approx	5	5	~$5
+testCollapse	Default collapse on currency	en-us	currency/USD precision-integer	auto	approx	0	3	$0 – $3
+testCollapse	Default collapse on currency	en-us	currency/USD precision-integer	auto	approx	0	0	~$0
+testCollapse	Default collapse on currency	en-us	currency/USD precision-integer	auto	approx	3	3000	$3 – $3,000
+testCollapse	Default collapse on currency	en-us	currency/USD precision-integer	auto	approx	3000	5000	$3,000 – $5,000
+testCollapse	Default collapse on currency	en-us	currency/USD precision-integer	auto	approx	4999	5001	$4,999 – $5,001
+testCollapse	Default collapse on currency	en-us	currency/USD precision-integer	auto	approx	5000	5000	~$5,000
+testCollapse	Default collapse on currency	en-us	currency/USD precision-integer	auto	approx	5e3	5e6	$5,000 – $5,000,000
+testCollapse	No collapse on currency	en-us	currency/USD precision-integer	none	approx	1	5	$1 – $5
+testCollapse	No collapse on currency	en-us	currency/USD precision-integer	none	approx	4.9999999	5.0000001	~$5
+testCollapse	No collapse on currency	en-us	currency/USD precision-integer	none	approx	5	5	~$5
+testCollapse	No collapse on currency	en-us	currency/USD precision-integer	none	approx	0	3	$0 – $3
+testCollapse	No collapse on currency	en-us	currency/USD precision-integer	none	approx	0	0	~$0
+testCollapse	No collapse on currency	en-us	currency/USD precision-integer	none	approx	3	3000	$3 – $3,000
+testCollapse	No collapse on currency	en-us	currency/USD precision-integer	none	approx	3000	5000	$3,000 – $5,000
+testCollapse	No collapse on currency	en-us	currency/USD precision-integer	none	approx	4999	5001	$4,999 – $5,001
+testCollapse	No collapse on currency	en-us	currency/USD precision-integer	none	approx	5000	5000	~$5,000
+testCollapse	No collapse on currency	en-us	currency/USD precision-integer	none	approx	5e3	5e6	$5,000 – $5,000,000
+testCollapse	Unit collapse on currency	en-us	currency/USD precision-integer	unit	approx	1	5	$1–5
+testCollapse	Unit collapse on currency	en-us	currency/USD precision-integer	unit	approx	4.9999999	5.0000001	~$5
+testCollapse	Unit collapse on currency	en-us	currency/USD precision-integer	unit	approx	5	5	~$5
+testCollapse	Unit collapse on currency	en-us	currency/USD precision-integer	unit	approx	0	3	$0–3
+testCollapse	Unit collapse on currency	en-us	currency/USD precision-integer	unit	approx	0	0	~$0
+testCollapse	Unit collapse on currency	en-us	currency/USD precision-integer	unit	approx	3	3000	$3–3,000
+testCollapse	Unit collapse on currency	en-us	currency/USD precision-integer	unit	approx	3000	5000	$3,000–5,000
+testCollapse	Unit collapse on currency	en-us	currency/USD precision-integer	unit	approx	4999	5001	$4,999–5,001
+testCollapse	Unit collapse on currency	en-us	currency/USD precision-integer	unit	approx	5000	5000	~$5,000
+testCollapse	Unit collapse on currency	en-us	currency/USD precision-integer	unit	approx	5e3	5e6	$5,000–5,000,000
+testCollapse	All collapse on currency	en-us	currency/USD precision-integer	all	approx	1	5	$1–5
+testCollapse	All collapse on currency	en-us	currency/USD precision-integer	all	approx	4.9999999	5.0000001	~$5
+testCollapse	All collapse on currency	en-us	currency/USD precision-integer	all	approx	5	5	~$5
+testCollapse	All collapse on currency	en-us	currency/USD precision-integer	all	approx	0	3	$0–3
+testCollapse	All collapse on currency	en-us	currency/USD precision-integer	all	approx	0	0	~$0
+testCollapse	All collapse on currency	en-us	currency/USD precision-integer	all	approx	3	3000	$3–3,000
+testCollapse	All collapse on currency	en-us	currency/USD precision-integer	all	approx	3000	5000	$3,000–5,000
+testCollapse	All collapse on currency	en-us	currency/USD precision-integer	all	approx	4999	5001	$4,999–5,001
+testCollapse	All collapse on currency	en-us	currency/USD precision-integer	all	approx	5000	5000	~$5,000
+testCollapse	All collapse on currency	en-us	currency/USD precision-integer	all	approx	5e3	5e6	$5,000–5,000,000
+testCollapse	Default collapse on currency ISO code	en-us	currency/GBP unit-width-iso-code precision-integer	auto	approx	1	5	GBP 1–5
+testCollapse	Default collapse on currency ISO code	en-us	currency/GBP unit-width-iso-code precision-integer	auto	approx	4.9999999	5.0000001	~GBP 5
+testCollapse	Default collapse on currency ISO code	en-us	currency/GBP unit-width-iso-code precision-integer	auto	approx	5	5	~GBP 5
+testCollapse	Default collapse on currency ISO code	en-us	currency/GBP unit-width-iso-code precision-integer	auto	approx	0	3	GBP 0–3
+testCollapse	Default collapse on currency ISO code	en-us	currency/GBP unit-width-iso-code precision-integer	auto	approx	0	0	~GBP 0
+testCollapse	Default collapse on currency ISO code	en-us	currency/GBP unit-width-iso-code precision-integer	auto	approx	3	3000	GBP 3–3,000
+testCollapse	Default collapse on currency ISO code	en-us	currency/GBP unit-width-iso-code precision-integer	auto	approx	3000	5000	GBP 3,000–5,000
+testCollapse	Default collapse on currency ISO code	en-us	currency/GBP unit-width-iso-code precision-integer	auto	approx	4999	5001	GBP 4,999–5,001
+testCollapse	Default collapse on currency ISO code	en-us	currency/GBP unit-width-iso-code precision-integer	auto	approx	5000	5000	~GBP 5,000
+testCollapse	Default collapse on currency ISO code	en-us	currency/GBP unit-width-iso-code precision-integer	auto	approx	5e3	5e6	GBP 5,000–5,000,000
+testCollapse	No collapse on currency ISO code	en-us	currency/GBP unit-width-iso-code precision-integer	none	approx	1	5	GBP 1 – GBP 5
+testCollapse	No collapse on currency ISO code	en-us	currency/GBP unit-width-iso-code precision-integer	none	approx	4.9999999	5.0000001	~GBP 5
+testCollapse	No collapse on currency ISO code	en-us	currency/GBP unit-width-iso-code precision-integer	none	approx	5	5	~GBP 5
+testCollapse	No collapse on currency ISO code	en-us	currency/GBP unit-width-iso-code precision-integer	none	approx	0	3	GBP 0 – GBP 3
+testCollapse	No collapse on currency ISO code	en-us	currency/GBP unit-width-iso-code precision-integer	none	approx	0	0	~GBP 0
+testCollapse	No collapse on currency ISO code	en-us	currency/GBP unit-width-iso-code precision-integer	none	approx	3	3000	GBP 3 – GBP 3,000
+testCollapse	No collapse on currency ISO code	en-us	currency/GBP unit-width-iso-code precision-integer	none	approx	3000	5000	GBP 3,000 – GBP 5,000
+testCollapse	No collapse on currency ISO code	en-us	currency/GBP unit-width-iso-code precision-integer	none	approx	4999	5001	GBP 4,999 – GBP 5,001
+testCollapse	No collapse on currency ISO code	en-us	currency/GBP unit-width-iso-code precision-integer	none	approx	5000	5000	~GBP 5,000
+testCollapse	No collapse on currency ISO code	en-us	currency/GBP unit-width-iso-code precision-integer	none	approx	5e3	5e6	GBP 5,000 – GBP 5,000,000
+testCollapse	Unit collapse on currency ISO code	en-us	currency/GBP unit-width-iso-code precision-integer	unit	approx	1	5	GBP 1–5
+testCollapse	Unit collapse on currency ISO code	en-us	currency/GBP unit-width-iso-code precision-integer	unit	approx	4.9999999	5.0000001	~GBP 5
+testCollapse	Unit collapse on currency ISO code	en-us	currency/GBP unit-width-iso-code precision-integer	unit	approx	5	5	~GBP 5
+testCollapse	Unit collapse on currency ISO code	en-us	currency/GBP unit-width-iso-code precision-integer	unit	approx	0	3	GBP 0–3
+testCollapse	Unit collapse on currency ISO code	en-us	currency/GBP unit-width-iso-code precision-integer	unit	approx	0	0	~GBP 0
+testCollapse	Unit collapse on currency ISO code	en-us	currency/GBP unit-width-iso-code precision-integer	unit	approx	3	3000	GBP 3–3,000
+testCollapse	Unit collapse on currency ISO code	en-us	currency/GBP unit-width-iso-code precision-integer	unit	approx	3000	5000	GBP 3,000–5,000
+testCollapse	Unit collapse on currency ISO code	en-us	currency/GBP unit-width-iso-code precision-integer	unit	approx	4999	5001	GBP 4,999–5,001
+testCollapse	Unit collapse on currency ISO code	en-us	currency/GBP unit-width-iso-code precision-integer	unit	approx	5000	5000	~GBP 5,000
+testCollapse	Unit collapse on currency ISO code	en-us	currency/GBP unit-width-iso-code precision-integer	unit	approx	5e3	5e6	GBP 5,000–5,000,000
+testCollapse	All collapse on currency ISO code	en-us	currency/GBP unit-width-iso-code precision-integer	all	approx	1	5	GBP 1–5
+testCollapse	All collapse on currency ISO code	en-us	currency/GBP unit-width-iso-code precision-integer	all	approx	4.9999999	5.0000001	~GBP 5
+testCollapse	All collapse on currency ISO code	en-us	currency/GBP unit-width-iso-code precision-integer	all	approx	5	5	~GBP 5
+testCollapse	All collapse on currency ISO code	en-us	currency/GBP unit-width-iso-code precision-integer	all	approx	0	3	GBP 0–3
+testCollapse	All collapse on currency ISO code	en-us	currency/GBP unit-width-iso-code precision-integer	all	approx	0	0	~GBP 0
+testCollapse	All collapse on currency ISO code	en-us	currency/GBP unit-width-iso-code precision-integer	all	approx	3	3000	GBP 3–3,000
+testCollapse	All collapse on currency ISO code	en-us	currency/GBP unit-width-iso-code precision-integer	all	approx	3000	5000	GBP 3,000–5,000
+testCollapse	All collapse on currency ISO code	en-us	currency/GBP unit-width-iso-code precision-integer	all	approx	4999	5001	GBP 4,999–5,001
+testCollapse	All collapse on currency ISO code	en-us	currency/GBP unit-width-iso-code precision-integer	all	approx	5000	5000	~GBP 5,000
+testCollapse	All collapse on currency ISO code	en-us	currency/GBP unit-width-iso-code precision-integer	all	approx	5e3	5e6	GBP 5,000–5,000,000
+testCollapse	No collapse on measurement unit	en-us	measure-unit/length-meter	none	approx	1	5	1 m – 5 m
+testCollapse	No collapse on measurement unit	en-us	measure-unit/length-meter	none	approx	4.9999999	5.0000001	~5 m
+testCollapse	No collapse on measurement unit	en-us	measure-unit/length-meter	none	approx	5	5	~5 m
+testCollapse	No collapse on measurement unit	en-us	measure-unit/length-meter	none	approx	0	3	0 m – 3 m
+testCollapse	No collapse on measurement unit	en-us	measure-unit/length-meter	none	approx	0	0	~0 m
+testCollapse	No collapse on measurement unit	en-us	measure-unit/length-meter	none	approx	3	3000	3 m – 3,000 m
+testCollapse	No collapse on measurement unit	en-us	measure-unit/length-meter	none	approx	3000	5000	3,000 m – 5,000 m
+testCollapse	No collapse on measurement unit	en-us	measure-unit/length-meter	none	approx	4999	5001	4,999 m – 5,001 m
+testCollapse	No collapse on measurement unit	en-us	measure-unit/length-meter	none	approx	5000	5000	~5,000 m
+testCollapse	No collapse on measurement unit	en-us	measure-unit/length-meter	none	approx	5e3	5e6	5,000 m – 5,000,000 m
+testCollapse	Unit collapse on measurement unit	en-us	measure-unit/length-meter	unit	approx	1	5	1–5 m
+testCollapse	Unit collapse on measurement unit	en-us	measure-unit/length-meter	unit	approx	4.9999999	5.0000001	~5 m
+testCollapse	Unit collapse on measurement unit	en-us	measure-unit/length-meter	unit	approx	5	5	~5 m
+testCollapse	Unit collapse on measurement unit	en-us	measure-unit/length-meter	unit	approx	0	3	0–3 m
+testCollapse	Unit collapse on measurement unit	en-us	measure-unit/length-meter	unit	approx	0	0	~0 m
+testCollapse	Unit collapse on measurement unit	en-us	measure-unit/length-meter	unit	approx	3	3000	3–3,000 m
+testCollapse	Unit collapse on measurement unit	en-us	measure-unit/length-meter	unit	approx	3000	5000	3,000–5,000 m
+testCollapse	Unit collapse on measurement unit	en-us	measure-unit/length-meter	unit	approx	4999	5001	4,999–5,001 m
+testCollapse	Unit collapse on measurement unit	en-us	measure-unit/length-meter	unit	approx	5000	5000	~5,000 m
+testCollapse	Unit collapse on measurement unit	en-us	measure-unit/length-meter	unit	approx	5e3	5e6	5,000–5,000,000 m
+testCollapse	All collapse on measurement unit	en-us	measure-unit/length-meter	all	approx	1	5	1–5 m
+testCollapse	All collapse on measurement unit	en-us	measure-unit/length-meter	all	approx	4.9999999	5.0000001	~5 m
+testCollapse	All collapse on measurement unit	en-us	measure-unit/length-meter	all	approx	5	5	~5 m
+testCollapse	All collapse on measurement unit	en-us	measure-unit/length-meter	all	approx	0	3	0–3 m
+testCollapse	All collapse on measurement unit	en-us	measure-unit/length-meter	all	approx	0	0	~0 m
+testCollapse	All collapse on measurement unit	en-us	measure-unit/length-meter	all	approx	3	3000	3–3,000 m
+testCollapse	All collapse on measurement unit	en-us	measure-unit/length-meter	all	approx	3000	5000	3,000–5,000 m
+testCollapse	All collapse on measurement unit	en-us	measure-unit/length-meter	all	approx	4999	5001	4,999–5,001 m
+testCollapse	All collapse on measurement unit	en-us	measure-unit/length-meter	all	approx	5000	5000	~5,000 m
+testCollapse	All collapse on measurement unit	en-us	measure-unit/length-meter	all	approx	5e3	5e6	5,000–5,000,000 m
+testCollapse	Default collapse, long-form compact notation	de-CH	compact-long	auto	approx	1	5	1–5
+testCollapse	Default collapse, long-form compact notation	de-CH	compact-long	auto	approx	4.9999999	5.0000001	≈5
+testCollapse	Default collapse, long-form compact notation	de-CH	compact-long	auto	approx	5	5	≈5
+testCollapse	Default collapse, long-form compact notation	de-CH	compact-long	auto	approx	0	3	0–3
+testCollapse	Default collapse, long-form compact notation	de-CH	compact-long	auto	approx	0	0	≈0
+testCollapse	Default collapse, long-form compact notation	de-CH	compact-long	auto	approx	3	3000	3–3 Tausend
+testCollapse	Default collapse, long-form compact notation	de-CH	compact-long	auto	approx	3000	5000	3–5 Tausend
+testCollapse	Default collapse, long-form compact notation	de-CH	compact-long	auto	approx	4999	5001	≈5 Tausend
+testCollapse	Default collapse, long-form compact notation	de-CH	compact-long	auto	approx	5000	5000	≈5 Tausend
+testCollapse	Default collapse, long-form compact notation	de-CH	compact-long	auto	approx	5e3	5e6	5 Tausend – 5 Millionen
+testCollapse	Unit collapse, long-form compact notation	de-CH	compact-long	unit	approx	1	5	1–5
+testCollapse	Unit collapse, long-form compact notation	de-CH	compact-long	unit	approx	4.9999999	5.0000001	≈5
+testCollapse	Unit collapse, long-form compact notation	de-CH	compact-long	unit	approx	5	5	≈5
+testCollapse	Unit collapse, long-form compact notation	de-CH	compact-long	unit	approx	0	3	0–3
+testCollapse	Unit collapse, long-form compact notation	de-CH	compact-long	unit	approx	0	0	≈0
+testCollapse	Unit collapse, long-form compact notation	de-CH	compact-long	unit	approx	3	3000	3–3 Tausend
+testCollapse	Unit collapse, long-form compact notation	de-CH	compact-long	unit	approx	3000	5000	3 Tausend – 5 Tausend
+testCollapse	Unit collapse, long-form compact notation	de-CH	compact-long	unit	approx	4999	5001	≈5 Tausend
+testCollapse	Unit collapse, long-form compact notation	de-CH	compact-long	unit	approx	5000	5000	≈5 Tausend
+testCollapse	Unit collapse, long-form compact notation	de-CH	compact-long	unit	approx	5e3	5e6	5 Tausend – 5 Millionen
+testCollapse	Default collapse on measurement unit with compact-short notation	en-us	measure-unit/length-meter compact-short	auto	approx	1	5	1–5 m
+testCollapse	Default collapse on measurement unit with compact-short notation	en-us	measure-unit/length-meter compact-short	auto	approx	4.9999999	5.0000001	~5 m
+testCollapse	Default collapse on measurement unit with compact-short notation	en-us	measure-unit/length-meter compact-short	auto	approx	5	5	~5 m
+testCollapse	Default collapse on measurement unit with compact-short notation	en-us	measure-unit/length-meter compact-short	auto	approx	0	3	0–3 m
+testCollapse	Default collapse on measurement unit with compact-short notation	en-us	measure-unit/length-meter compact-short	auto	approx	0	0	~0 m
+testCollapse	Default collapse on measurement unit with compact-short notation	en-us	measure-unit/length-meter compact-short	auto	approx	3	3000	3–3K m
+testCollapse	Default collapse on measurement unit with compact-short notation	en-us	measure-unit/length-meter compact-short	auto	approx	3000	5000	3K – 5K m
+testCollapse	Default collapse on measurement unit with compact-short notation	en-us	measure-unit/length-meter compact-short	auto	approx	4999	5001	~5K m
+testCollapse	Default collapse on measurement unit with compact-short notation	en-us	measure-unit/length-meter compact-short	auto	approx	5000	5000	~5K m
+testCollapse	Default collapse on measurement unit with compact-short notation	en-us	measure-unit/length-meter compact-short	auto	approx	5e3	5e6	5K – 5M m
+testCollapse	No collapse on measurement unit with compact-short notation	en-us	measure-unit/length-meter compact-short	none	approx	1	5	1 m – 5 m
+testCollapse	No collapse on measurement unit with compact-short notation	en-us	measure-unit/length-meter compact-short	none	approx	4.9999999	5.0000001	~5 m
+testCollapse	No collapse on measurement unit with compact-short notation	en-us	measure-unit/length-meter compact-short	none	approx	5	5	~5 m
+testCollapse	No collapse on measurement unit with compact-short notation	en-us	measure-unit/length-meter compact-short	none	approx	0	3	0 m – 3 m
+testCollapse	No collapse on measurement unit with compact-short notation	en-us	measure-unit/length-meter compact-short	none	approx	0	0	~0 m
+testCollapse	No collapse on measurement unit with compact-short notation	en-us	measure-unit/length-meter compact-short	none	approx	3	3000	3 m – 3K m
+testCollapse	No collapse on measurement unit with compact-short notation	en-us	measure-unit/length-meter compact-short	none	approx	3000	5000	3K m – 5K m
+testCollapse	No collapse on measurement unit with compact-short notation	en-us	measure-unit/length-meter compact-short	none	approx	4999	5001	~5K m
+testCollapse	No collapse on measurement unit with compact-short notation	en-us	measure-unit/length-meter compact-short	none	approx	5000	5000	~5K m
+testCollapse	No collapse on measurement unit with compact-short notation	en-us	measure-unit/length-meter compact-short	none	approx	5e3	5e6	5K m – 5M m
+testCollapse	Unit collapse on measurement unit with compact-short notation	en-us	measure-unit/length-meter compact-short	unit	approx	1	5	1–5 m
+testCollapse	Unit collapse on measurement unit with compact-short notation	en-us	measure-unit/length-meter compact-short	unit	approx	4.9999999	5.0000001	~5 m
+testCollapse	Unit collapse on measurement unit with compact-short notation	en-us	measure-unit/length-meter compact-short	unit	approx	5	5	~5 m
+testCollapse	Unit collapse on measurement unit with compact-short notation	en-us	measure-unit/length-meter compact-short	unit	approx	0	3	0–3 m
+testCollapse	Unit collapse on measurement unit with compact-short notation	en-us	measure-unit/length-meter compact-short	unit	approx	0	0	~0 m
+testCollapse	Unit collapse on measurement unit with compact-short notation	en-us	measure-unit/length-meter compact-short	unit	approx	3	3000	3–3K m
+testCollapse	Unit collapse on measurement unit with compact-short notation	en-us	measure-unit/length-meter compact-short	unit	approx	3000	5000	3K – 5K m
+testCollapse	Unit collapse on measurement unit with compact-short notation	en-us	measure-unit/length-meter compact-short	unit	approx	4999	5001	~5K m
+testCollapse	Unit collapse on measurement unit with compact-short notation	en-us	measure-unit/length-meter compact-short	unit	approx	5000	5000	~5K m
+testCollapse	Unit collapse on measurement unit with compact-short notation	en-us	measure-unit/length-meter compact-short	unit	approx	5e3	5e6	5K – 5M m
+testCollapse	All collapse on measurement unit with compact-short notation	en-us	measure-unit/length-meter compact-short	all	approx	1	5	1–5 m
+testCollapse	All collapse on measurement unit with compact-short notation	en-us	measure-unit/length-meter compact-short	all	approx	4.9999999	5.0000001	~5 m
+testCollapse	All collapse on measurement unit with compact-short notation	en-us	measure-unit/length-meter compact-short	all	approx	5	5	~5 m
+testCollapse	All collapse on measurement unit with compact-short notation	en-us	measure-unit/length-meter compact-short	all	approx	0	3	0–3 m
+testCollapse	All collapse on measurement unit with compact-short notation	en-us	measure-unit/length-meter compact-short	all	approx	0	0	~0 m
+testCollapse	All collapse on measurement unit with compact-short notation	en-us	measure-unit/length-meter compact-short	all	approx	3	3000	3–3K m
+testCollapse	All collapse on measurement unit with compact-short notation	en-us	measure-unit/length-meter compact-short	all	approx	3000	5000	3–5K m
+testCollapse	All collapse on measurement unit with compact-short notation	en-us	measure-unit/length-meter compact-short	all	approx	4999	5001	~5K m
+testCollapse	All collapse on measurement unit with compact-short notation	en-us	measure-unit/length-meter compact-short	all	approx	5000	5000	~5K m
+testCollapse	All collapse on measurement unit with compact-short notation	en-us	measure-unit/length-meter compact-short	all	approx	5e3	5e6	5K – 5M m
+testCollapse	No collapse on scientific notation	en-us	scientific	none	approx	1	5	1E0 – 5E0
+testCollapse	No collapse on scientific notation	en-us	scientific	none	approx	4.9999999	5.0000001	~5E0
+testCollapse	No collapse on scientific notation	en-us	scientific	none	approx	5	5	~5E0
+testCollapse	No collapse on scientific notation	en-us	scientific	none	approx	0	3	0E0 – 3E0
+testCollapse	No collapse on scientific notation	en-us	scientific	none	approx	0	0	~0E0
+testCollapse	No collapse on scientific notation	en-us	scientific	none	approx	3	3000	3E0 – 3E3
+testCollapse	No collapse on scientific notation	en-us	scientific	none	approx	3000	5000	3E3 – 5E3
+testCollapse	No collapse on scientific notation	en-us	scientific	none	approx	4999	5001	4.999E3 – 5.001E3
+testCollapse	No collapse on scientific notation	en-us	scientific	none	approx	5000	5000	~5E3
+testCollapse	No collapse on scientific notation	en-us	scientific	none	approx	5e3	5e6	5E3 – 5E6
+testCollapse	All collapse on scientific notation	en-us	scientific	all	approx	1	5	1–5E0
+testCollapse	All collapse on scientific notation	en-us	scientific	all	approx	4.9999999	5.0000001	~5E0
+testCollapse	All collapse on scientific notation	en-us	scientific	all	approx	5	5	~5E0
+testCollapse	All collapse on scientific notation	en-us	scientific	all	approx	0	3	0–3E0
+testCollapse	All collapse on scientific notation	en-us	scientific	all	approx	0	0	~0E0
+testCollapse	All collapse on scientific notation	en-us	scientific	all	approx	3	3000	3E0 – 3E3
+testCollapse	All collapse on scientific notation	en-us	scientific	all	approx	3000	5000	3–5E3
+testCollapse	All collapse on scientific notation	en-us	scientific	all	approx	4999	5001	4.999–5.001E3
+testCollapse	All collapse on scientific notation	en-us	scientific	all	approx	5000	5000	~5E3
+testCollapse	All collapse on scientific notation	en-us	scientific	all	approx	5e3	5e6	5E3 – 5E6
+testIdentity	Identity fallback Range	en-us		auto	range	1	5	1–5
+testIdentity	Identity fallback Range	en-us		auto	range	4.9999999	5.0000001	5–5
+testIdentity	Identity fallback Range	en-us		auto	range	5	5	5–5
+testIdentity	Identity fallback Range	en-us		auto	range	0	3	0–3
+testIdentity	Identity fallback Range	en-us		auto	range	0	0	0–0
+testIdentity	Identity fallback Range	en-us		auto	range	3	3000	3–3,000
+testIdentity	Identity fallback Range	en-us		auto	range	3000	5000	3,000–5,000
+testIdentity	Identity fallback Range	en-us		auto	range	4999	5001	4,999–5,001
+testIdentity	Identity fallback Range	en-us		auto	range	5000	5000	5,000–5,000
+testIdentity	Identity fallback Range	en-us		auto	range	5e3	5e6	5,000–5,000,000
+testIdentity	Identity fallback Approximately or Single Value	en-us		auto	approxOrSingle	1	5	1–5
+testIdentity	Identity fallback Approximately or Single Value	en-us		auto	approxOrSingle	4.9999999	5.0000001	~5
+testIdentity	Identity fallback Approximately or Single Value	en-us		auto	approxOrSingle	5	5	5
+testIdentity	Identity fallback Approximately or Single Value	en-us		auto	approxOrSingle	0	3	0–3
+testIdentity	Identity fallback Approximately or Single Value	en-us		auto	approxOrSingle	0	0	0
+testIdentity	Identity fallback Approximately or Single Value	en-us		auto	approxOrSingle	3	3000	3–3,000
+testIdentity	Identity fallback Approximately or Single Value	en-us		auto	approxOrSingle	3000	5000	3,000–5,000
+testIdentity	Identity fallback Approximately or Single Value	en-us		auto	approxOrSingle	4999	5001	4,999–5,001
+testIdentity	Identity fallback Approximately or Single Value	en-us		auto	approxOrSingle	5000	5000	5,000
+testIdentity	Identity fallback Approximately or Single Value	en-us		auto	approxOrSingle	5e3	5e6	5,000–5,000,000
+testIdentity	Identity fallback Single Value	en-us		auto	single	1	5	1–5
+testIdentity	Identity fallback Single Value	en-us		auto	single	4.9999999	5.0000001	5
+testIdentity	Identity fallback Single Value	en-us		auto	single	5	5	5
+testIdentity	Identity fallback Single Value	en-us		auto	single	0	3	0–3
+testIdentity	Identity fallback Single Value	en-us		auto	single	0	0	0
+testIdentity	Identity fallback Single Value	en-us		auto	single	3	3000	3–3,000
+testIdentity	Identity fallback Single Value	en-us		auto	single	3000	5000	3,000–5,000
+testIdentity	Identity fallback Single Value	en-us		auto	single	4999	5001	4,999–5,001
+testIdentity	Identity fallback Single Value	en-us		auto	single	5000	5000	5,000
+testIdentity	Identity fallback Single Value	en-us		auto	single	5e3	5e6	5,000–5,000,000
+testIdentity	Identity fallback Approximately or Single Value with compact notation	en-us	compact-short	auto	approxOrSingle	1	5	1–5
+testIdentity	Identity fallback Approximately or Single Value with compact notation	en-us	compact-short	auto	approxOrSingle	4.9999999	5.0000001	~5
+testIdentity	Identity fallback Approximately or Single Value with compact notation	en-us	compact-short	auto	approxOrSingle	5	5	5
+testIdentity	Identity fallback Approximately or Single Value with compact notation	en-us	compact-short	auto	approxOrSingle	0	3	0–3
+testIdentity	Identity fallback Approximately or Single Value with compact notation	en-us	compact-short	auto	approxOrSingle	0	0	0
+testIdentity	Identity fallback Approximately or Single Value with compact notation	en-us	compact-short	auto	approxOrSingle	3	3000	3–3K
+testIdentity	Identity fallback Approximately or Single Value with compact notation	en-us	compact-short	auto	approxOrSingle	3000	5000	3K – 5K
+testIdentity	Identity fallback Approximately or Single Value with compact notation	en-us	compact-short	auto	approxOrSingle	4999	5001	~5K
+testIdentity	Identity fallback Approximately or Single Value with compact notation	en-us	compact-short	auto	approxOrSingle	5000	5000	5K
+testIdentity	Identity fallback Approximately or Single Value with compact notation	en-us	compact-short	auto	approxOrSingle	5e3	5e6	5K – 5M
+testIdentity	Approximately in middle of unit string	zh-Hant	measure-unit/temperature-fahrenheit unit-width-full-name	auto	approx	1	5	華氏 1-5 度
+testIdentity	Approximately in middle of unit string	zh-Hant	measure-unit/temperature-fahrenheit unit-width-full-name	auto	approx	4.9999999	5.0000001	華氏 ~5 度
+testIdentity	Approximately in middle of unit string	zh-Hant	measure-unit/temperature-fahrenheit unit-width-full-name	auto	approx	5	5	華氏 ~5 度
+testIdentity	Approximately in middle of unit string	zh-Hant	measure-unit/temperature-fahrenheit unit-width-full-name	auto	approx	0	3	華氏 0-3 度
+testIdentity	Approximately in middle of unit string	zh-Hant	measure-unit/temperature-fahrenheit unit-width-full-name	auto	approx	0	0	華氏 ~0 度
+testIdentity	Approximately in middle of unit string	zh-Hant	measure-unit/temperature-fahrenheit unit-width-full-name	auto	approx	3	3000	華氏 3-3,000 度
+testIdentity	Approximately in middle of unit string	zh-Hant	measure-unit/temperature-fahrenheit unit-width-full-name	auto	approx	3000	5000	華氏 3,000-5,000 度
+testIdentity	Approximately in middle of unit string	zh-Hant	measure-unit/temperature-fahrenheit unit-width-full-name	auto	approx	4999	5001	華氏 4,999-5,001 度
+testIdentity	Approximately in middle of unit string	zh-Hant	measure-unit/temperature-fahrenheit unit-width-full-name	auto	approx	5000	5000	華氏 ~5,000 度
+testIdentity	Approximately in middle of unit string	zh-Hant	measure-unit/temperature-fahrenheit unit-width-full-name	auto	approx	5e3	5e6	華氏 5,000-5,000,000 度
+test21358_SignPosition	Approximately sign position with spacing from pattern	de-CH	currency/CHF	auto	approx	1	5	CHF 1.00–5.00
+test21358_SignPosition	Approximately sign position with spacing from pattern	de-CH	currency/CHF	auto	approx	4.9999999	5.0000001	CHF≈5.00
+test21358_SignPosition	Approximately sign position with spacing from pattern	de-CH	currency/CHF	auto	approx	5	5	CHF≈5.00
+test21358_SignPosition	Approximately sign position with spacing from pattern	de-CH	currency/CHF	auto	approx	0	3	CHF 0.00–3.00
+test21358_SignPosition	Approximately sign position with spacing from pattern	de-CH	currency/CHF	auto	approx	0	0	CHF≈0.00
+test21358_SignPosition	Approximately sign position with spacing from pattern	de-CH	currency/CHF	auto	approx	3	3000	CHF 3.00–3'000.00
+test21358_SignPosition	Approximately sign position with spacing from pattern	de-CH	currency/CHF	auto	approx	3000	5000	CHF 3'000.00–5'000.00
+test21358_SignPosition	Approximately sign position with spacing from pattern	de-CH	currency/CHF	auto	approx	4999	5001	CHF 4'999.00–5'001.00
+test21358_SignPosition	Approximately sign position with spacing from pattern	de-CH	currency/CHF	auto	approx	5000	5000	CHF≈5'000.00
+test21358_SignPosition	Approximately sign position with spacing from pattern	de-CH	currency/CHF	auto	approx	5e3	5e6	CHF 5'000.00–5'000'000.00
+test21358_SignPosition	Approximately sign position with currency spacing	en-US	currency/CHF	auto	approx	1	5	CHF 1.00–5.00
+test21358_SignPosition	Approximately sign position with currency spacing	en-US	currency/CHF	auto	approx	4.9999999	5.0000001	~CHF 5.00
+test21358_SignPosition	Approximately sign position with currency spacing	en-US	currency/CHF	auto	approx	5	5	~CHF 5.00
+test21358_SignPosition	Approximately sign position with currency spacing	en-US	currency/CHF	auto	approx	0	3	CHF 0.00–3.00
+test21358_SignPosition	Approximately sign position with currency spacing	en-US	currency/CHF	auto	approx	0	0	~CHF 0.00
+test21358_SignPosition	Approximately sign position with currency spacing	en-US	currency/CHF	auto	approx	3	3000	CHF 3.00–3,000.00
+test21358_SignPosition	Approximately sign position with currency spacing	en-US	currency/CHF	auto	approx	3000	5000	CHF 3,000.00–5,000.00
+test21358_SignPosition	Approximately sign position with currency spacing	en-US	currency/CHF	auto	approx	4999	5001	CHF 4,999.00–5,001.00
+test21358_SignPosition	Approximately sign position with currency spacing	en-US	currency/CHF	auto	approx	5000	5000	~CHF 5,000.00
+test21358_SignPosition	Approximately sign position with currency spacing	en-US	currency/CHF	auto	approx	5e3	5e6	CHF 5,000.00–5,000,000.00
+test23110_PercentApproximately	Approximately percentage formatting	en-US	%x100	auto	approx	1	5	100% – 500%
+test23110_PercentApproximately	Approximately percentage formatting	en-US	%x100	auto	approx	4.9999999	5.0000001	499.99999% – 500.00001%
+test23110_PercentApproximately	Approximately percentage formatting	en-US	%x100	auto	approx	5	5	~500%
+test23110_PercentApproximately	Approximately percentage formatting	en-US	%x100	auto	approx	0	3	0% – 300%
+test23110_PercentApproximately	Approximately percentage formatting	en-US	%x100	auto	approx	0	0	~0%
+test23110_PercentApproximately	Approximately percentage formatting	en-US	%x100	auto	approx	3	3000	300% – 300,000%
+test23110_PercentApproximately	Approximately percentage formatting	en-US	%x100	auto	approx	3000	5000	300,000% – 500,000%
+test23110_PercentApproximately	Approximately percentage formatting	en-US	%x100	auto	approx	4999	5001	499,900% – 500,100%
+test23110_PercentApproximately	Approximately percentage formatting	en-US	%x100	auto	approx	5000	5000	~500,000%
+test23110_PercentApproximately	Approximately percentage formatting	en-US	%x100	auto	approx	5e3	5e6	500,000% – 500,000,000%
