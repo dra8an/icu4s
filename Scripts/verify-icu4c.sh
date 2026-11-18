@@ -332,6 +332,9 @@ echo "Tests/Golden/zone-offsets-icu4c.txt: $(wc -l < Tests/Golden/zone-offsets-i
 numbers() {
 oracle icu_numbers.cpp "$I18N"; oracle icu_patterns.cpp "$I18N"; oracle icu_currencies.cpp "$I18N"; oracle icu_region_currency.cpp "$I18N"; oracle icu_plurals.cpp "$I18N"
 {
+echo "== number ranges: the pattern of a range by numbering system, and the plural ranges, with ICU4C's data files =="
+python3 -I -B Verification/number_ranges_icu_data.py Data/full.pack $ICU_DATA
+echo
 # Number formatting: skeletons of ICU (precision, rounding, grouping, signs, percent, scientific notation, numbering
 # systems) with numbers as decimal texts and as doubles. 2 differences are known (Verification/known-differences.md):
 # an exponent of 2 digits in digits outside of the first plane of Unicode, and a number above 10 to the power 34

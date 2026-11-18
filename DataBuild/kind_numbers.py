@@ -46,6 +46,17 @@ class Numbers:
             for element in symbols:
                 if element.tag in tables.NUMBER_SYMBOLS and cldr.usable(element, self.skipped):
                     entries[tables.number_key(system, 2, tables.NUMBER_SYMBOLS.index(element.tag))] = element.text or ""
+        # The pattern of a range of numbers ("{0}–{1}"), for each numbering system. Root says "the patterns of latn"
+        # for each other system; the reader has this rule, as for the symbols.
+        for misc in root.findall("./numbers/miscPatterns"):
+            system = misc.get("numberSystem")
+            if misc.find("alias") is not None:
+                if locale != "und" or misc.find("alias").get("path") != "../miscPatterns[@numberSystem='latn']":
+                    sys.exit("%s: an alias of misc patterns that the reader does not know" % locale)
+                continue
+            for element in misc.findall("pattern"):
+                if element.get("type") == "range" and cldr.usable(element, self.skipped):
+                    entries[tables.number_key(system, tables.NUMBER_MISC_SET, 0)] = element.text or ""
         for element in root.findall("./numbers/minimumGroupingDigits"):
             if cldr.usable(element, self.skipped):
                 entries[tables.number_key(None, 0, tables.MINIMUM_GROUPING_ITEM)] = element.text

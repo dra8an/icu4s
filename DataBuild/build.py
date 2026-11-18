@@ -134,7 +134,12 @@ def pack(args):
     # 2 values of a locale are from its region, and ICU4C takes the region of the identifier that the caller
     # gave. So an alias has an entry where the region of its own identifier gives another value.
     names, zones = finished["dates/names"], finished["zones/names"]
+    plurals_kind = next(kind for kind in kinds if kind.kind == "plurals")
     for alias in aliases:
+        # The plural ranges: ICU4C takes them by the language of the identifier ("in" has none; "id" has some).
+        ranges = plurals_kind.ranges.get(alias.split("-")[0], "")
+        if finished["plurals"].lookup(locales, alias, 2)[0] != ranges:
+            finished["plurals"].entries.setdefault(alias, {})[2] = ranges
         region = tables.region_of_identifier(alias)
         if region:
             # The week rule: "en-RH" is "en-ZW", but CLDR has no week rule for RH, so it has the rule of the world.

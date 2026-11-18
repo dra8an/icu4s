@@ -5,6 +5,10 @@ From common/supplemental/plurals.xml and ordinals.xml of CLDR. A key is 16 bits:
 
     0   the rules for cardinal numbers
     1   the rules for ordinal numbers
+    2   the plural ranges of the language (pluralRanges.xml): the plural form of a range of 2 numbers ("1–2 days"),
+        by the forms of its 2 ends. 3 digits for each pair that the language has: the start, the end, the result
+        (0 zero, 1 one, 2 two, 3 few, 4 many, 5 other). A pair that is not there gives "other". ICU4C finds them by
+        the language of the identifier alone.
 
 A value is the rules of all categories but "other", which has no rule: "one:i = 1 and v = 0;few:n % 10 = 2..4".
 The order is zero, one, two, few, many. A locale with only "other" has an empty text.
@@ -51,6 +55,13 @@ class Plurals:
     def __init__(self, cldr_folder):
         folder = os.path.join(cldr_folder, "supplemental")
         self.rules = [rules_of(os.path.join(folder, "plurals.xml")), rules_of(os.path.join(folder, "ordinals.xml"))]
+        forms = CATEGORIES + ["other"]
+        self.ranges = {}
+        for group in ElementTree.parse(os.path.join(folder, "pluralRanges.xml")).getroot().findall("./plurals/pluralRanges"):
+            text = "".join("%d%d%d" % (forms.index(r.get("start")), forms.index(r.get("end")), forms.index(r.get("result")))
+                           for r in group.findall("pluralRange"))
+            for language in group.get("locales").split():
+                self.ranges[language] = text
 
     def read(self, locale, root):
         pass
@@ -67,6 +78,8 @@ class Plurals:
 
     def finish(self, locales):
         own = {locale: {kind: self.rule_for(kind, locale) for kind in (0, 1)} for locale in locales.parents}
+        for locale in locales.parents:
+            own[locale][2] = self.ranges.get(locale.split("-")[0], "")
         table = tables.Table(self.kind)
         table.entries = cldr.without_inherited(own, locales.parents)
         print("plurals: %d and %d locales of CLDR with rules, %d different rules" % (

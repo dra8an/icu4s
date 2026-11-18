@@ -163,6 +163,8 @@ numbers: a key is 32 bits: numbering system (8 bits), set (8 bits), item (16 bit
                            7 and 8: the same 2 for a currency sign that is letters
         set 4, in root     where to look when no locale of the chain has a pattern (set 3) for the system:
                            "latn/3" is the item 3 of the system "latn". These are the "same as" rules of root.
+        set 5              item 0: the pattern of a range of numbers ("{0}–{1}", CLDR's miscPatterns). A system
+                           with none in the locale and its parents has the one of "latn", as for the symbols.
     No section.
 """
 import struct
@@ -332,6 +334,7 @@ WEEK_RULE_KEY = 1          # dates/names: calendar 0, set 0, item 1
 HOUR_CYCLE_KEY = 2         # dates/names: calendar 0, set 0, item 2
 ORDINAL_RULES_KEY = 3      # dates/names: calendar 0, set 0, item 3
 CALENDAR_KEY = 4           # dates/names: calendar 0, set 0, item 4: the calendar of the locale ("persian" for "fa")
+NUMBER_MISC_SET = 5         # numbers: the set of the pattern of a range
 CAPITALIZATION_KEY = 5     # dates/names: calendar 0, set 0, item 5: the capitalization of names by usage
 # The usage types of contextTransforms that the date formats read, in the order of the digits of item 5 of dates/names.
 CAPITALIZATION_USAGES = ["month-format-except-narrow", "month-standalone-except-narrow", "month-narrow", "day-format-except-narrow",
