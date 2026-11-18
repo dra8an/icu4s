@@ -62,7 +62,7 @@ import ICU4STestSupport
             }
         }
         #expect(wrong == [])
-        #expect(ran == 66 && waiting == 86)
+        #expect(ran == 133 && waiting == 19)
     }
 
     /// The cases of TestFromUnicode, with the input all at once and in pieces of 1, 3 and 7 units.
@@ -106,7 +106,7 @@ import ICU4STestSupport
             }
         }
         #expect(wrong == [])
-        #expect(ran == 58 && waiting == 60)
+        #expect(ran == 100 && waiting == 18)
     }
 
     /// A set of ICU4C's UnicodeSet patterns as these cases write them: "[a-bc]". nil: a pattern with a string in it.

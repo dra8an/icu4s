@@ -122,6 +122,86 @@ package struct MBCSTable: @unchecked Sendable {
         }
     }
 
+    /// ucnv_MBCSSimpleGetNextUChar: the code point of exactly these bytes; 0xfffe: unassigned, 0xffff: illegal.
+    /// (The converters with states read the bytes of their character sets with it.)
+    func simpleGetNextUChar(_ bytes: [UInt8]) -> UInt32 {
+        guard !bytes.isEmpty else { return 0xffff }
+        var offset = 0, state = dbcsOnlyState, i = 0
+        var c: UInt32
+        while true {
+            let entry = stateTable[state * 256 + Int(bytes[i])]
+            i += 1
+            if entry & 0x80000000 == 0 {
+                state = Int(entry >> 24)
+                offset += Int(entry & 0xffffff)
+                if i == bytes.count { return 0xffff }
+                continue
+            }
+            let action = Int((entry >> 20) & 0xf)
+            switch action {
+            case MBCS.valid16:
+                offset += Int(entry & 0xffff)
+                c = UInt32(unicodeCodeUnits.u16(2 * offset))
+                if c == 0xfffe { c = fallback(offset) }
+            case MBCS.validDirect16, MBCS.fallbackDirect16:
+                c = entry & 0xffff
+            case MBCS.valid16Pair:
+                offset += Int(entry & 0xffff)
+                c = UInt32(unicodeCodeUnits.u16(2 * offset))
+                let next = UInt32(unicodeCodeUnits.u16(2 * (offset + 1)))
+                if c < 0xd800 {
+                } else if c <= 0xdfff {
+                    c = ((c & 0x3ff) << 10) + next + (0x10000 - 0xdc00)
+                } else if c & 0xfffe == 0xe000 {
+                    c = next
+                } else if c == 0xffff {
+                    return 0xffff
+                } else {
+                    c = 0xfffe
+                }
+            case MBCS.validDirect20, MBCS.fallbackDirect20:
+                c = 0x10000 + (entry & 0xfffff)
+            case MBCS.unassigned:
+                c = 0xfffe
+            default:
+                return 0xffff
+            }
+            break
+        }
+        if i != bytes.count { return 0xffff }
+        if c == 0xfffe, let ext {
+            // ucnv_extSimpleMatchToU.
+            let (match, value) = ExtensionTable(cx: ext).matchToU(sisoState: -1, pre: bytes, src: [], flush: true)
+            return match == bytes.count && value <= 0x2fffff ? value - 0x1f0000 : 0xfffe
+        }
+        return c
+    }
+
+    /// ucnv_MBCSFromUChar32: the bytes of a code point as a number, and their count; 0: none, -1: a table type that
+    /// ICU4C does not do here.
+    func fromUChar32(_ c: UInt32, useFallback: Bool) -> (length: Int, value: UInt32) {
+        if c <= 0xffff || unicodeMask & MBCS.hasSupplementary != 0 {
+            if outputType == MBCS.output1 {
+                let value = singleResult(c)
+                if value >= (useFallback ? 0x800 : 0xc00) { return (1, value & 0xff) }
+            } else {
+                guard outputType == MBCS.output2 else { return (-1, 0) }
+                let stage2Entry = stage2(c)
+                let value = value2(stage2Entry, c)
+                if stage2Entry & (1 << (16 + (c & 0xf))) != 0 || ((useFallback || MBCS.isPrivateUse(c)) && value != 0) {
+                    return (value <= 0xff ? 1 : 2, value)
+                }
+            }
+        }
+        if let ext {
+            // ucnv_extSimpleMatchFromU.
+            let (match, value) = ExtensionTable(cx: ext).matchFromU(firstCP: c, pre: [], src: [], useFallback: useFallback, flush: true)
+            let length = Int((value >> 24) & 0x1f)
+            if match >= 2 && length <= 3 { return (length, value & 0xffffff) }
+        }
+        return (0, 0)
+    }
+
     /// ucnv_MBCSGetFallback: the fallback to Unicode at an offset, or 0xfffe.
     func fallback(_ offset: Int) -> UInt32 {
         var start = 0, limit = countToUFallbacks

@@ -298,7 +298,10 @@ extension ICUConverter {
         }
         let locale = Array(pieces.locale.utf8)
         if canonical == "SCSU" && locale.starts(with: Array("ja".utf8)) && (locale.count == 2 || locale[2] == 0x5F) { full += ",locale=ja" }
-        if let converter = ICUConverter.algorithmic(named: full) {
+        if canonical == "ISO_2022" {
+            guard let converter = tables?.converter(named: "ISO_2022,locale=\(pieces.locale),version=\(pieces.version)") else { return nil }
+            self = converter
+        } else if let converter = ICUConverter.algorithmic(named: full) {
             self = converter
         } else if let converter = tables?.converter(named: canonical, swapLFNL: pieces.swapLFNL) {
             self = converter

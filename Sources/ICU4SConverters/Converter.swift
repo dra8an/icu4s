@@ -21,8 +21,16 @@ public struct ICUConverter: Sendable {
     /// Use the fallbacks from Unicode of the charset (ucnv_setFallback). Fallbacks of private use characters and
     /// fallbacks to Unicode are always used, as in ICU4C.
     public var useFallback = false {
-        didSet { if let table = mbcs { fromUnicodeMachine = ICUConverter.machines(table, useFallback: useFallback, name: name).1 } }
+        didSet {
+            if let table = mbcs { fromUnicodeMachine = ICUConverter.machines(table, useFallback: useFallback, name: name).1 }
+            if let withFallback = fromUnicodeWithFallback {
+                let use = useFallback
+                fromUnicodeMachine = { withFallback(use) }
+            }
+        }
     }
+    /// For a converter with states that reads tables: its machine from Unicode, with or without fallbacks.
+    var fromUnicodeWithFallback: (@Sendable (Bool) -> any FromUnicodeMachine)?
     /// The tables of a converter with a mapping table.
     let mbcs: MBCSTable?
 
@@ -159,6 +167,32 @@ extension ICUConverterTables {
             let key = Int((value ^ (value >> 28)) & 0xFFF_FFFF)
             guard let found = reader.find(from: root, key: key) else { return nil }
             return RawBytes(base: reader.largeValue(found.reference).baseAddress!)
+        }
+        // The converters with states, which read the tables of other converters.
+        if name.hasPrefix("ISO_2022,") {
+            var pieces = ConverterNamePieces()
+            guard pieces.parse(name) == "ISO_2022", let kind = ISO2022Setup.kind(locale: pieces.locale, version: pieces.version) else { return nil }
+            // As ICU4C: ISO-2022-KR has versions 0 and 1, and any other version but 1 is 0.
+            let version = kind == .kr && pieces.version != 1 ? 0 : pieces.version
+            var tables: [Int: MBCSTable] = [:]
+            for (number, tableName) in ISO2022Setup.tableNames(kind, version) {
+                guard let tableData = data(tableName), let table = MBCSTable(tableData, base: data) else { return nil }
+                tables[number] = table
+            }
+            let locale = kind == .jp ? "ja" : kind == .kr ? "ko" : "zh"
+            let korean = kind == .kr ? tables[0] : nil
+            let setup = ISO2022Setup(kind: kind, version: version, name: "ISO_2022,locale=\(locale),version=\(version)", tables: tables, korean: korean)
+            let substitute = kind == .kr && version == 1 ? korean!.subChar : [0x1A]
+            var converter = ICUConverter(setup.name, substitute: substitute, ranges: [], to: { ISO2022ToUnicode(setup) },
+                                         from: { ISO2022FromUnicode(setup, useFallback: false) })
+            converter.fromUnicodeWithFallback = { ISO2022FromUnicode(setup, useFallback: $0) }
+            return converter
+        }
+        if name == "HZ" {
+            guard let gbData = data("windows-936-2000"), let gb = MBCSTable(gbData, base: data) else { return nil }
+            var converter = ICUConverter("HZ", substitute: [0x1A], ranges: [], to: { HZToUnicode(gb) }, from: { HZFromUnicode(gb, useFallback: false) })
+            converter.fromUnicodeWithFallback = { HZFromUnicode(gb, useFallback: $0) }
+            return converter
         }
         guard let bytes = data(name), var table = MBCSTable(bytes, base: data) else { return nil }
         if swapLFNL && table.swapLFNL() { return ICUConverter(table: table, name: name + ",swaplfnl") }

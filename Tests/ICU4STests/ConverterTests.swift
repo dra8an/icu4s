@@ -116,7 +116,7 @@ import ICU4STestSupport
         #expect(tables.converter(named: "ibm-5348_P100-1997", swapLFNL: true)?.name == "ibm-5348_P100-1997")
     }
 
-    @Test func convertersByAnyName() {
+    @Test func convertersByAnyName() throws {
         let names = LoadedData.full.converterNames, tables = LoadedData.full.converterTables
         #expect(names.canonicalName(of: "windows-1252") == "ibm-5348_P100-1997" && names.canonicalName(of: "x-UTF_8") == "UTF-8")
         #expect(names.standardName(of: "ibm-5348_P100-1997", standard: "IANA") == "windows-1252" && names.standardName(of: "windows-1252", standard: "MIME") == nil)
@@ -128,6 +128,10 @@ import ICU4STestSupport
         #expect(ICUConverter(named: "UnicodeBig", names: names)?.name == "UTF-16BE,version=1")
         #expect(ICUConverter(named: "utf-16,version=3", names: names) == nil && ICUConverter(named: "ibm-1047-s390", names: names, tables: tables)?.name == "ibm-1047_P100-1995,swaplfnl")
         // A name of ICU4C whose converter this library does not have yet.
-        #expect(names.canonicalName(of: "ISO-2022-JP") == "ISO_2022,locale=ja,version=0" && ICUConverter(named: "ISO-2022-JP", names: names, tables: tables) == nil)
+        #expect(names.canonicalName(of: "ISO-2022-JP") == "ISO_2022,locale=ja,version=0")
+        #expect(ICUConverter(named: "ISO-2022-JP", names: names, tables: tables)?.name == "ISO_2022,locale=ja,version=0")
+        #expect(ICUConverter(named: "ISO_2022,locale=ja,version=5", names: names, tables: tables) == nil)
+        #expect(ICUConverter(named: "csISO2022KR", names: names, tables: tables)?.name == "ISO_2022,locale=ko,version=0")
+        #expect(try ICUConverter(named: "HZ-GB-2312", names: names, tables: tables)!.encode("a中b") == Array("~}a~{VP~}b".utf8))
     }
 }

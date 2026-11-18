@@ -172,7 +172,8 @@ package struct ToUnicodeConversion: Sendable {
             let invalid = machine.pending
             machine.pending = []
             invalidBytes = invalid
-            let unassigned = problem == .invalidCharacter
+            // ICU4C calls the callback for an escape sequence that the charset does not support as for an unassigned one.
+            let unassigned = problem == .invalidCharacter || problem == .unsupportedEscapeSequence
             let start = position - invalid.count
             switch callback {
             case .stop:
