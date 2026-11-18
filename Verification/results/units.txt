@@ -1,0 +1,17 @@
+== the patterns and names of units, with the data files of ICU4C ==
+the unit data of ICU4C: 533 files. Parts that are not compared: {'durationUnits': 18, 'coordinate': 311, '%%ALIAS': 53, '%%Parent': 164, '___': 32, 'Version': 1}
+compared: 1373295 values (locales: 960). The same: 1373271. Different: 24 {'only ICU4C': 24}
+    locales with a difference: 12. sh 2, sh-BA 2, sh-CS 2, sh-YU 2, sr-Latn 2, sr-Latn-BA 2, sr-Latn-CS 2, sr-Latn-ME 2, sr-Latn-RS 2, sr-Latn-XK 2, sr-Latn-YU 2, sr-ME 2
+the conversion data of ICU4C: compared 1106 values. The same: 1106. Different: 0
+
+== units: 238 units, 3 widths, 14 numbers, and the names ==
+compared: 10281600 (locales: 960). The same: 10277605. Different: 3995
+    locales with a difference: 1. sr-Cyrl-ME 3995
+
+== compound units: 40 units, 3 widths, 14 numbers ==
+compared: 1612800 (locales: 960). The same: 1611820. Different: 980
+    locales with a difference: 1. sr-Cyrl-ME 980
+
+== mixed units and usage: 38 skeletons, 13 numbers ==
+compared: 474240 (locales: 960). The same: 474097. Different: 143
+    locales with a difference: 1. sr-Cyrl-ME 143

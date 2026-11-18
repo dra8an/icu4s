@@ -1,0 +1,2 @@
+== converters with no data: 20 converters ==
+compared: 767826 conversions (converters: 20). The same: 767826. Different: 0

@@ -65,7 +65,7 @@ Code that names a locale or a calendar that the data does not have does not link
 |---|---|---|
 | `swift test` | the format, the cut, the manifest, the library against a second reader of the same bytes, and against samples of ICU4C | nothing |
 | `Scripts/check-example.sh` | the tool on the example app: a new app, code that is ahead of its data, identifiers at run time, the plugin | nothing |
-| `Scripts/verify-icu4c.sh` | every name of every locale against ICU4C | a build of ICU4C with its full data |
+| `Scripts/verify-icu4c.sh [component...]` | every name of every locale against ICU4C; one component at a time, or all (`--list` shows them) | a build of ICU4C with its full data |
 
 ## The data build
 

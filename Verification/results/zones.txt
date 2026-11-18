@@ -1,0 +1,13 @@
+== zones/rules: the offset of each zone from UTC, at each hour from 1880 to 2045 ==
+zones: 639. Hours for each zone: 1446384. Changes of the offset that ICU4C finds: 47242
+the changes that the library finds: the same, at the same hours, with the same offsets
+
+== a time zone in a pattern: 20 forms (z, Z, O, X, x, V, v), 38 zones, 7 points in time from 1900 to 2038 ==
+compared: 255360 (locales: 960). The same: 255094. Different: 266
+    locales with a difference: 1. sr-Cyrl-ME 266
+    by style: HH:mm z | zzzz | Z | ZZZZ | ZZZZZ | O | OOOO | X | XX | XXX | XXXX | XXXXX | x | xxx | V | VV | VVV | VVVV | v | vvvv 266
+
+== the generic names of a zone (VVVV, v, vvvv): all 639 zones, 3 points in time ==
+compared: 1840320 (locales: 960). The same: 1838578. Different: 1742
+    locales with a difference: 1. sr-Cyrl-ME 1742
+    by style: VVVV | v | vvvv 1742
