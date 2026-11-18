@@ -75,7 +75,7 @@ import ICU4STestSupport
         #expect(ICUConverter.algorithmic(named: "UTF-16BE")?.name == "UTF-16BE" && ICUConverter.algorithmic(named: "no-such") == nil)
     }
 
-    /// ICU4C 80: each 97th of 767,826 conversions with 20 converters (the result, the offsets, the error and its input).
+    /// ICU4C 80: each 97th of 791,145 conversions with 20 converters (the result, the offsets, the error and its input).
     @Test func againstICU4C() {
         var same = 0, different: [String] = []
         for line in golden("conversions-icu4c.txt") {
@@ -83,10 +83,10 @@ import ICU4STestSupport
             let ours = conversionCase(fields[0..<5].joined(separator: "\t"))
             if ours == line { same += 1 } else if different.count < 5 { different.append("\(line): \(ours)") }
         }
-        #expect(different == [] && same == 7_916)
+        #expect(different == [] && same == 8_157)
     }
 
-    /// ICU4C 80: each 2003rd of 6,581,658 conversions with the 190 converters that have a mapping table, and 5 with swaplfnl.
+    /// ICU4C 80: each 2003rd of 6,802,890 conversions with the 190 converters that have a mapping table, and 5 with swaplfnl.
     @Test func tablesAgainstICU4C() {
         let tables = LoadedData.full.converterTables
         var same = 0, different: [String] = []
@@ -95,7 +95,19 @@ import ICU4STestSupport
             let ours = conversionCase(fields[0..<5].joined(separator: "\t"), tables: tables)
             if ours == line { same += 1 } else if different.count < 5 { different.append("\(line): \(ours)") }
         }
-        #expect(different == [] && same == 3_286)
+        #expect(different == [] && same == 3_397)
+    }
+
+    /// ICU4C 80: each 401st of 1,359,702 conversions with the 36 converters with states (HZ, ISO-2022, LMBCS, ISCII, compound text).
+    @Test func statesAgainstICU4C() {
+        let tables = LoadedData.full.converterTables
+        var same = 0, different: [String] = []
+        for line in golden("conversions-states-icu4c.txt") {
+            let fields = line.split(separator: "\t", omittingEmptySubsequences: false)
+            let ours = conversionCase(fields[0..<5].joined(separator: "\t"), tables: tables)
+            if ours == line { same += 1 } else if different.count < 5 { different.append("\(line): \(ours)") }
+        }
+        #expect(different == [] && same == 3_391)
     }
 
     @Test func tableConvertersByName() throws {

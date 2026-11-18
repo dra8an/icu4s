@@ -536,7 +536,12 @@ class Table:
             canonical = find_converter_name(aliases, base) if aliases else None
             if aliases and canonical is None and base.startswith("x-"):
                 canonical = find_converter_name(aliases, base[2:])
-            names.add(canonical.split(",")[0] if canonical else base)
+            # The options of the name, then those of the canonical name, as ICU4C reads them; a converter with states
+            # brings the tables that it reads.
+            options = name.split(",")[1:] + ((canonical or "").split(",")[1:])
+            found = canonical.split(",")[0] if canonical else base
+            names.add(found)
+            names.update(stateful_tables(found + "".join("," + o for o in options)))
         numbers = {name_number28(name) for name in names}
         for entries in self.entries.values():
             for key in list(numbers):
@@ -1000,3 +1005,49 @@ def extension_base(value):
     header = 8 if value[100] == 4 else struct.unpack_from("<I", value, 132)[0] & 0x3F
     start = 100 + 4 * header
     return value[start:value.index(0, start)].decode("ascii")
+
+
+# The tables that a converter with states reads (ICU4C loads them when it opens the converter). The same as
+# Registry.statefulTables of the Swift tool, and as the library's lists (ISO2022Setup.tableNames, LMBCS.tableNames,
+# CompoundText.tableNames).
+LMBCS_TABLES = ["lmb-excp", "ibm-850_P100-1995", "ibm-851_P100-1995", "ibm-9447_P100-2002", "ibm-9448_X100-2005", "ibm-5347_P100-1998",
+                "ibm-852_P100-1995", "ibm-5350_P100-1998", "windows-874-2000", "ibm-943_P15A-2003", "windows-949-2000", "windows-950-2000",
+                "windows-936-2000"]
+COMPOUND_TEXT_TABLES = ["icu-internal-compound-s1", "icu-internal-compound-s2", "icu-internal-compound-s3"] + \
+    ["icu-internal-compound-d%d" % i for i in range(1, 8)] + \
+    ["icu-internal-compound-t", "ibm-915_P100-1995", "ibm-916_P100-1995", "ibm-914_P100-1995", "ibm-874_P100-1995", "ibm-912_P100-1995",
+     "ibm-913_P100-2000", "iso-8859_14-1998", "ibm-923_P100-1998"]
+
+
+def stateful_tables(name):
+    """The tables that the converter of a name with options ("ISO_2022,locale=ja,version=2") reads; [] for others.
+    The base of `name` without its options is in the set too, which does no harm: it has no table of its own."""
+    parts = name.split(",")
+    base, locale, version = parts[0], "", 0
+    for option in parts[1:]:
+        if option.startswith("locale="):
+            locale = option[7:]
+        elif option.startswith("version=") and option[8:9].isdigit():
+            version = int(option[8])
+    if base == "HZ":
+        return ["windows-936-2000"]
+    if base.startswith("LMBCS-"):
+        return LMBCS_TABLES
+    if base == "x11-compound-text":
+        return COMPOUND_TEXT_TABLES
+    if base == "ISO_2022":
+        lang = locale[:6]
+        if len(lang) > 2 and lang[2] != "_":
+            return []
+        if lang[:2] in ("ja", "jp") and version <= 4:
+            names = ["ibm-943_P15A-2003"]
+            if version >= 1:
+                names.append("jisx-212")
+            if version >= 2:
+                names += ["ibm-9005_X110-2007", "ibm-5478_P100-1995", "windows-949-2000"]
+            return names
+        if lang[:2] in ("ko", "kr") and version <= 1:
+            return ["icu-internal-25546" if version == 1 else "ibm-949_P110-1999"]
+        if lang[:2] in ("zh", "cn") and version <= 2:
+            return ["ibm-5478_P100-1995", "cns-11643-1992"] + (["iso-ir-165"] if version >= 1 else [])
+    return []

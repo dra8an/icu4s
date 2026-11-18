@@ -9,7 +9,7 @@ counted apart, by the converter.
 import collections
 import sys
 
-WAITING = ("ISO_2022", "HZ", "LMBCS", "ISCII", "x11-compound-text")
+WAITING = ()
 
 
 def main():

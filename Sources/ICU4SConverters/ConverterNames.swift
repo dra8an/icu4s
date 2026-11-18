@@ -298,7 +298,13 @@ extension ICUConverter {
         }
         let locale = Array(pieces.locale.utf8)
         if canonical == "SCSU" && locale.starts(with: Array("ja".utf8)) && (locale.count == 2 || locale[2] == 0x5F) { full += ",locale=ja" }
-        if canonical == "ISO_2022" {
+        if canonical == "ISCII" {
+            guard let converter = ICUConverter.iscii(version: pieces.version) else { return nil }
+            self = converter
+        } else if canonical.hasPrefix("LMBCS-") {
+            guard let converter = tables?.converter(named: canonical + (pieces.locale.isEmpty ? "" : ",locale=\(pieces.locale)")) else { return nil }
+            self = converter
+        } else if canonical == "ISO_2022" {
             guard let converter = tables?.converter(named: "ISO_2022,locale=\(pieces.locale),version=\(pieces.version)") else { return nil }
             self = converter
         } else if let converter = ICUConverter.algorithmic(named: full) {

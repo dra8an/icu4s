@@ -181,7 +181,14 @@ public struct Table: Equatable, Sendable {
             let base = String(name.split(separator: ",", maxSplits: 1, omittingEmptySubsequences: false)[0])
             var canonical = aliases.flatMap { Registry.converterName(in: $0, base) }
             if let aliases, canonical == nil, base.hasPrefix("x-") { canonical = Registry.converterName(in: aliases, String(base.dropFirst(2))) }
-            names.insert(canonical.map { String($0.split(separator: ",", maxSplits: 1, omittingEmptySubsequences: false)[0]) } ?? base)
+            // The options of the name, then those of the canonical name, as ICU4C reads them; a converter with states
+            // brings the tables that it reads.
+            let parts = name.split(separator: ",", omittingEmptySubsequences: false).map(String.init)
+            let canonicalParts = canonical.map { $0.split(separator: ",", omittingEmptySubsequences: false).map(String.init) } ?? []
+            let found = canonicalParts.first ?? base
+            names.insert(found)
+            let options = Array(parts.dropFirst()) + Array(canonicalParts.dropFirst())
+            names.formUnion(Registry.statefulTables(([found] + options).joined(separator: ",")))
         }
         var numbers = Set(names.map(Registry.converterNumber))
         for own in entries.values {

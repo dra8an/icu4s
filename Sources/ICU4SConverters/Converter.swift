@@ -188,6 +188,34 @@ extension ICUConverterTables {
             converter.fromUnicodeWithFallback = { ISO2022FromUnicode(setup, useFallback: $0) }
             return converter
         }
+        if name == "x11-compound-text" {
+            var tables: [Int: MBCSTable] = [:]
+            for (number, tableName) in CompoundText.tableNames {
+                guard let tableData = data(tableName), let table = MBCSTable(tableData, base: data) else { return nil }
+                tables[number] = table
+            }
+            let sets = tables
+            var converter = ICUConverter(name, substitute: [0xEF], ranges: [], to: { CompoundTextToUnicode(sets) },
+                                         from: { CompoundTextFromUnicode(sets, useFallback: false) })
+            converter.fromUnicodeWithFallback = { CompoundTextFromUnicode(sets, useFallback: $0) }
+            return converter
+        }
+        if name.hasPrefix("ISCII,") {
+            var pieces = ConverterNamePieces()
+            guard pieces.parse(name) == "ISCII" else { return nil }
+            return ICUConverter.iscii(version: pieces.version)
+        }
+        if name.hasPrefix("LMBCS-") {
+            var pieces = ConverterNamePieces()
+            guard let base = pieces.parse(name), let group = Int(base.dropFirst(6)), LMBCS.optGroups.contains(group) else { return nil }
+            var tables: [Int: MBCSTable] = [:]
+            for (number, tableName) in LMBCS.tableNames {
+                guard let tableData = data(tableName), let table = MBCSTable(tableData, base: data) else { return nil }
+                tables[number] = table
+            }
+            let setup = LMBCSSetup(optGroup: group, localeGroup: LMBCS.group(ofLocale: pieces.locale), tables: tables)
+            return ICUConverter(base, substitute: [0x3F], ranges: [], to: { LMBCSToUnicode(setup) }, from: { LMBCSFromUnicode(setup) })
+        }
         if name == "HZ" {
             guard let gbData = data("windows-936-2000"), let gb = MBCSTable(gbData, base: data) else { return nil }
             var converter = ICUConverter("HZ", substitute: [0x1A], ranges: [], to: { HZToUnicode(gb) }, from: { HZFromUnicode(gb, useFallback: false) })

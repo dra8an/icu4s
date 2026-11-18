@@ -78,6 +78,45 @@ public enum Registry {
         }
     }
 
+    /// The tables that the converter of a name with options ("ISO_2022,locale=ja,version=2") reads; [] for others.
+    /// The same as stateful_tables of DataBuild/tables.py.
+    public static func statefulTables(_ name: String) -> [String] {
+        let parts = name.split(separator: ",", omittingEmptySubsequences: false).map(String.init)
+        let base = parts[0]
+        var locale = "", version = 0
+        for option in parts.dropFirst() {
+            if option.hasPrefix("locale=") {
+                locale = String(option.dropFirst(7))
+            } else if option.hasPrefix("version="), let digit = option.dropFirst(8).first, let value = digit.wholeNumberValue, digit.isASCII {
+                version = value
+            }
+        }
+        if base == "HZ" { return ["windows-936-2000"] }
+        if base.hasPrefix("LMBCS-") {
+            return ["lmb-excp", "ibm-850_P100-1995", "ibm-851_P100-1995", "ibm-9447_P100-2002", "ibm-9448_X100-2005", "ibm-5347_P100-1998",
+                    "ibm-852_P100-1995", "ibm-5350_P100-1998", "windows-874-2000", "ibm-943_P15A-2003", "windows-949-2000", "windows-950-2000",
+                    "windows-936-2000"]
+        }
+        if base == "x11-compound-text" {
+            return ["icu-internal-compound-s1", "icu-internal-compound-s2", "icu-internal-compound-s3"] + (1...7).map { "icu-internal-compound-d\($0)" }
+                + ["icu-internal-compound-t", "ibm-915_P100-1995", "ibm-916_P100-1995", "ibm-914_P100-1995", "ibm-874_P100-1995", "ibm-912_P100-1995",
+                   "ibm-913_P100-2000", "iso-8859_14-1998", "ibm-923_P100-1998"]
+        }
+        guard base == "ISO_2022" else { return [] }
+        let lang = Array(locale.prefix(6))
+        if lang.count > 2 && lang[2] != "_" { return [] }
+        let two = String(lang.prefix(2))
+        if (two == "ja" || two == "jp") && version <= 4 {
+            var names = ["ibm-943_P15A-2003"]
+            if version >= 1 { names.append("jisx-212") }
+            if version >= 2 { names += ["ibm-9005_X110-2007", "ibm-5478_P100-1995", "windows-949-2000"] }
+            return names
+        }
+        if (two == "ko" || two == "kr") && version <= 1 { return [version == 1 ? "icu-internal-25546" : "ibm-949_P110-1999"] }
+        if (two == "zh" || two == "cn") && version <= 2 { return ["ibm-5478_P100-1995", "cns-11643-1992"] + (version >= 1 ? ["iso-ir-165"] : []) }
+        return []
+    }
+
     /// The name of the converter whose table an extension-only converter extends, or nil.
     public static func extensionBase(_ value: [UInt8]?) -> String? {
         guard let value, value.count > 136, value[100] == 4 || value[100] == 5, value[124] == 14 else { return nil }

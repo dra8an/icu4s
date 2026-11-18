@@ -22,6 +22,8 @@ TEXTS = [
     "", "a", "abc", "Grüße", "naïve café", "€100", "日本語のテキスト", "한국어", "Привет, мир", "שלום", "مرحبا",
     "\U0001F600", "a\U0001F600b\U00010000c\U0010FFFF", "\u0000\u007F\u0080߿ࠀ￿", "﻿abc", "ab￾cd", "x­y​z️",
     "\u001A�", "line1\r\nline2\ttab", "~+-/\\&=;", "Ą́", "ÿĀſ", "퟿", "\U000E0001tag",
+    # Indic scripts, for ISCII: with nukta, halant, ZWJ and ZWNJ, dandas, and a change of script after a line feed.
+    "नमस्ते दुनिया। क़ ॐ ॥", "क्\u200dष क्\u200cष", "বাংলা\nਪੰਜਾਬੀ ਕੰਮ ਕੱਲ ੳ", "ગુજરાતી ଓଡ଼ିଆ", "தமிழ் తెలుగు ಕನ್ನಡ മലയാളം",
 ]
 
 

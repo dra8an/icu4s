@@ -1433,6 +1433,32 @@
   }
  },
  {
+  "crc": 236602514,
+  "helpers": 0,
+  "list": 9628,
+  "locales": 960,
+  "requests": {
+   "converters": {
+    "calendars": null,
+    "converters": [
+     "ISO-2022-JP-2",
+     "ISO_2022,locale=zh,version=1",
+     "csISO2022KR",
+     "HZ-GB-2312",
+     "LMBCS-1",
+     "COMPOUND_TEXT"
+    ],
+    "currencies": null,
+    "locales": null,
+    "units": null,
+    "zones": null
+   }
+  },
+  "tables": {
+   "converters": 1844130
+  }
+ },
+ {
   "crc": 3383022185,
   "helpers": 0,
   "list": 9628,

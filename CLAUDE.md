@@ -44,7 +44,7 @@ python3 -I -B DataBuild/build.py pack --cldr work/cldr/common --out Data/full.pa
 python3 -I -B DataBuild/build.py header --pack Data/full.pack --out Sources/CICU4SData/include/CICU4SData.h
 python3 -I -B DataBuild/cut_reference.py              # Tests/Golden/cuts.json: the reference cuts that both tools must match
 Scripts/verify-icu4c.sh [component...]                # the comparison with ICU4C, one or more components; none: all (~10 min)
-Scripts/verify-icu4c.sh --list                        # the components: dates (1.5 min), zones (1.5), numbers (2.5), units (2), names (3), converters (1.5)
+Scripts/verify-icu4c.sh --list                        # the components: dates (1.5 min), zones (1.5), numbers (2.5), units (2), names (3), converters (2.5)
 Scripts/check-example.sh                              # the tool on example apps. It writes Verification/example.txt
 ```
 

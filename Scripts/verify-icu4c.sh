@@ -27,7 +27,7 @@ units       the unit data and conversion data against ICU4C's files; units in 3 
             and usage. The cases of units_test.cpp, CLDR's unit test files, measfmttest.cpp.
 names       region names; the display name data against ICU4C's files; display names with 8 settings and the older
             functions; codes of 3 letters. The cases of locnmtst.cpp, loctest.cpp, cloctst.c.
-converters  the converters with no data and those with a mapping table, both ways, with each callback, at once and
+converters  the converters with no data, those with a mapping table and those with states, both ways, with each callback, at once and
             in pieces; the tables of the data against ICU4C's .cnv files.
             The cases of conversion.txt.
 END
@@ -353,6 +353,23 @@ icu $W/icu_convert < $W/convert-tables-cases.txt > $W/convert-tables-icu.txt
 python3 -I -B Verification/compare_conversions.py $W/convert-tables-swift.txt $W/convert-tables-icu.txt --show 10 | cut -c1-300
 # The tables of the converters with a mapping table, made by the data build from ICU4C's mapping files, with the
 # .cnv files that ICU4C's own makeconv made from them, byte by byte.
+echo
+# The converters with states, in all their versions, with the tables that they read.
+STATEFUL=(HZ "ISO_2022,locale=ja,version=0" "ISO_2022,locale=ja,version=1" "ISO_2022,locale=ja,version=2" "ISO_2022,locale=ja,version=3"
+          "ISO_2022,locale=ja,version=4" "ISO_2022,locale=ko,version=0" "ISO_2022,locale=ko,version=1" "ISO_2022,locale=zh,version=0"
+          "ISO_2022,locale=zh,version=1" "ISO_2022,locale=zh,version=2" LMBCS-1 LMBCS-2 LMBCS-3 LMBCS-4 LMBCS-5 LMBCS-6 LMBCS-8 LMBCS-11
+          LMBCS-16 LMBCS-17 LMBCS-18 LMBCS-19 "LMBCS-1,locale=ja" "LMBCS-1,locale=ru" "LMBCS-16,locale=zhTW" "ISCII,version=0"
+          "ISCII,version=1" "ISCII,version=2" "ISCII,version=3" "ISCII,version=4" "ISCII,version=5" "ISCII,version=6" "ISCII,version=7"
+          "ISCII,version=8" x11-compound-text)
+echo
+echo "== converters with states: ${#STATEFUL[@]} converters =="
+python3 -I -B Verification/converter_cases.py "${STATEFUL[@]}" > $W/convert-states-cases1.txt
+icu $W/icu_convert < $W/convert-states-cases1.txt > $W/convert-states-icu1.txt
+python3 -I -B Verification/converter_cases.py --back $W/convert-states-icu1.txt > $W/convert-states-cases2.txt
+cat $W/convert-states-cases1.txt $W/convert-states-cases2.txt > $W/convert-states-cases.txt
+$VERIFY convert < $W/convert-states-cases.txt > $W/convert-states-swift.txt
+icu $W/icu_convert < $W/convert-states-cases.txt > $W/convert-states-icu.txt
+python3 -I -B Verification/compare_conversions.py $W/convert-states-swift.txt $W/convert-states-icu.txt --show 10 | cut -c1-300
 echo
 echo "== the names of the converters: canonical names, aliases, the names in each standard, ucnv_open with options =="
 oracle icu_converter_names.cpp "$ICUUC"

@@ -1,12 +1,15 @@
 == converters with no data: 20 converters ==
-compared: 767826 conversions (converters: 20). The same: 767826. Different: 0
+compared: 791145 conversions (converters: 20). The same: 791145. Different: 0
 
 == converters with a mapping table: 195 converters ==
-compared: 6581658 conversions (converters: 195). The same: 6581658. Different: 0
+compared: 6802890 conversions (converters: 195). The same: 6802890. Different: 0
+
+
+== converters with states: 36 converters ==
+compared: 1359702 conversions (converters: 36). The same: 1359702. Different: 0
 
 == the names of the converters: canonical names, aliases, the names in each standard, ucnv_open with options ==
-compared: 7284 names. The same: 7203. Different: 0. Converters that ICU4C opens and this library does not have yet: 81
-    HZ 2, ISCII 40, ISO_2022 33, LMBCS-1 3, x11-compound-text 3
+compared: 7284 names. The same: 7284. Different: 0. Converters that ICU4C opens and this library does not have yet: 0
 
 == the alias table, with ICU4C's cnvalias.icu ==
 the alias table: 63970 bytes, ICU4C's: 63970 bytes. The same.
