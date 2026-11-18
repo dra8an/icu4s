@@ -27,7 +27,8 @@ def dates(work):
     write("Tests/Golden/format-icu4c.txt", lines_of(work + "/format-icu.txt", SAMPLE))
     # The other calendars: one file, the date styles of a part of the sample locales.
     lines = []
-    for path in sorted(glob.glob(work + "/format-*-icu.txt")):
+    # The calendars only: format-zones-icu.txt is the full and long time styles of the zones component.
+    for path in sorted(p for p in glob.glob(work + "/format-*-icu.txt") if not p.endswith("/format-zones-icu.txt")):
         lines += lines_of(path, FEW)
     write("Tests/Golden/format-calendars-icu4c.txt", lines)
     # The Islamic calendar by the moon: each 20th of the days.

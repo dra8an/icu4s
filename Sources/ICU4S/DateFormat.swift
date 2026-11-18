@@ -15,6 +15,15 @@ enum PatternItem: Sendable, Equatable {
 }
 
 enum DatePattern {
+    /// Whether a pattern has the year character 年 outside quotes (ICU4C's fHasHanYearChar).
+    static func hasHanYearCharacter(_ pattern: String) -> Bool {
+        var quoted = false
+        for c in pattern.unicodeScalars {
+            if c == "'" { quoted.toggle() } else if c == "\u{5E74}" && !quoted { return true }
+        }
+        return false
+    }
+
     /// The parts of a pattern. Letters are fields. Text between single quotes is literal; 2 single quotes are one.
     static func parse(_ pattern: String) -> [PatternItem] {
         var items: [PatternItem] = []
@@ -480,6 +489,12 @@ extension ICUDateFormat {
             pattern = stored(1, time)
         } else {
             pattern = ""
+        }
+        // ICU4C's SimpleDateFormat writes the first year of an era as "元" (gannen) in the Japanese calendar of ja,
+        // whenever the pattern has the year character 年 outside quotes and no numbering of its own.
+        if fieldDigits.isEmpty, names.calendar == "japanese", locale.split(whereSeparator: { $0 == "-" || $0 == "_" }).first == "ja",
+           DatePattern.hasHanYearCharacter(pattern) {
+            fieldDigits = ICUDateFormatter.fieldDigits("y=jpanyear", letters: Set("y".utf8), pattern: pattern, table: numbers, from: numbersPlace.start)
         }
         return ICUDateFormatter(pattern: pattern, names: names, digits: numbers.defaultDigits(from: numbersPlace.start), fieldDigits: fieldDigits,
                                 calendarFunction: calendar.fields, isComplete: names.isComplete && place.isComplete && numbersPlace.isComplete)
