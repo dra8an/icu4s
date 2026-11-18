@@ -179,6 +179,8 @@ python3 -I -B Verification/incaltst_cases.py $ICU_DATA/.. > Tests/Golden/incalts
 python3 -I -B Verification/caltest_cases.py $ICU_DATA/.. > Tests/Golden/caltest-basic-conversion.tsv
 # The Julian dates of ICU4C's calcasts.cpp.
 python3 -I -B Verification/calcasts_cases.py $ICU_DATA/.. > Tests/Golden/calcasts-cases.tsv
+# The cases of one measure of ICU4C's measfmttest.cpp.
+python3 -I -B Verification/measfmttest_cases.py $ICU_DATA/.. > Tests/Golden/measfmttest-cases.tsv
 python3 -I -B Verification/dtfmttst_fields.py $DTFMTTST | icu $W/icu_resolve > Tests/Golden/dtfmttst-fields.tsv
 wc -l Tests/Golden/dtfmttst-*.tsv | sed 's/^ *//'
 }

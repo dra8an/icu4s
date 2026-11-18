@@ -1,0 +1,98 @@
+TestGram	en	unit/gram unit-width-short	1	1 g
+TestGram	en	unit/g-force unit-width-short	1	1 G
+TestGreek	el-GR	unit/second unit-width-full-name	1	1 δευτερόλεπτο
+TestGreek	el-GR	unit/minute unit-width-full-name	1	1 λεπτό
+TestGreek	el-GR	unit/hour unit-width-full-name	1	1 ώρα
+TestGreek	el-GR	unit/day unit-width-full-name	1	1 ημέρα
+TestGreek	el-GR	unit/week unit-width-full-name	1	1 εβδομάδα
+TestGreek	el-GR	unit/month unit-width-full-name	1	1 μήνας
+TestGreek	el-GR	unit/year unit-width-full-name	1	1 έτος
+TestGreek	el-GR	unit/second unit-width-short	1	1 δευτ.
+TestGreek	el-GR	unit/minute unit-width-short	1	1 λ.
+TestGreek	el-GR	unit/hour unit-width-short	1	1 ώ.
+TestGreek	el-GR	unit/day unit-width-short	1	1 ημέρα
+TestGreek	el-GR	unit/week unit-width-short	1	1 εβδ.
+TestGreek	el-GR	unit/month unit-width-short	1	1 μήν.
+TestGreek	el-GR	unit/year unit-width-short	1	1 έτ.
+TestGreek	el-GR	unit/second unit-width-full-name	7	7 δευτερόλεπτα
+TestGreek	el-GR	unit/minute unit-width-full-name	7	7 λεπτά
+TestGreek	el-GR	unit/hour unit-width-full-name	7	7 ώρες
+TestGreek	el-GR	unit/day unit-width-full-name	7	7 ημέρες
+TestGreek	el-GR	unit/week unit-width-full-name	7	7 εβδομάδες
+TestGreek	el-GR	unit/month unit-width-full-name	7	7 μήνες
+TestGreek	el-GR	unit/year unit-width-full-name	7	7 έτη
+TestGreek	el-GR	unit/second unit-width-short	7	7 δευτ.
+TestGreek	el-GR	unit/minute unit-width-short	7	7 λ.
+TestGreek	el-GR	unit/hour unit-width-short	7	7 ώ.
+TestGreek	el-GR	unit/day unit-width-short	7	7 ημέρες
+TestGreek	el-GR	unit/week unit-width-short	7	7 εβδ.
+TestGreek	el-GR	unit/month unit-width-short	7	7 μήν.
+TestGreek	el-GR	unit/year unit-width-short	7	7 έτ.
+TestGreek	el	unit/second unit-width-full-name	1	1 δευτερόλεπτο
+TestGreek	el	unit/minute unit-width-full-name	1	1 λεπτό
+TestGreek	el	unit/hour unit-width-full-name	1	1 ώρα
+TestGreek	el	unit/day unit-width-full-name	1	1 ημέρα
+TestGreek	el	unit/week unit-width-full-name	1	1 εβδομάδα
+TestGreek	el	unit/month unit-width-full-name	1	1 μήνας
+TestGreek	el	unit/year unit-width-full-name	1	1 έτος
+TestGreek	el	unit/second unit-width-short	1	1 δευτ.
+TestGreek	el	unit/minute unit-width-short	1	1 λ.
+TestGreek	el	unit/hour unit-width-short	1	1 ώ.
+TestGreek	el	unit/day unit-width-short	1	1 ημέρα
+TestGreek	el	unit/week unit-width-short	1	1 εβδ.
+TestGreek	el	unit/month unit-width-short	1	1 μήν.
+TestGreek	el	unit/year unit-width-short	1	1 έτ.
+TestGreek	el	unit/second unit-width-full-name	7	7 δευτερόλεπτα
+TestGreek	el	unit/minute unit-width-full-name	7	7 λεπτά
+TestGreek	el	unit/hour unit-width-full-name	7	7 ώρες
+TestGreek	el	unit/day unit-width-full-name	7	7 ημέρες
+TestGreek	el	unit/week unit-width-full-name	7	7 εβδομάδες
+TestGreek	el	unit/month unit-width-full-name	7	7 μήνες
+TestGreek	el	unit/year unit-width-full-name	7	7 έτη
+TestGreek	el	unit/second unit-width-short	7	7 δευτ.
+TestGreek	el	unit/minute unit-width-short	7	7 λ.
+TestGreek	el	unit/hour unit-width-short	7	7 ώ.
+TestGreek	el	unit/day unit-width-short	7	7 ημέρες
+TestGreek	el	unit/week unit-width-short	7	7 εβδ.
+TestGreek	el	unit/month unit-width-short	7	7 μήν.
+TestGreek	el	unit/year unit-width-short	7	7 έτ.
+Test20332_PersonUnits	en-us	unit/year-person unit-width-narrow	25	25y
+Test20332_PersonUnits	en-us	unit/year-person unit-width-short	25	25 yrs
+Test20332_PersonUnits	en-us	unit/year-person unit-width-full-name	25	25 years
+Test20332_PersonUnits	en-us	unit/month-person unit-width-narrow	25	25m
+Test20332_PersonUnits	en-us	unit/month-person unit-width-short	25	25 mths
+Test20332_PersonUnits	en-us	unit/month-person unit-width-full-name	25	25 months
+Test20332_PersonUnits	en-us	unit/week-person unit-width-narrow	25	25w
+Test20332_PersonUnits	en-us	unit/week-person unit-width-short	25	25 wks
+Test20332_PersonUnits	en-us	unit/week-person unit-width-full-name	25	25 weeks
+Test20332_PersonUnits	en-us	unit/day-person unit-width-narrow	25	25d
+Test20332_PersonUnits	en-us	unit/day-person unit-width-short	25	25 days
+Test20332_PersonUnits	en-us	unit/day-person unit-width-full-name	25	25 days
+TestSimplePer	en	unit/pound-per-second unit-width-full-name	1	1 pound per second
+TestSimplePer	en	unit/pound-per-second unit-width-full-name	2	2 pounds per second
+TestSimplePer	en	unit/pound-per-minute unit-width-full-name	1	1 pound per minute
+TestSimplePer	en	unit/pound-per-minute unit-width-full-name	2	2 pounds per minute
+TestSimplePer	en	unit/pound-per-second unit-width-short	1	1 lb/s
+TestSimplePer	en	unit/pound-per-second unit-width-short	2	2 lb/s
+TestSimplePer	en	unit/pound-per-minute unit-width-short	1	1 lb/min
+TestSimplePer	en	unit/pound-per-minute unit-width-short	2	2 lb/min
+TestSimplePer	en	unit/pound-per-second unit-width-narrow	1	1#/s
+TestSimplePer	en	unit/pound-per-second unit-width-narrow	2	2#/s
+TestSimplePer	en	unit/pound-per-minute unit-width-narrow	1	1#/min
+TestSimplePer	en	unit/pound-per-minute unit-width-narrow	2	2#/min
+TestSimplePer	en	unit/pound-per-second unit-width-short	23.3	23.3 lb/s
+TestSimplePer	en	unit/pound-per-second unit-width-short	23.3	23.3 lb/s
+TestSimplePer	en	unit/pound-per-minute unit-width-short	23.3	23.3 lb/min
+TestSimplePer	en	unit/pound-per-minute unit-width-short	23.3	23.3 lb/min
+TestNumeratorPlurals	pl	unit/foot-per-second unit-width-full-name	1	1 stopa na sekundę
+TestNumeratorPlurals	pl	unit/foot-per-second unit-width-full-name	2	2 stopy na sekundę
+TestNumeratorPlurals	pl	unit/foot-per-second unit-width-full-name	5	5 stóp na sekundę
+TestNumeratorPlurals	pl	unit/foot-per-second unit-width-full-name	1.5	1,5 stopy na sekundę
+TestUnitPerUnitResolution	en	unit/pound-force-per-square-inch unit-width-short	50	50 psi
+TestIndividualPluralFallback	fr-CA	unit/generic unit-width-short	2	2°
+Test10219FractionalPlurals	en	unit/minute unit-width-full-name precision-integer rounding-mode-down	1.588	1 minute
+Test10219FractionalPlurals	en	unit/minute unit-width-full-name .0 rounding-mode-down	1.588	1.5 minutes
+Test10219FractionalPlurals	en	unit/minute unit-width-full-name .00 rounding-mode-down	1.588	1.58 minutes
+Test10219FractionalPlurals	en	unit/minute unit-width-full-name precision-integer rounding-mode-down	1.011	1 minute
+Test10219FractionalPlurals	en	unit/minute unit-width-full-name .0 rounding-mode-down	1.011	1.0 minutes
+Test10219FractionalPlurals	en	unit/minute unit-width-full-name .00 rounding-mode-down	1.011	1.01 minutes
