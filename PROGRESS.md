@@ -128,7 +128,7 @@ Open, in the order that I would do them:
 3. (done, B10) Date intervals (`dtifmtts.cpp`).
 4. (done, B11; likely subtags at run time still open) The keywords of a locale: `-u-ca-`, `-u-nu-`, `-u-hc-`, `-u-rg-`; the calendar of a locale (`fa` is Persian); the hour cycle of a region that is not a locale of the data.
 5. (done, B13) Capitalization context (`TestContext`).
-6. Calendars as objects: from fields to a point in time, add, roll (`caltest.cpp`, `calregts.cpp`, `incaltst.cpp`, `dadrcal.cpp`): the library has only the way from a point in time to fields.
+6. (waits for the user, decision 76) Calendars as objects: from fields to a point in time, add, roll (`caltest.cpp`, `calregts.cpp`, `incaltst.cpp`, `dadrcal.cpp`): the library has only the way from a point in time to fields.
 7. Parsing: not planned yet.
 8. The modules (decision 29), the Japanese eras as data (decision 17).
 
