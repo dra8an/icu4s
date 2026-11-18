@@ -116,6 +116,16 @@ func seconds(_ year: Int, _ month: Int, _ day: Int, _ hour: Int = 0, _ minute: I
         #expect(try text("af-u-fw-mon", -12_244_046_400) == "1581 52 4 5 5 4 356 1581 Vrydag")
     }
 
+    /// The calendar that an identifier asks for (values of ICU4C 80; all identifiers in Scripts/verify-icu4c.sh dates).
+    @Test func calendarOfLocale() {
+        let cases = ["en-u-ca-xyz": "gregorian", "en-u-ca-ethioaa": "ethiopic-amete-alem", "fa": "persian", "fa-u-ca-japanese": "japanese",
+                     "fa-AF": "persian", "lrc-IQ": "gregorian", "ps-PK": "gregorian", "shn-TH": "buddhist", "th": "buddhist",
+                     "th-u-ca-gregory": "gregorian", "und": "gregorian", "uz-Arab": "persian"]
+        for (identifier, calendar) in cases {
+            #expect(full.dateFormat.calendarIdentifier(ofLocaleIdentifier: identifier) == calendar, "\(identifier)")
+        }
+    }
+
     @Test func digits() {
         #expect(Digits.latin.text(7, minimum: 2) == "07" && Digits.latin.text(2024) == "2024" && Digits.latin.text(0) == "0")
         // ICU4C's rules %roman-upper and %roman-lower (data/rbnf/root.txt).

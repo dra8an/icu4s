@@ -90,6 +90,12 @@ case "zones":
         }
         print(out, terminator: "")
     }
+case "calendar-of":
+    // icu4s-verify calendar-of     standard input: one identifier on each line; the output as
+    // Verification/oracle/icu_calendar_type.cpp: the identifier and the calendar that it asks for.
+    while let locale = readLine() {
+        print("\(locale)\t\(data.dateFormat.calendarIdentifier(ofLocaleIdentifier: locale))")
+    }
 case "intervals":
     // icu4s-verify intervals <calendar> <zone> <skeleton>...     standard input: one locale on each line; the output as
     // Verification/oracle/icu_date_intervals.cpp ("^" before a skeleton: the capital at the start of a sentence).

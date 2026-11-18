@@ -477,6 +477,17 @@ extension ICUDateFormat {
         chosen(calendarIdentifier, calendars).flatMap { resolve(nil, nil, pattern, $0, identifier) }
     }
 
+    /// The calendar that a locale asks for, as ICU4C's Calendar::getCalendarTypeFromLocale finds it: the keyword
+    /// `-u-ca-` (or `@calendar=`) when it names a calendar, else the first calendar that the region of the locale
+    /// prefers ("persian" for "fa", "buddhist" for "th"), else "gregorian". A formatter takes it as its calendar
+    /// identifier; the formatter itself never reads the keyword (decision 71).
+    public func calendarIdentifier(ofLocaleIdentifier identifier: String) -> String {
+        if let keyword = LocaleKeywords(identifier)["ca"], keyword != "generic", calendarCodes[keyword] != nil { return keyword }
+        let table = TableReader(table: names, locales: locales, kind: 2, name: "dates/names")
+        let start = LocaleStart(table: table, kind: "dates/names", identifier: identifier).start
+        return table.find(from: start, key: 4).map { table.string($0.reference) } ?? "gregorian"
+    }
+
     func chosen(_ identifier: String, _ calendars: [ICUCalendarIdentifier]) -> ICUCalendarIdentifier? {
         let wanted = identifier.lowercased()
         return calendars.first { String(cString: $0.identifier) == wanted }

@@ -209,6 +209,11 @@ class DateNames:
         for element in supplemental.findall("./timeData/hours"):
             for region in element.get("regions").split():
                 self.hours[region] = "%s|%s" % (element.get("preferred"), element.get("allowed"))
+        # The calendars that a region prefers, the first first.
+        self.calendar_preferences = {}
+        for element in supplemental.findall("./calendarPreferenceData/calendarPreference"):
+            for region in element.get("territories").split():
+                self.calendar_preferences[region] = element.get("ordering").split()
         # A calendar can inherit the eras of another one (the Japanese calendar: the Gregorian eras).
         self.inherited_eras = {}
         supplemental = ElementTree.parse(os.path.join(cldr_folder, "supplemental", "supplementalData.xml")).getroot()
@@ -235,6 +240,10 @@ class DateNames:
                     if cldr.usable(element, self.skipped):
                         entries[1 << 16 | tables.FIELD_NAMES.index(field.get("type"))] = element.text or ""
 
+    def calendar_of(self, region):
+        """The calendar of a region: the first that it prefers, or else the first that the world prefers."""
+        return self.calendar_preferences.get(region, self.calendar_preferences["001"])[0]
+
     def week_rule(self, region):
         """The week rule of a region, or else of the world: the first day of the week and the days of the first week."""
         return "%d%d" % (self.first_day.get(region, self.first_day["001"]), self.min_days.get(region, self.min_days["001"]))
@@ -255,6 +264,10 @@ class DateNames:
         # The week rule of each locale, from its region.
         for locale, region in cldr.regions_of(self.cldr_folder, locales.parents).items():
             self.own[locale][tables.WEEK_RULE_KEY] = self.week_rule(region)
+        # The calendar of each locale with no keyword (Calendar::getCalendarTypeFromLocale of ICU4C): the first that its
+        # region prefers ("fa" is IR: Persian). Root has the calendar of the world.
+        for locale, region in cldr.regions_of(self.cldr_folder, locales.parents).items():
+            self.own[locale][tables.CALENDAR_KEY] = self.calendar_of(region)
         # The hour cycle of each locale, as ICU4C finds it: by language and region, then by region.
         # With no region in the identifier, the language and the region are those of the likely subtags.
         for locale, region in cldr.regions_of(self.cldr_folder, locales.parents, root_region=None).items():

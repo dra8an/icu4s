@@ -137,6 +137,10 @@ def pack(args):
             rule = kinds[1].week_rule(region)
             if names.lookup(locales, alias, tables.WEEK_RULE_KEY)[0] != rule:
                 names.entries.setdefault(alias, {})[tables.WEEK_RULE_KEY] = rule
+            # The calendar of the region, the same way.
+            calendar = kinds[1].calendar_of(region)
+            if names.lookup(locales, alias, tables.CALENDAR_KEY)[0] != calendar:
+                names.entries.setdefault(alias, {})[tables.CALENDAR_KEY] = calendar
         else:
             # The region for the generic names of zones: "ars" is "ar-SA", so its region is SA, not the one of "ar".
             for step in locales.chain(alias):

@@ -89,7 +89,7 @@ read -r -a CALENDARS < $W/calendars.txt
 
 # ---------------------------------------------------------------------------------------------------- dates
 dates() {
-oracle icu_dates.cpp "$I18N"; oracle icu_relative.cpp "$I18N"; oracle icu_relative_styles.cpp "$I18N"; oracle icu_date_intervals.cpp "$I18N"; oracle icu_format.cpp "$I18N"; oracle icu_pattern.cpp "$I18N"; oracle icu_skeletons.cpp "$I18N"; oracle icu_resolve.cpp "$I18N"
+oracle icu_dates.cpp "$I18N"; oracle icu_relative.cpp "$I18N"; oracle icu_relative_styles.cpp "$I18N"; oracle icu_date_intervals.cpp "$I18N"; oracle icu_format.cpp "$I18N"; oracle icu_pattern.cpp "$I18N"; oracle icu_skeletons.cpp "$I18N"; oracle icu_calendar_type.cpp "$I18N"; oracle icu_resolve.cpp "$I18N"
 {
 echo "== dates/names =="
 $VERIFY dates "${CALENDARS[@]}" < $W/locales.txt > $W/dates-swift.txt
@@ -151,6 +151,12 @@ $VERIFY format gregorian 0 1700000000 < $W/keywords.txt > $W/keywords-swift.txt
 icu $W/icu_format gregorian 0 1700000000 < $W/keywords.txt > $W/keywords-icu.txt
 python3 -I -B Verification/compare_lines.py $W/keywords-swift.txt $W/keywords-icu.txt | cut -c1-300
 awk -F'\t' 'NR==FNR {wanted[$1]=1; next} ($1 in wanted)' Verification/keyword-identifiers.txt $W/keywords-icu.txt > Tests/Golden/format-keywords-icu4c.txt
+echo
+echo "== the calendar of a locale (Calendar::createInstance): every identifier, alone and with ca japanese, gregory, xyz, ethioaa =="
+awk '!/-NY$/ {print $0; print $0"-u-ca-japanese"; print $0"-u-ca-gregory"; print $0"-u-ca-xyz"; print $0"-u-ca-ethioaa"}' $W/locales.txt > $W/calendar-of.txt
+$VERIFY calendar-of < $W/calendar-of.txt > $W/calendar-of-swift.txt
+icu $W/icu_calendar_type < $W/calendar-of.txt > $W/calendar-of-icu.txt
+echo "compared: $(wc -l < $W/calendar-of-icu.txt | tr -d ' '). Different: $(diff $W/calendar-of-swift.txt $W/calendar-of-icu.txt | grep -c '^<' || true)"
 echo
 echo "== the keyword hc: every identifier with h11, h12, h23, h24; the date and time styles, and the best pattern for $(wc -l < Verification/skeletons.txt | tr -d ' ') skeletons =="
 awk '!/-NY$/ {print $0"-u-hc-h11"; print $0"-u-hc-h12"; print $0"-u-hc-h23"; print $0"-u-hc-h24"}' $W/locales.txt > $W/hc.txt
