@@ -179,6 +179,8 @@ struct ZoneNames: Sendable {
 
     /// An offset from UTC with the words of the locale: "GMT+01:00", or "GMT+1" in the short form.
     func localizedGMT(_ offset: Int, short: Bool) -> String {
+        // ICU4C writes no offset of 24 hours or more (a fixed offset can be one); the field is empty.
+        guard abs(offset) < 86_400 else { return "" }
         let gmt = text(0, 1) ?? "GMT{0}"
         // The offset 0 has a format of its own only when the locale gives one. CLDR 49 has none, and
         // ICU4C 80 then writes "GMT+0" and "GMT+00:00".
@@ -215,6 +217,8 @@ struct ZoneNames: Sendable {
     /// `short`: a whole hour has no minutes. `seconds`: an offset with seconds shows them.
     static func iso8601(_ offset: Int, extended: Bool, zulu: Bool, short: Bool, seconds withSeconds: Bool) -> String {
         let value = abs(offset)
+        // ICU4C writes no offset of 24 hours or more; the field is empty.
+        guard value < 86_400 else { return "" }
         if zulu && (value == 0 || (!withSeconds && value < 60)) { return "Z" }
         let fields = [value / 3600, value / 60 % 60, value % 60]
         var last = withSeconds ? 2 : 1
@@ -257,8 +261,9 @@ extension ICUDateFormatter {
         let names = context.zone.map { ZoneNames(table: $0.names, locale: requestedLocale, digits: digits) }
         func gmt(short: Bool) -> String {
             if let names { return names.localizedGMT(context.offset, short: short) }
-            // No zone, so no table of names: the format of root.
+            // No zone, so no table of names: the format of root. No offset of 24 hours or more, as in ICU4C.
             let value = abs(context.offset)
+            guard value < 86_400 else { return "" }
             var text = (context.offset < 0 ? "-" : "+") + digits.text(value / 3600, minimum: short ? 1 : 2)
             if !short || value % 3600 != 0 { text += ":" + digits.text(value / 60 % 60, minimum: 2) }
             if value % 60 != 0 { text += ":" + digits.text(value % 60, minimum: 2) }
