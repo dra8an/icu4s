@@ -109,16 +109,24 @@ ICU4C reads keywords from the identifier: `-u-ca-` (`@calendar=`), `-u-nu-` (`nu
 
 ### B12, code size (2026-11-18)
 
-- [x] B12. The relative date styles (B9c) to the product `ICU4SRelativeDates`, and date intervals (B10b) to a product of their own, `ICU4SDateIntervals`, with the internals of the core that they use as `package`. Check: the example app no longer has their code.
+- [x] B12. The relative date styles (B9c) to a product of their own, `ICU4SRelativeDateStyles` (not `ICU4SRelativeDates`, which needs number formatting), and date intervals (B10b) to a product of their own, `ICU4SDateIntervals`, with the internals of the core that they use as `package`. Check: the example app no longer has their code.
+
+### Plan of B13, the capitalization contexts (2026-11-18)
+
+ICU4C's date formatter writes the first field with a capital at the start of a sentence (done), and for a list or menu and for a text alone where the locale's `contextTransforms` say so for the kind of the field (month, day, era, in format or stand-alone form). ICU4C reads the whole `contextTransforms` table of the nearest locale that has one.
+
+- [ ] B13a. Data: the flags of each usage type as ICU4C reads them, a per-locale value of `dates/names` (calendar 0, set 0, item 5); compared with the `contextTransforms` of ICU4C's locale files.
+- [ ] B13b. `ICUDateCapitalization.uiListOrMenu` and `.standalone`, and a public `capitalization` of the date formatter; the relative date styles (usage "relative"); intervals. Oracles: the date styles and the relative date styles with each context, every identifier.
+- [ ] B13c. ICU4C's cases: `dtfmttst.cpp` TestContext, the list and stand-alone cases of `dtifmtts.cpp` testContext and `cdateintervalformattest.c`, and the contexts of `format.txt` and `cdattst.c`.
 
 ### The state of date formatting (2026-11-17)
 Done: names, styles, patterns, skeletons, 19 calendars, weeks, time zones (rules, all name forms), alias locales; compared with ICU4C for 960 identifiers; ICU4C's own tests where they format (`format.txt`, `dtptngts.cpp` in part, `dtfmttst.cpp` in part, `erarulestest.cpp` in part).
 
 Open, in the order that I would do them:
 1. (done) The day of the month as "1st" (`ddd`).
-2. Relative dates ("tomorrow", "in 3 days"; `reldatefmttest.cpp`, `TestRelative*`, the relative styles of `format.txt`): needs plural rules.
+2. (done, B9) Relative dates ("tomorrow", "in 3 days"; `reldatefmttest.cpp`, `TestRelative*`, the relative styles of `format.txt`): needs plural rules.
 3. (done, B10) Date intervals (`dtifmtts.cpp`).
-4. (B11) The keywords of a locale: `-u-ca-`, `-u-nu-`, `-u-hc-`, `-u-rg-`; the calendar of a locale (`fa` is Persian); the hour cycle of a region that is not a locale of the data.
+4. (done, B11; likely subtags at run time still open) The keywords of a locale: `-u-ca-`, `-u-nu-`, `-u-hc-`, `-u-rg-`; the calendar of a locale (`fa` is Persian); the hour cycle of a region that is not a locale of the data.
 5. Capitalization context (`TestContext`).
 6. Calendars as objects: from fields to a point in time, add, roll (`caltest.cpp`, `calregts.cpp`, `incaltst.cpp`, `dadrcal.cpp`): the library has only the way from a point in time to fields.
 7. Parsing: not planned yet.
