@@ -3,7 +3,7 @@
 // identifiers is in Scripts/verify-icu4c.sh dates.
 
 import Testing
-import ICU4S
+@testable import ICU4S
 import ICU4SNumbers
 import ICU4SRelativeDates
 import ICU4STestSupport
@@ -131,6 +131,62 @@ import ICU4STestSupport
         }
         #expect(wrong.isEmpty, "\(wrong.prefix(5))")
         #expect(count == 288)
+    }
+
+    /// ICU4C's crelativedateformattest.c, TestRelDateFmt (Tests/Golden/crelativedateformattest-cases.tsv, taken out by
+    /// Verification/crelativedateformattest_cases.py): format and formatNumeric for 11 offsets, with the default number
+    /// format or exactly N fraction digits rounded down. The contexts of the middle of a sentence and stand-alone
+    /// change nothing in ICU4C's formatter; only the start of a sentence does.
+    @Test func TestRelDateFmt() {
+        var wrong: [String] = [], count = 0
+        for line in golden("crelativedateformattest-cases.tsv") {
+            let f = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
+            var options: ICUNumberOptions?
+            if let places = Int(f[1]), places >= 0 {
+                options = ICUNumberOptions()
+                options!.precision = .fraction(min: places, max: places)
+                options!.roundingMode = .down
+            }
+            let style: ICURelativeDateStyle = f[2] == "short" ? .short : f[2] == "narrow" ? .narrow : .long
+            let formatter = LoadedData.full.relativeDateFormat.formatter(style: style,
+                                                                          capitalization: f[3].hasSuffix("BEGINNING_OF_SENTENCE") ? .beginningOfSentence : .none,
+                                                                          numberOptions: options, inLocaleIdentifier: f[0])
+            let unit = ICURelativeDateTimeUnit(rawValue: Int(f[4])!)!, offset = Double(f[5])!
+            let text = formatter.format(offset: offset, unit), numeric = formatter.formatNumeric(offset, unit)
+            if text != f[6] || numeric != f[7] { wrong.append("\(f[0]) \(f[1]) \(f[2]) \(f[4]) \(f[5]): \(text) / \(numeric) | ICU4C \(f[6]) / \(f[7])") }
+            count += 1
+        }
+        #expect(wrong.isEmpty, "\(wrong.prefix(6))")
+        #expect(count == 110)
+    }
+
+    /// crelativedateformattest.c, TestCombineDateTime.
+    @Test func TestCombineDateTime() {
+        #expect(LoadedData.full.relativeDateFormat.formatter(inLocaleIdentifier: "en").combineDateAndTime("yesterday", "3:45 PM") == "yesterday, 3:45 PM")
+    }
+
+    /// cdattst.c, TestRelativeDateFormat: in en_US and US/Pacific, today at 18:49 and the days around it, the relative
+    /// date style with the short time has the text of the relative date alone and of the time alone. (ICU4C's test also
+    /// reads and changes the patterns, and parses: not in the library.)
+    @Test func TestRelativeDateFormat() throws {
+        let data = LoadedData.full
+        let tables = ICURelativeDateStyleFormat(names: data.dateFormat.names, patterns: data.dateFormat.patterns, numbers: data.dateFormat.numbers,
+                                                relative: data.relativeDateFormat.relative, locales: data.dateFormat.locales)
+        let pacific = try #require(data.timeZones.zone(identifier: "US/Pacific"))
+        let now = 1_763_000_000.0
+        let local = Int(now) + pacific.totalOffset(atSecondsSince1970: now), day = Int((Double(local) / 86_400).rounded(.down))
+        let time = try #require(data.dateFormat.formatter(time: .short, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: "en-US"))
+        for style in ICUDateStyle.allCases {
+            let both = try #require(tables.formatter(date: style, time: .short, among: allCalendars, inLocaleIdentifier: "en-US"))
+            let date = try #require(tables.formatter(date: style, among: allCalendars, inLocaleIdentifier: "en-US"))
+            for offset in -2...2 {
+                let wall = (day + offset) * 86_400 + 18 * 3600 + 49 * 60, zoneOffset = pacific.offset(atLocalSeconds: wall)
+                let seconds = Double(wall - zoneOffset.standard - zoneOffset.daylight)
+                let text = both.format(secondsSince1970: seconds, in: pacific, now: now)
+                let dateText = date.format(secondsSince1970: seconds, in: pacific, now: now), timeText = time.format(secondsSince1970: seconds, in: pacific)
+                #expect(text.contains(dateText) && text.contains(timeText) && text.contains("49"), "\(style) \(offset): \(text)")
+            }
+        }
     }
 }
 

@@ -13,6 +13,8 @@ import ICU4STestSupport
 @Suite struct ICU4CDataDrivenFormatTests {
     struct Case {
         let test: String, number: Int, locale: String, calendar: String, zone: String, spec: String, millis: Double?, expected: String
+        /// A date from the current time: "RELATIVE_ADD:DATE=-1,HOUR_OF_DAY=17,MINUTE=0,SECOND=0", "RELATIVE_MILLIS=0".
+        let relative: String?
 
         init(_ line: Substring) {
             let fields = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
@@ -26,13 +28,48 @@ import ICU4STestSupport
             zone = fields[3].isEmpty ? "America/Los_Angeles" : fields[3]
             spec = fields[4]
             millis = Double(fields[5])
+            relative = fields[5].hasPrefix("RELATIVE_") ? fields[5] : nil
             expected = fields[6]
         }
 
         /// The text that the library gives. nil: the case needs something that the library does not have.
         func text() throws -> String? {
-            guard let millis else { return nil }                      // a date from the current time
             let zone = try #require(full.timeZones.zone(identifier: zone))
+            let now = Date().timeIntervalSince1970
+            var seconds: Double
+            if let millis {
+                seconds = millis / 1000
+            } else if let relative, relative.hasPrefix("RELATIVE_MILLIS=") {
+                seconds = now + Double(relative.dropFirst("RELATIVE_MILLIS=".count))! / 1000
+            } else if let relative, relative.hasPrefix("RELATIVE_ADD:") {
+                // The time of now in the zone, with days added and the fields that the case sets.
+                var values: [String: Int] = [:]
+                for pair in relative.dropFirst("RELATIVE_ADD:".count).split(separator: ",") {
+                    let parts = pair.split(separator: "=")
+                    values[String(parts[0])] = Int(parts[1])!
+                }
+                let local = Int(now) + zone.totalOffset(atSecondsSince1970: now)
+                var day = Int((Double(local) / 86_400).rounded(.down)), time = local - day * 86_400
+                day += values["DATE"] ?? 0
+                if let hour = values["HOUR_OF_DAY"] { time = hour * 3600 + (values["MINUTE"] ?? 0) * 60 + (values["SECOND"] ?? 0) }
+                let wall = day * 86_400 + time, offset = zone.offset(atLocalSeconds: wall)
+                seconds = Double(wall - offset.standard - offset.daylight)
+            } else {
+                return nil
+            }
+            // A relative date style: "DATE=RELATIVE_FULL", with or without a time style.
+            if spec.contains("RELATIVE_") {
+                var date: ICUDateStyle?, time: ICUDateStyle?
+                for pair in spec.split(separator: ",") {
+                    let parts = pair.split(separator: "=")
+                    let style = ["FULL": ICUDateStyle.full, "LONG": .long, "MEDIUM": .medium, "SHORT": .short][String(parts[1]).replacingOccurrences(of: "RELATIVE_", with: "")]
+                    if parts[0] == "DATE" { date = style } else { time = style }
+                }
+                let tables = ICURelativeDateStyleFormat(names: full.dateFormat.names, patterns: full.dateFormat.patterns, numbers: full.dateFormat.numbers,
+                                                        relative: full.relativeDateFormat.relative, locales: full.dateFormat.locales)
+                let formatter = try #require(tables.formatter(date: date, time: time, calendarIdentifier: calendar, among: allCalendars, inLocaleIdentifier: locale))
+                return formatter.format(secondsSince1970: seconds, in: zone, now: now)
+            }
             let formatter: ICUDateFormatter
             if spec.hasPrefix("PATTERN=") {
                 formatter = try #require(full.dateFormat.formatter(pattern: String(spec.dropFirst(8)), calendarIdentifier: calendar, among: allCalendars, inLocaleIdentifier: locale))
@@ -46,7 +83,7 @@ import ICU4STestSupport
                 }
                 formatter = try #require(full.dateFormat.formatter(date: styles["DATE"], time: styles["TIME"], calendarIdentifier: calendar, among: allCalendars, inLocaleIdentifier: locale))
             }
-            return formatter.format(secondsSince1970: millis / 1000, in: zone)
+            return formatter.format(secondsSince1970: seconds, in: zone)
         }
     }
 
@@ -69,7 +106,6 @@ import ICU4STestSupport
     /// as fields of the calendar. ICU4C turned them into points in time (Tests/Golden/dtfmttst-fields.tsv).
     @Test func testNonGregoFmtParse() throws { try run("TestNonGregoFmtParse", expectedCount: 16, file: "dtfmttst-fields.tsv") }
 
-    /// 18 of the 19 cases have a relative style or a date from the current time ("tomorrow", "yesterday, 5:00 PM"):
-    /// the library has no relative styles yet. One case is a time style at a fixed time.
-    @Test func testFormatRelative() throws { try run("TestFormatRelative", expectedCount: 1, skipped: 18) }
+    /// The relative styles ("tomorrow", "yesterday, 5:00 PM"), with dates from the current time.
+    @Test func testFormatRelative() throws { try run("TestFormatRelative", expectedCount: 19) }
 }

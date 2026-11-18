@@ -2,7 +2,7 @@
 // (intltest/dadrfmt.cpp): a calendar of the locale, cleared, with the fields of the case set.
 // Standard input: the lines of Verification/format_txt.py. The default zone is that of intltest, America/Los_Angeles.
 // Each line of the output: the test, the number of the case, locale, zone, spec, the milliseconds, the expected text.
-// A date that depends on the current time ("RELATIVE_...") has "now" for the milliseconds.
+// A date that depends on the current time ("RELATIVE_...") keeps its text ("RELATIVE_ADD:DATE=-1,HOUR_OF_DAY=17").
 
 #include <cstdio>
 #include <cstring>
@@ -38,7 +38,7 @@ int main() {
         if (date.rfind("MILLIS=", 0) == 0) {
             millis = date.substr(7);
         } else if (date.rfind("RELATIVE_", 0) == 0) {
-            millis = "now";
+            millis = date;
         } else {
             UErrorCode status = U_ZERO_ERROR;
             Calendar *calendar = Calendar::createInstance(Locale(locale.c_str()), status);

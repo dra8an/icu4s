@@ -1,25 +1,25 @@
 TestDateFormatBasic	1	en_US@calendar=gregorian		DATE=SHORT,TIME=SHORT	1186624440000	8/8/07, 6:54 PM
 TestDateFormatBasic	2	zh_TW@calendar=roc		DATE=LONG	1232784000000	民國98年1月24日
 TestDateFormatBasic	3	zh_TW@calendar=roc		DATE=LONG	-1891440000000	民國前2年1月24日
-TestFormatRelative	1	en_US@calendar=gregorian		DATE=RELATIVE_SHORT	now	tomorrow
-TestFormatRelative	2	en_US@calendar=gregorian		DATE=RELATIVE_SHORT	now	today
-TestFormatRelative	3	en_US@calendar=gregorian		DATE=RELATIVE_SHORT	now	yesterday
+TestFormatRelative	1	en_US@calendar=gregorian		DATE=RELATIVE_SHORT	RELATIVE_ADD:DATE=1	tomorrow
+TestFormatRelative	2	en_US@calendar=gregorian		DATE=RELATIVE_SHORT	RELATIVE_MILLIS=0	today
+TestFormatRelative	3	en_US@calendar=gregorian		DATE=RELATIVE_SHORT	RELATIVE_ADD:DATE=-1	yesterday
 TestFormatRelative	4	en_US@calendar=gregorian	GMT	DATE=RELATIVE_FULL	1349740740000	Monday, October 8, 2012
 TestFormatRelative	5	en_US@calendar=gregorian	GMT	TIME=LONG	1349740740000	11:59:00 PM GMT
-TestFormatRelative	6	en_US@calendar=gregorian	GMT	TIME=LONG	now	5:00:00 PM GMT
+TestFormatRelative	6	en_US@calendar=gregorian	GMT	TIME=LONG	RELATIVE_ADD:DATE=-1,HOUR_OF_DAY=17,MINUTE=0,SECOND=0	5:00:00 PM GMT
 TestFormatRelative	7	en_US@calendar=gregorian	GMT	DATE=RELATIVE_FULL,TIME=LONG	1349740740000	Monday, October 8, 2012, 11:59:00 PM GMT
 TestFormatRelative	8	en_US@calendar=gregorian	GMT	DATE=RELATIVE_MEDIUM,TIME=SHORT	1349740740000	Oct 8, 2012, 11:59 PM
-TestFormatRelative	9	en_US@calendar=gregorian	GMT	DATE=RELATIVE_FULL,TIME=LONG	now	yesterday, 5:00:00 PM GMT
-TestFormatRelative	10	en_US@calendar=gregorian	GMT	DATE=RELATIVE_MEDIUM,TIME=SHORT	now	yesterday, 5:00 PM
+TestFormatRelative	9	en_US@calendar=gregorian	GMT	DATE=RELATIVE_FULL,TIME=LONG	RELATIVE_ADD:DATE=-1,HOUR_OF_DAY=17,MINUTE=0,SECOND=0	yesterday, 5:00:00 PM GMT
+TestFormatRelative	10	en_US@calendar=gregorian	GMT	DATE=RELATIVE_MEDIUM,TIME=SHORT	RELATIVE_ADD:DATE=-1,HOUR_OF_DAY=17,MINUTE=0,SECOND=0	yesterday, 5:00 PM
 TestFormatRelative	11	pt@calendar=gregorian	GMT	DATE=RELATIVE_FULL,TIME=LONG	1349740740000	segunda-feira, 8 de outubro de 2012 23:59:00 +0 GMT
 TestFormatRelative	12	vi@calendar=gregorian	GMT	DATE=RELATIVE_LONG,TIME=MEDIUM	1349740740000	23:59:00 8 tháng 10, 2012
-TestFormatRelative	13	vi@calendar=gregorian	GMT	DATE=RELATIVE_LONG,TIME=MEDIUM	now	17:00:00 hôm qua
+TestFormatRelative	13	vi@calendar=gregorian	GMT	DATE=RELATIVE_LONG,TIME=MEDIUM	RELATIVE_ADD:DATE=-1,HOUR_OF_DAY=17,MINUTE=0,SECOND=0	17:00:00 hôm qua
 TestFormatRelative	14	el@calendar=gregorian	GMT	DATE=RELATIVE_LONG,TIME=MEDIUM	1349740740000	8 Οκτωβρίου 2012 - 11:59:00 μ.μ.
-TestFormatRelative	15	el@calendar=gregorian	GMT	DATE=RELATIVE_LONG,TIME=MEDIUM	now	χθες - 5:00:00 μ.μ.
-TestFormatRelative	16	mt_MT@calendar=gregorian		DATE=RELATIVE_SHORT	now	għada
-TestFormatRelative	17	mt_MT@calendar=gregorian		DATE=RELATIVE_SHORT	now	illum
-TestFormatRelative	18	mt_MT@calendar=gregorian		DATE=RELATIVE_SHORT	now	lbieraħ
-TestFormatRelative	19	ru		DATE=RELATIVE_SHORT	now	позавчера
+TestFormatRelative	15	el@calendar=gregorian	GMT	DATE=RELATIVE_LONG,TIME=MEDIUM	RELATIVE_ADD:DATE=-1,HOUR_OF_DAY=17,MINUTE=0,SECOND=0	χθες - 5:00:00 μ.μ.
+TestFormatRelative	16	mt_MT@calendar=gregorian		DATE=RELATIVE_SHORT	RELATIVE_ADD:DATE=1	għada
+TestFormatRelative	17	mt_MT@calendar=gregorian		DATE=RELATIVE_SHORT	RELATIVE_MILLIS=0	illum
+TestFormatRelative	18	mt_MT@calendar=gregorian		DATE=RELATIVE_SHORT	RELATIVE_ADD:DATE=-1	lbieraħ
+TestFormatRelative	19	ru		DATE=RELATIVE_SHORT	RELATIVE_ADD:DATE=-2	позавчера
 TestYearLengths	1	en_US@calendar=gregorian		PATTERN=G y	-62135741222000	AD 1
 TestYearLengths	2	en_US@calendar=gregorian		PATTERN=G yy	-62135741222000	AD 01
 TestYearLengths	3	en_US@calendar=gregorian		PATTERN=G yyy	-62135741222000	AD 001
