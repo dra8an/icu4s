@@ -36,10 +36,10 @@ import ICU4STestSupport
         var done = 0, wrong: [String] = []
         for line in golden("dtifmtts-cases.tsv") {
             let f = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
-            // The capitalization for a list or menu and for a text alone is not done (it needs CLDR's contextTransforms).
-            guard f[0] == test, f[4] == "none" || f[4] == "begin" else { continue }
+            guard f[0] == test else { continue }
             let zone = try #require(Self.data.timeZones.zone(identifier: f[3]))
-            let formatter = try Self.formatter(f[1], f[5], calendar: f[2], capitalization: f[4] == "begin" ? .beginningOfSentence : .none)
+            let contexts: [String: ICUDateCapitalization] = ["none": .none, "begin": .beginningOfSentence, "list": .uiListOrMenu, "alone": .standalone]
+            let formatter = try Self.formatter(f[1], f[5], calendar: f[2], capitalization: contexts[f[4]]!)
             let text = Self.format(formatter, Double(f[6])!, Double(f[7])!, in: zone)
             if text != f[8] { wrong.append("\(f[1]) \(f[5]) \(f[6]) – \(f[7]): \(text) | ICU4C \(f[8])") }
             done += 1
@@ -51,8 +51,7 @@ import ICU4STestSupport
     @Test func testFormat() throws { try run("testFormat", count: 305) }
     @Test func testHourMetacharacters() throws { try run("testHourMetacharacters", count: 70) }
     @Test func testFormatMillisecond() throws { try run("testFormatMillisecond", count: 47) }
-    /// cdateintervalformattest.c: 14 of 20 cases; the other 6 are the capitalization for a list and for a text alone.
-    @Test func TestDateIntervalFormat() throws { try run("TestDateIntervalFormat", count: 14) }
+    @Test func TestDateIntervalFormat() throws { try run("TestDateIntervalFormat", count: 20) }
     /// cdateintervalformattest.c: the texts (not the field positions) of 9 skeletons × 9 differences, in GMT.
     @Test func TestFPos_SkelWithSeconds() throws { try run("TestFPos_SkelWithSeconds", count: 81) }
 
@@ -85,8 +84,7 @@ import ICU4STestSupport
         #expect(expected == "Jan 19, 2009\u{2009}\u{2013}\u{2009}Feb 9, 2012")
     }
 
-    /// testContext: the cases with no capital and with the capital at the start of a sentence (the others need
-    /// CLDR's contextTransforms).
+    /// testContext: each capitalization.
     @Test func testContext() throws {
         let start = 1_285_599_629_000.0, day = 86_400_000.0
         let cases: [(String, String, ICUDateCapitalization, Double, String)] = [
@@ -96,6 +94,12 @@ import ICU4STestSupport
             ("cs", "MMMEd", .beginningOfSentence, 60, "Po 27. 9.\u{2009}–\u{2009}pá 26. 11."),
             ("cs", "yMMMM", .beginningOfSentence, 60, "Září–listopad 2010"),
             ("cs", "yMMMM", .beginningOfSentence, 1, "Září 2010"),
+            ("cs", "MMMEd", .uiListOrMenu, 60, "Po 27. 9.\u{2009}–\u{2009}pá 26. 11."),
+            ("cs", "yMMMM", .uiListOrMenu, 60, "Září–listopad 2010"),
+            ("cs", "yMMMM", .uiListOrMenu, 1, "Září 2010"),
+            ("cs", "MMMEd", .standalone, 60, "po 27. 9.\u{2009}–\u{2009}pá 26. 11."),
+            ("cs", "yMMMM", .standalone, 60, "září–listopad 2010"),
+            ("cs", "yMMMM", .standalone, 1, "září 2010"),
         ]
         for (locale, skeleton, capitalization, days, expected) in cases {
             let formatter = try Self.formatter(locale, skeleton, capitalization: capitalization)

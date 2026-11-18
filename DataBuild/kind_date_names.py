@@ -233,6 +233,9 @@ class DateNames:
                                                 for element in usable if element.text == "titlecase-firstword")
         if usages:
             entries[tables.CAPITALIZATION_KEY] = "".join(str(usages.get(name, 0)) for name in tables.CAPITALIZATION_USAGES)
+        # The relative date styles read "contextTransforms/relative" by its path, so a locale without it has its parent's.
+        if "relative" in usages:
+            entries[tables.RELATIVE_CAPITALIZATION_KEY] = str(usages["relative"])
         calendars = root.findall("./dates/calendars/calendar")
         for calendar in calendars:
             if calendar.get("type") not in tables.CALENDARS:

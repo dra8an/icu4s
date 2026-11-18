@@ -4,6 +4,7 @@
 import Foundation
 import Testing
 @testable import ICU4S
+import ICU4SRelativeDateStyles
 import ICU4STestSupport
 
 @Suite struct ICU4CDateFormatCTests {
@@ -61,6 +62,35 @@ import ICU4STestSupport
             // ICU4C's test writes the space before the day period as an ordinary space in some cases; compare without it.
             func plain(_ s: String) -> String { String(s.map { $0 == "\u{202F}" ? " " : $0 }) }
             #expect(plain(text) == plain(expected), "\(locale): \(text)")
+        }
+    }
+
+    /// TestContext: the best pattern of "yMMMM" (fr "MMMM y", cs "LLLL y") with each capitalization, and the relative
+    /// long date ("today", "yesterday") with each one. The middle of a sentence is no capitalization.
+    @Test func TestContext() throws {
+        let gmt = try zone("GMT")
+        let cases: [(String, ICUDateCapitalization, String)] = [
+            ("fr", .none, "juillet 2008"), ("fr", .beginningOfSentence, "Juillet 2008"), ("fr", .uiListOrMenu, "juillet 2008"), ("fr", .standalone, "Juillet 2008"),
+            ("cs", .none, "\u{10D}ervenec 2008"), ("cs", .beginningOfSentence, "\u{10C}ervenec 2008"), ("cs", .uiListOrMenu, "\u{10C}ervenec 2008"),
+            ("cs", .standalone, "\u{10D}ervenec 2008"),
+        ]
+        for (locale, context, expected) in cases {
+            var formatter = try #require(full.dateFormat.formatter(skeleton: "yMMMM", calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: locale))
+            formatter.capitalization = context
+            #expect(formatter.format(secondsSince1970: 1_215_000_000, in: gmt) == expected, "\(locale) \(context)")
+        }
+        let tables = ICURelativeDateStyleFormat(names: full.dateFormat.names, patterns: full.dateFormat.patterns, numbers: full.dateFormat.numbers,
+                                                relative: full.relativeDateFormat.relative, regions: full.dateFormat.regions, locales: full.dateFormat.locales)
+        let relative: [(String, ICUDateCapitalization, String, String)] = [
+            ("en", .none, "today", "yesterday"), ("en", .beginningOfSentence, "Today", "Yesterday"), ("en", .uiListOrMenu, "Today", "Yesterday"),
+            ("en", .standalone, "Today", "Yesterday"),
+            ("nb", .none, "i dag", "i går"), ("nb", .beginningOfSentence, "I dag", "I går"), ("nb", .uiListOrMenu, "i dag", "i går"), ("nb", .standalone, "I dag", "I går"),
+        ]
+        let now = 1_763_000_000.0
+        for (locale, context, today, yesterday) in relative {
+            let formatter = try #require(tables.formatter(date: .long, capitalization: context, among: allCalendars, inLocaleIdentifier: locale))
+            #expect(formatter.format(secondsSince1970: now, in: gmt, now: now) == today, "\(locale) \(context)")
+            #expect(formatter.format(secondsSince1970: now - 86_400, in: gmt, now: now) == yesterday, "\(locale) \(context)")
         }
     }
 

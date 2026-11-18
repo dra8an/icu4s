@@ -39,8 +39,8 @@ compared: 1647360 (locales: 960). The same: 1647304. Different: 56
     locales with a difference: 5. ur-IN 28, ckb 8, ckb-IQ 8, ckb-IR 8, fr-CA 4
     by style: a 1 4 1, a 2 10 6, a 2 12 2, a 3 10 6, n 0 3 2, n 1234.5 3 2, n 2 3 2, n 5 3 2, o -1 12 1, o 0 0 6, o 0 1 2, o 1 0 6, o 1234.5 3 2, o 2 3 2, o 5 3 2, q 0 3 4 2, q 1234.5 3 4 2, q 2 3 4 2, q 21 3 4 2, q 3.5 3 4 2, q 5 3 4 2
 
-== the relative date styles (UDAT_*_RELATIVE): 4 date styles, 3 time styles, the capital, 7 days around today ==
-compared: 161280 (locales: 960). The same: 161280. Different: 0
+== the relative date styles (UDAT_*_RELATIVE): 4 date styles, 3 time styles, 4 capitalizations, 7 days around today ==
+compared: 322560 (locales: 960). The same: 322560. Different: 0
 
 == date intervals: 52 skeletons (^: the capital at the start of a sentence), 11 pairs of points in time, the Gregorian calendar ==
 compared: 549120 (locales: 960). The same: 548690. Different: 430
@@ -70,6 +70,13 @@ compared: 215040 (locales: 960). The same: 215008. Different: 32
     locales with a difference: 1. fr-ML 32
     by style: d3t2 16, d3t3 16
 
+== the capitalization contexts (setContext): the styles with begin, list, alone; 10 patterns (months, days, eras in each form) with list and alone ==
+styles, begin: compared: 40320 (locales: 960). The same: 40314. Different: 6     locales with a difference: 1. fr-ML 6 
+styles, list: compared: 40320 (locales: 960). The same: 40314. Different: 6     locales with a difference: 1. fr-ML 6 
+styles, alone: compared: 40320 (locales: 960). The same: 40314. Different: 6     locales with a difference: 1. fr-ML 6 
+patterns, list: compared: 28800 (locales: 960). The same: 28794. Different: 6     locales with a difference: 2. es-PY 3, es-VE 3 
+patterns, alone: compared: 28800 (locales: 960). The same: 28794. Different: 6     locales with a difference: 2. es-PY 3, es-VE 3 
+
 == date formatting with the keyword nu: every identifier with -u-nu-native, -u-nu-latn, -u-nu-arab; special identifiers ==
 compared: 80864 (locales: 2888). The same: 80852. Different: 12
     locales with a difference: 3. fr-ML-u-nu-arab 4, fr-ML-u-nu-latn 4, fr-ML-u-nu-native 4
@@ -77,6 +84,10 @@ compared: 80864 (locales: 2888). The same: 80852. Different: 12
 
 == the calendar of a locale (Calendar::createInstance): every identifier, alone and with ca japanese, gregory, xyz, ethioaa ==
 compared: 4795. Different: 0
+
+== dates/names: the capitalization of names in a list and alone (contextTransforms), with ICU4C's locale files ==
+locales with a table: 29. The same: 29. Different: 0
+locales with the usage relative: 16. The same: 16. Different: 0
 
 == regions/preferences: the week, the hour cycle and the calendar of each region, with ICU4C's supplementalData ==
 compared: 485 values. The same: 485. Different: 0

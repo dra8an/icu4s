@@ -54,6 +54,23 @@ enum ICU4CSetup {
     }
 }
 
+/// TestContext: a pattern with each capitalization (the middle of a sentence is none), on 2008-07-02.
+@Suite struct ICU4CDateFormatContextTests {
+    @Test func TestContext() throws {
+        let cases: [(String, String, ICUDateCapitalization, String)] = [
+            ("fr", "MMMM y", .none, "juillet 2008"), ("fr", "MMMM y", .beginningOfSentence, "Juillet 2008"),
+            ("fr", "MMMM y", .uiListOrMenu, "juillet 2008"), ("fr", "MMMM y", .standalone, "Juillet 2008"),
+            ("cs", "LLLL y", .none, "\u{10D}ervenec 2008"), ("cs", "LLLL y", .beginningOfSentence, "\u{10C}ervenec 2008"),
+            ("cs", "LLLL y", .uiListOrMenu, "\u{10C}ervenec 2008"), ("cs", "LLLL y", .standalone, "\u{10D}ervenec 2008"),
+        ]
+        for (locale, pattern, context, expected) in cases {
+            var formatter = try ICU4CSetup.formatter(pattern, locale)
+            formatter.capitalization = context
+            #expect(formatter.format(secondsSince1970: 1_215_000_001.979, in: ICU4CSetup.zone) == expected, "\(locale) \(context)")
+        }
+    }
+}
+
 /// TestHCInLocale: the keyword hc in the time styles and the date-time styles, at midnight and at noon (2020-01-01, the zone of the tests).
 @Suite struct ICU4CHourCycleKeywordTests {
     @Test func TestHCInLocale() throws {

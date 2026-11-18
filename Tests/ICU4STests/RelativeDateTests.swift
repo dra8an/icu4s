@@ -109,8 +109,8 @@ import ICU4STestSupport
     }
 
     /// The relative date styles of the date format against ICU4C (Tests/Golden/relative-styles-icu4c.txt: yesterday,
-    /// today and tomorrow at 10:30 UTC, all date styles with no, the medium and the short time, with and without the
-    /// capital at the start of a sentence, in en, de, ar, ja).
+    /// today and tomorrow at 10:30 UTC, all date styles with no, the medium and the short time, with each capitalization
+    /// (none, the start of a sentence, a list or menu, alone), in en, de, ar, ja).
     @Test func relativeStyles() throws {
         let data = LoadedData.full
         let tables = ICURelativeDateStyleFormat(names: data.dateFormat.names, patterns: data.dateFormat.patterns, numbers: data.dateFormat.numbers,
@@ -124,14 +124,15 @@ import ICU4STestSupport
             let code = Array(styles[0].utf8)
             let date = ICUDateStyle(rawValue: Int(code[1]) - 48)!
             let time = code.count > 2 ? ICUDateStyle(rawValue: Int(code[3]) - 48) : nil
-            let formatter = try #require(tables.formatter(date: date, time: time, capitalization: styles.count > 1 ? .beginningOfSentence : .none,
+            let contexts: [Substring: ICUDateCapitalization] = ["cap": .beginningOfSentence, "list": .uiListOrMenu, "alone": .standalone]
+            let formatter = try #require(tables.formatter(date: date, time: time, capitalization: styles.count > 1 ? contexts[styles[1]]! : .none,
                                                           among: allCalendars, inLocaleIdentifier: f[0]))
             let text = formatter.format(secondsSince1970: today + Double(Int(f[2])!) * 86_400 + 37_800, in: utc, now: now)
             if text != f[3] { wrong.append("\(f[0]) \(f[1]) \(f[2]): \(text) | ICU4C \(f[3])") }
             count += 1
         }
         #expect(wrong.isEmpty, "\(wrong.prefix(5))")
-        #expect(count == 288)
+        #expect(count == 576)
     }
 
     /// ICU4C's crelativedateformattest.c, TestRelDateFmt (Tests/Golden/crelativedateformattest-cases.tsv, taken out by

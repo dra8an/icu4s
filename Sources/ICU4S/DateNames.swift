@@ -38,6 +38,12 @@ public struct CalendarNames: Sendable {
     var regionWeekRule: (firstWeekday: Int, minimalDays: Int)?
     var regionHourCycle: String?
 
+    /// The capitalization of names by usage type (contextTransforms), one digit for each: of the nearest locale that has
+    /// a table, as ICU4C reads it (item 5 of dates/names).
+    func capitalizationFlags() -> [UInt8]? {
+        table.find(from: start, key: 5).map { Array(table.string($0.reference).utf8) }
+    }
+
     /// The hour cycle of the locale, for skeletons ("H|H h hB"): of the region of rg, else of the locale.
     func hourCycle() -> String? {
         regionHourCycle ?? table.find(from: start, key: 2).map { table.string($0.reference) }

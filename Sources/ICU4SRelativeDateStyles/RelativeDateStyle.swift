@@ -71,7 +71,11 @@ public struct ICURelativeDateStyleFormatter: Sendable {
         // The capital: on the relative text where it starts the result; else the date format capitalizes its first field.
         var context = capitalization
         if !relativeDay.isEmpty, datePattern != nil, timePattern == nil || glue == nil || glue!.hasPrefix("{1}") {
-            if capitalization == .beginningOfSentence { relativeDay = ICUDateFormatter.titlecased(relativeDay, language: locale) }
+            // At the start of a sentence; in a list or menu or alone as the locale's contextTransforms/relative say.
+            let flags = dateFormatter?.relativeCapitalization ?? 0
+            if capitalization == .beginningOfSentence || (capitalization == .uiListOrMenu && flags & 1 != 0) || (capitalization == .standalone && flags & 2 != 0) {
+                relativeDay = ICUDateFormatter.titlecased(relativeDay, language: locale)
+            }
             context = .none
         }
         guard let datePattern, var dateFormatter else {

@@ -40,18 +40,25 @@ case "regions":
         print(out, terminator: "")
     }
 case "format":
-    // icu4s-verify format <calendar> <seconds>...     standard input: one locale on each line
-    let calendar = arguments[1]
-    let instants = arguments.dropFirst(2).map { Double($0)! }
+    // icu4s-verify format [--context=begin|list|alone] <calendar> <seconds>...     standard input: one locale on each line
+    var rest = Array(arguments.dropFirst())
+    var context = ICUDateCapitalization.none
+    if let first = rest.first, first.hasPrefix("--context=") {
+        context = ["begin": .beginningOfSentence, "list": .uiListOrMenu, "alone": .standalone][String(first.dropFirst(10))]!
+        rest.removeFirst()
+    }
+    let calendar = rest[0]
+    let instants = rest.dropFirst().map { Double($0)! }
     let dates: [ICUDateStyle?] = [nil, .full, .long, .medium, .short]
     let times: [ICUDateStyle?] = [nil, .medium, .short]
     while let locale = readLine() {
         var out = ""
         for date in dates {
             for time in times where date != nil || time != nil {
-                guard let formatter = data.dateFormat.formatter(date: date, time: time, calendarIdentifier: calendar, among: allCalendars, inLocaleIdentifier: locale) else {
+                guard var formatter = data.dateFormat.formatter(date: date, time: time, calendarIdentifier: calendar, among: allCalendars, inLocaleIdentifier: locale) else {
                     fatalError("no formatter for the calendar \(calendar)")
                 }
+                formatter.capitalization = context
                 let styles = (date.map { "d\($0.rawValue)" } ?? "") + (time.map { "t\($0.rawValue)" } ?? "")
                 for seconds in instants {
                     out += "\(locale)\t\(calendar)\t\(styles)\t\(Int(seconds))\t\(formatter.format(secondsSince1970: seconds))\n"
@@ -61,13 +68,20 @@ case "format":
         print(out, terminator: "")
     }
 case "pattern":
-    // icu4s-verify pattern <calendar> <pattern> <seconds>...     standard input: one locale on each line
-    let calendar = arguments[1], pattern = arguments[2]
-    let instants = arguments.dropFirst(3).map { Double($0)! }
+    // icu4s-verify pattern [--context=begin|list|alone] <calendar> <pattern> <seconds>...     standard input: one locale on each line
+    var rest = Array(arguments.dropFirst())
+    var context = ICUDateCapitalization.none
+    if let first = rest.first, first.hasPrefix("--context=") {
+        context = ["begin": .beginningOfSentence, "list": .uiListOrMenu, "alone": .standalone][String(first.dropFirst(10))]!
+        rest.removeFirst()
+    }
+    let calendar = rest[0], pattern = rest[1]
+    let instants = rest.dropFirst(2).map { Double($0)! }
     while let locale = readLine() {
-        guard let formatter = data.dateFormat.formatter(pattern: pattern, calendarIdentifier: calendar, among: allCalendars, inLocaleIdentifier: locale) else {
+        guard var formatter = data.dateFormat.formatter(pattern: pattern, calendarIdentifier: calendar, among: allCalendars, inLocaleIdentifier: locale) else {
             fatalError("no formatter for the calendar \(calendar)")
         }
+        formatter.capitalization = context
         var out = ""
         for seconds in instants {
             // A time beyond Int (the library pins it, as ICU4C does) is written as a Double.
@@ -127,10 +141,10 @@ case "relative-styles":
         var out = ""
         for date in ICUDateStyle.allCases {
             for time in [nil, ICUDateStyle.medium, .short] {
-                for cap in [false, true] {
-                    let formatter = tables.formatter(date: date, time: time, capitalization: cap ? .beginningOfSentence : .none,
+                for (context, name) in [(ICUDateCapitalization.none, ""), (.beginningOfSentence, " cap"), (.uiListOrMenu, " list"), (.standalone, " alone")] {
+                    let formatter = tables.formatter(date: date, time: time, capitalization: context,
                                                      among: allCalendars, inLocaleIdentifier: locale)!
-                    let styles = "d\(date.rawValue)" + (time.map { "t\($0.rawValue)" } ?? "") + (cap ? " cap" : "")
+                    let styles = "d\(date.rawValue)" + (time.map { "t\($0.rawValue)" } ?? "") + name
                     for day in -3...3 {
                         out += "\(locale)\t\(styles)\t\(day)\t\(formatter.format(secondsSince1970: today + Double(day) * 86_400 + 37_800, in: utc, now: now))\n"
                     }

@@ -1,5 +1,6 @@
 // Prints the dates that ICU4C formats, in the same form as "icu4s-verify format".
-// Arguments: the calendar, then the points in time, as seconds from 1 January 1970 UTC.
+// Arguments: --context=begin, list or alone (optional: the capitalization), the calendar, then the points in time, as
+// seconds from 1 January 1970 UTC.
 // Standard input: one locale on each line (BCP 47, root is "und"). An identifier with keywords ("th-u-nu-thai") is
 // read as BCP 47; the calendar of the argument replaces a keyword ca, as in icu4s (decision 71).
 // Each line of the output: locale, calendar, styles, seconds, the text. The time zone is UTC.
@@ -12,6 +13,7 @@
 #include <vector>
 
 #include "unicode/udat.h"
+#include "unicode/udisplaycontext.h"
 #include "unicode/uloc.h"
 #include "unicode/unistr.h"
 #include "unicode/ustring.h"
@@ -20,9 +22,17 @@ using namespace icu;
 
 int main(int argc, char **argv) {
     static char locale[256];
-    const char *calendar = argv[1];
+    int first = 1;
+    UDisplayContext context = UDISPCTX_CAPITALIZATION_NONE;
+    if (strncmp(argv[1], "--context=", 10) == 0) {
+        const char *name = argv[1] + 10;
+        context = strcmp(name, "begin") == 0 ? UDISPCTX_CAPITALIZATION_FOR_BEGINNING_OF_SENTENCE
+                : strcmp(name, "list") == 0 ? UDISPCTX_CAPITALIZATION_FOR_UI_LIST_OR_MENU : UDISPCTX_CAPITALIZATION_FOR_STANDALONE;
+        first = 2;
+    }
+    const char *calendar = argv[first];
     std::vector<double> instants;
-    for (int a = 2; a < argc; a++) { instants.push_back(atof(argv[a])); }
+    for (int a = first + 1; a < argc; a++) { instants.push_back(atof(argv[a])); }
     // The time styles with a time zone (0 full, 1 long) come with the time zones.
     const int timeStyles[] = {2, 3};
     static const UChar utc[] = u"Etc/UTC";
@@ -46,6 +56,7 @@ int main(int argc, char **argv) {
                 UErrorCode status = U_ZERO_ERROR;
                 UDateFormat *format = udat_open(static_cast<UDateFormatStyle>(time), static_cast<UDateFormatStyle>(date), icuLocale.c_str(), utc, -1, nullptr, 0, &status);
                 if (U_FAILURE(status)) { fprintf(stderr, "%s: %s\n", icuLocale.c_str(), u_errorName(status)); return 1; }
+                udat_setContext(format, context, &status);
                 std::string styles = (date >= 0 ? "d" + std::to_string(date) : "") + (time >= 0 ? "t" + std::to_string(time) : "");
                 for (double seconds : instants) {
                     UChar buffer[512];

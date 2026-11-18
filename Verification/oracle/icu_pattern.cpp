@@ -1,5 +1,6 @@
 // Prints the dates that ICU4C formats with a pattern, in the same form as "icu4s-verify pattern".
-// Arguments: the calendar, the pattern, then the points in time, as seconds from 1 January 1970 UTC.
+// Arguments: --context=begin, list or alone (optional: the capitalization), the calendar, the pattern, then the points
+// in time, as seconds from 1 January 1970 UTC.
 // Standard input: one locale on each line (BCP 47, root is "und").
 // Each line of the output: locale, calendar, the pattern, seconds, the text. The time zone is UTC.
 
@@ -10,6 +11,7 @@
 #include <vector>
 
 #include "unicode/udat.h"
+#include "unicode/udisplaycontext.h"
 #include "unicode/uloc.h"
 #include "unicode/unistr.h"
 
@@ -17,6 +19,14 @@ using namespace icu;
 
 int main(int argc, char **argv) {
     static char locale[256];
+    UDisplayContext context = UDISPCTX_CAPITALIZATION_NONE;
+    if (strncmp(argv[1], "--context=", 10) == 0) {
+        const char *name = argv[1] + 10;
+        context = strcmp(name, "begin") == 0 ? UDISPCTX_CAPITALIZATION_FOR_BEGINNING_OF_SENTENCE
+                : strcmp(name, "list") == 0 ? UDISPCTX_CAPITALIZATION_FOR_UI_LIST_OR_MENU : UDISPCTX_CAPITALIZATION_FOR_STANDALONE;
+        argv++;
+        argc--;
+    }
     const char *calendar = argv[1];
     UnicodeString pattern = UnicodeString::fromUTF8(argv[2]);
     std::vector<double> instants;
@@ -39,6 +49,7 @@ int main(int argc, char **argv) {
         UErrorCode status = U_ZERO_ERROR;
         UDateFormat *format = udat_open(UDAT_PATTERN, UDAT_PATTERN, icuLocale.c_str(), utc, -1, pattern.getBuffer(), pattern.length(), &status);
         if (U_FAILURE(status)) { fprintf(stderr, "%s: %s\n", icuLocale.c_str(), u_errorName(status)); return 1; }
+        udat_setContext(format, context, &status);
         for (double seconds : instants) {
             UChar buffer[512];
             status = U_ZERO_ERROR;

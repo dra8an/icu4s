@@ -109,7 +109,7 @@ python3 -I -B Verification/compare_lines.py $W/relative-swift.txt $W/relative-ic
 # For the tests: en, ar, pl.
 awk -F'\t' '$1=="en" || $1=="ar" || $1=="pl"' $W/relative-icu.txt > Tests/Golden/relative-icu4c.txt
 echo
-echo "== the relative date styles (UDAT_*_RELATIVE): 4 date styles, 3 time styles, the capital, 7 days around today =="
+echo "== the relative date styles (UDAT_*_RELATIVE): 4 date styles, 3 time styles, 4 capitalizations, 7 days around today =="
 NOW=$(date +%s)
 $VERIFY relative-styles $NOW < $W/locales.txt > $W/relstyles-swift.txt
 icu $W/icu_relative_styles $NOW < $W/locales.txt > $W/relstyles-icu.txt
@@ -142,6 +142,20 @@ python3 -I -B Verification/instants.py > $W/instants.txt
 $VERIFY format gregorian $(cat $W/instants.txt) < $W/locales.txt > $W/format-swift.txt
 icu $W/icu_format gregorian $(cat $W/instants.txt) < $W/locales.txt > $W/format-icu.txt
 python3 -I -B Verification/compare_lines.py $W/format-swift.txt $W/format-icu.txt
+# The capitalization contexts: the styles, and patterns with each usage type of contextTransforms.
+echo
+echo "== the capitalization contexts (setContext): the styles with begin, list, alone; 10 patterns (months, days, eras in each form) with list and alone =="
+CONTEXT_PATTERNS=("LLLL y" "cccc" "GGGG y" "MMMMM d" "EEEEE" "MMM d" "LLL" "ccc" "GGGGG y" "G y")
+for CONTEXT in begin list alone; do
+    $VERIFY format --context=$CONTEXT gregorian 0 1700000000 1720000000 < $W/locales.txt > $W/context-$CONTEXT-swift.txt
+    icu $W/icu_format --context=$CONTEXT gregorian 0 1700000000 1720000000 < $W/locales.txt > $W/context-$CONTEXT-icu.txt
+    echo "styles, $CONTEXT: $(python3 -I -B Verification/compare_lines.py $W/context-$CONTEXT-swift.txt $W/context-$CONTEXT-icu.txt | head -2 | cut -c1-200 | tr '\n' ' ')"
+done
+for CONTEXT in list alone; do
+    for P in "${CONTEXT_PATTERNS[@]}"; do $VERIFY pattern --context=$CONTEXT gregorian "$P" 0 1700000000 1720000000 < $W/locales.txt; done > $W/context-patterns-$CONTEXT-swift.txt
+    for P in "${CONTEXT_PATTERNS[@]}"; do icu $W/icu_pattern --context=$CONTEXT gregorian "$P" 0 1700000000 1720000000 < $W/locales.txt; done > $W/context-patterns-$CONTEXT-icu.txt
+    echo "patterns, $CONTEXT: $(python3 -I -B Verification/compare_lines.py $W/context-patterns-$CONTEXT-swift.txt $W/context-patterns-$CONTEXT-icu.txt | head -2 | cut -c1-200 | tr '\n' ' ')"
+done
 # The keyword nu: every identifier with 3 values (no-NO-NY is not valid BCP 47: ICU4C's tag parser reads it as no-NO),
 # and the identifiers of Verification/keyword-identifiers.txt, which are also the golden file of the tests.
 echo

@@ -8,9 +8,11 @@ public enum ICUDateStyle: Int, Sendable, CaseIterable {
     case full = 0, long, medium, short
 }
 
-/// How a text starts: as the data has it, or with a capital letter at the start of a sentence (UDisplayContext).
+/// How a text starts (ICU4C's UDisplayContext of the type capitalization): as the data has it; with a capital letter at
+/// the start of a sentence; or, as the locale says for the kind of its first field (CLDR's contextTransforms), with a
+/// capital in a list or menu, or in a text that stands alone.
 public enum ICUDateCapitalization: Sendable {
-    case none, beginningOfSentence
+    case none, beginningOfSentence, uiListOrMenu, standalone
 }
 
 /// One part of a date pattern: text as it is, or a field (a letter and how many times it is written).
@@ -116,7 +118,9 @@ public struct ICUDateFormatter: Sendable {
     /// The numbering systems that CLDR gives for single fields of the pattern, for example the months of Hawaiian in roman numerals.
     package let fieldDigits: [UInt8: Digits]
     /// At the start of a sentence: the first field's text starts with a capital (SimpleDateFormat::subFormat, field 0).
-    package var capitalization = ICUDateCapitalization.none
+    /// How the text starts: the first field gets a capital at the start of a sentence, and in a list or menu or
+    /// alone where the locale says so (`setContext` of ICU4C's SimpleDateFormat).
+    public var capitalization = ICUDateCapitalization.none
 
     /// True when the pattern shows minutes, and seconds. "Noon" is only for 12:00 as the pattern shows it.
     let hasMinute: Bool
@@ -259,12 +263,45 @@ public struct ICUDateFormatter: Sendable {
             case .literal(let text): out += text
             case .field(let letter, let count):
                 var text = ICUDateFormatter.zoneLetters.contains(letter) ? zoneText(letter, count, zone) : self.text(of: letter, count, fields)
-                if first && capitalization == .beginningOfSentence { text = ICUDateFormatter.titlecased(text, language: names.requestedLocale) }
+                if first && capitalizes(letter, count) { text = ICUDateFormatter.titlecased(text, language: names.requestedLocale) }
                 first = false
                 out += text
             }
         }
         return out
+    }
+
+    /// Whether the first field gets a capital (SimpleDateFormat::subFormat): always at the start of a sentence; in a list
+    /// or menu and alone, as the locale's contextTransforms say for the usage type of the field.
+    func capitalizes(_ letter: UInt8, _ count: Int) -> Bool {
+        switch capitalization {
+        case .none: return false
+        case .beginningOfSentence: return true
+        case .uiListOrMenu, .standalone:
+            guard let usage = ICUDateFormatter.capitalizationUsage(letter, count, calendar: names.calendar),
+                  let flags = names.capitalizationFlags(), usage < flags.count else { return false }
+            return (Int(flags[usage]) - 48) & (capitalization == .uiListOrMenu ? 1 : 2) != 0
+        }
+    }
+
+    /// The usage type of a field, its place in the digits of the capitalization value (DataBuild/tables.py,
+    /// CAPITALIZATION_USAGES): months and days by their form and width, eras by width. nil for the others (numbers;
+    /// the zones, for which CLDR has no capitalization).
+    static func capitalizationUsage(_ letter: UInt8, _ count: Int, calendar: String) -> Int? {
+        switch UnicodeScalar(letter) {
+        case "G": return calendar == "chinese" || calendar == "dangi" ? nil : count == 5 ? 8 : count == 4 ? 6 : 7
+        case "M": return count == 5 ? 2 : count >= 3 ? 0 : nil
+        case "L": return count == 5 ? 2 : count >= 3 ? 1 : nil
+        case "E": return count == 5 ? 5 : 3
+        case "e": return count < 3 ? nil : count == 5 ? 5 : 3
+        case "c": return count < 3 ? nil : count == 5 ? 5 : 4
+        default: return nil
+        }
+    }
+
+    /// The capitalization of the relative day names of the locale ("today"): 1 in a list or menu, 2 alone (item 6 of dates/names).
+    package var relativeCapitalization: Int {
+        names.table.find(from: names.start, key: 6).map { Int(names.table.string($0.reference).utf8.first ?? 48) - 48 } ?? 0
     }
 
     /// toTitle of ICU4C for the first letter of a text that starts in lower case, with the rules of tr and az ("i" is "İ").
