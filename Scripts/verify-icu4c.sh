@@ -271,7 +271,7 @@ cp $ICU_DATA/../test/testdata/numberformattestspecification.txt Tests/Golden/num
 
 # ---------------------------------------------------------------------------------------------------- units
 units() {
-oracle icu_units.cpp "$I18N"; oracle icu_numbers.cpp "$I18N"
+oracle icu_units.cpp "$I18N"; oracle icu_numbers.cpp "$I18N"; oracle icu_measures.cpp "$I18N"
 {
 # The unit data: the kind units of the pack, value by value, with the unit data files of ICU4C.
 echo "== the patterns and names of units, with the data files of ICU4C =="
@@ -297,6 +297,11 @@ echo "== mixed units and usage: $(wc -l < Verification/unit-skeletons.txt | tr -
 $VERIFY numbers Verification/unit-skeletons.txt Verification/unit-skeleton-numbers.txt < $W/locales.txt > $W/uskel-swift.txt
 icu $W/icu_numbers Verification/unit-skeletons.txt Verification/unit-skeleton-numbers.txt < $W/locales.txt > $W/uskel-icu.txt
 python3 -I -B Verification/compare_lines.py $W/uskel-swift.txt $W/uskel-icu.txt | head -2 | cut -c1-300
+echo
+echo "== several measures in one text (MeasureFormat::formatMeasures): 8 lists, 3 widths =="
+$VERIFY measures < $W/locales.txt > $W/measures-swift.txt
+icu $W/icu_measures < $W/locales.txt > $W/measures-icu.txt
+python3 -I -B Verification/compare_lines.py $W/measures-swift.txt $W/measures-icu.txt | cut -c1-300
 } | tee Verification/results/units.txt
 python3 -I -B Verification/write_goldens.py units $W
 # CLDR's test data for the conversion of units, which ICU4C's units_test.cpp reads.

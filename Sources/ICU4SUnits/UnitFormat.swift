@@ -175,12 +175,18 @@ extension ICUUnitFormat {
     public func format(measures: [(value: Double, unitIdentifier: String)], _ options: ICUNumberOptions = ICUNumberOptions(),
                        inLocaleIdentifier identifier: String) -> String? {
         var texts: [String] = []
+        // ICU4C's MeasureFormat formats with a DecimalFormat, which groups as the locale's pattern does, with a
+        // minimum of 1 ("1.234,5" in es, whose locale data asks for 2; no groups in en-US-posix).
+        var base = options
+        base.groupingAsDecimalFormat = true
         for (index, measure) in measures.enumerated() {
-            var settings = options
+            var settings = base
             if index < measures.count - 1 {
                 // ICU4C's integer format: no fraction digits, rounded toward zero.
                 settings = ICUNumberOptions()
                 settings.currencyWidth = options.currencyWidth
+                settings.grouping = base.grouping
+                settings.groupingAsDecimalFormat = true
                 settings.precision = .fraction(min: 0, max: 0)
                 settings.roundingMode = .down
             }

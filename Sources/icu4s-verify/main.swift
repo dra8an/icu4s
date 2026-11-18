@@ -89,6 +89,28 @@ case "zones":
         }
         print(out, terminator: "")
     }
+case "measures":
+    // icu4s-verify measures     standard input: one locale on each line; the output as Verification/oracle/icu_measures.cpp.
+    let lists: [[(Double, String)]] = [[(2, "mile"), (1, "foot"), (2.3, "inch")], [(4.7, "hour"), (23, "minute"), (16, "second")],
+                                       [(-4.7, "hour"), (23, "minute"), (16.25, "second")], [(5, "hour"), (10, "minute")],
+                                       [(1, "foot"), (1, "inch")], [(3, "kilogram"), (250.5, "gram")],
+                                       [(1, "year"), (2, "month"), (3, "week"), (4, "day")], [(1234.5, "meter")]]
+    let widths: [(ICUNumberOptions.CurrencyWidth, String)] = [(.fullName, "wide"), (.short, "short"), (.narrow, "narrow")]
+    while let locale = readLine() {
+        var out = ""
+        for (width, name) in widths {
+            var options = ICUNumberOptions()
+            options.currencyWidth = width
+            for list in lists {
+                // %g of C: no fraction digits for a whole number.
+                let key = list.map { ($0.0 == $0.0.rounded() ? String(Int($0.0)) : String($0.0)) + " " + $0.1 }.joined(separator: ", ")
+                let text = data.unitFormat.format(measures: list.map { (value: $0.0, unitIdentifier: $0.1) }, options, inLocaleIdentifier: locale) ?? "-"
+                out += "\(locale)\t\(name)\t\(key)\t\(text)\n"
+            }
+        }
+        print(out, terminator: "")
+    }
+
 case "format-zones":
     // icu4s-verify format-zones <calendar> <zones file> <seconds>...     standard input: one locale on each line
     // The full and long time styles, alone and with each date style, in each zone; the output as

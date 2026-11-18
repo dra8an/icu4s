@@ -99,6 +99,9 @@ public struct ICUNumberOptions: Sendable {
     public var roundingMode = ICURoundingMode.halfEven
     /// nil: `auto`. In compact notation: `min2`.
     public var grouping: ICUNumberGrouping?
+    /// With `grouping` nil: the groups of the locale's pattern and at least 1 digit before a group separator, as a
+    /// DecimalFormat of ICU4C groups (MeasureFormat formats with one); no groups when the pattern has none.
+    package var groupingAsDecimalFormat = false
     /// The digits before the decimal point: at least this many (with zeros), and at most this many (nil: no limit).
     public var minIntegerDigits = 1
     public var maxIntegerDigits: Int?
@@ -257,6 +260,8 @@ public struct ICUNumberFormatter: Sendable {
             // The groups of a pattern. The locale's rule for numbers with 4 digits does not count, if it is not asked for.
             let minimum = sizes.minimum == -2 ? localeMinimum : sizes.minimum == -3 ? max(2, localeMinimum) : max(1, sizes.minimum)
             (groupingPrimary, groupingSecondary, minGrouping) = (sizes.primary, sizes.secondary, minimum)
+        } else if options.groupingAsDecimalFormat && options.grouping == nil {
+            (groupingPrimary, groupingSecondary, minGrouping) = (primary, secondary, 1)
         } else {
         switch options.grouping ?? (isCompact ? .min2 : .auto) {
         case .off: (groupingPrimary, groupingSecondary, minGrouping) = (-1, -1, 1)
