@@ -156,6 +156,14 @@ A port of ICU4C's number formatter (decision 35). Steps:
 - 2026-11-17. `numfmtst.cpp`: the formatting of 29 tests ported (`ICU4CNumberFormatTests`), all pass. Tests: 182 + 19. N7 is done as far as formatting goes; open in numbers: parsing, ranges, symbols set by code, units (percent in compact notation), the keywords of a locale. Next: units.
 - 2026-11-17. `numbertest_patternstring.cpp` (3 tests) and `numbertest_decimalquantity.cpp` (4 tests) ported. Tests: 189 + 19. Number formatting is done but: parsing, ranges, symbols set by code, the keywords of a locale, percent in compact notation (with units). **Next component: units.**
 
+### Plan of N8, number ranges (2026-11-18)
+
+ICU4C: `numrange_impl.cpp` (NumberRangeFormatter: "3–5 kg", "~5 kg"), `pluralranges.cpp` (the plural form of a range); test `numbertest_range.cpp`.
+
+- [ ] N8a. Data: the range and "approximately" patterns of each numbering system (CLDR's miscPatterns) in the kind `numbers`; the plural ranges of each language (`supplemental/pluralRanges.xml`) in the kind `plurals`. Compared with ICU4C's locale files and `misc/pluralRanges.txt`.
+- [ ] N8b. The formatter (`ICU4SNumbers`): a range of 2 numbers with the settings of a formatter, the collapse of units and currencies (auto, none, unit, all), what an equal or approximately equal pair gives (single value, approximately, range). Oracle: `unumrf` for skeletons × pairs of numbers × 960 identifiers.
+- [ ] N8c. ICU4C's tests: `numbertest_range.cpp`.
+
 ## Units (plan of 2026-11-17)
 
 What ICU4C has: `number_longnames.cpp` (the patterns of a unit and of compound units), `measunit_extra.cpp` (unit identifiers: `meter-per-second`, `square-kilometer`), `units_*.cpp` and `number_usageprefs.cpp` (conversion, and the unit that a region prefers for a usage), `measfmt.cpp` (the older `MeasureFormat`). Data: `units` of each locale in CLDR (long, short, narrow; plural forms; grammatical cases and gender for compound units), `units.xml` (conversion, preferences), `grammaticalFeatures.xml`.
