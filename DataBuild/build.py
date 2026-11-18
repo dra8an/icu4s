@@ -115,6 +115,8 @@ def pack(args):
         for kind in kinds:
             kind.read(locale, root)
     finished = {kind.kind: kind.finish(locales) for kind in kinds}
+    # The names of the weekdays for relative dates, as the finished date names give them.
+    kinds[-1].add_weekday_names(finished["dates/names"], locales)
     # The alias locales of ICU ("zh-TW" is "zh-Hant-TW"): in the list, with the locale that they are a name for
     # as their parent. They have no entries. A lookup of an alias goes on at once in its locale.
     aliases = dict(line.split("\t") for line in open(args.aliases, encoding="utf-8").read().splitlines())

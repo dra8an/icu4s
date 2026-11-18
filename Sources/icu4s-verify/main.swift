@@ -8,6 +8,7 @@ import Foundation
 import ICU4S
 import ICU4SNumbers
 import ICU4SUnits
+import ICU4SRelativeDates
 import ICU4SDisplayNames
 import ICU4SLocaleNames
 import ICU4SConverters
@@ -89,6 +90,39 @@ case "zones":
         }
         print(out, terminator: "")
     }
+case "relative":
+    // icu4s-verify relative     standard input: one locale on each line; the output as Verification/oracle/icu_relative.cpp.
+    let quantities: [Double] = [0, 1, 2, 3.5, 5, 21, 1234.5], offsets: [Double] = [-2, -1, 0, 1, 2, 5, -3.5, 1234.5]
+    // %g of C.
+    func g(_ value: Double) -> String { value == value.rounded() && abs(value) < 1e15 ? String(Int(value)) : String(value) }
+    let styles: [(ICURelativeDateStyle, ICURelativeCapitalization, String)] = [(.long, .none, "long"), (.short, .none, "short"),
+                                                                                (.narrow, .none, "narrow"), (.long, .beginningOfSentence, "cap")]
+    while let locale = readLine() {
+        var out = ""
+        for (style, capitalization, name) in styles {
+            let formatter = data.relativeDateFormat.formatter(style: style, capitalization: capitalization, inLocaleIdentifier: locale)
+            for q in quantities {
+                for d in [ICURelativeDirection.last, .next] {
+                    for u in ICURelativeUnit.allCases {
+                        out += "\(locale)\t\(name)\tq \(g(q)) \(d.rawValue) \(u.rawValue)\t\(formatter.format(q, d, u) ?? "!")\n"
+                    }
+                }
+            }
+            for d in ICURelativeDirection.allCases {
+                for u in ICUAbsoluteUnit.allCases {
+                    out += "\(locale)\t\(name)\ta \(d.rawValue) \(u.rawValue)\t\(formatter.format(d, u) ?? "!")\n"
+                }
+            }
+            for o in offsets {
+                for u in ICURelativeDateTimeUnit.allCases {
+                    out += "\(locale)\t\(name)\tn \(g(o)) \(u.rawValue)\t\(formatter.formatNumeric(o, u))\n"
+                    out += "\(locale)\t\(name)\to \(g(o)) \(u.rawValue)\t\(formatter.format(offset: o, u))\n"
+                }
+            }
+        }
+        print(out, terminator: "")
+    }
+
 case "measures":
     // icu4s-verify measures     standard input: one locale on each line; the output as Verification/oracle/icu_measures.cpp.
     let lists: [[(Double, String)]] = [[(2, "mile"), (1, "foot"), (2.3, "inch")], [(4.7, "hour"), (23, "minute"), (16, "second")],

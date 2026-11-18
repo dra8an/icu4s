@@ -1,0 +1,5136 @@
+ar	long	q 0 1 0	قبل 0 ثانية
+ar	long	q 0 1 1	قبل 0 دقيقة
+ar	long	q 0 1 2	قبل 0 ساعة
+ar	long	q 0 1 3	قبل 0 يوم
+ar	long	q 0 1 4	قبل 0 أسبوع
+ar	long	q 0 1 5	قبل 0 شهر
+ar	long	q 0 1 6	قبل 0 سنة
+ar	long	q 0 3 0	خلال 0 ثانية
+ar	long	q 0 3 1	خلال 0 دقيقة
+ar	long	q 0 3 2	خلال 0 ساعة
+ar	long	q 0 3 3	خلال 0 يوم
+ar	long	q 0 3 4	خلال 0 أسبوع
+ar	long	q 0 3 5	خلال 0 شهر
+ar	long	q 0 3 6	خلال 0 سنة
+ar	long	q 1 1 0	قبل ثانية واحدة
+ar	long	q 1 1 1	قبل دقيقة واحدة
+ar	long	q 1 1 2	قبل ساعة واحدة
+ar	long	q 1 1 3	قبل يوم واحد
+ar	long	q 1 1 4	قبل أسبوع واحد
+ar	long	q 1 1 5	قبل شهر واحد
+ar	long	q 1 1 6	قبل سنة واحدة
+ar	long	q 1 3 0	خلال ثانية واحدة
+ar	long	q 1 3 1	خلال دقيقة واحدة
+ar	long	q 1 3 2	خلال ساعة واحدة
+ar	long	q 1 3 3	خلال يوم واحد
+ar	long	q 1 3 4	خلال أسبوع واحد
+ar	long	q 1 3 5	خلال شهر واحد
+ar	long	q 1 3 6	خلال سنة واحدة
+ar	long	q 2 1 0	قبل ثانيتين
+ar	long	q 2 1 1	قبل دقيقتين
+ar	long	q 2 1 2	قبل ساعتين
+ar	long	q 2 1 3	قبل يومين
+ar	long	q 2 1 4	قبل أسبوعين
+ar	long	q 2 1 5	قبل شهرين
+ar	long	q 2 1 6	قبل سنتين
+ar	long	q 2 3 0	خلال ثانيتين
+ar	long	q 2 3 1	خلال دقيقتين
+ar	long	q 2 3 2	خلال ساعتين
+ar	long	q 2 3 3	خلال يومين
+ar	long	q 2 3 4	خلال أسبوعين
+ar	long	q 2 3 5	خلال شهرين
+ar	long	q 2 3 6	خلال سنتين
+ar	long	q 3.5 1 0	قبل 3.5 ثانية
+ar	long	q 3.5 1 1	قبل 3.5 دقيقة
+ar	long	q 3.5 1 2	قبل 3.5 ساعة
+ar	long	q 3.5 1 3	قبل 3.5 يوم
+ar	long	q 3.5 1 4	قبل 3.5 أسبوع
+ar	long	q 3.5 1 5	قبل 3.5 شهر
+ar	long	q 3.5 1 6	قبل 3.5 سنة
+ar	long	q 3.5 3 0	خلال 3.5 ثانية
+ar	long	q 3.5 3 1	خلال 3.5 دقيقة
+ar	long	q 3.5 3 2	خلال 3.5 ساعة
+ar	long	q 3.5 3 3	خلال 3.5 يوم
+ar	long	q 3.5 3 4	خلال 3.5 أسبوع
+ar	long	q 3.5 3 5	خلال 3.5 شهر
+ar	long	q 3.5 3 6	خلال 3.5 سنة
+ar	long	q 5 1 0	قبل 5 ثوانِ
+ar	long	q 5 1 1	قبل 5 دقائق
+ar	long	q 5 1 2	قبل 5 ساعات
+ar	long	q 5 1 3	قبل 5 أيام
+ar	long	q 5 1 4	قبل 5 أسابيع
+ar	long	q 5 1 5	قبل 5 أشهر
+ar	long	q 5 1 6	قبل 5 سنوات
+ar	long	q 5 3 0	خلال 5 ثوانٍ
+ar	long	q 5 3 1	خلال 5 دقائق
+ar	long	q 5 3 2	خلال 5 ساعات
+ar	long	q 5 3 3	خلال 5 أيام
+ar	long	q 5 3 4	خلال 5 أسابيع
+ar	long	q 5 3 5	خلال 5 أشهر
+ar	long	q 5 3 6	خلال 5 سنوات
+ar	long	q 21 1 0	قبل 21 ثانية
+ar	long	q 21 1 1	قبل 21 دقيقة
+ar	long	q 21 1 2	قبل 21 ساعة
+ar	long	q 21 1 3	قبل 21 يومًا
+ar	long	q 21 1 4	قبل 21 أسبوعًا
+ar	long	q 21 1 5	قبل 21 شهرًا
+ar	long	q 21 1 6	قبل 21 سنة
+ar	long	q 21 3 0	خلال 21 ثانية
+ar	long	q 21 3 1	خلال 21 دقيقة
+ar	long	q 21 3 2	خلال 21 ساعة
+ar	long	q 21 3 3	خلال 21 يومًا
+ar	long	q 21 3 4	خلال 21 أسبوعًا
+ar	long	q 21 3 5	خلال 21 شهرًا
+ar	long	q 21 3 6	خلال 21 سنة
+ar	long	q 1234.5 1 0	قبل 1,234.5 ثانية
+ar	long	q 1234.5 1 1	قبل 1,234.5 دقيقة
+ar	long	q 1234.5 1 2	قبل 1,234.5 ساعة
+ar	long	q 1234.5 1 3	قبل 1,234.5 يوم
+ar	long	q 1234.5 1 4	قبل 1,234.5 أسبوع
+ar	long	q 1234.5 1 5	قبل 1,234.5 شهر
+ar	long	q 1234.5 1 6	قبل 1,234.5 سنة
+ar	long	q 1234.5 3 0	خلال 1,234.5 ثانية
+ar	long	q 1234.5 3 1	خلال 1,234.5 دقيقة
+ar	long	q 1234.5 3 2	خلال 1,234.5 ساعة
+ar	long	q 1234.5 3 3	خلال 1,234.5 يوم
+ar	long	q 1234.5 3 4	خلال 1,234.5 أسبوع
+ar	long	q 1234.5 3 5	خلال 1,234.5 شهر
+ar	long	q 1234.5 3 6	خلال 1,234.5 سنة
+ar	long	a 0 0	
+ar	long	a 0 1	
+ar	long	a 0 2	
+ar	long	a 0 3	
+ar	long	a 0 4	
+ar	long	a 0 5	
+ar	long	a 0 6	
+ar	long	a 0 7	أول أمس
+ar	long	a 0 8	
+ar	long	a 0 9	
+ar	long	a 0 10	
+ar	long	a 0 11	!
+ar	long	a 0 12	
+ar	long	a 0 13	
+ar	long	a 0 14	
+ar	long	a 1 0	الأحد الماضي
+ar	long	a 1 1	الإثنين الماضي
+ar	long	a 1 2	الثلاثاء الماضي
+ar	long	a 1 3	الأربعاء الماضي
+ar	long	a 1 4	الخميس الماضي
+ar	long	a 1 5	الجمعة الماضي
+ar	long	a 1 6	السبت الماضي
+ar	long	a 1 7	أمس
+ar	long	a 1 8	الأسبوع الماضي
+ar	long	a 1 9	الشهر الماضي
+ar	long	a 1 10	السنة الماضية
+ar	long	a 1 11	!
+ar	long	a 1 12	الربع الأخير
+ar	long	a 1 13	
+ar	long	a 1 14	
+ar	long	a 2 0	الأحد الحالي
+ar	long	a 2 1	الإثنين الحالي
+ar	long	a 2 2	الثلاثاء الحالي
+ar	long	a 2 3	الأربعاء الحالي
+ar	long	a 2 4	الخميس الحالي
+ar	long	a 2 5	الجمعة الحالي
+ar	long	a 2 6	السبت الحالي
+ar	long	a 2 7	اليوم
+ar	long	a 2 8	هذا الأسبوع
+ar	long	a 2 9	هذا الشهر
+ar	long	a 2 10	السنة الحالية
+ar	long	a 2 11	!
+ar	long	a 2 12	هذا الربع
+ar	long	a 2 13	الساعة الحالية
+ar	long	a 2 14	هذه الدقيقة
+ar	long	a 3 0	الأحد القادم
+ar	long	a 3 1	الإثنين القادم
+ar	long	a 3 2	الثلاثاء القادم
+ar	long	a 3 3	الأربعاء القادم
+ar	long	a 3 4	الخميس القادم
+ar	long	a 3 5	الجمعة القادم
+ar	long	a 3 6	السبت القادم
+ar	long	a 3 7	غدًا
+ar	long	a 3 8	الأسبوع القادم
+ar	long	a 3 9	الشهر القادم
+ar	long	a 3 10	السنة القادمة
+ar	long	a 3 11	!
+ar	long	a 3 12	الربع القادم
+ar	long	a 3 13	
+ar	long	a 3 14	
+ar	long	a 4 0	
+ar	long	a 4 1	
+ar	long	a 4 2	
+ar	long	a 4 3	
+ar	long	a 4 4	
+ar	long	a 4 5	
+ar	long	a 4 6	
+ar	long	a 4 7	بعد الغد
+ar	long	a 4 8	
+ar	long	a 4 9	
+ar	long	a 4 10	
+ar	long	a 4 11	!
+ar	long	a 4 12	
+ar	long	a 4 13	
+ar	long	a 4 14	
+ar	long	a 5 0	الأحد
+ar	long	a 5 1	الاثنين
+ar	long	a 5 2	الثلاثاء
+ar	long	a 5 3	الأربعاء
+ar	long	a 5 4	الخميس
+ar	long	a 5 5	الجمعة
+ar	long	a 5 6	السبت
+ar	long	a 5 7	يوم
+ar	long	a 5 8	الأسبوع
+ar	long	a 5 9	الشهر
+ar	long	a 5 10	السنة
+ar	long	a 5 11	الآن
+ar	long	a 5 12	ربع السنة
+ar	long	a 5 13	الساعات
+ar	long	a 5 14	الدقائق
+ar	long	n -2 0	قبل سنتين
+ar	long	o -2 0	قبل سنتين
+ar	long	n -2 1	قبل ربعي سنة
+ar	long	o -2 1	قبل ربعي سنة
+ar	long	n -2 2	قبل شهرين
+ar	long	o -2 2	قبل شهرين
+ar	long	n -2 3	قبل أسبوعين
+ar	long	o -2 3	قبل أسبوعين
+ar	long	n -2 4	قبل يومين
+ar	long	o -2 4	أول أمس
+ar	long	n -2 5	قبل ساعتين
+ar	long	o -2 5	قبل ساعتين
+ar	long	n -2 6	قبل دقيقتين
+ar	long	o -2 6	قبل دقيقتين
+ar	long	n -2 7	قبل ثانيتين
+ar	long	o -2 7	قبل ثانيتين
+ar	long	n -2 8	الأحد قبل الماضي
+ar	long	o -2 8	الأحد قبل الماضي
+ar	long	n -2 9	الإثنين قبل الماضي
+ar	long	o -2 9	الإثنين قبل الماضي
+ar	long	n -2 10	الثلاثاء قبل الماضي
+ar	long	o -2 10	الثلاثاء قبل الماضي
+ar	long	n -2 11	الأربعاء قبل الماضي
+ar	long	o -2 11	الأربعاء قبل الماضي
+ar	long	n -2 12	الخميس قبل الماضي
+ar	long	o -2 12	الخميس قبل الماضي
+ar	long	n -2 13	الجمعة قبل الماضي
+ar	long	o -2 13	الجمعة قبل الماضي
+ar	long	n -2 14	السبت قبل الماضي
+ar	long	o -2 14	السبت قبل الماضي
+ar	long	n -1 0	قبل سنة واحدة
+ar	long	o -1 0	السنة الماضية
+ar	long	n -1 1	قبل ربع سنة واحد
+ar	long	o -1 1	الربع الأخير
+ar	long	n -1 2	قبل شهر واحد
+ar	long	o -1 2	الشهر الماضي
+ar	long	n -1 3	قبل أسبوع واحد
+ar	long	o -1 3	الأسبوع الماضي
+ar	long	n -1 4	قبل يوم واحد
+ar	long	o -1 4	أمس
+ar	long	n -1 5	قبل ساعة واحدة
+ar	long	o -1 5	قبل ساعة واحدة
+ar	long	n -1 6	قبل دقيقة واحدة
+ar	long	o -1 6	قبل دقيقة واحدة
+ar	long	n -1 7	قبل ثانية واحدة
+ar	long	o -1 7	قبل ثانية واحدة
+ar	long	n -1 8	الأحد الماضي
+ar	long	o -1 8	الأحد الماضي
+ar	long	n -1 9	الإثنين الماضي
+ar	long	o -1 9	الإثنين الماضي
+ar	long	n -1 10	الثلاثاء الماضي
+ar	long	o -1 10	الثلاثاء الماضي
+ar	long	n -1 11	الأربعاء الماضي
+ar	long	o -1 11	الأربعاء الماضي
+ar	long	n -1 12	الخميس الماضي
+ar	long	o -1 12	الخميس الماضي
+ar	long	n -1 13	الجمعة الماضي
+ar	long	o -1 13	الجمعة الماضي
+ar	long	n -1 14	السبت الماضي
+ar	long	o -1 14	السبت الماضي
+ar	long	n 0 0	خلال 0 سنة
+ar	long	o 0 0	السنة الحالية
+ar	long	n 0 1	خلال 0 ربع سنة
+ar	long	o 0 1	هذا الربع
+ar	long	n 0 2	خلال 0 شهر
+ar	long	o 0 2	هذا الشهر
+ar	long	n 0 3	خلال 0 أسبوع
+ar	long	o 0 3	هذا الأسبوع
+ar	long	n 0 4	خلال 0 يوم
+ar	long	o 0 4	اليوم
+ar	long	n 0 5	خلال 0 ساعة
+ar	long	o 0 5	الساعة الحالية
+ar	long	n 0 6	خلال 0 دقيقة
+ar	long	o 0 6	هذه الدقيقة
+ar	long	n 0 7	خلال 0 ثانية
+ar	long	o 0 7	الآن
+ar	long	n 0 8	خلال 0 أحد
+ar	long	o 0 8	الأحد الحالي
+ar	long	n 0 9	خلال 0 إثنين
+ar	long	o 0 9	الإثنين الحالي
+ar	long	n 0 10	خلال 0 يوم ثلاثاء
+ar	long	o 0 10	الثلاثاء الحالي
+ar	long	n 0 11	خلال 0 يوم أربعاء
+ar	long	o 0 11	الأربعاء الحالي
+ar	long	n 0 12	خلال 0 يوم خميس
+ar	long	o 0 12	الخميس الحالي
+ar	long	n 0 13	خلال 0 يوم جمعة
+ar	long	o 0 13	الجمعة الحالي
+ar	long	n 0 14	السبت القادم
+ar	long	o 0 14	السبت الحالي
+ar	long	n 1 0	خلال سنة واحدة
+ar	long	o 1 0	السنة القادمة
+ar	long	n 1 1	خلال ربع سنة واحد
+ar	long	o 1 1	الربع القادم
+ar	long	n 1 2	خلال شهر واحد
+ar	long	o 1 2	الشهر القادم
+ar	long	n 1 3	خلال أسبوع واحد
+ar	long	o 1 3	الأسبوع القادم
+ar	long	n 1 4	خلال يوم واحد
+ar	long	o 1 4	غدًا
+ar	long	n 1 5	خلال ساعة واحدة
+ar	long	o 1 5	خلال ساعة واحدة
+ar	long	n 1 6	خلال دقيقة واحدة
+ar	long	o 1 6	خلال دقيقة واحدة
+ar	long	n 1 7	خلال ثانية واحدة
+ar	long	o 1 7	خلال ثانية واحدة
+ar	long	n 1 8	الأحد القادم
+ar	long	o 1 8	الأحد القادم
+ar	long	n 1 9	الإثنين القادم
+ar	long	o 1 9	الإثنين القادم
+ar	long	n 1 10	الثلاثاء القادم
+ar	long	o 1 10	الثلاثاء القادم
+ar	long	n 1 11	الأربعاء القادم
+ar	long	o 1 11	الأربعاء القادم
+ar	long	n 1 12	الخميس القادم
+ar	long	o 1 12	الخميس القادم
+ar	long	n 1 13	الجمعة القادم
+ar	long	o 1 13	الجمعة القادم
+ar	long	n 1 14	السبت القادم
+ar	long	o 1 14	السبت القادم
+ar	long	n 2 0	خلال سنتين
+ar	long	o 2 0	خلال سنتين
+ar	long	n 2 1	خلال ربعي سنة
+ar	long	o 2 1	خلال ربعي سنة
+ar	long	n 2 2	خلال شهرين
+ar	long	o 2 2	خلال شهرين
+ar	long	n 2 3	خلال أسبوعين
+ar	long	o 2 3	خلال أسبوعين
+ar	long	n 2 4	خلال يومين
+ar	long	o 2 4	بعد الغد
+ar	long	n 2 5	خلال ساعتين
+ar	long	o 2 5	خلال ساعتين
+ar	long	n 2 6	خلال دقيقتين
+ar	long	o 2 6	خلال دقيقتين
+ar	long	n 2 7	خلال ثانيتين
+ar	long	o 2 7	خلال ثانيتين
+ar	long	n 2 8	الأحد بعد القادم
+ar	long	o 2 8	الأحد بعد القادم
+ar	long	n 2 9	الإثنين بعد القادم
+ar	long	o 2 9	الإثنين بعد القادم
+ar	long	n 2 10	الثلاثاء بعد القادم
+ar	long	o 2 10	الثلاثاء بعد القادم
+ar	long	n 2 11	الأربعاء بعد القادم
+ar	long	o 2 11	الأربعاء بعد القادم
+ar	long	n 2 12	الخميس بعد القادم
+ar	long	o 2 12	الخميس بعد القادم
+ar	long	n 2 13	الجمعة بعد القادم
+ar	long	o 2 13	الجمعة بعد القادم
+ar	long	n 2 14	السبت بعد القادم
+ar	long	o 2 14	السبت بعد القادم
+ar	long	n 5 0	خلال 5 سنوات
+ar	long	o 5 0	خلال 5 سنوات
+ar	long	n 5 1	خلال 5 أرباع سنة
+ar	long	o 5 1	خلال 5 أرباع سنة
+ar	long	n 5 2	خلال 5 أشهر
+ar	long	o 5 2	خلال 5 أشهر
+ar	long	n 5 3	خلال 5 أسابيع
+ar	long	o 5 3	خلال 5 أسابيع
+ar	long	n 5 4	خلال 5 أيام
+ar	long	o 5 4	خلال 5 أيام
+ar	long	n 5 5	خلال 5 ساعات
+ar	long	o 5 5	خلال 5 ساعات
+ar	long	n 5 6	خلال 5 دقائق
+ar	long	o 5 6	خلال 5 دقائق
+ar	long	n 5 7	خلال 5 ثوانٍ
+ar	long	o 5 7	خلال 5 ثوانٍ
+ar	long	n 5 8	خلال 5 أحد
+ar	long	o 5 8	خلال 5 أحد
+ar	long	n 5 9	خلال 5 أيام إثنين
+ar	long	o 5 9	خلال 5 أيام إثنين
+ar	long	n 5 10	خلال 5 أيام ثلاثاء
+ar	long	o 5 10	خلال 5 أيام ثلاثاء
+ar	long	n 5 11	خلال 5 أيام أربعاء
+ar	long	o 5 11	خلال 5 أيام أربعاء
+ar	long	n 5 12	خلال 5 أيام خميس
+ar	long	o 5 12	خلال 5 أيام خميس
+ar	long	n 5 13	خلال 5 أيام جمعة
+ar	long	o 5 13	خلال 5 أيام جمعة
+ar	long	n 5 14	السبت بعد 5 أسابيع
+ar	long	o 5 14	السبت بعد 5 أسابيع
+ar	long	n -3.5 0	قبل 3.5 سنة
+ar	long	o -3.5 0	قبل 3.5 سنة
+ar	long	n -3.5 1	قبل 3.5 ربع سنة
+ar	long	o -3.5 1	قبل 3.5 ربع سنة
+ar	long	n -3.5 2	قبل 3.5 شهر
+ar	long	o -3.5 2	قبل 3.5 شهر
+ar	long	n -3.5 3	قبل 3.5 أسبوع
+ar	long	o -3.5 3	قبل 3.5 أسبوع
+ar	long	n -3.5 4	قبل 3.5 يوم
+ar	long	o -3.5 4	قبل 3.5 يوم
+ar	long	n -3.5 5	قبل 3.5 ساعة
+ar	long	o -3.5 5	قبل 3.5 ساعة
+ar	long	n -3.5 6	قبل 3.5 دقيقة
+ar	long	o -3.5 6	قبل 3.5 دقيقة
+ar	long	n -3.5 7	قبل 3.5 ثانية
+ar	long	o -3.5 7	قبل 3.5 ثانية
+ar	long	n -3.5 8	قبل 3.5 أحد
+ar	long	o -3.5 8	قبل 3.5 أحد
+ar	long	n -3.5 9	قبل 3.5 يوم إثنين
+ar	long	o -3.5 9	قبل 3.5 يوم إثنين
+ar	long	n -3.5 10	قبل 3.5 يوم ثلاثاء
+ar	long	o -3.5 10	قبل 3.5 يوم ثلاثاء
+ar	long	n -3.5 11	قبل 3.5 يوم أربعاء
+ar	long	o -3.5 11	قبل 3.5 يوم أربعاء
+ar	long	n -3.5 12	قبل 3.5 يوم خميس
+ar	long	o -3.5 12	قبل 3.5 يوم خميس
+ar	long	n -3.5 13	قبل 3.5 يوم جمعة
+ar	long	o -3.5 13	قبل 3.5 يوم جمعة
+ar	long	n -3.5 14	قبل 3.5 يوم سبت
+ar	long	o -3.5 14	قبل 3.5 يوم سبت
+ar	long	n 1234.5 0	خلال 1,234.5 سنة
+ar	long	o 1234.5 0	خلال 1,234.5 سنة
+ar	long	n 1234.5 1	خلال 1,234.5 ربع سنة
+ar	long	o 1234.5 1	خلال 1,234.5 ربع سنة
+ar	long	n 1234.5 2	خلال 1,234.5 شهر
+ar	long	o 1234.5 2	خلال 1,234.5 شهر
+ar	long	n 1234.5 3	خلال 1,234.5 أسبوع
+ar	long	o 1234.5 3	خلال 1,234.5 أسبوع
+ar	long	n 1234.5 4	خلال 1,234.5 يوم
+ar	long	o 1234.5 4	خلال 1,234.5 يوم
+ar	long	n 1234.5 5	خلال 1,234.5 ساعة
+ar	long	o 1234.5 5	خلال 1,234.5 ساعة
+ar	long	n 1234.5 6	خلال 1,234.5 دقيقة
+ar	long	o 1234.5 6	خلال 1,234.5 دقيقة
+ar	long	n 1234.5 7	خلال 1,234.5 ثانية
+ar	long	o 1234.5 7	خلال 1,234.5 ثانية
+ar	long	n 1234.5 8	خلال 1,234.5 أحد
+ar	long	o 1234.5 8	خلال 1,234.5 أحد
+ar	long	n 1234.5 9	خلال 1,234.5 يوم إثنين
+ar	long	o 1234.5 9	خلال 1,234.5 يوم إثنين
+ar	long	n 1234.5 10	خلال 1,234.5 يوم ثلاثاء
+ar	long	o 1234.5 10	خلال 1,234.5 يوم ثلاثاء
+ar	long	n 1234.5 11	خلال 1,234.5 يوم أربعاء
+ar	long	o 1234.5 11	خلال 1,234.5 يوم أربعاء
+ar	long	n 1234.5 12	خلال 1,234.5 يوم خميس
+ar	long	o 1234.5 12	خلال 1,234.5 يوم خميس
+ar	long	n 1234.5 13	خلال 1,234.5 يوم جمعة
+ar	long	o 1234.5 13	خلال 1,234.5 يوم جمعة
+ar	long	n 1234.5 14	بعد 1,234.5 يوم سبت
+ar	long	o 1234.5 14	بعد 1,234.5 يوم سبت
+ar	short	q 0 1 0	قبل 0 ثانية
+ar	short	q 0 1 1	قبل 0 دقيقة
+ar	short	q 0 1 2	قبل 0 ساعة
+ar	short	q 0 1 3	قبل 0 يوم
+ar	short	q 0 1 4	قبل 0 أسبوع
+ar	short	q 0 1 5	قبل 0 شهر
+ar	short	q 0 1 6	قبل 0 سنة
+ar	short	q 0 3 0	خلال 0 ثانية
+ar	short	q 0 3 1	خلال 0 دقيقة
+ar	short	q 0 3 2	خلال 0 ساعة
+ar	short	q 0 3 3	خلال 0 يوم
+ar	short	q 0 3 4	خلال 0 أسبوع
+ar	short	q 0 3 5	خلال 0 شهر
+ar	short	q 0 3 6	خلال 0 سنة
+ar	short	q 1 1 0	قبل ثانية واحدة
+ar	short	q 1 1 1	قبل دقيقة واحدة
+ar	short	q 1 1 2	قبل ساعة واحدة
+ar	short	q 1 1 3	قبل يوم واحد
+ar	short	q 1 1 4	قبل أسبوع واحد
+ar	short	q 1 1 5	قبل شهر واحد
+ar	short	q 1 1 6	قبل سنة واحدة
+ar	short	q 1 3 0	خلال ثانية واحدة
+ar	short	q 1 3 1	خلال دقيقة واحدة
+ar	short	q 1 3 2	خلال ساعة واحدة
+ar	short	q 1 3 3	خلال يوم واحد
+ar	short	q 1 3 4	خلال أسبوع واحد
+ar	short	q 1 3 5	خلال شهر واحد
+ar	short	q 1 3 6	خلال سنة واحدة
+ar	short	q 2 1 0	قبل ثانيتين
+ar	short	q 2 1 1	قبل دقيقتين
+ar	short	q 2 1 2	قبل ساعتين
+ar	short	q 2 1 3	قبل يومين
+ar	short	q 2 1 4	قبل أسبوعين
+ar	short	q 2 1 5	قبل شهرين
+ar	short	q 2 1 6	قبل سنتين
+ar	short	q 2 3 0	خلال ثانيتين
+ar	short	q 2 3 1	خلال دقيقتين
+ar	short	q 2 3 2	خلال ساعتين
+ar	short	q 2 3 3	خلال يومين
+ar	short	q 2 3 4	خلال 2 أسبوعين
+ar	short	q 2 3 5	خلال شهرين
+ar	short	q 2 3 6	خلال سنتين
+ar	short	q 3.5 1 0	قبل 3.5 ثانية
+ar	short	q 3.5 1 1	قبل 3.5 دقيقة
+ar	short	q 3.5 1 2	قبل 3.5 ساعة
+ar	short	q 3.5 1 3	قبل 3.5 يوم
+ar	short	q 3.5 1 4	قبل 3.5 أسبوع
+ar	short	q 3.5 1 5	قبل 3.5 شهر
+ar	short	q 3.5 1 6	قبل 3.5 سنة
+ar	short	q 3.5 3 0	خلال 3.5 ثانية
+ar	short	q 3.5 3 1	خلال 3.5 دقيقة
+ar	short	q 3.5 3 2	خلال 3.5 ساعة
+ar	short	q 3.5 3 3	خلال 3.5 يوم
+ar	short	q 3.5 3 4	خلال 3.5 أسبوع
+ar	short	q 3.5 3 5	خلال 3.5 شهر
+ar	short	q 3.5 3 6	خلال 3.5 سنة
+ar	short	q 5 1 0	قبل 5 ثوانٍ
+ar	short	q 5 1 1	قبل 5 دقائق
+ar	short	q 5 1 2	قبل 5 ساعات
+ar	short	q 5 1 3	قبل 5 أيام
+ar	short	q 5 1 4	قبل 5 أسابيع
+ar	short	q 5 1 5	خلال 5 أشهر
+ar	short	q 5 1 6	قبل 5 سنوات
+ar	short	q 5 3 0	خلال 5 ثوانٍ
+ar	short	q 5 3 1	خلال 5 دقائق
+ar	short	q 5 3 2	خلال 5 ساعات
+ar	short	q 5 3 3	خلال 5 أيام
+ar	short	q 5 3 4	خلال 5 أسابيع
+ar	short	q 5 3 5	خلال 5 أشهر
+ar	short	q 5 3 6	خلال 5 سنوات
+ar	short	q 21 1 0	قبل 21 ثانية
+ar	short	q 21 1 1	قبل 21 دقيقة
+ar	short	q 21 1 2	قبل 21 ساعة
+ar	short	q 21 1 3	قبل 21 يومًا
+ar	short	q 21 1 4	قبل 21 أسبوعًا
+ar	short	q 21 1 5	قبل 21 شهرًا
+ar	short	q 21 1 6	قبل 21 سنة
+ar	short	q 21 3 0	خلال 21 ثانية
+ar	short	q 21 3 1	خلال 21 دقيقة
+ar	short	q 21 3 2	خلال 21 ساعة
+ar	short	q 21 3 3	خلال 21 يومًا
+ar	short	q 21 3 4	خلال 21 أسبوعًا
+ar	short	q 21 3 5	خلال 21 شهرًا
+ar	short	q 21 3 6	خلال 21 سنة
+ar	short	q 1234.5 1 0	قبل 1,234.5 ثانية
+ar	short	q 1234.5 1 1	قبل 1,234.5 دقيقة
+ar	short	q 1234.5 1 2	قبل 1,234.5 ساعة
+ar	short	q 1234.5 1 3	قبل 1,234.5 يوم
+ar	short	q 1234.5 1 4	قبل 1,234.5 أسبوع
+ar	short	q 1234.5 1 5	قبل 1,234.5 شهر
+ar	short	q 1234.5 1 6	قبل 1,234.5 سنة
+ar	short	q 1234.5 3 0	خلال 1,234.5 ثانية
+ar	short	q 1234.5 3 1	خلال 1,234.5 دقيقة
+ar	short	q 1234.5 3 2	خلال 1,234.5 ساعة
+ar	short	q 1234.5 3 3	خلال 1,234.5 يوم
+ar	short	q 1234.5 3 4	خلال 1,234.5 أسبوع
+ar	short	q 1234.5 3 5	خلال 1,234.5 شهر
+ar	short	q 1234.5 3 6	خلال 1,234.5 سنة
+ar	short	a 0 0	
+ar	short	a 0 1	
+ar	short	a 0 2	
+ar	short	a 0 3	
+ar	short	a 0 4	
+ar	short	a 0 5	
+ar	short	a 0 6	
+ar	short	a 0 7	أول أمس
+ar	short	a 0 8	
+ar	short	a 0 9	
+ar	short	a 0 10	
+ar	short	a 0 11	!
+ar	short	a 0 12	
+ar	short	a 0 13	
+ar	short	a 0 14	
+ar	short	a 1 0	الأحد الماضي
+ar	short	a 1 1	الإثنين الماضي
+ar	short	a 1 2	الثلاثاء الماضي
+ar	short	a 1 3	الأربعاء الماضي
+ar	short	a 1 4	الخميس الماضي
+ar	short	a 1 5	الجمعة الماضي
+ar	short	a 1 6	السبت الماضي
+ar	short	a 1 7	أمس
+ar	short	a 1 8	الأسبوع الماضي
+ar	short	a 1 9	الشهر الماضي
+ar	short	a 1 10	السنة الماضية
+ar	short	a 1 11	!
+ar	short	a 1 12	الربع الأخير
+ar	short	a 1 13	
+ar	short	a 1 14	
+ar	short	a 2 0	الأحد الحالي
+ar	short	a 2 1	الإثنين الحالي
+ar	short	a 2 2	الثلاثاء الحالي
+ar	short	a 2 3	الأربعاء الحالي
+ar	short	a 2 4	الخميس الحالي
+ar	short	a 2 5	الجمعة الحالي
+ar	short	a 2 6	السبت الحالي
+ar	short	a 2 7	اليوم
+ar	short	a 2 8	هذا الأسبوع
+ar	short	a 2 9	هذا الشهر
+ar	short	a 2 10	السنة الحالية
+ar	short	a 2 11	!
+ar	short	a 2 12	هذا الربع
+ar	short	a 2 13	الساعة الحالية
+ar	short	a 2 14	هذه الدقيقة
+ar	short	a 3 0	الأحد القادم
+ar	short	a 3 1	الإثنين القادم
+ar	short	a 3 2	الثلاثاء القادم
+ar	short	a 3 3	الأربعاء القادم
+ar	short	a 3 4	الخميس القادم
+ar	short	a 3 5	الجمعة القادم
+ar	short	a 3 6	السبت القادم
+ar	short	a 3 7	غدًا
+ar	short	a 3 8	الأسبوع القادم
+ar	short	a 3 9	الشهر القادم
+ar	short	a 3 10	السنة القادمة
+ar	short	a 3 11	!
+ar	short	a 3 12	الربع القادم
+ar	short	a 3 13	
+ar	short	a 3 14	
+ar	short	a 4 0	
+ar	short	a 4 1	
+ar	short	a 4 2	
+ar	short	a 4 3	
+ar	short	a 4 4	
+ar	short	a 4 5	
+ar	short	a 4 6	
+ar	short	a 4 7	بعد الغد
+ar	short	a 4 8	
+ar	short	a 4 9	
+ar	short	a 4 10	
+ar	short	a 4 11	!
+ar	short	a 4 12	
+ar	short	a 4 13	
+ar	short	a 4 14	
+ar	short	a 5 0	أحد
+ar	short	a 5 1	إثنين
+ar	short	a 5 2	ثلاثاء
+ar	short	a 5 3	أربعاء
+ar	short	a 5 4	خميس
+ar	short	a 5 5	جمعة
+ar	short	a 5 6	سبت
+ar	short	a 5 7	يوم
+ar	short	a 5 8	الأسبوع
+ar	short	a 5 9	الشهر
+ar	short	a 5 10	السنة
+ar	short	a 5 11	الآن
+ar	short	a 5 12	ربع السنة
+ar	short	a 5 13	الساعات
+ar	short	a 5 14	الدقائق
+ar	short	n -2 0	قبل سنتين
+ar	short	o -2 0	قبل سنتين
+ar	short	n -2 1	قبل ربعي سنة
+ar	short	o -2 1	قبل ربعي سنة
+ar	short	n -2 2	قبل شهرين
+ar	short	o -2 2	قبل شهرين
+ar	short	n -2 3	قبل أسبوعين
+ar	short	o -2 3	قبل أسبوعين
+ar	short	n -2 4	قبل يومين
+ar	short	o -2 4	أول أمس
+ar	short	n -2 5	قبل ساعتين
+ar	short	o -2 5	قبل ساعتين
+ar	short	n -2 6	قبل دقيقتين
+ar	short	o -2 6	قبل دقيقتين
+ar	short	n -2 7	قبل ثانيتين
+ar	short	o -2 7	قبل ثانيتين
+ar	short	n -2 8	أحد قبل الماضي
+ar	short	o -2 8	أحد قبل الماضي
+ar	short	n -2 9	الإثنين قبل الماضي
+ar	short	o -2 9	الإثنين قبل الماضي
+ar	short	n -2 10	ثلاثاء قبل الماضي
+ar	short	o -2 10	ثلاثاء قبل الماضي
+ar	short	n -2 11	أربعاء قبل الماضي
+ar	short	o -2 11	أربعاء قبل الماضي
+ar	short	n -2 12	خميس قبل الماضي
+ar	short	o -2 12	خميس قبل الماضي
+ar	short	n -2 13	جمعة قبل الماضي
+ar	short	o -2 13	جمعة قبل الماضي
+ar	short	n -2 14	سبت قبل الماضي
+ar	short	o -2 14	سبت قبل الماضي
+ar	short	n -1 0	قبل سنة واحدة
+ar	short	o -1 0	السنة الماضية
+ar	short	n -1 1	قبل ربع سنة واحد
+ar	short	o -1 1	الربع الأخير
+ar	short	n -1 2	قبل شهر واحد
+ar	short	o -1 2	الشهر الماضي
+ar	short	n -1 3	قبل أسبوع واحد
+ar	short	o -1 3	الأسبوع الماضي
+ar	short	n -1 4	قبل يوم واحد
+ar	short	o -1 4	أمس
+ar	short	n -1 5	قبل ساعة واحدة
+ar	short	o -1 5	قبل ساعة واحدة
+ar	short	n -1 6	قبل دقيقة واحدة
+ar	short	o -1 6	قبل دقيقة واحدة
+ar	short	n -1 7	قبل ثانية واحدة
+ar	short	o -1 7	قبل ثانية واحدة
+ar	short	n -1 8	أحد ماضي
+ar	short	o -1 8	الأحد الماضي
+ar	short	n -1 9	الإثنين الماضي
+ar	short	o -1 9	الإثنين الماضي
+ar	short	n -1 10	ثلاثاء ماضي
+ar	short	o -1 10	الثلاثاء الماضي
+ar	short	n -1 11	أربعاء ماضي
+ar	short	o -1 11	الأربعاء الماضي
+ar	short	n -1 12	خميس ماضي
+ar	short	o -1 12	الخميس الماضي
+ar	short	n -1 13	جمعة ماضي
+ar	short	o -1 13	الجمعة الماضي
+ar	short	n -1 14	سبت ماضي
+ar	short	o -1 14	السبت الماضي
+ar	short	n 0 0	خلال 0 سنة
+ar	short	o 0 0	السنة الحالية
+ar	short	n 0 1	خلال 0 ربع سنة
+ar	short	o 0 1	هذا الربع
+ar	short	n 0 2	خلال 0 شهر
+ar	short	o 0 2	هذا الشهر
+ar	short	n 0 3	خلال 0 أسبوع
+ar	short	o 0 3	هذا الأسبوع
+ar	short	n 0 4	خلال 0 يوم
+ar	short	o 0 4	اليوم
+ar	short	n 0 5	خلال 0 ساعة
+ar	short	o 0 5	الساعة الحالية
+ar	short	n 0 6	خلال 0 دقيقة
+ar	short	o 0 6	هذه الدقيقة
+ar	short	n 0 7	خلال 0 ثانية
+ar	short	o 0 7	الآن
+ar	short	n 0 8	خلال 0 أحد
+ar	short	o 0 8	الأحد الحالي
+ar	short	n 0 9	خلال 0 إثنين
+ar	short	o 0 9	الإثنين الحالي
+ar	short	n 0 10	خلال 0 ثلاثاء
+ar	short	o 0 10	الثلاثاء الحالي
+ar	short	n 0 11	خلال 0 أربعاء
+ar	short	o 0 11	الأربعاء الحالي
+ar	short	n 0 12	خلال 0 خميس
+ar	short	o 0 12	الخميس الحالي
+ar	short	n 0 13	خلال 0 جمعة
+ar	short	o 0 13	الجمعة الحالي
+ar	short	n 0 14	خلال 0 سبت
+ar	short	o 0 14	السبت الحالي
+ar	short	n 1 0	خلال سنة واحدة
+ar	short	o 1 0	السنة القادمة
+ar	short	n 1 1	خلال ربع سنة واحد
+ar	short	o 1 1	الربع القادم
+ar	short	n 1 2	خلال شهر واحد
+ar	short	o 1 2	الشهر القادم
+ar	short	n 1 3	خلال أسبوع واحد
+ar	short	o 1 3	الأسبوع القادم
+ar	short	n 1 4	خلال يوم واحد
+ar	short	o 1 4	غدًا
+ar	short	n 1 5	خلال ساعة واحدة
+ar	short	o 1 5	خلال ساعة واحدة
+ar	short	n 1 6	خلال دقيقة واحدة
+ar	short	o 1 6	خلال دقيقة واحدة
+ar	short	n 1 7	خلال ثانية واحدة
+ar	short	o 1 7	خلال ثانية واحدة
+ar	short	n 1 8	أحد قادم
+ar	short	o 1 8	الأحد القادم
+ar	short	n 1 9	الإثنين القادم
+ar	short	o 1 9	الإثنين القادم
+ar	short	n 1 10	ثلاثاء قادم
+ar	short	o 1 10	الثلاثاء القادم
+ar	short	n 1 11	خلال 1 أربعاء
+ar	short	o 1 11	الأربعاء القادم
+ar	short	n 1 12	الخميس القادم
+ar	short	o 1 12	الخميس القادم
+ar	short	n 1 13	جمعة قادم
+ar	short	o 1 13	الجمعة القادم
+ar	short	n 1 14	سبت قادم
+ar	short	o 1 14	السبت القادم
+ar	short	n 2 0	خلال سنتين
+ar	short	o 2 0	خلال سنتين
+ar	short	n 2 1	خلال ربعي سنة
+ar	short	o 2 1	خلال ربعي سنة
+ar	short	n 2 2	خلال شهرين
+ar	short	o 2 2	خلال شهرين
+ar	short	n 2 3	خلال 2 أسبوعين
+ar	short	o 2 3	خلال 2 أسبوعين
+ar	short	n 2 4	خلال يومين
+ar	short	o 2 4	بعد الغد
+ar	short	n 2 5	خلال ساعتين
+ar	short	o 2 5	خلال ساعتين
+ar	short	n 2 6	خلال دقيقتين
+ar	short	o 2 6	خلال دقيقتين
+ar	short	n 2 7	خلال ثانيتين
+ar	short	o 2 7	خلال ثانيتين
+ar	short	n 2 8	أحد بعد القادم
+ar	short	o 2 8	أحد بعد القادم
+ar	short	n 2 9	الإثنين بعد القادم
+ar	short	o 2 9	الإثنين بعد القادم
+ar	short	n 2 10	ثلاثاء بعد القادم
+ar	short	o 2 10	ثلاثاء بعد القادم
+ar	short	n 2 11	خلال 2 أربعاء
+ar	short	o 2 11	خلال 2 أربعاء
+ar	short	n 2 12	الخميس بعد القادم
+ar	short	o 2 12	الخميس بعد القادم
+ar	short	n 2 13	جمعة بعد القادم
+ar	short	o 2 13	جمعة بعد القادم
+ar	short	n 2 14	سبت بعد القادم
+ar	short	o 2 14	سبت بعد القادم
+ar	short	n 5 0	خلال 5 سنوات
+ar	short	o 5 0	خلال 5 سنوات
+ar	short	n 5 1	خلال 5 أرباع سنة
+ar	short	o 5 1	خلال 5 أرباع سنة
+ar	short	n 5 2	خلال 5 أشهر
+ar	short	o 5 2	خلال 5 أشهر
+ar	short	n 5 3	خلال 5 أسابيع
+ar	short	o 5 3	خلال 5 أسابيع
+ar	short	n 5 4	خلال 5 أيام
+ar	short	o 5 4	خلال 5 أيام
+ar	short	n 5 5	خلال 5 ساعات
+ar	short	o 5 5	خلال 5 ساعات
+ar	short	n 5 6	خلال 5 دقائق
+ar	short	o 5 6	خلال 5 دقائق
+ar	short	n 5 7	خلال 5 ثوانٍ
+ar	short	o 5 7	خلال 5 ثوانٍ
+ar	short	n 5 8	خلال 5 أحد
+ar	short	o 5 8	خلال 5 أحد
+ar	short	n 5 9	خلال 5 إثنين
+ar	short	o 5 9	خلال 5 إثنين
+ar	short	n 5 10	خلال 5 ثلاثاء
+ar	short	o 5 10	خلال 5 ثلاثاء
+ar	short	n 5 11	خلال 5 أربعاء
+ar	short	o 5 11	خلال 5 أربعاء
+ar	short	n 5 12	خلال 5 خميس
+ar	short	o 5 12	خلال 5 خميس
+ar	short	n 5 13	خلال 5 جمعة
+ar	short	o 5 13	خلال 5 جمعة
+ar	short	n 5 14	خلال 5 سبت
+ar	short	o 5 14	خلال 5 سبت
+ar	short	n -3.5 0	قبل 3.5 سنة
+ar	short	o -3.5 0	قبل 3.5 سنة
+ar	short	n -3.5 1	قبل 3.5 ربع سنة
+ar	short	o -3.5 1	قبل 3.5 ربع سنة
+ar	short	n -3.5 2	قبل 3.5 شهر
+ar	short	o -3.5 2	قبل 3.5 شهر
+ar	short	n -3.5 3	قبل 3.5 أسبوع
+ar	short	o -3.5 3	قبل 3.5 أسبوع
+ar	short	n -3.5 4	قبل 3.5 يوم
+ar	short	o -3.5 4	قبل 3.5 يوم
+ar	short	n -3.5 5	قبل 3.5 ساعة
+ar	short	o -3.5 5	قبل 3.5 ساعة
+ar	short	n -3.5 6	قبل 3.5 دقيقة
+ar	short	o -3.5 6	قبل 3.5 دقيقة
+ar	short	n -3.5 7	قبل 3.5 ثانية
+ar	short	o -3.5 7	قبل 3.5 ثانية
+ar	short	n -3.5 8	قبل 3.5 أحد
+ar	short	o -3.5 8	قبل 3.5 أحد
+ar	short	n -3.5 9	قبل 3.5 إثنين
+ar	short	o -3.5 9	قبل 3.5 إثنين
+ar	short	n -3.5 10	قبل 3.5 ثلاثاء
+ar	short	o -3.5 10	قبل 3.5 ثلاثاء
+ar	short	n -3.5 11	قبل 3.5 أربعاء
+ar	short	o -3.5 11	قبل 3.5 أربعاء
+ar	short	n -3.5 12	قبل 3.5 خميس
+ar	short	o -3.5 12	قبل 3.5 خميس
+ar	short	n -3.5 13	قبل 3.5 جمعة
+ar	short	o -3.5 13	قبل 3.5 جمعة
+ar	short	n -3.5 14	قبل 3.5 سبت
+ar	short	o -3.5 14	قبل 3.5 سبت
+ar	short	n 1234.5 0	خلال 1,234.5 سنة
+ar	short	o 1234.5 0	خلال 1,234.5 سنة
+ar	short	n 1234.5 1	خلال 1,234.5 ربع سنة
+ar	short	o 1234.5 1	خلال 1,234.5 ربع سنة
+ar	short	n 1234.5 2	خلال 1,234.5 شهر
+ar	short	o 1234.5 2	خلال 1,234.5 شهر
+ar	short	n 1234.5 3	خلال 1,234.5 أسبوع
+ar	short	o 1234.5 3	خلال 1,234.5 أسبوع
+ar	short	n 1234.5 4	خلال 1,234.5 يوم
+ar	short	o 1234.5 4	خلال 1,234.5 يوم
+ar	short	n 1234.5 5	خلال 1,234.5 ساعة
+ar	short	o 1234.5 5	خلال 1,234.5 ساعة
+ar	short	n 1234.5 6	خلال 1,234.5 دقيقة
+ar	short	o 1234.5 6	خلال 1,234.5 دقيقة
+ar	short	n 1234.5 7	خلال 1,234.5 ثانية
+ar	short	o 1234.5 7	خلال 1,234.5 ثانية
+ar	short	n 1234.5 8	خلال 1,234.5 أحد
+ar	short	o 1234.5 8	خلال 1,234.5 أحد
+ar	short	n 1234.5 9	خلال 1,234.5 إثنين
+ar	short	o 1234.5 9	خلال 1,234.5 إثنين
+ar	short	n 1234.5 10	خلال 1,234.5 ثلاثاء
+ar	short	o 1234.5 10	خلال 1,234.5 ثلاثاء
+ar	short	n 1234.5 11	خلال 1,234.5 أربعاء
+ar	short	o 1234.5 11	خلال 1,234.5 أربعاء
+ar	short	n 1234.5 12	خلال 1,234.5 خميس
+ar	short	o 1234.5 12	خلال 1,234.5 خميس
+ar	short	n 1234.5 13	خلال 1,234.5 جمعة
+ar	short	o 1234.5 13	خلال 1,234.5 جمعة
+ar	short	n 1234.5 14	خلال 1,234.5 سبت
+ar	short	o 1234.5 14	خلال 1,234.5 سبت
+ar	narrow	q 0 1 0	قبل 0 ثانية
+ar	narrow	q 0 1 1	قبل 0 دقيقة
+ar	narrow	q 0 1 2	قبل 0 ساعة
+ar	narrow	q 0 1 3	قبل 0 يوم
+ar	narrow	q 0 1 4	قبل 0 أسبوع
+ar	narrow	q 0 1 5	قبل 0 شهر
+ar	narrow	q 0 1 6	قبل 0 سنة
+ar	narrow	q 0 3 0	خلال 0 ثانية
+ar	narrow	q 0 3 1	خلال 0 دقيقة
+ar	narrow	q 0 3 2	خلال 0 ساعة
+ar	narrow	q 0 3 3	خلال 0 يوم
+ar	narrow	q 0 3 4	خلال 0 أسبوع
+ar	narrow	q 0 3 5	خلال 0 شهر
+ar	narrow	q 0 3 6	خلال 0 سنة
+ar	narrow	q 1 1 0	قبل ثانية واحدة
+ar	narrow	q 1 1 1	قبل دقيقة واحدة
+ar	narrow	q 1 1 2	قبل ساعة واحدة
+ar	narrow	q 1 1 3	قبل يوم واحد
+ar	narrow	q 1 1 4	قبل أسبوع واحد
+ar	narrow	q 1 1 5	قبل شهر واحد
+ar	narrow	q 1 1 6	قبل سنة واحدة
+ar	narrow	q 1 3 0	خلال ثانية واحدة
+ar	narrow	q 1 3 1	خلال دقيقة واحدة
+ar	narrow	q 1 3 2	خلال ساعة واحدة
+ar	narrow	q 1 3 3	خلال يوم واحد
+ar	narrow	q 1 3 4	خلال أسبوع واحد
+ar	narrow	q 1 3 5	خلال شهر واحد
+ar	narrow	q 1 3 6	خلال سنة واحدة
+ar	narrow	q 2 1 0	قبل ثانيتين
+ar	narrow	q 2 1 1	قبل دقيقتين
+ar	narrow	q 2 1 2	قبل ساعتين
+ar	narrow	q 2 1 3	قبل يومين
+ar	narrow	q 2 1 4	قبل أسبوعين
+ar	narrow	q 2 1 5	قبل شهرين
+ar	narrow	q 2 1 6	قبل سنتين
+ar	narrow	q 2 3 0	خلال ثانيتين
+ar	narrow	q 2 3 1	خلال دقيقتين
+ar	narrow	q 2 3 2	خلال ساعتين
+ar	narrow	q 2 3 3	خلال يومين
+ar	narrow	q 2 3 4	خلال أسبوعين
+ar	narrow	q 2 3 5	خلال شهرين
+ar	narrow	q 2 3 6	خلال سنتين
+ar	narrow	q 3.5 1 0	قبل 3.5 ثانية
+ar	narrow	q 3.5 1 1	قبل 3.5 دقيقة
+ar	narrow	q 3.5 1 2	قبل 3.5 ساعة
+ar	narrow	q 3.5 1 3	قبل 3.5 يوم
+ar	narrow	q 3.5 1 4	قبل 3.5 أسبوع
+ar	narrow	q 3.5 1 5	قبل 3.5 شهر
+ar	narrow	q 3.5 1 6	قبل 3.5 سنة
+ar	narrow	q 3.5 3 0	خلال 3.5 ثانية
+ar	narrow	q 3.5 3 1	خلال 3.5 دقيقة
+ar	narrow	q 3.5 3 2	خلال 3.5 ساعة
+ar	narrow	q 3.5 3 3	خلال 3.5 يوم
+ar	narrow	q 3.5 3 4	خلال 3.5 أسبوع
+ar	narrow	q 3.5 3 5	خلال 3.5 شهر
+ar	narrow	q 3.5 3 6	خلال 3.5 سنة
+ar	narrow	q 5 1 0	قبل 5 ثوانٍ
+ar	narrow	q 5 1 1	قبل 5 دقائق
+ar	narrow	q 5 1 2	قبل 5 ساعات
+ar	narrow	q 5 1 3	قبل 5 أيام
+ar	narrow	q 5 1 4	قبل 5 أسابيع
+ar	narrow	q 5 1 5	قبل 5 أشهر
+ar	narrow	q 5 1 6	قبل 5 سنوات
+ar	narrow	q 5 3 0	خلال 5 ثوانٍ
+ar	narrow	q 5 3 1	خلال 5 دقائق
+ar	narrow	q 5 3 2	خلال 5 ساعات
+ar	narrow	q 5 3 3	خلال 5 أيام
+ar	narrow	q 5 3 4	خلال 5 أسابيع
+ar	narrow	q 5 3 5	خلال 5 أشهر
+ar	narrow	q 5 3 6	خلال 5 سنوات
+ar	narrow	q 21 1 0	قبل 21 ثانية
+ar	narrow	q 21 1 1	قبل 21 دقيقة
+ar	narrow	q 21 1 2	قبل 21 ساعة
+ar	narrow	q 21 1 3	قبل 21 يومًا
+ar	narrow	q 21 1 4	قبل 21 أسبوعًا
+ar	narrow	q 21 1 5	قبل 21 شهرًا
+ar	narrow	q 21 1 6	قبل 21 سنة
+ar	narrow	q 21 3 0	خلال 21 ثانية
+ar	narrow	q 21 3 1	خلال 21 دقيقة
+ar	narrow	q 21 3 2	خلال 21 ساعة
+ar	narrow	q 21 3 3	خلال 21 يومًا
+ar	narrow	q 21 3 4	خلال 21 أسبوعًا
+ar	narrow	q 21 3 5	خلال 21 شهرًا
+ar	narrow	q 21 3 6	خلال 21 سنة
+ar	narrow	q 1234.5 1 0	قبل 1,234.5 ثانية
+ar	narrow	q 1234.5 1 1	قبل 1,234.5 دقيقة
+ar	narrow	q 1234.5 1 2	قبل 1,234.5 ساعة
+ar	narrow	q 1234.5 1 3	قبل 1,234.5 يوم
+ar	narrow	q 1234.5 1 4	قبل 1,234.5 أسبوع
+ar	narrow	q 1234.5 1 5	قبل 1,234.5 شهر
+ar	narrow	q 1234.5 1 6	قبل 1,234.5 سنة
+ar	narrow	q 1234.5 3 0	خلال 1,234.5 ثانية
+ar	narrow	q 1234.5 3 1	خلال 1,234.5 دقيقة
+ar	narrow	q 1234.5 3 2	خلال 1,234.5 ساعة
+ar	narrow	q 1234.5 3 3	خلال 1,234.5 يوم
+ar	narrow	q 1234.5 3 4	خلال 1,234.5 أسبوع
+ar	narrow	q 1234.5 3 5	خلال 1,234.5 شهر
+ar	narrow	q 1234.5 3 6	خلال 1,234.5 سنة
+ar	narrow	a 0 0	
+ar	narrow	a 0 1	
+ar	narrow	a 0 2	
+ar	narrow	a 0 3	
+ar	narrow	a 0 4	
+ar	narrow	a 0 5	
+ar	narrow	a 0 6	
+ar	narrow	a 0 7	أول أمس
+ar	narrow	a 0 8	
+ar	narrow	a 0 9	
+ar	narrow	a 0 10	
+ar	narrow	a 0 11	!
+ar	narrow	a 0 12	
+ar	narrow	a 0 13	
+ar	narrow	a 0 14	
+ar	narrow	a 1 0	الأحد الماضي
+ar	narrow	a 1 1	الإثنين الماضي
+ar	narrow	a 1 2	الثلاثاء الماضي
+ar	narrow	a 1 3	الأربعاء الماضي
+ar	narrow	a 1 4	الخميس الماضي
+ar	narrow	a 1 5	الجمعة الماضي
+ar	narrow	a 1 6	السبت الماضي
+ar	narrow	a 1 7	أمس
+ar	narrow	a 1 8	الأسبوع الماضي
+ar	narrow	a 1 9	الشهر الماضي
+ar	narrow	a 1 10	السنة الماضية
+ar	narrow	a 1 11	!
+ar	narrow	a 1 12	الربع الأخير
+ar	narrow	a 1 13	
+ar	narrow	a 1 14	
+ar	narrow	a 2 0	الأحد الحالي
+ar	narrow	a 2 1	الإثنين الحالي
+ar	narrow	a 2 2	الثلاثاء الحالي
+ar	narrow	a 2 3	الأربعاء الحالي
+ar	narrow	a 2 4	الخميس الحالي
+ar	narrow	a 2 5	الجمعة الحالي
+ar	narrow	a 2 6	السبت الحالي
+ar	narrow	a 2 7	اليوم
+ar	narrow	a 2 8	هذا الأسبوع
+ar	narrow	a 2 9	هذا الشهر
+ar	narrow	a 2 10	السنة الحالية
+ar	narrow	a 2 11	!
+ar	narrow	a 2 12	هذا الربع
+ar	narrow	a 2 13	الساعة الحالية
+ar	narrow	a 2 14	هذه الدقيقة
+ar	narrow	a 3 0	الأحد القادم
+ar	narrow	a 3 1	الإثنين القادم
+ar	narrow	a 3 2	الثلاثاء القادم
+ar	narrow	a 3 3	الأربعاء القادم
+ar	narrow	a 3 4	الخميس القادم
+ar	narrow	a 3 5	الجمعة القادم
+ar	narrow	a 3 6	السبت القادم
+ar	narrow	a 3 7	غدًا
+ar	narrow	a 3 8	الأسبوع القادم
+ar	narrow	a 3 9	الشهر القادم
+ar	narrow	a 3 10	السنة القادمة
+ar	narrow	a 3 11	!
+ar	narrow	a 3 12	الربع القادم
+ar	narrow	a 3 13	
+ar	narrow	a 3 14	
+ar	narrow	a 4 0	
+ar	narrow	a 4 1	
+ar	narrow	a 4 2	
+ar	narrow	a 4 3	
+ar	narrow	a 4 4	
+ar	narrow	a 4 5	
+ar	narrow	a 4 6	
+ar	narrow	a 4 7	بعد الغد
+ar	narrow	a 4 8	
+ar	narrow	a 4 9	
+ar	narrow	a 4 10	
+ar	narrow	a 4 11	!
+ar	narrow	a 4 12	
+ar	narrow	a 4 13	
+ar	narrow	a 4 14	
+ar	narrow	a 5 0	ح
+ar	narrow	a 5 1	ن
+ar	narrow	a 5 2	ث
+ar	narrow	a 5 3	ر
+ar	narrow	a 5 4	خ
+ar	narrow	a 5 5	ج
+ar	narrow	a 5 6	س
+ar	narrow	a 5 7	يوم
+ar	narrow	a 5 8	الأسبوع
+ar	narrow	a 5 9	الشهر
+ar	narrow	a 5 10	السنة
+ar	narrow	a 5 11	الآن
+ar	narrow	a 5 12	ربع السنة
+ar	narrow	a 5 13	الساعات
+ar	narrow	a 5 14	الدقائق
+ar	narrow	n -2 0	قبل سنتين
+ar	narrow	o -2 0	قبل سنتين
+ar	narrow	n -2 1	قبل ربعي سنة
+ar	narrow	o -2 1	قبل ربعي سنة
+ar	narrow	n -2 2	قبل شهرين
+ar	narrow	o -2 2	قبل شهرين
+ar	narrow	n -2 3	قبل أسبوعين
+ar	narrow	o -2 3	قبل أسبوعين
+ar	narrow	n -2 4	قبل يومين
+ar	narrow	o -2 4	أول أمس
+ar	narrow	n -2 5	قبل ساعتين
+ar	narrow	o -2 5	قبل ساعتين
+ar	narrow	n -2 6	قبل دقيقتين
+ar	narrow	o -2 6	قبل دقيقتين
+ar	narrow	n -2 7	قبل ثانيتين
+ar	narrow	o -2 7	قبل ثانيتين
+ar	narrow	n -2 8	أحد قبل الماضي
+ar	narrow	o -2 8	أحد قبل الماضي
+ar	narrow	n -2 9	إثنين قبل الماضي
+ar	narrow	o -2 9	إثنين قبل الماضي
+ar	narrow	n -2 10	ثلاثاء قبل الماضي
+ar	narrow	o -2 10	ثلاثاء قبل الماضي
+ar	narrow	n -2 11	أربعاء قبل الماضي
+ar	narrow	o -2 11	أربعاء قبل الماضي
+ar	narrow	n -2 12	خميس قبل الماضي
+ar	narrow	o -2 12	خميس قبل الماضي
+ar	narrow	n -2 13	جمعة قبل الماضي
+ar	narrow	o -2 13	جمعة قبل الماضي
+ar	narrow	n -2 14	سبت قبل الماضي
+ar	narrow	o -2 14	سبت قبل الماضي
+ar	narrow	n -1 0	قبل سنة واحدة
+ar	narrow	o -1 0	السنة الماضية
+ar	narrow	n -1 1	قبل ربع سنة واحد
+ar	narrow	o -1 1	الربع الأخير
+ar	narrow	n -1 2	قبل شهر واحد
+ar	narrow	o -1 2	الشهر الماضي
+ar	narrow	n -1 3	قبل أسبوع واحد
+ar	narrow	o -1 3	الأسبوع الماضي
+ar	narrow	n -1 4	قبل يوم واحد
+ar	narrow	o -1 4	أمس
+ar	narrow	n -1 5	قبل ساعة واحدة
+ar	narrow	o -1 5	قبل ساعة واحدة
+ar	narrow	n -1 6	قبل دقيقة واحدة
+ar	narrow	o -1 6	قبل دقيقة واحدة
+ar	narrow	n -1 7	قبل ثانية واحدة
+ar	narrow	o -1 7	قبل ثانية واحدة
+ar	narrow	n -1 8	أحد ماضي
+ar	narrow	o -1 8	الأحد الماضي
+ar	narrow	n -1 9	إثنين ماضي
+ar	narrow	o -1 9	الإثنين الماضي
+ar	narrow	n -1 10	ثلاثاء ماضي
+ar	narrow	o -1 10	الثلاثاء الماضي
+ar	narrow	n -1 11	أربعاء ماضي
+ar	narrow	o -1 11	الأربعاء الماضي
+ar	narrow	n -1 12	خميس ماضي
+ar	narrow	o -1 12	الخميس الماضي
+ar	narrow	n -1 13	جمعة ماضي
+ar	narrow	o -1 13	الجمعة الماضي
+ar	narrow	n -1 14	سبت ماضي
+ar	narrow	o -1 14	السبت الماضي
+ar	narrow	n 0 0	خلال 0 سنة
+ar	narrow	o 0 0	السنة الحالية
+ar	narrow	n 0 1	خلال 0 ربع سنة
+ar	narrow	o 0 1	هذا الربع
+ar	narrow	n 0 2	خلال 0 شهر
+ar	narrow	o 0 2	هذا الشهر
+ar	narrow	n 0 3	خلال 0 أسبوع
+ar	narrow	o 0 3	هذا الأسبوع
+ar	narrow	n 0 4	خلال 0 يوم
+ar	narrow	o 0 4	اليوم
+ar	narrow	n 0 5	خلال 0 ساعة
+ar	narrow	o 0 5	الساعة الحالية
+ar	narrow	n 0 6	خلال 0 دقيقة
+ar	narrow	o 0 6	هذه الدقيقة
+ar	narrow	n 0 7	خلال 0 ثانية
+ar	narrow	o 0 7	الآن
+ar	narrow	n 0 8	خلال 0 أحد
+ar	narrow	o 0 8	الأحد الحالي
+ar	narrow	n 0 9	خلال 0 إثنين
+ar	narrow	o 0 9	الإثنين الحالي
+ar	narrow	n 0 10	خلال 0 ثلاثاء
+ar	narrow	o 0 10	الثلاثاء الحالي
+ar	narrow	n 0 11	خلال 0 أربعاء
+ar	narrow	o 0 11	الأربعاء الحالي
+ar	narrow	n 0 12	خلال 0 خميس
+ar	narrow	o 0 12	الخميس الحالي
+ar	narrow	n 0 13	خلال 0 جمعة
+ar	narrow	o 0 13	الجمعة الحالي
+ar	narrow	n 0 14	خلال 0 سبت
+ar	narrow	o 0 14	السبت الحالي
+ar	narrow	n 1 0	خلال سنة واحدة
+ar	narrow	o 1 0	السنة القادمة
+ar	narrow	n 1 1	خلال ربع سنة واحد
+ar	narrow	o 1 1	الربع القادم
+ar	narrow	n 1 2	خلال شهر واحد
+ar	narrow	o 1 2	الشهر القادم
+ar	narrow	n 1 3	خلال أسبوع واحد
+ar	narrow	o 1 3	الأسبوع القادم
+ar	narrow	n 1 4	خلال يوم واحد
+ar	narrow	o 1 4	غدًا
+ar	narrow	n 1 5	خلال ساعة واحدة
+ar	narrow	o 1 5	خلال ساعة واحدة
+ar	narrow	n 1 6	خلال دقيقة واحدة
+ar	narrow	o 1 6	خلال دقيقة واحدة
+ar	narrow	n 1 7	خلال ثانية واحدة
+ar	narrow	o 1 7	خلال ثانية واحدة
+ar	narrow	n 1 8	أحد قادم
+ar	narrow	o 1 8	الأحد القادم
+ar	narrow	n 1 9	إثنين قادم
+ar	narrow	o 1 9	الإثنين القادم
+ar	narrow	n 1 10	ثلاثاء قادم
+ar	narrow	o 1 10	الثلاثاء القادم
+ar	narrow	n 1 11	أربعاء قادم
+ar	narrow	o 1 11	الأربعاء القادم
+ar	narrow	n 1 12	خلال 1 يوم خميس
+ar	narrow	o 1 12	الخميس القادم
+ar	narrow	n 1 13	جمعة قادم
+ar	narrow	o 1 13	الجمعة القادم
+ar	narrow	n 1 14	سبت قادم
+ar	narrow	o 1 14	السبت القادم
+ar	narrow	n 2 0	خلال سنتين
+ar	narrow	o 2 0	خلال سنتين
+ar	narrow	n 2 1	خلال ربعي سنة
+ar	narrow	o 2 1	خلال ربعي سنة
+ar	narrow	n 2 2	خلال شهرين
+ar	narrow	o 2 2	خلال شهرين
+ar	narrow	n 2 3	خلال أسبوعين
+ar	narrow	o 2 3	خلال أسبوعين
+ar	narrow	n 2 4	خلال يومين
+ar	narrow	o 2 4	بعد الغد
+ar	narrow	n 2 5	خلال ساعتين
+ar	narrow	o 2 5	خلال ساعتين
+ar	narrow	n 2 6	خلال دقيقتين
+ar	narrow	o 2 6	خلال دقيقتين
+ar	narrow	n 2 7	خلال ثانيتين
+ar	narrow	o 2 7	خلال ثانيتين
+ar	narrow	n 2 8	أحد بعد القادم
+ar	narrow	o 2 8	أحد بعد القادم
+ar	narrow	n 2 9	الإثنين بعد القادم
+ar	narrow	o 2 9	الإثنين بعد القادم
+ar	narrow	n 2 10	ثلاثاء بعد القادم
+ar	narrow	o 2 10	ثلاثاء بعد القادم
+ar	narrow	n 2 11	أربعاء بعد القادم
+ar	narrow	o 2 11	أربعاء بعد القادم
+ar	narrow	n 2 12	الخميس بعد القادم
+ar	narrow	o 2 12	الخميس بعد القادم
+ar	narrow	n 2 13	جمعة بعد القادم
+ar	narrow	o 2 13	جمعة بعد القادم
+ar	narrow	n 2 14	سبت بعد القادم
+ar	narrow	o 2 14	سبت بعد القادم
+ar	narrow	n 5 0	خلال 5 سنوات
+ar	narrow	o 5 0	خلال 5 سنوات
+ar	narrow	n 5 1	خلال 5 أرباع سنة
+ar	narrow	o 5 1	خلال 5 أرباع سنة
+ar	narrow	n 5 2	خلال 5 أشهر
+ar	narrow	o 5 2	خلال 5 أشهر
+ar	narrow	n 5 3	خلال 5 أسابيع
+ar	narrow	o 5 3	خلال 5 أسابيع
+ar	narrow	n 5 4	خلال 5 أيام
+ar	narrow	o 5 4	خلال 5 أيام
+ar	narrow	n 5 5	خلال 5 ساعات
+ar	narrow	o 5 5	خلال 5 ساعات
+ar	narrow	n 5 6	خلال 5 دقائق
+ar	narrow	o 5 6	خلال 5 دقائق
+ar	narrow	n 5 7	خلال 5 ثوانٍ
+ar	narrow	o 5 7	خلال 5 ثوانٍ
+ar	narrow	n 5 8	خلال 5 أحد
+ar	narrow	o 5 8	خلال 5 أحد
+ar	narrow	n 5 9	خلال 5 إثنين
+ar	narrow	o 5 9	خلال 5 إثنين
+ar	narrow	n 5 10	خلال 5 ثلاثاء
+ar	narrow	o 5 10	خلال 5 ثلاثاء
+ar	narrow	n 5 11	خلال 5 أربعاء
+ar	narrow	o 5 11	خلال 5 أربعاء
+ar	narrow	n 5 12	خلال 5 خميس
+ar	narrow	o 5 12	خلال 5 خميس
+ar	narrow	n 5 13	خلال 5 جمعة
+ar	narrow	o 5 13	خلال 5 جمعة
+ar	narrow	n 5 14	خلال 5 سبت
+ar	narrow	o 5 14	خلال 5 سبت
+ar	narrow	n -3.5 0	قبل 3.5 سنة
+ar	narrow	o -3.5 0	قبل 3.5 سنة
+ar	narrow	n -3.5 1	قبل 3.5 ربع سنة
+ar	narrow	o -3.5 1	قبل 3.5 ربع سنة
+ar	narrow	n -3.5 2	قبل 3.5 شهر
+ar	narrow	o -3.5 2	قبل 3.5 شهر
+ar	narrow	n -3.5 3	قبل 3.5 أسبوع
+ar	narrow	o -3.5 3	قبل 3.5 أسبوع
+ar	narrow	n -3.5 4	قبل 3.5 يوم
+ar	narrow	o -3.5 4	قبل 3.5 يوم
+ar	narrow	n -3.5 5	قبل 3.5 ساعة
+ar	narrow	o -3.5 5	قبل 3.5 ساعة
+ar	narrow	n -3.5 6	قبل 3.5 دقيقة
+ar	narrow	o -3.5 6	قبل 3.5 دقيقة
+ar	narrow	n -3.5 7	قبل 3.5 ثانية
+ar	narrow	o -3.5 7	قبل 3.5 ثانية
+ar	narrow	n -3.5 8	قبل 3.5 أحد
+ar	narrow	o -3.5 8	قبل 3.5 أحد
+ar	narrow	n -3.5 9	قبل 3.5 إثنين
+ar	narrow	o -3.5 9	قبل 3.5 إثنين
+ar	narrow	n -3.5 10	قبل 3.5 ثلاثاء
+ar	narrow	o -3.5 10	قبل 3.5 ثلاثاء
+ar	narrow	n -3.5 11	قبل 3.5 أربعاء
+ar	narrow	o -3.5 11	قبل 3.5 أربعاء
+ar	narrow	n -3.5 12	قبل 3.5 خميس
+ar	narrow	o -3.5 12	قبل 3.5 خميس
+ar	narrow	n -3.5 13	قبل 3.5 جمعة
+ar	narrow	o -3.5 13	قبل 3.5 جمعة
+ar	narrow	n -3.5 14	قبل 3.5 سبت
+ar	narrow	o -3.5 14	قبل 3.5 سبت
+ar	narrow	n 1234.5 0	خلال 1,234.5 سنة
+ar	narrow	o 1234.5 0	خلال 1,234.5 سنة
+ar	narrow	n 1234.5 1	خلال 1,234.5 ربع سنة
+ar	narrow	o 1234.5 1	خلال 1,234.5 ربع سنة
+ar	narrow	n 1234.5 2	خلال 1,234.5 شهر
+ar	narrow	o 1234.5 2	خلال 1,234.5 شهر
+ar	narrow	n 1234.5 3	خلال 1,234.5 أسبوع
+ar	narrow	o 1234.5 3	خلال 1,234.5 أسبوع
+ar	narrow	n 1234.5 4	خلال 1,234.5 يوم
+ar	narrow	o 1234.5 4	خلال 1,234.5 يوم
+ar	narrow	n 1234.5 5	خلال 1,234.5 ساعة
+ar	narrow	o 1234.5 5	خلال 1,234.5 ساعة
+ar	narrow	n 1234.5 6	خلال 1,234.5 دقيقة
+ar	narrow	o 1234.5 6	خلال 1,234.5 دقيقة
+ar	narrow	n 1234.5 7	خلال 1,234.5 ثانية
+ar	narrow	o 1234.5 7	خلال 1,234.5 ثانية
+ar	narrow	n 1234.5 8	خلال 1,234.5 أحد
+ar	narrow	o 1234.5 8	خلال 1,234.5 أحد
+ar	narrow	n 1234.5 9	خلال 1,234.5 إثنين
+ar	narrow	o 1234.5 9	خلال 1,234.5 إثنين
+ar	narrow	n 1234.5 10	خلال 1,234.5 ثلاثاء
+ar	narrow	o 1234.5 10	خلال 1,234.5 ثلاثاء
+ar	narrow	n 1234.5 11	خلال 1,234.5 أربعاء
+ar	narrow	o 1234.5 11	خلال 1,234.5 أربعاء
+ar	narrow	n 1234.5 12	خلال 1,234.5 خميس
+ar	narrow	o 1234.5 12	خلال 1,234.5 خميس
+ar	narrow	n 1234.5 13	خلال 1,234.5 جمعة
+ar	narrow	o 1234.5 13	خلال 1,234.5 جمعة
+ar	narrow	n 1234.5 14	خلال 1,234.5 سبت
+ar	narrow	o 1234.5 14	خلال 1,234.5 سبت
+ar	cap	q 0 1 0	قبل 0 ثانية
+ar	cap	q 0 1 1	قبل 0 دقيقة
+ar	cap	q 0 1 2	قبل 0 ساعة
+ar	cap	q 0 1 3	قبل 0 يوم
+ar	cap	q 0 1 4	قبل 0 أسبوع
+ar	cap	q 0 1 5	قبل 0 شهر
+ar	cap	q 0 1 6	قبل 0 سنة
+ar	cap	q 0 3 0	خلال 0 ثانية
+ar	cap	q 0 3 1	خلال 0 دقيقة
+ar	cap	q 0 3 2	خلال 0 ساعة
+ar	cap	q 0 3 3	خلال 0 يوم
+ar	cap	q 0 3 4	خلال 0 أسبوع
+ar	cap	q 0 3 5	خلال 0 شهر
+ar	cap	q 0 3 6	خلال 0 سنة
+ar	cap	q 1 1 0	قبل ثانية واحدة
+ar	cap	q 1 1 1	قبل دقيقة واحدة
+ar	cap	q 1 1 2	قبل ساعة واحدة
+ar	cap	q 1 1 3	قبل يوم واحد
+ar	cap	q 1 1 4	قبل أسبوع واحد
+ar	cap	q 1 1 5	قبل شهر واحد
+ar	cap	q 1 1 6	قبل سنة واحدة
+ar	cap	q 1 3 0	خلال ثانية واحدة
+ar	cap	q 1 3 1	خلال دقيقة واحدة
+ar	cap	q 1 3 2	خلال ساعة واحدة
+ar	cap	q 1 3 3	خلال يوم واحد
+ar	cap	q 1 3 4	خلال أسبوع واحد
+ar	cap	q 1 3 5	خلال شهر واحد
+ar	cap	q 1 3 6	خلال سنة واحدة
+ar	cap	q 2 1 0	قبل ثانيتين
+ar	cap	q 2 1 1	قبل دقيقتين
+ar	cap	q 2 1 2	قبل ساعتين
+ar	cap	q 2 1 3	قبل يومين
+ar	cap	q 2 1 4	قبل أسبوعين
+ar	cap	q 2 1 5	قبل شهرين
+ar	cap	q 2 1 6	قبل سنتين
+ar	cap	q 2 3 0	خلال ثانيتين
+ar	cap	q 2 3 1	خلال دقيقتين
+ar	cap	q 2 3 2	خلال ساعتين
+ar	cap	q 2 3 3	خلال يومين
+ar	cap	q 2 3 4	خلال أسبوعين
+ar	cap	q 2 3 5	خلال شهرين
+ar	cap	q 2 3 6	خلال سنتين
+ar	cap	q 3.5 1 0	قبل 3.5 ثانية
+ar	cap	q 3.5 1 1	قبل 3.5 دقيقة
+ar	cap	q 3.5 1 2	قبل 3.5 ساعة
+ar	cap	q 3.5 1 3	قبل 3.5 يوم
+ar	cap	q 3.5 1 4	قبل 3.5 أسبوع
+ar	cap	q 3.5 1 5	قبل 3.5 شهر
+ar	cap	q 3.5 1 6	قبل 3.5 سنة
+ar	cap	q 3.5 3 0	خلال 3.5 ثانية
+ar	cap	q 3.5 3 1	خلال 3.5 دقيقة
+ar	cap	q 3.5 3 2	خلال 3.5 ساعة
+ar	cap	q 3.5 3 3	خلال 3.5 يوم
+ar	cap	q 3.5 3 4	خلال 3.5 أسبوع
+ar	cap	q 3.5 3 5	خلال 3.5 شهر
+ar	cap	q 3.5 3 6	خلال 3.5 سنة
+ar	cap	q 5 1 0	قبل 5 ثوانِ
+ar	cap	q 5 1 1	قبل 5 دقائق
+ar	cap	q 5 1 2	قبل 5 ساعات
+ar	cap	q 5 1 3	قبل 5 أيام
+ar	cap	q 5 1 4	قبل 5 أسابيع
+ar	cap	q 5 1 5	قبل 5 أشهر
+ar	cap	q 5 1 6	قبل 5 سنوات
+ar	cap	q 5 3 0	خلال 5 ثوانٍ
+ar	cap	q 5 3 1	خلال 5 دقائق
+ar	cap	q 5 3 2	خلال 5 ساعات
+ar	cap	q 5 3 3	خلال 5 أيام
+ar	cap	q 5 3 4	خلال 5 أسابيع
+ar	cap	q 5 3 5	خلال 5 أشهر
+ar	cap	q 5 3 6	خلال 5 سنوات
+ar	cap	q 21 1 0	قبل 21 ثانية
+ar	cap	q 21 1 1	قبل 21 دقيقة
+ar	cap	q 21 1 2	قبل 21 ساعة
+ar	cap	q 21 1 3	قبل 21 يومًا
+ar	cap	q 21 1 4	قبل 21 أسبوعًا
+ar	cap	q 21 1 5	قبل 21 شهرًا
+ar	cap	q 21 1 6	قبل 21 سنة
+ar	cap	q 21 3 0	خلال 21 ثانية
+ar	cap	q 21 3 1	خلال 21 دقيقة
+ar	cap	q 21 3 2	خلال 21 ساعة
+ar	cap	q 21 3 3	خلال 21 يومًا
+ar	cap	q 21 3 4	خلال 21 أسبوعًا
+ar	cap	q 21 3 5	خلال 21 شهرًا
+ar	cap	q 21 3 6	خلال 21 سنة
+ar	cap	q 1234.5 1 0	قبل 1,234.5 ثانية
+ar	cap	q 1234.5 1 1	قبل 1,234.5 دقيقة
+ar	cap	q 1234.5 1 2	قبل 1,234.5 ساعة
+ar	cap	q 1234.5 1 3	قبل 1,234.5 يوم
+ar	cap	q 1234.5 1 4	قبل 1,234.5 أسبوع
+ar	cap	q 1234.5 1 5	قبل 1,234.5 شهر
+ar	cap	q 1234.5 1 6	قبل 1,234.5 سنة
+ar	cap	q 1234.5 3 0	خلال 1,234.5 ثانية
+ar	cap	q 1234.5 3 1	خلال 1,234.5 دقيقة
+ar	cap	q 1234.5 3 2	خلال 1,234.5 ساعة
+ar	cap	q 1234.5 3 3	خلال 1,234.5 يوم
+ar	cap	q 1234.5 3 4	خلال 1,234.5 أسبوع
+ar	cap	q 1234.5 3 5	خلال 1,234.5 شهر
+ar	cap	q 1234.5 3 6	خلال 1,234.5 سنة
+ar	cap	a 0 0	
+ar	cap	a 0 1	
+ar	cap	a 0 2	
+ar	cap	a 0 3	
+ar	cap	a 0 4	
+ar	cap	a 0 5	
+ar	cap	a 0 6	
+ar	cap	a 0 7	أول أمس
+ar	cap	a 0 8	
+ar	cap	a 0 9	
+ar	cap	a 0 10	
+ar	cap	a 0 11	!
+ar	cap	a 0 12	
+ar	cap	a 0 13	
+ar	cap	a 0 14	
+ar	cap	a 1 0	الأحد الماضي
+ar	cap	a 1 1	الإثنين الماضي
+ar	cap	a 1 2	الثلاثاء الماضي
+ar	cap	a 1 3	الأربعاء الماضي
+ar	cap	a 1 4	الخميس الماضي
+ar	cap	a 1 5	الجمعة الماضي
+ar	cap	a 1 6	السبت الماضي
+ar	cap	a 1 7	أمس
+ar	cap	a 1 8	الأسبوع الماضي
+ar	cap	a 1 9	الشهر الماضي
+ar	cap	a 1 10	السنة الماضية
+ar	cap	a 1 11	!
+ar	cap	a 1 12	الربع الأخير
+ar	cap	a 1 13	
+ar	cap	a 1 14	
+ar	cap	a 2 0	الأحد الحالي
+ar	cap	a 2 1	الإثنين الحالي
+ar	cap	a 2 2	الثلاثاء الحالي
+ar	cap	a 2 3	الأربعاء الحالي
+ar	cap	a 2 4	الخميس الحالي
+ar	cap	a 2 5	الجمعة الحالي
+ar	cap	a 2 6	السبت الحالي
+ar	cap	a 2 7	اليوم
+ar	cap	a 2 8	هذا الأسبوع
+ar	cap	a 2 9	هذا الشهر
+ar	cap	a 2 10	السنة الحالية
+ar	cap	a 2 11	!
+ar	cap	a 2 12	هذا الربع
+ar	cap	a 2 13	الساعة الحالية
+ar	cap	a 2 14	هذه الدقيقة
+ar	cap	a 3 0	الأحد القادم
+ar	cap	a 3 1	الإثنين القادم
+ar	cap	a 3 2	الثلاثاء القادم
+ar	cap	a 3 3	الأربعاء القادم
+ar	cap	a 3 4	الخميس القادم
+ar	cap	a 3 5	الجمعة القادم
+ar	cap	a 3 6	السبت القادم
+ar	cap	a 3 7	غدًا
+ar	cap	a 3 8	الأسبوع القادم
+ar	cap	a 3 9	الشهر القادم
+ar	cap	a 3 10	السنة القادمة
+ar	cap	a 3 11	!
+ar	cap	a 3 12	الربع القادم
+ar	cap	a 3 13	
+ar	cap	a 3 14	
+ar	cap	a 4 0	
+ar	cap	a 4 1	
+ar	cap	a 4 2	
+ar	cap	a 4 3	
+ar	cap	a 4 4	
+ar	cap	a 4 5	
+ar	cap	a 4 6	
+ar	cap	a 4 7	بعد الغد
+ar	cap	a 4 8	
+ar	cap	a 4 9	
+ar	cap	a 4 10	
+ar	cap	a 4 11	!
+ar	cap	a 4 12	
+ar	cap	a 4 13	
+ar	cap	a 4 14	
+ar	cap	a 5 0	الأحد
+ar	cap	a 5 1	الاثنين
+ar	cap	a 5 2	الثلاثاء
+ar	cap	a 5 3	الأربعاء
+ar	cap	a 5 4	الخميس
+ar	cap	a 5 5	الجمعة
+ar	cap	a 5 6	السبت
+ar	cap	a 5 7	يوم
+ar	cap	a 5 8	الأسبوع
+ar	cap	a 5 9	الشهر
+ar	cap	a 5 10	السنة
+ar	cap	a 5 11	الآن
+ar	cap	a 5 12	ربع السنة
+ar	cap	a 5 13	الساعات
+ar	cap	a 5 14	الدقائق
+ar	cap	n -2 0	قبل سنتين
+ar	cap	o -2 0	قبل سنتين
+ar	cap	n -2 1	قبل ربعي سنة
+ar	cap	o -2 1	قبل ربعي سنة
+ar	cap	n -2 2	قبل شهرين
+ar	cap	o -2 2	قبل شهرين
+ar	cap	n -2 3	قبل أسبوعين
+ar	cap	o -2 3	قبل أسبوعين
+ar	cap	n -2 4	قبل يومين
+ar	cap	o -2 4	أول أمس
+ar	cap	n -2 5	قبل ساعتين
+ar	cap	o -2 5	قبل ساعتين
+ar	cap	n -2 6	قبل دقيقتين
+ar	cap	o -2 6	قبل دقيقتين
+ar	cap	n -2 7	قبل ثانيتين
+ar	cap	o -2 7	قبل ثانيتين
+ar	cap	n -2 8	الأحد قبل الماضي
+ar	cap	o -2 8	الأحد قبل الماضي
+ar	cap	n -2 9	الإثنين قبل الماضي
+ar	cap	o -2 9	الإثنين قبل الماضي
+ar	cap	n -2 10	الثلاثاء قبل الماضي
+ar	cap	o -2 10	الثلاثاء قبل الماضي
+ar	cap	n -2 11	الأربعاء قبل الماضي
+ar	cap	o -2 11	الأربعاء قبل الماضي
+ar	cap	n -2 12	الخميس قبل الماضي
+ar	cap	o -2 12	الخميس قبل الماضي
+ar	cap	n -2 13	الجمعة قبل الماضي
+ar	cap	o -2 13	الجمعة قبل الماضي
+ar	cap	n -2 14	السبت قبل الماضي
+ar	cap	o -2 14	السبت قبل الماضي
+ar	cap	n -1 0	قبل سنة واحدة
+ar	cap	o -1 0	السنة الماضية
+ar	cap	n -1 1	قبل ربع سنة واحد
+ar	cap	o -1 1	الربع الأخير
+ar	cap	n -1 2	قبل شهر واحد
+ar	cap	o -1 2	الشهر الماضي
+ar	cap	n -1 3	قبل أسبوع واحد
+ar	cap	o -1 3	الأسبوع الماضي
+ar	cap	n -1 4	قبل يوم واحد
+ar	cap	o -1 4	أمس
+ar	cap	n -1 5	قبل ساعة واحدة
+ar	cap	o -1 5	قبل ساعة واحدة
+ar	cap	n -1 6	قبل دقيقة واحدة
+ar	cap	o -1 6	قبل دقيقة واحدة
+ar	cap	n -1 7	قبل ثانية واحدة
+ar	cap	o -1 7	قبل ثانية واحدة
+ar	cap	n -1 8	الأحد الماضي
+ar	cap	o -1 8	الأحد الماضي
+ar	cap	n -1 9	الإثنين الماضي
+ar	cap	o -1 9	الإثنين الماضي
+ar	cap	n -1 10	الثلاثاء الماضي
+ar	cap	o -1 10	الثلاثاء الماضي
+ar	cap	n -1 11	الأربعاء الماضي
+ar	cap	o -1 11	الأربعاء الماضي
+ar	cap	n -1 12	الخميس الماضي
+ar	cap	o -1 12	الخميس الماضي
+ar	cap	n -1 13	الجمعة الماضي
+ar	cap	o -1 13	الجمعة الماضي
+ar	cap	n -1 14	السبت الماضي
+ar	cap	o -1 14	السبت الماضي
+ar	cap	n 0 0	خلال 0 سنة
+ar	cap	o 0 0	السنة الحالية
+ar	cap	n 0 1	خلال 0 ربع سنة
+ar	cap	o 0 1	هذا الربع
+ar	cap	n 0 2	خلال 0 شهر
+ar	cap	o 0 2	هذا الشهر
+ar	cap	n 0 3	خلال 0 أسبوع
+ar	cap	o 0 3	هذا الأسبوع
+ar	cap	n 0 4	خلال 0 يوم
+ar	cap	o 0 4	اليوم
+ar	cap	n 0 5	خلال 0 ساعة
+ar	cap	o 0 5	الساعة الحالية
+ar	cap	n 0 6	خلال 0 دقيقة
+ar	cap	o 0 6	هذه الدقيقة
+ar	cap	n 0 7	خلال 0 ثانية
+ar	cap	o 0 7	الآن
+ar	cap	n 0 8	خلال 0 أحد
+ar	cap	o 0 8	الأحد الحالي
+ar	cap	n 0 9	خلال 0 إثنين
+ar	cap	o 0 9	الإثنين الحالي
+ar	cap	n 0 10	خلال 0 يوم ثلاثاء
+ar	cap	o 0 10	الثلاثاء الحالي
+ar	cap	n 0 11	خلال 0 يوم أربعاء
+ar	cap	o 0 11	الأربعاء الحالي
+ar	cap	n 0 12	خلال 0 يوم خميس
+ar	cap	o 0 12	الخميس الحالي
+ar	cap	n 0 13	خلال 0 يوم جمعة
+ar	cap	o 0 13	الجمعة الحالي
+ar	cap	n 0 14	السبت القادم
+ar	cap	o 0 14	السبت الحالي
+ar	cap	n 1 0	خلال سنة واحدة
+ar	cap	o 1 0	السنة القادمة
+ar	cap	n 1 1	خلال ربع سنة واحد
+ar	cap	o 1 1	الربع القادم
+ar	cap	n 1 2	خلال شهر واحد
+ar	cap	o 1 2	الشهر القادم
+ar	cap	n 1 3	خلال أسبوع واحد
+ar	cap	o 1 3	الأسبوع القادم
+ar	cap	n 1 4	خلال يوم واحد
+ar	cap	o 1 4	غدًا
+ar	cap	n 1 5	خلال ساعة واحدة
+ar	cap	o 1 5	خلال ساعة واحدة
+ar	cap	n 1 6	خلال دقيقة واحدة
+ar	cap	o 1 6	خلال دقيقة واحدة
+ar	cap	n 1 7	خلال ثانية واحدة
+ar	cap	o 1 7	خلال ثانية واحدة
+ar	cap	n 1 8	الأحد القادم
+ar	cap	o 1 8	الأحد القادم
+ar	cap	n 1 9	الإثنين القادم
+ar	cap	o 1 9	الإثنين القادم
+ar	cap	n 1 10	الثلاثاء القادم
+ar	cap	o 1 10	الثلاثاء القادم
+ar	cap	n 1 11	الأربعاء القادم
+ar	cap	o 1 11	الأربعاء القادم
+ar	cap	n 1 12	الخميس القادم
+ar	cap	o 1 12	الخميس القادم
+ar	cap	n 1 13	الجمعة القادم
+ar	cap	o 1 13	الجمعة القادم
+ar	cap	n 1 14	السبت القادم
+ar	cap	o 1 14	السبت القادم
+ar	cap	n 2 0	خلال سنتين
+ar	cap	o 2 0	خلال سنتين
+ar	cap	n 2 1	خلال ربعي سنة
+ar	cap	o 2 1	خلال ربعي سنة
+ar	cap	n 2 2	خلال شهرين
+ar	cap	o 2 2	خلال شهرين
+ar	cap	n 2 3	خلال أسبوعين
+ar	cap	o 2 3	خلال أسبوعين
+ar	cap	n 2 4	خلال يومين
+ar	cap	o 2 4	بعد الغد
+ar	cap	n 2 5	خلال ساعتين
+ar	cap	o 2 5	خلال ساعتين
+ar	cap	n 2 6	خلال دقيقتين
+ar	cap	o 2 6	خلال دقيقتين
+ar	cap	n 2 7	خلال ثانيتين
+ar	cap	o 2 7	خلال ثانيتين
+ar	cap	n 2 8	الأحد بعد القادم
+ar	cap	o 2 8	الأحد بعد القادم
+ar	cap	n 2 9	الإثنين بعد القادم
+ar	cap	o 2 9	الإثنين بعد القادم
+ar	cap	n 2 10	الثلاثاء بعد القادم
+ar	cap	o 2 10	الثلاثاء بعد القادم
+ar	cap	n 2 11	الأربعاء بعد القادم
+ar	cap	o 2 11	الأربعاء بعد القادم
+ar	cap	n 2 12	الخميس بعد القادم
+ar	cap	o 2 12	الخميس بعد القادم
+ar	cap	n 2 13	الجمعة بعد القادم
+ar	cap	o 2 13	الجمعة بعد القادم
+ar	cap	n 2 14	السبت بعد القادم
+ar	cap	o 2 14	السبت بعد القادم
+ar	cap	n 5 0	خلال 5 سنوات
+ar	cap	o 5 0	خلال 5 سنوات
+ar	cap	n 5 1	خلال 5 أرباع سنة
+ar	cap	o 5 1	خلال 5 أرباع سنة
+ar	cap	n 5 2	خلال 5 أشهر
+ar	cap	o 5 2	خلال 5 أشهر
+ar	cap	n 5 3	خلال 5 أسابيع
+ar	cap	o 5 3	خلال 5 أسابيع
+ar	cap	n 5 4	خلال 5 أيام
+ar	cap	o 5 4	خلال 5 أيام
+ar	cap	n 5 5	خلال 5 ساعات
+ar	cap	o 5 5	خلال 5 ساعات
+ar	cap	n 5 6	خلال 5 دقائق
+ar	cap	o 5 6	خلال 5 دقائق
+ar	cap	n 5 7	خلال 5 ثوانٍ
+ar	cap	o 5 7	خلال 5 ثوانٍ
+ar	cap	n 5 8	خلال 5 أحد
+ar	cap	o 5 8	خلال 5 أحد
+ar	cap	n 5 9	خلال 5 أيام إثنين
+ar	cap	o 5 9	خلال 5 أيام إثنين
+ar	cap	n 5 10	خلال 5 أيام ثلاثاء
+ar	cap	o 5 10	خلال 5 أيام ثلاثاء
+ar	cap	n 5 11	خلال 5 أيام أربعاء
+ar	cap	o 5 11	خلال 5 أيام أربعاء
+ar	cap	n 5 12	خلال 5 أيام خميس
+ar	cap	o 5 12	خلال 5 أيام خميس
+ar	cap	n 5 13	خلال 5 أيام جمعة
+ar	cap	o 5 13	خلال 5 أيام جمعة
+ar	cap	n 5 14	السبت بعد 5 أسابيع
+ar	cap	o 5 14	السبت بعد 5 أسابيع
+ar	cap	n -3.5 0	قبل 3.5 سنة
+ar	cap	o -3.5 0	قبل 3.5 سنة
+ar	cap	n -3.5 1	قبل 3.5 ربع سنة
+ar	cap	o -3.5 1	قبل 3.5 ربع سنة
+ar	cap	n -3.5 2	قبل 3.5 شهر
+ar	cap	o -3.5 2	قبل 3.5 شهر
+ar	cap	n -3.5 3	قبل 3.5 أسبوع
+ar	cap	o -3.5 3	قبل 3.5 أسبوع
+ar	cap	n -3.5 4	قبل 3.5 يوم
+ar	cap	o -3.5 4	قبل 3.5 يوم
+ar	cap	n -3.5 5	قبل 3.5 ساعة
+ar	cap	o -3.5 5	قبل 3.5 ساعة
+ar	cap	n -3.5 6	قبل 3.5 دقيقة
+ar	cap	o -3.5 6	قبل 3.5 دقيقة
+ar	cap	n -3.5 7	قبل 3.5 ثانية
+ar	cap	o -3.5 7	قبل 3.5 ثانية
+ar	cap	n -3.5 8	قبل 3.5 أحد
+ar	cap	o -3.5 8	قبل 3.5 أحد
+ar	cap	n -3.5 9	قبل 3.5 يوم إثنين
+ar	cap	o -3.5 9	قبل 3.5 يوم إثنين
+ar	cap	n -3.5 10	قبل 3.5 يوم ثلاثاء
+ar	cap	o -3.5 10	قبل 3.5 يوم ثلاثاء
+ar	cap	n -3.5 11	قبل 3.5 يوم أربعاء
+ar	cap	o -3.5 11	قبل 3.5 يوم أربعاء
+ar	cap	n -3.5 12	قبل 3.5 يوم خميس
+ar	cap	o -3.5 12	قبل 3.5 يوم خميس
+ar	cap	n -3.5 13	قبل 3.5 يوم جمعة
+ar	cap	o -3.5 13	قبل 3.5 يوم جمعة
+ar	cap	n -3.5 14	قبل 3.5 يوم سبت
+ar	cap	o -3.5 14	قبل 3.5 يوم سبت
+ar	cap	n 1234.5 0	خلال 1,234.5 سنة
+ar	cap	o 1234.5 0	خلال 1,234.5 سنة
+ar	cap	n 1234.5 1	خلال 1,234.5 ربع سنة
+ar	cap	o 1234.5 1	خلال 1,234.5 ربع سنة
+ar	cap	n 1234.5 2	خلال 1,234.5 شهر
+ar	cap	o 1234.5 2	خلال 1,234.5 شهر
+ar	cap	n 1234.5 3	خلال 1,234.5 أسبوع
+ar	cap	o 1234.5 3	خلال 1,234.5 أسبوع
+ar	cap	n 1234.5 4	خلال 1,234.5 يوم
+ar	cap	o 1234.5 4	خلال 1,234.5 يوم
+ar	cap	n 1234.5 5	خلال 1,234.5 ساعة
+ar	cap	o 1234.5 5	خلال 1,234.5 ساعة
+ar	cap	n 1234.5 6	خلال 1,234.5 دقيقة
+ar	cap	o 1234.5 6	خلال 1,234.5 دقيقة
+ar	cap	n 1234.5 7	خلال 1,234.5 ثانية
+ar	cap	o 1234.5 7	خلال 1,234.5 ثانية
+ar	cap	n 1234.5 8	خلال 1,234.5 أحد
+ar	cap	o 1234.5 8	خلال 1,234.5 أحد
+ar	cap	n 1234.5 9	خلال 1,234.5 يوم إثنين
+ar	cap	o 1234.5 9	خلال 1,234.5 يوم إثنين
+ar	cap	n 1234.5 10	خلال 1,234.5 يوم ثلاثاء
+ar	cap	o 1234.5 10	خلال 1,234.5 يوم ثلاثاء
+ar	cap	n 1234.5 11	خلال 1,234.5 يوم أربعاء
+ar	cap	o 1234.5 11	خلال 1,234.5 يوم أربعاء
+ar	cap	n 1234.5 12	خلال 1,234.5 يوم خميس
+ar	cap	o 1234.5 12	خلال 1,234.5 يوم خميس
+ar	cap	n 1234.5 13	خلال 1,234.5 يوم جمعة
+ar	cap	o 1234.5 13	خلال 1,234.5 يوم جمعة
+ar	cap	n 1234.5 14	بعد 1,234.5 يوم سبت
+ar	cap	o 1234.5 14	بعد 1,234.5 يوم سبت
+en	long	q 0 1 0	0 seconds ago
+en	long	q 0 1 1	0 minutes ago
+en	long	q 0 1 2	0 hours ago
+en	long	q 0 1 3	0 days ago
+en	long	q 0 1 4	0 weeks ago
+en	long	q 0 1 5	0 months ago
+en	long	q 0 1 6	0 years ago
+en	long	q 0 3 0	in 0 seconds
+en	long	q 0 3 1	in 0 minutes
+en	long	q 0 3 2	in 0 hours
+en	long	q 0 3 3	in 0 days
+en	long	q 0 3 4	in 0 weeks
+en	long	q 0 3 5	in 0 months
+en	long	q 0 3 6	in 0 years
+en	long	q 1 1 0	1 second ago
+en	long	q 1 1 1	1 minute ago
+en	long	q 1 1 2	1 hour ago
+en	long	q 1 1 3	1 day ago
+en	long	q 1 1 4	1 week ago
+en	long	q 1 1 5	1 month ago
+en	long	q 1 1 6	1 year ago
+en	long	q 1 3 0	in 1 second
+en	long	q 1 3 1	in 1 minute
+en	long	q 1 3 2	in 1 hour
+en	long	q 1 3 3	in 1 day
+en	long	q 1 3 4	in 1 week
+en	long	q 1 3 5	in 1 month
+en	long	q 1 3 6	in 1 year
+en	long	q 2 1 0	2 seconds ago
+en	long	q 2 1 1	2 minutes ago
+en	long	q 2 1 2	2 hours ago
+en	long	q 2 1 3	2 days ago
+en	long	q 2 1 4	2 weeks ago
+en	long	q 2 1 5	2 months ago
+en	long	q 2 1 6	2 years ago
+en	long	q 2 3 0	in 2 seconds
+en	long	q 2 3 1	in 2 minutes
+en	long	q 2 3 2	in 2 hours
+en	long	q 2 3 3	in 2 days
+en	long	q 2 3 4	in 2 weeks
+en	long	q 2 3 5	in 2 months
+en	long	q 2 3 6	in 2 years
+en	long	q 3.5 1 0	3.5 seconds ago
+en	long	q 3.5 1 1	3.5 minutes ago
+en	long	q 3.5 1 2	3.5 hours ago
+en	long	q 3.5 1 3	3.5 days ago
+en	long	q 3.5 1 4	3.5 weeks ago
+en	long	q 3.5 1 5	3.5 months ago
+en	long	q 3.5 1 6	3.5 years ago
+en	long	q 3.5 3 0	in 3.5 seconds
+en	long	q 3.5 3 1	in 3.5 minutes
+en	long	q 3.5 3 2	in 3.5 hours
+en	long	q 3.5 3 3	in 3.5 days
+en	long	q 3.5 3 4	in 3.5 weeks
+en	long	q 3.5 3 5	in 3.5 months
+en	long	q 3.5 3 6	in 3.5 years
+en	long	q 5 1 0	5 seconds ago
+en	long	q 5 1 1	5 minutes ago
+en	long	q 5 1 2	5 hours ago
+en	long	q 5 1 3	5 days ago
+en	long	q 5 1 4	5 weeks ago
+en	long	q 5 1 5	5 months ago
+en	long	q 5 1 6	5 years ago
+en	long	q 5 3 0	in 5 seconds
+en	long	q 5 3 1	in 5 minutes
+en	long	q 5 3 2	in 5 hours
+en	long	q 5 3 3	in 5 days
+en	long	q 5 3 4	in 5 weeks
+en	long	q 5 3 5	in 5 months
+en	long	q 5 3 6	in 5 years
+en	long	q 21 1 0	21 seconds ago
+en	long	q 21 1 1	21 minutes ago
+en	long	q 21 1 2	21 hours ago
+en	long	q 21 1 3	21 days ago
+en	long	q 21 1 4	21 weeks ago
+en	long	q 21 1 5	21 months ago
+en	long	q 21 1 6	21 years ago
+en	long	q 21 3 0	in 21 seconds
+en	long	q 21 3 1	in 21 minutes
+en	long	q 21 3 2	in 21 hours
+en	long	q 21 3 3	in 21 days
+en	long	q 21 3 4	in 21 weeks
+en	long	q 21 3 5	in 21 months
+en	long	q 21 3 6	in 21 years
+en	long	q 1234.5 1 0	1,234.5 seconds ago
+en	long	q 1234.5 1 1	1,234.5 minutes ago
+en	long	q 1234.5 1 2	1,234.5 hours ago
+en	long	q 1234.5 1 3	1,234.5 days ago
+en	long	q 1234.5 1 4	1,234.5 weeks ago
+en	long	q 1234.5 1 5	1,234.5 months ago
+en	long	q 1234.5 1 6	1,234.5 years ago
+en	long	q 1234.5 3 0	in 1,234.5 seconds
+en	long	q 1234.5 3 1	in 1,234.5 minutes
+en	long	q 1234.5 3 2	in 1,234.5 hours
+en	long	q 1234.5 3 3	in 1,234.5 days
+en	long	q 1234.5 3 4	in 1,234.5 weeks
+en	long	q 1234.5 3 5	in 1,234.5 months
+en	long	q 1234.5 3 6	in 1,234.5 years
+en	long	a 0 0	
+en	long	a 0 1	
+en	long	a 0 2	
+en	long	a 0 3	
+en	long	a 0 4	
+en	long	a 0 5	
+en	long	a 0 6	
+en	long	a 0 7	
+en	long	a 0 8	
+en	long	a 0 9	
+en	long	a 0 10	
+en	long	a 0 11	!
+en	long	a 0 12	
+en	long	a 0 13	
+en	long	a 0 14	
+en	long	a 1 0	last Sunday
+en	long	a 1 1	last Monday
+en	long	a 1 2	last Tuesday
+en	long	a 1 3	last Wednesday
+en	long	a 1 4	last Thursday
+en	long	a 1 5	last Friday
+en	long	a 1 6	last Saturday
+en	long	a 1 7	yesterday
+en	long	a 1 8	last week
+en	long	a 1 9	last month
+en	long	a 1 10	last year
+en	long	a 1 11	!
+en	long	a 1 12	last quarter
+en	long	a 1 13	
+en	long	a 1 14	
+en	long	a 2 0	this Sunday
+en	long	a 2 1	this Monday
+en	long	a 2 2	this Tuesday
+en	long	a 2 3	this Wednesday
+en	long	a 2 4	this Thursday
+en	long	a 2 5	this Friday
+en	long	a 2 6	this Saturday
+en	long	a 2 7	today
+en	long	a 2 8	this week
+en	long	a 2 9	this month
+en	long	a 2 10	this year
+en	long	a 2 11	!
+en	long	a 2 12	this quarter
+en	long	a 2 13	this hour
+en	long	a 2 14	this minute
+en	long	a 3 0	next Sunday
+en	long	a 3 1	next Monday
+en	long	a 3 2	next Tuesday
+en	long	a 3 3	next Wednesday
+en	long	a 3 4	next Thursday
+en	long	a 3 5	next Friday
+en	long	a 3 6	next Saturday
+en	long	a 3 7	tomorrow
+en	long	a 3 8	next week
+en	long	a 3 9	next month
+en	long	a 3 10	next year
+en	long	a 3 11	!
+en	long	a 3 12	next quarter
+en	long	a 3 13	
+en	long	a 3 14	
+en	long	a 4 0	
+en	long	a 4 1	
+en	long	a 4 2	
+en	long	a 4 3	
+en	long	a 4 4	
+en	long	a 4 5	
+en	long	a 4 6	
+en	long	a 4 7	
+en	long	a 4 8	
+en	long	a 4 9	
+en	long	a 4 10	
+en	long	a 4 11	!
+en	long	a 4 12	
+en	long	a 4 13	
+en	long	a 4 14	
+en	long	a 5 0	Sunday
+en	long	a 5 1	Monday
+en	long	a 5 2	Tuesday
+en	long	a 5 3	Wednesday
+en	long	a 5 4	Thursday
+en	long	a 5 5	Friday
+en	long	a 5 6	Saturday
+en	long	a 5 7	day
+en	long	a 5 8	week
+en	long	a 5 9	month
+en	long	a 5 10	year
+en	long	a 5 11	now
+en	long	a 5 12	quarter
+en	long	a 5 13	hour
+en	long	a 5 14	minute
+en	long	n -2 0	2 years ago
+en	long	o -2 0	2 years ago
+en	long	n -2 1	2 quarters ago
+en	long	o -2 1	2 quarters ago
+en	long	n -2 2	2 months ago
+en	long	o -2 2	2 months ago
+en	long	n -2 3	2 weeks ago
+en	long	o -2 3	2 weeks ago
+en	long	n -2 4	2 days ago
+en	long	o -2 4	2 days ago
+en	long	n -2 5	2 hours ago
+en	long	o -2 5	2 hours ago
+en	long	n -2 6	2 minutes ago
+en	long	o -2 6	2 minutes ago
+en	long	n -2 7	2 seconds ago
+en	long	o -2 7	2 seconds ago
+en	long	n -2 8	2 Sundays ago
+en	long	o -2 8	2 Sundays ago
+en	long	n -2 9	2 Mondays ago
+en	long	o -2 9	2 Mondays ago
+en	long	n -2 10	2 Tuesdays ago
+en	long	o -2 10	2 Tuesdays ago
+en	long	n -2 11	2 Wednesdays ago
+en	long	o -2 11	2 Wednesdays ago
+en	long	n -2 12	2 Thursdays ago
+en	long	o -2 12	2 Thursdays ago
+en	long	n -2 13	2 Fridays ago
+en	long	o -2 13	2 Fridays ago
+en	long	n -2 14	2 Saturdays ago
+en	long	o -2 14	2 Saturdays ago
+en	long	n -1 0	1 year ago
+en	long	o -1 0	last year
+en	long	n -1 1	1 quarter ago
+en	long	o -1 1	last quarter
+en	long	n -1 2	1 month ago
+en	long	o -1 2	last month
+en	long	n -1 3	1 week ago
+en	long	o -1 3	last week
+en	long	n -1 4	1 day ago
+en	long	o -1 4	yesterday
+en	long	n -1 5	1 hour ago
+en	long	o -1 5	1 hour ago
+en	long	n -1 6	1 minute ago
+en	long	o -1 6	1 minute ago
+en	long	n -1 7	1 second ago
+en	long	o -1 7	1 second ago
+en	long	n -1 8	1 Sunday ago
+en	long	o -1 8	last Sunday
+en	long	n -1 9	1 Monday ago
+en	long	o -1 9	last Monday
+en	long	n -1 10	1 Tuesday ago
+en	long	o -1 10	last Tuesday
+en	long	n -1 11	1 Wednesday ago
+en	long	o -1 11	last Wednesday
+en	long	n -1 12	1 Thursday ago
+en	long	o -1 12	last Thursday
+en	long	n -1 13	1 Friday ago
+en	long	o -1 13	last Friday
+en	long	n -1 14	1 Saturday ago
+en	long	o -1 14	last Saturday
+en	long	n 0 0	in 0 years
+en	long	o 0 0	this year
+en	long	n 0 1	in 0 quarters
+en	long	o 0 1	this quarter
+en	long	n 0 2	in 0 months
+en	long	o 0 2	this month
+en	long	n 0 3	in 0 weeks
+en	long	o 0 3	this week
+en	long	n 0 4	in 0 days
+en	long	o 0 4	today
+en	long	n 0 5	in 0 hours
+en	long	o 0 5	this hour
+en	long	n 0 6	in 0 minutes
+en	long	o 0 6	this minute
+en	long	n 0 7	in 0 seconds
+en	long	o 0 7	now
+en	long	n 0 8	in 0 Sundays
+en	long	o 0 8	this Sunday
+en	long	n 0 9	in 0 Mondays
+en	long	o 0 9	this Monday
+en	long	n 0 10	in 0 Tuesdays
+en	long	o 0 10	this Tuesday
+en	long	n 0 11	in 0 Wednesdays
+en	long	o 0 11	this Wednesday
+en	long	n 0 12	in 0 Thursdays
+en	long	o 0 12	this Thursday
+en	long	n 0 13	in 0 Fridays
+en	long	o 0 13	this Friday
+en	long	n 0 14	in 0 Saturdays
+en	long	o 0 14	this Saturday
+en	long	n 1 0	in 1 year
+en	long	o 1 0	next year
+en	long	n 1 1	in 1 quarter
+en	long	o 1 1	next quarter
+en	long	n 1 2	in 1 month
+en	long	o 1 2	next month
+en	long	n 1 3	in 1 week
+en	long	o 1 3	next week
+en	long	n 1 4	in 1 day
+en	long	o 1 4	tomorrow
+en	long	n 1 5	in 1 hour
+en	long	o 1 5	in 1 hour
+en	long	n 1 6	in 1 minute
+en	long	o 1 6	in 1 minute
+en	long	n 1 7	in 1 second
+en	long	o 1 7	in 1 second
+en	long	n 1 8	in 1 Sunday
+en	long	o 1 8	next Sunday
+en	long	n 1 9	in 1 Monday
+en	long	o 1 9	next Monday
+en	long	n 1 10	in 1 Tuesday
+en	long	o 1 10	next Tuesday
+en	long	n 1 11	in 1 Wednesday
+en	long	o 1 11	next Wednesday
+en	long	n 1 12	in 1 Thursday
+en	long	o 1 12	next Thursday
+en	long	n 1 13	in 1 Friday
+en	long	o 1 13	next Friday
+en	long	n 1 14	in 1 Saturday
+en	long	o 1 14	next Saturday
+en	long	n 2 0	in 2 years
+en	long	o 2 0	in 2 years
+en	long	n 2 1	in 2 quarters
+en	long	o 2 1	in 2 quarters
+en	long	n 2 2	in 2 months
+en	long	o 2 2	in 2 months
+en	long	n 2 3	in 2 weeks
+en	long	o 2 3	in 2 weeks
+en	long	n 2 4	in 2 days
+en	long	o 2 4	in 2 days
+en	long	n 2 5	in 2 hours
+en	long	o 2 5	in 2 hours
+en	long	n 2 6	in 2 minutes
+en	long	o 2 6	in 2 minutes
+en	long	n 2 7	in 2 seconds
+en	long	o 2 7	in 2 seconds
+en	long	n 2 8	in 2 Sundays
+en	long	o 2 8	in 2 Sundays
+en	long	n 2 9	in 2 Mondays
+en	long	o 2 9	in 2 Mondays
+en	long	n 2 10	in 2 Tuesdays
+en	long	o 2 10	in 2 Tuesdays
+en	long	n 2 11	in 2 Wednesdays
+en	long	o 2 11	in 2 Wednesdays
+en	long	n 2 12	in 2 Thursdays
+en	long	o 2 12	in 2 Thursdays
+en	long	n 2 13	in 2 Fridays
+en	long	o 2 13	in 2 Fridays
+en	long	n 2 14	in 2 Saturdays
+en	long	o 2 14	in 2 Saturdays
+en	long	n 5 0	in 5 years
+en	long	o 5 0	in 5 years
+en	long	n 5 1	in 5 quarters
+en	long	o 5 1	in 5 quarters
+en	long	n 5 2	in 5 months
+en	long	o 5 2	in 5 months
+en	long	n 5 3	in 5 weeks
+en	long	o 5 3	in 5 weeks
+en	long	n 5 4	in 5 days
+en	long	o 5 4	in 5 days
+en	long	n 5 5	in 5 hours
+en	long	o 5 5	in 5 hours
+en	long	n 5 6	in 5 minutes
+en	long	o 5 6	in 5 minutes
+en	long	n 5 7	in 5 seconds
+en	long	o 5 7	in 5 seconds
+en	long	n 5 8	in 5 Sundays
+en	long	o 5 8	in 5 Sundays
+en	long	n 5 9	in 5 Mondays
+en	long	o 5 9	in 5 Mondays
+en	long	n 5 10	in 5 Tuesdays
+en	long	o 5 10	in 5 Tuesdays
+en	long	n 5 11	in 5 Wednesdays
+en	long	o 5 11	in 5 Wednesdays
+en	long	n 5 12	in 5 Thursdays
+en	long	o 5 12	in 5 Thursdays
+en	long	n 5 13	in 5 Fridays
+en	long	o 5 13	in 5 Fridays
+en	long	n 5 14	in 5 Saturdays
+en	long	o 5 14	in 5 Saturdays
+en	long	n -3.5 0	3.5 years ago
+en	long	o -3.5 0	3.5 years ago
+en	long	n -3.5 1	3.5 quarters ago
+en	long	o -3.5 1	3.5 quarters ago
+en	long	n -3.5 2	3.5 months ago
+en	long	o -3.5 2	3.5 months ago
+en	long	n -3.5 3	3.5 weeks ago
+en	long	o -3.5 3	3.5 weeks ago
+en	long	n -3.5 4	3.5 days ago
+en	long	o -3.5 4	3.5 days ago
+en	long	n -3.5 5	3.5 hours ago
+en	long	o -3.5 5	3.5 hours ago
+en	long	n -3.5 6	3.5 minutes ago
+en	long	o -3.5 6	3.5 minutes ago
+en	long	n -3.5 7	3.5 seconds ago
+en	long	o -3.5 7	3.5 seconds ago
+en	long	n -3.5 8	3.5 Sundays ago
+en	long	o -3.5 8	3.5 Sundays ago
+en	long	n -3.5 9	3.5 Mondays ago
+en	long	o -3.5 9	3.5 Mondays ago
+en	long	n -3.5 10	3.5 Tuesdays ago
+en	long	o -3.5 10	3.5 Tuesdays ago
+en	long	n -3.5 11	3.5 Wednesdays ago
+en	long	o -3.5 11	3.5 Wednesdays ago
+en	long	n -3.5 12	3.5 Thursdays ago
+en	long	o -3.5 12	3.5 Thursdays ago
+en	long	n -3.5 13	3.5 Fridays ago
+en	long	o -3.5 13	3.5 Fridays ago
+en	long	n -3.5 14	3.5 Saturdays ago
+en	long	o -3.5 14	3.5 Saturdays ago
+en	long	n 1234.5 0	in 1,234.5 years
+en	long	o 1234.5 0	in 1,234.5 years
+en	long	n 1234.5 1	in 1,234.5 quarters
+en	long	o 1234.5 1	in 1,234.5 quarters
+en	long	n 1234.5 2	in 1,234.5 months
+en	long	o 1234.5 2	in 1,234.5 months
+en	long	n 1234.5 3	in 1,234.5 weeks
+en	long	o 1234.5 3	in 1,234.5 weeks
+en	long	n 1234.5 4	in 1,234.5 days
+en	long	o 1234.5 4	in 1,234.5 days
+en	long	n 1234.5 5	in 1,234.5 hours
+en	long	o 1234.5 5	in 1,234.5 hours
+en	long	n 1234.5 6	in 1,234.5 minutes
+en	long	o 1234.5 6	in 1,234.5 minutes
+en	long	n 1234.5 7	in 1,234.5 seconds
+en	long	o 1234.5 7	in 1,234.5 seconds
+en	long	n 1234.5 8	in 1,234.5 Sundays
+en	long	o 1234.5 8	in 1,234.5 Sundays
+en	long	n 1234.5 9	in 1,234.5 Mondays
+en	long	o 1234.5 9	in 1,234.5 Mondays
+en	long	n 1234.5 10	in 1,234.5 Tuesdays
+en	long	o 1234.5 10	in 1,234.5 Tuesdays
+en	long	n 1234.5 11	in 1,234.5 Wednesdays
+en	long	o 1234.5 11	in 1,234.5 Wednesdays
+en	long	n 1234.5 12	in 1,234.5 Thursdays
+en	long	o 1234.5 12	in 1,234.5 Thursdays
+en	long	n 1234.5 13	in 1,234.5 Fridays
+en	long	o 1234.5 13	in 1,234.5 Fridays
+en	long	n 1234.5 14	in 1,234.5 Saturdays
+en	long	o 1234.5 14	in 1,234.5 Saturdays
+en	short	q 0 1 0	0 sec. ago
+en	short	q 0 1 1	0 min. ago
+en	short	q 0 1 2	0 hr. ago
+en	short	q 0 1 3	0 days ago
+en	short	q 0 1 4	0 wk. ago
+en	short	q 0 1 5	0 mo. ago
+en	short	q 0 1 6	0 yr. ago
+en	short	q 0 3 0	in 0 sec.
+en	short	q 0 3 1	in 0 min.
+en	short	q 0 3 2	in 0 hr.
+en	short	q 0 3 3	in 0 days
+en	short	q 0 3 4	in 0 wk.
+en	short	q 0 3 5	in 0 mo.
+en	short	q 0 3 6	in 0 yr.
+en	short	q 1 1 0	1 sec. ago
+en	short	q 1 1 1	1 min. ago
+en	short	q 1 1 2	1 hr. ago
+en	short	q 1 1 3	1 day ago
+en	short	q 1 1 4	1 wk. ago
+en	short	q 1 1 5	1 mo. ago
+en	short	q 1 1 6	1 yr. ago
+en	short	q 1 3 0	in 1 sec.
+en	short	q 1 3 1	in 1 min.
+en	short	q 1 3 2	in 1 hr.
+en	short	q 1 3 3	in 1 day
+en	short	q 1 3 4	in 1 wk.
+en	short	q 1 3 5	in 1 mo.
+en	short	q 1 3 6	in 1 yr.
+en	short	q 2 1 0	2 sec. ago
+en	short	q 2 1 1	2 min. ago
+en	short	q 2 1 2	2 hr. ago
+en	short	q 2 1 3	2 days ago
+en	short	q 2 1 4	2 wk. ago
+en	short	q 2 1 5	2 mo. ago
+en	short	q 2 1 6	2 yr. ago
+en	short	q 2 3 0	in 2 sec.
+en	short	q 2 3 1	in 2 min.
+en	short	q 2 3 2	in 2 hr.
+en	short	q 2 3 3	in 2 days
+en	short	q 2 3 4	in 2 wk.
+en	short	q 2 3 5	in 2 mo.
+en	short	q 2 3 6	in 2 yr.
+en	short	q 3.5 1 0	3.5 sec. ago
+en	short	q 3.5 1 1	3.5 min. ago
+en	short	q 3.5 1 2	3.5 hr. ago
+en	short	q 3.5 1 3	3.5 days ago
+en	short	q 3.5 1 4	3.5 wk. ago
+en	short	q 3.5 1 5	3.5 mo. ago
+en	short	q 3.5 1 6	3.5 yr. ago
+en	short	q 3.5 3 0	in 3.5 sec.
+en	short	q 3.5 3 1	in 3.5 min.
+en	short	q 3.5 3 2	in 3.5 hr.
+en	short	q 3.5 3 3	in 3.5 days
+en	short	q 3.5 3 4	in 3.5 wk.
+en	short	q 3.5 3 5	in 3.5 mo.
+en	short	q 3.5 3 6	in 3.5 yr.
+en	short	q 5 1 0	5 sec. ago
+en	short	q 5 1 1	5 min. ago
+en	short	q 5 1 2	5 hr. ago
+en	short	q 5 1 3	5 days ago
+en	short	q 5 1 4	5 wk. ago
+en	short	q 5 1 5	5 mo. ago
+en	short	q 5 1 6	5 yr. ago
+en	short	q 5 3 0	in 5 sec.
+en	short	q 5 3 1	in 5 min.
+en	short	q 5 3 2	in 5 hr.
+en	short	q 5 3 3	in 5 days
+en	short	q 5 3 4	in 5 wk.
+en	short	q 5 3 5	in 5 mo.
+en	short	q 5 3 6	in 5 yr.
+en	short	q 21 1 0	21 sec. ago
+en	short	q 21 1 1	21 min. ago
+en	short	q 21 1 2	21 hr. ago
+en	short	q 21 1 3	21 days ago
+en	short	q 21 1 4	21 wk. ago
+en	short	q 21 1 5	21 mo. ago
+en	short	q 21 1 6	21 yr. ago
+en	short	q 21 3 0	in 21 sec.
+en	short	q 21 3 1	in 21 min.
+en	short	q 21 3 2	in 21 hr.
+en	short	q 21 3 3	in 21 days
+en	short	q 21 3 4	in 21 wk.
+en	short	q 21 3 5	in 21 mo.
+en	short	q 21 3 6	in 21 yr.
+en	short	q 1234.5 1 0	1,234.5 sec. ago
+en	short	q 1234.5 1 1	1,234.5 min. ago
+en	short	q 1234.5 1 2	1,234.5 hr. ago
+en	short	q 1234.5 1 3	1,234.5 days ago
+en	short	q 1234.5 1 4	1,234.5 wk. ago
+en	short	q 1234.5 1 5	1,234.5 mo. ago
+en	short	q 1234.5 1 6	1,234.5 yr. ago
+en	short	q 1234.5 3 0	in 1,234.5 sec.
+en	short	q 1234.5 3 1	in 1,234.5 min.
+en	short	q 1234.5 3 2	in 1,234.5 hr.
+en	short	q 1234.5 3 3	in 1,234.5 days
+en	short	q 1234.5 3 4	in 1,234.5 wk.
+en	short	q 1234.5 3 5	in 1,234.5 mo.
+en	short	q 1234.5 3 6	in 1,234.5 yr.
+en	short	a 0 0	
+en	short	a 0 1	
+en	short	a 0 2	
+en	short	a 0 3	
+en	short	a 0 4	
+en	short	a 0 5	
+en	short	a 0 6	
+en	short	a 0 7	
+en	short	a 0 8	
+en	short	a 0 9	
+en	short	a 0 10	
+en	short	a 0 11	!
+en	short	a 0 12	
+en	short	a 0 13	
+en	short	a 0 14	
+en	short	a 1 0	last Sun.
+en	short	a 1 1	last Mon.
+en	short	a 1 2	last Tue.
+en	short	a 1 3	last Wed.
+en	short	a 1 4	last Thu.
+en	short	a 1 5	last Fri.
+en	short	a 1 6	last Sat.
+en	short	a 1 7	yesterday
+en	short	a 1 8	last wk.
+en	short	a 1 9	last mo.
+en	short	a 1 10	last yr.
+en	short	a 1 11	!
+en	short	a 1 12	last qtr.
+en	short	a 1 13	
+en	short	a 1 14	
+en	short	a 2 0	this Sun.
+en	short	a 2 1	this Mon.
+en	short	a 2 2	this Tue.
+en	short	a 2 3	this Wed.
+en	short	a 2 4	this Thu.
+en	short	a 2 5	this Fri.
+en	short	a 2 6	this Sat.
+en	short	a 2 7	today
+en	short	a 2 8	this wk.
+en	short	a 2 9	this mo.
+en	short	a 2 10	this yr.
+en	short	a 2 11	!
+en	short	a 2 12	this qtr.
+en	short	a 2 13	this hour
+en	short	a 2 14	this minute
+en	short	a 3 0	next Sun.
+en	short	a 3 1	next Mon.
+en	short	a 3 2	next Tue.
+en	short	a 3 3	next Wed.
+en	short	a 3 4	next Thu.
+en	short	a 3 5	next Fri.
+en	short	a 3 6	next Sat.
+en	short	a 3 7	tomorrow
+en	short	a 3 8	next wk.
+en	short	a 3 9	next mo.
+en	short	a 3 10	next yr.
+en	short	a 3 11	!
+en	short	a 3 12	next qtr.
+en	short	a 3 13	
+en	short	a 3 14	
+en	short	a 4 0	
+en	short	a 4 1	
+en	short	a 4 2	
+en	short	a 4 3	
+en	short	a 4 4	
+en	short	a 4 5	
+en	short	a 4 6	
+en	short	a 4 7	
+en	short	a 4 8	
+en	short	a 4 9	
+en	short	a 4 10	
+en	short	a 4 11	!
+en	short	a 4 12	
+en	short	a 4 13	
+en	short	a 4 14	
+en	short	a 5 0	Su
+en	short	a 5 1	Mo
+en	short	a 5 2	Tu
+en	short	a 5 3	We
+en	short	a 5 4	Th
+en	short	a 5 5	Fr
+en	short	a 5 6	Sa
+en	short	a 5 7	day
+en	short	a 5 8	wk.
+en	short	a 5 9	mo.
+en	short	a 5 10	yr.
+en	short	a 5 11	now
+en	short	a 5 12	qtr.
+en	short	a 5 13	hr.
+en	short	a 5 14	min.
+en	short	n -2 0	2 yr. ago
+en	short	o -2 0	2 yr. ago
+en	short	n -2 1	2 qtrs. ago
+en	short	o -2 1	2 qtrs. ago
+en	short	n -2 2	2 mo. ago
+en	short	o -2 2	2 mo. ago
+en	short	n -2 3	2 wk. ago
+en	short	o -2 3	2 wk. ago
+en	short	n -2 4	2 days ago
+en	short	o -2 4	2 days ago
+en	short	n -2 5	2 hr. ago
+en	short	o -2 5	2 hr. ago
+en	short	n -2 6	2 min. ago
+en	short	o -2 6	2 min. ago
+en	short	n -2 7	2 sec. ago
+en	short	o -2 7	2 sec. ago
+en	short	n -2 8	2 Sun. ago
+en	short	o -2 8	2 Sun. ago
+en	short	n -2 9	2 Mon. ago
+en	short	o -2 9	2 Mon. ago
+en	short	n -2 10	2 Tue. ago
+en	short	o -2 10	2 Tue. ago
+en	short	n -2 11	2 Wed. ago
+en	short	o -2 11	2 Wed. ago
+en	short	n -2 12	2 Thu. ago
+en	short	o -2 12	2 Thu. ago
+en	short	n -2 13	2 Fri. ago
+en	short	o -2 13	2 Fri. ago
+en	short	n -2 14	2 Sat. ago
+en	short	o -2 14	2 Sat. ago
+en	short	n -1 0	1 yr. ago
+en	short	o -1 0	last yr.
+en	short	n -1 1	1 qtr. ago
+en	short	o -1 1	last qtr.
+en	short	n -1 2	1 mo. ago
+en	short	o -1 2	last mo.
+en	short	n -1 3	1 wk. ago
+en	short	o -1 3	last wk.
+en	short	n -1 4	1 day ago
+en	short	o -1 4	yesterday
+en	short	n -1 5	1 hr. ago
+en	short	o -1 5	1 hr. ago
+en	short	n -1 6	1 min. ago
+en	short	o -1 6	1 min. ago
+en	short	n -1 7	1 sec. ago
+en	short	o -1 7	1 sec. ago
+en	short	n -1 8	1 Sun. ago
+en	short	o -1 8	last Sun.
+en	short	n -1 9	1 Mon. ago
+en	short	o -1 9	last Mon.
+en	short	n -1 10	1 Tue. ago
+en	short	o -1 10	last Tue.
+en	short	n -1 11	1 Wed. ago
+en	short	o -1 11	last Wed.
+en	short	n -1 12	1 Thu. ago
+en	short	o -1 12	last Thu.
+en	short	n -1 13	1 Fri. ago
+en	short	o -1 13	last Fri.
+en	short	n -1 14	1 Sat. ago
+en	short	o -1 14	last Sat.
+en	short	n 0 0	in 0 yr.
+en	short	o 0 0	this yr.
+en	short	n 0 1	in 0 qtrs.
+en	short	o 0 1	this qtr.
+en	short	n 0 2	in 0 mo.
+en	short	o 0 2	this mo.
+en	short	n 0 3	in 0 wk.
+en	short	o 0 3	this wk.
+en	short	n 0 4	in 0 days
+en	short	o 0 4	today
+en	short	n 0 5	in 0 hr.
+en	short	o 0 5	this hour
+en	short	n 0 6	in 0 min.
+en	short	o 0 6	this minute
+en	short	n 0 7	in 0 sec.
+en	short	o 0 7	now
+en	short	n 0 8	in 0 Sun.
+en	short	o 0 8	this Sun.
+en	short	n 0 9	in 0 Mon.
+en	short	o 0 9	this Mon.
+en	short	n 0 10	in 0 Tue.
+en	short	o 0 10	this Tue.
+en	short	n 0 11	in 0 Wed.
+en	short	o 0 11	this Wed.
+en	short	n 0 12	in 0 Thu.
+en	short	o 0 12	this Thu.
+en	short	n 0 13	in 0 Fri.
+en	short	o 0 13	this Fri.
+en	short	n 0 14	in 0 Sat.
+en	short	o 0 14	this Sat.
+en	short	n 1 0	in 1 yr.
+en	short	o 1 0	next yr.
+en	short	n 1 1	in 1 qtr.
+en	short	o 1 1	next qtr.
+en	short	n 1 2	in 1 mo.
+en	short	o 1 2	next mo.
+en	short	n 1 3	in 1 wk.
+en	short	o 1 3	next wk.
+en	short	n 1 4	in 1 day
+en	short	o 1 4	tomorrow
+en	short	n 1 5	in 1 hr.
+en	short	o 1 5	in 1 hr.
+en	short	n 1 6	in 1 min.
+en	short	o 1 6	in 1 min.
+en	short	n 1 7	in 1 sec.
+en	short	o 1 7	in 1 sec.
+en	short	n 1 8	in 1 Sun.
+en	short	o 1 8	next Sun.
+en	short	n 1 9	in 1 Mon.
+en	short	o 1 9	next Mon.
+en	short	n 1 10	in 1 Tue.
+en	short	o 1 10	next Tue.
+en	short	n 1 11	in 1 Wed.
+en	short	o 1 11	next Wed.
+en	short	n 1 12	in 1 Thu.
+en	short	o 1 12	next Thu.
+en	short	n 1 13	in 1 Fri.
+en	short	o 1 13	next Fri.
+en	short	n 1 14	in 1 Sat.
+en	short	o 1 14	next Sat.
+en	short	n 2 0	in 2 yr.
+en	short	o 2 0	in 2 yr.
+en	short	n 2 1	in 2 qtrs.
+en	short	o 2 1	in 2 qtrs.
+en	short	n 2 2	in 2 mo.
+en	short	o 2 2	in 2 mo.
+en	short	n 2 3	in 2 wk.
+en	short	o 2 3	in 2 wk.
+en	short	n 2 4	in 2 days
+en	short	o 2 4	in 2 days
+en	short	n 2 5	in 2 hr.
+en	short	o 2 5	in 2 hr.
+en	short	n 2 6	in 2 min.
+en	short	o 2 6	in 2 min.
+en	short	n 2 7	in 2 sec.
+en	short	o 2 7	in 2 sec.
+en	short	n 2 8	in 2 Sun.
+en	short	o 2 8	in 2 Sun.
+en	short	n 2 9	in 2 Mon.
+en	short	o 2 9	in 2 Mon.
+en	short	n 2 10	in 2 Tue.
+en	short	o 2 10	in 2 Tue.
+en	short	n 2 11	in 2 Wed.
+en	short	o 2 11	in 2 Wed.
+en	short	n 2 12	in 2 Thu.
+en	short	o 2 12	in 2 Thu.
+en	short	n 2 13	in 2 Fri.
+en	short	o 2 13	in 2 Fri.
+en	short	n 2 14	in 2 Sat.
+en	short	o 2 14	in 2 Sat.
+en	short	n 5 0	in 5 yr.
+en	short	o 5 0	in 5 yr.
+en	short	n 5 1	in 5 qtrs.
+en	short	o 5 1	in 5 qtrs.
+en	short	n 5 2	in 5 mo.
+en	short	o 5 2	in 5 mo.
+en	short	n 5 3	in 5 wk.
+en	short	o 5 3	in 5 wk.
+en	short	n 5 4	in 5 days
+en	short	o 5 4	in 5 days
+en	short	n 5 5	in 5 hr.
+en	short	o 5 5	in 5 hr.
+en	short	n 5 6	in 5 min.
+en	short	o 5 6	in 5 min.
+en	short	n 5 7	in 5 sec.
+en	short	o 5 7	in 5 sec.
+en	short	n 5 8	in 5 Sun.
+en	short	o 5 8	in 5 Sun.
+en	short	n 5 9	in 5 Mon.
+en	short	o 5 9	in 5 Mon.
+en	short	n 5 10	in 5 Tue.
+en	short	o 5 10	in 5 Tue.
+en	short	n 5 11	in 5 Wed.
+en	short	o 5 11	in 5 Wed.
+en	short	n 5 12	in 5 Thu.
+en	short	o 5 12	in 5 Thu.
+en	short	n 5 13	in 5 Fri.
+en	short	o 5 13	in 5 Fri.
+en	short	n 5 14	in 5 Sat.
+en	short	o 5 14	in 5 Sat.
+en	short	n -3.5 0	3.5 yr. ago
+en	short	o -3.5 0	3.5 yr. ago
+en	short	n -3.5 1	3.5 qtrs. ago
+en	short	o -3.5 1	3.5 qtrs. ago
+en	short	n -3.5 2	3.5 mo. ago
+en	short	o -3.5 2	3.5 mo. ago
+en	short	n -3.5 3	3.5 wk. ago
+en	short	o -3.5 3	3.5 wk. ago
+en	short	n -3.5 4	3.5 days ago
+en	short	o -3.5 4	3.5 days ago
+en	short	n -3.5 5	3.5 hr. ago
+en	short	o -3.5 5	3.5 hr. ago
+en	short	n -3.5 6	3.5 min. ago
+en	short	o -3.5 6	3.5 min. ago
+en	short	n -3.5 7	3.5 sec. ago
+en	short	o -3.5 7	3.5 sec. ago
+en	short	n -3.5 8	3.5 Sun. ago
+en	short	o -3.5 8	3.5 Sun. ago
+en	short	n -3.5 9	3.5 Mon. ago
+en	short	o -3.5 9	3.5 Mon. ago
+en	short	n -3.5 10	3.5 Tue. ago
+en	short	o -3.5 10	3.5 Tue. ago
+en	short	n -3.5 11	3.5 Wed. ago
+en	short	o -3.5 11	3.5 Wed. ago
+en	short	n -3.5 12	3.5 Thu. ago
+en	short	o -3.5 12	3.5 Thu. ago
+en	short	n -3.5 13	3.5 Fri. ago
+en	short	o -3.5 13	3.5 Fri. ago
+en	short	n -3.5 14	3.5 Sat. ago
+en	short	o -3.5 14	3.5 Sat. ago
+en	short	n 1234.5 0	in 1,234.5 yr.
+en	short	o 1234.5 0	in 1,234.5 yr.
+en	short	n 1234.5 1	in 1,234.5 qtrs.
+en	short	o 1234.5 1	in 1,234.5 qtrs.
+en	short	n 1234.5 2	in 1,234.5 mo.
+en	short	o 1234.5 2	in 1,234.5 mo.
+en	short	n 1234.5 3	in 1,234.5 wk.
+en	short	o 1234.5 3	in 1,234.5 wk.
+en	short	n 1234.5 4	in 1,234.5 days
+en	short	o 1234.5 4	in 1,234.5 days
+en	short	n 1234.5 5	in 1,234.5 hr.
+en	short	o 1234.5 5	in 1,234.5 hr.
+en	short	n 1234.5 6	in 1,234.5 min.
+en	short	o 1234.5 6	in 1,234.5 min.
+en	short	n 1234.5 7	in 1,234.5 sec.
+en	short	o 1234.5 7	in 1,234.5 sec.
+en	short	n 1234.5 8	in 1,234.5 Sun.
+en	short	o 1234.5 8	in 1,234.5 Sun.
+en	short	n 1234.5 9	in 1,234.5 Mon.
+en	short	o 1234.5 9	in 1,234.5 Mon.
+en	short	n 1234.5 10	in 1,234.5 Tue.
+en	short	o 1234.5 10	in 1,234.5 Tue.
+en	short	n 1234.5 11	in 1,234.5 Wed.
+en	short	o 1234.5 11	in 1,234.5 Wed.
+en	short	n 1234.5 12	in 1,234.5 Thu.
+en	short	o 1234.5 12	in 1,234.5 Thu.
+en	short	n 1234.5 13	in 1,234.5 Fri.
+en	short	o 1234.5 13	in 1,234.5 Fri.
+en	short	n 1234.5 14	in 1,234.5 Sat.
+en	short	o 1234.5 14	in 1,234.5 Sat.
+en	narrow	q 0 1 0	0s ago
+en	narrow	q 0 1 1	0m ago
+en	narrow	q 0 1 2	0h ago
+en	narrow	q 0 1 3	0d ago
+en	narrow	q 0 1 4	0w ago
+en	narrow	q 0 1 5	0mo ago
+en	narrow	q 0 1 6	0y ago
+en	narrow	q 0 3 0	in 0s
+en	narrow	q 0 3 1	in 0m
+en	narrow	q 0 3 2	in 0h
+en	narrow	q 0 3 3	in 0d
+en	narrow	q 0 3 4	in 0w
+en	narrow	q 0 3 5	in 0mo
+en	narrow	q 0 3 6	in 0y
+en	narrow	q 1 1 0	1s ago
+en	narrow	q 1 1 1	1m ago
+en	narrow	q 1 1 2	1h ago
+en	narrow	q 1 1 3	1d ago
+en	narrow	q 1 1 4	1w ago
+en	narrow	q 1 1 5	1mo ago
+en	narrow	q 1 1 6	1y ago
+en	narrow	q 1 3 0	in 1s
+en	narrow	q 1 3 1	in 1m
+en	narrow	q 1 3 2	in 1h
+en	narrow	q 1 3 3	in 1d
+en	narrow	q 1 3 4	in 1w
+en	narrow	q 1 3 5	in 1mo
+en	narrow	q 1 3 6	in 1y
+en	narrow	q 2 1 0	2s ago
+en	narrow	q 2 1 1	2m ago
+en	narrow	q 2 1 2	2h ago
+en	narrow	q 2 1 3	2d ago
+en	narrow	q 2 1 4	2w ago
+en	narrow	q 2 1 5	2mo ago
+en	narrow	q 2 1 6	2y ago
+en	narrow	q 2 3 0	in 2s
+en	narrow	q 2 3 1	in 2m
+en	narrow	q 2 3 2	in 2h
+en	narrow	q 2 3 3	in 2d
+en	narrow	q 2 3 4	in 2w
+en	narrow	q 2 3 5	in 2mo
+en	narrow	q 2 3 6	in 2y
+en	narrow	q 3.5 1 0	3.5s ago
+en	narrow	q 3.5 1 1	3.5m ago
+en	narrow	q 3.5 1 2	3.5h ago
+en	narrow	q 3.5 1 3	3.5d ago
+en	narrow	q 3.5 1 4	3.5w ago
+en	narrow	q 3.5 1 5	3.5mo ago
+en	narrow	q 3.5 1 6	3.5y ago
+en	narrow	q 3.5 3 0	in 3.5s
+en	narrow	q 3.5 3 1	in 3.5m
+en	narrow	q 3.5 3 2	in 3.5h
+en	narrow	q 3.5 3 3	in 3.5d
+en	narrow	q 3.5 3 4	in 3.5w
+en	narrow	q 3.5 3 5	in 3.5mo
+en	narrow	q 3.5 3 6	in 3.5y
+en	narrow	q 5 1 0	5s ago
+en	narrow	q 5 1 1	5m ago
+en	narrow	q 5 1 2	5h ago
+en	narrow	q 5 1 3	5d ago
+en	narrow	q 5 1 4	5w ago
+en	narrow	q 5 1 5	5mo ago
+en	narrow	q 5 1 6	5y ago
+en	narrow	q 5 3 0	in 5s
+en	narrow	q 5 3 1	in 5m
+en	narrow	q 5 3 2	in 5h
+en	narrow	q 5 3 3	in 5d
+en	narrow	q 5 3 4	in 5w
+en	narrow	q 5 3 5	in 5mo
+en	narrow	q 5 3 6	in 5y
+en	narrow	q 21 1 0	21s ago
+en	narrow	q 21 1 1	21m ago
+en	narrow	q 21 1 2	21h ago
+en	narrow	q 21 1 3	21d ago
+en	narrow	q 21 1 4	21w ago
+en	narrow	q 21 1 5	21mo ago
+en	narrow	q 21 1 6	21y ago
+en	narrow	q 21 3 0	in 21s
+en	narrow	q 21 3 1	in 21m
+en	narrow	q 21 3 2	in 21h
+en	narrow	q 21 3 3	in 21d
+en	narrow	q 21 3 4	in 21w
+en	narrow	q 21 3 5	in 21mo
+en	narrow	q 21 3 6	in 21y
+en	narrow	q 1234.5 1 0	1,234.5s ago
+en	narrow	q 1234.5 1 1	1,234.5m ago
+en	narrow	q 1234.5 1 2	1,234.5h ago
+en	narrow	q 1234.5 1 3	1,234.5d ago
+en	narrow	q 1234.5 1 4	1,234.5w ago
+en	narrow	q 1234.5 1 5	1,234.5mo ago
+en	narrow	q 1234.5 1 6	1,234.5y ago
+en	narrow	q 1234.5 3 0	in 1,234.5s
+en	narrow	q 1234.5 3 1	in 1,234.5m
+en	narrow	q 1234.5 3 2	in 1,234.5h
+en	narrow	q 1234.5 3 3	in 1,234.5d
+en	narrow	q 1234.5 3 4	in 1,234.5w
+en	narrow	q 1234.5 3 5	in 1,234.5mo
+en	narrow	q 1234.5 3 6	in 1,234.5y
+en	narrow	a 0 0	
+en	narrow	a 0 1	
+en	narrow	a 0 2	
+en	narrow	a 0 3	
+en	narrow	a 0 4	
+en	narrow	a 0 5	
+en	narrow	a 0 6	
+en	narrow	a 0 7	
+en	narrow	a 0 8	
+en	narrow	a 0 9	
+en	narrow	a 0 10	
+en	narrow	a 0 11	!
+en	narrow	a 0 12	
+en	narrow	a 0 13	
+en	narrow	a 0 14	
+en	narrow	a 1 0	last Su
+en	narrow	a 1 1	last M
+en	narrow	a 1 2	last Tu
+en	narrow	a 1 3	last W
+en	narrow	a 1 4	last Th
+en	narrow	a 1 5	last F
+en	narrow	a 1 6	last Sa
+en	narrow	a 1 7	yesterday
+en	narrow	a 1 8	last wk.
+en	narrow	a 1 9	last mo.
+en	narrow	a 1 10	last yr.
+en	narrow	a 1 11	!
+en	narrow	a 1 12	last qtr.
+en	narrow	a 1 13	
+en	narrow	a 1 14	
+en	narrow	a 2 0	this Su
+en	narrow	a 2 1	this M
+en	narrow	a 2 2	this Tu
+en	narrow	a 2 3	this W
+en	narrow	a 2 4	this Th
+en	narrow	a 2 5	this F
+en	narrow	a 2 6	this Sa
+en	narrow	a 2 7	today
+en	narrow	a 2 8	this wk.
+en	narrow	a 2 9	this mo.
+en	narrow	a 2 10	this yr.
+en	narrow	a 2 11	!
+en	narrow	a 2 12	this qtr.
+en	narrow	a 2 13	this hour
+en	narrow	a 2 14	this minute
+en	narrow	a 3 0	next Su
+en	narrow	a 3 1	next M
+en	narrow	a 3 2	next Tu
+en	narrow	a 3 3	next W
+en	narrow	a 3 4	next Th
+en	narrow	a 3 5	next F
+en	narrow	a 3 6	next Sa
+en	narrow	a 3 7	tomorrow
+en	narrow	a 3 8	next wk.
+en	narrow	a 3 9	next mo.
+en	narrow	a 3 10	next yr.
+en	narrow	a 3 11	!
+en	narrow	a 3 12	next qtr.
+en	narrow	a 3 13	
+en	narrow	a 3 14	
+en	narrow	a 4 0	
+en	narrow	a 4 1	
+en	narrow	a 4 2	
+en	narrow	a 4 3	
+en	narrow	a 4 4	
+en	narrow	a 4 5	
+en	narrow	a 4 6	
+en	narrow	a 4 7	
+en	narrow	a 4 8	
+en	narrow	a 4 9	
+en	narrow	a 4 10	
+en	narrow	a 4 11	!
+en	narrow	a 4 12	
+en	narrow	a 4 13	
+en	narrow	a 4 14	
+en	narrow	a 5 0	S
+en	narrow	a 5 1	M
+en	narrow	a 5 2	T
+en	narrow	a 5 3	W
+en	narrow	a 5 4	T
+en	narrow	a 5 5	F
+en	narrow	a 5 6	S
+en	narrow	a 5 7	day
+en	narrow	a 5 8	wk
+en	narrow	a 5 9	mo
+en	narrow	a 5 10	yr
+en	narrow	a 5 11	now
+en	narrow	a 5 12	qtr
+en	narrow	a 5 13	hr
+en	narrow	a 5 14	min
+en	narrow	n -2 0	2y ago
+en	narrow	o -2 0	2y ago
+en	narrow	n -2 1	2q ago
+en	narrow	o -2 1	2q ago
+en	narrow	n -2 2	2mo ago
+en	narrow	o -2 2	2mo ago
+en	narrow	n -2 3	2w ago
+en	narrow	o -2 3	2w ago
+en	narrow	n -2 4	2d ago
+en	narrow	o -2 4	2d ago
+en	narrow	n -2 5	2h ago
+en	narrow	o -2 5	2h ago
+en	narrow	n -2 6	2m ago
+en	narrow	o -2 6	2m ago
+en	narrow	n -2 7	2s ago
+en	narrow	o -2 7	2s ago
+en	narrow	n -2 8	2 Su ago
+en	narrow	o -2 8	2 Su ago
+en	narrow	n -2 9	2 M ago
+en	narrow	o -2 9	2 M ago
+en	narrow	n -2 10	2 Tu ago
+en	narrow	o -2 10	2 Tu ago
+en	narrow	n -2 11	2 W ago
+en	narrow	o -2 11	2 W ago
+en	narrow	n -2 12	2 Th ago
+en	narrow	o -2 12	2 Th ago
+en	narrow	n -2 13	2 F ago
+en	narrow	o -2 13	2 F ago
+en	narrow	n -2 14	2 Sa ago
+en	narrow	o -2 14	2 Sa ago
+en	narrow	n -1 0	1y ago
+en	narrow	o -1 0	last yr.
+en	narrow	n -1 1	1q ago
+en	narrow	o -1 1	last qtr.
+en	narrow	n -1 2	1mo ago
+en	narrow	o -1 2	last mo.
+en	narrow	n -1 3	1w ago
+en	narrow	o -1 3	last wk.
+en	narrow	n -1 4	1d ago
+en	narrow	o -1 4	yesterday
+en	narrow	n -1 5	1h ago
+en	narrow	o -1 5	1h ago
+en	narrow	n -1 6	1m ago
+en	narrow	o -1 6	1m ago
+en	narrow	n -1 7	1s ago
+en	narrow	o -1 7	1s ago
+en	narrow	n -1 8	1 Su ago
+en	narrow	o -1 8	last Su
+en	narrow	n -1 9	1 M ago
+en	narrow	o -1 9	last M
+en	narrow	n -1 10	1 Tu ago
+en	narrow	o -1 10	last Tu
+en	narrow	n -1 11	1 W ago
+en	narrow	o -1 11	last W
+en	narrow	n -1 12	1 Th ago
+en	narrow	o -1 12	last Th
+en	narrow	n -1 13	1 F ago
+en	narrow	o -1 13	last F
+en	narrow	n -1 14	1 Sa ago
+en	narrow	o -1 14	last Sa
+en	narrow	n 0 0	in 0y
+en	narrow	o 0 0	this yr.
+en	narrow	n 0 1	in 0q
+en	narrow	o 0 1	this qtr.
+en	narrow	n 0 2	in 0mo
+en	narrow	o 0 2	this mo.
+en	narrow	n 0 3	in 0w
+en	narrow	o 0 3	this wk.
+en	narrow	n 0 4	in 0d
+en	narrow	o 0 4	today
+en	narrow	n 0 5	in 0h
+en	narrow	o 0 5	this hour
+en	narrow	n 0 6	in 0m
+en	narrow	o 0 6	this minute
+en	narrow	n 0 7	in 0s
+en	narrow	o 0 7	now
+en	narrow	n 0 8	in 0 Su
+en	narrow	o 0 8	this Su
+en	narrow	n 0 9	in 0 M
+en	narrow	o 0 9	this M
+en	narrow	n 0 10	in 0 Tu
+en	narrow	o 0 10	this Tu
+en	narrow	n 0 11	in 0 W
+en	narrow	o 0 11	this W
+en	narrow	n 0 12	in 0 Th
+en	narrow	o 0 12	this Th
+en	narrow	n 0 13	in 0 F
+en	narrow	o 0 13	this F
+en	narrow	n 0 14	in 0 Sa
+en	narrow	o 0 14	this Sa
+en	narrow	n 1 0	in 1y
+en	narrow	o 1 0	next yr.
+en	narrow	n 1 1	in 1q
+en	narrow	o 1 1	next qtr.
+en	narrow	n 1 2	in 1mo
+en	narrow	o 1 2	next mo.
+en	narrow	n 1 3	in 1w
+en	narrow	o 1 3	next wk.
+en	narrow	n 1 4	in 1d
+en	narrow	o 1 4	tomorrow
+en	narrow	n 1 5	in 1h
+en	narrow	o 1 5	in 1h
+en	narrow	n 1 6	in 1m
+en	narrow	o 1 6	in 1m
+en	narrow	n 1 7	in 1s
+en	narrow	o 1 7	in 1s
+en	narrow	n 1 8	in 1 Su
+en	narrow	o 1 8	next Su
+en	narrow	n 1 9	in 1 M
+en	narrow	o 1 9	next M
+en	narrow	n 1 10	in 1 Tu
+en	narrow	o 1 10	next Tu
+en	narrow	n 1 11	in 1 W
+en	narrow	o 1 11	next W
+en	narrow	n 1 12	in 1 Th
+en	narrow	o 1 12	next Th
+en	narrow	n 1 13	in 1 F
+en	narrow	o 1 13	next F
+en	narrow	n 1 14	in 1 Sa
+en	narrow	o 1 14	next Sa
+en	narrow	n 2 0	in 2y
+en	narrow	o 2 0	in 2y
+en	narrow	n 2 1	in 2q
+en	narrow	o 2 1	in 2q
+en	narrow	n 2 2	in 2mo
+en	narrow	o 2 2	in 2mo
+en	narrow	n 2 3	in 2w
+en	narrow	o 2 3	in 2w
+en	narrow	n 2 4	in 2d
+en	narrow	o 2 4	in 2d
+en	narrow	n 2 5	in 2h
+en	narrow	o 2 5	in 2h
+en	narrow	n 2 6	in 2m
+en	narrow	o 2 6	in 2m
+en	narrow	n 2 7	in 2s
+en	narrow	o 2 7	in 2s
+en	narrow	n 2 8	in 2 Su
+en	narrow	o 2 8	in 2 Su
+en	narrow	n 2 9	in 2 M
+en	narrow	o 2 9	in 2 M
+en	narrow	n 2 10	in 2 Tu
+en	narrow	o 2 10	in 2 Tu
+en	narrow	n 2 11	in 2 W
+en	narrow	o 2 11	in 2 W
+en	narrow	n 2 12	in 2 Th
+en	narrow	o 2 12	in 2 Th
+en	narrow	n 2 13	in 2 F
+en	narrow	o 2 13	in 2 F
+en	narrow	n 2 14	in 2 Sa
+en	narrow	o 2 14	in 2 Sa
+en	narrow	n 5 0	in 5y
+en	narrow	o 5 0	in 5y
+en	narrow	n 5 1	in 5q
+en	narrow	o 5 1	in 5q
+en	narrow	n 5 2	in 5mo
+en	narrow	o 5 2	in 5mo
+en	narrow	n 5 3	in 5w
+en	narrow	o 5 3	in 5w
+en	narrow	n 5 4	in 5d
+en	narrow	o 5 4	in 5d
+en	narrow	n 5 5	in 5h
+en	narrow	o 5 5	in 5h
+en	narrow	n 5 6	in 5m
+en	narrow	o 5 6	in 5m
+en	narrow	n 5 7	in 5s
+en	narrow	o 5 7	in 5s
+en	narrow	n 5 8	in 5 Su
+en	narrow	o 5 8	in 5 Su
+en	narrow	n 5 9	in 5 M
+en	narrow	o 5 9	in 5 M
+en	narrow	n 5 10	in 5 Tu
+en	narrow	o 5 10	in 5 Tu
+en	narrow	n 5 11	in 5 W
+en	narrow	o 5 11	in 5 W
+en	narrow	n 5 12	in 5 Th
+en	narrow	o 5 12	in 5 Th
+en	narrow	n 5 13	in 5 F
+en	narrow	o 5 13	in 5 F
+en	narrow	n 5 14	in 5 Sa
+en	narrow	o 5 14	in 5 Sa
+en	narrow	n -3.5 0	3.5y ago
+en	narrow	o -3.5 0	3.5y ago
+en	narrow	n -3.5 1	3.5q ago
+en	narrow	o -3.5 1	3.5q ago
+en	narrow	n -3.5 2	3.5mo ago
+en	narrow	o -3.5 2	3.5mo ago
+en	narrow	n -3.5 3	3.5w ago
+en	narrow	o -3.5 3	3.5w ago
+en	narrow	n -3.5 4	3.5d ago
+en	narrow	o -3.5 4	3.5d ago
+en	narrow	n -3.5 5	3.5h ago
+en	narrow	o -3.5 5	3.5h ago
+en	narrow	n -3.5 6	3.5m ago
+en	narrow	o -3.5 6	3.5m ago
+en	narrow	n -3.5 7	3.5s ago
+en	narrow	o -3.5 7	3.5s ago
+en	narrow	n -3.5 8	3.5 Su ago
+en	narrow	o -3.5 8	3.5 Su ago
+en	narrow	n -3.5 9	3.5 M ago
+en	narrow	o -3.5 9	3.5 M ago
+en	narrow	n -3.5 10	3.5 Tu ago
+en	narrow	o -3.5 10	3.5 Tu ago
+en	narrow	n -3.5 11	3.5 W ago
+en	narrow	o -3.5 11	3.5 W ago
+en	narrow	n -3.5 12	3.5 Th ago
+en	narrow	o -3.5 12	3.5 Th ago
+en	narrow	n -3.5 13	3.5 F ago
+en	narrow	o -3.5 13	3.5 F ago
+en	narrow	n -3.5 14	3.5 Sa ago
+en	narrow	o -3.5 14	3.5 Sa ago
+en	narrow	n 1234.5 0	in 1,234.5y
+en	narrow	o 1234.5 0	in 1,234.5y
+en	narrow	n 1234.5 1	in 1,234.5q
+en	narrow	o 1234.5 1	in 1,234.5q
+en	narrow	n 1234.5 2	in 1,234.5mo
+en	narrow	o 1234.5 2	in 1,234.5mo
+en	narrow	n 1234.5 3	in 1,234.5w
+en	narrow	o 1234.5 3	in 1,234.5w
+en	narrow	n 1234.5 4	in 1,234.5d
+en	narrow	o 1234.5 4	in 1,234.5d
+en	narrow	n 1234.5 5	in 1,234.5h
+en	narrow	o 1234.5 5	in 1,234.5h
+en	narrow	n 1234.5 6	in 1,234.5m
+en	narrow	o 1234.5 6	in 1,234.5m
+en	narrow	n 1234.5 7	in 1,234.5s
+en	narrow	o 1234.5 7	in 1,234.5s
+en	narrow	n 1234.5 8	in 1,234.5 Su
+en	narrow	o 1234.5 8	in 1,234.5 Su
+en	narrow	n 1234.5 9	in 1,234.5 M
+en	narrow	o 1234.5 9	in 1,234.5 M
+en	narrow	n 1234.5 10	in 1,234.5 Tu
+en	narrow	o 1234.5 10	in 1,234.5 Tu
+en	narrow	n 1234.5 11	in 1,234.5 W
+en	narrow	o 1234.5 11	in 1,234.5 W
+en	narrow	n 1234.5 12	in 1,234.5 Th
+en	narrow	o 1234.5 12	in 1,234.5 Th
+en	narrow	n 1234.5 13	in 1,234.5 F
+en	narrow	o 1234.5 13	in 1,234.5 F
+en	narrow	n 1234.5 14	in 1,234.5 Sa
+en	narrow	o 1234.5 14	in 1,234.5 Sa
+en	cap	q 0 1 0	0 seconds ago
+en	cap	q 0 1 1	0 minutes ago
+en	cap	q 0 1 2	0 hours ago
+en	cap	q 0 1 3	0 days ago
+en	cap	q 0 1 4	0 weeks ago
+en	cap	q 0 1 5	0 months ago
+en	cap	q 0 1 6	0 years ago
+en	cap	q 0 3 0	In 0 seconds
+en	cap	q 0 3 1	In 0 minutes
+en	cap	q 0 3 2	In 0 hours
+en	cap	q 0 3 3	In 0 days
+en	cap	q 0 3 4	In 0 weeks
+en	cap	q 0 3 5	In 0 months
+en	cap	q 0 3 6	In 0 years
+en	cap	q 1 1 0	1 second ago
+en	cap	q 1 1 1	1 minute ago
+en	cap	q 1 1 2	1 hour ago
+en	cap	q 1 1 3	1 day ago
+en	cap	q 1 1 4	1 week ago
+en	cap	q 1 1 5	1 month ago
+en	cap	q 1 1 6	1 year ago
+en	cap	q 1 3 0	In 1 second
+en	cap	q 1 3 1	In 1 minute
+en	cap	q 1 3 2	In 1 hour
+en	cap	q 1 3 3	In 1 day
+en	cap	q 1 3 4	In 1 week
+en	cap	q 1 3 5	In 1 month
+en	cap	q 1 3 6	In 1 year
+en	cap	q 2 1 0	2 seconds ago
+en	cap	q 2 1 1	2 minutes ago
+en	cap	q 2 1 2	2 hours ago
+en	cap	q 2 1 3	2 days ago
+en	cap	q 2 1 4	2 weeks ago
+en	cap	q 2 1 5	2 months ago
+en	cap	q 2 1 6	2 years ago
+en	cap	q 2 3 0	In 2 seconds
+en	cap	q 2 3 1	In 2 minutes
+en	cap	q 2 3 2	In 2 hours
+en	cap	q 2 3 3	In 2 days
+en	cap	q 2 3 4	In 2 weeks
+en	cap	q 2 3 5	In 2 months
+en	cap	q 2 3 6	In 2 years
+en	cap	q 3.5 1 0	3.5 seconds ago
+en	cap	q 3.5 1 1	3.5 minutes ago
+en	cap	q 3.5 1 2	3.5 hours ago
+en	cap	q 3.5 1 3	3.5 days ago
+en	cap	q 3.5 1 4	3.5 weeks ago
+en	cap	q 3.5 1 5	3.5 months ago
+en	cap	q 3.5 1 6	3.5 years ago
+en	cap	q 3.5 3 0	In 3.5 seconds
+en	cap	q 3.5 3 1	In 3.5 minutes
+en	cap	q 3.5 3 2	In 3.5 hours
+en	cap	q 3.5 3 3	In 3.5 days
+en	cap	q 3.5 3 4	In 3.5 weeks
+en	cap	q 3.5 3 5	In 3.5 months
+en	cap	q 3.5 3 6	In 3.5 years
+en	cap	q 5 1 0	5 seconds ago
+en	cap	q 5 1 1	5 minutes ago
+en	cap	q 5 1 2	5 hours ago
+en	cap	q 5 1 3	5 days ago
+en	cap	q 5 1 4	5 weeks ago
+en	cap	q 5 1 5	5 months ago
+en	cap	q 5 1 6	5 years ago
+en	cap	q 5 3 0	In 5 seconds
+en	cap	q 5 3 1	In 5 minutes
+en	cap	q 5 3 2	In 5 hours
+en	cap	q 5 3 3	In 5 days
+en	cap	q 5 3 4	In 5 weeks
+en	cap	q 5 3 5	In 5 months
+en	cap	q 5 3 6	In 5 years
+en	cap	q 21 1 0	21 seconds ago
+en	cap	q 21 1 1	21 minutes ago
+en	cap	q 21 1 2	21 hours ago
+en	cap	q 21 1 3	21 days ago
+en	cap	q 21 1 4	21 weeks ago
+en	cap	q 21 1 5	21 months ago
+en	cap	q 21 1 6	21 years ago
+en	cap	q 21 3 0	In 21 seconds
+en	cap	q 21 3 1	In 21 minutes
+en	cap	q 21 3 2	In 21 hours
+en	cap	q 21 3 3	In 21 days
+en	cap	q 21 3 4	In 21 weeks
+en	cap	q 21 3 5	In 21 months
+en	cap	q 21 3 6	In 21 years
+en	cap	q 1234.5 1 0	1,234.5 seconds ago
+en	cap	q 1234.5 1 1	1,234.5 minutes ago
+en	cap	q 1234.5 1 2	1,234.5 hours ago
+en	cap	q 1234.5 1 3	1,234.5 days ago
+en	cap	q 1234.5 1 4	1,234.5 weeks ago
+en	cap	q 1234.5 1 5	1,234.5 months ago
+en	cap	q 1234.5 1 6	1,234.5 years ago
+en	cap	q 1234.5 3 0	In 1,234.5 seconds
+en	cap	q 1234.5 3 1	In 1,234.5 minutes
+en	cap	q 1234.5 3 2	In 1,234.5 hours
+en	cap	q 1234.5 3 3	In 1,234.5 days
+en	cap	q 1234.5 3 4	In 1,234.5 weeks
+en	cap	q 1234.5 3 5	In 1,234.5 months
+en	cap	q 1234.5 3 6	In 1,234.5 years
+en	cap	a 0 0	
+en	cap	a 0 1	
+en	cap	a 0 2	
+en	cap	a 0 3	
+en	cap	a 0 4	
+en	cap	a 0 5	
+en	cap	a 0 6	
+en	cap	a 0 7	
+en	cap	a 0 8	
+en	cap	a 0 9	
+en	cap	a 0 10	
+en	cap	a 0 11	!
+en	cap	a 0 12	
+en	cap	a 0 13	
+en	cap	a 0 14	
+en	cap	a 1 0	Last Sunday
+en	cap	a 1 1	Last Monday
+en	cap	a 1 2	Last Tuesday
+en	cap	a 1 3	Last Wednesday
+en	cap	a 1 4	Last Thursday
+en	cap	a 1 5	Last Friday
+en	cap	a 1 6	Last Saturday
+en	cap	a 1 7	Yesterday
+en	cap	a 1 8	Last week
+en	cap	a 1 9	Last month
+en	cap	a 1 10	Last year
+en	cap	a 1 11	!
+en	cap	a 1 12	Last quarter
+en	cap	a 1 13	
+en	cap	a 1 14	
+en	cap	a 2 0	This Sunday
+en	cap	a 2 1	This Monday
+en	cap	a 2 2	This Tuesday
+en	cap	a 2 3	This Wednesday
+en	cap	a 2 4	This Thursday
+en	cap	a 2 5	This Friday
+en	cap	a 2 6	This Saturday
+en	cap	a 2 7	Today
+en	cap	a 2 8	This week
+en	cap	a 2 9	This month
+en	cap	a 2 10	This year
+en	cap	a 2 11	!
+en	cap	a 2 12	This quarter
+en	cap	a 2 13	This hour
+en	cap	a 2 14	This minute
+en	cap	a 3 0	Next Sunday
+en	cap	a 3 1	Next Monday
+en	cap	a 3 2	Next Tuesday
+en	cap	a 3 3	Next Wednesday
+en	cap	a 3 4	Next Thursday
+en	cap	a 3 5	Next Friday
+en	cap	a 3 6	Next Saturday
+en	cap	a 3 7	Tomorrow
+en	cap	a 3 8	Next week
+en	cap	a 3 9	Next month
+en	cap	a 3 10	Next year
+en	cap	a 3 11	!
+en	cap	a 3 12	Next quarter
+en	cap	a 3 13	
+en	cap	a 3 14	
+en	cap	a 4 0	
+en	cap	a 4 1	
+en	cap	a 4 2	
+en	cap	a 4 3	
+en	cap	a 4 4	
+en	cap	a 4 5	
+en	cap	a 4 6	
+en	cap	a 4 7	
+en	cap	a 4 8	
+en	cap	a 4 9	
+en	cap	a 4 10	
+en	cap	a 4 11	!
+en	cap	a 4 12	
+en	cap	a 4 13	
+en	cap	a 4 14	
+en	cap	a 5 0	Sunday
+en	cap	a 5 1	Monday
+en	cap	a 5 2	Tuesday
+en	cap	a 5 3	Wednesday
+en	cap	a 5 4	Thursday
+en	cap	a 5 5	Friday
+en	cap	a 5 6	Saturday
+en	cap	a 5 7	Day
+en	cap	a 5 8	Week
+en	cap	a 5 9	Month
+en	cap	a 5 10	Year
+en	cap	a 5 11	Now
+en	cap	a 5 12	Quarter
+en	cap	a 5 13	Hour
+en	cap	a 5 14	Minute
+en	cap	n -2 0	2 years ago
+en	cap	o -2 0	2 years ago
+en	cap	n -2 1	2 quarters ago
+en	cap	o -2 1	2 quarters ago
+en	cap	n -2 2	2 months ago
+en	cap	o -2 2	2 months ago
+en	cap	n -2 3	2 weeks ago
+en	cap	o -2 3	2 weeks ago
+en	cap	n -2 4	2 days ago
+en	cap	o -2 4	2 days ago
+en	cap	n -2 5	2 hours ago
+en	cap	o -2 5	2 hours ago
+en	cap	n -2 6	2 minutes ago
+en	cap	o -2 6	2 minutes ago
+en	cap	n -2 7	2 seconds ago
+en	cap	o -2 7	2 seconds ago
+en	cap	n -2 8	2 Sundays ago
+en	cap	o -2 8	2 Sundays ago
+en	cap	n -2 9	2 Mondays ago
+en	cap	o -2 9	2 Mondays ago
+en	cap	n -2 10	2 Tuesdays ago
+en	cap	o -2 10	2 Tuesdays ago
+en	cap	n -2 11	2 Wednesdays ago
+en	cap	o -2 11	2 Wednesdays ago
+en	cap	n -2 12	2 Thursdays ago
+en	cap	o -2 12	2 Thursdays ago
+en	cap	n -2 13	2 Fridays ago
+en	cap	o -2 13	2 Fridays ago
+en	cap	n -2 14	2 Saturdays ago
+en	cap	o -2 14	2 Saturdays ago
+en	cap	n -1 0	1 year ago
+en	cap	o -1 0	Last year
+en	cap	n -1 1	1 quarter ago
+en	cap	o -1 1	Last quarter
+en	cap	n -1 2	1 month ago
+en	cap	o -1 2	Last month
+en	cap	n -1 3	1 week ago
+en	cap	o -1 3	Last week
+en	cap	n -1 4	1 day ago
+en	cap	o -1 4	Yesterday
+en	cap	n -1 5	1 hour ago
+en	cap	o -1 5	1 hour ago
+en	cap	n -1 6	1 minute ago
+en	cap	o -1 6	1 minute ago
+en	cap	n -1 7	1 second ago
+en	cap	o -1 7	1 second ago
+en	cap	n -1 8	1 Sunday ago
+en	cap	o -1 8	Last Sunday
+en	cap	n -1 9	1 Monday ago
+en	cap	o -1 9	Last Monday
+en	cap	n -1 10	1 Tuesday ago
+en	cap	o -1 10	Last Tuesday
+en	cap	n -1 11	1 Wednesday ago
+en	cap	o -1 11	Last Wednesday
+en	cap	n -1 12	1 Thursday ago
+en	cap	o -1 12	Last Thursday
+en	cap	n -1 13	1 Friday ago
+en	cap	o -1 13	Last Friday
+en	cap	n -1 14	1 Saturday ago
+en	cap	o -1 14	Last Saturday
+en	cap	n 0 0	In 0 years
+en	cap	o 0 0	This year
+en	cap	n 0 1	In 0 quarters
+en	cap	o 0 1	This quarter
+en	cap	n 0 2	In 0 months
+en	cap	o 0 2	This month
+en	cap	n 0 3	In 0 weeks
+en	cap	o 0 3	This week
+en	cap	n 0 4	In 0 days
+en	cap	o 0 4	Today
+en	cap	n 0 5	In 0 hours
+en	cap	o 0 5	This hour
+en	cap	n 0 6	In 0 minutes
+en	cap	o 0 6	This minute
+en	cap	n 0 7	In 0 seconds
+en	cap	o 0 7	Now
+en	cap	n 0 8	In 0 Sundays
+en	cap	o 0 8	This Sunday
+en	cap	n 0 9	In 0 Mondays
+en	cap	o 0 9	This Monday
+en	cap	n 0 10	In 0 Tuesdays
+en	cap	o 0 10	This Tuesday
+en	cap	n 0 11	In 0 Wednesdays
+en	cap	o 0 11	This Wednesday
+en	cap	n 0 12	In 0 Thursdays
+en	cap	o 0 12	This Thursday
+en	cap	n 0 13	In 0 Fridays
+en	cap	o 0 13	This Friday
+en	cap	n 0 14	In 0 Saturdays
+en	cap	o 0 14	This Saturday
+en	cap	n 1 0	In 1 year
+en	cap	o 1 0	Next year
+en	cap	n 1 1	In 1 quarter
+en	cap	o 1 1	Next quarter
+en	cap	n 1 2	In 1 month
+en	cap	o 1 2	Next month
+en	cap	n 1 3	In 1 week
+en	cap	o 1 3	Next week
+en	cap	n 1 4	In 1 day
+en	cap	o 1 4	Tomorrow
+en	cap	n 1 5	In 1 hour
+en	cap	o 1 5	In 1 hour
+en	cap	n 1 6	In 1 minute
+en	cap	o 1 6	In 1 minute
+en	cap	n 1 7	In 1 second
+en	cap	o 1 7	In 1 second
+en	cap	n 1 8	In 1 Sunday
+en	cap	o 1 8	Next Sunday
+en	cap	n 1 9	In 1 Monday
+en	cap	o 1 9	Next Monday
+en	cap	n 1 10	In 1 Tuesday
+en	cap	o 1 10	Next Tuesday
+en	cap	n 1 11	In 1 Wednesday
+en	cap	o 1 11	Next Wednesday
+en	cap	n 1 12	In 1 Thursday
+en	cap	o 1 12	Next Thursday
+en	cap	n 1 13	In 1 Friday
+en	cap	o 1 13	Next Friday
+en	cap	n 1 14	In 1 Saturday
+en	cap	o 1 14	Next Saturday
+en	cap	n 2 0	In 2 years
+en	cap	o 2 0	In 2 years
+en	cap	n 2 1	In 2 quarters
+en	cap	o 2 1	In 2 quarters
+en	cap	n 2 2	In 2 months
+en	cap	o 2 2	In 2 months
+en	cap	n 2 3	In 2 weeks
+en	cap	o 2 3	In 2 weeks
+en	cap	n 2 4	In 2 days
+en	cap	o 2 4	In 2 days
+en	cap	n 2 5	In 2 hours
+en	cap	o 2 5	In 2 hours
+en	cap	n 2 6	In 2 minutes
+en	cap	o 2 6	In 2 minutes
+en	cap	n 2 7	In 2 seconds
+en	cap	o 2 7	In 2 seconds
+en	cap	n 2 8	In 2 Sundays
+en	cap	o 2 8	In 2 Sundays
+en	cap	n 2 9	In 2 Mondays
+en	cap	o 2 9	In 2 Mondays
+en	cap	n 2 10	In 2 Tuesdays
+en	cap	o 2 10	In 2 Tuesdays
+en	cap	n 2 11	In 2 Wednesdays
+en	cap	o 2 11	In 2 Wednesdays
+en	cap	n 2 12	In 2 Thursdays
+en	cap	o 2 12	In 2 Thursdays
+en	cap	n 2 13	In 2 Fridays
+en	cap	o 2 13	In 2 Fridays
+en	cap	n 2 14	In 2 Saturdays
+en	cap	o 2 14	In 2 Saturdays
+en	cap	n 5 0	In 5 years
+en	cap	o 5 0	In 5 years
+en	cap	n 5 1	In 5 quarters
+en	cap	o 5 1	In 5 quarters
+en	cap	n 5 2	In 5 months
+en	cap	o 5 2	In 5 months
+en	cap	n 5 3	In 5 weeks
+en	cap	o 5 3	In 5 weeks
+en	cap	n 5 4	In 5 days
+en	cap	o 5 4	In 5 days
+en	cap	n 5 5	In 5 hours
+en	cap	o 5 5	In 5 hours
+en	cap	n 5 6	In 5 minutes
+en	cap	o 5 6	In 5 minutes
+en	cap	n 5 7	In 5 seconds
+en	cap	o 5 7	In 5 seconds
+en	cap	n 5 8	In 5 Sundays
+en	cap	o 5 8	In 5 Sundays
+en	cap	n 5 9	In 5 Mondays
+en	cap	o 5 9	In 5 Mondays
+en	cap	n 5 10	In 5 Tuesdays
+en	cap	o 5 10	In 5 Tuesdays
+en	cap	n 5 11	In 5 Wednesdays
+en	cap	o 5 11	In 5 Wednesdays
+en	cap	n 5 12	In 5 Thursdays
+en	cap	o 5 12	In 5 Thursdays
+en	cap	n 5 13	In 5 Fridays
+en	cap	o 5 13	In 5 Fridays
+en	cap	n 5 14	In 5 Saturdays
+en	cap	o 5 14	In 5 Saturdays
+en	cap	n -3.5 0	3.5 years ago
+en	cap	o -3.5 0	3.5 years ago
+en	cap	n -3.5 1	3.5 quarters ago
+en	cap	o -3.5 1	3.5 quarters ago
+en	cap	n -3.5 2	3.5 months ago
+en	cap	o -3.5 2	3.5 months ago
+en	cap	n -3.5 3	3.5 weeks ago
+en	cap	o -3.5 3	3.5 weeks ago
+en	cap	n -3.5 4	3.5 days ago
+en	cap	o -3.5 4	3.5 days ago
+en	cap	n -3.5 5	3.5 hours ago
+en	cap	o -3.5 5	3.5 hours ago
+en	cap	n -3.5 6	3.5 minutes ago
+en	cap	o -3.5 6	3.5 minutes ago
+en	cap	n -3.5 7	3.5 seconds ago
+en	cap	o -3.5 7	3.5 seconds ago
+en	cap	n -3.5 8	3.5 Sundays ago
+en	cap	o -3.5 8	3.5 Sundays ago
+en	cap	n -3.5 9	3.5 Mondays ago
+en	cap	o -3.5 9	3.5 Mondays ago
+en	cap	n -3.5 10	3.5 Tuesdays ago
+en	cap	o -3.5 10	3.5 Tuesdays ago
+en	cap	n -3.5 11	3.5 Wednesdays ago
+en	cap	o -3.5 11	3.5 Wednesdays ago
+en	cap	n -3.5 12	3.5 Thursdays ago
+en	cap	o -3.5 12	3.5 Thursdays ago
+en	cap	n -3.5 13	3.5 Fridays ago
+en	cap	o -3.5 13	3.5 Fridays ago
+en	cap	n -3.5 14	3.5 Saturdays ago
+en	cap	o -3.5 14	3.5 Saturdays ago
+en	cap	n 1234.5 0	In 1,234.5 years
+en	cap	o 1234.5 0	In 1,234.5 years
+en	cap	n 1234.5 1	In 1,234.5 quarters
+en	cap	o 1234.5 1	In 1,234.5 quarters
+en	cap	n 1234.5 2	In 1,234.5 months
+en	cap	o 1234.5 2	In 1,234.5 months
+en	cap	n 1234.5 3	In 1,234.5 weeks
+en	cap	o 1234.5 3	In 1,234.5 weeks
+en	cap	n 1234.5 4	In 1,234.5 days
+en	cap	o 1234.5 4	In 1,234.5 days
+en	cap	n 1234.5 5	In 1,234.5 hours
+en	cap	o 1234.5 5	In 1,234.5 hours
+en	cap	n 1234.5 6	In 1,234.5 minutes
+en	cap	o 1234.5 6	In 1,234.5 minutes
+en	cap	n 1234.5 7	In 1,234.5 seconds
+en	cap	o 1234.5 7	In 1,234.5 seconds
+en	cap	n 1234.5 8	In 1,234.5 Sundays
+en	cap	o 1234.5 8	In 1,234.5 Sundays
+en	cap	n 1234.5 9	In 1,234.5 Mondays
+en	cap	o 1234.5 9	In 1,234.5 Mondays
+en	cap	n 1234.5 10	In 1,234.5 Tuesdays
+en	cap	o 1234.5 10	In 1,234.5 Tuesdays
+en	cap	n 1234.5 11	In 1,234.5 Wednesdays
+en	cap	o 1234.5 11	In 1,234.5 Wednesdays
+en	cap	n 1234.5 12	In 1,234.5 Thursdays
+en	cap	o 1234.5 12	In 1,234.5 Thursdays
+en	cap	n 1234.5 13	In 1,234.5 Fridays
+en	cap	o 1234.5 13	In 1,234.5 Fridays
+en	cap	n 1234.5 14	In 1,234.5 Saturdays
+en	cap	o 1234.5 14	In 1,234.5 Saturdays
+pl	long	q 0 1 0	0 sekund temu
+pl	long	q 0 1 1	0 minut temu
+pl	long	q 0 1 2	0 godzin temu
+pl	long	q 0 1 3	0 dni temu
+pl	long	q 0 1 4	0 tygodni temu
+pl	long	q 0 1 5	0 miesięcy temu
+pl	long	q 0 1 6	0 lat temu
+pl	long	q 0 3 0	za 0 sekund
+pl	long	q 0 3 1	za 0 minut
+pl	long	q 0 3 2	za 0 godzin
+pl	long	q 0 3 3	za 0 dni
+pl	long	q 0 3 4	za 0 tygodni
+pl	long	q 0 3 5	za 0 miesięcy
+pl	long	q 0 3 6	za 0 lat
+pl	long	q 1 1 0	1 sekundę temu
+pl	long	q 1 1 1	1 minutę temu
+pl	long	q 1 1 2	1 godzinę temu
+pl	long	q 1 1 3	1 dzień temu
+pl	long	q 1 1 4	1 tydzień temu
+pl	long	q 1 1 5	1 miesiąc temu
+pl	long	q 1 1 6	1 rok temu
+pl	long	q 1 3 0	za 1 sekundę
+pl	long	q 1 3 1	za 1 minutę
+pl	long	q 1 3 2	za 1 godzinę
+pl	long	q 1 3 3	za 1 dzień
+pl	long	q 1 3 4	za 1 tydzień
+pl	long	q 1 3 5	za 1 miesiąc
+pl	long	q 1 3 6	za 1 rok
+pl	long	q 2 1 0	2 sekundy temu
+pl	long	q 2 1 1	2 minuty temu
+pl	long	q 2 1 2	2 godziny temu
+pl	long	q 2 1 3	2 dni temu
+pl	long	q 2 1 4	2 tygodnie temu
+pl	long	q 2 1 5	2 miesiące temu
+pl	long	q 2 1 6	2 lata temu
+pl	long	q 2 3 0	za 2 sekundy
+pl	long	q 2 3 1	za 2 minuty
+pl	long	q 2 3 2	za 2 godziny
+pl	long	q 2 3 3	za 2 dni
+pl	long	q 2 3 4	za 2 tygodnie
+pl	long	q 2 3 5	za 2 miesiące
+pl	long	q 2 3 6	za 2 lata
+pl	long	q 3.5 1 0	3,5 sekundy temu
+pl	long	q 3.5 1 1	3,5 minuty temu
+pl	long	q 3.5 1 2	3,5 godziny temu
+pl	long	q 3.5 1 3	3,5 dnia temu
+pl	long	q 3.5 1 4	3,5 tygodnia temu
+pl	long	q 3.5 1 5	3,5 miesiąca temu
+pl	long	q 3.5 1 6	3,5 roku temu
+pl	long	q 3.5 3 0	za 3,5 sekundy
+pl	long	q 3.5 3 1	za 3,5 minuty
+pl	long	q 3.5 3 2	za 3,5 godziny
+pl	long	q 3.5 3 3	za 3,5 dnia
+pl	long	q 3.5 3 4	za 3,5 tygodnia
+pl	long	q 3.5 3 5	za 3,5 miesiąca
+pl	long	q 3.5 3 6	za 3,5 roku
+pl	long	q 5 1 0	5 sekund temu
+pl	long	q 5 1 1	5 minut temu
+pl	long	q 5 1 2	5 godzin temu
+pl	long	q 5 1 3	5 dni temu
+pl	long	q 5 1 4	5 tygodni temu
+pl	long	q 5 1 5	5 miesięcy temu
+pl	long	q 5 1 6	5 lat temu
+pl	long	q 5 3 0	za 5 sekund
+pl	long	q 5 3 1	za 5 minut
+pl	long	q 5 3 2	za 5 godzin
+pl	long	q 5 3 3	za 5 dni
+pl	long	q 5 3 4	za 5 tygodni
+pl	long	q 5 3 5	za 5 miesięcy
+pl	long	q 5 3 6	za 5 lat
+pl	long	q 21 1 0	21 sekund temu
+pl	long	q 21 1 1	21 minut temu
+pl	long	q 21 1 2	21 godzin temu
+pl	long	q 21 1 3	21 dni temu
+pl	long	q 21 1 4	21 tygodni temu
+pl	long	q 21 1 5	21 miesięcy temu
+pl	long	q 21 1 6	21 lat temu
+pl	long	q 21 3 0	za 21 sekund
+pl	long	q 21 3 1	za 21 minut
+pl	long	q 21 3 2	za 21 godzin
+pl	long	q 21 3 3	za 21 dni
+pl	long	q 21 3 4	za 21 tygodni
+pl	long	q 21 3 5	za 21 miesięcy
+pl	long	q 21 3 6	za 21 lat
+pl	long	q 1234.5 1 0	1 234,5 sekundy temu
+pl	long	q 1234.5 1 1	1 234,5 minuty temu
+pl	long	q 1234.5 1 2	1 234,5 godziny temu
+pl	long	q 1234.5 1 3	1 234,5 dnia temu
+pl	long	q 1234.5 1 4	1 234,5 tygodnia temu
+pl	long	q 1234.5 1 5	1 234,5 miesiąca temu
+pl	long	q 1234.5 1 6	1 234,5 roku temu
+pl	long	q 1234.5 3 0	za 1 234,5 sekundy
+pl	long	q 1234.5 3 1	za 1 234,5 minuty
+pl	long	q 1234.5 3 2	za 1 234,5 godziny
+pl	long	q 1234.5 3 3	za 1 234,5 dnia
+pl	long	q 1234.5 3 4	za 1 234,5 tygodnia
+pl	long	q 1234.5 3 5	za 1 234,5 miesiąca
+pl	long	q 1234.5 3 6	za 1 234,5 roku
+pl	long	a 0 0	
+pl	long	a 0 1	
+pl	long	a 0 2	
+pl	long	a 0 3	
+pl	long	a 0 4	
+pl	long	a 0 5	
+pl	long	a 0 6	
+pl	long	a 0 7	przedwczoraj
+pl	long	a 0 8	
+pl	long	a 0 9	
+pl	long	a 0 10	
+pl	long	a 0 11	!
+pl	long	a 0 12	
+pl	long	a 0 13	
+pl	long	a 0 14	
+pl	long	a 1 0	w zeszłą niedzielę
+pl	long	a 1 1	w zeszły poniedziałek
+pl	long	a 1 2	w zeszły wtorek
+pl	long	a 1 3	w zeszłą środę
+pl	long	a 1 4	w zeszły czwartek
+pl	long	a 1 5	w zeszły piątek
+pl	long	a 1 6	w zeszłą sobotę
+pl	long	a 1 7	wczoraj
+pl	long	a 1 8	w zeszłym tygodniu
+pl	long	a 1 9	w zeszłym miesiącu
+pl	long	a 1 10	w zeszłym roku
+pl	long	a 1 11	!
+pl	long	a 1 12	w zeszłym kwartale
+pl	long	a 1 13	
+pl	long	a 1 14	
+pl	long	a 2 0	w tę niedzielę
+pl	long	a 2 1	w ten poniedziałek
+pl	long	a 2 2	w ten wtorek
+pl	long	a 2 3	w tę środę
+pl	long	a 2 4	w ten czwartek
+pl	long	a 2 5	w ten piątek
+pl	long	a 2 6	w tę sobotę
+pl	long	a 2 7	dzisiaj
+pl	long	a 2 8	w tym tygodniu
+pl	long	a 2 9	w tym miesiącu
+pl	long	a 2 10	w tym roku
+pl	long	a 2 11	!
+pl	long	a 2 12	w tym kwartale
+pl	long	a 2 13	ta godzina
+pl	long	a 2 14	ta minuta
+pl	long	a 3 0	w przyszłą niedzielę
+pl	long	a 3 1	w przyszły poniedziałek
+pl	long	a 3 2	w przyszły wtorek
+pl	long	a 3 3	w przyszłą środę
+pl	long	a 3 4	w przyszły czwartek
+pl	long	a 3 5	w przyszły piątek
+pl	long	a 3 6	w przyszłą sobotę
+pl	long	a 3 7	jutro
+pl	long	a 3 8	w przyszłym tygodniu
+pl	long	a 3 9	w przyszłym miesiącu
+pl	long	a 3 10	w przyszłym roku
+pl	long	a 3 11	!
+pl	long	a 3 12	w przyszłym kwartale
+pl	long	a 3 13	
+pl	long	a 3 14	
+pl	long	a 4 0	
+pl	long	a 4 1	
+pl	long	a 4 2	
+pl	long	a 4 3	
+pl	long	a 4 4	
+pl	long	a 4 5	
+pl	long	a 4 6	
+pl	long	a 4 7	pojutrze
+pl	long	a 4 8	
+pl	long	a 4 9	
+pl	long	a 4 10	
+pl	long	a 4 11	!
+pl	long	a 4 12	
+pl	long	a 4 13	
+pl	long	a 4 14	
+pl	long	a 5 0	niedziela
+pl	long	a 5 1	poniedziałek
+pl	long	a 5 2	wtorek
+pl	long	a 5 3	środa
+pl	long	a 5 4	czwartek
+pl	long	a 5 5	piątek
+pl	long	a 5 6	sobota
+pl	long	a 5 7	dzień
+pl	long	a 5 8	tydzień
+pl	long	a 5 9	miesiąc
+pl	long	a 5 10	rok
+pl	long	a 5 11	teraz
+pl	long	a 5 12	kwartał
+pl	long	a 5 13	godzina
+pl	long	a 5 14	minuta
+pl	long	n -2 0	2 lata temu
+pl	long	o -2 0	2 lata temu
+pl	long	n -2 1	2 kwartały temu
+pl	long	o -2 1	2 kwartały temu
+pl	long	n -2 2	2 miesiące temu
+pl	long	o -2 2	2 miesiące temu
+pl	long	n -2 3	2 tygodnie temu
+pl	long	o -2 3	2 tygodnie temu
+pl	long	n -2 4	2 dni temu
+pl	long	o -2 4	przedwczoraj
+pl	long	n -2 5	2 godziny temu
+pl	long	o -2 5	2 godziny temu
+pl	long	n -2 6	2 minuty temu
+pl	long	o -2 6	2 minuty temu
+pl	long	n -2 7	2 sekundy temu
+pl	long	o -2 7	2 sekundy temu
+pl	long	n -2 8	2 niedziele temu
+pl	long	o -2 8	2 niedziele temu
+pl	long	n -2 9	2 poniedziałki temu
+pl	long	o -2 9	2 poniedziałki temu
+pl	long	n -2 10	2 wtorki temu
+pl	long	o -2 10	2 wtorki temu
+pl	long	n -2 11	2 środy temu
+pl	long	o -2 11	2 środy temu
+pl	long	n -2 12	2 czwartki temu
+pl	long	o -2 12	2 czwartki temu
+pl	long	n -2 13	2 piątki temu
+pl	long	o -2 13	2 piątki temu
+pl	long	n -2 14	2 soboty temu
+pl	long	o -2 14	2 soboty temu
+pl	long	n -1 0	1 rok temu
+pl	long	o -1 0	w zeszłym roku
+pl	long	n -1 1	1 kwartał temu
+pl	long	o -1 1	w zeszłym kwartale
+pl	long	n -1 2	1 miesiąc temu
+pl	long	o -1 2	w zeszłym miesiącu
+pl	long	n -1 3	1 tydzień temu
+pl	long	o -1 3	w zeszłym tygodniu
+pl	long	n -1 4	1 dzień temu
+pl	long	o -1 4	wczoraj
+pl	long	n -1 5	1 godzinę temu
+pl	long	o -1 5	1 godzinę temu
+pl	long	n -1 6	1 minutę temu
+pl	long	o -1 6	1 minutę temu
+pl	long	n -1 7	1 sekundę temu
+pl	long	o -1 7	1 sekundę temu
+pl	long	n -1 8	1 niedzielę temu
+pl	long	o -1 8	w zeszłą niedzielę
+pl	long	n -1 9	1 poniedziałek temu
+pl	long	o -1 9	w zeszły poniedziałek
+pl	long	n -1 10	1 wtorek temu
+pl	long	o -1 10	w zeszły wtorek
+pl	long	n -1 11	1 środę temu
+pl	long	o -1 11	w zeszłą środę
+pl	long	n -1 12	1 czwartek temu
+pl	long	o -1 12	w zeszły czwartek
+pl	long	n -1 13	1 piątek temu
+pl	long	o -1 13	w zeszły piątek
+pl	long	n -1 14	1 sobotę temu
+pl	long	o -1 14	w zeszłą sobotę
+pl	long	n 0 0	za 0 lat
+pl	long	o 0 0	w tym roku
+pl	long	n 0 1	za 0 kwartałów
+pl	long	o 0 1	w tym kwartale
+pl	long	n 0 2	za 0 miesięcy
+pl	long	o 0 2	w tym miesiącu
+pl	long	n 0 3	za 0 tygodni
+pl	long	o 0 3	w tym tygodniu
+pl	long	n 0 4	za 0 dni
+pl	long	o 0 4	dzisiaj
+pl	long	n 0 5	za 0 godzin
+pl	long	o 0 5	ta godzina
+pl	long	n 0 6	za 0 minut
+pl	long	o 0 6	ta minuta
+pl	long	n 0 7	za 0 sekund
+pl	long	o 0 7	teraz
+pl	long	n 0 8	za 0 niedziel
+pl	long	o 0 8	w tę niedzielę
+pl	long	n 0 9	za 0 poniedziałków
+pl	long	o 0 9	w ten poniedziałek
+pl	long	n 0 10	za 0 wtorków
+pl	long	o 0 10	w ten wtorek
+pl	long	n 0 11	za 0 śród
+pl	long	o 0 11	w tę środę
+pl	long	n 0 12	za 0 czwartków
+pl	long	o 0 12	w ten czwartek
+pl	long	n 0 13	za 0 piątków
+pl	long	o 0 13	w ten piątek
+pl	long	n 0 14	za 0 sobót
+pl	long	o 0 14	w tę sobotę
+pl	long	n 1 0	za 1 rok
+pl	long	o 1 0	w przyszłym roku
+pl	long	n 1 1	za 1 kwartał
+pl	long	o 1 1	w przyszłym kwartale
+pl	long	n 1 2	za 1 miesiąc
+pl	long	o 1 2	w przyszłym miesiącu
+pl	long	n 1 3	za 1 tydzień
+pl	long	o 1 3	w przyszłym tygodniu
+pl	long	n 1 4	za 1 dzień
+pl	long	o 1 4	jutro
+pl	long	n 1 5	za 1 godzinę
+pl	long	o 1 5	za 1 godzinę
+pl	long	n 1 6	za 1 minutę
+pl	long	o 1 6	za 1 minutę
+pl	long	n 1 7	za 1 sekundę
+pl	long	o 1 7	za 1 sekundę
+pl	long	n 1 8	za 1 niedzielę
+pl	long	o 1 8	w przyszłą niedzielę
+pl	long	n 1 9	za 1 poniedziałek
+pl	long	o 1 9	w przyszły poniedziałek
+pl	long	n 1 10	za 1 wtorek
+pl	long	o 1 10	w przyszły wtorek
+pl	long	n 1 11	za 1 środę
+pl	long	o 1 11	w przyszłą środę
+pl	long	n 1 12	za 1 czwartek
+pl	long	o 1 12	w przyszły czwartek
+pl	long	n 1 13	za 1 piątek
+pl	long	o 1 13	w przyszły piątek
+pl	long	n 1 14	za 1 sobotę
+pl	long	o 1 14	w przyszłą sobotę
+pl	long	n 2 0	za 2 lata
+pl	long	o 2 0	za 2 lata
+pl	long	n 2 1	za 2 kwartały
+pl	long	o 2 1	za 2 kwartały
+pl	long	n 2 2	za 2 miesiące
+pl	long	o 2 2	za 2 miesiące
+pl	long	n 2 3	za 2 tygodnie
+pl	long	o 2 3	za 2 tygodnie
+pl	long	n 2 4	za 2 dni
+pl	long	o 2 4	pojutrze
+pl	long	n 2 5	za 2 godziny
+pl	long	o 2 5	za 2 godziny
+pl	long	n 2 6	za 2 minuty
+pl	long	o 2 6	za 2 minuty
+pl	long	n 2 7	za 2 sekundy
+pl	long	o 2 7	za 2 sekundy
+pl	long	n 2 8	za 2 niedziele
+pl	long	o 2 8	za 2 niedziele
+pl	long	n 2 9	za 2 poniedziałki
+pl	long	o 2 9	za 2 poniedziałki
+pl	long	n 2 10	za 2 wtorki
+pl	long	o 2 10	za 2 wtorki
+pl	long	n 2 11	za 2 środy
+pl	long	o 2 11	za 2 środy
+pl	long	n 2 12	za 2 czwartki
+pl	long	o 2 12	za 2 czwartki
+pl	long	n 2 13	za 2 piątki
+pl	long	o 2 13	za 2 piątki
+pl	long	n 2 14	za 2 soboty
+pl	long	o 2 14	za 2 soboty
+pl	long	n 5 0	za 5 lat
+pl	long	o 5 0	za 5 lat
+pl	long	n 5 1	za 5 kwartałów
+pl	long	o 5 1	za 5 kwartałów
+pl	long	n 5 2	za 5 miesięcy
+pl	long	o 5 2	za 5 miesięcy
+pl	long	n 5 3	za 5 tygodni
+pl	long	o 5 3	za 5 tygodni
+pl	long	n 5 4	za 5 dni
+pl	long	o 5 4	za 5 dni
+pl	long	n 5 5	za 5 godzin
+pl	long	o 5 5	za 5 godzin
+pl	long	n 5 6	za 5 minut
+pl	long	o 5 6	za 5 minut
+pl	long	n 5 7	za 5 sekund
+pl	long	o 5 7	za 5 sekund
+pl	long	n 5 8	za 5 niedziel
+pl	long	o 5 8	za 5 niedziel
+pl	long	n 5 9	za 5 poniedziałków
+pl	long	o 5 9	za 5 poniedziałków
+pl	long	n 5 10	za 5 wtorków
+pl	long	o 5 10	za 5 wtorków
+pl	long	n 5 11	za 5 śród
+pl	long	o 5 11	za 5 śród
+pl	long	n 5 12	za 5 czwartków
+pl	long	o 5 12	za 5 czwartków
+pl	long	n 5 13	za 5 piątków
+pl	long	o 5 13	za 5 piątków
+pl	long	n 5 14	za 5 sobót
+pl	long	o 5 14	za 5 sobót
+pl	long	n -3.5 0	3,5 roku temu
+pl	long	o -3.5 0	3,5 roku temu
+pl	long	n -3.5 1	3,5 kwartału temu
+pl	long	o -3.5 1	3,5 kwartału temu
+pl	long	n -3.5 2	3,5 miesiąca temu
+pl	long	o -3.5 2	3,5 miesiąca temu
+pl	long	n -3.5 3	3,5 tygodnia temu
+pl	long	o -3.5 3	3,5 tygodnia temu
+pl	long	n -3.5 4	3,5 dnia temu
+pl	long	o -3.5 4	3,5 dnia temu
+pl	long	n -3.5 5	3,5 godziny temu
+pl	long	o -3.5 5	3,5 godziny temu
+pl	long	n -3.5 6	3,5 minuty temu
+pl	long	o -3.5 6	3,5 minuty temu
+pl	long	n -3.5 7	3,5 sekundy temu
+pl	long	o -3.5 7	3,5 sekundy temu
+pl	long	n -3.5 8	3,5 niedzieli temu
+pl	long	o -3.5 8	3,5 niedzieli temu
+pl	long	n -3.5 9	3,5 poniedziałku temu
+pl	long	o -3.5 9	3,5 poniedziałku temu
+pl	long	n -3.5 10	3,5 wtorku temu
+pl	long	o -3.5 10	3,5 wtorku temu
+pl	long	n -3.5 11	3,5 środy temu
+pl	long	o -3.5 11	3,5 środy temu
+pl	long	n -3.5 12	3,5 czwartku temu
+pl	long	o -3.5 12	3,5 czwartku temu
+pl	long	n -3.5 13	3,5 piątku temu
+pl	long	o -3.5 13	3,5 piątku temu
+pl	long	n -3.5 14	3,5 soboty temu
+pl	long	o -3.5 14	3,5 soboty temu
+pl	long	n 1234.5 0	za 1 234,5 roku
+pl	long	o 1234.5 0	za 1 234,5 roku
+pl	long	n 1234.5 1	za 1 234,5 kwartału
+pl	long	o 1234.5 1	za 1 234,5 kwartału
+pl	long	n 1234.5 2	za 1 234,5 miesiąca
+pl	long	o 1234.5 2	za 1 234,5 miesiąca
+pl	long	n 1234.5 3	za 1 234,5 tygodnia
+pl	long	o 1234.5 3	za 1 234,5 tygodnia
+pl	long	n 1234.5 4	za 1 234,5 dnia
+pl	long	o 1234.5 4	za 1 234,5 dnia
+pl	long	n 1234.5 5	za 1 234,5 godziny
+pl	long	o 1234.5 5	za 1 234,5 godziny
+pl	long	n 1234.5 6	za 1 234,5 minuty
+pl	long	o 1234.5 6	za 1 234,5 minuty
+pl	long	n 1234.5 7	za 1 234,5 sekundy
+pl	long	o 1234.5 7	za 1 234,5 sekundy
+pl	long	n 1234.5 8	za 1 234,5 niedzieli
+pl	long	o 1234.5 8	za 1 234,5 niedzieli
+pl	long	n 1234.5 9	za 1 234,5 poniedziałku
+pl	long	o 1234.5 9	za 1 234,5 poniedziałku
+pl	long	n 1234.5 10	za 1 234,5 wtorku
+pl	long	o 1234.5 10	za 1 234,5 wtorku
+pl	long	n 1234.5 11	za 1 234,5 środy
+pl	long	o 1234.5 11	za 1 234,5 środy
+pl	long	n 1234.5 12	za 1 234,5 czwartku
+pl	long	o 1234.5 12	za 1 234,5 czwartku
+pl	long	n 1234.5 13	za 1 234,5 piątku
+pl	long	o 1234.5 13	za 1 234,5 piątku
+pl	long	n 1234.5 14	za 1 234,5 soboty
+pl	long	o 1234.5 14	za 1 234,5 soboty
+pl	short	q 0 1 0	0 sek. temu
+pl	short	q 0 1 1	0 min temu
+pl	short	q 0 1 2	0 godz. temu
+pl	short	q 0 1 3	0 dni temu
+pl	short	q 0 1 4	0 tyg. temu
+pl	short	q 0 1 5	0 mies. temu
+pl	short	q 0 1 6	0 lat temu
+pl	short	q 0 3 0	za 0 sek.
+pl	short	q 0 3 1	za 0 min
+pl	short	q 0 3 2	za 0 godz.
+pl	short	q 0 3 3	za 0 dni
+pl	short	q 0 3 4	za 0 tyg.
+pl	short	q 0 3 5	za 0 mies.
+pl	short	q 0 3 6	za 0 lat
+pl	short	q 1 1 0	1 sek. temu
+pl	short	q 1 1 1	1 min temu
+pl	short	q 1 1 2	1 godz. temu
+pl	short	q 1 1 3	1 dzień temu
+pl	short	q 1 1 4	1 tydz. temu
+pl	short	q 1 1 5	1 mies. temu
+pl	short	q 1 1 6	1 rok temu
+pl	short	q 1 3 0	za 1 sek.
+pl	short	q 1 3 1	za 1 min
+pl	short	q 1 3 2	za 1 godz.
+pl	short	q 1 3 3	za 1 dzień
+pl	short	q 1 3 4	za 1 tydz.
+pl	short	q 1 3 5	za 1 mies.
+pl	short	q 1 3 6	za 1 rok
+pl	short	q 2 1 0	2 sek. temu
+pl	short	q 2 1 1	2 min temu
+pl	short	q 2 1 2	2 godz. temu
+pl	short	q 2 1 3	2 dni temu
+pl	short	q 2 1 4	2 tyg. temu
+pl	short	q 2 1 5	2 mies. temu
+pl	short	q 2 1 6	2 lata temu
+pl	short	q 2 3 0	za 2 sek.
+pl	short	q 2 3 1	za 2 min
+pl	short	q 2 3 2	za 2 godz.
+pl	short	q 2 3 3	za 2 dni
+pl	short	q 2 3 4	za 2 tyg.
+pl	short	q 2 3 5	za 2 mies.
+pl	short	q 2 3 6	za 2 lata
+pl	short	q 3.5 1 0	3,5 sek. temu
+pl	short	q 3.5 1 1	3,5 min temu
+pl	short	q 3.5 1 2	3,5 godz. temu
+pl	short	q 3.5 1 3	3,5 dnia temu
+pl	short	q 3.5 1 4	3,5 tyg. temu
+pl	short	q 3.5 1 5	3,5 mies. temu
+pl	short	q 3.5 1 6	3,5 roku temu
+pl	short	q 3.5 3 0	za 3,5 sek.
+pl	short	q 3.5 3 1	za 3,5 min
+pl	short	q 3.5 3 2	za 3,5 godz.
+pl	short	q 3.5 3 3	za 3,5 dnia
+pl	short	q 3.5 3 4	za 3,5 tyg.
+pl	short	q 3.5 3 5	za 3,5 mies.
+pl	short	q 3.5 3 6	za 3,5 roku
+pl	short	q 5 1 0	5 sek. temu
+pl	short	q 5 1 1	5 min temu
+pl	short	q 5 1 2	5 godz. temu
+pl	short	q 5 1 3	5 dni temu
+pl	short	q 5 1 4	5 tyg. temu
+pl	short	q 5 1 5	5 mies. temu
+pl	short	q 5 1 6	5 lat temu
+pl	short	q 5 3 0	za 5 sek.
+pl	short	q 5 3 1	za 5 min
+pl	short	q 5 3 2	za 5 godz.
+pl	short	q 5 3 3	za 5 dni
+pl	short	q 5 3 4	za 5 tyg.
+pl	short	q 5 3 5	za 5 mies.
+pl	short	q 5 3 6	za 5 lat
+pl	short	q 21 1 0	21 sek. temu
+pl	short	q 21 1 1	21 min temu
+pl	short	q 21 1 2	21 godz. temu
+pl	short	q 21 1 3	21 dni temu
+pl	short	q 21 1 4	21 tyg. temu
+pl	short	q 21 1 5	21 mies. temu
+pl	short	q 21 1 6	21 lat temu
+pl	short	q 21 3 0	za 21 sek.
+pl	short	q 21 3 1	za 21 min
+pl	short	q 21 3 2	za 21 godz.
+pl	short	q 21 3 3	za 21 dni
+pl	short	q 21 3 4	za 21 tyg.
+pl	short	q 21 3 5	za 21 mies.
+pl	short	q 21 3 6	za 21 lat
+pl	short	q 1234.5 1 0	1 234,5 sek. temu
+pl	short	q 1234.5 1 1	1 234,5 min temu
+pl	short	q 1234.5 1 2	1 234,5 godz. temu
+pl	short	q 1234.5 1 3	1 234,5 dnia temu
+pl	short	q 1234.5 1 4	1 234,5 tyg. temu
+pl	short	q 1234.5 1 5	1 234,5 mies. temu
+pl	short	q 1234.5 1 6	1 234,5 roku temu
+pl	short	q 1234.5 3 0	za 1 234,5 sek.
+pl	short	q 1234.5 3 1	za 1 234,5 min
+pl	short	q 1234.5 3 2	za 1 234,5 godz.
+pl	short	q 1234.5 3 3	za 1 234,5 dnia
+pl	short	q 1234.5 3 4	za 1 234,5 tyg.
+pl	short	q 1234.5 3 5	za 1 234,5 mies.
+pl	short	q 1234.5 3 6	za 1 234,5 roku
+pl	short	a 0 0	
+pl	short	a 0 1	
+pl	short	a 0 2	
+pl	short	a 0 3	
+pl	short	a 0 4	
+pl	short	a 0 5	
+pl	short	a 0 6	
+pl	short	a 0 7	przedwczoraj
+pl	short	a 0 8	
+pl	short	a 0 9	
+pl	short	a 0 10	
+pl	short	a 0 11	!
+pl	short	a 0 12	
+pl	short	a 0 13	
+pl	short	a 0 14	
+pl	short	a 1 0	w zeszłą niedzielę
+pl	short	a 1 1	w zeszły poniedziałek
+pl	short	a 1 2	w zeszły wtorek
+pl	short	a 1 3	w zeszłą środę
+pl	short	a 1 4	w zeszły czwartek
+pl	short	a 1 5	w zeszły piątek
+pl	short	a 1 6	w zeszłą sobotę
+pl	short	a 1 7	wczoraj
+pl	short	a 1 8	w zeszłym tyg.
+pl	short	a 1 9	w zeszłym mies.
+pl	short	a 1 10	w zeszłym roku
+pl	short	a 1 11	!
+pl	short	a 1 12	w zeszłym kwartale
+pl	short	a 1 13	
+pl	short	a 1 14	
+pl	short	a 2 0	w tę niedzielę
+pl	short	a 2 1	w ten poniedziałek
+pl	short	a 2 2	w ten wtorek
+pl	short	a 2 3	w tę środę
+pl	short	a 2 4	w ten czwartek
+pl	short	a 2 5	w ten piątek
+pl	short	a 2 6	w tę sobotę
+pl	short	a 2 7	dzisiaj
+pl	short	a 2 8	w tym tyg.
+pl	short	a 2 9	w tym mies.
+pl	short	a 2 10	w tym roku
+pl	short	a 2 11	!
+pl	short	a 2 12	w tym kwartale
+pl	short	a 2 13	ta godzina
+pl	short	a 2 14	ta minuta
+pl	short	a 3 0	w przyszłą niedzielę
+pl	short	a 3 1	w przyszły poniedziałek
+pl	short	a 3 2	w przyszły wtorek
+pl	short	a 3 3	w przyszłą środę
+pl	short	a 3 4	w przyszły czwartek
+pl	short	a 3 5	w przyszły piątek
+pl	short	a 3 6	w przyszłą sobotę
+pl	short	a 3 7	jutro
+pl	short	a 3 8	w przyszłym tyg.
+pl	short	a 3 9	w przyszłym mies.
+pl	short	a 3 10	w przyszłym roku
+pl	short	a 3 11	!
+pl	short	a 3 12	w przyszłym kwartale
+pl	short	a 3 13	
+pl	short	a 3 14	
+pl	short	a 4 0	
+pl	short	a 4 1	
+pl	short	a 4 2	
+pl	short	a 4 3	
+pl	short	a 4 4	
+pl	short	a 4 5	
+pl	short	a 4 6	
+pl	short	a 4 7	pojutrze
+pl	short	a 4 8	
+pl	short	a 4 9	
+pl	short	a 4 10	
+pl	short	a 4 11	!
+pl	short	a 4 12	
+pl	short	a 4 13	
+pl	short	a 4 14	
+pl	short	a 5 0	nie
+pl	short	a 5 1	pon
+pl	short	a 5 2	wto
+pl	short	a 5 3	śro
+pl	short	a 5 4	czw
+pl	short	a 5 5	pią
+pl	short	a 5 6	sob
+pl	short	a 5 7	dz.
+pl	short	a 5 8	tydz.
+pl	short	a 5 9	mies.
+pl	short	a 5 10	r.
+pl	short	a 5 11	teraz
+pl	short	a 5 12	kw.
+pl	short	a 5 13	godz.
+pl	short	a 5 14	min
+pl	short	n -2 0	2 lata temu
+pl	short	o -2 0	2 lata temu
+pl	short	n -2 1	2 kw. temu
+pl	short	o -2 1	2 kw. temu
+pl	short	n -2 2	2 mies. temu
+pl	short	o -2 2	2 mies. temu
+pl	short	n -2 3	2 tyg. temu
+pl	short	o -2 3	2 tyg. temu
+pl	short	n -2 4	2 dni temu
+pl	short	o -2 4	przedwczoraj
+pl	short	n -2 5	2 godz. temu
+pl	short	o -2 5	2 godz. temu
+pl	short	n -2 6	2 min temu
+pl	short	o -2 6	2 min temu
+pl	short	n -2 7	2 sek. temu
+pl	short	o -2 7	2 sek. temu
+pl	short	n -2 8	2 niedziele temu
+pl	short	o -2 8	2 niedziele temu
+pl	short	n -2 9	2 poniedziałki temu
+pl	short	o -2 9	2 poniedziałki temu
+pl	short	n -2 10	2 wtorki temu
+pl	short	o -2 10	2 wtorki temu
+pl	short	n -2 11	2 środy temu
+pl	short	o -2 11	2 środy temu
+pl	short	n -2 12	2 czwartki temu
+pl	short	o -2 12	2 czwartki temu
+pl	short	n -2 13	2 piątki temu
+pl	short	o -2 13	2 piątki temu
+pl	short	n -2 14	2 soboty temu
+pl	short	o -2 14	2 soboty temu
+pl	short	n -1 0	1 rok temu
+pl	short	o -1 0	w zeszłym roku
+pl	short	n -1 1	1 kw. temu
+pl	short	o -1 1	w zeszłym kwartale
+pl	short	n -1 2	1 mies. temu
+pl	short	o -1 2	w zeszłym mies.
+pl	short	n -1 3	1 tydz. temu
+pl	short	o -1 3	w zeszłym tyg.
+pl	short	n -1 4	1 dzień temu
+pl	short	o -1 4	wczoraj
+pl	short	n -1 5	1 godz. temu
+pl	short	o -1 5	1 godz. temu
+pl	short	n -1 6	1 min temu
+pl	short	o -1 6	1 min temu
+pl	short	n -1 7	1 sek. temu
+pl	short	o -1 7	1 sek. temu
+pl	short	n -1 8	1 niedzielę temu
+pl	short	o -1 8	w zeszłą niedzielę
+pl	short	n -1 9	1 poniedziałek temu
+pl	short	o -1 9	w zeszły poniedziałek
+pl	short	n -1 10	1 wtorek temu
+pl	short	o -1 10	w zeszły wtorek
+pl	short	n -1 11	1 środę temu
+pl	short	o -1 11	w zeszłą środę
+pl	short	n -1 12	1 czwartek temu
+pl	short	o -1 12	w zeszły czwartek
+pl	short	n -1 13	1 piątek temu
+pl	short	o -1 13	w zeszły piątek
+pl	short	n -1 14	1 sobotę temu
+pl	short	o -1 14	w zeszłą sobotę
+pl	short	n 0 0	za 0 lat
+pl	short	o 0 0	w tym roku
+pl	short	n 0 1	za 0 kw.
+pl	short	o 0 1	w tym kwartale
+pl	short	n 0 2	za 0 mies.
+pl	short	o 0 2	w tym mies.
+pl	short	n 0 3	za 0 tyg.
+pl	short	o 0 3	w tym tyg.
+pl	short	n 0 4	za 0 dni
+pl	short	o 0 4	dzisiaj
+pl	short	n 0 5	za 0 godz.
+pl	short	o 0 5	ta godzina
+pl	short	n 0 6	za 0 min
+pl	short	o 0 6	ta minuta
+pl	short	n 0 7	za 0 sek.
+pl	short	o 0 7	teraz
+pl	short	n 0 8	za 0 niedziel
+pl	short	o 0 8	w tę niedzielę
+pl	short	n 0 9	za 0 poniedziałków
+pl	short	o 0 9	w ten poniedziałek
+pl	short	n 0 10	za 0 wtorków
+pl	short	o 0 10	w ten wtorek
+pl	short	n 0 11	za 0 śród
+pl	short	o 0 11	w tę środę
+pl	short	n 0 12	za 0 czwartków
+pl	short	o 0 12	w ten czwartek
+pl	short	n 0 13	za 0 piątków
+pl	short	o 0 13	w ten piątek
+pl	short	n 0 14	za 0 sobót
+pl	short	o 0 14	w tę sobotę
+pl	short	n 1 0	za 1 rok
+pl	short	o 1 0	w przyszłym roku
+pl	short	n 1 1	za 1 kw.
+pl	short	o 1 1	w przyszłym kwartale
+pl	short	n 1 2	za 1 mies.
+pl	short	o 1 2	w przyszłym mies.
+pl	short	n 1 3	za 1 tydz.
+pl	short	o 1 3	w przyszłym tyg.
+pl	short	n 1 4	za 1 dzień
+pl	short	o 1 4	jutro
+pl	short	n 1 5	za 1 godz.
+pl	short	o 1 5	za 1 godz.
+pl	short	n 1 6	za 1 min
+pl	short	o 1 6	za 1 min
+pl	short	n 1 7	za 1 sek.
+pl	short	o 1 7	za 1 sek.
+pl	short	n 1 8	za 1 niedzielę
+pl	short	o 1 8	w przyszłą niedzielę
+pl	short	n 1 9	za 1 poniedziałek
+pl	short	o 1 9	w przyszły poniedziałek
+pl	short	n 1 10	za 1 wtorek
+pl	short	o 1 10	w przyszły wtorek
+pl	short	n 1 11	za 1 środę
+pl	short	o 1 11	w przyszłą środę
+pl	short	n 1 12	za 1 czwartek
+pl	short	o 1 12	w przyszły czwartek
+pl	short	n 1 13	za 1 piątek
+pl	short	o 1 13	w przyszły piątek
+pl	short	n 1 14	za 1 sobotę
+pl	short	o 1 14	w przyszłą sobotę
+pl	short	n 2 0	za 2 lata
+pl	short	o 2 0	za 2 lata
+pl	short	n 2 1	za 2 kw.
+pl	short	o 2 1	za 2 kw.
+pl	short	n 2 2	za 2 mies.
+pl	short	o 2 2	za 2 mies.
+pl	short	n 2 3	za 2 tyg.
+pl	short	o 2 3	za 2 tyg.
+pl	short	n 2 4	za 2 dni
+pl	short	o 2 4	pojutrze
+pl	short	n 2 5	za 2 godz.
+pl	short	o 2 5	za 2 godz.
+pl	short	n 2 6	za 2 min
+pl	short	o 2 6	za 2 min
+pl	short	n 2 7	za 2 sek.
+pl	short	o 2 7	za 2 sek.
+pl	short	n 2 8	za 2 niedziele
+pl	short	o 2 8	za 2 niedziele
+pl	short	n 2 9	za 2 poniedziałki
+pl	short	o 2 9	za 2 poniedziałki
+pl	short	n 2 10	za 2 wtorki
+pl	short	o 2 10	za 2 wtorki
+pl	short	n 2 11	za 2 środy
+pl	short	o 2 11	za 2 środy
+pl	short	n 2 12	za 2 czwartki
+pl	short	o 2 12	za 2 czwartki
+pl	short	n 2 13	za 2 piątki
+pl	short	o 2 13	za 2 piątki
+pl	short	n 2 14	za 2 soboty
+pl	short	o 2 14	za 2 soboty
+pl	short	n 5 0	za 5 lat
+pl	short	o 5 0	za 5 lat
+pl	short	n 5 1	za 5 kw.
+pl	short	o 5 1	za 5 kw.
+pl	short	n 5 2	za 5 mies.
+pl	short	o 5 2	za 5 mies.
+pl	short	n 5 3	za 5 tyg.
+pl	short	o 5 3	za 5 tyg.
+pl	short	n 5 4	za 5 dni
+pl	short	o 5 4	za 5 dni
+pl	short	n 5 5	za 5 godz.
+pl	short	o 5 5	za 5 godz.
+pl	short	n 5 6	za 5 min
+pl	short	o 5 6	za 5 min
+pl	short	n 5 7	za 5 sek.
+pl	short	o 5 7	za 5 sek.
+pl	short	n 5 8	za 5 niedziel
+pl	short	o 5 8	za 5 niedziel
+pl	short	n 5 9	za 5 poniedziałków
+pl	short	o 5 9	za 5 poniedziałków
+pl	short	n 5 10	za 5 wtorków
+pl	short	o 5 10	za 5 wtorków
+pl	short	n 5 11	za 5 śród
+pl	short	o 5 11	za 5 śród
+pl	short	n 5 12	za 5 czwartków
+pl	short	o 5 12	za 5 czwartków
+pl	short	n 5 13	za 5 piątków
+pl	short	o 5 13	za 5 piątków
+pl	short	n 5 14	za 5 sobót
+pl	short	o 5 14	za 5 sobót
+pl	short	n -3.5 0	3,5 roku temu
+pl	short	o -3.5 0	3,5 roku temu
+pl	short	n -3.5 1	3,5 kw. temu
+pl	short	o -3.5 1	3,5 kw. temu
+pl	short	n -3.5 2	3,5 mies. temu
+pl	short	o -3.5 2	3,5 mies. temu
+pl	short	n -3.5 3	3,5 tyg. temu
+pl	short	o -3.5 3	3,5 tyg. temu
+pl	short	n -3.5 4	3,5 dnia temu
+pl	short	o -3.5 4	3,5 dnia temu
+pl	short	n -3.5 5	3,5 godz. temu
+pl	short	o -3.5 5	3,5 godz. temu
+pl	short	n -3.5 6	3,5 min temu
+pl	short	o -3.5 6	3,5 min temu
+pl	short	n -3.5 7	3,5 sek. temu
+pl	short	o -3.5 7	3,5 sek. temu
+pl	short	n -3.5 8	3,5 niedzieli temu
+pl	short	o -3.5 8	3,5 niedzieli temu
+pl	short	n -3.5 9	3,5 poniedziałku temu
+pl	short	o -3.5 9	3,5 poniedziałku temu
+pl	short	n -3.5 10	3,5 wtorku temu
+pl	short	o -3.5 10	3,5 wtorku temu
+pl	short	n -3.5 11	3,5 środy temu
+pl	short	o -3.5 11	3,5 środy temu
+pl	short	n -3.5 12	3,5 czwartku temu
+pl	short	o -3.5 12	3,5 czwartku temu
+pl	short	n -3.5 13	3,5 piątku temu
+pl	short	o -3.5 13	3,5 piątku temu
+pl	short	n -3.5 14	3,5 soboty temu
+pl	short	o -3.5 14	3,5 soboty temu
+pl	short	n 1234.5 0	za 1 234,5 roku
+pl	short	o 1234.5 0	za 1 234,5 roku
+pl	short	n 1234.5 1	za 1 234,5 kw.
+pl	short	o 1234.5 1	za 1 234,5 kw.
+pl	short	n 1234.5 2	za 1 234,5 mies.
+pl	short	o 1234.5 2	za 1 234,5 mies.
+pl	short	n 1234.5 3	za 1 234,5 tyg.
+pl	short	o 1234.5 3	za 1 234,5 tyg.
+pl	short	n 1234.5 4	za 1 234,5 dnia
+pl	short	o 1234.5 4	za 1 234,5 dnia
+pl	short	n 1234.5 5	za 1 234,5 godz.
+pl	short	o 1234.5 5	za 1 234,5 godz.
+pl	short	n 1234.5 6	za 1 234,5 min
+pl	short	o 1234.5 6	za 1 234,5 min
+pl	short	n 1234.5 7	za 1 234,5 sek.
+pl	short	o 1234.5 7	za 1 234,5 sek.
+pl	short	n 1234.5 8	za 1 234,5 niedzieli
+pl	short	o 1234.5 8	za 1 234,5 niedzieli
+pl	short	n 1234.5 9	za 1 234,5 poniedziałku
+pl	short	o 1234.5 9	za 1 234,5 poniedziałku
+pl	short	n 1234.5 10	za 1 234,5 wtorku
+pl	short	o 1234.5 10	za 1 234,5 wtorku
+pl	short	n 1234.5 11	za 1 234,5 środy
+pl	short	o 1234.5 11	za 1 234,5 środy
+pl	short	n 1234.5 12	za 1 234,5 czwartku
+pl	short	o 1234.5 12	za 1 234,5 czwartku
+pl	short	n 1234.5 13	za 1 234,5 piątku
+pl	short	o 1234.5 13	za 1 234,5 piątku
+pl	short	n 1234.5 14	za 1 234,5 soboty
+pl	short	o 1234.5 14	za 1 234,5 soboty
+pl	narrow	q 0 1 0	0 s temu
+pl	narrow	q 0 1 1	0 min temu
+pl	narrow	q 0 1 2	0 g. temu
+pl	narrow	q 0 1 3	0 dni temu
+pl	narrow	q 0 1 4	0 tyg. temu
+pl	narrow	q 0 1 5	0 mies. temu
+pl	narrow	q 0 1 6	0 lat temu
+pl	narrow	q 0 3 0	za 0 s
+pl	narrow	q 0 3 1	za 0 min
+pl	narrow	q 0 3 2	za 0 g.
+pl	narrow	q 0 3 3	za 0 dni
+pl	narrow	q 0 3 4	za 0 tyg.
+pl	narrow	q 0 3 5	za 0 mies.
+pl	narrow	q 0 3 6	za 0 lat
+pl	narrow	q 1 1 0	1 s temu
+pl	narrow	q 1 1 1	1 min temu
+pl	narrow	q 1 1 2	1 g. temu
+pl	narrow	q 1 1 3	1 dzień temu
+pl	narrow	q 1 1 4	1 tydz. temu
+pl	narrow	q 1 1 5	1 mies. temu
+pl	narrow	q 1 1 6	1 rok temu
+pl	narrow	q 1 3 0	za 1 s
+pl	narrow	q 1 3 1	za 1 min
+pl	narrow	q 1 3 2	za 1 g.
+pl	narrow	q 1 3 3	za 1 dzień
+pl	narrow	q 1 3 4	za 1 tydz.
+pl	narrow	q 1 3 5	za 1 mies.
+pl	narrow	q 1 3 6	za 1 rok
+pl	narrow	q 2 1 0	2 s temu
+pl	narrow	q 2 1 1	2 min temu
+pl	narrow	q 2 1 2	2 g. temu
+pl	narrow	q 2 1 3	2 dni temu
+pl	narrow	q 2 1 4	2 tyg. temu
+pl	narrow	q 2 1 5	2 mies. temu
+pl	narrow	q 2 1 6	2 lata temu
+pl	narrow	q 2 3 0	za 2 s
+pl	narrow	q 2 3 1	za 2 min
+pl	narrow	q 2 3 2	za 2 g.
+pl	narrow	q 2 3 3	za 2 dni
+pl	narrow	q 2 3 4	za 2 tyg.
+pl	narrow	q 2 3 5	za 2 mies.
+pl	narrow	q 2 3 6	za 2 lata
+pl	narrow	q 3.5 1 0	3,5 s temu
+pl	narrow	q 3.5 1 1	3,5 min temu
+pl	narrow	q 3.5 1 2	3,5 g. temu
+pl	narrow	q 3.5 1 3	3,5 dnia temu
+pl	narrow	q 3.5 1 4	3,5 tyg. temu
+pl	narrow	q 3.5 1 5	3,5 mies. temu
+pl	narrow	q 3.5 1 6	3,5 roku temu
+pl	narrow	q 3.5 3 0	za 3,5 s
+pl	narrow	q 3.5 3 1	za 3,5 min
+pl	narrow	q 3.5 3 2	za 3,5 g.
+pl	narrow	q 3.5 3 3	za 3,5 dnia
+pl	narrow	q 3.5 3 4	za 3,5 tyg.
+pl	narrow	q 3.5 3 5	za 3,5 mies.
+pl	narrow	q 3.5 3 6	za 3,5 roku
+pl	narrow	q 5 1 0	5 s temu
+pl	narrow	q 5 1 1	5 min temu
+pl	narrow	q 5 1 2	5 g. temu
+pl	narrow	q 5 1 3	5 dni temu
+pl	narrow	q 5 1 4	5 tyg. temu
+pl	narrow	q 5 1 5	5 mies. temu
+pl	narrow	q 5 1 6	5 lat temu
+pl	narrow	q 5 3 0	za 5 s
+pl	narrow	q 5 3 1	za 5 min
+pl	narrow	q 5 3 2	za 5 g.
+pl	narrow	q 5 3 3	za 5 dni
+pl	narrow	q 5 3 4	za 5 tyg.
+pl	narrow	q 5 3 5	za 5 mies.
+pl	narrow	q 5 3 6	za 5 lat
+pl	narrow	q 21 1 0	21 s temu
+pl	narrow	q 21 1 1	21 min temu
+pl	narrow	q 21 1 2	21 g. temu
+pl	narrow	q 21 1 3	21 dni temu
+pl	narrow	q 21 1 4	21 tyg. temu
+pl	narrow	q 21 1 5	21 mies. temu
+pl	narrow	q 21 1 6	21 lat temu
+pl	narrow	q 21 3 0	za 21 s
+pl	narrow	q 21 3 1	za 21 min
+pl	narrow	q 21 3 2	za 21 g.
+pl	narrow	q 21 3 3	za 21 dni
+pl	narrow	q 21 3 4	za 21 tyg.
+pl	narrow	q 21 3 5	za 21 mies.
+pl	narrow	q 21 3 6	za 21 lat
+pl	narrow	q 1234.5 1 0	1 234,5 s temu
+pl	narrow	q 1234.5 1 1	1 234,5 min temu
+pl	narrow	q 1234.5 1 2	1 234,5 g. temu
+pl	narrow	q 1234.5 1 3	1 234,5 dnia temu
+pl	narrow	q 1234.5 1 4	1 234,5 tyg. temu
+pl	narrow	q 1234.5 1 5	1 234,5 mies. temu
+pl	narrow	q 1234.5 1 6	1 234,5 roku temu
+pl	narrow	q 1234.5 3 0	za 1 234,5 s
+pl	narrow	q 1234.5 3 1	za 1 234,5 min
+pl	narrow	q 1234.5 3 2	za 1 234,5 g.
+pl	narrow	q 1234.5 3 3	za 1 234,5 dnia
+pl	narrow	q 1234.5 3 4	za 1 234,5 tyg.
+pl	narrow	q 1234.5 3 5	za 1 234,5 mies.
+pl	narrow	q 1234.5 3 6	za 1 234,5 roku
+pl	narrow	a 0 0	
+pl	narrow	a 0 1	
+pl	narrow	a 0 2	
+pl	narrow	a 0 3	
+pl	narrow	a 0 4	
+pl	narrow	a 0 5	
+pl	narrow	a 0 6	
+pl	narrow	a 0 7	przedwczoraj
+pl	narrow	a 0 8	
+pl	narrow	a 0 9	
+pl	narrow	a 0 10	
+pl	narrow	a 0 11	!
+pl	narrow	a 0 12	
+pl	narrow	a 0 13	
+pl	narrow	a 0 14	
+pl	narrow	a 1 0	w zeszłą niedzielę
+pl	narrow	a 1 1	w zeszły poniedziałek
+pl	narrow	a 1 2	w zeszły wtorek
+pl	narrow	a 1 3	w zeszłą środę
+pl	narrow	a 1 4	w zeszły czwartek
+pl	narrow	a 1 5	w zeszły piątek
+pl	narrow	a 1 6	w zeszłą sobotę
+pl	narrow	a 1 7	wcz.
+pl	narrow	a 1 8	w zeszłym tyg.
+pl	narrow	a 1 9	w zeszłym mies.
+pl	narrow	a 1 10	w zeszłym roku
+pl	narrow	a 1 11	!
+pl	narrow	a 1 12	w zeszłym kwartale
+pl	narrow	a 1 13	
+pl	narrow	a 1 14	
+pl	narrow	a 2 0	w tę niedzielę
+pl	narrow	a 2 1	w ten poniedziałek
+pl	narrow	a 2 2	w ten wtorek
+pl	narrow	a 2 3	w tę środę
+pl	narrow	a 2 4	w ten czwartek
+pl	narrow	a 2 5	w ten piątek
+pl	narrow	a 2 6	w tę sobotę
+pl	narrow	a 2 7	dziś
+pl	narrow	a 2 8	w tym tyg.
+pl	narrow	a 2 9	w tym mies.
+pl	narrow	a 2 10	w tym roku
+pl	narrow	a 2 11	!
+pl	narrow	a 2 12	w tym kwartale
+pl	narrow	a 2 13	ta godzina
+pl	narrow	a 2 14	ta minuta
+pl	narrow	a 3 0	w przyszłą niedzielę
+pl	narrow	a 3 1	w przyszły poniedziałek
+pl	narrow	a 3 2	w przyszły wtorek
+pl	narrow	a 3 3	w przyszłą środę
+pl	narrow	a 3 4	w przyszły czwartek
+pl	narrow	a 3 5	w przyszły piątek
+pl	narrow	a 3 6	w przyszłą sobotę
+pl	narrow	a 3 7	jutro
+pl	narrow	a 3 8	w przyszłym tyg.
+pl	narrow	a 3 9	w przyszłym mies.
+pl	narrow	a 3 10	w przyszłym roku
+pl	narrow	a 3 11	!
+pl	narrow	a 3 12	w przyszłym kwartale
+pl	narrow	a 3 13	
+pl	narrow	a 3 14	
+pl	narrow	a 4 0	
+pl	narrow	a 4 1	
+pl	narrow	a 4 2	
+pl	narrow	a 4 3	
+pl	narrow	a 4 4	
+pl	narrow	a 4 5	
+pl	narrow	a 4 6	
+pl	narrow	a 4 7	pojutrze
+pl	narrow	a 4 8	
+pl	narrow	a 4 9	
+pl	narrow	a 4 10	
+pl	narrow	a 4 11	!
+pl	narrow	a 4 12	
+pl	narrow	a 4 13	
+pl	narrow	a 4 14	
+pl	narrow	a 5 0	N
+pl	narrow	a 5 1	P
+pl	narrow	a 5 2	W
+pl	narrow	a 5 3	Ś
+pl	narrow	a 5 4	C
+pl	narrow	a 5 5	P
+pl	narrow	a 5 6	S
+pl	narrow	a 5 7	d.
+pl	narrow	a 5 8	tydz.
+pl	narrow	a 5 9	mc
+pl	narrow	a 5 10	r.
+pl	narrow	a 5 11	teraz
+pl	narrow	a 5 12	kw.
+pl	narrow	a 5 13	g.
+pl	narrow	a 5 14	min
+pl	narrow	n -2 0	2 lata temu
+pl	narrow	o -2 0	2 lata temu
+pl	narrow	n -2 1	2 kw. temu
+pl	narrow	o -2 1	2 kw. temu
+pl	narrow	n -2 2	2 mies. temu
+pl	narrow	o -2 2	2 mies. temu
+pl	narrow	n -2 3	2 tyg. temu
+pl	narrow	o -2 3	2 tyg. temu
+pl	narrow	n -2 4	2 dni temu
+pl	narrow	o -2 4	przedwczoraj
+pl	narrow	n -2 5	2 g. temu
+pl	narrow	o -2 5	2 g. temu
+pl	narrow	n -2 6	2 min temu
+pl	narrow	o -2 6	2 min temu
+pl	narrow	n -2 7	2 s temu
+pl	narrow	o -2 7	2 s temu
+pl	narrow	n -2 8	2 niedziele temu
+pl	narrow	o -2 8	2 niedziele temu
+pl	narrow	n -2 9	2 poniedziałki temu
+pl	narrow	o -2 9	2 poniedziałki temu
+pl	narrow	n -2 10	2 wtorki temu
+pl	narrow	o -2 10	2 wtorki temu
+pl	narrow	n -2 11	2 środy temu
+pl	narrow	o -2 11	2 środy temu
+pl	narrow	n -2 12	2 czwartki temu
+pl	narrow	o -2 12	2 czwartki temu
+pl	narrow	n -2 13	2 piątki temu
+pl	narrow	o -2 13	2 piątki temu
+pl	narrow	n -2 14	2 soboty temu
+pl	narrow	o -2 14	2 soboty temu
+pl	narrow	n -1 0	1 rok temu
+pl	narrow	o -1 0	w zeszłym roku
+pl	narrow	n -1 1	1 kw. temu
+pl	narrow	o -1 1	w zeszłym kwartale
+pl	narrow	n -1 2	1 mies. temu
+pl	narrow	o -1 2	w zeszłym mies.
+pl	narrow	n -1 3	1 tydz. temu
+pl	narrow	o -1 3	w zeszłym tyg.
+pl	narrow	n -1 4	1 dzień temu
+pl	narrow	o -1 4	wcz.
+pl	narrow	n -1 5	1 g. temu
+pl	narrow	o -1 5	1 g. temu
+pl	narrow	n -1 6	1 min temu
+pl	narrow	o -1 6	1 min temu
+pl	narrow	n -1 7	1 s temu
+pl	narrow	o -1 7	1 s temu
+pl	narrow	n -1 8	1 niedzielę temu
+pl	narrow	o -1 8	w zeszłą niedzielę
+pl	narrow	n -1 9	1 poniedziałek temu
+pl	narrow	o -1 9	w zeszły poniedziałek
+pl	narrow	n -1 10	1 wtorek temu
+pl	narrow	o -1 10	w zeszły wtorek
+pl	narrow	n -1 11	1 środę temu
+pl	narrow	o -1 11	w zeszłą środę
+pl	narrow	n -1 12	1 czwartek temu
+pl	narrow	o -1 12	w zeszły czwartek
+pl	narrow	n -1 13	1 piątek temu
+pl	narrow	o -1 13	w zeszły piątek
+pl	narrow	n -1 14	1 sobotę temu
+pl	narrow	o -1 14	w zeszłą sobotę
+pl	narrow	n 0 0	za 0 lat
+pl	narrow	o 0 0	w tym roku
+pl	narrow	n 0 1	za 0 kw.
+pl	narrow	o 0 1	w tym kwartale
+pl	narrow	n 0 2	za 0 mies.
+pl	narrow	o 0 2	w tym mies.
+pl	narrow	n 0 3	za 0 tyg.
+pl	narrow	o 0 3	w tym tyg.
+pl	narrow	n 0 4	za 0 dni
+pl	narrow	o 0 4	dziś
+pl	narrow	n 0 5	za 0 g.
+pl	narrow	o 0 5	ta godzina
+pl	narrow	n 0 6	za 0 min
+pl	narrow	o 0 6	ta minuta
+pl	narrow	n 0 7	za 0 s
+pl	narrow	o 0 7	teraz
+pl	narrow	n 0 8	za 0 niedziel
+pl	narrow	o 0 8	w tę niedzielę
+pl	narrow	n 0 9	za 0 poniedziałków
+pl	narrow	o 0 9	w ten poniedziałek
+pl	narrow	n 0 10	za 0 wtorków
+pl	narrow	o 0 10	w ten wtorek
+pl	narrow	n 0 11	za 0 śród
+pl	narrow	o 0 11	w tę środę
+pl	narrow	n 0 12	za 0 czwartków
+pl	narrow	o 0 12	w ten czwartek
+pl	narrow	n 0 13	za 0 piątków
+pl	narrow	o 0 13	w ten piątek
+pl	narrow	n 0 14	za 0 sobót
+pl	narrow	o 0 14	w tę sobotę
+pl	narrow	n 1 0	za 1 rok
+pl	narrow	o 1 0	w przyszłym roku
+pl	narrow	n 1 1	za 1 kw.
+pl	narrow	o 1 1	w przyszłym kwartale
+pl	narrow	n 1 2	za 1 mies.
+pl	narrow	o 1 2	w przyszłym mies.
+pl	narrow	n 1 3	za 1 tydz.
+pl	narrow	o 1 3	w przyszłym tyg.
+pl	narrow	n 1 4	za 1 dzień
+pl	narrow	o 1 4	jutro
+pl	narrow	n 1 5	za 1 g.
+pl	narrow	o 1 5	za 1 g.
+pl	narrow	n 1 6	za 1 min
+pl	narrow	o 1 6	za 1 min
+pl	narrow	n 1 7	za 1 s
+pl	narrow	o 1 7	za 1 s
+pl	narrow	n 1 8	za 1 niedzielę
+pl	narrow	o 1 8	w przyszłą niedzielę
+pl	narrow	n 1 9	za 1 poniedziałek
+pl	narrow	o 1 9	w przyszły poniedziałek
+pl	narrow	n 1 10	za 1 wtorek
+pl	narrow	o 1 10	w przyszły wtorek
+pl	narrow	n 1 11	za 1 środę
+pl	narrow	o 1 11	w przyszłą środę
+pl	narrow	n 1 12	za 1 czwartek
+pl	narrow	o 1 12	w przyszły czwartek
+pl	narrow	n 1 13	za 1 piątek
+pl	narrow	o 1 13	w przyszły piątek
+pl	narrow	n 1 14	za 1 sobotę
+pl	narrow	o 1 14	w przyszłą sobotę
+pl	narrow	n 2 0	za 2 lata
+pl	narrow	o 2 0	za 2 lata
+pl	narrow	n 2 1	za 2 kw.
+pl	narrow	o 2 1	za 2 kw.
+pl	narrow	n 2 2	za 2 mies.
+pl	narrow	o 2 2	za 2 mies.
+pl	narrow	n 2 3	za 2 tyg.
+pl	narrow	o 2 3	za 2 tyg.
+pl	narrow	n 2 4	za 2 dni
+pl	narrow	o 2 4	pojutrze
+pl	narrow	n 2 5	za 2 g.
+pl	narrow	o 2 5	za 2 g.
+pl	narrow	n 2 6	za 2 min
+pl	narrow	o 2 6	za 2 min
+pl	narrow	n 2 7	za 2 s
+pl	narrow	o 2 7	za 2 s
+pl	narrow	n 2 8	za 2 niedziele
+pl	narrow	o 2 8	za 2 niedziele
+pl	narrow	n 2 9	za 2 poniedziałki
+pl	narrow	o 2 9	za 2 poniedziałki
+pl	narrow	n 2 10	za 2 wtorki
+pl	narrow	o 2 10	za 2 wtorki
+pl	narrow	n 2 11	za 2 środy
+pl	narrow	o 2 11	za 2 środy
+pl	narrow	n 2 12	za 2 czwartki
+pl	narrow	o 2 12	za 2 czwartki
+pl	narrow	n 2 13	za 2 piątki
+pl	narrow	o 2 13	za 2 piątki
+pl	narrow	n 2 14	za 2 soboty
+pl	narrow	o 2 14	za 2 soboty
+pl	narrow	n 5 0	za 5 lat
+pl	narrow	o 5 0	za 5 lat
+pl	narrow	n 5 1	za 5 kw.
+pl	narrow	o 5 1	za 5 kw.
+pl	narrow	n 5 2	za 5 mies.
+pl	narrow	o 5 2	za 5 mies.
+pl	narrow	n 5 3	za 5 tyg.
+pl	narrow	o 5 3	za 5 tyg.
+pl	narrow	n 5 4	za 5 dni
+pl	narrow	o 5 4	za 5 dni
+pl	narrow	n 5 5	za 5 g.
+pl	narrow	o 5 5	za 5 g.
+pl	narrow	n 5 6	za 5 min
+pl	narrow	o 5 6	za 5 min
+pl	narrow	n 5 7	za 5 s
+pl	narrow	o 5 7	za 5 s
+pl	narrow	n 5 8	za 5 niedziel
+pl	narrow	o 5 8	za 5 niedziel
+pl	narrow	n 5 9	za 5 poniedziałków
+pl	narrow	o 5 9	za 5 poniedziałków
+pl	narrow	n 5 10	za 5 wtorków
+pl	narrow	o 5 10	za 5 wtorków
+pl	narrow	n 5 11	za 5 śród
+pl	narrow	o 5 11	za 5 śród
+pl	narrow	n 5 12	za 5 czwartków
+pl	narrow	o 5 12	za 5 czwartków
+pl	narrow	n 5 13	za 5 piątków
+pl	narrow	o 5 13	za 5 piątków
+pl	narrow	n 5 14	za 5 sobót
+pl	narrow	o 5 14	za 5 sobót
+pl	narrow	n -3.5 0	3,5 roku temu
+pl	narrow	o -3.5 0	3,5 roku temu
+pl	narrow	n -3.5 1	3,5 kw. temu
+pl	narrow	o -3.5 1	3,5 kw. temu
+pl	narrow	n -3.5 2	3,5 mies. temu
+pl	narrow	o -3.5 2	3,5 mies. temu
+pl	narrow	n -3.5 3	3,5 tyg. temu
+pl	narrow	o -3.5 3	3,5 tyg. temu
+pl	narrow	n -3.5 4	3,5 dnia temu
+pl	narrow	o -3.5 4	3,5 dnia temu
+pl	narrow	n -3.5 5	3,5 g. temu
+pl	narrow	o -3.5 5	3,5 g. temu
+pl	narrow	n -3.5 6	3,5 min temu
+pl	narrow	o -3.5 6	3,5 min temu
+pl	narrow	n -3.5 7	3,5 s temu
+pl	narrow	o -3.5 7	3,5 s temu
+pl	narrow	n -3.5 8	3,5 niedzieli temu
+pl	narrow	o -3.5 8	3,5 niedzieli temu
+pl	narrow	n -3.5 9	3,5 poniedziałku temu
+pl	narrow	o -3.5 9	3,5 poniedziałku temu
+pl	narrow	n -3.5 10	3,5 wtorku temu
+pl	narrow	o -3.5 10	3,5 wtorku temu
+pl	narrow	n -3.5 11	3,5 środy temu
+pl	narrow	o -3.5 11	3,5 środy temu
+pl	narrow	n -3.5 12	3,5 czwartku temu
+pl	narrow	o -3.5 12	3,5 czwartku temu
+pl	narrow	n -3.5 13	3,5 piątku temu
+pl	narrow	o -3.5 13	3,5 piątku temu
+pl	narrow	n -3.5 14	3,5 soboty temu
+pl	narrow	o -3.5 14	3,5 soboty temu
+pl	narrow	n 1234.5 0	za 1 234,5 roku
+pl	narrow	o 1234.5 0	za 1 234,5 roku
+pl	narrow	n 1234.5 1	za 1 234,5 kw.
+pl	narrow	o 1234.5 1	za 1 234,5 kw.
+pl	narrow	n 1234.5 2	za 1 234,5 mies.
+pl	narrow	o 1234.5 2	za 1 234,5 mies.
+pl	narrow	n 1234.5 3	za 1 234,5 tyg.
+pl	narrow	o 1234.5 3	za 1 234,5 tyg.
+pl	narrow	n 1234.5 4	za 1 234,5 dnia
+pl	narrow	o 1234.5 4	za 1 234,5 dnia
+pl	narrow	n 1234.5 5	za 1 234,5 g.
+pl	narrow	o 1234.5 5	za 1 234,5 g.
+pl	narrow	n 1234.5 6	za 1 234,5 min
+pl	narrow	o 1234.5 6	za 1 234,5 min
+pl	narrow	n 1234.5 7	za 1 234,5 s
+pl	narrow	o 1234.5 7	za 1 234,5 s
+pl	narrow	n 1234.5 8	za 1 234,5 niedzieli
+pl	narrow	o 1234.5 8	za 1 234,5 niedzieli
+pl	narrow	n 1234.5 9	za 1 234,5 poniedziałku
+pl	narrow	o 1234.5 9	za 1 234,5 poniedziałku
+pl	narrow	n 1234.5 10	za 1 234,5 wtorku
+pl	narrow	o 1234.5 10	za 1 234,5 wtorku
+pl	narrow	n 1234.5 11	za 1 234,5 środy
+pl	narrow	o 1234.5 11	za 1 234,5 środy
+pl	narrow	n 1234.5 12	za 1 234,5 czwartku
+pl	narrow	o 1234.5 12	za 1 234,5 czwartku
+pl	narrow	n 1234.5 13	za 1 234,5 piątku
+pl	narrow	o 1234.5 13	za 1 234,5 piątku
+pl	narrow	n 1234.5 14	za 1 234,5 soboty
+pl	narrow	o 1234.5 14	za 1 234,5 soboty
+pl	cap	q 0 1 0	0 sekund temu
+pl	cap	q 0 1 1	0 minut temu
+pl	cap	q 0 1 2	0 godzin temu
+pl	cap	q 0 1 3	0 dni temu
+pl	cap	q 0 1 4	0 tygodni temu
+pl	cap	q 0 1 5	0 miesięcy temu
+pl	cap	q 0 1 6	0 lat temu
+pl	cap	q 0 3 0	Za 0 sekund
+pl	cap	q 0 3 1	Za 0 minut
+pl	cap	q 0 3 2	Za 0 godzin
+pl	cap	q 0 3 3	Za 0 dni
+pl	cap	q 0 3 4	Za 0 tygodni
+pl	cap	q 0 3 5	Za 0 miesięcy
+pl	cap	q 0 3 6	Za 0 lat
+pl	cap	q 1 1 0	1 sekundę temu
+pl	cap	q 1 1 1	1 minutę temu
+pl	cap	q 1 1 2	1 godzinę temu
+pl	cap	q 1 1 3	1 dzień temu
+pl	cap	q 1 1 4	1 tydzień temu
+pl	cap	q 1 1 5	1 miesiąc temu
+pl	cap	q 1 1 6	1 rok temu
+pl	cap	q 1 3 0	Za 1 sekundę
+pl	cap	q 1 3 1	Za 1 minutę
+pl	cap	q 1 3 2	Za 1 godzinę
+pl	cap	q 1 3 3	Za 1 dzień
+pl	cap	q 1 3 4	Za 1 tydzień
+pl	cap	q 1 3 5	Za 1 miesiąc
+pl	cap	q 1 3 6	Za 1 rok
+pl	cap	q 2 1 0	2 sekundy temu
+pl	cap	q 2 1 1	2 minuty temu
+pl	cap	q 2 1 2	2 godziny temu
+pl	cap	q 2 1 3	2 dni temu
+pl	cap	q 2 1 4	2 tygodnie temu
+pl	cap	q 2 1 5	2 miesiące temu
+pl	cap	q 2 1 6	2 lata temu
+pl	cap	q 2 3 0	Za 2 sekundy
+pl	cap	q 2 3 1	Za 2 minuty
+pl	cap	q 2 3 2	Za 2 godziny
+pl	cap	q 2 3 3	Za 2 dni
+pl	cap	q 2 3 4	Za 2 tygodnie
+pl	cap	q 2 3 5	Za 2 miesiące
+pl	cap	q 2 3 6	Za 2 lata
+pl	cap	q 3.5 1 0	3,5 sekundy temu
+pl	cap	q 3.5 1 1	3,5 minuty temu
+pl	cap	q 3.5 1 2	3,5 godziny temu
+pl	cap	q 3.5 1 3	3,5 dnia temu
+pl	cap	q 3.5 1 4	3,5 tygodnia temu
+pl	cap	q 3.5 1 5	3,5 miesiąca temu
+pl	cap	q 3.5 1 6	3,5 roku temu
+pl	cap	q 3.5 3 0	Za 3,5 sekundy
+pl	cap	q 3.5 3 1	Za 3,5 minuty
+pl	cap	q 3.5 3 2	Za 3,5 godziny
+pl	cap	q 3.5 3 3	Za 3,5 dnia
+pl	cap	q 3.5 3 4	Za 3,5 tygodnia
+pl	cap	q 3.5 3 5	Za 3,5 miesiąca
+pl	cap	q 3.5 3 6	Za 3,5 roku
+pl	cap	q 5 1 0	5 sekund temu
+pl	cap	q 5 1 1	5 minut temu
+pl	cap	q 5 1 2	5 godzin temu
+pl	cap	q 5 1 3	5 dni temu
+pl	cap	q 5 1 4	5 tygodni temu
+pl	cap	q 5 1 5	5 miesięcy temu
+pl	cap	q 5 1 6	5 lat temu
+pl	cap	q 5 3 0	Za 5 sekund
+pl	cap	q 5 3 1	Za 5 minut
+pl	cap	q 5 3 2	Za 5 godzin
+pl	cap	q 5 3 3	Za 5 dni
+pl	cap	q 5 3 4	Za 5 tygodni
+pl	cap	q 5 3 5	Za 5 miesięcy
+pl	cap	q 5 3 6	Za 5 lat
+pl	cap	q 21 1 0	21 sekund temu
+pl	cap	q 21 1 1	21 minut temu
+pl	cap	q 21 1 2	21 godzin temu
+pl	cap	q 21 1 3	21 dni temu
+pl	cap	q 21 1 4	21 tygodni temu
+pl	cap	q 21 1 5	21 miesięcy temu
+pl	cap	q 21 1 6	21 lat temu
+pl	cap	q 21 3 0	Za 21 sekund
+pl	cap	q 21 3 1	Za 21 minut
+pl	cap	q 21 3 2	Za 21 godzin
+pl	cap	q 21 3 3	Za 21 dni
+pl	cap	q 21 3 4	Za 21 tygodni
+pl	cap	q 21 3 5	Za 21 miesięcy
+pl	cap	q 21 3 6	Za 21 lat
+pl	cap	q 1234.5 1 0	1 234,5 sekundy temu
+pl	cap	q 1234.5 1 1	1 234,5 minuty temu
+pl	cap	q 1234.5 1 2	1 234,5 godziny temu
+pl	cap	q 1234.5 1 3	1 234,5 dnia temu
+pl	cap	q 1234.5 1 4	1 234,5 tygodnia temu
+pl	cap	q 1234.5 1 5	1 234,5 miesiąca temu
+pl	cap	q 1234.5 1 6	1 234,5 roku temu
+pl	cap	q 1234.5 3 0	Za 1 234,5 sekundy
+pl	cap	q 1234.5 3 1	Za 1 234,5 minuty
+pl	cap	q 1234.5 3 2	Za 1 234,5 godziny
+pl	cap	q 1234.5 3 3	Za 1 234,5 dnia
+pl	cap	q 1234.5 3 4	Za 1 234,5 tygodnia
+pl	cap	q 1234.5 3 5	Za 1 234,5 miesiąca
+pl	cap	q 1234.5 3 6	Za 1 234,5 roku
+pl	cap	a 0 0	
+pl	cap	a 0 1	
+pl	cap	a 0 2	
+pl	cap	a 0 3	
+pl	cap	a 0 4	
+pl	cap	a 0 5	
+pl	cap	a 0 6	
+pl	cap	a 0 7	Przedwczoraj
+pl	cap	a 0 8	
+pl	cap	a 0 9	
+pl	cap	a 0 10	
+pl	cap	a 0 11	!
+pl	cap	a 0 12	
+pl	cap	a 0 13	
+pl	cap	a 0 14	
+pl	cap	a 1 0	W zeszłą niedzielę
+pl	cap	a 1 1	W zeszły poniedziałek
+pl	cap	a 1 2	W zeszły wtorek
+pl	cap	a 1 3	W zeszłą środę
+pl	cap	a 1 4	W zeszły czwartek
+pl	cap	a 1 5	W zeszły piątek
+pl	cap	a 1 6	W zeszłą sobotę
+pl	cap	a 1 7	Wczoraj
+pl	cap	a 1 8	W zeszłym tygodniu
+pl	cap	a 1 9	W zeszłym miesiącu
+pl	cap	a 1 10	W zeszłym roku
+pl	cap	a 1 11	!
+pl	cap	a 1 12	W zeszłym kwartale
+pl	cap	a 1 13	
+pl	cap	a 1 14	
+pl	cap	a 2 0	W tę niedzielę
+pl	cap	a 2 1	W ten poniedziałek
+pl	cap	a 2 2	W ten wtorek
+pl	cap	a 2 3	W tę środę
+pl	cap	a 2 4	W ten czwartek
+pl	cap	a 2 5	W ten piątek
+pl	cap	a 2 6	W tę sobotę
+pl	cap	a 2 7	Dzisiaj
+pl	cap	a 2 8	W tym tygodniu
+pl	cap	a 2 9	W tym miesiącu
+pl	cap	a 2 10	W tym roku
+pl	cap	a 2 11	!
+pl	cap	a 2 12	W tym kwartale
+pl	cap	a 2 13	Ta godzina
+pl	cap	a 2 14	Ta minuta
+pl	cap	a 3 0	W przyszłą niedzielę
+pl	cap	a 3 1	W przyszły poniedziałek
+pl	cap	a 3 2	W przyszły wtorek
+pl	cap	a 3 3	W przyszłą środę
+pl	cap	a 3 4	W przyszły czwartek
+pl	cap	a 3 5	W przyszły piątek
+pl	cap	a 3 6	W przyszłą sobotę
+pl	cap	a 3 7	Jutro
+pl	cap	a 3 8	W przyszłym tygodniu
+pl	cap	a 3 9	W przyszłym miesiącu
+pl	cap	a 3 10	W przyszłym roku
+pl	cap	a 3 11	!
+pl	cap	a 3 12	W przyszłym kwartale
+pl	cap	a 3 13	
+pl	cap	a 3 14	
+pl	cap	a 4 0	
+pl	cap	a 4 1	
+pl	cap	a 4 2	
+pl	cap	a 4 3	
+pl	cap	a 4 4	
+pl	cap	a 4 5	
+pl	cap	a 4 6	
+pl	cap	a 4 7	Pojutrze
+pl	cap	a 4 8	
+pl	cap	a 4 9	
+pl	cap	a 4 10	
+pl	cap	a 4 11	!
+pl	cap	a 4 12	
+pl	cap	a 4 13	
+pl	cap	a 4 14	
+pl	cap	a 5 0	Niedziela
+pl	cap	a 5 1	Poniedziałek
+pl	cap	a 5 2	Wtorek
+pl	cap	a 5 3	Środa
+pl	cap	a 5 4	Czwartek
+pl	cap	a 5 5	Piątek
+pl	cap	a 5 6	Sobota
+pl	cap	a 5 7	Dzień
+pl	cap	a 5 8	Tydzień
+pl	cap	a 5 9	Miesiąc
+pl	cap	a 5 10	Rok
+pl	cap	a 5 11	Teraz
+pl	cap	a 5 12	Kwartał
+pl	cap	a 5 13	Godzina
+pl	cap	a 5 14	Minuta
+pl	cap	n -2 0	2 lata temu
+pl	cap	o -2 0	2 lata temu
+pl	cap	n -2 1	2 kwartały temu
+pl	cap	o -2 1	2 kwartały temu
+pl	cap	n -2 2	2 miesiące temu
+pl	cap	o -2 2	2 miesiące temu
+pl	cap	n -2 3	2 tygodnie temu
+pl	cap	o -2 3	2 tygodnie temu
+pl	cap	n -2 4	2 dni temu
+pl	cap	o -2 4	Przedwczoraj
+pl	cap	n -2 5	2 godziny temu
+pl	cap	o -2 5	2 godziny temu
+pl	cap	n -2 6	2 minuty temu
+pl	cap	o -2 6	2 minuty temu
+pl	cap	n -2 7	2 sekundy temu
+pl	cap	o -2 7	2 sekundy temu
+pl	cap	n -2 8	2 niedziele temu
+pl	cap	o -2 8	2 niedziele temu
+pl	cap	n -2 9	2 poniedziałki temu
+pl	cap	o -2 9	2 poniedziałki temu
+pl	cap	n -2 10	2 wtorki temu
+pl	cap	o -2 10	2 wtorki temu
+pl	cap	n -2 11	2 środy temu
+pl	cap	o -2 11	2 środy temu
+pl	cap	n -2 12	2 czwartki temu
+pl	cap	o -2 12	2 czwartki temu
+pl	cap	n -2 13	2 piątki temu
+pl	cap	o -2 13	2 piątki temu
+pl	cap	n -2 14	2 soboty temu
+pl	cap	o -2 14	2 soboty temu
+pl	cap	n -1 0	1 rok temu
+pl	cap	o -1 0	W zeszłym roku
+pl	cap	n -1 1	1 kwartał temu
+pl	cap	o -1 1	W zeszłym kwartale
+pl	cap	n -1 2	1 miesiąc temu
+pl	cap	o -1 2	W zeszłym miesiącu
+pl	cap	n -1 3	1 tydzień temu
+pl	cap	o -1 3	W zeszłym tygodniu
+pl	cap	n -1 4	1 dzień temu
+pl	cap	o -1 4	Wczoraj
+pl	cap	n -1 5	1 godzinę temu
+pl	cap	o -1 5	1 godzinę temu
+pl	cap	n -1 6	1 minutę temu
+pl	cap	o -1 6	1 minutę temu
+pl	cap	n -1 7	1 sekundę temu
+pl	cap	o -1 7	1 sekundę temu
+pl	cap	n -1 8	1 niedzielę temu
+pl	cap	o -1 8	W zeszłą niedzielę
+pl	cap	n -1 9	1 poniedziałek temu
+pl	cap	o -1 9	W zeszły poniedziałek
+pl	cap	n -1 10	1 wtorek temu
+pl	cap	o -1 10	W zeszły wtorek
+pl	cap	n -1 11	1 środę temu
+pl	cap	o -1 11	W zeszłą środę
+pl	cap	n -1 12	1 czwartek temu
+pl	cap	o -1 12	W zeszły czwartek
+pl	cap	n -1 13	1 piątek temu
+pl	cap	o -1 13	W zeszły piątek
+pl	cap	n -1 14	1 sobotę temu
+pl	cap	o -1 14	W zeszłą sobotę
+pl	cap	n 0 0	Za 0 lat
+pl	cap	o 0 0	W tym roku
+pl	cap	n 0 1	Za 0 kwartałów
+pl	cap	o 0 1	W tym kwartale
+pl	cap	n 0 2	Za 0 miesięcy
+pl	cap	o 0 2	W tym miesiącu
+pl	cap	n 0 3	Za 0 tygodni
+pl	cap	o 0 3	W tym tygodniu
+pl	cap	n 0 4	Za 0 dni
+pl	cap	o 0 4	Dzisiaj
+pl	cap	n 0 5	Za 0 godzin
+pl	cap	o 0 5	Ta godzina
+pl	cap	n 0 6	Za 0 minut
+pl	cap	o 0 6	Ta minuta
+pl	cap	n 0 7	Za 0 sekund
+pl	cap	o 0 7	Teraz
+pl	cap	n 0 8	Za 0 niedziel
+pl	cap	o 0 8	W tę niedzielę
+pl	cap	n 0 9	Za 0 poniedziałków
+pl	cap	o 0 9	W ten poniedziałek
+pl	cap	n 0 10	Za 0 wtorków
+pl	cap	o 0 10	W ten wtorek
+pl	cap	n 0 11	Za 0 śród
+pl	cap	o 0 11	W tę środę
+pl	cap	n 0 12	Za 0 czwartków
+pl	cap	o 0 12	W ten czwartek
+pl	cap	n 0 13	Za 0 piątków
+pl	cap	o 0 13	W ten piątek
+pl	cap	n 0 14	Za 0 sobót
+pl	cap	o 0 14	W tę sobotę
+pl	cap	n 1 0	Za 1 rok
+pl	cap	o 1 0	W przyszłym roku
+pl	cap	n 1 1	Za 1 kwartał
+pl	cap	o 1 1	W przyszłym kwartale
+pl	cap	n 1 2	Za 1 miesiąc
+pl	cap	o 1 2	W przyszłym miesiącu
+pl	cap	n 1 3	Za 1 tydzień
+pl	cap	o 1 3	W przyszłym tygodniu
+pl	cap	n 1 4	Za 1 dzień
+pl	cap	o 1 4	Jutro
+pl	cap	n 1 5	Za 1 godzinę
+pl	cap	o 1 5	Za 1 godzinę
+pl	cap	n 1 6	Za 1 minutę
+pl	cap	o 1 6	Za 1 minutę
+pl	cap	n 1 7	Za 1 sekundę
+pl	cap	o 1 7	Za 1 sekundę
+pl	cap	n 1 8	Za 1 niedzielę
+pl	cap	o 1 8	W przyszłą niedzielę
+pl	cap	n 1 9	Za 1 poniedziałek
+pl	cap	o 1 9	W przyszły poniedziałek
+pl	cap	n 1 10	Za 1 wtorek
+pl	cap	o 1 10	W przyszły wtorek
+pl	cap	n 1 11	Za 1 środę
+pl	cap	o 1 11	W przyszłą środę
+pl	cap	n 1 12	Za 1 czwartek
+pl	cap	o 1 12	W przyszły czwartek
+pl	cap	n 1 13	Za 1 piątek
+pl	cap	o 1 13	W przyszły piątek
+pl	cap	n 1 14	Za 1 sobotę
+pl	cap	o 1 14	W przyszłą sobotę
+pl	cap	n 2 0	Za 2 lata
+pl	cap	o 2 0	Za 2 lata
+pl	cap	n 2 1	Za 2 kwartały
+pl	cap	o 2 1	Za 2 kwartały
+pl	cap	n 2 2	Za 2 miesiące
+pl	cap	o 2 2	Za 2 miesiące
+pl	cap	n 2 3	Za 2 tygodnie
+pl	cap	o 2 3	Za 2 tygodnie
+pl	cap	n 2 4	Za 2 dni
+pl	cap	o 2 4	Pojutrze
+pl	cap	n 2 5	Za 2 godziny
+pl	cap	o 2 5	Za 2 godziny
+pl	cap	n 2 6	Za 2 minuty
+pl	cap	o 2 6	Za 2 minuty
+pl	cap	n 2 7	Za 2 sekundy
+pl	cap	o 2 7	Za 2 sekundy
+pl	cap	n 2 8	Za 2 niedziele
+pl	cap	o 2 8	Za 2 niedziele
+pl	cap	n 2 9	Za 2 poniedziałki
+pl	cap	o 2 9	Za 2 poniedziałki
+pl	cap	n 2 10	Za 2 wtorki
+pl	cap	o 2 10	Za 2 wtorki
+pl	cap	n 2 11	Za 2 środy
+pl	cap	o 2 11	Za 2 środy
+pl	cap	n 2 12	Za 2 czwartki
+pl	cap	o 2 12	Za 2 czwartki
+pl	cap	n 2 13	Za 2 piątki
+pl	cap	o 2 13	Za 2 piątki
+pl	cap	n 2 14	Za 2 soboty
+pl	cap	o 2 14	Za 2 soboty
+pl	cap	n 5 0	Za 5 lat
+pl	cap	o 5 0	Za 5 lat
+pl	cap	n 5 1	Za 5 kwartałów
+pl	cap	o 5 1	Za 5 kwartałów
+pl	cap	n 5 2	Za 5 miesięcy
+pl	cap	o 5 2	Za 5 miesięcy
+pl	cap	n 5 3	Za 5 tygodni
+pl	cap	o 5 3	Za 5 tygodni
+pl	cap	n 5 4	Za 5 dni
+pl	cap	o 5 4	Za 5 dni
+pl	cap	n 5 5	Za 5 godzin
+pl	cap	o 5 5	Za 5 godzin
+pl	cap	n 5 6	Za 5 minut
+pl	cap	o 5 6	Za 5 minut
+pl	cap	n 5 7	Za 5 sekund
+pl	cap	o 5 7	Za 5 sekund
+pl	cap	n 5 8	Za 5 niedziel
+pl	cap	o 5 8	Za 5 niedziel
+pl	cap	n 5 9	Za 5 poniedziałków
+pl	cap	o 5 9	Za 5 poniedziałków
+pl	cap	n 5 10	Za 5 wtorków
+pl	cap	o 5 10	Za 5 wtorków
+pl	cap	n 5 11	Za 5 śród
+pl	cap	o 5 11	Za 5 śród
+pl	cap	n 5 12	Za 5 czwartków
+pl	cap	o 5 12	Za 5 czwartków
+pl	cap	n 5 13	Za 5 piątków
+pl	cap	o 5 13	Za 5 piątków
+pl	cap	n 5 14	Za 5 sobót
+pl	cap	o 5 14	Za 5 sobót
+pl	cap	n -3.5 0	3,5 roku temu
+pl	cap	o -3.5 0	3,5 roku temu
+pl	cap	n -3.5 1	3,5 kwartału temu
+pl	cap	o -3.5 1	3,5 kwartału temu
+pl	cap	n -3.5 2	3,5 miesiąca temu
+pl	cap	o -3.5 2	3,5 miesiąca temu
+pl	cap	n -3.5 3	3,5 tygodnia temu
+pl	cap	o -3.5 3	3,5 tygodnia temu
+pl	cap	n -3.5 4	3,5 dnia temu
+pl	cap	o -3.5 4	3,5 dnia temu
+pl	cap	n -3.5 5	3,5 godziny temu
+pl	cap	o -3.5 5	3,5 godziny temu
+pl	cap	n -3.5 6	3,5 minuty temu
+pl	cap	o -3.5 6	3,5 minuty temu
+pl	cap	n -3.5 7	3,5 sekundy temu
+pl	cap	o -3.5 7	3,5 sekundy temu
+pl	cap	n -3.5 8	3,5 niedzieli temu
+pl	cap	o -3.5 8	3,5 niedzieli temu
+pl	cap	n -3.5 9	3,5 poniedziałku temu
+pl	cap	o -3.5 9	3,5 poniedziałku temu
+pl	cap	n -3.5 10	3,5 wtorku temu
+pl	cap	o -3.5 10	3,5 wtorku temu
+pl	cap	n -3.5 11	3,5 środy temu
+pl	cap	o -3.5 11	3,5 środy temu
+pl	cap	n -3.5 12	3,5 czwartku temu
+pl	cap	o -3.5 12	3,5 czwartku temu
+pl	cap	n -3.5 13	3,5 piątku temu
+pl	cap	o -3.5 13	3,5 piątku temu
+pl	cap	n -3.5 14	3,5 soboty temu
+pl	cap	o -3.5 14	3,5 soboty temu
+pl	cap	n 1234.5 0	Za 1 234,5 roku
+pl	cap	o 1234.5 0	Za 1 234,5 roku
+pl	cap	n 1234.5 1	Za 1 234,5 kwartału
+pl	cap	o 1234.5 1	Za 1 234,5 kwartału
+pl	cap	n 1234.5 2	Za 1 234,5 miesiąca
+pl	cap	o 1234.5 2	Za 1 234,5 miesiąca
+pl	cap	n 1234.5 3	Za 1 234,5 tygodnia
+pl	cap	o 1234.5 3	Za 1 234,5 tygodnia
+pl	cap	n 1234.5 4	Za 1 234,5 dnia
+pl	cap	o 1234.5 4	Za 1 234,5 dnia
+pl	cap	n 1234.5 5	Za 1 234,5 godziny
+pl	cap	o 1234.5 5	Za 1 234,5 godziny
+pl	cap	n 1234.5 6	Za 1 234,5 minuty
+pl	cap	o 1234.5 6	Za 1 234,5 minuty
+pl	cap	n 1234.5 7	Za 1 234,5 sekundy
+pl	cap	o 1234.5 7	Za 1 234,5 sekundy
+pl	cap	n 1234.5 8	Za 1 234,5 niedzieli
+pl	cap	o 1234.5 8	Za 1 234,5 niedzieli
+pl	cap	n 1234.5 9	Za 1 234,5 poniedziałku
+pl	cap	o 1234.5 9	Za 1 234,5 poniedziałku
+pl	cap	n 1234.5 10	Za 1 234,5 wtorku
+pl	cap	o 1234.5 10	Za 1 234,5 wtorku
+pl	cap	n 1234.5 11	Za 1 234,5 środy
+pl	cap	o 1234.5 11	Za 1 234,5 środy
+pl	cap	n 1234.5 12	Za 1 234,5 czwartku
+pl	cap	o 1234.5 12	Za 1 234,5 czwartku
+pl	cap	n 1234.5 13	Za 1 234,5 piątku
+pl	cap	o 1234.5 13	Za 1 234,5 piątku
+pl	cap	n 1234.5 14	Za 1 234,5 soboty
+pl	cap	o 1234.5 14	Za 1 234,5 soboty

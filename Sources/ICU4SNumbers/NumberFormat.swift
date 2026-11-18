@@ -102,6 +102,9 @@ public struct ICUNumberOptions: Sendable {
     /// With `grouping` nil: the groups of the locale's pattern and at least 1 digit before a group separator, as a
     /// DecimalFormat of ICU4C groups (MeasureFormat formats with one); no groups when the pattern has none.
     package var groupingAsDecimalFormat = false
+    /// The formatter loads the plural rules of the locale (for a caller that chooses a text by the plural form of the
+    /// number, as relative dates do), also with no unit, currency or compact notation.
+    package var selectsPluralForms = false
     /// The digits before the decimal point: at least this many (with zeros), and at most this many (nil: no limit).
     public var minIntegerDigits = 1
     public var maxIntegerDigits: Int?
@@ -279,7 +282,7 @@ public struct ICUNumberFormatter: Sendable {
             compact = CompactData(table: compactTable, start: start, system: numberingSystem, long: long,
                                   currency: currency != nil && options.currencyWidth != .fullName)
         }
-        if let plurals, compact != nil || currency != nil || options.isUnitOfMeasure {
+        if let plurals, compact != nil || currency != nil || options.isUnitOfMeasure || options.selectsPluralForms {
             let text = plurals.find(from: LocaleStart(table: plurals, kind: "plurals", identifier: locale).start, key: 0).map { plurals.string($0.reference) }
             pluralRules = PluralRuleSet(text ?? "")
         }

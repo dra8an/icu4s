@@ -89,7 +89,7 @@ read -r -a CALENDARS < $W/calendars.txt
 
 # ---------------------------------------------------------------------------------------------------- dates
 dates() {
-oracle icu_dates.cpp "$I18N"; oracle icu_format.cpp "$I18N"; oracle icu_pattern.cpp "$I18N"; oracle icu_skeletons.cpp "$I18N"; oracle icu_resolve.cpp "$I18N"
+oracle icu_dates.cpp "$I18N"; oracle icu_relative.cpp "$I18N"; oracle icu_format.cpp "$I18N"; oracle icu_pattern.cpp "$I18N"; oracle icu_skeletons.cpp "$I18N"; oracle icu_resolve.cpp "$I18N"
 {
 echo "== dates/names =="
 $VERIFY dates "${CALENDARS[@]}" < $W/locales.txt > $W/dates-swift.txt
@@ -98,6 +98,13 @@ python3 -I -B Verification/compare_date_names.py $W/dates-swift.txt $W/dates-icu
 echo
 echo "== dates/relative: the texts of relative dates, with the fields of ICU4C's locale files =="
 python3 -I -B Verification/relative_dates_icu_data.py Data/full.pack $ICU_DATA/locales --show 11
+echo
+echo "== relative dates (RelativeDateTimeFormatter): 4 functions, 3 styles and the capital, numbers and offsets =="
+$VERIFY relative < $W/locales.txt > $W/relative-swift.txt
+icu $W/icu_relative < $W/locales.txt > $W/relative-icu.txt
+python3 -I -B Verification/compare_lines.py $W/relative-swift.txt $W/relative-icu.txt | cut -c1-300
+# For the tests: en, ar, pl.
+grep -P "^(en|ar|pl)\t" $W/relative-icu.txt > Tests/Golden/relative-icu4c.txt
 echo
 echo "== date formatting: the Gregorian calendar, 4 date styles, medium and short time, and each pair, 16 points in time, UTC =="
 python3 -I -B Verification/instants.py > $W/instants.txt

@@ -10,6 +10,9 @@ A key is 32 bits: field << 16 | width << 8 | item.
             16 to 21    relativeTime "future", a plural form: 16 + 0 zero, 1 one, 2 two, 3 few, 4 many, 5 other
             24 to 29    relativeTime "past", the same
             32          relativePeriod ("the week of {0}")
+            40          the fields sun to sat: the stand-alone name of the weekday in the Gregorian calendar, in the
+                        width (wide, short "Su", narrow): ICU4C's text for the weekday with no direction ("Sunday"),
+                        which it takes from DateFormatSymbols. From the kind dates/names, as that kind finds it.
 
 How the library finds a text, as ICU4C does: the locale and its parents; then, as root says, the narrow width is
 the short width and the short width is the long width (ICU4C's root has "day-narrow:alias{day-short}"), so a table has
@@ -34,7 +37,8 @@ FIELDS = ["era", "year", "quarter", "month", "week", "weekOfMonth", "day", "dayO
           "sun", "mon", "tue", "wed", "thu", "fri", "sat", "dayperiod", "hour", "minute", "second", "zone"]
 WIDTHS = {"": 0, "short": 1, "narrow": 2}
 PLURALS = {"zero": 0, "one": 1, "two": 2, "few": 3, "many": 4, "other": 5}
-NAME, RELATIVE_ZERO, FUTURE, PAST, PERIOD = 0, 4, 16, 24, 32
+NAME, RELATIVE_ZERO, FUTURE, PAST, PERIOD, WEEKDAY_NAME = 0, 4, 16, 24, 32, 40
+WEEKDAYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"]
 
 
 def key(field, width, item):
@@ -133,5 +137,19 @@ class RelativeDates:
         print("dates/relative: %d plural forms that CLDR marks as inherited, written out" % added)
         table = tables.Table(self.kind)
         table.entries = cldr.without_inherited(self.own, locales.parents)
+        self.table = table
         print("dates/relative: %d texts read, skipped: %s" % (sum(len(v) for v in self.own.values()), self.skipped))
         return table
+
+    def add_weekday_names(self, names, locales):
+        """The stand-alone names of the weekdays (item 40 of the fields sun to sat), from the finished table of
+        dates/names, as its full lookup finds them for each locale."""
+        for locale in locales.parents:
+            entries = self.own.setdefault(locale, {})
+            for width, width_name in enumerate(["wide", "short", "narrow"]):
+                a_set = tables.set_id("days", "stand-alone", width_name)
+                for day, field in enumerate(WEEKDAYS):
+                    text = names.lookup(locales, locale, tables.date_key("gregorian", a_set, day))[0]
+                    if text is not None:
+                        entries[key(field, width, WEEKDAY_NAME)] = text
+        self.table.entries = cldr.without_inherited(self.own, locales.parents)
