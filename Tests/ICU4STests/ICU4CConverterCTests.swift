@@ -118,4 +118,61 @@ import ICU4STestSupport
         #expect(wrong == [])
         #expect(ICU4CConverterCTests.nextCases.count == 56)
     }
+
+    static let roundtripCases: [[String]] = golden("c-roundtrip-cases.tsv").map { $0.split(separator: "\t", omittingEmptySubsequences: false).map(String.init) }
+
+    /// The cases of TestConv and TestToAndFromUChars, taken out of nucnvtst.c by Verification/c_roundtrip_cases.py:
+    /// the text to bytes and back (all at once, and in input pieces of 1 to 9 as TestSmallSourceBuffer), ucnv_getNextUChar
+    /// over the bytes (TestGetNextUChar2022), and the bytes of the test to the text.
+    @Test func testRoundtrips() throws {
+        var wrong: [String] = []
+        for fields in ICU4CConverterCTests.roundtripCases {
+            let (function, kind, name) = (fields[0], fields[1], fields[2])
+            guard let converter = ICU4CConverterCTests.converter(name) else {
+                wrong.append("\(function) \(name): no converter")
+                continue
+            }
+            let text = ICU4CConverterCTests.hex(fields[3], width: 4).map(UInt16.init)
+            guard let bytes = try? converter.encodeUnits(text), let back = try? converter.decodeUnits(bytes), Array(back.prefix(text.count)) == text else {
+                wrong.append("\(function) \(name): not the same text after the round trip")
+                continue
+            }
+            if kind == "uchars" { continue }
+            for step in 1...9 {
+                var conversion = converter.fromUnicode(), out = BytesOutput()
+                var start = 0
+                while start < text.count {
+                    let end = min(text.count, start + step)
+                    _ = conversion.convert(Array(text[start..<end]), flush: end == text.count, into: &out)
+                    start = end
+                }
+                // As TestSmallSourceBuffer: the round trip, not the bytes (SCSU's bytes depend on the pieces).
+                if (try? converter.decodeUnits(out.bytes)).map({ Array($0.prefix(text.count)) }) != text {
+                    wrong.append("\(function) \(name): not the same text after the round trip in pieces of \(step)")
+                }
+            }
+            // getNextUChar over the bytes gives the code points of the text.
+            let codePoints = String(decoding: text, as: UTF16.self).unicodeScalars.map(\.value)
+            func nextAll(_ input: [UInt8]) -> [UInt32] {
+                var conversion = converter.toUnicode(), position = 0, result: [UInt32] = []
+                while position < input.count {
+                    let (c, error) = conversion.nextCodePoint(input, &position)
+                    guard let c, error == nil else { break }
+                    result.append(c)
+                }
+                return result
+            }
+            // As TestGetNextUChar2022: the code points that come out while there is input are those of the text.
+            func isPrefix(_ got: [UInt32]) -> Bool { got.count <= codePoints.count && Array(codePoints.prefix(got.count)) == got && got.count >= codePoints.count - 1 }
+            if !isPrefix(nextAll(bytes)) { wrong.append("\(function) \(name): getNextUChar") }
+            if !fields[4].isEmpty {
+                let given = ICU4CConverterCTests.hex(fields[4], width: 2).map(UInt8.init)
+                if (try? converter.decodeUnits(given)).map({ Array($0.prefix(text.count)) }) != text { wrong.append("\(function) \(name): the bytes of the test") }
+                if !isPrefix(nextAll(given)) { wrong.append("\(function) \(name): getNextUChar over the bytes of the test") }
+            }
+        }
+        #expect(wrong == [])
+        #expect(ICU4CConverterCTests.roundtripCases.count == 16)
+    }
 }
+

@@ -204,6 +204,44 @@ case "units":
         }
         print(out, terminator: "")
     }
+case "full-roundtrip":
+    // icu4s-verify full-roundtrip <converter>...   ICU4C's TestFullRoundtrip of nucnvtst.c (TestRoundTrippingAllUTF):
+    // every code point alone, twice, three times, and between U+0061 and U+5555, to bytes and back, and getNextUChar
+    // over the bytes; prints the number of texts and the ones that do not come back.
+    let names = data.converterNames, tables = data.converterTables
+    for name in arguments.dropFirst() {
+        let converter = ICUConverter(named: name, names: names, tables: tables)!
+        var texts = 0, wrong: [String] = []
+        func check(_ text: [UInt16]) {
+            texts += 1
+            guard let bytes = try? converter.encodeUnits(text), let back = try? converter.decodeUnits(bytes), Array(back.prefix(text.count)) == text else {
+                if wrong.count < 10 { wrong.append(text.map { String($0, radix: 16) }.joined(separator: " ")) }
+                return
+            }
+            var conversion = converter.toUnicode(), position = 0, got: [UInt32] = []
+            while position < bytes.count {
+                let (c, error) = conversion.nextCodePoint(bytes, &position)
+                guard let c, error == nil else { break }
+                got.append(c)
+            }
+            let points = String(decoding: text, as: UTF16.self).unicodeScalars.map(\.value)
+            if !(got.count <= points.count && Array(points.prefix(got.count)) == got && got.count >= points.count - 1), wrong.count < 10 {
+                wrong.append("getNextUChar " + text.map { String($0, radix: 16) }.joined(separator: " "))
+            }
+        }
+        check([0])
+        check([0, 0])
+        check([0x61, 0, 0x5555])
+        for c in UInt32(1)...0x10FFFF where !(0xD800...0xDFFF).contains(c) {
+            let units: [UInt16] = c <= 0xFFFF ? [UInt16(c)] : [UInt16(0xD7C0 + (c >> 10)), UInt16(0xDC00 | (c & 0x3FF))]
+            check(units)
+            check(units + units)
+            check(units + units + units)
+            check([0x61] + units + [0x5555])
+        }
+        print("\(name): \(texts) texts, \(wrong.isEmpty ? "all come back" : "these do not: " + wrong.joined(separator: "; "))")
+    }
+
 case "convert-between":
     // icu4s-verify convert-between   standard input: a target converter, a source converter, bytes in hex; the
     // output as Verification/oracle/icu_convert_between.cpp.

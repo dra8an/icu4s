@@ -386,6 +386,9 @@ $VERIFY next-uchar < $W/next-uchar-cases.txt > $W/next-uchar-swift.txt
 icu $W/icu_next_uchar < $W/next-uchar-cases.txt > $W/next-uchar-icu.txt
 python3 -I -B Verification/compare_lines.py $W/next-uchar-swift.txt $W/next-uchar-icu.txt | cut -c1-300
 echo
+echo "== ICU4C's TestRoundTrippingAllUTF (nucnvtst.c, an exhaustive test): every code point, to bytes and back =="
+$VERIFY full-roundtrip BOCU-1 SCSU UTF-8 CESU-8 UTF-16BE UTF-16LE UTF-16 UTF-32BE UTF-32LE UTF-32 UTF-7 "UTF-7,version=1" IMAP-mailbox-name
+echo
 echo "== ucnv_convert: from one charset to another =="
 oracle icu_convert_between.cpp "$ICUUC"
 python3 -I -B Verification/convert_between_cases.py $W/next-uchar-cases.txt > $W/convert-between-cases.txt
@@ -421,6 +424,7 @@ python3 -I -B Verification/test_converters.py $ICU_DATA/../test/testdata > Tests
 # The cases of the helpers of ICU4C's C tests of converters.
 python3 -I -B Verification/c_test_cases.py $ICU_DATA/.. nucnvtst.c > Tests/Golden/c-test-cases.tsv
 python3 -I -B Verification/c_next_uchar_cases.py $ICU_DATA/.. > Tests/Golden/c-next-uchar-cases.tsv
+python3 -I -B Verification/c_roundtrip_cases.py $ICU_DATA/.. > Tests/Golden/c-roundtrip-cases.tsv
 }
 
 # ---------------------------------------------------------------------------------------------------- run
