@@ -21,7 +21,9 @@ CALLBACKS = {"SUBSTITUTE": "?", "SKIP": "0", "STOP": ".", "ESCAPE": "&"}
 CONTEXTS = {"NULL": "", "UCNV_ESCAPE_JAVA": "J", "UCNV_ESCAPE_C": "C", "UCNV_ESCAPE_XML_DEC": "D", "UCNV_ESCAPE_XML_HEX": "X",
             "UCNV_ESCAPE_UNICODE": "U", "UCNV_ESCAPE_CSS2": "S", "UCNV_SUB_STOP_ON_ILLEGAL": "i", "UCNV_SKIP_STOP_ON_ILLEGAL": "i"}
 ERRORS = {"U_ZERO_ERROR": "", "U_ILLEGAL_CHAR_FOUND": "illegal", "U_INVALID_CHAR_FOUND": "invalid", "U_TRUNCATED_CHAR_FOUND": "truncated",
-          "U_ILLEGAL_ESCAPE_SEQUENCE": "illesc", "U_UNSUPPORTED_ESCAPE_SEQUENCE": "unsuppesc"}
+          "U_ILLEGAL_ESCAPE_SEQUENCE": "illesc", "U_UNSUPPORTED_ESCAPE_SEQUENCE": "unsuppesc",
+          # The warning that ucnv_open leaves for an alias of more than one converter, which a helper keeps.
+          "U_AMBIGUOUS_ALIAS_WARNING": "ambiguous"}
 
 
 def c_string(literal):
@@ -95,4 +97,5 @@ def eval_length(expression, array):
     return int(expression, 0)
 
 
-main()
+if __name__ == "__main__":
+    main()

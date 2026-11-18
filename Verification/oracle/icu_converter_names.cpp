@@ -1,6 +1,6 @@
 // The names of converters with ICU4C, in the same form as "icu4s-verify converter-names".
 // Standard input: one name on each line. "*standards" gives the standards, "*all" the canonical names of all converters,
-// "*open <name>" the name of the converter that ucnv_open opens (ucnv_getName), or "-".
+// "*open <name>" the name of the converter that ucnv_open opens (ucnv_getName), or "-", and "ambiguous" for its warning.
 // Each line of the output, with tabs between its parts: the name; the canonical name of the converter that it opens
 // (ucnv_io_getConverterName, with the retry without "x-"); "1" if more converters have the name; all names of the
 // converter (ucnv_getAlias); then for each standard: the preferred name (ucnv_getStandardName), "|", the names in the
@@ -26,7 +26,9 @@ int main() {
         if (name.rfind("*open ", 0) == 0) {
             error = U_ZERO_ERROR;
             UConverter *converter = ucnv_open(name.c_str() + 6, &error);
+            UErrorCode openStatus = error;
             out = name + "\t" + (U_FAILURE(error) ? "-" : text(ucnv_getName(converter, &error)));
+            if (U_SUCCESS(openStatus)) { out += openStatus == U_AMBIGUOUS_ALIAS_WARNING ? "\tambiguous" : "\t"; }
             ucnv_close(converter);
         } else if (name == "*standards") {
             out = name;

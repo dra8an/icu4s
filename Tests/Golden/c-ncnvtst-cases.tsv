@@ -1,0 +1,113 @@
+TestSurrogateBehaviour	single	fromUnicode	ibm-920	0031d801dc010032	311a32		1	
+TestSurrogateBehaviour	single	fromUnicode	LATIN_1	0031d801dc010032	311a32		1	
+TestSurrogateBehaviour	single	fromUnicode	ibm-1363	00a1d801dc0100a4	a2aea1e0a2b4		1	
+TestSurrogateBehaviour	single	fromUnicode	ibm-1363	00a1d801dc0100a4	a2aea1e0a2b4	0,0,1,1,3,3	1	
+TestSurrogateBehaviour	single	fromUnicode	ibm-1363	00a1d801dc0100a4	a2aea1e0a2b4		1	
+TestSurrogateBehaviour	single	fromUnicode	ibm-1363	00a1d801dc0100a4	a2aea1e0a2b4	0,0,1,1,3,3	1	
+TestSurrogateBehaviour	single	fromUnicode	iso-2022-jp	4e004e010031d801dc010032	1b2442306c437a1b2842311a32		1	
+TestSurrogateBehaviour	single	fromUnicode	iso-2022-jp	4e004e010031d801dc010032	1b2442306c437a1b2842311a32	0,0,0,0,0,1,1,2,2,2,2,3,5	1	
+TestSurrogateBehaviour	single	fromUnicode	iso-2022-cn	4e004e010031d801dc010032	1b2429410e523b36210f311a32		1	
+TestSurrogateBehaviour	single	fromUnicode	iso-2022-cn	4e004e010031d801dc010032	1b2429410e523b36210f311a32	0,0,0,0,0,0,0,1,1,2,2,3,5	1	
+TestSurrogateBehaviour	single	fromUnicode	iso-2022-kr	4e00d801dc014e010031d801dc010032	1b2429430e6c690f1a0e6f4b0f311a32		1	
+TestSurrogateBehaviour	single	fromUnicode	iso-2022-kr	4e00d801dc014e010031d801dc010032	1b2429430e6c690f1a0e6f4b0f311a32	-1,-1,-1,-1,0,0,0,1,1,3,3,3,4,4,5,7	1	
+TestSurrogateBehaviour	single	fromUnicode	HZ	4e00d801dc014e010031d801dc010032	7e7b523b7e7d1a7e7b36217e7d311a32		1	
+TestSurrogateBehaviour	single	fromUnicode	HZ	4e00d801dc014e010031d801dc010032	7e7b523b7e7d1a7e7b36217e7d311a32	0,0,0,0,1,1,1,3,3,3,3,4,4,4,5,7	1	
+TestSurrogateBehaviour	single	fromUnicode	UTF8	4e0007010031bfc1d801dc010032	e4b880dc8131ebbf81f090908132	0,0,0,1,1,2,3,3,3,4,4,4,4,6	1	
+TestSurrogateBehaviour	single	fromUnicode	UTF8	4e0007010031bfc1d801dc010032	e4b880dc8131ebbf81f090908132		1	
+TestSurrogateBehaviour	single	fromUnicode	UTF8	4e0007010031bfc1d801dc010032	e4b880dc8131ebbf81f090908132	0,0,0,1,1,2,3,3,3,4,4,4,4,6	0	
+TestSurrogateBehaviour	single	fromUnicode	UTF8	4e0007010031bfc1d801dc010032	e4b880dc8131ebbf81f090908132		0	
+TestSurrogateBehaviour	single	toUnicode	UTF8	e4b880dc8131ebbf81f090908132	4e0007010031bfc1d801dc010032		1	
+TestSurrogateBehaviour	single	toUnicode	UTF8	e4b880dc8131ebbf81f090908132	4e0007010031bfc1d801dc010032		0	
+TestSurrogateBehaviour	single	toUnicode	UTF8	e4b880dc8131ebbf81f090908132	4e0007010031bfc1d801dc010032	0,3,5,6,9,9,13	1	
+TestSurrogateBehaviour	single	toUnicode	UTF8	e4b880dc8131ebbf81f090908132	4e0007010031bfc1d801dc010032	0,3,5,6,9,9,13	0	
+TestErrorBehaviour	single	fromUnicode	ibm-920	0031d801	311a		1	
+TestErrorBehaviour	single	fromUnicode	ibm-920	0031d801	31		0	
+TestErrorBehaviour	single	fromUnicode	ibm-920	0031d8010032	311a32		1	
+TestErrorBehaviour	single	fromUnicode	LATIN_1	0031d801	311a		1	
+TestErrorBehaviour	single	fromUnicode	LATIN_1	0031d801	31		0	
+TestErrorBehaviour	single	fromUnicode	LATIN_1	0031d8010032	311a32		1	
+TestErrorBehaviour	single	fromUnicode	ibm-1363	00a1d801	a2aea1e0		1	
+TestErrorBehaviour	single	fromUnicode	ibm-1363	00a1d801	a2ae		0	ambiguous
+TestErrorBehaviour	single	fromUnicode	ibm-1363	00a1d801	a2aea1e0	0,0,1,1	1	
+TestErrorBehaviour	single	fromUnicode	ibm-1363	00a1d801	a2ae	0,0	0	ambiguous
+TestErrorBehaviour	single	fromUnicode	ibm-1363	00a1d80100a4	a2aea1e0a2b4		1	
+TestErrorBehaviour	single	fromUnicode	ibm-1363	00a1d80100a4	a2aea1e0a2b4	0,0,1,1,2,2	1	
+TestErrorBehaviour	single	fromUnicode	ibm-1363	00a1d801	a2aea1e0		1	
+TestErrorBehaviour	single	fromUnicode	ibm-1363	00a1d801	a2ae		0	ambiguous
+TestErrorBehaviour	single	fromUnicode	ibm-1363	00a1d80100a4	a2aea1e0a2b4		1	
+TestErrorBehaviour	single	fromUnicode	ibm-1363	00a1d80100a4	a2aea1e0a2b4		0	
+TestErrorBehaviour	single	fromUnicode	ibm-1363	00a1d80100a4	a2aea1e0a2b4	0,0,1,1,2,2	0	
+TestErrorBehaviour	single	fromUnicode	ibm-1363	000100a4dc01	01a2b4a1e0	0,1,1,2,2	1	
+TestErrorBehaviour	single	fromUnicode	ibm-1363	000100a4dc01	01a2b4a1e0	0,1,1,2,2	0	
+TestErrorBehaviour	single	fromUnicode	IBM-eucJP	0061ffe4dc01	618fa2c3f4fe	0,1,1,1,2,2	1	
+TestErrorBehaviour	single	fromUnicode	IBM-eucJP	0061ffe4dc01	618fa2c3f4fe	0,1,1,1,2,2	0	
+TestErrorBehaviour	single	fromUnicode	iso-2022-jp	0031d801	311a	0,1	1	
+TestErrorBehaviour	single	fromUnicode	iso-2022-jp	0031d801	31	0	0	ambiguous
+TestErrorBehaviour	single	fromUnicode	iso-2022-jp	0031d8010032	311a32	0,1,2	1	
+TestErrorBehaviour	single	fromUnicode	iso-2022-jp	0031d8010032	311a32	0,1,2	0	
+TestErrorBehaviour	single	fromUnicode	iso-2022-jp	0031d8010032	311a32	0,1,2	0	
+TestErrorBehaviour	single	fromUnicode	iso-2022-jp	00614e00dc01	611b2442306c1b28421a	0,1,1,1,1,1,2,2,2,2	1	
+TestErrorBehaviour	single	fromUnicode	iso-2022-jp	00614e00dc01	611b2442306c1b28421a	0,1,1,1,1,1,2,2,2,2	0	
+TestErrorBehaviour	single	fromUnicode	iso-2022-cn	0031d801	311a	0,1	1	
+TestErrorBehaviour	single	fromUnicode	iso-2022-cn	0031d801	31	0	0	
+TestErrorBehaviour	single	fromUnicode	iso-2022-cn	0031d8010032	311a32	0,1,2	1	
+TestErrorBehaviour	single	fromUnicode	iso-2022-cn	0031d8010032	311a32	0,1,2	0	
+TestErrorBehaviour	single	fromUnicode	iso-2022-cn	0031d8010032	311a32	0,1,2	0	
+TestErrorBehaviour	single	fromUnicode	iso-2022-cn	00510050dc01	51501a	0,1,2	1	
+TestErrorBehaviour	single	fromUnicode	iso-2022-cn	00510050dc01	51501a	0,1,2	0	
+TestErrorBehaviour	single	fromUnicode	iso-2022-cn	00614e00dc01	611b2429410e523b0f1a	0,1,1,1,1,1,1,1,2,2	1	
+TestErrorBehaviour	single	fromUnicode	iso-2022-cn	00614e00dc01	611b2429410e523b0f1a	0,1,1,1,1,1,1,1,2,2	0	
+TestErrorBehaviour	single	fromUnicode	iso-2022-kr	0031d801	1b242943311a	-1,-1,-1,-1,0,1	1	
+TestErrorBehaviour	single	fromUnicode	iso-2022-kr	0031d801	1b24294331	-1,-1,-1,-1,0	0	
+TestErrorBehaviour	single	fromUnicode	iso-2022-kr	0031d8010032	1b242943311a32	-1,-1,-1,-1,0,1,2	1	
+TestErrorBehaviour	single	fromUnicode	iso-2022-kr	0031d8010032	1b242943311a32	-1,-1,-1,-1,0,1,2	0	
+TestErrorBehaviour	single	fromUnicode	iso-2022-kr	0031d8010032	1b242943311a32	-1,-1,-1,-1,0,1,2	0	
+TestErrorBehaviour	single	fromUnicode	iso-2022-kr	00510050dc01	1b24294351501a	-1,-1,-1,-1,0,1,2	1	
+TestErrorBehaviour	single	fromUnicode	iso-2022-kr	00510050dc01	1b24294351501a	-1,-1,-1,-1,0,1,2	0	
+TestErrorBehaviour	single	fromUnicode	HZ	0031d801	7e7d311a	0,0,0,1	1	
+TestErrorBehaviour	single	fromUnicode	HZ	0031d801	7e7d31	0,0,0	0	
+TestErrorBehaviour	single	fromUnicode	HZ	0031d8010032	7e7d311a32	0,0,0,1,2	1	
+TestErrorBehaviour	single	fromUnicode	HZ	0031d8010032	7e7d311a32	0,0,0,1,2	0	
+TestErrorBehaviour	single	fromUnicode	HZ	0031d8010032	7e7d311a32	0,0,0,1,2	0	
+TestErrorBehaviour	single	fromUnicode	HZ	00510050dc01	7e7d51501a	0,0,0,1,2	1	
+TestErrorBehaviour	single	fromUnicode	HZ	00510050dc01	7e7d51501a	0,0,0,1,2	0	
+TestErrorBehaviour	single	fromUnicode	HZ	00614e00dc01	7e7d617e7b523b7e7d1a	0,0,0,1,1,1,1,2,2,2	1	
+TestErrorBehaviour	single	fromUnicode	HZ	00614e00dc01	7e7d617e7b523b7e7d1a	0,0,0,1,1,1,1,2,2,2	0	
+TestToUnicodeErrorBehaviour	single	toUnicode	ibm-1363	a2ae0304	00a1		1	ambiguous
+TestToUnicodeErrorBehaviour	single	toUnicode	ibm-1363	a2ae0304	00a1		0	ambiguous
+TestToUnicodeErrorBehaviour	single	toUnicode	ibm-1051	a2ff	00c2		1	
+TestToUnicodeErrorBehaviour	single	toUnicode	ibm-1051	a2ff	00c2		0	
+TestRegressionUTF32	single	fromUnicode	UTF-32BE	0031d8000032	000000310000fffd00000032	0,0,0,0,1,1,1,1,2,2,2,2	1	
+TestRegressionUTF32	single	fromUnicode	UTF-32BE	0031dc000032	000000310000fffd00000032	0,0,0,0,1,1,1,1,2,2,2,2	1	
+TestRegressionUTF32	single	fromUnicode	UTF-32LE	0031d8000032	31000000fdff000032000000	0,0,0,0,1,1,1,1,2,2,2,2	1	
+TestRegressionUTF32	single	fromUnicode	UTF-32LE	0031dc000032	31000000fdff000032000000	0,0,0,0,1,1,1,1,2,2,2,2	1	
+TestWithBufferSize	sizes	fromUnicode	UTF8	00310032003300004e004e8c4e09002e	31323300e4b880e4ba8ce4b8892e	0,1,2,3,4,4,4,5,5,5,6,6,6,7	?	
+TestWithBufferSize	sizes	fromUnicode	ibm-943	0061d801dc01d8010061	6125554438303125554443303125554438303161	0,1,1,1,1,1,1,1,1,1,1,1,1,3,3,3,3,3,3,4	&	
+TestWithBufferSize	sizes	toUnicode	utf8	31e4ba8ce08061	00314e8cfffdfffd0061	0,1,4,5,6	?	
+TestWithBufferSize	sizes	toUnicode	ibm-943	009faf81ad89d3	00006d63002500580038003100250058004100447b87	0,1,3,3,3,3,3,3,3,3,5	&	
+TestResetBehaviour	sizes	fromUnicode	ibm-1363	00a1d801dc0100a4	a2aea1e0a2b4		?	
+TestResetBehaviour	sizes	fromUnicode	ibm-1363	00a1d801dc0100a4	a2aea1e0a2b4	0,0,1,1,3,3	?	
+TestResetBehaviour	sizes	toUnicode	ibm-1363	a2aea2b4a1d7a1a7	00a100a400a700a8	0,2,4,6	?	
+TestResetBehaviour	sizes	fromUnicode	ibm-1363	00a1d801dc0100a4	a2aea1e0a2b4		?	
+TestResetBehaviour	sizes	fromUnicode	ibm-1363	00a1d801dc0100a4	a2aea1e0a2b4	0,0,1,1,3,3	?	
+TestResetBehaviour	sizes	toUnicode	ibm-1363	a2aea2b4a1d7a1a7	00a100a400a700a8	0,2,4,6	?	
+TestResetBehaviour	sizes	fromUnicode	iso-2022-jp	4e004e010031d801dc010032	1b2442306c437a1b2842311a32		?	
+TestResetBehaviour	sizes	fromUnicode	iso-2022-jp	4e004e010031d801dc010032	1b2442306c437a1b2842311a32	0,0,0,0,0,1,1,2,2,2,2,3,5	?	
+TestResetBehaviour	sizes	toUnicode	iso-2022-jp	1b2442306c437a1b2842311a32	4e004e010031001a0032	3,5,10,11,12	?	
+TestResetBehaviour	sizes	fromUnicode	iso-2022-cn	4e004e010031d801dc010032	1b2429410e523b36210f311a32		?	
+TestResetBehaviour	sizes	fromUnicode	iso-2022-cn	4e004e010031d801dc010032	1b2429410e523b36210f311a32	0,0,0,0,0,0,0,1,1,2,2,3,5	?	
+TestResetBehaviour	sizes	toUnicode	iso-2022-cn	1b2429410e523b36211b24294724220f1a32	4e004e010031001a0032	5,7,13,16,17	?	
+TestResetBehaviour	sizes	fromUnicode	iso-2022-kr	4e00d801dc014e010031d801dc010032	1b2429430e6c690f1a0e6f4b0f311a32		?	
+TestResetBehaviour	sizes	fromUnicode	iso-2022-kr	4e00d801dc014e010031d801dc010032	1b2429430e6c690f1a0e6f4b0f311a32	-1,-1,-1,-1,0,0,0,1,1,3,3,3,4,4,5,7	?	
+TestResetBehaviour	sizes	toUnicode	iso-2022-kr	1b2429430e6c690f410e6f4b0f314232	4e0000414e01003100420032	5,8,10,13,14,15	?	
+TestResetBehaviour	sizes	fromUnicode	HZ	4e00d801dc014e010031d801dc010032	7e7b523b7e7d1a7e7b36217e7d311a32		?	
+TestResetBehaviour	sizes	fromUnicode	HZ	4e00d801dc014e010031d801dc010032	7e7b523b7e7d1a7e7b36217e7d311a32	0,0,0,0,1,1,1,3,3,3,3,4,4,4,5,7	?	
+TestResetBehaviour	sizes	toUnicode	hz	7e7b523b7e7d357e7b36217e7d314132	4e0000354e01003100410032	2,6,9,13,14,15	?	
+TestResetBehaviour	sizes	fromUnicode	UTF8	4e0007010031bfc1d801dc010032	e4b880dc8131ebbf81f090908132	0,0,0,1,1,2,3,3,3,4,4,4,4,6	?	
+TestResetBehaviour	sizes	fromUnicode	UTF8	4e0007010031bfc1d801dc010032	e4b880dc8131ebbf81f090908132		?	
+TestResetBehaviour	sizes	fromUnicode	UTF8	4e0007010031bfc1d801dc010032	e4b880dc8131ebbf81f090908132	0,0,0,1,1,2,3,3,3,4,4,4,4,6	?	
+TestResetBehaviour	sizes	fromUnicode	UTF8	4e0007010031bfc1d801dc010032	e4b880dc8131ebbf81f090908132		?	
+TestResetBehaviour	sizes	toUnicode	UTF8	e4b880dc8131ebbf81f090908132	4e0007010031bfc1d801dc010032		?	
+TestResetBehaviour	sizes	toUnicode	UTF8	e4b880dc8131ebbf81f090908132	4e0007010031bfc1d801dc010032		?	
+TestResetBehaviour	sizes	toUnicode	UTF8	e4b880dc8131ebbf81f090908132	4e0007010031bfc1d801dc010032	0,3,5,6,9,9,13	?	
+TestResetBehaviour	sizes	toUnicode	UTF8	e4b880dc8131ebbf81f090908132	4e0007010031bfc1d801dc010032	0,3,5,6,9,9,13	?	

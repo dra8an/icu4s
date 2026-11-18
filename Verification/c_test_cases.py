@@ -129,4 +129,5 @@ def main():
                              "1" if args[6] in ("true", "TRUE", "1") else "0"]))
 
 
-main()
+if __name__ == "__main__":
+    main()

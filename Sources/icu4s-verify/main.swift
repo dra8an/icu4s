@@ -336,7 +336,8 @@ case "converter-names":
     func list(_ items: [String]) -> String { items.joined(separator: ",") }
     while let name = readLine() {
         if name.hasPrefix("*open ") {
-            print(name + "\t" + (ICUConverter(named: String(name.dropFirst(6)), names: names, tables: data.converterTables)?.name ?? "-"))
+            let opened = ICUConverter(named: String(name.dropFirst(6)), names: names, tables: data.converterTables)
+            print(name + "\t" + (opened?.name ?? "-") + (opened == nil ? "" : names.isAmbiguousToOpen(String(name.dropFirst(6))) ? "\tambiguous" : "\t"))
         } else if name == "*standards" {
             print(([name] + standards).joined(separator: "\t"))
         } else if name == "*all" {

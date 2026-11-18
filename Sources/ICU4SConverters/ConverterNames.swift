@@ -332,3 +332,41 @@ extension ICUConverter {
     ]
 }
 
+extension ICUConverterNames {
+    /// Whether ucnv_open gives U_AMBIGUOUS_ALIAS_WARNING for a name: the name is one of more than one converter, or
+    /// the converter loads a table by such a name (ISO-2022-JP loads "Shift-JIS", HZ "GBK", ...), whose warning
+    /// ICU4C passes on.
+    public func isAmbiguousToOpen(_ name: String) -> Bool {
+        var pieces = ConverterNamePieces()
+        guard let base = pieces.parse(name) else { return false }
+        if isAmbiguous(base) { return true }
+        // The converter, found as ucnv_open finds it.
+        var canonical = ICUConverter.algorithmicTypes[String(decoding: AliasTable.stripped(Array(base.utf8)), as: UTF8.self)] ?? base
+        if let found = canonicalName(of: base) {
+            canonical = found.contains(",") ? pieces.parse(found) ?? found : found
+        }
+        var loaded: [String] = []
+        switch canonical {
+        case "HZ": loaded = ["GBK"]
+        case "ISO_2022":
+            switch ISO2022Setup.kind(locale: pieces.locale, version: pieces.version) {
+            case .jp?:
+                let mask = CS.jpMasks[pieces.version]
+                loaded = ["Shift-JIS"]
+                if mask & CS.mask(CS.iso88597) != 0 { loaded.append("ISO8859_7") }
+                if mask & CS.mask(CS.jisx212) != 0 { loaded.append("jisx-212") }
+                if mask & CS.mask(CS.gb2312) != 0 { loaded.append("ibm-5478") }
+                if mask & CS.mask(CS.ksc5601) != 0 { loaded.append("ksc_5601") }
+            case .kr?: loaded = [pieces.version == 1 ? "icu-internal-25546" : "ibm-949"]
+            case .cn?: loaded = ["ibm-5478", "cns-11643-1992"] + (pieces.version >= 1 ? ["iso-ir-165"] : [])
+            case nil: break
+            }
+        case let lmbcs where lmbcs.hasPrefix("LMBCS-"):
+            loaded = ["lmb-excp", "ibm-850", "ibm-851", "windows-1255", "windows-1256", "windows-1251", "ibm-852", "windows-1254", "windows-874",
+                      "windows-932", "windows-949", "windows-950", "windows-936"]
+        default: break
+        }
+        return loaded.contains(where: isAmbiguous)
+    }
+}
+
