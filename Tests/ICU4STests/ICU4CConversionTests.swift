@@ -35,7 +35,7 @@ import ICU4STestSupport
     @Test func TestToUnicode() {
         var ran = 0, waiting = 0, wrong: [String] = []
         for one in ICU4CConversionTests.cases where one.section == "toUnicode" {
-            guard var converter = ICUConversionTestsConverter(one.converter) else {
+            guard var converter = ICUConversionTestsConverter(one.charset) else {
                 waiting += 1
                 continue
             }
@@ -62,14 +62,14 @@ import ICU4STestSupport
             }
         }
         #expect(wrong == [])
-        #expect(ran == 65 && waiting == 87)
+        #expect(ran == 66 && waiting == 86)
     }
 
     /// The cases of TestFromUnicode, with the input all at once and in pieces of 1, 3 and 7 units.
     @Test func TestFromUnicode() {
         var ran = 0, waiting = 0, wrong: [String] = []
         for one in ICU4CConversionTests.cases where one.section == "fromUnicode" {
-            guard var converter = ICUConversionTestsConverter(one.converter) else {
+            guard var converter = ICUConversionTestsConverter(one.charset) else {
                 waiting += 1
                 continue
             }
@@ -106,7 +106,7 @@ import ICU4STestSupport
             }
         }
         #expect(wrong == [])
-        #expect(ran == 57 && waiting == 61)
+        #expect(ran == 58 && waiting == 60)
     }
 
     /// A set of ICU4C's UnicodeSet patterns as these cases write them: "[a-bc]". nil: a pattern with a string in it.
@@ -160,7 +160,9 @@ import ICU4STestSupport
     }
 }
 
-/// A converter by ICU4C's canonical name: one with no data, or one with a mapping table from the full data.
+/// A converter by the name in conversion.txt ("+" before it: the case also runs with fallbacks), found as ucnv_open
+/// finds it, with the names and the tables of the full data.
 func ICUConversionTestsConverter(_ name: String) -> ICUConverter? {
-    ICUConverter.algorithmic(named: name) ?? LoadedData.full.converterTables.converter(named: name)
+    let name = name.hasPrefix("+") ? String(name.dropFirst()) : name
+    return ICUConverter(named: name, names: LoadedData.full.converterNames, tables: LoadedData.full.converterTables)
 }

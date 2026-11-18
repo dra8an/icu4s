@@ -2,6 +2,9 @@
 files that ICU4C's own makeconv made from them, byte by byte (after the data header of a .cnv file).
 
     python3 converters_icu_data.py <icu4c/source/data/mappings> <folder of ICU4C's built .cnv files> [--show n]
+    python3 converters_icu_data.py --aliases <convrtrs.txt> <ICU4C's cnvalias.icu>
+
+The second form compares the alias table of the data build (DataBuild/gencnval.py) with ICU4C's.
 """
 import collections
 import glob
@@ -11,9 +14,19 @@ import sys
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "DataBuild"))
 import makeconv  # noqa: E402
+import gencnval  # noqa: E402
+
+
+def aliases():
+    ours = gencnval.create_alias_table(sys.argv[2])
+    theirs = makeconv.icu_cnv_payload(sys.argv[3])
+    first = next((i for i in range(min(len(ours), len(theirs))) if ours[i] != theirs[i]), min(len(ours), len(theirs)))
+    print("the alias table: %d bytes, ICU4C's: %d bytes. %s" % (len(ours), len(theirs), "The same." if ours == theirs else "The first difference at byte %d." % first))
 
 
 def main():
+    if sys.argv[1] == "--aliases":
+        return aliases()
     show = int(sys.argv[sys.argv.index("--show") + 1]) if "--show" in sys.argv else 0
     results, examples, total = collections.Counter(), [], 0
     for path in sorted(glob.glob(os.path.join(sys.argv[1], "*.ucm"))):

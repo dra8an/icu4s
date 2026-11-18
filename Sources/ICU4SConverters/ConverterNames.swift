@@ -1,0 +1,309 @@
+// The names of the converters (ICU4C: common/ucnv_io.cpp). The data is ICU4C's alias table (cnvalias.icu after its
+// data header), made by DataBuild/gencnval.py from ICU4C's list of names, convrtrs.txt: the kind converters/names.
+//
+// A converter has a canonical name ("ibm-1252_P100-2000"), and aliases ("windows-1252", "cp1252"). A name is
+// compared as ICU4C compares names: in small letters, with letters and digits only, with no zeros before a number
+// ("UTF-8", "utf8" and "Utf 08" are the same). A standard (IANA, MIME, WINDOWS, JAVA, IBM, UTR22, ...) lists some
+// aliases of a converter, its preferred one first.
+
+import ICU4S
+
+extension ICUConverterNames: @unchecked @retroactive Sendable {}
+
+/// ICU4C's alias table, in place.
+struct AliasTable {
+    let raw: RawBytes
+    let converterCount: Int, tagCount: Int, aliasCount: Int
+    let converterList: Int, tagList: Int, aliasList: Int, untaggedConverters: Int, taggedAliasArray: Int, taggedAliasLists: Int
+    let taggedAliasListsSize: Int
+    let strings: Int, normalizedStrings: Int
+
+    static let ambiguousBit = 0x8000, converterIndexMask = 0xFFF, hiddenTags = 1, maxNameLength = 60
+
+    init(_ raw: RawBytes) {
+        self.raw = raw
+        let tocLength = Int(raw.u32(0))
+        func size(_ i: Int) -> Int { Int(raw.u32(4 * i)) }
+        (converterCount, tagCount, aliasCount) = (size(1), size(2), size(3))
+        var offset = 2 * (tocLength + 1)
+        converterList = offset; offset += size(1)
+        tagList = offset; offset += size(2)
+        aliasList = offset; offset += size(3)
+        untaggedConverters = offset; offset += size(4)
+        taggedAliasArray = offset; offset += size(5)
+        taggedAliasLists = offset; offset += size(6)
+        taggedAliasListsSize = size(6)
+        offset += size(7)
+        strings = offset; offset += size(8)
+        normalizedStrings = tocLength > 8 && raw.u16(2 * (taggedAliasLists + size(6))) != 0 ? offset : strings
+    }
+
+    /// A 16-bit unit of the table.
+    func unit(_ at: Int) -> Int { raw.u16(2 * at) }
+
+    func cString(_ base: Int, _ index: Int) -> [UInt8] {
+        var out: [UInt8] = []
+        var at = 2 * (base + index)
+        while raw.u8(at) != 0 {
+            out.append(UInt8(raw.u8(at)))
+            at += 1
+        }
+        return out
+    }
+    func string(_ index: Int) -> String { String(decoding: cString(strings, index), as: UTF8.self) }
+
+    /// ucnv_io_stripASCIIForCompare.
+    static func stripped(_ name: [UInt8]) -> [UInt8] {
+        var out: [UInt8] = [], afterDigit = false
+        for (i, c) in name.enumerated() {
+            switch c {
+            case 0x41...0x5A, 0x61...0x7A:
+                out.append(c | 0x20)
+                afterDigit = false
+            case 0x30:
+                if !afterDigit && i + 1 < name.count && (0x30...0x39).contains(name[i + 1]) { continue }
+                out.append(c)
+            case 0x31...0x39:
+                out.append(c)
+                afterDigit = true
+            default:
+                afterDigit = false
+            }
+        }
+        return out
+    }
+
+    static func sameNames(_ a: [UInt8], _ b: [UInt8]) -> Bool { stripped(a) == stripped(b) }
+
+    /// findConverter: the number of the converter that a name opens, and whether more converters have the name.
+    func findConverter(_ alias: [UInt8]) -> (converter: Int, ambiguous: Bool)? {
+        guard alias.count < AliasTable.maxNameLength else { return nil }
+        let key = AliasTable.stripped(alias)
+        var start = 0, limit = aliasCount, lastMid = -1
+        while true {
+            let mid = (start + limit) / 2
+            if lastMid == mid { break }
+            lastMid = mid
+            let other = cString(normalizedStrings, unit(aliasList + mid))
+            if key.lexicographicallyPrecedes(other) {
+                limit = mid
+            } else if other.lexicographicallyPrecedes(key) {
+                start = mid
+            } else {
+                let value = unit(untaggedConverters + mid)
+                return (value & AliasTable.converterIndexMask, value & AliasTable.ambiguousBit != 0)
+            }
+        }
+        return nil
+    }
+
+    /// getTagNumber.
+    func tagNumber(_ standard: String) -> Int? {
+        let wanted = Array(standard.utf8).map { $0 >= 0x41 && $0 <= 0x5A ? $0 | 0x20 : $0 }
+        for tag in 0..<tagCount where cString(strings, unit(tagList + tag)).map({ $0 >= 0x41 && $0 <= 0x5A ? $0 | 0x20 : $0 }) == wanted {
+            return tag
+        }
+        return nil
+    }
+
+    /// The offset of a list of names in taggedAliasLists (0: none).
+    func listOffset(tag: Int, converter: Int) -> Int { unit(taggedAliasArray + tag * converterCount + converter) }
+
+    /// The names of a list.
+    func names(_ listOffset: Int) -> [Int] {
+        guard listOffset != 0 else { return [] }
+        return (0..<unit(taggedAliasLists + listOffset)).map { unit(taggedAliasLists + listOffset + 1 + $0) }
+    }
+
+    func isInList(_ alias: [UInt8], _ listOffset: Int) -> Bool {
+        names(listOffset).contains { $0 != 0 && AliasTable.sameNames(alias, cString(strings, $0)) }
+    }
+
+    /// findTaggedAliasListsOffset: the list of a standard for the converter of a name; 0: none, nil: no such
+    /// converter or standard.
+    func taggedListOffset(_ alias: [UInt8], _ standard: String) -> Int? {
+        guard let tag = tagNumber(standard), tag < tagCount - AliasTable.hiddenTags, let (converter, ambiguous) = findConverter(alias),
+              converter < converterCount else { return nil }
+        let offset = listOffset(tag: tag, converter: converter)
+        if offset != 0 && unit(taggedAliasLists + offset + 1) != 0 { return offset }
+        if ambiguous {
+            // A name of more than one converter: the first list of any standard that has it, whose converter has a
+            // preferred name in the standard.
+            for index in 0..<(tagCount * converterCount) {
+                let list = unit(taggedAliasArray + index)
+                if list != 0 && isInList(alias, list) {
+                    let other = listOffset(tag: tag, converter: index % converterCount)
+                    if other != 0 && unit(taggedAliasLists + other + 1) != 0 { return other }
+                }
+            }
+        }
+        return 0
+    }
+
+    /// findTaggedConverterNum.
+    func taggedConverter(_ alias: [UInt8], _ standard: String) -> Int? {
+        guard let tag = tagNumber(standard), tag < tagCount - AliasTable.hiddenTags, let (converter, ambiguous) = findConverter(alias),
+              converter < converterCount else { return nil }
+        if isInList(alias, listOffset(tag: tag, converter: converter)) { return converter }
+        if ambiguous {
+            for other in 0..<converterCount where isInList(alias, listOffset(tag: tag, converter: other)) { return other }
+        }
+        return nil
+    }
+}
+
+extension ICUConverterNames {
+    var aliasTable: AliasTable {
+        let reader = TableReader(table: self.table, locales: self.locales, kind: 16, name: "converters/names")
+        let root = LocaleStart(table: reader, kind: "converters/names", identifier: "und").start
+        let found = reader.find(from: root, key: 0)!
+        return AliasTable(RawBytes(base: reader.largeValue(found.reference).baseAddress!))
+    }
+
+    /// The canonical name of the converter that a name opens (ucnv_io_getConverterName): "windows-1252" →
+    /// "ibm-5348_P100-1997". A name with "x-" before it is tried without it too. nil: no converter has the name.
+    public func canonicalName(of name: String) -> String? {
+        let table = aliasTable
+        for candidate in [name, name.hasPrefix("x-") ? String(name.dropFirst(2)) : nil].compactMap({ $0 }) where !candidate.isEmpty {
+            if let (converter, _) = table.findConverter(Array(candidate.utf8)), converter < table.converterCount {
+                return table.string(table.unit(table.converterList + converter))
+            }
+        }
+        return nil
+    }
+
+    /// True when the name is a name of more than one converter (ICU4C's U_AMBIGUOUS_ALIAS_WARNING); the name
+    /// opens the converter of the standard listed first in ICU4C's list.
+    public func isAmbiguous(_ name: String) -> Bool { aliasTable.findConverter(Array(name.utf8))?.ambiguous ?? false }
+
+    /// All names of the converter that a name opens, its canonical name first (ucnv_getAliases).
+    public func aliases(of name: String) -> [String] {
+        let table = aliasTable
+        guard !name.isEmpty, let (converter, _) = table.findConverter(Array(name.utf8)), converter < table.converterCount else { return [] }
+        return table.names(table.listOffset(tag: table.tagCount - 1, converter: converter)).map(table.string)
+    }
+
+    /// The standards (ucnv_getStandard): "UTR22", "IBM", "WINDOWS", "JAVA", "IANA", "MIME", ..., and last "", the
+    /// names that no standard lists.
+    public var standards: [String] {
+        let table = aliasTable
+        return (0..<(table.tagCount - AliasTable.hiddenTags)).map { table.string(table.unit(table.tagList + $0)) }
+    }
+
+    /// The preferred name in a standard of the converter that a name opens (ucnv_getStandardName):
+    /// ("ibm-5348_P100-1997", "MIME") → "windows-1252". nil: the standard has no preferred name for it.
+    public func standardName(of name: String, standard: String) -> String? {
+        let table = aliasTable
+        guard !name.isEmpty, let offset = table.taggedListOffset(Array(name.utf8), standard), offset > 0, offset < table.taggedAliasListsSize else {
+            return nil
+        }
+        let first = table.unit(table.taggedAliasLists + offset + 1)
+        return first != 0 ? table.string(first) : nil
+    }
+
+    /// The names in a standard of the converter that a name opens, the preferred one first (ucnv_openStandardNames).
+    /// nil: no such converter or standard.
+    public func standardNames(of name: String, standard: String) -> [String]? {
+        let table = aliasTable
+        guard !name.isEmpty, let offset = table.taggedListOffset(Array(name.utf8), standard), offset < table.taggedAliasListsSize else { return nil }
+        return table.names(offset).map(table.string)
+    }
+
+    /// The canonical name of the converter that has a name in a standard (ucnv_getCanonicalName):
+    /// ("windows-936", "IBM") → "ibm-1386_P100-2001", and ("windows-936", "WINDOWS") → "windows-936-2000".
+    public func canonicalName(of name: String, standard: String) -> String? {
+        let table = aliasTable
+        guard !name.isEmpty, let converter = table.taggedConverter(Array(name.utf8), standard) else { return nil }
+        return table.string(table.unit(table.converterList + converter))
+    }
+
+    /// The canonical names of all converters of ICU4C, in the order of its list (ucnv_openAllNames). Not all of them
+    /// are in this library yet.
+    public var allNames: [String] {
+        let table = aliasTable
+        return (0..<table.converterCount).map { table.string(table.unit(table.converterList + $0)) }
+    }
+}
+
+/// The parts of a name with options ("UTF-16,version=1", "SCSU,locale=ja"): ICU4C's UConverterNamePieces.
+struct ConverterNamePieces {
+    var version = 0, swapLFNL = false, locale = ""
+
+    /// parseConverterOptions: the name before the first comma (nil: 60 bytes or more), and the options after it.
+    mutating func parse(_ name: String) -> String? {
+        let bytes = Array(name.utf8)
+        var at = 0
+        while at < bytes.count && bytes[at] != 0x2C {
+            at += 1
+            if at >= AliasTable.maxNameLength { return nil }
+        }
+        let base = String(decoding: bytes[0..<at], as: UTF8.self)
+        func starts(_ text: String) -> Bool { bytes[at...].starts(with: Array(text.utf8)) }
+        while at < bytes.count {
+            if bytes[at] == 0x2C { at += 1 }
+            if starts("locale=") {
+                at += 7
+                let start = at
+                while at < bytes.count && bytes[at] != 0x2C { at += 1 }
+                if at - start >= 157 { return nil }
+                locale = String(decoding: bytes[start..<at], as: UTF8.self)
+            } else if starts("version=") {
+                at += 8
+                if at >= bytes.count {
+                    version = 0
+                    return base
+                } else if (0x30...0x39).contains(bytes[at]) {
+                    version = Int(bytes[at] - 0x30)
+                    at += 1
+                }
+            } else if starts("swaplfnl") {
+                at += 8
+                swapLFNL = true
+            } else {
+                // An option that is not known: up to the next comma.
+                while at < bytes.count {
+                    at += 1
+                    if bytes[at - 1] == 0x2C { break }
+                }
+            }
+        }
+        return base
+    }
+}
+
+extension ICUConverter {
+    /// A converter by any name of it, with options, as ICU4C's ucnv_open: "windows-1252", "Shift_JIS", "utf8",
+    /// "UnicodeBig", "UTF-16,version=1", "SCSU,locale=ja". The name is found in `names`; a converter with a mapping
+    /// table comes from `tables`. nil: no converter has the name, or this library does not have that converter yet.
+    public init?(named name: String, names: ICUConverterNames, tables: ICUConverterTables? = nil) {
+        var pieces = ConverterNamePieces()
+        guard let base = pieces.parse(name) else { return nil }
+        var canonical = base
+        if let found = names.canonicalName(of: base) {
+            canonical = found
+            // A canonical name can have options of its own ("UTF-16BE,version=1" of "UnicodeBig").
+            if found.contains(",") {
+                guard let parsed = pieces.parse(found) else { return nil }
+                canonical = parsed
+            }
+        }
+        // The names of ICU4C for the byte order of the platform (little-endian on all platforms of Apple).
+        canonical = ["UTF16_PlatformEndian": "UTF-16LE", "UTF16_OppositeEndian": "UTF-16BE", "UTF32_PlatformEndian": "UTF-32LE",
+                     "UTF32_OppositeEndian": "UTF-32BE"][canonical] ?? canonical
+        // The options that a converter knows; the others it does not see. A version that it does not have is an error.
+        var full = canonical
+        if let highest = ["UTF-16": 2, "UTF-16BE": 1, "UTF-16LE": 1, "UTF-7": 1][canonical] {
+            if pieces.version > highest { return nil }
+            if pieces.version > 0 { full += ",version=\(pieces.version)" }
+        }
+        let locale = Array(pieces.locale.utf8)
+        if canonical == "SCSU" && locale.starts(with: Array("ja".utf8)) && (locale.count == 2 || locale[2] == 0x5F) { full += ",locale=ja" }
+        if let converter = ICUConverter.algorithmic(named: full) {
+            self = converter
+        } else if let converter = tables?.converter(named: canonical, swapLFNL: pieces.swapLFNL) {
+            self = converter
+        } else {
+            return nil
+        }
+    }
+}

@@ -39,7 +39,8 @@ public let conversionErrorNames: [ICUConversionError: String] = [.illegalCharact
 /// the input of the error in hex.
 public func conversionCase(_ line: String, tables: ICUConverterTables? = nil) -> String {
     let fields = line.split(separator: "\t", omittingEmptySubsequences: false)
-    guard var converter = ICUConverter.algorithmic(named: String(fields[0])) ?? tables?.converter(named: String(fields[0])) else {
+    let name = String(fields[0]), swap = name.hasSuffix(",swaplfnl")
+    guard var converter = ICUConverter.algorithmic(named: name) ?? tables?.converter(named: swap ? String(name.dropLast(9)) : name, swapLFNL: swap) else {
         return line + "\tno converter"
     }
     let step = Int(fields[3])!

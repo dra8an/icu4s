@@ -146,7 +146,11 @@ extension ICUConverterTables: @unchecked @retroactive Sendable {}
 
 extension ICUConverterTables {
     /// A converter with a mapping table, by ICU4C's name of it ("ibm-1252_P100-2000"). nil: the data does not have it.
-    public func converter(named name: String) -> ICUConverter? {
+    public func converter(named name: String) -> ICUConverter? { converter(named: name, swapLFNL: false) }
+
+    /// With `swapLFNL`: ICU4C's option swaplfnl, for EBCDIC with LF and NL the other way round; the name of the
+    /// converter then ends with ",swaplfnl". On a table where it does not apply, the option is left out, as in ICU4C.
+    public func converter(named name: String, swapLFNL: Bool) -> ICUConverter? {
         let reader = TableReader(table: self.table, locales: self.locales, kind: 15, name: "converters")
         let root = LocaleStart(table: reader, kind: "converters", identifier: "und").start
         func data(_ name: String) -> RawBytes? {
@@ -156,7 +160,8 @@ extension ICUConverterTables {
             guard let found = reader.find(from: root, key: key) else { return nil }
             return RawBytes(base: reader.largeValue(found.reference).baseAddress!)
         }
-        guard let bytes = data(name), let table = MBCSTable(bytes, base: data) else { return nil }
+        guard let bytes = data(name), var table = MBCSTable(bytes, base: data) else { return nil }
+        if swapLFNL && table.swapLFNL() { return ICUConverter(table: table, name: name + ",swaplfnl") }
         return ICUConverter(table: table, name: name)
     }
 }

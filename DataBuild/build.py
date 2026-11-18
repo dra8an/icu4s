@@ -24,6 +24,7 @@ import cldr                 # noqa: E402
 import tables               # noqa: E402
 from kind_compact import Compact              # noqa: E402
 from kind_converters import Converters        # noqa: E402
+from kind_converter_names import ConverterNames  # noqa: E402
 from kind_currencies import Currencies        # noqa: E402
 from kind_units import Units                  # noqa: E402
 from kind_unit_conversion import UnitConversion  # noqa: E402
@@ -61,6 +62,7 @@ SYMBOLS = {
     "names/scripts": "icu4s_names_scripts_v1",
     "names/locales": "icu4s_names_locales_v1",
     "converters": "icu4s_converters_v1",
+    "converters/names": "icu4s_converters_names_v1",
 }
 # The values that app code names: (Swift type, C type, Swift name of the value, what it is, [(field, kind)]).
 # A value refers to the tables of its kinds and to the list of locales.
@@ -92,6 +94,8 @@ VALUES = [
      [("numbers", "numbers"), ("units", "units"), ("plurals", "plurals"), ("conversion", "units/conversion")]),
     ("ICUPluralRules", "icu4s_plural_rules", "table", "The plural rules: which form of a word goes with a number", [("table", "plurals")]),
     ("ICUConverterTables", "icu4s_converter_tables", "table", "The tables of the converters between Unicode and other charsets", [("table", "converters")]),
+    ("ICUConverterNames", "icu4s_converter_names", "table", "The names of the converters: aliases, and the names in standards (IANA, MIME, ...)",
+     [("table", "converters/names")]),
 ]
 
 
@@ -102,7 +106,7 @@ def pack(args):
     numbers = Numbers(args.cldr)
     kinds = [Regions(), DateNames(args.cldr), numbers, DatePatterns(), rules, ZoneNames(args.cldr, rules), Plurals(args.cldr), Compact(),
              Currencies(args.cldr, numbers), Units(args.cldr), UnitConversion(args.cldr), Languages(args.cldr), Scripts(), LocaleNames(args.cldr),
-             Converters(args.mappings)]
+             Converters(args.mappings), ConverterNames(args.mappings)]
     for locale, root in cldr.main_files(args.cldr, shipped):
         for kind in kinds:
             kind.read(locale, root)

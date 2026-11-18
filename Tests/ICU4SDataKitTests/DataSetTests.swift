@@ -20,7 +20,7 @@ func groups(_ calendars: [String]) -> [Int] {
 
     @Test func fullPack() throws {
         #expect(full.locales.count == 960)
-        #expect(full.kinds == ["names/regions", "dates/names", "numbers", "dates/patterns", "zones/rules", "zones/names", "plurals", "numbers/compact", "currencies", "units", "units/conversion", "names/languages", "names/scripts", "names/locales", "converters"])
+        #expect(full.kinds == ["names/regions", "dates/names", "numbers", "dates/patterns", "zones/rules", "zones/names", "plurals", "numbers/compact", "currencies", "units", "units/conversion", "names/languages", "names/scripts", "names/locales", "converters", "converters/names"])
         // The time zones: 639 identifiers, 359 zones with rules and 280 aliases, all in root. Their values are bytes.
         #expect(full.tables["zones/rules"]!.strings.count == 639 && full.tables["zones/rules"]!.entries.keys.sorted() == ["und"])
         #expect(full.tables["zones/rules"]!.entries["und"]!.keys.filter { $0 >> 16 == 0 }.count == 359)
@@ -212,6 +212,16 @@ let five = ["de", "en", "ja", "sv", "es-MX"]
         #expect(dates.fallbacks[japanese << 8 | 3 << 3 | 1 | Table.inherits] == gregorian << 8 | 3 << 3 | 1)
         // What belongs to no calendar stays: the rule of the day periods.
         #expect(dates.entries["ja"]?[0] != nil)
+    }
+
+    /// A cut of converters by any name of ICU4C: aliases, options, "x-"; an extension-only converter brings its base.
+    @Test func converterCutByAnyName() {
+        let aliases = full.tables["converters/names"]!.entries["und"]![0]!
+        #expect(Registry.converterName(in: aliases, "windows-1252") == "ibm-5348_P100-1997" && Registry.converterName(in: aliases, "no-such") == nil)
+        #expect(Registry.converterName(in: aliases, "ibm-1047-s390") == "ibm-1047_P100-1995,swaplfnl")
+        let table = full.tables["converters"]!.cutConverters(["windows-1252", "Shift_JIS", "x-UTF-8", "ibm-1047-s390", "ibm-939_P120-1999", "ibm-1390,swaplfnl", "no-such"], aliases: aliases)
+        let expected = ["ibm-5348_P100-1997", "ibm-943_P15A-2003", "ibm-1047_P100-1995", "ibm-939_P120-1999", "ibm-930_P120-1999", "ibm-1390_P110-2003"]
+        #expect(Set(table.entries["und"]!.keys) == Set(expected.map(Registry.converterNumber)))
     }
 
     @Test func theDigitsOfACut() {

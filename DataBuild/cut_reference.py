@@ -89,6 +89,9 @@ CUTS = [
     # Converters: some of them, none that the data has, all.
     {"converters": request(None, converters=["ibm-1252_P100-2000", "windows-936-2000", "euc-jp-2007", "no-such-converter"])},
     {"converters": request(None)},
+    {"converters/names": request(None)},
+    # Any name of ICU4C, with options; an extension-only converter brings the converter whose table it extends.
+    {"converters": request(None, converters=["windows-1252", "Shift_JIS", "x-UTF-8", "ibm-1047-s390", "ibm-939_P120-1999", "ibm-1390,swaplfnl", "no-such"])},
     # All 4 kinds, all locales, one calendar. And everything.
     dict(formatting(None, ["gregorian"]), **{"names/regions": request(None)}),
     dict(formatting(None, None), **{"names/regions": request(None)}),

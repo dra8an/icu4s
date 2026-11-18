@@ -35,7 +35,7 @@ A table (one symbol for each kind, for example icu4s_dates_names_v1):
     4       2     format version (3)
     6       2     kind code (1 = names/regions, 2 = dates/names, 3 = numbers, 4 = dates/patterns, 5 = zones/rules,
                   6 = zones/names, 7 = plurals, 8 = numbers/compact, 9 = currencies, 10 = units,
-                  11 = units/conversion, 12 = names/languages, 13 = names/scripts, 14 = names/locales, 15 = converters)
+                  11 = units/conversion, 12 = names/languages, 13 = names/scripts, 14 = names/locales, 15 = converters, 16 = converters/names)
     8       4     length of the table in bytes
     12      4     stamp of the list of locales that the table belongs to
     16      4     number of locales that have entries in this table
@@ -168,9 +168,9 @@ NO_PARENT = 0xFFFF
 
 KIND_CODES = {"names/regions": 1, "dates/names": 2, "numbers": 3, "dates/patterns": 4, "zones/rules": 5, "zones/names": 6, "plurals": 7,
               "numbers/compact": 8, "currencies": 9, "units": 10, "units/conversion": 11, "names/languages": 12, "names/scripts": 13, "names/locales": 14,
-              "converters": 15}
+              "converters": 15, "converters/names": 16}
 KIND_NAMES = {code: name for name, code in KIND_CODES.items()}
-KEY_SIZES = {"names/regions": 2, "dates/names": 4, "numbers": 4, "dates/patterns": 4, "zones/rules": 4, "zones/names": 4, "plurals": 2, "numbers/compact": 4, "currencies": 4, "units": 4, "units/conversion": 4, "names/languages": 4, "names/scripts": 4, "names/locales": 4, "converters": 4}
+KEY_SIZES = {"names/regions": 2, "dates/names": 4, "numbers": 4, "dates/patterns": 4, "zones/rules": 4, "zones/names": 4, "plurals": 2, "numbers/compact": 4, "currencies": 4, "units": 4, "units/conversion": 4, "names/languages": 4, "names/scripts": 4, "names/locales": 4, "converters": 4, "converters/names": 4}
 # The kinds that a cut can limit to some currencies.
 CURRENCY_KINDS = {"currencies"}
 # The kinds that a cut can limit to some units of measure.
@@ -258,9 +258,9 @@ def currency_name(code):
 # The kinds that a cut can limit to some time zones.
 ZONE_KINDS = {"zones/rules", "zones/names"}
 # The kinds whose values are bytes, not text.
-BINARY_KINDS = {"zones/rules", "converters"}
+BINARY_KINDS = {"zones/rules", "converters", "converters/names"}
 # The kinds whose values have a length of 32 bits (a converter can be more than 64 KB).
-LARGE_VALUE_KINDS = {"converters"}
+LARGE_VALUE_KINDS = {"converters", "converters/names"}
 # The kinds that a cut can limit to some converters.
 CONVERTER_KINDS = {"converters"}
 # The kinds whose keys start with a calendar and a set, and that have the fallbacks of root.
@@ -525,9 +525,24 @@ class Table:
                 result.entries[locale] = left
         return result
 
-    def cut_converters(self, asked):
-        """converters: the table with these converters (ICU4C's names: "ibm-1252_P100-2000")."""
-        numbers = {name_number28(name) for name in asked}
+    def cut_converters(self, asked, aliases=None):
+        """converters: the table with these converters. A name is any name of a converter that ICU4C takes
+        ("windows-1252", "ibm-1047,swaplfnl"), found in the alias table `aliases` (the value of converters/names); without
+        it, ICU4C's canonical name ("ibm-5348_P100-1997"). A converter that extends the table of another converter
+        (an extension-only table) brings that converter with it."""
+        names = set()
+        for name in asked:
+            base = name.split(",")[0]
+            canonical = find_converter_name(aliases, base) if aliases else None
+            if aliases and canonical is None and base.startswith("x-"):
+                canonical = find_converter_name(aliases, base[2:])
+            names.add(canonical.split(",")[0] if canonical else base)
+        numbers = {name_number28(name) for name in names}
+        for entries in self.entries.values():
+            for key in list(numbers):
+                base = extension_base(entries.get(key))
+                if base:
+                    numbers.add(name_number28(base))
         result = Table(self.kind)
         for locale, entries in self.entries.items():
             left = {key: value for key, value in entries.items() if key in numbers}
@@ -833,7 +848,8 @@ class DataSet:
             if request.get("currencies") is not None and kind in CURRENCY_KINDS:
                 table = table.cut_currencies(request["currencies"])
             if request.get("converters") is not None and kind in CONVERTER_KINDS:
-                table = table.cut_converters(request["converters"])
+                names = self.tables.get("converters/names")
+                table = table.cut_converters(request["converters"], names.entries.get("und", {}).get(0) if names else None)
             if request.get("units") is not None and kind in UNIT_KINDS:
                 table = table.cut_units(request["units"], conversion="units/conversion" in requests)
             if request.get("locales") is not None and kind in CURRENCY_KINDS:
@@ -934,3 +950,53 @@ class DataSet:
 def read_pack(path):
     with open(path, "rb") as file:
         return DataSet.from_bytes(file.read())
+
+
+def find_converter_name(aliases, name):
+    """The canonical name of the converter that a name opens, in ICU4C's alias table (findConverter of
+    ucnv_io.cpp), or None. The table is normalized: its names are stripped for comparison."""
+    import gencnval
+    toc = struct.unpack_from("<I", aliases, 0)[0]
+    sizes = struct.unpack_from("<%dI" % toc, aliases, 4)
+    offsets, at = [], 2 * (toc + 1)
+    for size in sizes:
+        offsets.append(at)
+        at += size
+    converters, aliases_at, untagged, strings, normalized = offsets[0], offsets[2], offsets[3], offsets[7], offsets[8]
+
+    def unit(index):
+        return struct.unpack_from("<H", aliases, 2 * index)[0]
+
+    def string(base, index):
+        start = 2 * (base + index)
+        return aliases[start:aliases.index(0, start)]
+
+    key = gencnval.strip_for_compare(name.encode("ascii", "replace"))
+    if len(name.encode("utf-8")) >= 60:
+        return None
+    start, limit, last = 0, sizes[2], -1
+    while True:
+        mid = (start + limit) // 2
+        if mid == last:
+            return None
+        last = mid
+        other = string(normalized, unit(aliases_at + mid))
+        if key < other:
+            limit = mid
+        elif key > other:
+            start = mid
+        else:
+            converter = unit(untagged + mid) & 0xFFF
+            return string(strings, unit(converters + converter)).decode("ascii") if converter < sizes[0] else None
+
+
+def extension_base(value):
+    """The name of the converter whose table an extension-only converter extends, or None."""
+    if not value or value[100] not in (4, 5):
+        return None
+    flags = struct.unpack_from("<I", value, 124)[0]
+    if flags & 0xFF != 14:
+        return None
+    header = 8 if value[100] == 4 else struct.unpack_from("<I", value, 132)[0] & 0x3F
+    start = 100 + 4 * header
+    return value[start:value.index(0, start)].decode("ascii")

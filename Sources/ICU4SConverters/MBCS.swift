@@ -5,7 +5,7 @@
 //
 // ICU4C has fast paths for single-byte tables and UTF-8-friendly tables; they give the same results as its
 // general code, which is what is ported here. Not ported: the options KEIS, JEF and JIPS (no data of ICU4C has
-// such a converter) and swaplfnl (EBCDIC with LF and NL swapped).
+// such a converter).
 
 /// A reader of little-endian numbers in place.
 struct RawBytes: @unchecked Sendable {
@@ -57,6 +57,8 @@ package struct MBCSTable: @unchecked Sendable {
     var fromUBytes: RawBytes
     let unicodeMask: Int
     let ext: RawBytes?
+    /// With the option swaplfnl: the places of the results from Unicode of LF and NL, which are swapped.
+    var swappedResults: (lf: Int, nl: Int)?
 
     /// The data of a converter; `base`: for an extension-only converter, the data of the converter that it extends.
     init?(_ data: RawBytes, base: (String) -> RawBytes?) {
@@ -136,12 +138,46 @@ package struct MBCSTable: @unchecked Sendable {
         return fromUTable.u32(4 * (i1 + Int((c >> 4) & 0x3f)))
     }
     func index2(_ stage2Entry: UInt32, _ c: UInt32) -> Int { 16 * Int(stage2Entry & 0xffff) + Int(c & 0xf) }
-    func value2(_ stage2Entry: UInt32, _ c: UInt32) -> UInt32 { UInt32(fromUBytes.u16(2 * index2(stage2Entry, c))) }
+    func value2(_ stage2Entry: UInt32, _ c: UInt32) -> UInt32 { result(index2(stage2Entry, c)) }
     func singleIndex(_ c: UInt32) -> Int {
         let i1 = fromUTable.u16(2 * Int(c >> 10))
         return fromUTable.u16(2 * (i1 + Int((c >> 4) & 0x3f))) + Int(c & 0xf)
     }
-    func singleResult(_ c: UInt32) -> UInt32 { UInt32(fromUBytes.u16(2 * singleIndex(c))) }
+    func singleResult(_ c: UInt32) -> UInt32 { result(singleIndex(c)) }
+    /// A 16-bit result from Unicode, at its place.
+    func result(_ index: Int) -> UInt32 {
+        if let swapped = swappedResults {
+            let lf: UInt32 = outputType == MBCS.output1 ? 0xF25 : 0x25, nl: UInt32 = outputType == MBCS.output1 ? 0xF15 : 0x15
+            if index == swapped.lf { return nl }
+            if index == swapped.nl { return lf }
+        }
+        return UInt32(fromUBytes.u16(2 * index))
+    }
+
+    /// The option swaplfnl (_EBCDICSwapLFNL of ICU4C): an EBCDIC table that reads 0x25 as LF and 0x15 as NL reads and
+    /// writes them the other way round. false: the option does not apply to the table, which stays as it is.
+    mutating func swapLFNL() -> Bool {
+        let lf = 0x25, nl = 0x15
+        func direct(_ c: UInt32) -> UInt32 { 0x80000000 | UInt32(MBCS.validDirect16) << 20 | c }
+        guard outputType == MBCS.output1 || outputType == MBCS.output2SISO, stateTable[lf] == direct(0x0A), stateTable[nl] == direct(0x85) else {
+            return false
+        }
+        let places: (Int, Int)
+        if outputType == MBCS.output1 {
+            guard singleResult(0x0A) == 0xF25, singleResult(0x85) == 0xF15 else { return false }
+            places = (singleIndex(0x0A), singleIndex(0x85))
+        } else {
+            let lfEntry = stage2(0x0A), nlEntry = stage2(0x85)
+            guard lfEntry & (1 << (16 + 0xA)) != 0, value2(lfEntry, 0x0A) == 0x25, nlEntry & (1 << (16 + 5)) != 0, value2(nlEntry, 0x85) == 0x15 else {
+                return false
+            }
+            places = (index2(lfEntry, 0x0A), index2(nlEntry, 0x85))
+        }
+        stateTable[lf] = direct(0x85)
+        stateTable[nl] = direct(0x0A)
+        swappedResults = places
+        return true
+    }
     func value4(_ stage2Entry: UInt32, _ c: UInt32) -> UInt32 { fromUBytes.u32(4 * index2(stage2Entry, c)) }
     func value3(_ stage2Entry: UInt32, _ c: UInt32) -> UInt32 {
         let at = 3 * index2(stage2Entry, c)

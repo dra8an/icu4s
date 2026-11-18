@@ -340,6 +340,8 @@ icu $W/icu_convert < $W/convert-cases.txt > $W/convert-icu.txt
 python3 -I -B Verification/compare_conversions.py $W/convert-swift.txt $W/convert-icu.txt | cut -c1-300
 # The converters with a mapping table: all of ICU4C's mapping files, from the full data, in the same way.
 TABLES=($(ls $ICU_DATA/mappings/*.ucm | sed 's|.*/||; s|\.ucm$||'))
+# And EBCDIC tables with ICU4C's option swaplfnl (single-byte and with SI/SO), and one where it does not apply.
+TABLES+=("ibm-1047_P100-1995,swaplfnl" "ibm-37_P100-1995,swaplfnl" "ibm-930_P120-1999,swaplfnl" "ibm-1390_P110-2003,swaplfnl" "ibm-5348_P100-1997,swaplfnl")
 echo
 echo "== converters with a mapping table: ${#TABLES[@]} converters =="
 python3 -I -B Verification/converter_cases.py "${TABLES[@]}" > $W/convert-tables-cases1.txt
@@ -351,6 +353,16 @@ icu $W/icu_convert < $W/convert-tables-cases.txt > $W/convert-tables-icu.txt
 python3 -I -B Verification/compare_conversions.py $W/convert-tables-swift.txt $W/convert-tables-icu.txt --show 10 | cut -c1-300
 # The tables of the converters with a mapping table, made by the data build from ICU4C's mapping files, with the
 # .cnv files that ICU4C's own makeconv made from them, byte by byte.
+echo
+echo "== the names of the converters: canonical names, aliases, the names in each standard, ucnv_open with options =="
+oracle icu_converter_names.cpp "$ICUUC"
+python3 -I -B Verification/converter_names_cases.py $ICU_DATA/mappings/convrtrs.txt > $W/converter-names-cases.txt
+$VERIFY converter-names < $W/converter-names-cases.txt > $W/converter-names-swift.txt
+icu $W/icu_converter_names < $W/converter-names-cases.txt > $W/converter-names-icu.txt
+python3 -I -B Verification/compare_converter_names.py $W/converter-names-swift.txt $W/converter-names-icu.txt | cut -c1-300
+echo
+echo "== the alias table, with ICU4C's cnvalias.icu =="
+python3 -I -B Verification/converters_icu_data.py --aliases $ICU_DATA/mappings/convrtrs.txt ${ICU_CNV:-experiments/02-icu4c-manifest/work/build-full/data/out/build/icudt80l}/cnvalias.icu
 echo
 echo "== the tables of the converters with a mapping table, with ICU4C's .cnv files =="
 python3 -I -B Verification/converters_icu_data.py $ICU_DATA/mappings ${ICU_CNV:-experiments/02-icu4c-manifest/work/build-full/data/out/build/icudt80l} --show 10

@@ -171,9 +171,24 @@ public struct Table: Equatable, Sendable {
         return result
     }
 
-    /// converters: the table with these converters (ICU4C's names: "ibm-1252_P100-2000").
-    public func cutConverters(_ asked: [String]) -> Table {
-        let numbers = Set(asked.map(Registry.converterNumber))
+    /// converters: the table with these converters. A name is any name of a converter that ICU4C takes
+    /// ("windows-1252", "ibm-1047,swaplfnl"), found in the alias table `aliases` (the value of converters/names); without
+    /// it, ICU4C's canonical name ("ibm-5348_P100-1997"). A converter that extends the table of another converter (an
+    /// extension-only table) brings that converter with it. The same as cut_converters of DataBuild/tables.py.
+    public func cutConverters(_ asked: [String], aliases: [UInt8]? = nil) -> Table {
+        var names = Set<String>()
+        for name in asked {
+            let base = String(name.split(separator: ",", maxSplits: 1, omittingEmptySubsequences: false)[0])
+            var canonical = aliases.flatMap { Registry.converterName(in: $0, base) }
+            if let aliases, canonical == nil, base.hasPrefix("x-") { canonical = Registry.converterName(in: aliases, String(base.dropFirst(2))) }
+            names.insert(canonical.map { String($0.split(separator: ",", maxSplits: 1, omittingEmptySubsequences: false)[0]) } ?? base)
+        }
+        var numbers = Set(names.map(Registry.converterNumber))
+        for own in entries.values {
+            for number in numbers {
+                if let base = Registry.extensionBase(own[number]) { numbers.insert(Registry.converterNumber(base)) }
+            }
+        }
         var result = Table(kind: kind)
         for (locale, own) in entries {
             let left = own.filter { numbers.contains($0.key) }
@@ -579,7 +594,9 @@ public struct DataSet: Sendable {
                 table = table.cutZones(zones)
             }
             if let currencies = request.currencies, Registry.currencyKinds.contains(kind) { table = table.cutCurrencies(currencies) }
-            if let converters = request.converters, Registry.converterKinds.contains(kind) { table = table.cutConverters(converters) }
+            if let converters = request.converters, Registry.converterKinds.contains(kind) {
+                table = table.cutConverters(converters, aliases: tables["converters/names"]?.entries["und"]?[0])
+            }
             if let units = request.units, Registry.unitKinds.contains(kind) { table = table.cutUnits(units, conversion: requests["units/conversion"] != nil) }
             if let asked = request.locales, Registry.currencyKinds.contains(kind) {
                 // The currency of a region ships for the regions of the locales that are asked for.

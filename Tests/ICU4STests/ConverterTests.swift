@@ -86,7 +86,7 @@ import ICU4STestSupport
         #expect(different == [] && same == 7_916)
     }
 
-    /// ICU4C 80: each 2003rd of 6,404,304 conversions with the 190 converters that have a mapping table.
+    /// ICU4C 80: each 2003rd of 6,581,658 conversions with the 190 converters that have a mapping table, and 5 with swaplfnl.
     @Test func tablesAgainstICU4C() {
         let tables = LoadedData.full.converterTables
         var same = 0, different: [String] = []
@@ -95,7 +95,7 @@ import ICU4STestSupport
             let ours = conversionCase(fields[0..<5].joined(separator: "\t"), tables: tables)
             if ours == line { same += 1 } else if different.count < 5 { different.append("\(line): \(ours)") }
         }
-        #expect(different == [] && same == 3_198)
+        #expect(different == [] && same == 3_286)
     }
 
     @Test func tableConvertersByName() throws {
@@ -107,6 +107,27 @@ import ICU4STestSupport
         let euc = try #require(tables.converter(named: "ibm-33722_P12A_P12A-2009_U2"))
         #expect(try euc.encode("日本") == [0xC6, 0xFC, 0xCB, 0xDC] && (try euc.decode([0xC6, 0xFC, 0xCB, 0xDC])) == "日本")
         let ebcdic = try #require(tables.converter(named: "ibm-1047_P100-1995"))
-        #expect(try ebcdic.encode("A1") == [0xC1, 0xF1])
+        #expect(try ebcdic.encode("A1\n") == [0xC1, 0xF1, 0x25])
+        // ICU4C's option swaplfnl: LF is 0x15, NL 0x25. It does not apply to a table that is not EBCDIC.
+        let swapped = try #require(tables.converter(named: "ibm-1047_P100-1995", swapLFNL: true))
+        #expect(swapped.name == "ibm-1047_P100-1995,swaplfnl")
+        #expect(try swapped.encode("\n\u{85}") == [0x15, 0x25])
+        #expect(try swapped.decode([0x15, 0x25]) == "\n\u{85}")
+        #expect(tables.converter(named: "ibm-5348_P100-1997", swapLFNL: true)?.name == "ibm-5348_P100-1997")
+    }
+
+    @Test func convertersByAnyName() {
+        let names = LoadedData.full.converterNames, tables = LoadedData.full.converterTables
+        #expect(names.canonicalName(of: "windows-1252") == "ibm-5348_P100-1997" && names.canonicalName(of: "x-UTF_8") == "UTF-8")
+        #expect(names.standardName(of: "ibm-5348_P100-1997", standard: "IANA") == "windows-1252" && names.standardName(of: "windows-1252", standard: "MIME") == nil)
+        // A name of 2 converters: it opens the one of the standard listed first (WINDOWS before the names of no standard).
+        #expect(names.isAmbiguous("windows-936") && names.canonicalName(of: "windows-936") == "windows-936-2000")
+        #expect(names.canonicalName(of: "windows-936", standard: "WINDOWS") == "windows-936-2000" && names.canonicalName(of: "windows-936", standard: "") == "ibm-1386_P100-2001")
+        #expect(names.aliases(of: "latin1").first == "ISO-8859-1" && names.standards.first == "UTR22" && names.standards.last == "")
+        #expect(ICUConverter(named: "Shift_JIS", names: names, tables: tables)?.name == "ibm-943_P15A-2003")
+        #expect(ICUConverter(named: "UnicodeBig", names: names)?.name == "UTF-16BE,version=1")
+        #expect(ICUConverter(named: "utf-16,version=3", names: names) == nil && ICUConverter(named: "ibm-1047-s390", names: names, tables: tables)?.name == "ibm-1047_P100-1995,swaplfnl")
+        // A name of ICU4C whose converter this library does not have yet.
+        #expect(names.canonicalName(of: "ISO-2022-JP") == "ISO_2022,locale=ja,version=0" && ICUConverter(named: "ISO-2022-JP", names: names, tables: tables) == nil)
     }
 }

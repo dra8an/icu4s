@@ -1344,7 +1344,7 @@
   }
  },
  {
-  "crc": 4091383323,
+  "crc": 439391473,
   "helpers": 0,
   "list": 9628,
   "locales": 960,
@@ -1364,7 +1364,7 @@
    }
   },
   "tables": {
-   "converters": 106644
+   "converters": 223216
   }
  },
  {
@@ -1384,6 +1384,52 @@
   },
   "tables": {
    "converters": 5123984
+  }
+ },
+ {
+  "crc": 3442050140,
+  "helpers": 0,
+  "list": 9628,
+  "locales": 960,
+  "requests": {
+   "converters/names": {
+    "calendars": null,
+    "converters": null,
+    "currencies": null,
+    "locales": null,
+    "units": null,
+    "zones": null
+   }
+  },
+  "tables": {
+   "converters/names": 64058
+  }
+ },
+ {
+  "crc": 3677760063,
+  "helpers": 0,
+  "list": 9628,
+  "locales": 960,
+  "requests": {
+   "converters": {
+    "calendars": null,
+    "converters": [
+     "windows-1252",
+     "Shift_JIS",
+     "x-UTF-8",
+     "ibm-1047-s390",
+     "ibm-939_P120-1999",
+     "ibm-1390,swaplfnl",
+     "no-such"
+    ],
+    "currencies": null,
+    "locales": null,
+    "units": null,
+    "zones": null
+   }
+  },
+  "tables": {
+   "converters": 368950
   }
  },
  {

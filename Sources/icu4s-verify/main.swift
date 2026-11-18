@@ -204,6 +204,28 @@ case "units":
         }
         print(out, terminator: "")
     }
+case "converter-names":
+    // icu4s-verify converter-names   standard input: one name on each line; the output as Verification/oracle/icu_converter_names.cpp.
+    let names = data.converterNames
+    let standards = names.standards
+    func list(_ items: [String]) -> String { items.joined(separator: ",") }
+    while let name = readLine() {
+        if name.hasPrefix("*open ") {
+            print(name + "\t" + (ICUConverter(named: String(name.dropFirst(6)), names: names, tables: data.converterTables)?.name ?? "-"))
+        } else if name == "*standards" {
+            print(([name] + standards).joined(separator: "\t"))
+        } else if name == "*all" {
+            print(name + "\t" + list(names.allNames))
+        } else {
+            var out = name + "\t" + (names.canonicalName(of: name) ?? "-") + (names.isAmbiguous(name) ? "\t1\t" : "\t0\t") + list(names.aliases(of: name))
+            for standard in standards {
+                out += "\t" + (names.standardName(of: name, standard: standard) ?? "-") + "|" + (names.standardNames(of: name, standard: standard).map(list) ?? "-")
+                out += "|" + (names.canonicalName(of: name, standard: standard) ?? "-")
+            }
+            print(out)
+        }
+    }
+
 case "convert":
     // icu4s-verify convert          standard input: one case on each line, with tabs between its parts:
     //   the converter, "to" or "from" (Unicode), the callback, the size of the pieces (0: all at once), the input in hex

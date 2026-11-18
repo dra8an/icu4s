@@ -9,9 +9,9 @@ public enum Registry {
     /// The functions of the calendars. They are code of the library, not data: the tool passes over them.
     public static let calendarFunctionPrefix = "icu4s_fields_"
 
-    public static let kindCodes: [String: Int] = ["names/regions": 1, "dates/names": 2, "numbers": 3, "dates/patterns": 4, "zones/rules": 5, "zones/names": 6, "plurals": 7, "numbers/compact": 8, "currencies": 9, "units": 10, "units/conversion": 11, "names/languages": 12, "names/scripts": 13, "names/locales": 14, "converters": 15]
+    public static let kindCodes: [String: Int] = ["names/regions": 1, "dates/names": 2, "numbers": 3, "dates/patterns": 4, "zones/rules": 5, "zones/names": 6, "plurals": 7, "numbers/compact": 8, "currencies": 9, "units": 10, "units/conversion": 11, "names/languages": 12, "names/scripts": 13, "names/locales": 14, "converters": 15, "converters/names": 16]
     public static let kindNames: [Int: String] = Dictionary(uniqueKeysWithValues: kindCodes.map { ($1, $0) })
-    public static let keySizes: [String: Int] = ["names/regions": 2, "dates/names": 4, "numbers": 4, "dates/patterns": 4, "zones/rules": 4, "zones/names": 4, "plurals": 2, "numbers/compact": 4, "currencies": 4, "units": 4, "units/conversion": 4, "names/languages": 4, "names/scripts": 4, "names/locales": 4, "converters": 4]
+    public static let keySizes: [String: Int] = ["names/regions": 2, "dates/names": 4, "numbers": 4, "dates/patterns": 4, "zones/rules": 4, "zones/names": 4, "plurals": 2, "numbers/compact": 4, "currencies": 4, "units": 4, "units/conversion": 4, "names/languages": 4, "names/scripts": 4, "names/locales": 4, "converters": 4, "converters/names": 4]
     public static let kindSymbols: [String: String] = [
         "names/regions": "icu4s_names_regions_v1",
         "dates/names": "icu4s_dates_names_v1",
@@ -28,11 +28,62 @@ public enum Registry {
         "names/scripts": "icu4s_names_scripts_v1",
         "names/locales": "icu4s_names_locales_v1",
         "converters": "icu4s_converters_v1",
+        "converters/names": "icu4s_converters_names_v1",
     ]
     /// The kinds that a cut can limit to some converters.
     public static let converterKinds: Set<String> = ["converters"]
     /// The kinds whose values have a length of 32 bits, not 16 (a converter can be more than 64 KB).
-    public static let largeValueKinds: Set<String> = ["converters"]
+    public static let largeValueKinds: Set<String> = ["converters", "converters/names"]
+
+    /// The canonical name of the converter that a name opens, in ICU4C's alias table (findConverter of ucnv_io.cpp; the
+    /// same as find_converter_name of DataBuild/tables.py). The table is normalized: its names are stripped for comparison.
+    public static func converterName(in aliases: [UInt8], _ name: String) -> String? {
+        func u32(_ at: Int) -> Int { Int(aliases[at]) | Int(aliases[at + 1]) << 8 | Int(aliases[at + 2]) << 16 | Int(aliases[at + 3]) << 24 }
+        func unit(_ index: Int) -> Int { Int(aliases[2 * index]) | Int(aliases[2 * index + 1]) << 8 }
+        func string(_ base: Int, _ index: Int) -> [UInt8] { Array(aliases[(2 * (base + index))...].prefix { $0 != 0 }) }
+        let toc = u32(0)
+        var offsets: [Int] = [], at = 2 * (toc + 1)
+        for section in 1...toc {
+            offsets.append(at)
+            at += u32(4 * section)
+        }
+        guard name.utf8.count < 60 else { return nil }
+        // ucnv_io_stripASCIIForCompare.
+        let bytes = Array(name.utf8)
+        var key: [UInt8] = [], afterDigit = false
+        for (i, c) in bytes.enumerated() {
+            switch c {
+            case 0x41...0x5A, 0x61...0x7A: key.append(c | 0x20); afterDigit = false
+            case 0x30:
+                if !afterDigit && i + 1 < bytes.count && (0x30...0x39).contains(bytes[i + 1]) { continue }
+                key.append(c)
+            case 0x31...0x39: key.append(c); afterDigit = true
+            default: afterDigit = false
+            }
+        }
+        var start = 0, limit = u32(12), last = -1
+        while true {
+            let mid = (start + limit) / 2
+            if mid == last { return nil }
+            last = mid
+            let other = string(offsets[8], unit(offsets[2] + mid))
+            if key.lexicographicallyPrecedes(other) {
+                limit = mid
+            } else if other.lexicographicallyPrecedes(key) {
+                start = mid
+            } else {
+                let converter = unit(offsets[3] + mid) & 0xFFF
+                return converter < u32(4) ? String(decoding: string(offsets[7], unit(offsets[0] + converter)), as: UTF8.self) : nil
+            }
+        }
+    }
+
+    /// The name of the converter whose table an extension-only converter extends, or nil.
+    public static func extensionBase(_ value: [UInt8]?) -> String? {
+        guard let value, value.count > 136, value[100] == 4 || value[100] == 5, value[124] == 14 else { return nil }
+        let header = value[100] == 4 ? 8 : Int(value[132] & 0x3F)
+        return String(decoding: value[(100 + 4 * header)...].prefix { $0 != 0 }, as: UTF8.self)
+    }
 
     /// The number of a converter in a key, from ICU4C's name of it ("ibm-1252_P100-2000"): 28 bits.
     /// (FNV-1a over the bytes, folded. The same as name_number28 of DataBuild/tables.py.)
@@ -153,5 +204,6 @@ public enum Registry {
         "break/rules": (true, []),
         "break/dictionaries": (false, ["script"]),
         "converters": (false, ["encoding"]),
+        "converters/names": (false, []),
     ]
 }

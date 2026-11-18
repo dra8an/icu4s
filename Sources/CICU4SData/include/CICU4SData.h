@@ -27,6 +27,7 @@ extern const uint8_t icu4s_names_languages_v1[];   // names/languages
 extern const uint8_t icu4s_names_scripts_v1[];   // names/scripts
 extern const uint8_t icu4s_names_locales_v1[];   // names/locales
 extern const uint8_t icu4s_converters_v1[];   // converters
+extern const uint8_t icu4s_converters_names_v1[];   // converters/names
 
 // The display names of regions: names/regions.
 typedef struct ICU4S_NAME("ICUDisplayNames") icu4s_display_names { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_display_names;
@@ -95,6 +96,10 @@ static inline icu4s_plural_rules icu4s_plural_rules_table(void) ICU4S_NAME("gett
 // The tables of the converters between Unicode and other charsets: converters.
 typedef struct ICU4S_NAME("ICUConverterTables") icu4s_converter_tables { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_converter_tables;
 static inline icu4s_converter_tables icu4s_converter_tables_table(void) ICU4S_NAME("getter:ICUConverterTables.table()") { icu4s_converter_tables value = { icu4s_converters_v1, icu4s_locales_v1 }; return value; }
+
+// The names of the converters: aliases, and the names in standards (IANA, MIME, ...): converters/names.
+typedef struct ICU4S_NAME("ICUConverterNames") icu4s_converter_names { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_converter_names;
+static inline icu4s_converter_names icu4s_converter_names_table(void) ICU4S_NAME("getter:ICUConverterNames.table()") { icu4s_converter_names value = { icu4s_converters_names_v1, icu4s_locales_v1 }; return value; }
 
 // The calendars: the values of the key "calendar".
 // A value refers to 2 symbols: the anchor of the calendar in the data, and the function of the library
