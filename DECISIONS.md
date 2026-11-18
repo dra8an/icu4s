@@ -206,3 +206,9 @@ Each entry: the date, the decision, the reason, and how to change it. The user w
     - "UTF-16" and "UTF-32" write the byte order of the machine, as in ICU4C (little endian on all of Apple's machines).
     - The converters with no data are in the product itself; an app that uses only UTF-8 still links the others (the object file of the product is 62 KB of code and constants for all 17). *To check with you:* whether each family should be a product of its own, as for calendars.
 
+55. **The data of the table converters: ICU4C's own format, made by a port of ICU4C's `makeconv` in the data build.** The source is ICU4C's mapping files (`data/mappings/*.ucm`, 190 files). CLDR has no charset data, so this is the one kind whose source is not CLDR. I ported `makeconv` to Python (`DataBuild/makeconv.py`) so that the bytes of each converter are the same as ICU4C's `.cnv` file, and a script compares them byte by byte. The reasons:
+    - ICU4C's format is compact (a state table, 16-bit code units, a 3-stage trie with roundtrip flags); a format of my own would have to be as small to keep the size promise, and proving that it behaves the same would be harder than proving that the bytes are the same.
+    - The converter code in the library can then be a port of ICU4C's `ucnvmbcs.cpp`, which reads exactly this data, with no translation in between.
+    - The data build does not need ICU4C's tools; it needs only ICU4C's mapping files, as an input like CLDR.
+    - Size: 5.1 MB for all 190 converters; most single-byte ones are 2-3 KB, the large CJK ones 100-550 KB. An app ships only the converters it names, as for every other kind.
+
