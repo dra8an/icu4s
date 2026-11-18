@@ -135,3 +135,25 @@ extension ICUConverter {
     }
 }
 
+extension ICUConverter {
+    /// ucnv_detectUnicodeSignature: the name of the Unicode form whose byte order mark (signature) starts the bytes,
+    /// and the length of the mark; nil for none. As in ICU4C, "UTF-EBCDIC" is a name with no converter.
+    public static func detectUnicodeSignature(_ bytes: [UInt8]) -> (name: String, length: Int)? {
+        var start: [UInt8] = [0xA5, 0xA5, 0xA5, 0xA5, 0xA5]
+        for i in 0..<min(bytes.count, 5) { start[i] = bytes[i] }
+        switch (start[0], start[1], start[2], start[3], start[4]) {
+        case (0xFE, 0xFF, _, _, _): return ("UTF-16BE", 2)
+        case (0xFF, 0xFE, 0x00, 0x00, _): return ("UTF-32LE", 4)
+        case (0xFF, 0xFE, _, _, _): return ("UTF-16LE", 2)
+        case (0xEF, 0xBB, 0xBF, _, _): return ("UTF-8", 3)
+        case (0x00, 0x00, 0xFE, 0xFF, _): return ("UTF-32BE", 4)
+        case (0x0E, 0xFE, 0xFF, _, _): return ("SCSU", 3)
+        case (0xFB, 0xEE, 0x28, _, _): return ("BOCU-1", 3)
+        case (0x2B, 0x2F, 0x76, 0x38, 0x2D): return ("UTF-7", 5)
+        case (0x2B, 0x2F, 0x76, 0x38, _), (0x2B, 0x2F, 0x76, 0x39, _), (0x2B, 0x2F, 0x76, 0x2B, _), (0x2B, 0x2F, 0x76, 0x2F, _): return ("UTF-7", 4)
+        case (0xDD, 0x73, 0x66, 0x73, _): return ("UTF-EBCDIC", 4)
+        default: return nil
+        }
+    }
+}
+

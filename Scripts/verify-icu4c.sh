@@ -386,6 +386,13 @@ $VERIFY next-uchar < $W/next-uchar-cases.txt > $W/next-uchar-swift.txt
 icu $W/icu_next_uchar < $W/next-uchar-cases.txt > $W/next-uchar-icu.txt
 python3 -I -B Verification/compare_lines.py $W/next-uchar-swift.txt $W/next-uchar-icu.txt | cut -c1-300
 echo
+echo "== ucnv_convert: from one charset to another =="
+oracle icu_convert_between.cpp "$ICUUC"
+python3 -I -B Verification/convert_between_cases.py $W/next-uchar-cases.txt > $W/convert-between-cases.txt
+$VERIFY convert-between < $W/convert-between-cases.txt > $W/convert-between-swift.txt
+icu $W/icu_convert_between < $W/convert-between-cases.txt > $W/convert-between-icu.txt
+python3 -I -B Verification/compare_lines.py $W/convert-between-swift.txt $W/convert-between-icu.txt | cut -c1-300
+echo
 echo "== what each converter is: type, sizes, CCSID, platform, fixed width, ambiguity, substitution bytes, starters =="
 oracle icu_converter_info.cpp "$ICUUC"
 cut -f1 $W/unicode-set-cases.txt | sort -u > $W/converter-info-cases.txt

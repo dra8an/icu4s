@@ -204,6 +204,30 @@ case "units":
         }
         print(out, terminator: "")
     }
+case "convert-between":
+    // icu4s-verify convert-between   standard input: a target converter, a source converter, bytes in hex; the
+    // output as Verification/oracle/icu_convert_between.cpp.
+    let names = data.converterNames, tables = data.converterTables
+    let errors: [ICUConversionError: String] = [.illegalCharacter: "U_ILLEGAL_CHAR_FOUND", .invalidCharacter: "U_INVALID_CHAR_FOUND",
+                                                .truncatedCharacter: "U_TRUNCATED_CHAR_FOUND", .illegalEscapeSequence: "U_ILLEGAL_ESCAPE_SEQUENCE",
+                                                .unsupportedEscapeSequence: "U_UNSUPPORTED_ESCAPE_SEQUENCE"]
+    while let line = readLine() {
+        let parts = line.split(separator: "\t", omittingEmptySubsequences: false)
+        guard let to = ICUConverter(named: String(parts[0]), names: names, tables: tables),
+              let from = ICUConverter(named: String(parts[1]), names: names, tables: tables) else {
+            print(line + "\t\t-")
+            continue
+        }
+        let hex = Array(parts[2].utf8)
+        let bytes = stride(from: 0, to: hex.count, by: 2).map { UInt8(String(decoding: hex[$0..<$0 + 2], as: UTF8.self), radix: 16)! }
+        do {
+            let out = try to.convert(bytes, from: from)
+            print(line + "\t" + out.map { ($0 < 16 ? "0" : "") + String($0, radix: 16) }.joined() + "\t")
+        } catch {
+            print(line + "\t\t" + errors[error]!)
+        }
+    }
+
 case "converter-info":
     // icu4s-verify converter-info   standard input: one converter name on each line; the output as
     // Verification/oracle/icu_converter_info.cpp.

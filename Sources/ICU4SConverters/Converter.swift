@@ -168,6 +168,12 @@ public struct ICUConverter: Sendable {
         return out.bytes
     }
 
+    /// ucnv_convert: bytes in the charset of `source` as bytes in this charset, through UTF-16, with the callbacks of
+    /// both converters. An error of either one stops it.
+    public func convert(_ bytes: [UInt8], from source: ICUConverter) throws(ICUConversionError) -> [UInt8] {
+        try encodeUnits(try source.decodeUnits(bytes))
+    }
+
     /// The UTF-16 code units of bytes in the charset (ucnv_toUChars), which may hold a surrogate alone.
     public func decodeUnits(_ bytes: [UInt8]) throws(ICUConversionError) -> [UInt16] {
         var conversion = toUnicode(), out = UnicodeOutput()
