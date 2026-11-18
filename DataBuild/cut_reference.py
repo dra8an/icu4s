@@ -94,6 +94,9 @@ CUTS = [
     {"converters": request(None, converters=["windows-1252", "Shift_JIS", "x-UTF-8", "ibm-1047-s390", "ibm-939_P120-1999", "ibm-1390,swaplfnl", "no-such"])},
     # Converters with states bring the tables that they read.
     {"converters": request(None, converters=["ISO-2022-JP-2", "ISO_2022,locale=zh,version=1", "csISO2022KR", "HZ-GB-2312", "LMBCS-1", "COMPOUND_TEXT"])},
+    # Date intervals: one locale and calendar; some locales with calendars that fall back to others.
+    {"dates/intervals": request(["de"], calendars=["gregorian"])},
+    {"dates/intervals": request(["ja", "th", "ar-EG"], calendars=["japanese", "buddhist", "islamic-umalqura"])},
     # Relative dates: one locale, some locales with their parents.
     {"dates/relative": request(["de"])},
     {"dates/relative": request(["en-GB", "pt-AO", "sr-Latn-BA"]), "plurals": request(["en-GB", "pt-AO", "sr-Latn-BA"])},

@@ -29,6 +29,7 @@ extern const uint8_t icu4s_names_locales_v1[];   // names/locales
 extern const uint8_t icu4s_converters_v1[];   // converters
 extern const uint8_t icu4s_converters_names_v1[];   // converters/names
 extern const uint8_t icu4s_dates_relative_v1[];   // dates/relative
+extern const uint8_t icu4s_dates_intervals_v1[];   // dates/intervals
 
 // The display names of regions: names/regions.
 typedef struct ICU4S_NAME("ICUDisplayNames") icu4s_display_names { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_display_names;
@@ -109,6 +110,10 @@ static inline icu4s_relative_date_format icu4s_relative_date_format_tables(void)
 // Date formatting with relative days (today, yesterday, 10:30): dates/names, dates/patterns, numbers, dates/relative.
 typedef struct ICU4S_NAME("ICURelativeDateStyleFormat") icu4s_relative_date_style_format { const uint8_t * _Nonnull names; const uint8_t * _Nonnull patterns; const uint8_t * _Nonnull numbers; const uint8_t * _Nonnull relative; const uint8_t * _Nonnull locales; } icu4s_relative_date_style_format;
 static inline icu4s_relative_date_style_format icu4s_relative_date_style_format_tables(void) ICU4S_NAME("getter:ICURelativeDateStyleFormat.tables()") { icu4s_relative_date_style_format value = { icu4s_dates_names_v1, icu4s_dates_patterns_v1, icu4s_numbers_v1, icu4s_dates_relative_v1, icu4s_locales_v1 }; return value; }
+
+// Date intervals (Jan 10 – 20, 2007): dates/names, dates/patterns, numbers, dates/intervals.
+typedef struct ICU4S_NAME("ICUDateIntervalFormat") icu4s_date_interval_format { const uint8_t * _Nonnull names; const uint8_t * _Nonnull patterns; const uint8_t * _Nonnull numbers; const uint8_t * _Nonnull intervals; const uint8_t * _Nonnull locales; } icu4s_date_interval_format;
+static inline icu4s_date_interval_format icu4s_date_interval_format_tables(void) ICU4S_NAME("getter:ICUDateIntervalFormat.tables()") { icu4s_date_interval_format value = { icu4s_dates_names_v1, icu4s_dates_patterns_v1, icu4s_numbers_v1, icu4s_dates_intervals_v1, icu4s_locales_v1 }; return value; }
 
 // The calendars: the values of the key "calendar".
 // A value refers to 2 symbols: the anchor of the calendar in the data, and the function of the library

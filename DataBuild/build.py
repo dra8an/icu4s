@@ -35,6 +35,7 @@ from kind_numbers import Numbers              # noqa: E402
 from kind_plurals import Plurals              # noqa: E402
 from kind_regions import Regions              # noqa: E402
 from kind_relative_dates import RelativeDates  # noqa: E402
+from kind_date_intervals import DateIntervals  # noqa: E402
 from kind_zone_names import ZoneNames         # noqa: E402
 from kind_zone_rules import ZoneRules         # noqa: E402
 
@@ -65,6 +66,7 @@ SYMBOLS = {
     "converters": "icu4s_converters_v1",
     "converters/names": "icu4s_converters_names_v1",
     "dates/relative": "icu4s_dates_relative_v1",
+    "dates/intervals": "icu4s_dates_intervals_v1",
 }
 # The values that app code names: (Swift type, C type, Swift name of the value, what it is, [(field, kind)]).
 # A value refers to the tables of its kinds and to the list of locales.
@@ -102,6 +104,8 @@ VALUES = [
      [("relative", "dates/relative"), ("numbers", "numbers"), ("plurals", "plurals")]),
     ("ICURelativeDateStyleFormat", "icu4s_relative_date_style_format", "tables", "Date formatting with relative days (today, yesterday, 10:30)",
      [("names", "dates/names"), ("patterns", "dates/patterns"), ("numbers", "numbers"), ("relative", "dates/relative")]),
+    ("ICUDateIntervalFormat", "icu4s_date_interval_format", "tables", "Date intervals (Jan 10 – 20, 2007)",
+     [("names", "dates/names"), ("patterns", "dates/patterns"), ("numbers", "numbers"), ("intervals", "dates/intervals")]),
 ]
 
 
@@ -112,13 +116,13 @@ def pack(args):
     numbers = Numbers(args.cldr)
     kinds = [Regions(), DateNames(args.cldr), numbers, DatePatterns(), rules, ZoneNames(args.cldr, rules), Plurals(args.cldr), Compact(),
              Currencies(args.cldr, numbers), Units(args.cldr), UnitConversion(args.cldr), Languages(args.cldr), Scripts(), LocaleNames(args.cldr),
-             Converters(args.mappings), ConverterNames(args.mappings), RelativeDates(args.cldr)]
+             Converters(args.mappings), ConverterNames(args.mappings), RelativeDates(args.cldr), DateIntervals()]
     for locale, root in cldr.main_files(args.cldr, shipped):
         for kind in kinds:
             kind.read(locale, root)
     finished = {kind.kind: kind.finish(locales) for kind in kinds}
     # The names of the weekdays and the date-time pattern for relative dates, as the finished date kinds give them.
-    kinds[-1].add_from_dates(finished["dates/names"], finished["dates/patterns"], locales)
+    next(kind for kind in kinds if kind.kind == "dates/relative").add_from_dates(finished["dates/names"], finished["dates/patterns"], locales)
     # The alias locales of ICU ("zh-TW" is "zh-Hant-TW"): in the list, with the locale that they are a name for
     # as their parent. They have no entries. A lookup of an alias goes on at once in its locale.
     aliases = dict(line.split("\t") for line in open(args.aliases, encoding="utf-8").read().splitlines())

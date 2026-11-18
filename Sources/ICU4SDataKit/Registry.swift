@@ -9,9 +9,9 @@ public enum Registry {
     /// The functions of the calendars. They are code of the library, not data: the tool passes over them.
     public static let calendarFunctionPrefix = "icu4s_fields_"
 
-    public static let kindCodes: [String: Int] = ["names/regions": 1, "dates/names": 2, "numbers": 3, "dates/patterns": 4, "zones/rules": 5, "zones/names": 6, "plurals": 7, "numbers/compact": 8, "currencies": 9, "units": 10, "units/conversion": 11, "names/languages": 12, "names/scripts": 13, "names/locales": 14, "converters": 15, "converters/names": 16, "dates/relative": 17]
+    public static let kindCodes: [String: Int] = ["names/regions": 1, "dates/names": 2, "numbers": 3, "dates/patterns": 4, "zones/rules": 5, "zones/names": 6, "plurals": 7, "numbers/compact": 8, "currencies": 9, "units": 10, "units/conversion": 11, "names/languages": 12, "names/scripts": 13, "names/locales": 14, "converters": 15, "converters/names": 16, "dates/relative": 17, "dates/intervals": 18]
     public static let kindNames: [Int: String] = Dictionary(uniqueKeysWithValues: kindCodes.map { ($1, $0) })
-    public static let keySizes: [String: Int] = ["names/regions": 2, "dates/names": 4, "numbers": 4, "dates/patterns": 4, "zones/rules": 4, "zones/names": 4, "plurals": 2, "numbers/compact": 4, "currencies": 4, "units": 4, "units/conversion": 4, "names/languages": 4, "names/scripts": 4, "names/locales": 4, "converters": 4, "converters/names": 4, "dates/relative": 4]
+    public static let keySizes: [String: Int] = ["names/regions": 2, "dates/names": 4, "numbers": 4, "dates/patterns": 4, "zones/rules": 4, "zones/names": 4, "plurals": 2, "numbers/compact": 4, "currencies": 4, "units": 4, "units/conversion": 4, "names/languages": 4, "names/scripts": 4, "names/locales": 4, "converters": 4, "converters/names": 4, "dates/relative": 4, "dates/intervals": 4]
     public static let kindSymbols: [String: String] = [
         "names/regions": "icu4s_names_regions_v1",
         "dates/names": "icu4s_dates_names_v1",
@@ -30,6 +30,7 @@ public enum Registry {
         "converters": "icu4s_converters_v1",
         "converters/names": "icu4s_converters_names_v1",
         "dates/relative": "icu4s_dates_relative_v1",
+        "dates/intervals": "icu4s_dates_intervals_v1",
     ]
     /// The kinds that a cut can limit to some converters.
     public static let converterKinds: Set<String> = ["converters"]
@@ -192,7 +193,7 @@ public enum Registry {
     }
 
     /// The kinds whose keys start with a calendar and a set, and that have the fallbacks of root.
-    public static let calendarKinds: Set<String> = ["dates/names", "dates/patterns"]
+    public static let calendarKinds: Set<String> = ["dates/names", "dates/patterns", "dates/intervals"]
     public static let symbolKinds: [String: String] = Dictionary(uniqueKeysWithValues: kindSymbols.map { ($1, $0) })
 
     public static let calendars: [String: Int] = [

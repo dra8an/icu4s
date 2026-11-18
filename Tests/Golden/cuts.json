@@ -1459,6 +1459,56 @@
   }
  },
  {
+  "crc": 3317007437,
+  "helpers": 6,
+  "list": 108,
+  "locales": 8,
+  "requests": {
+   "dates/intervals": {
+    "calendars": [
+     "gregorian"
+    ],
+    "converters": null,
+    "currencies": null,
+    "locales": [
+     "de"
+    ],
+    "units": null,
+    "zones": null
+   }
+  },
+  "tables": {
+   "dates/intervals": 4379
+  }
+ },
+ {
+  "crc": 1632782886,
+  "helpers": 30,
+  "list": 372,
+  "locales": 35,
+  "requests": {
+   "dates/intervals": {
+    "calendars": [
+     "japanese",
+     "buddhist",
+     "islamic-umalqura"
+    ],
+    "converters": null,
+    "currencies": null,
+    "locales": [
+     "ja",
+     "th",
+     "ar-EG"
+    ],
+    "units": null,
+    "zones": null
+   }
+  },
+  "tables": {
+   "dates/intervals": 7199
+  }
+ },
+ {
   "crc": 4195564261,
   "helpers": 6,
   "list": 108,
