@@ -211,4 +211,5 @@ ICU4C's tests: `intltest/convtest.cpp` with `testdata/conversion.txt` (data-driv
 - 2026-11-18. B8: `tzfmttst.cpp`, the parts that format (`ICU4CTimeZoneFormatTests`, 5 tests), all pass. It found that ICU4C writes no offset of 24 hours or more (a fixed offset); the library now does the same. Next: `tztest.cpp`, `tzregts.cpp`, `tzoffloc.cpp`.
 - 2026-11-18. B8: `tztest.cpp`, its 9 tests of offsets (`ICU4CTimeZoneTests`), all pass; the others test zone objects with their own rules, maps of identifiers or `getDisplayName`, which the library has not. Next: `tzregts.cpp`, `tzoffloc.cpp`.
 - 2026-11-18. B8: `tzregts.cpp` (its 4 tests with real zones) and `tzoffloc.cpp` (America/Los_Angeles), all pass. Next: the calendar files (`caltest.cpp`, `calregts.cpp`, `callimts.cpp`, `calcasts.cpp`, `incaltst.cpp`, `dadrcal.cpp`): the library computes fields from a point in time, so the parts that do that.
+- 2026-11-18. B8: `dadrcal.cpp` with `calendar.txt`: its 27 conversion cases, all pass. Next: `incaltst.cpp`, `caltest.cpp`, `calregts.cpp`, `callimts.cpp`, `calcasts.cpp`, the parts that read fields from a point in time.
 

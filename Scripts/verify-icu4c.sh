@@ -171,6 +171,8 @@ DTFMTTST=$ICU_DATA/../test/intltest/dtfmttst.cpp
 python3 -I -B Verification/dtfmttst_tables.py $DTFMTTST > Tests/Golden/dtfmttst-tables.tsv
 python3 -I -B Verification/dtfmttst_asserts.py $DTFMTTST TestAmPmMidnightNoon TestFlexibleDayPeriod TestDayPeriodWithLocales TestMinuteSecondFieldsInOddPlaces > Tests/Golden/dtfmttst-asserts.tsv
 python3 -I -B Verification/dtfmttst_zones.py $DTFMTTST > Tests/Golden/dtfmttst-zones.tsv
+# The conversion cases of ICU4C's calendar.txt (dadrcal.cpp).
+python3 -I -B Verification/calendar_txt_cases.py $ICU_DATA/.. > Tests/Golden/calendar-txt-convert.tsv
 python3 -I -B Verification/dtfmttst_fields.py $DTFMTTST | icu $W/icu_resolve > Tests/Golden/dtfmttst-fields.tsv
 wc -l Tests/Golden/dtfmttst-*.tsv | sed 's/^ *//'
 }

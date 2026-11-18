@@ -54,7 +54,7 @@ The known differences are in `known-differences.md`.
 | `calcasts.cpp` | 503 | cases of single calendars | open |
 | `caltztst.cpp` | 246 | helpers | not applicable |
 | `incaltst.cpp` | 1,702 | the international calendars | open |
-| `dadrcal.cpp` with `testdata/calendar.txt` | 482 | data-driven calendar cases | open |
+| `dadrcal.cpp` with `testdata/calendar.txt` | 482 | data-driven calendar cases | **ported**, the conversion cases (`ICU4CCalendarDataDrivenTests`): all 27 (ROC, Chinese, Dangi with the Gregorian calendar), taken out by `Verification/calendar_txt_cases.py`; both directions are one check, from the point in time of the Gregorian fields. All pass. Not applicable: the operation cases (add, roll), as the library has no calendar arithmetic. |
 
 `icu4c/source/test/cintltst` (the C API): `cdattst.c` (2,286 lines), `cdtdptst.c` (392), `cdtrgtst.c` (671), `ccaltst.c` (2,960), `cdateintervalformattest.c` (563), `crelativedateformattest.c` (683): all open.
 
