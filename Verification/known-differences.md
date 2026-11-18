@@ -40,6 +40,8 @@ In the Gregorian calendar one pattern of 79,816 differs: `fr-ML`, `yMdjm` (the "
 
 **The full and long time of `iw` and `iw-IL`** (ICU's alias locales for Hebrew): ICU4C `01:00:00 GMT+1`, the table `1:00:00 GMT+1`. When the data of a locale comes from a locale of another language or region (ICU4C's "valid locale" `he` for `iw`), ICU4C's `SimpleDateFormat` makes the time pattern of a style with the pattern generator, without the standard patterns of the locale (`createInstanceNoStdPat`). For "jmmsszzzz" and "jmmssz" that generator then takes root's skeleton pattern `Hmsv` ("HH:mm:ss v"), which `he` does not change. 420 of the 460,800 lines of the full and long time styles (12 zones, 4 points in time, 960 identifiers). The same rule applies to a locale that falls back to a locale of another region at run time (`en-XX`). To do it as ICU4C, the list of locales must tell an alias record (`iw`) from a locale whose parent is another language (`nb` with the parent `no`): decision 64.
 
+**The week rule of a locale outside the data** (`dv`, `und-Thaa`, `und-Hira`): ICU4C finds the region of a locale through its likely subtags at run time (`dv` → `dv-Thaa-MV`: the week starts on Friday; `und-Hira` → `ja-Hira-JP`: Sunday). The library has the week rule of each locale of its data, so such a locale falls back to root (Monday). Found by `TestFirstDayOfWeek` of `caltest.cpp`. The same need as the hour cycle of a region that is not a locale of the data (item 4 of "Open" in `PROGRESS.md`): likely subtags in the data.
+
 One thing where the code follows ICU4C and not the calendar: 1582 has 355 days, but for the week of the year ICU4C counts 365, and so does this code.
 
 ## 2. Eras that the calendar code of ICU4C adds

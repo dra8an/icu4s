@@ -150,3 +150,84 @@ import ICU4STestSupport
     }
 }
 
+
+/// ICU4C's calendar test (intltest/caltest.cpp): the TestBasicConversion tests, the 23 fields of 18 calendars at
+/// one point in time (Tests/Golden/caltest-basic-conversion.tsv, taken out by Verification/caltest_cases.py), in
+/// English and GMT. The weeks (w, W, F, Y, e) are read through the formatter, as the library computes them there.
+@Suite struct ICU4CCalendarBasicConversionTests {
+    @Test func TestBasicConversion() throws {
+        let gmt = try #require(full.timeZones.zone(identifier: "GMT"))
+        let names = ["ERA", "YEAR", "MONTH", "WEEK_OF_YEAR", "WEEK_OF_MONTH", "DATE", "DAY_OF_YEAR", "DAY_OF_WEEK", "DAY_OF_WEEK_IN_MONTH",
+                     "AM_PM", "HOUR", "HOUR_OF_DAY", "MINUTE", "SECOND", "MILLISECOND", "ZONE_OFFSET", "DST_OFFSET", "YEAR_WOY", "DOW_LOCAL",
+                     "EXTENDED_YEAR", "JULIAN_DAY", "MILLISECONDS_IN_DAY", "IS_LEAP_MONTH"]
+        var done = 0
+        for line in golden("caltest-basic-conversion.tsv") {
+            let parts = line.split(separator: "\t").map(String.init)
+            let calendar = parts[0], milliseconds = Double(parts[1])!, expected = parts[2...].map { Int($0)! }
+            let identifier = try #require(allCalendars.first { String(cString: $0.identifier) == calendar }, "\(calendar)")
+            let f = try #require(identifier.fields(secondsSince1970: milliseconds / 1000, offset: 0))
+            let weeks = try ICU4CSetup.formatter("w|W|F|Y|e", "en", calendar: calendar).format(secondsSince1970: milliseconds / 1000, in: gmt)
+                .split(separator: "|").map { Int($0)! }
+            let msInDay = Int(milliseconds) % 86_400_000
+            let have = [f.era, f.year, f.month - 1, weeks[0], weeks[1], f.day, f.dayOfYear, f.weekday + 1, weeks[2],
+                        f.hour < 12 ? 0 : 1, f.hour % 12, f.hour, f.minute, f.second, f.millisecond, 0, 0, weeks[3], weeks[4],
+                        calendar == "chinese" || calendar == "dangi" ? f.relatedYear : f.extendedYear,
+                        Int(milliseconds) / 86_400_000 + 2_440_588, msInDay, f.isLeapMonth ? 1 : 0]
+            for (i, name) in names.enumerated() where have[i] != expected[i] {
+                Issue.record("\(calendar) \(name): \(have[i]), ICU4C \(expected[i])")
+            }
+            done += 1
+        }
+        #expect(done == 18)
+    }
+
+    func calendar(_ name: String) throws -> ICUCalendarIdentifier {
+        try #require(allCalendars.first { String(cString: $0.identifier) == name }, "\(name)")
+    }
+
+    /// The fields at 1 January 1970, 00:00 in the default zone of ICU4C's tests (PST).
+    @Test func TestEpochStartFields() throws {
+        let f = try #require(try calendar("gregorian").fields(secondsSince1970: 28_800, offset: -28_800))
+        #expect([f.era, f.year, f.month, f.day, f.dayOfYear, f.weekday + 1, f.hour, f.minute, f.second, f.millisecond, f.offset]
+                == [1, 1970, 1, 1, 1, 5, 0, 0, 0, 0, -28_800])
+        let weeks = try ICU4CSetup.formatter("w|W|F", "en-US").format(secondsSince1970: 28_800, in: ICU4CSetup.zone)
+        #expect(weeks == "1|1|1")
+    }
+
+    /// 6 May 1975: islamic-tbla is one day after islamic-civil, in the same month.
+    @Test func TestIslamicTabularDates() throws {
+        let noon = Double(GregorianCalendar.daysFromCivil(1975, 5, 6) * 86_400 + 43_200)
+        let civil = try #require(try calendar("islamic-civil").fields(secondsSince1970: noon, offset: 0))
+        let tbla = try #require(try calendar("islamic-tbla").fields(secondsSince1970: noon, offset: 0))
+        #expect(civil.year == tbla.year && civil.month == tbla.month && tbla.day - civil.day == 1)
+    }
+
+    /// Dates of the Chinese calendar in years with a leap month. The cases of 1890 are ICU4C's known issue ICU-22230,
+    /// which ICU4C's test skips when they fail; they are not checked here either.
+    @Test func TestChineseCalendarMonthInSpecialYear() throws {
+        let cases: [(Int, Int, Int, Int, Int, Bool)] = [
+            (2022, 12, 15, 11, 22, false), (2023, 3, 21, 2, 30, false), (2023, 3, 22, 2, 1, true), (2033, 12, 21, 11, 30, false),
+            (2033, 12, 22, 11, 1, true),
+        ]
+        for (year, month, day, chineseMonth, chineseDay, leap) in cases {
+            let f = try #require(try calendar("chinese").fields(secondsSince1970: Double(GregorianCalendar.daysFromCivil(year, month, day) * 86_400 + 43_200), offset: 0))
+            #expect(f.month == chineseMonth && f.day == chineseDay && f.isLeapMonth == leap, "\(year)-\(month)-\(day)")
+        }
+    }
+
+    /// The first day of the week of a locale with no keywords: e (the day of the week, local) is 1 on that day.
+    /// Not here: the cases with -u-fw-, -u-rg-, -u-sd- (no locale keywords yet), and dv, und-Thaa, und-Hira, which
+    /// ICU4C gives the region of their likely subtags (MV, MV, JP); the library has no likely subtags for a locale
+    /// outside its data (Verification/known-differences.md).
+    @Test func TestFirstDayOfWeek() throws {
+        let cases: [(String, Int)] = [("en-MV", 6), ("en-AE", 2), ("en-US", 1), ("dv-GB", 2), ("ssh", 2), ("en", 1), ("zxx", 2)]
+        let sunday = Double(GregorianCalendar.daysFromCivil(2024, 1, 7) * 86_400 + 43_200)
+        let gmt = try #require(full.timeZones.zone(identifier: "GMT"))
+        for (locale, firstDay) in cases {
+            // On a Sunday, e is 1 when the week starts on Sunday, 7 when it starts on Monday, ...
+            let e = Int(try ICU4CSetup.formatter("e", locale).format(secondsSince1970: sunday, in: gmt))!
+            #expect((8 - e) % 7 + 1 == firstDay, "\(locale): e \(e)")
+        }
+    }
+}
+
