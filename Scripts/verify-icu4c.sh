@@ -330,10 +330,16 @@ echo "Tests/Golden/zone-offsets-icu4c.txt: $(wc -l < Tests/Golden/zone-offsets-i
 
 # ---------------------------------------------------------------------------------------------------- numbers
 numbers() {
-oracle icu_numbers.cpp "$I18N"; oracle icu_patterns.cpp "$I18N"; oracle icu_currencies.cpp "$I18N"; oracle icu_region_currency.cpp "$I18N"; oracle icu_plurals.cpp "$I18N"
+oracle icu_ranges.cpp "$I18N"; oracle icu_numbers.cpp "$I18N"; oracle icu_patterns.cpp "$I18N"; oracle icu_currencies.cpp "$I18N"; oracle icu_region_currency.cpp "$I18N"; oracle icu_plurals.cpp "$I18N"
 {
 echo "== number ranges: the pattern of a range by numbering system, and the plural ranges, with ICU4C's data files =="
 python3 -I -B Verification/number_ranges_icu_data.py Data/full.pack $ICU_DATA
+echo
+echo "== number ranges (NumberRangeFormatter): $(wc -l < Verification/range-skeletons.txt | tr -d ' ') skeletons × 4 collapses × 4 identity fallbacks × $(wc -l < Verification/range-pairs.txt | tr -d ' ') pairs =="
+$VERIFY ranges Verification/range-skeletons.txt Verification/range-pairs.txt < $W/locales.txt > $W/ranges-swift.txt
+icu $W/icu_ranges Verification/range-skeletons.txt Verification/range-pairs.txt < $W/locales.txt > $W/ranges-icu.txt
+python3 -I -B Verification/compare_lines.py $W/ranges-swift.txt $W/ranges-icu.txt | cut -c1-300
+awk -F'\t' '$1=="en" || $1=="de" || $1=="ar"' $W/ranges-icu.txt > Tests/Golden/ranges-icu4c.txt
 echo
 # Number formatting: skeletons of ICU (precision, rounding, grouping, signs, percent, scientific notation, numbering
 # systems) with numbers as decimal texts and as doubles. 2 differences are known (Verification/known-differences.md):

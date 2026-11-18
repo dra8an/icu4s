@@ -268,7 +268,8 @@ extension NumberPattern {
     /// The prefix or the suffix for a number, with the signs of the locale (patternInfoToStringBuilder and unescape of ICU4C),
     /// and whether it starts or ends with the currency: the space between a currency and a number depends on it.
     func affixText(prefix isPrefix: Bool, _ sign: SignType, approximately: Bool = false, perMilleReplacesPercent: Bool = false,
-                   dropCurrencySigns: Bool = false, _ symbols: NumberAffixSymbols) -> (text: String, startsWithCurrency: Bool, endsWithCurrency: Bool) {
+                   dropCurrencySigns: Bool = false, _ symbols: NumberAffixSymbols)
+        -> (text: String, startsWithCurrency: Bool, endsWithCurrency: Bool, hasCurrency: Bool, hasPercent: Bool) {
         // Does "+" take the place of "-"?
         let plusReplacesMinus = sign == .positiveWithSign && !positive.hasPlusSign
         let useNegative = negative != nil && (sign == .negative || (negative!.hasMinusSign && (plusReplacesMinus || approximately)))
@@ -285,7 +286,7 @@ extension NumberPattern {
         var out = ""
         let scalars = Array(raw.unicodeScalars)
         var index = 0, quoted = false
-        var startsWithCurrency = false, endsWithCurrency = false
+        var startsWithCurrency = false, endsWithCurrency = false, hasCurrency = false, hasPercent = false
         while index < scalars.count {
             let scalar = scalars[index]
             index += 1
@@ -315,15 +316,20 @@ extension NumberPattern {
             case "-": out += signSymbols
             case "+": out += symbols.plus
             case "~": out += symbols.approximately
-            case "%": out += perMilleReplacesPercent ? symbols.perMille : symbols.percent
-            case "\u{2030}": out += symbols.perMille
+            case "%":
+                out += perMilleReplacesPercent ? symbols.perMille : symbols.percent
+                hasPercent = true
+            case "\u{2030}":
+                out += symbols.perMille
+                hasPercent = true
             case "\u{A4}":
+                hasCurrency = true
                 var count = 1
                 while index < scalars.count, scalars[index] == "\u{A4}" { count += 1; index += 1 }
                 if !dropCurrencySigns { out += count <= 5 ? symbols.currency[count - 1] : "\u{FFFD}" }
             default: out.unicodeScalars.append(scalar)
             }
         }
-        return (out, startsWithCurrency, endsWithCurrency)
+        return (out, startsWithCurrency, endsWithCurrency, hasCurrency, hasPercent)
     }
 }

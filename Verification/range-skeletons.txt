@@ -1,0 +1,12 @@
+precision-integer
+.00
+currency/USD
+currency/EUR unit-width-full-name
+measure-unit/length-meter
+measure-unit/length-meter unit-width-full-name
+percent
+compact-short
+compact-long
+scientific
+sign-always
+measure-unit/duration-day unit-width-full-name

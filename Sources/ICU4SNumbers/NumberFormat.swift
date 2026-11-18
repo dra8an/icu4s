@@ -187,6 +187,10 @@ public struct ICUNumberFormatter: Sendable {
     /// The pattern around the number, and the precision, that a conversion gave for one number.
     var convertedPattern: String?
     var convertedPrecision: ICUNumberPrecision?
+    /// For a range of numbers: the pattern of the locale ("{0}–{1}"), and its plural ranges (3 digits for each pair of
+    /// plural forms: start, end, result; see DataBuild/kind_plurals.py).
+    let rangePattern: String
+    var pluralRanges = ""
 
     package init(numbers: NumbersTable, locale: String, options given: ICUNumberOptions, compact compactTable: TableReader? = nil, plurals: TableReader? = nil,
                  currencies: TableReader? = nil) {
@@ -283,9 +287,15 @@ public struct ICUNumberFormatter: Sendable {
                                   currency: currency != nil && options.currencyWidth != .fullName)
         }
         if let plurals, compact != nil || currency != nil || options.isUnitOfMeasure || options.selectsPluralForms {
-            let text = plurals.find(from: LocaleStart(table: plurals, kind: "plurals", identifier: locale).start, key: 0).map { plurals.string($0.reference) }
+            let start = LocaleStart(table: plurals, kind: "plurals", identifier: locale).start
+            let text = plurals.find(from: start, key: 0).map { plurals.string($0.reference) }
             pluralRules = PluralRuleSet(text ?? "")
+            pluralRanges = plurals.find(from: start, key: 2).map { plurals.string($0.reference) } ?? ""
         }
+        // The pattern of a range: of the numbering system, else of latn (NumberRangeDataSink of ICU4C).
+        rangePattern = [numberingSystem, "latn"].lazy.compactMap { system in
+            numberingSystemCodes[system].flatMap { numbers.table.find(from: place.start, key: $0 << 24 | 5 << 16).map { numbers.table.string($0.reference) } }
+        }.first ?? "{0}\u{2013}{1}"
         self.compact = compact
         self.pluralRules = pluralRules
         var missing: [String] = []
@@ -403,6 +413,22 @@ public struct ICUNumberFormatter: Sendable {
             plain.convertedPattern = converted.pattern
             plain.convertedPrecision = converted.precision
             return plain.format(DecimalQuantity(converted.value))
+        }
+        return assemble(pieces(input))
+    }
+
+    /// The pieces of one formatted number, as ICU4C's NumberFormatterImpl has them before it joins them: the digits, the
+    /// exponent (the inner modifier), the prefix and the suffix of the pattern (the middle one), the pattern of a unit or
+    /// a currency name (the outer one). `approximately`: with the approximately sign ("~5").
+    func pieces(_ input: DecimalQuantity, approximately: Bool = false) -> NumberPieces {
+        if let unitConversion {
+            let converted = unitConversion(input.doubleValue, self)
+            var plain = self
+            plain.unitConversion = nil
+            plain.unitPatterns = nil
+            plain.convertedPattern = converted.pattern
+            plain.convertedPrecision = converted.precision
+            return plain.pieces(DecimalQuantity(converted.value), approximately: approximately)
         }
         var value = input
         if !value.isNaN && !value.isInfinite {
@@ -536,34 +562,41 @@ public struct ICUNumberFormatter: Sendable {
             }
             if number.isEmpty { number = digits[0] }
         }
-        number += exponentText
-        if omitsNumber { number = "" }
         // "Not a number" counts as zero for the sign, as in ICU4C.
         let sign = NumberPattern.signType(options.sign, negative: value.isNegative && !value.isNaN, zero: value.isZeroish && !value.isInfinite)
         let perMille = options.unit == .permille
         let hidden = currency != nil && options.currencyWidth == .hidden
-        var prefix = pattern.affixText(prefix: true, sign, perMilleReplacesPercent: perMille, dropCurrencySigns: hidden, affixSymbols)
-        var suffix = pattern.affixText(prefix: false, sign, perMilleReplacesPercent: perMille, dropCurrencySigns: hidden, affixSymbols)
-        // The name of the currency, with the pattern of the locale for a number and a name: "{0} {1}".
-        var joining: String?
+        let prefix = pattern.affixText(prefix: true, sign, approximately: approximately, perMilleReplacesPercent: perMille, dropCurrencySigns: hidden, affixSymbols)
+        let suffix = pattern.affixText(prefix: false, sign, approximately: approximately, perMilleReplacesPercent: perMille, dropCurrencySigns: hidden, affixSymbols)
+        var pieces = NumberPieces()
+        (pieces.number, pieces.exponent, pieces.exponentValue) = (number, exponentText, exponentText.isEmpty ? nil : value.exponent)
+        if omitsNumber { (pieces.number, pieces.exponent) = ("", "") }
+        (pieces.prefix, pieces.suffix) = (prefix.text, suffix.text)
+        (pieces.prefixEndsWithCurrency, pieces.suffixStartsWithCurrency) = (prefix.endsWithCurrency, suffix.startsWithCurrency)
+        pieces.hasCurrency = prefix.hasCurrency || suffix.hasCurrency
+        pieces.hasPercent = prefix.hasPercent || suffix.hasPercent
+        pieces.quantity = value
+        // The name of the currency, with the pattern of the locale for a number and a name: "{0} {1}"; or the pattern of
+        // a unit of measure ("{0} meters"); for each plural form, and the form of this number.
+        let category = value.isNaN || value.isInfinite ? .other : pluralRules?.category(nameOperands ?? value.pluralOperands()) ?? .other
+        pieces.outerCategory = ICUPluralCategory.allCases.firstIndex(of: category) ?? 5
         if let currency, options.currencyWidth == .fullName {
-            let operands = nameOperands ?? value.pluralOperands()
-            // A number that is not finite is "other".
-            let category = value.isNaN || value.isInfinite ? .other : pluralRules?.category(operands) ?? .other
-            joining = currency.unitPattern(category).map { $0.replacing("{1}", with: currency.name(category)) }
+            pieces.outer = ICUPluralCategory.allCases.map { form in currency.unitPattern(form).map { $0.replacing("{1}", with: currency.name(form)) } }
         }
-        if let convertedPattern { joining = convertedPattern }
-        // The pattern of a unit of measure for the plural form of the number: "{0} meters".
-        if let unitPatterns {
-            let operands = nameOperands ?? value.pluralOperands()
-            let category = value.isNaN || value.isInfinite ? .other : pluralRules?.category(operands) ?? .other
-            joining = unitPatterns[ICUPluralCategory.allCases.firstIndex(of: category) ?? 5] ?? unitPatterns[5]
-        }
-        // Padding to a width (Padder::padAndApply of ICU4C): the width counts the number and what is around it,
-        // but not the space between a currency and a digit. Padding next to the number goes in before that space is looked for.
+        if let convertedPattern { pieces.outer = Array(repeating: convertedPattern, count: 6) }
+        if let unitPatterns { pieces.outer = (0..<6).map { unitPatterns[$0] ?? unitPatterns[5] } }
+        return pieces
+    }
+
+    /// One number from its pieces, with padding to a width (Padder::padAndApply of ICU4C) when `padded`.
+    func assemble(_ pieces: NumberPieces, padded: Bool = true) -> String {
+        var number = pieces.number + pieces.exponent
+        let joining = pieces.outerPattern
+        // Padding to a width: the width counts the number and what is around it, but not the space between a currency
+        // and a digit. Padding next to the number goes in before that space is looked for.
         var before = "", after = ""
-        if let padding = options.padding {
-            let around = prefix.text.unicodeScalars.count + suffix.text.unicodeScalars.count
+        if padded, let padding = options.padding {
+            let around = pieces.prefix.unicodeScalars.count + pieces.suffix.unicodeScalars.count
                 + (joining.map { icuSimpleFormat($0, [""]).unicodeScalars.count } ?? 0)
             let needed = padding.width - around - number.unicodeScalars.count
             if needed > 0 {
@@ -576,21 +609,32 @@ public struct ICUNumberFormatter: Sendable {
                 }
             }
         }
-        // A space between a currency and a digit, when the currency does not end with a symbol: "USD 12", but "$12".
-        // The rule is the one of root in CLDR; no locale has another.
-        if currency != nil, !number.isEmpty {
-            if prefix.endsWithCurrency, let last = prefix.text.unicodeScalars.last, ICUNumberFormatter.isNoSymbolOrSpace(last),
-               let first = number.unicodeScalars.first, first.properties.generalCategory == .decimalNumber {
-                prefix.text += "\u{A0}"
-            }
-            if suffix.startsWithCurrency, let first = suffix.text.unicodeScalars.first, ICUNumberFormatter.isNoSymbolOrSpace(first),
-               let last = number.unicodeScalars.last, last.properties.generalCategory == .decimalNumber {
-                suffix.text = "\u{A0}" + suffix.text
-            }
-        }
-        var text = prefix.text + number + suffix.text
+        var text = withAffixes(pieces, number)
         if let joining { text = icuSimpleFormat(joining, [text]) }
         return before + text + after
+    }
+
+    /// The prefix and the suffix around a text, with a space between a currency and a digit when the currency does not
+    /// end with a symbol: "USD 12", but "$12" (CurrencySpacingEnabledModifier of ICU4C; the rule of root in CLDR, which
+    /// no locale changes).
+    func affixes(_ pieces: NumberPieces, _ inner: String) -> (prefix: String, suffix: String) {
+        var prefix = pieces.prefix, suffix = pieces.suffix
+        if currency != nil, !inner.isEmpty {
+            if pieces.prefixEndsWithCurrency, let last = prefix.unicodeScalars.last, ICUNumberFormatter.isNoSymbolOrSpace(last),
+               let first = inner.unicodeScalars.first, first.properties.generalCategory == .decimalNumber {
+                prefix += "\u{A0}"
+            }
+            if pieces.suffixStartsWithCurrency, let first = suffix.unicodeScalars.first, ICUNumberFormatter.isNoSymbolOrSpace(first),
+               let last = inner.unicodeScalars.last, last.properties.generalCategory == .decimalNumber {
+                suffix = "\u{A0}" + suffix
+            }
+        }
+        return (prefix, suffix)
+    }
+
+    func withAffixes(_ pieces: NumberPieces, _ inner: String) -> String {
+        let (prefix, suffix) = affixes(pieces, inner)
+        return prefix + inner + suffix
     }
 
     /// The set "not a symbol and not a separator" of CLDR's rule for the space after a currency.
@@ -653,5 +697,156 @@ extension ICUNumberFormat {
     func resolve(_ options: ICUNumberOptions, _ locale: String) -> ICUNumberFormatter {
         let table = TableReader(table: self.numbers, locales: self.locales, kind: 3, name: "numbers")
         return ICUNumberFormatter(numbers: NumbersTable(table: table), locale: locale, options: options)
+    }
+}
+
+/// The pieces of one formatted number (see `ICUNumberFormatter.pieces`).
+struct NumberPieces {
+    var number = "", exponent = ""
+    var exponentValue: Int?
+    var prefix = "", suffix = ""
+    var prefixEndsWithCurrency = false, suffixStartsWithCurrency = false
+    /// The affixes have a currency, a percent or per mille sign (the fields that the collapse "unit" looks for).
+    var hasCurrency = false, hasPercent = false
+    /// The number as it was rounded, for the comparison of 2 numbers.
+    var quantity = DecimalQuantity(0)
+    /// The pattern of a unit or of a currency name for each plural form (in the order of ICUPluralCategory), and the
+    /// form of this number. nil: none.
+    var outer: [String?]?
+    var outerCategory = 5
+
+    var outerPattern: String? { outer.flatMap { $0[outerCategory] } }
+}
+
+/// How a range of numbers writes what both ends have (UNumberRangeCollapse of ICU4C): `auto` the unit and the
+/// currency, and an affix of more than one character; `none` nothing; `unit` the unit, the currency and the percent
+/// sign; `all` also the exponent and the compact suffix.
+public enum ICURangeCollapse: Sendable { case auto, none, unit, all }
+
+/// What a range of 2 equal numbers gives (UNumberRangeIdentityFallback of ICU4C): `singleValue` "5"; `approximatelyOrSingleValue`
+/// "~5" when they were equal only after rounding, else "5"; `approximately` "~5"; `range` "5–5".
+public enum ICURangeIdentityFallback: Sendable { case singleValue, approximatelyOrSingleValue, approximately, range }
+
+extension ICUNumberFormatter {
+    /// A range of 2 numbers: "3–5", "$3–5", "3–5 meters", "~5" (NumberRangeFormatter of ICU4C, with this formatter for
+    /// both numbers).
+    public func formatRange(_ first: Double, _ second: Double, collapse: ICURangeCollapse = .auto,
+                            identityFallback: ICURangeIdentityFallback = .approximately) -> String {
+        formatRange(DecimalQuantity(first), DecimalQuantity(second), equalBeforeRounding: first == second, collapse: collapse, identityFallback: identityFallback)
+    }
+
+    /// A range of 2 numbers written in decimal notation ("1.5", "1e21"). nil for a text that is not a number.
+    public func formatRange(decimal first: String, decimal second: String, collapse: ICURangeCollapse = .auto,
+                            identityFallback: ICURangeIdentityFallback = .approximately) -> String? {
+        guard let a = DecimalQuantity(decimal: first), let b = DecimalQuantity(decimal: second) else { return nil }
+        return formatRange(a, b, equalBeforeRounding: a.doubleValue == b.doubleValue && first == second, collapse: collapse, identityFallback: identityFallback)
+    }
+
+    /// NumberRangeFormatterImpl::format of ICU4C.
+    func formatRange(_ first: DecimalQuantity, _ second: DecimalQuantity, equalBeforeRounding: Bool, collapse: ICURangeCollapse,
+                     identityFallback: ICURangeIdentityFallback) -> String {
+        let a = pieces(first), b = pieces(second)
+        // Different modifiers: a range.
+        let innerSame = a.exponentValue == b.exponentValue && a.exponent.isEmpty == b.exponent.isEmpty
+        let middleSame = a.prefix == b.prefix && a.suffix == b.suffix
+        let outerSame = (a.outer == nil) == (b.outer == nil)
+        if !innerSame || !middleSame || !outerSame { return range(a, b, collapse) }
+        // equal before rounding, equal after rounding, or not equal.
+        let equality = equalBeforeRounding ? 2 : a.number == b.number && a.exponent == b.exponent ? 1 : 0
+        switch (identityFallback, equality) {
+        case (.range, _), (.approximately, 0), (.approximatelyOrSingleValue, 0), (.singleValue, 0):
+            return range(a, b, collapse)
+        case (.approximately, _), (.approximatelyOrSingleValue, 1):
+            return assemble(pieces(first, approximately: true))
+        default:
+            return assemble(a)
+        }
+    }
+
+    /// NumberRangeFormatterImpl::formatRange of ICU4C: the 2 numbers in the range pattern; what both have is written
+    /// once around the range, as `collapse` says.
+    func range(_ a: NumberPieces, _ b: NumberPieces, _ collapse: ICURangeCollapse) -> String {
+        var collapseOuter = false, collapseMiddle = false, collapseInner = false
+        if collapse != .none {
+            collapseOuter = (a.outer == nil) == (b.outer == nil)
+            if collapseOuter {
+                collapseMiddle = a.prefix == b.prefix && a.suffix == b.suffix
+                if collapseMiddle {
+                    if collapse == .unit {
+                        if !a.hasCurrency && !a.hasPercent { collapseMiddle = false }
+                    } else if collapse == .auto {
+                        if (a.prefix + a.suffix).unicodeScalars.count <= 1 { collapseMiddle = false }
+                    }
+                    if collapseMiddle && collapse == .all {
+                        collapseInner = a.exponentValue == b.exponentValue && a.exponent.isEmpty == b.exponent.isEmpty
+                    }
+                }
+            }
+        }
+        // The range pattern: the text before {0}, between the 2, after {1} (SimpleModifier::formatTwoArgPattern).
+        let marked = icuSimpleFormat(rangePattern, ["\u{F0000}", "\u{F0001}"])
+        let parts = marked.split(omittingEmptySubsequences: false, whereSeparator: { $0 == "\u{F0000}" || $0 == "\u{F0001}" }).map(String.init)
+        let rangePrefix = parts.first ?? "", rangeSuffix = parts.count > 2 ? parts[2] : ""
+        var infix = parts.count > 1 ? parts[1] : ""
+        // A space on both sides of the infix when something is written twice.
+        let repeats = (!collapseInner && !a.exponent.isEmpty) || (!collapseMiddle && !(a.prefix + a.suffix).isEmpty) || (!collapseOuter && a.outerPattern != nil)
+        if repeats {
+            if let first = infix.unicodeScalars.first, !ICUNumberFormatter.isPatternWhiteSpace(first) { infix = " " + infix }
+            if let last = infix.unicodeScalars.last, !ICUNumberFormatter.isPatternWhiteSpace(last) { infix += " " }
+        }
+        // The modifiers from the inside out: the exponent, the affixes, the unit or currency name. One that is not
+        // collapsed goes around each number. One that is collapsed goes around both, as ICU4C applies it: its prefix
+        // after the range prefix and the prefixes of the collapsed ones before it, its suffix at the very end.
+        var one = a.number, two = b.number
+        var left = rangePrefix
+        var block: String?
+        func collapsed(_ prefix: String, _ suffix: String) {
+            let inside = block ?? one + infix + two + rangeSuffix
+            left += prefix
+            block = inside + suffix
+        }
+        // The exponent.
+        if collapseInner { collapsed("", a.exponent) } else { one += a.exponent; two += b.exponent }
+        // The affixes, with the space between a currency and a digit.
+        if collapseMiddle {
+            let inside = block ?? one + infix + two + rangeSuffix
+            let around = affixes(a, inside)
+            collapsed(around.prefix, around.suffix)
+        } else {
+            one = withAffixes(a, one)
+            two = withAffixes(b, two)
+        }
+        // The unit or the currency name; when collapsed, in the plural form of the range (StandardPluralRanges::resolve).
+        func split(_ pattern: String) -> (String, String) {
+            let marked = icuSimpleFormat(pattern, ["\u{F0000}"])
+            let halves = marked.split(separator: "\u{F0000}", maxSplits: 1, omittingEmptySubsequences: false).map(String.init)
+            return (halves[0], halves.count > 1 ? halves[1] : "")
+        }
+        if collapseOuter {
+            if let outer = a.outer, let pattern = outer[pluralRange(a.outerCategory, b.outerCategory)] ?? outer[5] {
+                let (prefix, suffix) = split(pattern)
+                collapsed(prefix, suffix)
+            }
+        } else {
+            if let pattern = a.outerPattern { one = icuSimpleFormat(pattern, [one]) }
+            if let pattern = b.outerPattern { two = icuSimpleFormat(pattern, [two]) }
+        }
+        return left + (block ?? one + infix + two + rangeSuffix)
+    }
+
+    /// The plural form of a range from the forms of its 2 ends; "other" for a pair that the language does not have.
+    func pluralRange(_ first: Int, _ second: Int) -> Int {
+        let digits = Array(pluralRanges.utf8)
+        var index = 0
+        while index + 2 < digits.count {
+            if Int(digits[index]) - 48 == first && Int(digits[index + 1]) - 48 == second { return Int(digits[index + 2]) - 48 }
+            index += 3
+        }
+        return 5
+    }
+
+    /// Pattern_White_Space of Unicode (PatternProps::isWhiteSpace of ICU4C).
+    static func isPatternWhiteSpace(_ scalar: Unicode.Scalar) -> Bool {
+        [0x09, 0x0A, 0x0B, 0x0C, 0x0D, 0x20, 0x85, 0x200E, 0x200F, 0x2028, 0x2029].contains(scalar.value)
     }
 }

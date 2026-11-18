@@ -251,6 +251,33 @@ case "skeletons":
         }
         print(out, terminator: "")
     }
+case "ranges":
+    // icu4s-verify ranges <skeletons file> <pairs file>     standard input: one locale on each line; the output as
+    // Verification/oracle/icu_ranges.cpp (the pairs as doubles).
+    let skeletons = try! String(contentsOfFile: arguments[1], encoding: .utf8).split(separator: "\n").map(String.init)
+    let pairs = try! String(contentsOfFile: arguments[2], encoding: .utf8).split(separator: "\n").map(String.init)
+    let collapses: [(ICURangeCollapse, String)] = [(.auto, "auto"), (.none, "none"), (.unit, "unit"), (.all, "all")]
+    let fallbacks: [(ICURangeIdentityFallback, String)] = [(.singleValue, "single"), (.approximatelyOrSingleValue, "approxOrSingle"),
+                                                           (.approximately, "approx"), (.range, "range")]
+    while let locale = readLine() {
+        var out = ""
+        for skeleton in skeletons {
+            let formatter = numberFormatter(skeleton: skeleton, locale: locale)
+            for (collapse, collapseName) in collapses {
+                for (fallback, fallbackName) in fallbacks {
+                    for pair in pairs {
+                        let ends = pair.split(separator: " ").map(String.init)
+                        var text = "ERROR"
+                        if let formatter, formatter.missing.isEmpty || !formatter.options.isUnitOfMeasure {
+                            text = formatter.formatRange(Double(ends[0])!, Double(ends[1])!, collapse: collapse, identityFallback: fallback)
+                        }
+                        out += "\(locale)\t\(skeleton)\t\(collapseName)\t\(fallbackName)\t\(pair)\t\(text)\n"
+                    }
+                }
+            }
+        }
+        print(out, terminator: "")
+    }
 case "numbers":
     // icu4s-verify numbers <skeletons file> <numbers file>     standard input: one locale on each line
     // A number with "d:" before it is formatted as a Double, else with every digit of its text.

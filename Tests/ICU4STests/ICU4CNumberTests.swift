@@ -8,27 +8,28 @@ import Testing
 import ICU4SUnits
 import ICU4STestSupport
 
-/// The formatter of the library for a number skeleton of ICU. nil: the library does not take the skeleton,
-/// or its formatter says that it cannot do a part of it (a unit of measure, a percentage as a unit).
-func numberFormatter(skeleton: String, locale: String) -> ICUNumberFormatter? {
-    guard let options = ICUNumberOptions(skeleton: skeleton) else { return nil }
-    var isCompact = false
-    if case .compact = options.notation { isCompact = true }
-    let formatter: ICUNumberFormatter
-    var isMixed = false
-    if case .measure(let name) = options.unit { isMixed = name.contains("-and-") }
-    if options.usage != nil || isMixed {
-        formatter = full.convertedUnitFormat.formatter(unitIdentifier: nil, options, inLocaleIdentifier: locale)
-    } else if options.isUnitOfMeasure {
-        formatter = isCompact ? full.compactUnitFormat.formatter(unitIdentifier: nil, options, inLocaleIdentifier: locale)
-            : full.unitFormat.formatter(unitIdentifier: nil, options, inLocaleIdentifier: locale)
-    } else if case .currency = options.unit {
-        formatter = isCompact ? full.compactCurrencyFormat.formatter(currencyCode: nil, options, inLocaleIdentifier: locale)
-            : full.currencyFormat.formatter(currencyCode: nil, options, inLocaleIdentifier: locale)
-    } else {
-        formatter = isCompact ? full.compactNumberFormat.formatter(options, inLocaleIdentifier: locale) : full.numberFormat.formatter(options, inLocaleIdentifier: locale)
+/// Ranges of numbers against ICU4C (Tests/Golden/ranges-icu4c.txt: the skeletons and pairs of Verification/range-skeletons.txt
+/// and range-pairs.txt, each collapse and identity fallback, in en, de, ar). The comparison of all identifiers is in
+/// Scripts/verify-icu4c.sh numbers.
+@Suite struct NumberRangeTests {
+    @Test func againstICU4C() throws {
+        let collapses: [String: ICURangeCollapse] = ["auto": .auto, "none": .none, "unit": .unit, "all": .all]
+        let fallbacks: [String: ICURangeIdentityFallback] = ["single": .singleValue, "approxOrSingle": .approximatelyOrSingleValue,
+                                                             "approx": .approximately, "range": .range]
+        var formatters: [String: ICUNumberFormatter] = [:]
+        var count = 0, wrong: [String] = []
+        for line in golden("ranges-icu4c.txt") {
+            let f = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
+            let key = f[0] + " " + f[1]
+            if formatters[key] == nil { formatters[key] = try #require(numberFormatter(skeleton: f[1], locale: f[0]), "\(key)") }
+            let ends = f[4].split(separator: " ").map { Double($0)! }
+            let text = formatters[key]!.formatRange(ends[0], ends[1], collapse: collapses[f[2]]!, identityFallback: fallbacks[f[3]]!)
+            if text != f[5] { wrong.append("\(f[0]) \(f[1]) \(f[2]) \(f[3]) \(f[4]): \(text) | ICU4C \(f[5])") }
+            count += 1
+        }
+        #expect(wrong.isEmpty, "\(wrong.prefix(5))")
+        #expect(count == 5760)
     }
-    return formatter.missing.isEmpty ? formatter : nil
 }
 
 @Suite struct ICU4CNumberPermutationTests {
