@@ -87,6 +87,29 @@ case "zones":
         }
         print(out, terminator: "")
     }
+case "format-zones":
+    // icu4s-verify format-zones <calendar> <zones file> <seconds>...     standard input: one locale on each line
+    // The full and long time styles, alone and with each date style, in each zone; the output as
+    // Verification/oracle/icu_format_zones.cpp.
+    let calendar = arguments[1]
+    let zones = try! String(contentsOfFile: arguments[2], encoding: .utf8).split(separator: "\n").map { data.timeZones.zone(identifier: String($0))! }
+    let instants = arguments.dropFirst(3).map { Double($0)! }
+    let dates: [ICUDateStyle?] = [nil, .full, .long, .medium, .short]
+    while let locale = readLine() {
+        var out = ""
+        for zone in zones {
+            for date in dates {
+                for time in [ICUDateStyle.full, .long] {
+                    let formatter = data.dateFormat.formatter(date: date, time: time, calendarIdentifier: calendar, among: allCalendars, inLocaleIdentifier: locale)!
+                    let styles = (date.map { "d\($0.rawValue)" } ?? "") + "t\(time.rawValue)"
+                    for seconds in instants {
+                        out += "\(locale)\t\(zone.identifier)\t\(styles)\t\(Int(seconds))\t\(formatter.format(secondsSince1970: seconds, in: zone))\n"
+                    }
+                }
+            }
+        }
+        print(out, terminator: "")
+    }
 case "skeletons":
     // icu4s-verify skeletons <calendar> <skeletons file>     standard input: one locale on each line
     // Each line of the output: locale, calendar, skeleton, the best pattern.

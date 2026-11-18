@@ -177,7 +177,7 @@ wc -l Tests/Golden/dtfmttst-*.tsv | sed 's/^ *//'
 
 # ---------------------------------------------------------------------------------------------------- zones
 zones() {
-oracle icu_offsets.cpp "$I18N"; oracle icu_zones.cpp "$I18N"
+oracle icu_offsets.cpp "$I18N"; oracle icu_zones.cpp "$I18N"; oracle icu_format_zones.cpp "$I18N"
 {
 echo "== zones/rules: the offset of each zone from UTC, at each hour from 1880 to 2045 =="
 $VERIFY offsets -2840140800 2366841600 3600 < $W/zones.txt > $W/offsets-swift.txt
@@ -190,6 +190,12 @@ printf '%s\n' $SAMPLE_ZONES > $W/sample-zones.txt
 $VERIFY zones "$ZONE_PATTERN" $W/sample-zones.txt $ZONE_INSTANTS < $W/locales.txt > $W/zones-swift.txt
 icu $W/icu_zones "$ZONE_PATTERN" $W/sample-zones.txt $ZONE_INSTANTS < $W/locales.txt > $W/zones-icu.txt
 python3 -I -B Verification/compare_lines.py $W/zones-swift.txt $W/zones-icu.txt
+echo
+echo "== the full and long time styles, alone and with each date style: 12 zones, 4 points in time =="
+printf '%s\n' Europe/Berlin America/New_York America/Los_Angeles Asia/Kolkata Asia/Tokyo Australia/Sydney Africa/Cairo America/Sao_Paulo Europe/London UTC Pacific/Apia Asia/Kathmandu > $W/style-zones.txt
+$VERIFY format-zones gregorian $W/style-zones.txt 1704445623 1720958400 0 2174149845 < $W/locales.txt > $W/format-zones-swift.txt
+icu $W/icu_format_zones gregorian $W/style-zones.txt 1704445623 1720958400 0 2174149845 < $W/locales.txt > $W/format-zones-icu.txt
+python3 -I -B Verification/compare_lines.py $W/format-zones-swift.txt $W/format-zones-icu.txt | cut -c1-300
 echo
 echo "== the generic names of a zone (VVVV, v, vvvv): all $(wc -l < $W/zones.txt | tr -d ' ') zones, 3 points in time =="
 $VERIFY zones "VVVV | v | vvvv" $W/zones.txt 1704445623 1720958400 688546800 < $W/locales.txt > $W/generic-swift.txt
