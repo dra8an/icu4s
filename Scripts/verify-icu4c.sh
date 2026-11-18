@@ -158,6 +158,9 @@ $VERIFY calendar-of < $W/calendar-of.txt > $W/calendar-of-swift.txt
 icu $W/icu_calendar_type < $W/calendar-of.txt > $W/calendar-of-icu.txt
 echo "compared: $(wc -l < $W/calendar-of-icu.txt | tr -d ' '). Different: $(diff $W/calendar-of-swift.txt $W/calendar-of-icu.txt | grep -c '^<' || true)"
 echo
+echo "== dates/names: the capitalization of names in a list and alone (contextTransforms), with ICU4C's locale files =="
+python3 -I -B Verification/capitalization_icu_data.py Data/full.pack $ICU_DATA/locales
+echo
 echo "== regions/preferences: the week, the hour cycle and the calendar of each region, with ICU4C's supplementalData =="
 python3 -I -B Verification/region_preferences_icu_data.py Data/full.pack $ICU_DATA/misc/supplementalData.txt
 echo

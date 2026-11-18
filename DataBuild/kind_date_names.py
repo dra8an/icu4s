@@ -223,6 +223,16 @@ class DateNames:
 
     def read(self, locale, root):
         entries = self.own.setdefault(locale, {})
+        # The capitalization of names for a list or menu and for a text alone (contextTransforms): ICU4C reads the whole
+        # table of the nearest locale that has one, so a locale with a table has a value, and the others inherit it.
+        usages = {}
+        for usage in root.findall("./contextTransforms/contextTransformUsage"):
+            usable = [element for element in usage.findall("contextTransform") if cldr.usable(element, self.skipped)]
+            if usable:
+                usages[usage.get("type")] = sum({"uiListOrMenu": 1, "stand-alone": 2}.get(element.get("type"), 0)
+                                                for element in usable if element.text == "titlecase-firstword")
+        if usages:
+            entries[tables.CAPITALIZATION_KEY] = "".join(str(usages.get(name, 0)) for name in tables.CAPITALIZATION_USAGES)
         calendars = root.findall("./dates/calendars/calendar")
         for calendar in calendars:
             if calendar.get("type") not in tables.CALENDARS:
