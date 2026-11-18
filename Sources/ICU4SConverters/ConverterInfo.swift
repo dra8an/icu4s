@@ -108,6 +108,48 @@ extension ICUConverter {
         return Int(standard[standard.index(after: dash)...].prefix { $0.isASCII && $0.isNumber }) ?? 0
     }
 
+    /// ucnv_openCCSID: the converter of a codepage number, by the name "ibm-<number>" (platform 0, IBM) or
+    /// "<number>" (any other platform).
+    public init?(ccsid: Int, platform: Int = 0, names: ICUConverterNames, tables: ICUConverterTables? = nil) {
+        self.init(named: (platform == 0 ? "ibm-" : "") + String(ccsid), names: names, tables: tables)
+    }
+
+    /// ucnv_setSubstChars: sets the substitution bytes, if there are at least minCharSize and at most maxCharSize of
+    /// them (else ICU4C gives U_ILLEGAL_ARGUMENT_ERROR, here false, and nothing changes). A substitution text is
+    /// cleared.
+    @discardableResult
+    public mutating func setSubstituteChars(_ bytes: [UInt8]) -> Bool {
+        guard (minCharSize...maxCharSize).contains(bytes.count) else { return false }
+        substitute = bytes
+        substituteText = nil
+        return true
+    }
+
+    /// ucnv_setSubstString: sets the substitution as a text. It must convert with no error, to at most 32 bytes (else
+    /// false, and nothing changes). A stateful converter (ISO-2022, HZ, EBCDIC_STATEFUL) keeps the text and converts
+    /// it at each substitution; any other keeps the bytes, which substituteChars then gives.
+    @discardableResult
+    public mutating func setSubstituteString(_ text: String) -> Bool {
+        var stopping = self
+        stopping.fromUnicodeCallback = .stop
+        guard let bytes = try? stopping.encodeUnits(Array(text.utf16)), bytes.count <= 32 else { return false }
+        if [.iso2022, .hz, .ebcdicStateful].contains(type) {
+            substituteText = text
+        } else {
+            substitute = bytes
+            substituteText = nil
+        }
+        return true
+    }
+
+    /// ucnv_compareNames: compares two names as the alias table does (letters without case, no other characters
+    /// but digits, no leading zeros): less than 0, 0, or greater than 0.
+    public static func compareNames(_ a: String, _ b: String) -> Int {
+        let x = AliasTable.stripped(Array(a.utf8)), y = AliasTable.stripped(Array(b.utf8))
+        for (p, q) in zip(x, y) where p != q { return Int(p) - Int(q) }
+        return x.count - y.count
+    }
+
     /// ucnv_getSubstChars: the substitution bytes; none while a substitution text is set (SCSU has one from the start).
     public var substituteChars: [UInt8] { substituteText == nil ? substitute : [] }
 
