@@ -40,6 +40,10 @@ def strip_generic(text):
 def values(literal):
     literal = re.sub(r"/\*.*?\*/", "", literal, flags=re.S)
     literal = re.sub(r"#if 0.*?#endif", "", literal, flags=re.S)
+    # A little-endian platform: the #else part of U_IS_BIG_ENDIAN.
+    literal = re.sub(r"#if U_IS_BIG_ENDIAN.*?#else(.*?)#endif", r"\1", literal, flags=re.S)
+    literal = re.sub(r"U16_LEAD\(([^)]*)\)", lambda m: str(0xD7C0 + (int(m.group(1), 0) >> 10)), literal)
+    literal = re.sub(r"U16_TRAIL\(([^)]*)\)", lambda m: str(0xDC00 | (int(m.group(1), 0) & 0x3FF)), literal)
     literal = re.sub(r"//[^\n]*", "", literal)
     items = []
     for item in literal.split(","):

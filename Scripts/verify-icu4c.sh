@@ -425,6 +425,7 @@ python3 -I -B Verification/test_converters.py $ICU_DATA/../test/testdata > Tests
 python3 -I -B Verification/c_test_cases.py $ICU_DATA/.. nucnvtst.c > Tests/Golden/c-test-cases.tsv
 python3 -I -B Verification/c_next_uchar_cases.py $ICU_DATA/.. > Tests/Golden/c-next-uchar-cases.tsv
 python3 -I -B Verification/c_roundtrip_cases.py $ICU_DATA/.. > Tests/Golden/c-roundtrip-cases.tsv
+python3 -I -B Verification/c_callback_cases.py $ICU_DATA/.. > Tests/Golden/c-callback-cases.tsv
 }
 
 # ---------------------------------------------------------------------------------------------------- run
