@@ -61,5 +61,35 @@ import ICU4STestSupport
     @Test func TestFormatMeasuresZeroArg() throws {
         #expect(try measures([], .fullName, "en") == "")
     }
+
+    /// The display name of a unit (MeasureFormat::getUnitDisplayName).
+    @Test func TestDisplayNames() {
+        let cases: [(String, String, ICUNumberOptions.CurrencyWidth, String)] = [
+            ("year", "en", .fullName, "years"),
+            ("year", "ja", .fullName, "\u{5E74}"),
+            ("year", "es", .fullName, "a\u{00F1}os"),
+            ("year", "pt", .fullName, "anos"),
+            ("year", "pt-PT", .fullName, "anos"),
+            ("ampere", "en", .fullName, "amperes"),
+            ("ampere", "ja", .fullName, "\u{30A2}\u{30F3}\u{30DA}\u{30A2}"),
+            ("ampere", "es", .fullName, "amperios"),
+            ("ampere", "pt", .fullName, "amperes"),
+            ("ampere", "pt-PT", .fullName, "amperes"),
+            ("meter-per-second-squared", "pt", .fullName, "metros por segundo ao quadrado"),
+            ("meter-per-second-squared", "pt-PT", .fullName, "metros por segundo quadrado"),
+            ("square-kilometer", "pt", .narrow, "km\u{00B2}"),
+            ("square-kilometer", "pt", .short, "km\u{00B2}"),
+            ("square-kilometer", "pt", .fullName, "quil\u{00F4}metros quadrados"),
+            ("second", "pt-PT", .narrow, "s"),
+            ("second", "pt-PT", .short, "s"),
+            ("second", "pt-PT", .fullName, "segundos"),
+            ("second", "pt", .narrow, "s"),
+            ("second", "pt", .short, "s"),
+            ("second", "pt", .fullName, "segundos"),
+        ]
+        for (unit, locale, width, expected) in cases {
+            #expect(full.unitFormat.displayName(ofUnitIdentifier: unit, width: width, inLocaleIdentifier: locale) == expected, "\(unit) \(locale) \(width)")
+        }
+    }
 }
 

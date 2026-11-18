@@ -222,4 +222,5 @@ ICU4C's tests: `intltest/convtest.cpp` with `testdata/conversion.txt` (data-driv
 - 2026-11-18. U5: `measfmttest.cpp`, the 8 tests of one measure (98 cases, `ICU4CMeasureFormatTests`), all pass. Open in U5: the `MeasureFormat` tests of several measures in one text, numeric time, display names, field positions.
 - 2026-11-18. U5: several measures in one text, `ICUUnitFormat.format(measures:…)` (decision 65), and 5 more tests of `measfmttest.cpp`, all pass. Open in U5: numeric time (needs CLDR's duration patterns in the data), TestDisplayNames, field positions.
 - 2026-11-18. U5: `format(measures:)` compared with ICU4C's `MeasureFormat::formatMeasures` (8 lists, 3 widths, 960 identifiers): 23,021 of 23,040 the same, the rest `sr-Cyrl-ME` (known). It found that MeasureFormat groups as a DecimalFormat (the locale pattern's groups, minimum 1); now the same. In `Scripts/verify-icu4c.sh units`.
+- 2026-11-18. U5: `TestDisplayNames` of `measfmttest.cpp` (21 unit names), all pass. Open in U5: numeric time (CLDR's duration patterns are not in the data yet), field positions.
 
