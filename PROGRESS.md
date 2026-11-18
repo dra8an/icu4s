@@ -90,6 +90,14 @@ ICU4C: `reldatefmt.cpp` (RelativeDateTimeFormatter: "in 3 days", "yesterday", "l
 - [x] B9c. The relative date styles of DateFormat (`UDAT_RELATIVE`: "today", "yesterday" with a time), as `reldtfmt.cpp`. Design (2026-11-18): a new C value `ICURelativeDateStyleFormat` (tables dates/names, dates/patterns, numbers, dates/relative), so an app that does not use it ships no relative data; the code in ICU4S core (it reads the kind 17 by its keys). RelativeDateFormat: the date and time patterns of the styles; the day texts -2..2 of the long field "day" (fields/day/relative); the glue: the standard date-time pattern of the date style (DateTimePatterns 9 to 12, not "at time"); the day difference from a "now" that the caller gives (ICU4C takes the clock); the relative text quoted into the glue when there is a time; capitalization (contextTransforms/relative for list and stand-alone). Oracle: udat_open with UDAT_*_RELATIVE and a fixed now (ICU4C takes the clock: the oracle formats now ± days).
 - [x] B9d. ICU4C's tests: `reldatefmttest.cpp`, `crelativedateformattest.c`, the relative cases of `format.txt` and `cdattst.c` (TestRelativeDateFormat).
 
+### Plan of B10, date intervals (2026-11-18)
+
+ICU4C: `dtitvinf.cpp` (DateIntervalInfo: the interval patterns of a locale and calendar, the best skeleton) and `dtitvfmt.cpp` (DateIntervalFormat: "Jan 10 – 20, 2007", "10:00 – 11:30 AM"). Data: `intervalFormats` of each calendar in CLDR (`intervalFormatItem` by skeleton and greatest difference, `intervalFormatFallback`), as ICU4C's `intervalFormats` resources; root has aliases between calendars, as for the patterns.
+
+- [ ] B10a. Data: a new kind `dates/intervals` (code 18; the manifest format already names it), cut by locale and calendar, made as the kind dates/patterns (the same fallbacks of calendars); compared with ICU4C's `intervalFormats` value by value.
+- [ ] B10b. The port: `ICUDateIntervalFormat` (tables dates/names, dates/patterns, numbers, dates/intervals) and its formatter for a skeleton: the best skeleton, the adjusted field widths, the first and second part of a pattern, the fallback with the date-time pattern. Oracle: `udtitvfmt` for skeletons × pairs of dates (each field differing) × 960 identifiers.
+- [ ] B10c. ICU4C's tests: `dtifmtts.cpp`, `cdateintervalformattest.c`.
+
 ### The state of date formatting (2026-11-17)
 Done: names, styles, patterns, skeletons, 19 calendars, weeks, time zones (rules, all name forms), alias locales; compared with ICU4C for 960 identifiers; ICU4C's own tests where they format (`format.txt`, `dtptngts.cpp` in part, `dtfmttst.cpp` in part, `erarulestest.cpp` in part).
 
