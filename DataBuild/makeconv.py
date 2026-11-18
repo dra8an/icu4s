@@ -430,10 +430,10 @@ def optimize_states(states, data):
 
 
 class Mapping:
-    __slots__ = ("u", "b", "f", "move")
+    __slots__ = ("u", "b", "f", "move", "units")
 
     def __init__(self, u, b, f):
-        self.u, self.b, self.f, self.move = u, b, f, 0
+        self.u, self.b, self.f, self.move, self.units = u, b, f, 0, None
 
 
 def unicode_key(m):
@@ -1411,6 +1411,370 @@ class MBCSData:
         return bytes(out)
 
 
+# gencnvex.c --------------------------------------------------------------------------------------------------
+
+TO_U_BYTE_SHIFT, TO_U_VALUE_MASK, TO_U_MIN_CODE_POINT, TO_U_ROUNDTRIP_FLAG = 24, 0xffffff, 0x1f0000, 1 << 23
+TO_U_LENGTH_SHIFT, TO_U_LENGTH_OFFSET = 18, 12
+EXT_STAGE_2_LEFT_SHIFT, EXT_STAGE_3_GRANULARITY = 2, 4
+FROM_U_LENGTH_SHIFT, FROM_U_ROUNDTRIP_FLAG, FROM_U_GOOD_ONE_WAY_FLAG, FROM_U_SUBCHAR1 = 24, 1 << 31, 0x40000000, 0x80000001
+
+
+def utf16(code_points):
+    units = []
+    for c in code_points:
+        if c > 0xffff:
+            units += [0xd7c0 + (c >> 10), 0xdc00 | (c & 0x3ff)]
+        else:
+            units.append(c)
+    return units
+
+
+class CnvExtData:
+    def __init__(self, ucm):
+        self.ucm = ucm
+        self.to_u_table = []
+        self.to_u_uchars = []
+        self.from_u_uchars = []
+        self.from_u_values = []
+        self.from_u_bytes = bytearray()
+        self.stage1 = [0] * STAGE_1_SIZE
+        self.stage2 = [0] * STAGE_2_SIZE
+        self.stage3 = [0] * (0x10000 << EXT_STAGE_2_LEFT_SHIFT)
+        self.stage3b = [0] * 0x10000
+        self.stage1_top = self.stage2_top = self.stage3_top = self.stage3b_top = 0
+        self.stage3_sub1_block = 0
+        self.max_in_bytes = self.max_out_bytes = self.max_bytes_per_uchar = 0
+        self.max_in_uchars = self.max_out_uchars = self.max_uchars_per_byte = 0
+
+    # to Unicode
+
+    def reduce_to_u_mappings(self, table):
+        """reduceToUMappings: only roundtrips and toUnicode fallbacks, in byte order."""
+        mappings, order = table.mappings, table.reverse
+        kept = [index for index in order if mappings[index].f in (0, 3)]
+        table.reverse = kept + order[len(kept):]
+        return len(kept)
+
+    def to_unicode_value(self, m):
+        """getToUnicodeValue."""
+        if len(m.u) == 1:
+            length = 2 if m.u[0] > 0xffff else 1
+            value = TO_U_MIN_CODE_POINT + m.u[0]
+        else:
+            units = utf16(m.u)
+            length = len(units)
+            value = ((length + TO_U_LENGTH_OFFSET) << TO_U_LENGTH_SHIFT) | len(self.to_u_uchars)
+            self.to_u_uchars += units
+        if m.f == 0:
+            value |= TO_U_ROUNDTRIP_FLAG
+        self.max_in_bytes = max(self.max_in_bytes, len(m.b))
+        self.max_out_uchars = max(self.max_out_uchars, length)
+        self.max_uchars_per_byte = max(self.max_uchars_per_byte, (length + (len(m.b) - 1)) // len(m.b))
+        return value
+
+    def generate_to_u_table(self, table, start, limit, unit_index, default_value):
+        """generateToUTable: one section, and the sections below it."""
+        mappings, order = table.mappings, table.reverse
+        low = mappings[order[start]].b[unit_index]
+        unique, prev, high = 1, low, low
+        for i in range(start + 1, limit):
+            high = mappings[order[i]].b[unit_index]
+            if high != prev:
+                prev = high
+                unique += 1
+        count = high - low + 1
+        if not (count < 0x100 and (unit_index == 0 or unique >= (3 * count) // 4)):
+            count = unique
+        if count >= 0x100:
+            raise TableError("toUnicode extension table section overflow")
+        base = len(self.to_u_table)
+        self.to_u_table += [0] * (1 + count)
+        self.to_u_table[base] = (count << TO_U_BYTE_SHIFT) | default_value
+        section = base + 1
+        prev, j = low - 1, 0
+        for i in range(start, limit):
+            high = mappings[order[i]].b[unit_index]
+            if high != prev:
+                if count > unique:
+                    prev += 1
+                    while prev < high:
+                        self.to_u_table[section + j] = (prev << TO_U_BYTE_SHIFT) | i
+                        j += 1
+                        prev += 1
+                else:
+                    prev = high
+                self.to_u_table[section + j] = (high << TO_U_BYTE_SHIFT) | i
+                j += 1
+        sub_limit = self.to_u_table[section] & TO_U_VALUE_MASK
+        for j in range(count):
+            sub_start = sub_limit
+            sub_limit = (self.to_u_table[section + j + 1] & TO_U_VALUE_MASK) if j + 1 < count else limit
+            self.to_u_table[section + j] &= ~TO_U_VALUE_MASK & 0xffffffff
+            if sub_start == sub_limit:
+                continue
+            default_value = 0
+            m = mappings[order[sub_start]]
+            if len(m.b) == unit_index + 1:
+                sub_start += 1
+                if sub_start < sub_limit and len(mappings[order[sub_start]].b) == unit_index + 1:
+                    raise TableError("multiple mappings from the same bytes")
+                default_value = self.to_unicode_value(m)
+            if sub_start == sub_limit:
+                self.to_u_table[section + j] |= default_value
+            else:
+                self.to_u_table[section + j] |= len(self.to_u_table)
+                self.generate_to_u_table(table, sub_start, sub_limit, unit_index + 1, default_value)
+
+    # from Unicode
+
+    def prepare_from_u_mappings(self, table):
+        """prepareFromUMappings: the mappings for fromUnicode, in Unicode order; all code points but the first in
+        UTF-16, as `units` (the first code point counts as 2 units, so the UTF-16 units start at index 2)."""
+        order = []
+        for index, m in enumerate(table.mappings):
+            if m.f >= 0:
+                m.f &= 0x0f
+            if m.f in (0, 1, 4) or (m.f == 2 and len(m.b) == 1):
+                order.append(index)
+        table.reverse = order + table.reverse[len(order):]
+        for index in order:
+            m = table.mappings[index]
+            m.units = [m.u[0] & 0xffff, m.u[0] >> 16] + utf16(m.u[1:]) if len(m.u) > 1 else None
+        return len(order)
+
+    @staticmethod
+    def unit_length(m):
+        return 1 if m.units is None else len(m.units)
+
+    def from_u_bytes_value(self, m):
+        """getFromUBytesValue."""
+        if m.f == 2:
+            return FROM_U_SUBCHAR1
+        data = m.b
+        if len(data) <= 3:
+            value = 0
+            for byte in data:
+                value = (value << 8) | byte
+        else:
+            value = len(self.from_u_bytes)
+            self.from_u_bytes += data
+        value |= len(data) << FROM_U_LENGTH_SHIFT
+        if m.f == 0:
+            value |= FROM_U_ROUNDTRIP_FLAG
+        elif m.f == 4:
+            value |= FROM_U_GOOD_ONE_WAY_FLAG
+        first = 2 if m.u[0] > 0xffff else 1
+        length = first if m.units is None else first + len(m.units) - 2
+        self.max_in_uchars = max(self.max_in_uchars, length)
+        self.max_out_bytes = max(self.max_out_bytes, len(data))
+        self.max_bytes_per_uchar = max(self.max_bytes_per_uchar, (len(data) + (length - 1)) // length)
+        return value
+
+    def generate_from_u_table(self, table, start, limit, unit_index, default_value):
+        """generateFromUTable: one section for binary search, and the sections below it."""
+        mappings, order = table.mappings, table.reverse
+        low = mappings[order[start]].units[unit_index]
+        unique, prev = 1, low
+        for i in range(start + 1, limit):
+            high = mappings[order[i]].units[unit_index]
+            if high != prev:
+                prev = high
+                unique += 1
+        count = unique
+        base = len(self.from_u_uchars)
+        self.from_u_uchars += [0] * (1 + count)
+        self.from_u_values += [0] * (1 + count)
+        self.from_u_uchars[base] = count
+        self.from_u_values[base] = default_value
+        section = base + 1
+        prev, j = low - 1, 0
+        for i in range(start, limit):
+            high = mappings[order[i]].units[unit_index]
+            if high != prev:
+                prev = high
+                self.from_u_uchars[section + j] = high
+                self.from_u_values[section + j] = i
+                j += 1
+        sub_limit = self.from_u_values[section]
+        for j in range(count):
+            sub_start = sub_limit
+            sub_limit = self.from_u_values[section + j + 1] if j + 1 < count else limit
+            default_value = 0
+            m = mappings[order[sub_start]]
+            if self.unit_length(m) == unit_index + 1:
+                sub_start += 1
+                if sub_start < sub_limit and self.unit_length(mappings[order[sub_start]]) == unit_index + 1:
+                    raise TableError("multiple mappings from the same code points")
+                default_value = self.from_u_bytes_value(m)
+            if sub_start == sub_limit:
+                self.from_u_values[section + j] = default_value
+            else:
+                self.from_u_values[section + j] = len(self.from_u_values)
+                self.generate_from_u_table(table, sub_start, sub_limit, unit_index + 1, default_value)
+
+    def add_from_u_trie_entry(self, c, value):
+        """addFromUTrieEntry: code points come in rising order; the trie is built compacted."""
+        if value == 0:
+            return
+        i1 = c >> 10
+        if i1 >= self.stage1_top:
+            self.stage1_top = i1 + 1
+        next_offset = (c >> 4) & 0x3f
+        if self.stage1[i1] == 0:
+            new_block = self.stage2_top
+            least = new_block - next_offset
+            while least < new_block and self.stage2[new_block - 1] == 0:
+                new_block -= 1
+            self.stage1[i1] = new_block
+            self.stage2_top = new_block + STAGE_2_BLOCK_SIZE
+            if self.stage2_top > len(self.stage2):
+                raise TableError("too many stage 2 entries")
+        i2 = self.stage1[i1] + next_offset
+        next_offset = c & 0xf
+        if self.stage2[i2] == 0:
+            new_block = self.stage3_top
+            least = new_block - next_offset
+            while least < new_block and self.stage3[new_block - 1] == 0:
+                new_block -= 1
+            new_block = (new_block + (EXT_STAGE_3_GRANULARITY - 1)) & ~(EXT_STAGE_3_GRANULARITY - 1)
+            self.stage2[i2] = new_block >> EXT_STAGE_2_LEFT_SHIFT
+            self.stage3_top = new_block + STAGE_3_BLOCK_SIZE
+            if self.stage3_top > len(self.stage3):
+                raise TableError("too many stage 3 entries")
+        i3 = (self.stage2[i2] << EXT_STAGE_2_LEFT_SHIFT) + next_offset
+        if value == FROM_U_SUBCHAR1:
+            self.stage3[i3] = 1
+            if next_offset == STAGE_3_BLOCK_SIZE - 1:
+                least = i3 - next_offset
+                while least < i3 and self.stage3[least] == 1:
+                    least += 1
+                if least == i3:
+                    if self.stage3_sub1_block != 0:
+                        self.stage2[i2] = self.stage3_sub1_block
+                        self.stage3_top -= STAGE_3_BLOCK_SIZE
+                        for k in range(self.stage3_top, self.stage3_top + STAGE_3_BLOCK_SIZE):
+                            self.stage3[k] = 0
+                    else:
+                        self.stage3_sub1_block = self.stage2[i2]
+        else:
+            i3b = self.stage3b_top
+            self.stage3b_top += 1
+            if i3b >= len(self.stage3b):
+                raise TableError("too many stage 3b entries")
+            self.stage3[i3] = i3b
+            self.stage3b[i3b] = value
+
+    def generate_from_u_trie(self, table, count):
+        """generateFromUTrie."""
+        if count == 0:
+            return
+        mappings, order = table.mappings, table.reverse
+        next_c = mappings[order[0]].u[0]
+        sub_limit = 0
+        while sub_limit < count:
+            sub_start = sub_limit
+            c = next_c
+            while next_c == c:
+                sub_limit += 1
+                if sub_limit >= count:
+                    break
+                next_c = mappings[order[sub_limit]].u[0]
+            value = 0
+            m = mappings[order[sub_start]]
+            if len(m.u) == 1:
+                sub_start += 1
+                if sub_start < sub_limit and len(mappings[order[sub_start]].u) == 1:
+                    raise TableError("multiple mappings from the same code point")
+                value = self.from_u_bytes_value(m)
+            if sub_start == sub_limit:
+                self.add_from_u_trie_entry(c, value)
+            else:
+                self.add_from_u_trie_entry(c, len(self.from_u_values))
+                self.generate_from_u_table(table, sub_start, sub_limit, 2, value)
+
+    def add_table(self, table, static):
+        """CnvExtAddTable: makeToUTable, then makeFromUTable."""
+        if table.unicode_mask & UCNV_HAS_SURROGATES:
+            raise TableError("mappings for surrogate code points")
+        static.conversion_type = UCNV_MBCS
+        count = self.reduce_to_u_mappings(table)
+        self.generate_to_u_table(table, 0, count, 0, 0)
+        count = self.prepare_from_u_mappings(table)
+        self.stage2_top = STAGE_2_FIRST_ASSIGNED
+        self.stage3_top = STAGE_3_BLOCK_SIZE
+        self.stage3b[1] = FROM_U_SUBCHAR1
+        self.stage3b_top = 2
+        self.from_u_uchars.append(0)
+        self.from_u_values.append(0)
+        self.generate_from_u_trie(table, count)
+        for i in range(self.stage1_top):
+            self.stage1[i] = (self.stage1[i] + self.stage1_top) & 0xffff
+
+    def write(self, with_base):
+        """CnvExtWrite: the header of an extension-only table if there is no base table, then the extension data."""
+        out = bytearray()
+        if not with_base:
+            name = self.ucm.base_name.encode("ascii") + b"\0"
+            while len(name) & 3:
+                name += b"\0"
+            header_size = 8 * 4 + len(name)
+            out += bytes((4, 2, 0, 0)) + struct.pack("<7I", 0, 0, 0, 0, 0, (header_size << 8) | OUTPUT_EXT_ONLY, 0) + name
+        indexes = [0] * 32
+        top = 0
+        indexes[0] = 32
+        top += 32 * 4
+        indexes[1] = top
+        indexes[2] = len(self.to_u_table)
+        top += len(self.to_u_table) * 4
+        indexes[3] = top
+        indexes[4] = len(self.to_u_uchars)
+        top += len(self.to_u_uchars) * 2
+        indexes[5] = top
+        top += len(self.from_u_uchars) * 2
+        if top & 3:
+            self.from_u_uchars.append(0)
+            self.from_u_values.append(0)
+            top += 2
+        indexes[7] = len(self.from_u_uchars)
+        indexes[6] = top
+        top += len(self.from_u_values) * 4
+        indexes[8] = top
+        top += len(self.from_u_bytes)
+        if top & 1:
+            self.from_u_bytes.append(0)
+            top += 1
+        indexes[9] = len(self.from_u_bytes)
+        indexes[10] = top
+        indexes[11] = self.stage1_top
+        indexes[12] = self.stage1_top + self.stage2_top
+        top += indexes[12] * 2
+        indexes[13] = top
+        top += self.stage3_top * 2
+        if top & 3:
+            self.stage3[self.stage3_top] = 0
+            self.stage3_top += 1
+            top += 2
+        indexes[14] = self.stage3_top
+        indexes[15] = top
+        indexes[16] = self.stage3b_top
+        top += self.stage3b_top * 4
+        indexes[31] = top
+        indexes[17] = (self.max_in_bytes << 16) | (self.max_out_bytes << 8) | self.max_bytes_per_uchar
+        indexes[18] = (self.max_in_uchars << 16) | (self.max_out_uchars << 8) | self.max_uchars_per_byte
+        indexes[19] = self.ucm.ext.unicode_mask
+        out += struct.pack("<32I", *indexes)
+        out += struct.pack("<%dI" % len(self.to_u_table), *self.to_u_table)
+        out += struct.pack("<%dH" % len(self.to_u_uchars), *self.to_u_uchars)
+        out += struct.pack("<%dH" % len(self.from_u_uchars), *self.from_u_uchars)
+        out += struct.pack("<%dI" % len(self.from_u_values), *self.from_u_values)
+        out += bytes(self.from_u_bytes)
+        out += struct.pack("<%dH" % self.stage1_top, *self.stage1[:self.stage1_top])
+        out += struct.pack("<%dH" % self.stage2_top, *self.stage2[:self.stage2_top])
+        out += struct.pack("<%dH" % self.stage3_top, *self.stage3[:self.stage3_top])
+        out += struct.pack("<%dI" % self.stage3b_top, *self.stage3b[:self.stage3b_top])
+        return bytes(out)
+
+
 # createConverter of makeconv ------------------------------------------------------------------------------------
 
 
@@ -1420,28 +1784,76 @@ def create_converter(path):
     ucm, static, is_base = read_file(path)
     static.file_name = os.path.basename(path).rsplit(".", 1)[0]
     states = ucm.states
-    if not is_base:
-        raise NotImplementedError("a file that extends another (<icu:base>)")
-    mbcs = MBCSData(ucm)
-    if not mbcs.is_valid(static.sub_char):
+    if is_base:
+        # A normal .cnv file with a base table and an optional extension table.
+        mbcs = MBCSData(ucm)
+        if not mbcs.is_valid(static.sub_char):
+            raise TableError("the substitution character is not valid")
+        if static.sub_char1 and not mbcs.is_valid(bytes((static.sub_char1,))):
+            raise TableError("<subchar1> is not valid")
+        if ucm.ext.mappings and not check_base_ext(states, ucm.base, ucm.ext, ucm.ext, 0):
+            raise TableError("the base and the extension table do not fit together")
+        if ucm.base.flags_type & FLAGS_EXPLICIT:
+            ucm.base.sort()
+        mbcs.add_table(ucm.base, static)
+        # Mappings that fit into the base toUnicode table but not into its fromUnicode table move.
+        ucm.base.move_mappings(ucm.ext)
+        ucm.ext.sort()
+        extension = None
+        if ucm.ext.mappings:
+            extension = CnvExtData(ucm)
+            extension.add_table(ucm.ext, static)
+        data = static.pack() + mbcs.write(static, extension is not None)
+        if extension is not None:
+            data += extension.write(True)
+        return data, static, ucm
+    # An extension-only table: <icu:base> names the file of the base table.
+    base_ucm, base_static, base_is_base = read_file(os.path.join(os.path.dirname(path), ucm.base_name + ".ucm"))
+    if not base_is_base:
+        raise TableError("the base table of an extension-only table is not a base table")
+    extension = CnvExtData(ucm)
+    base_states = base_ucm.states
+    if states.conversion_type == UCNV_DBCS:
+        states.min_char_length = static.min_bytes = 2
+    elif states.min_char_length == 0:
+        states.min_char_length = static.min_bytes = base_states.min_char_length
+    if states.max_char_length < states.min_char_length:
+        states.max_char_length = static.max_bytes = base_states.max_char_length
+    if not static.sub_char:
+        static.sub_char = base_static.sub_char
+    flags = 0
+    for m in base_ucm.base.mappings:
+        if m.f == 1:
+            flags |= 1
+        elif m.f == 3:
+            flags |= 2
+        if flags == 3:
+            break
+    static.has_from_u_fallback = bool(flags & 1)
+    static.has_to_u_fallback = bool(flags & 2)
+    if base_states.count_chars(static.sub_char) != 1:
         raise TableError("the substitution character is not valid")
-    if static.sub_char1 and not mbcs.is_valid(bytes((static.sub_char1,))):
+    if static.sub_char1 and base_states.count_chars(bytes((static.sub_char1,))) != 1:
         raise TableError("<subchar1> is not valid")
-    if ucm.ext.mappings and not check_base_ext(states, ucm.base, ucm.ext, ucm.ext, 0):
+    if any(base_states.count_chars(m.b) < 1 for m in ucm.ext.mappings):
+        raise TableError("an extension mapping that is not valid in the base table")
+    if not check_base_ext(base_states, base_ucm.base, ucm.ext, ucm.ext, 0):
         raise TableError("the base and the extension table do not fit together")
-    elif not ucm.ext.mappings and ucm.base.flags_type & FLAGS_EXPLICIT:
-        ucm.base.sort()
-    if ucm.ext.mappings:
-        # As makeconv: the check above sorted the base table, which the else branch also does.
-        pass
-    mbcs.add_table(ucm.base, static)
-    ucm.base.move_mappings(ucm.ext)
-    ucm.ext.sort()
-    has_extension = bool(ucm.ext.mappings)
-    data = static.pack() + mbcs.write(static, has_extension)
-    if has_extension:
-        raise NotImplementedError("extension tables")
-    return data, static, ucm
+    if states.max_char_length > 1:
+        # As makeconv: the mappings that MBCSAddTable would move, with a "pessimistic" UTF-8-friendly table.
+        dummy = MBCSData(base_ucm)
+        dummy.utf8_friendly, dummy.utf8_max = True, MBCS_UTF8_MAX
+        moved = 0
+        for m in base_ucm.base.mappings:
+            if not dummy.ok_for_base_from_unicode(m.b, m.u[0], m.f):
+                m.f |= FROM_U_EXT_FLAG
+                m.move = MOVE_TO_EXT
+                moved += 1
+        if moved:
+            base_ucm.base.move_mappings(ucm.ext)
+            ucm.ext.sort()
+    extension.add_table(ucm.ext, static)
+    return static.pack() + extension.write(False), static, ucm
 
 
 def icu_cnv_payload(path):

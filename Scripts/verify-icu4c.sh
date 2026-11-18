@@ -7,7 +7,8 @@
 #        Scripts/verify-icu4c.sh --list               the components, and what each compares
 # The components: dates zones numbers units names converters.
 # The ICU4C install must have its full data. The defaults are the build of experiment 02; to use another one, set
-# ICU (the prefix of the install) and ICU_DATA (the data folder of the ICU source).
+# ICU (the prefix of the install) and ICU_DATA (the data folder of the ICU source), and ICU_CNV (the folder of the .cnv
+# files of its data build).
 set -e
 cd "$(dirname "$0")/.."
 ICU=${ICU:-experiments/02-icu4c-manifest/work/icu-full}
@@ -336,6 +337,11 @@ cat $W/convert-cases1.txt $W/convert-cases2.txt > $W/convert-cases.txt
 $VERIFY convert < $W/convert-cases.txt > $W/convert-swift.txt
 icu $W/icu_convert < $W/convert-cases.txt > $W/convert-icu.txt
 python3 -I -B Verification/compare_conversions.py $W/convert-swift.txt $W/convert-icu.txt | cut -c1-300
+# The tables of the converters with a mapping table, made by the data build from ICU4C's mapping files, with the
+# .cnv files that ICU4C's own makeconv made from them, byte by byte.
+echo
+echo "== the tables of the converters with a mapping table, with ICU4C's .cnv files =="
+python3 -I -B Verification/converters_icu_data.py $ICU_DATA/mappings ${ICU_CNV:-experiments/02-icu4c-manifest/work/build-full/data/out/build/icudt80l} --show 10
 } | tee Verification/results/converters.txt
 python3 -I -B Verification/write_goldens.py converters $W
 # The cases of ICU4C's data-driven conversion test (testdata/conversion.txt), for its port.
