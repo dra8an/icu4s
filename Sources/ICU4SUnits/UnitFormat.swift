@@ -168,6 +168,32 @@ extension ICUUnitFormat {
         resolve(unitIdentifier, options, identifier)
     }
 
+    /// Several measures in one text, as MeasureFormat::formatMeasures of ICU4C: "4 hours, 23 minutes, 16 seconds".
+    /// Each measure but the last is a whole number, rounded down; the last has the settings `options`. The width is
+    /// `options.currencyWidth`, also for the list patterns of units that join them. nil when the data has a unit
+    /// or the list patterns not.
+    public func format(measures: [(value: Double, unitIdentifier: String)], _ options: ICUNumberOptions = ICUNumberOptions(),
+                       inLocaleIdentifier identifier: String) -> String? {
+        var texts: [String] = []
+        for (index, measure) in measures.enumerated() {
+            var settings = options
+            if index < measures.count - 1 {
+                // ICU4C's integer format: no fraction digits, rounded toward zero.
+                settings = ICUNumberOptions()
+                settings.currencyWidth = options.currencyWidth
+                settings.precision = .fraction(min: 0, max: 0)
+                settings.roundingMode = .down
+            }
+            let formatter = resolve(measure.unitIdentifier, settings, identifier)
+            guard formatter.missing.isEmpty else { return nil }
+            texts.append(formatter.format(measure.value))
+        }
+        if texts.count <= 1 { return texts.first ?? "" }
+        let data = UnitData(table: TableReader(table: self.units, locales: self.locales, kind: 10, name: "units"), locale: identifier)
+        guard let list = (0..<4).map({ data.listPattern(width: options.currencyWidth.unitWidth, part: $0) }) as? [String] else { return nil }
+        return MixedUnitPatterns.joined(texts, list: list)
+    }
+
     /// The name of a unit: "meters", "m". nil for a unit that the data does not have.
     public func displayName(ofUnitIdentifier unit: String, width: ICUNumberOptions.CurrencyWidth = .short, inLocaleIdentifier identifier: String) -> String? {
         let data = UnitData(table: TableReader(table: self.units, locales: self.locales, kind: 10, name: "units"), locale: identifier)

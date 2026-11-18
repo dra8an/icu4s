@@ -82,7 +82,10 @@ struct MixedUnitPatterns: Sendable {
     }
 
     /// ListFormatter::format of ICU4C.
-    func joined(_ items: [String]) -> String {
+    func joined(_ items: [String]) -> String { MixedUnitPatterns.joined(items, list: list) }
+
+    /// ListFormatter::format of ICU4C, with the 4 list patterns: for 2 items, the start, the middle, the end.
+    static func joined(_ items: [String], list: [String]) -> String {
         switch items.count {
         case 0: return ""
         case 1: return items[0]
