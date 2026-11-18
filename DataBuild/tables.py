@@ -35,7 +35,7 @@ A table (one symbol for each kind, for example icu4s_dates_names_v1):
     4       2     format version (3)
     6       2     kind code (1 = names/regions, 2 = dates/names, 3 = numbers, 4 = dates/patterns, 5 = zones/rules,
                   6 = zones/names, 7 = plurals, 8 = numbers/compact, 9 = currencies, 10 = units,
-                  11 = units/conversion, 12 = names/languages, 13 = names/scripts, 14 = names/locales)
+                  11 = units/conversion, 12 = names/languages, 13 = names/scripts, 14 = names/locales, 15 = converters)
     8       4     length of the table in bytes
     12      4     stamp of the list of locales that the table belongs to
     16      4     number of locales that have entries in this table
@@ -57,6 +57,7 @@ A table (one symbol for each kind, for example icu4s_dates_names_v1):
     keys: one key for each entry, sorted inside each locale
     text references: one 32 bit offset into the text pool for each entry
     text pool: each text is a 16 bit length and UTF-8 bytes. Equal texts are stored once.
+        In the kinds of LARGE_VALUE_KINDS (converters), the length has 32 bits.
     "not complete" bits: one bit for each locale of the list. The bit is set when a cut
         removed a part of the data that this locale has in this kind.
 
@@ -166,9 +167,10 @@ HEADER = 64
 NO_PARENT = 0xFFFF
 
 KIND_CODES = {"names/regions": 1, "dates/names": 2, "numbers": 3, "dates/patterns": 4, "zones/rules": 5, "zones/names": 6, "plurals": 7,
-              "numbers/compact": 8, "currencies": 9, "units": 10, "units/conversion": 11, "names/languages": 12, "names/scripts": 13, "names/locales": 14}
+              "numbers/compact": 8, "currencies": 9, "units": 10, "units/conversion": 11, "names/languages": 12, "names/scripts": 13, "names/locales": 14,
+              "converters": 15}
 KIND_NAMES = {code: name for name, code in KIND_CODES.items()}
-KEY_SIZES = {"names/regions": 2, "dates/names": 4, "numbers": 4, "dates/patterns": 4, "zones/rules": 4, "zones/names": 4, "plurals": 2, "numbers/compact": 4, "currencies": 4, "units": 4, "units/conversion": 4, "names/languages": 4, "names/scripts": 4, "names/locales": 4}
+KEY_SIZES = {"names/regions": 2, "dates/names": 4, "numbers": 4, "dates/patterns": 4, "zones/rules": 4, "zones/names": 4, "plurals": 2, "numbers/compact": 4, "currencies": 4, "units": 4, "units/conversion": 4, "names/languages": 4, "names/scripts": 4, "names/locales": 4, "converters": 4}
 # The kinds that a cut can limit to some currencies.
 CURRENCY_KINDS = {"currencies"}
 # The kinds that a cut can limit to some units of measure.
@@ -256,7 +258,11 @@ def currency_name(code):
 # The kinds that a cut can limit to some time zones.
 ZONE_KINDS = {"zones/rules", "zones/names"}
 # The kinds whose values are bytes, not text.
-BINARY_KINDS = {"zones/rules"}
+BINARY_KINDS = {"zones/rules", "converters"}
+# The kinds whose values have a length of 32 bits (a converter can be more than 64 KB).
+LARGE_VALUE_KINDS = {"converters"}
+# The kinds that a cut can limit to some converters.
+CONVERTER_KINDS = {"converters"}
 # The kinds whose keys start with a calendar and a set, and that have the fallbacks of root.
 CALENDAR_KINDS = {"dates/names", "dates/patterns"}
 
@@ -519,6 +525,16 @@ class Table:
                 result.entries[locale] = left
         return result
 
+    def cut_converters(self, asked):
+        """converters: the table with these converters (ICU4C's names: "ibm-1252_P100-2000")."""
+        numbers = {name_number28(name) for name in asked}
+        result = Table(self.kind)
+        for locale, entries in self.entries.items():
+            left = {key: value for key, value in entries.items() if key in numbers}
+            if left:
+                result.entries[locale] = left
+        return result
+
     def cut_units(self, asked, conversion=False):
         """units: the table with these units ("meter", or with the category: "length-meter").
         What belongs to no unit (the patterns that make a compound unit: "per", square, "kilo") stays only when
@@ -635,7 +651,7 @@ class Table:
             if text not in placed:
                 data = text if isinstance(text, bytes) else text.encode("utf-8")
                 placed[text] = len(pool)
-                pool.extend(struct.pack("<H", len(data)) + data)
+                pool.extend(struct.pack("<I" if self.kind in LARGE_VALUE_KINDS else "<H", len(data)) + data)
             return placed[text]
 
         size = KEY_SIZES[self.kind]
@@ -694,8 +710,10 @@ class Table:
             raise ValueError("the table belongs to another list of locales")
 
         def text(ref):
-            (length,) = struct.unpack_from("<H", data, pool_at + ref)
-            value = data[pool_at + ref + 2:pool_at + ref + 2 + length]
+            large = KIND_NAMES[kind] in LARGE_VALUE_KINDS
+            (length,) = struct.unpack_from("<I" if large else "<H", data, pool_at + ref)
+            start = pool_at + ref + (4 if large else 2)
+            value = data[start:start + length]
             return bytes(value) if KIND_NAMES[kind] in BINARY_KINDS else value.decode("utf-8")
 
         table = Table(KIND_NAMES[kind])
@@ -783,6 +801,7 @@ class DataSet:
         requests: kind -> {"locales": a list, or None for all; "calendars": a list, or None for all;
                            "zones": a list of time zones, or None for all;
                            "currencies": a list of currencies, or None for all;
+                           "converters": a list of converters (ICU4C's names), or None for all;
                            "systems": for the kind numbers, more numbering systems to ship}
 
         The list of the result has the locales that a table keeps, and helper records. A helper
@@ -813,6 +832,8 @@ class DataSet:
                 table = table.cut_zones(zones)
             if request.get("currencies") is not None and kind in CURRENCY_KINDS:
                 table = table.cut_currencies(request["currencies"])
+            if request.get("converters") is not None and kind in CONVERTER_KINDS:
+                table = table.cut_converters(request["converters"])
             if request.get("units") is not None and kind in UNIT_KINDS:
                 table = table.cut_units(request["units"], conversion="units/conversion" in requests)
             if request.get("locales") is not None and kind in CURRENCY_KINDS:

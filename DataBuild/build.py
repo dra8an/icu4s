@@ -23,6 +23,7 @@ sys.path.insert(0, HERE)
 import cldr                 # noqa: E402
 import tables               # noqa: E402
 from kind_compact import Compact              # noqa: E402
+from kind_converters import Converters        # noqa: E402
 from kind_currencies import Currencies        # noqa: E402
 from kind_units import Units                  # noqa: E402
 from kind_unit_conversion import UnitConversion  # noqa: E402
@@ -59,6 +60,7 @@ SYMBOLS = {
     "names/languages": "icu4s_names_languages_v1",
     "names/scripts": "icu4s_names_scripts_v1",
     "names/locales": "icu4s_names_locales_v1",
+    "converters": "icu4s_converters_v1",
 }
 # The values that app code names: (Swift type, C type, Swift name of the value, what it is, [(field, kind)]).
 # A value refers to the tables of its kinds and to the list of locales.
@@ -89,6 +91,7 @@ VALUES = [
      "Numbers with a unit of measure that are converted: mixed units (5 ft, 3 in), and the unit that a region prefers",
      [("numbers", "numbers"), ("units", "units"), ("plurals", "plurals"), ("conversion", "units/conversion")]),
     ("ICUPluralRules", "icu4s_plural_rules", "table", "The plural rules: which form of a word goes with a number", [("table", "plurals")]),
+    ("ICUConverterTables", "icu4s_converter_tables", "table", "The tables of the converters between Unicode and other charsets", [("table", "converters")]),
 ]
 
 
@@ -98,7 +101,8 @@ def pack(args):
     rules = ZoneRules()
     numbers = Numbers(args.cldr)
     kinds = [Regions(), DateNames(args.cldr), numbers, DatePatterns(), rules, ZoneNames(args.cldr, rules), Plurals(args.cldr), Compact(),
-             Currencies(args.cldr, numbers), Units(args.cldr), UnitConversion(args.cldr), Languages(args.cldr), Scripts(), LocaleNames(args.cldr)]
+             Currencies(args.cldr, numbers), Units(args.cldr), UnitConversion(args.cldr), Languages(args.cldr), Scripts(), LocaleNames(args.cldr),
+             Converters(args.mappings)]
     for locale, root in cldr.main_files(args.cldr, shipped):
         for kind in kinds:
             kind.read(locale, root)
@@ -253,6 +257,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("command", choices=["pack", "header", "info"])
     parser.add_argument("--cldr")
+    parser.add_argument("--mappings", default="work/icu-mappings", help="ICU4C's mapping files of converters (Scripts/get-icu-mappings.sh)")
     parser.add_argument("--locales", default=os.path.join(HERE, "icu-locales.txt"))
     parser.add_argument("--aliases", default=os.path.join(HERE, "icu-locale-aliases.txt"))
     parser.add_argument("--pack")

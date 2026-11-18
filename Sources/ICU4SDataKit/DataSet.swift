@@ -171,6 +171,17 @@ public struct Table: Equatable, Sendable {
         return result
     }
 
+    /// converters: the table with these converters (ICU4C's names: "ibm-1252_P100-2000").
+    public func cutConverters(_ asked: [String]) -> Table {
+        let numbers = Set(asked.map(Registry.converterNumber))
+        var result = Table(kind: kind)
+        for (locale, own) in entries {
+            let left = own.filter { numbers.contains($0.key) }
+            if !left.isEmpty { result.entries[locale] = left }
+        }
+        return result
+    }
+
     /// currencies: the table with these currencies, and what belongs to no currency.
     public func cutCurrencies(_ asked: [String]) -> Table {
         var codes: Set<Int> = [0]
@@ -332,10 +343,11 @@ public struct Table: Equatable, Sendable {
         guard let code = Registry.kindCodes[kind], let size = Registry.keySizes[kind] else { throw FormatError("not a kind: \(kind)") }
         var pool = ByteWriter()
         var placed: [[UInt8]: Int] = [:]
+        let large = Registry.largeValueKinds.contains(kind)
         func reference(_ text: [UInt8]) -> Int {
             if let at = placed[text] { return at }
             placed[text] = pool.count
-            pool.u16(text.count)
+            if large { pool.u32(text.count) } else { pool.u16(text.count) }
             pool.append(text)
             return placed[text]!
         }
@@ -417,7 +429,7 @@ public struct Table: Equatable, Sendable {
             for entry in data.u32(firstsAt + 4 * i)..<data.u32(firstsAt + 4 * i + 4) {
                 let key = size == 2 ? data.u16(keysAt + 2 * entry) : data.u32(keysAt + 4 * entry)
                 let at = poolAt + data.u32(referencesAt + 4 * entry)
-                own[key] = data.slice(at + 2, data.u16(at))
+                own[key] = Registry.largeValueKinds.contains(kind) ? data.slice(at + 4, data.u32(at)) : data.slice(at + 2, data.u16(at))
             }
             entries[order[data.u16(indexesAt + 2 * i)]] = own
         }
@@ -460,9 +472,12 @@ public struct CutRequest: Sendable {
     public var currencies: [String]?
     /// For the kind of units: the units to ship ("meter", or with the category: "length-meter"). nil means all.
     public var units: [String]?
+    /// For the kind of converters: the converters to ship (ICU4C's names). nil means all.
+    public var converters: [String]?
     public init(locales: [String]? = nil, calendars: [String]? = nil, numberingSystems: [String]? = nil, zones: [String]? = nil, currencies: [String]? = nil,
-                units: [String]? = nil) {
+                units: [String]? = nil, converters: [String]? = nil) {
         self.currencies = currencies
+        self.converters = converters
         self.units = units
         self.locales = locales
         self.calendars = calendars
@@ -564,6 +579,7 @@ public struct DataSet: Sendable {
                 table = table.cutZones(zones)
             }
             if let currencies = request.currencies, Registry.currencyKinds.contains(kind) { table = table.cutCurrencies(currencies) }
+            if let converters = request.converters, Registry.converterKinds.contains(kind) { table = table.cutConverters(converters) }
             if let units = request.units, Registry.unitKinds.contains(kind) { table = table.cutUnits(units, conversion: requests["units/conversion"] != nil) }
             if let asked = request.locales, Registry.currencyKinds.contains(kind) {
                 // The currency of a region ships for the regions of the locales that are asked for.

@@ -18,8 +18,8 @@ FIVE = ["de", "en", "ja", "sv", "es-MX"]
 DATES = ["dates/names", "dates/patterns", "numbers"]
 
 
-def request(locales, calendars=None, zones=None, currencies=None, units=None):
-    return {"locales": locales, "calendars": calendars, "zones": zones, "currencies": currencies, "units": units}
+def request(locales, calendars=None, zones=None, currencies=None, units=None, converters=None):
+    return {"locales": locales, "calendars": calendars, "zones": zones, "currencies": currencies, "units": units, "converters": converters}
 
 
 def measures(locales, units):
@@ -86,6 +86,9 @@ CUTS = [
     {"names/languages": request(["de", "sr-Latn-BA"])},
     {"names/languages": request(["en-GB", "ja"]), "names/scripts": request(["en-GB", "ja"]), "names/regions": request(["en-GB", "ja"]),
      "names/locales": request(["en-GB", "ja"])},
+    # Converters: some of them, none that the data has, all.
+    {"converters": request(None, converters=["ibm-1252_P100-2000", "windows-936-2000", "euc-jp-2007", "no-such-converter"])},
+    {"converters": request(None)},
     # All 4 kinds, all locales, one calendar. And everything.
     dict(formatting(None, ["gregorian"]), **{"names/regions": request(None)}),
     dict(formatting(None, None), **{"names/regions": request(None)}),

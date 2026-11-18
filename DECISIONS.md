@@ -212,3 +212,8 @@ Each entry: the date, the decision, the reason, and how to change it. The user w
     - The data build does not need ICU4C's tools; it needs only ICU4C's mapping files, as an input like CLDR.
     - Size: 5.1 MB for all 190 converters; most single-byte ones are 2-3 KB, the large CJK ones 100-550 KB. An app ships only the converters it names, as for every other kind.
 
+56. **The kind `converters` in the pack.** A key is a number of 28 bits made from ICU4C's name of the converter, which is the name of its mapping file ("ibm-1252_P100-2000"), as for languages; only root has entries. A value is the bytes of the converter as ICU4C's `.cnv` file has them after its data header. Two points:
+    - **A value can now have a length of 32 bits.** Until now every value of a table had a 16-bit length; 67 converters are larger than 64 KB (the largest, euc-tw-2014, is 546 KB). The 32-bit length is only for this kind, so no other table changes. Both tools know it, and their cuts stay byte for byte the same.
+    - **The manifest key is `encoding`**, as the manifest format already says for this kind; I did not add a new key.
+    - The full pack grows from 14.5 MB to 19.7 MB. An app that uses no converter gets none of it, and one that names `windows-1252` gets 3 KB.
+

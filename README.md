@@ -71,6 +71,7 @@ Code that names a locale or a calendar that the data does not have does not link
 
 ```
 Scripts/get-cldr.sh ../cldr release-49          # the CLDR files, into work/cldr
+Scripts/get-icu-mappings.sh                     # ICU4C's mapping files of converters, into work/icu-mappings
 python3 DataBuild/build.py pack --cldr work/cldr/common --out Data/full.pack
 python3 DataBuild/build.py header --pack Data/full.pack --out Sources/CICU4SData/include/CICU4SData.h
 ```

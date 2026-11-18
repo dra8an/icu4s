@@ -9,9 +9,9 @@ public enum Registry {
     /// The functions of the calendars. They are code of the library, not data: the tool passes over them.
     public static let calendarFunctionPrefix = "icu4s_fields_"
 
-    public static let kindCodes: [String: Int] = ["names/regions": 1, "dates/names": 2, "numbers": 3, "dates/patterns": 4, "zones/rules": 5, "zones/names": 6, "plurals": 7, "numbers/compact": 8, "currencies": 9, "units": 10, "units/conversion": 11, "names/languages": 12, "names/scripts": 13, "names/locales": 14]
+    public static let kindCodes: [String: Int] = ["names/regions": 1, "dates/names": 2, "numbers": 3, "dates/patterns": 4, "zones/rules": 5, "zones/names": 6, "plurals": 7, "numbers/compact": 8, "currencies": 9, "units": 10, "units/conversion": 11, "names/languages": 12, "names/scripts": 13, "names/locales": 14, "converters": 15]
     public static let kindNames: [Int: String] = Dictionary(uniqueKeysWithValues: kindCodes.map { ($1, $0) })
-    public static let keySizes: [String: Int] = ["names/regions": 2, "dates/names": 4, "numbers": 4, "dates/patterns": 4, "zones/rules": 4, "zones/names": 4, "plurals": 2, "numbers/compact": 4, "currencies": 4, "units": 4, "units/conversion": 4, "names/languages": 4, "names/scripts": 4, "names/locales": 4]
+    public static let keySizes: [String: Int] = ["names/regions": 2, "dates/names": 4, "numbers": 4, "dates/patterns": 4, "zones/rules": 4, "zones/names": 4, "plurals": 2, "numbers/compact": 4, "currencies": 4, "units": 4, "units/conversion": 4, "names/languages": 4, "names/scripts": 4, "names/locales": 4, "converters": 4]
     public static let kindSymbols: [String: String] = [
         "names/regions": "icu4s_names_regions_v1",
         "dates/names": "icu4s_dates_names_v1",
@@ -27,7 +27,20 @@ public enum Registry {
         "names/languages": "icu4s_names_languages_v1",
         "names/scripts": "icu4s_names_scripts_v1",
         "names/locales": "icu4s_names_locales_v1",
+        "converters": "icu4s_converters_v1",
     ]
+    /// The kinds that a cut can limit to some converters.
+    public static let converterKinds: Set<String> = ["converters"]
+    /// The kinds whose values have a length of 32 bits, not 16 (a converter can be more than 64 KB).
+    public static let largeValueKinds: Set<String> = ["converters"]
+
+    /// The number of a converter in a key, from ICU4C's name of it ("ibm-1252_P100-2000"): 28 bits.
+    /// (FNV-1a over the bytes, folded. The same as name_number28 of DataBuild/tables.py.)
+    public static func converterNumber(_ name: String) -> Int {
+        var value: UInt32 = 0x811C9DC5
+        for byte in name.utf8 { value = (value ^ UInt32(byte)) &* 0x01000193 }
+        return Int((value ^ (value >> 28)) & 0xFFF_FFFF)
+    }
     /// The kinds that a cut can limit to some currencies.
     public static let currencyKinds: Set<String> = ["currencies"]
     public static let currencySymbolPrefix = "icu4s_currency_"

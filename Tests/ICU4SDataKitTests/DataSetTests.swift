@@ -20,7 +20,7 @@ func groups(_ calendars: [String]) -> [Int] {
 
     @Test func fullPack() throws {
         #expect(full.locales.count == 960)
-        #expect(full.kinds == ["names/regions", "dates/names", "numbers", "dates/patterns", "zones/rules", "zones/names", "plurals", "numbers/compact", "currencies", "units", "units/conversion", "names/languages", "names/scripts", "names/locales"])
+        #expect(full.kinds == ["names/regions", "dates/names", "numbers", "dates/patterns", "zones/rules", "zones/names", "plurals", "numbers/compact", "currencies", "units", "units/conversion", "names/languages", "names/scripts", "names/locales", "converters"])
         // The time zones: 639 identifiers, 359 zones with rules and 280 aliases, all in root. Their values are bytes.
         #expect(full.tables["zones/rules"]!.strings.count == 639 && full.tables["zones/rules"]!.entries.keys.sorted() == ["und"])
         #expect(full.tables["zones/rules"]!.entries["und"]!.keys.filter { $0 >> 16 == 0 }.count == 359)
@@ -80,10 +80,11 @@ struct CutCase: Sendable, CustomStringConvertible {
     var description: String {
         requests.keys.sorted().map { kind in
             let request = requests[kind]!
-            let calendars = (request.calendars.map { $0.count == 19 ? "all calendars" : $0.joined(separator: " ") } ?? "")
-                + (request.zones.map { " zones: " + $0.joined(separator: " ") } ?? "")
-                + (request.currencies.map { " currencies: " + $0.joined(separator: " ") } ?? "")
-                + (request.units.map { " units: " + $0.joined(separator: " ") } ?? "")
+            var parts: [String] = [request.calendars.map { $0.count == 19 ? "all calendars" : $0.joined(separator: " ") } ?? ""]
+            for (label, list) in [("zones", request.zones), ("currencies", request.currencies), ("units", request.units), ("converters", request.converters)] {
+                if let list { parts.append(" \(label): " + list.joined(separator: " ")) }
+            }
+            let calendars = parts.joined()
             return "\(kind): \(request.locales.map { $0.isEmpty ? "root only" : $0.joined(separator: " ") } ?? "all locales") \(calendars)"
         }.joined(separator: " | ")
     }
@@ -96,7 +97,8 @@ let cutCases: [CutCase] = {
         var one = CutCase()
         for (kind, value) in item["requests"] as! [String: [String: Any]] {
             one.requests[kind] = CutRequest(locales: value["locales"] as? [String], calendars: value["calendars"] as? [String], zones: value["zones"] as? [String],
-                                                    currencies: value["currencies"] as? [String], units: value["units"] as? [String])
+                                                    currencies: value["currencies"] as? [String], units: value["units"] as? [String],
+                                                    converters: value["converters"] as? [String])
         }
         one.list = item["list"] as! Int
         one.helpers = item["helpers"] as! Int
@@ -148,6 +150,10 @@ let five = ["de", "en", "ja", "sv", "es-MX"]
                     if let regions, key >> 16 == 0, regionSets.contains(key >> 8), !regions.contains(key) { return false }
                     return true
                 }.sorted()
+            } else if Registry.converterKinds.contains(kind), let converters = one.requests[kind]!.converters {
+                // The converters of the cut.
+                let numbers = Set(converters.map(Registry.converterNumber))
+                keys = Set(table.entries.values.flatMap(\.keys)).filter { numbers.contains($0) }.sorted()
             } else if Registry.unitKinds.contains(kind), let units = one.requests[kind]!.units {
                 // The units of the cut.
                 let numbers = Set(units.flatMap { [Registry.unitNumber($0), Registry.unitNumber(String($0.split(separator: "-", maxSplits: 1).last!))] })

@@ -39,6 +39,7 @@ ICU 4 Swift: a modular, pure-Swift ICU. An app ships exactly the data it uses: d
 swift build
 swift test 2>&1 | sed 's/\x1b\[[0-9;]*m//g' | grep -E "error:|✘ Test.*(recorded)|Test run|Fatal|^↳   .* → "
 # Run Python as `python3 -I -B`: no user site packages, no .pyc files.
+Scripts/get-icu-mappings.sh                           # ICU4C's mapping files of converters into work/icu-mappings (the data build reads them)
 python3 -I -B DataBuild/build.py pack --cldr work/cldr/common --out Data/full.pack                  # after a change in DataBuild
 python3 -I -B DataBuild/build.py header --pack Data/full.pack --out Sources/CICU4SData/include/CICU4SData.h
 python3 -I -B DataBuild/cut_reference.py              # Tests/Golden/cuts.json: the reference cuts that both tools must match
