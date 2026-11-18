@@ -378,6 +378,14 @@ $VERIFY converter-names < $W/converter-names-cases.txt > $W/converter-names-swif
 icu $W/icu_converter_names < $W/converter-names-cases.txt > $W/converter-names-icu.txt
 python3 -I -B Verification/compare_converter_names.py $W/converter-names-swift.txt $W/converter-names-icu.txt | cut -c1-300
 echo
+echo "== ucnv_getNextUChar: the inputs to Unicode of the cases above, one code point at a time, with 3 callbacks =="
+oracle icu_next_uchar.cpp "$ICUUC"
+awk -F'\t' '$2=="to" && $4=="0" && ($3=="?" || $3=="0" || $3==".") {print $1"\t"$3"\t"$5}' $W/convert-cases.txt $W/convert-states-cases.txt > $W/next-uchar-cases.txt
+awk -F'\t' '$2=="to" && $4=="0" && $3=="?" && NR%7==0 {print $1"\t"$3"\t"$5}' $W/convert-tables-cases.txt >> $W/next-uchar-cases.txt
+$VERIFY next-uchar < $W/next-uchar-cases.txt > $W/next-uchar-swift.txt
+icu $W/icu_next_uchar < $W/next-uchar-cases.txt > $W/next-uchar-icu.txt
+python3 -I -B Verification/compare_lines.py $W/next-uchar-swift.txt $W/next-uchar-icu.txt | cut -c1-300
+echo
 echo "== the Unicode sets of all converters, roundtrip and with fallbacks =="
 oracle icu_unicode_set.cpp "$ICUUC"
 for NAME in "${TABLES[@]}" "${CONVERTERS[@]}" "${STATEFUL[@]}" gb18030; do printf '%s\t0\n%s\t1\n' "$NAME" "$NAME"; done > $W/unicode-set-cases.txt

@@ -204,6 +204,37 @@ case "units":
         }
         print(out, terminator: "")
     }
+case "next-uchar":
+    // icu4s-verify next-uchar   standard input: a converter, a callback ("?", "0", "."), bytes in hex; the output as
+    // Verification/oracle/icu_next_uchar.cpp.
+    let names = data.converterNames, tables = data.converterTables
+    let errors: [ICUConversionError: String] = [.illegalCharacter: "U_ILLEGAL_CHAR_FOUND", .invalidCharacter: "U_INVALID_CHAR_FOUND",
+                                                .truncatedCharacter: "U_TRUNCATED_CHAR_FOUND", .illegalEscapeSequence: "U_ILLEGAL_ESCAPE_SEQUENCE",
+                                                .unsupportedEscapeSequence: "U_UNSUPPORTED_ESCAPE_SEQUENCE"]
+    while let line = readLine() {
+        let parts = line.split(separator: "\t", omittingEmptySubsequences: false)
+        guard var converter = ICUConverter(named: String(parts[0]), names: names, tables: tables) else {
+            print(line + "\t-")
+            continue
+        }
+        if parts[1] == "0" { converter.toUnicodeCallback = .skip() } else if parts[1] == "." { converter.toUnicodeCallback = .stop }
+        let hex = Array(parts[2].utf8)
+        let bytes = stride(from: 0, to: hex.count, by: 2).map { UInt8(String(decoding: hex[$0..<$0 + 2], as: UTF8.self), radix: 16)! }
+        var conversion = converter.toUnicode()
+        var position = 0, results: [String] = []
+        for _ in 0..<1000 {
+            let (c, error) = conversion.nextCodePoint(bytes, &position)
+            if let error {
+                results.append("e:\(errors[error]!)@\(position)")
+            } else if let c {
+                results.append(String(c, radix: 16) + "@\(position)")
+            } else {
+                break
+            }
+        }
+        print(line + "\t" + results.joined(separator: ","))
+    }
+
 case "unicode-set":
     // icu4s-verify unicode-set   standard input: a converter, a tab, 0 or 1 (with fallbacks); the output as
     // Verification/oracle/icu_unicode_set.cpp.

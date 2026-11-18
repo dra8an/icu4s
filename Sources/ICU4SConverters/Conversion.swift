@@ -139,6 +139,61 @@ package struct ToUnicodeConversion: Sendable {
     package mutating func reset() {
         machine.reset()
         invalidBytes = []
+        overflow = []
+    }
+
+    /// Code units of a conversion that came out after the code point of nextCodePoint (ICU4C's UCharErrorBuffer).
+    package var overflow: [UInt16] = []
+
+    /// ucnv_getNextUChar: the next code point of `source` from `position`, which moves past its bytes. All of the
+    /// input is there (ICU4C converts with flush). nil and no error: no more input (U_INDEX_OUTOFBOUNDS_ERROR);
+    /// nil and an error: the error that the callback left (with "stop").
+    package mutating func nextCodePoint(_ source: [UInt8], _ position: inout Int) -> (UInt32?, ICUConversionError?) {
+        if let first = overflow.first {
+            if first & 0xFC00 == 0xD800, overflow.count > 1, overflow[1] & 0xFC00 == 0xDC00 {
+                let c = (UInt32(first) << 10) + UInt32(overflow[1]) - ((0xD800 << 10) + 0xDC00 - 0x10000)
+                overflow.removeFirst(2)
+                return (c, nil)
+            }
+            overflow.removeFirst()
+            return (UInt32(first), nil)
+        }
+        // The shortest piece of the input that gives a code point (or an error), with the state of a copy.
+        var end = position
+        while true {
+            end = end < source.count ? end + 1 : end
+            var copy = self
+            copy.stopAfterOutput = true
+            var out = UnicodeOutput()
+            let (error, consumed) = copy.convert(Array(source[position..<end]), flush: end == source.count, into: &out)
+            copy.stopAfterOutput = false
+            if let error {
+                self = copy
+                position += consumed
+                // ICU4C reads on for the trail of a lead surrogate that came out; with an error there, the lead is gone.
+                overflow = out.units.first.map { $0 & 0xFC00 == 0xD800 } == true ? [] : out.units
+                return (nil, error)
+            }
+            let units = out.units
+            let complete = !units.isEmpty && (units[0] & 0xFC00 != 0xD800 || units.count > 1 || end == source.count)
+            if complete {
+                self = copy
+                position += consumed
+                var c = UInt32(units[0])
+                var rest = units.dropFirst()
+                if c & 0xFC00 == 0xD800, let trail = rest.first, trail & 0xFC00 == 0xDC00 {
+                    c = (c << 10) + UInt32(trail) - ((0xD800 << 10) + 0xDC00 - 0x10000)
+                    rest = rest.dropFirst()
+                }
+                overflow = Array(rest)
+                return (c, nil)
+            }
+            if end == source.count {
+                self = copy
+                position = end
+                return (nil, nil)
+            }
+        }
     }
 
     /// Converts a piece of input. `flush`: it is the last one. The result is added to `out`. With an error, the
@@ -195,8 +250,13 @@ package struct ToUnicodeConversion: Sendable {
                     for unit in text.utf16 { out.append(unit, start) }
                 }
             }
+            // For ucnv_getNextUChar: ICU4C's output holds one unit, so it stops after a callback that wrote one.
+            if stopAfterOutput && !out.units.isEmpty { return (nil, position) }
         }
     }
+
+    /// Stop after a callback that wrote output (for nextCodePoint).
+    package var stopAfterOutput = false
 }
 
 /// A number in capital hexadecimal digits, with zeros up to `width` digits.
