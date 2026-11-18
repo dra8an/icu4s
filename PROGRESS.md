@@ -81,6 +81,15 @@ A port of the date-time pattern generator of ICU4C (`icu4c/source/i18n/dtptngen.
 - 2026-11-17. `dadrfmt.cpp` with `format.txt` ported (decision 33). It found that `zh-TW` went to `zh`: ICU's 53 alias locales are now in the list (decision 32), 960 identifiers. Tests: 60 + 19.
 - 2026-11-17. `dtfmttst.cpp`: 36 of its 100 tests ported, 1,040 cases from the C++ file by scripts and 20 tests by hand; `erarulestest.cpp` in part. All pass. Tests: 94 + 19.
 
+### Plan of B9, relative dates (2026-11-18)
+
+ICU4C: `reldatefmt.cpp` (RelativeDateTimeFormatter: "in 3 days", "yesterday", "last Monday"), `reldtfmt.cpp` (the relative date styles of DateFormat: "today, 10:30"). Data: `fields` of each locale in CLDR (`relative`, `relativeTime`, `relativePeriod`; long, short, narrow), as ICU4C's `fields` resource of its locale files.
+
+- [ ] B9a. Data: a new kind `dates/relative` (code 17), cut by locale; compared with ICU4C's `fields` resources value by value. Size for all locales, and for one.
+- [ ] B9b. A new product `ICU4SRelativeDates` (it uses `ICU4SNumbers` for the number and the plural form): `ICURelativeDateFormat`, a port of RelativeDateTimeFormatter: format with a direction ("last", "this", "next"), numeric ("in 3 days"), `formatNumeric`, styles long/short/narrow, combining with a time. Oracle: all fields × numbers × styles × 960 identifiers.
+- [ ] B9c. The relative date styles of DateFormat (`UDAT_RELATIVE`: "today", "yesterday" with a time), as `reldtfmt.cpp`.
+- [ ] B9d. ICU4C's tests: `reldatefmttest.cpp`, `crelativedateformattest.c`, the relative cases of `format.txt` and `cdattst.c` (TestRelativeDateFormat).
+
 ### The state of date formatting (2026-11-17)
 Done: names, styles, patterns, skeletons, 19 calendars, weeks, time zones (rules, all name forms), alias locales; compared with ICU4C for 960 identifiers; ICU4C's own tests where they format (`format.txt`, `dtptngts.cpp` in part, `dtfmttst.cpp` in part, `erarulestest.cpp` in part).
 
