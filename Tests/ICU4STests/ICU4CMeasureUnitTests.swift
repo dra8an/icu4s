@@ -49,4 +49,130 @@ import ICU4STestSupport
         let microgram = try #require(MeasureUnit("microgram", data: ICU4CMeasureUnitTests.data))
         #expect(microgram.singles[0].name == "gram" && microgram.singles[0].prefix?.power == -6)
     }
+
+    // The operations on units (decision 78): ICUMeasureUnit. Where ICU4C sets an error, the result is nil.
+
+    func unit(_ identifier: String) throws -> ICUMeasureUnit { try #require(full.unitFormat.unit(identifier: identifier), "\(identifier)") }
+
+    func verifySingle(_ unit: ICUMeasureUnit?, _ prefix: ICUMeasureUnit.Prefix, _ power: Int, _ identifier: String) {
+        guard let unit else { Issue.record("no unit for \(identifier)"); return }
+        #expect(unit.complexity == .single && unit.prefix == prefix && unit.dimensionality == power && unit.identifier == identifier, "\(identifier)")
+        #expect(full.unitFormat.unit(identifier: identifier) == unit, "\(identifier) parsed")
+    }
+
+    func verifyCompound(_ unit: ICUMeasureUnit?, _ identifier: String, _ parts: [String]) {
+        guard let unit else { Issue.record("no unit for \(identifier)"); return }
+        #expect(unit.complexity == .compound && unit.identifier == identifier, "\(identifier)")
+        #expect(unit.singleUnits.map(\.identifier) == parts, "\(identifier)")
+    }
+
+    @Test func TestCompoundUnitOperations() throws {
+        #expect(full.unitFormat.unit(identifier: "kilometer-per-second-joule") != nil)
+        let kilometer = try unit("kilometer"), cubicMeter = try unit("cubic-meter")
+        let meter = try #require(kilometer.withPrefix(.one))
+        let centimeter1 = kilometer.withPrefix(.centi), centimeter2 = meter.withPrefix(.centi), cubicDecimeter = cubicMeter.withPrefix(.deci)
+        verifySingle(kilometer, .kilo, 1, "kilometer")
+        verifySingle(meter, .one, 1, "meter")
+        verifySingle(centimeter1, .centi, 1, "centimeter")
+        verifySingle(centimeter2, .centi, 1, "centimeter")
+        verifySingle(cubicDecimeter, .deci, 3, "cubic-decimeter")
+        #expect(centimeter1 == centimeter2 && centimeter1 != kilometer)
+
+        let squareMeter = meter.withDimensionality(2), overCubicCentimeter = centimeter1?.withDimensionality(-3)
+        let quarticKilometer = try #require(kilometer.withDimensionality(4)), overQuarticKilometer1 = kilometer.withDimensionality(-4)
+        verifySingle(squareMeter, .one, 2, "square-meter")
+        verifySingle(overCubicCentimeter, .centi, -3, "per-cubic-centimeter")
+        verifySingle(quarticKilometer, .kilo, 4, "pow4-kilometer")
+        verifySingle(overQuarticKilometer1, .kilo, -4, "per-pow4-kilometer")
+        #expect(quarticKilometer != overQuarticKilometer1)
+        let overQuarticKilometer2 = quarticKilometer.reciprocal()
+        let overQuarticKilometer3 = kilometer.product(kilometer)?.product(kilometer)?.product(kilometer)?.reciprocal()
+        let overQuarticKilometer4 = meter.withDimensionality(4)?.reciprocal()?.withPrefix(.kilo)
+        for (one, name) in [(overQuarticKilometer2, "2"), (overQuarticKilometer3, "3"), (overQuarticKilometer4, "4")] {
+            verifySingle(one, .kilo, -4, "per-pow4-kilometer")
+            #expect(overQuarticKilometer1 == one, "\(name)")
+        }
+
+        let kiloSquareSecond = try #require(try unit("second").withDimensionality(2)?.withPrefix(.kilo))
+        let meterSecond = try #require(meter.product(kiloSquareSecond))
+        let cubicMeterSecond1 = meter.withDimensionality(3)?.product(kiloSquareSecond)
+        let centimeterSecond1 = meter.withPrefix(.centi)?.product(kiloSquareSecond)
+        let secondCubicMeter = try #require(meter.withDimensionality(3).flatMap { kiloSquareSecond.product($0) })
+        let secondCentimeter = try #require(meter.withPrefix(.centi).flatMap { kiloSquareSecond.product($0) })
+        let secondCentimeterPerKilometer = kilometer.reciprocal().flatMap { secondCentimeter.product($0) }
+        verifySingle(kiloSquareSecond, .kilo, 2, "square-kilosecond")
+        verifyCompound(meterSecond, "meter-square-kilosecond", ["meter", "square-kilosecond"])
+        verifyCompound(cubicMeterSecond1, "cubic-meter-square-kilosecond", ["cubic-meter", "square-kilosecond"])
+        verifyCompound(centimeterSecond1, "centimeter-square-kilosecond", ["centimeter", "square-kilosecond"])
+        verifyCompound(secondCubicMeter, "cubic-meter-square-kilosecond", ["cubic-meter", "square-kilosecond"])
+        verifyCompound(secondCentimeter, "centimeter-square-kilosecond", ["centimeter", "square-kilosecond"])
+        verifyCompound(secondCentimeterPerKilometer, "centimeter-square-kilosecond-per-kilometer", ["centimeter", "square-kilosecond", "per-kilometer"])
+        #expect(cubicMeterSecond1 == secondCubicMeter && secondCubicMeter != secondCentimeter)
+
+        // No power or prefix on a compound unit.
+        #expect(meterSecond.dimensionality == nil && meterSecond.withDimensionality(3) == nil)
+        #expect(meterSecond.prefix == nil && meterSecond.withPrefix(.centi) == nil)
+
+        // The first 10 characters of an identifier.
+        let centimeter3 = try unit(String(secondCentimeter.identifier.prefix(10)))
+        verifySingle(centimeter3, .centi, 1, "centimeter")
+        #expect(centimeter1 == centimeter3)
+
+        let footInch = try unit("foot-and-inch"), inchFoot = try unit("inch-and-foot")
+        #expect(footInch.complexity == .mixed && footInch.identifier == "foot-and-inch" && footInch.singleUnits.map(\.identifier) == ["foot", "inch"])
+        #expect(inchFoot.complexity == .mixed && inchFoot.identifier == "inch-and-foot" && inchFoot.singleUnits.map(\.identifier) == ["inch", "foot"])
+        #expect(footInch != inchFoot)
+
+        let dimensionless = ICUMeasureUnit.dimensionless, dimensionless2 = try unit("")
+        #expect(dimensionless == dimensionless2)
+        // From no unit, by product.
+        let kilometer2 = dimensionless.product(kilometer)
+        verifySingle(kilometer2, .kilo, 1, "kilometer")
+        #expect(kilometer == kilometer2)
+
+        // Powers up to 15.
+        let power15 = try unit("pow15-kilometer")
+        verifySingle(power15, .kilo, 15, "pow15-kilometer")
+        #expect(full.unitFormat.unit(identifier: "pow16-kilometer") == nil && power15.product(kilometer) == nil)
+        let powerN15 = try unit("per-pow15-kilometer")
+        verifySingle(powerN15, .kilo, -15, "per-pow15-kilometer")
+        #expect(full.unitFormat.unit(identifier: "per-pow16-kilometer") == nil && overQuarticKilometer1.flatMap { powerN15.product($0) } == nil)
+    }
+
+    @Test func TestDimensionlessBehaviour() throws {
+        let dimensionless = ICUMeasureUnit.dimensionless
+        #expect(dimensionless.singleUnits.isEmpty)
+        verifySingle(try unit("mile").product(dimensionless), .one, 1, "mile")
+        #expect(dimensionless.prefix == .one)
+        let modified = try #require(dimensionless.withPrefix(.kilo))
+        #expect(modified.singleUnits.isEmpty && modified.prefix == .one)
+        #expect(dimensionless.complexity == .single && dimensionless.dimensionality == 0)
+        let lower = try #require(dimensionless.withDimensionality(-1))
+        #expect(lower.dimensionality == 0 && lower.identifier == "")
+    }
+
+    @Test func TestIdentifierDetails() throws {
+        let joule = try unit("joule")
+        #expect(joule.identifier == "joule")
+        // A prefix that does not exist (ICU4C's prefix 99) cannot be named here.
+        #expect(joule.withPrefix(ICUMeasureUnit.Prefix(base: 10, power: 99)) == nil)
+        let hecto = try #require(joule.withPrefix(.hecto))
+        #expect(hecto.identifier == "hectojoule")
+        #expect(hecto.withPrefix(.exbi)?.identifier == "exbijoule")
+    }
+
+    @Test func TestPrefixes() throws {
+        let prefixes: [(ICUMeasureUnit.Prefix, Int, Int)] = [
+            (.quecto, 10, -30), (.ronto, 10, -27), (.yocto, 10, -24), (.zepto, 10, -21), (.atto, 10, -18), (.femto, 10, -15), (.pico, 10, -12),
+            (.nano, 10, -9), (.micro, 10, -6), (.milli, 10, -3), (.centi, 10, -2), (.deci, 10, -1), (.one, 10, 0), (.deka, 10, 1), (.hecto, 10, 2),
+            (.kilo, 10, 3), (.mega, 10, 6), (.giga, 10, 9), (.tera, 10, 12), (.peta, 10, 15), (.exa, 10, 18), (.zetta, 10, 21), (.yotta, 10, 24),
+            (.ronna, 10, 27), (.quetta, 10, 30), (.kibi, 1024, 1), (.mebi, 1024, 2), (.gibi, 1024, 3), (.tebi, 1024, 4), (.pebi, 1024, 5),
+            (.exbi, 1024, 6), (.zebi, 1024, 7), (.yobi, 1024, 8),
+        ]
+        let ampere = try unit("ampere")
+        for (prefix, base, power) in prefixes {
+            let prefixed = try #require(ampere.withPrefix(prefix))
+            #expect(prefixed.prefix?.power == power && prefixed.prefix?.base == base, "\(base) \(power)")
+        }
+    }
 }
