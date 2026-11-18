@@ -19,9 +19,9 @@ public enum ICUNameContext: Int, Sendable, CaseIterable {
 
 /// The names of one calendar in one locale.
 public struct CalendarNames: Sendable {
-    let table: TableReader
-    let start: Int?
-    let calendarCode: Int
+    package let table: TableReader
+    package let start: Int?
+    package let calendarCode: Int
 
     /// The calendar, for example "gregorian".
     public let calendar: String

@@ -243,7 +243,7 @@ extension String {
 }
 
 /// What a formatter knows of the time zone of a date: the offset, and the zone when the caller gave one.
-struct ZoneContext: Sendable {
+package struct ZoneContext: Sendable {
     let zone: ICUTimeZone?
     let seconds: Double
     /// The whole offset from UTC, and the part of it that is daylight saving, in seconds.

@@ -219,7 +219,7 @@ package func icuSimpleFormat(_ format: String, _ values: [String]) -> String {
 }
 
 /// The patterns of one locale and one calendar, and the best pattern for a skeleton.
-struct PatternGenerator {
+package struct PatternGenerator {
     private struct Entry {
         let base: [UInt8]
         let skeleton: Skeleton
@@ -239,7 +239,7 @@ struct PatternGenerator {
     private var firstAllowed = "H"
 
     /// A generator with no patterns (createEmptyInstance of ICU4C).
-    init() { defaultHour = 0 }
+    package init() { defaultHour = 0 }
 
     /// addPattern and addPatternWithSkeleton of ICU4C.
     mutating func addPattern(_ pattern: String, skeleton: String? = nil, override: Bool) { add(pattern, skeleton: skeleton, override: override) }
@@ -272,7 +272,7 @@ struct PatternGenerator {
     /// The generator of a calendar in a locale, from the tables of patterns, names and numbers.
     /// `start`: where the lookups of the locale start in each table.
     /// `standardPatterns`: false for createInstanceNoStdPat of ICU4C, a generator without the date and time styles of the locale.
-    init(patterns: CalendarTable, patternsStart: Int?, names: CalendarNames, numbers: NumbersTable, numbersStart: Int?, calendarCode: Int,
+    package init(patterns: CalendarTable, patternsStart: Int?, names: CalendarNames, numbers: NumbersTable, numbersStart: Int?, calendarCode: Int,
          standardPatterns: Bool = true) {
         // addCanonicalItems: each of these letters alone is a pattern.
         for letter in "GyQMwWEDFdaHmsSv" { add(String(letter), skeleton: nil, override: false) }
@@ -523,7 +523,7 @@ struct PatternGenerator {
     }
 
     /// getBestPattern of ICU4C.
-    func bestPattern(_ skeletonText: String, options: ICUSkeletonOptions = []) -> String {
+    package func bestPattern(_ skeletonText: String, options: ICUSkeletonOptions = []) -> String {
         let (text, usesCapitalJ) = mapped(skeletonText)
         let request = Skeleton(text)
         guard let found = bestRaw(request, include: -1) else { return "" }

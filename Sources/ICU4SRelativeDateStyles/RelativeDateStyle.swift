@@ -7,6 +7,7 @@
 // RelativeDateFormat::loadDates takes it.
 
 import CICU4SData
+import ICU4S
 
 extension ICURelativeDateStyleFormat {
     // The C value has the 5 tables; the date format reads 4 of them.
@@ -22,11 +23,6 @@ extension ICURelativeDateStyleFormat {
         return ICURelativeDateStyleFormatter(format: format, relative: relative, date: date, time: time, capitalization: capitalization,
                                              calendar: calendar, locale: identifier)
     }
-}
-
-/// How a text starts: as the data has it, or with a capital letter at the start of a sentence (UDisplayContext).
-public enum ICUDateCapitalization: Sendable {
-    case none, beginningOfSentence
 }
 
 public struct ICURelativeDateStyleFormatter: Sendable {

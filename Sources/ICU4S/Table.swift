@@ -35,9 +35,9 @@ package struct LocaleList: Sendable {
         return UnsafeRawBufferPointer(start: bytes.base + start + 1, count: bytes.u8(start))
     }
 
-    func name(_ locale: Int) -> String { String(decoding: identifier(locale), as: UTF8.self) }
+    package func name(_ locale: Int) -> String { String(decoding: identifier(locale), as: UTF8.self) }
 
-    func parent(_ locale: Int) -> Int? { let value = bytes.u16(records + 4 * locale + 2); return value == 0xFFFF ? nil : value }
+    package func parent(_ locale: Int) -> Int? { let value = bytes.u16(records + 4 * locale + 2); return value == 0xFFFF ? nil : value }
 
     /// The index of a locale, by a binary search on the bytes of its identifier.
     package func locale(_ wanted: String.UTF8View) -> Int? {
@@ -84,7 +84,7 @@ package struct TableReader: Sendable {
     }
 
     /// The text reference of an entry.
-    func referenceOf(entry: Int) -> Int { bytes.u32(references + 4 * entry) }
+    package func referenceOf(entry: Int) -> Int { bytes.u32(references + 4 * entry) }
 
     /// The bytes of a value of a kind whose values have a 32-bit length (converters).
     package func largeValue(_ reference: Int) -> UnsafeRawBufferPointer {
@@ -98,7 +98,7 @@ package struct TableReader: Sendable {
     }
 
     /// The entries of a locale, or nil when the locale has none in this table.
-    func entries(_ locale: Int) -> Range<Int>? {
+    package func entries(_ locale: Int) -> Range<Int>? {
         var low = 0, high = localeCount - 1
         while low <= high {
             let middle = (low + high) / 2
@@ -114,10 +114,10 @@ package struct TableReader: Sendable {
         notComplete != 0 && bytes.u8(notComplete + locale / 8) >> (locale % 8) & 1 == 1
     }
 
-    func key(_ entry: Int) -> Int { keySize == 2 ? bytes.u16(keys + 2 * entry) : bytes.u32(keys + 4 * entry) }
+    package func key(_ entry: Int) -> Int { keySize == 2 ? bytes.u16(keys + 2 * entry) : bytes.u32(keys + 4 * entry) }
 
     /// The first entry of a range with a key that is not below the wanted key.
-    func lowerBound(_ range: Range<Int>, key wanted: Int) -> Int {
+    package func lowerBound(_ range: Range<Int>, key wanted: Int) -> Int {
         var low = range.lowerBound, high = range.upperBound
         while low < high {
             let middle = (low + high) / 2
@@ -278,8 +278,10 @@ func canonicalLocale(_ identifier: String) -> String {
 
 /// A table of a kind with calendars (dates/names, dates/patterns): a key is a calendar, a set and
 /// an item, and the section has the calendars of the table, the fallbacks of root, and a list of strings.
-struct CalendarTable: Sendable {
-    let table: TableReader
+package struct CalendarTable: Sendable {
+    package let table: TableReader
+
+    package init(table: TableReader) { self.table = table }
 
     /// True when the table has the calendar in full.
     func has(calendar code: Int) -> Bool {
@@ -289,7 +291,7 @@ struct CalendarTable: Sendable {
     private var fallbackCount: Int { table.bytes.u32(table.section + 4) }
 
     /// The set that root names as "the same as this set", by a binary search in the section.
-    func fallback(_ group: Int) -> Int? {
+    package func fallback(_ group: Int) -> Int? {
         let section = table.section
         guard section != 0 else { return nil }
         var low = 0, high = fallbackCount - 1
@@ -303,7 +305,7 @@ struct CalendarTable: Sendable {
     }
 
     /// The text of one item: the locale and its parents, then the same for the fallback of the set.
-    func text(from start: Int?, group wanted: Int, item: Int, kind: String) -> String? {
+    package func text(from start: Int?, group wanted: Int, item: Int, kind: String) -> String? {
         var group = wanted
         for _ in 0..<8 {
             if let found = table.find(from: start, key: group << 16 | item) {
@@ -338,7 +340,7 @@ struct CalendarTable: Sendable {
     }
 
     /// The strings of the section: the identifiers of the skeletons. nil when the table has none.
-    var strings: StringList? {
+    package var strings: StringList? {
         let section = table.section
         guard section != 0, table.sectionLength > 8 + 4 * fallbackCount else { return nil }
         return StringList(bytes: table.bytes, at: section + 8 + 4 * fallbackCount)
@@ -346,13 +348,13 @@ struct CalendarTable: Sendable {
 }
 
 /// A sorted list of strings in the section of a table: the identifiers of skeletons, or of time zones.
-struct StringList: Sendable {
+package struct StringList: Sendable {
     let bytes: Bytes
     let at: Int
 
     var count: Int { bytes.u32(at) }
 
-    func string(_ index: Int) -> UnsafeRawBufferPointer {
+    package func string(_ index: Int) -> UnsafeRawBufferPointer {
         let start = at + 4 + bytes.u16(at + 4 + 2 * index)
         return UnsafeRawBufferPointer(start: bytes.base + start + 1, count: bytes.u8(start))
     }

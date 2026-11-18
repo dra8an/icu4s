@@ -8,6 +8,7 @@
 import Foundation
 import Testing
 @testable import ICU4S
+import ICU4SRelativeDateStyles
 import ICU4STestSupport
 
 @Suite struct ICU4CDataDrivenFormatTests {

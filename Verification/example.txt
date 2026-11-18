@@ -47,7 +47,7 @@ es-AR regions: Alemania, Japón, Estados Unidos   [the data is not complete for 
 es-AR date: viernes, 5 de enero de 2024, 10:07:03 a.m. hora estándar de Europa central   [the data is not complete for this locale]
 fr regions: (DE), (JP), (US)   [the data is not complete for this locale, used: und]
 fr date: 2024 M01 5, Fri 10:07:03 GMT+01:00   [the data is not complete for this locale]
-the app: 658216 bytes
+the app: 544424 bytes
 icu-data.manifest.json is what the app needs now.
 exit code: 0
 
@@ -133,7 +133,7 @@ error: Build failed
 -- with the product in the dependencies of the app
 Build complete!
 de date: Freitag, 24. Tevet 5784 AM
-the app: 1086584 bytes
+the app: 972856 bytes
 
 == 8. An app that takes a time zone at run time ==
 -- with no list of zones
@@ -158,7 +158,7 @@ data: in total         321,748 bytes
 Build complete!
 Asia/Tokyo: 18:07 日本標準時
 America/New_York: 04:07 米国東部標準時
-the app: 939176 bytes
+the app: 825400 bytes
 
 == 9. An app that writes amounts of money ==
 -- the code names the currency .eur
@@ -171,7 +171,7 @@ data: in total          52,980 bytes
 Build complete!
 de money: 1.234,50 €
 de number: 1.234,5
-the app: 964664 bytes
+the app: 835288 bytes
 -- the code takes a currency at run time, with no list of currencies
 icu-data: the app takes a currency at run time, and nothing says which currencies to ship.
 Add them to icu-data.json, for example {"keys": {"currency": ["EUR", "USD"]}}, or use "*" for all currencies.
@@ -195,7 +195,7 @@ data: units              1,565 bytes (the full table: 3,120,185 bytes). Locales 
 data: in total          54,186 bytes
 Build complete!
 de unit: 120 km/h, 1,5 Meter
-the app: 1193688 bytes
+the app: 1080808 bytes
 -- the code takes a unit at run time, with no list of units
 icu-data: the app takes a unit of measure at run time, and nothing says which units to ship.
 Add them to icu-data.json, for example {"keys": {"unit": ["meter", "kilometer-per-hour"]}}, or use "*" for all units.
@@ -217,7 +217,7 @@ data: names/regions     28,095 bytes (the full table: 1,181,068 bytes). Locales 
 data: in total         121,844 bytes
 Build complete!
 de languages: Englisch, Französisch, Japanisch
-the app: 792344 bytes
+the app: 678600 bytes
 -- the code shows the name of a whole locale: 4 kinds of names
   + kind names/locales
   + kind names/scripts
@@ -228,4 +228,4 @@ data: names/scripts     18,748 bytes (the full table: 426,512 bytes). Locales wi
 data: in total         199,329 bytes
 Build complete!
 de locale: Chinesisch (Traditionell, Taiwan)
-the app: 1057944 bytes
+the app: 927656 bytes

@@ -38,6 +38,8 @@ The names of languages, scripts and regions are the product `ICU4SDisplayNames`:
 
 Numbers with a unit of measure are the product `ICU4SUnits` (`ICUUnitFormat.tables.formatter(unit: .meter, in: .de)`). Number formatting is the product `ICU4SNumbers`: an app that formats numbers adds it to its dependencies and writes `import ICU4SNumbers`. A formatter is made from settings (`ICUNumberOptions`, or a number skeleton of ICU), from a style of the locale (`formatter(style: .percent, in: .de)`), or from a number pattern (`formatter(pattern: "#,##0.00", in: .de)`).
 
+Relative dates ("in 3 days", "yesterday") are the product `ICU4SRelativeDates`; the relative styles of the date format ("today, 10:30") are the product `ICU4SRelativeDateStyles`; date intervals ("Jan 10 – 20, 2007") are the product `ICU4SDateIntervals` (`ICUDateIntervalFormat.tables.formatter(skeleton: "yMMMd", among: [.gregorian], inLocaleIdentifier: "de")`). Each is a product of its own because the linker keeps all public code of a module that an app links.
+
 Code that names a locale or a calendar that the data does not have does not link. `Verification/example.txt` shows each case.
 
 ## The parts

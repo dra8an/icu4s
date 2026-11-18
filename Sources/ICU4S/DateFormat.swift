@@ -8,6 +8,11 @@ public enum ICUDateStyle: Int, Sendable, CaseIterable {
     case full = 0, long, medium, short
 }
 
+/// How a text starts: as the data has it, or with a capital letter at the start of a sentence (UDisplayContext).
+public enum ICUDateCapitalization: Sendable {
+    case none, beginningOfSentence
+}
+
 /// One part of a date pattern: text as it is, or a field (a letter and how many times it is written).
 enum PatternItem: Sendable, Equatable {
     case literal(String)
@@ -109,9 +114,9 @@ public struct ICUDateFormatter: Sendable {
     /// The function of the calendar: the fields of a point in time.
     let calendarFunction: icu4s_calendar_function
     /// The numbering systems that CLDR gives for single fields of the pattern, for example the months of Hawaiian in roman numerals.
-    let fieldDigits: [UInt8: Digits]
+    package let fieldDigits: [UInt8: Digits]
     /// At the start of a sentence: the first field's text starts with a capital (SimpleDateFormat::subFormat, field 0).
-    var capitalization = ICUDateCapitalization.none
+    package var capitalization = ICUDateCapitalization.none
 
     /// True when the pattern shows minutes, and seconds. "Noon" is only for 12:00 as the pattern shows it.
     let hasMinute: Bool
@@ -226,7 +231,7 @@ public struct ICUDateFormatter: Sendable {
     }
 
     /// The fields of a point in time in a time zone, in the calendar of the formatter, and the zone for the zone fields.
-    func fields(secondsSince1970 given: Double, in zone: ICUTimeZone) -> (ICUDateFields, ZoneContext) {
+    package func fields(secondsSince1970 given: Double, in zone: ICUTimeZone) -> (ICUDateFields, ZoneContext) {
         let secondsSince1970 = ICUDateFormatter.pinned(given)
         let offset = zone.offset(atSecondsSince1970: secondsSince1970)
         let total = offset.standard + offset.daylight
@@ -237,7 +242,7 @@ public struct ICUDateFormatter: Sendable {
 
     /// A point in time within ICU4C's range (MIN_MILLIS, MAX_MILLIS: ±0x7F000000 Julian days from the epoch's
     /// Julian day 2,440,588, about 5.8 million years): ICU4C's calendars, lenient by default, pin a time outside it.
-    static func pinned(_ seconds: Double) -> Double {
+    package static func pinned(_ seconds: Double) -> Double {
         let low = Double((-0x7F00_0000 - 2_440_588) * 86_400), high = Double((0x7F00_0000 - 2_440_588) * 86_400)
         return seconds.isNaN ? 0 : min(max(seconds, low), high)
     }
@@ -247,7 +252,7 @@ public struct ICUDateFormatter: Sendable {
         format(fields, ZoneContext(zone: nil, seconds: 0, offset: fields.offset, daylight: 0))
     }
 
-    func format(_ fields: ICUDateFields, _ zone: ZoneContext) -> String {
+    package func format(_ fields: ICUDateFields, _ zone: ZoneContext) -> String {
         var out = "", first = true
         for item in items {
             switch item {
@@ -263,7 +268,7 @@ public struct ICUDateFormatter: Sendable {
     }
 
     /// toTitle of ICU4C for the first letter of a text that starts in lower case, with the rules of tr and az ("i" is "İ").
-    static func titlecased(_ text: String, language locale: String) -> String {
+    package static func titlecased(_ text: String, language locale: String) -> String {
         guard let first = text.unicodeScalars.first, first.properties.isLowercase else { return text }
         let language = locale.split(whereSeparator: { $0 == "-" || $0 == "_" }).first ?? ""
         let rest = text.unicodeScalars.dropFirst()
@@ -271,7 +276,7 @@ public struct ICUDateFormatter: Sendable {
     }
 
     /// The same formatter with another pattern; the numbering systems of fields stay (applyPattern of ICU4C).
-    func replacingPattern(_ pattern: String, adding more: [UInt8: Digits] = [:]) -> ICUDateFormatter {
+    package func replacingPattern(_ pattern: String, adding more: [UInt8: Digits] = [:]) -> ICUDateFormatter {
         var copy = ICUDateFormatter(pattern: pattern, names: names, digits: digits, fieldDigits: fieldDigits.merging(more) { old, _ in old },
                                     calendarFunction: calendarFunction, isComplete: isComplete)
         copy.capitalization = capitalization
@@ -281,7 +286,7 @@ public struct ICUDateFormatter: Sendable {
     /// applyPattern of ICU4C for the Japanese calendar of ja: the year is written "元" (gannen) exactly when the new
     /// pattern has the year character 年. `gannen`: the numbering of the year in that case; nil for any other calendar
     /// or language, where this is `replacingPattern`.
-    func applyingPattern(_ pattern: String, gannen: Digits?) -> ICUDateFormatter {
+    package func applyingPattern(_ pattern: String, gannen: Digits?) -> ICUDateFormatter {
         guard let gannen else { return replacingPattern(pattern) }
         var copy = ICUDateFormatter(pattern: pattern, names: names, digits: digits,
                                     fieldDigits: DatePattern.hasHanYearCharacter(pattern) ? [UInt8(ascii: "y"): gannen] : [:],
@@ -492,14 +497,14 @@ extension ICUDateFormat {
         return table.find(from: start, key: 4).map { table.string($0.reference) } ?? "gregorian"
     }
 
-    func chosen(_ identifier: String, _ calendars: [ICUCalendarIdentifier]) -> ICUCalendarIdentifier? {
+    package func chosen(_ identifier: String, _ calendars: [ICUCalendarIdentifier]) -> ICUCalendarIdentifier? {
         let wanted = identifier.lowercased()
         return calendars.first { String(cString: $0.identifier) == wanted }
     }
 
     /// The pattern of a formatter from the tables of a locale. Only the functions for a skeleton make one, so
     /// the code of the skeletons is in an app only when the app calls one of them.
-    typealias ChoosePattern = (CalendarTable, Int?, CalendarNames, NumbersTable, Int?) -> String
+    package typealias ChoosePattern = (CalendarTable, Int?, CalendarNames, NumbersTable, Int?) -> String
 
     static func best(_ skeleton: String, _ options: ICUSkeletonOptions) -> ChoosePattern {
         { patterns, patternsStart, names, numbers, numbersStart in
@@ -516,7 +521,7 @@ extension ICUDateFormat {
         return formatter
     }
 
-    func resolve(_ date: ICUDateStyle?, _ time: ICUDateStyle?, _ rawPattern: String?, _ calendar: ICUCalendarIdentifier, _ locale: String, choose: ChoosePattern? = nil) -> ICUDateFormatter? {
+    package func resolve(_ date: ICUDateStyle?, _ time: ICUDateStyle?, _ rawPattern: String?, _ calendar: ICUCalendarIdentifier, _ locale: String, choose: ChoosePattern? = nil) -> ICUDateFormatter? {
         let namesTable = TableReader(table: self.names, locales: self.locales, kind: 2, name: "dates/names")
         let patternsTable = TableReader(table: self.patterns, locales: self.locales, kind: 4, name: "dates/patterns")
         let numbersTable = TableReader(table: self.numbers, locales: self.locales, kind: 3, name: "numbers")

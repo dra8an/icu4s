@@ -4,6 +4,7 @@
 
 import Testing
 @testable import ICU4S
+import ICU4SRelativeDateStyles
 import ICU4SNumbers
 import ICU4SRelativeDates
 import ICU4STestSupport

@@ -9,6 +9,8 @@ import ICU4S
 import ICU4SNumbers
 import ICU4SUnits
 import ICU4SRelativeDates
+import ICU4SRelativeDateStyles
+import ICU4SDateIntervals
 import ICU4SDisplayNames
 import ICU4SLocaleNames
 import ICU4SConverters

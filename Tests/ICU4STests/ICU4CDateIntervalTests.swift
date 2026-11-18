@@ -7,6 +7,7 @@
 
 import Testing
 @testable import ICU4S
+@testable import ICU4SDateIntervals
 import ICU4STestSupport
 
 @Suite struct ICU4CDateIntervalTests {
