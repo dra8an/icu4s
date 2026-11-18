@@ -1,0 +1,698 @@
+TestEnglish	en	long	q	0.0 3 0	in 0 seconds
+TestEnglish	en	long	q	0.5 3 0	in 0.5 seconds
+TestEnglish	en	long	q	1.0 3 0	in 1 second
+TestEnglish	en	long	q	2.0 3 0	in 2 seconds
+TestEnglish	en	long	q	0.0 3 1	in 0 minutes
+TestEnglish	en	long	q	0.5 3 1	in 0.5 minutes
+TestEnglish	en	long	q	1.0 3 1	in 1 minute
+TestEnglish	en	long	q	2.0 3 1	in 2 minutes
+TestEnglish	en	long	q	0.0 3 2	in 0 hours
+TestEnglish	en	long	q	0.5 3 2	in 0.5 hours
+TestEnglish	en	long	q	1.0 3 2	in 1 hour
+TestEnglish	en	long	q	2.0 3 2	in 2 hours
+TestEnglish	en	long	q	0.0 3 3	in 0 days
+TestEnglish	en	long	q	0.5 3 3	in 0.5 days
+TestEnglish	en	long	q	1.0 3 3	in 1 day
+TestEnglish	en	long	q	2.0 3 3	in 2 days
+TestEnglish	en	long	q	0.0 3 4	in 0 weeks
+TestEnglish	en	long	q	0.5 3 4	in 0.5 weeks
+TestEnglish	en	long	q	1.0 3 4	in 1 week
+TestEnglish	en	long	q	2.0 3 4	in 2 weeks
+TestEnglish	en	long	q	0.0 3 5	in 0 months
+TestEnglish	en	long	q	0.5 3 5	in 0.5 months
+TestEnglish	en	long	q	1.0 3 5	in 1 month
+TestEnglish	en	long	q	2.0 3 5	in 2 months
+TestEnglish	en	long	q	0.0 3 6	in 0 years
+TestEnglish	en	long	q	0.5 3 6	in 0.5 years
+TestEnglish	en	long	q	1.0 3 6	in 1 year
+TestEnglish	en	long	q	2.0 3 6	in 2 years
+TestEnglish	en	long	q	0.0 1 0	0 seconds ago
+TestEnglish	en	long	q	0.5 1 0	0.5 seconds ago
+TestEnglish	en	long	q	1.0 1 0	1 second ago
+TestEnglish	en	long	q	2.0 1 0	2 seconds ago
+TestEnglish	en	long	q	0.0 1 1	0 minutes ago
+TestEnglish	en	long	q	0.5 1 1	0.5 minutes ago
+TestEnglish	en	long	q	1.0 1 1	1 minute ago
+TestEnglish	en	long	q	2.0 1 1	2 minutes ago
+TestEnglish	en	long	q	0.0 1 2	0 hours ago
+TestEnglish	en	long	q	0.5 1 2	0.5 hours ago
+TestEnglish	en	long	q	1.0 1 2	1 hour ago
+TestEnglish	en	long	q	2.0 1 2	2 hours ago
+TestEnglish	en	long	q	0.0 1 3	0 days ago
+TestEnglish	en	long	q	0.5 1 3	0.5 days ago
+TestEnglish	en	long	q	1.0 1 3	1 day ago
+TestEnglish	en	long	q	2.0 1 3	2 days ago
+TestEnglish	en	long	q	0.0 1 4	0 weeks ago
+TestEnglish	en	long	q	0.5 1 4	0.5 weeks ago
+TestEnglish	en	long	q	1.0 1 4	1 week ago
+TestEnglish	en	long	q	2.0 1 4	2 weeks ago
+TestEnglish	en	long	q	0.0 1 5	0 months ago
+TestEnglish	en	long	q	0.5 1 5	0.5 months ago
+TestEnglish	en	long	q	1.0 1 5	1 month ago
+TestEnglish	en	long	q	2.0 1 5	2 months ago
+TestEnglish	en	long	q	0.0 1 6	0 years ago
+TestEnglish	en	long	q	0.5 1 6	0.5 years ago
+TestEnglish	en	long	q	1.0 1 6	1 year ago
+TestEnglish	en	long	q	2.0 1 6	2 years ago
+TestEnglishCaps	en	cap	q	0.0 3 0	In 0 seconds
+TestEnglishCaps	en	cap	q	0.5 3 0	In 0.5 seconds
+TestEnglishCaps	en	cap	q	1.0 3 0	In 1 second
+TestEnglishCaps	en	cap	q	2.0 3 0	In 2 seconds
+TestEnglishCaps	en	cap	q	0.0 3 1	In 0 minutes
+TestEnglishCaps	en	cap	q	0.5 3 1	In 0.5 minutes
+TestEnglishCaps	en	cap	q	1.0 3 1	In 1 minute
+TestEnglishCaps	en	cap	q	2.0 3 1	In 2 minutes
+TestEnglishCaps	en	cap	q	0.0 3 2	In 0 hours
+TestEnglishCaps	en	cap	q	0.5 3 2	In 0.5 hours
+TestEnglishCaps	en	cap	q	1.0 3 2	In 1 hour
+TestEnglishCaps	en	cap	q	2.0 3 2	In 2 hours
+TestEnglishCaps	en	cap	q	0.0 3 3	In 0 days
+TestEnglishCaps	en	cap	q	0.5 3 3	In 0.5 days
+TestEnglishCaps	en	cap	q	1.0 3 3	In 1 day
+TestEnglishCaps	en	cap	q	2.0 3 3	In 2 days
+TestEnglishCaps	en	cap	q	0.0 3 4	In 0 weeks
+TestEnglishCaps	en	cap	q	0.5 3 4	In 0.5 weeks
+TestEnglishCaps	en	cap	q	1.0 3 4	In 1 week
+TestEnglishCaps	en	cap	q	2.0 3 4	In 2 weeks
+TestEnglishCaps	en	cap	q	0.0 3 5	In 0 months
+TestEnglishCaps	en	cap	q	0.5 3 5	In 0.5 months
+TestEnglishCaps	en	cap	q	1.0 3 5	In 1 month
+TestEnglishCaps	en	cap	q	2.0 3 5	In 2 months
+TestEnglishCaps	en	cap	q	0.0 3 6	In 0 years
+TestEnglishCaps	en	cap	q	0.5 3 6	In 0.5 years
+TestEnglishCaps	en	cap	q	1.0 3 6	In 1 year
+TestEnglishCaps	en	cap	q	2.0 3 6	In 2 years
+TestEnglishCaps	en	cap	q	0.0 1 0	0 seconds ago
+TestEnglishCaps	en	cap	q	0.5 1 0	0.5 seconds ago
+TestEnglishCaps	en	cap	q	1.0 1 0	1 second ago
+TestEnglishCaps	en	cap	q	2.0 1 0	2 seconds ago
+TestEnglishCaps	en	cap	q	0.0 1 1	0 minutes ago
+TestEnglishCaps	en	cap	q	0.5 1 1	0.5 minutes ago
+TestEnglishCaps	en	cap	q	1.0 1 1	1 minute ago
+TestEnglishCaps	en	cap	q	2.0 1 1	2 minutes ago
+TestEnglishCaps	en	cap	q	0.0 1 2	0 hours ago
+TestEnglishCaps	en	cap	q	0.5 1 2	0.5 hours ago
+TestEnglishCaps	en	cap	q	1.0 1 2	1 hour ago
+TestEnglishCaps	en	cap	q	2.0 1 2	2 hours ago
+TestEnglishCaps	en	cap	q	0.0 1 3	0 days ago
+TestEnglishCaps	en	cap	q	0.5 1 3	0.5 days ago
+TestEnglishCaps	en	cap	q	1.0 1 3	1 day ago
+TestEnglishCaps	en	cap	q	2.0 1 3	2 days ago
+TestEnglishCaps	en	cap	q	0.0 1 4	0 weeks ago
+TestEnglishCaps	en	cap	q	0.5 1 4	0.5 weeks ago
+TestEnglishCaps	en	cap	q	1.0 1 4	1 week ago
+TestEnglishCaps	en	cap	q	2.0 1 4	2 weeks ago
+TestEnglishCaps	en	cap	q	0.0 1 5	0 months ago
+TestEnglishCaps	en	cap	q	0.5 1 5	0.5 months ago
+TestEnglishCaps	en	cap	q	1.0 1 5	1 month ago
+TestEnglishCaps	en	cap	q	2.0 1 5	2 months ago
+TestEnglishCaps	en	cap	q	0.0 1 6	0 years ago
+TestEnglishCaps	en	cap	q	0.5 1 6	0.5 years ago
+TestEnglishCaps	en	cap	q	1.0 1 6	1 year ago
+TestEnglishCaps	en	cap	q	2.0 1 6	2 years ago
+TestEnglishShort	en	short	q	0.0 3 0	in 0 sec.
+TestEnglishShort	en	short	q	0.5 3 0	in 0.5 sec.
+TestEnglishShort	en	short	q	1.0 3 0	in 1 sec.
+TestEnglishShort	en	short	q	2.0 3 0	in 2 sec.
+TestEnglishShort	en	short	q	0.0 3 1	in 0 min.
+TestEnglishShort	en	short	q	0.5 3 1	in 0.5 min.
+TestEnglishShort	en	short	q	1.0 3 1	in 1 min.
+TestEnglishShort	en	short	q	2.0 3 1	in 2 min.
+TestEnglishShort	en	short	q	0.0 3 2	in 0 hr.
+TestEnglishShort	en	short	q	0.5 3 2	in 0.5 hr.
+TestEnglishShort	en	short	q	1.0 3 2	in 1 hr.
+TestEnglishShort	en	short	q	2.0 3 2	in 2 hr.
+TestEnglishShort	en	short	q	0.0 3 3	in 0 days
+TestEnglishShort	en	short	q	0.5 3 3	in 0.5 days
+TestEnglishShort	en	short	q	1.0 3 3	in 1 day
+TestEnglishShort	en	short	q	2.0 3 3	in 2 days
+TestEnglishShort	en	short	q	0.0 3 4	in 0 wk.
+TestEnglishShort	en	short	q	0.5 3 4	in 0.5 wk.
+TestEnglishShort	en	short	q	1.0 3 4	in 1 wk.
+TestEnglishShort	en	short	q	2.0 3 4	in 2 wk.
+TestEnglishShort	en	short	q	0.0 3 5	in 0 mo.
+TestEnglishShort	en	short	q	0.5 3 5	in 0.5 mo.
+TestEnglishShort	en	short	q	1.0 3 5	in 1 mo.
+TestEnglishShort	en	short	q	2.0 3 5	in 2 mo.
+TestEnglishShort	en	short	q	0.0 3 6	in 0 yr.
+TestEnglishShort	en	short	q	0.5 3 6	in 0.5 yr.
+TestEnglishShort	en	short	q	1.0 3 6	in 1 yr.
+TestEnglishShort	en	short	q	2.0 3 6	in 2 yr.
+TestEnglishShort	en	short	q	0.0 1 0	0 sec. ago
+TestEnglishShort	en	short	q	0.5 1 0	0.5 sec. ago
+TestEnglishShort	en	short	q	1.0 1 0	1 sec. ago
+TestEnglishShort	en	short	q	2.0 1 0	2 sec. ago
+TestEnglishShort	en	short	q	0.0 1 1	0 min. ago
+TestEnglishShort	en	short	q	0.5 1 1	0.5 min. ago
+TestEnglishShort	en	short	q	1.0 1 1	1 min. ago
+TestEnglishShort	en	short	q	2.0 1 1	2 min. ago
+TestEnglishShort	en	short	q	0.0 1 2	0 hr. ago
+TestEnglishShort	en	short	q	0.5 1 2	0.5 hr. ago
+TestEnglishShort	en	short	q	1.0 1 2	1 hr. ago
+TestEnglishShort	en	short	q	2.0 1 2	2 hr. ago
+TestEnglishShort	en	short	q	0.0 1 3	0 days ago
+TestEnglishShort	en	short	q	0.5 1 3	0.5 days ago
+TestEnglishShort	en	short	q	1.0 1 3	1 day ago
+TestEnglishShort	en	short	q	2.0 1 3	2 days ago
+TestEnglishShort	en	short	q	0.0 1 4	0 wk. ago
+TestEnglishShort	en	short	q	0.5 1 4	0.5 wk. ago
+TestEnglishShort	en	short	q	1.0 1 4	1 wk. ago
+TestEnglishShort	en	short	q	2.0 1 4	2 wk. ago
+TestEnglishShort	en	short	q	0.0 1 5	0 mo. ago
+TestEnglishShort	en	short	q	0.5 1 5	0.5 mo. ago
+TestEnglishShort	en	short	q	1.0 1 5	1 mo. ago
+TestEnglishShort	en	short	q	2.0 1 5	2 mo. ago
+TestEnglishShort	en	short	q	0.0 1 6	0 yr. ago
+TestEnglishShort	en	short	q	0.5 1 6	0.5 yr. ago
+TestEnglishShort	en	short	q	1.0 1 6	1 yr. ago
+TestEnglishShort	en	short	q	2.0 1 6	2 yr. ago
+TestEnglishNarrow	en	narrow	q	0.0 3 0	in 0s
+TestEnglishNarrow	en	narrow	q	0.5 3 0	in 0.5s
+TestEnglishNarrow	en	narrow	q	1.0 3 0	in 1s
+TestEnglishNarrow	en	narrow	q	2.0 3 0	in 2s
+TestEnglishNarrow	en	narrow	q	0.0 3 1	in 0m
+TestEnglishNarrow	en	narrow	q	0.5 3 1	in 0.5m
+TestEnglishNarrow	en	narrow	q	1.0 3 1	in 1m
+TestEnglishNarrow	en	narrow	q	2.0 3 1	in 2m
+TestEnglishNarrow	en	narrow	q	0.0 3 2	in 0h
+TestEnglishNarrow	en	narrow	q	0.5 3 2	in 0.5h
+TestEnglishNarrow	en	narrow	q	1.0 3 2	in 1h
+TestEnglishNarrow	en	narrow	q	2.0 3 2	in 2h
+TestEnglishNarrow	en	narrow	q	0.0 3 3	in 0d
+TestEnglishNarrow	en	narrow	q	0.5 3 3	in 0.5d
+TestEnglishNarrow	en	narrow	q	1.0 3 3	in 1d
+TestEnglishNarrow	en	narrow	q	2.0 3 3	in 2d
+TestEnglishNarrow	en	narrow	q	0.0 3 4	in 0w
+TestEnglishNarrow	en	narrow	q	0.5 3 4	in 0.5w
+TestEnglishNarrow	en	narrow	q	1.0 3 4	in 1w
+TestEnglishNarrow	en	narrow	q	2.0 3 4	in 2w
+TestEnglishNarrow	en	narrow	q	0.0 3 5	in 0mo
+TestEnglishNarrow	en	narrow	q	0.5 3 5	in 0.5mo
+TestEnglishNarrow	en	narrow	q	1.0 3 5	in 1mo
+TestEnglishNarrow	en	narrow	q	2.0 3 5	in 2mo
+TestEnglishNarrow	en	narrow	q	0.0 3 6	in 0y
+TestEnglishNarrow	en	narrow	q	0.5 3 6	in 0.5y
+TestEnglishNarrow	en	narrow	q	1.0 3 6	in 1y
+TestEnglishNarrow	en	narrow	q	2.0 3 6	in 2y
+TestEnglishNarrow	en	narrow	q	0.0 1 0	0s ago
+TestEnglishNarrow	en	narrow	q	0.5 1 0	0.5s ago
+TestEnglishNarrow	en	narrow	q	1.0 1 0	1s ago
+TestEnglishNarrow	en	narrow	q	2.0 1 0	2s ago
+TestEnglishNarrow	en	narrow	q	0.0 1 1	0m ago
+TestEnglishNarrow	en	narrow	q	0.5 1 1	0.5m ago
+TestEnglishNarrow	en	narrow	q	1.0 1 1	1m ago
+TestEnglishNarrow	en	narrow	q	2.0 1 1	2m ago
+TestEnglishNarrow	en	narrow	q	0.0 1 2	0h ago
+TestEnglishNarrow	en	narrow	q	0.5 1 2	0.5h ago
+TestEnglishNarrow	en	narrow	q	1.0 1 2	1h ago
+TestEnglishNarrow	en	narrow	q	2.0 1 2	2h ago
+TestEnglishNarrow	en	narrow	q	0.0 1 3	0d ago
+TestEnglishNarrow	en	narrow	q	0.5 1 3	0.5d ago
+TestEnglishNarrow	en	narrow	q	1.0 1 3	1d ago
+TestEnglishNarrow	en	narrow	q	2.0 1 3	2d ago
+TestEnglishNarrow	en	narrow	q	0.0 1 4	0w ago
+TestEnglishNarrow	en	narrow	q	0.5 1 4	0.5w ago
+TestEnglishNarrow	en	narrow	q	1.0 1 4	1w ago
+TestEnglishNarrow	en	narrow	q	2.0 1 4	2w ago
+TestEnglishNarrow	en	narrow	q	0.0 1 5	0mo ago
+TestEnglishNarrow	en	narrow	q	0.5 1 5	0.5mo ago
+TestEnglishNarrow	en	narrow	q	1.0 1 5	1mo ago
+TestEnglishNarrow	en	narrow	q	2.0 1 5	2mo ago
+TestEnglishNarrow	en	narrow	q	0.0 1 6	0y ago
+TestEnglishNarrow	en	narrow	q	0.5 1 6	0.5y ago
+TestEnglishNarrow	en	narrow	q	1.0 1 6	1y ago
+TestEnglishNarrow	en	narrow	q	2.0 1 6	2y ago
+TestSerbian	sr	long	q	0.0 3 5	за 0 месеци
+TestSerbian	sr	long	q	1.2 3 5	за 1,2 месеца
+TestSerbian	sr	long	q	21.0 3 5	за 21 месец
+TestSerbianFallback	sr	narrow	q	0.0 3 5	за 0 м.
+TestSerbianFallback	sr	narrow	q	1.2 3 5	за 1,2 м.
+TestSerbianFallback	sr	narrow	q	21.0 3 5	за 21 м.
+TestEnglishNoQuantity	en	long	a	4 7	
+TestEnglishNoQuantity	en	long	a	3 7	tomorrow
+TestEnglishNoQuantity	en	long	a	3 8	next week
+TestEnglishNoQuantity	en	long	a	3 9	next month
+TestEnglishNoQuantity	en	long	a	3 12	next quarter
+TestEnglishNoQuantity	en	long	a	3 10	next year
+TestEnglishNoQuantity	en	long	a	3 1	next Monday
+TestEnglishNoQuantity	en	long	a	3 2	next Tuesday
+TestEnglishNoQuantity	en	long	a	3 3	next Wednesday
+TestEnglishNoQuantity	en	long	a	3 4	next Thursday
+TestEnglishNoQuantity	en	long	a	3 5	next Friday
+TestEnglishNoQuantity	en	long	a	3 6	next Saturday
+TestEnglishNoQuantity	en	long	a	3 0	next Sunday
+TestEnglishNoQuantity	en	long	a	0 7	
+TestEnglishNoQuantity	en	long	a	1 7	yesterday
+TestEnglishNoQuantity	en	long	a	1 8	last week
+TestEnglishNoQuantity	en	long	a	1 9	last month
+TestEnglishNoQuantity	en	long	a	1 12	last quarter
+TestEnglishNoQuantity	en	long	a	1 10	last year
+TestEnglishNoQuantity	en	long	a	1 1	last Monday
+TestEnglishNoQuantity	en	long	a	1 2	last Tuesday
+TestEnglishNoQuantity	en	long	a	1 3	last Wednesday
+TestEnglishNoQuantity	en	long	a	1 4	last Thursday
+TestEnglishNoQuantity	en	long	a	1 5	last Friday
+TestEnglishNoQuantity	en	long	a	1 6	last Saturday
+TestEnglishNoQuantity	en	long	a	1 0	last Sunday
+TestEnglishNoQuantity	en	long	a	2 7	today
+TestEnglishNoQuantity	en	long	a	2 8	this week
+TestEnglishNoQuantity	en	long	a	2 9	this month
+TestEnglishNoQuantity	en	long	a	2 12	this quarter
+TestEnglishNoQuantity	en	long	a	2 10	this year
+TestEnglishNoQuantity	en	long	a	2 1	this Monday
+TestEnglishNoQuantity	en	long	a	2 2	this Tuesday
+TestEnglishNoQuantity	en	long	a	2 3	this Wednesday
+TestEnglishNoQuantity	en	long	a	2 4	this Thursday
+TestEnglishNoQuantity	en	long	a	2 5	this Friday
+TestEnglishNoQuantity	en	long	a	2 6	this Saturday
+TestEnglishNoQuantity	en	long	a	2 0	this Sunday
+TestEnglishNoQuantity	en	long	a	2 13	this hour
+TestEnglishNoQuantity	en	long	a	2 14	this minute
+TestEnglishNoQuantity	en	long	a	5 7	day
+TestEnglishNoQuantity	en	long	a	5 8	week
+TestEnglishNoQuantity	en	long	a	5 9	month
+TestEnglishNoQuantity	en	long	a	5 12	quarter
+TestEnglishNoQuantity	en	long	a	5 10	year
+TestEnglishNoQuantity	en	long	a	5 1	Monday
+TestEnglishNoQuantity	en	long	a	5 2	Tuesday
+TestEnglishNoQuantity	en	long	a	5 3	Wednesday
+TestEnglishNoQuantity	en	long	a	5 4	Thursday
+TestEnglishNoQuantity	en	long	a	5 5	Friday
+TestEnglishNoQuantity	en	long	a	5 6	Saturday
+TestEnglishNoQuantity	en	long	a	5 0	Sunday
+TestEnglishNoQuantity	en	long	a	5 13	hour
+TestEnglishNoQuantity	en	long	a	5 14	minute
+TestEnglishNoQuantity	en	long	a	5 11	now
+TestEnglishNoQuantityCaps	en	cap	a	4 7	
+TestEnglishNoQuantityCaps	en	cap	a	3 7	Tomorrow
+TestEnglishNoQuantityCaps	en	cap	a	3 8	Next week
+TestEnglishNoQuantityCaps	en	cap	a	3 9	Next month
+TestEnglishNoQuantityCaps	en	cap	a	3 12	Next quarter
+TestEnglishNoQuantityCaps	en	cap	a	3 10	Next year
+TestEnglishNoQuantityCaps	en	cap	a	3 1	Next Monday
+TestEnglishNoQuantityCaps	en	cap	a	3 2	Next Tuesday
+TestEnglishNoQuantityCaps	en	cap	a	3 3	Next Wednesday
+TestEnglishNoQuantityCaps	en	cap	a	3 4	Next Thursday
+TestEnglishNoQuantityCaps	en	cap	a	3 5	Next Friday
+TestEnglishNoQuantityCaps	en	cap	a	3 6	Next Saturday
+TestEnglishNoQuantityCaps	en	cap	a	3 0	Next Sunday
+TestEnglishNoQuantityCaps	en	cap	a	0 7	
+TestEnglishNoQuantityCaps	en	cap	a	1 7	Yesterday
+TestEnglishNoQuantityCaps	en	cap	a	1 8	Last week
+TestEnglishNoQuantityCaps	en	cap	a	1 9	Last month
+TestEnglishNoQuantityCaps	en	cap	a	1 12	Last quarter
+TestEnglishNoQuantityCaps	en	cap	a	1 10	Last year
+TestEnglishNoQuantityCaps	en	cap	a	1 1	Last Monday
+TestEnglishNoQuantityCaps	en	cap	a	1 2	Last Tuesday
+TestEnglishNoQuantityCaps	en	cap	a	1 3	Last Wednesday
+TestEnglishNoQuantityCaps	en	cap	a	1 4	Last Thursday
+TestEnglishNoQuantityCaps	en	cap	a	1 5	Last Friday
+TestEnglishNoQuantityCaps	en	cap	a	1 6	Last Saturday
+TestEnglishNoQuantityCaps	en	cap	a	1 0	Last Sunday
+TestEnglishNoQuantityCaps	en	cap	a	2 7	Today
+TestEnglishNoQuantityCaps	en	cap	a	2 8	This week
+TestEnglishNoQuantityCaps	en	cap	a	2 9	This month
+TestEnglishNoQuantityCaps	en	cap	a	2 12	This quarter
+TestEnglishNoQuantityCaps	en	cap	a	2 10	This year
+TestEnglishNoQuantityCaps	en	cap	a	2 1	This Monday
+TestEnglishNoQuantityCaps	en	cap	a	2 2	This Tuesday
+TestEnglishNoQuantityCaps	en	cap	a	2 3	This Wednesday
+TestEnglishNoQuantityCaps	en	cap	a	2 4	This Thursday
+TestEnglishNoQuantityCaps	en	cap	a	2 5	This Friday
+TestEnglishNoQuantityCaps	en	cap	a	2 6	This Saturday
+TestEnglishNoQuantityCaps	en	cap	a	2 0	This Sunday
+TestEnglishNoQuantityCaps	en	cap	a	5 7	Day
+TestEnglishNoQuantityCaps	en	cap	a	5 8	Week
+TestEnglishNoQuantityCaps	en	cap	a	5 9	Month
+TestEnglishNoQuantityCaps	en	cap	a	5 12	Quarter
+TestEnglishNoQuantityCaps	en	cap	a	5 10	Year
+TestEnglishNoQuantityCaps	en	cap	a	5 1	Monday
+TestEnglishNoQuantityCaps	en	cap	a	5 2	Tuesday
+TestEnglishNoQuantityCaps	en	cap	a	5 3	Wednesday
+TestEnglishNoQuantityCaps	en	cap	a	5 4	Thursday
+TestEnglishNoQuantityCaps	en	cap	a	5 5	Friday
+TestEnglishNoQuantityCaps	en	cap	a	5 6	Saturday
+TestEnglishNoQuantityCaps	en	cap	a	5 0	Sunday
+TestEnglishNoQuantityCaps	en	cap	a	5 11	Now
+TestEnglishNoQuantityShort	en	short	a	4 7	
+TestEnglishNoQuantityShort	en	short	a	3 7	tomorrow
+TestEnglishNoQuantityShort	en	short	a	3 8	next wk.
+TestEnglishNoQuantityShort	en	short	a	3 9	next mo.
+TestEnglishNoQuantityShort	en	short	a	3 12	next qtr.
+TestEnglishNoQuantityShort	en	short	a	3 10	next yr.
+TestEnglishNoQuantityShort	en	short	a	3 1	next Mon.
+TestEnglishNoQuantityShort	en	short	a	3 2	next Tue.
+TestEnglishNoQuantityShort	en	short	a	3 3	next Wed.
+TestEnglishNoQuantityShort	en	short	a	3 4	next Thu.
+TestEnglishNoQuantityShort	en	short	a	3 5	next Fri.
+TestEnglishNoQuantityShort	en	short	a	3 6	next Sat.
+TestEnglishNoQuantityShort	en	short	a	3 0	next Sun.
+TestEnglishNoQuantityShort	en	short	a	0 7	
+TestEnglishNoQuantityShort	en	short	a	1 7	yesterday
+TestEnglishNoQuantityShort	en	short	a	1 8	last wk.
+TestEnglishNoQuantityShort	en	short	a	1 9	last mo.
+TestEnglishNoQuantityShort	en	short	a	1 12	last qtr.
+TestEnglishNoQuantityShort	en	short	a	1 10	last yr.
+TestEnglishNoQuantityShort	en	short	a	1 1	last Mon.
+TestEnglishNoQuantityShort	en	short	a	1 2	last Tue.
+TestEnglishNoQuantityShort	en	short	a	1 3	last Wed.
+TestEnglishNoQuantityShort	en	short	a	1 4	last Thu.
+TestEnglishNoQuantityShort	en	short	a	1 5	last Fri.
+TestEnglishNoQuantityShort	en	short	a	1 6	last Sat.
+TestEnglishNoQuantityShort	en	short	a	1 0	last Sun.
+TestEnglishNoQuantityShort	en	short	a	2 7	today
+TestEnglishNoQuantityShort	en	short	a	2 8	this wk.
+TestEnglishNoQuantityShort	en	short	a	2 9	this mo.
+TestEnglishNoQuantityShort	en	short	a	2 12	this qtr.
+TestEnglishNoQuantityShort	en	short	a	2 10	this yr.
+TestEnglishNoQuantityShort	en	short	a	2 1	this Mon.
+TestEnglishNoQuantityShort	en	short	a	2 2	this Tue.
+TestEnglishNoQuantityShort	en	short	a	2 3	this Wed.
+TestEnglishNoQuantityShort	en	short	a	2 4	this Thu.
+TestEnglishNoQuantityShort	en	short	a	2 5	this Fri.
+TestEnglishNoQuantityShort	en	short	a	2 6	this Sat.
+TestEnglishNoQuantityShort	en	short	a	2 0	this Sun.
+TestEnglishNoQuantityShort	en	short	a	5 7	day
+TestEnglishNoQuantityShort	en	short	a	5 8	wk.
+TestEnglishNoQuantityShort	en	short	a	5 9	mo.
+TestEnglishNoQuantityShort	en	short	a	5 12	qtr.
+TestEnglishNoQuantityShort	en	short	a	5 10	yr.
+TestEnglishNoQuantityShort	en	short	a	5 1	Mo
+TestEnglishNoQuantityShort	en	short	a	5 2	Tu
+TestEnglishNoQuantityShort	en	short	a	5 3	We
+TestEnglishNoQuantityShort	en	short	a	5 4	Th
+TestEnglishNoQuantityShort	en	short	a	5 5	Fr
+TestEnglishNoQuantityShort	en	short	a	5 6	Sa
+TestEnglishNoQuantityShort	en	short	a	5 0	Su
+TestEnglishNoQuantityShort	en	short	a	5 11	now
+TestEnglishNoQuantityNarrow	en	narrow	a	4 7	
+TestEnglishNoQuantityNarrow	en	narrow	a	3 7	tomorrow
+TestEnglishNoQuantityNarrow	en	narrow	a	3 8	next wk.
+TestEnglishNoQuantityNarrow	en	narrow	a	3 9	next mo.
+TestEnglishNoQuantityNarrow	en	narrow	a	3 12	next qtr.
+TestEnglishNoQuantityNarrow	en	narrow	a	3 10	next yr.
+TestEnglishNoQuantityNarrow	en	narrow	a	3 1	next M
+TestEnglishNoQuantityNarrow	en	narrow	a	3 2	next Tu
+TestEnglishNoQuantityNarrow	en	narrow	a	3 3	next W
+TestEnglishNoQuantityNarrow	en	narrow	a	3 4	next Th
+TestEnglishNoQuantityNarrow	en	narrow	a	3 5	next F
+TestEnglishNoQuantityNarrow	en	narrow	a	3 6	next Sa
+TestEnglishNoQuantityNarrow	en	narrow	a	3 0	next Su
+TestEnglishNoQuantityNarrow	en	narrow	a	0 7	
+TestEnglishNoQuantityNarrow	en	narrow	a	1 7	yesterday
+TestEnglishNoQuantityNarrow	en	narrow	a	1 8	last wk.
+TestEnglishNoQuantityNarrow	en	narrow	a	1 9	last mo.
+TestEnglishNoQuantityNarrow	en	narrow	a	1 12	last qtr.
+TestEnglishNoQuantityNarrow	en	narrow	a	1 10	last yr.
+TestEnglishNoQuantityNarrow	en	narrow	a	1 1	last M
+TestEnglishNoQuantityNarrow	en	narrow	a	1 2	last Tu
+TestEnglishNoQuantityNarrow	en	narrow	a	1 3	last W
+TestEnglishNoQuantityNarrow	en	narrow	a	1 4	last Th
+TestEnglishNoQuantityNarrow	en	narrow	a	1 5	last F
+TestEnglishNoQuantityNarrow	en	narrow	a	1 6	last Sa
+TestEnglishNoQuantityNarrow	en	narrow	a	1 0	last Su
+TestEnglishNoQuantityNarrow	en	narrow	a	2 7	today
+TestEnglishNoQuantityNarrow	en	narrow	a	2 8	this wk.
+TestEnglishNoQuantityNarrow	en	narrow	a	2 9	this mo.
+TestEnglishNoQuantityNarrow	en	narrow	a	2 12	this qtr.
+TestEnglishNoQuantityNarrow	en	narrow	a	2 10	this yr.
+TestEnglishNoQuantityNarrow	en	narrow	a	2 1	this M
+TestEnglishNoQuantityNarrow	en	narrow	a	2 2	this Tu
+TestEnglishNoQuantityNarrow	en	narrow	a	2 3	this W
+TestEnglishNoQuantityNarrow	en	narrow	a	2 4	this Th
+TestEnglishNoQuantityNarrow	en	narrow	a	2 5	this F
+TestEnglishNoQuantityNarrow	en	narrow	a	2 6	this Sa
+TestEnglishNoQuantityNarrow	en	narrow	a	2 0	this Su
+TestEnglishNoQuantityNarrow	en	narrow	a	5 7	day
+TestEnglishNoQuantityNarrow	en	narrow	a	5 8	wk
+TestEnglishNoQuantityNarrow	en	narrow	a	5 9	mo
+TestEnglishNoQuantityNarrow	en	narrow	a	5 12	qtr
+TestEnglishNoQuantityNarrow	en	narrow	a	5 10	yr
+TestEnglishNoQuantityNarrow	en	narrow	a	5 1	M
+TestEnglishNoQuantityNarrow	en	narrow	a	5 2	T
+TestEnglishNoQuantityNarrow	en	narrow	a	5 3	W
+TestEnglishNoQuantityNarrow	en	narrow	a	5 4	T
+TestEnglishNoQuantityNarrow	en	narrow	a	5 5	F
+TestEnglishNoQuantityNarrow	en	narrow	a	5 6	S
+TestEnglishNoQuantityNarrow	en	narrow	a	5 0	S
+TestEnglishNoQuantityNarrow	en	narrow	a	5 11	now
+TestSpanishNoQuantity	es	long	a	4 7	pasado mañana
+TestSpanishNoQuantity	es	long	a	0 7	anteayer
+TestAfrikaans	af	long	q	1.0 3 5	oor 1 maand
+TestAfrikaans	af	long	q	2.0 3 5	oor 2 maande
+TestAfrikaans	af	long	q	1.0 1 5	1 maand gelede
+TestAfrikaans	af	long	q	2.0 1 5	2 maande gelede
+TestAfrikaans	af	long	a	3 9	volgende maand
+TestAfrikaans	af	long	a	1 9	verlede maand
+TestAfrikaans	af	long	n	0.0 2	oor 0 maande
+TestAfrikaans	af	long	n	1.0 2	oor 1 maand
+TestAfrikaans	af	long	n	2.0 2	oor 2 maande
+TestAfrikaans	af	long	n	-0.0 2	0 maande gelede
+TestAfrikaans	af	long	n	-1.0 2	1 maand gelede
+TestAfrikaans	af	long	n	-2.0 2	2 maande gelede
+TestCustomNumberFormat	en	decimal	q	0.0 3 0	in 0.0 seconds
+TestCustomNumberFormat	en	decimal	q	0.5 3 0	in 0.5 seconds
+TestCustomNumberFormat	en	decimal	q	1.0 3 0	in 1.0 seconds
+TestCustomNumberFormat	en	decimal	q	2.0 3 0	in 2.0 seconds
+TestCustomNumberFormat	es	long	a	4 7	pasado mañana
+TestCustomNumberFormat	es	long	a	0 7	anteayer
+TestFormatNumeric	en	long	n	0.0 7	in 0 seconds
+TestFormatNumeric	en	long	n	0.5 7	in 0.5 seconds
+TestFormatNumeric	en	long	n	1.0 7	in 1 second
+TestFormatNumeric	en	long	n	2.0 7	in 2 seconds
+TestFormatNumeric	en	long	n	0.0 6	in 0 minutes
+TestFormatNumeric	en	long	n	0.5 6	in 0.5 minutes
+TestFormatNumeric	en	long	n	1.0 6	in 1 minute
+TestFormatNumeric	en	long	n	2.0 6	in 2 minutes
+TestFormatNumeric	en	long	n	0.0 5	in 0 hours
+TestFormatNumeric	en	long	n	0.5 5	in 0.5 hours
+TestFormatNumeric	en	long	n	1.0 5	in 1 hour
+TestFormatNumeric	en	long	n	2.0 5	in 2 hours
+TestFormatNumeric	en	long	n	0.0 4	in 0 days
+TestFormatNumeric	en	long	n	0.5 4	in 0.5 days
+TestFormatNumeric	en	long	n	1.0 4	in 1 day
+TestFormatNumeric	en	long	n	2.0 4	in 2 days
+TestFormatNumeric	en	long	n	0.0 3	in 0 weeks
+TestFormatNumeric	en	long	n	0.5 3	in 0.5 weeks
+TestFormatNumeric	en	long	n	1.0 3	in 1 week
+TestFormatNumeric	en	long	n	2.0 3	in 2 weeks
+TestFormatNumeric	en	long	n	0.0 2	in 0 months
+TestFormatNumeric	en	long	n	0.5 2	in 0.5 months
+TestFormatNumeric	en	long	n	1.0 2	in 1 month
+TestFormatNumeric	en	long	n	2.0 2	in 2 months
+TestFormatNumeric	en	long	n	0.0 1	in 0 quarters
+TestFormatNumeric	en	long	n	0.5 1	in 0.5 quarters
+TestFormatNumeric	en	long	n	1.0 1	in 1 quarter
+TestFormatNumeric	en	long	n	2.0 1	in 2 quarters
+TestFormatNumeric	en	long	n	0.0 0	in 0 years
+TestFormatNumeric	en	long	n	0.5 0	in 0.5 years
+TestFormatNumeric	en	long	n	1.0 0	in 1 year
+TestFormatNumeric	en	long	n	2.0 0	in 2 years
+TestFormatNumeric	en	long	n	0.0 8	in 0 Sundays
+TestFormatNumeric	en	long	n	0.5 8	in 0.5 Sundays
+TestFormatNumeric	en	long	n	1.0 8	in 1 Sunday
+TestFormatNumeric	en	long	n	2.0 8	in 2 Sundays
+TestFormatNumeric	en	long	n	0.0 9	in 0 Mondays
+TestFormatNumeric	en	long	n	0.5 9	in 0.5 Mondays
+TestFormatNumeric	en	long	n	1.0 9	in 1 Monday
+TestFormatNumeric	en	long	n	2.0 9	in 2 Mondays
+TestFormatNumeric	en	long	n	0.0 10	in 0 Tuesdays
+TestFormatNumeric	en	long	n	0.5 10	in 0.5 Tuesdays
+TestFormatNumeric	en	long	n	1.0 10	in 1 Tuesday
+TestFormatNumeric	en	long	n	2.0 10	in 2 Tuesdays
+TestFormatNumeric	en	long	n	0.0 11	in 0 Wednesdays
+TestFormatNumeric	en	long	n	0.5 11	in 0.5 Wednesdays
+TestFormatNumeric	en	long	n	1.0 11	in 1 Wednesday
+TestFormatNumeric	en	long	n	2.0 11	in 2 Wednesdays
+TestFormatNumeric	en	long	n	0.0 12	in 0 Thursdays
+TestFormatNumeric	en	long	n	0.5 12	in 0.5 Thursdays
+TestFormatNumeric	en	long	n	1.0 12	in 1 Thursday
+TestFormatNumeric	en	long	n	2.0 12	in 2 Thursdays
+TestFormatNumeric	en	long	n	0.0 13	in 0 Fridays
+TestFormatNumeric	en	long	n	0.5 13	in 0.5 Fridays
+TestFormatNumeric	en	long	n	1.0 13	in 1 Friday
+TestFormatNumeric	en	long	n	2.0 13	in 2 Fridays
+TestFormatNumeric	en	long	n	0.0 14	in 0 Saturdays
+TestFormatNumeric	en	long	n	0.5 14	in 0.5 Saturdays
+TestFormatNumeric	en	long	n	1.0 14	in 1 Saturday
+TestFormatNumeric	en	long	n	2.0 14	in 2 Saturdays
+TestFormatNumeric	en	long	n	-0.0 7	0 seconds ago
+TestFormatNumeric	en	long	n	-0.5 7	0.5 seconds ago
+TestFormatNumeric	en	long	n	-1.0 7	1 second ago
+TestFormatNumeric	en	long	n	-2.0 7	2 seconds ago
+TestFormatNumeric	en	long	n	-0.0 6	0 minutes ago
+TestFormatNumeric	en	long	n	-0.5 6	0.5 minutes ago
+TestFormatNumeric	en	long	n	-1.0 6	1 minute ago
+TestFormatNumeric	en	long	n	-2.0 6	2 minutes ago
+TestFormatNumeric	en	long	n	-0.0 5	0 hours ago
+TestFormatNumeric	en	long	n	-0.5 5	0.5 hours ago
+TestFormatNumeric	en	long	n	-1.0 5	1 hour ago
+TestFormatNumeric	en	long	n	-2.0 5	2 hours ago
+TestFormatNumeric	en	long	n	-0.0 4	0 days ago
+TestFormatNumeric	en	long	n	-0.5 4	0.5 days ago
+TestFormatNumeric	en	long	n	-1.0 4	1 day ago
+TestFormatNumeric	en	long	n	-2.0 4	2 days ago
+TestFormatNumeric	en	long	n	-0.0 3	0 weeks ago
+TestFormatNumeric	en	long	n	-0.5 3	0.5 weeks ago
+TestFormatNumeric	en	long	n	-1.0 3	1 week ago
+TestFormatNumeric	en	long	n	-2.0 3	2 weeks ago
+TestFormatNumeric	en	long	n	-0.0 2	0 months ago
+TestFormatNumeric	en	long	n	-0.5 2	0.5 months ago
+TestFormatNumeric	en	long	n	-1.0 2	1 month ago
+TestFormatNumeric	en	long	n	-2.0 2	2 months ago
+TestFormatNumeric	en	long	n	-0.0 1	0 quarters ago
+TestFormatNumeric	en	long	n	-0.5 1	0.5 quarters ago
+TestFormatNumeric	en	long	n	-1.0 1	1 quarter ago
+TestFormatNumeric	en	long	n	-2.0 1	2 quarters ago
+TestFormatNumeric	en	long	n	-0.0 0	0 years ago
+TestFormatNumeric	en	long	n	-0.5 0	0.5 years ago
+TestFormatNumeric	en	long	n	-1.0 0	1 year ago
+TestFormatNumeric	en	long	n	-2.0 0	2 years ago
+TestFormatNumeric	en	long	n	-0.0 8	0 Sundays ago
+TestFormatNumeric	en	long	n	-0.5 8	0.5 Sundays ago
+TestFormatNumeric	en	long	n	-1.0 8	1 Sunday ago
+TestFormatNumeric	en	long	n	-2.0 8	2 Sundays ago
+TestFormatNumeric	en	long	n	-0.0 9	0 Mondays ago
+TestFormatNumeric	en	long	n	-0.5 9	0.5 Mondays ago
+TestFormatNumeric	en	long	n	-1.0 9	1 Monday ago
+TestFormatNumeric	en	long	n	-2.0 9	2 Mondays ago
+TestFormatNumeric	en	long	n	-0.0 10	0 Tuesdays ago
+TestFormatNumeric	en	long	n	-0.5 10	0.5 Tuesdays ago
+TestFormatNumeric	en	long	n	-1.0 10	1 Tuesday ago
+TestFormatNumeric	en	long	n	-2.0 10	2 Tuesdays ago
+TestFormatNumeric	en	long	n	-0.0 11	0 Wednesdays ago
+TestFormatNumeric	en	long	n	-0.5 11	0.5 Wednesdays ago
+TestFormatNumeric	en	long	n	-1.0 11	1 Wednesday ago
+TestFormatNumeric	en	long	n	-2.0 11	2 Wednesdays ago
+TestFormatNumeric	en	long	n	-0.0 12	0 Thursdays ago
+TestFormatNumeric	en	long	n	-0.5 12	0.5 Thursdays ago
+TestFormatNumeric	en	long	n	-1.0 12	1 Thursday ago
+TestFormatNumeric	en	long	n	-2.0 12	2 Thursdays ago
+TestFormatNumeric	en	long	n	-0.0 13	0 Fridays ago
+TestFormatNumeric	en	long	n	-0.5 13	0.5 Fridays ago
+TestFormatNumeric	en	long	n	-1.0 13	1 Friday ago
+TestFormatNumeric	en	long	n	-2.0 13	2 Fridays ago
+TestFormatNumeric	en	long	n	-0.0 14	0 Saturdays ago
+TestFormatNumeric	en	long	n	-0.5 14	0.5 Saturdays ago
+TestFormatNumeric	en	long	n	-1.0 14	1 Saturday ago
+TestFormatNumeric	en	long	n	-2.0 14	2 Saturdays ago
+TestFormat	en	long	o	0.0 7	now
+TestFormat	en	long	o	0.5 7	in 0.5 seconds
+TestFormat	en	long	o	1.0 7	in 1 second
+TestFormat	en	long	o	2.0 7	in 2 seconds
+TestFormat	en	long	o	0.0 6	this minute
+TestFormat	en	long	o	0.5 6	in 0.5 minutes
+TestFormat	en	long	o	1.0 6	in 1 minute
+TestFormat	en	long	o	2.0 6	in 2 minutes
+TestFormat	en	long	o	0.0 5	this hour
+TestFormat	en	long	o	0.5 5	in 0.5 hours
+TestFormat	en	long	o	1.0 5	in 1 hour
+TestFormat	en	long	o	2.0 5	in 2 hours
+TestFormat	en	long	o	0.0 4	today
+TestFormat	en	long	o	0.5 4	in 0.5 days
+TestFormat	en	long	o	1.0 4	tomorrow
+TestFormat	en	long	o	2.0 4	in 2 days
+TestFormat	en	long	o	0.0 3	this week
+TestFormat	en	long	o	0.5 3	in 0.5 weeks
+TestFormat	en	long	o	1.0 3	next week
+TestFormat	en	long	o	2.0 3	in 2 weeks
+TestFormat	en	long	o	0.0 2	this month
+TestFormat	en	long	o	0.5 2	in 0.5 months
+TestFormat	en	long	o	1.0 2	next month
+TestFormat	en	long	o	2.0 2	in 2 months
+TestFormat	en	long	o	0.0 1	this quarter
+TestFormat	en	long	o	0.5 1	in 0.5 quarters
+TestFormat	en	long	o	1.0 1	next quarter
+TestFormat	en	long	o	2.0 1	in 2 quarters
+TestFormat	en	long	o	0.0 0	this year
+TestFormat	en	long	o	0.5 0	in 0.5 years
+TestFormat	en	long	o	1.0 0	next year
+TestFormat	en	long	o	2.0 0	in 2 years
+TestFormat	en	long	o	0.0 8	this Sunday
+TestFormat	en	long	o	0.5 8	in 0.5 Sundays
+TestFormat	en	long	o	1.0 8	next Sunday
+TestFormat	en	long	o	2.0 8	in 2 Sundays
+TestFormat	en	long	o	0.0 9	this Monday
+TestFormat	en	long	o	0.5 9	in 0.5 Mondays
+TestFormat	en	long	o	1.0 9	next Monday
+TestFormat	en	long	o	2.0 9	in 2 Mondays
+TestFormat	en	long	o	0.0 10	this Tuesday
+TestFormat	en	long	o	0.5 10	in 0.5 Tuesdays
+TestFormat	en	long	o	1.0 10	next Tuesday
+TestFormat	en	long	o	2.0 10	in 2 Tuesdays
+TestFormat	en	long	o	0.0 11	this Wednesday
+TestFormat	en	long	o	0.5 11	in 0.5 Wednesdays
+TestFormat	en	long	o	1.0 11	next Wednesday
+TestFormat	en	long	o	2.0 11	in 2 Wednesdays
+TestFormat	en	long	o	0.0 12	this Thursday
+TestFormat	en	long	o	0.5 12	in 0.5 Thursdays
+TestFormat	en	long	o	1.0 12	next Thursday
+TestFormat	en	long	o	2.0 12	in 2 Thursdays
+TestFormat	en	long	o	0.0 13	this Friday
+TestFormat	en	long	o	0.5 13	in 0.5 Fridays
+TestFormat	en	long	o	1.0 13	next Friday
+TestFormat	en	long	o	2.0 13	in 2 Fridays
+TestFormat	en	long	o	0.0 14	this Saturday
+TestFormat	en	long	o	0.5 14	in 0.5 Saturdays
+TestFormat	en	long	o	1.0 14	next Saturday
+TestFormat	en	long	o	2.0 14	in 2 Saturdays
+TestFormat	en	long	o	-0.0 7	now
+TestFormat	en	long	o	-0.5 7	0.5 seconds ago
+TestFormat	en	long	o	-1.0 7	1 second ago
+TestFormat	en	long	o	-2.0 7	2 seconds ago
+TestFormat	en	long	o	-0.0 6	this minute
+TestFormat	en	long	o	-0.5 6	0.5 minutes ago
+TestFormat	en	long	o	-1.0 6	1 minute ago
+TestFormat	en	long	o	-2.0 6	2 minutes ago
+TestFormat	en	long	o	-0.0 5	this hour
+TestFormat	en	long	o	-0.5 5	0.5 hours ago
+TestFormat	en	long	o	-1.0 5	1 hour ago
+TestFormat	en	long	o	-2.0 5	2 hours ago
+TestFormat	en	long	o	-0.0 4	today
+TestFormat	en	long	o	-0.5 4	0.5 days ago
+TestFormat	en	long	o	-1.0 4	yesterday
+TestFormat	en	long	o	-2.0 4	2 days ago
+TestFormat	en	long	o	-0.0 3	this week
+TestFormat	en	long	o	-0.5 3	0.5 weeks ago
+TestFormat	en	long	o	-1.0 3	last week
+TestFormat	en	long	o	-2.0 3	2 weeks ago
+TestFormat	en	long	o	-0.0 2	this month
+TestFormat	en	long	o	-0.5 2	0.5 months ago
+TestFormat	en	long	o	-1.0 2	last month
+TestFormat	en	long	o	-2.0 2	2 months ago
+TestFormat	en	long	o	-0.0 1	this quarter
+TestFormat	en	long	o	-0.5 1	0.5 quarters ago
+TestFormat	en	long	o	-1.0 1	last quarter
+TestFormat	en	long	o	-2.0 1	2 quarters ago
+TestFormat	en	long	o	-0.0 0	this year
+TestFormat	en	long	o	-0.5 0	0.5 years ago
+TestFormat	en	long	o	-1.0 0	last year
+TestFormat	en	long	o	-2.0 0	2 years ago
+TestFormat	en	long	o	-0.0 8	this Sunday
+TestFormat	en	long	o	-0.5 8	0.5 Sundays ago
+TestFormat	en	long	o	-1.0 8	last Sunday
+TestFormat	en	long	o	-2.0 8	2 Sundays ago
+TestFormat	en	long	o	-0.0 9	this Monday
+TestFormat	en	long	o	-0.5 9	0.5 Mondays ago
+TestFormat	en	long	o	-1.0 9	last Monday
+TestFormat	en	long	o	-2.0 9	2 Mondays ago
+TestFormat	en	long	o	-0.0 10	this Tuesday
+TestFormat	en	long	o	-0.5 10	0.5 Tuesdays ago
+TestFormat	en	long	o	-1.0 10	last Tuesday
+TestFormat	en	long	o	-2.0 10	2 Tuesdays ago
+TestFormat	en	long	o	-0.0 11	this Wednesday
+TestFormat	en	long	o	-0.5 11	0.5 Wednesdays ago
+TestFormat	en	long	o	-1.0 11	last Wednesday
+TestFormat	en	long	o	-2.0 11	2 Wednesdays ago
+TestFormat	en	long	o	-0.0 12	this Thursday
+TestFormat	en	long	o	-0.5 12	0.5 Thursdays ago
+TestFormat	en	long	o	-1.0 12	last Thursday
+TestFormat	en	long	o	-2.0 12	2 Thursdays ago
+TestFormat	en	long	o	-0.0 13	this Friday
+TestFormat	en	long	o	-0.5 13	0.5 Fridays ago
+TestFormat	en	long	o	-1.0 13	last Friday
+TestFormat	en	long	o	-2.0 13	2 Fridays ago
+TestFormat	en	long	o	-0.0 14	this Saturday
+TestFormat	en	long	o	-0.5 14	0.5 Saturdays ago
+TestFormat	en	long	o	-1.0 14	last Saturday
+TestFormat	en	long	o	-2.0 14	2 Saturdays ago

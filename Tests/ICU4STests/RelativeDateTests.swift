@@ -3,6 +3,7 @@
 // identifiers is in Scripts/verify-icu4c.sh dates.
 
 import Testing
+import ICU4SNumbers
 import ICU4SRelativeDates
 import ICU4STestSupport
 
@@ -26,13 +27,14 @@ import ICU4STestSupport
             case "q": text = formatter.format(Double(what[1])!, ICURelativeDirection(rawValue: Int(what[2])!)!, ICURelativeUnit(rawValue: Int(what[3])!)!) ?? "!"
             case "a": text = formatter.format(ICURelativeDirection(rawValue: Int(what[1])!)!, ICUAbsoluteUnit(rawValue: Int(what[2])!)!) ?? "!"
             case "n": text = formatter.formatNumeric(Double(what[1])!, ICURelativeDateTimeUnit(rawValue: Int(what[2])!)!)
+            case "c": text = formatter.combineDateAndTime(formatter.format(.last, .day) ?? "", "3:50")
             default: text = formatter.format(offset: Double(what[1])!, ICURelativeDateTimeUnit(rawValue: Int(what[2])!)!)
             }
             if text != f[3] { wrong.append("\(key) \(f[2]): \(text) | ICU4C \(f[3])") }
             count += 1
         }
         #expect(wrong.isEmpty, "\(wrong.prefix(5))")
-        #expect(count == 5136)
+        #expect(count == 5148)
     }
 
     @Test func someTexts() {
@@ -45,4 +47,63 @@ import ICU4STestSupport
         let german = LoadedData.full.relativeDateFormat.formatter(style: .short, inLocaleIdentifier: "de")
         #expect(german.format(offset: 2, .day) == "übermorgen")
     }
+
+    /// ICU4C's reldatefmttest.cpp: the tables of its tests (Tests/Golden/reldatefmttest-cases.tsv, taken out by
+    /// Verification/reldatefmttest_cases.py).
+    @Test func reldatefmttestTables() {
+        var wrong: [String] = [], counts: [String: Int] = [:]
+        for line in golden("reldatefmttest-cases.tsv") {
+            let f = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
+            var options: ICUNumberOptions?
+            if f[2] == "decimal" {
+                options = ICUNumberOptions()
+                options!.precision = .fraction(min: 1, max: 1)
+            }
+            let style: ICURelativeDateStyle = f[2] == "short" ? .short : f[2] == "narrow" ? .narrow : .long
+            let formatter = LoadedData.full.relativeDateFormat.formatter(style: style, capitalization: f[2] == "cap" ? .beginningOfSentence : .none,
+                                                                          numberOptions: options, inLocaleIdentifier: f[1])
+            let a = f[4].split(separator: " ").map(String.init)
+            let text: String
+            switch f[3] {
+            case "q": text = formatter.format(Double(a[0])!, ICURelativeDirection(rawValue: Int(a[1])!)!, ICURelativeUnit(rawValue: Int(a[2])!)!) ?? "!"
+            case "a": text = formatter.format(ICURelativeDirection(rawValue: Int(a[0])!)!, ICUAbsoluteUnit(rawValue: Int(a[1])!)!) ?? "!"
+            case "n": text = formatter.formatNumeric(Double(a[0])!, ICURelativeDateTimeUnit(rawValue: Int(a[1])!)!)
+            default: text = formatter.format(offset: Double(a[0])!, ICURelativeDateTimeUnit(rawValue: Int(a[1])!)!)
+            }
+            if text != f[5] { wrong.append("\(f[0]) \(f[1]) \(f[2]) \(f[3]) \(f[4]): \(text) | ICU4C \(f[5])") }
+            counts[f[0], default: 0] += 1
+        }
+        #expect(wrong.isEmpty, "\(wrong.prefix(8))")
+        #expect(counts.values.reduce(0, +) == 698)
+    }
+
+    /// TestFormatWithQuantityIllegalArgument and TestFormatWithoutQuantityIllegalArgument: ICU4C's errors are nil here.
+    @Test func illegalArguments() {
+        let english = LoadedData.full.relativeDateFormat.formatter(inLocaleIdentifier: "en")
+        #expect(english.format(1, .plain, .days) == nil && english.format(1, .this, .days) == nil)
+        #expect(english.format(.last, .now) == nil && english.format(.next, .now) == nil && english.format(.this, .now) == nil)
+    }
+
+    /// TestSidewaysDataLoading: en-GB in the narrow and the short style, which fall back to wider styles.
+    @Test func TestSidewaysDataLoading() {
+        let narrow = LoadedData.full.relativeDateFormat.formatter(style: .narrow, inLocaleIdentifier: "en-GB")
+        #expect(narrow.format(3, .next, .months) == "in 3 mo")
+        #expect(narrow.format(3, .last, .days) == "3 days ago")
+        #expect(narrow.format(-3, .last, .days) == "-3 days ago")
+        #expect(narrow.format(.next, .year) == "next yr")
+    }
+
+    /// TestCombineDateAndTime.
+    @Test func TestCombineDateAndTime() {
+        #expect(LoadedData.full.relativeDateFormat.formatter(inLocaleIdentifier: "en").combineDateAndTime("yesterday", "3:50") == "yesterday, 3:50")
+    }
+
+    /// TestLocales: a formatter for every identifier, and a text from it.
+    @Test func TestLocales() {
+        let empty = LoadedData.full.data.locales.locales.filter {
+            LoadedData.full.relativeDateFormat.formatter(inLocaleIdentifier: $0).format(3, .next, .days)?.isEmpty != false
+        }
+        #expect(empty.isEmpty, "\(empty.prefix(5))")
+    }
 }
+

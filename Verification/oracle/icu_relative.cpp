@@ -5,6 +5,7 @@
 //         "a <direction> <unit>"               format(UDateDirection, UDateAbsoluteUnit)
 //         "n <offset> <unit>"                  formatNumeric(offset, URelativeDateTimeUnit)
 //         "o <offset> <unit>"                  format(offset, URelativeDateTimeUnit)
+//         "c"                                  combineDateAndTime("yesterday" of the locale, "3:50")
 #include <cstdio>
 #include <cstring>
 #include <string>
@@ -54,6 +55,13 @@ int main() {
                     snprintf(what, sizeof what, "a %d %d", d, u);
                     line(what, text, status);
                 }
+            }
+            {
+                UnicodeString yesterday, text;
+                status = U_ZERO_ERROR;
+                formatter.format(UDAT_DIRECTION_LAST, UDAT_ABSOLUTE_DAY, yesterday, status);
+                formatter.combineDateAndTime(yesterday, UnicodeString(u"3:50"), text, status);
+                line("c", text, status);
             }
             for (double o : offsets) {
                 for (int u = 0; u < UDAT_REL_UNIT_COUNT; u++) {

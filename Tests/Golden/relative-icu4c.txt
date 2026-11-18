@@ -186,6 +186,7 @@ ar	long	a 5 11	الآن
 ar	long	a 5 12	ربع السنة
 ar	long	a 5 13	الساعات
 ar	long	a 5 14	الدقائق
+ar	long	c	أمس، 3:50
 ar	long	n -2 0	قبل سنتين
 ar	long	o -2 0	قبل سنتين
 ar	long	n -2 1	قبل ربعي سنة
@@ -614,6 +615,7 @@ ar	short	a 5 11	الآن
 ar	short	a 5 12	ربع السنة
 ar	short	a 5 13	الساعات
 ar	short	a 5 14	الدقائق
+ar	short	c	أمس، 3:50
 ar	short	n -2 0	قبل سنتين
 ar	short	o -2 0	قبل سنتين
 ar	short	n -2 1	قبل ربعي سنة
@@ -1042,6 +1044,7 @@ ar	narrow	a 5 11	الآن
 ar	narrow	a 5 12	ربع السنة
 ar	narrow	a 5 13	الساعات
 ar	narrow	a 5 14	الدقائق
+ar	narrow	c	أمس، 3:50
 ar	narrow	n -2 0	قبل سنتين
 ar	narrow	o -2 0	قبل سنتين
 ar	narrow	n -2 1	قبل ربعي سنة
@@ -1470,6 +1473,7 @@ ar	cap	a 5 11	الآن
 ar	cap	a 5 12	ربع السنة
 ar	cap	a 5 13	الساعات
 ar	cap	a 5 14	الدقائق
+ar	cap	c	أمس، 3:50
 ar	cap	n -2 0	قبل سنتين
 ar	cap	o -2 0	قبل سنتين
 ar	cap	n -2 1	قبل ربعي سنة
@@ -1898,6 +1902,7 @@ en	long	a 5 11	now
 en	long	a 5 12	quarter
 en	long	a 5 13	hour
 en	long	a 5 14	minute
+en	long	c	yesterday, 3:50
 en	long	n -2 0	2 years ago
 en	long	o -2 0	2 years ago
 en	long	n -2 1	2 quarters ago
@@ -2326,6 +2331,7 @@ en	short	a 5 11	now
 en	short	a 5 12	qtr.
 en	short	a 5 13	hr.
 en	short	a 5 14	min.
+en	short	c	yesterday, 3:50
 en	short	n -2 0	2 yr. ago
 en	short	o -2 0	2 yr. ago
 en	short	n -2 1	2 qtrs. ago
@@ -2754,6 +2760,7 @@ en	narrow	a 5 11	now
 en	narrow	a 5 12	qtr
 en	narrow	a 5 13	hr
 en	narrow	a 5 14	min
+en	narrow	c	yesterday, 3:50
 en	narrow	n -2 0	2y ago
 en	narrow	o -2 0	2y ago
 en	narrow	n -2 1	2q ago
@@ -3182,6 +3189,7 @@ en	cap	a 5 11	Now
 en	cap	a 5 12	Quarter
 en	cap	a 5 13	Hour
 en	cap	a 5 14	Minute
+en	cap	c	Yesterday, 3:50
 en	cap	n -2 0	2 years ago
 en	cap	o -2 0	2 years ago
 en	cap	n -2 1	2 quarters ago
@@ -3610,6 +3618,7 @@ pl	long	a 5 11	teraz
 pl	long	a 5 12	kwartał
 pl	long	a 5 13	godzina
 pl	long	a 5 14	minuta
+pl	long	c	wczoraj, 3:50
 pl	long	n -2 0	2 lata temu
 pl	long	o -2 0	2 lata temu
 pl	long	n -2 1	2 kwartały temu
@@ -4038,6 +4047,7 @@ pl	short	a 5 11	teraz
 pl	short	a 5 12	kw.
 pl	short	a 5 13	godz.
 pl	short	a 5 14	min
+pl	short	c	wczoraj, 3:50
 pl	short	n -2 0	2 lata temu
 pl	short	o -2 0	2 lata temu
 pl	short	n -2 1	2 kw. temu
@@ -4466,6 +4476,7 @@ pl	narrow	a 5 11	teraz
 pl	narrow	a 5 12	kw.
 pl	narrow	a 5 13	g.
 pl	narrow	a 5 14	min
+pl	narrow	c	wcz., 3:50
 pl	narrow	n -2 0	2 lata temu
 pl	narrow	o -2 0	2 lata temu
 pl	narrow	n -2 1	2 kw. temu
@@ -4894,6 +4905,7 @@ pl	cap	a 5 11	Teraz
 pl	cap	a 5 12	Kwartał
 pl	cap	a 5 13	Godzina
 pl	cap	a 5 14	Minuta
+pl	cap	c	Wczoraj, 3:50
 pl	cap	n -2 0	2 lata temu
 pl	cap	o -2 0	2 lata temu
 pl	cap	n -2 1	2 kwartały temu

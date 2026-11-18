@@ -113,6 +113,7 @@ case "relative":
                     out += "\(locale)\t\(name)\ta \(d.rawValue) \(u.rawValue)\t\(formatter.format(d, u) ?? "!")\n"
                 }
             }
+            out += "\(locale)\t\(name)\tc\t\(formatter.combineDateAndTime(formatter.format(.last, .day) ?? "", "3:50"))\n"
             for o in offsets {
                 for u in ICURelativeDateTimeUnit.allCases {
                     out += "\(locale)\t\(name)\tn \(g(o)) \(u.rawValue)\t\(formatter.formatNumeric(o, u))\n"

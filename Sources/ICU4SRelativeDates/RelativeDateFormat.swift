@@ -68,7 +68,7 @@ public struct ICURelativeDateFormatter: Sendable {
     // The keys of the kind: field << 16 | width << 8 | item (DataBuild/kind_relative_dates.py).
     static let fields = ["era", "year", "quarter", "month", "week", "weekOfMonth", "day", "dayOfYear", "weekday", "weekdayOfMonth",
                          "sun", "mon", "tue", "wed", "thu", "fri", "sat", "dayperiod", "hour", "minute", "second", "zone"]
-    static let name = 0, relativeZero = 4, future = 16, past = 24, weekdayName = 40
+    static let name = 0, relativeZero = 4, future = 16, past = 24, weekdayName = 40, dateTime = 48
 
     init(tables: ICURelativeDateFormat, style: ICURelativeDateStyle, capitalization: ICURelativeCapitalization,
          numberOptions: ICUNumberOptions?, locale: String) {
@@ -165,6 +165,13 @@ public struct ICURelativeDateFormatter: Sendable {
         let (number, form) = numberAndForm(abs(offset))
         guard let pattern = pattern(ICURelativeDateFormatter.dateTimeFields[unit.rawValue], future: future, form) else { return "" }
         return pattern.replacingFirst("{0}", with: number)
+    }
+
+    /// A relative date and a time in one text: "yesterday, 3:50" (combineDateAndTime), with the pattern of the
+    /// locale that joins a date and a time.
+    public func combineDateAndTime(_ relativeDate: String, _ time: String) -> String {
+        let pattern = table.find(from: start, key: ICURelativeDateFormatter.dateTime).map { table.string($0.reference) } ?? "{1} {0}"
+        return icuSimpleFormat(pattern, [time, relativeDate])
     }
 
     /// "tomorrow" where the data has a text for the offset (-2 to 2), else as `formatNumeric` (formatRelativeImpl).

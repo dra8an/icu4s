@@ -13,6 +13,10 @@ A key is 32 bits: field << 16 | width << 8 | item.
             40          the fields sun to sat: the stand-alone name of the weekday in the Gregorian calendar, in the
                         width (wide, short "Su", narrow): ICU4C's text for the weekday with no direction ("Sunday"),
                         which it takes from DateFormatSymbols. From the kind dates/names, as that kind finds it.
+            48          field 0, width 0: the pattern that joins a relative date and a time ("{1}, {0}"):
+                        the medium "at time" date-time pattern of the calendar of the locale (the first that its
+                        region prefers: Persian in AF and IR, Buddhist in TH), as ICU4C's getDateTimePattern takes it
+                        for combineDateAndTime. From the kind dates/patterns.
 
 How the library finds a text, as ICU4C does: the locale and its parents; then, as root says, the narrow width is
 the short width and the short width is the long width (ICU4C's root has "day-narrow:alias{day-short}"), so a table has
@@ -37,7 +41,7 @@ FIELDS = ["era", "year", "quarter", "month", "week", "weekOfMonth", "day", "dayO
           "sun", "mon", "tue", "wed", "thu", "fri", "sat", "dayperiod", "hour", "minute", "second", "zone"]
 WIDTHS = {"": 0, "short": 1, "narrow": 2}
 PLURALS = {"zero": 0, "one": 1, "two": 2, "few": 3, "many": 4, "other": 5}
-NAME, RELATIVE_ZERO, FUTURE, PAST, PERIOD, WEEKDAY_NAME = 0, 4, 16, 24, 32, 40
+NAME, RELATIVE_ZERO, FUTURE, PAST, PERIOD, WEEKDAY_NAME, DATE_TIME = 0, 4, 16, 24, 32, 40, 48
 WEEKDAYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"]
 
 
@@ -49,6 +53,7 @@ class RelativeDates:
     kind = "dates/relative"
 
     def __init__(self, cldr_folder):
+        self.cldr_folder = cldr_folder
         # The plural rules of CLDR by locale, to know the forms that a locale has.
         self.plural_rules = kind_plurals.rules_of(os.path.join(cldr_folder, "supplemental", "plurals.xml"))
         self.own = {}
@@ -141,11 +146,26 @@ class RelativeDates:
         print("dates/relative: %d texts read, skipped: %s" % (sum(len(v) for v in self.own.values()), self.skipped))
         return table
 
-    def add_weekday_names(self, names, locales):
-        """The stand-alone names of the weekdays (item 40 of the fields sun to sat), from the finished table of
-        dates/names, as its full lookup finds them for each locale."""
+    def add_from_dates(self, names, patterns, locales):
+        """The stand-alone names of the weekdays (item 40 of the fields sun to sat) and the pattern that joins a date
+        and a time (item 48), from the finished tables of dates/names and dates/patterns, as their full lookups find
+        them for each locale."""
+        import kind_date_patterns
+        from xml.etree import ElementTree
+        # The calendar of a locale (Calendar::getCalendarTypeFromLocale): the first that the region prefers.
+        supplemental = ElementTree.parse(os.path.join(self.cldr_folder, "supplemental", "supplementalData.xml")).getroot()
+        preferred = {}
+        for element in supplemental.findall("./calendarPreferenceData/calendarPreference"):
+            for region in element.get("territories").split():
+                preferred[region] = element.get("ordering").split()[0]
+        regions = cldr.regions_of(self.cldr_folder, list(locales.parents))
         for locale in locales.parents:
             entries = self.own.setdefault(locale, {})
+            calendar = preferred.get(regions[locale], preferred["001"])
+            glue_key = tables.date_key(calendar, kind_date_patterns.SETS["dateTimeFormats-atTime"], tables.LENGTHS.index("medium"))
+            glue = patterns.lookup(locales, locale, glue_key)[0]
+            if glue is not None:
+                entries[DATE_TIME] = glue
             for width, width_name in enumerate(["wide", "short", "narrow"]):
                 a_set = tables.set_id("days", "stand-alone", width_name)
                 for day, field in enumerate(WEEKDAYS):

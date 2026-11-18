@@ -93,7 +93,7 @@ def main():
     for locale in sorted(parents):
         chain_a, chain_b = resolved(ours, locale, ours_cache), resolved(theirs, locale, theirs_cache)
         # The names of the weekdays are not in ICU4C's fields (it takes them from its date names).
-        chain_a = {key: value for key, value in chain_a.items() if key & 255 != kind.WEEKDAY_NAME}
+        chain_a = {key: value for key, value in chain_a.items() if key & 255 not in (kind.WEEKDAY_NAME, kind.DATE_TIME)}
         keys = set(chain_a) | set(chain_b)
         a = {key: effective(chain_a, key) for key in keys}
         b = {key: effective(chain_b, key) for key in keys}
