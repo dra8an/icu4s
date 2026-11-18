@@ -117,3 +117,69 @@ import ICU4STestSupport
         }
     }
 }
+
+/// ICU4C's regression tests of time zones (tzregts.cpp), the 4 with real zones; the other 16 build SimpleTimeZone
+/// objects with rules of their own, or are empty in C++.
+@Suite struct ICU4CTimeZoneRegressionTests {
+    func zone(_ identifier: String) throws -> ICUTimeZone { try #require(full.timeZones.zone(identifier: identifier), "\(identifier)") }
+
+    /// Two zones of one identifier are two values, each with its own identifier.
+    @Test func Test4073209() throws {
+        var a = try zone("PST")
+        let b = try zone("PST")
+        a = try zone("EST")
+        #expect(a.identifier == "EST" && b.identifier == "PST")
+    }
+
+    /// The offset of PST around its changes in 1997, from a time of the clock in standard time (ICU4C's getOffset
+    /// with fields, which takes the time of day as standard time).
+    @Test func Test4084933() throws {
+        let pst = try zone("PST")
+        func offset(_ month: Int, _ day: Int, _ milliseconds: Double) -> Int {
+            let local = Double(GregorianCalendar.daysFromCivil(1997, month, day) * 86_400) + milliseconds / 1000
+            return pst.totalOffset(atSecondsSince1970: local + 8 * 3600)
+        }
+        let hour = 3_600_000.0, standard = -8 * 3600, daylight = -7 * 3600
+        #expect(offset(10, 26, 2 * hour) == standard && offset(10, 26, 2 * hour - 1) == standard)
+        #expect(offset(10, 26, hour) == standard && offset(10, 26, hour - 1) == daylight)
+        #expect(offset(4, 6, 2 * hour) == daylight && offset(4, 6, 2 * hour - 1) == standard)
+        #expect(offset(4, 6, 3 * hour) == daylight && offset(4, 6, 3 * hour - 1) == daylight)
+        #expect(offset(4, 6, hour) == standard && offset(4, 6, hour - 1) == standard)
+    }
+
+    /// 5 April 1998, 10:00 in PST: daylight time, so the offset is not the standard one.
+    @Test func Test4126678() throws {
+        let pst = try zone("PST")
+        let seconds = ICU4CSetup.date(1998, 4, 5, 10, in: pst)
+        #expect(pst.totalOffset(atSecondsSince1970: seconds) != pst.offset(atSecondsSince1970: seconds).standard)
+    }
+
+    /// A zone and an alias of it (US/Pacific) format the same.
+    @Test func TestJ449() throws {
+        let formatter = try ICU4CSetup.formatter("MMM d yyyy hh:mm a zzz", "en")
+        let with = try zone("America/Los_Angeles"), without = try zone("US/Pacific")
+        #expect(with.identifier == "America/Los_Angeles" && without.identifier == "US/Pacific")
+        #expect(formatter.format(secondsSince1970: 0, in: with) == formatter.format(secondsSince1970: 0, in: without))
+    }
+}
+
+/// ICU4C's tzoffloc.cpp (TestGetOffsetAroundTransition), for America/Los_Angeles: the offset from a time of the
+/// clock in standard time, and from a time of the clock (getOffset with local = true: a time that the clock skips
+/// takes the offset before the change, a time that it shows twice the offset after it). The other zones of the test
+/// are SimpleTimeZone and RuleBasedTimeZone objects, and getOffsetFromLocal with its options has no counterpart.
+@Suite struct ICU4CTimeZoneOffsetLocalTests {
+    @Test func TestGetOffsetAroundTransition() throws {
+        let zone = try #require(full.timeZones.zone(identifier: "America/Los_Angeles"))
+        let dates = [(4, 2, 1, 30), (4, 2, 2, 0), (4, 2, 2, 30), (4, 2, 3, 0), (4, 2, 3, 30),
+                     (10, 29, 0, 30), (10, 29, 1, 0), (10, 29, 1, 30), (10, 29, 2, 0), (10, 29, 2, 30)]
+        let hour = 3600
+        let standardTime = [-8, -7, -7, -7, -7, -7, -8, -8, -8, -8].map { $0 * hour }
+        let wallTime = [0, 0, 0, 1, 1, 1, 0, 0, 0, 0].map { (standard: -8 * hour, daylight: $0 * hour) }
+        for (i, (month, day, h, m)) in dates.enumerated() {
+            let local = GregorianCalendar.daysFromCivil(2006, month, day) * 86_400 + h * 3600 + m * 60
+            #expect(zone.totalOffset(atSecondsSince1970: Double(local + 8 * hour)) == standardTime[i], "\(month)-\(day) \(h):\(m) standard")
+            let offset = zone.offset(atLocalSeconds: local)
+            #expect(offset.standard == wallTime[i].standard && offset.daylight == wallTime[i].daylight, "\(month)-\(day) \(h):\(m) wall")
+        }
+    }
+}
