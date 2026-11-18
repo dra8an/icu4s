@@ -188,9 +188,80 @@ package struct LocaleStart: Sendable {
     }
 }
 
-/// "de_at" and "de-AT" give "de-AT". "root" gives "und". This is not a full BCP 47 parser.
+/// The keywords of a locale identifier: the `-u-` extension of BCP 47 ("th-TH-u-ca-buddhist-nu-thai") or ICU's form
+/// ("th_TH@calendar=buddhist;numbers=thai"), by their keys of BCP 47 ("ca", "nu", "hc", "fw", "rg", "tz"), and the
+/// identifier without them. The values are in lower case, and a calendar has the name that ICU4C and the data use
+/// ("gregory" is "gregorian", "ethioaa" is "ethiopic-amete-alem").
+package struct LocaleKeywords: Sendable {
+    /// The identifier up to its first extension ("-u-", "-t-", "-x-", ...) or "@", with "-" between its parts.
+    package let base: String
+    package let values: [String: String]
+
+    /// The keys of ICU4C's form that have another key in BCP 47.
+    static let legacyKeys = ["calendar": "ca", "numbers": "nu", "hours": "hc", "timezone": "tz", "collation": "co", "currency": "cu"]
+    static let calendarAliases = ["gregory": "gregorian", "ethioaa": "ethiopic-amete-alem", "islamicc": "islamic-civil"]
+
+    package init(_ identifier: String) {
+        var values: [String: String] = [:]
+        var text = Substring(identifier)
+        if let at = text.firstIndex(of: "@") {
+            for pair in text[text.index(after: at)...].split(separator: ";") {
+                let sides = pair.split(separator: "=", maxSplits: 1).map { $0.trimmingSpaces.lowercased() }
+                guard sides.count == 2, !sides[0].isEmpty else { continue }
+                values[LocaleKeywords.legacyKeys[sides[0]] ?? sides[0]] = sides[1]
+            }
+            text = text[..<at]
+        }
+        let parts = text.split(separator: "-", omittingEmptySubsequences: false).flatMap { $0.split(separator: "_", omittingEmptySubsequences: false) }
+        var baseCount = parts.count
+        if let singleton = parts.indices.dropFirst().first(where: { parts[$0].count == 1 }) {
+            baseCount = singleton
+            var index = singleton, inUnicode = false
+            var key: String?, value: [Substring] = []
+            func close() {
+                if let key, values[key] == nil { values[key] = value.isEmpty ? "true" : value.joined(separator: "-").lowercased() }
+                key = nil
+                value = []
+            }
+            while index < parts.count {
+                let part = parts[index]
+                if part.count == 1 {
+                    close()
+                    // Everything after "x" is private use, also a "u".
+                    if part.lowercased() == "x" { break }
+                    inUnicode = part.lowercased() == "u"
+                } else if inUnicode {
+                    if part.count == 2 {
+                        close()
+                        key = part.lowercased()
+                    } else if key != nil {
+                        value.append(part)
+                    }
+                }
+                index += 1
+            }
+            close()
+        }
+        if let calendar = values["ca"] { values["ca"] = LocaleKeywords.calendarAliases[calendar] ?? calendar }
+        base = parts[..<baseCount].joined(separator: "-")
+        self.values = values
+    }
+
+    package subscript(key: String) -> String? { values[key] }
+}
+
+extension Substring {
+    var trimmingSpaces: Substring {
+        var text = self
+        while text.first == " " { text = text.dropFirst() }
+        while text.last == " " { text = text.dropLast() }
+        return text
+    }
+}
+
+/// "de_at" and "de-AT" give "de-AT". "root" gives "und". Keywords are left out. This is not a full BCP 47 parser.
 func canonicalLocale(_ identifier: String) -> String {
-    let parts = identifier.split(whereSeparator: { $0 == "-" || $0 == "_" }).map(String.init)
+    let parts = LocaleKeywords(identifier).base.split(whereSeparator: { $0 == "-" || $0 == "_" }).map(String.init)
     guard let language = parts.first?.lowercased(), language != "root" else { return "und" }
     var result = [language]
     for part in parts.dropFirst() {

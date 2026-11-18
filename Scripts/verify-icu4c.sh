@@ -142,6 +142,15 @@ python3 -I -B Verification/instants.py > $W/instants.txt
 $VERIFY format gregorian $(cat $W/instants.txt) < $W/locales.txt > $W/format-swift.txt
 icu $W/icu_format gregorian $(cat $W/instants.txt) < $W/locales.txt > $W/format-icu.txt
 python3 -I -B Verification/compare_lines.py $W/format-swift.txt $W/format-icu.txt
+# The keyword nu: every identifier with 3 values (no-NO-NY is not valid BCP 47: ICU4C's tag parser reads it as no-NO),
+# and the identifiers of Verification/keyword-identifiers.txt, which are also the golden file of the tests.
+echo
+echo "== date formatting with the keyword nu: every identifier with -u-nu-native, -u-nu-latn, -u-nu-arab; special identifiers =="
+awk '!/-NY$/ {print $0"-u-nu-native"; print $0"-u-nu-latn"; print $0"-u-nu-arab"}' $W/locales.txt | cat - Verification/keyword-identifiers.txt | awk '!seen[$0]++' > $W/keywords.txt
+$VERIFY format gregorian 0 1700000000 < $W/keywords.txt > $W/keywords-swift.txt
+icu $W/icu_format gregorian 0 1700000000 < $W/keywords.txt > $W/keywords-icu.txt
+python3 -I -B Verification/compare_lines.py $W/keywords-swift.txt $W/keywords-icu.txt | cut -c1-300
+awk -F'\t' 'NR==FNR {wanted[$1]=1; next} ($1 in wanted)' Verification/keyword-identifiers.txt $W/keywords-icu.txt > Tests/Golden/format-keywords-icu4c.txt
 # The other calendars: only the date styles. For the time and for the pattern that joins a date and
 # a time, ICU takes the patterns of a parent locale in many locales (Verification/known-differences.md).
 for CALENDAR in $OTHER_CALENDARS; do

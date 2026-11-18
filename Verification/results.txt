@@ -70,6 +70,11 @@ compared: 215040 (locales: 960). The same: 215008. Different: 32
     locales with a difference: 1. fr-ML 32
     by style: d3t2 16, d3t3 16
 
+== date formatting with the keyword nu: every identifier with -u-nu-native, -u-nu-latn, -u-nu-arab; special identifiers ==
+compared: 80752 (locales: 2884). The same: 80740. Different: 12
+    locales with a difference: 3. fr-ML-u-nu-arab 4, fr-ML-u-nu-latn 4, fr-ML-u-nu-native 4
+    by style: d3t2 6, d3t3 6
+
 == date formatting: the calendar iso8601, 4 date styles, 30 points in time ==
 compared: 115200 (locales: 960). The same: 115200. Different: 0
 

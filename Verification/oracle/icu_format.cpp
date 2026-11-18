@@ -1,6 +1,7 @@
 // Prints the dates that ICU4C formats, in the same form as "icu4s-verify format".
 // Arguments: the calendar, then the points in time, as seconds from 1 January 1970 UTC.
-// Standard input: one locale on each line (BCP 47, root is "und").
+// Standard input: one locale on each line (BCP 47, root is "und"). An identifier with keywords ("th-u-nu-thai") is
+// read as BCP 47; the calendar of the argument replaces a keyword ca, as in icu4s (decision 71).
 // Each line of the output: locale, calendar, styles, seconds, the text. The time zone is UTC.
 // Styles: "d0" is the full date, "d3" the short date, "t2" the medium time, "d1t3" the long date with the short time.
 
@@ -11,6 +12,7 @@
 #include <vector>
 
 #include "unicode/udat.h"
+#include "unicode/uloc.h"
 #include "unicode/unistr.h"
 #include "unicode/ustring.h"
 
@@ -26,9 +28,17 @@ int main(int argc, char **argv) {
     static const UChar utc[] = u"Etc/UTC";
     while (fgets(locale, sizeof(locale), stdin) != nullptr) {
         locale[strcspn(locale, "\n")] = 0;
-        std::string icuLocale = strcmp(locale, "und") == 0 ? "root" : locale;
-        for (char &c : icuLocale) { if (c == '-') { c = '_'; } }
-        icuLocale += std::string("@calendar=") + calendar;
+        char converted[256];
+        UErrorCode convertStatus = U_ZERO_ERROR;
+        if (strstr(locale, "-u-") != nullptr) {
+            uloc_forLanguageTag(locale, converted, sizeof converted, nullptr, &convertStatus);
+        } else {
+            std::string name = strcmp(locale, "und") == 0 ? "root" : locale;
+            for (char &c : name) { if (c == '-') { c = '_'; } }
+            snprintf(converted, sizeof converted, "%s", name.c_str());
+        }
+        uloc_setKeywordValue("calendar", calendar, converted, sizeof converted, &convertStatus);
+        std::string icuLocale = converted;
         for (int date = -1; date <= 3; date++) {
             for (int t = -1; t < 2; t++) {
                 int time = t < 0 ? -1 : timeStyles[t];

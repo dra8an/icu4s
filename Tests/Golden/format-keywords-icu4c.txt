@@ -1,0 +1,336 @@
+ar-u-nu-latn	gregorian	t2	0	12:00:00 ص
+ar-u-nu-latn	gregorian	t2	1700000000	10:13:20 م
+ar-u-nu-latn	gregorian	t3	0	12:00 ص
+ar-u-nu-latn	gregorian	t3	1700000000	10:13 م
+ar-u-nu-latn	gregorian	d0	0	الخميس، 1 يناير 1970
+ar-u-nu-latn	gregorian	d0	1700000000	الثلاثاء، 14 نوفمبر 2023
+ar-u-nu-latn	gregorian	d0t2	0	الخميس، 1 يناير 1970 في 12:00:00 ص
+ar-u-nu-latn	gregorian	d0t2	1700000000	الثلاثاء، 14 نوفمبر 2023 في 10:13:20 م
+ar-u-nu-latn	gregorian	d0t3	0	الخميس، 1 يناير 1970 في 12:00 ص
+ar-u-nu-latn	gregorian	d0t3	1700000000	الثلاثاء، 14 نوفمبر 2023 في 10:13 م
+ar-u-nu-latn	gregorian	d1	0	1 يناير 1970
+ar-u-nu-latn	gregorian	d1	1700000000	14 نوفمبر 2023
+ar-u-nu-latn	gregorian	d1t2	0	1 يناير 1970 في 12:00:00 ص
+ar-u-nu-latn	gregorian	d1t2	1700000000	14 نوفمبر 2023 في 10:13:20 م
+ar-u-nu-latn	gregorian	d1t3	0	1 يناير 1970 في 12:00 ص
+ar-u-nu-latn	gregorian	d1t3	1700000000	14 نوفمبر 2023 في 10:13 م
+ar-u-nu-latn	gregorian	d2	0	01‏/01‏/1970
+ar-u-nu-latn	gregorian	d2	1700000000	14‏/11‏/2023
+ar-u-nu-latn	gregorian	d2t2	0	01‏/01‏/1970، 12:00:00 ص
+ar-u-nu-latn	gregorian	d2t2	1700000000	14‏/11‏/2023، 10:13:20 م
+ar-u-nu-latn	gregorian	d2t3	0	01‏/01‏/1970، 12:00 ص
+ar-u-nu-latn	gregorian	d2t3	1700000000	14‏/11‏/2023، 10:13 م
+ar-u-nu-latn	gregorian	d3	0	1‏/1‏/1970
+ar-u-nu-latn	gregorian	d3	1700000000	14‏/11‏/2023
+ar-u-nu-latn	gregorian	d3t2	0	1‏/1‏/1970، 12:00:00 ص
+ar-u-nu-latn	gregorian	d3t2	1700000000	14‏/11‏/2023، 10:13:20 م
+ar-u-nu-latn	gregorian	d3t3	0	1‏/1‏/1970، 12:00 ص
+ar-u-nu-latn	gregorian	d3t3	1700000000	14‏/11‏/2023، 10:13 م
+fa-u-nu-latn	gregorian	t2	0	0:00:00
+fa-u-nu-latn	gregorian	t2	1700000000	22:13:20
+fa-u-nu-latn	gregorian	t3	0	0:00
+fa-u-nu-latn	gregorian	t3	1700000000	22:13
+fa-u-nu-latn	gregorian	d0	0	پنجشنبه 1 ژانویه 1970
+fa-u-nu-latn	gregorian	d0	1700000000	سه‌شنبه 14 نوامبر 2023
+fa-u-nu-latn	gregorian	d0t2	0	پنجشنبه 1 ژانویه 1970 ساعت 0:00:00
+fa-u-nu-latn	gregorian	d0t2	1700000000	سه‌شنبه 14 نوامبر 2023 ساعت 22:13:20
+fa-u-nu-latn	gregorian	d0t3	0	پنجشنبه 1 ژانویه 1970 ساعت 0:00
+fa-u-nu-latn	gregorian	d0t3	1700000000	سه‌شنبه 14 نوامبر 2023 ساعت 22:13
+fa-u-nu-latn	gregorian	d1	0	1 ژانویه 1970
+fa-u-nu-latn	gregorian	d1	1700000000	14 نوامبر 2023
+fa-u-nu-latn	gregorian	d1t2	0	1 ژانویه 1970 ساعت 0:00:00
+fa-u-nu-latn	gregorian	d1t2	1700000000	14 نوامبر 2023 ساعت 22:13:20
+fa-u-nu-latn	gregorian	d1t3	0	1 ژانویه 1970 ساعت 0:00
+fa-u-nu-latn	gregorian	d1t3	1700000000	14 نوامبر 2023 ساعت 22:13
+fa-u-nu-latn	gregorian	d2	0	1 ژانویه 1970
+fa-u-nu-latn	gregorian	d2	1700000000	14 نوامبر 2023
+fa-u-nu-latn	gregorian	d2t2	0	1 ژانویه 1970، 0:00:00
+fa-u-nu-latn	gregorian	d2t2	1700000000	14 نوامبر 2023، 22:13:20
+fa-u-nu-latn	gregorian	d2t3	0	1 ژانویه 1970، 0:00
+fa-u-nu-latn	gregorian	d2t3	1700000000	14 نوامبر 2023، 22:13
+fa-u-nu-latn	gregorian	d3	0	1970/1/1
+fa-u-nu-latn	gregorian	d3	1700000000	2023/11/14
+fa-u-nu-latn	gregorian	d3t2	0	1970/1/1, 0:00:00
+fa-u-nu-latn	gregorian	d3t2	1700000000	2023/11/14, 22:13:20
+fa-u-nu-latn	gregorian	d3t3	0	1970/1/1, 0:00
+fa-u-nu-latn	gregorian	d3t3	1700000000	2023/11/14, 22:13
+haw-u-nu-arab	gregorian	t2	0	١٢:٠٠:٠٠ AM
+haw-u-nu-arab	gregorian	t2	1700000000	١٠:١٣:٢٠ PM
+haw-u-nu-arab	gregorian	t3	0	١٢:٠٠ AM
+haw-u-nu-arab	gregorian	t3	1700000000	١٠:١٣ PM
+haw-u-nu-arab	gregorian	d0	0	Poʻahā, ١ Ianuali ١٩٧٠
+haw-u-nu-arab	gregorian	d0	1700000000	Poʻalua, ١٤ Nowemapa ٢٠٢٣
+haw-u-nu-arab	gregorian	d0t2	0	Poʻahā, ١ Ianuali ١٩٧٠ ١٢:٠٠:٠٠ AM
+haw-u-nu-arab	gregorian	d0t2	1700000000	Poʻalua, ١٤ Nowemapa ٢٠٢٣ ١٠:١٣:٢٠ PM
+haw-u-nu-arab	gregorian	d0t3	0	Poʻahā, ١ Ianuali ١٩٧٠ ١٢:٠٠ AM
+haw-u-nu-arab	gregorian	d0t3	1700000000	Poʻalua, ١٤ Nowemapa ٢٠٢٣ ١٠:١٣ PM
+haw-u-nu-arab	gregorian	d1	0	١ Ianuali ١٩٧٠
+haw-u-nu-arab	gregorian	d1	1700000000	١٤ Nowemapa ٢٠٢٣
+haw-u-nu-arab	gregorian	d1t2	0	١ Ianuali ١٩٧٠ ١٢:٠٠:٠٠ AM
+haw-u-nu-arab	gregorian	d1t2	1700000000	١٤ Nowemapa ٢٠٢٣ ١٠:١٣:٢٠ PM
+haw-u-nu-arab	gregorian	d1t3	0	١ Ianuali ١٩٧٠ ١٢:٠٠ AM
+haw-u-nu-arab	gregorian	d1t3	1700000000	١٤ Nowemapa ٢٠٢٣ ١٠:١٣ PM
+haw-u-nu-arab	gregorian	d2	0	١ Ian. ١٩٧٠
+haw-u-nu-arab	gregorian	d2	1700000000	١٤ Now. ٢٠٢٣
+haw-u-nu-arab	gregorian	d2t2	0	١ Ian. ١٩٧٠ ١٢:٠٠:٠٠ AM
+haw-u-nu-arab	gregorian	d2t2	1700000000	١٤ Now. ٢٠٢٣ ١٠:١٣:٢٠ PM
+haw-u-nu-arab	gregorian	d2t3	0	١ Ian. ١٩٧٠ ١٢:٠٠ AM
+haw-u-nu-arab	gregorian	d2t3	1700000000	١٤ Now. ٢٠٢٣ ١٠:١٣ PM
+haw-u-nu-arab	gregorian	d3	0	١/i/٧٠
+haw-u-nu-arab	gregorian	d3	1700000000	١٤/xi/٢٣
+haw-u-nu-arab	gregorian	d3t2	0	١/i/٧٠ ١٢:٠٠:٠٠ AM
+haw-u-nu-arab	gregorian	d3t2	1700000000	١٤/xi/٢٣ ١٠:١٣:٢٠ PM
+haw-u-nu-arab	gregorian	d3t3	0	١/i/٧٠ ١٢:٠٠ AM
+haw-u-nu-arab	gregorian	d3t3	1700000000	١٤/xi/٢٣ ١٠:١٣ PM
+hi-u-nu-native	gregorian	t2	0	१२:००:०० am
+hi-u-nu-native	gregorian	t2	1700000000	१०:१३:२० pm
+hi-u-nu-native	gregorian	t3	0	१२:०० am
+hi-u-nu-native	gregorian	t3	1700000000	१०:१३ pm
+hi-u-nu-native	gregorian	d0	0	गुरुवार, १ जनवरी १९७०
+hi-u-nu-native	gregorian	d0	1700000000	मंगलवार, १४ नवंबर २०२३
+hi-u-nu-native	gregorian	d0t2	0	गुरुवार, १ जनवरी १९७० को १२:००:०० am बजे
+hi-u-nu-native	gregorian	d0t2	1700000000	मंगलवार, १४ नवंबर २०२३ को १०:१३:२० pm बजे
+hi-u-nu-native	gregorian	d0t3	0	गुरुवार, १ जनवरी १९७० को १२:०० am बजे
+hi-u-nu-native	gregorian	d0t3	1700000000	मंगलवार, १४ नवंबर २०२३ को १०:१३ pm बजे
+hi-u-nu-native	gregorian	d1	0	१ जनवरी १९७०
+hi-u-nu-native	gregorian	d1	1700000000	१४ नवंबर २०२३
+hi-u-nu-native	gregorian	d1t2	0	१ जनवरी १९७० को १२:००:०० am बजे
+hi-u-nu-native	gregorian	d1t2	1700000000	१४ नवंबर २०२३ को १०:१३:२० pm बजे
+hi-u-nu-native	gregorian	d1t3	0	१ जनवरी १९७० को १२:०० am बजे
+hi-u-nu-native	gregorian	d1t3	1700000000	१४ नवंबर २०२३ को १०:१३ pm बजे
+hi-u-nu-native	gregorian	d2	0	१ जन॰ १९७०
+hi-u-nu-native	gregorian	d2	1700000000	१४ नव॰ २०२३
+hi-u-nu-native	gregorian	d2t2	0	१ जन॰ १९७०, १२:००:०० am
+hi-u-nu-native	gregorian	d2t2	1700000000	१४ नव॰ २०२३, १०:१३:२० pm
+hi-u-nu-native	gregorian	d2t3	0	१ जन॰ १९७०, १२:०० am
+hi-u-nu-native	gregorian	d2t3	1700000000	१४ नव॰ २०२३, १०:१३ pm
+hi-u-nu-native	gregorian	d3	0	१/१/७०
+hi-u-nu-native	gregorian	d3	1700000000	१४/११/२३
+hi-u-nu-native	gregorian	d3t2	0	१/१/७०, १२:००:०० am
+hi-u-nu-native	gregorian	d3t2	1700000000	१४/११/२३, १०:१३:२० pm
+hi-u-nu-native	gregorian	d3t3	0	१/१/७०, १२:०० am
+hi-u-nu-native	gregorian	d3t3	1700000000	१४/११/२३, १०:१३ pm
+zh-u-nu-native	gregorian	t2	0	〇〇:〇〇:〇〇
+zh-u-nu-native	gregorian	t2	1700000000	二二:一三:二〇
+zh-u-nu-native	gregorian	t3	0	〇〇:〇〇
+zh-u-nu-native	gregorian	t3	1700000000	二二:一三
+zh-u-nu-native	gregorian	d0	0	一九七〇年一月一日星期四
+zh-u-nu-native	gregorian	d0	1700000000	二〇二三年一一月一四日星期二
+zh-u-nu-native	gregorian	d0t2	0	一九七〇年一月一日星期四 〇〇:〇〇:〇〇
+zh-u-nu-native	gregorian	d0t2	1700000000	二〇二三年一一月一四日星期二 二二:一三:二〇
+zh-u-nu-native	gregorian	d0t3	0	一九七〇年一月一日星期四 〇〇:〇〇
+zh-u-nu-native	gregorian	d0t3	1700000000	二〇二三年一一月一四日星期二 二二:一三
+zh-u-nu-native	gregorian	d1	0	一九七〇年一月一日
+zh-u-nu-native	gregorian	d1	1700000000	二〇二三年一一月一四日
+zh-u-nu-native	gregorian	d1t2	0	一九七〇年一月一日 〇〇:〇〇:〇〇
+zh-u-nu-native	gregorian	d1t2	1700000000	二〇二三年一一月一四日 二二:一三:二〇
+zh-u-nu-native	gregorian	d1t3	0	一九七〇年一月一日 〇〇:〇〇
+zh-u-nu-native	gregorian	d1t3	1700000000	二〇二三年一一月一四日 二二:一三
+zh-u-nu-native	gregorian	d2	0	一九七〇年一月一日
+zh-u-nu-native	gregorian	d2	1700000000	二〇二三年一一月一四日
+zh-u-nu-native	gregorian	d2t2	0	一九七〇年一月一日 〇〇:〇〇:〇〇
+zh-u-nu-native	gregorian	d2t2	1700000000	二〇二三年一一月一四日 二二:一三:二〇
+zh-u-nu-native	gregorian	d2t3	0	一九七〇年一月一日 〇〇:〇〇
+zh-u-nu-native	gregorian	d2t3	1700000000	二〇二三年一一月一四日 二二:一三
+zh-u-nu-native	gregorian	d3	0	一九七〇/一/一
+zh-u-nu-native	gregorian	d3	1700000000	二〇二三/一一/一四
+zh-u-nu-native	gregorian	d3t2	0	一九七〇/一/一 〇〇:〇〇:〇〇
+zh-u-nu-native	gregorian	d3t2	1700000000	二〇二三/一一/一四 二二:一三:二〇
+zh-u-nu-native	gregorian	d3t3	0	一九七〇/一/一 〇〇:〇〇
+zh-u-nu-native	gregorian	d3t3	1700000000	二〇二三/一一/一四 二二:一三
+en-u-nu-thai	gregorian	t2	0	๑๒:๐๐:๐๐ AM
+en-u-nu-thai	gregorian	t2	1700000000	๑๐:๑๓:๒๐ PM
+en-u-nu-thai	gregorian	t3	0	๑๒:๐๐ AM
+en-u-nu-thai	gregorian	t3	1700000000	๑๐:๑๓ PM
+en-u-nu-thai	gregorian	d0	0	Thursday, January ๑, ๑๙๗๐
+en-u-nu-thai	gregorian	d0	1700000000	Tuesday, November ๑๔, ๒๐๒๓
+en-u-nu-thai	gregorian	d0t2	0	Thursday, January ๑, ๑๙๗๐ at ๑๒:๐๐:๐๐ AM
+en-u-nu-thai	gregorian	d0t2	1700000000	Tuesday, November ๑๔, ๒๐๒๓ at ๑๐:๑๓:๒๐ PM
+en-u-nu-thai	gregorian	d0t3	0	Thursday, January ๑, ๑๙๗๐ at ๑๒:๐๐ AM
+en-u-nu-thai	gregorian	d0t3	1700000000	Tuesday, November ๑๔, ๒๐๒๓ at ๑๐:๑๓ PM
+en-u-nu-thai	gregorian	d1	0	January ๑, ๑๙๗๐
+en-u-nu-thai	gregorian	d1	1700000000	November ๑๔, ๒๐๒๓
+en-u-nu-thai	gregorian	d1t2	0	January ๑, ๑๙๗๐ at ๑๒:๐๐:๐๐ AM
+en-u-nu-thai	gregorian	d1t2	1700000000	November ๑๔, ๒๐๒๓ at ๑๐:๑๓:๒๐ PM
+en-u-nu-thai	gregorian	d1t3	0	January ๑, ๑๙๗๐ at ๑๒:๐๐ AM
+en-u-nu-thai	gregorian	d1t3	1700000000	November ๑๔, ๒๐๒๓ at ๑๐:๑๓ PM
+en-u-nu-thai	gregorian	d2	0	Jan ๑, ๑๙๗๐
+en-u-nu-thai	gregorian	d2	1700000000	Nov ๑๔, ๒๐๒๓
+en-u-nu-thai	gregorian	d2t2	0	Jan ๑, ๑๙๗๐, ๑๒:๐๐:๐๐ AM
+en-u-nu-thai	gregorian	d2t2	1700000000	Nov ๑๔, ๒๐๒๓, ๑๐:๑๓:๒๐ PM
+en-u-nu-thai	gregorian	d2t3	0	Jan ๑, ๑๙๗๐, ๑๒:๐๐ AM
+en-u-nu-thai	gregorian	d2t3	1700000000	Nov ๑๔, ๒๐๒๓, ๑๐:๑๓ PM
+en-u-nu-thai	gregorian	d3	0	๑/๑/๗๐
+en-u-nu-thai	gregorian	d3	1700000000	๑๑/๑๔/๒๓
+en-u-nu-thai	gregorian	d3t2	0	๑/๑/๗๐, ๑๒:๐๐:๐๐ AM
+en-u-nu-thai	gregorian	d3t2	1700000000	๑๑/๑๔/๒๓, ๑๐:๑๓:๒๐ PM
+en-u-nu-thai	gregorian	d3t3	0	๑/๑/๗๐, ๑๒:๐๐ AM
+en-u-nu-thai	gregorian	d3t3	1700000000	๑๑/๑๔/๒๓, ๑๐:๑๓ PM
+th-u-nu-thai	gregorian	t2	0	๐๐:๐๐:๐๐
+th-u-nu-thai	gregorian	t2	1700000000	๒๒:๑๓:๒๐
+th-u-nu-thai	gregorian	t3	0	๐๐:๐๐ น.
+th-u-nu-thai	gregorian	t3	1700000000	๒๒:๑๓ น.
+th-u-nu-thai	gregorian	d0	0	วันพฤหัสบดีที่ ๑ มกราคม ค.ศ. ๑๙๗๐
+th-u-nu-thai	gregorian	d0	1700000000	วันอังคารที่ ๑๔ พฤศจิกายน ค.ศ. ๒๐๒๓
+th-u-nu-thai	gregorian	d0t2	0	วันพฤหัสบดีที่ ๑ มกราคม ค.ศ. ๑๙๗๐ เวลา ๐๐:๐๐:๐๐
+th-u-nu-thai	gregorian	d0t2	1700000000	วันอังคารที่ ๑๔ พฤศจิกายน ค.ศ. ๒๐๒๓ เวลา ๒๒:๑๓:๒๐
+th-u-nu-thai	gregorian	d0t3	0	วันพฤหัสบดีที่ ๑ มกราคม ค.ศ. ๑๙๗๐ เวลา ๐๐:๐๐ น.
+th-u-nu-thai	gregorian	d0t3	1700000000	วันอังคารที่ ๑๔ พฤศจิกายน ค.ศ. ๒๐๒๓ เวลา ๒๒:๑๓ น.
+th-u-nu-thai	gregorian	d1	0	๑ มกราคม ค.ศ. ๑๙๗๐
+th-u-nu-thai	gregorian	d1	1700000000	๑๔ พฤศจิกายน ค.ศ. ๒๐๒๓
+th-u-nu-thai	gregorian	d1t2	0	๑ มกราคม ค.ศ. ๑๙๗๐ เวลา ๐๐:๐๐:๐๐
+th-u-nu-thai	gregorian	d1t2	1700000000	๑๔ พฤศจิกายน ค.ศ. ๒๐๒๓ เวลา ๒๒:๑๓:๒๐
+th-u-nu-thai	gregorian	d1t3	0	๑ มกราคม ค.ศ. ๑๙๗๐ เวลา ๐๐:๐๐ น.
+th-u-nu-thai	gregorian	d1t3	1700000000	๑๔ พฤศจิกายน ค.ศ. ๒๐๒๓ เวลา ๒๒:๑๓ น.
+th-u-nu-thai	gregorian	d2	0	๑ ม.ค. ๑๙๗๐
+th-u-nu-thai	gregorian	d2	1700000000	๑๔ พ.ย. ๒๐๒๓
+th-u-nu-thai	gregorian	d2t2	0	๑ ม.ค. ๑๙๗๐ ๐๐:๐๐:๐๐
+th-u-nu-thai	gregorian	d2t2	1700000000	๑๔ พ.ย. ๒๐๒๓ ๒๒:๑๓:๒๐
+th-u-nu-thai	gregorian	d2t3	0	๑ ม.ค. ๑๙๗๐ ๐๐:๐๐ น.
+th-u-nu-thai	gregorian	d2t3	1700000000	๑๔ พ.ย. ๒๐๒๓ ๒๒:๑๓ น.
+th-u-nu-thai	gregorian	d3	0	๑/๑/๗๐
+th-u-nu-thai	gregorian	d3	1700000000	๑๔/๑๑/๒๓
+th-u-nu-thai	gregorian	d3t2	0	๑/๑/๗๐ ๐๐:๐๐:๐๐
+th-u-nu-thai	gregorian	d3t2	1700000000	๑๔/๑๑/๒๓ ๒๒:๑๓:๒๐
+th-u-nu-thai	gregorian	d3t3	0	๑/๑/๗๐ ๐๐:๐๐ น.
+th-u-nu-thai	gregorian	d3t3	1700000000	๑๔/๑๑/๒๓ ๒๒:๑๓ น.
+en-u-ca-buddhist-nu-deva	gregorian	t2	0	१२:००:०० AM
+en-u-ca-buddhist-nu-deva	gregorian	t2	1700000000	१०:१३:२० PM
+en-u-ca-buddhist-nu-deva	gregorian	t3	0	१२:०० AM
+en-u-ca-buddhist-nu-deva	gregorian	t3	1700000000	१०:१३ PM
+en-u-ca-buddhist-nu-deva	gregorian	d0	0	Thursday, January १, १९७०
+en-u-ca-buddhist-nu-deva	gregorian	d0	1700000000	Tuesday, November १४, २०२३
+en-u-ca-buddhist-nu-deva	gregorian	d0t2	0	Thursday, January १, १९७० at १२:००:०० AM
+en-u-ca-buddhist-nu-deva	gregorian	d0t2	1700000000	Tuesday, November १४, २०२३ at १०:१३:२० PM
+en-u-ca-buddhist-nu-deva	gregorian	d0t3	0	Thursday, January १, १९७० at १२:०० AM
+en-u-ca-buddhist-nu-deva	gregorian	d0t3	1700000000	Tuesday, November १४, २०२३ at १०:१३ PM
+en-u-ca-buddhist-nu-deva	gregorian	d1	0	January १, १९७०
+en-u-ca-buddhist-nu-deva	gregorian	d1	1700000000	November १४, २०२३
+en-u-ca-buddhist-nu-deva	gregorian	d1t2	0	January १, १९७० at १२:००:०० AM
+en-u-ca-buddhist-nu-deva	gregorian	d1t2	1700000000	November १४, २०२३ at १०:१३:२० PM
+en-u-ca-buddhist-nu-deva	gregorian	d1t3	0	January १, १९७० at १२:०० AM
+en-u-ca-buddhist-nu-deva	gregorian	d1t3	1700000000	November १४, २०२३ at १०:१३ PM
+en-u-ca-buddhist-nu-deva	gregorian	d2	0	Jan १, १९७०
+en-u-ca-buddhist-nu-deva	gregorian	d2	1700000000	Nov १४, २०२३
+en-u-ca-buddhist-nu-deva	gregorian	d2t2	0	Jan १, १९७०, १२:००:०० AM
+en-u-ca-buddhist-nu-deva	gregorian	d2t2	1700000000	Nov १४, २०२३, १०:१३:२० PM
+en-u-ca-buddhist-nu-deva	gregorian	d2t3	0	Jan १, १९७०, १२:०० AM
+en-u-ca-buddhist-nu-deva	gregorian	d2t3	1700000000	Nov १४, २०२३, १०:१३ PM
+en-u-ca-buddhist-nu-deva	gregorian	d3	0	१/१/७०
+en-u-ca-buddhist-nu-deva	gregorian	d3	1700000000	११/१४/२३
+en-u-ca-buddhist-nu-deva	gregorian	d3t2	0	१/१/७०, १२:००:०० AM
+en-u-ca-buddhist-nu-deva	gregorian	d3t2	1700000000	११/१४/२३, १०:१३:२० PM
+en-u-ca-buddhist-nu-deva	gregorian	d3t3	0	१/१/७०, १२:०० AM
+en-u-ca-buddhist-nu-deva	gregorian	d3t3	1700000000	११/१४/२३, १०:१३ PM
+de@numbers=arab	gregorian	t2	0	٠٠:٠٠:٠٠
+de@numbers=arab	gregorian	t2	1700000000	٢٢:١٣:٢٠
+de@numbers=arab	gregorian	t3	0	٠٠:٠٠
+de@numbers=arab	gregorian	t3	1700000000	٢٢:١٣
+de@numbers=arab	gregorian	d0	0	Donnerstag, ١. Januar ١٩٧٠
+de@numbers=arab	gregorian	d0	1700000000	Dienstag, ١٤. November ٢٠٢٣
+de@numbers=arab	gregorian	d0t2	0	Donnerstag, ١. Januar ١٩٧٠ um ٠٠:٠٠:٠٠
+de@numbers=arab	gregorian	d0t2	1700000000	Dienstag, ١٤. November ٢٠٢٣ um ٢٢:١٣:٢٠
+de@numbers=arab	gregorian	d0t3	0	Donnerstag, ١. Januar ١٩٧٠ um ٠٠:٠٠
+de@numbers=arab	gregorian	d0t3	1700000000	Dienstag, ١٤. November ٢٠٢٣ um ٢٢:١٣
+de@numbers=arab	gregorian	d1	0	١. Januar ١٩٧٠
+de@numbers=arab	gregorian	d1	1700000000	١٤. November ٢٠٢٣
+de@numbers=arab	gregorian	d1t2	0	١. Januar ١٩٧٠ um ٠٠:٠٠:٠٠
+de@numbers=arab	gregorian	d1t2	1700000000	١٤. November ٢٠٢٣ um ٢٢:١٣:٢٠
+de@numbers=arab	gregorian	d1t3	0	١. Januar ١٩٧٠ um ٠٠:٠٠
+de@numbers=arab	gregorian	d1t3	1700000000	١٤. November ٢٠٢٣ um ٢٢:١٣
+de@numbers=arab	gregorian	d2	0	٠١.٠١.١٩٧٠
+de@numbers=arab	gregorian	d2	1700000000	١٤.١١.٢٠٢٣
+de@numbers=arab	gregorian	d2t2	0	٠١.٠١.١٩٧٠, ٠٠:٠٠:٠٠
+de@numbers=arab	gregorian	d2t2	1700000000	١٤.١١.٢٠٢٣, ٢٢:١٣:٢٠
+de@numbers=arab	gregorian	d2t3	0	٠١.٠١.١٩٧٠, ٠٠:٠٠
+de@numbers=arab	gregorian	d2t3	1700000000	١٤.١١.٢٠٢٣, ٢٢:١٣
+de@numbers=arab	gregorian	d3	0	٠١.٠١.٧٠
+de@numbers=arab	gregorian	d3	1700000000	١٤.١١.٢٣
+de@numbers=arab	gregorian	d3t2	0	٠١.٠١.٧٠, ٠٠:٠٠:٠٠
+de@numbers=arab	gregorian	d3t2	1700000000	١٤.١١.٢٣, ٢٢:١٣:٢٠
+de@numbers=arab	gregorian	d3t3	0	٠١.٠١.٧٠, ٠٠:٠٠
+de@numbers=arab	gregorian	d3t3	1700000000	١٤.١١.٢٣, ٢٢:١٣
+en-u-nu-roman	gregorian	t2	0	XII:N:N AM
+en-u-nu-roman	gregorian	t2	1700000000	X:XIII:XX PM
+en-u-nu-roman	gregorian	t3	0	XII:N AM
+en-u-nu-roman	gregorian	t3	1700000000	X:XIII PM
+en-u-nu-roman	gregorian	d0	0	Thursday, January I, MCMLXX
+en-u-nu-roman	gregorian	d0	1700000000	Tuesday, November XIV, MMXXIII
+en-u-nu-roman	gregorian	d0t2	0	Thursday, January I, MCMLXX at XII:N:N AM
+en-u-nu-roman	gregorian	d0t2	1700000000	Tuesday, November XIV, MMXXIII at X:XIII:XX PM
+en-u-nu-roman	gregorian	d0t3	0	Thursday, January I, MCMLXX at XII:N AM
+en-u-nu-roman	gregorian	d0t3	1700000000	Tuesday, November XIV, MMXXIII at X:XIII PM
+en-u-nu-roman	gregorian	d1	0	January I, MCMLXX
+en-u-nu-roman	gregorian	d1	1700000000	November XIV, MMXXIII
+en-u-nu-roman	gregorian	d1t2	0	January I, MCMLXX at XII:N:N AM
+en-u-nu-roman	gregorian	d1t2	1700000000	November XIV, MMXXIII at X:XIII:XX PM
+en-u-nu-roman	gregorian	d1t3	0	January I, MCMLXX at XII:N AM
+en-u-nu-roman	gregorian	d1t3	1700000000	November XIV, MMXXIII at X:XIII PM
+en-u-nu-roman	gregorian	d2	0	Jan I, MCMLXX
+en-u-nu-roman	gregorian	d2	1700000000	Nov XIV, MMXXIII
+en-u-nu-roman	gregorian	d2t2	0	Jan I, MCMLXX, XII:N:N AM
+en-u-nu-roman	gregorian	d2t2	1700000000	Nov XIV, MMXXIII, X:XIII:XX PM
+en-u-nu-roman	gregorian	d2t3	0	Jan I, MCMLXX, XII:N AM
+en-u-nu-roman	gregorian	d2t3	1700000000	Nov XIV, MMXXIII, X:XIII PM
+en-u-nu-roman	gregorian	d3	0	I/I/MCMLXX
+en-u-nu-roman	gregorian	d3	1700000000	XI/XIV/MMXXIII
+en-u-nu-roman	gregorian	d3t2	0	I/I/MCMLXX, XII:N:N AM
+en-u-nu-roman	gregorian	d3t2	1700000000	XI/XIV/MMXXIII, X:XIII:XX PM
+en-u-nu-roman	gregorian	d3t3	0	I/I/MCMLXX, XII:N AM
+en-u-nu-roman	gregorian	d3t3	1700000000	XI/XIV/MMXXIII, X:XIII PM
+en-u-nu-romanlow	gregorian	t2	0	xii:n:n AM
+en-u-nu-romanlow	gregorian	t2	1700000000	x:xiii:xx PM
+en-u-nu-romanlow	gregorian	t3	0	xii:n AM
+en-u-nu-romanlow	gregorian	t3	1700000000	x:xiii PM
+en-u-nu-romanlow	gregorian	d0	0	Thursday, January i, mcmlxx
+en-u-nu-romanlow	gregorian	d0	1700000000	Tuesday, November xiv, mmxxiii
+en-u-nu-romanlow	gregorian	d0t2	0	Thursday, January i, mcmlxx at xii:n:n AM
+en-u-nu-romanlow	gregorian	d0t2	1700000000	Tuesday, November xiv, mmxxiii at x:xiii:xx PM
+en-u-nu-romanlow	gregorian	d0t3	0	Thursday, January i, mcmlxx at xii:n AM
+en-u-nu-romanlow	gregorian	d0t3	1700000000	Tuesday, November xiv, mmxxiii at x:xiii PM
+en-u-nu-romanlow	gregorian	d1	0	January i, mcmlxx
+en-u-nu-romanlow	gregorian	d1	1700000000	November xiv, mmxxiii
+en-u-nu-romanlow	gregorian	d1t2	0	January i, mcmlxx at xii:n:n AM
+en-u-nu-romanlow	gregorian	d1t2	1700000000	November xiv, mmxxiii at x:xiii:xx PM
+en-u-nu-romanlow	gregorian	d1t3	0	January i, mcmlxx at xii:n AM
+en-u-nu-romanlow	gregorian	d1t3	1700000000	November xiv, mmxxiii at x:xiii PM
+en-u-nu-romanlow	gregorian	d2	0	Jan i, mcmlxx
+en-u-nu-romanlow	gregorian	d2	1700000000	Nov xiv, mmxxiii
+en-u-nu-romanlow	gregorian	d2t2	0	Jan i, mcmlxx, xii:n:n AM
+en-u-nu-romanlow	gregorian	d2t2	1700000000	Nov xiv, mmxxiii, x:xiii:xx PM
+en-u-nu-romanlow	gregorian	d2t3	0	Jan i, mcmlxx, xii:n AM
+en-u-nu-romanlow	gregorian	d2t3	1700000000	Nov xiv, mmxxiii, x:xiii PM
+en-u-nu-romanlow	gregorian	d3	0	i/i/mcmlxx
+en-u-nu-romanlow	gregorian	d3	1700000000	xi/xiv/mmxxiii
+en-u-nu-romanlow	gregorian	d3t2	0	i/i/mcmlxx, xii:n:n AM
+en-u-nu-romanlow	gregorian	d3t2	1700000000	xi/xiv/mmxxiii, x:xiii:xx PM
+en-u-nu-romanlow	gregorian	d3t3	0	i/i/mcmlxx, xii:n AM
+en-u-nu-romanlow	gregorian	d3t3	1700000000	xi/xiv/mmxxiii, x:xiii PM
+ar-EG-u-nu-default	gregorian	t2	0	١٢:٠٠:٠٠ ص
+ar-EG-u-nu-default	gregorian	t2	1700000000	١٠:١٣:٢٠ م
+ar-EG-u-nu-default	gregorian	t3	0	١٢:٠٠ ص
+ar-EG-u-nu-default	gregorian	t3	1700000000	١٠:١٣ م
+ar-EG-u-nu-default	gregorian	d0	0	الخميس، ١ يناير ١٩٧٠
+ar-EG-u-nu-default	gregorian	d0	1700000000	الثلاثاء، ١٤ نوفمبر ٢٠٢٣
+ar-EG-u-nu-default	gregorian	d0t2	0	الخميس، ١ يناير ١٩٧٠ في ١٢:٠٠:٠٠ ص
+ar-EG-u-nu-default	gregorian	d0t2	1700000000	الثلاثاء، ١٤ نوفمبر ٢٠٢٣ في ١٠:١٣:٢٠ م
+ar-EG-u-nu-default	gregorian	d0t3	0	الخميس، ١ يناير ١٩٧٠ في ١٢:٠٠ ص
+ar-EG-u-nu-default	gregorian	d0t3	1700000000	الثلاثاء، ١٤ نوفمبر ٢٠٢٣ في ١٠:١٣ م
+ar-EG-u-nu-default	gregorian	d1	0	١ يناير ١٩٧٠
+ar-EG-u-nu-default	gregorian	d1	1700000000	١٤ نوفمبر ٢٠٢٣
+ar-EG-u-nu-default	gregorian	d1t2	0	١ يناير ١٩٧٠ في ١٢:٠٠:٠٠ ص
+ar-EG-u-nu-default	gregorian	d1t2	1700000000	١٤ نوفمبر ٢٠٢٣ في ١٠:١٣:٢٠ م
+ar-EG-u-nu-default	gregorian	d1t3	0	١ يناير ١٩٧٠ في ١٢:٠٠ ص
+ar-EG-u-nu-default	gregorian	d1t3	1700000000	١٤ نوفمبر ٢٠٢٣ في ١٠:١٣ م
+ar-EG-u-nu-default	gregorian	d2	0	٠١‏/٠١‏/١٩٧٠
+ar-EG-u-nu-default	gregorian	d2	1700000000	١٤‏/١١‏/٢٠٢٣
+ar-EG-u-nu-default	gregorian	d2t2	0	٠١‏/٠١‏/١٩٧٠، ١٢:٠٠:٠٠ ص
+ar-EG-u-nu-default	gregorian	d2t2	1700000000	١٤‏/١١‏/٢٠٢٣، ١٠:١٣:٢٠ م
+ar-EG-u-nu-default	gregorian	d2t3	0	٠١‏/٠١‏/١٩٧٠، ١٢:٠٠ ص
+ar-EG-u-nu-default	gregorian	d2t3	1700000000	١٤‏/١١‏/٢٠٢٣، ١٠:١٣ م
+ar-EG-u-nu-default	gregorian	d3	0	١‏/١‏/١٩٧٠
+ar-EG-u-nu-default	gregorian	d3	1700000000	١٤‏/١١‏/٢٠٢٣
+ar-EG-u-nu-default	gregorian	d3t2	0	١‏/١‏/١٩٧٠، ١٢:٠٠:٠٠ ص
+ar-EG-u-nu-default	gregorian	d3t2	1700000000	١٤‏/١١‏/٢٠٢٣، ١٠:١٣:٢٠ م
+ar-EG-u-nu-default	gregorian	d3t3	0	١‏/١‏/١٩٧٠، ١٢:٠٠ ص
+ar-EG-u-nu-default	gregorian	d3t3	1700000000	١٤‏/١١‏/٢٠٢٣، ١٠:١٣ م

@@ -1,0 +1,12 @@
+en-u-nu-thai
+th-u-nu-thai
+ar-u-nu-latn
+fa-u-nu-latn
+hi-u-nu-native
+haw-u-nu-arab
+en-u-ca-buddhist-nu-deva
+de@numbers=arab
+en-u-nu-roman
+en-u-nu-romanlow
+zh-u-nu-native
+ar-EG-u-nu-default

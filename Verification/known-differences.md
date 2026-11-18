@@ -104,6 +104,7 @@ One thing is the same as ICU4C 80 and not as CLDR describes it: with dialect nam
 
 | What | Why |
 |---|---|
+| Numbering systems written by a rule, other than `roman`, `romanlow`, `hebr`, `jpanyear` and `hanidays` (for example `hant`, `jpan`, `jpanfin`, `taml`: what `-u-nu-traditio` and `-u-nu-finance` give in `zh`, `ja`, `ta`) | ICU4C spells the numbers out with its rule-based number format ("二千零二十三年"); here they have the digits of ASCII. A formatter lists such a field in `unsupportedFields`. |
 
 ## 4. Not compared
 

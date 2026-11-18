@@ -199,7 +199,7 @@ public struct ICUNumberFormatter: Sendable {
         let place = LocaleStart(table: numbers.table, kind: "numbers", identifier: locale)
         requestedLocale = place.requested
         isComplete = place.isComplete
-        let system = options.numberingSystem ?? numbers.defaultDigits(from: place.start).system
+        let system = options.numberingSystem ?? numbers.system(keyword: LocaleKeywords(locale)["nu"], from: place.start)
         let found = numbers.digits(of: system, from: place.start)
         numberingSystem = found.digits == nil && system != "latn" ? "latn" : system     // a system with no digits: those of ASCII
         // A style of the locale: its pattern gives the settings (the digits, the groups, the notation).

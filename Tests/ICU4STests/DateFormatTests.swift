@@ -88,9 +88,27 @@ func seconds(_ year: Int, _ month: Int, _ day: Int, _ hour: Int = 0, _ minute: I
         #expect(DatePattern.combine(glue: "{1} '{'x'}' {0}", date: "y", time: "H") == "y {x} H")
     }
 
+    @Test func localeKeywords() {
+        let thai = LocaleKeywords("th-TH-u-ca-buddhist-nu-thai")
+        #expect(thai.base == "th-TH" && thai["ca"] == "buddhist" && thai["nu"] == "thai")
+        let icu = LocaleKeywords("de_DE@calendar=gregorian;numbers=arab")
+        #expect(icu.base == "de-DE" && icu["ca"] == "gregorian" && icu["nu"] == "arab")
+        #expect(LocaleKeywords("en-u-ca-gregory")["ca"] == "gregorian")
+        let long = LocaleKeywords("en-u-ca-islamic-umalqura-hc-h23")
+        #expect(long["ca"] == "islamic-umalqura" && long["hc"] == "h23")
+        let privateUse = LocaleKeywords("ja-JP-x-private-u-nu-thai")
+        #expect(privateUse.base == "ja-JP" && privateUse["nu"] == nil)
+        let attribute = LocaleKeywords("en-US-POSIX-u-attr-nu-latn")
+        #expect(attribute.base == "en-US-POSIX" && attribute["nu"] == "latn")
+        #expect(canonicalLocale("th_th@calendar=buddhist") == "th-TH" && canonicalLocale("en-u-hc-h23") == "en")
+    }
+
     @Test func digits() {
         #expect(Digits.latin.text(7, minimum: 2) == "07" && Digits.latin.text(2024) == "2024" && Digits.latin.text(0) == "0")
-        #expect(Digits.roman(1994) == "MCMXCIV" && Digits.roman(4) == "IV" && Digits.roman(0) == nil && Digits.roman(4000) == nil)
+        // ICU4C's rules %roman-upper and %roman-lower (data/rbnf/root.txt).
+        #expect(Digits.roman(1994) == "MCMXCIV" && Digits.roman(4) == "IV" && Digits.roman(0) == "N")
+        #expect(Digits.roman(4000) == "M\u{2181}" && Digits.roman(5772) == "\u{2181}DCCLXXII" && Digits.roman(399_999) == "\u{2188}\u{2188}\u{2188}\u{2182}\u{2188}M\u{2182}CMXCIX")
+        #expect(Digits.roman(400_000) == "400,000" && Digits.roman(4000, lower: true) == "mmmm" && Digits.roman(5000, lower: true) == "5,000")
         #expect(Digits(system: "romanlow", digits: nil).text(12) == "xii")
     }
 }
@@ -271,6 +289,22 @@ func seconds(_ year: Int, _ month: Int, _ day: Int, _ hour: Int = 0, _ minute: I
         #expect(same > 6000)
         // fr-ML: a known difference (Verification/known-differences.md).
         #expect(different == ["fr-ML": 32])
+    }
+
+    /// The keyword nu (Tests/Golden/format-keywords-icu4c.txt: the identifiers of Verification/keyword-identifiers.txt,
+    /// the styles of againstICU4C, 2 points in time, UTC): the digits of the keyword; the numbering of single fields
+    /// that the pattern names stays.
+    @Test func keywordsAgainstICU4C() throws {
+        var count = 0, different: [String] = []
+        for line in golden("format-keywords-icu4c.txt") {
+            let fields = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
+            let numbers = fields[2].split(whereSeparator: { $0 == "d" || $0 == "t" }).map { ICUDateStyle(rawValue: Int($0)!)! }
+            let formatter = try formatter(fields[2].hasPrefix("d") ? numbers.first : nil, fields[2].contains("t") ? numbers.last : nil, fields[0])
+            if formatter.format(secondsSince1970: Double(fields[3])!) != fields[4] { different.append("\(fields[0]) \(fields[2]) \(fields[3])") }
+            count += 1
+        }
+        #expect(different.isEmpty, "\(different.prefix(5))")
+        #expect(count == 336)
     }
 }
 

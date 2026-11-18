@@ -15,6 +15,8 @@ package struct Digits: Sendable {
         value < 0 ? minusSign + text(-value, minimum: minimum) : text(value, minimum: minimum)
     }
     /// True when this version can write numbers in the system.
+    /// Digits by place (latn, arab, thai, ...), not numbers by a rule (roman, hebr).
+    var isPositional: Bool { digits != nil || system == "latn" }
     var isSupported: Bool { digits != nil || ["latn", "roman", "romanlow", "jpanyear", "hebr", "hanidays"].contains(system) }
 
     /// A number in Hebrew letters, as the rules of CLDR for "hebr" write it: a geresh after one letter,
@@ -66,22 +68,33 @@ package struct Digits: Sendable {
         }
     }
 
-    /// A number in roman numerals, as the rules of CLDR for "roman" write it (1 to 3999; else the digits of ASCII).
-    static func roman(_ value: Int) -> String? {
-        guard value >= 1 && value <= 3999 else { return nil }
-        let parts: [(Int, String)] = [(1000, "M"), (900, "CM"), (500, "D"), (400, "CD"), (100, "C"), (90, "XC"), (50, "L"),
-                                      (40, "XL"), (10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I")]
-        var left = value, out = ""
-        for (amount, letters) in parts {
-            while left >= amount { out += letters; left -= amount }
+    /// A number in roman numerals, as ICU4C's rules %roman-upper and %roman-lower write it (data/rbnf/root.txt):
+    /// 0 is "N"; the upper rule writes up to 399,999 with the signs ↁ (5,000), ↂ (10,000), ↇ (50,000), ↈ (100,000);
+    /// the lower rule writes up to 4,999 ("mmmm" is 4,000). A greater number has the digits of ASCII with groups.
+    static func roman(_ value: Int, lower: Bool = false) -> String {
+        guard value >= 0 else { return String(value) }
+        if value == 0 { return lower ? "n" : "N" }
+        if value >= (lower ? 5000 : 400_000) {
+            var digits = String(value), out = ""
+            while digits.count > 3 { out = "," + digits.suffix(3) + out; digits.removeLast(3) }
+            return digits + out
         }
-        return out
+        let ones = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"]
+        let tens = ["", "X", "XX", "XXX", "XL", "L", "LX", "LXX", "LXXX", "XC"]
+        let hundreds = ["", "C", "CC", "CCC", "CD", "D", "DC", "DCC", "DCCC", "CM"]
+        let thousands = lower ? ["", "M", "MM", "MMM", "MMMM"] : ["", "M", "MM", "MMM", "M\u{2181}", "\u{2181}", "\u{2181}M", "\u{2181}MM", "\u{2181}MMM", "M\u{2182}"]
+        let tenThousands = ["", "\u{2182}", "\u{2182}\u{2182}", "\u{2182}\u{2182}\u{2182}", "\u{2182}\u{2187}", "\u{2187}", "\u{2187}\u{2182}",
+                            "\u{2187}\u{2182}\u{2182}", "\u{2187}\u{2182}\u{2182}\u{2182}", "\u{2182}\u{2188}"]
+        let hundredThousands = ["", "\u{2188}", "\u{2188}\u{2188}", "\u{2188}\u{2188}\u{2188}"]
+        let text = hundredThousands[value / 100_000] + tenThousands[value / 10_000 % 10] + thousands[value / 1000 % 10]
+            + hundreds[value / 100 % 10] + tens[value / 10 % 10] + ones[value % 10]
+        return lower ? text.lowercased() : text
     }
 
     /// A whole number that is not negative, with at least `minimum` digits.
     func text(_ value: Int, minimum: Int = 1) -> String {
-        if system == "roman", let roman = Digits.roman(value) { return roman }
-        if system == "romanlow", let roman = Digits.roman(value) { return roman.lowercased() }
+        if system == "roman" { return Digits.roman(value) }
+        if system == "romanlow" { return Digits.roman(value, lower: true) }
         if system == "hebr", let hebrew = Digits.hebrew(value) { return hebrew }
         // The first year of a Japanese era is written with the sign for "origin".
         if system == "jpanyear", value == 1 { return "元" }
@@ -104,6 +117,25 @@ package struct NumbersTable: Sendable {
     package func defaultDigits(from start: Int?) -> Digits {
         guard let found = table.find(from: start, key: 0) else { return digits(of: "latn", from: start) }
         return digits(of: table.string(found.reference), from: start)
+    }
+
+    /// The numbering system of a locale with its keyword `nu` (NumberingSystem::createInstance of ICU4C): a system
+    /// that the keyword names ("thai"); or a system of the locale that it names ("native", "traditional", "finance",
+    /// "default"; traditional falls back to native, native and finance to default); or the default system.
+    package func system(keyword: String?, from start: Int?) -> String {
+        var item = 0
+        switch keyword {
+        case "native": item = 1
+        case "traditional", "traditio": item = 2    // "traditio": the form of BCP 47 (a subtag has up to 8 letters)
+        case "finance": item = 3
+        case let name? where numberingSystemCodes[name] != nil: return name
+        default: item = 0
+        }
+        while true {
+            if let found = table.find(from: start, key: item) { return table.string(found.reference) }
+            if item == 0 { return "latn" }
+            item = item == 2 ? 1 : 0
+        }
     }
 
     /// A symbol of the locale for a numbering system (item 5 is the minus sign; see DataBuild/tables.py).
