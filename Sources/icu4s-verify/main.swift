@@ -67,7 +67,9 @@ case "pattern":
         }
         var out = ""
         for seconds in instants {
-            out += "\(locale)\t\(calendar)\t\(pattern)\t\(Int(seconds))\t\(formatter.format(secondsSince1970: seconds))\n"
+            // A time beyond Int (the library pins it, as ICU4C does) is written as a Double.
+            let key = seconds.magnitude < 9e18 ? String(Int(seconds)) : String(seconds)
+            out += "\(locale)\t\(calendar)\t\(pattern)\t\(key)\t\(formatter.format(secondsSince1970: seconds))\n"
         }
         print(out, terminator: "")
     }

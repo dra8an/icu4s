@@ -209,7 +209,8 @@ public struct ICUDateFormatter: Sendable {
 
     /// The text of a point in time: seconds from 1 January 1970 UTC, shown at an offset from UTC in seconds.
     /// A time zone field of the pattern (z, O, ...) is the offset with the words of root: "GMT+01:00".
-    public func format(secondsSince1970: Double, offsetFromUTC: Int = 0) -> String {
+    public func format(secondsSince1970 given: Double, offsetFromUTC: Int = 0) -> String {
+        let secondsSince1970 = ICUDateFormatter.pinned(given)
         var fields = icu4s_date_fields()
         calendarFunction(secondsSince1970, Int32(offsetFromUTC), &fields)
         return format(ICUDateFields(fields), ZoneContext(zone: nil, seconds: secondsSince1970, offset: offsetFromUTC, daylight: 0))
@@ -217,12 +218,20 @@ public struct ICUDateFormatter: Sendable {
 
     /// The text of a point in time in a time zone: seconds from 1 January 1970 UTC.
     /// A time zone field of the pattern is a name of the zone in the locale, or its offset.
-    public func format(secondsSince1970: Double, in zone: ICUTimeZone) -> String {
+    public func format(secondsSince1970 given: Double, in zone: ICUTimeZone) -> String {
+        let secondsSince1970 = ICUDateFormatter.pinned(given)
         let offset = zone.offset(atSecondsSince1970: secondsSince1970)
         let total = offset.standard + offset.daylight
         var fields = icu4s_date_fields()
         calendarFunction(secondsSince1970, Int32(total), &fields)
         return format(ICUDateFields(fields), ZoneContext(zone: zone, seconds: secondsSince1970, offset: total, daylight: offset.daylight))
+    }
+
+    /// A point in time within ICU4C's range (MIN_MILLIS, MAX_MILLIS: ±0x7F000000 Julian days from the epoch's
+    /// Julian day 2,440,588, about 5.8 million years): ICU4C's calendars, lenient by default, pin a time outside it.
+    static func pinned(_ seconds: Double) -> Double {
+        let low = Double((-0x7F00_0000 - 2_440_588) * 86_400), high = Double((0x7F00_0000 - 2_440_588) * 86_400)
+        return seconds.isNaN ? 0 : min(max(seconds, low), high)
     }
 
     /// The text of the fields of a date. A time zone field of the pattern is the offset of the fields.

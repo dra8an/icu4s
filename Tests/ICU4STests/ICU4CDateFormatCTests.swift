@@ -1,6 +1,7 @@
 // ICU4C's C tests of the date format (icu4c/source/test/cintltst): cdtdptst.c, cdattst.c and cdtrgtst.c, the tests
 // and parts of tests that format. What is not here is in Verification/icu4c-tests.md.
 
+import Foundation
 import Testing
 @testable import ICU4S
 import ICU4STestSupport
@@ -94,4 +95,59 @@ import ICU4STestSupport
             #expect(try ICU4CSetup.formatter(pattern, "en").format(secondsSince1970: 1_215_000_001.979, in: pst) == expected, "\(pattern)")
         }
     }
+
+    /// The day of the month as an ordinal ("1st", "1er") through the skeleton yMMMddd, in GMT.
+    @Test func TestDayNames() throws {
+        let cases: [(String, String, Int, Int, Int, String)] = [
+            ("en", "yMMMddd", 2026, 1, 1, "Jan 1st, 2026"), ("en", "yMMMddd", 2026, 1, 2, "Jan 2nd, 2026"), ("en", "yMMMddd", 2026, 1, 3, "Jan 3rd, 2026"),
+            ("en", "yMMMddd", 2026, 1, 4, "Jan 4th, 2026"), ("en", "yMMMddd", 2026, 1, 5, "Jan 5th, 2026"), ("en", "yMMMddd", 2026, 1, 7, "Jan 7th, 2026"),
+            ("en", "yMMMddd", 2026, 1, 9, "Jan 9th, 2026"), ("en", "yMMMddd", 2026, 1, 11, "Jan 11th, 2026"), ("en", "yMMMddd", 2026, 1, 12, "Jan 12th, 2026"),
+            ("en", "yMMMddd", 2026, 1, 13, "Jan 13th, 2026"), ("en", "yMMMddd", 2026, 1, 21, "Jan 21st, 2026"), ("en", "yMMMddd", 2026, 1, 22, "Jan 22nd, 2026"),
+            ("en", "yMMMddd", 2026, 1, 23, "Jan 23rd, 2026"), ("en", "yMMMddd", 2026, 1, 30, "Jan 30th, 2026"), ("en", "yMMMddd", 2026, 1, 31, "Jan 31st, 2026"),
+            ("fr", "yMMMddd", 2026, 4, 1, "1er avr. 2026"), ("fr", "yMMMddd", 2026, 4, 2, "2 avr. 2026"), ("fr", "yMMMddd", 2026, 4, 3, "3 avr. 2026"),
+            ("fr", "yMMMddd", 2026, 4, 5, "5 avr. 2026"), ("fr", "yMMMddd", 2026, 4, 10, "10 avr. 2026"), ("fr", "yMMMddd", 2026, 4, 11, "11 avr. 2026"),
+            ("fr", "yMMMddd", 2026, 4, 21, "21 avr. 2026"),
+        ]
+        let gmt = try zone("GMT")
+        for (locale, skeleton, year, month, day, expected) in cases {
+            let formatter = try #require(full.dateFormat.formatter(skeleton: skeleton, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: locale))
+            #expect(formatter.format(secondsSince1970: Double(GregorianCalendar.daysFromCivil(year, month, day) * 86_400), in: gmt) == expected, "\(locale) \(day)")
+        }
+    }
+
+    /// Times from 1,000 to 1e30 milliseconds, by logarithmic halves to a depth of 8, in the long date and time of
+    /// en_US: each gives a text of 4 characters or more. ICU4C pins a time beyond its range (about 5.8 million years)
+    /// to the end of it, and so does the library.
+    @Test func TestExtremeDates() throws {
+        let formatter = try styles(.long, .long, "en-US")
+        var count = 0
+        func check(_ small: Double, _ large: Double, _ depth: Int) {
+            guard depth < 8 else { return }
+            let middle = exp((log(small) + log(large)) / 2)
+            #expect(formatter.format(secondsSince1970: middle / 1000, in: ICU4CSetup.zone).count >= 4, "\(middle)")
+            count += 1
+            check(small, middle, depth + 1)
+            check(middle, large, depth + 1)
+        }
+        check(1000, 1e30, 0)
+        #expect(count == 255)
+        let gmt = try zone("GMT")
+        let end = try ICU4CSetup.formatter("G y MMM d HH:mm:ss.SSS E", "en")
+        #expect(end.format(secondsSince1970: 1e27, in: gmt) == "AD 5828963 Dec 20 00:00:00.000 Tue")
+        #expect(end.format(secondsSince1970: -1e27, in: gmt) == "BC 5838270 Sep 20 00:00:00.000 Sun")
+    }
+
+    /// A formatter opens for every identifier and every pair of date and time styles.
+    @Test func TestAllLocales() {
+        var missing: [String] = []
+        for identifier in LoadedData.full.data.locales.locales {
+            for date in ICUDateStyle.allCases {
+                for time in ICUDateStyle.allCases where full.dateFormat.formatter(date: date, time: time, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: identifier) == nil {
+                    missing.append("\(identifier) \(date) \(time)")
+                }
+            }
+        }
+        #expect(missing.isEmpty && LoadedData.full.data.locales.locales.count > 900, "\(missing.prefix(5))")
+    }
 }
+
