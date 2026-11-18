@@ -231,3 +231,37 @@ import ICU4STestSupport
     }
 }
 
+/// ICU4C's calcasts.cpp: Julian dates and their fields in the calendars islamic-civil, hebrew, indian, coptic,
+/// ethiopic and ethiopic-amete-alem, in GMT (Tests/Golden/calcasts-cases.tsv, taken out by
+/// Verification/calcasts_cases.py). ICU4C also sets the fields and reads the point in time; the library reads fields.
+@Suite struct ICU4CCalendarCaseTests {
+    @Test func calendarCases() throws {
+        var counts: [String: Int] = [:]
+        for line in golden("calcasts-cases.tsv") {
+            let parts = line.split(separator: "\t").map(String.init)
+            let calendar = try #require(allCalendars.first { String(cString: $0.identifier) == parts[0] }, "\(parts[0])")
+            let n = parts[2...].map { Int($0)! }
+            // The Julian date 0 is 1 January 4713 BC at 12:00, -210,866,760,000 seconds from 1970.
+            let seconds = -210_866_760_000 + Double(parts[1])! * 86_400
+            let f = try #require(calendar.fields(secondsSince1970: seconds, offset: 0))
+            // ICU4C's month of the Hebrew calendar is the index of its name (ADAR_1 is 5 in every year): `monthName`,
+            // whose item 13 is the name "Adar II" of ICU4C's ADAR (6) in a leap year.
+            let name = f.monthName.map { $0 == 13 ? 6 : $0 }
+            let month = parts[0] == "hebrew" ? (name ?? f.month - 1) + 1 : f.month
+            let have = [f.era, f.year, month, f.day, f.weekday + 1, f.hour % 12, f.minute, f.second]
+            #expect(have == n, "\(line): \(have)")
+            counts[parts[0], default: 0] += 1
+        }
+        #expect(counts == ["islamic-civil": 33, "hebrew": 63, "indian": 42, "coptic": 27, "ethiopic": 27, "ethiopic-amete-alem": 27], "\(counts)")
+    }
+
+    /// The full date of ar_JO in islamic-civil, from a point in time of 2,486,076.5 milliseconds.
+    @Test func IslamicCivilFormat() throws {
+        let gmt = try #require(full.timeZones.zone(identifier: "GMT"))
+        let formatter = try #require(full.dateFormat.formatter(date: .full, calendarIdentifier: "islamic-civil", among: allCalendars, inLocaleIdentifier: "ar-JO"))
+        let expected = String(decoding: [0x0627, 0x0644, 0x062e, 0x0645, 0x064a, 0x0633, 0x060c, 0x0020, 0x0662, 0x0662, 0x0020, 0x0634, 0x0648, 0x0627, 0x0644,
+                                         0x0020, 0x0661, 0x0663, 0x0668, 0x0669, 0x0020, 0x0647, 0x0640] as [UInt16], as: UTF16.self)
+        #expect(formatter.format(secondsSince1970: 2_486.0765, in: gmt) == expected)
+    }
+}
+

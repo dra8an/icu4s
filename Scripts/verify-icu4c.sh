@@ -177,6 +177,8 @@ python3 -I -B Verification/calendar_txt_cases.py $ICU_DATA/.. > Tests/Golden/cal
 python3 -I -B Verification/incaltst_cases.py $ICU_DATA/.. > Tests/Golden/incaltst-cases.tsv
 # The TestBasicConversion cases of ICU4C's caltest.cpp.
 python3 -I -B Verification/caltest_cases.py $ICU_DATA/.. > Tests/Golden/caltest-basic-conversion.tsv
+# The Julian dates of ICU4C's calcasts.cpp.
+python3 -I -B Verification/calcasts_cases.py $ICU_DATA/.. > Tests/Golden/calcasts-cases.tsv
 python3 -I -B Verification/dtfmttst_fields.py $DTFMTTST | icu $W/icu_resolve > Tests/Golden/dtfmttst-fields.tsv
 wc -l Tests/Golden/dtfmttst-*.tsv | sed 's/^ *//'
 }
