@@ -44,6 +44,8 @@ public struct ICUConverter: Sendable {
     /// those that it only writes (ucnv_getUnicodeSet).
     public func unicodeSet(_ kind: ICUUnicodeSetKind = .roundtrip) -> ICUConverterUnicodeSet { unicodeSetMaker(kind) }
     var unicodeSetMaker: @Sendable (ICUUnicodeSetKind) -> ICUConverterUnicodeSet
+    /// The static data that ucnv_getType and the like read.
+    let info: ConverterInfo
 
     /// All code points; all but the surrogates (a form of Unicode that has no place for a surrogate alone).
     static let complete: [ClosedRange<UInt32>] = [0...0x10FFFF], noSurrogates: [ClosedRange<UInt32>] = [0...0xD7FF, 0xE000...0x10FFFF]
@@ -52,6 +54,7 @@ public struct ICUConverter: Sendable {
          to: @escaping @Sendable () -> any ToUnicodeMachine, from: @escaping @Sendable () -> any FromUnicodeMachine) {
         (self.name, self.substitute, self.substituteText, toUnicodeMachine, fromUnicodeMachine) = (name, substitute, substituteText, to, from)
         unicodeSetMaker = { _ in ICUConverterUnicodeSet(ranges: ranges, strings: []) }
+        info = ConverterInfo.fixed(named: name) ?? ConverterInfo(type: .mbcs, minCharSize: 1, maxCharSize: 4, codepage: 0, platform: 0)
         mbcs = nil
     }
 
@@ -59,6 +62,7 @@ public struct ICUConverter: Sendable {
     init(table: MBCSTable, name: String) {
         self.name = name
         mbcs = table
+        info = ConverterInfo(table: table)
         substitute = table.subChar
         // The option for GB 18030 (ucnv_MBCSGetUnicodeSet): all but the surrogates.
         if name.contains("gb18030") || name.contains("GB18030") {
@@ -161,6 +165,20 @@ public struct ICUConverter: Sendable {
     public func encode(_ text: String) throws(ICUConversionError) -> [UInt8] {
         var conversion = fromUnicode(), out = BytesOutput()
         if let error = conversion.convert(Array(text.utf16), flush: true, into: &out).error { throw error }
+        return out.bytes
+    }
+
+    /// The UTF-16 code units of bytes in the charset (ucnv_toUChars), which may hold a surrogate alone.
+    public func decodeUnits(_ bytes: [UInt8]) throws(ICUConversionError) -> [UInt16] {
+        var conversion = toUnicode(), out = UnicodeOutput()
+        if let error = conversion.convert(bytes, flush: true, into: &out).error { throw error }
+        return out.units
+    }
+
+    /// UTF-16 code units as bytes in the charset (ucnv_fromUChars).
+    public func encodeUnits(_ units: [UInt16]) throws(ICUConversionError) -> [UInt8] {
+        var conversion = fromUnicode(), out = BytesOutput()
+        if let error = conversion.convert(units, flush: true, into: &out).error { throw error }
         return out.bytes
     }
 }

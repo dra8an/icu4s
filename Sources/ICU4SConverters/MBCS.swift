@@ -44,7 +44,7 @@ enum MBCS {
 package struct MBCSTable: @unchecked Sendable {
     // The static data.
     let name: String
-    let staticType: Int, minBytes: Int, maxBytes: Int
+    let staticType: Int, minBytes: Int, maxBytes: Int, codepage: Int, platform: Int
     let subChar: [UInt8], subChar1: UInt8
     // The tables.
     var outputType: Int
@@ -70,6 +70,8 @@ package struct MBCSTable: @unchecked Sendable {
         }
         name = String(decoding: nameBytes, as: UTF8.self)
         staticType = Int(Int8(truncatingIfNeeded: data.u8(69)))
+        codepage = Int(Int32(bitPattern: data.u32(64)))
+        platform = Int(Int8(truncatingIfNeeded: data.u8(68)))
         minBytes = data.u8(70)
         maxBytes = data.u8(71)
         subChar = (0..<data.u8(76)).map { UInt8(data.u8(72 + $0)) }

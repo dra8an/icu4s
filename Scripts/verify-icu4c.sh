@@ -386,6 +386,13 @@ $VERIFY next-uchar < $W/next-uchar-cases.txt > $W/next-uchar-swift.txt
 icu $W/icu_next_uchar < $W/next-uchar-cases.txt > $W/next-uchar-icu.txt
 python3 -I -B Verification/compare_lines.py $W/next-uchar-swift.txt $W/next-uchar-icu.txt | cut -c1-300
 echo
+echo "== what each converter is: type, sizes, CCSID, platform, fixed width, ambiguity, substitution bytes, starters =="
+oracle icu_converter_info.cpp "$ICUUC"
+cut -f1 $W/unicode-set-cases.txt | sort -u > $W/converter-info-cases.txt
+$VERIFY converter-info < $W/converter-info-cases.txt > $W/converter-info-swift.txt
+icu $W/icu_converter_info < $W/converter-info-cases.txt > $W/converter-info-icu.txt
+python3 -I -B Verification/compare_lines.py $W/converter-info-swift.txt $W/converter-info-icu.txt | cut -c1-300
+echo
 echo "== the Unicode sets of all converters, roundtrip and with fallbacks =="
 oracle icu_unicode_set.cpp "$ICUUC"
 for NAME in "${TABLES[@]}" "${CONVERTERS[@]}" "${STATEFUL[@]}" gb18030; do printf '%s\t0\n%s\t1\n' "$NAME" "$NAME"; done > $W/unicode-set-cases.txt

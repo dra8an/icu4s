@@ -204,6 +204,22 @@ case "units":
         }
         print(out, terminator: "")
     }
+case "converter-info":
+    // icu4s-verify converter-info   standard input: one converter name on each line; the output as
+    // Verification/oracle/icu_converter_info.cpp.
+    let names = data.converterNames, tables = data.converterTables
+    while let name = readLine() {
+        guard let converter = ICUConverter(named: name, names: names, tables: tables) else {
+            print(name + "\t-")
+            continue
+        }
+        func hex(_ bytes: [UInt8]) -> String { bytes.map { ($0 < 16 ? "0" : "") + String($0, radix: 16) }.joined() }
+        let starters = converter.starters.map { list in hex((0..<256).filter { list[$0] }.map(UInt8.init)) } ?? "-"
+        print([name, converter.name, "\(converter.type.rawValue)", "\(converter.minCharSize)", "\(converter.maxCharSize)",
+               "\(converter.ccsid(names: names))", "\(converter.platform)", converter.isFixedWidth ? "1" : "0", converter.isAmbiguous ? "1" : "0",
+               hex(converter.substituteChars), starters].joined(separator: "\t"))
+    }
+
 case "next-uchar":
     // icu4s-verify next-uchar   standard input: a converter, a callback ("?", "0", "."), bytes in hex; the output as
     // Verification/oracle/icu_next_uchar.cpp.

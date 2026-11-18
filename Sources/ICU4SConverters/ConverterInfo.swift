@@ -1,0 +1,137 @@
+// What a converter is (ICU4C: ucnv_getType, ucnv_getMinCharSize, ucnv_getMaxCharSize, ucnv_getCCSID,
+// ucnv_getPlatform, ucnv_isFixedWidth, ucnv_isAmbiguous, ucnv_getStarters). For the converters with a table it comes
+// from the table's static data; for the others, from ICU4C's static data of each converter.
+
+import ICU4S
+
+/// ICU4C's UConverterType, with its numbers.
+public enum ICUConverterType: Int, Sendable {
+    case sbcs = 0, dbcs, mbcs, latin1, utf8, utf16BigEndian, utf16LittleEndian, utf32BigEndian, utf32LittleEndian, ebcdicStateful, iso2022
+    case lmbcs1, lmbcs2, lmbcs3, lmbcs4, lmbcs5, lmbcs6, lmbcs8, lmbcs11, lmbcs16, lmbcs17, lmbcs18, lmbcs19
+    case hz, scsu, iscii, usASCII, utf7, bocu1, utf16, utf32, cesu8, imapMailbox, compoundText
+}
+
+/// The static data of a converter that these functions read.
+struct ConverterInfo: Sendable {
+    var type: ICUConverterType
+    var minCharSize: Int, maxCharSize: Int
+    /// The codepage of the static data; 0: none (then ICU4C takes the number of the converter's IBM name).
+    var codepage: Int
+    /// 0: IBM, -1: unknown (UConverterPlatform).
+    var platform: Int
+    /// The lead bytes of a converter with a table (ucnv_getStarters); nil: the converter has none to give.
+    var starters: [Bool]? = nil
+
+    /// ICU4C's static data of the converters with no table, by their base name.
+    static let fixed: [String: ConverterInfo] = [
+        "UTF-8": .init(type: .utf8, minCharSize: 1, maxCharSize: 3, codepage: 1208, platform: 0),
+        "CESU-8": .init(type: .cesu8, minCharSize: 1, maxCharSize: 3, codepage: 9400, platform: -1),
+        "ISO-8859-1": .init(type: .latin1, minCharSize: 1, maxCharSize: 1, codepage: 819, platform: 0),
+        "US-ASCII": .init(type: .usASCII, minCharSize: 1, maxCharSize: 1, codepage: 367, platform: 0),
+        "UTF-16": .init(type: .utf16, minCharSize: 2, maxCharSize: 2, codepage: 1204, platform: 0),
+        "UTF-16BE": .init(type: .utf16BigEndian, minCharSize: 2, maxCharSize: 2, codepage: 1200, platform: 0),
+        "UTF-16LE": .init(type: .utf16LittleEndian, minCharSize: 2, maxCharSize: 2, codepage: 1202, platform: 0),
+        "UTF-32": .init(type: .utf32, minCharSize: 4, maxCharSize: 4, codepage: 1236, platform: 0),
+        "UTF-32BE": .init(type: .utf32BigEndian, minCharSize: 4, maxCharSize: 4, codepage: 1232, platform: 0),
+        "UTF-32LE": .init(type: .utf32LittleEndian, minCharSize: 4, maxCharSize: 4, codepage: 1234, platform: 0),
+        "UTF-7": .init(type: .utf7, minCharSize: 1, maxCharSize: 4, codepage: 0, platform: 0),
+        "IMAP-mailbox-name": .init(type: .imapMailbox, minCharSize: 1, maxCharSize: 4, codepage: 0, platform: 0),
+        "BOCU-1": .init(type: .bocu1, minCharSize: 1, maxCharSize: 4, codepage: 1214, platform: 0),
+        "SCSU": .init(type: .scsu, minCharSize: 1, maxCharSize: 3, codepage: 1212, platform: 0),
+        "HZ": .init(type: .hz, minCharSize: 1, maxCharSize: 4, codepage: 0, platform: 0),
+        "ISCII": .init(type: .iscii, minCharSize: 1, maxCharSize: 4, codepage: 0, platform: 0),
+        "x11-compound-text": .init(type: .compoundText, minCharSize: 1, maxCharSize: 6, codepage: 0, platform: 0),
+    ]
+
+    /// The static data of a converter with no table, by its name (with options).
+    static func fixed(named name: String) -> ConverterInfo? {
+        let base = String(name.split(separator: ",", maxSplits: 1, omittingEmptySubsequences: false)[0])
+        if let info = fixed[base] { return info }
+        if base == "ISO_2022" {
+            return ConverterInfo(type: .iso2022, minCharSize: 1, maxCharSize: name.contains("locale=ja") ? 6 : 8, codepage: 0, platform: 0)
+        }
+        if base.hasPrefix("LMBCS-"), let group = Int(base.dropFirst(6)) {
+            let types: [Int: ICUConverterType] = [1: .lmbcs1, 2: .lmbcs2, 3: .lmbcs3, 4: .lmbcs4, 5: .lmbcs5, 6: .lmbcs6, 8: .lmbcs8, 11: .lmbcs11,
+                                                  16: .lmbcs16, 17: .lmbcs17, 18: .lmbcs18, 19: .lmbcs19]
+            return types[group].map { ConverterInfo(type: $0, minCharSize: 1, maxCharSize: 3, codepage: 0, platform: 0) }
+        }
+        return nil
+    }
+
+    /// From the static data of a table, with ucnv_MBCSGetType and the size that ucnv_MBCSOpen works out.
+    init(table: MBCSTable) {
+        let staticType = table.staticType
+        if staticType == 2 {
+            type = table.countStates == 1 ? .sbcs : table.outputType == MBCS.output2SISO ? .ebcdicStateful
+                : table.minBytes == 2 && table.maxBytes == 2 ? .dbcs : .mbcs
+        } else {
+            type = ICUConverterType(rawValue: staticType) ?? .mbcs
+        }
+        minCharSize = table.minBytes
+        maxCharSize = table.maxBytes
+        if table.outputType == MBCS.output2SISO { maxCharSize = 3 }
+        if let ext = table.ext {
+            var extMax = ExtensionTable(cx: ext).index(17) & 0xff
+            if table.outputType == MBCS.output2SISO { extMax += 1 }
+            maxCharSize = max(maxCharSize, extMax)
+        }
+        codepage = table.codepage
+        platform = table.platform
+        starters = (0..<256).map { table.stateTable[table.dbcsOnlyState * 256 + $0] & 0x80000000 == 0 }
+    }
+
+    init(type: ICUConverterType, minCharSize: Int, maxCharSize: Int, codepage: Int, platform: Int) {
+        (self.type, self.minCharSize, self.maxCharSize, self.codepage, self.platform) = (type, minCharSize, maxCharSize, codepage, platform)
+    }
+}
+
+extension ICUConverter {
+    /// ucnv_getType.
+    public var type: ICUConverterType { info.type }
+    /// ucnv_getMinCharSize: the fewest bytes of a character.
+    public var minCharSize: Int { info.minCharSize }
+    /// ucnv_getMaxCharSize: the most bytes that one UTF-16 code unit can become.
+    public var maxCharSize: Int { info.maxCharSize }
+    /// ucnv_getPlatform: 0 IBM, -1 unknown.
+    public var platform: Int { info.platform }
+    /// ucnv_isFixedWidth.
+    public var isFixedWidth: Bool { [.sbcs, .dbcs, .utf32BigEndian, .utf32LittleEndian, .utf32, .usASCII].contains(info.type) }
+    /// ucnv_getStarters: for each byte, whether it starts a character of more than one byte; nil for a converter
+    /// with no table (ICU4C: U_ILLEGAL_ARGUMENT_ERROR).
+    public var starters: [Bool]? { info.starters }
+
+    /// ucnv_getCCSID: the codepage of the static data, or else the number of the converter's IBM name ("ibm-5054").
+    public func ccsid(names: ICUConverterNames?) -> Int {
+        if info.codepage != 0 { return info.codepage }
+        guard let names, let standard = names.standardName(of: name, standard: "IBM"), let dash = standard.firstIndex(of: "-") else { return 0 }
+        // atol: the digits after the dash, up to the first other character.
+        return Int(standard[standard.index(after: dash)...].prefix { $0.isASCII && $0.isNumber }) ?? 0
+    }
+
+    /// ucnv_getSubstChars: the substitution bytes; none while a substitution text is set (SCSU has one from the start).
+    public var substituteChars: [UInt8] { substituteText == nil ? substitute : [] }
+
+    /// ucnv_isAmbiguous: a converter whose backslash is a currency sign (yen or won), by ICU4C's list.
+    public var isAmbiguous: Bool { ICUConverter.ambiguous[name] != nil }
+
+    /// ICU4C's ambiguousConverters: the name, and the character that 0x5C is.
+    static let ambiguous: [String: UInt16] = ["ibm-897_P100-1995": 0xa5, "ibm-942_P120-1999": 0xa5, "ibm-943_P130-1999": 0xa5, "ibm-946_P100-1995": 0xa5,
+                                              "ibm-33722_P120-1999": 0xa5, "ibm-1041_P100-1995": 0xa5, "ibm-944_P100-1995": 0x20a9,
+                                              "ibm-949_P110-1999": 0x20a9, "ibm-1363_P110-1997": 0x20a9, "ISO_2022,locale=ko,version=0": 0x20a9,
+                                              "ibm-1088_P100-1995": 0x20a9]
+
+    /// ucnv_fixFileSeparator: in a text from an ambiguous converter, its currency sign becomes a backslash again.
+    public func fixFileSeparator(_ text: inout [UInt16]) {
+        guard let sign = ICUConverter.ambiguous[name] else { return }
+        for i in text.indices where text[i] == sign { text[i] = 0x5c }
+    }
+}
+
+extension ICUConverter {
+    /// ucnv_countAvailable and ucnv_getAvailableName: the converters of ICU4C's list of names that open, with their
+    /// canonical names, in the order of the list.
+    public static func available(names: ICUConverterNames, tables: ICUConverterTables?) -> [String] {
+        names.allNames.filter { ICUConverter(named: $0, names: names, tables: tables) != nil }
+    }
+}
+
