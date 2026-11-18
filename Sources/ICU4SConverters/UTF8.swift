@@ -122,7 +122,6 @@ struct UTF8FromUnicode: FromUnicodeMachine {
 struct Latin1ToUnicode: ToUnicodeMachine {
     var pending: [UInt8] = []
     let isASCII: Bool
-    var hasSingleByteSubstitute: Bool { false }
 
     mutating func reset() { pending = [] }
 

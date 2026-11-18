@@ -212,7 +212,7 @@ case "convert":
     // offsets (only for a conversion all at once), the error ("" for none), the input of the error in hex.
     var lines = ""
     while let line = readLine() {
-        lines += conversionCase(line) + "\n"
+        lines += conversionCase(line, tables: data.converterTables) + "\n"
         if lines.utf8.count > 1 << 20 {
             print(lines, terminator: "")
             lines = ""

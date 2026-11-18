@@ -121,17 +121,22 @@ def stripped(name):
 
 
 def aliases(path):
-    """Each name of convrtrs.txt, stripped, and the name of its converter (the first name of its line)."""
-    names, first = {}, None
+    """Each name of convrtrs.txt, stripped, and the name of its converter (the first name of its line). A name of
+    more than one converter is the name of the converter where it has a default tag ("WINDOWS*"), as in ICU4C;
+    else of the first one."""
+    names, defaults, first = {}, {}, None
     for line in open(path, encoding="utf-8"):
         line = line.split("#")[0].rstrip()
         if not line.strip() or line.strip().startswith("{"):
             continue
         continued = line[0].isspace()
-        for index, name in enumerate(re.sub(r"\{[^}]*\}", " ", line).split()):
+        for index, (name, tags) in enumerate(re.findall(r"([^\s{}]+)(?:\s*\{([^}]*)\})?", line)):
             if index == 0 and not continued:
                 first = name
             names.setdefault(stripped(name), first)
+            if "*" in tags:
+                defaults.setdefault(stripped(name), first)
+    names.update(defaults)
     return names
 
 

@@ -1,5 +1,6 @@
 // One case of the comparison of the converters with ICU4C, as "icu4s-verify convert" and the tests run it.
 
+import ICU4S
 import ICU4SConverters
 
 private func hex2(_ value: UInt8) -> String { (value < 16 ? "0" : "") + String(value, radix: 16, uppercase: false) }
@@ -36,9 +37,11 @@ public let conversionErrorNames: [ICUConversionError: String] = [.illegalCharact
 /// size of the pieces (0: all at once), the input in hex (bytes, or UTF-16 code units of 4 digits).
 /// The result: the case, the output in hex, the offsets (only for a conversion all at once), the error ("" for none),
 /// the input of the error in hex.
-public func conversionCase(_ line: String) -> String {
+public func conversionCase(_ line: String, tables: ICUConverterTables? = nil) -> String {
     let fields = line.split(separator: "\t", omittingEmptySubsequences: false)
-    guard var converter = ICUConverter.algorithmic(named: String(fields[0])) else { return line + "\tno converter" }
+    guard var converter = ICUConverter.algorithmic(named: String(fields[0])) ?? tables?.converter(named: String(fields[0])) else {
+        return line + "\tno converter"
+    }
     let step = Int(fields[3])!
     var result = "", offsets: [Int32] = [], error: ICUConversionError?, invalid = ""
     if fields[1] == "to" {

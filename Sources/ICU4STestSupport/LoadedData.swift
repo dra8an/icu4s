@@ -70,6 +70,7 @@ public final class LoadedData: @unchecked Sendable {
         ICUConvertedUnitFormat(numbers: UnsafePointer(tables["numbers"]!), units: UnsafePointer(tables["units"]!),
                                plurals: UnsafePointer(tables["plurals"]!), conversion: UnsafePointer(tables["units/conversion"]!), locales: UnsafePointer(list))
     }
+    public var converterTables: ICUConverterTables { ICUConverterTables(table: UnsafePointer(tables["converters"]!), locales: UnsafePointer(list)) }
     public var languageNames: ICULanguageNames { ICULanguageNames(table: UnsafePointer(tables["names/languages"]!), locales: UnsafePointer(list)) }
     public var scriptNames: ICUScriptNames { ICUScriptNames(table: UnsafePointer(tables["names/scripts"]!), locales: UnsafePointer(list)) }
     public var localeDisplayNames: ICULocaleDisplayNames {

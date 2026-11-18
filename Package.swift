@@ -45,7 +45,7 @@ let package = Package(
         // that shows a list of languages does not carry it.
         .target(name: "ICU4SLocaleNames", dependencies: ["ICU4S", "ICU4SDisplayNames", "CICU4SData"]),
         // Conversion between Unicode and other charsets. A product of its own.
-        .target(name: "ICU4SConverters", dependencies: []),
+        .target(name: "ICU4SConverters", dependencies: ["ICU4S", "CICU4SData"]),
         // The data set format, the cut and the manifest: what the tool and the tests share.
         .target(name: "ICU4SDataKit"),
         // The tool of an app developer: update, check, emit.

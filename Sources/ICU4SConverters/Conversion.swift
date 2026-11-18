@@ -90,11 +90,17 @@ package protocol ToUnicodeMachine: Sendable {
     /// The bytes of a character that is not complete yet; after an error, the bytes of the error (ICU4C's toUBytes).
     var pending: [UInt8] { get set }
     /// Converts `source` from `position` on, up to its end or to an error. `flush`: no more input comes.
+    /// A machine may keep bytes that it has read and must read again (ICU4C's replay); it reads them first.
     mutating func toUnicode(_ source: [UInt8], _ position: inout Int, flush: Bool, _ out: inout UnicodeOutput) -> ICUConversionError?
     /// Back to the state of a new converter.
     mutating func reset()
-    /// True for a charset with a substitution character of one byte: one bad byte is then U+001A and not U+FFFD.
-    var hasSingleByteSubstitute: Bool { get }
+    /// True for a machine that, as ICU4C's single-byte code for the BMP (ucnv_MBCSSingleToBMPWithOffsets), writes
+    /// one offset too many when a call stops at an illegal byte before it wrote anything. See `convert`.
+    var leavesStaleOffset: Bool { get }
+}
+
+extension ToUnicodeMachine {
+    package var leavesStaleOffset: Bool { false }
 }
 
 /// One charset in the direction from Unicode.
@@ -103,16 +109,26 @@ package protocol FromUnicodeMachine: Sendable {
     var pending: UInt32 { get set }
     mutating func fromUnicode(_ source: [UInt16], _ position: inout Int, flush: Bool, _ out: inout BytesOutput) -> ICUConversionError?
     mutating func reset()
+    /// Writes the substitution bytes in a way of the charset's own (ICU4C's writeSub). false: the charset has none.
+    mutating func writeSubstitute(subChar: [UInt8], subChar1: UInt8, invalid: [UInt16], offset: Int, out: inout BytesOutput) -> Bool
+    /// True for a machine that, as ICU4C's single-byte code for the BMP (ucnv_MBCSSingleFromBMPWithOffsets), writes
+    /// one offset too many when a call stops at a surrogate alone before it wrote anything. See `convert`.
+    var leavesStaleOffset: Bool { get }
 }
 
-extension ToUnicodeMachine {
-    package var hasSingleByteSubstitute: Bool { false }
+extension FromUnicodeMachine {
+    package mutating func writeSubstitute(subChar: [UInt8], subChar1: UInt8, invalid: [UInt16], offset: Int, out: inout BytesOutput) -> Bool { false }
+    package var leavesStaleOffset: Bool { false }
 }
+
 
 /// A conversion to Unicode in pieces: ICU4C's ucnv_toUnicode.
 package struct ToUnicodeConversion: Sendable {
     package var machine: any ToUnicodeMachine
     package var callback: ICUConversionCallback
+    /// The substitution byte for a character below U+0100 (ICU4C's subChar1): with one, a single bad byte is
+    /// U+001A and not U+FFFD.
+    package var substitute1: UInt8 = 0
     /// The bytes of the last error (ucnv_getInvalidChars).
     package private(set) var invalidBytes: [UInt8] = []
 
@@ -129,8 +145,21 @@ package struct ToUnicodeConversion: Sendable {
     /// conversion stops after the part that cannot be converted, and `consumed` says where.
     package mutating func convert(_ source: [UInt8], flush: Bool, into out: inout UnicodeOutput) -> (error: ICUConversionError?, consumed: Int) {
         var position = 0
+        // ICU4C's offsets, as in FromUnicodeConversion.convert.
+        var stale = 0
         while true {
+            let callStart = position, before = out.units.count
             var problem = machine.toUnicode(source, &position, flush: flush, &out)
+            let written = out.units.count - before
+            if stale > 0 && written > 0 {
+                let count = min(stale, written)
+                let moved = Array(out.offsets[before..<(before + written - count)])
+                for k in 0..<count { out.offsets[before + k] = Int32(callStart) }
+                for (k, offset) in moved.enumerated() { out.offsets[before + count + k] = offset }
+                stale = 0
+            }
+            if problem == .illegalCharacter && written == 0 && machine.leavesStaleOffset { stale += 1 }
+            defer { if out.units.count > before + written { stale = 0 } }
             if problem == nil {
                 if flush && !machine.pending.isEmpty {
                     // The input ends in the middle of a character.
@@ -152,7 +181,7 @@ package struct ToUnicodeConversion: Sendable {
                 if onlyUnassigned && !unassigned { return (problem, position) }
             case .substitute(let onlyUnassigned):
                 if onlyUnassigned && !unassigned { return (problem, position) }
-                out.append(invalid.count == 1 && machine.hasSingleByteSubstitute ? 0x1A : 0xFFFD, start)
+                out.append(invalid.count == 1 && substitute1 != 0 ? 0x1A : 0xFFFD, start)
             case .escape(let style):
                 for byte in invalid {
                     let text: String
@@ -218,8 +247,24 @@ package struct FromUnicodeConversion: Sendable {
 
     package mutating func convert(_ source: [UInt16], flush: Bool, into out: inout BytesOutput) -> (error: ICUConversionError?, consumed: Int) {
         var position = 0
+        // ICU4C's offsets: a machine with `leavesStaleOffset` moves its pointer to the offsets one place on, with no
+        // byte, at a surrogate alone at the start of a call. ucnv_fromUnicode fixes that pointer only when bytes are
+        // written, so after a callback that writes nothing (skip), the stale places come first in the offsets of the
+        // next bytes, each with the offset of the start of that call, and the offsets of the bytes move back.
+        var stale = 0
         while true {
+            let callStart = position, before = out.bytes.count
             var problem = machine.fromUnicode(source, &position, flush: flush, &out)
+            let written = out.bytes.count - before
+            if stale > 0 && written > 0 {
+                let count = min(stale, written)
+                let moved = Array(out.offsets[before..<(before + written - count)])
+                for k in 0..<count { out.offsets[before + k] = Int32(callStart) }
+                for (k, offset) in moved.enumerated() { out.offsets[before + count + k] = offset }
+                stale = 0
+            }
+            if problem == .illegalCharacter && written == 0 && machine.leavesStaleOffset { stale += 1 }
+            defer { if out.bytes.count > before + written { stale = 0 } }
             if problem == nil {
                 if flush && machine.pending != 0 {
                     // The input ends with a lead surrogate.
@@ -246,6 +291,8 @@ package struct FromUnicodeConversion: Sendable {
                 if onlyUnassigned && !unassigned { return (problem, position) }
                 if let substituteText {
                     write(substituteText, start, into: &out)
+                } else if machine.writeSubstitute(subChar: substitute, subChar1: substitute1, invalid: units, offset: start, out: &out) {
+                    // The charset wrote it.
                 } else if substitute1 != 0 && units[0] <= 0xFF {
                     out.append(substitute1, start)
                 } else {

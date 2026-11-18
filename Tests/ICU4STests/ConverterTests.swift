@@ -85,4 +85,28 @@ import ICU4STestSupport
         }
         #expect(different == [] && same == 7_916)
     }
+
+    /// ICU4C 80: each 2003rd of 6,404,304 conversions with the 190 converters that have a mapping table.
+    @Test func tablesAgainstICU4C() {
+        let tables = LoadedData.full.converterTables
+        var same = 0, different: [String] = []
+        for line in golden("conversions-tables-icu4c.txt") {
+            let fields = line.split(separator: "\t", omittingEmptySubsequences: false)
+            let ours = conversionCase(fields[0..<5].joined(separator: "\t"), tables: tables)
+            if ours == line { same += 1 } else if different.count < 5 { different.append("\(line): \(ours)") }
+        }
+        #expect(different == [] && same == 3_198)
+    }
+
+    @Test func tableConvertersByName() throws {
+        let tables = LoadedData.full.converterTables
+        #expect(tables.converter(named: "ibm-1252_P100-2000")?.name == "ibm-1252_P100-2000")
+        // Only ICU4C's canonical names, for now; no aliases and no option swaplfnl.
+        #expect(tables.converter(named: "windows-1252") == nil && tables.converter(named: "no-such") == nil)
+        #expect(tables.converter(named: "ibm-1047_P100-1995,swaplfnl") == nil)
+        let euc = try #require(tables.converter(named: "ibm-33722_P12A_P12A-2009_U2"))
+        #expect(try euc.encode("日本") == [0xC6, 0xFC, 0xCB, 0xDC] && (try euc.decode([0xC6, 0xFC, 0xCB, 0xDC])) == "日本")
+        let ebcdic = try #require(tables.converter(named: "ibm-1047_P100-1995"))
+        #expect(try ebcdic.encode("A1") == [0xC1, 0xF1])
+    }
 }

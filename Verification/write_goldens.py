@@ -78,6 +78,8 @@ def names(work):
 def converters(work):
     # Each 97th conversion.
     write("Tests/Golden/conversions-icu4c.txt", open(work + "/convert-icu.txt", encoding="utf-8").readlines()[::97])
+    # The converters with a mapping table: each 2003rd conversion.
+    write("Tests/Golden/conversions-tables-icu4c.txt", open(work + "/convert-tables-icu.txt", encoding="utf-8").readlines()[::2003])
 
 
 COMPONENTS = {"dates": dates, "zones": zones, "numbers": numbers, "units": units, "names": names, "converters": converters}

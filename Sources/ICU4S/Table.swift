@@ -86,6 +86,12 @@ package struct TableReader: Sendable {
     /// The text reference of an entry.
     func referenceOf(entry: Int) -> Int { bytes.u32(references + 4 * entry) }
 
+    /// The bytes of a value of a kind whose values have a 32-bit length (converters).
+    package func largeValue(_ reference: Int) -> UnsafeRawBufferPointer {
+        let start = pool + reference
+        return UnsafeRawBufferPointer(start: bytes.base + start + 4, count: bytes.u32(start))
+    }
+
     /// The offset in the table of a value that is bytes, not text, and its length.
     func value(_ reference: Int) -> (at: Int, count: Int) {
         (pool + reference + 2, bytes.u16(pool + reference))

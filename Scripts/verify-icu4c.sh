@@ -27,7 +27,8 @@ units       the unit data and conversion data against ICU4C's files; units in 3 
             and usage. The cases of units_test.cpp, CLDR's unit test files, measfmttest.cpp.
 names       region names; the display name data against ICU4C's files; display names with 8 settings and the older
             functions; codes of 3 letters. The cases of locnmtst.cpp, loctest.cpp, cloctst.c.
-converters  the converters with no data, both ways, with each callback, at once and in pieces.
+converters  the converters with no data and those with a mapping table, both ways, with each callback, at once and
+            in pieces; the tables of the data against ICU4C's .cnv files.
             The cases of conversion.txt.
 END
     exit 0
@@ -337,6 +338,17 @@ cat $W/convert-cases1.txt $W/convert-cases2.txt > $W/convert-cases.txt
 $VERIFY convert < $W/convert-cases.txt > $W/convert-swift.txt
 icu $W/icu_convert < $W/convert-cases.txt > $W/convert-icu.txt
 python3 -I -B Verification/compare_conversions.py $W/convert-swift.txt $W/convert-icu.txt | cut -c1-300
+# The converters with a mapping table: all of ICU4C's mapping files, from the full data, in the same way.
+TABLES=($(ls $ICU_DATA/mappings/*.ucm | sed 's|.*/||; s|\.ucm$||'))
+echo
+echo "== converters with a mapping table: ${#TABLES[@]} converters =="
+python3 -I -B Verification/converter_cases.py "${TABLES[@]}" > $W/convert-tables-cases1.txt
+icu $W/icu_convert < $W/convert-tables-cases1.txt > $W/convert-tables-icu1.txt
+python3 -I -B Verification/converter_cases.py --back $W/convert-tables-icu1.txt > $W/convert-tables-cases2.txt
+cat $W/convert-tables-cases1.txt $W/convert-tables-cases2.txt > $W/convert-tables-cases.txt
+$VERIFY convert < $W/convert-tables-cases.txt > $W/convert-tables-swift.txt
+icu $W/icu_convert < $W/convert-tables-cases.txt > $W/convert-tables-icu.txt
+python3 -I -B Verification/compare_conversions.py $W/convert-tables-swift.txt $W/convert-tables-icu.txt --show 10 | cut -c1-300
 # The tables of the converters with a mapping table, made by the data build from ICU4C's mapping files, with the
 # .cnv files that ICU4C's own makeconv made from them, byte by byte.
 echo

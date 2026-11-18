@@ -1,5 +1,8 @@
 == converters with no data: 20 converters ==
 compared: 767826 conversions (converters: 20). The same: 767826. Different: 0
 
+== converters with a mapping table: 190 converters ==
+compared: 6404304 conversions (converters: 190). The same: 6404304. Different: 0
+
 == the tables of the converters with a mapping table, with ICU4C's .cnv files ==
 converters with a mapping table: 190. the same 190. Bytes that are the same: 5121628

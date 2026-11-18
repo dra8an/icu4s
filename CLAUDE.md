@@ -27,7 +27,7 @@ ICU 4 Swift: a modular, pure-Swift ICU. An app ships exactly the data it uses: d
 | `Sources/icu4s-verify` | prints what the library gives, in the same line form as the C++ oracles |
 | `Sources/ICU4STestSupport` | test helpers: `LoadedData`, and the case runners shared by `icu4s-verify` and the tests |
 | `DataBuild/` | the Python data build: `build.py`, `tables.py` (format, keys, hashes), `cldr.py`, one `kind_*.py` per data kind |
-| `Data/full.pack` | all data (~14.5 MB), built from CLDR |
+| `Data/full.pack` | all data (~19.7 MB), built from CLDR and ICU4C's mapping files |
 | `Verification/` | lists of inputs, comparison scripts (`compare_lines.py`, `*_icu_data.py`), the C++ oracles in `oracle/`, and the scripts that take test cases out of ICU4C's test files |
 | `Tests/Golden/` | samples of ICU4C output, and cases taken from ICU4C's tests. `Scripts/verify-icu4c.sh` writes most of them. |
 | `work/` | not in git: CLDR (`work/cldr`), the verify run (`work/verify`), the example apps |
@@ -44,7 +44,7 @@ python3 -I -B DataBuild/build.py pack --cldr work/cldr/common --out Data/full.pa
 python3 -I -B DataBuild/build.py header --pack Data/full.pack --out Sources/CICU4SData/include/CICU4SData.h
 python3 -I -B DataBuild/cut_reference.py              # Tests/Golden/cuts.json: the reference cuts that both tools must match
 Scripts/verify-icu4c.sh [component...]                # the comparison with ICU4C, one or more components; none: all (~10 min)
-Scripts/verify-icu4c.sh --list                        # the components: dates (1.5 min), zones (1.5), numbers (2.5), units (2), names (3), converters (0.5)
+Scripts/verify-icu4c.sh --list                        # the components: dates (1.5 min), zones (1.5), numbers (2.5), units (2), names (3), converters (1.5)
 Scripts/check-example.sh                              # the tool on example apps. It writes Verification/example.txt
 ```
 

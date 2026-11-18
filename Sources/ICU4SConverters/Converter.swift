@@ -1,4 +1,7 @@
-// A converter: one charset, with its settings. This file has the converters with no data.
+// A converter: one charset, with its settings. This file has the converters with no data, and the way to the
+// converters with a mapping table, whose data is the kind converters.
+
+import ICU4S
 
 /// A converter between Unicode and one charset. The settings are those of ICU4C's UConverter.
 public struct ICUConverter: Sendable {
@@ -8,13 +11,23 @@ public struct ICUConverter: Sendable {
     public var toUnicodeCallback = ICUConversionCallback.substitute()
     /// For a character that the charset does not have. ICU4C's default: the substitution bytes in its place.
     public var fromUnicodeCallback = ICUConversionCallback.substitute()
-    /// The substitution bytes (ucnv_setSubstChars).
-    public var substitute: [UInt8]
+    /// The substitution bytes (ucnv_setSubstChars). As in ICU4C, setting them turns off the substitution byte for
+    /// characters below U+0100 that some charsets have.
+    public var substitute: [UInt8] { didSet { substitute1 = 0 } }
     /// A text in the place of the substitution bytes (ucnv_setSubstString).
-    public var substituteText: String?
+    public var substituteText: String? { didSet { substitute1 = 0 } }
+    /// The substitution byte of the charset for a character below U+0100 (ICU4C's subChar1). 0: none.
+    var substitute1: UInt8 = 0
+    /// Use the fallbacks from Unicode of the charset (ucnv_setFallback). Fallbacks of private use characters and
+    /// fallbacks to Unicode are always used, as in ICU4C.
+    public var useFallback = false {
+        didSet { if let table = mbcs { fromUnicodeMachine = ICUConverter.machines(table, useFallback: useFallback, name: name).1 } }
+    }
+    /// The tables of a converter with a mapping table.
+    let mbcs: MBCSTable?
 
     let toUnicodeMachine: @Sendable () -> any ToUnicodeMachine
-    let fromUnicodeMachine: @Sendable () -> any FromUnicodeMachine
+    var fromUnicodeMachine: @Sendable () -> any FromUnicodeMachine
 
     /// The code points that the converter can write and read back (ucnv_getUnicodeSet), as ranges in rising order.
     public let unicodeRanges: [ClosedRange<UInt32>]
@@ -25,6 +38,25 @@ public struct ICUConverter: Sendable {
     init(_ name: String, substitute: [UInt8], substituteText: String? = nil, ranges: [ClosedRange<UInt32>] = ICUConverter.complete,
          to: @escaping @Sendable () -> any ToUnicodeMachine, from: @escaping @Sendable () -> any FromUnicodeMachine) {
         (self.name, self.substitute, self.substituteText, unicodeRanges, toUnicodeMachine, fromUnicodeMachine) = (name, substitute, substituteText, ranges, to, from)
+        mbcs = nil
+    }
+
+    /// A converter with a mapping table.
+    init(table: MBCSTable, name: String) {
+        self.name = name
+        mbcs = table
+        substitute = table.subChar
+        unicodeRanges = []
+        let machines = ICUConverter.machines(table, useFallback: false, name: name)
+        (toUnicodeMachine, fromUnicodeMachine) = (machines.0, machines.1)
+        substitute1 = table.subChar1
+    }
+
+    static func machines(_ table: MBCSTable, useFallback: Bool, name: String)
+        -> (@Sendable () -> any ToUnicodeMachine, @Sendable () -> any FromUnicodeMachine) {
+        // ICU4C's option for GB 18030: its 4-byte sequences that are ranges of code points.
+        let gb18030 = name.contains("gb18030") || name.contains("GB18030")
+        return ({ MBCSToUnicode(table, gb18030: gb18030) }, { MBCSFromUnicode(table, gb18030: gb18030, useFallback: useFallback) })
     }
 
     public static let utf8 = ICUConverter("UTF-8", substitute: [0xEF, 0xBF, 0xBD], ranges: noSurrogates, to: { UTF8ToUnicode() }, from: { UTF8FromUnicode() })
@@ -82,13 +114,16 @@ public struct ICUConverter: Sendable {
 
     /// A conversion to Unicode in pieces, with the settings of the converter.
     package func toUnicode() -> ToUnicodeConversion {
-        ToUnicodeConversion(machine: toUnicodeMachine(), callback: toUnicodeCallback)
+        var conversion = ToUnicodeConversion(machine: toUnicodeMachine(), callback: toUnicodeCallback)
+        conversion.substitute1 = substitute1
+        return conversion
     }
 
     /// A conversion from Unicode in pieces, with the settings of the converter.
     package func fromUnicode() -> FromUnicodeConversion {
         var conversion = FromUnicodeConversion(machine: fromUnicodeMachine(), substitute: substitute, callback: fromUnicodeCallback)
         conversion.substituteText = substituteText.map { Array($0.utf16) }
+        conversion.substitute1 = substitute1
         return conversion
     }
 
@@ -104,5 +139,24 @@ public struct ICUConverter: Sendable {
         var conversion = fromUnicode(), out = BytesOutput()
         if let error = conversion.convert(Array(text.utf16), flush: true, into: &out).error { throw error }
         return out.bytes
+    }
+}
+
+extension ICUConverterTables: @unchecked @retroactive Sendable {}
+
+extension ICUConverterTables {
+    /// A converter with a mapping table, by ICU4C's name of it ("ibm-1252_P100-2000"). nil: the data does not have it.
+    public func converter(named name: String) -> ICUConverter? {
+        let reader = TableReader(table: self.table, locales: self.locales, kind: 15, name: "converters")
+        let root = LocaleStart(table: reader, kind: "converters", identifier: "und").start
+        func data(_ name: String) -> RawBytes? {
+            var value: UInt32 = 0x811C9DC5
+            for byte in name.utf8 { value = (value ^ UInt32(byte)) &* 0x01000193 }
+            let key = Int((value ^ (value >> 28)) & 0xFFF_FFFF)
+            guard let found = reader.find(from: root, key: key) else { return nil }
+            return RawBytes(base: reader.largeValue(found.reference).baseAddress!)
+        }
+        guard let bytes = data(name), let table = MBCSTable(bytes, base: data) else { return nil }
+        return ICUConverter(table: table, name: name)
     }
 }

@@ -217,3 +217,11 @@ Each entry: the date, the decision, the reason, and how to change it. The user w
     - **The manifest key is `encoding`**, as the manifest format already says for this kind; I did not add a new key.
     - The full pack grows from 14.5 MB to 19.7 MB. An app that uses no converter gets none of it, and one that names `windows-1252` gets 3 KB.
 
+57. **The table converters are a port of ICU4C's general code, and copy three quirks of its fast code.** ICU4C has a general path for every table type and faster paths for single-byte tables; I ported the general one (`MBCS.swift`), which gives the same text. But the fast single-byte paths for the BMP differ from it in offsets and in the input of an error, and an app that compares with ICU4C would see it, so these are copied, each where ICU4C does it:
+    - From Unicode, at a surrogate alone with nothing written yet, ICU4C writes one offset too many; with the callback "skip", the offsets of the next bytes move back by one.
+    - To Unicode, at an illegal byte of a table with one state (gsm-03.38-2009), the error has no input: escape callbacks write nothing, and a substitution has the offset of the next byte. The extra offset of the point above happens here too.
+    - To Unicode, after an extension mapping of more than one byte, the offsets of the next characters are off, because ICU4C counts those bytes once more.
+    These are 7 + 7,275 of the 6.4 million conversions of the comparison. I chose to copy them because the bar of the project is ICU4C's output; the code that does it is small and only runs for these tables (`leavesStaleOffset`, `MBCSToUnicode.icuOffsets`). *To check with you:* whether you would rather have correct offsets there and list them in `known-differences.md`.
+
+58. **A table converter is found by ICU4C's canonical name for now** (`tables.converter(named: "ibm-1252_P100-2000")`), as the data keys are. Aliases ("windows-1252", "Shift_JIS") come with C4, with ICU4C's rule for a name of more than one converter: the one where the name has a default tag (`WINDOWS*`). `useFallback` (ICU4C's `ucnv_setFallback`) is a setting of `ICUConverter`; as in ICU4C, fallbacks to Unicode and from private use characters are always used.
+

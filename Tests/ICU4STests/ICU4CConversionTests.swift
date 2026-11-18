@@ -35,7 +35,7 @@ import ICU4STestSupport
     @Test func TestToUnicode() {
         var ran = 0, waiting = 0, wrong: [String] = []
         for one in ICU4CConversionTests.cases where one.section == "toUnicode" {
-            guard var converter = ICUConverter.algorithmic(named: one.converter) else {
+            guard var converter = ICUConversionTestsConverter(one.converter) else {
                 waiting += 1
                 continue
             }
@@ -62,18 +62,19 @@ import ICU4STestSupport
             }
         }
         #expect(wrong == [])
-        #expect(ran == 44 && waiting == 108)
+        #expect(ran == 65 && waiting == 87)
     }
 
     /// The cases of TestFromUnicode, with the input all at once and in pieces of 1, 3 and 7 units.
     @Test func TestFromUnicode() {
         var ran = 0, waiting = 0, wrong: [String] = []
         for one in ICU4CConversionTests.cases where one.section == "fromUnicode" {
-            guard var converter = ICUConverter.algorithmic(named: one.converter) else {
+            guard var converter = ICUConversionTestsConverter(one.converter) else {
                 waiting += 1
                 continue
             }
             ran += 1
+            converter.useFallback = one.fields[7] == "1"
             // The callback, and after it: NUL and substitution bytes, or "=" and a substitution text.
             var callback = one.callback
             if let zero = callback.firstIndex(of: 0) {
@@ -105,7 +106,7 @@ import ICU4STestSupport
             }
         }
         #expect(wrong == [])
-        #expect(ran == 25 && waiting == 93)
+        #expect(ran == 57 && waiting == 61)
     }
 
     /// A set of ICU4C's UnicodeSet patterns as these cases write them: "[a-bc]". nil: a pattern with a string in it.
@@ -157,4 +158,9 @@ import ICU4STestSupport
         #expect(wrong == [])
         #expect(ran == 13 && waiting == 16)
     }
+}
+
+/// A converter by ICU4C's canonical name: one with no data, or one with a mapping table from the full data.
+func ICUConversionTestsConverter(_ name: String) -> ICUConverter? {
+    ICUConverter.algorithmic(named: name) ?? LoadedData.full.converterTables.converter(named: name)
 }
