@@ -3,7 +3,7 @@ display names of the fields of a date ("day"), from dates/fields of each locale 
 
 A key is 32 bits: field << 16 | width << 8 | item.
 
-    field   1 + its place in FIELDS ("era" is 1, "day" is 9, "sun" is 13)
+    field   1 + its place in FIELDS ("era" is 1, "day" is 7, "sun" is 11)
     width   0 long, 1 short ("day-short"), 2 narrow ("day-narrow")
     item    0           the display name of the field (dn)
             1 to 7      a relative day, week, ...: the type -3 to 3 of CLDR is item 4 + type ("yesterday" is item 3)
