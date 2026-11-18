@@ -265,3 +265,54 @@ import ICU4STestSupport
     }
 }
 
+/// The dates of ICU4C's TestCalendarExtremeLimit (callimts.cpp): from 1e16 to 1e17 and from -1e14 to -1e15
+/// milliseconds, each 1.1 times the last, and ±4,503,599,627,370,495. ICU4C's test formats and parses them back; the
+/// texts of ICU4C 80 are in Tests/Golden/extreme-dates-icu4c.txt (en, de, ja; written by its pattern oracle,
+/// Verification/oracle/icu_pattern.cpp, with the seconds that the file gives).
+@Suite struct ICU4CCalendarLimitTests {
+    @Test func TestCalendarExtremeLimit() throws {
+        let gmt = try #require(full.timeZones.zone(identifier: "GMT"))
+        // Each line: the locale, the seconds given to ICU4C, its text.
+        let lines = golden("extreme-dates-icu4c.txt").map { $0.split(separator: "\t", maxSplits: 2).map(String.init) }
+        #expect(lines.count == 156)
+        for line in lines {
+            let formatter = try ICU4CSetup.formatter("HH:mm:ss.SSS Z, EEEE, MMMM d, yyyy G", line[0])
+            #expect(formatter.format(secondsSince1970: Double(line[1])!, in: gmt) == line[2], "\(line[0]) \(line[1])")
+        }
+    }
+}
+
+/// ICU4C's calendar regression tests (calregts.cpp) that read fields; the others set fields, add or roll.
+@Suite struct ICU4CCalendarRegressionTests {
+    func gregorian(_ seconds: Double) throws -> ICUDateFields {
+        let calendar = try #require(allCalendars.first { String(cString: $0.identifier) == "gregorian" })
+        return try #require(calendar.fields(secondsSince1970: seconds, offset: 0))
+    }
+
+    /// 13 November 1997 is a Thursday.
+    @Test func test4095407() throws {
+        #expect(try gregorian(Double(GregorianCalendar.daysFromCivil(1997, 11, 13) * 86_400)).weekday + 1 == 5)
+    }
+
+    /// In UTC, the time of day is the same each day for 30 days.
+    @Test func test4083167() throws {
+        let first = 1_700_000_123.456
+        let start = try gregorian(first)
+        for day in 0..<30 {
+            let f = try gregorian(first + Double(day * 86_400))
+            #expect(f.hour == start.hour && f.minute == start.minute && f.second == start.second && f.millisecond == start.millisecond, "\(day)")
+        }
+    }
+
+    /// Times just before 1970 (-1, 0, -1e-8, -1e-9, -1e-15 milliseconds) give fields in their ranges.
+    @Test func TestUTCWrongAMPM22023() throws {
+        for milliseconds in [-1, 0, -1e-8, -1e-9, -1e-15] {
+            let f = try gregorian(milliseconds / 1000)
+            #expect((0...23).contains(f.hour) && (0...59).contains(f.minute) && (0...59).contains(f.second) && (0...999).contains(f.millisecond)
+                    && (1...31).contains(f.day) && f.offset == 0, "\(milliseconds)")
+            let text = try ICU4CSetup.formatter("a|h|w|W|F|Y", "en").format(secondsSince1970: milliseconds / 1000, in: try #require(full.timeZones.zone(identifier: "UTC")))
+            #expect(text.hasPrefix("AM|") || text.hasPrefix("PM|"), "\(milliseconds): \(text)")
+        }
+    }
+}
+
