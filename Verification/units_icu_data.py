@@ -108,8 +108,8 @@ def main():
     by_locale, by_form, examples = collections.Counter(), collections.Counter(), []
     for locale in sorted(parents):
         # Not in the unit files of ICU4C: the names of the units, the simple units, the old names, the rules for compound units,
-        # the list patterns, the regions.
-        a = {key: value for key, value in resolved(ours, locale, ours_cache).items() if key & 63 not in (IDENTIFIER, 11, 12) and key >> 16 not in (5, 6, 7)}
+        # the list patterns, the regions; and the patterns of a duration in numbers (Verification/duration_patterns_icu_data.py).
+        a = {key: value for key, value in resolved(ours, locale, ours_cache).items() if key & 63 not in (IDENTIFIER, 11, 12) and key >> 16 not in (5, 6, 7, 40)}
         b = resolved(theirs, locale, theirs_cache)
         for key in set(a) | set(b):
             compared += 1

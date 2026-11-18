@@ -20,6 +20,8 @@ A key is 32 bits: unit (16 bits), width (2 bits), case (5 bits), gender (3 bits)
                 7 the region of a locale with no region in its identifier ("US" for "en"), from the likely subtags
                   of CLDR: width 0, form 0. The unit that a number is written in for a usage is by region.
                 8 and up: a prefix ("kilo{0}"), form 0: 8 + its place in PREFIXES
+                40 the patterns of a duration in numbers (CLDR's durationUnit, for MeasureFormat's numeric width),
+                  width 0: form 0 hours and minutes ("h:mm"), 1 minutes and seconds ("m:ss"), 2 all 3 ("h:mm:ss")
                 64 and up: a unit: see unit_number() of tables.py. The number is made from the letters of the
                   unit ("meter", "kilometer-per-hour"), without its category ("length-").
     width       0 long ("5 meters"), 1 short ("5 m"), 2 narrow ("5m")
@@ -57,6 +59,9 @@ PLURALS = {"zero": 0, "one": 1, "two": 2, "few": 3, "many": 4, "other": 5}
 NAME, PER, GENDER, IDENTIFIER, SAME_AS, SIMPLE, OLD_NAME = 6, 7, 8, 9, 10, 11, 12
 DERIVATIONS = 5
 LISTS = 6
+# The patterns of a duration in numbers, by their type in CLDR.
+DURATION = 40
+DURATIONS = ["hm", "ms", "hms"]
 REGION = 7
 LIST_TYPES = {"unit": 0, "unit-short": 1, "unit-narrow": 2, None: 3}
 LIST_PARTS = {"2": 0, "start": 1, "middle": 2, "end": 3}
@@ -153,6 +158,10 @@ class Units:
             for part in pattern.findall("listPatternPart"):
                 if part.get("type") in LIST_PARTS and cldr.usable(part, self.skipped):
                     entries[key(LISTS, LIST_TYPES[pattern.get("type")], LIST_PARTS[part.get("type")])] = part.text or ""
+        for element in root.findall("./units/durationUnit"):
+            pattern = element.find("durationUnitPattern")
+            if element.get("type") in DURATIONS and pattern is not None:
+                put(key(DURATION, 0, DURATIONS.index(element.get("type"))), pattern)
         for length in root.findall("./units/unitLength"):
             width = WIDTHS[length.get("type")]
             alias = length.find("alias")

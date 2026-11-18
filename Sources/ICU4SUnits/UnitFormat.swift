@@ -200,6 +200,64 @@ extension ICUUnitFormat {
         return MixedUnitPatterns.joined(texts, list: list)
     }
 
+    /// Several measures with MeasureFormat's numeric width (UMEASFMT_WIDTH_NUMERIC of ICU4C): hours, minutes and seconds
+    /// (in this order, none negative, at least 2 of them) with the locale's pattern of a duration ("3:05:47", "4:20");
+    /// any other measures as `format(measures:)` in the narrow width. The hours and the minutes before the last of them
+    /// are whole numbers, rounded toward zero; `options` give the format of the numbers. nil when the data has a unit,
+    /// the list patterns or the pattern of the duration not.
+    public func formatNumeric(measures: [(value: Double, unitIdentifier: String)], _ options: ICUNumberOptions = ICUNumberOptions(),
+                              inLocaleIdentifier identifier: String) -> String? {
+        var narrow = options
+        narrow.currencyWidth = .narrow
+        // toHMS of ICU4C: the place of each measure, in the order hour, minute, second.
+        var values = [0.0, 0.0, 0.0], bits = 0
+        for measure in measures {
+            let unit = measure.unitIdentifier.hasPrefix("duration-") ? String(measure.unitIdentifier.dropFirst(9)) : measure.unitIdentifier
+            guard let place = ["hour", "minute", "second"].firstIndex(of: unit), bits < 1 << place, measure.value >= 0 else { bits = 0; break }
+            values[place] = measure.value
+            bits |= 1 << place
+        }
+        guard measures.count > 1, [3, 5, 6, 7].contains(bits) else { return format(measures: measures, narrow, inLocaleIdentifier: identifier) }
+        // The pattern: hours and minutes, minutes and seconds, or all 3 (also for hours and seconds, with 0 minutes).
+        let form = bits == 3 ? 0 : bits == 6 ? 1 : 2
+        let data = UnitData(table: TableReader(table: self.units, locales: self.locales, kind: 10, name: "units"), locale: identifier)
+        guard let stored = data.text(UnitData.key(40, 0, form)) else { return nil }
+        let pattern = Array(stored.replacingOccurrences(of: "h", with: "H").utf16)
+        if bits != 6 { values[0] = values[0].rounded(.towardZero) }
+        if bits & 4 != 0, bits != 6 { values[1] = values[1].rounded(.towardZero) }
+        if bits == 6 { values[1] = values[1].rounded(.towardZero) }
+        var base = options
+        base.groupingAsDecimalFormat = true
+        var padded = base
+        padded.minIntegerDigits = 2
+        padded.maxIntegerDigits = nil
+        let plain = resolve(nil, base, identifier), twoDigits = resolve(nil, padded, identifier)
+        var out: [UInt16] = [], quoted = false, i = 0
+        while i < pattern.count {
+            let unit = pattern[i]
+            let place = [UInt16(UInt8(ascii: "H")): 0, UInt16(UInt8(ascii: "m")): 1, UInt16(UInt8(ascii: "s")): 2][unit]
+            if let place, !quoted {
+                if i + 1 < pattern.count && pattern[i + 1] == unit {
+                    out += twoDigits.format(values[place]).utf16
+                    i += 1
+                } else {
+                    out += plain.format(values[place]).utf16
+                }
+            } else if unit == UInt16(UInt8(ascii: "'")) {
+                if i + 1 < pattern.count && pattern[i + 1] == unit {
+                    out.append(unit)
+                    i += 1
+                } else {
+                    quoted.toggle()
+                }
+            } else {
+                out.append(unit)
+            }
+            i += 1
+        }
+        return String(decoding: out, as: UTF16.self)
+    }
+
     /// The name of a unit: "meters", "m". nil for a unit that the data does not have.
     public func displayName(ofUnitIdentifier unit: String, width: ICUNumberOptions.CurrencyWidth = .short, inLocaleIdentifier identifier: String) -> String? {
         let data = UnitData(table: TableReader(table: self.units, locales: self.locales, kind: 10, name: "units"), locale: identifier)

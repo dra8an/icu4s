@@ -1,0 +1,71 @@
+fullData	en	wide	1.0 minute,59.9996 second	1 minute, 59.9996 seconds
+fullData	en	wide	19 minute	19 minutes
+fullData	en	wide	1.0 hour,23.5 second	1 hour, 23.5 seconds
+fullData	en	wide	1.0 hour,23.5 minute	1 hour, 23.5 minutes
+fullData	en	wide	1.0 hour,0.0 minute,23.0 second	1 hour, 0 minutes, 23 seconds
+fullData	en	wide	2.0 year,5.0 month,3.0 week,4.0 day	2 years, 5 months, 3 weeks, 4 days
+abbrevData	en	short	1.0 minute,59.9996 second	1 min, 59.9996 sec
+abbrevData	en	short	19 minute	19 min
+abbrevData	en	short	1.0 hour,23.5 second	1 hr, 23.5 sec
+abbrevData	en	short	1.0 hour,23.5 minute	1 hr, 23.5 min
+abbrevData	en	short	1.0 hour,0.0 minute,23.0 second	1 hr, 0 min, 23 sec
+abbrevData	en	short	2.0 year,5.0 month,3.0 week,4.0 day	2 yrs, 5 mths, 3 wks, 4 days
+narrowData	en	narrow	1.0 minute,59.9996 second	1m 59.9996s
+narrowData	en	narrow	19 minute	19m
+narrowData	en	narrow	1.0 hour,23.5 second	1h 23.5s
+narrowData	en	narrow	1.0 hour,23.5 minute	1h 23.5m
+narrowData	en	narrow	1.0 hour,0.0 minute,23.0 second	1h 0m 23s
+narrowData	en	narrow	2.0 year,5.0 month,3.0 week,4.0 day	2y 5m 3w 4d
+numericData	en	numeric	1.0 minute,59.9996 second	1:59.9996
+numericData	en	numeric	19 minute	19m
+numericData	en	numeric	1.0 hour,23.5 second	1:00:23.5
+numericData	en	numeric	1.0 hour,23.5 minute	1:23.5
+numericData	en	numeric	1.0 hour,0.0 minute,23.0 second	1:00:23
+numericData	en	numeric	5.0 hour,17.0 minute	5:17
+numericData	en	numeric	-5.0 hour,17.0 minute	-5h 17m
+numericData	en	numeric	19.0 minute,28.0 second	19:28
+numericData	en	numeric	2.0 year,5.0 month,3.0 week,4.0 day	2y 5m 3w 4d
+numericData	en	numeric	0.0 hour,0.0 minute,9.0 second	0:00:09
+numericData	en	numeric	6.0 hour,56.92 minute	6:56.92
+numericData	en	numeric	6.7 hour,56.92 minute	6:56.92
+numericData	en	numeric	3.0 hour,4.0 second,5.0 minute	3h 4s 5m
+numericData	en	numeric	3.0 hour,5.0 hour	3h 5h
+fullDataDe	de	wide	1.0 minute,59.9996 second	1 Minute, 59,9996 Sekunden
+fullDataDe	de	wide	19 minute	19 Minuten
+fullDataDe	de	wide	1.0 hour,23.5 second	1 Stunde, 23,5 Sekunden
+fullDataDe	de	wide	1.0 hour,23.5 minute	1 Stunde, 23,5 Minuten
+fullDataDe	de	wide	1.0 hour,0.0 minute,23.0 second	1 Stunde, 0 Minuten und 23 Sekunden
+fullDataDe	de	wide	2.0 year,5.0 month,3.0 week,4.0 day	2 Jahre, 5 Monate, 3 Wochen und 4 Tage
+numericDataDe	de	numeric	1.0 minute,59.9996 second	1:59,9996
+numericDataDe	de	numeric	19 minute	19 Min.
+numericDataDe	de	numeric	1.0 hour,23.5 second	1:00:23,5
+numericDataDe	de	numeric	1.0 hour,23.5 minute	1:23,5
+numericDataDe	de	numeric	1.0 hour,0.0 minute,23.0 second	1:00:23
+numericDataDe	de	numeric	5.0 hour,17.0 minute	5:17
+numericDataDe	de	numeric	19.0 minute,28.0 second	19:28
+numericDataDe	de	numeric	2.0 year,5.0 month,3.0 week,4.0 day	2 J, 5 M, 3 W und 4 T
+numericDataDe	de	numeric	0.0 hour,0.0 minute,17.0 second	0:00:17
+numericDataDe	de	numeric	6.0 hour,56.92 minute	6:56,92
+numericDataDe	de	numeric	3.0 hour,5.0 hour	3h, 5h
+numericDataBn	bn	numeric	1.0 minute,59.9996 second	১:৫৯.৯৯৯৬
+numericDataBn	bn	numeric	19 minute	১৯ মিঃ
+numericDataBn	bn	numeric	1.0 hour,23.5 second	১:০০:২৩.৫
+numericDataBn	bn	numeric	1.0 hour,0.0 minute,23.0 second	১:০০:২৩
+numericDataBn	bn	numeric	1.0 hour,23.5 minute	১:২৩.৫
+numericDataBn	bn	numeric	5.0 hour,17.0 minute	৫:১৭
+numericDataBn	bn	numeric	19.0 minute,28.0 second	১৯:২৮
+numericDataBn	bn	numeric	2.0 year,5.0 month,3.0 week,4.0 day	২ বছর, ৫ মাস, ৩ সপ্তাহ, ৪ দিন
+numericDataBn	bn	numeric	0.0 hour,0.0 minute,17.0 second	০:০০:১৭
+numericDataBn	bn	numeric	6.0 hour,56.92 minute	৬:৫৬.৯২
+numericDataBn	bn	numeric	3.0 hour,5.0 hour	৩ ঘঃ, ৫ ঘঃ
+numericDataBnLatn	bn-u-nu-latn	numeric	1.0 minute,59.9996 second	1:59.9996
+numericDataBnLatn	bn-u-nu-latn	numeric	19 minute	19 মিঃ
+numericDataBnLatn	bn-u-nu-latn	numeric	1.0 hour,23.5 second	1:00:23.5
+numericDataBnLatn	bn-u-nu-latn	numeric	1.0 hour,0.0 minute,23.0 second	1:00:23
+numericDataBnLatn	bn-u-nu-latn	numeric	1.0 hour,23.5 minute	1:23.5
+numericDataBnLatn	bn-u-nu-latn	numeric	5.0 hour,17.0 minute	5:17
+numericDataBnLatn	bn-u-nu-latn	numeric	19.0 minute,28.0 second	19:28
+numericDataBnLatn	bn-u-nu-latn	numeric	2.0 year,5.0 month,3.0 week,4.0 day	2 বছর, 5 মাস, 3 সপ্তাহ, 4 দিন
+numericDataBnLatn	bn-u-nu-latn	numeric	0.0 hour,0.0 minute,17.0 second	0:00:17
+numericDataBnLatn	bn-u-nu-latn	numeric	6.0 hour,56.92 minute	6:56.92
+numericDataBnLatn	bn-u-nu-latn	numeric	3.0 hour,5.0 hour	3 ঘঃ, 5 ঘঃ

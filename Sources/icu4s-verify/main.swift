@@ -193,8 +193,11 @@ case "measures":
     let lists: [[(Double, String)]] = [[(2, "mile"), (1, "foot"), (2.3, "inch")], [(4.7, "hour"), (23, "minute"), (16, "second")],
                                        [(-4.7, "hour"), (23, "minute"), (16.25, "second")], [(5, "hour"), (10, "minute")],
                                        [(1, "foot"), (1, "inch")], [(3, "kilogram"), (250.5, "gram")],
-                                       [(1, "year"), (2, "month"), (3, "week"), (4, "day")], [(1234.5, "meter")]]
-    let widths: [(ICUNumberOptions.CurrencyWidth, String)] = [(.fullName, "wide"), (.short, "short"), (.narrow, "narrow")]
+                                       [(1, "year"), (2, "month"), (3, "week"), (4, "day")], [(1234.5, "meter")],
+                                       [(3, "hour"), (5, "minute"), (47.5, "second")], [(2, "minute"), (5.25, "second")],
+                                       [(12345, "hour"), (2, "minute")], [(1, "hour"), (30, "second")], [(4.7, "hour"), (23.4, "minute")],
+                                       [(0, "hour"), (0, "minute"), (7, "second")]]
+    let widths: [(ICUNumberOptions.CurrencyWidth, String)] = [(.fullName, "wide"), (.short, "short"), (.narrow, "narrow"), (.narrow, "numeric")]
     while let locale = readLine() {
         var out = ""
         for (width, name) in widths {
@@ -203,7 +206,9 @@ case "measures":
             for list in lists {
                 // %g of C: no fraction digits for a whole number.
                 let key = list.map { ($0.0 == $0.0.rounded() ? String(Int($0.0)) : String($0.0)) + " " + $0.1 }.joined(separator: ", ")
-                let text = data.unitFormat.format(measures: list.map { (value: $0.0, unitIdentifier: $0.1) }, options, inLocaleIdentifier: locale) ?? "-"
+                let measures = list.map { (value: $0.0, unitIdentifier: $0.1) }
+                let text = (name == "numeric" ? data.unitFormat.formatNumeric(measures: measures, options, inLocaleIdentifier: locale)
+                            : data.unitFormat.format(measures: measures, options, inLocaleIdentifier: locale)) ?? "-"
                 out += "\(locale)\t\(name)\t\(key)\t\(text)\n"
             }
         }

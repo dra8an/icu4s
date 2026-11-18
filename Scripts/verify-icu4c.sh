@@ -386,6 +386,7 @@ oracle icu_units.cpp "$I18N"; oracle icu_numbers.cpp "$I18N"; oracle icu_measure
 # The unit data: the kind units of the pack, value by value, with the unit data files of ICU4C.
 echo "== the patterns and names of units, with the data files of ICU4C =="
 python3 -I -B Verification/units_icu_data.py Data/full.pack $ICU_DATA/unit | cut -c1-400
+python3 -I -B Verification/duration_patterns_icu_data.py Data/full.pack $ICU_DATA/unit
 python3 -I -B Verification/units_conversion_icu_data.py Data/full.pack $ICU_DATA/misc/units.txt | cut -c1-400
 # Numbers with a unit of measure: every unit of CLDR in 3 widths, and the names of the units.
 # ICU4C ships no unit data for sr-Cyrl-ME: it has the texts of Serbian in Latin script (Verification/known-differences.md).
@@ -408,7 +409,7 @@ $VERIFY numbers Verification/unit-skeletons.txt Verification/unit-skeleton-numbe
 icu $W/icu_numbers Verification/unit-skeletons.txt Verification/unit-skeleton-numbers.txt < $W/locales.txt > $W/uskel-icu.txt
 python3 -I -B Verification/compare_lines.py $W/uskel-swift.txt $W/uskel-icu.txt | head -2 | cut -c1-300
 echo
-echo "== several measures in one text (MeasureFormat::formatMeasures): 8 lists, 3 widths =="
+echo "== several measures in one text (MeasureFormat::formatMeasures): 14 lists, 4 widths (with numeric) =="
 $VERIFY measures < $W/locales.txt > $W/measures-swift.txt
 icu $W/icu_measures < $W/locales.txt > $W/measures-icu.txt
 python3 -I -B Verification/compare_lines.py $W/measures-swift.txt $W/measures-icu.txt | cut -c1-300

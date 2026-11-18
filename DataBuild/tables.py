@@ -591,7 +591,8 @@ class Table:
         What belongs to no unit (the patterns that make a compound unit: "per", square, "kilo") stays only when
         a unit that is asked for is not a unit of the table: then it is a compound unit.
         `conversion`: the data set has the kind units/conversion; then the list of the simple units stays, for
-        reading the units of a conversion, and the list patterns of mixed units and the regions of the locales."""
+        reading the units of a conversion, and the list patterns of mixed units and the regions of the locales.
+        The patterns of a duration in numbers (unit 40) stay when an hour, a minute or a second is asked for."""
         known = {unit_number(name.split("-", 1)[1]) for name in self.units()}
         numbers = {unit_number(name) for name in asked} | {unit_number(name.split("-", 1)[1]) for name in asked if "-" in name}
         compounds = [name for name in asked if unit_number(name) not in known and ("-" not in name or unit_number(name.split("-", 1)[1]) not in known)]
@@ -599,10 +600,11 @@ class Table:
         # stays, and the list of the simple units and of the old names, which the library reads a compound unit with.
         simple = [text.split(" ")[2] for key, text in self.entries.get("und", {}).items() if key & 0xFFFF == 1 << 14 | 11]
         numbers |= {unit_number(name) for name in simple if any(name in compound for compound in compounds)}
+        durations = bool(numbers & {unit_number(name) for name in ("hour", "minute", "second")})
         result = Table(self.kind)
         for locale, entries in self.entries.items():
             left = {key: text for key, text in entries.items()
-                    if (compounds and key >> 16 < 64) or (conversion and key >> 16 in (6, 7))
+                    if (compounds and key >> 16 < 64) or (conversion and key >> 16 in (6, 7)) or (durations and key >> 16 == 40)
                     or ((compounds or conversion) and key & 0xFFFF in (1 << 14 | 11, 1 << 14 | 12))
                     or key >> 16 in numbers}
             if left:

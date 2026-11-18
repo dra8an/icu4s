@@ -2,6 +2,7 @@
 the unit data of ICU4C: 533 files. Parts that are not compared: {'durationUnits': 18, 'coordinate': 311, '%%ALIAS': 53, '%%Parent': 164, '___': 32, 'Version': 1}
 compared: 1373295 values (locales: 960). The same: 1373271. Different: 24 {'only ICU4C': 24}
     locales with a difference: 12. sh 2, sh-BA 2, sh-CS 2, sh-YU 2, sr-Latn 2, sr-Latn-BA 2, sr-Latn-CS 2, sr-Latn-ME 2, sr-Latn-RS 2, sr-Latn-XK 2, sr-Latn-YU 2, sr-ME 2
+compared: 2880 patterns (locales: 960). The same: 2880. Different: 0
 the conversion data of ICU4C: compared 1106 values. The same: 1106. Different: 0
 
 == units: 238 units, 3 widths, 14 numbers, and the names ==
@@ -15,3 +16,8 @@ compared: 1612800 (locales: 960). The same: 1611820. Different: 980
 == mixed units and usage: 38 skeletons, 13 numbers ==
 compared: 474240 (locales: 960). The same: 474097. Different: 143
     locales with a difference: 1. sr-Cyrl-ME 143
+
+== several measures in one text (MeasureFormat::formatMeasures): 14 lists, 4 widths (with numeric) ==
+compared: 53760 (locales: 960). The same: 53720. Different: 40
+    locales with a difference: 1. sr-Cyrl-ME 40
+    by style: -4.7 hour, 23 minute, 16.25 second 4, 0 hour, 0 minute, 7 second 3, 1 foot, 1 inch 2, 1 hour, 30 second 3, 1 year, 2 month, 3 week, 4 day 4, 1234.5 meter 1, 12345 hour, 2 minute 3, 2 mile, 1 foot, 2.3 inch 4, 2 minute, 5.25 second 3, 3 hour, 5 minute, 47.5 second 3, 3 kilogram, 250.5 g

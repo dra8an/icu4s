@@ -1,6 +1,6 @@
 // Prints several measures in one text as ICU4C's MeasureFormat::formatMeasures writes them, in the same form as
 // "icu4s-verify measures". Standard input: one locale on each line (BCP 47, root is "und"). For each width (wide,
-// short, narrow) and each list of measures below, a line with tabs: locale, width, the list, the text.
+// short, narrow, numeric) and each list of measures below, a line with tabs: locale, width, the list, the text.
 #include <cstdio>
 #include <cstring>
 #include <string>
@@ -21,17 +21,23 @@ static const Item lists[][4] = {
     {{3, "kilogram"}, {250.5, "gram"}, {0, nullptr}},
     {{1, "year"}, {2, "month"}, {3, "week"}, {4, "day"}},
     {{1234.5, "meter"}, {0, nullptr}},
+    {{3, "hour"}, {5, "minute"}, {47.5, "second"}, {0, nullptr}},
+    {{2, "minute"}, {5.25, "second"}, {0, nullptr}},
+    {{12345, "hour"}, {2, "minute"}, {0, nullptr}},
+    {{1, "hour"}, {30, "second"}, {0, nullptr}},
+    {{4.7, "hour"}, {23.4, "minute"}, {0, nullptr}},
+    {{0, "hour"}, {0, "minute"}, {7, "second"}, {0, nullptr}},
 };
 
 int main() {
     static char locale[256];
-    const UMeasureFormatWidth widths[] = {UMEASFMT_WIDTH_WIDE, UMEASFMT_WIDTH_SHORT, UMEASFMT_WIDTH_NARROW};
-    const char *widthNames[] = {"wide", "short", "narrow"};
+    const UMeasureFormatWidth widths[] = {UMEASFMT_WIDTH_WIDE, UMEASFMT_WIDTH_SHORT, UMEASFMT_WIDTH_NARROW, UMEASFMT_WIDTH_NUMERIC};
+    const char *widthNames[] = {"wide", "short", "narrow", "numeric"};
     while (fgets(locale, sizeof(locale), stdin) != nullptr) {
         locale[strcspn(locale, "\n")] = 0;
         std::string icuLocale = strcmp(locale, "und") == 0 ? "root" : locale;
         for (char &c : icuLocale) { if (c == '-') { c = '_'; } }
-        for (int w = 0; w < 3; w++) {
+        for (int w = 0; w < 4; w++) {
             UErrorCode status = U_ZERO_ERROR;
             MeasureFormat format(Locale(icuLocale.c_str()), widths[w], status);
             if (U_FAILURE(status)) { fprintf(stderr, "%s: %s\n", locale, u_errorName(status)); return 1; }
