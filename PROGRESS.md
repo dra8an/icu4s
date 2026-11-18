@@ -96,7 +96,7 @@ ICU4C: `dtitvinf.cpp` (DateIntervalInfo: the interval patterns of a locale and c
 
 - [x] B10a. Data: a new kind `dates/intervals` (code 18; the manifest format already names it), cut by locale and calendar, made as the kind dates/patterns (the same fallbacks of calendars); compared with ICU4C's `intervalFormats` value by value.
 - [x] B10b. The port: `ICUDateIntervalFormat` (tables dates/names, dates/patterns, numbers, dates/intervals) and its formatter for a skeleton: the best skeleton, the adjusted field widths, the first and second part of a pattern, the fallback with the date-time pattern. Oracle: `udtitvfmt` for skeletons × pairs of dates (each field differing) × 960 identifiers.
-- [ ] B10c. ICU4C's tests: `dtifmtts.cpp`, `cdateintervalformattest.c`.
+- [x] B10c. ICU4C's tests: `dtifmtts.cpp`, `cdateintervalformattest.c`.
 
 ### The state of date formatting (2026-11-17)
 Done: names, styles, patterns, skeletons, 19 calendars, weeks, time zones (rules, all name forms), alias locales; compared with ICU4C for 960 identifiers; ICU4C's own tests where they format (`format.txt`, `dtptngts.cpp` in part, `dtfmttst.cpp` in part, `erarulestest.cpp` in part).
@@ -104,7 +104,7 @@ Done: names, styles, patterns, skeletons, 19 calendars, weeks, time zones (rules
 Open, in the order that I would do them:
 1. (done) The day of the month as "1st" (`ddd`).
 2. Relative dates ("tomorrow", "in 3 days"; `reldatefmttest.cpp`, `TestRelative*`, the relative styles of `format.txt`): needs plural rules.
-3. Date intervals (`dtifmtts.cpp`).
+3. (done, B10) Date intervals (`dtifmtts.cpp`).
 4. The keywords of a locale: `-u-ca-`, `-u-nu-`, `-u-hc-`, `-u-rg-`; the calendar of a locale (`fa` is Persian); the hour cycle of a region that is not a locale of the data.
 5. Capitalization context (`TestContext`).
 6. Calendars as objects: from fields to a point in time, add, roll (`caltest.cpp`, `calregts.cpp`, `incaltst.cpp`, `dadrcal.cpp`): the library has only the way from a point in time to fields.
@@ -248,4 +248,5 @@ ICU4C's tests: `intltest/convtest.cpp` with `testdata/conversion.txt` (data-driv
 - 2026-11-18. B9 done. B9d: `crelativedateformattest.c` (TestRelDateFmt 110 cases, TestCombineDateTime), all 19 cases of `format.txt`'s TestFormatRelative (the golden now keeps the dates from the current time, `icu_resolve.cpp`), `cdattst.c` TestRelativeDateFormat: all pass. Relative dates: 3 comparisons with ICU4C in `Scripts/verify-icu4c.sh dates` (the data, the formatter, the date styles). Next: date intervals (`dtifmtts.cpp`), then the other open items of date formatting.
 - 2026-11-18. B10a done (decision 69): `DataBuild/kind_date_intervals.py`, the kind `dates/intervals` (252,461 bytes; 51 skeletons), a calendar kind in both tools; all 1,395,204 values the same as ICU4C's `intervalFormats` (in `Scripts/verify-icu4c.sh dates`); the value `ICUDateIntervalFormat` in the header (dates/names, dates/patterns, numbers, dates/intervals). Next: B10b, the port of DateIntervalFormat.
 - 2026-11-18. B10b done (decision 70): `Sources/ICU4S/DateInterval.swift`, `ICUDateIntervalFormat.formatter(skeleton:capitalization:calendarIdentifier:among:inLocaleIdentifier:)` and `format(fromSecondsSince1970:toSecondsSince1970:in:)`, a step-by-step port of `dtitvfmt.cpp` and `dtitvinf.cpp` (including the order of ICU4C's hash table, which decides between two skeletons that are equally near). Oracle `icu_date_intervals.cpp` (`udtitvfmt`), mode `intervals`, in `Scripts/verify-icu4c.sh dates`: 52 skeletons × 11 pairs × 960 identifiers in the Gregorian calendar, 548,690 of 549,120 the same, all differences known (`known-differences.md`); 20 skeletons in the Japanese, Hebrew and Chinese calendars: every skeleton with only a date the same, the others differ where the pattern generator does. Found and fixed on the way: the quarter (Q) in the Hebrew calendar is ICU4C's month index / 3 (Adar is Q3, Elul a fifth quarter with no name). Found: B in alias locales (known difference). The script's two `grep -P` lines (BSD grep has no -P) are now awk; one of them had emptied `relative-icu4c.txt` in a run. Golden `date-intervals-icu4c.txt` (en, de, ar, ja), `DateIntervalTests`. Next: B10c, ICU4C's tests.
+- 2026-11-18. B10c done: `dtifmtts.cpp` and `cdateintervalformattest.c` ported (`ICU4CDateIntervalTests`, 19 tests, all pass): 515 table cases taken out by `Verification/dtifmtts_cases.py` (the dates of the tables become points in time through ICU4C itself, `oracle/icu_parse_dates.cpp`, as the test parses them) and 15 tests by hand. Left out, with reasons in `icu4c-tests.md`: the keyword `hc` (12 + 6 cases), the capitalization for a list and alone (6 + 6; CLDR's contextTransforms are not in the data), field positions, the object API. B10 is done.
 

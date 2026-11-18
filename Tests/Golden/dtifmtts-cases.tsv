@@ -1,0 +1,523 @@
+testFormat	root	gregorian	America/Los_Angeles	none	yM	1194718210000	1197310210000	2007-11 – 2007-12
+testFormat	en	gregorian	America/Los_Angeles	none	Hms	1194718210000	1194736210000	10:10:10 – 15:10:10
+testFormat	en	gregorian	America/Los_Angeles	none	hms	1194718210000	1194736210000	10:10:10 AM – 3:10:10 PM
+testFormat	en	gregorian	America/Los_Angeles	none	MMMM	1192036210000	1223658610000	October 2007 – October 2008
+testFormat	en	gregorian	America/Los_Angeles	none	MMM	1192036210000	1223658610000	Oct 2007 – Oct 2008
+testFormat	en	gregorian	America/Los_Angeles	none	dMMMyhm	1194718210000	1195582210000	Nov 10, 2007, 10:10 AM – Nov 20, 2007, 10:10 AM
+testFormat	en	gregorian	America/Los_Angeles	none	dMMMyhm	1194718210000	1194721810000	Nov 10, 2007, 10:10 – 11:10 AM
+testFormat	en	gregorian	America/Los_Angeles	none	hms	1194718210000	1194721810000	10:10:10 AM – 11:10:10 AM
+testFormat	en	gregorian	America/Los_Angeles	none	Hms	1194718210000	1194721810000	10:10:10 – 11:10:10
+testFormat	en	gregorian	America/Los_Angeles	none	Hms	1194754210000	1194757810000	20:10:10 – 21:10:10
+testFormat	en	gregorian	America/Los_Angeles	none	EEEEdMMMMy	1192036210000	1223658610000	Wednesday, October 10, 2007 – Friday, October 10, 2008
+testFormat	en	gregorian	America/Los_Angeles	none	dMMMMy	1192036210000	1223658610000	October 10, 2007 – October 10, 2008
+testFormat	en	gregorian	America/Los_Angeles	none	dMMMM	1192036210000	1223658610000	October 10, 2007 – October 10, 2008
+testFormat	en	gregorian	America/Los_Angeles	none	MMMMy	1192036210000	1223658610000	October 2007 – October 2008
+testFormat	en	gregorian	America/Los_Angeles	none	EEEEdMMMM	1192036210000	1223658610000	Wednesday, October 10, 2007 – Friday, October 10, 2008
+testFormat	en	gregorian	America/Los_Angeles	none	EdMMMy	1192036210000	1223658610000	Wed, Oct 10, 2007 – Fri, Oct 10, 2008
+testFormat	en	gregorian	America/Los_Angeles	none	dMMMy	1192036210000	1223658610000	Oct 10, 2007 – Oct 10, 2008
+testFormat	en	gregorian	America/Los_Angeles	none	dMMM	1192036210000	1223658610000	Oct 10, 2007 – Oct 10, 2008
+testFormat	en	gregorian	America/Los_Angeles	none	MMMy	1192036210000	1223658610000	Oct 2007 – Oct 2008
+testFormat	en	gregorian	America/Los_Angeles	none	EdMMM	1192036210000	1223658610000	Wed, Oct 10, 2007 – Fri, Oct 10, 2008
+testFormat	en	gregorian	America/Los_Angeles	none	EdMy	1192036210000	1223658610000	Wed, 10/10/2007 – Fri, 10/10/2008
+testFormat	en	gregorian	America/Los_Angeles	none	dMy	1192036210000	1223658610000	10/10/2007 – 10/10/2008
+testFormat	en	gregorian	America/Los_Angeles	none	dM	1192036210000	1223658610000	10/10/2007 – 10/10/2008
+testFormat	en	gregorian	America/Los_Angeles	none	My	1192036210000	1223658610000	10/2007 – 10/2008
+testFormat	en	gregorian	America/Los_Angeles	none	EdM	1192036210000	1223658610000	Wed, 10/10/2007 – Fri, 10/10/2008
+testFormat	en	gregorian	America/Los_Angeles	none	d	1192036210000	1223658610000	10/10/2007 – 10/10/2008
+testFormat	en	gregorian	America/Los_Angeles	none	Ed	1192036210000	1223658610000	10 Wed – 10 Fri
+testFormat	en	gregorian	America/Los_Angeles	none	y	1192036210000	1223658610000	2007 – 2008
+testFormat	en	gregorian	America/Los_Angeles	none	M	1192036210000	1223658610000	10/2007 – 10/2008
+testFormat	en	gregorian	America/Los_Angeles	none	hm	1192036210000	1223658610000	10/10/2007, 10:10 AM – 10/10/2008, 10:10 AM
+testFormat	en	gregorian	America/Los_Angeles	none	Hm	1192036210000	1223658610000	10/10/2007, 10:10 – 10/10/2008, 10:10
+testFormat	en	gregorian	America/Los_Angeles	none	Hm	1192072210000	1223694610000	10/10/2007, 20:10 – 10/10/2008, 20:10
+testFormat	en	gregorian	America/Los_Angeles	none	hmv	1192036210000	1223658610000	10/10/2007, 10:10 AM PT – 10/10/2008, 10:10 AM PT
+testFormat	en	gregorian	America/Los_Angeles	none	hmz	1192036210000	1223658610000	10/10/2007, 10:10 AM PDT – 10/10/2008, 10:10 AM PDT
+testFormat	en	gregorian	America/Los_Angeles	none	h	1192036210000	1223658610000	10/10/2007, 10 AM – 10/10/2008, 10 AM
+testFormat	en	gregorian	America/Los_Angeles	none	hv	1192036210000	1223658610000	10/10/2007, 10 AM PT – 10/10/2008, 10 AM PT
+testFormat	en	gregorian	America/Los_Angeles	none	hz	1192036210000	1223658610000	10/10/2007, 10 AM PDT – 10/10/2008, 10 AM PDT
+testFormat	en	gregorian	America/Los_Angeles	none	EEddMMyyyy	1192036210000	1223658610000	Wed, 10/10/2007 – Fri, 10/10/2008
+testFormat	en	gregorian	America/Los_Angeles	none	EddMMy	1192036210000	1223658610000	Wed, 10/10/2007 – Fri, 10/10/2008
+testFormat	en	gregorian	America/Los_Angeles	none	hhmm	1192036210000	1223658610000	10/10/2007, 10:10 AM – 10/10/2008, 10:10 AM
+testFormat	en	gregorian	America/Los_Angeles	none	hhmmzz	1192036210000	1223658610000	10/10/2007, 10:10 AM PDT – 10/10/2008, 10:10 AM PDT
+testFormat	en	gregorian	America/Los_Angeles	none	hms	1192036210000	1223658610000	10/10/2007, 10:10:10 AM – 10/10/2008, 10:10:10 AM
+testFormat	en	gregorian	America/Los_Angeles	none	dMMMMMy	1192036210000	1223658610000	O 10, 2007 – O 10, 2008
+testFormat	en	gregorian	America/Los_Angeles	none	EEEEEdM	1192036210000	1223658610000	W, 10/10/2007 – F, 10/10/2008
+testFormat	en	gregorian	America/Los_Angeles	none	EEEEdMMMMy	1192036210000	1194718210000	Wednesday, October 10 – Saturday, November 10, 2007
+testFormat	en	gregorian	America/Los_Angeles	none	dMMMMy	1192036210000	1194718210000	October 10 – November 10, 2007
+testFormat	en	gregorian	America/Los_Angeles	none	dMMMM	1192036210000	1194718210000	October 10 – November 10
+testFormat	en	gregorian	America/Los_Angeles	none	MMMMy	1192036210000	1194718210000	October – November 2007
+testFormat	en	gregorian	America/Los_Angeles	none	EEEEdMMMM	1192036210000	1194718210000	Wednesday, October 10 – Saturday, November 10
+testFormat	en	gregorian	America/Los_Angeles	none	EdMMMy	1192036210000	1194718210000	Wed, Oct 10 – Sat, Nov 10, 2007
+testFormat	en	gregorian	America/Los_Angeles	none	dMMMy	1192036210000	1194718210000	Oct 10 – Nov 10, 2007
+testFormat	en	gregorian	America/Los_Angeles	none	dMMM	1192036210000	1194718210000	Oct 10 – Nov 10
+testFormat	en	gregorian	America/Los_Angeles	none	MMMy	1192036210000	1194718210000	Oct – Nov 2007
+testFormat	en	gregorian	America/Los_Angeles	none	EdMMM	1192036210000	1194718210000	Wed, Oct 10 – Sat, Nov 10
+testFormat	en	gregorian	America/Los_Angeles	none	EdMy	1192036210000	1194718210000	Wed, 10/10/2007 – Sat, 11/10/2007
+testFormat	en	gregorian	America/Los_Angeles	none	dMy	1192036210000	1194718210000	10/10/2007 – 11/10/2007
+testFormat	en	gregorian	America/Los_Angeles	none	My	1192036210000	1194718210000	10/2007 – 11/2007
+testFormat	en	gregorian	America/Los_Angeles	none	EdM	1192036210000	1194718210000	Wed, 10/10 – Sat, 11/10
+testFormat	en	gregorian	America/Los_Angeles	none	d	1192036210000	1194718210000	10/10 – 11/10
+testFormat	en	gregorian	America/Los_Angeles	none	Ed	1192036210000	1194718210000	10 Wed – 10 Sat
+testFormat	en	gregorian	America/Los_Angeles	none	y	1192036210000	1194718210000	2007
+testFormat	en	gregorian	America/Los_Angeles	none	M	1192036210000	1194718210000	10 – 11
+testFormat	en	gregorian	America/Los_Angeles	none	MMM	1192036210000	1194718210000	Oct – Nov
+testFormat	en	gregorian	America/Los_Angeles	none	MMMM	1192036210000	1194718210000	October – November
+testFormat	en	gregorian	America/Los_Angeles	none	hm	1192036210000	1194718210000	10/10/2007, 10:10 AM – 11/10/2007, 10:10 AM
+testFormat	en	gregorian	America/Los_Angeles	none	Hm	1192036210000	1194718210000	10/10/2007, 10:10 – 11/10/2007, 10:10
+testFormat	en	gregorian	America/Los_Angeles	none	Hm	1192072210000	1194754210000	10/10/2007, 20:10 – 11/10/2007, 20:10
+testFormat	en	gregorian	America/Los_Angeles	none	hmv	1192036210000	1194718210000	10/10/2007, 10:10 AM PT – 11/10/2007, 10:10 AM PT
+testFormat	en	gregorian	America/Los_Angeles	none	hmz	1192036210000	1194718210000	10/10/2007, 10:10 AM PDT – 11/10/2007, 10:10 AM PST
+testFormat	en	gregorian	America/Los_Angeles	none	h	1192036210000	1194718210000	10/10/2007, 10 AM – 11/10/2007, 10 AM
+testFormat	en	gregorian	America/Los_Angeles	none	hv	1192036210000	1194718210000	10/10/2007, 10 AM PT – 11/10/2007, 10 AM PT
+testFormat	en	gregorian	America/Los_Angeles	none	hz	1192036210000	1194718210000	10/10/2007, 10 AM PDT – 11/10/2007, 10 AM PST
+testFormat	en	gregorian	America/Los_Angeles	none	EEddMMyyyy	1192036210000	1194718210000	Wed, 10/10/2007 – Sat, 11/10/2007
+testFormat	en	gregorian	America/Los_Angeles	none	EddMMy	1192036210000	1194718210000	Wed, 10/10/2007 – Sat, 11/10/2007
+testFormat	en	gregorian	America/Los_Angeles	none	hhmmzz	1192036210000	1194718210000	10/10/2007, 10:10 AM PDT – 11/10/2007, 10:10 AM PST
+testFormat	en	gregorian	America/Los_Angeles	none	hms	1192036210000	1194718210000	10/10/2007, 10:10:10 AM – 11/10/2007, 10:10:10 AM
+testFormat	en	gregorian	America/Los_Angeles	none	dMMMMMy	1192036210000	1194718210000	O 10 – N 10, 2007
+testFormat	en	gregorian	America/Los_Angeles	none	EEEEEdM	1192036210000	1194718210000	W, 10/10 – S, 11/10
+testFormat	en	gregorian	America/Los_Angeles	none	EEEEdMMMMy	1194718210000	1195582210000	Saturday, November 10 – Tuesday, November 20, 2007
+testFormat	en	gregorian	America/Los_Angeles	none	dMMMMy	1194718210000	1195582210000	November 10 – 20, 2007
+testFormat	en	gregorian	America/Los_Angeles	none	dMMMM	1194718210000	1195582210000	November 10 – 20
+testFormat	en	gregorian	America/Los_Angeles	none	EEEEdMMMM	1194718210000	1195582210000	Saturday, November 10 – Tuesday, November 20
+testFormat	en	gregorian	America/Los_Angeles	none	EdMMMy	1194718210000	1195582210000	Sat, Nov 10 – Tue, Nov 20, 2007
+testFormat	en	gregorian	America/Los_Angeles	none	dMMMy	1194718210000	1195582210000	Nov 10 – 20, 2007
+testFormat	en	gregorian	America/Los_Angeles	none	dMMM	1194718210000	1195582210000	Nov 10 – 20
+testFormat	en	gregorian	America/Los_Angeles	none	MMMy	1194718210000	1195582210000	Nov 2007
+testFormat	en	gregorian	America/Los_Angeles	none	EdMMM	1194718210000	1195582210000	Sat, Nov 10 – Tue, Nov 20
+testFormat	en	gregorian	America/Los_Angeles	none	EdMy	1194718210000	1195582210000	Sat, 11/10/2007 – Tue, 11/20/2007
+testFormat	en	gregorian	America/Los_Angeles	none	dMy	1194718210000	1195582210000	11/10/2007 – 11/20/2007
+testFormat	en	gregorian	America/Los_Angeles	none	dM	1194718210000	1195582210000	11/10 – 11/20
+testFormat	en	gregorian	America/Los_Angeles	none	My	1194718210000	1195582210000	11/2007
+testFormat	en	gregorian	America/Los_Angeles	none	EdM	1194718210000	1195582210000	Sat, 11/10 – Tue, 11/20
+testFormat	en	gregorian	America/Los_Angeles	none	d	1194718210000	1195582210000	10 – 20
+testFormat	en	gregorian	America/Los_Angeles	none	Ed	1194718210000	1195582210000	10 Sat – 20 Tue
+testFormat	en	gregorian	America/Los_Angeles	none	y	1194718210000	1195582210000	2007
+testFormat	en	gregorian	America/Los_Angeles	none	M	1194718210000	1195582210000	11
+testFormat	en	gregorian	America/Los_Angeles	none	MMM	1194718210000	1195582210000	Nov
+testFormat	en	gregorian	America/Los_Angeles	none	MMMM	1194718210000	1195582210000	November
+testFormat	en	gregorian	America/Los_Angeles	none	hm	1194718210000	1195582210000	11/10/2007, 10:10 AM – 11/20/2007, 10:10 AM
+testFormat	en	gregorian	America/Los_Angeles	none	Hm	1194718210000	1195582210000	11/10/2007, 10:10 – 11/20/2007, 10:10
+testFormat	en	gregorian	America/Los_Angeles	none	Hm	1194754210000	1195618210000	11/10/2007, 20:10 – 11/20/2007, 20:10
+testFormat	en	gregorian	America/Los_Angeles	none	hmv	1194718210000	1195582210000	11/10/2007, 10:10 AM PT – 11/20/2007, 10:10 AM PT
+testFormat	en	gregorian	America/Los_Angeles	none	hmz	1194718210000	1195582210000	11/10/2007, 10:10 AM PST – 11/20/2007, 10:10 AM PST
+testFormat	en	gregorian	America/Los_Angeles	none	h	1194718210000	1195582210000	11/10/2007, 10 AM – 11/20/2007, 10 AM
+testFormat	en	gregorian	America/Los_Angeles	none	hv	1194718210000	1195582210000	11/10/2007, 10 AM PT – 11/20/2007, 10 AM PT
+testFormat	en	gregorian	America/Los_Angeles	none	hz	1194718210000	1195582210000	11/10/2007, 10 AM PST – 11/20/2007, 10 AM PST
+testFormat	en	gregorian	America/Los_Angeles	none	EEddMMyyyy	1194718210000	1195582210000	Sat, 11/10/2007 – Tue, 11/20/2007
+testFormat	en	gregorian	America/Los_Angeles	none	EddMMy	1194718210000	1195582210000	Sat, 11/10/2007 – Tue, 11/20/2007
+testFormat	en	gregorian	America/Los_Angeles	none	hhmm	1194718210000	1195582210000	11/10/2007, 10:10 AM – 11/20/2007, 10:10 AM
+testFormat	en	gregorian	America/Los_Angeles	none	hhmmzz	1194718210000	1195582210000	11/10/2007, 10:10 AM PST – 11/20/2007, 10:10 AM PST
+testFormat	en	gregorian	America/Los_Angeles	none	hms	1194718210000	1195582210000	11/10/2007, 10:10:10 AM – 11/20/2007, 10:10:10 AM
+testFormat	en	gregorian	America/Los_Angeles	none	Hms	1194718210000	1195582210000	11/10/2007, 10:10:10 – 11/20/2007, 10:10:10
+testFormat	en	gregorian	America/Los_Angeles	none	Hms	1194754210000	1195618210000	11/10/2007, 20:10:10 – 11/20/2007, 20:10:10
+testFormat	en	gregorian	America/Los_Angeles	none	dMMMMMy	1194718210000	1195582210000	N 10 – 20, 2007
+testFormat	en	gregorian	America/Los_Angeles	none	EEEEEdM	1194718210000	1195582210000	S, 11/10 – T, 11/20
+testFormat	en	gregorian	America/Los_Angeles	none	EEEEdMMMMy	1168452010000	1168467010000	Wednesday, January 10, 2007
+testFormat	en	gregorian	America/Los_Angeles	none	dMMMMy	1168452010000	1168467010000	January 10, 2007
+testFormat	en	gregorian	America/Los_Angeles	none	dMMMM	1168452010000	1168467010000	January 10
+testFormat	en	gregorian	America/Los_Angeles	none	MMMMy	1168452010000	1168467010000	January 2007
+testFormat	en	gregorian	America/Los_Angeles	none	EEEEdMMMM	1168452010000	1168467010000	Wednesday, January 10
+testFormat	en	gregorian	America/Los_Angeles	none	EdMMMy	1168452010000	1168467010000	Wed, Jan 10, 2007
+testFormat	en	gregorian	America/Los_Angeles	none	dMMMy	1168452010000	1168467010000	Jan 10, 2007
+testFormat	en	gregorian	America/Los_Angeles	none	dMMM	1168452010000	1168467010000	Jan 10
+testFormat	en	gregorian	America/Los_Angeles	none	MMMy	1168452010000	1168467010000	Jan 2007
+testFormat	en	gregorian	America/Los_Angeles	none	EdMMM	1168452010000	1168467010000	Wed, Jan 10
+testFormat	en	gregorian	America/Los_Angeles	none	dMy	1168452010000	1168467010000	1/10/2007
+testFormat	en	gregorian	America/Los_Angeles	none	dM	1168452010000	1168467010000	1/10
+testFormat	en	gregorian	America/Los_Angeles	none	My	1168452010000	1168467010000	1/2007
+testFormat	en	gregorian	America/Los_Angeles	none	EdM	1168452010000	1168467010000	Wed, 1/10
+testFormat	en	gregorian	America/Los_Angeles	none	d	1168452010000	1168467010000	10
+testFormat	en	gregorian	America/Los_Angeles	none	Ed	1168452010000	1168467010000	10 Wed
+testFormat	en	gregorian	America/Los_Angeles	none	y	1168452010000	1168467010000	2007
+testFormat	en	gregorian	America/Los_Angeles	none	M	1168452010000	1168467010000	1
+testFormat	en	gregorian	America/Los_Angeles	none	MMM	1168452010000	1168467010000	Jan
+testFormat	en	gregorian	America/Los_Angeles	none	MMMM	1168452010000	1168467010000	January
+testFormat	en	gregorian	America/Los_Angeles	none	hm	1168452010000	1168467010000	10:00 AM – 2:10 PM
+testFormat	en	gregorian	America/Los_Angeles	none	Hm	1168452010000	1168467010000	10:00 – 14:10
+testFormat	en	gregorian	America/Los_Angeles	none	hmv	1168452010000	1168467010000	10:00 AM – 2:10 PM PT
+testFormat	en	gregorian	America/Los_Angeles	none	hmz	1168452010000	1168467010000	10:00 AM – 2:10 PM PST
+testFormat	en	gregorian	America/Los_Angeles	none	h	1168452010000	1168467010000	10 AM – 2 PM
+testFormat	en	gregorian	America/Los_Angeles	none	H	1168452010000	1168467010000	10 – 14
+testFormat	en	gregorian	America/Los_Angeles	none	hz	1168452010000	1168467010000	10 AM – 2 PM PST
+testFormat	en	gregorian	America/Los_Angeles	none	EEddMMyyyy	1168452010000	1168467010000	Wed, 01/10/2007
+testFormat	en	gregorian	America/Los_Angeles	none	EddMMy	1168452010000	1168467010000	Wed, 01/10/2007
+testFormat	en	gregorian	America/Los_Angeles	none	hhmm	1168452010000	1168467010000	10:00 AM – 2:10 PM
+testFormat	en	gregorian	America/Los_Angeles	none	HHmm	1168452010000	1168467010000	10:00 – 14:10
+testFormat	en	gregorian	America/Los_Angeles	none	hhmmzz	1168452010000	1168467010000	10:00 AM – 2:10 PM PST
+testFormat	en	gregorian	America/Los_Angeles	none	hms	1168452010000	1168467010000	10:00:10 AM – 2:10:10 PM
+testFormat	en	gregorian	America/Los_Angeles	none	Hms	1168452010000	1168467010000	10:00:10 – 14:10:10
+testFormat	en	gregorian	America/Los_Angeles	none	dMMMMMy	1168452010000	1168467010000	J 10, 2007
+testFormat	en	gregorian	America/Los_Angeles	none	EEEEEdM	1168452010000	1168467010000	W, 1/10
+testFormat	en	gregorian	America/Los_Angeles	none	dMMMMy	1168452010000	1168453210000	January 10, 2007
+testFormat	en	gregorian	America/Los_Angeles	none	dMMMM	1168452010000	1168453210000	January 10
+testFormat	en	gregorian	America/Los_Angeles	none	MMMMy	1168452010000	1168453210000	January 2007
+testFormat	en	gregorian	America/Los_Angeles	none	EEEEdMMMM	1168452010000	1168453210000	Wednesday, January 10
+testFormat	en	gregorian	America/Los_Angeles	none	EdMMMy	1168452010000	1168453210000	Wed, Jan 10, 2007
+testFormat	en	gregorian	America/Los_Angeles	none	dMMMy	1168452010000	1168453210000	Jan 10, 2007
+testFormat	en	gregorian	America/Los_Angeles	none	dMMM	1168452010000	1168453210000	Jan 10
+testFormat	en	gregorian	America/Los_Angeles	none	EdMMM	1168452010000	1168453210000	Wed, Jan 10
+testFormat	en	gregorian	America/Los_Angeles	none	EdMy	1168452010000	1168453210000	Wed, 1/10/2007
+testFormat	en	gregorian	America/Los_Angeles	none	dMy	1168452010000	1168453210000	1/10/2007
+testFormat	en	gregorian	America/Los_Angeles	none	My	1168452010000	1168453210000	1/2007
+testFormat	en	gregorian	America/Los_Angeles	none	EdM	1168452010000	1168453210000	Wed, 1/10
+testFormat	en	gregorian	America/Los_Angeles	none	d	1168452010000	1168453210000	10
+testFormat	en	gregorian	America/Los_Angeles	none	y	1168452010000	1168453210000	2007
+testFormat	en	gregorian	America/Los_Angeles	none	M	1168452010000	1168453210000	1
+testFormat	en	gregorian	America/Los_Angeles	none	hm	1168452010000	1168453210000	10:00 – 10:20 AM
+testFormat	en	gregorian	America/Los_Angeles	none	Hm	1168452010000	1168453210000	10:00 – 10:20
+testFormat	en	gregorian	America/Los_Angeles	none	hmz	1168452010000	1168453210000	10:00 – 10:20 AM PST
+testFormat	en	gregorian	America/Los_Angeles	none	hv	1168452010000	1168453210000	10 AM PT
+testFormat	en	gregorian	America/Los_Angeles	none	EddMMy	1168452010000	1168453210000	Wed, 01/10/2007
+testFormat	en	gregorian	America/Los_Angeles	none	hhmm	1168452010000	1168453210000	10:00 – 10:20 AM
+testFormat	en	gregorian	America/Los_Angeles	none	HHmm	1168452010000	1168453210000	10:00 – 10:20
+testFormat	en	gregorian	America/Los_Angeles	none	hhmmzz	1168452010000	1168453210000	10:00 – 10:20 AM PST
+testFormat	en	gregorian	America/Los_Angeles	none	dMMMMMy	1168452010000	1168453210000	J 10, 2007
+testFormat	en	gregorian	America/Los_Angeles	none	EEEEdMMMMy	1168452610000	1168452620000	Wednesday, January 10, 2007
+testFormat	en	gregorian	America/Los_Angeles	none	dMMMMy	1168452610000	1168452620000	January 10, 2007
+testFormat	en	gregorian	America/Los_Angeles	none	MMMMy	1168452610000	1168452620000	January 2007
+testFormat	en	gregorian	America/Los_Angeles	none	EEEEdMMMM	1168452610000	1168452620000	Wednesday, January 10
+testFormat	en	gregorian	America/Los_Angeles	none	dMMMy	1168452610000	1168452620000	Jan 10, 2007
+testFormat	en	gregorian	America/Los_Angeles	none	dMMM	1168452610000	1168452620000	Jan 10
+testFormat	en	gregorian	America/Los_Angeles	none	EdMMM	1168452610000	1168452620000	Wed, Jan 10
+testFormat	en	gregorian	America/Los_Angeles	none	EdMy	1168452610000	1168452620000	Wed, 1/10/2007
+testFormat	en	gregorian	America/Los_Angeles	none	dMy	1168452610000	1168452620000	1/10/2007
+testFormat	en	gregorian	America/Los_Angeles	none	My	1168452610000	1168452620000	1/2007
+testFormat	en	gregorian	America/Los_Angeles	none	EdM	1168452610000	1168452620000	Wed, 1/10
+testFormat	en	gregorian	America/Los_Angeles	none	d	1168452610000	1168452620000	10
+testFormat	en	gregorian	America/Los_Angeles	none	y	1168452610000	1168452620000	2007
+testFormat	en	gregorian	America/Los_Angeles	none	M	1168452610000	1168452620000	1
+testFormat	en	gregorian	America/Los_Angeles	none	MMMM	1168452610000	1168452620000	January
+testFormat	en	gregorian	America/Los_Angeles	none	hm	1168452610000	1168452620000	10:10 AM
+testFormat	en	gregorian	America/Los_Angeles	none	Hm	1168452610000	1168452620000	10:10
+testFormat	en	gregorian	America/Los_Angeles	none	hmz	1168452610000	1168452620000	10:10 AM PST
+testFormat	en	gregorian	America/Los_Angeles	none	h	1168452610000	1168452620000	10 AM
+testFormat	en	gregorian	America/Los_Angeles	none	hv	1168452610000	1168452620000	10 AM PT
+testFormat	en	gregorian	America/Los_Angeles	none	EEddMMyyyy	1168452610000	1168452620000	Wed, 01/10/2007
+testFormat	en	gregorian	America/Los_Angeles	none	hhmm	1168452610000	1168452620000	10:10 AM
+testFormat	en	gregorian	America/Los_Angeles	none	HHmm	1168452610000	1168452620000	10:10
+testFormat	en	gregorian	America/Los_Angeles	none	hhmmzz	1168452610000	1168452620000	10:10 AM PST
+testFormat	en	gregorian	America/Los_Angeles	none	dMMMMMy	1168452610000	1168452620000	J 10, 2007
+testFormat	en	gregorian	America/Los_Angeles	none	EEEEEdM	1168452610000	1168452620000	W, 1/10
+testFormat	zh	gregorian	America/Los_Angeles	none	EEEEdMMMMy	1192036210000	1223658610000	2007年10月10日星期三至2008年10月10日星期五
+testFormat	zh	gregorian	America/Los_Angeles	none	dMMMMy	1192036210000	1194718210000	2007年十月10日 – 十一月10日
+testFormat	zh	gregorian	America/Los_Angeles	none	MMMMy	1192036210000	1194718210000	2007年10月 – 11月
+testFormat	zh	gregorian	America/Los_Angeles	none	hmv	1192036210000	1194718210000	2007/10/10 洛杉矶时间上午10:10 – 2007/11/10 洛杉矶时间上午10:10
+testFormat	zh	gregorian	America/Los_Angeles	none	EEEEdMMMMy	1194718210000	1195582210000	2007年十一月10日星期六 – 十一月20日星期二
+testFormat	zh	gregorian	America/Los_Angeles	none	dMMMM	1194718210000	1195582210000	11月10–20日
+testFormat	zh	gregorian	America/Los_Angeles	none	MMMMy	1194718210000	1195582210000	2007年11月
+testFormat	zh	gregorian	America/Los_Angeles	none	EEEEdMMMM	1194718210000	1195582210000	11月10日星期六至20日星期二
+testFormat	zh	gregorian	America/Los_Angeles	none	EdMy	1194718210000	1195582210000	2007/11/10周六至2007/11/20周二
+testFormat	zh	gregorian	America/Los_Angeles	none	dM	1194718210000	1195582210000	11/10 – 11/20
+testFormat	zh	gregorian	America/Los_Angeles	none	My	1194718210000	1195582210000	2007/11
+testFormat	zh	gregorian	America/Los_Angeles	none	EdM	1194718210000	1195582210000	11/10周六至11/20周二
+testFormat	zh	gregorian	America/Los_Angeles	none	y	1194718210000	1195582210000	2007年
+testFormat	zh	gregorian	America/Los_Angeles	none	M	1194718210000	1195582210000	11月
+testFormat	zh	gregorian	America/Los_Angeles	none	MMM	1194718210000	1195582210000	11月
+testFormat	zh	gregorian	America/Los_Angeles	none	hmz	1194718210000	1195582210000	2007/11/10 GMT-8上午10:10 – 2007/11/20 GMT-8上午10:10
+testFormat	zh	gregorian	America/Los_Angeles	none	h	1194718210000	1195582210000	2007/11/10 上午10时 – 2007/11/20 上午10时
+testFormat	zh	gregorian	America/Los_Angeles	none	EEEEdMMMMy	1168452010000	1168467010000	2007年1月10日星期三
+testFormat	zh	gregorian	America/Los_Angeles	none	hm	1168452010000	1168467010000	上午10:00至下午2:10
+testFormat	zh	gregorian	America/Los_Angeles	none	hmz	1168452010000	1168467010000	GMT-8上午10:00至下午2:10
+testFormat	zh	gregorian	America/Los_Angeles	none	h	1168452010000	1168467010000	上午10时至下午2时
+testFormat	zh	gregorian	America/Los_Angeles	none	hv	1168452010000	1168467010000	洛杉矶时间上午10时至下午2时
+testFormat	zh	gregorian	America/Los_Angeles	none	hm	1168452010000	1168453210000	上午10:00至10:20
+testFormat	zh	gregorian	America/Los_Angeles	none	hmv	1168452010000	1168453210000	洛杉矶时间上午10:00至10:20
+testFormat	zh	gregorian	America/Los_Angeles	none	hz	1168452010000	1168453210000	GMT-8上午10时
+testFormat	zh	gregorian	America/Los_Angeles	none	hm	1168452610000	1168452620000	上午10:10
+testFormat	zh	gregorian	America/Los_Angeles	none	h	1168452610000	1168452620000	上午10时
+testFormat	de	gregorian	America/Los_Angeles	none	EEEEdMMMy	1192036210000	1223658610000	Mittwoch, 10. Okt. 2007 – Freitag, 10. Okt. 2008
+testFormat	de	gregorian	America/Los_Angeles	none	dMMM	1192036210000	1223658610000	10. Okt. 2007 – 10. Okt. 2008
+testFormat	de	gregorian	America/Los_Angeles	none	MMMy	1192036210000	1223658610000	Okt. 2007 – Okt. 2008
+testFormat	de	gregorian	America/Los_Angeles	none	EdMy	1192036210000	1223658610000	Mi., 10.10.2007 – Fr., 10.10.2008
+testFormat	de	gregorian	America/Los_Angeles	none	dMy	1192036210000	1223658610000	10.10.2007 – 10.10.2008
+testFormat	de	gregorian	America/Los_Angeles	none	My	1192036210000	1223658610000	10/2007 – 10/2008
+testFormat	de	gregorian	America/Los_Angeles	none	EdM	1192036210000	1223658610000	Mi., 10.10.2007 – Fr., 10.10.2008
+testFormat	de	gregorian	America/Los_Angeles	none	y	1192036210000	1223658610000	2007–2008
+testFormat	de	gregorian	America/Los_Angeles	none	M	1192036210000	1223658610000	10/2007 – 10/2008
+testFormat	de	gregorian	America/Los_Angeles	none	hm	1192036210000	1223658610000	10.10.2007, 10:10 AM – 10.10.2008, 10:10 AM
+testFormat	de	gregorian	America/Los_Angeles	none	Hm	1192036210000	1223658610000	10.10.2007, 10:10 – 10.10.2008, 10:10
+testFormat	de	gregorian	America/Los_Angeles	none	EEEEdMMMy	1192036210000	1194718210000	Mittwoch, 10. Okt. – Samstag, 10. Nov. 2007
+testFormat	de	gregorian	America/Los_Angeles	none	dMMM	1192036210000	1194718210000	10. Okt. – 10. Nov.
+testFormat	de	gregorian	America/Los_Angeles	none	MMMy	1192036210000	1194718210000	Okt.–Nov. 2007
+testFormat	de	gregorian	America/Los_Angeles	none	EEEEdMMM	1192036210000	1194718210000	Mittwoch, 10. Okt. – Samstag, 10. Nov.
+testFormat	de	gregorian	America/Los_Angeles	none	dM	1192036210000	1194718210000	10.10. – 10.11.
+testFormat	de	gregorian	America/Los_Angeles	none	My	1192036210000	1194718210000	10/2007 – 11/2007
+testFormat	de	gregorian	America/Los_Angeles	none	d	1192036210000	1194718210000	10.10. – 10.11.
+testFormat	de	gregorian	America/Los_Angeles	none	y	1192036210000	1194718210000	2007
+testFormat	de	gregorian	America/Los_Angeles	none	MMM	1192036210000	1194718210000	Okt.–Nov.
+testFormat	de	gregorian	America/Los_Angeles	none	hms	1192036210000	1194718210000	10.10.2007, 10:10:10 AM – 10.11.2007, 10:10:10 AM
+testFormat	de	gregorian	America/Los_Angeles	none	Hms	1192036210000	1194718210000	10.10.2007, 10:10:10 – 10.11.2007, 10:10:10
+testFormat	de	gregorian	America/Los_Angeles	none	EEEEdMMMy	1194718210000	1195582210000	Samstag, 10. – Dienstag, 20. Nov. 2007
+testFormat	de	gregorian	America/Los_Angeles	none	dMMMy	1194718210000	1195582210000	10.–20. Nov. 2007
+testFormat	de	gregorian	America/Los_Angeles	none	MMMy	1194718210000	1195582210000	Nov. 2007
+testFormat	de	gregorian	America/Los_Angeles	none	EEEEdMMM	1194718210000	1195582210000	Samstag, 10. – Dienstag, 20. Nov.
+testFormat	de	gregorian	America/Los_Angeles	none	EdMy	1194718210000	1195582210000	Sa., 10. – Di., 20.11.2007
+testFormat	de	gregorian	America/Los_Angeles	none	dM	1194718210000	1195582210000	10.–20.11.
+testFormat	de	gregorian	America/Los_Angeles	none	My	1194718210000	1195582210000	11/2007
+testFormat	de	gregorian	America/Los_Angeles	none	d	1194718210000	1195582210000	10.–20.
+testFormat	de	gregorian	America/Los_Angeles	none	y	1194718210000	1195582210000	2007
+testFormat	de	gregorian	America/Los_Angeles	none	hmv	1194718210000	1195582210000	10.11.2007, 10:10 AM Los Angeles (Ortszeit) – 20.11.2007, 10:10 AM Los Angeles (Ortszeit)
+testFormat	de	gregorian	America/Los_Angeles	none	EEEEdMMMy	1168452010000	1168467010000	Mittwoch, 10. Jan. 2007
+testFormat	de	gregorian	America/Los_Angeles	none	dMMM	1168452010000	1168467010000	10. Jan.
+testFormat	de	gregorian	America/Los_Angeles	none	MMMy	1168452010000	1168467010000	Jan. 2007
+testFormat	de	gregorian	America/Los_Angeles	none	EEEEdMMM	1168452010000	1168467010000	Mittwoch, 10. Jan.
+testFormat	de	gregorian	America/Los_Angeles	none	h	1168452010000	1168467010000	10 AM – 2 PM
+testFormat	de	gregorian	America/Los_Angeles	none	H	1168452010000	1168467010000	10–14 Uhr
+testFormat	de	gregorian	America/Los_Angeles	none	EEEEdMMM	1168452010000	1168453210000	Mittwoch, 10. Jan.
+testFormat	de	gregorian	America/Los_Angeles	none	hmv	1168452010000	1168453210000	10:00–10:20 AM Los Angeles (Ortszeit)
+testFormat	de	gregorian	America/Los_Angeles	none	hmz	1168452010000	1168453210000	10:00–10:20 AM GMT-8
+testFormat	de	gregorian	America/Los_Angeles	none	h	1168452010000	1168453210000	10 AM
+testFormat	de	gregorian	America/Los_Angeles	none	H	1168452010000	1168453210000	10 Uhr
+testFormat	de	gregorian	America/Los_Angeles	none	hz	1168452010000	1168453210000	10 AM GMT-8
+testFormat	de	gregorian	America/Los_Angeles	none	EEEEdMMMy	1168452610000	1168452620000	Mittwoch, 10. Jan. 2007
+testFormat	de	gregorian	America/Los_Angeles	none	hmv	1168452610000	1168452620000	10:10 AM Los Angeles (Ortszeit)
+testFormat	de	gregorian	America/Los_Angeles	none	hmz	1168452610000	1168452620000	10:10 AM GMT-8
+testFormat	de	gregorian	America/Los_Angeles	none	hv	1168452610000	1168452620000	10 AM Los Angeles (Ortszeit)
+testFormat	de	gregorian	America/Los_Angeles	none	hz	1168452610000	1168452620000	10 AM GMT-8
+testFormat	th	buddhist	America/Los_Angeles	none	EEEEdMMMy	1192036210000	1223658610000	วันพุธที่ 10 ต.ค. 2550 – วันศุกร์ที่ 10 ต.ค. 2551
+testFormat	th	buddhist	America/Los_Angeles	none	dMMM	1192036210000	1223658610000	10 ต.ค. 2550 – 10 ต.ค. 2551
+testFormat	th	buddhist	America/Los_Angeles	none	MMMy	1192036210000	1223658610000	ต.ค. 2550 – ต.ค. 2551
+testFormat	th	buddhist	America/Los_Angeles	none	EdMy	1192036210000	1223658610000	พุธ 10/10/2550 – ศุกร์ 10/10/2551
+testFormat	th	buddhist	America/Los_Angeles	none	dMy	1192036210000	1223658610000	10/10/2550 – 10/10/2551
+testFormat	th	buddhist	America/Los_Angeles	none	My	1192036210000	1223658610000	10/2550 – 10/2551
+testFormat	th	buddhist	America/Los_Angeles	none	EdM	1192036210000	1223658610000	พุธ 10/10/2550 – ศุกร์ 10/10/2551
+testFormat	th	buddhist	America/Los_Angeles	none	y	1192036210000	1223658610000	2550–2551
+testFormat	th	buddhist	America/Los_Angeles	none	M	1192036210000	1223658610000	10/2550 – 10/2551
+testFormat	th	buddhist	America/Los_Angeles	none	EEEEdMMMy	1192036210000	1194718210000	วันพุธที่ 10 ต.ค. – วันเสาร์ที่ 10 พ.ย. 2550
+testFormat	th	buddhist	America/Los_Angeles	none	dMMM	1192036210000	1194718210000	10 ต.ค. – 10 พ.ย.
+testFormat	th	buddhist	America/Los_Angeles	none	MMMy	1192036210000	1194718210000	ต.ค.–พ.ย. 2550
+testFormat	th	buddhist	America/Los_Angeles	none	dM	1192036210000	1194718210000	10/10 – 10/11
+testFormat	th	buddhist	America/Los_Angeles	none	My	1192036210000	1194718210000	10/2550 – 11/2550
+testFormat	th	buddhist	America/Los_Angeles	none	d	1192036210000	1194718210000	10/10 – 10/11
+testFormat	th	buddhist	America/Los_Angeles	none	y	1192036210000	1194718210000	พ.ศ. 2550
+testFormat	th	buddhist	America/Los_Angeles	none	MMM	1192036210000	1194718210000	ต.ค.–พ.ย.
+testFormat	en-u-ca-japanese	japanese	America/Los_Angeles	none	GyMMMd	1552665600000	1555344000000	Mar 15 – Apr 15, 31 Heisei
+testFormat	en-u-ca-japanese	japanese	America/Los_Angeles	none	GGGGGyMd	1552665600000	1555344000000	3/15/31 – 4/15/31 H
+testFormat	en-u-ca-japanese	japanese	America/Los_Angeles	none	GyMMMd	600022800000	600886800000	Jan 5, 64 Shōwa – Jan 15, 1 Heisei
+testFormat	en-u-ca-japanese	japanese	America/Los_Angeles	none	GGGGGyMd	600022800000	600886800000	1/5/64 S – 1/15/1 H
+testFormat	en-u-ca-japanese	japanese	America/Los_Angeles	none	GyMMMd	1555344000000	1557936000000	Apr 15, 31 Heisei – May 15, 1 Reiwa
+testFormat	en-u-ca-japanese	japanese	America/Los_Angeles	none	GGGGGyMd	1555344000000	1557936000000	4/15/31 H – 5/15/1 R
+testFormat	ja-u-ca-japanese	japanese	America/Los_Angeles	none	GyMMMd	1552665600000	1555344000000	平成31年3月15日～4月15日
+testFormat	ja-u-ca-japanese	japanese	America/Los_Angeles	none	GGGGGyMd	1552665600000	1555344000000	H31/03/15～31/04/15
+testFormat	ja-u-ca-japanese	japanese	America/Los_Angeles	none	GyMMMd	600022800000	600886800000	昭和64年1月5日～平成元年1月15日
+testFormat	ja-u-ca-japanese	japanese	America/Los_Angeles	none	GGGGGyMd	600022800000	600886800000	S64/01/05～H1/01/15
+testFormat	ja-u-ca-japanese	japanese	America/Los_Angeles	none	GGGGGyMd	1555344000000	1557936000000	H31/04/15～R1/05/15
+testHourMetacharacters	en	gregorian	America/Los_Angeles	none	hh	1285570800000	1285574400000	12 – 1 AM
+testHourMetacharacters	de	gregorian	America/Los_Angeles	none	HH	1285570800000	1285574400000	00–01 Uhr
+testHourMetacharacters	en	gregorian	America/Los_Angeles	none	KK	1285570800000	1285574400000	12 – 1 AM
+testHourMetacharacters	de	gregorian	America/Los_Angeles	none	kk	1285570800000	1285574400000	00–01 Uhr
+testHourMetacharacters	en-u-hc-h11	gregorian	America/Los_Angeles	none	hh	1285570800000	1285574400000	0 – 1 AM
+testHourMetacharacters	en-u-hc-h11	gregorian	America/Los_Angeles	none	KK	1285570800000	1285574400000	0 – 1 AM
+testHourMetacharacters	de-u-hc-h24	gregorian	America/Los_Angeles	none	HH	1285570800000	1285574400000	24–01 Uhr
+testHourMetacharacters	de-u-hc-h24	gregorian	America/Los_Angeles	none	kk	1285570800000	1285574400000	24–01 Uhr
+testHourMetacharacters	en	gregorian	America/Los_Angeles	none	HH	1285570800000	1285574400000	00 – 01
+testHourMetacharacters	en	gregorian	America/Los_Angeles	none	kk	1285570800000	1285574400000	00 – 01
+testHourMetacharacters	en-u-hc-h11	gregorian	America/Los_Angeles	none	HH	1285570800000	1285574400000	00 – 01
+testHourMetacharacters	en-u-hc-h11	gregorian	America/Los_Angeles	none	kk	1285570800000	1285574400000	00 – 01
+testHourMetacharacters	de	gregorian	America/Los_Angeles	none	hh	1285570800000	1285574400000	12 – 1 AM
+testHourMetacharacters	de	gregorian	America/Los_Angeles	none	KK	1285570800000	1285574400000	12 – 1 AM
+testHourMetacharacters	de-u-hc-h24	gregorian	America/Los_Angeles	none	hh	1285570800000	1285574400000	12 – 1 AM
+testHourMetacharacters	de-u-hc-h24	gregorian	America/Los_Angeles	none	KK	1285570800000	1285574400000	12 – 1 AM
+testHourMetacharacters	en	gregorian	America/Los_Angeles	none	ha	1285606800000	1285617600000	10 AM – 1 PM
+testHourMetacharacters	en	gregorian	America/Los_Angeles	none	ha	1285570800000	1285574400000	12 – 1 AM
+testHourMetacharacters	en	gregorian	America/Los_Angeles	none	haaaaa	1285606800000	1285614000000	10 a – 12 p
+testHourMetacharacters	en	gregorian	America/Los_Angeles	none	haaaaa	1285570800000	1285574400000	12 – 1 a
+testHourMetacharacters	en	gregorian	America/Los_Angeles	none	jj	1285606800000	1285617600000	10 AM – 1 PM
+testHourMetacharacters	en	gregorian	America/Los_Angeles	none	jj	1285570800000	1285574400000	12 – 1 AM
+testHourMetacharacters	en	gregorian	America/Los_Angeles	none	jjjjj	1285606800000	1285617600000	10 a – 1 p
+testHourMetacharacters	en	gregorian	America/Los_Angeles	none	jjjjj	1285570800000	1285574400000	12 – 1 a
+testHourMetacharacters	de	gregorian	America/Los_Angeles	none	jj	1285606800000	1285617600000	10–13 Uhr
+testHourMetacharacters	de	gregorian	America/Los_Angeles	none	jj	1285570800000	1285574400000	00–01 Uhr
+testHourMetacharacters	de	gregorian	America/Los_Angeles	none	jjjjj	1285606800000	1285617600000	10–13 Uhr
+testHourMetacharacters	de	gregorian	America/Los_Angeles	none	jjjjj	1285570800000	1285574400000	00–01 Uhr
+testHourMetacharacters	en	gregorian	America/Los_Angeles	none	hb	1285606800000	1285614000000	10 AM – 12 noon
+testHourMetacharacters	en	gregorian	America/Los_Angeles	none	hbbbbb	1285606800000	1285614000000	10 a – 12 n
+testHourMetacharacters	en	gregorian	America/Los_Angeles	none	hb	1285617600000	1285621200000	1 – 2 PM
+testHourMetacharacters	en	gregorian	America/Los_Angeles	none	hB	1285606800000	1285617600000	10 in the morning – 1 in the afternoon
+testHourMetacharacters	en	gregorian	America/Los_Angeles	none	hB	1285570800000	1285574400000	12 – 1 in the morning
+testHourMetacharacters	en	gregorian	America/Los_Angeles	none	J	1285606800000	1285617600000	10 – 1
+testHourMetacharacters	en	gregorian	America/Los_Angeles	none	J	1285570800000	1285574400000	12 – 1
+testHourMetacharacters	de	gregorian	America/Los_Angeles	none	J	1285606800000	1285617600000	10–13 Uhr
+testHourMetacharacters	de	gregorian	America/Los_Angeles	none	J	1285570800000	1285574400000	00–01 Uhr
+testHourMetacharacters	en	gregorian	America/Los_Angeles	none	CC	1285606800000	1285617600000	10 AM – 1 PM
+testHourMetacharacters	en	gregorian	America/Los_Angeles	none	CC	1285570800000	1285574400000	12 – 1 AM
+testHourMetacharacters	en	gregorian	America/Los_Angeles	none	CCCCC	1285606800000	1285617600000	10 a – 1 p
+testHourMetacharacters	en	gregorian	America/Los_Angeles	none	CCCCC	1285570800000	1285574400000	12 – 1 a
+testHourMetacharacters	de	gregorian	America/Los_Angeles	none	CC	1285606800000	1285617600000	10–13 Uhr
+testHourMetacharacters	de	gregorian	America/Los_Angeles	none	CC	1285570800000	1285574400000	00–01 Uhr
+testHourMetacharacters	de	gregorian	America/Los_Angeles	none	CCCCC	1285606800000	1285617600000	10–13 Uhr
+testHourMetacharacters	de	gregorian	America/Los_Angeles	none	CCCCC	1285570800000	1285574400000	00–01 Uhr
+testHourMetacharacters	zh_HK	gregorian	America/Los_Angeles	none	jj	1285606800000	1285617600000	上午10時至下午1時
+testHourMetacharacters	zh_HK	gregorian	America/Los_Angeles	none	jj	1285570800000	1285574400000	上午12時至1時
+testHourMetacharacters	zh_HK	gregorian	America/Los_Angeles	none	hB	1285606800000	1285617600000	上午10時 – 下午1時
+testHourMetacharacters	zh_HK	gregorian	America/Los_Angeles	none	hB	1285570800000	1285574400000	凌晨12–1時
+testHourMetacharacters	zh_HK	gregorian	America/Los_Angeles	none	CC	1285606800000	1285617600000	上午10時至下午1時
+testHourMetacharacters	zh_HK	gregorian	America/Los_Angeles	none	CC	1285570800000	1285574400000	上午12時至1時
+testHourMetacharacters	hi_IN	gregorian	America/Los_Angeles	none	jj	1285606800000	1285617600000	10 am – 1 pm
+testHourMetacharacters	hi_IN	gregorian	America/Los_Angeles	none	jj	1285570800000	1285574400000	12–1 am
+testHourMetacharacters	hi_IN	gregorian	America/Los_Angeles	none	hB	1285606800000	1285617600000	सुबह 10 – दोपहर 1
+testHourMetacharacters	hi_IN	gregorian	America/Los_Angeles	none	hB	1285570800000	1285574400000	रात 12–1
+testHourMetacharacters	hi_IN	gregorian	America/Los_Angeles	none	CC	1285606800000	1285617600000	सुबह 10 – दोपहर 1
+testHourMetacharacters	hi_IN	gregorian	America/Los_Angeles	none	CC	1285570800000	1285574400000	रात 12–1
+testHourMetacharacters	en-gb-u-hc-h24	gregorian	America/Los_Angeles	none	kk	1285570800000	1285606800000	24–10
+testHourMetacharacters	en-gb-u-hc-h24	gregorian	America/Los_Angeles	none	kk	1285570800000	1285610400000	24–11
+testHourMetacharacters	en-gb-u-hc-h24	gregorian	America/Los_Angeles	none	kk	1285570800000	1285614000000	24–12
+testHourMetacharacters	en-gb-u-hc-h24	gregorian	America/Los_Angeles	none	kk	1285570800000	1285617600000	24–13
+testHourMetacharacters	de	gregorian	America/Los_Angeles	none	KK	1285574400000	1285606800000	1 – 10 AM
+testHourMetacharacters	en	gregorian	America/Los_Angeles	none	hh	1285570800000	1285570800000	12 AM
+testHourMetacharacters	en	gregorian	America/Los_Angeles	none	hh	1285570800000	1285574400000	12 – 1 AM
+testHourMetacharacters	en	gregorian	America/Los_Angeles	none	KK	1285570800000	1285570800000	12 AM
+testHourMetacharacters	en	gregorian	America/Los_Angeles	none	KK	1285570800000	1285574400000	12 – 1 AM
+testHourMetacharacters	en	gregorian	America/Los_Angeles	none	jj	1285570800000	1285570800000	12 AM
+testHourMetacharacters	en	gregorian	America/Los_Angeles	none	jj	1285570800000	1285574400000	12 – 1 AM
+testHourMetacharacters	en	gregorian	America/Los_Angeles	none	MMMdhhmma	1285570800000	1285574400000	Sep 27, 12:00 – 1:00 AM
+testHourMetacharacters	sq	gregorian	America/Los_Angeles	none	Bhm	1285570800000	1285574400000	12:00 – 1:00 e natës
+testFormatMillisecond	en	gregorian	America/Los_Angeles	none	ms	1552209825321	1552209825321	23:45
+testFormatMillisecond	en	gregorian	America/Los_Angeles	none	msS	1552209825321	1552209825321	23:45.3
+testFormatMillisecond	en	gregorian	America/Los_Angeles	none	msSS	1552209825321	1552209825321	23:45.32
+testFormatMillisecond	en	gregorian	America/Los_Angeles	none	msSSS	1552209825321	1552209825321	23:45.321
+testFormatMillisecond	en	gregorian	America/Los_Angeles	none	ms	1552209825321	1552209825987	23:45
+testFormatMillisecond	en	gregorian	America/Los_Angeles	none	msS	1552209825321	1552209825987	23:45.3 – 23:45.9
+testFormatMillisecond	en	gregorian	America/Los_Angeles	none	msSS	1552209825321	1552209825987	23:45.32 – 23:45.98
+testFormatMillisecond	en	gregorian	America/Los_Angeles	none	msSSS	1552209825321	1552209825987	23:45.321 – 23:45.987
+testFormatMillisecond	en	gregorian	America/Los_Angeles	none	ms	1552209825321	1552209826987	23:45 – 23:46
+testFormatMillisecond	en	gregorian	America/Los_Angeles	none	msS	1552209825321	1552209826987	23:45.3 – 23:46.9
+testFormatMillisecond	en	gregorian	America/Los_Angeles	none	msSS	1552209825321	1552209826987	23:45.32 – 23:46.98
+testFormatMillisecond	en	gregorian	America/Los_Angeles	none	msSSS	1552209825321	1552209826987	23:45.321 – 23:46.987
+testFormatMillisecond	en	gregorian	America/Los_Angeles	none	ms	1552209825321	1552213485987	23:45 – 24:45
+testFormatMillisecond	en	gregorian	America/Los_Angeles	none	msS	1552209825321	1552213485987	23:45.3 – 24:45.9
+testFormatMillisecond	en	gregorian	America/Los_Angeles	none	msSS	1552209825321	1552213485987	23:45.32 – 24:45.98
+testFormatMillisecond	en	gregorian	America/Los_Angeles	none	msSSS	1552209825321	1552213485987	23:45.321 – 24:45.987
+testFormatMillisecond	en	gregorian	America/Los_Angeles	none	s	1552209825321	1552209825321	45
+testFormatMillisecond	en	gregorian	America/Los_Angeles	none	sS	1552209825321	1552209825321	45.3
+testFormatMillisecond	en	gregorian	America/Los_Angeles	none	sSS	1552209825321	1552209825321	45.32
+testFormatMillisecond	en	gregorian	America/Los_Angeles	none	sSSS	1552209825321	1552209825321	45.321
+testFormatMillisecond	en	gregorian	America/Los_Angeles	none	s	1552209825321	1552209825987	45
+testFormatMillisecond	en	gregorian	America/Los_Angeles	none	sS	1552209825321	1552209825987	45.3 – 45.9
+testFormatMillisecond	en	gregorian	America/Los_Angeles	none	sSS	1552209825321	1552209825987	45.32 – 45.98
+testFormatMillisecond	en	gregorian	America/Los_Angeles	none	sSSS	1552209825321	1552209825987	45.321 – 45.987
+testFormatMillisecond	en	gregorian	America/Los_Angeles	none	s	1552209825321	1552209826987	45 – 46
+testFormatMillisecond	en	gregorian	America/Los_Angeles	none	sS	1552209825321	1552209826987	45.3 – 46.9
+testFormatMillisecond	en	gregorian	America/Los_Angeles	none	sSS	1552209825321	1552209826987	45.32 – 46.98
+testFormatMillisecond	en	gregorian	America/Los_Angeles	none	sSSS	1552209825321	1552209826987	45.321 – 46.987
+testFormatMillisecond	en	gregorian	America/Los_Angeles	none	s	1552209825321	1552213485987	45 – 45
+testFormatMillisecond	en	gregorian	America/Los_Angeles	none	sS	1552209825321	1552213485987	45.3 – 45.9
+testFormatMillisecond	en	gregorian	America/Los_Angeles	none	sSS	1552209825321	1552213485987	45.32 – 45.98
+testFormatMillisecond	en	gregorian	America/Los_Angeles	none	sSSS	1552209825321	1552213485987	45.321 – 45.987
+testFormatMillisecond	en	gregorian	America/Los_Angeles	none	S	1552209825321	1552209825321	3
+testFormatMillisecond	en	gregorian	America/Los_Angeles	none	SS	1552209825321	1552209825321	32
+testFormatMillisecond	en	gregorian	America/Los_Angeles	none	SSS	1552209825321	1552209825321	321
+testFormatMillisecond	en	gregorian	America/Los_Angeles	none	S	1552209825321	1552209826321	3 – 3
+testFormatMillisecond	en	gregorian	America/Los_Angeles	none	SS	1552209825321	1552209826321	32 – 32
+testFormatMillisecond	en	gregorian	America/Los_Angeles	none	SSS	1552209825321	1552209826321	321 – 321
+testFormatMillisecond	en	gregorian	America/Los_Angeles	none	S	1552209825321	1552209825987	3 – 9
+testFormatMillisecond	en	gregorian	America/Los_Angeles	none	SS	1552209825321	1552209825987	32 – 98
+testFormatMillisecond	en	gregorian	America/Los_Angeles	none	SSS	1552209825321	1552209825987	321 – 987
+testFormatMillisecond	en	gregorian	America/Los_Angeles	none	S	1552209825321	1552209826987	3 – 9
+testFormatMillisecond	en	gregorian	America/Los_Angeles	none	SS	1552209825321	1552209826987	32 – 98
+testFormatMillisecond	en	gregorian	America/Los_Angeles	none	SSS	1552209825321	1552209826987	321 – 987
+testFormatMillisecond	en	gregorian	America/Los_Angeles	none	S	1552209825321	1552213485987	3 – 9
+testFormatMillisecond	en	gregorian	America/Los_Angeles	none	SS	1552209825321	1552213485987	32 – 98
+testFormatMillisecond	en	gregorian	America/Los_Angeles	none	SSS	1552209825321	1552213485987	321 – 987
+TestDateIntervalFormat	en	gregorian	US/Pacific	none	MMMdHHmm	1299090600000	1299115800000	Mar 2, 10:30 – 17:30
+TestDateIntervalFormat	en	gregorian	Asia/Tokyo	none	MMMdHHmm	1299090600000	1299115800000	Mar 3, 03:30 – 10:30
+TestDateIntervalFormat	en	gregorian	US/Pacific	none	yMMMEd	1285599629000	1285642829000	Mon, Sep 27, 2010
+TestDateIntervalFormat	en	gregorian	US/Pacific	none	yMMMEd	1285599629000	1288278029000	Mon, Sep 27 – Thu, Oct 28, 2010
+TestDateIntervalFormat	en	gregorian	US/Pacific	none	yMMMEd	1285599629000	1321023629000	Mon, Sep 27, 2010 – Fri, Nov 11, 2011
+TestDateIntervalFormat	de	gregorian	US/Pacific	none	Hm	1285599629000	1285642829000	08:00–20:00 Uhr
+TestDateIntervalFormat	de	gregorian	US/Pacific	none	Hm	1285599629000	1288278029000	27.9.2010, 08:00 – 28.10.2010, 08:00
+TestDateIntervalFormat	ja	gregorian	US/Pacific	none	MMMd	1285599629000	1285686029000	9月27日～28日
+TestDateIntervalFormat	cs	gregorian	US/Pacific	none	MMMEd	1285599629000	1290783629000	po 27. 9. – pá 26. 11.
+TestDateIntervalFormat	cs	gregorian	US/Pacific	none	yMMMM	1285599629000	1290783629000	září–listopad 2010
+TestDateIntervalFormat	cs	gregorian	US/Pacific	none	yMMMM	1285599629000	1285686029000	září 2010
+TestDateIntervalFormat	cs	gregorian	US/Pacific	begin	MMMEd	1285599629000	1290783629000	Po 27. 9. – pá 26. 11.
+TestDateIntervalFormat	cs	gregorian	US/Pacific	begin	yMMMM	1285599629000	1290783629000	Září–listopad 2010
+TestDateIntervalFormat	cs	gregorian	US/Pacific	begin	yMMMM	1285599629000	1285686029000	Září 2010
+TestDateIntervalFormat	cs	gregorian	US/Pacific	list	MMMEd	1285599629000	1290783629000	Po 27. 9. – pá 26. 11.
+TestDateIntervalFormat	cs	gregorian	US/Pacific	list	yMMMM	1285599629000	1290783629000	Září–listopad 2010
+TestDateIntervalFormat	cs	gregorian	US/Pacific	list	yMMMM	1285599629000	1285686029000	Září 2010
+TestDateIntervalFormat	cs	gregorian	US/Pacific	alone	MMMEd	1285599629000	1290783629000	po 27. 9. – pá 26. 11.
+TestDateIntervalFormat	cs	gregorian	US/Pacific	alone	yMMMM	1285599629000	1290783629000	září–listopad 2010
+TestDateIntervalFormat	cs	gregorian	US/Pacific	alone	yMMMM	1285599629000	1285686029000	září 2010
+TestFPos_SkelWithSeconds	en	gregorian	GMT	none	HHmm	1416474000000	1416474000000	09:00
+TestFPos_SkelWithSeconds	en	gregorian	GMT	none	HHmm	1416474000000	1416474000200	09:00
+TestFPos_SkelWithSeconds	en	gregorian	GMT	none	HHmm	1416474000000	1416474020000	09:00
+TestFPos_SkelWithSeconds	en	gregorian	GMT	none	HHmm	1416474000000	1416475200000	09:00 – 09:20
+TestFPos_SkelWithSeconds	en	gregorian	GMT	none	HHmm	1416474000000	1416481200000	09:00 – 11:00
+TestFPos_SkelWithSeconds	en	gregorian	GMT	none	HHmm	1416474000000	1416517200000	09:00 – 21:00
+TestFPos_SkelWithSeconds	en	gregorian	GMT	none	HHmm	1416474000000	1417165200000	11/20/2014, 09:00 – 11/28/2014, 09:00
+TestFPos_SkelWithSeconds	en	gregorian	GMT	none	HHmm	1416474000000	1417856400000	11/20/2014, 09:00 – 12/6/2014, 09:00
+TestFPos_SkelWithSeconds	en	gregorian	GMT	none	HHmm	1416474000000	1425114000000	11/20/2014, 09:00 – 2/28/2015, 09:00
+TestFPos_SkelWithSeconds	en	gregorian	GMT	none	HHmmss	1416474000000	1416474000000	09:00:00
+TestFPos_SkelWithSeconds	en	gregorian	GMT	none	HHmmss	1416474000000	1416474000200	09:00:00
+TestFPos_SkelWithSeconds	en	gregorian	GMT	none	HHmmss	1416474000000	1416474020000	09:00:00 – 09:00:20
+TestFPos_SkelWithSeconds	en	gregorian	GMT	none	HHmmss	1416474000000	1416475200000	09:00:00 – 09:20:00
+TestFPos_SkelWithSeconds	en	gregorian	GMT	none	HHmmss	1416474000000	1416481200000	09:00:00 – 11:00:00
+TestFPos_SkelWithSeconds	en	gregorian	GMT	none	HHmmss	1416474000000	1416517200000	09:00:00 – 21:00:00
+TestFPos_SkelWithSeconds	en	gregorian	GMT	none	HHmmss	1416474000000	1417165200000	11/20/2014, 09:00:00 – 11/28/2014, 09:00:00
+TestFPos_SkelWithSeconds	en	gregorian	GMT	none	HHmmss	1416474000000	1417856400000	11/20/2014, 09:00:00 – 12/6/2014, 09:00:00
+TestFPos_SkelWithSeconds	en	gregorian	GMT	none	HHmmss	1416474000000	1425114000000	11/20/2014, 09:00:00 – 2/28/2015, 09:00:00
+TestFPos_SkelWithSeconds	en	gregorian	GMT	none	yyMMdd	1416474000000	1416474000000	11/20/14
+TestFPos_SkelWithSeconds	en	gregorian	GMT	none	yyMMdd	1416474000000	1416474000200	11/20/14
+TestFPos_SkelWithSeconds	en	gregorian	GMT	none	yyMMdd	1416474000000	1416474020000	11/20/14
+TestFPos_SkelWithSeconds	en	gregorian	GMT	none	yyMMdd	1416474000000	1416475200000	11/20/14
+TestFPos_SkelWithSeconds	en	gregorian	GMT	none	yyMMdd	1416474000000	1416481200000	11/20/14
+TestFPos_SkelWithSeconds	en	gregorian	GMT	none	yyMMdd	1416474000000	1416517200000	11/20/14
+TestFPos_SkelWithSeconds	en	gregorian	GMT	none	yyMMdd	1416474000000	1417165200000	11/20/14 – 11/28/14
+TestFPos_SkelWithSeconds	en	gregorian	GMT	none	yyMMdd	1416474000000	1417856400000	11/20/14 – 12/6/14
+TestFPos_SkelWithSeconds	en	gregorian	GMT	none	yyMMdd	1416474000000	1425114000000	11/20/14 – 2/28/15
+TestFPos_SkelWithSeconds	en	gregorian	GMT	none	yyMMddHHmm	1416474000000	1416474000000	11/20/14, 09:00
+TestFPos_SkelWithSeconds	en	gregorian	GMT	none	yyMMddHHmm	1416474000000	1416474000200	11/20/14, 09:00
+TestFPos_SkelWithSeconds	en	gregorian	GMT	none	yyMMddHHmm	1416474000000	1416474020000	11/20/14, 09:00
+TestFPos_SkelWithSeconds	en	gregorian	GMT	none	yyMMddHHmm	1416474000000	1416475200000	11/20/14, 09:00 – 09:20
+TestFPos_SkelWithSeconds	en	gregorian	GMT	none	yyMMddHHmm	1416474000000	1416481200000	11/20/14, 09:00 – 11:00
+TestFPos_SkelWithSeconds	en	gregorian	GMT	none	yyMMddHHmm	1416474000000	1416517200000	11/20/14, 09:00 – 21:00
+TestFPos_SkelWithSeconds	en	gregorian	GMT	none	yyMMddHHmm	1416474000000	1417165200000	11/20/14, 09:00 – 11/28/14, 09:00
+TestFPos_SkelWithSeconds	en	gregorian	GMT	none	yyMMddHHmm	1416474000000	1417856400000	11/20/14, 09:00 – 12/06/14, 09:00
+TestFPos_SkelWithSeconds	en	gregorian	GMT	none	yyMMddHHmm	1416474000000	1425114000000	11/20/14, 09:00 – 02/28/15, 09:00
+TestFPos_SkelWithSeconds	en	gregorian	GMT	none	yyMMddHHmmss	1416474000000	1416474000000	11/20/14, 09:00:00
+TestFPos_SkelWithSeconds	en	gregorian	GMT	none	yyMMddHHmmss	1416474000000	1416474000200	11/20/14, 09:00:00
+TestFPos_SkelWithSeconds	en	gregorian	GMT	none	yyMMddHHmmss	1416474000000	1416474020000	11/20/14, 09:00:00 – 09:00:20
+TestFPos_SkelWithSeconds	en	gregorian	GMT	none	yyMMddHHmmss	1416474000000	1416475200000	11/20/14, 09:00:00 – 09:20:00
+TestFPos_SkelWithSeconds	en	gregorian	GMT	none	yyMMddHHmmss	1416474000000	1416481200000	11/20/14, 09:00:00 – 11:00:00
+TestFPos_SkelWithSeconds	en	gregorian	GMT	none	yyMMddHHmmss	1416474000000	1416517200000	11/20/14, 09:00:00 – 21:00:00
+TestFPos_SkelWithSeconds	en	gregorian	GMT	none	yyMMddHHmmss	1416474000000	1417165200000	11/20/14, 09:00:00 – 11/28/14, 09:00:00
+TestFPos_SkelWithSeconds	en	gregorian	GMT	none	yyMMddHHmmss	1416474000000	1417856400000	11/20/14, 09:00:00 – 12/06/14, 09:00:00
+TestFPos_SkelWithSeconds	en	gregorian	GMT	none	yyMMddHHmmss	1416474000000	1425114000000	11/20/14, 09:00:00 – 02/28/15, 09:00:00
+TestFPos_SkelWithSeconds	en	gregorian	GMT	none	yMMMdhmmssz	1416474000000	1416474000000	Nov 20, 2014, 9:00:00 AM GMT
+TestFPos_SkelWithSeconds	en	gregorian	GMT	none	yMMMdhmmssz	1416474000000	1416474000200	Nov 20, 2014, 9:00:00 AM GMT
+TestFPos_SkelWithSeconds	en	gregorian	GMT	none	yMMMdhmmssz	1416474000000	1416474020000	Nov 20, 2014, 9:00:00 AM GMT – 9:00:20 AM GMT
+TestFPos_SkelWithSeconds	en	gregorian	GMT	none	yMMMdhmmssz	1416474000000	1416475200000	Nov 20, 2014, 9:00:00 AM GMT – 9:20:00 AM GMT
+TestFPos_SkelWithSeconds	en	gregorian	GMT	none	yMMMdhmmssz	1416474000000	1416481200000	Nov 20, 2014, 9:00:00 AM GMT – 11:00:00 AM GMT
+TestFPos_SkelWithSeconds	en	gregorian	GMT	none	yMMMdhmmssz	1416474000000	1416517200000	Nov 20, 2014, 9:00:00 AM GMT – 9:00:00 PM GMT
+TestFPos_SkelWithSeconds	en	gregorian	GMT	none	yMMMdhmmssz	1416474000000	1417165200000	Nov 20, 2014, 9:00:00 AM GMT – Nov 28, 2014, 9:00:00 AM GMT
+TestFPos_SkelWithSeconds	en	gregorian	GMT	none	yMMMdhmmssz	1416474000000	1417856400000	Nov 20, 2014, 9:00:00 AM GMT – Dec 6, 2014, 9:00:00 AM GMT
+TestFPos_SkelWithSeconds	en	gregorian	GMT	none	yMMMdhmmssz	1416474000000	1425114000000	Nov 20, 2014, 9:00:00 AM GMT – Feb 28, 2015, 9:00:00 AM GMT
+TestFPos_SkelWithSeconds	ja	gregorian	GMT	none	yyMMddHHmm	1416474000000	1416474000000	14/11/20 9:00
+TestFPos_SkelWithSeconds	ja	gregorian	GMT	none	yyMMddHHmm	1416474000000	1416474000200	14/11/20 9:00
+TestFPos_SkelWithSeconds	ja	gregorian	GMT	none	yyMMddHHmm	1416474000000	1416474020000	14/11/20 9:00
+TestFPos_SkelWithSeconds	ja	gregorian	GMT	none	yyMMddHHmm	1416474000000	1416475200000	14/11/20 9時00分～9時20分
+TestFPos_SkelWithSeconds	ja	gregorian	GMT	none	yyMMddHHmm	1416474000000	1416481200000	14/11/20 9時00分～11時00分
+TestFPos_SkelWithSeconds	ja	gregorian	GMT	none	yyMMddHHmm	1416474000000	1416517200000	14/11/20 9時00分～21時00分
+TestFPos_SkelWithSeconds	ja	gregorian	GMT	none	yyMMddHHmm	1416474000000	1417165200000	14/11/20 9:00～14/11/28 9:00
+TestFPos_SkelWithSeconds	ja	gregorian	GMT	none	yyMMddHHmm	1416474000000	1417856400000	14/11/20 9:00～14/12/06 9:00
+TestFPos_SkelWithSeconds	ja	gregorian	GMT	none	yyMMddHHmm	1416474000000	1425114000000	14/11/20 9:00～15/02/28 9:00
+TestFPos_SkelWithSeconds	ja	gregorian	GMT	none	yyMMddHHmmss	1416474000000	1416474000000	14/11/20 9:00:00
+TestFPos_SkelWithSeconds	ja	gregorian	GMT	none	yyMMddHHmmss	1416474000000	1416474000200	14/11/20 9:00:00
+TestFPos_SkelWithSeconds	ja	gregorian	GMT	none	yyMMddHHmmss	1416474000000	1416474020000	14/11/20 9:00:00～9:00:20
+TestFPos_SkelWithSeconds	ja	gregorian	GMT	none	yyMMddHHmmss	1416474000000	1416475200000	14/11/20 9:00:00～9:20:00
+TestFPos_SkelWithSeconds	ja	gregorian	GMT	none	yyMMddHHmmss	1416474000000	1416481200000	14/11/20 9:00:00～11:00:00
+TestFPos_SkelWithSeconds	ja	gregorian	GMT	none	yyMMddHHmmss	1416474000000	1416517200000	14/11/20 9:00:00～21:00:00
+TestFPos_SkelWithSeconds	ja	gregorian	GMT	none	yyMMddHHmmss	1416474000000	1417165200000	14/11/20 9:00:00～14/11/28 9:00:00
+TestFPos_SkelWithSeconds	ja	gregorian	GMT	none	yyMMddHHmmss	1416474000000	1417856400000	14/11/20 9:00:00～14/12/06 9:00:00
+TestFPos_SkelWithSeconds	ja	gregorian	GMT	none	yyMMddHHmmss	1416474000000	1425114000000	14/11/20 9:00:00～15/02/28 9:00:00
+TestFPos_SkelWithSeconds	ja	gregorian	GMT	none	yMMMdHHmmss	1416474000000	1416474000000	2014年11月20日 9:00:00
+TestFPos_SkelWithSeconds	ja	gregorian	GMT	none	yMMMdHHmmss	1416474000000	1416474000200	2014年11月20日 9:00:00
+TestFPos_SkelWithSeconds	ja	gregorian	GMT	none	yMMMdHHmmss	1416474000000	1416474020000	2014年11月20日 9:00:00～9:00:20
+TestFPos_SkelWithSeconds	ja	gregorian	GMT	none	yMMMdHHmmss	1416474000000	1416475200000	2014年11月20日 9:00:00～9:20:00
+TestFPos_SkelWithSeconds	ja	gregorian	GMT	none	yMMMdHHmmss	1416474000000	1416481200000	2014年11月20日 9:00:00～11:00:00
+TestFPos_SkelWithSeconds	ja	gregorian	GMT	none	yMMMdHHmmss	1416474000000	1416517200000	2014年11月20日 9:00:00～21:00:00
+TestFPos_SkelWithSeconds	ja	gregorian	GMT	none	yMMMdHHmmss	1416474000000	1417165200000	2014年11月20日 9:00:00～2014年11月28日 9:00:00
+TestFPos_SkelWithSeconds	ja	gregorian	GMT	none	yMMMdHHmmss	1416474000000	1417856400000	2014年11月20日 9:00:00～2014年12月6日 9:00:00
+TestFPos_SkelWithSeconds	ja	gregorian	GMT	none	yMMMdHHmmss	1416474000000	1425114000000	2014年11月20日 9:00:00～2015年2月28日 9:00:00
