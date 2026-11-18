@@ -1,0 +1,2288 @@
+ar	y	0	2007
+ar	y	1	2007
+ar	y	2	2007
+ar	y	3	2007
+ar	y	4	2007
+ar	y	5	2007
+ar	y	6	2007
+ar	y	7	2007
+ar	y	8	2007–2008
+ar	y	9	2 ق.م – 2007 م
+ar	y	10	2007
+ar	yM	0	1‏/2007
+ar	yM	1	1‏/2007
+ar	yM	2	1‏/2007
+ar	yM	3	1‏/2007
+ar	yM	4	1‏/2007
+ar	yM	5	1‏/2007
+ar	yM	6	1‏/2007
+ar	yM	7	1‏/2007 – 2‏/2007
+ar	yM	8	1‏/2007 – 2‏/2008
+ar	yM	9	01-2 قبل الميلاد – 01-2007 ميلادي
+ar	yM	10	2‏/2007 – 1‏/2007
+ar	yMMM	0	يناير 2007
+ar	yMMM	1	يناير 2007
+ar	yMMM	2	يناير 2007
+ar	yMMM	3	يناير 2007
+ar	yMMM	4	يناير 2007
+ar	yMMM	5	يناير 2007
+ar	yMMM	6	يناير 2007
+ar	yMMM	7	يناير – فبراير 2007
+ar	yMMM	8	يناير 2007 – فبراير 2008
+ar	yMMM	9	يناير 2 ق.م – يناير 2007 م
+ar	yMMM	10	فبراير – يناير 2007
+ar	yMMMd	0	10 يناير 2007
+ar	yMMMd	1	10 يناير 2007
+ar	yMMMd	2	10 يناير 2007
+ar	yMMMd	3	10 يناير 2007
+ar	yMMMd	4	10 يناير 2007
+ar	yMMMd	5	10 يناير 2007
+ar	yMMMd	6	10–13 يناير 2007
+ar	yMMMd	7	10 يناير – 19 فبراير 2007
+ar	yMMMd	8	10 يناير 2007 – 14 فبراير 2008
+ar	yMMMd	9	2 يناير 2 ق.م – 10 يناير 2007 م
+ar	yMMMd	10	19 فبراير – 10 يناير 2007
+ar	yMMMMEEEEd	0	الأربعاء، 10 يناير 2007
+ar	yMMMMEEEEd	1	الأربعاء، 10 يناير 2007
+ar	yMMMMEEEEd	2	الأربعاء، 10 يناير 2007
+ar	yMMMMEEEEd	3	الأربعاء، 10 يناير 2007
+ar	yMMMMEEEEd	4	الأربعاء، 10 يناير 2007
+ar	yMMMMEEEEd	5	الأربعاء، 10 يناير 2007
+ar	yMMMMEEEEd	6	الأربعاء، 10 – السبت، 13 يناير، 2007
+ar	yMMMMEEEEd	7	الأربعاء، 10 يناير – الاثنين، 19 فبراير، 2007
+ar	yMMMMEEEEd	8	الأربعاء، 10 يناير 2007 – الخميس، 14 فبراير 2008
+ar	yMMMMEEEEd	9	الخميس, 2 يناير 2 ق.م – الأربعاء, 10 يناير 2007 م
+ar	yMMMMEEEEd	10	الاثنين، 19 فبراير – الأربعاء، 10 يناير، 2007
+ar	yMd	0	10‏/1‏/2007
+ar	yMd	1	10‏/1‏/2007
+ar	yMd	2	10‏/1‏/2007
+ar	yMd	3	10‏/1‏/2007
+ar	yMd	4	10‏/1‏/2007
+ar	yMd	5	10‏/1‏/2007
+ar	yMd	6	10‏/1‏/2007 – 13‏/1‏/2007
+ar	yMd	7	10‏/1‏/2007 – 19‏/2‏/2007
+ar	yMd	8	10‏/1‏/2007 – 14‏/2‏/2008
+ar	yMd	9	02-01-2 قبل الميلاد – 10-01-2007 ميلادي
+ar	yMd	10	19‏/2‏/2007 – 10‏/1‏/2007
+ar	yMEd	0	الأربعاء، 10‏/1‏/2007
+ar	yMEd	1	الأربعاء، 10‏/1‏/2007
+ar	yMEd	2	الأربعاء، 10‏/1‏/2007
+ar	yMEd	3	الأربعاء، 10‏/1‏/2007
+ar	yMEd	4	الأربعاء، 10‏/1‏/2007
+ar	yMEd	5	الأربعاء، 10‏/1‏/2007
+ar	yMEd	6	الأربعاء، 10‏/01‏/2007 – السبت، 13‏/01‏/2007
+ar	yMEd	7	الأربعاء، 10‏/1‏/2007 – الاثنين، 19‏/2‏/2007
+ar	yMEd	8	الأربعاء، 10‏/1‏/2007 – الخميس، 14‏/2‏/2008
+ar	yMEd	9	الخميس, 02-01-2 قبل الميلاد – الأربعاء, 10-01-2007 ميلادي
+ar	yMEd	10	الاثنين، 19‏/2‏/2007 – الأربعاء، 10‏/1‏/2007
+ar	MMMd	0	10 يناير
+ar	MMMd	1	10 يناير
+ar	MMMd	2	10 يناير
+ar	MMMd	3	10 يناير
+ar	MMMd	4	10 يناير
+ar	MMMd	5	10 يناير
+ar	MMMd	6	10–13 يناير
+ar	MMMd	7	10 يناير – 19 فبراير
+ar	MMMd	8	10 يناير 2007 – 14 فبراير 2008
+ar	MMMd	9	2 يناير – 10 يناير
+ar	MMMd	10	19 فبراير – 10 يناير
+ar	MMMMd	0	10 يناير
+ar	MMMMd	1	10 يناير
+ar	MMMMd	2	10 يناير
+ar	MMMMd	3	10 يناير
+ar	MMMMd	4	10 يناير
+ar	MMMMd	5	10 يناير
+ar	MMMMd	6	10–13 يناير
+ar	MMMMd	7	10 يناير – 19 فبراير
+ar	MMMMd	8	10 يناير 2007 – 14 فبراير 2008
+ar	MMMMd	9	2 يناير – 10 يناير
+ar	MMMMd	10	19 فبراير – 10 يناير
+ar	Md	0	10‏/1
+ar	Md	1	10‏/1
+ar	Md	2	10‏/1
+ar	Md	3	10‏/1
+ar	Md	4	10‏/1
+ar	Md	5	10‏/1
+ar	Md	6	10‏/1 – 13‏/1
+ar	Md	7	10‏/1 – 19‏/2
+ar	Md	8	10‏/1‏/2007 – 14‏/2‏/2008
+ar	Md	9	2‏/1 – 10‏/1
+ar	Md	10	19‏/2 – 10‏/1
+ar	MEd	0	الأربعاء، 10‏/1
+ar	MEd	1	الأربعاء، 10‏/1
+ar	MEd	2	الأربعاء، 10‏/1
+ar	MEd	3	الأربعاء، 10‏/1
+ar	MEd	4	الأربعاء، 10‏/1
+ar	MEd	5	الأربعاء، 10‏/1
+ar	MEd	6	الأربعاء، 10‏/1 – السبت، 13‏/1
+ar	MEd	7	الأربعاء، 10‏/1 – الاثنين، 19‏/2
+ar	MEd	8	الأربعاء، 10‏/1‏/2007 – الخميس، 14‏/2‏/2008
+ar	MEd	9	الخميس، 2‏/1 – الأربعاء، 10‏/1
+ar	MEd	10	الاثنين، 19‏/2 – الأربعاء، 10‏/1
+ar	d	0	10
+ar	d	1	10
+ar	d	2	10
+ar	d	3	10
+ar	d	4	10
+ar	d	5	10
+ar	d	6	10–13
+ar	d	7	10‏/1 – 19‏/2
+ar	d	8	10‏/1‏/2007 – 14‏/2‏/2008
+ar	d	9	02-01-2 قبل الميلاد – 10-01-2007 ميلادي
+ar	d	10	19‏/2 – 10‏/1
+ar	Ed	0	الأربعاء، 10
+ar	Ed	1	الأربعاء، 10
+ar	Ed	2	الأربعاء، 10
+ar	Ed	3	الأربعاء، 10
+ar	Ed	4	الأربعاء، 10
+ar	Ed	5	الأربعاء، 10
+ar	Ed	6	الأربعاء، 10 – السبت، 13
+ar	Ed	7	الأربعاء، 10 – الاثنين، 19
+ar	Ed	8	الأربعاء، 10 – الخميس، 14
+ar	Ed	9	الخميس، 2 – الأربعاء، 10
+ar	Ed	10	الاثنين، 19 – الأربعاء، 10
+ar	MMM	0	يناير
+ar	MMM	1	يناير
+ar	MMM	2	يناير
+ar	MMM	3	يناير
+ar	MMM	4	يناير
+ar	MMM	5	يناير
+ar	MMM	6	يناير
+ar	MMM	7	يناير–فبراير
+ar	MMM	8	يناير 2007 – فبراير 2008
+ar	MMM	9	يناير – يناير
+ar	MMM	10	فبراير–يناير
+ar	MMMM	0	يناير
+ar	MMMM	1	يناير
+ar	MMMM	2	يناير
+ar	MMMM	3	يناير
+ar	MMMM	4	يناير
+ar	MMMM	5	يناير
+ar	MMMM	6	يناير
+ar	MMMM	7	يناير–فبراير
+ar	MMMM	8	يناير 2007 – فبراير 2008
+ar	MMMM	9	يناير – يناير
+ar	MMMM	10	فبراير–يناير
+ar	LLLL	0	يناير
+ar	LLLL	1	يناير
+ar	LLLL	2	يناير
+ar	LLLL	3	يناير
+ar	LLLL	4	يناير
+ar	LLLL	5	يناير
+ar	LLLL	6	يناير
+ar	LLLL	7	يناير – فبراير
+ar	LLLL	8	يناير – فبراير
+ar	LLLL	9	يناير – يناير
+ar	LLLL	10	فبراير – يناير
+ar	hm	0	2:10 ص
+ar	hm	1	2:10 ص
+ar	hm	2	2:10 ص
+ar	hm	3	2:10–2:20 ص
+ar	hm	4	2:10–5:10 ص
+ar	hm	5	2:10 ص – 2:10 م
+ar	hm	6	10‏/1‏/2007، 2:10 ص – 13‏/1‏/2007، 2:10 ص
+ar	hm	7	10‏/1‏/2007، 2:10 ص – 19‏/2‏/2007، 2:10 ص
+ar	hm	8	10‏/1‏/2007، 2:10 ص – 14‏/2‏/2008، 2:10 ص
+ar	hm	9	02-01-2 ق.م، 4:07 م – 10-01-2007 م، 2:10 ص
+ar	hm	10	19‏/2‏/2007، 2:10 ص – 10‏/1‏/2007، 2:10 ص
+ar	Hm	0	02:10
+ar	Hm	1	02:10
+ar	Hm	2	02:10
+ar	Hm	3	02:10–02:20
+ar	Hm	4	02:10–05:10
+ar	Hm	5	02:10–14:10
+ar	Hm	6	10‏/1‏/2007، 02:10 – 13‏/1‏/2007، 02:10
+ar	Hm	7	10‏/1‏/2007، 02:10 – 19‏/2‏/2007، 02:10
+ar	Hm	8	10‏/1‏/2007، 02:10 – 14‏/2‏/2008، 02:10
+ar	Hm	9	02-01-2 ق.م، 16:07 – 10-01-2007 م، 02:10
+ar	Hm	10	19‏/2‏/2007، 02:10 – 10‏/1‏/2007، 02:10
+ar	jm	0	2:10 ص
+ar	jm	1	2:10 ص
+ar	jm	2	2:10 ص
+ar	jm	3	2:10–2:20 ص
+ar	jm	4	2:10–5:10 ص
+ar	jm	5	2:10 ص – 2:10 م
+ar	jm	6	10‏/1‏/2007، 2:10 ص – 13‏/1‏/2007، 2:10 ص
+ar	jm	7	10‏/1‏/2007، 2:10 ص – 19‏/2‏/2007، 2:10 ص
+ar	jm	8	10‏/1‏/2007، 2:10 ص – 14‏/2‏/2008، 2:10 ص
+ar	jm	9	02-01-2 ق.م، 4:07 م – 10-01-2007 م، 2:10 ص
+ar	jm	10	19‏/2‏/2007، 2:10 ص – 10‏/1‏/2007، 2:10 ص
+ar	hmm	0	2:10 ص
+ar	hmm	1	2:10 ص
+ar	hmm	2	2:10 ص
+ar	hmm	3	2:10–2:20 ص
+ar	hmm	4	2:10–5:10 ص
+ar	hmm	5	2:10 ص – 2:10 م
+ar	hmm	6	10‏/1‏/2007، 2:10 ص – 13‏/1‏/2007، 2:10 ص
+ar	hmm	7	10‏/1‏/2007، 2:10 ص – 19‏/2‏/2007، 2:10 ص
+ar	hmm	8	10‏/1‏/2007، 2:10 ص – 14‏/2‏/2008، 2:10 ص
+ar	hmm	9	02-01-2 ق.م، 4:07 م – 10-01-2007 م، 2:10 ص
+ar	hmm	10	19‏/2‏/2007، 2:10 ص – 10‏/1‏/2007، 2:10 ص
+ar	jmm	0	2:10 ص
+ar	jmm	1	2:10 ص
+ar	jmm	2	2:10 ص
+ar	jmm	3	2:10–2:20 ص
+ar	jmm	4	2:10–5:10 ص
+ar	jmm	5	2:10 ص – 2:10 م
+ar	jmm	6	10‏/1‏/2007، 2:10 ص – 13‏/1‏/2007، 2:10 ص
+ar	jmm	7	10‏/1‏/2007، 2:10 ص – 19‏/2‏/2007، 2:10 ص
+ar	jmm	8	10‏/1‏/2007، 2:10 ص – 14‏/2‏/2008، 2:10 ص
+ar	jmm	9	02-01-2 ق.م، 4:07 م – 10-01-2007 م، 2:10 ص
+ar	jmm	10	19‏/2‏/2007، 2:10 ص – 10‏/1‏/2007، 2:10 ص
+ar	hmv	0	2:10 ص توقيت لوس انجلوس
+ar	hmv	1	2:10 ص توقيت لوس انجلوس
+ar	hmv	2	2:10 ص توقيت لوس انجلوس
+ar	hmv	3	2:10–2:20 ص توقيت لوس انجلوس
+ar	hmv	4	2:10–5:10 ص توقيت لوس انجلوس
+ar	hmv	5	2:10 ص – 2:10 م توقيت لوس انجلوس
+ar	hmv	6	10‏/1‏/2007، 2:10 ص توقيت لوس انجلوس – 13‏/1‏/2007، 2:10 ص توقيت لوس انجلوس
+ar	hmv	7	10‏/1‏/2007، 2:10 ص توقيت لوس انجلوس – 19‏/2‏/2007، 2:10 ص توقيت لوس انجلوس
+ar	hmv	8	10‏/1‏/2007، 2:10 ص توقيت لوس انجلوس – 14‏/2‏/2008، 2:10 ص توقيت لوس انجلوس
+ar	hmv	9	02-01-2 ق.م، 4:07 م توقيت لوس انجلوس – 10-01-2007 م، 2:10 ص توقيت لوس انجلوس
+ar	hmv	10	19‏/2‏/2007، 2:10 ص توقيت لوس انجلوس – 10‏/1‏/2007، 2:10 ص توقيت لوس انجلوس
+ar	hmz	0	2:10 ص غرينتش-8
+ar	hmz	1	2:10 ص غرينتش-8
+ar	hmz	2	2:10 ص غرينتش-8
+ar	hmz	3	2:10–2:20 ص غرينتش-8
+ar	hmz	4	2:10–5:10 ص غرينتش-8
+ar	hmz	5	2:10 ص – 2:10 م غرينتش-8
+ar	hmz	6	10‏/1‏/2007، 2:10 ص غرينتش-8 – 13‏/1‏/2007، 2:10 ص غرينتش-8
+ar	hmz	7	10‏/1‏/2007، 2:10 ص غرينتش-8 – 19‏/2‏/2007، 2:10 ص غرينتش-8
+ar	hmz	8	10‏/1‏/2007، 2:10 ص غرينتش-8 – 14‏/2‏/2008، 2:10 ص غرينتش-8
+ar	hmz	9	02-01-2 ق.م، 4:07 م غرينتش-7:52:58 – 10-01-2007 م، 2:10 ص غرينتش-8
+ar	hmz	10	19‏/2‏/2007، 2:10 ص غرينتش-8 – 10‏/1‏/2007، 2:10 ص غرينتش-8
+ar	Hmv	0	02:10 توقيت لوس انجلوس
+ar	Hmv	1	02:10 توقيت لوس انجلوس
+ar	Hmv	2	02:10 توقيت لوس انجلوس
+ar	Hmv	3	02:10–02:20 توقيت لوس انجلوس
+ar	Hmv	4	02:10–05:10 توقيت لوس انجلوس
+ar	Hmv	5	02:10–14:10 توقيت لوس انجلوس
+ar	Hmv	6	10‏/1‏/2007، 02:10 توقيت لوس انجلوس – 13‏/1‏/2007، 02:10 توقيت لوس انجلوس
+ar	Hmv	7	10‏/1‏/2007، 02:10 توقيت لوس انجلوس – 19‏/2‏/2007، 02:10 توقيت لوس انجلوس
+ar	Hmv	8	10‏/1‏/2007، 02:10 توقيت لوس انجلوس – 14‏/2‏/2008، 02:10 توقيت لوس انجلوس
+ar	Hmv	9	02-01-2 ق.م، 16:07 توقيت لوس انجلوس – 10-01-2007 م، 02:10 توقيت لوس انجلوس
+ar	Hmv	10	19‏/2‏/2007، 02:10 توقيت لوس انجلوس – 10‏/1‏/2007، 02:10 توقيت لوس انجلوس
+ar	Hmz	0	02:10 غرينتش-8
+ar	Hmz	1	02:10 غرينتش-8
+ar	Hmz	2	02:10 غرينتش-8
+ar	Hmz	3	02:10–02:20 غرينتش-8
+ar	Hmz	4	02:10–05:10 غرينتش-8
+ar	Hmz	5	02:10–14:10 غرينتش-8
+ar	Hmz	6	10‏/1‏/2007، 02:10 غرينتش-8 – 13‏/1‏/2007، 02:10 غرينتش-8
+ar	Hmz	7	10‏/1‏/2007، 02:10 غرينتش-8 – 19‏/2‏/2007، 02:10 غرينتش-8
+ar	Hmz	8	10‏/1‏/2007، 02:10 غرينتش-8 – 14‏/2‏/2008، 02:10 غرينتش-8
+ar	Hmz	9	02-01-2 ق.م، 16:07 غرينتش-7:52:58 – 10-01-2007 م، 02:10 غرينتش-8
+ar	Hmz	10	19‏/2‏/2007، 02:10 غرينتش-8 – 10‏/1‏/2007، 02:10 غرينتش-8
+ar	h	0	2 ص
+ar	h	1	2 ص
+ar	h	2	2 ص
+ar	h	3	2 ص
+ar	h	4	2–5 ص
+ar	h	5	2 ص – 2 م
+ar	h	6	10‏/1‏/2007، 2 ص – 13‏/1‏/2007، 2 ص
+ar	h	7	10‏/1‏/2007، 2 ص – 19‏/2‏/2007، 2 ص
+ar	h	8	10‏/1‏/2007، 2 ص – 14‏/2‏/2008، 2 ص
+ar	h	9	02-01-2 ق.م، 4 م – 10-01-2007 م، 2 ص
+ar	h	10	19‏/2‏/2007، 2 ص – 10‏/1‏/2007، 2 ص
+ar	H	0	02
+ar	H	1	02
+ar	H	2	02
+ar	H	3	02
+ar	H	4	02–05
+ar	H	5	02–14
+ar	H	6	10‏/1‏/2007، 02 – 13‏/1‏/2007، 02
+ar	H	7	10‏/1‏/2007، 02 – 19‏/2‏/2007، 02
+ar	H	8	10‏/1‏/2007، 02 – 14‏/2‏/2008، 02
+ar	H	9	02-01-2 ق.م، 16 – 10-01-2007 م، 02
+ar	H	10	19‏/2‏/2007، 02 – 10‏/1‏/2007، 02
+ar	j	0	2 ص
+ar	j	1	2 ص
+ar	j	2	2 ص
+ar	j	3	2 ص
+ar	j	4	2–5 ص
+ar	j	5	2 ص – 2 م
+ar	j	6	10‏/1‏/2007، 2 ص – 13‏/1‏/2007، 2 ص
+ar	j	7	10‏/1‏/2007، 2 ص – 19‏/2‏/2007، 2 ص
+ar	j	8	10‏/1‏/2007، 2 ص – 14‏/2‏/2008، 2 ص
+ar	j	9	02-01-2 ق.م، 4 م – 10-01-2007 م، 2 ص
+ar	j	10	19‏/2‏/2007، 2 ص – 10‏/1‏/2007، 2 ص
+ar	hms	0	2:10:10 ص
+ar	hms	1	2:10:10 ص
+ar	hms	2	2:10:10 ص – 2:10:15 ص
+ar	hms	3	2:10:10 ص – 2:20:10 ص
+ar	hms	4	2:10:10 ص – 5:10:10 ص
+ar	hms	5	2:10:10 ص – 2:10:10 م
+ar	hms	6	10‏/1‏/2007، 2:10:10 ص – 13‏/1‏/2007، 2:10:10 ص
+ar	hms	7	10‏/1‏/2007، 2:10:10 ص – 19‏/2‏/2007، 2:10:10 ص
+ar	hms	8	10‏/1‏/2007، 2:10:10 ص – 14‏/2‏/2008، 2:10:10 ص
+ar	hms	9	02-01-2 ق.م، 4:07:02 م – 10-01-2007 م، 2:10:10 ص
+ar	hms	10	19‏/2‏/2007، 2:10:10 ص – 10‏/1‏/2007، 2:10:10 ص
+ar	yMdjm	0	10‏/1‏/2007، 2:10 ص
+ar	yMdjm	1	10‏/1‏/2007، 2:10 ص
+ar	yMdjm	2	10‏/1‏/2007، 2:10 ص
+ar	yMdjm	3	10‏/1‏/2007، 2:10–2:20 ص
+ar	yMdjm	4	10‏/1‏/2007، 2:10–5:10 ص
+ar	yMdjm	5	10‏/1‏/2007، 2:10 ص – 2:10 م
+ar	yMdjm	6	10‏/1‏/2007، 2:10 ص – 13‏/1‏/2007، 2:10 ص
+ar	yMdjm	7	10‏/1‏/2007، 2:10 ص – 19‏/2‏/2007، 2:10 ص
+ar	yMdjm	8	10‏/1‏/2007، 2:10 ص – 14‏/2‏/2008، 2:10 ص
+ar	yMdjm	9	02-01-2 ق.م، 4:07 م – 10-01-2007 م، 2:10 ص
+ar	yMdjm	10	19‏/2‏/2007، 2:10 ص – 10‏/1‏/2007، 2:10 ص
+ar	yMMMdhm	0	10 يناير 2007، 2:10 ص
+ar	yMMMdhm	1	10 يناير 2007، 2:10 ص
+ar	yMMMdhm	2	10 يناير 2007، 2:10 ص
+ar	yMMMdhm	3	10 يناير 2007، 2:10–2:20 ص
+ar	yMMMdhm	4	10 يناير 2007، 2:10–5:10 ص
+ar	yMMMdhm	5	10 يناير 2007، 2:10 ص – 2:10 م
+ar	yMMMdhm	6	10 يناير 2007، 2:10 ص – 13 يناير 2007، 2:10 ص
+ar	yMMMdhm	7	10 يناير 2007، 2:10 ص – 19 فبراير 2007، 2:10 ص
+ar	yMMMdhm	8	10 يناير 2007، 2:10 ص – 14 فبراير 2008، 2:10 ص
+ar	yMMMdhm	9	2 يناير 2 ق.م، 4:07 م – 10 يناير 2007 م، 2:10 ص
+ar	yMMMdhm	10	19 فبراير 2007، 2:10 ص – 10 يناير 2007، 2:10 ص
+ar	MMMMdHm	0	10 يناير في 02:10
+ar	MMMMdHm	1	10 يناير في 02:10
+ar	MMMMdHm	2	10 يناير في 02:10
+ar	MMMMdHm	3	10 يناير، 02:10–02:20
+ar	MMMMdHm	4	10 يناير، 02:10–05:10
+ar	MMMMdHm	5	10 يناير، 02:10–14:10
+ar	MMMMdHm	6	10 يناير في 02:10 – 13 يناير في 02:10
+ar	MMMMdHm	7	10 يناير في 02:10 – 19 فبراير في 02:10
+ar	MMMMdHm	8	10 يناير 2007 في 02:10 – 14 فبراير 2008 في 02:10
+ar	MMMMdHm	9	ق.م 2 يناير 2 في 16:07 – م 2007 يناير 10 في 02:10
+ar	MMMMdHm	10	19 فبراير في 02:10 – 10 يناير في 02:10
+ar	yMMMMEEEEdjmz	0	الأربعاء، 10 يناير 2007 في 2:10 ص غرينتش-8
+ar	yMMMMEEEEdjmz	1	الأربعاء، 10 يناير 2007 في 2:10 ص غرينتش-8
+ar	yMMMMEEEEdjmz	2	الأربعاء، 10 يناير 2007 في 2:10 ص غرينتش-8
+ar	yMMMMEEEEdjmz	3	الأربعاء، 10 يناير 2007، 2:10–2:20 ص غرينتش-8
+ar	yMMMMEEEEdjmz	4	الأربعاء، 10 يناير 2007، 2:10–5:10 ص غرينتش-8
+ar	yMMMMEEEEdjmz	5	الأربعاء، 10 يناير 2007، 2:10 ص – 2:10 م غرينتش-8
+ar	yMMMMEEEEdjmz	6	الأربعاء، 10 يناير 2007 في 2:10 ص غرينتش-8 – السبت، 13 يناير 2007 في 2:10 ص غرينتش-8
+ar	yMMMMEEEEdjmz	7	الأربعاء، 10 يناير 2007 في 2:10 ص غرينتش-8 – الاثنين، 19 فبراير 2007 في 2:10 ص غرينتش-8
+ar	yMMMMEEEEdjmz	8	الأربعاء، 10 يناير 2007 في 2:10 ص غرينتش-8 – الخميس، 14 فبراير 2008 في 2:10 ص غرينتش-8
+ar	yMMMMEEEEdjmz	9	ق.م 2 يناير 2, الخميس في 4:07 م غرينتش-7:52:58 – م 2007 يناير 10, الأربعاء في 2:10 ص غرينتش-8
+ar	yMMMMEEEEdjmz	10	الاثنين، 19 فبراير 2007 في 2:10 ص غرينتش-8 – الأربعاء، 10 يناير 2007 في 2:10 ص غرينتش-8
+ar	jmmss	0	2:10:10 ص
+ar	jmmss	1	2:10:10 ص
+ar	jmmss	2	2:10:10 ص – 2:10:15 ص
+ar	jmmss	3	2:10:10 ص – 2:20:10 ص
+ar	jmmss	4	2:10:10 ص – 5:10:10 ص
+ar	jmmss	5	2:10:10 ص – 2:10:10 م
+ar	jmmss	6	10‏/1‏/2007، 2:10:10 ص – 13‏/1‏/2007، 2:10:10 ص
+ar	jmmss	7	10‏/1‏/2007، 2:10:10 ص – 19‏/2‏/2007، 2:10:10 ص
+ar	jmmss	8	10‏/1‏/2007، 2:10:10 ص – 14‏/2‏/2008، 2:10:10 ص
+ar	jmmss	9	02-01-2 ق.م، 4:07:02 م – 10-01-2007 م، 2:10:10 ص
+ar	jmmss	10	19‏/2‏/2007، 2:10:10 ص – 10‏/1‏/2007، 2:10:10 ص
+ar	J	0	02
+ar	J	1	02
+ar	J	2	02
+ar	J	3	02
+ar	J	4	2–5
+ar	J	5	2 – 2
+ar	J	6	10‏/1‏/2007، 2 ص – 13‏/1‏/2007، 2 ص
+ar	J	7	10‏/1‏/2007، 2 ص – 19‏/2‏/2007، 2 ص
+ar	J	8	10‏/1‏/2007، 2 ص – 14‏/2‏/2008، 2 ص
+ar	J	9	02-01-2 ق.م، 4 م – 10-01-2007 م، 2 ص
+ar	J	10	19‏/2‏/2007، 2 ص – 10‏/1‏/2007، 2 ص
+ar	Jm	0	02:10
+ar	Jm	1	02:10
+ar	Jm	2	02:10
+ar	Jm	3	2:10–2:20
+ar	Jm	4	2:10–5:10
+ar	Jm	5	2:10  – 2:10
+ar	Jm	6	10‏/1‏/2007، 2:10 ص – 13‏/1‏/2007، 2:10 ص
+ar	Jm	7	10‏/1‏/2007، 2:10 ص – 19‏/2‏/2007، 2:10 ص
+ar	Jm	8	10‏/1‏/2007، 2:10 ص – 14‏/2‏/2008، 2:10 ص
+ar	Jm	9	02-01-2 ق.م، 4:07 م – 10-01-2007 م، 2:10 ص
+ar	Jm	10	19‏/2‏/2007، 2:10 ص – 10‏/1‏/2007، 2:10 ص
+ar	C	0	2 ص
+ar	C	1	2 ص
+ar	C	2	2 ص
+ar	C	3	2 ص
+ar	C	4	2–5 ص
+ar	C	5	2 ص – 2 م
+ar	C	6	10‏/1‏/2007، 2 ص – 13‏/1‏/2007، 2 ص
+ar	C	7	10‏/1‏/2007، 2 ص – 19‏/2‏/2007، 2 ص
+ar	C	8	10‏/1‏/2007، 2 ص – 14‏/2‏/2008، 2 ص
+ar	C	9	02-01-2 ق.م، 4 م – 10-01-2007 م، 2 ص
+ar	C	10	19‏/2‏/2007، 2 ص – 10‏/1‏/2007، 2 ص
+ar	Cm	0	2:10 ص
+ar	Cm	1	2:10 ص
+ar	Cm	2	2:10 ص
+ar	Cm	3	2:10–2:20 ص
+ar	Cm	4	2:10–5:10 ص
+ar	Cm	5	2:10 ص – 2:10 م
+ar	Cm	6	10‏/1‏/2007، 2:10 ص – 13‏/1‏/2007، 2:10 ص
+ar	Cm	7	10‏/1‏/2007، 2:10 ص – 19‏/2‏/2007، 2:10 ص
+ar	Cm	8	10‏/1‏/2007، 2:10 ص – 14‏/2‏/2008، 2:10 ص
+ar	Cm	9	02-01-2 ق.م، 4:07 م – 10-01-2007 م، 2:10 ص
+ar	Cm	10	19‏/2‏/2007، 2:10 ص – 10‏/1‏/2007، 2:10 ص
+ar	Bhm	0	2:10 ليلاً
+ar	Bhm	1	2:10 ليلاً
+ar	Bhm	2	2:10 ليلاً
+ar	Bhm	3	2:10–2:20 ليلاً
+ar	Bhm	4	2:10–5:10 فجرًا
+ar	Bhm	5	2:10 ليلاً – 2:10 بعد الظهر
+ar	Bhm	6	10‏/1‏/2007، 2:10 ليلاً – 13‏/1‏/2007، 2:10 ليلاً
+ar	Bhm	7	10‏/1‏/2007، 2:10 ليلاً – 19‏/2‏/2007، 2:10 ليلاً
+ar	Bhm	8	10‏/1‏/2007، 2:10 ليلاً – 14‏/2‏/2008، 2:10 ليلاً
+ar	Bhm	9	02-01-2 ق.م، 4:07 بعد الظهر – 10-01-2007 م، 2:10 ليلاً
+ar	Bhm	10	19‏/2‏/2007، 2:10 ليلاً – 10‏/1‏/2007، 2:10 ليلاً
+ar	hB	0	2 ليلاً
+ar	hB	1	2 ليلاً
+ar	hB	2	2 ليلاً
+ar	hB	3	2 ليلاً
+ar	hB	4	2–5 فجرًا
+ar	hB	5	2 ليلاً – 2 بعد الظهر
+ar	hB	6	10‏/1‏/2007، 2 ليلاً – 13‏/1‏/2007، 2 ليلاً
+ar	hB	7	10‏/1‏/2007، 2 ليلاً – 19‏/2‏/2007، 2 ليلاً
+ar	hB	8	10‏/1‏/2007، 2 ليلاً – 14‏/2‏/2008، 2 ليلاً
+ar	hB	9	02-01-2 ق.م، 4 بعد الظهر – 10-01-2007 م، 2 ليلاً
+ar	hB	10	19‏/2‏/2007، 2 ليلاً – 10‏/1‏/2007، 2 ليلاً
+ar	hmb	0	2:10 ص
+ar	hmb	1	2:10 ص
+ar	hmb	2	2:10 ص
+ar	hmb	3	2:10–2:20 ص
+ar	hmb	4	2:10–5:10 ص
+ar	hmb	5	2:10 ص – 2:10 م
+ar	hmb	6	10‏/1‏/2007، 2:10 ص – 13‏/1‏/2007، 2:10 ص
+ar	hmb	7	10‏/1‏/2007، 2:10 ص – 19‏/2‏/2007، 2:10 ص
+ar	hmb	8	10‏/1‏/2007، 2:10 ص – 14‏/2‏/2008، 2:10 ص
+ar	hmb	9	02-01-2 ق.م، 4:07 م – 10-01-2007 م، 2:10 ص
+ar	hmb	10	19‏/2‏/2007، 2:10 ص – 10‏/1‏/2007، 2:10 ص
+ar	Kmm	0	2:10 ص
+ar	Kmm	1	2:10 ص
+ar	Kmm	2	2:10 ص
+ar	Kmm	3	2:10–2:20 ص
+ar	Kmm	4	2:10–5:10 ص
+ar	Kmm	5	2:10 ص – 2:10 م
+ar	Kmm	6	10‏/1‏/2007، 2:10 ص – 13‏/1‏/2007، 2:10 ص
+ar	Kmm	7	10‏/1‏/2007، 2:10 ص – 19‏/2‏/2007، 2:10 ص
+ar	Kmm	8	10‏/1‏/2007، 2:10 ص – 14‏/2‏/2008، 2:10 ص
+ar	Kmm	9	02-01-2 ق.م، 4:07 م – 10-01-2007 م، 2:10 ص
+ar	Kmm	10	19‏/2‏/2007، 2:10 ص – 10‏/1‏/2007، 2:10 ص
+ar	kmm	0	02:10
+ar	kmm	1	02:10
+ar	kmm	2	02:10
+ar	kmm	3	02:10–02:20
+ar	kmm	4	02:10–05:10
+ar	kmm	5	02:10–14:10
+ar	kmm	6	10‏/1‏/2007، 02:10 – 13‏/1‏/2007، 02:10
+ar	kmm	7	10‏/1‏/2007، 02:10 – 19‏/2‏/2007، 02:10
+ar	kmm	8	10‏/1‏/2007، 02:10 – 14‏/2‏/2008، 02:10
+ar	kmm	9	02-01-2 ق.م، 16:07 – 10-01-2007 م، 02:10
+ar	kmm	10	19‏/2‏/2007، 02:10 – 10‏/1‏/2007، 02:10
+ar	GyMMMd	0	10 يناير 2007 م
+ar	GyMMMd	1	10 يناير 2007 م
+ar	GyMMMd	2	10 يناير 2007 م
+ar	GyMMMd	3	10 يناير 2007 م
+ar	GyMMMd	4	10 يناير 2007 م
+ar	GyMMMd	5	10 يناير 2007 م
+ar	GyMMMd	6	10–13 يناير 2007 م
+ar	GyMMMd	7	10 يناير – 19 فبراير 2007 م
+ar	GyMMMd	8	10 يناير 2007 – 14 فبراير 2008 م
+ar	GyMMMd	9	2 يناير 2 ق.م – 10 يناير 2007 م
+ar	GyMMMd	10	19 فبراير – 10 يناير 2007 م
+ar	yQQQ	0	الربع الأول 2007
+ar	yQQQ	1	الربع الأول 2007
+ar	yQQQ	2	الربع الأول 2007
+ar	yQQQ	3	الربع الأول 2007
+ar	yQQQ	4	الربع الأول 2007
+ar	yQQQ	5	الربع الأول 2007
+ar	yQQQ	6	الربع الأول 2007
+ar	yQQQ	7	الربع الأول 2007 – الربع الأول 2007
+ar	yQQQ	8	الربع الأول 2007 – الربع الأول 2008
+ar	yQQQ	9	الربع الأول 2 – الربع الأول 2007
+ar	yQQQ	10	الربع الأول 2007 – الربع الأول 2007
+ar	yQQQQ	0	الربع الأول 2007
+ar	yQQQQ	1	الربع الأول 2007
+ar	yQQQQ	2	الربع الأول 2007
+ar	yQQQQ	3	الربع الأول 2007
+ar	yQQQQ	4	الربع الأول 2007
+ar	yQQQQ	5	الربع الأول 2007
+ar	yQQQQ	6	الربع الأول 2007
+ar	yQQQQ	7	الربع الأول 2007 – الربع الأول 2007
+ar	yQQQQ	8	الربع الأول 2007 – الربع الأول 2008
+ar	yQQQQ	9	الربع الأول 2 – الربع الأول 2007
+ar	yQQQQ	10	الربع الأول 2007 – الربع الأول 2007
+ar	EEEEdMMMMy	0	الأربعاء، 10 يناير 2007
+ar	EEEEdMMMMy	1	الأربعاء، 10 يناير 2007
+ar	EEEEdMMMMy	2	الأربعاء، 10 يناير 2007
+ar	EEEEdMMMMy	3	الأربعاء، 10 يناير 2007
+ar	EEEEdMMMMy	4	الأربعاء، 10 يناير 2007
+ar	EEEEdMMMMy	5	الأربعاء، 10 يناير 2007
+ar	EEEEdMMMMy	6	الأربعاء، 10 – السبت، 13 يناير، 2007
+ar	EEEEdMMMMy	7	الأربعاء، 10 يناير – الاثنين، 19 فبراير، 2007
+ar	EEEEdMMMMy	8	الأربعاء، 10 يناير 2007 – الخميس، 14 فبراير 2008
+ar	EEEEdMMMMy	9	الخميس, 2 يناير 2 ق.م – الأربعاء, 10 يناير 2007 م
+ar	EEEEdMMMMy	10	الاثنين، 19 فبراير – الأربعاء، 10 يناير، 2007
+ar	MMMMy	0	يناير 2007
+ar	MMMMy	1	يناير 2007
+ar	MMMMy	2	يناير 2007
+ar	MMMMy	3	يناير 2007
+ar	MMMMy	4	يناير 2007
+ar	MMMMy	5	يناير 2007
+ar	MMMMy	6	يناير 2007
+ar	MMMMy	7	يناير – فبراير 2007
+ar	MMMMy	8	يناير 2007 – فبراير 2008
+ar	MMMMy	9	يناير 2 ق.م – يناير 2007 م
+ar	MMMMy	10	فبراير – يناير 2007
+ar	^MMMMd	0	10 يناير
+ar	^MMMMd	1	10 يناير
+ar	^MMMMd	2	10 يناير
+ar	^MMMMd	3	10 يناير
+ar	^MMMMd	4	10 يناير
+ar	^MMMMd	5	10 يناير
+ar	^MMMMd	6	10–13 يناير
+ar	^MMMMd	7	10 يناير – 19 فبراير
+ar	^MMMMd	8	10 يناير 2007 – 14 فبراير 2008
+ar	^MMMMd	9	2 يناير – 10 يناير
+ar	^MMMMd	10	19 فبراير – 10 يناير
+ar	^yMMMM	0	يناير 2007
+ar	^yMMMM	1	يناير 2007
+ar	^yMMMM	2	يناير 2007
+ar	^yMMMM	3	يناير 2007
+ar	^yMMMM	4	يناير 2007
+ar	^yMMMM	5	يناير 2007
+ar	^yMMMM	6	يناير 2007
+ar	^yMMMM	7	يناير – فبراير 2007
+ar	^yMMMM	8	يناير 2007 – فبراير 2008
+ar	^yMMMM	9	يناير 2 ق.م – يناير 2007 م
+ar	^yMMMM	10	فبراير – يناير 2007
+ar	^EEEEMMMMd	0	الأربعاء، 10 يناير
+ar	^EEEEMMMMd	1	الأربعاء، 10 يناير
+ar	^EEEEMMMMd	2	الأربعاء، 10 يناير
+ar	^EEEEMMMMd	3	الأربعاء، 10 يناير
+ar	^EEEEMMMMd	4	الأربعاء، 10 يناير
+ar	^EEEEMMMMd	5	الأربعاء، 10 يناير
+ar	^EEEEMMMMd	6	الأربعاء، 10 – السبت، 13 يناير
+ar	^EEEEMMMMd	7	الأربعاء، 10 يناير – الاثنين، 19 فبراير
+ar	^EEEEMMMMd	8	الأربعاء، 10 يناير 2007 – الخميس، 14 فبراير 2008
+ar	^EEEEMMMMd	9	الخميس، 2 يناير – الأربعاء، 10 يناير
+ar	^EEEEMMMMd	10	الاثنين، 19 فبراير – الأربعاء، 10 يناير
+ar	^jm	0	2:10 ص
+ar	^jm	1	2:10 ص
+ar	^jm	2	2:10 ص
+ar	^jm	3	2:10–2:20 ص
+ar	^jm	4	2:10–5:10 ص
+ar	^jm	5	2:10 ص – 2:10 م
+ar	^jm	6	10‏/1‏/2007، 2:10 ص – 13‏/1‏/2007، 2:10 ص
+ar	^jm	7	10‏/1‏/2007، 2:10 ص – 19‏/2‏/2007، 2:10 ص
+ar	^jm	8	10‏/1‏/2007، 2:10 ص – 14‏/2‏/2008، 2:10 ص
+ar	^jm	9	02-01-2 ق.م، 4:07 م – 10-01-2007 م، 2:10 ص
+ar	^jm	10	19‏/2‏/2007، 2:10 ص – 10‏/1‏/2007، 2:10 ص
+de	y	0	2007
+de	y	1	2007
+de	y	2	2007
+de	y	3	2007
+de	y	4	2007
+de	y	5	2007
+de	y	6	2007
+de	y	7	2007
+de	y	8	2007–2008
+de	y	9	2 v. Chr. – 2007 n. Chr.
+de	y	10	2007
+de	yM	0	1/2007
+de	yM	1	1/2007
+de	yM	2	1/2007
+de	yM	3	1/2007
+de	yM	4	1/2007
+de	yM	5	1/2007
+de	yM	6	1/2007
+de	yM	7	1/2007 – 2/2007
+de	yM	8	1/2007 – 2/2008
+de	yM	9	01/2 v. Chr. – 01/2007 n. Chr.
+de	yM	10	2/2007 – 1/2007
+de	yMMM	0	Jan. 2007
+de	yMMM	1	Jan. 2007
+de	yMMM	2	Jan. 2007
+de	yMMM	3	Jan. 2007
+de	yMMM	4	Jan. 2007
+de	yMMM	5	Jan. 2007
+de	yMMM	6	Jan. 2007
+de	yMMM	7	Jan.–Feb. 2007
+de	yMMM	8	Jan. 2007 – Feb. 2008
+de	yMMM	9	Jan. 2 v. Chr. – Jan. 2007 n. Chr.
+de	yMMM	10	Feb.–Jan. 2007
+de	yMMMd	0	10. Jan. 2007
+de	yMMMd	1	10. Jan. 2007
+de	yMMMd	2	10. Jan. 2007
+de	yMMMd	3	10. Jan. 2007
+de	yMMMd	4	10. Jan. 2007
+de	yMMMd	5	10. Jan. 2007
+de	yMMMd	6	10.–13. Jan. 2007
+de	yMMMd	7	10. Jan. – 19. Feb. 2007
+de	yMMMd	8	10. Jan. 2007 – 14. Feb. 2008
+de	yMMMd	9	2. Jan. 2 v. Chr. – 10. Jan. 2007 n. Chr.
+de	yMMMd	10	19. Feb. – 10. Jan. 2007
+de	yMMMMEEEEd	0	Mittwoch, 10. Januar 2007
+de	yMMMMEEEEd	1	Mittwoch, 10. Januar 2007
+de	yMMMMEEEEd	2	Mittwoch, 10. Januar 2007
+de	yMMMMEEEEd	3	Mittwoch, 10. Januar 2007
+de	yMMMMEEEEd	4	Mittwoch, 10. Januar 2007
+de	yMMMMEEEEd	5	Mittwoch, 10. Januar 2007
+de	yMMMMEEEEd	6	Mittwoch, 10. – Samstag, 13. Januar 2007
+de	yMMMMEEEEd	7	Mittwoch, 10. Januar – Montag, 19. Februar 2007
+de	yMMMMEEEEd	8	Mittwoch, 10. Januar 2007 – Donnerstag, 14. Februar 2008
+de	yMMMMEEEEd	9	Donnerstag, 2. Januar 2 v. Chr. – Mittwoch, 10. Januar 2007 n. Chr.
+de	yMMMMEEEEd	10	Montag, 19. Februar – Mittwoch, 10. Januar 2007
+de	yMd	0	10.1.2007
+de	yMd	1	10.1.2007
+de	yMd	2	10.1.2007
+de	yMd	3	10.1.2007
+de	yMd	4	10.1.2007
+de	yMd	5	10.1.2007
+de	yMd	6	10.–13.01.2007
+de	yMd	7	10.01. – 19.02.2007
+de	yMd	8	10.01.2007 – 14.02.2008
+de	yMd	9	02.01.2 v. Chr. – 10.01.2007 n. Chr.
+de	yMd	10	19.02. – 10.01.2007
+de	yMEd	0	Mi., 10.1.2007
+de	yMEd	1	Mi., 10.1.2007
+de	yMEd	2	Mi., 10.1.2007
+de	yMEd	3	Mi., 10.1.2007
+de	yMEd	4	Mi., 10.1.2007
+de	yMEd	5	Mi., 10.1.2007
+de	yMEd	6	Mi., 10. – Sa., 13.01.2007
+de	yMEd	7	Mi., 10.01. – Mo., 19.02.2007
+de	yMEd	8	Mi., 10.01.2007 – Do., 14.02.2008
+de	yMEd	9	Do., 02.01.2 v. Chr. – Mi., 10.01.2007 n. Chr.
+de	yMEd	10	Mo., 19.02. – Mi., 10.01.2007
+de	MMMd	0	10. Jan.
+de	MMMd	1	10. Jan.
+de	MMMd	2	10. Jan.
+de	MMMd	3	10. Jan.
+de	MMMd	4	10. Jan.
+de	MMMd	5	10. Jan.
+de	MMMd	6	10.–13. Jan.
+de	MMMd	7	10. Jan. – 19. Feb.
+de	MMMd	8	10. Jan. 2007 – 14. Feb. 2008
+de	MMMd	9	2. Jan. – 10. Jan.
+de	MMMd	10	19. Feb. – 10. Jan.
+de	MMMMd	0	10. Januar
+de	MMMMd	1	10. Januar
+de	MMMMd	2	10. Januar
+de	MMMMd	3	10. Januar
+de	MMMMd	4	10. Januar
+de	MMMMd	5	10. Januar
+de	MMMMd	6	10.–13. Januar
+de	MMMMd	7	10. Januar – 19. Februar
+de	MMMMd	8	10. Januar 2007 – 14. Februar 2008
+de	MMMMd	9	2. Januar – 10. Januar
+de	MMMMd	10	19. Februar – 10. Januar
+de	Md	0	10.1.
+de	Md	1	10.1.
+de	Md	2	10.1.
+de	Md	3	10.1.
+de	Md	4	10.1.
+de	Md	5	10.1.
+de	Md	6	10.–13.01.
+de	Md	7	10.01. – 19.02.
+de	Md	8	10.01.2007 – 14.02.2008
+de	Md	9	2.1. – 10.1.
+de	Md	10	19.02. – 10.01.
+de	MEd	0	Mi., 10.1.
+de	MEd	1	Mi., 10.1.
+de	MEd	2	Mi., 10.1.
+de	MEd	3	Mi., 10.1.
+de	MEd	4	Mi., 10.1.
+de	MEd	5	Mi., 10.1.
+de	MEd	6	Mi., 10. – Sa., 13.01.
+de	MEd	7	Mi., 10.01. – Mo., 19.02.
+de	MEd	8	Mi., 10.01.2007 – Do., 14.02.2008
+de	MEd	9	Do., 2.1. – Mi., 10.1.
+de	MEd	10	Mo., 19.02. – Mi., 10.01.
+de	d	0	10
+de	d	1	10
+de	d	2	10
+de	d	3	10
+de	d	4	10
+de	d	5	10
+de	d	6	10.–13.
+de	d	7	10.01. – 19.02.
+de	d	8	10.01.2007 – 14.02.2008
+de	d	9	02.01.2 v. Chr. – 10.01.2007 n. Chr.
+de	d	10	19.02. – 10.01.
+de	Ed	0	Mi., 10.
+de	Ed	1	Mi., 10.
+de	Ed	2	Mi., 10.
+de	Ed	3	Mi., 10.
+de	Ed	4	Mi., 10.
+de	Ed	5	Mi., 10.
+de	Ed	6	Mi., 10. – Sa., 13.
+de	Ed	7	Mi., 10. – Mo., 19.
+de	Ed	8	Mi., 10. – Do., 14.
+de	Ed	9	Do., 2. – Mi., 10.
+de	Ed	10	Mo., 19. – Mi., 10.
+de	MMM	0	Jan
+de	MMM	1	Jan
+de	MMM	2	Jan
+de	MMM	3	Jan
+de	MMM	4	Jan
+de	MMM	5	Jan
+de	MMM	6	Jan
+de	MMM	7	Jan.–Feb.
+de	MMM	8	Jan. 2007 – Feb. 2008
+de	MMM	9	Jan – Jan
+de	MMM	10	Feb.–Jan.
+de	MMMM	0	Januar
+de	MMMM	1	Januar
+de	MMMM	2	Januar
+de	MMMM	3	Januar
+de	MMMM	4	Januar
+de	MMMM	5	Januar
+de	MMMM	6	Januar
+de	MMMM	7	Januar–Februar
+de	MMMM	8	Januar 2007 – Februar 2008
+de	MMMM	9	Januar – Januar
+de	MMMM	10	Februar–Januar
+de	LLLL	0	Januar
+de	LLLL	1	Januar
+de	LLLL	2	Januar
+de	LLLL	3	Januar
+de	LLLL	4	Januar
+de	LLLL	5	Januar
+de	LLLL	6	Januar
+de	LLLL	7	Januar – Februar
+de	LLLL	8	Januar – Februar
+de	LLLL	9	Januar – Januar
+de	LLLL	10	Februar – Januar
+de	hm	0	2:10 AM
+de	hm	1	2:10 AM
+de	hm	2	2:10 AM
+de	hm	3	2:10–2:20 AM
+de	hm	4	2:10–5:10 AM
+de	hm	5	2:10 AM – 2:10 PM
+de	hm	6	10.1.2007, 2:10 AM – 13.1.2007, 2:10 AM
+de	hm	7	10.1.2007, 2:10 AM – 19.2.2007, 2:10 AM
+de	hm	8	10.1.2007, 2:10 AM – 14.2.2008, 2:10 AM
+de	hm	9	02.01.2 v. Chr., 4:07 PM – 10.01.2007 n. Chr., 2:10 AM
+de	hm	10	19.2.2007, 2:10 AM – 10.1.2007, 2:10 AM
+de	Hm	0	02:10
+de	Hm	1	02:10
+de	Hm	2	02:10
+de	Hm	3	02:10–02:20 Uhr
+de	Hm	4	02:10–05:10 Uhr
+de	Hm	5	02:10–14:10 Uhr
+de	Hm	6	10.1.2007, 02:10 – 13.1.2007, 02:10
+de	Hm	7	10.1.2007, 02:10 – 19.2.2007, 02:10
+de	Hm	8	10.1.2007, 02:10 – 14.2.2008, 02:10
+de	Hm	9	02.01.2 v. Chr., 16:07 – 10.01.2007 n. Chr., 02:10
+de	Hm	10	19.2.2007, 02:10 – 10.1.2007, 02:10
+de	jm	0	02:10
+de	jm	1	02:10
+de	jm	2	02:10
+de	jm	3	02:10–02:20 Uhr
+de	jm	4	02:10–05:10 Uhr
+de	jm	5	02:10–14:10 Uhr
+de	jm	6	10.1.2007, 02:10 – 13.1.2007, 02:10
+de	jm	7	10.1.2007, 02:10 – 19.2.2007, 02:10
+de	jm	8	10.1.2007, 02:10 – 14.2.2008, 02:10
+de	jm	9	02.01.2 v. Chr., 16:07 – 10.01.2007 n. Chr., 02:10
+de	jm	10	19.2.2007, 02:10 – 10.1.2007, 02:10
+de	hmm	0	2:10 AM
+de	hmm	1	2:10 AM
+de	hmm	2	2:10 AM
+de	hmm	3	2:10–2:20 AM
+de	hmm	4	2:10–5:10 AM
+de	hmm	5	2:10 AM – 2:10 PM
+de	hmm	6	10.1.2007, 2:10 AM – 13.1.2007, 2:10 AM
+de	hmm	7	10.1.2007, 2:10 AM – 19.2.2007, 2:10 AM
+de	hmm	8	10.1.2007, 2:10 AM – 14.2.2008, 2:10 AM
+de	hmm	9	02.01.2 v. Chr., 4:07 PM – 10.01.2007 n. Chr., 2:10 AM
+de	hmm	10	19.2.2007, 2:10 AM – 10.1.2007, 2:10 AM
+de	jmm	0	02:10
+de	jmm	1	02:10
+de	jmm	2	02:10
+de	jmm	3	02:10–02:20 Uhr
+de	jmm	4	02:10–05:10 Uhr
+de	jmm	5	02:10–14:10 Uhr
+de	jmm	6	10.1.2007, 02:10 – 13.1.2007, 02:10
+de	jmm	7	10.1.2007, 02:10 – 19.2.2007, 02:10
+de	jmm	8	10.1.2007, 02:10 – 14.2.2008, 02:10
+de	jmm	9	02.01.2 v. Chr., 16:07 – 10.01.2007 n. Chr., 02:10
+de	jmm	10	19.2.2007, 02:10 – 10.1.2007, 02:10
+de	hmv	0	2:10 AM Los Angeles (Ortszeit)
+de	hmv	1	2:10 AM Los Angeles (Ortszeit)
+de	hmv	2	2:10 AM Los Angeles (Ortszeit)
+de	hmv	3	2:10–2:20 AM Los Angeles (Ortszeit)
+de	hmv	4	2:10–5:10 AM Los Angeles (Ortszeit)
+de	hmv	5	2:10 AM – 2:10 PM Los Angeles (Ortszeit)
+de	hmv	6	10.1.2007, 2:10 AM Los Angeles (Ortszeit) – 13.1.2007, 2:10 AM Los Angeles (Ortszeit)
+de	hmv	7	10.1.2007, 2:10 AM Los Angeles (Ortszeit) – 19.2.2007, 2:10 AM Los Angeles (Ortszeit)
+de	hmv	8	10.1.2007, 2:10 AM Los Angeles (Ortszeit) – 14.2.2008, 2:10 AM Los Angeles (Ortszeit)
+de	hmv	9	02.01.2 v. Chr., 4:07 PM Los Angeles (Ortszeit) – 10.01.2007 n. Chr., 2:10 AM Los Angeles (Ortszeit)
+de	hmv	10	19.2.2007, 2:10 AM Los Angeles (Ortszeit) – 10.1.2007, 2:10 AM Los Angeles (Ortszeit)
+de	hmz	0	2:10 AM GMT-8
+de	hmz	1	2:10 AM GMT-8
+de	hmz	2	2:10 AM GMT-8
+de	hmz	3	2:10–2:20 AM GMT-8
+de	hmz	4	2:10–5:10 AM GMT-8
+de	hmz	5	2:10 AM – 2:10 PM GMT-8
+de	hmz	6	10.1.2007, 2:10 AM GMT-8 – 13.1.2007, 2:10 AM GMT-8
+de	hmz	7	10.1.2007, 2:10 AM GMT-8 – 19.2.2007, 2:10 AM GMT-8
+de	hmz	8	10.1.2007, 2:10 AM GMT-8 – 14.2.2008, 2:10 AM GMT-8
+de	hmz	9	02.01.2 v. Chr., 4:07 PM GMT-7:52:58 – 10.01.2007 n. Chr., 2:10 AM GMT-8
+de	hmz	10	19.2.2007, 2:10 AM GMT-8 – 10.1.2007, 2:10 AM GMT-8
+de	Hmv	0	02:10 Los Angeles (Ortszeit)
+de	Hmv	1	02:10 Los Angeles (Ortszeit)
+de	Hmv	2	02:10 Los Angeles (Ortszeit)
+de	Hmv	3	02:10–02:20 Uhr Los Angeles (Ortszeit)
+de	Hmv	4	02:10–05:10 Uhr Los Angeles (Ortszeit)
+de	Hmv	5	02:10–14:10 Uhr Los Angeles (Ortszeit)
+de	Hmv	6	10.1.2007, 02:10 Los Angeles (Ortszeit) – 13.1.2007, 02:10 Los Angeles (Ortszeit)
+de	Hmv	7	10.1.2007, 02:10 Los Angeles (Ortszeit) – 19.2.2007, 02:10 Los Angeles (Ortszeit)
+de	Hmv	8	10.1.2007, 02:10 Los Angeles (Ortszeit) – 14.2.2008, 02:10 Los Angeles (Ortszeit)
+de	Hmv	9	02.01.2 v. Chr., 16:07 Los Angeles (Ortszeit) – 10.01.2007 n. Chr., 02:10 Los Angeles (Ortszeit)
+de	Hmv	10	19.2.2007, 02:10 Los Angeles (Ortszeit) – 10.1.2007, 02:10 Los Angeles (Ortszeit)
+de	Hmz	0	02:10 GMT-8
+de	Hmz	1	02:10 GMT-8
+de	Hmz	2	02:10 GMT-8
+de	Hmz	3	02:10–02:20 Uhr GMT-8
+de	Hmz	4	02:10–05:10 Uhr GMT-8
+de	Hmz	5	02:10–14:10 Uhr GMT-8
+de	Hmz	6	10.1.2007, 02:10 GMT-8 – 13.1.2007, 02:10 GMT-8
+de	Hmz	7	10.1.2007, 02:10 GMT-8 – 19.2.2007, 02:10 GMT-8
+de	Hmz	8	10.1.2007, 02:10 GMT-8 – 14.2.2008, 02:10 GMT-8
+de	Hmz	9	02.01.2 v. Chr., 16:07 GMT-7:52:58 – 10.01.2007 n. Chr., 02:10 GMT-8
+de	Hmz	10	19.2.2007, 02:10 GMT-8 – 10.1.2007, 02:10 GMT-8
+de	h	0	2 AM
+de	h	1	2 AM
+de	h	2	2 AM
+de	h	3	2 AM
+de	h	4	2 – 5 AM
+de	h	5	2 AM – 2 PM
+de	h	6	10.1.2007, 2 AM – 13.1.2007, 2 AM
+de	h	7	10.1.2007, 2 AM – 19.2.2007, 2 AM
+de	h	8	10.1.2007, 2 AM – 14.2.2008, 2 AM
+de	h	9	02.01.2 v. Chr., 4 PM – 10.01.2007 n. Chr., 2 AM
+de	h	10	19.2.2007, 2 AM – 10.1.2007, 2 AM
+de	H	0	02 Uhr
+de	H	1	02 Uhr
+de	H	2	02 Uhr
+de	H	3	02 Uhr
+de	H	4	02–05 Uhr
+de	H	5	02–14 Uhr
+de	H	6	10.1.2007, 02 Uhr – 13.1.2007, 02 Uhr
+de	H	7	10.1.2007, 02 Uhr – 19.2.2007, 02 Uhr
+de	H	8	10.1.2007, 02 Uhr – 14.2.2008, 02 Uhr
+de	H	9	02.01.2 v. Chr., 16 Uhr – 10.01.2007 n. Chr., 02 Uhr
+de	H	10	19.2.2007, 02 Uhr – 10.1.2007, 02 Uhr
+de	j	0	02 Uhr
+de	j	1	02 Uhr
+de	j	2	02 Uhr
+de	j	3	02 Uhr
+de	j	4	02–05 Uhr
+de	j	5	02–14 Uhr
+de	j	6	10.1.2007, 02 Uhr – 13.1.2007, 02 Uhr
+de	j	7	10.1.2007, 02 Uhr – 19.2.2007, 02 Uhr
+de	j	8	10.1.2007, 02 Uhr – 14.2.2008, 02 Uhr
+de	j	9	02.01.2 v. Chr., 16 Uhr – 10.01.2007 n. Chr., 02 Uhr
+de	j	10	19.2.2007, 02 Uhr – 10.1.2007, 02 Uhr
+de	hms	0	2:10:10 AM
+de	hms	1	2:10:10 AM
+de	hms	2	2:10:10 AM – 2:10:15 AM
+de	hms	3	2:10:10 AM – 2:20:10 AM
+de	hms	4	2:10:10 AM – 5:10:10 AM
+de	hms	5	2:10:10 AM – 2:10:10 PM
+de	hms	6	10.1.2007, 2:10:10 AM – 13.1.2007, 2:10:10 AM
+de	hms	7	10.1.2007, 2:10:10 AM – 19.2.2007, 2:10:10 AM
+de	hms	8	10.1.2007, 2:10:10 AM – 14.2.2008, 2:10:10 AM
+de	hms	9	02.01.2 v. Chr., 4:07:02 PM – 10.01.2007 n. Chr., 2:10:10 AM
+de	hms	10	19.2.2007, 2:10:10 AM – 10.1.2007, 2:10:10 AM
+de	yMdjm	0	10.1.2007, 02:10
+de	yMdjm	1	10.1.2007, 02:10
+de	yMdjm	2	10.1.2007, 02:10
+de	yMdjm	3	10.1.2007, 02:10–02:20 Uhr
+de	yMdjm	4	10.1.2007, 02:10–05:10 Uhr
+de	yMdjm	5	10.1.2007, 02:10–14:10 Uhr
+de	yMdjm	6	10.1.2007, 02:10 – 13.1.2007, 02:10
+de	yMdjm	7	10.1.2007, 02:10 – 19.2.2007, 02:10
+de	yMdjm	8	10.1.2007, 02:10 – 14.2.2008, 02:10
+de	yMdjm	9	02.01.2 v. Chr., 16:07 – 10.01.2007 n. Chr., 02:10
+de	yMdjm	10	19.2.2007, 02:10 – 10.1.2007, 02:10
+de	yMMMdhm	0	10. Jan. 2007, 2:10 AM
+de	yMMMdhm	1	10. Jan. 2007, 2:10 AM
+de	yMMMdhm	2	10. Jan. 2007, 2:10 AM
+de	yMMMdhm	3	10. Jan. 2007, 2:10–2:20 AM
+de	yMMMdhm	4	10. Jan. 2007, 2:10–5:10 AM
+de	yMMMdhm	5	10. Jan. 2007, 2:10 AM – 2:10 PM
+de	yMMMdhm	6	10. Jan. 2007, 2:10 AM – 13. Jan. 2007, 2:10 AM
+de	yMMMdhm	7	10. Jan. 2007, 2:10 AM – 19. Feb. 2007, 2:10 AM
+de	yMMMdhm	8	10. Jan. 2007, 2:10 AM – 14. Feb. 2008, 2:10 AM
+de	yMMMdhm	9	2. Jan. 2 v. Chr., 4:07 PM – 10. Jan. 2007 n. Chr., 2:10 AM
+de	yMMMdhm	10	19. Feb. 2007, 2:10 AM – 10. Jan. 2007, 2:10 AM
+de	MMMMdHm	0	10. Januar um 02:10
+de	MMMMdHm	1	10. Januar um 02:10
+de	MMMMdHm	2	10. Januar um 02:10
+de	MMMMdHm	3	10. Januar, 02:10–02:20 Uhr
+de	MMMMdHm	4	10. Januar, 02:10–05:10 Uhr
+de	MMMMdHm	5	10. Januar, 02:10–14:10 Uhr
+de	MMMMdHm	6	10. Januar um 02:10 – 13. Januar um 02:10
+de	MMMMdHm	7	10. Januar um 02:10 – 19. Februar um 02:10
+de	MMMMdHm	8	10. Januar 2007 um 02:10 – 14. Februar 2008 um 02:10
+de	MMMMdHm	9	2. Januar 2 v. Chr. um 16:07 – 10. Januar 2007 n. Chr. um 02:10
+de	MMMMdHm	10	19. Februar um 02:10 – 10. Januar um 02:10
+de	yMMMMEEEEdjmz	0	Mittwoch, 10. Januar 2007 um 02:10 GMT-8
+de	yMMMMEEEEdjmz	1	Mittwoch, 10. Januar 2007 um 02:10 GMT-8
+de	yMMMMEEEEdjmz	2	Mittwoch, 10. Januar 2007 um 02:10 GMT-8
+de	yMMMMEEEEdjmz	3	Mittwoch, 10. Januar 2007, 02:10–02:20 Uhr GMT-8
+de	yMMMMEEEEdjmz	4	Mittwoch, 10. Januar 2007, 02:10–05:10 Uhr GMT-8
+de	yMMMMEEEEdjmz	5	Mittwoch, 10. Januar 2007, 02:10–14:10 Uhr GMT-8
+de	yMMMMEEEEdjmz	6	Mittwoch, 10. Januar 2007 um 02:10 GMT-8 – Samstag, 13. Januar 2007 um 02:10 GMT-8
+de	yMMMMEEEEdjmz	7	Mittwoch, 10. Januar 2007 um 02:10 GMT-8 – Montag, 19. Februar 2007 um 02:10 GMT-8
+de	yMMMMEEEEdjmz	8	Mittwoch, 10. Januar 2007 um 02:10 GMT-8 – Donnerstag, 14. Februar 2008 um 02:10 GMT-8
+de	yMMMMEEEEdjmz	9	2 Januar -1 v. Chr., Donnerstag um 16:07 GMT-7:52:58 – 10 Januar 2007 n. Chr., Mittwoch um 02:10 GMT-8
+de	yMMMMEEEEdjmz	10	Montag, 19. Februar 2007 um 02:10 GMT-8 – Mittwoch, 10. Januar 2007 um 02:10 GMT-8
+de	jmmss	0	02:10:10
+de	jmmss	1	02:10:10
+de	jmmss	2	02:10:10 – 02:10:15
+de	jmmss	3	02:10:10 – 02:20:10
+de	jmmss	4	02:10:10 – 05:10:10
+de	jmmss	5	02:10:10 – 14:10:10
+de	jmmss	6	10.1.2007, 02:10:10 – 13.1.2007, 02:10:10
+de	jmmss	7	10.1.2007, 02:10:10 – 19.2.2007, 02:10:10
+de	jmmss	8	10.1.2007, 02:10:10 – 14.2.2008, 02:10:10
+de	jmmss	9	02.01.2 v. Chr., 16:07:02 – 10.01.2007 n. Chr., 02:10:10
+de	jmmss	10	19.2.2007, 02:10:10 – 10.1.2007, 02:10:10
+de	J	0	02 Uhr
+de	J	1	02 Uhr
+de	J	2	02 Uhr
+de	J	3	02 Uhr
+de	J	4	02–05 Uhr
+de	J	5	02–14 Uhr
+de	J	6	10.1.2007, 02 Uhr – 13.1.2007, 02 Uhr
+de	J	7	10.1.2007, 02 Uhr – 19.2.2007, 02 Uhr
+de	J	8	10.1.2007, 02 Uhr – 14.2.2008, 02 Uhr
+de	J	9	02.01.2 v. Chr., 16 Uhr – 10.01.2007 n. Chr., 02 Uhr
+de	J	10	19.2.2007, 02 Uhr – 10.1.2007, 02 Uhr
+de	Jm	0	02:10
+de	Jm	1	02:10
+de	Jm	2	02:10
+de	Jm	3	02:10–02:20 Uhr
+de	Jm	4	02:10–05:10 Uhr
+de	Jm	5	02:10–14:10 Uhr
+de	Jm	6	10.1.2007, 02:10 – 13.1.2007, 02:10
+de	Jm	7	10.1.2007, 02:10 – 19.2.2007, 02:10
+de	Jm	8	10.1.2007, 02:10 – 14.2.2008, 02:10
+de	Jm	9	02.01.2 v. Chr., 16:07 – 10.01.2007 n. Chr., 02:10
+de	Jm	10	19.2.2007, 02:10 – 10.1.2007, 02:10
+de	C	0	02 Uhr
+de	C	1	02 Uhr
+de	C	2	02 Uhr
+de	C	3	02 Uhr
+de	C	4	02–05 Uhr
+de	C	5	02–14 Uhr
+de	C	6	10.1.2007, 02 Uhr – 13.1.2007, 02 Uhr
+de	C	7	10.1.2007, 02 Uhr – 19.2.2007, 02 Uhr
+de	C	8	10.1.2007, 02 Uhr – 14.2.2008, 02 Uhr
+de	C	9	02.01.2 v. Chr., 16 Uhr – 10.01.2007 n. Chr., 02 Uhr
+de	C	10	19.2.2007, 02 Uhr – 10.1.2007, 02 Uhr
+de	Cm	0	02:10
+de	Cm	1	02:10
+de	Cm	2	02:10
+de	Cm	3	02:10–02:20 Uhr
+de	Cm	4	02:10–05:10 Uhr
+de	Cm	5	02:10–14:10 Uhr
+de	Cm	6	10.1.2007, 02:10 – 13.1.2007, 02:10
+de	Cm	7	10.1.2007, 02:10 – 19.2.2007, 02:10
+de	Cm	8	10.1.2007, 02:10 – 14.2.2008, 02:10
+de	Cm	9	02.01.2 v. Chr., 16:07 – 10.01.2007 n. Chr., 02:10
+de	Cm	10	19.2.2007, 02:10 – 10.1.2007, 02:10
+de	Bhm	0	2:10 nachts
+de	Bhm	1	2:10 nachts
+de	Bhm	2	2:10 nachts
+de	Bhm	3	2:10 – 2:20 Uhr nachts
+de	Bhm	4	2:10 – 5:10 Uhr morgens
+de	Bhm	5	2:10 Uhr nachts – 2:10 Uhr nachm.
+de	Bhm	6	10.1.2007, 2:10 nachts – 13.1.2007, 2:10 nachts
+de	Bhm	7	10.1.2007, 2:10 nachts – 19.2.2007, 2:10 nachts
+de	Bhm	8	10.1.2007, 2:10 nachts – 14.2.2008, 2:10 nachts
+de	Bhm	9	02.01.2 v. Chr., 4:07 nachm. – 10.01.2007 n. Chr., 2:10 nachts
+de	Bhm	10	19.2.2007, 2:10 nachts – 10.1.2007, 2:10 nachts
+de	hB	0	2 Uhr nachts
+de	hB	1	2 Uhr nachts
+de	hB	2	2 Uhr nachts
+de	hB	3	2 Uhr nachts
+de	hB	4	2–5 Uhr morgens
+de	hB	5	2 Uhr nachts – 2 Uhr nachm.
+de	hB	6	10.1.2007, 2 Uhr nachts – 13.1.2007, 2 Uhr nachts
+de	hB	7	10.1.2007, 2 Uhr nachts – 19.2.2007, 2 Uhr nachts
+de	hB	8	10.1.2007, 2 Uhr nachts – 14.2.2008, 2 Uhr nachts
+de	hB	9	02.01.2 v. Chr., 4 Uhr nachm. – 10.01.2007 n. Chr., 2 Uhr nachts
+de	hB	10	19.2.2007, 2 Uhr nachts – 10.1.2007, 2 Uhr nachts
+de	hmb	0	2:10 AM
+de	hmb	1	2:10 AM
+de	hmb	2	2:10 AM
+de	hmb	3	2:10–2:20 AM
+de	hmb	4	2:10–5:10 AM
+de	hmb	5	2:10 AM – 2:10 PM
+de	hmb	6	10.1.2007, 2:10 AM – 13.1.2007, 2:10 AM
+de	hmb	7	10.1.2007, 2:10 AM – 19.2.2007, 2:10 AM
+de	hmb	8	10.1.2007, 2:10 AM – 14.2.2008, 2:10 AM
+de	hmb	9	02.01.2 v. Chr., 4:07 PM – 10.01.2007 n. Chr., 2:10 AM
+de	hmb	10	19.2.2007, 2:10 AM – 10.1.2007, 2:10 AM
+de	Kmm	0	2:10 AM
+de	Kmm	1	2:10 AM
+de	Kmm	2	2:10 AM
+de	Kmm	3	2:10–2:20 AM
+de	Kmm	4	2:10–5:10 AM
+de	Kmm	5	2:10 AM – 2:10 PM
+de	Kmm	6	10.1.2007, 2:10 AM – 13.1.2007, 2:10 AM
+de	Kmm	7	10.1.2007, 2:10 AM – 19.2.2007, 2:10 AM
+de	Kmm	8	10.1.2007, 2:10 AM – 14.2.2008, 2:10 AM
+de	Kmm	9	02.01.2 v. Chr., 4:07 PM – 10.01.2007 n. Chr., 2:10 AM
+de	Kmm	10	19.2.2007, 2:10 AM – 10.1.2007, 2:10 AM
+de	kmm	0	02:10
+de	kmm	1	02:10
+de	kmm	2	02:10
+de	kmm	3	02:10–02:20 Uhr
+de	kmm	4	02:10–05:10 Uhr
+de	kmm	5	02:10–14:10 Uhr
+de	kmm	6	10.1.2007, 02:10 – 13.1.2007, 02:10
+de	kmm	7	10.1.2007, 02:10 – 19.2.2007, 02:10
+de	kmm	8	10.1.2007, 02:10 – 14.2.2008, 02:10
+de	kmm	9	02.01.2 v. Chr., 16:07 – 10.01.2007 n. Chr., 02:10
+de	kmm	10	19.2.2007, 02:10 – 10.1.2007, 02:10
+de	GyMMMd	0	10. Jan. 2007 n. Chr.
+de	GyMMMd	1	10. Jan. 2007 n. Chr.
+de	GyMMMd	2	10. Jan. 2007 n. Chr.
+de	GyMMMd	3	10. Jan. 2007 n. Chr.
+de	GyMMMd	4	10. Jan. 2007 n. Chr.
+de	GyMMMd	5	10. Jan. 2007 n. Chr.
+de	GyMMMd	6	10.–13. Jan. 2007 n. Chr.
+de	GyMMMd	7	10. Jan. – 19. Feb. 2007 n. Chr.
+de	GyMMMd	8	10. Jan. 2007 – 14. Feb. 2008 n. Chr.
+de	GyMMMd	9	2. Jan. 2 v. Chr. – 10. Jan. 2007 n. Chr.
+de	GyMMMd	10	19. Feb. – 10. Jan. 2007 n. Chr.
+de	yQQQ	0	Q1 2007
+de	yQQQ	1	Q1 2007
+de	yQQQ	2	Q1 2007
+de	yQQQ	3	Q1 2007
+de	yQQQ	4	Q1 2007
+de	yQQQ	5	Q1 2007
+de	yQQQ	6	Q1 2007
+de	yQQQ	7	Q1 2007 – Q1 2007
+de	yQQQ	8	Q1 2007 – Q1 2008
+de	yQQQ	9	Q1 2 – Q1 2007
+de	yQQQ	10	Q1 2007 – Q1 2007
+de	yQQQQ	0	1. Quartal 2007
+de	yQQQQ	1	1. Quartal 2007
+de	yQQQQ	2	1. Quartal 2007
+de	yQQQQ	3	1. Quartal 2007
+de	yQQQQ	4	1. Quartal 2007
+de	yQQQQ	5	1. Quartal 2007
+de	yQQQQ	6	1. Quartal 2007
+de	yQQQQ	7	1. Quartal 2007 – 1. Quartal 2007
+de	yQQQQ	8	1. Quartal 2007 – 1. Quartal 2008
+de	yQQQQ	9	1. Quartal 2 – 1. Quartal 2007
+de	yQQQQ	10	1. Quartal 2007 – 1. Quartal 2007
+de	EEEEdMMMMy	0	Mittwoch, 10. Januar 2007
+de	EEEEdMMMMy	1	Mittwoch, 10. Januar 2007
+de	EEEEdMMMMy	2	Mittwoch, 10. Januar 2007
+de	EEEEdMMMMy	3	Mittwoch, 10. Januar 2007
+de	EEEEdMMMMy	4	Mittwoch, 10. Januar 2007
+de	EEEEdMMMMy	5	Mittwoch, 10. Januar 2007
+de	EEEEdMMMMy	6	Mittwoch, 10. – Samstag, 13. Januar 2007
+de	EEEEdMMMMy	7	Mittwoch, 10. Januar – Montag, 19. Februar 2007
+de	EEEEdMMMMy	8	Mittwoch, 10. Januar 2007 – Donnerstag, 14. Februar 2008
+de	EEEEdMMMMy	9	Donnerstag, 2. Januar 2 v. Chr. – Mittwoch, 10. Januar 2007 n. Chr.
+de	EEEEdMMMMy	10	Montag, 19. Februar – Mittwoch, 10. Januar 2007
+de	MMMMy	0	Januar 2007
+de	MMMMy	1	Januar 2007
+de	MMMMy	2	Januar 2007
+de	MMMMy	3	Januar 2007
+de	MMMMy	4	Januar 2007
+de	MMMMy	5	Januar 2007
+de	MMMMy	6	Januar 2007
+de	MMMMy	7	Januar–Februar 2007
+de	MMMMy	8	Januar 2007 – Februar 2008
+de	MMMMy	9	Januar 2 v. Chr. – Januar 2007 n. Chr.
+de	MMMMy	10	Februar–Januar 2007
+de	^MMMMd	0	10. Januar
+de	^MMMMd	1	10. Januar
+de	^MMMMd	2	10. Januar
+de	^MMMMd	3	10. Januar
+de	^MMMMd	4	10. Januar
+de	^MMMMd	5	10. Januar
+de	^MMMMd	6	10.–13. Januar
+de	^MMMMd	7	10. Januar – 19. Februar
+de	^MMMMd	8	10. Januar 2007 – 14. Februar 2008
+de	^MMMMd	9	2. Januar – 10. Januar
+de	^MMMMd	10	19. Februar – 10. Januar
+de	^yMMMM	0	Januar 2007
+de	^yMMMM	1	Januar 2007
+de	^yMMMM	2	Januar 2007
+de	^yMMMM	3	Januar 2007
+de	^yMMMM	4	Januar 2007
+de	^yMMMM	5	Januar 2007
+de	^yMMMM	6	Januar 2007
+de	^yMMMM	7	Januar–Februar 2007
+de	^yMMMM	8	Januar 2007 – Februar 2008
+de	^yMMMM	9	Januar 2 v. Chr. – Januar 2007 n. Chr.
+de	^yMMMM	10	Februar–Januar 2007
+de	^EEEEMMMMd	0	Mittwoch, 10. Januar
+de	^EEEEMMMMd	1	Mittwoch, 10. Januar
+de	^EEEEMMMMd	2	Mittwoch, 10. Januar
+de	^EEEEMMMMd	3	Mittwoch, 10. Januar
+de	^EEEEMMMMd	4	Mittwoch, 10. Januar
+de	^EEEEMMMMd	5	Mittwoch, 10. Januar
+de	^EEEEMMMMd	6	Mittwoch, 10. – Samstag, 13. Januar
+de	^EEEEMMMMd	7	Mittwoch, 10. Januar – Montag, 19. Februar
+de	^EEEEMMMMd	8	Mittwoch, 10. Januar 2007 – Donnerstag, 14. Februar 2008
+de	^EEEEMMMMd	9	Donnerstag, 2. Januar – Mittwoch, 10. Januar
+de	^EEEEMMMMd	10	Montag, 19. Februar – Mittwoch, 10. Januar
+de	^jm	0	02:10
+de	^jm	1	02:10
+de	^jm	2	02:10
+de	^jm	3	02:10–02:20 Uhr
+de	^jm	4	02:10–05:10 Uhr
+de	^jm	5	02:10–14:10 Uhr
+de	^jm	6	10.1.2007, 02:10 – 13.1.2007, 02:10
+de	^jm	7	10.1.2007, 02:10 – 19.2.2007, 02:10
+de	^jm	8	10.1.2007, 02:10 – 14.2.2008, 02:10
+de	^jm	9	02.01.2 v. Chr., 16:07 – 10.01.2007 n. Chr., 02:10
+de	^jm	10	19.2.2007, 02:10 – 10.1.2007, 02:10
+en	y	0	2007
+en	y	1	2007
+en	y	2	2007
+en	y	3	2007
+en	y	4	2007
+en	y	5	2007
+en	y	6	2007
+en	y	7	2007
+en	y	8	2007 – 2008
+en	y	9	2 BC – 2007 AD
+en	y	10	2007
+en	yM	0	1/2007
+en	yM	1	1/2007
+en	yM	2	1/2007
+en	yM	3	1/2007
+en	yM	4	1/2007
+en	yM	5	1/2007
+en	yM	6	1/2007
+en	yM	7	1/2007 – 2/2007
+en	yM	8	1/2007 – 2/2008
+en	yM	9	1/2 BC – 1/2007 AD
+en	yM	10	2/2007 – 1/2007
+en	yMMM	0	Jan 2007
+en	yMMM	1	Jan 2007
+en	yMMM	2	Jan 2007
+en	yMMM	3	Jan 2007
+en	yMMM	4	Jan 2007
+en	yMMM	5	Jan 2007
+en	yMMM	6	Jan 2007
+en	yMMM	7	Jan – Feb 2007
+en	yMMM	8	Jan 2007 – Feb 2008
+en	yMMM	9	Jan 2 BC – Jan 2007 AD
+en	yMMM	10	Feb – Jan 2007
+en	yMMMd	0	Jan 10, 2007
+en	yMMMd	1	Jan 10, 2007
+en	yMMMd	2	Jan 10, 2007
+en	yMMMd	3	Jan 10, 2007
+en	yMMMd	4	Jan 10, 2007
+en	yMMMd	5	Jan 10, 2007
+en	yMMMd	6	Jan 10 – 13, 2007
+en	yMMMd	7	Jan 10 – Feb 19, 2007
+en	yMMMd	8	Jan 10, 2007 – Feb 14, 2008
+en	yMMMd	9	Jan 2, 2 BC – Jan 10, 2007 AD
+en	yMMMd	10	Feb 19 – Jan 10, 2007
+en	yMMMMEEEEd	0	Wednesday, January 10, 2007
+en	yMMMMEEEEd	1	Wednesday, January 10, 2007
+en	yMMMMEEEEd	2	Wednesday, January 10, 2007
+en	yMMMMEEEEd	3	Wednesday, January 10, 2007
+en	yMMMMEEEEd	4	Wednesday, January 10, 2007
+en	yMMMMEEEEd	5	Wednesday, January 10, 2007
+en	yMMMMEEEEd	6	Wednesday, January 10 – Saturday, January 13, 2007
+en	yMMMMEEEEd	7	Wednesday, January 10 – Monday, February 19, 2007
+en	yMMMMEEEEd	8	Wednesday, January 10, 2007 – Thursday, February 14, 2008
+en	yMMMMEEEEd	9	Thursday, January 2, 2 BC – Wednesday, January 10, 2007 AD
+en	yMMMMEEEEd	10	Monday, February 19 – Wednesday, January 10, 2007
+en	yMd	0	1/10/2007
+en	yMd	1	1/10/2007
+en	yMd	2	1/10/2007
+en	yMd	3	1/10/2007
+en	yMd	4	1/10/2007
+en	yMd	5	1/10/2007
+en	yMd	6	1/10/2007 – 1/13/2007
+en	yMd	7	1/10/2007 – 2/19/2007
+en	yMd	8	1/10/2007 – 2/14/2008
+en	yMd	9	1/2/2 BC – 1/10/2007 AD
+en	yMd	10	2/19/2007 – 1/10/2007
+en	yMEd	0	Wed, 1/10/2007
+en	yMEd	1	Wed, 1/10/2007
+en	yMEd	2	Wed, 1/10/2007
+en	yMEd	3	Wed, 1/10/2007
+en	yMEd	4	Wed, 1/10/2007
+en	yMEd	5	Wed, 1/10/2007
+en	yMEd	6	Wed, 1/10/2007 – Sat, 1/13/2007
+en	yMEd	7	Wed, 1/10/2007 – Mon, 2/19/2007
+en	yMEd	8	Wed, 1/10/2007 – Thu, 2/14/2008
+en	yMEd	9	Thu, 1/2/2 BC – Wed, 1/10/2007 AD
+en	yMEd	10	Mon, 2/19/2007 – Wed, 1/10/2007
+en	MMMd	0	Jan 10
+en	MMMd	1	Jan 10
+en	MMMd	2	Jan 10
+en	MMMd	3	Jan 10
+en	MMMd	4	Jan 10
+en	MMMd	5	Jan 10
+en	MMMd	6	Jan 10 – 13
+en	MMMd	7	Jan 10 – Feb 19
+en	MMMd	8	Jan 10, 2007 – Feb 14, 2008
+en	MMMd	9	Jan 2 – Jan 10
+en	MMMd	10	Feb 19 – Jan 10
+en	MMMMd	0	January 10
+en	MMMMd	1	January 10
+en	MMMMd	2	January 10
+en	MMMMd	3	January 10
+en	MMMMd	4	January 10
+en	MMMMd	5	January 10
+en	MMMMd	6	January 10 – 13
+en	MMMMd	7	January 10 – February 19
+en	MMMMd	8	January 10, 2007 – February 14, 2008
+en	MMMMd	9	January 2 – January 10
+en	MMMMd	10	February 19 – January 10
+en	Md	0	1/10
+en	Md	1	1/10
+en	Md	2	1/10
+en	Md	3	1/10
+en	Md	4	1/10
+en	Md	5	1/10
+en	Md	6	1/10 – 1/13
+en	Md	7	1/10 – 2/19
+en	Md	8	1/10/2007 – 2/14/2008
+en	Md	9	1/2 – 1/10
+en	Md	10	2/19 – 1/10
+en	MEd	0	Wed, 1/10
+en	MEd	1	Wed, 1/10
+en	MEd	2	Wed, 1/10
+en	MEd	3	Wed, 1/10
+en	MEd	4	Wed, 1/10
+en	MEd	5	Wed, 1/10
+en	MEd	6	Wed, 1/10 – Sat, 1/13
+en	MEd	7	Wed, 1/10 – Mon, 2/19
+en	MEd	8	Wed, 1/10/2007 – Thu, 2/14/2008
+en	MEd	9	Thu, 1/2 – Wed, 1/10
+en	MEd	10	Mon, 2/19 – Wed, 1/10
+en	d	0	10
+en	d	1	10
+en	d	2	10
+en	d	3	10
+en	d	4	10
+en	d	5	10
+en	d	6	10 – 13
+en	d	7	1/10 – 2/19
+en	d	8	1/10/2007 – 2/14/2008
+en	d	9	1/2/2 BC – 1/10/2007 AD
+en	d	10	2/19 – 1/10
+en	Ed	0	10 Wed
+en	Ed	1	10 Wed
+en	Ed	2	10 Wed
+en	Ed	3	10 Wed
+en	Ed	4	10 Wed
+en	Ed	5	10 Wed
+en	Ed	6	10 Wed – 13 Sat
+en	Ed	7	10 Wed – 19 Mon
+en	Ed	8	10 Wed – 14 Thu
+en	Ed	9	2 Thu – 10 Wed
+en	Ed	10	19 Mon – 10 Wed
+en	MMM	0	Jan
+en	MMM	1	Jan
+en	MMM	2	Jan
+en	MMM	3	Jan
+en	MMM	4	Jan
+en	MMM	5	Jan
+en	MMM	6	Jan
+en	MMM	7	Jan – Feb
+en	MMM	8	Jan 2007 – Feb 2008
+en	MMM	9	Jan – Jan
+en	MMM	10	Feb – Jan
+en	MMMM	0	January
+en	MMMM	1	January
+en	MMMM	2	January
+en	MMMM	3	January
+en	MMMM	4	January
+en	MMMM	5	January
+en	MMMM	6	January
+en	MMMM	7	January – February
+en	MMMM	8	January 2007 – February 2008
+en	MMMM	9	January – January
+en	MMMM	10	February – January
+en	LLLL	0	January
+en	LLLL	1	January
+en	LLLL	2	January
+en	LLLL	3	January
+en	LLLL	4	January
+en	LLLL	5	January
+en	LLLL	6	January
+en	LLLL	7	January – February
+en	LLLL	8	January – February
+en	LLLL	9	January – January
+en	LLLL	10	February – January
+en	hm	0	2:10 AM
+en	hm	1	2:10 AM
+en	hm	2	2:10 AM
+en	hm	3	2:10 – 2:20 AM
+en	hm	4	2:10 – 5:10 AM
+en	hm	5	2:10 AM – 2:10 PM
+en	hm	6	1/10/2007, 2:10 AM – 1/13/2007, 2:10 AM
+en	hm	7	1/10/2007, 2:10 AM – 2/19/2007, 2:10 AM
+en	hm	8	1/10/2007, 2:10 AM – 2/14/2008, 2:10 AM
+en	hm	9	1/2/2 BC, 4:07 PM – 1/10/2007 AD, 2:10 AM
+en	hm	10	2/19/2007, 2:10 AM – 1/10/2007, 2:10 AM
+en	Hm	0	02:10
+en	Hm	1	02:10
+en	Hm	2	02:10
+en	Hm	3	02:10 – 02:20
+en	Hm	4	02:10 – 05:10
+en	Hm	5	02:10 – 14:10
+en	Hm	6	1/10/2007, 02:10 – 1/13/2007, 02:10
+en	Hm	7	1/10/2007, 02:10 – 2/19/2007, 02:10
+en	Hm	8	1/10/2007, 02:10 – 2/14/2008, 02:10
+en	Hm	9	1/2/2 BC, 16:07 – 1/10/2007 AD, 02:10
+en	Hm	10	2/19/2007, 02:10 – 1/10/2007, 02:10
+en	jm	0	2:10 AM
+en	jm	1	2:10 AM
+en	jm	2	2:10 AM
+en	jm	3	2:10 – 2:20 AM
+en	jm	4	2:10 – 5:10 AM
+en	jm	5	2:10 AM – 2:10 PM
+en	jm	6	1/10/2007, 2:10 AM – 1/13/2007, 2:10 AM
+en	jm	7	1/10/2007, 2:10 AM – 2/19/2007, 2:10 AM
+en	jm	8	1/10/2007, 2:10 AM – 2/14/2008, 2:10 AM
+en	jm	9	1/2/2 BC, 4:07 PM – 1/10/2007 AD, 2:10 AM
+en	jm	10	2/19/2007, 2:10 AM – 1/10/2007, 2:10 AM
+en	hmm	0	2:10 AM
+en	hmm	1	2:10 AM
+en	hmm	2	2:10 AM
+en	hmm	3	2:10 – 2:20 AM
+en	hmm	4	2:10 – 5:10 AM
+en	hmm	5	2:10 AM – 2:10 PM
+en	hmm	6	1/10/2007, 2:10 AM – 1/13/2007, 2:10 AM
+en	hmm	7	1/10/2007, 2:10 AM – 2/19/2007, 2:10 AM
+en	hmm	8	1/10/2007, 2:10 AM – 2/14/2008, 2:10 AM
+en	hmm	9	1/2/2 BC, 4:07 PM – 1/10/2007 AD, 2:10 AM
+en	hmm	10	2/19/2007, 2:10 AM – 1/10/2007, 2:10 AM
+en	jmm	0	2:10 AM
+en	jmm	1	2:10 AM
+en	jmm	2	2:10 AM
+en	jmm	3	2:10 – 2:20 AM
+en	jmm	4	2:10 – 5:10 AM
+en	jmm	5	2:10 AM – 2:10 PM
+en	jmm	6	1/10/2007, 2:10 AM – 1/13/2007, 2:10 AM
+en	jmm	7	1/10/2007, 2:10 AM – 2/19/2007, 2:10 AM
+en	jmm	8	1/10/2007, 2:10 AM – 2/14/2008, 2:10 AM
+en	jmm	9	1/2/2 BC, 4:07 PM – 1/10/2007 AD, 2:10 AM
+en	jmm	10	2/19/2007, 2:10 AM – 1/10/2007, 2:10 AM
+en	hmv	0	2:10 AM PT
+en	hmv	1	2:10 AM PT
+en	hmv	2	2:10 AM PT
+en	hmv	3	2:10 – 2:20 AM PT
+en	hmv	4	2:10 – 5:10 AM PT
+en	hmv	5	2:10 AM – 2:10 PM PT
+en	hmv	6	1/10/2007, 2:10 AM PT – 1/13/2007, 2:10 AM PT
+en	hmv	7	1/10/2007, 2:10 AM PT – 2/19/2007, 2:10 AM PT
+en	hmv	8	1/10/2007, 2:10 AM PT – 2/14/2008, 2:10 AM PT
+en	hmv	9	1/2/2 BC, 4:07 PM Los Angeles Time – 1/10/2007 AD, 2:10 AM PT
+en	hmv	10	2/19/2007, 2:10 AM PT – 1/10/2007, 2:10 AM PT
+en	hmz	0	2:10 AM PST
+en	hmz	1	2:10 AM PST
+en	hmz	2	2:10 AM PST
+en	hmz	3	2:10 – 2:20 AM PST
+en	hmz	4	2:10 – 5:10 AM PST
+en	hmz	5	2:10 AM – 2:10 PM PST
+en	hmz	6	1/10/2007, 2:10 AM PST – 1/13/2007, 2:10 AM PST
+en	hmz	7	1/10/2007, 2:10 AM PST – 2/19/2007, 2:10 AM PST
+en	hmz	8	1/10/2007, 2:10 AM PST – 2/14/2008, 2:10 AM PST
+en	hmz	9	1/2/2 BC, 4:07 PM GMT-7:52:58 – 1/10/2007 AD, 2:10 AM PST
+en	hmz	10	2/19/2007, 2:10 AM PST – 1/10/2007, 2:10 AM PST
+en	Hmv	0	02:10 PT
+en	Hmv	1	02:10 PT
+en	Hmv	2	02:10 PT
+en	Hmv	3	02:10 – 02:20 PT
+en	Hmv	4	02:10 – 05:10 PT
+en	Hmv	5	02:10 – 14:10 PT
+en	Hmv	6	1/10/2007, 02:10 PT – 1/13/2007, 02:10 PT
+en	Hmv	7	1/10/2007, 02:10 PT – 2/19/2007, 02:10 PT
+en	Hmv	8	1/10/2007, 02:10 PT – 2/14/2008, 02:10 PT
+en	Hmv	9	1/2/2 BC, 16:07 Los Angeles Time – 1/10/2007 AD, 02:10 PT
+en	Hmv	10	2/19/2007, 02:10 PT – 1/10/2007, 02:10 PT
+en	Hmz	0	02:10 PST
+en	Hmz	1	02:10 PST
+en	Hmz	2	02:10 PST
+en	Hmz	3	02:10 – 02:20 PST
+en	Hmz	4	02:10 – 05:10 PST
+en	Hmz	5	02:10 – 14:10 PST
+en	Hmz	6	1/10/2007, 02:10 PST – 1/13/2007, 02:10 PST
+en	Hmz	7	1/10/2007, 02:10 PST – 2/19/2007, 02:10 PST
+en	Hmz	8	1/10/2007, 02:10 PST – 2/14/2008, 02:10 PST
+en	Hmz	9	1/2/2 BC, 16:07 GMT-7:52:58 – 1/10/2007 AD, 02:10 PST
+en	Hmz	10	2/19/2007, 02:10 PST – 1/10/2007, 02:10 PST
+en	h	0	2 AM
+en	h	1	2 AM
+en	h	2	2 AM
+en	h	3	2 AM
+en	h	4	2 – 5 AM
+en	h	5	2 AM – 2 PM
+en	h	6	1/10/2007, 2 AM – 1/13/2007, 2 AM
+en	h	7	1/10/2007, 2 AM – 2/19/2007, 2 AM
+en	h	8	1/10/2007, 2 AM – 2/14/2008, 2 AM
+en	h	9	1/2/2 BC, 4 PM – 1/10/2007 AD, 2 AM
+en	h	10	2/19/2007, 2 AM – 1/10/2007, 2 AM
+en	H	0	02
+en	H	1	02
+en	H	2	02
+en	H	3	02
+en	H	4	02 – 05
+en	H	5	02 – 14
+en	H	6	1/10/2007, 02 – 1/13/2007, 02
+en	H	7	1/10/2007, 02 – 2/19/2007, 02
+en	H	8	1/10/2007, 02 – 2/14/2008, 02
+en	H	9	1/2/2 BC, 16 – 1/10/2007 AD, 02
+en	H	10	2/19/2007, 02 – 1/10/2007, 02
+en	j	0	2 AM
+en	j	1	2 AM
+en	j	2	2 AM
+en	j	3	2 AM
+en	j	4	2 – 5 AM
+en	j	5	2 AM – 2 PM
+en	j	6	1/10/2007, 2 AM – 1/13/2007, 2 AM
+en	j	7	1/10/2007, 2 AM – 2/19/2007, 2 AM
+en	j	8	1/10/2007, 2 AM – 2/14/2008, 2 AM
+en	j	9	1/2/2 BC, 4 PM – 1/10/2007 AD, 2 AM
+en	j	10	2/19/2007, 2 AM – 1/10/2007, 2 AM
+en	hms	0	2:10:10 AM
+en	hms	1	2:10:10 AM
+en	hms	2	2:10:10 AM – 2:10:15 AM
+en	hms	3	2:10:10 AM – 2:20:10 AM
+en	hms	4	2:10:10 AM – 5:10:10 AM
+en	hms	5	2:10:10 AM – 2:10:10 PM
+en	hms	6	1/10/2007, 2:10:10 AM – 1/13/2007, 2:10:10 AM
+en	hms	7	1/10/2007, 2:10:10 AM – 2/19/2007, 2:10:10 AM
+en	hms	8	1/10/2007, 2:10:10 AM – 2/14/2008, 2:10:10 AM
+en	hms	9	1/2/2 BC, 4:07:02 PM – 1/10/2007 AD, 2:10:10 AM
+en	hms	10	2/19/2007, 2:10:10 AM – 1/10/2007, 2:10:10 AM
+en	yMdjm	0	1/10/2007, 2:10 AM
+en	yMdjm	1	1/10/2007, 2:10 AM
+en	yMdjm	2	1/10/2007, 2:10 AM
+en	yMdjm	3	1/10/2007, 2:10 – 2:20 AM
+en	yMdjm	4	1/10/2007, 2:10 – 5:10 AM
+en	yMdjm	5	1/10/2007, 2:10 AM – 2:10 PM
+en	yMdjm	6	1/10/2007, 2:10 AM – 1/13/2007, 2:10 AM
+en	yMdjm	7	1/10/2007, 2:10 AM – 2/19/2007, 2:10 AM
+en	yMdjm	8	1/10/2007, 2:10 AM – 2/14/2008, 2:10 AM
+en	yMdjm	9	1/2/2 BC, 4:07 PM – 1/10/2007 AD, 2:10 AM
+en	yMdjm	10	2/19/2007, 2:10 AM – 1/10/2007, 2:10 AM
+en	yMMMdhm	0	Jan 10, 2007, 2:10 AM
+en	yMMMdhm	1	Jan 10, 2007, 2:10 AM
+en	yMMMdhm	2	Jan 10, 2007, 2:10 AM
+en	yMMMdhm	3	Jan 10, 2007, 2:10 – 2:20 AM
+en	yMMMdhm	4	Jan 10, 2007, 2:10 – 5:10 AM
+en	yMMMdhm	5	Jan 10, 2007, 2:10 AM – 2:10 PM
+en	yMMMdhm	6	Jan 10, 2007, 2:10 AM – Jan 13, 2007, 2:10 AM
+en	yMMMdhm	7	Jan 10, 2007, 2:10 AM – Feb 19, 2007, 2:10 AM
+en	yMMMdhm	8	Jan 10, 2007, 2:10 AM – Feb 14, 2008, 2:10 AM
+en	yMMMdhm	9	Jan 2, 2 BC, 4:07 PM – Jan 10, 2007 AD, 2:10 AM
+en	yMMMdhm	10	Feb 19, 2007, 2:10 AM – Jan 10, 2007, 2:10 AM
+en	MMMMdHm	0	January 10 at 02:10
+en	MMMMdHm	1	January 10 at 02:10
+en	MMMMdHm	2	January 10 at 02:10
+en	MMMMdHm	3	January 10, 02:10 – 02:20
+en	MMMMdHm	4	January 10, 02:10 – 05:10
+en	MMMMdHm	5	January 10, 02:10 – 14:10
+en	MMMMdHm	6	January 10 at 02:10 – January 13 at 02:10
+en	MMMMdHm	7	January 10 at 02:10 – February 19 at 02:10
+en	MMMMdHm	8	January 10, 2007 at 02:10 – February 14, 2008 at 02:10
+en	MMMMdHm	9	January 2, 2 BC at 16:07 – January 10, 2007 AD at 02:10
+en	MMMMdHm	10	February 19 at 02:10 – January 10 at 02:10
+en	yMMMMEEEEdjmz	0	Wednesday, January 10, 2007 at 2:10 AM PST
+en	yMMMMEEEEdjmz	1	Wednesday, January 10, 2007 at 2:10 AM PST
+en	yMMMMEEEEdjmz	2	Wednesday, January 10, 2007 at 2:10 AM PST
+en	yMMMMEEEEdjmz	3	Wednesday, January 10, 2007, 2:10 – 2:20 AM PST
+en	yMMMMEEEEdjmz	4	Wednesday, January 10, 2007, 2:10 – 5:10 AM PST
+en	yMMMMEEEEdjmz	5	Wednesday, January 10, 2007, 2:10 AM – 2:10 PM PST
+en	yMMMMEEEEdjmz	6	Wednesday, January 10, 2007 at 2:10 AM PST – Saturday, January 13, 2007 at 2:10 AM PST
+en	yMMMMEEEEdjmz	7	Wednesday, January 10, 2007 at 2:10 AM PST – Monday, February 19, 2007 at 2:10 AM PST
+en	yMMMMEEEEdjmz	8	Wednesday, January 10, 2007 at 2:10 AM PST – Thursday, February 14, 2008 at 2:10 AM PST
+en	yMMMMEEEEdjmz	9	Thursday, January 2, 2 BC at 4:07 PM GMT-7:52:58 – Wednesday, January 10, 2007 AD at 2:10 AM PST
+en	yMMMMEEEEdjmz	10	Monday, February 19, 2007 at 2:10 AM PST – Wednesday, January 10, 2007 at 2:10 AM PST
+en	jmmss	0	2:10:10 AM
+en	jmmss	1	2:10:10 AM
+en	jmmss	2	2:10:10 AM – 2:10:15 AM
+en	jmmss	3	2:10:10 AM – 2:20:10 AM
+en	jmmss	4	2:10:10 AM – 5:10:10 AM
+en	jmmss	5	2:10:10 AM – 2:10:10 PM
+en	jmmss	6	1/10/2007, 2:10:10 AM – 1/13/2007, 2:10:10 AM
+en	jmmss	7	1/10/2007, 2:10:10 AM – 2/19/2007, 2:10:10 AM
+en	jmmss	8	1/10/2007, 2:10:10 AM – 2/14/2008, 2:10:10 AM
+en	jmmss	9	1/2/2 BC, 4:07:02 PM – 1/10/2007 AD, 2:10:10 AM
+en	jmmss	10	2/19/2007, 2:10:10 AM – 1/10/2007, 2:10:10 AM
+en	J	0	02
+en	J	1	02
+en	J	2	02
+en	J	3	02
+en	J	4	2 – 5
+en	J	5	2 – 2
+en	J	6	1/10/2007, 2 AM – 1/13/2007, 2 AM
+en	J	7	1/10/2007, 2 AM – 2/19/2007, 2 AM
+en	J	8	1/10/2007, 2 AM – 2/14/2008, 2 AM
+en	J	9	1/2/2 BC, 4 PM – 1/10/2007 AD, 2 AM
+en	J	10	2/19/2007, 2 AM – 1/10/2007, 2 AM
+en	Jm	0	02:10
+en	Jm	1	02:10
+en	Jm	2	02:10
+en	Jm	3	2:10 – 2:20
+en	Jm	4	2:10 – 5:10
+en	Jm	5	2:10 – 2:10
+en	Jm	6	1/10/2007, 2:10 AM – 1/13/2007, 2:10 AM
+en	Jm	7	1/10/2007, 2:10 AM – 2/19/2007, 2:10 AM
+en	Jm	8	1/10/2007, 2:10 AM – 2/14/2008, 2:10 AM
+en	Jm	9	1/2/2 BC, 4:07 PM – 1/10/2007 AD, 2:10 AM
+en	Jm	10	2/19/2007, 2:10 AM – 1/10/2007, 2:10 AM
+en	C	0	2 AM
+en	C	1	2 AM
+en	C	2	2 AM
+en	C	3	2 AM
+en	C	4	2 – 5 AM
+en	C	5	2 AM – 2 PM
+en	C	6	1/10/2007, 2 AM – 1/13/2007, 2 AM
+en	C	7	1/10/2007, 2 AM – 2/19/2007, 2 AM
+en	C	8	1/10/2007, 2 AM – 2/14/2008, 2 AM
+en	C	9	1/2/2 BC, 4 PM – 1/10/2007 AD, 2 AM
+en	C	10	2/19/2007, 2 AM – 1/10/2007, 2 AM
+en	Cm	0	2:10 AM
+en	Cm	1	2:10 AM
+en	Cm	2	2:10 AM
+en	Cm	3	2:10 – 2:20 AM
+en	Cm	4	2:10 – 5:10 AM
+en	Cm	5	2:10 AM – 2:10 PM
+en	Cm	6	1/10/2007, 2:10 AM – 1/13/2007, 2:10 AM
+en	Cm	7	1/10/2007, 2:10 AM – 2/19/2007, 2:10 AM
+en	Cm	8	1/10/2007, 2:10 AM – 2/14/2008, 2:10 AM
+en	Cm	9	1/2/2 BC, 4:07 PM – 1/10/2007 AD, 2:10 AM
+en	Cm	10	2/19/2007, 2:10 AM – 1/10/2007, 2:10 AM
+en	Bhm	0	2:10 in the morning
+en	Bhm	1	2:10 in the morning
+en	Bhm	2	2:10 in the morning
+en	Bhm	3	2:10 – 2:20 in the morning
+en	Bhm	4	2:10 – 5:10 in the morning
+en	Bhm	5	2:10 in the morning – 2:10 in the afternoon
+en	Bhm	6	1/10/2007, 2:10 in the morning – 1/13/2007, 2:10 in the morning
+en	Bhm	7	1/10/2007, 2:10 in the morning – 2/19/2007, 2:10 in the morning
+en	Bhm	8	1/10/2007, 2:10 in the morning – 2/14/2008, 2:10 in the morning
+en	Bhm	9	1/2/2 BC, 4:07 in the afternoon – 1/10/2007 AD, 2:10 in the morning
+en	Bhm	10	2/19/2007, 2:10 in the morning – 1/10/2007, 2:10 in the morning
+en	hB	0	2 in the morning
+en	hB	1	2 in the morning
+en	hB	2	2 in the morning
+en	hB	3	2 in the morning
+en	hB	4	2 – 5 in the morning
+en	hB	5	2 in the morning – 2 in the afternoon
+en	hB	6	1/10/2007, 2 in the morning – 1/13/2007, 2 in the morning
+en	hB	7	1/10/2007, 2 in the morning – 2/19/2007, 2 in the morning
+en	hB	8	1/10/2007, 2 in the morning – 2/14/2008, 2 in the morning
+en	hB	9	1/2/2 BC, 4 in the afternoon – 1/10/2007 AD, 2 in the morning
+en	hB	10	2/19/2007, 2 in the morning – 1/10/2007, 2 in the morning
+en	hmb	0	2:10 AM
+en	hmb	1	2:10 AM
+en	hmb	2	2:10 AM
+en	hmb	3	2:10 – 2:20 AM
+en	hmb	4	2:10 – 5:10 AM
+en	hmb	5	2:10 AM – 2:10 PM
+en	hmb	6	1/10/2007, 2:10 AM – 1/13/2007, 2:10 AM
+en	hmb	7	1/10/2007, 2:10 AM – 2/19/2007, 2:10 AM
+en	hmb	8	1/10/2007, 2:10 AM – 2/14/2008, 2:10 AM
+en	hmb	9	1/2/2 BC, 4:07 PM – 1/10/2007 AD, 2:10 AM
+en	hmb	10	2/19/2007, 2:10 AM – 1/10/2007, 2:10 AM
+en	Kmm	0	2:10 AM
+en	Kmm	1	2:10 AM
+en	Kmm	2	2:10 AM
+en	Kmm	3	2:10 – 2:20 AM
+en	Kmm	4	2:10 – 5:10 AM
+en	Kmm	5	2:10 AM – 2:10 PM
+en	Kmm	6	1/10/2007, 2:10 AM – 1/13/2007, 2:10 AM
+en	Kmm	7	1/10/2007, 2:10 AM – 2/19/2007, 2:10 AM
+en	Kmm	8	1/10/2007, 2:10 AM – 2/14/2008, 2:10 AM
+en	Kmm	9	1/2/2 BC, 4:07 PM – 1/10/2007 AD, 2:10 AM
+en	Kmm	10	2/19/2007, 2:10 AM – 1/10/2007, 2:10 AM
+en	kmm	0	02:10
+en	kmm	1	02:10
+en	kmm	2	02:10
+en	kmm	3	02:10 – 02:20
+en	kmm	4	02:10 – 05:10
+en	kmm	5	02:10 – 14:10
+en	kmm	6	1/10/2007, 02:10 – 1/13/2007, 02:10
+en	kmm	7	1/10/2007, 02:10 – 2/19/2007, 02:10
+en	kmm	8	1/10/2007, 02:10 – 2/14/2008, 02:10
+en	kmm	9	1/2/2 BC, 16:07 – 1/10/2007 AD, 02:10
+en	kmm	10	2/19/2007, 02:10 – 1/10/2007, 02:10
+en	GyMMMd	0	Jan 10, 2007 AD
+en	GyMMMd	1	Jan 10, 2007 AD
+en	GyMMMd	2	Jan 10, 2007 AD
+en	GyMMMd	3	Jan 10, 2007 AD
+en	GyMMMd	4	Jan 10, 2007 AD
+en	GyMMMd	5	Jan 10, 2007 AD
+en	GyMMMd	6	Jan 10 – 13, 2007 AD
+en	GyMMMd	7	Jan 10 – Feb 19, 2007 AD
+en	GyMMMd	8	Jan 10, 2007 – Feb 14, 2008 AD
+en	GyMMMd	9	Jan 2, 2 BC – Jan 10, 2007 AD
+en	GyMMMd	10	Feb 19 – Jan 10, 2007 AD
+en	yQQQ	0	Q1 2007
+en	yQQQ	1	Q1 2007
+en	yQQQ	2	Q1 2007
+en	yQQQ	3	Q1 2007
+en	yQQQ	4	Q1 2007
+en	yQQQ	5	Q1 2007
+en	yQQQ	6	Q1 2007
+en	yQQQ	7	Q1 2007 – Q1 2007
+en	yQQQ	8	Q1 2007 – Q1 2008
+en	yQQQ	9	Q1 2 – Q1 2007
+en	yQQQ	10	Q1 2007 – Q1 2007
+en	yQQQQ	0	1st quarter 2007
+en	yQQQQ	1	1st quarter 2007
+en	yQQQQ	2	1st quarter 2007
+en	yQQQQ	3	1st quarter 2007
+en	yQQQQ	4	1st quarter 2007
+en	yQQQQ	5	1st quarter 2007
+en	yQQQQ	6	1st quarter 2007
+en	yQQQQ	7	1st quarter 2007 – 1st quarter 2007
+en	yQQQQ	8	1st quarter 2007 – 1st quarter 2008
+en	yQQQQ	9	1st quarter 2 – 1st quarter 2007
+en	yQQQQ	10	1st quarter 2007 – 1st quarter 2007
+en	EEEEdMMMMy	0	Wednesday, January 10, 2007
+en	EEEEdMMMMy	1	Wednesday, January 10, 2007
+en	EEEEdMMMMy	2	Wednesday, January 10, 2007
+en	EEEEdMMMMy	3	Wednesday, January 10, 2007
+en	EEEEdMMMMy	4	Wednesday, January 10, 2007
+en	EEEEdMMMMy	5	Wednesday, January 10, 2007
+en	EEEEdMMMMy	6	Wednesday, January 10 – Saturday, January 13, 2007
+en	EEEEdMMMMy	7	Wednesday, January 10 – Monday, February 19, 2007
+en	EEEEdMMMMy	8	Wednesday, January 10, 2007 – Thursday, February 14, 2008
+en	EEEEdMMMMy	9	Thursday, January 2, 2 BC – Wednesday, January 10, 2007 AD
+en	EEEEdMMMMy	10	Monday, February 19 – Wednesday, January 10, 2007
+en	MMMMy	0	January 2007
+en	MMMMy	1	January 2007
+en	MMMMy	2	January 2007
+en	MMMMy	3	January 2007
+en	MMMMy	4	January 2007
+en	MMMMy	5	January 2007
+en	MMMMy	6	January 2007
+en	MMMMy	7	January – February 2007
+en	MMMMy	8	January 2007 – February 2008
+en	MMMMy	9	January 2 BC – January 2007 AD
+en	MMMMy	10	February – January 2007
+en	^MMMMd	0	January 10
+en	^MMMMd	1	January 10
+en	^MMMMd	2	January 10
+en	^MMMMd	3	January 10
+en	^MMMMd	4	January 10
+en	^MMMMd	5	January 10
+en	^MMMMd	6	January 10 – 13
+en	^MMMMd	7	January 10 – February 19
+en	^MMMMd	8	January 10, 2007 – February 14, 2008
+en	^MMMMd	9	January 2 – January 10
+en	^MMMMd	10	February 19 – January 10
+en	^yMMMM	0	January 2007
+en	^yMMMM	1	January 2007
+en	^yMMMM	2	January 2007
+en	^yMMMM	3	January 2007
+en	^yMMMM	4	January 2007
+en	^yMMMM	5	January 2007
+en	^yMMMM	6	January 2007
+en	^yMMMM	7	January – February 2007
+en	^yMMMM	8	January 2007 – February 2008
+en	^yMMMM	9	January 2 BC – January 2007 AD
+en	^yMMMM	10	February – January 2007
+en	^EEEEMMMMd	0	Wednesday, January 10
+en	^EEEEMMMMd	1	Wednesday, January 10
+en	^EEEEMMMMd	2	Wednesday, January 10
+en	^EEEEMMMMd	3	Wednesday, January 10
+en	^EEEEMMMMd	4	Wednesday, January 10
+en	^EEEEMMMMd	5	Wednesday, January 10
+en	^EEEEMMMMd	6	Wednesday, January 10 – Saturday, January 13
+en	^EEEEMMMMd	7	Wednesday, January 10 – Monday, February 19
+en	^EEEEMMMMd	8	Wednesday, January 10, 2007 – Thursday, February 14, 2008
+en	^EEEEMMMMd	9	Thursday, January 2 – Wednesday, January 10
+en	^EEEEMMMMd	10	Monday, February 19 – Wednesday, January 10
+en	^jm	0	2:10 AM
+en	^jm	1	2:10 AM
+en	^jm	2	2:10 AM
+en	^jm	3	2:10 – 2:20 AM
+en	^jm	4	2:10 – 5:10 AM
+en	^jm	5	2:10 AM – 2:10 PM
+en	^jm	6	1/10/2007, 2:10 AM – 1/13/2007, 2:10 AM
+en	^jm	7	1/10/2007, 2:10 AM – 2/19/2007, 2:10 AM
+en	^jm	8	1/10/2007, 2:10 AM – 2/14/2008, 2:10 AM
+en	^jm	9	1/2/2 BC, 4:07 PM – 1/10/2007 AD, 2:10 AM
+en	^jm	10	2/19/2007, 2:10 AM – 1/10/2007, 2:10 AM
+ja	y	0	2007年
+ja	y	1	2007年
+ja	y	2	2007年
+ja	y	3	2007年
+ja	y	4	2007年
+ja	y	5	2007年
+ja	y	6	2007年
+ja	y	7	2007年
+ja	y	8	2007年～2008年
+ja	y	9	紀元前2年～西暦2007年
+ja	y	10	2007年
+ja	yM	0	2007/1
+ja	yM	1	2007/1
+ja	yM	2	2007/1
+ja	yM	3	2007/1
+ja	yM	4	2007/1
+ja	yM	5	2007/1
+ja	yM	6	2007/1
+ja	yM	7	2007/01～2007/02
+ja	yM	8	2007/01～2008/02
+ja	yM	9	紀元前2/01～西暦2007/01
+ja	yM	10	2007/02～2007/01
+ja	yMMM	0	2007年1月
+ja	yMMM	1	2007年1月
+ja	yMMM	2	2007年1月
+ja	yMMM	3	2007年1月
+ja	yMMM	4	2007年1月
+ja	yMMM	5	2007年1月
+ja	yMMM	6	2007年1月
+ja	yMMM	7	2007年1月～2月
+ja	yMMM	8	2007年1月～2008年2月
+ja	yMMM	9	紀元前2年1月～西暦2007年1月
+ja	yMMM	10	2007年2月～1月
+ja	yMMMd	0	2007年1月10日
+ja	yMMMd	1	2007年1月10日
+ja	yMMMd	2	2007年1月10日
+ja	yMMMd	3	2007年1月10日
+ja	yMMMd	4	2007年1月10日
+ja	yMMMd	5	2007年1月10日
+ja	yMMMd	6	2007年1月10日～13日
+ja	yMMMd	7	2007年1月10日～2月19日
+ja	yMMMd	8	2007年1月10日～2008年2月14日
+ja	yMMMd	9	紀元前2年1月2日～西暦2007年1月10日
+ja	yMMMd	10	2007年2月19日～1月10日
+ja	yMMMMEEEEd	0	2007年1月10日水曜日
+ja	yMMMMEEEEd	1	2007年1月10日水曜日
+ja	yMMMMEEEEd	2	2007年1月10日水曜日
+ja	yMMMMEEEEd	3	2007年1月10日水曜日
+ja	yMMMMEEEEd	4	2007年1月10日水曜日
+ja	yMMMMEEEEd	5	2007年1月10日水曜日
+ja	yMMMMEEEEd	6	2007年1月10日(水曜日)～13日(土曜日)
+ja	yMMMMEEEEd	7	2007年1月10日(水曜日)～2月19日(月曜日)
+ja	yMMMMEEEEd	8	2007年1月10日(水曜日)～2008年2月14日(木曜日)
+ja	yMMMMEEEEd	9	紀元前2年1月2日(木曜日)～西暦2007年1月10日(水曜日)
+ja	yMMMMEEEEd	10	2007年2月19日(月曜日)～1月10日(水曜日)
+ja	yMd	0	2007/1/10
+ja	yMd	1	2007/1/10
+ja	yMd	2	2007/1/10
+ja	yMd	3	2007/1/10
+ja	yMd	4	2007/1/10
+ja	yMd	5	2007/1/10
+ja	yMd	6	2007/01/10～2007/01/13
+ja	yMd	7	2007/01/10～2007/02/19
+ja	yMd	8	2007/01/10～2008/02/14
+ja	yMd	9	紀元前2/01/02～西暦2007/01/10
+ja	yMd	10	2007/02/19～2007/01/10
+ja	yMEd	0	2007/1/10(水)
+ja	yMEd	1	2007/1/10(水)
+ja	yMEd	2	2007/1/10(水)
+ja	yMEd	3	2007/1/10(水)
+ja	yMEd	4	2007/1/10(水)
+ja	yMEd	5	2007/1/10(水)
+ja	yMEd	6	2007/01/10(水)～2007/01/13(土)
+ja	yMEd	7	2007/01/10(水)～2007/02/19(月)
+ja	yMEd	8	2007/01/10(水)～2008/02/14(木)
+ja	yMEd	9	紀元前2/01/02(木)～西暦2007/01/10(水)
+ja	yMEd	10	2007/02/19(月)～2007/01/10(水)
+ja	MMMd	0	1月10日
+ja	MMMd	1	1月10日
+ja	MMMd	2	1月10日
+ja	MMMd	3	1月10日
+ja	MMMd	4	1月10日
+ja	MMMd	5	1月10日
+ja	MMMd	6	1月10日～13日
+ja	MMMd	7	1月10日～2月19日
+ja	MMMd	8	2007年1月10日～2008年2月14日
+ja	MMMd	9	1月2日～1月10日
+ja	MMMd	10	2月19日～1月10日
+ja	MMMMd	0	1月10日
+ja	MMMMd	1	1月10日
+ja	MMMMd	2	1月10日
+ja	MMMMd	3	1月10日
+ja	MMMMd	4	1月10日
+ja	MMMMd	5	1月10日
+ja	MMMMd	6	1月10日～13日
+ja	MMMMd	7	1月10日～2月19日
+ja	MMMMd	8	2007年1月10日～2008年2月14日
+ja	MMMMd	9	1月2日～1月10日
+ja	MMMMd	10	2月19日～1月10日
+ja	Md	0	1/10
+ja	Md	1	1/10
+ja	Md	2	1/10
+ja	Md	3	1/10
+ja	Md	4	1/10
+ja	Md	5	1/10
+ja	Md	6	01/10～01/13
+ja	Md	7	01/10～02/19
+ja	Md	8	2007/01/10～2008/02/14
+ja	Md	9	1/2～1/10
+ja	Md	10	02/19～01/10
+ja	MEd	0	1/10(水)
+ja	MEd	1	1/10(水)
+ja	MEd	2	1/10(水)
+ja	MEd	3	1/10(水)
+ja	MEd	4	1/10(水)
+ja	MEd	5	1/10(水)
+ja	MEd	6	01/10(水)～01/13(土)
+ja	MEd	7	01/10(水)～02/19(月)
+ja	MEd	8	2007/01/10(水)～2008/02/14(木)
+ja	MEd	9	1/2(木)～1/10(水)
+ja	MEd	10	02/19(月)～01/10(水)
+ja	d	0	10日
+ja	d	1	10日
+ja	d	2	10日
+ja	d	3	10日
+ja	d	4	10日
+ja	d	5	10日
+ja	d	6	10日～13日
+ja	d	7	01/10～02/19
+ja	d	8	2007/01/10～2008/02/14
+ja	d	9	紀元前2/01/02～西暦2007/01/10
+ja	d	10	02/19～01/10
+ja	Ed	0	10日(水)
+ja	Ed	1	10日(水)
+ja	Ed	2	10日(水)
+ja	Ed	3	10日(水)
+ja	Ed	4	10日(水)
+ja	Ed	5	10日(水)
+ja	Ed	6	10日(水)～13日(土)
+ja	Ed	7	10日(水)～19日(月)
+ja	Ed	8	10日(水)～14日(木)
+ja	Ed	9	2日(木)～10日(水)
+ja	Ed	10	19日(月)～10日(水)
+ja	MMM	0	1月
+ja	MMM	1	1月
+ja	MMM	2	1月
+ja	MMM	3	1月
+ja	MMM	4	1月
+ja	MMM	5	1月
+ja	MMM	6	1月
+ja	MMM	7	1月～2月
+ja	MMM	8	2007年1月～2008年2月
+ja	MMM	9	1月～1月
+ja	MMM	10	2月～1月
+ja	MMMM	0	1月
+ja	MMMM	1	1月
+ja	MMMM	2	1月
+ja	MMMM	3	1月
+ja	MMMM	4	1月
+ja	MMMM	5	1月
+ja	MMMM	6	1月
+ja	MMMM	7	1月～2月
+ja	MMMM	8	2007年1月～2008年2月
+ja	MMMM	9	1月～1月
+ja	MMMM	10	2月～1月
+ja	LLLL	0	1月
+ja	LLLL	1	1月
+ja	LLLL	2	1月
+ja	LLLL	3	1月
+ja	LLLL	4	1月
+ja	LLLL	5	1月
+ja	LLLL	6	1月
+ja	LLLL	7	1月～2月
+ja	LLLL	8	1月～2月
+ja	LLLL	9	1月～1月
+ja	LLLL	10	2月～1月
+ja	hm	0	午前2:10
+ja	hm	1	午前2:10
+ja	hm	2	午前2:10
+ja	hm	3	午前2時10分～2時20分
+ja	hm	4	午前2時10分～5時10分
+ja	hm	5	午前2時10分～午後2時10分
+ja	hm	6	2007/1/10 午前2:10～2007/1/13 午前2:10
+ja	hm	7	2007/1/10 午前2:10～2007/2/19 午前2:10
+ja	hm	8	2007/1/10 午前2:10～2008/2/14 午前2:10
+ja	hm	9	紀元前2/1/2 午後4:07～西暦2007/1/10 午前2:10
+ja	hm	10	2007/2/19 午前2:10～2007/1/10 午前2:10
+ja	Hm	0	2:10
+ja	Hm	1	2:10
+ja	Hm	2	2:10
+ja	Hm	3	2時10分～2時20分
+ja	Hm	4	2時10分～5時10分
+ja	Hm	5	2時10分～14時10分
+ja	Hm	6	2007/1/10 2:10～2007/1/13 2:10
+ja	Hm	7	2007/1/10 2:10～2007/2/19 2:10
+ja	Hm	8	2007/1/10 2:10～2008/2/14 2:10
+ja	Hm	9	紀元前2/1/2 16:07～西暦2007/1/10 2:10
+ja	Hm	10	2007/2/19 2:10～2007/1/10 2:10
+ja	jm	0	2:10
+ja	jm	1	2:10
+ja	jm	2	2:10
+ja	jm	3	2時10分～2時20分
+ja	jm	4	2時10分～5時10分
+ja	jm	5	2時10分～14時10分
+ja	jm	6	2007/1/10 2:10～2007/1/13 2:10
+ja	jm	7	2007/1/10 2:10～2007/2/19 2:10
+ja	jm	8	2007/1/10 2:10～2008/2/14 2:10
+ja	jm	9	紀元前2/1/2 16:07～西暦2007/1/10 2:10
+ja	jm	10	2007/2/19 2:10～2007/1/10 2:10
+ja	hmm	0	午前2:10
+ja	hmm	1	午前2:10
+ja	hmm	2	午前2:10
+ja	hmm	3	午前2時10分～2時20分
+ja	hmm	4	午前2時10分～5時10分
+ja	hmm	5	午前2時10分～午後2時10分
+ja	hmm	6	2007/1/10 午前2:10～2007/1/13 午前2:10
+ja	hmm	7	2007/1/10 午前2:10～2007/2/19 午前2:10
+ja	hmm	8	2007/1/10 午前2:10～2008/2/14 午前2:10
+ja	hmm	9	紀元前2/1/2 午後4:07～西暦2007/1/10 午前2:10
+ja	hmm	10	2007/2/19 午前2:10～2007/1/10 午前2:10
+ja	jmm	0	2:10
+ja	jmm	1	2:10
+ja	jmm	2	2:10
+ja	jmm	3	2時10分～2時20分
+ja	jmm	4	2時10分～5時10分
+ja	jmm	5	2時10分～14時10分
+ja	jmm	6	2007/1/10 2:10～2007/1/13 2:10
+ja	jmm	7	2007/1/10 2:10～2007/2/19 2:10
+ja	jmm	8	2007/1/10 2:10～2008/2/14 2:10
+ja	jmm	9	紀元前2/1/2 16:07～西暦2007/1/10 2:10
+ja	jmm	10	2007/2/19 2:10～2007/1/10 2:10
+ja	hmv	0	午前2:10 ロサンゼルス時間
+ja	hmv	1	午前2:10 ロサンゼルス時間
+ja	hmv	2	午前2:10 ロサンゼルス時間
+ja	hmv	3	午前2時10分～2時20分(ロサンゼルス時間)
+ja	hmv	4	午前2時10分～5時10分(ロサンゼルス時間)
+ja	hmv	5	午前2時10分～午後2時10分(ロサンゼルス時間)
+ja	hmv	6	2007/1/10 午前2:10 ロサンゼルス時間～2007/1/13 午前2:10 ロサンゼルス時間
+ja	hmv	7	2007/1/10 午前2:10 ロサンゼルス時間～2007/2/19 午前2:10 ロサンゼルス時間
+ja	hmv	8	2007/1/10 午前2:10 ロサンゼルス時間～2008/2/14 午前2:10 ロサンゼルス時間
+ja	hmv	9	紀元前2/1/2 午後4:07 ロサンゼルス時間～西暦2007/1/10 午前2:10 ロサンゼルス時間
+ja	hmv	10	2007/2/19 午前2:10 ロサンゼルス時間～2007/1/10 午前2:10 ロサンゼルス時間
+ja	hmz	0	午前2:10 GMT-8
+ja	hmz	1	午前2:10 GMT-8
+ja	hmz	2	午前2:10 GMT-8
+ja	hmz	3	午前2時10分～2時20分(GMT-8)
+ja	hmz	4	午前2時10分～5時10分(GMT-8)
+ja	hmz	5	午前2時10分～午後2時10分(GMT-8)
+ja	hmz	6	2007/1/10 午前2:10 GMT-8～2007/1/13 午前2:10 GMT-8
+ja	hmz	7	2007/1/10 午前2:10 GMT-8～2007/2/19 午前2:10 GMT-8
+ja	hmz	8	2007/1/10 午前2:10 GMT-8～2008/2/14 午前2:10 GMT-8
+ja	hmz	9	紀元前2/1/2 午後4:07 GMT-7:52:58～西暦2007/1/10 午前2:10 GMT-8
+ja	hmz	10	2007/2/19 午前2:10 GMT-8～2007/1/10 午前2:10 GMT-8
+ja	Hmv	0	2:10 ロサンゼルス時間
+ja	Hmv	1	2:10 ロサンゼルス時間
+ja	Hmv	2	2:10 ロサンゼルス時間
+ja	Hmv	3	2時10分～2時20分(ロサンゼルス時間)
+ja	Hmv	4	2時10分～5時10分(ロサンゼルス時間)
+ja	Hmv	5	2時10分～14時10分(ロサンゼルス時間)
+ja	Hmv	6	2007/1/10 2:10 ロサンゼルス時間～2007/1/13 2:10 ロサンゼルス時間
+ja	Hmv	7	2007/1/10 2:10 ロサンゼルス時間～2007/2/19 2:10 ロサンゼルス時間
+ja	Hmv	8	2007/1/10 2:10 ロサンゼルス時間～2008/2/14 2:10 ロサンゼルス時間
+ja	Hmv	9	紀元前2/1/2 16:07 ロサンゼルス時間～西暦2007/1/10 2:10 ロサンゼルス時間
+ja	Hmv	10	2007/2/19 2:10 ロサンゼルス時間～2007/1/10 2:10 ロサンゼルス時間
+ja	Hmz	0	2:10 GMT-8
+ja	Hmz	1	2:10 GMT-8
+ja	Hmz	2	2:10 GMT-8
+ja	Hmz	3	2時10分～2時20分(GMT-8)
+ja	Hmz	4	2時10分～5時10分(GMT-8)
+ja	Hmz	5	2時10分～14時10分(GMT-8)
+ja	Hmz	6	2007/1/10 2:10 GMT-8～2007/1/13 2:10 GMT-8
+ja	Hmz	7	2007/1/10 2:10 GMT-8～2007/2/19 2:10 GMT-8
+ja	Hmz	8	2007/1/10 2:10 GMT-8～2008/2/14 2:10 GMT-8
+ja	Hmz	9	紀元前2/1/2 16:07 GMT-7:52:58～西暦2007/1/10 2:10 GMT-8
+ja	Hmz	10	2007/2/19 2:10 GMT-8～2007/1/10 2:10 GMT-8
+ja	h	0	午前2時
+ja	h	1	午前2時
+ja	h	2	午前2時
+ja	h	3	午前2時
+ja	h	4	午前2時～5時
+ja	h	5	午前2時～午後2時
+ja	h	6	2007/1/10 午前2時～2007/1/13 午前2時
+ja	h	7	2007/1/10 午前2時～2007/2/19 午前2時
+ja	h	8	2007/1/10 午前2時～2008/2/14 午前2時
+ja	h	9	紀元前2/1/2 午後4時～西暦2007/1/10 午前2時
+ja	h	10	2007/2/19 午前2時～2007/1/10 午前2時
+ja	H	0	2時
+ja	H	1	2時
+ja	H	2	2時
+ja	H	3	2時
+ja	H	4	2時～5時
+ja	H	5	2時～14時
+ja	H	6	2007/1/10 2時～2007/1/13 2時
+ja	H	7	2007/1/10 2時～2007/2/19 2時
+ja	H	8	2007/1/10 2時～2008/2/14 2時
+ja	H	9	紀元前2/1/2 16時～西暦2007/1/10 2時
+ja	H	10	2007/2/19 2時～2007/1/10 2時
+ja	j	0	2時
+ja	j	1	2時
+ja	j	2	2時
+ja	j	3	2時
+ja	j	4	2時～5時
+ja	j	5	2時～14時
+ja	j	6	2007/1/10 2時～2007/1/13 2時
+ja	j	7	2007/1/10 2時～2007/2/19 2時
+ja	j	8	2007/1/10 2時～2008/2/14 2時
+ja	j	9	紀元前2/1/2 16時～西暦2007/1/10 2時
+ja	j	10	2007/2/19 2時～2007/1/10 2時
+ja	hms	0	午前2:10:10
+ja	hms	1	午前2:10:10
+ja	hms	2	午前2:10:10～午前2:10:15
+ja	hms	3	午前2:10:10～午前2:20:10
+ja	hms	4	午前2:10:10～午前5:10:10
+ja	hms	5	午前2:10:10～午後2:10:10
+ja	hms	6	2007/1/10 午前2:10:10～2007/1/13 午前2:10:10
+ja	hms	7	2007/1/10 午前2:10:10～2007/2/19 午前2:10:10
+ja	hms	8	2007/1/10 午前2:10:10～2008/2/14 午前2:10:10
+ja	hms	9	紀元前2/1/2 午後4:07:02～西暦2007/1/10 午前2:10:10
+ja	hms	10	2007/2/19 午前2:10:10～2007/1/10 午前2:10:10
+ja	yMdjm	0	2007/1/10 2:10
+ja	yMdjm	1	2007/1/10 2:10
+ja	yMdjm	2	2007/1/10 2:10
+ja	yMdjm	3	2007/1/10 2時10分～2時20分
+ja	yMdjm	4	2007/1/10 2時10分～5時10分
+ja	yMdjm	5	2007/1/10 2時10分～14時10分
+ja	yMdjm	6	2007/1/10 2:10～2007/1/13 2:10
+ja	yMdjm	7	2007/1/10 2:10～2007/2/19 2:10
+ja	yMdjm	8	2007/1/10 2:10～2008/2/14 2:10
+ja	yMdjm	9	紀元前2/1/2 16:07～西暦2007/1/10 2:10
+ja	yMdjm	10	2007/2/19 2:10～2007/1/10 2:10
+ja	yMMMdhm	0	2007年1月10日 午前2:10
+ja	yMMMdhm	1	2007年1月10日 午前2:10
+ja	yMMMdhm	2	2007年1月10日 午前2:10
+ja	yMMMdhm	3	2007年1月10日 午前2時10分～2時20分
+ja	yMMMdhm	4	2007年1月10日 午前2時10分～5時10分
+ja	yMMMdhm	5	2007年1月10日 午前2時10分～午後2時10分
+ja	yMMMdhm	6	2007年1月10日 午前2:10～2007年1月13日 午前2:10
+ja	yMMMdhm	7	2007年1月10日 午前2:10～2007年2月19日 午前2:10
+ja	yMMMdhm	8	2007年1月10日 午前2:10～2008年2月14日 午前2:10
+ja	yMMMdhm	9	紀元前2年1月2日 午後4:07～西暦2007年1月10日 午前2:10
+ja	yMMMdhm	10	2007年2月19日 午前2:10～2007年1月10日 午前2:10
+ja	MMMMdHm	0	1月10日 2:10
+ja	MMMMdHm	1	1月10日 2:10
+ja	MMMMdHm	2	1月10日 2:10
+ja	MMMMdHm	3	1月10日 2時10分～2時20分
+ja	MMMMdHm	4	1月10日 2時10分～5時10分
+ja	MMMMdHm	5	1月10日 2時10分～14時10分
+ja	MMMMdHm	6	1月10日 2:10～1月13日 2:10
+ja	MMMMdHm	7	1月10日 2:10～2月19日 2:10
+ja	MMMMdHm	8	2007年1月10日 2:10～2008年2月14日 2:10
+ja	MMMMdHm	9	紀元前2年1月2日 16:07～西暦2007年1月10日 2:10
+ja	MMMMdHm	10	2月19日 2:10～1月10日 2:10
+ja	yMMMMEEEEdjmz	0	2007年1月10日水曜日 2:10 GMT-8
+ja	yMMMMEEEEdjmz	1	2007年1月10日水曜日 2:10 GMT-8
+ja	yMMMMEEEEdjmz	2	2007年1月10日水曜日 2:10 GMT-8
+ja	yMMMMEEEEdjmz	3	2007年1月10日水曜日 2時10分～2時20分(GMT-8)
+ja	yMMMMEEEEdjmz	4	2007年1月10日水曜日 2時10分～5時10分(GMT-8)
+ja	yMMMMEEEEdjmz	5	2007年1月10日水曜日 2時10分～14時10分(GMT-8)
+ja	yMMMMEEEEdjmz	6	2007年1月10日水曜日 2:10 GMT-8～2007年1月13日土曜日 2:10 GMT-8
+ja	yMMMMEEEEdjmz	7	2007年1月10日水曜日 2:10 GMT-8～2007年2月19日月曜日 2:10 GMT-8
+ja	yMMMMEEEEdjmz	8	2007年1月10日水曜日 2:10 GMT-8～2008年2月14日木曜日 2:10 GMT-8
+ja	yMMMMEEEEdjmz	9	紀元前2年1月2日木曜日 16:07 GMT-7:52:58～西暦2007年1月10日水曜日 2:10 GMT-8
+ja	yMMMMEEEEdjmz	10	2007年2月19日月曜日 2:10 GMT-8～2007年1月10日水曜日 2:10 GMT-8
+ja	jmmss	0	2:10:10
+ja	jmmss	1	2:10:10
+ja	jmmss	2	2:10:10～2:10:15
+ja	jmmss	3	2:10:10～2:20:10
+ja	jmmss	4	2:10:10～5:10:10
+ja	jmmss	5	2:10:10～14:10:10
+ja	jmmss	6	2007/1/10 2:10:10～2007/1/13 2:10:10
+ja	jmmss	7	2007/1/10 2:10:10～2007/2/19 2:10:10
+ja	jmmss	8	2007/1/10 2:10:10～2008/2/14 2:10:10
+ja	jmmss	9	紀元前2/1/2 16:07:02～西暦2007/1/10 2:10:10
+ja	jmmss	10	2007/2/19 2:10:10～2007/1/10 2:10:10
+ja	J	0	2時
+ja	J	1	2時
+ja	J	2	2時
+ja	J	3	2時
+ja	J	4	2時～5時
+ja	J	5	2時～14時
+ja	J	6	2007/1/10 2時～2007/1/13 2時
+ja	J	7	2007/1/10 2時～2007/2/19 2時
+ja	J	8	2007/1/10 2時～2008/2/14 2時
+ja	J	9	紀元前2/1/2 16時～西暦2007/1/10 2時
+ja	J	10	2007/2/19 2時～2007/1/10 2時
+ja	Jm	0	2:10
+ja	Jm	1	2:10
+ja	Jm	2	2:10
+ja	Jm	3	2時10分～2時20分
+ja	Jm	4	2時10分～5時10分
+ja	Jm	5	2時10分～14時10分
+ja	Jm	6	2007/1/10 2:10～2007/1/13 2:10
+ja	Jm	7	2007/1/10 2:10～2007/2/19 2:10
+ja	Jm	8	2007/1/10 2:10～2008/2/14 2:10
+ja	Jm	9	紀元前2/1/2 16:07～西暦2007/1/10 2:10
+ja	Jm	10	2007/2/19 2:10～2007/1/10 2:10
+ja	C	0	2時
+ja	C	1	2時
+ja	C	2	2時
+ja	C	3	2時
+ja	C	4	2時～5時
+ja	C	5	2時～14時
+ja	C	6	2007/1/10 2時～2007/1/13 2時
+ja	C	7	2007/1/10 2時～2007/2/19 2時
+ja	C	8	2007/1/10 2時～2008/2/14 2時
+ja	C	9	紀元前2/1/2 16時～西暦2007/1/10 2時
+ja	C	10	2007/2/19 2時～2007/1/10 2時
+ja	Cm	0	2:10
+ja	Cm	1	2:10
+ja	Cm	2	2:10
+ja	Cm	3	2時10分～2時20分
+ja	Cm	4	2時10分～5時10分
+ja	Cm	5	2時10分～14時10分
+ja	Cm	6	2007/1/10 2:10～2007/1/13 2:10
+ja	Cm	7	2007/1/10 2:10～2007/2/19 2:10
+ja	Cm	8	2007/1/10 2:10～2008/2/14 2:10
+ja	Cm	9	紀元前2/1/2 16:07～西暦2007/1/10 2:10
+ja	Cm	10	2007/2/19 2:10～2007/1/10 2:10
+ja	Bhm	0	夜中2:10
+ja	Bhm	1	夜中2:10
+ja	Bhm	2	夜中2:10
+ja	Bhm	3	夜中2:10～2:20
+ja	Bhm	4	夜中2:10～5:10
+ja	Bhm	5	夜中2:10～昼2:10
+ja	Bhm	6	2007/1/10 夜中2:10～2007/1/13 夜中2:10
+ja	Bhm	7	2007/1/10 夜中2:10～2007/2/19 夜中2:10
+ja	Bhm	8	2007/1/10 夜中2:10～2008/2/14 夜中2:10
+ja	Bhm	9	紀元前2/1/2 夕方4:07～西暦2007/1/10 夜中2:10
+ja	Bhm	10	2007/2/19 夜中2:10～2007/1/10 夜中2:10
+ja	hB	0	夜中2時
+ja	hB	1	夜中2時
+ja	hB	2	夜中2時
+ja	hB	3	夜中2時
+ja	hB	4	夜中2時～5時
+ja	hB	5	夜中2時～昼2時
+ja	hB	6	2007/1/10 夜中2時～2007/1/13 夜中2時
+ja	hB	7	2007/1/10 夜中2時～2007/2/19 夜中2時
+ja	hB	8	2007/1/10 夜中2時～2008/2/14 夜中2時
+ja	hB	9	紀元前2/1/2 夕方4時～西暦2007/1/10 夜中2時
+ja	hB	10	2007/2/19 夜中2時～2007/1/10 夜中2時
+ja	hmb	0	午前2:10
+ja	hmb	1	午前2:10
+ja	hmb	2	午前2:10
+ja	hmb	3	午前2時10分～2時20分
+ja	hmb	4	午前2時10分～5時10分
+ja	hmb	5	午前2時10分～午後2時10分
+ja	hmb	6	2007/1/10 午前2:10～2007/1/13 午前2:10
+ja	hmb	7	2007/1/10 午前2:10～2007/2/19 午前2:10
+ja	hmb	8	2007/1/10 午前2:10～2008/2/14 午前2:10
+ja	hmb	9	紀元前2/1/2 午後4:07～西暦2007/1/10 午前2:10
+ja	hmb	10	2007/2/19 午前2:10～2007/1/10 午前2:10
+ja	Kmm	0	午前2:10
+ja	Kmm	1	午前2:10
+ja	Kmm	2	午前2:10
+ja	Kmm	3	午前2時10分～2時20分
+ja	Kmm	4	午前2時10分～5時10分
+ja	Kmm	5	午前2時10分～午後2時10分
+ja	Kmm	6	2007/1/10 午前2:10～2007/1/13 午前2:10
+ja	Kmm	7	2007/1/10 午前2:10～2007/2/19 午前2:10
+ja	Kmm	8	2007/1/10 午前2:10～2008/2/14 午前2:10
+ja	Kmm	9	紀元前2/1/2 午後4:07～西暦2007/1/10 午前2:10
+ja	Kmm	10	2007/2/19 午前2:10～2007/1/10 午前2:10
+ja	kmm	0	2:10
+ja	kmm	1	2:10
+ja	kmm	2	2:10
+ja	kmm	3	2時10分～2時20分
+ja	kmm	4	2時10分～5時10分
+ja	kmm	5	2時10分～14時10分
+ja	kmm	6	2007/1/10 2:10～2007/1/13 2:10
+ja	kmm	7	2007/1/10 2:10～2007/2/19 2:10
+ja	kmm	8	2007/1/10 2:10～2008/2/14 2:10
+ja	kmm	9	紀元前2/1/2 16:07～西暦2007/1/10 2:10
+ja	kmm	10	2007/2/19 2:10～2007/1/10 2:10
+ja	GyMMMd	0	西暦2007年1月10日
+ja	GyMMMd	1	西暦2007年1月10日
+ja	GyMMMd	2	西暦2007年1月10日
+ja	GyMMMd	3	西暦2007年1月10日
+ja	GyMMMd	4	西暦2007年1月10日
+ja	GyMMMd	5	西暦2007年1月10日
+ja	GyMMMd	6	西暦2007年1月10日～13日
+ja	GyMMMd	7	西暦2007年1月10日～2月19日
+ja	GyMMMd	8	西暦2007年1月10日～2008年2月14日
+ja	GyMMMd	9	紀元前2年1月2日～西暦2007年1月10日
+ja	GyMMMd	10	西暦2007年2月19日～1月10日
+ja	yQQQ	0	2007/Q1
+ja	yQQQ	1	2007/Q1
+ja	yQQQ	2	2007/Q1
+ja	yQQQ	3	2007/Q1
+ja	yQQQ	4	2007/Q1
+ja	yQQQ	5	2007/Q1
+ja	yQQQ	6	2007/Q1
+ja	yQQQ	7	2007/Q1～2007/Q1
+ja	yQQQ	8	2007/Q1～2008/Q1
+ja	yQQQ	9	2/Q1～2007/Q1
+ja	yQQQ	10	2007/Q1～2007/Q1
+ja	yQQQQ	0	2007年第1四半期
+ja	yQQQQ	1	2007年第1四半期
+ja	yQQQQ	2	2007年第1四半期
+ja	yQQQQ	3	2007年第1四半期
+ja	yQQQQ	4	2007年第1四半期
+ja	yQQQQ	5	2007年第1四半期
+ja	yQQQQ	6	2007年第1四半期
+ja	yQQQQ	7	2007年第1四半期～2007年第1四半期
+ja	yQQQQ	8	2007年第1四半期～2008年第1四半期
+ja	yQQQQ	9	2年第1四半期～2007年第1四半期
+ja	yQQQQ	10	2007年第1四半期～2007年第1四半期
+ja	EEEEdMMMMy	0	2007年1月10日水曜日
+ja	EEEEdMMMMy	1	2007年1月10日水曜日
+ja	EEEEdMMMMy	2	2007年1月10日水曜日
+ja	EEEEdMMMMy	3	2007年1月10日水曜日
+ja	EEEEdMMMMy	4	2007年1月10日水曜日
+ja	EEEEdMMMMy	5	2007年1月10日水曜日
+ja	EEEEdMMMMy	6	2007年1月10日(水曜日)～13日(土曜日)
+ja	EEEEdMMMMy	7	2007年1月10日(水曜日)～2月19日(月曜日)
+ja	EEEEdMMMMy	8	2007年1月10日(水曜日)～2008年2月14日(木曜日)
+ja	EEEEdMMMMy	9	紀元前2年1月2日(木曜日)～西暦2007年1月10日(水曜日)
+ja	EEEEdMMMMy	10	2007年2月19日(月曜日)～1月10日(水曜日)
+ja	MMMMy	0	2007年1月
+ja	MMMMy	1	2007年1月
+ja	MMMMy	2	2007年1月
+ja	MMMMy	3	2007年1月
+ja	MMMMy	4	2007年1月
+ja	MMMMy	5	2007年1月
+ja	MMMMy	6	2007年1月
+ja	MMMMy	7	2007年1月～2月
+ja	MMMMy	8	2007年1月～2008年2月
+ja	MMMMy	9	紀元前2年1月～西暦2007年1月
+ja	MMMMy	10	2007年2月～1月
+ja	^MMMMd	0	1月10日
+ja	^MMMMd	1	1月10日
+ja	^MMMMd	2	1月10日
+ja	^MMMMd	3	1月10日
+ja	^MMMMd	4	1月10日
+ja	^MMMMd	5	1月10日
+ja	^MMMMd	6	1月10日～13日
+ja	^MMMMd	7	1月10日～2月19日
+ja	^MMMMd	8	2007年1月10日～2008年2月14日
+ja	^MMMMd	9	1月2日～1月10日
+ja	^MMMMd	10	2月19日～1月10日
+ja	^yMMMM	0	2007年1月
+ja	^yMMMM	1	2007年1月
+ja	^yMMMM	2	2007年1月
+ja	^yMMMM	3	2007年1月
+ja	^yMMMM	4	2007年1月
+ja	^yMMMM	5	2007年1月
+ja	^yMMMM	6	2007年1月
+ja	^yMMMM	7	2007年1月～2月
+ja	^yMMMM	8	2007年1月～2008年2月
+ja	^yMMMM	9	紀元前2年1月～西暦2007年1月
+ja	^yMMMM	10	2007年2月～1月
+ja	^EEEEMMMMd	0	1月10日水曜日
+ja	^EEEEMMMMd	1	1月10日水曜日
+ja	^EEEEMMMMd	2	1月10日水曜日
+ja	^EEEEMMMMd	3	1月10日水曜日
+ja	^EEEEMMMMd	4	1月10日水曜日
+ja	^EEEEMMMMd	5	1月10日水曜日
+ja	^EEEEMMMMd	6	1月10日(水曜日)～13日(土曜日)
+ja	^EEEEMMMMd	7	1月10日(水曜日)～2月19日(月曜日)
+ja	^EEEEMMMMd	8	2007年1月10日(水曜日)～2008年2月14日(木曜日)
+ja	^EEEEMMMMd	9	1月2日木曜日～1月10日水曜日
+ja	^EEEEMMMMd	10	2月19日(月曜日)～1月10日(水曜日)
+ja	^jm	0	2:10
+ja	^jm	1	2:10
+ja	^jm	2	2:10
+ja	^jm	3	2時10分～2時20分
+ja	^jm	4	2時10分～5時10分
+ja	^jm	5	2時10分～14時10分
+ja	^jm	6	2007/1/10 2:10～2007/1/13 2:10
+ja	^jm	7	2007/1/10 2:10～2007/2/19 2:10
+ja	^jm	8	2007/1/10 2:10～2008/2/14 2:10
+ja	^jm	9	紀元前2/1/2 16:07～西暦2007/1/10 2:10
+ja	^jm	10	2007/2/19 2:10～2007/1/10 2:10

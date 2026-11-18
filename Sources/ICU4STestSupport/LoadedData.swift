@@ -85,6 +85,10 @@ public final class LoadedData: @unchecked Sendable {
     public var numberFormat: ICUNumberFormat {
         ICUNumberFormat(numbers: UnsafePointer(tables["numbers"]!), locales: UnsafePointer(list))
     }
+    public var dateIntervalFormat: ICUDateIntervalFormat {
+        ICUDateIntervalFormat(names: UnsafePointer(tables["dates/names"]!), patterns: UnsafePointer(tables["dates/patterns"]!),
+                              numbers: UnsafePointer(tables["numbers"]!), intervals: UnsafePointer(tables["dates/intervals"]!), locales: UnsafePointer(list))
+    }
     public var dateFormat: ICUDateFormat {
         ICUDateFormat(names: UnsafePointer(tables["dates/names"]!), patterns: UnsafePointer(tables["dates/patterns"]!),
                       numbers: UnsafePointer(tables["numbers"]!), locales: UnsafePointer(list))

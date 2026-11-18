@@ -10,6 +10,57 @@ names that only the table gives: 2880
     ethiopic-amete-alem eras, item 1         2880 times
 sets that ICU4C has no function for, not compared: dayPeriods/stand-alone/abbreviated, dayPeriods/stand-alone/narrow, dayPeriods/stand-alone/wide
 
+== dates/intervals: the patterns of date intervals, with the intervalFormats of ICU4C's locale files ==
+the intervalFormats of ICU4C: 217 files; aliases of root: {'buddhist': 'generic', 'coptic': 'generic', 'dangi': 'chinese', 'ethiopic': 'generic', 'ethiopic-amete-alem': 'ethiopic', 'hebrew': 'generic', 'indian': 'generic', 'islamic': 'generic', 'islamic-civil': 'islamic', 'islamic-rgsa': 'islamic', 'islamic-tbla': 'islamic', 'islamic-umalqura': 'islamic', 'japanese': 'generic', 'persian': 'generic', 'roc': 'generic'}
+compared: 1395204 values (locales: 960). The same: 1395204. Different: 0
+
+== dates/relative: the texts of relative dates, with the fields of ICU4C's locale files ==
+the fields of ICU4C: 285 files. Parts that are not compared: {'dn%variant': 2}
+compared: 195754 values (locales: 960). The same: 195743. Different: 11 {'another text': 11}
+    locales with a difference: 5. ur-IN 3, ckb 2, ckb-IQ 2, ckb-IR 2, fr-CA 2
+    ckb year width 1 item 4: ours 'this year', ICU4C 'ئەم ساڵ'
+    ckb year width 1 item 5: ours 'next year', ICU4C 'ساڵی داهاتوو'
+    ckb-IQ year width 1 item 4: ours 'this year', ICU4C 'ئەم ساڵ'
+    ckb-IQ year width 1 item 5: ours 'next year', ICU4C 'ساڵی داهاتوو'
+    ckb-IR year width 1 item 4: ours 'this year', ICU4C 'ئەم ساڵ'
+    ckb-IR year width 1 item 5: ours 'next year', ICU4C 'ساڵی داهاتوو'
+    fr-CA quarter width 1 item 4: ours 'ce trimestre-ci', ICU4C 'ce trim.'
+    fr-CA quarter width 2 item 4: ours 'ce trimestre-ci', ICU4C 'ce trim.'
+    ur-IN thu width 2 item 3: ours 'پچھلے جمعرات', ICU4C 'گزشتہ جمعرات'
+    ur-IN week width 2 item 21: ours '{0} ہفتوں میں', ICU4C '{0} ہفتے میں'
+    ur-IN week width 1 item 21: ours '{0} ہفتوں میں', ICU4C '{0} ہفتے میں'
+
+== relative dates (RelativeDateTimeFormatter): 4 functions, 3 styles and the capital, numbers and offsets ==
+compared: 1647360 (locales: 960). The same: 1647304. Different: 56
+    locales with a difference: 5. ur-IN 28, ckb 8, ckb-IQ 8, ckb-IR 8, fr-CA 4
+    by style: a 1 4 1, a 2 10 6, a 2 12 2, a 3 10 6, n 0 3 2, n 1234.5 3 2, n 2 3 2, n 5 3 2, o -1 12 1, o 0 0 6, o 0 1 2, o 1 0 6, o 1234.5 3 2, o 2 3 2, o 5 3 2, q 0 3 4 2, q 1234.5 3 4 2, q 2 3 4 2, q 21 3 4 2, q 3.5 3 4 2, q 5 3 4 2
+
+== the relative date styles (UDAT_*_RELATIVE): 4 date styles, 3 time styles, the capital, 7 days around today ==
+compared: 161280 (locales: 960). The same: 161280. Different: 0
+
+== date intervals: 52 skeletons (^: the capital at the start of a sentence), 11 pairs of points in time, the Gregorian calendar ==
+compared: 549120 (locales: 960). The same: 548690. Different: 430
+    locales with a difference: 16. fr-ML 128, ars 22, in 22, in-ID 22, iw 22, iw-IL 22, mo 22, sh 22, sh-BA 22, sh-CS 22, sh-YU 22, sr-Cyrl-ME 22, tl 22, tl-PH 22, es-PY 8, es-VE 8
+    by style: 0 29, 1 29, 10 51, 2 29, 3 28, 4 28, 5 28, 6 53, 7 51, 8 51, 9 53
+
+== date intervals: 20 skeletons, the calendar japanese ==
+compared: 211200 (locales: 960). The same: 207838. Different: 3362
+    locales with a difference: 191. ak 36, ak-GH 36, ca 36, ca-AD 36, ca-ES 36, ca-FR 36, ca-IT 36, fa 36, fa-AF 36, fa-IR 36, kk-Arab 36, kk-Arab-CN 36, mk 36, mk-MK 36, ars 34, ar 28, ar-001 28, ar-AE 28, ar-BH 28, ar-DJ 28, ar-DZ 28, ar-EG 28, ar-EH 28, ar-ER 28, ar-IL 28, ar-IQ 28, ar-JO 28, ar-
+    by style: 0 206, 1 206, 10 541, 2 206, 3 13, 4 13, 5 13, 6 541, 7 541, 8 541, 9 541
+   of them with a skeleton with no time: 0
+
+== date intervals: 20 skeletons, the calendar hebrew ==
+compared: 211200 (locales: 960). The same: 207774. Different: 3426
+    locales with a difference: 199. ak 36, ak-GH 36, ca 36, ca-AD 36, ca-ES 36, ca-FR 36, ca-IT 36, fa 36, fa-AF 36, fa-IR 36, kk-Arab 36, kk-Arab-CN 36, mk 36, mk-MK 36, ars 34, ar 28, ar-001 28, ar-AE 28, ar-BH 28, ar-DJ 28, ar-DZ 28, ar-EG 28, ar-EH 28, ar-ER 28, ar-IL 28, ar-IQ 28, ar-JO 28, ar-
+    by style: 0 214, 1 214, 10 549, 2 214, 3 13, 4 13, 5 13, 6 549, 7 549, 8 549, 9 549
+   of them with a skeleton with no time: 0
+
+== date intervals: 20 skeletons, the calendar chinese ==
+compared: 211200 (locales: 960). The same: 199701. Different: 11499
+    locales with a difference: 405. ars 42, in 42, in-ID 42, iw 42, iw-IL 42, mo 42, tl 42, tl-PH 42, ak 36, ak-GH 36, ar 36, ar-001 36, ar-AE 36, ar-BH 36, ar-DJ 36, ar-DZ 36, ar-EG 36, ar-EH 36, ar-ER 36, ar-IL 36, ar-IQ 36, ar-JO 36, ar-KM 36, ar-KW 36, ar-LB 36, ar-LY 36, ar-MA 36, ar-MR 36, ar-
+    by style: 0 695, 1 695, 10 1875, 2 695, 3 13, 4 13, 5 13, 6 1875, 7 1875, 8 1875, 9 1875
+   of them with a skeleton with no time: 0
+
 == date formatting: the Gregorian calendar, 4 date styles, medium and short time, and each pair, 16 points in time, UTC ==
 compared: 215040 (locales: 960). The same: 215008. Different: 32
     locales with a difference: 1. fr-ML 32

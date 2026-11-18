@@ -221,12 +221,18 @@ public struct ICUDateFormatter: Sendable {
     /// The text of a point in time in a time zone: seconds from 1 January 1970 UTC.
     /// A time zone field of the pattern is a name of the zone in the locale, or its offset.
     public func format(secondsSince1970 given: Double, in zone: ICUTimeZone) -> String {
+        let (fields, context) = fields(secondsSince1970: given, in: zone)
+        return format(fields, context)
+    }
+
+    /// The fields of a point in time in a time zone, in the calendar of the formatter, and the zone for the zone fields.
+    func fields(secondsSince1970 given: Double, in zone: ICUTimeZone) -> (ICUDateFields, ZoneContext) {
         let secondsSince1970 = ICUDateFormatter.pinned(given)
         let offset = zone.offset(atSecondsSince1970: secondsSince1970)
         let total = offset.standard + offset.daylight
         var fields = icu4s_date_fields()
         calendarFunction(secondsSince1970, Int32(total), &fields)
-        return format(ICUDateFields(fields), ZoneContext(zone: zone, seconds: secondsSince1970, offset: total, daylight: offset.daylight))
+        return (ICUDateFields(fields), ZoneContext(zone: zone, seconds: secondsSince1970, offset: total, daylight: offset.daylight))
     }
 
     /// A point in time within ICU4C's range (MIN_MILLIS, MAX_MILLIS: ±0x7F000000 Julian days from the epoch's
@@ -267,6 +273,18 @@ public struct ICUDateFormatter: Sendable {
     /// The same formatter with another pattern; the numbering systems of fields stay (applyPattern of ICU4C).
     func replacingPattern(_ pattern: String, adding more: [UInt8: Digits] = [:]) -> ICUDateFormatter {
         var copy = ICUDateFormatter(pattern: pattern, names: names, digits: digits, fieldDigits: fieldDigits.merging(more) { old, _ in old },
+                                    calendarFunction: calendarFunction, isComplete: isComplete)
+        copy.capitalization = capitalization
+        return copy
+    }
+
+    /// applyPattern of ICU4C for the Japanese calendar of ja: the year is written "元" (gannen) exactly when the new
+    /// pattern has the year character 年. `gannen`: the numbering of the year in that case; nil for any other calendar
+    /// or language, where this is `replacingPattern`.
+    func applyingPattern(_ pattern: String, gannen: Digits?) -> ICUDateFormatter {
+        guard let gannen else { return replacingPattern(pattern) }
+        var copy = ICUDateFormatter(pattern: pattern, names: names, digits: digits,
+                                    fieldDigits: DatePattern.hasHanYearCharacter(pattern) ? [UInt8(ascii: "y"): gannen] : [:],
                                     calendarFunction: calendarFunction, isComplete: isComplete)
         copy.capitalization = capitalization
         return copy
@@ -346,7 +364,9 @@ public struct ICUDateFormatter: Sendable {
         case "F":
             return digits.text((fields.day - 1) / 7 + 1, minimum: count)
         case "Q", "q":
-            let quarter = (fields.month - 1) / 3
+            // ICU4C: its index of the month / 3. In the Hebrew calendar that index is the item of the month's name
+            // (Adar is 6 also in a common year, Elul 12, so Elul is in quarter 5); Adar II has the name item 13 and the index 6.
+            let quarter = (fields.monthName.map { $0 == 13 ? 6 : $0 } ?? fields.month - 1) / 3
             if count <= 2 { return digits.text(quarter + 1, minimum: count) }
             return names.name(type: 2, letter == UInt8(ascii: "Q") ? .format : .standalone, width(min(count, 5)), item: quarter) ?? ""
         case "a":

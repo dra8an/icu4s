@@ -90,6 +90,23 @@ case "zones":
         }
         print(out, terminator: "")
     }
+case "intervals":
+    // icu4s-verify intervals <calendar> <zone> <skeleton>...     standard input: one locale on each line; the output as
+    // Verification/oracle/icu_date_intervals.cpp ("^" before a skeleton: the capital at the start of a sentence).
+    let zone = data.timeZones.zone(identifier: arguments[2])!
+    let tables = data.dateIntervalFormat
+    while let locale = readLine() {
+        var out = ""
+        for given in arguments.dropFirst(3) {
+            let cap = given.hasPrefix("^")
+            let formatter = tables.formatter(skeleton: String(given.dropFirst(cap ? 1 : 0)), capitalization: cap ? .beginningOfSentence : .none,
+                                             calendarIdentifier: arguments[1], among: allCalendars, inLocaleIdentifier: locale)!
+            for (index, pair) in intervalPairs.enumerated() {
+                out += "\(locale)\t\(given)\t\(index)\t\(formatter.format(fromSecondsSince1970: pair.0 / 1000, toSecondsSince1970: pair.1 / 1000, in: zone))\n"
+            }
+        }
+        print(out, terminator: "")
+    }
 case "relative-styles":
     // icu4s-verify relative-styles <now>     standard input: one locale on each line; the output as
     // Verification/oracle/icu_relative_styles.cpp.

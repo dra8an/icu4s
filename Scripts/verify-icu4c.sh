@@ -89,7 +89,7 @@ read -r -a CALENDARS < $W/calendars.txt
 
 # ---------------------------------------------------------------------------------------------------- dates
 dates() {
-oracle icu_dates.cpp "$I18N"; oracle icu_relative.cpp "$I18N"; oracle icu_relative_styles.cpp "$I18N"; oracle icu_format.cpp "$I18N"; oracle icu_pattern.cpp "$I18N"; oracle icu_skeletons.cpp "$I18N"; oracle icu_resolve.cpp "$I18N"
+oracle icu_dates.cpp "$I18N"; oracle icu_relative.cpp "$I18N"; oracle icu_relative_styles.cpp "$I18N"; oracle icu_date_intervals.cpp "$I18N"; oracle icu_format.cpp "$I18N"; oracle icu_pattern.cpp "$I18N"; oracle icu_skeletons.cpp "$I18N"; oracle icu_resolve.cpp "$I18N"
 {
 echo "== dates/names =="
 $VERIFY dates "${CALENDARS[@]}" < $W/locales.txt > $W/dates-swift.txt
@@ -107,7 +107,7 @@ $VERIFY relative < $W/locales.txt > $W/relative-swift.txt
 icu $W/icu_relative < $W/locales.txt > $W/relative-icu.txt
 python3 -I -B Verification/compare_lines.py $W/relative-swift.txt $W/relative-icu.txt | cut -c1-300
 # For the tests: en, ar, pl.
-grep -P "^(en|ar|pl)\t" $W/relative-icu.txt > Tests/Golden/relative-icu4c.txt
+awk -F'\t' '$1=="en" || $1=="ar" || $1=="pl"' $W/relative-icu.txt > Tests/Golden/relative-icu4c.txt
 echo
 echo "== the relative date styles (UDAT_*_RELATIVE): 4 date styles, 3 time styles, the capital, 7 days around today =="
 NOW=$(date +%s)
@@ -116,6 +116,26 @@ icu $W/icu_relative_styles $NOW < $W/locales.txt > $W/relstyles-icu.txt
 python3 -I -B Verification/compare_lines.py $W/relstyles-swift.txt $W/relstyles-icu.txt | cut -c1-300
 # For the tests: yesterday, today, tomorrow in en, de, ar, ja (texts that do not depend on the date).
 awk -F'\t' '($1=="en" || $1=="de" || $1=="ar" || $1=="ja") && $3>=-1 && $3<=1' $W/relstyles-icu.txt > Tests/Golden/relative-styles-icu4c.txt
+echo
+# Date intervals (DateIntervalFormat): skeletons × 11 pairs of points in time that differ in each field, Los Angeles.
+INTERVAL_SKELETONS=(y yM yMMM yMMMd yMMMMEEEEd yMd yMEd MMMd MMMMd Md MEd d Ed MMM MMMM LLLL hm Hm jm hmm jmm hmv hmz Hmv Hmz h H j hms
+    yMdjm yMMMdhm MMMMdHm yMMMMEEEEdjmz jmmss J Jm C Cm Bhm hB hmb Kmm kmm GyMMMd yQQQ yQQQQ EEEEdMMMMy MMMMy ^MMMMd ^yMMMM ^EEEEMMMMd ^jm)
+echo "== date intervals: ${#INTERVAL_SKELETONS[@]} skeletons (^: the capital at the start of a sentence), 11 pairs of points in time, the Gregorian calendar =="
+$VERIFY intervals gregorian America/Los_Angeles "${INTERVAL_SKELETONS[@]}" < $W/locales.txt > $W/intervals-swift.txt
+icu $W/icu_date_intervals gregorian America/Los_Angeles "${INTERVAL_SKELETONS[@]}" < $W/locales.txt > $W/intervals-icu.txt
+python3 -I -B Verification/compare_lines.py $W/intervals-swift.txt $W/intervals-icu.txt | cut -c1-300
+# For the tests: en, de, ar, ja.
+awk -F'\t' '$1=="en" || $1=="de" || $1=="ar" || $1=="ja"' $W/intervals-icu.txt > Tests/Golden/date-intervals-icu4c.txt
+# Other calendars: the skeletons with a time differ where the pattern generator does (known-differences.md).
+for CALENDAR in japanese hebrew chinese; do
+    echo
+    echo "== date intervals: 20 skeletons, the calendar $CALENDAR =="
+    SKELETONS=(y yMMM yMMMd yMMMMEEEEd yMd MMMd Md MEd d hm jm hmv yMdjm GyMMMd yMMMMEEEEdjmz Bhm ^MMMMd MMMMy yQQQ ^yMMMM)
+    $VERIFY intervals $CALENDAR America/Los_Angeles "${SKELETONS[@]}" < $W/locales.txt > $W/intervals-$CALENDAR-swift.txt
+    icu $W/icu_date_intervals $CALENDAR America/Los_Angeles "${SKELETONS[@]}" < $W/locales.txt > $W/intervals-$CALENDAR-icu.txt
+    python3 -I -B Verification/compare_lines.py $W/intervals-$CALENDAR-swift.txt $W/intervals-$CALENDAR-icu.txt | cut -c1-300
+    echo "   of them with a skeleton with no time: $(paste $W/intervals-$CALENDAR-swift.txt $W/intervals-$CALENDAR-icu.txt | awk -F'\t' '$4!=$8 && $2 !~ /[hHjkKmBv]/' | wc -l | tr -d ' ')"
+done
 echo
 echo "== date formatting: the Gregorian calendar, 4 date styles, medium and short time, and each pair, 16 points in time, UTC =="
 python3 -I -B Verification/instants.py > $W/instants.txt
