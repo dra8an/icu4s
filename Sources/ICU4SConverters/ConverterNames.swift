@@ -278,7 +278,9 @@ extension ICUConverter {
     public init?(named name: String, names: ICUConverterNames, tables: ICUConverterTables? = nil) {
         var pieces = ConverterNamePieces()
         guard let base = pieces.parse(name) else { return nil }
-        var canonical = base
+        // A name that is not in the list of names: ICU4C's names of its algorithmic converters, compared as names are
+        // (getAlgorithmicTypeFromName): "iscii", "utf16platformendian".
+        var canonical = ICUConverter.algorithmicTypes[String(decoding: AliasTable.stripped(Array(base.utf8)), as: UTF8.self)] ?? base
         if let found = names.canonicalName(of: base) {
             canonical = found
             // A canonical name can have options of its own ("UTF-16BE,version=1" of "UnicodeBig").
@@ -316,3 +318,17 @@ extension ICUConverter {
         }
     }
 }
+
+extension ICUConverter {
+    /// ICU4C's cnvNameType: the stripped names of its algorithmic converters (for a little-endian platform), with the
+    /// base name of each here.
+    static let algorithmicTypes: [String: String] = [
+        "bocu1": "BOCU-1", "cesu8": "CESU-8", "hz": "HZ", "imapmailboxname": "IMAP-mailbox-name", "iscii": "ISCII", "iso2022": "ISO_2022",
+        "iso88591": "ISO-8859-1", "lmbcs1": "LMBCS-1", "lmbcs11": "LMBCS-11", "lmbcs16": "LMBCS-16", "lmbcs17": "LMBCS-17", "lmbcs18": "LMBCS-18",
+        "lmbcs19": "LMBCS-19", "lmbcs2": "LMBCS-2", "lmbcs3": "LMBCS-3", "lmbcs4": "LMBCS-4", "lmbcs5": "LMBCS-5", "lmbcs6": "LMBCS-6",
+        "lmbcs8": "LMBCS-8", "scsu": "SCSU", "usascii": "US-ASCII", "utf16": "UTF-16", "utf16be": "UTF-16BE", "utf16le": "UTF-16LE",
+        "utf16oppositeendian": "UTF-16BE", "utf16platformendian": "UTF-16LE", "utf32": "UTF-32", "utf32be": "UTF-32BE", "utf32le": "UTF-32LE",
+        "utf32oppositeendian": "UTF-32BE", "utf32platformendian": "UTF-32LE", "utf7": "UTF-7", "utf8": "UTF-8", "x11compoundtext": "x11-compound-text",
+    ]
+}
+

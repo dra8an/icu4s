@@ -137,7 +137,9 @@ import ICU4STestSupport
                 wrong.append("\(function) \(name): not the same text after the round trip")
                 continue
             }
-            if kind == "uchars" { continue }
+            // The functions with TestToAndFromUChars (TestHZ, TestISO_2022_JP_2, ...) run TestGetNextUChar2022 and the
+            // small buffers on the same text too, so these cases get all the checks.
+            _ = kind
             for step in 1...9 {
                 var conversion = converter.fromUnicode(), out = BytesOutput()
                 var start = 0

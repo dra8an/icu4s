@@ -32,6 +32,10 @@ def main():
     opened += ["*open " + name + option for name in ["UTF-8", "utf-16", "UTF-16BE", "UTF-16LE", "UTF-32", "UTF-7", "SCSU", "scsu", "BOCU-1",
                                                      "UnicodeBig", "windows-1252", "ibm-1047", "ibm-1047-s390", "gb18030"] for option in options]
     out += opened + ["*open ", "*open x-utf-8", "*open no-such", "*open " + "a" * 59, "*open " + "a" * 60]
+    # Names that are not in the list but are ICU4C's names of algorithmic converters, compared as names are.
+    out += ["*open " + n for n in ["iscii", "ISCII", "iscii,version=3", "utf16platformendian", "UTF32_OppositeEndian", "lmbcs1", "LMBCS-16",
+                                   "lmbcs7", "hz", "iso2022", "iso2022,locale=ja", "x11compoundtext", "u-t-f-8", "usascii", "imap mailbox name",
+                                   "bocu1", "cesu8", "scsu", "utf7", "iso_8859_1", "utf16,version=1"]]
     print("\n".join(dict.fromkeys(out)))
 
 
