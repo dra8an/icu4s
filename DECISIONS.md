@@ -262,3 +262,6 @@ Each entry: the date, the decision, the reason, and how to change it. The user w
     - The capital at the start of a sentence is on the first date that is written; the second has none.
     - There is no form for a `DateInterval` value and no field positions yet (`formatToValue`); no API with a calendar object (`formatCalendarToResult`). B10c adds what ICU4C's tests need.
     *To check with you:* the names (one function with `from`/`to` seconds and a zone, as `ICURelativeDateStyleFormatter`).
+
+71. **The keywords of a locale never override an argument of the API.** ICU4C takes the calendar (`-u-ca-`) and the time zone (`-u-tz-`) of a formatter from the locale, because its API has no other place for them. Here the calendar and the zone are arguments, so the formatter uses what the caller names; a function gives the calendar that a locale asks for (`-u-ca-`, else the preference of its region), for a caller that wants it (B11c). The keywords that have no argument change the formatter as in ICU4C: `-u-nu-` the digits, `-u-hc-` the hour cycle, `-u-fw-` the first day of the week, `-u-rg-` the region of the preferences. The data is looked up with the identifier without its keywords.
+    *To check with you:* whether you would rather have the keywords win, as in ICU4C (a calendar argument that is only a default).

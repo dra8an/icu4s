@@ -98,6 +98,15 @@ ICU4C: `dtitvinf.cpp` (DateIntervalInfo: the interval patterns of a locale and c
 - [x] B10b. The port: `ICUDateIntervalFormat` (tables dates/names, dates/patterns, numbers, dates/intervals) and its formatter for a skeleton: the best skeleton, the adjusted field widths, the first and second part of a pattern, the fallback with the date-time pattern. Oracle: `udtitvfmt` for skeletons × pairs of dates (each field differing) × 960 identifiers.
 - [x] B10c. ICU4C's tests: `dtifmtts.cpp`, `cdateintervalformattest.c`.
 
+### Plan of B11, the keywords of a locale (2026-11-18)
+
+ICU4C reads keywords from the identifier: `-u-ca-` (`@calendar=`), `-u-nu-` (`numbers`), `-u-hc-` (`hours`), `-u-fw-`, `-u-rg-`, `-u-tz-` (`timezone`). In this library the calendar and the zone are arguments of the API, so a keyword never overrides what the caller names (decision 71).
+
+- [ ] B11a. The keywords in an identifier, in the core: a reader for the `-u-` extension and ICU's `@key=value` form, with canonical values (`gregory` is `gregorian`); the lookups of the data use the identifier without them. `-u-nu-`: the digits of the date formatter (the numbering of single fields that the pattern names stays, as in ICU4C). Oracle: dates with keywords, against ICU4C.
+- [ ] B11b. `-u-hc-`: the hour letter for j and C of the pattern generator, and the time styles made through the generator when the locale has `hc` (as ICU4C's SimpleDateFormat). `-u-fw-`: the first day of the week. Oracle and the cases left out before (`hc` in `dtifmtts.cpp`, `cdattst.c` TestHourCycle, `dtfmttst.cpp` TestHCInLocale).
+- [ ] B11c. The calendar of a locale: `-u-ca-`, else the first calendar that the region of the locale prefers (`fa` Persian, `th` Buddhist), as a function that gives the identifier (the formatters keep taking the calendar as an argument). Data: the preferred calendar of each locale whose calendar is not Gregorian (a few hundred bytes).
+- [ ] B11d. `-u-rg-` (a region at run time: hour cycle, week rule, calendar): needs data by region, not by locale. Design and size first.
+
 ### The state of date formatting (2026-11-17)
 Done: names, styles, patterns, skeletons, 19 calendars, weeks, time zones (rules, all name forms), alias locales; compared with ICU4C for 960 identifiers; ICU4C's own tests where they format (`format.txt`, `dtptngts.cpp` in part, `dtfmttst.cpp` in part, `erarulestest.cpp` in part).
 
@@ -105,7 +114,7 @@ Open, in the order that I would do them:
 1. (done) The day of the month as "1st" (`ddd`).
 2. Relative dates ("tomorrow", "in 3 days"; `reldatefmttest.cpp`, `TestRelative*`, the relative styles of `format.txt`): needs plural rules.
 3. (done, B10) Date intervals (`dtifmtts.cpp`).
-4. The keywords of a locale: `-u-ca-`, `-u-nu-`, `-u-hc-`, `-u-rg-`; the calendar of a locale (`fa` is Persian); the hour cycle of a region that is not a locale of the data.
+4. (B11) The keywords of a locale: `-u-ca-`, `-u-nu-`, `-u-hc-`, `-u-rg-`; the calendar of a locale (`fa` is Persian); the hour cycle of a region that is not a locale of the data.
 5. Capitalization context (`TestContext`).
 6. Calendars as objects: from fields to a point in time, add, roll (`caltest.cpp`, `calregts.cpp`, `incaltst.cpp`, `dadrcal.cpp`): the library has only the way from a point in time to fields.
 7. Parsing: not planned yet.
