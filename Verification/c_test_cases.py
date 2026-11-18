@@ -39,6 +39,7 @@ def strip_generic(text):
 
 def values(literal):
     literal = re.sub(r"/\*.*?\*/", "", literal, flags=re.S)
+    literal = re.sub(r"#if 0.*?#endif", "", literal, flags=re.S)
     literal = re.sub(r"//[^\n]*", "", literal)
     items = []
     for item in literal.split(","):

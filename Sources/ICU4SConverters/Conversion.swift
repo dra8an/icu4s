@@ -156,9 +156,37 @@ package struct ToUnicodeConversion: Sendable {
                 return (c, nil)
             }
             overflow.removeFirst()
+            // A lead surrogate that is the last of the overflow: ICU4C reads on for its trail.
+            guard first & 0xFC00 == 0xD800, overflow.isEmpty, position < source.count else { return (UInt32(first), nil) }
+            let (units, error) = nextUnits(source, &position)
+            if let error { return (UInt32(first), error) }
+            if let trail = units.first, trail & 0xFC00 == 0xDC00 {
+                overflow = Array(units.dropFirst())
+                return ((UInt32(first) << 10) + UInt32(trail) - ((0xD800 << 10) + 0xDC00 - 0x10000), nil)
+            }
+            overflow = units
             return (UInt32(first), nil)
         }
-        // The shortest piece of the input that gives a code point (or an error), with the state of a copy.
+        let (units, error) = nextUnits(source, &position)
+        if let error {
+            // ICU4C reads on for the trail of a lead surrogate that came out; with an error there, the lead is gone.
+            overflow = units.first.map { $0 & 0xFC00 == 0xD800 } == true ? [] : units
+            return (nil, error)
+        }
+        guard !units.isEmpty else { return (nil, nil) }
+        var c = UInt32(units[0])
+        var rest = units.dropFirst()
+        if c & 0xFC00 == 0xD800, let trail = rest.first, trail & 0xFC00 == 0xDC00 {
+            c = (c << 10) + UInt32(trail) - ((0xD800 << 10) + 0xDC00 - 0x10000)
+            rest = rest.dropFirst()
+        }
+        overflow = Array(rest)
+        return (c, nil)
+    }
+
+    /// The output of the shortest piece of the input from `position` that gives some (a lead surrogate only with what
+    /// follows it, or at the end), or an error, on a copy of the state that then becomes the state.
+    mutating func nextUnits(_ source: [UInt8], _ position: inout Int) -> ([UInt16], ICUConversionError?) {
         var end = position
         while true {
             end = end < source.count ? end + 1 : end
@@ -167,31 +195,16 @@ package struct ToUnicodeConversion: Sendable {
             var out = UnicodeOutput()
             let (error, consumed) = copy.convert(Array(source[position..<end]), flush: end == source.count, into: &out)
             copy.stopAfterOutput = false
-            if let error {
-                self = copy
-                position += consumed
-                // ICU4C reads on for the trail of a lead surrogate that came out; with an error there, the lead is gone.
-                overflow = out.units.first.map { $0 & 0xFC00 == 0xD800 } == true ? [] : out.units
-                return (nil, error)
-            }
             let units = out.units
-            let complete = !units.isEmpty && (units[0] & 0xFC00 != 0xD800 || units.count > 1 || end == source.count)
-            if complete {
+            if error != nil || (!units.isEmpty && (units[0] & 0xFC00 != 0xD800 || units.count > 1 || end == source.count)) {
                 self = copy
                 position += consumed
-                var c = UInt32(units[0])
-                var rest = units.dropFirst()
-                if c & 0xFC00 == 0xD800, let trail = rest.first, trail & 0xFC00 == 0xDC00 {
-                    c = (c << 10) + UInt32(trail) - ((0xD800 << 10) + 0xDC00 - 0x10000)
-                    rest = rest.dropFirst()
-                }
-                overflow = Array(rest)
-                return (c, nil)
+                return (units, error)
             }
             if end == source.count {
                 self = copy
                 position = end
-                return (nil, nil)
+                return ([], nil)
             }
         }
     }

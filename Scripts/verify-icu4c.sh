@@ -406,6 +406,7 @@ python3 -I -B Verification/conversion_txt_cases.py $ICU_DATA/.. > Tests/Golden/c
 python3 -I -B Verification/test_converters.py $ICU_DATA/../test/testdata > Tests/Golden/icu4c-test-converters.tsv
 # The cases of the helpers of ICU4C's C tests of converters.
 python3 -I -B Verification/c_test_cases.py $ICU_DATA/.. nucnvtst.c > Tests/Golden/c-test-cases.tsv
+python3 -I -B Verification/c_next_uchar_cases.py $ICU_DATA/.. > Tests/Golden/c-next-uchar-cases.tsv
 }
 
 # ---------------------------------------------------------------------------------------------------- run

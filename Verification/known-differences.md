@@ -86,6 +86,10 @@ A code of 3 letters in an identifier ("eng-USA") becomes the code of 2 letters b
 
 One thing is the same as ICU4C 80 and not as CLDR describes it: with dialect names, a locale with a script and a region gets a dialect name only for all 3 parts (decision 50).
 
+## Converters
+
+- **`ucnv_getNextUChar` on bad input of converters with states.** ICU4C converts one character at a time with an output buffer of one code unit, which stops a converter in the middle of its work: after it backed out of a bad escape sequence, or between the units of a callback's output. The library converts the shortest piece of input that gives a code point and keeps the rest of the output, as ICU4C's overflow buffer does; it gives the same code points, but where a converter read back over bytes, it can report a different place in the input. In the comparison (`Scripts/verify-icu4c.sh converters`): 793 of 357,552 sequences, in ISO-2022, UTF-7 and IMAP, CESU-8, LMBCS, compound text, BOCU-1, SCSU and gsm-03.38 (its illegal byte, which has no input). Conversion with `convert`, `decode` and `encode` has no such difference. The getNextUChar tests of ICU4C's `nucnvtst.c` all pass.
+
 ## 3. Not yet done
 
 | What | Why |

@@ -66,4 +66,56 @@ import ICU4STestSupport
         #expect(wrong == [])
         #expect(ICU4CConverterCTests.cases.count == 43)
     }
+
+    static let nextCases: [[String]] = golden("c-next-uchar-cases.tsv").map { $0.split(separator: "\t", omittingEmptySubsequences: false).map(String.init) }
+
+    /// The cases of TestNextUChar and TestNextUCharError (ucnv_getNextUChar), taken out of nucnvtst.c by
+    /// Verification/c_next_uchar_cases.py: the code points one at a time with the number of bytes of each, or the
+    /// error of one call (U_INDEX_OUTOFBOUNDS_ERROR: no input; U_ZERO_ERROR: a substitution).
+    @Test func testNextUChar() {
+        var wrong: [String] = []
+        let errorNames: [ICUConversionError: String] = [.illegalCharacter: "U_ILLEGAL_CHAR_FOUND", .invalidCharacter: "U_INVALID_CHAR_FOUND",
+                                                         .truncatedCharacter: "U_TRUNCATED_CHAR_FOUND", .illegalEscapeSequence: "U_ILLEGAL_ESCAPE_SEQUENCE",
+                                                         .unsupportedEscapeSequence: "U_UNSUPPORTED_ESCAPE_SEQUENCE"]
+        for fields in ICU4CConverterCTests.nextCases {
+            let (function, kind, name) = (fields[0], fields[1], fields[2])
+            guard var converter = ICU4CConverterCTests.converter(name) else {
+                wrong.append("\(function) \(name): no converter")
+                continue
+            }
+            converter.useFallback = fields[3].hasPrefix("1")
+            switch fields[3].dropFirst() {
+            case "0": converter.toUnicodeCallback = .skip()
+            case ".": converter.toUnicodeCallback = .stop
+            default: break
+            }
+            let bytes = ICU4CConverterCTests.hex(fields[4], width: 2).map(UInt8.init)
+            var conversion = converter.toUnicode()
+            var position = 0
+            if kind == "error" {
+                let (c, error) = conversion.nextCodePoint(bytes, &position)
+                let got = error.map { errorNames[$0]! } ?? (c == nil ? "U_INDEX_OUTOFBOUNDS_ERROR" : "U_ZERO_ERROR")
+                if got != fields[5] || (c != nil && c != 0xFFFD) { wrong.append("\(function) \(name) \(fields[4]): \(got) \(c.map { String($0, radix: 16) } ?? "-")") }
+                continue
+            }
+            let expected = fields[5].split(separator: ",").map { pair in
+                let parts = pair.split(separator: ":")
+                return (Int(parts[0])!, UInt32(parts[1], radix: 16)!)
+            }
+            var index = 0
+            while position < bytes.count {
+                let before = position
+                let (c, error) = conversion.nextCodePoint(bytes, &position)
+                if c == nil && error == nil { break }
+                guard index < expected.count, let c, error == nil,
+                      (expected[index].0 < 0 || position - before == expected[index].0), c == expected[index].1 else {
+                    wrong.append("\(function) \(name) at \(before): \(c.map { String($0, radix: 16) } ?? "-") from \(position - before) bytes, \(String(describing: error))")
+                    break
+                }
+                index += 1
+            }
+        }
+        #expect(wrong == [])
+        #expect(ICU4CConverterCTests.nextCases.count == 56)
+    }
 }
