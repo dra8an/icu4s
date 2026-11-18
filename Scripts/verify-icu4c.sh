@@ -158,6 +158,21 @@ $VERIFY calendar-of < $W/calendar-of.txt > $W/calendar-of-swift.txt
 icu $W/icu_calendar_type < $W/calendar-of.txt > $W/calendar-of-icu.txt
 echo "compared: $(wc -l < $W/calendar-of-icu.txt | tr -d ' '). Different: $(diff $W/calendar-of-swift.txt $W/calendar-of-icu.txt | grep -c '^<' || true)"
 echo
+echo "== regions/preferences: the week, the hour cycle and the calendar of each region, with ICU4C's supplementalData =="
+python3 -I -B Verification/region_preferences_icu_data.py Data/full.pack $ICU_DATA/misc/supplementalData.txt
+echo
+echo "== the keyword rg: every identifier with gbzzzz, uszzzz, thzzzz, irzzzz, dezzzz and zzzzzz (not a region): the calendar, the styles, the best pattern for skeletons, the week fields =="
+awk '!/-NY$/ {print $0"-u-rg-gbzzzz"; print $0"-u-rg-uszzzz"; print $0"-u-rg-thzzzz"; print $0"-u-rg-irzzzz"; print $0"-u-rg-dezzzz"; print $0"-u-rg-zzzzzz"}' $W/locales.txt > $W/rg.txt
+$VERIFY calendar-of < $W/rg.txt > $W/rg-calendar-swift.txt
+icu $W/icu_calendar_type < $W/rg.txt > $W/rg-calendar-icu.txt
+echo "calendars compared: $(wc -l < $W/rg-calendar-icu.txt | tr -d ' '). Different: $(diff $W/rg-calendar-swift.txt $W/rg-calendar-icu.txt | grep -c '^<' || true)"
+$VERIFY format gregorian 0 1700000000 < $W/rg.txt > $W/rg-swift.txt
+icu $W/icu_format gregorian 0 1700000000 < $W/rg.txt > $W/rg-icu.txt
+python3 -I -B Verification/compare_lines.py $W/rg-swift.txt $W/rg-icu.txt | cut -c1-300
+$VERIFY skeletons gregorian Verification/skeletons.txt < $W/rg.txt > $W/rg-skeletons-swift.txt
+icu $W/icu_skeletons gregorian Verification/skeletons.txt < $W/rg.txt > $W/rg-skeletons-icu.txt
+python3 -I -B Verification/compare_lines.py $W/rg-skeletons-swift.txt $W/rg-skeletons-icu.txt | cut -c1-300
+echo
 echo "== the keyword hc: every identifier with h11, h12, h23, h24; the date and time styles, and the best pattern for $(wc -l < Verification/skeletons.txt | tr -d ' ') skeletons =="
 awk '!/-NY$/ {print $0"-u-hc-h11"; print $0"-u-hc-h12"; print $0"-u-hc-h23"; print $0"-u-hc-h24"}' $W/locales.txt > $W/hc.txt
 $VERIFY format gregorian 0 1700000000 < $W/hc.txt > $W/hc-swift.txt
@@ -206,6 +221,12 @@ for CALENDAR in gregorian iso8601 hebrew persian islamic-umalqura; do
     icu $W/icu_pattern $CALENDAR "$WEEK_PATTERN" $(cat $W/week-instants.txt) < $W/locales.txt > $W/weeks-$CALENDAR-icu.txt
     python3 -I -B Verification/compare_lines.py $W/weeks-$CALENDAR-swift.txt $W/weeks-$CALENDAR-icu.txt
 done
+# The keyword rg: the week rule of the region.
+echo
+echo "== the keyword rg: the pattern \"$WEEK_PATTERN EEEE\", every identifier with 6 values of rg, the Gregorian calendar =="
+$VERIFY pattern gregorian "$WEEK_PATTERN EEEE" $(cat $W/week-instants.txt) < $W/rg.txt > $W/rg-weeks-swift.txt
+icu $W/icu_pattern gregorian "$WEEK_PATTERN EEEE" $(cat $W/week-instants.txt) < $W/rg.txt > $W/rg-weeks-icu.txt
+python3 -I -B Verification/compare_lines.py $W/rg-weeks-swift.txt $W/rg-weeks-icu.txt
 # The keyword fw: the first day of the week, every identifier with 3 values.
 echo
 echo "== the keyword fw: the pattern \"$WEEK_PATTERN EEEE\", every identifier with fw mon, sat, sun, the Gregorian calendar =="

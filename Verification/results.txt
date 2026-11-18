@@ -75,6 +75,21 @@ compared: 80864 (locales: 2888). The same: 80852. Different: 12
     locales with a difference: 3. fr-ML-u-nu-arab 4, fr-ML-u-nu-latn 4, fr-ML-u-nu-native 4
     by style: d3t2 6, d3t3 6
 
+== the calendar of a locale (Calendar::createInstance): every identifier, alone and with ca japanese, gregory, xyz, ethioaa ==
+compared: 4795. Different: 0
+
+== regions/preferences: the week, the hour cycle and the calendar of each region, with ICU4C's supplementalData ==
+compared: 485 values. The same: 485. Different: 0
+
+== the keyword rg: every identifier with gbzzzz, uszzzz, thzzzz, irzzzz, dezzzz and zzzzzz (not a region): the calendar, the styles, the best pattern for skeletons, the week fields ==
+calendars compared: 5754. Different: 0
+compared: 161112 (locales: 5754). The same: 160988. Different: 124
+    locales with a difference: 11. und-u-rg-dezzzz 20, und-u-rg-gbzzzz 20, und-u-rg-irzzzz 20, und-u-rg-thzzzz 20, und-u-rg-zzzzzz 20, fr-ML-u-rg-dezzzz 4, fr-ML-u-rg-gbzzzz 4, fr-ML-u-rg-irzzzz 4, fr-ML-u-rg-thzzzz 4, fr-ML-u-rg-uszzzz 4, fr-ML-u-rg-zzzzzz 4
+    by style: d0t2 10, d0t3 10, d1t2 10, d1t3 10, d2t2 10, d2t3 10, d3t2 22, d3t3 22, t2 10, t3 10
+compared: 506352 (locales: 5754). The same: 506241. Different: 111
+    locales with a difference: 11. und-u-rg-dezzzz 21, und-u-rg-gbzzzz 21, und-u-rg-irzzzz 21, und-u-rg-thzzzz 21, und-u-rg-zzzzzz 21, fr-ML-u-rg-dezzzz 1, fr-ML-u-rg-gbzzzz 1, fr-ML-u-rg-irzzzz 1, fr-ML-u-rg-thzzzz 1, fr-ML-u-rg-uszzzz 1, fr-ML-u-rg-zzzzzz 1
+    by style: C 5, CCCm 5, Cm 5, EEEEjm 5, Ejm 5, J 5, Jm 5, MMMdjm 5, j 5, jj 5, jjmm 5, jm 5, jmmss 5, jms 5, jmsSSS 5, jmv 5, jmz 5, yMMMMEEEEdjms 5, yMMMMdjmz 5, yMMMdjm 5, yMdjm 11
+
 == the keyword hc: every identifier with h11, h12, h23, h24; the date and time styles, and the best pattern for 88 skeletons ==
 compared: 107408 (locales: 3836). The same: 107392. Different: 16
     locales with a difference: 4. fr-ML-u-hc-h11 4, fr-ML-u-hc-h12 4, fr-ML-u-hc-h23 4, fr-ML-u-hc-h24 4
@@ -188,6 +203,11 @@ compared: 207360 (locales: 960). The same: 207360. Different: 0
 
 == the pattern "Y w W e c F D u" in the calendar islamic-umalqura, 232 points in time at the starts and ends of years ==
 compared: 207360 (locales: 960). The same: 207360. Different: 0
+
+== the keyword rg: the pattern "Y w W e c F D u EEEE", every identifier with 6 values of rg, the Gregorian calendar ==
+compared: 1242864 (locales: 5754). The same: 1242648. Different: 216
+    locales with a difference: 1. und-u-rg-zzzzzz 216
+    by style: Y w W e c F D u EEEE 216
 
 == the keyword fw: the pattern "Y w W e c F D u EEEE", every identifier with fw mon, sat, sun, the Gregorian calendar ==
 compared: 621432 (locales: 2877). The same: 621432. Different: 0

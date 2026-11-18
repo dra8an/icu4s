@@ -224,6 +224,16 @@ public struct Tool {
            case .object(let keys)? = configuration["keys"], case .array(let items)? = keys["currency"] {
             listedCurrencies = items.compactMap { if case .string(let name) = $0 { return name } else { return nil } }
         }
+        // The regions for the keyword rg ("en-US-u-rg-gbzzzz"). With none, the table of region preferences is empty and
+        // rg changes nothing; "*" ships all regions.
+        var listedRegions: [String] = []
+        if let text = try? String(contentsOfFile: configurationPath, encoding: .utf8), case .object(let configuration) = try JSON.parse(text),
+           case .object(let keys)? = configuration["keys"], case .array(let items)? = keys["region"] {
+            listedRegions = items.compactMap { if case .string(let name) = $0 { return name } else { return nil } }
+        }
+        for name in listedRegions where name != Manifest.all && Registry.regionNumber(name) == nil {
+            throw Stop("\(Tool.configurationFile): not a region (2 capital letters or 3 digits): \(name)")
+        }
         var listedUnits: [String] = []
         if let text = try? String(contentsOfFile: configurationPath, encoding: .utf8), case .object(let configuration) = try JSON.parse(text),
            case .object(let keys)? = configuration["keys"], case .array(let items)? = keys["unit"] {
@@ -281,6 +291,15 @@ public struct Tool {
             }
         }
 
+        // The regions go to the kind of region preferences.
+        for kind in result.kinds.keys.sorted(by: byBytes) where Registry.regionKinds.contains(kind) {
+            if !listedRegions.contains(Manifest.all) {   // with "*", the kind has no list of regions: it gets all
+                var keys = result.kinds[kind]!.keys ?? [:]
+                keys["region"] = Set(listedRegions).sorted(by: byBytes)
+                result.kinds[kind]!.keys = keys
+            }
+        }
+
         // A unit goes to the kind of units.
         for kind in result.kinds.keys.sorted(by: byBytes) where Registry.unitKinds.contains(kind) {
             if runTimeUnit && listedUnits.isEmpty {
@@ -328,6 +347,7 @@ public struct Tool {
                 request.zones = zones
             }
             request.currencies = entry.keys?["currency"]
+            request.regions = entry.keys?["region"]
             request.converters = entry.keys?["encoding"]
             request.units = entry.keys?["unit"]
             let asked = manifest.effectiveLocales(kind).keys.sorted(by: byBytes)

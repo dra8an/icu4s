@@ -1,0 +1,68 @@
+// The preferences of regions for dates, for the keyword rg of a locale ("en-US-u-rg-gbzzzz": English with the
+// week, the hour cycle and the calendar of the United Kingdom). The kind regions/preferences; see
+// DataBuild/kind_region_preferences.py. A locale without the keyword has these values in dates/names already.
+//
+// A cut of the data has the regions that the configuration of the app lists. With none, the table is empty, and
+// the keyword changes nothing.
+
+struct RegionPreferences {
+    let table: TableReader
+    let root: Int?
+
+    init(table pointer: UnsafePointer<UInt8>, locales: UnsafePointer<UInt8>) {
+        table = TableReader(table: pointer, locales: locales, kind: 19, name: "regions/preferences")
+        root = table.locales.locale("und".utf8)
+    }
+
+    /// The number of a region in a key: "AA" is 1, "001" is 678.
+    static func number(_ region: String) -> Int? {
+        let bytes = Array(region.utf8)
+        if bytes.count == 2, bytes.allSatisfy({ $0 >= 65 && $0 <= 90 }) { return 1 + (Int(bytes[0]) - 65) * 26 + Int(bytes[1]) - 65 }
+        if bytes.count == 3, bytes.allSatisfy({ $0 >= 48 && $0 <= 57 }) { return 677 + Int(region)! }
+        return nil
+    }
+
+    func text(_ key: Int) -> String? {
+        guard let root, let reference = table.reference(locale: root, key: key) else { return nil }
+        return table.string(reference)
+    }
+
+    func text(_ region: String, _ item: Int) -> String? {
+        RegionPreferences.number(region).flatMap { text($0 << 2 | item) }
+    }
+
+    /// The region of a value of the keyword rg, as ICU4C accepts it (GetRegionFromKey): 3 to 6 characters whose
+    /// first 2 are letters that name a valid region ("gbzzzz" is GB). nil for any other value, and when the data has
+    /// no regions.
+    func region(ofKeyword value: String?) -> String? {
+        guard let value, let bits = text(0).map({ Array($0.utf8) }) else { return nil }
+        let bytes = Array(value.uppercased().utf8)
+        guard (3...6).contains(bytes.count), bytes[0] >= 65, bytes[0] <= 90, bytes[1] >= 65, bytes[1] <= 90 else { return nil }
+        let index = (Int(bytes[0]) - 65) * 26 + Int(bytes[1]) - 65
+        guard index / 4 < bits.count else { return nil }
+        let digit = bits[index / 4]
+        let nibble = digit >= 97 ? Int(digit) - 87 : Int(digit) - 48
+        guard nibble >> (index % 4) & 1 == 1 else { return nil }
+        return String(decoding: bytes[0..<2], as: UTF8.self)
+    }
+
+    /// The week rule of a region, else of the world (Calendar::setWeekData).
+    func weekRule(_ region: String) -> (firstWeekday: Int, minimalDays: Int)? {
+        guard let digits = (text(region, 0) ?? text("001", 0)).map({ Array($0.utf8) }), digits.count == 2 else { return nil }
+        return (Int(digits[0]) - 48, Int(digits[1]) - 48)
+    }
+
+    /// The hour cycle of a language in a region ("H|H h hB"), as DateTimePatternGenerator::getAllowedHourFormats finds it:
+    /// for the language in the region, else for the region, else "H|H".
+    func hourCycle(language: String, region: String) -> String {
+        if let list = text(region, 2) {
+            for part in list.split(separator: ";") where part.hasPrefix(language + "=") { return String(part.dropFirst(language.count + 1)) }
+        }
+        return text(region, 1) ?? "H|H"
+    }
+
+    /// The first calendar that a region prefers, else the one that the world prefers.
+    func calendar(_ region: String) -> String? {
+        text(region, 3) ?? text("001", 3)
+    }
+}

@@ -120,7 +120,7 @@ case "relative-styles":
     let today = (now / 86_400).rounded(.down) * 86_400
     let utc = data.timeZones.zone(identifier: "UTC")!
     let tables = ICURelativeDateStyleFormat(names: data.dateFormat.names, patterns: data.dateFormat.patterns, numbers: data.dateFormat.numbers,
-                                            relative: data.relativeDateFormat.relative, locales: data.dateFormat.locales)
+                                            relative: data.relativeDateFormat.relative, regions: data.dateFormat.regions, locales: data.dateFormat.locales)
     while let locale = readLine() {
         var out = ""
         for date in ICUDateStyle.allCases {

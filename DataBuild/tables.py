@@ -36,7 +36,7 @@ A table (one symbol for each kind, for example icu4s_dates_names_v1):
     6       2     kind code (1 = names/regions, 2 = dates/names, 3 = numbers, 4 = dates/patterns, 5 = zones/rules,
                   6 = zones/names, 7 = plurals, 8 = numbers/compact, 9 = currencies, 10 = units,
                   11 = units/conversion, 12 = names/languages, 13 = names/scripts, 14 = names/locales, 15 = converters, 16 = converters/names,
-                  17 = dates/relative, 18 = dates/intervals)
+                  17 = dates/relative, 18 = dates/intervals, 19 = regions/preferences)
     8       4     length of the table in bytes
     12      4     stamp of the list of locales that the table belongs to
     16      4     number of locales that have entries in this table
@@ -134,6 +134,8 @@ numbers/compact: see DataBuild/kind_compact.py. No section.
 currencies: see DataBuild/kind_currencies.py. No section.
 units: see DataBuild/kind_units.py. No section.
 units/conversion: see DataBuild/kind_unit_conversion.py. No section.
+
+regions/preferences: see DataBuild/kind_region_preferences.py. No section.
 names/languages, names/scripts, names/locales: see DataBuild/kind_display_names.py. No section.
 
 zones/rules: see DataBuild/kind_zone_rules.py. The values are bytes, not text. The section is the list of
@@ -171,9 +173,12 @@ NO_PARENT = 0xFFFF
 
 KIND_CODES = {"names/regions": 1, "dates/names": 2, "numbers": 3, "dates/patterns": 4, "zones/rules": 5, "zones/names": 6, "plurals": 7,
               "numbers/compact": 8, "currencies": 9, "units": 10, "units/conversion": 11, "names/languages": 12, "names/scripts": 13, "names/locales": 14,
-              "converters": 15, "converters/names": 16, "dates/relative": 17, "dates/intervals": 18}
+              "converters": 15, "converters/names": 16, "dates/relative": 17, "dates/intervals": 18,
+              "regions/preferences": 19}
 KIND_NAMES = {code: name for name, code in KIND_CODES.items()}
-KEY_SIZES = {"names/regions": 2, "dates/names": 4, "numbers": 4, "dates/patterns": 4, "zones/rules": 4, "zones/names": 4, "plurals": 2, "numbers/compact": 4, "currencies": 4, "units": 4, "units/conversion": 4, "names/languages": 4, "names/scripts": 4, "names/locales": 4, "converters": 4, "converters/names": 4, "dates/relative": 4, "dates/intervals": 4}
+KEY_SIZES = {"names/regions": 2, "dates/names": 4, "numbers": 4, "dates/patterns": 4, "zones/rules": 4, "zones/names": 4, "plurals": 2, "numbers/compact": 4, "currencies": 4, "units": 4, "units/conversion": 4, "names/languages": 4, "names/scripts": 4, "names/locales": 4, "converters": 4, "converters/names": 4, "dates/relative": 4, "dates/intervals": 4, "regions/preferences": 2}
+# The kinds that a cut can limit to some regions.
+REGION_KINDS = {"regions/preferences"}
 # The kinds that a cut can limit to some currencies.
 CURRENCY_KINDS = {"currencies"}
 # The kinds that a cut can limit to some units of measure.
@@ -305,6 +310,17 @@ def region_of_identifier(identifier):
         if (len(part) == 2 and part.isalpha()) or (len(part) == 3 and part.isdigit()):
             return part.upper()
     return None
+
+
+def region_preference_key(region, item):
+    """regions/preferences: the key of an item of a region ("GB", "001"); see DataBuild/kind_region_preferences.py."""
+    if len(region) == 2 and region.isalpha() and region.isupper():
+        number = 1 + (ord(region[0]) - 65) * 26 + ord(region[1]) - 65
+    elif len(region) == 3 and region.isdigit():
+        number = 677 + int(region)
+    else:
+        raise ValueError("not a region: %r" % region)
+    return number << 2 | item
 
 
 WEEK_RULE_KEY = 1          # dates/names: calendar 0, set 0, item 1
@@ -586,6 +602,19 @@ class Table:
         """units: the units that the table has, with their categories ("length-meter")."""
         return sorted(text for key, text in self.entries.get("und", {}).items() if key & 0xFFFF == 1 << 14 | 9)
 
+    def cut_regions(self, regions):
+        """regions/preferences: the table with these regions and the world (001), and the regions valid for rg (key 0).
+        With no region at all, the table is empty: the keyword rg then changes nothing."""
+        if not regions:
+            return Table(self.kind)
+        keep = {region_preference_key(region, 0) >> 2 for region in regions} | {region_preference_key("001", 0) >> 2, 0}
+        result = Table(self.kind)
+        for locale, entries in self.entries.items():
+            left = {key: text for key, text in entries.items() if key >> 2 in keep}
+            if left:
+                result.entries[locale] = left
+        return result
+
     def cut_currency_regions(self, regions):
         """currencies: the table with the currency of these regions only, and not of the other regions."""
         keep = {currency_region_key(region) for region in regions if region}
@@ -854,6 +883,8 @@ class DataSet:
                 if kind == "zones/rules" and "zones/names" in requests and "zones/names" in self.tables:
                     zones += self.reference_zones(zones, requests["zones/names"].get("locales"))
                 table = table.cut_zones(zones)
+            if request.get("regions") is not None and kind in REGION_KINDS:
+                table = table.cut_regions(request["regions"])
             if request.get("currencies") is not None and kind in CURRENCY_KINDS:
                 table = table.cut_currencies(request["currencies"])
             if request.get("converters") is not None and kind in CONVERTER_KINDS:

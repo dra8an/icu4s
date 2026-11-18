@@ -13,8 +13,8 @@
 import CICU4SData
 
 extension ICUDateIntervalFormat {
-    // The C value has the 5 tables; the date format reads 3 of them.
-    var dateFormat: ICUDateFormat { ICUDateFormat(names: names, patterns: patterns, numbers: numbers, locales: locales) }
+    // The C value has the 6 tables; the date format reads 4 of them.
+    var dateFormat: ICUDateFormat { ICUDateFormat(names: names, patterns: patterns, numbers: numbers, regions: regions, locales: locales) }
 
     /// A formatter of intervals for a skeleton ("yMMMd", "hm"), in a calendar among those that the code names and a
     /// locale that is known only at run time. nil: the calendar is none of them.

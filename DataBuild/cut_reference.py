@@ -18,8 +18,9 @@ FIVE = ["de", "en", "ja", "sv", "es-MX"]
 DATES = ["dates/names", "dates/patterns", "numbers"]
 
 
-def request(locales, calendars=None, zones=None, currencies=None, units=None, converters=None):
-    return {"locales": locales, "calendars": calendars, "zones": zones, "currencies": currencies, "units": units, "converters": converters}
+def request(locales, calendars=None, zones=None, currencies=None, units=None, converters=None, regions=None):
+    return {"locales": locales, "calendars": calendars, "zones": zones, "currencies": currencies, "units": units, "converters": converters,
+            "regions": regions}
 
 
 def measures(locales, units):
@@ -100,6 +101,11 @@ CUTS = [
     # Relative dates: one locale, some locales with their parents.
     {"dates/relative": request(["de"])},
     {"dates/relative": request(["en-GB", "pt-AO", "sr-Latn-BA"]), "plurals": request(["en-GB", "pt-AO", "sr-Latn-BA"])},
+    # The preferences of regions (the keyword rg): some regions, none (an empty table), all; with date formatting.
+    {"regions/preferences": request(None, regions=["GB", "TH", "ES"])},
+    {"regions/preferences": request(None, regions=[])},
+    {"regions/preferences": request(None)},
+    dict(formatting(["de"], ["gregorian"]), **{"regions/preferences": request(None, regions=["DE", "001", "XX"])}),
     # All 4 kinds, all locales, one calendar. And everything.
     dict(formatting(None, ["gregorian"]), **{"names/regions": request(None)}),
     dict(formatting(None, None), **{"names/regions": request(None)}),

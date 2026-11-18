@@ -113,7 +113,7 @@ import ICU4STestSupport
     @Test func relativeStyles() throws {
         let data = LoadedData.full
         let tables = ICURelativeDateStyleFormat(names: data.dateFormat.names, patterns: data.dateFormat.patterns, numbers: data.dateFormat.numbers,
-                                                relative: data.relativeDateFormat.relative, locales: data.dateFormat.locales)
+                                                relative: data.relativeDateFormat.relative, regions: data.dateFormat.regions, locales: data.dateFormat.locales)
         let utc = try #require(data.timeZones.zone(identifier: "UTC"))
         let now = 1_763_000_000.0, today = (now / 86_400).rounded(.down) * 86_400
         var wrong: [String] = [], count = 0
@@ -171,7 +171,7 @@ import ICU4STestSupport
     @Test func TestRelativeDateFormat() throws {
         let data = LoadedData.full
         let tables = ICURelativeDateStyleFormat(names: data.dateFormat.names, patterns: data.dateFormat.patterns, numbers: data.dateFormat.numbers,
-                                                relative: data.relativeDateFormat.relative, locales: data.dateFormat.locales)
+                                                relative: data.relativeDateFormat.relative, regions: data.dateFormat.regions, locales: data.dateFormat.locales)
         let pacific = try #require(data.timeZones.zone(identifier: "US/Pacific"))
         let now = 1_763_000_000.0
         let local = Int(now) + pacific.totalOffset(atSecondsSince1970: now), day = Int((Double(local) / 86_400).rounded(.down))

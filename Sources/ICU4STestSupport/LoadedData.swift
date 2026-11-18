@@ -26,6 +26,10 @@ public final class LoadedData: @unchecked Sendable {
         self.data = data
         list = LoadedData.copy(data.locales.bytes())
         for (kind, table) in data.tables { tables[kind] = LoadedData.copy(try table.bytes(data.locales)) }
+        // A data set with no region preferences has the empty table that an app gets when it lists no regions.
+        if tables["regions/preferences"] == nil {
+            tables["regions/preferences"] = LoadedData.copy(try Table(kind: "regions/preferences").bytes(data.locales))
+        }
     }
 
     public convenience init(packPath: String = LoadedData.fullPackPath) throws {
@@ -87,11 +91,12 @@ public final class LoadedData: @unchecked Sendable {
     }
     public var dateIntervalFormat: ICUDateIntervalFormat {
         ICUDateIntervalFormat(names: UnsafePointer(tables["dates/names"]!), patterns: UnsafePointer(tables["dates/patterns"]!),
-                              numbers: UnsafePointer(tables["numbers"]!), intervals: UnsafePointer(tables["dates/intervals"]!), locales: UnsafePointer(list))
+                              numbers: UnsafePointer(tables["numbers"]!), intervals: UnsafePointer(tables["dates/intervals"]!),
+                              regions: UnsafePointer(tables["regions/preferences"]!), locales: UnsafePointer(list))
     }
     public var dateFormat: ICUDateFormat {
         ICUDateFormat(names: UnsafePointer(tables["dates/names"]!), patterns: UnsafePointer(tables["dates/patterns"]!),
-                      numbers: UnsafePointer(tables["numbers"]!), locales: UnsafePointer(list))
+                      numbers: UnsafePointer(tables["numbers"]!), regions: UnsafePointer(tables["regions/preferences"]!), locales: UnsafePointer(list))
     }
 }
 

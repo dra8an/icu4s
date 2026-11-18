@@ -66,7 +66,7 @@ import ICU4STestSupport
                     if parts[0] == "DATE" { date = style } else { time = style }
                 }
                 let tables = ICURelativeDateStyleFormat(names: full.dateFormat.names, patterns: full.dateFormat.patterns, numbers: full.dateFormat.numbers,
-                                                        relative: full.relativeDateFormat.relative, locales: full.dateFormat.locales)
+                                                        relative: full.relativeDateFormat.relative, regions: full.dateFormat.regions, locales: full.dateFormat.locales)
                 let formatter = try #require(tables.formatter(date: date, time: time, calendarIdentifier: calendar, among: allCalendars, inLocaleIdentifier: locale))
                 return formatter.format(secondsSince1970: seconds, in: zone, now: now)
             }

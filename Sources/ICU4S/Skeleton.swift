@@ -335,7 +335,7 @@ struct PatternGenerator {
         let digits = numbers.defaultDigits(from: numbersStart)
         decimal = numbers.symbol(0, system: digits.system, from: numbersStart) ?? "."
         // getAllowedHourFormats.
-        if let cycle = names.table.find(from: names.start, key: 2).map({ names.table.string($0.reference) }) {
+        if let cycle = names.hourCycle() {
             let parts = cycle.split(separator: "|", maxSplits: 1).map(String.init)
             if let letter = parts.first?.utf8.first { defaultHour = letter }
             if parts.count > 1, let first = parts[1].split(separator: " ").first { firstAllowed = String(first) }

@@ -18,6 +18,7 @@
      "sv",
      "es-MX"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    },
@@ -32,6 +33,7 @@
      "sv",
      "es-MX"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    }
@@ -57,6 +59,7 @@
     "locales": [
      "ja"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    },
@@ -67,6 +70,7 @@
     "locales": [
      "ja"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    }
@@ -93,6 +97,7 @@
      "ar",
      "he"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    },
@@ -104,6 +109,7 @@
      "ar",
      "he"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    }
@@ -129,6 +135,7 @@
     "locales": [
      "zh-Hant-HK"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    },
@@ -139,6 +146,7 @@
     "locales": [
      "zh-Hant-HK"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    }
@@ -165,6 +173,7 @@
      "en-GB",
      "es-419"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    },
@@ -177,6 +186,7 @@
      "en-GB",
      "es-419"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    }
@@ -220,6 +230,7 @@
      "de",
      "ja"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    },
@@ -231,6 +242,7 @@
      "de",
      "ja"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    }
@@ -253,6 +265,7 @@
     "converters": null,
     "currencies": null,
     "locales": [],
+    "regions": null,
     "units": null,
     "zones": null
    },
@@ -261,6 +274,7 @@
     "converters": null,
     "currencies": null,
     "locales": [],
+    "regions": null,
     "units": null,
     "zones": null
    }
@@ -286,6 +300,7 @@
      "ja",
      "pt-PT"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    },
@@ -298,6 +313,7 @@
      "fr",
      "es-AR"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    }
@@ -323,6 +339,7 @@
      "en-GB",
      "de-CH"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    },
@@ -333,6 +350,7 @@
     "locales": [
      "en"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    }
@@ -361,6 +379,7 @@
      "sv",
      "es-MX"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    },
@@ -377,6 +396,7 @@
      "sv",
      "es-MX"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    },
@@ -391,6 +411,7 @@
      "sv",
      "es-MX"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    }
@@ -416,6 +437,7 @@
     "locales": [
      "de"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    },
@@ -428,6 +450,7 @@
     "locales": [
      "de"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    },
@@ -438,6 +461,7 @@
     "locales": [
      "de"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    }
@@ -467,6 +491,7 @@
      "he",
      "th"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    },
@@ -483,6 +508,7 @@
      "he",
      "th"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    },
@@ -495,6 +521,7 @@
      "he",
      "th"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    }
@@ -522,6 +549,7 @@
      "zh-Hant-TW",
      "haw"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    },
@@ -536,6 +564,7 @@
      "zh-Hant-TW",
      "haw"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    },
@@ -547,6 +576,7 @@
      "zh-Hant-TW",
      "haw"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    }
@@ -573,6 +603,7 @@
      "en-US-posix",
      "fr-ML"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    },
@@ -586,6 +617,7 @@
      "en-US-posix",
      "fr-ML"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    },
@@ -596,6 +628,7 @@
     "locales": [
      "sv"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    },
@@ -607,6 +640,7 @@
      "en-US-posix",
      "fr-ML"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    }
@@ -633,6 +667,7 @@
     "locales": [
      "de"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    },
@@ -645,6 +680,7 @@
     "locales": [
      "de"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    },
@@ -655,6 +691,7 @@
     "locales": [
      "de"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    },
@@ -665,6 +702,7 @@
     "locales": [
      "de"
     ],
+    "regions": null,
     "units": null,
     "zones": [
      "Europe/Berlin"
@@ -675,6 +713,7 @@
     "converters": null,
     "currencies": null,
     "locales": [],
+    "regions": null,
     "units": null,
     "zones": [
      "Europe/Berlin"
@@ -708,6 +747,7 @@
      "sv",
      "es-MX"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    },
@@ -724,6 +764,7 @@
      "sv",
      "es-MX"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    },
@@ -738,6 +779,7 @@
      "sv",
      "es-MX"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    },
@@ -752,6 +794,7 @@
      "sv",
      "es-MX"
     ],
+    "regions": null,
     "units": null,
     "zones": [
      "Asia/Kolkata",
@@ -766,6 +809,7 @@
     "converters": null,
     "currencies": null,
     "locales": [],
+    "regions": null,
     "units": null,
     "zones": [
      "Asia/Kolkata",
@@ -800,6 +844,7 @@
      "en-GB",
      "ja"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    },
@@ -813,6 +858,7 @@
      "en-GB",
      "ja"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    },
@@ -824,6 +870,7 @@
      "en-GB",
      "ja"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    },
@@ -835,6 +882,7 @@
      "en-GB",
      "ja"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    },
@@ -843,6 +891,7 @@
     "converters": null,
     "currencies": null,
     "locales": [],
+    "regions": null,
     "units": null,
     "zones": null
    }
@@ -868,6 +917,7 @@
     "converters": null,
     "currencies": null,
     "locales": null,
+    "regions": null,
     "units": null,
     "zones": null
    },
@@ -878,6 +928,7 @@
     "converters": null,
     "currencies": null,
     "locales": null,
+    "regions": null,
     "units": null,
     "zones": null
    },
@@ -886,6 +937,7 @@
     "converters": null,
     "currencies": null,
     "locales": null,
+    "regions": null,
     "units": null,
     "zones": null
    },
@@ -894,6 +946,7 @@
     "converters": null,
     "currencies": null,
     "locales": null,
+    "regions": null,
     "units": null,
     "zones": [
      "Europe/Berlin",
@@ -905,6 +958,7 @@
     "converters": null,
     "currencies": null,
     "locales": [],
+    "regions": null,
     "units": null,
     "zones": [
      "Europe/Berlin",
@@ -935,6 +989,7 @@
     "locales": [
      "de"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    },
@@ -945,6 +1000,7 @@
     "locales": [
      "de"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    },
@@ -955,6 +1011,7 @@
     "locales": [
      "de"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    }
@@ -985,6 +1042,7 @@
      "ja",
      "pt-CV"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    },
@@ -997,6 +1055,7 @@
      "ja",
      "pt-CV"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    },
@@ -1009,6 +1068,7 @@
      "ja",
      "pt-CV"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    }
@@ -1032,6 +1092,7 @@
     "locales": [
      "fr-CA"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    },
@@ -1042,6 +1103,7 @@
     "locales": [
      "fr-CA"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    },
@@ -1052,6 +1114,7 @@
     "locales": [
      "fr-CA"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    }
@@ -1075,6 +1138,7 @@
     "locales": [
      "de"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    },
@@ -1085,6 +1149,7 @@
     "locales": [
      "de"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    },
@@ -1095,6 +1160,7 @@
     "locales": [
      "de"
     ],
+    "regions": null,
     "units": [
      "meter"
     ],
@@ -1122,6 +1188,7 @@
      "ru",
      "sr-Latn-BA"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    },
@@ -1134,6 +1201,7 @@
      "ru",
      "sr-Latn-BA"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    },
@@ -1146,6 +1214,7 @@
      "ru",
      "sr-Latn-BA"
     ],
+    "regions": null,
     "units": [
      "kilometer-per-hour",
      "duration-year",
@@ -1174,6 +1243,7 @@
     "locales": [
      "fr-CA"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    },
@@ -1184,6 +1254,7 @@
     "locales": [
      "fr-CA"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    },
@@ -1194,6 +1265,7 @@
     "locales": [
      "fr-CA"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    }
@@ -1218,6 +1290,7 @@
      "en-US",
      "de"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    },
@@ -1229,6 +1302,7 @@
      "en-US",
      "de"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    },
@@ -1240,6 +1314,7 @@
      "en-US",
      "de"
     ],
+    "regions": null,
     "units": [
      "foot",
      "inch",
@@ -1252,6 +1327,7 @@
     "converters": null,
     "currencies": null,
     "locales": null,
+    "regions": null,
     "units": null,
     "zones": null
    }
@@ -1277,6 +1353,7 @@
      "de",
      "sr-Latn-BA"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    }
@@ -1299,6 +1376,7 @@
      "en-GB",
      "ja"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    },
@@ -1310,6 +1388,7 @@
      "en-GB",
      "ja"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    },
@@ -1321,6 +1400,7 @@
      "en-GB",
      "ja"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    },
@@ -1332,6 +1412,7 @@
      "en-GB",
      "ja"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    }
@@ -1359,6 +1440,7 @@
     ],
     "currencies": null,
     "locales": null,
+    "regions": null,
     "units": null,
     "zones": null
    }
@@ -1378,6 +1460,7 @@
     "converters": null,
     "currencies": null,
     "locales": null,
+    "regions": null,
     "units": null,
     "zones": null
    }
@@ -1397,6 +1480,7 @@
     "converters": null,
     "currencies": null,
     "locales": null,
+    "regions": null,
     "units": null,
     "zones": null
    }
@@ -1424,6 +1508,7 @@
     ],
     "currencies": null,
     "locales": null,
+    "regions": null,
     "units": null,
     "zones": null
    }
@@ -1450,6 +1535,7 @@
     ],
     "currencies": null,
     "locales": null,
+    "regions": null,
     "units": null,
     "zones": null
    }
@@ -1473,6 +1559,7 @@
     "locales": [
      "de"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    }
@@ -1500,6 +1587,7 @@
      "th",
      "ar-EG"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    }
@@ -1521,6 +1609,7 @@
     "locales": [
      "de"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    }
@@ -1544,6 +1633,7 @@
      "pt-AO",
      "sr-Latn-BA"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    },
@@ -1556,6 +1646,7 @@
      "pt-AO",
      "sr-Latn-BA"
     ],
+    "regions": null,
     "units": null,
     "zones": null
    }
@@ -1563,6 +1654,134 @@
   "tables": {
    "dates/relative": 24652,
    "plurals": 625
+  }
+ },
+ {
+  "crc": 2156802708,
+  "helpers": 0,
+  "list": 9628,
+  "locales": 960,
+  "requests": {
+   "regions/preferences": {
+    "calendars": null,
+    "converters": null,
+    "currencies": null,
+    "locales": null,
+    "regions": [
+     "GB",
+     "TH",
+     "ES"
+    ],
+    "units": null,
+    "zones": null
+   }
+  },
+  "tables": {
+   "regions/preferences": 464
+  }
+ },
+ {
+  "crc": 2282089725,
+  "helpers": 0,
+  "list": 9628,
+  "locales": 960,
+  "requests": {
+   "regions/preferences": {
+    "calendars": null,
+    "converters": null,
+    "currencies": null,
+    "locales": null,
+    "regions": [],
+    "units": null,
+    "zones": null
+   }
+  },
+  "tables": {
+   "regions/preferences": 68
+  }
+ },
+ {
+  "crc": 3297946899,
+  "helpers": 0,
+  "list": 9628,
+  "locales": 960,
+  "requests": {
+   "regions/preferences": {
+    "calendars": null,
+    "converters": null,
+    "currencies": null,
+    "locales": null,
+    "regions": null,
+    "units": null,
+    "zones": null
+   }
+  },
+  "tables": {
+   "regions/preferences": 3694
+  }
+ },
+ {
+  "crc": 1931131827,
+  "helpers": 0,
+  "list": 9628,
+  "locales": 960,
+  "requests": {
+   "dates/names": {
+    "calendars": [
+     "gregorian"
+    ],
+    "converters": null,
+    "currencies": null,
+    "locales": [
+     "de"
+    ],
+    "regions": null,
+    "units": null,
+    "zones": null
+   },
+   "dates/patterns": {
+    "calendars": [
+     "gregorian"
+    ],
+    "converters": null,
+    "currencies": null,
+    "locales": [
+     "de"
+    ],
+    "regions": null,
+    "units": null,
+    "zones": null
+   },
+   "numbers": {
+    "calendars": null,
+    "converters": null,
+    "currencies": null,
+    "locales": [
+     "de"
+    ],
+    "regions": null,
+    "units": null,
+    "zones": null
+   },
+   "regions/preferences": {
+    "calendars": null,
+    "converters": null,
+    "currencies": null,
+    "locales": null,
+    "regions": [
+     "DE",
+     "001",
+     "XX"
+    ],
+    "units": null,
+    "zones": null
+   }
+  },
+  "tables": {
+   "dates/names": 2809,
+   "dates/patterns": 3729,
+   "numbers": 616,
+   "regions/preferences": 356
   }
  },
  {
@@ -1578,6 +1797,7 @@
     "converters": null,
     "currencies": null,
     "locales": null,
+    "regions": null,
     "units": null,
     "zones": null
    },
@@ -1588,6 +1808,7 @@
     "converters": null,
     "currencies": null,
     "locales": null,
+    "regions": null,
     "units": null,
     "zones": null
    },
@@ -1596,6 +1817,7 @@
     "converters": null,
     "currencies": null,
     "locales": null,
+    "regions": null,
     "units": null,
     "zones": null
    },
@@ -1604,6 +1826,7 @@
     "converters": null,
     "currencies": null,
     "locales": null,
+    "regions": null,
     "units": null,
     "zones": null
    }
@@ -1626,6 +1849,7 @@
     "converters": null,
     "currencies": null,
     "locales": null,
+    "regions": null,
     "units": null,
     "zones": null
    },
@@ -1634,6 +1858,7 @@
     "converters": null,
     "currencies": null,
     "locales": null,
+    "regions": null,
     "units": null,
     "zones": null
    },
@@ -1642,6 +1867,7 @@
     "converters": null,
     "currencies": null,
     "locales": null,
+    "regions": null,
     "units": null,
     "zones": null
    },
@@ -1650,6 +1876,7 @@
     "converters": null,
     "currencies": null,
     "locales": null,
+    "regions": null,
     "units": null,
     "zones": null
    }

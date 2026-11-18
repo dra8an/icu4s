@@ -49,8 +49,12 @@ import ICU4STestSupport
         let cases = [("en-US", "Tuesday, March 16, 1943 at 3:45:32\u{202F}PM"), ("en-CA", "Tuesday, March 16, 1943 at 3:45:32\u{202F}p.m."),
                      ("en-GB", "Tuesday, 16 March 1943 at 15:45:32"), ("en-AU", "Tuesday, 16 March 1943 at 3:45:32\u{202F}pm"),
                      ("en-CO", "Tuesday, March 16, 1943 at 3:45:32\u{202F}PM"), ("en-MX", "Tuesday, March 16, 1943 at 3:45:32\u{202F}PM"),
-                     // The keyword hc (B11b). The cases with rg wait for B11d.
-                     ("en_US@hours=h23", "Tuesday, March 16, 1943 at 15:45:32"), ("en_GB@hours=h12", "Tuesday, 16 March 1943 at 3:45:32\u{202F}pm")]
+                     // The keywords rg (B11d) and hc (B11b).
+                     ("en_US@rg=GBzzzz", "Tuesday, March 16, 1943 at 15:45:32"), ("en_US@rg=CAzzzz", "Tuesday, March 16, 1943 at 3:45:32\u{202F}PM"),
+                     ("en_CA@rg=USzzzz", "Tuesday, March 16, 1943 at 3:45:32\u{202F}p.m."), ("en_GB@rg=USzzzz", "Tuesday, 16 March 1943 at 3:45:32\u{202F}pm"),
+                     ("en_GB@rg=CAzzzz", "Tuesday, 16 March 1943 at 3:45:32\u{202F}pm"), ("en_GB@rg=AUzzzz", "Tuesday, 16 March 1943 at 3:45:32\u{202F}pm"),
+                     ("en_US@hours=h23", "Tuesday, March 16, 1943 at 15:45:32"), ("en_GB@hours=h12", "Tuesday, 16 March 1943 at 3:45:32\u{202F}pm"),
+                     ("en_US@rg=GBzzzz;hours=h12", "Tuesday, March 16, 1943 at 3:45:32\u{202F}PM"), ("en_GB@rg=USzzzz;hours=h23", "Tuesday, 16 March 1943 at 15:45:32")]
         let losAngeles = try zone("America/Los_Angeles")
         for (locale, expected) in cases {
             let text = try styles(.full, .medium, locale).format(secondsSince1970: -845_601_267.742, in: losAngeles)

@@ -260,6 +260,19 @@ public struct Table: Equatable, Sendable {
         (entries["und"] ?? [:]).filter { $0.key & 0xFFFF == 1 << 14 | 9 }.map { String(decoding: $0.value, as: UTF8.self) }.sorted(by: byBytes)
     }
 
+    /// regions/preferences: the table with these regions and the world (001), and the regions valid for rg (key 0).
+    /// With no region at all, the table is empty: the keyword rg then changes nothing.
+    public func cutRegions(_ regions: [String]) -> Table {
+        guard !regions.isEmpty else { return Table(kind: kind) }
+        let keep = Set(regions.compactMap(Registry.regionNumber)).union([Registry.regionNumber("001")!, 0])
+        var result = Table(kind: kind)
+        for (locale, own) in entries {
+            let left = own.filter { keep.contains($0.key >> 2) }
+            if !left.isEmpty { result.entries[locale] = left }
+        }
+        return result
+    }
+
     /// currencies: the table with the currency of these regions only, and not of the other regions.
     public func cutCurrencyRegions(_ regions: Set<String>) -> Table {
         let keep = Set(regions.compactMap(Registry.currencyRegionKey))
@@ -496,8 +509,11 @@ public struct CutRequest: Sendable {
     public var units: [String]?
     /// For the kind of converters: the converters to ship (ICU4C's names). nil means all.
     public var converters: [String]?
+    /// For the kind of region preferences: the regions to ship ("GB", "001"). nil means all; none, an empty table.
+    public var regions: [String]?
     public init(locales: [String]? = nil, calendars: [String]? = nil, numberingSystems: [String]? = nil, zones: [String]? = nil, currencies: [String]? = nil,
-                units: [String]? = nil, converters: [String]? = nil) {
+                units: [String]? = nil, converters: [String]? = nil, regions: [String]? = nil) {
+        self.regions = regions
         self.currencies = currencies
         self.converters = converters
         self.units = units
@@ -600,6 +616,7 @@ public struct DataSet: Sendable {
                 if kind == "zones/rules", let names = requests["zones/names"] { zones += referenceZones(zones, locales: names.locales) }
                 table = table.cutZones(zones)
             }
+            if let regions = request.regions, Registry.regionKinds.contains(kind) { table = table.cutRegions(regions) }
             if let currencies = request.currencies, Registry.currencyKinds.contains(kind) { table = table.cutCurrencies(currencies) }
             if let converters = request.converters, Registry.converterKinds.contains(kind) {
                 table = table.cutConverters(converters, aliases: tables["converters/names"]?.entries["und"]?[0])

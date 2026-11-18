@@ -479,10 +479,14 @@ extension ICUDateFormat {
 
     /// The calendar that a locale asks for, as ICU4C's Calendar::getCalendarTypeFromLocale finds it: the keyword
     /// `-u-ca-` (or `@calendar=`) when it names a calendar, else the first calendar that the region of the locale
-    /// prefers ("persian" for "fa", "buddhist" for "th"), else "gregorian". A formatter takes it as its calendar
+    /// prefers ("persian" for "fa", "buddhist" for "th"; the region of the keyword `-u-rg-` first), else "gregorian". A formatter takes it as its calendar
     /// identifier; the formatter itself never reads the keyword (decision 71).
     public func calendarIdentifier(ofLocaleIdentifier identifier: String) -> String {
-        if let keyword = LocaleKeywords(identifier)["ca"], keyword != "generic", calendarCodes[keyword] != nil { return keyword }
+        let keywords = LocaleKeywords(identifier)
+        if let keyword = keywords["ca"], keyword != "generic", calendarCodes[keyword] != nil { return keyword }
+        // The keyword rg: the calendar of its region.
+        let preferences = RegionPreferences(table: regions, locales: locales)
+        if let region = preferences.region(ofKeyword: keywords["rg"]), let calendar = preferences.calendar(region) { return calendar }
         let table = TableReader(table: names, locales: locales, kind: 2, name: "dates/names")
         let start = LocaleStart(table: table, kind: "dates/names", identifier: identifier).start
         return table.find(from: start, key: 4).map { table.string($0.reference) } ?? "gregorian"
@@ -516,7 +520,14 @@ extension ICUDateFormat {
         let namesTable = TableReader(table: self.names, locales: self.locales, kind: 2, name: "dates/names")
         let patternsTable = TableReader(table: self.patterns, locales: self.locales, kind: 4, name: "dates/patterns")
         let numbersTable = TableReader(table: self.numbers, locales: self.locales, kind: 3, name: "numbers")
-        guard let names = CalendarNames(table: namesTable, calendar: String(cString: calendar.identifier), locale: locale) else { return nil }
+        guard var names = CalendarNames(table: namesTable, calendar: String(cString: calendar.identifier), locale: locale) else { return nil }
+        // The keyword rg: the week and the hour cycle of its region (the language stays the locale's).
+        let preferences = RegionPreferences(table: regions, locales: locales)
+        if let region = preferences.region(ofKeyword: names.keywords["rg"]) {
+            names.regionWeekRule = preferences.weekRule(region)
+            let language = canonicalLocale(locale).split(separator: "-").first.map(String.init) ?? "und"
+            names.regionHourCycle = preferences.hourCycle(language: language, region: region)
+        }
         let patterns = CalendarTable(table: patternsTable)
         guard patterns.has(calendar: names.calendarCode) else { return nil }
         // Not every calendar has its code in this version.

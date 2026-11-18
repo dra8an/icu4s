@@ -9,8 +9,8 @@
 import CICU4SData
 
 extension ICURelativeDateStyleFormat {
-    // The C value has the 4 tables; the date format reads 3 of them.
-    var dateFormat: ICUDateFormat { ICUDateFormat(names: names, patterns: patterns, numbers: numbers, locales: locales) }
+    // The C value has the 5 tables; the date format reads 4 of them.
+    var dateFormat: ICUDateFormat { ICUDateFormat(names: names, patterns: patterns, numbers: numbers, regions: regions, locales: locales) }
 
     /// A formatter of the relative date style with an optional time style, in a calendar among those that the code
     /// names and a locale that is known only at run time. nil: the calendar is none of them.

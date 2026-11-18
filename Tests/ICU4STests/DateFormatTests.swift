@@ -120,7 +120,9 @@ func seconds(_ year: Int, _ month: Int, _ day: Int, _ hour: Int = 0, _ minute: I
     @Test func calendarOfLocale() {
         let cases = ["en-u-ca-xyz": "gregorian", "en-u-ca-ethioaa": "ethiopic-amete-alem", "fa": "persian", "fa-u-ca-japanese": "japanese",
                      "fa-AF": "persian", "lrc-IQ": "gregorian", "ps-PK": "gregorian", "shn-TH": "buddhist", "th": "buddhist",
-                     "th-u-ca-gregory": "gregorian", "und": "gregorian", "uz-Arab": "persian"]
+                     "th-u-ca-gregory": "gregorian", "und": "gregorian", "uz-Arab": "persian",
+                     // The keyword rg: the region's calendar; an invalid region changes nothing.
+                     "de-u-rg-irzzzz": "persian", "en-u-rg-thzzzz": "buddhist", "fa-u-rg-uszzzz": "gregorian", "th-u-rg-zzzzzz": "buddhist"]
         for (identifier, calendar) in cases {
             #expect(full.dateFormat.calendarIdentifier(ofLocaleIdentifier: identifier) == calendar, "\(identifier)")
         }

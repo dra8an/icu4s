@@ -30,6 +30,7 @@ extern const uint8_t icu4s_converters_v1[];   // converters
 extern const uint8_t icu4s_converters_names_v1[];   // converters/names
 extern const uint8_t icu4s_dates_relative_v1[];   // dates/relative
 extern const uint8_t icu4s_dates_intervals_v1[];   // dates/intervals
+extern const uint8_t icu4s_regions_preferences_v1[];   // regions/preferences
 
 // The display names of regions: names/regions.
 typedef struct ICU4S_NAME("ICUDisplayNames") icu4s_display_names { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_display_names;
@@ -51,9 +52,9 @@ static inline icu4s_locale_display_names icu4s_locale_display_names_tables(void)
 typedef struct ICU4S_NAME("ICUDateNames") icu4s_date_names { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_date_names;
 static inline icu4s_date_names icu4s_date_names_table(void) ICU4S_NAME("getter:ICUDateNames.table()") { icu4s_date_names value = { icu4s_dates_names_v1, icu4s_locales_v1 }; return value; }
 
-// Date formatting: dates/names, dates/patterns, numbers.
-typedef struct ICU4S_NAME("ICUDateFormat") icu4s_date_format { const uint8_t * _Nonnull names; const uint8_t * _Nonnull patterns; const uint8_t * _Nonnull numbers; const uint8_t * _Nonnull locales; } icu4s_date_format;
-static inline icu4s_date_format icu4s_date_format_tables(void) ICU4S_NAME("getter:ICUDateFormat.tables()") { icu4s_date_format value = { icu4s_dates_names_v1, icu4s_dates_patterns_v1, icu4s_numbers_v1, icu4s_locales_v1 }; return value; }
+// Date formatting: dates/names, dates/patterns, numbers, regions/preferences.
+typedef struct ICU4S_NAME("ICUDateFormat") icu4s_date_format { const uint8_t * _Nonnull names; const uint8_t * _Nonnull patterns; const uint8_t * _Nonnull numbers; const uint8_t * _Nonnull regions; const uint8_t * _Nonnull locales; } icu4s_date_format;
+static inline icu4s_date_format icu4s_date_format_tables(void) ICU4S_NAME("getter:ICUDateFormat.tables()") { icu4s_date_format value = { icu4s_dates_names_v1, icu4s_dates_patterns_v1, icu4s_numbers_v1, icu4s_regions_preferences_v1, icu4s_locales_v1 }; return value; }
 
 // Time zones: zones/rules, zones/names.
 typedef struct ICU4S_NAME("ICUTimeZones") icu4s_time_zones { const uint8_t * _Nonnull rules; const uint8_t * _Nonnull names; const uint8_t * _Nonnull locales; } icu4s_time_zones;
@@ -107,13 +108,13 @@ static inline icu4s_converter_names icu4s_converter_names_table(void) ICU4S_NAME
 typedef struct ICU4S_NAME("ICURelativeDateFormat") icu4s_relative_date_format { const uint8_t * _Nonnull relative; const uint8_t * _Nonnull numbers; const uint8_t * _Nonnull plurals; const uint8_t * _Nonnull locales; } icu4s_relative_date_format;
 static inline icu4s_relative_date_format icu4s_relative_date_format_tables(void) ICU4S_NAME("getter:ICURelativeDateFormat.tables()") { icu4s_relative_date_format value = { icu4s_dates_relative_v1, icu4s_numbers_v1, icu4s_plurals_v1, icu4s_locales_v1 }; return value; }
 
-// Date formatting with relative days (today, yesterday, 10:30): dates/names, dates/patterns, numbers, dates/relative.
-typedef struct ICU4S_NAME("ICURelativeDateStyleFormat") icu4s_relative_date_style_format { const uint8_t * _Nonnull names; const uint8_t * _Nonnull patterns; const uint8_t * _Nonnull numbers; const uint8_t * _Nonnull relative; const uint8_t * _Nonnull locales; } icu4s_relative_date_style_format;
-static inline icu4s_relative_date_style_format icu4s_relative_date_style_format_tables(void) ICU4S_NAME("getter:ICURelativeDateStyleFormat.tables()") { icu4s_relative_date_style_format value = { icu4s_dates_names_v1, icu4s_dates_patterns_v1, icu4s_numbers_v1, icu4s_dates_relative_v1, icu4s_locales_v1 }; return value; }
+// Date formatting with relative days (today, yesterday, 10:30): dates/names, dates/patterns, numbers, dates/relative, regions/preferences.
+typedef struct ICU4S_NAME("ICURelativeDateStyleFormat") icu4s_relative_date_style_format { const uint8_t * _Nonnull names; const uint8_t * _Nonnull patterns; const uint8_t * _Nonnull numbers; const uint8_t * _Nonnull relative; const uint8_t * _Nonnull regions; const uint8_t * _Nonnull locales; } icu4s_relative_date_style_format;
+static inline icu4s_relative_date_style_format icu4s_relative_date_style_format_tables(void) ICU4S_NAME("getter:ICURelativeDateStyleFormat.tables()") { icu4s_relative_date_style_format value = { icu4s_dates_names_v1, icu4s_dates_patterns_v1, icu4s_numbers_v1, icu4s_dates_relative_v1, icu4s_regions_preferences_v1, icu4s_locales_v1 }; return value; }
 
-// Date intervals (Jan 10 – 20, 2007): dates/names, dates/patterns, numbers, dates/intervals.
-typedef struct ICU4S_NAME("ICUDateIntervalFormat") icu4s_date_interval_format { const uint8_t * _Nonnull names; const uint8_t * _Nonnull patterns; const uint8_t * _Nonnull numbers; const uint8_t * _Nonnull intervals; const uint8_t * _Nonnull locales; } icu4s_date_interval_format;
-static inline icu4s_date_interval_format icu4s_date_interval_format_tables(void) ICU4S_NAME("getter:ICUDateIntervalFormat.tables()") { icu4s_date_interval_format value = { icu4s_dates_names_v1, icu4s_dates_patterns_v1, icu4s_numbers_v1, icu4s_dates_intervals_v1, icu4s_locales_v1 }; return value; }
+// Date intervals (Jan 10 – 20, 2007): dates/names, dates/patterns, numbers, dates/intervals, regions/preferences.
+typedef struct ICU4S_NAME("ICUDateIntervalFormat") icu4s_date_interval_format { const uint8_t * _Nonnull names; const uint8_t * _Nonnull patterns; const uint8_t * _Nonnull numbers; const uint8_t * _Nonnull intervals; const uint8_t * _Nonnull regions; const uint8_t * _Nonnull locales; } icu4s_date_interval_format;
+static inline icu4s_date_interval_format icu4s_date_interval_format_tables(void) ICU4S_NAME("getter:ICUDateIntervalFormat.tables()") { icu4s_date_interval_format value = { icu4s_dates_names_v1, icu4s_dates_patterns_v1, icu4s_numbers_v1, icu4s_dates_intervals_v1, icu4s_regions_preferences_v1, icu4s_locales_v1 }; return value; }
 
 // The calendars: the values of the key "calendar".
 // A value refers to 2 symbols: the anchor of the calendar in the data, and the function of the library

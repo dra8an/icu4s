@@ -34,6 +34,14 @@ public struct CalendarNames: Sendable {
     public let isComplete: Bool
     /// The keywords of the identifier that the caller gave (`-u-hc-`, `-u-fw-`, ...).
     var keywords = LocaleKeywords("")
+    /// The week rule and the hour cycle of the region of the keyword rg, when the data has it.
+    var regionWeekRule: (firstWeekday: Int, minimalDays: Int)?
+    var regionHourCycle: String?
+
+    /// The hour cycle of the locale, for skeletons ("H|H h hB"): of the region of rg, else of the locale.
+    func hourCycle() -> String? {
+        regionHourCycle ?? table.find(from: start, key: 2).map { table.string($0.reference) }
+    }
 
     /// The names of the months, in the order of the calendar. The Hebrew calendar has 14: the last is the month 7 of a leap year.
     public func months(_ width: ICUNameWidth = .wide, context: ICUNameContext = .format) -> [String] {
@@ -88,7 +96,9 @@ public struct CalendarNames: Sendable {
     /// The week rule of the locale: the first day of the week (0 is Sunday) and the days that the first week of a year must have.
     func weekRule() -> (firstWeekday: Int, minimalDays: Int) {
         var rule = (firstWeekday: 1, minimalDays: 1)
-        if let found = table.find(from: start, key: 1) {
+        if let regional = regionWeekRule {
+            rule = regional
+        } else if let found = table.find(from: start, key: 1) {
             let digits = Array(table.string(found.reference).utf8)
             if digits.count == 2 { rule = (Int(digits[0]) - 48, Int(digits[1]) - 48) }
         }

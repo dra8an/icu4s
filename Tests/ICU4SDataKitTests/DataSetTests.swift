@@ -20,7 +20,7 @@ func groups(_ calendars: [String]) -> [Int] {
 
     @Test func fullPack() throws {
         #expect(full.locales.count == 960)
-        #expect(full.kinds == ["names/regions", "dates/names", "numbers", "dates/patterns", "zones/rules", "zones/names", "plurals", "numbers/compact", "currencies", "units", "units/conversion", "names/languages", "names/scripts", "names/locales", "converters", "converters/names", "dates/relative", "dates/intervals"])
+        #expect(full.kinds == ["names/regions", "dates/names", "numbers", "dates/patterns", "zones/rules", "zones/names", "plurals", "numbers/compact", "currencies", "units", "units/conversion", "names/languages", "names/scripts", "names/locales", "converters", "converters/names", "dates/relative", "dates/intervals", "regions/preferences"])
         // The time zones: 639 identifiers, 359 zones with rules and 280 aliases, all in root. Their values are bytes.
         #expect(full.tables["zones/rules"]!.strings.count == 639 && full.tables["zones/rules"]!.entries.keys.sorted() == ["und"])
         #expect(full.tables["zones/rules"]!.entries["und"]!.keys.filter { $0 >> 16 == 0 }.count == 359)
@@ -98,7 +98,7 @@ let cutCases: [CutCase] = {
         for (kind, value) in item["requests"] as! [String: [String: Any]] {
             one.requests[kind] = CutRequest(locales: value["locales"] as? [String], calendars: value["calendars"] as? [String], zones: value["zones"] as? [String],
                                                     currencies: value["currencies"] as? [String], units: value["units"] as? [String],
-                                                    converters: value["converters"] as? [String])
+                                                    converters: value["converters"] as? [String], regions: value["regions"] as? [String])
         }
         one.list = item["list"] as! Int
         one.helpers = item["helpers"] as! Int
@@ -150,6 +150,11 @@ let five = ["de", "en", "ja", "sv", "es-MX"]
                     if let regions, key >> 16 == 0, regionSets.contains(key >> 8), !regions.contains(key) { return false }
                     return true
                 }.sorted()
+            } else if Registry.regionKinds.contains(kind), let regions = one.requests[kind]!.regions {
+                // The regions of the cut, the world and the list of valid regions; nothing when the cut has no region.
+                let numbers = Set(regions.compactMap(Registry.regionNumber) + [Registry.regionNumber("001")!, 0])
+                keys = regions.isEmpty ? [] : Set(table.entries.values.flatMap(\.keys)).filter { numbers.contains($0 >> 2) }.sorted()
+                if regions.isEmpty { #expect(smaller.entries.isEmpty) }
             } else if Registry.converterKinds.contains(kind), let converters = one.requests[kind]!.converters {
                 // The converters of the cut.
                 let numbers = Set(converters.map(Registry.converterNumber))

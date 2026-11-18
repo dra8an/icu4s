@@ -34,6 +34,7 @@ from kind_date_patterns import DatePatterns   # noqa: E402
 from kind_numbers import Numbers              # noqa: E402
 from kind_plurals import Plurals              # noqa: E402
 from kind_regions import Regions              # noqa: E402
+from kind_region_preferences import RegionPreferences  # noqa: E402
 from kind_relative_dates import RelativeDates  # noqa: E402
 from kind_date_intervals import DateIntervals  # noqa: E402
 from kind_zone_names import ZoneNames         # noqa: E402
@@ -67,6 +68,7 @@ SYMBOLS = {
     "converters/names": "icu4s_converters_names_v1",
     "dates/relative": "icu4s_dates_relative_v1",
     "dates/intervals": "icu4s_dates_intervals_v1",
+    "regions/preferences": "icu4s_regions_preferences_v1",
 }
 # The values that app code names: (Swift type, C type, Swift name of the value, what it is, [(field, kind)]).
 # A value refers to the tables of its kinds and to the list of locales.
@@ -78,7 +80,7 @@ VALUES = [
      [("languages", "names/languages"), ("scripts", "names/scripts"), ("regions", "names/regions"), ("names", "names/locales")]),
     ("ICUDateNames", "icu4s_date_names", "table", "The names of months, days, quarters and eras", [("table", "dates/names")]),
     ("ICUDateFormat", "icu4s_date_format", "tables", "Date formatting",
-     [("names", "dates/names"), ("patterns", "dates/patterns"), ("numbers", "numbers")]),
+     [("names", "dates/names"), ("patterns", "dates/patterns"), ("numbers", "numbers"), ("regions", "regions/preferences")]),
     ("ICUTimeZones", "icu4s_time_zones", "table", "Time zones", [("rules", "zones/rules"), ("names", "zones/names")]),
     ("ICUNumberFormat", "icu4s_number_format", "tables", "Number formatting", [("numbers", "numbers")]),
     ("ICUCompactNumberFormat", "icu4s_compact_number_format", "tables", "Number formatting in compact notation (1.2K)",
@@ -103,9 +105,11 @@ VALUES = [
     ("ICURelativeDateFormat", "icu4s_relative_date_format", "tables", "Relative dates and times (yesterday, in 3 days, last Monday)",
      [("relative", "dates/relative"), ("numbers", "numbers"), ("plurals", "plurals")]),
     ("ICURelativeDateStyleFormat", "icu4s_relative_date_style_format", "tables", "Date formatting with relative days (today, yesterday, 10:30)",
-     [("names", "dates/names"), ("patterns", "dates/patterns"), ("numbers", "numbers"), ("relative", "dates/relative")]),
+     [("names", "dates/names"), ("patterns", "dates/patterns"), ("numbers", "numbers"), ("relative", "dates/relative"),
+      ("regions", "regions/preferences")]),
     ("ICUDateIntervalFormat", "icu4s_date_interval_format", "tables", "Date intervals (Jan 10 – 20, 2007)",
-     [("names", "dates/names"), ("patterns", "dates/patterns"), ("numbers", "numbers"), ("intervals", "dates/intervals")]),
+     [("names", "dates/names"), ("patterns", "dates/patterns"), ("numbers", "numbers"), ("intervals", "dates/intervals"),
+      ("regions", "regions/preferences")]),
 ]
 
 
@@ -116,7 +120,7 @@ def pack(args):
     numbers = Numbers(args.cldr)
     kinds = [Regions(), DateNames(args.cldr), numbers, DatePatterns(), rules, ZoneNames(args.cldr, rules), Plurals(args.cldr), Compact(),
              Currencies(args.cldr, numbers), Units(args.cldr), UnitConversion(args.cldr), Languages(args.cldr), Scripts(), LocaleNames(args.cldr),
-             Converters(args.mappings), ConverterNames(args.mappings), RelativeDates(args.cldr), DateIntervals()]
+             Converters(args.mappings), ConverterNames(args.mappings), RelativeDates(args.cldr), DateIntervals(), RegionPreferences(args.cldr)]
     for locale, root in cldr.main_files(args.cldr, shipped):
         for kind in kinds:
             kind.read(locale, root)
