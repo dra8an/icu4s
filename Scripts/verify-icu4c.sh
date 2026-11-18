@@ -378,6 +378,13 @@ $VERIFY converter-names < $W/converter-names-cases.txt > $W/converter-names-swif
 icu $W/icu_converter_names < $W/converter-names-cases.txt > $W/converter-names-icu.txt
 python3 -I -B Verification/compare_converter_names.py $W/converter-names-swift.txt $W/converter-names-icu.txt | cut -c1-300
 echo
+echo "== the Unicode sets of all converters, roundtrip and with fallbacks =="
+oracle icu_unicode_set.cpp "$ICUUC"
+for NAME in "${TABLES[@]}" "${CONVERTERS[@]}" "${STATEFUL[@]}" gb18030; do printf '%s\t0\n%s\t1\n' "$NAME" "$NAME"; done > $W/unicode-set-cases.txt
+$VERIFY unicode-set < $W/unicode-set-cases.txt > $W/unicode-set-swift.txt
+icu $W/icu_unicode_set < $W/unicode-set-cases.txt > $W/unicode-set-icu.txt
+python3 -I -B Verification/compare_lines.py $W/unicode-set-swift.txt $W/unicode-set-icu.txt | cut -c1-300
+echo
 echo "== the alias table, with ICU4C's cnvalias.icu =="
 python3 -I -B Verification/converters_icu_data.py --aliases $ICU_DATA/mappings/convrtrs.txt ${ICU_CNV:-experiments/02-icu4c-manifest/work/build-full/data/out/build/icudt80l}/cnvalias.icu
 echo
@@ -387,6 +394,8 @@ python3 -I -B Verification/converters_icu_data.py $ICU_DATA/mappings ${ICU_CNV:-
 python3 -I -B Verification/write_goldens.py converters $W
 # The cases of ICU4C's data-driven conversion test (testdata/conversion.txt), for its port.
 python3 -I -B Verification/conversion_txt_cases.py $ICU_DATA/.. > Tests/Golden/conversion-txt.tsv
+# ICU4C's test converters, made from its test data by the port of makeconv, for the ported tests.
+python3 -I -B Verification/test_converters.py $ICU_DATA/../test/testdata > Tests/Golden/icu4c-test-converters.tsv
 }
 
 # ---------------------------------------------------------------------------------------------------- run

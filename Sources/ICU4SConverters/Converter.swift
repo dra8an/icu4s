@@ -38,14 +38,20 @@ public struct ICUConverter: Sendable {
     var fromUnicodeMachine: @Sendable () -> any FromUnicodeMachine
 
     /// The code points that the converter can write and read back (ucnv_getUnicodeSet), as ranges in rising order.
-    public let unicodeRanges: [ClosedRange<UInt32>]
+    public var unicodeRanges: [ClosedRange<UInt32>] { unicodeSet().ranges }
+
+    /// The set of the code points, and strings, that the converter can write and read back; with fallbacks, also
+    /// those that it only writes (ucnv_getUnicodeSet).
+    public func unicodeSet(_ kind: ICUUnicodeSetKind = .roundtrip) -> ICUConverterUnicodeSet { unicodeSetMaker(kind) }
+    var unicodeSetMaker: @Sendable (ICUUnicodeSetKind) -> ICUConverterUnicodeSet
 
     /// All code points; all but the surrogates (a form of Unicode that has no place for a surrogate alone).
     static let complete: [ClosedRange<UInt32>] = [0...0x10FFFF], noSurrogates: [ClosedRange<UInt32>] = [0...0xD7FF, 0xE000...0x10FFFF]
 
     init(_ name: String, substitute: [UInt8], substituteText: String? = nil, ranges: [ClosedRange<UInt32>] = ICUConverter.complete,
          to: @escaping @Sendable () -> any ToUnicodeMachine, from: @escaping @Sendable () -> any FromUnicodeMachine) {
-        (self.name, self.substitute, self.substituteText, unicodeRanges, toUnicodeMachine, fromUnicodeMachine) = (name, substitute, substituteText, ranges, to, from)
+        (self.name, self.substitute, self.substituteText, toUnicodeMachine, fromUnicodeMachine) = (name, substitute, substituteText, to, from)
+        unicodeSetMaker = { _ in ICUConverterUnicodeSet(ranges: ranges, strings: []) }
         mbcs = nil
     }
 
@@ -54,7 +60,16 @@ public struct ICUConverter: Sendable {
         self.name = name
         mbcs = table
         substitute = table.subChar
-        unicodeRanges = []
+        // The option for GB 18030 (ucnv_MBCSGetUnicodeSet): all but the surrogates.
+        if name.contains("gb18030") || name.contains("GB18030") {
+            unicodeSetMaker = { _ in ICUConverterUnicodeSet(ranges: ICUConverter.noSurrogates, strings: []) }
+        } else {
+            unicodeSetMaker = { kind in
+                var builder = UnicodeSetBuilder()
+                table.addUnicodeSet(&builder, kind)
+                return builder.set
+            }
+        }
         let machines = ICUConverter.machines(table, useFallback: false, name: name)
         (toUnicodeMachine, fromUnicodeMachine) = (machines.0, machines.1)
         substitute1 = table.subChar1
@@ -186,6 +201,7 @@ extension ICUConverterTables {
             var converter = ICUConverter(setup.name, substitute: substitute, ranges: [], to: { ISO2022ToUnicode(setup) },
                                          from: { ISO2022FromUnicode(setup, useFallback: false) })
             converter.fromUnicodeWithFallback = { ISO2022FromUnicode(setup, useFallback: $0) }
+            converter.unicodeSetMaker = { setup.unicodeSet($0) }
             return converter
         }
         if name == "x11-compound-text" {
@@ -198,6 +214,7 @@ extension ICUConverterTables {
             var converter = ICUConverter(name, substitute: [0xEF], ranges: [], to: { CompoundTextToUnicode(sets) },
                                          from: { CompoundTextFromUnicode(sets, useFallback: false) })
             converter.fromUnicodeWithFallback = { CompoundTextFromUnicode(sets, useFallback: $0) }
+            converter.unicodeSetMaker = { StatefulSets.compoundText(sets, $0) }
             return converter
         }
         if name.hasPrefix("ISCII,") {
@@ -214,12 +231,13 @@ extension ICUConverterTables {
                 tables[number] = table
             }
             let setup = LMBCSSetup(optGroup: group, localeGroup: LMBCS.group(ofLocale: pieces.locale), tables: tables)
-            return ICUConverter(base, substitute: [0x3F], ranges: [], to: { LMBCSToUnicode(setup) }, from: { LMBCSFromUnicode(setup) })
+            return ICUConverter(base, substitute: [0x3F], to: { LMBCSToUnicode(setup) }, from: { LMBCSFromUnicode(setup) })
         }
         if name == "HZ" {
             guard let gbData = data("windows-936-2000"), let gb = MBCSTable(gbData, base: data) else { return nil }
             var converter = ICUConverter("HZ", substitute: [0x1A], ranges: [], to: { HZToUnicode(gb) }, from: { HZFromUnicode(gb, useFallback: false) })
             converter.fromUnicodeWithFallback = { HZFromUnicode(gb, useFallback: $0) }
+            converter.unicodeSetMaker = { StatefulSets.hz(gb, $0) }
             return converter
         }
         guard let bytes = data(name), var table = MBCSTable(bytes, base: data) else { return nil }
@@ -227,3 +245,13 @@ extension ICUConverterTables {
         return ICUConverter(table: table, name: name)
     }
 }
+
+extension ICUConverter {
+    /// A converter with a mapping table from the bytes of its table in memory, which must stay (ICU4C's test
+    /// converters, for the ported tests). `base`: the bytes of another table, for an extension-only one.
+    package static func fromTable(_ data: UnsafeRawPointer, name: String, base: @escaping (String) -> UnsafeRawPointer?) -> ICUConverter? {
+        guard let table = MBCSTable(RawBytes(base: data), base: { base($0).map { RawBytes(base: $0) } }) else { return nil }
+        return ICUConverter(table: table, name: name)
+    }
+}
+

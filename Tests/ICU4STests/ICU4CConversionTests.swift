@@ -62,7 +62,7 @@ import ICU4STestSupport
             }
         }
         #expect(wrong == [])
-        #expect(ran == 141 && waiting == 11)
+        #expect(ran == 152 && waiting == 0)
     }
 
     /// The cases of TestFromUnicode, with the input all at once and in pieces of 1, 3 and 7 units.
@@ -106,57 +106,66 @@ import ICU4STestSupport
             }
         }
         #expect(wrong == [])
-        #expect(ran == 104 && waiting == 14)
+        #expect(ran == 118 && waiting == 0)
     }
 
-    /// A set of ICU4C's UnicodeSet patterns as these cases write them: "[a-bc]". nil: a pattern with a string in it.
-    static func ranges(_ pattern: [UInt16]) -> [ClosedRange<UInt32>]? {
+    /// A set of ICU4C's UnicodeSet patterns as these cases write them: "[a-bc{ab}]", as ranges and strings.
+    static func pattern(_ units: [UInt16]) -> (ranges: [ClosedRange<UInt32>], strings: [[UInt16]])? {
         var points: [UInt32] = []
         var index = 0
-        while index < pattern.count {
-            var c = UInt32(pattern[index])
+        while index < units.count {
+            var c = UInt32(units[index])
             index += 1
-            if c & 0xFC00 == 0xD800, index < pattern.count, pattern[index] & 0xFC00 == 0xDC00 {
-                c = (c << 10) + UInt32(pattern[index]) - ((0xD800 << 10) + 0xDC00 - 0x10000)
+            if c & 0xFC00 == 0xD800, index < units.count, units[index] & 0xFC00 == 0xDC00 {
+                c = (c << 10) + UInt32(units[index]) - ((0xD800 << 10) + 0xDC00 - 0x10000)
                 index += 1
             }
             points.append(c)
         }
-        guard points.first == 0x5B, points.last == 0x5D, !points.contains(0x7B) else { return nil }
+        guard points.first == 0x5B, points.last == 0x5D else { return nil }
         let inside = Array(points.dropFirst().dropLast())
-        var result: [ClosedRange<UInt32>] = []
+        var ranges: [ClosedRange<UInt32>] = [], strings: [[UInt16]] = []
         var at = 0
         while at < inside.count {
-            if at + 2 < inside.count && inside[at + 1] == 0x2D {
-                result.append(inside[at]...inside[at + 2])
+            if inside[at] == 0x7B, let close = inside[at...].firstIndex(of: 0x7D) {
+                var s: [UInt16] = []
+                for c in inside[(at + 1)..<close] { s += c > 0xFFFF ? [UInt16(0xD7C0 + (c >> 10)), UInt16(0xDC00 | (c & 0x3FF))] : [UInt16(c)] }
+                strings.append(s)
+                at = close + 1
+            } else if at + 2 < inside.count && inside[at + 1] == 0x2D {
+                ranges.append(inside[at]...inside[at + 2])
                 at += 3
             } else {
-                result.append(inside[at]...inside[at])
+                ranges.append(inside[at]...inside[at])
                 at += 1
             }
         }
-        return result
+        return (ranges, strings)
     }
 
-    /// The cases of TestGetUnicodeSet: code points that the set of a converter must have, and must not have.
+    /// The cases of TestGetUnicodeSet: what the set of a converter must have, and must not have (0: roundtrip, 1: with
+    /// fallbacks).
     @Test func TestGetUnicodeSet() {
         var ran = 0, waiting = 0, wrong: [String] = []
         for one in ICU4CConversionTests.cases where one.section == "getUnicodeSet" {
-            guard let converter = ICUConverter.algorithmic(named: one.converter),
-                  let included = ICU4CConversionTests.ranges(ICU4CConversionTests.units(one.fields[3])),
-                  let excluded = ICU4CConversionTests.ranges(ICU4CConversionTests.units(one.fields[4])) else {
+            guard let converter = ICUConversionTestsConverter(one.charset),
+                  let included = ICU4CConversionTests.pattern(ICU4CConversionTests.units(one.fields[3])),
+                  let excluded = ICU4CConversionTests.pattern(ICU4CConversionTests.units(one.fields[4])) else {
                 waiting += 1
                 continue
             }
             ran += 1
-            let set = converter.unicodeRanges
-            if !included.allSatisfy({ range in set.contains { $0.lowerBound <= range.lowerBound && range.upperBound <= $0.upperBound } }) {
+            let set = converter.unicodeSet(one.fields[5] == "1" ? .roundtripAndFallback : .roundtrip)
+            if !included.ranges.allSatisfy({ range in set.ranges.contains { $0.lowerBound <= range.lowerBound && range.upperBound <= $0.upperBound } })
+                || !included.strings.allSatisfy(set.strings.contains) {
                 wrong.append("\(one.charset): not all of the set")
             }
-            if excluded.contains(where: { range in set.contains { $0.overlaps(range) } }) { wrong.append("\(one.charset): more than the set") }
+            if excluded.ranges.contains(where: { range in set.ranges.contains { $0.overlaps(range) } }) || excluded.strings.contains(where: set.strings.contains) {
+                wrong.append("\(one.charset): more than the set")
+            }
         }
         #expect(wrong == [])
-        #expect(ran == 13 && waiting == 16)
+        #expect(ran == 29 && waiting == 0)
     }
 }
 
@@ -164,5 +173,7 @@ import ICU4STestSupport
 /// finds it, with the names and the tables of the full data.
 func ICUConversionTestsConverter(_ name: String) -> ICUConverter? {
     let name = name.hasPrefix("+") ? String(name.dropFirst()) : name
+    // "*test1": a converter of ICU4C's test data.
+    if name.hasPrefix("*") { return TestConverters.converter(named: String(name.dropFirst())) }
     return ICUConverter(named: name, names: LoadedData.full.converterNames, tables: LoadedData.full.converterTables)
 }

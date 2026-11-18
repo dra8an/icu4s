@@ -204,6 +204,22 @@ case "units":
         }
         print(out, terminator: "")
     }
+case "unicode-set":
+    // icu4s-verify unicode-set   standard input: a converter, a tab, 0 or 1 (with fallbacks); the output as
+    // Verification/oracle/icu_unicode_set.cpp.
+    let names = data.converterNames, tables = data.converterTables
+    while let line = readLine() {
+        let parts = line.split(separator: "\t")
+        guard let converter = ICUConverter(named: String(parts[0]), names: names, tables: tables) else {
+            print(line + "\t-")
+            continue
+        }
+        let set = converter.unicodeSet(parts[1] == "0" ? .roundtrip : .roundtripAndFallback)
+        let ranges = set.ranges.map { $0.count == 1 ? String($0.lowerBound, radix: 16) : String($0.lowerBound, radix: 16) + "-" + String($0.upperBound, radix: 16) }
+        let strings = set.strings.map { $0.map { String(repeating: "0", count: 4 - String($0, radix: 16).count) + String($0, radix: 16) }.joined() }
+        print(line + "\t" + ranges.joined(separator: ",") + "\t" + strings.joined(separator: ","))
+    }
+
 case "converter-names":
     // icu4s-verify converter-names   standard input: one name on each line; the output as Verification/oracle/icu_converter_names.cpp.
     let names = data.converterNames
