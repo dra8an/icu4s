@@ -508,3 +508,18 @@ extension ICU4CDateFormatTests {
         #expect(formatter.format(secondsSince1970: ICU4CSetup.date(2009, 7, 28), in: ICU4CSetup.zone) == "二〇〇九年七月二十八日")
     }
 }
+
+/// miscdtfm.cpp test4117335: the era names of ja, and the long standard name of Asia/Tokyo, through patterns (the test
+/// reads DateFormatSymbols). Not here: the daylight name "日本夏時間", which the test reads from the table of zone
+/// names; formatted in 1950, when Japan had daylight saving time, ICU4C and the library both write "GMT+10:00".
+@Suite struct ICU4CDateFormatMiscTests {
+    @Test func test4117335() throws {
+        let tokyo = try #require(full.timeZones.zone(identifier: "Asia/Tokyo"))
+        let eras = try ICU4CSetup.formatter("GGGG", "ja")
+        #expect(eras.format(secondsSince1970: ICU4CSetup.date(-100, 1, 1), in: tokyo) == "紀元前")
+        #expect(eras.format(secondsSince1970: ICU4CSetup.date(2000, 1, 1), in: tokyo) == "西暦")
+        let zone = try ICU4CSetup.formatter("zzzz", "ja")
+        #expect(zone.format(secondsSince1970: ICU4CSetup.date(2000, 1, 1), in: tokyo) == "日本標準時")
+        #expect(zone.format(secondsSince1970: ICU4CSetup.date(1950, 7, 1), in: tokyo) == "GMT+10:00")
+    }
+}
