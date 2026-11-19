@@ -317,6 +317,30 @@ package struct CalendarTable: Sendable {
         return nil
     }
 
+    /// Where the date, time and joining patterns of a calendar other than the Gregorian one are looked up (decision 98),
+    /// as ICU4C finds its list of them (DateTimePatterns): the list is whole in the first locale of the chain that has
+    /// any of them; where no locale has it, root's list, which for most calendars is an alias that is looked up again
+    /// from the locale ("/LOCALE/calendar/generic/DateTimePatterns": Hebrew is generic, dangi is Chinese; the fallback
+    /// of the set of date patterns, which is the same). Each item is then found as CLDR resolves it from that locale,
+    /// in that calendar. The Gregorian calendar: the locale and the calendar themselves.
+    package func listLocation(from start: Int?, calendar code: Int) -> (start: Int?, calendar: Int) {
+        guard code != (calendarCodes["gregorian"] ?? 1) else { return (start, code) }
+        var calendar = code
+        for _ in 0..<4 {
+            var step = start, last = start
+            while let locale = step {
+                for set in 0...2 {
+                    for item in 0..<4 where table.reference(locale: locale, key: (calendar << 8 | set) << 16 | item) != nil { return (locale, calendar) }
+                }
+                last = locale
+                step = table.locales.parent(locale)
+            }
+            guard let next = fallback(calendar << 8) else { return (last, calendar) }
+            calendar = next >> 8
+        }
+        return (start, code)
+    }
+
     /// The pattern that joins a date and a time, for a style (0 full to 3 short), as ICU4C finds it (CalendarData
     /// and DateTimePatternGenerator::setDateTimeFromCalendar): the "at time" pattern of the calendar in the locale and
     /// its parents, else the one of the Gregorian calendar, else the standard pattern of the calendar (with the
@@ -337,7 +361,8 @@ package struct CalendarTable: Sendable {
                 step = table.locales.parent(locale)
             }
         }
-        return text(from: start, group: code << 8 | 2, item: style, kind: "dates/patterns")
+        let list = listLocation(from: start, calendar: code)
+        return text(from: list.start, group: list.calendar << 8 | 2, item: style, kind: "dates/patterns")
             ?? text(from: start, group: gregorian << 8 | 2, item: style, kind: "dates/patterns")
     }
 

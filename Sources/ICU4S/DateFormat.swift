@@ -644,7 +644,8 @@ extension ICUDateFormat {
         /// A pattern of a set (0 date, 1 time, 3 date-time "at time"). CLDR can give numbering systems for the
         /// fields of a date or a time pattern; they go to `fieldDigits`.
         func stored(_ set: Int, _ style: ICUDateStyle) -> String {
-            let text = patterns.text(from: place.start, group: names.calendarCode << 8 | set, item: style.rawValue, kind: "dates/patterns") ?? ""
+            let list = patterns.listLocation(from: place.start, calendar: names.calendarCode)
+            let text = patterns.text(from: list.start, group: list.calendar << 8 | set, item: style.rawValue, kind: "dates/patterns") ?? ""
             let parts = text.split(separator: "\u{1F}", maxSplits: 1, omittingEmptySubsequences: false).map(String.init)
             if parts.count == 2, set <= 1 {
                 let letters = set == 0 ? ICUDateFormatter.dateLetters : Set("abBhHKkjmsSA".utf8)

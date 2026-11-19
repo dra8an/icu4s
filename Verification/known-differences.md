@@ -20,18 +20,12 @@ The tables follow CLDR: a value is looked up in the locale and its parents, and 
 | `cs`, `cs-CZ` | short months of the Dangi calendar: ICU the long Dangi name, the table `M01` | 48 names |
 | `id`, `id-ID` | Sunday, stand-alone, in the Islamic calendars: ICU `Ahad`, the table `Minggu` | 10 names |
 
-**In other calendars than the Gregorian one, ICU takes the patterns of a parent locale.** The patterns of a calendar are one list in ICU (4 time patterns, 4 date patterns, the patterns that join them). When a parent locale has that list for a calendar, ICU uses all of it, also where the child locale has other patterns. CLDR says: the time patterns of the Buddhist calendar are the time patterns of the Gregorian calendar of the same locale.
+**In other calendars than the Gregorian one, ICU takes the patterns of a parent locale.** The patterns of a calendar are one list in ICU (4 time patterns, 4 date patterns, the patterns that join them). When a parent locale has that list for a calendar, ICU uses all of it, also where the child locale has other patterns. Since decision 98 the library finds them in the same way, so `af-NA` has `HH:mm` from `af` in the Buddhist calendar, as in ICU. What is left:
 
 | Locales | What | Count |
 |---|---|---|
-| 345 locales, for example `af-NA`, `en-GB` | time and date-time styles in the calendars other than Gregorian: ICU `00:00:00` from the parent, the table the 12-hour pattern of the locale itself | not compared: the script compares only the date styles of these calendars |
-| `es-HN`, `nl-BE`, `sv-AX`, `ms-ID`, `ms-BN`, `zh-Hans-HK`, `zh-Hans-MO`, `zh-Hans-SG` | a date style of a calendar other than Gregorian: ICU the pattern of the parent locale | 30 to 64 dates for each calendar |
+| `es-419` and its 13 child locales, `kn`, `ks-Deva` (and their regions) | the time patterns in the calendars other than Gregorian: ICU has a generic list in these locales, with their own Gregorian times (`es-419` `h:mm a`, `kn` `hh:mm a`); the library takes the list of the parent (`es` `H:mm`, root `HH:mm`). In CLDR's files the generic list of these locales is only ↑↑↑ marks, as in `en-GB`, where ICU has no list, so no rule of CLDR's files tells them apart (decision 98) | best patterns with a time: 4 to 6 of 88 skeletons for each locale and calendar |
 | `ckb-IR` | the Persian calendar: the month names of the first group | 72 dates |
-
-The same cause shows in the best pattern for a skeleton with a time, in a calendar other than Gregorian (about 680 of 79,816 patterns for each calendar, in about 250 locales; the skeletons with only a date are all the same):
-
-- the time patterns that the generator starts from are those of the parent list (`af-NA`: ICU has `HH:mm` from `af`, the table `h:mm a` of `af-NA` itself, so `hhmm` gives `hh:mm a` in ICU and `h:mm a` here);
-- the pattern that joins a date and a time: ICU's root has no "same as" rule for the "at time" patterns of a calendar, so its generator takes the Gregorian ones. The table follows CLDR, where the patterns of these calendars are those of the generic calendar (`ca`, Hebrew calendar, `yMdjm`: ICU `d/M/y G H:mm`, the table `d/M/y G, H:mm`).
 
 In the Gregorian calendar the patterns that join a date and a time are found as ICU4C finds them since decision 96 (the case of `fr-ML` is done).
 

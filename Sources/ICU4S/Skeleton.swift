@@ -278,7 +278,9 @@ package struct PatternGenerator {
         for letter in "GyQMwWEDFdaHmsSv" { add(String(letter), skeleton: nil, override: false) }
         // addICUPatterns: the 4 time patterns and the 4 date patterns.
         func stored(_ set: Int, _ item: Int) -> String? {
-            patterns.text(from: patternsStart, group: calendarCode << 8 | set, item: item, kind: "dates/patterns")
+            // The date and time patterns are ICU's list (decision 98); the append items are found from the locale.
+            let list = set < 2 ? patterns.listLocation(from: patternsStart, calendar: calendarCode) : (start: patternsStart, calendar: calendarCode)
+            return patterns.text(from: list.start, group: list.calendar << 8 | set, item: item, kind: "dates/patterns")
                 .map { String($0.split(separator: "\u{1F}", maxSplits: 1, omittingEmptySubsequences: false)[0]) }
         }
         for set in [1, 0] where standardPatterns {
