@@ -1,7 +1,7 @@
 // The Gregorian calendar as ICU4C has it by default: the Julian calendar before 15 October 1582.
 
 /// The fields of a point in time, in one calendar and at one offset from UTC.
-public struct ICUDateFields: Sendable {
+public struct DateFields: Sendable {
     /// 0 is the era before the year 1 (BC), 1 is the era from the year 1 (AD).
     public var era: Int
     /// The year of the era: from 1.
@@ -36,7 +36,7 @@ public struct ICUDateFields: Sendable {
     public var weekRule: (firstWeekday: Int, minimalDays: Int)?
 }
 
-extension ICUDateFields {
+extension DateFields {
     /// A point in time in whole milliseconds, from seconds. A time with milliseconds is seldom exact as seconds
     /// (16:36:31.567 is 31.566999... seconds), so a time that is less than half a microsecond before a
     /// millisecond is that millisecond. Without this, such a time would show 566 milliseconds.
@@ -93,8 +93,8 @@ enum GregorianCalendar {
     }
 
     /// The fields of a point in time: seconds from 1 January 1970 UTC, at an offset from UTC in seconds.
-    static func fields(secondsSince1970: Double, offset: Int) -> ICUDateFields {
-        let local = ICUDateFields.milliseconds(secondsSince1970) + Double(offset) * 1000
+    static func fields(secondsSince1970: Double, offset: Int) -> DateFields {
+        let local = DateFields.milliseconds(secondsSince1970) + Double(offset) * 1000
         let dayNumber = (local / 86_400_000).rounded(.down)
         let millisecondsOfDay = Int(local - dayNumber * 86_400_000)
         let days = Int(dayNumber)
@@ -107,7 +107,7 @@ enum GregorianCalendar {
         // The days of a year, for the week of the year. 1582, the year of the change of calendars, has 355 days,
         // but ICU4C counts 365 for it here, and so does this code. A year before 1582 is Julian.
         func length(_ year: Int) -> Int { isLeap(year, julian: year < 1582) ? 366 : 365 }
-        return ICUDateFields(era: year > 0 ? 1 : 0, year: year > 0 ? year : 1 - year, extendedYear: year, month: month, day: day,
+        return DateFields(era: year > 0 ? 1 : 0, year: year > 0 ? year : 1 - year, extendedYear: year, month: month, day: day,
                              weekday: floorDivide(days + 4, 7).remainder, dayOfYear: dayOfYear,
                              hour: millisecondsOfDay / 3_600_000, minute: millisecondsOfDay / 60_000 % 60,
                              second: millisecondsOfDay / 1000 % 60, millisecond: millisecondsOfDay % 1000, offset: offset,

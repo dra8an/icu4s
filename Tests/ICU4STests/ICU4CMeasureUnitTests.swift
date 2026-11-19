@@ -51,17 +51,17 @@ import ICU4STestSupport
         #expect(microgram.singles[0].name == "gram" && microgram.singles[0].prefix?.power == -6)
     }
 
-    // The operations on units (decision 78): ICUMeasureUnit. Where ICU4C sets an error, the result is nil.
+    // The operations on units (decision 78): MeasureUnit. Where ICU4C sets an error, the result is nil.
 
-    func unit(_ identifier: String) throws -> ICUMeasureUnit { try #require(full.unitFormat.unit(identifier: identifier), "\(identifier)") }
+    func unit(_ identifier: String) throws -> MeasureUnit { try #require(full.unitFormat.unit(identifier: identifier), "\(identifier)") }
 
-    func verifySingle(_ unit: ICUMeasureUnit?, _ prefix: ICUMeasureUnit.Prefix, _ power: Int, _ identifier: String) {
+    func verifySingle(_ unit: MeasureUnit?, _ prefix: MeasureUnit.Prefix, _ power: Int, _ identifier: String) {
         guard let unit else { Issue.record("no unit for \(identifier)"); return }
         #expect(unit.complexity == .single && unit.prefix == prefix && unit.dimensionality == power && unit.identifier == identifier, "\(identifier)")
         #expect(full.unitFormat.unit(identifier: identifier) == unit, "\(identifier) parsed")
     }
 
-    func verifyCompound(_ unit: ICUMeasureUnit?, _ identifier: String, _ parts: [String]) {
+    func verifyCompound(_ unit: MeasureUnit?, _ identifier: String, _ parts: [String]) {
         guard let unit else { Issue.record("no unit for \(identifier)"); return }
         #expect(unit.complexity == .compound && unit.identifier == identifier, "\(identifier)")
         #expect(unit.singleUnits.map(\.identifier) == parts, "\(identifier)")
@@ -124,7 +124,7 @@ import ICU4STestSupport
         #expect(inchFoot.complexity == .mixed && inchFoot.identifier == "inch-and-foot" && inchFoot.singleUnits.map(\.identifier) == ["inch", "foot"])
         #expect(footInch != inchFoot)
 
-        let dimensionless = ICUMeasureUnit.dimensionless, dimensionless2 = try unit("")
+        let dimensionless = MeasureUnit.dimensionless, dimensionless2 = try unit("")
         #expect(dimensionless == dimensionless2)
         // From no unit, by product.
         let kilometer2 = dimensionless.product(kilometer)
@@ -141,7 +141,7 @@ import ICU4STestSupport
     }
 
     @Test func TestDimensionlessBehaviour() throws {
-        let dimensionless = ICUMeasureUnit.dimensionless
+        let dimensionless = MeasureUnit.dimensionless
         #expect(dimensionless.singleUnits.isEmpty)
         verifySingle(try unit("mile").product(dimensionless), .one, 1, "mile")
         #expect(dimensionless.prefix == .one)
@@ -156,14 +156,14 @@ import ICU4STestSupport
         let joule = try unit("joule")
         #expect(joule.identifier == "joule")
         // A prefix that does not exist (ICU4C's prefix 99) cannot be named here.
-        #expect(joule.withPrefix(ICUMeasureUnit.Prefix(base: 10, power: 99)) == nil)
+        #expect(joule.withPrefix(MeasureUnit.Prefix(base: 10, power: 99)) == nil)
         let hecto = try #require(joule.withPrefix(.hecto))
         #expect(hecto.identifier == "hectojoule")
         #expect(hecto.withPrefix(.exbi)?.identifier == "exbijoule")
     }
 
     @Test func TestPrefixes() throws {
-        let prefixes: [(ICUMeasureUnit.Prefix, Int, Int)] = [
+        let prefixes: [(MeasureUnit.Prefix, Int, Int)] = [
             (.quecto, 10, -30), (.ronto, 10, -27), (.yocto, 10, -24), (.zepto, 10, -21), (.atto, 10, -18), (.femto, 10, -15), (.pico, 10, -12),
             (.nano, 10, -9), (.micro, 10, -6), (.milli, 10, -3), (.centi, 10, -2), (.deci, 10, -1), (.one, 10, 0), (.deka, 10, 1), (.hecto, 10, 2),
             (.kilo, 10, 3), (.mega, 10, 6), (.giga, 10, 9), (.tera, 10, 12), (.peta, 10, 15), (.exa, 10, 18), (.zetta, 10, 21), (.yotta, 10, 24),

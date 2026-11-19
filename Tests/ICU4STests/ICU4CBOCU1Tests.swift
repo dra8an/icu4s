@@ -202,10 +202,10 @@ enum BOCU1Reference {
     /// The library's BOCU-1 and the reference: the same bytes, and both read back to the text.
     func roundtrip(_ text: [UInt16], _ number: Int) throws {
         let reference = BOCU1Reference.writeString(text)
-        let bytes = try ICUConverter.bocu1.encodeUnits(text)
+        let bytes = try Converter.bocu1.encodeUnits(text)
         #expect(bytes == reference, "text \(number) to BOCU-1")
         #expect(BOCU1Reference.readString(reference) == text, "text \(number) reference back")
-        #expect(try ICUConverter.bocu1.decodeUnits(bytes) == text, "text \(number) back")
+        #expect(try Converter.bocu1.decodeUnits(bytes) == text, "text \(number) back")
     }
 
     @Test func TestBOCU1() throws {

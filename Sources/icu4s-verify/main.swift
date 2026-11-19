@@ -43,15 +43,15 @@ case "regions":
 case "format":
     // icu4s-verify format [--context=begin|list|alone] <calendar> <seconds>...     standard input: one locale on each line
     var rest = Array(arguments.dropFirst())
-    var context = ICUDateCapitalization.none
+    var context = DateCapitalization.none
     if let first = rest.first, first.hasPrefix("--context=") {
         context = ["begin": .beginningOfSentence, "list": .uiListOrMenu, "alone": .standalone][String(first.dropFirst(10))]!
         rest.removeFirst()
     }
     let calendar = rest[0]
     let instants = rest.dropFirst().map { Double($0)! }
-    let dates: [ICUDateStyle?] = [nil, .full, .long, .medium, .short]
-    let times: [ICUDateStyle?] = [nil, .medium, .short]
+    let dates: [DateStyle?] = [nil, .full, .long, .medium, .short]
+    let times: [DateStyle?] = [nil, .medium, .short]
     while let locale = readLine() {
         var out = ""
         for date in dates {
@@ -71,7 +71,7 @@ case "format":
 case "pattern":
     // icu4s-verify pattern [--context=begin|list|alone] <calendar> <pattern> <seconds>...     standard input: one locale on each line
     var rest = Array(arguments.dropFirst())
-    var context = ICUDateCapitalization.none
+    var context = DateCapitalization.none
     if let first = rest.first, first.hasPrefix("--context=") {
         context = ["begin": .beginningOfSentence, "list": .uiListOrMenu, "alone": .standalone][String(first.dropFirst(10))]!
         rest.removeFirst()
@@ -136,13 +136,13 @@ case "relative-styles":
     let now = Double(arguments[1])!
     let today = (now / 86_400).rounded(.down) * 86_400
     let utc = data.timeZones.zone(identifier: "UTC")!
-    let tables = ICURelativeDateStyleFormat(names: data.dateFormat.names, patterns: data.dateFormat.patterns, numbers: data.dateFormat.numbers,
+    let tables = RelativeDateStyleFormat(names: data.dateFormat.names, patterns: data.dateFormat.patterns, numbers: data.dateFormat.numbers,
                                             relative: data.relativeDateFormat.relative, regions: data.dateFormat.regions, locales: data.dateFormat.locales)
     while let locale = readLine() {
         var out = ""
-        for date in ICUDateStyle.allCases {
-            for time in [nil, ICUDateStyle.medium, .short] {
-                for (context, name) in [(ICUDateCapitalization.none, ""), (.beginningOfSentence, " cap"), (.uiListOrMenu, " list"), (.standalone, " alone")] {
+        for date in DateStyle.allCases {
+            for time in [nil, DateStyle.medium, .short] {
+                for (context, name) in [(DateCapitalization.none, ""), (.beginningOfSentence, " cap"), (.uiListOrMenu, " list"), (.standalone, " alone")] {
                     let formatter = tables.formatter(date: date, time: time, capitalization: context,
                                                      among: allCalendars, inLocaleIdentifier: locale)!
                     let styles = "d\(date.rawValue)" + (time.map { "t\($0.rawValue)" } ?? "") + name
@@ -160,27 +160,27 @@ case "relative":
     let quantities: [Double] = [0, 1, 2, 3.5, 5, 21, 1234.5], offsets: [Double] = [-2, -1, 0, 1, 2, 5, -3.5, 1234.5]
     // %g of C.
     func g(_ value: Double) -> String { value == value.rounded() && abs(value) < 1e15 ? String(Int(value)) : String(value) }
-    let styles: [(ICURelativeDateStyle, ICURelativeCapitalization, String)] = [(.long, .none, "long"), (.short, .none, "short"),
+    let styles: [(RelativeDateStyle, RelativeCapitalization, String)] = [(.long, .none, "long"), (.short, .none, "short"),
                                                                                 (.narrow, .none, "narrow"), (.long, .beginningOfSentence, "cap")]
     while let locale = readLine() {
         var out = ""
         for (style, capitalization, name) in styles {
             let formatter = data.relativeDateFormat.formatter(style: style, capitalization: capitalization, inLocaleIdentifier: locale)
             for q in quantities {
-                for d in [ICURelativeDirection.last, .next] {
-                    for u in ICURelativeUnit.allCases {
+                for d in [RelativeDirection.last, .next] {
+                    for u in RelativeUnit.allCases {
                         out += "\(locale)\t\(name)\tq \(g(q)) \(d.rawValue) \(u.rawValue)\t\(formatter.format(q, d, u) ?? "!")\n"
                     }
                 }
             }
-            for d in ICURelativeDirection.allCases {
-                for u in ICUAbsoluteUnit.allCases {
+            for d in RelativeDirection.allCases {
+                for u in AbsoluteUnit.allCases {
                     out += "\(locale)\t\(name)\ta \(d.rawValue) \(u.rawValue)\t\(formatter.format(d, u) ?? "!")\n"
                 }
             }
             out += "\(locale)\t\(name)\tc\t\(formatter.combineDateAndTime(formatter.format(.last, .day) ?? "", "3:50"))\n"
             for o in offsets {
-                for u in ICURelativeDateTimeUnit.allCases {
+                for u in RelativeDateTimeUnit.allCases {
                     out += "\(locale)\t\(name)\tn \(g(o)) \(u.rawValue)\t\(formatter.formatNumeric(o, u))\n"
                     out += "\(locale)\t\(name)\to \(g(o)) \(u.rawValue)\t\(formatter.format(offset: o, u))\n"
                 }
@@ -198,11 +198,11 @@ case "measures":
                                        [(3, "hour"), (5, "minute"), (47.5, "second")], [(2, "minute"), (5.25, "second")],
                                        [(12345, "hour"), (2, "minute")], [(1, "hour"), (30, "second")], [(4.7, "hour"), (23.4, "minute")],
                                        [(0, "hour"), (0, "minute"), (7, "second")]]
-    let widths: [(ICUNumberOptions.CurrencyWidth, String)] = [(.fullName, "wide"), (.short, "short"), (.narrow, "narrow"), (.narrow, "numeric")]
+    let widths: [(NumberOptions.CurrencyWidth, String)] = [(.fullName, "wide"), (.short, "short"), (.narrow, "narrow"), (.narrow, "numeric")]
     while let locale = readLine() {
         var out = ""
         for (width, name) in widths {
-            var options = ICUNumberOptions()
+            var options = NumberOptions()
             options.currencyWidth = width
             for list in lists {
                 // %g of C: no fraction digits for a whole number.
@@ -223,12 +223,12 @@ case "format-zones":
     let calendar = arguments[1]
     let zones = try! String(contentsOfFile: arguments[2], encoding: .utf8).split(separator: "\n").map { data.timeZones.zone(identifier: String($0))! }
     let instants = arguments.dropFirst(3).map { Double($0)! }
-    let dates: [ICUDateStyle?] = [nil, .full, .long, .medium, .short]
+    let dates: [DateStyle?] = [nil, .full, .long, .medium, .short]
     while let locale = readLine() {
         var out = ""
         for zone in zones {
             for date in dates {
-                for time in [ICUDateStyle.full, .long] {
+                for time in [DateStyle.full, .long] {
                     let formatter = data.dateFormat.formatter(date: date, time: time, calendarIdentifier: calendar, among: allCalendars, inLocaleIdentifier: locale)!
                     let styles = (date.map { "d\($0.rawValue)" } ?? "") + "t\(time.rawValue)"
                     for seconds in instants {
@@ -257,8 +257,8 @@ case "ranges":
     // Verification/oracle/icu_ranges.cpp (the pairs as doubles).
     let skeletons = try! String(contentsOfFile: arguments[1], encoding: .utf8).split(separator: "\n").map(String.init)
     let pairs = try! String(contentsOfFile: arguments[2], encoding: .utf8).split(separator: "\n").map(String.init)
-    let collapses: [(ICURangeCollapse, String)] = [(.auto, "auto"), (.none, "none"), (.unit, "unit"), (.all, "all")]
-    let fallbacks: [(ICURangeIdentityFallback, String)] = [(.singleValue, "single"), (.approximatelyOrSingleValue, "approxOrSingle"),
+    let collapses: [(RangeCollapse, String)] = [(.auto, "auto"), (.none, "none"), (.unit, "unit"), (.all, "all")]
+    let fallbacks: [(RangeIdentityFallback, String)] = [(.singleValue, "single"), (.approximatelyOrSingleValue, "approxOrSingle"),
                                                            (.approximately, "approx"), (.range, "range")]
     while let locale = readLine() {
         var out = ""
@@ -289,7 +289,7 @@ case "numbers":
         var out = ""
         for skeleton in skeletons {
             // A skeleton with compact notation: the formatter with the compact patterns.
-            let formatter = ICUNumberOptions(skeleton: skeleton).map { options -> ICUNumberFormatter in
+            let formatter = NumberOptions(skeleton: skeleton).map { options -> ICUNumberFormatter in
                 var isCompact = false
                 if case .compact = options.notation { isCompact = true }
                 if case .currency = options.unit {
@@ -366,12 +366,12 @@ case "units":
     // place of the number, the name of the unit. "ERROR": the data does not have the unit.
     let units = try! String(contentsOfFile: arguments[1], encoding: .utf8).split(separator: "\n").map(String.init)
     let numbers = try! String(contentsOfFile: arguments[2], encoding: .utf8).split(separator: "\n").map(String.init)
-    let widths: [(String, ICUNumberOptions.CurrencyWidth)] = [("long", .fullName), ("short", .short), ("narrow", .narrow)]
+    let widths: [(String, NumberOptions.CurrencyWidth)] = [("long", .fullName), ("short", .short), ("narrow", .narrow)]
     while let locale = readLine() {
         var out = ""
         for unit in units {
             for (name, width) in widths {
-                var options = ICUNumberOptions()
+                var options = NumberOptions()
                 options.currencyWidth = width
                 let formatter = data.unitFormat.formatter(unitIdentifier: unit, options, inLocaleIdentifier: locale)
                 for number in numbers {
@@ -389,7 +389,7 @@ case "full-roundtrip":
     // over the bytes; prints the number of texts and the ones that do not come back.
     let names = data.converterNames, tables = data.converterTables
     for name in arguments.dropFirst() {
-        let converter = ICUConverter(named: name, names: names, tables: tables)!
+        let converter = Converter(named: name, names: names, tables: tables)!
         var texts = 0, wrong: [String] = []
         func check(_ text: [UInt16]) {
             texts += 1
@@ -425,13 +425,13 @@ case "convert-between":
     // icu4s-verify convert-between   standard input: a target converter, a source converter, bytes in hex; the
     // output as Verification/oracle/icu_convert_between.cpp.
     let names = data.converterNames, tables = data.converterTables
-    let errors: [ICUConversionError: String] = [.illegalCharacter: "U_ILLEGAL_CHAR_FOUND", .invalidCharacter: "U_INVALID_CHAR_FOUND",
+    let errors: [ConversionError: String] = [.illegalCharacter: "U_ILLEGAL_CHAR_FOUND", .invalidCharacter: "U_INVALID_CHAR_FOUND",
                                                 .truncatedCharacter: "U_TRUNCATED_CHAR_FOUND", .illegalEscapeSequence: "U_ILLEGAL_ESCAPE_SEQUENCE",
                                                 .unsupportedEscapeSequence: "U_UNSUPPORTED_ESCAPE_SEQUENCE"]
     while let line = readLine() {
         let parts = line.split(separator: "\t", omittingEmptySubsequences: false)
-        guard let to = ICUConverter(named: String(parts[0]), names: names, tables: tables),
-              let from = ICUConverter(named: String(parts[1]), names: names, tables: tables) else {
+        guard let to = Converter(named: String(parts[0]), names: names, tables: tables),
+              let from = Converter(named: String(parts[1]), names: names, tables: tables) else {
             print(line + "\t\t-")
             continue
         }
@@ -450,7 +450,7 @@ case "converter-info":
     // Verification/oracle/icu_converter_info.cpp.
     let names = data.converterNames, tables = data.converterTables
     while let name = readLine() {
-        guard let converter = ICUConverter(named: name, names: names, tables: tables) else {
+        guard let converter = Converter(named: name, names: names, tables: tables) else {
             print(name + "\t-")
             continue
         }
@@ -466,10 +466,10 @@ case "converter-selector":
     var text = [UInt8](FileManager.default.contents(atPath: arguments[1])!)
     if text.starts(with: [0xEF, 0xBB, 0xBF]) { text.removeFirst(3) }
     let strings = text.split(separator: 0x23, omittingEmptySubsequences: false).map { Array($0) }
-    for (kind, kindName) in [(ICUUnicodeSetKind.roundtrip, "0"), (.roundtripAndFallback, "1")] {
+    for (kind, kindName) in [(UnicodeSetKind.roundtrip, "0"), (.roundtripAndFallback, "1")] {
         for excludedID in 0..<3 {
             let excluded: [ClosedRange<UInt32>] = excludedID == 0 ? [] : [UInt32(excludedID * 30)...UInt32(excludedID * 30 + 500)]
-            let selector = ICUConverterSelector(excluding: excluded, kind: kind, converterNames: data.converterNames, tables: data.converterTables)!
+            let selector = ConverterSelector(excluding: excluded, kind: kind, converterNames: data.converterNames, tables: data.converterTables)!
             for (i, string) in strings.enumerated() {
                 print("\(kindName)\t\(excludedID)\t\(i)\tutf8\t" + selector.select(utf8: string).joined(separator: " "))
                 print("\(kindName)\t\(excludedID)\t\(i)\tutf16\t" + selector.select(units: Array(String(decoding: string, as: UTF8.self).utf16)).joined(separator: " "))
@@ -481,12 +481,12 @@ case "next-uchar":
     // icu4s-verify next-uchar   standard input: a converter, a callback ("?", "0", "."), bytes in hex; the output as
     // Verification/oracle/icu_next_uchar.cpp.
     let names = data.converterNames, tables = data.converterTables
-    let errors: [ICUConversionError: String] = [.illegalCharacter: "U_ILLEGAL_CHAR_FOUND", .invalidCharacter: "U_INVALID_CHAR_FOUND",
+    let errors: [ConversionError: String] = [.illegalCharacter: "U_ILLEGAL_CHAR_FOUND", .invalidCharacter: "U_INVALID_CHAR_FOUND",
                                                 .truncatedCharacter: "U_TRUNCATED_CHAR_FOUND", .illegalEscapeSequence: "U_ILLEGAL_ESCAPE_SEQUENCE",
                                                 .unsupportedEscapeSequence: "U_UNSUPPORTED_ESCAPE_SEQUENCE"]
     while let line = readLine() {
         let parts = line.split(separator: "\t", omittingEmptySubsequences: false)
-        guard var converter = ICUConverter(named: String(parts[0]), names: names, tables: tables) else {
+        guard var converter = Converter(named: String(parts[0]), names: names, tables: tables) else {
             print(line + "\t-")
             continue
         }
@@ -514,7 +514,7 @@ case "unicode-set":
     let names = data.converterNames, tables = data.converterTables
     while let line = readLine() {
         let parts = line.split(separator: "\t")
-        guard let converter = ICUConverter(named: String(parts[0]), names: names, tables: tables) else {
+        guard let converter = Converter(named: String(parts[0]), names: names, tables: tables) else {
             print(line + "\t-")
             continue
         }
@@ -531,7 +531,7 @@ case "converter-names":
     func list(_ items: [String]) -> String { items.joined(separator: ",") }
     while let name = readLine() {
         if name.hasPrefix("*open ") {
-            let opened = ICUConverter(named: String(name.dropFirst(6)), names: names, tables: data.converterTables)
+            let opened = Converter(named: String(name.dropFirst(6)), names: names, tables: data.converterTables)
             print(name + "\t" + (opened?.name ?? "-") + (opened == nil ? "" : names.isAmbiguousToOpen(String(name.dropFirst(6))) ? "\tambiguous" : "\t"))
         } else if name == "*standards" {
             print(([name] + standards).joined(separator: "\t"))
@@ -567,12 +567,12 @@ case "localenames":
     // An item: "locale <identifier>", "language <code>", "script <code>", "region <code>", "variant <code>",
     // "key <key>", "keyvalue <key> <value>". Each line of the output: display locale, settings, item, the name ("NULL": none).
     let items = try! String(contentsOfFile: arguments[1], encoding: .utf8).split(separator: "\n").map(String.init)
-    var settings: [(String, ICUDisplayNameOptions)] = []
-    for (name, change) in [("std", { (_: inout ICUDisplayNameOptions) in }), ("dialect", { $0.dialectNames = true }), ("short", { $0.shortNames = true }),
+    var settings: [(String, DisplayNameOptions)] = []
+    for (name, change) in [("std", { (_: inout DisplayNameOptions) in }), ("dialect", { $0.dialectNames = true }), ("short", { $0.shortNames = true }),
                            ("dialect-short", { $0.dialectNames = true; $0.shortNames = true }), ("nosub", { $0.substitute = false }),
                            ("menu", { $0.capitalization = .uiListOrMenu }), ("alone", { $0.capitalization = .standalone }),
-                           ("sentence", { $0.capitalization = .beginningOfSentence })] as [(String, (inout ICUDisplayNameOptions) -> Void)] {
-        var options = ICUDisplayNameOptions()
+                           ("sentence", { $0.capitalization = .beginningOfSentence })] as [(String, (inout DisplayNameOptions) -> Void)] {
+        var options = DisplayNameOptions()
         change(&options)
         settings.append((name, options))
     }
@@ -621,7 +621,7 @@ case "plurals":
     let numbers = try! String(contentsOfFile: arguments[1], encoding: .utf8).split(separator: "\n").map(String.init)
     while let locale = readLine() {
         var out = ""
-        for type in [ICUPluralType.cardinal, .ordinal] {
+        for type in [PluralType.cardinal, .ordinal] {
             let rules = data.pluralRules.rules(type, inLocaleIdentifier: locale)
             for number in numbers {
                 out += "\(locale)\t\(type == .cardinal ? "cardinal" : "ordinal")\t\(number)\t\(rules.category(forDecimal: number)?.rawValue ?? "ERROR")\n"

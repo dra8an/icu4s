@@ -68,7 +68,7 @@ import ICU4STestSupport
     }
 
     @Test func aPatternWithAnError() {
-        #expect(ICUNumberOptions(pattern: "#,##0.0#0") == nil && full.numberFormat.formatter(pattern: "0.0.0", inLocaleIdentifier: "en") == nil)
+        #expect(NumberOptions(pattern: "#,##0.0#0") == nil && full.numberFormat.formatter(pattern: "0.0.0", inLocaleIdentifier: "en") == nil)
     }
 
     /// The largest double to an increment that does not divide it: every digit is right

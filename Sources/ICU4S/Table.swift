@@ -2,7 +2,7 @@
 // table, and the start of a lookup in a locale.
 //
 // This module names no data. The list and a table come in through a value such as
-// `ICUDisplayNames.regions` or `ICUDateNames.table`, which the C data header declares.
+// `RegionNames.regions` or `DateNames.table`, which the C data header declares.
 
 @_exported import CICU4SData
 

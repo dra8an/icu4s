@@ -22,7 +22,7 @@ tool Examples/DemoApp check; echo "exit code: $?"
 
 echo; echo "== 2. The code starts to use the Japanese calendar, and nobody runs the update =="
 copy_app StaleApp
-echo 'show(ICUDateNames.table.names(for: .japanese, in: .ja))' >> work/StaleApp/Sources/DemoApp/main.swift
+echo 'show(DateNames.table.names(for: .japanese, in: .ja))' >> work/StaleApp/Sources/DemoApp/main.swift
 echo "-- the normal build"
 build work/StaleApp
 echo "-- the check for CI"
@@ -36,7 +36,7 @@ echo; echo "== 3. An app that takes a calendar at run time =="
 copy_app RunTimeApp
 cat >> work/RunTimeApp/Sources/DemoApp/main.swift <<'SWIFT'
 for calendar in ["japanese", "hebrew"] {
-    if let names = ICUDateNames.table.names(forCalendarIdentifier: calendar, inLocaleIdentifier: "ja") {
+    if let names = DateNames.table.names(forCalendarIdentifier: calendar, inLocaleIdentifier: "ja") {
         show(names)
     } else {
         print("\(calendar): the data does not have this calendar")
@@ -74,7 +74,7 @@ echo "the debug build says: $(work/MixedApp/.build/debug/DemoApp 2>&1 | grep -o 
 
 echo; echo "== 7. An app that names a calendar of the product ICU4SCalendars =="
 copy_app HebrewApp
-echo 'show(ICUDateFormat.tables.formatter(date: .full, calendar: .hebrew, in: .de))' >> work/HebrewApp/Sources/DemoApp/main.swift
+echo 'show(DateFormat.tables.formatter(date: .full, calendar: .hebrew, in: .de))' >> work/HebrewApp/Sources/DemoApp/main.swift
 tool work/HebrewApp update | grep -E '^  [+~]|in total'
 echo "-- without the product: the function of the calendar is missing"
 build work/HebrewApp
@@ -87,9 +87,9 @@ echo "the app: $(stat -f%z work/HebrewApp/.build/release/DemoApp) bytes"
 echo; echo "== 8. An app that takes a time zone at run time =="
 copy_app ZoneApp
 cat >> work/ZoneApp/Sources/DemoApp/main.swift <<'SWIFT'
-let formatter = ICUDateFormat.tables.formatter(pattern: "HH:mm zzzz", calendar: .gregorian, inLocaleIdentifier: "ja")
+let formatter = DateFormat.tables.formatter(pattern: "HH:mm zzzz", calendar: .gregorian, inLocaleIdentifier: "ja")
 for identifier in ["Asia/Tokyo", "America/New_York"] {
-    if let zone = ICUTimeZones.table.zone(identifier: identifier) {
+    if let zone = TimeZones.table.zone(identifier: identifier) {
         print("\(identifier): \(formatter.format(secondsSince1970: moment, in: zone))")
     } else {
         print("\(identifier): the data does not have this time zone")
@@ -116,8 +116,8 @@ copy_app MoneyApp
 sed -i '' 's|dependencies: \[.product(name: "ICU4S", package: "icu4s"), "DemoAppICUData"\]|dependencies: [.product(name: "ICU4S", package: "icu4s"), .product(name: "ICU4SNumbers", package: "icu4s"), "DemoAppICUData"]|' work/MoneyApp/Package.swift
 sed -i '' 's|^import ICU4S$|import ICU4S\nimport ICU4SNumbers|' work/MoneyApp/Sources/DemoApp/main.swift
 cat >> work/MoneyApp/Sources/DemoApp/main.swift <<'SWIFT'
-print("de money: " + ICUCurrencyFormat.tables.formatter(currency: .eur, in: .de).format(1234.5))
-print("de number: " + ICUNumberFormat.tables.formatter(in: .de).format(1234.5))
+print("de money: " + CurrencyFormat.tables.formatter(currency: .eur, in: .de).format(1234.5))
+print("de number: " + NumberFormat.tables.formatter(in: .de).format(1234.5))
 SWIFT
 echo "-- the code names the currency .eur"
 tool work/MoneyApp update | grep -E '^  [+~]|^data: (currencies|numbers|plurals)|in total' | cut -c1-200
@@ -125,7 +125,7 @@ build work/MoneyApp
 work/MoneyApp/.build/release/DemoApp | tail -2
 echo "the app: $(stat -f%z work/MoneyApp/.build/release/DemoApp) bytes"
 echo "-- the code takes a currency at run time, with no list of currencies"
-echo 'print("money: " + ICUCurrencyFormat.tables.formatter(currencyCode: CommandLine.arguments.last, in: .de).format(5))' >> work/MoneyApp/Sources/DemoApp/main.swift
+echo 'print("money: " + CurrencyFormat.tables.formatter(currencyCode: CommandLine.arguments.last, in: .de).format(5))' >> work/MoneyApp/Sources/DemoApp/main.swift
 tool work/MoneyApp update; echo "exit code: $?"
 echo "-- with a list in the configuration: USD and JPY"
 echo '{"locales": ["sv", "es-MX"], "keys": {"currency": ["USD", "JPY"]}}' > work/MoneyApp/icu-data.json
@@ -140,10 +140,10 @@ copy_app UnitApp
 sed -i '' 's|dependencies: \[.product(name: "ICU4S", package: "icu4s"), "DemoAppICUData"\]|dependencies: [.product(name: "ICU4S", package: "icu4s"), .product(name: "ICU4SNumbers", package: "icu4s"), .product(name: "ICU4SUnits", package: "icu4s"), "DemoAppICUData"]|' work/UnitApp/Package.swift
 sed -i '' 's|^import ICU4S$|import ICU4S\nimport ICU4SNumbers\nimport ICU4SUnits|' work/UnitApp/Sources/DemoApp/main.swift
 cat >> work/UnitApp/Sources/DemoApp/main.swift <<'SWIFT'
-var long = ICUNumberOptions()
+var long = NumberOptions()
 long.currencyWidth = .fullName
-print("de unit: " + ICUUnitFormat.tables.formatter(unit: .kilometerPerHour, in: .de).format(120) + ", "
-      + ICUUnitFormat.tables.formatter(unit: .meter, long, in: .de).format(1.5))
+print("de unit: " + UnitFormat.tables.formatter(unit: .kilometerPerHour, in: .de).format(120) + ", "
+      + UnitFormat.tables.formatter(unit: .meter, long, in: .de).format(1.5))
 SWIFT
 echo "-- the code names the units .kilometerPerHour and .meter"
 tool work/UnitApp update | grep -E '^  [+~]|^data: (units|numbers|plurals)|in total' | cut -c1-200
@@ -151,7 +151,7 @@ build work/UnitApp
 work/UnitApp/.build/release/DemoApp | tail -1
 echo "the app: $(stat -f%z work/UnitApp/.build/release/DemoApp) bytes"
 echo "-- the code takes a unit at run time, with no list of units"
-echo 'print("unit: " + ICUUnitFormat.tables.formatter(unitIdentifier: CommandLine.arguments.last, in: .de).format(5))' >> work/UnitApp/Sources/DemoApp/main.swift
+echo 'print("unit: " + UnitFormat.tables.formatter(unitIdentifier: CommandLine.arguments.last, in: .de).format(5))' >> work/UnitApp/Sources/DemoApp/main.swift
 tool work/UnitApp update; echo "exit code: $?"
 echo "-- with a list in the configuration: liter and celsius"
 echo '{"locales": ["sv", "es-MX"], "keys": {"unit": ["liter", "celsius"]}}' > work/UnitApp/icu-data.json
@@ -166,7 +166,7 @@ copy_app NamesApp
 sed -i '' 's|dependencies: \[.product(name: "ICU4S", package: "icu4s"), "DemoAppICUData"\]|dependencies: [.product(name: "ICU4S", package: "icu4s"), .product(name: "ICU4SDisplayNames", package: "icu4s"), "DemoAppICUData"]|' work/NamesApp/Package.swift
 sed -i '' 's|^import ICU4S$|import ICU4S\nimport ICU4SDisplayNames|' work/NamesApp/Sources/DemoApp/main.swift
 cat >> work/NamesApp/Sources/DemoApp/main.swift <<'SWIFT'
-print("de languages: " + ["en", "fr", "ja"].map { ICULanguageNames.table.names(in: .de)[$0] ?? "?" }.joined(separator: ", "))
+print("de languages: " + ["en", "fr", "ja"].map { LanguageNames.table.names(in: .de)[$0] ?? "?" }.joined(separator: ", "))
 SWIFT
 echo "-- the code shows only the names of languages"
 tool work/NamesApp update | grep -E '^  [+~]|^data: names|in total' | cut -c1-200
@@ -176,7 +176,7 @@ echo "the app: $(stat -f%z work/NamesApp/.build/release/DemoApp) bytes"
 echo "-- the code shows the name of a whole locale: 4 kinds of names"
 sed -i '' 's|.product(name: "ICU4SDisplayNames", package: "icu4s"), |.product(name: "ICU4SDisplayNames", package: "icu4s"), .product(name: "ICU4SLocaleNames", package: "icu4s"), |' work/NamesApp/Package.swift
 sed -i '' 's|^import ICU4SDisplayNames$|import ICU4SDisplayNames\nimport ICU4SLocaleNames|' work/NamesApp/Sources/DemoApp/main.swift
-echo 'print("de locale: " + (ICULocaleDisplayNames.tables.names(in: .de).localeDisplayName("zh-Hant-TW") ?? "?"))' >> work/NamesApp/Sources/DemoApp/main.swift
+echo 'print("de locale: " + (LocaleDisplayNames.tables.names(in: .de).localeDisplayName("zh-Hant-TW") ?? "?"))' >> work/NamesApp/Sources/DemoApp/main.swift
 tool work/NamesApp update | grep -E '^  [+~]|^data: names|in total' | cut -c1-200
 build work/NamesApp
 work/NamesApp/.build/release/DemoApp | tail -1

@@ -4,7 +4,7 @@
 
 import ICU4S
 
-extension ICUNumberOptions {
+extension NumberOptions {
     /// The settings that a number skeleton gives. nil for a skeleton with an error, and for a setting that
     /// this version does not have (units of measure).
     public init?(skeleton: String) {
@@ -35,19 +35,19 @@ extension ICUNumberOptions {
         return counts.allSatisfy { $0 <= limit }
     }
 
-    private static let signs: [String: ICUSignDisplay] = [
+    private static let signs: [String: SignDisplay] = [
         "sign-auto": .auto, "sign-always": .always, "sign-never": .never, "sign-accounting": .accounting,
         "sign-accounting-always": .accountingAlways, "sign-except-zero": .exceptZero, "sign-accounting-except-zero": .accountingExceptZero,
         "sign-negative": .negative, "sign-accounting-negative": .accountingNegative,
         "+!": .always, "+_": .never, "()": .accounting, "()!": .accountingAlways, "+?": .exceptZero, "()?": .accountingExceptZero,
         "+-": .negative, "()-": .accountingNegative,
     ]
-    private static let roundingModes: [String: ICURoundingMode] = [
+    private static let roundingModes: [String: RoundingMode] = [
         "rounding-mode-ceiling": .ceiling, "rounding-mode-floor": .floor, "rounding-mode-down": .down, "rounding-mode-up": .up,
         "rounding-mode-half-even": .halfEven, "rounding-mode-half-odd": .halfOdd, "rounding-mode-half-ceiling": .halfCeiling,
         "rounding-mode-half-floor": .halfFloor, "rounding-mode-half-down": .halfDown, "rounding-mode-half-up": .halfUp,
     ]
-    private static let groupings: [String: ICUNumberGrouping] = [
+    private static let groupings: [String: NumberGrouping] = [
         "group-off": .off, "group-min2": .min2, "group-auto": .auto, "group-on-aligned": .onAligned, "group-thousands": .thousands,
         ",_": .off, ",?": .min2, ",!": .onAligned, ",=": .thousands,
     ]
@@ -68,9 +68,9 @@ extension ICUNumberOptions {
 
     /// Applies one token. Returns the kind of setting that it is, or nil for an error.
     private mutating func apply(_ stem: String, _ stemOptions: [String]) -> String? {
-        if let sign = ICUNumberOptions.signs[stem], stemOptions.isEmpty { self.sign = sign; return "sign" }
-        if let mode = ICUNumberOptions.roundingModes[stem], stemOptions.isEmpty { roundingMode = mode; return "rounding mode" }
-        if let grouping = ICUNumberOptions.groupings[stem], stemOptions.isEmpty { self.grouping = grouping; return "grouping" }
+        if let sign = NumberOptions.signs[stem], stemOptions.isEmpty { self.sign = sign; return "sign" }
+        if let mode = NumberOptions.roundingModes[stem], stemOptions.isEmpty { roundingMode = mode; return "rounding mode" }
+        if let grouping = NumberOptions.groupings[stem], stemOptions.isEmpty { self.grouping = grouping; return "grouping" }
         switch stem {
         case "notation-simple":
             guard stemOptions.isEmpty else { return nil }
@@ -81,11 +81,11 @@ extension ICUNumberOptions {
             notation = .compact(long: stem == "compact-long" || stem == "KK")
             return "notation"
         case "scientific", "engineering":
-            var minExponentDigits = 1, exponentSign = ICUSignDisplay.auto
+            var minExponentDigits = 1, exponentSign = SignDisplay.auto
             for option in stemOptions {
                 if option.first == "*" || option.first == "+", option.dropFirst().allSatisfy({ $0 == "e" }), option.count > 1 {
                     minExponentDigits = option.count - 1
-                } else if let sign = ICUNumberOptions.signs[option], option.hasPrefix("sign-") {
+                } else if let sign = NumberOptions.signs[option], option.hasPrefix("sign-") {
                     exponentSign = sign
                 } else {
                     return nil
@@ -182,11 +182,11 @@ extension ICUNumberOptions {
             if text.first == "*" || text.first == "+" {
                 text = text.dropFirst()
             } else {
-                let (hashes, rest) = ICUNumberOptions.run("#", text)
+                let (hashes, rest) = NumberOptions.run("#", text)
                 maximum = hashes
                 text = rest
             }
-            let (zeros, rest) = ICUNumberOptions.run("0", text)
+            let (zeros, rest) = NumberOptions.run("0", text)
             guard rest.isEmpty else { return nil }
             minIntegerDigits = zeros
             maxIntegerDigits = maximum.map { $0 + zeros }
@@ -214,13 +214,13 @@ extension ICUNumberOptions {
         let text = Substring(stem)
         if stem.first == "." {
             // ".00", ".0#", ".00*", ".": the digits after the decimal point.
-            guard let (min, max, rest) = ICUNumberOptions.minMax(text.dropFirst(), required: "0"), rest.isEmpty else { return nil }
+            guard let (min, max, rest) = NumberOptions.minMax(text.dropFirst(), required: "0"), rest.isEmpty else { return nil }
             precision = max == nil && min == 0 ? .unlimited : .fraction(min: min, max: max)
             return precisionOptions(stemOptions, fraction: true)
         }
         if stem.first == "@" {
             // "@@@", "@@#", "@@*": the significant digits.
-            guard let (min, max, rest) = ICUNumberOptions.minMax(text, required: "@"), rest.isEmpty else { return nil }
+            guard let (min, max, rest) = NumberOptions.minMax(text, required: "@"), rest.isEmpty else { return nil }
             precision = .significant(min: min, max: max)
             return precisionOptions(stemOptions, fraction: false)
         }
@@ -232,7 +232,7 @@ extension ICUNumberOptions {
         if stem.first == "E" {
             // "E0", "EE00", "E+!0", "E+?0": scientific notation in short.
             var rest = text.dropFirst()
-            var engineering = false, exponentSign = ICUSignDisplay.auto
+            var engineering = false, exponentSign = SignDisplay.auto
             if rest.first == "E" { engineering = true; rest = rest.dropFirst() }
             if rest.first == "+" {
                 rest = rest.dropFirst()
@@ -252,7 +252,7 @@ extension ICUNumberOptions {
         var options = given
         if fraction, let option = options.first, option.first == "@", case .fraction(let minFraction, let maxFraction) = precision {
             options.removeFirst()
-            guard let (minSig, maxSig, rest) = ICUNumberOptions.minMax(Substring(option), required: "@") else { return nil }
+            guard let (minSig, maxSig, rest) = NumberOptions.minMax(Substring(option), required: "@") else { return nil }
             if !rest.isEmpty {
                 // "@@#r", "@@#s": both limits, and which of them wins.
                 guard maxSig != nil, rest == "r" || rest == "s" else { return nil }

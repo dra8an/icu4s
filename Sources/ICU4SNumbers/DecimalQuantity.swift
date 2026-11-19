@@ -4,7 +4,7 @@
 // and not 0.1, which the binary value of 0.15 (0.1499999...) would give.
 
 /// How to round. The names are those of ICU4C.
-public enum ICURoundingMode: Sendable {
+public enum RoundingMode: Sendable {
     /// To the next number toward positive infinity.
     case ceiling
     /// To the next number toward negative infinity.
@@ -157,7 +157,7 @@ package struct DecimalQuantity: Sendable {
     private enum Section { case lower, midpoint, upper }
 
     /// True to round toward zero (getRoundingDirection of ICU4C).
-    private static func roundsDown(_ mode: ICURoundingMode, isEven: Bool, isNegative: Bool, _ section: Section) -> Bool {
+    private static func roundsDown(_ mode: RoundingMode, isEven: Bool, isNegative: Bool, _ section: Section) -> Bool {
         switch mode {
         case .up: return false
         case .down: return true
@@ -173,7 +173,7 @@ package struct DecimalQuantity: Sendable {
     }
 
     /// Rounds to a power of 10: -2 keeps 2 digits after the decimal point. `nickel`: to 5 of that power (0.05).
-    mutating func round(toMagnitude magnitude: Int, _ mode: ICURoundingMode, nickel: Bool = false) {
+    mutating func round(toMagnitude magnitude: Int, _ mode: RoundingMode, nickel: Bool = false) {
         // The digits below this position are rounded away.
         guard magnitude > Int.min / 2 else { return }
         let position = magnitude - scale
@@ -231,7 +231,7 @@ package struct DecimalQuantity: Sendable {
     }
 
     /// Rounds to a multiple of an increment: 5 at the magnitude -2 is 0.05.
-    mutating func round(toIncrement increment: UInt64, magnitude: Int, _ mode: ICURoundingMode) {
+    mutating func round(toIncrement increment: UInt64, magnitude: Int, _ mode: RoundingMode) {
         guard !digits.isEmpty, increment > 0 else { return }
         // The value divided by the increment, down to 2 digits after the decimal point; a rest that is not zero is one
         // more digit, so the rounding is exact.

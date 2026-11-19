@@ -48,7 +48,7 @@ import ICU4STestSupport
 @Suite struct ICU4CInternationalCalendarTests {
     static let cases = golden("incaltst-cases.tsv").map { $0.split(separator: "\t").map(String.init) }
 
-    func fields(_ calendar: String, day: Int) throws -> ICUDateFields {
+    func fields(_ calendar: String, day: Int) throws -> DateFields {
         let identifier = try #require(allCalendars.first { String(cString: $0.identifier) == calendar }, "\(calendar)")
         return try #require(identifier.fields(secondsSince1970: Double(day * 86_400 + 43_200), offset: 0))
     }
@@ -181,7 +181,7 @@ import ICU4STestSupport
         #expect(done == 18)
     }
 
-    func calendar(_ name: String) throws -> ICUCalendarIdentifier {
+    func calendar(_ name: String) throws -> CalendarIdentifier {
         try #require(allCalendars.first { String(cString: $0.identifier) == name }, "\(name)")
     }
 
@@ -284,7 +284,7 @@ import ICU4STestSupport
 
 /// ICU4C's calendar regression tests (calregts.cpp) that read fields; the others set fields, add or roll.
 @Suite struct ICU4CCalendarRegressionTests {
-    func gregorian(_ seconds: Double) throws -> ICUDateFields {
+    func gregorian(_ seconds: Double) throws -> DateFields {
         let calendar = try #require(allCalendars.first { String(cString: $0.identifier) == "gregorian" })
         return try #require(calendar.fields(secondsSince1970: seconds, offset: 0))
     }

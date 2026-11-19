@@ -15,7 +15,7 @@ import ICU4STestSupport
         var wrong: [String] = []
         for fields in ICU4CCallbackTests.cases {
             let (function, kind, codepage) = (fields[0], fields[1], fields[2])
-            guard var converter = ICUConverter(named: codepage, names: LoadedData.full.converterNames, tables: LoadedData.full.converterTables) else {
+            guard var converter = Converter(named: codepage, names: LoadedData.full.converterNames, tables: LoadedData.full.converterTables) else {
                 wrong.append("\(function) \(codepage): no converter")
                 continue
             }
@@ -26,7 +26,7 @@ import ICU4STestSupport
             let expectedError = conversionErrorNames.first { $0.value == fields[8] }?.key
             for step in [0, 1] {
                 var problems: [String] = []
-                var error: ICUConversionError?
+                var error: ConversionError?
                 if kind == "fromUnicode" {
                     let source = ICU4CConverterCTests.hex(fields[5], width: 4).map(UInt16.init)
                     var conversion = converter.fromUnicode(), out = BytesOutput(), start = 0
@@ -54,7 +54,7 @@ import ICU4STestSupport
                     if step == 0, let offsets, out.offsets != Array(offsets.prefix(out.offsets.count)) { problems.append("offsets \(out.offsets)") }
                 }
                 // The helpers allow the errors of the stop callback.
-                let allowed: [ICUConversionError] = kind == "fromUnicode" ? [.invalidCharacter, .illegalCharacter] : [.invalidCharacter, .illegalCharacter, .truncatedCharacter]
+                let allowed: [ConversionError] = kind == "fromUnicode" ? [.invalidCharacter, .illegalCharacter] : [.invalidCharacter, .illegalCharacter, .truncatedCharacter]
                 if let error, error != expectedError, !(fields[3] == "." && allowed.contains(error)) { problems.append("error \(error)") }
                 if !problems.isEmpty { wrong.append("\(function) \(kind) \(codepage) \(fields[3]) step \(step): \(problems.joined(separator: ", "))") }
             }

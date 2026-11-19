@@ -16,7 +16,7 @@ struct HZToUnicode: ToUnicodeMachine {
         (pending, afterTilde, inDBCS, emptySegment, lead) = ([], false, false, false, nil)
     }
 
-    mutating func toUnicode(_ source: [UInt8], _ position: inout Int, flush: Bool, _ out: inout UnicodeOutput) -> ICUConversionError? {
+    mutating func toUnicode(_ source: [UInt8], _ position: inout Int, flush: Bool, _ out: inout UnicodeOutput) -> ConversionError? {
         let start = position
         var at = position
         // ICU4C's offsets are relative to the call, so a character that began in an earlier call has none.
@@ -118,7 +118,7 @@ struct HZFromUnicode: FromUnicodeMachine {
         return true
     }
 
-    mutating func fromUnicode(_ source: [UInt16], _ position: inout Int, flush: Bool, _ out: inout BytesOutput) -> ICUConversionError? {
+    mutating func fromUnicode(_ source: [UInt16], _ position: inout Int, flush: Bool, _ out: inout BytesOutput) -> ConversionError? {
         var at = position
         defer { position = at }
         var c: UInt32

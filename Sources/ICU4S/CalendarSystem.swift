@@ -9,7 +9,7 @@
 // calendar before 1582): Gregorian, ISO 8601, Buddhist, ROC, Japanese. The functions of the
 // other calendars are in the product ICU4SCalendars, which an app adds when it names one of them.
 
-extension ICUDateFields {
+extension DateFields {
     /// The fields as the function of a calendar gives them.
     init(_ c: icu4s_date_fields) {
         self.init(era: Int(c.era), year: Int(c.year), extendedYear: Int(c.extendedYear), month: Int(c.month), day: Int(c.day),
@@ -30,12 +30,12 @@ extension ICUDateFields {
     }
 }
 
-extension ICUCalendarIdentifier {
+extension CalendarIdentifier {
     /// The fields of a point in time in this calendar. nil when this version has no code for the calendar.
-    func fields(secondsSince1970: Double, offset: Int) -> ICUDateFields? {
+    func fields(secondsSince1970: Double, offset: Int) -> DateFields? {
         var c = icu4s_date_fields()
         fields(secondsSince1970, Int32(offset), &c)
-        return c.era < 0 ? nil : ICUDateFields(c)
+        return c.era < 0 ? nil : DateFields(c)
     }
 }
 
@@ -46,7 +46,7 @@ enum CalendarSystem {
         (232, 1868, 10, 23), (233, 1912, 7, 30), (234, 1926, 12, 25), (235, 1989, 1, 8), (236, 2019, 5, 1),
     ]
 
-    static func gregorian(_ seconds: Double, _ offset: Int) -> ICUDateFields {
+    static func gregorian(_ seconds: Double, _ offset: Int) -> DateFields {
         GregorianCalendar.fields(secondsSince1970: seconds, offset: offset)
     }
 }

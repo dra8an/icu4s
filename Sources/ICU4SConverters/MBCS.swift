@@ -506,7 +506,7 @@ struct MBCSToUnicode: ToUnicodeMachine {
         return action != MBCS.illegal
     }
 
-    mutating func toUnicode(_ source: [UInt8], _ position: inout Int, flush: Bool, _ out: inout UnicodeOutput) -> ICUConversionError? {
+    mutating func toUnicode(_ source: [UInt8], _ position: inout Int, flush: Bool, _ out: inout UnicodeOutput) -> ConversionError? {
         let first = position
         var input = replay + source[position...]
         var base = replay.count
@@ -566,7 +566,7 @@ struct MBCSToUnicode: ToUnicodeMachine {
         var bytes = pending
         pending = []
         var charStart = bytes.isEmpty ? index : -1
-        var error: ICUConversionError?
+        var error: ConversionError?
         loop: while index < input.count {
             let byte = input[index]
             index += 1
@@ -805,7 +805,7 @@ struct MBCSFromUnicode: FromUnicodeMachine {
         return true
     }
 
-    mutating func fromUnicode(_ source: [UInt16], _ position: inout Int, flush: Bool, _ out: inout BytesOutput) -> ICUConversionError? {
+    mutating func fromUnicode(_ source: [UInt16], _ position: inout Int, flush: Bool, _ out: inout BytesOutput) -> ConversionError? {
         let first = position
         var input = replay + source[position...]
         var base = replay.count
@@ -855,7 +855,7 @@ struct MBCSFromUnicode: FromUnicodeMachine {
         pending = 0
         var sourceIndex = c == 0 ? index : -1
         var prevSourceIndex = -1
-        var error: ICUConversionError?
+        var error: ConversionError?
         var resumed = c != 0
         loop: while resumed || index < input.count {
             var cp: UInt32

@@ -156,7 +156,7 @@ struct ISO2022ToUnicode: ToUnicodeMachine {
 
     /// changeState_2022: reads an escape sequence from `at`; the bytes go to `pending`. nil: done or not complete
     /// yet (then `key` is not 0). `extra`: bytes of earlier input to read again after an illegal sequence.
-    mutating func changeState(_ input: [UInt8], _ at: inout Int, _ extra: inout [UInt8]) -> ICUConversionError? {
+    mutating func changeState(_ input: [UInt8], _ at: inout Int, _ extra: inout [UInt8]) -> ConversionError? {
         let initialLength = pending.count
         var value = 0, offset = 0
         loop: while at < input.count {
@@ -174,7 +174,7 @@ struct ISO2022ToUnicode: ToUnicodeMachine {
             }
         }
         if value == 0 { return nil }
-        var error: ICUConversionError?
+        var error: ConversionError?
         if value == -1 {
             error = .illegalEscapeSequence
         } else {
@@ -236,14 +236,14 @@ struct ISO2022ToUnicode: ToUnicodeMachine {
         return error
     }
 
-    mutating func toUnicode(_ source: [UInt8], _ position: inout Int, flush: Bool, _ out: inout UnicodeOutput) -> ICUConversionError? {
+    mutating func toUnicode(_ source: [UInt8], _ position: inout Int, flush: Bool, _ out: inout UnicodeOutput) -> ConversionError? {
         let first = position
         let input = replay + source[position...]
         let base = replay.count
         replay = []
         var at = 0, extra: [UInt8] = []
         let unitsBefore = out.units.count
-        let error: ICUConversionError?
+        let error: ConversionError?
         switch setup.kind {
         case .jp: error = toUnicodeJP(input, &at, &extra, &out)
         case .cn: error = toUnicodeCN(input, &at, &extra, &out)
@@ -265,7 +265,7 @@ struct ISO2022ToUnicode: ToUnicodeMachine {
     }
 
     /// toUnicodeCallback: the error of a character, with its bytes.
-    mutating func characterError(_ char: UInt32, _ unit: UInt32) -> ICUConversionError {
+    mutating func characterError(_ char: UInt32, _ unit: UInt32) -> ConversionError {
         pending = char > 0xff ? [UInt8((char >> 8) & 0xff), UInt8(char & 0xff)] : [UInt8(char)]
         return unit == 0xfffe ? .invalidCharacter : .illegalCharacter
     }
@@ -282,7 +282,7 @@ struct ISO2022ToUnicode: ToUnicodeMachine {
 
     /// The escape sequence at `at` (or one that goes on), with the check of an empty segment. ISO-2022-JP starts a
     /// segment with an escape sequence; ISO-2022-CN only with SO.
-    mutating func escape(_ input: [UInt8], _ at: inout Int, _ extra: inout [UInt8], emptyCheck: Bool) -> ICUConversionError? {
+    mutating func escape(_ input: [UInt8], _ at: inout Int, _ extra: inout [UInt8], emptyCheck: Bool) -> ConversionError? {
         let before = pending
         let atBefore = at
         var error = changeState(input, &at, &extra)
@@ -298,7 +298,7 @@ struct ISO2022ToUnicode: ToUnicodeMachine {
         return nil
     }
 
-    mutating func toUnicodeJP(_ input: [UInt8], _ at: inout Int, _ extra: inout [UInt8], _ out: inout UnicodeOutput) -> ICUConversionError? {
+    mutating func toUnicodeJP(_ input: [UInt8], _ at: inout Int, _ extra: inout [UInt8], _ out: inout UnicodeOutput) -> ConversionError? {
         var resumedLead: UInt32?
         if key != 0 {
             if let error = escape(input, &at, &extra, emptyCheck: setup.version == 0) { return error }
@@ -408,7 +408,7 @@ struct ISO2022ToUnicode: ToUnicodeMachine {
         }
     }
 
-    mutating func toUnicodeKR(_ input: [UInt8], _ at: inout Int, _ extra: inout [UInt8], _ out: inout UnicodeOutput) -> ICUConversionError? {
+    mutating func toUnicodeKR(_ input: [UInt8], _ at: inout Int, _ extra: inout [UInt8], _ out: inout UnicodeOutput) -> ConversionError? {
         let table = setup.korean!
         var resumedLead: UInt32?
         if key != 0 {
@@ -477,7 +477,7 @@ struct ISO2022ToUnicode: ToUnicodeMachine {
     }
 
     /// ISO-2022-KR version 1: the bytes between the escape sequences go to the converter of the bytes.
-    mutating func toUnicodeKRIBM(_ input: [UInt8], _ at: inout Int, _ extra: inout [UInt8], flush: Bool, _ out: inout UnicodeOutput) -> ICUConversionError? {
+    mutating func toUnicodeKRIBM(_ input: [UInt8], _ at: inout Int, _ extra: inout [UInt8], flush: Bool, _ out: inout UnicodeOutput) -> ConversionError? {
         if key != 0, let error = changeState(input, &at, &extra) { return error }
         if key != 0 { return nil }
         while at < input.count {
@@ -495,7 +495,7 @@ struct ISO2022ToUnicode: ToUnicodeMachine {
         return nil
     }
 
-    mutating func toUnicodeCN(_ input: [UInt8], _ at: inout Int, _ extra: inout [UInt8], _ out: inout UnicodeOutput) -> ICUConversionError? {
+    mutating func toUnicodeCN(_ input: [UInt8], _ at: inout Int, _ extra: inout [UInt8], _ out: inout UnicodeOutput) -> ConversionError? {
         var resumedLead: UInt32?
         if key != 0 {
             if let error = escape(input, &at, &extra, emptyCheck: true) { return error }
@@ -657,7 +657,7 @@ struct ISO2022FromUnicode: FromUnicodeMachine {
         return index >= 0 ? first + index : -1
     }
 
-    mutating func fromUnicode(_ source: [UInt16], _ position: inout Int, flush: Bool, _ out: inout BytesOutput) -> ICUConversionError? {
+    mutating func fromUnicode(_ source: [UInt16], _ position: inout Int, flush: Bool, _ out: inout BytesOutput) -> ConversionError? {
         if headerPending {
             headerPending = false
             for byte: UInt8 in [0x1B, 0x24, 0x29, 0x43] { out.append(byte, -1) }
@@ -740,7 +740,7 @@ struct ISO2022FromUnicode: FromUnicodeMachine {
     }
 
     /// One code point of ISO-2022-JP: nil, or the error (U_ILLEGAL for SO, SI and ESC, U_INVALID with no mapping).
-    mutating func characterJP(_ c: UInt32, _ first: Int, _ at: Int, _ out: inout BytesOutput) -> ICUConversionError? {
+    mutating func characterJP(_ c: UInt32, _ first: Int, _ at: Int, _ out: inout BytesOutput) -> ConversionError? {
         func place(_ back: Int) -> Int { at - back >= first ? at - back : -1 }
         if CS.isControl(c) { return .illegalCharacter }
         let version = setup.version
@@ -867,7 +867,7 @@ struct ISO2022FromUnicode: FromUnicodeMachine {
     }
 
     /// One code unit of ISO-2022-KR version 0.
-    mutating func characterKR(_ c: UInt32, _ source: [UInt16], _ at: inout Int, _ first: Int, _ out: inout BytesOutput) -> ICUConversionError? {
+    mutating func characterKR(_ c: UInt32, _ source: [UInt16], _ at: inout Int, _ first: Int, _ out: inout BytesOutput) -> ConversionError? {
         let place = at - 1 >= first ? at - 1 : -1
         if CS.isControl(c) {
             ownPending = c
@@ -890,7 +890,7 @@ struct ISO2022FromUnicode: FromUnicodeMachine {
             return nil
         }
         var code = c
-        var error: ICUConversionError?
+        var error: ConversionError?
         if c & 0xF800 == 0xD800 {
             if c & 0x400 == 0 {
                 if at < source.count {
@@ -913,7 +913,7 @@ struct ISO2022FromUnicode: FromUnicodeMachine {
     }
 
     /// One code point of ISO-2022-CN.
-    mutating func characterCN(_ c: UInt32, _ first: Int, _ at: Int, _ out: inout BytesOutput) -> ICUConversionError? {
+    mutating func characterCN(_ c: UInt32, _ first: Int, _ at: Int, _ out: inout BytesOutput) -> ConversionError? {
         func place(_ back: Int) -> Int { at - back >= first ? at - back : -1 }
         var bytes: [UInt8] = []
         if c <= 0x7f {

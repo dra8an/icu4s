@@ -1,16 +1,16 @@
 // The names of months, days, quarters and eras, and am/pm: the kind "dates/names".
 // A key is a calendar, a set and an item (see tools/tables.py).
 
-extension ICUDateNames: @unchecked @retroactive Sendable {}
-extension ICUCalendarIdentifier: @unchecked @retroactive Sendable {}
+extension DateNames: @unchecked @retroactive Sendable {}
+extension CalendarIdentifier: @unchecked @retroactive Sendable {}
 
-public enum ICUNameWidth: Int, Sendable, CaseIterable {
+public enum NameWidth: Int, Sendable, CaseIterable {
     case wide = 0, abbreviated, narrow
     /// Only the names of days have this width.
     case short
 }
 
-public enum ICUNameContext: Int, Sendable, CaseIterable {
+public enum NameContext: Int, Sendable, CaseIterable {
     /// A name inside a date, for example "5. Januar".
     case format = 0
     /// A name on its own, for example the title of a calendar page.
@@ -50,31 +50,31 @@ public struct CalendarNames: Sendable {
     }
 
     /// The names of the months, in the order of the calendar. The Hebrew calendar has 14: the last is the month 7 of a leap year.
-    public func months(_ width: ICUNameWidth = .wide, context: ICUNameContext = .format) -> [String] {
+    public func months(_ width: NameWidth = .wide, context: NameContext = .format) -> [String] {
         names(type: 0, context, width).map(\.name)
     }
 
     /// The names of the days of the week. The first is Sunday.
-    public func weekdays(_ width: ICUNameWidth = .wide, context: ICUNameContext = .format) -> [String] {
+    public func weekdays(_ width: NameWidth = .wide, context: NameContext = .format) -> [String] {
         names(type: 1, context, width).map(\.name)
     }
 
-    public func quarters(_ width: ICUNameWidth = .wide, context: ICUNameContext = .format) -> [String] {
+    public func quarters(_ width: NameWidth = .wide, context: NameContext = .format) -> [String] {
         names(type: 2, context, width).map(\.name)
     }
 
     /// The names of the eras, each with the number of its era. The numbers of a calendar can have gaps.
-    public func eras(_ width: ICUNameWidth = .abbreviated) -> [(era: Int, name: String)] {
+    public func eras(_ width: NameWidth = .abbreviated) -> [(era: Int, name: String)] {
         names(type: 3, .format, width).map { (era: $0.item, name: $0.name) }
     }
 
     /// The names for "am" and "pm".
-    public func dayPeriods(_ width: ICUNameWidth = .abbreviated, context: ICUNameContext = .format) -> [String] {
+    public func dayPeriods(_ width: NameWidth = .abbreviated, context: NameContext = .format) -> [String] {
         names(type: 4, context, width).map(\.name)
     }
 
     /// Every name of one set, with the number of its item.
-    public func names(type: Int, _ context: ICUNameContext, _ width: ICUNameWidth) -> [(item: Int, name: String)] {
+    public func names(type: Int, _ context: NameContext, _ width: NameWidth) -> [(item: Int, name: String)] {
         let group = calendarCode << 8 | type << 3 | context.rawValue << 2 | width.rawValue
         return items(group).compactMap { item in name(group, item).map { (item, $0) } }
     }
@@ -114,23 +114,23 @@ public struct CalendarNames: Sendable {
     }
 
     /// One name by its type (0 months, 1 days, 2 quarters, 3 eras, 4 day periods), for the formatter.
-    func name(type: Int, _ context: ICUNameContext, _ width: ICUNameWidth, item: Int) -> String? {
+    func name(type: Int, _ context: NameContext, _ width: NameWidth, item: Int) -> String? {
         name(calendarCode << 8 | type << 3 | context.rawValue << 2 | width.rawValue, item)
     }
 }
 
-extension ICUDateNames {
+extension DateNames {
     // The 4 public functions below all call `resolve`, which is internal. So the object files
     // of an app show which of them the app uses. The manifest tool reads that: a function that
     // takes an identifier at run time needs a list of the locales or calendars to ship.
 
     /// The names of a calendar and a locale that the code names, for example `.gregorian` and `.de`.
-    public func names(for calendar: ICUCalendarIdentifier, in locale: ICULocale) -> CalendarNames {
+    public func names(for calendar: CalendarIdentifier, in locale: ICULocale) -> CalendarNames {
         named(calendar, String(cString: locale.identifier))
     }
 
     /// The names of a calendar that the code names, in a locale that is known only at run time.
-    public func names(for calendar: ICUCalendarIdentifier, inLocaleIdentifier identifier: String) -> CalendarNames {
+    public func names(for calendar: CalendarIdentifier, inLocaleIdentifier identifier: String) -> CalendarNames {
         named(calendar, identifier)
     }
 
@@ -144,7 +144,7 @@ extension ICUDateNames {
         resolve(calendar, identifier)
     }
 
-    func named(_ calendar: ICUCalendarIdentifier, _ locale: String) -> CalendarNames {
+    func named(_ calendar: CalendarIdentifier, _ locale: String) -> CalendarNames {
         let name = String(cString: calendar.identifier)
         guard let names = resolve(name, locale) else {
             // The app linked the anchor of the calendar, so its data target says that it has the calendar.

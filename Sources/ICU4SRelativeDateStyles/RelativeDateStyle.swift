@@ -9,33 +9,33 @@
 import CICU4SData
 import ICU4S
 
-extension ICURelativeDateStyleFormat {
+extension RelativeDateStyleFormat {
     // The C value has the 5 tables; the date format reads 4 of them.
-    var dateFormat: ICUDateFormat { ICUDateFormat(names: names, patterns: patterns, numbers: numbers, regions: regions, locales: locales) }
+    var dateFormat: DateFormat { DateFormat(names: names, patterns: patterns, numbers: numbers, regions: regions, locales: locales) }
 
     /// A formatter of the relative date style with an optional time style, in a calendar among those that the code
     /// names and a locale that is known only at run time. nil: the calendar is none of them.
-    public func formatter(date: ICUDateStyle?, time: ICUDateStyle? = nil, capitalization: ICUDateCapitalization = .none,
-                          calendarIdentifier: String = "gregorian", among calendars: [ICUCalendarIdentifier],
-                          inLocaleIdentifier identifier: String) -> ICURelativeDateStyleFormatter? {
+    public func formatter(date: DateStyle?, time: DateStyle? = nil, capitalization: DateCapitalization = .none,
+                          calendarIdentifier: String = "gregorian", among calendars: [CalendarIdentifier],
+                          inLocaleIdentifier identifier: String) -> RelativeDateStyleFormatter? {
         let format = dateFormat
         guard let calendar = format.chosen(calendarIdentifier, calendars) else { return nil }
-        return ICURelativeDateStyleFormatter(format: format, relative: relative, date: date, time: time, capitalization: capitalization,
+        return RelativeDateStyleFormatter(format: format, relative: relative, date: date, time: time, capitalization: capitalization,
                                              calendar: calendar, locale: identifier)
     }
 }
 
-public struct ICURelativeDateStyleFormatter: Sendable {
+public struct RelativeDateStyleFormatter: Sendable {
     /// The date style alone, the time style alone, and the glue of the date style (nil where there is none).
     let dateFormatter: ICUDateFormatter?, timeFormatter: ICUDateFormatter?
     let glue: String?
     /// The texts of the days -2 to 3 from today (only -2 to 2 are in CLDR): "the day before yesterday" ... .
     let days: [Int: String]
-    let capitalization: ICUDateCapitalization
-    let format: ICUDateFormat, calendar: ICUCalendarIdentifier, locale: String
+    let capitalization: DateCapitalization
+    let format: DateFormat, calendar: CalendarIdentifier, locale: String
 
-    init?(format: ICUDateFormat, relative: UnsafePointer<UInt8>, date: ICUDateStyle?, time: ICUDateStyle?, capitalization: ICUDateCapitalization,
-          calendar: ICUCalendarIdentifier, locale: String) {
+    init?(format: DateFormat, relative: UnsafePointer<UInt8>, date: DateStyle?, time: DateStyle?, capitalization: DateCapitalization,
+          calendar: CalendarIdentifier, locale: String) {
         guard date != nil || time != nil else { return nil }
         (self.format, self.calendar, self.locale, self.capitalization) = (format, calendar, locale, capitalization)
         dateFormatter = date.flatMap { format.resolve($0, nil, nil, calendar, locale) }

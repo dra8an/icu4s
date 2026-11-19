@@ -10,7 +10,7 @@ import ICU4STestSupport
 @Suite struct ICU4CDateFormatCTests {
     func zone(_ identifier: String) throws -> ICUTimeZone { try #require(full.timeZones.zone(identifier: identifier), "\(identifier)") }
 
-    func styles(_ date: ICUDateStyle?, _ time: ICUDateStyle?, _ locale: String, calendar: String = "gregorian") throws -> ICUDateFormatter {
+    func styles(_ date: DateStyle?, _ time: DateStyle?, _ locale: String, calendar: String = "gregorian") throws -> ICUDateFormatter {
         try #require(full.dateFormat.formatter(date: date, time: time, calendarIdentifier: calendar, among: allCalendars, inLocaleIdentifier: locale))
     }
 
@@ -69,7 +69,7 @@ import ICU4STestSupport
     /// long date ("today", "yesterday") with each one. The middle of a sentence is no capitalization.
     @Test func TestContext() throws {
         let gmt = try zone("GMT")
-        let cases: [(String, ICUDateCapitalization, String)] = [
+        let cases: [(String, DateCapitalization, String)] = [
             ("fr", .none, "juillet 2008"), ("fr", .beginningOfSentence, "Juillet 2008"), ("fr", .uiListOrMenu, "juillet 2008"), ("fr", .standalone, "Juillet 2008"),
             ("cs", .none, "\u{10D}ervenec 2008"), ("cs", .beginningOfSentence, "\u{10C}ervenec 2008"), ("cs", .uiListOrMenu, "\u{10C}ervenec 2008"),
             ("cs", .standalone, "\u{10D}ervenec 2008"),
@@ -79,9 +79,9 @@ import ICU4STestSupport
             formatter.capitalization = context
             #expect(formatter.format(secondsSince1970: 1_215_000_000, in: gmt) == expected, "\(locale) \(context)")
         }
-        let tables = ICURelativeDateStyleFormat(names: full.dateFormat.names, patterns: full.dateFormat.patterns, numbers: full.dateFormat.numbers,
+        let tables = RelativeDateStyleFormat(names: full.dateFormat.names, patterns: full.dateFormat.patterns, numbers: full.dateFormat.numbers,
                                                 relative: full.relativeDateFormat.relative, regions: full.dateFormat.regions, locales: full.dateFormat.locales)
-        let relative: [(String, ICUDateCapitalization, String, String)] = [
+        let relative: [(String, DateCapitalization, String, String)] = [
             ("en", .none, "today", "yesterday"), ("en", .beginningOfSentence, "Today", "Yesterday"), ("en", .uiListOrMenu, "Today", "Yesterday"),
             ("en", .standalone, "Today", "Yesterday"),
             ("nb", .none, "i dag", "i går"), ("nb", .beginningOfSentence, "I dag", "I går"), ("nb", .uiListOrMenu, "i dag", "i går"), ("nb", .standalone, "I dag", "I går"),
@@ -177,8 +177,8 @@ import ICU4STestSupport
     @Test func TestAllLocales() {
         var missing: [String] = []
         for identifier in LoadedData.full.data.locales.locales {
-            for date in ICUDateStyle.allCases {
-                for time in ICUDateStyle.allCases where full.dateFormat.formatter(date: date, time: time, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: identifier) == nil {
+            for date in DateStyle.allCases {
+                for time in DateStyle.allCases where full.dateFormat.formatter(date: date, time: time, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: identifier) == nil {
                     missing.append("\(identifier) \(date) \(time)")
                 }
             }
@@ -193,7 +193,7 @@ import ICU4STestSupport
 @Suite struct ICU4CDateFormatOpenCTests {
     @Test func TestDateFormat() throws {
         let date = 837_039_928.046
-        let cases: [(String, ICUDateStyle, ICUDateStyle, String)] = [
+        let cases: [(String, DateStyle, DateStyle, String)] = [
             ("en-US", .short, .short, "7/10/96, 4:05\u{202F}PM"),
             ("fr-FR", .medium, .full, "10 juil. 1996, 16:05:28 heure d’été du Pacifique nord-américain"),
             ("it-IT", .medium, .medium, "10 lug 1996, 16:05:28"),

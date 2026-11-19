@@ -16,7 +16,7 @@ import ICU4STestSupport
 
     /// A formatter as ICU4C's tests make one: a locale (with "-u-ca-" for a calendar) and a skeleton.
     static func formatter(_ locale: String, _ skeleton: String, calendar: String = "gregorian",
-                          capitalization: ICUDateCapitalization = .none) throws -> ICUDateIntervalFormatter {
+                          capitalization: DateCapitalization = .none) throws -> ICUDateIntervalFormatter {
         var identifier = locale, calendar = calendar
         if let range = locale.range(of: "-u-ca-") {
             calendar = String(locale[range.upperBound...])
@@ -38,7 +38,7 @@ import ICU4STestSupport
             let f = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
             guard f[0] == test else { continue }
             let zone = try #require(Self.data.timeZones.zone(identifier: f[3]))
-            let contexts: [String: ICUDateCapitalization] = ["none": .none, "begin": .beginningOfSentence, "list": .uiListOrMenu, "alone": .standalone]
+            let contexts: [String: DateCapitalization] = ["none": .none, "begin": .beginningOfSentence, "list": .uiListOrMenu, "alone": .standalone]
             let formatter = try Self.formatter(f[1], f[5], calendar: f[2], capitalization: contexts[f[4]]!)
             let text = Self.format(formatter, Double(f[6])!, Double(f[7])!, in: zone)
             if text != f[8] { wrong.append("\(f[1]) \(f[5]) \(f[6]) – \(f[7]): \(text) | ICU4C \(f[8])") }
@@ -87,7 +87,7 @@ import ICU4STestSupport
     /// testContext: each capitalization.
     @Test func testContext() throws {
         let start = 1_285_599_629_000.0, day = 86_400_000.0
-        let cases: [(String, String, ICUDateCapitalization, Double, String)] = [
+        let cases: [(String, String, DateCapitalization, Double, String)] = [
             ("cs", "MMMEd", .none, 60, "po 27. 9.\u{2009}–\u{2009}pá 26. 11."),
             ("cs", "yMMMM", .none, 60, "září–listopad 2010"),
             ("cs", "yMMMM", .none, 1, "září 2010"),

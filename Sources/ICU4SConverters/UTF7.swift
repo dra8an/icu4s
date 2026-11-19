@@ -41,11 +41,11 @@ struct UTF7ToUnicode: ToUnicodeMachine {
 
     mutating func reset() { (pending, inDirectMode, base64Counter, bits) = ([], true, 0, 0) }
 
-    mutating func toUnicode(_ source: [UInt8], _ position: inout Int, flush: Bool, _ out: inout UnicodeOutput) -> ICUConversionError? {
+    mutating func toUnicode(_ source: [UInt8], _ position: inout Int, flush: Bool, _ out: inout UnicodeOutput) -> ConversionError? {
         // The index of the start of the current character, -1 if it began in an earlier piece; the index of the next byte.
         var sourceIndex = pending.isEmpty ? position : -1
         var nextSourceIndex = position
-        var error: ICUConversionError?
+        var error: ConversionError?
         modes: while true {
             if inDirectMode {
                 pending = []
@@ -150,7 +150,7 @@ struct UTF7FromUnicode: FromUnicodeMachine {
 
     mutating func reset() { (pending, inDirectMode, base64Counter, bits) = (0, true, 0, 0) }
 
-    mutating func fromUnicode(_ source: [UInt16], _ position: inout Int, flush: Bool, _ out: inout BytesOutput) -> ICUConversionError? {
+    mutating func fromUnicode(_ source: [UInt16], _ position: inout Int, flush: Bool, _ out: inout BytesOutput) -> ConversionError? {
         var sourceIndex = position
         modes: while true {
             if inDirectMode {
@@ -237,10 +237,10 @@ struct IMAPToUnicode: ToUnicodeMachine {
 
     mutating func reset() { (pending, inDirectMode, base64Counter, bits) = ([], true, 0, 0) }
 
-    mutating func toUnicode(_ source: [UInt8], _ position: inout Int, flush: Bool, _ out: inout UnicodeOutput) -> ICUConversionError? {
+    mutating func toUnicode(_ source: [UInt8], _ position: inout Int, flush: Bool, _ out: inout UnicodeOutput) -> ConversionError? {
         var sourceIndex = pending.isEmpty ? position : -1
         var nextSourceIndex = position
-        var error: ICUConversionError?
+        var error: ConversionError?
         modes: while true {
             if inDirectMode {
                 pending = []
@@ -347,7 +347,7 @@ struct IMAPFromUnicode: FromUnicodeMachine {
 
     mutating func reset() { (pending, inDirectMode, base64Counter, bits) = (0, true, 0, 0) }
 
-    mutating func fromUnicode(_ source: [UInt16], _ position: inout Int, flush: Bool, _ out: inout BytesOutput) -> ICUConversionError? {
+    mutating func fromUnicode(_ source: [UInt16], _ position: inout Int, flush: Bool, _ out: inout BytesOutput) -> ConversionError? {
         var sourceIndex = position
         modes: while true {
             if inDirectMode {

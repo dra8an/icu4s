@@ -8,30 +8,30 @@ import ICU4SNumbers
 /// How a range of numbers writes what both ends have (UNumberRangeCollapse of ICU4C): `auto` the unit and the
 /// currency, and an affix of more than one character; `none` nothing; `unit` the unit, the currency and the percent
 /// sign; `all` also the exponent and the compact suffix.
-public enum ICURangeCollapse: Sendable { case auto, none, unit, all }
+public enum RangeCollapse: Sendable { case auto, none, unit, all }
 
 /// What a range of 2 equal numbers gives (UNumberRangeIdentityFallback of ICU4C): `singleValue` "5"; `approximatelyOrSingleValue`
 /// "~5" when they were equal only after rounding, else "5"; `approximately` "~5"; `range` "5–5".
-public enum ICURangeIdentityFallback: Sendable { case singleValue, approximatelyOrSingleValue, approximately, range }
+public enum RangeIdentityFallback: Sendable { case singleValue, approximatelyOrSingleValue, approximately, range }
 
 extension ICUNumberFormatter {
     /// A range of 2 numbers: "3–5", "$3–5", "3–5 meters", "~5" (NumberRangeFormatter of ICU4C, with this formatter for
     /// both numbers).
-    public func formatRange(_ first: Double, _ second: Double, collapse: ICURangeCollapse = .auto,
-                            identityFallback: ICURangeIdentityFallback = .approximately) -> String {
+    public func formatRange(_ first: Double, _ second: Double, collapse: RangeCollapse = .auto,
+                            identityFallback: RangeIdentityFallback = .approximately) -> String {
         formatRange(DecimalQuantity(first), DecimalQuantity(second), equalBeforeRounding: first == second, collapse: collapse, identityFallback: identityFallback)
     }
 
     /// A range of 2 numbers written in decimal notation ("1.5", "1e21"). nil for a text that is not a number.
-    public func formatRange(decimal first: String, decimal second: String, collapse: ICURangeCollapse = .auto,
-                            identityFallback: ICURangeIdentityFallback = .approximately) -> String? {
+    public func formatRange(decimal first: String, decimal second: String, collapse: RangeCollapse = .auto,
+                            identityFallback: RangeIdentityFallback = .approximately) -> String? {
         guard let a = DecimalQuantity(decimal: first), let b = DecimalQuantity(decimal: second) else { return nil }
         return formatRange(a, b, equalBeforeRounding: a.doubleValue == b.doubleValue && first == second, collapse: collapse, identityFallback: identityFallback)
     }
 
     /// NumberRangeFormatterImpl::format of ICU4C.
-    func formatRange(_ first: DecimalQuantity, _ second: DecimalQuantity, equalBeforeRounding: Bool, collapse: ICURangeCollapse,
-                     identityFallback: ICURangeIdentityFallback) -> String {
+    func formatRange(_ first: DecimalQuantity, _ second: DecimalQuantity, equalBeforeRounding: Bool, collapse: RangeCollapse,
+                     identityFallback: RangeIdentityFallback) -> String {
         let a = pieces(first), b = pieces(second)
         // Different modifiers: a range.
         let innerSame = a.exponentValue == b.exponentValue && a.exponent.isEmpty == b.exponent.isEmpty
@@ -52,7 +52,7 @@ extension ICUNumberFormatter {
 
     /// NumberRangeFormatterImpl::formatRange of ICU4C: the 2 numbers in the range pattern; what both have is written
     /// once around the range, as `collapse` says.
-    func range(_ a: NumberPieces, _ b: NumberPieces, _ collapse: ICURangeCollapse) -> String {
+    func range(_ a: NumberPieces, _ b: NumberPieces, _ collapse: RangeCollapse) -> String {
         var collapseOuter = false, collapseMiddle = false, collapseInner = false
         if collapse != .none {
             collapseOuter = (a.outer == nil) == (b.outer == nil)

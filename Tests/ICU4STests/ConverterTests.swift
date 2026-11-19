@@ -7,33 +7,33 @@ import ICU4STestSupport
 
 @Suite struct ConverterTests {
     @Test func textAndBytes() throws {
-        #expect(try ICUConverter.utf8.encode("Grüße €") == [0x47, 0x72, 0xC3, 0xBC, 0xC3, 0x9F, 0x65, 0x20, 0xE2, 0x82, 0xAC])
-        #expect(try ICUConverter.utf8.decode([0x47, 0x72, 0xC3, 0xBC, 0xC3, 0x9F, 0x65]) == "Grüße")
-        #expect(try ICUConverter.latin1.encode("Grüße") == [0x47, 0x72, 0xFC, 0xDF, 0x65] && ICUConverter.latin1.decode([0xFC, 0xDF]) == "üß")
-        #expect(try ICUConverter.utf16BE.encode("a😀") == [0, 0x61, 0xD8, 0x3D, 0xDE, 0x00] && ICUConverter.utf16LE.decode([0x61, 0, 0x3D, 0xD8, 0x00, 0xDE]) == "a😀")
-        #expect(try ICUConverter.utf32BE.encode("a😀") == [0, 0, 0, 0x61, 0, 1, 0xF6, 0])
+        #expect(try Converter.utf8.encode("Grüße €") == [0x47, 0x72, 0xC3, 0xBC, 0xC3, 0x9F, 0x65, 0x20, 0xE2, 0x82, 0xAC])
+        #expect(try Converter.utf8.decode([0x47, 0x72, 0xC3, 0xBC, 0xC3, 0x9F, 0x65]) == "Grüße")
+        #expect(try Converter.latin1.encode("Grüße") == [0x47, 0x72, 0xFC, 0xDF, 0x65] && Converter.latin1.decode([0xFC, 0xDF]) == "üß")
+        #expect(try Converter.utf16BE.encode("a😀") == [0, 0x61, 0xD8, 0x3D, 0xDE, 0x00] && Converter.utf16LE.decode([0x61, 0, 0x3D, 0xD8, 0x00, 0xDE]) == "a😀")
+        #expect(try Converter.utf32BE.encode("a😀") == [0, 0, 0, 0x61, 0, 1, 0xF6, 0])
         // A byte order mark says the byte order, and is not a part of the text.
-        #expect(try ICUConverter.utf16.decode([0xFF, 0xFE, 0x61, 0]) == "a" && ICUConverter.utf16.decode([0xFE, 0xFF, 0, 0x61]) == "a" && ICUConverter.utf16.decode([0, 0x61]) == "a")
-        #expect(try ICUConverter.utf32.decode([0xFF, 0xFE, 0, 0, 0x61, 0, 0, 0]) == "a")
+        #expect(try Converter.utf16.decode([0xFF, 0xFE, 0x61, 0]) == "a" && Converter.utf16.decode([0xFE, 0xFF, 0, 0x61]) == "a" && Converter.utf16.decode([0, 0x61]) == "a")
+        #expect(try Converter.utf32.decode([0xFF, 0xFE, 0, 0, 0x61, 0, 0, 0]) == "a")
         // CESU-8: a character above U+FFFF as 2 surrogates of 3 bytes each.
-        #expect(try ICUConverter.cesu8.encode("😀") == [0xED, 0xA0, 0xBD, 0xED, 0xB8, 0x80] && ICUConverter.cesu8.decode([0xED, 0xA0, 0xBD, 0xED, 0xB8, 0x80]) == "😀")
+        #expect(try Converter.cesu8.encode("😀") == [0xED, 0xA0, 0xBD, 0xED, 0xB8, 0x80] && Converter.cesu8.decode([0xED, 0xA0, 0xBD, 0xED, 0xB8, 0x80]) == "😀")
         // UTF-7 and the names of IMAP mailboxes.
-        #expect(try ICUConverter.utf7.encode("Hi Mom -☺-!") == Array("Hi Mom -+Jjo--!".utf8) && ICUConverter.utf7.decode(Array("Hi Mom -+Jjo--!".utf8)) == "Hi Mom -☺-!")
-        #expect(try ICUConverter.imapMailboxName.encode("~peter/mail/日本語") == Array("~peter/mail/&ZeVnLIqe-".utf8))
-        #expect(try ICUConverter.imapMailboxName.decode(Array("~peter/mail/&ZeVnLIqe-/&U,BTFw-".utf8)) == "~peter/mail/日本語/台北")
+        #expect(try Converter.utf7.encode("Hi Mom -☺-!") == Array("Hi Mom -+Jjo--!".utf8) && Converter.utf7.decode(Array("Hi Mom -+Jjo--!".utf8)) == "Hi Mom -☺-!")
+        #expect(try Converter.imapMailboxName.encode("~peter/mail/日本語") == Array("~peter/mail/&ZeVnLIqe-".utf8))
+        #expect(try Converter.imapMailboxName.decode(Array("~peter/mail/&ZeVnLIqe-/&U,BTFw-".utf8)) == "~peter/mail/日本語/台北")
         // BOCU-1: text of one script is one byte for each character; there and back.
         let russian = "Привет, мир"
         let bytes: [UInt8] = [0xD3, 0xD3, 0x90, 0x88, 0x82, 0x85, 0x92, 0x4B, 0xF8, 0x20, 0xD3, 0xF0, 0x88, 0x90]
-        #expect(try ICUConverter.bocu1.encode(russian) == bytes && ICUConverter.bocu1.decode(bytes) == russian)
+        #expect(try Converter.bocu1.encode(russian) == bytes && Converter.bocu1.decode(bytes) == russian)
         // SCSU: the same text is a command for the Cyrillic window and then one byte for each character.
         let compressed: [UInt8] = [0x12, 0x9F, 0xC0, 0xB8, 0xB2, 0xB5, 0xC2, 0x2C, 0x20, 0xBC, 0xB8, 0xC0]
-        #expect(try ICUConverter.scsu.encode(russian) == compressed && ICUConverter.scsu.decode(compressed) == russian)
+        #expect(try Converter.scsu.encode(russian) == compressed && Converter.scsu.decode(compressed) == russian)
     }
 
     @Test func whatCannotBeConverted() throws {
         // ICU4C's default: a substitution character.
-        #expect(try ICUConverter.utf8.decode([0x61, 0xFF, 0x62]) == "a\u{FFFD}b" && ICUConverter.ascii.encode("aéb") == [0x61, 0x1A, 0x62])
-        var converter = ICUConverter.ascii
+        #expect(try Converter.utf8.decode([0x61, 0xFF, 0x62]) == "a\u{FFFD}b" && Converter.ascii.encode("aéb") == [0x61, 0x1A, 0x62])
+        var converter = Converter.ascii
         converter.fromUnicodeCallback = .skip()
         #expect(try converter.encode("aéb") == [0x61, 0x62])
         converter.fromUnicodeCallback = .escape(.xmlDecimal)
@@ -41,7 +41,7 @@ import ICU4STestSupport
         converter.fromUnicodeCallback = .escape(.c)
         #expect(try converter.encode("a😀b") == Array("a\\U0001F600b".utf8))
         converter.fromUnicodeCallback = .stop
-        #expect(throws: ICUConversionError.invalidCharacter) { try converter.encode("aéb") }
+        #expect(throws: ConversionError.invalidCharacter) { try converter.encode("aéb") }
         converter.fromUnicodeCallback = .substitute()
         converter.substitute = [0x3F]
         #expect(try converter.encode("aéb") == Array("a?b".utf8))
@@ -49,30 +49,30 @@ import ICU4STestSupport
         #expect(try converter.encode("aéb") == Array("a[?]b".utf8))
         // A character that a reader does not see (the soft hyphen) is left out, whatever the callback.
         #expect(try converter.encode("a\u{AD}b") == [0x61, 0x62])
-        var utf8 = ICUConverter.utf8
+        var utf8 = Converter.utf8
         utf8.toUnicodeCallback = .escape(.c)
         #expect(try utf8.decode([0x61, 0xC3, 0x28]) == "a\\xC3(")
         utf8.toUnicodeCallback = .stop
-        #expect(throws: ICUConversionError.illegalCharacter) { try utf8.decode([0x61, 0xC3, 0x28]) }
-        #expect(throws: ICUConversionError.truncatedCharacter) { try utf8.decode([0x61, 0xE2, 0x82]) }
+        #expect(throws: ConversionError.illegalCharacter) { try utf8.decode([0x61, 0xC3, 0x28]) }
+        #expect(throws: ConversionError.truncatedCharacter) { try utf8.decode([0x61, 0xE2, 0x82]) }
     }
 
     /// Input in pieces: a character can begin in one piece and end in the next.
     @Test func inPieces() {
-        var conversion = ICUConverter.utf8.toUnicode(), out = UnicodeOutput()
+        var conversion = Converter.utf8.toUnicode(), out = UnicodeOutput()
         for (index, piece) in [[0x61, 0xE2], [0x82], [0xAC, 0xF0, 0x9F], [0x98, 0x80]].enumerated() {
             #expect(conversion.convert(piece.map { UInt8($0) }, flush: index == 3, into: &out).error == nil)
         }
         #expect(String(decoding: out.units, as: UTF16.self) == "a€😀")
-        var back = ICUConverter.utf8.fromUnicode(), bytes = BytesOutput()
+        var back = Converter.utf8.fromUnicode(), bytes = BytesOutput()
         let units = Array("a😀".utf16)
         for index in units.indices { #expect(back.convert([units[index]], flush: index == units.count - 1, into: &bytes).error == nil) }
         #expect(bytes.bytes == [0x61, 0xF0, 0x9F, 0x98, 0x80])
     }
 
     @Test func namesOfTheConverters() {
-        #expect(ICUConverter.algorithmic.count == 20 && Set(ICUConverter.algorithmic.map(\.name)).count == 20)
-        #expect(ICUConverter.algorithmic(named: "UTF-16BE")?.name == "UTF-16BE" && ICUConverter.algorithmic(named: "no-such") == nil)
+        #expect(Converter.algorithmic.count == 20 && Set(Converter.algorithmic.map(\.name)).count == 20)
+        #expect(Converter.algorithmic(named: "UTF-16BE")?.name == "UTF-16BE" && Converter.algorithmic(named: "no-such") == nil)
     }
 
     /// ICU4C 80: each 97th of 791,145 conversions with 20 converters (the result, the offsets, the error and its input).
@@ -136,14 +136,14 @@ import ICU4STestSupport
         #expect(names.isAmbiguous("windows-936") && names.canonicalName(of: "windows-936") == "windows-936-2000")
         #expect(names.canonicalName(of: "windows-936", standard: "WINDOWS") == "windows-936-2000" && names.canonicalName(of: "windows-936", standard: "") == "ibm-1386_P100-2001")
         #expect(names.aliases(of: "latin1").first == "ISO-8859-1" && names.standards.first == "UTR22" && names.standards.last == "")
-        #expect(ICUConverter(named: "Shift_JIS", names: names, tables: tables)?.name == "ibm-943_P15A-2003")
-        #expect(ICUConverter(named: "UnicodeBig", names: names)?.name == "UTF-16BE,version=1")
-        #expect(ICUConverter(named: "utf-16,version=3", names: names) == nil && ICUConverter(named: "ibm-1047-s390", names: names, tables: tables)?.name == "ibm-1047_P100-1995,swaplfnl")
+        #expect(Converter(named: "Shift_JIS", names: names, tables: tables)?.name == "ibm-943_P15A-2003")
+        #expect(Converter(named: "UnicodeBig", names: names)?.name == "UTF-16BE,version=1")
+        #expect(Converter(named: "utf-16,version=3", names: names) == nil && Converter(named: "ibm-1047-s390", names: names, tables: tables)?.name == "ibm-1047_P100-1995,swaplfnl")
         // A name of ICU4C whose converter this library does not have yet.
         #expect(names.canonicalName(of: "ISO-2022-JP") == "ISO_2022,locale=ja,version=0")
-        #expect(ICUConverter(named: "ISO-2022-JP", names: names, tables: tables)?.name == "ISO_2022,locale=ja,version=0")
-        #expect(ICUConverter(named: "ISO_2022,locale=ja,version=5", names: names, tables: tables) == nil)
-        #expect(ICUConverter(named: "csISO2022KR", names: names, tables: tables)?.name == "ISO_2022,locale=ko,version=0")
-        #expect(try ICUConverter(named: "HZ-GB-2312", names: names, tables: tables)!.encode("a中b") == Array("~}a~{VP~}b".utf8))
+        #expect(Converter(named: "ISO-2022-JP", names: names, tables: tables)?.name == "ISO_2022,locale=ja,version=0")
+        #expect(Converter(named: "ISO_2022,locale=ja,version=5", names: names, tables: tables) == nil)
+        #expect(Converter(named: "csISO2022KR", names: names, tables: tables)?.name == "ISO_2022,locale=ko,version=0")
+        #expect(try Converter(named: "HZ-GB-2312", names: names, tables: tables)!.encode("a中b") == Array("~}a~{VP~}b".utf8))
     }
 }

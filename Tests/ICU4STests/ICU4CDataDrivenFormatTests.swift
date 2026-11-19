@@ -60,13 +60,13 @@ import ICU4STestSupport
             }
             // A relative date style: "DATE=RELATIVE_FULL", with or without a time style.
             if spec.contains("RELATIVE_") {
-                var date: ICUDateStyle?, time: ICUDateStyle?
+                var date: DateStyle?, time: DateStyle?
                 for pair in spec.split(separator: ",") {
                     let parts = pair.split(separator: "=")
-                    let style = ["FULL": ICUDateStyle.full, "LONG": .long, "MEDIUM": .medium, "SHORT": .short][String(parts[1]).replacingOccurrences(of: "RELATIVE_", with: "")]
+                    let style = ["FULL": DateStyle.full, "LONG": .long, "MEDIUM": .medium, "SHORT": .short][String(parts[1]).replacingOccurrences(of: "RELATIVE_", with: "")]
                     if parts[0] == "DATE" { date = style } else { time = style }
                 }
-                let tables = ICURelativeDateStyleFormat(names: full.dateFormat.names, patterns: full.dateFormat.patterns, numbers: full.dateFormat.numbers,
+                let tables = RelativeDateStyleFormat(names: full.dateFormat.names, patterns: full.dateFormat.patterns, numbers: full.dateFormat.numbers,
                                                         relative: full.relativeDateFormat.relative, regions: full.dateFormat.regions, locales: full.dateFormat.locales)
                 let formatter = try #require(tables.formatter(date: date, time: time, calendarIdentifier: calendar, among: allCalendars, inLocaleIdentifier: locale))
                 return formatter.format(secondsSince1970: seconds, in: zone, now: now)
@@ -76,10 +76,10 @@ import ICU4STestSupport
                 formatter = try #require(full.dateFormat.formatter(pattern: String(spec.dropFirst(8)), calendarIdentifier: calendar, among: allCalendars, inLocaleIdentifier: locale))
             } else {
                 // "DATE=SHORT,TIME=LONG"
-                var styles: [String: ICUDateStyle] = [:]
+                var styles: [String: DateStyle] = [:]
                 for pair in spec.split(separator: ",") {
                     let parts = pair.split(separator: "=")
-                    guard let style = ["FULL": ICUDateStyle.full, "LONG": .long, "MEDIUM": .medium, "SHORT": .short][String(parts[1])] else { return nil }   // relative styles
+                    guard let style = ["FULL": DateStyle.full, "LONG": .long, "MEDIUM": .medium, "SHORT": .short][String(parts[1])] else { return nil }   // relative styles
                     styles[String(parts[0])] = style
                 }
                 formatter = try #require(full.dateFormat.formatter(date: styles["DATE"], time: styles["TIME"], calendarIdentifier: calendar, among: allCalendars, inLocaleIdentifier: locale))

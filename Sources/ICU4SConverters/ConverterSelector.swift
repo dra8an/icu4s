@@ -7,7 +7,7 @@
 
 import ICU4S
 
-public struct ICUConverterSelector: Sendable {
+public struct ConverterSelector: Sendable {
     /// The names of the converters, as they were given, in their order.
     public let names: [String]
     /// For each converter: the ranges of its set, with the excluded code points, sorted and joined.
@@ -16,12 +16,12 @@ public struct ICUConverterSelector: Sendable {
     /// ucnvsel_open: a selector for the converters of these names (all available converters, if nil), with their
     /// round-trip sets or their sets with fallbacks. Excluded code points are taken to be in every set. Strings in a
     /// set are not used, as in ICU4C. Nil if a name does not open.
-    public init?(names given: [String]? = nil, excluding excluded: [ClosedRange<UInt32>] = [], kind: ICUUnicodeSetKind = .roundtrip,
-                 converterNames: ICUConverterNames, tables: ICUConverterTables?) {
-        let names = given ?? ICUConverter.available(names: converterNames, tables: tables)
+    public init?(names given: [String]? = nil, excluding excluded: [ClosedRange<UInt32>] = [], kind: UnicodeSetKind = .roundtrip,
+                 converterNames: ConverterNames, tables: ConverterTables?) {
+        let names = given ?? Converter.available(names: converterNames, tables: tables)
         var sets: [[ClosedRange<UInt32>]] = []
         for name in names {
-            guard let converter = ICUConverter(named: name, names: converterNames, tables: tables) else { return nil }
+            guard let converter = Converter(named: name, names: converterNames, tables: tables) else { return nil }
             sets.append(converter.unicodeSet(kind).ranges)
         }
         self.init(names: names, sets: sets, excluding: excluded)
@@ -29,7 +29,7 @@ public struct ICUConverterSelector: Sendable {
 
     /// A selector from the sets of the converters, made already.
     package init(names: [String], sets: [[ClosedRange<UInt32>]], excluding excluded: [ClosedRange<UInt32>]) {
-        (self.names, self.ranges) = (names, sets.map { ICUConverterSelector.joined($0 + excluded) })
+        (self.names, self.ranges) = (names, sets.map { ConverterSelector.joined($0 + excluded) })
     }
 
     static func joined(_ ranges: [ClosedRange<UInt32>]) -> [ClosedRange<UInt32>] {
@@ -56,7 +56,7 @@ public struct ICUConverterSelector: Sendable {
     /// The converters (by their names, in their order) whose sets have all these code points.
     func select(codePoints: [UInt32]) -> [String] {
         let distinct = Array(Set(codePoints))
-        return names.indices.filter { i in distinct.allSatisfy { ICUConverterSelector.contains(ranges[i], $0) } }.map { names[$0] }
+        return names.indices.filter { i in distinct.allSatisfy { ConverterSelector.contains(ranges[i], $0) } }.map { names[$0] }
     }
 
     /// ucnvsel_selectForString: the converters that can convert all of the UTF-16 text. A lone surrogate is taken as

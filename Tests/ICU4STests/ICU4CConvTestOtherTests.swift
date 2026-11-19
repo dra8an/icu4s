@@ -6,8 +6,8 @@ import Testing
 import ICU4STestSupport
 
 @Suite struct ICU4CConvTestOtherTests {
-    func open(_ name: String) -> ICUConverter? {
-        ICUConverter(named: name, names: LoadedData.full.converterNames, tables: LoadedData.full.converterTables)
+    func open(_ name: String) -> Converter? {
+        Converter(named: name, names: LoadedData.full.converterNames, tables: LoadedData.full.converterTables)
     }
 
     /// ucnv_getUnicodeSet against what converts: all of the BMP (as in ICU4C's quick mode; the sets of all converters
@@ -21,7 +21,7 @@ import ICU4STestSupport
                      "ISO-2022-JP", "JIS7", "ISO-2022-CN", "ISO-2022-CN-EXT", "LMBCS"] {
             var converter = try #require(open(name), "\(name)")
             converter.fromUnicodeCallback = .stop
-            for kind in [ICUUnicodeSetKind.roundtrip, .roundtripAndFallback] {
+            for kind in [UnicodeSetKind.roundtrip, .roundtripAndFallback] {
                 if kind == .roundtripAndFallback { converter.useFallback = true }
                 var expected = [Bool](repeating: true, count: 0x10000)
                 var conversion = converter.fromUnicode(), out = BytesOutput()
@@ -98,8 +98,8 @@ import ICU4STestSupport
     /// The parts of TestUTF8ToUTF8Overflow that are not about the size of the target: UTF-8 to UTF-8 through a pivot
     /// gives the input back; ill-formed input with the stop callback.
     @Test func TestUTF8ToUTF8Overflow() throws {
-        for text in ["aä", "a🚲"] { #expect(try ICUConverter.utf8.convert(Array(text.utf8), from: .utf8) == Array(text.utf8)) }
-        var reader = ICUConverter.utf8
+        for text in ["aä", "a🚲"] { #expect(try Converter.utf8.convert(Array(text.utf8), from: .utf8) == Array(text.utf8)) }
+        var reader = Converter.utf8
         reader.toUnicodeCallback = .stop
         let illFormed: [UInt8] = [0xf1, 0x91, 0x93, 0x96, 0x91, 0x94]  // U+514D6 and two more trail bytes
         var toU = reader.toUnicode(), pivot = UnicodeOutput()
@@ -120,7 +120,7 @@ import ICU4STestSupport
             0x86, 0xd0, 0xbe, 0xd0, 0xbc, 0xd0, 0xbc, 0xd0, 0xbe, 0xd0, 0xb4, 0xd0, 0xb0, 0xd1, 0x80, 0xd0,
             0xb5, 0x20, 0xd1, 0x85, 0xd0, 0xb0, 0xd1, 0x81,
         ]
-        var toU = ICUConverter.utf8.toUnicode(), fromU = ICUConverter.utf8.fromUnicode(), out = BytesOutput()
+        var toU = Converter.utf8.toUnicode(), fromU = Converter.utf8.fromUnicode(), out = BytesOutput()
         for (piece, flush) in [(Array(text[..<25]), false), (Array(text[25...]), true)] {
             var pivot = UnicodeOutput()
             #expect(toU.convert(piece, flush: flush, into: &pivot).error == nil)

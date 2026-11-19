@@ -12,9 +12,9 @@ import ICU4STestSupport
     static let cases: [[String]] = golden("c-test-cases.tsv").map { $0.split(separator: "\t", omittingEmptySubsequences: false).map(String.init) }
 
     /// A converter by the codepage name of a C test ("@test4": one of ICU4C's test data).
-    static func converter(_ name: String) -> ICUConverter? {
+    static func converter(_ name: String) -> Converter? {
         if name.hasPrefix("@") { return TestConverters.converter(named: String(name.dropFirst())) }
-        return ICUConverter(named: name, names: LoadedData.full.converterNames, tables: LoadedData.full.converterTables)
+        return Converter(named: name, names: LoadedData.full.converterNames, tables: LoadedData.full.converterTables)
     }
 
     static func hex(_ text: String, width: Int) -> [UInt32] {
@@ -37,7 +37,7 @@ import ICU4STestSupport
                     let source = ICU4CConverterCTests.hex(fields[3], width: 4).map(UInt16.init)
                     let expected = ICU4CConverterCTests.hex(fields[4], width: 2).map(UInt8.init)
                     var conversion = converter.fromUnicode(), out = BytesOutput()
-                    var start = 0, error: ICUConversionError?
+                    var start = 0, error: ConversionError?
                     repeat {
                         let end = step == 0 ? source.count : min(source.count, start + step)
                         error = conversion.convert(Array(source[start..<end]), flush: end == source.count, into: &out).error
@@ -50,7 +50,7 @@ import ICU4STestSupport
                     let source = ICU4CConverterCTests.hex(fields[3], width: 2).map(UInt8.init)
                     let expected = ICU4CConverterCTests.hex(fields[4], width: 4).map(UInt16.init)
                     var conversion = converter.toUnicode(), out = UnicodeOutput()
-                    var start = 0, error: ICUConversionError?
+                    var start = 0, error: ConversionError?
                     repeat {
                         let end = step == 0 ? source.count : min(source.count, start + step)
                         error = conversion.convert(Array(source[start..<end]), flush: end == source.count, into: &out).error
@@ -74,7 +74,7 @@ import ICU4STestSupport
     /// error of one call (U_INDEX_OUTOFBOUNDS_ERROR: no input; U_ZERO_ERROR: a substitution).
     @Test func testNextUChar() {
         var wrong: [String] = []
-        let errorNames: [ICUConversionError: String] = [.illegalCharacter: "U_ILLEGAL_CHAR_FOUND", .invalidCharacter: "U_INVALID_CHAR_FOUND",
+        let errorNames: [ConversionError: String] = [.illegalCharacter: "U_ILLEGAL_CHAR_FOUND", .invalidCharacter: "U_INVALID_CHAR_FOUND",
                                                          .truncatedCharacter: "U_TRUNCATED_CHAR_FOUND", .illegalEscapeSequence: "U_ILLEGAL_ESCAPE_SEQUENCE",
                                                          .unsupportedEscapeSequence: "U_UNSUPPORTED_ESCAPE_SEQUENCE"]
         for fields in ICU4CConverterCTests.nextCases {
@@ -194,7 +194,7 @@ import ICU4STestSupport
             let offsets = fields[5].isEmpty ? nil : fields[5].split(separator: ",").map { Int32($0)! }
             for step in 0...6 {
                 var problems: [String] = []
-                var error: ICUConversionError?
+                var error: ConversionError?
                 if kind == "fromUnicode" {
                     let source = ICU4CConverterCTests.hex(fields[3], width: 4).map(UInt16.init)
                     var conversion = converter.fromUnicode(), out = BytesOutput(), start = 0

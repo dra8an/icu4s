@@ -23,7 +23,7 @@ import ICU4STestSupport
 
     /// 2.55 and -2.55 with a rounding increment of 1, in the first 7 rounding modes (the default format of en-US).
     @Test func testRounding() {
-        let modes: [(ICURoundingMode, String, String)] = [(.ceiling, "3", "-2"), (.floor, "2", "-3"), (.down, "2", "-2"), (.up, "3", "-3"),
+        let modes: [(RoundingMode, String, String)] = [(.ceiling, "3", "-2"), (.floor, "2", "-3"), (.down, "2", "-2"), (.up, "3", "-3"),
                                                           (.halfEven, "3", "-3"), (.halfDown, "3", "-3"), (.halfUp, "3", "-3")]
         for (mode, positive, negative) in modes {
             var format = DecimalFormatModel(style: 0, "en-US")

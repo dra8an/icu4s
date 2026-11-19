@@ -11,14 +11,14 @@ import ICU4STestSupport
     static let names = LoadedData.full.converterNames
     static let tables = LoadedData.full.converterTables
 
-    func open(_ name: String) -> ICUConverter? { ICUConverter(named: name, names: Self.names, tables: Self.tables) }
+    func open(_ name: String) -> Converter? { Converter(named: name, names: Self.names, tables: Self.tables) }
 
     /// ucnv_convertEx as convertExStreaming calls it: at most `chunk` bytes of input at a time, the source converter
     /// and the pivot keeping their state; when all input is used, a flush with no input.
-    func convertStreaming(_ bytes: [UInt8], from source: ICUConverter, to target: ICUConverter, chunk: Int)
-        -> (bytes: [UInt8], error: ICUConversionError?, invalid: [UInt8]) {
+    func convertStreaming(_ bytes: [UInt8], from source: Converter, to target: Converter, chunk: Int)
+        -> (bytes: [UInt8], error: ConversionError?, invalid: [UInt8]) {
         var toU = source.toUnicode(), fromU = target.fromUnicode(), out = BytesOutput(), start = 0
-        func step(_ input: [UInt8], flush: Bool) -> ICUConversionError? {
+        func step(_ input: [UInt8], flush: Bool) -> ConversionError? {
             var pivot = UnicodeOutput()
             // What the source converter gave before an error still goes on to the target.
             let error = toU.convert(input, flush: flush, into: &pivot).error
@@ -43,8 +43,8 @@ import ICU4STestSupport
         #expect(open(Array(repeating: "ibm-943", count: 10).joined(separator: " ")) == nil)
         // An option that ICU4C does not know is left alone.
         #expect(open("ibm-949,Madhu") != nil)
-        #expect(ICUConverter(ccsid: 949, names: Self.names, tables: Self.tables) != nil)
-        #expect(ICUConverter(ccsid: 1051, names: Self.names, tables: Self.tables) != nil)
+        #expect(Converter(ccsid: 949, names: Self.names, tables: Self.tables) != nil)
+        #expect(Converter(ccsid: 1051, names: Self.names, tables: Self.tables) != nil)
         #expect(open("utf8")?.name == "UTF-8")
     }
 
@@ -93,7 +93,7 @@ import ICU4STestSupport
 
     @Test func TestCCSID() throws {
         for ccsid in [37, 850, 943, 949, 950, 1047, 1252, 1392, 33722] {
-            let converter = try #require(ICUConverter(ccsid: ccsid, names: Self.names, tables: Self.tables), "\(ccsid)")
+            let converter = try #require(Converter(ccsid: ccsid, names: Self.names, tables: Self.tables), "\(ccsid)")
             #expect(converter.ccsid(names: Self.names) == ccsid, "\(ccsid)")
             // gb18030 (1392) is not left out of the platform check by chance: it has no IBM platform.
             if ccsid != 1392 { #expect(converter.platform == 0, "\(ccsid)") }
@@ -104,7 +104,7 @@ import ICU4STestSupport
 
     @Test func TestAlias() {
         let names = Self.names
-        for name in ICUConverter.available(names: names, tables: Self.tables) {
+        for name in Converter.available(names: names, tables: Self.tables) {
             let aliases = names.aliases(of: name)
             guard let alias0 = aliases.first else {
                 Issue.record("\(name) has no aliases")
@@ -190,7 +190,7 @@ import ICU4STestSupport
 
     /// Some character of the converter (the middle one of its round-trip set), in UTF-8, and its bytes from the
     /// first state and from the state after it (getTestChar).
-    func testChar(_ converter: ICUConverter) -> (utf8: [UInt8], char0: [UInt8], char1: [UInt8]) {
+    func testChar(_ converter: Converter) -> (utf8: [UInt8], char0: [UInt8], char1: [UInt8]) {
         let set = converter.unicodeSet()
         var index = set.ranges.reduce(0) { $0 + Int($1.upperBound - $1.lowerBound) + 1 } / 2, c: UInt32 = 0
         for range in set.ranges {
@@ -283,7 +283,7 @@ import ICU4STestSupport
 
     @Test func TestCompareNames() {
         func check(_ relation: Int, _ list: [String]) {
-            for (a, b) in zip(list, list.dropFirst()) { #expect(ICUConverter.compareNames(a, b).signum() == relation, "\(a) \(b)") }
+            for (a, b) in zip(list, list.dropFirst()) { #expect(Converter.compareNames(a, b).signum() == relation, "\(a) \(b)") }
         }
         check(0, ["UTF-8", "utf_8", "u*T@f08", "Utf 8"])
         check(0, ["ibm-37", "IBM037", "i-B-m  00037", "ibm-0037", "IBM00037"])
@@ -344,8 +344,8 @@ import ICU4STestSupport
         let shiftJIS: [UInt8] = [0x88, 0xea, 0x83, 0x40, 0xa1, 0x84, 0x40]
         let sjis = try #require(open("Shift-JIS"))
         #expect(try sjis.convert(utf8, from: .utf8) == shiftJIS)
-        #expect(try ICUConverter.utf8.convert(shiftJIS, from: sjis) == utf8)
-        #expect(try ICUConverter.utf8.convert([], from: sjis) == [])
+        #expect(try Converter.utf8.convert(shiftJIS, from: sjis) == utf8)
+        #expect(try Converter.utf8.convert([], from: sjis) == [])
         // A byte order mark and no text.
         #expect(try sjis.convert([0xfe, 0xff], from: .utf16) == [])
         #expect(try sjis.convert([0xff, 0xfe, 0, 0], from: .utf32) == [])
@@ -353,10 +353,10 @@ import ICU4STestSupport
 
     @Test func TestSubstString() throws {
         // UTF-16 and UTF-32 write their byte order mark before the substitute of a lone surrogate.
-        let utf16 = try ICUConverter.utf16.encodeUnits([0xd900])
-        #expect(utf16.count == 4 && ICUConverter.detectUnicodeSignature(utf16) != nil)
-        let utf32 = try ICUConverter.utf32.encodeUnits([0xd900])
-        #expect(utf32.count == 8 && ICUConverter.detectUnicodeSignature(utf32) != nil)
+        let utf16 = try Converter.utf16.encodeUnits([0xd900])
+        #expect(utf16.count == 4 && Converter.detectUnicodeSignature(utf16) != nil)
+        let utf32 = try Converter.utf32.encodeUnits([0xd900])
+        #expect(utf32.count == 8 && Converter.detectUnicodeSignature(utf32) != nil)
         // A stateless converter keeps the bytes; a stateful one the text, and then has no substitution bytes.
         var latin1 = try #require(open("ISO-8859-1"))
         let setLatin1 = latin1.setSubstituteString("abcde")

@@ -23,7 +23,7 @@ struct UTF8ToUnicode: ToUnicodeMachine {
         return bits[Int(trail >> 4)] & (1 << UInt8(lead & 7)) != 0
     }
 
-    mutating func toUnicode(_ source: [UInt8], _ position: inout Int, flush: Bool, _ out: inout UnicodeOutput) -> ICUConversionError? {
+    mutating func toUnicode(_ source: [UInt8], _ position: inout Int, flush: Bool, _ out: inout UnicodeOutput) -> ConversionError? {
         let offsets: [UInt32] = [0, 0, 0x3080, 0xE2080, 0x3C82080]
         var ch: UInt32 = 0, count = 0, index = 0
         var resumed = !pending.isEmpty
@@ -75,7 +75,7 @@ struct UTF8FromUnicode: FromUnicodeMachine {
 
     mutating func reset() { pending = 0 }
 
-    mutating func fromUnicode(_ source: [UInt16], _ position: inout Int, flush: Bool, _ out: inout BytesOutput) -> ICUConversionError? {
+    mutating func fromUnicode(_ source: [UInt16], _ position: inout Int, flush: Bool, _ out: inout BytesOutput) -> ConversionError? {
         var resumed = pending != 0
         while resumed || position < source.count {
             var ch: UInt32, start = position
@@ -125,7 +125,7 @@ struct Latin1ToUnicode: ToUnicodeMachine {
 
     mutating func reset() { pending = [] }
 
-    mutating func toUnicode(_ source: [UInt8], _ position: inout Int, flush: Bool, _ out: inout UnicodeOutput) -> ICUConversionError? {
+    mutating func toUnicode(_ source: [UInt8], _ position: inout Int, flush: Bool, _ out: inout UnicodeOutput) -> ConversionError? {
         while position < source.count {
             let byte = source[position]
             position += 1
@@ -146,7 +146,7 @@ struct Latin1FromUnicode: FromUnicodeMachine {
 
     mutating func reset() { pending = 0 }
 
-    mutating func fromUnicode(_ source: [UInt16], _ position: inout Int, flush: Bool, _ out: inout BytesOutput) -> ICUConversionError? {
+    mutating func fromUnicode(_ source: [UInt16], _ position: inout Int, flush: Bool, _ out: inout BytesOutput) -> ConversionError? {
         let highest: UInt32 = isASCII ? 0x7F : 0xFF
         var resumed = pending != 0
         while resumed || position < source.count {

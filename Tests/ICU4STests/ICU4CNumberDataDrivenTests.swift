@@ -44,13 +44,13 @@ import ICU4STestSupport
         return String(out)
     }
 
-    static let roundingModes: [String: ICURoundingMode] = [
+    static let roundingModes: [String: RoundingMode] = [
         "ceiling": .ceiling, "floor": .floor, "down": .down, "up": .up, "halfEven": .halfEven, "halfDown": .halfDown,
         "halfUp": .halfUp, "halfOdd": .halfOdd, "halfCeiling": .halfCeiling, "halfFloor": .halfFloor,
     ]
 
     /// The text of a number with every digit: 2 numbers with the same text are the same number.
-    static let plain = full.numberFormat.formatter(ICUNumberOptions(skeleton: "precision-unlimited group-off")!, inLocaleIdentifier: "en")
+    static let plain = full.numberFormat.formatter(NumberOptions(skeleton: "precision-unlimited group-off")!, inLocaleIdentifier: "en")
 
     /// One case. nil: passed. Else why it is not done ("-" before the reason), or what is wrong.
     static func run(_ tuple: [String: String]) -> String? {
@@ -91,7 +91,7 @@ import ICU4STestSupport
         if let value = tuple["negativeSuffix"] { properties.negativeSuffix = value }
         if let value = number("signAlwaysShown") { properties.signAlwaysShown = value != 0 }
         if tuple["localizedPattern"] != nil { return "-a pattern with the symbols of the locale" }
-        var options = ICUNumberOptions()
+        var options = NumberOptions()
         options.decimalFormat = properties
         // "test select": the plural form of the number as the pattern rounds it.
         options.selectsPluralForms = tuple["plural"] != nil
@@ -199,7 +199,7 @@ import ICU4STestSupport
 @Suite struct ICU4CDecimalFormatDataDrivenTests {
     @Test func DataDrivenTests() throws {
         let text = try String(contentsOfFile: LoadedData.checkout + "/Tests/Golden/dcfmtest.txt", encoding: .utf8)
-        let modes: [String: ICURoundingMode] = ["ceiling": .ceiling, "floor": .floor, "down": .down, "up": .up, "halfeven": .halfEven,
+        let modes: [String: RoundingMode] = ["ceiling": .ceiling, "floor": .floor, "down": .down, "up": .up, "halfeven": .halfEven,
                                                 "halfdown": .halfDown, "halfup": .halfUp, "halfodd": .halfOdd, "halfceiling": .halfCeiling,
                                                 "halffloor": .halfFloor]
         let line = /^\s*format\s+(\S+)\s+([a-z]+)\s+"([^"]*)"\s+"([^"]*)"/

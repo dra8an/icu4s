@@ -21,15 +21,15 @@ import ICU4STestSupport
     }
 
     /// MeasureFormat::formatMeasures: several measures in one text.
-    func measures(_ list: [(Double, String)], _ width: ICUNumberOptions.CurrencyWidth, _ locale: String, last: ICUNumberOptions? = nil) throws -> String {
-        var options = last ?? ICUNumberOptions()
+    func measures(_ list: [(Double, String)], _ width: NumberOptions.CurrencyWidth, _ locale: String, last: NumberOptions? = nil) throws -> String {
+        var options = last ?? NumberOptions()
         options.currencyWidth = width
         return try #require(full.unitFormat.format(measures: list.map { (value: $0.0, unitIdentifier: $0.1) }, options, inLocaleIdentifier: locale))
     }
 
     /// MeasureFormat with the numeric width: hours, minutes and seconds in the locale's pattern; else the narrow width.
     func numeric(_ list: [(Double, String)], _ locale: String, maxFraction: Int = 3) throws -> String {
-        var options = ICUNumberOptions()
+        var options = NumberOptions()
         options.precision = .fraction(min: 0, max: maxFraction)
         return try #require(full.unitFormat.formatNumeric(measures: list.map { (value: $0.0, unitIdentifier: $0.1) }, options, inLocaleIdentifier: locale))
     }
@@ -69,7 +69,7 @@ import ICU4STestSupport
     /// TestFormatPeriodEn (Tests/Golden/measfmttest-periods.tsv, taken out by Verification/measfmttest_periods.py): 8
     /// tables of en, de, bn, bn-u-nu-latn in the 4 widths, with at most 4 fraction digits. Not the 2 with spelled-out numbers.
     @Test func TestFormatPeriodEn() throws {
-        let widths: [String: ICUNumberOptions.CurrencyWidth] = ["wide": .fullName, "short": .short, "narrow": .narrow]
+        let widths: [String: NumberOptions.CurrencyWidth] = ["wide": .fullName, "short": .short, "narrow": .narrow]
         var count = 0, wrong: [String] = []
         for line in golden("measfmttest-periods.tsv") {
             let f = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
@@ -77,7 +77,7 @@ import ICU4STestSupport
                 let pieces = part.split(separator: " ")
                 return (Double(pieces[0])!, String(pieces[1]))
             }
-            var options = ICUNumberOptions()
+            var options = NumberOptions()
             options.precision = .fraction(min: 0, max: 4)
             let text: String
             if f[2] == "numeric" {
@@ -94,7 +94,7 @@ import ICU4STestSupport
 
     /// The last measure with exactly 2 fraction digits; the others whole numbers, rounded toward zero.
     @Test func TestDoubleZero() throws {
-        var twoDigits = ICUNumberOptions()
+        var twoDigits = NumberOptions()
         twoDigits.precision = .fraction(min: 2, max: 2)
         #expect(try measures([(4.7, "hour"), (23, "minute"), (16, "second")], .fullName, "en", last: twoDigits) == "4 hours, 23 minutes, 16.00 seconds")
         #expect(try measures([(-4.7, "hour"), (23, "minute"), (16, "second")], .fullName, "en", last: twoDigits) == "-4 hours, 23 minutes, 16.00 seconds")
@@ -129,7 +129,7 @@ import ICU4STestSupport
 
     /// The display name of a unit (MeasureFormat::getUnitDisplayName).
     @Test func TestDisplayNames() {
-        let cases: [(String, String, ICUNumberOptions.CurrencyWidth, String)] = [
+        let cases: [(String, String, NumberOptions.CurrencyWidth, String)] = [
             ("year", "en", .fullName, "years"),
             ("year", "ja", .fullName, "\u{5E74}"),
             ("year", "es", .fullName, "a\u{00F1}os"),

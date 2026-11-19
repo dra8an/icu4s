@@ -4,7 +4,7 @@
 import CICU4SData
 import ICU4S
 
-extension ICUCompactNumberFormat: @unchecked @retroactive Sendable {}
+extension CompactNumberFormat: @unchecked @retroactive Sendable {}
 
 /// The compact patterns of one locale, one numbering system and one style.
 struct CompactData: Sendable {
@@ -100,7 +100,7 @@ struct CompactData: Sendable {
         }
         if text == nil {
             let category = rules?.category(operands) ?? .other
-            text = forms[ICUPluralCategory.allCases.firstIndex(of: category) ?? 5] ?? forms[5]
+            text = forms[PluralCategory.allCases.firstIndex(of: category) ?? 5] ?? forms[5]
         }
         return text == "0" ? nil : text
     }
@@ -123,19 +123,19 @@ extension DecimalQuantity {
     }
 }
 
-extension ICUCompactNumberFormat {
+extension CompactNumberFormat {
     /// A formatter of numbers in compact notation, in a locale that the code names. With settings that have another
     /// notation, the notation is the short compact one ("1.2K").
-    public func formatter(_ options: ICUNumberOptions = ICUNumberOptions(), in locale: ICULocale) -> ICUNumberFormatter {
+    public func formatter(_ options: NumberOptions = NumberOptions(), in locale: ICULocale) -> ICUNumberFormatter {
         resolve(options, String(cString: locale.identifier))
     }
 
     /// A formatter of numbers in compact notation, in a locale that is known only at run time.
-    public func formatter(_ options: ICUNumberOptions = ICUNumberOptions(), inLocaleIdentifier identifier: String) -> ICUNumberFormatter {
+    public func formatter(_ options: NumberOptions = NumberOptions(), inLocaleIdentifier identifier: String) -> ICUNumberFormatter {
         resolve(options, identifier)
     }
 
-    func resolve(_ given: ICUNumberOptions, _ locale: String) -> ICUNumberFormatter {
+    func resolve(_ given: NumberOptions, _ locale: String) -> ICUNumberFormatter {
         var options = given
         if case .compact = options.notation {} else { options.notation = .compact(long: false) }
         return ICUNumberFormatter(numbers: NumbersTable(table: TableReader(table: self.numbers, locales: self.locales, kind: 3, name: "numbers")),

@@ -14,10 +14,10 @@ import ICU4STestSupport
     static let cases: [[String]] = golden("c-ncnvtst-cases.tsv").map { $0.split(separator: "\t", omittingEmptySubsequences: false).map(String.init) }
 
     /// A run: input pieces (0: all at once), and whether the last piece flushes.
-    func run(_ converter: ICUConverter, _ kind: String, _ input: String, pieces: Int, flushAtEnd: Bool) -> (output: [UInt32], offsets: [Int32], error: ICUConversionError?) {
+    func run(_ converter: Converter, _ kind: String, _ input: String, pieces: Int, flushAtEnd: Bool) -> (output: [UInt32], offsets: [Int32], error: ConversionError?) {
         if kind == "fromUnicode" {
             let source = ICU4CConverterCTests.hex(input, width: 4).map(UInt16.init)
-            var conversion = converter.fromUnicode(), out = BytesOutput(), start = 0, error: ICUConversionError?
+            var conversion = converter.fromUnicode(), out = BytesOutput(), start = 0, error: ConversionError?
             repeat {
                 let end = pieces == 0 ? source.count : min(source.count, start + pieces)
                 error = conversion.convert(Array(source[start..<end]), flush: flushAtEnd && end == source.count, into: &out).error
@@ -26,7 +26,7 @@ import ICU4STestSupport
             return (out.bytes.map(UInt32.init), out.offsets, error)
         }
         let source = ICU4CConverterCTests.hex(input, width: 2).map(UInt8.init)
-        var conversion = converter.toUnicode(), out = UnicodeOutput(), start = 0, error: ICUConversionError?
+        var conversion = converter.toUnicode(), out = UnicodeOutput(), start = 0, error: ConversionError?
         repeat {
             let end = pieces == 0 ? source.count : min(source.count, start + pieces)
             error = conversion.convert(Array(source[start..<end]), flush: flushAtEnd && end == source.count, into: &out).error
@@ -40,14 +40,14 @@ import ICU4STestSupport
         var wrong: [String] = []
         for fields in ICU4CConverterErrorTests.cases {
             let (function, helper, kind, codepage) = (fields[0], fields[1], fields[2], fields[3])
-            guard var converter = ICUConverter(named: codepage, names: names, tables: tables) else {
+            guard var converter = Converter(named: codepage, names: names, tables: tables) else {
                 wrong.append("\(function) \(codepage): no converter")
                 continue
             }
             let width = kind == "fromUnicode" ? 2 : 4
             let expected = ICU4CConverterCTests.hex(fields[5], width: width)
             let offsets = fields[6].isEmpty ? nil : fields[6].split(separator: ",").map { Int32($0)! }
-            func check(_ result: (output: [UInt32], offsets: [Int32], error: ICUConversionError?), _ label: String, offsetsToo: Bool) {
+            func check(_ result: (output: [UInt32], offsets: [Int32], error: ConversionError?), _ label: String, offsetsToo: Bool) {
                 var problems: [String] = []
                 // To Unicode: as many units as expected, from a buffer filled with U+FFFE first.
                 let output = kind == "toUnicode" ? Array((result.output + [UInt32](repeating: 0xFFFE, count: max(0, expected.count - result.output.count))).prefix(expected.count)) : result.output
@@ -80,7 +80,7 @@ import ICU4STestSupport
         #expect(ICU4CConverterErrorTests.cases.count == 113)
     }
 
-    func open(_ name: String) -> ICUConverter? { ICUConverter(named: name, names: LoadedData.full.converterNames, tables: LoadedData.full.converterTables) }
+    func open(_ name: String) -> Converter? { Converter(named: name, names: LoadedData.full.converterNames, tables: LoadedData.full.converterTables) }
 
     @Test func TestGetNextErrorBehaviour() throws {
         // ibm-424: 0x70 is unassigned; getNextUChar gives U_INVALID_CHAR_FOUND or U+FFFD.
@@ -91,7 +91,7 @@ import ICU4STestSupport
 
     @Test func TestAvailableConverters() {
         let names = LoadedData.full.converterNames, tables = LoadedData.full.converterTables
-        for name in ICUConverter.available(names: names, tables: tables) { #expect(open(name) != nil, "\(name)") }
+        for name in Converter.available(names: names, tables: tables) { #expect(open(name) != nil, "\(name)") }
     }
 
     /// Bytes that start a character and end there: with flush off, no error and no output; then no input with flush,
@@ -166,11 +166,11 @@ import ICU4STestSupport
 
     @Test func TestUnicodeSet() throws {
         let names = LoadedData.full.converterNames, tables = LoadedData.full.converterTables
-        func contains(_ set: ICUConverterUnicodeSet, _ range: ClosedRange<UInt32>) -> Bool {
+        func contains(_ set: ConverterUnicodeSet, _ range: ClosedRange<UInt32>) -> Bool {
             set.ranges.contains { $0.lowerBound <= range.lowerBound && range.upperBound <= $0.upperBound }
         }
         // Every available converter has a set that is not empty.
-        for name in ICUConverter.available(names: names, tables: tables) { #expect(!(open(name)!.unicodeSet().ranges.isEmpty), "\(name)") }
+        for name in Converter.available(names: names, tables: tables) { #expect(!(open(name)!.unicodeSet().ranges.isEmpty), "\(name)") }
         for name in ["UTF-7", "UTF-8", "UTF-16", "UTF-16BE", "UTF-16LE", "UTF-32", "UTF-32BE", "UTF-32LE", "SCSU", "BOCU-1", "CESU-8", "gb18030", "IMAP-mailbox-name"] {
             let set = try #require(open(name)).unicodeSet()
             #expect(contains(set, 0...0xd7ff) && contains(set, 0xe000...0x10ffff), "\(name)")

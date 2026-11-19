@@ -2,14 +2,14 @@
 // "1st", "2nd", "3rd"). The kind "plurals" (see DataBuild/kind_plurals.py).
 // The rules are read and applied as ICU4C does it (i18n/plurrule.cpp).
 
-extension ICUPluralRules: @unchecked @retroactive Sendable {}
+extension PluralRules: @unchecked @retroactive Sendable {}
 
 /// The 6 categories of CLDR. A language has some of them; every language has "other".
-public enum ICUPluralCategory: String, Sendable, CaseIterable {
+public enum PluralCategory: String, Sendable, CaseIterable {
     case zero, one, two, few, many, other
 }
 
-public enum ICUPluralType: Int, Sendable {
+public enum PluralType: Int, Sendable {
     /// For a count: "1 day", "2 days".
     case cardinal = 0
     /// For a place in an order: "1st", "2nd".
@@ -119,14 +119,14 @@ package struct CompiledPluralRules: Sendable {
     }
 
     /// For each category with a rule: conditions joined by "or", each of them relations joined by "and".
-    let rules: [(category: ICUPluralCategory, conditions: [[Relation]])]
+    let rules: [(category: PluralCategory, conditions: [[Relation]])]
 
     /// "one:i = 1 and v = 0;few:n % 10 = 2..4". A rule that the reader cannot read never applies.
     package init(_ text: String) {
-        var rules: [(ICUPluralCategory, [[Relation]])] = []
+        var rules: [(PluralCategory, [[Relation]])] = []
         for part in text.split(separator: ";") {
             let pair = part.split(separator: ":", maxSplits: 1)
-            guard pair.count == 2, let category = ICUPluralCategory(rawValue: String(pair[0])) else { continue }
+            guard pair.count == 2, let category = PluralCategory(rawValue: String(pair[0])) else { continue }
             var conditions: [[Relation]] = []
             var readable = true
             // The words of the rule: "or" between the conditions, "and" between the relations of a condition.
@@ -184,9 +184,9 @@ package struct CompiledPluralRules: Sendable {
         return result.ranges.isEmpty ? nil : result
     }
 
-    package var categories: [ICUPluralCategory] { rules.map(\.category) + [.other] }
+    package var categories: [PluralCategory] { rules.map(\.category) + [.other] }
 
-    package func category(_ operands: PluralOperands) -> ICUPluralCategory {
+    package func category(_ operands: PluralOperands) -> PluralCategory {
         for (category, conditions) in rules {
             for relations in conditions where relations.allSatisfy({ CompiledPluralRules.holds($0, operands) }) {
                 return category
@@ -216,7 +216,7 @@ package struct CompiledPluralRules: Sendable {
 }
 
 /// The plural rules of one locale.
-public struct ICUPluralRuleSet: Sendable {
+public struct PluralRuleSet: Sendable {
     package let rules: CompiledPluralRules
     /// The locale that the caller asked for, in canonical form.
     public let requestedLocale: String
@@ -224,32 +224,32 @@ public struct ICUPluralRuleSet: Sendable {
     public let isComplete: Bool
 
     /// The categories that the locale has, "other" last.
-    public var categories: [ICUPluralCategory] { rules.categories }
+    public var categories: [PluralCategory] { rules.categories }
 
-    public func category(for value: Int) -> ICUPluralCategory { rules.category(PluralOperands(value)) }
+    public func category(for value: Int) -> PluralCategory { rules.category(PluralOperands(value)) }
 
     /// A Double has no zeros at its end: 1.0 is as 1. For "1.0" as it is written, see `category(forDecimal:)`.
-    public func category(for value: Double) -> ICUPluralCategory { rules.category(PluralOperands(value)) }
+    public func category(for value: Double) -> PluralCategory { rules.category(PluralOperands(value)) }
 
     /// A number as it is written: "1.0" is not as "1" in English ("1.0 days"). nil when the text is not a number.
-    public func category(forDecimal text: String) -> ICUPluralCategory? { PluralOperands(decimal: text).map(rules.category) }
+    public func category(forDecimal text: String) -> PluralCategory? { PluralOperands(decimal: text).map(rules.category) }
 }
 
-extension ICUPluralRules {
+extension PluralRules {
     /// The rules of a locale that the code names.
-    public func rules(_ type: ICUPluralType = .cardinal, in locale: ICULocale) -> ICUPluralRuleSet {
+    public func rules(_ type: PluralType = .cardinal, in locale: ICULocale) -> PluralRuleSet {
         resolve(type, String(cString: locale.identifier))
     }
 
     /// The rules of a locale that is known only at run time.
-    public func rules(_ type: ICUPluralType = .cardinal, inLocaleIdentifier identifier: String) -> ICUPluralRuleSet {
+    public func rules(_ type: PluralType = .cardinal, inLocaleIdentifier identifier: String) -> PluralRuleSet {
         resolve(type, identifier)
     }
 
-    func resolve(_ type: ICUPluralType, _ locale: String) -> ICUPluralRuleSet {
+    func resolve(_ type: PluralType, _ locale: String) -> PluralRuleSet {
         let table = TableReader(table: self.table, locales: self.locales, kind: 7, name: "plurals")
         let place = LocaleStart(table: table, kind: "plurals", identifier: locale)
         let text = table.find(from: place.start, key: type.rawValue).map { table.string($0.reference) } ?? ""
-        return ICUPluralRuleSet(rules: CompiledPluralRules(text), requestedLocale: place.requested, isComplete: place.isComplete)
+        return PluralRuleSet(rules: CompiledPluralRules(text), requestedLocale: place.requested, isComplete: place.isComplete)
     }
 }

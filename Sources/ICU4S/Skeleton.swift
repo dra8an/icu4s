@@ -203,14 +203,14 @@ private struct Skeleton: Equatable {
 
 /// What the pattern for a skeleton takes from the skeleton, beside the fields. With no option, the hour, the
 /// minute and the second have the lengths of the pattern of the locale: "hhmm" gives "h:mm a" in English.
-public struct ICUSkeletonOptions: OptionSet, Sendable {
+public struct SkeletonOptions: OptionSet, Sendable {
     public let rawValue: Int
     public init(rawValue: Int) { self.rawValue = rawValue }
     /// The hour has the length that the skeleton gives: "hhmm" gives "hh:mm a".
-    public static let hourLength = ICUSkeletonOptions(rawValue: 1 << 11)
-    public static let minuteLength = ICUSkeletonOptions(rawValue: 1 << 12)
-    public static let secondLength = ICUSkeletonOptions(rawValue: 1 << 13)
-    public static let allLengths: ICUSkeletonOptions = [.hourLength, .minuteLength, .secondLength]
+    public static let hourLength = SkeletonOptions(rawValue: 1 << 11)
+    public static let minuteLength = SkeletonOptions(rawValue: 1 << 12)
+    public static let secondLength = SkeletonOptions(rawValue: 1 << 13)
+    public static let allLengths: SkeletonOptions = [.hourLength, .minuteLength, .secondLength]
 }
 
 /// The simple formatter of ICU with any number of arguments: "{0} ({2}: {1})".
@@ -408,7 +408,7 @@ package struct PatternGenerator {
 
     /// adjustFieldTypes of ICU4C: the fields of a pattern get the lengths that the skeleton asks for.
     private func adjusted(_ pattern: String, _ request: Skeleton, specified: Skeleton?, usesCapitalJ: Bool, fixFraction: Bool,
-                          options: ICUSkeletonOptions) -> String {
+                          options: SkeletonOptions) -> String {
         var out: [UInt8] = []
         let items = tokens(pattern)
         var index = 0
@@ -463,7 +463,7 @@ package struct PatternGenerator {
     }
 
     /// getBestAppending of ICU4C: a pattern for some fields; a field that no pattern has is added with the append items.
-    private func bestAppending(_ request: Skeleton, fields: Int, usesCapitalJ: Bool, options: ICUSkeletonOptions) -> String {
+    private func bestAppending(_ request: Skeleton, fields: Int, usesCapitalJ: Bool, options: SkeletonOptions) -> String {
         guard fields != 0, var found = bestRaw(request, include: fields) else { return "" }
         var result = adjusted(found.entry.pattern, request, specified: found.entry.skeletonWasSpecified ? found.entry.skeleton : nil,
                               usesCapitalJ: usesCapitalJ, fixFraction: false, options: options)
@@ -525,7 +525,7 @@ package struct PatternGenerator {
     }
 
     /// getBestPattern of ICU4C.
-    package func bestPattern(_ skeletonText: String, options: ICUSkeletonOptions = []) -> String {
+    package func bestPattern(_ skeletonText: String, options: SkeletonOptions = []) -> String {
         let (text, usesCapitalJ) = mapped(skeletonText)
         let request = Skeleton(text)
         guard let found = bestRaw(request, include: -1) else { return "" }

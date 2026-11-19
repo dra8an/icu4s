@@ -13,14 +13,14 @@
 import CICU4SData
 import ICU4S
 
-extension ICUDateIntervalFormat {
+extension DateIntervalFormat {
     // The C value has the 6 tables; the date format reads 4 of them.
-    var dateFormat: ICUDateFormat { ICUDateFormat(names: names, patterns: patterns, numbers: numbers, regions: regions, locales: locales) }
+    var dateFormat: DateFormat { DateFormat(names: names, patterns: patterns, numbers: numbers, regions: regions, locales: locales) }
 
     /// A formatter of intervals for a skeleton ("yMMMd", "hm"), in a calendar among those that the code names and a
     /// locale that is known only at run time. nil: the calendar is none of them.
-    public func formatter(skeleton: String, capitalization: ICUDateCapitalization = .none, calendarIdentifier: String = "gregorian",
-                          among calendars: [ICUCalendarIdentifier], inLocaleIdentifier identifier: String) -> ICUDateIntervalFormatter? {
+    public func formatter(skeleton: String, capitalization: DateCapitalization = .none, calendarIdentifier: String = "gregorian",
+                          among calendars: [CalendarIdentifier], inLocaleIdentifier identifier: String) -> ICUDateIntervalFormatter? {
         let format = dateFormat
         guard let calendar = format.chosen(calendarIdentifier, calendars) else { return nil }
         return ICUDateIntervalFormatter(format: format, intervals: intervals, skeleton: skeleton, capitalization: capitalization,
@@ -50,12 +50,12 @@ public struct ICUDateIntervalFormatter: Sendable {
     /// date and a time (fDatePattern, fTimePattern, fDateTimeFormat). nil where ICU4C has none.
     let datePattern: String?, timePattern: String?, glue: String?
     let fallback: String
-    let capitalization: ICUDateCapitalization
+    let capitalization: DateCapitalization
     /// The numbering of the year as "元" for the Japanese calendar of ja; nil otherwise.
     let gannen: Digits?
 
-    init?(format: ICUDateFormat, intervals: UnsafePointer<UInt8>, skeleton: String, capitalization: ICUDateCapitalization,
-          calendar: ICUCalendarIdentifier, locale: String) {
+    init?(format: DateFormat, intervals: UnsafePointer<UInt8>, skeleton: String, capitalization: DateCapitalization,
+          calendar: CalendarIdentifier, locale: String) {
         // The generator of best patterns, and the tables, as the formatter for the skeleton finds them.
         final class Captured {
             var generator = PatternGenerator()
@@ -94,7 +94,7 @@ public struct ICUDateIntervalFormatter: Sendable {
         var glue: String?
         if !split.time.isEmpty && !split.date.isEmpty {
             // DateTimePatterns[kDateTime] of the Gregorian calendar, whatever the calendar: the medium date-time pattern.
-            if let text = patterns.text(from: captured.start, group: 1 << 8 | 2, item: ICUDateStyle.medium.rawValue, kind: "dates/patterns") {
+            if let text = patterns.text(from: captured.start, group: 1 << 8 | 2, item: DateStyle.medium.rawValue, kind: "dates/patterns") {
                 let pattern = String(text.split(separator: "\u{1F}", maxSplits: 1, omittingEmptySubsequences: false)[0])
                 if pattern.utf16.count >= 3 { glue = pattern }
             }
@@ -109,7 +109,7 @@ public struct ICUDateIntervalFormatter: Sendable {
     /// The text of an interval between two points in time in a time zone (seconds from 1 January 1970 UTC).
     public func format(fromSecondsSince1970 from: Double, toSecondsSince1970 to: Double, in zone: ICUTimeZone) -> String {
         let a = base.fields(secondsSince1970: from, in: zone), b = base.fields(secondsSince1970: to, in: zone)
-        func values(_ f: ICUDateFields) -> [Int] {
+        func values(_ f: DateFields) -> [Int] {
             [f.era, f.year, f.month, f.day, f.hour < 12 ? 0 : 1, f.hour % 12, f.minute, f.second, f.millisecond]
         }
         let (first, second) = (values(a.0), values(b.0))
@@ -136,21 +136,21 @@ public struct ICUDateIntervalFormatter: Sendable {
     }
 
     /// One date with a pattern; `capitalize`: with the capitalization of the formatter (else none).
-    private func text(_ pattern: String, _ capitalize: Bool, _ value: (ICUDateFields, ZoneContext)) -> String {
+    private func text(_ pattern: String, _ capitalize: Bool, _ value: (DateFields, ZoneContext)) -> String {
         var formatter = pattern == base.pattern ? base : base.applyingPattern(pattern, gannen: gannen)
         formatter.capitalization = capitalize ? capitalization : .none
         return formatter.format(value.0, value.1)
     }
 
     /// fallbackFormatRange: the two dates in the fallback pattern of the locale.
-    private func range(_ pattern: String, _ capitalize: Bool, _ a: (ICUDateFields, ZoneContext), _ b: (ICUDateFields, ZoneContext)) -> String {
+    private func range(_ pattern: String, _ capitalize: Bool, _ a: (DateFields, ZoneContext), _ b: (DateFields, ZoneContext)) -> String {
         let (t, zeroFirst) = ICUDateIntervalFormatter.twoParts(fallback)
         return zeroFirst ? t[0] + text(pattern, capitalize, a) + t[1] + text(pattern, false, b) + t[2]
                          : t[0] + text(pattern, capitalize, b) + t[1] + text(pattern, false, a) + t[2]
     }
 
     /// fallbackFormat: on the same day with a date and a time, the date once and the range of the times.
-    private func fallbackFormat(_ pattern: String, _ sameDay: Bool, _ a: (ICUDateFields, ZoneContext), _ b: (ICUDateFields, ZoneContext)) -> String {
+    private func fallbackFormat(_ pattern: String, _ sameDay: Bool, _ a: (DateFields, ZoneContext), _ b: (DateFields, ZoneContext)) -> String {
         guard sameDay, let datePattern, let timePattern, let glue else { return range(pattern, true, a, b) }
         let (t, timeFirst) = ICUDateIntervalFormatter.twoParts(glue)
         if timeFirst {

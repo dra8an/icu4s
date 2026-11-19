@@ -7,7 +7,7 @@ import ICU4STestSupport
 @Suite struct ICU4CConverterJitterbugTests {
     let names = LoadedData.full.converterNames, tables = LoadedData.full.converterTables
 
-    func open(_ name: String) -> ICUConverter? { ICUConverter(named: name, names: names, tables: tables) }
+    func open(_ name: String) -> Converter? { Converter(named: name, names: names, tables: tables) }
 
     /// ISO-2022-JP: CR LF after ESC ( J, twice; and back.
     @Test func TestJitterbug2346() throws {

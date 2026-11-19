@@ -8,8 +8,8 @@ import ICU4S
 import ICU4SDisplayNames
 
 /// The display names of one locale, with settings.
-public struct ICULocaleNames: Sendable {
-    public let options: ICUDisplayNameOptions
+public struct LocaleNamesFormatter: Sendable {
+    public let options: DisplayNameOptions
     /// The locale that the caller asked for, in canonical form.
     public let requestedLocale: String
     /// True when the data has all that the full data has for the locale, in each of its 4 kinds.
@@ -33,7 +33,7 @@ public struct ICULocaleNames: Sendable {
     var scripts: NameSource? { codes.scripts }
     var regions: NameSource? { codes.regions }
 
-    init(languages: TableReader, scripts: TableReader, regions: TableReader, names: TableReader, locale: String, options: ICUDisplayNameOptions) {
+    init(languages: TableReader, scripts: TableReader, regions: TableReader, names: TableReader, locale: String, options: DisplayNameOptions) {
         self.options = options
         var codes = CodeNameLookup(languages: languages, scripts: scripts, regions: regions, locale: locale, options: options)
         // Another form of a code of a language, as ICU4C's Locale gives it.
@@ -81,21 +81,21 @@ public struct ICULocaleNames: Sendable {
     public func regionDisplayName(_ code: String) -> String? { codes.regionDisplayName(code) }
 
     func name(group: Int, _ code: String) -> String? {
-        names?.text(group << 28 | ICULocaleNames.number(code))
+        names?.text(group << 28 | LocaleNamesFormatter.number(code))
     }
 
     func variantName(_ code: String) -> String? { name(group: 0, code) ?? (options.substitute ? code : nil) }
 
     /// The name of a variant: "Valencian" for "VALENCIA".
     public func variantDisplayName(_ code: String) -> String? {
-        variantName(code).map { adjusted($0, usage: ICULocaleNames.usages.variant) }
+        variantName(code).map { adjusted($0, usage: LocaleNamesFormatter.usages.variant) }
     }
 
     func keyName(_ key: String) -> String? { name(group: 1, key) ?? (options.substitute ? key : nil) }
 
     /// The name of a key of a locale: "Calendar" for "calendar".
     public func keyDisplayName(_ key: String) -> String? {
-        keyName(key).map { adjusted($0, usage: ICULocaleNames.usages.key) }
+        keyName(key).map { adjusted($0, usage: LocaleNamesFormatter.usages.key) }
     }
 
     func keyValueName(key: String, value: String) -> String? {
@@ -110,7 +110,7 @@ public struct ICULocaleNames: Sendable {
 
     /// The name of a value of a key: "Gregorian Calendar" for "calendar" and "gregorian".
     public func keyValueDisplayName(key: String, value: String) -> String? {
-        keyValueName(key: key, value: value).map { adjusted($0, usage: ICULocaleNames.usages.keyValue) }
+        keyValueName(key: key, value: value).map { adjusted($0, usage: LocaleNamesFormatter.usages.keyValue) }
     }
 
     /// The name of a locale: "English (United States)", "Chinese (Traditional, Taiwan)". nil for an identifier
@@ -172,27 +172,27 @@ public struct ICULocaleNames: Sendable {
         }
         // As ICU4C 80: an identifier with "@" and no keyword after it ("en_US@FOO") and more than a language has
         // an empty name (the list of its keywords is an error, and the error stops the pattern).
-        if !remainder.isEmpty, parts.keywords.isEmpty, parts.name.contains("@") { return adjusted("", usage: ICULocaleNames.usages.language) }
+        if !remainder.isEmpty, parts.keywords.isEmpty, parts.name.contains("@") { return adjusted("", usage: LocaleNamesFormatter.usages.language) }
         let whole = remainder.isEmpty ? result! : icuSimpleFormat(pattern, [result!, remainder])
-        return adjusted(whole, usage: ICULocaleNames.usages.language)
+        return adjusted(whole, usage: LocaleNamesFormatter.usages.language)
     }
 }
 
-extension ICULocaleDisplayNames: @unchecked @retroactive Sendable {}
+extension LocaleDisplayNames: @unchecked @retroactive Sendable {}
 
-extension ICULocaleDisplayNames {
+extension LocaleDisplayNames {
     /// The display names in a locale that the code names.
-    public func names(_ options: ICUDisplayNameOptions = ICUDisplayNameOptions(), in locale: ICULocale) -> ICULocaleNames {
+    public func names(_ options: DisplayNameOptions = DisplayNameOptions(), in locale: ICULocale) -> LocaleNamesFormatter {
         resolve(options, String(cString: locale.identifier))
     }
 
     /// The display names in a locale that is known only at run time.
-    public func names(_ options: ICUDisplayNameOptions = ICUDisplayNameOptions(), inLocaleIdentifier identifier: String) -> ICULocaleNames {
+    public func names(_ options: DisplayNameOptions = DisplayNameOptions(), inLocaleIdentifier identifier: String) -> LocaleNamesFormatter {
         resolve(options, identifier)
     }
 
-    func resolve(_ options: ICUDisplayNameOptions, _ locale: String) -> ICULocaleNames {
-        ICULocaleNames(languages: TableReader(table: self.languages, locales: self.locales, kind: 12, name: "names/languages"),
+    func resolve(_ options: DisplayNameOptions, _ locale: String) -> LocaleNamesFormatter {
+        LocaleNamesFormatter(languages: TableReader(table: self.languages, locales: self.locales, kind: 12, name: "names/languages"),
                        scripts: TableReader(table: self.scripts, locales: self.locales, kind: 13, name: "names/scripts"),
                        regions: TableReader(table: self.regions, locales: self.locales, kind: 1, name: "names/regions"),
                        names: TableReader(table: self.names, locales: self.locales, kind: 14, name: "names/locales"),

@@ -56,10 +56,10 @@ struct SCSUToUnicode: ToUnicodeMachine {
 
     mutating func reset() { self = SCSUToUnicode() }
 
-    mutating func toUnicode(_ source: [UInt8], _ position: inout Int, flush: Bool, _ out: inout UnicodeOutput) -> ICUConversionError? {
+    mutating func toUnicode(_ source: [UInt8], _ position: inout Int, flush: Bool, _ out: inout UnicodeOutput) -> ConversionError? {
         var sourceIndex = state == .readCommand ? position : -1
         var nextSourceIndex = position
-        var error: ICUConversionError?
+        var error: ConversionError?
         /// A character of a window: above U+FFFF it is 2 units.
         func write(_ c: UInt32, _ out: inout UnicodeOutput) { out.append(codePoint: c, sourceIndex) }
         modes: while true {
@@ -258,7 +258,7 @@ struct SCSUFromUnicode: FromUnicodeMachine {
         windowUse[i] = window
     }
 
-    mutating func fromUnicode(_ source: [UInt16], _ position: inout Int, flush: Bool, _ out: inout BytesOutput) -> ICUConversionError? {
+    mutating func fromUnicode(_ source: [UInt16], _ position: inout Int, flush: Bool, _ out: inout BytesOutput) -> ConversionError? {
         var currentOffset = dynamicOffsets[dynamicWindow]
         var resumed = pending != 0
         while resumed || position < source.count {
@@ -275,7 +275,7 @@ struct SCSUFromUnicode: FromUnicodeMachine {
             }
             var lead: UInt32 = 0, trail: UInt32 = 0
             /// A surrogate: with its partner it is one character. false: the conversion stops here.
-            func pair(_ c: inout UInt32, _ machine: inout SCSUFromUnicode, _ error: inout ICUConversionError?) -> Bool {
+            func pair(_ c: inout UInt32, _ machine: inout SCSUFromUnicode, _ error: inout ConversionError?) -> Bool {
                 guard c & 0x400 == 0 else {
                     (machine.pending, error) = (c, .illegalCharacter)
                     return false
@@ -294,7 +294,7 @@ struct SCSUFromUnicode: FromUnicodeMachine {
                 c = (c << 10) + trail - ((0xD800 << 10) + 0xDC00 - 0x10000)
                 return true
             }
-            var error: ICUConversionError?
+            var error: ConversionError?
             let next: UInt32? = position < source.count ? UInt32(source[position]) : nil
             if isSingleByteMode {
                 if c &- 0x20 <= 0x5F || SCSU.isDirectControl(c) {

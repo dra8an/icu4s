@@ -100,7 +100,7 @@ struct LMBCSToUnicode: ToUnicodeMachine {
 
     /// _LMBCSGetNextUCharWorker: one character from `at`; the error U_TRUNCATED for one that the input cuts off
     /// (then `at` is at the end), U_INVALID for a group byte with no character set.
-    func nextUnit(_ source: [UInt8], _ at: inout Int) -> (UInt32, ICUConversionError?) {
+    func nextUnit(_ source: [UInt8], _ at: inout Int) -> (UInt32, ConversionError?) {
         let byte = Int(source[at])
         at += 1
         var truncated = false
@@ -162,10 +162,10 @@ struct LMBCSToUnicode: ToUnicodeMachine {
         return (table.stateTable[byte] & 0xffff, nil)
     }
 
-    mutating func toUnicode(_ source: [UInt8], _ position: inout Int, flush: Bool, _ out: inout UnicodeOutput) -> ICUConversionError? {
+    mutating func toUnicode(_ source: [UInt8], _ position: inout Int, flush: Bool, _ out: inout UnicodeOutput) -> ConversionError? {
         while position < source.count {
             let start = position
-            var unit: UInt32, error: ICUConversionError?, errorBytes: [UInt8]
+            var unit: UInt32, error: ConversionError?, errorBytes: [UInt8]
             if !pending.isEmpty {
                 // The bytes of a character that an earlier call cut off, with up to 3 bytes in all from this one.
                 let old = pending
@@ -237,7 +237,7 @@ struct LMBCSFromUnicode: FromUnicodeMachine {
         return low == 0 ? [0x14, 0xF6, high] : [0x14, high, low]
     }
 
-    mutating func fromUnicode(_ source: [UInt16], _ position: inout Int, flush: Bool, _ out: inout BytesOutput) -> ICUConversionError? {
+    mutating func fromUnicode(_ source: [UInt16], _ position: inout Int, flush: Bool, _ out: inout BytesOutput) -> ConversionError? {
         // The last group that worked: in ICU4C, for one call.
         var last = 0
         while position < source.count {

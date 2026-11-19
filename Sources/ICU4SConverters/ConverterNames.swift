@@ -8,7 +8,7 @@
 
 import ICU4S
 
-extension ICUConverterNames: @unchecked @retroactive Sendable {}
+extension ConverterNames: @unchecked @retroactive Sendable {}
 
 /// ICU4C's alias table, in place.
 struct AliasTable {
@@ -152,7 +152,7 @@ struct AliasTable {
     }
 }
 
-extension ICUConverterNames {
+extension ConverterNames {
     var aliasTable: AliasTable {
         let reader = TableReader(table: self.table, locales: self.locales, kind: 16, name: "converters/names")
         let root = LocaleStart(table: reader, kind: "converters/names", identifier: "und").start
@@ -271,16 +271,16 @@ struct ConverterNamePieces {
     }
 }
 
-extension ICUConverter {
+extension Converter {
     /// A converter by any name of it, with options, as ICU4C's ucnv_open: "windows-1252", "Shift_JIS", "utf8",
     /// "UnicodeBig", "UTF-16,version=1", "SCSU,locale=ja". The name is found in `names`; a converter with a mapping
     /// table comes from `tables`. nil: no converter has the name, or this library does not have that converter yet.
-    public init?(named name: String, names: ICUConverterNames, tables: ICUConverterTables? = nil) {
+    public init?(named name: String, names: ConverterNames, tables: ConverterTables? = nil) {
         var pieces = ConverterNamePieces()
         guard let base = pieces.parse(name) else { return nil }
         // A name that is not in the list of names: ICU4C's names of its algorithmic converters, compared as names are
         // (getAlgorithmicTypeFromName): "iscii", "utf16platformendian".
-        var canonical = ICUConverter.algorithmicTypes[String(decoding: AliasTable.stripped(Array(base.utf8)), as: UTF8.self)] ?? base
+        var canonical = Converter.algorithmicTypes[String(decoding: AliasTable.stripped(Array(base.utf8)), as: UTF8.self)] ?? base
         if let found = names.canonicalName(of: base) {
             canonical = found
             // A canonical name can have options of its own ("UTF-16BE,version=1" of "UnicodeBig").
@@ -301,7 +301,7 @@ extension ICUConverter {
         let locale = Array(pieces.locale.utf8)
         if canonical == "SCSU" && locale.starts(with: Array("ja".utf8)) && (locale.count == 2 || locale[2] == 0x5F) { full += ",locale=ja" }
         if canonical == "ISCII" {
-            guard let converter = ICUConverter.iscii(version: pieces.version) else { return nil }
+            guard let converter = Converter.iscii(version: pieces.version) else { return nil }
             self = converter
         } else if canonical.hasPrefix("LMBCS-") {
             guard let converter = tables?.converter(named: canonical + (pieces.locale.isEmpty ? "" : ",locale=\(pieces.locale)")) else { return nil }
@@ -309,7 +309,7 @@ extension ICUConverter {
         } else if canonical == "ISO_2022" {
             guard let converter = tables?.converter(named: "ISO_2022,locale=\(pieces.locale),version=\(pieces.version)") else { return nil }
             self = converter
-        } else if let converter = ICUConverter.algorithmic(named: full) {
+        } else if let converter = Converter.algorithmic(named: full) {
             self = converter
         } else if let converter = tables?.converter(named: canonical, swapLFNL: pieces.swapLFNL) {
             self = converter
@@ -319,7 +319,7 @@ extension ICUConverter {
     }
 }
 
-extension ICUConverter {
+extension Converter {
     /// ICU4C's cnvNameType: the stripped names of its algorithmic converters (for a little-endian platform), with the
     /// base name of each here.
     static let algorithmicTypes: [String: String] = [
@@ -332,7 +332,7 @@ extension ICUConverter {
     ]
 }
 
-extension ICUConverterNames {
+extension ConverterNames {
     /// Whether ucnv_open gives U_AMBIGUOUS_ALIAS_WARNING for a name: the name is one of more than one converter, or
     /// the converter loads a table by such a name (ISO-2022-JP loads "Shift-JIS", HZ "GBK", ...), whose warning
     /// ICU4C passes on.
@@ -341,7 +341,7 @@ extension ICUConverterNames {
         guard let base = pieces.parse(name) else { return false }
         if isAmbiguous(base) { return true }
         // The converter, found as ucnv_open finds it.
-        var canonical = ICUConverter.algorithmicTypes[String(decoding: AliasTable.stripped(Array(base.utf8)), as: UTF8.self)] ?? base
+        var canonical = Converter.algorithmicTypes[String(decoding: AliasTable.stripped(Array(base.utf8)), as: UTF8.self)] ?? base
         if let found = canonicalName(of: base) {
             canonical = found.contains(",") ? pieces.parse(found) ?? found : found
         }

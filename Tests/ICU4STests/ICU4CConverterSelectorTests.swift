@@ -11,7 +11,7 @@ import ICU4STestSupport
 @Suite struct ICU4CConverterSelectorTests {
     @Test func TestSelector() throws {
         let names = LoadedData.full.converterNames, tables = LoadedData.full.converterTables
-        let available = ICUConverter.available(names: names, tables: tables), count = available.count
+        let available = Converter.available(names: names, tables: tables), count = available.count
         var text = [UInt8](try Data(contentsOf: URL(fileURLWithPath: LoadedData.checkout + "/Tests/Golden/ConverterSelectorTestUTF8.txt")))
         if text.starts(with: [0xEF, 0xBB, 0xBF]) { text.removeFirst(3) }
         let strings = text.split(separator: 0x23, omittingEmptySubsequences: false).map { String(decoding: $0, as: UTF8.self) }
@@ -32,17 +32,17 @@ import ICU4STestSupport
                      encodings(5, (count + 19) / 20, 20), encodings(2, 3, (count + 2) / 3), encodings(0, 1, count)].filter { $0.count <= 25 }
         #expect(lists.count == 5)
         let excludedSets: [[ClosedRange<UInt32>]] = [[], [30...530], [60...1060]]
-        var sets: [ICUUnicodeSetKind: [String: [ClosedRange<UInt32>]]] = [:]
-        for kind in [ICUUnicodeSetKind.roundtrip, .roundtripAndFallback] {
-            for name in Set(lists.joined()) { sets[kind, default: [:]][name] = ICUConverter(named: name, names: names, tables: tables)!.unicodeSet(kind).ranges }
+        var sets: [UnicodeSetKind: [String: [ClosedRange<UInt32>]]] = [:]
+        for kind in [UnicodeSetKind.roundtrip, .roundtripAndFallback] {
+            for name in Set(lists.joined()) { sets[kind, default: [:]][name] = Converter(named: name, names: names, tables: tables)!.unicodeSet(kind).ranges }
         }
         let codePoints = strings.map { Array(Set($0.unicodeScalars.map(\.value))) }
         for (index, list) in lists.enumerated() {
             let excluded = excludedSets[index % 3]
-            for kind in [ICUUnicodeSetKind.roundtrip, .roundtripAndFallback] {
+            for kind in [UnicodeSetKind.roundtrip, .roundtripAndFallback] {
                 // The public initializer for the first list; the sets made above for the others.
-                let selector = index == 0 ? try #require(ICUConverterSelector(names: list, excluding: excluded, kind: kind, converterNames: names, tables: tables))
-                    : ICUConverterSelector(names: list, sets: list.map { sets[kind]![$0]! }, excluding: excluded)
+                let selector = index == 0 ? try #require(ConverterSelector(names: list, excluding: excluded, kind: kind, converterNames: names, tables: tables))
+                    : ConverterSelector(names: list, sets: list.map { sets[kind]![$0]! }, excluding: excluded)
                 for (number, string) in strings.enumerated() {
                     // By hand: each converter whose set, with the excluded code points, has every code point.
                     let manual = list.filter { name in

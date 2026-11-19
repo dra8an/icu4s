@@ -28,7 +28,7 @@ struct UTF16ToUnicode: ToUnicodeMachine {
         mode = order != .detect && version == 0 ? (order == .big ? 8 : 9) : 0
     }
 
-    mutating func toUnicode(_ source: [UInt8], _ position: inout Int, flush: Bool, _ out: inout UnicodeOutput) -> ICUConversionError? {
+    mutating func toUnicode(_ source: [UInt8], _ position: inout Int, flush: Bool, _ out: inout UnicodeOutput) -> ConversionError? {
         // The bytes that earlier pieces left, and the new ones.
         let base = pending.count + unread.count, first = position
         let input = pending + unread + source[position...]
@@ -111,7 +111,7 @@ struct UTF16FromUnicode: FromUnicodeMachine {
 
     mutating func reset() { (pending, needsMark) = (0, hasMark) }
 
-    mutating func fromUnicode(_ source: [UInt16], _ position: inout Int, flush: Bool, _ out: inout BytesOutput) -> ICUConversionError? {
+    mutating func fromUnicode(_ source: [UInt16], _ position: inout Int, flush: Bool, _ out: inout BytesOutput) -> ConversionError? {
         // As in ICU4C: with no input, nothing is written, not even the byte order mark.
         guard position < source.count else { return nil }
         func write(_ unit: UInt16, _ offset: Int, _ out: inout BytesOutput) {
@@ -170,7 +170,7 @@ struct UTF32ToUnicode: ToUnicodeMachine {
         mode = order == .big ? 8 : order == .little ? 9 : 0
     }
 
-    mutating func toUnicode(_ source: [UInt8], _ position: inout Int, flush: Bool, _ out: inout UnicodeOutput) -> ICUConversionError? {
+    mutating func toUnicode(_ source: [UInt8], _ position: inout Int, flush: Bool, _ out: inout UnicodeOutput) -> ConversionError? {
         let base = pending.count, first = position
         let input = pending + source[position...]
         pending = []
@@ -222,7 +222,7 @@ struct UTF32FromUnicode: FromUnicodeMachine {
 
     mutating func reset() { (pending, needsMark) = (0, hasMark) }
 
-    mutating func fromUnicode(_ source: [UInt16], _ position: inout Int, flush: Bool, _ out: inout BytesOutput) -> ICUConversionError? {
+    mutating func fromUnicode(_ source: [UInt16], _ position: inout Int, flush: Bool, _ out: inout BytesOutput) -> ConversionError? {
         guard position < source.count else { return nil }
         func write(_ ch: UInt32, _ offset: Int, _ out: inout BytesOutput) {
             let bytes = [0, UInt8(ch >> 16 & 0x1F), UInt8(ch >> 8 & 0xFF), UInt8(ch & 0xFF)]

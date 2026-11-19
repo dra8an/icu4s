@@ -493,7 +493,7 @@ struct ComplexUnitsConverter: Sendable {
     }
 }
 
-extension ICUUnitConversion {
+extension UnitConversion {
     var data: ConversionData {
         ConversionData(table: TableReader(table: self.conversion, locales: self.locales, kind: 11, name: "units/conversion"),
                        units: UnitData(table: TableReader(table: self.units, locales: self.locales, kind: 10, name: "units"), locale: "und"))

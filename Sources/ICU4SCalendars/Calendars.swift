@@ -20,7 +20,7 @@ func fields<C: CalendarProtocol>(_ calendar: C, _ seconds: Double, _ offset: Int
     // The time of day and the day of the week are the same in every calendar.
     var fields = icu4s_date_fields()
     icu4s_fields_gregorian(seconds, offset, &fields)
-    let local = ICUDateFields.milliseconds(seconds) + Double(offset) * 1000
+    let local = DateFields.milliseconds(seconds) + Double(offset) * 1000
     let date = Date.fromRataDie(RataDie.fromUnixEpochDays(Int64((local / 86_400_000).rounded(.down))), calendar: calendar)
     fields.era = 0
     fields.year = date.extendedYear

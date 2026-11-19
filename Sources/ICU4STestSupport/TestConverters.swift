@@ -21,8 +21,8 @@ public enum TestConverters {
     }()
 
     /// A test converter by its name ("test1"); nil if there is none.
-    public static func converter(named name: String) -> ICUConverter? {
+    public static func converter(named name: String) -> Converter? {
         guard let data = tables[name] else { return nil }
-        return ICUConverter.fromTable(UnsafeRawPointer(data), name: name, base: { tables[$0].map { UnsafeRawPointer($0) } })
+        return Converter.fromTable(UnsafeRawPointer(data), name: name, base: { tables[$0].map { UnsafeRawPointer($0) } })
     }
 }

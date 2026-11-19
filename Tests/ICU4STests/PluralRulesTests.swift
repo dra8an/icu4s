@@ -52,7 +52,7 @@ import ICU4STestSupport
 
     /// ICU4C 80: 255 numbers, cardinal and ordinal, in the sample locales.
     @Test func againstICU4C() {
-        var rules: [String: ICUPluralRuleSet] = [:]
+        var rules: [String: PluralRuleSet] = [:]
         var same = 0, different = 0
         for line in golden("plurals-icu4c.txt") {
             let fields = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)

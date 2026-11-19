@@ -11,8 +11,8 @@ import ICU4SDataKit
 import ICU4STestSupport
 
 @Suite struct LocaleDisplayNamesTests {
-    func names(_ locale: String = "en", _ change: (inout ICUDisplayNameOptions) -> Void = { _ in }) -> ICULocaleNames {
-        var options = ICUDisplayNameOptions()
+    func names(_ locale: String = "en", _ change: (inout DisplayNameOptions) -> Void = { _ in }) -> LocaleNamesFormatter {
+        var options = DisplayNameOptions()
         change(&options)
         return full.localeDisplayNames.names(options, inLocaleIdentifier: locale)
     }
@@ -104,10 +104,10 @@ import ICU4STestSupport
 
     /// The values for one kind of names: the same names as the value for all 4 kinds gives.
     @Test func oneKindOfNames() {
-        var short = ICUDisplayNameOptions()
+        var short = DisplayNameOptions()
         short.shortNames = true
         for locale in ["en", "de", "cs", "ja", "pt-PT"] {
-            for options in [ICUDisplayNameOptions(), short] {
+            for options in [DisplayNameOptions(), short] {
                 let all = full.localeDisplayNames.names(options, inLocaleIdentifier: locale)
                 let languages = full.languageNames.names(options, inLocaleIdentifier: locale), scripts = full.scriptNames.names(options, inLocaleIdentifier: locale)
                 let regions = full.regions.regionNames(options, inLocaleIdentifier: locale)
@@ -117,7 +117,7 @@ import ICU4STestSupport
                 #expect(languages.isComplete && scripts.isComplete && regions.isComplete && all.isComplete)
             }
         }
-        var menu = ICUDisplayNameOptions()
+        var menu = DisplayNameOptions()
         menu.capitalization = .uiListOrMenu
         #expect(full.languageNames.names(menu, inLocaleIdentifier: "cs")["de"] == "Němčina")
     }
@@ -141,13 +141,13 @@ import ICU4STestSupport
     /// ICU4C 80: each 6th of 2,726 items and the identifiers with special parts, with 8 settings, and the older
     /// functions (uloc_getDisplayName and its parts) for these identifiers, in 5 locales.
     @Test func againstICU4C() {
-        var sets: [String: ICULocaleNames] = [:]
+        var sets: [String: LocaleNamesFormatter] = [:]
         var same = 0, different: [String] = []
         for line in golden("locale-names-icu4c.txt") {
             let fields = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
             let key = fields[0] + "\t" + fields[1]
             if sets[key] == nil {
-                var options = ICUDisplayNameOptions()
+                var options = DisplayNameOptions()
                 switch fields[1] {
                 case "dialect": options.dialectNames = true
                 case "short": options.shortNames = true

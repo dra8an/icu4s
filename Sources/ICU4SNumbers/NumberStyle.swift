@@ -8,13 +8,13 @@ import CICU4SData
 import ICU4S
 
 /// The styles of a locale for a number. The decimal style has at most 3 digits after the decimal point in most
-/// locales (the default settings of `ICUNumberOptions` have 6); the percent style multiplies by 100.
-public enum ICUNumberStyle: Int, Sendable {
+/// locales (the default settings of `NumberOptions` have 6); the percent style multiplies by 100.
+public enum NumberStyle: Int, Sendable {
     case decimal = 0, percent = 1, scientific = 2
 }
 
 /// The styles of a locale for an amount of money.
-public enum ICUCurrencyStyle: Int, Sendable {
+public enum CurrencyStyle: Int, Sendable {
     /// "$1,234.50", "-$5.00".
     case standard = 3
     /// "($5.00)" for a negative amount, where the locale has such a form.
@@ -57,7 +57,7 @@ struct DecimalFormatProperties: Sendable {
     var positiveSuffix: String?
     var positiveSuffixPattern: String?
     var roundingIncrement = 0.0
-    var roundingMode: ICURoundingMode?
+    var roundingMode: RoundingMode?
     var secondaryGroupingSize = -1
     var signAlwaysShown = false
 
@@ -263,7 +263,7 @@ extension NumberPattern {
     }
 }
 
-extension ICUNumberOptions {
+extension NumberOptions {
     /// The settings that a number pattern gives. nil for a pattern with an error.
     ///
     /// The pattern decides the digits, the groups, the notation, the padding and the text around the number
@@ -324,7 +324,7 @@ extension ICUNumberOptions {
             minInt = minInt <= 0 ? 1 : minInt > limit ? 1 : minInt
             maxInt = maxInt < 0 ? -1 : maxInt < minInt ? minInt : maxInt > limit ? -1 : maxInt
         }
-        var chosen: ICUNumberPrecision?
+        var chosen: NumberPrecision?
         if let cash = properties.currencyCash {
             chosen = .currency(cash: cash)
         } else if properties.roundingIncrement != 0 {
@@ -406,49 +406,49 @@ extension ICUNumberOptions {
     }
 }
 
-extension ICUNumberFormat {
+extension NumberFormat {
     /// A formatter for a style of a locale that the code names.
-    public func formatter(style: ICUNumberStyle, in locale: ICULocale) -> ICUNumberFormatter {
-        var options = ICUNumberOptions()
+    public func formatter(style: NumberStyle, in locale: ICULocale) -> ICUNumberFormatter {
+        var options = NumberOptions()
         options.patternStyle = style.rawValue
         return resolve(options, String(cString: locale.identifier))
     }
 
     /// A formatter for a style of a locale that is known only at run time.
-    public func formatter(style: ICUNumberStyle, inLocaleIdentifier identifier: String) -> ICUNumberFormatter {
-        var options = ICUNumberOptions()
+    public func formatter(style: NumberStyle, inLocaleIdentifier identifier: String) -> ICUNumberFormatter {
+        var options = NumberOptions()
         options.patternStyle = style.rawValue
         return resolve(options, identifier)
     }
 
     /// A formatter for a number pattern ("#,##0.00"), with the symbols of a locale that the code names. nil for a pattern with an error.
     public func formatter(pattern: String, in locale: ICULocale) -> ICUNumberFormatter? {
-        ICUNumberOptions(pattern: pattern).map { resolve($0, String(cString: locale.identifier)) }
+        NumberOptions(pattern: pattern).map { resolve($0, String(cString: locale.identifier)) }
     }
 
     /// A formatter for a number pattern, with the symbols of a locale that is known only at run time.
     public func formatter(pattern: String, inLocaleIdentifier identifier: String) -> ICUNumberFormatter? {
-        ICUNumberOptions(pattern: pattern).map { resolve($0, identifier) }
+        NumberOptions(pattern: pattern).map { resolve($0, identifier) }
     }
 }
 
-extension ICUCurrencyFormat {
+extension CurrencyFormat {
     /// A formatter for a currency style of a locale, with a currency and a locale that the code names.
-    public func formatter(style: ICUCurrencyStyle, currency: ICUCurrencyIdentifier, in locale: ICULocale) -> ICUNumberFormatter {
-        var options = ICUNumberOptions()
+    public func formatter(style: CurrencyStyle, currency: CurrencyIdentifier, in locale: ICULocale) -> ICUNumberFormatter {
+        var options = NumberOptions()
         options.patternStyle = style.rawValue
         return resolve(String(cString: currency.code), options, String(cString: locale.identifier))
     }
 
     /// A formatter for a currency style of a locale, with a currency and a locale that are known only at run time.
-    public func formatter(style: ICUCurrencyStyle, currencyCode: String, inLocaleIdentifier identifier: String) -> ICUNumberFormatter {
-        var options = ICUNumberOptions()
+    public func formatter(style: CurrencyStyle, currencyCode: String, inLocaleIdentifier identifier: String) -> ICUNumberFormatter {
+        var options = NumberOptions()
         options.patternStyle = style.rawValue
         return resolve(currencyCode, options, identifier)
     }
 
     /// A formatter for a pattern with a currency sign ("¤ #,##0.00"), with a currency and a locale that are known only at run time.
     public func formatter(pattern: String, currencyCode: String, inLocaleIdentifier identifier: String) -> ICUNumberFormatter? {
-        ICUNumberOptions(pattern: pattern).map { resolve(currencyCode, $0, identifier) }
+        NumberOptions(pattern: pattern).map { resolve(currencyCode, $0, identifier) }
     }
 }

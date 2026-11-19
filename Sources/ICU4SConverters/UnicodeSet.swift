@@ -3,13 +3,13 @@
 
 /// The set that ucnv_getUnicodeSet fills: code points as ranges in rising order, and strings (of the extension
 /// tables: more than one code point that are one character of the charset), sorted.
-public struct ICUConverterUnicodeSet: Sendable, Equatable {
+public struct ConverterUnicodeSet: Sendable, Equatable {
     public var ranges: [ClosedRange<UInt32>]
     public var strings: [[UInt16]]
 }
 
 /// Which set: ICU4C's UCNV_ROUNDTRIP_SET and UCNV_ROUNDTRIP_AND_FALLBACK_SET.
-public enum ICUUnicodeSetKind: Sendable {
+public enum UnicodeSetKind: Sendable {
     case roundtrip, roundtripAndFallback
 }
 
@@ -29,7 +29,7 @@ struct UnicodeSetBuilder {
     mutating func remove(_ range: ClosedRange<UInt32>) { for c in range { remove(c) } }
     mutating func addString(_ s: [UInt16]) { strings.insert(s) }
 
-    var set: ICUConverterUnicodeSet {
+    var set: ConverterUnicodeSet {
         var ranges: [ClosedRange<UInt32>] = []
         var start: UInt32?
         for c in UInt32(0)...0x110000 {
@@ -56,13 +56,13 @@ struct UnicodeSetBuilder {
             for range in codePoints { merged.add(range) }
             codePoints = merged.set.ranges
         }
-        return ICUConverterUnicodeSet(ranges: codePoints, strings: rest.sorted { $0.lexicographicallyPrecedes($1) })
+        return ConverterUnicodeSet(ranges: codePoints, strings: rest.sorted { $0.lexicographicallyPrecedes($1) })
     }
 }
 
 extension MBCSTable {
     /// ucnv_MBCSGetFilteredUnicodeSetForUnicode, with ucnv_extGetUnicodeSet.
-    func addUnicodeSet(_ builder: inout UnicodeSetBuilder, _ kind: ICUUnicodeSetKind, _ filter: SetFilter) {
+    func addUnicodeSet(_ builder: inout UnicodeSetBuilder, _ kind: UnicodeSetKind, _ filter: SetFilter) {
         let maxStage1 = unicodeMask & MBCS.hasSupplementary != 0 ? 0x440 : 0x40
         var c: UInt32 = 0
         if outputType == MBCS.output1 {
@@ -138,14 +138,14 @@ extension MBCSTable {
     }
 
     /// ucnv_MBCSGetUnicodeSetForUnicode.
-    func addUnicodeSet(_ builder: inout UnicodeSetBuilder, _ kind: ICUUnicodeSetKind) {
+    func addUnicodeSet(_ builder: inout UnicodeSetBuilder, _ kind: UnicodeSetKind) {
         addUnicodeSet(&builder, kind, outputType == MBCS.outputDBCSOnly ? .dbcsOnly : .none)
     }
 }
 
 extension ExtensionTable {
     /// extSetUseMapping: the roundtrip flag is 1 << 31, the reserved bits 0x20000000.
-    static func useForSet(_ kind: ICUUnicodeSetKind, _ minLength: Int, _ value: UInt32) -> Bool {
+    static func useForSet(_ kind: UnicodeSetKind, _ minLength: Int, _ value: UInt32) -> Bool {
         if kind == .roundtrip {
             if value & (0x80000000 | 0x20000000) != 0x80000000 { return false }
         } else if value & 0x20000000 != 0 {
@@ -155,7 +155,7 @@ extension ExtensionTable {
     }
 
     /// ucnv_extGetUnicodeSetString.
-    func addStrings(_ builder: inout UnicodeSetBuilder, _ kind: ICUUnicodeSetKind, _ minLength: Int, _ firstCP: UInt32, _ s: [UInt16], _ section: Int) {
+    func addStrings(_ builder: inout UnicodeSetBuilder, _ kind: UnicodeSetKind, _ minLength: Int, _ firstCP: UInt32, _ s: [UInt16], _ section: Int) {
         let uchars = array(5).advanced(by: 2 * section), values = array(6).advanced(by: 4 * section)
         let count = uchars.u16(0)
         if ExtensionTable.useForSet(kind, minLength, values.u32(0)) {
@@ -174,7 +174,7 @@ extension ExtensionTable {
     }
 
     /// ucnv_extGetUnicodeSet.
-    func addUnicodeSet(_ builder: inout UnicodeSetBuilder, _ kind: ICUUnicodeSetKind, _ filter: SetFilter, dbcsOnly: Bool) {
+    func addUnicodeSet(_ builder: inout UnicodeSetBuilder, _ kind: UnicodeSetKind, _ filter: SetFilter, dbcsOnly: Bool) {
         let stage12 = array(10), stage3 = array(13), stage3b = array(15)
         let stage1Length = index(11)
         let minLength = filter == .iso2022CN ? 3 : dbcsOnly || filter != .none ? 2 : 1
@@ -222,7 +222,7 @@ extension ExtensionTable {
 
 extension ISO2022Setup {
     /// _ISO_2022_GetUnicodeSet.
-    func unicodeSet(_ kind: ICUUnicodeSetKind) -> ICUConverterUnicodeSet {
+    func unicodeSet(_ kind: UnicodeSetKind) -> ConverterUnicodeSet {
         var builder = UnicodeSetBuilder()
         switch self.kind {
         case .jp:
@@ -259,7 +259,7 @@ extension ISO2022Setup {
 
 enum StatefulSets {
     /// _HZ_GetUnicodeSet.
-    static func hz(_ gb: MBCSTable, _ kind: ICUUnicodeSetKind) -> ICUConverterUnicodeSet {
+    static func hz(_ gb: MBCSTable, _ kind: UnicodeSetKind) -> ConverterUnicodeSet {
         var builder = UnicodeSetBuilder()
         builder.add(0...0x7f)
         gb.addUnicodeSet(&builder, kind, .hz)
@@ -267,7 +267,7 @@ enum StatefulSets {
     }
 
     /// _ISCIIGetUnicodeSet.
-    static let iscii: ICUConverterUnicodeSet = {
+    static let iscii: ConverterUnicodeSet = {
         var builder = UnicodeSetBuilder()
         builder.add(0...0xA0)
         for script in 0...8 {
@@ -281,7 +281,7 @@ enum StatefulSets {
     }()
 
     /// _CompoundText_GetUnicodeSet.
-    static func compoundText(_ tables: [Int: MBCSTable], _ kind: ICUUnicodeSetKind) -> ICUConverterUnicodeSet {
+    static func compoundText(_ tables: [Int: MBCSTable], _ kind: UnicodeSetKind) -> ConverterUnicodeSet {
         var builder = UnicodeSetBuilder()
         for i in 1..<20 { tables[i]!.addUnicodeSet(&builder, kind) }
         for c: UInt32 in [0, 9, 0xA] { builder.add(c) }

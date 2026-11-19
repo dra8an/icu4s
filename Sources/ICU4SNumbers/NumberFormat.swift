@@ -5,10 +5,10 @@
 import CICU4SData
 import ICU4S
 
-extension ICUNumberFormat: @unchecked @retroactive Sendable {}
+extension NumberFormat: @unchecked @retroactive Sendable {}
 
 /// How many digits a number has after rounding. The names are those of ICU4C.
-public enum ICUNumberPrecision: Sendable, Equatable {
+public enum NumberPrecision: Sendable, Equatable {
     /// No rounding: every digit of the number.
     case unlimited
     /// Digits after the decimal point: at least `min`, at most `max` (nil: no limit).
@@ -24,11 +24,11 @@ public enum ICUNumberPrecision: Sendable, Equatable {
     /// in cash (the Swiss franc to 0.05). Only for a formatter with a currency.
     case currency(cash: Bool)
 
-    public static let integer = ICUNumberPrecision.fraction(min: 0, max: 0)
+    public static let integer = NumberPrecision.fraction(min: 0, max: 0)
 }
 
 /// Where a number has group separators. The names are those of ICU4C.
-public enum ICUNumberGrouping: Sendable {
+public enum NumberGrouping: Sendable {
     case off
     /// As the locale has it, but not in a number with only 4 digits before the decimal point (and 5 in some locales).
     case min2
@@ -41,12 +41,12 @@ public enum ICUNumberGrouping: Sendable {
 }
 
 /// The settings of a number formatter. The defaults are those of ICU4C's NumberFormatter.
-public struct ICUNumberOptions: Sendable {
+public struct NumberOptions: Sendable {
     public enum Notation: Sendable, Equatable {
         case simple
         /// "1.234E3". `engineering`: the exponent is a multiple of 3.
-        case scientific(engineering: Bool = false, minExponentDigits: Int = 1, exponentSign: ICUSignDisplay = .auto)
-        /// "1.2K", or with `long` "1.2 thousand". Only a formatter of `ICUCompactNumberFormat` has the data for it.
+        case scientific(engineering: Bool = false, minExponentDigits: Int = 1, exponentSign: SignDisplay = .auto)
+        /// "1.2K", or with `long` "1.2 thousand". Only a formatter of `CompactNumberFormat` has the data for it.
         case compact(long: Bool = false)
     }
 
@@ -55,11 +55,11 @@ public struct ICUNumberOptions: Sendable {
         /// The percent sign of the locale. The number is not multiplied by 100: see `scale`.
         case percent
         case permille
-        /// An amount of money, with the 3 letters of the currency ("EUR"). Only a formatter of `ICUCurrencyFormat` has
+        /// An amount of money, with the 3 letters of the currency ("EUR"). Only a formatter of `CurrencyFormat` has
         /// the data for it.
         case currency(String)
         /// A unit of measure, as CLDR names it: "meter", "kilometer-per-hour"; or with its category: "length-meter".
-        /// Only a formatter of `ICUUnitFormat`
+        /// Only a formatter of `UnitFormat`
         /// (the product ICU4SUnits) has the data for it.
         case measure(String)
     }
@@ -67,7 +67,7 @@ public struct ICUNumberOptions: Sendable {
     /// With a unit of measure: the unit that it is divided by ("second" for meters per second).
     public var perUnit: String?
     /// With a unit of measure: what the number is for ("road", "person-height"). The number is converted to the unit
-    /// that the region of the locale prefers for it. Only a formatter of `ICUConvertedUnitFormat` has the data for it.
+    /// that the region of the locale prefers for it. Only a formatter of `ConvertedUnitFormat` has the data for it.
     public var usage: String?
 
     /// How a currency is written. The names are those of ICU4C's unit width.
@@ -93,12 +93,12 @@ public struct ICUNumberOptions: Sendable {
     public var currencyWidth = CurrencyWidth.short
     /// nil: at most 6 digits after the decimal point. In compact notation: a whole number, but at least 2 digits ("1.2K", "12K").
     /// For a currency: the digits of the currency.
-    public var precision: ICUNumberPrecision?
+    public var precision: NumberPrecision?
     /// True: no decimal point and no zeros after it when the rounded number is whole.
     public var hideTrailingZerosIfWhole = false
-    public var roundingMode = ICURoundingMode.halfEven
+    public var roundingMode = RoundingMode.halfEven
     /// nil: `auto`. In compact notation: `min2`.
-    public var grouping: ICUNumberGrouping?
+    public var grouping: NumberGrouping?
     /// With `grouping` nil: the groups of the locale's pattern and at least 1 digit before a group separator, as a
     /// DecimalFormat of ICU4C groups (MeasureFormat formats with one); no groups when the pattern has none.
     package var groupingAsDecimalFormat = false
@@ -108,7 +108,7 @@ public struct ICUNumberOptions: Sendable {
     /// The digits before the decimal point: at least this many (with zeros), and at most this many (nil: no limit).
     public var minIntegerDigits = 1
     public var maxIntegerDigits: Int?
-    public var sign = ICUSignDisplay.auto
+    public var sign = SignDisplay.auto
     /// True: a decimal point also after a whole number.
     public var decimalSeparatorAlways = false
     /// The number is multiplied by 10 to this power before it is formatted (2 for a percentage of a fraction).
@@ -140,7 +140,7 @@ public struct ICUNumberOptions: Sendable {
 }
 
 /// A formatter of numbers in one locale.
-extension ICUNumberOptions {
+extension NumberOptions {
     /// Is the unit written with the unit patterns of the locale? A unit of measure; and a percentage or a per mille
     /// with its name or in compact notation (as in ICU4C).
     package var isUnitOfMeasure: Bool {
@@ -155,7 +155,7 @@ extension ICUNumberOptions {
 }
 
 public struct ICUNumberFormatter: Sendable {
-    public let options: ICUNumberOptions
+    public let options: NumberOptions
     /// The locale that the caller asked for, in canonical form.
     public let requestedLocale: String
     /// True when the data has all that the full data has for the locale.
@@ -182,23 +182,23 @@ public struct ICUNumberFormatter: Sendable {
     /// For an amount of money: the symbols, the names and the digits of the currency.
     let currency: CurrencyData?
     /// What the formatter cannot do, because its data does not have it: "compact notation" for a formatter
-    /// that is not from `ICUCompactNumberFormat`. Such a formatter writes the number in simple notation.
+    /// that is not from `CompactNumberFormat`. Such a formatter writes the number in simple notation.
     public package(set) var missing: [String]
     /// For a unit of measure: the pattern for each plural form ("{0} meters"), from the product ICU4SUnits.
     package var unitPatterns: [String?]?
     /// For a unit that is converted before it is written (a mixed unit, the unit of a region for a usage), from the
     /// product ICU4SUnits: it takes the number, and gives the number to write, the pattern of the unit or units
     /// around it ("5 ft, {0} in"), and a precision when the unit has one of its own.
-    package var unitConversion: (@Sendable (Double, ICUNumberFormatter) -> (value: Double, pattern: String?, precision: ICUNumberPrecision?))?
+    package var unitConversion: (@Sendable (Double, ICUNumberFormatter) -> (value: Double, pattern: String?, precision: NumberPrecision?))?
     /// The pattern around the number, and the precision, that a conversion gave for one number.
     var convertedPattern: String?
-    var convertedPrecision: ICUNumberPrecision?
+    var convertedPrecision: NumberPrecision?
     /// For a range of numbers: the pattern of the locale ("{0}–{1}"), and its plural ranges (3 digits for each pair of
     /// plural forms: start, end, result; see DataBuild/kind_plurals.py).
     package let rangePattern: String
     package internal(set) var pluralRanges = ""
 
-    package init(numbers: NumbersTable, locale: String, options given: ICUNumberOptions, compact compactTable: TableReader? = nil, plurals: TableReader? = nil,
+    package init(numbers: NumbersTable, locale: String, options given: NumberOptions, compact compactTable: TableReader? = nil, plurals: TableReader? = nil,
                  currencies: TableReader? = nil) {
         var options = given
         var currency: CurrencyData?
@@ -389,7 +389,7 @@ public struct ICUNumberFormatter: Sendable {
     // ------------------------------------------------------------ the text
 
     /// A number as the formatter rounds it, for a conversion that needs it before the number is written.
-    package func rounded(_ value: Double, precision: ICUNumberPrecision?) -> Double {
+    package func rounded(_ value: Double, precision: NumberPrecision?) -> Double {
         var copy = self
         copy.convertedPrecision = precision
         var quantity = DecimalQuantity(value)
@@ -398,7 +398,7 @@ public struct ICUNumberFormatter: Sendable {
     }
 
     /// The plural form of a number as the formatter rounds it; "other" for a number that is not finite.
-    package func pluralCategory(ofRounded value: Double, precision: ICUNumberPrecision?) -> ICUPluralCategory {
+    package func pluralCategory(ofRounded value: Double, precision: NumberPrecision?) -> PluralCategory {
         if value.isNaN || value.isInfinite { return .other }
         var copy = self
         copy.convertedPrecision = precision
@@ -408,7 +408,7 @@ public struct ICUNumberFormatter: Sendable {
     }
 
     /// The plural form of a whole number.
-    package func pluralCategory(of value: Int) -> ICUPluralCategory {
+    package func pluralCategory(of value: Int) -> PluralCategory {
         pluralRules?.category(DecimalQuantity(value).pluralOperands()) ?? .other
     }
 
@@ -590,9 +590,9 @@ public struct ICUNumberFormatter: Sendable {
         // The name of the currency, with the pattern of the locale for a number and a name: "{0} {1}"; or the pattern of
         // a unit of measure ("{0} meters"); for each plural form, and the form of this number.
         let category = value.isNaN || value.isInfinite ? .other : pluralRules?.category(nameOperands ?? value.pluralOperands()) ?? .other
-        pieces.outerCategory = ICUPluralCategory.allCases.firstIndex(of: category) ?? 5
+        pieces.outerCategory = PluralCategory.allCases.firstIndex(of: category) ?? 5
         if let currency, options.currencyWidth == .fullName {
-            pieces.outer = ICUPluralCategory.allCases.map { form in currency.unitPattern(form).map { $0.replacing("{1}", with: currency.name(form)) } }
+            pieces.outer = PluralCategory.allCases.map { form in currency.unitPattern(form).map { $0.replacing("{1}", with: currency.name(form)) } }
         }
         if let convertedPattern { pieces.outer = Array(repeating: convertedPattern, count: 6) }
         if let unitPatterns { pieces.outer = (0..<6).map { unitPatterns[$0] ?? unitPatterns[5] } }
@@ -691,21 +691,21 @@ extension NumbersTable {
     }
 }
 
-extension ICUNumberFormat {
+extension NumberFormat {
     // The public functions call `resolve`, which is internal, so the object files of an app show which of
     // them the app uses (see the same note in DateFormat.swift).
 
     /// A formatter of numbers in a locale that the code names.
-    public func formatter(_ options: ICUNumberOptions = ICUNumberOptions(), in locale: ICULocale) -> ICUNumberFormatter {
+    public func formatter(_ options: NumberOptions = NumberOptions(), in locale: ICULocale) -> ICUNumberFormatter {
         resolve(options, String(cString: locale.identifier))
     }
 
     /// A formatter of numbers in a locale that is known only at run time.
-    public func formatter(_ options: ICUNumberOptions = ICUNumberOptions(), inLocaleIdentifier identifier: String) -> ICUNumberFormatter {
+    public func formatter(_ options: NumberOptions = NumberOptions(), inLocaleIdentifier identifier: String) -> ICUNumberFormatter {
         resolve(options, identifier)
     }
 
-    func resolve(_ options: ICUNumberOptions, _ locale: String) -> ICUNumberFormatter {
+    func resolve(_ options: NumberOptions, _ locale: String) -> ICUNumberFormatter {
         let table = TableReader(table: self.numbers, locales: self.locales, kind: 3, name: "numbers")
         return ICUNumberFormatter(numbers: NumbersTable(table: table), locale: locale, options: options)
     }
@@ -721,7 +721,7 @@ package struct NumberPieces {
     package internal(set) var hasCurrency = false, hasPercent = false
     /// The number as it was rounded, for the comparison of 2 numbers.
     var quantity = DecimalQuantity(0)
-    /// The pattern of a unit or of a currency name for each plural form (in the order of ICUPluralCategory), and the
+    /// The pattern of a unit or of a currency name for each plural form (in the order of PluralCategory), and the
     /// form of this number. nil: none.
     package internal(set) var outer: [String?]?
     package internal(set) var outerCategory = 5

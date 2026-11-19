@@ -10,7 +10,7 @@ import ICU4SUnits
 /// A unit of measure: one unit ("kilometer", "per-cubic-centimeter"), a compound unit ("meter-per-second"), a mixed unit
 /// ("foot-and-inch"), or no unit at all (dimensionless, the identifier ""). Two units are equal when their identifiers
 /// are, as in ICU4C.
-public struct ICUMeasureUnit: Equatable, Sendable {
+public struct MeasureUnit: Equatable, Sendable {
     /// UMeasureUnitComplexity of ICU4C.
     public enum Complexity: Sendable { case single, compound, mixed }
 
@@ -42,7 +42,7 @@ public struct ICUMeasureUnit: Equatable, Sendable {
     let unit: MeasureUnitImpl
 
     /// No unit: the identifier "" (the MeasureUnit of ICU4C's default constructor).
-    public static let dimensionless = ICUMeasureUnit(MeasureUnitImpl())
+    public static let dimensionless = MeasureUnit(MeasureUnitImpl())
 
     init(_ unit: MeasureUnitImpl) {
         var unit = unit
@@ -53,7 +53,7 @@ public struct ICUMeasureUnit: Equatable, Sendable {
     /// The identifier in its one form ("meter-per-second", "per-pow4-kilometer"); "" for no unit.
     public var identifier: String { unit.serialized() ?? "" }
 
-    public static func == (a: ICUMeasureUnit, b: ICUMeasureUnit) -> Bool { a.identifier == b.identifier }
+    public static func == (a: MeasureUnit, b: MeasureUnit) -> Bool { a.identifier == b.identifier }
 
     public var complexity: Complexity { unit.isMixed ? .mixed : unit.isCompound ? .compound : .single }
 
@@ -71,36 +71,36 @@ public struct ICUMeasureUnit: Equatable, Sendable {
 
     /// The single unit with another prefix ("kilometer" with centi is "centimeter"); no unit stays no unit. nil for a
     /// compound or mixed unit.
-    public func withPrefix(_ prefix: Prefix) -> ICUMeasureUnit? {
+    public func withPrefix(_ prefix: Prefix) -> MeasureUnit? {
         guard complexity == .single else { return nil }
         guard prefix == .one || prefix.unitPrefix != nil else { return nil }
         var result = unit
         if !result.singles.isEmpty { result.singles[0].prefix = prefix.unitPrefix }
-        return ICUMeasureUnit(result)
+        return MeasureUnit(result)
     }
 
     /// The single unit with another power ("meter" with 2 is "square-meter"); no unit stays no unit. nil for a
     /// compound or mixed unit, or a power that an identifier cannot have (above 15).
-    public func withDimensionality(_ power: Int) -> ICUMeasureUnit? {
+    public func withDimensionality(_ power: Int) -> MeasureUnit? {
         guard complexity == .single, abs(power) <= 15 else { return nil }
         var result = unit
         if !result.singles.isEmpty { result.singles[0].dimensionality = power }
-        return ICUMeasureUnit(result)
+        return MeasureUnit(result)
     }
 
     /// The unit with every power negated: "meter-per-second" is "second-per-meter". nil for a mixed unit or a unit with
     /// a constant ("per-100-kilometer").
-    public func reciprocal() -> ICUMeasureUnit? {
+    public func reciprocal() -> MeasureUnit? {
         guard !unit.isMixed, unit.constantDenominator == 0 else { return nil }
         var result = unit
         for index in result.singles.indices { result.singles[index].dimensionality = -result.singles[index].dimensionality }
         result.normalize()
-        return ICUMeasureUnit(result)
+        return MeasureUnit(result)
     }
 
     /// The product of 2 units: "meter" and "square-kilosecond" is "meter-square-kilosecond"; a unit that is in both gets
     /// the sum of the powers. nil for a mixed unit, 2 constants, or a power above 15.
-    public func product(_ other: ICUMeasureUnit) -> ICUMeasureUnit? {
+    public func product(_ other: MeasureUnit) -> MeasureUnit? {
         guard !unit.isMixed, !other.unit.isMixed, unit.constantDenominator == 0 || other.unit.constantDenominator == 0 else { return nil }
         var result = unit
         result.isCompound = true
@@ -110,28 +110,28 @@ public struct ICUMeasureUnit: Equatable, Sendable {
         result.constantDenominator = max(unit.constantDenominator, other.unit.constantDenominator)
         result.isCompound = result.singles.count > 1 || result.constantDenominator != 0
         result.normalize()
-        return ICUMeasureUnit(result)
+        return MeasureUnit(result)
     }
 
     /// The single units: of a compound unit in the order of its identifier ("centimeter", "square-kilosecond",
     /// "per-kilometer"); of a mixed unit in its own order. None for no unit (splitToSingleUnits of ICU4C).
-    public var singleUnits: [ICUMeasureUnit] {
+    public var singleUnits: [MeasureUnit] {
         var ordered = unit
         ordered.normalize()
         return ordered.singles.map { single in
             var one = MeasureUnitImpl()
             one.append(single)
-            return ICUMeasureUnit(one)
+            return MeasureUnit(one)
         }
     }
 }
 
-extension ICUUnitFormat {
+extension UnitFormat {
     /// A unit from its identifier (MeasureUnit::forIdentifier of ICU4C): a unit of the data, or one made of them ("" is
     /// no unit). nil for a text that is no unit identifier.
-    public func unit(identifier: String) -> ICUMeasureUnit? {
+    public func unit(identifier: String) -> MeasureUnit? {
         if identifier.isEmpty { return .dimensionless }
         let data = UnitData(table: TableReader(table: self.units, locales: self.locales, kind: 10, name: "units"), locale: "und")
-        return MeasureUnitImpl(identifier, data: data).map(ICUMeasureUnit.init)
+        return MeasureUnitImpl(identifier, data: data).map(MeasureUnit.init)
     }
 }

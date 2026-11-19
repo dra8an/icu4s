@@ -5,7 +5,7 @@
 import ICU4S
 
 /// ICU4C's UConverterType, with its numbers.
-public enum ICUConverterType: Int, Sendable {
+public enum ConverterType: Int, Sendable {
     case sbcs = 0, dbcs, mbcs, latin1, utf8, utf16BigEndian, utf16LittleEndian, utf32BigEndian, utf32LittleEndian, ebcdicStateful, iso2022
     case lmbcs1, lmbcs2, lmbcs3, lmbcs4, lmbcs5, lmbcs6, lmbcs8, lmbcs11, lmbcs16, lmbcs17, lmbcs18, lmbcs19
     case hz, scsu, iscii, usASCII, utf7, bocu1, utf16, utf32, cesu8, imapMailbox, compoundText
@@ -13,7 +13,7 @@ public enum ICUConverterType: Int, Sendable {
 
 /// The static data of a converter that these functions read.
 struct ConverterInfo: Sendable {
-    var type: ICUConverterType
+    var type: ConverterType
     var minCharSize: Int, maxCharSize: Int
     /// The codepage of the static data; 0: none (then ICU4C takes the number of the converter's IBM name).
     var codepage: Int
@@ -51,7 +51,7 @@ struct ConverterInfo: Sendable {
             return ConverterInfo(type: .iso2022, minCharSize: 1, maxCharSize: name.contains("locale=ja") ? 6 : 8, codepage: 0, platform: 0)
         }
         if base.hasPrefix("LMBCS-"), let group = Int(base.dropFirst(6)) {
-            let types: [Int: ICUConverterType] = [1: .lmbcs1, 2: .lmbcs2, 3: .lmbcs3, 4: .lmbcs4, 5: .lmbcs5, 6: .lmbcs6, 8: .lmbcs8, 11: .lmbcs11,
+            let types: [Int: ConverterType] = [1: .lmbcs1, 2: .lmbcs2, 3: .lmbcs3, 4: .lmbcs4, 5: .lmbcs5, 6: .lmbcs6, 8: .lmbcs8, 11: .lmbcs11,
                                                   16: .lmbcs16, 17: .lmbcs17, 18: .lmbcs18, 19: .lmbcs19]
             return types[group].map { ConverterInfo(type: $0, minCharSize: 1, maxCharSize: 3, codepage: 0, platform: 0) }
         }
@@ -65,7 +65,7 @@ struct ConverterInfo: Sendable {
             type = table.countStates == 1 ? .sbcs : table.outputType == MBCS.output2SISO ? .ebcdicStateful
                 : table.minBytes == 2 && table.maxBytes == 2 ? .dbcs : .mbcs
         } else {
-            type = ICUConverterType(rawValue: staticType) ?? .mbcs
+            type = ConverterType(rawValue: staticType) ?? .mbcs
         }
         minCharSize = table.minBytes
         maxCharSize = table.maxBytes
@@ -80,14 +80,14 @@ struct ConverterInfo: Sendable {
         starters = (0..<256).map { table.stateTable[table.dbcsOnlyState * 256 + $0] & 0x80000000 == 0 }
     }
 
-    init(type: ICUConverterType, minCharSize: Int, maxCharSize: Int, codepage: Int, platform: Int) {
+    init(type: ConverterType, minCharSize: Int, maxCharSize: Int, codepage: Int, platform: Int) {
         (self.type, self.minCharSize, self.maxCharSize, self.codepage, self.platform) = (type, minCharSize, maxCharSize, codepage, platform)
     }
 }
 
-extension ICUConverter {
+extension Converter {
     /// ucnv_getType.
-    public var type: ICUConverterType { info.type }
+    public var type: ConverterType { info.type }
     /// ucnv_getMinCharSize: the fewest bytes of a character.
     public var minCharSize: Int { info.minCharSize }
     /// ucnv_getMaxCharSize: the most bytes that one UTF-16 code unit can become.
@@ -101,7 +101,7 @@ extension ICUConverter {
     public var starters: [Bool]? { info.starters }
 
     /// ucnv_getCCSID: the codepage of the static data, or else the number of the converter's IBM name ("ibm-5054").
-    public func ccsid(names: ICUConverterNames?) -> Int {
+    public func ccsid(names: ConverterNames?) -> Int {
         if info.codepage != 0 { return info.codepage }
         guard let names, let standard = names.standardName(of: name, standard: "IBM"), let dash = standard.firstIndex(of: "-") else { return 0 }
         // atol: the digits after the dash, up to the first other character.
@@ -110,7 +110,7 @@ extension ICUConverter {
 
     /// ucnv_openCCSID: the converter of a codepage number, by the name "ibm-<number>" (platform 0, IBM) or
     /// "<number>" (any other platform).
-    public init?(ccsid: Int, platform: Int = 0, names: ICUConverterNames, tables: ICUConverterTables? = nil) {
+    public init?(ccsid: Int, platform: Int = 0, names: ConverterNames, tables: ConverterTables? = nil) {
         self.init(named: (platform == 0 ? "ibm-" : "") + String(ccsid), names: names, tables: tables)
     }
 
@@ -154,7 +154,7 @@ extension ICUConverter {
     public var substituteChars: [UInt8] { substituteText == nil ? substitute : [] }
 
     /// ucnv_isAmbiguous: a converter whose backslash is a currency sign (yen or won), by ICU4C's list.
-    public var isAmbiguous: Bool { ICUConverter.ambiguous[name] != nil }
+    public var isAmbiguous: Bool { Converter.ambiguous[name] != nil }
 
     /// ICU4C's ambiguousConverters: the name, and the character that 0x5C is.
     static let ambiguous: [String: UInt16] = ["ibm-897_P100-1995": 0xa5, "ibm-942_P120-1999": 0xa5, "ibm-943_P130-1999": 0xa5, "ibm-946_P100-1995": 0xa5,
@@ -164,20 +164,20 @@ extension ICUConverter {
 
     /// ucnv_fixFileSeparator: in a text from an ambiguous converter, its currency sign becomes a backslash again.
     public func fixFileSeparator(_ text: inout [UInt16]) {
-        guard let sign = ICUConverter.ambiguous[name] else { return }
+        guard let sign = Converter.ambiguous[name] else { return }
         for i in text.indices where text[i] == sign { text[i] = 0x5c }
     }
 }
 
-extension ICUConverter {
+extension Converter {
     /// ucnv_countAvailable and ucnv_getAvailableName: the converters of ICU4C's list of names that open, with their
     /// canonical names, in the order of the list.
-    public static func available(names: ICUConverterNames, tables: ICUConverterTables?) -> [String] {
-        names.allNames.filter { ICUConverter(named: $0, names: names, tables: tables) != nil }
+    public static func available(names: ConverterNames, tables: ConverterTables?) -> [String] {
+        names.allNames.filter { Converter(named: $0, names: names, tables: tables) != nil }
     }
 }
 
-extension ICUConverter {
+extension Converter {
     /// ucnv_detectUnicodeSignature: the name of the Unicode form whose byte order mark (signature) starts the bytes,
     /// and the length of the mark; nil for none. As in ICU4C, "UTF-EBCDIC" is a name with no converter.
     public static func detectUnicodeSignature(_ bytes: [UInt8]) -> (name: String, length: Int)? {

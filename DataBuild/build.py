@@ -74,41 +74,41 @@ SYMBOLS = {
 # The values that app code names: (Swift type, C type, Swift name of the value, what it is, [(field, kind)]).
 # A value refers to the tables of its kinds and to the list of locales.
 VALUES = [
-    ("ICUDisplayNames", "icu4s_display_names", "regions", "The display names of regions", [("table", "names/regions")]),
-    ("ICULanguageNames", "icu4s_language_names", "table", "The display names of languages", [("table", "names/languages")]),
-    ("ICUScriptNames", "icu4s_script_names", "table", "The display names of scripts", [("table", "names/scripts")]),
-    ("ICULocaleDisplayNames", "icu4s_locale_display_names", "tables", "The display name of a locale: English (United States)",
+    ("RegionNames", "icu4s_display_names", "regions", "The display names of regions", [("table", "names/regions")]),
+    ("LanguageNames", "icu4s_language_names", "table", "The display names of languages", [("table", "names/languages")]),
+    ("ScriptNames", "icu4s_script_names", "table", "The display names of scripts", [("table", "names/scripts")]),
+    ("LocaleDisplayNames", "icu4s_locale_display_names", "tables", "The display name of a locale: English (United States)",
      [("languages", "names/languages"), ("scripts", "names/scripts"), ("regions", "names/regions"), ("names", "names/locales")]),
-    ("ICUDateNames", "icu4s_date_names", "table", "The names of months, days, quarters and eras", [("table", "dates/names")]),
-    ("ICUDateFormat", "icu4s_date_format", "tables", "Date formatting",
+    ("DateNames", "icu4s_date_names", "table", "The names of months, days, quarters and eras", [("table", "dates/names")]),
+    ("DateFormat", "icu4s_date_format", "tables", "Date formatting",
      [("names", "dates/names"), ("patterns", "dates/patterns"), ("numbers", "numbers"), ("regions", "regions/preferences")]),
-    ("ICUTimeZones", "icu4s_time_zones", "table", "Time zones", [("rules", "zones/rules"), ("names", "zones/names")]),
-    ("ICUNumberFormat", "icu4s_number_format", "tables", "Number formatting", [("numbers", "numbers")]),
-    ("ICUCompactNumberFormat", "icu4s_compact_number_format", "tables", "Number formatting in compact notation (1.2K)",
+    ("TimeZones", "icu4s_time_zones", "table", "Time zones", [("rules", "zones/rules"), ("names", "zones/names")]),
+    ("NumberFormat", "icu4s_number_format", "tables", "Number formatting", [("numbers", "numbers")]),
+    ("CompactNumberFormat", "icu4s_compact_number_format", "tables", "Number formatting in compact notation (1.2K)",
      [("numbers", "numbers"), ("compact", "numbers/compact"), ("plurals", "plurals")]),
-    ("ICUCurrencyFormat", "icu4s_currency_format", "tables", "Amounts of money",
+    ("CurrencyFormat", "icu4s_currency_format", "tables", "Amounts of money",
      [("numbers", "numbers"), ("currencies", "currencies"), ("plurals", "plurals")]),
-    ("ICUCompactCurrencyFormat", "icu4s_compact_currency_format", "tables", "Amounts of money in compact notation ($1.2K)",
+    ("CompactCurrencyFormat", "icu4s_compact_currency_format", "tables", "Amounts of money in compact notation ($1.2K)",
      [("numbers", "numbers"), ("currencies", "currencies"), ("plurals", "plurals"), ("compact", "numbers/compact")]),
-    ("ICUUnitFormat", "icu4s_unit_format", "tables", "Numbers with a unit of measure (5 meters)",
+    ("UnitFormat", "icu4s_unit_format", "tables", "Numbers with a unit of measure (5 meters)",
      [("numbers", "numbers"), ("units", "units"), ("plurals", "plurals")]),
-    ("ICUCompactUnitFormat", "icu4s_compact_unit_format", "tables", "Numbers with a unit of measure in compact notation (5K meters)",
+    ("CompactUnitFormat", "icu4s_compact_unit_format", "tables", "Numbers with a unit of measure in compact notation (5K meters)",
      [("numbers", "numbers"), ("units", "units"), ("plurals", "plurals"), ("compact", "numbers/compact")]),
-    ("ICUUnitConversion", "icu4s_unit_conversion", "tables", "The conversion of units of measure",
+    ("UnitConversion", "icu4s_unit_conversion", "tables", "The conversion of units of measure",
      [("units", "units"), ("conversion", "units/conversion")]),
-    ("ICUConvertedUnitFormat", "icu4s_converted_unit_format", "tables",
+    ("ConvertedUnitFormat", "icu4s_converted_unit_format", "tables",
      "Numbers with a unit of measure that are converted: mixed units (5 ft, 3 in), and the unit that a region prefers",
      [("numbers", "numbers"), ("units", "units"), ("plurals", "plurals"), ("conversion", "units/conversion")]),
-    ("ICUPluralRules", "icu4s_plural_rules", "table", "The plural rules: which form of a word goes with a number", [("table", "plurals")]),
-    ("ICUConverterTables", "icu4s_converter_tables", "table", "The tables of the converters between Unicode and other charsets", [("table", "converters")]),
-    ("ICUConverterNames", "icu4s_converter_names", "table", "The names of the converters: aliases, and the names in standards (IANA, MIME, ...)",
+    ("PluralRules", "icu4s_plural_rules", "table", "The plural rules: which form of a word goes with a number", [("table", "plurals")]),
+    ("ConverterTables", "icu4s_converter_tables", "table", "The tables of the converters between Unicode and other charsets", [("table", "converters")]),
+    ("ConverterNames", "icu4s_converter_names", "table", "The names of the converters: aliases, and the names in standards (IANA, MIME, ...)",
      [("table", "converters/names")]),
-    ("ICURelativeDateFormat", "icu4s_relative_date_format", "tables", "Relative dates and times (yesterday, in 3 days, last Monday)",
+    ("RelativeDateFormat", "icu4s_relative_date_format", "tables", "Relative dates and times (yesterday, in 3 days, last Monday)",
      [("relative", "dates/relative"), ("numbers", "numbers"), ("plurals", "plurals")]),
-    ("ICURelativeDateStyleFormat", "icu4s_relative_date_style_format", "tables", "Date formatting with relative days (today, yesterday, 10:30)",
+    ("RelativeDateStyleFormat", "icu4s_relative_date_style_format", "tables", "Date formatting with relative days (today, yesterday, 10:30)",
      [("names", "dates/names"), ("patterns", "dates/patterns"), ("numbers", "numbers"), ("relative", "dates/relative"),
       ("regions", "regions/preferences")]),
-    ("ICUDateIntervalFormat", "icu4s_date_interval_format", "tables", "Date intervals (Jan 10 – 20, 2007)",
+    ("DateIntervalFormat", "icu4s_date_interval_format", "tables", "Date intervals (Jan 10 – 20, 2007)",
      [("names", "dates/names"), ("patterns", "dates/patterns"), ("numbers", "numbers"), ("intervals", "dates/intervals"),
       ("regions", "regions/preferences")]),
 ]
@@ -295,14 +295,14 @@ def header(args):
             "hour, minute, second, millisecond, offset, relatedYear, daysInYear, daysInPreviousYear, firstWeekday, minimalDays, "
             "leapMonth; } icu4s_date_fields;",
             "typedef void (*icu4s_calendar_function)(double secondsSince1970, int32_t offset, icu4s_date_fields * _Nonnull fields);",
-            "typedef struct ICU4S_NAME(\"ICUCalendarIdentifier\") icu4s_calendar { const char * _Nonnull identifier; "
+            "typedef struct ICU4S_NAME(\"CalendarIdentifier\") icu4s_calendar { const char * _Nonnull identifier; "
             "icu4s_calendar_function _Nonnull fields; } icu4s_calendar;"]
     for name in calendars:
         symbol = CALENDAR_SYMBOL + name.replace("-", "_")
         function = CALENDAR_FUNCTION + name.replace("-", "_")
         out.append("extern const char %s[];" % symbol)
         out.append("extern void %s(double, int32_t, icu4s_date_fields * _Nonnull);" % function)
-        out.append("static inline icu4s_calendar %s_value(void) ICU4S_NAME(\"getter:ICUCalendarIdentifier.%s()\") { icu4s_calendar value = { %s, %s }; return value; }"
+        out.append("static inline icu4s_calendar %s_value(void) ICU4S_NAME(\"getter:CalendarIdentifier.%s()\") { icu4s_calendar value = { %s, %s }; return value; }"
                    % (symbol, swift_member(name), symbol, function))
     if "zones/rules" in full.tables:
         zones = full.tables["zones/rules"].strings
@@ -310,30 +310,30 @@ def header(args):
         if len(symbols) != len(zones) or len({symbol.lower() for symbol in symbols}) != len(zones):
             sys.exit("2 time zones have the same symbol or the same Swift name")
         out += ["", "// The time zones: the values of the key \"zone\".",
-                "typedef struct ICU4S_NAME(\"ICUTimeZoneIdentifier\") icu4s_zone { const char * _Nonnull identifier; } icu4s_zone;"]
+                "typedef struct ICU4S_NAME(\"TimeZoneIdentifier\") icu4s_zone { const char * _Nonnull identifier; } icu4s_zone;"]
         for zone in zones:
             symbol = ZONE_SYMBOL + zone_symbol(zone)
             out.append("extern const char %s[];" % symbol)
-            out.append("static inline icu4s_zone %s_value(void) ICU4S_NAME(\"getter:ICUTimeZoneIdentifier.%s()\") { icu4s_zone value = { %s }; return value; }"
+            out.append("static inline icu4s_zone %s_value(void) ICU4S_NAME(\"getter:TimeZoneIdentifier.%s()\") { icu4s_zone value = { %s }; return value; }"
                        % (symbol, zone_symbol(zone).lower(), symbol))
     if "currencies" in full.tables:
         out += ["", "// The currencies: the values of the key \"currency\".",
-                "typedef struct ICU4S_NAME(\"ICUCurrencyIdentifier\") icu4s_currency { const char * _Nonnull code; } icu4s_currency;"]
+                "typedef struct ICU4S_NAME(\"CurrencyIdentifier\") icu4s_currency { const char * _Nonnull code; } icu4s_currency;"]
         for code in full.tables["currencies"].currencies():
             symbol = CURRENCY_SYMBOL + code
             out.append("extern const char %s[];" % symbol)
-            out.append("static inline icu4s_currency %s_value(void) ICU4S_NAME(\"getter:ICUCurrencyIdentifier.%s()\") { icu4s_currency value = { %s }; return value; }"
+            out.append("static inline icu4s_currency %s_value(void) ICU4S_NAME(\"getter:CurrencyIdentifier.%s()\") { icu4s_currency value = { %s }; return value; }"
                        % (symbol, code.lower(), symbol))
     if "units" in full.tables:
         out += ["", "// The units of measure: the values of the key \"unit\".",
-                "typedef struct ICU4S_NAME(\"ICUUnitIdentifier\") icu4s_unit { const char * _Nonnull identifier; } icu4s_unit;"]
+                "typedef struct ICU4S_NAME(\"UnitIdentifier\") icu4s_unit { const char * _Nonnull identifier; } icu4s_unit;"]
         for name in sorted(unit.split("-", 1)[1] for unit in full.tables["units"].units()):
             # "kilometer-per-hour" is kilometerPerHour in Swift.
             parts = name.split("-")
             member = parts[0] + "".join(part.capitalize() for part in parts[1:])
             symbol = UNIT_SYMBOL + name.replace("-", "_")
             out.append("extern const char %s[];" % symbol)
-            out.append("static inline icu4s_unit %s_value(void) ICU4S_NAME(\"getter:ICUUnitIdentifier.%s()\") { icu4s_unit value = { %s }; return value; }"
+            out.append("static inline icu4s_unit %s_value(void) ICU4S_NAME(\"getter:UnitIdentifier.%s()\") { icu4s_unit value = { %s }; return value; }"
                        % (symbol, member, symbol))
     out += ["", "// The locales.",
             "typedef struct ICU4S_NAME(\"ICULocale\") icu4s_locale { const char * _Nonnull identifier; } icu4s_locale;"]

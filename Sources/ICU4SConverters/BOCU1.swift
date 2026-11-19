@@ -107,11 +107,11 @@ struct BOCU1ToUnicode: ToUnicodeMachine {
 
     mutating func reset() { (pending, prev, diff, count) = ([], BOCU1.asciiPrev, 0, 0) }
 
-    mutating func toUnicode(_ source: [UInt8], _ position: inout Int, flush: Bool, _ out: inout UnicodeOutput) -> ICUConversionError? {
+    mutating func toUnicode(_ source: [UInt8], _ position: inout Int, flush: Bool, _ out: inout UnicodeOutput) -> ConversionError? {
         var sourceIndex = pending.isEmpty ? position : -1
         var resumed = count > 0 && !pending.isEmpty
         /// After bytes that are not valid, the state is the one of a new text.
-        func illegal(_ machine: inout BOCU1ToUnicode) -> ICUConversionError {
+        func illegal(_ machine: inout BOCU1ToUnicode) -> ConversionError {
             (machine.prev, machine.diff, machine.count) = (BOCU1.asciiPrev, 0, 0)
             return .illegalCharacter
         }
@@ -185,7 +185,7 @@ struct BOCU1FromUnicode: FromUnicodeMachine {
 
     mutating func reset() { (pending, prev) = (0, BOCU1.asciiPrev) }
 
-    mutating func fromUnicode(_ source: [UInt16], _ position: inout Int, flush: Bool, _ out: inout BytesOutput) -> ICUConversionError? {
+    mutating func fromUnicode(_ source: [UInt16], _ position: inout Int, flush: Bool, _ out: inout BytesOutput) -> ConversionError? {
         var resumed = pending != 0
         while resumed || position < source.count {
             var c: Int, sourceIndex = position

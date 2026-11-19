@@ -14,8 +14,8 @@ import ICU4STestSupport
 /// Scripts/verify-icu4c.sh numbers.
 @Suite struct NumberRangeTests {
     @Test func againstICU4C() throws {
-        let collapses: [String: ICURangeCollapse] = ["auto": .auto, "none": .none, "unit": .unit, "all": .all]
-        let fallbacks: [String: ICURangeIdentityFallback] = ["single": .singleValue, "approxOrSingle": .approximatelyOrSingleValue,
+        let collapses: [String: RangeCollapse] = ["auto": .auto, "none": .none, "unit": .unit, "all": .all]
+        let fallbacks: [String: RangeIdentityFallback] = ["single": .singleValue, "approxOrSingle": .approximatelyOrSingleValue,
                                                              "approx": .approximately, "range": .range]
         var formatters: [String: ICUNumberFormatter] = [:]
         var count = 0, wrong: [String] = []
@@ -37,8 +37,8 @@ import ICU4STestSupport
 /// Verification/numbertest_range_cases.py; the settings of each range formatter as a number skeleton).
 @Suite struct ICU4CNumberRangeTests {
     func run(_ test: String, count: Int) throws {
-        let collapses: [String: ICURangeCollapse] = ["auto": .auto, "none": .none, "unit": .unit, "all": .all]
-        let fallbacks: [String: ICURangeIdentityFallback] = ["single": .singleValue, "approxOrSingle": .approximatelyOrSingleValue,
+        let collapses: [String: RangeCollapse] = ["auto": .auto, "none": .none, "unit": .unit, "all": .all]
+        let fallbacks: [String: RangeIdentityFallback] = ["single": .singleValue, "approxOrSingle": .approximatelyOrSingleValue,
                                                              "approx": .approximately, "range": .range]
         var done = 0, wrong: [String] = []
         for line in golden("numbertest-range-cases.tsv") {
@@ -328,7 +328,7 @@ import ICU4STestSupport
     /// the prefix, 1 after it, 2 before the suffix, 3 after it.
     @Test func padding() throws {
         func formatter(_ skeleton: String, _ width: Int, _ text: String, _ position: Int) throws -> ICUNumberFormatter {
-            var options = try #require(ICUNumberOptions(skeleton: skeleton))
+            var options = try #require(NumberOptions(skeleton: skeleton))
             options.padding = (width, text, position)
             return try #require(numberFormatter(options: options, locale: "en"))
         }
@@ -363,7 +363,7 @@ import ICU4STestSupport
         for n in [1, 2, 998, 999, 1000, 1001] {
             let valid = n <= 999
             func check(_ skeleton: String, lowest: Int = 0) {
-                #expect((ICUNumberOptions(skeleton: skeleton) != nil) == (valid && n >= lowest), "\(skeleton.prefix(20)) \(n)")
+                #expect((NumberOptions(skeleton: skeleton) != nil) == (valid && n >= lowest), "\(skeleton.prefix(20)) \(n)")
             }
             check("." + String(repeating: "0", count: n))
             check("." + String(repeating: "0", count: n) + "+")
@@ -467,12 +467,12 @@ import ICU4STestSupport
     /// 102–201 in sl: "two" and "one" give "few" (the plural ranges of the language).
     @Test func TestSelectRange() throws {
         let rules = full.pluralRules.rules(inLocaleIdentifier: "sl")
-        var options = ICUNumberOptions()
+        var options = NumberOptions()
         options.selectsPluralForms = true
         let formatter = full.compactNumberFormat.resolve(options, "sl")
-        let index = { (c: ICUPluralCategory) in ICUPluralCategory.allCases.firstIndex(of: c)! }
+        let index = { (c: PluralCategory) in PluralCategory.allCases.firstIndex(of: c)! }
         let range = formatter.pluralRange(index(rules.category(for: 102)), index(rules.category(for: 201)))
-        #expect(ICUPluralCategory.allCases[range] == .few)
+        #expect(PluralCategory.allCases[range] == .few)
     }
 }
 
@@ -607,14 +607,14 @@ import ICU4STestSupport
 
     /// The plural form of a double, and of the same number formatted with 2 fraction digits (the zeros count).
     @Test func testSelectTrailingZeros() {
-        let cases: [(String, ICUPluralCategory, ICUPluralCategory, Double)] = [
+        let cases: [(String, PluralCategory, PluralCategory, Double)] = [
             ("bs", .few, .other, 5.2), ("si", .one, .one, 0.0), ("si", .one, .one, 1.0), ("si", .one, .other, 0.1),
             ("si", .one, .one, 0.01), ("hsb", .few, .few, 1.03), ("hsb", .few, .other, 1.3),
         ]
         for (locale, plain, formatted, value) in cases {
             #expect(full.pluralRules.rules(inLocaleIdentifier: locale).category(for: value) == plain, "\(locale) \(value)")
             // PluralRules::select(FormattedNumber): the rules of the locale on the number as the formatter rounds it.
-            var options = ICUNumberOptions()
+            var options = NumberOptions()
             options.precision = .fraction(min: 2, max: 2)
             var quantity = DecimalQuantity(value)
             full.numberFormat.resolve(options, locale).round(&quantity)

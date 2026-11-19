@@ -63,7 +63,7 @@ struct ISCIIToUnicode: ToUnicodeMachine {
         out.offsets.append(Int32(place >= 0 ? first + place : place))
     }
 
-    mutating func toUnicode(_ source: [UInt8], _ position: inout Int, flush: Bool, _ out: inout UnicodeOutput) -> ICUConversionError? {
+    mutating func toUnicode(_ source: [UInt8], _ position: inout Int, flush: Bool, _ out: inout UnicodeOutput) -> ConversionError? {
         let first = position
         var at = position
         defer { position = at }
@@ -72,7 +72,7 @@ struct ISCIIToUnicode: ToUnicodeMachine {
             var unit = ISCII.missing
             let byte = source[at]
             at += 1
-            var error: ICUConversionError?
+            var error: ConversionError?
             var callback = false
             if context == UInt32(ISCII.atr) {
                 if byte >= ISCII.dev && byte <= ISCII.pnj {
@@ -289,7 +289,7 @@ struct ISCIIFromUnicode: FromUnicodeMachine {
         }
     }
 
-    mutating func fromUnicode(_ source: [UInt16], _ position: inout Int, flush: Bool, _ out: inout BytesOutput) -> ICUConversionError? {
+    mutating func fromUnicode(_ source: [UInt16], _ position: inout Int, flush: Bool, _ out: inout BytesOutput) -> ConversionError? {
         let first = position
         var at = position
         defer { position = at }
@@ -405,11 +405,11 @@ struct ISCIIFromUnicode: FromUnicodeMachine {
     }
 }
 
-extension ICUConverter {
+extension Converter {
     /// ISCII with its first script (versions 0 to 8); it needs no data. nil for another version, as in ICU4C.
-    public static func iscii(version: Int) -> ICUConverter? {
+    public static func iscii(version: Int) -> Converter? {
         guard (0...8).contains(version) else { return nil }
-        var converter = ICUConverter("ISCII,version=\(version)", substitute: [0x1A], to: { ISCIIToUnicode(version: version) },
+        var converter = Converter("ISCII,version=\(version)", substitute: [0x1A], to: { ISCIIToUnicode(version: version) },
                                      from: { ISCIIFromUnicode(version: version) })
         converter.unicodeSetMaker = { _ in StatefulSets.iscii }
         return converter

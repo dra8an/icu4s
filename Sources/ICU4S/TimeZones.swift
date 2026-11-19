@@ -2,8 +2,8 @@
 // The layout of a zone is in DataBuild/kind_zone_rules.py. The rules are those of ICU4C
 // (its classes OlsonTimeZone and SimpleTimeZone), so the offsets are the same.
 
-extension ICUTimeZones: @unchecked @retroactive Sendable {}
-extension ICUTimeZoneIdentifier: @unchecked @retroactive Sendable {}
+extension TimeZones: @unchecked @retroactive Sendable {}
+extension TimeZoneIdentifier: @unchecked @retroactive Sendable {}
 
 /// A time zone, for example "Europe/Berlin".
 public struct ICUTimeZone: Sendable {
@@ -239,12 +239,12 @@ public struct ICUTimeZone: Sendable {
     }
 }
 
-extension ICUTimeZones {
+extension TimeZones {
     // The 2 public functions both call `resolve`, which is internal, so the object files of an app show
     // which of them the app uses: a zone that is known only at run time needs a list of the zones to ship.
 
     /// A time zone that the code names, for example `.europe_berlin`.
-    public func zone(_ identifier: ICUTimeZoneIdentifier) -> ICUTimeZone {
+    public func zone(_ identifier: TimeZoneIdentifier) -> ICUTimeZone {
         let name = String(cString: identifier.identifier)
         guard let zone = resolve(name) else {
             // The app linked the anchor of the zone, so its data target says that it has the zone.

@@ -1,17 +1,17 @@
 // Date formatting: a pattern from the kind "dates/patterns", names from "dates/names",
 // digits from "numbers", and the fields of the calendar.
 
-extension ICUDateFormat: @unchecked @retroactive Sendable {}
+extension DateFormat: @unchecked @retroactive Sendable {}
 
 /// The 4 lengths of a date or a time, as CLDR has them.
-public enum ICUDateStyle: Int, Sendable, CaseIterable {
+public enum DateStyle: Int, Sendable, CaseIterable {
     case full = 0, long, medium, short
 }
 
 /// How a text starts (ICU4C's UDisplayContext of the type capitalization): as the data has it; with a capital letter at
 /// the start of a sentence; or, as the locale says for the kind of its first field (CLDR's contextTransforms), with a
 /// capital in a list or menu, or in a text that stands alone.
-public enum ICUDateCapitalization: Sendable {
+public enum DateCapitalization: Sendable {
     case none, beginningOfSentence, uiListOrMenu, standalone
 }
 
@@ -120,7 +120,7 @@ public struct ICUDateFormatter: Sendable {
     /// At the start of a sentence: the first field's text starts with a capital (SimpleDateFormat::subFormat, field 0).
     /// How the text starts: the first field gets a capital at the start of a sentence, and in a list or menu or
     /// alone where the locale says so (`setContext` of ICU4C's SimpleDateFormat).
-    public var capitalization = ICUDateCapitalization.none
+    public var capitalization = DateCapitalization.none
 
     /// True when the pattern shows minutes, and seconds. "Noon" is only for 12:00 as the pattern shows it.
     let hasMinute: Bool
@@ -137,7 +137,7 @@ public struct ICUDateFormatter: Sendable {
     struct Weeks {
         var weekOfYear = 0, yearOfWeek = 0, weekOfMonth = 0, localWeekday = 0
 
-        init(_ fields: ICUDateFields, _ rule: (firstWeekday: Int, minimalDays: Int)) {
+        init(_ fields: DateFields, _ rule: (firstWeekday: Int, minimalDays: Int)) {
             let first = rule.firstWeekday, minimal = rule.minimalDays
             /// The week number of a day in a period (a year or a month), from the day in the period and its day of the week.
             func weekNumber(_ desiredDay: Int, _ dayOfPeriod: Int, _ weekday: Int) -> Int {
@@ -173,7 +173,7 @@ public struct ICUDateFormatter: Sendable {
 
     /// The week rule for the fields of a date: of the locale, or of the calendar when it has one of its own (ISO 8601:
     /// Monday and 4 days). As ICU4C's ISO8601Calendar, the keyword fw or rg of the locale keeps its first day.
-    func effectiveWeekRule(_ fields: ICUDateFields) -> (firstWeekday: Int, minimalDays: Int) {
+    func effectiveWeekRule(_ fields: DateFields) -> (firstWeekday: Int, minimalDays: Int) {
         guard let own = fields.weekRule else { return weekRule }
         let keyword = names.keywords["fw"] != nil || names.keywords["rg"] != nil
         return (keyword ? weekRule.firstWeekday : own.firstWeekday, own.minimalDays)
@@ -185,7 +185,7 @@ public struct ICUDateFormatter: Sendable {
     public var week: (firstWeekday: Int, minimalDays: Int) {
         var fields = icu4s_date_fields()
         calendarFunction(0, 0, &fields)
-        return effectiveWeekRule(ICUDateFields(fields))
+        return effectiveWeekRule(DateFields(fields))
     }
 
     static let dateLetters = Set("GyYuUrQqMLlwWdDFgEec".utf8)
@@ -241,7 +241,7 @@ public struct ICUDateFormatter: Sendable {
         let secondsSince1970 = ICUDateFormatter.pinned(given)
         var fields = icu4s_date_fields()
         calendarFunction(secondsSince1970, Int32(offsetFromUTC), &fields)
-        return format(ICUDateFields(fields), ZoneContext(zone: nil, seconds: secondsSince1970, offset: offsetFromUTC, daylight: 0))
+        return format(DateFields(fields), ZoneContext(zone: nil, seconds: secondsSince1970, offset: offsetFromUTC, daylight: 0))
     }
 
     /// The text of a point in time in a time zone: seconds from 1 January 1970 UTC.
@@ -252,13 +252,13 @@ public struct ICUDateFormatter: Sendable {
     }
 
     /// The fields of a point in time in a time zone, in the calendar of the formatter, and the zone for the zone fields.
-    package func fields(secondsSince1970 given: Double, in zone: ICUTimeZone) -> (ICUDateFields, ZoneContext) {
+    package func fields(secondsSince1970 given: Double, in zone: ICUTimeZone) -> (DateFields, ZoneContext) {
         let secondsSince1970 = ICUDateFormatter.pinned(given)
         let offset = zone.offset(atSecondsSince1970: secondsSince1970)
         let total = offset.standard + offset.daylight
         var fields = icu4s_date_fields()
         calendarFunction(secondsSince1970, Int32(total), &fields)
-        return (ICUDateFields(fields), ZoneContext(zone: zone, seconds: secondsSince1970, offset: total, daylight: offset.daylight))
+        return (DateFields(fields), ZoneContext(zone: zone, seconds: secondsSince1970, offset: total, daylight: offset.daylight))
     }
 
     /// A point in time within ICU4C's range (MIN_MILLIS, MAX_MILLIS: ±0x7F000000 Julian days from the epoch's
@@ -269,11 +269,11 @@ public struct ICUDateFormatter: Sendable {
     }
 
     /// The text of the fields of a date. A time zone field of the pattern is the offset of the fields.
-    public func format(_ fields: ICUDateFields) -> String {
+    public func format(_ fields: DateFields) -> String {
         format(fields, ZoneContext(zone: nil, seconds: 0, offset: fields.offset, daylight: 0))
     }
 
-    package func format(_ fields: ICUDateFields, _ zone: ZoneContext) -> String {
+    package func format(_ fields: DateFields, _ zone: ZoneContext) -> String {
         var out = "", first = true
         for item in items {
             switch item {
@@ -352,11 +352,11 @@ public struct ICUDateFormatter: Sendable {
     static let zoneLetters = Set("zZOvVXx".utf8)
 
     /// The width of a name for a count of letters: 4 is wide, 5 is narrow, 6 is short, less is abbreviated.
-    private func width(_ count: Int) -> ICUNameWidth {
+    private func width(_ count: Int) -> NameWidth {
         count == 4 ? .wide : count == 5 ? .narrow : count == 6 ? .short : .abbreviated
     }
 
-    private func text(of letter: UInt8, _ count: Int, _ fields: ICUDateFields) -> String {
+    private func text(of letter: UInt8, _ count: Int, _ fields: DateFields) -> String {
         let digits = fieldDigits[letter] ?? self.digits
         switch Character(UnicodeScalar(letter)) {
         case "G":
@@ -399,7 +399,7 @@ public struct ICUDateFormatter: Sendable {
             if let name = names.name(group, 100 + fields.day), !name.isEmpty { return name }
             let number = digits.text(fields.day)
             let category = names.ordinalRules()?.category(PluralOperands(fields.day)) ?? .other
-            let index = ICUPluralCategory.allCases.firstIndex(of: category) ?? 5
+            let index = PluralCategory.allCases.firstIndex(of: category) ?? 5
             guard let pattern = [names.name(group, index), names.name(group, 5)].compactMap({ $0 }).first(where: { !$0.isEmpty }) else { return number }
             return DatePattern.combine(glue: pattern, date: "", time: number)
         case "D":
@@ -433,7 +433,7 @@ public struct ICUDateFormatter: Sendable {
             return names.name(type: 4, .format, width(min(count, 5)), item: fields.hour < 12 ? 0 : 1) ?? ""
         case "b":
             // "noon" when the time, as the pattern shows it, is 12:00. ICU4C does not write "midnight".
-            let wide: ICUNameWidth = count <= 3 ? .abbreviated : count == 5 ? .narrow : .wide
+            let wide: NameWidth = count <= 3 ? .abbreviated : count == 5 ? .narrow : .wide
             if fields.hour == 12, !hasMinute || fields.minute == 0, !hasSecond || fields.second == 0,
                let noon = names.name(type: 4, .format, wide, item: 3) {
                 return noon
@@ -442,7 +442,7 @@ public struct ICUDateFormatter: Sendable {
         case "B":
             // The day period of the hour by the rule of the locale: "in the morning", "at night".
             guard let rule = dayPeriodRule else { return text(of: UInt8(ascii: "a"), count, fields) }
-            let wide: ICUNameWidth = count <= 3 ? .abbreviated : count == 5 ? .narrow : .wide
+            let wide: NameWidth = count <= 3 ? .abbreviated : count == 5 ? .narrow : .wide
             let exact = (!hasMinute || fields.minute == 0) && (!hasSecond || fields.second == 0)
             let ofHour = Int(rule[2 + fields.hour]) - 97
             var item = ofHour
@@ -479,7 +479,7 @@ public struct ICUDateFormatter: Sendable {
     }
 }
 
-extension ICUDateFormat {
+extension DateFormat {
     // The public functions below all call `resolve`, which is internal. So the object files of an
     // app show which of them the app uses. The manifest tool reads that: a function that takes a
     // locale identifier at run time needs a list of the locales to ship.
@@ -489,52 +489,52 @@ extension ICUDateFormat {
     // calendars to choose from (`among: [.gregorian, .japanese]`); these are the calendars that ship.
 
     /// A formatter for a date style, a time style, or both, with a calendar and a locale that the code names.
-    public func formatter(date: ICUDateStyle? = nil, time: ICUDateStyle? = nil, calendar: ICUCalendarIdentifier, in locale: ICULocale) -> ICUDateFormatter {
+    public func formatter(date: DateStyle? = nil, time: DateStyle? = nil, calendar: CalendarIdentifier, in locale: ICULocale) -> ICUDateFormatter {
         named(date, time, nil, calendar, String(cString: locale.identifier))
     }
 
     /// A formatter with a calendar that the code names, in a locale that is known only at run time.
-    public func formatter(date: ICUDateStyle? = nil, time: ICUDateStyle? = nil, calendar: ICUCalendarIdentifier, inLocaleIdentifier identifier: String) -> ICUDateFormatter {
+    public func formatter(date: DateStyle? = nil, time: DateStyle? = nil, calendar: CalendarIdentifier, inLocaleIdentifier identifier: String) -> ICUDateFormatter {
         named(date, time, nil, calendar, identifier)
     }
 
     /// A formatter with a calendar that is known only at run time, one of the calendars that the code names.
     /// The result is nil when the identifier is none of them.
-    public func formatter(date: ICUDateStyle? = nil, time: ICUDateStyle? = nil, calendarIdentifier: String, among calendars: [ICUCalendarIdentifier], in locale: ICULocale) -> ICUDateFormatter? {
+    public func formatter(date: DateStyle? = nil, time: DateStyle? = nil, calendarIdentifier: String, among calendars: [CalendarIdentifier], in locale: ICULocale) -> ICUDateFormatter? {
         chosen(calendarIdentifier, calendars).flatMap { resolve(date, time, nil, $0, String(cString: locale.identifier)) }
     }
 
     /// A formatter with a calendar and a locale that are known only at run time. The calendar is one of the
     /// calendars that the code names. The result is nil when the identifier is none of them.
-    public func formatter(date: ICUDateStyle? = nil, time: ICUDateStyle? = nil, calendarIdentifier: String, among calendars: [ICUCalendarIdentifier], inLocaleIdentifier identifier: String) -> ICUDateFormatter? {
+    public func formatter(date: DateStyle? = nil, time: DateStyle? = nil, calendarIdentifier: String, among calendars: [CalendarIdentifier], inLocaleIdentifier identifier: String) -> ICUDateFormatter? {
         chosen(calendarIdentifier, calendars).flatMap { resolve(date, time, nil, $0, identifier) }
     }
 
     /// A formatter for a skeleton: the fields to show, in any order, for example "yMMMd" or "jm".
     /// The pattern is the best one that the locale has for these fields: "d. MMM y" in German.
-    public func formatter(skeleton: String, options: ICUSkeletonOptions = [], calendar: ICUCalendarIdentifier, in locale: ICULocale) -> ICUDateFormatter {
-        named(nil, nil, nil, calendar, String(cString: locale.identifier), choose: ICUDateFormat.best(skeleton, options))
+    public func formatter(skeleton: String, options: SkeletonOptions = [], calendar: CalendarIdentifier, in locale: ICULocale) -> ICUDateFormatter {
+        named(nil, nil, nil, calendar, String(cString: locale.identifier), choose: DateFormat.best(skeleton, options))
     }
 
     /// A formatter for a skeleton, in a locale that is known only at run time.
-    public func formatter(skeleton: String, options: ICUSkeletonOptions = [], calendar: ICUCalendarIdentifier, inLocaleIdentifier identifier: String) -> ICUDateFormatter {
-        named(nil, nil, nil, calendar, identifier, choose: ICUDateFormat.best(skeleton, options))
+    public func formatter(skeleton: String, options: SkeletonOptions = [], calendar: CalendarIdentifier, inLocaleIdentifier identifier: String) -> ICUDateFormatter {
+        named(nil, nil, nil, calendar, identifier, choose: DateFormat.best(skeleton, options))
     }
 
     /// A formatter for a skeleton, with a calendar that is known only at run time, one of the calendars that the code names.
-    public func formatter(skeleton: String, options: ICUSkeletonOptions = [], calendarIdentifier: String, among calendars: [ICUCalendarIdentifier], inLocaleIdentifier identifier: String) -> ICUDateFormatter? {
-        chosen(calendarIdentifier, calendars).flatMap { resolve(nil, nil, nil, $0, identifier, choose: ICUDateFormat.best(skeleton, options)) }
+    public func formatter(skeleton: String, options: SkeletonOptions = [], calendarIdentifier: String, among calendars: [CalendarIdentifier], inLocaleIdentifier identifier: String) -> ICUDateFormatter? {
+        chosen(calendarIdentifier, calendars).flatMap { resolve(nil, nil, nil, $0, identifier, choose: DateFormat.best(skeleton, options)) }
     }
 
     /// A formatter for a pattern in the syntax of CLDR, for example "d MMM y". `numbering`: numbering systems for the
     /// fields of the pattern, as ICU4C's override of SimpleDateFormat: "hanidec" for every number, "y=hanidec;M=hans"
     /// for the fields of single letters.
-    public func formatter(pattern: String, calendar: ICUCalendarIdentifier, inLocaleIdentifier identifier: String, numbering: String? = nil) -> ICUDateFormatter {
+    public func formatter(pattern: String, calendar: CalendarIdentifier, inLocaleIdentifier identifier: String, numbering: String? = nil) -> ICUDateFormatter {
         named(nil, nil, pattern, calendar, identifier, numbering: numbering)
     }
 
     /// A formatter for a pattern, with a calendar that is known only at run time, one of the calendars that the code names.
-    public func formatter(pattern: String, calendarIdentifier: String, among calendars: [ICUCalendarIdentifier], inLocaleIdentifier identifier: String,
+    public func formatter(pattern: String, calendarIdentifier: String, among calendars: [CalendarIdentifier], inLocaleIdentifier identifier: String,
                           numbering: String? = nil) -> ICUDateFormatter? {
         chosen(calendarIdentifier, calendars).flatMap { resolve(nil, nil, pattern, $0, identifier, numbering: numbering) }
     }
@@ -581,7 +581,7 @@ extension ICUDateFormat {
         return false
     }
 
-    package func chosen(_ identifier: String, _ calendars: [ICUCalendarIdentifier]) -> ICUCalendarIdentifier? {
+    package func chosen(_ identifier: String, _ calendars: [CalendarIdentifier]) -> CalendarIdentifier? {
         let wanted = identifier.lowercased()
         return calendars.first { String(cString: $0.identifier) == wanted }
     }
@@ -590,14 +590,14 @@ extension ICUDateFormat {
     /// the code of the skeletons is in an app only when the app calls one of them.
     package typealias ChoosePattern = (CalendarTable, Int?, CalendarNames, NumbersTable, Int?) -> String
 
-    static func best(_ skeleton: String, _ options: ICUSkeletonOptions) -> ChoosePattern {
+    static func best(_ skeleton: String, _ options: SkeletonOptions) -> ChoosePattern {
         { patterns, patternsStart, names, numbers, numbersStart in
             PatternGenerator(patterns: patterns, patternsStart: patternsStart, names: names, numbers: numbers, numbersStart: numbersStart,
                              calendarCode: names.calendarCode).bestPattern(skeleton, options: options)
         }
     }
 
-    func named(_ date: ICUDateStyle?, _ time: ICUDateStyle?, _ pattern: String?, _ calendar: ICUCalendarIdentifier, _ locale: String, choose: ChoosePattern? = nil,
+    func named(_ date: DateStyle?, _ time: DateStyle?, _ pattern: String?, _ calendar: CalendarIdentifier, _ locale: String, choose: ChoosePattern? = nil,
                numbering: String? = nil) -> ICUDateFormatter {
         guard let formatter = resolve(date, time, pattern, calendar, locale, choose: choose, numbering: numbering) else {
             // The app linked the anchor of the calendar, so its data target says that it has the calendar.
@@ -606,7 +606,7 @@ extension ICUDateFormat {
         return formatter
     }
 
-    package func resolve(_ date: ICUDateStyle?, _ time: ICUDateStyle?, _ rawPattern: String?, _ calendar: ICUCalendarIdentifier, _ locale: String, choose: ChoosePattern? = nil,
+    package func resolve(_ date: DateStyle?, _ time: DateStyle?, _ rawPattern: String?, _ calendar: CalendarIdentifier, _ locale: String, choose: ChoosePattern? = nil,
                          numbering: String? = nil) -> ICUDateFormatter? {
         let namesTable = TableReader(table: self.names, locales: self.locales, kind: 2, name: "dates/names")
         let patternsTable = TableReader(table: self.patterns, locales: self.locales, kind: 4, name: "dates/patterns")
@@ -643,7 +643,7 @@ extension ICUDateFormat {
 
         /// A pattern of a set (0 date, 1 time, 3 date-time "at time"). CLDR can give numbering systems for the
         /// fields of a date or a time pattern; they go to `fieldDigits`.
-        func stored(_ set: Int, _ style: ICUDateStyle) -> String {
+        func stored(_ set: Int, _ style: DateStyle) -> String {
             let list = patterns.listLocation(from: place.start, calendar: names.calendarCode)
             let text = patterns.text(from: list.start, group: list.calendar << 8 | set, item: style.rawValue, kind: "dates/patterns") ?? ""
             let parts = text.split(separator: "\u{1F}", maxSplits: 1, omittingEmptySubsequences: false).map(String.init)
@@ -659,9 +659,9 @@ extension ICUDateFormat {
         /// identifier that is literally "und"; "und-u-hc-h23" is root in BCP 47, "" for ICU4C, and has the generator.)
         /// So does it when the data has the locale only through an identifier of another region or language ("en-RO" is
         /// "en"; "xz" is root), as ICU4C compares its valid locale with the identifier.
-        func generatedTime(_ style: ICUDateStyle) -> String? {
+        func generatedTime(_ style: DateStyle) -> String? {
             let keywords = LocaleKeywords(locale)
-            guard keywords["hc"] != nil || keywords["rg"] != nil || ICUDateFormat.fallsBackAcross(locale, place, aliasOf: aliasOf) else { return nil }
+            guard keywords["hc"] != nil || keywords["rg"] != nil || DateFormat.fallsBackAcross(locale, place, aliasOf: aliasOf) else { return nil }
             let generator = PatternGenerator(patterns: patterns, patternsStart: place.start, names: names, numbers: numbers,
                                              numbersStart: numbersPlace.start, calendarCode: names.calendarCode, standardPatterns: false)
             return generator.bestPattern(["jmmsszzzz", "jmmssz", "jmmss", "jmm"][style.rawValue])

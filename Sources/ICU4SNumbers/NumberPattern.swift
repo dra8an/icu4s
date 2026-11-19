@@ -207,7 +207,7 @@ struct NumberPattern: Sendable {
 }
 
 /// What to do with the sign of a number. The names are those of ICU4C.
-public enum ICUSignDisplay: Sendable {
+public enum SignDisplay: Sendable {
     /// A minus sign for a negative number. The default.
     case auto
     /// A sign for every number: "+5", "-5", "+0".
@@ -243,7 +243,7 @@ extension NumberPattern {
     enum SignType { case positive, positiveWithSign, negative }
 
     /// resolveSignDisplay of ICU4C. `signum`: -1 negative, 0 zero (with `negativeZero`), 1 positive.
-    static func signType(_ display: ICUSignDisplay, negative: Bool, zero: Bool) -> SignType {
+    static func signType(_ display: SignDisplay, negative: Bool, zero: Bool) -> SignType {
         switch display {
         case .auto, .accounting:
             return negative ? .negative : .positive

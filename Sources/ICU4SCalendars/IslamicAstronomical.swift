@@ -36,7 +36,7 @@ enum IslamicByMoon {
         // The time of day and the day of the week are the same in every calendar.
         var fields = icu4s_date_fields()
         icu4s_fields_gregorian(seconds, offset, &fields)
-        let time = ICUDateFields.milliseconds(seconds)
+        let time = DateFields.milliseconds(seconds)
         let localDay = Int(((time + Double(offset) * 1000) / dayMillis).rounded(.down))
         // The days from the start of the calendar: the Julian day 1948440 is the day 0, and 1 January 1970 is the Julian day 2440588.
         let days = localDay + 2_440_588 - 1_948_440

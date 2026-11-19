@@ -1,6 +1,6 @@
 // Region display names: the kind "names/regions". A key is the code of a region.
 
-extension ICUDisplayNames: @unchecked @retroactive Sendable {}
+extension RegionNames: @unchecked @retroactive Sendable {}
 
 /// The names of one kind in one locale.
 public struct LocalizedNames: Sendable {
@@ -40,7 +40,7 @@ public struct LocalizedNames: Sendable {
     }
 }
 
-extension ICUDisplayNames {
+extension RegionNames {
     // The 2 public functions below both call `resolve`, which is internal. So the compiler
     // cannot put one of them into the other in the code of an app, and the object files of
     // the app show which of the 2 the app uses. The manifest tool reads that.

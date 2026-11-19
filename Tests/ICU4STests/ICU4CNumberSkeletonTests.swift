@@ -20,7 +20,7 @@ import ICU4STestSupport
     @Test func validTokens() {
         var taken = 0, notTaken: [String] = []
         for skeleton in ICU4CNumberSkeletonTests.cases("validTokens") {
-            if ICUNumberOptions(skeleton: skeleton) != nil { taken += 1 } else { notTaken.append(skeleton) }
+            if NumberOptions(skeleton: skeleton) != nil { taken += 1 } else { notTaken.append(skeleton) }
         }
         #expect(taken == 101 && notTaken.isEmpty, "\(taken) taken, not: \(notTaken)")
     }
@@ -28,29 +28,29 @@ import ICU4STestSupport
     @Test func invalidTokens() {
         let cases = ICU4CNumberSkeletonTests.cases("invalidTokens")
         #expect(cases.count == 60)
-        for skeleton in cases { #expect(ICUNumberOptions(skeleton: skeleton) == nil, "\(skeleton)") }
+        for skeleton in cases { #expect(NumberOptions(skeleton: skeleton) == nil, "\(skeleton)") }
     }
 
     @Test func unknownTokens() {
         for skeleton in ["maesure-unit", "numbering-system/dummy", "français", "measure-unit/français-français", "numbering-system/français", "currency-USD"] {
-            #expect(ICUNumberOptions(skeleton: skeleton) == nil, "\(skeleton)")
+            #expect(NumberOptions(skeleton: skeleton) == nil, "\(skeleton)")
         }
         // The library knows a unit only from its data: the skeleton is read, and the formatter says that it has no such unit.
         #expect(numberFormatter(skeleton: "measure-unit/foo-bar", locale: "en") == nil)
-        let options = ICUNumberOptions(skeleton: "measure-unit/foo-bar")
+        let options = NumberOptions(skeleton: "measure-unit/foo-bar")
         #expect(options.map { full.unitFormat.formatter(unitIdentifier: nil, $0, inLocaleIdentifier: "en").missing } == ["the unit foo-bar"])
     }
 
     @Test func unexpectedTokens() {
         for skeleton in [".00/w/w", "group-thousands/foo", "precision-integer//@## group-off", "precision-integer//@##  group-off", "precision-integer/ group-off", "precision-integer// group-off"] {
-            #expect(ICUNumberOptions(skeleton: skeleton) == nil, "\(skeleton)")
+            #expect(NumberOptions(skeleton: skeleton) == nil, "\(skeleton)")
         }
     }
 
     @Test func duplicateValues() {
         for skeleton in ["precision-integer precision-integer", "precision-integer .00+", "precision-integer precision-unlimited", "precision-integer @@@",
                          "scientific engineering", "engineering compact-long", "sign-auto sign-always"] {
-            #expect(ICUNumberOptions(skeleton: skeleton) == nil, "\(skeleton)")
+            #expect(NumberOptions(skeleton: skeleton) == nil, "\(skeleton)")
         }
     }
 
@@ -58,7 +58,7 @@ import ICU4STestSupport
     @Test func stemsRequiringOption() {
         for stem in ["precision-increment", "measure-unit", "per-measure-unit", "currency", "integer-width", "numbering-system", "scale"] {
             for suffix in ["", "/@##", " scientific", "/@## scientific"] {
-                #expect(ICUNumberOptions(skeleton: stem + suffix) == nil, "\(stem + suffix)")
+                #expect(NumberOptions(skeleton: stem + suffix) == nil, "\(stem + suffix)")
             }
         }
     }
@@ -74,7 +74,7 @@ import ICU4STestSupport
     /// has no such form, so the settings of both are compared.)
     @Test func wildcardCharacters() throws {
         for (star, plus) in [(".00*", ".00+"), ("@@*", "@@+"), ("scientific/*ee", "scientific/+ee"), ("integer-width/*00", "integer-width/+00")] {
-            let one = try #require(ICUNumberOptions(skeleton: star)), other = try #require(ICUNumberOptions(skeleton: plus))
+            let one = try #require(NumberOptions(skeleton: star)), other = try #require(NumberOptions(skeleton: plus))
             #expect(one.precision == other.precision && one.notation == other.notation && one.minIntegerDigits == other.minIntegerDigits)
         }
     }
@@ -111,6 +111,6 @@ import ICU4STestSupport
 
     /// A skeleton of a million characters does not crash.
     @Test func longSkeletonCrash() {
-        #expect(ICUNumberOptions(skeleton: String(repeating: "x", count: 1_000_000)) == nil)
+        #expect(NumberOptions(skeleton: String(repeating: "x", count: 1_000_000)) == nil)
     }
 }

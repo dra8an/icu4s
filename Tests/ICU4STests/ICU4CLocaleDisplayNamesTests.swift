@@ -13,8 +13,8 @@ import ICU4SDataKit
 import ICU4STestSupport
 
 /// The display names in a locale that a test of ICU4C names ("en_US"), with the names of currencies.
-private func displayNames(_ locale: String, _ change: (inout ICUDisplayNameOptions) -> Void = { _ in }) -> ICULocaleNames {
-    var options = ICUDisplayNameOptions()
+private func displayNames(_ locale: String, _ change: (inout DisplayNameOptions) -> Void = { _ in }) -> LocaleNamesFormatter {
+    var options = DisplayNameOptions()
     change(&options)
     let identifier = locale.replacing("_", with: "-")
     var names = full.localeDisplayNames.names(options, inLocaleIdentifier: identifier)
@@ -31,7 +31,7 @@ private func cases(_ test: String) -> [(display: String, function: String, argum
 }
 
 /// One function of the older set, as a case names it.
-private func older(_ names: ICULocaleNames, _ function: String, _ argument: String) -> String? {
+private func older(_ names: LocaleNamesFormatter, _ function: String, _ argument: String) -> String? {
     switch function {
     case "uname": return names.displayName(ofLocaleIdentifier: argument)
     case "ulanguage": return names.displayLanguage(ofLocaleIdentifier: argument)
@@ -139,7 +139,7 @@ private func wrong(_ test: String) -> [String] {
     }
 
     /// VerifySubstitute of the C++ file: a code with no name is the code.
-    func verifySubstitute(_ names: ICULocaleNames) {
+    func verifySubstitute(_ names: LocaleNamesFormatter) {
         #expect(names.options.substitute)
         #expect(names.regionDisplayName("wx") == "wx" && names.languageDisplayName("xy") == "xy" && names.scriptDisplayName("wxyz") == "wxyz")
         #expect(names.variantDisplayName("abc") == "abc" && names.keyDisplayName("efg") == "efg" && names.keyValueDisplayName(key: "ca", value: "ijk") == "ijk")
@@ -151,7 +151,7 @@ private func wrong(_ test: String) -> [String] {
     }
 
     /// VerifyNoSubstitute of the C++ file: a code with no name has no name, and so has a locale with such a part.
-    func verifyNoSubstitute(_ names: ICULocaleNames) {
+    func verifyNoSubstitute(_ names: LocaleNamesFormatter) {
         #expect(!names.options.substitute)
         #expect(names.regionDisplayName("wx") == nil && names.languageDisplayName("xy") == nil && names.scriptDisplayName("wxyz") == nil)
         #expect(names.variantDisplayName("abc") == nil && names.keyDisplayName("efg") == nil && names.keyValueDisplayName(key: "ca", value: "ijk") == nil)

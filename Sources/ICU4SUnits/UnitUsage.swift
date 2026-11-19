@@ -77,9 +77,9 @@ struct MixedUnitPatterns: Sendable {
     /// The formatter of the whole numbers of the larger units (with the digits of the locale).
     var integers: ICUNumberFormatter
 
-    static let categories = ICUPluralCategory.allCases
+    static let categories = PluralCategory.allCases
 
-    func pattern(_ part: Int, _ category: ICUPluralCategory) -> String {
+    func pattern(_ part: Int, _ category: PluralCategory) -> String {
         parts[part][MixedUnitPatterns.categories.firstIndex(of: category) ?? 5] ?? parts[part][5] ?? "{0}"
     }
 
@@ -101,7 +101,7 @@ struct MixedUnitPatterns: Sendable {
 
     /// The number to write, and the pattern around it: "5 ft, {0} in" (getMixedUnitModifier of ICU4C).
     /// Of a negative measure, only the first number has the sign.
-    func pattern(values: [Double], indexOfQuantity: Int, formatter: ICUNumberFormatter, precision: ICUNumberPrecision?) -> (value: Double, pattern: String) {
+    func pattern(values: [Double], indexOfQuantity: Int, formatter: ICUNumberFormatter, precision: NumberPrecision?) -> (value: Double, pattern: String) {
         var quantity = values[indexOfQuantity]
         var items: [String] = []
         for index in values.indices {
@@ -127,7 +127,7 @@ struct UnitsRouter: Sendable {
         /// A number skeleton with the precision for the unit; empty for none.
         var skeleton: String
         // For a formatter: the precision, and the patterns of the unit.
-        var precision: ICUNumberPrecision?
+        var precision: NumberPrecision?
         var patterns: [String?]?
         var mixed: MixedUnitPatterns?
     }
@@ -174,7 +174,7 @@ struct UnitsRouter: Sendable {
 }
 
 /// A formatter for a unit that is converted. `usage`: nil for a mixed unit as it is.
-func convertedUnitFormatter(_ unit: String?, usage given: String?, _ given2: ICUNumberOptions, _ locale: String, numbers: UnsafePointer<UInt8>,
+func convertedUnitFormatter(_ unit: String?, usage given: String?, _ given2: NumberOptions, _ locale: String, numbers: UnsafePointer<UInt8>,
                             units: UnsafePointer<UInt8>, plurals: UnsafePointer<UInt8>, conversion: UnsafePointer<UInt8>,
                             locales: UnsafePointer<UInt8>) -> ICUNumberFormatter {
     var options = given2
@@ -204,7 +204,7 @@ func convertedUnitFormatter(_ unit: String?, usage given: String?, _ given2: ICU
             parts.append((0..<6).map { unitData.form(number, width: width, $0) })
         }
         guard let list = (0..<4).map({ unitData.listPattern(width: width, part: $0) }) as? [String] else { return nil }
-        return (nil, MixedUnitPatterns(parts: parts, list: list, integers: ICUNumberFormatter(numbers: numbersTable, locale: locale, options: ICUNumberOptions())))
+        return (nil, MixedUnitPatterns(parts: parts, list: list, integers: ICUNumberFormatter(numbers: numbersTable, locale: locale, options: NumberOptions())))
     }
 
     if let usage = options.usage {
@@ -221,7 +221,7 @@ func convertedUnitFormatter(_ unit: String?, usage given: String?, _ given2: ICU
             // The precision of the unit: of the data, or else a whole number, with 2 digits for a number below 10.
             if options.precision == nil {
                 let skeleton = router.routes[index].skeleton
-                router.routes[index].precision = (skeleton.isEmpty ? nil : ICUNumberOptions(skeleton: skeleton)?.precision)
+                router.routes[index].precision = (skeleton.isEmpty ? nil : NumberOptions(skeleton: skeleton)?.precision)
                     ?? .fractionAndSignificant(minFraction: 0, maxFraction: 0, minSignificant: 1, maxSignificant: 2, relaxed: true, retainTrailingZeros: false)
             }
         }
@@ -256,7 +256,7 @@ func convertedUnitFormatter(_ unit: String?, usage given: String?, _ given2: ICU
     return formatter
 }
 
-extension ICUConvertedUnitFormat {
+extension ConvertedUnitFormat {
     /// A formatter of numbers with a unit that is converted, with a unit and a locale that are known only at run time.
     /// - A mixed unit: `formatter(unitIdentifier: "foot-and-inch", …).format(5.25)` is "5 ft, 3 in"; the number is of
     ///   the largest part.
@@ -264,14 +264,14 @@ extension ICUConvertedUnitFormat {
     ///   the region of the locale prefers for a road. The usages are those of CLDR: "default", "person-height",
     ///   "road", "weather", "vehicle-fuel", …
     /// The data of the app must have the units that the numbers are written in: the configuration lists them.
-    public func formatter(unitIdentifier: String?, usage: String? = nil, _ options: ICUNumberOptions = ICUNumberOptions(),
+    public func formatter(unitIdentifier: String?, usage: String? = nil, _ options: NumberOptions = NumberOptions(),
                           inLocaleIdentifier identifier: String) -> ICUNumberFormatter {
         convertedUnitFormatter(unitIdentifier, usage: usage, options, identifier, numbers: self.numbers, units: self.units, plurals: self.plurals,
                                conversion: self.conversion, locales: self.locales)
     }
 
     /// The same, in a locale that the code names.
-    public func formatter(unitIdentifier: String?, usage: String? = nil, _ options: ICUNumberOptions = ICUNumberOptions(), in locale: ICULocale) -> ICUNumberFormatter {
+    public func formatter(unitIdentifier: String?, usage: String? = nil, _ options: NumberOptions = NumberOptions(), in locale: ICULocale) -> ICUNumberFormatter {
         convertedUnitFormatter(unitIdentifier, usage: usage, options, String(cString: locale.identifier), numbers: self.numbers, units: self.units,
                                plurals: self.plurals, conversion: self.conversion, locales: self.locales)
     }

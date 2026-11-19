@@ -39,70 +39,70 @@ public final class LoadedData: @unchecked Sendable {
     /// The full data of the checkout, read once.
     public static let full: LoadedData = try! LoadedData()
 
-    public var regions: ICUDisplayNames { ICUDisplayNames(table: UnsafePointer(tables["names/regions"]!), locales: UnsafePointer(list)) }
-    public var dateNames: ICUDateNames { ICUDateNames(table: UnsafePointer(tables["dates/names"]!), locales: UnsafePointer(list)) }
-    public var timeZones: ICUTimeZones {
-        ICUTimeZones(rules: UnsafePointer(tables["zones/rules"]!), names: UnsafePointer(tables["zones/names"]!), locales: UnsafePointer(list))
+    public var regions: RegionNames { RegionNames(table: UnsafePointer(tables["names/regions"]!), locales: UnsafePointer(list)) }
+    public var dateNames: DateNames { DateNames(table: UnsafePointer(tables["dates/names"]!), locales: UnsafePointer(list)) }
+    public var timeZones: TimeZones {
+        TimeZones(rules: UnsafePointer(tables["zones/rules"]!), names: UnsafePointer(tables["zones/names"]!), locales: UnsafePointer(list))
     }
-    public var pluralRules: ICUPluralRules {
-        ICUPluralRules(table: UnsafePointer(tables["plurals"]!), locales: UnsafePointer(list))
+    public var pluralRules: PluralRules {
+        PluralRules(table: UnsafePointer(tables["plurals"]!), locales: UnsafePointer(list))
     }
-    public var compactNumberFormat: ICUCompactNumberFormat {
-        ICUCompactNumberFormat(numbers: UnsafePointer(tables["numbers"]!), compact: UnsafePointer(tables["numbers/compact"]!),
+    public var compactNumberFormat: CompactNumberFormat {
+        CompactNumberFormat(numbers: UnsafePointer(tables["numbers"]!), compact: UnsafePointer(tables["numbers/compact"]!),
                                plurals: UnsafePointer(tables["plurals"]!), locales: UnsafePointer(list))
     }
-    public var currencyFormat: ICUCurrencyFormat {
-        ICUCurrencyFormat(numbers: UnsafePointer(tables["numbers"]!), currencies: UnsafePointer(tables["currencies"]!),
+    public var currencyFormat: CurrencyFormat {
+        CurrencyFormat(numbers: UnsafePointer(tables["numbers"]!), currencies: UnsafePointer(tables["currencies"]!),
                           plurals: UnsafePointer(tables["plurals"]!), locales: UnsafePointer(list))
     }
-    public var compactCurrencyFormat: ICUCompactCurrencyFormat {
-        ICUCompactCurrencyFormat(numbers: UnsafePointer(tables["numbers"]!), currencies: UnsafePointer(tables["currencies"]!),
+    public var compactCurrencyFormat: CompactCurrencyFormat {
+        CompactCurrencyFormat(numbers: UnsafePointer(tables["numbers"]!), currencies: UnsafePointer(tables["currencies"]!),
                                  plurals: UnsafePointer(tables["plurals"]!), compact: UnsafePointer(tables["numbers/compact"]!), locales: UnsafePointer(list))
     }
-    public var unitFormat: ICUUnitFormat {
-        ICUUnitFormat(numbers: UnsafePointer(tables["numbers"]!), units: UnsafePointer(tables["units"]!),
+    public var unitFormat: UnitFormat {
+        UnitFormat(numbers: UnsafePointer(tables["numbers"]!), units: UnsafePointer(tables["units"]!),
                       plurals: UnsafePointer(tables["plurals"]!), locales: UnsafePointer(list))
     }
-    public var compactUnitFormat: ICUCompactUnitFormat {
-        ICUCompactUnitFormat(numbers: UnsafePointer(tables["numbers"]!), units: UnsafePointer(tables["units"]!),
+    public var compactUnitFormat: CompactUnitFormat {
+        CompactUnitFormat(numbers: UnsafePointer(tables["numbers"]!), units: UnsafePointer(tables["units"]!),
                              plurals: UnsafePointer(tables["plurals"]!), compact: UnsafePointer(tables["numbers/compact"]!), locales: UnsafePointer(list))
     }
-    public var unitConversion: ICUUnitConversion {
-        ICUUnitConversion(units: UnsafePointer(tables["units"]!), conversion: UnsafePointer(tables["units/conversion"]!), locales: UnsafePointer(list))
+    public var unitConversion: UnitConversion {
+        UnitConversion(units: UnsafePointer(tables["units"]!), conversion: UnsafePointer(tables["units/conversion"]!), locales: UnsafePointer(list))
     }
-    public var convertedUnitFormat: ICUConvertedUnitFormat {
-        ICUConvertedUnitFormat(numbers: UnsafePointer(tables["numbers"]!), units: UnsafePointer(tables["units"]!),
+    public var convertedUnitFormat: ConvertedUnitFormat {
+        ConvertedUnitFormat(numbers: UnsafePointer(tables["numbers"]!), units: UnsafePointer(tables["units"]!),
                                plurals: UnsafePointer(tables["plurals"]!), conversion: UnsafePointer(tables["units/conversion"]!), locales: UnsafePointer(list))
     }
-    public var relativeDateFormat: ICURelativeDateFormat {
-        ICURelativeDateFormat(relative: UnsafePointer(tables["dates/relative"]!), numbers: UnsafePointer(tables["numbers"]!),
+    public var relativeDateFormat: RelativeDateFormat {
+        RelativeDateFormat(relative: UnsafePointer(tables["dates/relative"]!), numbers: UnsafePointer(tables["numbers"]!),
                               plurals: UnsafePointer(tables["plurals"]!), locales: UnsafePointer(list))
     }
-    public var converterNames: ICUConverterNames { ICUConverterNames(table: UnsafePointer(tables["converters/names"]!), locales: UnsafePointer(list)) }
-    public var converterTables: ICUConverterTables { ICUConverterTables(table: UnsafePointer(tables["converters"]!), locales: UnsafePointer(list)) }
-    public var languageNames: ICULanguageNames { ICULanguageNames(table: UnsafePointer(tables["names/languages"]!), locales: UnsafePointer(list)) }
-    public var scriptNames: ICUScriptNames { ICUScriptNames(table: UnsafePointer(tables["names/scripts"]!), locales: UnsafePointer(list)) }
-    public var localeDisplayNames: ICULocaleDisplayNames {
-        ICULocaleDisplayNames(languages: UnsafePointer(tables["names/languages"]!), scripts: UnsafePointer(tables["names/scripts"]!),
+    public var converterNames: ConverterNames { ConverterNames(table: UnsafePointer(tables["converters/names"]!), locales: UnsafePointer(list)) }
+    public var converterTables: ConverterTables { ConverterTables(table: UnsafePointer(tables["converters"]!), locales: UnsafePointer(list)) }
+    public var languageNames: LanguageNames { LanguageNames(table: UnsafePointer(tables["names/languages"]!), locales: UnsafePointer(list)) }
+    public var scriptNames: ScriptNames { ScriptNames(table: UnsafePointer(tables["names/scripts"]!), locales: UnsafePointer(list)) }
+    public var localeDisplayNames: LocaleDisplayNames {
+        LocaleDisplayNames(languages: UnsafePointer(tables["names/languages"]!), scripts: UnsafePointer(tables["names/scripts"]!),
                               regions: UnsafePointer(tables["names/regions"]!), names: UnsafePointer(tables["names/locales"]!), locales: UnsafePointer(list))
     }
-    public var numberFormat: ICUNumberFormat {
-        ICUNumberFormat(numbers: UnsafePointer(tables["numbers"]!), locales: UnsafePointer(list))
+    public var numberFormat: NumberFormat {
+        NumberFormat(numbers: UnsafePointer(tables["numbers"]!), locales: UnsafePointer(list))
     }
-    public var dateIntervalFormat: ICUDateIntervalFormat {
-        ICUDateIntervalFormat(names: UnsafePointer(tables["dates/names"]!), patterns: UnsafePointer(tables["dates/patterns"]!),
+    public var dateIntervalFormat: DateIntervalFormat {
+        DateIntervalFormat(names: UnsafePointer(tables["dates/names"]!), patterns: UnsafePointer(tables["dates/patterns"]!),
                               numbers: UnsafePointer(tables["numbers"]!), intervals: UnsafePointer(tables["dates/intervals"]!),
                               regions: UnsafePointer(tables["regions/preferences"]!), locales: UnsafePointer(list))
     }
-    public var dateFormat: ICUDateFormat {
-        ICUDateFormat(names: UnsafePointer(tables["dates/names"]!), patterns: UnsafePointer(tables["dates/patterns"]!),
+    public var dateFormat: DateFormat {
+        DateFormat(names: UnsafePointer(tables["dates/names"]!), patterns: UnsafePointer(tables["dates/patterns"]!),
                       numbers: UnsafePointer(tables["numbers"]!), regions: UnsafePointer(tables["regions/preferences"]!), locales: UnsafePointer(list))
     }
 }
 
 /// Every calendar, as a value: for tests and for the comparison with ICU4C, where the data is not linked.
 /// An app writes `.gregorian`; that needs the anchor of the calendar in the linked data.
-public let allCalendars: [ICUCalendarIdentifier] = {
+public let allCalendars: [CalendarIdentifier] = {
     let functions: [(String, icu4s_calendar_function)] = [
         ("gregorian", icu4s_fields_gregorian), ("iso8601", icu4s_fields_iso8601), ("generic", icu4s_fields_generic),
         ("buddhist", icu4s_fields_buddhist), ("roc", icu4s_fields_roc), ("japanese", icu4s_fields_japanese),
@@ -112,7 +112,7 @@ public let allCalendars: [ICUCalendarIdentifier] = {
         ("islamic-umalqura", icu4s_fields_islamic_umalqura), ("islamic", icu4s_fields_islamic),
         ("islamic-rgsa", icu4s_fields_islamic_rgsa), ("chinese", icu4s_fields_chinese), ("dangi", icu4s_fields_dangi),
     ]
-    return functions.map { ICUCalendarIdentifier(identifier: UnsafePointer(strdup($0.0)!), fields: $0.1) }
+    return functions.map { CalendarIdentifier(identifier: UnsafePointer(strdup($0.0)!), fields: $0.1) }
 }()
 
 /// The names of the sets of date names, as the ICU4C programs print them.
@@ -122,11 +122,11 @@ public enum DateNameSets {
     public static let widths = ["wide", "abbreviated", "narrow", "short"]
 
     /// Every set that exists: (type, context, width, name).
-    public static let all: [(type: Int, context: ICUNameContext, width: ICUNameWidth, name: String)] = {
-        var result: [(Int, ICUNameContext, ICUNameWidth, String)] = []
+    public static let all: [(type: Int, context: NameContext, width: NameWidth, name: String)] = {
+        var result: [(Int, NameContext, NameWidth, String)] = []
         for (type, typeName) in types.enumerated() {
-            for context in ICUNameContext.allCases where !(typeName == "eras" && context == .standalone) {
-                for width in ICUNameWidth.allCases where !(width == .short && typeName != "days") {
+            for context in NameContext.allCases where !(typeName == "eras" && context == .standalone) {
+                for width in NameWidth.allCases where !(width == .short && typeName != "days") {
                     result.append((type, context, width, "\(typeName)/\(contexts[context.rawValue])/\(widths[width.rawValue])"))
                 }
             }
@@ -135,7 +135,7 @@ public enum DateNameSets {
     }()
 
     /// The key of a set in the table: calendar * 256 + type * 8 + context * 4 + width.
-    public static func group(calendar: Int, type: Int, context: ICUNameContext, width: ICUNameWidth) -> Int {
+    public static func group(calendar: Int, type: Int, context: NameContext, width: NameWidth) -> Int {
         calendar << 8 | type << 3 | context.rawValue << 2 | width.rawValue
     }
 }
@@ -149,7 +149,7 @@ public func regionText(_ key: Int) -> String {
 
 /// One line of date names in the form of Verification/oracle/icu_dates.cpp:
 /// locale, calendar, set, then "item=name" for each name that is not empty, with the separator U+001F.
-public func dateNamesLine(_ names: CalendarNames, locale: String, set: (type: Int, context: ICUNameContext, width: ICUNameWidth, name: String)) -> String {
+public func dateNamesLine(_ names: CalendarNames, locale: String, set: (type: Int, context: NameContext, width: NameWidth, name: String)) -> String {
     var line = "\(locale)\t\(names.calendar)\t\(set.name)\t"
     for (item, name) in names.names(type: set.type, set.context, set.width) where !name.isEmpty {
         line += "\u{1F}\(item)=\(name)"

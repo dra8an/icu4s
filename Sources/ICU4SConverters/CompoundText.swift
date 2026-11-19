@@ -55,11 +55,11 @@ struct CompoundTextToUnicode: ToUnicodeMachine {
     /// As ICU4C: the character set stays; the common state of a converter goes.
     mutating func reset() { (pending, offset, mode) = ([], 0, 0) }
 
-    mutating func toUnicode(_ source: [UInt8], _ position: inout Int, flush: Bool, _ out: inout UnicodeOutput) -> ICUConversionError? {
+    mutating func toUnicode(_ source: [UInt8], _ position: inout Int, flush: Bool, _ out: inout UnicodeOutput) -> ConversionError? {
         let callStart = position, before = out.units.count
         var written: [Int32] = [], cursor = 0
         var at = position
-        var error: ICUConversionError?
+        var error: ConversionError?
         defer {
             position = at
             // ICU4C's offsets: zeros, those of the table converter from the start of the call, and the start added.
@@ -143,7 +143,7 @@ struct CompoundTextFromUnicode: FromUnicodeMachine {
     /// As ICU4C: the character set stays.
     mutating func reset() { pending = 0 }
 
-    mutating func fromUnicode(_ source: [UInt16], _ position: inout Int, flush: Bool, _ out: inout BytesOutput) -> ICUConversionError? {
+    mutating func fromUnicode(_ source: [UInt16], _ position: inout Int, flush: Bool, _ out: inout BytesOutput) -> ConversionError? {
         let callStart = position
         var at = position
         defer { position = at }

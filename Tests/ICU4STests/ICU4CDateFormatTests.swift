@@ -58,7 +58,7 @@ enum ICU4CSetup {
 /// TestContext: a pattern with each capitalization (the middle of a sentence is none), on 2008-07-02.
 @Suite struct ICU4CDateFormatContextTests {
     @Test func TestContext() throws {
-        let cases: [(String, String, ICUDateCapitalization, String)] = [
+        let cases: [(String, String, DateCapitalization, String)] = [
             ("fr", "MMMM y", .none, "juillet 2008"), ("fr", "MMMM y", .beginningOfSentence, "Juillet 2008"),
             ("fr", "MMMM y", .uiListOrMenu, "juillet 2008"), ("fr", "MMMM y", .standalone, "Juillet 2008"),
             ("cs", "LLLL y", .none, "\u{10D}ervenec 2008"), ("cs", "LLLL y", .beginningOfSentence, "\u{10C}ervenec 2008"),
@@ -76,7 +76,7 @@ enum ICU4CSetup {
 /// -1, 0, 1 ("yesterday"), else the full date style. A formatter is a value, so a copy gives the same text.
 @Suite struct ICU4CRelativeDateFormatTests {
     @Test func TestRelative() throws {
-        let tables = ICURelativeDateStyleFormat(names: full.dateFormat.names, patterns: full.dateFormat.patterns, numbers: full.dateFormat.numbers,
+        let tables = RelativeDateStyleFormat(names: full.dateFormat.names, patterns: full.dateFormat.patterns, numbers: full.dateFormat.numbers,
                                                 relative: full.relativeDateFormat.relative, regions: full.dateFormat.regions, locales: full.dateFormat.locales)
         let relative = try #require(tables.formatter(date: .full, among: allCalendars, inLocaleIdentifier: "en"))
         let plain = try #require(full.dateFormat.formatter(date: .full, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: "en"))
@@ -125,7 +125,7 @@ enum ICU4CSetup {
         let expected: [(String, Bool, Bool, Bool)] = [("en-u-hc-h11", false, false, false), ("en-u-hc-h12", true, false, true),
                                                       ("en-u-hc-h23", false, false, true), ("en-u-hc-h24", false, true, true)]
         for (locale, midnight12, midnight24, noon12) in expected {
-            for style in ICUDateStyle.allCases {
+            for style in DateStyle.allCases {
                 for date in [nil, style] {
                     let formatter = try #require(full.dateFormat.formatter(date: date, time: style, calendarIdentifier: "gregorian", among: allCalendars,
                                                                            inLocaleIdentifier: locale))
@@ -258,7 +258,7 @@ extension ICU4CDateFormatTests {
         // In UTC: 31 December 2015, 10:00; 19 Tevet 5776; the day 21 of the month 11 of the year yi-wei.
         let date = 1_451_556_000.0
         let zone = try #require(full.timeZones.zone(identifier: "UTC"))
-        let items: [(String, String, ICUDateStyle, String, String)] = [
+        let items: [(String, String, DateStyle, String, String)] = [
             ("haw", "gregorian", .short, "d/M/yy", "31/xii/15"),
             ("he", "hebrew", .long, "d בMMMM y", "י״ט בטבת תשע״ו"),
             ("zh", "chinese", .long, "rU年MMMd", "2015乙未年十一月廿一"),
@@ -369,7 +369,7 @@ extension ICU4CDateFormatTests {
     /// In Japanese, the medium and the short date are 10 characters, and a space is before the time.
     @Test func test6726() throws {
         let date = ICU4CSetup.date(2008, 6, 10, 12, 0)
-        for style in [ICUDateStyle.medium, .short] {
+        for style in [DateStyle.medium, .short] {
             let formatter = try #require(full.dateFormat.formatter(date: style, time: .full, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: "ja"))
             let text = Array(formatter.format(secondsSince1970: date, in: ICU4CSetup.zone).utf16)
             #expect(text[10] == 0x20, "\(style)")

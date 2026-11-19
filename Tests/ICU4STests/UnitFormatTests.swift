@@ -9,8 +9,8 @@ import ICU4SDataKit
 import ICU4STestSupport
 
 @Suite struct UnitFormatTests {
-    func text(_ unit: String, _ width: ICUNumberOptions.CurrencyWidth, _ number: Double, _ locale: String = "en") -> String {
-        var options = ICUNumberOptions()
+    func text(_ unit: String, _ width: NumberOptions.CurrencyWidth, _ number: Double, _ locale: String = "en") -> String {
+        var options = NumberOptions()
         options.currencyWidth = width
         return full.unitFormat.formatter(unitIdentifier: unit, options, inLocaleIdentifier: locale).format(number)
     }
@@ -28,7 +28,7 @@ import ICU4STestSupport
     @Test func aUnitWithItsCategory() {
         #expect(text("length-meter", .short, 5) == "5 m" && text("duration-year", .fullName, 2) == "2 years")
         // The category must be the one of the unit.
-        var options = ICUNumberOptions()
+        var options = NumberOptions()
         options.unit = .measure("mass-meter")
         let formatter = full.unitFormat.formatter(unitIdentifier: nil, options, inLocaleIdentifier: "en")
         #expect(formatter.missing == ["the unit mass-meter"] && formatter.format(5) == "5")
@@ -36,7 +36,7 @@ import ICU4STestSupport
 
     @Test func aUnitDividedByAUnit() throws {
         // CLDR has "meter-per-second" as one unit.
-        let options = try #require(ICUNumberOptions(skeleton: "measure-unit/length-meter per-measure-unit/duration-second unit-width-full-name"))
+        let options = try #require(NumberOptions(skeleton: "measure-unit/length-meter per-measure-unit/duration-second unit-width-full-name"))
         #expect(full.unitFormat.formatter(unitIdentifier: nil, options, inLocaleIdentifier: "en").format(3) == "3 meters per second")
     }
 
@@ -85,13 +85,13 @@ import ICU4STestSupport
     @Test func compoundUnitsAgainstICU4C() {
         var formatters: [String: ICUNumberFormatter] = [:]
         var same = 0, different: [String] = []
-        let widths: [String: ICUNumberOptions.CurrencyWidth] = ["long": .fullName, "short": .short, "narrow": .narrow]
+        let widths: [String: NumberOptions.CurrencyWidth] = ["long": .fullName, "short": .short, "narrow": .narrow]
         for line in golden("compound-units-icu4c.txt") {
             let fields = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
             let parts = fields[1].split(separator: "|").map(String.init)
             let key = fields[0] + "\t" + fields[1]
             if formatters[key] == nil {
-                var options = ICUNumberOptions()
+                var options = NumberOptions()
                 options.currencyWidth = widths[parts[1]]!
                 formatters[key] = full.unitFormat.formatter(unitIdentifier: parts[0], options, inLocaleIdentifier: fields[0])
             }
@@ -105,7 +105,7 @@ import ICU4STestSupport
         let units = full.convertedUnitFormat
         // The number is of the largest part.
         #expect(units.formatter(unitIdentifier: "foot-and-inch", inLocaleIdentifier: "en").format(5.25) == "5 ft, 3 in")
-        var long = ICUNumberOptions()
+        var long = NumberOptions()
         long.currencyWidth = .fullName
         #expect(units.formatter(unitIdentifier: "foot-and-inch", long, inLocaleIdentifier: "en").format(1.5) == "1 foot, 6 inches")
         #expect(units.formatter(unitIdentifier: "hour-and-minute-and-second", long, inLocaleIdentifier: "de").format(2.75) == "2 Stunden, 45 Minuten und 0 Sekunden")
@@ -151,7 +151,7 @@ import ICU4STestSupport
     @Test func againstICU4C() {
         var formatters: [String: ICUNumberFormatter] = [:]
         var same = 0, different: [String] = []
-        let widths: [String: ICUNumberOptions.CurrencyWidth] = ["long": .fullName, "short": .short, "narrow": .narrow]
+        let widths: [String: NumberOptions.CurrencyWidth] = ["long": .fullName, "short": .short, "narrow": .narrow]
         for line in golden("units-icu4c.txt") {
             let fields = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
             let parts = fields[1].split(separator: "|").map(String.init)
@@ -161,7 +161,7 @@ import ICU4STestSupport
             } else {
                 let key = fields[0] + "\t" + fields[1]
                 if formatters[key] == nil {
-                    var options = ICUNumberOptions()
+                    var options = NumberOptions()
                     options.currencyWidth = widths[parts[1]]!
                     formatters[key] = full.unitFormat.formatter(unitIdentifier: parts[0], options, inLocaleIdentifier: fields[0])
                 }

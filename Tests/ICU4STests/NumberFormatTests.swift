@@ -8,7 +8,7 @@ import ICU4STestSupport
 
 @Suite struct NumberFormatTests {
     func text(_ skeleton: String, _ number: String, _ locale: String = "en") throws -> String {
-        let options = try #require(ICUNumberOptions(skeleton: skeleton), "\(skeleton)")
+        let options = try #require(NumberOptions(skeleton: skeleton), "\(skeleton)")
         return try #require(full.numberFormat.formatter(options, inLocaleIdentifier: locale).format(decimal: number))
     }
 
@@ -30,7 +30,7 @@ import ICU4STestSupport
     @Test func rounding() throws {
         // A half goes to the even digit. The digits are those of the decimal text of the number, not of its binary value.
         #expect(try text(".0", "0.15") == "0.2" && text(".0", "0.25") == "0.2" && text(".0", "0.35") == "0.4")
-        #expect(full.numberFormat.formatter(ICUNumberOptions(skeleton: ".00")!, inLocaleIdentifier: "en").format(1.005) == "1.00")
+        #expect(full.numberFormat.formatter(NumberOptions(skeleton: ".00")!, inLocaleIdentifier: "en").format(1.005) == "1.00")
         #expect(try text(".00 rounding-mode-half-up", "1.005") == "1.01" && text(".0 rounding-mode-down", "-0.99") == "-0.9")
         #expect(try text("rounding-mode-ceiling .0", "-0.04") == "-0.0" && text("rounding-mode-floor .0", "-0.04") == "-0.1")
         // Significant digits; an increment.
@@ -60,11 +60,11 @@ import ICU4STestSupport
     @Test func skeletons() {
         // A skeleton with an error, or with a setting that the library does not have yet.
         for skeleton in ["nonsense", ".00 .0", "@@@/x", "precision-increment/abc", "scale/x", "compact-short/x", "currency/us", "currency/us1", "currency", "measure-unit/meter", "measure-unit", "unit", "sign-always sign-never", ".0#0"] {
-            #expect(ICUNumberOptions(skeleton: skeleton) == nil, "\(skeleton)")
+            #expect(NumberOptions(skeleton: skeleton) == nil, "\(skeleton)")
         }
-        #expect(ICUNumberOptions(skeleton: "")?.precision == nil && ICUNumberOptions(skeleton: "  .00   group-off ")?.precision == .fraction(min: 2, max: 2))
-        #expect(ICUNumberOptions(skeleton: "precision-increment/0.050")?.precision == .increment(50, magnitude: -3, minFraction: 3))
-        #expect(ICUNumberOptions(skeleton: "precision-increment/100")?.precision == .increment(1, magnitude: 2, minFraction: 0))
+        #expect(NumberOptions(skeleton: "")?.precision == nil && NumberOptions(skeleton: "  .00   group-off ")?.precision == .fraction(min: 2, max: 2))
+        #expect(NumberOptions(skeleton: "precision-increment/0.050")?.precision == .increment(50, magnitude: -3, minFraction: 3))
+        #expect(NumberOptions(skeleton: "precision-increment/100")?.precision == .increment(1, magnitude: 2, minFraction: 0))
     }
 
     @Test func thePartsOfAPattern() throws {
@@ -99,7 +99,7 @@ import ICU4STestSupport
             let fields = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
             let key = fields[0] + "\t" + fields[1]
             if formatters[key] == nil {
-                let options = try #require(ICUNumberOptions(skeleton: fields[1]))
+                let options = try #require(NumberOptions(skeleton: fields[1]))
                 var isCompact = false
                 if case .compact = options.notation { isCompact = true }
                 if case .currency = options.unit {
@@ -123,7 +123,7 @@ import ICU4STestSupport
 
 @Suite struct CompactNotationTests {
     func text(_ skeleton: String, _ number: String, _ locale: String = "en") throws -> String {
-        let options = try #require(ICUNumberOptions(skeleton: skeleton), "\(skeleton)")
+        let options = try #require(NumberOptions(skeleton: skeleton), "\(skeleton)")
         return try #require(full.compactNumberFormat.formatter(options, inLocaleIdentifier: locale).format(decimal: number))
     }
 
@@ -145,9 +145,9 @@ import ICU4STestSupport
 
     @Test func aFormatterWithNoCompactData() throws {
         // The value for plain numbers has no compact patterns: simple notation, and the formatter says what is missing.
-        let formatter = full.numberFormat.formatter(try #require(ICUNumberOptions(skeleton: "compact-short")), inLocaleIdentifier: "en")
+        let formatter = full.numberFormat.formatter(try #require(NumberOptions(skeleton: "compact-short")), inLocaleIdentifier: "en")
         #expect(formatter.missing == ["compact notation"] && formatter.format(1234) == "1234" && formatter.format(12345) == "12,345")
-        let percent = full.compactNumberFormat.formatter(try #require(ICUNumberOptions(skeleton: "compact-short percent")), inLocaleIdentifier: "en")
+        let percent = full.compactNumberFormat.formatter(try #require(NumberOptions(skeleton: "compact-short percent")), inLocaleIdentifier: "en")
         // A percentage in compact notation is written as a unit of measure: the formatter of the product ICU4SUnits has it.
         #expect(percent.missing == ["units"])
     }
@@ -170,7 +170,7 @@ import ICU4STestSupport
 
 @Suite struct CurrencyFormatTests {
     func text(_ skeleton: String, _ number: String, _ locale: String = "en") throws -> String {
-        let options = try #require(ICUNumberOptions(skeleton: skeleton), "\(skeleton)")
+        let options = try #require(NumberOptions(skeleton: skeleton), "\(skeleton)")
         var isCompact = false
         if case .compact = options.notation { isCompact = true }
         let formatter = isCompact ? full.compactCurrencyFormat.formatter(currencyCode: nil, options, inLocaleIdentifier: locale) : full.currencyFormat.formatter(currencyCode: nil, options, inLocaleIdentifier: locale)
@@ -207,7 +207,7 @@ import ICU4STestSupport
     }
 
     @Test func aFormatterWithNoCurrencyData() throws {
-        let formatter = full.numberFormat.formatter(try #require(ICUNumberOptions(skeleton: "currency/USD")), inLocaleIdentifier: "en")
+        let formatter = full.numberFormat.formatter(try #require(NumberOptions(skeleton: "currency/USD")), inLocaleIdentifier: "en")
         #expect(formatter.missing == ["currencies"] && formatter.format(5) == "5")
     }
 

@@ -99,13 +99,13 @@ package struct UnitData {
     }
 }
 
-extension ICUNumberOptions.CurrencyWidth {
+extension NumberOptions.CurrencyWidth {
     /// The width of the unit patterns: 0 long, 1 short, 2 narrow. As ICU4C: every width but short and narrow is long.
     var unitWidth: Int { self == .narrow ? 2 : self == .short ? 1 : 0 }
 }
 
 /// A formatter of numbers with a unit: the number formatter, with the patterns of the unit.
-func unitFormatter(_ unit: String?, _ given: ICUNumberOptions, _ locale: String, numbers: UnsafePointer<UInt8>, units: UnsafePointer<UInt8>,
+func unitFormatter(_ unit: String?, _ given: NumberOptions, _ locale: String, numbers: UnsafePointer<UInt8>, units: UnsafePointer<UInt8>,
                    plurals: UnsafePointer<UInt8>, compact: UnsafePointer<UInt8>?, locales: UnsafePointer<UInt8>) -> ICUNumberFormatter {
     var options = given
     if let unit { options.unit = .measure(unit) }
@@ -142,29 +142,29 @@ func unitFormatter(_ unit: String?, _ given: ICUNumberOptions, _ locale: String,
     return formatter
 }
 
-extension ICUUnitFormat {
+extension UnitFormat {
     // A unit is a value that the code names (`.meter`): the tool sees it and ships the patterns of this unit.
     // The functions with `unitIdentifier:` take the unit at run time ("meter", "kilometer-per-hour", or with its
     // category: "length-meter"); then the configuration of the app lists the units to ship.
     // The width of the unit is the setting `currencyWidth`: `.short` "5 m" (the default), `.narrow` "5m", `.fullName` "5 meters".
 
     /// A formatter of numbers with a unit that the code names, in a locale that the code names.
-    public func formatter(unit: ICUUnitIdentifier, _ options: ICUNumberOptions = ICUNumberOptions(), in locale: ICULocale) -> ICUNumberFormatter {
+    public func formatter(unit: UnitIdentifier, _ options: NumberOptions = NumberOptions(), in locale: ICULocale) -> ICUNumberFormatter {
         resolve(String(cString: unit.identifier), options, String(cString: locale.identifier))
     }
 
     /// A formatter of numbers with a unit that the code names, in a locale that is known only at run time.
-    public func formatter(unit: ICUUnitIdentifier, _ options: ICUNumberOptions = ICUNumberOptions(), inLocaleIdentifier identifier: String) -> ICUNumberFormatter {
+    public func formatter(unit: UnitIdentifier, _ options: NumberOptions = NumberOptions(), inLocaleIdentifier identifier: String) -> ICUNumberFormatter {
         resolve(String(cString: unit.identifier), options, identifier)
     }
 
     /// A formatter of numbers with a unit that is known only at run time. `unitIdentifier`: nil when the settings already have a unit.
-    public func formatter(unitIdentifier: String?, _ options: ICUNumberOptions = ICUNumberOptions(), in locale: ICULocale) -> ICUNumberFormatter {
+    public func formatter(unitIdentifier: String?, _ options: NumberOptions = NumberOptions(), in locale: ICULocale) -> ICUNumberFormatter {
         resolve(unitIdentifier, options, String(cString: locale.identifier))
     }
 
     /// A formatter of numbers with a unit and a locale that are known only at run time.
-    public func formatter(unitIdentifier: String?, _ options: ICUNumberOptions = ICUNumberOptions(), inLocaleIdentifier identifier: String) -> ICUNumberFormatter {
+    public func formatter(unitIdentifier: String?, _ options: NumberOptions = NumberOptions(), inLocaleIdentifier identifier: String) -> ICUNumberFormatter {
         resolve(unitIdentifier, options, identifier)
     }
 
@@ -172,7 +172,7 @@ extension ICUUnitFormat {
     /// Each measure but the last is a whole number, rounded down; the last has the settings `options`. The width is
     /// `options.currencyWidth`, also for the list patterns of units that join them. nil when the data has a unit
     /// or the list patterns not.
-    public func format(measures: [(value: Double, unitIdentifier: String)], _ options: ICUNumberOptions = ICUNumberOptions(),
+    public func format(measures: [(value: Double, unitIdentifier: String)], _ options: NumberOptions = NumberOptions(),
                        inLocaleIdentifier identifier: String) -> String? {
         var texts: [String] = []
         // ICU4C's MeasureFormat formats with a DecimalFormat, which groups as the locale's pattern does, with a
@@ -183,7 +183,7 @@ extension ICUUnitFormat {
             var settings = base
             if index < measures.count - 1 {
                 // ICU4C's integer format: no fraction digits, rounded toward zero.
-                settings = ICUNumberOptions()
+                settings = NumberOptions()
                 settings.currencyWidth = options.currencyWidth
                 settings.grouping = base.grouping
                 settings.groupingAsDecimalFormat = true
@@ -205,7 +205,7 @@ extension ICUUnitFormat {
     /// any other measures as `format(measures:)` in the narrow width. The hours and the minutes before the last of them
     /// are whole numbers, rounded toward zero; `options` give the format of the numbers. nil when the data has a unit,
     /// the list patterns or the pattern of the duration not.
-    public func formatNumeric(measures: [(value: Double, unitIdentifier: String)], _ options: ICUNumberOptions = ICUNumberOptions(),
+    public func formatNumeric(measures: [(value: Double, unitIdentifier: String)], _ options: NumberOptions = NumberOptions(),
                               inLocaleIdentifier identifier: String) -> String? {
         var narrow = options
         narrow.currencyWidth = .narrow
@@ -259,30 +259,30 @@ extension ICUUnitFormat {
     }
 
     /// The name of a unit: "meters", "m". nil for a unit that the data does not have.
-    public func displayName(ofUnitIdentifier unit: String, width: ICUNumberOptions.CurrencyWidth = .short, inLocaleIdentifier identifier: String) -> String? {
+    public func displayName(ofUnitIdentifier unit: String, width: NumberOptions.CurrencyWidth = .short, inLocaleIdentifier identifier: String) -> String? {
         let data = UnitData(table: TableReader(table: self.units, locales: self.locales, kind: 10, name: "units"), locale: identifier)
         // A unit of CLDR, also by an old name ("metric-ton"). A compound unit has no name.
         return data.known(unit).number.flatMap { data.form($0, width: width.unitWidth, UnitData.name) }
     }
 
-    func resolve(_ unit: String?, _ options: ICUNumberOptions, _ locale: String) -> ICUNumberFormatter {
+    func resolve(_ unit: String?, _ options: NumberOptions, _ locale: String) -> ICUNumberFormatter {
         unitFormatter(unit, options, locale, numbers: self.numbers, units: self.units, plurals: self.plurals, compact: nil, locales: self.locales)
     }
 }
 
-extension ICUCompactUnitFormat {
+extension CompactUnitFormat {
     /// A formatter of numbers in compact notation with a unit that the code names ("5K meters").
-    public func formatter(unit: ICUUnitIdentifier, _ options: ICUNumberOptions = ICUNumberOptions(), in locale: ICULocale) -> ICUNumberFormatter {
+    public func formatter(unit: UnitIdentifier, _ options: NumberOptions = NumberOptions(), in locale: ICULocale) -> ICUNumberFormatter {
         resolve(String(cString: unit.identifier), options, String(cString: locale.identifier))
     }
 
     /// A formatter of numbers in compact notation with a unit that is known only at run time. `unitIdentifier`: nil
     /// when the settings already have a unit.
-    public func formatter(unitIdentifier: String?, _ options: ICUNumberOptions = ICUNumberOptions(), inLocaleIdentifier identifier: String) -> ICUNumberFormatter {
+    public func formatter(unitIdentifier: String?, _ options: NumberOptions = NumberOptions(), inLocaleIdentifier identifier: String) -> ICUNumberFormatter {
         resolve(unitIdentifier, options, identifier)
     }
 
-    func resolve(_ unit: String?, _ given: ICUNumberOptions, _ locale: String) -> ICUNumberFormatter {
+    func resolve(_ unit: String?, _ given: NumberOptions, _ locale: String) -> ICUNumberFormatter {
         var options = given
         if case .compact = options.notation {} else { options.notation = .compact(long: false) }
         return unitFormatter(unit, options, locale, numbers: self.numbers, units: self.units, plurals: self.plurals, compact: self.compact, locales: self.locales)

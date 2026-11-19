@@ -17,7 +17,7 @@ func seconds(_ year: Int, _ month: Int, _ day: Int, _ hour: Int = 0, _ minute: I
 }
 
 @Suite struct GregorianCalendarTests {
-    func fields(_ value: Double, offset: Int = 0) -> ICUDateFields { GregorianCalendar.fields(secondsSince1970: value, offset: offset) }
+    func fields(_ value: Double, offset: Int = 0) -> DateFields { GregorianCalendar.fields(secondsSince1970: value, offset: offset) }
 
     @Test func knownDates() {
         let epoch = fields(0)
@@ -139,7 +139,7 @@ func seconds(_ year: Int, _ month: Int, _ day: Int, _ hour: Int = 0, _ minute: I
 }
 
 @Suite struct DateFormatterTests {
-    func formatter(_ date: ICUDateStyle?, _ time: ICUDateStyle?, _ locale: String) throws -> ICUDateFormatter {
+    func formatter(_ date: DateStyle?, _ time: DateStyle?, _ locale: String) throws -> ICUDateFormatter {
         try #require(full.dateFormat.formatter(date: date, time: time, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: locale))
     }
 
@@ -195,7 +195,7 @@ func seconds(_ year: Int, _ month: Int, _ day: Int, _ hour: Int = 0, _ minute: I
 
     /// The calendars that ICU4C builds on its Gregorian calendar.
     @Test func gregorianBasedCalendars() throws {
-        func text(_ calendar: String, _ locale: String, _ style: ICUDateStyle, _ when: Double) throws -> String {
+        func text(_ calendar: String, _ locale: String, _ style: DateStyle, _ when: Double) throws -> String {
             try #require(full.dateFormat.formatter(date: style, calendarIdentifier: calendar, among: allCalendars, inLocaleIdentifier: locale)).format(secondsSince1970: when)
         }
         let day = seconds(2024, 1, 5)
@@ -218,7 +218,7 @@ func seconds(_ year: Int, _ month: Int, _ day: Int, _ hour: Int = 0, _ minute: I
 
     /// The calendars of the calendar modules.
     @Test func otherCalendars() throws {
-        func text(_ calendar: String, _ locale: String, _ style: ICUDateStyle, _ when: Double) throws -> String {
+        func text(_ calendar: String, _ locale: String, _ style: DateStyle, _ when: Double) throws -> String {
             try #require(full.dateFormat.formatter(date: style, calendarIdentifier: calendar, among: allCalendars, inLocaleIdentifier: locale)).format(secondsSince1970: when)
         }
         // The expected texts are what ICU4C 80 gives.
@@ -285,7 +285,7 @@ func seconds(_ year: Int, _ month: Int, _ day: Int, _ hour: Int = 0, _ minute: I
             let fields = line.split(separator: "\t", omittingEmptySubsequences: false)
             let key = "\(fields[0]) \(fields[1]) \(fields[2])"
             if cache[key] == nil {
-                let style = ICUDateStyle(rawValue: Int(fields[2].dropFirst())!)!
+                let style = DateStyle(rawValue: Int(fields[2].dropFirst())!)!
                 cache[key] = try #require(full.dateFormat.formatter(date: style, calendarIdentifier: String(fields[1]), among: allCalendars, inLocaleIdentifier: String(fields[0])))
             }
             if cache[key]!.format(secondsSince1970: Double(fields[3])!) == fields[4] { same += 1 } else { different["\(fields[0]) \(fields[1])", default: 0] += 1 }
@@ -304,7 +304,7 @@ func seconds(_ year: Int, _ month: Int, _ day: Int, _ hour: Int = 0, _ minute: I
             let locale = String(fields[0]), styles = String(fields[2])
             let key = locale + " " + styles
             if cache[key] == nil {
-                let numbers = styles.split(whereSeparator: { $0 == "d" || $0 == "t" }).map { ICUDateStyle(rawValue: Int($0)!)! }
+                let numbers = styles.split(whereSeparator: { $0 == "d" || $0 == "t" }).map { DateStyle(rawValue: Int($0)!)! }
                 let date = styles.hasPrefix("d") ? numbers.first : nil
                 let time = styles.contains("t") ? numbers.last : nil
                 cache[key] = try formatter(date, time, locale)
@@ -323,7 +323,7 @@ func seconds(_ year: Int, _ month: Int, _ day: Int, _ hour: Int = 0, _ minute: I
         var count = 0, different: [String] = []
         for line in golden("format-keywords-icu4c.txt") {
             let fields = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
-            let numbers = fields[2].split(whereSeparator: { $0 == "d" || $0 == "t" }).map { ICUDateStyle(rawValue: Int($0)!)! }
+            let numbers = fields[2].split(whereSeparator: { $0 == "d" || $0 == "t" }).map { DateStyle(rawValue: Int($0)!)! }
             let formatter = try formatter(fields[2].hasPrefix("d") ? numbers.first : nil, fields[2].contains("t") ? numbers.last : nil, fields[0])
             if formatter.format(secondsSince1970: Double(fields[3])!) != fields[4] { different.append("\(fields[0]) \(fields[2]) \(fields[3])") }
             count += 1
@@ -379,7 +379,7 @@ func seconds(_ year: Int, _ month: Int, _ day: Int, _ hour: Int = 0, _ minute: I
 
     /// The values are those of ICU4C 80.
     @Test func someDates() throws {
-        func text(_ calendar: String, _ locale: String, _ style: ICUDateStyle, _ when: Double) throws -> String {
+        func text(_ calendar: String, _ locale: String, _ style: DateStyle, _ when: Double) throws -> String {
             try #require(full.dateFormat.formatter(date: style, calendarIdentifier: calendar, among: allCalendars, inLocaleIdentifier: locale)).format(secondsSince1970: when)
         }
         let winter = 1_704_412_800.0, summer = 1_721_000_000.0, leap = 1_680_000_000.0

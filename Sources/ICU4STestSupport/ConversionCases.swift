@@ -17,34 +17,34 @@ private func fromHex(_ text: Substring, _ width: Int) -> [UInt32] {
 }
 
 /// A callback as ICU4C's conversion.txt writes it: "?" substitute, "0" skip, "." stop, "&" escape, and a letter for its option.
-public func conversionCallback(_ text: String) -> ICUConversionCallback {
+public func conversionCallback(_ text: String) -> ConversionCallback {
     let option = text.dropFirst().first
     switch text.first {
     case ".": return .stop
     case "0": return .skip(onlyUnassigned: option == "i")
     case "&":
-        let styles: [Character: ICUConversionEscape] = ["C": .c, "D": .xmlDecimal, "X": .xmlHex, "J": .java, "U": .unicode, "S": .css2]
+        let styles: [Character: ConversionEscape] = ["C": .c, "D": .xmlDecimal, "X": .xmlHex, "J": .java, "U": .unicode, "S": .css2]
         return .escape(option.flatMap { styles[$0] } ?? .icu)
     default: return .substitute(onlyUnassigned: option == "i")
     }
 }
 
 /// The names of the errors in ICU4C's conversion.txt.
-public let conversionErrorNames: [ICUConversionError: String] = [.illegalCharacter: "illegal", .invalidCharacter: "invalid", .truncatedCharacter: "truncated",
+public let conversionErrorNames: [ConversionError: String] = [.illegalCharacter: "illegal", .invalidCharacter: "invalid", .truncatedCharacter: "truncated",
                                                                  .illegalEscapeSequence: "illesc", .unsupportedEscapeSequence: "unsuppesc"]
 
 /// Runs one case. The case, with tabs between its parts: the converter, "to" or "from" (Unicode), the callback, the
 /// size of the pieces (0: all at once), the input in hex (bytes, or UTF-16 code units of 4 digits).
 /// The result: the case, the output in hex, the offsets (only for a conversion all at once), the error ("" for none),
 /// the input of the error in hex.
-public func conversionCase(_ line: String, tables: ICUConverterTables? = nil) -> String {
+public func conversionCase(_ line: String, tables: ConverterTables? = nil) -> String {
     let fields = line.split(separator: "\t", omittingEmptySubsequences: false)
     let name = String(fields[0]), swap = name.hasSuffix(",swaplfnl")
-    guard var converter = ICUConverter.algorithmic(named: name) ?? tables?.converter(named: swap ? String(name.dropLast(9)) : name, swapLFNL: swap) else {
+    guard var converter = Converter.algorithmic(named: name) ?? tables?.converter(named: swap ? String(name.dropLast(9)) : name, swapLFNL: swap) else {
         return line + "\tno converter"
     }
     let step = Int(fields[3])!
-    var result = "", offsets: [Int32] = [], error: ICUConversionError?, invalid = ""
+    var result = "", offsets: [Int32] = [], error: ConversionError?, invalid = ""
     if fields[1] == "to" {
         converter.toUnicodeCallback = conversionCallback(String(fields[2]))
         let source = fromHex(fields[4], 2).map { UInt8($0) }

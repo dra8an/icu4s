@@ -23,16 +23,16 @@ func show(_ names: CalendarNames) {
     print("\(names.requestedLocale) \(names.calendar): \(months) | \(days) | \(eras)\(note(names.isComplete, names.locale))")
 }
 
-let berlin = ICUTimeZones.table.zone(.europe_berlin)
+let berlin = TimeZones.table.zone(.europe_berlin)
 
 func show(_ formatter: ICUDateFormatter) {
     print("\(formatter.requestedLocale) date: \(formatter.format(secondsSince1970: moment, in: berlin))\(formatter.isComplete ? "" : "   [the data is not complete for this locale]")")
 }
 
-show(ICUDisplayNames.regions.names(in: .de))
-show(ICUDateNames.table.names(for: .gregorian, in: .de))
-show(ICUDateFormat.tables.formatter(date: .full, time: .full, calendar: .gregorian, in: .de))
+show(RegionNames.regions.names(in: .de))
+show(DateNames.table.names(for: .gregorian, in: .de))
+show(DateFormat.tables.formatter(date: .full, time: .full, calendar: .gregorian, in: .de))
 for identifier in CommandLine.arguments.dropFirst() {
-    show(ICUDisplayNames.regions.names(inLocaleIdentifier: identifier))
-    show(ICUDateFormat.tables.formatter(date: .full, time: .full, calendar: .gregorian, inLocaleIdentifier: identifier))
+    show(RegionNames.regions.names(inLocaleIdentifier: identifier))
+    show(DateFormat.tables.formatter(date: .full, time: .full, calendar: .gregorian, inLocaleIdentifier: identifier))
 }

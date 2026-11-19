@@ -35,7 +35,7 @@ struct DecimalFormatModel {
             currency = currencyKeyword ?? full.currencyFormat.localCurrencyCode(inLocaleIdentifier: locale) ?? "XXX"
             made = full.currencyFormat.formatter(style: style == 3 ? .standard : .accounting, currencyCode: currency!, inLocaleIdentifier: locale)
         } else {
-            made = full.numberFormat.formatter(style: ICUNumberStyle(rawValue: style)!, inLocaleIdentifier: locale)
+            made = full.numberFormat.formatter(style: NumberStyle(rawValue: style)!, inLocaleIdentifier: locale)
         }
         properties = made.options.decimalFormat ?? DecimalFormatProperties()
     }
@@ -46,7 +46,7 @@ struct DecimalFormatModel {
     }
 
     var formatter: ICUNumberFormatter {
-        var options = ICUNumberOptions()
+        var options = NumberOptions()
         options.decimalFormat = properties
         return currency.map { full.currencyFormat.resolve($0, options, locale) } ?? full.numberFormat.resolve(options, locale)
     }
@@ -217,7 +217,7 @@ struct DecimalFormatModel {
 
     @Test func Test10419RoundingWith0FractionDigits() {
         var format = DecimalFormatModel(style: 0, "en-US")
-        for (mode, value, expected) in [(ICURoundingMode.ceiling, 1.488, "2"), (.down, 1.588, "1"), (.floor, 1.888, "1"), (.halfDown, 1.5, "1"),
+        for (mode, value, expected) in [(RoundingMode.ceiling, 1.488, "2"), (.down, 1.588, "1"), (.floor, 1.888, "1"), (.halfDown, 1.5, "1"),
                                         (.halfEven, 2.5, "2"), (.halfUp, 2.5, "3"), (.up, 1.5, "2")] {
             format.properties.roundingMode = mode
             format.properties.setMaximumFractionDigits(0)
@@ -227,7 +227,7 @@ struct DecimalFormatModel {
 
     @Test func TestRoundingScientific10542() throws {
         var format = try DecimalFormatModel("0.00E0")
-        let modes: [ICURoundingMode] = [.ceiling, .down, .floor, .halfDown, .halfEven, .halfUp, .up]
+        let modes: [RoundingMode] = [.ceiling, .down, .floor, .halfDown, .halfEven, .halfUp, .up]
         func verify(_ values: [Double], _ expected: [String]) {
             for (row, mode) in modes.enumerated() {
                 format.properties.roundingMode = mode
@@ -440,7 +440,7 @@ struct DecimalFormatModel {
     // numbertest_decimalquantity.cpp
 
     @Test func testNickelRounding() {
-        let cases: [(Double, Int, ICURoundingMode, String)] = [
+        let cases: [(Double, Int, RoundingMode, String)] = [
             (1.000, -2, .halfEven, "1"), (1.001, -2, .halfEven, "1"), (1.010, -2, .halfEven, "1"), (1.020, -2, .halfEven, "1"),
             (1.024, -2, .halfEven, "1"), (1.025, -2, .halfEven, "1"), (1.025, -2, .halfDown, "1"), (1.025, -2, .halfOdd, "1.05"),
             (1.025, -2, .halfCeiling, "1.05"), (1.025, -2, .halfFloor, "1"), (1.025, -2, .halfUp, "1.05"), (1.026, -2, .halfEven, "1.05"),
@@ -757,7 +757,7 @@ extension ICU4CNumberFormatMoreTests {
 
     /// 2 fraction digits at most, each rounding mode.
     @Test func TestRounding5350() throws {
-        let cases: [(Double, ICURoundingMode, String)] = [
+        let cases: [(Double, RoundingMode, String)] = [
             (-0.125, .ceiling, "-0.12"), (-0.125, .floor, "-0.13"), (-0.125, .down, "-0.12"),
             (-0.125, .up, "-0.13"), (0.125, .halfEven, "0.12"), (0.135, .halfOdd, "0.13"),
             (0.135, .halfCeiling, "0.14"), (-0.135, .halfCeiling, "-0.13"), (0.135, .halfFloor, "0.13"),

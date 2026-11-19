@@ -9,7 +9,7 @@ import ICU4STestSupport
 
 @Suite struct ICU4CPatternGeneratorTests {
     /// The best pattern. `locale` is as in ICU4C: "en_GB@calendar=coptic".
-    func best(_ locale: String, _ skeleton: String, _ options: ICUSkeletonOptions = []) throws -> String {
+    func best(_ locale: String, _ skeleton: String, _ options: SkeletonOptions = []) throws -> String {
         let parts = locale.split(separator: "@")
         let calendar = parts.count > 1 ? String(parts[1].dropFirst("calendar=".count)) : "gregorian"
         let identifier = parts[0] == "root" ? "und" : parts[0].replacingOccurrences(of: "_", with: "-")
@@ -18,7 +18,7 @@ import ICU4STestSupport
     }
 
     @Test func testOptions() throws {
-        let cases: [(String, String, String, ICUSkeletonOptions)] = [
+        let cases: [(String, String, String, SkeletonOptions)] = [
             ("en", "Hmm", "HH:mm", []), ("en", "HHmm", "HH:mm", []), ("en", "hhmm", "h:mm\u{202F}a", []),
             ("en", "Hmm", "HH:mm", .hourLength), ("en", "HHmm", "HH:mm", .hourLength), ("en", "hhmm", "hh:mm\u{202F}a", .hourLength),
             ("da", "Hmm", "HH.mm", []), ("da", "HHmm", "HH.mm", []), ("da", "hhmm", "h.mm\u{202F}a", []),
@@ -207,7 +207,7 @@ extension ICU4CPatternGeneratorRegionTests {
 /// ("zh_TW@hours=h23", "en_GB@calendar=iso8601;rg=uszzzz"): its calendar is the one it names, the other keywords are
 /// read by the formatter. The default hour cycle is the hour letter of "j" (h is 12, H is 23).
 @Suite struct ICU4CPatternGeneratorCTests {
-    func best(_ locale: String, _ skeleton: String, _ options: ICUSkeletonOptions = []) throws -> String {
+    func best(_ locale: String, _ skeleton: String, _ options: SkeletonOptions = []) throws -> String {
         let calendar = full.dateFormat.calendarIdentifier(ofLocaleIdentifier: locale)
         return try #require(full.dateFormat.formatter(skeleton: skeleton, options: options, calendarIdentifier: calendar, among: allCalendars,
                                                       inLocaleIdentifier: locale), "\(locale) \(skeleton)").pattern
@@ -219,7 +219,7 @@ extension ICU4CPatternGeneratorRegionTests {
     }
 
     @Test func TestOptions() throws {
-        let cases: [(String, String, ICUSkeletonOptions, String)] = [
+        let cases: [(String, String, SkeletonOptions, String)] = [
             ("en", "Hmm", [], "HH:mm"), ("en", "HHmm", [], "HH:mm"), ("en", "hhmm", [], "h:mm\u{202F}a"),
             ("en", "Hmm", .hourLength, "HH:mm"), ("en", "HHmm", .hourLength, "HH:mm"), ("en", "hhmm", .hourLength, "hh:mm\u{202F}a"),
             ("da", "Hmm", [], "HH.mm"), ("da", "HHmm", [], "HH.mm"), ("da", "hhmm", [], "h.mm\u{202F}a"),

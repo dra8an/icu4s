@@ -8,12 +8,12 @@ import ICU4STestSupport
 @Suite struct ICU4CConverterInfoTests {
     let names = LoadedData.full.converterNames, tables = LoadedData.full.converterTables
 
-    func open(_ name: String) -> ICUConverter? { ICUConverter(named: name, names: names, tables: tables) }
+    func open(_ name: String) -> Converter? { Converter(named: name, names: names, tables: tables) }
 
     @Test func TestConverterTypesAndStarters() throws {
         let ksc = try #require(open("ksc"))
         #expect(ksc.type == .mbcs && ksc.starters != nil)
-        for (name, type) in [("ibm-930", ICUConverterType.ebcdicStateful), ("ibm-878", .sbcs), ("iso-8859-1", .latin1), ("ibm-1208", .utf8),
+        for (name, type) in [("ibm-930", ConverterType.ebcdicStateful), ("ibm-878", .sbcs), ("iso-8859-1", .latin1), ("ibm-1208", .utf8),
                              ("utf-8", .utf8), ("UTF-16BE", .utf16BigEndian), ("UTF-16LE", .utf16LittleEndian), ("UTF-32BE", .utf32BigEndian),
                              ("UTF-32LE", .utf32LittleEndian), ("hz", .hz), ("scsu", .scsu), ("x-iscii-de", .iscii), ("ascii", .usASCII),
                              ("utf-7", .utf7), ("IMAP-mailbox-name", .imapMailbox), ("bocu-1", .bocu1)] {
@@ -25,7 +25,7 @@ import ICU4STestSupport
         // TestAmbiguousConverter for every available converter: a converter that reads 0x5C as other than a
         // backslash, in an ASCII-like charset, is exactly an ambiguous one, and fixFileSeparator mends it.
         var wrong: [String] = []
-        let available = ICUConverter.available(names: names, tables: tables)
+        let available = Converter.available(names: names, tables: tables)
         #expect(available.count == 232)
         for name in available {
             let converter = open(name)!
@@ -62,7 +62,7 @@ import ICU4STestSupport
             ([0x2B, 0x2F, 0x76, 0x2F, 0x41], "UTF-7", 4), ([0xDD, 0x73, 0x66, 0x73], "UTF-EBCDIC", 4),
         ]
         for (bytes, name, length) in strings {
-            let found = ICUConverter.detectUnicodeSignature(Array(bytes.prefix { $0 != 0 }))
+            let found = Converter.detectUnicodeSignature(Array(bytes.prefix { $0 != 0 }))
             #expect(found?.name == name && found?.length == length, "\(bytes)")
         }
         // With lengths.
@@ -76,7 +76,7 @@ import ICU4STestSupport
             ([0xFF, 0x41, 0x42], nil, 0),
         ]
         for (bytes, name, length) in lengths {
-            let found = ICUConverter.detectUnicodeSignature(bytes)
+            let found = Converter.detectUnicodeSignature(bytes)
             #expect(found?.name == name && (found?.length ?? 0) == length, "\(bytes)")
         }
     }

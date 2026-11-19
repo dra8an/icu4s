@@ -7,7 +7,7 @@ import ICU4STestSupport
 
 @Suite struct ICU4CLMBCSTests {
     let names = LoadedData.full.converterNames, tables = LoadedData.full.converterTables
-    func open(_ name: String) -> ICUConverter? { ICUConverter(named: name, names: names, tables: tables) }
+    func open(_ name: String) -> Converter? { Converter(named: name, names: names, tables: tables) }
 
     static let lmbcs: [UInt8] = [0x61, 0x01, 0x29, 0x81, 0xA0, 0x0F, 0x27, 0x0F, 0x91, 0x14, 0x0a, 0x74, 0x14, 0xF6, 0x02,
                                  0x14, 0xd8, 0x4d, 0x14, 0xdc, 0x56, 0x10, 0x88, 0xA0]
@@ -81,7 +81,7 @@ import ICU4STestSupport
         let (c, error) = conversion.nextCodePoint([], &position)
         #expect(c == nil && error == nil)  // U_INDEX_OUTOFBOUNDS_ERROR
         converter.toUnicodeCallback = .stop
-        func run(_ bytes: [UInt8]) -> ([UInt16], ICUConversionError?, Int) {
+        func run(_ bytes: [UInt8]) -> ([UInt16], ConversionError?, Int) {
             var conversion = converter.toUnicode(), out = UnicodeOutput()
             let (error, consumed) = conversion.convert(bytes, flush: true, into: &out)
             return (out.units, error, consumed)

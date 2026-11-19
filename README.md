@@ -11,14 +11,14 @@ A modular ICU in Swift. An app ships only the data that it uses: the kinds of da
 ```swift
 import ICU4S
 
-let regions = ICUDisplayNames.regions.names(in: .de)
+let regions = RegionNames.regions.names(in: .de)
 regions["JP"]                     // "Japan"
 
-let names = ICUDateNames.table.names(for: .gregorian, in: .de)
+let names = DateNames.table.names(for: .gregorian, in: .de)
 names.months()                    // Januar, Februar, März, ...
 
-let formatter = ICUDateFormat.tables.formatter(date: .full, time: .full, calendar: .gregorian, in: .de)
-let berlin = ICUTimeZones.table.zone(.europe_berlin)
+let formatter = DateFormat.tables.formatter(date: .full, time: .full, calendar: .gregorian, in: .de)
+let berlin = TimeZones.table.zone(.europe_berlin)
 formatter.format(secondsSince1970: 1_704_445_623, in: berlin)
 // Freitag, 5. Januar 2024 um 10:07:03 Mitteleuropäische Normalzeit
 ```
@@ -34,11 +34,11 @@ swift build
 
 The library `ICU4S` has the calendars that are built on the Gregorian calendar (Gregorian, ISO 8601, Buddhist, ROC, Japanese). An app that names another calendar (`.hebrew`, `.persian`, `.islamic_umalqura`, ...) adds the product `ICU4SCalendars` to its dependencies.
 
-The names of languages, scripts and regions are the product `ICU4SDisplayNames`: `ICULanguageNames.table.names(in: .de)["fr"]` for a list of languages (the app then has only the names of languages in its data). The name of a whole locale ("Chinese (Traditional, Taiwan)") is the product `ICU4SLocaleNames`: `ICULocaleDisplayNames.tables.names(in: .de).localeDisplayName("zh-Hant-TW")`.
+The names of languages, scripts and regions are the product `ICU4SDisplayNames`: `LanguageNames.table.names(in: .de)["fr"]` for a list of languages (the app then has only the names of languages in its data). The name of a whole locale ("Chinese (Traditional, Taiwan)") is the product `ICU4SLocaleNames`: `LocaleDisplayNames.tables.names(in: .de).localeDisplayName("zh-Hant-TW")`.
 
-Numbers with a unit of measure are the product `ICU4SUnits` (`ICUUnitFormat.tables.formatter(unit: .meter, in: .de)`); units as values with ICU4C's operations on them (`ICUMeasureUnit`: product, reciprocal, prefixes) are the product `ICU4SMeasureUnits`. Number formatting is the product `ICU4SNumbers`: an app that formats numbers adds it to its dependencies and writes `import ICU4SNumbers`. A formatter is made from settings (`ICUNumberOptions`, or a number skeleton of ICU), from a style of the locale (`formatter(style: .percent, in: .de)`), or from a number pattern (`formatter(pattern: "#,##0.00", in: .de)`). Ranges of numbers ("3–5 kg", "~5") are the product `ICU4SNumberRanges`: `import ICU4SNumberRanges` adds `formatRange` to a formatter. The numbering systems that are written by rules (`hant` 一千二百三十四, `armn`, `ethi`, ...) need the product `ICU4SRuleNumbers` when the app's data has one of them; the data tool says so, and the link fails without it.
+Numbers with a unit of measure are the product `ICU4SUnits` (`UnitFormat.tables.formatter(unit: .meter, in: .de)`); units as values with ICU4C's operations on them (`MeasureUnit`: product, reciprocal, prefixes) are the product `ICU4SMeasureUnits`. Number formatting is the product `ICU4SNumbers`: an app that formats numbers adds it to its dependencies and writes `import ICU4SNumbers`. A formatter is made from settings (`NumberOptions`, or a number skeleton of ICU), from a style of the locale (`formatter(style: .percent, in: .de)`), or from a number pattern (`formatter(pattern: "#,##0.00", in: .de)`). Ranges of numbers ("3–5 kg", "~5") are the product `ICU4SNumberRanges`: `import ICU4SNumberRanges` adds `formatRange` to a formatter. The numbering systems that are written by rules (`hant` 一千二百三十四, `armn`, `ethi`, ...) need the product `ICU4SRuleNumbers` when the app's data has one of them; the data tool says so, and the link fails without it.
 
-Relative dates ("in 3 days", "yesterday") are the product `ICU4SRelativeDates`; the relative styles of the date format ("today, 10:30") are the product `ICU4SRelativeDateStyles`; date intervals ("Jan 10 – 20, 2007") are the product `ICU4SDateIntervals` (`ICUDateIntervalFormat.tables.formatter(skeleton: "yMMMd", among: [.gregorian], inLocaleIdentifier: "de")`). Each is a product of its own because the linker keeps all public code of a module that an app links.
+Relative dates ("in 3 days", "yesterday") are the product `ICU4SRelativeDates`; the relative styles of the date format ("today, 10:30") are the product `ICU4SRelativeDateStyles`; date intervals ("Jan 10 – 20, 2007") are the product `ICU4SDateIntervals` (`DateIntervalFormat.tables.formatter(skeleton: "yMMMd", among: [.gregorian], inLocaleIdentifier: "de")`). Each is a product of its own because the linker keeps all public code of a module that an app links.
 
 Code that names a locale or a calendar that the data does not have does not link. `Verification/example.txt` shows each case.
 

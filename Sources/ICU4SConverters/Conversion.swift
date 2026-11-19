@@ -5,7 +5,7 @@
 // A result has no limit of size here, so the parts of ICU4C's code for a full target buffer have no counterpart.
 
 /// Why a part of the input cannot be converted. The cases are ICU4C's error codes.
-public enum ICUConversionError: Error, Sendable, Equatable {
+public enum ConversionError: Error, Sendable, Equatable {
     /// Input that is not valid in the charset (U_ILLEGAL_CHAR_FOUND).
     case illegalCharacter
     /// Valid input with no counterpart on the other side (U_INVALID_CHAR_FOUND).
@@ -16,9 +16,9 @@ public enum ICUConversionError: Error, Sendable, Equatable {
     case unsupportedEscapeSequence
 }
 
-/// How a part of the input that cannot be converted is written, for `ICUConversionCallback.escape`.
+/// How a part of the input that cannot be converted is written, for `ConversionCallback.escape`.
 /// From Unicode: the code units or the code point. To Unicode: the bytes.
-public enum ICUConversionEscape: Sendable, Equatable {
+public enum ConversionEscape: Sendable, Equatable {
     /// "%U20AC" for a code unit; "%XE4" for a byte. ICU4C's default.
     case icu
     /// "€", "\U0001F600"; "\xE4".
@@ -36,7 +36,7 @@ public enum ICUConversionEscape: Sendable, Equatable {
 }
 
 /// What a converter does with a part of the input that cannot be converted. ICU4C's callbacks.
-public enum ICUConversionCallback: Sendable, Equatable {
+public enum ConversionCallback: Sendable, Equatable {
     /// The conversion stops with the error.
     case stop
     /// The part is left out. `onlyUnassigned`: only a character with no counterpart; input that is not valid stops.
@@ -44,7 +44,7 @@ public enum ICUConversionCallback: Sendable, Equatable {
     /// The substitution character takes its place: U+FFFD, or the substitution bytes of the charset.
     case substitute(onlyUnassigned: Bool = false)
     /// A text with the numbers of the part takes its place.
-    case escape(ICUConversionEscape = .icu)
+    case escape(ConversionEscape = .icu)
 }
 
 /// The result of a conversion to Unicode, with the place of each unit.
@@ -91,7 +91,7 @@ package protocol ToUnicodeMachine: Sendable {
     var pending: [UInt8] { get set }
     /// Converts `source` from `position` on, up to its end or to an error. `flush`: no more input comes.
     /// A machine may keep bytes that it has read and must read again (ICU4C's replay); it reads them first.
-    mutating func toUnicode(_ source: [UInt8], _ position: inout Int, flush: Bool, _ out: inout UnicodeOutput) -> ICUConversionError?
+    mutating func toUnicode(_ source: [UInt8], _ position: inout Int, flush: Bool, _ out: inout UnicodeOutput) -> ConversionError?
     /// Back to the state of a new converter.
     mutating func reset()
     /// True for a machine that, as ICU4C's single-byte code for the BMP (ucnv_MBCSSingleToBMPWithOffsets), writes
@@ -107,7 +107,7 @@ extension ToUnicodeMachine {
 package protocol FromUnicodeMachine: Sendable {
     /// A lead surrogate at the end of a piece of input; after an error, the code point of the error (ICU4C's fromUChar32).
     var pending: UInt32 { get set }
-    mutating func fromUnicode(_ source: [UInt16], _ position: inout Int, flush: Bool, _ out: inout BytesOutput) -> ICUConversionError?
+    mutating func fromUnicode(_ source: [UInt16], _ position: inout Int, flush: Bool, _ out: inout BytesOutput) -> ConversionError?
     mutating func reset()
     /// Writes the substitution bytes in a way of the charset's own (ICU4C's writeSub). false: the charset has none.
     mutating func writeSubstitute(subChar: [UInt8], subChar1: UInt8, invalid: [UInt16], offset: Int, out: inout BytesOutput) -> Bool
@@ -125,14 +125,14 @@ extension FromUnicodeMachine {
 /// A conversion to Unicode in pieces: ICU4C's ucnv_toUnicode.
 package struct ToUnicodeConversion: Sendable {
     package var machine: any ToUnicodeMachine
-    package var callback: ICUConversionCallback
+    package var callback: ConversionCallback
     /// The substitution byte for a character below U+0100 (ICU4C's subChar1): with one, a single bad byte is
     /// U+001A and not U+FFFD.
     package var substitute1: UInt8 = 0
     /// The bytes of the last error (ucnv_getInvalidChars).
     package private(set) var invalidBytes: [UInt8] = []
 
-    package init(machine: any ToUnicodeMachine, callback: ICUConversionCallback = .substitute()) {
+    package init(machine: any ToUnicodeMachine, callback: ConversionCallback = .substitute()) {
         (self.machine, self.callback) = (machine, callback)
     }
 
@@ -148,7 +148,7 @@ package struct ToUnicodeConversion: Sendable {
     /// ucnv_getNextUChar: the next code point of `source` from `position`, which moves past its bytes. All of the
     /// input is there (ICU4C converts with flush). nil and no error: no more input (U_INDEX_OUTOFBOUNDS_ERROR);
     /// nil and an error: the error that the callback left (with "stop").
-    package mutating func nextCodePoint(_ source: [UInt8], _ position: inout Int) -> (UInt32?, ICUConversionError?) {
+    package mutating func nextCodePoint(_ source: [UInt8], _ position: inout Int) -> (UInt32?, ConversionError?) {
         if let first = overflow.first {
             if first & 0xFC00 == 0xD800, overflow.count > 1, overflow[1] & 0xFC00 == 0xDC00 {
                 let c = (UInt32(first) << 10) + UInt32(overflow[1]) - ((0xD800 << 10) + 0xDC00 - 0x10000)
@@ -186,7 +186,7 @@ package struct ToUnicodeConversion: Sendable {
 
     /// The output of the shortest piece of the input from `position` that gives some (a lead surrogate only with what
     /// follows it, or at the end), or an error, on a copy of the state that then becomes the state.
-    mutating func nextUnits(_ source: [UInt8], _ position: inout Int) -> ([UInt16], ICUConversionError?) {
+    mutating func nextUnits(_ source: [UInt8], _ position: inout Int) -> ([UInt16], ConversionError?) {
         var end = position
         while true {
             end = end < source.count ? end + 1 : end
@@ -211,7 +211,7 @@ package struct ToUnicodeConversion: Sendable {
 
     /// Converts a piece of input. `flush`: it is the last one. The result is added to `out`. With an error, the
     /// conversion stops after the part that cannot be converted, and `consumed` says where.
-    package mutating func convert(_ source: [UInt8], flush: Bool, into out: inout UnicodeOutput) -> (error: ICUConversionError?, consumed: Int) {
+    package mutating func convert(_ source: [UInt8], flush: Bool, into out: inout UnicodeOutput) -> (error: ConversionError?, consumed: Int) {
         var position = 0
         // ICU4C's offsets, as in FromUnicodeConversion.convert.
         var stale = 0
@@ -290,7 +290,7 @@ func isDefaultIgnorable(_ c: UInt32) -> Bool {
 /// A conversion from Unicode in pieces: ICU4C's ucnv_fromUnicode.
 package struct FromUnicodeConversion: Sendable {
     package var machine: any FromUnicodeMachine
-    package var callback: ICUConversionCallback
+    package var callback: ConversionCallback
     /// The substitution bytes of the charset (ucnv_setSubstChars).
     package var substitute: [UInt8]
     /// A substitution byte for a character below U+0100, in charsets that have one (ICU4C's subChar1). 0: none.
@@ -303,7 +303,7 @@ package struct FromUnicodeConversion: Sendable {
     /// it. True: the callback sees it too (for tests that stand for such a callback, as ICU4C's tests have).
     package var callbackSeesDefaultIgnorables = false
 
-    package init(machine: any FromUnicodeMachine, substitute: [UInt8], callback: ICUConversionCallback = .substitute()) {
+    package init(machine: any FromUnicodeMachine, substitute: [UInt8], callback: ConversionCallback = .substitute()) {
         (self.machine, self.substitute, self.callback) = (machine, substitute, callback)
     }
 
@@ -322,7 +322,7 @@ package struct FromUnicodeConversion: Sendable {
         for byte in inner.bytes { out.append(byte, offset) }
     }
 
-    package mutating func convert(_ source: [UInt16], flush: Bool, into out: inout BytesOutput) -> (error: ICUConversionError?, consumed: Int) {
+    package mutating func convert(_ source: [UInt16], flush: Bool, into out: inout BytesOutput) -> (error: ConversionError?, consumed: Int) {
         var position = 0
         // ICU4C's offsets: a machine with `leavesStaleOffset` moves its pointer to the offsets one place on, with no
         // byte, at a surrogate alone at the start of a call. ucnv_fromUnicode fixes that pointer only when bytes are

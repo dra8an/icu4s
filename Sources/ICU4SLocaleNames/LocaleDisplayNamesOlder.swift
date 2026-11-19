@@ -6,7 +6,7 @@
 import ICU4S
 import ICU4SDisplayNames
 
-extension ICULocaleNames {
+extension LocaleNamesFormatter {
     /// The language, script, region and variant of an identifier, as ulocimp_getLanguage and the others of ICU4C
     /// read them: from the text as it is. nil: an error (a language of 12 letters).
     func rawParts(_ identifier: String) -> (language: String, script: String, region: String, variant: String)? {
@@ -51,20 +51,20 @@ extension ICULocaleNames {
     public func displayScript(ofLocaleIdentifier identifier: String) -> String? {
         guard let parts = rawParts(identifier) else { return nil }
         if parts.script.isEmpty { return "" }
-        let key = ICULocaleNames.scriptKey(parts.script)
+        let key = LocaleNamesFormatter.scriptKey(parts.script)
         return key.flatMap { scripts?.text(7 << 28 | $0) ?? scripts?.text($0) } ?? parts.script
     }
 
     /// The name of the script as a part of the name of a locale: "Simplified".
     func displayScriptInContext(_ script: String) -> String {
         if script.isEmpty { return "" }
-        return ICULocaleNames.scriptKey(script).flatMap { scripts?.text($0) } ?? script
+        return LocaleNamesFormatter.scriptKey(script).flatMap { scripts?.text($0) } ?? script
     }
 
     func displayRegion(_ region: String) -> String {
         if region.isEmpty { return "" }
-        if let found = ICULocaleNames.regionKey(region).flatMap({ regions?.text($0) }) { return found }
-        if let current = ICULocaleNames.currentRegions[region], let found = ICULocaleNames.regionKey(current).flatMap({ regions?.text($0) }) { return found }
+        if let found = LocaleNamesFormatter.regionKey(region).flatMap({ regions?.text($0) }) { return found }
+        if let current = LocaleNamesFormatter.currentRegions[region], let found = LocaleNamesFormatter.regionKey(current).flatMap({ regions?.text($0) }) { return found }
         return region
     }
 

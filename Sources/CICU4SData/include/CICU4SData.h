@@ -33,88 +33,88 @@ extern const uint8_t icu4s_dates_intervals_v1[];   // dates/intervals
 extern const uint8_t icu4s_regions_preferences_v1[];   // regions/preferences
 
 // The display names of regions: names/regions.
-typedef struct ICU4S_NAME("ICUDisplayNames") icu4s_display_names { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_display_names;
-static inline icu4s_display_names icu4s_display_names_regions(void) ICU4S_NAME("getter:ICUDisplayNames.regions()") { icu4s_display_names value = { icu4s_names_regions_v1, icu4s_locales_v1 }; return value; }
+typedef struct ICU4S_NAME("RegionNames") icu4s_display_names { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_display_names;
+static inline icu4s_display_names icu4s_display_names_regions(void) ICU4S_NAME("getter:RegionNames.regions()") { icu4s_display_names value = { icu4s_names_regions_v1, icu4s_locales_v1 }; return value; }
 
 // The display names of languages: names/languages.
-typedef struct ICU4S_NAME("ICULanguageNames") icu4s_language_names { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_language_names;
-static inline icu4s_language_names icu4s_language_names_table(void) ICU4S_NAME("getter:ICULanguageNames.table()") { icu4s_language_names value = { icu4s_names_languages_v1, icu4s_locales_v1 }; return value; }
+typedef struct ICU4S_NAME("LanguageNames") icu4s_language_names { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_language_names;
+static inline icu4s_language_names icu4s_language_names_table(void) ICU4S_NAME("getter:LanguageNames.table()") { icu4s_language_names value = { icu4s_names_languages_v1, icu4s_locales_v1 }; return value; }
 
 // The display names of scripts: names/scripts.
-typedef struct ICU4S_NAME("ICUScriptNames") icu4s_script_names { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_script_names;
-static inline icu4s_script_names icu4s_script_names_table(void) ICU4S_NAME("getter:ICUScriptNames.table()") { icu4s_script_names value = { icu4s_names_scripts_v1, icu4s_locales_v1 }; return value; }
+typedef struct ICU4S_NAME("ScriptNames") icu4s_script_names { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_script_names;
+static inline icu4s_script_names icu4s_script_names_table(void) ICU4S_NAME("getter:ScriptNames.table()") { icu4s_script_names value = { icu4s_names_scripts_v1, icu4s_locales_v1 }; return value; }
 
 // The display name of a locale: English (United States): names/languages, names/scripts, names/regions, names/locales.
-typedef struct ICU4S_NAME("ICULocaleDisplayNames") icu4s_locale_display_names { const uint8_t * _Nonnull languages; const uint8_t * _Nonnull scripts; const uint8_t * _Nonnull regions; const uint8_t * _Nonnull names; const uint8_t * _Nonnull locales; } icu4s_locale_display_names;
-static inline icu4s_locale_display_names icu4s_locale_display_names_tables(void) ICU4S_NAME("getter:ICULocaleDisplayNames.tables()") { icu4s_locale_display_names value = { icu4s_names_languages_v1, icu4s_names_scripts_v1, icu4s_names_regions_v1, icu4s_names_locales_v1, icu4s_locales_v1 }; return value; }
+typedef struct ICU4S_NAME("LocaleDisplayNames") icu4s_locale_display_names { const uint8_t * _Nonnull languages; const uint8_t * _Nonnull scripts; const uint8_t * _Nonnull regions; const uint8_t * _Nonnull names; const uint8_t * _Nonnull locales; } icu4s_locale_display_names;
+static inline icu4s_locale_display_names icu4s_locale_display_names_tables(void) ICU4S_NAME("getter:LocaleDisplayNames.tables()") { icu4s_locale_display_names value = { icu4s_names_languages_v1, icu4s_names_scripts_v1, icu4s_names_regions_v1, icu4s_names_locales_v1, icu4s_locales_v1 }; return value; }
 
 // The names of months, days, quarters and eras: dates/names.
-typedef struct ICU4S_NAME("ICUDateNames") icu4s_date_names { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_date_names;
-static inline icu4s_date_names icu4s_date_names_table(void) ICU4S_NAME("getter:ICUDateNames.table()") { icu4s_date_names value = { icu4s_dates_names_v1, icu4s_locales_v1 }; return value; }
+typedef struct ICU4S_NAME("DateNames") icu4s_date_names { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_date_names;
+static inline icu4s_date_names icu4s_date_names_table(void) ICU4S_NAME("getter:DateNames.table()") { icu4s_date_names value = { icu4s_dates_names_v1, icu4s_locales_v1 }; return value; }
 
 // Date formatting: dates/names, dates/patterns, numbers, regions/preferences.
-typedef struct ICU4S_NAME("ICUDateFormat") icu4s_date_format { const uint8_t * _Nonnull names; const uint8_t * _Nonnull patterns; const uint8_t * _Nonnull numbers; const uint8_t * _Nonnull regions; const uint8_t * _Nonnull locales; } icu4s_date_format;
-static inline icu4s_date_format icu4s_date_format_tables(void) ICU4S_NAME("getter:ICUDateFormat.tables()") { icu4s_date_format value = { icu4s_dates_names_v1, icu4s_dates_patterns_v1, icu4s_numbers_v1, icu4s_regions_preferences_v1, icu4s_locales_v1 }; return value; }
+typedef struct ICU4S_NAME("DateFormat") icu4s_date_format { const uint8_t * _Nonnull names; const uint8_t * _Nonnull patterns; const uint8_t * _Nonnull numbers; const uint8_t * _Nonnull regions; const uint8_t * _Nonnull locales; } icu4s_date_format;
+static inline icu4s_date_format icu4s_date_format_tables(void) ICU4S_NAME("getter:DateFormat.tables()") { icu4s_date_format value = { icu4s_dates_names_v1, icu4s_dates_patterns_v1, icu4s_numbers_v1, icu4s_regions_preferences_v1, icu4s_locales_v1 }; return value; }
 
 // Time zones: zones/rules, zones/names.
-typedef struct ICU4S_NAME("ICUTimeZones") icu4s_time_zones { const uint8_t * _Nonnull rules; const uint8_t * _Nonnull names; const uint8_t * _Nonnull locales; } icu4s_time_zones;
-static inline icu4s_time_zones icu4s_time_zones_table(void) ICU4S_NAME("getter:ICUTimeZones.table()") { icu4s_time_zones value = { icu4s_zones_rules_v1, icu4s_zones_names_v1, icu4s_locales_v1 }; return value; }
+typedef struct ICU4S_NAME("TimeZones") icu4s_time_zones { const uint8_t * _Nonnull rules; const uint8_t * _Nonnull names; const uint8_t * _Nonnull locales; } icu4s_time_zones;
+static inline icu4s_time_zones icu4s_time_zones_table(void) ICU4S_NAME("getter:TimeZones.table()") { icu4s_time_zones value = { icu4s_zones_rules_v1, icu4s_zones_names_v1, icu4s_locales_v1 }; return value; }
 
 // Number formatting: numbers.
-typedef struct ICU4S_NAME("ICUNumberFormat") icu4s_number_format { const uint8_t * _Nonnull numbers; const uint8_t * _Nonnull locales; } icu4s_number_format;
-static inline icu4s_number_format icu4s_number_format_tables(void) ICU4S_NAME("getter:ICUNumberFormat.tables()") { icu4s_number_format value = { icu4s_numbers_v1, icu4s_locales_v1 }; return value; }
+typedef struct ICU4S_NAME("NumberFormat") icu4s_number_format { const uint8_t * _Nonnull numbers; const uint8_t * _Nonnull locales; } icu4s_number_format;
+static inline icu4s_number_format icu4s_number_format_tables(void) ICU4S_NAME("getter:NumberFormat.tables()") { icu4s_number_format value = { icu4s_numbers_v1, icu4s_locales_v1 }; return value; }
 
 // Number formatting in compact notation (1.2K): numbers, numbers/compact, plurals.
-typedef struct ICU4S_NAME("ICUCompactNumberFormat") icu4s_compact_number_format { const uint8_t * _Nonnull numbers; const uint8_t * _Nonnull compact; const uint8_t * _Nonnull plurals; const uint8_t * _Nonnull locales; } icu4s_compact_number_format;
-static inline icu4s_compact_number_format icu4s_compact_number_format_tables(void) ICU4S_NAME("getter:ICUCompactNumberFormat.tables()") { icu4s_compact_number_format value = { icu4s_numbers_v1, icu4s_numbers_compact_v1, icu4s_plurals_v1, icu4s_locales_v1 }; return value; }
+typedef struct ICU4S_NAME("CompactNumberFormat") icu4s_compact_number_format { const uint8_t * _Nonnull numbers; const uint8_t * _Nonnull compact; const uint8_t * _Nonnull plurals; const uint8_t * _Nonnull locales; } icu4s_compact_number_format;
+static inline icu4s_compact_number_format icu4s_compact_number_format_tables(void) ICU4S_NAME("getter:CompactNumberFormat.tables()") { icu4s_compact_number_format value = { icu4s_numbers_v1, icu4s_numbers_compact_v1, icu4s_plurals_v1, icu4s_locales_v1 }; return value; }
 
 // Amounts of money: numbers, currencies, plurals.
-typedef struct ICU4S_NAME("ICUCurrencyFormat") icu4s_currency_format { const uint8_t * _Nonnull numbers; const uint8_t * _Nonnull currencies; const uint8_t * _Nonnull plurals; const uint8_t * _Nonnull locales; } icu4s_currency_format;
-static inline icu4s_currency_format icu4s_currency_format_tables(void) ICU4S_NAME("getter:ICUCurrencyFormat.tables()") { icu4s_currency_format value = { icu4s_numbers_v1, icu4s_currencies_v1, icu4s_plurals_v1, icu4s_locales_v1 }; return value; }
+typedef struct ICU4S_NAME("CurrencyFormat") icu4s_currency_format { const uint8_t * _Nonnull numbers; const uint8_t * _Nonnull currencies; const uint8_t * _Nonnull plurals; const uint8_t * _Nonnull locales; } icu4s_currency_format;
+static inline icu4s_currency_format icu4s_currency_format_tables(void) ICU4S_NAME("getter:CurrencyFormat.tables()") { icu4s_currency_format value = { icu4s_numbers_v1, icu4s_currencies_v1, icu4s_plurals_v1, icu4s_locales_v1 }; return value; }
 
 // Amounts of money in compact notation ($1.2K): numbers, currencies, plurals, numbers/compact.
-typedef struct ICU4S_NAME("ICUCompactCurrencyFormat") icu4s_compact_currency_format { const uint8_t * _Nonnull numbers; const uint8_t * _Nonnull currencies; const uint8_t * _Nonnull plurals; const uint8_t * _Nonnull compact; const uint8_t * _Nonnull locales; } icu4s_compact_currency_format;
-static inline icu4s_compact_currency_format icu4s_compact_currency_format_tables(void) ICU4S_NAME("getter:ICUCompactCurrencyFormat.tables()") { icu4s_compact_currency_format value = { icu4s_numbers_v1, icu4s_currencies_v1, icu4s_plurals_v1, icu4s_numbers_compact_v1, icu4s_locales_v1 }; return value; }
+typedef struct ICU4S_NAME("CompactCurrencyFormat") icu4s_compact_currency_format { const uint8_t * _Nonnull numbers; const uint8_t * _Nonnull currencies; const uint8_t * _Nonnull plurals; const uint8_t * _Nonnull compact; const uint8_t * _Nonnull locales; } icu4s_compact_currency_format;
+static inline icu4s_compact_currency_format icu4s_compact_currency_format_tables(void) ICU4S_NAME("getter:CompactCurrencyFormat.tables()") { icu4s_compact_currency_format value = { icu4s_numbers_v1, icu4s_currencies_v1, icu4s_plurals_v1, icu4s_numbers_compact_v1, icu4s_locales_v1 }; return value; }
 
 // Numbers with a unit of measure (5 meters): numbers, units, plurals.
-typedef struct ICU4S_NAME("ICUUnitFormat") icu4s_unit_format { const uint8_t * _Nonnull numbers; const uint8_t * _Nonnull units; const uint8_t * _Nonnull plurals; const uint8_t * _Nonnull locales; } icu4s_unit_format;
-static inline icu4s_unit_format icu4s_unit_format_tables(void) ICU4S_NAME("getter:ICUUnitFormat.tables()") { icu4s_unit_format value = { icu4s_numbers_v1, icu4s_units_v1, icu4s_plurals_v1, icu4s_locales_v1 }; return value; }
+typedef struct ICU4S_NAME("UnitFormat") icu4s_unit_format { const uint8_t * _Nonnull numbers; const uint8_t * _Nonnull units; const uint8_t * _Nonnull plurals; const uint8_t * _Nonnull locales; } icu4s_unit_format;
+static inline icu4s_unit_format icu4s_unit_format_tables(void) ICU4S_NAME("getter:UnitFormat.tables()") { icu4s_unit_format value = { icu4s_numbers_v1, icu4s_units_v1, icu4s_plurals_v1, icu4s_locales_v1 }; return value; }
 
 // Numbers with a unit of measure in compact notation (5K meters): numbers, units, plurals, numbers/compact.
-typedef struct ICU4S_NAME("ICUCompactUnitFormat") icu4s_compact_unit_format { const uint8_t * _Nonnull numbers; const uint8_t * _Nonnull units; const uint8_t * _Nonnull plurals; const uint8_t * _Nonnull compact; const uint8_t * _Nonnull locales; } icu4s_compact_unit_format;
-static inline icu4s_compact_unit_format icu4s_compact_unit_format_tables(void) ICU4S_NAME("getter:ICUCompactUnitFormat.tables()") { icu4s_compact_unit_format value = { icu4s_numbers_v1, icu4s_units_v1, icu4s_plurals_v1, icu4s_numbers_compact_v1, icu4s_locales_v1 }; return value; }
+typedef struct ICU4S_NAME("CompactUnitFormat") icu4s_compact_unit_format { const uint8_t * _Nonnull numbers; const uint8_t * _Nonnull units; const uint8_t * _Nonnull plurals; const uint8_t * _Nonnull compact; const uint8_t * _Nonnull locales; } icu4s_compact_unit_format;
+static inline icu4s_compact_unit_format icu4s_compact_unit_format_tables(void) ICU4S_NAME("getter:CompactUnitFormat.tables()") { icu4s_compact_unit_format value = { icu4s_numbers_v1, icu4s_units_v1, icu4s_plurals_v1, icu4s_numbers_compact_v1, icu4s_locales_v1 }; return value; }
 
 // The conversion of units of measure: units, units/conversion.
-typedef struct ICU4S_NAME("ICUUnitConversion") icu4s_unit_conversion { const uint8_t * _Nonnull units; const uint8_t * _Nonnull conversion; const uint8_t * _Nonnull locales; } icu4s_unit_conversion;
-static inline icu4s_unit_conversion icu4s_unit_conversion_tables(void) ICU4S_NAME("getter:ICUUnitConversion.tables()") { icu4s_unit_conversion value = { icu4s_units_v1, icu4s_units_conversion_v1, icu4s_locales_v1 }; return value; }
+typedef struct ICU4S_NAME("UnitConversion") icu4s_unit_conversion { const uint8_t * _Nonnull units; const uint8_t * _Nonnull conversion; const uint8_t * _Nonnull locales; } icu4s_unit_conversion;
+static inline icu4s_unit_conversion icu4s_unit_conversion_tables(void) ICU4S_NAME("getter:UnitConversion.tables()") { icu4s_unit_conversion value = { icu4s_units_v1, icu4s_units_conversion_v1, icu4s_locales_v1 }; return value; }
 
 // Numbers with a unit of measure that are converted: mixed units (5 ft, 3 in), and the unit that a region prefers: numbers, units, plurals, units/conversion.
-typedef struct ICU4S_NAME("ICUConvertedUnitFormat") icu4s_converted_unit_format { const uint8_t * _Nonnull numbers; const uint8_t * _Nonnull units; const uint8_t * _Nonnull plurals; const uint8_t * _Nonnull conversion; const uint8_t * _Nonnull locales; } icu4s_converted_unit_format;
-static inline icu4s_converted_unit_format icu4s_converted_unit_format_tables(void) ICU4S_NAME("getter:ICUConvertedUnitFormat.tables()") { icu4s_converted_unit_format value = { icu4s_numbers_v1, icu4s_units_v1, icu4s_plurals_v1, icu4s_units_conversion_v1, icu4s_locales_v1 }; return value; }
+typedef struct ICU4S_NAME("ConvertedUnitFormat") icu4s_converted_unit_format { const uint8_t * _Nonnull numbers; const uint8_t * _Nonnull units; const uint8_t * _Nonnull plurals; const uint8_t * _Nonnull conversion; const uint8_t * _Nonnull locales; } icu4s_converted_unit_format;
+static inline icu4s_converted_unit_format icu4s_converted_unit_format_tables(void) ICU4S_NAME("getter:ConvertedUnitFormat.tables()") { icu4s_converted_unit_format value = { icu4s_numbers_v1, icu4s_units_v1, icu4s_plurals_v1, icu4s_units_conversion_v1, icu4s_locales_v1 }; return value; }
 
 // The plural rules: which form of a word goes with a number: plurals.
-typedef struct ICU4S_NAME("ICUPluralRules") icu4s_plural_rules { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_plural_rules;
-static inline icu4s_plural_rules icu4s_plural_rules_table(void) ICU4S_NAME("getter:ICUPluralRules.table()") { icu4s_plural_rules value = { icu4s_plurals_v1, icu4s_locales_v1 }; return value; }
+typedef struct ICU4S_NAME("PluralRules") icu4s_plural_rules { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_plural_rules;
+static inline icu4s_plural_rules icu4s_plural_rules_table(void) ICU4S_NAME("getter:PluralRules.table()") { icu4s_plural_rules value = { icu4s_plurals_v1, icu4s_locales_v1 }; return value; }
 
 // The tables of the converters between Unicode and other charsets: converters.
-typedef struct ICU4S_NAME("ICUConverterTables") icu4s_converter_tables { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_converter_tables;
-static inline icu4s_converter_tables icu4s_converter_tables_table(void) ICU4S_NAME("getter:ICUConverterTables.table()") { icu4s_converter_tables value = { icu4s_converters_v1, icu4s_locales_v1 }; return value; }
+typedef struct ICU4S_NAME("ConverterTables") icu4s_converter_tables { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_converter_tables;
+static inline icu4s_converter_tables icu4s_converter_tables_table(void) ICU4S_NAME("getter:ConverterTables.table()") { icu4s_converter_tables value = { icu4s_converters_v1, icu4s_locales_v1 }; return value; }
 
 // The names of the converters: aliases, and the names in standards (IANA, MIME, ...): converters/names.
-typedef struct ICU4S_NAME("ICUConverterNames") icu4s_converter_names { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_converter_names;
-static inline icu4s_converter_names icu4s_converter_names_table(void) ICU4S_NAME("getter:ICUConverterNames.table()") { icu4s_converter_names value = { icu4s_converters_names_v1, icu4s_locales_v1 }; return value; }
+typedef struct ICU4S_NAME("ConverterNames") icu4s_converter_names { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_converter_names;
+static inline icu4s_converter_names icu4s_converter_names_table(void) ICU4S_NAME("getter:ConverterNames.table()") { icu4s_converter_names value = { icu4s_converters_names_v1, icu4s_locales_v1 }; return value; }
 
 // Relative dates and times (yesterday, in 3 days, last Monday): dates/relative, numbers, plurals.
-typedef struct ICU4S_NAME("ICURelativeDateFormat") icu4s_relative_date_format { const uint8_t * _Nonnull relative; const uint8_t * _Nonnull numbers; const uint8_t * _Nonnull plurals; const uint8_t * _Nonnull locales; } icu4s_relative_date_format;
-static inline icu4s_relative_date_format icu4s_relative_date_format_tables(void) ICU4S_NAME("getter:ICURelativeDateFormat.tables()") { icu4s_relative_date_format value = { icu4s_dates_relative_v1, icu4s_numbers_v1, icu4s_plurals_v1, icu4s_locales_v1 }; return value; }
+typedef struct ICU4S_NAME("RelativeDateFormat") icu4s_relative_date_format { const uint8_t * _Nonnull relative; const uint8_t * _Nonnull numbers; const uint8_t * _Nonnull plurals; const uint8_t * _Nonnull locales; } icu4s_relative_date_format;
+static inline icu4s_relative_date_format icu4s_relative_date_format_tables(void) ICU4S_NAME("getter:RelativeDateFormat.tables()") { icu4s_relative_date_format value = { icu4s_dates_relative_v1, icu4s_numbers_v1, icu4s_plurals_v1, icu4s_locales_v1 }; return value; }
 
 // Date formatting with relative days (today, yesterday, 10:30): dates/names, dates/patterns, numbers, dates/relative, regions/preferences.
-typedef struct ICU4S_NAME("ICURelativeDateStyleFormat") icu4s_relative_date_style_format { const uint8_t * _Nonnull names; const uint8_t * _Nonnull patterns; const uint8_t * _Nonnull numbers; const uint8_t * _Nonnull relative; const uint8_t * _Nonnull regions; const uint8_t * _Nonnull locales; } icu4s_relative_date_style_format;
-static inline icu4s_relative_date_style_format icu4s_relative_date_style_format_tables(void) ICU4S_NAME("getter:ICURelativeDateStyleFormat.tables()") { icu4s_relative_date_style_format value = { icu4s_dates_names_v1, icu4s_dates_patterns_v1, icu4s_numbers_v1, icu4s_dates_relative_v1, icu4s_regions_preferences_v1, icu4s_locales_v1 }; return value; }
+typedef struct ICU4S_NAME("RelativeDateStyleFormat") icu4s_relative_date_style_format { const uint8_t * _Nonnull names; const uint8_t * _Nonnull patterns; const uint8_t * _Nonnull numbers; const uint8_t * _Nonnull relative; const uint8_t * _Nonnull regions; const uint8_t * _Nonnull locales; } icu4s_relative_date_style_format;
+static inline icu4s_relative_date_style_format icu4s_relative_date_style_format_tables(void) ICU4S_NAME("getter:RelativeDateStyleFormat.tables()") { icu4s_relative_date_style_format value = { icu4s_dates_names_v1, icu4s_dates_patterns_v1, icu4s_numbers_v1, icu4s_dates_relative_v1, icu4s_regions_preferences_v1, icu4s_locales_v1 }; return value; }
 
 // Date intervals (Jan 10 – 20, 2007): dates/names, dates/patterns, numbers, dates/intervals, regions/preferences.
-typedef struct ICU4S_NAME("ICUDateIntervalFormat") icu4s_date_interval_format { const uint8_t * _Nonnull names; const uint8_t * _Nonnull patterns; const uint8_t * _Nonnull numbers; const uint8_t * _Nonnull intervals; const uint8_t * _Nonnull regions; const uint8_t * _Nonnull locales; } icu4s_date_interval_format;
-static inline icu4s_date_interval_format icu4s_date_interval_format_tables(void) ICU4S_NAME("getter:ICUDateIntervalFormat.tables()") { icu4s_date_interval_format value = { icu4s_dates_names_v1, icu4s_dates_patterns_v1, icu4s_numbers_v1, icu4s_dates_intervals_v1, icu4s_regions_preferences_v1, icu4s_locales_v1 }; return value; }
+typedef struct ICU4S_NAME("DateIntervalFormat") icu4s_date_interval_format { const uint8_t * _Nonnull names; const uint8_t * _Nonnull patterns; const uint8_t * _Nonnull numbers; const uint8_t * _Nonnull intervals; const uint8_t * _Nonnull regions; const uint8_t * _Nonnull locales; } icu4s_date_interval_format;
+static inline icu4s_date_interval_format icu4s_date_interval_format_tables(void) ICU4S_NAME("getter:DateIntervalFormat.tables()") { icu4s_date_interval_format value = { icu4s_dates_names_v1, icu4s_dates_patterns_v1, icu4s_numbers_v1, icu4s_dates_intervals_v1, icu4s_regions_preferences_v1, icu4s_locales_v1 }; return value; }
 
 // Numbering systems written by rules ("hant", "armn"; decision 91). The data of an app defines the hook: it
 // returns the engine of the product ICU4SRuleNumbers when the data has the rules of such a system, else NULL.
@@ -131,2441 +131,2441 @@ extern icu4s_rule_numbers_function _Nullable icu4s_rule_numbers_hook(void);
 // or the week rule of the calendar itself (ISO 8601: Monday, 4 days) in place of the rule of the locale.
 typedef struct icu4s_date_fields { int32_t era, year, extendedYear, month, monthName, day, weekday, dayOfYear, hour, minute, second, millisecond, offset, relatedYear, daysInYear, daysInPreviousYear, firstWeekday, minimalDays, leapMonth; } icu4s_date_fields;
 typedef void (*icu4s_calendar_function)(double secondsSince1970, int32_t offset, icu4s_date_fields * _Nonnull fields);
-typedef struct ICU4S_NAME("ICUCalendarIdentifier") icu4s_calendar { const char * _Nonnull identifier; icu4s_calendar_function _Nonnull fields; } icu4s_calendar;
+typedef struct ICU4S_NAME("CalendarIdentifier") icu4s_calendar { const char * _Nonnull identifier; icu4s_calendar_function _Nonnull fields; } icu4s_calendar;
 extern const char icu4s_calendar_buddhist[];
 extern void icu4s_fields_buddhist(double, int32_t, icu4s_date_fields * _Nonnull);
-static inline icu4s_calendar icu4s_calendar_buddhist_value(void) ICU4S_NAME("getter:ICUCalendarIdentifier.buddhist()") { icu4s_calendar value = { icu4s_calendar_buddhist, icu4s_fields_buddhist }; return value; }
+static inline icu4s_calendar icu4s_calendar_buddhist_value(void) ICU4S_NAME("getter:CalendarIdentifier.buddhist()") { icu4s_calendar value = { icu4s_calendar_buddhist, icu4s_fields_buddhist }; return value; }
 extern const char icu4s_calendar_chinese[];
 extern void icu4s_fields_chinese(double, int32_t, icu4s_date_fields * _Nonnull);
-static inline icu4s_calendar icu4s_calendar_chinese_value(void) ICU4S_NAME("getter:ICUCalendarIdentifier.chinese()") { icu4s_calendar value = { icu4s_calendar_chinese, icu4s_fields_chinese }; return value; }
+static inline icu4s_calendar icu4s_calendar_chinese_value(void) ICU4S_NAME("getter:CalendarIdentifier.chinese()") { icu4s_calendar value = { icu4s_calendar_chinese, icu4s_fields_chinese }; return value; }
 extern const char icu4s_calendar_coptic[];
 extern void icu4s_fields_coptic(double, int32_t, icu4s_date_fields * _Nonnull);
-static inline icu4s_calendar icu4s_calendar_coptic_value(void) ICU4S_NAME("getter:ICUCalendarIdentifier.coptic()") { icu4s_calendar value = { icu4s_calendar_coptic, icu4s_fields_coptic }; return value; }
+static inline icu4s_calendar icu4s_calendar_coptic_value(void) ICU4S_NAME("getter:CalendarIdentifier.coptic()") { icu4s_calendar value = { icu4s_calendar_coptic, icu4s_fields_coptic }; return value; }
 extern const char icu4s_calendar_dangi[];
 extern void icu4s_fields_dangi(double, int32_t, icu4s_date_fields * _Nonnull);
-static inline icu4s_calendar icu4s_calendar_dangi_value(void) ICU4S_NAME("getter:ICUCalendarIdentifier.dangi()") { icu4s_calendar value = { icu4s_calendar_dangi, icu4s_fields_dangi }; return value; }
+static inline icu4s_calendar icu4s_calendar_dangi_value(void) ICU4S_NAME("getter:CalendarIdentifier.dangi()") { icu4s_calendar value = { icu4s_calendar_dangi, icu4s_fields_dangi }; return value; }
 extern const char icu4s_calendar_ethiopic[];
 extern void icu4s_fields_ethiopic(double, int32_t, icu4s_date_fields * _Nonnull);
-static inline icu4s_calendar icu4s_calendar_ethiopic_value(void) ICU4S_NAME("getter:ICUCalendarIdentifier.ethiopic()") { icu4s_calendar value = { icu4s_calendar_ethiopic, icu4s_fields_ethiopic }; return value; }
+static inline icu4s_calendar icu4s_calendar_ethiopic_value(void) ICU4S_NAME("getter:CalendarIdentifier.ethiopic()") { icu4s_calendar value = { icu4s_calendar_ethiopic, icu4s_fields_ethiopic }; return value; }
 extern const char icu4s_calendar_ethiopic_amete_alem[];
 extern void icu4s_fields_ethiopic_amete_alem(double, int32_t, icu4s_date_fields * _Nonnull);
-static inline icu4s_calendar icu4s_calendar_ethiopic_amete_alem_value(void) ICU4S_NAME("getter:ICUCalendarIdentifier.ethiopicAmeteAlem()") { icu4s_calendar value = { icu4s_calendar_ethiopic_amete_alem, icu4s_fields_ethiopic_amete_alem }; return value; }
+static inline icu4s_calendar icu4s_calendar_ethiopic_amete_alem_value(void) ICU4S_NAME("getter:CalendarIdentifier.ethiopicAmeteAlem()") { icu4s_calendar value = { icu4s_calendar_ethiopic_amete_alem, icu4s_fields_ethiopic_amete_alem }; return value; }
 extern const char icu4s_calendar_generic[];
 extern void icu4s_fields_generic(double, int32_t, icu4s_date_fields * _Nonnull);
-static inline icu4s_calendar icu4s_calendar_generic_value(void) ICU4S_NAME("getter:ICUCalendarIdentifier.generic()") { icu4s_calendar value = { icu4s_calendar_generic, icu4s_fields_generic }; return value; }
+static inline icu4s_calendar icu4s_calendar_generic_value(void) ICU4S_NAME("getter:CalendarIdentifier.generic()") { icu4s_calendar value = { icu4s_calendar_generic, icu4s_fields_generic }; return value; }
 extern const char icu4s_calendar_gregorian[];
 extern void icu4s_fields_gregorian(double, int32_t, icu4s_date_fields * _Nonnull);
-static inline icu4s_calendar icu4s_calendar_gregorian_value(void) ICU4S_NAME("getter:ICUCalendarIdentifier.gregorian()") { icu4s_calendar value = { icu4s_calendar_gregorian, icu4s_fields_gregorian }; return value; }
+static inline icu4s_calendar icu4s_calendar_gregorian_value(void) ICU4S_NAME("getter:CalendarIdentifier.gregorian()") { icu4s_calendar value = { icu4s_calendar_gregorian, icu4s_fields_gregorian }; return value; }
 extern const char icu4s_calendar_hebrew[];
 extern void icu4s_fields_hebrew(double, int32_t, icu4s_date_fields * _Nonnull);
-static inline icu4s_calendar icu4s_calendar_hebrew_value(void) ICU4S_NAME("getter:ICUCalendarIdentifier.hebrew()") { icu4s_calendar value = { icu4s_calendar_hebrew, icu4s_fields_hebrew }; return value; }
+static inline icu4s_calendar icu4s_calendar_hebrew_value(void) ICU4S_NAME("getter:CalendarIdentifier.hebrew()") { icu4s_calendar value = { icu4s_calendar_hebrew, icu4s_fields_hebrew }; return value; }
 extern const char icu4s_calendar_indian[];
 extern void icu4s_fields_indian(double, int32_t, icu4s_date_fields * _Nonnull);
-static inline icu4s_calendar icu4s_calendar_indian_value(void) ICU4S_NAME("getter:ICUCalendarIdentifier.indian()") { icu4s_calendar value = { icu4s_calendar_indian, icu4s_fields_indian }; return value; }
+static inline icu4s_calendar icu4s_calendar_indian_value(void) ICU4S_NAME("getter:CalendarIdentifier.indian()") { icu4s_calendar value = { icu4s_calendar_indian, icu4s_fields_indian }; return value; }
 extern const char icu4s_calendar_islamic[];
 extern void icu4s_fields_islamic(double, int32_t, icu4s_date_fields * _Nonnull);
-static inline icu4s_calendar icu4s_calendar_islamic_value(void) ICU4S_NAME("getter:ICUCalendarIdentifier.islamic()") { icu4s_calendar value = { icu4s_calendar_islamic, icu4s_fields_islamic }; return value; }
+static inline icu4s_calendar icu4s_calendar_islamic_value(void) ICU4S_NAME("getter:CalendarIdentifier.islamic()") { icu4s_calendar value = { icu4s_calendar_islamic, icu4s_fields_islamic }; return value; }
 extern const char icu4s_calendar_islamic_civil[];
 extern void icu4s_fields_islamic_civil(double, int32_t, icu4s_date_fields * _Nonnull);
-static inline icu4s_calendar icu4s_calendar_islamic_civil_value(void) ICU4S_NAME("getter:ICUCalendarIdentifier.islamicCivil()") { icu4s_calendar value = { icu4s_calendar_islamic_civil, icu4s_fields_islamic_civil }; return value; }
+static inline icu4s_calendar icu4s_calendar_islamic_civil_value(void) ICU4S_NAME("getter:CalendarIdentifier.islamicCivil()") { icu4s_calendar value = { icu4s_calendar_islamic_civil, icu4s_fields_islamic_civil }; return value; }
 extern const char icu4s_calendar_islamic_rgsa[];
 extern void icu4s_fields_islamic_rgsa(double, int32_t, icu4s_date_fields * _Nonnull);
-static inline icu4s_calendar icu4s_calendar_islamic_rgsa_value(void) ICU4S_NAME("getter:ICUCalendarIdentifier.islamicRgsa()") { icu4s_calendar value = { icu4s_calendar_islamic_rgsa, icu4s_fields_islamic_rgsa }; return value; }
+static inline icu4s_calendar icu4s_calendar_islamic_rgsa_value(void) ICU4S_NAME("getter:CalendarIdentifier.islamicRgsa()") { icu4s_calendar value = { icu4s_calendar_islamic_rgsa, icu4s_fields_islamic_rgsa }; return value; }
 extern const char icu4s_calendar_islamic_tbla[];
 extern void icu4s_fields_islamic_tbla(double, int32_t, icu4s_date_fields * _Nonnull);
-static inline icu4s_calendar icu4s_calendar_islamic_tbla_value(void) ICU4S_NAME("getter:ICUCalendarIdentifier.islamicTbla()") { icu4s_calendar value = { icu4s_calendar_islamic_tbla, icu4s_fields_islamic_tbla }; return value; }
+static inline icu4s_calendar icu4s_calendar_islamic_tbla_value(void) ICU4S_NAME("getter:CalendarIdentifier.islamicTbla()") { icu4s_calendar value = { icu4s_calendar_islamic_tbla, icu4s_fields_islamic_tbla }; return value; }
 extern const char icu4s_calendar_islamic_umalqura[];
 extern void icu4s_fields_islamic_umalqura(double, int32_t, icu4s_date_fields * _Nonnull);
-static inline icu4s_calendar icu4s_calendar_islamic_umalqura_value(void) ICU4S_NAME("getter:ICUCalendarIdentifier.islamicUmalqura()") { icu4s_calendar value = { icu4s_calendar_islamic_umalqura, icu4s_fields_islamic_umalqura }; return value; }
+static inline icu4s_calendar icu4s_calendar_islamic_umalqura_value(void) ICU4S_NAME("getter:CalendarIdentifier.islamicUmalqura()") { icu4s_calendar value = { icu4s_calendar_islamic_umalqura, icu4s_fields_islamic_umalqura }; return value; }
 extern const char icu4s_calendar_iso8601[];
 extern void icu4s_fields_iso8601(double, int32_t, icu4s_date_fields * _Nonnull);
-static inline icu4s_calendar icu4s_calendar_iso8601_value(void) ICU4S_NAME("getter:ICUCalendarIdentifier.iso8601()") { icu4s_calendar value = { icu4s_calendar_iso8601, icu4s_fields_iso8601 }; return value; }
+static inline icu4s_calendar icu4s_calendar_iso8601_value(void) ICU4S_NAME("getter:CalendarIdentifier.iso8601()") { icu4s_calendar value = { icu4s_calendar_iso8601, icu4s_fields_iso8601 }; return value; }
 extern const char icu4s_calendar_japanese[];
 extern void icu4s_fields_japanese(double, int32_t, icu4s_date_fields * _Nonnull);
-static inline icu4s_calendar icu4s_calendar_japanese_value(void) ICU4S_NAME("getter:ICUCalendarIdentifier.japanese()") { icu4s_calendar value = { icu4s_calendar_japanese, icu4s_fields_japanese }; return value; }
+static inline icu4s_calendar icu4s_calendar_japanese_value(void) ICU4S_NAME("getter:CalendarIdentifier.japanese()") { icu4s_calendar value = { icu4s_calendar_japanese, icu4s_fields_japanese }; return value; }
 extern const char icu4s_calendar_persian[];
 extern void icu4s_fields_persian(double, int32_t, icu4s_date_fields * _Nonnull);
-static inline icu4s_calendar icu4s_calendar_persian_value(void) ICU4S_NAME("getter:ICUCalendarIdentifier.persian()") { icu4s_calendar value = { icu4s_calendar_persian, icu4s_fields_persian }; return value; }
+static inline icu4s_calendar icu4s_calendar_persian_value(void) ICU4S_NAME("getter:CalendarIdentifier.persian()") { icu4s_calendar value = { icu4s_calendar_persian, icu4s_fields_persian }; return value; }
 extern const char icu4s_calendar_roc[];
 extern void icu4s_fields_roc(double, int32_t, icu4s_date_fields * _Nonnull);
-static inline icu4s_calendar icu4s_calendar_roc_value(void) ICU4S_NAME("getter:ICUCalendarIdentifier.roc()") { icu4s_calendar value = { icu4s_calendar_roc, icu4s_fields_roc }; return value; }
+static inline icu4s_calendar icu4s_calendar_roc_value(void) ICU4S_NAME("getter:CalendarIdentifier.roc()") { icu4s_calendar value = { icu4s_calendar_roc, icu4s_fields_roc }; return value; }
 
 // The time zones: the values of the key "zone".
-typedef struct ICU4S_NAME("ICUTimeZoneIdentifier") icu4s_zone { const char * _Nonnull identifier; } icu4s_zone;
+typedef struct ICU4S_NAME("TimeZoneIdentifier") icu4s_zone { const char * _Nonnull identifier; } icu4s_zone;
 extern const char icu4s_zone_ACT[];
-static inline icu4s_zone icu4s_zone_ACT_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.act()") { icu4s_zone value = { icu4s_zone_ACT }; return value; }
+static inline icu4s_zone icu4s_zone_ACT_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.act()") { icu4s_zone value = { icu4s_zone_ACT }; return value; }
 extern const char icu4s_zone_AET[];
-static inline icu4s_zone icu4s_zone_AET_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.aet()") { icu4s_zone value = { icu4s_zone_AET }; return value; }
+static inline icu4s_zone icu4s_zone_AET_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.aet()") { icu4s_zone value = { icu4s_zone_AET }; return value; }
 extern const char icu4s_zone_AGT[];
-static inline icu4s_zone icu4s_zone_AGT_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.agt()") { icu4s_zone value = { icu4s_zone_AGT }; return value; }
+static inline icu4s_zone icu4s_zone_AGT_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.agt()") { icu4s_zone value = { icu4s_zone_AGT }; return value; }
 extern const char icu4s_zone_ART[];
-static inline icu4s_zone icu4s_zone_ART_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.art()") { icu4s_zone value = { icu4s_zone_ART }; return value; }
+static inline icu4s_zone icu4s_zone_ART_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.art()") { icu4s_zone value = { icu4s_zone_ART }; return value; }
 extern const char icu4s_zone_AST[];
-static inline icu4s_zone icu4s_zone_AST_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.ast()") { icu4s_zone value = { icu4s_zone_AST }; return value; }
+static inline icu4s_zone icu4s_zone_AST_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.ast()") { icu4s_zone value = { icu4s_zone_AST }; return value; }
 extern const char icu4s_zone_Africa_Abidjan[];
-static inline icu4s_zone icu4s_zone_Africa_Abidjan_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.africa_abidjan()") { icu4s_zone value = { icu4s_zone_Africa_Abidjan }; return value; }
+static inline icu4s_zone icu4s_zone_Africa_Abidjan_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.africa_abidjan()") { icu4s_zone value = { icu4s_zone_Africa_Abidjan }; return value; }
 extern const char icu4s_zone_Africa_Accra[];
-static inline icu4s_zone icu4s_zone_Africa_Accra_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.africa_accra()") { icu4s_zone value = { icu4s_zone_Africa_Accra }; return value; }
+static inline icu4s_zone icu4s_zone_Africa_Accra_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.africa_accra()") { icu4s_zone value = { icu4s_zone_Africa_Accra }; return value; }
 extern const char icu4s_zone_Africa_Addis_Ababa[];
-static inline icu4s_zone icu4s_zone_Africa_Addis_Ababa_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.africa_addis_ababa()") { icu4s_zone value = { icu4s_zone_Africa_Addis_Ababa }; return value; }
+static inline icu4s_zone icu4s_zone_Africa_Addis_Ababa_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.africa_addis_ababa()") { icu4s_zone value = { icu4s_zone_Africa_Addis_Ababa }; return value; }
 extern const char icu4s_zone_Africa_Algiers[];
-static inline icu4s_zone icu4s_zone_Africa_Algiers_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.africa_algiers()") { icu4s_zone value = { icu4s_zone_Africa_Algiers }; return value; }
+static inline icu4s_zone icu4s_zone_Africa_Algiers_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.africa_algiers()") { icu4s_zone value = { icu4s_zone_Africa_Algiers }; return value; }
 extern const char icu4s_zone_Africa_Asmara[];
-static inline icu4s_zone icu4s_zone_Africa_Asmara_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.africa_asmara()") { icu4s_zone value = { icu4s_zone_Africa_Asmara }; return value; }
+static inline icu4s_zone icu4s_zone_Africa_Asmara_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.africa_asmara()") { icu4s_zone value = { icu4s_zone_Africa_Asmara }; return value; }
 extern const char icu4s_zone_Africa_Asmera[];
-static inline icu4s_zone icu4s_zone_Africa_Asmera_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.africa_asmera()") { icu4s_zone value = { icu4s_zone_Africa_Asmera }; return value; }
+static inline icu4s_zone icu4s_zone_Africa_Asmera_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.africa_asmera()") { icu4s_zone value = { icu4s_zone_Africa_Asmera }; return value; }
 extern const char icu4s_zone_Africa_Bamako[];
-static inline icu4s_zone icu4s_zone_Africa_Bamako_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.africa_bamako()") { icu4s_zone value = { icu4s_zone_Africa_Bamako }; return value; }
+static inline icu4s_zone icu4s_zone_Africa_Bamako_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.africa_bamako()") { icu4s_zone value = { icu4s_zone_Africa_Bamako }; return value; }
 extern const char icu4s_zone_Africa_Bangui[];
-static inline icu4s_zone icu4s_zone_Africa_Bangui_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.africa_bangui()") { icu4s_zone value = { icu4s_zone_Africa_Bangui }; return value; }
+static inline icu4s_zone icu4s_zone_Africa_Bangui_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.africa_bangui()") { icu4s_zone value = { icu4s_zone_Africa_Bangui }; return value; }
 extern const char icu4s_zone_Africa_Banjul[];
-static inline icu4s_zone icu4s_zone_Africa_Banjul_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.africa_banjul()") { icu4s_zone value = { icu4s_zone_Africa_Banjul }; return value; }
+static inline icu4s_zone icu4s_zone_Africa_Banjul_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.africa_banjul()") { icu4s_zone value = { icu4s_zone_Africa_Banjul }; return value; }
 extern const char icu4s_zone_Africa_Bissau[];
-static inline icu4s_zone icu4s_zone_Africa_Bissau_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.africa_bissau()") { icu4s_zone value = { icu4s_zone_Africa_Bissau }; return value; }
+static inline icu4s_zone icu4s_zone_Africa_Bissau_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.africa_bissau()") { icu4s_zone value = { icu4s_zone_Africa_Bissau }; return value; }
 extern const char icu4s_zone_Africa_Blantyre[];
-static inline icu4s_zone icu4s_zone_Africa_Blantyre_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.africa_blantyre()") { icu4s_zone value = { icu4s_zone_Africa_Blantyre }; return value; }
+static inline icu4s_zone icu4s_zone_Africa_Blantyre_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.africa_blantyre()") { icu4s_zone value = { icu4s_zone_Africa_Blantyre }; return value; }
 extern const char icu4s_zone_Africa_Brazzaville[];
-static inline icu4s_zone icu4s_zone_Africa_Brazzaville_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.africa_brazzaville()") { icu4s_zone value = { icu4s_zone_Africa_Brazzaville }; return value; }
+static inline icu4s_zone icu4s_zone_Africa_Brazzaville_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.africa_brazzaville()") { icu4s_zone value = { icu4s_zone_Africa_Brazzaville }; return value; }
 extern const char icu4s_zone_Africa_Bujumbura[];
-static inline icu4s_zone icu4s_zone_Africa_Bujumbura_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.africa_bujumbura()") { icu4s_zone value = { icu4s_zone_Africa_Bujumbura }; return value; }
+static inline icu4s_zone icu4s_zone_Africa_Bujumbura_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.africa_bujumbura()") { icu4s_zone value = { icu4s_zone_Africa_Bujumbura }; return value; }
 extern const char icu4s_zone_Africa_Cairo[];
-static inline icu4s_zone icu4s_zone_Africa_Cairo_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.africa_cairo()") { icu4s_zone value = { icu4s_zone_Africa_Cairo }; return value; }
+static inline icu4s_zone icu4s_zone_Africa_Cairo_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.africa_cairo()") { icu4s_zone value = { icu4s_zone_Africa_Cairo }; return value; }
 extern const char icu4s_zone_Africa_Casablanca[];
-static inline icu4s_zone icu4s_zone_Africa_Casablanca_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.africa_casablanca()") { icu4s_zone value = { icu4s_zone_Africa_Casablanca }; return value; }
+static inline icu4s_zone icu4s_zone_Africa_Casablanca_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.africa_casablanca()") { icu4s_zone value = { icu4s_zone_Africa_Casablanca }; return value; }
 extern const char icu4s_zone_Africa_Ceuta[];
-static inline icu4s_zone icu4s_zone_Africa_Ceuta_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.africa_ceuta()") { icu4s_zone value = { icu4s_zone_Africa_Ceuta }; return value; }
+static inline icu4s_zone icu4s_zone_Africa_Ceuta_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.africa_ceuta()") { icu4s_zone value = { icu4s_zone_Africa_Ceuta }; return value; }
 extern const char icu4s_zone_Africa_Conakry[];
-static inline icu4s_zone icu4s_zone_Africa_Conakry_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.africa_conakry()") { icu4s_zone value = { icu4s_zone_Africa_Conakry }; return value; }
+static inline icu4s_zone icu4s_zone_Africa_Conakry_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.africa_conakry()") { icu4s_zone value = { icu4s_zone_Africa_Conakry }; return value; }
 extern const char icu4s_zone_Africa_Dakar[];
-static inline icu4s_zone icu4s_zone_Africa_Dakar_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.africa_dakar()") { icu4s_zone value = { icu4s_zone_Africa_Dakar }; return value; }
+static inline icu4s_zone icu4s_zone_Africa_Dakar_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.africa_dakar()") { icu4s_zone value = { icu4s_zone_Africa_Dakar }; return value; }
 extern const char icu4s_zone_Africa_Dar_es_Salaam[];
-static inline icu4s_zone icu4s_zone_Africa_Dar_es_Salaam_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.africa_dar_es_salaam()") { icu4s_zone value = { icu4s_zone_Africa_Dar_es_Salaam }; return value; }
+static inline icu4s_zone icu4s_zone_Africa_Dar_es_Salaam_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.africa_dar_es_salaam()") { icu4s_zone value = { icu4s_zone_Africa_Dar_es_Salaam }; return value; }
 extern const char icu4s_zone_Africa_Djibouti[];
-static inline icu4s_zone icu4s_zone_Africa_Djibouti_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.africa_djibouti()") { icu4s_zone value = { icu4s_zone_Africa_Djibouti }; return value; }
+static inline icu4s_zone icu4s_zone_Africa_Djibouti_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.africa_djibouti()") { icu4s_zone value = { icu4s_zone_Africa_Djibouti }; return value; }
 extern const char icu4s_zone_Africa_Douala[];
-static inline icu4s_zone icu4s_zone_Africa_Douala_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.africa_douala()") { icu4s_zone value = { icu4s_zone_Africa_Douala }; return value; }
+static inline icu4s_zone icu4s_zone_Africa_Douala_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.africa_douala()") { icu4s_zone value = { icu4s_zone_Africa_Douala }; return value; }
 extern const char icu4s_zone_Africa_El_Aaiun[];
-static inline icu4s_zone icu4s_zone_Africa_El_Aaiun_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.africa_el_aaiun()") { icu4s_zone value = { icu4s_zone_Africa_El_Aaiun }; return value; }
+static inline icu4s_zone icu4s_zone_Africa_El_Aaiun_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.africa_el_aaiun()") { icu4s_zone value = { icu4s_zone_Africa_El_Aaiun }; return value; }
 extern const char icu4s_zone_Africa_Freetown[];
-static inline icu4s_zone icu4s_zone_Africa_Freetown_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.africa_freetown()") { icu4s_zone value = { icu4s_zone_Africa_Freetown }; return value; }
+static inline icu4s_zone icu4s_zone_Africa_Freetown_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.africa_freetown()") { icu4s_zone value = { icu4s_zone_Africa_Freetown }; return value; }
 extern const char icu4s_zone_Africa_Gaborone[];
-static inline icu4s_zone icu4s_zone_Africa_Gaborone_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.africa_gaborone()") { icu4s_zone value = { icu4s_zone_Africa_Gaborone }; return value; }
+static inline icu4s_zone icu4s_zone_Africa_Gaborone_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.africa_gaborone()") { icu4s_zone value = { icu4s_zone_Africa_Gaborone }; return value; }
 extern const char icu4s_zone_Africa_Harare[];
-static inline icu4s_zone icu4s_zone_Africa_Harare_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.africa_harare()") { icu4s_zone value = { icu4s_zone_Africa_Harare }; return value; }
+static inline icu4s_zone icu4s_zone_Africa_Harare_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.africa_harare()") { icu4s_zone value = { icu4s_zone_Africa_Harare }; return value; }
 extern const char icu4s_zone_Africa_Johannesburg[];
-static inline icu4s_zone icu4s_zone_Africa_Johannesburg_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.africa_johannesburg()") { icu4s_zone value = { icu4s_zone_Africa_Johannesburg }; return value; }
+static inline icu4s_zone icu4s_zone_Africa_Johannesburg_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.africa_johannesburg()") { icu4s_zone value = { icu4s_zone_Africa_Johannesburg }; return value; }
 extern const char icu4s_zone_Africa_Juba[];
-static inline icu4s_zone icu4s_zone_Africa_Juba_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.africa_juba()") { icu4s_zone value = { icu4s_zone_Africa_Juba }; return value; }
+static inline icu4s_zone icu4s_zone_Africa_Juba_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.africa_juba()") { icu4s_zone value = { icu4s_zone_Africa_Juba }; return value; }
 extern const char icu4s_zone_Africa_Kampala[];
-static inline icu4s_zone icu4s_zone_Africa_Kampala_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.africa_kampala()") { icu4s_zone value = { icu4s_zone_Africa_Kampala }; return value; }
+static inline icu4s_zone icu4s_zone_Africa_Kampala_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.africa_kampala()") { icu4s_zone value = { icu4s_zone_Africa_Kampala }; return value; }
 extern const char icu4s_zone_Africa_Khartoum[];
-static inline icu4s_zone icu4s_zone_Africa_Khartoum_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.africa_khartoum()") { icu4s_zone value = { icu4s_zone_Africa_Khartoum }; return value; }
+static inline icu4s_zone icu4s_zone_Africa_Khartoum_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.africa_khartoum()") { icu4s_zone value = { icu4s_zone_Africa_Khartoum }; return value; }
 extern const char icu4s_zone_Africa_Kigali[];
-static inline icu4s_zone icu4s_zone_Africa_Kigali_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.africa_kigali()") { icu4s_zone value = { icu4s_zone_Africa_Kigali }; return value; }
+static inline icu4s_zone icu4s_zone_Africa_Kigali_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.africa_kigali()") { icu4s_zone value = { icu4s_zone_Africa_Kigali }; return value; }
 extern const char icu4s_zone_Africa_Kinshasa[];
-static inline icu4s_zone icu4s_zone_Africa_Kinshasa_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.africa_kinshasa()") { icu4s_zone value = { icu4s_zone_Africa_Kinshasa }; return value; }
+static inline icu4s_zone icu4s_zone_Africa_Kinshasa_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.africa_kinshasa()") { icu4s_zone value = { icu4s_zone_Africa_Kinshasa }; return value; }
 extern const char icu4s_zone_Africa_Lagos[];
-static inline icu4s_zone icu4s_zone_Africa_Lagos_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.africa_lagos()") { icu4s_zone value = { icu4s_zone_Africa_Lagos }; return value; }
+static inline icu4s_zone icu4s_zone_Africa_Lagos_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.africa_lagos()") { icu4s_zone value = { icu4s_zone_Africa_Lagos }; return value; }
 extern const char icu4s_zone_Africa_Libreville[];
-static inline icu4s_zone icu4s_zone_Africa_Libreville_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.africa_libreville()") { icu4s_zone value = { icu4s_zone_Africa_Libreville }; return value; }
+static inline icu4s_zone icu4s_zone_Africa_Libreville_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.africa_libreville()") { icu4s_zone value = { icu4s_zone_Africa_Libreville }; return value; }
 extern const char icu4s_zone_Africa_Lome[];
-static inline icu4s_zone icu4s_zone_Africa_Lome_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.africa_lome()") { icu4s_zone value = { icu4s_zone_Africa_Lome }; return value; }
+static inline icu4s_zone icu4s_zone_Africa_Lome_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.africa_lome()") { icu4s_zone value = { icu4s_zone_Africa_Lome }; return value; }
 extern const char icu4s_zone_Africa_Luanda[];
-static inline icu4s_zone icu4s_zone_Africa_Luanda_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.africa_luanda()") { icu4s_zone value = { icu4s_zone_Africa_Luanda }; return value; }
+static inline icu4s_zone icu4s_zone_Africa_Luanda_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.africa_luanda()") { icu4s_zone value = { icu4s_zone_Africa_Luanda }; return value; }
 extern const char icu4s_zone_Africa_Lubumbashi[];
-static inline icu4s_zone icu4s_zone_Africa_Lubumbashi_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.africa_lubumbashi()") { icu4s_zone value = { icu4s_zone_Africa_Lubumbashi }; return value; }
+static inline icu4s_zone icu4s_zone_Africa_Lubumbashi_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.africa_lubumbashi()") { icu4s_zone value = { icu4s_zone_Africa_Lubumbashi }; return value; }
 extern const char icu4s_zone_Africa_Lusaka[];
-static inline icu4s_zone icu4s_zone_Africa_Lusaka_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.africa_lusaka()") { icu4s_zone value = { icu4s_zone_Africa_Lusaka }; return value; }
+static inline icu4s_zone icu4s_zone_Africa_Lusaka_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.africa_lusaka()") { icu4s_zone value = { icu4s_zone_Africa_Lusaka }; return value; }
 extern const char icu4s_zone_Africa_Malabo[];
-static inline icu4s_zone icu4s_zone_Africa_Malabo_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.africa_malabo()") { icu4s_zone value = { icu4s_zone_Africa_Malabo }; return value; }
+static inline icu4s_zone icu4s_zone_Africa_Malabo_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.africa_malabo()") { icu4s_zone value = { icu4s_zone_Africa_Malabo }; return value; }
 extern const char icu4s_zone_Africa_Maputo[];
-static inline icu4s_zone icu4s_zone_Africa_Maputo_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.africa_maputo()") { icu4s_zone value = { icu4s_zone_Africa_Maputo }; return value; }
+static inline icu4s_zone icu4s_zone_Africa_Maputo_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.africa_maputo()") { icu4s_zone value = { icu4s_zone_Africa_Maputo }; return value; }
 extern const char icu4s_zone_Africa_Maseru[];
-static inline icu4s_zone icu4s_zone_Africa_Maseru_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.africa_maseru()") { icu4s_zone value = { icu4s_zone_Africa_Maseru }; return value; }
+static inline icu4s_zone icu4s_zone_Africa_Maseru_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.africa_maseru()") { icu4s_zone value = { icu4s_zone_Africa_Maseru }; return value; }
 extern const char icu4s_zone_Africa_Mbabane[];
-static inline icu4s_zone icu4s_zone_Africa_Mbabane_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.africa_mbabane()") { icu4s_zone value = { icu4s_zone_Africa_Mbabane }; return value; }
+static inline icu4s_zone icu4s_zone_Africa_Mbabane_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.africa_mbabane()") { icu4s_zone value = { icu4s_zone_Africa_Mbabane }; return value; }
 extern const char icu4s_zone_Africa_Mogadishu[];
-static inline icu4s_zone icu4s_zone_Africa_Mogadishu_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.africa_mogadishu()") { icu4s_zone value = { icu4s_zone_Africa_Mogadishu }; return value; }
+static inline icu4s_zone icu4s_zone_Africa_Mogadishu_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.africa_mogadishu()") { icu4s_zone value = { icu4s_zone_Africa_Mogadishu }; return value; }
 extern const char icu4s_zone_Africa_Monrovia[];
-static inline icu4s_zone icu4s_zone_Africa_Monrovia_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.africa_monrovia()") { icu4s_zone value = { icu4s_zone_Africa_Monrovia }; return value; }
+static inline icu4s_zone icu4s_zone_Africa_Monrovia_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.africa_monrovia()") { icu4s_zone value = { icu4s_zone_Africa_Monrovia }; return value; }
 extern const char icu4s_zone_Africa_Nairobi[];
-static inline icu4s_zone icu4s_zone_Africa_Nairobi_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.africa_nairobi()") { icu4s_zone value = { icu4s_zone_Africa_Nairobi }; return value; }
+static inline icu4s_zone icu4s_zone_Africa_Nairobi_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.africa_nairobi()") { icu4s_zone value = { icu4s_zone_Africa_Nairobi }; return value; }
 extern const char icu4s_zone_Africa_Ndjamena[];
-static inline icu4s_zone icu4s_zone_Africa_Ndjamena_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.africa_ndjamena()") { icu4s_zone value = { icu4s_zone_Africa_Ndjamena }; return value; }
+static inline icu4s_zone icu4s_zone_Africa_Ndjamena_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.africa_ndjamena()") { icu4s_zone value = { icu4s_zone_Africa_Ndjamena }; return value; }
 extern const char icu4s_zone_Africa_Niamey[];
-static inline icu4s_zone icu4s_zone_Africa_Niamey_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.africa_niamey()") { icu4s_zone value = { icu4s_zone_Africa_Niamey }; return value; }
+static inline icu4s_zone icu4s_zone_Africa_Niamey_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.africa_niamey()") { icu4s_zone value = { icu4s_zone_Africa_Niamey }; return value; }
 extern const char icu4s_zone_Africa_Nouakchott[];
-static inline icu4s_zone icu4s_zone_Africa_Nouakchott_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.africa_nouakchott()") { icu4s_zone value = { icu4s_zone_Africa_Nouakchott }; return value; }
+static inline icu4s_zone icu4s_zone_Africa_Nouakchott_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.africa_nouakchott()") { icu4s_zone value = { icu4s_zone_Africa_Nouakchott }; return value; }
 extern const char icu4s_zone_Africa_Ouagadougou[];
-static inline icu4s_zone icu4s_zone_Africa_Ouagadougou_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.africa_ouagadougou()") { icu4s_zone value = { icu4s_zone_Africa_Ouagadougou }; return value; }
+static inline icu4s_zone icu4s_zone_Africa_Ouagadougou_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.africa_ouagadougou()") { icu4s_zone value = { icu4s_zone_Africa_Ouagadougou }; return value; }
 extern const char icu4s_zone_Africa_Porto_Novo[];
-static inline icu4s_zone icu4s_zone_Africa_Porto_Novo_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.africa_porto_novo()") { icu4s_zone value = { icu4s_zone_Africa_Porto_Novo }; return value; }
+static inline icu4s_zone icu4s_zone_Africa_Porto_Novo_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.africa_porto_novo()") { icu4s_zone value = { icu4s_zone_Africa_Porto_Novo }; return value; }
 extern const char icu4s_zone_Africa_Sao_Tome[];
-static inline icu4s_zone icu4s_zone_Africa_Sao_Tome_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.africa_sao_tome()") { icu4s_zone value = { icu4s_zone_Africa_Sao_Tome }; return value; }
+static inline icu4s_zone icu4s_zone_Africa_Sao_Tome_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.africa_sao_tome()") { icu4s_zone value = { icu4s_zone_Africa_Sao_Tome }; return value; }
 extern const char icu4s_zone_Africa_Timbuktu[];
-static inline icu4s_zone icu4s_zone_Africa_Timbuktu_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.africa_timbuktu()") { icu4s_zone value = { icu4s_zone_Africa_Timbuktu }; return value; }
+static inline icu4s_zone icu4s_zone_Africa_Timbuktu_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.africa_timbuktu()") { icu4s_zone value = { icu4s_zone_Africa_Timbuktu }; return value; }
 extern const char icu4s_zone_Africa_Tripoli[];
-static inline icu4s_zone icu4s_zone_Africa_Tripoli_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.africa_tripoli()") { icu4s_zone value = { icu4s_zone_Africa_Tripoli }; return value; }
+static inline icu4s_zone icu4s_zone_Africa_Tripoli_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.africa_tripoli()") { icu4s_zone value = { icu4s_zone_Africa_Tripoli }; return value; }
 extern const char icu4s_zone_Africa_Tunis[];
-static inline icu4s_zone icu4s_zone_Africa_Tunis_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.africa_tunis()") { icu4s_zone value = { icu4s_zone_Africa_Tunis }; return value; }
+static inline icu4s_zone icu4s_zone_Africa_Tunis_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.africa_tunis()") { icu4s_zone value = { icu4s_zone_Africa_Tunis }; return value; }
 extern const char icu4s_zone_Africa_Windhoek[];
-static inline icu4s_zone icu4s_zone_Africa_Windhoek_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.africa_windhoek()") { icu4s_zone value = { icu4s_zone_Africa_Windhoek }; return value; }
+static inline icu4s_zone icu4s_zone_Africa_Windhoek_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.africa_windhoek()") { icu4s_zone value = { icu4s_zone_Africa_Windhoek }; return value; }
 extern const char icu4s_zone_America_Adak[];
-static inline icu4s_zone icu4s_zone_America_Adak_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_adak()") { icu4s_zone value = { icu4s_zone_America_Adak }; return value; }
+static inline icu4s_zone icu4s_zone_America_Adak_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_adak()") { icu4s_zone value = { icu4s_zone_America_Adak }; return value; }
 extern const char icu4s_zone_America_Anchorage[];
-static inline icu4s_zone icu4s_zone_America_Anchorage_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_anchorage()") { icu4s_zone value = { icu4s_zone_America_Anchorage }; return value; }
+static inline icu4s_zone icu4s_zone_America_Anchorage_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_anchorage()") { icu4s_zone value = { icu4s_zone_America_Anchorage }; return value; }
 extern const char icu4s_zone_America_Anguilla[];
-static inline icu4s_zone icu4s_zone_America_Anguilla_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_anguilla()") { icu4s_zone value = { icu4s_zone_America_Anguilla }; return value; }
+static inline icu4s_zone icu4s_zone_America_Anguilla_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_anguilla()") { icu4s_zone value = { icu4s_zone_America_Anguilla }; return value; }
 extern const char icu4s_zone_America_Antigua[];
-static inline icu4s_zone icu4s_zone_America_Antigua_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_antigua()") { icu4s_zone value = { icu4s_zone_America_Antigua }; return value; }
+static inline icu4s_zone icu4s_zone_America_Antigua_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_antigua()") { icu4s_zone value = { icu4s_zone_America_Antigua }; return value; }
 extern const char icu4s_zone_America_Araguaina[];
-static inline icu4s_zone icu4s_zone_America_Araguaina_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_araguaina()") { icu4s_zone value = { icu4s_zone_America_Araguaina }; return value; }
+static inline icu4s_zone icu4s_zone_America_Araguaina_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_araguaina()") { icu4s_zone value = { icu4s_zone_America_Araguaina }; return value; }
 extern const char icu4s_zone_America_Argentina_Buenos_Aires[];
-static inline icu4s_zone icu4s_zone_America_Argentina_Buenos_Aires_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_argentina_buenos_aires()") { icu4s_zone value = { icu4s_zone_America_Argentina_Buenos_Aires }; return value; }
+static inline icu4s_zone icu4s_zone_America_Argentina_Buenos_Aires_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_argentina_buenos_aires()") { icu4s_zone value = { icu4s_zone_America_Argentina_Buenos_Aires }; return value; }
 extern const char icu4s_zone_America_Argentina_Catamarca[];
-static inline icu4s_zone icu4s_zone_America_Argentina_Catamarca_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_argentina_catamarca()") { icu4s_zone value = { icu4s_zone_America_Argentina_Catamarca }; return value; }
+static inline icu4s_zone icu4s_zone_America_Argentina_Catamarca_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_argentina_catamarca()") { icu4s_zone value = { icu4s_zone_America_Argentina_Catamarca }; return value; }
 extern const char icu4s_zone_America_Argentina_ComodRivadavia[];
-static inline icu4s_zone icu4s_zone_America_Argentina_ComodRivadavia_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_argentina_comodrivadavia()") { icu4s_zone value = { icu4s_zone_America_Argentina_ComodRivadavia }; return value; }
+static inline icu4s_zone icu4s_zone_America_Argentina_ComodRivadavia_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_argentina_comodrivadavia()") { icu4s_zone value = { icu4s_zone_America_Argentina_ComodRivadavia }; return value; }
 extern const char icu4s_zone_America_Argentina_Cordoba[];
-static inline icu4s_zone icu4s_zone_America_Argentina_Cordoba_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_argentina_cordoba()") { icu4s_zone value = { icu4s_zone_America_Argentina_Cordoba }; return value; }
+static inline icu4s_zone icu4s_zone_America_Argentina_Cordoba_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_argentina_cordoba()") { icu4s_zone value = { icu4s_zone_America_Argentina_Cordoba }; return value; }
 extern const char icu4s_zone_America_Argentina_Jujuy[];
-static inline icu4s_zone icu4s_zone_America_Argentina_Jujuy_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_argentina_jujuy()") { icu4s_zone value = { icu4s_zone_America_Argentina_Jujuy }; return value; }
+static inline icu4s_zone icu4s_zone_America_Argentina_Jujuy_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_argentina_jujuy()") { icu4s_zone value = { icu4s_zone_America_Argentina_Jujuy }; return value; }
 extern const char icu4s_zone_America_Argentina_La_Rioja[];
-static inline icu4s_zone icu4s_zone_America_Argentina_La_Rioja_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_argentina_la_rioja()") { icu4s_zone value = { icu4s_zone_America_Argentina_La_Rioja }; return value; }
+static inline icu4s_zone icu4s_zone_America_Argentina_La_Rioja_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_argentina_la_rioja()") { icu4s_zone value = { icu4s_zone_America_Argentina_La_Rioja }; return value; }
 extern const char icu4s_zone_America_Argentina_Mendoza[];
-static inline icu4s_zone icu4s_zone_America_Argentina_Mendoza_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_argentina_mendoza()") { icu4s_zone value = { icu4s_zone_America_Argentina_Mendoza }; return value; }
+static inline icu4s_zone icu4s_zone_America_Argentina_Mendoza_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_argentina_mendoza()") { icu4s_zone value = { icu4s_zone_America_Argentina_Mendoza }; return value; }
 extern const char icu4s_zone_America_Argentina_Rio_Gallegos[];
-static inline icu4s_zone icu4s_zone_America_Argentina_Rio_Gallegos_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_argentina_rio_gallegos()") { icu4s_zone value = { icu4s_zone_America_Argentina_Rio_Gallegos }; return value; }
+static inline icu4s_zone icu4s_zone_America_Argentina_Rio_Gallegos_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_argentina_rio_gallegos()") { icu4s_zone value = { icu4s_zone_America_Argentina_Rio_Gallegos }; return value; }
 extern const char icu4s_zone_America_Argentina_Salta[];
-static inline icu4s_zone icu4s_zone_America_Argentina_Salta_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_argentina_salta()") { icu4s_zone value = { icu4s_zone_America_Argentina_Salta }; return value; }
+static inline icu4s_zone icu4s_zone_America_Argentina_Salta_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_argentina_salta()") { icu4s_zone value = { icu4s_zone_America_Argentina_Salta }; return value; }
 extern const char icu4s_zone_America_Argentina_San_Juan[];
-static inline icu4s_zone icu4s_zone_America_Argentina_San_Juan_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_argentina_san_juan()") { icu4s_zone value = { icu4s_zone_America_Argentina_San_Juan }; return value; }
+static inline icu4s_zone icu4s_zone_America_Argentina_San_Juan_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_argentina_san_juan()") { icu4s_zone value = { icu4s_zone_America_Argentina_San_Juan }; return value; }
 extern const char icu4s_zone_America_Argentina_San_Luis[];
-static inline icu4s_zone icu4s_zone_America_Argentina_San_Luis_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_argentina_san_luis()") { icu4s_zone value = { icu4s_zone_America_Argentina_San_Luis }; return value; }
+static inline icu4s_zone icu4s_zone_America_Argentina_San_Luis_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_argentina_san_luis()") { icu4s_zone value = { icu4s_zone_America_Argentina_San_Luis }; return value; }
 extern const char icu4s_zone_America_Argentina_Tucuman[];
-static inline icu4s_zone icu4s_zone_America_Argentina_Tucuman_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_argentina_tucuman()") { icu4s_zone value = { icu4s_zone_America_Argentina_Tucuman }; return value; }
+static inline icu4s_zone icu4s_zone_America_Argentina_Tucuman_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_argentina_tucuman()") { icu4s_zone value = { icu4s_zone_America_Argentina_Tucuman }; return value; }
 extern const char icu4s_zone_America_Argentina_Ushuaia[];
-static inline icu4s_zone icu4s_zone_America_Argentina_Ushuaia_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_argentina_ushuaia()") { icu4s_zone value = { icu4s_zone_America_Argentina_Ushuaia }; return value; }
+static inline icu4s_zone icu4s_zone_America_Argentina_Ushuaia_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_argentina_ushuaia()") { icu4s_zone value = { icu4s_zone_America_Argentina_Ushuaia }; return value; }
 extern const char icu4s_zone_America_Aruba[];
-static inline icu4s_zone icu4s_zone_America_Aruba_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_aruba()") { icu4s_zone value = { icu4s_zone_America_Aruba }; return value; }
+static inline icu4s_zone icu4s_zone_America_Aruba_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_aruba()") { icu4s_zone value = { icu4s_zone_America_Aruba }; return value; }
 extern const char icu4s_zone_America_Asuncion[];
-static inline icu4s_zone icu4s_zone_America_Asuncion_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_asuncion()") { icu4s_zone value = { icu4s_zone_America_Asuncion }; return value; }
+static inline icu4s_zone icu4s_zone_America_Asuncion_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_asuncion()") { icu4s_zone value = { icu4s_zone_America_Asuncion }; return value; }
 extern const char icu4s_zone_America_Atikokan[];
-static inline icu4s_zone icu4s_zone_America_Atikokan_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_atikokan()") { icu4s_zone value = { icu4s_zone_America_Atikokan }; return value; }
+static inline icu4s_zone icu4s_zone_America_Atikokan_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_atikokan()") { icu4s_zone value = { icu4s_zone_America_Atikokan }; return value; }
 extern const char icu4s_zone_America_Atka[];
-static inline icu4s_zone icu4s_zone_America_Atka_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_atka()") { icu4s_zone value = { icu4s_zone_America_Atka }; return value; }
+static inline icu4s_zone icu4s_zone_America_Atka_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_atka()") { icu4s_zone value = { icu4s_zone_America_Atka }; return value; }
 extern const char icu4s_zone_America_Bahia[];
-static inline icu4s_zone icu4s_zone_America_Bahia_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_bahia()") { icu4s_zone value = { icu4s_zone_America_Bahia }; return value; }
+static inline icu4s_zone icu4s_zone_America_Bahia_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_bahia()") { icu4s_zone value = { icu4s_zone_America_Bahia }; return value; }
 extern const char icu4s_zone_America_Bahia_Banderas[];
-static inline icu4s_zone icu4s_zone_America_Bahia_Banderas_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_bahia_banderas()") { icu4s_zone value = { icu4s_zone_America_Bahia_Banderas }; return value; }
+static inline icu4s_zone icu4s_zone_America_Bahia_Banderas_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_bahia_banderas()") { icu4s_zone value = { icu4s_zone_America_Bahia_Banderas }; return value; }
 extern const char icu4s_zone_America_Barbados[];
-static inline icu4s_zone icu4s_zone_America_Barbados_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_barbados()") { icu4s_zone value = { icu4s_zone_America_Barbados }; return value; }
+static inline icu4s_zone icu4s_zone_America_Barbados_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_barbados()") { icu4s_zone value = { icu4s_zone_America_Barbados }; return value; }
 extern const char icu4s_zone_America_Belem[];
-static inline icu4s_zone icu4s_zone_America_Belem_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_belem()") { icu4s_zone value = { icu4s_zone_America_Belem }; return value; }
+static inline icu4s_zone icu4s_zone_America_Belem_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_belem()") { icu4s_zone value = { icu4s_zone_America_Belem }; return value; }
 extern const char icu4s_zone_America_Belize[];
-static inline icu4s_zone icu4s_zone_America_Belize_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_belize()") { icu4s_zone value = { icu4s_zone_America_Belize }; return value; }
+static inline icu4s_zone icu4s_zone_America_Belize_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_belize()") { icu4s_zone value = { icu4s_zone_America_Belize }; return value; }
 extern const char icu4s_zone_America_Blanc_Sablon[];
-static inline icu4s_zone icu4s_zone_America_Blanc_Sablon_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_blanc_sablon()") { icu4s_zone value = { icu4s_zone_America_Blanc_Sablon }; return value; }
+static inline icu4s_zone icu4s_zone_America_Blanc_Sablon_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_blanc_sablon()") { icu4s_zone value = { icu4s_zone_America_Blanc_Sablon }; return value; }
 extern const char icu4s_zone_America_Boa_Vista[];
-static inline icu4s_zone icu4s_zone_America_Boa_Vista_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_boa_vista()") { icu4s_zone value = { icu4s_zone_America_Boa_Vista }; return value; }
+static inline icu4s_zone icu4s_zone_America_Boa_Vista_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_boa_vista()") { icu4s_zone value = { icu4s_zone_America_Boa_Vista }; return value; }
 extern const char icu4s_zone_America_Bogota[];
-static inline icu4s_zone icu4s_zone_America_Bogota_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_bogota()") { icu4s_zone value = { icu4s_zone_America_Bogota }; return value; }
+static inline icu4s_zone icu4s_zone_America_Bogota_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_bogota()") { icu4s_zone value = { icu4s_zone_America_Bogota }; return value; }
 extern const char icu4s_zone_America_Boise[];
-static inline icu4s_zone icu4s_zone_America_Boise_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_boise()") { icu4s_zone value = { icu4s_zone_America_Boise }; return value; }
+static inline icu4s_zone icu4s_zone_America_Boise_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_boise()") { icu4s_zone value = { icu4s_zone_America_Boise }; return value; }
 extern const char icu4s_zone_America_Buenos_Aires[];
-static inline icu4s_zone icu4s_zone_America_Buenos_Aires_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_buenos_aires()") { icu4s_zone value = { icu4s_zone_America_Buenos_Aires }; return value; }
+static inline icu4s_zone icu4s_zone_America_Buenos_Aires_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_buenos_aires()") { icu4s_zone value = { icu4s_zone_America_Buenos_Aires }; return value; }
 extern const char icu4s_zone_America_Cambridge_Bay[];
-static inline icu4s_zone icu4s_zone_America_Cambridge_Bay_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_cambridge_bay()") { icu4s_zone value = { icu4s_zone_America_Cambridge_Bay }; return value; }
+static inline icu4s_zone icu4s_zone_America_Cambridge_Bay_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_cambridge_bay()") { icu4s_zone value = { icu4s_zone_America_Cambridge_Bay }; return value; }
 extern const char icu4s_zone_America_Campo_Grande[];
-static inline icu4s_zone icu4s_zone_America_Campo_Grande_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_campo_grande()") { icu4s_zone value = { icu4s_zone_America_Campo_Grande }; return value; }
+static inline icu4s_zone icu4s_zone_America_Campo_Grande_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_campo_grande()") { icu4s_zone value = { icu4s_zone_America_Campo_Grande }; return value; }
 extern const char icu4s_zone_America_Cancun[];
-static inline icu4s_zone icu4s_zone_America_Cancun_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_cancun()") { icu4s_zone value = { icu4s_zone_America_Cancun }; return value; }
+static inline icu4s_zone icu4s_zone_America_Cancun_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_cancun()") { icu4s_zone value = { icu4s_zone_America_Cancun }; return value; }
 extern const char icu4s_zone_America_Caracas[];
-static inline icu4s_zone icu4s_zone_America_Caracas_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_caracas()") { icu4s_zone value = { icu4s_zone_America_Caracas }; return value; }
+static inline icu4s_zone icu4s_zone_America_Caracas_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_caracas()") { icu4s_zone value = { icu4s_zone_America_Caracas }; return value; }
 extern const char icu4s_zone_America_Catamarca[];
-static inline icu4s_zone icu4s_zone_America_Catamarca_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_catamarca()") { icu4s_zone value = { icu4s_zone_America_Catamarca }; return value; }
+static inline icu4s_zone icu4s_zone_America_Catamarca_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_catamarca()") { icu4s_zone value = { icu4s_zone_America_Catamarca }; return value; }
 extern const char icu4s_zone_America_Cayenne[];
-static inline icu4s_zone icu4s_zone_America_Cayenne_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_cayenne()") { icu4s_zone value = { icu4s_zone_America_Cayenne }; return value; }
+static inline icu4s_zone icu4s_zone_America_Cayenne_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_cayenne()") { icu4s_zone value = { icu4s_zone_America_Cayenne }; return value; }
 extern const char icu4s_zone_America_Cayman[];
-static inline icu4s_zone icu4s_zone_America_Cayman_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_cayman()") { icu4s_zone value = { icu4s_zone_America_Cayman }; return value; }
+static inline icu4s_zone icu4s_zone_America_Cayman_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_cayman()") { icu4s_zone value = { icu4s_zone_America_Cayman }; return value; }
 extern const char icu4s_zone_America_Chicago[];
-static inline icu4s_zone icu4s_zone_America_Chicago_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_chicago()") { icu4s_zone value = { icu4s_zone_America_Chicago }; return value; }
+static inline icu4s_zone icu4s_zone_America_Chicago_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_chicago()") { icu4s_zone value = { icu4s_zone_America_Chicago }; return value; }
 extern const char icu4s_zone_America_Chihuahua[];
-static inline icu4s_zone icu4s_zone_America_Chihuahua_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_chihuahua()") { icu4s_zone value = { icu4s_zone_America_Chihuahua }; return value; }
+static inline icu4s_zone icu4s_zone_America_Chihuahua_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_chihuahua()") { icu4s_zone value = { icu4s_zone_America_Chihuahua }; return value; }
 extern const char icu4s_zone_America_Ciudad_Juarez[];
-static inline icu4s_zone icu4s_zone_America_Ciudad_Juarez_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_ciudad_juarez()") { icu4s_zone value = { icu4s_zone_America_Ciudad_Juarez }; return value; }
+static inline icu4s_zone icu4s_zone_America_Ciudad_Juarez_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_ciudad_juarez()") { icu4s_zone value = { icu4s_zone_America_Ciudad_Juarez }; return value; }
 extern const char icu4s_zone_America_Coral_Harbour[];
-static inline icu4s_zone icu4s_zone_America_Coral_Harbour_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_coral_harbour()") { icu4s_zone value = { icu4s_zone_America_Coral_Harbour }; return value; }
+static inline icu4s_zone icu4s_zone_America_Coral_Harbour_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_coral_harbour()") { icu4s_zone value = { icu4s_zone_America_Coral_Harbour }; return value; }
 extern const char icu4s_zone_America_Cordoba[];
-static inline icu4s_zone icu4s_zone_America_Cordoba_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_cordoba()") { icu4s_zone value = { icu4s_zone_America_Cordoba }; return value; }
+static inline icu4s_zone icu4s_zone_America_Cordoba_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_cordoba()") { icu4s_zone value = { icu4s_zone_America_Cordoba }; return value; }
 extern const char icu4s_zone_America_Costa_Rica[];
-static inline icu4s_zone icu4s_zone_America_Costa_Rica_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_costa_rica()") { icu4s_zone value = { icu4s_zone_America_Costa_Rica }; return value; }
+static inline icu4s_zone icu4s_zone_America_Costa_Rica_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_costa_rica()") { icu4s_zone value = { icu4s_zone_America_Costa_Rica }; return value; }
 extern const char icu4s_zone_America_Coyhaique[];
-static inline icu4s_zone icu4s_zone_America_Coyhaique_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_coyhaique()") { icu4s_zone value = { icu4s_zone_America_Coyhaique }; return value; }
+static inline icu4s_zone icu4s_zone_America_Coyhaique_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_coyhaique()") { icu4s_zone value = { icu4s_zone_America_Coyhaique }; return value; }
 extern const char icu4s_zone_America_Creston[];
-static inline icu4s_zone icu4s_zone_America_Creston_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_creston()") { icu4s_zone value = { icu4s_zone_America_Creston }; return value; }
+static inline icu4s_zone icu4s_zone_America_Creston_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_creston()") { icu4s_zone value = { icu4s_zone_America_Creston }; return value; }
 extern const char icu4s_zone_America_Cuiaba[];
-static inline icu4s_zone icu4s_zone_America_Cuiaba_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_cuiaba()") { icu4s_zone value = { icu4s_zone_America_Cuiaba }; return value; }
+static inline icu4s_zone icu4s_zone_America_Cuiaba_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_cuiaba()") { icu4s_zone value = { icu4s_zone_America_Cuiaba }; return value; }
 extern const char icu4s_zone_America_Curacao[];
-static inline icu4s_zone icu4s_zone_America_Curacao_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_curacao()") { icu4s_zone value = { icu4s_zone_America_Curacao }; return value; }
+static inline icu4s_zone icu4s_zone_America_Curacao_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_curacao()") { icu4s_zone value = { icu4s_zone_America_Curacao }; return value; }
 extern const char icu4s_zone_America_Danmarkshavn[];
-static inline icu4s_zone icu4s_zone_America_Danmarkshavn_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_danmarkshavn()") { icu4s_zone value = { icu4s_zone_America_Danmarkshavn }; return value; }
+static inline icu4s_zone icu4s_zone_America_Danmarkshavn_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_danmarkshavn()") { icu4s_zone value = { icu4s_zone_America_Danmarkshavn }; return value; }
 extern const char icu4s_zone_America_Dawson[];
-static inline icu4s_zone icu4s_zone_America_Dawson_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_dawson()") { icu4s_zone value = { icu4s_zone_America_Dawson }; return value; }
+static inline icu4s_zone icu4s_zone_America_Dawson_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_dawson()") { icu4s_zone value = { icu4s_zone_America_Dawson }; return value; }
 extern const char icu4s_zone_America_Dawson_Creek[];
-static inline icu4s_zone icu4s_zone_America_Dawson_Creek_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_dawson_creek()") { icu4s_zone value = { icu4s_zone_America_Dawson_Creek }; return value; }
+static inline icu4s_zone icu4s_zone_America_Dawson_Creek_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_dawson_creek()") { icu4s_zone value = { icu4s_zone_America_Dawson_Creek }; return value; }
 extern const char icu4s_zone_America_Denver[];
-static inline icu4s_zone icu4s_zone_America_Denver_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_denver()") { icu4s_zone value = { icu4s_zone_America_Denver }; return value; }
+static inline icu4s_zone icu4s_zone_America_Denver_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_denver()") { icu4s_zone value = { icu4s_zone_America_Denver }; return value; }
 extern const char icu4s_zone_America_Detroit[];
-static inline icu4s_zone icu4s_zone_America_Detroit_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_detroit()") { icu4s_zone value = { icu4s_zone_America_Detroit }; return value; }
+static inline icu4s_zone icu4s_zone_America_Detroit_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_detroit()") { icu4s_zone value = { icu4s_zone_America_Detroit }; return value; }
 extern const char icu4s_zone_America_Dominica[];
-static inline icu4s_zone icu4s_zone_America_Dominica_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_dominica()") { icu4s_zone value = { icu4s_zone_America_Dominica }; return value; }
+static inline icu4s_zone icu4s_zone_America_Dominica_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_dominica()") { icu4s_zone value = { icu4s_zone_America_Dominica }; return value; }
 extern const char icu4s_zone_America_Edmonton[];
-static inline icu4s_zone icu4s_zone_America_Edmonton_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_edmonton()") { icu4s_zone value = { icu4s_zone_America_Edmonton }; return value; }
+static inline icu4s_zone icu4s_zone_America_Edmonton_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_edmonton()") { icu4s_zone value = { icu4s_zone_America_Edmonton }; return value; }
 extern const char icu4s_zone_America_Eirunepe[];
-static inline icu4s_zone icu4s_zone_America_Eirunepe_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_eirunepe()") { icu4s_zone value = { icu4s_zone_America_Eirunepe }; return value; }
+static inline icu4s_zone icu4s_zone_America_Eirunepe_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_eirunepe()") { icu4s_zone value = { icu4s_zone_America_Eirunepe }; return value; }
 extern const char icu4s_zone_America_El_Salvador[];
-static inline icu4s_zone icu4s_zone_America_El_Salvador_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_el_salvador()") { icu4s_zone value = { icu4s_zone_America_El_Salvador }; return value; }
+static inline icu4s_zone icu4s_zone_America_El_Salvador_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_el_salvador()") { icu4s_zone value = { icu4s_zone_America_El_Salvador }; return value; }
 extern const char icu4s_zone_America_Ensenada[];
-static inline icu4s_zone icu4s_zone_America_Ensenada_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_ensenada()") { icu4s_zone value = { icu4s_zone_America_Ensenada }; return value; }
+static inline icu4s_zone icu4s_zone_America_Ensenada_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_ensenada()") { icu4s_zone value = { icu4s_zone_America_Ensenada }; return value; }
 extern const char icu4s_zone_America_Fort_Nelson[];
-static inline icu4s_zone icu4s_zone_America_Fort_Nelson_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_fort_nelson()") { icu4s_zone value = { icu4s_zone_America_Fort_Nelson }; return value; }
+static inline icu4s_zone icu4s_zone_America_Fort_Nelson_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_fort_nelson()") { icu4s_zone value = { icu4s_zone_America_Fort_Nelson }; return value; }
 extern const char icu4s_zone_America_Fort_Wayne[];
-static inline icu4s_zone icu4s_zone_America_Fort_Wayne_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_fort_wayne()") { icu4s_zone value = { icu4s_zone_America_Fort_Wayne }; return value; }
+static inline icu4s_zone icu4s_zone_America_Fort_Wayne_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_fort_wayne()") { icu4s_zone value = { icu4s_zone_America_Fort_Wayne }; return value; }
 extern const char icu4s_zone_America_Fortaleza[];
-static inline icu4s_zone icu4s_zone_America_Fortaleza_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_fortaleza()") { icu4s_zone value = { icu4s_zone_America_Fortaleza }; return value; }
+static inline icu4s_zone icu4s_zone_America_Fortaleza_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_fortaleza()") { icu4s_zone value = { icu4s_zone_America_Fortaleza }; return value; }
 extern const char icu4s_zone_America_Glace_Bay[];
-static inline icu4s_zone icu4s_zone_America_Glace_Bay_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_glace_bay()") { icu4s_zone value = { icu4s_zone_America_Glace_Bay }; return value; }
+static inline icu4s_zone icu4s_zone_America_Glace_Bay_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_glace_bay()") { icu4s_zone value = { icu4s_zone_America_Glace_Bay }; return value; }
 extern const char icu4s_zone_America_Godthab[];
-static inline icu4s_zone icu4s_zone_America_Godthab_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_godthab()") { icu4s_zone value = { icu4s_zone_America_Godthab }; return value; }
+static inline icu4s_zone icu4s_zone_America_Godthab_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_godthab()") { icu4s_zone value = { icu4s_zone_America_Godthab }; return value; }
 extern const char icu4s_zone_America_Goose_Bay[];
-static inline icu4s_zone icu4s_zone_America_Goose_Bay_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_goose_bay()") { icu4s_zone value = { icu4s_zone_America_Goose_Bay }; return value; }
+static inline icu4s_zone icu4s_zone_America_Goose_Bay_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_goose_bay()") { icu4s_zone value = { icu4s_zone_America_Goose_Bay }; return value; }
 extern const char icu4s_zone_America_Grand_Turk[];
-static inline icu4s_zone icu4s_zone_America_Grand_Turk_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_grand_turk()") { icu4s_zone value = { icu4s_zone_America_Grand_Turk }; return value; }
+static inline icu4s_zone icu4s_zone_America_Grand_Turk_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_grand_turk()") { icu4s_zone value = { icu4s_zone_America_Grand_Turk }; return value; }
 extern const char icu4s_zone_America_Grenada[];
-static inline icu4s_zone icu4s_zone_America_Grenada_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_grenada()") { icu4s_zone value = { icu4s_zone_America_Grenada }; return value; }
+static inline icu4s_zone icu4s_zone_America_Grenada_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_grenada()") { icu4s_zone value = { icu4s_zone_America_Grenada }; return value; }
 extern const char icu4s_zone_America_Guadeloupe[];
-static inline icu4s_zone icu4s_zone_America_Guadeloupe_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_guadeloupe()") { icu4s_zone value = { icu4s_zone_America_Guadeloupe }; return value; }
+static inline icu4s_zone icu4s_zone_America_Guadeloupe_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_guadeloupe()") { icu4s_zone value = { icu4s_zone_America_Guadeloupe }; return value; }
 extern const char icu4s_zone_America_Guatemala[];
-static inline icu4s_zone icu4s_zone_America_Guatemala_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_guatemala()") { icu4s_zone value = { icu4s_zone_America_Guatemala }; return value; }
+static inline icu4s_zone icu4s_zone_America_Guatemala_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_guatemala()") { icu4s_zone value = { icu4s_zone_America_Guatemala }; return value; }
 extern const char icu4s_zone_America_Guayaquil[];
-static inline icu4s_zone icu4s_zone_America_Guayaquil_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_guayaquil()") { icu4s_zone value = { icu4s_zone_America_Guayaquil }; return value; }
+static inline icu4s_zone icu4s_zone_America_Guayaquil_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_guayaquil()") { icu4s_zone value = { icu4s_zone_America_Guayaquil }; return value; }
 extern const char icu4s_zone_America_Guyana[];
-static inline icu4s_zone icu4s_zone_America_Guyana_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_guyana()") { icu4s_zone value = { icu4s_zone_America_Guyana }; return value; }
+static inline icu4s_zone icu4s_zone_America_Guyana_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_guyana()") { icu4s_zone value = { icu4s_zone_America_Guyana }; return value; }
 extern const char icu4s_zone_America_Halifax[];
-static inline icu4s_zone icu4s_zone_America_Halifax_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_halifax()") { icu4s_zone value = { icu4s_zone_America_Halifax }; return value; }
+static inline icu4s_zone icu4s_zone_America_Halifax_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_halifax()") { icu4s_zone value = { icu4s_zone_America_Halifax }; return value; }
 extern const char icu4s_zone_America_Havana[];
-static inline icu4s_zone icu4s_zone_America_Havana_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_havana()") { icu4s_zone value = { icu4s_zone_America_Havana }; return value; }
+static inline icu4s_zone icu4s_zone_America_Havana_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_havana()") { icu4s_zone value = { icu4s_zone_America_Havana }; return value; }
 extern const char icu4s_zone_America_Hermosillo[];
-static inline icu4s_zone icu4s_zone_America_Hermosillo_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_hermosillo()") { icu4s_zone value = { icu4s_zone_America_Hermosillo }; return value; }
+static inline icu4s_zone icu4s_zone_America_Hermosillo_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_hermosillo()") { icu4s_zone value = { icu4s_zone_America_Hermosillo }; return value; }
 extern const char icu4s_zone_America_Indiana_Indianapolis[];
-static inline icu4s_zone icu4s_zone_America_Indiana_Indianapolis_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_indiana_indianapolis()") { icu4s_zone value = { icu4s_zone_America_Indiana_Indianapolis }; return value; }
+static inline icu4s_zone icu4s_zone_America_Indiana_Indianapolis_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_indiana_indianapolis()") { icu4s_zone value = { icu4s_zone_America_Indiana_Indianapolis }; return value; }
 extern const char icu4s_zone_America_Indiana_Knox[];
-static inline icu4s_zone icu4s_zone_America_Indiana_Knox_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_indiana_knox()") { icu4s_zone value = { icu4s_zone_America_Indiana_Knox }; return value; }
+static inline icu4s_zone icu4s_zone_America_Indiana_Knox_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_indiana_knox()") { icu4s_zone value = { icu4s_zone_America_Indiana_Knox }; return value; }
 extern const char icu4s_zone_America_Indiana_Marengo[];
-static inline icu4s_zone icu4s_zone_America_Indiana_Marengo_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_indiana_marengo()") { icu4s_zone value = { icu4s_zone_America_Indiana_Marengo }; return value; }
+static inline icu4s_zone icu4s_zone_America_Indiana_Marengo_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_indiana_marengo()") { icu4s_zone value = { icu4s_zone_America_Indiana_Marengo }; return value; }
 extern const char icu4s_zone_America_Indiana_Petersburg[];
-static inline icu4s_zone icu4s_zone_America_Indiana_Petersburg_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_indiana_petersburg()") { icu4s_zone value = { icu4s_zone_America_Indiana_Petersburg }; return value; }
+static inline icu4s_zone icu4s_zone_America_Indiana_Petersburg_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_indiana_petersburg()") { icu4s_zone value = { icu4s_zone_America_Indiana_Petersburg }; return value; }
 extern const char icu4s_zone_America_Indiana_Tell_City[];
-static inline icu4s_zone icu4s_zone_America_Indiana_Tell_City_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_indiana_tell_city()") { icu4s_zone value = { icu4s_zone_America_Indiana_Tell_City }; return value; }
+static inline icu4s_zone icu4s_zone_America_Indiana_Tell_City_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_indiana_tell_city()") { icu4s_zone value = { icu4s_zone_America_Indiana_Tell_City }; return value; }
 extern const char icu4s_zone_America_Indiana_Vevay[];
-static inline icu4s_zone icu4s_zone_America_Indiana_Vevay_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_indiana_vevay()") { icu4s_zone value = { icu4s_zone_America_Indiana_Vevay }; return value; }
+static inline icu4s_zone icu4s_zone_America_Indiana_Vevay_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_indiana_vevay()") { icu4s_zone value = { icu4s_zone_America_Indiana_Vevay }; return value; }
 extern const char icu4s_zone_America_Indiana_Vincennes[];
-static inline icu4s_zone icu4s_zone_America_Indiana_Vincennes_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_indiana_vincennes()") { icu4s_zone value = { icu4s_zone_America_Indiana_Vincennes }; return value; }
+static inline icu4s_zone icu4s_zone_America_Indiana_Vincennes_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_indiana_vincennes()") { icu4s_zone value = { icu4s_zone_America_Indiana_Vincennes }; return value; }
 extern const char icu4s_zone_America_Indiana_Winamac[];
-static inline icu4s_zone icu4s_zone_America_Indiana_Winamac_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_indiana_winamac()") { icu4s_zone value = { icu4s_zone_America_Indiana_Winamac }; return value; }
+static inline icu4s_zone icu4s_zone_America_Indiana_Winamac_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_indiana_winamac()") { icu4s_zone value = { icu4s_zone_America_Indiana_Winamac }; return value; }
 extern const char icu4s_zone_America_Indianapolis[];
-static inline icu4s_zone icu4s_zone_America_Indianapolis_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_indianapolis()") { icu4s_zone value = { icu4s_zone_America_Indianapolis }; return value; }
+static inline icu4s_zone icu4s_zone_America_Indianapolis_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_indianapolis()") { icu4s_zone value = { icu4s_zone_America_Indianapolis }; return value; }
 extern const char icu4s_zone_America_Inuvik[];
-static inline icu4s_zone icu4s_zone_America_Inuvik_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_inuvik()") { icu4s_zone value = { icu4s_zone_America_Inuvik }; return value; }
+static inline icu4s_zone icu4s_zone_America_Inuvik_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_inuvik()") { icu4s_zone value = { icu4s_zone_America_Inuvik }; return value; }
 extern const char icu4s_zone_America_Iqaluit[];
-static inline icu4s_zone icu4s_zone_America_Iqaluit_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_iqaluit()") { icu4s_zone value = { icu4s_zone_America_Iqaluit }; return value; }
+static inline icu4s_zone icu4s_zone_America_Iqaluit_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_iqaluit()") { icu4s_zone value = { icu4s_zone_America_Iqaluit }; return value; }
 extern const char icu4s_zone_America_Jamaica[];
-static inline icu4s_zone icu4s_zone_America_Jamaica_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_jamaica()") { icu4s_zone value = { icu4s_zone_America_Jamaica }; return value; }
+static inline icu4s_zone icu4s_zone_America_Jamaica_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_jamaica()") { icu4s_zone value = { icu4s_zone_America_Jamaica }; return value; }
 extern const char icu4s_zone_America_Jujuy[];
-static inline icu4s_zone icu4s_zone_America_Jujuy_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_jujuy()") { icu4s_zone value = { icu4s_zone_America_Jujuy }; return value; }
+static inline icu4s_zone icu4s_zone_America_Jujuy_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_jujuy()") { icu4s_zone value = { icu4s_zone_America_Jujuy }; return value; }
 extern const char icu4s_zone_America_Juneau[];
-static inline icu4s_zone icu4s_zone_America_Juneau_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_juneau()") { icu4s_zone value = { icu4s_zone_America_Juneau }; return value; }
+static inline icu4s_zone icu4s_zone_America_Juneau_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_juneau()") { icu4s_zone value = { icu4s_zone_America_Juneau }; return value; }
 extern const char icu4s_zone_America_Kentucky_Louisville[];
-static inline icu4s_zone icu4s_zone_America_Kentucky_Louisville_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_kentucky_louisville()") { icu4s_zone value = { icu4s_zone_America_Kentucky_Louisville }; return value; }
+static inline icu4s_zone icu4s_zone_America_Kentucky_Louisville_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_kentucky_louisville()") { icu4s_zone value = { icu4s_zone_America_Kentucky_Louisville }; return value; }
 extern const char icu4s_zone_America_Kentucky_Monticello[];
-static inline icu4s_zone icu4s_zone_America_Kentucky_Monticello_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_kentucky_monticello()") { icu4s_zone value = { icu4s_zone_America_Kentucky_Monticello }; return value; }
+static inline icu4s_zone icu4s_zone_America_Kentucky_Monticello_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_kentucky_monticello()") { icu4s_zone value = { icu4s_zone_America_Kentucky_Monticello }; return value; }
 extern const char icu4s_zone_America_Knox_IN[];
-static inline icu4s_zone icu4s_zone_America_Knox_IN_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_knox_in()") { icu4s_zone value = { icu4s_zone_America_Knox_IN }; return value; }
+static inline icu4s_zone icu4s_zone_America_Knox_IN_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_knox_in()") { icu4s_zone value = { icu4s_zone_America_Knox_IN }; return value; }
 extern const char icu4s_zone_America_Kralendijk[];
-static inline icu4s_zone icu4s_zone_America_Kralendijk_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_kralendijk()") { icu4s_zone value = { icu4s_zone_America_Kralendijk }; return value; }
+static inline icu4s_zone icu4s_zone_America_Kralendijk_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_kralendijk()") { icu4s_zone value = { icu4s_zone_America_Kralendijk }; return value; }
 extern const char icu4s_zone_America_La_Paz[];
-static inline icu4s_zone icu4s_zone_America_La_Paz_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_la_paz()") { icu4s_zone value = { icu4s_zone_America_La_Paz }; return value; }
+static inline icu4s_zone icu4s_zone_America_La_Paz_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_la_paz()") { icu4s_zone value = { icu4s_zone_America_La_Paz }; return value; }
 extern const char icu4s_zone_America_Lima[];
-static inline icu4s_zone icu4s_zone_America_Lima_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_lima()") { icu4s_zone value = { icu4s_zone_America_Lima }; return value; }
+static inline icu4s_zone icu4s_zone_America_Lima_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_lima()") { icu4s_zone value = { icu4s_zone_America_Lima }; return value; }
 extern const char icu4s_zone_America_Los_Angeles[];
-static inline icu4s_zone icu4s_zone_America_Los_Angeles_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_los_angeles()") { icu4s_zone value = { icu4s_zone_America_Los_Angeles }; return value; }
+static inline icu4s_zone icu4s_zone_America_Los_Angeles_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_los_angeles()") { icu4s_zone value = { icu4s_zone_America_Los_Angeles }; return value; }
 extern const char icu4s_zone_America_Louisville[];
-static inline icu4s_zone icu4s_zone_America_Louisville_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_louisville()") { icu4s_zone value = { icu4s_zone_America_Louisville }; return value; }
+static inline icu4s_zone icu4s_zone_America_Louisville_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_louisville()") { icu4s_zone value = { icu4s_zone_America_Louisville }; return value; }
 extern const char icu4s_zone_America_Lower_Princes[];
-static inline icu4s_zone icu4s_zone_America_Lower_Princes_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_lower_princes()") { icu4s_zone value = { icu4s_zone_America_Lower_Princes }; return value; }
+static inline icu4s_zone icu4s_zone_America_Lower_Princes_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_lower_princes()") { icu4s_zone value = { icu4s_zone_America_Lower_Princes }; return value; }
 extern const char icu4s_zone_America_Maceio[];
-static inline icu4s_zone icu4s_zone_America_Maceio_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_maceio()") { icu4s_zone value = { icu4s_zone_America_Maceio }; return value; }
+static inline icu4s_zone icu4s_zone_America_Maceio_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_maceio()") { icu4s_zone value = { icu4s_zone_America_Maceio }; return value; }
 extern const char icu4s_zone_America_Managua[];
-static inline icu4s_zone icu4s_zone_America_Managua_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_managua()") { icu4s_zone value = { icu4s_zone_America_Managua }; return value; }
+static inline icu4s_zone icu4s_zone_America_Managua_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_managua()") { icu4s_zone value = { icu4s_zone_America_Managua }; return value; }
 extern const char icu4s_zone_America_Manaus[];
-static inline icu4s_zone icu4s_zone_America_Manaus_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_manaus()") { icu4s_zone value = { icu4s_zone_America_Manaus }; return value; }
+static inline icu4s_zone icu4s_zone_America_Manaus_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_manaus()") { icu4s_zone value = { icu4s_zone_America_Manaus }; return value; }
 extern const char icu4s_zone_America_Marigot[];
-static inline icu4s_zone icu4s_zone_America_Marigot_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_marigot()") { icu4s_zone value = { icu4s_zone_America_Marigot }; return value; }
+static inline icu4s_zone icu4s_zone_America_Marigot_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_marigot()") { icu4s_zone value = { icu4s_zone_America_Marigot }; return value; }
 extern const char icu4s_zone_America_Martinique[];
-static inline icu4s_zone icu4s_zone_America_Martinique_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_martinique()") { icu4s_zone value = { icu4s_zone_America_Martinique }; return value; }
+static inline icu4s_zone icu4s_zone_America_Martinique_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_martinique()") { icu4s_zone value = { icu4s_zone_America_Martinique }; return value; }
 extern const char icu4s_zone_America_Matamoros[];
-static inline icu4s_zone icu4s_zone_America_Matamoros_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_matamoros()") { icu4s_zone value = { icu4s_zone_America_Matamoros }; return value; }
+static inline icu4s_zone icu4s_zone_America_Matamoros_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_matamoros()") { icu4s_zone value = { icu4s_zone_America_Matamoros }; return value; }
 extern const char icu4s_zone_America_Mazatlan[];
-static inline icu4s_zone icu4s_zone_America_Mazatlan_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_mazatlan()") { icu4s_zone value = { icu4s_zone_America_Mazatlan }; return value; }
+static inline icu4s_zone icu4s_zone_America_Mazatlan_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_mazatlan()") { icu4s_zone value = { icu4s_zone_America_Mazatlan }; return value; }
 extern const char icu4s_zone_America_Mendoza[];
-static inline icu4s_zone icu4s_zone_America_Mendoza_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_mendoza()") { icu4s_zone value = { icu4s_zone_America_Mendoza }; return value; }
+static inline icu4s_zone icu4s_zone_America_Mendoza_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_mendoza()") { icu4s_zone value = { icu4s_zone_America_Mendoza }; return value; }
 extern const char icu4s_zone_America_Menominee[];
-static inline icu4s_zone icu4s_zone_America_Menominee_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_menominee()") { icu4s_zone value = { icu4s_zone_America_Menominee }; return value; }
+static inline icu4s_zone icu4s_zone_America_Menominee_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_menominee()") { icu4s_zone value = { icu4s_zone_America_Menominee }; return value; }
 extern const char icu4s_zone_America_Merida[];
-static inline icu4s_zone icu4s_zone_America_Merida_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_merida()") { icu4s_zone value = { icu4s_zone_America_Merida }; return value; }
+static inline icu4s_zone icu4s_zone_America_Merida_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_merida()") { icu4s_zone value = { icu4s_zone_America_Merida }; return value; }
 extern const char icu4s_zone_America_Metlakatla[];
-static inline icu4s_zone icu4s_zone_America_Metlakatla_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_metlakatla()") { icu4s_zone value = { icu4s_zone_America_Metlakatla }; return value; }
+static inline icu4s_zone icu4s_zone_America_Metlakatla_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_metlakatla()") { icu4s_zone value = { icu4s_zone_America_Metlakatla }; return value; }
 extern const char icu4s_zone_America_Mexico_City[];
-static inline icu4s_zone icu4s_zone_America_Mexico_City_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_mexico_city()") { icu4s_zone value = { icu4s_zone_America_Mexico_City }; return value; }
+static inline icu4s_zone icu4s_zone_America_Mexico_City_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_mexico_city()") { icu4s_zone value = { icu4s_zone_America_Mexico_City }; return value; }
 extern const char icu4s_zone_America_Miquelon[];
-static inline icu4s_zone icu4s_zone_America_Miquelon_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_miquelon()") { icu4s_zone value = { icu4s_zone_America_Miquelon }; return value; }
+static inline icu4s_zone icu4s_zone_America_Miquelon_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_miquelon()") { icu4s_zone value = { icu4s_zone_America_Miquelon }; return value; }
 extern const char icu4s_zone_America_Moncton[];
-static inline icu4s_zone icu4s_zone_America_Moncton_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_moncton()") { icu4s_zone value = { icu4s_zone_America_Moncton }; return value; }
+static inline icu4s_zone icu4s_zone_America_Moncton_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_moncton()") { icu4s_zone value = { icu4s_zone_America_Moncton }; return value; }
 extern const char icu4s_zone_America_Monterrey[];
-static inline icu4s_zone icu4s_zone_America_Monterrey_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_monterrey()") { icu4s_zone value = { icu4s_zone_America_Monterrey }; return value; }
+static inline icu4s_zone icu4s_zone_America_Monterrey_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_monterrey()") { icu4s_zone value = { icu4s_zone_America_Monterrey }; return value; }
 extern const char icu4s_zone_America_Montevideo[];
-static inline icu4s_zone icu4s_zone_America_Montevideo_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_montevideo()") { icu4s_zone value = { icu4s_zone_America_Montevideo }; return value; }
+static inline icu4s_zone icu4s_zone_America_Montevideo_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_montevideo()") { icu4s_zone value = { icu4s_zone_America_Montevideo }; return value; }
 extern const char icu4s_zone_America_Montreal[];
-static inline icu4s_zone icu4s_zone_America_Montreal_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_montreal()") { icu4s_zone value = { icu4s_zone_America_Montreal }; return value; }
+static inline icu4s_zone icu4s_zone_America_Montreal_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_montreal()") { icu4s_zone value = { icu4s_zone_America_Montreal }; return value; }
 extern const char icu4s_zone_America_Montserrat[];
-static inline icu4s_zone icu4s_zone_America_Montserrat_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_montserrat()") { icu4s_zone value = { icu4s_zone_America_Montserrat }; return value; }
+static inline icu4s_zone icu4s_zone_America_Montserrat_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_montserrat()") { icu4s_zone value = { icu4s_zone_America_Montserrat }; return value; }
 extern const char icu4s_zone_America_Nassau[];
-static inline icu4s_zone icu4s_zone_America_Nassau_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_nassau()") { icu4s_zone value = { icu4s_zone_America_Nassau }; return value; }
+static inline icu4s_zone icu4s_zone_America_Nassau_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_nassau()") { icu4s_zone value = { icu4s_zone_America_Nassau }; return value; }
 extern const char icu4s_zone_America_New_York[];
-static inline icu4s_zone icu4s_zone_America_New_York_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_new_york()") { icu4s_zone value = { icu4s_zone_America_New_York }; return value; }
+static inline icu4s_zone icu4s_zone_America_New_York_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_new_york()") { icu4s_zone value = { icu4s_zone_America_New_York }; return value; }
 extern const char icu4s_zone_America_Nipigon[];
-static inline icu4s_zone icu4s_zone_America_Nipigon_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_nipigon()") { icu4s_zone value = { icu4s_zone_America_Nipigon }; return value; }
+static inline icu4s_zone icu4s_zone_America_Nipigon_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_nipigon()") { icu4s_zone value = { icu4s_zone_America_Nipigon }; return value; }
 extern const char icu4s_zone_America_Nome[];
-static inline icu4s_zone icu4s_zone_America_Nome_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_nome()") { icu4s_zone value = { icu4s_zone_America_Nome }; return value; }
+static inline icu4s_zone icu4s_zone_America_Nome_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_nome()") { icu4s_zone value = { icu4s_zone_America_Nome }; return value; }
 extern const char icu4s_zone_America_Noronha[];
-static inline icu4s_zone icu4s_zone_America_Noronha_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_noronha()") { icu4s_zone value = { icu4s_zone_America_Noronha }; return value; }
+static inline icu4s_zone icu4s_zone_America_Noronha_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_noronha()") { icu4s_zone value = { icu4s_zone_America_Noronha }; return value; }
 extern const char icu4s_zone_America_North_Dakota_Beulah[];
-static inline icu4s_zone icu4s_zone_America_North_Dakota_Beulah_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_north_dakota_beulah()") { icu4s_zone value = { icu4s_zone_America_North_Dakota_Beulah }; return value; }
+static inline icu4s_zone icu4s_zone_America_North_Dakota_Beulah_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_north_dakota_beulah()") { icu4s_zone value = { icu4s_zone_America_North_Dakota_Beulah }; return value; }
 extern const char icu4s_zone_America_North_Dakota_Center[];
-static inline icu4s_zone icu4s_zone_America_North_Dakota_Center_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_north_dakota_center()") { icu4s_zone value = { icu4s_zone_America_North_Dakota_Center }; return value; }
+static inline icu4s_zone icu4s_zone_America_North_Dakota_Center_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_north_dakota_center()") { icu4s_zone value = { icu4s_zone_America_North_Dakota_Center }; return value; }
 extern const char icu4s_zone_America_North_Dakota_New_Salem[];
-static inline icu4s_zone icu4s_zone_America_North_Dakota_New_Salem_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_north_dakota_new_salem()") { icu4s_zone value = { icu4s_zone_America_North_Dakota_New_Salem }; return value; }
+static inline icu4s_zone icu4s_zone_America_North_Dakota_New_Salem_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_north_dakota_new_salem()") { icu4s_zone value = { icu4s_zone_America_North_Dakota_New_Salem }; return value; }
 extern const char icu4s_zone_America_Nuuk[];
-static inline icu4s_zone icu4s_zone_America_Nuuk_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_nuuk()") { icu4s_zone value = { icu4s_zone_America_Nuuk }; return value; }
+static inline icu4s_zone icu4s_zone_America_Nuuk_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_nuuk()") { icu4s_zone value = { icu4s_zone_America_Nuuk }; return value; }
 extern const char icu4s_zone_America_Ojinaga[];
-static inline icu4s_zone icu4s_zone_America_Ojinaga_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_ojinaga()") { icu4s_zone value = { icu4s_zone_America_Ojinaga }; return value; }
+static inline icu4s_zone icu4s_zone_America_Ojinaga_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_ojinaga()") { icu4s_zone value = { icu4s_zone_America_Ojinaga }; return value; }
 extern const char icu4s_zone_America_Panama[];
-static inline icu4s_zone icu4s_zone_America_Panama_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_panama()") { icu4s_zone value = { icu4s_zone_America_Panama }; return value; }
+static inline icu4s_zone icu4s_zone_America_Panama_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_panama()") { icu4s_zone value = { icu4s_zone_America_Panama }; return value; }
 extern const char icu4s_zone_America_Pangnirtung[];
-static inline icu4s_zone icu4s_zone_America_Pangnirtung_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_pangnirtung()") { icu4s_zone value = { icu4s_zone_America_Pangnirtung }; return value; }
+static inline icu4s_zone icu4s_zone_America_Pangnirtung_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_pangnirtung()") { icu4s_zone value = { icu4s_zone_America_Pangnirtung }; return value; }
 extern const char icu4s_zone_America_Paramaribo[];
-static inline icu4s_zone icu4s_zone_America_Paramaribo_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_paramaribo()") { icu4s_zone value = { icu4s_zone_America_Paramaribo }; return value; }
+static inline icu4s_zone icu4s_zone_America_Paramaribo_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_paramaribo()") { icu4s_zone value = { icu4s_zone_America_Paramaribo }; return value; }
 extern const char icu4s_zone_America_Phoenix[];
-static inline icu4s_zone icu4s_zone_America_Phoenix_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_phoenix()") { icu4s_zone value = { icu4s_zone_America_Phoenix }; return value; }
+static inline icu4s_zone icu4s_zone_America_Phoenix_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_phoenix()") { icu4s_zone value = { icu4s_zone_America_Phoenix }; return value; }
 extern const char icu4s_zone_America_Port_au_Prince[];
-static inline icu4s_zone icu4s_zone_America_Port_au_Prince_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_port_au_prince()") { icu4s_zone value = { icu4s_zone_America_Port_au_Prince }; return value; }
+static inline icu4s_zone icu4s_zone_America_Port_au_Prince_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_port_au_prince()") { icu4s_zone value = { icu4s_zone_America_Port_au_Prince }; return value; }
 extern const char icu4s_zone_America_Port_of_Spain[];
-static inline icu4s_zone icu4s_zone_America_Port_of_Spain_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_port_of_spain()") { icu4s_zone value = { icu4s_zone_America_Port_of_Spain }; return value; }
+static inline icu4s_zone icu4s_zone_America_Port_of_Spain_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_port_of_spain()") { icu4s_zone value = { icu4s_zone_America_Port_of_Spain }; return value; }
 extern const char icu4s_zone_America_Porto_Acre[];
-static inline icu4s_zone icu4s_zone_America_Porto_Acre_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_porto_acre()") { icu4s_zone value = { icu4s_zone_America_Porto_Acre }; return value; }
+static inline icu4s_zone icu4s_zone_America_Porto_Acre_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_porto_acre()") { icu4s_zone value = { icu4s_zone_America_Porto_Acre }; return value; }
 extern const char icu4s_zone_America_Porto_Velho[];
-static inline icu4s_zone icu4s_zone_America_Porto_Velho_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_porto_velho()") { icu4s_zone value = { icu4s_zone_America_Porto_Velho }; return value; }
+static inline icu4s_zone icu4s_zone_America_Porto_Velho_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_porto_velho()") { icu4s_zone value = { icu4s_zone_America_Porto_Velho }; return value; }
 extern const char icu4s_zone_America_Puerto_Rico[];
-static inline icu4s_zone icu4s_zone_America_Puerto_Rico_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_puerto_rico()") { icu4s_zone value = { icu4s_zone_America_Puerto_Rico }; return value; }
+static inline icu4s_zone icu4s_zone_America_Puerto_Rico_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_puerto_rico()") { icu4s_zone value = { icu4s_zone_America_Puerto_Rico }; return value; }
 extern const char icu4s_zone_America_Punta_Arenas[];
-static inline icu4s_zone icu4s_zone_America_Punta_Arenas_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_punta_arenas()") { icu4s_zone value = { icu4s_zone_America_Punta_Arenas }; return value; }
+static inline icu4s_zone icu4s_zone_America_Punta_Arenas_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_punta_arenas()") { icu4s_zone value = { icu4s_zone_America_Punta_Arenas }; return value; }
 extern const char icu4s_zone_America_Rainy_River[];
-static inline icu4s_zone icu4s_zone_America_Rainy_River_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_rainy_river()") { icu4s_zone value = { icu4s_zone_America_Rainy_River }; return value; }
+static inline icu4s_zone icu4s_zone_America_Rainy_River_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_rainy_river()") { icu4s_zone value = { icu4s_zone_America_Rainy_River }; return value; }
 extern const char icu4s_zone_America_Rankin_Inlet[];
-static inline icu4s_zone icu4s_zone_America_Rankin_Inlet_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_rankin_inlet()") { icu4s_zone value = { icu4s_zone_America_Rankin_Inlet }; return value; }
+static inline icu4s_zone icu4s_zone_America_Rankin_Inlet_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_rankin_inlet()") { icu4s_zone value = { icu4s_zone_America_Rankin_Inlet }; return value; }
 extern const char icu4s_zone_America_Recife[];
-static inline icu4s_zone icu4s_zone_America_Recife_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_recife()") { icu4s_zone value = { icu4s_zone_America_Recife }; return value; }
+static inline icu4s_zone icu4s_zone_America_Recife_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_recife()") { icu4s_zone value = { icu4s_zone_America_Recife }; return value; }
 extern const char icu4s_zone_America_Regina[];
-static inline icu4s_zone icu4s_zone_America_Regina_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_regina()") { icu4s_zone value = { icu4s_zone_America_Regina }; return value; }
+static inline icu4s_zone icu4s_zone_America_Regina_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_regina()") { icu4s_zone value = { icu4s_zone_America_Regina }; return value; }
 extern const char icu4s_zone_America_Resolute[];
-static inline icu4s_zone icu4s_zone_America_Resolute_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_resolute()") { icu4s_zone value = { icu4s_zone_America_Resolute }; return value; }
+static inline icu4s_zone icu4s_zone_America_Resolute_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_resolute()") { icu4s_zone value = { icu4s_zone_America_Resolute }; return value; }
 extern const char icu4s_zone_America_Rio_Branco[];
-static inline icu4s_zone icu4s_zone_America_Rio_Branco_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_rio_branco()") { icu4s_zone value = { icu4s_zone_America_Rio_Branco }; return value; }
+static inline icu4s_zone icu4s_zone_America_Rio_Branco_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_rio_branco()") { icu4s_zone value = { icu4s_zone_America_Rio_Branco }; return value; }
 extern const char icu4s_zone_America_Rosario[];
-static inline icu4s_zone icu4s_zone_America_Rosario_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_rosario()") { icu4s_zone value = { icu4s_zone_America_Rosario }; return value; }
+static inline icu4s_zone icu4s_zone_America_Rosario_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_rosario()") { icu4s_zone value = { icu4s_zone_America_Rosario }; return value; }
 extern const char icu4s_zone_America_Santa_Isabel[];
-static inline icu4s_zone icu4s_zone_America_Santa_Isabel_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_santa_isabel()") { icu4s_zone value = { icu4s_zone_America_Santa_Isabel }; return value; }
+static inline icu4s_zone icu4s_zone_America_Santa_Isabel_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_santa_isabel()") { icu4s_zone value = { icu4s_zone_America_Santa_Isabel }; return value; }
 extern const char icu4s_zone_America_Santarem[];
-static inline icu4s_zone icu4s_zone_America_Santarem_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_santarem()") { icu4s_zone value = { icu4s_zone_America_Santarem }; return value; }
+static inline icu4s_zone icu4s_zone_America_Santarem_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_santarem()") { icu4s_zone value = { icu4s_zone_America_Santarem }; return value; }
 extern const char icu4s_zone_America_Santiago[];
-static inline icu4s_zone icu4s_zone_America_Santiago_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_santiago()") { icu4s_zone value = { icu4s_zone_America_Santiago }; return value; }
+static inline icu4s_zone icu4s_zone_America_Santiago_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_santiago()") { icu4s_zone value = { icu4s_zone_America_Santiago }; return value; }
 extern const char icu4s_zone_America_Santo_Domingo[];
-static inline icu4s_zone icu4s_zone_America_Santo_Domingo_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_santo_domingo()") { icu4s_zone value = { icu4s_zone_America_Santo_Domingo }; return value; }
+static inline icu4s_zone icu4s_zone_America_Santo_Domingo_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_santo_domingo()") { icu4s_zone value = { icu4s_zone_America_Santo_Domingo }; return value; }
 extern const char icu4s_zone_America_Sao_Paulo[];
-static inline icu4s_zone icu4s_zone_America_Sao_Paulo_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_sao_paulo()") { icu4s_zone value = { icu4s_zone_America_Sao_Paulo }; return value; }
+static inline icu4s_zone icu4s_zone_America_Sao_Paulo_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_sao_paulo()") { icu4s_zone value = { icu4s_zone_America_Sao_Paulo }; return value; }
 extern const char icu4s_zone_America_Scoresbysund[];
-static inline icu4s_zone icu4s_zone_America_Scoresbysund_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_scoresbysund()") { icu4s_zone value = { icu4s_zone_America_Scoresbysund }; return value; }
+static inline icu4s_zone icu4s_zone_America_Scoresbysund_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_scoresbysund()") { icu4s_zone value = { icu4s_zone_America_Scoresbysund }; return value; }
 extern const char icu4s_zone_America_Shiprock[];
-static inline icu4s_zone icu4s_zone_America_Shiprock_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_shiprock()") { icu4s_zone value = { icu4s_zone_America_Shiprock }; return value; }
+static inline icu4s_zone icu4s_zone_America_Shiprock_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_shiprock()") { icu4s_zone value = { icu4s_zone_America_Shiprock }; return value; }
 extern const char icu4s_zone_America_Sitka[];
-static inline icu4s_zone icu4s_zone_America_Sitka_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_sitka()") { icu4s_zone value = { icu4s_zone_America_Sitka }; return value; }
+static inline icu4s_zone icu4s_zone_America_Sitka_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_sitka()") { icu4s_zone value = { icu4s_zone_America_Sitka }; return value; }
 extern const char icu4s_zone_America_St_Barthelemy[];
-static inline icu4s_zone icu4s_zone_America_St_Barthelemy_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_st_barthelemy()") { icu4s_zone value = { icu4s_zone_America_St_Barthelemy }; return value; }
+static inline icu4s_zone icu4s_zone_America_St_Barthelemy_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_st_barthelemy()") { icu4s_zone value = { icu4s_zone_America_St_Barthelemy }; return value; }
 extern const char icu4s_zone_America_St_Johns[];
-static inline icu4s_zone icu4s_zone_America_St_Johns_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_st_johns()") { icu4s_zone value = { icu4s_zone_America_St_Johns }; return value; }
+static inline icu4s_zone icu4s_zone_America_St_Johns_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_st_johns()") { icu4s_zone value = { icu4s_zone_America_St_Johns }; return value; }
 extern const char icu4s_zone_America_St_Kitts[];
-static inline icu4s_zone icu4s_zone_America_St_Kitts_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_st_kitts()") { icu4s_zone value = { icu4s_zone_America_St_Kitts }; return value; }
+static inline icu4s_zone icu4s_zone_America_St_Kitts_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_st_kitts()") { icu4s_zone value = { icu4s_zone_America_St_Kitts }; return value; }
 extern const char icu4s_zone_America_St_Lucia[];
-static inline icu4s_zone icu4s_zone_America_St_Lucia_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_st_lucia()") { icu4s_zone value = { icu4s_zone_America_St_Lucia }; return value; }
+static inline icu4s_zone icu4s_zone_America_St_Lucia_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_st_lucia()") { icu4s_zone value = { icu4s_zone_America_St_Lucia }; return value; }
 extern const char icu4s_zone_America_St_Thomas[];
-static inline icu4s_zone icu4s_zone_America_St_Thomas_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_st_thomas()") { icu4s_zone value = { icu4s_zone_America_St_Thomas }; return value; }
+static inline icu4s_zone icu4s_zone_America_St_Thomas_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_st_thomas()") { icu4s_zone value = { icu4s_zone_America_St_Thomas }; return value; }
 extern const char icu4s_zone_America_St_Vincent[];
-static inline icu4s_zone icu4s_zone_America_St_Vincent_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_st_vincent()") { icu4s_zone value = { icu4s_zone_America_St_Vincent }; return value; }
+static inline icu4s_zone icu4s_zone_America_St_Vincent_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_st_vincent()") { icu4s_zone value = { icu4s_zone_America_St_Vincent }; return value; }
 extern const char icu4s_zone_America_Swift_Current[];
-static inline icu4s_zone icu4s_zone_America_Swift_Current_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_swift_current()") { icu4s_zone value = { icu4s_zone_America_Swift_Current }; return value; }
+static inline icu4s_zone icu4s_zone_America_Swift_Current_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_swift_current()") { icu4s_zone value = { icu4s_zone_America_Swift_Current }; return value; }
 extern const char icu4s_zone_America_Tegucigalpa[];
-static inline icu4s_zone icu4s_zone_America_Tegucigalpa_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_tegucigalpa()") { icu4s_zone value = { icu4s_zone_America_Tegucigalpa }; return value; }
+static inline icu4s_zone icu4s_zone_America_Tegucigalpa_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_tegucigalpa()") { icu4s_zone value = { icu4s_zone_America_Tegucigalpa }; return value; }
 extern const char icu4s_zone_America_Thule[];
-static inline icu4s_zone icu4s_zone_America_Thule_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_thule()") { icu4s_zone value = { icu4s_zone_America_Thule }; return value; }
+static inline icu4s_zone icu4s_zone_America_Thule_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_thule()") { icu4s_zone value = { icu4s_zone_America_Thule }; return value; }
 extern const char icu4s_zone_America_Thunder_Bay[];
-static inline icu4s_zone icu4s_zone_America_Thunder_Bay_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_thunder_bay()") { icu4s_zone value = { icu4s_zone_America_Thunder_Bay }; return value; }
+static inline icu4s_zone icu4s_zone_America_Thunder_Bay_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_thunder_bay()") { icu4s_zone value = { icu4s_zone_America_Thunder_Bay }; return value; }
 extern const char icu4s_zone_America_Tijuana[];
-static inline icu4s_zone icu4s_zone_America_Tijuana_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_tijuana()") { icu4s_zone value = { icu4s_zone_America_Tijuana }; return value; }
+static inline icu4s_zone icu4s_zone_America_Tijuana_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_tijuana()") { icu4s_zone value = { icu4s_zone_America_Tijuana }; return value; }
 extern const char icu4s_zone_America_Toronto[];
-static inline icu4s_zone icu4s_zone_America_Toronto_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_toronto()") { icu4s_zone value = { icu4s_zone_America_Toronto }; return value; }
+static inline icu4s_zone icu4s_zone_America_Toronto_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_toronto()") { icu4s_zone value = { icu4s_zone_America_Toronto }; return value; }
 extern const char icu4s_zone_America_Tortola[];
-static inline icu4s_zone icu4s_zone_America_Tortola_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_tortola()") { icu4s_zone value = { icu4s_zone_America_Tortola }; return value; }
+static inline icu4s_zone icu4s_zone_America_Tortola_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_tortola()") { icu4s_zone value = { icu4s_zone_America_Tortola }; return value; }
 extern const char icu4s_zone_America_Vancouver[];
-static inline icu4s_zone icu4s_zone_America_Vancouver_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_vancouver()") { icu4s_zone value = { icu4s_zone_America_Vancouver }; return value; }
+static inline icu4s_zone icu4s_zone_America_Vancouver_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_vancouver()") { icu4s_zone value = { icu4s_zone_America_Vancouver }; return value; }
 extern const char icu4s_zone_America_Virgin[];
-static inline icu4s_zone icu4s_zone_America_Virgin_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_virgin()") { icu4s_zone value = { icu4s_zone_America_Virgin }; return value; }
+static inline icu4s_zone icu4s_zone_America_Virgin_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_virgin()") { icu4s_zone value = { icu4s_zone_America_Virgin }; return value; }
 extern const char icu4s_zone_America_Whitehorse[];
-static inline icu4s_zone icu4s_zone_America_Whitehorse_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_whitehorse()") { icu4s_zone value = { icu4s_zone_America_Whitehorse }; return value; }
+static inline icu4s_zone icu4s_zone_America_Whitehorse_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_whitehorse()") { icu4s_zone value = { icu4s_zone_America_Whitehorse }; return value; }
 extern const char icu4s_zone_America_Winnipeg[];
-static inline icu4s_zone icu4s_zone_America_Winnipeg_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_winnipeg()") { icu4s_zone value = { icu4s_zone_America_Winnipeg }; return value; }
+static inline icu4s_zone icu4s_zone_America_Winnipeg_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_winnipeg()") { icu4s_zone value = { icu4s_zone_America_Winnipeg }; return value; }
 extern const char icu4s_zone_America_Yakutat[];
-static inline icu4s_zone icu4s_zone_America_Yakutat_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_yakutat()") { icu4s_zone value = { icu4s_zone_America_Yakutat }; return value; }
+static inline icu4s_zone icu4s_zone_America_Yakutat_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_yakutat()") { icu4s_zone value = { icu4s_zone_America_Yakutat }; return value; }
 extern const char icu4s_zone_America_Yellowknife[];
-static inline icu4s_zone icu4s_zone_America_Yellowknife_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.america_yellowknife()") { icu4s_zone value = { icu4s_zone_America_Yellowknife }; return value; }
+static inline icu4s_zone icu4s_zone_America_Yellowknife_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.america_yellowknife()") { icu4s_zone value = { icu4s_zone_America_Yellowknife }; return value; }
 extern const char icu4s_zone_Antarctica_Casey[];
-static inline icu4s_zone icu4s_zone_Antarctica_Casey_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.antarctica_casey()") { icu4s_zone value = { icu4s_zone_Antarctica_Casey }; return value; }
+static inline icu4s_zone icu4s_zone_Antarctica_Casey_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.antarctica_casey()") { icu4s_zone value = { icu4s_zone_Antarctica_Casey }; return value; }
 extern const char icu4s_zone_Antarctica_Davis[];
-static inline icu4s_zone icu4s_zone_Antarctica_Davis_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.antarctica_davis()") { icu4s_zone value = { icu4s_zone_Antarctica_Davis }; return value; }
+static inline icu4s_zone icu4s_zone_Antarctica_Davis_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.antarctica_davis()") { icu4s_zone value = { icu4s_zone_Antarctica_Davis }; return value; }
 extern const char icu4s_zone_Antarctica_DumontDUrville[];
-static inline icu4s_zone icu4s_zone_Antarctica_DumontDUrville_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.antarctica_dumontdurville()") { icu4s_zone value = { icu4s_zone_Antarctica_DumontDUrville }; return value; }
+static inline icu4s_zone icu4s_zone_Antarctica_DumontDUrville_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.antarctica_dumontdurville()") { icu4s_zone value = { icu4s_zone_Antarctica_DumontDUrville }; return value; }
 extern const char icu4s_zone_Antarctica_Macquarie[];
-static inline icu4s_zone icu4s_zone_Antarctica_Macquarie_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.antarctica_macquarie()") { icu4s_zone value = { icu4s_zone_Antarctica_Macquarie }; return value; }
+static inline icu4s_zone icu4s_zone_Antarctica_Macquarie_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.antarctica_macquarie()") { icu4s_zone value = { icu4s_zone_Antarctica_Macquarie }; return value; }
 extern const char icu4s_zone_Antarctica_Mawson[];
-static inline icu4s_zone icu4s_zone_Antarctica_Mawson_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.antarctica_mawson()") { icu4s_zone value = { icu4s_zone_Antarctica_Mawson }; return value; }
+static inline icu4s_zone icu4s_zone_Antarctica_Mawson_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.antarctica_mawson()") { icu4s_zone value = { icu4s_zone_Antarctica_Mawson }; return value; }
 extern const char icu4s_zone_Antarctica_McMurdo[];
-static inline icu4s_zone icu4s_zone_Antarctica_McMurdo_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.antarctica_mcmurdo()") { icu4s_zone value = { icu4s_zone_Antarctica_McMurdo }; return value; }
+static inline icu4s_zone icu4s_zone_Antarctica_McMurdo_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.antarctica_mcmurdo()") { icu4s_zone value = { icu4s_zone_Antarctica_McMurdo }; return value; }
 extern const char icu4s_zone_Antarctica_Palmer[];
-static inline icu4s_zone icu4s_zone_Antarctica_Palmer_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.antarctica_palmer()") { icu4s_zone value = { icu4s_zone_Antarctica_Palmer }; return value; }
+static inline icu4s_zone icu4s_zone_Antarctica_Palmer_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.antarctica_palmer()") { icu4s_zone value = { icu4s_zone_Antarctica_Palmer }; return value; }
 extern const char icu4s_zone_Antarctica_Rothera[];
-static inline icu4s_zone icu4s_zone_Antarctica_Rothera_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.antarctica_rothera()") { icu4s_zone value = { icu4s_zone_Antarctica_Rothera }; return value; }
+static inline icu4s_zone icu4s_zone_Antarctica_Rothera_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.antarctica_rothera()") { icu4s_zone value = { icu4s_zone_Antarctica_Rothera }; return value; }
 extern const char icu4s_zone_Antarctica_South_Pole[];
-static inline icu4s_zone icu4s_zone_Antarctica_South_Pole_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.antarctica_south_pole()") { icu4s_zone value = { icu4s_zone_Antarctica_South_Pole }; return value; }
+static inline icu4s_zone icu4s_zone_Antarctica_South_Pole_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.antarctica_south_pole()") { icu4s_zone value = { icu4s_zone_Antarctica_South_Pole }; return value; }
 extern const char icu4s_zone_Antarctica_Syowa[];
-static inline icu4s_zone icu4s_zone_Antarctica_Syowa_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.antarctica_syowa()") { icu4s_zone value = { icu4s_zone_Antarctica_Syowa }; return value; }
+static inline icu4s_zone icu4s_zone_Antarctica_Syowa_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.antarctica_syowa()") { icu4s_zone value = { icu4s_zone_Antarctica_Syowa }; return value; }
 extern const char icu4s_zone_Antarctica_Troll[];
-static inline icu4s_zone icu4s_zone_Antarctica_Troll_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.antarctica_troll()") { icu4s_zone value = { icu4s_zone_Antarctica_Troll }; return value; }
+static inline icu4s_zone icu4s_zone_Antarctica_Troll_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.antarctica_troll()") { icu4s_zone value = { icu4s_zone_Antarctica_Troll }; return value; }
 extern const char icu4s_zone_Antarctica_Vostok[];
-static inline icu4s_zone icu4s_zone_Antarctica_Vostok_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.antarctica_vostok()") { icu4s_zone value = { icu4s_zone_Antarctica_Vostok }; return value; }
+static inline icu4s_zone icu4s_zone_Antarctica_Vostok_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.antarctica_vostok()") { icu4s_zone value = { icu4s_zone_Antarctica_Vostok }; return value; }
 extern const char icu4s_zone_Arctic_Longyearbyen[];
-static inline icu4s_zone icu4s_zone_Arctic_Longyearbyen_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.arctic_longyearbyen()") { icu4s_zone value = { icu4s_zone_Arctic_Longyearbyen }; return value; }
+static inline icu4s_zone icu4s_zone_Arctic_Longyearbyen_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.arctic_longyearbyen()") { icu4s_zone value = { icu4s_zone_Arctic_Longyearbyen }; return value; }
 extern const char icu4s_zone_Asia_Aden[];
-static inline icu4s_zone icu4s_zone_Asia_Aden_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_aden()") { icu4s_zone value = { icu4s_zone_Asia_Aden }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Aden_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_aden()") { icu4s_zone value = { icu4s_zone_Asia_Aden }; return value; }
 extern const char icu4s_zone_Asia_Almaty[];
-static inline icu4s_zone icu4s_zone_Asia_Almaty_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_almaty()") { icu4s_zone value = { icu4s_zone_Asia_Almaty }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Almaty_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_almaty()") { icu4s_zone value = { icu4s_zone_Asia_Almaty }; return value; }
 extern const char icu4s_zone_Asia_Amman[];
-static inline icu4s_zone icu4s_zone_Asia_Amman_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_amman()") { icu4s_zone value = { icu4s_zone_Asia_Amman }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Amman_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_amman()") { icu4s_zone value = { icu4s_zone_Asia_Amman }; return value; }
 extern const char icu4s_zone_Asia_Anadyr[];
-static inline icu4s_zone icu4s_zone_Asia_Anadyr_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_anadyr()") { icu4s_zone value = { icu4s_zone_Asia_Anadyr }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Anadyr_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_anadyr()") { icu4s_zone value = { icu4s_zone_Asia_Anadyr }; return value; }
 extern const char icu4s_zone_Asia_Aqtau[];
-static inline icu4s_zone icu4s_zone_Asia_Aqtau_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_aqtau()") { icu4s_zone value = { icu4s_zone_Asia_Aqtau }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Aqtau_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_aqtau()") { icu4s_zone value = { icu4s_zone_Asia_Aqtau }; return value; }
 extern const char icu4s_zone_Asia_Aqtobe[];
-static inline icu4s_zone icu4s_zone_Asia_Aqtobe_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_aqtobe()") { icu4s_zone value = { icu4s_zone_Asia_Aqtobe }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Aqtobe_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_aqtobe()") { icu4s_zone value = { icu4s_zone_Asia_Aqtobe }; return value; }
 extern const char icu4s_zone_Asia_Ashgabat[];
-static inline icu4s_zone icu4s_zone_Asia_Ashgabat_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_ashgabat()") { icu4s_zone value = { icu4s_zone_Asia_Ashgabat }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Ashgabat_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_ashgabat()") { icu4s_zone value = { icu4s_zone_Asia_Ashgabat }; return value; }
 extern const char icu4s_zone_Asia_Ashkhabad[];
-static inline icu4s_zone icu4s_zone_Asia_Ashkhabad_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_ashkhabad()") { icu4s_zone value = { icu4s_zone_Asia_Ashkhabad }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Ashkhabad_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_ashkhabad()") { icu4s_zone value = { icu4s_zone_Asia_Ashkhabad }; return value; }
 extern const char icu4s_zone_Asia_Atyrau[];
-static inline icu4s_zone icu4s_zone_Asia_Atyrau_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_atyrau()") { icu4s_zone value = { icu4s_zone_Asia_Atyrau }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Atyrau_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_atyrau()") { icu4s_zone value = { icu4s_zone_Asia_Atyrau }; return value; }
 extern const char icu4s_zone_Asia_Baghdad[];
-static inline icu4s_zone icu4s_zone_Asia_Baghdad_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_baghdad()") { icu4s_zone value = { icu4s_zone_Asia_Baghdad }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Baghdad_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_baghdad()") { icu4s_zone value = { icu4s_zone_Asia_Baghdad }; return value; }
 extern const char icu4s_zone_Asia_Bahrain[];
-static inline icu4s_zone icu4s_zone_Asia_Bahrain_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_bahrain()") { icu4s_zone value = { icu4s_zone_Asia_Bahrain }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Bahrain_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_bahrain()") { icu4s_zone value = { icu4s_zone_Asia_Bahrain }; return value; }
 extern const char icu4s_zone_Asia_Baku[];
-static inline icu4s_zone icu4s_zone_Asia_Baku_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_baku()") { icu4s_zone value = { icu4s_zone_Asia_Baku }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Baku_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_baku()") { icu4s_zone value = { icu4s_zone_Asia_Baku }; return value; }
 extern const char icu4s_zone_Asia_Bangkok[];
-static inline icu4s_zone icu4s_zone_Asia_Bangkok_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_bangkok()") { icu4s_zone value = { icu4s_zone_Asia_Bangkok }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Bangkok_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_bangkok()") { icu4s_zone value = { icu4s_zone_Asia_Bangkok }; return value; }
 extern const char icu4s_zone_Asia_Barnaul[];
-static inline icu4s_zone icu4s_zone_Asia_Barnaul_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_barnaul()") { icu4s_zone value = { icu4s_zone_Asia_Barnaul }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Barnaul_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_barnaul()") { icu4s_zone value = { icu4s_zone_Asia_Barnaul }; return value; }
 extern const char icu4s_zone_Asia_Beirut[];
-static inline icu4s_zone icu4s_zone_Asia_Beirut_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_beirut()") { icu4s_zone value = { icu4s_zone_Asia_Beirut }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Beirut_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_beirut()") { icu4s_zone value = { icu4s_zone_Asia_Beirut }; return value; }
 extern const char icu4s_zone_Asia_Bishkek[];
-static inline icu4s_zone icu4s_zone_Asia_Bishkek_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_bishkek()") { icu4s_zone value = { icu4s_zone_Asia_Bishkek }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Bishkek_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_bishkek()") { icu4s_zone value = { icu4s_zone_Asia_Bishkek }; return value; }
 extern const char icu4s_zone_Asia_Brunei[];
-static inline icu4s_zone icu4s_zone_Asia_Brunei_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_brunei()") { icu4s_zone value = { icu4s_zone_Asia_Brunei }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Brunei_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_brunei()") { icu4s_zone value = { icu4s_zone_Asia_Brunei }; return value; }
 extern const char icu4s_zone_Asia_Calcutta[];
-static inline icu4s_zone icu4s_zone_Asia_Calcutta_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_calcutta()") { icu4s_zone value = { icu4s_zone_Asia_Calcutta }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Calcutta_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_calcutta()") { icu4s_zone value = { icu4s_zone_Asia_Calcutta }; return value; }
 extern const char icu4s_zone_Asia_Chita[];
-static inline icu4s_zone icu4s_zone_Asia_Chita_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_chita()") { icu4s_zone value = { icu4s_zone_Asia_Chita }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Chita_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_chita()") { icu4s_zone value = { icu4s_zone_Asia_Chita }; return value; }
 extern const char icu4s_zone_Asia_Choibalsan[];
-static inline icu4s_zone icu4s_zone_Asia_Choibalsan_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_choibalsan()") { icu4s_zone value = { icu4s_zone_Asia_Choibalsan }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Choibalsan_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_choibalsan()") { icu4s_zone value = { icu4s_zone_Asia_Choibalsan }; return value; }
 extern const char icu4s_zone_Asia_Chongqing[];
-static inline icu4s_zone icu4s_zone_Asia_Chongqing_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_chongqing()") { icu4s_zone value = { icu4s_zone_Asia_Chongqing }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Chongqing_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_chongqing()") { icu4s_zone value = { icu4s_zone_Asia_Chongqing }; return value; }
 extern const char icu4s_zone_Asia_Chungking[];
-static inline icu4s_zone icu4s_zone_Asia_Chungking_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_chungking()") { icu4s_zone value = { icu4s_zone_Asia_Chungking }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Chungking_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_chungking()") { icu4s_zone value = { icu4s_zone_Asia_Chungking }; return value; }
 extern const char icu4s_zone_Asia_Colombo[];
-static inline icu4s_zone icu4s_zone_Asia_Colombo_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_colombo()") { icu4s_zone value = { icu4s_zone_Asia_Colombo }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Colombo_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_colombo()") { icu4s_zone value = { icu4s_zone_Asia_Colombo }; return value; }
 extern const char icu4s_zone_Asia_Dacca[];
-static inline icu4s_zone icu4s_zone_Asia_Dacca_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_dacca()") { icu4s_zone value = { icu4s_zone_Asia_Dacca }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Dacca_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_dacca()") { icu4s_zone value = { icu4s_zone_Asia_Dacca }; return value; }
 extern const char icu4s_zone_Asia_Damascus[];
-static inline icu4s_zone icu4s_zone_Asia_Damascus_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_damascus()") { icu4s_zone value = { icu4s_zone_Asia_Damascus }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Damascus_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_damascus()") { icu4s_zone value = { icu4s_zone_Asia_Damascus }; return value; }
 extern const char icu4s_zone_Asia_Dhaka[];
-static inline icu4s_zone icu4s_zone_Asia_Dhaka_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_dhaka()") { icu4s_zone value = { icu4s_zone_Asia_Dhaka }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Dhaka_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_dhaka()") { icu4s_zone value = { icu4s_zone_Asia_Dhaka }; return value; }
 extern const char icu4s_zone_Asia_Dili[];
-static inline icu4s_zone icu4s_zone_Asia_Dili_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_dili()") { icu4s_zone value = { icu4s_zone_Asia_Dili }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Dili_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_dili()") { icu4s_zone value = { icu4s_zone_Asia_Dili }; return value; }
 extern const char icu4s_zone_Asia_Dubai[];
-static inline icu4s_zone icu4s_zone_Asia_Dubai_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_dubai()") { icu4s_zone value = { icu4s_zone_Asia_Dubai }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Dubai_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_dubai()") { icu4s_zone value = { icu4s_zone_Asia_Dubai }; return value; }
 extern const char icu4s_zone_Asia_Dushanbe[];
-static inline icu4s_zone icu4s_zone_Asia_Dushanbe_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_dushanbe()") { icu4s_zone value = { icu4s_zone_Asia_Dushanbe }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Dushanbe_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_dushanbe()") { icu4s_zone value = { icu4s_zone_Asia_Dushanbe }; return value; }
 extern const char icu4s_zone_Asia_Famagusta[];
-static inline icu4s_zone icu4s_zone_Asia_Famagusta_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_famagusta()") { icu4s_zone value = { icu4s_zone_Asia_Famagusta }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Famagusta_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_famagusta()") { icu4s_zone value = { icu4s_zone_Asia_Famagusta }; return value; }
 extern const char icu4s_zone_Asia_Gaza[];
-static inline icu4s_zone icu4s_zone_Asia_Gaza_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_gaza()") { icu4s_zone value = { icu4s_zone_Asia_Gaza }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Gaza_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_gaza()") { icu4s_zone value = { icu4s_zone_Asia_Gaza }; return value; }
 extern const char icu4s_zone_Asia_Harbin[];
-static inline icu4s_zone icu4s_zone_Asia_Harbin_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_harbin()") { icu4s_zone value = { icu4s_zone_Asia_Harbin }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Harbin_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_harbin()") { icu4s_zone value = { icu4s_zone_Asia_Harbin }; return value; }
 extern const char icu4s_zone_Asia_Hebron[];
-static inline icu4s_zone icu4s_zone_Asia_Hebron_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_hebron()") { icu4s_zone value = { icu4s_zone_Asia_Hebron }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Hebron_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_hebron()") { icu4s_zone value = { icu4s_zone_Asia_Hebron }; return value; }
 extern const char icu4s_zone_Asia_Ho_Chi_Minh[];
-static inline icu4s_zone icu4s_zone_Asia_Ho_Chi_Minh_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_ho_chi_minh()") { icu4s_zone value = { icu4s_zone_Asia_Ho_Chi_Minh }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Ho_Chi_Minh_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_ho_chi_minh()") { icu4s_zone value = { icu4s_zone_Asia_Ho_Chi_Minh }; return value; }
 extern const char icu4s_zone_Asia_Hong_Kong[];
-static inline icu4s_zone icu4s_zone_Asia_Hong_Kong_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_hong_kong()") { icu4s_zone value = { icu4s_zone_Asia_Hong_Kong }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Hong_Kong_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_hong_kong()") { icu4s_zone value = { icu4s_zone_Asia_Hong_Kong }; return value; }
 extern const char icu4s_zone_Asia_Hovd[];
-static inline icu4s_zone icu4s_zone_Asia_Hovd_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_hovd()") { icu4s_zone value = { icu4s_zone_Asia_Hovd }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Hovd_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_hovd()") { icu4s_zone value = { icu4s_zone_Asia_Hovd }; return value; }
 extern const char icu4s_zone_Asia_Irkutsk[];
-static inline icu4s_zone icu4s_zone_Asia_Irkutsk_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_irkutsk()") { icu4s_zone value = { icu4s_zone_Asia_Irkutsk }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Irkutsk_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_irkutsk()") { icu4s_zone value = { icu4s_zone_Asia_Irkutsk }; return value; }
 extern const char icu4s_zone_Asia_Istanbul[];
-static inline icu4s_zone icu4s_zone_Asia_Istanbul_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_istanbul()") { icu4s_zone value = { icu4s_zone_Asia_Istanbul }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Istanbul_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_istanbul()") { icu4s_zone value = { icu4s_zone_Asia_Istanbul }; return value; }
 extern const char icu4s_zone_Asia_Jakarta[];
-static inline icu4s_zone icu4s_zone_Asia_Jakarta_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_jakarta()") { icu4s_zone value = { icu4s_zone_Asia_Jakarta }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Jakarta_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_jakarta()") { icu4s_zone value = { icu4s_zone_Asia_Jakarta }; return value; }
 extern const char icu4s_zone_Asia_Jayapura[];
-static inline icu4s_zone icu4s_zone_Asia_Jayapura_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_jayapura()") { icu4s_zone value = { icu4s_zone_Asia_Jayapura }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Jayapura_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_jayapura()") { icu4s_zone value = { icu4s_zone_Asia_Jayapura }; return value; }
 extern const char icu4s_zone_Asia_Jerusalem[];
-static inline icu4s_zone icu4s_zone_Asia_Jerusalem_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_jerusalem()") { icu4s_zone value = { icu4s_zone_Asia_Jerusalem }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Jerusalem_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_jerusalem()") { icu4s_zone value = { icu4s_zone_Asia_Jerusalem }; return value; }
 extern const char icu4s_zone_Asia_Kabul[];
-static inline icu4s_zone icu4s_zone_Asia_Kabul_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_kabul()") { icu4s_zone value = { icu4s_zone_Asia_Kabul }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Kabul_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_kabul()") { icu4s_zone value = { icu4s_zone_Asia_Kabul }; return value; }
 extern const char icu4s_zone_Asia_Kamchatka[];
-static inline icu4s_zone icu4s_zone_Asia_Kamchatka_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_kamchatka()") { icu4s_zone value = { icu4s_zone_Asia_Kamchatka }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Kamchatka_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_kamchatka()") { icu4s_zone value = { icu4s_zone_Asia_Kamchatka }; return value; }
 extern const char icu4s_zone_Asia_Karachi[];
-static inline icu4s_zone icu4s_zone_Asia_Karachi_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_karachi()") { icu4s_zone value = { icu4s_zone_Asia_Karachi }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Karachi_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_karachi()") { icu4s_zone value = { icu4s_zone_Asia_Karachi }; return value; }
 extern const char icu4s_zone_Asia_Kashgar[];
-static inline icu4s_zone icu4s_zone_Asia_Kashgar_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_kashgar()") { icu4s_zone value = { icu4s_zone_Asia_Kashgar }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Kashgar_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_kashgar()") { icu4s_zone value = { icu4s_zone_Asia_Kashgar }; return value; }
 extern const char icu4s_zone_Asia_Kathmandu[];
-static inline icu4s_zone icu4s_zone_Asia_Kathmandu_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_kathmandu()") { icu4s_zone value = { icu4s_zone_Asia_Kathmandu }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Kathmandu_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_kathmandu()") { icu4s_zone value = { icu4s_zone_Asia_Kathmandu }; return value; }
 extern const char icu4s_zone_Asia_Katmandu[];
-static inline icu4s_zone icu4s_zone_Asia_Katmandu_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_katmandu()") { icu4s_zone value = { icu4s_zone_Asia_Katmandu }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Katmandu_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_katmandu()") { icu4s_zone value = { icu4s_zone_Asia_Katmandu }; return value; }
 extern const char icu4s_zone_Asia_Khandyga[];
-static inline icu4s_zone icu4s_zone_Asia_Khandyga_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_khandyga()") { icu4s_zone value = { icu4s_zone_Asia_Khandyga }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Khandyga_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_khandyga()") { icu4s_zone value = { icu4s_zone_Asia_Khandyga }; return value; }
 extern const char icu4s_zone_Asia_Kolkata[];
-static inline icu4s_zone icu4s_zone_Asia_Kolkata_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_kolkata()") { icu4s_zone value = { icu4s_zone_Asia_Kolkata }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Kolkata_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_kolkata()") { icu4s_zone value = { icu4s_zone_Asia_Kolkata }; return value; }
 extern const char icu4s_zone_Asia_Krasnoyarsk[];
-static inline icu4s_zone icu4s_zone_Asia_Krasnoyarsk_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_krasnoyarsk()") { icu4s_zone value = { icu4s_zone_Asia_Krasnoyarsk }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Krasnoyarsk_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_krasnoyarsk()") { icu4s_zone value = { icu4s_zone_Asia_Krasnoyarsk }; return value; }
 extern const char icu4s_zone_Asia_Kuala_Lumpur[];
-static inline icu4s_zone icu4s_zone_Asia_Kuala_Lumpur_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_kuala_lumpur()") { icu4s_zone value = { icu4s_zone_Asia_Kuala_Lumpur }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Kuala_Lumpur_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_kuala_lumpur()") { icu4s_zone value = { icu4s_zone_Asia_Kuala_Lumpur }; return value; }
 extern const char icu4s_zone_Asia_Kuching[];
-static inline icu4s_zone icu4s_zone_Asia_Kuching_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_kuching()") { icu4s_zone value = { icu4s_zone_Asia_Kuching }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Kuching_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_kuching()") { icu4s_zone value = { icu4s_zone_Asia_Kuching }; return value; }
 extern const char icu4s_zone_Asia_Kuwait[];
-static inline icu4s_zone icu4s_zone_Asia_Kuwait_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_kuwait()") { icu4s_zone value = { icu4s_zone_Asia_Kuwait }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Kuwait_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_kuwait()") { icu4s_zone value = { icu4s_zone_Asia_Kuwait }; return value; }
 extern const char icu4s_zone_Asia_Macao[];
-static inline icu4s_zone icu4s_zone_Asia_Macao_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_macao()") { icu4s_zone value = { icu4s_zone_Asia_Macao }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Macao_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_macao()") { icu4s_zone value = { icu4s_zone_Asia_Macao }; return value; }
 extern const char icu4s_zone_Asia_Macau[];
-static inline icu4s_zone icu4s_zone_Asia_Macau_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_macau()") { icu4s_zone value = { icu4s_zone_Asia_Macau }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Macau_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_macau()") { icu4s_zone value = { icu4s_zone_Asia_Macau }; return value; }
 extern const char icu4s_zone_Asia_Magadan[];
-static inline icu4s_zone icu4s_zone_Asia_Magadan_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_magadan()") { icu4s_zone value = { icu4s_zone_Asia_Magadan }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Magadan_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_magadan()") { icu4s_zone value = { icu4s_zone_Asia_Magadan }; return value; }
 extern const char icu4s_zone_Asia_Makassar[];
-static inline icu4s_zone icu4s_zone_Asia_Makassar_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_makassar()") { icu4s_zone value = { icu4s_zone_Asia_Makassar }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Makassar_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_makassar()") { icu4s_zone value = { icu4s_zone_Asia_Makassar }; return value; }
 extern const char icu4s_zone_Asia_Manila[];
-static inline icu4s_zone icu4s_zone_Asia_Manila_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_manila()") { icu4s_zone value = { icu4s_zone_Asia_Manila }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Manila_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_manila()") { icu4s_zone value = { icu4s_zone_Asia_Manila }; return value; }
 extern const char icu4s_zone_Asia_Muscat[];
-static inline icu4s_zone icu4s_zone_Asia_Muscat_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_muscat()") { icu4s_zone value = { icu4s_zone_Asia_Muscat }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Muscat_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_muscat()") { icu4s_zone value = { icu4s_zone_Asia_Muscat }; return value; }
 extern const char icu4s_zone_Asia_Nicosia[];
-static inline icu4s_zone icu4s_zone_Asia_Nicosia_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_nicosia()") { icu4s_zone value = { icu4s_zone_Asia_Nicosia }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Nicosia_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_nicosia()") { icu4s_zone value = { icu4s_zone_Asia_Nicosia }; return value; }
 extern const char icu4s_zone_Asia_Novokuznetsk[];
-static inline icu4s_zone icu4s_zone_Asia_Novokuznetsk_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_novokuznetsk()") { icu4s_zone value = { icu4s_zone_Asia_Novokuznetsk }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Novokuznetsk_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_novokuznetsk()") { icu4s_zone value = { icu4s_zone_Asia_Novokuznetsk }; return value; }
 extern const char icu4s_zone_Asia_Novosibirsk[];
-static inline icu4s_zone icu4s_zone_Asia_Novosibirsk_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_novosibirsk()") { icu4s_zone value = { icu4s_zone_Asia_Novosibirsk }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Novosibirsk_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_novosibirsk()") { icu4s_zone value = { icu4s_zone_Asia_Novosibirsk }; return value; }
 extern const char icu4s_zone_Asia_Omsk[];
-static inline icu4s_zone icu4s_zone_Asia_Omsk_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_omsk()") { icu4s_zone value = { icu4s_zone_Asia_Omsk }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Omsk_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_omsk()") { icu4s_zone value = { icu4s_zone_Asia_Omsk }; return value; }
 extern const char icu4s_zone_Asia_Oral[];
-static inline icu4s_zone icu4s_zone_Asia_Oral_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_oral()") { icu4s_zone value = { icu4s_zone_Asia_Oral }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Oral_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_oral()") { icu4s_zone value = { icu4s_zone_Asia_Oral }; return value; }
 extern const char icu4s_zone_Asia_Phnom_Penh[];
-static inline icu4s_zone icu4s_zone_Asia_Phnom_Penh_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_phnom_penh()") { icu4s_zone value = { icu4s_zone_Asia_Phnom_Penh }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Phnom_Penh_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_phnom_penh()") { icu4s_zone value = { icu4s_zone_Asia_Phnom_Penh }; return value; }
 extern const char icu4s_zone_Asia_Pontianak[];
-static inline icu4s_zone icu4s_zone_Asia_Pontianak_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_pontianak()") { icu4s_zone value = { icu4s_zone_Asia_Pontianak }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Pontianak_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_pontianak()") { icu4s_zone value = { icu4s_zone_Asia_Pontianak }; return value; }
 extern const char icu4s_zone_Asia_Pyongyang[];
-static inline icu4s_zone icu4s_zone_Asia_Pyongyang_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_pyongyang()") { icu4s_zone value = { icu4s_zone_Asia_Pyongyang }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Pyongyang_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_pyongyang()") { icu4s_zone value = { icu4s_zone_Asia_Pyongyang }; return value; }
 extern const char icu4s_zone_Asia_Qatar[];
-static inline icu4s_zone icu4s_zone_Asia_Qatar_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_qatar()") { icu4s_zone value = { icu4s_zone_Asia_Qatar }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Qatar_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_qatar()") { icu4s_zone value = { icu4s_zone_Asia_Qatar }; return value; }
 extern const char icu4s_zone_Asia_Qostanay[];
-static inline icu4s_zone icu4s_zone_Asia_Qostanay_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_qostanay()") { icu4s_zone value = { icu4s_zone_Asia_Qostanay }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Qostanay_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_qostanay()") { icu4s_zone value = { icu4s_zone_Asia_Qostanay }; return value; }
 extern const char icu4s_zone_Asia_Qyzylorda[];
-static inline icu4s_zone icu4s_zone_Asia_Qyzylorda_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_qyzylorda()") { icu4s_zone value = { icu4s_zone_Asia_Qyzylorda }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Qyzylorda_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_qyzylorda()") { icu4s_zone value = { icu4s_zone_Asia_Qyzylorda }; return value; }
 extern const char icu4s_zone_Asia_Rangoon[];
-static inline icu4s_zone icu4s_zone_Asia_Rangoon_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_rangoon()") { icu4s_zone value = { icu4s_zone_Asia_Rangoon }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Rangoon_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_rangoon()") { icu4s_zone value = { icu4s_zone_Asia_Rangoon }; return value; }
 extern const char icu4s_zone_Asia_Riyadh[];
-static inline icu4s_zone icu4s_zone_Asia_Riyadh_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_riyadh()") { icu4s_zone value = { icu4s_zone_Asia_Riyadh }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Riyadh_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_riyadh()") { icu4s_zone value = { icu4s_zone_Asia_Riyadh }; return value; }
 extern const char icu4s_zone_Asia_Saigon[];
-static inline icu4s_zone icu4s_zone_Asia_Saigon_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_saigon()") { icu4s_zone value = { icu4s_zone_Asia_Saigon }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Saigon_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_saigon()") { icu4s_zone value = { icu4s_zone_Asia_Saigon }; return value; }
 extern const char icu4s_zone_Asia_Sakhalin[];
-static inline icu4s_zone icu4s_zone_Asia_Sakhalin_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_sakhalin()") { icu4s_zone value = { icu4s_zone_Asia_Sakhalin }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Sakhalin_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_sakhalin()") { icu4s_zone value = { icu4s_zone_Asia_Sakhalin }; return value; }
 extern const char icu4s_zone_Asia_Samarkand[];
-static inline icu4s_zone icu4s_zone_Asia_Samarkand_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_samarkand()") { icu4s_zone value = { icu4s_zone_Asia_Samarkand }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Samarkand_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_samarkand()") { icu4s_zone value = { icu4s_zone_Asia_Samarkand }; return value; }
 extern const char icu4s_zone_Asia_Seoul[];
-static inline icu4s_zone icu4s_zone_Asia_Seoul_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_seoul()") { icu4s_zone value = { icu4s_zone_Asia_Seoul }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Seoul_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_seoul()") { icu4s_zone value = { icu4s_zone_Asia_Seoul }; return value; }
 extern const char icu4s_zone_Asia_Shanghai[];
-static inline icu4s_zone icu4s_zone_Asia_Shanghai_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_shanghai()") { icu4s_zone value = { icu4s_zone_Asia_Shanghai }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Shanghai_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_shanghai()") { icu4s_zone value = { icu4s_zone_Asia_Shanghai }; return value; }
 extern const char icu4s_zone_Asia_Singapore[];
-static inline icu4s_zone icu4s_zone_Asia_Singapore_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_singapore()") { icu4s_zone value = { icu4s_zone_Asia_Singapore }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Singapore_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_singapore()") { icu4s_zone value = { icu4s_zone_Asia_Singapore }; return value; }
 extern const char icu4s_zone_Asia_Srednekolymsk[];
-static inline icu4s_zone icu4s_zone_Asia_Srednekolymsk_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_srednekolymsk()") { icu4s_zone value = { icu4s_zone_Asia_Srednekolymsk }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Srednekolymsk_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_srednekolymsk()") { icu4s_zone value = { icu4s_zone_Asia_Srednekolymsk }; return value; }
 extern const char icu4s_zone_Asia_Taipei[];
-static inline icu4s_zone icu4s_zone_Asia_Taipei_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_taipei()") { icu4s_zone value = { icu4s_zone_Asia_Taipei }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Taipei_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_taipei()") { icu4s_zone value = { icu4s_zone_Asia_Taipei }; return value; }
 extern const char icu4s_zone_Asia_Tashkent[];
-static inline icu4s_zone icu4s_zone_Asia_Tashkent_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_tashkent()") { icu4s_zone value = { icu4s_zone_Asia_Tashkent }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Tashkent_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_tashkent()") { icu4s_zone value = { icu4s_zone_Asia_Tashkent }; return value; }
 extern const char icu4s_zone_Asia_Tbilisi[];
-static inline icu4s_zone icu4s_zone_Asia_Tbilisi_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_tbilisi()") { icu4s_zone value = { icu4s_zone_Asia_Tbilisi }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Tbilisi_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_tbilisi()") { icu4s_zone value = { icu4s_zone_Asia_Tbilisi }; return value; }
 extern const char icu4s_zone_Asia_Tehran[];
-static inline icu4s_zone icu4s_zone_Asia_Tehran_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_tehran()") { icu4s_zone value = { icu4s_zone_Asia_Tehran }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Tehran_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_tehran()") { icu4s_zone value = { icu4s_zone_Asia_Tehran }; return value; }
 extern const char icu4s_zone_Asia_Tel_Aviv[];
-static inline icu4s_zone icu4s_zone_Asia_Tel_Aviv_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_tel_aviv()") { icu4s_zone value = { icu4s_zone_Asia_Tel_Aviv }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Tel_Aviv_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_tel_aviv()") { icu4s_zone value = { icu4s_zone_Asia_Tel_Aviv }; return value; }
 extern const char icu4s_zone_Asia_Thimbu[];
-static inline icu4s_zone icu4s_zone_Asia_Thimbu_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_thimbu()") { icu4s_zone value = { icu4s_zone_Asia_Thimbu }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Thimbu_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_thimbu()") { icu4s_zone value = { icu4s_zone_Asia_Thimbu }; return value; }
 extern const char icu4s_zone_Asia_Thimphu[];
-static inline icu4s_zone icu4s_zone_Asia_Thimphu_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_thimphu()") { icu4s_zone value = { icu4s_zone_Asia_Thimphu }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Thimphu_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_thimphu()") { icu4s_zone value = { icu4s_zone_Asia_Thimphu }; return value; }
 extern const char icu4s_zone_Asia_Tokyo[];
-static inline icu4s_zone icu4s_zone_Asia_Tokyo_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_tokyo()") { icu4s_zone value = { icu4s_zone_Asia_Tokyo }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Tokyo_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_tokyo()") { icu4s_zone value = { icu4s_zone_Asia_Tokyo }; return value; }
 extern const char icu4s_zone_Asia_Tomsk[];
-static inline icu4s_zone icu4s_zone_Asia_Tomsk_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_tomsk()") { icu4s_zone value = { icu4s_zone_Asia_Tomsk }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Tomsk_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_tomsk()") { icu4s_zone value = { icu4s_zone_Asia_Tomsk }; return value; }
 extern const char icu4s_zone_Asia_Ujung_Pandang[];
-static inline icu4s_zone icu4s_zone_Asia_Ujung_Pandang_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_ujung_pandang()") { icu4s_zone value = { icu4s_zone_Asia_Ujung_Pandang }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Ujung_Pandang_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_ujung_pandang()") { icu4s_zone value = { icu4s_zone_Asia_Ujung_Pandang }; return value; }
 extern const char icu4s_zone_Asia_Ulaanbaatar[];
-static inline icu4s_zone icu4s_zone_Asia_Ulaanbaatar_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_ulaanbaatar()") { icu4s_zone value = { icu4s_zone_Asia_Ulaanbaatar }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Ulaanbaatar_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_ulaanbaatar()") { icu4s_zone value = { icu4s_zone_Asia_Ulaanbaatar }; return value; }
 extern const char icu4s_zone_Asia_Ulan_Bator[];
-static inline icu4s_zone icu4s_zone_Asia_Ulan_Bator_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_ulan_bator()") { icu4s_zone value = { icu4s_zone_Asia_Ulan_Bator }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Ulan_Bator_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_ulan_bator()") { icu4s_zone value = { icu4s_zone_Asia_Ulan_Bator }; return value; }
 extern const char icu4s_zone_Asia_Urumqi[];
-static inline icu4s_zone icu4s_zone_Asia_Urumqi_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_urumqi()") { icu4s_zone value = { icu4s_zone_Asia_Urumqi }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Urumqi_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_urumqi()") { icu4s_zone value = { icu4s_zone_Asia_Urumqi }; return value; }
 extern const char icu4s_zone_Asia_Ust_Nera[];
-static inline icu4s_zone icu4s_zone_Asia_Ust_Nera_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_ust_nera()") { icu4s_zone value = { icu4s_zone_Asia_Ust_Nera }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Ust_Nera_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_ust_nera()") { icu4s_zone value = { icu4s_zone_Asia_Ust_Nera }; return value; }
 extern const char icu4s_zone_Asia_Vientiane[];
-static inline icu4s_zone icu4s_zone_Asia_Vientiane_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_vientiane()") { icu4s_zone value = { icu4s_zone_Asia_Vientiane }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Vientiane_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_vientiane()") { icu4s_zone value = { icu4s_zone_Asia_Vientiane }; return value; }
 extern const char icu4s_zone_Asia_Vladivostok[];
-static inline icu4s_zone icu4s_zone_Asia_Vladivostok_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_vladivostok()") { icu4s_zone value = { icu4s_zone_Asia_Vladivostok }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Vladivostok_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_vladivostok()") { icu4s_zone value = { icu4s_zone_Asia_Vladivostok }; return value; }
 extern const char icu4s_zone_Asia_Yakutsk[];
-static inline icu4s_zone icu4s_zone_Asia_Yakutsk_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_yakutsk()") { icu4s_zone value = { icu4s_zone_Asia_Yakutsk }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Yakutsk_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_yakutsk()") { icu4s_zone value = { icu4s_zone_Asia_Yakutsk }; return value; }
 extern const char icu4s_zone_Asia_Yangon[];
-static inline icu4s_zone icu4s_zone_Asia_Yangon_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_yangon()") { icu4s_zone value = { icu4s_zone_Asia_Yangon }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Yangon_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_yangon()") { icu4s_zone value = { icu4s_zone_Asia_Yangon }; return value; }
 extern const char icu4s_zone_Asia_Yekaterinburg[];
-static inline icu4s_zone icu4s_zone_Asia_Yekaterinburg_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_yekaterinburg()") { icu4s_zone value = { icu4s_zone_Asia_Yekaterinburg }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Yekaterinburg_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_yekaterinburg()") { icu4s_zone value = { icu4s_zone_Asia_Yekaterinburg }; return value; }
 extern const char icu4s_zone_Asia_Yerevan[];
-static inline icu4s_zone icu4s_zone_Asia_Yerevan_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.asia_yerevan()") { icu4s_zone value = { icu4s_zone_Asia_Yerevan }; return value; }
+static inline icu4s_zone icu4s_zone_Asia_Yerevan_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.asia_yerevan()") { icu4s_zone value = { icu4s_zone_Asia_Yerevan }; return value; }
 extern const char icu4s_zone_Atlantic_Azores[];
-static inline icu4s_zone icu4s_zone_Atlantic_Azores_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.atlantic_azores()") { icu4s_zone value = { icu4s_zone_Atlantic_Azores }; return value; }
+static inline icu4s_zone icu4s_zone_Atlantic_Azores_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.atlantic_azores()") { icu4s_zone value = { icu4s_zone_Atlantic_Azores }; return value; }
 extern const char icu4s_zone_Atlantic_Bermuda[];
-static inline icu4s_zone icu4s_zone_Atlantic_Bermuda_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.atlantic_bermuda()") { icu4s_zone value = { icu4s_zone_Atlantic_Bermuda }; return value; }
+static inline icu4s_zone icu4s_zone_Atlantic_Bermuda_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.atlantic_bermuda()") { icu4s_zone value = { icu4s_zone_Atlantic_Bermuda }; return value; }
 extern const char icu4s_zone_Atlantic_Canary[];
-static inline icu4s_zone icu4s_zone_Atlantic_Canary_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.atlantic_canary()") { icu4s_zone value = { icu4s_zone_Atlantic_Canary }; return value; }
+static inline icu4s_zone icu4s_zone_Atlantic_Canary_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.atlantic_canary()") { icu4s_zone value = { icu4s_zone_Atlantic_Canary }; return value; }
 extern const char icu4s_zone_Atlantic_Cape_Verde[];
-static inline icu4s_zone icu4s_zone_Atlantic_Cape_Verde_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.atlantic_cape_verde()") { icu4s_zone value = { icu4s_zone_Atlantic_Cape_Verde }; return value; }
+static inline icu4s_zone icu4s_zone_Atlantic_Cape_Verde_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.atlantic_cape_verde()") { icu4s_zone value = { icu4s_zone_Atlantic_Cape_Verde }; return value; }
 extern const char icu4s_zone_Atlantic_Faeroe[];
-static inline icu4s_zone icu4s_zone_Atlantic_Faeroe_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.atlantic_faeroe()") { icu4s_zone value = { icu4s_zone_Atlantic_Faeroe }; return value; }
+static inline icu4s_zone icu4s_zone_Atlantic_Faeroe_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.atlantic_faeroe()") { icu4s_zone value = { icu4s_zone_Atlantic_Faeroe }; return value; }
 extern const char icu4s_zone_Atlantic_Faroe[];
-static inline icu4s_zone icu4s_zone_Atlantic_Faroe_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.atlantic_faroe()") { icu4s_zone value = { icu4s_zone_Atlantic_Faroe }; return value; }
+static inline icu4s_zone icu4s_zone_Atlantic_Faroe_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.atlantic_faroe()") { icu4s_zone value = { icu4s_zone_Atlantic_Faroe }; return value; }
 extern const char icu4s_zone_Atlantic_Jan_Mayen[];
-static inline icu4s_zone icu4s_zone_Atlantic_Jan_Mayen_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.atlantic_jan_mayen()") { icu4s_zone value = { icu4s_zone_Atlantic_Jan_Mayen }; return value; }
+static inline icu4s_zone icu4s_zone_Atlantic_Jan_Mayen_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.atlantic_jan_mayen()") { icu4s_zone value = { icu4s_zone_Atlantic_Jan_Mayen }; return value; }
 extern const char icu4s_zone_Atlantic_Madeira[];
-static inline icu4s_zone icu4s_zone_Atlantic_Madeira_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.atlantic_madeira()") { icu4s_zone value = { icu4s_zone_Atlantic_Madeira }; return value; }
+static inline icu4s_zone icu4s_zone_Atlantic_Madeira_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.atlantic_madeira()") { icu4s_zone value = { icu4s_zone_Atlantic_Madeira }; return value; }
 extern const char icu4s_zone_Atlantic_Reykjavik[];
-static inline icu4s_zone icu4s_zone_Atlantic_Reykjavik_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.atlantic_reykjavik()") { icu4s_zone value = { icu4s_zone_Atlantic_Reykjavik }; return value; }
+static inline icu4s_zone icu4s_zone_Atlantic_Reykjavik_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.atlantic_reykjavik()") { icu4s_zone value = { icu4s_zone_Atlantic_Reykjavik }; return value; }
 extern const char icu4s_zone_Atlantic_South_Georgia[];
-static inline icu4s_zone icu4s_zone_Atlantic_South_Georgia_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.atlantic_south_georgia()") { icu4s_zone value = { icu4s_zone_Atlantic_South_Georgia }; return value; }
+static inline icu4s_zone icu4s_zone_Atlantic_South_Georgia_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.atlantic_south_georgia()") { icu4s_zone value = { icu4s_zone_Atlantic_South_Georgia }; return value; }
 extern const char icu4s_zone_Atlantic_St_Helena[];
-static inline icu4s_zone icu4s_zone_Atlantic_St_Helena_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.atlantic_st_helena()") { icu4s_zone value = { icu4s_zone_Atlantic_St_Helena }; return value; }
+static inline icu4s_zone icu4s_zone_Atlantic_St_Helena_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.atlantic_st_helena()") { icu4s_zone value = { icu4s_zone_Atlantic_St_Helena }; return value; }
 extern const char icu4s_zone_Atlantic_Stanley[];
-static inline icu4s_zone icu4s_zone_Atlantic_Stanley_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.atlantic_stanley()") { icu4s_zone value = { icu4s_zone_Atlantic_Stanley }; return value; }
+static inline icu4s_zone icu4s_zone_Atlantic_Stanley_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.atlantic_stanley()") { icu4s_zone value = { icu4s_zone_Atlantic_Stanley }; return value; }
 extern const char icu4s_zone_Australia_ACT[];
-static inline icu4s_zone icu4s_zone_Australia_ACT_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.australia_act()") { icu4s_zone value = { icu4s_zone_Australia_ACT }; return value; }
+static inline icu4s_zone icu4s_zone_Australia_ACT_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.australia_act()") { icu4s_zone value = { icu4s_zone_Australia_ACT }; return value; }
 extern const char icu4s_zone_Australia_Adelaide[];
-static inline icu4s_zone icu4s_zone_Australia_Adelaide_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.australia_adelaide()") { icu4s_zone value = { icu4s_zone_Australia_Adelaide }; return value; }
+static inline icu4s_zone icu4s_zone_Australia_Adelaide_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.australia_adelaide()") { icu4s_zone value = { icu4s_zone_Australia_Adelaide }; return value; }
 extern const char icu4s_zone_Australia_Brisbane[];
-static inline icu4s_zone icu4s_zone_Australia_Brisbane_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.australia_brisbane()") { icu4s_zone value = { icu4s_zone_Australia_Brisbane }; return value; }
+static inline icu4s_zone icu4s_zone_Australia_Brisbane_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.australia_brisbane()") { icu4s_zone value = { icu4s_zone_Australia_Brisbane }; return value; }
 extern const char icu4s_zone_Australia_Broken_Hill[];
-static inline icu4s_zone icu4s_zone_Australia_Broken_Hill_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.australia_broken_hill()") { icu4s_zone value = { icu4s_zone_Australia_Broken_Hill }; return value; }
+static inline icu4s_zone icu4s_zone_Australia_Broken_Hill_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.australia_broken_hill()") { icu4s_zone value = { icu4s_zone_Australia_Broken_Hill }; return value; }
 extern const char icu4s_zone_Australia_Canberra[];
-static inline icu4s_zone icu4s_zone_Australia_Canberra_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.australia_canberra()") { icu4s_zone value = { icu4s_zone_Australia_Canberra }; return value; }
+static inline icu4s_zone icu4s_zone_Australia_Canberra_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.australia_canberra()") { icu4s_zone value = { icu4s_zone_Australia_Canberra }; return value; }
 extern const char icu4s_zone_Australia_Currie[];
-static inline icu4s_zone icu4s_zone_Australia_Currie_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.australia_currie()") { icu4s_zone value = { icu4s_zone_Australia_Currie }; return value; }
+static inline icu4s_zone icu4s_zone_Australia_Currie_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.australia_currie()") { icu4s_zone value = { icu4s_zone_Australia_Currie }; return value; }
 extern const char icu4s_zone_Australia_Darwin[];
-static inline icu4s_zone icu4s_zone_Australia_Darwin_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.australia_darwin()") { icu4s_zone value = { icu4s_zone_Australia_Darwin }; return value; }
+static inline icu4s_zone icu4s_zone_Australia_Darwin_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.australia_darwin()") { icu4s_zone value = { icu4s_zone_Australia_Darwin }; return value; }
 extern const char icu4s_zone_Australia_Eucla[];
-static inline icu4s_zone icu4s_zone_Australia_Eucla_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.australia_eucla()") { icu4s_zone value = { icu4s_zone_Australia_Eucla }; return value; }
+static inline icu4s_zone icu4s_zone_Australia_Eucla_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.australia_eucla()") { icu4s_zone value = { icu4s_zone_Australia_Eucla }; return value; }
 extern const char icu4s_zone_Australia_Hobart[];
-static inline icu4s_zone icu4s_zone_Australia_Hobart_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.australia_hobart()") { icu4s_zone value = { icu4s_zone_Australia_Hobart }; return value; }
+static inline icu4s_zone icu4s_zone_Australia_Hobart_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.australia_hobart()") { icu4s_zone value = { icu4s_zone_Australia_Hobart }; return value; }
 extern const char icu4s_zone_Australia_LHI[];
-static inline icu4s_zone icu4s_zone_Australia_LHI_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.australia_lhi()") { icu4s_zone value = { icu4s_zone_Australia_LHI }; return value; }
+static inline icu4s_zone icu4s_zone_Australia_LHI_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.australia_lhi()") { icu4s_zone value = { icu4s_zone_Australia_LHI }; return value; }
 extern const char icu4s_zone_Australia_Lindeman[];
-static inline icu4s_zone icu4s_zone_Australia_Lindeman_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.australia_lindeman()") { icu4s_zone value = { icu4s_zone_Australia_Lindeman }; return value; }
+static inline icu4s_zone icu4s_zone_Australia_Lindeman_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.australia_lindeman()") { icu4s_zone value = { icu4s_zone_Australia_Lindeman }; return value; }
 extern const char icu4s_zone_Australia_Lord_Howe[];
-static inline icu4s_zone icu4s_zone_Australia_Lord_Howe_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.australia_lord_howe()") { icu4s_zone value = { icu4s_zone_Australia_Lord_Howe }; return value; }
+static inline icu4s_zone icu4s_zone_Australia_Lord_Howe_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.australia_lord_howe()") { icu4s_zone value = { icu4s_zone_Australia_Lord_Howe }; return value; }
 extern const char icu4s_zone_Australia_Melbourne[];
-static inline icu4s_zone icu4s_zone_Australia_Melbourne_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.australia_melbourne()") { icu4s_zone value = { icu4s_zone_Australia_Melbourne }; return value; }
+static inline icu4s_zone icu4s_zone_Australia_Melbourne_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.australia_melbourne()") { icu4s_zone value = { icu4s_zone_Australia_Melbourne }; return value; }
 extern const char icu4s_zone_Australia_NSW[];
-static inline icu4s_zone icu4s_zone_Australia_NSW_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.australia_nsw()") { icu4s_zone value = { icu4s_zone_Australia_NSW }; return value; }
+static inline icu4s_zone icu4s_zone_Australia_NSW_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.australia_nsw()") { icu4s_zone value = { icu4s_zone_Australia_NSW }; return value; }
 extern const char icu4s_zone_Australia_North[];
-static inline icu4s_zone icu4s_zone_Australia_North_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.australia_north()") { icu4s_zone value = { icu4s_zone_Australia_North }; return value; }
+static inline icu4s_zone icu4s_zone_Australia_North_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.australia_north()") { icu4s_zone value = { icu4s_zone_Australia_North }; return value; }
 extern const char icu4s_zone_Australia_Perth[];
-static inline icu4s_zone icu4s_zone_Australia_Perth_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.australia_perth()") { icu4s_zone value = { icu4s_zone_Australia_Perth }; return value; }
+static inline icu4s_zone icu4s_zone_Australia_Perth_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.australia_perth()") { icu4s_zone value = { icu4s_zone_Australia_Perth }; return value; }
 extern const char icu4s_zone_Australia_Queensland[];
-static inline icu4s_zone icu4s_zone_Australia_Queensland_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.australia_queensland()") { icu4s_zone value = { icu4s_zone_Australia_Queensland }; return value; }
+static inline icu4s_zone icu4s_zone_Australia_Queensland_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.australia_queensland()") { icu4s_zone value = { icu4s_zone_Australia_Queensland }; return value; }
 extern const char icu4s_zone_Australia_South[];
-static inline icu4s_zone icu4s_zone_Australia_South_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.australia_south()") { icu4s_zone value = { icu4s_zone_Australia_South }; return value; }
+static inline icu4s_zone icu4s_zone_Australia_South_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.australia_south()") { icu4s_zone value = { icu4s_zone_Australia_South }; return value; }
 extern const char icu4s_zone_Australia_Sydney[];
-static inline icu4s_zone icu4s_zone_Australia_Sydney_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.australia_sydney()") { icu4s_zone value = { icu4s_zone_Australia_Sydney }; return value; }
+static inline icu4s_zone icu4s_zone_Australia_Sydney_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.australia_sydney()") { icu4s_zone value = { icu4s_zone_Australia_Sydney }; return value; }
 extern const char icu4s_zone_Australia_Tasmania[];
-static inline icu4s_zone icu4s_zone_Australia_Tasmania_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.australia_tasmania()") { icu4s_zone value = { icu4s_zone_Australia_Tasmania }; return value; }
+static inline icu4s_zone icu4s_zone_Australia_Tasmania_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.australia_tasmania()") { icu4s_zone value = { icu4s_zone_Australia_Tasmania }; return value; }
 extern const char icu4s_zone_Australia_Victoria[];
-static inline icu4s_zone icu4s_zone_Australia_Victoria_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.australia_victoria()") { icu4s_zone value = { icu4s_zone_Australia_Victoria }; return value; }
+static inline icu4s_zone icu4s_zone_Australia_Victoria_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.australia_victoria()") { icu4s_zone value = { icu4s_zone_Australia_Victoria }; return value; }
 extern const char icu4s_zone_Australia_West[];
-static inline icu4s_zone icu4s_zone_Australia_West_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.australia_west()") { icu4s_zone value = { icu4s_zone_Australia_West }; return value; }
+static inline icu4s_zone icu4s_zone_Australia_West_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.australia_west()") { icu4s_zone value = { icu4s_zone_Australia_West }; return value; }
 extern const char icu4s_zone_Australia_Yancowinna[];
-static inline icu4s_zone icu4s_zone_Australia_Yancowinna_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.australia_yancowinna()") { icu4s_zone value = { icu4s_zone_Australia_Yancowinna }; return value; }
+static inline icu4s_zone icu4s_zone_Australia_Yancowinna_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.australia_yancowinna()") { icu4s_zone value = { icu4s_zone_Australia_Yancowinna }; return value; }
 extern const char icu4s_zone_BET[];
-static inline icu4s_zone icu4s_zone_BET_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.bet()") { icu4s_zone value = { icu4s_zone_BET }; return value; }
+static inline icu4s_zone icu4s_zone_BET_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.bet()") { icu4s_zone value = { icu4s_zone_BET }; return value; }
 extern const char icu4s_zone_BST[];
-static inline icu4s_zone icu4s_zone_BST_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.bst()") { icu4s_zone value = { icu4s_zone_BST }; return value; }
+static inline icu4s_zone icu4s_zone_BST_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.bst()") { icu4s_zone value = { icu4s_zone_BST }; return value; }
 extern const char icu4s_zone_Brazil_Acre[];
-static inline icu4s_zone icu4s_zone_Brazil_Acre_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.brazil_acre()") { icu4s_zone value = { icu4s_zone_Brazil_Acre }; return value; }
+static inline icu4s_zone icu4s_zone_Brazil_Acre_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.brazil_acre()") { icu4s_zone value = { icu4s_zone_Brazil_Acre }; return value; }
 extern const char icu4s_zone_Brazil_DeNoronha[];
-static inline icu4s_zone icu4s_zone_Brazil_DeNoronha_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.brazil_denoronha()") { icu4s_zone value = { icu4s_zone_Brazil_DeNoronha }; return value; }
+static inline icu4s_zone icu4s_zone_Brazil_DeNoronha_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.brazil_denoronha()") { icu4s_zone value = { icu4s_zone_Brazil_DeNoronha }; return value; }
 extern const char icu4s_zone_Brazil_East[];
-static inline icu4s_zone icu4s_zone_Brazil_East_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.brazil_east()") { icu4s_zone value = { icu4s_zone_Brazil_East }; return value; }
+static inline icu4s_zone icu4s_zone_Brazil_East_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.brazil_east()") { icu4s_zone value = { icu4s_zone_Brazil_East }; return value; }
 extern const char icu4s_zone_Brazil_West[];
-static inline icu4s_zone icu4s_zone_Brazil_West_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.brazil_west()") { icu4s_zone value = { icu4s_zone_Brazil_West }; return value; }
+static inline icu4s_zone icu4s_zone_Brazil_West_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.brazil_west()") { icu4s_zone value = { icu4s_zone_Brazil_West }; return value; }
 extern const char icu4s_zone_CAT[];
-static inline icu4s_zone icu4s_zone_CAT_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.cat()") { icu4s_zone value = { icu4s_zone_CAT }; return value; }
+static inline icu4s_zone icu4s_zone_CAT_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.cat()") { icu4s_zone value = { icu4s_zone_CAT }; return value; }
 extern const char icu4s_zone_CET[];
-static inline icu4s_zone icu4s_zone_CET_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.cet()") { icu4s_zone value = { icu4s_zone_CET }; return value; }
+static inline icu4s_zone icu4s_zone_CET_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.cet()") { icu4s_zone value = { icu4s_zone_CET }; return value; }
 extern const char icu4s_zone_CNT[];
-static inline icu4s_zone icu4s_zone_CNT_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.cnt()") { icu4s_zone value = { icu4s_zone_CNT }; return value; }
+static inline icu4s_zone icu4s_zone_CNT_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.cnt()") { icu4s_zone value = { icu4s_zone_CNT }; return value; }
 extern const char icu4s_zone_CST[];
-static inline icu4s_zone icu4s_zone_CST_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.cst()") { icu4s_zone value = { icu4s_zone_CST }; return value; }
+static inline icu4s_zone icu4s_zone_CST_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.cst()") { icu4s_zone value = { icu4s_zone_CST }; return value; }
 extern const char icu4s_zone_CST6CDT[];
-static inline icu4s_zone icu4s_zone_CST6CDT_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.cst6cdt()") { icu4s_zone value = { icu4s_zone_CST6CDT }; return value; }
+static inline icu4s_zone icu4s_zone_CST6CDT_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.cst6cdt()") { icu4s_zone value = { icu4s_zone_CST6CDT }; return value; }
 extern const char icu4s_zone_CTT[];
-static inline icu4s_zone icu4s_zone_CTT_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.ctt()") { icu4s_zone value = { icu4s_zone_CTT }; return value; }
+static inline icu4s_zone icu4s_zone_CTT_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.ctt()") { icu4s_zone value = { icu4s_zone_CTT }; return value; }
 extern const char icu4s_zone_Canada_Atlantic[];
-static inline icu4s_zone icu4s_zone_Canada_Atlantic_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.canada_atlantic()") { icu4s_zone value = { icu4s_zone_Canada_Atlantic }; return value; }
+static inline icu4s_zone icu4s_zone_Canada_Atlantic_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.canada_atlantic()") { icu4s_zone value = { icu4s_zone_Canada_Atlantic }; return value; }
 extern const char icu4s_zone_Canada_Central[];
-static inline icu4s_zone icu4s_zone_Canada_Central_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.canada_central()") { icu4s_zone value = { icu4s_zone_Canada_Central }; return value; }
+static inline icu4s_zone icu4s_zone_Canada_Central_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.canada_central()") { icu4s_zone value = { icu4s_zone_Canada_Central }; return value; }
 extern const char icu4s_zone_Canada_East_Saskatchewan[];
-static inline icu4s_zone icu4s_zone_Canada_East_Saskatchewan_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.canada_east_saskatchewan()") { icu4s_zone value = { icu4s_zone_Canada_East_Saskatchewan }; return value; }
+static inline icu4s_zone icu4s_zone_Canada_East_Saskatchewan_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.canada_east_saskatchewan()") { icu4s_zone value = { icu4s_zone_Canada_East_Saskatchewan }; return value; }
 extern const char icu4s_zone_Canada_Eastern[];
-static inline icu4s_zone icu4s_zone_Canada_Eastern_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.canada_eastern()") { icu4s_zone value = { icu4s_zone_Canada_Eastern }; return value; }
+static inline icu4s_zone icu4s_zone_Canada_Eastern_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.canada_eastern()") { icu4s_zone value = { icu4s_zone_Canada_Eastern }; return value; }
 extern const char icu4s_zone_Canada_Mountain[];
-static inline icu4s_zone icu4s_zone_Canada_Mountain_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.canada_mountain()") { icu4s_zone value = { icu4s_zone_Canada_Mountain }; return value; }
+static inline icu4s_zone icu4s_zone_Canada_Mountain_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.canada_mountain()") { icu4s_zone value = { icu4s_zone_Canada_Mountain }; return value; }
 extern const char icu4s_zone_Canada_Newfoundland[];
-static inline icu4s_zone icu4s_zone_Canada_Newfoundland_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.canada_newfoundland()") { icu4s_zone value = { icu4s_zone_Canada_Newfoundland }; return value; }
+static inline icu4s_zone icu4s_zone_Canada_Newfoundland_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.canada_newfoundland()") { icu4s_zone value = { icu4s_zone_Canada_Newfoundland }; return value; }
 extern const char icu4s_zone_Canada_Pacific[];
-static inline icu4s_zone icu4s_zone_Canada_Pacific_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.canada_pacific()") { icu4s_zone value = { icu4s_zone_Canada_Pacific }; return value; }
+static inline icu4s_zone icu4s_zone_Canada_Pacific_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.canada_pacific()") { icu4s_zone value = { icu4s_zone_Canada_Pacific }; return value; }
 extern const char icu4s_zone_Canada_Saskatchewan[];
-static inline icu4s_zone icu4s_zone_Canada_Saskatchewan_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.canada_saskatchewan()") { icu4s_zone value = { icu4s_zone_Canada_Saskatchewan }; return value; }
+static inline icu4s_zone icu4s_zone_Canada_Saskatchewan_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.canada_saskatchewan()") { icu4s_zone value = { icu4s_zone_Canada_Saskatchewan }; return value; }
 extern const char icu4s_zone_Canada_Yukon[];
-static inline icu4s_zone icu4s_zone_Canada_Yukon_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.canada_yukon()") { icu4s_zone value = { icu4s_zone_Canada_Yukon }; return value; }
+static inline icu4s_zone icu4s_zone_Canada_Yukon_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.canada_yukon()") { icu4s_zone value = { icu4s_zone_Canada_Yukon }; return value; }
 extern const char icu4s_zone_Chile_Continental[];
-static inline icu4s_zone icu4s_zone_Chile_Continental_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.chile_continental()") { icu4s_zone value = { icu4s_zone_Chile_Continental }; return value; }
+static inline icu4s_zone icu4s_zone_Chile_Continental_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.chile_continental()") { icu4s_zone value = { icu4s_zone_Chile_Continental }; return value; }
 extern const char icu4s_zone_Chile_EasterIsland[];
-static inline icu4s_zone icu4s_zone_Chile_EasterIsland_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.chile_easterisland()") { icu4s_zone value = { icu4s_zone_Chile_EasterIsland }; return value; }
+static inline icu4s_zone icu4s_zone_Chile_EasterIsland_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.chile_easterisland()") { icu4s_zone value = { icu4s_zone_Chile_EasterIsland }; return value; }
 extern const char icu4s_zone_Cuba[];
-static inline icu4s_zone icu4s_zone_Cuba_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.cuba()") { icu4s_zone value = { icu4s_zone_Cuba }; return value; }
+static inline icu4s_zone icu4s_zone_Cuba_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.cuba()") { icu4s_zone value = { icu4s_zone_Cuba }; return value; }
 extern const char icu4s_zone_EAT[];
-static inline icu4s_zone icu4s_zone_EAT_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.eat()") { icu4s_zone value = { icu4s_zone_EAT }; return value; }
+static inline icu4s_zone icu4s_zone_EAT_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.eat()") { icu4s_zone value = { icu4s_zone_EAT }; return value; }
 extern const char icu4s_zone_ECT[];
-static inline icu4s_zone icu4s_zone_ECT_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.ect()") { icu4s_zone value = { icu4s_zone_ECT }; return value; }
+static inline icu4s_zone icu4s_zone_ECT_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.ect()") { icu4s_zone value = { icu4s_zone_ECT }; return value; }
 extern const char icu4s_zone_EET[];
-static inline icu4s_zone icu4s_zone_EET_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.eet()") { icu4s_zone value = { icu4s_zone_EET }; return value; }
+static inline icu4s_zone icu4s_zone_EET_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.eet()") { icu4s_zone value = { icu4s_zone_EET }; return value; }
 extern const char icu4s_zone_EST[];
-static inline icu4s_zone icu4s_zone_EST_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.est()") { icu4s_zone value = { icu4s_zone_EST }; return value; }
+static inline icu4s_zone icu4s_zone_EST_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.est()") { icu4s_zone value = { icu4s_zone_EST }; return value; }
 extern const char icu4s_zone_EST5EDT[];
-static inline icu4s_zone icu4s_zone_EST5EDT_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.est5edt()") { icu4s_zone value = { icu4s_zone_EST5EDT }; return value; }
+static inline icu4s_zone icu4s_zone_EST5EDT_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.est5edt()") { icu4s_zone value = { icu4s_zone_EST5EDT }; return value; }
 extern const char icu4s_zone_Egypt[];
-static inline icu4s_zone icu4s_zone_Egypt_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.egypt()") { icu4s_zone value = { icu4s_zone_Egypt }; return value; }
+static inline icu4s_zone icu4s_zone_Egypt_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.egypt()") { icu4s_zone value = { icu4s_zone_Egypt }; return value; }
 extern const char icu4s_zone_Eire[];
-static inline icu4s_zone icu4s_zone_Eire_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.eire()") { icu4s_zone value = { icu4s_zone_Eire }; return value; }
+static inline icu4s_zone icu4s_zone_Eire_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.eire()") { icu4s_zone value = { icu4s_zone_Eire }; return value; }
 extern const char icu4s_zone_Etc_GMT[];
-static inline icu4s_zone icu4s_zone_Etc_GMT_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.etc_gmt()") { icu4s_zone value = { icu4s_zone_Etc_GMT }; return value; }
+static inline icu4s_zone icu4s_zone_Etc_GMT_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.etc_gmt()") { icu4s_zone value = { icu4s_zone_Etc_GMT }; return value; }
 extern const char icu4s_zone_Etc_GMT_plus_0[];
-static inline icu4s_zone icu4s_zone_Etc_GMT_plus_0_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.etc_gmt_plus_0()") { icu4s_zone value = { icu4s_zone_Etc_GMT_plus_0 }; return value; }
+static inline icu4s_zone icu4s_zone_Etc_GMT_plus_0_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.etc_gmt_plus_0()") { icu4s_zone value = { icu4s_zone_Etc_GMT_plus_0 }; return value; }
 extern const char icu4s_zone_Etc_GMT_plus_1[];
-static inline icu4s_zone icu4s_zone_Etc_GMT_plus_1_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.etc_gmt_plus_1()") { icu4s_zone value = { icu4s_zone_Etc_GMT_plus_1 }; return value; }
+static inline icu4s_zone icu4s_zone_Etc_GMT_plus_1_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.etc_gmt_plus_1()") { icu4s_zone value = { icu4s_zone_Etc_GMT_plus_1 }; return value; }
 extern const char icu4s_zone_Etc_GMT_plus_10[];
-static inline icu4s_zone icu4s_zone_Etc_GMT_plus_10_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.etc_gmt_plus_10()") { icu4s_zone value = { icu4s_zone_Etc_GMT_plus_10 }; return value; }
+static inline icu4s_zone icu4s_zone_Etc_GMT_plus_10_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.etc_gmt_plus_10()") { icu4s_zone value = { icu4s_zone_Etc_GMT_plus_10 }; return value; }
 extern const char icu4s_zone_Etc_GMT_plus_11[];
-static inline icu4s_zone icu4s_zone_Etc_GMT_plus_11_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.etc_gmt_plus_11()") { icu4s_zone value = { icu4s_zone_Etc_GMT_plus_11 }; return value; }
+static inline icu4s_zone icu4s_zone_Etc_GMT_plus_11_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.etc_gmt_plus_11()") { icu4s_zone value = { icu4s_zone_Etc_GMT_plus_11 }; return value; }
 extern const char icu4s_zone_Etc_GMT_plus_12[];
-static inline icu4s_zone icu4s_zone_Etc_GMT_plus_12_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.etc_gmt_plus_12()") { icu4s_zone value = { icu4s_zone_Etc_GMT_plus_12 }; return value; }
+static inline icu4s_zone icu4s_zone_Etc_GMT_plus_12_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.etc_gmt_plus_12()") { icu4s_zone value = { icu4s_zone_Etc_GMT_plus_12 }; return value; }
 extern const char icu4s_zone_Etc_GMT_plus_2[];
-static inline icu4s_zone icu4s_zone_Etc_GMT_plus_2_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.etc_gmt_plus_2()") { icu4s_zone value = { icu4s_zone_Etc_GMT_plus_2 }; return value; }
+static inline icu4s_zone icu4s_zone_Etc_GMT_plus_2_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.etc_gmt_plus_2()") { icu4s_zone value = { icu4s_zone_Etc_GMT_plus_2 }; return value; }
 extern const char icu4s_zone_Etc_GMT_plus_3[];
-static inline icu4s_zone icu4s_zone_Etc_GMT_plus_3_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.etc_gmt_plus_3()") { icu4s_zone value = { icu4s_zone_Etc_GMT_plus_3 }; return value; }
+static inline icu4s_zone icu4s_zone_Etc_GMT_plus_3_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.etc_gmt_plus_3()") { icu4s_zone value = { icu4s_zone_Etc_GMT_plus_3 }; return value; }
 extern const char icu4s_zone_Etc_GMT_plus_4[];
-static inline icu4s_zone icu4s_zone_Etc_GMT_plus_4_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.etc_gmt_plus_4()") { icu4s_zone value = { icu4s_zone_Etc_GMT_plus_4 }; return value; }
+static inline icu4s_zone icu4s_zone_Etc_GMT_plus_4_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.etc_gmt_plus_4()") { icu4s_zone value = { icu4s_zone_Etc_GMT_plus_4 }; return value; }
 extern const char icu4s_zone_Etc_GMT_plus_5[];
-static inline icu4s_zone icu4s_zone_Etc_GMT_plus_5_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.etc_gmt_plus_5()") { icu4s_zone value = { icu4s_zone_Etc_GMT_plus_5 }; return value; }
+static inline icu4s_zone icu4s_zone_Etc_GMT_plus_5_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.etc_gmt_plus_5()") { icu4s_zone value = { icu4s_zone_Etc_GMT_plus_5 }; return value; }
 extern const char icu4s_zone_Etc_GMT_plus_6[];
-static inline icu4s_zone icu4s_zone_Etc_GMT_plus_6_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.etc_gmt_plus_6()") { icu4s_zone value = { icu4s_zone_Etc_GMT_plus_6 }; return value; }
+static inline icu4s_zone icu4s_zone_Etc_GMT_plus_6_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.etc_gmt_plus_6()") { icu4s_zone value = { icu4s_zone_Etc_GMT_plus_6 }; return value; }
 extern const char icu4s_zone_Etc_GMT_plus_7[];
-static inline icu4s_zone icu4s_zone_Etc_GMT_plus_7_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.etc_gmt_plus_7()") { icu4s_zone value = { icu4s_zone_Etc_GMT_plus_7 }; return value; }
+static inline icu4s_zone icu4s_zone_Etc_GMT_plus_7_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.etc_gmt_plus_7()") { icu4s_zone value = { icu4s_zone_Etc_GMT_plus_7 }; return value; }
 extern const char icu4s_zone_Etc_GMT_plus_8[];
-static inline icu4s_zone icu4s_zone_Etc_GMT_plus_8_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.etc_gmt_plus_8()") { icu4s_zone value = { icu4s_zone_Etc_GMT_plus_8 }; return value; }
+static inline icu4s_zone icu4s_zone_Etc_GMT_plus_8_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.etc_gmt_plus_8()") { icu4s_zone value = { icu4s_zone_Etc_GMT_plus_8 }; return value; }
 extern const char icu4s_zone_Etc_GMT_plus_9[];
-static inline icu4s_zone icu4s_zone_Etc_GMT_plus_9_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.etc_gmt_plus_9()") { icu4s_zone value = { icu4s_zone_Etc_GMT_plus_9 }; return value; }
+static inline icu4s_zone icu4s_zone_Etc_GMT_plus_9_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.etc_gmt_plus_9()") { icu4s_zone value = { icu4s_zone_Etc_GMT_plus_9 }; return value; }
 extern const char icu4s_zone_Etc_GMT_minus_0[];
-static inline icu4s_zone icu4s_zone_Etc_GMT_minus_0_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.etc_gmt_minus_0()") { icu4s_zone value = { icu4s_zone_Etc_GMT_minus_0 }; return value; }
+static inline icu4s_zone icu4s_zone_Etc_GMT_minus_0_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.etc_gmt_minus_0()") { icu4s_zone value = { icu4s_zone_Etc_GMT_minus_0 }; return value; }
 extern const char icu4s_zone_Etc_GMT_minus_1[];
-static inline icu4s_zone icu4s_zone_Etc_GMT_minus_1_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.etc_gmt_minus_1()") { icu4s_zone value = { icu4s_zone_Etc_GMT_minus_1 }; return value; }
+static inline icu4s_zone icu4s_zone_Etc_GMT_minus_1_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.etc_gmt_minus_1()") { icu4s_zone value = { icu4s_zone_Etc_GMT_minus_1 }; return value; }
 extern const char icu4s_zone_Etc_GMT_minus_10[];
-static inline icu4s_zone icu4s_zone_Etc_GMT_minus_10_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.etc_gmt_minus_10()") { icu4s_zone value = { icu4s_zone_Etc_GMT_minus_10 }; return value; }
+static inline icu4s_zone icu4s_zone_Etc_GMT_minus_10_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.etc_gmt_minus_10()") { icu4s_zone value = { icu4s_zone_Etc_GMT_minus_10 }; return value; }
 extern const char icu4s_zone_Etc_GMT_minus_11[];
-static inline icu4s_zone icu4s_zone_Etc_GMT_minus_11_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.etc_gmt_minus_11()") { icu4s_zone value = { icu4s_zone_Etc_GMT_minus_11 }; return value; }
+static inline icu4s_zone icu4s_zone_Etc_GMT_minus_11_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.etc_gmt_minus_11()") { icu4s_zone value = { icu4s_zone_Etc_GMT_minus_11 }; return value; }
 extern const char icu4s_zone_Etc_GMT_minus_12[];
-static inline icu4s_zone icu4s_zone_Etc_GMT_minus_12_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.etc_gmt_minus_12()") { icu4s_zone value = { icu4s_zone_Etc_GMT_minus_12 }; return value; }
+static inline icu4s_zone icu4s_zone_Etc_GMT_minus_12_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.etc_gmt_minus_12()") { icu4s_zone value = { icu4s_zone_Etc_GMT_minus_12 }; return value; }
 extern const char icu4s_zone_Etc_GMT_minus_13[];
-static inline icu4s_zone icu4s_zone_Etc_GMT_minus_13_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.etc_gmt_minus_13()") { icu4s_zone value = { icu4s_zone_Etc_GMT_minus_13 }; return value; }
+static inline icu4s_zone icu4s_zone_Etc_GMT_minus_13_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.etc_gmt_minus_13()") { icu4s_zone value = { icu4s_zone_Etc_GMT_minus_13 }; return value; }
 extern const char icu4s_zone_Etc_GMT_minus_14[];
-static inline icu4s_zone icu4s_zone_Etc_GMT_minus_14_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.etc_gmt_minus_14()") { icu4s_zone value = { icu4s_zone_Etc_GMT_minus_14 }; return value; }
+static inline icu4s_zone icu4s_zone_Etc_GMT_minus_14_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.etc_gmt_minus_14()") { icu4s_zone value = { icu4s_zone_Etc_GMT_minus_14 }; return value; }
 extern const char icu4s_zone_Etc_GMT_minus_2[];
-static inline icu4s_zone icu4s_zone_Etc_GMT_minus_2_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.etc_gmt_minus_2()") { icu4s_zone value = { icu4s_zone_Etc_GMT_minus_2 }; return value; }
+static inline icu4s_zone icu4s_zone_Etc_GMT_minus_2_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.etc_gmt_minus_2()") { icu4s_zone value = { icu4s_zone_Etc_GMT_minus_2 }; return value; }
 extern const char icu4s_zone_Etc_GMT_minus_3[];
-static inline icu4s_zone icu4s_zone_Etc_GMT_minus_3_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.etc_gmt_minus_3()") { icu4s_zone value = { icu4s_zone_Etc_GMT_minus_3 }; return value; }
+static inline icu4s_zone icu4s_zone_Etc_GMT_minus_3_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.etc_gmt_minus_3()") { icu4s_zone value = { icu4s_zone_Etc_GMT_minus_3 }; return value; }
 extern const char icu4s_zone_Etc_GMT_minus_4[];
-static inline icu4s_zone icu4s_zone_Etc_GMT_minus_4_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.etc_gmt_minus_4()") { icu4s_zone value = { icu4s_zone_Etc_GMT_minus_4 }; return value; }
+static inline icu4s_zone icu4s_zone_Etc_GMT_minus_4_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.etc_gmt_minus_4()") { icu4s_zone value = { icu4s_zone_Etc_GMT_minus_4 }; return value; }
 extern const char icu4s_zone_Etc_GMT_minus_5[];
-static inline icu4s_zone icu4s_zone_Etc_GMT_minus_5_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.etc_gmt_minus_5()") { icu4s_zone value = { icu4s_zone_Etc_GMT_minus_5 }; return value; }
+static inline icu4s_zone icu4s_zone_Etc_GMT_minus_5_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.etc_gmt_minus_5()") { icu4s_zone value = { icu4s_zone_Etc_GMT_minus_5 }; return value; }
 extern const char icu4s_zone_Etc_GMT_minus_6[];
-static inline icu4s_zone icu4s_zone_Etc_GMT_minus_6_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.etc_gmt_minus_6()") { icu4s_zone value = { icu4s_zone_Etc_GMT_minus_6 }; return value; }
+static inline icu4s_zone icu4s_zone_Etc_GMT_minus_6_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.etc_gmt_minus_6()") { icu4s_zone value = { icu4s_zone_Etc_GMT_minus_6 }; return value; }
 extern const char icu4s_zone_Etc_GMT_minus_7[];
-static inline icu4s_zone icu4s_zone_Etc_GMT_minus_7_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.etc_gmt_minus_7()") { icu4s_zone value = { icu4s_zone_Etc_GMT_minus_7 }; return value; }
+static inline icu4s_zone icu4s_zone_Etc_GMT_minus_7_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.etc_gmt_minus_7()") { icu4s_zone value = { icu4s_zone_Etc_GMT_minus_7 }; return value; }
 extern const char icu4s_zone_Etc_GMT_minus_8[];
-static inline icu4s_zone icu4s_zone_Etc_GMT_minus_8_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.etc_gmt_minus_8()") { icu4s_zone value = { icu4s_zone_Etc_GMT_minus_8 }; return value; }
+static inline icu4s_zone icu4s_zone_Etc_GMT_minus_8_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.etc_gmt_minus_8()") { icu4s_zone value = { icu4s_zone_Etc_GMT_minus_8 }; return value; }
 extern const char icu4s_zone_Etc_GMT_minus_9[];
-static inline icu4s_zone icu4s_zone_Etc_GMT_minus_9_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.etc_gmt_minus_9()") { icu4s_zone value = { icu4s_zone_Etc_GMT_minus_9 }; return value; }
+static inline icu4s_zone icu4s_zone_Etc_GMT_minus_9_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.etc_gmt_minus_9()") { icu4s_zone value = { icu4s_zone_Etc_GMT_minus_9 }; return value; }
 extern const char icu4s_zone_Etc_GMT0[];
-static inline icu4s_zone icu4s_zone_Etc_GMT0_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.etc_gmt0()") { icu4s_zone value = { icu4s_zone_Etc_GMT0 }; return value; }
+static inline icu4s_zone icu4s_zone_Etc_GMT0_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.etc_gmt0()") { icu4s_zone value = { icu4s_zone_Etc_GMT0 }; return value; }
 extern const char icu4s_zone_Etc_Greenwich[];
-static inline icu4s_zone icu4s_zone_Etc_Greenwich_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.etc_greenwich()") { icu4s_zone value = { icu4s_zone_Etc_Greenwich }; return value; }
+static inline icu4s_zone icu4s_zone_Etc_Greenwich_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.etc_greenwich()") { icu4s_zone value = { icu4s_zone_Etc_Greenwich }; return value; }
 extern const char icu4s_zone_Etc_UCT[];
-static inline icu4s_zone icu4s_zone_Etc_UCT_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.etc_uct()") { icu4s_zone value = { icu4s_zone_Etc_UCT }; return value; }
+static inline icu4s_zone icu4s_zone_Etc_UCT_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.etc_uct()") { icu4s_zone value = { icu4s_zone_Etc_UCT }; return value; }
 extern const char icu4s_zone_Etc_UTC[];
-static inline icu4s_zone icu4s_zone_Etc_UTC_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.etc_utc()") { icu4s_zone value = { icu4s_zone_Etc_UTC }; return value; }
+static inline icu4s_zone icu4s_zone_Etc_UTC_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.etc_utc()") { icu4s_zone value = { icu4s_zone_Etc_UTC }; return value; }
 extern const char icu4s_zone_Etc_Universal[];
-static inline icu4s_zone icu4s_zone_Etc_Universal_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.etc_universal()") { icu4s_zone value = { icu4s_zone_Etc_Universal }; return value; }
+static inline icu4s_zone icu4s_zone_Etc_Universal_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.etc_universal()") { icu4s_zone value = { icu4s_zone_Etc_Universal }; return value; }
 extern const char icu4s_zone_Etc_Unknown[];
-static inline icu4s_zone icu4s_zone_Etc_Unknown_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.etc_unknown()") { icu4s_zone value = { icu4s_zone_Etc_Unknown }; return value; }
+static inline icu4s_zone icu4s_zone_Etc_Unknown_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.etc_unknown()") { icu4s_zone value = { icu4s_zone_Etc_Unknown }; return value; }
 extern const char icu4s_zone_Etc_Zulu[];
-static inline icu4s_zone icu4s_zone_Etc_Zulu_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.etc_zulu()") { icu4s_zone value = { icu4s_zone_Etc_Zulu }; return value; }
+static inline icu4s_zone icu4s_zone_Etc_Zulu_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.etc_zulu()") { icu4s_zone value = { icu4s_zone_Etc_Zulu }; return value; }
 extern const char icu4s_zone_Europe_Amsterdam[];
-static inline icu4s_zone icu4s_zone_Europe_Amsterdam_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_amsterdam()") { icu4s_zone value = { icu4s_zone_Europe_Amsterdam }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Amsterdam_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_amsterdam()") { icu4s_zone value = { icu4s_zone_Europe_Amsterdam }; return value; }
 extern const char icu4s_zone_Europe_Andorra[];
-static inline icu4s_zone icu4s_zone_Europe_Andorra_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_andorra()") { icu4s_zone value = { icu4s_zone_Europe_Andorra }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Andorra_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_andorra()") { icu4s_zone value = { icu4s_zone_Europe_Andorra }; return value; }
 extern const char icu4s_zone_Europe_Astrakhan[];
-static inline icu4s_zone icu4s_zone_Europe_Astrakhan_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_astrakhan()") { icu4s_zone value = { icu4s_zone_Europe_Astrakhan }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Astrakhan_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_astrakhan()") { icu4s_zone value = { icu4s_zone_Europe_Astrakhan }; return value; }
 extern const char icu4s_zone_Europe_Athens[];
-static inline icu4s_zone icu4s_zone_Europe_Athens_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_athens()") { icu4s_zone value = { icu4s_zone_Europe_Athens }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Athens_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_athens()") { icu4s_zone value = { icu4s_zone_Europe_Athens }; return value; }
 extern const char icu4s_zone_Europe_Belfast[];
-static inline icu4s_zone icu4s_zone_Europe_Belfast_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_belfast()") { icu4s_zone value = { icu4s_zone_Europe_Belfast }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Belfast_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_belfast()") { icu4s_zone value = { icu4s_zone_Europe_Belfast }; return value; }
 extern const char icu4s_zone_Europe_Belgrade[];
-static inline icu4s_zone icu4s_zone_Europe_Belgrade_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_belgrade()") { icu4s_zone value = { icu4s_zone_Europe_Belgrade }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Belgrade_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_belgrade()") { icu4s_zone value = { icu4s_zone_Europe_Belgrade }; return value; }
 extern const char icu4s_zone_Europe_Berlin[];
-static inline icu4s_zone icu4s_zone_Europe_Berlin_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_berlin()") { icu4s_zone value = { icu4s_zone_Europe_Berlin }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Berlin_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_berlin()") { icu4s_zone value = { icu4s_zone_Europe_Berlin }; return value; }
 extern const char icu4s_zone_Europe_Bratislava[];
-static inline icu4s_zone icu4s_zone_Europe_Bratislava_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_bratislava()") { icu4s_zone value = { icu4s_zone_Europe_Bratislava }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Bratislava_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_bratislava()") { icu4s_zone value = { icu4s_zone_Europe_Bratislava }; return value; }
 extern const char icu4s_zone_Europe_Brussels[];
-static inline icu4s_zone icu4s_zone_Europe_Brussels_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_brussels()") { icu4s_zone value = { icu4s_zone_Europe_Brussels }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Brussels_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_brussels()") { icu4s_zone value = { icu4s_zone_Europe_Brussels }; return value; }
 extern const char icu4s_zone_Europe_Bucharest[];
-static inline icu4s_zone icu4s_zone_Europe_Bucharest_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_bucharest()") { icu4s_zone value = { icu4s_zone_Europe_Bucharest }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Bucharest_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_bucharest()") { icu4s_zone value = { icu4s_zone_Europe_Bucharest }; return value; }
 extern const char icu4s_zone_Europe_Budapest[];
-static inline icu4s_zone icu4s_zone_Europe_Budapest_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_budapest()") { icu4s_zone value = { icu4s_zone_Europe_Budapest }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Budapest_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_budapest()") { icu4s_zone value = { icu4s_zone_Europe_Budapest }; return value; }
 extern const char icu4s_zone_Europe_Busingen[];
-static inline icu4s_zone icu4s_zone_Europe_Busingen_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_busingen()") { icu4s_zone value = { icu4s_zone_Europe_Busingen }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Busingen_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_busingen()") { icu4s_zone value = { icu4s_zone_Europe_Busingen }; return value; }
 extern const char icu4s_zone_Europe_Chisinau[];
-static inline icu4s_zone icu4s_zone_Europe_Chisinau_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_chisinau()") { icu4s_zone value = { icu4s_zone_Europe_Chisinau }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Chisinau_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_chisinau()") { icu4s_zone value = { icu4s_zone_Europe_Chisinau }; return value; }
 extern const char icu4s_zone_Europe_Copenhagen[];
-static inline icu4s_zone icu4s_zone_Europe_Copenhagen_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_copenhagen()") { icu4s_zone value = { icu4s_zone_Europe_Copenhagen }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Copenhagen_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_copenhagen()") { icu4s_zone value = { icu4s_zone_Europe_Copenhagen }; return value; }
 extern const char icu4s_zone_Europe_Dublin[];
-static inline icu4s_zone icu4s_zone_Europe_Dublin_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_dublin()") { icu4s_zone value = { icu4s_zone_Europe_Dublin }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Dublin_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_dublin()") { icu4s_zone value = { icu4s_zone_Europe_Dublin }; return value; }
 extern const char icu4s_zone_Europe_Gibraltar[];
-static inline icu4s_zone icu4s_zone_Europe_Gibraltar_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_gibraltar()") { icu4s_zone value = { icu4s_zone_Europe_Gibraltar }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Gibraltar_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_gibraltar()") { icu4s_zone value = { icu4s_zone_Europe_Gibraltar }; return value; }
 extern const char icu4s_zone_Europe_Guernsey[];
-static inline icu4s_zone icu4s_zone_Europe_Guernsey_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_guernsey()") { icu4s_zone value = { icu4s_zone_Europe_Guernsey }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Guernsey_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_guernsey()") { icu4s_zone value = { icu4s_zone_Europe_Guernsey }; return value; }
 extern const char icu4s_zone_Europe_Helsinki[];
-static inline icu4s_zone icu4s_zone_Europe_Helsinki_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_helsinki()") { icu4s_zone value = { icu4s_zone_Europe_Helsinki }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Helsinki_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_helsinki()") { icu4s_zone value = { icu4s_zone_Europe_Helsinki }; return value; }
 extern const char icu4s_zone_Europe_Isle_of_Man[];
-static inline icu4s_zone icu4s_zone_Europe_Isle_of_Man_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_isle_of_man()") { icu4s_zone value = { icu4s_zone_Europe_Isle_of_Man }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Isle_of_Man_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_isle_of_man()") { icu4s_zone value = { icu4s_zone_Europe_Isle_of_Man }; return value; }
 extern const char icu4s_zone_Europe_Istanbul[];
-static inline icu4s_zone icu4s_zone_Europe_Istanbul_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_istanbul()") { icu4s_zone value = { icu4s_zone_Europe_Istanbul }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Istanbul_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_istanbul()") { icu4s_zone value = { icu4s_zone_Europe_Istanbul }; return value; }
 extern const char icu4s_zone_Europe_Jersey[];
-static inline icu4s_zone icu4s_zone_Europe_Jersey_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_jersey()") { icu4s_zone value = { icu4s_zone_Europe_Jersey }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Jersey_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_jersey()") { icu4s_zone value = { icu4s_zone_Europe_Jersey }; return value; }
 extern const char icu4s_zone_Europe_Kaliningrad[];
-static inline icu4s_zone icu4s_zone_Europe_Kaliningrad_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_kaliningrad()") { icu4s_zone value = { icu4s_zone_Europe_Kaliningrad }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Kaliningrad_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_kaliningrad()") { icu4s_zone value = { icu4s_zone_Europe_Kaliningrad }; return value; }
 extern const char icu4s_zone_Europe_Kiev[];
-static inline icu4s_zone icu4s_zone_Europe_Kiev_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_kiev()") { icu4s_zone value = { icu4s_zone_Europe_Kiev }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Kiev_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_kiev()") { icu4s_zone value = { icu4s_zone_Europe_Kiev }; return value; }
 extern const char icu4s_zone_Europe_Kirov[];
-static inline icu4s_zone icu4s_zone_Europe_Kirov_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_kirov()") { icu4s_zone value = { icu4s_zone_Europe_Kirov }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Kirov_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_kirov()") { icu4s_zone value = { icu4s_zone_Europe_Kirov }; return value; }
 extern const char icu4s_zone_Europe_Kyiv[];
-static inline icu4s_zone icu4s_zone_Europe_Kyiv_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_kyiv()") { icu4s_zone value = { icu4s_zone_Europe_Kyiv }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Kyiv_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_kyiv()") { icu4s_zone value = { icu4s_zone_Europe_Kyiv }; return value; }
 extern const char icu4s_zone_Europe_Lisbon[];
-static inline icu4s_zone icu4s_zone_Europe_Lisbon_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_lisbon()") { icu4s_zone value = { icu4s_zone_Europe_Lisbon }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Lisbon_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_lisbon()") { icu4s_zone value = { icu4s_zone_Europe_Lisbon }; return value; }
 extern const char icu4s_zone_Europe_Ljubljana[];
-static inline icu4s_zone icu4s_zone_Europe_Ljubljana_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_ljubljana()") { icu4s_zone value = { icu4s_zone_Europe_Ljubljana }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Ljubljana_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_ljubljana()") { icu4s_zone value = { icu4s_zone_Europe_Ljubljana }; return value; }
 extern const char icu4s_zone_Europe_London[];
-static inline icu4s_zone icu4s_zone_Europe_London_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_london()") { icu4s_zone value = { icu4s_zone_Europe_London }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_London_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_london()") { icu4s_zone value = { icu4s_zone_Europe_London }; return value; }
 extern const char icu4s_zone_Europe_Luxembourg[];
-static inline icu4s_zone icu4s_zone_Europe_Luxembourg_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_luxembourg()") { icu4s_zone value = { icu4s_zone_Europe_Luxembourg }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Luxembourg_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_luxembourg()") { icu4s_zone value = { icu4s_zone_Europe_Luxembourg }; return value; }
 extern const char icu4s_zone_Europe_Madrid[];
-static inline icu4s_zone icu4s_zone_Europe_Madrid_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_madrid()") { icu4s_zone value = { icu4s_zone_Europe_Madrid }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Madrid_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_madrid()") { icu4s_zone value = { icu4s_zone_Europe_Madrid }; return value; }
 extern const char icu4s_zone_Europe_Malta[];
-static inline icu4s_zone icu4s_zone_Europe_Malta_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_malta()") { icu4s_zone value = { icu4s_zone_Europe_Malta }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Malta_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_malta()") { icu4s_zone value = { icu4s_zone_Europe_Malta }; return value; }
 extern const char icu4s_zone_Europe_Mariehamn[];
-static inline icu4s_zone icu4s_zone_Europe_Mariehamn_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_mariehamn()") { icu4s_zone value = { icu4s_zone_Europe_Mariehamn }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Mariehamn_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_mariehamn()") { icu4s_zone value = { icu4s_zone_Europe_Mariehamn }; return value; }
 extern const char icu4s_zone_Europe_Minsk[];
-static inline icu4s_zone icu4s_zone_Europe_Minsk_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_minsk()") { icu4s_zone value = { icu4s_zone_Europe_Minsk }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Minsk_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_minsk()") { icu4s_zone value = { icu4s_zone_Europe_Minsk }; return value; }
 extern const char icu4s_zone_Europe_Monaco[];
-static inline icu4s_zone icu4s_zone_Europe_Monaco_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_monaco()") { icu4s_zone value = { icu4s_zone_Europe_Monaco }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Monaco_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_monaco()") { icu4s_zone value = { icu4s_zone_Europe_Monaco }; return value; }
 extern const char icu4s_zone_Europe_Moscow[];
-static inline icu4s_zone icu4s_zone_Europe_Moscow_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_moscow()") { icu4s_zone value = { icu4s_zone_Europe_Moscow }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Moscow_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_moscow()") { icu4s_zone value = { icu4s_zone_Europe_Moscow }; return value; }
 extern const char icu4s_zone_Europe_Nicosia[];
-static inline icu4s_zone icu4s_zone_Europe_Nicosia_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_nicosia()") { icu4s_zone value = { icu4s_zone_Europe_Nicosia }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Nicosia_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_nicosia()") { icu4s_zone value = { icu4s_zone_Europe_Nicosia }; return value; }
 extern const char icu4s_zone_Europe_Oslo[];
-static inline icu4s_zone icu4s_zone_Europe_Oslo_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_oslo()") { icu4s_zone value = { icu4s_zone_Europe_Oslo }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Oslo_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_oslo()") { icu4s_zone value = { icu4s_zone_Europe_Oslo }; return value; }
 extern const char icu4s_zone_Europe_Paris[];
-static inline icu4s_zone icu4s_zone_Europe_Paris_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_paris()") { icu4s_zone value = { icu4s_zone_Europe_Paris }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Paris_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_paris()") { icu4s_zone value = { icu4s_zone_Europe_Paris }; return value; }
 extern const char icu4s_zone_Europe_Podgorica[];
-static inline icu4s_zone icu4s_zone_Europe_Podgorica_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_podgorica()") { icu4s_zone value = { icu4s_zone_Europe_Podgorica }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Podgorica_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_podgorica()") { icu4s_zone value = { icu4s_zone_Europe_Podgorica }; return value; }
 extern const char icu4s_zone_Europe_Prague[];
-static inline icu4s_zone icu4s_zone_Europe_Prague_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_prague()") { icu4s_zone value = { icu4s_zone_Europe_Prague }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Prague_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_prague()") { icu4s_zone value = { icu4s_zone_Europe_Prague }; return value; }
 extern const char icu4s_zone_Europe_Riga[];
-static inline icu4s_zone icu4s_zone_Europe_Riga_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_riga()") { icu4s_zone value = { icu4s_zone_Europe_Riga }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Riga_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_riga()") { icu4s_zone value = { icu4s_zone_Europe_Riga }; return value; }
 extern const char icu4s_zone_Europe_Rome[];
-static inline icu4s_zone icu4s_zone_Europe_Rome_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_rome()") { icu4s_zone value = { icu4s_zone_Europe_Rome }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Rome_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_rome()") { icu4s_zone value = { icu4s_zone_Europe_Rome }; return value; }
 extern const char icu4s_zone_Europe_Samara[];
-static inline icu4s_zone icu4s_zone_Europe_Samara_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_samara()") { icu4s_zone value = { icu4s_zone_Europe_Samara }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Samara_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_samara()") { icu4s_zone value = { icu4s_zone_Europe_Samara }; return value; }
 extern const char icu4s_zone_Europe_San_Marino[];
-static inline icu4s_zone icu4s_zone_Europe_San_Marino_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_san_marino()") { icu4s_zone value = { icu4s_zone_Europe_San_Marino }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_San_Marino_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_san_marino()") { icu4s_zone value = { icu4s_zone_Europe_San_Marino }; return value; }
 extern const char icu4s_zone_Europe_Sarajevo[];
-static inline icu4s_zone icu4s_zone_Europe_Sarajevo_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_sarajevo()") { icu4s_zone value = { icu4s_zone_Europe_Sarajevo }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Sarajevo_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_sarajevo()") { icu4s_zone value = { icu4s_zone_Europe_Sarajevo }; return value; }
 extern const char icu4s_zone_Europe_Saratov[];
-static inline icu4s_zone icu4s_zone_Europe_Saratov_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_saratov()") { icu4s_zone value = { icu4s_zone_Europe_Saratov }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Saratov_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_saratov()") { icu4s_zone value = { icu4s_zone_Europe_Saratov }; return value; }
 extern const char icu4s_zone_Europe_Simferopol[];
-static inline icu4s_zone icu4s_zone_Europe_Simferopol_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_simferopol()") { icu4s_zone value = { icu4s_zone_Europe_Simferopol }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Simferopol_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_simferopol()") { icu4s_zone value = { icu4s_zone_Europe_Simferopol }; return value; }
 extern const char icu4s_zone_Europe_Skopje[];
-static inline icu4s_zone icu4s_zone_Europe_Skopje_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_skopje()") { icu4s_zone value = { icu4s_zone_Europe_Skopje }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Skopje_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_skopje()") { icu4s_zone value = { icu4s_zone_Europe_Skopje }; return value; }
 extern const char icu4s_zone_Europe_Sofia[];
-static inline icu4s_zone icu4s_zone_Europe_Sofia_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_sofia()") { icu4s_zone value = { icu4s_zone_Europe_Sofia }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Sofia_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_sofia()") { icu4s_zone value = { icu4s_zone_Europe_Sofia }; return value; }
 extern const char icu4s_zone_Europe_Stockholm[];
-static inline icu4s_zone icu4s_zone_Europe_Stockholm_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_stockholm()") { icu4s_zone value = { icu4s_zone_Europe_Stockholm }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Stockholm_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_stockholm()") { icu4s_zone value = { icu4s_zone_Europe_Stockholm }; return value; }
 extern const char icu4s_zone_Europe_Tallinn[];
-static inline icu4s_zone icu4s_zone_Europe_Tallinn_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_tallinn()") { icu4s_zone value = { icu4s_zone_Europe_Tallinn }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Tallinn_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_tallinn()") { icu4s_zone value = { icu4s_zone_Europe_Tallinn }; return value; }
 extern const char icu4s_zone_Europe_Tirane[];
-static inline icu4s_zone icu4s_zone_Europe_Tirane_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_tirane()") { icu4s_zone value = { icu4s_zone_Europe_Tirane }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Tirane_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_tirane()") { icu4s_zone value = { icu4s_zone_Europe_Tirane }; return value; }
 extern const char icu4s_zone_Europe_Tiraspol[];
-static inline icu4s_zone icu4s_zone_Europe_Tiraspol_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_tiraspol()") { icu4s_zone value = { icu4s_zone_Europe_Tiraspol }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Tiraspol_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_tiraspol()") { icu4s_zone value = { icu4s_zone_Europe_Tiraspol }; return value; }
 extern const char icu4s_zone_Europe_Ulyanovsk[];
-static inline icu4s_zone icu4s_zone_Europe_Ulyanovsk_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_ulyanovsk()") { icu4s_zone value = { icu4s_zone_Europe_Ulyanovsk }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Ulyanovsk_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_ulyanovsk()") { icu4s_zone value = { icu4s_zone_Europe_Ulyanovsk }; return value; }
 extern const char icu4s_zone_Europe_Uzhgorod[];
-static inline icu4s_zone icu4s_zone_Europe_Uzhgorod_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_uzhgorod()") { icu4s_zone value = { icu4s_zone_Europe_Uzhgorod }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Uzhgorod_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_uzhgorod()") { icu4s_zone value = { icu4s_zone_Europe_Uzhgorod }; return value; }
 extern const char icu4s_zone_Europe_Vaduz[];
-static inline icu4s_zone icu4s_zone_Europe_Vaduz_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_vaduz()") { icu4s_zone value = { icu4s_zone_Europe_Vaduz }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Vaduz_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_vaduz()") { icu4s_zone value = { icu4s_zone_Europe_Vaduz }; return value; }
 extern const char icu4s_zone_Europe_Vatican[];
-static inline icu4s_zone icu4s_zone_Europe_Vatican_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_vatican()") { icu4s_zone value = { icu4s_zone_Europe_Vatican }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Vatican_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_vatican()") { icu4s_zone value = { icu4s_zone_Europe_Vatican }; return value; }
 extern const char icu4s_zone_Europe_Vienna[];
-static inline icu4s_zone icu4s_zone_Europe_Vienna_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_vienna()") { icu4s_zone value = { icu4s_zone_Europe_Vienna }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Vienna_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_vienna()") { icu4s_zone value = { icu4s_zone_Europe_Vienna }; return value; }
 extern const char icu4s_zone_Europe_Vilnius[];
-static inline icu4s_zone icu4s_zone_Europe_Vilnius_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_vilnius()") { icu4s_zone value = { icu4s_zone_Europe_Vilnius }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Vilnius_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_vilnius()") { icu4s_zone value = { icu4s_zone_Europe_Vilnius }; return value; }
 extern const char icu4s_zone_Europe_Volgograd[];
-static inline icu4s_zone icu4s_zone_Europe_Volgograd_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_volgograd()") { icu4s_zone value = { icu4s_zone_Europe_Volgograd }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Volgograd_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_volgograd()") { icu4s_zone value = { icu4s_zone_Europe_Volgograd }; return value; }
 extern const char icu4s_zone_Europe_Warsaw[];
-static inline icu4s_zone icu4s_zone_Europe_Warsaw_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_warsaw()") { icu4s_zone value = { icu4s_zone_Europe_Warsaw }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Warsaw_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_warsaw()") { icu4s_zone value = { icu4s_zone_Europe_Warsaw }; return value; }
 extern const char icu4s_zone_Europe_Zagreb[];
-static inline icu4s_zone icu4s_zone_Europe_Zagreb_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_zagreb()") { icu4s_zone value = { icu4s_zone_Europe_Zagreb }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Zagreb_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_zagreb()") { icu4s_zone value = { icu4s_zone_Europe_Zagreb }; return value; }
 extern const char icu4s_zone_Europe_Zaporozhye[];
-static inline icu4s_zone icu4s_zone_Europe_Zaporozhye_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_zaporozhye()") { icu4s_zone value = { icu4s_zone_Europe_Zaporozhye }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Zaporozhye_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_zaporozhye()") { icu4s_zone value = { icu4s_zone_Europe_Zaporozhye }; return value; }
 extern const char icu4s_zone_Europe_Zurich[];
-static inline icu4s_zone icu4s_zone_Europe_Zurich_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.europe_zurich()") { icu4s_zone value = { icu4s_zone_Europe_Zurich }; return value; }
+static inline icu4s_zone icu4s_zone_Europe_Zurich_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.europe_zurich()") { icu4s_zone value = { icu4s_zone_Europe_Zurich }; return value; }
 extern const char icu4s_zone_Factory[];
-static inline icu4s_zone icu4s_zone_Factory_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.factory()") { icu4s_zone value = { icu4s_zone_Factory }; return value; }
+static inline icu4s_zone icu4s_zone_Factory_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.factory()") { icu4s_zone value = { icu4s_zone_Factory }; return value; }
 extern const char icu4s_zone_GB[];
-static inline icu4s_zone icu4s_zone_GB_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.gb()") { icu4s_zone value = { icu4s_zone_GB }; return value; }
+static inline icu4s_zone icu4s_zone_GB_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.gb()") { icu4s_zone value = { icu4s_zone_GB }; return value; }
 extern const char icu4s_zone_GB_Eire[];
-static inline icu4s_zone icu4s_zone_GB_Eire_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.gb_eire()") { icu4s_zone value = { icu4s_zone_GB_Eire }; return value; }
+static inline icu4s_zone icu4s_zone_GB_Eire_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.gb_eire()") { icu4s_zone value = { icu4s_zone_GB_Eire }; return value; }
 extern const char icu4s_zone_GMT[];
-static inline icu4s_zone icu4s_zone_GMT_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.gmt()") { icu4s_zone value = { icu4s_zone_GMT }; return value; }
+static inline icu4s_zone icu4s_zone_GMT_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.gmt()") { icu4s_zone value = { icu4s_zone_GMT }; return value; }
 extern const char icu4s_zone_GMT_plus_0[];
-static inline icu4s_zone icu4s_zone_GMT_plus_0_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.gmt_plus_0()") { icu4s_zone value = { icu4s_zone_GMT_plus_0 }; return value; }
+static inline icu4s_zone icu4s_zone_GMT_plus_0_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.gmt_plus_0()") { icu4s_zone value = { icu4s_zone_GMT_plus_0 }; return value; }
 extern const char icu4s_zone_GMT_minus_0[];
-static inline icu4s_zone icu4s_zone_GMT_minus_0_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.gmt_minus_0()") { icu4s_zone value = { icu4s_zone_GMT_minus_0 }; return value; }
+static inline icu4s_zone icu4s_zone_GMT_minus_0_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.gmt_minus_0()") { icu4s_zone value = { icu4s_zone_GMT_minus_0 }; return value; }
 extern const char icu4s_zone_GMT0[];
-static inline icu4s_zone icu4s_zone_GMT0_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.gmt0()") { icu4s_zone value = { icu4s_zone_GMT0 }; return value; }
+static inline icu4s_zone icu4s_zone_GMT0_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.gmt0()") { icu4s_zone value = { icu4s_zone_GMT0 }; return value; }
 extern const char icu4s_zone_Greenwich[];
-static inline icu4s_zone icu4s_zone_Greenwich_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.greenwich()") { icu4s_zone value = { icu4s_zone_Greenwich }; return value; }
+static inline icu4s_zone icu4s_zone_Greenwich_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.greenwich()") { icu4s_zone value = { icu4s_zone_Greenwich }; return value; }
 extern const char icu4s_zone_HST[];
-static inline icu4s_zone icu4s_zone_HST_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.hst()") { icu4s_zone value = { icu4s_zone_HST }; return value; }
+static inline icu4s_zone icu4s_zone_HST_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.hst()") { icu4s_zone value = { icu4s_zone_HST }; return value; }
 extern const char icu4s_zone_Hongkong[];
-static inline icu4s_zone icu4s_zone_Hongkong_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.hongkong()") { icu4s_zone value = { icu4s_zone_Hongkong }; return value; }
+static inline icu4s_zone icu4s_zone_Hongkong_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.hongkong()") { icu4s_zone value = { icu4s_zone_Hongkong }; return value; }
 extern const char icu4s_zone_IET[];
-static inline icu4s_zone icu4s_zone_IET_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.iet()") { icu4s_zone value = { icu4s_zone_IET }; return value; }
+static inline icu4s_zone icu4s_zone_IET_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.iet()") { icu4s_zone value = { icu4s_zone_IET }; return value; }
 extern const char icu4s_zone_IST[];
-static inline icu4s_zone icu4s_zone_IST_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.ist()") { icu4s_zone value = { icu4s_zone_IST }; return value; }
+static inline icu4s_zone icu4s_zone_IST_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.ist()") { icu4s_zone value = { icu4s_zone_IST }; return value; }
 extern const char icu4s_zone_Iceland[];
-static inline icu4s_zone icu4s_zone_Iceland_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.iceland()") { icu4s_zone value = { icu4s_zone_Iceland }; return value; }
+static inline icu4s_zone icu4s_zone_Iceland_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.iceland()") { icu4s_zone value = { icu4s_zone_Iceland }; return value; }
 extern const char icu4s_zone_Indian_Antananarivo[];
-static inline icu4s_zone icu4s_zone_Indian_Antananarivo_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.indian_antananarivo()") { icu4s_zone value = { icu4s_zone_Indian_Antananarivo }; return value; }
+static inline icu4s_zone icu4s_zone_Indian_Antananarivo_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.indian_antananarivo()") { icu4s_zone value = { icu4s_zone_Indian_Antananarivo }; return value; }
 extern const char icu4s_zone_Indian_Chagos[];
-static inline icu4s_zone icu4s_zone_Indian_Chagos_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.indian_chagos()") { icu4s_zone value = { icu4s_zone_Indian_Chagos }; return value; }
+static inline icu4s_zone icu4s_zone_Indian_Chagos_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.indian_chagos()") { icu4s_zone value = { icu4s_zone_Indian_Chagos }; return value; }
 extern const char icu4s_zone_Indian_Christmas[];
-static inline icu4s_zone icu4s_zone_Indian_Christmas_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.indian_christmas()") { icu4s_zone value = { icu4s_zone_Indian_Christmas }; return value; }
+static inline icu4s_zone icu4s_zone_Indian_Christmas_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.indian_christmas()") { icu4s_zone value = { icu4s_zone_Indian_Christmas }; return value; }
 extern const char icu4s_zone_Indian_Cocos[];
-static inline icu4s_zone icu4s_zone_Indian_Cocos_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.indian_cocos()") { icu4s_zone value = { icu4s_zone_Indian_Cocos }; return value; }
+static inline icu4s_zone icu4s_zone_Indian_Cocos_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.indian_cocos()") { icu4s_zone value = { icu4s_zone_Indian_Cocos }; return value; }
 extern const char icu4s_zone_Indian_Comoro[];
-static inline icu4s_zone icu4s_zone_Indian_Comoro_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.indian_comoro()") { icu4s_zone value = { icu4s_zone_Indian_Comoro }; return value; }
+static inline icu4s_zone icu4s_zone_Indian_Comoro_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.indian_comoro()") { icu4s_zone value = { icu4s_zone_Indian_Comoro }; return value; }
 extern const char icu4s_zone_Indian_Kerguelen[];
-static inline icu4s_zone icu4s_zone_Indian_Kerguelen_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.indian_kerguelen()") { icu4s_zone value = { icu4s_zone_Indian_Kerguelen }; return value; }
+static inline icu4s_zone icu4s_zone_Indian_Kerguelen_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.indian_kerguelen()") { icu4s_zone value = { icu4s_zone_Indian_Kerguelen }; return value; }
 extern const char icu4s_zone_Indian_Mahe[];
-static inline icu4s_zone icu4s_zone_Indian_Mahe_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.indian_mahe()") { icu4s_zone value = { icu4s_zone_Indian_Mahe }; return value; }
+static inline icu4s_zone icu4s_zone_Indian_Mahe_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.indian_mahe()") { icu4s_zone value = { icu4s_zone_Indian_Mahe }; return value; }
 extern const char icu4s_zone_Indian_Maldives[];
-static inline icu4s_zone icu4s_zone_Indian_Maldives_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.indian_maldives()") { icu4s_zone value = { icu4s_zone_Indian_Maldives }; return value; }
+static inline icu4s_zone icu4s_zone_Indian_Maldives_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.indian_maldives()") { icu4s_zone value = { icu4s_zone_Indian_Maldives }; return value; }
 extern const char icu4s_zone_Indian_Mauritius[];
-static inline icu4s_zone icu4s_zone_Indian_Mauritius_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.indian_mauritius()") { icu4s_zone value = { icu4s_zone_Indian_Mauritius }; return value; }
+static inline icu4s_zone icu4s_zone_Indian_Mauritius_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.indian_mauritius()") { icu4s_zone value = { icu4s_zone_Indian_Mauritius }; return value; }
 extern const char icu4s_zone_Indian_Mayotte[];
-static inline icu4s_zone icu4s_zone_Indian_Mayotte_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.indian_mayotte()") { icu4s_zone value = { icu4s_zone_Indian_Mayotte }; return value; }
+static inline icu4s_zone icu4s_zone_Indian_Mayotte_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.indian_mayotte()") { icu4s_zone value = { icu4s_zone_Indian_Mayotte }; return value; }
 extern const char icu4s_zone_Indian_Reunion[];
-static inline icu4s_zone icu4s_zone_Indian_Reunion_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.indian_reunion()") { icu4s_zone value = { icu4s_zone_Indian_Reunion }; return value; }
+static inline icu4s_zone icu4s_zone_Indian_Reunion_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.indian_reunion()") { icu4s_zone value = { icu4s_zone_Indian_Reunion }; return value; }
 extern const char icu4s_zone_Iran[];
-static inline icu4s_zone icu4s_zone_Iran_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.iran()") { icu4s_zone value = { icu4s_zone_Iran }; return value; }
+static inline icu4s_zone icu4s_zone_Iran_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.iran()") { icu4s_zone value = { icu4s_zone_Iran }; return value; }
 extern const char icu4s_zone_Israel[];
-static inline icu4s_zone icu4s_zone_Israel_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.israel()") { icu4s_zone value = { icu4s_zone_Israel }; return value; }
+static inline icu4s_zone icu4s_zone_Israel_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.israel()") { icu4s_zone value = { icu4s_zone_Israel }; return value; }
 extern const char icu4s_zone_JST[];
-static inline icu4s_zone icu4s_zone_JST_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.jst()") { icu4s_zone value = { icu4s_zone_JST }; return value; }
+static inline icu4s_zone icu4s_zone_JST_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.jst()") { icu4s_zone value = { icu4s_zone_JST }; return value; }
 extern const char icu4s_zone_Jamaica[];
-static inline icu4s_zone icu4s_zone_Jamaica_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.jamaica()") { icu4s_zone value = { icu4s_zone_Jamaica }; return value; }
+static inline icu4s_zone icu4s_zone_Jamaica_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.jamaica()") { icu4s_zone value = { icu4s_zone_Jamaica }; return value; }
 extern const char icu4s_zone_Japan[];
-static inline icu4s_zone icu4s_zone_Japan_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.japan()") { icu4s_zone value = { icu4s_zone_Japan }; return value; }
+static inline icu4s_zone icu4s_zone_Japan_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.japan()") { icu4s_zone value = { icu4s_zone_Japan }; return value; }
 extern const char icu4s_zone_Kwajalein[];
-static inline icu4s_zone icu4s_zone_Kwajalein_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.kwajalein()") { icu4s_zone value = { icu4s_zone_Kwajalein }; return value; }
+static inline icu4s_zone icu4s_zone_Kwajalein_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.kwajalein()") { icu4s_zone value = { icu4s_zone_Kwajalein }; return value; }
 extern const char icu4s_zone_Libya[];
-static inline icu4s_zone icu4s_zone_Libya_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.libya()") { icu4s_zone value = { icu4s_zone_Libya }; return value; }
+static inline icu4s_zone icu4s_zone_Libya_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.libya()") { icu4s_zone value = { icu4s_zone_Libya }; return value; }
 extern const char icu4s_zone_MET[];
-static inline icu4s_zone icu4s_zone_MET_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.met()") { icu4s_zone value = { icu4s_zone_MET }; return value; }
+static inline icu4s_zone icu4s_zone_MET_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.met()") { icu4s_zone value = { icu4s_zone_MET }; return value; }
 extern const char icu4s_zone_MIT[];
-static inline icu4s_zone icu4s_zone_MIT_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.mit()") { icu4s_zone value = { icu4s_zone_MIT }; return value; }
+static inline icu4s_zone icu4s_zone_MIT_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.mit()") { icu4s_zone value = { icu4s_zone_MIT }; return value; }
 extern const char icu4s_zone_MST[];
-static inline icu4s_zone icu4s_zone_MST_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.mst()") { icu4s_zone value = { icu4s_zone_MST }; return value; }
+static inline icu4s_zone icu4s_zone_MST_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.mst()") { icu4s_zone value = { icu4s_zone_MST }; return value; }
 extern const char icu4s_zone_MST7MDT[];
-static inline icu4s_zone icu4s_zone_MST7MDT_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.mst7mdt()") { icu4s_zone value = { icu4s_zone_MST7MDT }; return value; }
+static inline icu4s_zone icu4s_zone_MST7MDT_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.mst7mdt()") { icu4s_zone value = { icu4s_zone_MST7MDT }; return value; }
 extern const char icu4s_zone_Mexico_BajaNorte[];
-static inline icu4s_zone icu4s_zone_Mexico_BajaNorte_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.mexico_bajanorte()") { icu4s_zone value = { icu4s_zone_Mexico_BajaNorte }; return value; }
+static inline icu4s_zone icu4s_zone_Mexico_BajaNorte_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.mexico_bajanorte()") { icu4s_zone value = { icu4s_zone_Mexico_BajaNorte }; return value; }
 extern const char icu4s_zone_Mexico_BajaSur[];
-static inline icu4s_zone icu4s_zone_Mexico_BajaSur_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.mexico_bajasur()") { icu4s_zone value = { icu4s_zone_Mexico_BajaSur }; return value; }
+static inline icu4s_zone icu4s_zone_Mexico_BajaSur_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.mexico_bajasur()") { icu4s_zone value = { icu4s_zone_Mexico_BajaSur }; return value; }
 extern const char icu4s_zone_Mexico_General[];
-static inline icu4s_zone icu4s_zone_Mexico_General_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.mexico_general()") { icu4s_zone value = { icu4s_zone_Mexico_General }; return value; }
+static inline icu4s_zone icu4s_zone_Mexico_General_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.mexico_general()") { icu4s_zone value = { icu4s_zone_Mexico_General }; return value; }
 extern const char icu4s_zone_NET[];
-static inline icu4s_zone icu4s_zone_NET_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.net()") { icu4s_zone value = { icu4s_zone_NET }; return value; }
+static inline icu4s_zone icu4s_zone_NET_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.net()") { icu4s_zone value = { icu4s_zone_NET }; return value; }
 extern const char icu4s_zone_NST[];
-static inline icu4s_zone icu4s_zone_NST_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.nst()") { icu4s_zone value = { icu4s_zone_NST }; return value; }
+static inline icu4s_zone icu4s_zone_NST_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.nst()") { icu4s_zone value = { icu4s_zone_NST }; return value; }
 extern const char icu4s_zone_NZ[];
-static inline icu4s_zone icu4s_zone_NZ_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.nz()") { icu4s_zone value = { icu4s_zone_NZ }; return value; }
+static inline icu4s_zone icu4s_zone_NZ_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.nz()") { icu4s_zone value = { icu4s_zone_NZ }; return value; }
 extern const char icu4s_zone_NZ_CHAT[];
-static inline icu4s_zone icu4s_zone_NZ_CHAT_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.nz_chat()") { icu4s_zone value = { icu4s_zone_NZ_CHAT }; return value; }
+static inline icu4s_zone icu4s_zone_NZ_CHAT_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.nz_chat()") { icu4s_zone value = { icu4s_zone_NZ_CHAT }; return value; }
 extern const char icu4s_zone_Navajo[];
-static inline icu4s_zone icu4s_zone_Navajo_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.navajo()") { icu4s_zone value = { icu4s_zone_Navajo }; return value; }
+static inline icu4s_zone icu4s_zone_Navajo_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.navajo()") { icu4s_zone value = { icu4s_zone_Navajo }; return value; }
 extern const char icu4s_zone_PLT[];
-static inline icu4s_zone icu4s_zone_PLT_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.plt()") { icu4s_zone value = { icu4s_zone_PLT }; return value; }
+static inline icu4s_zone icu4s_zone_PLT_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.plt()") { icu4s_zone value = { icu4s_zone_PLT }; return value; }
 extern const char icu4s_zone_PNT[];
-static inline icu4s_zone icu4s_zone_PNT_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.pnt()") { icu4s_zone value = { icu4s_zone_PNT }; return value; }
+static inline icu4s_zone icu4s_zone_PNT_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.pnt()") { icu4s_zone value = { icu4s_zone_PNT }; return value; }
 extern const char icu4s_zone_PRC[];
-static inline icu4s_zone icu4s_zone_PRC_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.prc()") { icu4s_zone value = { icu4s_zone_PRC }; return value; }
+static inline icu4s_zone icu4s_zone_PRC_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.prc()") { icu4s_zone value = { icu4s_zone_PRC }; return value; }
 extern const char icu4s_zone_PRT[];
-static inline icu4s_zone icu4s_zone_PRT_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.prt()") { icu4s_zone value = { icu4s_zone_PRT }; return value; }
+static inline icu4s_zone icu4s_zone_PRT_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.prt()") { icu4s_zone value = { icu4s_zone_PRT }; return value; }
 extern const char icu4s_zone_PST[];
-static inline icu4s_zone icu4s_zone_PST_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.pst()") { icu4s_zone value = { icu4s_zone_PST }; return value; }
+static inline icu4s_zone icu4s_zone_PST_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.pst()") { icu4s_zone value = { icu4s_zone_PST }; return value; }
 extern const char icu4s_zone_PST8PDT[];
-static inline icu4s_zone icu4s_zone_PST8PDT_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.pst8pdt()") { icu4s_zone value = { icu4s_zone_PST8PDT }; return value; }
+static inline icu4s_zone icu4s_zone_PST8PDT_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.pst8pdt()") { icu4s_zone value = { icu4s_zone_PST8PDT }; return value; }
 extern const char icu4s_zone_Pacific_Apia[];
-static inline icu4s_zone icu4s_zone_Pacific_Apia_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.pacific_apia()") { icu4s_zone value = { icu4s_zone_Pacific_Apia }; return value; }
+static inline icu4s_zone icu4s_zone_Pacific_Apia_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.pacific_apia()") { icu4s_zone value = { icu4s_zone_Pacific_Apia }; return value; }
 extern const char icu4s_zone_Pacific_Auckland[];
-static inline icu4s_zone icu4s_zone_Pacific_Auckland_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.pacific_auckland()") { icu4s_zone value = { icu4s_zone_Pacific_Auckland }; return value; }
+static inline icu4s_zone icu4s_zone_Pacific_Auckland_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.pacific_auckland()") { icu4s_zone value = { icu4s_zone_Pacific_Auckland }; return value; }
 extern const char icu4s_zone_Pacific_Bougainville[];
-static inline icu4s_zone icu4s_zone_Pacific_Bougainville_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.pacific_bougainville()") { icu4s_zone value = { icu4s_zone_Pacific_Bougainville }; return value; }
+static inline icu4s_zone icu4s_zone_Pacific_Bougainville_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.pacific_bougainville()") { icu4s_zone value = { icu4s_zone_Pacific_Bougainville }; return value; }
 extern const char icu4s_zone_Pacific_Chatham[];
-static inline icu4s_zone icu4s_zone_Pacific_Chatham_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.pacific_chatham()") { icu4s_zone value = { icu4s_zone_Pacific_Chatham }; return value; }
+static inline icu4s_zone icu4s_zone_Pacific_Chatham_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.pacific_chatham()") { icu4s_zone value = { icu4s_zone_Pacific_Chatham }; return value; }
 extern const char icu4s_zone_Pacific_Chuuk[];
-static inline icu4s_zone icu4s_zone_Pacific_Chuuk_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.pacific_chuuk()") { icu4s_zone value = { icu4s_zone_Pacific_Chuuk }; return value; }
+static inline icu4s_zone icu4s_zone_Pacific_Chuuk_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.pacific_chuuk()") { icu4s_zone value = { icu4s_zone_Pacific_Chuuk }; return value; }
 extern const char icu4s_zone_Pacific_Easter[];
-static inline icu4s_zone icu4s_zone_Pacific_Easter_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.pacific_easter()") { icu4s_zone value = { icu4s_zone_Pacific_Easter }; return value; }
+static inline icu4s_zone icu4s_zone_Pacific_Easter_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.pacific_easter()") { icu4s_zone value = { icu4s_zone_Pacific_Easter }; return value; }
 extern const char icu4s_zone_Pacific_Efate[];
-static inline icu4s_zone icu4s_zone_Pacific_Efate_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.pacific_efate()") { icu4s_zone value = { icu4s_zone_Pacific_Efate }; return value; }
+static inline icu4s_zone icu4s_zone_Pacific_Efate_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.pacific_efate()") { icu4s_zone value = { icu4s_zone_Pacific_Efate }; return value; }
 extern const char icu4s_zone_Pacific_Enderbury[];
-static inline icu4s_zone icu4s_zone_Pacific_Enderbury_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.pacific_enderbury()") { icu4s_zone value = { icu4s_zone_Pacific_Enderbury }; return value; }
+static inline icu4s_zone icu4s_zone_Pacific_Enderbury_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.pacific_enderbury()") { icu4s_zone value = { icu4s_zone_Pacific_Enderbury }; return value; }
 extern const char icu4s_zone_Pacific_Fakaofo[];
-static inline icu4s_zone icu4s_zone_Pacific_Fakaofo_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.pacific_fakaofo()") { icu4s_zone value = { icu4s_zone_Pacific_Fakaofo }; return value; }
+static inline icu4s_zone icu4s_zone_Pacific_Fakaofo_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.pacific_fakaofo()") { icu4s_zone value = { icu4s_zone_Pacific_Fakaofo }; return value; }
 extern const char icu4s_zone_Pacific_Fiji[];
-static inline icu4s_zone icu4s_zone_Pacific_Fiji_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.pacific_fiji()") { icu4s_zone value = { icu4s_zone_Pacific_Fiji }; return value; }
+static inline icu4s_zone icu4s_zone_Pacific_Fiji_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.pacific_fiji()") { icu4s_zone value = { icu4s_zone_Pacific_Fiji }; return value; }
 extern const char icu4s_zone_Pacific_Funafuti[];
-static inline icu4s_zone icu4s_zone_Pacific_Funafuti_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.pacific_funafuti()") { icu4s_zone value = { icu4s_zone_Pacific_Funafuti }; return value; }
+static inline icu4s_zone icu4s_zone_Pacific_Funafuti_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.pacific_funafuti()") { icu4s_zone value = { icu4s_zone_Pacific_Funafuti }; return value; }
 extern const char icu4s_zone_Pacific_Galapagos[];
-static inline icu4s_zone icu4s_zone_Pacific_Galapagos_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.pacific_galapagos()") { icu4s_zone value = { icu4s_zone_Pacific_Galapagos }; return value; }
+static inline icu4s_zone icu4s_zone_Pacific_Galapagos_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.pacific_galapagos()") { icu4s_zone value = { icu4s_zone_Pacific_Galapagos }; return value; }
 extern const char icu4s_zone_Pacific_Gambier[];
-static inline icu4s_zone icu4s_zone_Pacific_Gambier_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.pacific_gambier()") { icu4s_zone value = { icu4s_zone_Pacific_Gambier }; return value; }
+static inline icu4s_zone icu4s_zone_Pacific_Gambier_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.pacific_gambier()") { icu4s_zone value = { icu4s_zone_Pacific_Gambier }; return value; }
 extern const char icu4s_zone_Pacific_Guadalcanal[];
-static inline icu4s_zone icu4s_zone_Pacific_Guadalcanal_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.pacific_guadalcanal()") { icu4s_zone value = { icu4s_zone_Pacific_Guadalcanal }; return value; }
+static inline icu4s_zone icu4s_zone_Pacific_Guadalcanal_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.pacific_guadalcanal()") { icu4s_zone value = { icu4s_zone_Pacific_Guadalcanal }; return value; }
 extern const char icu4s_zone_Pacific_Guam[];
-static inline icu4s_zone icu4s_zone_Pacific_Guam_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.pacific_guam()") { icu4s_zone value = { icu4s_zone_Pacific_Guam }; return value; }
+static inline icu4s_zone icu4s_zone_Pacific_Guam_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.pacific_guam()") { icu4s_zone value = { icu4s_zone_Pacific_Guam }; return value; }
 extern const char icu4s_zone_Pacific_Honolulu[];
-static inline icu4s_zone icu4s_zone_Pacific_Honolulu_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.pacific_honolulu()") { icu4s_zone value = { icu4s_zone_Pacific_Honolulu }; return value; }
+static inline icu4s_zone icu4s_zone_Pacific_Honolulu_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.pacific_honolulu()") { icu4s_zone value = { icu4s_zone_Pacific_Honolulu }; return value; }
 extern const char icu4s_zone_Pacific_Johnston[];
-static inline icu4s_zone icu4s_zone_Pacific_Johnston_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.pacific_johnston()") { icu4s_zone value = { icu4s_zone_Pacific_Johnston }; return value; }
+static inline icu4s_zone icu4s_zone_Pacific_Johnston_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.pacific_johnston()") { icu4s_zone value = { icu4s_zone_Pacific_Johnston }; return value; }
 extern const char icu4s_zone_Pacific_Kanton[];
-static inline icu4s_zone icu4s_zone_Pacific_Kanton_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.pacific_kanton()") { icu4s_zone value = { icu4s_zone_Pacific_Kanton }; return value; }
+static inline icu4s_zone icu4s_zone_Pacific_Kanton_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.pacific_kanton()") { icu4s_zone value = { icu4s_zone_Pacific_Kanton }; return value; }
 extern const char icu4s_zone_Pacific_Kiritimati[];
-static inline icu4s_zone icu4s_zone_Pacific_Kiritimati_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.pacific_kiritimati()") { icu4s_zone value = { icu4s_zone_Pacific_Kiritimati }; return value; }
+static inline icu4s_zone icu4s_zone_Pacific_Kiritimati_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.pacific_kiritimati()") { icu4s_zone value = { icu4s_zone_Pacific_Kiritimati }; return value; }
 extern const char icu4s_zone_Pacific_Kosrae[];
-static inline icu4s_zone icu4s_zone_Pacific_Kosrae_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.pacific_kosrae()") { icu4s_zone value = { icu4s_zone_Pacific_Kosrae }; return value; }
+static inline icu4s_zone icu4s_zone_Pacific_Kosrae_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.pacific_kosrae()") { icu4s_zone value = { icu4s_zone_Pacific_Kosrae }; return value; }
 extern const char icu4s_zone_Pacific_Kwajalein[];
-static inline icu4s_zone icu4s_zone_Pacific_Kwajalein_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.pacific_kwajalein()") { icu4s_zone value = { icu4s_zone_Pacific_Kwajalein }; return value; }
+static inline icu4s_zone icu4s_zone_Pacific_Kwajalein_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.pacific_kwajalein()") { icu4s_zone value = { icu4s_zone_Pacific_Kwajalein }; return value; }
 extern const char icu4s_zone_Pacific_Majuro[];
-static inline icu4s_zone icu4s_zone_Pacific_Majuro_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.pacific_majuro()") { icu4s_zone value = { icu4s_zone_Pacific_Majuro }; return value; }
+static inline icu4s_zone icu4s_zone_Pacific_Majuro_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.pacific_majuro()") { icu4s_zone value = { icu4s_zone_Pacific_Majuro }; return value; }
 extern const char icu4s_zone_Pacific_Marquesas[];
-static inline icu4s_zone icu4s_zone_Pacific_Marquesas_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.pacific_marquesas()") { icu4s_zone value = { icu4s_zone_Pacific_Marquesas }; return value; }
+static inline icu4s_zone icu4s_zone_Pacific_Marquesas_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.pacific_marquesas()") { icu4s_zone value = { icu4s_zone_Pacific_Marquesas }; return value; }
 extern const char icu4s_zone_Pacific_Midway[];
-static inline icu4s_zone icu4s_zone_Pacific_Midway_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.pacific_midway()") { icu4s_zone value = { icu4s_zone_Pacific_Midway }; return value; }
+static inline icu4s_zone icu4s_zone_Pacific_Midway_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.pacific_midway()") { icu4s_zone value = { icu4s_zone_Pacific_Midway }; return value; }
 extern const char icu4s_zone_Pacific_Nauru[];
-static inline icu4s_zone icu4s_zone_Pacific_Nauru_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.pacific_nauru()") { icu4s_zone value = { icu4s_zone_Pacific_Nauru }; return value; }
+static inline icu4s_zone icu4s_zone_Pacific_Nauru_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.pacific_nauru()") { icu4s_zone value = { icu4s_zone_Pacific_Nauru }; return value; }
 extern const char icu4s_zone_Pacific_Niue[];
-static inline icu4s_zone icu4s_zone_Pacific_Niue_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.pacific_niue()") { icu4s_zone value = { icu4s_zone_Pacific_Niue }; return value; }
+static inline icu4s_zone icu4s_zone_Pacific_Niue_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.pacific_niue()") { icu4s_zone value = { icu4s_zone_Pacific_Niue }; return value; }
 extern const char icu4s_zone_Pacific_Norfolk[];
-static inline icu4s_zone icu4s_zone_Pacific_Norfolk_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.pacific_norfolk()") { icu4s_zone value = { icu4s_zone_Pacific_Norfolk }; return value; }
+static inline icu4s_zone icu4s_zone_Pacific_Norfolk_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.pacific_norfolk()") { icu4s_zone value = { icu4s_zone_Pacific_Norfolk }; return value; }
 extern const char icu4s_zone_Pacific_Noumea[];
-static inline icu4s_zone icu4s_zone_Pacific_Noumea_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.pacific_noumea()") { icu4s_zone value = { icu4s_zone_Pacific_Noumea }; return value; }
+static inline icu4s_zone icu4s_zone_Pacific_Noumea_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.pacific_noumea()") { icu4s_zone value = { icu4s_zone_Pacific_Noumea }; return value; }
 extern const char icu4s_zone_Pacific_Pago_Pago[];
-static inline icu4s_zone icu4s_zone_Pacific_Pago_Pago_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.pacific_pago_pago()") { icu4s_zone value = { icu4s_zone_Pacific_Pago_Pago }; return value; }
+static inline icu4s_zone icu4s_zone_Pacific_Pago_Pago_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.pacific_pago_pago()") { icu4s_zone value = { icu4s_zone_Pacific_Pago_Pago }; return value; }
 extern const char icu4s_zone_Pacific_Palau[];
-static inline icu4s_zone icu4s_zone_Pacific_Palau_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.pacific_palau()") { icu4s_zone value = { icu4s_zone_Pacific_Palau }; return value; }
+static inline icu4s_zone icu4s_zone_Pacific_Palau_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.pacific_palau()") { icu4s_zone value = { icu4s_zone_Pacific_Palau }; return value; }
 extern const char icu4s_zone_Pacific_Pitcairn[];
-static inline icu4s_zone icu4s_zone_Pacific_Pitcairn_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.pacific_pitcairn()") { icu4s_zone value = { icu4s_zone_Pacific_Pitcairn }; return value; }
+static inline icu4s_zone icu4s_zone_Pacific_Pitcairn_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.pacific_pitcairn()") { icu4s_zone value = { icu4s_zone_Pacific_Pitcairn }; return value; }
 extern const char icu4s_zone_Pacific_Pohnpei[];
-static inline icu4s_zone icu4s_zone_Pacific_Pohnpei_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.pacific_pohnpei()") { icu4s_zone value = { icu4s_zone_Pacific_Pohnpei }; return value; }
+static inline icu4s_zone icu4s_zone_Pacific_Pohnpei_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.pacific_pohnpei()") { icu4s_zone value = { icu4s_zone_Pacific_Pohnpei }; return value; }
 extern const char icu4s_zone_Pacific_Ponape[];
-static inline icu4s_zone icu4s_zone_Pacific_Ponape_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.pacific_ponape()") { icu4s_zone value = { icu4s_zone_Pacific_Ponape }; return value; }
+static inline icu4s_zone icu4s_zone_Pacific_Ponape_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.pacific_ponape()") { icu4s_zone value = { icu4s_zone_Pacific_Ponape }; return value; }
 extern const char icu4s_zone_Pacific_Port_Moresby[];
-static inline icu4s_zone icu4s_zone_Pacific_Port_Moresby_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.pacific_port_moresby()") { icu4s_zone value = { icu4s_zone_Pacific_Port_Moresby }; return value; }
+static inline icu4s_zone icu4s_zone_Pacific_Port_Moresby_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.pacific_port_moresby()") { icu4s_zone value = { icu4s_zone_Pacific_Port_Moresby }; return value; }
 extern const char icu4s_zone_Pacific_Rarotonga[];
-static inline icu4s_zone icu4s_zone_Pacific_Rarotonga_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.pacific_rarotonga()") { icu4s_zone value = { icu4s_zone_Pacific_Rarotonga }; return value; }
+static inline icu4s_zone icu4s_zone_Pacific_Rarotonga_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.pacific_rarotonga()") { icu4s_zone value = { icu4s_zone_Pacific_Rarotonga }; return value; }
 extern const char icu4s_zone_Pacific_Saipan[];
-static inline icu4s_zone icu4s_zone_Pacific_Saipan_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.pacific_saipan()") { icu4s_zone value = { icu4s_zone_Pacific_Saipan }; return value; }
+static inline icu4s_zone icu4s_zone_Pacific_Saipan_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.pacific_saipan()") { icu4s_zone value = { icu4s_zone_Pacific_Saipan }; return value; }
 extern const char icu4s_zone_Pacific_Samoa[];
-static inline icu4s_zone icu4s_zone_Pacific_Samoa_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.pacific_samoa()") { icu4s_zone value = { icu4s_zone_Pacific_Samoa }; return value; }
+static inline icu4s_zone icu4s_zone_Pacific_Samoa_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.pacific_samoa()") { icu4s_zone value = { icu4s_zone_Pacific_Samoa }; return value; }
 extern const char icu4s_zone_Pacific_Tahiti[];
-static inline icu4s_zone icu4s_zone_Pacific_Tahiti_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.pacific_tahiti()") { icu4s_zone value = { icu4s_zone_Pacific_Tahiti }; return value; }
+static inline icu4s_zone icu4s_zone_Pacific_Tahiti_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.pacific_tahiti()") { icu4s_zone value = { icu4s_zone_Pacific_Tahiti }; return value; }
 extern const char icu4s_zone_Pacific_Tarawa[];
-static inline icu4s_zone icu4s_zone_Pacific_Tarawa_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.pacific_tarawa()") { icu4s_zone value = { icu4s_zone_Pacific_Tarawa }; return value; }
+static inline icu4s_zone icu4s_zone_Pacific_Tarawa_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.pacific_tarawa()") { icu4s_zone value = { icu4s_zone_Pacific_Tarawa }; return value; }
 extern const char icu4s_zone_Pacific_Tongatapu[];
-static inline icu4s_zone icu4s_zone_Pacific_Tongatapu_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.pacific_tongatapu()") { icu4s_zone value = { icu4s_zone_Pacific_Tongatapu }; return value; }
+static inline icu4s_zone icu4s_zone_Pacific_Tongatapu_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.pacific_tongatapu()") { icu4s_zone value = { icu4s_zone_Pacific_Tongatapu }; return value; }
 extern const char icu4s_zone_Pacific_Truk[];
-static inline icu4s_zone icu4s_zone_Pacific_Truk_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.pacific_truk()") { icu4s_zone value = { icu4s_zone_Pacific_Truk }; return value; }
+static inline icu4s_zone icu4s_zone_Pacific_Truk_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.pacific_truk()") { icu4s_zone value = { icu4s_zone_Pacific_Truk }; return value; }
 extern const char icu4s_zone_Pacific_Wake[];
-static inline icu4s_zone icu4s_zone_Pacific_Wake_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.pacific_wake()") { icu4s_zone value = { icu4s_zone_Pacific_Wake }; return value; }
+static inline icu4s_zone icu4s_zone_Pacific_Wake_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.pacific_wake()") { icu4s_zone value = { icu4s_zone_Pacific_Wake }; return value; }
 extern const char icu4s_zone_Pacific_Wallis[];
-static inline icu4s_zone icu4s_zone_Pacific_Wallis_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.pacific_wallis()") { icu4s_zone value = { icu4s_zone_Pacific_Wallis }; return value; }
+static inline icu4s_zone icu4s_zone_Pacific_Wallis_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.pacific_wallis()") { icu4s_zone value = { icu4s_zone_Pacific_Wallis }; return value; }
 extern const char icu4s_zone_Pacific_Yap[];
-static inline icu4s_zone icu4s_zone_Pacific_Yap_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.pacific_yap()") { icu4s_zone value = { icu4s_zone_Pacific_Yap }; return value; }
+static inline icu4s_zone icu4s_zone_Pacific_Yap_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.pacific_yap()") { icu4s_zone value = { icu4s_zone_Pacific_Yap }; return value; }
 extern const char icu4s_zone_Poland[];
-static inline icu4s_zone icu4s_zone_Poland_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.poland()") { icu4s_zone value = { icu4s_zone_Poland }; return value; }
+static inline icu4s_zone icu4s_zone_Poland_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.poland()") { icu4s_zone value = { icu4s_zone_Poland }; return value; }
 extern const char icu4s_zone_Portugal[];
-static inline icu4s_zone icu4s_zone_Portugal_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.portugal()") { icu4s_zone value = { icu4s_zone_Portugal }; return value; }
+static inline icu4s_zone icu4s_zone_Portugal_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.portugal()") { icu4s_zone value = { icu4s_zone_Portugal }; return value; }
 extern const char icu4s_zone_ROC[];
-static inline icu4s_zone icu4s_zone_ROC_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.roc()") { icu4s_zone value = { icu4s_zone_ROC }; return value; }
+static inline icu4s_zone icu4s_zone_ROC_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.roc()") { icu4s_zone value = { icu4s_zone_ROC }; return value; }
 extern const char icu4s_zone_ROK[];
-static inline icu4s_zone icu4s_zone_ROK_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.rok()") { icu4s_zone value = { icu4s_zone_ROK }; return value; }
+static inline icu4s_zone icu4s_zone_ROK_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.rok()") { icu4s_zone value = { icu4s_zone_ROK }; return value; }
 extern const char icu4s_zone_SST[];
-static inline icu4s_zone icu4s_zone_SST_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.sst()") { icu4s_zone value = { icu4s_zone_SST }; return value; }
+static inline icu4s_zone icu4s_zone_SST_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.sst()") { icu4s_zone value = { icu4s_zone_SST }; return value; }
 extern const char icu4s_zone_Singapore[];
-static inline icu4s_zone icu4s_zone_Singapore_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.singapore()") { icu4s_zone value = { icu4s_zone_Singapore }; return value; }
+static inline icu4s_zone icu4s_zone_Singapore_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.singapore()") { icu4s_zone value = { icu4s_zone_Singapore }; return value; }
 extern const char icu4s_zone_SystemV_AST4[];
-static inline icu4s_zone icu4s_zone_SystemV_AST4_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.systemv_ast4()") { icu4s_zone value = { icu4s_zone_SystemV_AST4 }; return value; }
+static inline icu4s_zone icu4s_zone_SystemV_AST4_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.systemv_ast4()") { icu4s_zone value = { icu4s_zone_SystemV_AST4 }; return value; }
 extern const char icu4s_zone_SystemV_AST4ADT[];
-static inline icu4s_zone icu4s_zone_SystemV_AST4ADT_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.systemv_ast4adt()") { icu4s_zone value = { icu4s_zone_SystemV_AST4ADT }; return value; }
+static inline icu4s_zone icu4s_zone_SystemV_AST4ADT_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.systemv_ast4adt()") { icu4s_zone value = { icu4s_zone_SystemV_AST4ADT }; return value; }
 extern const char icu4s_zone_SystemV_CST6[];
-static inline icu4s_zone icu4s_zone_SystemV_CST6_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.systemv_cst6()") { icu4s_zone value = { icu4s_zone_SystemV_CST6 }; return value; }
+static inline icu4s_zone icu4s_zone_SystemV_CST6_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.systemv_cst6()") { icu4s_zone value = { icu4s_zone_SystemV_CST6 }; return value; }
 extern const char icu4s_zone_SystemV_CST6CDT[];
-static inline icu4s_zone icu4s_zone_SystemV_CST6CDT_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.systemv_cst6cdt()") { icu4s_zone value = { icu4s_zone_SystemV_CST6CDT }; return value; }
+static inline icu4s_zone icu4s_zone_SystemV_CST6CDT_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.systemv_cst6cdt()") { icu4s_zone value = { icu4s_zone_SystemV_CST6CDT }; return value; }
 extern const char icu4s_zone_SystemV_EST5[];
-static inline icu4s_zone icu4s_zone_SystemV_EST5_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.systemv_est5()") { icu4s_zone value = { icu4s_zone_SystemV_EST5 }; return value; }
+static inline icu4s_zone icu4s_zone_SystemV_EST5_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.systemv_est5()") { icu4s_zone value = { icu4s_zone_SystemV_EST5 }; return value; }
 extern const char icu4s_zone_SystemV_EST5EDT[];
-static inline icu4s_zone icu4s_zone_SystemV_EST5EDT_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.systemv_est5edt()") { icu4s_zone value = { icu4s_zone_SystemV_EST5EDT }; return value; }
+static inline icu4s_zone icu4s_zone_SystemV_EST5EDT_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.systemv_est5edt()") { icu4s_zone value = { icu4s_zone_SystemV_EST5EDT }; return value; }
 extern const char icu4s_zone_SystemV_HST10[];
-static inline icu4s_zone icu4s_zone_SystemV_HST10_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.systemv_hst10()") { icu4s_zone value = { icu4s_zone_SystemV_HST10 }; return value; }
+static inline icu4s_zone icu4s_zone_SystemV_HST10_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.systemv_hst10()") { icu4s_zone value = { icu4s_zone_SystemV_HST10 }; return value; }
 extern const char icu4s_zone_SystemV_MST7[];
-static inline icu4s_zone icu4s_zone_SystemV_MST7_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.systemv_mst7()") { icu4s_zone value = { icu4s_zone_SystemV_MST7 }; return value; }
+static inline icu4s_zone icu4s_zone_SystemV_MST7_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.systemv_mst7()") { icu4s_zone value = { icu4s_zone_SystemV_MST7 }; return value; }
 extern const char icu4s_zone_SystemV_MST7MDT[];
-static inline icu4s_zone icu4s_zone_SystemV_MST7MDT_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.systemv_mst7mdt()") { icu4s_zone value = { icu4s_zone_SystemV_MST7MDT }; return value; }
+static inline icu4s_zone icu4s_zone_SystemV_MST7MDT_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.systemv_mst7mdt()") { icu4s_zone value = { icu4s_zone_SystemV_MST7MDT }; return value; }
 extern const char icu4s_zone_SystemV_PST8[];
-static inline icu4s_zone icu4s_zone_SystemV_PST8_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.systemv_pst8()") { icu4s_zone value = { icu4s_zone_SystemV_PST8 }; return value; }
+static inline icu4s_zone icu4s_zone_SystemV_PST8_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.systemv_pst8()") { icu4s_zone value = { icu4s_zone_SystemV_PST8 }; return value; }
 extern const char icu4s_zone_SystemV_PST8PDT[];
-static inline icu4s_zone icu4s_zone_SystemV_PST8PDT_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.systemv_pst8pdt()") { icu4s_zone value = { icu4s_zone_SystemV_PST8PDT }; return value; }
+static inline icu4s_zone icu4s_zone_SystemV_PST8PDT_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.systemv_pst8pdt()") { icu4s_zone value = { icu4s_zone_SystemV_PST8PDT }; return value; }
 extern const char icu4s_zone_SystemV_YST9[];
-static inline icu4s_zone icu4s_zone_SystemV_YST9_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.systemv_yst9()") { icu4s_zone value = { icu4s_zone_SystemV_YST9 }; return value; }
+static inline icu4s_zone icu4s_zone_SystemV_YST9_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.systemv_yst9()") { icu4s_zone value = { icu4s_zone_SystemV_YST9 }; return value; }
 extern const char icu4s_zone_SystemV_YST9YDT[];
-static inline icu4s_zone icu4s_zone_SystemV_YST9YDT_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.systemv_yst9ydt()") { icu4s_zone value = { icu4s_zone_SystemV_YST9YDT }; return value; }
+static inline icu4s_zone icu4s_zone_SystemV_YST9YDT_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.systemv_yst9ydt()") { icu4s_zone value = { icu4s_zone_SystemV_YST9YDT }; return value; }
 extern const char icu4s_zone_Turkey[];
-static inline icu4s_zone icu4s_zone_Turkey_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.turkey()") { icu4s_zone value = { icu4s_zone_Turkey }; return value; }
+static inline icu4s_zone icu4s_zone_Turkey_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.turkey()") { icu4s_zone value = { icu4s_zone_Turkey }; return value; }
 extern const char icu4s_zone_UCT[];
-static inline icu4s_zone icu4s_zone_UCT_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.uct()") { icu4s_zone value = { icu4s_zone_UCT }; return value; }
+static inline icu4s_zone icu4s_zone_UCT_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.uct()") { icu4s_zone value = { icu4s_zone_UCT }; return value; }
 extern const char icu4s_zone_US_Alaska[];
-static inline icu4s_zone icu4s_zone_US_Alaska_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.us_alaska()") { icu4s_zone value = { icu4s_zone_US_Alaska }; return value; }
+static inline icu4s_zone icu4s_zone_US_Alaska_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.us_alaska()") { icu4s_zone value = { icu4s_zone_US_Alaska }; return value; }
 extern const char icu4s_zone_US_Aleutian[];
-static inline icu4s_zone icu4s_zone_US_Aleutian_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.us_aleutian()") { icu4s_zone value = { icu4s_zone_US_Aleutian }; return value; }
+static inline icu4s_zone icu4s_zone_US_Aleutian_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.us_aleutian()") { icu4s_zone value = { icu4s_zone_US_Aleutian }; return value; }
 extern const char icu4s_zone_US_Arizona[];
-static inline icu4s_zone icu4s_zone_US_Arizona_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.us_arizona()") { icu4s_zone value = { icu4s_zone_US_Arizona }; return value; }
+static inline icu4s_zone icu4s_zone_US_Arizona_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.us_arizona()") { icu4s_zone value = { icu4s_zone_US_Arizona }; return value; }
 extern const char icu4s_zone_US_Central[];
-static inline icu4s_zone icu4s_zone_US_Central_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.us_central()") { icu4s_zone value = { icu4s_zone_US_Central }; return value; }
+static inline icu4s_zone icu4s_zone_US_Central_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.us_central()") { icu4s_zone value = { icu4s_zone_US_Central }; return value; }
 extern const char icu4s_zone_US_East_Indiana[];
-static inline icu4s_zone icu4s_zone_US_East_Indiana_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.us_east_indiana()") { icu4s_zone value = { icu4s_zone_US_East_Indiana }; return value; }
+static inline icu4s_zone icu4s_zone_US_East_Indiana_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.us_east_indiana()") { icu4s_zone value = { icu4s_zone_US_East_Indiana }; return value; }
 extern const char icu4s_zone_US_Eastern[];
-static inline icu4s_zone icu4s_zone_US_Eastern_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.us_eastern()") { icu4s_zone value = { icu4s_zone_US_Eastern }; return value; }
+static inline icu4s_zone icu4s_zone_US_Eastern_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.us_eastern()") { icu4s_zone value = { icu4s_zone_US_Eastern }; return value; }
 extern const char icu4s_zone_US_Hawaii[];
-static inline icu4s_zone icu4s_zone_US_Hawaii_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.us_hawaii()") { icu4s_zone value = { icu4s_zone_US_Hawaii }; return value; }
+static inline icu4s_zone icu4s_zone_US_Hawaii_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.us_hawaii()") { icu4s_zone value = { icu4s_zone_US_Hawaii }; return value; }
 extern const char icu4s_zone_US_Indiana_Starke[];
-static inline icu4s_zone icu4s_zone_US_Indiana_Starke_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.us_indiana_starke()") { icu4s_zone value = { icu4s_zone_US_Indiana_Starke }; return value; }
+static inline icu4s_zone icu4s_zone_US_Indiana_Starke_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.us_indiana_starke()") { icu4s_zone value = { icu4s_zone_US_Indiana_Starke }; return value; }
 extern const char icu4s_zone_US_Michigan[];
-static inline icu4s_zone icu4s_zone_US_Michigan_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.us_michigan()") { icu4s_zone value = { icu4s_zone_US_Michigan }; return value; }
+static inline icu4s_zone icu4s_zone_US_Michigan_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.us_michigan()") { icu4s_zone value = { icu4s_zone_US_Michigan }; return value; }
 extern const char icu4s_zone_US_Mountain[];
-static inline icu4s_zone icu4s_zone_US_Mountain_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.us_mountain()") { icu4s_zone value = { icu4s_zone_US_Mountain }; return value; }
+static inline icu4s_zone icu4s_zone_US_Mountain_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.us_mountain()") { icu4s_zone value = { icu4s_zone_US_Mountain }; return value; }
 extern const char icu4s_zone_US_Pacific[];
-static inline icu4s_zone icu4s_zone_US_Pacific_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.us_pacific()") { icu4s_zone value = { icu4s_zone_US_Pacific }; return value; }
+static inline icu4s_zone icu4s_zone_US_Pacific_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.us_pacific()") { icu4s_zone value = { icu4s_zone_US_Pacific }; return value; }
 extern const char icu4s_zone_US_Pacific_New[];
-static inline icu4s_zone icu4s_zone_US_Pacific_New_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.us_pacific_new()") { icu4s_zone value = { icu4s_zone_US_Pacific_New }; return value; }
+static inline icu4s_zone icu4s_zone_US_Pacific_New_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.us_pacific_new()") { icu4s_zone value = { icu4s_zone_US_Pacific_New }; return value; }
 extern const char icu4s_zone_US_Samoa[];
-static inline icu4s_zone icu4s_zone_US_Samoa_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.us_samoa()") { icu4s_zone value = { icu4s_zone_US_Samoa }; return value; }
+static inline icu4s_zone icu4s_zone_US_Samoa_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.us_samoa()") { icu4s_zone value = { icu4s_zone_US_Samoa }; return value; }
 extern const char icu4s_zone_UTC[];
-static inline icu4s_zone icu4s_zone_UTC_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.utc()") { icu4s_zone value = { icu4s_zone_UTC }; return value; }
+static inline icu4s_zone icu4s_zone_UTC_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.utc()") { icu4s_zone value = { icu4s_zone_UTC }; return value; }
 extern const char icu4s_zone_Universal[];
-static inline icu4s_zone icu4s_zone_Universal_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.universal()") { icu4s_zone value = { icu4s_zone_Universal }; return value; }
+static inline icu4s_zone icu4s_zone_Universal_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.universal()") { icu4s_zone value = { icu4s_zone_Universal }; return value; }
 extern const char icu4s_zone_VST[];
-static inline icu4s_zone icu4s_zone_VST_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.vst()") { icu4s_zone value = { icu4s_zone_VST }; return value; }
+static inline icu4s_zone icu4s_zone_VST_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.vst()") { icu4s_zone value = { icu4s_zone_VST }; return value; }
 extern const char icu4s_zone_W_SU[];
-static inline icu4s_zone icu4s_zone_W_SU_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.w_su()") { icu4s_zone value = { icu4s_zone_W_SU }; return value; }
+static inline icu4s_zone icu4s_zone_W_SU_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.w_su()") { icu4s_zone value = { icu4s_zone_W_SU }; return value; }
 extern const char icu4s_zone_WET[];
-static inline icu4s_zone icu4s_zone_WET_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.wet()") { icu4s_zone value = { icu4s_zone_WET }; return value; }
+static inline icu4s_zone icu4s_zone_WET_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.wet()") { icu4s_zone value = { icu4s_zone_WET }; return value; }
 extern const char icu4s_zone_Zulu[];
-static inline icu4s_zone icu4s_zone_Zulu_value(void) ICU4S_NAME("getter:ICUTimeZoneIdentifier.zulu()") { icu4s_zone value = { icu4s_zone_Zulu }; return value; }
+static inline icu4s_zone icu4s_zone_Zulu_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.zulu()") { icu4s_zone value = { icu4s_zone_Zulu }; return value; }
 
 // The currencies: the values of the key "currency".
-typedef struct ICU4S_NAME("ICUCurrencyIdentifier") icu4s_currency { const char * _Nonnull code; } icu4s_currency;
+typedef struct ICU4S_NAME("CurrencyIdentifier") icu4s_currency { const char * _Nonnull code; } icu4s_currency;
 extern const char icu4s_currency_ADP[];
-static inline icu4s_currency icu4s_currency_ADP_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.adp()") { icu4s_currency value = { icu4s_currency_ADP }; return value; }
+static inline icu4s_currency icu4s_currency_ADP_value(void) ICU4S_NAME("getter:CurrencyIdentifier.adp()") { icu4s_currency value = { icu4s_currency_ADP }; return value; }
 extern const char icu4s_currency_AED[];
-static inline icu4s_currency icu4s_currency_AED_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.aed()") { icu4s_currency value = { icu4s_currency_AED }; return value; }
+static inline icu4s_currency icu4s_currency_AED_value(void) ICU4S_NAME("getter:CurrencyIdentifier.aed()") { icu4s_currency value = { icu4s_currency_AED }; return value; }
 extern const char icu4s_currency_AFA[];
-static inline icu4s_currency icu4s_currency_AFA_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.afa()") { icu4s_currency value = { icu4s_currency_AFA }; return value; }
+static inline icu4s_currency icu4s_currency_AFA_value(void) ICU4S_NAME("getter:CurrencyIdentifier.afa()") { icu4s_currency value = { icu4s_currency_AFA }; return value; }
 extern const char icu4s_currency_AFN[];
-static inline icu4s_currency icu4s_currency_AFN_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.afn()") { icu4s_currency value = { icu4s_currency_AFN }; return value; }
+static inline icu4s_currency icu4s_currency_AFN_value(void) ICU4S_NAME("getter:CurrencyIdentifier.afn()") { icu4s_currency value = { icu4s_currency_AFN }; return value; }
 extern const char icu4s_currency_ALK[];
-static inline icu4s_currency icu4s_currency_ALK_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.alk()") { icu4s_currency value = { icu4s_currency_ALK }; return value; }
+static inline icu4s_currency icu4s_currency_ALK_value(void) ICU4S_NAME("getter:CurrencyIdentifier.alk()") { icu4s_currency value = { icu4s_currency_ALK }; return value; }
 extern const char icu4s_currency_ALL[];
-static inline icu4s_currency icu4s_currency_ALL_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.all()") { icu4s_currency value = { icu4s_currency_ALL }; return value; }
+static inline icu4s_currency icu4s_currency_ALL_value(void) ICU4S_NAME("getter:CurrencyIdentifier.all()") { icu4s_currency value = { icu4s_currency_ALL }; return value; }
 extern const char icu4s_currency_AMD[];
-static inline icu4s_currency icu4s_currency_AMD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.amd()") { icu4s_currency value = { icu4s_currency_AMD }; return value; }
+static inline icu4s_currency icu4s_currency_AMD_value(void) ICU4S_NAME("getter:CurrencyIdentifier.amd()") { icu4s_currency value = { icu4s_currency_AMD }; return value; }
 extern const char icu4s_currency_ANG[];
-static inline icu4s_currency icu4s_currency_ANG_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.ang()") { icu4s_currency value = { icu4s_currency_ANG }; return value; }
+static inline icu4s_currency icu4s_currency_ANG_value(void) ICU4S_NAME("getter:CurrencyIdentifier.ang()") { icu4s_currency value = { icu4s_currency_ANG }; return value; }
 extern const char icu4s_currency_AOA[];
-static inline icu4s_currency icu4s_currency_AOA_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.aoa()") { icu4s_currency value = { icu4s_currency_AOA }; return value; }
+static inline icu4s_currency icu4s_currency_AOA_value(void) ICU4S_NAME("getter:CurrencyIdentifier.aoa()") { icu4s_currency value = { icu4s_currency_AOA }; return value; }
 extern const char icu4s_currency_AOK[];
-static inline icu4s_currency icu4s_currency_AOK_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.aok()") { icu4s_currency value = { icu4s_currency_AOK }; return value; }
+static inline icu4s_currency icu4s_currency_AOK_value(void) ICU4S_NAME("getter:CurrencyIdentifier.aok()") { icu4s_currency value = { icu4s_currency_AOK }; return value; }
 extern const char icu4s_currency_AON[];
-static inline icu4s_currency icu4s_currency_AON_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.aon()") { icu4s_currency value = { icu4s_currency_AON }; return value; }
+static inline icu4s_currency icu4s_currency_AON_value(void) ICU4S_NAME("getter:CurrencyIdentifier.aon()") { icu4s_currency value = { icu4s_currency_AON }; return value; }
 extern const char icu4s_currency_AOR[];
-static inline icu4s_currency icu4s_currency_AOR_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.aor()") { icu4s_currency value = { icu4s_currency_AOR }; return value; }
+static inline icu4s_currency icu4s_currency_AOR_value(void) ICU4S_NAME("getter:CurrencyIdentifier.aor()") { icu4s_currency value = { icu4s_currency_AOR }; return value; }
 extern const char icu4s_currency_ARA[];
-static inline icu4s_currency icu4s_currency_ARA_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.ara()") { icu4s_currency value = { icu4s_currency_ARA }; return value; }
+static inline icu4s_currency icu4s_currency_ARA_value(void) ICU4S_NAME("getter:CurrencyIdentifier.ara()") { icu4s_currency value = { icu4s_currency_ARA }; return value; }
 extern const char icu4s_currency_ARL[];
-static inline icu4s_currency icu4s_currency_ARL_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.arl()") { icu4s_currency value = { icu4s_currency_ARL }; return value; }
+static inline icu4s_currency icu4s_currency_ARL_value(void) ICU4S_NAME("getter:CurrencyIdentifier.arl()") { icu4s_currency value = { icu4s_currency_ARL }; return value; }
 extern const char icu4s_currency_ARM[];
-static inline icu4s_currency icu4s_currency_ARM_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.arm()") { icu4s_currency value = { icu4s_currency_ARM }; return value; }
+static inline icu4s_currency icu4s_currency_ARM_value(void) ICU4S_NAME("getter:CurrencyIdentifier.arm()") { icu4s_currency value = { icu4s_currency_ARM }; return value; }
 extern const char icu4s_currency_ARP[];
-static inline icu4s_currency icu4s_currency_ARP_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.arp()") { icu4s_currency value = { icu4s_currency_ARP }; return value; }
+static inline icu4s_currency icu4s_currency_ARP_value(void) ICU4S_NAME("getter:CurrencyIdentifier.arp()") { icu4s_currency value = { icu4s_currency_ARP }; return value; }
 extern const char icu4s_currency_ARS[];
-static inline icu4s_currency icu4s_currency_ARS_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.ars()") { icu4s_currency value = { icu4s_currency_ARS }; return value; }
+static inline icu4s_currency icu4s_currency_ARS_value(void) ICU4S_NAME("getter:CurrencyIdentifier.ars()") { icu4s_currency value = { icu4s_currency_ARS }; return value; }
 extern const char icu4s_currency_ATS[];
-static inline icu4s_currency icu4s_currency_ATS_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.ats()") { icu4s_currency value = { icu4s_currency_ATS }; return value; }
+static inline icu4s_currency icu4s_currency_ATS_value(void) ICU4S_NAME("getter:CurrencyIdentifier.ats()") { icu4s_currency value = { icu4s_currency_ATS }; return value; }
 extern const char icu4s_currency_AUD[];
-static inline icu4s_currency icu4s_currency_AUD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.aud()") { icu4s_currency value = { icu4s_currency_AUD }; return value; }
+static inline icu4s_currency icu4s_currency_AUD_value(void) ICU4S_NAME("getter:CurrencyIdentifier.aud()") { icu4s_currency value = { icu4s_currency_AUD }; return value; }
 extern const char icu4s_currency_AWG[];
-static inline icu4s_currency icu4s_currency_AWG_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.awg()") { icu4s_currency value = { icu4s_currency_AWG }; return value; }
+static inline icu4s_currency icu4s_currency_AWG_value(void) ICU4S_NAME("getter:CurrencyIdentifier.awg()") { icu4s_currency value = { icu4s_currency_AWG }; return value; }
 extern const char icu4s_currency_AZM[];
-static inline icu4s_currency icu4s_currency_AZM_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.azm()") { icu4s_currency value = { icu4s_currency_AZM }; return value; }
+static inline icu4s_currency icu4s_currency_AZM_value(void) ICU4S_NAME("getter:CurrencyIdentifier.azm()") { icu4s_currency value = { icu4s_currency_AZM }; return value; }
 extern const char icu4s_currency_AZN[];
-static inline icu4s_currency icu4s_currency_AZN_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.azn()") { icu4s_currency value = { icu4s_currency_AZN }; return value; }
+static inline icu4s_currency icu4s_currency_AZN_value(void) ICU4S_NAME("getter:CurrencyIdentifier.azn()") { icu4s_currency value = { icu4s_currency_AZN }; return value; }
 extern const char icu4s_currency_BAD[];
-static inline icu4s_currency icu4s_currency_BAD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.bad()") { icu4s_currency value = { icu4s_currency_BAD }; return value; }
+static inline icu4s_currency icu4s_currency_BAD_value(void) ICU4S_NAME("getter:CurrencyIdentifier.bad()") { icu4s_currency value = { icu4s_currency_BAD }; return value; }
 extern const char icu4s_currency_BAM[];
-static inline icu4s_currency icu4s_currency_BAM_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.bam()") { icu4s_currency value = { icu4s_currency_BAM }; return value; }
+static inline icu4s_currency icu4s_currency_BAM_value(void) ICU4S_NAME("getter:CurrencyIdentifier.bam()") { icu4s_currency value = { icu4s_currency_BAM }; return value; }
 extern const char icu4s_currency_BAN[];
-static inline icu4s_currency icu4s_currency_BAN_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.ban()") { icu4s_currency value = { icu4s_currency_BAN }; return value; }
+static inline icu4s_currency icu4s_currency_BAN_value(void) ICU4S_NAME("getter:CurrencyIdentifier.ban()") { icu4s_currency value = { icu4s_currency_BAN }; return value; }
 extern const char icu4s_currency_BBD[];
-static inline icu4s_currency icu4s_currency_BBD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.bbd()") { icu4s_currency value = { icu4s_currency_BBD }; return value; }
+static inline icu4s_currency icu4s_currency_BBD_value(void) ICU4S_NAME("getter:CurrencyIdentifier.bbd()") { icu4s_currency value = { icu4s_currency_BBD }; return value; }
 extern const char icu4s_currency_BDT[];
-static inline icu4s_currency icu4s_currency_BDT_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.bdt()") { icu4s_currency value = { icu4s_currency_BDT }; return value; }
+static inline icu4s_currency icu4s_currency_BDT_value(void) ICU4S_NAME("getter:CurrencyIdentifier.bdt()") { icu4s_currency value = { icu4s_currency_BDT }; return value; }
 extern const char icu4s_currency_BEC[];
-static inline icu4s_currency icu4s_currency_BEC_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.bec()") { icu4s_currency value = { icu4s_currency_BEC }; return value; }
+static inline icu4s_currency icu4s_currency_BEC_value(void) ICU4S_NAME("getter:CurrencyIdentifier.bec()") { icu4s_currency value = { icu4s_currency_BEC }; return value; }
 extern const char icu4s_currency_BEF[];
-static inline icu4s_currency icu4s_currency_BEF_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.bef()") { icu4s_currency value = { icu4s_currency_BEF }; return value; }
+static inline icu4s_currency icu4s_currency_BEF_value(void) ICU4S_NAME("getter:CurrencyIdentifier.bef()") { icu4s_currency value = { icu4s_currency_BEF }; return value; }
 extern const char icu4s_currency_BEL[];
-static inline icu4s_currency icu4s_currency_BEL_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.bel()") { icu4s_currency value = { icu4s_currency_BEL }; return value; }
+static inline icu4s_currency icu4s_currency_BEL_value(void) ICU4S_NAME("getter:CurrencyIdentifier.bel()") { icu4s_currency value = { icu4s_currency_BEL }; return value; }
 extern const char icu4s_currency_BGL[];
-static inline icu4s_currency icu4s_currency_BGL_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.bgl()") { icu4s_currency value = { icu4s_currency_BGL }; return value; }
+static inline icu4s_currency icu4s_currency_BGL_value(void) ICU4S_NAME("getter:CurrencyIdentifier.bgl()") { icu4s_currency value = { icu4s_currency_BGL }; return value; }
 extern const char icu4s_currency_BGM[];
-static inline icu4s_currency icu4s_currency_BGM_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.bgm()") { icu4s_currency value = { icu4s_currency_BGM }; return value; }
+static inline icu4s_currency icu4s_currency_BGM_value(void) ICU4S_NAME("getter:CurrencyIdentifier.bgm()") { icu4s_currency value = { icu4s_currency_BGM }; return value; }
 extern const char icu4s_currency_BGN[];
-static inline icu4s_currency icu4s_currency_BGN_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.bgn()") { icu4s_currency value = { icu4s_currency_BGN }; return value; }
+static inline icu4s_currency icu4s_currency_BGN_value(void) ICU4S_NAME("getter:CurrencyIdentifier.bgn()") { icu4s_currency value = { icu4s_currency_BGN }; return value; }
 extern const char icu4s_currency_BGO[];
-static inline icu4s_currency icu4s_currency_BGO_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.bgo()") { icu4s_currency value = { icu4s_currency_BGO }; return value; }
+static inline icu4s_currency icu4s_currency_BGO_value(void) ICU4S_NAME("getter:CurrencyIdentifier.bgo()") { icu4s_currency value = { icu4s_currency_BGO }; return value; }
 extern const char icu4s_currency_BHD[];
-static inline icu4s_currency icu4s_currency_BHD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.bhd()") { icu4s_currency value = { icu4s_currency_BHD }; return value; }
+static inline icu4s_currency icu4s_currency_BHD_value(void) ICU4S_NAME("getter:CurrencyIdentifier.bhd()") { icu4s_currency value = { icu4s_currency_BHD }; return value; }
 extern const char icu4s_currency_BIF[];
-static inline icu4s_currency icu4s_currency_BIF_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.bif()") { icu4s_currency value = { icu4s_currency_BIF }; return value; }
+static inline icu4s_currency icu4s_currency_BIF_value(void) ICU4S_NAME("getter:CurrencyIdentifier.bif()") { icu4s_currency value = { icu4s_currency_BIF }; return value; }
 extern const char icu4s_currency_BMD[];
-static inline icu4s_currency icu4s_currency_BMD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.bmd()") { icu4s_currency value = { icu4s_currency_BMD }; return value; }
+static inline icu4s_currency icu4s_currency_BMD_value(void) ICU4S_NAME("getter:CurrencyIdentifier.bmd()") { icu4s_currency value = { icu4s_currency_BMD }; return value; }
 extern const char icu4s_currency_BND[];
-static inline icu4s_currency icu4s_currency_BND_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.bnd()") { icu4s_currency value = { icu4s_currency_BND }; return value; }
+static inline icu4s_currency icu4s_currency_BND_value(void) ICU4S_NAME("getter:CurrencyIdentifier.bnd()") { icu4s_currency value = { icu4s_currency_BND }; return value; }
 extern const char icu4s_currency_BOB[];
-static inline icu4s_currency icu4s_currency_BOB_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.bob()") { icu4s_currency value = { icu4s_currency_BOB }; return value; }
+static inline icu4s_currency icu4s_currency_BOB_value(void) ICU4S_NAME("getter:CurrencyIdentifier.bob()") { icu4s_currency value = { icu4s_currency_BOB }; return value; }
 extern const char icu4s_currency_BOL[];
-static inline icu4s_currency icu4s_currency_BOL_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.bol()") { icu4s_currency value = { icu4s_currency_BOL }; return value; }
+static inline icu4s_currency icu4s_currency_BOL_value(void) ICU4S_NAME("getter:CurrencyIdentifier.bol()") { icu4s_currency value = { icu4s_currency_BOL }; return value; }
 extern const char icu4s_currency_BOP[];
-static inline icu4s_currency icu4s_currency_BOP_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.bop()") { icu4s_currency value = { icu4s_currency_BOP }; return value; }
+static inline icu4s_currency icu4s_currency_BOP_value(void) ICU4S_NAME("getter:CurrencyIdentifier.bop()") { icu4s_currency value = { icu4s_currency_BOP }; return value; }
 extern const char icu4s_currency_BOV[];
-static inline icu4s_currency icu4s_currency_BOV_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.bov()") { icu4s_currency value = { icu4s_currency_BOV }; return value; }
+static inline icu4s_currency icu4s_currency_BOV_value(void) ICU4S_NAME("getter:CurrencyIdentifier.bov()") { icu4s_currency value = { icu4s_currency_BOV }; return value; }
 extern const char icu4s_currency_BRB[];
-static inline icu4s_currency icu4s_currency_BRB_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.brb()") { icu4s_currency value = { icu4s_currency_BRB }; return value; }
+static inline icu4s_currency icu4s_currency_BRB_value(void) ICU4S_NAME("getter:CurrencyIdentifier.brb()") { icu4s_currency value = { icu4s_currency_BRB }; return value; }
 extern const char icu4s_currency_BRC[];
-static inline icu4s_currency icu4s_currency_BRC_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.brc()") { icu4s_currency value = { icu4s_currency_BRC }; return value; }
+static inline icu4s_currency icu4s_currency_BRC_value(void) ICU4S_NAME("getter:CurrencyIdentifier.brc()") { icu4s_currency value = { icu4s_currency_BRC }; return value; }
 extern const char icu4s_currency_BRE[];
-static inline icu4s_currency icu4s_currency_BRE_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.bre()") { icu4s_currency value = { icu4s_currency_BRE }; return value; }
+static inline icu4s_currency icu4s_currency_BRE_value(void) ICU4S_NAME("getter:CurrencyIdentifier.bre()") { icu4s_currency value = { icu4s_currency_BRE }; return value; }
 extern const char icu4s_currency_BRL[];
-static inline icu4s_currency icu4s_currency_BRL_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.brl()") { icu4s_currency value = { icu4s_currency_BRL }; return value; }
+static inline icu4s_currency icu4s_currency_BRL_value(void) ICU4S_NAME("getter:CurrencyIdentifier.brl()") { icu4s_currency value = { icu4s_currency_BRL }; return value; }
 extern const char icu4s_currency_BRN[];
-static inline icu4s_currency icu4s_currency_BRN_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.brn()") { icu4s_currency value = { icu4s_currency_BRN }; return value; }
+static inline icu4s_currency icu4s_currency_BRN_value(void) ICU4S_NAME("getter:CurrencyIdentifier.brn()") { icu4s_currency value = { icu4s_currency_BRN }; return value; }
 extern const char icu4s_currency_BRR[];
-static inline icu4s_currency icu4s_currency_BRR_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.brr()") { icu4s_currency value = { icu4s_currency_BRR }; return value; }
+static inline icu4s_currency icu4s_currency_BRR_value(void) ICU4S_NAME("getter:CurrencyIdentifier.brr()") { icu4s_currency value = { icu4s_currency_BRR }; return value; }
 extern const char icu4s_currency_BRZ[];
-static inline icu4s_currency icu4s_currency_BRZ_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.brz()") { icu4s_currency value = { icu4s_currency_BRZ }; return value; }
+static inline icu4s_currency icu4s_currency_BRZ_value(void) ICU4S_NAME("getter:CurrencyIdentifier.brz()") { icu4s_currency value = { icu4s_currency_BRZ }; return value; }
 extern const char icu4s_currency_BSD[];
-static inline icu4s_currency icu4s_currency_BSD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.bsd()") { icu4s_currency value = { icu4s_currency_BSD }; return value; }
+static inline icu4s_currency icu4s_currency_BSD_value(void) ICU4S_NAME("getter:CurrencyIdentifier.bsd()") { icu4s_currency value = { icu4s_currency_BSD }; return value; }
 extern const char icu4s_currency_BTN[];
-static inline icu4s_currency icu4s_currency_BTN_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.btn()") { icu4s_currency value = { icu4s_currency_BTN }; return value; }
+static inline icu4s_currency icu4s_currency_BTN_value(void) ICU4S_NAME("getter:CurrencyIdentifier.btn()") { icu4s_currency value = { icu4s_currency_BTN }; return value; }
 extern const char icu4s_currency_BUK[];
-static inline icu4s_currency icu4s_currency_BUK_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.buk()") { icu4s_currency value = { icu4s_currency_BUK }; return value; }
+static inline icu4s_currency icu4s_currency_BUK_value(void) ICU4S_NAME("getter:CurrencyIdentifier.buk()") { icu4s_currency value = { icu4s_currency_BUK }; return value; }
 extern const char icu4s_currency_BWP[];
-static inline icu4s_currency icu4s_currency_BWP_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.bwp()") { icu4s_currency value = { icu4s_currency_BWP }; return value; }
+static inline icu4s_currency icu4s_currency_BWP_value(void) ICU4S_NAME("getter:CurrencyIdentifier.bwp()") { icu4s_currency value = { icu4s_currency_BWP }; return value; }
 extern const char icu4s_currency_BYB[];
-static inline icu4s_currency icu4s_currency_BYB_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.byb()") { icu4s_currency value = { icu4s_currency_BYB }; return value; }
+static inline icu4s_currency icu4s_currency_BYB_value(void) ICU4S_NAME("getter:CurrencyIdentifier.byb()") { icu4s_currency value = { icu4s_currency_BYB }; return value; }
 extern const char icu4s_currency_BYN[];
-static inline icu4s_currency icu4s_currency_BYN_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.byn()") { icu4s_currency value = { icu4s_currency_BYN }; return value; }
+static inline icu4s_currency icu4s_currency_BYN_value(void) ICU4S_NAME("getter:CurrencyIdentifier.byn()") { icu4s_currency value = { icu4s_currency_BYN }; return value; }
 extern const char icu4s_currency_BYR[];
-static inline icu4s_currency icu4s_currency_BYR_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.byr()") { icu4s_currency value = { icu4s_currency_BYR }; return value; }
+static inline icu4s_currency icu4s_currency_BYR_value(void) ICU4S_NAME("getter:CurrencyIdentifier.byr()") { icu4s_currency value = { icu4s_currency_BYR }; return value; }
 extern const char icu4s_currency_BZD[];
-static inline icu4s_currency icu4s_currency_BZD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.bzd()") { icu4s_currency value = { icu4s_currency_BZD }; return value; }
+static inline icu4s_currency icu4s_currency_BZD_value(void) ICU4S_NAME("getter:CurrencyIdentifier.bzd()") { icu4s_currency value = { icu4s_currency_BZD }; return value; }
 extern const char icu4s_currency_CAD[];
-static inline icu4s_currency icu4s_currency_CAD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.cad()") { icu4s_currency value = { icu4s_currency_CAD }; return value; }
+static inline icu4s_currency icu4s_currency_CAD_value(void) ICU4S_NAME("getter:CurrencyIdentifier.cad()") { icu4s_currency value = { icu4s_currency_CAD }; return value; }
 extern const char icu4s_currency_CDF[];
-static inline icu4s_currency icu4s_currency_CDF_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.cdf()") { icu4s_currency value = { icu4s_currency_CDF }; return value; }
+static inline icu4s_currency icu4s_currency_CDF_value(void) ICU4S_NAME("getter:CurrencyIdentifier.cdf()") { icu4s_currency value = { icu4s_currency_CDF }; return value; }
 extern const char icu4s_currency_CHE[];
-static inline icu4s_currency icu4s_currency_CHE_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.che()") { icu4s_currency value = { icu4s_currency_CHE }; return value; }
+static inline icu4s_currency icu4s_currency_CHE_value(void) ICU4S_NAME("getter:CurrencyIdentifier.che()") { icu4s_currency value = { icu4s_currency_CHE }; return value; }
 extern const char icu4s_currency_CHF[];
-static inline icu4s_currency icu4s_currency_CHF_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.chf()") { icu4s_currency value = { icu4s_currency_CHF }; return value; }
+static inline icu4s_currency icu4s_currency_CHF_value(void) ICU4S_NAME("getter:CurrencyIdentifier.chf()") { icu4s_currency value = { icu4s_currency_CHF }; return value; }
 extern const char icu4s_currency_CHW[];
-static inline icu4s_currency icu4s_currency_CHW_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.chw()") { icu4s_currency value = { icu4s_currency_CHW }; return value; }
+static inline icu4s_currency icu4s_currency_CHW_value(void) ICU4S_NAME("getter:CurrencyIdentifier.chw()") { icu4s_currency value = { icu4s_currency_CHW }; return value; }
 extern const char icu4s_currency_CLE[];
-static inline icu4s_currency icu4s_currency_CLE_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.cle()") { icu4s_currency value = { icu4s_currency_CLE }; return value; }
+static inline icu4s_currency icu4s_currency_CLE_value(void) ICU4S_NAME("getter:CurrencyIdentifier.cle()") { icu4s_currency value = { icu4s_currency_CLE }; return value; }
 extern const char icu4s_currency_CLF[];
-static inline icu4s_currency icu4s_currency_CLF_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.clf()") { icu4s_currency value = { icu4s_currency_CLF }; return value; }
+static inline icu4s_currency icu4s_currency_CLF_value(void) ICU4S_NAME("getter:CurrencyIdentifier.clf()") { icu4s_currency value = { icu4s_currency_CLF }; return value; }
 extern const char icu4s_currency_CLP[];
-static inline icu4s_currency icu4s_currency_CLP_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.clp()") { icu4s_currency value = { icu4s_currency_CLP }; return value; }
+static inline icu4s_currency icu4s_currency_CLP_value(void) ICU4S_NAME("getter:CurrencyIdentifier.clp()") { icu4s_currency value = { icu4s_currency_CLP }; return value; }
 extern const char icu4s_currency_CNH[];
-static inline icu4s_currency icu4s_currency_CNH_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.cnh()") { icu4s_currency value = { icu4s_currency_CNH }; return value; }
+static inline icu4s_currency icu4s_currency_CNH_value(void) ICU4S_NAME("getter:CurrencyIdentifier.cnh()") { icu4s_currency value = { icu4s_currency_CNH }; return value; }
 extern const char icu4s_currency_CNY[];
-static inline icu4s_currency icu4s_currency_CNY_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.cny()") { icu4s_currency value = { icu4s_currency_CNY }; return value; }
+static inline icu4s_currency icu4s_currency_CNY_value(void) ICU4S_NAME("getter:CurrencyIdentifier.cny()") { icu4s_currency value = { icu4s_currency_CNY }; return value; }
 extern const char icu4s_currency_COP[];
-static inline icu4s_currency icu4s_currency_COP_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.cop()") { icu4s_currency value = { icu4s_currency_COP }; return value; }
+static inline icu4s_currency icu4s_currency_COP_value(void) ICU4S_NAME("getter:CurrencyIdentifier.cop()") { icu4s_currency value = { icu4s_currency_COP }; return value; }
 extern const char icu4s_currency_COU[];
-static inline icu4s_currency icu4s_currency_COU_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.cou()") { icu4s_currency value = { icu4s_currency_COU }; return value; }
+static inline icu4s_currency icu4s_currency_COU_value(void) ICU4S_NAME("getter:CurrencyIdentifier.cou()") { icu4s_currency value = { icu4s_currency_COU }; return value; }
 extern const char icu4s_currency_CRC[];
-static inline icu4s_currency icu4s_currency_CRC_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.crc()") { icu4s_currency value = { icu4s_currency_CRC }; return value; }
+static inline icu4s_currency icu4s_currency_CRC_value(void) ICU4S_NAME("getter:CurrencyIdentifier.crc()") { icu4s_currency value = { icu4s_currency_CRC }; return value; }
 extern const char icu4s_currency_CSD[];
-static inline icu4s_currency icu4s_currency_CSD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.csd()") { icu4s_currency value = { icu4s_currency_CSD }; return value; }
+static inline icu4s_currency icu4s_currency_CSD_value(void) ICU4S_NAME("getter:CurrencyIdentifier.csd()") { icu4s_currency value = { icu4s_currency_CSD }; return value; }
 extern const char icu4s_currency_CSK[];
-static inline icu4s_currency icu4s_currency_CSK_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.csk()") { icu4s_currency value = { icu4s_currency_CSK }; return value; }
+static inline icu4s_currency icu4s_currency_CSK_value(void) ICU4S_NAME("getter:CurrencyIdentifier.csk()") { icu4s_currency value = { icu4s_currency_CSK }; return value; }
 extern const char icu4s_currency_CUC[];
-static inline icu4s_currency icu4s_currency_CUC_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.cuc()") { icu4s_currency value = { icu4s_currency_CUC }; return value; }
+static inline icu4s_currency icu4s_currency_CUC_value(void) ICU4S_NAME("getter:CurrencyIdentifier.cuc()") { icu4s_currency value = { icu4s_currency_CUC }; return value; }
 extern const char icu4s_currency_CUP[];
-static inline icu4s_currency icu4s_currency_CUP_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.cup()") { icu4s_currency value = { icu4s_currency_CUP }; return value; }
+static inline icu4s_currency icu4s_currency_CUP_value(void) ICU4S_NAME("getter:CurrencyIdentifier.cup()") { icu4s_currency value = { icu4s_currency_CUP }; return value; }
 extern const char icu4s_currency_CVE[];
-static inline icu4s_currency icu4s_currency_CVE_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.cve()") { icu4s_currency value = { icu4s_currency_CVE }; return value; }
+static inline icu4s_currency icu4s_currency_CVE_value(void) ICU4S_NAME("getter:CurrencyIdentifier.cve()") { icu4s_currency value = { icu4s_currency_CVE }; return value; }
 extern const char icu4s_currency_CYP[];
-static inline icu4s_currency icu4s_currency_CYP_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.cyp()") { icu4s_currency value = { icu4s_currency_CYP }; return value; }
+static inline icu4s_currency icu4s_currency_CYP_value(void) ICU4S_NAME("getter:CurrencyIdentifier.cyp()") { icu4s_currency value = { icu4s_currency_CYP }; return value; }
 extern const char icu4s_currency_CZK[];
-static inline icu4s_currency icu4s_currency_CZK_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.czk()") { icu4s_currency value = { icu4s_currency_CZK }; return value; }
+static inline icu4s_currency icu4s_currency_CZK_value(void) ICU4S_NAME("getter:CurrencyIdentifier.czk()") { icu4s_currency value = { icu4s_currency_CZK }; return value; }
 extern const char icu4s_currency_DDM[];
-static inline icu4s_currency icu4s_currency_DDM_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.ddm()") { icu4s_currency value = { icu4s_currency_DDM }; return value; }
+static inline icu4s_currency icu4s_currency_DDM_value(void) ICU4S_NAME("getter:CurrencyIdentifier.ddm()") { icu4s_currency value = { icu4s_currency_DDM }; return value; }
 extern const char icu4s_currency_DEM[];
-static inline icu4s_currency icu4s_currency_DEM_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.dem()") { icu4s_currency value = { icu4s_currency_DEM }; return value; }
+static inline icu4s_currency icu4s_currency_DEM_value(void) ICU4S_NAME("getter:CurrencyIdentifier.dem()") { icu4s_currency value = { icu4s_currency_DEM }; return value; }
 extern const char icu4s_currency_DJF[];
-static inline icu4s_currency icu4s_currency_DJF_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.djf()") { icu4s_currency value = { icu4s_currency_DJF }; return value; }
+static inline icu4s_currency icu4s_currency_DJF_value(void) ICU4S_NAME("getter:CurrencyIdentifier.djf()") { icu4s_currency value = { icu4s_currency_DJF }; return value; }
 extern const char icu4s_currency_DKK[];
-static inline icu4s_currency icu4s_currency_DKK_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.dkk()") { icu4s_currency value = { icu4s_currency_DKK }; return value; }
+static inline icu4s_currency icu4s_currency_DKK_value(void) ICU4S_NAME("getter:CurrencyIdentifier.dkk()") { icu4s_currency value = { icu4s_currency_DKK }; return value; }
 extern const char icu4s_currency_DOP[];
-static inline icu4s_currency icu4s_currency_DOP_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.dop()") { icu4s_currency value = { icu4s_currency_DOP }; return value; }
+static inline icu4s_currency icu4s_currency_DOP_value(void) ICU4S_NAME("getter:CurrencyIdentifier.dop()") { icu4s_currency value = { icu4s_currency_DOP }; return value; }
 extern const char icu4s_currency_DZD[];
-static inline icu4s_currency icu4s_currency_DZD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.dzd()") { icu4s_currency value = { icu4s_currency_DZD }; return value; }
+static inline icu4s_currency icu4s_currency_DZD_value(void) ICU4S_NAME("getter:CurrencyIdentifier.dzd()") { icu4s_currency value = { icu4s_currency_DZD }; return value; }
 extern const char icu4s_currency_ECS[];
-static inline icu4s_currency icu4s_currency_ECS_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.ecs()") { icu4s_currency value = { icu4s_currency_ECS }; return value; }
+static inline icu4s_currency icu4s_currency_ECS_value(void) ICU4S_NAME("getter:CurrencyIdentifier.ecs()") { icu4s_currency value = { icu4s_currency_ECS }; return value; }
 extern const char icu4s_currency_ECV[];
-static inline icu4s_currency icu4s_currency_ECV_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.ecv()") { icu4s_currency value = { icu4s_currency_ECV }; return value; }
+static inline icu4s_currency icu4s_currency_ECV_value(void) ICU4S_NAME("getter:CurrencyIdentifier.ecv()") { icu4s_currency value = { icu4s_currency_ECV }; return value; }
 extern const char icu4s_currency_EEK[];
-static inline icu4s_currency icu4s_currency_EEK_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.eek()") { icu4s_currency value = { icu4s_currency_EEK }; return value; }
+static inline icu4s_currency icu4s_currency_EEK_value(void) ICU4S_NAME("getter:CurrencyIdentifier.eek()") { icu4s_currency value = { icu4s_currency_EEK }; return value; }
 extern const char icu4s_currency_EGP[];
-static inline icu4s_currency icu4s_currency_EGP_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.egp()") { icu4s_currency value = { icu4s_currency_EGP }; return value; }
+static inline icu4s_currency icu4s_currency_EGP_value(void) ICU4S_NAME("getter:CurrencyIdentifier.egp()") { icu4s_currency value = { icu4s_currency_EGP }; return value; }
 extern const char icu4s_currency_ERN[];
-static inline icu4s_currency icu4s_currency_ERN_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.ern()") { icu4s_currency value = { icu4s_currency_ERN }; return value; }
+static inline icu4s_currency icu4s_currency_ERN_value(void) ICU4S_NAME("getter:CurrencyIdentifier.ern()") { icu4s_currency value = { icu4s_currency_ERN }; return value; }
 extern const char icu4s_currency_ESA[];
-static inline icu4s_currency icu4s_currency_ESA_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.esa()") { icu4s_currency value = { icu4s_currency_ESA }; return value; }
+static inline icu4s_currency icu4s_currency_ESA_value(void) ICU4S_NAME("getter:CurrencyIdentifier.esa()") { icu4s_currency value = { icu4s_currency_ESA }; return value; }
 extern const char icu4s_currency_ESB[];
-static inline icu4s_currency icu4s_currency_ESB_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.esb()") { icu4s_currency value = { icu4s_currency_ESB }; return value; }
+static inline icu4s_currency icu4s_currency_ESB_value(void) ICU4S_NAME("getter:CurrencyIdentifier.esb()") { icu4s_currency value = { icu4s_currency_ESB }; return value; }
 extern const char icu4s_currency_ESP[];
-static inline icu4s_currency icu4s_currency_ESP_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.esp()") { icu4s_currency value = { icu4s_currency_ESP }; return value; }
+static inline icu4s_currency icu4s_currency_ESP_value(void) ICU4S_NAME("getter:CurrencyIdentifier.esp()") { icu4s_currency value = { icu4s_currency_ESP }; return value; }
 extern const char icu4s_currency_ETB[];
-static inline icu4s_currency icu4s_currency_ETB_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.etb()") { icu4s_currency value = { icu4s_currency_ETB }; return value; }
+static inline icu4s_currency icu4s_currency_ETB_value(void) ICU4S_NAME("getter:CurrencyIdentifier.etb()") { icu4s_currency value = { icu4s_currency_ETB }; return value; }
 extern const char icu4s_currency_EUR[];
-static inline icu4s_currency icu4s_currency_EUR_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.eur()") { icu4s_currency value = { icu4s_currency_EUR }; return value; }
+static inline icu4s_currency icu4s_currency_EUR_value(void) ICU4S_NAME("getter:CurrencyIdentifier.eur()") { icu4s_currency value = { icu4s_currency_EUR }; return value; }
 extern const char icu4s_currency_FIM[];
-static inline icu4s_currency icu4s_currency_FIM_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.fim()") { icu4s_currency value = { icu4s_currency_FIM }; return value; }
+static inline icu4s_currency icu4s_currency_FIM_value(void) ICU4S_NAME("getter:CurrencyIdentifier.fim()") { icu4s_currency value = { icu4s_currency_FIM }; return value; }
 extern const char icu4s_currency_FJD[];
-static inline icu4s_currency icu4s_currency_FJD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.fjd()") { icu4s_currency value = { icu4s_currency_FJD }; return value; }
+static inline icu4s_currency icu4s_currency_FJD_value(void) ICU4S_NAME("getter:CurrencyIdentifier.fjd()") { icu4s_currency value = { icu4s_currency_FJD }; return value; }
 extern const char icu4s_currency_FKP[];
-static inline icu4s_currency icu4s_currency_FKP_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.fkp()") { icu4s_currency value = { icu4s_currency_FKP }; return value; }
+static inline icu4s_currency icu4s_currency_FKP_value(void) ICU4S_NAME("getter:CurrencyIdentifier.fkp()") { icu4s_currency value = { icu4s_currency_FKP }; return value; }
 extern const char icu4s_currency_FRF[];
-static inline icu4s_currency icu4s_currency_FRF_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.frf()") { icu4s_currency value = { icu4s_currency_FRF }; return value; }
+static inline icu4s_currency icu4s_currency_FRF_value(void) ICU4S_NAME("getter:CurrencyIdentifier.frf()") { icu4s_currency value = { icu4s_currency_FRF }; return value; }
 extern const char icu4s_currency_GBP[];
-static inline icu4s_currency icu4s_currency_GBP_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.gbp()") { icu4s_currency value = { icu4s_currency_GBP }; return value; }
+static inline icu4s_currency icu4s_currency_GBP_value(void) ICU4S_NAME("getter:CurrencyIdentifier.gbp()") { icu4s_currency value = { icu4s_currency_GBP }; return value; }
 extern const char icu4s_currency_GEK[];
-static inline icu4s_currency icu4s_currency_GEK_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.gek()") { icu4s_currency value = { icu4s_currency_GEK }; return value; }
+static inline icu4s_currency icu4s_currency_GEK_value(void) ICU4S_NAME("getter:CurrencyIdentifier.gek()") { icu4s_currency value = { icu4s_currency_GEK }; return value; }
 extern const char icu4s_currency_GEL[];
-static inline icu4s_currency icu4s_currency_GEL_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.gel()") { icu4s_currency value = { icu4s_currency_GEL }; return value; }
+static inline icu4s_currency icu4s_currency_GEL_value(void) ICU4S_NAME("getter:CurrencyIdentifier.gel()") { icu4s_currency value = { icu4s_currency_GEL }; return value; }
 extern const char icu4s_currency_GHC[];
-static inline icu4s_currency icu4s_currency_GHC_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.ghc()") { icu4s_currency value = { icu4s_currency_GHC }; return value; }
+static inline icu4s_currency icu4s_currency_GHC_value(void) ICU4S_NAME("getter:CurrencyIdentifier.ghc()") { icu4s_currency value = { icu4s_currency_GHC }; return value; }
 extern const char icu4s_currency_GHS[];
-static inline icu4s_currency icu4s_currency_GHS_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.ghs()") { icu4s_currency value = { icu4s_currency_GHS }; return value; }
+static inline icu4s_currency icu4s_currency_GHS_value(void) ICU4S_NAME("getter:CurrencyIdentifier.ghs()") { icu4s_currency value = { icu4s_currency_GHS }; return value; }
 extern const char icu4s_currency_GIP[];
-static inline icu4s_currency icu4s_currency_GIP_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.gip()") { icu4s_currency value = { icu4s_currency_GIP }; return value; }
+static inline icu4s_currency icu4s_currency_GIP_value(void) ICU4S_NAME("getter:CurrencyIdentifier.gip()") { icu4s_currency value = { icu4s_currency_GIP }; return value; }
 extern const char icu4s_currency_GMD[];
-static inline icu4s_currency icu4s_currency_GMD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.gmd()") { icu4s_currency value = { icu4s_currency_GMD }; return value; }
+static inline icu4s_currency icu4s_currency_GMD_value(void) ICU4S_NAME("getter:CurrencyIdentifier.gmd()") { icu4s_currency value = { icu4s_currency_GMD }; return value; }
 extern const char icu4s_currency_GNF[];
-static inline icu4s_currency icu4s_currency_GNF_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.gnf()") { icu4s_currency value = { icu4s_currency_GNF }; return value; }
+static inline icu4s_currency icu4s_currency_GNF_value(void) ICU4S_NAME("getter:CurrencyIdentifier.gnf()") { icu4s_currency value = { icu4s_currency_GNF }; return value; }
 extern const char icu4s_currency_GNS[];
-static inline icu4s_currency icu4s_currency_GNS_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.gns()") { icu4s_currency value = { icu4s_currency_GNS }; return value; }
+static inline icu4s_currency icu4s_currency_GNS_value(void) ICU4S_NAME("getter:CurrencyIdentifier.gns()") { icu4s_currency value = { icu4s_currency_GNS }; return value; }
 extern const char icu4s_currency_GQE[];
-static inline icu4s_currency icu4s_currency_GQE_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.gqe()") { icu4s_currency value = { icu4s_currency_GQE }; return value; }
+static inline icu4s_currency icu4s_currency_GQE_value(void) ICU4S_NAME("getter:CurrencyIdentifier.gqe()") { icu4s_currency value = { icu4s_currency_GQE }; return value; }
 extern const char icu4s_currency_GRD[];
-static inline icu4s_currency icu4s_currency_GRD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.grd()") { icu4s_currency value = { icu4s_currency_GRD }; return value; }
+static inline icu4s_currency icu4s_currency_GRD_value(void) ICU4S_NAME("getter:CurrencyIdentifier.grd()") { icu4s_currency value = { icu4s_currency_GRD }; return value; }
 extern const char icu4s_currency_GTQ[];
-static inline icu4s_currency icu4s_currency_GTQ_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.gtq()") { icu4s_currency value = { icu4s_currency_GTQ }; return value; }
+static inline icu4s_currency icu4s_currency_GTQ_value(void) ICU4S_NAME("getter:CurrencyIdentifier.gtq()") { icu4s_currency value = { icu4s_currency_GTQ }; return value; }
 extern const char icu4s_currency_GWE[];
-static inline icu4s_currency icu4s_currency_GWE_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.gwe()") { icu4s_currency value = { icu4s_currency_GWE }; return value; }
+static inline icu4s_currency icu4s_currency_GWE_value(void) ICU4S_NAME("getter:CurrencyIdentifier.gwe()") { icu4s_currency value = { icu4s_currency_GWE }; return value; }
 extern const char icu4s_currency_GWP[];
-static inline icu4s_currency icu4s_currency_GWP_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.gwp()") { icu4s_currency value = { icu4s_currency_GWP }; return value; }
+static inline icu4s_currency icu4s_currency_GWP_value(void) ICU4S_NAME("getter:CurrencyIdentifier.gwp()") { icu4s_currency value = { icu4s_currency_GWP }; return value; }
 extern const char icu4s_currency_GYD[];
-static inline icu4s_currency icu4s_currency_GYD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.gyd()") { icu4s_currency value = { icu4s_currency_GYD }; return value; }
+static inline icu4s_currency icu4s_currency_GYD_value(void) ICU4S_NAME("getter:CurrencyIdentifier.gyd()") { icu4s_currency value = { icu4s_currency_GYD }; return value; }
 extern const char icu4s_currency_HKD[];
-static inline icu4s_currency icu4s_currency_HKD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.hkd()") { icu4s_currency value = { icu4s_currency_HKD }; return value; }
+static inline icu4s_currency icu4s_currency_HKD_value(void) ICU4S_NAME("getter:CurrencyIdentifier.hkd()") { icu4s_currency value = { icu4s_currency_HKD }; return value; }
 extern const char icu4s_currency_HNL[];
-static inline icu4s_currency icu4s_currency_HNL_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.hnl()") { icu4s_currency value = { icu4s_currency_HNL }; return value; }
+static inline icu4s_currency icu4s_currency_HNL_value(void) ICU4S_NAME("getter:CurrencyIdentifier.hnl()") { icu4s_currency value = { icu4s_currency_HNL }; return value; }
 extern const char icu4s_currency_HRD[];
-static inline icu4s_currency icu4s_currency_HRD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.hrd()") { icu4s_currency value = { icu4s_currency_HRD }; return value; }
+static inline icu4s_currency icu4s_currency_HRD_value(void) ICU4S_NAME("getter:CurrencyIdentifier.hrd()") { icu4s_currency value = { icu4s_currency_HRD }; return value; }
 extern const char icu4s_currency_HRK[];
-static inline icu4s_currency icu4s_currency_HRK_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.hrk()") { icu4s_currency value = { icu4s_currency_HRK }; return value; }
+static inline icu4s_currency icu4s_currency_HRK_value(void) ICU4S_NAME("getter:CurrencyIdentifier.hrk()") { icu4s_currency value = { icu4s_currency_HRK }; return value; }
 extern const char icu4s_currency_HTG[];
-static inline icu4s_currency icu4s_currency_HTG_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.htg()") { icu4s_currency value = { icu4s_currency_HTG }; return value; }
+static inline icu4s_currency icu4s_currency_HTG_value(void) ICU4S_NAME("getter:CurrencyIdentifier.htg()") { icu4s_currency value = { icu4s_currency_HTG }; return value; }
 extern const char icu4s_currency_HUF[];
-static inline icu4s_currency icu4s_currency_HUF_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.huf()") { icu4s_currency value = { icu4s_currency_HUF }; return value; }
+static inline icu4s_currency icu4s_currency_HUF_value(void) ICU4S_NAME("getter:CurrencyIdentifier.huf()") { icu4s_currency value = { icu4s_currency_HUF }; return value; }
 extern const char icu4s_currency_IDR[];
-static inline icu4s_currency icu4s_currency_IDR_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.idr()") { icu4s_currency value = { icu4s_currency_IDR }; return value; }
+static inline icu4s_currency icu4s_currency_IDR_value(void) ICU4S_NAME("getter:CurrencyIdentifier.idr()") { icu4s_currency value = { icu4s_currency_IDR }; return value; }
 extern const char icu4s_currency_IEP[];
-static inline icu4s_currency icu4s_currency_IEP_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.iep()") { icu4s_currency value = { icu4s_currency_IEP }; return value; }
+static inline icu4s_currency icu4s_currency_IEP_value(void) ICU4S_NAME("getter:CurrencyIdentifier.iep()") { icu4s_currency value = { icu4s_currency_IEP }; return value; }
 extern const char icu4s_currency_ILP[];
-static inline icu4s_currency icu4s_currency_ILP_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.ilp()") { icu4s_currency value = { icu4s_currency_ILP }; return value; }
+static inline icu4s_currency icu4s_currency_ILP_value(void) ICU4S_NAME("getter:CurrencyIdentifier.ilp()") { icu4s_currency value = { icu4s_currency_ILP }; return value; }
 extern const char icu4s_currency_ILR[];
-static inline icu4s_currency icu4s_currency_ILR_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.ilr()") { icu4s_currency value = { icu4s_currency_ILR }; return value; }
+static inline icu4s_currency icu4s_currency_ILR_value(void) ICU4S_NAME("getter:CurrencyIdentifier.ilr()") { icu4s_currency value = { icu4s_currency_ILR }; return value; }
 extern const char icu4s_currency_ILS[];
-static inline icu4s_currency icu4s_currency_ILS_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.ils()") { icu4s_currency value = { icu4s_currency_ILS }; return value; }
+static inline icu4s_currency icu4s_currency_ILS_value(void) ICU4S_NAME("getter:CurrencyIdentifier.ils()") { icu4s_currency value = { icu4s_currency_ILS }; return value; }
 extern const char icu4s_currency_INR[];
-static inline icu4s_currency icu4s_currency_INR_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.inr()") { icu4s_currency value = { icu4s_currency_INR }; return value; }
+static inline icu4s_currency icu4s_currency_INR_value(void) ICU4S_NAME("getter:CurrencyIdentifier.inr()") { icu4s_currency value = { icu4s_currency_INR }; return value; }
 extern const char icu4s_currency_IQD[];
-static inline icu4s_currency icu4s_currency_IQD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.iqd()") { icu4s_currency value = { icu4s_currency_IQD }; return value; }
+static inline icu4s_currency icu4s_currency_IQD_value(void) ICU4S_NAME("getter:CurrencyIdentifier.iqd()") { icu4s_currency value = { icu4s_currency_IQD }; return value; }
 extern const char icu4s_currency_IRR[];
-static inline icu4s_currency icu4s_currency_IRR_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.irr()") { icu4s_currency value = { icu4s_currency_IRR }; return value; }
+static inline icu4s_currency icu4s_currency_IRR_value(void) ICU4S_NAME("getter:CurrencyIdentifier.irr()") { icu4s_currency value = { icu4s_currency_IRR }; return value; }
 extern const char icu4s_currency_ISJ[];
-static inline icu4s_currency icu4s_currency_ISJ_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.isj()") { icu4s_currency value = { icu4s_currency_ISJ }; return value; }
+static inline icu4s_currency icu4s_currency_ISJ_value(void) ICU4S_NAME("getter:CurrencyIdentifier.isj()") { icu4s_currency value = { icu4s_currency_ISJ }; return value; }
 extern const char icu4s_currency_ISK[];
-static inline icu4s_currency icu4s_currency_ISK_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.isk()") { icu4s_currency value = { icu4s_currency_ISK }; return value; }
+static inline icu4s_currency icu4s_currency_ISK_value(void) ICU4S_NAME("getter:CurrencyIdentifier.isk()") { icu4s_currency value = { icu4s_currency_ISK }; return value; }
 extern const char icu4s_currency_ITL[];
-static inline icu4s_currency icu4s_currency_ITL_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.itl()") { icu4s_currency value = { icu4s_currency_ITL }; return value; }
+static inline icu4s_currency icu4s_currency_ITL_value(void) ICU4S_NAME("getter:CurrencyIdentifier.itl()") { icu4s_currency value = { icu4s_currency_ITL }; return value; }
 extern const char icu4s_currency_JMD[];
-static inline icu4s_currency icu4s_currency_JMD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.jmd()") { icu4s_currency value = { icu4s_currency_JMD }; return value; }
+static inline icu4s_currency icu4s_currency_JMD_value(void) ICU4S_NAME("getter:CurrencyIdentifier.jmd()") { icu4s_currency value = { icu4s_currency_JMD }; return value; }
 extern const char icu4s_currency_JOD[];
-static inline icu4s_currency icu4s_currency_JOD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.jod()") { icu4s_currency value = { icu4s_currency_JOD }; return value; }
+static inline icu4s_currency icu4s_currency_JOD_value(void) ICU4S_NAME("getter:CurrencyIdentifier.jod()") { icu4s_currency value = { icu4s_currency_JOD }; return value; }
 extern const char icu4s_currency_JPY[];
-static inline icu4s_currency icu4s_currency_JPY_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.jpy()") { icu4s_currency value = { icu4s_currency_JPY }; return value; }
+static inline icu4s_currency icu4s_currency_JPY_value(void) ICU4S_NAME("getter:CurrencyIdentifier.jpy()") { icu4s_currency value = { icu4s_currency_JPY }; return value; }
 extern const char icu4s_currency_KES[];
-static inline icu4s_currency icu4s_currency_KES_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.kes()") { icu4s_currency value = { icu4s_currency_KES }; return value; }
+static inline icu4s_currency icu4s_currency_KES_value(void) ICU4S_NAME("getter:CurrencyIdentifier.kes()") { icu4s_currency value = { icu4s_currency_KES }; return value; }
 extern const char icu4s_currency_KGS[];
-static inline icu4s_currency icu4s_currency_KGS_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.kgs()") { icu4s_currency value = { icu4s_currency_KGS }; return value; }
+static inline icu4s_currency icu4s_currency_KGS_value(void) ICU4S_NAME("getter:CurrencyIdentifier.kgs()") { icu4s_currency value = { icu4s_currency_KGS }; return value; }
 extern const char icu4s_currency_KHR[];
-static inline icu4s_currency icu4s_currency_KHR_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.khr()") { icu4s_currency value = { icu4s_currency_KHR }; return value; }
+static inline icu4s_currency icu4s_currency_KHR_value(void) ICU4S_NAME("getter:CurrencyIdentifier.khr()") { icu4s_currency value = { icu4s_currency_KHR }; return value; }
 extern const char icu4s_currency_KMF[];
-static inline icu4s_currency icu4s_currency_KMF_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.kmf()") { icu4s_currency value = { icu4s_currency_KMF }; return value; }
+static inline icu4s_currency icu4s_currency_KMF_value(void) ICU4S_NAME("getter:CurrencyIdentifier.kmf()") { icu4s_currency value = { icu4s_currency_KMF }; return value; }
 extern const char icu4s_currency_KPW[];
-static inline icu4s_currency icu4s_currency_KPW_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.kpw()") { icu4s_currency value = { icu4s_currency_KPW }; return value; }
+static inline icu4s_currency icu4s_currency_KPW_value(void) ICU4S_NAME("getter:CurrencyIdentifier.kpw()") { icu4s_currency value = { icu4s_currency_KPW }; return value; }
 extern const char icu4s_currency_KRH[];
-static inline icu4s_currency icu4s_currency_KRH_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.krh()") { icu4s_currency value = { icu4s_currency_KRH }; return value; }
+static inline icu4s_currency icu4s_currency_KRH_value(void) ICU4S_NAME("getter:CurrencyIdentifier.krh()") { icu4s_currency value = { icu4s_currency_KRH }; return value; }
 extern const char icu4s_currency_KRO[];
-static inline icu4s_currency icu4s_currency_KRO_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.kro()") { icu4s_currency value = { icu4s_currency_KRO }; return value; }
+static inline icu4s_currency icu4s_currency_KRO_value(void) ICU4S_NAME("getter:CurrencyIdentifier.kro()") { icu4s_currency value = { icu4s_currency_KRO }; return value; }
 extern const char icu4s_currency_KRW[];
-static inline icu4s_currency icu4s_currency_KRW_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.krw()") { icu4s_currency value = { icu4s_currency_KRW }; return value; }
+static inline icu4s_currency icu4s_currency_KRW_value(void) ICU4S_NAME("getter:CurrencyIdentifier.krw()") { icu4s_currency value = { icu4s_currency_KRW }; return value; }
 extern const char icu4s_currency_KWD[];
-static inline icu4s_currency icu4s_currency_KWD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.kwd()") { icu4s_currency value = { icu4s_currency_KWD }; return value; }
+static inline icu4s_currency icu4s_currency_KWD_value(void) ICU4S_NAME("getter:CurrencyIdentifier.kwd()") { icu4s_currency value = { icu4s_currency_KWD }; return value; }
 extern const char icu4s_currency_KYD[];
-static inline icu4s_currency icu4s_currency_KYD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.kyd()") { icu4s_currency value = { icu4s_currency_KYD }; return value; }
+static inline icu4s_currency icu4s_currency_KYD_value(void) ICU4S_NAME("getter:CurrencyIdentifier.kyd()") { icu4s_currency value = { icu4s_currency_KYD }; return value; }
 extern const char icu4s_currency_KZT[];
-static inline icu4s_currency icu4s_currency_KZT_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.kzt()") { icu4s_currency value = { icu4s_currency_KZT }; return value; }
+static inline icu4s_currency icu4s_currency_KZT_value(void) ICU4S_NAME("getter:CurrencyIdentifier.kzt()") { icu4s_currency value = { icu4s_currency_KZT }; return value; }
 extern const char icu4s_currency_LAK[];
-static inline icu4s_currency icu4s_currency_LAK_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.lak()") { icu4s_currency value = { icu4s_currency_LAK }; return value; }
+static inline icu4s_currency icu4s_currency_LAK_value(void) ICU4S_NAME("getter:CurrencyIdentifier.lak()") { icu4s_currency value = { icu4s_currency_LAK }; return value; }
 extern const char icu4s_currency_LBP[];
-static inline icu4s_currency icu4s_currency_LBP_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.lbp()") { icu4s_currency value = { icu4s_currency_LBP }; return value; }
+static inline icu4s_currency icu4s_currency_LBP_value(void) ICU4S_NAME("getter:CurrencyIdentifier.lbp()") { icu4s_currency value = { icu4s_currency_LBP }; return value; }
 extern const char icu4s_currency_LKR[];
-static inline icu4s_currency icu4s_currency_LKR_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.lkr()") { icu4s_currency value = { icu4s_currency_LKR }; return value; }
+static inline icu4s_currency icu4s_currency_LKR_value(void) ICU4S_NAME("getter:CurrencyIdentifier.lkr()") { icu4s_currency value = { icu4s_currency_LKR }; return value; }
 extern const char icu4s_currency_LRD[];
-static inline icu4s_currency icu4s_currency_LRD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.lrd()") { icu4s_currency value = { icu4s_currency_LRD }; return value; }
+static inline icu4s_currency icu4s_currency_LRD_value(void) ICU4S_NAME("getter:CurrencyIdentifier.lrd()") { icu4s_currency value = { icu4s_currency_LRD }; return value; }
 extern const char icu4s_currency_LSL[];
-static inline icu4s_currency icu4s_currency_LSL_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.lsl()") { icu4s_currency value = { icu4s_currency_LSL }; return value; }
+static inline icu4s_currency icu4s_currency_LSL_value(void) ICU4S_NAME("getter:CurrencyIdentifier.lsl()") { icu4s_currency value = { icu4s_currency_LSL }; return value; }
 extern const char icu4s_currency_LTL[];
-static inline icu4s_currency icu4s_currency_LTL_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.ltl()") { icu4s_currency value = { icu4s_currency_LTL }; return value; }
+static inline icu4s_currency icu4s_currency_LTL_value(void) ICU4S_NAME("getter:CurrencyIdentifier.ltl()") { icu4s_currency value = { icu4s_currency_LTL }; return value; }
 extern const char icu4s_currency_LTT[];
-static inline icu4s_currency icu4s_currency_LTT_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.ltt()") { icu4s_currency value = { icu4s_currency_LTT }; return value; }
+static inline icu4s_currency icu4s_currency_LTT_value(void) ICU4S_NAME("getter:CurrencyIdentifier.ltt()") { icu4s_currency value = { icu4s_currency_LTT }; return value; }
 extern const char icu4s_currency_LUC[];
-static inline icu4s_currency icu4s_currency_LUC_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.luc()") { icu4s_currency value = { icu4s_currency_LUC }; return value; }
+static inline icu4s_currency icu4s_currency_LUC_value(void) ICU4S_NAME("getter:CurrencyIdentifier.luc()") { icu4s_currency value = { icu4s_currency_LUC }; return value; }
 extern const char icu4s_currency_LUF[];
-static inline icu4s_currency icu4s_currency_LUF_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.luf()") { icu4s_currency value = { icu4s_currency_LUF }; return value; }
+static inline icu4s_currency icu4s_currency_LUF_value(void) ICU4S_NAME("getter:CurrencyIdentifier.luf()") { icu4s_currency value = { icu4s_currency_LUF }; return value; }
 extern const char icu4s_currency_LUL[];
-static inline icu4s_currency icu4s_currency_LUL_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.lul()") { icu4s_currency value = { icu4s_currency_LUL }; return value; }
+static inline icu4s_currency icu4s_currency_LUL_value(void) ICU4S_NAME("getter:CurrencyIdentifier.lul()") { icu4s_currency value = { icu4s_currency_LUL }; return value; }
 extern const char icu4s_currency_LVL[];
-static inline icu4s_currency icu4s_currency_LVL_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.lvl()") { icu4s_currency value = { icu4s_currency_LVL }; return value; }
+static inline icu4s_currency icu4s_currency_LVL_value(void) ICU4S_NAME("getter:CurrencyIdentifier.lvl()") { icu4s_currency value = { icu4s_currency_LVL }; return value; }
 extern const char icu4s_currency_LVR[];
-static inline icu4s_currency icu4s_currency_LVR_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.lvr()") { icu4s_currency value = { icu4s_currency_LVR }; return value; }
+static inline icu4s_currency icu4s_currency_LVR_value(void) ICU4S_NAME("getter:CurrencyIdentifier.lvr()") { icu4s_currency value = { icu4s_currency_LVR }; return value; }
 extern const char icu4s_currency_LYD[];
-static inline icu4s_currency icu4s_currency_LYD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.lyd()") { icu4s_currency value = { icu4s_currency_LYD }; return value; }
+static inline icu4s_currency icu4s_currency_LYD_value(void) ICU4S_NAME("getter:CurrencyIdentifier.lyd()") { icu4s_currency value = { icu4s_currency_LYD }; return value; }
 extern const char icu4s_currency_MAD[];
-static inline icu4s_currency icu4s_currency_MAD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.mad()") { icu4s_currency value = { icu4s_currency_MAD }; return value; }
+static inline icu4s_currency icu4s_currency_MAD_value(void) ICU4S_NAME("getter:CurrencyIdentifier.mad()") { icu4s_currency value = { icu4s_currency_MAD }; return value; }
 extern const char icu4s_currency_MAF[];
-static inline icu4s_currency icu4s_currency_MAF_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.maf()") { icu4s_currency value = { icu4s_currency_MAF }; return value; }
+static inline icu4s_currency icu4s_currency_MAF_value(void) ICU4S_NAME("getter:CurrencyIdentifier.maf()") { icu4s_currency value = { icu4s_currency_MAF }; return value; }
 extern const char icu4s_currency_MCF[];
-static inline icu4s_currency icu4s_currency_MCF_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.mcf()") { icu4s_currency value = { icu4s_currency_MCF }; return value; }
+static inline icu4s_currency icu4s_currency_MCF_value(void) ICU4S_NAME("getter:CurrencyIdentifier.mcf()") { icu4s_currency value = { icu4s_currency_MCF }; return value; }
 extern const char icu4s_currency_MDC[];
-static inline icu4s_currency icu4s_currency_MDC_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.mdc()") { icu4s_currency value = { icu4s_currency_MDC }; return value; }
+static inline icu4s_currency icu4s_currency_MDC_value(void) ICU4S_NAME("getter:CurrencyIdentifier.mdc()") { icu4s_currency value = { icu4s_currency_MDC }; return value; }
 extern const char icu4s_currency_MDL[];
-static inline icu4s_currency icu4s_currency_MDL_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.mdl()") { icu4s_currency value = { icu4s_currency_MDL }; return value; }
+static inline icu4s_currency icu4s_currency_MDL_value(void) ICU4S_NAME("getter:CurrencyIdentifier.mdl()") { icu4s_currency value = { icu4s_currency_MDL }; return value; }
 extern const char icu4s_currency_MGA[];
-static inline icu4s_currency icu4s_currency_MGA_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.mga()") { icu4s_currency value = { icu4s_currency_MGA }; return value; }
+static inline icu4s_currency icu4s_currency_MGA_value(void) ICU4S_NAME("getter:CurrencyIdentifier.mga()") { icu4s_currency value = { icu4s_currency_MGA }; return value; }
 extern const char icu4s_currency_MGF[];
-static inline icu4s_currency icu4s_currency_MGF_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.mgf()") { icu4s_currency value = { icu4s_currency_MGF }; return value; }
+static inline icu4s_currency icu4s_currency_MGF_value(void) ICU4S_NAME("getter:CurrencyIdentifier.mgf()") { icu4s_currency value = { icu4s_currency_MGF }; return value; }
 extern const char icu4s_currency_MKD[];
-static inline icu4s_currency icu4s_currency_MKD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.mkd()") { icu4s_currency value = { icu4s_currency_MKD }; return value; }
+static inline icu4s_currency icu4s_currency_MKD_value(void) ICU4S_NAME("getter:CurrencyIdentifier.mkd()") { icu4s_currency value = { icu4s_currency_MKD }; return value; }
 extern const char icu4s_currency_MKN[];
-static inline icu4s_currency icu4s_currency_MKN_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.mkn()") { icu4s_currency value = { icu4s_currency_MKN }; return value; }
+static inline icu4s_currency icu4s_currency_MKN_value(void) ICU4S_NAME("getter:CurrencyIdentifier.mkn()") { icu4s_currency value = { icu4s_currency_MKN }; return value; }
 extern const char icu4s_currency_MLF[];
-static inline icu4s_currency icu4s_currency_MLF_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.mlf()") { icu4s_currency value = { icu4s_currency_MLF }; return value; }
+static inline icu4s_currency icu4s_currency_MLF_value(void) ICU4S_NAME("getter:CurrencyIdentifier.mlf()") { icu4s_currency value = { icu4s_currency_MLF }; return value; }
 extern const char icu4s_currency_MMK[];
-static inline icu4s_currency icu4s_currency_MMK_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.mmk()") { icu4s_currency value = { icu4s_currency_MMK }; return value; }
+static inline icu4s_currency icu4s_currency_MMK_value(void) ICU4S_NAME("getter:CurrencyIdentifier.mmk()") { icu4s_currency value = { icu4s_currency_MMK }; return value; }
 extern const char icu4s_currency_MNT[];
-static inline icu4s_currency icu4s_currency_MNT_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.mnt()") { icu4s_currency value = { icu4s_currency_MNT }; return value; }
+static inline icu4s_currency icu4s_currency_MNT_value(void) ICU4S_NAME("getter:CurrencyIdentifier.mnt()") { icu4s_currency value = { icu4s_currency_MNT }; return value; }
 extern const char icu4s_currency_MOP[];
-static inline icu4s_currency icu4s_currency_MOP_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.mop()") { icu4s_currency value = { icu4s_currency_MOP }; return value; }
+static inline icu4s_currency icu4s_currency_MOP_value(void) ICU4S_NAME("getter:CurrencyIdentifier.mop()") { icu4s_currency value = { icu4s_currency_MOP }; return value; }
 extern const char icu4s_currency_MRO[];
-static inline icu4s_currency icu4s_currency_MRO_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.mro()") { icu4s_currency value = { icu4s_currency_MRO }; return value; }
+static inline icu4s_currency icu4s_currency_MRO_value(void) ICU4S_NAME("getter:CurrencyIdentifier.mro()") { icu4s_currency value = { icu4s_currency_MRO }; return value; }
 extern const char icu4s_currency_MRU[];
-static inline icu4s_currency icu4s_currency_MRU_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.mru()") { icu4s_currency value = { icu4s_currency_MRU }; return value; }
+static inline icu4s_currency icu4s_currency_MRU_value(void) ICU4S_NAME("getter:CurrencyIdentifier.mru()") { icu4s_currency value = { icu4s_currency_MRU }; return value; }
 extern const char icu4s_currency_MTL[];
-static inline icu4s_currency icu4s_currency_MTL_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.mtl()") { icu4s_currency value = { icu4s_currency_MTL }; return value; }
+static inline icu4s_currency icu4s_currency_MTL_value(void) ICU4S_NAME("getter:CurrencyIdentifier.mtl()") { icu4s_currency value = { icu4s_currency_MTL }; return value; }
 extern const char icu4s_currency_MTP[];
-static inline icu4s_currency icu4s_currency_MTP_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.mtp()") { icu4s_currency value = { icu4s_currency_MTP }; return value; }
+static inline icu4s_currency icu4s_currency_MTP_value(void) ICU4S_NAME("getter:CurrencyIdentifier.mtp()") { icu4s_currency value = { icu4s_currency_MTP }; return value; }
 extern const char icu4s_currency_MUR[];
-static inline icu4s_currency icu4s_currency_MUR_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.mur()") { icu4s_currency value = { icu4s_currency_MUR }; return value; }
+static inline icu4s_currency icu4s_currency_MUR_value(void) ICU4S_NAME("getter:CurrencyIdentifier.mur()") { icu4s_currency value = { icu4s_currency_MUR }; return value; }
 extern const char icu4s_currency_MVP[];
-static inline icu4s_currency icu4s_currency_MVP_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.mvp()") { icu4s_currency value = { icu4s_currency_MVP }; return value; }
+static inline icu4s_currency icu4s_currency_MVP_value(void) ICU4S_NAME("getter:CurrencyIdentifier.mvp()") { icu4s_currency value = { icu4s_currency_MVP }; return value; }
 extern const char icu4s_currency_MVR[];
-static inline icu4s_currency icu4s_currency_MVR_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.mvr()") { icu4s_currency value = { icu4s_currency_MVR }; return value; }
+static inline icu4s_currency icu4s_currency_MVR_value(void) ICU4S_NAME("getter:CurrencyIdentifier.mvr()") { icu4s_currency value = { icu4s_currency_MVR }; return value; }
 extern const char icu4s_currency_MWK[];
-static inline icu4s_currency icu4s_currency_MWK_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.mwk()") { icu4s_currency value = { icu4s_currency_MWK }; return value; }
+static inline icu4s_currency icu4s_currency_MWK_value(void) ICU4S_NAME("getter:CurrencyIdentifier.mwk()") { icu4s_currency value = { icu4s_currency_MWK }; return value; }
 extern const char icu4s_currency_MXN[];
-static inline icu4s_currency icu4s_currency_MXN_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.mxn()") { icu4s_currency value = { icu4s_currency_MXN }; return value; }
+static inline icu4s_currency icu4s_currency_MXN_value(void) ICU4S_NAME("getter:CurrencyIdentifier.mxn()") { icu4s_currency value = { icu4s_currency_MXN }; return value; }
 extern const char icu4s_currency_MXP[];
-static inline icu4s_currency icu4s_currency_MXP_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.mxp()") { icu4s_currency value = { icu4s_currency_MXP }; return value; }
+static inline icu4s_currency icu4s_currency_MXP_value(void) ICU4S_NAME("getter:CurrencyIdentifier.mxp()") { icu4s_currency value = { icu4s_currency_MXP }; return value; }
 extern const char icu4s_currency_MXV[];
-static inline icu4s_currency icu4s_currency_MXV_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.mxv()") { icu4s_currency value = { icu4s_currency_MXV }; return value; }
+static inline icu4s_currency icu4s_currency_MXV_value(void) ICU4S_NAME("getter:CurrencyIdentifier.mxv()") { icu4s_currency value = { icu4s_currency_MXV }; return value; }
 extern const char icu4s_currency_MYR[];
-static inline icu4s_currency icu4s_currency_MYR_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.myr()") { icu4s_currency value = { icu4s_currency_MYR }; return value; }
+static inline icu4s_currency icu4s_currency_MYR_value(void) ICU4S_NAME("getter:CurrencyIdentifier.myr()") { icu4s_currency value = { icu4s_currency_MYR }; return value; }
 extern const char icu4s_currency_MZE[];
-static inline icu4s_currency icu4s_currency_MZE_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.mze()") { icu4s_currency value = { icu4s_currency_MZE }; return value; }
+static inline icu4s_currency icu4s_currency_MZE_value(void) ICU4S_NAME("getter:CurrencyIdentifier.mze()") { icu4s_currency value = { icu4s_currency_MZE }; return value; }
 extern const char icu4s_currency_MZM[];
-static inline icu4s_currency icu4s_currency_MZM_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.mzm()") { icu4s_currency value = { icu4s_currency_MZM }; return value; }
+static inline icu4s_currency icu4s_currency_MZM_value(void) ICU4S_NAME("getter:CurrencyIdentifier.mzm()") { icu4s_currency value = { icu4s_currency_MZM }; return value; }
 extern const char icu4s_currency_MZN[];
-static inline icu4s_currency icu4s_currency_MZN_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.mzn()") { icu4s_currency value = { icu4s_currency_MZN }; return value; }
+static inline icu4s_currency icu4s_currency_MZN_value(void) ICU4S_NAME("getter:CurrencyIdentifier.mzn()") { icu4s_currency value = { icu4s_currency_MZN }; return value; }
 extern const char icu4s_currency_NAD[];
-static inline icu4s_currency icu4s_currency_NAD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.nad()") { icu4s_currency value = { icu4s_currency_NAD }; return value; }
+static inline icu4s_currency icu4s_currency_NAD_value(void) ICU4S_NAME("getter:CurrencyIdentifier.nad()") { icu4s_currency value = { icu4s_currency_NAD }; return value; }
 extern const char icu4s_currency_NGN[];
-static inline icu4s_currency icu4s_currency_NGN_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.ngn()") { icu4s_currency value = { icu4s_currency_NGN }; return value; }
+static inline icu4s_currency icu4s_currency_NGN_value(void) ICU4S_NAME("getter:CurrencyIdentifier.ngn()") { icu4s_currency value = { icu4s_currency_NGN }; return value; }
 extern const char icu4s_currency_NIC[];
-static inline icu4s_currency icu4s_currency_NIC_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.nic()") { icu4s_currency value = { icu4s_currency_NIC }; return value; }
+static inline icu4s_currency icu4s_currency_NIC_value(void) ICU4S_NAME("getter:CurrencyIdentifier.nic()") { icu4s_currency value = { icu4s_currency_NIC }; return value; }
 extern const char icu4s_currency_NIO[];
-static inline icu4s_currency icu4s_currency_NIO_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.nio()") { icu4s_currency value = { icu4s_currency_NIO }; return value; }
+static inline icu4s_currency icu4s_currency_NIO_value(void) ICU4S_NAME("getter:CurrencyIdentifier.nio()") { icu4s_currency value = { icu4s_currency_NIO }; return value; }
 extern const char icu4s_currency_NLG[];
-static inline icu4s_currency icu4s_currency_NLG_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.nlg()") { icu4s_currency value = { icu4s_currency_NLG }; return value; }
+static inline icu4s_currency icu4s_currency_NLG_value(void) ICU4S_NAME("getter:CurrencyIdentifier.nlg()") { icu4s_currency value = { icu4s_currency_NLG }; return value; }
 extern const char icu4s_currency_NOK[];
-static inline icu4s_currency icu4s_currency_NOK_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.nok()") { icu4s_currency value = { icu4s_currency_NOK }; return value; }
+static inline icu4s_currency icu4s_currency_NOK_value(void) ICU4S_NAME("getter:CurrencyIdentifier.nok()") { icu4s_currency value = { icu4s_currency_NOK }; return value; }
 extern const char icu4s_currency_NPR[];
-static inline icu4s_currency icu4s_currency_NPR_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.npr()") { icu4s_currency value = { icu4s_currency_NPR }; return value; }
+static inline icu4s_currency icu4s_currency_NPR_value(void) ICU4S_NAME("getter:CurrencyIdentifier.npr()") { icu4s_currency value = { icu4s_currency_NPR }; return value; }
 extern const char icu4s_currency_NZD[];
-static inline icu4s_currency icu4s_currency_NZD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.nzd()") { icu4s_currency value = { icu4s_currency_NZD }; return value; }
+static inline icu4s_currency icu4s_currency_NZD_value(void) ICU4S_NAME("getter:CurrencyIdentifier.nzd()") { icu4s_currency value = { icu4s_currency_NZD }; return value; }
 extern const char icu4s_currency_OMR[];
-static inline icu4s_currency icu4s_currency_OMR_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.omr()") { icu4s_currency value = { icu4s_currency_OMR }; return value; }
+static inline icu4s_currency icu4s_currency_OMR_value(void) ICU4S_NAME("getter:CurrencyIdentifier.omr()") { icu4s_currency value = { icu4s_currency_OMR }; return value; }
 extern const char icu4s_currency_PAB[];
-static inline icu4s_currency icu4s_currency_PAB_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.pab()") { icu4s_currency value = { icu4s_currency_PAB }; return value; }
+static inline icu4s_currency icu4s_currency_PAB_value(void) ICU4S_NAME("getter:CurrencyIdentifier.pab()") { icu4s_currency value = { icu4s_currency_PAB }; return value; }
 extern const char icu4s_currency_PEI[];
-static inline icu4s_currency icu4s_currency_PEI_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.pei()") { icu4s_currency value = { icu4s_currency_PEI }; return value; }
+static inline icu4s_currency icu4s_currency_PEI_value(void) ICU4S_NAME("getter:CurrencyIdentifier.pei()") { icu4s_currency value = { icu4s_currency_PEI }; return value; }
 extern const char icu4s_currency_PEN[];
-static inline icu4s_currency icu4s_currency_PEN_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.pen()") { icu4s_currency value = { icu4s_currency_PEN }; return value; }
+static inline icu4s_currency icu4s_currency_PEN_value(void) ICU4S_NAME("getter:CurrencyIdentifier.pen()") { icu4s_currency value = { icu4s_currency_PEN }; return value; }
 extern const char icu4s_currency_PES[];
-static inline icu4s_currency icu4s_currency_PES_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.pes()") { icu4s_currency value = { icu4s_currency_PES }; return value; }
+static inline icu4s_currency icu4s_currency_PES_value(void) ICU4S_NAME("getter:CurrencyIdentifier.pes()") { icu4s_currency value = { icu4s_currency_PES }; return value; }
 extern const char icu4s_currency_PGK[];
-static inline icu4s_currency icu4s_currency_PGK_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.pgk()") { icu4s_currency value = { icu4s_currency_PGK }; return value; }
+static inline icu4s_currency icu4s_currency_PGK_value(void) ICU4S_NAME("getter:CurrencyIdentifier.pgk()") { icu4s_currency value = { icu4s_currency_PGK }; return value; }
 extern const char icu4s_currency_PHP[];
-static inline icu4s_currency icu4s_currency_PHP_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.php()") { icu4s_currency value = { icu4s_currency_PHP }; return value; }
+static inline icu4s_currency icu4s_currency_PHP_value(void) ICU4S_NAME("getter:CurrencyIdentifier.php()") { icu4s_currency value = { icu4s_currency_PHP }; return value; }
 extern const char icu4s_currency_PKR[];
-static inline icu4s_currency icu4s_currency_PKR_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.pkr()") { icu4s_currency value = { icu4s_currency_PKR }; return value; }
+static inline icu4s_currency icu4s_currency_PKR_value(void) ICU4S_NAME("getter:CurrencyIdentifier.pkr()") { icu4s_currency value = { icu4s_currency_PKR }; return value; }
 extern const char icu4s_currency_PLN[];
-static inline icu4s_currency icu4s_currency_PLN_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.pln()") { icu4s_currency value = { icu4s_currency_PLN }; return value; }
+static inline icu4s_currency icu4s_currency_PLN_value(void) ICU4S_NAME("getter:CurrencyIdentifier.pln()") { icu4s_currency value = { icu4s_currency_PLN }; return value; }
 extern const char icu4s_currency_PLZ[];
-static inline icu4s_currency icu4s_currency_PLZ_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.plz()") { icu4s_currency value = { icu4s_currency_PLZ }; return value; }
+static inline icu4s_currency icu4s_currency_PLZ_value(void) ICU4S_NAME("getter:CurrencyIdentifier.plz()") { icu4s_currency value = { icu4s_currency_PLZ }; return value; }
 extern const char icu4s_currency_PTE[];
-static inline icu4s_currency icu4s_currency_PTE_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.pte()") { icu4s_currency value = { icu4s_currency_PTE }; return value; }
+static inline icu4s_currency icu4s_currency_PTE_value(void) ICU4S_NAME("getter:CurrencyIdentifier.pte()") { icu4s_currency value = { icu4s_currency_PTE }; return value; }
 extern const char icu4s_currency_PYG[];
-static inline icu4s_currency icu4s_currency_PYG_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.pyg()") { icu4s_currency value = { icu4s_currency_PYG }; return value; }
+static inline icu4s_currency icu4s_currency_PYG_value(void) ICU4S_NAME("getter:CurrencyIdentifier.pyg()") { icu4s_currency value = { icu4s_currency_PYG }; return value; }
 extern const char icu4s_currency_QAR[];
-static inline icu4s_currency icu4s_currency_QAR_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.qar()") { icu4s_currency value = { icu4s_currency_QAR }; return value; }
+static inline icu4s_currency icu4s_currency_QAR_value(void) ICU4S_NAME("getter:CurrencyIdentifier.qar()") { icu4s_currency value = { icu4s_currency_QAR }; return value; }
 extern const char icu4s_currency_RHD[];
-static inline icu4s_currency icu4s_currency_RHD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.rhd()") { icu4s_currency value = { icu4s_currency_RHD }; return value; }
+static inline icu4s_currency icu4s_currency_RHD_value(void) ICU4S_NAME("getter:CurrencyIdentifier.rhd()") { icu4s_currency value = { icu4s_currency_RHD }; return value; }
 extern const char icu4s_currency_ROL[];
-static inline icu4s_currency icu4s_currency_ROL_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.rol()") { icu4s_currency value = { icu4s_currency_ROL }; return value; }
+static inline icu4s_currency icu4s_currency_ROL_value(void) ICU4S_NAME("getter:CurrencyIdentifier.rol()") { icu4s_currency value = { icu4s_currency_ROL }; return value; }
 extern const char icu4s_currency_RON[];
-static inline icu4s_currency icu4s_currency_RON_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.ron()") { icu4s_currency value = { icu4s_currency_RON }; return value; }
+static inline icu4s_currency icu4s_currency_RON_value(void) ICU4S_NAME("getter:CurrencyIdentifier.ron()") { icu4s_currency value = { icu4s_currency_RON }; return value; }
 extern const char icu4s_currency_RSD[];
-static inline icu4s_currency icu4s_currency_RSD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.rsd()") { icu4s_currency value = { icu4s_currency_RSD }; return value; }
+static inline icu4s_currency icu4s_currency_RSD_value(void) ICU4S_NAME("getter:CurrencyIdentifier.rsd()") { icu4s_currency value = { icu4s_currency_RSD }; return value; }
 extern const char icu4s_currency_RUB[];
-static inline icu4s_currency icu4s_currency_RUB_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.rub()") { icu4s_currency value = { icu4s_currency_RUB }; return value; }
+static inline icu4s_currency icu4s_currency_RUB_value(void) ICU4S_NAME("getter:CurrencyIdentifier.rub()") { icu4s_currency value = { icu4s_currency_RUB }; return value; }
 extern const char icu4s_currency_RUR[];
-static inline icu4s_currency icu4s_currency_RUR_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.rur()") { icu4s_currency value = { icu4s_currency_RUR }; return value; }
+static inline icu4s_currency icu4s_currency_RUR_value(void) ICU4S_NAME("getter:CurrencyIdentifier.rur()") { icu4s_currency value = { icu4s_currency_RUR }; return value; }
 extern const char icu4s_currency_RWF[];
-static inline icu4s_currency icu4s_currency_RWF_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.rwf()") { icu4s_currency value = { icu4s_currency_RWF }; return value; }
+static inline icu4s_currency icu4s_currency_RWF_value(void) ICU4S_NAME("getter:CurrencyIdentifier.rwf()") { icu4s_currency value = { icu4s_currency_RWF }; return value; }
 extern const char icu4s_currency_SAR[];
-static inline icu4s_currency icu4s_currency_SAR_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.sar()") { icu4s_currency value = { icu4s_currency_SAR }; return value; }
+static inline icu4s_currency icu4s_currency_SAR_value(void) ICU4S_NAME("getter:CurrencyIdentifier.sar()") { icu4s_currency value = { icu4s_currency_SAR }; return value; }
 extern const char icu4s_currency_SBD[];
-static inline icu4s_currency icu4s_currency_SBD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.sbd()") { icu4s_currency value = { icu4s_currency_SBD }; return value; }
+static inline icu4s_currency icu4s_currency_SBD_value(void) ICU4S_NAME("getter:CurrencyIdentifier.sbd()") { icu4s_currency value = { icu4s_currency_SBD }; return value; }
 extern const char icu4s_currency_SCR[];
-static inline icu4s_currency icu4s_currency_SCR_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.scr()") { icu4s_currency value = { icu4s_currency_SCR }; return value; }
+static inline icu4s_currency icu4s_currency_SCR_value(void) ICU4S_NAME("getter:CurrencyIdentifier.scr()") { icu4s_currency value = { icu4s_currency_SCR }; return value; }
 extern const char icu4s_currency_SDD[];
-static inline icu4s_currency icu4s_currency_SDD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.sdd()") { icu4s_currency value = { icu4s_currency_SDD }; return value; }
+static inline icu4s_currency icu4s_currency_SDD_value(void) ICU4S_NAME("getter:CurrencyIdentifier.sdd()") { icu4s_currency value = { icu4s_currency_SDD }; return value; }
 extern const char icu4s_currency_SDG[];
-static inline icu4s_currency icu4s_currency_SDG_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.sdg()") { icu4s_currency value = { icu4s_currency_SDG }; return value; }
+static inline icu4s_currency icu4s_currency_SDG_value(void) ICU4S_NAME("getter:CurrencyIdentifier.sdg()") { icu4s_currency value = { icu4s_currency_SDG }; return value; }
 extern const char icu4s_currency_SDP[];
-static inline icu4s_currency icu4s_currency_SDP_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.sdp()") { icu4s_currency value = { icu4s_currency_SDP }; return value; }
+static inline icu4s_currency icu4s_currency_SDP_value(void) ICU4S_NAME("getter:CurrencyIdentifier.sdp()") { icu4s_currency value = { icu4s_currency_SDP }; return value; }
 extern const char icu4s_currency_SEK[];
-static inline icu4s_currency icu4s_currency_SEK_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.sek()") { icu4s_currency value = { icu4s_currency_SEK }; return value; }
+static inline icu4s_currency icu4s_currency_SEK_value(void) ICU4S_NAME("getter:CurrencyIdentifier.sek()") { icu4s_currency value = { icu4s_currency_SEK }; return value; }
 extern const char icu4s_currency_SGD[];
-static inline icu4s_currency icu4s_currency_SGD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.sgd()") { icu4s_currency value = { icu4s_currency_SGD }; return value; }
+static inline icu4s_currency icu4s_currency_SGD_value(void) ICU4S_NAME("getter:CurrencyIdentifier.sgd()") { icu4s_currency value = { icu4s_currency_SGD }; return value; }
 extern const char icu4s_currency_SHP[];
-static inline icu4s_currency icu4s_currency_SHP_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.shp()") { icu4s_currency value = { icu4s_currency_SHP }; return value; }
+static inline icu4s_currency icu4s_currency_SHP_value(void) ICU4S_NAME("getter:CurrencyIdentifier.shp()") { icu4s_currency value = { icu4s_currency_SHP }; return value; }
 extern const char icu4s_currency_SIT[];
-static inline icu4s_currency icu4s_currency_SIT_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.sit()") { icu4s_currency value = { icu4s_currency_SIT }; return value; }
+static inline icu4s_currency icu4s_currency_SIT_value(void) ICU4S_NAME("getter:CurrencyIdentifier.sit()") { icu4s_currency value = { icu4s_currency_SIT }; return value; }
 extern const char icu4s_currency_SKK[];
-static inline icu4s_currency icu4s_currency_SKK_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.skk()") { icu4s_currency value = { icu4s_currency_SKK }; return value; }
+static inline icu4s_currency icu4s_currency_SKK_value(void) ICU4S_NAME("getter:CurrencyIdentifier.skk()") { icu4s_currency value = { icu4s_currency_SKK }; return value; }
 extern const char icu4s_currency_SLE[];
-static inline icu4s_currency icu4s_currency_SLE_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.sle()") { icu4s_currency value = { icu4s_currency_SLE }; return value; }
+static inline icu4s_currency icu4s_currency_SLE_value(void) ICU4S_NAME("getter:CurrencyIdentifier.sle()") { icu4s_currency value = { icu4s_currency_SLE }; return value; }
 extern const char icu4s_currency_SLL[];
-static inline icu4s_currency icu4s_currency_SLL_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.sll()") { icu4s_currency value = { icu4s_currency_SLL }; return value; }
+static inline icu4s_currency icu4s_currency_SLL_value(void) ICU4S_NAME("getter:CurrencyIdentifier.sll()") { icu4s_currency value = { icu4s_currency_SLL }; return value; }
 extern const char icu4s_currency_SOS[];
-static inline icu4s_currency icu4s_currency_SOS_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.sos()") { icu4s_currency value = { icu4s_currency_SOS }; return value; }
+static inline icu4s_currency icu4s_currency_SOS_value(void) ICU4S_NAME("getter:CurrencyIdentifier.sos()") { icu4s_currency value = { icu4s_currency_SOS }; return value; }
 extern const char icu4s_currency_SRD[];
-static inline icu4s_currency icu4s_currency_SRD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.srd()") { icu4s_currency value = { icu4s_currency_SRD }; return value; }
+static inline icu4s_currency icu4s_currency_SRD_value(void) ICU4S_NAME("getter:CurrencyIdentifier.srd()") { icu4s_currency value = { icu4s_currency_SRD }; return value; }
 extern const char icu4s_currency_SRG[];
-static inline icu4s_currency icu4s_currency_SRG_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.srg()") { icu4s_currency value = { icu4s_currency_SRG }; return value; }
+static inline icu4s_currency icu4s_currency_SRG_value(void) ICU4S_NAME("getter:CurrencyIdentifier.srg()") { icu4s_currency value = { icu4s_currency_SRG }; return value; }
 extern const char icu4s_currency_SSP[];
-static inline icu4s_currency icu4s_currency_SSP_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.ssp()") { icu4s_currency value = { icu4s_currency_SSP }; return value; }
+static inline icu4s_currency icu4s_currency_SSP_value(void) ICU4S_NAME("getter:CurrencyIdentifier.ssp()") { icu4s_currency value = { icu4s_currency_SSP }; return value; }
 extern const char icu4s_currency_STD[];
-static inline icu4s_currency icu4s_currency_STD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.std()") { icu4s_currency value = { icu4s_currency_STD }; return value; }
+static inline icu4s_currency icu4s_currency_STD_value(void) ICU4S_NAME("getter:CurrencyIdentifier.std()") { icu4s_currency value = { icu4s_currency_STD }; return value; }
 extern const char icu4s_currency_STN[];
-static inline icu4s_currency icu4s_currency_STN_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.stn()") { icu4s_currency value = { icu4s_currency_STN }; return value; }
+static inline icu4s_currency icu4s_currency_STN_value(void) ICU4S_NAME("getter:CurrencyIdentifier.stn()") { icu4s_currency value = { icu4s_currency_STN }; return value; }
 extern const char icu4s_currency_SUR[];
-static inline icu4s_currency icu4s_currency_SUR_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.sur()") { icu4s_currency value = { icu4s_currency_SUR }; return value; }
+static inline icu4s_currency icu4s_currency_SUR_value(void) ICU4S_NAME("getter:CurrencyIdentifier.sur()") { icu4s_currency value = { icu4s_currency_SUR }; return value; }
 extern const char icu4s_currency_SVC[];
-static inline icu4s_currency icu4s_currency_SVC_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.svc()") { icu4s_currency value = { icu4s_currency_SVC }; return value; }
+static inline icu4s_currency icu4s_currency_SVC_value(void) ICU4S_NAME("getter:CurrencyIdentifier.svc()") { icu4s_currency value = { icu4s_currency_SVC }; return value; }
 extern const char icu4s_currency_SYP[];
-static inline icu4s_currency icu4s_currency_SYP_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.syp()") { icu4s_currency value = { icu4s_currency_SYP }; return value; }
+static inline icu4s_currency icu4s_currency_SYP_value(void) ICU4S_NAME("getter:CurrencyIdentifier.syp()") { icu4s_currency value = { icu4s_currency_SYP }; return value; }
 extern const char icu4s_currency_SZL[];
-static inline icu4s_currency icu4s_currency_SZL_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.szl()") { icu4s_currency value = { icu4s_currency_SZL }; return value; }
+static inline icu4s_currency icu4s_currency_SZL_value(void) ICU4S_NAME("getter:CurrencyIdentifier.szl()") { icu4s_currency value = { icu4s_currency_SZL }; return value; }
 extern const char icu4s_currency_THB[];
-static inline icu4s_currency icu4s_currency_THB_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.thb()") { icu4s_currency value = { icu4s_currency_THB }; return value; }
+static inline icu4s_currency icu4s_currency_THB_value(void) ICU4S_NAME("getter:CurrencyIdentifier.thb()") { icu4s_currency value = { icu4s_currency_THB }; return value; }
 extern const char icu4s_currency_TJR[];
-static inline icu4s_currency icu4s_currency_TJR_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.tjr()") { icu4s_currency value = { icu4s_currency_TJR }; return value; }
+static inline icu4s_currency icu4s_currency_TJR_value(void) ICU4S_NAME("getter:CurrencyIdentifier.tjr()") { icu4s_currency value = { icu4s_currency_TJR }; return value; }
 extern const char icu4s_currency_TJS[];
-static inline icu4s_currency icu4s_currency_TJS_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.tjs()") { icu4s_currency value = { icu4s_currency_TJS }; return value; }
+static inline icu4s_currency icu4s_currency_TJS_value(void) ICU4S_NAME("getter:CurrencyIdentifier.tjs()") { icu4s_currency value = { icu4s_currency_TJS }; return value; }
 extern const char icu4s_currency_TMM[];
-static inline icu4s_currency icu4s_currency_TMM_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.tmm()") { icu4s_currency value = { icu4s_currency_TMM }; return value; }
+static inline icu4s_currency icu4s_currency_TMM_value(void) ICU4S_NAME("getter:CurrencyIdentifier.tmm()") { icu4s_currency value = { icu4s_currency_TMM }; return value; }
 extern const char icu4s_currency_TMT[];
-static inline icu4s_currency icu4s_currency_TMT_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.tmt()") { icu4s_currency value = { icu4s_currency_TMT }; return value; }
+static inline icu4s_currency icu4s_currency_TMT_value(void) ICU4S_NAME("getter:CurrencyIdentifier.tmt()") { icu4s_currency value = { icu4s_currency_TMT }; return value; }
 extern const char icu4s_currency_TND[];
-static inline icu4s_currency icu4s_currency_TND_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.tnd()") { icu4s_currency value = { icu4s_currency_TND }; return value; }
+static inline icu4s_currency icu4s_currency_TND_value(void) ICU4S_NAME("getter:CurrencyIdentifier.tnd()") { icu4s_currency value = { icu4s_currency_TND }; return value; }
 extern const char icu4s_currency_TOP[];
-static inline icu4s_currency icu4s_currency_TOP_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.top()") { icu4s_currency value = { icu4s_currency_TOP }; return value; }
+static inline icu4s_currency icu4s_currency_TOP_value(void) ICU4S_NAME("getter:CurrencyIdentifier.top()") { icu4s_currency value = { icu4s_currency_TOP }; return value; }
 extern const char icu4s_currency_TPE[];
-static inline icu4s_currency icu4s_currency_TPE_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.tpe()") { icu4s_currency value = { icu4s_currency_TPE }; return value; }
+static inline icu4s_currency icu4s_currency_TPE_value(void) ICU4S_NAME("getter:CurrencyIdentifier.tpe()") { icu4s_currency value = { icu4s_currency_TPE }; return value; }
 extern const char icu4s_currency_TRL[];
-static inline icu4s_currency icu4s_currency_TRL_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.trl()") { icu4s_currency value = { icu4s_currency_TRL }; return value; }
+static inline icu4s_currency icu4s_currency_TRL_value(void) ICU4S_NAME("getter:CurrencyIdentifier.trl()") { icu4s_currency value = { icu4s_currency_TRL }; return value; }
 extern const char icu4s_currency_TRY[];
-static inline icu4s_currency icu4s_currency_TRY_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.try()") { icu4s_currency value = { icu4s_currency_TRY }; return value; }
+static inline icu4s_currency icu4s_currency_TRY_value(void) ICU4S_NAME("getter:CurrencyIdentifier.try()") { icu4s_currency value = { icu4s_currency_TRY }; return value; }
 extern const char icu4s_currency_TTD[];
-static inline icu4s_currency icu4s_currency_TTD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.ttd()") { icu4s_currency value = { icu4s_currency_TTD }; return value; }
+static inline icu4s_currency icu4s_currency_TTD_value(void) ICU4S_NAME("getter:CurrencyIdentifier.ttd()") { icu4s_currency value = { icu4s_currency_TTD }; return value; }
 extern const char icu4s_currency_TWD[];
-static inline icu4s_currency icu4s_currency_TWD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.twd()") { icu4s_currency value = { icu4s_currency_TWD }; return value; }
+static inline icu4s_currency icu4s_currency_TWD_value(void) ICU4S_NAME("getter:CurrencyIdentifier.twd()") { icu4s_currency value = { icu4s_currency_TWD }; return value; }
 extern const char icu4s_currency_TZS[];
-static inline icu4s_currency icu4s_currency_TZS_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.tzs()") { icu4s_currency value = { icu4s_currency_TZS }; return value; }
+static inline icu4s_currency icu4s_currency_TZS_value(void) ICU4S_NAME("getter:CurrencyIdentifier.tzs()") { icu4s_currency value = { icu4s_currency_TZS }; return value; }
 extern const char icu4s_currency_UAH[];
-static inline icu4s_currency icu4s_currency_UAH_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.uah()") { icu4s_currency value = { icu4s_currency_UAH }; return value; }
+static inline icu4s_currency icu4s_currency_UAH_value(void) ICU4S_NAME("getter:CurrencyIdentifier.uah()") { icu4s_currency value = { icu4s_currency_UAH }; return value; }
 extern const char icu4s_currency_UAK[];
-static inline icu4s_currency icu4s_currency_UAK_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.uak()") { icu4s_currency value = { icu4s_currency_UAK }; return value; }
+static inline icu4s_currency icu4s_currency_UAK_value(void) ICU4S_NAME("getter:CurrencyIdentifier.uak()") { icu4s_currency value = { icu4s_currency_UAK }; return value; }
 extern const char icu4s_currency_UGS[];
-static inline icu4s_currency icu4s_currency_UGS_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.ugs()") { icu4s_currency value = { icu4s_currency_UGS }; return value; }
+static inline icu4s_currency icu4s_currency_UGS_value(void) ICU4S_NAME("getter:CurrencyIdentifier.ugs()") { icu4s_currency value = { icu4s_currency_UGS }; return value; }
 extern const char icu4s_currency_UGX[];
-static inline icu4s_currency icu4s_currency_UGX_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.ugx()") { icu4s_currency value = { icu4s_currency_UGX }; return value; }
+static inline icu4s_currency icu4s_currency_UGX_value(void) ICU4S_NAME("getter:CurrencyIdentifier.ugx()") { icu4s_currency value = { icu4s_currency_UGX }; return value; }
 extern const char icu4s_currency_USD[];
-static inline icu4s_currency icu4s_currency_USD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.usd()") { icu4s_currency value = { icu4s_currency_USD }; return value; }
+static inline icu4s_currency icu4s_currency_USD_value(void) ICU4S_NAME("getter:CurrencyIdentifier.usd()") { icu4s_currency value = { icu4s_currency_USD }; return value; }
 extern const char icu4s_currency_USN[];
-static inline icu4s_currency icu4s_currency_USN_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.usn()") { icu4s_currency value = { icu4s_currency_USN }; return value; }
+static inline icu4s_currency icu4s_currency_USN_value(void) ICU4S_NAME("getter:CurrencyIdentifier.usn()") { icu4s_currency value = { icu4s_currency_USN }; return value; }
 extern const char icu4s_currency_USS[];
-static inline icu4s_currency icu4s_currency_USS_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.uss()") { icu4s_currency value = { icu4s_currency_USS }; return value; }
+static inline icu4s_currency icu4s_currency_USS_value(void) ICU4S_NAME("getter:CurrencyIdentifier.uss()") { icu4s_currency value = { icu4s_currency_USS }; return value; }
 extern const char icu4s_currency_UYI[];
-static inline icu4s_currency icu4s_currency_UYI_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.uyi()") { icu4s_currency value = { icu4s_currency_UYI }; return value; }
+static inline icu4s_currency icu4s_currency_UYI_value(void) ICU4S_NAME("getter:CurrencyIdentifier.uyi()") { icu4s_currency value = { icu4s_currency_UYI }; return value; }
 extern const char icu4s_currency_UYP[];
-static inline icu4s_currency icu4s_currency_UYP_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.uyp()") { icu4s_currency value = { icu4s_currency_UYP }; return value; }
+static inline icu4s_currency icu4s_currency_UYP_value(void) ICU4S_NAME("getter:CurrencyIdentifier.uyp()") { icu4s_currency value = { icu4s_currency_UYP }; return value; }
 extern const char icu4s_currency_UYU[];
-static inline icu4s_currency icu4s_currency_UYU_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.uyu()") { icu4s_currency value = { icu4s_currency_UYU }; return value; }
+static inline icu4s_currency icu4s_currency_UYU_value(void) ICU4S_NAME("getter:CurrencyIdentifier.uyu()") { icu4s_currency value = { icu4s_currency_UYU }; return value; }
 extern const char icu4s_currency_UYW[];
-static inline icu4s_currency icu4s_currency_UYW_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.uyw()") { icu4s_currency value = { icu4s_currency_UYW }; return value; }
+static inline icu4s_currency icu4s_currency_UYW_value(void) ICU4S_NAME("getter:CurrencyIdentifier.uyw()") { icu4s_currency value = { icu4s_currency_UYW }; return value; }
 extern const char icu4s_currency_UZS[];
-static inline icu4s_currency icu4s_currency_UZS_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.uzs()") { icu4s_currency value = { icu4s_currency_UZS }; return value; }
+static inline icu4s_currency icu4s_currency_UZS_value(void) ICU4S_NAME("getter:CurrencyIdentifier.uzs()") { icu4s_currency value = { icu4s_currency_UZS }; return value; }
 extern const char icu4s_currency_VEB[];
-static inline icu4s_currency icu4s_currency_VEB_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.veb()") { icu4s_currency value = { icu4s_currency_VEB }; return value; }
+static inline icu4s_currency icu4s_currency_VEB_value(void) ICU4S_NAME("getter:CurrencyIdentifier.veb()") { icu4s_currency value = { icu4s_currency_VEB }; return value; }
 extern const char icu4s_currency_VED[];
-static inline icu4s_currency icu4s_currency_VED_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.ved()") { icu4s_currency value = { icu4s_currency_VED }; return value; }
+static inline icu4s_currency icu4s_currency_VED_value(void) ICU4S_NAME("getter:CurrencyIdentifier.ved()") { icu4s_currency value = { icu4s_currency_VED }; return value; }
 extern const char icu4s_currency_VEF[];
-static inline icu4s_currency icu4s_currency_VEF_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.vef()") { icu4s_currency value = { icu4s_currency_VEF }; return value; }
+static inline icu4s_currency icu4s_currency_VEF_value(void) ICU4S_NAME("getter:CurrencyIdentifier.vef()") { icu4s_currency value = { icu4s_currency_VEF }; return value; }
 extern const char icu4s_currency_VES[];
-static inline icu4s_currency icu4s_currency_VES_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.ves()") { icu4s_currency value = { icu4s_currency_VES }; return value; }
+static inline icu4s_currency icu4s_currency_VES_value(void) ICU4S_NAME("getter:CurrencyIdentifier.ves()") { icu4s_currency value = { icu4s_currency_VES }; return value; }
 extern const char icu4s_currency_VND[];
-static inline icu4s_currency icu4s_currency_VND_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.vnd()") { icu4s_currency value = { icu4s_currency_VND }; return value; }
+static inline icu4s_currency icu4s_currency_VND_value(void) ICU4S_NAME("getter:CurrencyIdentifier.vnd()") { icu4s_currency value = { icu4s_currency_VND }; return value; }
 extern const char icu4s_currency_VNN[];
-static inline icu4s_currency icu4s_currency_VNN_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.vnn()") { icu4s_currency value = { icu4s_currency_VNN }; return value; }
+static inline icu4s_currency icu4s_currency_VNN_value(void) ICU4S_NAME("getter:CurrencyIdentifier.vnn()") { icu4s_currency value = { icu4s_currency_VNN }; return value; }
 extern const char icu4s_currency_VUV[];
-static inline icu4s_currency icu4s_currency_VUV_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.vuv()") { icu4s_currency value = { icu4s_currency_VUV }; return value; }
+static inline icu4s_currency icu4s_currency_VUV_value(void) ICU4S_NAME("getter:CurrencyIdentifier.vuv()") { icu4s_currency value = { icu4s_currency_VUV }; return value; }
 extern const char icu4s_currency_WST[];
-static inline icu4s_currency icu4s_currency_WST_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.wst()") { icu4s_currency value = { icu4s_currency_WST }; return value; }
+static inline icu4s_currency icu4s_currency_WST_value(void) ICU4S_NAME("getter:CurrencyIdentifier.wst()") { icu4s_currency value = { icu4s_currency_WST }; return value; }
 extern const char icu4s_currency_XAD[];
-static inline icu4s_currency icu4s_currency_XAD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.xad()") { icu4s_currency value = { icu4s_currency_XAD }; return value; }
+static inline icu4s_currency icu4s_currency_XAD_value(void) ICU4S_NAME("getter:CurrencyIdentifier.xad()") { icu4s_currency value = { icu4s_currency_XAD }; return value; }
 extern const char icu4s_currency_XAF[];
-static inline icu4s_currency icu4s_currency_XAF_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.xaf()") { icu4s_currency value = { icu4s_currency_XAF }; return value; }
+static inline icu4s_currency icu4s_currency_XAF_value(void) ICU4S_NAME("getter:CurrencyIdentifier.xaf()") { icu4s_currency value = { icu4s_currency_XAF }; return value; }
 extern const char icu4s_currency_XAG[];
-static inline icu4s_currency icu4s_currency_XAG_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.xag()") { icu4s_currency value = { icu4s_currency_XAG }; return value; }
+static inline icu4s_currency icu4s_currency_XAG_value(void) ICU4S_NAME("getter:CurrencyIdentifier.xag()") { icu4s_currency value = { icu4s_currency_XAG }; return value; }
 extern const char icu4s_currency_XAU[];
-static inline icu4s_currency icu4s_currency_XAU_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.xau()") { icu4s_currency value = { icu4s_currency_XAU }; return value; }
+static inline icu4s_currency icu4s_currency_XAU_value(void) ICU4S_NAME("getter:CurrencyIdentifier.xau()") { icu4s_currency value = { icu4s_currency_XAU }; return value; }
 extern const char icu4s_currency_XBA[];
-static inline icu4s_currency icu4s_currency_XBA_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.xba()") { icu4s_currency value = { icu4s_currency_XBA }; return value; }
+static inline icu4s_currency icu4s_currency_XBA_value(void) ICU4S_NAME("getter:CurrencyIdentifier.xba()") { icu4s_currency value = { icu4s_currency_XBA }; return value; }
 extern const char icu4s_currency_XBB[];
-static inline icu4s_currency icu4s_currency_XBB_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.xbb()") { icu4s_currency value = { icu4s_currency_XBB }; return value; }
+static inline icu4s_currency icu4s_currency_XBB_value(void) ICU4S_NAME("getter:CurrencyIdentifier.xbb()") { icu4s_currency value = { icu4s_currency_XBB }; return value; }
 extern const char icu4s_currency_XBC[];
-static inline icu4s_currency icu4s_currency_XBC_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.xbc()") { icu4s_currency value = { icu4s_currency_XBC }; return value; }
+static inline icu4s_currency icu4s_currency_XBC_value(void) ICU4S_NAME("getter:CurrencyIdentifier.xbc()") { icu4s_currency value = { icu4s_currency_XBC }; return value; }
 extern const char icu4s_currency_XBD[];
-static inline icu4s_currency icu4s_currency_XBD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.xbd()") { icu4s_currency value = { icu4s_currency_XBD }; return value; }
+static inline icu4s_currency icu4s_currency_XBD_value(void) ICU4S_NAME("getter:CurrencyIdentifier.xbd()") { icu4s_currency value = { icu4s_currency_XBD }; return value; }
 extern const char icu4s_currency_XCD[];
-static inline icu4s_currency icu4s_currency_XCD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.xcd()") { icu4s_currency value = { icu4s_currency_XCD }; return value; }
+static inline icu4s_currency icu4s_currency_XCD_value(void) ICU4S_NAME("getter:CurrencyIdentifier.xcd()") { icu4s_currency value = { icu4s_currency_XCD }; return value; }
 extern const char icu4s_currency_XCG[];
-static inline icu4s_currency icu4s_currency_XCG_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.xcg()") { icu4s_currency value = { icu4s_currency_XCG }; return value; }
+static inline icu4s_currency icu4s_currency_XCG_value(void) ICU4S_NAME("getter:CurrencyIdentifier.xcg()") { icu4s_currency value = { icu4s_currency_XCG }; return value; }
 extern const char icu4s_currency_XDR[];
-static inline icu4s_currency icu4s_currency_XDR_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.xdr()") { icu4s_currency value = { icu4s_currency_XDR }; return value; }
+static inline icu4s_currency icu4s_currency_XDR_value(void) ICU4S_NAME("getter:CurrencyIdentifier.xdr()") { icu4s_currency value = { icu4s_currency_XDR }; return value; }
 extern const char icu4s_currency_XEU[];
-static inline icu4s_currency icu4s_currency_XEU_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.xeu()") { icu4s_currency value = { icu4s_currency_XEU }; return value; }
+static inline icu4s_currency icu4s_currency_XEU_value(void) ICU4S_NAME("getter:CurrencyIdentifier.xeu()") { icu4s_currency value = { icu4s_currency_XEU }; return value; }
 extern const char icu4s_currency_XFO[];
-static inline icu4s_currency icu4s_currency_XFO_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.xfo()") { icu4s_currency value = { icu4s_currency_XFO }; return value; }
+static inline icu4s_currency icu4s_currency_XFO_value(void) ICU4S_NAME("getter:CurrencyIdentifier.xfo()") { icu4s_currency value = { icu4s_currency_XFO }; return value; }
 extern const char icu4s_currency_XFU[];
-static inline icu4s_currency icu4s_currency_XFU_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.xfu()") { icu4s_currency value = { icu4s_currency_XFU }; return value; }
+static inline icu4s_currency icu4s_currency_XFU_value(void) ICU4S_NAME("getter:CurrencyIdentifier.xfu()") { icu4s_currency value = { icu4s_currency_XFU }; return value; }
 extern const char icu4s_currency_XOF[];
-static inline icu4s_currency icu4s_currency_XOF_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.xof()") { icu4s_currency value = { icu4s_currency_XOF }; return value; }
+static inline icu4s_currency icu4s_currency_XOF_value(void) ICU4S_NAME("getter:CurrencyIdentifier.xof()") { icu4s_currency value = { icu4s_currency_XOF }; return value; }
 extern const char icu4s_currency_XPD[];
-static inline icu4s_currency icu4s_currency_XPD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.xpd()") { icu4s_currency value = { icu4s_currency_XPD }; return value; }
+static inline icu4s_currency icu4s_currency_XPD_value(void) ICU4S_NAME("getter:CurrencyIdentifier.xpd()") { icu4s_currency value = { icu4s_currency_XPD }; return value; }
 extern const char icu4s_currency_XPF[];
-static inline icu4s_currency icu4s_currency_XPF_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.xpf()") { icu4s_currency value = { icu4s_currency_XPF }; return value; }
+static inline icu4s_currency icu4s_currency_XPF_value(void) ICU4S_NAME("getter:CurrencyIdentifier.xpf()") { icu4s_currency value = { icu4s_currency_XPF }; return value; }
 extern const char icu4s_currency_XPT[];
-static inline icu4s_currency icu4s_currency_XPT_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.xpt()") { icu4s_currency value = { icu4s_currency_XPT }; return value; }
+static inline icu4s_currency icu4s_currency_XPT_value(void) ICU4S_NAME("getter:CurrencyIdentifier.xpt()") { icu4s_currency value = { icu4s_currency_XPT }; return value; }
 extern const char icu4s_currency_XRE[];
-static inline icu4s_currency icu4s_currency_XRE_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.xre()") { icu4s_currency value = { icu4s_currency_XRE }; return value; }
+static inline icu4s_currency icu4s_currency_XRE_value(void) ICU4S_NAME("getter:CurrencyIdentifier.xre()") { icu4s_currency value = { icu4s_currency_XRE }; return value; }
 extern const char icu4s_currency_XSU[];
-static inline icu4s_currency icu4s_currency_XSU_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.xsu()") { icu4s_currency value = { icu4s_currency_XSU }; return value; }
+static inline icu4s_currency icu4s_currency_XSU_value(void) ICU4S_NAME("getter:CurrencyIdentifier.xsu()") { icu4s_currency value = { icu4s_currency_XSU }; return value; }
 extern const char icu4s_currency_XTS[];
-static inline icu4s_currency icu4s_currency_XTS_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.xts()") { icu4s_currency value = { icu4s_currency_XTS }; return value; }
+static inline icu4s_currency icu4s_currency_XTS_value(void) ICU4S_NAME("getter:CurrencyIdentifier.xts()") { icu4s_currency value = { icu4s_currency_XTS }; return value; }
 extern const char icu4s_currency_XUA[];
-static inline icu4s_currency icu4s_currency_XUA_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.xua()") { icu4s_currency value = { icu4s_currency_XUA }; return value; }
+static inline icu4s_currency icu4s_currency_XUA_value(void) ICU4S_NAME("getter:CurrencyIdentifier.xua()") { icu4s_currency value = { icu4s_currency_XUA }; return value; }
 extern const char icu4s_currency_XXX[];
-static inline icu4s_currency icu4s_currency_XXX_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.xxx()") { icu4s_currency value = { icu4s_currency_XXX }; return value; }
+static inline icu4s_currency icu4s_currency_XXX_value(void) ICU4S_NAME("getter:CurrencyIdentifier.xxx()") { icu4s_currency value = { icu4s_currency_XXX }; return value; }
 extern const char icu4s_currency_YDD[];
-static inline icu4s_currency icu4s_currency_YDD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.ydd()") { icu4s_currency value = { icu4s_currency_YDD }; return value; }
+static inline icu4s_currency icu4s_currency_YDD_value(void) ICU4S_NAME("getter:CurrencyIdentifier.ydd()") { icu4s_currency value = { icu4s_currency_YDD }; return value; }
 extern const char icu4s_currency_YER[];
-static inline icu4s_currency icu4s_currency_YER_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.yer()") { icu4s_currency value = { icu4s_currency_YER }; return value; }
+static inline icu4s_currency icu4s_currency_YER_value(void) ICU4S_NAME("getter:CurrencyIdentifier.yer()") { icu4s_currency value = { icu4s_currency_YER }; return value; }
 extern const char icu4s_currency_YUD[];
-static inline icu4s_currency icu4s_currency_YUD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.yud()") { icu4s_currency value = { icu4s_currency_YUD }; return value; }
+static inline icu4s_currency icu4s_currency_YUD_value(void) ICU4S_NAME("getter:CurrencyIdentifier.yud()") { icu4s_currency value = { icu4s_currency_YUD }; return value; }
 extern const char icu4s_currency_YUM[];
-static inline icu4s_currency icu4s_currency_YUM_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.yum()") { icu4s_currency value = { icu4s_currency_YUM }; return value; }
+static inline icu4s_currency icu4s_currency_YUM_value(void) ICU4S_NAME("getter:CurrencyIdentifier.yum()") { icu4s_currency value = { icu4s_currency_YUM }; return value; }
 extern const char icu4s_currency_YUN[];
-static inline icu4s_currency icu4s_currency_YUN_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.yun()") { icu4s_currency value = { icu4s_currency_YUN }; return value; }
+static inline icu4s_currency icu4s_currency_YUN_value(void) ICU4S_NAME("getter:CurrencyIdentifier.yun()") { icu4s_currency value = { icu4s_currency_YUN }; return value; }
 extern const char icu4s_currency_YUR[];
-static inline icu4s_currency icu4s_currency_YUR_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.yur()") { icu4s_currency value = { icu4s_currency_YUR }; return value; }
+static inline icu4s_currency icu4s_currency_YUR_value(void) ICU4S_NAME("getter:CurrencyIdentifier.yur()") { icu4s_currency value = { icu4s_currency_YUR }; return value; }
 extern const char icu4s_currency_ZAL[];
-static inline icu4s_currency icu4s_currency_ZAL_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.zal()") { icu4s_currency value = { icu4s_currency_ZAL }; return value; }
+static inline icu4s_currency icu4s_currency_ZAL_value(void) ICU4S_NAME("getter:CurrencyIdentifier.zal()") { icu4s_currency value = { icu4s_currency_ZAL }; return value; }
 extern const char icu4s_currency_ZAR[];
-static inline icu4s_currency icu4s_currency_ZAR_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.zar()") { icu4s_currency value = { icu4s_currency_ZAR }; return value; }
+static inline icu4s_currency icu4s_currency_ZAR_value(void) ICU4S_NAME("getter:CurrencyIdentifier.zar()") { icu4s_currency value = { icu4s_currency_ZAR }; return value; }
 extern const char icu4s_currency_ZMK[];
-static inline icu4s_currency icu4s_currency_ZMK_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.zmk()") { icu4s_currency value = { icu4s_currency_ZMK }; return value; }
+static inline icu4s_currency icu4s_currency_ZMK_value(void) ICU4S_NAME("getter:CurrencyIdentifier.zmk()") { icu4s_currency value = { icu4s_currency_ZMK }; return value; }
 extern const char icu4s_currency_ZMW[];
-static inline icu4s_currency icu4s_currency_ZMW_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.zmw()") { icu4s_currency value = { icu4s_currency_ZMW }; return value; }
+static inline icu4s_currency icu4s_currency_ZMW_value(void) ICU4S_NAME("getter:CurrencyIdentifier.zmw()") { icu4s_currency value = { icu4s_currency_ZMW }; return value; }
 extern const char icu4s_currency_ZRN[];
-static inline icu4s_currency icu4s_currency_ZRN_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.zrn()") { icu4s_currency value = { icu4s_currency_ZRN }; return value; }
+static inline icu4s_currency icu4s_currency_ZRN_value(void) ICU4S_NAME("getter:CurrencyIdentifier.zrn()") { icu4s_currency value = { icu4s_currency_ZRN }; return value; }
 extern const char icu4s_currency_ZRZ[];
-static inline icu4s_currency icu4s_currency_ZRZ_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.zrz()") { icu4s_currency value = { icu4s_currency_ZRZ }; return value; }
+static inline icu4s_currency icu4s_currency_ZRZ_value(void) ICU4S_NAME("getter:CurrencyIdentifier.zrz()") { icu4s_currency value = { icu4s_currency_ZRZ }; return value; }
 extern const char icu4s_currency_ZWD[];
-static inline icu4s_currency icu4s_currency_ZWD_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.zwd()") { icu4s_currency value = { icu4s_currency_ZWD }; return value; }
+static inline icu4s_currency icu4s_currency_ZWD_value(void) ICU4S_NAME("getter:CurrencyIdentifier.zwd()") { icu4s_currency value = { icu4s_currency_ZWD }; return value; }
 extern const char icu4s_currency_ZWG[];
-static inline icu4s_currency icu4s_currency_ZWG_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.zwg()") { icu4s_currency value = { icu4s_currency_ZWG }; return value; }
+static inline icu4s_currency icu4s_currency_ZWG_value(void) ICU4S_NAME("getter:CurrencyIdentifier.zwg()") { icu4s_currency value = { icu4s_currency_ZWG }; return value; }
 extern const char icu4s_currency_ZWL[];
-static inline icu4s_currency icu4s_currency_ZWL_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.zwl()") { icu4s_currency value = { icu4s_currency_ZWL }; return value; }
+static inline icu4s_currency icu4s_currency_ZWL_value(void) ICU4S_NAME("getter:CurrencyIdentifier.zwl()") { icu4s_currency value = { icu4s_currency_ZWL }; return value; }
 extern const char icu4s_currency_ZWR[];
-static inline icu4s_currency icu4s_currency_ZWR_value(void) ICU4S_NAME("getter:ICUCurrencyIdentifier.zwr()") { icu4s_currency value = { icu4s_currency_ZWR }; return value; }
+static inline icu4s_currency icu4s_currency_ZWR_value(void) ICU4S_NAME("getter:CurrencyIdentifier.zwr()") { icu4s_currency value = { icu4s_currency_ZWR }; return value; }
 
 // The units of measure: the values of the key "unit".
-typedef struct ICU4S_NAME("ICUUnitIdentifier") icu4s_unit { const char * _Nonnull identifier; } icu4s_unit;
+typedef struct ICU4S_NAME("UnitIdentifier") icu4s_unit { const char * _Nonnull identifier; } icu4s_unit;
 extern const char icu4s_unit_acre[];
-static inline icu4s_unit icu4s_unit_acre_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.acre()") { icu4s_unit value = { icu4s_unit_acre }; return value; }
+static inline icu4s_unit icu4s_unit_acre_value(void) ICU4S_NAME("getter:UnitIdentifier.acre()") { icu4s_unit value = { icu4s_unit_acre }; return value; }
 extern const char icu4s_unit_acre_foot[];
-static inline icu4s_unit icu4s_unit_acre_foot_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.acreFoot()") { icu4s_unit value = { icu4s_unit_acre_foot }; return value; }
+static inline icu4s_unit icu4s_unit_acre_foot_value(void) ICU4S_NAME("getter:UnitIdentifier.acreFoot()") { icu4s_unit value = { icu4s_unit_acre_foot }; return value; }
 extern const char icu4s_unit_ampere[];
-static inline icu4s_unit icu4s_unit_ampere_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.ampere()") { icu4s_unit value = { icu4s_unit_ampere }; return value; }
+static inline icu4s_unit icu4s_unit_ampere_value(void) ICU4S_NAME("getter:UnitIdentifier.ampere()") { icu4s_unit value = { icu4s_unit_ampere }; return value; }
 extern const char icu4s_unit_arc_minute[];
-static inline icu4s_unit icu4s_unit_arc_minute_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.arcMinute()") { icu4s_unit value = { icu4s_unit_arc_minute }; return value; }
+static inline icu4s_unit icu4s_unit_arc_minute_value(void) ICU4S_NAME("getter:UnitIdentifier.arcMinute()") { icu4s_unit value = { icu4s_unit_arc_minute }; return value; }
 extern const char icu4s_unit_arc_second[];
-static inline icu4s_unit icu4s_unit_arc_second_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.arcSecond()") { icu4s_unit value = { icu4s_unit_arc_second }; return value; }
+static inline icu4s_unit icu4s_unit_arc_second_value(void) ICU4S_NAME("getter:UnitIdentifier.arcSecond()") { icu4s_unit value = { icu4s_unit_arc_second }; return value; }
 extern const char icu4s_unit_astronomical_unit[];
-static inline icu4s_unit icu4s_unit_astronomical_unit_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.astronomicalUnit()") { icu4s_unit value = { icu4s_unit_astronomical_unit }; return value; }
+static inline icu4s_unit icu4s_unit_astronomical_unit_value(void) ICU4S_NAME("getter:UnitIdentifier.astronomicalUnit()") { icu4s_unit value = { icu4s_unit_astronomical_unit }; return value; }
 extern const char icu4s_unit_atmosphere[];
-static inline icu4s_unit icu4s_unit_atmosphere_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.atmosphere()") { icu4s_unit value = { icu4s_unit_atmosphere }; return value; }
+static inline icu4s_unit icu4s_unit_atmosphere_value(void) ICU4S_NAME("getter:UnitIdentifier.atmosphere()") { icu4s_unit value = { icu4s_unit_atmosphere }; return value; }
 extern const char icu4s_unit_bar[];
-static inline icu4s_unit icu4s_unit_bar_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.bar()") { icu4s_unit value = { icu4s_unit_bar }; return value; }
+static inline icu4s_unit icu4s_unit_bar_value(void) ICU4S_NAME("getter:UnitIdentifier.bar()") { icu4s_unit value = { icu4s_unit_bar }; return value; }
 extern const char icu4s_unit_barrel[];
-static inline icu4s_unit icu4s_unit_barrel_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.barrel()") { icu4s_unit value = { icu4s_unit_barrel }; return value; }
+static inline icu4s_unit icu4s_unit_barrel_value(void) ICU4S_NAME("getter:UnitIdentifier.barrel()") { icu4s_unit value = { icu4s_unit_barrel }; return value; }
 extern const char icu4s_unit_beaufort[];
-static inline icu4s_unit icu4s_unit_beaufort_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.beaufort()") { icu4s_unit value = { icu4s_unit_beaufort }; return value; }
+static inline icu4s_unit icu4s_unit_beaufort_value(void) ICU4S_NAME("getter:UnitIdentifier.beaufort()") { icu4s_unit value = { icu4s_unit_beaufort }; return value; }
 extern const char icu4s_unit_becquerel[];
-static inline icu4s_unit icu4s_unit_becquerel_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.becquerel()") { icu4s_unit value = { icu4s_unit_becquerel }; return value; }
+static inline icu4s_unit icu4s_unit_becquerel_value(void) ICU4S_NAME("getter:UnitIdentifier.becquerel()") { icu4s_unit value = { icu4s_unit_becquerel }; return value; }
 extern const char icu4s_unit_bit[];
-static inline icu4s_unit icu4s_unit_bit_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.bit()") { icu4s_unit value = { icu4s_unit_bit }; return value; }
+static inline icu4s_unit icu4s_unit_bit_value(void) ICU4S_NAME("getter:UnitIdentifier.bit()") { icu4s_unit value = { icu4s_unit_bit }; return value; }
 extern const char icu4s_unit_british_thermal_unit[];
-static inline icu4s_unit icu4s_unit_british_thermal_unit_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.britishThermalUnit()") { icu4s_unit value = { icu4s_unit_british_thermal_unit }; return value; }
+static inline icu4s_unit icu4s_unit_british_thermal_unit_value(void) ICU4S_NAME("getter:UnitIdentifier.britishThermalUnit()") { icu4s_unit value = { icu4s_unit_british_thermal_unit }; return value; }
 extern const char icu4s_unit_british_thermal_unit_it[];
-static inline icu4s_unit icu4s_unit_british_thermal_unit_it_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.britishThermalUnitIt()") { icu4s_unit value = { icu4s_unit_british_thermal_unit_it }; return value; }
+static inline icu4s_unit icu4s_unit_british_thermal_unit_it_value(void) ICU4S_NAME("getter:UnitIdentifier.britishThermalUnitIt()") { icu4s_unit value = { icu4s_unit_british_thermal_unit_it }; return value; }
 extern const char icu4s_unit_bu_jp[];
-static inline icu4s_unit icu4s_unit_bu_jp_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.buJp()") { icu4s_unit value = { icu4s_unit_bu_jp }; return value; }
+static inline icu4s_unit icu4s_unit_bu_jp_value(void) ICU4S_NAME("getter:UnitIdentifier.buJp()") { icu4s_unit value = { icu4s_unit_bu_jp }; return value; }
 extern const char icu4s_unit_bushel[];
-static inline icu4s_unit icu4s_unit_bushel_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.bushel()") { icu4s_unit value = { icu4s_unit_bushel }; return value; }
+static inline icu4s_unit icu4s_unit_bushel_value(void) ICU4S_NAME("getter:UnitIdentifier.bushel()") { icu4s_unit value = { icu4s_unit_bushel }; return value; }
 extern const char icu4s_unit_byte[];
-static inline icu4s_unit icu4s_unit_byte_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.byte()") { icu4s_unit value = { icu4s_unit_byte }; return value; }
+static inline icu4s_unit icu4s_unit_byte_value(void) ICU4S_NAME("getter:UnitIdentifier.byte()") { icu4s_unit value = { icu4s_unit_byte }; return value; }
 extern const char icu4s_unit_calorie[];
-static inline icu4s_unit icu4s_unit_calorie_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.calorie()") { icu4s_unit value = { icu4s_unit_calorie }; return value; }
+static inline icu4s_unit icu4s_unit_calorie_value(void) ICU4S_NAME("getter:UnitIdentifier.calorie()") { icu4s_unit value = { icu4s_unit_calorie }; return value; }
 extern const char icu4s_unit_calorie_it[];
-static inline icu4s_unit icu4s_unit_calorie_it_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.calorieIt()") { icu4s_unit value = { icu4s_unit_calorie_it }; return value; }
+static inline icu4s_unit icu4s_unit_calorie_it_value(void) ICU4S_NAME("getter:UnitIdentifier.calorieIt()") { icu4s_unit value = { icu4s_unit_calorie_it }; return value; }
 extern const char icu4s_unit_candela[];
-static inline icu4s_unit icu4s_unit_candela_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.candela()") { icu4s_unit value = { icu4s_unit_candela }; return value; }
+static inline icu4s_unit icu4s_unit_candela_value(void) ICU4S_NAME("getter:UnitIdentifier.candela()") { icu4s_unit value = { icu4s_unit_candela }; return value; }
 extern const char icu4s_unit_carat[];
-static inline icu4s_unit icu4s_unit_carat_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.carat()") { icu4s_unit value = { icu4s_unit_carat }; return value; }
+static inline icu4s_unit icu4s_unit_carat_value(void) ICU4S_NAME("getter:UnitIdentifier.carat()") { icu4s_unit value = { icu4s_unit_carat }; return value; }
 extern const char icu4s_unit_celsius[];
-static inline icu4s_unit icu4s_unit_celsius_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.celsius()") { icu4s_unit value = { icu4s_unit_celsius }; return value; }
+static inline icu4s_unit icu4s_unit_celsius_value(void) ICU4S_NAME("getter:UnitIdentifier.celsius()") { icu4s_unit value = { icu4s_unit_celsius }; return value; }
 extern const char icu4s_unit_centiliter[];
-static inline icu4s_unit icu4s_unit_centiliter_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.centiliter()") { icu4s_unit value = { icu4s_unit_centiliter }; return value; }
+static inline icu4s_unit icu4s_unit_centiliter_value(void) ICU4S_NAME("getter:UnitIdentifier.centiliter()") { icu4s_unit value = { icu4s_unit_centiliter }; return value; }
 extern const char icu4s_unit_centimeter[];
-static inline icu4s_unit icu4s_unit_centimeter_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.centimeter()") { icu4s_unit value = { icu4s_unit_centimeter }; return value; }
+static inline icu4s_unit icu4s_unit_centimeter_value(void) ICU4S_NAME("getter:UnitIdentifier.centimeter()") { icu4s_unit value = { icu4s_unit_centimeter }; return value; }
 extern const char icu4s_unit_century[];
-static inline icu4s_unit icu4s_unit_century_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.century()") { icu4s_unit value = { icu4s_unit_century }; return value; }
+static inline icu4s_unit icu4s_unit_century_value(void) ICU4S_NAME("getter:UnitIdentifier.century()") { icu4s_unit value = { icu4s_unit_century }; return value; }
 extern const char icu4s_unit_chain[];
-static inline icu4s_unit icu4s_unit_chain_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.chain()") { icu4s_unit value = { icu4s_unit_chain }; return value; }
+static inline icu4s_unit icu4s_unit_chain_value(void) ICU4S_NAME("getter:UnitIdentifier.chain()") { icu4s_unit value = { icu4s_unit_chain }; return value; }
 extern const char icu4s_unit_cho[];
-static inline icu4s_unit icu4s_unit_cho_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.cho()") { icu4s_unit value = { icu4s_unit_cho }; return value; }
+static inline icu4s_unit icu4s_unit_cho_value(void) ICU4S_NAME("getter:UnitIdentifier.cho()") { icu4s_unit value = { icu4s_unit_cho }; return value; }
 extern const char icu4s_unit_coulomb[];
-static inline icu4s_unit icu4s_unit_coulomb_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.coulomb()") { icu4s_unit value = { icu4s_unit_coulomb }; return value; }
+static inline icu4s_unit icu4s_unit_coulomb_value(void) ICU4S_NAME("getter:UnitIdentifier.coulomb()") { icu4s_unit value = { icu4s_unit_coulomb }; return value; }
 extern const char icu4s_unit_cubic_centimeter[];
-static inline icu4s_unit icu4s_unit_cubic_centimeter_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.cubicCentimeter()") { icu4s_unit value = { icu4s_unit_cubic_centimeter }; return value; }
+static inline icu4s_unit icu4s_unit_cubic_centimeter_value(void) ICU4S_NAME("getter:UnitIdentifier.cubicCentimeter()") { icu4s_unit value = { icu4s_unit_cubic_centimeter }; return value; }
 extern const char icu4s_unit_cubic_foot[];
-static inline icu4s_unit icu4s_unit_cubic_foot_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.cubicFoot()") { icu4s_unit value = { icu4s_unit_cubic_foot }; return value; }
+static inline icu4s_unit icu4s_unit_cubic_foot_value(void) ICU4S_NAME("getter:UnitIdentifier.cubicFoot()") { icu4s_unit value = { icu4s_unit_cubic_foot }; return value; }
 extern const char icu4s_unit_cubic_inch[];
-static inline icu4s_unit icu4s_unit_cubic_inch_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.cubicInch()") { icu4s_unit value = { icu4s_unit_cubic_inch }; return value; }
+static inline icu4s_unit icu4s_unit_cubic_inch_value(void) ICU4S_NAME("getter:UnitIdentifier.cubicInch()") { icu4s_unit value = { icu4s_unit_cubic_inch }; return value; }
 extern const char icu4s_unit_cubic_kilometer[];
-static inline icu4s_unit icu4s_unit_cubic_kilometer_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.cubicKilometer()") { icu4s_unit value = { icu4s_unit_cubic_kilometer }; return value; }
+static inline icu4s_unit icu4s_unit_cubic_kilometer_value(void) ICU4S_NAME("getter:UnitIdentifier.cubicKilometer()") { icu4s_unit value = { icu4s_unit_cubic_kilometer }; return value; }
 extern const char icu4s_unit_cubic_meter[];
-static inline icu4s_unit icu4s_unit_cubic_meter_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.cubicMeter()") { icu4s_unit value = { icu4s_unit_cubic_meter }; return value; }
+static inline icu4s_unit icu4s_unit_cubic_meter_value(void) ICU4S_NAME("getter:UnitIdentifier.cubicMeter()") { icu4s_unit value = { icu4s_unit_cubic_meter }; return value; }
 extern const char icu4s_unit_cubic_mile[];
-static inline icu4s_unit icu4s_unit_cubic_mile_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.cubicMile()") { icu4s_unit value = { icu4s_unit_cubic_mile }; return value; }
+static inline icu4s_unit icu4s_unit_cubic_mile_value(void) ICU4S_NAME("getter:UnitIdentifier.cubicMile()") { icu4s_unit value = { icu4s_unit_cubic_mile }; return value; }
 extern const char icu4s_unit_cubic_yard[];
-static inline icu4s_unit icu4s_unit_cubic_yard_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.cubicYard()") { icu4s_unit value = { icu4s_unit_cubic_yard }; return value; }
+static inline icu4s_unit icu4s_unit_cubic_yard_value(void) ICU4S_NAME("getter:UnitIdentifier.cubicYard()") { icu4s_unit value = { icu4s_unit_cubic_yard }; return value; }
 extern const char icu4s_unit_cup[];
-static inline icu4s_unit icu4s_unit_cup_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.cup()") { icu4s_unit value = { icu4s_unit_cup }; return value; }
+static inline icu4s_unit icu4s_unit_cup_value(void) ICU4S_NAME("getter:UnitIdentifier.cup()") { icu4s_unit value = { icu4s_unit_cup }; return value; }
 extern const char icu4s_unit_cup_imperial[];
-static inline icu4s_unit icu4s_unit_cup_imperial_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.cupImperial()") { icu4s_unit value = { icu4s_unit_cup_imperial }; return value; }
+static inline icu4s_unit icu4s_unit_cup_imperial_value(void) ICU4S_NAME("getter:UnitIdentifier.cupImperial()") { icu4s_unit value = { icu4s_unit_cup_imperial }; return value; }
 extern const char icu4s_unit_cup_jp[];
-static inline icu4s_unit icu4s_unit_cup_jp_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.cupJp()") { icu4s_unit value = { icu4s_unit_cup_jp }; return value; }
+static inline icu4s_unit icu4s_unit_cup_jp_value(void) ICU4S_NAME("getter:UnitIdentifier.cupJp()") { icu4s_unit value = { icu4s_unit_cup_jp }; return value; }
 extern const char icu4s_unit_cup_metric[];
-static inline icu4s_unit icu4s_unit_cup_metric_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.cupMetric()") { icu4s_unit value = { icu4s_unit_cup_metric }; return value; }
+static inline icu4s_unit icu4s_unit_cup_metric_value(void) ICU4S_NAME("getter:UnitIdentifier.cupMetric()") { icu4s_unit value = { icu4s_unit_cup_metric }; return value; }
 extern const char icu4s_unit_dalton[];
-static inline icu4s_unit icu4s_unit_dalton_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.dalton()") { icu4s_unit value = { icu4s_unit_dalton }; return value; }
+static inline icu4s_unit icu4s_unit_dalton_value(void) ICU4S_NAME("getter:UnitIdentifier.dalton()") { icu4s_unit value = { icu4s_unit_dalton }; return value; }
 extern const char icu4s_unit_day[];
-static inline icu4s_unit icu4s_unit_day_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.day()") { icu4s_unit value = { icu4s_unit_day }; return value; }
+static inline icu4s_unit icu4s_unit_day_value(void) ICU4S_NAME("getter:UnitIdentifier.day()") { icu4s_unit value = { icu4s_unit_day }; return value; }
 extern const char icu4s_unit_day_person[];
-static inline icu4s_unit icu4s_unit_day_person_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.dayPerson()") { icu4s_unit value = { icu4s_unit_day_person }; return value; }
+static inline icu4s_unit icu4s_unit_day_person_value(void) ICU4S_NAME("getter:UnitIdentifier.dayPerson()") { icu4s_unit value = { icu4s_unit_day_person }; return value; }
 extern const char icu4s_unit_decade[];
-static inline icu4s_unit icu4s_unit_decade_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.decade()") { icu4s_unit value = { icu4s_unit_decade }; return value; }
+static inline icu4s_unit icu4s_unit_decade_value(void) ICU4S_NAME("getter:UnitIdentifier.decade()") { icu4s_unit value = { icu4s_unit_decade }; return value; }
 extern const char icu4s_unit_deciliter[];
-static inline icu4s_unit icu4s_unit_deciliter_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.deciliter()") { icu4s_unit value = { icu4s_unit_deciliter }; return value; }
+static inline icu4s_unit icu4s_unit_deciliter_value(void) ICU4S_NAME("getter:UnitIdentifier.deciliter()") { icu4s_unit value = { icu4s_unit_deciliter }; return value; }
 extern const char icu4s_unit_decimeter[];
-static inline icu4s_unit icu4s_unit_decimeter_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.decimeter()") { icu4s_unit value = { icu4s_unit_decimeter }; return value; }
+static inline icu4s_unit icu4s_unit_decimeter_value(void) ICU4S_NAME("getter:UnitIdentifier.decimeter()") { icu4s_unit value = { icu4s_unit_decimeter }; return value; }
 extern const char icu4s_unit_degree[];
-static inline icu4s_unit icu4s_unit_degree_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.degree()") { icu4s_unit value = { icu4s_unit_degree }; return value; }
+static inline icu4s_unit icu4s_unit_degree_value(void) ICU4S_NAME("getter:UnitIdentifier.degree()") { icu4s_unit value = { icu4s_unit_degree }; return value; }
 extern const char icu4s_unit_dessert_spoon[];
-static inline icu4s_unit icu4s_unit_dessert_spoon_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.dessertSpoon()") { icu4s_unit value = { icu4s_unit_dessert_spoon }; return value; }
+static inline icu4s_unit icu4s_unit_dessert_spoon_value(void) ICU4S_NAME("getter:UnitIdentifier.dessertSpoon()") { icu4s_unit value = { icu4s_unit_dessert_spoon }; return value; }
 extern const char icu4s_unit_dessert_spoon_imperial[];
-static inline icu4s_unit icu4s_unit_dessert_spoon_imperial_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.dessertSpoonImperial()") { icu4s_unit value = { icu4s_unit_dessert_spoon_imperial }; return value; }
+static inline icu4s_unit icu4s_unit_dessert_spoon_imperial_value(void) ICU4S_NAME("getter:UnitIdentifier.dessertSpoonImperial()") { icu4s_unit value = { icu4s_unit_dessert_spoon_imperial }; return value; }
 extern const char icu4s_unit_dot[];
-static inline icu4s_unit icu4s_unit_dot_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.dot()") { icu4s_unit value = { icu4s_unit_dot }; return value; }
+static inline icu4s_unit icu4s_unit_dot_value(void) ICU4S_NAME("getter:UnitIdentifier.dot()") { icu4s_unit value = { icu4s_unit_dot }; return value; }
 extern const char icu4s_unit_dot_per_centimeter[];
-static inline icu4s_unit icu4s_unit_dot_per_centimeter_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.dotPerCentimeter()") { icu4s_unit value = { icu4s_unit_dot_per_centimeter }; return value; }
+static inline icu4s_unit icu4s_unit_dot_per_centimeter_value(void) ICU4S_NAME("getter:UnitIdentifier.dotPerCentimeter()") { icu4s_unit value = { icu4s_unit_dot_per_centimeter }; return value; }
 extern const char icu4s_unit_dot_per_inch[];
-static inline icu4s_unit icu4s_unit_dot_per_inch_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.dotPerInch()") { icu4s_unit value = { icu4s_unit_dot_per_inch }; return value; }
+static inline icu4s_unit icu4s_unit_dot_per_inch_value(void) ICU4S_NAME("getter:UnitIdentifier.dotPerInch()") { icu4s_unit value = { icu4s_unit_dot_per_inch }; return value; }
 extern const char icu4s_unit_dram[];
-static inline icu4s_unit icu4s_unit_dram_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.dram()") { icu4s_unit value = { icu4s_unit_dram }; return value; }
+static inline icu4s_unit icu4s_unit_dram_value(void) ICU4S_NAME("getter:UnitIdentifier.dram()") { icu4s_unit value = { icu4s_unit_dram }; return value; }
 extern const char icu4s_unit_drop[];
-static inline icu4s_unit icu4s_unit_drop_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.drop()") { icu4s_unit value = { icu4s_unit_drop }; return value; }
+static inline icu4s_unit icu4s_unit_drop_value(void) ICU4S_NAME("getter:UnitIdentifier.drop()") { icu4s_unit value = { icu4s_unit_drop }; return value; }
 extern const char icu4s_unit_dunam[];
-static inline icu4s_unit icu4s_unit_dunam_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.dunam()") { icu4s_unit value = { icu4s_unit_dunam }; return value; }
+static inline icu4s_unit icu4s_unit_dunam_value(void) ICU4S_NAME("getter:UnitIdentifier.dunam()") { icu4s_unit value = { icu4s_unit_dunam }; return value; }
 extern const char icu4s_unit_dyne[];
-static inline icu4s_unit icu4s_unit_dyne_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.dyne()") { icu4s_unit value = { icu4s_unit_dyne }; return value; }
+static inline icu4s_unit icu4s_unit_dyne_value(void) ICU4S_NAME("getter:UnitIdentifier.dyne()") { icu4s_unit value = { icu4s_unit_dyne }; return value; }
 extern const char icu4s_unit_earth_mass[];
-static inline icu4s_unit icu4s_unit_earth_mass_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.earthMass()") { icu4s_unit value = { icu4s_unit_earth_mass }; return value; }
+static inline icu4s_unit icu4s_unit_earth_mass_value(void) ICU4S_NAME("getter:UnitIdentifier.earthMass()") { icu4s_unit value = { icu4s_unit_earth_mass }; return value; }
 extern const char icu4s_unit_earth_radius[];
-static inline icu4s_unit icu4s_unit_earth_radius_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.earthRadius()") { icu4s_unit value = { icu4s_unit_earth_radius }; return value; }
+static inline icu4s_unit icu4s_unit_earth_radius_value(void) ICU4S_NAME("getter:UnitIdentifier.earthRadius()") { icu4s_unit value = { icu4s_unit_earth_radius }; return value; }
 extern const char icu4s_unit_electronvolt[];
-static inline icu4s_unit icu4s_unit_electronvolt_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.electronvolt()") { icu4s_unit value = { icu4s_unit_electronvolt }; return value; }
+static inline icu4s_unit icu4s_unit_electronvolt_value(void) ICU4S_NAME("getter:UnitIdentifier.electronvolt()") { icu4s_unit value = { icu4s_unit_electronvolt }; return value; }
 extern const char icu4s_unit_em[];
-static inline icu4s_unit icu4s_unit_em_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.em()") { icu4s_unit value = { icu4s_unit_em }; return value; }
+static inline icu4s_unit icu4s_unit_em_value(void) ICU4S_NAME("getter:UnitIdentifier.em()") { icu4s_unit value = { icu4s_unit_em }; return value; }
 extern const char icu4s_unit_fahrenheit[];
-static inline icu4s_unit icu4s_unit_fahrenheit_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.fahrenheit()") { icu4s_unit value = { icu4s_unit_fahrenheit }; return value; }
+static inline icu4s_unit icu4s_unit_fahrenheit_value(void) ICU4S_NAME("getter:UnitIdentifier.fahrenheit()") { icu4s_unit value = { icu4s_unit_fahrenheit }; return value; }
 extern const char icu4s_unit_farad[];
-static inline icu4s_unit icu4s_unit_farad_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.farad()") { icu4s_unit value = { icu4s_unit_farad }; return value; }
+static inline icu4s_unit icu4s_unit_farad_value(void) ICU4S_NAME("getter:UnitIdentifier.farad()") { icu4s_unit value = { icu4s_unit_farad }; return value; }
 extern const char icu4s_unit_fathom[];
-static inline icu4s_unit icu4s_unit_fathom_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.fathom()") { icu4s_unit value = { icu4s_unit_fathom }; return value; }
+static inline icu4s_unit icu4s_unit_fathom_value(void) ICU4S_NAME("getter:UnitIdentifier.fathom()") { icu4s_unit value = { icu4s_unit_fathom }; return value; }
 extern const char icu4s_unit_fluid_ounce[];
-static inline icu4s_unit icu4s_unit_fluid_ounce_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.fluidOunce()") { icu4s_unit value = { icu4s_unit_fluid_ounce }; return value; }
+static inline icu4s_unit icu4s_unit_fluid_ounce_value(void) ICU4S_NAME("getter:UnitIdentifier.fluidOunce()") { icu4s_unit value = { icu4s_unit_fluid_ounce }; return value; }
 extern const char icu4s_unit_fluid_ounce_imperial[];
-static inline icu4s_unit icu4s_unit_fluid_ounce_imperial_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.fluidOunceImperial()") { icu4s_unit value = { icu4s_unit_fluid_ounce_imperial }; return value; }
+static inline icu4s_unit icu4s_unit_fluid_ounce_imperial_value(void) ICU4S_NAME("getter:UnitIdentifier.fluidOunceImperial()") { icu4s_unit value = { icu4s_unit_fluid_ounce_imperial }; return value; }
 extern const char icu4s_unit_fluid_ounce_metric[];
-static inline icu4s_unit icu4s_unit_fluid_ounce_metric_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.fluidOunceMetric()") { icu4s_unit value = { icu4s_unit_fluid_ounce_metric }; return value; }
+static inline icu4s_unit icu4s_unit_fluid_ounce_metric_value(void) ICU4S_NAME("getter:UnitIdentifier.fluidOunceMetric()") { icu4s_unit value = { icu4s_unit_fluid_ounce_metric }; return value; }
 extern const char icu4s_unit_foodcalorie[];
-static inline icu4s_unit icu4s_unit_foodcalorie_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.foodcalorie()") { icu4s_unit value = { icu4s_unit_foodcalorie }; return value; }
+static inline icu4s_unit icu4s_unit_foodcalorie_value(void) ICU4S_NAME("getter:UnitIdentifier.foodcalorie()") { icu4s_unit value = { icu4s_unit_foodcalorie }; return value; }
 extern const char icu4s_unit_foot[];
-static inline icu4s_unit icu4s_unit_foot_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.foot()") { icu4s_unit value = { icu4s_unit_foot }; return value; }
+static inline icu4s_unit icu4s_unit_foot_value(void) ICU4S_NAME("getter:UnitIdentifier.foot()") { icu4s_unit value = { icu4s_unit_foot }; return value; }
 extern const char icu4s_unit_fortnight[];
-static inline icu4s_unit icu4s_unit_fortnight_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.fortnight()") { icu4s_unit value = { icu4s_unit_fortnight }; return value; }
+static inline icu4s_unit icu4s_unit_fortnight_value(void) ICU4S_NAME("getter:UnitIdentifier.fortnight()") { icu4s_unit value = { icu4s_unit_fortnight }; return value; }
 extern const char icu4s_unit_fun[];
-static inline icu4s_unit icu4s_unit_fun_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.fun()") { icu4s_unit value = { icu4s_unit_fun }; return value; }
+static inline icu4s_unit icu4s_unit_fun_value(void) ICU4S_NAME("getter:UnitIdentifier.fun()") { icu4s_unit value = { icu4s_unit_fun }; return value; }
 extern const char icu4s_unit_furlong[];
-static inline icu4s_unit icu4s_unit_furlong_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.furlong()") { icu4s_unit value = { icu4s_unit_furlong }; return value; }
+static inline icu4s_unit icu4s_unit_furlong_value(void) ICU4S_NAME("getter:UnitIdentifier.furlong()") { icu4s_unit value = { icu4s_unit_furlong }; return value; }
 extern const char icu4s_unit_g_force[];
-static inline icu4s_unit icu4s_unit_g_force_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.gForce()") { icu4s_unit value = { icu4s_unit_g_force }; return value; }
+static inline icu4s_unit icu4s_unit_g_force_value(void) ICU4S_NAME("getter:UnitIdentifier.gForce()") { icu4s_unit value = { icu4s_unit_g_force }; return value; }
 extern const char icu4s_unit_gallon[];
-static inline icu4s_unit icu4s_unit_gallon_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.gallon()") { icu4s_unit value = { icu4s_unit_gallon }; return value; }
+static inline icu4s_unit icu4s_unit_gallon_value(void) ICU4S_NAME("getter:UnitIdentifier.gallon()") { icu4s_unit value = { icu4s_unit_gallon }; return value; }
 extern const char icu4s_unit_gallon_imperial[];
-static inline icu4s_unit icu4s_unit_gallon_imperial_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.gallonImperial()") { icu4s_unit value = { icu4s_unit_gallon_imperial }; return value; }
+static inline icu4s_unit icu4s_unit_gallon_imperial_value(void) ICU4S_NAME("getter:UnitIdentifier.gallonImperial()") { icu4s_unit value = { icu4s_unit_gallon_imperial }; return value; }
 extern const char icu4s_unit_gasoline_energy_density[];
-static inline icu4s_unit icu4s_unit_gasoline_energy_density_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.gasolineEnergyDensity()") { icu4s_unit value = { icu4s_unit_gasoline_energy_density }; return value; }
+static inline icu4s_unit icu4s_unit_gasoline_energy_density_value(void) ICU4S_NAME("getter:UnitIdentifier.gasolineEnergyDensity()") { icu4s_unit value = { icu4s_unit_gasoline_energy_density }; return value; }
 extern const char icu4s_unit_generic[];
-static inline icu4s_unit icu4s_unit_generic_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.generic()") { icu4s_unit value = { icu4s_unit_generic }; return value; }
+static inline icu4s_unit icu4s_unit_generic_value(void) ICU4S_NAME("getter:UnitIdentifier.generic()") { icu4s_unit value = { icu4s_unit_generic }; return value; }
 extern const char icu4s_unit_gigabit[];
-static inline icu4s_unit icu4s_unit_gigabit_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.gigabit()") { icu4s_unit value = { icu4s_unit_gigabit }; return value; }
+static inline icu4s_unit icu4s_unit_gigabit_value(void) ICU4S_NAME("getter:UnitIdentifier.gigabit()") { icu4s_unit value = { icu4s_unit_gigabit }; return value; }
 extern const char icu4s_unit_gigabyte[];
-static inline icu4s_unit icu4s_unit_gigabyte_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.gigabyte()") { icu4s_unit value = { icu4s_unit_gigabyte }; return value; }
+static inline icu4s_unit icu4s_unit_gigabyte_value(void) ICU4S_NAME("getter:UnitIdentifier.gigabyte()") { icu4s_unit value = { icu4s_unit_gigabyte }; return value; }
 extern const char icu4s_unit_gigahertz[];
-static inline icu4s_unit icu4s_unit_gigahertz_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.gigahertz()") { icu4s_unit value = { icu4s_unit_gigahertz }; return value; }
+static inline icu4s_unit icu4s_unit_gigahertz_value(void) ICU4S_NAME("getter:UnitIdentifier.gigahertz()") { icu4s_unit value = { icu4s_unit_gigahertz }; return value; }
 extern const char icu4s_unit_gigawatt[];
-static inline icu4s_unit icu4s_unit_gigawatt_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.gigawatt()") { icu4s_unit value = { icu4s_unit_gigawatt }; return value; }
+static inline icu4s_unit icu4s_unit_gigawatt_value(void) ICU4S_NAME("getter:UnitIdentifier.gigawatt()") { icu4s_unit value = { icu4s_unit_gigawatt }; return value; }
 extern const char icu4s_unit_grain[];
-static inline icu4s_unit icu4s_unit_grain_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.grain()") { icu4s_unit value = { icu4s_unit_grain }; return value; }
+static inline icu4s_unit icu4s_unit_grain_value(void) ICU4S_NAME("getter:UnitIdentifier.grain()") { icu4s_unit value = { icu4s_unit_grain }; return value; }
 extern const char icu4s_unit_gram[];
-static inline icu4s_unit icu4s_unit_gram_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.gram()") { icu4s_unit value = { icu4s_unit_gram }; return value; }
+static inline icu4s_unit icu4s_unit_gram_value(void) ICU4S_NAME("getter:UnitIdentifier.gram()") { icu4s_unit value = { icu4s_unit_gram }; return value; }
 extern const char icu4s_unit_gray[];
-static inline icu4s_unit icu4s_unit_gray_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.gray()") { icu4s_unit value = { icu4s_unit_gray }; return value; }
+static inline icu4s_unit icu4s_unit_gray_value(void) ICU4S_NAME("getter:UnitIdentifier.gray()") { icu4s_unit value = { icu4s_unit_gray }; return value; }
 extern const char icu4s_unit_hectare[];
-static inline icu4s_unit icu4s_unit_hectare_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.hectare()") { icu4s_unit value = { icu4s_unit_hectare }; return value; }
+static inline icu4s_unit icu4s_unit_hectare_value(void) ICU4S_NAME("getter:UnitIdentifier.hectare()") { icu4s_unit value = { icu4s_unit_hectare }; return value; }
 extern const char icu4s_unit_hectoliter[];
-static inline icu4s_unit icu4s_unit_hectoliter_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.hectoliter()") { icu4s_unit value = { icu4s_unit_hectoliter }; return value; }
+static inline icu4s_unit icu4s_unit_hectoliter_value(void) ICU4S_NAME("getter:UnitIdentifier.hectoliter()") { icu4s_unit value = { icu4s_unit_hectoliter }; return value; }
 extern const char icu4s_unit_hectopascal[];
-static inline icu4s_unit icu4s_unit_hectopascal_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.hectopascal()") { icu4s_unit value = { icu4s_unit_hectopascal }; return value; }
+static inline icu4s_unit icu4s_unit_hectopascal_value(void) ICU4S_NAME("getter:UnitIdentifier.hectopascal()") { icu4s_unit value = { icu4s_unit_hectopascal }; return value; }
 extern const char icu4s_unit_henry[];
-static inline icu4s_unit icu4s_unit_henry_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.henry()") { icu4s_unit value = { icu4s_unit_henry }; return value; }
+static inline icu4s_unit icu4s_unit_henry_value(void) ICU4S_NAME("getter:UnitIdentifier.henry()") { icu4s_unit value = { icu4s_unit_henry }; return value; }
 extern const char icu4s_unit_hertz[];
-static inline icu4s_unit icu4s_unit_hertz_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.hertz()") { icu4s_unit value = { icu4s_unit_hertz }; return value; }
+static inline icu4s_unit icu4s_unit_hertz_value(void) ICU4S_NAME("getter:UnitIdentifier.hertz()") { icu4s_unit value = { icu4s_unit_hertz }; return value; }
 extern const char icu4s_unit_horsepower[];
-static inline icu4s_unit icu4s_unit_horsepower_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.horsepower()") { icu4s_unit value = { icu4s_unit_horsepower }; return value; }
+static inline icu4s_unit icu4s_unit_horsepower_value(void) ICU4S_NAME("getter:UnitIdentifier.horsepower()") { icu4s_unit value = { icu4s_unit_horsepower }; return value; }
 extern const char icu4s_unit_hour[];
-static inline icu4s_unit icu4s_unit_hour_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.hour()") { icu4s_unit value = { icu4s_unit_hour }; return value; }
+static inline icu4s_unit icu4s_unit_hour_value(void) ICU4S_NAME("getter:UnitIdentifier.hour()") { icu4s_unit value = { icu4s_unit_hour }; return value; }
 extern const char icu4s_unit_inch[];
-static inline icu4s_unit icu4s_unit_inch_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.inch()") { icu4s_unit value = { icu4s_unit_inch }; return value; }
+static inline icu4s_unit icu4s_unit_inch_value(void) ICU4S_NAME("getter:UnitIdentifier.inch()") { icu4s_unit value = { icu4s_unit_inch }; return value; }
 extern const char icu4s_unit_inch_ofhg[];
-static inline icu4s_unit icu4s_unit_inch_ofhg_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.inchOfhg()") { icu4s_unit value = { icu4s_unit_inch_ofhg }; return value; }
+static inline icu4s_unit icu4s_unit_inch_ofhg_value(void) ICU4S_NAME("getter:UnitIdentifier.inchOfhg()") { icu4s_unit value = { icu4s_unit_inch_ofhg }; return value; }
 extern const char icu4s_unit_item[];
-static inline icu4s_unit icu4s_unit_item_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.item()") { icu4s_unit value = { icu4s_unit_item }; return value; }
+static inline icu4s_unit icu4s_unit_item_value(void) ICU4S_NAME("getter:UnitIdentifier.item()") { icu4s_unit value = { icu4s_unit_item }; return value; }
 extern const char icu4s_unit_jigger[];
-static inline icu4s_unit icu4s_unit_jigger_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.jigger()") { icu4s_unit value = { icu4s_unit_jigger }; return value; }
+static inline icu4s_unit icu4s_unit_jigger_value(void) ICU4S_NAME("getter:UnitIdentifier.jigger()") { icu4s_unit value = { icu4s_unit_jigger }; return value; }
 extern const char icu4s_unit_jo_jp[];
-static inline icu4s_unit icu4s_unit_jo_jp_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.joJp()") { icu4s_unit value = { icu4s_unit_jo_jp }; return value; }
+static inline icu4s_unit icu4s_unit_jo_jp_value(void) ICU4S_NAME("getter:UnitIdentifier.joJp()") { icu4s_unit value = { icu4s_unit_jo_jp }; return value; }
 extern const char icu4s_unit_joule[];
-static inline icu4s_unit icu4s_unit_joule_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.joule()") { icu4s_unit value = { icu4s_unit_joule }; return value; }
+static inline icu4s_unit icu4s_unit_joule_value(void) ICU4S_NAME("getter:UnitIdentifier.joule()") { icu4s_unit value = { icu4s_unit_joule }; return value; }
 extern const char icu4s_unit_karat[];
-static inline icu4s_unit icu4s_unit_karat_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.karat()") { icu4s_unit value = { icu4s_unit_karat }; return value; }
+static inline icu4s_unit icu4s_unit_karat_value(void) ICU4S_NAME("getter:UnitIdentifier.karat()") { icu4s_unit value = { icu4s_unit_karat }; return value; }
 extern const char icu4s_unit_katal[];
-static inline icu4s_unit icu4s_unit_katal_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.katal()") { icu4s_unit value = { icu4s_unit_katal }; return value; }
+static inline icu4s_unit icu4s_unit_katal_value(void) ICU4S_NAME("getter:UnitIdentifier.katal()") { icu4s_unit value = { icu4s_unit_katal }; return value; }
 extern const char icu4s_unit_kelvin[];
-static inline icu4s_unit icu4s_unit_kelvin_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.kelvin()") { icu4s_unit value = { icu4s_unit_kelvin }; return value; }
+static inline icu4s_unit icu4s_unit_kelvin_value(void) ICU4S_NAME("getter:UnitIdentifier.kelvin()") { icu4s_unit value = { icu4s_unit_kelvin }; return value; }
 extern const char icu4s_unit_ken[];
-static inline icu4s_unit icu4s_unit_ken_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.ken()") { icu4s_unit value = { icu4s_unit_ken }; return value; }
+static inline icu4s_unit icu4s_unit_ken_value(void) ICU4S_NAME("getter:UnitIdentifier.ken()") { icu4s_unit value = { icu4s_unit_ken }; return value; }
 extern const char icu4s_unit_kilobit[];
-static inline icu4s_unit icu4s_unit_kilobit_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.kilobit()") { icu4s_unit value = { icu4s_unit_kilobit }; return value; }
+static inline icu4s_unit icu4s_unit_kilobit_value(void) ICU4S_NAME("getter:UnitIdentifier.kilobit()") { icu4s_unit value = { icu4s_unit_kilobit }; return value; }
 extern const char icu4s_unit_kilobyte[];
-static inline icu4s_unit icu4s_unit_kilobyte_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.kilobyte()") { icu4s_unit value = { icu4s_unit_kilobyte }; return value; }
+static inline icu4s_unit icu4s_unit_kilobyte_value(void) ICU4S_NAME("getter:UnitIdentifier.kilobyte()") { icu4s_unit value = { icu4s_unit_kilobyte }; return value; }
 extern const char icu4s_unit_kilocalorie[];
-static inline icu4s_unit icu4s_unit_kilocalorie_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.kilocalorie()") { icu4s_unit value = { icu4s_unit_kilocalorie }; return value; }
+static inline icu4s_unit icu4s_unit_kilocalorie_value(void) ICU4S_NAME("getter:UnitIdentifier.kilocalorie()") { icu4s_unit value = { icu4s_unit_kilocalorie }; return value; }
 extern const char icu4s_unit_kilogram[];
-static inline icu4s_unit icu4s_unit_kilogram_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.kilogram()") { icu4s_unit value = { icu4s_unit_kilogram }; return value; }
+static inline icu4s_unit icu4s_unit_kilogram_value(void) ICU4S_NAME("getter:UnitIdentifier.kilogram()") { icu4s_unit value = { icu4s_unit_kilogram }; return value; }
 extern const char icu4s_unit_kilogram_force[];
-static inline icu4s_unit icu4s_unit_kilogram_force_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.kilogramForce()") { icu4s_unit value = { icu4s_unit_kilogram_force }; return value; }
+static inline icu4s_unit icu4s_unit_kilogram_force_value(void) ICU4S_NAME("getter:UnitIdentifier.kilogramForce()") { icu4s_unit value = { icu4s_unit_kilogram_force }; return value; }
 extern const char icu4s_unit_kilohertz[];
-static inline icu4s_unit icu4s_unit_kilohertz_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.kilohertz()") { icu4s_unit value = { icu4s_unit_kilohertz }; return value; }
+static inline icu4s_unit icu4s_unit_kilohertz_value(void) ICU4S_NAME("getter:UnitIdentifier.kilohertz()") { icu4s_unit value = { icu4s_unit_kilohertz }; return value; }
 extern const char icu4s_unit_kilojoule[];
-static inline icu4s_unit icu4s_unit_kilojoule_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.kilojoule()") { icu4s_unit value = { icu4s_unit_kilojoule }; return value; }
+static inline icu4s_unit icu4s_unit_kilojoule_value(void) ICU4S_NAME("getter:UnitIdentifier.kilojoule()") { icu4s_unit value = { icu4s_unit_kilojoule }; return value; }
 extern const char icu4s_unit_kilometer[];
-static inline icu4s_unit icu4s_unit_kilometer_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.kilometer()") { icu4s_unit value = { icu4s_unit_kilometer }; return value; }
+static inline icu4s_unit icu4s_unit_kilometer_value(void) ICU4S_NAME("getter:UnitIdentifier.kilometer()") { icu4s_unit value = { icu4s_unit_kilometer }; return value; }
 extern const char icu4s_unit_kilometer_per_hour[];
-static inline icu4s_unit icu4s_unit_kilometer_per_hour_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.kilometerPerHour()") { icu4s_unit value = { icu4s_unit_kilometer_per_hour }; return value; }
+static inline icu4s_unit icu4s_unit_kilometer_per_hour_value(void) ICU4S_NAME("getter:UnitIdentifier.kilometerPerHour()") { icu4s_unit value = { icu4s_unit_kilometer_per_hour }; return value; }
 extern const char icu4s_unit_kilopascal[];
-static inline icu4s_unit icu4s_unit_kilopascal_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.kilopascal()") { icu4s_unit value = { icu4s_unit_kilopascal }; return value; }
+static inline icu4s_unit icu4s_unit_kilopascal_value(void) ICU4S_NAME("getter:UnitIdentifier.kilopascal()") { icu4s_unit value = { icu4s_unit_kilopascal }; return value; }
 extern const char icu4s_unit_kilowatt[];
-static inline icu4s_unit icu4s_unit_kilowatt_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.kilowatt()") { icu4s_unit value = { icu4s_unit_kilowatt }; return value; }
+static inline icu4s_unit icu4s_unit_kilowatt_value(void) ICU4S_NAME("getter:UnitIdentifier.kilowatt()") { icu4s_unit value = { icu4s_unit_kilowatt }; return value; }
 extern const char icu4s_unit_kilowatt_hour[];
-static inline icu4s_unit icu4s_unit_kilowatt_hour_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.kilowattHour()") { icu4s_unit value = { icu4s_unit_kilowatt_hour }; return value; }
+static inline icu4s_unit icu4s_unit_kilowatt_hour_value(void) ICU4S_NAME("getter:UnitIdentifier.kilowattHour()") { icu4s_unit value = { icu4s_unit_kilowatt_hour }; return value; }
 extern const char icu4s_unit_kilowatt_hour_per_100_kilometer[];
-static inline icu4s_unit icu4s_unit_kilowatt_hour_per_100_kilometer_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.kilowattHourPer100Kilometer()") { icu4s_unit value = { icu4s_unit_kilowatt_hour_per_100_kilometer }; return value; }
+static inline icu4s_unit icu4s_unit_kilowatt_hour_per_100_kilometer_value(void) ICU4S_NAME("getter:UnitIdentifier.kilowattHourPer100Kilometer()") { icu4s_unit value = { icu4s_unit_kilowatt_hour_per_100_kilometer }; return value; }
 extern const char icu4s_unit_knot[];
-static inline icu4s_unit icu4s_unit_knot_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.knot()") { icu4s_unit value = { icu4s_unit_knot }; return value; }
+static inline icu4s_unit icu4s_unit_knot_value(void) ICU4S_NAME("getter:UnitIdentifier.knot()") { icu4s_unit value = { icu4s_unit_knot }; return value; }
 extern const char icu4s_unit_koku[];
-static inline icu4s_unit icu4s_unit_koku_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.koku()") { icu4s_unit value = { icu4s_unit_koku }; return value; }
+static inline icu4s_unit icu4s_unit_koku_value(void) ICU4S_NAME("getter:UnitIdentifier.koku()") { icu4s_unit value = { icu4s_unit_koku }; return value; }
 extern const char icu4s_unit_kosaji[];
-static inline icu4s_unit icu4s_unit_kosaji_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.kosaji()") { icu4s_unit value = { icu4s_unit_kosaji }; return value; }
+static inline icu4s_unit icu4s_unit_kosaji_value(void) ICU4S_NAME("getter:UnitIdentifier.kosaji()") { icu4s_unit value = { icu4s_unit_kosaji }; return value; }
 extern const char icu4s_unit_light_speed[];
-static inline icu4s_unit icu4s_unit_light_speed_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.lightSpeed()") { icu4s_unit value = { icu4s_unit_light_speed }; return value; }
+static inline icu4s_unit icu4s_unit_light_speed_value(void) ICU4S_NAME("getter:UnitIdentifier.lightSpeed()") { icu4s_unit value = { icu4s_unit_light_speed }; return value; }
 extern const char icu4s_unit_light_year[];
-static inline icu4s_unit icu4s_unit_light_year_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.lightYear()") { icu4s_unit value = { icu4s_unit_light_year }; return value; }
+static inline icu4s_unit icu4s_unit_light_year_value(void) ICU4S_NAME("getter:UnitIdentifier.lightYear()") { icu4s_unit value = { icu4s_unit_light_year }; return value; }
 extern const char icu4s_unit_liter[];
-static inline icu4s_unit icu4s_unit_liter_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.liter()") { icu4s_unit value = { icu4s_unit_liter }; return value; }
+static inline icu4s_unit icu4s_unit_liter_value(void) ICU4S_NAME("getter:UnitIdentifier.liter()") { icu4s_unit value = { icu4s_unit_liter }; return value; }
 extern const char icu4s_unit_liter_per_100_kilometer[];
-static inline icu4s_unit icu4s_unit_liter_per_100_kilometer_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.literPer100Kilometer()") { icu4s_unit value = { icu4s_unit_liter_per_100_kilometer }; return value; }
+static inline icu4s_unit icu4s_unit_liter_per_100_kilometer_value(void) ICU4S_NAME("getter:UnitIdentifier.literPer100Kilometer()") { icu4s_unit value = { icu4s_unit_liter_per_100_kilometer }; return value; }
 extern const char icu4s_unit_liter_per_kilometer[];
-static inline icu4s_unit icu4s_unit_liter_per_kilometer_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.literPerKilometer()") { icu4s_unit value = { icu4s_unit_liter_per_kilometer }; return value; }
+static inline icu4s_unit icu4s_unit_liter_per_kilometer_value(void) ICU4S_NAME("getter:UnitIdentifier.literPerKilometer()") { icu4s_unit value = { icu4s_unit_liter_per_kilometer }; return value; }
 extern const char icu4s_unit_lumen[];
-static inline icu4s_unit icu4s_unit_lumen_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.lumen()") { icu4s_unit value = { icu4s_unit_lumen }; return value; }
+static inline icu4s_unit icu4s_unit_lumen_value(void) ICU4S_NAME("getter:UnitIdentifier.lumen()") { icu4s_unit value = { icu4s_unit_lumen }; return value; }
 extern const char icu4s_unit_lux[];
-static inline icu4s_unit icu4s_unit_lux_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.lux()") { icu4s_unit value = { icu4s_unit_lux }; return value; }
+static inline icu4s_unit icu4s_unit_lux_value(void) ICU4S_NAME("getter:UnitIdentifier.lux()") { icu4s_unit value = { icu4s_unit_lux }; return value; }
 extern const char icu4s_unit_megabit[];
-static inline icu4s_unit icu4s_unit_megabit_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.megabit()") { icu4s_unit value = { icu4s_unit_megabit }; return value; }
+static inline icu4s_unit icu4s_unit_megabit_value(void) ICU4S_NAME("getter:UnitIdentifier.megabit()") { icu4s_unit value = { icu4s_unit_megabit }; return value; }
 extern const char icu4s_unit_megabyte[];
-static inline icu4s_unit icu4s_unit_megabyte_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.megabyte()") { icu4s_unit value = { icu4s_unit_megabyte }; return value; }
+static inline icu4s_unit icu4s_unit_megabyte_value(void) ICU4S_NAME("getter:UnitIdentifier.megabyte()") { icu4s_unit value = { icu4s_unit_megabyte }; return value; }
 extern const char icu4s_unit_megahertz[];
-static inline icu4s_unit icu4s_unit_megahertz_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.megahertz()") { icu4s_unit value = { icu4s_unit_megahertz }; return value; }
+static inline icu4s_unit icu4s_unit_megahertz_value(void) ICU4S_NAME("getter:UnitIdentifier.megahertz()") { icu4s_unit value = { icu4s_unit_megahertz }; return value; }
 extern const char icu4s_unit_megaliter[];
-static inline icu4s_unit icu4s_unit_megaliter_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.megaliter()") { icu4s_unit value = { icu4s_unit_megaliter }; return value; }
+static inline icu4s_unit icu4s_unit_megaliter_value(void) ICU4S_NAME("getter:UnitIdentifier.megaliter()") { icu4s_unit value = { icu4s_unit_megaliter }; return value; }
 extern const char icu4s_unit_megapascal[];
-static inline icu4s_unit icu4s_unit_megapascal_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.megapascal()") { icu4s_unit value = { icu4s_unit_megapascal }; return value; }
+static inline icu4s_unit icu4s_unit_megapascal_value(void) ICU4S_NAME("getter:UnitIdentifier.megapascal()") { icu4s_unit value = { icu4s_unit_megapascal }; return value; }
 extern const char icu4s_unit_megapixel[];
-static inline icu4s_unit icu4s_unit_megapixel_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.megapixel()") { icu4s_unit value = { icu4s_unit_megapixel }; return value; }
+static inline icu4s_unit icu4s_unit_megapixel_value(void) ICU4S_NAME("getter:UnitIdentifier.megapixel()") { icu4s_unit value = { icu4s_unit_megapixel }; return value; }
 extern const char icu4s_unit_megawatt[];
-static inline icu4s_unit icu4s_unit_megawatt_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.megawatt()") { icu4s_unit value = { icu4s_unit_megawatt }; return value; }
+static inline icu4s_unit icu4s_unit_megawatt_value(void) ICU4S_NAME("getter:UnitIdentifier.megawatt()") { icu4s_unit value = { icu4s_unit_megawatt }; return value; }
 extern const char icu4s_unit_meter[];
-static inline icu4s_unit icu4s_unit_meter_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.meter()") { icu4s_unit value = { icu4s_unit_meter }; return value; }
+static inline icu4s_unit icu4s_unit_meter_value(void) ICU4S_NAME("getter:UnitIdentifier.meter()") { icu4s_unit value = { icu4s_unit_meter }; return value; }
 extern const char icu4s_unit_meter_per_second[];
-static inline icu4s_unit icu4s_unit_meter_per_second_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.meterPerSecond()") { icu4s_unit value = { icu4s_unit_meter_per_second }; return value; }
+static inline icu4s_unit icu4s_unit_meter_per_second_value(void) ICU4S_NAME("getter:UnitIdentifier.meterPerSecond()") { icu4s_unit value = { icu4s_unit_meter_per_second }; return value; }
 extern const char icu4s_unit_meter_per_square_second[];
-static inline icu4s_unit icu4s_unit_meter_per_square_second_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.meterPerSquareSecond()") { icu4s_unit value = { icu4s_unit_meter_per_square_second }; return value; }
+static inline icu4s_unit icu4s_unit_meter_per_square_second_value(void) ICU4S_NAME("getter:UnitIdentifier.meterPerSquareSecond()") { icu4s_unit value = { icu4s_unit_meter_per_square_second }; return value; }
 extern const char icu4s_unit_microgram[];
-static inline icu4s_unit icu4s_unit_microgram_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.microgram()") { icu4s_unit value = { icu4s_unit_microgram }; return value; }
+static inline icu4s_unit icu4s_unit_microgram_value(void) ICU4S_NAME("getter:UnitIdentifier.microgram()") { icu4s_unit value = { icu4s_unit_microgram }; return value; }
 extern const char icu4s_unit_micrometer[];
-static inline icu4s_unit icu4s_unit_micrometer_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.micrometer()") { icu4s_unit value = { icu4s_unit_micrometer }; return value; }
+static inline icu4s_unit icu4s_unit_micrometer_value(void) ICU4S_NAME("getter:UnitIdentifier.micrometer()") { icu4s_unit value = { icu4s_unit_micrometer }; return value; }
 extern const char icu4s_unit_microsecond[];
-static inline icu4s_unit icu4s_unit_microsecond_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.microsecond()") { icu4s_unit value = { icu4s_unit_microsecond }; return value; }
+static inline icu4s_unit icu4s_unit_microsecond_value(void) ICU4S_NAME("getter:UnitIdentifier.microsecond()") { icu4s_unit value = { icu4s_unit_microsecond }; return value; }
 extern const char icu4s_unit_mile[];
-static inline icu4s_unit icu4s_unit_mile_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.mile()") { icu4s_unit value = { icu4s_unit_mile }; return value; }
+static inline icu4s_unit icu4s_unit_mile_value(void) ICU4S_NAME("getter:UnitIdentifier.mile()") { icu4s_unit value = { icu4s_unit_mile }; return value; }
 extern const char icu4s_unit_mile_per_gallon[];
-static inline icu4s_unit icu4s_unit_mile_per_gallon_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.milePerGallon()") { icu4s_unit value = { icu4s_unit_mile_per_gallon }; return value; }
+static inline icu4s_unit icu4s_unit_mile_per_gallon_value(void) ICU4S_NAME("getter:UnitIdentifier.milePerGallon()") { icu4s_unit value = { icu4s_unit_mile_per_gallon }; return value; }
 extern const char icu4s_unit_mile_per_gallon_imperial[];
-static inline icu4s_unit icu4s_unit_mile_per_gallon_imperial_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.milePerGallonImperial()") { icu4s_unit value = { icu4s_unit_mile_per_gallon_imperial }; return value; }
+static inline icu4s_unit icu4s_unit_mile_per_gallon_imperial_value(void) ICU4S_NAME("getter:UnitIdentifier.milePerGallonImperial()") { icu4s_unit value = { icu4s_unit_mile_per_gallon_imperial }; return value; }
 extern const char icu4s_unit_mile_per_hour[];
-static inline icu4s_unit icu4s_unit_mile_per_hour_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.milePerHour()") { icu4s_unit value = { icu4s_unit_mile_per_hour }; return value; }
+static inline icu4s_unit icu4s_unit_mile_per_hour_value(void) ICU4S_NAME("getter:UnitIdentifier.milePerHour()") { icu4s_unit value = { icu4s_unit_mile_per_hour }; return value; }
 extern const char icu4s_unit_mile_scandinavian[];
-static inline icu4s_unit icu4s_unit_mile_scandinavian_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.mileScandinavian()") { icu4s_unit value = { icu4s_unit_mile_scandinavian }; return value; }
+static inline icu4s_unit icu4s_unit_mile_scandinavian_value(void) ICU4S_NAME("getter:UnitIdentifier.mileScandinavian()") { icu4s_unit value = { icu4s_unit_mile_scandinavian }; return value; }
 extern const char icu4s_unit_milliampere[];
-static inline icu4s_unit icu4s_unit_milliampere_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.milliampere()") { icu4s_unit value = { icu4s_unit_milliampere }; return value; }
+static inline icu4s_unit icu4s_unit_milliampere_value(void) ICU4S_NAME("getter:UnitIdentifier.milliampere()") { icu4s_unit value = { icu4s_unit_milliampere }; return value; }
 extern const char icu4s_unit_millibar[];
-static inline icu4s_unit icu4s_unit_millibar_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.millibar()") { icu4s_unit value = { icu4s_unit_millibar }; return value; }
+static inline icu4s_unit icu4s_unit_millibar_value(void) ICU4S_NAME("getter:UnitIdentifier.millibar()") { icu4s_unit value = { icu4s_unit_millibar }; return value; }
 extern const char icu4s_unit_milligram[];
-static inline icu4s_unit icu4s_unit_milligram_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.milligram()") { icu4s_unit value = { icu4s_unit_milligram }; return value; }
+static inline icu4s_unit icu4s_unit_milligram_value(void) ICU4S_NAME("getter:UnitIdentifier.milligram()") { icu4s_unit value = { icu4s_unit_milligram }; return value; }
 extern const char icu4s_unit_milligram_ofglucose_per_deciliter[];
-static inline icu4s_unit icu4s_unit_milligram_ofglucose_per_deciliter_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.milligramOfglucosePerDeciliter()") { icu4s_unit value = { icu4s_unit_milligram_ofglucose_per_deciliter }; return value; }
+static inline icu4s_unit icu4s_unit_milligram_ofglucose_per_deciliter_value(void) ICU4S_NAME("getter:UnitIdentifier.milligramOfglucosePerDeciliter()") { icu4s_unit value = { icu4s_unit_milligram_ofglucose_per_deciliter }; return value; }
 extern const char icu4s_unit_milliinch[];
-static inline icu4s_unit icu4s_unit_milliinch_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.milliinch()") { icu4s_unit value = { icu4s_unit_milliinch }; return value; }
+static inline icu4s_unit icu4s_unit_milliinch_value(void) ICU4S_NAME("getter:UnitIdentifier.milliinch()") { icu4s_unit value = { icu4s_unit_milliinch }; return value; }
 extern const char icu4s_unit_milliliter[];
-static inline icu4s_unit icu4s_unit_milliliter_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.milliliter()") { icu4s_unit value = { icu4s_unit_milliliter }; return value; }
+static inline icu4s_unit icu4s_unit_milliliter_value(void) ICU4S_NAME("getter:UnitIdentifier.milliliter()") { icu4s_unit value = { icu4s_unit_milliliter }; return value; }
 extern const char icu4s_unit_millimeter[];
-static inline icu4s_unit icu4s_unit_millimeter_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.millimeter()") { icu4s_unit value = { icu4s_unit_millimeter }; return value; }
+static inline icu4s_unit icu4s_unit_millimeter_value(void) ICU4S_NAME("getter:UnitIdentifier.millimeter()") { icu4s_unit value = { icu4s_unit_millimeter }; return value; }
 extern const char icu4s_unit_millimeter_ofhg[];
-static inline icu4s_unit icu4s_unit_millimeter_ofhg_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.millimeterOfhg()") { icu4s_unit value = { icu4s_unit_millimeter_ofhg }; return value; }
+static inline icu4s_unit icu4s_unit_millimeter_ofhg_value(void) ICU4S_NAME("getter:UnitIdentifier.millimeterOfhg()") { icu4s_unit value = { icu4s_unit_millimeter_ofhg }; return value; }
 extern const char icu4s_unit_millimole_per_liter[];
-static inline icu4s_unit icu4s_unit_millimole_per_liter_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.millimolePerLiter()") { icu4s_unit value = { icu4s_unit_millimole_per_liter }; return value; }
+static inline icu4s_unit icu4s_unit_millimole_per_liter_value(void) ICU4S_NAME("getter:UnitIdentifier.millimolePerLiter()") { icu4s_unit value = { icu4s_unit_millimole_per_liter }; return value; }
 extern const char icu4s_unit_millisecond[];
-static inline icu4s_unit icu4s_unit_millisecond_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.millisecond()") { icu4s_unit value = { icu4s_unit_millisecond }; return value; }
+static inline icu4s_unit icu4s_unit_millisecond_value(void) ICU4S_NAME("getter:UnitIdentifier.millisecond()") { icu4s_unit value = { icu4s_unit_millisecond }; return value; }
 extern const char icu4s_unit_milliwatt[];
-static inline icu4s_unit icu4s_unit_milliwatt_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.milliwatt()") { icu4s_unit value = { icu4s_unit_milliwatt }; return value; }
+static inline icu4s_unit icu4s_unit_milliwatt_value(void) ICU4S_NAME("getter:UnitIdentifier.milliwatt()") { icu4s_unit value = { icu4s_unit_milliwatt }; return value; }
 extern const char icu4s_unit_minute[];
-static inline icu4s_unit icu4s_unit_minute_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.minute()") { icu4s_unit value = { icu4s_unit_minute }; return value; }
+static inline icu4s_unit icu4s_unit_minute_value(void) ICU4S_NAME("getter:UnitIdentifier.minute()") { icu4s_unit value = { icu4s_unit_minute }; return value; }
 extern const char icu4s_unit_mole[];
-static inline icu4s_unit icu4s_unit_mole_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.mole()") { icu4s_unit value = { icu4s_unit_mole }; return value; }
+static inline icu4s_unit icu4s_unit_mole_value(void) ICU4S_NAME("getter:UnitIdentifier.mole()") { icu4s_unit value = { icu4s_unit_mole }; return value; }
 extern const char icu4s_unit_month[];
-static inline icu4s_unit icu4s_unit_month_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.month()") { icu4s_unit value = { icu4s_unit_month }; return value; }
+static inline icu4s_unit icu4s_unit_month_value(void) ICU4S_NAME("getter:UnitIdentifier.month()") { icu4s_unit value = { icu4s_unit_month }; return value; }
 extern const char icu4s_unit_month_person[];
-static inline icu4s_unit icu4s_unit_month_person_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.monthPerson()") { icu4s_unit value = { icu4s_unit_month_person }; return value; }
+static inline icu4s_unit icu4s_unit_month_person_value(void) ICU4S_NAME("getter:UnitIdentifier.monthPerson()") { icu4s_unit value = { icu4s_unit_month_person }; return value; }
 extern const char icu4s_unit_nanometer[];
-static inline icu4s_unit icu4s_unit_nanometer_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.nanometer()") { icu4s_unit value = { icu4s_unit_nanometer }; return value; }
+static inline icu4s_unit icu4s_unit_nanometer_value(void) ICU4S_NAME("getter:UnitIdentifier.nanometer()") { icu4s_unit value = { icu4s_unit_nanometer }; return value; }
 extern const char icu4s_unit_nanosecond[];
-static inline icu4s_unit icu4s_unit_nanosecond_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.nanosecond()") { icu4s_unit value = { icu4s_unit_nanosecond }; return value; }
+static inline icu4s_unit icu4s_unit_nanosecond_value(void) ICU4S_NAME("getter:UnitIdentifier.nanosecond()") { icu4s_unit value = { icu4s_unit_nanosecond }; return value; }
 extern const char icu4s_unit_nautical_mile[];
-static inline icu4s_unit icu4s_unit_nautical_mile_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.nauticalMile()") { icu4s_unit value = { icu4s_unit_nautical_mile }; return value; }
+static inline icu4s_unit icu4s_unit_nautical_mile_value(void) ICU4S_NAME("getter:UnitIdentifier.nauticalMile()") { icu4s_unit value = { icu4s_unit_nautical_mile }; return value; }
 extern const char icu4s_unit_newton[];
-static inline icu4s_unit icu4s_unit_newton_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.newton()") { icu4s_unit value = { icu4s_unit_newton }; return value; }
+static inline icu4s_unit icu4s_unit_newton_value(void) ICU4S_NAME("getter:UnitIdentifier.newton()") { icu4s_unit value = { icu4s_unit_newton }; return value; }
 extern const char icu4s_unit_newton_meter[];
-static inline icu4s_unit icu4s_unit_newton_meter_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.newtonMeter()") { icu4s_unit value = { icu4s_unit_newton_meter }; return value; }
+static inline icu4s_unit icu4s_unit_newton_meter_value(void) ICU4S_NAME("getter:UnitIdentifier.newtonMeter()") { icu4s_unit value = { icu4s_unit_newton_meter }; return value; }
 extern const char icu4s_unit_night[];
-static inline icu4s_unit icu4s_unit_night_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.night()") { icu4s_unit value = { icu4s_unit_night }; return value; }
+static inline icu4s_unit icu4s_unit_night_value(void) ICU4S_NAME("getter:UnitIdentifier.night()") { icu4s_unit value = { icu4s_unit_night }; return value; }
 extern const char icu4s_unit_ofglucose[];
-static inline icu4s_unit icu4s_unit_ofglucose_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.ofglucose()") { icu4s_unit value = { icu4s_unit_ofglucose }; return value; }
+static inline icu4s_unit icu4s_unit_ofglucose_value(void) ICU4S_NAME("getter:UnitIdentifier.ofglucose()") { icu4s_unit value = { icu4s_unit_ofglucose }; return value; }
 extern const char icu4s_unit_ofhg[];
-static inline icu4s_unit icu4s_unit_ofhg_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.ofhg()") { icu4s_unit value = { icu4s_unit_ofhg }; return value; }
+static inline icu4s_unit icu4s_unit_ofhg_value(void) ICU4S_NAME("getter:UnitIdentifier.ofhg()") { icu4s_unit value = { icu4s_unit_ofhg }; return value; }
 extern const char icu4s_unit_ohm[];
-static inline icu4s_unit icu4s_unit_ohm_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.ohm()") { icu4s_unit value = { icu4s_unit_ohm }; return value; }
+static inline icu4s_unit icu4s_unit_ohm_value(void) ICU4S_NAME("getter:UnitIdentifier.ohm()") { icu4s_unit value = { icu4s_unit_ohm }; return value; }
 extern const char icu4s_unit_osaji[];
-static inline icu4s_unit icu4s_unit_osaji_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.osaji()") { icu4s_unit value = { icu4s_unit_osaji }; return value; }
+static inline icu4s_unit icu4s_unit_osaji_value(void) ICU4S_NAME("getter:UnitIdentifier.osaji()") { icu4s_unit value = { icu4s_unit_osaji }; return value; }
 extern const char icu4s_unit_ounce[];
-static inline icu4s_unit icu4s_unit_ounce_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.ounce()") { icu4s_unit value = { icu4s_unit_ounce }; return value; }
+static inline icu4s_unit icu4s_unit_ounce_value(void) ICU4S_NAME("getter:UnitIdentifier.ounce()") { icu4s_unit value = { icu4s_unit_ounce }; return value; }
 extern const char icu4s_unit_ounce_troy[];
-static inline icu4s_unit icu4s_unit_ounce_troy_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.ounceTroy()") { icu4s_unit value = { icu4s_unit_ounce_troy }; return value; }
+static inline icu4s_unit icu4s_unit_ounce_troy_value(void) ICU4S_NAME("getter:UnitIdentifier.ounceTroy()") { icu4s_unit value = { icu4s_unit_ounce_troy }; return value; }
 extern const char icu4s_unit_parsec[];
-static inline icu4s_unit icu4s_unit_parsec_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.parsec()") { icu4s_unit value = { icu4s_unit_parsec }; return value; }
+static inline icu4s_unit icu4s_unit_parsec_value(void) ICU4S_NAME("getter:UnitIdentifier.parsec()") { icu4s_unit value = { icu4s_unit_parsec }; return value; }
 extern const char icu4s_unit_part[];
-static inline icu4s_unit icu4s_unit_part_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.part()") { icu4s_unit value = { icu4s_unit_part }; return value; }
+static inline icu4s_unit icu4s_unit_part_value(void) ICU4S_NAME("getter:UnitIdentifier.part()") { icu4s_unit value = { icu4s_unit_part }; return value; }
 extern const char icu4s_unit_part_per_1e6[];
-static inline icu4s_unit icu4s_unit_part_per_1e6_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.partPer1e6()") { icu4s_unit value = { icu4s_unit_part_per_1e6 }; return value; }
+static inline icu4s_unit icu4s_unit_part_per_1e6_value(void) ICU4S_NAME("getter:UnitIdentifier.partPer1e6()") { icu4s_unit value = { icu4s_unit_part_per_1e6 }; return value; }
 extern const char icu4s_unit_part_per_1e9[];
-static inline icu4s_unit icu4s_unit_part_per_1e9_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.partPer1e9()") { icu4s_unit value = { icu4s_unit_part_per_1e9 }; return value; }
+static inline icu4s_unit icu4s_unit_part_per_1e9_value(void) ICU4S_NAME("getter:UnitIdentifier.partPer1e9()") { icu4s_unit value = { icu4s_unit_part_per_1e9 }; return value; }
 extern const char icu4s_unit_pascal[];
-static inline icu4s_unit icu4s_unit_pascal_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.pascal()") { icu4s_unit value = { icu4s_unit_pascal }; return value; }
+static inline icu4s_unit icu4s_unit_pascal_value(void) ICU4S_NAME("getter:UnitIdentifier.pascal()") { icu4s_unit value = { icu4s_unit_pascal }; return value; }
 extern const char icu4s_unit_percent[];
-static inline icu4s_unit icu4s_unit_percent_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.percent()") { icu4s_unit value = { icu4s_unit_percent }; return value; }
+static inline icu4s_unit icu4s_unit_percent_value(void) ICU4S_NAME("getter:UnitIdentifier.percent()") { icu4s_unit value = { icu4s_unit_percent }; return value; }
 extern const char icu4s_unit_permille[];
-static inline icu4s_unit icu4s_unit_permille_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.permille()") { icu4s_unit value = { icu4s_unit_permille }; return value; }
+static inline icu4s_unit icu4s_unit_permille_value(void) ICU4S_NAME("getter:UnitIdentifier.permille()") { icu4s_unit value = { icu4s_unit_permille }; return value; }
 extern const char icu4s_unit_permyriad[];
-static inline icu4s_unit icu4s_unit_permyriad_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.permyriad()") { icu4s_unit value = { icu4s_unit_permyriad }; return value; }
+static inline icu4s_unit icu4s_unit_permyriad_value(void) ICU4S_NAME("getter:UnitIdentifier.permyriad()") { icu4s_unit value = { icu4s_unit_permyriad }; return value; }
 extern const char icu4s_unit_petabyte[];
-static inline icu4s_unit icu4s_unit_petabyte_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.petabyte()") { icu4s_unit value = { icu4s_unit_petabyte }; return value; }
+static inline icu4s_unit icu4s_unit_petabyte_value(void) ICU4S_NAME("getter:UnitIdentifier.petabyte()") { icu4s_unit value = { icu4s_unit_petabyte }; return value; }
 extern const char icu4s_unit_picometer[];
-static inline icu4s_unit icu4s_unit_picometer_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.picometer()") { icu4s_unit value = { icu4s_unit_picometer }; return value; }
+static inline icu4s_unit icu4s_unit_picometer_value(void) ICU4S_NAME("getter:UnitIdentifier.picometer()") { icu4s_unit value = { icu4s_unit_picometer }; return value; }
 extern const char icu4s_unit_pinch[];
-static inline icu4s_unit icu4s_unit_pinch_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.pinch()") { icu4s_unit value = { icu4s_unit_pinch }; return value; }
+static inline icu4s_unit icu4s_unit_pinch_value(void) ICU4S_NAME("getter:UnitIdentifier.pinch()") { icu4s_unit value = { icu4s_unit_pinch }; return value; }
 extern const char icu4s_unit_pint[];
-static inline icu4s_unit icu4s_unit_pint_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.pint()") { icu4s_unit value = { icu4s_unit_pint }; return value; }
+static inline icu4s_unit icu4s_unit_pint_value(void) ICU4S_NAME("getter:UnitIdentifier.pint()") { icu4s_unit value = { icu4s_unit_pint }; return value; }
 extern const char icu4s_unit_pint_imperial[];
-static inline icu4s_unit icu4s_unit_pint_imperial_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.pintImperial()") { icu4s_unit value = { icu4s_unit_pint_imperial }; return value; }
+static inline icu4s_unit icu4s_unit_pint_imperial_value(void) ICU4S_NAME("getter:UnitIdentifier.pintImperial()") { icu4s_unit value = { icu4s_unit_pint_imperial }; return value; }
 extern const char icu4s_unit_pint_metric[];
-static inline icu4s_unit icu4s_unit_pint_metric_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.pintMetric()") { icu4s_unit value = { icu4s_unit_pint_metric }; return value; }
+static inline icu4s_unit icu4s_unit_pint_metric_value(void) ICU4S_NAME("getter:UnitIdentifier.pintMetric()") { icu4s_unit value = { icu4s_unit_pint_metric }; return value; }
 extern const char icu4s_unit_pixel[];
-static inline icu4s_unit icu4s_unit_pixel_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.pixel()") { icu4s_unit value = { icu4s_unit_pixel }; return value; }
+static inline icu4s_unit icu4s_unit_pixel_value(void) ICU4S_NAME("getter:UnitIdentifier.pixel()") { icu4s_unit value = { icu4s_unit_pixel }; return value; }
 extern const char icu4s_unit_pixel_per_centimeter[];
-static inline icu4s_unit icu4s_unit_pixel_per_centimeter_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.pixelPerCentimeter()") { icu4s_unit value = { icu4s_unit_pixel_per_centimeter }; return value; }
+static inline icu4s_unit icu4s_unit_pixel_per_centimeter_value(void) ICU4S_NAME("getter:UnitIdentifier.pixelPerCentimeter()") { icu4s_unit value = { icu4s_unit_pixel_per_centimeter }; return value; }
 extern const char icu4s_unit_pixel_per_inch[];
-static inline icu4s_unit icu4s_unit_pixel_per_inch_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.pixelPerInch()") { icu4s_unit value = { icu4s_unit_pixel_per_inch }; return value; }
+static inline icu4s_unit icu4s_unit_pixel_per_inch_value(void) ICU4S_NAME("getter:UnitIdentifier.pixelPerInch()") { icu4s_unit value = { icu4s_unit_pixel_per_inch }; return value; }
 extern const char icu4s_unit_point[];
-static inline icu4s_unit icu4s_unit_point_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.point()") { icu4s_unit value = { icu4s_unit_point }; return value; }
+static inline icu4s_unit icu4s_unit_point_value(void) ICU4S_NAME("getter:UnitIdentifier.point()") { icu4s_unit value = { icu4s_unit_point }; return value; }
 extern const char icu4s_unit_pound[];
-static inline icu4s_unit icu4s_unit_pound_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.pound()") { icu4s_unit value = { icu4s_unit_pound }; return value; }
+static inline icu4s_unit icu4s_unit_pound_value(void) ICU4S_NAME("getter:UnitIdentifier.pound()") { icu4s_unit value = { icu4s_unit_pound }; return value; }
 extern const char icu4s_unit_pound_force[];
-static inline icu4s_unit icu4s_unit_pound_force_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.poundForce()") { icu4s_unit value = { icu4s_unit_pound_force }; return value; }
+static inline icu4s_unit icu4s_unit_pound_force_value(void) ICU4S_NAME("getter:UnitIdentifier.poundForce()") { icu4s_unit value = { icu4s_unit_pound_force }; return value; }
 extern const char icu4s_unit_pound_force_foot[];
-static inline icu4s_unit icu4s_unit_pound_force_foot_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.poundForceFoot()") { icu4s_unit value = { icu4s_unit_pound_force_foot }; return value; }
+static inline icu4s_unit icu4s_unit_pound_force_foot_value(void) ICU4S_NAME("getter:UnitIdentifier.poundForceFoot()") { icu4s_unit value = { icu4s_unit_pound_force_foot }; return value; }
 extern const char icu4s_unit_pound_force_per_square_inch[];
-static inline icu4s_unit icu4s_unit_pound_force_per_square_inch_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.poundForcePerSquareInch()") { icu4s_unit value = { icu4s_unit_pound_force_per_square_inch }; return value; }
+static inline icu4s_unit icu4s_unit_pound_force_per_square_inch_value(void) ICU4S_NAME("getter:UnitIdentifier.poundForcePerSquareInch()") { icu4s_unit value = { icu4s_unit_pound_force_per_square_inch }; return value; }
 extern const char icu4s_unit_poundal[];
-static inline icu4s_unit icu4s_unit_poundal_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.poundal()") { icu4s_unit value = { icu4s_unit_poundal }; return value; }
+static inline icu4s_unit icu4s_unit_poundal_value(void) ICU4S_NAME("getter:UnitIdentifier.poundal()") { icu4s_unit value = { icu4s_unit_poundal }; return value; }
 extern const char icu4s_unit_quart[];
-static inline icu4s_unit icu4s_unit_quart_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.quart()") { icu4s_unit value = { icu4s_unit_quart }; return value; }
+static inline icu4s_unit icu4s_unit_quart_value(void) ICU4S_NAME("getter:UnitIdentifier.quart()") { icu4s_unit value = { icu4s_unit_quart }; return value; }
 extern const char icu4s_unit_quart_imperial[];
-static inline icu4s_unit icu4s_unit_quart_imperial_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.quartImperial()") { icu4s_unit value = { icu4s_unit_quart_imperial }; return value; }
+static inline icu4s_unit icu4s_unit_quart_imperial_value(void) ICU4S_NAME("getter:UnitIdentifier.quartImperial()") { icu4s_unit value = { icu4s_unit_quart_imperial }; return value; }
 extern const char icu4s_unit_quarter[];
-static inline icu4s_unit icu4s_unit_quarter_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.quarter()") { icu4s_unit value = { icu4s_unit_quarter }; return value; }
+static inline icu4s_unit icu4s_unit_quarter_value(void) ICU4S_NAME("getter:UnitIdentifier.quarter()") { icu4s_unit value = { icu4s_unit_quarter }; return value; }
 extern const char icu4s_unit_radian[];
-static inline icu4s_unit icu4s_unit_radian_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.radian()") { icu4s_unit value = { icu4s_unit_radian }; return value; }
+static inline icu4s_unit icu4s_unit_radian_value(void) ICU4S_NAME("getter:UnitIdentifier.radian()") { icu4s_unit value = { icu4s_unit_radian }; return value; }
 extern const char icu4s_unit_rankine[];
-static inline icu4s_unit icu4s_unit_rankine_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.rankine()") { icu4s_unit value = { icu4s_unit_rankine }; return value; }
+static inline icu4s_unit icu4s_unit_rankine_value(void) ICU4S_NAME("getter:UnitIdentifier.rankine()") { icu4s_unit value = { icu4s_unit_rankine }; return value; }
 extern const char icu4s_unit_revolution[];
-static inline icu4s_unit icu4s_unit_revolution_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.revolution()") { icu4s_unit value = { icu4s_unit_revolution }; return value; }
+static inline icu4s_unit icu4s_unit_revolution_value(void) ICU4S_NAME("getter:UnitIdentifier.revolution()") { icu4s_unit value = { icu4s_unit_revolution }; return value; }
 extern const char icu4s_unit_ri_jp[];
-static inline icu4s_unit icu4s_unit_ri_jp_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.riJp()") { icu4s_unit value = { icu4s_unit_ri_jp }; return value; }
+static inline icu4s_unit icu4s_unit_ri_jp_value(void) ICU4S_NAME("getter:UnitIdentifier.riJp()") { icu4s_unit value = { icu4s_unit_ri_jp }; return value; }
 extern const char icu4s_unit_rin[];
-static inline icu4s_unit icu4s_unit_rin_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.rin()") { icu4s_unit value = { icu4s_unit_rin }; return value; }
+static inline icu4s_unit icu4s_unit_rin_value(void) ICU4S_NAME("getter:UnitIdentifier.rin()") { icu4s_unit value = { icu4s_unit_rin }; return value; }
 extern const char icu4s_unit_rod[];
-static inline icu4s_unit icu4s_unit_rod_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.rod()") { icu4s_unit value = { icu4s_unit_rod }; return value; }
+static inline icu4s_unit icu4s_unit_rod_value(void) ICU4S_NAME("getter:UnitIdentifier.rod()") { icu4s_unit value = { icu4s_unit_rod }; return value; }
 extern const char icu4s_unit_sai[];
-static inline icu4s_unit icu4s_unit_sai_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.sai()") { icu4s_unit value = { icu4s_unit_sai }; return value; }
+static inline icu4s_unit icu4s_unit_sai_value(void) ICU4S_NAME("getter:UnitIdentifier.sai()") { icu4s_unit value = { icu4s_unit_sai }; return value; }
 extern const char icu4s_unit_se_jp[];
-static inline icu4s_unit icu4s_unit_se_jp_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.seJp()") { icu4s_unit value = { icu4s_unit_se_jp }; return value; }
+static inline icu4s_unit icu4s_unit_se_jp_value(void) ICU4S_NAME("getter:UnitIdentifier.seJp()") { icu4s_unit value = { icu4s_unit_se_jp }; return value; }
 extern const char icu4s_unit_second[];
-static inline icu4s_unit icu4s_unit_second_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.second()") { icu4s_unit value = { icu4s_unit_second }; return value; }
+static inline icu4s_unit icu4s_unit_second_value(void) ICU4S_NAME("getter:UnitIdentifier.second()") { icu4s_unit value = { icu4s_unit_second }; return value; }
 extern const char icu4s_unit_shaku[];
-static inline icu4s_unit icu4s_unit_shaku_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.shaku()") { icu4s_unit value = { icu4s_unit_shaku }; return value; }
+static inline icu4s_unit icu4s_unit_shaku_value(void) ICU4S_NAME("getter:UnitIdentifier.shaku()") { icu4s_unit value = { icu4s_unit_shaku }; return value; }
 extern const char icu4s_unit_shaku_cloth[];
-static inline icu4s_unit icu4s_unit_shaku_cloth_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.shakuCloth()") { icu4s_unit value = { icu4s_unit_shaku_cloth }; return value; }
+static inline icu4s_unit icu4s_unit_shaku_cloth_value(void) ICU4S_NAME("getter:UnitIdentifier.shakuCloth()") { icu4s_unit value = { icu4s_unit_shaku_cloth }; return value; }
 extern const char icu4s_unit_shaku_length[];
-static inline icu4s_unit icu4s_unit_shaku_length_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.shakuLength()") { icu4s_unit value = { icu4s_unit_shaku_length }; return value; }
+static inline icu4s_unit icu4s_unit_shaku_length_value(void) ICU4S_NAME("getter:UnitIdentifier.shakuLength()") { icu4s_unit value = { icu4s_unit_shaku_length }; return value; }
 extern const char icu4s_unit_siemens[];
-static inline icu4s_unit icu4s_unit_siemens_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.siemens()") { icu4s_unit value = { icu4s_unit_siemens }; return value; }
+static inline icu4s_unit icu4s_unit_siemens_value(void) ICU4S_NAME("getter:UnitIdentifier.siemens()") { icu4s_unit value = { icu4s_unit_siemens }; return value; }
 extern const char icu4s_unit_sievert[];
-static inline icu4s_unit icu4s_unit_sievert_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.sievert()") { icu4s_unit value = { icu4s_unit_sievert }; return value; }
+static inline icu4s_unit icu4s_unit_sievert_value(void) ICU4S_NAME("getter:UnitIdentifier.sievert()") { icu4s_unit value = { icu4s_unit_sievert }; return value; }
 extern const char icu4s_unit_slug[];
-static inline icu4s_unit icu4s_unit_slug_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.slug()") { icu4s_unit value = { icu4s_unit_slug }; return value; }
+static inline icu4s_unit icu4s_unit_slug_value(void) ICU4S_NAME("getter:UnitIdentifier.slug()") { icu4s_unit value = { icu4s_unit_slug }; return value; }
 extern const char icu4s_unit_solar_luminosity[];
-static inline icu4s_unit icu4s_unit_solar_luminosity_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.solarLuminosity()") { icu4s_unit value = { icu4s_unit_solar_luminosity }; return value; }
+static inline icu4s_unit icu4s_unit_solar_luminosity_value(void) ICU4S_NAME("getter:UnitIdentifier.solarLuminosity()") { icu4s_unit value = { icu4s_unit_solar_luminosity }; return value; }
 extern const char icu4s_unit_solar_mass[];
-static inline icu4s_unit icu4s_unit_solar_mass_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.solarMass()") { icu4s_unit value = { icu4s_unit_solar_mass }; return value; }
+static inline icu4s_unit icu4s_unit_solar_mass_value(void) ICU4S_NAME("getter:UnitIdentifier.solarMass()") { icu4s_unit value = { icu4s_unit_solar_mass }; return value; }
 extern const char icu4s_unit_solar_radius[];
-static inline icu4s_unit icu4s_unit_solar_radius_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.solarRadius()") { icu4s_unit value = { icu4s_unit_solar_radius }; return value; }
+static inline icu4s_unit icu4s_unit_solar_radius_value(void) ICU4S_NAME("getter:UnitIdentifier.solarRadius()") { icu4s_unit value = { icu4s_unit_solar_radius }; return value; }
 extern const char icu4s_unit_square_centimeter[];
-static inline icu4s_unit icu4s_unit_square_centimeter_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.squareCentimeter()") { icu4s_unit value = { icu4s_unit_square_centimeter }; return value; }
+static inline icu4s_unit icu4s_unit_square_centimeter_value(void) ICU4S_NAME("getter:UnitIdentifier.squareCentimeter()") { icu4s_unit value = { icu4s_unit_square_centimeter }; return value; }
 extern const char icu4s_unit_square_foot[];
-static inline icu4s_unit icu4s_unit_square_foot_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.squareFoot()") { icu4s_unit value = { icu4s_unit_square_foot }; return value; }
+static inline icu4s_unit icu4s_unit_square_foot_value(void) ICU4S_NAME("getter:UnitIdentifier.squareFoot()") { icu4s_unit value = { icu4s_unit_square_foot }; return value; }
 extern const char icu4s_unit_square_inch[];
-static inline icu4s_unit icu4s_unit_square_inch_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.squareInch()") { icu4s_unit value = { icu4s_unit_square_inch }; return value; }
+static inline icu4s_unit icu4s_unit_square_inch_value(void) ICU4S_NAME("getter:UnitIdentifier.squareInch()") { icu4s_unit value = { icu4s_unit_square_inch }; return value; }
 extern const char icu4s_unit_square_kilometer[];
-static inline icu4s_unit icu4s_unit_square_kilometer_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.squareKilometer()") { icu4s_unit value = { icu4s_unit_square_kilometer }; return value; }
+static inline icu4s_unit icu4s_unit_square_kilometer_value(void) ICU4S_NAME("getter:UnitIdentifier.squareKilometer()") { icu4s_unit value = { icu4s_unit_square_kilometer }; return value; }
 extern const char icu4s_unit_square_meter[];
-static inline icu4s_unit icu4s_unit_square_meter_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.squareMeter()") { icu4s_unit value = { icu4s_unit_square_meter }; return value; }
+static inline icu4s_unit icu4s_unit_square_meter_value(void) ICU4S_NAME("getter:UnitIdentifier.squareMeter()") { icu4s_unit value = { icu4s_unit_square_meter }; return value; }
 extern const char icu4s_unit_square_mile[];
-static inline icu4s_unit icu4s_unit_square_mile_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.squareMile()") { icu4s_unit value = { icu4s_unit_square_mile }; return value; }
+static inline icu4s_unit icu4s_unit_square_mile_value(void) ICU4S_NAME("getter:UnitIdentifier.squareMile()") { icu4s_unit value = { icu4s_unit_square_mile }; return value; }
 extern const char icu4s_unit_square_yard[];
-static inline icu4s_unit icu4s_unit_square_yard_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.squareYard()") { icu4s_unit value = { icu4s_unit_square_yard }; return value; }
+static inline icu4s_unit icu4s_unit_square_yard_value(void) ICU4S_NAME("getter:UnitIdentifier.squareYard()") { icu4s_unit value = { icu4s_unit_square_yard }; return value; }
 extern const char icu4s_unit_steradian[];
-static inline icu4s_unit icu4s_unit_steradian_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.steradian()") { icu4s_unit value = { icu4s_unit_steradian }; return value; }
+static inline icu4s_unit icu4s_unit_steradian_value(void) ICU4S_NAME("getter:UnitIdentifier.steradian()") { icu4s_unit value = { icu4s_unit_steradian }; return value; }
 extern const char icu4s_unit_stone[];
-static inline icu4s_unit icu4s_unit_stone_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.stone()") { icu4s_unit value = { icu4s_unit_stone }; return value; }
+static inline icu4s_unit icu4s_unit_stone_value(void) ICU4S_NAME("getter:UnitIdentifier.stone()") { icu4s_unit value = { icu4s_unit_stone }; return value; }
 extern const char icu4s_unit_sun[];
-static inline icu4s_unit icu4s_unit_sun_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.sun()") { icu4s_unit value = { icu4s_unit_sun }; return value; }
+static inline icu4s_unit icu4s_unit_sun_value(void) ICU4S_NAME("getter:UnitIdentifier.sun()") { icu4s_unit value = { icu4s_unit_sun }; return value; }
 extern const char icu4s_unit_tablespoon[];
-static inline icu4s_unit icu4s_unit_tablespoon_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.tablespoon()") { icu4s_unit value = { icu4s_unit_tablespoon }; return value; }
+static inline icu4s_unit icu4s_unit_tablespoon_value(void) ICU4S_NAME("getter:UnitIdentifier.tablespoon()") { icu4s_unit value = { icu4s_unit_tablespoon }; return value; }
 extern const char icu4s_unit_teaspoon[];
-static inline icu4s_unit icu4s_unit_teaspoon_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.teaspoon()") { icu4s_unit value = { icu4s_unit_teaspoon }; return value; }
+static inline icu4s_unit icu4s_unit_teaspoon_value(void) ICU4S_NAME("getter:UnitIdentifier.teaspoon()") { icu4s_unit value = { icu4s_unit_teaspoon }; return value; }
 extern const char icu4s_unit_terabit[];
-static inline icu4s_unit icu4s_unit_terabit_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.terabit()") { icu4s_unit value = { icu4s_unit_terabit }; return value; }
+static inline icu4s_unit icu4s_unit_terabit_value(void) ICU4S_NAME("getter:UnitIdentifier.terabit()") { icu4s_unit value = { icu4s_unit_terabit }; return value; }
 extern const char icu4s_unit_terabyte[];
-static inline icu4s_unit icu4s_unit_terabyte_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.terabyte()") { icu4s_unit value = { icu4s_unit_terabyte }; return value; }
+static inline icu4s_unit icu4s_unit_terabyte_value(void) ICU4S_NAME("getter:UnitIdentifier.terabyte()") { icu4s_unit value = { icu4s_unit_terabyte }; return value; }
 extern const char icu4s_unit_tesla[];
-static inline icu4s_unit icu4s_unit_tesla_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.tesla()") { icu4s_unit value = { icu4s_unit_tesla }; return value; }
+static inline icu4s_unit icu4s_unit_tesla_value(void) ICU4S_NAME("getter:UnitIdentifier.tesla()") { icu4s_unit value = { icu4s_unit_tesla }; return value; }
 extern const char icu4s_unit_therm_us[];
-static inline icu4s_unit icu4s_unit_therm_us_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.thermUs()") { icu4s_unit value = { icu4s_unit_therm_us }; return value; }
+static inline icu4s_unit icu4s_unit_therm_us_value(void) ICU4S_NAME("getter:UnitIdentifier.thermUs()") { icu4s_unit value = { icu4s_unit_therm_us }; return value; }
 extern const char icu4s_unit_to_jp[];
-static inline icu4s_unit icu4s_unit_to_jp_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.toJp()") { icu4s_unit value = { icu4s_unit_to_jp }; return value; }
+static inline icu4s_unit icu4s_unit_to_jp_value(void) ICU4S_NAME("getter:UnitIdentifier.toJp()") { icu4s_unit value = { icu4s_unit_to_jp }; return value; }
 extern const char icu4s_unit_ton[];
-static inline icu4s_unit icu4s_unit_ton_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.ton()") { icu4s_unit value = { icu4s_unit_ton }; return value; }
+static inline icu4s_unit icu4s_unit_ton_value(void) ICU4S_NAME("getter:UnitIdentifier.ton()") { icu4s_unit value = { icu4s_unit_ton }; return value; }
 extern const char icu4s_unit_tonne[];
-static inline icu4s_unit icu4s_unit_tonne_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.tonne()") { icu4s_unit value = { icu4s_unit_tonne }; return value; }
+static inline icu4s_unit icu4s_unit_tonne_value(void) ICU4S_NAME("getter:UnitIdentifier.tonne()") { icu4s_unit value = { icu4s_unit_tonne }; return value; }
 extern const char icu4s_unit_volt[];
-static inline icu4s_unit icu4s_unit_volt_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.volt()") { icu4s_unit value = { icu4s_unit_volt }; return value; }
+static inline icu4s_unit icu4s_unit_volt_value(void) ICU4S_NAME("getter:UnitIdentifier.volt()") { icu4s_unit value = { icu4s_unit_volt }; return value; }
 extern const char icu4s_unit_watt[];
-static inline icu4s_unit icu4s_unit_watt_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.watt()") { icu4s_unit value = { icu4s_unit_watt }; return value; }
+static inline icu4s_unit icu4s_unit_watt_value(void) ICU4S_NAME("getter:UnitIdentifier.watt()") { icu4s_unit value = { icu4s_unit_watt }; return value; }
 extern const char icu4s_unit_weber[];
-static inline icu4s_unit icu4s_unit_weber_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.weber()") { icu4s_unit value = { icu4s_unit_weber }; return value; }
+static inline icu4s_unit icu4s_unit_weber_value(void) ICU4S_NAME("getter:UnitIdentifier.weber()") { icu4s_unit value = { icu4s_unit_weber }; return value; }
 extern const char icu4s_unit_week[];
-static inline icu4s_unit icu4s_unit_week_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.week()") { icu4s_unit value = { icu4s_unit_week }; return value; }
+static inline icu4s_unit icu4s_unit_week_value(void) ICU4S_NAME("getter:UnitIdentifier.week()") { icu4s_unit value = { icu4s_unit_week }; return value; }
 extern const char icu4s_unit_week_person[];
-static inline icu4s_unit icu4s_unit_week_person_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.weekPerson()") { icu4s_unit value = { icu4s_unit_week_person }; return value; }
+static inline icu4s_unit icu4s_unit_week_person_value(void) ICU4S_NAME("getter:UnitIdentifier.weekPerson()") { icu4s_unit value = { icu4s_unit_week_person }; return value; }
 extern const char icu4s_unit_yard[];
-static inline icu4s_unit icu4s_unit_yard_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.yard()") { icu4s_unit value = { icu4s_unit_yard }; return value; }
+static inline icu4s_unit icu4s_unit_yard_value(void) ICU4S_NAME("getter:UnitIdentifier.yard()") { icu4s_unit value = { icu4s_unit_yard }; return value; }
 extern const char icu4s_unit_year[];
-static inline icu4s_unit icu4s_unit_year_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.year()") { icu4s_unit value = { icu4s_unit_year }; return value; }
+static inline icu4s_unit icu4s_unit_year_value(void) ICU4S_NAME("getter:UnitIdentifier.year()") { icu4s_unit value = { icu4s_unit_year }; return value; }
 extern const char icu4s_unit_year_person[];
-static inline icu4s_unit icu4s_unit_year_person_value(void) ICU4S_NAME("getter:ICUUnitIdentifier.yearPerson()") { icu4s_unit value = { icu4s_unit_year_person }; return value; }
+static inline icu4s_unit icu4s_unit_year_person_value(void) ICU4S_NAME("getter:UnitIdentifier.yearPerson()") { icu4s_unit value = { icu4s_unit_year_person }; return value; }
 
 // The locales.
 typedef struct ICU4S_NAME("ICULocale") icu4s_locale { const char * _Nonnull identifier; } icu4s_locale;
