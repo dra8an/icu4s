@@ -7,6 +7,7 @@ ICU 4 Swift: a modular, pure-Swift ICU. An app ships exactly the data it uses: d
 - `PROGRESS.md`: the plan and the log. The first unchecked `[ ]` step is where work goes on. Each component has its own plan section, with dated log lines under it.
 - `DECISIONS.md`: numbered decisions made for the user, and questions still open for the user. Add a new number for each decision. Do not renumber.
 - `Verification/icu4c-tests.md`: which ICU4C test files are ported and what is left.
+- `~/Projects/dra8an/Docs/Icu4Swift/API direction 2026-11-19.md`: the shape of the API (simple building blocks, not Foundation's wide APIs; decision 101). Read it before designing a public API.
 - `Verification/known-differences.md`: every known difference from ICU4C, with its reason.
 
 ## Rules of the project

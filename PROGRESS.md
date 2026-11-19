@@ -382,3 +382,13 @@ What it touches: 71 type names (about 3,600 uses), 27 of them from the generated
 
 - [x] T1. One line for each test function that ICU4C registers in the test files of the components (`Verification/icu4c-test-audit.tsv`, made by `Verification/icu4c_test_audit.py`; the hand classification in `Verification/icu4c_test_audit_rules.py`): 1,646 tests. Ported 462, cases 86, covered 22, known difference 1, missing 50, waiting for a decision 612, not built 212, not applicable 201. The summary is at the top of `Verification/icu4c-tests.md`.
 - [x] T2. The 50 missing tests: 33 ported, all pass (numfmtst 8, numbertest_api 7, numbertest_range and numbertest_skeletons 2, loctest 6, caltest/incaltst/dtfmttst 5, cloctst 4, plus loctest TestVariantParsing, the same cases as cloctst's). 17 were classified again: 8 plural rule tests need PluralRules::createRules (rules with keywords of their own, syntax errors), 7 test ICU4C's DecimalQuantity class, and TestAvailableNumberingSystems, unitInflections, unitNounClass, TestLocDataWithRgTag and Test20961 need an API that icu4s does not have. Fixes found by the ports: the keyword rg for the unit of a usage, a usage with no unit (an error), ICU4C's limit of 999,999 digits (no text above it), the keywords currency and rg in `localCurrencyCode`. The audit now: ported 495, cases 86, covered 22, known difference 1, missing 0, waiting 611, not built 223, not applicable 208.
+
+## The API direction (plan of 2026-11-19)
+
+The user's direction (decision 101; the document `~/Projects/dra8an/Docs/Icu4Swift/API direction 2026-11-19.md`, which extends the master plan): simple, basic APIs that are atomic operations and building blocks, not a copy of Foundation's wide APIs. ICU4C and ICU4X went different ways (a mutable Calendar object with add and roll against date values with Temporal arithmetic; any pattern against field sets); the document has the facts, checked in ICU4C 80 and ICU4X 2.4.0. ICU4C's output stays the bar; the shape of the API changes.
+
+- [x] D1. Check the user's understanding of ICU4C and ICU4X (calendars, date formatting, numbers) and write the direction down.
+- [ ] D2. The user's answers to the open questions of the document (arithmetic rules, field sets for dates, number values, what stays a port of ICU4C's API, the audit).
+- [ ] D3. Measure where ICU4C's add and Temporal's add differ (single-field adds against one duration, leap months, the difference of 2 dates), for question 1.
+- [ ] D4. A design of the public API of each component on the agreed principles, with the current API mapped to it; then the changes, one component at a time.
+- [ ] D5. The audit of ICU4C's tests again: the tests of ICU4C's object APIs become "not applicable by design".
