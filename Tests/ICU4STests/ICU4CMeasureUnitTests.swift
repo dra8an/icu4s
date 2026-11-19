@@ -177,3 +177,23 @@ import ICU4STestSupport
         }
     }
 }
+
+extension ICU4CMeasureUnitTests {
+    /// An identifier that is written another way gives the built-in unit.
+    @Test func TestParseToBuiltIn() {
+        let cases = [("meter-per-second-per-second", "meter-per-square-second"), ("meter-per-second-second", "meter-per-square-second"),
+                     ("centimeter-centimeter", "square-centimeter"), ("square-foot", "square-foot"), ("pow2-inch", "square-inch"),
+                     ("pound-force-per-pow2-inch", "pound-force-per-square-inch"), ("yard-pow2-yard", "cubic-yard"), ("square-yard-yard", "cubic-yard")]
+        for (identifier, builtIn) in cases { #expect(normal(identifier) == builtIn, "\(identifier)") }
+    }
+
+    /// Products with "per-meter" and the identifier of a product read again (ICU4C starts from the empty identifier,
+    /// which is no unit in the library, so the first product is "per-meter" itself).
+    @Test func Test21060_AddressSanitizerProblem() throws {
+        let crux = try unit("per-meter")
+        let first = try #require(crux.product(crux))
+        var second = try unit(first.identifier)
+        second = try #require(second.product(crux))
+        #expect(first.identifier == "per-square-meter" && second.identifier == "per-cubic-meter")
+    }
+}

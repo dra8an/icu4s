@@ -158,3 +158,27 @@ import ICU4STestSupport
     }
 }
 
+
+extension ICU4CMeasureFormatTests {
+    @Test func TestFormatSingleArg() throws {
+        #expect(try #require(numberFormatter(skeleton: "measure-unit/length-foot unit-width-full-name", locale: "en")).format(3.5) == "3.5 feet")
+    }
+
+    /// A currency amount: MeasureFormat takes ICU4C's currency format of its width (wide: the plural name, short: the
+    /// ISO code, narrow and numeric: the symbol).
+    @Test func TestCurrencies() throws {
+        let widths = [("currency/USD unit-width-full-name", ["-1.00 US dollars", "1.00 US dollars", "2.00 US dollars"]),
+                      ("currency/USD unit-width-iso-code", ["-USD\u{A0}1.00", "USD\u{A0}1.00", "USD\u{A0}2.00"]),
+                      ("currency/USD", ["-$1.00", "$1.00", "$2.00"])]
+        for (skeleton, expected) in widths {
+            let formatter = try #require(numberFormatter(skeleton: skeleton, locale: "en"))
+            #expect([-1.0, 1.0, 2.0].map { formatter.format($0) } == expected, "\(skeleton)")
+        }
+    }
+
+    /// Several measures with grouping separators (the field position of the test is not here).
+    @Test func TestGroupingSeparator() throws {
+        let list: [(Double, String)] = [(2147483647, "year"), (-2147483648, "month"), (-987, "day"), (1362, "hour"), (987, "minute")]
+        #expect(try measures(list, .short, "en") == "2,147,483,647 yrs, -2,147,483,648 mths, -987 days, 1,362 hr, 987 min")
+    }
+}
