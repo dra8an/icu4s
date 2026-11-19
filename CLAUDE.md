@@ -60,6 +60,7 @@ A component writes `Verification/results/<component>.txt` and its golden files (
 - **The shell is zsh, which does not split `$var` into words.** Wrap loops that need splitting in `bash -c '…'`.
 - **Make scripted edits with an exact-match assert** (`assert s.count(old) == 1`), so that an edit that matches nothing, or matches twice, fails loudly.
 - **Keep comments and documents in plain, simple English sentences**, as the existing files are written.
+- **No `ICU` or `ICU4S` prefix on file and type names** (the user's rule, 2026-11-19): `NumberFormatter`, not `ICUNumberFormatter`. The renaming of the existing names is planned in `PROGRESS.md`.
 - **Measure the size of an app with clean builds.** `Scripts/check-example.sh` builds each example app incrementally, and its sizes can be off by 20 KB from a clean build. To compare 2 commits, build the same example app clean against each (a git worktree of the old commit, the app's `Package.swift` pointing at it).
 
 ## Commits

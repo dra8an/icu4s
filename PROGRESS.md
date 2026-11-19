@@ -362,3 +362,17 @@ ICU4C's tests: `intltest/convtest.cpp` with `testdata/conversion.txt` (data-driv
 - 2026-11-18. N12d: `plurults.cpp` ported in part (3 tests); `plurfmts.cpp`, `pluralmaptest.cpp` and `numbertest_parse.cpp` are not applicable. N12 done: no ICU4C number file is "open" now, except ScientificNumberFormatter (decision 97).
 - 2026-11-18. U5: `measfmttest.cpp` TestFormatSingleArg, TestCurrencies, TestGroupingSeparator, TestParseToBuiltIn, Test21060_AddressSanitizerProblem ported (all pass); its other 9 unnamed tests are not applicable.
 - 2026-11-18. A full run of `Scripts/verify-icu4c.sh` (all 6 components) after N12 and U5: no result changed, except that the comparison of what each converter is now shows its 252 converters (all the same as ICU4C); the committed result had 0 compared, from an earlier run.
+
+## Names without the ICU prefix (plan of 2026-11-19)
+
+The user's rule: no `ICU` or `ICU4S` prefix on file, type and module names (decision 100). Their answers: the 5 names that would clash with Foundation keep `ICU` (`ICULocale`, `ICUTimeZone`, `ICUDateFormatter`, `ICUNumberFormatter`, `ICUDateIntervalFormatter`); the modules get plain feature names, the core module stays `ICU4S`; the tests ported from ICU4C lose `ICU4C`. Old names stay in the history (`DECISIONS.md`, the log of this file).
+
+What it touches: 71 type names (about 3,600 uses), 27 of them from the generated header (`DataBuild/build.py`); 12 modules and products; 31 test files; the plugin.
+
+- [ ] R1. Internal names in the way: the package types `MeasureUnit` (ICU4SUnits) → `MeasureUnitImpl` (ICU4C's name), `PluralRuleSet` (ICU4S) → `CompiledPluralRules`.
+- [ ] R2. The names of the generated header (`build.py`, the header regenerated, the tool's references), but `ICULocale`; `ICUDisplayNames` → `RegionNames` (the module `DisplayNames` would have the same name).
+- [ ] R3. The Swift types, module by module; `ICULocaleNames` → `LocaleNamesFormatter` (the module `LocaleNames`).
+- [ ] R4. The modules and products: `Numbers`, `NumberRanges`, `RuleNumbers`, `Units`, `MeasureUnits`, `Calendars`, `RelativeDates`, `RelativeDateStyles`, `DateIntervals`, `DisplayNames`, `LocaleNames`, `Converters`, `DataKit`, `TestSupport`; `CICU4SData` stays (the C half of `ICU4S`); the calendar engines of `Sources/Calendars` move to `Sources/CalendarEngines` (the module `Calendars` needs the folder). The plugin `ICUDataCommand` → `DataCommand` (its verb `icu-data`, the tool `icu4s-data` and an app's data target `…ICUData` stay).
+- [ ] R5. The tests: the 31 ported ICU4C test files to a test target of their own, `ICU4CPortTests` → (name approved by the user), without the `ICU4C` prefix; `ICU4STests` → `LibraryTests`, `ICU4SDataKitTests` → `DataKitTests`.
+- [ ] R6. The example app, the scripts (`check-example.sh`, `verify-icu4c.sh`), `icu4s-verify`, README, CLAUDE.md, `icu4c-tests.md`, `known-differences.md`.
+- [ ] R7. Checks: a clean `swift test`, `Scripts/check-example.sh`, a full `Scripts/verify-icu4c.sh` with the same results as before.
