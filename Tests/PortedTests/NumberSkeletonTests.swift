@@ -8,7 +8,7 @@ import Testing
 import Units
 import TestSupport
 
-@Suite struct ICU4CNumberSkeletonTests {
+@Suite struct NumberSkeletonTests {
     static func cases(_ test: String) -> [String] {
         golden("numbertest-skeletons.tsv").compactMap { line in
             let fields = line.split(separator: "\t", omittingEmptySubsequences: false)
@@ -19,14 +19,14 @@ import TestSupport
     /// A skeleton that is valid in ICU4C is taken by the library.
     @Test func validTokens() {
         var taken = 0, notTaken: [String] = []
-        for skeleton in ICU4CNumberSkeletonTests.cases("validTokens") {
+        for skeleton in NumberSkeletonTests.cases("validTokens") {
             if NumberOptions(skeleton: skeleton) != nil { taken += 1 } else { notTaken.append(skeleton) }
         }
         #expect(taken == 101 && notTaken.isEmpty, "\(taken) taken, not: \(notTaken)")
     }
 
     @Test func invalidTokens() {
-        let cases = ICU4CNumberSkeletonTests.cases("invalidTokens")
+        let cases = NumberSkeletonTests.cases("invalidTokens")
         #expect(cases.count == 60)
         for skeleton in cases { #expect(NumberOptions(skeleton: skeleton) == nil, "\(skeleton)") }
     }

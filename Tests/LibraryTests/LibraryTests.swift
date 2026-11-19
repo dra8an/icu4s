@@ -7,13 +7,6 @@ import ICU4S
 import DataKit
 import TestSupport
 
-let full = LoadedData.full
-
-func golden(_ name: String) -> [Substring] {
-    let text = try! String(contentsOfFile: LoadedData.checkout + "/Tests/Golden/" + name, encoding: .utf8)
-    return text.split(separator: "\n", omittingEmptySubsequences: true)
-}
-
 @Suite struct RegionNameTests {
     @Test func someNames() {
         let german = full.regions.names(inLocaleIdentifier: "de")

@@ -1,5 +1,5 @@
 // The rule-based number engine (RuleNumbers) on rules written for the test. The comparison with ICU4C is in
-// RuleNumbersTests (ICU4CNumberTests.swift) and Scripts/verify-icu4c.sh numbers.
+// RuleNumbersTests (NumberTests.swift) and Scripts/verify-icu4c.sh numbers.
 
 import Testing
 @testable import RuleNumbers

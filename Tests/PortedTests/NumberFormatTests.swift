@@ -56,7 +56,7 @@ struct DecimalFormatModel {
     func format(decimal: String) -> String { formatter.format(decimal: decimal) ?? "ERROR" }
 }
 
-@Suite struct ICU4CNumberFormatTests {
+@Suite struct NumberFormatTests {
     @Test func TestQuotes() throws {
         #expect(try DecimalFormatModel("a'fo''o'b#").format(123) == "afo'ob123")
         #expect(try DecimalFormatModel("a''b#").format(123) == "a'b123")
@@ -411,9 +411,9 @@ struct DecimalFormatModel {
 
 /// numbertest_patternstring.cpp and numbertest_decimalquantity.cpp of ICU4C: the tests of what the library has.
 /// (Not here: writing a pattern, and the storage of ICU4C's DecimalQuantity.)
-@Suite struct ICU4CNumberPartsTests {
+@Suite struct NumberPartsTests {
     /// The text of a number with every digit.
-    func plain(_ quantity: DecimalQuantity) -> String { ICU4CNumberDataDrivenTests.plain.format(quantity) }
+    func plain(_ quantity: DecimalQuantity) -> String { NumberDataDrivenTests.plain.format(quantity) }
 
     // numbertest_patternstring.cpp
 
@@ -502,7 +502,7 @@ struct DecimalFormatModel {
 /// More tests of numfmtst.cpp that only format. ICU4C's currency plural style (UNUM_CURRENCY_PLURAL) is the skeleton
 /// with the currency and `unit-width-full-name` here; a currency keyword of the locale ("@currency=PTE") is an
 /// argument (decision 71).
-@Suite struct ICU4CNumberFormatMoreTests {
+@Suite struct NumberFormatMoreTests {
     @Test func TestJB3832() throws {
         let formatter = full.currencyFormat.formatter(style: .standard, currencyCode: "PTE", inLocaleIdentifier: "pt-PT")
         #expect(formatter.format(1150.50) == "1,150$50\u{A0}\u{200B}")
@@ -542,7 +542,7 @@ struct DecimalFormatModel {
     }
 }
 
-extension ICU4CNumberFormatMoreTests {
+extension NumberFormatMoreTests {
     /// In every locale the currency style with the currency of its region has as many fraction digits for 1 as for
     /// 1.125 (the fewest and the most are the same), and 2 for the euro.
     @Test func TestCurrencyPatterns() throws {
@@ -595,7 +595,7 @@ extension ICU4CNumberFormatMoreTests {
     }
 }
 
-extension ICU4CNumberFormatMoreTests {
+extension NumberFormatMoreTests {
     /// The symbol, narrow, formal and variant symbols and the name of a currency (ucurr_getName), through
     /// `texts(ofCurrency:)`, which `Scripts/verify-icu4c.sh numbers` compares with ICU4C for every locale. A code
     /// with no data (USX) is its own symbol and name. Not here: the warnings of the C API.
@@ -639,7 +639,7 @@ extension ICU4CNumberFormatMoreTests {
     }
 }
 
-extension ICU4CNumberFormatMoreTests {
+extension NumberFormatMoreTests {
     @Test func TestCurrencySign() throws {
         var model = try DecimalFormatModel("¤#,##0.00;-¤#,##0.00")
         model.currency = "USD"
@@ -697,7 +697,7 @@ extension ICU4CNumberFormatMoreTests {
     }
 }
 
-extension ICU4CNumberFormatMoreTests {
+extension NumberFormatMoreTests {
     @Test func Test11318_DoubleConversion() throws {
         var model = DecimalFormatModel(style: 0, "en")
         model.properties.maximumFractionDigits = 40
@@ -706,7 +706,7 @@ extension ICU4CNumberFormatMoreTests {
     }
 }
 
-extension ICU4CNumberFormatMoreTests {
+extension NumberFormatMoreTests {
     /// The cases of TestNumberingSystems with a system written by rules: ICU4C's NumberFormat gives its rule-based format.
     @Test func TestNumberingSystemsByRules() throws {
         let cases = [("en-US-u-nu-hebr", 5678.0, "ה׳תרע״ח"), ("ta-IN-u-nu-traditio", 1235.0, "௲௨௱௩௰௫"),
@@ -724,7 +724,7 @@ extension ICU4CNumberFormatMoreTests {
 }
 
 /// cnmdptst.c, the C API of the number format: the tests that format (the C versions of tests of numfmtst.cpp).
-@Suite struct ICU4CNumberFormatCTests {
+@Suite struct NumberFormatCTests {
     /// Each pattern formats 0 (the patterns that it writes back, toPattern, are not here).
     @Test func TestPatterns() throws {
         for (pattern, zero) in [("#.#", "0"), ("#.", "0."), (".#", ".0"), ("#", "0")] {
@@ -782,7 +782,7 @@ extension ICU4CNumberFormatMoreTests {
 }
 
 /// cnumtst.c, the C API of NumberFormat: the tests that format. The attributes are the properties of DecimalFormat.
-@Suite struct ICU4CNumberFormatCnumTests {
+@Suite struct NumberFormatCnumTests {
     @Test func TestSignificantDigits() throws {
         var model = try DecimalFormatModel("###0.0#", "en")
         model.properties.setSignificantDigitsUsed(true)
@@ -820,7 +820,7 @@ extension ICU4CNumberFormatMoreTests {
     }
 }
 
-extension ICU4CNumberFormatCnumTests {
+extension NumberFormatCnumTests {
     /// TestCurrencyIsoPluralFormat: the styles currency, currency standard, accounting, ISO code and plural names (the
     /// skeleton unit-width-full-name), with a currency that is set. Not here: the rows with the keyword cf in the
     /// locale, which picks the pattern of UNUM_CURRENCY (decision 71: a keyword does not change a style that is given).
@@ -882,7 +882,7 @@ extension ICU4CNumberFormatCnumTests {
     }
 }
 
-extension ICU4CNumberFormatCnumTests {
+extension NumberFormatCnumTests {
     /// TestVariousStylesAndAttributes: the compact styles with the attributes of significant digits, as skeletons
     /// (at most 2: "@#", at most 5: "@####", at least and at most 3: "@@@").
     @Test func TestVariousStylesAndAttributes() throws {
@@ -901,7 +901,7 @@ extension ICU4CNumberFormatCnumTests {
     }
 }
 
-extension ICU4CNumberFormatCnumTests {
+extension NumberFormatCnumTests {
     /// TestSetMaxFracAndRoundIncr: the fewest integer digits, the fewest and the most fraction digits, and a rounding
     /// increment, set in this order on the decimal style of en-US (the patterns that ICU4C writes are not here).
     @Test func TestSetMaxFracAndRoundIncr() throws {
@@ -944,7 +944,7 @@ extension ICU4CNumberFormatCnumTests {
     }
 }
 
-extension ICU4CNumberFormatCnumTests {
+extension NumberFormatCnumTests {
     /// TestMinIntMinFracZero: no integer and no fraction digits at least, in the decimal and the currency style of en-US
     /// (0 is still "0"). The patterns that ICU4C writes are not here.
     @Test func TestMinIntMinFracZero() throws {
@@ -957,7 +957,7 @@ extension ICU4CNumberFormatCnumTests {
     }
 }
 
-extension ICU4CNumberFormatCnumTests {
+extension NumberFormatCnumTests {
     /// The formats of TestNumberFormat: the currency style of en-US, an amount in yen with that style
     /// (unum_formatDoubleCurrency), and a decimal number of 30 digits with "#,##0.#########".
     @Test func TestNumberFormat() throws {
@@ -969,7 +969,7 @@ extension ICU4CNumberFormatCnumTests {
     }
 }
 
-extension ICU4CNumberFormatCnumTests {
+extension NumberFormatCnumTests {
     /// TestNumberFormatPadding: the padding of a pattern with its own negative part (the pattern that ICU4C writes back is
     /// not here).
     @Test func TestNumberFormatPadding() throws {
@@ -979,7 +979,7 @@ extension ICU4CNumberFormatCnumTests {
 
 /// numfmtspectest.cpp: DecimalFormat with a pattern and the symbols of fr-FR (`assertPatternFr`). ICU4C's test
 /// changes each no-break space of the text into a space; so does `fr`.
-@Suite struct ICU4CNumberFormatSpecificationTests {
+@Suite struct NumberFormatSpecificationTests {
     /// The symbols of a locale bring its currency (EUR for fr-FR), for a pattern with "¤".
     func fr(_ pattern: String, _ value: Double) throws -> String {
         var format = try DecimalFormatModel(pattern, "fr-FR")

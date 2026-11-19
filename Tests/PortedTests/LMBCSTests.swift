@@ -5,7 +5,7 @@ import Testing
 @testable import Converters
 import TestSupport
 
-@Suite struct ICU4CLMBCSTests {
+@Suite struct LMBCSTests {
     let names = LoadedData.full.converterNames, tables = LoadedData.full.converterTables
     func open(_ name: String) -> Converter? { Converter(named: name, names: names, tables: tables) }
 
@@ -29,19 +29,19 @@ import TestSupport
         // "lmbcs" is the generic name of LMBCS-1.
         let converter = try #require(open("lmbcs"))
         var conversion = converter.toUnicode(), out = UnicodeOutput()
-        #expect(conversion.convert(ICU4CLMBCSTests.lmbcs, flush: true, into: &out).error == nil)
-        #expect(out.units == ICU4CLMBCSTests.unicode)
-        #expect(out.offsets == Array(ICU4CLMBCSTests.offsets.dropLast()))
+        #expect(conversion.convert(LMBCSTests.lmbcs, flush: true, into: &out).error == nil)
+        #expect(out.units == LMBCSTests.unicode)
+        #expect(out.offsets == Array(LMBCSTests.offsets.dropLast()))
     }
 
     @Test func nextUChar() throws {
         // getNextUChar with a source limit at the end of each character.
         let converter = try #require(open("LMBCS-1"))
         var conversion = converter.toUnicode()
-        for (index, expected) in ICU4CLMBCSTests.unicode32.enumerated() {
-            let start = ICU4CLMBCSTests.offsets32[index], end = ICU4CLMBCSTests.offsets32[index + 1]
+        for (index, expected) in LMBCSTests.unicode32.enumerated() {
+            let start = LMBCSTests.offsets32[index], end = LMBCSTests.offsets32[index + 1]
             var position = 0
-            let (c, error) = conversion.nextCodePoint(Array(ICU4CLMBCSTests.lmbcs[start..<end]), &position)
+            let (c, error) = conversion.nextCodePoint(Array(LMBCSTests.lmbcs[start..<end]), &position)
             #expect(error == nil && c == expected && position == end - start, "\(index)")
         }
     }
@@ -62,15 +62,15 @@ import TestSupport
         // toUnicode with one byte in each call: each code point comes out when its last byte is in.
         let converter = try #require(open("LMBCS-1"))
         var conversion = converter.toUnicode(), out = UnicodeOutput(), count = 0
-        for (index, byte) in ICU4CLMBCSTests.lmbcs.enumerated() {
+        for (index, byte) in LMBCSTests.lmbcs.enumerated() {
             #expect(conversion.convert([byte], flush: false, into: &out).error == nil)
-            if Int32(index + 1) == ICU4CLMBCSTests.offsets[count + 1] {
-                #expect(out.units.first == ICU4CLMBCSTests.unicode[count], "\(count)")
+            if Int32(index + 1) == LMBCSTests.offsets[count + 1] {
+                #expect(out.units.first == LMBCSTests.unicode[count], "\(count)")
                 out = UnicodeOutput()
                 count += 1
             }
         }
-        #expect(count == ICU4CLMBCSTests.unicode.count)
+        #expect(count == LMBCSTests.unicode.count)
     }
 
     @Test func emptyInputAndSurrogates() throws {

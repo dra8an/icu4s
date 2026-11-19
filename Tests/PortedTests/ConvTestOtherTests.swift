@@ -5,7 +5,7 @@ import Testing
 @testable import Converters
 import TestSupport
 
-@Suite struct ICU4CConvTestOtherTests {
+@Suite struct ConvTestOtherTests {
     func open(_ name: String) -> Converter? {
         Converter(named: name, names: LoadedData.full.converterNames, tables: LoadedData.full.converterTables)
     }

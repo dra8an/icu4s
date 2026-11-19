@@ -7,7 +7,7 @@ import Testing
 @testable import ICU4S
 import TestSupport
 
-@Suite struct ICU4CPatternGeneratorTests {
+@Suite struct PatternGeneratorTests {
     /// The best pattern. `locale` is as in ICU4C: "en_GB@calendar=coptic".
     func best(_ locale: String, _ skeleton: String, _ options: SkeletonOptions = []) throws -> String {
         let parts = locale.split(separator: "@")
@@ -151,7 +151,7 @@ import TestSupport
 
 /// The tests of dtptngts.cpp with locale keywords and regions. ICU4C's default hour cycle is the hour letter of "j"
 /// here (h is 12, H is 23).
-@Suite struct ICU4CPatternGeneratorRegionTests {
+@Suite struct PatternGeneratorRegionTests {
     func best(_ locale: String, _ skeleton: String) throws -> String {
         try #require(full.dateFormat.formatter(skeleton: skeleton, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: locale)).pattern
     }
@@ -172,7 +172,7 @@ import TestSupport
     }
 }
 
-extension ICU4CPatternGeneratorRegionTests {
+extension PatternGeneratorRegionTests {
     /// The short time style, the formatter for the skeleton "jm" and the best pattern agree, also for identifiers
     /// that the data does not have (another region, an unknown region, an unknown language) and for alias locales.
     @Test func test_jConsistencyOddLocales() throws {
@@ -206,7 +206,7 @@ extension ICU4CPatternGeneratorRegionTests {
 /// udatpg_test.c, the C API of the pattern generator: the tests that ask for best patterns. A locale is as in ICU4C
 /// ("zh_TW@hours=h23", "en_GB@calendar=iso8601;rg=uszzzz"): its calendar is the one it names, the other keywords are
 /// read by the formatter. The default hour cycle is the hour letter of "j" (h is 12, H is 23).
-@Suite struct ICU4CPatternGeneratorCTests {
+@Suite struct PatternGeneratorCTests {
     func best(_ locale: String, _ skeleton: String, _ options: SkeletonOptions = []) throws -> String {
         let calendar = full.dateFormat.calendarIdentifier(ofLocaleIdentifier: locale)
         return try #require(full.dateFormat.formatter(skeleton: skeleton, options: options, calendarIdentifier: calendar, among: allCalendars,

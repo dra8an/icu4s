@@ -156,3 +156,12 @@ public func dateNamesLine(_ names: CalendarNames, locale: String, set: (type: In
     }
     return line
 }
+
+/// The full data, for the tests (LibraryTests and PortedTests).
+public let full = LoadedData.full
+
+/// The lines of a file of Tests/Golden, without empty lines.
+public func golden(_ name: String) -> [Substring] {
+    let text = try! String(contentsOfFile: LoadedData.checkout + "/Tests/Golden/" + name, encoding: .utf8)
+    return text.split(separator: "\n", omittingEmptySubsequences: true)
+}

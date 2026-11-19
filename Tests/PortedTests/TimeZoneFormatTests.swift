@@ -6,7 +6,7 @@ import Testing
 @testable import ICU4S
 import TestSupport
 
-@Suite struct ICU4CTimeZoneFormatTests {
+@Suite struct TimeZoneFormatTests {
     /// The ISO 8601 offsets (X, x, Z) of fixed offsets in milliseconds; ICU4C drops the milliseconds. An offset of
     /// 30 hours gives no text.
     @Test func TestISOFormat() throws {
@@ -27,7 +27,7 @@ import TestSupport
         let patterns = ["X", "XX", "XXX", "XXXX", "XXXXX", "x", "xx", "xxx", "xxxx", "xxxxx", "Z"]
         for (i, offset) in offsets.enumerated() {
             for (j, pattern) in patterns.enumerated() {
-                let text = try ICU4CSetup.formatter(pattern, "en-US").format(secondsSince1970: 1_700_000_000, offsetFromUTC: offset / 1000)
+                let text = try TestSetup.formatter(pattern, "en-US").format(secondsSince1970: 1_700_000_000, offsetFromUTC: offset / 1000)
                 #expect(text == (expected[i]?[j] ?? ""), "\(pattern), \(offset) ms")
             }
         }
@@ -48,13 +48,13 @@ import TestSupport
         ]
         for (locale, identifier, seconds, pattern, expected) in cases {
             let zone = try #require(full.timeZones.zone(identifier: identifier), "\(identifier)")
-            #expect(try ICU4CSetup.formatter(pattern, locale).format(secondsSince1970: seconds, in: zone) == expected, "\(locale) \(identifier) \(pattern)")
+            #expect(try TestSetup.formatter(pattern, locale).format(secondsSince1970: seconds, in: zone) == expected, "\(locale) \(identifier) \(pattern)")
         }
     }
 
     /// A zone that ICU4C does not know, with a fixed offset: its long specific name is the localized GMT format.
     @Test func TestFormatCustomZone() throws {
-        let formatter = try ICU4CSetup.formatter("zzzz", "en")
+        let formatter = try TestSetup.formatter("zzzz", "en")
         for (offset, expected) in [(3600, "GMT+01:00"), (-3600, "GMT-01:00"), (5400, "GMT+01:30")] {
             #expect(formatter.format(secondsSince1970: 1_700_000_000, offsetFromUTC: offset) == expected, "\(offset)")
         }
@@ -69,6 +69,6 @@ import TestSupport
     /// A locale that is not one: a formatter still formats (with the data of root).
     @Test func TestBogusLocale() throws {
         let zone = try #require(full.timeZones.zone(identifier: "Europe/Berlin"))
-        #expect(!(try ICU4CSetup.formatter("zzzz", "not a lang").format(secondsSince1970: 0, in: zone)).isEmpty)
+        #expect(!(try TestSetup.formatter("zzzz", "not a lang").format(secondsSince1970: 0, in: zone)).isEmpty)
     }
 }

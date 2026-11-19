@@ -10,13 +10,13 @@ import Testing
 @testable import Converters
 import TestSupport
 
-@Suite struct ICU4CConverterErrorTests {
+@Suite struct ConverterErrorTests {
     static let cases: [[String]] = golden("c-ncnvtst-cases.tsv").map { $0.split(separator: "\t", omittingEmptySubsequences: false).map(String.init) }
 
     /// A run: input pieces (0: all at once), and whether the last piece flushes.
     func run(_ converter: Converter, _ kind: String, _ input: String, pieces: Int, flushAtEnd: Bool) -> (output: [UInt32], offsets: [Int32], error: ConversionError?) {
         if kind == "fromUnicode" {
-            let source = ICU4CConverterCTests.hex(input, width: 4).map(UInt16.init)
+            let source = ConverterCTests.hex(input, width: 4).map(UInt16.init)
             var conversion = converter.fromUnicode(), out = BytesOutput(), start = 0, error: ConversionError?
             repeat {
                 let end = pieces == 0 ? source.count : min(source.count, start + pieces)
@@ -25,7 +25,7 @@ import TestSupport
             } while start < source.count && error == nil
             return (out.bytes.map(UInt32.init), out.offsets, error)
         }
-        let source = ICU4CConverterCTests.hex(input, width: 2).map(UInt8.init)
+        let source = ConverterCTests.hex(input, width: 2).map(UInt8.init)
         var conversion = converter.toUnicode(), out = UnicodeOutput(), start = 0, error: ConversionError?
         repeat {
             let end = pieces == 0 ? source.count : min(source.count, start + pieces)
@@ -38,14 +38,14 @@ import TestSupport
     @Test func ncnvtstHelpers() {
         let names = LoadedData.full.converterNames, tables = LoadedData.full.converterTables
         var wrong: [String] = []
-        for fields in ICU4CConverterErrorTests.cases {
+        for fields in ConverterErrorTests.cases {
             let (function, helper, kind, codepage) = (fields[0], fields[1], fields[2], fields[3])
             guard var converter = Converter(named: codepage, names: names, tables: tables) else {
                 wrong.append("\(function) \(codepage): no converter")
                 continue
             }
             let width = kind == "fromUnicode" ? 2 : 4
-            let expected = ICU4CConverterCTests.hex(fields[5], width: width)
+            let expected = ConverterCTests.hex(fields[5], width: width)
             let offsets = fields[6].isEmpty ? nil : fields[6].split(separator: ",").map { Int32($0)! }
             func check(_ result: (output: [UInt32], offsets: [Int32], error: ConversionError?), _ label: String, offsetsToo: Bool) {
                 var problems: [String] = []
@@ -77,7 +77,7 @@ import TestSupport
             }
         }
         #expect(wrong == [])
-        #expect(ICU4CConverterErrorTests.cases.count == 113)
+        #expect(ConverterErrorTests.cases.count == 113)
     }
 
     func open(_ name: String) -> Converter? { Converter(named: name, names: LoadedData.full.converterNames, tables: LoadedData.full.converterTables) }

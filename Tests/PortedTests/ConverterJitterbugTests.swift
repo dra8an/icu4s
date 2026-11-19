@@ -4,7 +4,7 @@ import Testing
 @testable import Converters
 import TestSupport
 
-@Suite struct ICU4CConverterJitterbugTests {
+@Suite struct ConverterJitterbugTests {
     let names = LoadedData.full.converterNames, tables = LoadedData.full.converterTables
 
     func open(_ name: String) -> Converter? { Converter(named: name, names: names, tables: tables) }

@@ -13,7 +13,7 @@ import RelativeDateStyles
 import TestSupport
 
 /// What the tests of ICU4C set up before they run: the zone of the United States at the Pacific.
-enum ICU4CSetup {
+enum TestSetup {
     static let zone = full.timeZones.zone(identifier: "America/Los_Angeles")!
 
     /// 1 January 1970 is the day 0. Before 15 October 1582 the date is in the Julian calendar, as in ICU4C.
@@ -56,7 +56,7 @@ enum ICU4CSetup {
 }
 
 /// TestContext: a pattern with each capitalization (the middle of a sentence is none), on 2008-07-02.
-@Suite struct ICU4CDateFormatContextTests {
+@Suite struct DateFormatContextTests {
     @Test func TestContext() throws {
         let cases: [(String, String, DateCapitalization, String)] = [
             ("fr", "MMMM y", .none, "juillet 2008"), ("fr", "MMMM y", .beginningOfSentence, "Juillet 2008"),
@@ -65,16 +65,16 @@ enum ICU4CSetup {
             ("cs", "LLLL y", .uiListOrMenu, "\u{10C}ervenec 2008"), ("cs", "LLLL y", .standalone, "\u{10D}ervenec 2008"),
         ]
         for (locale, pattern, context, expected) in cases {
-            var formatter = try ICU4CSetup.formatter(pattern, locale)
+            var formatter = try TestSetup.formatter(pattern, locale)
             formatter.capitalization = context
-            #expect(formatter.format(secondsSince1970: 1_215_000_001.979, in: ICU4CSetup.zone) == expected, "\(locale) \(context)")
+            #expect(formatter.format(secondsSince1970: 1_215_000_001.979, in: TestSetup.zone) == expected, "\(locale) \(context)")
         }
     }
 }
 
 /// TestRelative and TestRelativeClone: the full relative date style in en for 9 offsets from today; a word for
 /// -1, 0, 1 ("yesterday"), else the full date style. A formatter is a value, so a copy gives the same text.
-@Suite struct ICU4CRelativeDateFormatTests {
+@Suite struct RelativeDateFormatTests {
     @Test func TestRelative() throws {
         let tables = RelativeDateStyleFormat(names: full.dateFormat.names, patterns: full.dateFormat.patterns, numbers: full.dateFormat.numbers,
                                                 relative: full.relativeDateFormat.relative, regions: full.dateFormat.regions, locales: full.dateFormat.locales)
@@ -84,19 +84,19 @@ enum ICU4CSetup {
         let words = [0: "today", -1: "yesterday", 1: "tomorrow"]
         for delta in [0, -1, 1, 2, -2, 3, -3, 300, -300] {
             let when = now + Double(delta) * 86_400
-            let expected = words[delta] ?? plain.format(secondsSince1970: when, in: ICU4CSetup.zone)
-            #expect(relative.format(secondsSince1970: when, in: ICU4CSetup.zone, now: now) == expected, "\(delta)")
+            let expected = words[delta] ?? plain.format(secondsSince1970: when, in: TestSetup.zone)
+            #expect(relative.format(secondsSince1970: when, in: TestSetup.zone, now: now) == expected, "\(delta)")
             // TestRelativeClone.
             let copy = relative
-            #expect(copy.format(secondsSince1970: when, in: ICU4CSetup.zone, now: now) == expected, "\(delta) copy")
+            #expect(copy.format(secondsSince1970: when, in: TestSetup.zone, now: now) == expected, "\(delta) copy")
         }
     }
 }
 
 /// TestWallyWedel: for every zone, a "zzzz" name in the form "GMT+hh:mm" has the offset of the zone at that time.
-@Suite struct ICU4CZoneOffsetNameTests {
+@Suite struct ZoneOffsetNameTests {
     @Test func TestWallyWedel() throws {
-        let formatter = try ICU4CSetup.formatter("zzzz", "en-US")
+        let formatter = try TestSetup.formatter("zzzz", "en-US")
         let now = 1_763_000_000.0
         var wrong: [String] = [], checked = 0
         for identifier in full.timeZones.identifiers {
@@ -118,9 +118,9 @@ enum ICU4CSetup {
 }
 
 /// TestHCInLocale: the keyword hc in the time styles and the date-time styles, at midnight and at noon (2020-01-01, the zone of the tests).
-@Suite struct ICU4CHourCycleKeywordTests {
+@Suite struct HourCycleKeywordTests {
     @Test func TestHCInLocale() throws {
-        let midnight = ICU4CSetup.date(2020, 1, 1, 0, 0), noon = ICU4CSetup.date(2020, 1, 1, 12, 0)
+        let midnight = TestSetup.date(2020, 1, 1, 0, 0), noon = TestSetup.date(2020, 1, 1, 12, 0)
         // Midnight contains "12:", midnight contains "24:", noon contains "12:".
         let expected: [(String, Bool, Bool, Bool)] = [("en-u-hc-h11", false, false, false), ("en-u-hc-h12", true, false, true),
                                                       ("en-u-hc-h23", false, false, true), ("en-u-hc-h24", false, true, true)]
@@ -129,8 +129,8 @@ enum ICU4CSetup {
                 for date in [nil, style] {
                     let formatter = try #require(full.dateFormat.formatter(date: date, time: style, calendarIdentifier: "gregorian", among: allCalendars,
                                                                            inLocaleIdentifier: locale))
-                    let atMidnight = formatter.format(secondsSince1970: midnight, in: ICU4CSetup.zone)
-                    let atNoon = formatter.format(secondsSince1970: noon, in: ICU4CSetup.zone)
+                    let atMidnight = formatter.format(secondsSince1970: midnight, in: TestSetup.zone)
+                    let atNoon = formatter.format(secondsSince1970: noon, in: TestSetup.zone)
                     #expect(atMidnight.contains("12:") == midnight12, "\(locale) \(style): \(atMidnight)")
                     #expect(atMidnight.contains("24:") == midnight24, "\(locale) \(style): \(atMidnight)")
                     #expect(atNoon.contains("12:") == noon12, "\(locale) \(style): \(atNoon)")
@@ -140,15 +140,15 @@ enum ICU4CSetup {
     }
 }
 
-@Suite struct ICU4CDateFormatTableTests {
+@Suite struct DateFormatTableTests {
     /// The cases of one test of ICU4C: each formats a date with a pattern, in the zone of ICU4C's tests.
     func run(_ test: String, count: Int) throws {
         var done = 0
         for line in golden("dtfmttst-tables.tsv") {
             let fields = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
             guard fields[0] == test else { continue }
-            let formatter = try ICU4CSetup.formatter(fields[3], fields[1])
-            let text = formatter.format(secondsSince1970: ICU4CSetup.date(reference: fields[4]), in: ICU4CSetup.zone)
+            let formatter = try TestSetup.formatter(fields[3], fields[1])
+            let text = formatter.format(secondsSince1970: TestSetup.date(reference: fields[4]), in: TestSetup.zone)
             #expect(text == fields[5], "\(test), \(fields[1]): \"\(fields[3])\" of \(fields[4])")
             done += 1
         }
@@ -168,14 +168,14 @@ enum ICU4CSetup {
 
 /// The tests of dtfmttst.cpp that are a list of checks, each a pattern, a point in time and the expected text
 /// (Tests/Golden/dtfmttst-asserts.tsv, which Verification/dtfmttst_asserts.py takes from the C++ file). The zone is GMT.
-@Suite struct ICU4CDateFormatCheckTests {
+@Suite struct DateFormatCheckTests {
     func run(_ test: String, count: Int) throws {
         let zone = try #require(full.timeZones.zone(identifier: "GMT"))
         var done = 0
         for line in golden("dtfmttst-asserts.tsv") {
             let fields = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
             guard fields[0] == test else { continue }
-            let formatter = try ICU4CSetup.formatter(fields[2], fields[1] == "root" ? "und" : fields[1])
+            let formatter = try TestSetup.formatter(fields[2], fields[1] == "root" ? "und" : fields[1])
             let text = formatter.format(secondsSince1970: Double(fields[3])! / 1000, in: zone)
             #expect(text == fields[4], "\(test), \(fields[1]): \"\(fields[2])\" at \(fields[3])")
             done += 1
@@ -189,7 +189,7 @@ enum ICU4CSetup {
     @Test func testMinuteSecondFieldsInOddPlaces() throws { try run("TestMinuteSecondFieldsInOddPlaces", count: 17) }
 }
 
-@Suite struct ICU4CDateFormatTests {
+@Suite struct DateFormatTests {
     @Test func testPatternFromSkeleton() throws {
         let cases = [
             ("en", "jjmm", "h:mm\u{202F}a"), ("en", "JJmm", "hh:mm"), ("de", "jjmm", "HH:mm"), ("de", "JJmm", "HH:mm"),
@@ -207,11 +207,11 @@ enum ICU4CSetup {
     }
 }
 
-extension ICU4CDateFormatTests {
+extension DateFormatTests {
     /// The 3 dates are 2 of the fourth month of the year 29 of the cycle 78, the leap month after it, and the
     /// fifth month: 22 April, 22 May and 20 June 2012 (the comments of ICU4C give these dates).
     @Test func testMonthPatterns() throws {
-        let dates = [ICU4CSetup.date(2012, 4, 22), ICU4CSetup.date(2012, 5, 22), ICU4CSetup.date(2012, 6, 20)]
+        let dates = [TestSetup.date(2012, 4, 22), TestSetup.date(2012, 5, 22), TestSetup.date(2012, 6, 20)]
         // A style of ICU4C, or the number of a pattern: "y-Ml-d", "G'x'y-Ml-d", "U-M-d", "U MMM d".
         let patterns = [1: "y-Ml-d", 2: "G'x'y-Ml-d", 3: "U-M-d", 4: "U MMM d"]
         let long = 0, short = -1
@@ -249,7 +249,7 @@ extension ICU4CDateFormatTests {
             } else {
                 formatter = try #require(full.dateFormat.formatter(date: style == long ? .long : .short, calendarIdentifier: calendar, among: allCalendars, inLocaleIdentifier: identifier))
             }
-            #expect(dates.map { formatter.format(secondsSince1970: $0, in: ICU4CSetup.zone) } == expected, "\(locale), style \(style)")
+            #expect(dates.map { formatter.format(secondsSince1970: $0, in: TestSetup.zone) } == expected, "\(locale), style \(style)")
             #expect(formatter.unsupportedFields.isEmpty)
         }
     }
@@ -287,15 +287,15 @@ extension ICU4CDateFormatTests {
         ]
         for (locale, expected) in cases {
             let formatter = try #require(full.dateFormat.formatter(date: .full, time: .medium, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: locale))
-            #expect(formatter.format(secondsSince1970: date, in: ICU4CSetup.zone) == expected, "\(locale)")
+            #expect(formatter.format(secondsSince1970: date, in: TestSetup.zone) == expected, "\(locale)")
         }
     }
 
     /// The checks that format, and the names of am and pm. Not here: the checks that set other names.
     @Test func testAmPmLengths23114() throws {
-        let date = ICU4CSetup.date(1999, 10, 13, 23, 58, 59)
+        let date = TestSetup.date(1999, 10, 13, 23, 58, 59)
         for (pattern, expected) in [("h:mm:ss a", "11:58:59 PM"), ("h:mm:ss aaaa", "11:58:59 หลังเที่ยง"), ("h:mm:ss aaaaa", "11:58:59 p")] {
-            #expect(try ICU4CSetup.formatter(pattern, "th").format(secondsSince1970: date, in: ICU4CSetup.zone) == expected, "\(pattern)")
+            #expect(try TestSetup.formatter(pattern, "th").format(secondsSince1970: date, in: TestSetup.zone) == expected, "\(pattern)")
         }
         let names = try #require(full.dateNames.names(forCalendarIdentifier: "gregorian", inLocaleIdentifier: "th"))
         #expect(names.dayPeriods(.abbreviated)[0] == "AM" && names.dayPeriods(.wide)[0] == "ก่อนเที่ยง" && names.dayPeriods(.narrow)[0] == "a")
@@ -304,11 +304,11 @@ extension ICU4CDateFormatTests {
     /// Navajo has no rules for the day periods: "B" is written as am and pm.
     @Test func testDayPeriodFallback() throws {
         let formatter = try #require(full.dateFormat.formatter(skeleton: "Bhm", calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: "nv"))
-        #expect(formatter.format(secondsSince1970: ICU4CSetup.date(1999, 10, 13, 23, 58, 59), in: ICU4CSetup.zone) == "11:58 PM")
+        #expect(formatter.format(secondsSince1970: TestSetup.date(1999, 10, 13, 23, 58, 59), in: TestSetup.zone) == "11:58 PM")
     }
 }
 
-extension ICU4CDateFormatTests {
+extension DateFormatTests {
     func bestPattern(_ skeleton: String, _ locale: String) throws -> String {
         try #require(full.dateFormat.formatter(skeleton: skeleton, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: locale)).pattern
     }
@@ -330,28 +330,28 @@ extension ICU4CDateFormatTests {
     }
 
     @Test func testQuotePattern161() throws {
-        let text = try ICU4CSetup.formatter("MM/dd/yyyy 'at' hh:mm:ss a zzz", "en-US").format(secondsSince1970: ICU4CSetup.date(1997, 8, 13, 10, 42, 28), in: ICU4CSetup.zone)
+        let text = try TestSetup.formatter("MM/dd/yyyy 'at' hh:mm:ss a zzz", "en-US").format(secondsSince1970: TestSetup.date(1997, 8, 13, 10, 42, 28), in: TestSetup.zone)
         #expect(text.hasPrefix("08/13/1997 at 10:42:28 AM "))
     }
 
     /// 4 April 1997, 23:00 in the zone GMT.
     @Test func testDateFormatZone146() throws {
         let zone = try #require(full.timeZones.zone(identifier: "GMT"))
-        let date = ICU4CSetup.date(1997, 4, 4, 23, 0, 0, in: zone)
+        let date = TestSetup.date(1997, 4, 4, 23, 0, 0, in: zone)
         let cases = [
             ("04/04/97 23:00 GMT", "MM/dd/yy HH:mm z"), ("Friday, April 4, 1997 11:00:00 o'clock PM GMT", "EEEE, MMMM d, yyyy h:mm:ss 'o''clock' a z"),
             ("April 4, 1997 11:00:00 PM GMT", "MMMM d, yyyy h:mm:ss a z"), ("04-Apr-97 11:00:00 PM", "dd-MMM-yy h:mm:ss a"), ("4/4/97 11:00 PM", "M/d/yy h:mm a"),
         ]
         for (expected, pattern) in cases {
-            #expect(try ICU4CSetup.formatter(pattern, "en").format(secondsSince1970: date, in: zone) == expected, "\(pattern)")
+            #expect(try TestSetup.formatter(pattern, "en").format(secondsSince1970: date, in: zone) == expected, "\(pattern)")
         }
     }
 
     @Test func testLocaleDateFormat() throws {
-        let date = ICU4CSetup.date(1997, 9, 15)
+        let date = TestSetup.date(1997, 9, 15)
         func text(_ locale: String) throws -> String {
             try #require(full.dateFormat.formatter(date: .full, time: .full, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: locale))
-                .format(secondsSince1970: date, in: ICU4CSetup.zone)
+                .format(secondsSince1970: date, in: TestSetup.zone)
         }
         #expect(try text("fr") == "lundi 15 septembre 1997 à 00:00:00 heure d’été du Pacifique nord-américain")
         #expect(try text("en-US") == "Monday, September 15, 1997 at 12:00:00\u{202F}AM Pacific Daylight Time")
@@ -368,10 +368,10 @@ extension ICU4CDateFormatTests {
 
     /// In Japanese, the medium and the short date are 10 characters, and a space is before the time.
     @Test func test6726() throws {
-        let date = ICU4CSetup.date(2008, 6, 10, 12, 0)
+        let date = TestSetup.date(2008, 6, 10, 12, 0)
         for style in [DateStyle.medium, .short] {
             let formatter = try #require(full.dateFormat.formatter(date: style, time: .full, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: "ja"))
-            let text = Array(formatter.format(secondsSince1970: date, in: ICU4CSetup.zone).utf16)
+            let text = Array(formatter.format(secondsSince1970: date, in: TestSetup.zone).utf16)
             #expect(text[10] == 0x20, "\(style)")
         }
     }
@@ -379,18 +379,18 @@ extension ICU4CDateFormatTests {
     /// ICU4C parses the first text of each pair and formats the date again. Here the date of the first text is
     /// given as numbers: the year -4004 with no era is the year 4005 BC.
     @Test func testISOEra() throws {
-        let formatter = try ICU4CSetup.formatter("GGG yyyy-MM-dd'T'HH:mm:ss'Z", "en-US")
+        let formatter = try TestSetup.formatter("GGG yyyy-MM-dd'T'HH:mm:ss'Z", "en-US")
         let cases = [(-4003, "BC 4004-10-23T07:00:00Z"), (4004, "AD 4004-10-23T07:00:00Z"), (-4004, "BC 4005-10-23T07:00:00Z"), (4004, "AD 4004-10-23T07:00:00Z")]
         for (year, expected) in cases {
-            #expect(formatter.format(secondsSince1970: ICU4CSetup.date(year, 10, 23, 7, 0, 0), in: ICU4CSetup.zone) == expected, "\(year)")
+            #expect(formatter.format(secondsSince1970: TestSetup.date(year, 10, 23, 7, 0, 0), in: TestSetup.zone) == expected, "\(year)")
         }
     }
 
     @Test func testCreateInstanceForSkeleton() throws {
-        let date = ICU4CSetup.date(1998, 5, 25)
+        let date = TestSetup.date(1998, 5, 25)
         func text(_ skeleton: String, _ locale: String, _ calendar: String = "gregorian") throws -> String {
             try #require(full.dateFormat.formatter(skeleton: skeleton, calendarIdentifier: calendar, among: allCalendars, inLocaleIdentifier: locale))
-                .format(secondsSince1970: date, in: ICU4CSetup.zone)
+                .format(secondsSince1970: date, in: TestSetup.zone)
         }
         #expect(try text("yMMMMd", "en") == "May 25, 1998")
         #expect(try text("yMd", "en") == "5/25/1998")
@@ -403,7 +403,7 @@ extension ICU4CDateFormatTests {
     /// Midnight at 7 hours behind UTC, written at 3 hours behind UTC.
     @Test func testCreateInstanceForSkeletonWithCalendar() throws {
         let formatter = try #require(full.dateFormat.formatter(skeleton: "yMdHm", calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: "en"))
-        let date = Double(ICU4CSetup.day(1998, 5, 25) * 86_400 + 7 * 3600)
+        let date = Double(TestSetup.day(1998, 5, 25) * 86_400 + 7 * 3600)
         #expect(formatter.format(secondsSince1970: date, offsetFromUTC: -3 * 3600) == "5/25/1998, 04:00")
     }
 
@@ -420,7 +420,7 @@ extension ICU4CDateFormatTests {
     @Test func testChangeCalendar() throws {
         let pattern = try bestPattern("yMMMd", "en")
         let formatter = try #require(full.dateFormat.formatter(pattern: pattern, calendarIdentifier: "hebrew", among: allCalendars, inLocaleIdentifier: "en"))
-        #expect(formatter.format(secondsSince1970: ICU4CSetup.date(1998, 5, 25), in: ICU4CSetup.zone) == "Iyar 29, 5758")
+        #expect(formatter.format(secondsSince1970: TestSetup.date(1998, 5, 25), in: TestSetup.zone) == "Iyar 29, 5758")
     }
 
     /// A locale that is no language, and one of 1023 characters: a formatter, with the data of root, and no crash.
@@ -429,7 +429,7 @@ extension ICU4CDateFormatTests {
         long[1] = "-"
         for locale in ["notalanguage", String(long)] {
             let formatter = try #require(full.dateFormat.formatter(time: .medium, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: locale))
-            #expect(formatter.format(secondsSince1970: 0, in: ICU4CSetup.zone) == "16:00:00" && !formatter.isComplete)
+            #expect(formatter.format(secondsSince1970: 0, in: TestSetup.zone) == "16:00:00" && !formatter.isComplete)
         }
     }
 }
@@ -437,7 +437,7 @@ extension ICU4CDateFormatTests {
 /// TestTimeZoneDisplayName of dtfmttst.cpp: 669 cases, each a locale, a zone, a point in time, a pattern with one
 /// zone field, and the expected text (Tests/Golden/dtfmttst-zones.tsv, which Verification/dtfmttst_zones.py takes
 /// from the C++ file).
-@Suite struct ICU4CTimeZoneDisplayNameTests {
+@Suite struct TimeZoneDisplayNameTests {
     @Test func testTimeZoneDisplayName() throws {
         var done = 0
         var wrong: [String] = []
@@ -447,7 +447,7 @@ extension ICU4CDateFormatTests {
             let numbers = fields[2].split(whereSeparator: { "-T:Z".contains($0) }).map { Int($0)! }
             let date = Double(GregorianCalendar.daysFromCivil(numbers[0], numbers[1], numbers[2]) * 86_400 + numbers[3] * 3600 + numbers[4] * 60 + numbers[5])
             let zone = try #require(full.timeZones.zone(identifier: fields[1]), "\(fields[1])")
-            let text = try ICU4CSetup.formatter(fields[3], fields[0]).format(secondsSince1970: date, in: zone)
+            let text = try TestSetup.formatter(fields[3], fields[0]).format(secondsSince1970: date, in: zone)
             if text != fields[4] { wrong.append("\(fields[0]) \(fields[1]) \(fields[2]) \(fields[3]): \(text), expected \(fields[4])") }
             done += 1
         }
@@ -458,11 +458,11 @@ extension ICU4CDateFormatTests {
 
 /// erarulestest.cpp, the test of the Japanese eras. ICU4C asks its era rules for the era of a date; the
 /// library has no such object, so the era is the one of the fields of the Japanese calendar.
-@Suite struct ICU4CEraRulesTests {
+@Suite struct EraRulesTests {
     @Test func testJapanese() throws {
         let japanese = try #require(allCalendars.first { String(cString: $0.identifier) == "japanese" })
         func era(_ year: Int, _ month: Int, _ day: Int) throws -> (era: Int, year: Int) {
-            let fields = try #require(japanese.fields(secondsSince1970: Double(ICU4CSetup.day(year, month, day) * 86_400), offset: 0))
+            let fields = try #require(japanese.fields(secondsSince1970: Double(TestSetup.day(year, month, day) * 86_400), offset: 0))
             return (fields.era, fields.year)
         }
         let meiji = 232, heisei = 235
@@ -478,7 +478,7 @@ extension ICU4CDateFormatTests {
     }
 }
 
-extension ICU4CDateFormatTests {
+extension DateFormatTests {
     /// The day of the month as a name, from the pattern for a skeleton with "ddd". The zone is GMT.
     @Test func testDayNames() throws {
         let cases: [(String, String, Int, Int, String)] = [
@@ -494,32 +494,32 @@ extension ICU4CDateFormatTests {
         ]
         for (locale, skeleton, month, day, expected) in cases {
             let formatter = try #require(full.dateFormat.formatter(skeleton: skeleton, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: locale))
-            let date = Double(ICU4CSetup.day(2026, month, day) * 86_400)
+            let date = Double(TestSetup.day(2026, month, day) * 86_400)
             #expect(formatter.format(secondsSince1970: date) == expected, "\(locale) \(skeleton) \(month)/\(day)")
         }
     }
 }
 
 /// TestFormalChineseDate: a numbering system for each field of a pattern (ICU4C's override), "hans" written by rules.
-@Suite struct ICU4CFormalChineseDateTests {
+@Suite struct FormalChineseDateTests {
     @Test func TestFormalChineseDate() throws {
         let formatter = try #require(full.dateFormat.formatter(pattern: "y年M月d日", calendarIdentifier: "gregorian", among: allCalendars,
                                                                inLocaleIdentifier: "zh-CN", numbering: "y=hanidec;M=hans;d=hans"))
-        #expect(formatter.format(secondsSince1970: ICU4CSetup.date(2009, 7, 28), in: ICU4CSetup.zone) == "二〇〇九年七月二十八日")
+        #expect(formatter.format(secondsSince1970: TestSetup.date(2009, 7, 28), in: TestSetup.zone) == "二〇〇九年七月二十八日")
     }
 }
 
 /// miscdtfm.cpp test4117335: the era names of ja, and the long standard name of Asia/Tokyo, through patterns (the test
 /// reads DateFormatSymbols). Not here: the daylight name "日本夏時間", which the test reads from the table of zone
 /// names; formatted in 1950, when Japan had daylight saving time, ICU4C and the library both write "GMT+10:00".
-@Suite struct ICU4CDateFormatMiscTests {
+@Suite struct DateFormatMiscTests {
     @Test func test4117335() throws {
         let tokyo = try #require(full.timeZones.zone(identifier: "Asia/Tokyo"))
-        let eras = try ICU4CSetup.formatter("GGGG", "ja")
-        #expect(eras.format(secondsSince1970: ICU4CSetup.date(-100, 1, 1), in: tokyo) == "紀元前")
-        #expect(eras.format(secondsSince1970: ICU4CSetup.date(2000, 1, 1), in: tokyo) == "西暦")
-        let zone = try ICU4CSetup.formatter("zzzz", "ja")
-        #expect(zone.format(secondsSince1970: ICU4CSetup.date(2000, 1, 1), in: tokyo) == "日本標準時")
-        #expect(zone.format(secondsSince1970: ICU4CSetup.date(1950, 7, 1), in: tokyo) == "GMT+10:00")
+        let eras = try TestSetup.formatter("GGGG", "ja")
+        #expect(eras.format(secondsSince1970: TestSetup.date(-100, 1, 1), in: tokyo) == "紀元前")
+        #expect(eras.format(secondsSince1970: TestSetup.date(2000, 1, 1), in: tokyo) == "西暦")
+        let zone = try TestSetup.formatter("zzzz", "ja")
+        #expect(zone.format(secondsSince1970: TestSetup.date(2000, 1, 1), in: tokyo) == "日本標準時")
+        #expect(zone.format(secondsSince1970: TestSetup.date(1950, 7, 1), in: tokyo) == "GMT+10:00")
     }
 }

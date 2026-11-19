@@ -10,7 +10,7 @@ import Testing
 @testable import DateIntervals
 import TestSupport
 
-@Suite struct ICU4CDateIntervalTests {
+@Suite struct DateIntervalTests {
     static let data = LoadedData.full
     static let zone = data.timeZones.zone(identifier: "America/Los_Angeles")!
 
@@ -57,7 +57,7 @@ import TestSupport
 
     @Test func testYearFormats() throws {
         // April 26 and 28 of the year 113 (the Julian calendar), at the time of the clock: only the date shows.
-        let from = ICU4CSetup.date(113, 4, 26) * 1000, to = ICU4CSetup.date(113, 4, 28) * 1000
+        let from = TestSetup.date(113, 4, 26) * 1000, to = TestSetup.date(113, 4, 28) * 1000
         #expect(Self.format(try Self.formatter("en", "yyyyMd"), from, to) == "4/26/0113\u{2009}\u{2013}\u{2009}4/28/0113")
         #expect(Self.format(try Self.formatter("en", "yyMd"), from, to) == "4/26/13\u{2009}\u{2013}\u{2009}4/28/13")
         #expect(Self.format(try Self.formatter("en", "yMd"), from, to) == "4/26/113\u{2009}\u{2013}\u{2009}4/28/113")
@@ -130,7 +130,7 @@ import TestSupport
     @Test func testTicket21222GregorianEraDiff() throws {
         let gmt = try #require(Self.data.timeZones.zone(identifier: "GMT"))
         func date(_ year: Int, _ month: Int, _ day: Int) -> Double {
-            (Double(ICU4CSetup.day(year, month, day)) * 86_400 + 6 * 3600) * 1000
+            (Double(TestSetup.day(year, month, day)) * 86_400 + 6 * 3600) * 1000
         }
         let formatter = try Self.formatter("en", "h")
         // The year 124 BC is the year -123.
@@ -141,7 +141,7 @@ import TestSupport
 
     @Test func testTicket21222ROCEraDiff() throws {
         let gmt = try #require(Self.data.timeZones.zone(identifier: "GMT"))
-        func date(_ year: Int) -> Double { (Double(ICU4CSetup.day(year, 1, 2)) * 86_400 + 6 * 3600) * 1000 }
+        func date(_ year: Int) -> Double { (Double(TestSetup.day(year, 1, 2)) * 86_400 + 6 * 3600) * 1000 }
         let formatter = try Self.formatter("zh-Hant-TW", "h", calendar: "roc")
         #expect(Self.format(formatter, date(1912), date(1913), in: gmt) == "民國1/1/2 上午6時\u{2009}\u{2013}\u{2009}民國2/1/2 上午6時")
         #expect(Self.format(formatter, date(1911), date(1913), in: gmt) == "民國前1/1/2 上午6時\u{2009}\u{2013}\u{2009}民國2/1/2 上午6時")
@@ -150,7 +150,7 @@ import TestSupport
 
     @Test func testTicket21222JapaneseEraDiff() throws {
         let gmt = try #require(Self.data.timeZones.zone(identifier: "GMT"))
-        func date(_ month: Int, _ day: Int) -> Double { (Double(ICU4CSetup.day(2019, month, day)) * 86_400 + 6 * 3600) * 1000 }
+        func date(_ month: Int, _ day: Int) -> Double { (Double(TestSetup.day(2019, month, day)) * 86_400 + 6 * 3600) * 1000 }
         let formatter = try Self.formatter("ja", "h", calendar: "japanese")
         #expect(Self.format(formatter, date(5, 4), date(6, 5), in: gmt) == "R1/5/4 午前6時～R1/6/5 午前6時")
         #expect(Self.format(formatter, date(3, 2), date(4, 3), in: gmt) == "H31/3/2 午前6時～H31/4/3 午前6時")
@@ -171,7 +171,7 @@ import TestSupport
                          "hhmmzz", "hms", "dMMMMMy", "EEEEEdM"]
         let locales = ["en", "zh", "de", "ar", "en-GB", "fr", "it", "nl", "zh-TW", "ja", "pt-BR", "ru", "pl", "tr", "es", "ko", "sv", "fi", "da",
                        "pt-PT", "ro", "hu", "he", "in", "cs", "el", "no", "vi", "bg", "hr", "lt", "sk", "sl", "sr", "ca", "lv", "uk", "hi"]
-        let d = { (y: Int, m: Int, day: Int, h: Int, n: Int, s: Int) in ICU4CSetup.date(y, m, day, h, n, s) * 1000 }
+        let d = { (y: Int, m: Int, day: Int, h: Int, n: Int, s: Int) in TestSetup.date(y, m, day, h, n, s) * 1000 }
         let pairs = [(d(2007, 10, 10, 10, 10, 10), d(2008, 10, 10, 10, 10, 10)), (d(2007, 10, 10, 10, 10, 10), d(2007, 11, 10, 10, 10, 10)),
                      (d(2007, 11, 10, 10, 10, 10), d(2007, 11, 20, 10, 10, 10)), (d(2007, 1, 10, 10, 0, 10), d(2007, 1, 10, 14, 10, 10)),
                      (d(2007, 1, 10, 10, 0, 10), d(2007, 1, 10, 10, 20, 10)), (d(2007, 1, 10, 10, 10, 10), d(2007, 1, 10, 10, 10, 20))]

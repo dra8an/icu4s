@@ -8,7 +8,7 @@ import Testing
 @testable import Converters
 import TestSupport
 
-@Suite struct ICU4CConverterSelectorTests {
+@Suite struct ConverterSelectorTests {
     @Test func TestSelector() throws {
         let names = LoadedData.full.converterNames, tables = LoadedData.full.converterTables
         let available = Converter.available(names: names, tables: tables), count = available.count

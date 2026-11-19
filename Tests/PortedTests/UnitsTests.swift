@@ -6,7 +6,7 @@ import Testing
 @testable import Units
 import TestSupport
 
-@Suite struct ICU4CUnitsTests {
+@Suite struct UnitsTests {
     static let data = full.unitConversion.data
 
     /// testConverterWithCLDRTests: the test data of CLDR (Tests/Golden/cldr-unitsTest.txt, a copy of ICU4C's file).
@@ -19,9 +19,9 @@ import TestSupport
             guard fields.count == 5 else { continue }
             let (x, y) = (fields[1], fields[2])
             let expected = try #require(Double(fields[4].replacing(",", with: "")), "\(line)")
-            let source = try #require(ICU4CUnitsTests.data.unit(x), "\(x)"), target = try #require(ICU4CUnitsTests.data.unit(y), "\(y)")
-            #expect(ICU4CUnitsTests.data.convertibility(source, target) != .unconvertible, "\(x) \(y)")
-            let converter = try #require(UnitsConverter(source, target, ICU4CUnitsTests.data), "\(x) to \(y)")
+            let source = try #require(UnitsTests.data.unit(x), "\(x)"), target = try #require(UnitsTests.data.unit(y), "\(y)")
+            #expect(UnitsTests.data.convertibility(source, target) != .unconvertible, "\(x) \(y)")
+            let converter = try #require(UnitsConverter(source, target, UnitsTests.data), "\(x) to \(y)")
             let got = converter.convert(1000)
             #expect(abs(got - expected) <= 0.0001 * abs(expected), "1000 \(x) to \(y): \(got), expected \(expected)")
             // The scale of Beaufort has whole numbers: it does not come back (a known problem of the test data).
@@ -50,8 +50,8 @@ import TestSupport
             }
             amounts.append(try #require(Double(fields[fields.count - 2])))
             units.append(fields[fields.count - 1])
-            let unit = try #require(ICU4CUnitsTests.data.unit(inputUnit), "\(inputUnit)")
-            let router = try #require(UnitsRouter(input: unit, usage: usage, region: region, ICU4CUnitsTests.data), "\(line)")
+            let unit = try #require(UnitsTests.data.unit(inputUnit), "\(inputUnit)")
+            let router = try #require(UnitsRouter(input: unit, usage: usage, region: region, UnitsTests.data), "\(line)")
             let route = router.route(input)
             let (values, _) = route.converter.convert(input, round: nil)
             #expect(route.unit.serialized() == units.joined(separator: "-and-"), "\(line)")
@@ -72,40 +72,40 @@ import TestSupport
     }
 
     @Test func testExtractConvertibility() throws {
-        let cases = ICU4CUnitsTests.cases("convertibility")
+        let cases = UnitsTests.cases("convertibility")
         #expect(cases.count == 20)
         for fields in cases {
-            let source = try #require(ICU4CUnitsTests.data.unit(fields[1]), "\(fields[1])"), target = try #require(ICU4CUnitsTests.data.unit(fields[2]), "\(fields[2])")
+            let source = try #require(UnitsTests.data.unit(fields[1]), "\(fields[1])"), target = try #require(UnitsTests.data.unit(fields[2]), "\(fields[2])")
             let expected: ConversionData.Convertibility = fields[3] == "CONVERTIBLE" ? .convertible : fields[3] == "RECIPROCAL" ? .reciprocal : .unconvertible
-            #expect(ICU4CUnitsTests.data.convertibility(source, target) == expected, "\(fields[1]) to \(fields[2])")
+            #expect(UnitsTests.data.convertibility(source, target) == expected, "\(fields[1]) to \(fields[2])")
         }
     }
 
     /// The number of "per-100": a unit with one is a compound unit.
     @Test func testUnitsConstantsDenomenator() throws {
-        let cases = ICU4CUnitsTests.cases("constant")
+        let cases = UnitsTests.cases("constant")
         #expect(cases.count == 59)
         for fields in cases {
-            let unit = try #require(ICU4CUnitsTests.data.unit(fields[1]), "\(fields[1])")
+            let unit = try #require(UnitsTests.data.unit(fields[1]), "\(fields[1])")
             #expect(unit.constantDenominator == UInt64(fields[2]), "\(fields[1])")
             if unit.constantDenominator != 0 { #expect(unit.isCompound && !unit.isMixed, "\(fields[1])") }
         }
     }
 
     @Test func testUnitsConstantsDenomenator_getIdentifier() {
-        let cases = ICU4CUnitsTests.cases("identifier")
+        let cases = UnitsTests.cases("identifier")
         #expect(cases.count == 17)
-        for fields in cases { #expect(ICU4CUnitsTests.data.unit(fields[1])?.serialized() == fields[2], "\(fields[1])") }
+        for fields in cases { #expect(UnitsTests.data.unit(fields[1])?.serialized() == fields[2], "\(fields[1])") }
     }
 
     @Test func testConverter() throws {
-        let cases = ICU4CUnitsTests.cases("converter")
+        let cases = UnitsTests.cases("converter")
         #expect(cases.count == 83)
         func near(_ one: Double, _ other: Double, _ delta: Double) -> Bool { one == other || abs(one - other) <= delta }
         for fields in cases {
-            let source = try #require(ICU4CUnitsTests.data.unit(fields[1]), "\(fields[1])"), target = try #require(ICU4CUnitsTests.data.unit(fields[2]), "\(fields[2])")
+            let source = try #require(UnitsTests.data.unit(fields[1]), "\(fields[1])"), target = try #require(UnitsTests.data.unit(fields[2]), "\(fields[2])")
             let input = try #require(Double(fields[3])), expected = try #require(Double(fields[4]))
-            let converter = try #require(UnitsConverter(source, target, ICU4CUnitsTests.data), "\(fields[1]) to \(fields[2])")
+            let converter = try #require(UnitsConverter(source, target, UnitsTests.data), "\(fields[1]) to \(fields[2])")
             #expect(near(converter.convert(input), expected, expected == 0 ? 1e-12 : 1e-6 * abs(expected)), "\(fields): \(converter.convert(input))")
             #expect(near(converter.convertInverse(expected), input, input == 0 ? 1e-12 : 1e-6 * abs(input)), "\(fields) back: \(converter.convertInverse(expected))")
         }
@@ -119,8 +119,8 @@ import TestSupport
             ("fahrenheit", "fahrenheit", 1.0, 0, false), ("mile-per-gallon", "liter-per-100-kilometer", 0.00425143707, 0, true),
         ]
         for (from, to, rate, offset, reciprocal) in cases {
-            let source = try #require(ICU4CUnitsTests.data.unit(from)), target = try #require(ICU4CUnitsTests.data.unit(to))
-            let info = try #require(UnitsConverter(source, target, ICU4CUnitsTests.data)).info
+            let source = try #require(UnitsTests.data.unit(from)), target = try #require(UnitsTests.data.unit(to))
+            let info = try #require(UnitsConverter(source, target, UnitsTests.data)).info
             #expect(abs(info.rate - rate) <= (rate == 0 ? 1e-12 : 1e-6 * abs(rate)), "\(from) to \(to): the rate \(info.rate)")
             #expect(abs(info.offset - offset) <= (offset == 0 ? 1e-12 : 1e-6 * abs(offset)), "\(from) to \(to): the offset \(info.offset)")
             #expect(info.reciprocal == reciprocal, "\(from) to \(to)")
@@ -141,8 +141,8 @@ import TestSupport
             ("Negative number conversion", "yard", "mile-and-yard", -1800, [-1, -40], 1e-10),
         ]
         for (message, from, to, value, expected, accuracy) in cases {
-            let input = try #require(ICU4CUnitsTests.data.unit(from)), output = try #require(ICU4CUnitsTests.data.unit(to))
-            let converter = try #require(ComplexUnitsConverter(input: input, output: output, ICU4CUnitsTests.data), "\(message)")
+            let input = try #require(UnitsTests.data.unit(from)), output = try #require(UnitsTests.data.unit(to))
+            let converter = try #require(ComplexUnitsConverter(input: input, output: output, UnitsTests.data), "\(message)")
             let (values, _) = converter.convert(value, round: nil)
             #expect(values.count == 2 && values[0] == expected[0], "\(message) \(from): \(values)")
             if values.count == 2 { #expect(abs(values[1] - expected[1]) <= accuracy, "\(message) \(from): \(values)") }
@@ -151,10 +151,10 @@ import TestSupport
 
     /// The parts of a mixed unit come back in the order of the unit, whatever their sizes.
     @Test func testComplexUnitsConverterSorting() throws {
-        let meter = try #require(ICU4CUnitsTests.data.unit("meter"))
+        let meter = try #require(UnitsTests.data.unit("meter"))
         for (to, value, expected, accuracy) in [("inch-and-foot", 10.0, [9.70079, 32], 0.00001), ("inch-and-yard-and-foot", 100.0, [1.0079, 109, 1], 0.0001)] {
-            let output = try #require(ICU4CUnitsTests.data.unit(to))
-            let (values, index) = try #require(ComplexUnitsConverter(input: meter, output: output, ICU4CUnitsTests.data)).convert(value, round: nil)
+            let output = try #require(UnitsTests.data.unit(to))
+            let (values, index) = try #require(ComplexUnitsConverter(input: meter, output: output, UnitsTests.data)).convert(value, round: nil)
             #expect(values.count == expected.count && index == 0, "\(to): \(values)")
             for (one, other) in zip(values, expected) { #expect(abs(one - other) <= accuracy, "\(to): \(values)") }
         }
@@ -166,13 +166,13 @@ import TestSupport
         for (unit, expected) in [("kilogram-per-cubic-meter", "mass-density"), ("cubic-meter-per-kilogram", "specific-volume"), ("meter-per-second", "speed"),
                                  ("second-per-meter", "speed"), ("cubic-meter-per-meter", "consumption"), ("meter-per-cubic-meter", "consumption"),
                                  ("kilogram-meter-per-square-meter-square-second", "pressure")] {
-            #expect(ICU4CUnitsTests.data.quantity(of: try #require(ICU4CUnitsTests.data.unit(unit))) == expected, "\(unit)")
+            #expect(UnitsTests.data.quantity(of: try #require(UnitsTests.data.unit(unit))) == expected, "\(unit)")
         }
     }
 
     /// Every simple unit has a base unit, and a factor or a special scale.
     @Test func testGetAllConversionRates() throws {
-        let units = ICU4CMeasureUnitTests.data
+        let units = MeasureUnitTests.data
         var count = 0
         // The simple units are the units of CLDR's test data for conversion (and more).
         let text = try String(contentsOfFile: LoadedData.checkout + "/Tests/Golden/cldr-unitsTest.txt", encoding: .utf8)
@@ -182,7 +182,7 @@ import TestSupport
             if fields.count == 5, let unit = MeasureUnitImpl(fields[1], data: units) { for single in unit.singles { names.insert(single.name) } }
         }
         for name in names {
-            let info = try #require(ICU4CUnitsTests.data.info(name), "\(name)")
+            let info = try #require(UnitsTests.data.info(name), "\(name)")
             #expect(!info.baseUnit.isEmpty && (!info.factor.isEmpty || !info.special.isEmpty), "\(name)")
             count += 1
         }
@@ -206,11 +206,11 @@ import TestSupport
             ("AT person-height", "length", "person-height", "AT", "meter-and-centimeter", "meter-and-centimeter"),
         ]
         for (name, category, usage, region, biggest, smallest) in cases {
-            let preferences = try #require(ICU4CUnitsTests.data.preferences(category: category, usage: usage, region: region), "\(name)")
+            let preferences = try #require(UnitsTests.data.preferences(category: category, usage: usage, region: region), "\(name)")
             #expect(preferences.first?.unit == biggest && preferences.last?.unit == smallest, "\(name): \(preferences.map(\.unit))")
         }
         // A quantity with no preferences.
-        #expect(ICU4CUnitsTests.data.preferences(category: "nonsense", usage: "default", region: "001") == nil)
+        #expect(UnitsTests.data.preferences(category: "nonsense", usage: "default", region: "001") == nil)
     }
 
     @Test func thePublicConversion() {

@@ -9,7 +9,7 @@ import Testing
 @testable import Numbers
 import TestSupport
 
-@Suite struct ICU4CNumberDataDrivenTests {
+@Suite struct NumberDataDrivenTests {
     struct Outcome {
         var passed = 0
         var byTest: [String: Int] = [:]
@@ -179,7 +179,7 @@ import TestSupport
     }()
 
     @Test func formatting() {
-        let outcome = ICU4CNumberDataDrivenTests.outcome
+        let outcome = NumberDataDrivenTests.outcome
         #expect(outcome.wrong.isEmpty, "\(outcome.wrong.prefix(20).joined(separator: "\n"))")
         // 394 cases in 64 tests of the file (with the 13 of "test select", the plural form). 5 are cases that ICU4C does not pass.
         #expect(outcome.passed == 394 && outcome.byTest.count == 64 && outcome.leftOutByICU4C == 5, "\(outcome.passed) \(outcome.byTest.count)")
@@ -196,7 +196,7 @@ import TestSupport
 /// the decimal number here. The mode "unnecessary" (an error where rounding changes the number, "Inexact") is not in
 /// the library: its exact cases are formatted with the default mode, which gives the same text; the 4 "Inexact"
 /// cases are not run. The "parse" line is not run.
-@Suite struct ICU4CDecimalFormatDataDrivenTests {
+@Suite struct DecimalFormatDataDrivenTests {
     @Test func DataDrivenTests() throws {
         let text = try String(contentsOfFile: LoadedData.checkout + "/Tests/Golden/dcfmtest.txt", encoding: .utf8)
         let modes: [String: RoundingMode] = ["ceiling": .ceiling, "floor": .floor, "down": .down, "up": .up, "halfeven": .halfEven,

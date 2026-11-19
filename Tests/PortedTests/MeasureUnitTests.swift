@@ -8,10 +8,10 @@ import Testing
 @testable import MeasureUnits
 import TestSupport
 
-@Suite struct ICU4CMeasureUnitTests {
+@Suite struct MeasureUnitTests {
     static let data = UnitData(table: TableReader(table: full.unitFormat.units, locales: full.unitFormat.locales, kind: 10, name: "units"), locale: "en")
 
-    func normal(_ identifier: String) -> String? { MeasureUnitImpl(identifier, data: ICU4CMeasureUnitTests.data)?.serialized() }
+    func normal(_ identifier: String) -> String? { MeasureUnitImpl(identifier, data: MeasureUnitTests.data)?.serialized() }
 
     /// An identifier and its one form. (The empty identifier, the unit with no dimension of ICU4C, is no unit in the library.)
     @Test func TestIdentifiers() {
@@ -45,9 +45,9 @@ import TestSupport
 
     /// TestKilogramIdentifier: the kilogram is the gram with the prefix kilo.
     @Test func TestKilogramIdentifier() throws {
-        let kilogram = try #require(MeasureUnitImpl("kilogram", data: ICU4CMeasureUnitTests.data))
+        let kilogram = try #require(MeasureUnitImpl("kilogram", data: MeasureUnitTests.data))
         #expect(kilogram.singles.count == 1 && kilogram.singles[0].name == "gram" && kilogram.singles[0].prefix?.name == "kilo")
-        let microgram = try #require(MeasureUnitImpl("microgram", data: ICU4CMeasureUnitTests.data))
+        let microgram = try #require(MeasureUnitImpl("microgram", data: MeasureUnitTests.data))
         #expect(microgram.singles[0].name == "gram" && microgram.singles[0].prefix?.power == -6)
     }
 
@@ -178,7 +178,7 @@ import TestSupport
     }
 }
 
-extension ICU4CMeasureUnitTests {
+extension MeasureUnitTests {
     /// An identifier that is written another way gives the built-in unit.
     @Test func TestParseToBuiltIn() {
         let cases = [("meter-per-second-per-second", "meter-per-square-second"), ("meter-per-second-second", "meter-per-square-second"),

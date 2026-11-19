@@ -10,7 +10,7 @@ import Testing
 @testable import Converters
 import TestSupport
 
-@Suite struct ICU4CConversionTests {
+@Suite struct ConversionTests {
     struct Case {
         let fields: [String]
         var section: String { fields[0] }
@@ -19,7 +19,7 @@ import TestSupport
         var offsets: [Int32] { fields[5].isEmpty ? [] : fields[5].split(separator: ",").map { Int32($0)! } }
         var finalFlush: Bool { fields[6] != "0" }
         var error: ConversionError? { conversionErrorNames.first { $0.value == fields[8] }?.key }
-        var callback: [UInt16] { ICU4CConversionTests.units(fields[9]) }
+        var callback: [UInt16] { ConversionTests.units(fields[9]) }
     }
 
     static func units(_ hex: String) -> [UInt16] {
@@ -35,7 +35,7 @@ import TestSupport
     /// The cases of TestToUnicode, with the input all at once and in pieces of 1, 3 and 7 bytes.
     @Test func TestToUnicode() {
         var ran = 0, waiting = 0, getNext = 0, wrong: [String] = []
-        for one in ICU4CConversionTests.cases where one.section == "toUnicode" {
+        for one in ConversionTests.cases where one.section == "toUnicode" {
             guard var converter = ConversionTestsConverter(one.charset) else {
                 waiting += 1
                 continue
@@ -43,7 +43,7 @@ import TestSupport
             ran += 1
             let callback = String(decoding: one.callback, as: UTF16.self)
             if let first = callback.first, "?0.&".contains(first) { converter.toUnicodeCallback = conversionCallback(callback) }
-            let source = ICU4CConversionTests.bytes(one.fields[3]), expected = ICU4CConversionTests.units(one.fields[4])
+            let source = ConversionTests.bytes(one.fields[3]), expected = ConversionTests.units(one.fields[4])
             var conversion = converter.toUnicode()
             for step in [0, 1, 3, 7] {
                 var out = UnicodeOutput(), error: ConversionError?
@@ -57,7 +57,7 @@ import TestSupport
                 if out.units != expected { problems.append("text \(out.units.map { String($0, radix: 16) })") }
                 if step == 0 && !one.offsets.isEmpty && out.offsets != one.offsets { problems.append("offsets \(out.offsets)") }
                 if error != one.error { problems.append("error \(String(describing: error))") }
-                if error != nil && conversion.invalidBytes != ICU4CConversionTests.bytes(one.fields[10]) { problems.append("invalid \(conversion.invalidBytes)") }
+                if error != nil && conversion.invalidBytes != ConversionTests.bytes(one.fields[10]) { problems.append("invalid \(conversion.invalidBytes)") }
                 if !problems.isEmpty { wrong.append("\(one.charset) \(one.fields[3]) step \(step): \(problems.joined(separator: ", "))") }
                 if error != nil || !one.finalFlush { conversion.reset() }
             }
@@ -83,7 +83,7 @@ import TestSupport
     /// The cases of TestFromUnicode, with the input all at once and in pieces of 1, 3 and 7 units.
     @Test func TestFromUnicode() {
         var ran = 0, waiting = 0, fromUTF8 = 0, wrong: [String] = []
-        for one in ICU4CConversionTests.cases where one.section == "fromUnicode" {
+        for one in ConversionTests.cases where one.section == "fromUnicode" {
             guard var converter = ConversionTestsConverter(one.charset) else {
                 waiting += 1
                 continue
@@ -101,7 +101,7 @@ import TestSupport
             }
             let text = String(decoding: callback, as: UTF16.self)
             if let first = text.first, "?0.&".contains(first) { converter.fromUnicodeCallback = conversionCallback(text) }
-            let source = ICU4CConversionTests.units(one.fields[3]), expected = ICU4CConversionTests.bytes(one.fields[4])
+            let source = ConversionTests.units(one.fields[3]), expected = ConversionTests.bytes(one.fields[4])
             var conversion = converter.fromUnicode()
             for step in [0, 1, 3, 7] {
                 var out = BytesOutput(), error: ConversionError?
@@ -115,7 +115,7 @@ import TestSupport
                 if out.bytes != expected { problems.append("bytes \(out.bytes.map { String($0, radix: 16) })") }
                 if step == 0 && !one.offsets.isEmpty && out.offsets != one.offsets { problems.append("offsets \(out.offsets)") }
                 if error != one.error { problems.append("error \(String(describing: error))") }
-                if error != nil && conversion.invalidUnits != ICU4CConversionTests.units(one.fields[10]) { problems.append("invalid \(conversion.invalidUnits)") }
+                if error != nil && conversion.invalidUnits != ConversionTests.units(one.fields[10]) { problems.append("invalid \(conversion.invalidUnits)") }
                 if !problems.isEmpty { wrong.append("\(one.charset) \(one.fields[3]) step \(step): \(problems.joined(separator: ", "))") }
                 if error != nil || !one.finalFlush { conversion.reset() }
 
@@ -135,7 +135,7 @@ import TestSupport
                     error = toError ?? fromU.convert(pivot.units, flush: flush, into: &bytes).error
                     start = error == nil ? end : utf8.count
                 } while start < utf8.count
-                if bytes.bytes != expected || error != one.error || (error != nil && fromU.invalidUnits != ICU4CConversionTests.units(one.fields[10])) {
+                if bytes.bytes != expected || error != one.error || (error != nil && fromU.invalidUnits != ConversionTests.units(one.fields[10])) {
                     wrong.append("\(one.charset) \(one.fields[3]) utf8 step \(step): bytes \(bytes.bytes.map { String($0, radix: 16) }), error \(String(describing: error))")
                 }
             }
@@ -183,10 +183,10 @@ import TestSupport
     /// fallbacks).
     @Test func TestGetUnicodeSet() {
         var ran = 0, waiting = 0, wrong: [String] = []
-        for one in ICU4CConversionTests.cases where one.section == "getUnicodeSet" {
+        for one in ConversionTests.cases where one.section == "getUnicodeSet" {
             guard let converter = ConversionTestsConverter(one.charset),
-                  let included = ICU4CConversionTests.pattern(ICU4CConversionTests.units(one.fields[3])),
-                  let excluded = ICU4CConversionTests.pattern(ICU4CConversionTests.units(one.fields[4])) else {
+                  let included = ConversionTests.pattern(ConversionTests.units(one.fields[3])),
+                  let excluded = ConversionTests.pattern(ConversionTests.units(one.fields[4])) else {
                 waiting += 1
                 continue
             }

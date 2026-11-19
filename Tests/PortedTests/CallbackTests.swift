@@ -8,12 +8,12 @@ import Testing
 @testable import Converters
 import TestSupport
 
-@Suite struct ICU4CCallbackTests {
+@Suite struct CallbackTests {
     static let cases: [[String]] = golden("c-callback-cases.tsv").map { $0.split(separator: "\t", omittingEmptySubsequences: false).map(String.init) }
 
     @Test func callbackHelpers() {
         var wrong: [String] = []
-        for fields in ICU4CCallbackTests.cases {
+        for fields in CallbackTests.cases {
             let (function, kind, codepage) = (fields[0], fields[1], fields[2])
             guard var converter = Converter(named: codepage, names: LoadedData.full.converterNames, tables: LoadedData.full.converterTables) else {
                 wrong.append("\(function) \(codepage): no converter")
@@ -21,24 +21,24 @@ import TestSupport
             }
             let callback = conversionCallback(fields[3])
             if kind == "fromUnicode" { converter.fromUnicodeCallback = callback } else { converter.toUnicodeCallback = callback }
-            if !fields[4].isEmpty { converter.substitute = ICU4CConverterCTests.hex(fields[4], width: 2).map(UInt8.init) }
+            if !fields[4].isEmpty { converter.substitute = ConverterCTests.hex(fields[4], width: 2).map(UInt8.init) }
             let offsets = fields[7].isEmpty ? nil : fields[7].split(separator: ",").map { Int32($0)! }
             let expectedError = conversionErrorNames.first { $0.value == fields[8] }?.key
             for step in [0, 1] {
                 var problems: [String] = []
                 var error: ConversionError?
                 if kind == "fromUnicode" {
-                    let source = ICU4CConverterCTests.hex(fields[5], width: 4).map(UInt16.init)
+                    let source = ConverterCTests.hex(fields[5], width: 4).map(UInt16.init)
                     var conversion = converter.fromUnicode(), out = BytesOutput(), start = 0
                     repeat {
                         let end = step == 0 ? source.count : min(source.count, start + 1)
                         error = conversion.convert(Array(source[start..<end]), flush: end == source.count, into: &out).error
                         start = end
                     } while start < source.count && error == nil
-                    if out.bytes != ICU4CConverterCTests.hex(fields[6], width: 2).map(UInt8.init) { problems.append("bytes \(out.bytes.map { String($0, radix: 16) })") }
+                    if out.bytes != ConverterCTests.hex(fields[6], width: 2).map(UInt8.init) { problems.append("bytes \(out.bytes.map { String($0, radix: 16) })") }
                     if step == 0, let offsets, out.offsets != offsets { problems.append("offsets \(out.offsets)") }
                 } else {
-                    let source = ICU4CConverterCTests.hex(fields[5], width: 2).map(UInt8.init)
+                    let source = ConverterCTests.hex(fields[5], width: 2).map(UInt8.init)
                     var conversion = converter.toUnicode(), out = UnicodeOutput(), start = 0
                     repeat {
                         let end = step == 0 ? source.count : min(source.count, start + 1)
@@ -47,7 +47,7 @@ import TestSupport
                     } while start < source.count && error == nil
                     // The helper compares the expected number of units with its buffer, which it fills with U+FFFE
                     // first: expected U+FFFE after the output is no output.
-                    let expected = ICU4CConverterCTests.hex(fields[6], width: 4).map(UInt16.init)
+                    let expected = ConverterCTests.hex(fields[6], width: 4).map(UInt16.init)
                     let padded = out.units + [UInt16](repeating: 0xFFFE, count: max(0, expected.count - out.units.count))
                     if padded != expected { problems.append("units \(out.units.map { String($0, radix: 16) })") }
                     // As many offsets as units came out.
@@ -60,6 +60,6 @@ import TestSupport
             }
         }
         #expect(wrong == [])
-        #expect(ICU4CCallbackTests.cases.count == 142)
+        #expect(CallbackTests.cases.count == 142)
     }
 }

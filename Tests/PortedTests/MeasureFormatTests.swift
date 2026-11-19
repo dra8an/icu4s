@@ -7,7 +7,7 @@ import Testing
 import Units
 import TestSupport
 
-@Suite struct ICU4CMeasureFormatTests {
+@Suite struct MeasureFormatTests {
     @Test func oneMeasure() throws {
         var counts: [String: Int] = [:]
         for line in golden("measfmttest-cases.tsv") {
@@ -159,7 +159,7 @@ import TestSupport
 }
 
 
-extension ICU4CMeasureFormatTests {
+extension MeasureFormatTests {
     @Test func TestFormatSingleArg() throws {
         #expect(try #require(numberFormatter(skeleton: "measure-unit/length-foot unit-width-full-name", locale: "en")).format(3.5) == "3.5 feet")
     }

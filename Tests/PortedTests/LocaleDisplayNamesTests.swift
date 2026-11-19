@@ -56,7 +56,7 @@ private func wrong(_ test: String) -> [String] {
 }
 
 /// intltest/locnmtst.cpp
-@Suite struct ICU4CLocaleDisplayNamesTests {
+@Suite struct LocaleDisplayNamesTests {
     @Test func TestCreate() {
         #expect(displayNames("de_DE").localeDisplayName("de_DE") == "Deutsch (Deutschland)")
     }
@@ -172,7 +172,7 @@ private func wrong(_ test: String) -> [String] {
 }
 
 /// The display name tests of intltest/loctest.cpp.
-@Suite struct ICU4CLocaleTestDisplayNames {
+@Suite struct LocaleTestDisplayNames {
     /// 8 locales in English, French, Catalan and Greek: the names of the language, the script, the region, the
     /// variant and the locale. (Not here: the names in the default locale of the process.)
     @Test func TestDisplayNames() {
@@ -189,7 +189,7 @@ private func wrong(_ test: String) -> [String] {
 }
 
 /// The display name tests of cintltst/cloctst.c.
-@Suite struct ICU4CLocaleCTestDisplayNames {
+@Suite struct LocaleCTestDisplayNames {
     /// 9 locales in 4 languages; a language with no name; a locale with 2 keywords; a pattern that is not the
     /// default one. (Not here: the sizes of the buffers of the C functions.)
     @Test func TestDisplayNames() {

@@ -29,6 +29,7 @@ ICU 4 Swift: a modular, pure-Swift ICU. An app ships exactly the data it uses: d
 | `DataBuild/` | the Python data build: `build.py`, `tables.py` (format, keys, hashes), `cldr.py`, one `kind_*.py` per data kind |
 | `Data/full.pack` | all data (~19.7 MB), built from CLDR and ICU4C's mapping files |
 | `Verification/` | lists of inputs, comparison scripts (`compare_lines.py`, `*_icu_data.py`), the C++ oracles in `oracle/`, and the scripts that take test cases out of ICU4C's test files |
+| `Tests/LibraryTests`, `Tests/PortedTests`, `Tests/DataKitTests` | the library's own tests; ICU4C's tests ported to Swift, one file for each group of ICU4C test files, each test with ICU4C's name; the tests of the data tool |
 | `Tests/Golden/` | samples of ICU4C output, and cases taken from ICU4C's tests. `Scripts/verify-icu4c.sh` writes most of them. |
 | `work/` | not in git: CLDR (`work/cldr`), the verify run (`work/verify`), the example apps |
 | `experiments/02-icu4c-manifest/work/` | the ICU4C build used as oracle: `icu-full` (install) and `src/icu4c/source` (sources, data, tests) |

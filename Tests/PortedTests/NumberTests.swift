@@ -12,7 +12,7 @@ import TestSupport
 /// Ranges of numbers against ICU4C (Tests/Golden/ranges-icu4c.txt: the skeletons and pairs of Verification/range-skeletons.txt
 /// and range-pairs.txt, each collapse and identity fallback, in en, de, ar). The comparison of all identifiers is in
 /// Scripts/verify-icu4c.sh numbers.
-@Suite struct NumberRangeTests {
+@Suite struct NumberRangeGoldenTests {
     @Test func againstICU4C() throws {
         let collapses: [String: RangeCollapse] = ["auto": .auto, "none": .none, "unit": .unit, "all": .all]
         let fallbacks: [String: RangeIdentityFallback] = ["single": .singleValue, "approxOrSingle": .approximatelyOrSingleValue,
@@ -35,7 +35,7 @@ import TestSupport
 
 /// numbertest_range.cpp of ICU4C: the calls of assertFormatRange (Tests/Golden/numbertest-range-cases.tsv, taken out by
 /// Verification/numbertest_range_cases.py; the settings of each range formatter as a number skeleton).
-@Suite struct ICU4CNumberRangeTests {
+@Suite struct NumberRangeTests {
     func run(_ test: String, count: Int) throws {
         let collapses: [String: RangeCollapse] = ["auto": .auto, "none": .none, "unit": .unit, "all": .all]
         let fallbacks: [String: RangeIdentityFallback] = ["single": .singleValue, "approxOrSingle": .approximatelyOrSingleValue,
@@ -105,7 +105,7 @@ import TestSupport
 /// compactdecimalformattest.cpp of ICU4C: the tables of CheckLocale and CheckLocaleWithCurrency
 /// (Tests/Golden/compactdecimalformattest-cases.tsv, taken out by Verification/compactdecimalformattest_cases.py): a
 /// CompactDecimalFormat with at most 2 significant digits is the skeleton "compact-short @#".
-@Suite struct ICU4CCompactDecimalFormatTests {
+@Suite struct CompactDecimalFormatTests {
     func run(_ test: String, count: Int) throws {
         var done = 0, wrong: [String] = []
         for line in golden("compactdecimalformattest-cases.tsv") {
@@ -147,7 +147,7 @@ import TestSupport
     }
 }
 
-@Suite struct ICU4CNumberPermutationTests {
+@Suite struct NumberPermutationTests {
     /// numbertest_permutation.cpp with testdata/numberpermutationtest.txt: each skeleton is 3 settings; for each, 3 locales
     /// and the numbers 0, 91827.3645 and -0.22222. Tests/Golden/numberpermutationtest.txt is the file of ICU4C.
     @Test func testPermutations() throws {
@@ -177,7 +177,7 @@ import TestSupport
 /// numbertest_api.cpp: the cases of its tests that give a number skeleton, a locale, numbers and the expected texts
 /// (Tests/Golden/numbertest-api.tsv, which Verification/numbertest_api_cases.py takes from the C++ file).
 /// Each case is formatted with the skeleton and with the short form of the skeleton, as ICU4C does.
-@Suite struct ICU4CNumberFormatterApiTests {
+@Suite struct NumberFormatterApiTests {
     struct Result { var done = 0, notDone = 0, wrong: [String] = [] }
 
     static let results: [String: Result] = {
@@ -199,7 +199,7 @@ import TestSupport
     }()
 
     func check(_ test: String, done: Int, notDone: Int = 0) {
-        let result = ICU4CNumberFormatterApiTests.results[test] ?? Result()
+        let result = NumberFormatterApiTests.results[test] ?? Result()
         #expect(result.wrong == [], "\(test): \(result.wrong.count) wrong")
         #expect(result.done == done && result.notDone == notDone, "\(test): \(result.done) done, \(result.notDone) not done")
     }
@@ -233,8 +233,8 @@ import TestSupport
     }
 }
 
-/// The tests of numbertest_api.cpp that are not calls of its helpers (those are in ICU4CNumberFormatterApiTests).
-@Suite struct ICU4CNumberFormatterApiOtherTests {
+/// The tests of numbertest_api.cpp that are not calls of its helpers (those are in NumberFormatterApiTests).
+@Suite struct NumberFormatterApiOtherTests {
     func text(_ skeleton: String, _ value: Double, _ locale: String = "en-US") throws -> String {
         try #require(numberFormatter(skeleton: skeleton, locale: locale), "\(skeleton)").format(value)
     }
@@ -377,7 +377,7 @@ import TestSupport
 }
 
 /// numbertest_skeletons.cpp measurementSystemOverride: the keyword ms of the locale with a usage.
-@Suite struct ICU4CMeasurementSystemTests {
+@Suite struct MeasurementSystemTests {
     @Test func measurementSystemOverride() throws {
         let cases = [
             ("nn-NO", "wind", "0,34 m/s"), ("nn-NO-u-ms-metric", "wind", "0,34 m/s"), ("nn-NO-u-ms-ussystem", "wind", "0,76 mile/t"),
@@ -427,7 +427,7 @@ import TestSupport
 }
 
 /// cpluralrulestest.c, the C API of plural rules. A number formatted with "#0.00" ("1.00") has the form of its text.
-@Suite struct ICU4CPluralRulesCTests {
+@Suite struct PluralRulesCTests {
     @Test func TestPluralRules() throws {
         let cases: [(String, Double, String, String)] = [
             ("en", 0, "other", "other"), ("en", 0.5, "other", "other"), ("en", 1, "one", "other"), ("en", 1.5, "other", "other"), ("en", 2, "other", "other"),
@@ -478,7 +478,7 @@ import TestSupport
 
 /// unumberformattertst.c, the C API of the number formatter: the formats. The simple number formatter is a skeleton
 /// here (its operations on a number in place are not).
-@Suite struct ICU4CNumberFormatterCTests {
+@Suite struct NumberFormatterCTests {
     @Test func TestSkeletonFormatToString() throws {
         let formatter = try #require(numberFormatter(skeleton: "precision-integer currency/USD sign-accounting", locale: "en"))
         #expect(formatter.format(-444444) == "($444,444)")
@@ -521,7 +521,7 @@ import TestSupport
 }
 
 /// unumberrangeformattertst.c and currtest.c, the formats.
-@Suite struct ICU4CNumberRangeAndCurrencyCTests {
+@Suite struct NumberRangeAndCurrencyCTests {
     /// TestExampleCode and TestFormattedValue (the text; not the field positions).
     @Test func TestExampleCode() throws {
         let money = try #require(numberFormatter(skeleton: "currency/USD precision-integer", locale: "en-US"))
@@ -544,7 +544,7 @@ import TestSupport
 
 /// tufmtts.cpp, TimeUnitFormat: a time as a unit of measure, the full and the abbreviated style (unit-width-full-name
 /// and unit-width-short).
-@Suite struct ICU4CTimeUnitFormatTests {
+@Suite struct TimeUnitFormatTests {
     /// el-GR and el: 1 and 7 seconds, minutes, hours, days, months, years, in both styles (the short day is the full one).
     @Test func testGreekWithFallback() throws {
         let cases: [(Double, String, String)] = [
@@ -600,7 +600,7 @@ import TestSupport
 /// plurults.cpp: the tests that select with the rules of a locale. The rules that the tests make from a text of their
 /// own (`PluralRules::createRules` with keywords such as "a" or "s", and "within", "mod", "is") have no counterpart in
 /// the library, which reads only the rules of its data.
-@Suite struct ICU4CPluralRulesTests {
+@Suite struct PluralRulesTests {
     @Test func testOrdinal() {
         #expect(full.pluralRules.rules(.ordinal, inLocaleIdentifier: "en").category(for: 2.0) == .two)
     }

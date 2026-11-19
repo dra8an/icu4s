@@ -8,7 +8,7 @@ import Testing
 @testable import Converters
 import TestSupport
 
-@Suite struct ICU4CConverterCTests {
+@Suite struct ConverterCTests {
     static let cases: [[String]] = golden("c-test-cases.tsv").map { $0.split(separator: "\t", omittingEmptySubsequences: false).map(String.init) }
 
     /// A converter by the codepage name of a C test ("@test4": one of ICU4C's test data).
@@ -23,9 +23,9 @@ import TestSupport
 
     @Test func testConvertHelpers() {
         var wrong: [String] = []
-        for fields in ICU4CConverterCTests.cases {
+        for fields in ConverterCTests.cases {
             let (place, kind, codepage) = (fields[0], fields[1], fields[2])
-            guard var converter = ICU4CConverterCTests.converter(codepage) else {
+            guard var converter = ConverterCTests.converter(codepage) else {
                 wrong.append("\(place) \(codepage): no converter")
                 continue
             }
@@ -34,8 +34,8 @@ import TestSupport
             for step in 0...9 {
                 var problems: [String] = []
                 if kind == "fromUnicode" {
-                    let source = ICU4CConverterCTests.hex(fields[3], width: 4).map(UInt16.init)
-                    let expected = ICU4CConverterCTests.hex(fields[4], width: 2).map(UInt8.init)
+                    let source = ConverterCTests.hex(fields[3], width: 4).map(UInt16.init)
+                    let expected = ConverterCTests.hex(fields[4], width: 2).map(UInt8.init)
                     var conversion = converter.fromUnicode(), out = BytesOutput()
                     var start = 0, error: ConversionError?
                     repeat {
@@ -47,8 +47,8 @@ import TestSupport
                     if step == 0, let offsets, out.offsets != offsets { problems.append("offsets \(out.offsets)") }
                     if let error { problems.append("error \(error)") }
                 } else {
-                    let source = ICU4CConverterCTests.hex(fields[3], width: 2).map(UInt8.init)
-                    let expected = ICU4CConverterCTests.hex(fields[4], width: 4).map(UInt16.init)
+                    let source = ConverterCTests.hex(fields[3], width: 2).map(UInt8.init)
+                    let expected = ConverterCTests.hex(fields[4], width: 4).map(UInt16.init)
                     var conversion = converter.toUnicode(), out = UnicodeOutput()
                     var start = 0, error: ConversionError?
                     repeat {
@@ -64,7 +64,7 @@ import TestSupport
             }
         }
         #expect(wrong == [])
-        #expect(ICU4CConverterCTests.cases.count == 43)
+        #expect(ConverterCTests.cases.count == 43)
     }
 
     static let nextCases: [[String]] = golden("c-next-uchar-cases.tsv").map { $0.split(separator: "\t", omittingEmptySubsequences: false).map(String.init) }
@@ -77,9 +77,9 @@ import TestSupport
         let errorNames: [ConversionError: String] = [.illegalCharacter: "U_ILLEGAL_CHAR_FOUND", .invalidCharacter: "U_INVALID_CHAR_FOUND",
                                                          .truncatedCharacter: "U_TRUNCATED_CHAR_FOUND", .illegalEscapeSequence: "U_ILLEGAL_ESCAPE_SEQUENCE",
                                                          .unsupportedEscapeSequence: "U_UNSUPPORTED_ESCAPE_SEQUENCE"]
-        for fields in ICU4CConverterCTests.nextCases {
+        for fields in ConverterCTests.nextCases {
             let (function, kind, name) = (fields[0], fields[1], fields[2])
-            guard var converter = ICU4CConverterCTests.converter(name) else {
+            guard var converter = ConverterCTests.converter(name) else {
                 wrong.append("\(function) \(name): no converter")
                 continue
             }
@@ -89,7 +89,7 @@ import TestSupport
             case ".": converter.toUnicodeCallback = .stop
             default: break
             }
-            let bytes = ICU4CConverterCTests.hex(fields[4], width: 2).map(UInt8.init)
+            let bytes = ConverterCTests.hex(fields[4], width: 2).map(UInt8.init)
             var conversion = converter.toUnicode()
             var position = 0
             if kind == "error" {
@@ -116,7 +116,7 @@ import TestSupport
             }
         }
         #expect(wrong == [])
-        #expect(ICU4CConverterCTests.nextCases.count == 56)
+        #expect(ConverterCTests.nextCases.count == 56)
     }
 
     static let roundtripCases: [[String]] = golden("c-roundtrip-cases.tsv").map { $0.split(separator: "\t", omittingEmptySubsequences: false).map(String.init) }
@@ -126,13 +126,13 @@ import TestSupport
     /// over the bytes (TestGetNextUChar2022), and the bytes of the test to the text.
     @Test func testRoundtrips() throws {
         var wrong: [String] = []
-        for fields in ICU4CConverterCTests.roundtripCases {
+        for fields in ConverterCTests.roundtripCases {
             let (function, kind, name) = (fields[0], fields[1], fields[2])
-            guard let converter = ICU4CConverterCTests.converter(name) else {
+            guard let converter = ConverterCTests.converter(name) else {
                 wrong.append("\(function) \(name): no converter")
                 continue
             }
-            let text = ICU4CConverterCTests.hex(fields[3], width: 4).map(UInt16.init)
+            let text = ConverterCTests.hex(fields[3], width: 4).map(UInt16.init)
             guard let bytes = try? converter.encodeUnits(text), let back = try? converter.decodeUnits(bytes), Array(back.prefix(text.count)) == text else {
                 wrong.append("\(function) \(name): not the same text after the round trip")
                 continue
@@ -168,13 +168,13 @@ import TestSupport
             func isPrefix(_ got: [UInt32]) -> Bool { got.count <= codePoints.count && Array(codePoints.prefix(got.count)) == got && got.count >= codePoints.count - 1 }
             if !isPrefix(nextAll(bytes)) { wrong.append("\(function) \(name): getNextUChar") }
             if !fields[4].isEmpty {
-                let given = ICU4CConverterCTests.hex(fields[4], width: 2).map(UInt8.init)
+                let given = ConverterCTests.hex(fields[4], width: 2).map(UInt8.init)
                 if (try? converter.decodeUnits(given)).map({ Array($0.prefix(text.count)) }) != text { wrong.append("\(function) \(name): the bytes of the test") }
                 if !isPrefix(nextAll(given)) { wrong.append("\(function) \(name): getNextUChar over the bytes of the test") }
             }
         }
         #expect(wrong == [])
-        #expect(ICU4CConverterCTests.roundtripCases.count == 17)
+        #expect(ConverterCTests.roundtripCases.count == 17)
     }
 
     static let fallbackCases: [[String]] = golden("c-fallback-cases.tsv").map { $0.split(separator: "\t", omittingEmptySubsequences: false).map(String.init) }
@@ -184,9 +184,9 @@ import TestSupport
     /// compares the expected number of units with a buffer filled with U+FFFE first.
     @Test func testFallbackHelpers() {
         var wrong: [String] = []
-        for fields in ICU4CConverterCTests.fallbackCases {
+        for fields in ConverterCTests.fallbackCases {
             let (place, kind, codepage) = (fields[0], fields[1], fields[2])
-            guard var converter = ICU4CConverterCTests.converter(codepage) else {
+            guard var converter = ConverterCTests.converter(codepage) else {
                 wrong.append("\(place) \(codepage): no converter")
                 continue
             }
@@ -196,24 +196,24 @@ import TestSupport
                 var problems: [String] = []
                 var error: ConversionError?
                 if kind == "fromUnicode" {
-                    let source = ICU4CConverterCTests.hex(fields[3], width: 4).map(UInt16.init)
+                    let source = ConverterCTests.hex(fields[3], width: 4).map(UInt16.init)
                     var conversion = converter.fromUnicode(), out = BytesOutput(), start = 0
                     repeat {
                         let end = step == 0 ? source.count : min(source.count, start + step)
                         error = conversion.convert(Array(source[start..<end]), flush: end == source.count, into: &out).error
                         start = end
                     } while start < source.count && error == nil
-                    if out.bytes != ICU4CConverterCTests.hex(fields[4], width: 2).map(UInt8.init) { problems.append("bytes \(out.bytes.map { String($0, radix: 16) })") }
+                    if out.bytes != ConverterCTests.hex(fields[4], width: 2).map(UInt8.init) { problems.append("bytes \(out.bytes.map { String($0, radix: 16) })") }
                     if step == 0, let offsets, out.offsets != offsets { problems.append("offsets \(out.offsets)") }
                 } else {
-                    let source = ICU4CConverterCTests.hex(fields[3], width: 2).map(UInt8.init)
+                    let source = ConverterCTests.hex(fields[3], width: 2).map(UInt8.init)
                     var conversion = converter.toUnicode(), out = UnicodeOutput(), start = 0
                     repeat {
                         let end = step == 0 ? source.count : min(source.count, start + step)
                         error = conversion.convert(Array(source[start..<end]), flush: end == source.count, into: &out).error
                         start = end
                     } while start < source.count && error == nil
-                    let expected = ICU4CConverterCTests.hex(fields[4], width: 4).map(UInt16.init)
+                    let expected = ConverterCTests.hex(fields[4], width: 4).map(UInt16.init)
                     let padded = out.units + [UInt16](repeating: 0xFFFE, count: max(0, expected.count - out.units.count))
                     if padded != expected { problems.append("units \(out.units.map { String($0, radix: 16) })") }
                     if step == 0, let offsets, out.offsets != Array(offsets.prefix(out.offsets.count)) { problems.append("offsets \(out.offsets)") }
@@ -223,7 +223,7 @@ import TestSupport
             }
         }
         #expect(wrong == [])
-        #expect(ICU4CConverterCTests.fallbackCases.count == 49)
+        #expect(ConverterCTests.fallbackCases.count == 49)
     }
 }
 

@@ -7,7 +7,7 @@ import Testing
 @testable import Numbers
 import TestSupport
 
-@Suite struct ICU4CNumberRegressionTests {
+@Suite struct NumberRegressionTests {
     @Test func Test4088161() {
         var format = DecimalFormatModel(style: 0, "en-US")
         format.properties.setMinimumFractionDigits(0)

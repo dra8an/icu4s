@@ -6,7 +6,7 @@ import Testing
 @testable import Numbers
 import TestSupport
 
-@Suite struct ICU4CDecimalFormatAPITests {
+@Suite struct DecimalFormatAPITests {
     /// The grouping of "0" and "#,##0" in en, set off and on again (testAPI).
     @Test func testAPI() throws {
         var zero = try DecimalFormatModel("0", "en")

@@ -8,7 +8,7 @@ import Testing
 @testable import ICU4S
 import TestSupport
 
-@Suite struct ICU4CTimeZoneTests {
+@Suite struct TimeZoneTests {
     let now = Date().timeIntervalSince1970
 
     func zone(_ identifier: String) throws -> ICUTimeZone { try #require(full.timeZones.zone(identifier: identifier), "\(identifier)") }
@@ -27,7 +27,7 @@ import TestSupport
     /// PST on 30 April 1997: daylight time, 7 hours behind.
     @Test func TestVariousAPI518() throws {
         let pst = try zone("PST")
-        let day = ICU4CSetup.date(1997, 4, 30, in: pst)
+        let day = TestSetup.date(1997, 4, 30, in: pst)
         #expect(pst.totalOffset(atSecondsSince1970: day) == -7 * 3600 && pst.offset(atSecondsSince1970: day).daylight != 0)
     }
 
@@ -68,7 +68,7 @@ import TestSupport
 
     /// Lord Howe Island: daylight time of 30 minutes.
     @Test func TestFractionalDST() throws {
-        #expect(try zone("Australia/Lord_Howe").offset(atSecondsSince1970: ICU4CSetup.date(2024, 1, 15)).daylight == 1800)
+        #expect(try zone("Australia/Lord_Howe").offset(atSecondsSince1970: TestSetup.date(2024, 1, 15)).daylight == 1800)
     }
 
     @Test func TestHistorical() throws {
@@ -102,8 +102,8 @@ import TestSupport
     /// each point in time of the year that is not in daylight time.
     @Test func TestCasablancaNameAndOffset22041() throws {
         let zone = try zone("Africa/Casablanca")
-        let english = try ICU4CSetup.formatter("zzzz", "en")
-        for seconds in [ICU4CSetup.date(2024, 1, 15), ICU4CSetup.date(2024, 7, 15)] {
+        let english = try TestSetup.formatter("zzzz", "en")
+        for seconds in [TestSetup.date(2024, 1, 15), TestSetup.date(2024, 7, 15)] {
             #expect(!english.format(secondsSince1970: seconds, in: zone).contains("+02"), "\(seconds)")
         }
     }
@@ -120,7 +120,7 @@ import TestSupport
 
 /// ICU4C's regression tests of time zones (tzregts.cpp), the 4 with real zones; the other 16 build SimpleTimeZone
 /// objects with rules of their own, or are empty in C++.
-@Suite struct ICU4CTimeZoneRegressionTests {
+@Suite struct TimeZoneRegressionTests {
     func zone(_ identifier: String) throws -> ICUTimeZone { try #require(full.timeZones.zone(identifier: identifier), "\(identifier)") }
 
     /// Two zones of one identifier are two values, each with its own identifier.
@@ -150,13 +150,13 @@ import TestSupport
     /// 5 April 1998, 10:00 in PST: daylight time, so the offset is not the standard one.
     @Test func Test4126678() throws {
         let pst = try zone("PST")
-        let seconds = ICU4CSetup.date(1998, 4, 5, 10, in: pst)
+        let seconds = TestSetup.date(1998, 4, 5, 10, in: pst)
         #expect(pst.totalOffset(atSecondsSince1970: seconds) != pst.offset(atSecondsSince1970: seconds).standard)
     }
 
     /// A zone and an alias of it (US/Pacific) format the same.
     @Test func TestJ449() throws {
-        let formatter = try ICU4CSetup.formatter("MMM d yyyy hh:mm a zzz", "en")
+        let formatter = try TestSetup.formatter("MMM d yyyy hh:mm a zzz", "en")
         let with = try zone("America/Los_Angeles"), without = try zone("US/Pacific")
         #expect(with.identifier == "America/Los_Angeles" && without.identifier == "US/Pacific")
         #expect(formatter.format(secondsSince1970: 0, in: with) == formatter.format(secondsSince1970: 0, in: without))
@@ -167,7 +167,7 @@ import TestSupport
 /// clock in standard time, and from a time of the clock (getOffset with local = true: a time that the clock skips
 /// takes the offset before the change, a time that it shows twice the offset after it). The other zones of the test
 /// are SimpleTimeZone and RuleBasedTimeZone objects, and getOffsetFromLocal with its options has no counterpart.
-@Suite struct ICU4CTimeZoneOffsetLocalTests {
+@Suite struct TimeZoneOffsetLocalTests {
     @Test func TestGetOffsetAroundTransition() throws {
         let zone = try #require(full.timeZones.zone(identifier: "America/Los_Angeles"))
         let dates = [(4, 2, 1, 30), (4, 2, 2, 0), (4, 2, 2, 30), (4, 2, 3, 0), (4, 2, 3, 30),

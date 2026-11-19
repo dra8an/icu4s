@@ -11,7 +11,7 @@ import Testing
 import RelativeDateStyles
 import TestSupport
 
-@Suite struct ICU4CDataDrivenFormatTests {
+@Suite struct DataDrivenFormatTests {
     struct Case {
         let test: String, number: Int, locale: String, calendar: String, zone: String, spec: String, millis: Double?, expected: String
         /// A date from the current time: "RELATIVE_ADD:DATE=-1,HOUR_OF_DAY=17,MINUTE=0,SECOND=0", "RELATIVE_MILLIS=0".

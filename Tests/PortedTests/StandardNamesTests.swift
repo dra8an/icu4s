@@ -6,7 +6,7 @@ import Testing
 @testable import Converters
 import TestSupport
 
-@Suite struct ICU4CStandardNamesTests {
+@Suite struct StandardNamesTests {
     let names = LoadedData.full.converterNames
 
     @Test func TestStandardName() {

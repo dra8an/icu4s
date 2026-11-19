@@ -8,7 +8,7 @@ import Testing
 @testable import ICU4S
 import TestSupport
 
-@Suite struct ICU4CCalendarDataDrivenTests {
+@Suite struct CalendarDataDrivenTests {
     static let months = ["JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE", "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"]
 
     /// "NAME=value,..." as numbers; a month by its name is its number from 0. An empty value is the other set's.
@@ -45,7 +45,7 @@ import TestSupport
 /// ICU4C's test of the international calendars (intltest/incaltst.cpp), the tables of dates
 /// (Tests/Golden/incaltst-cases.tsv, taken out by Verification/incaltst_cases.py). ICU4C sets fields and reads the
 /// point in time, then the other way; the library reads fields from a point in time, which checks both.
-@Suite struct ICU4CInternationalCalendarTests {
+@Suite struct InternationalCalendarTests {
     static let cases = golden("incaltst-cases.tsv").map { $0.split(separator: "\t").map(String.init) }
 
     func fields(_ calendar: String, day: Int) throws -> DateFields {
@@ -59,7 +59,7 @@ import TestSupport
         let rows = Self.cases.filter { $0[0] == "quasi" }
         for row in rows {
             let n = row[2...].map { Int($0)! }
-            let got = try fields(row[1], day: ICU4CSetup.day(n[2], n[3] + 1, n[4]))
+            let got = try fields(row[1], day: TestSetup.day(n[2], n[3] + 1, n[4]))
             #expect(got.era == n[0] && got.year == n[1] && got.month == n[3] + 1 && got.day == n[4], "\(row)")
         }
         #expect(rows.count == 23)
@@ -70,7 +70,7 @@ import TestSupport
         let rows = Self.cases.filter { $0[0] == "persian" }
         for row in rows {
             let n = row[1...].map { Int($0)! }
-            let got = try fields("persian", day: ICU4CSetup.day(n[0], n[1], n[2]))
+            let got = try fields("persian", day: TestSetup.day(n[0], n[1], n[2]))
             #expect(got.year == n[3] && got.month == n[4] && got.day == n[5], "\(row)")
         }
         #expect(rows.count == 44)
@@ -94,7 +94,7 @@ import TestSupport
         let rows = Self.cases.filter { $0[0] == "jan1" }
         for row in rows {
             let n = row[1...].map { Int($0)! }
-            let got = try fields("persian", day: ICU4CSetup.day(n[2], n[3], n[4]))
+            let got = try fields("persian", day: TestSetup.day(n[2], n[3], n[4]))
             #expect(got.year == n[0] && got.month == 1 && got.day == 1, "\(row)")
             if got.daysInYear != 0 { #expect(got.daysInYear == (n[1] == 1 ? 366 : 365), "\(row) leap") }
         }
@@ -102,13 +102,13 @@ import TestSupport
     }
 
     func format(_ pattern: String, _ locale: String, _ calendar: String, _ milliseconds: Double) throws -> String {
-        try ICU4CSetup.formatter(pattern, locale, calendar: calendar).format(secondsSince1970: milliseconds / 1000, in: ICU4CSetup.zone)
+        try TestSetup.formatter(pattern, locale, calendar: calendar).format(secondsSince1970: milliseconds / 1000, in: TestSetup.zone)
     }
 
     /// simpleTest: the full date style.
     func fullDate(_ locale: String, _ calendar: String, _ milliseconds: Double) throws -> String {
-        try #require(LibraryTests.full.dateFormat.formatter(date: .full, calendarIdentifier: calendar, among: allCalendars, inLocaleIdentifier: locale))
-            .format(secondsSince1970: milliseconds / 1000, in: ICU4CSetup.zone)
+        try #require(TestSupport.full.dateFormat.formatter(date: .full, calendarIdentifier: calendar, among: allCalendars, inLocaleIdentifier: locale))
+            .format(secondsSince1970: milliseconds / 1000, in: TestSetup.zone)
     }
 
     @Test func TestBuddhistFormat() throws {
@@ -144,7 +144,7 @@ import TestSupport
     }
 
     @Test func TestPersianFormat() throws {
-        let day = ICU4CSetup.date(2007, 1, 18) * 1000
+        let day = TestSetup.date(2007, 1, 18) * 1000
         #expect(try format("MMMM d, yyyy G", "en-US", "persian", day) == "Dey 28, 1385 AP")
         #expect(try format("yy-MM-dd", "en-US", "persian", day) == "85-10-28")
     }
@@ -154,7 +154,7 @@ import TestSupport
 /// ICU4C's calendar test (intltest/caltest.cpp): the TestBasicConversion tests, the 23 fields of 18 calendars at
 /// one point in time (Tests/Golden/caltest-basic-conversion.tsv, taken out by Verification/caltest_cases.py), in
 /// English and GMT. The weeks (w, W, F, Y, e) are read through the formatter, as the library computes them there.
-@Suite struct ICU4CCalendarBasicConversionTests {
+@Suite struct CalendarBasicConversionTests {
     @Test func TestBasicConversion() throws {
         let gmt = try #require(full.timeZones.zone(identifier: "GMT"))
         let names = ["ERA", "YEAR", "MONTH", "WEEK_OF_YEAR", "WEEK_OF_MONTH", "DATE", "DAY_OF_YEAR", "DAY_OF_WEEK", "DAY_OF_WEEK_IN_MONTH",
@@ -166,7 +166,7 @@ import TestSupport
             let calendar = parts[0], milliseconds = Double(parts[1])!, expected = parts[2...].map { Int($0)! }
             let identifier = try #require(allCalendars.first { String(cString: $0.identifier) == calendar }, "\(calendar)")
             let f = try #require(identifier.fields(secondsSince1970: milliseconds / 1000, offset: 0))
-            let weeks = try ICU4CSetup.formatter("w|W|F|Y|e", "en", calendar: calendar).format(secondsSince1970: milliseconds / 1000, in: gmt)
+            let weeks = try TestSetup.formatter("w|W|F|Y|e", "en", calendar: calendar).format(secondsSince1970: milliseconds / 1000, in: gmt)
                 .split(separator: "|").map { Int($0)! }
             let msInDay = Int(milliseconds) % 86_400_000
             let have = [f.era, f.year, f.month - 1, weeks[0], weeks[1], f.day, f.dayOfYear, f.weekday + 1, weeks[2],
@@ -190,7 +190,7 @@ import TestSupport
         let f = try #require(try calendar("gregorian").fields(secondsSince1970: 28_800, offset: -28_800))
         #expect([f.era, f.year, f.month, f.day, f.dayOfYear, f.weekday + 1, f.hour, f.minute, f.second, f.millisecond, f.offset]
                 == [1, 1970, 1, 1, 1, 5, 0, 0, 0, 0, -28_800])
-        let weeks = try ICU4CSetup.formatter("w|W|F", "en-US").format(secondsSince1970: 28_800, in: ICU4CSetup.zone)
+        let weeks = try TestSetup.formatter("w|W|F", "en-US").format(secondsSince1970: 28_800, in: TestSetup.zone)
         #expect(weeks == "1|1|1")
     }
 
@@ -225,7 +225,7 @@ import TestSupport
         let gmt = try #require(full.timeZones.zone(identifier: "GMT"))
         for (locale, firstDay) in cases {
             // On a Sunday, e is 1 when the week starts on Sunday, 7 when it starts on Monday, ...
-            let e = Int(try ICU4CSetup.formatter("e", locale).format(secondsSince1970: sunday, in: gmt))!
+            let e = Int(try TestSetup.formatter("e", locale).format(secondsSince1970: sunday, in: gmt))!
             #expect((8 - e) % 7 + 1 == firstDay, "\(locale): e \(e)")
         }
     }
@@ -234,7 +234,7 @@ import TestSupport
 /// ICU4C's calcasts.cpp: Julian dates and their fields in the calendars islamic-civil, hebrew, indian, coptic,
 /// ethiopic and ethiopic-amete-alem, in GMT (Tests/Golden/calcasts-cases.tsv, taken out by
 /// Verification/calcasts_cases.py). ICU4C also sets the fields and reads the point in time; the library reads fields.
-@Suite struct ICU4CCalendarCaseTests {
+@Suite struct CalendarCaseTests {
     @Test func calendarCases() throws {
         var counts: [String: Int] = [:]
         for line in golden("calcasts-cases.tsv") {
@@ -269,21 +269,21 @@ import TestSupport
 /// milliseconds, each 1.1 times the last, and ±4,503,599,627,370,495. ICU4C's test formats and parses them back; the
 /// texts of ICU4C 80 are in Tests/Golden/extreme-dates-icu4c.txt (en, de, ja; written by its pattern oracle,
 /// Verification/oracle/icu_pattern.cpp, with the seconds that the file gives).
-@Suite struct ICU4CCalendarLimitTests {
+@Suite struct CalendarLimitTests {
     @Test func TestCalendarExtremeLimit() throws {
         let gmt = try #require(full.timeZones.zone(identifier: "GMT"))
         // Each line: the locale, the seconds given to ICU4C, its text.
         let lines = golden("extreme-dates-icu4c.txt").map { $0.split(separator: "\t", maxSplits: 2).map(String.init) }
         #expect(lines.count == 156)
         for line in lines {
-            let formatter = try ICU4CSetup.formatter("HH:mm:ss.SSS Z, EEEE, MMMM d, yyyy G", line[0])
+            let formatter = try TestSetup.formatter("HH:mm:ss.SSS Z, EEEE, MMMM d, yyyy G", line[0])
             #expect(formatter.format(secondsSince1970: Double(line[1])!, in: gmt) == line[2], "\(line[0]) \(line[1])")
         }
     }
 }
 
 /// ICU4C's calendar regression tests (calregts.cpp) that read fields; the others set fields, add or roll.
-@Suite struct ICU4CCalendarRegressionTests {
+@Suite struct CalendarRegressionTests {
     func gregorian(_ seconds: Double) throws -> DateFields {
         let calendar = try #require(allCalendars.first { String(cString: $0.identifier) == "gregorian" })
         return try #require(calendar.fields(secondsSince1970: seconds, offset: 0))
@@ -310,7 +310,7 @@ import TestSupport
             let f = try gregorian(milliseconds / 1000)
             #expect((0...23).contains(f.hour) && (0...59).contains(f.minute) && (0...59).contains(f.second) && (0...999).contains(f.millisecond)
                     && (1...31).contains(f.day) && f.offset == 0, "\(milliseconds)")
-            let text = try ICU4CSetup.formatter("a|h|w|W|F|Y", "en").format(secondsSince1970: milliseconds / 1000, in: try #require(full.timeZones.zone(identifier: "UTC")))
+            let text = try TestSetup.formatter("a|h|w|W|F|Y", "en").format(secondsSince1970: milliseconds / 1000, in: try #require(full.timeZones.zone(identifier: "UTC")))
             #expect(text.hasPrefix("AM|") || text.hasPrefix("PM|"), "\(milliseconds): \(text)")
         }
     }
@@ -319,7 +319,7 @@ import TestSupport
 
 /// The keywords fw and rg of a locale in the week of a calendar, and the calendar of a locale (calregts.cpp,
 /// ccaltst.c). ICU4C's days are 1 Sunday to 7 Saturday; here 0 to 6.
-@Suite struct ICU4CCalendarKeywordTests {
+@Suite struct CalendarKeywordTests {
     func week(_ locale: String, calendar: String = "gregorian") throws -> (firstWeekday: Int, minimalDays: Int) {
         try #require(full.dateFormat.formatter(pattern: "y", calendarIdentifier: calendar, among: allCalendars, inLocaleIdentifier: locale)).week
     }
@@ -331,7 +331,7 @@ import TestSupport
     }
 
     /// caltest.cpp TestFirstDayOfWeek, the cases with keywords (fw, rg, sd, ca); the calendar is the one that the
-    /// identifier asks for. The cases without keywords are in ICU4CCalendarLimitTests.
+    /// identifier asks for. The cases without keywords are in CalendarLimitTests.
     @Test func TestFirstDayOfWeekKeywords() throws {
         let cases: [(String, Int)] = [
             ("en-MV-u-ca-iso8601-fw-sun-rg-mvzzzz-sd-usca", 0), ("en-MV-u-ca-iso8601-fw-mon-rg-mvzzzz-sd-usca", 1),
@@ -381,7 +381,7 @@ import TestSupport
 
 /// ccaltst.c TestGetKeywordValuesForLocale: the calendars that a locale prefers, in order (commonlyUsed). Every
 /// one of them is a calendar of the library (the test's check against the list of all calendars).
-@Suite struct ICU4CCalendarPreferenceTests {
+@Suite struct CalendarPreferenceTests {
     @Test func TestGetKeywordValuesForLocale() throws {
         let cases: [(String, [String])] = [
             ("und", ["gregorian"]), ("en-US", ["gregorian"]), ("en-029", ["gregorian"]),

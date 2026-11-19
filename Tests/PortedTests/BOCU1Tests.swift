@@ -176,7 +176,7 @@ enum BOCU1Reference {
     }
 }
 
-@Suite struct ICU4CBOCU1Tests {
+@Suite struct BOCU1Tests {
     /// The bytes of each difference sort before those of the next one, and the lead byte gives their length.
     @Test func TestBOCU1RefDiff() {
         for diff in [0, 1, 65, 130, 30000, 1000000, -65, -130, -30000, -1000000] { _ = BOCU1Reference.writeDiff(diff) }
@@ -209,7 +209,7 @@ enum BOCU1Reference {
     }
 
     @Test func TestBOCU1() throws {
-        let strings = ICU4CBOCU1Tests.strings
+        let strings = BOCU1Tests.strings
         try roundtrip(strings.flatMap { $0 }, 1)
         try roundtrip(strings.flatMap { $0 + $0 }, 2)
         var text: [UInt16] = [], i = 1

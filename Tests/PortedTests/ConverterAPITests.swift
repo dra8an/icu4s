@@ -7,7 +7,7 @@ import Testing
 @testable import Converters
 import TestSupport
 
-@Suite struct ICU4CConverterAPITests {
+@Suite struct ConverterAPITests {
     static let names = LoadedData.full.converterNames
     static let tables = LoadedData.full.converterTables
 
@@ -333,7 +333,7 @@ import TestSupport
             (3, "LMBCS-11"), (3, "LMBCS-16"), (3, "LMBCS-17"), (3, "LMBCS-18"), (3, "LMBCS-19"),
         ]
         for (size, name) in cases {
-            let converter = try #require(ICU4CConverterCTests.converter(name), "\(name)")
+            let converter = try #require(ConverterCTests.converter(name), "\(name)")
             #expect(converter.maxCharSize == size, "\(name)")
         }
     }
