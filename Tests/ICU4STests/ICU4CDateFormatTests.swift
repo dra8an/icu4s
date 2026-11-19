@@ -9,6 +9,7 @@
 import Foundation
 import Testing
 @testable import ICU4S
+import ICU4SRelativeDateStyles
 import ICU4STestSupport
 
 /// What the tests of ICU4C set up before they run: the zone of the United States at the Pacific.
@@ -68,6 +69,51 @@ enum ICU4CSetup {
             formatter.capitalization = context
             #expect(formatter.format(secondsSince1970: 1_215_000_001.979, in: ICU4CSetup.zone) == expected, "\(locale) \(context)")
         }
+    }
+}
+
+/// TestRelative and TestRelativeClone: the full relative date style in en for 9 offsets from today; a word for
+/// -1, 0, 1 ("yesterday"), else the full date style. A formatter is a value, so a copy gives the same text.
+@Suite struct ICU4CRelativeDateFormatTests {
+    @Test func TestRelative() throws {
+        let tables = ICURelativeDateStyleFormat(names: full.dateFormat.names, patterns: full.dateFormat.patterns, numbers: full.dateFormat.numbers,
+                                                relative: full.relativeDateFormat.relative, regions: full.dateFormat.regions, locales: full.dateFormat.locales)
+        let relative = try #require(tables.formatter(date: .full, among: allCalendars, inLocaleIdentifier: "en"))
+        let plain = try #require(full.dateFormat.formatter(date: .full, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: "en"))
+        let now = 1_763_000_000.0
+        let words = [0: "today", -1: "yesterday", 1: "tomorrow"]
+        for delta in [0, -1, 1, 2, -2, 3, -3, 300, -300] {
+            let when = now + Double(delta) * 86_400
+            let expected = words[delta] ?? plain.format(secondsSince1970: when, in: ICU4CSetup.zone)
+            #expect(relative.format(secondsSince1970: when, in: ICU4CSetup.zone, now: now) == expected, "\(delta)")
+            // TestRelativeClone.
+            let copy = relative
+            #expect(copy.format(secondsSince1970: when, in: ICU4CSetup.zone, now: now) == expected, "\(delta) copy")
+        }
+    }
+}
+
+/// TestWallyWedel: for every zone, a "zzzz" name in the form "GMT+hh:mm" has the offset of the zone at that time.
+@Suite struct ICU4CZoneOffsetNameTests {
+    @Test func TestWallyWedel() throws {
+        let formatter = try ICU4CSetup.formatter("zzzz", "en-US")
+        let now = 1_763_000_000.0
+        var wrong: [String] = [], checked = 0
+        for identifier in full.timeZones.identifiers {
+            let zone = try #require(full.timeZones.zone(identifier: identifier))
+            let parts = zone.offset(atSecondsSince1970: now)
+            var offset = parts.standard + parts.daylight
+            let sign = offset < 0 ? "-" : "+"
+            offset = abs(offset)
+            var expected = sign + String(format: "%02d:%02d", offset / 3600, offset % 3600 / 60)
+            if offset % 60 != 0 { expected += String(format: ":%02d", offset % 60) }
+            let text = formatter.format(secondsSince1970: now, in: zone)
+            guard text.hasPrefix("GMT"), text.count != 3 else { continue }
+            checked += 1
+            if String(text.dropFirst(3)) != expected { wrong.append("\(identifier) \(expected) \(text)") }
+        }
+        #expect(wrong.isEmpty, "\(wrong.prefix(5))")
+        #expect(checked > 20, "\(checked)")
     }
 }
 
@@ -226,13 +272,18 @@ extension ICU4CDateFormatTests {
         }
     }
 
-    /// The first 6 cases. The other 10 have the keywords "rg" and "hc" in the locale, which the library does not read.
+    /// All 16 cases: the locales alone, with the keyword rg, with hc, and with both.
     @Test func testHourCycle() throws {
         let date = -845_601_267.742   // 16 March 1943, 3:45 PM
         let cases = [
             ("en-US", "Tuesday, March 16, 1943 at 3:45:32\u{202F}PM"), ("en-CA", "Tuesday, March 16, 1943 at 3:45:32\u{202F}p.m."),
             ("en-GB", "Tuesday, 16 March 1943 at 15:45:32"), ("en-AU", "Tuesday, 16 March 1943 at 3:45:32\u{202F}pm"),
             ("en-CO", "Tuesday, March 16, 1943 at 3:45:32\u{202F}PM"), ("en-MX", "Tuesday, March 16, 1943 at 3:45:32\u{202F}PM"),
+            ("en-us-u-rg-gbzzzz", "Tuesday, March 16, 1943 at 15:45:32"), ("en-us-u-rg-cazzzz", "Tuesday, March 16, 1943 at 3:45:32\u{202F}PM"),
+            ("en-ca-u-rg-uszzzz", "Tuesday, March 16, 1943 at 3:45:32\u{202F}p.m."), ("en-gb-u-rg-uszzzz", "Tuesday, 16 March 1943 at 3:45:32\u{202F}pm"),
+            ("en-gb-u-rg-cazzzz", "Tuesday, 16 March 1943 at 3:45:32\u{202F}pm"), ("en-gb-u-rg-auzzzz", "Tuesday, 16 March 1943 at 3:45:32\u{202F}pm"),
+            ("en-us-u-hc-h23", "Tuesday, March 16, 1943 at 15:45:32"), ("en-gb-u-hc-h12", "Tuesday, 16 March 1943 at 3:45:32\u{202F}pm"),
+            ("en-us-u-rg-gbzzzz-hc-h12", "Tuesday, March 16, 1943 at 3:45:32\u{202F}PM"), ("en-gb-u-rg-uszzzz-hc-h23", "Tuesday, 16 March 1943 at 15:45:32"),
         ]
         for (locale, expected) in cases {
             let formatter = try #require(full.dateFormat.formatter(date: .full, time: .medium, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: locale))
@@ -306,11 +357,13 @@ extension ICU4CDateFormatTests {
         #expect(try text("en-US") == "Monday, September 15, 1997 at 12:00:00\u{202F}AM Pacific Daylight Time")
     }
 
-    /// The case with Arabic digits. The other case has the keyword "numbers" in the locale, which the library does not read.
+    /// Arabic digits in ar-EG, and Latin digits with the keyword nu (ICU4C's "numbers=latn").
     @Test func testFormattingLocaleTimeSeparator() throws {
         let zone = try #require(full.timeZones.zone(identifier: "CET"))
-        let formatter = try #require(full.dateFormat.formatter(time: .short, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: "ar-EG"))
-        #expect(formatter.format(secondsSince1970: 874_266_720, in: zone) == "٩:٥٢ م")
+        for (locale, expected) in [("ar-EG", "٩:٥٢ م"), ("ar-EG-u-nu-latn", "9:52 م")] {
+            let formatter = try #require(full.dateFormat.formatter(time: .short, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: locale))
+            #expect(formatter.format(secondsSince1970: 874_266_720, in: zone) == expected, "\(locale)")
+        }
     }
 
     /// In Japanese, the medium and the short date are 10 characters, and a space is before the time.
