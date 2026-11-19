@@ -956,3 +956,23 @@ extension ICU4CNumberFormatCnumTests {
         }
     }
 }
+
+extension ICU4CNumberFormatCnumTests {
+    /// The formats of TestNumberFormat: the currency style of en-US, an amount in yen with that style
+    /// (unum_formatDoubleCurrency), and a decimal number of 30 digits with "#,##0.#########".
+    @Test func TestNumberFormat() throws {
+        let currency = DecimalFormatModel(style: 3, "en-US")
+        #expect(currency.format(100_000_000) == "$100,000,000.00")
+        #expect(currency.format(-10456.37) == "-$10,456.37")
+        #expect(DecimalFormatModel(style: 3, "en-US", currencyKeyword: "JPY").format(1234.56) == "¥1,235")
+        #expect(try DecimalFormatModel("#,##0.#########", "en").format(decimal: "12345678900987654321.1234567896") == "12,345,678,900,987,654,321.12345679")
+    }
+}
+
+extension ICU4CNumberFormatCnumTests {
+    /// TestNumberFormatPadding: the padding of a pattern with its own negative part (the pattern that ICU4C writes back is
+    /// not here).
+    @Test func TestNumberFormatPadding() throws {
+        #expect(try DecimalFormatModel("*x#,###,###,##0.0#;*x(###,###,##0.0#)", "en-US").format(-10456.37) == "xxxxx(10,456.37)")
+    }
+}
