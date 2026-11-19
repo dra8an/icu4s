@@ -1,0 +1,1112 @@
+# file	function	status	reason (by hand, 2026-11-19; see Verification/icu4c_test_audit.py)
+calcasts.cpp	IslamicCivil	cases	CalendarCaseTests: the Julian dates of its tables (Verification/calcasts_cases.py)
+calcasts.cpp	Indian	cases	CalendarCaseTests: the Julian dates of its tables (Verification/calcasts_cases.py)
+calcasts.cpp	Coptic	cases	CalendarCaseTests: the Julian dates of its tables (Verification/calcasts_cases.py)
+calcasts.cpp	Ethiopic	cases	CalendarCaseTests: the Julian dates of its tables (Verification/calcasts_cases.py)
+calregts.cpp	test4100311	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	test4074758	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	test4028518	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	test4031502	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	test4035301	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	test4040996	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	test4051765	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	test4061476	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	test4070502	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	test4071197	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	test4071385	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	test4073929	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	test4086724	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	test4096231	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	test4096539	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	test41003112	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	test4103271	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	test4106136	not applicable	Calendar::createInstance for each available locale; nothing formats or reads fields
+calregts.cpp	test4108764	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	test4114578	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	test4118384	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	test4125881	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	test4125892	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	test4141665	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	test4142933	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	test4145158	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	test4145983	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	test4147269	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	Test4149677	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	Test4162587	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	Test4165343	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	Test4166109	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	Test4167060	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	Test4197699	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	TestJ81	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	TestJ438	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	TestLeapFieldDifference	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	TestMalaysianInstance	not applicable	Calendar::createInstance for each available locale; nothing formats or reads fields
+calregts.cpp	test4059654	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	test4092362	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	TestWeekShift	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	TestTimeZoneTransitionAdd	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	TestDeprecates	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	TestT5555	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	TestT6745	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	TestT8057	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	TestT8596	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	Test9019	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	TestT9452	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	TestT11632	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	TestPersianCalOverflow	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	TestIslamicCalOverflow	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	TestWeekOfYear13548	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	Test13745	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	TestAsiaManilaAfterSetGregorianChange22043	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	TestExplicitCutoverMatchesDefault23489	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	TestWeekOfMonthInCutoverYear23489	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	TestDayOfYearRoundTripInCutoverYear23489	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	TestWeekOfMonthNon1582Cutover3350	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	TestWeekOfMonthOutOfRangeMonth3350	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	TestWeekOfMonthDefaultMonth3350	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	TestWeekOfMonthTimeZoneDependentCutover3350	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestDOW943	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestClonesUnique908	not applicable	Calendar objects: clone, getLocale, createInstance
+caltest.cpp	TestGregorianChange768	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestDisambiguation765	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestGMTvsLocal4064654	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestAddSetOrder621	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestAdd520	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestFieldSet4781	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestSecondsZero121	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestAddSetGet0610	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestFields060	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestDOWProgression	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestGenericAPI	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestAddRollExtensive	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestDOW_LOCALandYEAR_WOY	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestWOY	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestRog	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestYWOY	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestJD	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestDebug	not applicable	it checks ICU4C's own test framework (the udbg enum tables)
+caltest.cpp	Test6703	not applicable	Calendar objects: clone, getLocale, createInstance
+caltest.cpp	Test3785	missing	date format en@calendar=islamic with a pattern, 2 instants: portable
+caltest.cpp	Test1624	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestTimeStamp	not applicable	a timing loop of Calendar::getTime
+caltest.cpp	TestISO8601	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestAmbiguousWallTimeAPIs	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestRepeatedWallTime	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestSkippedWallTime	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestCloneLocale	not applicable	Calendar objects: clone, getLocale, createInstance
+caltest.cpp	TestIslamicUmAlQura	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestHebrewMonthValidation	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestWeekData	missing	first day and minimal days of 6 locale pairs are portable; the weekend types (getDayOfWeekType) need data icu4s does not have
+caltest.cpp	TestAddAcrossZoneTransition	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestChineseCalendarMapping	missing	Gregorian date to Chinese fields from a table: portable (the instant from the Gregorian date)
+caltest.cpp	TestTimeZoneInLocale	not applicable	the default time zone of a Calendar object from the locale's tz keyword
+caltest.cpp	TestBasicConversionISO8601	cases	CalendarBasicConversionTests.TestBasicConversion: the 23 fields of each calendar (Tests/Golden/caltest-basic-conversion.tsv)
+caltest.cpp	TestBasicConversionJapanese	cases	CalendarBasicConversionTests.TestBasicConversion: the 23 fields of each calendar (Tests/Golden/caltest-basic-conversion.tsv)
+caltest.cpp	TestBasicConversionBuddhist	cases	CalendarBasicConversionTests.TestBasicConversion: the 23 fields of each calendar (Tests/Golden/caltest-basic-conversion.tsv)
+caltest.cpp	TestBasicConversionTaiwan	cases	CalendarBasicConversionTests.TestBasicConversion: the 23 fields of each calendar (Tests/Golden/caltest-basic-conversion.tsv)
+caltest.cpp	TestBasicConversionPersian	cases	CalendarBasicConversionTests.TestBasicConversion: the 23 fields of each calendar (Tests/Golden/caltest-basic-conversion.tsv)
+caltest.cpp	TestBasicConversionIslamic	cases	CalendarBasicConversionTests.TestBasicConversion: the 23 fields of each calendar (Tests/Golden/caltest-basic-conversion.tsv)
+caltest.cpp	TestBasicConversionIslamicTBLA	cases	CalendarBasicConversionTests.TestBasicConversion: the 23 fields of each calendar (Tests/Golden/caltest-basic-conversion.tsv)
+caltest.cpp	TestBasicConversionIslamicCivil	cases	CalendarBasicConversionTests.TestBasicConversion: the 23 fields of each calendar (Tests/Golden/caltest-basic-conversion.tsv)
+caltest.cpp	TestBasicConversionIslamicRGSA	cases	CalendarBasicConversionTests.TestBasicConversion: the 23 fields of each calendar (Tests/Golden/caltest-basic-conversion.tsv)
+caltest.cpp	TestBasicConversionIslamicUmalqura	cases	CalendarBasicConversionTests.TestBasicConversion: the 23 fields of each calendar (Tests/Golden/caltest-basic-conversion.tsv)
+caltest.cpp	TestBasicConversionHebrew	cases	CalendarBasicConversionTests.TestBasicConversion: the 23 fields of each calendar (Tests/Golden/caltest-basic-conversion.tsv)
+caltest.cpp	TestBasicConversionChinese	cases	CalendarBasicConversionTests.TestBasicConversion: the 23 fields of each calendar (Tests/Golden/caltest-basic-conversion.tsv)
+caltest.cpp	TestBasicConversionDangi	cases	CalendarBasicConversionTests.TestBasicConversion: the 23 fields of each calendar (Tests/Golden/caltest-basic-conversion.tsv)
+caltest.cpp	TestBasicConversionIndian	cases	CalendarBasicConversionTests.TestBasicConversion: the 23 fields of each calendar (Tests/Golden/caltest-basic-conversion.tsv)
+caltest.cpp	TestBasicConversionCoptic	cases	CalendarBasicConversionTests.TestBasicConversion: the 23 fields of each calendar (Tests/Golden/caltest-basic-conversion.tsv)
+caltest.cpp	TestBasicConversionEthiopic	cases	CalendarBasicConversionTests.TestBasicConversion: the 23 fields of each calendar (Tests/Golden/caltest-basic-conversion.tsv)
+caltest.cpp	TestBasicConversionEthiopicAmeteAlem	cases	CalendarBasicConversionTests.TestBasicConversion: the 23 fields of each calendar (Tests/Golden/caltest-basic-conversion.tsv)
+caltest.cpp	TestGregorianCalendarInTemporalLeapYear	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestChineseCalendarInTemporalLeapYear	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestDangiCalendarInTemporalLeapYear	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestHebrewCalendarInTemporalLeapYear	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestIslamicCalendarInTemporalLeapYear	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestIslamicCivilCalendarInTemporalLeapYear	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestIslamicUmalquraCalendarInTemporalLeapYear	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestIslamicRGSACalendarInTemporalLeapYear	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestIslamicTBLACalendarInTemporalLeapYear	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestPersianCalendarInTemporalLeapYear	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestIndianCalendarInTemporalLeapYear	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestTaiwanCalendarInTemporalLeapYear	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestJapaneseCalendarInTemporalLeapYear	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestBuddhistCalendarInTemporalLeapYear	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestCopticCalendarInTemporalLeapYear	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestEthiopicCalendarInTemporalLeapYear	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestEthiopicAmeteAlemCalendarInTemporalLeapYear	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestChineseCalendarGetTemporalMonthCode	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestDangiCalendarGetTemporalMonthCode	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestHebrewCalendarGetTemporalMonthCode	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestCopticCalendarGetTemporalMonthCode	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestEthiopicCalendarGetTemporalMonthCode	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestEthiopicAmeteAlemCalendarGetTemporalMonthCode	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestGregorianCalendarSetTemporalMonthCode	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestChineseCalendarSetTemporalMonthCode	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestHebrewCalendarSetTemporalMonthCode	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestCopticCalendarSetTemporalMonthCode	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestEthiopicCalendarSetTemporalMonthCode	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestMostCalendarsOrdinalMonthSet	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestChineseCalendarOrdinalMonthSet	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestDangiCalendarOrdinalMonthSet	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestHebrewCalendarOrdinalMonthSet	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestCalendarAddOrdinalMonth	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestCalendarRollOrdinalMonth	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestLimitsOrdinalMonth	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestActualLimitsOrdinalMonth	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestMaxActualLimitsWithoutGet23006	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestClearMonth	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestDangiOverflowIsLeapMonthBetween22507	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestRollWeekOfYear	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	Test22633ChineseOverflow	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	Test22962ChineseOverflow	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	Test22962BuddhistOverflow	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	Test22633IndianOverflow	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	Test22633IslamicUmalquraOverflow	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	Test22633PersianOverflow	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	Test22633HebrewOverflow	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	Test22633AMPMOverflow	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	Test22633SetGetTimeOverflow	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	Test22633Set2FieldsGetTimeOverflow	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	Test22633SetAddGetTimeOverflow	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	Test22633SetRollGetTimeOverflow	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	Test22633AddTwiceGetTimeOverflow	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	Test22633RollTwiceGetTimeOverflow	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	Test22633HebrewLargeNegativeDay	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	Test23069HebrewHanukkah	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	Test23007HebrewYearZero	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	Test23070HebrewGaRadMaT	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	Test22441Year88369	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	Test22730JapaneseOverflow	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	Test22730CopticOverflow	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	Test22962ComputeJulianDayOverflow	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestAddOverflow	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	Test22750Roll	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestChineseCalendarComputeMonthStart	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	Test22962MonthAddOneOverflow	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+compactdecimalformattest.cpp	TestFieldPosition	not built	field positions (FieldPosition, FieldPositionIterator): icu4s gives the text only
+compactdecimalformattest.cpp	TestBug12975	not applicable	the body is empty or commented out in ICU4C
+displayoptions_test.cpp	testDisplayOptionsDefault	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+displayoptions_test.cpp	testDisplayOptionsEachElement	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+displayoptions_test.cpp	testDisplayOptionsUpdating	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+displayoptions_test.cpp	testDisplayOptionsGetIdentifier	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+displayoptions_test.cpp	testDisplayOptionsFromIdentifier	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+dtfmrgts.cpp	Test4029195	waiting	parsing (not planned yet; your decision)
+dtfmrgts.cpp	Test4056591	waiting	parsing (not planned yet; your decision)
+dtfmrgts.cpp	Test4059917	waiting	parsing (not planned yet; your decision)
+dtfmrgts.cpp	Test4060212	waiting	parsing (not planned yet; your decision)
+dtfmrgts.cpp	Test4061287	waiting	parsing (not planned yet; your decision)
+dtfmrgts.cpp	Test4071441	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+dtfmrgts.cpp	Test4073003	waiting	parsing (not planned yet; your decision)
+dtfmrgts.cpp	Test4089106	waiting	parsing (not planned yet; your decision)
+dtfmrgts.cpp	Test4100302	not applicable	Java serialization
+dtfmrgts.cpp	Test4103341	waiting	parsing (not planned yet; your decision)
+dtfmrgts.cpp	Test4104136	waiting	parsing (not planned yet; your decision)
+dtfmrgts.cpp	Test4104522	waiting	parsing (not planned yet; your decision)
+dtfmrgts.cpp	Test4106807	waiting	parsing (not planned yet; your decision)
+dtfmrgts.cpp	Test4108407	waiting	parsing (not planned yet; your decision)
+dtfmrgts.cpp	Test4134203	waiting	parsing (not planned yet; your decision)
+dtfmrgts.cpp	Test4151706	waiting	parsing (not planned yet; your decision)
+dtfmrgts.cpp	Test4162071	waiting	parsing (not planned yet; your decision)
+dtfmrgts.cpp	Test4182066	waiting	parsing (not planned yet; your decision)
+dtfmrgts.cpp	Test4210209	waiting	parsing (not planned yet; your decision)
+dtfmrgts.cpp	TestParsing	waiting	parsing (not planned yet; your decision)
+dtfmrgts.cpp	TestT10334	waiting	parsing (not planned yet; your decision)
+dtfmrgts.cpp	TestT10619	waiting	parsing (not planned yet; your decision)
+dtfmrgts.cpp	TestT10855	waiting	parsing (not planned yet; your decision)
+dtfmrgts.cpp	TestT10858	not built	a TimeZoneFormat object with a GMT pattern set by code
+dtfmrgts.cpp	TestT10906	waiting	parsing (not planned yet; your decision)
+dtfmtrtts.cpp	TestDateFormatRoundTrip	waiting	parsing (not planned yet; your decision)
+dtfmtrtts.cpp	TestCentury	waiting	parsing (not planned yet; your decision)
+dtfmttst.cpp	TestEquals	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+dtfmttst.cpp	TestTwoDigitYearDSTParse	waiting	parsing (not planned yet; your decision)
+dtfmttst.cpp	TestFieldPosition	not built	field positions (FieldPosition, FieldPositionIterator): icu4s gives the text only
+dtfmttst.cpp	TestPartialParse994	waiting	parsing (not planned yet; your decision)
+dtfmttst.cpp	TestRunTogetherPattern985	waiting	parsing (not planned yet; your decision)
+dtfmttst.cpp	TestRunTogetherPattern917	waiting	parsing (not planned yet; your decision)
+dtfmttst.cpp	TestCzechMonths459	waiting	parsing (not planned yet; your decision)
+dtfmttst.cpp	TestLetterDPattern212	waiting	parsing (not planned yet; your decision)
+dtfmttst.cpp	TestDayOfYearPattern195	waiting	parsing (not planned yet; your decision)
+dtfmttst.cpp	TestBadInput135	waiting	parsing (not planned yet; your decision)
+dtfmttst.cpp	TestBadInput135a	waiting	parsing (not planned yet; your decision)
+dtfmttst.cpp	TestTwoDigitYear	waiting	parsing (not planned yet; your decision)
+dtfmttst.cpp	TestDateFormatZone061	waiting	parsing (not planned yet; your decision)
+dtfmttst.cpp	TestDateFormatCalendar	waiting	parsing (not planned yet; your decision)
+dtfmttst.cpp	TestSpaceParsing	waiting	parsing (not planned yet; your decision)
+dtfmttst.cpp	TestExactCountFormat	waiting	parsing (not planned yet; your decision)
+dtfmttst.cpp	TestWhiteSpaceParsing	waiting	parsing (not planned yet; your decision)
+dtfmttst.cpp	TestInvalidPattern	waiting	parsing (not planned yet; your decision)
+dtfmttst.cpp	TestGreekMay	waiting	parsing (not planned yet; your decision)
+dtfmttst.cpp	TestHost	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+dtfmttst.cpp	TestZTimeZoneParsing	waiting	parsing (not planned yet; your decision)
+dtfmttst.cpp	TestHostClone	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+dtfmttst.cpp	TestHebrewClone	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+dtfmttst.cpp	TestDateFormatSymbolsClone	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+dtfmttst.cpp	TestTimeZoneInLocale	not applicable	the zone from the locale's tz keyword: in icu4s the zone is an argument (decision 71)
+dtfmttst.cpp	TestRoundtripWithCalendar	waiting	parsing (not planned yet; your decision)
+dtfmttst.cpp	Test6338	waiting	parsing (not planned yet; your decision)
+dtfmttst.cpp	TestGMTParsing	waiting	parsing (not planned yet; your decision)
+dtfmttst.cpp	Test6880	waiting	parsing (not planned yet; your decision)
+dtfmttst.cpp	TestNumberAsStringParsing	waiting	parsing (not planned yet; your decision)
+dtfmttst.cpp	TestStandAloneGMTParse	waiting	parsing (not planned yet; your decision)
+dtfmttst.cpp	TestParsePosition	waiting	parsing (not planned yet; your decision)
+dtfmttst.cpp	TestDotAndAtLeniency	waiting	parsing (not planned yet; your decision)
+dtfmttst.cpp	TestDateFormatLeniency	waiting	parsing (not planned yet; your decision)
+dtfmttst.cpp	TestParseMultiPatternMatch	waiting	parsing (not planned yet; your decision)
+dtfmttst.cpp	TestParseLeniencyAPIs	waiting	parsing (not planned yet; your decision)
+dtfmttst.cpp	TestNumberFormatOverride	not built	a number format object per field set by code (adoptNumberFormat); icu4s has the numbering-system form of it
+dtfmttst.cpp	TestDFSCreateForLocaleNonGregorianLocale	covered	DateFormatTests (testBogusLocaleAndLongLocale, testDFSCreateForLocale)
+dtfmttst.cpp	TestDFSCreateForLocaleWithCalendarInLocale	covered	DateFormatTests (testBogusLocaleAndLongLocale, testDFSCreateForLocale)
+dtfmttst.cpp	TestDayPeriodParsing	waiting	parsing (not planned yet; your decision)
+dtfmttst.cpp	TestParseRegression13744	waiting	parsing (not planned yet; your decision)
+dtfmttst.cpp	TestAdoptCalendarLeak	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+dtfmttst.cpp	Test20741_ABFields	not built	field positions (FieldPosition, FieldPositionIterator): icu4s gives the text only
+dtfmttst.cpp	Test22023_UTCWithMinusZero	missing	formats -1e-9 ms with 'h a' in UTC (checks only that it works): portable
+dtfmttst.cpp	TestNumericFieldStrictParse	waiting	parsing (not planned yet; your decision)
+dtfmttst.cpp	TestBogusLocale	waiting	parsing (not planned yet; your decision)
+dtfmttst.cpp	TestLongLocale	covered	DateFormatTests (testBogusLocaleAndLongLocale, testDFSCreateForLocale)
+dtfmttst.cpp	TestChineseCalendar23043	known difference	ICU4C's error beyond the Chinese year 70024 (known-differences.md)
+dtfmttst.cpp	TestInvalidStyles	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+dtifmtts.cpp	testAPI	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+dtifmtts.cpp	testFormatUserDII	not built	interval patterns set by code (DateIntervalInfo)
+dtifmtts.cpp	testSetIntervalPatternNoSideEffect	not built	interval patterns set by code (DateIntervalInfo)
+dtifmtts.cpp	testTicket12065	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+dtifmtts.cpp	testFormattedDateInterval	not built	field positions (FieldPosition, FieldPositionIterator): icu4s gives the text only
+dtifmtts.cpp	testTicket20710_FieldIdentity	not built	field positions (FieldPosition, FieldPositionIterator): icu4s gives the text only
+dtptngts.cpp	testAPI	waiting	decision 84: the public API of the pattern generator (skeletons, field names, date-time patterns, adding patterns)
+dtptngts.cpp	testStaticGetSkeleton	waiting	decision 84: the public API of the pattern generator (skeletons, field names, date-time patterns, adding patterns)
+dtptngts.cpp	testGetFieldDisplayNames	waiting	decision 84: the public API of the pattern generator (skeletons, field names, date-time patterns, adding patterns)
+dtptngts.cpp	testFallbackWithDefaultRootLocale	not applicable	the default locale of the process, an empty generator object
+dtptngts.cpp	testGetDefaultHourCycle_OnEmptyInstance	not applicable	the default locale of the process, an empty generator object
+dtptngts.cpp	testDateTimePatterns	waiting	decision 84: the public API of the pattern generator (skeletons, field names, date-time patterns, adding patterns)
+erarulestest.cpp	testAPIs	not applicable	EraRules, an internal class of ICU4C (the eras themselves are compared through the formats)
+incaltst.cpp	TestTypes	missing	the calendar of a locale (with ca and the region): portable in part with the preferred-calendar function (decision 83); the th_TH_TRADITIONAL cases are old forms
+incaltst.cpp	TestBug21043Indian	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+incaltst.cpp	TestBug21044Hebrew	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+incaltst.cpp	TestBug21045Islamic	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+incaltst.cpp	TestBug21046IslamicUmalqura	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+incaltst.cpp	TestJapanese3860	waiting	parsing (not planned yet; your decision)
+incaltst.cpp	TestConsistencyGregorian	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+incaltst.cpp	TestConsistencyCoptic	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+incaltst.cpp	TestConsistencyEthiopic	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+incaltst.cpp	TestConsistencyROC	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+incaltst.cpp	TestConsistencyChinese	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+incaltst.cpp	TestConsistencyDangi	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+incaltst.cpp	TestConsistencyBuddhist	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+incaltst.cpp	TestConsistencyEthiopicAmeteAlem	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+incaltst.cpp	TestConsistencyHebrew	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+incaltst.cpp	TestConsistencyIndian	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+incaltst.cpp	TestConsistencyIslamic	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+incaltst.cpp	TestConsistencyIslamicCivil	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+incaltst.cpp	TestConsistencyIslamicRGSA	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+incaltst.cpp	TestConsistencyIslamicTBLA	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+incaltst.cpp	TestConsistencyIslamicUmalqura	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+incaltst.cpp	TestConsistencyPersian	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+incaltst.cpp	TestConsistencyJapanese	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+incaltst.cpp	TestIslamicUmalquraCalendarSlow	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+incaltst.cpp	TestJapaneseLargeEra	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+itrbnf.cpp	TestEnglishSpellout	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+itrbnf.cpp	TestOrdinalAbbreviations	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+itrbnf.cpp	TestDurations	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+itrbnf.cpp	TestSpanishSpellout	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+itrbnf.cpp	TestFrenchSpellout	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+itrbnf.cpp	TestSwissFrenchSpellout	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+itrbnf.cpp	TestItalianSpellout	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+itrbnf.cpp	TestGermanSpellout	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+itrbnf.cpp	TestThaiSpellout	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+itrbnf.cpp	TestAPI	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+itrbnf.cpp	TestFractionalRuleSet	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+itrbnf.cpp	TestSwedishSpellout	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+itrbnf.cpp	TestBelgianFrenchSpellout	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+itrbnf.cpp	TestSmallValues	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+itrbnf.cpp	TestLocalizations	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+itrbnf.cpp	TestAllLocales	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+itrbnf.cpp	TestHebrewFraction	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+itrbnf.cpp	TestPortugueseSpellout	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+itrbnf.cpp	TestMultiplierSubstitution	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+itrbnf.cpp	TestSetDecimalFormatSymbols	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+itrbnf.cpp	TestPluralRules	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+itrbnf.cpp	TestMultiplePluralRules	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+itrbnf.cpp	TestInfinityNaN	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+itrbnf.cpp	TestVariableDecimalPoint	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+itrbnf.cpp	TestLargeNumbers	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+itrbnf.cpp	TestCompactDecimalFormatStyle	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+itrbnf.cpp	TestParseFailure	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+itrbnf.cpp	TestMinMaxIntegerDigitsIgnored	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+itrbnf.cpp	TestNorwegianSpellout	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+itrbnf.cpp	TestNumberingSystem	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+itrbnf.cpp	TestDFRounding	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+itrbnf.cpp	TestMemoryLeak22899	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+itrbnf.cpp	TestParseRuleDescriptorOverflow23002	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+itrbnf.cpp	TestInfiniteRecursion	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+itrbnf.cpp	testOmissionReplacementWithPluralRules	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+itrbnf.cpp	TestNullDereferenceWRITE23149	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+itrbnf.cpp	TestNullDereferenceREAD23184	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+itrbnf.cpp	TestUnparseableConflictingSubstitutions	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+itrbnf.cpp	TestAmbiguousDelimiter	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+itrbnf.cpp	TestDividedByZero	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+itrbnf.cpp	TestTurkishSpellout	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+itrbnf.cpp	TestNumeratorSubstitutionOverflow	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+itrbnf.cpp	TestRBNFDisabled	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+itrbnfp.cpp	TestParse	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+itrbnfp.cpp	TestNullRuleSet	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+itrbnfp.cpp	Test23407NullDereferenceREAD	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+itrbnfp.cpp	TestICU23144	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+itrbnfp.cpp	TestRBNFParseDisabled	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+itrbnfrt.cpp	TestEnglishSpelloutRT	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+itrbnfrt.cpp	TestDurationsRT	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+itrbnfrt.cpp	TestSpanishSpelloutRT	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+itrbnfrt.cpp	TestFrenchSpelloutRT	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+itrbnfrt.cpp	TestSwissFrenchSpelloutRT	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+itrbnfrt.cpp	TestItalianSpelloutRT	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+itrbnfrt.cpp	TestGermanSpelloutRT	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+itrbnfrt.cpp	TestSwedishSpelloutRT	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+itrbnfrt.cpp	TestDutchSpelloutRT	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+itrbnfrt.cpp	TestJapaneseSpelloutRT	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+itrbnfrt.cpp	TestRussianSpelloutRT	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+itrbnfrt.cpp	TestPortugueseSpelloutRT	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+itrbnfrt.cpp	TestRBNFDisabled	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+listformattertest.cpp	TestRoot	not built	list formatting (ListFormatter): not one of the components yet (only the unit list patterns are in the data)
+listformattertest.cpp	TestBogus	not built	list formatting (ListFormatter): not one of the components yet (only the unit list patterns are in the data)
+listformattertest.cpp	TestEnglish	not built	list formatting (ListFormatter): not one of the components yet (only the unit list patterns are in the data)
+listformattertest.cpp	TestEnglishUS	not built	list formatting (ListFormatter): not one of the components yet (only the unit list patterns are in the data)
+listformattertest.cpp	TestRussian	not built	list formatting (ListFormatter): not one of the components yet (only the unit list patterns are in the data)
+listformattertest.cpp	TestMalayalam	not built	list formatting (ListFormatter): not one of the components yet (only the unit list patterns are in the data)
+listformattertest.cpp	TestZulu	not built	list formatting (ListFormatter): not one of the components yet (only the unit list patterns are in the data)
+listformattertest.cpp	TestOutOfOrderPatterns	not built	list formatting (ListFormatter): not one of the components yet (only the unit list patterns are in the data)
+listformattertest.cpp	Test9946	not built	list formatting (ListFormatter): not one of the components yet (only the unit list patterns are in the data)
+listformattertest.cpp	TestEnglishGB	not built	list formatting (ListFormatter): not one of the components yet (only the unit list patterns are in the data)
+listformattertest.cpp	TestNynorsk	not built	list formatting (ListFormatter): not one of the components yet (only the unit list patterns are in the data)
+listformattertest.cpp	TestChineseTradHK	not built	list formatting (ListFormatter): not one of the components yet (only the unit list patterns are in the data)
+listformattertest.cpp	TestFieldPositionIteratorWith1Item	not built	list formatting (ListFormatter): not one of the components yet (only the unit list patterns are in the data)
+listformattertest.cpp	TestFieldPositionIteratorWith2Items	not built	list formatting (ListFormatter): not one of the components yet (only the unit list patterns are in the data)
+listformattertest.cpp	TestFieldPositionIteratorWith2ItemsPatternShift	not built	list formatting (ListFormatter): not one of the components yet (only the unit list patterns are in the data)
+listformattertest.cpp	TestFieldPositionIteratorWith3Items	not built	list formatting (ListFormatter): not one of the components yet (only the unit list patterns are in the data)
+listformattertest.cpp	TestFieldPositionIteratorWith3ItemsPatternShift	not built	list formatting (ListFormatter): not one of the components yet (only the unit list patterns are in the data)
+listformattertest.cpp	TestFormattedValue	not built	list formatting (ListFormatter): not one of the components yet (only the unit list patterns are in the data)
+listformattertest.cpp	TestDifferentStyles	not built	list formatting (ListFormatter): not one of the components yet (only the unit list patterns are in the data)
+listformattertest.cpp	TestCreateStyled	not built	list formatting (ListFormatter): not one of the components yet (only the unit list patterns are in the data)
+listformattertest.cpp	TestContextual	not built	list formatting (ListFormatter): not one of the components yet (only the unit list patterns are in the data)
+listformattertest.cpp	TestNextPosition	not built	list formatting (ListFormatter): not one of the components yet (only the unit list patterns are in the data)
+listformattertest.cpp	TestInt32Overflow	not built	list formatting (ListFormatter): not one of the components yet (only the unit list patterns are in the data)
+listformattertest.cpp	Test21871	not built	list formatting (ListFormatter): not one of the components yet (only the unit list patterns are in the data)
+localebuildertest.cpp	TestAddRemoveUnicodeLocaleAttribute	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+localebuildertest.cpp	TestAddRemoveUnicodeLocaleAttributeWellFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+localebuildertest.cpp	TestAddUnicodeLocaleAttributeIllFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+localebuildertest.cpp	TestLocaleBuilder	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+localebuildertest.cpp	TestLocaleBuilderBasic	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+localebuildertest.cpp	TestLocaleBuilderBasicWithExtensionsOnDefaultLocale	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+localebuildertest.cpp	TestPosixCases	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+localebuildertest.cpp	TestSetExtensionOthers	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+localebuildertest.cpp	TestSetExtensionPU	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+localebuildertest.cpp	TestSetExtensionT	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+localebuildertest.cpp	TestSetExtensionU	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+localebuildertest.cpp	TestSetExtensionValidateOthersIllFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+localebuildertest.cpp	TestSetExtensionValidateOthersWellFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+localebuildertest.cpp	TestSetExtensionValidatePUIllFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+localebuildertest.cpp	TestSetExtensionValidatePUWellFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+localebuildertest.cpp	TestSetExtensionValidateTIllFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+localebuildertest.cpp	TestSetExtensionValidateTWellFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+localebuildertest.cpp	TestSetExtensionValidateUIllFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+localebuildertest.cpp	TestSetExtensionValidateUWellFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+localebuildertest.cpp	TestSetLanguageIllFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+localebuildertest.cpp	TestSetLanguageWellFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+localebuildertest.cpp	TestSetLocale	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+localebuildertest.cpp	TestSetRegionIllFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+localebuildertest.cpp	TestSetRegionWellFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+localebuildertest.cpp	TestSetScriptIllFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+localebuildertest.cpp	TestSetScriptWellFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+localebuildertest.cpp	TestSetUnicodeLocaleKeywordIllFormedKey	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+localebuildertest.cpp	TestSetUnicodeLocaleKeywordIllFormedValue	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+localebuildertest.cpp	TestSetUnicodeLocaleKeywordWellFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+localebuildertest.cpp	TestSetVariantIllFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+localebuildertest.cpp	TestSetVariantWellFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+localebuildertest.cpp	TestChromiumBug557076207	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+localematchertest.cpp	testEmpty	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+localematchertest.cpp	testCopyErrorTo	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+localematchertest.cpp	testBasics	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+localematchertest.cpp	testSupportedDefault	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+localematchertest.cpp	testUnsupportedDefault	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+localematchertest.cpp	testNoDefault	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+localematchertest.cpp	testDemotion	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+localematchertest.cpp	testDirection	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+localematchertest.cpp	testMaxDistanceAndIsMatch	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+localematchertest.cpp	testMatch	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+localematchertest.cpp	testResolvedLocale	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+localematchertest.cpp	testDataDriven	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	TestBug11421	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+loctest.cpp	TestBasicGetters	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	TestVariantLengthLimit	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	TestSimpleResourceInfo	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	TestSimpleObjectStuff	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+loctest.cpp	TestPOSIXParsing	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	TestGetAvailableLocales	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+loctest.cpp	TestDataDirectory	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+loctest.cpp	TestISO3Fallback	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	TestGetLangsAndCountries	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	TestUninstalledISO3Names	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	TestAtypicalLocales	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	TestThaiCurrencyFormat	missing	a number format of the locale (th currency, zh percent): portable
+loctest.cpp	TestEuroSupport	not built	the currency of a region (ucurr_forLocale, ucurr_forLocaleAndDate): icu4s has no currency-by-region data yet
+loctest.cpp	TestToString	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	Test4139940	missing	a date format with a locale's full pattern: portable
+loctest.cpp	Test4143951	missing	the first day of the week of ru: portable (week data)
+loctest.cpp	Test4147315	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	Test4147317	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	Test4147552	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	TestVariantParsing	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	Test20639_DeprecatesISO3Language	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	Test4105828	missing	a number format of the locale (th currency, zh percent): portable
+loctest.cpp	TestSetIsBogus	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+loctest.cpp	TestParallelAPIValues	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+loctest.cpp	TestPseudoLocales	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	TestAddLikelySubtags	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	TestMinimizeSubtags	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	TestAddLikelyAndMinimizeSubtags	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	TestDataDrivenLikelySubtags	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	TestKeywordVariants	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	TestCreateUnicodeKeywords	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	TestKeywordVariantParsing	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	TestCreateKeywordSet	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	TestCreateKeywordSetEmpty	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	TestCreateKeywordSetWithPrivateUse	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	TestCreateUnicodeKeywordSet	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	TestCreateUnicodeKeywordSetEmpty	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	TestCreateUnicodeKeywordSetWithPrivateUse	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	TestGetKeywordValueStdString	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	TestGetUnicodeKeywordValueStdString	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	TestSetKeywordValueImp	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+loctest.cpp	TestSetKeywordValue	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	TestSetKeywordValueStringPiece	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	TestSetUnicodeKeywordValueStringPiece	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	TestGetBaseName	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	TestGetLocale	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+loctest.cpp	TestVariantWithOutCountry	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	TestCanonicalization	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	TestCurrencyByDate	not built	the currency of a region (ucurr_forLocale, ucurr_forLocaleAndDate): icu4s has no currency-by-region data yet
+loctest.cpp	TestGetVariantWithKeywords	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	TestIsRightToLeft	not built	the direction of a locale's script: icu4s has no such data yet
+loctest.cpp	TestBug13277	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	TestBug13554	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+loctest.cpp	TestBug20410	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	TestBug20900	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	TestChromiumBug451657601	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	TestLocaleCanonicalizationFromFile	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	TestKnownCanonicalizedListCorrect	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+loctest.cpp	TestConstructorAcceptsBCP47	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	TestForLanguageTag	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	TestForLanguageTagLegacyTagBug21676	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	TestToLanguageTag	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	TestToLanguageTagOmitTrue	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	TestMoveAssign	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+loctest.cpp	TestMoveCtor	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+loctest.cpp	TestBug20407iVariantPreferredValue	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	TestBug13417VeryLongLanguageTag	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	TestBug11053UnderlineTimeZone	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	TestUnd	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	TestUndScript	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	TestUndRegion	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	TestUndCAPI	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	TestRangeIterator	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+loctest.cpp	TestPointerConvertingIterator	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+loctest.cpp	TestTagConvertingIterator	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+loctest.cpp	TestCapturingTagConvertingIterator	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+loctest.cpp	TestSetUnicodeKeywordValueInLongLocale	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	TestSetUnicodeKeywordValueNullInLongLocale	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	TestCanonicalize	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	TestLeak21419	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	TestNullDereferenceWrite21597	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	TestLongLocaleSetKeywordAssign	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	TestLongLocaleSetKeywordMoveAssign	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+loctest.cpp	TestSierraLeoneCurrency21997	not built	the currency of a region (ucurr_forLocale, ucurr_forLocaleAndDate): icu4s has no currency-by-region data yet
+loctest.cpp	TestPayload	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+measfmttest.cpp	TestBasic	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+measfmttest.cpp	TestCompatible53	not applicable	the list of MeasureUnit factory functions of each ICU release (C++ API compatibility); the units are data in icu4s
+measfmttest.cpp	TestCompatible54	not applicable	the list of MeasureUnit factory functions of each ICU release (C++ API compatibility); the units are data in icu4s
+measfmttest.cpp	TestCompatible55	not applicable	the list of MeasureUnit factory functions of each ICU release (C++ API compatibility); the units are data in icu4s
+measfmttest.cpp	TestCompatible56	not applicable	the list of MeasureUnit factory functions of each ICU release (C++ API compatibility); the units are data in icu4s
+measfmttest.cpp	TestCompatible57	not applicable	the list of MeasureUnit factory functions of each ICU release (C++ API compatibility); the units are data in icu4s
+measfmttest.cpp	TestCompatible58	not applicable	the list of MeasureUnit factory functions of each ICU release (C++ API compatibility); the units are data in icu4s
+measfmttest.cpp	TestCompatible59	not applicable	the list of MeasureUnit factory functions of each ICU release (C++ API compatibility); the units are data in icu4s
+measfmttest.cpp	TestCompatible63	not applicable	the list of MeasureUnit factory functions of each ICU release (C++ API compatibility); the units are data in icu4s
+measfmttest.cpp	TestCompatible64	not applicable	the list of MeasureUnit factory functions of each ICU release (C++ API compatibility); the units are data in icu4s
+measfmttest.cpp	TestCompatible65	not applicable	the list of MeasureUnit factory functions of each ICU release (C++ API compatibility); the units are data in icu4s
+measfmttest.cpp	TestCompatible68	not applicable	the list of MeasureUnit factory functions of each ICU release (C++ API compatibility); the units are data in icu4s
+measfmttest.cpp	TestCompatible69	not applicable	the list of MeasureUnit factory functions of each ICU release (C++ API compatibility); the units are data in icu4s
+measfmttest.cpp	TestCompatible70	not applicable	the list of MeasureUnit factory functions of each ICU release (C++ API compatibility); the units are data in icu4s
+measfmttest.cpp	TestCompatible72	not applicable	the list of MeasureUnit factory functions of each ICU release (C++ API compatibility); the units are data in icu4s
+measfmttest.cpp	TestCompatible73	not applicable	the list of MeasureUnit factory functions of each ICU release (C++ API compatibility); the units are data in icu4s
+measfmttest.cpp	TestCompatible74	not applicable	the list of MeasureUnit factory functions of each ICU release (C++ API compatibility); the units are data in icu4s
+measfmttest.cpp	TestCompatible77	not applicable	the list of MeasureUnit factory functions of each ICU release (C++ API compatibility); the units are data in icu4s
+measfmttest.cpp	TestCompatible78	not applicable	the list of MeasureUnit factory functions of each ICU release (C++ API compatibility); the units are data in icu4s
+measfmttest.cpp	TestCompatible79	not applicable	the list of MeasureUnit factory functions of each ICU release (C++ API compatibility); the units are data in icu4s
+measfmttest.cpp	TestGetAvailable	not built	the list of units by type (MeasureUnit::getAvailable): the units are in the data, with no API to list them
+measfmttest.cpp	TestFieldPosition	not built	field positions (FieldPosition, FieldPositionIterator): icu4s gives the text only
+measfmttest.cpp	TestFieldPositionMultiple	not built	field positions (FieldPosition, FieldPositionIterator): icu4s gives the text only
+measfmttest.cpp	TestBadArg	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+measfmttest.cpp	TestEquality	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+measfmttest.cpp	TestInternalMeasureUnitImpl	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+measfmttest.cpp	TestMeasureEquality	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+measfmttest.cpp	TestMeasureUnitMove	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+miscdtfm.cpp	test4097450	waiting	parsing (not planned yet; your decision)
+miscdtfm.cpp	test4099975	not built	date symbols set by code (DateFormatSymbols setters)
+nmfmtrt.cpp	start	waiting	parsing (not planned yet; your decision)
+numbertest_affixutils.cpp	testEscape	not applicable	internal classes of ICU4C's formatter (affixes, modifiers, double conversion); their effect is in the texts compared with ICU4C
+numbertest_affixutils.cpp	testUnescape	not applicable	internal classes of ICU4C's formatter (affixes, modifiers, double conversion); their effect is in the texts compared with ICU4C
+numbertest_affixutils.cpp	testContainsReplaceType	not applicable	internal classes of ICU4C's formatter (affixes, modifiers, double conversion); their effect is in the texts compared with ICU4C
+numbertest_affixutils.cpp	testInvalid	not applicable	internal classes of ICU4C's formatter (affixes, modifiers, double conversion); their effect is in the texts compared with ICU4C
+numbertest_affixutils.cpp	testUnescapeWithSymbolProvider	not applicable	internal classes of ICU4C's formatter (affixes, modifiers, double conversion); their effect is in the texts compared with ICU4C
+numbertest_api.cpp	unitSkeletons	not built	writing a skeleton back (its normal form, toSkeleton)
+numbertest_api.cpp	unitUsageErrorCodes	missing	units by identifier, the keyword mu, and the errors of units that do not convert: portable
+numbertest_api.cpp	unitInflections	missing	the grammatical case and noun class of unit names: the data has them; portable if the formatter takes a case
+numbertest_api.cpp	unitNounClass	missing	the grammatical case and noun class of unit names: the data has them; portable if the formatter takes a case
+numbertest_api.cpp	unitNotConvertible	missing	units by identifier, the keyword mu, and the errors of units that do not convert: portable
+numbertest_api.cpp	unitLocaleTags	missing	units by identifier, the keyword mu, and the errors of units that do not convert: portable
+numbertest_api.cpp	toFormat	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+numbertest_api.cpp	copyMove	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+numbertest_api.cpp	localPointerCAPI	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+numbertest_api.cpp	toObject	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+numbertest_api.cpp	microPropsInternals	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+numbertest_api.cpp	formatUnitsAliases	missing	units by identifier, the keyword mu, and the errors of units that do not convert: portable
+numbertest_api.cpp	formatArbitraryConstant	missing	units by identifier, the keyword mu, and the errors of units that do not convert: portable
+numbertest_api.cpp	TestPortionFormat	missing	units by identifier, the keyword mu, and the errors of units that do not convert: portable
+numbertest_api.cpp	testIssue22378	missing	units by identifier, the keyword mu, and the errors of units that do not convert: portable
+numbertest_decimalquantity.cpp	testDecimalQuantityBehaviorStandalone	not applicable	the storage of ICU4C's DecimalQuantity (bytes or a long, decNumber allocation); icu4s stores the number another way
+numbertest_decimalquantity.cpp	testSwitchStorage	not applicable	the storage of ICU4C's DecimalQuantity (bytes or a long, decNumber allocation); icu4s stores the number another way
+numbertest_decimalquantity.cpp	testCopyMove	not applicable	the storage of ICU4C's DecimalQuantity (bytes or a long, decNumber allocation); icu4s stores the number another way
+numbertest_decimalquantity.cpp	testAppend	not applicable	the storage of ICU4C's DecimalQuantity (bytes or a long, decNumber allocation); icu4s stores the number another way
+numbertest_decimalquantity.cpp	testConvertToAccurateDouble	missing	the behaviour of the decimal number (exact doubles, fits in a long, maximum digits, exponents): portable to the library's DecimalQuantity (package type)
+numbertest_decimalquantity.cpp	testUseApproximateDoubleWhenAble	missing	the behaviour of the decimal number (exact doubles, fits in a long, maximum digits, exponents): portable to the library's DecimalQuantity (package type)
+numbertest_decimalquantity.cpp	testFitsInLong	missing	the behaviour of the decimal number (exact doubles, fits in a long, maximum digits, exponents): portable to the library's DecimalQuantity (package type)
+numbertest_decimalquantity.cpp	testMaxDigits	missing	the behaviour of the decimal number (exact doubles, fits in a long, maximum digits, exponents): portable to the library's DecimalQuantity (package type)
+numbertest_decimalquantity.cpp	testSuppressedExponentUnchangedByInitialScaling	missing	the behaviour of the decimal number (exact doubles, fits in a long, maximum digits, exponents): portable to the library's DecimalQuantity (package type)
+numbertest_decimalquantity.cpp	testToFractionLongWithExtremeScale	missing	the behaviour of the decimal number (exact doubles, fits in a long, maximum digits, exponents): portable to the library's DecimalQuantity (package type)
+numbertest_decimalquantity.cpp	testDecimalQuantityParseFormatRoundTrip	missing	the behaviour of the decimal number (exact doubles, fits in a long, maximum digits, exponents): portable to the library's DecimalQuantity (package type)
+numbertest_decimalquantity.cpp	testDecNumAllocationFailure	not applicable	the storage of ICU4C's DecimalQuantity (bytes or a long, decNumber allocation); icu4s stores the number another way
+numbertest_doubleconversion.cpp	testDoubleConversionApi	not applicable	internal classes of ICU4C's formatter (affixes, modifiers, double conversion); their effect is in the texts compared with ICU4C
+numbertest_modifiers.cpp	testConstantAffixModifier	not applicable	internal classes of ICU4C's formatter (affixes, modifiers, double conversion); their effect is in the texts compared with ICU4C
+numbertest_modifiers.cpp	testConstantMultiFieldModifier	not applicable	internal classes of ICU4C's formatter (affixes, modifiers, double conversion); their effect is in the texts compared with ICU4C
+numbertest_modifiers.cpp	testSimpleModifier	not applicable	internal classes of ICU4C's formatter (affixes, modifiers, double conversion); their effect is in the texts compared with ICU4C
+numbertest_modifiers.cpp	testCurrencySpacingEnabledModifier	not applicable	internal classes of ICU4C's formatter (affixes, modifiers, double conversion); their effect is in the texts compared with ICU4C
+numbertest_parse.cpp	testBasic	waiting	parsing (not planned yet; your decision)
+numbertest_parse.cpp	testSeriesMatcher	waiting	parsing (not planned yet; your decision)
+numbertest_parse.cpp	testCombinedCurrencyMatcher	waiting	parsing (not planned yet; your decision)
+numbertest_parse.cpp	testAffixPatternMatcher	waiting	parsing (not planned yet; your decision)
+numbertest_parse.cpp	test20360_BidiOverflow	waiting	parsing (not planned yet; your decision)
+numbertest_parse.cpp	testInfiniteRecursion	waiting	parsing (not planned yet; your decision)
+numbertest_patternmodifier.cpp	testBasic	not applicable	internal classes of ICU4C's formatter (affixes, modifiers, double conversion); their effect is in the texts compared with ICU4C
+numbertest_patternmodifier.cpp	testPatternWithNoPlaceholder	not applicable	internal classes of ICU4C's formatter (affixes, modifiers, double conversion); their effect is in the texts compared with ICU4C
+numbertest_patternmodifier.cpp	testMutableEqualsImmutable	not applicable	internal classes of ICU4C's formatter (affixes, modifiers, double conversion); their effect is in the texts compared with ICU4C
+numbertest_patternstring.cpp	testLocalized	not built	writing a pattern back (toPattern, applyLocalizedPattern): icu4s reads patterns, it does not write them
+numbertest_patternstring.cpp	testToPatternSimple	not built	writing a pattern back (toPattern, applyLocalizedPattern): icu4s reads patterns, it does not write them
+numbertest_range.cpp	testSanity	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+numbertest_range.cpp	testDifferentFormatters	not built	two different formatters for the two ends of a range
+numbertest_range.cpp	testFieldPositions	not built	field positions (FieldPosition, FieldPositionIterator): icu4s gives the text only
+numbertest_range.cpp	testCopyMove	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+numbertest_range.cpp	toObject	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+numbertest_range.cpp	testGetDecimalNumbers	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+numbertest_range.cpp	test21684_Performance	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+numbertest_range.cpp	test22288_DifferentStartEndSettings	not built	two different formatters for the two ends of a range
+numbertest_range.cpp	test23539_LargeRangeError	missing	an error for a range of numbers with 220 million digits: portable
+numbertest_simple.cpp	testBasic	not built	SimpleNumberFormatter (ICU's small number formatter for integers): not in icu4s
+numbertest_simple.cpp	testWithOptions	not built	SimpleNumberFormatter (ICU's small number formatter for integers): not in icu4s
+numbertest_simple.cpp	testDigits	not built	SimpleNumberFormatter (ICU's small number formatter for integers): not in icu4s
+numbertest_simple.cpp	testSymbols	not built	SimpleNumberFormatter (ICU's small number formatter for integers): not in icu4s
+numbertest_simple.cpp	testSign	not built	SimpleNumberFormatter (ICU's small number formatter for integers): not in icu4s
+numbertest_simple.cpp	testCopyMove	not built	SimpleNumberFormatter (ICU's small number formatter for integers): not in icu4s
+numbertest_simple.cpp	testCAPI	not built	SimpleNumberFormatter (ICU's small number formatter for integers): not in icu4s
+numbertest_skeletons.cpp	defaultTokens	not built	writing a skeleton back (its normal form, toSkeleton)
+numbertest_skeletons.cpp	perUnitToSkeleton	not built	writing a skeleton back (its normal form, toSkeleton)
+numbertest_skeletons.cpp	testIssue23144	missing	a skeleton formatted in a locale: portable
+numfmtdatadriventest.cpp	TestNumberFormatTestTuple	not applicable	a helper of ICU4C's test framework (NumberFormatTestTuple)
+numfmtdatadriventest.cpp	TestDataDrivenICU4C	covered	NumberDataDrivenTests runs the formatting cases of numberformattestspecification.txt (381); its parse cases wait for parsing
+numfmtst.cpp	TestParse	waiting	parsing (not planned yet; your decision)
+numfmtst.cpp	Test20186_SpacesAroundSemicolon	missing	its format part is portable (expect2 also parses back; the parse part waits for parsing)
+numfmtst.cpp	TestScientific	not built	symbols that the code sets (DecimalFormatSymbols setters, custom symbols): icu4s takes symbols only from the data
+numfmtst.cpp	TestSurrogateSupport	not built	symbols that the code sets (DecimalFormatSymbols setters, custom symbols): icu4s takes symbols only from the data
+numfmtst.cpp	TestAPI	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+numfmtst.cpp	TestWhiteSpaceParsing	waiting	parsing (not planned yet; your decision)
+numfmtst.cpp	TestComplexCurrency	not applicable	the body is empty or commented out in ICU4C
+numfmtst.cpp	TestRegCurrency	not applicable	registering currencies at run time (ucurr_register)
+numfmtst.cpp	TestSymbolsWithBadLocale	not built	symbols that the code sets (DecimalFormatSymbols setters, custom symbols): icu4s takes symbols only from the data
+numfmtst.cpp	TestAdoptDecimalFormatSymbols	not built	symbols that the code sets (DecimalFormatSymbols setters, custom symbols): icu4s takes symbols only from the data
+numfmtst.cpp	TestCases	waiting	parsing (not planned yet; your decision)
+numfmtst.cpp	TestCurrencyAmount	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+numfmtst.cpp	TestCurrencyUnit	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+numfmtst.cpp	TestCoverage	not applicable	the body is empty or commented out in ICU4C
+numfmtst.cpp	TestLocalizedPatternSymbolCoverage	not built	symbols that the code sets (DecimalFormatSymbols setters, custom symbols): icu4s takes symbols only from the data
+numfmtst.cpp	TestHost	not applicable	the formats of the host (Windows) through NumberFormat::createInstance
+numfmtst.cpp	TestHostClone	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+numfmtst.cpp	TestCurrencyFormat	waiting	decision 43: the getters and setters of DecimalFormat are in the library but not public
+numfmtst.cpp	TestSpaceParsing	not applicable	the body is empty or commented out in ICU4C
+numfmtst.cpp	TestMultiCurrencySign	not built	symbols that the code sets (DecimalFormatSymbols setters, custom symbols): icu4s takes symbols only from the data
+numfmtst.cpp	TestCurrencyFormatForMixParsing	waiting	parsing (not planned yet; your decision)
+numfmtst.cpp	TestMismatchedCurrencyFormatFail	waiting	parsing (not planned yet; your decision)
+numfmtst.cpp	TestDecimalFormatCurrencyParse	waiting	parsing (not planned yet; your decision)
+numfmtst.cpp	TestCurrencyParsing	waiting	parsing (not planned yet; your decision)
+numfmtst.cpp	TestParseCurrencyInUCurr	waiting	parsing (not planned yet; your decision)
+numfmtst.cpp	TestFormatAttributes	not built	field positions (FieldPosition, FieldPositionIterator): icu4s gives the text only
+numfmtst.cpp	TestFieldPositionIterator	not built	field positions (FieldPosition, FieldPositionIterator): icu4s gives the text only
+numfmtst.cpp	TestDecimal	missing	mostly Formattable (not applicable); its last part formats decimal strings with a pattern: portable
+numfmtst.cpp	TestDecimalFormatParse7E	waiting	parsing (not planned yet; your decision)
+numfmtst.cpp	TestCurrencyFractionDigits	missing	its format part is portable (expect2 also parses back; the parse part waits for parsing)
+numfmtst.cpp	TestExponentParse	waiting	parsing (not planned yet; your decision)
+numfmtst.cpp	TestLenientParse	waiting	parsing (not planned yet; your decision)
+numfmtst.cpp	TestAvailableNumberingSystems	missing	the list of numbering systems and each one by name: portable
+numfmtst.cpp	Test9087	not built	symbols that the code sets (DecimalFormatSymbols setters, custom symbols): icu4s takes symbols only from the data
+numfmtst.cpp	TestFormatFastpaths	missing	its format part is portable (expect2 also parses back; the parse part waits for parsing)
+numfmtst.cpp	TestFormattableSize	not applicable	the body is empty or commented out in ICU4C
+numfmtst.cpp	TestUFormattable	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+numfmtst.cpp	TestCompatibleCurrencies	waiting	parsing (not planned yet; your decision)
+numfmtst.cpp	TestBug9936	waiting	decision 43: the getters and setters of DecimalFormat are in the library but not public
+numfmtst.cpp	TestParseNegativeWithFaLocale	waiting	parsing (not planned yet; your decision)
+numfmtst.cpp	TestParseNegativeWithAlternateMinusSign	waiting	parsing (not planned yet; your decision)
+numfmtst.cpp	TestCustomCurrencySignAndSeparator	not built	symbols that the code sets (DecimalFormatSymbols setters, custom symbols): icu4s takes symbols only from the data
+numfmtst.cpp	TestParseSignsAndMarks	waiting	parsing (not planned yet; your decision)
+numfmtst.cpp	Test10468ApplyPattern	waiting	decision 43: the getters and setters of DecimalFormat are in the library but not public
+numfmtst.cpp	TestEquality	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+numfmtst.cpp	TestDoubleLimit11439	not applicable	the body is empty or commented out in ICU4C
+numfmtst.cpp	TestGetAffixes	waiting	decision 43: the getters and setters of DecimalFormat are in the library but not public
+numfmtst.cpp	TestToPatternScientific11648	not built	writing a pattern back (toPattern, applyLocalizedPattern): icu4s reads patterns, it does not write them
+numfmtst.cpp	TestBenchmark	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+numfmtst.cpp	TestCtorApplyPatternDifference	waiting	decision 43: the getters and setters of DecimalFormat are in the library but not public
+numfmtst.cpp	TestFractionalDigitsForCurrency	waiting	decision 43: the getters and setters of DecimalFormat are in the library but not public
+numfmtst.cpp	Test11868	not built	field positions (FieldPosition, FieldPositionIterator): icu4s gives the text only
+numfmtst.cpp	Test11739_ParseLongCurrency	waiting	parsing (not planned yet; your decision)
+numfmtst.cpp	Test13737_ParseScientificStrict	waiting	parsing (not planned yet; your decision)
+numfmtst.cpp	Test11376_getAndSetPositivePrefix	waiting	decision 43: the getters and setters of DecimalFormat are in the library but not public
+numfmtst.cpp	Test11475_signRecognition	not built	field positions (FieldPosition, FieldPositionIterator): icu4s gives the text only
+numfmtst.cpp	Test11640_getAffixes	waiting	decision 43: the getters and setters of DecimalFormat are in the library but not public
+numfmtst.cpp	Test11649_toPatternWithMultiCurrency	not built	writing a pattern back (toPattern, applyLocalizedPattern): icu4s reads patterns, it does not write them
+numfmtst.cpp	Test13327_numberingSystemBufferOverflow	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+numfmtst.cpp	Test13391_chakmaParsing	waiting	parsing (not planned yet; your decision)
+numfmtst.cpp	Test11735_ExceptionIssue	waiting	parsing (not planned yet; your decision)
+numfmtst.cpp	Test11035_FormatCurrencyAmount	missing	its format part is portable (expect2 also parses back; the parse part waits for parsing)
+numfmtst.cpp	TestParsePercentRegression	waiting	parsing (not planned yet; your decision)
+numfmtst.cpp	Test11646_Equality	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+numfmtst.cpp	TestParseNaN	waiting	parsing (not planned yet; your decision)
+numfmtst.cpp	TestFormatFailIfMoreThanMaxDigits	waiting	decision 43: the getters and setters of DecimalFormat are in the library but not public
+numfmtst.cpp	TestParseCaseSensitive	waiting	parsing (not planned yet; your decision)
+numfmtst.cpp	TestParseNoExponent	waiting	parsing (not planned yet; your decision)
+numfmtst.cpp	Test11897_LocalizedPatternSeparator	not built	symbols that the code sets (DecimalFormatSymbols setters, custom symbols): icu4s takes symbols only from the data
+numfmtst.cpp	Test11839	not built	symbols that the code sets (DecimalFormatSymbols setters, custom symbols): icu4s takes symbols only from the data
+numfmtst.cpp	Test10354	not built	symbols that the code sets (DecimalFormatSymbols setters, custom symbols): icu4s takes symbols only from the data
+numfmtst.cpp	Test11645_ApplyPatternEquality	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+numfmtst.cpp	Test12567	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+numfmtst.cpp	Test11626_CustomizeCurrencyPluralInfo	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+numfmtst.cpp	Test20073_StrictPercentParseErrorIndex	waiting	parsing (not planned yet; your decision)
+numfmtst.cpp	Test13056_GroupingSize	waiting	decision 43: the getters and setters of DecimalFormat are in the library but not public
+numfmtst.cpp	Test11648_ExpDecFormatMalPattern	not built	writing a pattern back (toPattern, applyLocalizedPattern): icu4s reads patterns, it does not write them
+numfmtst.cpp	Test11649_DecFmtCurrencies	not built	writing a pattern back (toPattern, applyLocalizedPattern): icu4s reads patterns, it does not write them
+numfmtst.cpp	Test13148_ParseGroupingSeparators	waiting	parsing (not planned yet; your decision)
+numfmtst.cpp	Test12753_PatternDecimalPoint	waiting	parsing (not planned yet; your decision)
+numfmtst.cpp	Test22303_PatternDecimalPoint_InfNaN	waiting	parsing (not planned yet; your decision)
+numfmtst.cpp	Test11640_TripleCurrencySymbol	waiting	decision 43: the getters and setters of DecimalFormat are in the library but not public
+numfmtst.cpp	Test13763_FieldPositionIteratorOffset	not built	field positions (FieldPosition, FieldPositionIterator): icu4s gives the text only
+numfmtst.cpp	Test13777_ParseLongNameNonCurrencyMode	missing	its format part is portable (expect2 also parses back; the parse part waits for parsing)
+numfmtst.cpp	Test13804_EmptyStringsWhenParsing	waiting	parsing (not planned yet; your decision)
+numfmtst.cpp	Test20037_ScientificIntegerOverflow	waiting	parsing (not planned yet; your decision)
+numfmtst.cpp	Test13840_ParseLongStringCrash	waiting	parsing (not planned yet; your decision)
+numfmtst.cpp	Test13850_EmptyStringCurrency	missing	its format part is portable (expect2 also parses back; the parse part waits for parsing)
+numfmtst.cpp	Test20348_CurrencyPrefixOverride	not built	writing a pattern back (toPattern, applyLocalizedPattern): icu4s reads patterns, it does not write them
+numfmtst.cpp	Test20956_MonetarySymbolGetters	not built	symbols that the code sets (DecimalFormatSymbols setters, custom symbols): icu4s takes symbols only from the data
+numfmtst.cpp	Test13731_DefaultCurrency	missing	its format part is portable (expect2 also parses back; the parse part waits for parsing)
+numfmtst.cpp	Test13735_GroupingSizeGetter	waiting	decision 43: the getters and setters of DecimalFormat are in the library but not public
+numfmtst.cpp	Test13734_StrictFlexibleWhitespace	waiting	parsing (not planned yet; your decision)
+numfmtst.cpp	Test20961_CurrencyPluralPattern	missing	its format part is portable (expect2 also parses back; the parse part waits for parsing)
+numfmtst.cpp	Test21134_ToNumberFormatter	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+numfmtst.cpp	Test13733_StrictAndLenient	waiting	parsing (not planned yet; your decision)
+numfmtst.cpp	Test21232_ParseTimeout	waiting	parsing (not planned yet; your decision)
+numfmtst.cpp	TestParseCurrencyLongLocale	waiting	parsing (not planned yet; your decision)
+numrgts.cpp	Test4075713	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+numrgts.cpp	Test4074620	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+numrgts.cpp	Test4087245	not built	symbols that the code sets (DecimalFormatSymbols setters, custom symbols): icu4s takes symbols only from the data
+numrgts.cpp	Test4088503	not applicable	no expected text: the test only logs, or checks that nothing crashes in C++
+numrgts.cpp	Test4066646	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+numrgts.cpp	Test4059870	waiting	parsing (not planned yet; your decision)
+numrgts.cpp	Test4083018	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+numrgts.cpp	Test4069754	not built	writing a pattern back (toPattern, applyLocalizedPattern): icu4s reads patterns, it does not write them
+numrgts.cpp	Test4087251	not built	writing a pattern back (toPattern, applyLocalizedPattern): icu4s reads patterns, it does not write them
+numrgts.cpp	Test4090504	not applicable	no expected text: the test only logs, or checks that nothing crashes in C++
+numrgts.cpp	Test4095713	waiting	parsing (not planned yet; your decision)
+numrgts.cpp	Test4092561	waiting	parsing (not planned yet; your decision)
+numrgts.cpp	Test4092480	not built	writing a pattern back (toPattern, applyLocalizedPattern): icu4s reads patterns, it does not write them
+numrgts.cpp	Test4087244	not built	symbols that the code sets (DecimalFormatSymbols setters, custom symbols): icu4s takes symbols only from the data
+numrgts.cpp	Test4093610	not built	writing a pattern back (toPattern, applyLocalizedPattern): icu4s reads patterns, it does not write them
+numrgts.cpp	Test4098741	not applicable	no expected text: the test only logs, or checks that nothing crashes in C++
+numrgts.cpp	Test4099404	not built	writing a pattern back (toPattern, applyLocalizedPattern): icu4s reads patterns, it does not write them
+numrgts.cpp	Test4101481	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+numrgts.cpp	Test4052223	waiting	parsing (not planned yet; your decision)
+numrgts.cpp	Test4061302	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+numrgts.cpp	Test4062486	not built	field positions (FieldPosition, FieldPositionIterator): icu4s gives the text only
+numrgts.cpp	Test4108738	waiting	parsing (not planned yet; your decision)
+numrgts.cpp	Test4106662	waiting	parsing (not planned yet; your decision)
+numrgts.cpp	Test4114639	waiting	parsing (not planned yet; your decision)
+numrgts.cpp	Test4106664	not applicable	no expected text: the test only logs, or checks that nothing crashes in C++
+numrgts.cpp	Test4110936	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+numrgts.cpp	Test4122840	not built	symbols that the code sets (DecimalFormatSymbols setters, custom symbols): icu4s takes symbols only from the data
+numrgts.cpp	Test4145457	waiting	parsing (not planned yet; your decision)
+numrgts.cpp	Test4147295	not built	writing a pattern back (toPattern, applyLocalizedPattern): icu4s reads patterns, it does not write them
+numrgts.cpp	Test4162198	waiting	parsing (not planned yet; your decision)
+numrgts.cpp	Test4162852	waiting	parsing (not planned yet; your decision)
+numrgts.cpp	Test4167494	waiting	parsing (not planned yet; your decision)
+numrgts.cpp	Test4170798	waiting	parsing (not planned yet; your decision)
+numrgts.cpp	Test4176114	not built	writing a pattern back (toPattern, applyLocalizedPattern): icu4s reads patterns, it does not write them
+numrgts.cpp	Test4212072	not built	symbols that the code sets (DecimalFormatSymbols setters, custom symbols): icu4s takes symbols only from the data
+numrgts.cpp	Test4216742	waiting	parsing (not planned yet; your decision)
+numrgts.cpp	TestJ691	waiting	parsing (not planned yet; your decision)
+numrgts.cpp	Test8199	waiting	parsing (not planned yet; your decision)
+numrgts.cpp	Test9109	waiting	parsing (not planned yet; your decision)
+numrgts.cpp	Test9780	waiting	parsing (not planned yet; your decision)
+numrgts.cpp	Test9677	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+numrgts.cpp	Test10361	not applicable	no expected text: the test only logs, or checks that nothing crashes in C++
+pluralmaptest.cpp	TestToCategory	not applicable	PluralMap, an internal class of ICU4C
+pluralmaptest.cpp	TestGetCategoryName	not applicable	PluralMap, an internal class of ICU4C
+pluralmaptest.cpp	TestGet	not applicable	PluralMap, an internal class of ICU4C
+pluralmaptest.cpp	TestIterate	not applicable	PluralMap, an internal class of ICU4C
+pluralmaptest.cpp	TestEqual	not applicable	PluralMap, an internal class of ICU4C
+pluralmaptest.cpp	TestCopyAndAssign	not applicable	PluralMap, an internal class of ICU4C
+plurfmts.cpp	pluralFormatBasicTest	not built	message formatting (PluralFormat): not one of the components yet
+plurfmts.cpp	pluralFormatUnitTest	not built	message formatting (PluralFormat): not one of the components yet
+plurfmts.cpp	pluralFormatLocaleTest	not built	message formatting (PluralFormat): not one of the components yet
+plurfmts.cpp	pluralFormatExtendedTest	not built	message formatting (PluralFormat): not one of the components yet
+plurfmts.cpp	pluralFormatExtendedParseTest	not built	message formatting (PluralFormat): not one of the components yet
+plurfmts.cpp	ordinalFormatTest	not built	message formatting (PluralFormat): not one of the components yet
+plurfmts.cpp	TestDecimals	not built	message formatting (PluralFormat): not one of the components yet
+plurults.cpp	testAPI	missing	plural rules from a text (createRules): the rule parser is in the library (package API, CompiledPluralRules), so these are portable if it takes ICU's older syntax (is, within, mod)
+plurults.cpp	testGetSamples	not built	the samples of the plural rules (getSamples, getAllKeywordValues): icu4s does not keep the samples
+plurults.cpp	testGetDecimalQuantitySamples	not built	the samples of the plural rules (getSamples, getAllKeywordValues): icu4s does not keep the samples
+plurults.cpp	testGetOrAddSamplesFromString	not built	the samples of the plural rules (getSamples, getAllKeywordValues): icu4s does not keep the samples
+plurults.cpp	testGetOrAddSamplesFromStringCompactNotation	not built	the samples of the plural rules (getSamples, getAllKeywordValues): icu4s does not keep the samples
+plurults.cpp	testSamplesWithExponent	not built	the samples of the plural rules (getSamples, getAllKeywordValues): icu4s does not keep the samples
+plurults.cpp	testSamplesWithCompactNotation	not built	the samples of the plural rules (getSamples, getAllKeywordValues): icu4s does not keep the samples
+plurults.cpp	testWithin	missing	plural rules from a text (createRules): the rule parser is in the library (package API, CompiledPluralRules), so these are portable if it takes ICU's older syntax (is, within, mod)
+plurults.cpp	testGetAllKeywordValues	not built	the samples of the plural rules (getSamples, getAllKeywordValues): icu4s does not keep the samples
+plurults.cpp	testScientificPluralKeyword	missing	plural rules from a text (createRules): the rule parser is in the library (package API, CompiledPluralRules), so these are portable if it takes ICU's older syntax (is, within, mod)
+plurults.cpp	testCompactDecimalPluralKeyword	missing	plural rules from a text (createRules): the rule parser is in the library (package API, CompiledPluralRules), so these are portable if it takes ICU's older syntax (is, within, mod)
+plurults.cpp	testDoubleValue	not applicable	ICU4C's FixedDecimal class, and the list of locales of ICU4C's data
+plurults.cpp	testLongValue	not applicable	ICU4C's FixedDecimal class, and the list of locales of ICU4C's data
+plurults.cpp	testSelect	missing	plural rules from a text (createRules): the rule parser is in the library (package API, CompiledPluralRules), so these are portable if it takes ICU's older syntax (is, within, mod)
+plurults.cpp	testAvailableLocales	not applicable	ICU4C's FixedDecimal class, and the list of locales of ICU4C's data
+plurults.cpp	testParseErrors	missing	plural rules from a text (createRules): the rule parser is in the library (package API, CompiledPluralRules), so these are portable if it takes ICU's older syntax (is, within, mod)
+plurults.cpp	testFixedDecimal	not applicable	ICU4C's FixedDecimal class
+plurults.cpp	testDoubleEqualSign	missing	plural rules from a text (createRules): the rule parser is in the library (package API, CompiledPluralRules), so these are portable if it takes ICU's older syntax (is, within, mod)
+plurults.cpp	test22638LongNumberValue	missing	plural rules from a text (createRules): the rule parser is in the library (package API, CompiledPluralRules), so these are portable if it takes ICU's older syntax (is, within, mod)
+reldatefmttest.cpp	TestGetters	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+reldatefmttest.cpp	TestBadDisplayContext	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+reldatefmttest.cpp	TestFields	not built	field positions (FieldPosition, FieldPositionIterator): icu4s gives the text only
+reldatefmttest.cpp	TestRBNF	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+scientificnumberformattertest.cpp	TestBasic	waiting	decision 97: ScientificNumberFormatter
+scientificnumberformattertest.cpp	TestFarsi	waiting	decision 97: ScientificNumberFormatter
+scientificnumberformattertest.cpp	TestPlusSignInExponentMarkup	waiting	decision 97: ScientificNumberFormatter
+scientificnumberformattertest.cpp	TestPlusSignInExponentSuperscript	waiting	decision 97: ScientificNumberFormatter
+scientificnumberformattertest.cpp	TestFixedDecimalMarkup	waiting	decision 97: ScientificNumberFormatter
+scientificnumberformattertest.cpp	TestFixedDecimalSuperscript	waiting	decision 97: ScientificNumberFormatter
+tsdtfmsy.cpp	TestSymbols	not applicable	no expected text: the test only logs, or checks that nothing crashes in C++
+tsdtfmsy.cpp	TestGetMonths	not applicable	no expected text: the test only logs, or checks that nothing crashes in C++
+tsdtfmsy.cpp	TestGetMonths2	not applicable	no expected text: the test only logs, or checks that nothing crashes in C++
+tsdtfmsy.cpp	TestGetWeekdays2	not applicable	no expected text: the test only logs, or checks that nothing crashes in C++
+tsdtfmsy.cpp	TestGetEraNames	not applicable	no expected text: the test only logs, or checks that nothing crashes in C++
+tsdtfmsy.cpp	TestGetSetSpecificItems	not built	date symbols set by code (DateFormatSymbols setters)
+tufmtts.cpp	testAPI	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+tufmtts.cpp	testGreekWithSanitization	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+tzfmttst.cpp	TestTimeZoneRoundTrip	waiting	parsing (not planned yet; your decision)
+tzfmttst.cpp	TestTimeRoundTrip	waiting	parsing (not planned yet; your decision)
+tzfmttst.cpp	TestParse	waiting	parsing (not planned yet; your decision)
+tzfmttst.cpp	TestFormatTZDBNames	not built	the TZDB abbreviations (TimeZoneNames::createTZDBInstance)
+tzfmttst.cpp	TestFormatTZDBNamesAllZoneCoverage	not built	the TZDB abbreviations (TimeZoneNames::createTZDBInstance)
+tzfmttst.cpp	TestAdoptDefaultThreadSafe	not applicable	the default time zone of the process
+tzfmttst.cpp	TestCentralTime	waiting	parsing (not planned yet; your decision)
+tzfmttst.cpp	Test22614GetMetaZoneNamesNotCrash	not built	the TZDB abbreviations (TimeZoneNames::createTZDBInstance)
+tzregts.cpp	Test4052967	not applicable	the body is empty or commented out in ICU4C
+tzregts.cpp	Test4073215	not applicable	the body is empty or commented out in ICU4C
+tzregts.cpp	Test4096952	not applicable	the body is empty or commented out in ICU4C
+tzregts.cpp	Test4109314	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+tzregts.cpp	Test4151406	not built	the identifier API of time zones (lists by region, canonical and equivalent IDs, regions, Windows IDs)
+tzregts.cpp	Test4151429	not applicable	the body is empty or commented out in ICU4C
+tzregts.cpp	Test4154537	not built	time zone objects with rules of their own (SimpleTimeZone, setStartRule, custom zones): icu4s has zones only from the data
+tzregts.cpp	Test4154542	not built	time zone objects with rules of their own (SimpleTimeZone, setStartRule, custom zones): icu4s has zones only from the data
+tzregts.cpp	Test4154650	not built	time zone objects with rules of their own (SimpleTimeZone, setStartRule, custom zones): icu4s has zones only from the data
+tzregts.cpp	Test4154525	not built	time zone objects with rules of their own (SimpleTimeZone, setStartRule, custom zones): icu4s has zones only from the data
+tzregts.cpp	Test4162593	not built	time zone objects with rules of their own (SimpleTimeZone, setStartRule, custom zones): icu4s has zones only from the data
+tzregts.cpp	TestJ186	not built	time zone objects with rules of their own (SimpleTimeZone, setStartRule, custom zones): icu4s has zones only from the data
+tzregts.cpp	TestJDK12API	not built	time zone objects with rules of their own (SimpleTimeZone, setStartRule, custom zones): icu4s has zones only from the data
+tzregts.cpp	Test4176686	not built	time zone objects with rules of their own (SimpleTimeZone, setStartRule, custom zones): icu4s has zones only from the data
+tzregts.cpp	Test4184229	not built	time zone objects with rules of their own (SimpleTimeZone, setStartRule, custom zones): icu4s has zones only from the data
+tzregts.cpp	TestNegativeDaylightSaving	not built	time zone objects with rules of their own (SimpleTimeZone, setStartRule, custom zones): icu4s has zones only from the data
+tzrulets.cpp	TestSimpleRuleBasedTimeZone	not built	time zone rule objects (TimeZoneRule, RuleBasedTimeZone, VTimeZone): icu4s has the rules as data, with no object API
+tzrulets.cpp	TestHistoricalRuleBasedTimeZone	not built	time zone rule objects (TimeZoneRule, RuleBasedTimeZone, VTimeZone): icu4s has the rules as data, with no object API
+tzrulets.cpp	TestOlsonTransition	not built	time zone rule objects (TimeZoneRule, RuleBasedTimeZone, VTimeZone): icu4s has the rules as data, with no object API
+tzrulets.cpp	TestRBTZTransition	not built	time zone rule objects (TimeZoneRule, RuleBasedTimeZone, VTimeZone): icu4s has the rules as data, with no object API
+tzrulets.cpp	TestHasEquivalentTransitions	not built	time zone rule objects (TimeZoneRule, RuleBasedTimeZone, VTimeZone): icu4s has the rules as data, with no object API
+tzrulets.cpp	TestVTimeZoneRoundTrip	not built	time zone rule objects (TimeZoneRule, RuleBasedTimeZone, VTimeZone): icu4s has the rules as data, with no object API
+tzrulets.cpp	TestVTimeZoneRoundTripPartial	not built	time zone rule objects (TimeZoneRule, RuleBasedTimeZone, VTimeZone): icu4s has the rules as data, with no object API
+tzrulets.cpp	TestVTimeZoneSimpleWrite	not built	time zone rule objects (TimeZoneRule, RuleBasedTimeZone, VTimeZone): icu4s has the rules as data, with no object API
+tzrulets.cpp	TestVTimeZoneHeaderProps	not built	time zone rule objects (TimeZoneRule, RuleBasedTimeZone, VTimeZone): icu4s has the rules as data, with no object API
+tzrulets.cpp	TestGetSimpleRules	not built	time zone rule objects (TimeZoneRule, RuleBasedTimeZone, VTimeZone): icu4s has the rules as data, with no object API
+tzrulets.cpp	TestTimeZoneRuleCoverage	not built	time zone rule objects (TimeZoneRule, RuleBasedTimeZone, VTimeZone): icu4s has the rules as data, with no object API
+tzrulets.cpp	TestSimpleTimeZoneCoverage	not built	time zone rule objects (TimeZoneRule, RuleBasedTimeZone, VTimeZone): icu4s has the rules as data, with no object API
+tzrulets.cpp	TestVTimeZoneCoverage	not built	time zone rule objects (TimeZoneRule, RuleBasedTimeZone, VTimeZone): icu4s has the rules as data, with no object API
+tzrulets.cpp	TestVTimeZoneParse	not built	time zone rule objects (TimeZoneRule, RuleBasedTimeZone, VTimeZone): icu4s has the rules as data, with no object API
+tzrulets.cpp	TestT6216	not built	time zone rule objects (TimeZoneRule, RuleBasedTimeZone, VTimeZone): icu4s has the rules as data, with no object API
+tzrulets.cpp	TestT6669	not built	time zone rule objects (TimeZoneRule, RuleBasedTimeZone, VTimeZone): icu4s has the rules as data, with no object API
+tzrulets.cpp	TestVTimeZoneWrapper	not built	time zone rule objects (TimeZoneRule, RuleBasedTimeZone, VTimeZone): icu4s has the rules as data, with no object API
+tzrulets.cpp	TestT8943	not built	time zone rule objects (TimeZoneRule, RuleBasedTimeZone, VTimeZone): icu4s has the rules as data, with no object API
+tzrulets.cpp	TestVTimeZoneRruleUntil	not built	time zone rule objects (TimeZoneRule, RuleBasedTimeZone, VTimeZone): icu4s has the rules as data, with no object API
+tzrulets.cpp	TestVTimeZoneWriteTzinfoProp	not built	time zone rule objects (TimeZoneRule, RuleBasedTimeZone, VTimeZone): icu4s has the rules as data, with no object API
+tztest.cpp	TestGetAvailableIDs913	not built	the identifier API of time zones (lists by region, canonical and equivalent IDs, regions, Windows IDs)
+tztest.cpp	TestGenericAPI	not built	time zone objects with rules of their own (SimpleTimeZone, setStartRule, custom zones): icu4s has zones only from the data
+tztest.cpp	TestRuleAPI	not built	time zone objects with rules of their own (SimpleTimeZone, setStartRule, custom zones): icu4s has zones only from the data
+tztest.cpp	TestCustomParse	not built	time zone objects with rules of their own (SimpleTimeZone, setStartRule, custom zones): icu4s has zones only from the data
+tztest.cpp	TestDisplayName	not built	TimeZone::getDisplayName: the same names are covered through the pattern letters z, v, V
+tztest.cpp	TestDSTSavings	not built	time zone objects with rules of their own (SimpleTimeZone, setStartRule, custom zones): icu4s has zones only from the data
+tztest.cpp	TestAlternateRules	not built	time zone objects with rules of their own (SimpleTimeZone, setStartRule, custom zones): icu4s has zones only from the data
+tztest.cpp	TestCountries	not built	the identifier API of time zones (lists by region, canonical and equivalent IDs, regions, Windows IDs)
+tztest.cpp	TestEquivalentIDs	not built	the identifier API of time zones (lists by region, canonical and equivalent IDs, regions, Windows IDs)
+tztest.cpp	TestAliasedNames	not built	TimeZone::getDisplayName: the same names are covered through the pattern letters z, v, V
+tztest.cpp	TestFebruary	not built	time zone objects with rules of their own (SimpleTimeZone, setStartRule, custom zones): icu4s has zones only from the data
+tztest.cpp	TestCanonicalIDAPI	not built	the identifier API of time zones (lists by region, canonical and equivalent IDs, regions, Windows IDs)
+tztest.cpp	TestCanonicalID	not built	the identifier API of time zones (lists by region, canonical and equivalent IDs, regions, Windows IDs)
+tztest.cpp	TestDisplayNamesMeta	not built	TimeZone::getDisplayName: the same names are covered through the pattern letters z, v, V
+tztest.cpp	TestGetRegion	not built	the identifier API of time zones (lists by region, canonical and equivalent IDs, regions, Windows IDs)
+tztest.cpp	TestGetAvailableIDsNew	not built	the identifier API of time zones (lists by region, canonical and equivalent IDs, regions, Windows IDs)
+tztest.cpp	TestGetUnknown	not built	the identifier API of time zones (lists by region, canonical and equivalent IDs, regions, Windows IDs)
+tztest.cpp	TestGetWindowsID	not built	the identifier API of time zones (lists by region, canonical and equivalent IDs, regions, Windows IDs)
+tztest.cpp	TestGetIDForWindowsID	not built	the identifier API of time zones (lists by region, canonical and equivalent IDs, regions, Windows IDs)
+tztest.cpp	TestGetIanaID	not built	the identifier API of time zones (lists by region, canonical and equivalent IDs, regions, Windows IDs)
+tztest.cpp	TestGMTMinus24ICU22526	not built	time zone objects with rules of their own (SimpleTimeZone, setStartRule, custom zones): icu4s has zones only from the data
+units_router_test.cpp	testBasic	not applicable	the body is empty or commented out in ICU4C
+units_test.cpp	testUnitConstantFreshness	not applicable	it checks ICU4C's constants in code against its own data file
+units_test.cpp	testMeasureUnit_withConstantDenominator	not built	units with a constant denominator as an operation (withConstantDenominator)
+ccaltst.c	TestGetSetDateAPI	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+ccaltst.c	TestFieldGetSet	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+ccaltst.c	TestAddRollExtensive	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+ccaltst.c	TestGetLimits	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+ccaltst.c	TestDOWProgression	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+ccaltst.c	TestGMTvsLocal	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+ccaltst.c	TestGregorianChange	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+ccaltst.c	TestWeekend	not built	the weekend days (ucal_getDayOfWeekType): icu4s has no weekend data yet
+ccaltst.c	TestFieldDifference	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+ccaltst.c	TestAmbiguousWallTime	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+ccaltst.c	TestAddRollEra0AndEraBounds	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+ccaltst.c	TestGetTZTransition	not built	the transitions of a zone as API (the rules are in the data)
+ccaltst.c	TestGetWindowsTimeZoneID	not built	the identifier API of time zones (lists by region, canonical and equivalent IDs, regions, Windows IDs)
+ccaltst.c	TestGetTimeZoneIDByWindowsID	not built	the identifier API of time zones (lists by region, canonical and equivalent IDs, regions, Windows IDs)
+ccaltst.c	TestJpnCalAddSetNextEra	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+ccaltst.c	TestUcalOpenBufferRead	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
+ccaltst.c	TestGetTimeZoneOffsetFromLocal	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+ccaltst.c	TestGetIanaTimeZoneID	not built	the identifier API of time zones (lists by region, canonical and equivalent IDs, regions, Windows IDs)
+ccapitst.c	TestFlushCache	not applicable	C-only converter API: the cache, the default converter of the process, safeClone into caller memory, null and bad arguments
+ccapitst.c	TestConvertSafeClone	not applicable	C-only converter API: the cache, the default converter of the process, safeClone into caller memory, null and bad arguments
+ccapitst.c	TestConvertSafeCloneCallback	not applicable	C-only converter API: the cache, the default converter of the process, safeClone into caller memory, null and bad arguments
+ccapitst.c	TestJ932	covered	ConverterAPITests (its bug1-bug3 parts)
+ccapitst.c	TestDefaultConverterError	not applicable	C-only converter API: the cache, the default converter of the process, safeClone into caller memory, null and bad arguments
+ccapitst.c	TestDefaultConverterSet	not applicable	C-only converter API: the cache, the default converter of the process, safeClone into caller memory, null and bad arguments
+ccapitst.c	TestToUCountPending	waiting	decision 62: the pending counts of a converter
+ccapitst.c	TestFromUCountPending	waiting	decision 62: the pending counts of a converter
+ccapitst.c	TestDefaultName	not applicable	C-only converter API: the cache, the default converter of the process, safeClone into caller memory, null and bad arguments
+ccapitst.c	InvalidArguments	not applicable	C-only converter API: the cache, the default converter of the process, safeClone into caller memory, null and bad arguments
+ccurrtst.c	currTest	not built	collation of currency symbols (collation is not in icu4s)
+cdateintervalformattest.c	TestFormatToResult	not built	field positions (FieldPosition, FieldPositionIterator): icu4s gives the text only
+cdattst.c	TestDateFormatCalendar	waiting	parsing (not planned yet; your decision)
+cdattst.c	TestRelativeCrash	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
+cdattst.c	TestCalendarDateParse	waiting	parsing (not planned yet; your decision)
+cdattst.c	TestOverrideNumberFormat	not built	a number format object per field set by code (udat_setNumberFormatForField)
+cdattst.c	TestParseErrorReturnValue	waiting	parsing (not planned yet; your decision)
+cdattst.c	TestFormatForFields	not built	field positions (FieldPosition, FieldPositionIterator): icu4s gives the text only
+cdattst.c	TestMapDateToCalFields	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
+cdattst.c	TestExtraneousCharacters	waiting	parsing (not planned yet; your decision)
+cdattst.c	TestParseTooStrict	waiting	parsing (not planned yet; your decision)
+cdattst.c	TestLocaleNameCrash	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
+cdattst.c	TestInvalidStyles	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
+cdtdptst.c	TestTwoDigitYearDSTParse	waiting	parsing (not planned yet; your decision)
+cdtdptst.c	TestPartialParse994	waiting	parsing (not planned yet; your decision)
+cdtdptst.c	TestRunTogetherPattern985	waiting	parsing (not planned yet; your decision)
+cdtdptst.c	TestBooleanAttributes	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
+cdtrgtst.c	Test4029195	waiting	parsing (not planned yet; your decision)
+cdtrgtst.c	Test4056591	waiting	parsing (not planned yet; your decision)
+cdtrgtst.c	Test4059917	waiting	parsing (not planned yet; your decision)
+cdtrgtst.c	Test4060212	waiting	parsing (not planned yet; your decision)
+cdtrgtst.c	Test4061287	waiting	parsing (not planned yet; your decision)
+cdtrgtst.c	Test4073003	waiting	parsing (not planned yet; your decision)
+cdtrgtst.c	Test4162071	waiting	parsing (not planned yet; your decision)
+cgendtst.c	TestGenderInfo	not built	GenderInfo (the gender of a list of persons): not one of the components
+cloctst.c	TestObsoleteNames	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+cloctst.c	TestBasicGetters	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+cloctst.c	TestNullDefault	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
+cloctst.c	TestPrefixes	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+cloctst.c	TestVariantLengthLimit	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+cloctst.c	TestSimpleResourceInfo	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+cloctst.c	TestGetAvailableLocales	not applicable	the locales installed with ICU4C's data; in icu4s the list depends on the app's cut
+cloctst.c	TestGetAvailableLocalesByType	not applicable	the locales installed with ICU4C's data; in icu4s the list depends on the app's cut
+cloctst.c	TestDataDirectory	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
+cloctst.c	TestISOFunctions	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+cloctst.c	TestISO3Fallback	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+cloctst.c	TestUninstalledISO3Names	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+cloctst.c	TestVariantParsing	missing	display names of a locale (variants, odd identifiers, name variants): portable with LocaleNames
+cloctst.c	TestKeywordVariants	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+cloctst.c	TestKeywordVariantParsing	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+cloctst.c	TestCanonicalization	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+cloctst.c	TestCanonicalizationBuffer	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
+cloctst.c	TestKeywordSet	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+cloctst.c	TestKeywordSetError	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
+cloctst.c	TestCanonicalization21749StackUseAfterScope	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
+cloctst.c	TestGetBaseName	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+cloctst.c	TestGetLocale	not applicable	the locales installed with ICU4C's data; in icu4s the list depends on the app's cut
+cloctst.c	Test21157CorrectTerminating	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
+cloctst.c	TestNonexistentLanguageExemplars	not built	exemplar characters (ulocdata): icu4s has no such data yet
+cloctst.c	TestLocDataErrorCodeChaining	not built	exemplar characters (ulocdata): icu4s has no such data yet
+cloctst.c	TestLocDataWithRgTag	missing	the measurement system of a locale with rg: portable (region preferences)
+cloctst.c	TestLanguageExemplarsFallbacks	not built	exemplar characters (ulocdata): icu4s has no such data yet
+cloctst.c	TestCalendar	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+cloctst.c	TestDateFormat	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+cloctst.c	TestCollation	not built	collation (not in icu4s)
+cloctst.c	TestULocale	not applicable	ICU4C's resource bundles (ures_*): icu4s has its own data format
+cloctst.c	TestUResourceBundle	not applicable	ICU4C's resource bundles (ures_*): icu4s has its own data format
+cloctst.c	TestAcceptLanguage	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+cloctst.c	TestGetLocaleForLCID	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+cloctst.c	TestOrientation	not built	the direction of a locale's script: icu4s has no such data yet
+cloctst.c	TestLikelySubtags	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+cloctst.c	TestToLanguageTag	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+cloctst.c	TestBug20132	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+cloctst.c	TestBug20149	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+cloctst.c	TestCDefaultLocale	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
+cloctst.c	TestForLanguageTag	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+cloctst.c	TestLangAndRegionCanonicalize	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+cloctst.c	TestTrailingNull	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
+cloctst.c	TestUnicodeDefines	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
+cloctst.c	TestEnglishExemplarCharacters	not built	exemplar characters (ulocdata): icu4s has no such data yet
+cloctst.c	TestIsRightToLeft	not built	the direction of a locale's script: icu4s has no such data yet
+cloctst.c	TestToUnicodeLocaleKey	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+cloctst.c	TestToLegacyKey	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+cloctst.c	TestToUnicodeLocaleType	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+cloctst.c	TestToLegacyType	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+cloctst.c	TestBadLocaleIDs	missing	display names of a locale (variants, odd identifiers, name variants): portable with LocaleNames
+cloctst.c	TestBug20370	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
+cloctst.c	TestBug20321UnicodeLocaleKey	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+cloctst.c	TestUsingDefaultWarning	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
+cloctst.c	TestBug21449InfiniteLoop	missing	display names of a locale (variants, odd identifiers, name variants): portable with LocaleNames
+cloctst.c	TestBug23031VaPosix	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
+cloctst.c	TestBug23031VaPosixManyExtensions	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
+cloctst.c	TestBug23031VaPosixManyVariants	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
+cloctst.c	TestExcessivelyLongIDs	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+cloctst.c	TestUldnNameVariants	missing	display names of a locale (variants, odd identifiers, name variants): portable with LocaleNames
+cnmdptst.c	TestDoubleAttribute	waiting	decision 43: the getters and setters of DecimalFormat are in the library but not public
+cnmdptst.c	TestCurrencyKeywords	not built	the currency of a region or keyword as API (ucurr_forLocale, keyword values)
+cnmdptst.c	TestGetKeywordValuesForLocale	not built	the currency of a region or keyword as API (ucurr_forLocale, keyword values)
+cnumtst.c	TestSpelloutNumberParse	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+cnumtst.c	TestInt64Format	waiting	parsing (not planned yet; your decision)
+cnumtst.c	TestNonExistentCurrency	not built	symbols that the code sets (DecimalFormatSymbols setters, custom symbols): icu4s takes symbols only from the data
+cnumtst.c	TestCurrencyRegression	waiting	parsing (not planned yet; your decision)
+cnumtst.c	TestTextAttributeCrash	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
+cnumtst.c	TestRBNFFormat	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+cnumtst.c	TestRBNFRounding	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+cnumtst.c	TestNBSPInPattern	waiting	parsing (not planned yet; your decision)
+cnumtst.c	TestInt64Parse	waiting	parsing (not planned yet; your decision)
+cnumtst.c	TestParseZero	waiting	parsing (not planned yet; your decision)
+cnumtst.c	TestParseCurrency	waiting	parsing (not planned yet; your decision)
+cnumtst.c	TestCloneWithRBNF	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+cnumtst.c	TestNoExponent	waiting	parsing (not planned yet; your decision)
+cnumtst.c	TestParseCaseSensitive	waiting	parsing (not planned yet; your decision)
+cnumtst.c	TestUFormattable	waiting	parsing (not planned yet; your decision)
+cnumtst.c	TestUNumberingSystem	not built	NumberingSystem as an object (radix, description, algorithmic or not): icu4s has the systems as data
+cnumtst.c	TestContext	waiting	parsing (not planned yet; your decision)
+cnumtst.c	TestCurrFmtNegSameAsPositive	not built	symbols that the code sets (DecimalFormatSymbols setters, custom symbols): icu4s takes symbols only from the data
+cnumtst.c	TestParseCurrPatternWithDecStyle	waiting	parsing (not planned yet; your decision)
+cnumtst.c	TestFormatForFields	not built	field positions (FieldPosition, FieldPositionIterator): icu4s gives the text only
+cnumtst.c	Test12052_NullPointer	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
+cnumtst.c	TestParseCases	waiting	parsing (not planned yet; your decision)
+cnumtst.c	TestIgnorePadding	not built	writing a pattern back (toPattern, applyLocalizedPattern): icu4s reads patterns, it does not write them
+cnumtst.c	TestChangingRuleset	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+cnumtst.c	TestParseWithEmptyCurr	waiting	parsing (not planned yet; your decision)
+cnumtst.c	TestDuration	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+cnumtst.c	TestStrictParse	waiting	parsing (not planned yet; your decision)
+crelativedateformattest.c	TestNumericField	not built	field positions (FieldPosition, FieldPositionIterator): icu4s gives the text only
+crelativedateformattest.c	TestFields	not built	field positions (FieldPosition, FieldPositionIterator): icu4s gives the text only
+currtest.c	TestEnumList	not built	the list of currency codes (ucurr_openISOCurrencies)
+currtest.c	TestEnumListReset	not built	the list of currency codes (ucurr_openISOCurrencies)
+currtest.c	TestEnumListCount	not built	the list of currency codes (ucurr_openISOCurrencies)
+currtest.c	TestPrefixSuffix	waiting	parsing (not planned yet; your decision)
+currtest.c	TestNumericCode	not built	the numeric codes of ISO 4217: not in the data
+nccbtst.c	TestSkipCallBack	cases	CallbackTests: the cases of the functions it calls (Tests/Golden/c-callback-cases.tsv)
+nccbtst.c	TestStopCallBack	cases	CallbackTests: the cases of the functions it calls (Tests/Golden/c-callback-cases.tsv)
+nccbtst.c	TestSubCallBack	cases	CallbackTests: the cases of the functions it calls (Tests/Golden/c-callback-cases.tsv)
+nccbtst.c	TestSubWithValueCallBack	cases	CallbackTests: the cases of the functions it calls (Tests/Golden/c-callback-cases.tsv)
+nccbtst.c	TestLegalAndOtherCallBack	cases	CallbackTests: the cases of the functions it calls (Tests/Golden/c-callback-cases.tsv)
+nccbtst.c	TestSingleByteCallBack	cases	CallbackTests: the cases of the functions it calls (Tests/Golden/c-callback-cases.tsv)
+nccbtst.c	TestCallBackFailure	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
+ncnvtst.c	TestFlushInternalBuffer	cases	ConverterErrorTests: the cases of TestWithBufferSize, which it calls (Tests/Golden/c-ncnvtst-cases.tsv)
+nucnvtst.c	TestInBufSizes	cases	ConverterCTests: the cases of TestNewConvertWithBufferSizes (Tests/Golden/c-test-cases.tsv), whole and in pieces
+nucnvtst.c	TestOutBufSizes	not applicable	the size of the output buffer (C memory); icu4s returns the whole output
+nucnvtst.c	TestJitterbug981	not built	collation (not in icu4s)
+nucnvtst.c	TestRoundTrippingAllUTF	covered	Scripts/verify-icu4c.sh converters (icu4s-verify full-roundtrip: 57.8 million texts)
+ucnvseltst.c	TestUPropsVector	not applicable	UPropsVectors, an internal structure of ICU4C
+ucsdetst.c	TestConstruction	not built	charset detection (a separate ICU component)
+ucsdetst.c	TestUTF8	not built	charset detection (a separate ICU component)
+ucsdetst.c	TestUTF16	not built	charset detection (a separate ICU component)
+ucsdetst.c	TestC1Bytes	not built	charset detection (a separate ICU component)
+ucsdetst.c	TestInputFilter	not built	charset detection (a separate ICU component)
+ucsdetst.c	TestChaining	not built	charset detection (a separate ICU component)
+ucsdetst.c	TestBufferOverflow	not built	charset detection (a separate ICU component)
+ucsdetst.c	TestIBM424	not built	charset detection (a separate ICU component)
+ucsdetst.c	TestIBM420	not built	charset detection (a separate ICU component)
+udatpg_test.c	TestOpenClose	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+udatpg_test.c	TestBuilder	waiting	decision 84: the public API of the pattern generator (skeletons, field names, date-time patterns, adding patterns)
+udatpg_test.c	TestGetFieldDisplayNames	waiting	decision 84: the public API of the pattern generator (skeletons, field names, date-time patterns, adding patterns)
+udatpg_test.c	TestGetDefaultHourCycleOnEmptyInstance	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+udatpg_test.c	TestDateTimePatterns	waiting	decision 84: the public API of the pattern generator (skeletons, field names, date-time patterns, adding patterns)
+ulistfmttest.c	TestUListFmt	not built	list formatting (ListFormatter): not one of the components yet (only the unit list patterns are in the data)
+ulistfmttest.c	TestUListFmtToValue	not built	list formatting (ListFormatter): not one of the components yet (only the unit list patterns are in the data)
+ulistfmttest.c	TestUListOpenStyled	not built	list formatting (ListFormatter): not one of the components yet (only the unit list patterns are in the data)
+ulistfmttest.c	TestUList21871_A	not built	list formatting (ListFormatter): not one of the components yet (only the unit list patterns are in the data)
+ulistfmttest.c	TestUList21871_B	not built	list formatting (ListFormatter): not one of the components yet (only the unit list patterns are in the data)
+ulocaletst.c	TestBasicGetters	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+ulocaletst.c	TestForLanguageTag	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+ulocaletst.c	TestGetKeywords	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+ulocaletst.c	TestGetKeywordsEmpty	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+ulocaletst.c	TestGetKeywordsWithPrivateUse	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+ulocaletst.c	TestGetUnicodeKeywords	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+ulocaletst.c	TestGetUnicodeKeywordsEmpty	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+ulocaletst.c	TestGetUnicodeKeywordsWithPrivateUse	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+ulocaletst.c	TestGetKeywordValue	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+ulocaletst.c	TestGetUnicodeKeywordValue	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+ulocbuildertst.c	TestLocaleBuilder	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+ulocbuildertst.c	TestLocaleBuilderBasic	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+ulocbuildertst.c	TestLocaleBuilderBasicWithExtensionsOnDefaultLocale	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+ulocbuildertst.c	TestSetLanguageWellFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+ulocbuildertst.c	TestSetLanguageIllFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+ulocbuildertst.c	TestSetScriptWellFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+ulocbuildertst.c	TestSetScriptIllFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+ulocbuildertst.c	TestSetRegionWellFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+ulocbuildertst.c	TestSetRegionIllFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+ulocbuildertst.c	TestSetVariantWellFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+ulocbuildertst.c	TestSetVariantIllFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+ulocbuildertst.c	TestSetUnicodeLocaleKeywordWellFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+ulocbuildertst.c	TestSetUnicodeLocaleKeywordIllFormedKey	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+ulocbuildertst.c	TestSetUnicodeLocaleKeywordIllFormedValue	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+ulocbuildertst.c	TestAddRemoveUnicodeLocaleAttribute	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+ulocbuildertst.c	TestAddRemoveUnicodeLocaleAttributeWellFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+ulocbuildertst.c	TestAddUnicodeLocaleAttributeIllFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+ulocbuildertst.c	TestSetExtensionU	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+ulocbuildertst.c	TestSetExtensionValidateUWellFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+ulocbuildertst.c	TestSetExtensionValidateUIllFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+ulocbuildertst.c	TestSetExtensionT	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+ulocbuildertst.c	TestSetExtensionValidateTWellFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+ulocbuildertst.c	TestSetExtensionValidateTIllFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+ulocbuildertst.c	TestSetExtensionPU	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+ulocbuildertst.c	TestSetExtensionValidatePUWellFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+ulocbuildertst.c	TestSetExtensionValidatePUIllFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+ulocbuildertst.c	TestSetExtensionOthers	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+ulocbuildertst.c	TestSetExtensionValidateOthersWellFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+ulocbuildertst.c	TestSetExtensionValidateOthersIllFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+ulocbuildertst.c	TestSetLocale	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+ulocbuildertst.c	TestBuildULocale	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+ulocbuildertst.c	TestPosixCases	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+unumberformattertst.c	TestSkeletonFormatToFields	not built	field positions (FieldPosition, FieldPositionIterator): icu4s gives the text only
+unumberformattertst.c	TestSimpleNumberFormatterExample	not built	SimpleNumberFormatter (ICU's small number formatter for integers): not in icu4s
+unumberformattertst.c	TestSimpleNumberFormatterFull	not built	SimpleNumberFormatter (ICU's small number formatter for integers): not in icu4s
+unumberformattertst.c	TestFormattedValue	not built	field positions (FieldPosition, FieldPositionIterator): icu4s gives the text only
+unumberformattertst.c	TestSkeletonParseError	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
+unumberformattertst.c	Test21674_State	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
+unumberrangeformattertst.c	TestFormattedValue	not built	field positions (FieldPosition, FieldPositionIterator): icu4s gives the text only
+unumberrangeformattertst.c	TestSkeletonParseError	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
+unumberrangeformattertst.c	TestGetDecimalNumbers	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory

@@ -377,3 +377,8 @@ What it touches: 71 type names (about 3,600 uses), 27 of them from the generated
 - [x] R6. The example app, the scripts (`check-example.sh`, `verify-icu4c.sh`), `icu4s-verify`, README, CLAUDE.md, `icu4c-tests.md`, `known-differences.md`.
 - [x] R7. Checks: a clean `swift test`, `Scripts/check-example.sh`, a full `Scripts/verify-icu4c.sh` with the same results as before.
 - 2026-11-19. R1–R7 done (decision 100): types, files and modules without the ICU prefix. `swift test`: 488 + 129 + 20 tests pass (LibraryTests, PortedTests, DataKitTests: the 637 of before). `Scripts/check-example.sh`: as before but for the sizes (the data tool now finds the library's functions by the module names). A full `Scripts/verify-icu4c.sh`: every result and golden file the same as before. No public name clashes with Foundation or SwiftUI (a file that imports them and every module, and names each of the 71 public types, compiles).
+
+## The audit of ICU4C's tests (2026-11-19)
+
+- [x] T1. One line for each test function that ICU4C registers in the test files of the components (`Verification/icu4c-test-audit.tsv`, made by `Verification/icu4c_test_audit.py`; the hand classification in `Verification/icu4c_test_audit_rules.py`): 1,646 tests. Ported 462, cases 86, covered 22, known difference 1, missing 50, waiting for a decision 612, not built 212, not applicable 201. The summary is at the top of `Verification/icu4c-tests.md`.
+- [ ] T2. The 50 missing tests (the user decides when).

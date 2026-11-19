@@ -47,6 +47,7 @@ python3 -I -B DataBuild/cut_reference.py              # Tests/Golden/cuts.json: 
 Scripts/verify-icu4c.sh [component...]                # the comparison with ICU4C, one or more components; none: all (~10 min)
 Scripts/verify-icu4c.sh --list                        # the components: dates (1.5 min), zones (1.5), numbers (2.5), units (2), names (3), converters (4.5)
 Scripts/check-example.sh                              # the tool on example apps. It writes Verification/example.txt
+python3 -I -B Verification/icu4c_test_audit.py <icu4c/source> > Verification/icu4c-test-audit.tsv   # every ICU4C test of the components and what covers it
 ```
 
 A component writes `Verification/results/<component>.txt` and its golden files (`Verification/write_goldens.py`); `Verification/results.txt` is all the component results put together. An oracle is built only when its source changed. To add a comparison, put it in the function of its component in the script: build the oracle with `oracle <file> "$I18N"`, run `icu4s-verify` and `icu <oracle>` on the same input, compare with `compare_lines.py`. For a quicker loop while working, run the lines of one comparison by hand.
