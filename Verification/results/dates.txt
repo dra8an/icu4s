@@ -31,8 +31,8 @@ compared: 200117 values (locales: 1000). The same: 200106. Different: 11 {'anoth
     ur-IN week width 1 item 21: ours '{0} ہفتوں میں', ICU4C '{0} ہفتے میں'
 
 == relative dates (RelativeDateTimeFormatter): 4 functions, 3 styles and the capital, numbers and offsets ==
-compared: 1716000 (locales: 1000). The same: 1705629. Different: 10371
-    locales with a difference: 15. ky-TR 1576, sr-RO 1576, sr-TR 1576, ku-AM 1374, ku-AZ 1374, ku-GE 1374, ku-TM 1374, pt-FR 83, ur-IN 28, ckb 8, ckb-IQ 8, ckb-IR 8, fr-CA 4, kk-AF 4, kk-IR 4
+compared: 1716000 (locales: 1000). The same: 1705712. Different: 10288
+    locales with a difference: 14. ky-TR 1576, sr-RO 1576, sr-TR 1576, ku-AM 1374, ku-AZ 1374, ku-GE 1374, ku-TM 1374, ur-IN 28, ckb 8, ckb-IQ 8, ckb-IR 8, fr-CA 4, kk-AF 4, kk-IR 4
     by style: a 0 7 12, a 1 0 20, a 1 1 20, a 1 10 20, a 1 12 20, a 1 2 20, a 1 3 20, a 1 4 21, a 1 5 20, a 1 6 20, a 1 7 12, a 1 8 20, a 1 9 20, a 2 0 20, a 2 1 20, a 2 10 26, a 2 12 22, a 2 13 12, a 2 14 12, a 2 2 20, a 2 3 20, a 2 4 20, a 2 5 20, a 2 6 20, a 2 7 12, a 2 8 20, a 2 9 20, a 3 0 20, 
 
 == the relative date styles (UDAT_*_RELATIVE): 4 date styles, 3 time styles, 4 capitalizations, 7 days around today ==
@@ -41,26 +41,26 @@ compared: 336000 (locales: 1000). The same: 333840. Different: 2160
     by style: -1 304, -2 336, -3 288, 0 304, 1 304, 2 336, 3 288
 
 == date intervals: 52 skeletons (^: the capital at the start of a sentence), 11 pairs of points in time, the Gregorian calendar ==
-compared: 572000 (locales: 1000). The same: 568264. Different: 3736
-    locales with a difference: 23. ku-AM 500, ku-AZ 500, ku-GE 500, ku-TM 500, ky-TR 472, sr-RO 417, sr-TR 417, fr-ML 128, ars 22, in 22, in-ID 22, iw 22, iw-IL 22, mo 22, sh 22, sh-BA 22, sh-CS 22, sh-YU 22, sr-Cyrl-ME 22, tl 22, tl-PH 22, es-PY 8, es-VE 8
-    by style: 0 257, 1 257, 10 401, 2 262, 3 293, 4 317, 5 317, 6 402, 7 401, 8 412, 9 417
+compared: 572000 (locales: 1000). The same: 568528. Different: 3472
+    locales with a difference: 11. ku-AM 500, ku-AZ 500, ku-GE 500, ku-TM 500, ky-TR 472, sr-RO 417, sr-TR 417, fr-ML 128, sr-Cyrl-ME 22, es-PY 8, es-VE 8
+    by style: 0 233, 1 233, 10 377, 2 238, 3 269, 4 293, 5 293, 6 378, 7 377, 8 388, 9 393
 
 == date intervals: 20 skeletons, the calendar japanese ==
-compared: 220000 (locales: 1000). The same: 215075. Different: 4925
-    locales with a difference: 204. ku-AM 207, ku-AZ 207, ku-GE 207, ku-TM 207, ky-TR 207, sr-RO 184, sr-TR 184, ak 36, ak-GH 36, ca 36, ca-AD 36, ca-ES 36, ca-FR 36, ca-IT 36, fa 36, fa-AF 36, fa-IR 36, kk-AF 36, kk-Arab 36, kk-Arab-CN 36, kk-CN 36, kk-IR 36, kk-MN 36, mk 36, mk-MK 36, ars 34, ar 2
-    by style: 0 330, 1 330, 10 707, 2 330, 3 135, 4 135, 5 133, 6 704, 7 707, 8 707, 9 707
+compared: 220000 (locales: 1000). The same: 215202. Different: 4798
+    locales with a difference: 193. ku-AM 207, ku-AZ 207, ku-GE 207, ku-TM 207, ky-TR 207, sr-RO 184, sr-TR 184, ak 36, ak-GH 36, ca 36, ca-AD 36, ca-ES 36, ca-FR 36, ca-IT 36, fa 36, fa-AF 36, fa-IR 36, kk-AF 36, kk-Arab 36, kk-Arab-CN 36, kk-CN 36, kk-IR 36, kk-MN 36, mk 36, mk-MK 36, ar 28, ar-00
+    by style: 0 318, 1 318, 10 696, 2 318, 3 123, 4 123, 5 121, 6 693, 7 696, 8 696, 9 696
    of them with a skeleton with no time: 1005
 
 == date intervals: 20 skeletons, the calendar hebrew ==
-compared: 220000 (locales: 1000). The same: 215042. Different: 4958
-    locales with a difference: 212. ku-AM 205, ku-AZ 205, ku-GE 205, ku-TM 205, ky-TR 202, sr-RO 175, sr-TR 175, ak 36, ak-GH 36, ca 36, ca-AD 36, ca-ES 36, ca-FR 36, ca-IT 36, fa 36, fa-AF 36, fa-IR 36, kk-AF 36, kk-Arab 36, kk-Arab-CN 36, kk-CN 36, kk-IR 36, kk-MN 36, mk 36, mk-MK 36, ars 34, ar 2
-    by style: 0 336, 1 336, 10 708, 2 336, 3 133, 4 133, 5 131, 6 709, 7 708, 8 714, 9 714
+compared: 220000 (locales: 1000). The same: 215169. Different: 4831
+    locales with a difference: 201. ku-AM 205, ku-AZ 205, ku-GE 205, ku-TM 205, ky-TR 202, sr-RO 175, sr-TR 175, ak 36, ak-GH 36, ca 36, ca-AD 36, ca-ES 36, ca-FR 36, ca-IT 36, fa 36, fa-AF 36, fa-IR 36, kk-AF 36, kk-Arab 36, kk-Arab-CN 36, kk-CN 36, kk-IR 36, kk-MN 36, mk 36, mk-MK 36, ar 28, ar-00
+    by style: 0 324, 1 324, 10 697, 2 324, 3 121, 4 121, 5 119, 6 698, 7 697, 8 703, 9 703
    of them with a skeleton with no time: 970
 
 == date intervals: 20 skeletons, the calendar chinese ==
-compared: 220000 (locales: 1000). The same: 207284. Different: 12716
-    locales with a difference: 418. ku-AM 198, ku-AZ 198, ku-GE 198, ku-TM 198, ky-TR 77, sr-RO 66, sr-TR 66, ars 42, in 42, in-ID 42, iw 42, iw-IL 42, mo 42, tl 42, tl-PH 42, ak 36, ak-GH 36, ar 36, ar-001 36, ar-AE 36, ar-BH 36, ar-DJ 36, ar-DZ 36, ar-EG 36, ar-EH 36, ar-ER 36, ar-IL 36, ar-IQ 36,
-    by style: 0 790, 1 790, 10 2010, 2 790, 3 104, 4 104, 5 100, 6 2006, 7 2010, 8 2010, 9 2002
+compared: 220000 (locales: 1000). The same: 207376. Different: 12624
+    locales with a difference: 414. ku-AM 198, ku-AZ 198, ku-GE 198, ku-TM 198, ky-TR 77, sr-RO 66, sr-TR 66, ak 36, ak-GH 36, ar 36, ar-001 36, ar-AE 36, ar-BH 36, ar-DJ 36, ar-DZ 36, ar-EG 36, ar-EH 36, ar-ER 36, ar-IL 36, ar-IQ 36, ar-JO 36, ar-KM 36, ar-KW 36, ar-LB 36, ar-LY 36, ar-MA 36, ar-MR
+    by style: 0 778, 1 778, 10 2006, 2 778, 3 92, 4 92, 5 88, 6 2002, 7 2006, 8 2006, 9 1998
    of them with a skeleton with no time: 639
 
 == date formatting: the Gregorian calendar, 4 date styles, medium and short time, and each pair, 16 points in time, UTC ==

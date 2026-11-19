@@ -150,6 +150,13 @@ def pack(args):
     plurals_kind = next(kind for kind in kinds if kind.kind == "plurals")
     for alias in aliases:
         names.entries.setdefault(alias, {})[tables.ALIAS_KEY] = "1"
+        # The day period rules: ICU4C finds them by the identifier and its truncations, with no alias
+        # (DayPeriodRules::getInstance): "in" has none, "az-IR" has those of "az". "" is none.
+        steps = alias.split("-")
+        rules = next((names.entries[step][tables.DAY_PERIOD_RULES_KEY] for step in ("-".join(steps[:n]) for n in range(len(steps), 0, -1))
+                      if step in names.entries and tables.DAY_PERIOD_RULES_KEY in names.entries[step]), "")
+        if (names.lookup(locales, alias, tables.DAY_PERIOD_RULES_KEY)[0] or "") != rules:
+            names.entries[alias][tables.DAY_PERIOD_RULES_KEY] = rules
         # The plural ranges: ICU4C takes them by the language of the identifier ("in" has none; "id" has some).
         ranges = plurals_kind.ranges.get(alias.split("-")[0], "")
         if finished["plurals"].lookup(locales, alias, 2)[0] != ranges:
