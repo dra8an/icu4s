@@ -70,17 +70,17 @@ package struct UnitData {
     /// The unit of CLDR for an identifier: by its name ("meter", "length-meter"), or by the one form of the
     /// identifier ("metric-ton" and "mass-metric-ton" are "tonne"). `compound`: the unit as it was read, when the
     /// identifier is a unit but no unit of CLDR.
-    func known(_ identifier: String) -> (number: Int?, compound: MeasureUnit?) {
+    func known(_ identifier: String) -> (number: Int?, compound: MeasureUnitImpl?) {
         // ICU4C writes a unit for the age of a person ("year-person") with the patterns of the plain unit.
         func plain(_ name: String) -> Int? { unit(name.hasSuffix("-person") ? String(name.dropLast(7)) : name) }
         if let number = plain(identifier) { return (number, nil) }
-        if let parsed = MeasureUnit(identifier, data: self) {
+        if let parsed = MeasureUnitImpl(identifier, data: self) {
             guard !parsed.isMixed, let normal = parsed.serialized() else { return (nil, nil) }
             if let number = plain(normal) { return (number, nil) }
             return (nil, parsed)
         }
         // With a category: the rest is an identifier of a unit of this category.
-        if let dash = identifier.firstIndex(of: "-"), let normal = MeasureUnit(String(identifier[identifier.index(after: dash)...]), data: self)?.serialized(),
+        if let dash = identifier.firstIndex(of: "-"), let normal = MeasureUnitImpl(String(identifier[identifier.index(after: dash)...]), data: self)?.serialized(),
            let number = plain(normal), text(UnitData.key(number, 1, UnitData.identifier)) == identifier[..<dash] + "-" + normal {
             return (number, nil)
         }
@@ -131,7 +131,7 @@ func unitFormatter(_ unit: String?, _ given: ICUNumberOptions, _ locale: String,
     if let per = options.perUnit {
         let upper = data.name(name), lower = data.name(per)
         name = upper + "-per-" + lower
-        if let a = MeasureUnit(upper, data: data), let b = MeasureUnit(lower, data: data), let both = a.divided(by: b)?.serialized() { name = both }
+        if let a = MeasureUnitImpl(upper, data: data), let b = MeasureUnitImpl(lower, data: data), let both = a.divided(by: b)?.serialized() { name = both }
     }
     formatter.missing.removeAll { $0 == "units" }
     if let patterns = data.patterns(of: name, width: options.currencyWidth.unitWidth, locale: locale) {

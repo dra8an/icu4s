@@ -121,7 +121,7 @@ struct MixedUnitPatterns: Sendable {
 /// The units that a number can be written in, for a usage in a region (UnitsRouter of ICU4C).
 struct UnitsRouter: Sendable {
     struct Route: Sendable {
-        var unit: MeasureUnit
+        var unit: MeasureUnitImpl
         var converter: ComplexUnitsConverter
         var limit: Double
         /// A number skeleton with the precision for the unit; empty for none.
@@ -140,7 +140,7 @@ struct UnitsRouter: Sendable {
     /// mu, a unit for a temperature ("celsius", "fahrenhe", "kelvin"); ms, a measurement system ("metric",
     /// "ussystem", "uksystem"): when a unit of the region's preferences is not of that system, the preferences of
     /// 001, US or GB.
-    init?(input: MeasureUnit, usage: String, region: String, keywords: LocaleKeywords = LocaleKeywords(""), _ data: ConversionData) {
+    init?(input: MeasureUnitImpl, usage: String, region: String, keywords: LocaleKeywords = LocaleKeywords(""), _ data: ConversionData) {
         guard let base = data.baseUnit(input), let category = data.quantity(of: base),
               var preferences = data.preferences(category: category, usage: usage, region: region) else { return nil }
         let wanted = keywords["mu"] == "fahrenhe" ? "fahrenheit" : keywords["mu"]
@@ -193,7 +193,7 @@ func convertedUnitFormatter(_ unit: String?, usage given: String?, _ given2: ICU
     let width = options.currencyWidth.unitWidth
 
     /// The patterns of a unit of the output: of its parts for a mixed unit.
-    func patterns(_ unit: MeasureUnit) -> (plain: [String?]?, mixed: MixedUnitPatterns?)? {
+    func patterns(_ unit: MeasureUnitImpl) -> (plain: [String?]?, mixed: MixedUnitPatterns?)? {
         guard let identifier = unit.serialized() else { return nil }
         if !unit.isMixed {
             return unitData.patterns(of: identifier, width: width, locale: locale).map { ($0, nil) }

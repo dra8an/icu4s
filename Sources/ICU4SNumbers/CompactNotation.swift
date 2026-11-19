@@ -89,7 +89,7 @@ struct CompactData: Sendable {
     }
 
     /// The pattern for a number that is already moved and rounded. nil: no compact form at this magnitude.
-    func pattern(_ magnitude: Int, _ value: DecimalQuantity, _ rules: PluralRuleSet?) -> String? {
+    func pattern(_ magnitude: Int, _ value: DecimalQuantity, _ rules: CompiledPluralRules?) -> String? {
         guard magnitude >= 0 else { return nil }
         let forms = patterns[min(magnitude, largestMagnitude)]
         let operands = value.pluralOperands()

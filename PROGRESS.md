@@ -369,7 +369,7 @@ The user's rule: no `ICU` or `ICU4S` prefix on file, type and module names (deci
 
 What it touches: 71 type names (about 3,600 uses), 27 of them from the generated header (`DataBuild/build.py`); 12 modules and products; 31 test files; the plugin.
 
-- [ ] R1. Internal names in the way: the package types `MeasureUnit` (ICU4SUnits) → `MeasureUnitImpl` (ICU4C's name), `PluralRuleSet` (ICU4S) → `CompiledPluralRules`.
+- [x] R1. Internal names in the way: the package types `MeasureUnit` (ICU4SUnits) → `MeasureUnitImpl` (ICU4C's name), `PluralRuleSet` (ICU4S) → `CompiledPluralRules`.
 - [ ] R2. The names of the generated header (`build.py`, the header regenerated, the tool's references), but `ICULocale`; `ICUDisplayNames` → `RegionNames` (the module `DisplayNames` would have the same name).
 - [ ] R3. The Swift types, module by module; `ICULocaleNames` → `LocaleNamesFormatter` (the module `LocaleNames`).
 - [ ] R4. The modules and products: `Numbers`, `NumberRanges`, `RuleNumbers`, `Units`, `MeasureUnits`, `Calendars`, `RelativeDates`, `RelativeDateStyles`, `DateIntervals`, `DisplayNames`, `LocaleNames`, `Converters`, `DataKit`, `TestSupport`; `CICU4SData` → `CData`; the calendar engines of `Sources/Calendars` move to `Sources/CalendarEngines` (the module `Calendars` needs the folder). The plugin `ICUDataCommand` → `DataCommand` (its verb `icu-data`, the tool `icu4s-data` and an app's data target `…ICUData` stay).

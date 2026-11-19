@@ -179,7 +179,7 @@ import ICU4STestSupport
         var names: Set<String> = []
         for line in text.split(separator: "\n") where !line.hasPrefix("#") {
             let fields = line.split(separator: ";").map { $0.trimmingCharacters(in: .whitespaces) }
-            if fields.count == 5, let unit = MeasureUnit(fields[1], data: units) { for single in unit.singles { names.insert(single.name) } }
+            if fields.count == 5, let unit = MeasureUnitImpl(fields[1], data: units) { for single in unit.singles { names.insert(single.name) } }
         }
         for name in names {
             let info = try #require(ICU4CUnitsTests.data.info(name), "\(name)")

@@ -41,13 +41,13 @@ import ICU4STestSupport
     }
 
     @Test func rulesInTheirText() {
-        let rules = PluralRuleSet("one:n % 10 = 1 and n % 100 != 11;few:n % 10 = 2..4 and n % 100 != 12..14 or n within 0.2..0.8;many:n is 7 or n not in 0..100")
+        let rules = CompiledPluralRules("one:n % 10 = 1 and n % 100 != 11;few:n % 10 = 2..4 and n % 100 != 12..14 or n within 0.2..0.8;many:n is 7 or n not in 0..100")
         #expect(rules.categories == [.one, .few, .many, .other])
         #expect([1, 11, 21, 3, 13, 23, 7, 150, 50].map { rules.category(PluralOperands($0)) } == [.one, .other, .one, .few, .other, .few, .many, .many, .other])
         // "in" is for whole numbers only: 0.9 is "not in 0..100".
         #expect(rules.category(PluralOperands(0.5)) == .few && rules.category(PluralOperands(0.9)) == .many)
         // A rule that the reader cannot read never applies.
-        #expect(PluralRuleSet("one:n = 1;few:n ~ 2").categories == [.one, .other])
+        #expect(CompiledPluralRules("one:n = 1;few:n ~ 2").categories == [.one, .other])
     }
 
     /// ICU4C 80: 255 numbers, cardinal and ordinal, in the sample locales.

@@ -82,7 +82,7 @@ extension UnitData {
     }
 
     /// The patterns of a unit that is not a unit of CLDR (forArbitraryUnit of ICU4C). nil when a part of it has no data.
-    func patterns(ofCompound unit: MeasureUnit, width: Int, locale: String) -> [String?]? {
+    func patterns(ofCompound unit: MeasureUnitImpl, width: Int, locale: String) -> [String?]? {
         // 4. The units before "per" and after it.
         let (numerator, denominator) = unit.numeratorAndDenominator
         let perCases = derivation(0, compound: "")
@@ -133,7 +133,7 @@ extension UnitData {
 
     /// The texts of a product of single units: "kilowatt-hour", "square-meter" (processPatternTimes of ICU4C).
     /// With no unit: empty texts. nil when a part has no data.
-    func product(_ unit: MeasureUnit, width: Int, case aCase: String, locale: String) -> UnitTexts? {
+    func product(_ unit: MeasureUnitImpl, width: Int, case aCase: String, locale: String) -> UnitTexts? {
         var result = UnitTexts()
         guard let identifier = unit.serialized() else { return nil }
         if identifier.isEmpty {

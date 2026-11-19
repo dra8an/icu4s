@@ -109,7 +109,7 @@ package struct PluralOperands: Sendable {
 }
 
 /// The rules of one locale for one type, ready to apply.
-package struct PluralRuleSet: Sendable {
+package struct CompiledPluralRules: Sendable {
     struct Relation: Sendable {
         var operand: UInt8 = UInt8(ascii: "n")
         var modulus: Double?
@@ -134,7 +134,7 @@ package struct PluralRuleSet: Sendable {
             for condition in words.split(separator: "or", omittingEmptySubsequences: false) {
                 var relations: [Relation] = []
                 for relation in condition.split(separator: "and", omittingEmptySubsequences: false) {
-                    guard let parsed = PluralRuleSet.relation(Array(relation)) else { readable = false; break }
+                    guard let parsed = CompiledPluralRules.relation(Array(relation)) else { readable = false; break }
                     relations.append(parsed)
                 }
                 conditions.append(relations)
@@ -188,7 +188,7 @@ package struct PluralRuleSet: Sendable {
 
     package func category(_ operands: PluralOperands) -> ICUPluralCategory {
         for (category, conditions) in rules {
-            for relations in conditions where relations.allSatisfy({ PluralRuleSet.holds($0, operands) }) {
+            for relations in conditions where relations.allSatisfy({ CompiledPluralRules.holds($0, operands) }) {
                 return category
             }
         }
@@ -217,7 +217,7 @@ package struct PluralRuleSet: Sendable {
 
 /// The plural rules of one locale.
 public struct ICUPluralRuleSet: Sendable {
-    package let rules: PluralRuleSet
+    package let rules: CompiledPluralRules
     /// The locale that the caller asked for, in canonical form.
     public let requestedLocale: String
     /// True when the data has the rules that the full data has for the locale.
@@ -250,6 +250,6 @@ extension ICUPluralRules {
         let table = TableReader(table: self.table, locales: self.locales, kind: 7, name: "plurals")
         let place = LocaleStart(table: table, kind: "plurals", identifier: locale)
         let text = table.find(from: place.start, key: type.rawValue).map { table.string($0.reference) } ?? ""
-        return ICUPluralRuleSet(rules: PluralRuleSet(text), requestedLocale: place.requested, isComplete: place.isComplete)
+        return ICUPluralRuleSet(rules: CompiledPluralRules(text), requestedLocale: place.requested, isComplete: place.isComplete)
     }
 }

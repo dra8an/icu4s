@@ -178,7 +178,7 @@ public struct ICUNumberFormatter: Sendable {
     let minGrouping: Int
     /// For compact notation: the patterns, and the plural rules that choose among them.
     let compact: CompactData?
-    let pluralRules: PluralRuleSet?
+    let pluralRules: CompiledPluralRules?
     /// For an amount of money: the symbols, the names and the digits of the currency.
     let currency: CurrencyData?
     /// What the formatter cannot do, because its data does not have it: "compact notation" for a formatter
@@ -287,7 +287,7 @@ public struct ICUNumberFormatter: Sendable {
         }
         }
         // Compact notation.
-        var compact: CompactData?, pluralRules: PluralRuleSet?
+        var compact: CompactData?, pluralRules: CompiledPluralRules?
         if case .compact(let long) = options.notation, let compactTable {
             let start = LocaleStart(table: compactTable, kind: "numbers/compact", identifier: locale).start
             // An amount of money has compact patterns of its own ("$0K"), but not with the name of the currency.
@@ -297,7 +297,7 @@ public struct ICUNumberFormatter: Sendable {
         if let plurals, compact != nil || currency != nil || options.isUnitOfMeasure || options.selectsPluralForms {
             let start = LocaleStart(table: plurals, kind: "plurals", identifier: locale).start
             let text = plurals.find(from: start, key: 0).map { plurals.string($0.reference) }
-            pluralRules = PluralRuleSet(text ?? "")
+            pluralRules = CompiledPluralRules(text ?? "")
             pluralRanges = plurals.find(from: start, key: 2).map { plurals.string($0.reference) } ?? ""
         }
         // The pattern of a range: of the numbering system, else of latn (NumberRangeDataSink of ICU4C).

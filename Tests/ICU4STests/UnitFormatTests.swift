@@ -68,7 +68,7 @@ import ICU4STestSupport
 
     @Test func unitIdentifiers() throws {
         let data = UnitData(table: TableReader(table: full.unitFormat.units, locales: full.unitFormat.locales, kind: 10, name: "units"), locale: "en")
-        func normal(_ identifier: String) -> String? { MeasureUnit(identifier, data: data)?.serialized() }
+        func normal(_ identifier: String) -> String? { MeasureUnitImpl(identifier, data: data)?.serialized() }
         #expect(normal("meter") == "meter" && normal("kilometer-per-hour") == "kilometer-per-hour" && normal("second-meter") == "meter-second")
         #expect(normal("square-meter-per-square-meter") == "square-meter-per-square-meter" && normal("meter-meter") == "square-meter" && normal("per-second") == "per-second")
         #expect(normal("liter-per-100-kilometer") == "liter-per-100-kilometer" && normal("part-per-1000000") == "part-per-1e6" && normal("metric-ton") == "tonne")
@@ -77,7 +77,7 @@ import ICU4STestSupport
         for text in ["", "meters", "kilo", "meter-per", "square-kilo", "kilo-meter", "foot-and-inch-per-second", "meter-per-100-per-200", "length-meter", "100-meter"] {
             #expect(normal(text) == nil, "\(text)")
         }
-        let unit = try #require(MeasureUnit("kilowatt-hour-per-100-kilometer", data: data))
+        let unit = try #require(MeasureUnitImpl("kilowatt-hour-per-100-kilometer", data: data))
         #expect(unit.singles.map(\.prefixedName) == ["kilowatt", "hour", "kilometer"] && unit.constantDenominator == 100 && unit.singles.map(\.dimensionality) == [1, 1, -1])
     }
 

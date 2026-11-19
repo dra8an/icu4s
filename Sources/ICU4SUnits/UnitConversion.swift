@@ -45,7 +45,7 @@ struct ConversionData {
         return String(fields[1])
     }
 
-    func unit(_ identifier: String) -> MeasureUnit? { MeasureUnit(identifier, data: units) }
+    func unit(_ identifier: String) -> MeasureUnitImpl? { MeasureUnitImpl(identifier, data: units) }
 }
 
 /// A factor of a conversion: a ratio, with the powers of the constants not yet multiplied in (Factor of ICU4C).
@@ -170,7 +170,7 @@ extension ConversionData {
     }
 
     /// The factor of a unit to its base units (loadCompoundFactor of ICU4C).
-    func factor(_ unit: MeasureUnit) -> ConversionFactor? {
+    func factor(_ unit: MeasureUnitImpl) -> ConversionFactor? {
         var result = ConversionFactor()
         for single in unit.singles {
             guard let info = info(single.name), var one = ConversionFactor(info.factor) else { return nil }
@@ -184,8 +184,8 @@ extension ConversionData {
     }
 
     /// The base units of a unit: "meter-per-second" for "mile-per-hour" (extractCompoundBaseUnit of ICU4C).
-    func baseUnit(_ unit: MeasureUnit) -> MeasureUnit? {
-        var result = MeasureUnit()
+    func baseUnit(_ unit: MeasureUnitImpl) -> MeasureUnitImpl? {
+        var result = MeasureUnitImpl()
         for single in unit.singles {
             guard let info = info(single.name), let base = self.unit(info.baseUnit) else { return nil }
             for var part in base.singles {
@@ -199,7 +199,7 @@ extension ConversionData {
     enum Convertibility { case convertible, reciprocal, unconvertible }
 
     /// Can one unit be converted to another: as it is, or as 1 divided by it (miles per gallon, liters per 100 km).
-    func convertibility(_ source: MeasureUnit, _ target: MeasureUnit) -> Convertibility {
+    func convertibility(_ source: MeasureUnitImpl, _ target: MeasureUnitImpl) -> Convertibility {
         guard !source.isMixed, !target.isMixed, let sourceBase = baseUnit(source), let targetBase = baseUnit(target) else { return .unconvertible }
         var same: [Int: Int] = [:], inverse: [Int: Int] = [:]
         for single in sourceBase.singles {
@@ -216,20 +216,20 @@ extension ConversionData {
     }
 
     /// The name of a special scale of a unit ("beaufort"), for a unit that is one simple unit with no prefix and no power.
-    func specialName(_ unit: MeasureUnit) -> String {
+    func specialName(_ unit: MeasureUnitImpl) -> String {
         guard !unit.isMixed, !unit.isCompound, unit.singles.count == 1, unit.singles[0].dimensionality == 1, unit.singles[0].prefix == nil else { return "" }
         return info(unit.singles[0].name)?.special ?? ""
     }
 
-    func isSimple(_ unit: MeasureUnit) -> Bool {
+    func isSimple(_ unit: MeasureUnitImpl) -> Bool {
         if unit.isMixed || unit.isCompound { return false }
         if unit.singles.isEmpty { return true }
         return unit.singles[0].dimensionality == 1 && unit.singles[0].prefix == nil
     }
 
     /// The quantity of a unit, by its base units: "length" (getUnitQuantity of ICU4C).
-    func quantity(of base: MeasureUnit) -> String? {
-        var candidates: [MeasureUnit] = [base, base.reciprocal]
+    func quantity(of base: MeasureUnitImpl) -> String? {
+        var candidates: [MeasureUnitImpl] = [base, base.reciprocal]
         let simple = base.simplified
         candidates += [simple, simple.reciprocal]
         for candidate in candidates {
@@ -239,8 +239,8 @@ extension ConversionData {
     }
 }
 
-extension MeasureUnit {
-    var reciprocal: MeasureUnit {
+extension MeasureUnitImpl {
+    var reciprocal: MeasureUnitImpl {
         var result = self
         for index in result.singles.indices { result.singles[index].dimensionality *= -1 }
         if !result.singles.isEmpty && (result.singles.count > 1 || result.singles[0].dimensionality < 0) { result.isCompound = true }
@@ -248,8 +248,8 @@ extension MeasureUnit {
     }
 
     /// copyAndSimplify of ICU4C: the same unit with the same prefix once, with the sum of its powers.
-    var simplified: MeasureUnit {
-        var result = MeasureUnit()
+    var simplified: MeasureUnitImpl {
+        var result = MeasureUnitImpl()
         for single in singles {
             if let same = result.singles.firstIndex(where: { $0.name == single.name && $0.prefix == single.prefix }) {
                 result.singles[same].dimensionality += single.dimensionality
@@ -261,10 +261,10 @@ extension MeasureUnit {
     }
 
     /// Each simple unit of a mixed unit as a unit of its own. A unit that is not mixed is one unit.
-    var individualUnits: [MeasureUnit] {
+    var individualUnits: [MeasureUnitImpl] {
         if !isMixed { return [self] }
         return singles.map { single in
-            var unit = MeasureUnit()
+            var unit = MeasureUnitImpl()
             unit.append(single)
             if single.dimensionality < 0 { unit.isCompound = true }
             return unit
@@ -283,7 +283,7 @@ struct UnitsConverter: Sendable {
     var specialTarget = ""
 
     /// nil for 2 units that are not of the same quantity.
-    init?(_ source: MeasureUnit, _ target: MeasureUnit, _ data: ConversionData) {
+    init?(_ source: MeasureUnitImpl, _ target: MeasureUnitImpl, _ data: ConversionData) {
         let state = data.convertibility(source, target)
         if state == .unconvertible { return nil }
         specialSource = data.specialName(source)
@@ -316,7 +316,7 @@ struct UnitsConverter: Sendable {
     }
 
     /// 1: the first unit is larger; -1: smaller; 0: the same. nil for units that cannot be compared.
-    static func compare(_ first: MeasureUnit, _ second: MeasureUnit, _ data: ConversionData) -> Int? {
+    static func compare(_ first: MeasureUnitImpl, _ second: MeasureUnitImpl, _ data: ConversionData) -> Int? {
         guard data.convertibility(first, second) == .convertible else { return nil }
         let firstSpecial = data.specialName(first), secondSpecial = data.specialName(second)
         if !firstSpecial.isEmpty || !secondSpecial.isEmpty {
@@ -407,11 +407,11 @@ struct UnitsConverter: Sendable {
 /// (ComplexUnitsConverter of ICU4C).
 struct ComplexUnitsConverter: Sendable {
     /// The units from the largest to the smallest, each with its place in the mixed unit.
-    var units: [(unit: MeasureUnit, index: Int)] = []
+    var units: [(unit: MeasureUnitImpl, index: Int)] = []
     var converters: [UnitsConverter] = []
 
     /// To a unit, from its largest part: a number of feet for "foot-and-inch".
-    init?(target: MeasureUnit, _ data: ConversionData) {
+    init?(target: MeasureUnitImpl, _ data: ConversionData) {
         let parts = target.individualUnits
         guard var biggest = parts.first else { return nil }
         for part in parts.dropFirst() {
@@ -421,7 +421,7 @@ struct ComplexUnitsConverter: Sendable {
         self.init(input: biggest, output: target, data)
     }
 
-    init?(input: MeasureUnit, output: MeasureUnit, _ data: ConversionData) {
+    init?(input: MeasureUnitImpl, output: MeasureUnitImpl, _ data: ConversionData) {
         units = output.individualUnits.enumerated().map { ($0.element, $0.offset) }
         guard !units.isEmpty else { return nil }
         // From the largest unit to the smallest. (An insertion sort: the list is short.)

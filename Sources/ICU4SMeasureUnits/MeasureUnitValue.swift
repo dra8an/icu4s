@@ -39,12 +39,12 @@ public struct ICUMeasureUnit: Equatable, Sendable {
         var unitPrefix: UnitPrefix? { UnitPrefix.all.first { $0.base == base && $0.power == power } }
     }
 
-    let unit: MeasureUnit
+    let unit: MeasureUnitImpl
 
     /// No unit: the identifier "" (the MeasureUnit of ICU4C's default constructor).
-    public static let dimensionless = ICUMeasureUnit(MeasureUnit())
+    public static let dimensionless = ICUMeasureUnit(MeasureUnitImpl())
 
-    init(_ unit: MeasureUnit) {
+    init(_ unit: MeasureUnitImpl) {
         var unit = unit
         unit.isCompound = !unit.isMixed && (unit.singles.count > 1 || unit.constantDenominator != 0)
         self.unit = unit
@@ -119,7 +119,7 @@ public struct ICUMeasureUnit: Equatable, Sendable {
         var ordered = unit
         ordered.normalize()
         return ordered.singles.map { single in
-            var one = MeasureUnit()
+            var one = MeasureUnitImpl()
             one.append(single)
             return ICUMeasureUnit(one)
         }
@@ -132,6 +132,6 @@ extension ICUUnitFormat {
     public func unit(identifier: String) -> ICUMeasureUnit? {
         if identifier.isEmpty { return .dimensionless }
         let data = UnitData(table: TableReader(table: self.units, locales: self.locales, kind: 10, name: "units"), locale: "und")
-        return MeasureUnit(identifier, data: data).map(ICUMeasureUnit.init)
+        return MeasureUnitImpl(identifier, data: data).map(ICUMeasureUnit.init)
     }
 }

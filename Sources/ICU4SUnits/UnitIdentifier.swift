@@ -63,7 +63,7 @@ package struct SingleUnit: Sendable {
 }
 
 /// A unit: one simple unit, a compound unit ("meter-per-second"), or a mixed unit ("foot-and-inch").
-package struct MeasureUnit: Sendable {
+package struct MeasureUnitImpl: Sendable {
     package var singles: [SingleUnit] = []
     /// The number of "per-100-kilometer". 0: none.
     package var constantDenominator: UInt64 = 0
@@ -114,7 +114,7 @@ package struct MeasureUnit: Sendable {
             } else if firstAfterPer {
                 result += result.isEmpty ? "per-" : "-per-"
                 if constantDenominator > 0 {
-                    result += MeasureUnit.constantText(constantDenominator) + "-"
+                    result += MeasureUnitImpl.constantText(constantDenominator) + "-"
                     constantWritten = true
                 }
             } else if !result.isEmpty {
@@ -123,7 +123,7 @@ package struct MeasureUnit: Sendable {
             guard let name = single.identifier else { return nil }
             result += name
         }
-        if !constantWritten && constantDenominator > 0 { result += "-per-" + MeasureUnit.constantText(constantDenominator) }
+        if !constantWritten && constantDenominator > 0 { result += "-per-" + MeasureUnitImpl.constantText(constantDenominator) }
         return result
     }
 
@@ -136,8 +136,8 @@ package struct MeasureUnit: Sendable {
     }
 
     /// The units before "per", and the units after it with their powers above 0.
-    var numeratorAndDenominator: (numerator: MeasureUnit, denominator: MeasureUnit) {
-        var numerator = MeasureUnit(), denominator = MeasureUnit()
+    var numeratorAndDenominator: (numerator: MeasureUnitImpl, denominator: MeasureUnitImpl) {
+        var numerator = MeasureUnitImpl(), denominator = MeasureUnitImpl()
         denominator.constantDenominator = constantDenominator
         for var single in singles {
             if single.dimensionality > 0 {
@@ -152,7 +152,7 @@ package struct MeasureUnit: Sendable {
 
     /// MeasureUnit::product of ICU4C with the reciprocal of `other`: "meter" and "second" give "meter-per-second".
     /// nil for a mixed unit, or 2 constant denominators.
-    func divided(by other: MeasureUnit) -> MeasureUnit? {
+    func divided(by other: MeasureUnitImpl) -> MeasureUnitImpl? {
         guard !isMixed, !other.isMixed, constantDenominator == 0 || other.constantDenominator == 0 else { return nil }
         var result = self
         for var single in other.singles {
@@ -166,7 +166,7 @@ package struct MeasureUnit: Sendable {
     }
 }
 
-extension MeasureUnit {
+extension MeasureUnitImpl {
     /// Reads an identifier (the Parser of ICU4C). nil for a text that is no unit identifier.
     package init?(_ identifier: String, data: UnitData) {
         var parser = Parser(source: Array(identifier.utf8), data: data)
