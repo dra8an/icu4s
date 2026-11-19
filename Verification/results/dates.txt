@@ -16,24 +16,16 @@ compared: 1453492 values (locales: 1000). The same: 1453492. Different: 0
 
 == dates/relative: the texts of relative dates, with the fields of ICU4C's locale files ==
 the fields of ICU4C: 285 files. Parts that are not compared: {'dn%variant': 2}
-compared: 200117 values (locales: 1000). The same: 200106. Different: 11 {'another text': 11}
-    locales with a difference: 5. ur-IN 3, ckb 2, ckb-IQ 2, ckb-IR 2, fr-CA 2
-    ckb year width 1 item 4: ours 'this year', ICU4C 'ئەم ساڵ'
-    ckb year width 1 item 5: ours 'next year', ICU4C 'ساڵی داهاتوو'
-    ckb-IQ year width 1 item 4: ours 'this year', ICU4C 'ئەم ساڵ'
-    ckb-IQ year width 1 item 5: ours 'next year', ICU4C 'ساڵی داهاتوو'
-    ckb-IR year width 1 item 4: ours 'this year', ICU4C 'ئەم ساڵ'
-    ckb-IR year width 1 item 5: ours 'next year', ICU4C 'ساڵی داهاتوو'
-    fr-CA quarter width 1 item 4: ours 'ce trimestre-ci', ICU4C 'ce trim.'
-    fr-CA quarter width 2 item 4: ours 'ce trimestre-ci', ICU4C 'ce trim.'
+compared: 200117 values (locales: 1000). The same: 200114. Different: 3 {'another text': 3}
+    locales with a difference: 1. ur-IN 3
     ur-IN thu width 2 item 3: ours 'پچھلے جمعرات', ICU4C 'گزشتہ جمعرات'
     ur-IN week width 2 item 21: ours '{0} ہفتوں میں', ICU4C '{0} ہفتے میں'
     ur-IN week width 1 item 21: ours '{0} ہفتوں میں', ICU4C '{0} ہفتے میں'
 
 == relative dates (RelativeDateTimeFormatter): 4 functions, 3 styles and the capital, numbers and offsets ==
-compared: 1716000 (locales: 1000). The same: 1705712. Different: 10288
-    locales with a difference: 14. ky-TR 1576, sr-RO 1576, sr-TR 1576, ku-AM 1374, ku-AZ 1374, ku-GE 1374, ku-TM 1374, ur-IN 28, ckb 8, ckb-IQ 8, ckb-IR 8, fr-CA 4, kk-AF 4, kk-IR 4
-    by style: a 0 7 12, a 1 0 20, a 1 1 20, a 1 10 20, a 1 12 20, a 1 2 20, a 1 3 20, a 1 4 21, a 1 5 20, a 1 6 20, a 1 7 12, a 1 8 20, a 1 9 20, a 2 0 20, a 2 1 20, a 2 10 26, a 2 12 22, a 2 13 12, a 2 14 12, a 2 2 20, a 2 3 20, a 2 4 20, a 2 5 20, a 2 6 20, a 2 7 12, a 2 8 20, a 2 9 20, a 3 0 20, 
+compared: 1716000 (locales: 1000). The same: 1705740. Different: 10260
+    locales with a difference: 10. ky-TR 1576, sr-RO 1576, sr-TR 1576, ku-AM 1374, ku-AZ 1374, ku-GE 1374, ku-TM 1374, ur-IN 28, kk-AF 4, kk-IR 4
+    by style: a 0 7 12, a 1 0 20, a 1 1 20, a 1 10 20, a 1 12 20, a 1 2 20, a 1 3 20, a 1 4 21, a 1 5 20, a 1 6 20, a 1 7 12, a 1 8 20, a 1 9 20, a 2 0 20, a 2 1 20, a 2 10 20, a 2 12 20, a 2 13 12, a 2 14 12, a 2 2 20, a 2 3 20, a 2 4 20, a 2 5 20, a 2 6 20, a 2 7 12, a 2 8 20, a 2 9 20, a 3 0 20, 
 
 == the relative date styles (UDAT_*_RELATIVE): 4 date styles, 3 time styles, 4 capitalizations, 7 days around today ==
 compared: 336000 (locales: 1000). The same: 333840. Different: 2160

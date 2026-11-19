@@ -58,6 +58,8 @@ class RelativeDates:
         self.plural_rules = kind_plurals.rules_of(os.path.join(cldr_folder, "supplemental", "plurals.xml"))
         self.own = {}
         self.marked = {}    # locale -> the keys of plural forms that CLDR marks as inherited
+        self.inherits = {}  # locale -> the keys of other texts that CLDR marks as inherited (approved ↑↑↑)
+        self.unconfirmed = {}   # locale -> key -> a text that is unconfirmed or provisional
         self.skipped = {"draft": 0, "alt": 0, "inherit": 0, "unknown field": 0}
 
     def read(self, locale, root):
@@ -76,6 +78,18 @@ class RelativeDates:
                     sys.exit("%s: an alias of the field %s that the reader does not know" % (locale, element.get("type")))
                 continue
             for child in element:
+                item = None
+                if child.tag == "displayName":
+                    item = key(name, width, NAME)
+                elif child.tag == "relative" and -3 <= int(child.get("type")) <= 3:
+                    item = key(name, width, RELATIVE_ZERO + int(child.get("type")))
+                elif child.tag == "relativePeriod":
+                    item = key(name, width, PERIOD)
+                if item is not None and not child.get("alt"):
+                    if child.text == cldr.INHERIT and child.get("draft") not in cldr.SKIPPED_DRAFTS:
+                        self.inherits.setdefault(locale, set()).add(item)
+                    elif child.text != cldr.INHERIT and child.get("draft") in cldr.SKIPPED_DRAFTS:
+                        self.unconfirmed.setdefault(locale, {})[item] = child.text or ""
                 if not cldr.usable(child, self.skipped):
                     continue
                 if child.tag == "displayName":
@@ -97,6 +111,37 @@ class RelativeDates:
                     entries[key(name, width, PERIOD)] = child.text or ""
 
     def finish(self, locales):
+        # An approved ↑↑↑ in the list of relative days ("relative": -1, 0, 1) of a field that has a text of its own
+        # in the locale, which CLDR resolves to an unconfirmed text: ICU4C's data has that text there, though the
+        # production data leaves the unconfirmed text out where it is (decision 95): "ce trim." for fr-CA, from fr.
+        # The resolution: the same item up the parents, then the next wider width (root's aliases: narrow is short,
+        # short is long) from the locale again; the texts as CLDR's files have them, before this step.
+        kept = 0
+        original = {locale: dict(entries) for locale, entries in self.own.items()}
+        for locale, items in self.inherits.items():
+            if locale not in locales.parents:
+                continue
+            for item in sorted(items):
+                field, width, number = item >> 16, item >> 8 & 255, item & 255
+                relative = range(RELATIVE_ZERO - 3, RELATIVE_ZERO + 4)
+                if number not in relative or not any(field << 16 | width << 8 | n in original.get(locale, {}) for n in relative):
+                    continue
+                found = None
+                for w in range(width, -1, -1):
+                    for step in locales.chain(locale):
+                        wanted = field << 16 | w << 8 | number
+                        if wanted in original.get(step, {}):
+                            found = (original[step][wanted], False)
+                        elif wanted in self.unconfirmed.get(step, {}):
+                            found = (self.unconfirmed[step][wanted], True)
+                        if found:
+                            break
+                    if found:
+                        break
+                if found and found[1]:
+                    self.own.setdefault(locale, {})[item] = found[0]
+                    kept += 1
+        print("dates/relative: %d unconfirmed texts kept that an approved ↑↑↑ resolves to" % kept)
         chains = {}
 
         def chain(locale):

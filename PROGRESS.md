@@ -338,4 +338,5 @@ ICU4C's tests: `intltest/convtest.cpp` with `testdata/conversion.txt` (data-driv
 - 2026-11-18. B14 done (decision 93): 40 alias records for ICU4C's run-time fallback (`zh-US` is `zh-Hant`, `es-JP` is `es-419`, `az-IR` is root), and the alias mark (dates/names item 7) that the time styles read; it also fixes decision 64 (`iw`). The identifiers outside the data are all the same as ICU4C now. Known: 7 of the records (`sr-RO`, `sr-TR`, `ky-TR`: ICU 80's table lacks them; `ku-AM` and 3 more: ICU4C's default locale).
 - 2026-11-18. B14: the fallback records have the plural rules of their language, as ICU4C (`pt-FR`, `az-IR`). All 6 components rerun: the only new differences are the 7 records of known-differences.md.
 - 2026-11-18. B14: the day period rules of the alias records, as ICU4C (decision 94). The known difference of B in ICU's alias locales is gone.
+- 2026-11-18. Relative dates: an approved ↑↑↑ that resolves to an unconfirmed text keeps it (decision 95, `ckb`, `fr-CA`); the relative date-time pattern of the alias records by their region's calendar (`kk-AF`). Left known: 3 texts of `ur-IN`.
 

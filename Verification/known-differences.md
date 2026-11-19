@@ -49,7 +49,7 @@ In the Gregorian calendar one pattern of 79,816 differs: `fr-ML`, `yMdjm` (the "
 
 **Root with a keyword** (`und-u-hc-h11`): ICU4C reads the identifier as an empty language, and its pattern generator then finds the hour formats of a region through likely subtags (`en-US`: "h"), so "C" gives "K a"; plain root has the hour formats of the world ("H"), and so has the library for both. 12 of the 337,568 best patterns with `hc`; with `rg`, 20 styles and 21 best patterns for each value, and for `rg=zzzzzz` (a value that ICU4C does not accept) the week fields too, 216 lines (ICU4C infers en-US: Sunday). The same need as above: likely subtags at run time.
 
-**11 texts of relative dates** (the kind `dates/relative`) in `ckb`, `fr-CA`, `ur-IN`: CLDR's file marks an approved item as inherited (↑↑↑) where the value that it inherits is unconfirmed (`ckb` "this year" in the short width; `fr` "ce trim." for `fr-CA`). CLDR's production data, and so ICU4C, keeps that value; the data build leaves unconfirmed values out, so the library takes the next one ("this year" of root). 11 of 195,624 values.
+**3 texts of relative dates** (the kind `dates/relative`) in `ur-IN`: a weekday in the narrow width, and the future of a week in 2 widths, where CLDR's file marks plural forms and items of `ur` as inherited (↑↑↑) and ICU4C's converter writes resolved texts that the library's reading of the marks does not give. 3 of 200,117 values. (The cases of `ckb` and `fr-CA`, an approved ↑↑↑ that resolves to an unconfirmed text, are done: decision 95.)
 
 One thing where the code follows ICU4C and not the calendar: 1582 has 355 days, but for the week of the year ICU4C counts 365, and so does this code.
 

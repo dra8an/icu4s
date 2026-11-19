@@ -126,8 +126,6 @@ def pack(args):
         for kind in kinds:
             kind.read(locale, root)
     finished = {kind.kind: kind.finish(locales) for kind in kinds}
-    # The names of the weekdays and the date-time pattern for relative dates, as the finished date kinds give them.
-    next(kind for kind in kinds if kind.kind == "dates/relative").add_from_dates(finished["dates/names"], finished["dates/patterns"], locales)
     # The alias locales of ICU ("zh-TW" is "zh-Hant-TW"): in the list, with the locale that they are a name for
     # as their parent. They have no entries. A lookup of an alias goes on at once in its locale.
     aliases = dict(line.split("\t") for line in open(args.aliases, encoding="utf-8").read().splitlines())
@@ -184,6 +182,9 @@ def pack(args):
                     break
             if zones.lookup(locales, alias, 8)[0] != wanted:
                 zones.entries.setdefault(alias, {})[8] = wanted
+    # The names of the weekdays and the date-time pattern for relative dates, as the finished date kinds give them
+    # (after the alias records, which take the pattern of the calendar of their own region: "kk-AF" is Persian).
+    next(kind for kind in kinds if kind.kind == "dates/relative").add_from_dates(finished["dates/names"], finished["dates/patterns"], locales)
     result = tables.DataSet(locales, finished)
     with open(args.out, "wb") as output:
         output.write(result.to_bytes())
