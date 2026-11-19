@@ -24,7 +24,7 @@ public enum ICURoundingMode: Sendable {
     case halfFloor
 }
 
-struct DecimalQuantity: Sendable {
+package struct DecimalQuantity: Sendable {
     /// The digits, the least significant first, with no zero at either end. Empty: the value is zero.
     private(set) var digits: [UInt8] = []
     /// The power of 10 of the least significant digit. 0 for the value zero.
@@ -67,7 +67,7 @@ struct DecimalQuantity: Sendable {
     }
 
     /// The shortest decimal digits that give this value back, as ICU4C takes them.
-    init(_ value: Double) {
+    package init(_ value: Double) {
         isNegative = value.sign == .minus
         if value.isNaN { isNaN = true; isNegative = false; return }
         if value.isInfinite { isInfinite = true; return }
@@ -77,7 +77,7 @@ struct DecimalQuantity: Sendable {
     }
 
     /// A number in decimal notation: "-12.50", "1e-7". nil when the text is not a number.
-    init?(decimal text: String) {
+    package init?(decimal text: String) {
         var bytes = Array(text.utf8)
         if bytes.first == UInt8(ascii: "-") { isNegative = true; bytes.removeFirst() } else if bytes.first == UInt8(ascii: "+") { bytes.removeFirst() }
         if bytes == Array("NaN".utf8) { isNaN = true; isNegative = false; return }
@@ -308,7 +308,7 @@ struct DecimalQuantity: Sendable {
     }
 
     /// The value as a Double, for the plural rules.
-    var doubleValue: Double {
+    package var doubleValue: Double {
         if isNaN { return .nan }
         if isInfinite { return isNegative ? -.infinity : .infinity }
         if digits.isEmpty { return isNegative ? -0.0 : 0 }

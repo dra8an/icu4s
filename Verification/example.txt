@@ -171,7 +171,7 @@ data: in total          53,200 bytes
 Build complete!
 de money: 1.234,50 €
 de number: 1.234,5
-the app: 866264 bytes
+the app: 848360 bytes
 -- the code takes a currency at run time, with no list of currencies
 icu-data: the app takes a currency at run time, and nothing says which currencies to ship.
 Add them to icu-data.json, for example {"keys": {"currency": ["EUR", "USD"]}}, or use "*" for all currencies.
@@ -195,7 +195,7 @@ data: units              1,565 bytes (the full table: 3,120,651 bytes). Locales 
 data: in total          54,406 bytes
 Build complete!
 de unit: 120 km/h, 1,5 Meter
-the app: 1160312 bytes
+the app: 1142392 bytes
 -- the code takes a unit at run time, with no list of units
 icu-data: the app takes a unit of measure at run time, and nothing says which units to ship.
 Add them to icu-data.json, for example {"keys": {"unit": ["meter", "kilometer-per-hour"]}}, or use "*" for all units.

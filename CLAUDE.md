@@ -21,7 +21,7 @@ ICU 4 Swift: a modular, pure-Swift ICU. An app ships exactly the data it uses: d
 | Path | What |
 |---|---|
 | `Sources/ICU4S` | core: locales, tables, region names, date formatting with the Gregorian-based calendars |
-| `Sources/ICU4SCalendars`, `ICU4SNumbers`, `ICU4SUnits`, `ICU4SRelativeDates`, `ICU4SRelativeDateStyles`, `ICU4SDateIntervals`, `ICU4SDisplayNames`, `ICU4SLocaleNames`, `ICU4SConverters` | one SwiftPM product per feature. Public symbols stay in an app, so a feature that not every app needs is a product of its own. Internals are shared with `package` access. |
+| `Sources/ICU4SCalendars`, `ICU4SNumbers`, `ICU4SNumberRanges`, `ICU4SUnits`, `ICU4SRelativeDates`, `ICU4SRelativeDateStyles`, `ICU4SDateIntervals`, `ICU4SDisplayNames`, `ICU4SLocaleNames`, `ICU4SConverters` | one SwiftPM product per feature. Public symbols stay in an app, so a feature that not every app needs is a product of its own. Internals are shared with `package` access. |
 | `Sources/CICU4SData` | the C declarations of the data symbols. `include/CICU4SData.h` is generated; do not edit it by hand. |
 | `Sources/ICU4SDataKit`, `icu4s-data` | the app-side tool in Swift: reads the pack and cuts it. Its output must be byte-identical to the Python build's. |
 | `Sources/icu4s-verify` | prints what the library gives, in the same line form as the C++ oracles |

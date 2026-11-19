@@ -7,6 +7,7 @@
 import Foundation
 import ICU4S
 import ICU4SNumbers
+import ICU4SNumberRanges
 import ICU4SUnits
 import ICU4SRelativeDates
 import ICU4SRelativeDateStyles

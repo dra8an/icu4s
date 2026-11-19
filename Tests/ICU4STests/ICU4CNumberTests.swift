@@ -5,6 +5,7 @@ import Foundation
 import Testing
 @testable import ICU4S
 @testable import ICU4SNumbers
+import ICU4SNumberRanges
 import ICU4SUnits
 import ICU4STestSupport
 
