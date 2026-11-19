@@ -596,3 +596,40 @@ import ICU4STestSupport
         #expect(try #require(numberFormatter(skeleton: "measure-unit/duration-hour unit-width-short", locale: "en-GB")).format(1) == "1 hr")
     }
 }
+
+/// plurults.cpp: the tests that select with the rules of a locale. The rules that the tests make from a text of their
+/// own (`PluralRules::createRules` with keywords such as "a" or "s", and "within", "mod", "is") have no counterpart in
+/// the library, which reads only the rules of its data.
+@Suite struct ICU4CPluralRulesTests {
+    @Test func testOrdinal() {
+        #expect(full.pluralRules.rules(.ordinal, inLocaleIdentifier: "en").category(for: 2.0) == .two)
+    }
+
+    /// The plural form of a double, and of the same number formatted with 2 fraction digits (the zeros count).
+    @Test func testSelectTrailingZeros() {
+        let cases: [(String, ICUPluralCategory, ICUPluralCategory, Double)] = [
+            ("bs", .few, .other, 5.2), ("si", .one, .one, 0.0), ("si", .one, .one, 1.0), ("si", .one, .other, 0.1),
+            ("si", .one, .one, 0.01), ("hsb", .few, .few, 1.03), ("hsb", .few, .other, 1.3),
+        ]
+        for (locale, plain, formatted, value) in cases {
+            #expect(full.pluralRules.rules(inLocaleIdentifier: locale).category(for: value) == plain, "\(locale) \(value)")
+            // PluralRules::select(FormattedNumber): the rules of the locale on the number as the formatter rounds it.
+            var options = ICUNumberOptions()
+            options.precision = .fraction(min: 2, max: 2)
+            var quantity = DecimalQuantity(value)
+            full.numberFormat.resolve(options, locale).round(&quantity)
+            #expect(full.pluralRules.rules(inLocaleIdentifier: locale).rules.category(quantity.pluralOperands()) == formatted, "\(locale) \(value)")
+        }
+    }
+
+    /// Keywords and a region in the identifier do not change the rules of the language.
+    @Test func testLocaleExtension() {
+        #expect(full.pluralRules.rules(inLocaleIdentifier: "pt@calendar=gregorian").category(for: 1) == .one)
+        for identifiers in [["ar", "ar_SA", "ar_SA@calendar=gregorian"], ["ru", "ru_UA", "ru-u-cu-RUB"], ["fr", "fr_CH", "fr@ms=uksystem"]] {
+            for value in 0...12 {
+                let found = identifiers.map { full.pluralRules.rules(inLocaleIdentifier: $0).category(for: value) }
+                #expect(Set(found).count == 1, "\(identifiers) \(value)")
+            }
+        }
+    }
+}
