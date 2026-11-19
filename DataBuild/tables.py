@@ -166,6 +166,10 @@ numbers: a key is 32 bits: numbering system (8 bits), set (8 bits), item (16 bit
                            "latn/3" is the item 3 of the system "latn". These are the "same as" rules of root.
         set 5              item 0: the pattern of a range of numbers ("{0}–{1}", CLDR's miscPatterns). A system
                            with none in the locale and its parents has the one of "latn", as for the symbols.
+        set 6, in root     item 0: the rules of a numbering system that is written by rules ("hant", "armn"), in
+                           the syntax of ICU's rule-based number format: the rule set that CLDR names for the
+                           system, then the rule sets that it calls, each "%name:" and its rules ("10: ժ[>>];").
+                           Only the systems that the library does not write by hand (DataBuild/kind_numbers.py).
     No section.
 """
 import struct
@@ -336,6 +340,7 @@ HOUR_CYCLE_KEY = 2         # dates/names: calendar 0, set 0, item 2
 ORDINAL_RULES_KEY = 3      # dates/names: calendar 0, set 0, item 3
 CALENDAR_KEY = 4           # dates/names: calendar 0, set 0, item 4: the calendars of the locale ("persian gregorian ..." for "fa")
 NUMBER_MISC_SET = 5         # numbers: the set of the pattern of a range
+NUMBER_RULES_SET = 6        # numbers: in root, the rules of a numbering system written by rules (item 0)
 CAPITALIZATION_KEY = 5     # dates/names: calendar 0, set 0, item 5: the capitalization of names by usage
 # The usage types of contextTransforms that the date formats read, in the order of the digits of item 5 of dates/names.
 CAPITALIZATION_USAGES = ["month-format-except-narrow", "month-standalone-except-narrow", "month-narrow", "day-format-except-narrow",

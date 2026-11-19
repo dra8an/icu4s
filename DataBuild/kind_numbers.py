@@ -9,6 +9,9 @@ import cldr
 import tables
 
 OTHERS = {"native": 1, "traditional": 2, "finance": 3}
+# The numbering systems that the library writes by hand (ICU4S/Numbers.swift); the others written by rules get
+# their rules as data.
+BY_HAND = {"roman", "romanlow", "hebr", "jpanyear", "hanidays"}
 # The element of each kind of pattern, and the names of its patterns (tables.NUMBER_PATTERNS, before a "-").
 PATTERN_KINDS = {"decimal": ["decimal"], "percent": ["percent"], "scientific": ["scientific"], "currency": ["currency", "accounting"]}
 
@@ -20,6 +23,7 @@ class Numbers:
         self.own = {}
         self.skipped = {"draft": 0, "alt": 0, "inherit": 0}
         self.digits = {}
+        self.rules = {}
         root = ElementTree.parse(os.path.join(cldr_folder, "supplemental", "numberingSystems.xml")).getroot()
         for element in root.findall("./numberingSystems/numberingSystem"):
             name = element.get("id")
@@ -27,6 +31,8 @@ class Numbers:
                 sys.exit("a numbering system with no code: %s. Add it at the end of NUMBERING_SYSTEMS in tables.py" % name)
             if element.get("type") == "numeric":
                 self.digits[name] = element.get("digits")
+            elif name not in BY_HAND:
+                self.rules[name] = rule_text(cldr_folder, element.get("rules"))
 
     def read(self, locale, root):
         entries = self.own.setdefault(locale, {})
@@ -104,8 +110,53 @@ class Numbers:
             for key, name in entries.items():
                 if key >> 24 == 0 and key & 0xFFFF < tables.MINIMUM_GROUPING_ITEM and name not in tables.NUMBERING_SYSTEMS:
                     sys.exit("%s names a numbering system with no code: %s" % (locale, name))
+        for name, text in self.rules.items():
+            self.own["und"][tables.number_key(name, tables.NUMBER_RULES_SET, 0)] = text
         table = tables.Table(self.kind)
         table.entries = cldr.without_inherited(self.own, locales.parents)
         print("numbers: %d systems with digits, %d values read (numbering systems and symbols), skipped: %s" % (
             len(self.digits), sum(len(v) for v in self.own.values()) - len(self.digits), self.skipped))
         return table
+
+
+def rule_sets(cldr_folder, locale, grouping):
+    """The rule sets of a grouping of CLDR's rbnf file of a locale ("NumberingSystemRules" of root,
+    "SpelloutRules" of zh): their names in order, and the rules of each as one text ("-x: −>>;0: 0;...")."""
+    path = os.path.join(cldr_folder, "rbnf", locale + ".xml")
+    root = ElementTree.parse(path).getroot()
+    for element in root.findall("./rbnf/rulesetGrouping"):
+        if element.get("type") != grouping:
+            continue
+        names, rules, current = [], {}, None
+        for line in element.find("rbnfRules").text.split("\n"):
+            line = line.strip()
+            if not line or line.startswith("//"):
+                continue
+            if re.fullmatch(r"%%?[\w-]+:", line):
+                current = line[:-1]
+                names.append(current)
+                rules[current] = ""
+            else:
+                rules[current] += line
+        return names, rules
+    sys.exit("%s has no rule grouping %s" % (path, grouping))
+
+
+def rule_text(cldr_folder, name):
+    """The rules of a numbering system: "zh/SpelloutRules/spellout-cardinal" or "armenian-upper" (in root's
+    NumberingSystemRules). The named rule set first, then those that it calls, in the order of the file."""
+    parts = name.split("/")
+    locale, grouping, wanted = (parts[0], parts[1], parts[2]) if len(parts) == 3 else ("root", "NumberingSystemRules", parts[0])
+    names, rules = rule_sets(cldr_folder, locale, grouping)
+    first = "%" + wanted
+    reached, todo = {first}, [first]
+    while todo:
+        for called in re.findall(r"(%%?[\w-]+)", rules[todo.pop()]):
+            if called not in reached:
+                if called not in rules:
+                    sys.exit("%s: the rule set %s calls %s, which is not in the file" % (name, wanted, called))
+                reached.add(called)
+                todo.append(called)
+    order = [first] + [n for n in names if n in reached and n != first]
+    return "".join("%s:%s" % (n, rules[n]) for n in order)
+
