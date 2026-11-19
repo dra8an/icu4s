@@ -42,7 +42,8 @@ TOPAT = "not built", "writing a pattern back (toPattern, applyLocalizedPattern):
 EMPTY = "not applicable", "the body is empty or commented out in ICU4C"
 R["numfmtst.cpp"] = [
  (r"TestComplexCurrency|TestDigitList|TestCoverage|TestSpaceParsing|TestFormattableSize|TestDoubleLimit11439", *EMPTY),
- (r"Test20186_SpacesAroundSemicolon|Test13777_ParseLongNameNonCurrencyMode|TestCurrencyFractionDigits|Test11035_FormatCurrencyAmount|Test13731_DefaultCurrency|Test13850_EmptyStringCurrency|TestFormatFastpaths|Test20961_CurrencyPluralPattern", "missing", "its format part is portable (expect2 also parses back; the parse part waits for parsing)"),
+ (r"Test20961_CurrencyPluralPattern", *TOPAT),
+ (r"Test20186_SpacesAroundSemicolon|Test13777_ParseLongNameNonCurrencyMode|TestCurrencyFractionDigits|Test11035_FormatCurrencyAmount|Test13731_DefaultCurrency|Test13850_EmptyStringCurrency|TestFormatFastpaths", "missing", "its format part is portable (expect2 also parses back; the parse part waits for parsing)"),
  (r"TestParse|TestWhiteSpaceParsing|TestCurrencyFormatForMixParsing|TestMismatchedCurrencyFormatFail|TestDecimalFormatCurrencyParse|TestCurrencyParsing|TestParseCurrencyInUCurr|TestDecimalFormatParse7E|TestExponentParse|TestLenientParse|TestCompatibleCurrencies|TestParseNegativeWithFaLocale|TestParseNegativeWithAlternateMinusSign|TestParseSignsAndMarks|Test11739_ParseLongCurrency|Test13737_ParseScientificStrict|Test13391_chakmaParsing|Test11735_ExceptionIssue|TestParsePercentRegression|TestParseNaN|TestParseCaseSensitive|TestParseNoExponent|Test20073_StrictPercentParseErrorIndex|Test13148_ParseGroupingSeparators|Test12753_PatternDecimalPoint|Test22303_PatternDecimalPoint_InfNaN|Test13804_EmptyStringsWhenParsing|Test20037_ScientificIntegerOverflow|Test13840_ParseLongStringCrash|Test13734_StrictFlexibleWhitespace|Test13733_StrictAndLenient|Test21232_ParseTimeout|TestParseCurrencyLongLocale|TestCases", *PARSE),
  (r"TestScientific|TestSurrogateSupport|TestSymbolsWithBadLocale|TestAdoptDecimalFormatSymbols|TestLocalizedPatternSymbolCoverage|TestMultiCurrencySign|TestCustomCurrencySignAndSeparator|Test11897_LocalizedPatternSeparator|Test11839|Test10354|Test9087|Test20956_MonetarySymbolGetters", *SYMS),
  (r"TestFormatAttributes|TestFieldPositionIterator|Test11868|Test11475_signRecognition|Test13763_FieldPositionIteratorOffset", *FPOS),
@@ -50,7 +51,7 @@ R["numfmtst.cpp"] = [
  (r"TestRegCurrency", "not applicable", "registering currencies at run time (ucurr_register)"),
  (r"TestCurrencyAmount|TestUFormattable|TestEquality|Test11646_Equality|Test11645_ApplyPatternEquality|Test12567|TestHostClone|TestCurrencyUnit|Test11626_CustomizeCurrencyPluralInfo|Test21134_ToNumberFormatter|TestBenchmark|Test13327_numberingSystemBufferOverflow", *NA_OBJ),
  (r"TestHost", "not applicable", "the formats of the host (Windows) through NumberFormat::createInstance"),
- (r"TestAvailableNumberingSystems", "missing", "the list of numbering systems and each one by name: portable"),
+ (r"TestAvailableNumberingSystems", "not built", "the list of numbering systems (NumberingSystem::getAvailableNames)"),
  (r".*", *D43),
 ]
 
@@ -80,7 +81,7 @@ R["numrgts.cpp"] = [
 NA_C = "not applicable", "C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory"
 R["cloctst.c"] = [
  (r"TestVariantParsing|TestBadLocaleIDs|TestBug21449InfiniteLoop|TestUldnNameVariants", "missing", "display names of a locale (variants, odd identifiers, name variants): portable with LocaleNames"),
- (r"TestLocDataWithRgTag", "missing", "the measurement system of a locale with rg: portable (region preferences)"),
+ (r"TestLocDataWithRgTag", "not built", "the measurement system of a locale (ulocdata_getMeasurementSystem): in the unit preferences, with no API of its own"),
  (r"TestNonexistentLanguageExemplars|TestLocDataErrorCodeChaining|TestLanguageExemplarsFallbacks|TestEnglishExemplarCharacters", "not built", "exemplar characters (ulocdata): icu4s has no such data yet"),
  (r"TestOrientation|TestIsRightToLeft", "not built", "the direction of a locale's script: icu4s has no such data yet"),
  (r"TestCollation", "not built", "collation (not in icu4s)"),
@@ -145,7 +146,7 @@ R["plurults.cpp"] = [
  (r"testGetUniqueKeywordValue", *EMPTY),
  (r"testDoubleValue|testLongValue|testAvailableLocales", "not applicable", "ICU4C's FixedDecimal class, and the list of locales of ICU4C's data"),
  (r"testGetSamples|testGetDecimalQuantitySamples|testGetOrAddSamplesFromString\w*|testSamplesWith\w+|testGetAllKeywordValues", "not built", "the samples of the plural rules (getSamples, getAllKeywordValues): icu4s does not keep the samples"),
- (r".*", "missing", "plural rules from a text (createRules): the rule parser is in the library (package API, CompiledPluralRules), so these are portable if it takes ICU's older syntax (is, within, mod)"),
+ (r".*", "not built", "PluralRules::createRules: rules from the caller's text, with keywords of their own (a, s, r) and syntax errors; icu4s reads only CLDR's rules, and skips a rule that it cannot read"),
 ]
 R["ccaltst.c"] = [
  (r"TestWeekend", "not built", "the weekend days (ucal_getDayOfWeekType): icu4s has no weekend data yet"),
@@ -158,7 +159,7 @@ R["numbertest_api.cpp"] = [
  (r"symbolsOverride", *EMPTY),
  (r"unitSkeletons", "not built", "writing a skeleton back (its normal form, toSkeleton)"),
  (r"unitLocaleTags|testIssue22378|formatUnitsAliases|formatArbitraryConstant|TestPortionFormat|unitNotConvertible|unitUsageErrorCodes", "missing", "units by identifier, the keyword mu, and the errors of units that do not convert: portable"),
- (r"unitInflections|unitNounClass", "missing", "the grammatical case and noun class of unit names: the data has them; portable if the formatter takes a case"),
+ (r"unitInflections|unitNounClass", "not built", "the grammatical case of unit names as a setting (unitDisplayCase) and the noun class of the output (getNounClass); the data has the forms, the API does not"),
  (r".*", *NA_OBJ),
 ]
 R["tzregts.cpp"] = [
@@ -171,7 +172,7 @@ R["tzregts.cpp"] = [
 OUTBUF = "not applicable", "the size of the output buffer (C memory); icu4s returns the whole output"
 R["numbertest_decimalquantity.cpp"] = [
  (r"testDecimalQuantityBehaviorStandalone|testSwitchStorage|testCopyMove|testAppend|testDecNumAllocationFailure", "not applicable", "the storage of ICU4C's DecimalQuantity (bytes or a long, decNumber allocation); icu4s stores the number another way"),
- (r".*", "missing", "the behaviour of the decimal number (exact doubles, fits in a long, maximum digits, exponents): portable to the library's DecimalQuantity (package type)"),
+ (r".*", "not applicable", "the API of ICU4C's DecimalQuantity class (fitsInLong, toPlainString, isExplicitExactDouble, toExponentString); the decimal number of icu4s is another implementation with no such API, and its results are in the texts compared with ICU4C"),
 ]
 R["cdattst.c"] = [
  (r"TestOverrideNumberFormat", "not built", "a number format object per field set by code (udat_setNumberFormatForField)"),

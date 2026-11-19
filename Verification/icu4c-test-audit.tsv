@@ -92,7 +92,7 @@ intltest	caltest.cpp	TestYWOY	waiting	decision 76, calendar arithmetic: it sets 
 intltest	caltest.cpp	TestJD	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
 intltest	caltest.cpp	TestDebug	not applicable	it checks ICU4C's own test framework (the udbg enum tables)
 intltest	caltest.cpp	Test6703	not applicable	Calendar objects: clone, getLocale, createInstance
-intltest	caltest.cpp	Test3785	missing	date format en@calendar=islamic with a pattern, 2 instants: portable
+intltest	caltest.cpp	Test3785	ported	PortedTests/CalendarDataDrivenTests.swift
 intltest	caltest.cpp	Test1624	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
 intltest	caltest.cpp	TestTimeStamp	not applicable	a timing loop of Calendar::getTime
 intltest	caltest.cpp	TestISO8601	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
@@ -103,9 +103,9 @@ intltest	caltest.cpp	TestCloneLocale	not applicable	Calendar objects: clone, get
 intltest	caltest.cpp	TestIslamicUmAlQura	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
 intltest	caltest.cpp	TestIslamicTabularDates	ported	PortedTests/CalendarDataDrivenTests.swift
 intltest	caltest.cpp	TestHebrewMonthValidation	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-intltest	caltest.cpp	TestWeekData	missing	first day and minimal days of 6 locale pairs are portable; the weekend types (getDayOfWeekType) need data icu4s does not have
+intltest	caltest.cpp	TestWeekData	ported	PortedTests/CalendarDataDrivenTests.swift
 intltest	caltest.cpp	TestAddAcrossZoneTransition	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-intltest	caltest.cpp	TestChineseCalendarMapping	missing	Gregorian date to Chinese fields from a table: portable (the instant from the Gregorian date)
+intltest	caltest.cpp	TestChineseCalendarMapping	ported	PortedTests/CalendarDataDrivenTests.swift
 intltest	caltest.cpp	TestTimeZoneInLocale	not applicable	the default time zone of a Calendar object from the locale's tz keyword
 intltest	caltest.cpp	TestBasicConversionISO8601	cases	CalendarBasicConversionTests.TestBasicConversion: the 23 fields of each calendar (Tests/Golden/caltest-basic-conversion.tsv)
 intltest	caltest.cpp	TestBasicConversionJapanese	cases	CalendarBasicConversionTests.TestBasicConversion: the 23 fields of each calendar (Tests/Golden/caltest-basic-conversion.tsv)
@@ -337,7 +337,7 @@ intltest	dtfmttst.cpp	TestDayPeriodParsing	waiting	parsing (not planned yet; you
 intltest	dtfmttst.cpp	TestParseRegression13744	waiting	parsing (not planned yet; your decision)
 intltest	dtfmttst.cpp	TestAdoptCalendarLeak	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
 intltest	dtfmttst.cpp	Test20741_ABFields	not built	field positions (FieldPosition, FieldPositionIterator): icu4s gives the text only
-intltest	dtfmttst.cpp	Test22023_UTCWithMinusZero	missing	formats -1e-9 ms with 'h a' in UTC (checks only that it works): portable
+intltest	dtfmttst.cpp	Test22023_UTCWithMinusZero	ported	PortedTests/CalendarDataDrivenTests.swift
 intltest	dtfmttst.cpp	TestNumericFieldStrictParse	waiting	parsing (not planned yet; your decision)
 intltest	dtfmttst.cpp	TestHourCycle	ported	PortedTests/DateFormatTests.swift
 intltest	dtfmttst.cpp	TestHCInLocale	ported	PortedTests/DateFormatTests.swift
@@ -390,7 +390,7 @@ intltest	dtptngts.cpp	testAlphabeticSubstitution23114	ported	PortedTests/Pattern
 intltest	dtptngts.cpp	testTwoDigitYear	ported	PortedTests/PatternGeneratorTests.swift
 intltest	erarulestest.cpp	testAPIs	not applicable	EraRules, an internal class of ICU4C (the eras themselves are compared through the formats)
 intltest	erarulestest.cpp	testJapanese	ported	PortedTests/DateFormatTests.swift
-intltest	incaltst.cpp	TestTypes	missing	the calendar of a locale (with ca and the region): portable in part with the preferred-calendar function (decision 83); the th_TH_TRADITIONAL cases are old forms
+intltest	incaltst.cpp	TestTypes	ported	PortedTests/CalendarDataDrivenTests.swift
 intltest	incaltst.cpp	TestGregorian	covered	named in PortedTests/CalendarDataDrivenTests.swift
 intltest	incaltst.cpp	TestBuddhist	covered	named in PortedTests/CalendarDataDrivenTests.swift
 intltest	incaltst.cpp	TestBug21043Indian	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
@@ -587,17 +587,17 @@ intltest	loctest.cpp	TestGetLangsAndCountries	waiting	a public locale type (open
 intltest	loctest.cpp	TestSimpleDisplayNames	ported	PortedTests/LocaleDisplayNamesTests.swift
 intltest	loctest.cpp	TestUninstalledISO3Names	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
 intltest	loctest.cpp	TestAtypicalLocales	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-intltest	loctest.cpp	TestThaiCurrencyFormat	missing	a number format of the locale (th currency, zh percent): portable
-intltest	loctest.cpp	TestEuroSupport	not built	the currency of a region (ucurr_forLocale, ucurr_forLocaleAndDate): icu4s has no currency-by-region data yet
+intltest	loctest.cpp	TestThaiCurrencyFormat	ported	PortedTests/LocaleTests.swift
+intltest	loctest.cpp	TestEuroSupport	ported	PortedTests/LocaleTests.swift
 intltest	loctest.cpp	TestToString	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-intltest	loctest.cpp	Test4139940	missing	a date format with a locale's full pattern: portable
-intltest	loctest.cpp	Test4143951	missing	the first day of the week of ru: portable (week data)
+intltest	loctest.cpp	Test4139940	ported	PortedTests/LocaleTests.swift
+intltest	loctest.cpp	Test4143951	ported	PortedTests/LocaleTests.swift
 intltest	loctest.cpp	Test4147315	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
 intltest	loctest.cpp	Test4147317	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
 intltest	loctest.cpp	Test4147552	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-intltest	loctest.cpp	TestVariantParsing	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
+intltest	loctest.cpp	TestVariantParsing	ported	PortedTests/LocaleDisplayNamesTests.swift
 intltest	loctest.cpp	Test20639_DeprecatesISO3Language	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-intltest	loctest.cpp	Test4105828	missing	a number format of the locale (th currency, zh percent): portable
+intltest	loctest.cpp	Test4105828	ported	PortedTests/LocaleTests.swift
 intltest	loctest.cpp	TestSetIsBogus	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
 intltest	loctest.cpp	TestParallelAPIValues	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
 intltest	loctest.cpp	TestPseudoLocales	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
@@ -659,7 +659,7 @@ intltest	loctest.cpp	TestLeak21419	waiting	a public locale type (open): Locale's
 intltest	loctest.cpp	TestNullDereferenceWrite21597	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
 intltest	loctest.cpp	TestLongLocaleSetKeywordAssign	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
 intltest	loctest.cpp	TestLongLocaleSetKeywordMoveAssign	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-intltest	loctest.cpp	TestSierraLeoneCurrency21997	not built	the currency of a region (ucurr_forLocale, ucurr_forLocaleAndDate): icu4s has no currency-by-region data yet
+intltest	loctest.cpp	TestSierraLeoneCurrency21997	ported	PortedTests/LocaleTests.swift
 intltest	loctest.cpp	TestPayload	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
 intltest	measfmttest.cpp	TestBasic	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
 intltest	measfmttest.cpp	TestCompatible53	not applicable	the list of MeasureUnit factory functions of each ICU release (C++ API compatibility); the units are data in icu4s
@@ -737,14 +737,14 @@ intltest	numbertest_api.cpp	unitCompoundMeasure	ported	PortedTests/NumberTests.s
 intltest	numbertest_api.cpp	unitArbitraryMeasureUnits	ported	PortedTests/NumberTests.swift
 intltest	numbertest_api.cpp	unitSkeletons	not built	writing a skeleton back (its normal form, toSkeleton)
 intltest	numbertest_api.cpp	unitUsage	ported	PortedTests/NumberTests.swift
-intltest	numbertest_api.cpp	unitUsageErrorCodes	missing	units by identifier, the keyword mu, and the errors of units that do not convert: portable
+intltest	numbertest_api.cpp	unitUsageErrorCodes	ported	PortedTests/NumberTests.swift
 intltest	numbertest_api.cpp	unitUsageSkeletons	cases	9 cases in numbertest-api.tsv
 intltest	numbertest_api.cpp	unitCurrency	ported	PortedTests/NumberTests.swift
-intltest	numbertest_api.cpp	unitInflections	missing	the grammatical case and noun class of unit names: the data has them; portable if the formatter takes a case
-intltest	numbertest_api.cpp	unitNounClass	missing	the grammatical case and noun class of unit names: the data has them; portable if the formatter takes a case
-intltest	numbertest_api.cpp	unitNotConvertible	missing	units by identifier, the keyword mu, and the errors of units that do not convert: portable
+intltest	numbertest_api.cpp	unitInflections	not built	the grammatical case of unit names as a setting (unitDisplayCase) and the noun class of the output (getNounClass); the data has the forms, the API does not
+intltest	numbertest_api.cpp	unitNounClass	not built	the grammatical case of unit names as a setting (unitDisplayCase) and the noun class of the output (getNounClass); the data has the forms, the API does not
+intltest	numbertest_api.cpp	unitNotConvertible	ported	PortedTests/NumberTests.swift
 intltest	numbertest_api.cpp	unitPercent	ported	PortedTests/NumberTests.swift
-intltest	numbertest_api.cpp	unitLocaleTags	missing	units by identifier, the keyword mu, and the errors of units that do not convert: portable
+intltest	numbertest_api.cpp	unitLocaleTags	ported	PortedTests/NumberTests.swift
 intltest	numbertest_api.cpp	percentParity	ported	PortedTests/NumberTests.swift
 intltest	numbertest_api.cpp	roundingFraction	ported	PortedTests/NumberTests.swift
 intltest	numbertest_api.cpp	roundingFigures	ported	PortedTests/NumberTests.swift
@@ -774,25 +774,25 @@ intltest	numbertest_api.cpp	localPointerCAPI	not applicable	the C++ object API o
 intltest	numbertest_api.cpp	toObject	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
 intltest	numbertest_api.cpp	toDecimalNumber	ported	PortedTests/NumberTests.swift
 intltest	numbertest_api.cpp	microPropsInternals	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
-intltest	numbertest_api.cpp	formatUnitsAliases	missing	units by identifier, the keyword mu, and the errors of units that do not convert: portable
-intltest	numbertest_api.cpp	formatArbitraryConstant	missing	units by identifier, the keyword mu, and the errors of units that do not convert: portable
-intltest	numbertest_api.cpp	TestPortionFormat	missing	units by identifier, the keyword mu, and the errors of units that do not convert: portable
-intltest	numbertest_api.cpp	testIssue22378	missing	units by identifier, the keyword mu, and the errors of units that do not convert: portable
+intltest	numbertest_api.cpp	formatUnitsAliases	ported	PortedTests/NumberTests.swift
+intltest	numbertest_api.cpp	formatArbitraryConstant	ported	PortedTests/NumberTests.swift
+intltest	numbertest_api.cpp	TestPortionFormat	ported	PortedTests/NumberTests.swift
+intltest	numbertest_api.cpp	testIssue22378	ported	PortedTests/NumberTests.swift
 intltest	numbertest_decimalquantity.cpp	testDecimalQuantityBehaviorStandalone	not applicable	the storage of ICU4C's DecimalQuantity (bytes or a long, decNumber allocation); icu4s stores the number another way
 intltest	numbertest_decimalquantity.cpp	testSwitchStorage	not applicable	the storage of ICU4C's DecimalQuantity (bytes or a long, decNumber allocation); icu4s stores the number another way
 intltest	numbertest_decimalquantity.cpp	testCopyMove	not applicable	the storage of ICU4C's DecimalQuantity (bytes or a long, decNumber allocation); icu4s stores the number another way
 intltest	numbertest_decimalquantity.cpp	testAppend	not applicable	the storage of ICU4C's DecimalQuantity (bytes or a long, decNumber allocation); icu4s stores the number another way
-intltest	numbertest_decimalquantity.cpp	testConvertToAccurateDouble	missing	the behaviour of the decimal number (exact doubles, fits in a long, maximum digits, exponents): portable to the library's DecimalQuantity (package type)
-intltest	numbertest_decimalquantity.cpp	testUseApproximateDoubleWhenAble	missing	the behaviour of the decimal number (exact doubles, fits in a long, maximum digits, exponents): portable to the library's DecimalQuantity (package type)
+intltest	numbertest_decimalquantity.cpp	testConvertToAccurateDouble	not applicable	the API of ICU4C's DecimalQuantity class (fitsInLong, toPlainString, isExplicitExactDouble, toExponentString); the decimal number of icu4s is another implementation with no such API, and its results are in the texts compared with ICU4C
+intltest	numbertest_decimalquantity.cpp	testUseApproximateDoubleWhenAble	not applicable	the API of ICU4C's DecimalQuantity class (fitsInLong, toPlainString, isExplicitExactDouble, toExponentString); the decimal number of icu4s is another implementation with no such API, and its results are in the texts compared with ICU4C
 intltest	numbertest_decimalquantity.cpp	testHardDoubleConversion	ported	PortedTests/NumberFormatTests.swift
-intltest	numbertest_decimalquantity.cpp	testFitsInLong	missing	the behaviour of the decimal number (exact doubles, fits in a long, maximum digits, exponents): portable to the library's DecimalQuantity (package type)
+intltest	numbertest_decimalquantity.cpp	testFitsInLong	not applicable	the API of ICU4C's DecimalQuantity class (fitsInLong, toPlainString, isExplicitExactDouble, toExponentString); the decimal number of icu4s is another implementation with no such API, and its results are in the texts compared with ICU4C
 intltest	numbertest_decimalquantity.cpp	testToDouble	ported	PortedTests/NumberFormatTests.swift
-intltest	numbertest_decimalquantity.cpp	testMaxDigits	missing	the behaviour of the decimal number (exact doubles, fits in a long, maximum digits, exponents): portable to the library's DecimalQuantity (package type)
+intltest	numbertest_decimalquantity.cpp	testMaxDigits	not applicable	the API of ICU4C's DecimalQuantity class (fitsInLong, toPlainString, isExplicitExactDouble, toExponentString); the decimal number of icu4s is another implementation with no such API, and its results are in the texts compared with ICU4C
 intltest	numbertest_decimalquantity.cpp	testNickelRounding	ported	PortedTests/NumberFormatTests.swift
 intltest	numbertest_decimalquantity.cpp	testScientificAndCompactSuppressedExponent	ported	PortedTests/NumberFormatTests.swift
-intltest	numbertest_decimalquantity.cpp	testSuppressedExponentUnchangedByInitialScaling	missing	the behaviour of the decimal number (exact doubles, fits in a long, maximum digits, exponents): portable to the library's DecimalQuantity (package type)
-intltest	numbertest_decimalquantity.cpp	testToFractionLongWithExtremeScale	missing	the behaviour of the decimal number (exact doubles, fits in a long, maximum digits, exponents): portable to the library's DecimalQuantity (package type)
-intltest	numbertest_decimalquantity.cpp	testDecimalQuantityParseFormatRoundTrip	missing	the behaviour of the decimal number (exact doubles, fits in a long, maximum digits, exponents): portable to the library's DecimalQuantity (package type)
+intltest	numbertest_decimalquantity.cpp	testSuppressedExponentUnchangedByInitialScaling	not applicable	the API of ICU4C's DecimalQuantity class (fitsInLong, toPlainString, isExplicitExactDouble, toExponentString); the decimal number of icu4s is another implementation with no such API, and its results are in the texts compared with ICU4C
+intltest	numbertest_decimalquantity.cpp	testToFractionLongWithExtremeScale	not applicable	the API of ICU4C's DecimalQuantity class (fitsInLong, toPlainString, isExplicitExactDouble, toExponentString); the decimal number of icu4s is another implementation with no such API, and its results are in the texts compared with ICU4C
+intltest	numbertest_decimalquantity.cpp	testDecimalQuantityParseFormatRoundTrip	not applicable	the API of ICU4C's DecimalQuantity class (fitsInLong, toPlainString, isExplicitExactDouble, toExponentString); the decimal number of icu4s is another implementation with no such API, and its results are in the texts compared with ICU4C
 intltest	numbertest_decimalquantity.cpp	testDecNumAllocationFailure	not applicable	the storage of ICU4C's DecimalQuantity (bytes or a long, decNumber allocation); icu4s stores the number another way
 intltest	numbertest_doubleconversion.cpp	testDoubleConversionApi	not applicable	internal classes of ICU4C's formatter (affixes, modifiers, double conversion); their effect is in the texts compared with ICU4C
 intltest	numbertest_modifiers.cpp	testConstantAffixModifier	not applicable	internal classes of ICU4C's formatter (affixes, modifiers, double conversion); their effect is in the texts compared with ICU4C
@@ -832,7 +832,7 @@ intltest	numbertest_range.cpp	test21683_StateLeak	ported	PortedTests/NumberTests
 intltest	numbertest_range.cpp	testCreateLNRFFromNumberingSystemInSkeleton	ported	PortedTests/NumberTests.swift
 intltest	numbertest_range.cpp	test22288_DifferentStartEndSettings	not built	two different formatters for the two ends of a range
 intltest	numbertest_range.cpp	test23110_PercentApproximately	ported	PortedTests/NumberTests.swift
-intltest	numbertest_range.cpp	test23539_LargeRangeError	missing	an error for a range of numbers with 220 million digits: portable
+intltest	numbertest_range.cpp	test23539_LargeRangeError	ported	PortedTests/NumberTests.swift
 intltest	numbertest_simple.cpp	testBasic	not built	SimpleNumberFormatter (ICU's small number formatter for integers): not in icu4s
 intltest	numbertest_simple.cpp	testWithOptions	not built	SimpleNumberFormatter (ICU's small number formatter for integers): not in icu4s
 intltest	numbertest_simple.cpp	testDigits	not built	SimpleNumberFormatter (ICU's small number formatter for integers): not in icu4s
@@ -854,7 +854,7 @@ intltest	numbertest_skeletons.cpp	perUnitToSkeleton	not built	writing a skeleton
 intltest	numbertest_skeletons.cpp	measurementSystemOverride	ported	PortedTests/NumberTests.swift
 intltest	numbertest_skeletons.cpp	longSkeletonCrash	ported	PortedTests/NumberSkeletonTests.swift
 intltest	numbertest_skeletons.cpp	unitAliases	ported	PortedTests/NumberSkeletonTests.swift
-intltest	numbertest_skeletons.cpp	testIssue23144	missing	a skeleton formatted in a locale: portable
+intltest	numbertest_skeletons.cpp	testIssue23144	ported	PortedTests/NumberTests.swift
 intltest	numfmtdatadriventest.cpp	TestNumberFormatTestTuple	not applicable	a helper of ICU4C's test framework (NumberFormatTestTuple)
 intltest	numfmtdatadriventest.cpp	TestDataDrivenICU4C	covered	NumberDataDrivenTests runs the formatting cases of numberformattestspecification.txt (381); its parse cases wait for parsing
 intltest	numfmtspectest.cpp	TestBasicPatterns	ported	PortedTests/NumberFormatTests.swift
@@ -872,7 +872,7 @@ intltest	numfmtst.cpp	TestRounding487	ported	PortedTests/NumberFormatTests.swift
 intltest	numfmtst.cpp	TestQuotes	ported	PortedTests/NumberFormatTests.swift
 intltest	numfmtst.cpp	TestExponential	ported	PortedTests/NumberFormatTests.swift
 intltest	numfmtst.cpp	TestPatterns	ported	PortedTests/NumberFormatTests.swift
-intltest	numfmtst.cpp	Test20186_SpacesAroundSemicolon	missing	its format part is portable (expect2 also parses back; the parse part waits for parsing)
+intltest	numfmtst.cpp	Test20186_SpacesAroundSemicolon	ported	PortedTests/NumberFormatTests.swift
 intltest	numfmtst.cpp	TestExponent	ported	PortedTests/NumberFormatTests.swift
 intltest	numfmtst.cpp	TestScientific	not built	symbols that the code sets (DecimalFormatSymbols setters, custom symbols): icu4s takes symbols only from the data
 intltest	numfmtst.cpp	TestPad	ported	PortedTests/NumberFormatTests.swift
@@ -916,16 +916,16 @@ intltest	numfmtst.cpp	TestCurrencyParsing	waiting	parsing (not planned yet; your
 intltest	numfmtst.cpp	TestParseCurrencyInUCurr	waiting	parsing (not planned yet; your decision)
 intltest	numfmtst.cpp	TestFormatAttributes	not built	field positions (FieldPosition, FieldPositionIterator): icu4s gives the text only
 intltest	numfmtst.cpp	TestFieldPositionIterator	not built	field positions (FieldPosition, FieldPositionIterator): icu4s gives the text only
-intltest	numfmtst.cpp	TestDecimal	missing	mostly Formattable (not applicable); its last part formats decimal strings with a pattern: portable
+intltest	numfmtst.cpp	TestDecimal	ported	PortedTests/NumberFormatTests.swift
 intltest	numfmtst.cpp	TestDecimalFormatParse7E	waiting	parsing (not planned yet; your decision)
-intltest	numfmtst.cpp	TestCurrencyFractionDigits	missing	its format part is portable (expect2 also parses back; the parse part waits for parsing)
+intltest	numfmtst.cpp	TestCurrencyFractionDigits	ported	PortedTests/NumberFormatTests.swift
 intltest	numfmtst.cpp	TestExponentParse	waiting	parsing (not planned yet; your decision)
 intltest	numfmtst.cpp	TestExplicitParents	ported	PortedTests/NumberFormatTests.swift
 intltest	numfmtst.cpp	TestLenientParse	waiting	parsing (not planned yet; your decision)
-intltest	numfmtst.cpp	TestAvailableNumberingSystems	missing	the list of numbering systems and each one by name: portable
+intltest	numfmtst.cpp	TestAvailableNumberingSystems	not built	the list of numbering systems (NumberingSystem::getAvailableNames)
 intltest	numfmtst.cpp	TestRoundingPattern	ported	PortedTests/NumberFormatTests.swift
 intltest	numfmtst.cpp	Test9087	not built	symbols that the code sets (DecimalFormatSymbols setters, custom symbols): icu4s takes symbols only from the data
-intltest	numfmtst.cpp	TestFormatFastpaths	missing	its format part is portable (expect2 also parses back; the parse part waits for parsing)
+intltest	numfmtst.cpp	TestFormatFastpaths	ported	PortedTests/NumberFormatTests.swift
 intltest	numfmtst.cpp	TestFormattableSize	not applicable	the body is empty or commented out in ICU4C
 intltest	numfmtst.cpp	TestUFormattable	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
 intltest	numfmtst.cpp	TestSignificantDigits	ported	PortedTests/NumberFormatTests.swift
@@ -963,7 +963,7 @@ intltest	numfmtst.cpp	Test11649_toPatternWithMultiCurrency	not built	writing a p
 intltest	numfmtst.cpp	Test13327_numberingSystemBufferOverflow	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
 intltest	numfmtst.cpp	Test13391_chakmaParsing	waiting	parsing (not planned yet; your decision)
 intltest	numfmtst.cpp	Test11735_ExceptionIssue	waiting	parsing (not planned yet; your decision)
-intltest	numfmtst.cpp	Test11035_FormatCurrencyAmount	missing	its format part is portable (expect2 also parses back; the parse part waits for parsing)
+intltest	numfmtst.cpp	Test11035_FormatCurrencyAmount	ported	PortedTests/NumberFormatTests.swift
 intltest	numfmtst.cpp	Test11318_DoubleConversion	ported	PortedTests/NumberFormatTests.swift
 intltest	numfmtst.cpp	TestParsePercentRegression	waiting	parsing (not planned yet; your decision)
 intltest	numfmtst.cpp	TestMultiplierWithScale	ported	PortedTests/NumberFormatTests.swift
@@ -995,19 +995,19 @@ intltest	numfmtst.cpp	Test11913_BigDecimal	ported	PortedTests/NumberFormatTests.
 intltest	numfmtst.cpp	Test11020_RoundingInScientificNotation	ported	PortedTests/NumberFormatTests.swift
 intltest	numfmtst.cpp	Test11640_TripleCurrencySymbol	waiting	decision 43: the getters and setters of DecimalFormat are in the library but not public
 intltest	numfmtst.cpp	Test13763_FieldPositionIteratorOffset	not built	field positions (FieldPosition, FieldPositionIterator): icu4s gives the text only
-intltest	numfmtst.cpp	Test13777_ParseLongNameNonCurrencyMode	missing	its format part is portable (expect2 also parses back; the parse part waits for parsing)
+intltest	numfmtst.cpp	Test13777_ParseLongNameNonCurrencyMode	ported	PortedTests/NumberFormatTests.swift
 intltest	numfmtst.cpp	Test13804_EmptyStringsWhenParsing	waiting	parsing (not planned yet; your decision)
 intltest	numfmtst.cpp	Test20037_ScientificIntegerOverflow	waiting	parsing (not planned yet; your decision)
 intltest	numfmtst.cpp	Test13840_ParseLongStringCrash	waiting	parsing (not planned yet; your decision)
-intltest	numfmtst.cpp	Test13850_EmptyStringCurrency	missing	its format part is portable (expect2 also parses back; the parse part waits for parsing)
+intltest	numfmtst.cpp	Test13850_EmptyStringCurrency	ported	PortedTests/NumberFormatTests.swift
 intltest	numfmtst.cpp	Test20348_CurrencyPrefixOverride	not built	writing a pattern back (toPattern, applyLocalizedPattern): icu4s reads patterns, it does not write them
 intltest	numfmtst.cpp	Test20956_MonetarySymbolGetters	not built	symbols that the code sets (DecimalFormatSymbols setters, custom symbols): icu4s takes symbols only from the data
 intltest	numfmtst.cpp	Test20358_GroupingInPattern	ported	PortedTests/NumberFormatTests.swift
-intltest	numfmtst.cpp	Test13731_DefaultCurrency	missing	its format part is portable (expect2 also parses back; the parse part waits for parsing)
+intltest	numfmtst.cpp	Test13731_DefaultCurrency	ported	PortedTests/NumberFormatTests.swift
 intltest	numfmtst.cpp	Test20499_CurrencyVisibleDigitsPlural	ported	PortedTests/NumberFormatTests.swift
 intltest	numfmtst.cpp	Test13735_GroupingSizeGetter	waiting	decision 43: the getters and setters of DecimalFormat are in the library but not public
 intltest	numfmtst.cpp	Test13734_StrictFlexibleWhitespace	waiting	parsing (not planned yet; your decision)
-intltest	numfmtst.cpp	Test20961_CurrencyPluralPattern	missing	its format part is portable (expect2 also parses back; the parse part waits for parsing)
+intltest	numfmtst.cpp	Test20961_CurrencyPluralPattern	not built	writing a pattern back (toPattern, applyLocalizedPattern): icu4s reads patterns, it does not write them
 intltest	numfmtst.cpp	Test21134_ToNumberFormatter	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
 intltest	numfmtst.cpp	Test13733_StrictAndLenient	waiting	parsing (not planned yet; your decision)
 intltest	numfmtst.cpp	Test20425_IntegerIncrement	ported	PortedTests/NumberFormatTests.swift
@@ -1097,29 +1097,29 @@ intltest	plurfmts.cpp	pluralFormatExtendedTest	not built	message formatting (Plu
 intltest	plurfmts.cpp	pluralFormatExtendedParseTest	not built	message formatting (PluralFormat): not one of the components yet
 intltest	plurfmts.cpp	ordinalFormatTest	not built	message formatting (PluralFormat): not one of the components yet
 intltest	plurfmts.cpp	TestDecimals	not built	message formatting (PluralFormat): not one of the components yet
-intltest	plurults.cpp	testAPI	missing	plural rules from a text (createRules): the rule parser is in the library (package API, CompiledPluralRules), so these are portable if it takes ICU's older syntax (is, within, mod)
+intltest	plurults.cpp	testAPI	not built	PluralRules::createRules: rules from the caller's text, with keywords of their own (a, s, r) and syntax errors; icu4s reads only CLDR's rules, and skips a rule that it cannot read
 intltest	plurults.cpp	testGetSamples	not built	the samples of the plural rules (getSamples, getAllKeywordValues): icu4s does not keep the samples
 intltest	plurults.cpp	testGetDecimalQuantitySamples	not built	the samples of the plural rules (getSamples, getAllKeywordValues): icu4s does not keep the samples
 intltest	plurults.cpp	testGetOrAddSamplesFromString	not built	the samples of the plural rules (getSamples, getAllKeywordValues): icu4s does not keep the samples
 intltest	plurults.cpp	testGetOrAddSamplesFromStringCompactNotation	not built	the samples of the plural rules (getSamples, getAllKeywordValues): icu4s does not keep the samples
 intltest	plurults.cpp	testSamplesWithExponent	not built	the samples of the plural rules (getSamples, getAllKeywordValues): icu4s does not keep the samples
 intltest	plurults.cpp	testSamplesWithCompactNotation	not built	the samples of the plural rules (getSamples, getAllKeywordValues): icu4s does not keep the samples
-intltest	plurults.cpp	testWithin	missing	plural rules from a text (createRules): the rule parser is in the library (package API, CompiledPluralRules), so these are portable if it takes ICU's older syntax (is, within, mod)
+intltest	plurults.cpp	testWithin	not built	PluralRules::createRules: rules from the caller's text, with keywords of their own (a, s, r) and syntax errors; icu4s reads only CLDR's rules, and skips a rule that it cannot read
 intltest	plurults.cpp	testGetAllKeywordValues	not built	the samples of the plural rules (getSamples, getAllKeywordValues): icu4s does not keep the samples
-intltest	plurults.cpp	testScientificPluralKeyword	missing	plural rules from a text (createRules): the rule parser is in the library (package API, CompiledPluralRules), so these are portable if it takes ICU's older syntax (is, within, mod)
-intltest	plurults.cpp	testCompactDecimalPluralKeyword	missing	plural rules from a text (createRules): the rule parser is in the library (package API, CompiledPluralRules), so these are portable if it takes ICU's older syntax (is, within, mod)
+intltest	plurults.cpp	testScientificPluralKeyword	not built	PluralRules::createRules: rules from the caller's text, with keywords of their own (a, s, r) and syntax errors; icu4s reads only CLDR's rules, and skips a rule that it cannot read
+intltest	plurults.cpp	testCompactDecimalPluralKeyword	not built	PluralRules::createRules: rules from the caller's text, with keywords of their own (a, s, r) and syntax errors; icu4s reads only CLDR's rules, and skips a rule that it cannot read
 intltest	plurults.cpp	testDoubleValue	not applicable	ICU4C's FixedDecimal class, and the list of locales of ICU4C's data
 intltest	plurults.cpp	testLongValue	not applicable	ICU4C's FixedDecimal class, and the list of locales of ICU4C's data
 intltest	plurults.cpp	testOrdinal	ported	PortedTests/NumberTests.swift
-intltest	plurults.cpp	testSelect	missing	plural rules from a text (createRules): the rule parser is in the library (package API, CompiledPluralRules), so these are portable if it takes ICU's older syntax (is, within, mod)
+intltest	plurults.cpp	testSelect	not built	PluralRules::createRules: rules from the caller's text, with keywords of their own (a, s, r) and syntax errors; icu4s reads only CLDR's rules, and skips a rule that it cannot read
 intltest	plurults.cpp	testSelectRange	ported	PortedTests/NumberTests.swift
 intltest	plurults.cpp	testAvailableLocales	not applicable	ICU4C's FixedDecimal class, and the list of locales of ICU4C's data
-intltest	plurults.cpp	testParseErrors	missing	plural rules from a text (createRules): the rule parser is in the library (package API, CompiledPluralRules), so these are portable if it takes ICU's older syntax (is, within, mod)
+intltest	plurults.cpp	testParseErrors	not built	PluralRules::createRules: rules from the caller's text, with keywords of their own (a, s, r) and syntax errors; icu4s reads only CLDR's rules, and skips a rule that it cannot read
 intltest	plurults.cpp	testFixedDecimal	not applicable	ICU4C's FixedDecimal class
 intltest	plurults.cpp	testSelectTrailingZeros	ported	PortedTests/NumberTests.swift
 intltest	plurults.cpp	testLocaleExtension	ported	PortedTests/NumberTests.swift
-intltest	plurults.cpp	testDoubleEqualSign	missing	plural rules from a text (createRules): the rule parser is in the library (package API, CompiledPluralRules), so these are portable if it takes ICU's older syntax (is, within, mod)
-intltest	plurults.cpp	test22638LongNumberValue	missing	plural rules from a text (createRules): the rule parser is in the library (package API, CompiledPluralRules), so these are portable if it takes ICU's older syntax (is, within, mod)
+intltest	plurults.cpp	testDoubleEqualSign	not built	PluralRules::createRules: rules from the caller's text, with keywords of their own (a, s, r) and syntax errors; icu4s reads only CLDR's rules, and skips a rule that it cannot read
+intltest	plurults.cpp	test22638LongNumberValue	not built	PluralRules::createRules: rules from the caller's text, with keywords of their own (a, s, r) and syntax errors; icu4s reads only CLDR's rules, and skips a rule that it cannot read
 intltest	reldatefmttest.cpp	TestEnglish	cases	56 cases in reldatefmttest-cases.tsv
 intltest	reldatefmttest.cpp	TestEnglishCaps	cases	56 cases in reldatefmttest-cases.tsv
 intltest	reldatefmttest.cpp	TestEnglishShort	cases	56 cases in reldatefmttest-cases.tsv
@@ -1370,7 +1370,7 @@ cintltst	cloctst.c	TestISOFunctions	waiting	a public locale type (open): Locale'
 cintltst	cloctst.c	TestISO3Fallback	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
 cintltst	cloctst.c	TestUninstalledISO3Names	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
 cintltst	cloctst.c	TestSimpleDisplayNames	ported	PortedTests/LocaleDisplayNamesTests.swift
-cintltst	cloctst.c	TestVariantParsing	missing	display names of a locale (variants, odd identifiers, name variants): portable with LocaleNames
+cintltst	cloctst.c	TestVariantParsing	ported	PortedTests/LocaleDisplayNamesTests.swift
 cintltst	cloctst.c	TestKeywordVariants	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
 cintltst	cloctst.c	TestKeywordVariantParsing	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
 cintltst	cloctst.c	TestCanonicalization	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
@@ -1386,7 +1386,7 @@ cintltst	cloctst.c	TestDisplayNameWarning	ported	PortedTests/LocaleDisplayNamesT
 cintltst	cloctst.c	Test21157CorrectTerminating	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
 cintltst	cloctst.c	TestNonexistentLanguageExemplars	not built	exemplar characters (ulocdata): icu4s has no such data yet
 cintltst	cloctst.c	TestLocDataErrorCodeChaining	not built	exemplar characters (ulocdata): icu4s has no such data yet
-cintltst	cloctst.c	TestLocDataWithRgTag	missing	the measurement system of a locale with rg: portable (region preferences)
+cintltst	cloctst.c	TestLocDataWithRgTag	not built	the measurement system of a locale (ulocdata_getMeasurementSystem): in the unit preferences, with no API of its own
 cintltst	cloctst.c	TestLanguageExemplarsFallbacks	not built	exemplar characters (ulocdata): icu4s has no such data yet
 cintltst	cloctst.c	TestCalendar	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
 cintltst	cloctst.c	TestDateFormat	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
@@ -1414,16 +1414,16 @@ cintltst	cloctst.c	TestToUnicodeLocaleKey	waiting	a public locale type (open): L
 cintltst	cloctst.c	TestToLegacyKey	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
 cintltst	cloctst.c	TestToUnicodeLocaleType	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
 cintltst	cloctst.c	TestToLegacyType	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-cintltst	cloctst.c	TestBadLocaleIDs	missing	display names of a locale (variants, odd identifiers, name variants): portable with LocaleNames
+cintltst	cloctst.c	TestBadLocaleIDs	ported	PortedTests/LocaleDisplayNamesTests.swift
 cintltst	cloctst.c	TestBug20370	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
 cintltst	cloctst.c	TestBug20321UnicodeLocaleKey	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
 cintltst	cloctst.c	TestUsingDefaultWarning	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
-cintltst	cloctst.c	TestBug21449InfiniteLoop	missing	display names of a locale (variants, odd identifiers, name variants): portable with LocaleNames
+cintltst	cloctst.c	TestBug21449InfiniteLoop	ported	PortedTests/LocaleDisplayNamesTests.swift
 cintltst	cloctst.c	TestBug23031VaPosix	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
 cintltst	cloctst.c	TestBug23031VaPosixManyExtensions	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
 cintltst	cloctst.c	TestBug23031VaPosixManyVariants	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
 cintltst	cloctst.c	TestExcessivelyLongIDs	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-cintltst	cloctst.c	TestUldnNameVariants	missing	display names of a locale (variants, odd identifiers, name variants): portable with LocaleNames
+cintltst	cloctst.c	TestUldnNameVariants	ported	PortedTests/LocaleDisplayNamesTests.swift
 cintltst	cnmdptst.c	TestPatterns	ported	PortedTests/NumberFormatTests.swift
 cintltst	cnmdptst.c	TestQuotes	ported	PortedTests/NumberFormatTests.swift
 cintltst	cnmdptst.c	TestExponential	ported	PortedTests/NumberFormatTests.swift

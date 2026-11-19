@@ -19,13 +19,18 @@ extension ICUNumberFormatter {
     /// both numbers).
     public func formatRange(_ first: Double, _ second: Double, collapse: RangeCollapse = .auto,
                             identityFallback: RangeIdentityFallback = .approximately) -> String {
-        formatRange(DecimalQuantity(first), DecimalQuantity(second), equalBeforeRounding: first == second, collapse: collapse, identityFallback: identityFallback)
+        let (a, b) = (DecimalQuantity(first), DecimalQuantity(second))
+        // A number with more than 999,999 digits (a large scale): ICU4C gives an error, the library an empty text.
+        if pieces(a).tooManyDigits || pieces(b).tooManyDigits { return "" }
+        return formatRange(a, b, equalBeforeRounding: first == second, collapse: collapse, identityFallback: identityFallback)
     }
 
     /// A range of 2 numbers written in decimal notation ("1.5", "1e21"). nil for a text that is not a number.
     public func formatRange(decimal first: String, decimal second: String, collapse: RangeCollapse = .auto,
                             identityFallback: RangeIdentityFallback = .approximately) -> String? {
         guard let a = DecimalQuantity(decimal: first), let b = DecimalQuantity(decimal: second) else { return nil }
+        // A number with more than 999,999 digits before or after the decimal separator: an error in ICU4C, nil here.
+        if pieces(a).tooManyDigits || pieces(b).tooManyDigits { return nil }
         return formatRange(a, b, equalBeforeRounding: a.doubleValue == b.doubleValue && first == second, collapse: collapse, identityFallback: identityFallback)
     }
 

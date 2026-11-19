@@ -314,11 +314,15 @@ public struct ICUNumberFormatter: Sendable {
         self.missing = missing
     }
 
+    /// The text of a number. Empty when it would have more than 999,999 digits before or after the decimal separator
+    /// (a scale of 1e200000000), where ICU4C gives an error.
     public func format(_ value: Double) -> String { format(DecimalQuantity(value)) }
     public func format(_ value: Int) -> String { format(DecimalQuantity(value)) }
 
-    /// A number in decimal notation, with every digit of it: "1234567890.0123456789". nil when the text is not a number.
-    public func format(decimal text: String) -> String? { DecimalQuantity(decimal: text).map(format) }
+    /// A number in decimal notation, with every digit of it: "1234567890.0123456789". nil when the text is not a number,
+    /// or when the number would have more than 999,999 digits before or after the decimal separator ("1e220000000"),
+    /// where ICU4C gives an error (U_ILLEGAL_ARGUMENT_ERROR).
+    public func format(decimal text: String) -> String? { DecimalQuantity(decimal: text).flatMap(formatChecked) }
 
     // ------------------------------------------------------------ rounding
 
@@ -412,7 +416,10 @@ public struct ICUNumberFormatter: Sendable {
         pluralRules?.category(DecimalQuantity(value).pluralOperands()) ?? .other
     }
 
-    func format(_ input: DecimalQuantity) -> String {
+    func format(_ input: DecimalQuantity) -> String { formatChecked(input) ?? "" }
+
+    /// The text, or nil for a number with too many digits (see `NumberPieces.maxDigits`).
+    func formatChecked(_ input: DecimalQuantity) -> String? {
         if let rules, let text = Digits.byRules(input.doubleValue, rules: rules.text, symbols: rules.symbols) { return text }
         if let byHand, let whole = Int(exactly: input.doubleValue), whole >= 0 { return byHand.text(whole) }
         if let unitConversion {
@@ -422,9 +429,10 @@ public struct ICUNumberFormatter: Sendable {
             plain.unitPatterns = nil
             plain.convertedPattern = converted.pattern
             plain.convertedPrecision = converted.precision
-            return plain.format(DecimalQuantity(converted.value))
+            return plain.formatChecked(DecimalQuantity(converted.value))
         }
-        return assemble(pieces(input))
+        let made = pieces(input)
+        return made.tooManyDigits ? nil : assemble(made)
     }
 
     /// The pieces of one formatted number, as ICU4C's NumberFormatterImpl has them before it joins them: the digits, the
@@ -546,11 +554,14 @@ public struct ICUNumberFormatter: Sendable {
         value.minInteger = max(value.minInteger, options.minIntegerDigits)
         if let maximum = options.maxIntegerDigits { value.applyMaxInteger(maximum) }
 
-        var number = ""
+        var number = "", tooManyDigits = false
         if value.isInfinite {
             number = symbols[10]
         } else if value.isNaN {
             number = symbols[11]
+        } else if value.upperDisplayMagnitude + 1 > NumberPieces.maxDigits || -value.lowerDisplayMagnitude > NumberPieces.maxDigits {
+            // ICU4C's kMaxFormattedDigits: an error, and no text.
+            tooManyDigits = true
         } else {
             let upper = value.upperDisplayMagnitude
             var magnitude = upper
@@ -587,6 +598,7 @@ public struct ICUNumberFormatter: Sendable {
         pieces.hasCurrency = prefix.hasCurrency || suffix.hasCurrency
         pieces.hasPercent = prefix.hasPercent || suffix.hasPercent
         pieces.quantity = value
+        pieces.tooManyDigits = tooManyDigits
         // The name of the currency, with the pattern of the locale for a number and a name: "{0} {1}"; or the pattern of
         // a unit of measure ("{0} meters"); for each plural form, and the form of this number.
         let category = value.isNaN || value.isInfinite ? .other : pluralRules?.category(nameOperands ?? value.pluralOperands()) ?? .other
@@ -727,4 +739,8 @@ package struct NumberPieces {
     package internal(set) var outerCategory = 5
 
     package var outerPattern: String? { outer.flatMap { $0[outerCategory] } }
+    /// The number has more digits before or after the decimal separator than ICU4C writes (kMaxFormattedDigits):
+    /// ICU4C gives U_ILLEGAL_ARGUMENT_ERROR, and the library no text.
+    package internal(set) var tooManyDigits = false
+    static let maxDigits = 999_999
 }

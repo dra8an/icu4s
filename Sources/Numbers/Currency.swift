@@ -135,11 +135,22 @@ extension CurrencyFormat {
             .map { table.string($0.reference) }
     }
 
-    /// The currency of the region of a locale: "USD" for "en-US". nil for a locale with no region ("en"), as in ICU4C.
+    /// The currency of a locale, as ICU4C's ucurr_forLocale: the keyword currency ("en_US@currency=EUR",
+    /// "en-US-u-cu-eur") when it is 3 letters; else the currency of the region of the keyword rg; else of the region of
+    /// the locale: "USD" for "en-US". nil for a locale with no region ("en"), as in ICU4C.
     /// To format amounts in it: `formatter(currencyCode:inLocaleIdentifier:)`.
     public func localCurrencyCode(inLocaleIdentifier identifier: String) -> String? {
+        let keywords = LocaleKeywords(identifier)
+        if let code = keywords["cu"], code.utf8.count == 3, code.utf8.allSatisfy({ ($0 | 0x20) >= 97 && ($0 | 0x20) <= 122 }) {
+            return code.uppercased()
+        }
+        // The keyword rg: a subdivision that starts with the region ("gbzzzz"), as ICU4C's GetRegionFromKey.
+        if let rg = keywords["rg"], (3...6).contains(rg.utf8.count), rg.utf8.prefix(2).allSatisfy({ ($0 | 0x20) >= 97 && ($0 | 0x20) <= 122 }),
+           let code = currencyCode(ofRegion: String(rg.prefix(2))) {
+            return code
+        }
         // The region: a part of 2 letters after the language.
-        let parts = identifier.split(whereSeparator: { $0 == "-" || $0 == "_" }).dropFirst()
+        let parts = keywords.base.split(whereSeparator: { $0 == "-" || $0 == "_" }).dropFirst()
         guard let region = parts.first(where: { $0.utf8.count == 2 && $0.utf8.allSatisfy { ($0 | 0x20) >= 97 && ($0 | 0x20) <= 122 } }) else { return nil }
         return currencyCode(ofRegion: String(region))
     }

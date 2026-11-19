@@ -316,6 +316,8 @@ python3 -I -B Verification/calendar_txt_cases.py $ICU_DATA/.. > Tests/Golden/cal
 python3 -I -B Verification/incaltst_cases.py $ICU_DATA/.. > Tests/Golden/incaltst-cases.tsv
 # The TestBasicConversion cases of ICU4C's caltest.cpp.
 python3 -I -B Verification/caltest_cases.py $ICU_DATA/.. > Tests/Golden/caltest-basic-conversion.tsv
+# The table of caltest.cpp TestChineseCalendarMapping (caltestdata.h).
+python3 -I -B Verification/caltest_chinese_mapping.py $ICU_DATA/.. > Tests/Golden/caltest-chinese-mapping.tsv
 # The Julian dates of ICU4C's calcasts.cpp.
 python3 -I -B Verification/calcasts_cases.py $ICU_DATA/.. > Tests/Golden/calcasts-cases.tsv
 # The cases of one measure of ICU4C's measfmttest.cpp.

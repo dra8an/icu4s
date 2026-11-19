@@ -10,14 +10,14 @@ The tables below are by file. `Verification/icu4c-test-audit.tsv` has one line f
 
 | Status | Tests | What it means |
 |---|---:|---|
-| ported | 462 | a Swift test has the name of the ICU4C test, in a file that names the ICU4C file |
+| ported | 495 | a Swift test has the name of the ICU4C test, in a file that names the ICU4C file |
 | cases | 86 | a script took the cases of the test out of the C or C++ file, and a Swift test runs them |
 | covered | 22 | a Swift test that names the ICU4C test runs it under another name |
 | known difference | 1 | ported; ICU4C and icu4s differ (`known-differences.md`) |
-| **missing** | **50** | it could be ported now, and is not |
-| waiting | 612 | it needs a decision of the user: calendar arithmetic (188, decision 76), a public locale type (177), parsing (151), spelled-out numbers (68), DecimalFormat setters (13, decision 43), the pattern generator API (7, decision 84), ScientificNumberFormatter (6, decision 97), pending counts (2, decision 62) |
-| not built | 212 | a feature that icu4s does not have yet: list formatting (29), field positions (23), time zone rule objects and custom zones (37), symbols set by code (18), the time zone identifier API (15), writing patterns back (15), and smaller ones |
-| not applicable | 201 | the C++ object API (clone, equality, move), C-only behaviour (buffers, error codes, defaults of the process), internal classes of ICU4C, empty tests |
+| missing | 0 | it could be ported now, and is not (50 on 2026-11-19 before step T2: 33 ported, 17 found to need a feature or to test ICU4C's own classes) |
+| waiting | 611 | it needs a decision of the user: calendar arithmetic (188, decision 76), a public locale type (176), parsing (151), spelled-out numbers (68), DecimalFormat setters (13, decision 43), the pattern generator API (7, decision 84), ScientificNumberFormatter (6, decision 97), pending counts (2, decision 62) |
+| not built | 223 | a feature that icu4s does not have yet: time zone rule objects and custom zones (37), list formatting (29), field positions (23), symbols set by code (18), writing patterns back (16), the time zone identifier API (15), plural rules from the caller's text (8), and smaller ones |
+| not applicable | 208 | the C++ object API (clone, equality, move), C-only behaviour (buffers, error codes, defaults of the process), internal classes of ICU4C (DecimalQuantity, FixedDecimal, modifiers), empty tests |
 
 How it is made: `python3 -I -B Verification/icu4c_test_audit.py <icu4c/source> > Verification/icu4c-test-audit.tsv`. The script finds the tests and matches them to Swift tests and case files; the tests it cannot match are classified by hand in `Verification/icu4c_test_audit_rules.py`, which writes `Verification/icu4c-test-audit-manual.tsv` (each line with its reason). The other tests of ICU4C, in the components that icu4s does not have (collation, normalization, break iteration, regular expressions, transliteration, ...), are not in the audit: about 1,500 in the two suites.
 

@@ -258,3 +258,91 @@ private func wrong(_ test: String) -> [String] {
         #expect(different == [] && pairs.count == 12)
     }
 }
+
+/// cloctst.c: display name tests found by the audit of 2026-11-19.
+@Suite struct LocaleCTestDisplayNamesMore {
+    /// Variants of any length and with empty parts, in the name of a locale and alone.
+    @Test func TestVariantParsing() {
+        let custom = "en_US_De Anza_Cupertino_California_United States_Earth"
+        #expect(displayNames("en_US").displayVariant(ofLocaleIdentifier: custom) == "DE ANZA_CUPERTINO_CALIFORNIA_UNITED STATES_EARTH")
+        #expect(displayNames("en_US").displayName(ofLocaleIdentifier: custom) == "English (United States, DE ANZA_CUPERTINO_CALIFORNIA_UNITED STATES_EARTH)")
+        // The display locale NULL of the C test is the default locale of ICU4C's test run, en_US.
+        let names = displayNames("en_US")
+        #expect(names.displayVariant(ofLocaleIdentifier: "fr_FR_foo") == "FOO")
+        #expect(names.displayVariant(ofLocaleIdentifier: "fr_FR__foo") == "_FOO")
+        #expect(names.displayVariant(ofLocaleIdentifier: "fr_FR_foo_") == "FOO_")
+        #expect(names.displayVariant(ofLocaleIdentifier: "fr_FR__foo_") == "_FOO_")
+    }
+
+    @Test func TestBadLocaleIDs() {
+        #expect(displayNames("en").displayName(ofLocaleIdentifier: "-9223372036854775808") == "Unknown language (9223372036854775808)")
+    }
+
+    /// ICU-21449: the name of the language of "/" in the locale "/" ends.
+    @Test func TestBug21449InfiniteLoop() {
+        _ = displayNames("/").displayLanguage(ofLocaleIdentifier: "/")
+    }
+
+    /// LocaleDisplayNames with dialect names and short names, and the older functions, for old and new codes.
+    @Test func TestUldnNameVariants() {
+        enum Kind { case uldnLocale, uldnLanguage, ulocLocale, ulocLanguage }
+        typealias Item = (String, Kind, String)
+        let enStdLong: [Item] = [
+            ("en_US", .uldnLocale, "English (United States)"), ("en", .uldnLanguage, "English"),
+            ("en_US", .ulocLocale, "English (United States)"), ("en_US", .ulocLanguage, "English"), ("en", .ulocLanguage, "English"),
+            ("fa_AF", .uldnLocale, "Persian (Afghanistan)"), ("prs", .uldnLocale, "Dari"), ("prs_AF", .uldnLocale, "Dari (Afghanistan)"),
+            ("prs_TJ", .uldnLocale, "Dari (Tajikistan)"), ("prs", .uldnLanguage, "Dari"), ("prs", .ulocLanguage, "Dari"),
+            ("ji", .uldnLocale, "Yiddish"), ("ji_US", .uldnLocale, "Yiddish (United States)"), ("ji", .uldnLanguage, "Yiddish"),
+            ("ji_US", .ulocLocale, "Yiddish (United States)"), ("ji", .ulocLanguage, "Yiddish"),
+            ("mo", .uldnLocale, "Romanian"), ("mo_MD", .uldnLocale, "Romanian (Moldova)"), ("mo", .uldnLanguage, "Romanian"),
+            ("mo_MD", .ulocLocale, "Romanian (Moldova)"), ("mo", .ulocLanguage, "Romanian"),
+        ]
+        let enStdShort: [Item] = [("en_US", .uldnLocale, "English (US)"), ("en", .uldnLanguage, "English")]
+        let enDiaLong: [Item] = [
+            ("en_US", .uldnLocale, "American English"), ("fa_AF", .uldnLocale, "Dari"), ("prs", .uldnLocale, "Dari"),
+            ("prs_AF", .uldnLocale, "Dari (Afghanistan)"), ("prs_TJ", .uldnLocale, "Dari (Tajikistan)"), ("prs", .uldnLanguage, "Dari"),
+            ("mo", .uldnLocale, "Romanian"), ("mo", .uldnLanguage, "Romanian"),
+        ]
+        let enDiaShort: [Item] = [("en_US", .uldnLocale, "US English")]
+        let roStdLong: [Item] = [
+            ("mo", .uldnLocale, "română"), ("mo_MD", .uldnLocale, "română (Republica Moldova)"), ("mo", .uldnLanguage, "română"),
+            ("mo_MD", .ulocLocale, "română (Republica Moldova)"), ("mo", .ulocLanguage, "română"),
+        ]
+        let yiStdLong: [Item] = [
+            ("ji", .uldnLocale, "ייִדיש"), ("ji_US", .uldnLocale, "ייִדיש (פֿאַראייניגטע שטאַטן)"), ("ji", .uldnLanguage, "ייִדיש"),
+            ("ji_US", .ulocLocale, "ייִדיש (פֿאַראייניגטע שטאַטן)"), ("ji", .ulocLanguage, "ייִדיש"),
+        ]
+        let zhDiaLong: [Item] = [
+            ("ar_001", .uldnLocale, "现代标准阿拉伯语"), ("nl_BE", .uldnLocale, "弗拉芒语"), ("ro_MD", .uldnLocale, "摩尔多瓦语"),
+            ("en_AU", .uldnLocale, "澳大利亚英语"), ("en_CA", .uldnLocale, "加拿大英语"), ("en_GB", .uldnLocale, "英国英语"),
+            ("en_US", .uldnLocale, "美国英语"), ("es_419", .uldnLocale, "拉丁美洲西班牙语"), ("es_ES", .uldnLocale, "欧洲西班牙语"),
+            ("es_MX", .uldnLocale, "墨西哥西班牙语"), ("fr_CA", .uldnLocale, "加拿大法语"), ("fr_CH", .uldnLocale, "瑞士法语"),
+        ]
+        let zhHantDiaLong: [Item] = [
+            ("ar_001", .uldnLocale, "現代標準阿拉伯文"), ("nl_BE", .uldnLocale, "法蘭德斯文"), ("ro_MD", .uldnLocale, "摩爾多瓦文"),
+            ("en_AU", .uldnLocale, "英文（澳洲）"), ("en_CA", .uldnLocale, "英文（加拿大）"), ("en_GB", .uldnLocale, "英文（英國）"),
+            ("en_US", .uldnLocale, "英文（美國）"), ("es_419", .uldnLocale, "西班牙文（拉丁美洲）"), ("es_ES", .uldnLocale, "西班牙文（西班牙）"),
+            ("es_MX", .uldnLocale, "西班牙文（墨西哥）"), ("fr_CA", .uldnLocale, "法文（加拿大）"), ("fr_CH", .uldnLocale, "法文（瑞士）"),
+        ]
+        let runs: [(String, Bool, Bool, [Item])] = [
+            ("en", false, false, enStdLong), ("en", false, true, enStdShort), ("en", true, false, enDiaLong), ("en", true, true, enDiaShort),
+            ("ro", false, false, roStdLong), ("yi", false, false, yiStdLong), ("zh", true, false, zhDiaLong), ("zh_Hant", true, false, zhHantDiaLong),
+        ]
+        var count = 0
+        for (locale, dialect, short, items) in runs {
+            let names = displayNames(locale) { $0.dialectNames = dialect; $0.shortNames = short }
+            for (code, kind, expected) in items {
+                let got: String?
+                switch kind {
+                case .uldnLocale: got = names.localeDisplayName(code.replacing("_", with: "-"))
+                case .uldnLanguage: got = names.languageDisplayName(code)
+                case .ulocLocale: got = displayNames(locale).displayName(ofLocaleIdentifier: code)
+                case .ulocLanguage: got = displayNames(locale).displayLanguage(ofLocaleIdentifier: code)
+                }
+                #expect(got == expected, "\(locale) dialect \(dialect) short \(short) \(code) \(kind)")
+                count += 1
+            }
+        }
+        #expect(count == 66)
+    }
+}

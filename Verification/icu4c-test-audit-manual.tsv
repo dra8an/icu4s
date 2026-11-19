@@ -86,7 +86,6 @@ caltest.cpp	TestYWOY	waiting	decision 76, calendar arithmetic: it sets fields, a
 caltest.cpp	TestJD	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
 caltest.cpp	TestDebug	not applicable	it checks ICU4C's own test framework (the udbg enum tables)
 caltest.cpp	Test6703	not applicable	Calendar objects: clone, getLocale, createInstance
-caltest.cpp	Test3785	missing	date format en@calendar=islamic with a pattern, 2 instants: portable
 caltest.cpp	Test1624	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
 caltest.cpp	TestTimeStamp	not applicable	a timing loop of Calendar::getTime
 caltest.cpp	TestISO8601	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
@@ -96,9 +95,7 @@ caltest.cpp	TestSkippedWallTime	waiting	decision 76, calendar arithmetic: it set
 caltest.cpp	TestCloneLocale	not applicable	Calendar objects: clone, getLocale, createInstance
 caltest.cpp	TestIslamicUmAlQura	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
 caltest.cpp	TestHebrewMonthValidation	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestWeekData	missing	first day and minimal days of 6 locale pairs are portable; the weekend types (getDayOfWeekType) need data icu4s does not have
 caltest.cpp	TestAddAcrossZoneTransition	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestChineseCalendarMapping	missing	Gregorian date to Chinese fields from a table: portable (the instant from the Gregorian date)
 caltest.cpp	TestTimeZoneInLocale	not applicable	the default time zone of a Calendar object from the locale's tz keyword
 caltest.cpp	TestBasicConversionISO8601	cases	CalendarBasicConversionTests.TestBasicConversion: the 23 fields of each calendar (Tests/Golden/caltest-basic-conversion.tsv)
 caltest.cpp	TestBasicConversionJapanese	cases	CalendarBasicConversionTests.TestBasicConversion: the 23 fields of each calendar (Tests/Golden/caltest-basic-conversion.tsv)
@@ -260,7 +257,6 @@ dtfmttst.cpp	TestDayPeriodParsing	waiting	parsing (not planned yet; your decisio
 dtfmttst.cpp	TestParseRegression13744	waiting	parsing (not planned yet; your decision)
 dtfmttst.cpp	TestAdoptCalendarLeak	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
 dtfmttst.cpp	Test20741_ABFields	not built	field positions (FieldPosition, FieldPositionIterator): icu4s gives the text only
-dtfmttst.cpp	Test22023_UTCWithMinusZero	missing	formats -1e-9 ms with 'h a' in UTC (checks only that it works): portable
 dtfmttst.cpp	TestNumericFieldStrictParse	waiting	parsing (not planned yet; your decision)
 dtfmttst.cpp	TestBogusLocale	waiting	parsing (not planned yet; your decision)
 dtfmttst.cpp	TestLongLocale	covered	DateFormatTests (testBogusLocaleAndLongLocale, testDFSCreateForLocale)
@@ -279,7 +275,6 @@ dtptngts.cpp	testFallbackWithDefaultRootLocale	not applicable	the default locale
 dtptngts.cpp	testGetDefaultHourCycle_OnEmptyInstance	not applicable	the default locale of the process, an empty generator object
 dtptngts.cpp	testDateTimePatterns	waiting	decision 84: the public API of the pattern generator (skeletons, field names, date-time patterns, adding patterns)
 erarulestest.cpp	testAPIs	not applicable	EraRules, an internal class of ICU4C (the eras themselves are compared through the formats)
-incaltst.cpp	TestTypes	missing	the calendar of a locale (with ca and the region): portable in part with the preferred-calendar function (decision 83); the th_TH_TRADITIONAL cases are old forms
 incaltst.cpp	TestBug21043Indian	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
 incaltst.cpp	TestBug21044Hebrew	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
 incaltst.cpp	TestBug21045Islamic	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
@@ -445,17 +440,11 @@ loctest.cpp	TestISO3Fallback	waiting	a public locale type (open): Locale's parts
 loctest.cpp	TestGetLangsAndCountries	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
 loctest.cpp	TestUninstalledISO3Names	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
 loctest.cpp	TestAtypicalLocales	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	TestThaiCurrencyFormat	missing	a number format of the locale (th currency, zh percent): portable
-loctest.cpp	TestEuroSupport	not built	the currency of a region (ucurr_forLocale, ucurr_forLocaleAndDate): icu4s has no currency-by-region data yet
 loctest.cpp	TestToString	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	Test4139940	missing	a date format with a locale's full pattern: portable
-loctest.cpp	Test4143951	missing	the first day of the week of ru: portable (week data)
 loctest.cpp	Test4147315	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
 loctest.cpp	Test4147317	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
 loctest.cpp	Test4147552	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	TestVariantParsing	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
 loctest.cpp	Test20639_DeprecatesISO3Language	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	Test4105828	missing	a number format of the locale (th currency, zh percent): portable
 loctest.cpp	TestSetIsBogus	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
 loctest.cpp	TestParallelAPIValues	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
 loctest.cpp	TestPseudoLocales	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
@@ -517,7 +506,6 @@ loctest.cpp	TestLeak21419	waiting	a public locale type (open): Locale's parts, k
 loctest.cpp	TestNullDereferenceWrite21597	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
 loctest.cpp	TestLongLocaleSetKeywordAssign	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
 loctest.cpp	TestLongLocaleSetKeywordMoveAssign	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	TestSierraLeoneCurrency21997	not built	the currency of a region (ucurr_forLocale, ucurr_forLocaleAndDate): icu4s has no currency-by-region data yet
 loctest.cpp	TestPayload	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
 measfmttest.cpp	TestBasic	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
 measfmttest.cpp	TestCompatible53	not applicable	the list of MeasureUnit factory functions of each ICU release (C++ API compatibility); the units are data in icu4s
@@ -556,31 +544,24 @@ numbertest_affixutils.cpp	testContainsReplaceType	not applicable	internal classe
 numbertest_affixutils.cpp	testInvalid	not applicable	internal classes of ICU4C's formatter (affixes, modifiers, double conversion); their effect is in the texts compared with ICU4C
 numbertest_affixutils.cpp	testUnescapeWithSymbolProvider	not applicable	internal classes of ICU4C's formatter (affixes, modifiers, double conversion); their effect is in the texts compared with ICU4C
 numbertest_api.cpp	unitSkeletons	not built	writing a skeleton back (its normal form, toSkeleton)
-numbertest_api.cpp	unitUsageErrorCodes	missing	units by identifier, the keyword mu, and the errors of units that do not convert: portable
-numbertest_api.cpp	unitInflections	missing	the grammatical case and noun class of unit names: the data has them; portable if the formatter takes a case
-numbertest_api.cpp	unitNounClass	missing	the grammatical case and noun class of unit names: the data has them; portable if the formatter takes a case
-numbertest_api.cpp	unitNotConvertible	missing	units by identifier, the keyword mu, and the errors of units that do not convert: portable
-numbertest_api.cpp	unitLocaleTags	missing	units by identifier, the keyword mu, and the errors of units that do not convert: portable
+numbertest_api.cpp	unitInflections	not built	the grammatical case of unit names as a setting (unitDisplayCase) and the noun class of the output (getNounClass); the data has the forms, the API does not
+numbertest_api.cpp	unitNounClass	not built	the grammatical case of unit names as a setting (unitDisplayCase) and the noun class of the output (getNounClass); the data has the forms, the API does not
 numbertest_api.cpp	toFormat	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
 numbertest_api.cpp	copyMove	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
 numbertest_api.cpp	localPointerCAPI	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
 numbertest_api.cpp	toObject	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
 numbertest_api.cpp	microPropsInternals	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
-numbertest_api.cpp	formatUnitsAliases	missing	units by identifier, the keyword mu, and the errors of units that do not convert: portable
-numbertest_api.cpp	formatArbitraryConstant	missing	units by identifier, the keyword mu, and the errors of units that do not convert: portable
-numbertest_api.cpp	TestPortionFormat	missing	units by identifier, the keyword mu, and the errors of units that do not convert: portable
-numbertest_api.cpp	testIssue22378	missing	units by identifier, the keyword mu, and the errors of units that do not convert: portable
 numbertest_decimalquantity.cpp	testDecimalQuantityBehaviorStandalone	not applicable	the storage of ICU4C's DecimalQuantity (bytes or a long, decNumber allocation); icu4s stores the number another way
 numbertest_decimalquantity.cpp	testSwitchStorage	not applicable	the storage of ICU4C's DecimalQuantity (bytes or a long, decNumber allocation); icu4s stores the number another way
 numbertest_decimalquantity.cpp	testCopyMove	not applicable	the storage of ICU4C's DecimalQuantity (bytes or a long, decNumber allocation); icu4s stores the number another way
 numbertest_decimalquantity.cpp	testAppend	not applicable	the storage of ICU4C's DecimalQuantity (bytes or a long, decNumber allocation); icu4s stores the number another way
-numbertest_decimalquantity.cpp	testConvertToAccurateDouble	missing	the behaviour of the decimal number (exact doubles, fits in a long, maximum digits, exponents): portable to the library's DecimalQuantity (package type)
-numbertest_decimalquantity.cpp	testUseApproximateDoubleWhenAble	missing	the behaviour of the decimal number (exact doubles, fits in a long, maximum digits, exponents): portable to the library's DecimalQuantity (package type)
-numbertest_decimalquantity.cpp	testFitsInLong	missing	the behaviour of the decimal number (exact doubles, fits in a long, maximum digits, exponents): portable to the library's DecimalQuantity (package type)
-numbertest_decimalquantity.cpp	testMaxDigits	missing	the behaviour of the decimal number (exact doubles, fits in a long, maximum digits, exponents): portable to the library's DecimalQuantity (package type)
-numbertest_decimalquantity.cpp	testSuppressedExponentUnchangedByInitialScaling	missing	the behaviour of the decimal number (exact doubles, fits in a long, maximum digits, exponents): portable to the library's DecimalQuantity (package type)
-numbertest_decimalquantity.cpp	testToFractionLongWithExtremeScale	missing	the behaviour of the decimal number (exact doubles, fits in a long, maximum digits, exponents): portable to the library's DecimalQuantity (package type)
-numbertest_decimalquantity.cpp	testDecimalQuantityParseFormatRoundTrip	missing	the behaviour of the decimal number (exact doubles, fits in a long, maximum digits, exponents): portable to the library's DecimalQuantity (package type)
+numbertest_decimalquantity.cpp	testConvertToAccurateDouble	not applicable	the API of ICU4C's DecimalQuantity class (fitsInLong, toPlainString, isExplicitExactDouble, toExponentString); the decimal number of icu4s is another implementation with no such API, and its results are in the texts compared with ICU4C
+numbertest_decimalquantity.cpp	testUseApproximateDoubleWhenAble	not applicable	the API of ICU4C's DecimalQuantity class (fitsInLong, toPlainString, isExplicitExactDouble, toExponentString); the decimal number of icu4s is another implementation with no such API, and its results are in the texts compared with ICU4C
+numbertest_decimalquantity.cpp	testFitsInLong	not applicable	the API of ICU4C's DecimalQuantity class (fitsInLong, toPlainString, isExplicitExactDouble, toExponentString); the decimal number of icu4s is another implementation with no such API, and its results are in the texts compared with ICU4C
+numbertest_decimalquantity.cpp	testMaxDigits	not applicable	the API of ICU4C's DecimalQuantity class (fitsInLong, toPlainString, isExplicitExactDouble, toExponentString); the decimal number of icu4s is another implementation with no such API, and its results are in the texts compared with ICU4C
+numbertest_decimalquantity.cpp	testSuppressedExponentUnchangedByInitialScaling	not applicable	the API of ICU4C's DecimalQuantity class (fitsInLong, toPlainString, isExplicitExactDouble, toExponentString); the decimal number of icu4s is another implementation with no such API, and its results are in the texts compared with ICU4C
+numbertest_decimalquantity.cpp	testToFractionLongWithExtremeScale	not applicable	the API of ICU4C's DecimalQuantity class (fitsInLong, toPlainString, isExplicitExactDouble, toExponentString); the decimal number of icu4s is another implementation with no such API, and its results are in the texts compared with ICU4C
+numbertest_decimalquantity.cpp	testDecimalQuantityParseFormatRoundTrip	not applicable	the API of ICU4C's DecimalQuantity class (fitsInLong, toPlainString, isExplicitExactDouble, toExponentString); the decimal number of icu4s is another implementation with no such API, and its results are in the texts compared with ICU4C
 numbertest_decimalquantity.cpp	testDecNumAllocationFailure	not applicable	the storage of ICU4C's DecimalQuantity (bytes or a long, decNumber allocation); icu4s stores the number another way
 numbertest_doubleconversion.cpp	testDoubleConversionApi	not applicable	internal classes of ICU4C's formatter (affixes, modifiers, double conversion); their effect is in the texts compared with ICU4C
 numbertest_modifiers.cpp	testConstantAffixModifier	not applicable	internal classes of ICU4C's formatter (affixes, modifiers, double conversion); their effect is in the texts compared with ICU4C
@@ -606,7 +587,6 @@ numbertest_range.cpp	toObject	not applicable	the C++ object API of ICU4C (clone,
 numbertest_range.cpp	testGetDecimalNumbers	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
 numbertest_range.cpp	test21684_Performance	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
 numbertest_range.cpp	test22288_DifferentStartEndSettings	not built	two different formatters for the two ends of a range
-numbertest_range.cpp	test23539_LargeRangeError	missing	an error for a range of numbers with 220 million digits: portable
 numbertest_simple.cpp	testBasic	not built	SimpleNumberFormatter (ICU's small number formatter for integers): not in icu4s
 numbertest_simple.cpp	testWithOptions	not built	SimpleNumberFormatter (ICU's small number formatter for integers): not in icu4s
 numbertest_simple.cpp	testDigits	not built	SimpleNumberFormatter (ICU's small number formatter for integers): not in icu4s
@@ -616,11 +596,9 @@ numbertest_simple.cpp	testCopyMove	not built	SimpleNumberFormatter (ICU's small 
 numbertest_simple.cpp	testCAPI	not built	SimpleNumberFormatter (ICU's small number formatter for integers): not in icu4s
 numbertest_skeletons.cpp	defaultTokens	not built	writing a skeleton back (its normal form, toSkeleton)
 numbertest_skeletons.cpp	perUnitToSkeleton	not built	writing a skeleton back (its normal form, toSkeleton)
-numbertest_skeletons.cpp	testIssue23144	missing	a skeleton formatted in a locale: portable
 numfmtdatadriventest.cpp	TestNumberFormatTestTuple	not applicable	a helper of ICU4C's test framework (NumberFormatTestTuple)
 numfmtdatadriventest.cpp	TestDataDrivenICU4C	covered	NumberDataDrivenTests runs the formatting cases of numberformattestspecification.txt (381); its parse cases wait for parsing
 numfmtst.cpp	TestParse	waiting	parsing (not planned yet; your decision)
-numfmtst.cpp	Test20186_SpacesAroundSemicolon	missing	its format part is portable (expect2 also parses back; the parse part waits for parsing)
 numfmtst.cpp	TestScientific	not built	symbols that the code sets (DecimalFormatSymbols setters, custom symbols): icu4s takes symbols only from the data
 numfmtst.cpp	TestSurrogateSupport	not built	symbols that the code sets (DecimalFormatSymbols setters, custom symbols): icu4s takes symbols only from the data
 numfmtst.cpp	TestAPI	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
@@ -646,14 +624,11 @@ numfmtst.cpp	TestCurrencyParsing	waiting	parsing (not planned yet; your decision
 numfmtst.cpp	TestParseCurrencyInUCurr	waiting	parsing (not planned yet; your decision)
 numfmtst.cpp	TestFormatAttributes	not built	field positions (FieldPosition, FieldPositionIterator): icu4s gives the text only
 numfmtst.cpp	TestFieldPositionIterator	not built	field positions (FieldPosition, FieldPositionIterator): icu4s gives the text only
-numfmtst.cpp	TestDecimal	missing	mostly Formattable (not applicable); its last part formats decimal strings with a pattern: portable
 numfmtst.cpp	TestDecimalFormatParse7E	waiting	parsing (not planned yet; your decision)
-numfmtst.cpp	TestCurrencyFractionDigits	missing	its format part is portable (expect2 also parses back; the parse part waits for parsing)
 numfmtst.cpp	TestExponentParse	waiting	parsing (not planned yet; your decision)
 numfmtst.cpp	TestLenientParse	waiting	parsing (not planned yet; your decision)
-numfmtst.cpp	TestAvailableNumberingSystems	missing	the list of numbering systems and each one by name: portable
+numfmtst.cpp	TestAvailableNumberingSystems	not built	the list of numbering systems (NumberingSystem::getAvailableNames)
 numfmtst.cpp	Test9087	not built	symbols that the code sets (DecimalFormatSymbols setters, custom symbols): icu4s takes symbols only from the data
-numfmtst.cpp	TestFormatFastpaths	missing	its format part is portable (expect2 also parses back; the parse part waits for parsing)
 numfmtst.cpp	TestFormattableSize	not applicable	the body is empty or commented out in ICU4C
 numfmtst.cpp	TestUFormattable	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
 numfmtst.cpp	TestCompatibleCurrencies	waiting	parsing (not planned yet; your decision)
@@ -680,7 +655,6 @@ numfmtst.cpp	Test11649_toPatternWithMultiCurrency	not built	writing a pattern ba
 numfmtst.cpp	Test13327_numberingSystemBufferOverflow	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
 numfmtst.cpp	Test13391_chakmaParsing	waiting	parsing (not planned yet; your decision)
 numfmtst.cpp	Test11735_ExceptionIssue	waiting	parsing (not planned yet; your decision)
-numfmtst.cpp	Test11035_FormatCurrencyAmount	missing	its format part is portable (expect2 also parses back; the parse part waits for parsing)
 numfmtst.cpp	TestParsePercentRegression	waiting	parsing (not planned yet; your decision)
 numfmtst.cpp	Test11646_Equality	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
 numfmtst.cpp	TestParseNaN	waiting	parsing (not planned yet; your decision)
@@ -702,17 +676,14 @@ numfmtst.cpp	Test12753_PatternDecimalPoint	waiting	parsing (not planned yet; you
 numfmtst.cpp	Test22303_PatternDecimalPoint_InfNaN	waiting	parsing (not planned yet; your decision)
 numfmtst.cpp	Test11640_TripleCurrencySymbol	waiting	decision 43: the getters and setters of DecimalFormat are in the library but not public
 numfmtst.cpp	Test13763_FieldPositionIteratorOffset	not built	field positions (FieldPosition, FieldPositionIterator): icu4s gives the text only
-numfmtst.cpp	Test13777_ParseLongNameNonCurrencyMode	missing	its format part is portable (expect2 also parses back; the parse part waits for parsing)
 numfmtst.cpp	Test13804_EmptyStringsWhenParsing	waiting	parsing (not planned yet; your decision)
 numfmtst.cpp	Test20037_ScientificIntegerOverflow	waiting	parsing (not planned yet; your decision)
 numfmtst.cpp	Test13840_ParseLongStringCrash	waiting	parsing (not planned yet; your decision)
-numfmtst.cpp	Test13850_EmptyStringCurrency	missing	its format part is portable (expect2 also parses back; the parse part waits for parsing)
 numfmtst.cpp	Test20348_CurrencyPrefixOverride	not built	writing a pattern back (toPattern, applyLocalizedPattern): icu4s reads patterns, it does not write them
 numfmtst.cpp	Test20956_MonetarySymbolGetters	not built	symbols that the code sets (DecimalFormatSymbols setters, custom symbols): icu4s takes symbols only from the data
-numfmtst.cpp	Test13731_DefaultCurrency	missing	its format part is portable (expect2 also parses back; the parse part waits for parsing)
 numfmtst.cpp	Test13735_GroupingSizeGetter	waiting	decision 43: the getters and setters of DecimalFormat are in the library but not public
 numfmtst.cpp	Test13734_StrictFlexibleWhitespace	waiting	parsing (not planned yet; your decision)
-numfmtst.cpp	Test20961_CurrencyPluralPattern	missing	its format part is portable (expect2 also parses back; the parse part waits for parsing)
+numfmtst.cpp	Test20961_CurrencyPluralPattern	not built	writing a pattern back (toPattern, applyLocalizedPattern): icu4s reads patterns, it does not write them
 numfmtst.cpp	Test21134_ToNumberFormatter	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
 numfmtst.cpp	Test13733_StrictAndLenient	waiting	parsing (not planned yet; your decision)
 numfmtst.cpp	Test21232_ParseTimeout	waiting	parsing (not planned yet; your decision)
@@ -772,25 +743,25 @@ plurfmts.cpp	pluralFormatExtendedTest	not built	message formatting (PluralFormat
 plurfmts.cpp	pluralFormatExtendedParseTest	not built	message formatting (PluralFormat): not one of the components yet
 plurfmts.cpp	ordinalFormatTest	not built	message formatting (PluralFormat): not one of the components yet
 plurfmts.cpp	TestDecimals	not built	message formatting (PluralFormat): not one of the components yet
-plurults.cpp	testAPI	missing	plural rules from a text (createRules): the rule parser is in the library (package API, CompiledPluralRules), so these are portable if it takes ICU's older syntax (is, within, mod)
+plurults.cpp	testAPI	not built	PluralRules::createRules: rules from the caller's text, with keywords of their own (a, s, r) and syntax errors; icu4s reads only CLDR's rules, and skips a rule that it cannot read
 plurults.cpp	testGetSamples	not built	the samples of the plural rules (getSamples, getAllKeywordValues): icu4s does not keep the samples
 plurults.cpp	testGetDecimalQuantitySamples	not built	the samples of the plural rules (getSamples, getAllKeywordValues): icu4s does not keep the samples
 plurults.cpp	testGetOrAddSamplesFromString	not built	the samples of the plural rules (getSamples, getAllKeywordValues): icu4s does not keep the samples
 plurults.cpp	testGetOrAddSamplesFromStringCompactNotation	not built	the samples of the plural rules (getSamples, getAllKeywordValues): icu4s does not keep the samples
 plurults.cpp	testSamplesWithExponent	not built	the samples of the plural rules (getSamples, getAllKeywordValues): icu4s does not keep the samples
 plurults.cpp	testSamplesWithCompactNotation	not built	the samples of the plural rules (getSamples, getAllKeywordValues): icu4s does not keep the samples
-plurults.cpp	testWithin	missing	plural rules from a text (createRules): the rule parser is in the library (package API, CompiledPluralRules), so these are portable if it takes ICU's older syntax (is, within, mod)
+plurults.cpp	testWithin	not built	PluralRules::createRules: rules from the caller's text, with keywords of their own (a, s, r) and syntax errors; icu4s reads only CLDR's rules, and skips a rule that it cannot read
 plurults.cpp	testGetAllKeywordValues	not built	the samples of the plural rules (getSamples, getAllKeywordValues): icu4s does not keep the samples
-plurults.cpp	testScientificPluralKeyword	missing	plural rules from a text (createRules): the rule parser is in the library (package API, CompiledPluralRules), so these are portable if it takes ICU's older syntax (is, within, mod)
-plurults.cpp	testCompactDecimalPluralKeyword	missing	plural rules from a text (createRules): the rule parser is in the library (package API, CompiledPluralRules), so these are portable if it takes ICU's older syntax (is, within, mod)
+plurults.cpp	testScientificPluralKeyword	not built	PluralRules::createRules: rules from the caller's text, with keywords of their own (a, s, r) and syntax errors; icu4s reads only CLDR's rules, and skips a rule that it cannot read
+plurults.cpp	testCompactDecimalPluralKeyword	not built	PluralRules::createRules: rules from the caller's text, with keywords of their own (a, s, r) and syntax errors; icu4s reads only CLDR's rules, and skips a rule that it cannot read
 plurults.cpp	testDoubleValue	not applicable	ICU4C's FixedDecimal class, and the list of locales of ICU4C's data
 plurults.cpp	testLongValue	not applicable	ICU4C's FixedDecimal class, and the list of locales of ICU4C's data
-plurults.cpp	testSelect	missing	plural rules from a text (createRules): the rule parser is in the library (package API, CompiledPluralRules), so these are portable if it takes ICU's older syntax (is, within, mod)
+plurults.cpp	testSelect	not built	PluralRules::createRules: rules from the caller's text, with keywords of their own (a, s, r) and syntax errors; icu4s reads only CLDR's rules, and skips a rule that it cannot read
 plurults.cpp	testAvailableLocales	not applicable	ICU4C's FixedDecimal class, and the list of locales of ICU4C's data
-plurults.cpp	testParseErrors	missing	plural rules from a text (createRules): the rule parser is in the library (package API, CompiledPluralRules), so these are portable if it takes ICU's older syntax (is, within, mod)
+plurults.cpp	testParseErrors	not built	PluralRules::createRules: rules from the caller's text, with keywords of their own (a, s, r) and syntax errors; icu4s reads only CLDR's rules, and skips a rule that it cannot read
 plurults.cpp	testFixedDecimal	not applicable	ICU4C's FixedDecimal class
-plurults.cpp	testDoubleEqualSign	missing	plural rules from a text (createRules): the rule parser is in the library (package API, CompiledPluralRules), so these are portable if it takes ICU's older syntax (is, within, mod)
-plurults.cpp	test22638LongNumberValue	missing	plural rules from a text (createRules): the rule parser is in the library (package API, CompiledPluralRules), so these are portable if it takes ICU's older syntax (is, within, mod)
+plurults.cpp	testDoubleEqualSign	not built	PluralRules::createRules: rules from the caller's text, with keywords of their own (a, s, r) and syntax errors; icu4s reads only CLDR's rules, and skips a rule that it cannot read
+plurults.cpp	test22638LongNumberValue	not built	PluralRules::createRules: rules from the caller's text, with keywords of their own (a, s, r) and syntax errors; icu4s reads only CLDR's rules, and skips a rule that it cannot read
 reldatefmttest.cpp	TestGetters	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
 reldatefmttest.cpp	TestBadDisplayContext	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
 reldatefmttest.cpp	TestFields	not built	field positions (FieldPosition, FieldPositionIterator): icu4s gives the text only
@@ -942,7 +913,6 @@ cloctst.c	TestDataDirectory	not applicable	C-only behaviour: buffer sizes and te
 cloctst.c	TestISOFunctions	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
 cloctst.c	TestISO3Fallback	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
 cloctst.c	TestUninstalledISO3Names	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-cloctst.c	TestVariantParsing	missing	display names of a locale (variants, odd identifiers, name variants): portable with LocaleNames
 cloctst.c	TestKeywordVariants	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
 cloctst.c	TestKeywordVariantParsing	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
 cloctst.c	TestCanonicalization	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
@@ -955,7 +925,7 @@ cloctst.c	TestGetLocale	not applicable	the locales installed with ICU4C's data; 
 cloctst.c	Test21157CorrectTerminating	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
 cloctst.c	TestNonexistentLanguageExemplars	not built	exemplar characters (ulocdata): icu4s has no such data yet
 cloctst.c	TestLocDataErrorCodeChaining	not built	exemplar characters (ulocdata): icu4s has no such data yet
-cloctst.c	TestLocDataWithRgTag	missing	the measurement system of a locale with rg: portable (region preferences)
+cloctst.c	TestLocDataWithRgTag	not built	the measurement system of a locale (ulocdata_getMeasurementSystem): in the unit preferences, with no API of its own
 cloctst.c	TestLanguageExemplarsFallbacks	not built	exemplar characters (ulocdata): icu4s has no such data yet
 cloctst.c	TestCalendar	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
 cloctst.c	TestDateFormat	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
@@ -980,16 +950,13 @@ cloctst.c	TestToUnicodeLocaleKey	waiting	a public locale type (open): Locale's p
 cloctst.c	TestToLegacyKey	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
 cloctst.c	TestToUnicodeLocaleType	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
 cloctst.c	TestToLegacyType	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-cloctst.c	TestBadLocaleIDs	missing	display names of a locale (variants, odd identifiers, name variants): portable with LocaleNames
 cloctst.c	TestBug20370	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
 cloctst.c	TestBug20321UnicodeLocaleKey	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
 cloctst.c	TestUsingDefaultWarning	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
-cloctst.c	TestBug21449InfiniteLoop	missing	display names of a locale (variants, odd identifiers, name variants): portable with LocaleNames
 cloctst.c	TestBug23031VaPosix	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
 cloctst.c	TestBug23031VaPosixManyExtensions	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
 cloctst.c	TestBug23031VaPosixManyVariants	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
 cloctst.c	TestExcessivelyLongIDs	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-cloctst.c	TestUldnNameVariants	missing	display names of a locale (variants, odd identifiers, name variants): portable with LocaleNames
 cnmdptst.c	TestDoubleAttribute	waiting	decision 43: the getters and setters of DecimalFormat are in the library but not public
 cnmdptst.c	TestCurrencyKeywords	not built	the currency of a region or keyword as API (ucurr_forLocale, keyword values)
 cnmdptst.c	TestGetKeywordValuesForLocale	not built	the currency of a region or keyword as API (ucurr_forLocale, keyword values)

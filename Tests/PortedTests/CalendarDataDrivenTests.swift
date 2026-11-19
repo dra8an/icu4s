@@ -406,3 +406,60 @@ import TestSupport
         }
     }
 }
+
+/// caltest.cpp, incaltst.cpp and dtfmttst.cpp: tests found by the audit of 2026-11-19 that read fields or format.
+@Suite struct CalendarAuditTests {
+    /// caltest.cpp Test3785: the Islamic calendar in en, in Paris, with a pattern; the month changes 1 second later.
+    @Test func Test3785() throws {
+        let paris = try #require(full.timeZones.zone(identifier: "Europe/Paris"))
+        let formatter = try TestSetup.formatter("EEE d MMMM y G, HH:mm:ss", "en", calendar: "islamic")
+        #expect(formatter.format(secondsSince1970: 1_337_557_623, in: paris) == "Mon 30 Jumada II 1433 AH, 01:47:03")
+        #expect(formatter.format(secondsSince1970: 1_337_557_624, in: paris) == "Mon 1 Rajab 1433 AH, 01:47:04")
+    }
+
+    /// caltest.cpp TestWeekData: pairs of locales with the same week data. The first day and the minimal days of the
+    /// first week; not the weekend days (getDayOfWeekType), which the data does not have.
+    @Test func TestWeekData() throws {
+        let pairs = [("en", "en_US"), ("de", "de_DE"), ("de_DE", "en_DE"), ("en_GB", "und_GB"), ("ar_EG", "en_EG"), ("ar_SA", "fr_SA")]
+        for (a, b) in pairs {
+            let weekA = try TestSetup.formatter("e", a).week, weekB = try TestSetup.formatter("e", b).week
+            #expect(weekA.firstWeekday == weekB.firstWeekday && weekA.minimalDays == weekB.minimalDays, "\(a) \(b)")
+        }
+    }
+
+    /// caltest.cpp TestChineseCalendarMapping: 7,305 Gregorian dates and their Chinese dates (the year of the cycle,
+    /// the month, leap or not, the day), from caltestdata.h (Tests/Golden/caltest-chinese-mapping.tsv). ICU4C sets
+    /// 08:00 of the Gregorian date in China; the date in the Chinese calendar depends only on the day, so the fields are
+    /// read at 08:00 of the day as wall time. Not the other direction (setting Chinese fields: calendar arithmetic).
+    @Test func TestChineseCalendarMapping() throws {
+        let chinese = try #require(allCalendars.first { String(cString: $0.identifier) == "chinese" })
+        var count = 0
+        for line in golden("caltest-chinese-mapping.tsv") {
+            let v = line.split(separator: "\t").map { Int($0)! }
+            let seconds = Double(GregorianCalendar.daysFromCivil(v[0], v[1], v[2]) * 86_400 + 8 * 3600)
+            let f = try #require(chinese.fields(secondsSince1970: seconds, offset: 0))
+            #expect(f.year == v[3] && f.month == v[4] && (f.isLeapMonth ? 1 : 0) == v[5] && f.day == v[6],
+                    "\(v[0])-\(v[1])-\(v[2]): \(f.year)-\(f.month)(\(f.isLeapMonth))-\(f.day), ICU4C \(v[3])-\(v[4])(\(v[5]))-\(v[6])")
+            count += 1
+        }
+        #expect(count == 7305)
+    }
+
+    /// incaltst.cpp TestTypes: the calendar of a locale. The variant TRADITIONAL of th_TH (an old form that
+    /// asks for the Buddhist calendar) is not read by the library: those 2 cases are left out.
+    @Test func TestTypes() {
+        let cases = [("en_US_VALLEYGIRL", "gregorian"), ("en_US_VALLEYGIRL@collation=phonebook;calendar=japanese", "japanese"),
+                     ("en_US_VALLEYGIRL@collation=phonebook;calendar=gregorian", "gregorian"), ("ja_JP@calendar=japanese", "japanese"),
+                     ("th_TH@calendar=buddhist", "buddhist"), ("en_US", "gregorian"), ("th_TH", "buddhist"), ("th", "buddhist"),
+                     ("en_TH", "buddhist"), ("en-TH-u-ca-gregory", "gregorian")]
+        for (locale, calendar) in cases {
+            #expect(full.dateFormat.calendarIdentifier(ofLocaleIdentifier: locale) == calendar, "\(locale)")
+        }
+    }
+
+    /// dtfmttst.cpp Test22023_UTCWithMinusZero: -1e-9 ms with "h a" in UTC formats (ICU4C checks only that).
+    @Test func Test22023_UTCWithMinusZero() throws {
+        let utc = try #require(full.timeZones.zone(identifier: "UTC"))
+        #expect(!(try TestSetup.formatter("h a", "en").format(secondsSince1970: -1e-12, in: utc)).isEmpty)
+    }
+}

@@ -764,3 +764,23 @@ import TestSupport
         #expect(format("usage/foobar unit/meter", 1, "en-GB") != nil)
     }
 }
+
+/// numbertest_range.cpp and numbertest_skeletons.cpp: numbers too large to write (audit of 2026-11-19). ICU4C gives
+/// U_ILLEGAL_ARGUMENT_ERROR for a number with more than 999,999 digits before or after the decimal separator; the
+/// library gives no text.
+@Suite struct NumberTooLargeTests {
+    @Test func test23539_LargeRangeError() throws {
+        let formatter = try #require(numberFormatter(skeleton: "currency/EUR unit-width-iso-code precision-integer", locale: "bn-u-nu-mathsanb"))
+        #expect(formatter.formatRange(decimal: "-1", decimal: "1e220000000") == nil)
+        #expect(formatter.formatRange(decimal: "-1e220000000", decimal: "1") == nil)
+        #expect(formatter.formatRange(decimal: "-1e220000000", decimal: "1e220000000") == nil)
+        #expect(formatter.formatRange(decimal: "1e220000000", decimal: "1e220000000") == nil)
+        #expect(formatter.formatRange(decimal: "-1", decimal: "1") != nil)
+    }
+
+    @Test func testIssue23144() throws {
+        // The skeleton is valid; the number cannot be written.
+        let formatter = try #require(numberFormatter(skeleton: "scale/1e200000000", locale: "en"))
+        #expect(formatter.format(1.0) == "")
+    }
+}
