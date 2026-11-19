@@ -47,9 +47,11 @@ extension ConversionData {
 extension UnitData {
     static let lists = 6, region = 7
 
-    /// The region of a locale: of its identifier, or else the one that CLDR's likely subtags give for it.
+    /// The region of a locale: of its identifier, or else the one that CLDR's likely subtags give for it. Only the
+    /// subtags before the keywords ("-u-", "@") count.
     func region(ofLocaleIdentifier identifier: String) -> String {
-        for part in identifier.split(whereSeparator: { $0 == "-" || $0 == "_" }).dropFirst() {
+        let subtags: [Substring] = String(identifier.prefix { $0 != "@" }).split { $0 == "-" || $0 == "_" }
+        for part in subtags.dropFirst().prefix(while: { $0.count > 1 }) {
             if (part.utf8.count == 2 && part.utf8.allSatisfy { ($0 | 0x20) >= 97 && ($0 | 0x20) <= 122 })
                 || (part.utf8.count == 3 && part.utf8.allSatisfy { $0 >= 48 && $0 <= 57 }) {
                 return part.uppercased()
@@ -134,10 +136,29 @@ struct UnitsRouter: Sendable {
     init() {}
 
     /// The units for a unit, a usage and a region. nil when the data has no preferences for the quantity of the unit,
-    /// or a unit of the preferences cannot be converted to.
-    init?(input: MeasureUnit, usage: String, region: String, _ data: ConversionData) {
+    /// or a unit of the preferences cannot be converted to. The keywords of the locale (getPreferencesFor of ICU4C):
+    /// mu, a unit for a temperature ("celsius", "fahrenhe", "kelvin"); ms, a measurement system ("metric",
+    /// "ussystem", "uksystem"): when a unit of the region's preferences is not of that system, the preferences of
+    /// 001, US or GB.
+    init?(input: MeasureUnit, usage: String, region: String, keywords: LocaleKeywords = LocaleKeywords(""), _ data: ConversionData) {
         guard let base = data.baseUnit(input), let category = data.quantity(of: base),
-              let preferences = data.preferences(category: category, usage: usage, region: region) else { return nil }
+              var preferences = data.preferences(category: category, usage: usage, region: region) else { return nil }
+        let wanted = keywords["mu"] == "fahrenhe" ? "fahrenheit" : keywords["mu"]
+        if category == "temperature", let wanted, ["celsius", "fahrenheit", "kelvin"].contains(wanted) {
+            preferences = [ConversionData.Preference(unit: wanted, limit: 1, skeleton: "")]
+        } else if let system = keywords["ms"], ["metric", "ussystem", "uksystem"].contains(system) {
+            // A unit matches when each of its simple units is of the system, or "metric_adjacent".
+            let matches = preferences.allSatisfy { preference in
+                guard let unit = data.unit(preference.unit) else { return false }
+                return unit.singles.allSatisfy { single in
+                    let systems = data.info(single.name)?.systems.split(separator: " ") ?? []
+                    return systems.contains("metric_adjacent") || systems.contains(Substring(system))
+                }
+            }
+            if !matches, let other = data.preferences(category: category, usage: usage, region: ["ussystem": "US", "uksystem": "GB"][system] ?? "001") {
+                preferences = other
+            }
+        }
         for preference in preferences {
             guard let target = data.unit(preference.unit), let converter = ComplexUnitsConverter(input: input, output: target, data) else { return nil }
             routes.append(Route(unit: target, converter: converter, limit: preference.limit, skeleton: preference.skeleton))
@@ -188,7 +209,8 @@ func convertedUnitFormatter(_ unit: String?, usage given: String?, _ given2: ICU
 
     if let usage = options.usage {
         // The units that the region prefers for the usage, for the quantity of the unit.
-        var router = UnitsRouter(input: parsed, usage: usage, region: unitData.region(ofLocaleIdentifier: locale), data) ?? UnitsRouter()
+        var router = UnitsRouter(input: parsed, usage: usage, region: unitData.region(ofLocaleIdentifier: locale), keywords: LocaleKeywords(locale), data)
+            ?? UnitsRouter()
         for index in router.routes.indices {
             guard let found = patterns(router.routes[index].unit) else {
                 router.routes = []

@@ -204,7 +204,8 @@ package struct LocaleKeywords: Sendable {
     package let values: [String: String]
 
     /// The keys of ICU4C's form that have another key in BCP 47.
-    static let legacyKeys = ["calendar": "ca", "numbers": "nu", "hours": "hc", "timezone": "tz", "collation": "co", "currency": "cu"]
+    static let legacyKeys = ["calendar": "ca", "numbers": "nu", "hours": "hc", "timezone": "tz", "collation": "co", "currency": "cu",
+                             "measure": "ms"]
     static let calendarAliases = ["gregory": "gregorian", "ethioaa": "ethiopic-amete-alem", "islamicc": "islamic-civil"]
 
     package init(_ identifier: String) {
@@ -225,7 +226,13 @@ package struct LocaleKeywords: Sendable {
             var index = singleton, inUnicode = false
             var key: String?, value: [Substring] = []
             func close() {
-                if let key, values[key] == nil { values[key] = value.isEmpty ? "true" : value.joined(separator: "-").lowercased() }
+                if let key, values[key] == nil {
+                    var text = value.isEmpty ? "true" : value.joined(separator: "-").lowercased()
+                    // ICU4C's legacy value of "-u-ms-uksystem" is "imperial", which its unit preferences do not
+                    // read (only "@measure=uksystem" works there).
+                    if key == "ms" && text == "uksystem" { text = "imperial" }
+                    values[key] = text
+                }
                 key = nil
                 value = []
             }

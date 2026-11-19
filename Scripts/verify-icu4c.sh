@@ -370,6 +370,13 @@ icu $W/icu_ranges Verification/range-skeletons.txt Verification/range-pairs.txt 
 python3 -I -B Verification/compare_lines.py $W/ranges-swift.txt $W/ranges-icu.txt | cut -c1-300
 awk -F'\t' '$1=="en" || $1=="de" || $1=="ar"' $W/ranges-icu.txt > Tests/Golden/ranges-icu4c.txt
 echo
+echo "== the keywords ms and mu with a usage: every identifier with 6 values, $(wc -l < Verification/usage-skeletons.txt | tr -d ' ') skeletons, 3 numbers =="
+awk '!/-NY$/ && !/^und$/ {print $0"-u-ms-metric"; print $0"-u-ms-ussystem"; print $0"-u-ms-uksystem"; print $0"-u-mu-celsius"; print $0"-u-mu-fahrenhe"; print $0"-u-mu-kelvin"}' $W/locales.txt > $W/usage-locales.txt
+printf 'en_US@measure=uksystem\nen_US@measure=metric\nen@mu=fahrenhe\nde@measure=ussystem\nen_GB@measure=uksystem\n' >> $W/usage-locales.txt
+$VERIFY numbers Verification/usage-skeletons.txt Verification/usage-numbers.txt < $W/usage-locales.txt > $W/usage-swift.txt
+icu $W/icu_numbers Verification/usage-skeletons.txt Verification/usage-numbers.txt < $W/usage-locales.txt > $W/usage-icu.txt
+python3 -I -B Verification/compare_lines.py $W/usage-swift.txt $W/usage-icu.txt | cut -c1-300
+echo
 echo "== the limits of the settings: 0 to 3 and 996 to 1002 digits of fraction, significant and integer digits (ICU4C: at most 999), in en =="
 echo en | $VERIFY numbers Verification/limit-skeletons.txt Verification/limit-numbers.txt > $W/limits-swift.txt
 echo en | icu $W/icu_numbers Verification/limit-skeletons.txt Verification/limit-numbers.txt > $W/limits-icu.txt

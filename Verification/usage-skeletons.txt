@@ -1,0 +1,10 @@
+unit/kilometer-per-hour usage/wind
+unit/kilometer-per-hour usage/default
+unit/meter usage/road
+unit/meter usage/person-height
+unit/celsius usage/weather
+unit/fahrenheit usage/default
+unit/kilogram usage/person
+unit/liter usage/fluid
+unit/kilowatt-hour usage/default
+unit/square-meter usage/land

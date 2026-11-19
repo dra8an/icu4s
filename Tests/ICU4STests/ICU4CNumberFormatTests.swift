@@ -638,3 +638,70 @@ extension ICU4CNumberFormatMoreTests {
         }
     }
 }
+
+extension ICU4CNumberFormatMoreTests {
+    @Test func TestCurrencySign() throws {
+        var model = try DecimalFormatModel("¤#,##0.00;-¤#,##0.00")
+        model.currency = "USD"
+        #expect(model.format(1234.56) == "$1,234.56" && model.format(-1234.56) == "-$1,234.56")
+        model = try DecimalFormatModel("¤¤ #,##0.00;¤¤ -#,##0.00")
+        model.currency = "USD"
+        #expect(model.format(1234.56) == "USD 1,234.56" && model.format(-1234.56) == "USD -1,234.56")
+    }
+
+    /// The formats (not the parsing) of 4 values in 4 patterns.
+    @Test func TestExponential() throws {
+        let values = [0.01234, 123456789, 1.23e300, -3.141592653e-271]
+        let cases: [(String, [String])] = [
+            ("0.####E0", ["1.234E-2", "1.2346E8", "1.23E300", "-3.1416E-271"]),
+            ("00.000E00", ["12.340E-03", "12.346E07", "12.300E299", "-31.416E-272"]),
+            ("##0.######E000", ["12.34E-003", "123.4568E006", "1.23E300", "-314.1593E-273"]),
+            ("0.###E0;[0.###E0]", ["1.234E-2", "1.235E8", "1.23E300", "[3.142E-271]"]),
+        ]
+        for (pattern, expected) in cases {
+            let model = try DecimalFormatModel(pattern)
+            for (value, text) in zip(values, expected) { #expect(model.format(value) == text, "\(pattern) \(value)") }
+        }
+    }
+
+    /// setScientificNotation(true) on the currency style of en-US is a minimum of 1 exponent digit.
+    @Test func TestScientific2() throws {
+        var model = DecimalFormatModel(style: 3, "en-US")
+        #expect(model.format(12.34) == "$12.34")
+        model.properties.minimumExponentDigits = 1
+        #expect(model.format(12.34) == "$1.23E1")
+        model.properties.minimumExponentDigits = -1
+        #expect(model.format(12.34) == "$12.34")
+    }
+
+    @Test func TestScientificGrouping() throws {
+        let model = try DecimalFormatModel("##0.00E0")
+        for (value, expected) in [(0.01234, "12.3E-3"), (0.1234, "123E-3"), (1.234, "1.23E0"), (12.34, "12.3E0"), (123.4, "123E0"), (1234.0, "1.23E3")] {
+            #expect(model.format(value) == expected, "\(value)")
+        }
+    }
+
+    /// The currency style with the currency of a keyword ("@currency=DEM", "-u-cu-jpy"): an argument here.
+    @Test func TestCurrency() throws {
+        #expect(DecimalFormatModel(style: 3, "fr-CA").format(1.50) == "1,50\u{A0}$")
+        #expect(DecimalFormatModel(style: 3, "de-DE", currencyKeyword: "DEM").format(1.50) == "1,50\u{A0}DM")
+        #expect(DecimalFormatModel(style: 3, "fr-FR", currencyKeyword: "FRF").format(1.50) == "1,50\u{A0}F")
+        let cases = [
+            ("ca-ES", "ESP", "₧\u{A0}1.150"), ("de-LU", "LUF", "1,150\u{A0}F"), ("el-GR", "GRD", "1.150,50\u{A0}Δρχ"), ("en-BE", "BEF", "1.150,50\u{A0}BEF"),
+            ("es-ES", "ESP", "1.150\u{A0}₧"), ("eu-ES", "ESP", "₧\u{A0}1.150"), ("gl-ES", "ESP", "1\u{202F}150\u{A0}₧"), ("it-IT", "ITL", "ITL\u{A0}1.150"),
+            ("pt-PT", "PTE", "1,150$50\u{A0}\u{200B}"), ("en-US", "JPY", "¥1,150"),
+        ]
+        for (locale, code, expected) in cases {
+            #expect(DecimalFormatModel(style: 3, locale, currencyKeyword: code).format(1150.50) == expected, "\(locale) \(code)")
+        }
+    }
+}
+
+extension ICU4CNumberFormatMoreTests {
+    @Test func Test11318_DoubleConversion() throws {
+        var model = DecimalFormatModel(style: 0, "en")
+        model.properties.maximumFractionDigits = 40
+        model.properties.maximumIntegerDigits = 40
+        #expect(model.format(999999999999999.9) == "999,999,999,999,999.9")
+    }
+}

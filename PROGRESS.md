@@ -174,7 +174,7 @@ Public code stays in an app (decision 74). Since B12 an app with numbers carries
 ### Plan of N10, the rest of ICU4C's formatting tests (2026-11-18)
 
 - [x] N10a. `numbertest_api.cpp`: the tests that are not calls of its helpers (padding, signs, rounding priority, the limits of the settings).
-- [ ] N10b. `numbertest_skeletons.cpp`, `numfmtst.cpp`, `numberformattestspecification.txt`: what of the open tests formats.
+- [x] N10b. `numbertest_skeletons.cpp`, `numfmtst.cpp`, `numberformattestspecification.txt`: what of the open tests formats.
 
 ## Units (plan of 2026-11-17)
 
@@ -315,4 +315,6 @@ ICU4C's tests: `intltest/convtest.cpp` with `testdata/conversion.txt` (data-driv
 - 2026-11-18. N10a done (decision 87): 11 more tests of `numbertest_api.cpp` pass (`ICU4CNumberFormatterApiOtherTests`); the limit of 999 digits in skeletons, and the sign of NaN, as ICU4C. New comparison: the limits of the settings (392 texts, all the same). `swift test`: 505 + 20.
 - 2026-11-18. N10b, first part: 7 tests of `numfmtst.cpp` (`ICU4CNumberFormatMoreTests`); 4 or more currency signs give U+FFFD (decision 88). The comparison of patterns has 2 more patterns (6,167,040 texts, the same known differences).
 - 2026-11-18. N10b: 9 more tests of `numfmtst.cpp` pass (16 in `ICU4CNumberFormatMoreTests`), with no change to the library.
+- 2026-11-18. N10b done: 6 more tests of `numfmtst.cpp` (22 in `ICU4CNumberFormatMoreTests`). Every other test of the file was read: it parses, sets symbols, tests the C++ API, or needs an algorithmic numbering system (Test22088_Ethiopic, open). `numbertest_skeletons.cpp` and `numberformattestspecification.txt` have nothing left that formats (their open cases write skeletons or patterns, or parse). N10 is done.
+- 2026-11-18. The keywords ms and mu with a usage (decision 89); `numbertest_skeletons.cpp` measurementSystemOverride passes. New comparison in the numbers component: 172,590 texts, the same as ICU4C but 3 of `sr-Cyrl-ME` (known).
 

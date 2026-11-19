@@ -375,3 +375,21 @@ import ICU4STestSupport
         }
     }
 }
+
+/// numbertest_skeletons.cpp measurementSystemOverride: the keyword ms of the locale with a usage.
+@Suite struct ICU4CMeasurementSystemTests {
+    @Test func measurementSystemOverride() throws {
+        let cases = [
+            ("nn-NO", "wind", "0,34 m/s"), ("nn-NO-u-ms-metric", "wind", "0,34 m/s"), ("nn-NO-u-ms-ussystem", "wind", "0,76 mile/t"),
+            ("fr-FR", "wind", "1,2\u{202F}km/h"), ("fr-FR-u-ms-metric", "wind", "1,2\u{202F}km/h"), ("fr-FR-u-ms-ussystem", "wind", "0,76\u{202F}mi/h"),
+            ("en-US", "wind", "0.76 mph"), ("en-US-u-ms-metric", "wind", "1.2 km/h"), ("en-US-u-ms-ussystem", "wind", "0.76 mph"),
+            ("nn-NO", "default", "1,2 km/t"), ("nn-NO-u-ms-metric", "default", "1,2 km/t"), ("nn-NO-u-ms-ussystem", "default", "0,76 mile/t"),
+            ("fr-FR", "default", "1,2\u{202F}km/h"), ("fr-FR-u-ms-metric", "default", "1,2\u{202F}km/h"), ("fr-FR-u-ms-ussystem", "default", "0,76\u{202F}mi/h"),
+            ("en-US", "default", "0.76 mph"), ("en-US-u-ms-metric", "default", "1.2 km/h"), ("en-US-u-ms-ussystem", "default", "0.76 mph"),
+        ]
+        for (locale, usage, expected) in cases {
+            let text = numberFormatter(skeleton: "unit/kilometer-per-hour usage/\(usage)", locale: locale)?.format(1.23)
+            #expect(text == expected, "\(locale) \(usage)")
+        }
+    }
+}

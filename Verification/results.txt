@@ -291,6 +291,11 @@ compared: 1843200 (locales: 960). The same: 1842720. Different: 480
     locales with a difference: 1. sr-Cyrl-ME 480
     by style: all 120, auto 120, none 120, unit 120
 
+== the keywords ms and mu with a usage: every identifier with 6 values, 10 skeletons, 3 numbers ==
+compared: 172590 (locales: 5753). The same: 172587. Different: 3
+    locales with a difference: 1. sr-Cyrl-ME-u-ms-ussystem 3
+    by style: -40 1, 1.23 1, 300 1
+
 == the limits of the settings: 0 to 3 and 996 to 1002 digits of fraction, significant and integer digits (ICU4C: at most 999), in en ==
 compared: 392 (locales: 1). The same: 392. Different: 0
 
