@@ -134,9 +134,16 @@ def pack(args):
     # The identifiers that ICU4C sends at run time to another locale than their truncation (getParentLocaleID of
     # uresbund.cpp): CLDR's parent locales ("es-JP" is "es-419"), and a language and a region whose likely script is
     # not the language's ("zh-US" is "zh-Hant"; "az-IR" is "az-Arab", which has no data: root). Decision 93.
-    for identifier, target in runtime_fallbacks(args.cldr, locales.parents):
-        aliases.setdefault(identifier, target)
+    fallbacks = [identifier for identifier, target in runtime_fallbacks(args.cldr, locales.parents) if aliases.setdefault(identifier, target) == target]
     locales.parents.update(aliases)
+    # Their plural rules are those of their language: ICU4C finds plural rules by truncation ("pt-FR" is "pt", not
+    # "pt-PT"; "az-IR" is "az", not root).
+    for identifier in fallbacks:
+        language = identifier.split("-")[0]
+        for key in (0, 1):
+            wanted = finished["plurals"].lookup(locales, language, key)[0]
+            if finished["plurals"].lookup(locales, identifier, key)[0] != wanted:
+                finished["plurals"].entries.setdefault(identifier, {})[key] = wanted
     # 2 values of a locale are from its region, and ICU4C takes the region of the identifier that the caller
     # gave. So an alias has an entry where the region of its own identifier gives another value.
     names, zones = finished["dates/names"], finished["zones/names"]

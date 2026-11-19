@@ -3,16 +3,16 @@ names compared: 159890. Different: 0
 
 == the display names, with the data files of ICU4C ==
 the name data of ICU4C. Parts that are not compared: {'Types/core': 1667, 'characterLabelPattern': 134, 'codePatterns': 185, '%%ALIAS': 106, '%%Parent': 328, '___': 62, 'Variants%secondary': 1, 'Version': 2}
-names/languages: compared 398674 values. The same: 398674. Different: 0 
-names/scripts: compared 103001 values. The same: 103001. Different: 0 
-names/regions: compared 250266 values. The same: 250264. Different: 2 {'only ICU4C': 2}
+names/languages: compared 410849 values. The same: 410849. Different: 0 
+names/scripts: compared 106609 values. The same: 106609. Different: 0 
+names/regions: compared 256961 values. The same: 256959. Different: 2 {'only ICU4C': 2}
     locales with a difference: 2. oc-ES 1, sw-KE 1
-names/locales: compared 145627 values. The same: 145627. Different: 0 
+names/locales: compared 150783 values. The same: 150783. Different: 0 
 
 == display names: 2726 items with 8 settings, 2428 items of the older functions ==
-compared: 23258880 (locales: 960). The same: 23258844. Different: 36
-    locales with a difference: 1. sr-Cyrl-ME 36
-    by style: locale en-u-cu-usd 8, locale en-u-tz-usnyc-cu-eur 8, locale en_US@currency=EUR 8, locale ja@currency=JPY 8, uname en_US@currency=EUR 1, uname ja@currency=JPY 1, uvalue currency en_US@currency=EUR 1, uvalue currency ja@currency=JPY 1
+compared: 24228000 (locales: 1000). The same: 24081483. Different: 146517
+    locales with a difference: 8. ku-AM 22498, ku-AZ 22498, ku-GE 22498, ku-TM 22498, sr-RO 19494, sr-TR 19494, ky-TR 17501, sr-Cyrl-ME 36
+    by style: key calendar 52, key cf 56, key colAlternate 56, key colBackwards 56, key colCaseFirst 56, key colCaseLevel 56, key colNormalization 56, key colNumeric 56, key colReorder 56, key colStrength 56, key collation 56, key currency 52, key d0 56, key dx 56, key em 56, key fw 56, key h0 56, k
 codes of 3 letters, languages: ICU4C 182, the pack 183. The same: 181. Different: 2
     only ICU4C: 
     only the pack: mol=ro

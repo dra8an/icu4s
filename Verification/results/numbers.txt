@@ -1,42 +1,44 @@
 == number ranges: the pattern of a range by numbering system, and the plural ranges, with ICU4C's data files ==
-range patterns compared: 1058 (locales: 960). The same: 1058. Different: 0
-plural ranges compared: 960 locales. The same: 960. Different: 0
+range patterns compared: 1098 (locales: 1000). The same: 1098. Different: 0
+plural ranges compared: 1000 locales. The same: 1000. Different: 0
 -- the rules of the numbering systems written by rules, with ICU4C's rbnf files:
 compared: 14 numbering systems. The same: 14. Different: 0
 
 == number ranges (NumberRangeFormatter): 12 skeletons × 4 collapses × 4 identity fallbacks × 10 pairs ==
-compared: 1843200 (locales: 960). The same: 1842720. Different: 480
-    locales with a difference: 1. sr-Cyrl-ME 480
-    by style: all 120, auto 120, none 120, unit 120
+compared: 1920000 (locales: 1000). The same: 1914448. Different: 5552
+    locales with a difference: 8. ky-TR 1296, ku-AM 672, ku-AZ 672, ku-GE 672, ku-TM 672, sr-RO 544, sr-TR 544, sr-Cyrl-ME 480
+    by style: all 1388, auto 1388, none 1388, unit 1388
 
 == the keywords ms and mu with a usage: every identifier with 6 values, 10 skeletons, 3 numbers ==
-compared: 172590 (locales: 5753). The same: 172587. Different: 3
-    locales with a difference: 1. sr-Cyrl-ME-u-ms-ussystem 3
-    by style: -40 1, 1.23 1, 300 1
+compared: 179790 (locales: 5993). The same: 179525. Different: 265
+    locales with a difference: 38. ky-TR-u-ms-metric 25, ky-TR-u-ms-uksystem 25, ky-TR-u-ms-ussystem 25, ky-TR-u-mu-celsius 25, ky-TR-u-mu-fahrenhe 25, ky-TR-u-mu-kelvin 24, ku-AM-u-ms-ussystem 8, ku-AZ-u-ms-ussystem 8, ku-GE-u-ms-ussystem 8, ku-TM-u-ms-ussystem 8, ku-AM-u-ms-metric 3, ku-AM-u-ms-uk
+    by style: -40 88, 1.23 89, 300 88
 
 == numbering systems written by rules: 14 systems × 63 numbers ==
-compared: 846720 (locales: 960). The same: 846720. Different: 0
+compared: 882000 (locales: 1000). The same: 881940. Different: 60
+    locales with a difference: 1. ky-TR 60
+    by style: -2.5 4, 0.001 4, 0.25 4, 0.5 4, 1.5 4, 1000000.01 4, 100000000 3, 1000000000 3, 1000000000000 3, 10000000000000000 3, 1000000000000000000 3, 100000000000000000000 3, 12.3456789 4, 1234.567 4, 123456789 3, 3.14159 4, 999999999999 3
 
 == the limits of the settings: 0 to 3 and 996 to 1002 digits of fraction, significant and integer digits (ICU4C: at most 999), in en ==
 compared: 392 (locales: 1). The same: 392. Different: 0
 
 == number formatting: 133 skeletons, 88 numbers ==
-compared: 11235840 (locales: 960). The same: 11226720. Different: 9120
-    locales with a difference: 960. sr-Cyrl-ME 531, ccp 360, ccp-BD 360, ccp-IN 360, ff-Adlm 360, ff-Adlm-BF 360, ff-Adlm-CM 360, ff-Adlm-GH 360, ff-Adlm-GM 360, ff-Adlm-GN 360, ff-Adlm-GW 360, ff-Adlm-LR 360, ff-Adlm-MR 360, ff-Adlm-NE 360, ff-Adlm-NG 360, ff-Adlm-SL 360, ff-Adlm-SN 360, af 3, af-N
-of them known: 5712 (an exponent in digits outside of the first plane) + 2880 (a very large number to an increment) + 528 (the currency names of sr-Cyrl-ME). Not known: 0
+compared: 11704000 (locales: 1000). The same: 11672133. Different: 31867
+    locales with a difference: 1000. ky-TR 9886, ku-AM 2606, ku-AZ 2606, ku-GE 2606, ku-TM 2606, sr-RO 1169, sr-TR 1169, sr-Cyrl-ME 531, ccp 360, ccp-BD 360, ccp-IN 360, ff-Adlm 360, ff-Adlm-BF 360, ff-Adlm-CM 360, ff-Adlm-GH 360, ff-Adlm-GM 360, ff-Adlm-GN 360, ff-Adlm-GW 360, ff-Adlm-LR 360, ff-Ad
+of them known: 5712 (an exponent in digits outside of the first plane) + 3006 (a very large number to an increment) + 528 (the currency names of sr-Cyrl-ME). Not known: 22621
 
 == number patterns and styles: 73 patterns and styles, 88 numbers ==
-compared: 6167040 (locales: 960). The same: 6160920. Different: 6120
-    locales with a difference: 960. ccp 259, ccp-BD 259, ccp-IN 259, ff-Adlm 259, ff-Adlm-BF 259, ff-Adlm-CM 259, ff-Adlm-GH 259, ff-Adlm-GM 259, ff-Adlm-GN 259, ff-Adlm-GW 259, ff-Adlm-LR 259, ff-Adlm-MR 259, ff-Adlm-NE 259, ff-Adlm-NG 259, ff-Adlm-SL 259, ff-Adlm-SN 259, sr-Cyrl-ME 90, af 2, af-NA
-of them known: 4112 (an exponent in digits outside of the first plane) + 1920 (a very large number to an increment) + 88 (the currency names of sr-Cyrl-ME). Not known: 0
+compared: 6424000 (locales: 1000). The same: 6410358. Different: 13642
+    locales with a difference: 1000. ky-TR 4432, ku-AM 711, ku-AZ 711, ku-GE 711, ku-TM 711, ccp 259, ccp-BD 259, ccp-IN 259, ff-Adlm 259, ff-Adlm-BF 259, ff-Adlm-CM 259, ff-Adlm-GH 259, ff-Adlm-GM 259, ff-Adlm-GN 259, ff-Adlm-GW 259, ff-Adlm-LR 259, ff-Adlm-MR 259, ff-Adlm-NE 259, ff-Adlm-NG 259, f
+of them known: 4112 (an exponent in digits outside of the first plane) + 2000 (a very large number to an increment) + 88 (the currency names of sr-Cyrl-ME). Not known: 7442
 
 == currencies: the symbol, 3 more symbols, the name, and the name for 6 plural forms, of 308 currencies ==
-compared: 3252480 (locales: 960). The same: 3250474. Different: 2006
-    locales with a difference: 1. sr-Cyrl-ME 2006
-    by style: few 286, formal 1, many 286, name 286, narrow 1, one 286, other 286, symbol 1, two 286, variant 1, zero 286
+compared: 3388000 (locales: 1000). The same: 3372168. Different: 15832
+    locales with a difference: 8. ku-AM 2148, ku-AZ 2148, ku-GE 2148, ku-TM 2148, sr-Cyrl-ME 2006, sr-RO 2006, sr-TR 2006, ky-TR 1222
+    by style: few 2248, formal 27, many 2248, name 2248, narrow 15, one 2248, other 2248, symbol 27, two 2248, variant 27, zero 2248
 
 == the currency of the region of a locale ==
-compared: 1636 (locales: 1636). The same: 1636. Different: 0
+compared: 1676 (locales: 1676). The same: 1676. Different: 0
 
 == plural rules: the category of 255 numbers, cardinal and ordinal ==
-compared: 489600 (locales: 960). The same: 489600. Different: 0
+compared: 510000 (locales: 1000). The same: 510000. Different: 0
