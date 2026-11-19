@@ -633,3 +633,134 @@ import TestSupport
         }
     }
 }
+
+/// numbertest_api.cpp: the unit tests that are not calls of its helpers (audit of 2026-11-19). The formatter of each
+/// case is made from a skeleton with the same settings.
+@Suite struct NumberFormatterApiUnitTests {
+    func format(_ skeleton: String, _ value: Double, _ locale: String) -> String? {
+        numberFormatter(skeleton: skeleton, locale: locale)?.format(value)
+    }
+
+    @Test func formatUnitsAliases() {
+        let cases: [(String, String)] = [
+            ("permillion", "2 parts per million"), ("part-per-million", "2 parts per million"),
+            ("portion-per-million", "2 parts per million"), ("portion-per-1e6", "2 parts per million"),
+            ("part-per-1e6", "2 parts per million"), ("portion-per-1e9", "2 parts per billion"),
+            ("part-per-1e9", "2 parts per billion"), ("pound-foot", "2 pound-force-feet"),
+            ("pound-force-foot", "2 pound-force-feet"), ("pound-force", "2 pounds of force"),
+            ("pound-per-square-inch", "2 pounds-force per square inch"),
+            ("pound-force-per-square-inch", "2 pounds-force per square inch"),
+            ("millimeter-of-mercury", "2 millimeters of mercury"), ("millimeter-ofhg", "2 millimeters of mercury"),
+            ("inch-hg", "2 inches of mercury"), ("inch-ofhg", "2 inches of mercury"),
+            ("liter-per-100kilometers", "2 liters per 100 kilometers"), ("liter-per-100-kilometer", "2 liters per 100 kilometers"),
+            ("meter-per-second-squared", "2 meters per second squared"), ("meter-per-square-second", "2 meters per second squared"),
+            ("metric-ton", "2 metric tons"), ("tonne", "2 metric tons"),
+            ("milligram-per-deciliter", "2 milligrams per deciliter"),
+            ("milligram-ofglucose-per-deciliter", "2 milligrams per deciliter"),
+            ("meter-permillion", "2 meter-parts per 1000000"), ("permillion-meter", "2 parts per 1000000-meter"),
+            ("tonne-per-second", "2 metric tons per second"),
+        ]
+        for (unit, expected) in cases {
+            #expect(format("unit/\(unit) unit-width-full-name", 2, "en") == expected, "\(unit)")
+        }
+        // Identifiers that are not units.
+        for unit in ["part-per-1e6-per-100", "permillion-per-100"] {
+            #expect(numberFormatter(skeleton: "unit/\(unit)", locale: "en") == nil, "\(unit)")
+        }
+    }
+
+    @Test func formatArbitraryConstant() {
+        let cases: [(String, Double, String, String, String)] = [
+            ("meter-per-kelvin-second", 2, "unit-width-full-name", "en", "2 meters per second-kelvin"),
+            ("meter-per-100-kelvin-second", 3, "unit-width-full-name", "en", "3 meters per 100-second-kelvin"),
+            ("meter-per-1000", 1, "unit-width-full-name", "en", "1 meter per 1000"),
+            ("meter-per-1000-second", 1, "unit-width-full-name", "en", "1 meter per 1000-second"),
+            ("meter-per-1000-second-kelvin", 1, "unit-width-full-name", "en", "1 meter per 1000-second-kelvin"),
+            ("meter-per-1-second-kelvin-per-kilogram", 1, "unit-width-full-name", "en", "1 meter per 1-kilogram-second-kelvin"),
+            ("meter-second-per-kilogram-kelvin", 1, "unit-width-full-name", "en", "1 meter-second per kilogram-kelvin"),
+            ("meter-second-per-1000-kilogram-kelvin", 1, "unit-width-full-name", "en", "1 meter-second per 1000-kilogram-kelvin"),
+            ("meter-second-per-1000-kilogram-kelvin", 1, "unit-width-short", "en", "1 m\u{22C5}sec/1000\u{22C5}kg\u{22C5}K"),
+            ("meter-second-per-1000-kilogram-kelvin", 1, "unit-width-full-name", "de", "1 Meter\u{22C5}Sekunde pro 1000\u{22C5}Kilogramm\u{22C5}Kelvin"),
+            ("meter-second-per-1000-kilogram-kelvin", 1, "unit-width-short", "de", "1 m\u{22C5}Sek./1000\u{22C5}kg\u{22C5}K"),
+        ]
+        for (unit, value, width, locale, expected) in cases {
+            #expect(format("unit/\(unit) \(width)", value, locale) == expected, "\(unit) \(width) \(locale)")
+        }
+    }
+
+    @Test func TestPortionFormat() {
+        let cases: [(String, String, Double, String)] = [
+            ("part-per-1e9", "en-US", 1, "1 part per billion"), ("part-per-1e9", "en-US", 2, "2 parts per billion"),
+            ("part-per-1e9", "en-US", 1_000_000, "1,000,000 parts per billion"),
+            ("part-per-1e9", "de-DE", 1_000_000, "1.000.000 Milliardstel"),
+            ("part-per-1e1", "en-US", 1, "1 part per 10"), ("part-per-1e2", "en-US", 1, "1 part per 100"),
+            ("part-per-1e3", "en-US", 1, "1 part per 1000"), ("part-per-1e4", "en-US", 1, "1 part per 10000"),
+            ("part-per-1e5", "en-US", 1, "1 part per 100000"), ("part-per-1e6", "en-US", 1, "1 part per million"),
+            ("part-per-1e7", "en-US", 1, "1 part per 10000000"), ("part-per-1e8", "en-US", 1, "1 part per 100000000"),
+        ]
+        for (unit, locale, value, expected) in cases {
+            #expect(format("unit/\(unit) unit-width-full-name", value, locale) == expected, "\(unit) \(locale) \(value)")
+        }
+    }
+
+    @Test func unitLocaleTags() {
+        let cases: [(String, String, Double, String?, String)] = [
+            ("en-US", "celsius", 0, nil, "0 degrees Celsius"),
+            ("en-US", "celsius", 0, "default", "32 degrees Fahrenheit"),
+            ("en-US-u-mu-celsius", "fahrenheit", 0, nil, "0 degrees Fahrenheit"),
+            ("en-US-u-mu-celsius", "fahrenheit", 0, "default", "-18 degrees Celsius"),
+            ("en-US-u-mu-calsius", "fahrenheit", 0, "default", "0 degrees Fahrenheit"),
+            ("en-US-u-mu-meter", "foot", 0, "default", "0 inches"),
+            ("en-US-u-ms-metric", "fahrenheit", 0, nil, "0 degrees Fahrenheit"),
+            ("en-US-u-ms-metric", "fahrenheit", 0, "default", "-18 degrees Celsius"),
+            ("en-US-u-ms-Matric", "fahrenheit", 0, "default", "0 degrees Fahrenheit"),
+            ("en-US-u-rg-gbzzzz", "fahrenheit", 0, nil, "0 degrees Fahrenheit"),
+            ("en-US-u-rg-gbzzzz", "fahrenheit", 0, "default", "-18 degrees Celsius"),
+            ("en-US-u-mu-fahrenheit", "celsius", 0, nil, "0 degrees Celsius"),
+            ("en-US-u-mu-fahrenheit", "celsius", 0, "default", "32 degrees Fahrenheit"),
+            ("en-US-u-rg-gboxf", "fahrenheit", 0, "default", "-18 degrees Celsius"),
+            ("en-US-u-mu-celsius-ms-ussystem-rg-uszzzz", "celsius", 0, "default", "0 degrees Celsius"),
+            ("en-US-u-ms-metric-rg-uszzzz", "foot", 1, "default", "30 centimeters"),
+            ("en", "celsius", 1, "default", "34 degrees Fahrenheit"),
+            ("de", "celsius", 1, "default", "1 Grad Celsius"),
+            ("ar", "celsius", 1, "default", "1 \u{062F}\u{0631}\u{062C}\u{0629} \u{0645}\u{0626}\u{0648}\u{064A}\u{0629}"),
+        ]
+        for (locale, unit, value, usage, expected) in cases {
+            let skeleton = "unit/\(unit) unit-width-full-name" + (usage.map { " usage/\($0)" } ?? "")
+            #expect(format(skeleton, value, locale) == expected, "\(locale) \(unit) \(usage ?? "")")
+        }
+    }
+
+    @Test func testIssue22378() {
+        let cases: [(String, String)] = [
+            ("en-US", "73\u{00B0}F"), ("en-US-u-mu-fahrenhe", "73\u{00B0}F"), ("en-US-u-mu-celsius", "23\u{00B0}C"),
+            ("en-US-u-mu-badvalue", "73\u{00B0}F"), ("en_US@mu=fahrenhe", "73\u{00B0}F"), ("en_US@mu=fahrenheit", "73\u{00B0}F"),
+            ("en_US@mu=celsius", "23\u{00B0}C"), ("en_US@mu=badvalue", "73\u{00B0}F"),
+            ("fr-FR", "23\u{202F}\u{00B0}C"), ("fr-FR-u-mu-fahrenhe", "73\u{202F}\u{00B0}F"),
+            ("fr-FR-u-mu-celsius", "23\u{202F}\u{00B0}C"), ("fr-FR-u-mu-badvalue", "23\u{202F}\u{00B0}C"),
+            ("fr_FR@mu=fahrenhe", "73\u{202F}\u{00B0}F"), ("fr_FR@mu=fahrenheit", "73\u{202F}\u{00B0}F"),
+            ("fr_FR@mu=celsius", "23\u{202F}\u{00B0}C"), ("fr_FR@mu=badvalue", "23\u{202F}\u{00B0}C"),
+        ]
+        for (locale, expected) in cases {
+            #expect(format("unit/celsius usage/weather", 23, locale) == expected, "\(locale)")
+        }
+    }
+
+    @Test func unitNotConvertible() {
+        // Mixed units of different kinds: an error; of the same kind: a text.
+        #expect(numberFormatter(skeleton: "unit/meter-and-liter", locale: "en-US") == nil)
+        #expect(numberFormatter(skeleton: "unit/month-and-week", locale: "en-US") == nil)
+        #expect(format("unit/week-and-day", 1234, "en-US") != nil)
+    }
+
+    @Test func unitUsageErrorCodes() {
+        // ICU4C: a syntax error of the skeleton. icu4s reads the skeleton without the units of the data, so the
+        // error comes when the formatter is made: there is no unit of that name.
+        #expect(numberFormatter(skeleton: "unit/foobar", locale: "en-GB") == nil)
+        // A usage that does not exist: no error until a number is formatted, then an error with no unit;
+        // with a unit the usage "default" applies.
+        #expect(NumberOptions(skeleton: "usage/foobar") != nil)
+        #expect(numberFormatter(skeleton: "usage/foobar", locale: "en-GB") == nil)
+        #expect(format("usage/foobar unit/meter", 1, "en-GB") != nil)
+    }
+}

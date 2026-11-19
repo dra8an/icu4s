@@ -1110,3 +1110,66 @@ extension NumberFormatCnumTests {
         #expect(format.format(34.56).replacingOccurrences(of: "\u{A0}", with: " ") == "0\u{202F}034,56")
     }
 }
+
+/// numfmtst.cpp: the format half of tests that also parse, set a currency, or read an object (audit of 2026-11-19).
+/// What each leaves out: the parse back of expect2, the setter's error codes, Formattable.
+@Suite struct NumberFormatFormatHalfTests {
+    @Test func Test11035_FormatCurrencyAmount() throws {
+        let expected = "12,345$67\u{00A0}\u{200B}"
+        // setCurrency(u"PTE") on a currency format of pt_PT, and the locale pt_PT@currency=PTE.
+        #expect(full.currencyFormat.formatter(style: .standard, currencyCode: "PTE", inLocaleIdentifier: "pt-PT").format(12345.67) == expected)
+        #expect(DecimalFormatModel(style: 3, "pt-PT", currencyKeyword: "PTE").format(12345.67) == expected)
+    }
+
+    @Test func Test13731_DefaultCurrency() throws {
+        // A currency style of a locale with no region: the currency XXX.
+        #expect(DecimalFormatModel(style: 3, "en").format(1.1) == "\u{00A4}1.10")
+        #expect(try #require(numberFormatter(skeleton: "currency/XXX unit-width-iso-code", locale: "en")).format(1.1) == "XXX\u{00A0}1.10")
+        #expect(try #require(numberFormatter(skeleton: "currency/XXX unit-width-full-name", locale: "en")).format(1.1) == "1.10 (unknown currency)")
+    }
+
+    @Test func Test13777_ParseLongNameNonCurrencyMode() throws {
+        #expect(try #require(numberFormatter(skeleton: "currency/USD unit-width-full-name", locale: "en-US")).format(1.5) == "1.50 US dollars")
+    }
+
+    @Test func Test13850_EmptyStringCurrency() {
+        // The currency of en-US, and no currency after setCurrency("") or setCurrency(nullptr).
+        #expect(DecimalFormatModel(style: 3, "en-US").format(1) == "$1.00")
+        #expect(full.currencyFormat.formatter(style: .standard, currencyCode: "XXX", inLocaleIdentifier: "en-US").format(1) == "\u{00A4}1.00")
+    }
+
+    @Test func TestCurrencyFractionDigits() {
+        // The currency format of ja_JP, and the same with its currency set again: the same text.
+        let local = DecimalFormatModel(style: 3, "ja-JP")
+        #expect(local.currency == "JPY")
+        #expect(local.format(99.12345) == full.currencyFormat.formatter(style: .standard, currencyCode: "JPY", inLocaleIdentifier: "ja-JP").format(99.12345))
+    }
+
+    @Test func Test20186_SpacesAroundSemicolon() throws {
+        #expect(try DecimalFormatModel("0.00 ; -0.00").format(1) == "1.00 ")
+        #expect(try DecimalFormatModel("0.00 ; -0.00").format(-1) == " -1.00")
+        #expect(try DecimalFormatModel("0.00;").format(1) == "1.00")
+        #expect(try DecimalFormatModel("0.00;").format(-1) == "-1.00")
+        #expect(try DecimalFormatModel("0.00;0.00").format(1) == "1.00")
+        #expect(try DecimalFormatModel("0.00;0.00").format(-1) == "1.00")
+        #expect(try DecimalFormatModel(" 0.00 ; -0.00 ").format(1) == " 1.00 ")
+        #expect(try DecimalFormatModel(" 0.00 ; -0.00 ").format(-1) == " -1.00 ")
+    }
+
+    @Test func TestFormatFastpaths() throws {
+        #expect(try DecimalFormatModel("0000").format(1) == "0001")
+        let wide = try DecimalFormatModel("0000000000000000000")
+        #expect(wide.format(Int.min) == "-9223372036854775808")
+        #expect(wide.format(Int.max) == "9223372036854775807")
+        #expect(wide.format(0) == "0000000000000000000")
+        #expect(wide.format(Int.min + 1) == "-9223372036854775807")
+    }
+
+    @Test func TestDecimal() {
+        // The part that formats: decimal numbers as text in en_US.
+        let us = DecimalFormatModel(style: 0, "en-US")
+        #expect(us.format(decimal: "244444444444444444444444444444444444446.4") == "244,444,444,444,444,444,444,444,444,444,444,444,446.4")
+        #expect(us.format(decimal: "123.4566666666666666666666666666666666621E+40") == "1,234,566,666,666,666,666,666,666,666,666,666,666,621,000")
+        #expect(us.format(decimal: "666.666") == "666.666")
+    }
+}

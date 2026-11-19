@@ -82,6 +82,8 @@ Compound units that CLDR does not have as one unit ("square-kilometer-per-hour")
 
 Mixed units and the unit of a region for a usage: 38 number skeletons with 13 numbers for the 960 identifiers, 474,240 texts. The same but 143 in `sr-Cyrl-ME` (as above).
 
+**A unit that does not exist in a skeleton** (`unit/foobar`, `numbertest_api.cpp` unitUsageErrorCodes): ICU4C rejects the skeleton when it reads it (U_NUMBER_SKELETON_SYNTAX_ERROR). icu4s reads skeletons in `Numbers`, which does not know the units of the data, so the skeleton is read, and the error comes when the formatter is made (it has no unit of that name). Same result for an app, one step later.
+
 ## Display names: the data
 
 The kinds `names/languages`, `names/scripts`, `names/regions` and `names/locales`, compared value by value with ICU4C's data files (`lang/*.txt`, `region/*.txt`, the context transforms of `locales/*.txt`): 897,566 values the same for the 960 identifiers. 2 values are in ICU4C's data and not in the pack: the short name of Hong Kong in `oc-ES` and of the United States in `sw-KE`. Both are the same as the plain name of the region there, so a text is the same with or without them.

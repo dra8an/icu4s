@@ -50,6 +50,12 @@ extension UnitData {
     /// The region of a locale: of its identifier, or else the one that CLDR's likely subtags give for it. Only the
     /// subtags before the keywords ("-u-", "@") count.
     func region(ofLocaleIdentifier identifier: String) -> String {
+        // The keyword rg first, as ICU4C's GetRegionFromKey: a subdivision of 3 to 6 characters that starts with the 2
+        // letters of a region ("gbzzzz", "gboxf"). ICU4C also checks the region against its list of valid regions.
+        if let rg = LocaleKeywords(identifier)["rg"], (3...6).contains(rg.utf8.count),
+           rg.utf8.prefix(2).allSatisfy({ ($0 | 0x20) >= 97 && ($0 | 0x20) <= 122 }) {
+            return String(rg.prefix(2)).uppercased()
+        }
         let subtags: [Substring] = String(identifier.prefix { $0 != "@" }).split { $0 == "-" || $0 == "_" }
         for part in subtags.dropFirst().prefix(while: { $0.count > 1 }) {
             if (part.utf8.count == 2 && part.utf8.allSatisfy { ($0 | 0x20) >= 97 && ($0 | 0x20) <= 122 })
@@ -182,6 +188,12 @@ func convertedUnitFormatter(_ unit: String?, usage given: String?, _ given2: Num
     if let given { options.usage = given }
     let unitData = UnitData(table: TableReader(table: units, locales: locales, kind: 10, name: "units"), locale: locale)
     let data = ConversionData(table: TableReader(table: conversion, locales: locales, kind: 11, name: "units/conversion"), units: unitData)
+    // A usage with no unit: an error, as in ICU4C (U_ILLEGAL_ARGUMENT_ERROR when a number is formatted).
+    if options.usage != nil, case .none = options.unit {
+        var formatter = unitFormatter(nil, options, locale, numbers: numbers, units: units, plurals: plurals, compact: nil, locales: locales)
+        formatter.missing.append("a unit for the usage \(options.usage!)")
+        return formatter
+    }
     guard case .measure(let name) = options.unit, let parsed = data.unit(unitData.name(name)), options.usage != nil || parsed.isMixed else {
         // No conversion: a plain unit.
         return unitFormatter(nil, options, locale, numbers: numbers, units: units, plurals: plurals, compact: nil, locales: locales)
