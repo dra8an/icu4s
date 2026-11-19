@@ -54,8 +54,8 @@ import ICU4STestSupport
             let fields = line.split(separator: "\t", omittingEmptySubsequences: false)
             if try pattern(String(fields[2]), String(fields[0])) == fields[3] { same += 1 } else { different[String(fields[0]), default: 0] += 1 }
         }
-        #expect(same == 2815)
-        // fr-ML: a known difference (Verification/known-differences.md).
-        #expect(different == ["fr-ML": 1])
+        #expect(same == 2816)
+        // fr-ML was a known difference until decision 96.
+        #expect(different == [:])
     }
 }

@@ -312,8 +312,8 @@ func seconds(_ year: Int, _ month: Int, _ day: Int, _ hour: Int = 0, _ minute: I
             if cache[key]!.format(secondsSince1970: Double(fields[3])!) == fields[4] { same += 1 } else { different[locale, default: 0] += 1 }
         }
         #expect(same > 6000)
-        // fr-ML: a known difference (Verification/known-differences.md).
-        #expect(different == ["fr-ML": 32])
+        // fr-ML was a known difference until decision 96 (the joining pattern of a short date and a time).
+        #expect(different == [:])
     }
 
     /// The keywords nu and hc (Tests/Golden/format-keywords-icu4c.txt: the identifiers of Verification/keyword-identifiers.txt,

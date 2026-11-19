@@ -207,8 +207,12 @@ class RelativeDates:
         for locale in locales.parents:
             entries = self.own.setdefault(locale, {})
             calendar = preferred.get(regions[locale], preferred["001"])
+            # The "at" pattern of the calendar in the locale's chain, else the calendar's standard pattern
+            # (RelativeDateTimeFormatter: not the Gregorian one, which the date formats take; decision 96).
             glue_key = tables.date_key(calendar, kind_date_patterns.SETS["dateTimeFormats-atTime"], tables.LENGTHS.index("medium"))
-            glue = patterns.lookup(locales, locale, glue_key)[0]
+            glue = patterns.direct(locales, locale, glue_key)[0]
+            if glue is None:
+                glue = patterns.lookup(locales, locale, tables.date_key(calendar, kind_date_patterns.SETS["dateTimeFormats"], tables.LENGTHS.index("medium")))[0]
             if glue is not None:
                 entries[DATE_TIME] = glue
             for width, width_name in enumerate(["wide", "short", "narrow"]):

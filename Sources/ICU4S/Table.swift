@@ -317,6 +317,30 @@ package struct CalendarTable: Sendable {
         return nil
     }
 
+    /// The pattern that joins a date and a time, for a style (0 full to 3 short), as ICU4C finds it (CalendarData
+    /// and DateTimePatternGenerator::setDateTimeFromCalendar): the "at time" pattern of the calendar in the locale and
+    /// its parents, else the one of the Gregorian calendar, else the standard pattern of the calendar (with the
+    /// fallbacks of its set), else the one of the Gregorian calendar. Root's alias from "at time" to the standard
+    /// pattern is not ICU4C's order (decision 96).
+    package func joiningPattern(from start: Int?, calendar code: Int, style: Int) -> String? {
+        let gregorian = calendarCodes["gregorian"] ?? 1
+        for calendar in [code, gregorian] {
+            // ICU's list of "at time" patterns is whole in the first locale of the chain that has any of them. An item
+            // comes from that locale or its parents; one that no locale has is the standard pattern of that style, as
+            // root's alias gives it in that locale.
+            if let found = table.find(from: start, key: (calendar << 8 | 3) << 16 | style) { return table.string(found.reference) }
+            var step = start
+            while let locale = step {
+                if (0..<4).contains(where: { table.reference(locale: locale, key: (calendar << 8 | 3) << 16 | $0) != nil }) {
+                    return text(from: locale, group: calendar << 8 | 2, item: style, kind: "dates/patterns")
+                }
+                step = table.locales.parent(locale)
+            }
+        }
+        return text(from: start, group: code << 8 | 2, item: style, kind: "dates/patterns")
+            ?? text(from: start, group: gregorian << 8 | 2, item: style, kind: "dates/patterns")
+    }
+
     /// The text of one item: the locale and its parents, then the same for the fallback of the set.
     package func text(from start: Int?, group wanted: Int, item: Int, kind: String) -> String? {
         var group = wanted

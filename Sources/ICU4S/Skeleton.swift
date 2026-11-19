@@ -330,7 +330,7 @@ package struct PatternGenerator {
             }
         }
         // setDateTimeFromCalendar: the patterns that join a date and a time, in the "at time" form.
-        for style in 0..<4 { dateTimeFormats[style] = stored(3, style) ?? "{1} {0}" }
+        for style in 0..<4 { dateTimeFormats[style] = patterns.joiningPattern(from: patternsStart, calendar: calendarCode, style: style) ?? "{1} {0}" }
         // setDecimalSymbols.
         let digits = numbers.defaultDigits(from: numbersStart)
         decimal = numbers.symbol(0, system: digits.system, from: numbersStart) ?? "."

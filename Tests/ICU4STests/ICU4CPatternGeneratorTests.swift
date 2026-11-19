@@ -202,3 +202,72 @@ extension ICU4CPatternGeneratorRegionTests {
         #expect(wrong.isEmpty, "\(wrong.prefix(5))")
     }
 }
+
+/// udatpg_test.c, the C API of the pattern generator: the tests that ask for best patterns. A locale is as in ICU4C
+/// ("zh_TW@hours=h23", "en_GB@calendar=iso8601;rg=uszzzz"): its calendar is the one it names, the other keywords are
+/// read by the formatter. The default hour cycle is the hour letter of "j" (h is 12, H is 23).
+@Suite struct ICU4CPatternGeneratorCTests {
+    func best(_ locale: String, _ skeleton: String, _ options: ICUSkeletonOptions = []) throws -> String {
+        let calendar = full.dateFormat.calendarIdentifier(ofLocaleIdentifier: locale)
+        return try #require(full.dateFormat.formatter(skeleton: skeleton, options: options, calendarIdentifier: calendar, among: allCalendars,
+                                                      inLocaleIdentifier: locale), "\(locale) \(skeleton)").pattern
+    }
+
+    /// The best pattern of TestUsage (the rest is the API of the generator: getSkeleton, addPattern, setters).
+    @Test func TestUsage() throws {
+        #expect(try best("fi", "HHmm") == "H.mm")
+    }
+
+    @Test func TestOptions() throws {
+        let cases: [(String, String, ICUSkeletonOptions, String)] = [
+            ("en", "Hmm", [], "HH:mm"), ("en", "HHmm", [], "HH:mm"), ("en", "hhmm", [], "h:mm\u{202F}a"),
+            ("en", "Hmm", .hourLength, "HH:mm"), ("en", "HHmm", .hourLength, "HH:mm"), ("en", "hhmm", .hourLength, "hh:mm\u{202F}a"),
+            ("da", "Hmm", [], "HH.mm"), ("da", "HHmm", [], "HH.mm"), ("da", "hhmm", [], "h.mm\u{202F}a"),
+            ("da", "Hmm", .hourLength, "H.mm"), ("da", "HHmm", .hourLength, "HH.mm"), ("da", "hhmm", .hourLength, "hh.mm\u{202F}a"),
+            ("zh_TW", "jjm", [], "ah:mm"), ("zh_TW", "jjm", .allLengths, "ahh:mm"), ("zh_TW", "jjms", [], "ah:mm:ss"),
+            ("zh_TW", "jjms", .allLengths, "ahh:mm:ss"), ("zh_TW@hours=h23", "jjm", [], "HH:mm"), ("zh_TW@hours=h23", "jjm", .allLengths, "HH:mm"),
+            ("zh_TW@hours=h23", "jjms", [], "HH:mm:ss"), ("zh_TW@hours=h23", "jjms", .allLengths, "HH:mm:ss"),
+        ]
+        for (locale, skeleton, options, expected) in cases {
+            #expect(try best(locale, skeleton, options) == expected, "\(locale) \(skeleton) \(options.rawValue)")
+        }
+    }
+
+    @Test func TestGetDefaultHourCycle() throws {
+        let cases = [("ar_EG", "h"), ("de_DE", "H"), ("en_AU", "h"), ("en_CA", "h"), ("en_US", "h"), ("es_ES", "H"), ("fi", "H"), ("fr", "H"),
+                     ("ja_JP", "H"), ("zh_CN", "H"), ("zh_HK", "h"), ("zh_TW", "h"), ("ko_KR", "h")]
+        for (locale, letter) in cases {
+            // The hour letter outside quoted text ("HH 'Uhr'").
+            let pattern = try best(locale, "j").split(separator: "'", omittingEmptySubsequences: false).enumerated().filter { $0.offset % 2 == 0 }.map(\.element).joined()
+            #expect(pattern.contains(letter) && !pattern.contains(letter == "h" ? "H" : "h"), "\(locale): \(pattern)")
+        }
+    }
+
+    /// In the Japanese and Buddhist calendars, "y" has an era.
+    @Test func TestEras() throws {
+        for calendar in ["japanese", "buddhist"] {
+            for locale in ["en_US", "en_GB", "en_150", "en_001", "en"] {
+                #expect(try best("\(locale)@calendar=\(calendar)", "y").contains("G"), "\(locale) \(calendar)")
+            }
+        }
+    }
+
+    @Test func TestRegionOverride() throws {
+        for (locale, pattern) in [("en_US", "h:mm\u{202F}a"), ("en_GB", "HH:mm"), ("en_US@rg=GBZZZZ", "HH:mm"), ("en_US@hours=h23", "HH:mm")] {
+            #expect(try best(locale, "jmm") == pattern, "\(locale)")
+        }
+    }
+
+    /// The calendar iso8601 joins a date and a time with the "at" patterns of the Gregorian calendar (decision 96).
+    @Test func TestISO8601() throws {
+        let cases = [
+            ("en_GB@calendar=iso8601;rg=uszzzz", "EEEEyMMMMdjmm", "y MMMM d, EEEE 'at' h:mm\u{202F}a"), ("en_GB@calendar=iso8601;rg=uszzzz", "EEEEyMMMMdHmm", "y MMMM d, EEEE 'at' HH:mm"),
+            ("en_GB@calendar=iso8601;rg=uszzzz", "Edjmm", "d, EEE, h:mm\u{202F}a"), ("en_GB@calendar=iso8601;rg=uszzzz", "EdHmm", "d, EEE, HH:mm"),
+            ("en_US@calendar=iso8601", "EEEEyMMMMdjmm", "y MMMM d, EEEE 'at' h:mm\u{202F}a"), ("en_US@calendar=iso8601", "EEEEyMMMMdHmm", "y MMMM d, EEEE 'at' HH:mm"),
+            ("en_US@calendar=iso8601", "Edjmm", "d, EEE, h:mm\u{202F}a"), ("en_US@calendar=iso8601", "EdHmm", "d, EEE, HH:mm"),
+            ("en_US", "EEEEyMMMMdjmm", "EEEE, MMMM d, y 'at' h:mm\u{202F}a"), ("en_US", "EEEEyMMMMdHmm", "EEEE, MMMM d, y 'at' HH:mm"),
+            ("en_US", "Edjmm", "d EEE, h:mm\u{202F}a"), ("en_US", "EdHmm", "d EEE, HH:mm"),
+        ]
+        for (locale, skeleton, expected) in cases { #expect(try best(locale, skeleton) == expected, "\(locale) \(skeleton)") }
+    }
+}

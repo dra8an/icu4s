@@ -8,9 +8,9 @@ compared: 266000 (locales: 1000). The same: 263872. Different: 2128
     by style: HH:mm z | zzzz | Z | ZZZZ | ZZZZZ | O | OOOO | X | XX | XXX | XXXX | XXXXX | x | xxx | V | VV | VVV | VVVV | v | vvvv 2128
 
 == the full and long time styles, alone and with each date style: 12 zones, 4 points in time ==
-compared: 480000 (locales: 1000). The same: 476848. Different: 3152
-    locales with a difference: 9. ku-AM 437, ku-AZ 437, ku-GE 437, ku-TM 437, ky-TR 429, sr-RO 327, sr-TR 327, sr-Cyrl-ME 225, fr-ML 96
-    by style: d0t0 381, d0t1 336, d1t0 381, d1t1 336, d2t0 375, d2t1 240, d3t0 423, d3t1 288, t0 360, t1 32
+compared: 480000 (locales: 1000). The same: 476944. Different: 3056
+    locales with a difference: 8. ku-AM 437, ku-AZ 437, ku-GE 437, ku-TM 437, ky-TR 429, sr-RO 327, sr-TR 327, sr-Cyrl-ME 225
+    by style: d0t0 381, d0t1 336, d1t0 381, d1t1 336, d2t0 375, d2t1 240, d3t0 375, d3t1 240, t0 360, t1 32
 
 == the generic names of a zone (VVVV, v, vvvv): all 639 zones, 3 points in time ==
 compared: 1917000 (locales: 1000). The same: 1902952. Different: 14048

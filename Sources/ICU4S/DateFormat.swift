@@ -673,7 +673,8 @@ extension ICUDateFormat {
             pattern = rawPattern
         } else if let date, let time {
             // ICU4C always takes the "at time" form of the pattern that joins a date and a time.
-            pattern = DatePattern.combine(glue: stored(3, date), date: stored(0, date), time: generatedTime(time) ?? stored(1, time))
+            let glue = patterns.joiningPattern(from: place.start, calendar: names.calendarCode, style: date.rawValue) ?? "{1} {0}"
+            pattern = DatePattern.combine(glue: glue, date: stored(0, date), time: generatedTime(time) ?? stored(1, time))
         } else if let date {
             pattern = stored(0, date)
         } else if let time {

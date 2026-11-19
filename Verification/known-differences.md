@@ -12,7 +12,6 @@ The tables follow CLDR: a value is looked up in the locale and its parents, and 
 |---|---|---|
 | `es-PY`, `es-VE` | stand-alone short months: ICU `ene`, the table `ene.` | 110 names |
 | `ckb-IR` | Persian months: ICU has names that CLDR marks as not confirmed | 36 names |
-| `fr-ML` | the pattern that joins a short date and a time: ICU `{1} {0}`, the table `{1}, {0}` | 32 of the formatted dates |
 
 **The reader of ICU4C applies "same as another set" after it collected what the calendar has in the locale.**
 
@@ -34,14 +33,14 @@ The same cause shows in the best pattern for a skeleton with a time, in a calend
 - the time patterns that the generator starts from are those of the parent list (`af-NA`: ICU has `HH:mm` from `af`, the table `h:mm a` of `af-NA` itself, so `hhmm` gives `hh:mm a` in ICU and `h:mm a` here);
 - the pattern that joins a date and a time: ICU's root has no "same as" rule for the "at time" patterns of a calendar, so its generator takes the Gregorian ones. The table follows CLDR, where the patterns of these calendars are those of the generic calendar (`ca`, Hebrew calendar, `yMdjm`: ICU `d/M/y G H:mm`, the table `d/M/y G, H:mm`).
 
-In the Gregorian calendar one pattern of 79,816 differs: `fr-ML`, `yMdjm` (the "whole list" of `fr-ML` above).
+In the Gregorian calendar the patterns that join a date and a time are found as ICU4C finds them since decision 96 (the case of `fr-ML` is done).
 
 **ICU ships no zone names for `sr-Cyrl-ME`** (in the comparison of all zones, ICU4C shows the names of Serbian in Latin script for it: `Darvin`, not `Дарвин`). Its folder of zone names has no file for this locale (the other folders have one), so ICU4C gives the names of root: `Berlin`, `GMT+1`. The table gives the Serbian names: `Берлин`. 168 of the compared lines.
 
 
 **The week rule of a locale outside the data** (`dv`, `und-Thaa`, `und-Hira`): ICU4C finds the region of a locale through its likely subtags at run time (`dv` → `dv-Thaa-MV`: the week starts on Friday; `und-Hira` → `ja-Hira-JP`: Sunday). The library has the week rule of each locale of its data, so such a locale falls back to root (Monday). Found by `TestFirstDayOfWeek` of `caltest.cpp`. The same need as the hour cycle of a region that is not a locale of the data (item 4 of "Open" in `PROGRESS.md`): likely subtags in the data.
 
-**Date intervals** (`ICUDateIntervalFormat`): besides the line above, the differences of the Gregorian comparison (430 of 549,120) are those of the pattern generator and the names above: `fr-ML` 128 (the pattern that joins a short date and a time), `es-PY`/`es-VE` 16 (short months), `sr-Cyrl-ME` 22 (zone names). In the other calendars, every difference is in a skeleton with a time (about 3,400 of 211,200 lines in the Japanese and Hebrew calendars, 11,500 in the Chinese one, where the times of more locales differ): the pattern generator's time patterns and joining patterns of these calendars, as described above. The skeletons with only a date are all the same.
+**Date intervals** (`ICUDateIntervalFormat`): besides the line above, the differences of the Gregorian comparison are those of the names above: `es-PY`/`es-VE` 16 (short months), `sr-Cyrl-ME` 22 (zone names), and the 7 records of decision 93. In the other calendars, every difference is in a skeleton with a time (about 1,000 to 1,400 of 220,000 lines in the Japanese, Hebrew and Chinese calendars, of which about 900 are the 7 records): the time patterns of these calendars, as described above. Since decision 96 the joining patterns are ICU4C's. The skeletons with only a date are all the same.
 
 **The fallback of 7 identifiers that the data has as records of ICU4C's run-time fallback** (decision 93): `sr-RO`, `sr-TR`, `ky-TR` have a likely script in CLDR 49 (Latin) that ICU 80's generated table of default scripts (`localefallback_data.h`) does not have, so ICU4C truncates them (`sr`, `ky`); the library follows CLDR (`sr-Latn`, root). `ku-AM`, `ku-AZ`, `ku-GE`, `ku-TM` (Kurdish in Cyrillic, which has no data and no parent in CLDR): ICU4C falls back to the default locale of the process, the library to root, as for an unknown language. In `Scripts/verify-icu4c.sh dates` and `zones`, these 7 are the new lines of difference of every comparison that has all identifiers.
 
