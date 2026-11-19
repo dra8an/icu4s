@@ -197,7 +197,7 @@ The rows of `Verification/icu4c-tests.md` that were still "open", for what they 
 
 - [x] N12a. `numfmtspectest.cpp` (DecimalFormat patterns with the symbols of fr-FR).
 - [x] N12b. `dcfmapts.cpp` and `dcfmtest.cpp` (with its data file `dcfmtest.txt`).
-- [ ] N12c. `numrgts.cpp` (about 70 regressions of NumberFormat): the cases that format.
+- [x] N12c. `numrgts.cpp` (about 70 regressions of NumberFormat): the cases that format.
 - [ ] N12d. `plurults.cpp`, `pluralmaptest.cpp`, `plurfmts.cpp`: the plural rules and their selection; and the formatting cases of `numbertest_parse.cpp`.
 
 ## Units (plan of 2026-11-17)
@@ -357,3 +357,4 @@ ICU4C's tests: `intltest/convtest.cpp` with `testdata/conversion.txt` (data-driv
 - 2026-11-18. B16 done (decision 98): the date styles of the other calendars now differ from ICU4C only in the 7 known records (were 822 to 914 lines of 120,000 each); best patterns, Japanese 394 → 251, Hebrew 348 → 303. Left: 3 locales whose generic list ICU has but CLDR's files do not show (`es-419`, `kn`, `ks-Deva`), in `known-differences.md`.
 - 2026-11-18. N12a: `numfmtspectest.cpp` ported (8 tests, all pass).
 - 2026-11-18. N12b: `dcfmtest.cpp` ported (1,486 data-driven cases, all pass), `dcfmapts.cpp` ported in part (5 tests, all pass).
+- 2026-11-18. N12c: `numrgts.cpp` ported in part (19 tests, all pass); an empty pattern now gives the default properties (decision 99).

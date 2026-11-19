@@ -68,6 +68,8 @@ struct DecimalFormatProperties: Sendable {
 
     /// nil for a pattern with an error.
     init?(pattern: String, ignoreRounding: IgnoreRounding = .ifCurrency) {
+        // An empty pattern gives the default properties, as in ICU4C (parseToExistingPropertiesImpl).
+        if pattern.isEmpty { return }
         guard let parsed = NumberPattern(pattern) else { return nil }
         apply(parsed, ignoreRounding: ignoreRounding)
     }
