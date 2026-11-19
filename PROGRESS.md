@@ -397,8 +397,9 @@ The user's direction (decision 101; the document `~/Projects/dra8an/Docs/Icu4Swi
 
 Dates as values, as ICU4X: made from fields at once (overflow constrain or reject), changed only by adding a duration (Temporal rules), `until` for the duration between 2 dates. No setters, no roll, no lenient fields.
 
-- [ ] A1 (the name is decided: `PlainDate`, decision 103; open: generic or run-time calendar, and the product). The public API, for the user to approve before code: the date value and its name (the calendar engines call it `Date`, which Foundation has; the 5 Foundation names kept `ICU`, decision 100), a date from fields, `added`, `until`, the duration, the options and errors; which product has it.
+- [x] A1 (decision 103: `PlainDate`, generic, product `Dates`, the API approved as written). The public API, for the user to approve before code: the date value and its name (the calendar engines call it `Date`, which Foundation has; the 5 Foundation names kept `ICU`, decision 100), a date from fields, `added`, `until`, the duration, the options and errors; which product has it.
 - [ ] A2. The code: icu-swift's `DateArithmetic` (475 lines, from ICU4X's calendar_arithmetic.rs) into `Sources/CalendarEngines`, as the other engines, and the public API of A1 on it, for all 19 calendars.
+- [ ] A2b. The Japanese calendar for `PlainDate` (eras), after A2 and A3 work for the others.
 - [ ] A3. ICU4X's tests: `components/calendar/src/tests/arithmetic.rs` and its 51 snapshot files (each calendar), `tests/arithmetic.rs`, `extrema.rs`, `continuity_test.rs`, as golden files taken out by a script, and icu-swift's `DateArithmeticTests`.
 - [ ] A4. An ICU4X oracle, as the ICU4C oracle: a small Rust program on the clone of ICU4X (the Rust tools are in `~/.cargo/bin`; building needs ICU4X's crates, so ask the user first).
 - [ ] A5. ICU4C's tests that turn valid fields into a date (calcasts, dadrcal, the other direction of incaltst) on "a date from fields"; the audit's 188 calendar tests to "not applicable by design" where they test add, roll, set or limits.
