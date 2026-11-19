@@ -435,6 +435,8 @@ python3 -I -B Verification/numbertest_skeleton_lists.py $ICU_DATA/../test/intlte
 cp $ICU_DATA/../test/testdata/numberpermutationtest.txt Tests/Golden/numberpermutationtest.txt
 # The data file of ICU4C's data-driven test of DecimalFormat, for its port.
 cp $ICU_DATA/../test/testdata/numberformattestspecification.txt Tests/Golden/numberformattestspecification.txt
+# The data file of ICU4C's data-driven test of decimal numbers (intltest/dcfmtest.cpp), for its port.
+cp $ICU_DATA/../test/testdata/dcfmtest.txt Tests/Golden/dcfmtest.txt
 }
 
 # ---------------------------------------------------------------------------------------------------- units
