@@ -541,3 +541,100 @@ struct DecimalFormatModel {
         _ = try DecimalFormatModel("0.0000000000000001")
     }
 }
+
+extension ICU4CNumberFormatMoreTests {
+    /// In every locale the currency style with the currency of its region has as many fraction digits for 1 as for
+    /// 1.125 (the fewest and the most are the same), and 2 for the euro.
+    @Test func TestCurrencyPatterns() throws {
+        var wrong: [String] = []
+        for locale in full.data.locales.locales {
+            let model = DecimalFormatModel(style: 3, locale)
+            let one = model.format(1.0), other = model.format(1.125)
+            func digits(_ text: String) -> Int { text.unicodeScalars.filter { $0.properties.numericType == .decimal }.count }
+            if digits(one) != digits(other) { wrong.append("\(locale): \(one) \(other)") }
+            if model.currency == "EUR" && digits(one) != 3 { wrong.append("\(locale) EUR: \(one)") }
+        }
+        #expect(wrong.isEmpty, "\(wrong.prefix(5))")
+    }
+
+    @Test func TestIllegalPatterns() throws {
+        #expect(DecimalFormatProperties(pattern: "000.000|###") == nil)
+        #expect(DecimalFormatProperties(pattern: "000.000'|###'") != nil)
+    }
+
+    /// The number formats that es-CO, es-MX ... inherit from es-419, or not.
+    @Test func TestExplicitParents() throws {
+        for (locale, expected) in [("es-CO", "1.250,75"), ("es-ES", "1.250,75"), ("es-GQ", "1.250,75"), ("es-MX", "1,250.75"), ("es-US", "1,250.75"), ("es-VE", "1.250,75")] {
+            #expect(DecimalFormatModel(style: 0, locale).format(1250.75) == expected, "\(locale)")
+        }
+    }
+
+    /// A rounding increment in a pattern applied to a currency format.
+    @Test func TestRoundingPattern() throws {
+        var model = DecimalFormatModel(style: 3, "en")
+        for (pattern, value, expected) in [("##0.65", 1.234, "1.30"), ("#50", 1230.0, "1250")] {
+            try model.applyPattern(pattern)
+            #expect(model.format(value) == expected, "\(pattern)")
+        }
+    }
+
+    /// sh-ME is sr-Latn-ME, whose currency is the euro: the currency, accounting and cash styles.
+    @Test func TestCurrencyFormatForMissingLocale() throws {
+        let standard = DecimalFormatModel(style: 3, "sh-ME")
+        #expect(standard.currency == "EUR")
+        #expect(standard.format(-1234.5) == "-1.234,50\u{A0}€")
+        #expect(DecimalFormatModel(style: 4, "sh-ME").format(-1234.5) == "(1.234,50\u{A0}€)")
+        var cash = standard
+        cash.properties.currencyCash = true
+        #expect(cash.format(-1234.5) == "-1.234,50\u{A0}€")
+    }
+
+    /// The increment is applied after the magnitude is taken out (fr: the decimal comma).
+    @Test func Test11020_RoundingInScientificNotation() throws {
+        #expect(try DecimalFormatModel("0.05E0", "fr").format(12301.2) == "1,25E4")
+    }
+}
+
+extension ICU4CNumberFormatMoreTests {
+    /// The symbol, narrow, formal and variant symbols and the name of a currency (ucurr_getName), through
+    /// `texts(ofCurrency:)`, which `Scripts/verify-icu4c.sh numbers` compares with ICU4C for every locale. A code
+    /// with no data (USX) is its own symbol and name. Not here: the warnings of the C API.
+    func currency(_ code: String, _ locale: String) -> (symbol: String, narrow: String, formal: String, variant: String, name: String) {
+        let texts = full.currencyFormat.texts(ofCurrency: code, inLocaleIdentifier: locale)
+        return (texts[0], texts[1], texts[2], texts[3], texts[4])
+    }
+
+    @Test func TestCurrencyNames() throws {
+        #expect(currency("USD", "en").symbol == "$" && currency("USD", "en").narrow == "$" && currency("USD", "en").name == "US Dollar")
+        #expect(currency("CAD", "en").symbol == "CA$" && currency("CAD", "en").narrow == "$")
+        #expect(currency("CAD", "en-CA").symbol == "$" && currency("USD", "en-CA").symbol == "US$" && currency("USD", "en-CA").narrow == "$")
+        #expect(currency("USD", "en-NZ").symbol == "US$" && currency("CAD", "en-NZ").symbol == "CA$")
+        let unknown = currency("USX", "en-US")
+        #expect(unknown.symbol == "USX" && unknown.narrow == "USX" && unknown.name == "USX")
+    }
+
+    @Test func TestCurrencyVariants() throws {
+        let cases: [(String, String, String, String, String, String)] = [
+            ("en-US", "CAD", "CA$", "$", "CA$", "CA$"), ("en-US", "CDF", "CDF", "CDF", "CDF", "CDF"), ("sw-CD", "CDF", "FC", "FC", "FC", "FC"),
+            ("en-US", "GEL", "GEL", "₾", "GEL", "GEL"), ("ka-GE", "GEL", "₾", "₾", "₾", "₾"), ("ka", "GEL", "₾", "₾", "₾", "₾"),
+            ("zh-TW", "TWD", "$", "$", "NT$", "$"), ("ccp", "TRY", "TRY", "₺", "TRY", "TL"),
+        ]
+        for (locale, code, symbol, narrow, formal, variant) in cases {
+            let found = currency(code, locale)
+            #expect(found.symbol == symbol && found.narrow == narrow && found.formal == formal && found.variant == variant, "\(locale) \(code): \(found)")
+        }
+    }
+
+    /// The positional numbering systems of the keyword nu (and native, traditional, finance, which fall back as TR35
+    /// says). The algorithmic ones (hebr, traditional of ta and zh-TW, finance of zh-TW) are not done (known-differences.md).
+    @Test func TestNumberingSystems() throws {
+        let cases = [
+            ("en-US-u-nu-thai", 1234.567, "๑,๒๓๔.๕๖๗"), ("en-US-u-nu-arabext", 1234.567, "۱٬۲۳۴٫۵۶۷"), ("ar-EG", 1234.567, "١٬٢٣٤٫٥٦٧"),
+            ("th-TH-u-nu-traditio", 1234.567, "๑,๒๓๔.๕๖๗"), ("ar-MA", 1234.567, "1.234,567"), ("en-US-u-nu-hanidec", 1234.567, "一,二三四.五六七"),
+            ("ta-IN-u-nu-native", 1234.567, "௧,௨௩௪.௫௬௭"), ("ta-IN-u-nu-finance", 1234.567, "1,234.567"), ("zh-TW-u-nu-native", 1234.567, "一,二三四.五六七"),
+        ]
+        for (locale, value, expected) in cases {
+            #expect(DecimalFormatModel(style: 0, locale).format(value) == expected, "\(locale)")
+        }
+    }
+}
