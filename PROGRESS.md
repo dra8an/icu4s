@@ -169,7 +169,7 @@ ICU4C: `numrange_impl.cpp` (NumberRangeFormatter: "3–5 kg", "~5 kg"), `pluralr
 Public code stays in an app (decision 74). Since B12 an app with numbers carries the code of ranges even when it formats none.
 
 - [x] N9a. Number ranges as a product of their own (`ICU4SNumberRanges`): `formatRange`, `ICURangeCollapse`, `ICURangeIdentityFallback`. What stays in `ICU4SNumbers` is `package`. Measure the example apps before and after.
-- [ ] N9b. The operations on units (`ICUMeasureUnit`) the same way, if they cost more than 2 KB in an app that only formats units.
+- [x] N9b. The operations on units (`ICUMeasureUnit`) the same way, if they cost more than 2 KB in an app that only formats units.
 
 ## Units (plan of 2026-11-17)
 
@@ -306,4 +306,5 @@ ICU4C's tests: `intltest/convtest.cpp` with `testdata/conversion.txt` (data-driv
 - 2026-11-18. B8: the preferred calendars of a locale, in order (decision 83); `ccaltst.c` TestGetKeywordValuesForLocale passes. `region_preferences_icu_data.py` compares the whole lists: 485 of 485 the same. Full pack +2,216 bytes; example app data +98 bytes.
 - 2026-11-18. B8 done (decision 84). Left, as open in `icu4c-tests.md`: calendar arithmetic (decision 76, for the user), the public API of the pattern generator (4 tests of `dtptngts.cpp`, for the user), a numbering system per field (number formatting). Known: ICU4C's error for far Chinese dates. Code size since B12 (the unit example app, stripped): +52.8 KB, of which code +25.8 KB: number ranges about 12 KB in ICU4SNumbers, unit operations and numeric durations 6 KB, keywords and regions 5 KB in core. Next: number formatting, starting with N9 (ranges as a product of their own).
 - 2026-11-18. N9a done (decision 85): number ranges are the product `ICU4SNumberRanges`. The money example app 871,336 → 864,872 bytes, the unit app 1,160,312 → 1,142,392. `swift test`: 494 + 20 pass.
+- 2026-11-18. N9b done (decision 86): `ICUMeasureUnit` is the product `ICU4SMeasureUnits`; the unit example app 1,142,392 → 1,121,624 bytes. N9 is done.
 

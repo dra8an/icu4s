@@ -5,12 +5,12 @@
 import ICU4S
 
 /// A prefix of a unit: kilo is 10 to the power 3, kibi is 1024 to the power 1.
-struct UnitPrefix: Equatable, Sendable {
+package struct UnitPrefix: Equatable, Sendable {
     let name: String
-    let base: Int
-    let power: Int
+    package let base: Int
+    package let power: Int
 
-    static let all: [UnitPrefix] = [
+    package static let all: [UnitPrefix] = [
         ("quetta", 30), ("ronna", 27), ("yotta", 24), ("zetta", 21), ("exa", 18), ("peta", 15), ("tera", 12), ("giga", 9), ("mega", 6), ("kilo", 3),
         ("hecto", 2), ("deka", 1), ("deci", -1), ("centi", -2), ("milli", -3), ("micro", -6), ("nano", -9), ("pico", -12), ("femto", -15),
         ("atto", -18), ("zepto", -21), ("yocto", -24), ("ronto", -27), ("quecto", -30),
@@ -24,13 +24,13 @@ struct UnitPrefix: Equatable, Sendable {
 
 /// One simple unit with its prefix and its power: "square-kilometer" is meter, kilo, 2. A unit after "per" has a
 /// power below 0.
-struct SingleUnit: Sendable {
+package struct SingleUnit: Sendable {
     var name = ""
     /// The numbers of its quantity and of the unit itself: they give the order of the parts of a compound unit.
     var quantity = 0
     var index = 0
-    var prefix: UnitPrefix?
-    var dimensionality = 1
+    package var prefix: UnitPrefix?
+    package var dimensionality = 1
 
     /// SingleUnitImpl::compareTo of ICU4C.
     func compare(_ other: SingleUnit) -> Int {
@@ -63,18 +63,18 @@ struct SingleUnit: Sendable {
 }
 
 /// A unit: one simple unit, a compound unit ("meter-per-second"), or a mixed unit ("foot-and-inch").
-struct MeasureUnit: Sendable {
-    var singles: [SingleUnit] = []
+package struct MeasureUnit: Sendable {
+    package var singles: [SingleUnit] = []
     /// The number of "per-100-kilometer". 0: none.
-    var constantDenominator: UInt64 = 0
-    var isMixed = false
-    var isCompound = false
+    package var constantDenominator: UInt64 = 0
+    package var isMixed = false
+    package var isCompound = false
 
-    init() {}
+    package init() {}
 
     /// MeasureUnitImpl::appendSingleUnit of ICU4C: a unit that is already there gets a higher power.
     @discardableResult
-    mutating func append(_ single: SingleUnit) -> Bool {
+    package mutating func append(_ single: SingleUnit) -> Bool {
         if single.dimensionality == 0 { return false }
         if let same = singles.lastIndex(where: { $0.compare(single) == 0 }) {
             singles[same].dimensionality += single.dimensionality
@@ -86,7 +86,7 @@ struct MeasureUnit: Sendable {
     }
 
     /// The parts of a compound unit in their one order: by quantity, then by unit; the units after "per" at the end.
-    mutating func normalize() {
+    package mutating func normalize() {
         guard isCompound && !isMixed else { return }
         // An insertion sort: the list is short, and the order of ICU4C has no equal parts.
         for index in singles.indices.dropFirst() {
@@ -99,7 +99,7 @@ struct MeasureUnit: Sendable {
     }
 
     /// The identifier in its one form (MeasureUnitImpl::serialize of ICU4C). nil for a unit with a power above 15.
-    func serialized() -> String? {
+    package func serialized() -> String? {
         var ordered = self
         ordered.normalize()
         var result = "", beforePer = true, constantWritten = false
@@ -168,7 +168,7 @@ struct MeasureUnit: Sendable {
 
 extension MeasureUnit {
     /// Reads an identifier (the Parser of ICU4C). nil for a text that is no unit identifier.
-    init?(_ identifier: String, data: UnitData) {
+    package init?(_ identifier: String, data: UnitData) {
         var parser = Parser(source: Array(identifier.utf8), data: data)
         guard !parser.source.isEmpty else { return nil }
         while parser.index < parser.source.count {

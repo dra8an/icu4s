@@ -7,13 +7,13 @@ import ICU4S
 import ICU4SNumbers
 
 /// The unit data of a locale.
-struct UnitData {
+package struct UnitData {
     let table: TableReader
     let start: Int?
 
     static let name = 6, per = 7, gender = 8, identifier = 9, sameAs = 10, simple = 11, oldName = 12
 
-    init(table: TableReader, locale: String) {
+    package init(table: TableReader, locale: String) {
         self.table = table
         start = LocaleStart(table: table, kind: "units", identifier: locale).start
     }

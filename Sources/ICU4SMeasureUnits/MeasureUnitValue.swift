@@ -1,9 +1,11 @@
 // A unit of measure as a value, with ICU4C's operations on it (MeasureUnit of i18n/measunit.cpp and
 // measunit_extra.cpp): its prefix and power, the product and the reciprocal of units, the simple units of a compound
 // unit. Where ICU4C sets an error (an operation that a compound or a mixed unit does not have, a power above 15),
-// the result is nil.
+// the result is nil. A product of its own (decision 86): an app that formats units but does not compute with them
+// does not carry this code.
 
 import ICU4S
+import ICU4SUnits
 
 /// A unit of measure: one unit ("kilometer", "per-cubic-centimeter"), a compound unit ("meter-per-second"), a mixed unit
 /// ("foot-and-inch"), or no unit at all (dimensionless, the identifier ""). Two units are equal when their identifiers

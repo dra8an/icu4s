@@ -5,6 +5,7 @@ import Foundation
 import Testing
 @testable import ICU4S
 @testable import ICU4SUnits
+@testable import ICU4SMeasureUnits
 import ICU4STestSupport
 
 @Suite struct ICU4CMeasureUnitTests {
