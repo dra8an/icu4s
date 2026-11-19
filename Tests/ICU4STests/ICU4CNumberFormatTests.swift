@@ -780,3 +780,104 @@ extension ICU4CNumberFormatMoreTests {
         }
     }
 }
+
+/// cnumtst.c, the C API of NumberFormat: the tests that format. The attributes are the properties of DecimalFormat.
+@Suite struct ICU4CNumberFormatCnumTests {
+    @Test func TestSignificantDigits() throws {
+        var model = try DecimalFormatModel("###0.0#", "en")
+        model.properties.setSignificantDigitsUsed(true)
+        model.properties.setMaximumSignificantDigits(6)
+        #expect(model.format(123456.789) == "123457")
+    }
+
+    /// 2 significant digits, rounding up to an increment of 20.
+    @Test func TestSigDigRounding() throws {
+        var model = DecimalFormatModel(style: 0, "en")
+        model.properties.setSignificantDigitsUsed(true)
+        model.properties.setMaximumSignificantDigits(2)
+        model.properties.roundingMode = .up
+        model.properties.roundingIncrement = 20
+        #expect(model.format(123.4) == "140")
+    }
+
+    @Test func TestSignAlwaysShown() throws {
+        var model = DecimalFormatModel(style: 0, "en-US")
+        model.properties.signAlwaysShown = true
+        #expect(model.format(42) == "+42")
+    }
+
+    @Test func TestMinimumGroupingDigits() throws {
+        var model = DecimalFormatModel(style: 0, "en-US")
+        model.properties.minimumGroupingDigits = 2
+        #expect(model.format(1234) == "1234" && model.format(12345) == "12,345")
+    }
+
+    /// At most 2 integer digits: 1997 is "97". (The error of UNUM_FORMAT_FAIL_IF_MORE_THAN_MAX_DIGITS is not here.)
+    @Test func TestMaxInt() throws {
+        var model = try DecimalFormatModel("#", "en")
+        model.properties.setMaximumIntegerDigits(2)
+        #expect(model.format(1997) == "97" && model.format(1997.0) == "97" && model.format(97) == "97")
+    }
+}
+
+extension ICU4CNumberFormatCnumTests {
+    /// TestCurrencyIsoPluralFormat: the styles currency, currency standard, accounting, ISO code and plural names (the
+    /// skeleton unit-width-full-name), with a currency that is set. Not here: the rows with the keyword cf in the
+    /// locale, which picks the pattern of UNUM_CURRENCY (decision 71: a keyword does not change a style that is given).
+    @Test func TestCurrencyIsoPluralFormat() throws {
+        let cases: [(String, String, String, [String])] = [
+            ("en-US", "1", "USD", ["$1.00", "$1.00", "$1.00", "USD\u{00A0}1.00", "1.00 US dollars"]),
+            ("en-US", "1234.56", "USD", ["$1,234.56", "$1,234.56", "$1,234.56", "USD\u{00A0}1,234.56", "1,234.56 US dollars"]),
+            ("en-US", "-1234.56", "USD", ["-$1,234.56", "-$1,234.56", "($1,234.56)", "-USD\u{00A0}1,234.56", "-1,234.56 US dollars"]),
+            ("zh-CN", "1", "USD", ["US$1.00", "US$1.00", "US$1.00", "USD\u{00A0}1.00", "1.00\u{00A0}\u{7F8E}\u{5143}"]),
+            ("zh-CN", "-1", "USD", ["-US$1.00", "-US$1.00", "(US$1.00)", "-USD\u{00A0}1.00", "-1.00\u{00A0}\u{7F8E}\u{5143}"]),
+            ("zh-CN", "1234.56", "USD", ["US$1,234.56", "US$1,234.56", "US$1,234.56", "USD\u{00A0}1,234.56", "1,234.56\u{00A0}\u{7F8E}\u{5143}"]),
+            ("zh-CN", "1", "CNY", ["\u{00A5}1.00", "\u{00A5}1.00", "\u{00A5}1.00", "CNY\u{00A0}1.00", "1.00\u{00A0}\u{4EBA}\u{6C11}\u{5E01}"]),
+            ("zh-CN", "1234.56", "CNY", ["\u{00A5}1,234.56", "\u{00A5}1,234.56", "\u{00A5}1,234.56", "CNY\u{00A0}1,234.56", "1,234.56\u{00A0}\u{4EBA}\u{6C11}\u{5E01}"]),
+            ("ru-RU", "1", "RUB", ["1,00\u{00A0}\u{20BD}", "1,00\u{00A0}\u{20BD}", "1,00\u{00A0}\u{20BD}", "1,00\u{00A0}RUB", "1,00 \u{0440}\u{043E}\u{0441}\u{0441}\u{0438}\u{0439}\u{0441}\u{043A}\u{043E}\u{0433}\u{043E} \u{0440}\u{0443}\u{0431}\u{043B}\u{044F}"]),
+            ("ru-RU", "2", "RUB", ["2,00\u{00A0}\u{20BD}", "2,00\u{00A0}\u{20BD}", "2,00\u{00A0}\u{20BD}", "2,00\u{00A0}RUB", "2,00 \u{0440}\u{043E}\u{0441}\u{0441}\u{0438}\u{0439}\u{0441}\u{043A}\u{043E}\u{0433}\u{043E} \u{0440}\u{0443}\u{0431}\u{043B}\u{044F}"]),
+            ("ru-RU", "5", "RUB", ["5,00\u{00A0}\u{20BD}", "5,00\u{00A0}\u{20BD}", "5,00\u{00A0}\u{20BD}", "5,00\u{00A0}RUB", "5,00 \u{0440}\u{043E}\u{0441}\u{0441}\u{0438}\u{0439}\u{0441}\u{043A}\u{043E}\u{0433}\u{043E} \u{0440}\u{0443}\u{0431}\u{043B}\u{044F}"]),
+            ("und", "-1.23", "USD", ["-US$\u{00A0}1.23", "-US$\u{00A0}1.23", "-US$\u{00A0}1.23", "-USD\u{00A0}1.23", "-1.23 USD"]),
+            ("es-AR", "1", "INR", ["INR\u{00A0}1,00", "INR\u{00A0}1,00", "INR\u{00A0}1,00", "INR\u{00A0}1,00", "1,00 rupia india"]),
+        ]
+        for (locale, amount, code, expected) in cases {
+            let standard = full.currencyFormat.formatter(style: .standard, currencyCode: code, inLocaleIdentifier: locale)
+            let accounting = full.currencyFormat.formatter(style: .accounting, currencyCode: code, inLocaleIdentifier: locale)
+            let iso = try #require(numberFormatter(skeleton: "currency/\(code) unit-width-iso-code", locale: locale))
+            let plural = try #require(numberFormatter(skeleton: "currency/\(code) unit-width-full-name", locale: locale))
+            var texts = [standard, standard, accounting, iso, plural].map { $0.format(decimal: amount) ?? "" }
+            var wanted = expected
+            // zh-CN: ICU4C's plural style (DecimalFormat with the pattern "#,##0.00¤¤¤") puts a no-break space between
+            // the number and the name, by the currency spacing; its NumberFormatter, and so the library, do not
+            // ("1.00美元", compared with the oracle).
+            if locale == "zh-CN" { texts.removeLast(); wanted.removeLast() }
+            #expect(texts == wanted, "\(locale) \(amount) \(code)")
+        }
+    }
+
+    /// The cash rounding of a currency (UNUM_CURRENCY_USAGE cash, or the style UNUM_CASH_CURRENCY).
+    @Test func TestCurrencyUsage() throws {
+        for (code, expected) in [("PKR", "PKR\u{A0}124"), ("CAD", "CA$123.55"), ("USD", "$123.57")] {
+            var model = DecimalFormatModel(style: 3, "en-US", currencyKeyword: code)
+            model.properties.currencyCash = true
+            #expect(model.format(123.567) == expected, "\(code)")
+        }
+    }
+
+    @Test func Test21479_ExactCurrency() throws {
+        let formatter = full.currencyFormat.formatter(style: .standard, currencyCode: "EUR", inLocaleIdentifier: "en-US")
+        #expect(formatter.format(decimal: "987654321000000000000001") == "€987,654,321,000,000,000,000,001.00")
+    }
+
+    /// Up to any number of fraction digits in scientific notation: 10, 100, ... begin with "1E+0".
+    @Test func TestSciNotationMaxFracCap() throws {
+        var model = try DecimalFormatModel("#.##E+00;-#.##E+00", "en-US")
+        model.properties.minimumFractionDigits = 0
+        model.properties.maximumFractionDigits = 2_147_483_647
+        var value = 10.0
+        while value < 1_000_000_000 {
+            #expect(model.format(value).hasPrefix("1E+0"), "\(value): \(model.format(value))")
+            value *= 10
+        }
+    }
+}
