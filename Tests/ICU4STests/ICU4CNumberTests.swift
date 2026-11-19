@@ -519,3 +519,25 @@ import ICU4STestSupport
         }
     }
 }
+
+/// unumberrangeformattertst.c and currtest.c, the formats.
+@Suite struct ICU4CNumberRangeAndCurrencyCTests {
+    /// TestExampleCode and TestFormattedValue (the text; not the field positions).
+    @Test func TestExampleCode() throws {
+        let money = try #require(numberFormatter(skeleton: "currency/USD precision-integer", locale: "en-US"))
+        #expect(money.formatRange(3, 5, collapse: .auto, identityFallback: .approximately) == "$3 – $5")
+        let compact = try #require(numberFormatter(skeleton: "K", locale: "en-US"))
+        #expect(compact.formatRange(decimal: "5.5e4", decimal: "1.5e5", collapse: .auto, identityFallback: .approximately) == "55K – 150K")
+    }
+
+    /// currtest.c TestFractionDigitOverride: the forint has no fraction digits; UNUM_FRACTION_DIGITS sets the fewest and the most.
+    @Test func TestFractionDigitOverride() throws {
+        var model = DecimalFormatModel(style: 3, "hu-HU")
+        #expect(model.format(123.456) == "123\u{A0}Ft")
+        for (digits, expected) in [(2, "123,46\u{A0}Ft"), (3, "123,456\u{A0}Ft")] {
+            model.properties.minimumFractionDigits = digits
+            model.properties.maximumFractionDigits = digits
+            #expect(model.format(123.456) == expected, "\(digits)")
+        }
+    }
+}
