@@ -43,6 +43,24 @@ public struct Tool {
     static let runTimeZone = "zone(identifier:"
     static let runTimeCurrency = "currencyCode:"
     static let runTimeUnit = "unitIdentifier:"
+    // The modules of the library. A function of the library is "Module.Type.function(...)" in a demangled name.
+    static let libraryModules = ["ICU4S", "Calendars", "Numbers", "NumberRanges", "RuleNumbers", "Units", "MeasureUnits",
+                                 "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters"]
+
+    /// Whether a demangled name names something of a module of the library: the module name and a dot, with no
+    /// letter, digit or underscore before it (so "MyNumbers." is not "Numbers.").
+    static func namesLibraryFunction(_ line: Substring) -> Bool {
+        libraryModules.contains { module in
+            var rest = line[...]
+            while let found = rest.range(of: module + ".") {
+                if found.lowerBound == line.startIndex { return true }
+                let before = line[line.index(before: found.lowerBound)]
+                if !(before.isLetter || before.isNumber || before == "_") { return true }
+                rest = line[found.upperBound...]
+            }
+            return false
+        }
+    }
 
     public var command: String
     public var package: String
@@ -191,7 +209,7 @@ public struct Tool {
         // The names of Swift functions, in the form that a person reads. A raw name can shorten a
         // word that it has already used, so a search in the raw names can miss a function.
         let readable = try Tool.run(["swift", "demangle"], input: listing).output
-        let used = readable.split(separator: "\n").filter { $0.contains("ICU4S") }
+        let used = readable.split(separator: "\n").filter(Tool.namesLibraryFunction)
         let runTimeLocale = used.contains { $0.contains(Tool.runTimeLocale) }
         let runTimeCalendar = used.contains { $0.contains(Tool.runTimeCalendar) }
         let runTimeZone = used.contains { $0.contains(Tool.runTimeZone) }

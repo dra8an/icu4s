@@ -21,7 +21,7 @@ icu-data.manifest.json: written
   zones/rules        zone: Europe/Berlin   (asked by: code)
 note: the app takes locales at run time: it gets the locales of its localizations and of the configuration
 data: the locales        1,516 bytes (the full list: 10,028 bytes). 149 locales, 141 of them helper records
-data: dates/names        9,845 bytes (the full table: 527,687 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: gregorian.
+data: dates/names        9,845 bytes (the full table: 527,831 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: gregorian.
 data: dates/patterns     7,919 bytes (the full table: 214,297 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: gregorian.
 data: names/regions     28,095 bytes (the full table: 1,181,068 bytes). Locales with data: de en es es-419 es-MX ja sv.
 data: numbers              977 bytes (the full table: 55,224 bytes). Locales with data: de en es es-419 ja sv und.
@@ -47,7 +47,7 @@ es-AR regions: Alemania, Japón, Estados Unidos   [the data is not complete for 
 es-AR date: viernes, 5 de enero de 2024, 10:07:03 a.m. hora estándar de Europa central   [the data is not complete for this locale]
 fr regions: (DE), (JP), (US)   [the data is not complete for this locale, used: und]
 fr date: 2024 M01 5, Fri 10:07:03 GMT+01:00   [the data is not complete for this locale]
-the app: 569000 bytes
+the app: 567784 bytes
 icu-data.manifest.json is what the app needs now.
 exit code: 0
 
@@ -76,7 +76,7 @@ icu-data.manifest.json: written
   zones/names        locales: de en es-MX ja sv; zone: Europe/Berlin   (asked by: code)
   zones/rules        zone: Europe/Berlin   (asked by: code)
 data: the locales        1,516 bytes (the full list: 10,028 bytes). 149 locales, 141 of them helper records
-data: dates/names       10,170 bytes (the full table: 527,687 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: gregorian japanese.
+data: dates/names       10,170 bytes (the full table: 527,831 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: gregorian japanese.
 data: dates/patterns    11,968 bytes (the full table: 214,297 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: gregorian japanese.
 data: names/regions     28,095 bytes (the full table: 1,181,068 bytes). Locales with data: de en es es-419 es-MX ja sv.
 data: numbers              977 bytes (the full table: 55,224 bytes). Locales with data: de en es es-419 ja sv und.
@@ -95,7 +95,7 @@ exit code: 1
 -- with a list in the configuration: gregorian and japanese
   + calendar japanese (kind dates/names)
   + calendar japanese (kind dates/patterns)
-data: dates/names       10,170 bytes (the full table: 527,687 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: gregorian japanese.
+data: dates/names       10,170 bytes (the full table: 527,831 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: gregorian japanese.
 data: dates/patterns    11,968 bytes (the full table: 214,297 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: gregorian japanese.
 Build complete!
 ja japanese: 1月, 2月, 3月 | 日 月 火 水 木 金 土 | 平成, 令和
@@ -103,7 +103,7 @@ hebrew: the data does not have this calendar
 -- with all calendars asked for in the configuration
   ~ calendar of dates/names: now all (before: gregorian japanese)
   ~ calendar of dates/patterns: now all (before: gregorian japanese)
-data: dates/names       27,716 bytes (the full table: 527,687 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: all 19.
+data: dates/names       27,716 bytes (the full table: 527,831 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: all 19.
 data: dates/patterns    16,737 bytes (the full table: 214,297 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: all 19.
 Build complete!
 ja japanese: 1月, 2月, 3月 | 日 月 火 水 木 金 土 | 平成, 令和
@@ -133,7 +133,7 @@ error: Build failed
 -- with the product in the dependencies of the app
 Build complete!
 de date: Freitag, 24. Tevet 5784 AM
-the app: 997464 bytes
+the app: 996024 bytes
 
 == 8. An app that takes a time zone at run time ==
 -- with no list of zones
@@ -158,7 +158,7 @@ data: in total         321,909 bytes
 Build complete!
 Asia/Tokyo: 18:07 日本標準時
 America/New_York: 04:07 米国東部標準時
-the app: 849960 bytes
+the app: 848760 bytes
 
 == 9. An app that writes amounts of money ==
 -- the code names the currency .eur
@@ -171,7 +171,7 @@ data: in total          53,212 bytes
 Build complete!
 de money: 1.234,50 €
 de number: 1.234,5
-the app: 871000 bytes
+the app: 863768 bytes
 -- the code takes a currency at run time, with no list of currencies
 icu-data: the app takes a currency at run time, and nothing says which currencies to ship.
 Add them to icu-data.json, for example {"keys": {"currency": ["EUR", "USD"]}}, or use "*" for all currencies.
@@ -195,7 +195,7 @@ data: units              1,565 bytes (the full table: 3,120,651 bytes). Locales 
 data: in total          54,418 bytes
 Build complete!
 de unit: 120 km/h, 1,5 Meter
-the app: 1146072 bytes
+the app: 1136056 bytes
 -- the code takes a unit at run time, with no list of units
 icu-data: the app takes a unit of measure at run time, and nothing says which units to ship.
 Add them to icu-data.json, for example {"keys": {"unit": ["meter", "kilometer-per-hour"]}}, or use "*" for all units.
@@ -217,7 +217,7 @@ data: names/regions     28,095 bytes (the full table: 1,181,068 bytes). Locales 
 data: in total         122,005 bytes
 Build complete!
 de languages: Englisch, Französisch, Japanisch
-the app: 703192 bytes
+the app: 700040 bytes
 -- the code shows the name of a whole locale: 4 kinds of names
   + kind names/locales
   + kind names/scripts
@@ -228,4 +228,4 @@ data: names/scripts     18,748 bytes (the full table: 426,512 bytes). Locales wi
 data: in total         199,490 bytes
 Build complete!
 de locale: Chinesisch (Traditionell, Taiwan)
-the app: 952280 bytes
+the app: 947624 bytes
