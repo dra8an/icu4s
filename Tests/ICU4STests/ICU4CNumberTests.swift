@@ -541,3 +541,58 @@ import ICU4STestSupport
         }
     }
 }
+
+/// tufmtts.cpp, TimeUnitFormat: a time as a unit of measure, the full and the abbreviated style (unit-width-full-name
+/// and unit-width-short).
+@Suite struct ICU4CTimeUnitFormatTests {
+    /// el-GR and el: 1 and 7 seconds, minutes, hours, days, months, years, in both styles (the short day is the full one).
+    @Test func testGreekWithFallback() throws {
+        let cases: [(Double, String, String)] = [
+            (1, "measure-unit/duration-second unit-width-full-name", "1 δευτερόλεπτο"),
+            (1, "measure-unit/duration-minute unit-width-full-name", "1 λεπτό"),
+            (1, "measure-unit/duration-hour unit-width-full-name", "1 ώρα"),
+            (1, "measure-unit/duration-day unit-width-full-name", "1 ημέρα"),
+            (1, "measure-unit/duration-month unit-width-full-name", "1 μήνας"),
+            (1, "measure-unit/duration-year unit-width-full-name", "1 έτος"),
+            (1, "measure-unit/duration-second unit-width-short", "1 δευτ."),
+            (1, "measure-unit/duration-minute unit-width-short", "1 λ."),
+            (1, "measure-unit/duration-hour unit-width-short", "1 ώ."),
+            (1, "measure-unit/duration-day unit-width-short", "1 ημέρα"),
+            (1, "measure-unit/duration-month unit-width-short", "1 μήν."),
+            (1, "measure-unit/duration-year unit-width-short", "1 έτ."),
+            (7, "measure-unit/duration-second unit-width-full-name", "7 δευτερόλεπτα"),
+            (7, "measure-unit/duration-minute unit-width-full-name", "7 λεπτά"),
+            (7, "measure-unit/duration-hour unit-width-full-name", "7 ώρες"),
+            (7, "measure-unit/duration-day unit-width-full-name", "7 ημέρες"),
+            (7, "measure-unit/duration-month unit-width-full-name", "7 μήνες"),
+            (7, "measure-unit/duration-year unit-width-full-name", "7 έτη"),
+            (7, "measure-unit/duration-second unit-width-short", "7 δευτ."),
+            (7, "measure-unit/duration-minute unit-width-short", "7 λ."),
+            (7, "measure-unit/duration-hour unit-width-short", "7 ώ."),
+            (7, "measure-unit/duration-day unit-width-short", "7 ημέρες"),
+            (7, "measure-unit/duration-month unit-width-short", "7 μήν."),
+            (7, "measure-unit/duration-year unit-width-short", "7 έτ."),
+        ]
+        for locale in ["el-GR", "el"] {
+            for (value, skeleton, expected) in cases {
+                #expect(try #require(numberFormatter(skeleton: skeleton, locale: locale)).format(value) == expected, "\(locale) \(skeleton) \(value)")
+            }
+        }
+    }
+
+    /// The plural form of the number as it is written: 0, 1 and 2 fraction digits, rounded down.
+    @Test func test10219Plurals() throws {
+        let precisions = ["precision-integer", ".0", ".00"]
+        for (value, expected) in [(1.588, ["1 minute", "1.5 minutes", "1.58 minutes"]), (1.011, ["1 minute", "1.0 minutes", "1.01 minutes"])] {
+            for (precision, text) in zip(precisions, expected) {
+                let skeleton = "measure-unit/duration-minute unit-width-full-name \(precision) rounding-mode-down"
+                #expect(try #require(numberFormatter(skeleton: skeleton, locale: "en-US")).format(value) == text, "\(value) \(precision)")
+            }
+        }
+    }
+
+    /// en-GB has no short pattern for an hour of its own: the one of en ("1 hr").
+    @Test func TestBritishShortHourFallback() throws {
+        #expect(try #require(numberFormatter(skeleton: "measure-unit/duration-hour unit-width-short", locale: "en-GB")).format(1) == "1 hr")
+    }
+}
