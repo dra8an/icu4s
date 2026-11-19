@@ -264,6 +264,14 @@ awk '!/-NY$/ {print $0"-u-fw-mon"; print $0"-u-fw-sat"; print $0"-u-fw-sun"}' $W
 $VERIFY pattern gregorian "$WEEK_PATTERN EEEE" $(cat $W/week-instants.txt) < $W/fw.txt > $W/fw-swift.txt
 icu $W/icu_pattern gregorian "$WEEK_PATTERN EEEE" $(cat $W/week-instants.txt) < $W/fw.txt > $W/fw-icu.txt
 python3 -I -B Verification/compare_lines.py $W/fw-swift.txt $W/fw-icu.txt
+echo "-- the keyword sd (a subdivision: its region when the identifier has none), every identifier with 3 values; the week fields and the calendar:"
+awk '!/-NY$/ {print $0"-u-sd-usca"; print $0"-u-sd-mv00"; print $0"-u-sd-gbsct"}' $W/locales.txt > $W/sd.txt
+$VERIFY pattern gregorian "$WEEK_PATTERN EEEE" $(cat $W/week-instants.txt) < $W/sd.txt > $W/sd-swift.txt
+icu $W/icu_pattern gregorian "$WEEK_PATTERN EEEE" $(cat $W/week-instants.txt) < $W/sd.txt > $W/sd-icu.txt
+python3 -I -B Verification/compare_lines.py $W/sd-swift.txt $W/sd-icu.txt
+$VERIFY calendar-of < $W/sd.txt > $W/sd-calendar-swift.txt
+icu $W/icu_calendar_type < $W/sd.txt > $W/sd-calendar-icu.txt
+echo "calendars compared: $(wc -l < $W/sd-calendar-icu.txt | tr -d ' '). Different: $(diff $W/sd-calendar-swift.txt $W/sd-calendar-icu.txt | grep -c '^<' || true)"
 echo "-- the same with fw and rg in the ISO 8601 calendar (Monday, unless the locale has fw or rg):"
 cat $W/fw.txt $W/rg.txt > $W/fw-rg.txt
 $VERIFY pattern iso8601 "$WEEK_PATTERN EEEE" $(cat $W/week-instants.txt) < $W/fw-rg.txt > $W/fw-iso-swift.txt

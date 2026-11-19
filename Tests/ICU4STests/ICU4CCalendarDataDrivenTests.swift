@@ -330,6 +330,25 @@ import ICU4STestSupport
         for (locale, day) in cases { #expect(try week(locale).firstWeekday == day, "\(locale)") }
     }
 
+    /// caltest.cpp TestFirstDayOfWeek, the cases with keywords (fw, rg, sd, ca); the calendar is the one that the
+    /// identifier asks for. The cases without keywords are in ICU4CCalendarLimitTests.
+    @Test func TestFirstDayOfWeekKeywords() throws {
+        let cases: [(String, Int)] = [
+            ("en-MV-u-ca-iso8601-fw-sun-rg-mvzzzz-sd-usca", 0), ("en-MV-u-ca-iso8601-fw-mon-rg-mvzzzz-sd-usca", 1),
+            ("en-MV-u-ca-iso8601-fw-tue-rg-mvzzzz-sd-usca", 2), ("en-MV-u-ca-iso8601-fw-wed-rg-mvzzzz-sd-usca", 3),
+            ("en-MV-u-ca-iso8601-fw-thu-rg-mvzzzz-sd-usca", 4), ("en-AE-u-ca-iso8601-fw-fri-rg-aezzzz-sd-usca", 5),
+            ("en-MV-u-ca-iso8601-fw-sat-rg-mvzzzz-sd-usca", 6),
+            ("en-MV-u-ca-iso8601-rg-mvzzzz-sd-usca", 5), ("en-MV-u-ca-iso8601-rg-aezzzz-sd-usca", 1), ("en-MV-u-ca-iso8601-rg-uszzzz-sd-usca", 0),
+            ("en-MV-u-ca-iso8601-rg-gbzzzz-sd-usca", 1),
+            ("en-MV-u-ca-iso8601-sd-mv00", 1), ("en-AE-u-ca-iso8601-sd-aeaj", 1), ("en-US-u-ca-iso8601-sd-usca", 1),
+            ("en-u-sd-mv00", 5), ("en-u-sd-aeaj", 1), ("en-u-sd-usca", 0), ("dv-u-sd-gbsct", 1),
+        ]
+        for (locale, day) in cases {
+            let calendar = full.dateFormat.calendarIdentifier(ofLocaleIdentifier: locale)
+            #expect(try week(locale, calendar: calendar).firstWeekday == day, "\(locale)")
+        }
+    }
+
     /// ccaltst.c: fw in the ISO 8601 calendar, which else starts on Monday.
     @Test func TestFWWithISO8601() throws {
         for (day, name) in ["sun", "mon", "tue", "wed", "thu", "fri", "sat"].enumerated() {

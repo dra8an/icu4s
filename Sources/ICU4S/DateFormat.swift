@@ -547,7 +547,7 @@ extension ICUDateFormat {
         let table = TableReader(table: names, locales: locales, kind: 2, name: "dates/names")
         let place = LocaleStart(table: table, kind: "dates/names", identifier: identifier)
         let preferences = RegionPreferences(table: regions, locales: locales)
-        if let region = preferences.region(of: identifier, keywords: keywords, isExact: place.isExact), let calendar = preferences.calendar(region) {
+        if let region = preferences.region(of: identifier, keywords: keywords, isExact: place.isExact, subdivision: true), let calendar = preferences.calendar(region) {
             return calendar
         }
         return table.find(from: place.start, key: 4).map { table.string($0.reference) } ?? "gregorian"
@@ -586,8 +586,10 @@ extension ICUDateFormat {
         // region (the language stays the locale's).
         let preferences = RegionPreferences(table: regions, locales: locales)
         let exact = LocaleStart(table: namesTable, kind: "dates/names", identifier: locale).isExact
-        if let region = preferences.region(of: locale, keywords: names.keywords, isExact: exact) {
+        if let region = preferences.region(of: locale, keywords: names.keywords, isExact: exact, subdivision: true) {
             names.regionWeekRule = preferences.weekRule(region)
+        }
+        if let region = preferences.region(of: locale, keywords: names.keywords, isExact: exact, subdivision: false) {
             let language = canonicalLocale(locale).split(separator: "-").first.map(String.init) ?? "und"
             names.regionHourCycle = preferences.hourCycle(language: language, region: region)
         }

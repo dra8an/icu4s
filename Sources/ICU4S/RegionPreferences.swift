@@ -46,17 +46,21 @@ struct RegionPreferences {
         return String(decoding: bytes[0..<2], as: UTF8.self)
     }
 
-    /// The region whose preferences a locale identifier has, when they are not those of a locale of the data: the
-    /// region of the keyword rg; or the region subtag of an identifier that the list of locales does not have
-    /// ("fr-TH": Thailand, not France), as ICU4C takes the region of the identifier. nil: the locale's own data.
-    func region(of identifier: String, keywords: LocaleKeywords, isExact: Bool) -> String? {
+    /// The region whose preferences a locale identifier has, when they are not those of a locale of the data
+    /// (ulocimp_getRegionForSupplementalData of ICU4C): the region of the keyword rg; else the region subtag of an
+    /// identifier that the list of locales does not have ("fr-TH": Thailand, not France); else, with `subdivision`
+    /// (for the week and the calendar, not the hour cycle) and no region subtag, the region of the keyword sd ("usca"
+    /// is US). nil: the locale's own data.
+    func region(of identifier: String, keywords: LocaleKeywords, isExact: Bool, subdivision: Bool) -> String? {
         if let region = region(ofKeyword: keywords["rg"]) { return region }
         let parts: [String] = canonicalLocale(identifier).split(separator: "-").map(String.init)
-        guard !isExact, let subtag = parts.dropFirst().first(where: { part in
+        if let subtag = parts.dropFirst().first(where: { part in
             (part.count == 2 && part.allSatisfy(\.isLetter)) || (part.count == 3 && part.allSatisfy(\.isNumber))
-        }) else { return nil }
-        // Only a region that the table has (a cut has the regions of the app's configuration).
-        return (0...3).contains(where: { text(subtag, $0) != nil }) ? subtag : nil
+        }) {
+            // Only a region that the table has (a cut has the regions of the app's configuration).
+            return !isExact && (0...3).contains(where: { text(subtag, $0) != nil }) ? subtag : nil
+        }
+        return subdivision ? region(ofKeyword: keywords["sd"]) : nil
     }
 
     /// The week rule of a region, else of the world (Calendar::setWeekData).
