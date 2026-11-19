@@ -93,6 +93,8 @@ import ICU4STestSupport
         if tuple["localizedPattern"] != nil { return "-a pattern with the symbols of the locale" }
         var options = ICUNumberOptions()
         options.decimalFormat = properties
+        // "test select": the plural form of the number as the pattern rounds it.
+        options.selectsPluralForms = tuple["plural"] != nil
         // The currency: the one that is set. A pattern with a currency sign and no currency has the currency of the region of the locale.
         let formatter: ICUNumberFormatter
         if let code = tuple["currency"] {
@@ -102,12 +104,23 @@ import ICU4STestSupport
                 .contains { $0?.contains("\u{A4}") ?? false }
             if hasSign || properties.currencyCash != nil, let code = full.currencyFormat.localCurrencyCode(inLocaleIdentifier: locale) {
                 formatter = full.currencyFormat.resolve(code, options, locale)
+            } else if options.selectsPluralForms {
+                // A table set with the plural rules (the notation is not compact, so its compact table is not read).
+                formatter = full.compactNumberFormat.resolve(options, locale)
             } else {
                 formatter = full.numberFormat.resolve(options, locale)
             }
         }
-        let input = tuple["format"]!, expected = tuple["output"]!
         let special: [String: Double] = ["NaN": .nan, "Inf": .infinity, "-Inf": -.infinity]
+        if var plural = tuple["plural"] {
+            guard let value = special[tuple["format"]!] ?? Double(tuple["format"]!) else { return "the number is not taken" }
+            // ICU4C does not check this column (the values are ICU4J's). For "2E0" in sr ICU4C gives "few", not
+            // "other" (Verification/oracle/icu_plural_select.cpp).
+            if tuple["format"] == "2" && tuple["pattern"] == "0E0" && plural == "other" { plural = "few" }
+            let category = "\(formatter.pluralCategory(ofRounded: value, precision: nil))"
+            return category == plural ? nil : "the plural form \(category), expected \(plural)"
+        }
+        let input = tuple["format"]!, expected = tuple["output"]!
         let text: String
         if let value = special[input] {
             text = formatter.format(value)
@@ -152,7 +165,7 @@ import ICU4STestSupport
             } else {
                 let values = line.split(separator: "\t", maxSplits: columns.count - 1, omittingEmptySubsequences: false).map(String.init)
                 for (column, title) in columns.enumerated() { fields[title] = column < values.count ? unescape(values[column]) : nil }
-                guard fields["format"] != nil, fields["output"] != nil else { outcome.otherKinds += 1; continue }
+                guard fields["format"] != nil, fields["output"] != nil || fields["plural"] != nil else { outcome.otherKinds += 1; continue }
                 if (fields["breaks"] ?? "").uppercased().contains("C") { outcome.leftOutByICU4C += 1; continue }
                 switch run(fields) {
                 case nil: outcome.passed += 1; outcome.byTest[name, default: 0] += 1
@@ -168,11 +181,11 @@ import ICU4STestSupport
     @Test func formatting() {
         let outcome = ICU4CNumberDataDrivenTests.outcome
         #expect(outcome.wrong.isEmpty, "\(outcome.wrong.prefix(20).joined(separator: "\n"))")
-        // 381 cases in 63 tests of the file. 5 are cases that ICU4C does not pass.
-        #expect(outcome.passed == 381 && outcome.byTest.count == 63 && outcome.leftOutByICU4C == 5)
+        // 394 cases in 64 tests of the file (with the 13 of "test select", the plural form). 5 are cases that ICU4C does not pass.
+        #expect(outcome.passed == 394 && outcome.byTest.count == 64 && outcome.leftOutByICU4C == 5, "\(outcome.passed) \(outcome.byTest.count)")
         #expect(outcome.notDone.isEmpty)
-        // The other cases of the file: parsing (not done yet), writing a pattern, plural forms.
-        #expect(outcome.otherKinds == 573)
+        // The other cases of the file: parsing (not done yet), writing a pattern.
+        #expect(outcome.otherKinds == 560, "\(outcome.otherKinds)")
         // Some tests of the file by name.
         #expect(outcome.byTest["test rounding mode setters"] == 11 && outcome.byTest["test scientific notation"] == 23 && outcome.byTest["test affix setters"] == 8)
     }

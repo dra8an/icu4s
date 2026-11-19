@@ -317,4 +317,5 @@ ICU4C's tests: `intltest/convtest.cpp` with `testdata/conversion.txt` (data-driv
 - 2026-11-18. N10b: 9 more tests of `numfmtst.cpp` pass (16 in `ICU4CNumberFormatMoreTests`), with no change to the library.
 - 2026-11-18. N10b done: 6 more tests of `numfmtst.cpp` (22 in `ICU4CNumberFormatMoreTests`). Every other test of the file was read: it parses, sets symbols, tests the C++ API, or needs an algorithmic numbering system (Test22088_Ethiopic, open). `numbertest_skeletons.cpp` and `numberformattestspecification.txt` have nothing left that formats (their open cases write skeletons or patterns, or parse). N10 is done.
 - 2026-11-18. The keywords ms and mu with a usage (decision 89); `numbertest_skeletons.cpp` measurementSystemOverride passes. New comparison in the numbers component: 172,590 texts, the same as ICU4C but 3 of `sr-Cyrl-ME` (known).
+- 2026-11-18. `numberformattestspecification.txt`: the 13 cases of plural forms pass (394 cases in all). For "2E0" in sr the file has ICU4J's value; ICU4C gives what the library gives (new small oracle `icu_plural_select.cpp`).
 
