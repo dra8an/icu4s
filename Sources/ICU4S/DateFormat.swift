@@ -171,6 +171,23 @@ public struct ICUDateFormatter: Sendable {
         }
     }
 
+    /// The week rule for the fields of a date: of the locale, or of the calendar when it has one of its own (ISO 8601:
+    /// Monday and 4 days). As ICU4C's ISO8601Calendar, the keyword fw or rg of the locale keeps its first day.
+    func effectiveWeekRule(_ fields: ICUDateFields) -> (firstWeekday: Int, minimalDays: Int) {
+        guard let own = fields.weekRule else { return weekRule }
+        let keyword = names.keywords["fw"] != nil || names.keywords["rg"] != nil
+        return (keyword ? weekRule.firstWeekday : own.firstWeekday, own.minimalDays)
+    }
+
+    /// The week of the formatter's calendar and locale (the attributes UCAL_FIRST_DAY_OF_WEEK and
+    /// UCAL_MINIMAL_DAYS_IN_FIRST_WEEK of ICU4C's calendar): the first day of the week, 0 Sunday to 6 Saturday, and the
+    /// days of a year that its first week must have. The keywords fw and rg of the locale count.
+    public var week: (firstWeekday: Int, minimalDays: Int) {
+        var fields = icu4s_date_fields()
+        calendarFunction(0, 0, &fields)
+        return effectiveWeekRule(ICUDateFields(fields))
+    }
+
     static let dateLetters = Set("GyYuUrQqMLlwWdDFgEec".utf8)
 
     init(pattern: String, names: CalendarNames, digits: Digits, fieldDigits: [UInt8: Digits] = [:], calendarFunction: @escaping icu4s_calendar_function, isComplete: Bool) {
@@ -393,17 +410,17 @@ public struct ICUDateFormatter: Sendable {
             // 1 or 2 letters: the number of the day in the week of the locale, from 1. ICU4C pads "ee" to 2 digits
             // but not "cc".
             if count <= 2 {
-                return digits.text(Weeks(fields, fields.weekRule ?? weekRule).localWeekday, minimum: letter == UInt8(ascii: "c") ? 1 : count)
+                return digits.text(Weeks(fields, effectiveWeekRule(fields)).localWeekday, minimum: letter == UInt8(ascii: "c") ? 1 : count)
             }
             return names.name(type: 1, letter == UInt8(ascii: "e") ? .format : .standalone, width(count), item: fields.weekday) ?? ""
         case "Y":
             // The year of the week: the last days of a year can be in the first week of the next year.
-            let year = Weeks(fields, fields.weekRule ?? weekRule).yearOfWeek
+            let year = Weeks(fields, effectiveWeekRule(fields)).yearOfWeek
             return count == 2 && digits.isPositional ? digits.text(abs(year) % 100, minimum: 2) : digits.signed(year, minimum: count)
         case "w":
-            return digits.text(Weeks(fields, fields.weekRule ?? weekRule).weekOfYear, minimum: count)
+            return digits.text(Weeks(fields, effectiveWeekRule(fields)).weekOfYear, minimum: count)
         case "W":
-            return digits.text(Weeks(fields, fields.weekRule ?? weekRule).weekOfMonth, minimum: count)
+            return digits.text(Weeks(fields, effectiveWeekRule(fields)).weekOfMonth, minimum: count)
         case "F":
             return digits.text((fields.day - 1) / 7 + 1, minimum: count)
         case "Q", "q":
@@ -526,12 +543,14 @@ extension ICUDateFormat {
     public func calendarIdentifier(ofLocaleIdentifier identifier: String) -> String {
         let keywords = LocaleKeywords(identifier)
         if let keyword = keywords["ca"], keyword != "generic", calendarCodes[keyword] != nil { return keyword }
-        // The keyword rg: the calendar of its region.
-        let preferences = RegionPreferences(table: regions, locales: locales)
-        if let region = preferences.region(ofKeyword: keywords["rg"]), let calendar = preferences.calendar(region) { return calendar }
+        // The keyword rg, or the region of an identifier that the data does not have: the calendar of the region.
         let table = TableReader(table: names, locales: locales, kind: 2, name: "dates/names")
-        let start = LocaleStart(table: table, kind: "dates/names", identifier: identifier).start
-        return table.find(from: start, key: 4).map { table.string($0.reference) } ?? "gregorian"
+        let place = LocaleStart(table: table, kind: "dates/names", identifier: identifier)
+        let preferences = RegionPreferences(table: regions, locales: locales)
+        if let region = preferences.region(of: identifier, keywords: keywords, isExact: place.isExact), let calendar = preferences.calendar(region) {
+            return calendar
+        }
+        return table.find(from: place.start, key: 4).map { table.string($0.reference) } ?? "gregorian"
     }
 
     package func chosen(_ identifier: String, _ calendars: [ICUCalendarIdentifier]) -> ICUCalendarIdentifier? {
@@ -563,9 +582,11 @@ extension ICUDateFormat {
         let patternsTable = TableReader(table: self.patterns, locales: self.locales, kind: 4, name: "dates/patterns")
         let numbersTable = TableReader(table: self.numbers, locales: self.locales, kind: 3, name: "numbers")
         guard var names = CalendarNames(table: namesTable, calendar: String(cString: calendar.identifier), locale: locale) else { return nil }
-        // The keyword rg: the week and the hour cycle of its region (the language stays the locale's).
+        // The keyword rg, or the region of an identifier that the data does not have: the week and the hour cycle of the
+        // region (the language stays the locale's).
         let preferences = RegionPreferences(table: regions, locales: locales)
-        if let region = preferences.region(ofKeyword: names.keywords["rg"]) {
+        let exact = LocaleStart(table: namesTable, kind: "dates/names", identifier: locale).isExact
+        if let region = preferences.region(of: locale, keywords: names.keywords, isExact: exact) {
             names.regionWeekRule = preferences.weekRule(region)
             let language = canonicalLocale(locale).split(separator: "-").first.map(String.init) ?? "und"
             names.regionHourCycle = preferences.hourCycle(language: language, region: region)

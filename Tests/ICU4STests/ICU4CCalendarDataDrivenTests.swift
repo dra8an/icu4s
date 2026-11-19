@@ -316,3 +316,46 @@ import ICU4STestSupport
     }
 }
 
+
+/// The keywords fw and rg of a locale in the week of a calendar, and the calendar of a locale (calregts.cpp,
+/// ccaltst.c). ICU4C's days are 1 Sunday to 7 Saturday; here 0 to 6.
+@Suite struct ICU4CCalendarKeywordTests {
+    func week(_ locale: String, calendar: String = "gregorian") throws -> (firstWeekday: Int, minimalDays: Int) {
+        try #require(full.dateFormat.formatter(pattern: "y", calendarIdentifier: calendar, among: allCalendars, inLocaleIdentifier: locale)).week
+    }
+
+    /// calregts.cpp: an invalid fw changes nothing.
+    @Test func TestRespectUExtensionFw() throws {
+        let cases = [("en-US", 0), ("en-US-u-fw-xyz", 0), ("en-US-u-fw-sun", 0), ("en-US-u-fw-mon", 1), ("en-US-u-fw-thu", 4), ("en-US-u-fw-sat", 6)]
+        for (locale, day) in cases { #expect(try week(locale).firstWeekday == day, "\(locale)") }
+    }
+
+    /// ccaltst.c: fw in the ISO 8601 calendar, which else starts on Monday.
+    @Test func TestFWWithISO8601() throws {
+        for (day, name) in ["sun", "mon", "tue", "wed", "thu", "fri", "sat"].enumerated() {
+            #expect(try week("en-u-ca-iso8601-fw-\(name)", calendar: "iso8601").firstWeekday == day, "\(name)")
+        }
+    }
+
+    /// ccaltst.c: the region of the identifier, or of rg when it is a valid region of 2 letters.
+    @Test func TestFWwithRGSD() throws {
+        let cases: [(String, Int, Int)] = [("en", 0, 1), ("en-US", 0, 1), ("en-DE", 1, 4), ("en-DE-u-rg-uszzzz", 0, 1), ("en-DE-u-rg-aazzzz", 1, 4),
+                                           ("en-DE-u-rg-001zzz", 1, 4), ("en-u-rg-aazzzz", 0, 1), ("en-u-rg-001zzz", 0, 1)]
+        for (locale, day, minimal) in cases {
+            let rule = try week(locale)
+            #expect(rule.firstWeekday == day && rule.minimalDays == minimal, "\(locale)")
+        }
+    }
+
+    /// ccaltst.c TestCalendar, the table ucalGetTypeTests: the calendar of a locale (UCAL_DEFAULT); the rows with
+    /// UCAL_GREGORIAN name the calendar, as the argument of a formatter does here.
+    @Test func TestCalendarTypes() {
+        let cases = [("ja_JP@calendar=japanese", "japanese"), ("th_TH", "buddhist"), ("th-TH-u-ca-gregory", "gregorian"), ("fr_CH", "gregorian"),
+                     ("fr_SA", "gregorian"), ("fr_CH@rg=sazzzz", "gregorian"), ("fr_CH@rg=sa14", "gregorian"),
+                     ("fr_CH@calendar=japanese;rg=sazzzz", "japanese"), ("fr_CH@rg=twcyi", "gregorian"), ("fr_CH@rg=ugw", "gregorian"),
+                     ("fr_TH@rg=SA", "buddhist"), ("th@rg=SA", "buddhist")]
+        for (locale, calendar) in cases {
+            #expect(full.dateFormat.calendarIdentifier(ofLocaleIdentifier: locale) == calendar, "\(locale)")
+        }
+    }
+}

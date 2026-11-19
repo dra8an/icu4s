@@ -244,6 +244,19 @@ echo "== the keyword rg: the pattern \"$WEEK_PATTERN EEEE\", every identifier wi
 $VERIFY pattern gregorian "$WEEK_PATTERN EEEE" $(cat $W/week-instants.txt) < $W/rg.txt > $W/rg-weeks-swift.txt
 icu $W/icu_pattern gregorian "$WEEK_PATTERN EEEE" $(cat $W/week-instants.txt) < $W/rg.txt > $W/rg-weeks-icu.txt
 python3 -I -B Verification/compare_lines.py $W/rg-weeks-swift.txt $W/rg-weeks-icu.txt
+# Identifiers that the data does not have, with a region ("fr-TH"): ICU4C takes the preferences of that region.
+echo
+echo "== identifiers outside the data: each language with 9 regions; the calendar, the week fields, the best patterns =="
+awk 'NR==FNR {have[$0]=1; next} !/-/ && $0!="und" {split("TH IR DE US GB JP IN AF SA", r, " "); for (i=1;i<=9;i++) {id=$0"-"r[i]; if (!(id in have)) print id}}' $W/locales.txt $W/locales.txt > $W/outside.txt
+$VERIFY calendar-of < $W/outside.txt > $W/outside-calendar-swift.txt
+icu $W/icu_calendar_type < $W/outside.txt > $W/outside-calendar-icu.txt
+echo "calendars compared: $(wc -l < $W/outside-calendar-icu.txt | tr -d ' '). Different: $(diff $W/outside-calendar-swift.txt $W/outside-calendar-icu.txt | grep -c '^<' || true)"
+$VERIFY pattern gregorian "$WEEK_PATTERN EEEE" $(cat $W/week-instants.txt) < $W/outside.txt > $W/outside-weeks-swift.txt
+icu $W/icu_pattern gregorian "$WEEK_PATTERN EEEE" $(cat $W/week-instants.txt) < $W/outside.txt > $W/outside-weeks-icu.txt
+python3 -I -B Verification/compare_lines.py $W/outside-weeks-swift.txt $W/outside-weeks-icu.txt | cut -c1-300
+$VERIFY skeletons gregorian Verification/skeletons.txt < $W/outside.txt > $W/outside-skeletons-swift.txt
+icu $W/icu_skeletons gregorian Verification/skeletons.txt < $W/outside.txt > $W/outside-skeletons-icu.txt
+python3 -I -B Verification/compare_lines.py $W/outside-skeletons-swift.txt $W/outside-skeletons-icu.txt | cut -c1-300
 # The keyword fw: the first day of the week, every identifier with 3 values.
 echo
 echo "== the keyword fw: the pattern \"$WEEK_PATTERN EEEE\", every identifier with fw mon, sat, sun, the Gregorian calendar =="
@@ -251,6 +264,11 @@ awk '!/-NY$/ {print $0"-u-fw-mon"; print $0"-u-fw-sat"; print $0"-u-fw-sun"}' $W
 $VERIFY pattern gregorian "$WEEK_PATTERN EEEE" $(cat $W/week-instants.txt) < $W/fw.txt > $W/fw-swift.txt
 icu $W/icu_pattern gregorian "$WEEK_PATTERN EEEE" $(cat $W/week-instants.txt) < $W/fw.txt > $W/fw-icu.txt
 python3 -I -B Verification/compare_lines.py $W/fw-swift.txt $W/fw-icu.txt
+echo "-- the same with fw and rg in the ISO 8601 calendar (Monday, unless the locale has fw or rg):"
+cat $W/fw.txt $W/rg.txt > $W/fw-rg.txt
+$VERIFY pattern iso8601 "$WEEK_PATTERN EEEE" $(cat $W/week-instants.txt) < $W/fw-rg.txt > $W/fw-iso-swift.txt
+icu $W/icu_pattern iso8601 "$WEEK_PATTERN EEEE" $(cat $W/week-instants.txt) < $W/fw-rg.txt > $W/fw-iso-icu.txt
+python3 -I -B Verification/compare_lines.py $W/fw-iso-swift.txt $W/fw-iso-icu.txt
 # Skeletons: the best pattern. In the calendars other than Gregorian, ICU takes the time patterns of a
 # parent locale in many locales (Verification/known-differences.md), so the patterns with a time differ there.
 for CALENDAR in gregorian japanese hebrew; do

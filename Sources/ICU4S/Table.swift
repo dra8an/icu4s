@@ -158,6 +158,8 @@ package struct LocaleStart: Sendable {
     let source: String
     /// True when the texts are the same as the full data gives for the locale that the caller asked for.
     package let isComplete: Bool
+    /// True when the list has the locale that the caller asked for (else the lookup starts at a shorter identifier).
+    package let isExact: Bool
 
     package init(table: TableReader, kind: String, identifier: String) {
         let list = table.locales
@@ -185,6 +187,7 @@ package struct LocaleStart: Sendable {
         self.requested = requested
         self.source = source
         self.isComplete = candidate == requested && start.map { !table.isNotComplete($0) } == true
+        self.isExact = candidate == requested
     }
 }
 

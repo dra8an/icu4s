@@ -46,6 +46,19 @@ struct RegionPreferences {
         return String(decoding: bytes[0..<2], as: UTF8.self)
     }
 
+    /// The region whose preferences a locale identifier has, when they are not those of a locale of the data: the
+    /// region of the keyword rg; or the region subtag of an identifier that the list of locales does not have
+    /// ("fr-TH": Thailand, not France), as ICU4C takes the region of the identifier. nil: the locale's own data.
+    func region(of identifier: String, keywords: LocaleKeywords, isExact: Bool) -> String? {
+        if let region = region(ofKeyword: keywords["rg"]) { return region }
+        let parts: [String] = canonicalLocale(identifier).split(separator: "-").map(String.init)
+        guard !isExact, let subtag = parts.dropFirst().first(where: { part in
+            (part.count == 2 && part.allSatisfy(\.isLetter)) || (part.count == 3 && part.allSatisfy(\.isNumber))
+        }) else { return nil }
+        // Only a region that the table has (a cut has the regions of the app's configuration).
+        return (0...3).contains(where: { text(subtag, $0) != nil }) ? subtag : nil
+    }
+
     /// The week rule of a region, else of the world (Calendar::setWeekData).
     func weekRule(_ region: String) -> (firstWeekday: Int, minimalDays: Int)? {
         guard let digits = (text(region, 0) ?? text("001", 0)).map({ Array($0.utf8) }), digits.count == 2 else { return nil }
