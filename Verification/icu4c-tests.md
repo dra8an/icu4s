@@ -147,3 +147,18 @@ Compared with ICU4C itself (`Scripts/verify-icu4c.sh converters`): the tables of
 | `cintltst/bocu1tst.c` | 1,042 | BOCU-1 | **ported** (`ICU4CBOCU1Tests`): its reference encoder and decoder in Swift; TestBOCU1RefDiff (every difference from -0x10FFFF to 0x10FFFF in order, and back) and TestBOCU1 (three texts, the library's bytes the same as the reference's, and back). All pass. |
 | `cintltst/stdnmtst.c` | 309 | names of converters in standards | **ported**, all 3 (`ICU4CStandardNamesTests`): `TestStandardName`, `TestCanonicalName`, `TestStandardNames`. Not there: the names as UChar strings (`uenum_unext`) and `uenum_reset`, parts of ICU4C's API that the library does not have. |
 | `cintltst/ucnvseltst.c` | 541 | the converter selector | **ported** (`ICU4CConverterSelectorTests`, `ICUConverterSelector`): TestSelector as in ICU4C's quick mode (the lists of at most 25 converters, all 15 strings, 3 sets of excluded code points, UTF-8 and UTF-16). The selector of all converters is compared with ICU4C's own in `Scripts/verify-icu4c.sh`: 180 lines, all the same. Not there: ucnvsel_serialize and ucnvsel_openFromSerialized, and TestUPropsVector (an internal structure of ICU4C). |
+
+### Other test files near these components (2026-11-18, each read)
+
+| File | What it tests | State |
+|---|---|---|
+| `ulocaletst.c`, `ulocbuildertst.c`, `localebuildertest.cpp`, `localematchertest.cpp` | the locale objects of ICU4C, the locale builder and the locale matcher | Not applicable: not part of the 5 components (the display names of locales are in `locnmtst.cpp`, `loctest.cpp`, `cloctst.c`). |
+| `displayoptions_test.cpp` | the DisplayOptions object | Not applicable: an API object of ICU4C. |
+| `ulistfmttest.c`, `listformattertest.cpp` | ListFormatter | Not applicable: list formatting is not one of the components (the list patterns that mixed units use are compared in the units component). |
+| `ucsdetst.c`, `csdetest.cpp` | charset detection (CharsetDetector) | Not applicable: the converters component converts; it does not detect charsets. |
+| `cconvtst.c` | the list of the converter tests | Not applicable: it only registers the tests of the other files. |
+| `nmfmtrt.cpp`, `itrbnfp.cpp`, `itrbnfrt.cpp` | number formats and rule-based formats, formatted and parsed back | Not applicable: parsing. |
+| `datadrivennumberformattestsuite.cpp`, `numberformattesttuple.cpp` | helpers of `numfmtdatadriventest.cpp` | See that row. |
+| `windttst.cpp`, `winnmtst.cpp` | the formats of Windows | Not applicable: Windows only. |
+| `ccurrtst.c`, `currcoll.cpp` | the collation of currency symbols | Not applicable: collation. |
+
