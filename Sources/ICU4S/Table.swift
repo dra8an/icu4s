@@ -4,7 +4,7 @@
 // This module names no data. The list and a table come in through a value such as
 // `RegionNames.regions` or `DateNames.table`, which the C data header declares.
 
-@_exported import CICU4SData
+@_exported import CData
 
 extension ICULocale: @unchecked @retroactive Sendable {}
 

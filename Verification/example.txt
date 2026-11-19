@@ -122,7 +122,7 @@ exit code: 0
 == 6. A table that is not of the same data set as the list of locales ==
 the debug build says: Precondition failed: the data table dates/names and the list of locales are of 2 different data sets
 
-== 7. An app that names a calendar of the product ICU4SCalendars ==
+== 7. An app that names a calendar of the product Calendars ==
   + calendar hebrew (kind dates/names)
   + calendar hebrew (kind dates/patterns)
 data: in total          57,657 bytes

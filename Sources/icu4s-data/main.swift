@@ -1,7 +1,7 @@
-// The tool of an app developer. See Sources/ICU4SDataKit/Tool.swift.
+// The tool of an app developer. See Sources/DataKit/Tool.swift.
 
 import Foundation
-import ICU4SDataKit
+import DataKit
 
 // The full data of the checkout that this tool was built from: <checkout>/Data/full.pack.
 let checkout = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()

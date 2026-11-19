@@ -21,11 +21,11 @@ ICU 4 Swift: a modular, pure-Swift ICU. An app ships exactly the data it uses: d
 | Path | What |
 |---|---|
 | `Sources/ICU4S` | core: locales, tables, region names, date formatting with the Gregorian-based calendars |
-| `Sources/ICU4SCalendars`, `ICU4SNumbers`, `ICU4SNumberRanges`, `ICU4SRuleNumbers`, `ICU4SUnits`, `ICU4SMeasureUnits`, `ICU4SRelativeDates`, `ICU4SRelativeDateStyles`, `ICU4SDateIntervals`, `ICU4SDisplayNames`, `ICU4SLocaleNames`, `ICU4SConverters` | one SwiftPM product per feature. Public symbols stay in an app, so a feature that not every app needs is a product of its own. Internals are shared with `package` access. |
-| `Sources/CICU4SData` | the C declarations of the data symbols. `include/CICU4SData.h` is generated; do not edit it by hand. |
-| `Sources/ICU4SDataKit`, `icu4s-data` | the app-side tool in Swift: reads the pack and cuts it. Its output must be byte-identical to the Python build's. |
+| `Sources/Calendars`, `Numbers`, `NumberRanges`, `RuleNumbers`, `Units`, `MeasureUnits`, `RelativeDates`, `RelativeDateStyles`, `DateIntervals`, `DisplayNames`, `LocaleNames`, `Converters` | one SwiftPM product per feature. Public symbols stay in an app, so a feature that not every app needs is a product of its own. Internals are shared with `package` access. |
+| `Sources/CData` | the C declarations of the data symbols. `include/CData.h` is generated; do not edit it by hand. |
+| `Sources/DataKit`, `icu4s-data` | the app-side tool in Swift: reads the pack and cuts it. Its output must be byte-identical to the Python build's. |
 | `Sources/icu4s-verify` | prints what the library gives, in the same line form as the C++ oracles |
-| `Sources/ICU4STestSupport` | test helpers: `LoadedData`, and the case runners shared by `icu4s-verify` and the tests |
+| `Sources/TestSupport` | test helpers: `LoadedData`, and the case runners shared by `icu4s-verify` and the tests |
 | `DataBuild/` | the Python data build: `build.py`, `tables.py` (format, keys, hashes), `cldr.py`, one `kind_*.py` per data kind |
 | `Data/full.pack` | all data (~19.7 MB), built from CLDR and ICU4C's mapping files |
 | `Verification/` | lists of inputs, comparison scripts (`compare_lines.py`, `*_icu_data.py`), the C++ oracles in `oracle/`, and the scripts that take test cases out of ICU4C's test files |
@@ -41,7 +41,7 @@ swift test 2>&1 | sed 's/\x1b\[[0-9;]*m//g' | grep -E "error:|✘ Test.*(recorde
 # Run Python as `python3 -I -B`: no user site packages, no .pyc files.
 Scripts/get-icu-mappings.sh                           # ICU4C's mapping files of converters into work/icu-mappings (the data build reads them)
 python3 -I -B DataBuild/build.py pack --cldr work/cldr/common --out Data/full.pack                  # after a change in DataBuild
-python3 -I -B DataBuild/build.py header --pack Data/full.pack --out Sources/CICU4SData/include/CICU4SData.h
+python3 -I -B DataBuild/build.py header --pack Data/full.pack --out Sources/CData/include/CData.h
 python3 -I -B DataBuild/cut_reference.py              # Tests/Golden/cuts.json: the reference cuts that both tools must match
 Scripts/verify-icu4c.sh [component...]                # the comparison with ICU4C, one or more components; none: all (~10 min)
 Scripts/verify-icu4c.sh --list                        # the components: dates (1.5 min), zones (1.5), numbers (2.5), units (2), names (3), converters (4.5)

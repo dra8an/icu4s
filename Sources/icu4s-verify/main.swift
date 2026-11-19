@@ -6,16 +6,16 @@
 
 import Foundation
 import ICU4S
-import ICU4SNumbers
-import ICU4SNumberRanges
-import ICU4SUnits
-import ICU4SRelativeDates
-import ICU4SRelativeDateStyles
-import ICU4SDateIntervals
-import ICU4SDisplayNames
-import ICU4SLocaleNames
-import ICU4SConverters
-import ICU4STestSupport
+import Numbers
+import NumberRanges
+import Units
+import RelativeDates
+import RelativeDateStyles
+import DateIntervals
+import DisplayNames
+import LocaleNames
+import Converters
+import TestSupport
 
 let arguments = Array(CommandLine.arguments.dropFirst())
 let data = LoadedData.full

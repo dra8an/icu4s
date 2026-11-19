@@ -7,7 +7,7 @@
 //
 // This file has the calendars that ICU4C builds on its Gregorian calendar (with the Julian
 // calendar before 1582): Gregorian, ISO 8601, Buddhist, ROC, Japanese. The functions of the
-// other calendars are in the product ICU4SCalendars, which an app adds when it names one of them.
+// other calendars are in the product Calendars, which an app adds when it names one of them.
 
 extension DateFields {
     /// The fields as the function of a calendar gives them.

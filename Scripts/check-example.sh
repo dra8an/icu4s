@@ -72,14 +72,14 @@ cp Examples/DemoApp/Sources/DemoAppICUData/dates_names.c work/MixedApp/Sources/D
 (cd work/MixedApp && swift build 2>&1 | plain | grep -E 'error' | head -3)
 echo "the debug build says: $(work/MixedApp/.build/debug/DemoApp 2>&1 | grep -o 'Precondition failed.*' | head -1)"
 
-echo; echo "== 7. An app that names a calendar of the product ICU4SCalendars =="
+echo; echo "== 7. An app that names a calendar of the product Calendars =="
 copy_app HebrewApp
 echo 'show(DateFormat.tables.formatter(date: .full, calendar: .hebrew, in: .de))' >> work/HebrewApp/Sources/DemoApp/main.swift
 tool work/HebrewApp update | grep -E '^  [+~]|in total'
 echo "-- without the product: the function of the calendar is missing"
 build work/HebrewApp
 echo "-- with the product in the dependencies of the app"
-sed -i '' 's|dependencies: \[.product(name: "ICU4S", package: "icu4s"), "DemoAppICUData"\]|dependencies: [.product(name: "ICU4S", package: "icu4s"), .product(name: "ICU4SCalendars", package: "icu4s"), "DemoAppICUData"]|' work/HebrewApp/Package.swift
+sed -i '' 's|dependencies: \[.product(name: "ICU4S", package: "icu4s"), "DemoAppICUData"\]|dependencies: [.product(name: "ICU4S", package: "icu4s"), .product(name: "Calendars", package: "icu4s"), "DemoAppICUData"]|' work/HebrewApp/Package.swift
 build work/HebrewApp
 work/HebrewApp/.build/release/DemoApp | tail -1
 echo "the app: $(stat -f%z work/HebrewApp/.build/release/DemoApp) bytes"
@@ -113,8 +113,8 @@ echo "the app: $(stat -f%z work/ZoneApp/.build/release/DemoApp) bytes"
 echo
 echo "== 9. An app that writes amounts of money =="
 copy_app MoneyApp
-sed -i '' 's|dependencies: \[.product(name: "ICU4S", package: "icu4s"), "DemoAppICUData"\]|dependencies: [.product(name: "ICU4S", package: "icu4s"), .product(name: "ICU4SNumbers", package: "icu4s"), "DemoAppICUData"]|' work/MoneyApp/Package.swift
-sed -i '' 's|^import ICU4S$|import ICU4S\nimport ICU4SNumbers|' work/MoneyApp/Sources/DemoApp/main.swift
+sed -i '' 's|dependencies: \[.product(name: "ICU4S", package: "icu4s"), "DemoAppICUData"\]|dependencies: [.product(name: "ICU4S", package: "icu4s"), .product(name: "Numbers", package: "icu4s"), "DemoAppICUData"]|' work/MoneyApp/Package.swift
+sed -i '' 's|^import ICU4S$|import ICU4S\nimport Numbers|' work/MoneyApp/Sources/DemoApp/main.swift
 cat >> work/MoneyApp/Sources/DemoApp/main.swift <<'SWIFT'
 print("de money: " + CurrencyFormat.tables.formatter(currency: .eur, in: .de).format(1234.5))
 print("de number: " + NumberFormat.tables.formatter(in: .de).format(1234.5))
@@ -137,8 +137,8 @@ work/MoneyApp/.build/release/DemoApp CHF | tail -1
 echo
 echo "== 10. An app that writes numbers with a unit of measure =="
 copy_app UnitApp
-sed -i '' 's|dependencies: \[.product(name: "ICU4S", package: "icu4s"), "DemoAppICUData"\]|dependencies: [.product(name: "ICU4S", package: "icu4s"), .product(name: "ICU4SNumbers", package: "icu4s"), .product(name: "ICU4SUnits", package: "icu4s"), "DemoAppICUData"]|' work/UnitApp/Package.swift
-sed -i '' 's|^import ICU4S$|import ICU4S\nimport ICU4SNumbers\nimport ICU4SUnits|' work/UnitApp/Sources/DemoApp/main.swift
+sed -i '' 's|dependencies: \[.product(name: "ICU4S", package: "icu4s"), "DemoAppICUData"\]|dependencies: [.product(name: "ICU4S", package: "icu4s"), .product(name: "Numbers", package: "icu4s"), .product(name: "Units", package: "icu4s"), "DemoAppICUData"]|' work/UnitApp/Package.swift
+sed -i '' 's|^import ICU4S$|import ICU4S\nimport Numbers\nimport Units|' work/UnitApp/Sources/DemoApp/main.swift
 cat >> work/UnitApp/Sources/DemoApp/main.swift <<'SWIFT'
 var long = NumberOptions()
 long.currencyWidth = .fullName
@@ -163,8 +163,8 @@ work/UnitApp/.build/release/DemoApp mile | tail -1
 echo
 echo "== 11. An app that shows the names of languages and of locales =="
 copy_app NamesApp
-sed -i '' 's|dependencies: \[.product(name: "ICU4S", package: "icu4s"), "DemoAppICUData"\]|dependencies: [.product(name: "ICU4S", package: "icu4s"), .product(name: "ICU4SDisplayNames", package: "icu4s"), "DemoAppICUData"]|' work/NamesApp/Package.swift
-sed -i '' 's|^import ICU4S$|import ICU4S\nimport ICU4SDisplayNames|' work/NamesApp/Sources/DemoApp/main.swift
+sed -i '' 's|dependencies: \[.product(name: "ICU4S", package: "icu4s"), "DemoAppICUData"\]|dependencies: [.product(name: "ICU4S", package: "icu4s"), .product(name: "DisplayNames", package: "icu4s"), "DemoAppICUData"]|' work/NamesApp/Package.swift
+sed -i '' 's|^import ICU4S$|import ICU4S\nimport DisplayNames|' work/NamesApp/Sources/DemoApp/main.swift
 cat >> work/NamesApp/Sources/DemoApp/main.swift <<'SWIFT'
 print("de languages: " + ["en", "fr", "ja"].map { LanguageNames.table.names(in: .de)[$0] ?? "?" }.joined(separator: ", "))
 SWIFT
@@ -174,8 +174,8 @@ build work/NamesApp
 work/NamesApp/.build/release/DemoApp | tail -1
 echo "the app: $(stat -f%z work/NamesApp/.build/release/DemoApp) bytes"
 echo "-- the code shows the name of a whole locale: 4 kinds of names"
-sed -i '' 's|.product(name: "ICU4SDisplayNames", package: "icu4s"), |.product(name: "ICU4SDisplayNames", package: "icu4s"), .product(name: "ICU4SLocaleNames", package: "icu4s"), |' work/NamesApp/Package.swift
-sed -i '' 's|^import ICU4SDisplayNames$|import ICU4SDisplayNames\nimport ICU4SLocaleNames|' work/NamesApp/Sources/DemoApp/main.swift
+sed -i '' 's|.product(name: "DisplayNames", package: "icu4s"), |.product(name: "DisplayNames", package: "icu4s"), .product(name: "LocaleNames", package: "icu4s"), |' work/NamesApp/Package.swift
+sed -i '' 's|^import DisplayNames$|import DisplayNames\nimport LocaleNames|' work/NamesApp/Sources/DemoApp/main.swift
 echo 'print("de locale: " + (LocaleDisplayNames.tables.names(in: .de).localeDisplayName("zh-Hant-TW") ?? "?"))' >> work/NamesApp/Sources/DemoApp/main.swift
 tool work/NamesApp update | grep -E '^  [+~]|^data: names|in total' | cut -c1-200
 build work/NamesApp

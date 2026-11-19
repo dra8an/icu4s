@@ -1,6 +1,6 @@
 """Takes the cases of ICU4C's data-driven conversion test (test/testdata/conversion.txt, which
 test/intltest/convtest.cpp runs) into a file with one case on each line, for their port to Swift
-(Tests/ICU4STests/ICU4CConversionTests.swift).
+(Tests/LibraryTests/ICU4CConversionTests.swift).
 
     python3 conversion_txt_cases.py <icu4c/source> > Tests/Golden/conversion-txt.tsv
 

@@ -1,7 +1,7 @@
 // The kind "numbers", first part: the numbering system of a locale and its digits.
 // A key is a numbering system (0: none), a set and an item (see DataBuild/tables.py).
 
-import CICU4SData
+import CData
 
 /// The digits of one numbering system, and the minus sign of the locale for it.
 package struct Digits: Sendable {
@@ -24,7 +24,7 @@ package struct Digits: Sendable {
     var isPositional: Bool { digits != nil || system == "latn" }
     package var isSupported: Bool { digits != nil || rules != nil || ["latn", "roman", "romanlow", "jpanyear", "hebr", "hanidays"].contains(system) }
 
-    /// A number written by the rules of a system, through the engine of the product ICU4SRuleNumbers (decision 91).
+    /// A number written by the rules of a system, through the engine of the product RuleNumbers (decision 91).
     /// nil when the app has no engine (its data has no such system) or the rules cannot be read.
     package static func byRules(_ value: Double, rules: String, symbols: String) -> String? {
         guard let engine = icu4s_rule_numbers_hook() else { return nil }
@@ -178,7 +178,7 @@ package struct NumbersTable: Sendable {
         return table.string(reference)
     }
 
-    /// A number in a numbering system written by rules, through the engine of the product ICU4SRuleNumbers (decision
+    /// A number in a numbering system written by rules, through the engine of the product RuleNumbers (decision
     /// 91), with the symbols of the locale for the decimal patterns in the rules (those of "latn", as ICU4C's
     /// DecimalFormatSymbols for such a system). nil when the system has no rules in the data, or the app has no engine.
     package func formatByRules(_ value: Double, system: String, from start: Int?) -> String? {

@@ -1,5 +1,5 @@
 """Takes the cases of ICU4C's display name tests out of their C and C++ files, for their port to Swift
-(Tests/ICU4STests/ICU4CLocaleDisplayNamesTests.swift): the tables of intltest/loctest.cpp (TestDisplayNames),
+(Tests/LibraryTests/ICU4CLocaleDisplayNamesTests.swift): the tables of intltest/loctest.cpp (TestDisplayNames),
 cintltst/cloctst.c (TestDisplayNames, TestDisplayNameBrackets, TestDisplayKeywords, TestDisplayKeywordValues,
 TestDisplayName) and intltest/locnmtst.cpp (TestUldnDisplayContext).
 
