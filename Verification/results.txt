@@ -424,7 +424,7 @@ IMAP-mailbox-name: 4448255 texts, all come back
 compared: 11968 (locales: 10). The same: 11968. Different: 0
 
 == what each converter is: type, sizes, CCSID, platform, fixed width, ambiguity, substitution bytes, starters ==
-compared: 0 (locales: 0). The same: 0. Different: 0
+compared: 252 (locales: 252). The same: 252. Different: 0
 
 == the converter selector (ucnvsel) of all converters, on ICU4C's ConverterSelectorTestUTF8.txt ==
 compared: 180 (locales: 2). The same: 180. Different: 0

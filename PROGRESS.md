@@ -361,3 +361,4 @@ ICU4C's tests: `intltest/convtest.cpp` with `testdata/conversion.txt` (data-driv
 - 2026-11-18. N12c: `numrgts.cpp` ported in part (19 tests, all pass); an empty pattern now gives the default properties (decision 99).
 - 2026-11-18. N12d: `plurults.cpp` ported in part (3 tests); `plurfmts.cpp`, `pluralmaptest.cpp` and `numbertest_parse.cpp` are not applicable. N12 done: no ICU4C number file is "open" now, except ScientificNumberFormatter (decision 97).
 - 2026-11-18. U5: `measfmttest.cpp` TestFormatSingleArg, TestCurrencies, TestGroupingSeparator, TestParseToBuiltIn, Test21060_AddressSanitizerProblem ported (all pass); its other 9 unnamed tests are not applicable.
+- 2026-11-18. A full run of `Scripts/verify-icu4c.sh` (all 6 components) after N12 and U5: no result changed, except that the comparison of what each converter is now shows its 252 converters (all the same as ICU4C); the committed result had 0 compared, from an earlier run.
