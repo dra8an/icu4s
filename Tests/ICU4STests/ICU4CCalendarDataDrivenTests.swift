@@ -378,3 +378,31 @@ import ICU4STestSupport
         }
     }
 }
+
+/// ccaltst.c TestGetKeywordValuesForLocale: the calendars that a locale prefers, in order (commonlyUsed). Every
+/// one of them is a calendar of the library (the test's check against the list of all calendars).
+@Suite struct ICU4CCalendarPreferenceTests {
+    @Test func TestGetKeywordValuesForLocale() throws {
+        let cases: [(String, [String])] = [
+            ("und", ["gregorian"]), ("en-US", ["gregorian"]), ("en-029", ["gregorian"]),
+            ("th-TH", ["buddhist", "gregorian"]), ("und-TH", ["buddhist", "gregorian"]), ("en-TH", ["buddhist", "gregorian"]),
+            ("he-IL", ["gregorian", "hebrew", "islamic", "islamic-civil", "islamic-tbla"]),
+            ("ar-EG", ["gregorian", "coptic", "islamic", "islamic-civil", "islamic-tbla"]),
+            ("ja", ["gregorian", "japanese"]), ("ps-Guru-IN", ["gregorian", "indian"]),
+            ("th-u-ca-gregory", ["buddhist", "gregorian"]), ("en-u-ca-islamic", ["gregorian"]),
+            ("zh-TW", ["gregorian", "roc", "chinese"]),
+            ("ar-IR", ["persian", "gregorian", "islamic", "islamic-civil", "islamic-tbla"]),
+            ("th-u-rg-sazzzz", ["gregorian", "islamic-umalqura", "islamic", "islamic-rgsa"]),
+            // ICU-22364: the value of rg with a subdivision code that is not valid, or too short.
+            ("zh_CN@rg=TW", ["gregorian", "chinese"]), ("zh_CN@rg=TWzzzz", ["gregorian", "roc", "chinese"]),
+            ("zh_TW@rg=TWxxxx", ["gregorian", "roc", "chinese"]), ("zh_TW@rg=ARa", ["gregorian"]), ("zh_TW@rg=AT1", ["gregorian"]),
+            ("zh_TW@rg=USca", ["gregorian"]), ("zh_TW@rg=IT53", ["gregorian"]), ("zh_TW@rg=AUnsw", ["gregorian"]), ("zh_TW@rg=EE130", ["gregorian"]),
+        ]
+        let all = Set(allCalendars.map { String(cString: $0.identifier) })
+        for (locale, expected) in cases {
+            let found = full.dateFormat.preferredCalendarIdentifiers(ofLocaleIdentifier: locale)
+            #expect(found == expected, "\(locale)")
+            #expect(found.allSatisfy { all.contains($0) }, "\(locale)")
+        }
+    }
+}

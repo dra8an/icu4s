@@ -12,7 +12,7 @@ A key is 16 bits: region << 2 | item.
                 Only the regions that CLDR gives a value for, and 001.
     item 1      the hour cycle: the preferred hour letter and the allowed forms, "H|H h hB".
     item 2      the hour cycles of languages in the region (CLDR's "ca_ES"): "ca=H|H hB;gl=H|H hB".
-    item 3      the first calendar that the region prefers: "persian".
+    item 3      the calendars that the region prefers, in order: "persian gregorian islamic islamic-civil islamic-tbla".
     key 0       the regions that ICU4C accepts in the keyword rg (RegionValidateMap): 676 bits, one for each region of 2
                 letters ("AA" is bit 0), as 169 hexadecimal digits, the lowest bits first. These are the regions of
                 CLDR's territory containment that are neither deprecated nor groupings (257 in CLDR 49).
@@ -60,7 +60,7 @@ class RegionPreferences:
             self.entries[tables.region_preference_key(region, LANGUAGE_HOURS)] = ";".join(sorted(values))
         for element in root.findall("./calendarPreferenceData/calendarPreference"):
             for region in element.get("territories").split():
-                self.entries[tables.region_preference_key(region, CALENDAR)] = element.get("ordering").split()[0]
+                self.entries[tables.region_preference_key(region, CALENDAR)] = " ".join(element.get("ordering").split())
         # The regions that ICU4C accepts in rg.
         groups = root.findall("./territoryContainment/group")
         group_names = {group.get("type") for group in groups}

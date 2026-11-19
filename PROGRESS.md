@@ -296,4 +296,5 @@ ICU4C's tests: `intltest/convtest.cpp` with `testdata/conversion.txt` (data-driv
 - 2026-11-18. B8: time styles of identifiers outside the data (decision 81); `dtptngts.cpp` test_jConsistencyOddLocales, testJjMapping, testRegionOverride, test20640_HourCyclArsEnNH pass.
 - 2026-11-18. B8: `dtfmttst.cpp` TestRelative, TestRelativeClone, TestWallyWedel, and the keyword cases of TestHourCycle (all 16) and TestFormattingLocaleTimeSeparator pass; 43 of its 100 tests ported, 2 open (algorithmic numbering, an out-of-range error).
 - 2026-11-18. B8: `cdattst.c` TestSymbols (the names it reads; not the zodiac names, decision 82) and the formats of TestDateFormat pass; its other open tests parse or read field positions (not applicable).
+- 2026-11-18. B8: the preferred calendars of a locale, in order (decision 83); `ccaltst.c` TestGetKeywordValuesForLocale passes. `region_preferences_icu_data.py` compares the whole lists: 485 of 485 the same. Full pack +2,216 bytes; example app data +98 bytes.
 

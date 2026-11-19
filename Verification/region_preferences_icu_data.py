@@ -1,7 +1,7 @@
 """Compares the kind regions/preferences of the pack with ICU4C's supplementalData (icu4c/source/data/misc/
 supplementalData.txt): for each region, the week rule (weekData: the first day and the days of the first week), the
-hour cycle (timeData: preferred and allowed, also for a language in a region) and the first preferred calendar
-(calendarPreferenceData). A region that the table does not have takes the values of 001, as in ICU4C.
+hour cycle (timeData: preferred and allowed, also for a language in a region) and the preferred calendars
+(calendarPreferenceData, all the calendars in order). A region that the table does not have takes the values of 001, as in ICU4C.
 
     python3 region_preferences_icu_data.py <Data/full.pack> <icu4c/source/data/misc/supplementalData.txt>
 """
@@ -55,10 +55,10 @@ def main():
             check("hours " + name, mine, theirs)
         else:
             check("hours " + name, ours(name, 1, fallback=False), theirs)
-    block = text[text.index("    calendarPreferenceData{"):]
+    block = text[text.index("    calendarPreferenceData{") + len("    calendarPreferenceData{"):]
     block = block[:block.index("\n    }")]
-    for region, order in re.findall(r"(\w+)\{\s*\"([\w-]+)\"", block):
-        check("calendar " + region, ours(region, 3, fallback=False), order)
+    for region, order in re.findall(r"(\w+)\{([^}]*)\}", block):
+        check("calendar " + region, ours(region, 3, fallback=False), " ".join(re.findall(r'"([\w-]+)"', order)))
     print("compared: %d values. The same: %d. Different: %d" % (compared, compared - different, different))
     for line in shown:
         print("    " + line)

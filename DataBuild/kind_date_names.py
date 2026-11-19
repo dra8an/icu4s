@@ -254,8 +254,8 @@ class DateNames:
                         entries[1 << 16 | tables.FIELD_NAMES.index(field.get("type"))] = element.text or ""
 
     def calendar_of(self, region):
-        """The calendar of a region: the first that it prefers, or else the first that the world prefers."""
-        return self.calendar_preferences.get(region, self.calendar_preferences["001"])[0]
+        """The calendars that a region prefers, in order, or else those of the world: "buddhist gregorian"."""
+        return " ".join(self.calendar_preferences.get(region, self.calendar_preferences["001"]))
 
     def week_rule(self, region):
         """The week rule of a region, or else of the world: the first day of the week and the days of the first week."""

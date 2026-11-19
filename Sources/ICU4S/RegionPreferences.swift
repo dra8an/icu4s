@@ -83,7 +83,8 @@ struct RegionPreferences {
     }
 
     /// The first calendar that a region prefers, else the one that the world prefers.
-    func calendar(_ region: String) -> String? {
-        text(region, 3) ?? text("001", 3)
+    /// The calendars that a region prefers, in order, else those of the world.
+    func calendars(_ region: String) -> [String]? {
+        (text(region, 3) ?? text("001", 3)).map { $0.split(separator: " ").map(String.init) }
     }
 }

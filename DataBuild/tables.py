@@ -92,8 +92,9 @@ dates/names: a key is 32 bits: calendar (8 bits), set (8 bits), item (16 bits).
         and the allowed forms, "H|H h hB".
         Its set 0, item 3 is the plural rules for ordinal numbers of the locale, as in the kind plurals, for
         the day of a month as a name ("1st"). Only the locales with such names have it.
-        Its set 0, item 4 is the calendar of the locale when the identifier names none: the first calendar
-        that its region prefers ("persian" for "fa", whose likely region is IR).
+        Its set 0, item 4 is the calendars that the region of the locale prefers, in order ("persian gregorian
+        islamic islamic-civil islamic-tbla" for "fa", whose likely region is IR). The first is the calendar of the
+        locale when the identifier names none.
         Its set 0, item 5 is how names start in a list or menu and alone (CLDR's contextTransforms), for a
         locale that has such a table; the others inherit the table of the nearest locale, as in ICU4C. One digit
         for each usage type of CAPITALIZATION_USAGES: 1 a capital in a list or menu, 2 alone, 3 both, 0 neither.
@@ -333,7 +334,7 @@ def region_preference_key(region, item):
 WEEK_RULE_KEY = 1          # dates/names: calendar 0, set 0, item 1
 HOUR_CYCLE_KEY = 2         # dates/names: calendar 0, set 0, item 2
 ORDINAL_RULES_KEY = 3      # dates/names: calendar 0, set 0, item 3
-CALENDAR_KEY = 4           # dates/names: calendar 0, set 0, item 4: the calendar of the locale ("persian" for "fa")
+CALENDAR_KEY = 4           # dates/names: calendar 0, set 0, item 4: the calendars of the locale ("persian gregorian ..." for "fa")
 NUMBER_MISC_SET = 5         # numbers: the set of the pattern of a range
 CAPITALIZATION_KEY = 5     # dates/names: calendar 0, set 0, item 5: the capitalization of names by usage
 # The usage types of contextTransforms that the date formats read, in the order of the digits of item 5 of dates/names.

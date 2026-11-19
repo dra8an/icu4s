@@ -543,14 +543,24 @@ extension ICUDateFormat {
     public func calendarIdentifier(ofLocaleIdentifier identifier: String) -> String {
         let keywords = LocaleKeywords(identifier)
         if let keyword = keywords["ca"], keyword != "generic", calendarCodes[keyword] != nil { return keyword }
-        // The keyword rg, or the region of an identifier that the data does not have: the calendar of the region.
+        return preferredCalendarIdentifiers(ofLocaleIdentifier: identifier).first ?? "gregorian"
+    }
+
+    /// The calendars that the region of a locale prefers, in order (ucal_getKeywordValuesForLocale of ICU4C with
+    /// commonlyUsed): "th" is ["buddhist", "gregorian"]. The region is that of the keyword rg, else of the identifier,
+    /// else the likely region of its language. The keyword ca does not change the list.
+    public func preferredCalendarIdentifiers(ofLocaleIdentifier identifier: String) -> [String] {
+        let keywords = LocaleKeywords(identifier)
+        // The keyword rg, or the region of an identifier that the data does not have: the calendars of the region.
         let table = TableReader(table: names, locales: locales, kind: 2, name: "dates/names")
         let place = LocaleStart(table: table, kind: "dates/names", identifier: identifier)
         let preferences = RegionPreferences(table: regions, locales: locales)
-        if let region = preferences.region(of: identifier, keywords: keywords, isExact: place.isExact, subdivision: true), let calendar = preferences.calendar(region) {
-            return calendar
+        if let region = preferences.region(of: identifier, keywords: keywords, isExact: place.isExact, subdivision: true),
+           let calendars = preferences.calendars(region) {
+            return calendars
         }
-        return table.find(from: place.start, key: 4).map { table.string($0.reference) } ?? "gregorian"
+        let own = table.find(from: place.start, key: 4).map { table.string($0.reference) } ?? "gregorian"
+        return own.split(separator: " ").map(String.init)
     }
 
     /// True when the lookup of an identifier starts at a locale of another region or language than the identifier's
