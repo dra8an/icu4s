@@ -475,3 +475,47 @@ import ICU4STestSupport
         #expect(ICUPluralCategory.allCases[range] == .few)
     }
 }
+
+/// unumberformattertst.c, the C API of the number formatter: the formats. The simple number formatter is a skeleton
+/// here (its operations on a number in place are not).
+@Suite struct ICU4CNumberFormatterCTests {
+    @Test func TestSkeletonFormatToString() throws {
+        let formatter = try #require(numberFormatter(skeleton: "precision-integer currency/USD sign-accounting", locale: "en"))
+        #expect(formatter.format(-444444) == "($444,444)")
+        #expect(formatter.format(-5142.3) == "($5,142)")
+        #expect(formatter.format(decimal: "9.876E2") == "$988")
+    }
+
+    @Test func TestExampleCode() throws {
+        #expect(try #require(numberFormatter(skeleton: "precision-integer", locale: "en")).format(5142.3) == "5,142")
+    }
+
+    @Test func TestSimpleNumberFormatter() throws {
+        #expect(try #require(numberFormatter(skeleton: "", locale: "bn")).format(1000007) == "১০,০০,০০৭")
+        #expect(try #require(numberFormatter(skeleton: "group-on-aligned", locale: "de-CH")).format(4321) == "4'321")
+    }
+
+    /// Every pair of these units as a unit per unit formats in ar (ICU4C leaves out the volumes: ICU-23104).
+    @Test func TestPerUnitInArabic() throws {
+        let units = ["area-acre","digital-bit","digital-byte","temperature-celsius","length-centimeter","duration-day","angle-degree","temperature-fahrenheit","volume-fluid-ounce","length-foot","volume-gallon","digital-gigabit","digital-gigabyte","mass-gram","area-hectare","duration-hour","length-inch","digital-kilobit","digital-kilobyte","mass-kilogram","length-kilometer","volume-liter","digital-megabit","digital-megabyte","length-meter","length-mile","length-mile-scandinavian","volume-milliliter","length-millimeter","duration-millisecond","duration-minute","duration-month","mass-ounce","concentr-percent","digital-petabyte","mass-pound","duration-second","mass-stone","digital-terabit","digital-terabyte","duration-week","length-yard","duration-year"].filter { !$0.hasPrefix("volume-") }
+        var failed: [String] = []
+        for a in units {
+            for b in units {
+                let skeleton = "measure-unit/\(a) per-measure-unit/\(b)"
+                if numberFormatter(skeleton: skeleton, locale: "ar")?.format(1.5).isEmpty ?? true { failed.append(skeleton) }
+            }
+        }
+        #expect(failed.isEmpty, "\(failed.prefix(5))")
+    }
+
+    @Test func TestNegativeDegrees() throws {
+        let cases: [(String, Double, String)] = [
+            ("measure-unit/temperature-celsius unit-width-short", 0, "0°C"), ("measure-unit/temperature-celsius unit-width-short usage/default", 0, "32°F"),
+            ("measure-unit/temperature-celsius unit-width-short usage/weather", 0, "32°F"), ("measure-unit/temperature-celsius unit-width-short", -1, "-1°C"),
+            ("measure-unit/temperature-celsius unit-width-short usage/default", -1, "30°F"), ("measure-unit/temperature-celsius unit-width-short usage/weather", -1, "30°F"),
+        ]
+        for (skeleton, value, expected) in cases {
+            #expect(try #require(numberFormatter(skeleton: skeleton, locale: "en-US")).format(value) == expected, "\(skeleton) \(value)")
+        }
+    }
+}
