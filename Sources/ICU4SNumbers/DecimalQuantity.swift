@@ -69,7 +69,8 @@ package struct DecimalQuantity: Sendable {
     /// The shortest decimal digits that give this value back, as ICU4C takes them.
     package init(_ value: Double) {
         isNegative = value.sign == .minus
-        if value.isNaN { isNaN = true; isNegative = false; return }
+        // NaN keeps its sign, as in ICU4C ("-NaN" with the sign display auto).
+        if value.isNaN { isNaN = true; return }
         if value.isInfinite { isInfinite = true; return }
         if value == 0 { return }
         // The description of a Double in Swift is these digits: "123.456", "1e-05", "1.5e+20".

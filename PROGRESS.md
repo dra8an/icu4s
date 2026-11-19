@@ -171,6 +171,11 @@ Public code stays in an app (decision 74). Since B12 an app with numbers carries
 - [x] N9a. Number ranges as a product of their own (`ICU4SNumberRanges`): `formatRange`, `ICURangeCollapse`, `ICURangeIdentityFallback`. What stays in `ICU4SNumbers` is `package`. Measure the example apps before and after.
 - [x] N9b. The operations on units (`ICUMeasureUnit`) the same way, if they cost more than 2 KB in an app that only formats units.
 
+### Plan of N10, the rest of ICU4C's formatting tests (2026-11-18)
+
+- [x] N10a. `numbertest_api.cpp`: the tests that are not calls of its helpers (padding, signs, rounding priority, the limits of the settings).
+- [ ] N10b. `numbertest_skeletons.cpp`, `numfmtst.cpp`, `numberformattestspecification.txt`: what of the open tests formats.
+
 ## Units (plan of 2026-11-17)
 
 What ICU4C has: `number_longnames.cpp` (the patterns of a unit and of compound units), `measunit_extra.cpp` (unit identifiers: `meter-per-second`, `square-kilometer`), `units_*.cpp` and `number_usageprefs.cpp` (conversion, and the unit that a region prefers for a usage), `measfmt.cpp` (the older `MeasureFormat`). Data: `units` of each locale in CLDR (long, short, narrow; plural forms; grammatical cases and gender for compound units), `units.xml` (conversion, preferences), `grammaticalFeatures.xml`.
@@ -307,4 +312,5 @@ ICU4C's tests: `intltest/convtest.cpp` with `testdata/conversion.txt` (data-driv
 - 2026-11-18. B8 done (decision 84). Left, as open in `icu4c-tests.md`: calendar arithmetic (decision 76, for the user), the public API of the pattern generator (4 tests of `dtptngts.cpp`, for the user), a numbering system per field (number formatting). Known: ICU4C's error for far Chinese dates. Code size since B12 (the unit example app, stripped): +52.8 KB, of which code +25.8 KB: number ranges about 12 KB in ICU4SNumbers, unit operations and numeric durations 6 KB, keywords and regions 5 KB in core. Next: number formatting, starting with N9 (ranges as a product of their own).
 - 2026-11-18. N9a done (decision 85): number ranges are the product `ICU4SNumberRanges`. The money example app 871,336 → 864,872 bytes, the unit app 1,160,312 → 1,142,392. `swift test`: 494 + 20 pass.
 - 2026-11-18. N9b done (decision 86): `ICUMeasureUnit` is the product `ICU4SMeasureUnits`; the unit example app 1,142,392 → 1,121,624 bytes. N9 is done.
+- 2026-11-18. N10a done (decision 87): 11 more tests of `numbertest_api.cpp` pass (`ICU4CNumberFormatterApiOtherTests`); the limit of 999 digits in skeletons, and the sign of NaN, as ICU4C. New comparison: the limits of the settings (392 texts, all the same). `swift test`: 505 + 20.
 

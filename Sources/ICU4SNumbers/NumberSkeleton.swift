@@ -16,6 +16,23 @@ extension ICUNumberOptions {
             // A setting can be in a skeleton only once.
             guard seen.insert(kind).inserted else { return nil }
         }
+        guard withinLimits else { return nil }
+    }
+
+    /// ICU4C's limit of digits (kMaxIntFracSig): at most 999 fraction, significant, integer and exponent digits. A
+    /// skeleton with more gives an error (U_NUMBER_ARG_OUTOFBOUNDS_ERROR) there.
+    private var withinLimits: Bool {
+        let limit = 999
+        var counts = [minIntegerDigits, maxIntegerDigits ?? 0]
+        switch precision {
+        case .fraction(let min, let max), .significant(let min, let max): counts += [min, max ?? 0]
+        case .fractionAndSignificant(let minFraction, let maxFraction, let minSignificant, let maxSignificant, _, _):
+            counts += [minFraction, maxFraction ?? 0, minSignificant, maxSignificant ?? 0]
+        case .increment(_, _, let minFraction): counts.append(minFraction)
+        default: break
+        }
+        if case .scientific(_, let minExponentDigits, _) = notation { counts.append(minExponentDigits) }
+        return counts.allSatisfy { $0 <= limit }
     }
 
     private static let signs: [String: ICUSignDisplay] = [

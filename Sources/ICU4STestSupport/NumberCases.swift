@@ -8,6 +8,11 @@ import ICU4SUnits
 /// or its formatter says that it cannot do a part of it (a unit of measure, a percentage as a unit).
 public func numberFormatter(skeleton: String, locale: String, data full: LoadedData = .full) -> ICUNumberFormatter? {
     guard let options = ICUNumberOptions(skeleton: skeleton) else { return nil }
+    return numberFormatter(options: options, locale: locale, data: full)
+}
+
+/// A formatter with the settings, from the table that they need (units, currencies, compact notation).
+public func numberFormatter(options: ICUNumberOptions, locale: String, data full: LoadedData = .full) -> ICUNumberFormatter? {
     var isCompact = false
     if case .compact = options.notation { isCompact = true }
     let formatter: ICUNumberFormatter

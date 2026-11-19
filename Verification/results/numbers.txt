@@ -1,3 +1,12 @@
+== number ranges: the pattern of a range by numbering system, and the plural ranges, with ICU4C's data files ==
+range patterns compared: 1058 (locales: 960). The same: 1058. Different: 0
+plural ranges compared: 960 locales. The same: 960. Different: 0
+
+== number ranges (NumberRangeFormatter): 12 skeletons × 4 collapses × 4 identity fallbacks × 10 pairs ==
+compared: 1843200 (locales: 960). The same: 1842720. Different: 480
+    locales with a difference: 1. sr-Cyrl-ME 480
+    by style: all 120, auto 120, none 120, unit 120
+
 == number formatting: 133 skeletons, 88 numbers ==
 compared: 11235840 (locales: 960). The same: 11226720. Different: 9120
     locales with a difference: 960. sr-Cyrl-ME 531, ccp 360, ccp-BD 360, ccp-IN 360, ff-Adlm 360, ff-Adlm-BF 360, ff-Adlm-CM 360, ff-Adlm-GH 360, ff-Adlm-GM 360, ff-Adlm-GN 360, ff-Adlm-GW 360, ff-Adlm-LR 360, ff-Adlm-MR 360, ff-Adlm-NE 360, ff-Adlm-NG 360, ff-Adlm-SL 360, ff-Adlm-SN 360, af 3, af-N

@@ -370,6 +370,11 @@ icu $W/icu_ranges Verification/range-skeletons.txt Verification/range-pairs.txt 
 python3 -I -B Verification/compare_lines.py $W/ranges-swift.txt $W/ranges-icu.txt | cut -c1-300
 awk -F'\t' '$1=="en" || $1=="de" || $1=="ar"' $W/ranges-icu.txt > Tests/Golden/ranges-icu4c.txt
 echo
+echo "== the limits of the settings: 0 to 3 and 996 to 1002 digits of fraction, significant and integer digits (ICU4C: at most 999), in en =="
+echo en | $VERIFY numbers Verification/limit-skeletons.txt Verification/limit-numbers.txt > $W/limits-swift.txt
+echo en | icu $W/icu_numbers Verification/limit-skeletons.txt Verification/limit-numbers.txt > $W/limits-icu.txt
+python3 -I -B Verification/compare_lines.py $W/limits-swift.txt $W/limits-icu.txt | cut -c1-300
+echo
 # Number formatting: skeletons of ICU (precision, rounding, grouping, signs, percent, scientific notation, numbering
 # systems) with numbers as decimal texts and as doubles. 2 differences are known (Verification/known-differences.md):
 # an exponent of 2 digits in digits outside of the first plane of Unicode, and a number above 10 to the power 34

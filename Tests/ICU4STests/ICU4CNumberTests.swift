@@ -232,3 +232,146 @@ import ICU4STestSupport
         check("unitUsageSkeletons", done: 5, notDone: 4)
     }
 }
+
+/// The tests of numbertest_api.cpp that are not calls of its helpers (those are in ICU4CNumberFormatterApiTests).
+@Suite struct ICU4CNumberFormatterApiOtherTests {
+    func text(_ skeleton: String, _ value: Double, _ locale: String = "en-US") throws -> String {
+        try #require(numberFormatter(skeleton: skeleton, locale: locale), "\(skeleton)").format(value)
+    }
+
+    @Test func signNearZero() throws {
+        let inputs = [1.1, 0.9, 0.1, -0.1, -0.9, -1.1]
+        let cases: [(String, [String])] = [
+            ("sign-auto", ["1", "1", "0", "-0", "-1", "-1"]), ("sign-always", ["+1", "+1", "+0", "-0", "-1", "-1"]),
+            ("sign-except-zero", ["+1", "+1", "0", "0", "-1", "-1"]), ("sign-negative", ["1", "1", "0", "0", "-1", "-1"]),
+        ]
+        for (sign, expected) in cases {
+            for (input, text) in zip(inputs, expected) { #expect(try self.text(sign + " precision-integer", input) == text, "\(sign) \(input)") }
+        }
+    }
+
+    @Test func signCoverage() throws {
+        let inputs = [-Double.infinity, -1, -0.0, 0, 1, .infinity, .nan, -Double.nan]
+        let cases: [(String, [String])] = [
+            ("sign-auto", ["-∞", "-1", "-0", "0", "1", "∞", "NaN", "-NaN"]), ("sign-always", ["-∞", "-1", "-0", "+0", "+1", "+∞", "+NaN", "-NaN"]),
+            ("sign-never", ["∞", "1", "0", "0", "1", "∞", "NaN", "NaN"]), ("sign-except-zero", ["-∞", "-1", "0", "0", "+1", "+∞", "NaN", "NaN"]),
+        ]
+        for (sign, expected) in cases {
+            for (input, text) in zip(inputs, expected) { #expect(try self.text(sign, input) == text, "\(sign) \(input) sign \(input.sign)") }
+        }
+    }
+
+    /// The units percent and permille give the same text as the percent and permille of NoUnit, in every locale.
+    @Test func percentParity() throws {
+        var wrong: [String] = []
+        for locale in full.data.locales.locales {
+            for (plain, measure) in [("percent", "measure-unit/concentr-percent"), ("permille", "measure-unit/concentr-permille")] {
+                let a = try text(plain, 50, locale), b = try text(measure, 50, locale)
+                if a != b { wrong.append("\(locale) \(plain): \(a) \(b)") }
+            }
+        }
+        #expect(wrong.isEmpty, "\(wrong.prefix(5))")
+    }
+
+    /// The case that formats (ICU-21668). The rest writes skeletons, which the library does not do.
+    @Test func roundingIncrementRegressionTest() throws {
+        #expect(try text("precision-increment/5000 rounding-mode-up", 5.625, "en") == "5,000")
+    }
+
+    @Test func roundingPriorityCoverageTest() throws {
+        let cases: [(Double, [String])] = [
+            (0.9999, ["1", "1", "1.00", "1.0"]), (9.9999, ["10", "10", "10.0", "10.0"]), (99.999, ["100", "100", "100.0", "100"]),
+            (999.99, ["1000", "1000", "1000.0", "1000"]), (0, ["0", "0", "0.00", "0.0"]), (9.876, ["9.88", "9.9", "9.88", "9.9"]),
+            (9.001, ["9", "9", "9.00", "9.0"]),
+        ]
+        let skeletons = [".#/@##r", ".#/@##s", ".0/@@@r", ".0/@@@s"]
+        for (input, expected) in cases {
+            for (skeleton, text) in zip(skeletons, expected) { #expect(try self.text(skeleton + " group-off", input, "en") == text, "\(skeleton) \(input)") }
+        }
+    }
+
+    @Test func skeletonUserGuideExamples() throws {
+        let cases: [(String, String, Double, String)] = [
+            ("percent", "%", 25, "25%"), (".00", ".00", 25, "25.00"), ("percent .00", "% .00", 25, "25.00%"),
+            ("scale/100", "scale/100", 0.3, "30"), ("percent scale/100", "%x100", 0.3, "30%"),
+            ("measure-unit/length-meter", "unit/meter", 5, "5 m"),
+            ("measure-unit/length-meter unit-width-full-name", "unit/meter unit-width-full-name", 5, "5 meters"),
+            ("currency/CAD", "currency/CAD", 10, "CA$10.00"), ("currency/CAD unit-width-narrow", "currency/CAD unit-width-narrow", 10, "$10.00"),
+            ("compact-short", "K", 5000, "5K"), ("compact-long", "KK", 5000, "5 thousand"),
+            ("compact-short currency/CAD", "K currency/CAD", 5000, "CA$5K"), ("", "", 5000, "5,000"),
+            ("group-min2", ",?", 5000, "5000"), ("group-min2", ",?", 15000, "15,000"), ("sign-always", "+!", 60, "+60"),
+            ("sign-always", "+!", 0, "+0"), ("sign-except-zero", "+?", 60, "+60"), ("sign-except-zero", "+?", 0, "0"),
+            ("sign-accounting currency/CAD", "() currency/CAD", -40, "(CA$40.00)"),
+        ]
+        for (skeleton, concise, input, expected) in cases {
+            #expect(try text(skeleton, input) == expected, "\(skeleton)")
+            #expect(try text(concise, input) == expected, "\(concise)")
+        }
+    }
+
+    @Test func formatTypes() throws {
+        let formatter = try #require(numberFormatter(skeleton: "", locale: "en"))
+        #expect(formatter.format(514.23) == "514.23")
+        #expect(formatter.format(51423) == "51,423")
+        #expect(formatter.format(decimal: "98765432123456789E1") == "987,654,321,234,567,890")
+        let digits = "0.009876543210987654321098765432109876543211"
+        #expect(try #require(numberFormatter(skeleton: "precision-unlimited", locale: "en")).format(decimal: digits) == digits)
+    }
+
+    /// The texts; the library has no toDecimalNumber.
+    @Test func toDecimalNumber() throws {
+        #expect(try text("scale/100 @####", 9.87654321e12, "bn-BD") == "৯৮,৭৬,৫০,০০,০০,০০,০০০")
+        #expect(try text("", 0, "bn-BD") == "০")
+    }
+
+    /// Padding is set by a pattern ("*x#,##0") in the library, so the test sets it on the settings. Positions: 0 before
+    /// the prefix, 1 after it, 2 before the suffix, 3 after it.
+    @Test func padding() throws {
+        func formatter(_ skeleton: String, _ width: Int, _ text: String, _ position: Int) throws -> ICUNumberFormatter {
+            var options = try #require(ICUNumberOptions(skeleton: skeleton))
+            options.padding = (width, text, position)
+            return try #require(numberFormatter(options: options, locale: "en"))
+        }
+        let descending = [87650, 8765, 876.5, 87.65, 8.765, 0.8765, 0.08765, 0.008765, 0]
+        let cases: [(String, Int, String, [String])] = [
+            ("", 8, "*", ["**87,650", "***8,765", "***876.5", "***87.65", "***8.765", "**0.8765", "*0.08765", "0.008765", "*******0"]),
+            ("", 8, "𐇤", ["𐇤𐇤87,650", "𐇤𐇤𐇤8,765", "𐇤𐇤𐇤876.5", "𐇤𐇤𐇤87.65", "𐇤𐇤𐇤8.765", "𐇤𐇤0.8765", "𐇤0.08765", "0.008765", "𐇤𐇤𐇤𐇤𐇤𐇤𐇤0"]),
+            ("numbering-system/mathsanb", 8, "*", ["**𝟴𝟳,𝟲𝟱𝟬", "***𝟴,𝟳𝟲𝟱", "***𝟴𝟳𝟲.𝟱", "***𝟴𝟳.𝟲𝟱", "***𝟴.𝟳𝟲𝟱", "**𝟬.𝟴𝟳𝟲𝟱", "*𝟬.𝟬𝟴𝟳𝟲𝟱", "𝟬.𝟬𝟬𝟴𝟳𝟲𝟱", "*******𝟬"]),
+            ("currency/GBP unit-width-iso-code", 10, "*", ["GBP\u{A0}87,650.00", "GBP\u{A0}8,765.00", "GBP*876.50", "GBP**87.65", "GBP***8.76", "GBP***0.88", "GBP***0.09", "GBP***0.01", "GBP***0.00"]),
+        ]
+        for (skeleton, width, text, expected) in cases {
+            let padded = try formatter(skeleton, width, text, 1)
+            for (value, result) in zip(descending, expected) { #expect(padded.format(value) == result, "\(skeleton) \(text) \(value)") }
+        }
+        #expect(try formatter("", 8, "*", 0).format(-88.88) == "**-88.88")
+        #expect(try formatter("", 8, "*", 1).format(-88.88) == "-**88.88")
+        #expect(try formatter("percent", 8, "*", 2).format(88.88) == "88.88**%")
+        #expect(try formatter("percent", 8, "*", 3).format(88.88) == "88.88%**")
+        // ICU4C says that this is wrong (13 characters, not 12); the library does the same.
+        #expect(try formatter("currency/GBP unit-width-iso-code", 12, "0", 1).format(514.23) == "GBP\u{A0}000514.23")
+    }
+
+    /// The errors that a skeleton can express: a text that is not a number, and more than 999 digits.
+    @Test func errors() throws {
+        #expect(try #require(numberFormatter(skeleton: "", locale: "en")).format(decimal: "1x2") == nil)
+    }
+
+    /// The limits of each setting: 999 fraction, significant and integer digits, at least 1 significant digit.
+    /// (ICU4C's other limits are of negative arguments, which a skeleton cannot have.) The same as ICU4C for
+    /// these skeletons (compared with its oracle, 98 skeletons).
+    @Test func validRanges() throws {
+        for n in [1, 2, 998, 999, 1000, 1001] {
+            let valid = n <= 999
+            func check(_ skeleton: String, lowest: Int = 0) {
+                #expect((ICUNumberOptions(skeleton: skeleton) != nil) == (valid && n >= lowest), "\(skeleton.prefix(20)) \(n)")
+            }
+            check("." + String(repeating: "0", count: n))
+            check("." + String(repeating: "0", count: n) + "+")
+            check("." + String(repeating: "#", count: n), lowest: 1)
+            check(String(repeating: "@", count: n), lowest: 1)
+            check(String(repeating: "@", count: n) + "+", lowest: 1)
+            check("@" + String(repeating: "#", count: max(0, n - 1)), lowest: 1)
+            check("integer-width/+" + String(repeating: "0", count: n))
+        }
+    }
+}

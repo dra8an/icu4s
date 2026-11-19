@@ -563,7 +563,8 @@ public struct ICUNumberFormatter: Sendable {
             if number.isEmpty { number = digits[0] }
         }
         // "Not a number" counts as zero for the sign, as in ICU4C.
-        let sign = NumberPattern.signType(options.sign, negative: value.isNegative && !value.isNaN, zero: value.isZeroish && !value.isInfinite)
+        // NaN counts as a zero (Signum of ICU4C): "-NaN" with auto and always, "NaN" with except-zero.
+        let sign = NumberPattern.signType(options.sign, negative: value.isNegative, zero: value.isZeroish && !value.isInfinite)
         let perMille = options.unit == .permille
         let hidden = currency != nil && options.currencyWidth == .hidden
         let prefix = pattern.affixText(prefix: true, sign, approximately: approximately, perMilleReplacesPercent: perMille, dropCurrencySigns: hidden, affixSymbols)
