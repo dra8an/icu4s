@@ -67,6 +67,8 @@ They are not in the data of CLDR for these calendars.
 
 The 2 Gregorian eras of the Japanese calendar are not in this list any more: CLDR says that the Japanese calendar inherits them, and the table now has that rule.
 
+**The far ends of the Chinese calendar.** ICU4C's Chinese calendar fails (an error, and no fields: the oracle prints only the literal text) from 2,147,578,099,200 seconds after 1970 (the first day of the Chinese year 70024) on, and before -54,996,148,022,400 seconds (about 1.74 million years BC), where its astronomical computations leave the range of 32-bit numbers. The library gives a date there (`70024 正月 1`). `dtfmttst.cpp` TestChineseCalendar23043 expects that error. The calendar functions have no way to report an error; one would change the C form of the calendars for dates that no app shows.
+
 ## Number formatting
 
 Compared with ICU4C: 133 skeletons × 88 numbers × 960 identifiers (11,235,840 texts), and the symbols and names of 308 currency codes (3,252,480 texts). ICU4C ships no currency names for `sr-Cyrl-ME` and gives those of Serbian in Latin script (2,006 names, and 528 amounts with a currency name). 2 more differences, both where the library is right and ICU4C 80 is not:

@@ -42,7 +42,7 @@ Each step ends with tests and, where ICU4C has the function, a comparison for ev
 - [x] B5. The other calendars, with the calendar code of `icu-swift`
 - [x] B6. Time zones: names (`zones/names`) and rules (`zones/rules`); full and long time styles
 - [x] B7. Skeletons: the best pattern for a skeleton (the date-time pattern generator of ICU), hour cycles
-- [ ] B8. The tests of ICU4C for date formatting, file by file, listed in `Verification/icu4c-tests.md`
+- [x] B8. The tests of ICU4C for date formatting, file by file, listed in `Verification/icu4c-tests.md`
 - 2026-11-16 17:50. B1 to B4 done. Date formatting against ICU4C (Gregorian, 4 date styles, medium and short time, each pair, 16 points in time, all 907 locales): 203,136 of 203,168 the same; the 32 others are fr-ML (known). `swift test`: 38 tests. The cut tests now read `Tests/Golden/cuts.json`, written by `DataBuild/cut_reference.py` (run it after a change of the data). Next: B5, the other calendars.
 - 2026-11-16 18:25. B5 first part: the calendars iso8601, buddhist, roc, japanese (built on the Gregorian calendar, as in ICU4C). Date styles against ICU4C, 907 locales, 23 points in time each: iso8601 all the same; buddhist, roc, japanese the same except known causes (Verification/known-differences.md). The Japanese calendar inherits the Gregorian eras (new rule in the table: a fallback with the bit 128). `swift test`: 40 tests. Next in B5: bring the calendar code of icu-swift (coptic, ethiopic, hebrew, indian, persian, islamic, chinese, dangi). Then weeks (letter Y, w, e), B6, B7.
 - 2026-11-16 18:50. B5 second part: the calendar modules of icu-swift are in `Sources/Calendars`; coptic, ethiopic, ethiopic-amete-alem, indian, persian, hebrew, islamic-civil, islamic-tbla, islamic-umalqura format dates. Against ICU4C, date styles, 907 locales, 30 points in time: each calendar 99.5% or more the same, the rest are the causes in Verification/known-differences.md. Hebrew numerals (he, yi). `swift test`: 41 tests. Open in B5: islamic and islamic-rgsa (ICU4C's moon-age rule is not ported), chinese and dangi (need cyclic names and leap month patterns in the data, the numbering hanidays). Next: weeks (letters Y, w, W, e, c numeric; week data per locale), then B6 time zones, B7 skeletons.
@@ -163,6 +163,13 @@ ICU4C: `numrange_impl.cpp` (NumberRangeFormatter: "3–5 kg", "~5 kg"), `pluralr
 - [x] N8a. Data: the range and "approximately" patterns of each numbering system (CLDR's miscPatterns) in the kind `numbers`; the plural ranges of each language (`supplemental/pluralRanges.xml`) in the kind `plurals`. Compared with ICU4C's locale files and `misc/pluralRanges.txt`.
 - [x] N8b. The formatter (`ICU4SNumbers`): a range of 2 numbers with the settings of a formatter, the collapse of units and currencies (auto, none, unit, all), what an equal or approximately equal pair gives (single value, approximately, range). Oracle: `unumrf` for skeletons × pairs of numbers × 960 identifiers.
 - [x] N8c. ICU4C's tests: `numbertest_range.cpp`.
+
+### Plan of N9, code size (2026-11-18)
+
+Public code stays in an app (decision 74). Since B12 an app with numbers carries the code of ranges even when it formats none.
+
+- [ ] N9a. Number ranges as a product of their own (`ICU4SNumberRanges`): `formatRange`, `ICURangeCollapse`, `ICURangeIdentityFallback`. What stays in `ICU4SNumbers` is `package`. Measure the example apps before and after.
+- [ ] N9b. The operations on units (`ICUMeasureUnit`) the same way, if they cost more than 2 KB in an app that only formats units.
 
 ## Units (plan of 2026-11-17)
 
@@ -297,4 +304,5 @@ ICU4C's tests: `intltest/convtest.cpp` with `testdata/conversion.txt` (data-driv
 - 2026-11-18. B8: `dtfmttst.cpp` TestRelative, TestRelativeClone, TestWallyWedel, and the keyword cases of TestHourCycle (all 16) and TestFormattingLocaleTimeSeparator pass; 43 of its 100 tests ported, 2 open (algorithmic numbering, an out-of-range error).
 - 2026-11-18. B8: `cdattst.c` TestSymbols (the names it reads; not the zodiac names, decision 82) and the formats of TestDateFormat pass; its other open tests parse or read field positions (not applicable).
 - 2026-11-18. B8: the preferred calendars of a locale, in order (decision 83); `ccaltst.c` TestGetKeywordValuesForLocale passes. `region_preferences_icu_data.py` compares the whole lists: 485 of 485 the same. Full pack +2,216 bytes; example app data +98 bytes.
+- 2026-11-18. B8 done (decision 84). Left, as open in `icu4c-tests.md`: calendar arithmetic (decision 76, for the user), the public API of the pattern generator (4 tests of `dtptngts.cpp`, for the user), a numbering system per field (number formatting). Known: ICU4C's error for far Chinese dates. Code size since B12 (the unit example app, stripped): +52.8 KB, of which code +25.8 KB: number ranges about 12 KB in ICU4SNumbers, unit operations and numeric durations 6 KB, keywords and regions 5 KB in core. Next: number formatting, starting with N9 (ranges as a product of their own).
 
