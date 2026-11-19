@@ -187,3 +187,53 @@ import ICU4STestSupport
     }
 }
 
+
+/// cdattst.c TestDateFormat, the formats (udat_open takes the time style first): en-US short and short, fr-FR
+/// medium date and full time, it-IT medium and medium, in America/Los_Angeles. Not here: parsing, the setters.
+@Suite struct ICU4CDateFormatOpenCTests {
+    @Test func TestDateFormat() throws {
+        let date = 837_039_928.046
+        let cases: [(String, ICUDateStyle, ICUDateStyle, String)] = [
+            ("en-US", .short, .short, "7/10/96, 4:05\u{202F}PM"),
+            ("fr-FR", .medium, .full, "10 juil. 1996, 16:05:28 heure d’été du Pacifique nord-américain"),
+            ("it-IT", .medium, .medium, "10 lug 1996, 16:05:28"),
+        ]
+        for (locale, dateStyle, timeStyle, expected) in cases {
+            let formatter = try #require(full.dateFormat.formatter(date: dateStyle, time: timeStyle, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: locale))
+            #expect(formatter.format(secondsSince1970: date, in: ICU4CSetup.zone) == expected, "\(locale)")
+        }
+    }
+}
+
+/// cdattst.c TestSymbols, the counts and the names that it reads (udat_countSymbols, udat_getSymbols). ICU4C's list of
+/// days has an empty item 0; here Sunday is 0. The cyclic years of the Chinese calendar are read through the pattern
+/// letter U. Not here: the names that the test sets, the zodiac names (the data keeps only the cyclic years that U
+/// uses), and the localized pattern letters.
+@Suite struct ICU4CDateSymbolsCTests {
+    func names(_ locale: String, _ calendar: String = "gregorian") throws -> CalendarNames {
+        try #require(full.dateNames.names(forCalendarIdentifier: calendar, inLocaleIdentifier: locale))
+    }
+
+    @Test func TestSymbols() throws {
+        let en = try names("en-US"), fr = try names("fr-FR"), esMX = try names("es-MX"), th = try names("th")
+        #expect(en.eras().count == 2 && en.months().count == 12 && en.months(.abbreviated).count == 12)
+        #expect(en.weekdays().count == 7 && en.weekdays(.abbreviated).count == 7 && en.weekdays(.short).count == 7)
+        #expect(en.dayPeriods().count == 2 && en.quarters().count == 4 && en.quarters(.abbreviated).count == 4)
+        #expect(fr.weekdays()[0] == "dimanche" && en.weekdays()[0] == "Sunday")
+        #expect(fr.weekdays(.abbreviated)[6] == "sam." && fr.weekdays(.short)[6] == "sa" && en.weekdays(.abbreviated)[6] == "Sat")
+        #expect(en.months()[11] == "December" && en.months()[0] == "January")
+        #expect(fr.eras().first { $0.era == 0 }?.name == "av. J.-C.")
+        #expect(en.dayPeriods() == ["AM", "PM"] && en.dayPeriods(.narrow) == ["a", "p"])
+        #expect(fr.months(.abbreviated)[0] == "janv." && en.months(.abbreviated)[11] == "Dec")
+        #expect(fr.quarters()[0] == "1er trimestre" && en.quarters()[3] == "4th quarter")
+        #expect(fr.quarters(.abbreviated)[1] == "T2" && en.quarters(.abbreviated)[2] == "Q3")
+        #expect(esMX.quarters(.narrow, context: .standalone)[1] == "2" && en.quarters(.narrow)[2] == "3")
+        #expect(th.dayPeriods(.wide) == ["ก่อนเที่ยง", "หลังเที่ยง"])
+        // The cyclic years: 1984 is the first of the 60 (甲子), 1983 the last (癸亥); the narrow form is the same.
+        let gmt = try #require(full.timeZones.zone(identifier: "GMT"))
+        for (pattern, year, expected) in [("U", 1984, "甲子"), ("UUUUU", 1983, "癸亥")] {
+            let formatter = try #require(full.dateFormat.formatter(pattern: pattern, calendarIdentifier: "chinese", among: allCalendars, inLocaleIdentifier: "zh"))
+            #expect(formatter.format(secondsSince1970: ICU4CSetup.date(year, 6, 1), in: gmt) == expected, "\(pattern)")
+        }
+    }
+}

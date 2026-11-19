@@ -295,4 +295,5 @@ ICU4C's tests: `intltest/convtest.cpp` with `testdata/conversion.txt` (data-driv
 - 2026-11-18. B8: the keyword sd (decision 80); the keyword cases of `caltest.cpp` TestFirstDayOfWeek pass. Every identifier with 3 values of sd: weeks (621,432) and calendars all the same as ICU4C.
 - 2026-11-18. B8: time styles of identifiers outside the data (decision 81); `dtptngts.cpp` test_jConsistencyOddLocales, testJjMapping, testRegionOverride, test20640_HourCyclArsEnNH pass.
 - 2026-11-18. B8: `dtfmttst.cpp` TestRelative, TestRelativeClone, TestWallyWedel, and the keyword cases of TestHourCycle (all 16) and TestFormattingLocaleTimeSeparator pass; 43 of its 100 tests ported, 2 open (algorithmic numbering, an out-of-range error).
+- 2026-11-18. B8: `cdattst.c` TestSymbols (the names it reads; not the zodiac names, decision 82) and the formats of TestDateFormat pass; its other open tests parse or read field positions (not applicable).
 
