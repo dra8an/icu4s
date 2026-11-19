@@ -246,7 +246,7 @@ icu $W/icu_pattern gregorian "$WEEK_PATTERN EEEE" $(cat $W/week-instants.txt) < 
 python3 -I -B Verification/compare_lines.py $W/rg-weeks-swift.txt $W/rg-weeks-icu.txt
 # Identifiers that the data does not have, with a region ("fr-TH"): ICU4C takes the preferences of that region.
 echo
-echo "== identifiers outside the data: each language with 9 regions; the calendar, the week fields, the best patterns =="
+echo "== identifiers outside the data: each language with 9 regions; the calendar, the week fields, the best patterns, the styles =="
 awk 'NR==FNR {have[$0]=1; next} !/-/ && $0!="und" {split("TH IR DE US GB JP IN AF SA", r, " "); for (i=1;i<=9;i++) {id=$0"-"r[i]; if (!(id in have)) print id}}' $W/locales.txt $W/locales.txt > $W/outside.txt
 $VERIFY calendar-of < $W/outside.txt > $W/outside-calendar-swift.txt
 icu $W/icu_calendar_type < $W/outside.txt > $W/outside-calendar-icu.txt
@@ -257,6 +257,9 @@ python3 -I -B Verification/compare_lines.py $W/outside-weeks-swift.txt $W/outsid
 $VERIFY skeletons gregorian Verification/skeletons.txt < $W/outside.txt > $W/outside-skeletons-swift.txt
 icu $W/icu_skeletons gregorian Verification/skeletons.txt < $W/outside.txt > $W/outside-skeletons-icu.txt
 python3 -I -B Verification/compare_lines.py $W/outside-skeletons-swift.txt $W/outside-skeletons-icu.txt | cut -c1-300
+$VERIFY format gregorian 0 1700000000 < $W/outside.txt > $W/outside-styles-swift.txt
+icu $W/icu_format gregorian 0 1700000000 < $W/outside.txt > $W/outside-styles-icu.txt
+python3 -I -B Verification/compare_lines.py $W/outside-styles-swift.txt $W/outside-styles-icu.txt | cut -c1-300
 # The keyword fw: the first day of the week, every identifier with 3 values.
 echo
 echo "== the keyword fw: the pattern \"$WEEK_PATTERN EEEE\", every identifier with fw mon, sat, sun, the Gregorian calendar =="

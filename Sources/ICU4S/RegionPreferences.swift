@@ -57,8 +57,12 @@ struct RegionPreferences {
         if let subtag = parts.dropFirst().first(where: { part in
             (part.count == 2 && part.allSatisfy(\.isLetter)) || (part.count == 3 && part.allSatisfy(\.isNumber))
         }) {
-            // Only a region that the table has (a cut has the regions of the app's configuration).
-            return !isExact && (0...3).contains(where: { text(subtag, $0) != nil }) ? subtag : nil
+            guard !isExact else { return nil }
+            // A region that the table has (a cut has the regions of the app's configuration); or a subtag that is not a
+            // valid region ("XZ"), which has the values of the world in ICU4C. A valid region that a cut left out: nil.
+            if (0...3).contains(where: { text(subtag, $0) != nil }) { return subtag }
+            if text(0) != nil, region(ofKeyword: subtag.lowercased() + "zzzz") == nil { return subtag }
+            return nil
         }
         return subdivision ? region(ofKeyword: keywords["sd"]) : nil
     }

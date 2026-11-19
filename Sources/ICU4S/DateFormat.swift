@@ -553,6 +553,21 @@ extension ICUDateFormat {
         return table.find(from: place.start, key: 4).map { table.string($0.reference) } ?? "gregorian"
     }
 
+    /// True when the lookup of an identifier starts at a locale of another region or language than the identifier's
+    /// (SimpleDateFormat::construct of ICU4C, which then makes the time styles with the pattern generator).
+    static func fallsBackAcross(_ identifier: String, _ place: LocaleStart) -> Bool {
+        guard !place.isExact else { return false }
+        let parts = canonicalLocale(identifier).split(separator: "-").map(String.init)
+        guard let language = parts.first, language != "und" else { return false }
+        func region(_ items: [String]) -> String? {
+            items.dropFirst().first { ($0.count == 2 && $0.allSatisfy(\.isLetter)) || ($0.count == 3 && $0.allSatisfy(\.isNumber)) }
+        }
+        let found = place.found.split(separator: "-").map(String.init)
+        if found.first != language { return true }
+        if let wanted = region(parts), region(found) != wanted { return true }
+        return false
+    }
+
     package func chosen(_ identifier: String, _ calendars: [ICUCalendarIdentifier]) -> ICUCalendarIdentifier? {
         let wanted = identifier.lowercased()
         return calendars.first { String(cString: $0.identifier) == wanted }
@@ -619,9 +634,11 @@ extension ICUDateFormat {
         /// The time style when the identifier has the keyword hc or rg: ICU4C's SimpleDateFormat then makes it with a
         /// pattern generator without the standard patterns, from the skeleton of the style. (ICU4C leaves out an
         /// identifier that is literally "und"; "und-u-hc-h23" is root in BCP 47, "" for ICU4C, and has the generator.)
+        /// So does it when the data has the locale only through an identifier of another region or language ("en-RO" is
+        /// "en"; "xz" is root), as ICU4C compares its valid locale with the identifier.
         func generatedTime(_ style: ICUDateStyle) -> String? {
             let keywords = LocaleKeywords(locale)
-            guard keywords["hc"] != nil || keywords["rg"] != nil else { return nil }
+            guard keywords["hc"] != nil || keywords["rg"] != nil || ICUDateFormat.fallsBackAcross(locale, place) else { return nil }
             let generator = PatternGenerator(patterns: patterns, patternsStart: place.start, names: names, numbers: numbers,
                                              numbersStart: numbersPlace.start, calendarCode: names.calendarCode, standardPatterns: false)
             return generator.bestPattern(["jmmsszzzz", "jmmssz", "jmmss", "jmm"][style.rawValue])

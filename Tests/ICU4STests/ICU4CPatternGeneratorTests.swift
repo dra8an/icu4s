@@ -148,3 +148,57 @@ import ICU4STestSupport
         }
     }
 }
+
+/// The tests of dtptngts.cpp with locale keywords and regions. ICU4C's default hour cycle is the hour letter of "j"
+/// here (h is 12, H is 23).
+@Suite struct ICU4CPatternGeneratorRegionTests {
+    func best(_ locale: String, _ skeleton: String) throws -> String {
+        try #require(full.dateFormat.formatter(skeleton: skeleton, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: locale)).pattern
+    }
+
+    @Test func testRegionOverride() throws {
+        let cases = [("en_US", "h:mm\u{202F}a"), ("en_GB", "HH:mm"), ("en_US@rg=GBZZZZ", "HH:mm"), ("en_US@hours=h23", "HH:mm")]
+        for (locale, pattern) in cases { #expect(try best(locale, "jmm") == pattern, "\(locale)") }
+    }
+
+    /// ars (an alias of ar-SA), en_NH (a deprecated region: the region of en), cn_ZH (no data: root), ja_TRADITIONAL.
+    @Test func test20640_HourCyclArsEnNH() throws {
+        let cases = [("ars", "h\u{202F}a", "h:mm a"), ("en_NH", "h\u{202F}a", "h:mm\u{202F}a"), ("cn_ZH", "HH", "HH:mm"), ("ja_TRADITIONAL", "H時", "H:mm")]
+        for (locale, j, time) in cases {
+            #expect(try best(locale, "j") == j, "\(locale)")
+            let formatter = try #require(full.dateFormat.formatter(time: .short, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: locale))
+            #expect(formatter.pattern == time, "\(locale) time")
+        }
+    }
+}
+
+extension ICU4CPatternGeneratorRegionTests {
+    /// The short time style, the formatter for the skeleton "jm" and the best pattern agree, also for identifiers
+    /// that the data does not have (another region, an unknown region, an unknown language) and for alias locales.
+    @Test func test_jConsistencyOddLocales() throws {
+        for locale in ["en", "ro", "en-RO", "ro-US", "en-XZ", "ro-XZ", "xz-RO", "xz-US", "xz", "xz-ZX", "ars", "wuu"] {
+            let time = try #require(full.dateFormat.formatter(time: .short, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: locale))
+            #expect(time.pattern == (try best(locale, "jm")), "\(locale)")
+        }
+    }
+
+    /// The hour letter of "j" (h, H, K or k, whichever comes first in "HhKk") is in the short time style: de-US, and
+    /// every locale of the data (ICU4C skips ku-Latn-IQ, a known issue of CLDR).
+    @Test func testJjMapping() throws {
+        #expect(try best("de-US", "j").contains("h"))
+        var wrong: [String] = []
+        for locale in full.data.locales.locales where locale != "ku-Latn-IQ" {
+            let j = try best(locale, "j")
+            let time = try #require(full.dateFormat.formatter(time: .short, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: locale)).pattern
+            func letters(_ pattern: String) -> String {
+                var out = "", quoted = false
+                for character in pattern {
+                    if character == "'" { quoted.toggle() } else if !quoted { out.append(character) }
+                }
+                return out
+            }
+            if let hour = "HhKk".first(where: { letters(j).contains($0) }), !letters(time).contains(hour) { wrong.append("\(locale): j \(j), time \(time)") }
+        }
+        #expect(wrong.isEmpty, "\(wrong.prefix(5))")
+    }
+}

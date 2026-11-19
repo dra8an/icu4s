@@ -216,7 +216,7 @@ compared: 1242864 (locales: 5754). The same: 1242648. Different: 216
     locales with a difference: 1. und-u-rg-zzzzzz 216
     by style: Y w W e c F D u EEEE 216
 
-== identifiers outside the data: each language with 9 regions; the calendar, the week fields, the best patterns ==
+== identifiers outside the data: each language with 9 regions; the calendar, the week fields, the best patterns, the styles ==
 calendars compared: 2202. Different: 0
 compared: 475632 (locales: 2202). The same: 474768. Different: 864
     locales with a difference: 4. az-IR 216, kk-AF 216, kk-IR 216, ku-IR 216
@@ -224,9 +224,15 @@ compared: 475632 (locales: 2202). The same: 474768. Different: 864
 compared: 193776 (locales: 2202). The same: 193471. Different: 305
     locales with a difference: 8. kk-IR 50, kk-AF 47, az-IR 45, ku-IR 42, es-JP 33, zh-GB 30, zh-TH 30, zh-US 28
     by style: Bhm 3, C 6, CCCm 3, Cm 3, EBhm 3, EEEEjm 3, EHm 4, Ed 6, Ehm 4, Ejm 3, GGGGyMd 7, Gy 2, GyMMM 4, GyMMMEd 7, GyMMMd 5, H 4, HHmm 1, Hm 1, Hms 1, Hmz 4, J 4, Jm 1, MEd 7, MMMEd 4, MMMMEEEEd 3, MMMMd 4, MMMd 4, MMMdjm 5, MMdd 4, Md 4, dMMMMy 4, h 3, hhmm 4, hm 4, hms 4, hmsz 7, j 4, jj 4,
+compared: 61656 (locales: 2202). The same: 61520. Different: 136
+    locales with a difference: 8. az-IR 24, kk-AF 24, kk-IR 24, ku-IR 24, es-JP 10, zh-GB 10, zh-TH 10, zh-US 10
+    by style: d0 14, d0t2 15, d0t3 15, d1 8, d1t2 9, d1t3 9, d2 8, d2t2 9, d2t3 9, d3 8, d3t2 15, d3t3 15, t2 1, t3 1
 
 == the keyword fw: the pattern "Y w W e c F D u EEEE", every identifier with fw mon, sat, sun, the Gregorian calendar ==
 compared: 621432 (locales: 2877). The same: 621432. Different: 0
+-- the keyword sd (a subdivision: its region when the identifier has none), every identifier with 3 values; the week fields and the calendar:
+compared: 621432 (locales: 2877). The same: 621432. Different: 0
+calendars compared: 2877. Different: 0
 -- the same with fw and rg in the ISO 8601 calendar (Monday, unless the locale has fw or rg):
 compared: 1864296 (locales: 8631). The same: 1864080. Different: 216
     locales with a difference: 1. und-u-rg-zzzzzz 216
