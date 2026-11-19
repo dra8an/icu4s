@@ -5,7 +5,7 @@ import Foundation
 import Testing
 @testable import ICU4S
 @testable import ICU4SNumbers
-import ICU4SNumberRanges
+@testable import ICU4SNumberRanges
 import ICU4SUnits
 import ICU4STestSupport
 
@@ -423,5 +423,55 @@ import ICU4STestSupport
             if text != fields[3] { wrong.append("\(fields[0]) \(fields[1]) \(fields[2]): \(text), ICU4C \(fields[3])") }
         }
         #expect(wrong.isEmpty, "\(wrong.count): \(wrong.prefix(5))")
+    }
+}
+
+/// cpluralrulestest.c, the C API of plural rules. A number formatted with "#0.00" ("1.00") has the form of its text.
+@Suite struct ICU4CPluralRulesCTests {
+    @Test func TestPluralRules() throws {
+        let cases: [(String, Double, String, String)] = [
+            ("en", 0, "other", "other"), ("en", 0.5, "other", "other"), ("en", 1, "one", "other"), ("en", 1.5, "other", "other"), ("en", 2, "other", "other"),
+            ("fr", 0, "one", "one"), ("fr", 0.5, "one", "one"), ("fr", 1, "one", "one"), ("fr", 1.5, "one", "one"), ("fr", 2, "other", "other"),
+            ("ru", 0, "many", "other"), ("ru", 0.5, "other", "other"), ("ru", 1, "one", "other"), ("ru", 1.5, "other", "other"), ("ru", 2, "few", "other"),
+            ("ru", 5, "many", "other"), ("ru", 10, "many", "other"), ("ru", 11, "many", "other"),
+        ]
+        for (locale, value, plain, twoDecimals) in cases {
+            let rules = full.pluralRules.rules(inLocaleIdentifier: locale)
+            #expect(rules.category(for: value).rawValue == plain, "\(locale) \(value)")
+            let text = try #require(numberFormatter(skeleton: ".00 group-off", locale: "en")).format(value)
+            #expect(rules.category(forDecimal: text)?.rawValue == twoDecimals, "\(locale) \(text)")
+        }
+    }
+
+    @Test func TestOrdinalRules() throws {
+        #expect(full.pluralRules.rules(.ordinal, inLocaleIdentifier: "en").category(for: 2) == .two)
+    }
+
+    @Test func TestGetKeywords() throws {
+        let cases: [(String, Set<String>)] = [
+            ("zh", ["other"]), ("en", ["one", "other"]), ("fr", ["one", "many", "other"]), ("lv", ["zero", "one", "other"]),
+            ("hr", ["one", "few", "other"]), ("sl", ["one", "two", "few", "other"]), ("he", ["one", "two", "other"]),
+            ("cs", ["one", "few", "many", "other"]), ("ar", ["zero", "one", "two", "few", "many", "other"]),
+        ]
+        for (locale, expected) in cases {
+            #expect(Set(full.pluralRules.rules(inLocaleIdentifier: locale).categories.map(\.rawValue)) == expected, "\(locale)")
+        }
+    }
+
+    /// 100.2 formatted with ".00" is "100,20" in hr: "other".
+    @Test func TestFormatted() throws {
+        let text = try #require(numberFormatter(skeleton: ".00 group-off", locale: "en")).format(100.2)
+        #expect(full.pluralRules.rules(inLocaleIdentifier: "hr").category(forDecimal: text) == .other)
+    }
+
+    /// 102–201 in sl: "two" and "one" give "few" (the plural ranges of the language).
+    @Test func TestSelectRange() throws {
+        let rules = full.pluralRules.rules(inLocaleIdentifier: "sl")
+        var options = ICUNumberOptions()
+        options.selectsPluralForms = true
+        let formatter = full.compactNumberFormat.resolve(options, "sl")
+        let index = { (c: ICUPluralCategory) in ICUPluralCategory.allCases.firstIndex(of: c)! }
+        let range = formatter.pluralRange(index(rules.category(for: 102)), index(rules.category(for: 201)))
+        #expect(ICUPluralCategory.allCases[range] == .few)
     }
 }
