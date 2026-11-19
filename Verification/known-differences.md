@@ -120,4 +120,3 @@ One thing is the same as ICU4C 80 and not as CLDR describes it: with dialect nam
 |---|---|
 | The calendar `generic` | ICU4C has no such calendar |
 | Stand-alone am/pm and the other day periods as names | ICU4C has no function that gives them. The pattern letter B is compared through the time formats of `zh-Hant`. |
-| The generic names of a zone (the letters v and VVVV) | not yet done (step B6c) |
