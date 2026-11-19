@@ -388,7 +388,17 @@ What it touches: 71 type names (about 3,600 uses), 27 of them from the generated
 The user's direction (decision 101; the document `~/Projects/dra8an/Docs/Icu4Swift/API direction 2026-11-19.md`, which extends the master plan): simple, basic APIs that are atomic operations and building blocks, not a copy of Foundation's wide APIs. ICU4C and ICU4X went different ways (a mutable Calendar object with add and roll against date values with Temporal arithmetic; any pattern against field sets); the document has the facts, checked in ICU4C 80 and ICU4X 2.4.0. ICU4C's output stays the bar; the shape of the API changes.
 
 - [x] D1. Check the user's understanding of ICU4C and ICU4X (calendars, date formatting, numbers) and write the direction down.
-- [ ] D2. The user's answers to the open questions of the document (arithmetic rules, field sets for dates, number values, what stays a port of ICU4C's API, the audit).
-- [ ] D3. Measure where ICU4C's add and Temporal's add differ (single-field adds against one duration, leap months, the difference of 2 dates), for question 1.
+- [ ] D2. The user's answers to the open questions of the document. Answered: 1, arithmetic as ICU4X and Temporal (decision 102). Open: field sets for dates, number values, what stays a port of ICU4C's API, the audit.
+- [ ] D3. Measure where ICU4C's add and Temporal's add differ (single-field adds against one duration, leap months, the difference of 2 dates): no longer needed for the decision; to do for `known-differences.md` when the arithmetic is in.
 - [ ] D4. A design of the public API of each component on the agreed principles, with the current API mapped to it; then the changes, one component at a time.
 - [ ] D5. The audit of ICU4C's tests again: the tests of ICU4C's object APIs become "not applicable by design".
+
+## Calendar arithmetic (plan of 2026-11-19, decision 102)
+
+Dates as values, as ICU4X: made from fields at once (overflow constrain or reject), changed only by adding a duration (Temporal rules), `until` for the duration between 2 dates. No setters, no roll, no lenient fields.
+
+- [ ] A1. The public API, for the user to approve before code: the date value and its name (the calendar engines call it `Date`, which Foundation has; the 5 Foundation names kept `ICU`, decision 100), a date from fields, `added`, `until`, the duration, the options and errors; which product has it.
+- [ ] A2. The code: icu-swift's `DateArithmetic` (475 lines, from ICU4X's calendar_arithmetic.rs) into `Sources/CalendarEngines`, as the other engines, and the public API of A1 on it, for all 19 calendars.
+- [ ] A3. ICU4X's tests: `components/calendar/src/tests/arithmetic.rs` and its 51 snapshot files (each calendar), `tests/arithmetic.rs`, `extrema.rs`, `continuity_test.rs`, as golden files taken out by a script, and icu-swift's `DateArithmeticTests`.
+- [ ] A4. An ICU4X oracle, as the ICU4C oracle: a small Rust program on the clone of ICU4X (the Rust tools are in `~/.cargo/bin`; building needs ICU4X's crates, so ask the user first).
+- [ ] A5. ICU4C's tests that turn valid fields into a date (calcasts, dadrcal, the other direction of incaltst) on "a date from fields"; the audit's 188 calendar tests to "not applicable by design" where they test add, roll, set or limits.
