@@ -976,3 +976,137 @@ extension ICU4CNumberFormatCnumTests {
         #expect(try DecimalFormatModel("*x#,###,###,##0.0#;*x(###,###,##0.0#)", "en-US").format(-10456.37) == "xxxxx(10,456.37)")
     }
 }
+
+/// numfmtspectest.cpp: DecimalFormat with a pattern and the symbols of fr-FR (`assertPatternFr`). ICU4C's test
+/// changes each no-break space of the text into a space; so does `fr`.
+@Suite struct ICU4CNumberFormatSpecificationTests {
+    /// The symbols of a locale bring its currency (EUR for fr-FR), for a pattern with "¤".
+    func fr(_ pattern: String, _ value: Double) throws -> String {
+        var format = try DecimalFormatModel(pattern, "fr-FR")
+        if pattern.contains("\u{A4}") { format.currency = full.currencyFormat.localCurrencyCode(inLocaleIdentifier: "fr-FR") }
+        return format.format(value).replacingOccurrences(of: "\u{A0}", with: " ")
+    }
+
+    @Test func TestBasicPatterns() throws {
+        let cases: [(String, Double, String)] = [
+            ("1\u{202F}234,57", 1234.567, "#,##0.##"),
+            ("1234,57", 1234.567, "0.##"),
+            ("1235", 1234.567, "0"),
+            ("1\u{202F}234,567", 1234.567, "#,##0.###"),
+            ("1234,567", 1234.567, "###0.#####"),
+            ("1234,5670", 1234.567, "###0.0000#"),
+            ("01234,5670", 1234.567, "00000.0000"),
+            ("1\u{202F}234,57 \u{20AC}", 1234.567, "#,##0.00 \u{A4}"),
+        ]
+        for (expected, value, pattern) in cases { #expect(try fr(pattern, value) == expected, "\(pattern) \(value)") }
+    }
+
+    @Test func TestRounding() throws {
+        let cases: [(String, Double, String)] = [
+            ("1,0", 1.25, "0.5"),
+            ("2,0", 1.75, "0.5"),
+            ("-1,0", -1.25, "0.5"),
+            ("-02,0", -1.75, "00.5"),
+            ("0", 2.0, "4"),
+            ("8", 6.0, "4"),
+            ("8", 10.0, "4"),
+            ("99,90", 99.0, "2.70"),
+            ("273,00", 272.0, "2.73"),
+            ("1\u{202F}03,60", 104.0, "#,#3.70"),
+        ]
+        for (expected, value, pattern) in cases { #expect(try fr(pattern, value) == expected, "\(pattern) \(value)") }
+    }
+
+    @Test func TestSignificantDigits() throws {
+        let cases: [(String, Double, String)] = [
+            ("1230", 1234.0, "@@@"),
+            ("1\u{202F}234", 1234.0, "@,@@@"),
+            ("1\u{202F}235\u{202F}000", 1234567.0, "@,@@@"),
+            ("1\u{202F}234\u{202F}567", 1234567.0, "@@@@,@@@"),
+            ("12\u{202F}34\u{202F}567,00", 1234567.0, "@@@@,@@,@@@"),
+            ("12\u{202F}34\u{202F}567,0", 1234567.0, "@@@@,@@,@@#"),
+            ("12\u{202F}34\u{202F}567", 1234567.0, "@@@@,@@,@##"),
+            ("12\u{202F}34\u{202F}567", 1234567.001, "@@@@,@@,@##"),
+            ("12\u{202F}34\u{202F}567", 1234567.001, "@@@@,@@,###"),
+            ("1\u{202F}200", 1234.0, "#,#@@"),
+        ]
+        for (expected, value, pattern) in cases { #expect(try fr(pattern, value) == expected, "\(pattern) \(value)") }
+    }
+
+    @Test func TestScientificNotation() throws {
+        let cases: [(String, Double, String)] = [
+            ("1,23E4", 12345.0, "0.00E0"),
+            ("123,00E2", 12300.0, "000.00E0"),
+            ("123,0E2", 12300.0, "000.0#E0"),
+            ("123,0E2", 12300.1, "000.0#E0"),
+            ("123,01E2", 12301.0, "000.0#E0"),
+            ("123,01E+02", 12301.0, "000.0#E+00"),
+            ("12,3E3", 12345.0, "##0.00E0"),
+            ("12,300E3", 12300.1, "##0.0000E0"),
+            ("12,30E3", 12300.1, "##0.000#E0"),
+            ("12,301E3", 12301.0, "##0.000#E0"),
+            ("1,25E4", 12301.2, "0.05E0"),
+            ("170,0E-3", 0.17, "##0.000#E0"),
+        ]
+        for (expected, value, pattern) in cases { #expect(try fr(pattern, value) == expected, "\(pattern) \(value)") }
+    }
+
+    @Test func TestPercent() throws {
+        let cases: [(String, Double, String)] = [
+            ("57,3%", 0.573, "0.0%"),
+            ("%57,3", 0.573, "%0.0"),
+            ("p%p57,3", 0.573, "p%p0.0"),
+            ("p%p0,6", 0.573, "p'%'p0.0"),
+            ("%3,260", 0.0326, "%@@@@"),
+            ("%1\u{202F}540", 15.43, "%#,@@@"),
+            ("%1\u{202F}656,4", 16.55, "%#,##4.1"),
+            ("%16,3E3", 162.55, "%##0.00E0"),
+        ]
+        for (expected, value, pattern) in cases { #expect(try fr(pattern, value) == expected, "\(pattern) \(value)") }
+    }
+
+    @Test func TestPerMilli() throws {
+        let cases: [(String, Double, String)] = [
+            ("573,0\u{2030}", 0.573, "0.0\u{2030}"),
+            ("\u{2030}573,0", 0.573, "\u{2030}0.0"),
+            ("p\u{2030}p573,0", 0.573, "p\u{2030}p0.0"),
+            ("p\u{2030}p0,6", 0.573, "p'\u{2030}'p0.0"),
+            ("\u{2030}32,60", 0.0326, "\u{2030}@@@@"),
+            ("\u{2030}15\u{202F}400", 15.43, "\u{2030}#,@@@"),
+            ("\u{2030}16\u{202F}551,7", 16.55, "\u{2030}#,##4.1"),
+            ("\u{2030}163E3", 162.55, "\u{2030}##0.00E0"),
+        ]
+        for (expected, value, pattern) in cases { #expect(try fr(pattern, value) == expected, "\(pattern) \(value)") }
+    }
+
+    @Test func TestPadding() throws {
+        let cases: [(String, Double, String)] = [
+            ("$***1\u{202F}234", 1234.0, "$**####,##0"),
+            ("xxx$1\u{202F}234", 1234.0, "*x$####,##0"),
+            ("1\u{202F}234xxx$", 1234.0, "####,##0*x$"),
+            ("1\u{202F}234$xxx", 1234.0, "####,##0$*x"),
+            ("ne1\u{202F}234nx", -1234.0, "####,##0$*x;ne#n"),
+            ("n1\u{202F}234*xx", -1234.0, "####,##0$*x;n#'*'"),
+            ("yyyy%432,6", 4.33, "*y%4.2######"),
+            ("EUR *433,00", 433.0, "\u{A4}\u{A4} **####0.00"),
+            ("EUR *433,00", 433.0, "\u{A4}\u{A4} **#######0"),
+        ]
+        for (expected, value, pattern) in cases { #expect(try fr(pattern, value) == expected, "\(pattern) \(value)") }
+        // A currency set into the format (setCurrency), and the currency of the symbols of en-US.
+        var yen = try DecimalFormatModel("\u{A4}\u{A4} **#######0", "fr")
+        yen.currency = "JPY"
+        #expect(yen.format(433.22) == "JPY ****433")
+        var dollar = try DecimalFormatModel("\u{A4}\u{A4} **#######0;\u{A4}\u{A4} (#)", "en-US")
+        dollar.currency = "USD"
+        #expect(dollar.format(-433.22) == "USD (433.22)")
+    }
+
+    /// The minimum and maximum digits of the integer, set into "#,##0.##".
+    @Test func TestNfSetters() throws {
+        var format = try DecimalFormatModel("#,##0.##", "fr-FR")
+        format.properties.setMaximumIntegerDigits(5)
+        format.properties.setMinimumIntegerDigits(4)
+        #expect(format.format(1234567.89).replacingOccurrences(of: "\u{A0}", with: " ") == "34\u{202F}567,89")
+        #expect(format.format(34.56).replacingOccurrences(of: "\u{A0}", with: " ") == "0\u{202F}034,56")
+    }
+}

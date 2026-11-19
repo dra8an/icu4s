@@ -191,6 +191,15 @@ Decision 90.
 - [x] N11c. Use: a number formatter with such a system (ICU4C's NumberFormat gives the rule-based format), the digits of a date, the fields of a date pattern ("y=hanidec;M=hans"). Oracle: ICU4C for each system, numbers and locales.
 - [x] N11d. ICU4C's tests: `numfmtst.cpp` TestNumberingSystems (the rule cases), Test22088_Ethiopic; `dtfmttst.cpp` TestFormalChineseDate.
 
+### Plan of N12, the last open number files of ICU4C (2026-11-18)
+
+The rows of `Verification/icu4c-tests.md` that were still "open", for what they format.
+
+- [x] N12a. `numfmtspectest.cpp` (DecimalFormat patterns with the symbols of fr-FR).
+- [ ] N12b. `dcfmapts.cpp` and `dcfmtest.cpp` (with its data file `dcfmtest.txt`).
+- [ ] N12c. `numrgts.cpp` (about 70 regressions of NumberFormat): the cases that format.
+- [ ] N12d. `plurults.cpp`, `pluralmaptest.cpp`, `plurfmts.cpp`: the plural rules and their selection; and the formatting cases of `numbertest_parse.cpp`.
+
 ## Units (plan of 2026-11-17)
 
 What ICU4C has: `number_longnames.cpp` (the patterns of a unit and of compound units), `measunit_extra.cpp` (unit identifiers: `meter-per-second`, `square-kilometer`), `units_*.cpp` and `number_usageprefs.cpp` (conversion, and the unit that a region prefers for a usage), `measfmt.cpp` (the older `MeasureFormat`). Data: `units` of each locale in CLDR (long, short, narrow; plural forms; grammatical cases and gender for compound units), `units.xml` (conversion, preferences), `grammaticalFeatures.xml`.
@@ -346,3 +355,4 @@ ICU4C's tests: `intltest/convtest.cpp` with `testdata/conversion.txt` (data-driv
 - 2026-11-18. B15, dates: `miscdtfm.cpp` test4117335 ported; `tsdtfmsy.cpp`, `tsdate.cpp`, `cgendtst.c` listed (not applicable). Next: the number files.
 - 2026-11-18. B15, numbers: `cnmdptst.c` ported in part (6 tests, all pass). `cpluralrulestest.c` ported (5 tests). `unumberformattertst.c` ported in part (5 tests). `unumberrangeformattertst.c`, `currtest.c` ported in part; `scientificnumberformattertest.cpp` open for the user (decision 97); `itrbnf.cpp` not done (spelled-out numbers). `cnumtst.c`: 14 tests (`ICU4CNumberFormatCnumTests`). `tsnmfmt.cpp`, `nmfmapts.cpp` listed (not applicable). Units: `tufmtts.cpp` ported in part (3 tests). B15 done: every ICU4C test file near the 5 components is in the table now.
 - 2026-11-18. B16 done (decision 98): the date styles of the other calendars now differ from ICU4C only in the 7 known records (were 822 to 914 lines of 120,000 each); best patterns, Japanese 394 → 251, Hebrew 348 → 303. Left: 3 locales whose generic list ICU has but CLDR's files do not show (`es-419`, `kn`, `ks-Deva`), in `known-differences.md`.
+- 2026-11-18. N12a: `numfmtspectest.cpp` ported (8 tests, all pass).
