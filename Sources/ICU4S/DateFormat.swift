@@ -568,14 +568,14 @@ extension ICUDateFormat {
 
     /// True when the lookup of an identifier starts at a locale of another region or language than the identifier's
     /// (SimpleDateFormat::construct of ICU4C, which then makes the time styles with the pattern generator).
-    static func fallsBackAcross(_ identifier: String, _ place: LocaleStart) -> Bool {
-        guard !place.isExact else { return false }
+    static func fallsBackAcross(_ identifier: String, _ place: LocaleStart, aliasOf: String? = nil) -> Bool {
+        guard !place.isExact || aliasOf != nil else { return false }
         let parts = canonicalLocale(identifier).split(separator: "-").map(String.init)
         guard let language = parts.first, language != "und" else { return false }
         func region(_ items: [String]) -> String? {
             items.dropFirst().first { ($0.count == 2 && $0.allSatisfy(\.isLetter)) || ($0.count == 3 && $0.allSatisfy(\.isNumber)) }
         }
-        let found = place.found.split(separator: "-").map(String.init)
+        let found = (aliasOf ?? place.found).split(separator: "-").map(String.init)
         if found.first != language { return true }
         if let wanted = region(parts), region(found) != wanted { return true }
         return false
@@ -615,7 +615,14 @@ extension ICUDateFormat {
         // The keyword rg, or the region of an identifier that the data does not have: the week and the hour cycle of the
         // region (the language stays the locale's).
         let preferences = RegionPreferences(table: regions, locales: locales)
-        let exact = LocaleStart(table: namesTable, kind: "dates/names", identifier: locale).isExact
+        let namesPlace = LocaleStart(table: namesTable, kind: "dates/names", identifier: locale)
+        let exact = namesPlace.isExact
+        // An alias record (item 7, its own entry: "iw", "zh-US"): another name of its parent, whose data ICU4C uses
+        // as its valid locale.
+        var aliasOf: String?
+        if exact, let start = namesPlace.start, namesTable.reference(locale: start, key: 7) != nil, let parent = namesTable.locales.parent(start) {
+            aliasOf = namesTable.locales.name(parent)
+        }
         if let region = preferences.region(of: locale, keywords: names.keywords, isExact: exact, subdivision: true) {
             names.regionWeekRule = preferences.weekRule(region)
         }
@@ -653,7 +660,7 @@ extension ICUDateFormat {
         /// "en"; "xz" is root), as ICU4C compares its valid locale with the identifier.
         func generatedTime(_ style: ICUDateStyle) -> String? {
             let keywords = LocaleKeywords(locale)
-            guard keywords["hc"] != nil || keywords["rg"] != nil || ICUDateFormat.fallsBackAcross(locale, place) else { return nil }
+            guard keywords["hc"] != nil || keywords["rg"] != nil || ICUDateFormat.fallsBackAcross(locale, place, aliasOf: aliasOf) else { return nil }
             let generator = PatternGenerator(patterns: patterns, patternsStart: place.start, names: names, numbers: numbers,
                                              numbersStart: numbersPlace.start, calendarCode: names.calendarCode, standardPatterns: false)
             return generator.bestPattern(["jmmsszzzz", "jmmssz", "jmmss", "jmm"][style.rawValue])

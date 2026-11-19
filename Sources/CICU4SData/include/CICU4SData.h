@@ -2667,10 +2667,16 @@ extern const char icu4s_locale_az_Cyrl[];
 static inline icu4s_locale icu4s_locale_az_Cyrl_value(void) ICU4S_NAME("getter:ICULocale.az_Cyrl()") { icu4s_locale value = { icu4s_locale_az_Cyrl }; return value; }
 extern const char icu4s_locale_az_Cyrl_AZ[];
 static inline icu4s_locale icu4s_locale_az_Cyrl_AZ_value(void) ICU4S_NAME("getter:ICULocale.az_Cyrl_AZ()") { icu4s_locale value = { icu4s_locale_az_Cyrl_AZ }; return value; }
+extern const char icu4s_locale_az_IQ[];
+static inline icu4s_locale icu4s_locale_az_IQ_value(void) ICU4S_NAME("getter:ICULocale.az_IQ()") { icu4s_locale value = { icu4s_locale_az_IQ }; return value; }
+extern const char icu4s_locale_az_IR[];
+static inline icu4s_locale icu4s_locale_az_IR_value(void) ICU4S_NAME("getter:ICULocale.az_IR()") { icu4s_locale value = { icu4s_locale_az_IR }; return value; }
 extern const char icu4s_locale_az_Latn[];
 static inline icu4s_locale icu4s_locale_az_Latn_value(void) ICU4S_NAME("getter:ICULocale.az_Latn()") { icu4s_locale value = { icu4s_locale_az_Latn }; return value; }
 extern const char icu4s_locale_az_Latn_AZ[];
 static inline icu4s_locale icu4s_locale_az_Latn_AZ_value(void) ICU4S_NAME("getter:ICULocale.az_Latn_AZ()") { icu4s_locale value = { icu4s_locale_az_Latn_AZ }; return value; }
+extern const char icu4s_locale_az_RU[];
+static inline icu4s_locale icu4s_locale_az_RU_value(void) ICU4S_NAME("getter:ICULocale.az_RU()") { icu4s_locale value = { icu4s_locale_az_RU }; return value; }
 extern const char icu4s_locale_ba[];
 static inline icu4s_locale icu4s_locale_ba_value(void) ICU4S_NAME("getter:ICULocale.ba()") { icu4s_locale value = { icu4s_locale_ba }; return value; }
 extern const char icu4s_locale_ba_RU[];
@@ -3163,6 +3169,8 @@ extern const char icu4s_locale_es_HN[];
 static inline icu4s_locale icu4s_locale_es_HN_value(void) ICU4S_NAME("getter:ICULocale.es_HN()") { icu4s_locale value = { icu4s_locale_es_HN }; return value; }
 extern const char icu4s_locale_es_IC[];
 static inline icu4s_locale icu4s_locale_es_IC_value(void) ICU4S_NAME("getter:ICULocale.es_IC()") { icu4s_locale value = { icu4s_locale_es_IC }; return value; }
+extern const char icu4s_locale_es_JP[];
+static inline icu4s_locale icu4s_locale_es_JP_value(void) ICU4S_NAME("getter:ICULocale.es_JP()") { icu4s_locale value = { icu4s_locale_es_JP }; return value; }
 extern const char icu4s_locale_es_MX[];
 static inline icu4s_locale icu4s_locale_es_MX_value(void) ICU4S_NAME("getter:ICULocale.es_MX()") { icu4s_locale value = { icu4s_locale_es_MX }; return value; }
 extern const char icu4s_locale_es_NI[];
@@ -3421,12 +3429,16 @@ extern const char icu4s_locale_gv_IM[];
 static inline icu4s_locale icu4s_locale_gv_IM_value(void) ICU4S_NAME("getter:ICULocale.gv_IM()") { icu4s_locale value = { icu4s_locale_gv_IM }; return value; }
 extern const char icu4s_locale_ha[];
 static inline icu4s_locale icu4s_locale_ha_value(void) ICU4S_NAME("getter:ICULocale.ha()") { icu4s_locale value = { icu4s_locale_ha }; return value; }
+extern const char icu4s_locale_ha_CM[];
+static inline icu4s_locale icu4s_locale_ha_CM_value(void) ICU4S_NAME("getter:ICULocale.ha_CM()") { icu4s_locale value = { icu4s_locale_ha_CM }; return value; }
 extern const char icu4s_locale_ha_GH[];
 static inline icu4s_locale icu4s_locale_ha_GH_value(void) ICU4S_NAME("getter:ICULocale.ha_GH()") { icu4s_locale value = { icu4s_locale_ha_GH }; return value; }
 extern const char icu4s_locale_ha_NE[];
 static inline icu4s_locale icu4s_locale_ha_NE_value(void) ICU4S_NAME("getter:ICULocale.ha_NE()") { icu4s_locale value = { icu4s_locale_ha_NE }; return value; }
 extern const char icu4s_locale_ha_NG[];
 static inline icu4s_locale icu4s_locale_ha_NG_value(void) ICU4S_NAME("getter:ICULocale.ha_NG()") { icu4s_locale value = { icu4s_locale_ha_NG }; return value; }
+extern const char icu4s_locale_ha_SD[];
+static inline icu4s_locale icu4s_locale_ha_SD_value(void) ICU4S_NAME("getter:ICULocale.ha_SD()") { icu4s_locale value = { icu4s_locale_ha_SD }; return value; }
 extern const char icu4s_locale_haw[];
 static inline icu4s_locale icu4s_locale_haw_value(void) ICU4S_NAME("getter:ICULocale.haw()") { icu4s_locale value = { icu4s_locale_haw }; return value; }
 extern const char icu4s_locale_haw_US[];
@@ -3553,16 +3565,24 @@ extern const char icu4s_locale_ki_KE[];
 static inline icu4s_locale icu4s_locale_ki_KE_value(void) ICU4S_NAME("getter:ICULocale.ki_KE()") { icu4s_locale value = { icu4s_locale_ki_KE }; return value; }
 extern const char icu4s_locale_kk[];
 static inline icu4s_locale icu4s_locale_kk_value(void) ICU4S_NAME("getter:ICULocale.kk()") { icu4s_locale value = { icu4s_locale_kk }; return value; }
+extern const char icu4s_locale_kk_AF[];
+static inline icu4s_locale icu4s_locale_kk_AF_value(void) ICU4S_NAME("getter:ICULocale.kk_AF()") { icu4s_locale value = { icu4s_locale_kk_AF }; return value; }
 extern const char icu4s_locale_kk_Arab[];
 static inline icu4s_locale icu4s_locale_kk_Arab_value(void) ICU4S_NAME("getter:ICULocale.kk_Arab()") { icu4s_locale value = { icu4s_locale_kk_Arab }; return value; }
 extern const char icu4s_locale_kk_Arab_CN[];
 static inline icu4s_locale icu4s_locale_kk_Arab_CN_value(void) ICU4S_NAME("getter:ICULocale.kk_Arab_CN()") { icu4s_locale value = { icu4s_locale_kk_Arab_CN }; return value; }
+extern const char icu4s_locale_kk_CN[];
+static inline icu4s_locale icu4s_locale_kk_CN_value(void) ICU4S_NAME("getter:ICULocale.kk_CN()") { icu4s_locale value = { icu4s_locale_kk_CN }; return value; }
 extern const char icu4s_locale_kk_Cyrl[];
 static inline icu4s_locale icu4s_locale_kk_Cyrl_value(void) ICU4S_NAME("getter:ICULocale.kk_Cyrl()") { icu4s_locale value = { icu4s_locale_kk_Cyrl }; return value; }
 extern const char icu4s_locale_kk_Cyrl_KZ[];
 static inline icu4s_locale icu4s_locale_kk_Cyrl_KZ_value(void) ICU4S_NAME("getter:ICULocale.kk_Cyrl_KZ()") { icu4s_locale value = { icu4s_locale_kk_Cyrl_KZ }; return value; }
+extern const char icu4s_locale_kk_IR[];
+static inline icu4s_locale icu4s_locale_kk_IR_value(void) ICU4S_NAME("getter:ICULocale.kk_IR()") { icu4s_locale value = { icu4s_locale_kk_IR }; return value; }
 extern const char icu4s_locale_kk_KZ[];
 static inline icu4s_locale icu4s_locale_kk_KZ_value(void) ICU4S_NAME("getter:ICULocale.kk_KZ()") { icu4s_locale value = { icu4s_locale_kk_KZ }; return value; }
+extern const char icu4s_locale_kk_MN[];
+static inline icu4s_locale icu4s_locale_kk_MN_value(void) ICU4S_NAME("getter:ICULocale.kk_MN()") { icu4s_locale value = { icu4s_locale_kk_MN }; return value; }
 extern const char icu4s_locale_kkj[];
 static inline icu4s_locale icu4s_locale_kkj_value(void) ICU4S_NAME("getter:ICULocale.kkj()") { icu4s_locale value = { icu4s_locale_kkj }; return value; }
 extern const char icu4s_locale_kkj_CM[];
@@ -3627,6 +3647,18 @@ extern const char icu4s_locale_ksh_DE[];
 static inline icu4s_locale icu4s_locale_ksh_DE_value(void) ICU4S_NAME("getter:ICULocale.ksh_DE()") { icu4s_locale value = { icu4s_locale_ksh_DE }; return value; }
 extern const char icu4s_locale_ku[];
 static inline icu4s_locale icu4s_locale_ku_value(void) ICU4S_NAME("getter:ICULocale.ku()") { icu4s_locale value = { icu4s_locale_ku }; return value; }
+extern const char icu4s_locale_ku_AM[];
+static inline icu4s_locale icu4s_locale_ku_AM_value(void) ICU4S_NAME("getter:ICULocale.ku_AM()") { icu4s_locale value = { icu4s_locale_ku_AM }; return value; }
+extern const char icu4s_locale_ku_AZ[];
+static inline icu4s_locale icu4s_locale_ku_AZ_value(void) ICU4S_NAME("getter:ICULocale.ku_AZ()") { icu4s_locale value = { icu4s_locale_ku_AZ }; return value; }
+extern const char icu4s_locale_ku_GE[];
+static inline icu4s_locale icu4s_locale_ku_GE_value(void) ICU4S_NAME("getter:ICULocale.ku_GE()") { icu4s_locale value = { icu4s_locale_ku_GE }; return value; }
+extern const char icu4s_locale_ku_IQ[];
+static inline icu4s_locale icu4s_locale_ku_IQ_value(void) ICU4S_NAME("getter:ICULocale.ku_IQ()") { icu4s_locale value = { icu4s_locale_ku_IQ }; return value; }
+extern const char icu4s_locale_ku_IR[];
+static inline icu4s_locale icu4s_locale_ku_IR_value(void) ICU4S_NAME("getter:ICULocale.ku_IR()") { icu4s_locale value = { icu4s_locale_ku_IR }; return value; }
+extern const char icu4s_locale_ku_LB[];
+static inline icu4s_locale icu4s_locale_ku_LB_value(void) ICU4S_NAME("getter:ICULocale.ku_LB()") { icu4s_locale value = { icu4s_locale_ku_LB }; return value; }
 extern const char icu4s_locale_ku_Latn[];
 static inline icu4s_locale icu4s_locale_ku_Latn_value(void) ICU4S_NAME("getter:ICULocale.ku_Latn()") { icu4s_locale value = { icu4s_locale_ku_Latn }; return value; }
 extern const char icu4s_locale_ku_Latn_IQ[];
@@ -3637,6 +3669,8 @@ extern const char icu4s_locale_ku_Latn_TR[];
 static inline icu4s_locale icu4s_locale_ku_Latn_TR_value(void) ICU4S_NAME("getter:ICULocale.ku_Latn_TR()") { icu4s_locale value = { icu4s_locale_ku_Latn_TR }; return value; }
 extern const char icu4s_locale_ku_SY[];
 static inline icu4s_locale icu4s_locale_ku_SY_value(void) ICU4S_NAME("getter:ICULocale.ku_SY()") { icu4s_locale value = { icu4s_locale_ku_SY }; return value; }
+extern const char icu4s_locale_ku_TM[];
+static inline icu4s_locale icu4s_locale_ku_TM_value(void) ICU4S_NAME("getter:ICULocale.ku_TM()") { icu4s_locale value = { icu4s_locale_ku_TM }; return value; }
 extern const char icu4s_locale_ku_TR[];
 static inline icu4s_locale icu4s_locale_ku_TR_value(void) ICU4S_NAME("getter:ICULocale.ku_TR()") { icu4s_locale value = { icu4s_locale_ku_TR }; return value; }
 extern const char icu4s_locale_kw[];
@@ -3665,8 +3699,12 @@ extern const char icu4s_locale_kxv_Telu_IN[];
 static inline icu4s_locale icu4s_locale_kxv_Telu_IN_value(void) ICU4S_NAME("getter:ICULocale.kxv_Telu_IN()") { icu4s_locale value = { icu4s_locale_kxv_Telu_IN }; return value; }
 extern const char icu4s_locale_ky[];
 static inline icu4s_locale icu4s_locale_ky_value(void) ICU4S_NAME("getter:ICULocale.ky()") { icu4s_locale value = { icu4s_locale_ky }; return value; }
+extern const char icu4s_locale_ky_CN[];
+static inline icu4s_locale icu4s_locale_ky_CN_value(void) ICU4S_NAME("getter:ICULocale.ky_CN()") { icu4s_locale value = { icu4s_locale_ky_CN }; return value; }
 extern const char icu4s_locale_ky_KG[];
 static inline icu4s_locale icu4s_locale_ky_KG_value(void) ICU4S_NAME("getter:ICULocale.ky_KG()") { icu4s_locale value = { icu4s_locale_ky_KG }; return value; }
+extern const char icu4s_locale_ky_TR[];
+static inline icu4s_locale icu4s_locale_ky_TR_value(void) ICU4S_NAME("getter:ICULocale.ky_TR()") { icu4s_locale value = { icu4s_locale_ky_TR }; return value; }
 extern const char icu4s_locale_lag[];
 static inline icu4s_locale icu4s_locale_lag_value(void) ICU4S_NAME("getter:ICULocale.lag()") { icu4s_locale value = { icu4s_locale_lag }; return value; }
 extern const char icu4s_locale_lag_TZ[];
@@ -3775,6 +3813,8 @@ extern const char icu4s_locale_ml_IN[];
 static inline icu4s_locale icu4s_locale_ml_IN_value(void) ICU4S_NAME("getter:ICULocale.ml_IN()") { icu4s_locale value = { icu4s_locale_ml_IN }; return value; }
 extern const char icu4s_locale_mn[];
 static inline icu4s_locale icu4s_locale_mn_value(void) ICU4S_NAME("getter:ICULocale.mn()") { icu4s_locale value = { icu4s_locale_mn }; return value; }
+extern const char icu4s_locale_mn_CN[];
+static inline icu4s_locale icu4s_locale_mn_CN_value(void) ICU4S_NAME("getter:ICULocale.mn_CN()") { icu4s_locale value = { icu4s_locale_mn_CN }; return value; }
 extern const char icu4s_locale_mn_MN[];
 static inline icu4s_locale icu4s_locale_mn_MN_value(void) ICU4S_NAME("getter:ICULocale.mn_MN()") { icu4s_locale value = { icu4s_locale_mn_MN }; return value; }
 extern const char icu4s_locale_mni[];
@@ -3795,6 +3835,8 @@ extern const char icu4s_locale_ms[];
 static inline icu4s_locale icu4s_locale_ms_value(void) ICU4S_NAME("getter:ICULocale.ms()") { icu4s_locale value = { icu4s_locale_ms }; return value; }
 extern const char icu4s_locale_ms_BN[];
 static inline icu4s_locale icu4s_locale_ms_BN_value(void) ICU4S_NAME("getter:ICULocale.ms_BN()") { icu4s_locale value = { icu4s_locale_ms_BN }; return value; }
+extern const char icu4s_locale_ms_CC[];
+static inline icu4s_locale icu4s_locale_ms_CC_value(void) ICU4S_NAME("getter:ICULocale.ms_CC()") { icu4s_locale value = { icu4s_locale_ms_CC }; return value; }
 extern const char icu4s_locale_ms_ID[];
 static inline icu4s_locale icu4s_locale_ms_ID_value(void) ICU4S_NAME("getter:ICULocale.ms_ID()") { icu4s_locale value = { icu4s_locale_ms_ID }; return value; }
 extern const char icu4s_locale_ms_MY[];
@@ -3961,6 +4003,8 @@ extern const char icu4s_locale_pt_CH[];
 static inline icu4s_locale icu4s_locale_pt_CH_value(void) ICU4S_NAME("getter:ICULocale.pt_CH()") { icu4s_locale value = { icu4s_locale_pt_CH }; return value; }
 extern const char icu4s_locale_pt_CV[];
 static inline icu4s_locale icu4s_locale_pt_CV_value(void) ICU4S_NAME("getter:ICULocale.pt_CV()") { icu4s_locale value = { icu4s_locale_pt_CV }; return value; }
+extern const char icu4s_locale_pt_FR[];
+static inline icu4s_locale icu4s_locale_pt_FR_value(void) ICU4S_NAME("getter:ICULocale.pt_FR()") { icu4s_locale value = { icu4s_locale_pt_FR }; return value; }
 extern const char icu4s_locale_pt_GQ[];
 static inline icu4s_locale icu4s_locale_pt_GQ_value(void) ICU4S_NAME("getter:ICULocale.pt_GQ()") { icu4s_locale value = { icu4s_locale_pt_GQ }; return value; }
 extern const char icu4s_locale_pt_GW[];
@@ -4195,8 +4239,12 @@ extern const char icu4s_locale_sr_Latn_YU[];
 static inline icu4s_locale icu4s_locale_sr_Latn_YU_value(void) ICU4S_NAME("getter:ICULocale.sr_Latn_YU()") { icu4s_locale value = { icu4s_locale_sr_Latn_YU }; return value; }
 extern const char icu4s_locale_sr_ME[];
 static inline icu4s_locale icu4s_locale_sr_ME_value(void) ICU4S_NAME("getter:ICULocale.sr_ME()") { icu4s_locale value = { icu4s_locale_sr_ME }; return value; }
+extern const char icu4s_locale_sr_RO[];
+static inline icu4s_locale icu4s_locale_sr_RO_value(void) ICU4S_NAME("getter:ICULocale.sr_RO()") { icu4s_locale value = { icu4s_locale_sr_RO }; return value; }
 extern const char icu4s_locale_sr_RS[];
 static inline icu4s_locale icu4s_locale_sr_RS_value(void) ICU4S_NAME("getter:ICULocale.sr_RS()") { icu4s_locale value = { icu4s_locale_sr_RS }; return value; }
+extern const char icu4s_locale_sr_TR[];
+static inline icu4s_locale icu4s_locale_sr_TR_value(void) ICU4S_NAME("getter:ICULocale.sr_TR()") { icu4s_locale value = { icu4s_locale_sr_TR }; return value; }
 extern const char icu4s_locale_sr_XK[];
 static inline icu4s_locale icu4s_locale_sr_XK_value(void) ICU4S_NAME("getter:ICULocale.sr_XK()") { icu4s_locale value = { icu4s_locale_sr_XK }; return value; }
 extern const char icu4s_locale_sr_YU[];
@@ -4265,6 +4313,8 @@ extern const char icu4s_locale_teo_UG[];
 static inline icu4s_locale icu4s_locale_teo_UG_value(void) ICU4S_NAME("getter:ICULocale.teo_UG()") { icu4s_locale value = { icu4s_locale_teo_UG }; return value; }
 extern const char icu4s_locale_tg[];
 static inline icu4s_locale icu4s_locale_tg_value(void) ICU4S_NAME("getter:ICULocale.tg()") { icu4s_locale value = { icu4s_locale_tg }; return value; }
+extern const char icu4s_locale_tg_PK[];
+static inline icu4s_locale icu4s_locale_tg_PK_value(void) ICU4S_NAME("getter:ICULocale.tg_PK()") { icu4s_locale value = { icu4s_locale_tg_PK }; return value; }
 extern const char icu4s_locale_tg_TJ[];
 static inline icu4s_locale icu4s_locale_tg_TJ_value(void) ICU4S_NAME("getter:ICULocale.tg_TJ()") { icu4s_locale value = { icu4s_locale_tg_TJ }; return value; }
 extern const char icu4s_locale_th[];
@@ -4325,6 +4375,10 @@ extern const char icu4s_locale_ug[];
 static inline icu4s_locale icu4s_locale_ug_value(void) ICU4S_NAME("getter:ICULocale.ug()") { icu4s_locale value = { icu4s_locale_ug }; return value; }
 extern const char icu4s_locale_ug_CN[];
 static inline icu4s_locale icu4s_locale_ug_CN_value(void) ICU4S_NAME("getter:ICULocale.ug_CN()") { icu4s_locale value = { icu4s_locale_ug_CN }; return value; }
+extern const char icu4s_locale_ug_KZ[];
+static inline icu4s_locale icu4s_locale_ug_KZ_value(void) ICU4S_NAME("getter:ICULocale.ug_KZ()") { icu4s_locale value = { icu4s_locale_ug_KZ }; return value; }
+extern const char icu4s_locale_ug_MN[];
+static inline icu4s_locale icu4s_locale_ug_MN_value(void) ICU4S_NAME("getter:ICULocale.ug_MN()") { icu4s_locale value = { icu4s_locale_ug_MN }; return value; }
 extern const char icu4s_locale_uk[];
 static inline icu4s_locale icu4s_locale_uk_value(void) ICU4S_NAME("getter:ICULocale.uk()") { icu4s_locale value = { icu4s_locale_uk }; return value; }
 extern const char icu4s_locale_uk_UA[];
@@ -4345,6 +4399,8 @@ extern const char icu4s_locale_uz_Arab[];
 static inline icu4s_locale icu4s_locale_uz_Arab_value(void) ICU4S_NAME("getter:ICULocale.uz_Arab()") { icu4s_locale value = { icu4s_locale_uz_Arab }; return value; }
 extern const char icu4s_locale_uz_Arab_AF[];
 static inline icu4s_locale icu4s_locale_uz_Arab_AF_value(void) ICU4S_NAME("getter:ICULocale.uz_Arab_AF()") { icu4s_locale value = { icu4s_locale_uz_Arab_AF }; return value; }
+extern const char icu4s_locale_uz_CN[];
+static inline icu4s_locale icu4s_locale_uz_CN_value(void) ICU4S_NAME("getter:ICULocale.uz_CN()") { icu4s_locale value = { icu4s_locale_uz_CN }; return value; }
 extern const char icu4s_locale_uz_Cyrl[];
 static inline icu4s_locale icu4s_locale_uz_Cyrl_value(void) ICU4S_NAME("getter:ICULocale.uz_Cyrl()") { icu4s_locale value = { icu4s_locale_uz_Cyrl }; return value; }
 extern const char icu4s_locale_uz_Cyrl_UZ[];
@@ -4453,8 +4509,16 @@ extern const char icu4s_locale_zgh_MA[];
 static inline icu4s_locale icu4s_locale_zgh_MA_value(void) ICU4S_NAME("getter:ICULocale.zgh_MA()") { icu4s_locale value = { icu4s_locale_zgh_MA }; return value; }
 extern const char icu4s_locale_zh[];
 static inline icu4s_locale icu4s_locale_zh_value(void) ICU4S_NAME("getter:ICULocale.zh()") { icu4s_locale value = { icu4s_locale_zh }; return value; }
+extern const char icu4s_locale_zh_AU[];
+static inline icu4s_locale icu4s_locale_zh_AU_value(void) ICU4S_NAME("getter:ICULocale.zh_AU()") { icu4s_locale value = { icu4s_locale_zh_AU }; return value; }
+extern const char icu4s_locale_zh_BN[];
+static inline icu4s_locale icu4s_locale_zh_BN_value(void) ICU4S_NAME("getter:ICULocale.zh_BN()") { icu4s_locale value = { icu4s_locale_zh_BN }; return value; }
 extern const char icu4s_locale_zh_CN[];
 static inline icu4s_locale icu4s_locale_zh_CN_value(void) ICU4S_NAME("getter:ICULocale.zh_CN()") { icu4s_locale value = { icu4s_locale_zh_CN }; return value; }
+extern const char icu4s_locale_zh_GB[];
+static inline icu4s_locale icu4s_locale_zh_GB_value(void) ICU4S_NAME("getter:ICULocale.zh_GB()") { icu4s_locale value = { icu4s_locale_zh_GB }; return value; }
+extern const char icu4s_locale_zh_GF[];
+static inline icu4s_locale icu4s_locale_zh_GF_value(void) ICU4S_NAME("getter:ICULocale.zh_GF()") { icu4s_locale value = { icu4s_locale_zh_GF }; return value; }
 extern const char icu4s_locale_zh_HK[];
 static inline icu4s_locale icu4s_locale_zh_HK_value(void) ICU4S_NAME("getter:ICULocale.zh_HK()") { icu4s_locale value = { icu4s_locale_zh_HK }; return value; }
 extern const char icu4s_locale_zh_Hans[];
@@ -4479,12 +4543,28 @@ extern const char icu4s_locale_zh_Hant_MY[];
 static inline icu4s_locale icu4s_locale_zh_Hant_MY_value(void) ICU4S_NAME("getter:ICULocale.zh_Hant_MY()") { icu4s_locale value = { icu4s_locale_zh_Hant_MY }; return value; }
 extern const char icu4s_locale_zh_Hant_TW[];
 static inline icu4s_locale icu4s_locale_zh_Hant_TW_value(void) ICU4S_NAME("getter:ICULocale.zh_Hant_TW()") { icu4s_locale value = { icu4s_locale_zh_Hant_TW }; return value; }
+extern const char icu4s_locale_zh_ID[];
+static inline icu4s_locale icu4s_locale_zh_ID_value(void) ICU4S_NAME("getter:ICULocale.zh_ID()") { icu4s_locale value = { icu4s_locale_zh_ID }; return value; }
 extern const char icu4s_locale_zh_MO[];
 static inline icu4s_locale icu4s_locale_zh_MO_value(void) ICU4S_NAME("getter:ICULocale.zh_MO()") { icu4s_locale value = { icu4s_locale_zh_MO }; return value; }
+extern const char icu4s_locale_zh_PA[];
+static inline icu4s_locale icu4s_locale_zh_PA_value(void) ICU4S_NAME("getter:ICULocale.zh_PA()") { icu4s_locale value = { icu4s_locale_zh_PA }; return value; }
+extern const char icu4s_locale_zh_PF[];
+static inline icu4s_locale icu4s_locale_zh_PF_value(void) ICU4S_NAME("getter:ICULocale.zh_PF()") { icu4s_locale value = { icu4s_locale_zh_PF }; return value; }
+extern const char icu4s_locale_zh_PH[];
+static inline icu4s_locale icu4s_locale_zh_PH_value(void) ICU4S_NAME("getter:ICULocale.zh_PH()") { icu4s_locale value = { icu4s_locale_zh_PH }; return value; }
 extern const char icu4s_locale_zh_SG[];
 static inline icu4s_locale icu4s_locale_zh_SG_value(void) ICU4S_NAME("getter:ICULocale.zh_SG()") { icu4s_locale value = { icu4s_locale_zh_SG }; return value; }
+extern const char icu4s_locale_zh_SR[];
+static inline icu4s_locale icu4s_locale_zh_SR_value(void) ICU4S_NAME("getter:ICULocale.zh_SR()") { icu4s_locale value = { icu4s_locale_zh_SR }; return value; }
+extern const char icu4s_locale_zh_TH[];
+static inline icu4s_locale icu4s_locale_zh_TH_value(void) ICU4S_NAME("getter:ICULocale.zh_TH()") { icu4s_locale value = { icu4s_locale_zh_TH }; return value; }
 extern const char icu4s_locale_zh_TW[];
 static inline icu4s_locale icu4s_locale_zh_TW_value(void) ICU4S_NAME("getter:ICULocale.zh_TW()") { icu4s_locale value = { icu4s_locale_zh_TW }; return value; }
+extern const char icu4s_locale_zh_US[];
+static inline icu4s_locale icu4s_locale_zh_US_value(void) ICU4S_NAME("getter:ICULocale.zh_US()") { icu4s_locale value = { icu4s_locale_zh_US }; return value; }
+extern const char icu4s_locale_zh_VN[];
+static inline icu4s_locale icu4s_locale_zh_VN_value(void) ICU4S_NAME("getter:ICULocale.zh_VN()") { icu4s_locale value = { icu4s_locale_zh_VN }; return value; }
 extern const char icu4s_locale_zu[];
 static inline icu4s_locale icu4s_locale_zu_value(void) ICU4S_NAME("getter:ICULocale.zu()") { icu4s_locale value = { icu4s_locale_zu }; return value; }
 extern const char icu4s_locale_zu_ZA[];

@@ -15,6 +15,7 @@ to KINDS here, give it a code in tables.py, and declare its symbol in SYMBOLS.
 """
 import argparse
 import os
+import re
 import sys
 
 sys.dont_write_bytecode = True
@@ -130,12 +131,18 @@ def pack(args):
     # The alias locales of ICU ("zh-TW" is "zh-Hant-TW"): in the list, with the locale that they are a name for
     # as their parent. They have no entries. A lookup of an alias goes on at once in its locale.
     aliases = dict(line.split("\t") for line in open(args.aliases, encoding="utf-8").read().splitlines())
+    # The identifiers that ICU4C sends at run time to another locale than their truncation (getParentLocaleID of
+    # uresbund.cpp): CLDR's parent locales ("es-JP" is "es-419"), and a language and a region whose likely script is
+    # not the language's ("zh-US" is "zh-Hant"; "az-IR" is "az-Arab", which has no data: root). Decision 93.
+    for identifier, target in runtime_fallbacks(args.cldr, locales.parents):
+        aliases.setdefault(identifier, target)
     locales.parents.update(aliases)
     # 2 values of a locale are from its region, and ICU4C takes the region of the identifier that the caller
     # gave. So an alias has an entry where the region of its own identifier gives another value.
     names, zones = finished["dates/names"], finished["zones/names"]
     plurals_kind = next(kind for kind in kinds if kind.kind == "plurals")
     for alias in aliases:
+        names.entries.setdefault(alias, {})[tables.ALIAS_KEY] = "1"
         # The plural ranges: ICU4C takes them by the language of the identifier ("in" has none; "id" has some).
         ranges = plurals_kind.ranges.get(alias.split("-")[0], "")
         if finished["plurals"].lookup(locales, alias, 2)[0] != ranges:
@@ -150,6 +157,11 @@ def pack(args):
             calendar = kinds[1].calendar_of(region)
             if names.lookup(locales, alias, tables.CALENDAR_KEY)[0] != calendar:
                 names.entries.setdefault(alias, {})[tables.CALENDAR_KEY] = calendar
+            # The hour cycle of the language and the region of the identifier, for a region that CLDR's time data has
+            # (a deprecated region, "NH", keeps the one of the record's locale: ICU4C replaces the region, "VU").
+            hours = kinds[1].hour_cycle(alias.split("-")[0], region) if region in kinds[1].hours else None
+            if hours and names.lookup(locales, alias, tables.HOUR_CYCLE_KEY)[0] != hours:
+                names.entries.setdefault(alias, {})[tables.HOUR_CYCLE_KEY] = hours
         else:
             # The region for the generic names of zones: "ars" is "ar-SA", so its region is SA, not the one of "ar".
             for step in locales.chain(alias):
@@ -162,6 +174,37 @@ def pack(args):
     with open(args.out, "wb") as output:
         output.write(result.to_bytes())
     info_of(result)
+
+
+def runtime_fallbacks(cldr_folder, parents):
+    """The identifiers with no data that ICU4C sends at run time to another locale than their truncation, each with
+    that locale: CLDR's parent locales of identifiers that the list does not have, and a language of the list with
+    a region whose likely script is not the default script of the language (the locale of that script, or root)."""
+    supplemental = os.path.join(cldr_folder, "supplemental")
+    likely = dict(re.findall(r'<likelySubtag from="([^"]+)" to="([^"]+)"', open(os.path.join(supplemental, "likelySubtags.xml"), encoding="utf-8").read()))
+
+    def script(key):
+        parts = likely.get(key, "").split("_")
+        return parts[1] if len(parts) > 1 and len(parts[1]) == 4 else None
+    result = []
+    languages = {locale.split("-")[0] for locale in parents if locale != "und"}
+    for key in sorted(likely):
+        parts = key.split("_")
+        if len(parts) != 2 or parts[0] not in languages or len(parts[1]) not in (2, 3):
+            continue
+        language, region = parts
+        own, default = script(key), script(language)
+        identifier = language + "-" + region
+        if own and default and own != default and identifier not in parents:
+            target = language + "-" + own
+            result.append((identifier, target if target in parents else "und"))
+    data = open(os.path.join(supplemental, "supplementalData.xml"), encoding="utf-8").read()
+    for parent, children in re.findall(r'<parentLocale parent="([^"]+)" locales="([^"]+)"', data):
+        for child in children.split():
+            identifier = child.replace("_", "-")
+            if identifier not in parents and parent != "root" and parent.replace("_", "-") in parents:
+                result.append((identifier, parent.replace("_", "-")))
+    return result
 
 
 def info_of(data):

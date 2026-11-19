@@ -3,11 +3,16 @@ zones: 639. Hours for each zone: 1446384. Changes of the offset that ICU4C finds
 the changes that the library finds: the same, at the same hours, with the same offsets
 
 == a time zone in a pattern: 20 forms (z, Z, O, X, x, V, v), 38 zones, 7 points in time from 1900 to 2038 ==
-compared: 255360 (locales: 960). The same: 255094. Different: 266
-    locales with a difference: 1. sr-Cyrl-ME 266
-    by style: HH:mm z | zzzz | Z | ZZZZ | ZZZZZ | O | OOOO | X | XX | XXX | XXXX | XXXXX | x | xxx | V | VV | VVV | VVVV | v | vvvv 266
+compared: 266000 (locales: 1000). The same: 263872. Different: 2128
+    locales with a difference: 8. ku-AM 266, ku-AZ 266, ku-GE 266, ku-TM 266, ky-TR 266, sr-Cyrl-ME 266, sr-RO 266, sr-TR 266
+    by style: HH:mm z | zzzz | Z | ZZZZ | ZZZZZ | O | OOOO | X | XX | XXX | XXXX | XXXXX | x | xxx | V | VV | VVV | VVVV | v | vvvv 2128
+
+== the full and long time styles, alone and with each date style: 12 zones, 4 points in time ==
+compared: 480000 (locales: 1000). The same: 476848. Different: 3152
+    locales with a difference: 9. ku-AM 437, ku-AZ 437, ku-GE 437, ku-TM 437, ky-TR 429, sr-RO 327, sr-TR 327, sr-Cyrl-ME 225, fr-ML 96
+    by style: d0t0 381, d0t1 336, d1t0 381, d1t1 336, d2t0 375, d2t1 240, d3t0 423, d3t1 288, t0 360, t1 32
 
 == the generic names of a zone (VVVV, v, vvvv): all 639 zones, 3 points in time ==
-compared: 1840320 (locales: 960). The same: 1838578. Different: 1742
-    locales with a difference: 1. sr-Cyrl-ME 1742
-    by style: VVVV | v | vvvv 1742
+compared: 1917000 (locales: 1000). The same: 1902952. Different: 14048
+    locales with a difference: 8. ku-AM 1758, ku-AZ 1758, ku-GE 1758, ku-TM 1758, ky-TR 1758, sr-RO 1758, sr-TR 1758, sr-Cyrl-ME 1742
+    by style: VVVV | v | vvvv 14048

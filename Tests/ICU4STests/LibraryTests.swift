@@ -45,7 +45,7 @@ func golden(_ name: String) -> [Substring] {
                 if names[regionText(key)] != expected { wrong += 1 }
             }
         }
-        #expect(compared == 960 * 295 && wrong == 0)
+        #expect(compared == 1000 * 295 && wrong == 0, "\(compared) \(wrong)")
     }
 
     /// The names that ICU4C 80 gives for the sample locales.
@@ -169,7 +169,7 @@ func golden(_ name: String) -> [Substring] {
                 }
             }
         }
-        #expect(complete == 39 && wrong == 0)
+        #expect(complete == 40 && wrong == 0, "\(complete) \(wrong)")
         // What a cut says about a locale that it does not have.
         let french = cut.regions.names(inLocaleIdentifier: "fr")
         #expect(!french.isComplete && french.locale == "und" && french["DE"] == nil)

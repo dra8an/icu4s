@@ -100,6 +100,9 @@ dates/names: a key is 32 bits: calendar (8 bits), set (8 bits), item (16 bits).
         for each usage type of CAPITALIZATION_USAGES: 1 a capital in a list or menu, 2 alone, 3 both, 0 neither.
         Its set 0, item 6 is the same digit for the usage "relative" (the relative date styles: "today"), for a
         locale whose table has it; the others inherit it item by item, as ICU4C reads it by its path.
+        Its set 0, item 7 is "1" in an alias record (ICU's "iw", and the identifiers that ICU4C sends at run time
+        to another locale, "zh-US" to "zh-Hant"): the record is another name of its parent. Only the record's own
+        entry counts, not an inherited one.
         Its set 1 is the names of the fields of a date ("year", "month"), for a skeleton with a field
         that no pattern of the locale has. The item is the number of the field in ICU: 0 era, 1 year,
         2 quarter, 3 month, 4 week of year, 5 week of month, 6 weekday, 7 day of year, 8 weekday of
@@ -346,6 +349,7 @@ CAPITALIZATION_KEY = 5     # dates/names: calendar 0, set 0, item 5: the capital
 CAPITALIZATION_USAGES = ["month-format-except-narrow", "month-standalone-except-narrow", "month-narrow", "day-format-except-narrow",
                          "day-standalone-except-narrow", "day-narrow", "era-name", "era-abbr", "era-narrow", "zone-long", "zone-short",
                          "metazone-long", "metazone-short"]
+ALIAS_KEY = 7              # dates/names: calendar 0, set 0, item 7: "1" in a record that is another name of its parent
 RELATIVE_CAPITALIZATION_KEY = 6   # dates/names: calendar 0, set 0, item 6: the capitalization of relative day names
 FIELD_NAMES = ["era", "year", "quarter", "month", "week", "weekOfMonth", "weekday", "dayOfYear", "weekdayOfMonth", "day",
                "dayperiod", "hour", "minute", "second", None, "zone"]

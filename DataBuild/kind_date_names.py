@@ -257,6 +257,10 @@ class DateNames:
         """The calendars that a region prefers, in order, or else those of the world: "buddhist gregorian"."""
         return " ".join(self.calendar_preferences.get(region, self.calendar_preferences["001"]))
 
+    def hour_cycle(self, language, region):
+        """The hour cycle of a language in a region, or else of the region, or else of the world (\"H|H\")."""
+        return self.hours.get("%s_%s" % (language, region), self.hours.get(region, "H|H"))
+
     def week_rule(self, region):
         """The week rule of a region, or else of the world: the first day of the week and the days of the first week."""
         return "%d%d" % (self.first_day.get(region, self.first_day["001"]), self.min_days.get(region, self.min_days["001"]))
