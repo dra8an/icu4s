@@ -722,3 +722,61 @@ extension ICU4CNumberFormatMoreTests {
         #expect(full.numberFormat.formatter(style: .decimal, inLocaleIdentifier: "en-US").format(123) == "123")
     }
 }
+
+/// cnmdptst.c, the C API of the number format: the tests that format (the C versions of tests of numfmtst.cpp).
+@Suite struct ICU4CNumberFormatCTests {
+    /// Each pattern formats 0 (the patterns that it writes back, toPattern, are not here).
+    @Test func TestPatterns() throws {
+        for (pattern, zero) in [("#.#", "0"), ("#.", "0."), (".#", ".0"), ("#", "0")] {
+            #expect(try DecimalFormatModel(pattern, "en-US").format(0) == zero, "\(pattern)")
+        }
+    }
+
+    @Test func TestQuotes() throws {
+        #expect(try DecimalFormatModel("a'fo''o'b#", "en-US").format(123) == "afo'ob123")
+    }
+
+    /// The currency style with the currency of the locale, or of a keyword (an argument here, decision 71).
+    @Test func TestCurrency() throws {
+        #expect(DecimalFormatModel(style: 3, "fr-CA").format(1.50) == "1,50\u{A0}$")
+        #expect(DecimalFormatModel(style: 3, "de-DE", currencyKeyword: "DEM").format(1.50) == "1,50\u{A0}DM")
+        #expect(DecimalFormatModel(style: 3, "fr-FR", currencyKeyword: "FRF").format(1.50) == "1,50\u{A0}F")
+    }
+
+    @Test func TestRounding487() throws {
+        for (value, digits, expected) in [(0.00159999, 4, "0.0016"), (0.00995, 4, "0.01"), (12.3995, 3, "12.4"), (12.4999, 0, "12"), (-19.5, 0, "-20")] {
+            var model = DecimalFormatModel(style: 0, "en-US")
+            model.properties.maximumFractionDigits = digits
+            #expect(model.format(value) == expected, "\(value) \(digits)")
+        }
+    }
+
+    @Test func TestSecondaryGrouping() throws {
+        #expect(try DecimalFormatModel("#,##,###", "en-US").format(123456789) == "12,34,56,789")
+    }
+
+    /// 2 fraction digits at most, each rounding mode.
+    @Test func TestRounding5350() throws {
+        let cases: [(Double, ICURoundingMode, String)] = [
+            (-0.125, .ceiling, "-0.12"), (-0.125, .floor, "-0.13"), (-0.125, .down, "-0.12"),
+            (-0.125, .up, "-0.13"), (0.125, .halfEven, "0.12"), (0.135, .halfOdd, "0.13"),
+            (0.135, .halfCeiling, "0.14"), (-0.135, .halfCeiling, "-0.13"), (0.135, .halfFloor, "0.13"),
+            (-0.135, .halfFloor, "-0.14"), (0.135, .halfDown, "0.13"), (0.125, .halfUp, "0.13"),
+            (0.135, .halfEven, "0.14"), (1.00, .up, "1"), (24.25, .up, "24.25"),
+            (24.25, .ceiling, "24.25"), (-24.25, .up, "-24.25"), (1.0000001, .ceiling, "1.01"),
+            (1.0000001, .floor, "1"), (1.0000001, .down, "1"), (1.0000001, .up, "1.01"),
+            (1.0000001, .halfEven, "1"), (1.0000001, .halfOdd, "1"), (1.0000001, .halfCeiling, "1"),
+            (1.0000001, .halfFloor, "1"), (1.0000001, .halfDown, "1"), (1.0000001, .halfUp, "1"),
+            (-1.0000001, .ceiling, "-1"), (-1.0000001, .floor, "-1.01"), (-1.0000001, .down, "-1"),
+            (-1.0000001, .up, "-1.01"), (-1.0000001, .halfEven, "-1"), (-1.0000001, .halfOdd, "-1"),
+            (-1.0000001, .halfCeiling, "-1"), (-1.0000001, .halfFloor, "-1"), (-1.0000001, .halfDown, "-1"),
+            (-1.0000001, .halfUp, "-1"),
+        ]
+        for (value, mode, expected) in cases {
+            var model = DecimalFormatModel(style: 0, "en-US")
+            model.properties.maximumFractionDigits = 2
+            model.properties.roundingMode = mode
+            #expect(model.format(value) == expected, "\(value) \(mode)")
+        }
+    }
+}
