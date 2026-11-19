@@ -219,6 +219,14 @@ def header(args):
                 "typedef struct ICU4S_NAME(\"%s\") %s { %s const uint8_t * _Nonnull locales; } %s;" % (swift_type, c_type, members, c_type),
                 "static inline %s %s_%s(void) ICU4S_NAME(\"getter:%s.%s()\") { %s value = { %s, %s }; return value; }" % (
                     c_type, c_type, member, swift_type, member, c_type, symbols, LOCALE_LIST_SYMBOL)]
+    out += ["", "// Numbering systems written by rules (\"hant\", \"armn\"; decision 91). The data of an app defines the hook: it",
+            "// returns the engine of the product ICU4SRuleNumbers when the data has the rules of such a system, else NULL.",
+            "// So an app links the engine only when it has such a system.",
+            "typedef int32_t (*icu4s_rule_numbers_function)(const char * _Nonnull rules, const char * _Nonnull symbols, double value, "
+            "char * _Nullable out, int32_t capacity);",
+            "extern int32_t icu4s_rule_numbers_format(const char * _Nonnull rules, const char * _Nonnull symbols, double value, "
+            "char * _Nullable out, int32_t capacity);",
+            "extern icu4s_rule_numbers_function _Nullable icu4s_rule_numbers_hook(void);"]
     out += ["", "// The calendars: the values of the key \"calendar\".",
             "// A value refers to 2 symbols: the anchor of the calendar in the data, and the function of the library",
             "// that computes the fields of the calendar. So an app links the code of the calendars that it names, and no other.",

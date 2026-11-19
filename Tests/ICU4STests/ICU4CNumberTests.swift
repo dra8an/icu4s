@@ -393,3 +393,22 @@ import ICU4STestSupport
         }
     }
 }
+
+/// The numbering systems written by rules (RuleNumbers) against ICU4C: Tests/Golden/rule-numbers-icu4c.txt, the
+/// systems of Verification/rule-systems.txt and the numbers of rule-numbers.txt in en and de. The comparison of all
+/// locales is in Scripts/verify-icu4c.sh numbers.
+@Suite struct RuleNumbersTests {
+    @Test func againstICU4C() throws {
+        let format = full.numberFormat
+        let table = NumbersTable(table: TableReader(table: format.numbers, locales: format.locales, kind: 3, name: "numbers"))
+        var same = 0, wrong: [String] = []
+        for line in golden("rule-numbers-icu4c.txt") {
+            let fields = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
+            let start = LocaleStart(table: table.table, kind: "numbers", identifier: fields[0]).start
+            let text = try #require(table.formatByRules(Double(fields[2])!, system: fields[1], from: start), "\(fields[1])")
+            if text == fields[3] { same += 1 } else { wrong.append("\(fields[0]) \(fields[1]) \(fields[2]): \(text), ICU4C \(fields[3])") }
+        }
+        #expect(wrong.isEmpty, "\(wrong.prefix(5))")
+        #expect(same == 1_764)
+    }
+}

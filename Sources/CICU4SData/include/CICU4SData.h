@@ -116,6 +116,13 @@ static inline icu4s_relative_date_style_format icu4s_relative_date_style_format_
 typedef struct ICU4S_NAME("ICUDateIntervalFormat") icu4s_date_interval_format { const uint8_t * _Nonnull names; const uint8_t * _Nonnull patterns; const uint8_t * _Nonnull numbers; const uint8_t * _Nonnull intervals; const uint8_t * _Nonnull regions; const uint8_t * _Nonnull locales; } icu4s_date_interval_format;
 static inline icu4s_date_interval_format icu4s_date_interval_format_tables(void) ICU4S_NAME("getter:ICUDateIntervalFormat.tables()") { icu4s_date_interval_format value = { icu4s_dates_names_v1, icu4s_dates_patterns_v1, icu4s_numbers_v1, icu4s_dates_intervals_v1, icu4s_regions_preferences_v1, icu4s_locales_v1 }; return value; }
 
+// Numbering systems written by rules ("hant", "armn"; decision 91). The data of an app defines the hook: it
+// returns the engine of the product ICU4SRuleNumbers when the data has the rules of such a system, else NULL.
+// So an app links the engine only when it has such a system.
+typedef int32_t (*icu4s_rule_numbers_function)(const char * _Nonnull rules, const char * _Nonnull symbols, double value, char * _Nullable out, int32_t capacity);
+extern int32_t icu4s_rule_numbers_format(const char * _Nonnull rules, const char * _Nonnull symbols, double value, char * _Nullable out, int32_t capacity);
+extern icu4s_rule_numbers_function _Nullable icu4s_rule_numbers_hook(void);
+
 // The calendars: the values of the key "calendar".
 // A value refers to 2 symbols: the anchor of the calendar in the data, and the function of the library
 // that computes the fields of the calendar. So an app links the code of the calendars that it names, and no other.

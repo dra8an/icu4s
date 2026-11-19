@@ -1,6 +1,8 @@
 // The kind "numbers", first part: the numbering system of a locale and its digits.
 // A key is a numbering system (0: none), a set and an item (see DataBuild/tables.py).
 
+import CICU4SData
+
 /// The digits of one numbering system, and the minus sign of the locale for it.
 package struct Digits: Sendable {
     /// The name of the system, for example "latn".
@@ -146,6 +148,30 @@ package struct NumbersTable: Sendable {
             if let found = table.find(from: start, key: code << 24 | 2 << 16 | item) { return table.string(found.reference) }
         }
         return nil
+    }
+
+    /// The rules of a numbering system that is written by rules ("hant", "armn"; set 6 in root). nil for a system with
+    /// digits, one written by hand, or one whose rules a cut left out.
+    package func ruleText(of system: String) -> String? {
+        guard let code = numberingSystemCodes[system], let root = table.locales.locale("und".utf8),
+              let reference = table.reference(locale: root, key: code << 24 | 6 << 16) else { return nil }
+        return table.string(reference)
+    }
+
+    /// A number in a numbering system written by rules, through the engine of the product ICU4SRuleNumbers (decision
+    /// 91), with the symbols of the locale for the decimal patterns in the rules (those of "latn", as ICU4C's
+    /// DecimalFormatSymbols for such a system). nil when the system has no rules in the data, or the app has no engine.
+    package func formatByRules(_ value: Double, system: String, from start: Int?) -> String? {
+        guard let rules = ruleText(of: system), let engine = icu4s_rule_numbers_hook() else { return nil }
+        let symbols = [(0, "."), (1, ","), (5, "-")].map { symbol($0.0, system: "latn", from: start) ?? $0.1 }.joined(separator: "\t")
+        var buffer = [CChar](repeating: 0, count: 256)
+        var length = engine(rules, symbols, value, &buffer, Int32(buffer.count))
+        if length < 0 { return nil }
+        if Int(length) >= buffer.count {
+            buffer = [CChar](repeating: 0, count: Int(length) + 1)
+            length = engine(rules, symbols, value, &buffer, Int32(buffer.count))
+        }
+        return String(decoding: buffer.prefix(Int(length)).map { UInt8(bitPattern: $0) }, as: UTF8.self)
     }
 
     /// The digits of a system, with the minus sign of the locale. A system with no digits (roman numerals, ...)

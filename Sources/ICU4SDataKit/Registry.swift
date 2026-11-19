@@ -217,6 +217,10 @@ public enum Registry {
     public static let calendarNames: [Int: String] = Dictionary(uniqueKeysWithValues: calendars.map { ($1, $0) })
 
     /// The codes of the numbering systems, from 1. The same list as in DataBuild/tables.py.
+    /// The hook of the numbering systems written by rules, which the data of every app defines, and the engine of the
+    /// product ICU4SRuleNumbers that it returns (decision 91). Code of the library, not data.
+    public static let ruleNumbersHookSymbol = "icu4s_rule_numbers_hook", ruleNumbersFunctionSymbol = "icu4s_rule_numbers_format"
+
     public static let numberingSystems: [String: Int] = {
         let names = """
             adlm ahom arab arabext armn armnlow bali beng bhks brah cakm cham cyrl deva diak ethi fullwide gara geor gong

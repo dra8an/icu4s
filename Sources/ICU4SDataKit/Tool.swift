@@ -169,6 +169,8 @@ public struct Tool {
         for name in symbols.sorted(by: byBytes) {
             if name == Registry.localeListSymbol { continue }   // every kind refers to the list of locales
             if name.hasPrefix(Registry.calendarFunctionPrefix) { continue }   // code of the library, not data
+            // The hook of the numbering systems written by rules: every data set defines it (decision 91).
+            if name == Registry.ruleNumbersHookSymbol || name == Registry.ruleNumbersFunctionSymbol { continue }
             if let kind = Registry.symbolKinds[name] {
                 try result.add(source: "code", kind: kind)
             } else if name.hasPrefix(Registry.localeSymbolPrefix) {
@@ -444,6 +446,21 @@ public struct Tool {
             }
             report.append(line)
         }
+        // The hook of the numbering systems written by rules (decision 91): the engine of the product ICU4SRuleNumbers
+        // when the data has the rules of such a system (numbers, set 6), else NULL. So only such an app links the engine.
+        let ruleSystems = Set((smaller.tables["numbers"]?.entries.values.flatMap(\.keys) ?? []).filter { $0 >> 16 & 255 == 6 }.map { $0 >> 24 })
+        var hook = Tool.note + "#include <stdint.h>\n"
+            + "typedef int32_t (*icu4s_rule_numbers_function)(const char *rules, const char *symbols, double value, char *out, int32_t capacity);\n"
+        if ruleSystems.isEmpty {
+            hook += "icu4s_rule_numbers_function icu4s_rule_numbers_hook(void) { return 0; }\n"
+        } else {
+            hook += "// The engine is in the product ICU4SRuleNumbers: the app needs it for its numbering systems written by rules.\n"
+                + "extern int32_t icu4s_rule_numbers_format(const char *rules, const char *symbols, double value, char *out, int32_t capacity);\n"
+                + "icu4s_rule_numbers_function icu4s_rule_numbers_hook(void) { return icu4s_rule_numbers_format; }\n"
+            let names = Registry.numberingSystems.filter { ruleSystems.contains($0.value) }.map(\.key).sorted(by: byBytes)
+            report.append("Numbering systems written by rules: \(names.joined(separator: " ")) (the app needs the product ICU4SRuleNumbers).")
+        }
+        try Tool.write(hook, target + "/rule_numbers.c")
         report.append("\(Tool.padded("in total", 14)) \(Tool.right(Tool.grouped(total), 9)) bytes")
         // A locale or a calendar has an anchor when the data has it. Code that names another one does not link.
         var anchors = Tool.note

@@ -629,6 +629,23 @@ case "plurals":
         }
         print(out, terminator: "")
     }
+case "rule-numbers":
+    // icu4s-verify rule-numbers <systems file> <numbers file>     standard input: one locale on each line
+    // Numbers in a numbering system written by rules ("hant", "armn"). Each line: locale, system, number, the text.
+    let systems = try! String(contentsOfFile: arguments[1], encoding: .utf8).split(separator: "\n").map(String.init)
+    let numbers = try! String(contentsOfFile: arguments[2], encoding: .utf8).split(separator: "\n").map(String.init)
+    let format = data.numberFormat
+    let table = NumbersTable(table: TableReader(table: format.numbers, locales: format.locales, kind: 3, name: "numbers"))
+    while let locale = readLine() {
+        var out = ""
+        let start = LocaleStart(table: table.table, kind: "numbers", identifier: locale).start
+        for system in systems {
+            for number in numbers {
+                out += "\(locale)\t\(system)\t\(number)\t\(table.formatByRules(Double(number)!, system: system, from: start) ?? "ERROR")\n"
+            }
+        }
+        print(out, terminator: "")
+    }
 case "currencies":
     // icu4s-verify currencies <currency codes file>     standard input: one locale on each line
     // Each line of the output: locale, currency, what (symbol, narrow, formal, variant, name, or a plural form), the text.

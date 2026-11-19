@@ -11,6 +11,7 @@ let package = Package(
         .library(name: "ICU4SCalendars", targets: ["ICU4SCalendars"]),
         .library(name: "ICU4SNumbers", targets: ["ICU4SNumbers"]),
         .library(name: "ICU4SNumberRanges", targets: ["ICU4SNumberRanges"]),
+        .library(name: "ICU4SRuleNumbers", targets: ["ICU4SRuleNumbers"]),
         .library(name: "ICU4SUnits", targets: ["ICU4SUnits"]),
         .library(name: "ICU4SMeasureUnits", targets: ["ICU4SMeasureUnits"]),
         .library(name: "ICU4SRelativeDates", targets: ["ICU4SRelativeDates"]),
@@ -42,6 +43,9 @@ let package = Package(
         // Number formatting. An app adds this product when it formats numbers; an app that formats only
         // dates does not get this code (the linker keeps all public code of a module that an app links).
         .target(name: "ICU4SNumbers", dependencies: ["ICU4S", "CICU4SData"]),
+        // Numbering systems written by rules ("hant", "armn"): the engine, a product of its own (decision 91). The data of
+        // an app refers to it only when the app has such a system.
+        .target(name: "ICU4SRuleNumbers"),
         // Ranges of numbers ("3–5 kg"): a product of its own (decision 74).
         .target(name: "ICU4SNumberRanges", dependencies: ["ICU4S", "ICU4SNumbers"]),
         // Numbers with a unit of measure. A product of its own, as number formatting is.
@@ -73,10 +77,10 @@ let package = Package(
             dependencies: ["icu4s-data"]
         ),
         // For tests and for the comparison with ICU4C: the library on a data set that is loaded at run time.
-        .target(name: "ICU4STestSupport", dependencies: ["ICU4S", "ICU4SCalendars", "ICU4SNumbers", "ICU4SUnits", "ICU4SRelativeDates", "ICU4SRelativeDateStyles", "ICU4SDateIntervals", "ICU4SDisplayNames", "ICU4SLocaleNames", "ICU4SConverters", "ICU4SDataKit"]),
+        .target(name: "ICU4STestSupport", dependencies: ["ICU4S", "ICU4SCalendars", "ICU4SNumbers", "ICU4SRuleNumbers", "ICU4SUnits", "ICU4SRelativeDates", "ICU4SRelativeDateStyles", "ICU4SDateIntervals", "ICU4SDisplayNames", "ICU4SLocaleNames", "ICU4SConverters", "ICU4SDataKit"]),
         // Prints what the library gives, in the form of the ICU4C programs of Verification/oracle.
         .executableTarget(name: "icu4s-verify", dependencies: ["ICU4S", "ICU4SNumbers", "ICU4SNumberRanges", "ICU4SUnits", "ICU4SMeasureUnits", "ICU4SRelativeDates", "ICU4SRelativeDateStyles", "ICU4SDateIntervals", "ICU4SDisplayNames", "ICU4SLocaleNames", "ICU4SConverters", "ICU4STestSupport"]),
         .testTarget(name: "ICU4SDataKitTests", dependencies: ["ICU4SDataKit"]),
-        .testTarget(name: "ICU4STests", dependencies: ["ICU4S", "ICU4SNumbers", "ICU4SNumberRanges", "ICU4SUnits", "ICU4SMeasureUnits", "ICU4SRelativeDates", "ICU4SRelativeDateStyles", "ICU4SDateIntervals", "ICU4SDisplayNames", "ICU4SLocaleNames", "ICU4SConverters", "ICU4SDataKit", "ICU4STestSupport"]),
+        .testTarget(name: "ICU4STests", dependencies: ["ICU4S", "ICU4SNumbers", "ICU4SNumberRanges", "ICU4SRuleNumbers", "ICU4SUnits", "ICU4SMeasureUnits", "ICU4SRelativeDates", "ICU4SRelativeDateStyles", "ICU4SDateIntervals", "ICU4SDisplayNames", "ICU4SLocaleNames", "ICU4SConverters", "ICU4SDataKit", "ICU4STestSupport"]),
     ]
 )

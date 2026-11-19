@@ -359,7 +359,7 @@ echo "Tests/Golden/zone-offsets-icu4c.txt: $(wc -l < Tests/Golden/zone-offsets-i
 
 # ---------------------------------------------------------------------------------------------------- numbers
 numbers() {
-oracle icu_ranges.cpp "$I18N"; oracle icu_numbers.cpp "$I18N"; oracle icu_patterns.cpp "$I18N"; oracle icu_currencies.cpp "$I18N"; oracle icu_region_currency.cpp "$I18N"; oracle icu_plurals.cpp "$I18N"
+oracle icu_ranges.cpp "$I18N"; oracle icu_rule_numbers.cpp "$I18N"; oracle icu_numbers.cpp "$I18N"; oracle icu_patterns.cpp "$I18N"; oracle icu_currencies.cpp "$I18N"; oracle icu_region_currency.cpp "$I18N"; oracle icu_plurals.cpp "$I18N"
 {
 echo "== number ranges: the pattern of a range by numbering system, and the plural ranges, with ICU4C's data files =="
 python3 -I -B Verification/number_ranges_icu_data.py Data/full.pack $ICU_DATA
@@ -378,6 +378,12 @@ printf 'en_US@measure=uksystem\nen_US@measure=metric\nen@mu=fahrenhe\nde@measure
 $VERIFY numbers Verification/usage-skeletons.txt Verification/usage-numbers.txt < $W/usage-locales.txt > $W/usage-swift.txt
 icu $W/icu_numbers Verification/usage-skeletons.txt Verification/usage-numbers.txt < $W/usage-locales.txt > $W/usage-icu.txt
 python3 -I -B Verification/compare_lines.py $W/usage-swift.txt $W/usage-icu.txt | cut -c1-300
+echo
+echo "== numbering systems written by rules: $(wc -l < Verification/rule-systems.txt | tr -d ' ') systems × $(wc -l < Verification/rule-numbers.txt | tr -d ' ') numbers =="
+$VERIFY rule-numbers Verification/rule-systems.txt Verification/rule-numbers.txt < $W/locales.txt > $W/rules-swift.txt
+icu $W/icu_rule_numbers Verification/rule-systems.txt Verification/rule-numbers.txt < $W/locales.txt > $W/rules-icu.txt
+python3 -I -B Verification/compare_lines.py $W/rules-swift.txt $W/rules-icu.txt | cut -c1-300
+awk -F'\t' '$1=="en" || $1=="de"' $W/rules-icu.txt > Tests/Golden/rule-numbers-icu4c.txt
 echo
 echo "== the limits of the settings: 0 to 3 and 996 to 1002 digits of fraction, significant and integer digits (ICU4C: at most 999), in en =="
 echo en | $VERIFY numbers Verification/limit-skeletons.txt Verification/limit-numbers.txt > $W/limits-swift.txt
