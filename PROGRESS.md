@@ -176,6 +176,18 @@ Public code stays in an app (decision 74). Since B12 an app with numbers carries
 - [x] N10a. `numbertest_api.cpp`: the tests that are not calls of its helpers (padding, signs, rounding priority, the limits of the settings).
 - [x] N10b. `numbertest_skeletons.cpp`, `numfmtst.cpp`, `numberformattestspecification.txt`: what of the open tests formats.
 
+### Plan of N11, numbering systems written by rules (2026-11-18)
+
+ICU4C writes 19 numbering systems with rule-based number formats (`rbnf.cpp`, `nfrs.cpp`, `nfrule.cpp`, `nfsubs.cpp`).
+The library has 5 of them by hand (roman, romanlow, hebr, jpanyear, hanidays). Left: armn, armnlow, cyrl, ethi,
+geor, grek, greklow, taml (CLDR's root rules), hans, hansfin (zh), hant, hantfin (zh_Hant), jpan, jpanfin (ja).
+Decision 90.
+
+- [ ] N11a. Data: CLDR's `common/rbnf` (Scripts/get-cldr.sh takes it too); for each system, the rule set that it names and the rule sets that those call, as one text in the kind `numbers` (root, set 6 of the system). A cut keeps it with the system, as the digits. Compared with ICU4C's `data/rbnf/*.txt`.
+- [ ] N11b. The engine in core (`ICU4S`), for numbers and for dates: rules with a base value and a divisor, `<<`, `>>`, `>>>`, `==`, optional text in `[]`, calls of other rule sets, a decimal pattern (`=#,##0=`), the rules for negative numbers and fractions.
+- [ ] N11c. Use: a number formatter with such a system (ICU4C's NumberFormat gives the rule-based format), the digits of a date, the fields of a date pattern ("y=hanidec;M=hans"). Oracle: ICU4C for each system, numbers and locales.
+- [ ] N11d. ICU4C's tests: `numfmtst.cpp` TestNumberingSystems (the rule cases), Test22088_Ethiopic; `dtfmttst.cpp` TestFormalChineseDate.
+
 ## Units (plan of 2026-11-17)
 
 What ICU4C has: `number_longnames.cpp` (the patterns of a unit and of compound units), `measunit_extra.cpp` (unit identifiers: `meter-per-second`, `square-kilometer`), `units_*.cpp` and `number_usageprefs.cpp` (conversion, and the unit that a region prefers for a usage), `measfmt.cpp` (the older `MeasureFormat`). Data: `units` of each locale in CLDR (long, short, narrow; plural forms; grammatical cases and gender for compound units), `units.xml` (conversion, preferences), `grammaticalFeatures.xml`.
