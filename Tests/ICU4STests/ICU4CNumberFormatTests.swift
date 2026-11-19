@@ -705,3 +705,20 @@ extension ICU4CNumberFormatMoreTests {
         #expect(model.format(999999999999999.9) == "999,999,999,999,999.9")
     }
 }
+
+extension ICU4CNumberFormatMoreTests {
+    /// The cases of TestNumberingSystems with a system written by rules: ICU4C's NumberFormat gives its rule-based format.
+    @Test func TestNumberingSystemsByRules() throws {
+        let cases = [("en-US-u-nu-hebr", 5678.0, "ה׳תרע״ח"), ("ta-IN-u-nu-traditio", 1235.0, "௲௨௱௩௰௫"),
+                     ("zh-TW-u-nu-traditio", 1234.567, "一千二百三十四點五六七"), ("zh-TW-u-nu-finance", 1234.567, "壹仟貳佰參拾肆點伍陸柒")]
+        for (locale, value, expected) in cases {
+            #expect(full.numberFormat.formatter(style: .decimal, inLocaleIdentifier: locale).format(value) == expected, "\(locale)")
+        }
+    }
+
+    /// am-ET with numbers=ethi: the decimal style and the style of the numbering system; en-US: no such system.
+    @Test func Test22088_Ethiopic() throws {
+        #expect(full.numberFormat.formatter(style: .decimal, inLocaleIdentifier: "am-ET-u-nu-ethi").format(123) == "፻፳፫")
+        #expect(full.numberFormat.formatter(style: .decimal, inLocaleIdentifier: "en-US").format(123) == "123")
+    }
+}

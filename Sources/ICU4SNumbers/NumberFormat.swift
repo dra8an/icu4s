@@ -164,6 +164,12 @@ public struct ICUNumberFormatter: Sendable {
     public let numberingSystem: String
 
     let digits: [String]
+    /// A formatter of a style (ICU4C's NumberFormat) whose numbering system is written by rules ("hant", "armn"):
+    /// the rules, which write the whole number, as ICU4C's rule-based number format. A skeleton or a pattern has the
+    /// digits of ASCII for such a system, as ICU4C's NumberFormatter and DecimalFormat.
+    let rules: (text: String, symbols: String)?
+    /// The same for a system that the library writes by hand (roman, hebr, ...): its digits, for whole numbers.
+    let byHand: Digits?
     let symbols: [String]           // by the item numbers of the table (see DataBuild/tables.py)
     let affixSymbols: NumberAffixSymbols
     let pattern: NumberPattern
@@ -223,6 +229,8 @@ public struct ICUNumberFormatter: Sendable {
         }
         self.options = options
         digits = found.digits ?? (0...9).map(String.init)
+        rules = options.patternStyle != nil ? found.rules : nil
+        byHand = options.patternStyle != nil && found.digits == nil && found.rules == nil && found.isSupported && system != "latn" ? found : nil
         let defaults = [".", ",", ";", "%", "+", "-", "~", "E", "\u{D7}", "\u{2030}", "\u{221E}", "NaN", ":", ".", ","]
         var symbols = defaults
         for item in 0..<defaults.count {
@@ -405,6 +413,8 @@ public struct ICUNumberFormatter: Sendable {
     }
 
     func format(_ input: DecimalQuantity) -> String {
+        if let rules, let text = Digits.byRules(input.doubleValue, rules: rules.text, symbols: rules.symbols) { return text }
+        if let byHand, let whole = Int(exactly: input.doubleValue), whole >= 0 { return byHand.text(whole) }
         if let unitConversion {
             let converted = unitConversion(input.doubleValue, self)
             var plain = self

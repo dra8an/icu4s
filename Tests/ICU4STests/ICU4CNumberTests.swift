@@ -411,4 +411,17 @@ import ICU4STestSupport
         #expect(wrong.isEmpty, "\(wrong.prefix(5))")
         #expect(same == 1_764)
     }
+
+    /// The decimal style of a locale with the keyword nu of such a system gives the same texts, as ICU4C's
+    /// NumberFormat::createInstance (the golden file is of NumberFormat with "@numbers=").
+    @Test func styleWithKeyword() throws {
+        var wrong: [String] = []
+        for line in golden("rule-numbers-icu4c.txt") {
+            let fields = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
+            let formatter = full.numberFormat.formatter(style: .decimal, inLocaleIdentifier: fields[0] + "-u-nu-" + fields[1])
+            let text = formatter.format(Double(fields[2])!)
+            if text != fields[3] { wrong.append("\(fields[0]) \(fields[1]) \(fields[2]): \(text), ICU4C \(fields[3])") }
+        }
+        #expect(wrong.isEmpty, "\(wrong.count): \(wrong.prefix(5))")
+    }
 }

@@ -185,8 +185,8 @@ Decision 90.
 
 - [x] N11a. Data: CLDR's `common/rbnf` (Scripts/get-cldr.sh takes it too); for each system, the rule set that it names and the rule sets that those call, as one text in the kind `numbers` (root, set 6 of the system). A cut keeps it with the system, as the digits. Compared with ICU4C's `data/rbnf/*.txt`.
 - [x] N11b. The engine (the product `ICU4SRuleNumbers`, decision 91), for numbers and for dates: rules with a base value and a divisor, `<<`, `>>`, `>>>`, `==`, optional text in `[]`, calls of other rule sets, a decimal pattern (`=#,##0=`), the rules for negative numbers and fractions.
-- [ ] N11c. Use: a number formatter with such a system (ICU4C's NumberFormat gives the rule-based format), the digits of a date, the fields of a date pattern ("y=hanidec;M=hans"). Oracle: ICU4C for each system, numbers and locales.
-- [ ] N11d. ICU4C's tests: `numfmtst.cpp` TestNumberingSystems (the rule cases), Test22088_Ethiopic; `dtfmttst.cpp` TestFormalChineseDate.
+- [x] N11c. Use: a number formatter with such a system (ICU4C's NumberFormat gives the rule-based format), the digits of a date, the fields of a date pattern ("y=hanidec;M=hans"). Oracle: ICU4C for each system, numbers and locales.
+- [x] N11d. ICU4C's tests: `numfmtst.cpp` TestNumberingSystems (the rule cases), Test22088_Ethiopic; `dtfmttst.cpp` TestFormalChineseDate.
 
 ## Units (plan of 2026-11-17)
 
@@ -332,4 +332,5 @@ ICU4C's tests: `intltest/convtest.cpp` with `testdata/conversion.txt` (data-driv
 - 2026-11-18. `numberformattestspecification.txt`: the 13 cases of plural forms pass (394 cases in all). For "2E0" in sr the file has ICU4J's value; ICU4C gives what the library gives (new small oracle `icu_plural_select.cpp`).
 - 2026-11-18. N11a done: the rules of 14 numbering systems in `numbers` (set 6 in root, 14,266 bytes in the full pack; a cut keeps those of the systems that it keeps, none for an app with only digits). `Verification/rule_numbers_icu_data.py`: all 14 the same as ICU4C's rbnf files. `Scripts/get-cldr.sh` takes `common/rbnf` too.
 - 2026-11-18. N11b done (decision 91): the engine `ICU4SRuleNumbers` (a port of the part of rbnf.cpp, nfrs.cpp, nfrule.cpp, nfsubs.cpp that the 14 systems use), reached through the hook `icu4s_rule_numbers_hook` that the data tool writes into each app's data. Oracle `icu_rule_numbers.cpp`, mode `rule-numbers`: 14 systems × 63 numbers × 960 locales = 846,720 texts, all the same as ICU4C (in `Scripts/verify-icu4c.sh numbers`). A dates app grows 1.2 KB. Size numbers of N9 corrected with clean builds (decisions 85, 86; CLAUDE.md: measure with clean builds).
+- 2026-11-18. N11c and N11d done (decision 92): number styles and dates write the systems by rules; `numbering` for the fields of a date pattern. `numfmtst.cpp` TestNumberingSystems (all), Test22088_Ethiopic and `dtfmttst.cpp` TestFormalChineseDate pass. The dates comparison of nu has traditio and finance (134,568 texts, the same but fr-ML). Hebrew 0 fixed. N11 is done.
 

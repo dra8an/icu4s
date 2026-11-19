@@ -159,8 +159,8 @@ done
 # The keyword nu: every identifier with 3 values (no-NO-NY is not valid BCP 47: ICU4C's tag parser reads it as no-NO),
 # and the identifiers of Verification/keyword-identifiers.txt, which are also the golden file of the tests.
 echo
-echo "== date formatting with the keyword nu: every identifier with -u-nu-native, -u-nu-latn, -u-nu-arab; special identifiers =="
-awk '!/-NY$/ {print $0"-u-nu-native"; print $0"-u-nu-latn"; print $0"-u-nu-arab"}' $W/locales.txt | cat - Verification/keyword-identifiers.txt | awk '!seen[$0]++' > $W/keywords.txt
+echo "== date formatting with the keyword nu: every identifier with -u-nu-native, -u-nu-latn, -u-nu-arab, -u-nu-traditio, -u-nu-finance; special identifiers =="
+awk '!/-NY$/ {print $0"-u-nu-native"; print $0"-u-nu-latn"; print $0"-u-nu-arab"; print $0"-u-nu-traditio"; print $0"-u-nu-finance"}' $W/locales.txt | cat - Verification/keyword-identifiers.txt | awk '!seen[$0]++' > $W/keywords.txt
 $VERIFY format gregorian 0 1700000000 < $W/keywords.txt > $W/keywords-swift.txt
 icu $W/icu_format gregorian 0 1700000000 < $W/keywords.txt > $W/keywords-icu.txt
 python3 -I -B Verification/compare_lines.py $W/keywords-swift.txt $W/keywords-icu.txt | cut -c1-300

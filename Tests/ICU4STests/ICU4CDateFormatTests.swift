@@ -499,3 +499,12 @@ extension ICU4CDateFormatTests {
         }
     }
 }
+
+/// TestFormalChineseDate: a numbering system for each field of a pattern (ICU4C's override), "hans" written by rules.
+@Suite struct ICU4CFormalChineseDateTests {
+    @Test func TestFormalChineseDate() throws {
+        let formatter = try #require(full.dateFormat.formatter(pattern: "y年M月d日", calendarIdentifier: "gregorian", among: allCalendars,
+                                                               inLocaleIdentifier: "zh-CN", numbering: "y=hanidec;M=hans;d=hans"))
+        #expect(formatter.format(secondsSince1970: ICU4CSetup.date(2009, 7, 28), in: ICU4CSetup.zone) == "二〇〇九年七月二十八日")
+    }
+}

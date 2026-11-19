@@ -112,7 +112,7 @@ One thing is the same as ICU4C 80 and not as CLDR describes it: with dialect nam
 
 | What | Why |
 |---|---|
-| Numbering systems written by a rule, other than `roman`, `romanlow`, `hebr`, `jpanyear` and `hanidays` (for example `hant`, `jpan`, `jpanfin`, `taml`: what `-u-nu-traditio` and `-u-nu-finance` give in `zh`, `ja`, `ta`) | ICU4C spells the numbers out with its rule-based number format ("二千零二十三年"); here they have the digits of ASCII. A formatter lists such a field in `unsupportedFields`. |
+| The 5 numbering systems that the library writes by hand (`roman`, `romanlow`, `hebr`, `jpanyear`, `hanidays`) in a number style (`-u-nu-hebr` with `formatter(style:)`): numbers that dates do not have | ICU4C's NumberFormat writes them with its rules; the library's functions cover what dates need: `hebr` 1 to 999,999 without the word for exact thousands from 4,000 ("ד׳ אלפים"), `hanidays` 1 to 30, whole numbers only. The other 14 systems written by rules are done with the rules of CLDR (decisions 90, 91), the same as ICU4C. These 5 have no rules in the data, so that an app with Hawaiian dates (its months are `roman`) does not need the engine. |
 
 ## 4. Not compared
 

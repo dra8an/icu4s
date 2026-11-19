@@ -526,14 +526,17 @@ extension ICUDateFormat {
         chosen(calendarIdentifier, calendars).flatMap { resolve(nil, nil, nil, $0, identifier, choose: ICUDateFormat.best(skeleton, options)) }
     }
 
-    /// A formatter for a pattern in the syntax of CLDR, for example "d MMM y".
-    public func formatter(pattern: String, calendar: ICUCalendarIdentifier, inLocaleIdentifier identifier: String) -> ICUDateFormatter {
-        named(nil, nil, pattern, calendar, identifier)
+    /// A formatter for a pattern in the syntax of CLDR, for example "d MMM y". `numbering`: numbering systems for the
+    /// fields of the pattern, as ICU4C's override of SimpleDateFormat: "hanidec" for every number, "y=hanidec;M=hans"
+    /// for the fields of single letters.
+    public func formatter(pattern: String, calendar: ICUCalendarIdentifier, inLocaleIdentifier identifier: String, numbering: String? = nil) -> ICUDateFormatter {
+        named(nil, nil, pattern, calendar, identifier, numbering: numbering)
     }
 
     /// A formatter for a pattern, with a calendar that is known only at run time, one of the calendars that the code names.
-    public func formatter(pattern: String, calendarIdentifier: String, among calendars: [ICUCalendarIdentifier], inLocaleIdentifier identifier: String) -> ICUDateFormatter? {
-        chosen(calendarIdentifier, calendars).flatMap { resolve(nil, nil, pattern, $0, identifier) }
+    public func formatter(pattern: String, calendarIdentifier: String, among calendars: [ICUCalendarIdentifier], inLocaleIdentifier identifier: String,
+                          numbering: String? = nil) -> ICUDateFormatter? {
+        chosen(calendarIdentifier, calendars).flatMap { resolve(nil, nil, pattern, $0, identifier, numbering: numbering) }
     }
 
     /// The calendar that a locale asks for, as ICU4C's Calendar::getCalendarTypeFromLocale finds it: the keyword
@@ -594,15 +597,17 @@ extension ICUDateFormat {
         }
     }
 
-    func named(_ date: ICUDateStyle?, _ time: ICUDateStyle?, _ pattern: String?, _ calendar: ICUCalendarIdentifier, _ locale: String, choose: ChoosePattern? = nil) -> ICUDateFormatter {
-        guard let formatter = resolve(date, time, pattern, calendar, locale, choose: choose) else {
+    func named(_ date: ICUDateStyle?, _ time: ICUDateStyle?, _ pattern: String?, _ calendar: ICUCalendarIdentifier, _ locale: String, choose: ChoosePattern? = nil,
+               numbering: String? = nil) -> ICUDateFormatter {
+        guard let formatter = resolve(date, time, pattern, calendar, locale, choose: choose, numbering: numbering) else {
             // The app linked the anchor of the calendar, so its data target says that it has the calendar.
             preconditionFailure("date formatting has no data or no code for the calendar \(String(cString: calendar.identifier))")
         }
         return formatter
     }
 
-    package func resolve(_ date: ICUDateStyle?, _ time: ICUDateStyle?, _ rawPattern: String?, _ calendar: ICUCalendarIdentifier, _ locale: String, choose: ChoosePattern? = nil) -> ICUDateFormatter? {
+    package func resolve(_ date: ICUDateStyle?, _ time: ICUDateStyle?, _ rawPattern: String?, _ calendar: ICUCalendarIdentifier, _ locale: String, choose: ChoosePattern? = nil,
+                         numbering: String? = nil) -> ICUDateFormatter? {
         let namesTable = TableReader(table: self.names, locales: self.locales, kind: 2, name: "dates/names")
         let patternsTable = TableReader(table: self.patterns, locales: self.locales, kind: 4, name: "dates/patterns")
         let numbersTable = TableReader(table: self.numbers, locales: self.locales, kind: 3, name: "numbers")
@@ -674,6 +679,11 @@ extension ICUDateFormat {
         if fieldDigits.isEmpty, names.calendar == "japanese", locale.split(whereSeparator: { $0 == "-" || $0 == "_" }).first == "ja",
            DatePattern.hasHanYearCharacter(pattern) {
             fieldDigits = ICUDateFormatter.fieldDigits("y=jpanyear", letters: Set("y".utf8), pattern: pattern, table: numbers, from: numbersPlace.start)
+        }
+        // The numbering systems that the caller gives for the fields (ICU4C's override).
+        if let numbering {
+            let letters = ICUDateFormatter.dateLetters.union(Set("abBhHKkjmsSA".utf8))
+            fieldDigits.merge(ICUDateFormatter.fieldDigits(numbering, letters: letters, pattern: pattern, table: numbers, from: numbersPlace.start)) { _, new in new }
         }
         // The keyword nu of the locale names the digits; the numbering of single fields stays (ICU4C's overrides).
         let system = numbers.system(keyword: LocaleKeywords(locale)["nu"], from: numbersPlace.start)

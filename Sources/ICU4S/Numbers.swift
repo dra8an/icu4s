@@ -11,6 +11,9 @@ package struct Digits: Sendable {
     package let digits: [String]?
     /// The minus sign of the locale for the system. In Arabic it has a mark for the direction of the text.
     var minusSign = "-"
+    /// For a system written by rules ("hant", "armn"): the rules, and the symbols of the locale for the decimal
+    /// patterns in them (decimal, group, minus, with a tab between them). nil for any other system.
+    package var rules: (text: String, symbols: String)?
 
     /// A whole number, with the minus sign of the locale when it is below 0.
     func signed(_ value: Int, minimum: Int = 1) -> String {
@@ -19,12 +22,28 @@ package struct Digits: Sendable {
     /// True when this version can write numbers in the system.
     /// Digits by place (latn, arab, thai, ...), not numbers by a rule (roman, hebr).
     var isPositional: Bool { digits != nil || system == "latn" }
-    var isSupported: Bool { digits != nil || ["latn", "roman", "romanlow", "jpanyear", "hebr", "hanidays"].contains(system) }
+    package var isSupported: Bool { digits != nil || rules != nil || ["latn", "roman", "romanlow", "jpanyear", "hebr", "hanidays"].contains(system) }
+
+    /// A number written by the rules of a system, through the engine of the product ICU4SRuleNumbers (decision 91).
+    /// nil when the app has no engine (its data has no such system) or the rules cannot be read.
+    package static func byRules(_ value: Double, rules: String, symbols: String) -> String? {
+        guard let engine = icu4s_rule_numbers_hook() else { return nil }
+        var buffer = [CChar](repeating: 0, count: 256)
+        var length = engine(rules, symbols, value, &buffer, Int32(buffer.count))
+        if length < 0 { return nil }
+        if Int(length) >= buffer.count {
+            buffer = [CChar](repeating: 0, count: Int(length) + 1)
+            length = engine(rules, symbols, value, &buffer, Int32(buffer.count))
+        }
+        return String(decoding: buffer.prefix(Int(length)).map { UInt8(bitPattern: $0) }, as: UTF8.self)
+    }
 
     /// A number in Hebrew letters, as the rules of CLDR for "hebr" write it: a geresh after one letter,
     /// gershayim before the last of more letters; 15 and 16 are 9 + 6 and 9 + 7; the last of more letters
-    /// has its final form; the thousands come first, with a geresh after them. From 1 to 999,999.
+    /// has its final form; the thousands come first, with a geresh after them. From 0 to 999,999.
     static func hebrew(_ value: Int) -> String? {
+        // 0: the item 0 (gershayim) and a geresh, as the rule "0: =%hebrew-item=׳" of CLDR.
+        if value == 0 { return "\u{05F4}\u{05F3}" }
         guard value >= 1 && value <= 999_999 else { return nil }
         /// The letters of a number from 1 to 999, with the marks. A single letter gets a geresh only when `alone`.
         func letters(_ value: Int, alone: Bool) -> String {
@@ -94,13 +113,14 @@ package struct Digits: Sendable {
     }
 
     /// A whole number that is not negative, with at least `minimum` digits.
-    func text(_ value: Int, minimum: Int = 1) -> String {
+    package func text(_ value: Int, minimum: Int = 1) -> String {
         if system == "roman" { return Digits.roman(value) }
         if system == "romanlow" { return Digits.roman(value, lower: true) }
         if system == "hebr", let hebrew = Digits.hebrew(value) { return hebrew }
         // The first year of a Japanese era is written with the sign for "origin".
         if system == "jpanyear", value == 1 { return "元" }
         if system == "hanidays", let day = Digits.chineseDay(value) { return day }
+        if let rules, let text = Digits.byRules(Double(value), rules: rules.text, symbols: rules.symbols) { return text }
         var plain = String(value)
         if plain.count < minimum { plain = String(repeating: "0", count: minimum - plain.count) + plain }
         guard let digits else { return plain }
@@ -162,16 +182,14 @@ package struct NumbersTable: Sendable {
     /// 91), with the symbols of the locale for the decimal patterns in the rules (those of "latn", as ICU4C's
     /// DecimalFormatSymbols for such a system). nil when the system has no rules in the data, or the app has no engine.
     package func formatByRules(_ value: Double, system: String, from start: Int?) -> String? {
-        guard let rules = ruleText(of: system), let engine = icu4s_rule_numbers_hook() else { return nil }
-        let symbols = [(0, "."), (1, ","), (5, "-")].map { symbol($0.0, system: "latn", from: start) ?? $0.1 }.joined(separator: "\t")
-        var buffer = [CChar](repeating: 0, count: 256)
-        var length = engine(rules, symbols, value, &buffer, Int32(buffer.count))
-        if length < 0 { return nil }
-        if Int(length) >= buffer.count {
-            buffer = [CChar](repeating: 0, count: Int(length) + 1)
-            length = engine(rules, symbols, value, &buffer, Int32(buffer.count))
-        }
-        return String(decoding: buffer.prefix(Int(length)).map { UInt8(bitPattern: $0) }, as: UTF8.self)
+        guard let rules = ruleText(of: system) else { return nil }
+        return Digits.byRules(value, rules: rules, symbols: ruleSymbols(from: start))
+    }
+
+    /// The symbols of the locale for the decimal patterns of rules: those of "latn", as ICU4C's DecimalFormatSymbols
+    /// for a system written by rules.
+    func ruleSymbols(from start: Int?) -> String {
+        [(0, "."), (1, ","), (5, "-")].map { symbol($0.0, system: "latn", from: start) ?? $0.1 }.joined(separator: "\t")
     }
 
     /// The digits of a system, with the minus sign of the locale. A system with no digits (roman numerals, ...)
@@ -184,6 +202,7 @@ package struct NumbersTable: Sendable {
             if digits.count == 10 { result = Digits(system: system, digits: digits) }
         }
         result.minusSign = symbol(5, system: system, from: start) ?? "-"
+        if result.digits == nil, let rules = ruleText(of: system) { result.rules = (rules, ruleSymbols(from: start)) }
         return result
     }
 }

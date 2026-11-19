@@ -73,10 +73,10 @@ styles, alone: compared: 40320 (locales: 960). The same: 40314. Different: 6    
 patterns, list: compared: 28800 (locales: 960). The same: 28794. Different: 6     locales with a difference: 2. es-PY 3, es-VE 3 
 patterns, alone: compared: 28800 (locales: 960). The same: 28794. Different: 6     locales with a difference: 2. es-PY 3, es-VE 3 
 
-== date formatting with the keyword nu: every identifier with -u-nu-native, -u-nu-latn, -u-nu-arab; special identifiers ==
-compared: 80864 (locales: 2888). The same: 80852. Different: 12
-    locales with a difference: 3. fr-ML-u-nu-arab 4, fr-ML-u-nu-latn 4, fr-ML-u-nu-native 4
-    by style: d3t2 6, d3t3 6
+== date formatting with the keyword nu: every identifier with -u-nu-native, -u-nu-latn, -u-nu-arab, -u-nu-traditio, -u-nu-finance; special identifiers ==
+compared: 134568 (locales: 4806). The same: 134548. Different: 20
+    locales with a difference: 5. fr-ML-u-nu-arab 4, fr-ML-u-nu-finance 4, fr-ML-u-nu-latn 4, fr-ML-u-nu-native 4, fr-ML-u-nu-traditio 4
+    by style: d3t2 10, d3t3 10
 
 == the calendar of a locale (Calendar::createInstance): every identifier, alone and with ca japanese, gregory, xyz, ethioaa ==
 compared: 4795. Different: 0
