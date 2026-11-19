@@ -498,3 +498,46 @@ struct DecimalFormatModel {
         }
     }
 }
+
+/// More tests of numfmtst.cpp that only format. ICU4C's currency plural style (UNUM_CURRENCY_PLURAL) is the skeleton
+/// with the currency and `unit-width-full-name` here; a currency keyword of the locale ("@currency=PTE") is an
+/// argument (decision 71).
+@Suite struct ICU4CNumberFormatMoreTests {
+    @Test func TestJB3832() throws {
+        let formatter = full.currencyFormat.formatter(style: .standard, currencyCode: "PTE", inLocaleIdentifier: "pt-PT")
+        #expect(formatter.format(1150.50) == "1,150$50\u{A0}\u{200B}")
+    }
+
+    @Test func TestFormatCurrencyPlural() throws {
+        #expect(try #require(numberFormatter(skeleton: "currency/USD unit-width-full-name", locale: "en-US")).format(11234.567) == "11,234.57 US dollars")
+    }
+
+    @Test func Test20499_CurrencyVisibleDigitsPlural() throws {
+        let formatter = try #require(numberFormatter(skeleton: "currency/RON unit-width-full-name", locale: "ro-RO"))
+        for _ in 0..<5 { #expect(formatter.format(24) == "24,00 lei românești") }
+    }
+
+    /// A padding of one code point outside the first plane, and a quote as the padding. (ICU4C leaves out the case of
+    /// a padding of 2 code points: not done there.)
+    @Test func Test13035_MultiCodePointPaddingInPattern() throws {
+        #expect(try DecimalFormatModel("a*\u{1F601}###0b").format(12) == "a\u{1F601}\u{1F601}12b")
+        #expect(try DecimalFormatModel("a*''###0b").format(12) == "a''12b")
+    }
+
+    @Test func Test11647_PatternCurrencySymbols() throws {
+        var model = DecimalFormatModel(locale: "en-US")
+        try model.applyPattern("¤¤¤¤#")
+        let text = model.format(123)
+        #expect(text == "\u{FFFD}123")
+    }
+
+    @Test func Test11913_BigDecimal() throws {
+        let text = try DecimalFormatModel(style: 0, "en").format(decimal: "1.23456789E400")
+        #expect(text.utf16.prefix(10).elementsEqual("12,345,678".utf16) && text.utf16.count == 534)
+    }
+
+    /// The pattern is read without an error.
+    @Test func Test22983_LongFraction() throws {
+        _ = try DecimalFormatModel("0.0000000000000001")
+    }
+}

@@ -109,7 +109,7 @@ import ICU4STestSupport
             if text == fields[3] { same += 1 } else { different += 1 }
         }
         // The largest double to an increment: 2 patterns in 6 locales (Verification/known-differences.md).
-        #expect(same == 37_476 && different == 12)
+        #expect(same == 38_532 && different == 12, "\(same) \(different)")
     }
 }
 

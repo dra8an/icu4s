@@ -69,3 +69,5 @@ currency:EUR:¤ @@@
 currency:USD:¤#,##0.00;(¤#,##0.00)
 currency:JPY:¤0.0
 currency:EUR:*x¤#,##0.00
+currency:USD:¤¤¤¤#,##0.00
+currency:EUR:¤¤¤¤¤#,##0.00

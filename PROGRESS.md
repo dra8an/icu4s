@@ -313,4 +313,5 @@ ICU4C's tests: `intltest/convtest.cpp` with `testdata/conversion.txt` (data-driv
 - 2026-11-18. N9a done (decision 85): number ranges are the product `ICU4SNumberRanges`. The money example app 871,336 → 864,872 bytes, the unit app 1,160,312 → 1,142,392. `swift test`: 494 + 20 pass.
 - 2026-11-18. N9b done (decision 86): `ICUMeasureUnit` is the product `ICU4SMeasureUnits`; the unit example app 1,142,392 → 1,121,624 bytes. N9 is done.
 - 2026-11-18. N10a done (decision 87): 11 more tests of `numbertest_api.cpp` pass (`ICU4CNumberFormatterApiOtherTests`); the limit of 999 digits in skeletons, and the sign of NaN, as ICU4C. New comparison: the limits of the settings (392 texts, all the same). `swift test`: 505 + 20.
+- 2026-11-18. N10b, first part: 7 tests of `numfmtst.cpp` (`ICU4CNumberFormatMoreTests`); 4 or more currency signs give U+FFFD (decision 88). The comparison of patterns has 2 more patterns (6,167,040 texts, the same known differences).
 

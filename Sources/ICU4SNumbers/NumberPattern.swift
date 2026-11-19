@@ -236,7 +236,7 @@ struct NumberAffixSymbols: Sendable {
     var perMille = "\u{2030}"
     var approximately = "~"
     /// The text for 1 to 5 currency signs: the symbol, the ISO code, the long name, the formal symbol, the narrow symbol.
-    var currency: [String] = ["\u{A4}", "XXX", "XXX", "\u{A4}", "\u{A4}"]
+    var currency: [String] = ["\u{A4}", "XXX", "XXX"]
 }
 
 extension NumberPattern {
@@ -326,7 +326,8 @@ extension NumberPattern {
                 hasCurrency = true
                 var count = 1
                 while index < scalars.count, scalars[index] == "\u{A4}" { count += 1; index += 1 }
-                if !dropCurrencySigns { out += count <= 5 ? symbols.currency[count - 1] : "\u{FFFD}" }
+                // 4 or more signs: U+FFFD (MutablePatternModifier::getSymbol of ICU4C).
+                if !dropCurrencySigns { out += count <= 3 ? symbols.currency[count - 1] : "\u{FFFD}" }
             default: out.unicodeScalars.append(scalar)
             }
         }

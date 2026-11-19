@@ -240,7 +240,7 @@ public struct ICUNumberFormatter: Sendable {
         self.symbols = symbols
         var affixSymbols = NumberAffixSymbols(minus: symbols[5], plus: symbols[4], percent: symbols[3], perMille: symbols[9], approximately: symbols[6])
         if let currency {
-            affixSymbols.currency = [currency.symbol(options.currencyWidth), currency.code, currency.name(.other), "\u{FFFD}", currency.symbol(.narrow)]
+            affixSymbols.currency = [currency.symbol(options.currencyWidth), currency.code, currency.name(.other)]
         }
         self.affixSymbols = affixSymbols
         // The pattern gives the places of the signs and the sizes of the groups: the pattern of the currency itself, or

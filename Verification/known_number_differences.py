@@ -15,8 +15,9 @@ def read(path):
 
 ours, theirs = read(sys.argv[1]), read(sys.argv[2])
 different = [key for key in theirs if ours.get(key) != theirs[key]]
-# ICU4C cuts a digit outside of the first plane in 2 halves: its text is not valid, and has U+FFFD here.
-broken = [key for key in different if "\ufffd" in theirs[key]]
+# ICU4C cuts a digit outside of the first plane in 2 halves: its text is not valid, and has U+FFFD here. (4 or more
+# currency signs give U+FFFD too, in both: those lines are not of this cause.)
+broken = [key for key in different if "\ufffd" in theirs[key] and "\u00a4\u00a4\u00a4\u00a4" not in key[1]]
 # A very large number to an increment: a skeleton with "precision-increment", or a pattern with an increment.
 # (With the pattern "#,##0.015" ICU4C gives an error, and no text.)
 large = [key for key in different if key not in broken and key[2] == "d:1.7976931348623157e308"
