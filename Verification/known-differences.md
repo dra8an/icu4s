@@ -100,6 +100,14 @@ One thing is the same as ICU4C 80 and not as CLDR describes it: with dialect nam
 
 - **`ucnv_getNextUChar` on bad input of converters with states.** ICU4C converts one character at a time with an output buffer of one code unit, which stops a converter in the middle of its work: after it backed out of a bad escape sequence, or between the units of a callback's output. The library converts the shortest piece of input that gives a code point and keeps the rest of the output, as ICU4C's overflow buffer does; it gives the same code points, but where a converter read back over bytes, it can report a different place in the input. In the comparison (`Scripts/verify-icu4c.sh converters`): 793 of 357,552 sequences, in ISO-2022, UTF-7 and IMAP, CESU-8, LMBCS, compound text, BOCU-1, SCSU and gsm-03.38 (its illegal byte, which has no input). Conversion with `convert`, `decode` and `encode` has no such difference. The getNextUChar tests of ICU4C's `nucnvtst.c` all pass.
 
+## Dates (PlainDate)
+
+What PlainDate matches (decisions 102 to 105): the day of each date is the user's swift-foundation calendar code, and so ICU; the arithmetic (added, until) is ICU4X's rules. ICU4X's tests differ where the days differ:
+
+- **The Chinese and Korean years before 1645**, which ICU4X approximates (its "simple" years by mean lengths): 226 `until` cases of ICU4X's snapshots between days before year 72. Counted in `ICU4XDateArithmeticTests`.
+- **The Gregorian-based calendars before 15 October 1582** are Julian, as in Foundation and ICU; ICU4X's are proleptic Gregorian. No case of ICU4X's snapshots differs; `GregorianChangeTests` pin the change.
+- **Open for the user:** at the ends of the range of ECMAScript dates (100,000,000 days from 1970, about the years -271,821 and 275,760) the astronomy of the Chinese calendar code gives a month that is not 29 or 30 days long, and the `assert` in `_CalendarChinese.year(relatedISOYear:)` stops a debug build (a release build goes on with that month). ICU4X uses its approximation there. `ICU4XExtremaTests.check_ecma_extrema` leaves the Chinese and Korean calendars out. Years within ±10,000 work (`ICU4XContinuityTests`).
+
 ## 3. Not yet done
 
 | What | Why |

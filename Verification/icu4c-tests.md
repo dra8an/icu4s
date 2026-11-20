@@ -184,3 +184,20 @@ Compared with ICU4C itself (`Scripts/verify-icu4c.sh converters`): the tables of
 | `windttst.cpp`, `winnmtst.cpp` | the formats of Windows | Not applicable: Windows only. |
 | `ccurrtst.c`, `currcoll.cpp` | the collation of currency symbols | Not applicable: collation. |
 
+## ICU4X's calendar tests (the bar for date arithmetic, decision 102)
+
+ICU4X 2.4.0, `components/calendar`. The tests are in `Tests/PortedTests/DateArithmeticTests.swift`; what they match is in `known-differences.md` (section Dates).
+
+| File | Status |
+|---|---|
+| `src/tests/arithmetic.rs` and its 51 snapshots (`test_arithmetic`, `date_add_snapshot`, `test_date_until_snapshot`) | **ported**, all 17 calendars: 146,759 + 204 + 8,228 cases from the snapshots (`Verification/icu4x_arithmetic_cases.py`); the same but 226 named cases (Chinese and Korean before year 72) |
+| `tests/arithmetic.rs` | **ported**: `test_arithmetic_cases`, `test_hebrew`, `test_gregory_leap_addition`, `test_tricky_leap_months` |
+| `src/tests/continuity_test.rs` | **ported**, all 17 tests |
+| `src/tests/extended_year.rs` | **ported** (`ICU4XConstructorTests.extended_year`) |
+| `src/tests/constructor_roundtrip.rs` | **ported in part**: from the extended year and from the era year (tests 1, 4, 5). Not there: a month as text or as an ordinal, which PlainDate does not take |
+| `src/tests/exhaustive.rs` | `check_from_fields` **ported** with every 211th year (ICU4X runs it only by hand); `check_round_trip` (every day of ICU4X's range) is covered by sampling in `PlainDateFieldsRoundTripTests` |
+| `src/tests/extrema.rs` | **ported in part**: `check_ecma_extrema` (not the Chinese and Korean calendars: open for the user), `check_generous_duration`. Not applicable: the checks of the exact border of ICU4X's own range (icu4s's range is its own) |
+| `src/tests/month.rs` | not applicable: month codes as text ("M05L") |
+| `src/tests/not_enough_fields.rs` | not applicable: dates from partial fields or ordinal months |
+| `tests/reference_year.rs` | not applicable: month-day values (Temporal's PlainMonthDay) |
+| `tests/reingold.rs` | not applicable: a comparison with another Rust library |
