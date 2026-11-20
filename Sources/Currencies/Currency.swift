@@ -53,7 +53,7 @@ struct CurrencyData: CurrencyFacts {
     }
 
     /// The text for the currency sign of a pattern. A locale with no symbol of a kind has the plain symbol; with none, the 3 letters.
-    func symbol(_ width: NumberOptions.CurrencyWidth) -> String {
+    func symbol(_ width: CurrencyWidth) -> String {
         switch width {
         case .narrow: return symbols[1] ?? symbols[0] ?? code
         case .formal: return symbols[2] ?? symbols[0] ?? code
@@ -154,7 +154,7 @@ extension CurrencyFormat {
 /// Writes an amount of money: "€1,234.50", "1.234,50 €", or with the name "1,234.50 euros". The number is written as it
 /// is: the caller rounds it to the digits of the currency. ICU4X's CurrencyFormatter (short and narrow) and
 /// LongCurrencyFormatter (long), decision 109. Made of the writer of the core (decision 117).
-public struct CurrencyFormatter: Sendable, NumberPiecesWriter {
+public struct CurrencyFormatter: Sendable {
     public enum Width: Sendable, Hashable {
         /// The symbol of the locale: "$", "US$". The default.
         case short
@@ -170,7 +170,7 @@ public struct CurrencyFormatter: Sendable, NumberPiecesWriter {
     let pluralRules: CompiledPluralRules?
     package let pluralRanges: String
 
-    public func format(_ number: DecimalNumber) -> String { text(pieces(number.quantity, approximately: false)) }
+    public func format(_ number: DecimalNumber) -> String { writer.text(pieces(number.quantity, approximately: false)) }
 
     package func pieces(_ input: DecimalQuantity, approximately: Bool) -> NumberPieces {
         var value = input

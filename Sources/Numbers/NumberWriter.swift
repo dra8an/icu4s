@@ -15,7 +15,7 @@ package struct NumberWriterRequest {
     package var patternItem = 0
     /// For an amount of money: the currency (its symbols, its own pattern and separators), and how it is written.
     package var currency: (any CurrencyFacts)?
-    package var currencyWidth = NumberOptions.CurrencyWidth.short
+    package var currencyWidth = CurrencyWidth.short
     /// A pattern of the caller that takes the place of the locale's (a DecimalFormat pattern, from NumberSkeletons).
     package var patternOverride: NumberPattern?
     /// The groups: nil is `auto` (`min2` in compact notation).
@@ -53,8 +53,9 @@ package final class NumberWriter: Sendable {
     package let minGrouping: Int
     /// The writer is for an amount of money: the separators of money, and a space between a currency and a digit.
     package let hasCurrency: Bool
-    /// The pattern of a range of numbers in the locale ("{0}–{1}").
-    package let rangePattern: String
+    /// The table of numbers and where the locale starts in it, for what only some formatters look up (the range pattern).
+    package let numbers: NumbersTable
+    package let localeStart: Int?
 
     /// The numbering system of a formatter: the caller's, else the keyword nu, else the locale's; a system with no
     /// digits in the data is written with the digits of ASCII.
@@ -123,10 +124,8 @@ package final class NumberWriter: Sendable {
             case .thousands: (groupingPrimary, groupingSecondary, minGrouping) = (3, 3, 1)
             }
         }
-        // The pattern of a range: of the numbering system, else of latn (NumberRangeDataSink of ICU4C).
-        rangePattern = [system, "latn"].lazy.compactMap { name in
-            numberingSystemCodes[name].flatMap { numbers.table.find(from: place.start, key: $0 << 24 | 5 << 16).map { numbers.table.string($0.reference) } }
-        }.first ?? "{0}\u{2013}{1}"
+        self.numbers = numbers
+        localeStart = place.start
     }
 
     // ------------------------------------------------------------ the pieces of a number
@@ -368,6 +367,11 @@ package func pluralRulesAndRanges(_ plurals: TableReader, locale: String) -> (ru
     let start = LocaleStart(table: plurals, kind: "plurals", identifier: locale).start
     let text = plurals.find(from: start, key: 0).map { plurals.string($0.reference) }
     return (CompiledPluralRules(text ?? ""), plurals.find(from: start, key: 2).map { plurals.string($0.reference) } ?? "")
+}
+
+extension NumberWriter {
+    /// The text of the pieces of a number; empty for a number with more digits than ICU4C writes.
+    package func text(_ pieces: NumberPieces) -> String { pieces.tooManyDigits ? "" : assemble(pieces) }
 }
 
 /// A formatter that writes the pieces of one number: the engine of the lower layer and the small formatters. A range of

@@ -1,0 +1,11 @@
+# The benchmark of number formatting (Scripts/bench-numbers.py --internalize) at d5e413d, built with -internalize-at-link: the reference for decision 119
+# stripped: the app as it ships; text: its machine code; +: less the reference app. create, format: in microseconds.
+case           stripped  +stripped       text      +text     create     format
+reference        114256          0      40980          0          -          -
+decimal          226304     112048     115716      74736       3.68       0.18
+percent          226304     112048     115956      74976       2.55       0.22
+currency         261920     147664     148668     107688       7.45       0.33
+compact          279168     164912     159392     118412      22.83       0.43
+scientific       226736     112480     122152      81172       3.52       0.30
+units            416464     302208     261200     220220       7.46       0.55
+skeleton         332752     218496     206160     165180       6.60       0.49

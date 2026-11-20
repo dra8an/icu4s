@@ -47,8 +47,6 @@ public struct NumberOptionsFormatter: Sendable, NumberPiecesWriter {
     package var writesAsIs = false
     /// The plural ranges of the locale (3 digits for each pair of plural forms: start, end, result; DataBuild/kind_plurals.py).
     package internal(set) var pluralRanges = ""
-    /// The pattern of a range of numbers in the locale ("{0}–{1}").
-    package var rangePattern: String { writer.rangePattern }
 
     /// `compact`: makes the compact patterns for a numbering system, the long style or not, and for an amount of money
     /// or not (the module CompactNumbers). `currency`: makes the facts of a currency by its code (the module Currencies).

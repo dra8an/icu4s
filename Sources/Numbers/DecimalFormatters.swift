@@ -7,14 +7,14 @@
 import ICU4S
 
 /// Writes a number with the symbols and the digits of a locale: "1,234.50", "-0,5". ICU4X's DecimalFormatter.
-public struct DecimalFormatter: Sendable, NumberPiecesWriter {
+public struct DecimalFormatter: Sendable {
     package let writer: NumberWriter
     package var pluralRanges: String { "" }
 
     package init(writer: NumberWriter) { self.writer = writer }
 
     /// The number as it is, with its sign and the zeros it shows.
-    public func format(_ number: DecimalNumber) -> String { text(pieces(number.quantity, approximately: false)) }
+    public func format(_ number: DecimalNumber) -> String { writer.text(pieces(number.quantity, approximately: false)) }
 
     package func pieces(_ value: DecimalQuantity, approximately: Bool) -> NumberPieces {
         var value = value
@@ -26,7 +26,7 @@ public struct DecimalFormatter: Sendable, NumberPiecesWriter {
 }
 
 /// Writes a number as a percentage: "12,345.67%". The number is not multiplied by 100. ICU4X's PercentFormatter.
-public struct PercentFormatter: Sendable, NumberPiecesWriter {
+public struct PercentFormatter: Sendable {
     public enum Display: Sendable, Hashable {
         /// The sign that the number has: "5%", "-5%".
         case standard
@@ -47,9 +47,9 @@ public struct PercentFormatter: Sendable, NumberPiecesWriter {
 
     public func format(_ number: DecimalNumber) -> String {
         switch display {
-        case .standard: return text(pieces(number.quantity, approximately: false))
-        case .approximate: return text(pieces(number.quantity, approximately: true))
-        case .explicitSign: return text(pieces((number.sign == .negative ? number : number.withSign(.positive)).quantity, approximately: false))
+        case .standard: return writer.text(pieces(number.quantity, approximately: false))
+        case .approximate: return writer.text(pieces(number.quantity, approximately: true))
+        case .explicitSign: return writer.text(pieces((number.sign == .negative ? number : number.withSign(.positive)).quantity, approximately: false))
         }
     }
 
@@ -86,11 +86,6 @@ public struct ScientificFormatter: Sendable {
         (pieces.exponent, pieces.exponentValue) = (exponent, exponent.isEmpty ? nil : value.exponent)
         return pieces.tooManyDigits ? "" : writer.assemble(pieces)
     }
-}
-
-extension NumberPiecesWriter {
-    /// The text of the pieces of a number; empty for a number with more digits than ICU4C writes.
-    package func text(_ pieces: NumberPieces) -> String { pieces.tooManyDigits ? "" : assemble(pieces) }
 }
 
 extension DecimalNumber {

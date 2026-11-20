@@ -1,6 +1,9 @@
 """The benchmark of number formatting: the size of an app for each formatter, and the speed of each formatter.
 
-    python3 -I -B Scripts/bench-numbers.py [case ...]
+    python3 -I -B Scripts/bench-numbers.py [--internalize] [case ...]
+
+--internalize builds with `-Xfrontend -internalize-at-link`: without it, swiftc marks every public function "no dead strip"
+and an app ships all public code of each module it links (PROGRESS B6). Its results go to numbers-<commit>-internalize.txt.
 
 It makes one small app for each case under work/bench/<case> (a copy of the template below), lets the data tool write its
 data (the locale "de"), builds it clean in release, and measures:
@@ -113,10 +116,13 @@ let package = Package(
     return folder
 
 
+FLAGS = []
+
+
 def measure(name, folder):
     shutil.rmtree(os.path.join(folder, ".build"), ignore_errors=True)
-    run(["swift", "build", "-c", "release"], cwd=folder)
-    binary = run(["swift", "build", "-c", "release", "--show-bin-path"], cwd=folder).strip().splitlines()[-1] + "/Bench"
+    run(["swift", "build", "-c", "release"] + FLAGS, cwd=folder)
+    binary = run(["swift", "build", "-c", "release", "--show-bin-path"] + FLAGS, cwd=folder).strip().splitlines()[-1] + "/Bench"
     stripped = os.path.join(folder, "Bench.stripped")
     run(["strip", "-o", stripped, binary])
     text = int(re.search(r"Section __text: (\d+)", run(["size", "-m", stripped])).group(1))
@@ -130,13 +136,17 @@ def measure(name, folder):
 
 
 def main():
-    names = sys.argv[1:] or (["reference"] + ALL)
+    args = sys.argv[1:]
+    if "--internalize" in args:
+        args.remove("--internalize")
+        FLAGS.extend(["-Xswiftc", "-Xfrontend", "-Xswiftc", "-internalize-at-link"])
+    names = args or (["reference"] + ALL)
     if "reference" not in names:
         names = ["reference"] + names
     run(["swift", "build", "--product", "icu4s-data"], cwd=ROOT)
     commit = run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT).strip()
     dirty = run(["git", "status", "--porcelain", "--", "Sources", "Package.swift"], cwd=ROOT).strip()
-    label = commit + ("+" if dirty else "")
+    label = commit + ("+" if dirty else "") + (" with -internalize-at-link" if FLAGS else "")
     results = {}
     for name in names:
         print("case", name, flush=True)
@@ -153,7 +163,7 @@ def main():
                                                            r["text"] - reference["text"], us(r.get("create")), us(r.get("format"))))
     out = "\n".join(lines) + "\n"
     os.makedirs(os.path.join(ROOT, "Verification", "benchmarks"), exist_ok=True)
-    path = os.path.join(ROOT, "Verification", "benchmarks", "numbers-%s.txt" % label.replace("+", "-changed"))
+    path = os.path.join(ROOT, "Verification", "benchmarks", "numbers-%s.txt" % label.replace("+", "-changed").replace(" with -internalize-at-link", "-internalize"))
     with open(path, "w") as f:
         f.write(out)
     print(out)

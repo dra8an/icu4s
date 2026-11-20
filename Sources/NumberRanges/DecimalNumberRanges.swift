@@ -8,6 +8,13 @@ import Currencies
 import ICU4S
 import Numbers
 
+// The small formatters write ranges with the range code of every formatter. Their conformances are here, not in their
+// own modules: an app that writes no ranges does not carry the code that the conformances keep (decision 118).
+extension DecimalFormatter: NumberPiecesWriter {}
+extension PercentFormatter: NumberPiecesWriter {}
+extension CompactDecimalFormatter: NumberPiecesWriter {}
+extension CurrencyFormatter: NumberPiecesWriter {}
+
 extension NumberPiecesWriter {
     /// A range of 2 DecimalNumbers. `asIs`: the formatter writes a number as it is (else it rounds it, as compact
     /// notation does, and the zeros that a number shows do not count).

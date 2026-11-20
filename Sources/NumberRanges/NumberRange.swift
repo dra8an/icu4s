@@ -143,3 +143,13 @@ extension NumberPiecesWriter {
         return 5
     }
 }
+
+extension NumberWriter {
+    /// The pattern of a range of numbers in the locale ("{0}–{1}"): of the numbering system, else of latn
+    /// (NumberRangeDataSink of ICU4C). Looked up here, so that a formatter that writes no ranges does not carry it.
+    var rangePattern: String {
+        [numberingSystem, "latn"].lazy.compactMap { name in
+            numberingSystemCodes[name].flatMap { self.numbers.table.find(from: self.localeStart, key: $0 << 24 | 5 << 16).map { self.numbers.table.string($0.reference) } }
+        }.first ?? "{0}\u{2013}{1}"
+    }
+}

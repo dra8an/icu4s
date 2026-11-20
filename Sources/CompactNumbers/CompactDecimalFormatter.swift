@@ -7,7 +7,7 @@ import Numbers
 
 /// Writes a number in compact notation: "1.2K", or long "1.2 thousand". The number is rounded as ICU4X and ICU4C do it:
 /// to a whole number of the unit, or to 2 significant digits. ICU4X's CompactDecimalFormatter.
-public struct CompactDecimalFormatter: Sendable, NumberPiecesWriter {
+public struct CompactDecimalFormatter: Sendable {
     package let writer: NumberWriter
     /// The compact patterns of the locale; nil when the data has none (then the number is written in simple notation).
     let compact: CompactData?
@@ -16,7 +16,7 @@ public struct CompactDecimalFormatter: Sendable, NumberPiecesWriter {
 
     public func format(_ number: DecimalNumber) -> String {
         // The notation has its own digits: the zeros that the number shows before and after its digits do not count.
-        text(pieces(number.quantity.unpadded, approximately: false))
+        writer.text(pieces(number.quantity.unpadded, approximately: false))
     }
 
     package func pieces(_ input: DecimalQuantity, approximately: Bool) -> NumberPieces {
