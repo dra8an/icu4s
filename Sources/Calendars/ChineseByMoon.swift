@@ -7,7 +7,6 @@
 // ICU4C keeps the winter solstices and the new years that it found. This code keeps nothing.
 
 import CData
-import Foundation
 import ICU4S
 
 struct ChineseByMoon {

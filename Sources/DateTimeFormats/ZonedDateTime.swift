@@ -2,14 +2,9 @@
 // ZonedDateTime. A value: the instant, the zone, and what they give in the calendar.
 //
 // The zone is given by its identifier ("Europe/Berlin", known at run time or not) or as a value that the code names
-// (`.europe_berlin`). A zone whose rules the app's data does not have still works (decision 112): its offset is the
-// operating system's, and a formatter writes the zone as that offset ("GMT+05:30"); `isComplete` is then false.
+// (`.europe_berlin`). The library has no Foundation and no other source of zone rules than its data: a zone whose rules
+// the app's data does not have is taken as UTC (offset 0), and `isComplete` is false (a question for the user, decision 114).
 
-#if canImport(FoundationEssentials)
-import FoundationEssentials
-#else
-import Foundation
-#endif
 import CalendarCore
 import ICU4S
 
@@ -19,14 +14,14 @@ public struct ZonedDateTime<C: CalendarProtocol>: Sendable {
     public let secondsSince1970: Double
     /// The identifier of the zone, as it was given ("Europe/Berlin").
     public let zoneIdentifier: String
-    /// The zone in the app's data; nil when the data does not have it.
+    /// The zone in the app's data; nil when the data does not have it (then the offset is 0).
     public let zone: ICUTimeZone?
     /// The offset from UTC at the instant, in seconds (with daylight saving time).
     public let offsetSeconds: Int
     /// The date and the time of day in the zone.
     public let dateTime: PlainDateTime<C>
 
-    /// Whether the app's data has the zone (else its offset is the operating system's, and it is written as an offset).
+    /// Whether the app's data has the zone (else the offset is 0, UTC).
     public var isComplete: Bool { zone != nil }
 
     // MARK: - From an instant
@@ -55,17 +50,6 @@ public struct ZonedDateTime<C: CalendarProtocol>: Sendable {
     @_alwaysEmitIntoClient
     public init(secondsSince1970: Double, zone: TimeZoneIdentifier, calendar: C) {
         self.init(secondsSince1970: secondsSince1970, zone: TimeZones.table.zone(zone), calendar: calendar)
-    }
-
-    /// A Foundation date in a zone by its identifier.
-    @_alwaysEmitIntoClient
-    public init(_ date: Date, zone: String, calendar: C) {
-        self.init(secondsSince1970: date.timeIntervalSince1970, zone: zone, calendar: calendar)
-    }
-
-    /// A Foundation date in a zone of the data.
-    public init(_ date: Date, zone: ICUTimeZone, calendar: C) {
-        self.init(secondsSince1970: date.timeIntervalSince1970, zone: zone, calendar: calendar)
     }
 
     // MARK: - From a date and time
@@ -97,10 +81,9 @@ public struct ZonedDateTime<C: CalendarProtocol>: Sendable {
 
     // MARK: -
 
-    /// The offset of the zone at an instant: from the data, else from the operating system, else 0 (UTC).
+    /// The offset of the zone at an instant: from the data, else 0 (UTC).
     static func offset(at seconds: Double, zone: ICUTimeZone?, identifier: String) -> Int {
-        if let zone { return zone.totalOffset(atSecondsSince1970: seconds) }
-        return TimeZone(identifier: identifier)?.secondsFromGMT(for: Date(timeIntervalSince1970: seconds)) ?? 0
+        zone?.totalOffset(atSecondsSince1970: seconds) ?? 0
     }
 
     /// The date and time of a number of seconds since 1970-01-01 00:00 in local time.

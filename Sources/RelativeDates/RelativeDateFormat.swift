@@ -2,11 +2,6 @@
 // RelativeDateTimeFormatter (icu4c/source/i18n/reldatefmt.cpp), with the texts of the kind dates/relative
 // (DataBuild/kind_relative_dates.py), the number formatting and the plural rules of Numbers.
 
-#if canImport(FoundationEssentials)
-import FoundationEssentials
-#else
-import Foundation
-#endif
 import CData
 import ICU4S
 import Numbers
@@ -282,10 +277,6 @@ public struct RelativeTimeFormatter: Sendable {
         self = RelativeDateFormat.tables.relativeTimeFormatter(unit: unit, width: width, numeric: numeric, in: locale)
     }
 
-    @_alwaysEmitIntoClient
-    public init(unit: Unit, width: RelativeDateStyle = .long, numeric: Numeric = .always, locale: Locale) {
-        self.init(unit: unit, width: width, numeric: numeric, locale: locale.identifier(.bcp47))
-    }
 
     init(base: RelativeDateFormatter, unit: Unit, numeric: Numeric) {
         (self.base, self.unit, self.numeric) = (base, unit, numeric)

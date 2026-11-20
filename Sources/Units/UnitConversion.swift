@@ -3,7 +3,18 @@
 // (i18n/units_converter.cpp, units_complexconverter.cpp, units_data.cpp). The factors are data of the kind
 // units/conversion; the constants in them ("ft_to_m") are in the code, as in ICU4C.
 
-import Foundation
+// The C library, for the functions of mathematics (sin, cos, pow, ...): not Foundation (the library has no Foundation).
+#if canImport(Darwin)
+import Darwin
+#elseif canImport(Glibc)
+import Glibc
+#elseif canImport(Musl)
+import Musl
+#elseif canImport(WASILibc)
+import WASILibc
+#elseif canImport(CRT)
+import CRT
+#endif
 import ICU4S
 
 /// The conversion data: the kind units/conversion, and the unit data for reading unit identifiers.

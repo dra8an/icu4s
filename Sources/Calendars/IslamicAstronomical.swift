@@ -5,7 +5,6 @@
 // In ICU4C the 2 calendars have the same rules.
 
 import CData
-import Foundation
 import ICU4S
 
 enum IslamicByMoon {

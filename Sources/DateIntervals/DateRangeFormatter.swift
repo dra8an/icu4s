@@ -4,11 +4,6 @@
 // As ICU4X, the year style chooses the pattern by the first date of the range; `.minuteOptional` hides the minutes when
 // both ends have none.
 
-#if canImport(FoundationEssentials)
-import FoundationEssentials
-#else
-import Foundation
-#endif
 import CalendarCore
 import DateTimeFormats
 import ICU4S
@@ -96,10 +91,6 @@ extension DateRangeFormatter {
         self = DateIntervalFormat.tables.dateRangeFormatter(fieldSet, calendar: calendar, in: locale)
     }
 
-    @_alwaysEmitIntoClient
-    public init(_ fieldSet: FS, calendar: CalendarIdentifier = .gregorian, locale: Locale) {
-        self.init(fieldSet, calendar: calendar, locale: locale.identifier(.bcp47))
-    }
 }
 
 extension DateIntervalFormat {

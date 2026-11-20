@@ -6,11 +6,6 @@
 // DateTimePatternGenerator gives for the skeleton of the field set (FieldSetSkeleton.swift). The checks
 // against ICU4C are in Scripts/verify-icu4c.sh dates.
 
-#if canImport(FoundationEssentials)
-import FoundationEssentials
-#else
-import Foundation
-#endif
 import CalendarCore
 import ICU4S
 
@@ -134,8 +129,8 @@ extension DateTimeFormatter {
     public var isComplete: Bool { variants.values.allSatisfy(\.isComplete) }
 
     // One form of each initializer (decision 112; see Numbers/FormatterInitializers.swift): the locale as a string (known
-    // at run time or not), a Foundation locale, or a value that the code names; the calendar a value that the code names,
-    // the Gregorian calendar by default.
+    // at run time or not) or a value that the code names; the calendar a value that the code names, the Gregorian calendar
+    // by default.
 
     @_alwaysEmitIntoClient
     public init(_ fieldSet: FS, calendar: CalendarIdentifier = .gregorian, locale: String) {
@@ -147,10 +142,6 @@ extension DateTimeFormatter {
         self = DateFormat.tables.dateTimeFormatter(fieldSet, calendar: calendar, in: locale)
     }
 
-    @_alwaysEmitIntoClient
-    public init(_ fieldSet: FS, calendar: CalendarIdentifier = .gregorian, locale: Locale) {
-        self.init(fieldSet, calendar: calendar, locale: locale.identifier(.bcp47))
-    }
 }
 
 extension DateFormat {

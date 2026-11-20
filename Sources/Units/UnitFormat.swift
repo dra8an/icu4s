@@ -222,7 +222,7 @@ extension UnitFormat {
         let form = bits == 3 ? 0 : bits == 6 ? 1 : 2
         let data = UnitData(table: TableReader(table: self.units, locales: self.locales, kind: 10, name: "units"), locale: identifier)
         guard let stored = data.text(UnitData.key(40, 0, form)) else { return nil }
-        let pattern = Array(stored.replacingOccurrences(of: "h", with: "H").utf16)
+        let pattern = Array(stored.replacing("h", with: "H").utf16)
         if bits != 6 { values[0] = values[0].rounded(.towardZero) }
         if bits & 4 != 0, bits != 6 { values[1] = values[1].rounded(.towardZero) }
         if bits == 6 { values[1] = values[1].rounded(.towardZero) }

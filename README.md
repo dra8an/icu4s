@@ -47,8 +47,8 @@ import Numbers          // DecimalNumber and its small formatters
 
 let day = try PlainDate(year: .extended(2025), month: .new(1), day: 5, calendar: Gregorian())
 DateTimeFormatter(.ymde(.long), locale: "de").format(day)                         // Sonntag, 5. Januar 2025
-DateTimeFormatter(.ymd(.short), locale: userLocale).format(day)                   // a string or a Foundation Locale
-let now = ZonedDateTime(Date(), zone: "Europe/Berlin", calendar: Gregorian())
+DateTimeFormatter(.ymd(.short), locale: userLocale).format(day)                   // a string known only at run time
+let now = ZonedDateTime(secondsSince1970: seconds, zone: "Europe/Berlin", calendar: Gregorian())
 DateTimeFormatter(TimeFieldSet.t().withZone(.genericLong), locale: "de").format(now)
 var price = DecimalNumber("1234.5")!
 price.round(at: -2)                                                               // 1234.50
@@ -58,7 +58,9 @@ CurrencyFormatter(currency: "EUR", locale: "de").format(price)                  
 
 A field set says which fields to show (`.ymd`, `.mde`, `.t`, a zone) and how long they are; the locale picks the pattern. The formatter takes only values that have the fields of its set (`PlainDate`, `PlainTime`, `PlainDateTime`, `ZonedDateTime`). Ranges of dates are `DateRangeFormatter` (product `DateIntervals`), relative times of one unit are `RelativeTimeFormatter` (product `RelativeDates`, "in 1.50 days"). A `DecimalNumber` is rounded and padded by the caller and written as it is by `DecimalFormatter`, `PercentFormatter`, `ScientificFormatter`, `CompactDecimalFormatter`, `CurrencyFormatter` and `UnitsFormatter` (product `Units`); `PluralRuleSet.category(for:)` sees the zeros that it shows.
 
-The data tool reads the locales of the app's localizations, of its code and of `icu-data.json`. For a currency, a unit or a zone that the code takes at run time, it ships those of the regions of these locales and says so; listing them in `icu-data.json` is an optimization, never a requirement. A value that the data does not have still gives a text (a currency's code, a unit's identifier, a zone's offset), and the formatter's `isComplete` is false.
+The data tool reads the locales of the app's localizations, of its code and of `icu-data.json`. For a currency, a unit or a zone that the code takes at run time, it ships those of the regions of these locales and says so; listing them in `icu-data.json` is an optimization, never a requirement. A value that the data does not have still gives a text (a currency's code, a unit's identifier; a zone whose rules the data does not have is UTC), and the formatter's `isComplete` is false.
+
+The library depends on nothing but the Swift standard library and the C library (decision 114): no Foundation.
 
 Relative dates ("in 3 days", "yesterday") are the product `RelativeDates`; the relative styles of the date format ("today, 10:30") are the product `RelativeDateStyles`; date intervals ("Jan 10 – 20, 2007") are the product `DateIntervals` (`DateIntervalFormat.tables.formatter(skeleton: "yMMMd", among: [.gregorian], inLocaleIdentifier: "de")`). Each is a product of its own because the linker keeps all public code of a module that an app links.
 

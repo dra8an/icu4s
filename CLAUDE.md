@@ -13,6 +13,7 @@ ICU 4 Swift: a modular, pure-Swift ICU. An app ships exactly the data it uses: d
 
 ## Rules of the project
 
+- **No Foundation in the library** (the user's rule, decision 114): the library modules import only the Swift standard library and the C library (`Darwin`, `Glibc`, ... for mathematics). Swift lets an import of one file serve the other files of its module, so check with `grep -rln "import Foundation" Sources` (only the data tool, `icu4s-verify` and `TestSupport` may have it). The data tool and the tests may use Foundation: they do not ship in an app.
 - **Data size comes first.** Storage may be limited, not only memory. A feature that adds data must say how many bytes, and an app must get only what it calls.
 - **The bar is ICU4C 80 (CLDR 49).** Take expected values from ICU4C's output (the oracles below), never from memory or by hand. Port ICU4C's own tests. Where we differ, record it in `known-differences.md`.
 - **Never rewrite the user's design documents of 2026-10-19.** A change of design goes into a new document that says it extends the old one.

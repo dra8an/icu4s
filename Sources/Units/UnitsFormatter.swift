@@ -2,11 +2,6 @@
 // number (DecimalNumber), and the formatter writes it as it is, with the pattern of the unit for its plural form ("1.00
 // meters"). Built on the formatter of ICU4C's settings (ICUNumberFormatter), the lower layer.
 
-#if canImport(FoundationEssentials)
-import FoundationEssentials
-#else
-import Foundation
-#endif
 import ICU4S
 import Numbers
 
@@ -84,10 +79,6 @@ extension UnitsFormatter {
         self = UnitFormat.tables.unitsFormatter(unitIdentifier: unit, width: width, in: locale)
     }
 
-    @_alwaysEmitIntoClient
-    public init(unit: String, width: Width = .short, locale: Locale) {
-        self.init(unit: unit, width: width, locale: locale.identifier(.bcp47))
-    }
 
     @_alwaysEmitIntoClient
     public init(unit: UnitIdentifier, width: Width = .short, locale: String) {
@@ -99,8 +90,4 @@ extension UnitsFormatter {
         self = UnitFormat.tables.unitsFormatter(unit: unit, width: width, in: locale)
     }
 
-    @_alwaysEmitIntoClient
-    public init(unit: UnitIdentifier, width: Width = .short, locale: Locale) {
-        self.init(unit: unit, width: width, locale: locale.identifier(.bcp47))
-    }
 }

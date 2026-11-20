@@ -3,7 +3,18 @@
 // This is a port with the same constants and the same order of the operations, because a date must be
 // the same as in ICU4C: another way to compute the moon gives another day for some months.
 
-import Foundation
+// The C library, for the functions of mathematics (sin, cos, pow, ...): not Foundation (the library has no Foundation).
+#if canImport(Darwin)
+import Darwin
+#elseif canImport(Glibc)
+import Glibc
+#elseif canImport(Musl)
+import Musl
+#elseif canImport(WASILibc)
+import WASILibc
+#elseif canImport(CRT)
+import CRT
+#endif
 
 struct Astronomer {
     /// Milliseconds from 1970.
