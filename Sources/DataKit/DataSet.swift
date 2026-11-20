@@ -300,14 +300,67 @@ public struct Table: Equatable, Sendable {
     /// zones/rules: an alias needs the zone that has its rules. zones/names: a zone needs its identifier of
     /// CLDR, and the metazones that it is in at any time. The strings of the section are only what is kept,
     /// so the items of the keys get new numbers.
-    public func cutZones(_ asked: [String]) -> Table {
+    /// `recent` (zones/rules only): more zones, with only their rules from `Registry.recentZoneYear` on (decision 115); "*"
+    /// in it is every zone. A zone of `asked` keeps all its rules. The same as cut_zones of DataBuild/tables.py.
+    /// The record of a zone with only its rules from 1 January of `year` (UTC) on (decision 115): the transitions before that
+    /// instant are gone, and the type in force at it becomes type 0 (the type before the first transition). Byte 9 of the
+    /// header is 1, bytes 10 and 11 the year. A zone with no transition before the instant keeps its record. The same as
+    /// recent_record of DataBuild/kind_zone_rules.py, byte for byte.
+    static func recentZoneRecord(_ data: [UInt8], year: Int) -> [UInt8] {
+        let r = ByteReader(bytes: data)
+        func s32(_ at: Int) -> Int { Int(Int32(truncatingIfNeeded: r.u32(at))) }
+        func s64(_ at: Int) -> Int { Int(Int64(bitPattern: UInt64(r.u32(at)) | UInt64(r.u32(at + 4)) << 32)) }
+        let count = r.u8(1), sizes = [r.u16(2), r.u16(4), r.u16(6)], final = r.u8(8)
+        let offsets = (0..<(2 * count)).map { s32(12 + 4 * $0) }
+        var at = 12 + 8 * count
+        var times: [(time: Int, group: Int)] = []
+        for (group, n) in sizes.enumerated() {
+            for i in 0..<n { times.append((group == 1 ? s32(at + 4 * i) : s64(at + 8 * i), group)) }
+            at += (group == 1 ? 4 : 8) * n
+        }
+        let typeMap = Array(data[at..<(at + times.count)])
+        at += times.count
+        at += (4 - at % 4) % 4
+        let finalRule = final == 1 ? Array(data[at..<(at + 52)]) : []
+        // 1 January of the year, 00:00 UTC: the days from 1970 (the civil calendar, proleptic Gregorian).
+        let y = year - 1, days = 365 * y + y / 4 - y / 100 + y / 400 - 719_162
+        let since = days * 86_400
+        let first = times.firstIndex { $0.time >= since } ?? times.count
+        if first == 0 { return data }
+        var order = [Int(typeMap[first - 1])]
+        for t in typeMap[first...] where !order.contains(Int(t)) { order.append(Int(t)) }
+        let kept = times[first...]
+        let groups = (0..<3).map { g in kept.filter { $0.group == g }.map(\.time) }
+        var out = ByteWriter()
+        out.u8(1); out.u8(order.count); out.u16(groups[0].count); out.u16(groups[1].count); out.u16(groups[2].count)
+        out.u8(final); out.u8(1); out.u16(year)
+        for t in order { out.u32(offsets[2 * t]); out.u32(offsets[2 * t + 1]) }
+        for time in groups[0] { out.u32(time); out.u32(time >> 32) }
+        for time in groups[1] { out.u32(time) }
+        for time in groups[2] { out.u32(time); out.u32(time >> 32) }
+        for t in typeMap[first...] { out.u8(order.firstIndex(of: Int(t))!) }
+        out.pad()
+        out.append(finalRule)
+        return out.bytes
+    }
+
+    public func cutZones(_ asked: [String], recent: [String]? = nil) -> Table {
         let index = Dictionary(uniqueKeysWithValues: strings.enumerated().map { ($1, $0) })
         let root = entries["und"] ?? [:]
         func text(_ key: Int) -> String? { root[key].map { String(decoding: $0, as: UTF8.self) } }
         var keep = Set(asked.filter { index[$0] != nil })
+        var short: Set<String> = []
         if kind == "zones/rules" {
             for name in keep {
                 if let alias = text(1 << 16 | index[name]!), let target = Int(alias) { keep.insert(strings[target]) }
+            }
+            if let recent {
+                short = recent.contains(Manifest.all) ? Set(strings) : Set(recent.filter { index[$0] != nil })
+                for name in short {
+                    if let alias = text(1 << 16 | index[name]!), let target = Int(alias) { short.insert(strings[target]) }
+                }
+                short.subtract(keep)
+                keep.formUnion(short)
             }
         } else {
             // The city of a zone with no city is the city of the zone "unknown": that name always stays.
@@ -338,6 +391,9 @@ public struct Table: Equatable, Sendable {
                     var value = value
                     if kind == "zones/rules" && set == 1, let target = Int(String(decoding: value, as: UTF8.self)) {
                         value = Array(String(newIndex[target]!).utf8)   // an alias: the new number of its zone
+                    }
+                    if kind == "zones/rules" && set == 0 && short.contains(strings[item]) {
+                        value = Table.recentZoneRecord(value, year: Registry.recentZoneYear)
                     }
                     left[set << 16 | renumbered] = value
                 }
@@ -505,6 +561,8 @@ public struct CutRequest: Sendable {
     public var numberingSystems: [String]?
     /// For the kinds of time zones: the zones to ship. nil means all.
     public var zones: [String]?
+    /// For zones/rules: more zones, with only their rules from `Registry.recentZoneYear` on (decision 115); "*": all zones.
+    public var recentZones: [String]?
     /// For the kind of currencies: the currencies to ship. nil means all.
     public var currencies: [String]?
     /// For the kind of units: the units to ship ("meter", or with the category: "length-meter"). nil means all.
@@ -616,7 +674,7 @@ public struct DataSet: Sendable {
             if let calendars = request.calendars, Registry.calendarKinds.contains(kind) { table = table.cutCalendars(calendars) }
             if var zones = request.zones, Registry.zoneKinds.contains(kind) {
                 if kind == "zones/rules", let names = requests["zones/names"] { zones += referenceZones(zones, locales: names.locales) }
-                table = table.cutZones(zones)
+                table = table.cutZones(zones, recent: kind == "zones/rules" ? request.recentZones : nil)
             }
             if let regions = request.regions, Registry.regionKinds.contains(kind) { table = table.cutRegions(regions) }
             if let currencies = request.currencies, Registry.currencyKinds.contains(kind) { table = table.cutCurrencies(currencies) }

@@ -99,6 +99,7 @@ let cutCases: [CutCase] = {
             one.requests[kind] = CutRequest(locales: value["locales"] as? [String], calendars: value["calendars"] as? [String], zones: value["zones"] as? [String],
                                                     currencies: value["currencies"] as? [String], units: value["units"] as? [String],
                                                     converters: value["converters"] as? [String], regions: value["regions"] as? [String])
+            one.requests[kind]!.recentZones = value["recent_zones"] as? [String]
         }
         one.list = item["list"] as! Int
         one.helpers = item["helpers"] as! Int

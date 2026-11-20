@@ -326,8 +326,16 @@ public struct Tool {
             listedCalendars = allLocales ? [Manifest.all] : defaults.calendars
             notes.append("the app takes calendars at run time and nothing lists them: it gets the calendars that its locales prefer: \(listedCalendars.joined(separator: " "))")
         }
+        // Zones: those of the regions with all their history; every other zone with its rules from 2020 on, so that any zone
+        // that comes at run time has its offsets (decision 115).
+        var recentZones: [String] = []
         if runTimeZone && listedZones.isEmpty && result.kinds.keys.contains(where: Registry.zoneKinds.contains) {
             listedZones = chosen("time zones", defaults.zones(regions) + zoneNames.filter { $0 == "Etc/UTC" }, "zone", "\"Europe/Berlin\"")
+            if !allLocales {
+                recentZones = [Manifest.all]
+                notes.append("the other time zones get their rules from \(Registry.recentZoneYear) on, and no names: a date before that "
+                    + "in one of them is not complete")
+            }
         }
         if runTimeCurrency && listedCurrencies.isEmpty && result.kinds.keys.contains(where: Registry.currencyKinds.contains) {
             listedCurrencies = chosen("currencies", defaults.currencies(regions), "currency", "\"EUR\", \"USD\"")
@@ -348,6 +356,7 @@ public struct Tool {
             if !listedZones.contains(Manifest.all) {   // with "*", the kind has no list of zones: it gets all
                 var keys = result.kinds[kind]!.keys ?? [:]
                 keys["zone"] = zones.union(listedZones).sorted(by: byBytes)
+                if kind == "zones/rules" && !recentZones.isEmpty { keys["zone-recent"] = recentZones }
                 result.kinds[kind]!.keys = keys
             }
         }
@@ -405,6 +414,7 @@ public struct Tool {
                 if !missing.isEmpty { throw Stop("the pack has no time zone \(missing.joined(separator: ", "))") }
                 request.zones = zones
             }
+            request.recentZones = entry.keys?["zone-recent"]
             request.currencies = entry.keys?["currency"]
             request.regions = entry.keys?["region"]
             request.converters = entry.keys?["encoding"]

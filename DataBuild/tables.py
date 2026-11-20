@@ -278,6 +278,16 @@ def currency_name(code):
     return chr(65 + code // 676) + chr(65 + code // 26 % 26) + chr(65 + code % 26)
 
 
+# The year from which a zone of the cut's "recent" zones keeps its rules (decision 115).
+RECENT_ZONE_YEAR = 2020
+
+
+def kind_zone_rules_recent(record):
+    """The record of a zone with only its recent rules (kind_zone_rules.recent_record, imported here when needed)."""
+    import kind_zone_rules
+    return kind_zone_rules.recent_record(record, RECENT_ZONE_YEAR)
+
+
 # The kinds that a cut can limit to some time zones.
 ZONE_KINDS = {"zones/rules", "zones/names"}
 # The kinds whose values are bytes, not text.
@@ -656,10 +666,11 @@ class Table:
         """currencies: the codes that the table has."""
         return sorted({currency_name(key >> 16) for entries in self.entries.values() for key in entries if key >> 16})
 
-    def cut_zones(self, asked):
+    def cut_zones(self, asked, recent=None):
         """zones/rules and zones/names: the table with these zones, what they need, and nothing of the other zones.
 
-        zones/rules: an alias needs the zone that has its rules.
+        zones/rules: an alias needs the zone that has its rules. `recent` (zones/rules only): more zones, with only their
+        rules from RECENT_ZONE_YEAR on (decision 115); "*" in it is every zone. A zone of `asked` keeps all its rules.
         zones/names: a zone needs its identifier of CLDR, and the metazones that it is in at any time.
         The strings of the section are only what is kept, so the items of the keys get new numbers.
         """
@@ -671,6 +682,15 @@ class Table:
                 alias = root.get(1 << 16 | index[name])
                 if alias is not None:
                     keep.add(self.strings[int(alias)])
+            short = set()
+            if recent is not None:
+                short = set(self.strings) if "*" in recent else {name for name in recent if name in index}
+                for name in list(short):
+                    alias = root.get(1 << 16 | index[name])
+                    if alias is not None:
+                        short.add(self.strings[int(alias)])
+                short -= keep
+                keep |= short
         else:
             # The city of a zone with no city is the city of the zone "unknown": that name always stays.
             if "Etc/Unknown" in index:
@@ -698,6 +718,8 @@ class Table:
                 elif item in new_index:
                     if self.kind == "zones/rules" and a_set == 1:
                         text = str(new_index[int(text)]).encode("ascii")   # an alias: the new number of its zone
+                    if self.kind == "zones/rules" and a_set == 0 and self.strings[item] in short:
+                        text = kind_zone_rules_recent(text)
                     left[a_set << 16 | new_index[item]] = text
             if left:
                 result.entries[locale] = left
@@ -908,7 +930,7 @@ class DataSet:
                 zones = list(request["zones"])
                 if kind == "zones/rules" and "zones/names" in requests and "zones/names" in self.tables:
                     zones += self.reference_zones(zones, requests["zones/names"].get("locales"))
-                table = table.cut_zones(zones)
+                table = table.cut_zones(zones, request.get("recent_zones") if kind == "zones/rules" else None)
             if request.get("regions") is not None and kind in REGION_KINDS:
                 table = table.cut_regions(request["regions"])
             if request.get("currencies") is not None and kind in CURRENCY_KINDS:

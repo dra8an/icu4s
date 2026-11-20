@@ -2,8 +2,10 @@
 // ZonedDateTime. A value: the instant, the zone, and what they give in the calendar.
 //
 // The zone is given by its identifier ("Europe/Berlin", known at run time or not) or as a value that the code names
-// (`.europe_berlin`). The library has no Foundation and no other source of zone rules than its data: a zone whose rules
-// the app's data does not have is taken as UTC (offset 0), and `isComplete` is false (a question for the user, decision 114).
+// (`.europe_berlin`). The library has no Foundation and no other source of zone rules than its data (decision 114). When
+// the app takes zones at run time, the data tool ships the rules of every zone, those of other regions than the app's from
+// 2020 on (decision 115); an identifier that is no zone at all is taken as UTC, as ICU4C's Etc/Unknown. `isComplete` is
+// false then, and for an instant before the rules that the data has.
 
 import CalendarCore
 import ICU4S
@@ -21,8 +23,10 @@ public struct ZonedDateTime<C: CalendarProtocol>: Sendable {
     /// The date and the time of day in the zone.
     public let dateTime: PlainDateTime<C>
 
-    /// Whether the app's data has the zone (else the offset is 0, UTC).
-    public var isComplete: Bool { zone != nil }
+    /// Whether the app's data has the zone's rules at the instant: false for a zone that the data does not have (the
+    /// offset is then 0, UTC), and for an instant before the recent rules of a zone that the data has only from a year on
+    /// (decision 115).
+    public var isComplete: Bool { zone?.hasRules(atSecondsSince1970: secondsSince1970) ?? false }
 
     // MARK: - From an instant
 

@@ -18,9 +18,9 @@ FIVE = ["de", "en", "ja", "sv", "es-MX"]
 DATES = ["dates/names", "dates/patterns", "numbers"]
 
 
-def request(locales, calendars=None, zones=None, currencies=None, units=None, converters=None, regions=None):
+def request(locales, calendars=None, zones=None, currencies=None, units=None, converters=None, regions=None, recent_zones=None):
     return {"locales": locales, "calendars": calendars, "zones": zones, "currencies": currencies, "units": units, "converters": converters,
-            "regions": regions}
+            "regions": regions, "recent_zones": recent_zones}
 
 
 def measures(locales, units):
@@ -73,6 +73,10 @@ CUTS = [
     with_zones(FIVE, ["Asia/Kolkata", "US/Pacific", "Europe/Busingen", "UTC", "America/Indiana/Knox"]),
     with_zones(["en-GB", "ja"], None),
     with_zones(None, ["Europe/Berlin", "America/New_York"]),
+    # Recent zones (decision 115): all other zones with their rules from 2020; some, with an alias and a zone that is also full.
+    dict(with_zones(["de"], ["Europe/Berlin"]), **{"zones/rules": request([], zones=["Europe/Berlin"], recent_zones=["*"])}),
+    dict(with_zones(FIVE, ["Asia/Kolkata", "US/Pacific"]),
+         **{"zones/rules": request([], zones=["Asia/Kolkata", "US/Pacific"], recent_zones=["Asia/Tokyo", "Europe/Busingen", "US/Pacific", "Etc/UTC"])}),
     # Amounts of money: one currency, some currencies, all currencies.
     money(["de"], ["EUR"]),
     money(["en", "ja", "pt-CV"], ["USD", "JPY", "PTE", "XYZ"]),

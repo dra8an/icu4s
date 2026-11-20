@@ -28,6 +28,7 @@ Keys: 32 bits. Set 0 (bits 16 to 23): the item is the index of a zone identifier
 the section, the value is the zone. Set 1: the item is the index of an alias, the value is the
 index of its zone as text. All entries are in root.
 """
+import calendar
 import os
 import re
 import struct
@@ -93,6 +94,46 @@ def record(fields, rules):
         if len(rule) != 11:
             sys.exit("the rule %s does not have 11 numbers" % fields["finalRule"])
         out.extend(struct.pack("<ii11i", fields["finalRaw"], fields["finalYear"], *rule))
+    return bytes(out)
+
+
+def recent_record(data, year):
+    """The record of a zone with only its rules from 1 January of `year` (UTC) on (decision 115): the transitions before
+    that instant are gone, and the type that is in force at it becomes type 0 (the type before the first transition). The
+    header marks the record: byte 9 is 1, bytes 10 and 11 the year. A zone with no transition before the instant keeps
+    its record as it is. The Swift data tool (Table.recentZoneRecord in DataKit) does the same, byte for byte."""
+    count, before, middle, after, final = data[1], *struct.unpack_from("<HHH", data, 2), data[8]
+    offsets = list(struct.unpack_from("<%di" % (2 * count), data, 12))
+    at = 12 + 8 * count
+    times = []
+    for group, (n, size, code) in enumerate(((before, 8, "q"), (middle, 4, "i"), (after, 8, "q"))):
+        for i in range(n):
+            times.append((struct.unpack_from("<" + code, data, at + size * i)[0], group))
+        at += size * n
+    type_map = list(data[at:at + len(times)])
+    at += len(times)
+    at += (-at) % 4
+    final_rule = data[at:at + 52] if final else b""
+    since = calendar.timegm((year, 1, 1, 0, 0, 0))
+    first = next((i for i, (time, _) in enumerate(times) if time >= since), len(times))
+    if first == 0:
+        return bytes(data)
+    in_force = type_map[first - 1]
+    order = [in_force]
+    for t in type_map[first:]:
+        if t not in order:
+            order.append(t)
+    kept = times[first:]
+    groups = [[time for time, group in kept if group == g] for g in range(3)]
+    out = bytearray(struct.pack("<BBHHHBBH", 1, len(order), len(groups[0]), len(groups[1]), len(groups[2]), final, 1, year))
+    for t in order:
+        out.extend(struct.pack("<ii", offsets[2 * t], offsets[2 * t + 1]))
+    out.extend(struct.pack("<%dq" % len(groups[0]), *groups[0]))
+    out.extend(struct.pack("<%di" % len(groups[1]), *groups[1]))
+    out.extend(struct.pack("<%dq" % len(groups[2]), *groups[2]))
+    out.extend(bytes(order.index(t) for t in type_map[first:]))
+    tables.pad(out)
+    out.extend(final_rule)
     return bytes(out)
 
 

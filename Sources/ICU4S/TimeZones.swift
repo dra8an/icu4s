@@ -61,6 +61,20 @@ public struct ICUTimeZone: Sendable {
         (signed32(types + 8 * index), signed32(types + 8 * index + 4))
     }
 
+    /// When the app's data has only the zone's recent rules (decision 115: a zone that the app takes at run time, beside
+    /// those of its regions), the first instant that they cover: 1 January of a year, 00:00 UTC. nil: the data has all the
+    /// zone's history. Before that instant the zone has the rules that were in force at it, which may be wrong.
+    public var rulesStartSecondsSince1970: Double? {
+        guard bytes.u8(at + 9) == 1 else { return nil }
+        let y = bytes.u16(at + 10) - 1
+        return Double((365 * y + y / 4 - y / 100 + y / 400 - 719_162) * 86_400)
+    }
+
+    /// Whether the data has the zone's rules at a point in time (see `rulesStartSecondsSince1970`).
+    public func hasRules(atSecondsSince1970 seconds: Double) -> Bool {
+        rulesStartSecondsSince1970.map { seconds >= $0 } ?? true
+    }
+
     /// The offset from UTC at a point in time, in seconds: the standard offset of the zone, and the daylight saving.
     public func offset(atSecondsSince1970 seconds: Double) -> (standard: Int, daylight: Int) {
         let time = Int(seconds.rounded(.down))
