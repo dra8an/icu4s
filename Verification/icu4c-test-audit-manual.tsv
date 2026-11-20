@@ -1,101 +1,97 @@
 # file	function	status	reason (by hand, 2026-11-19; see Verification/icu4c_test_audit.py)
-calcasts.cpp	IslamicCivil	cases	CalendarCaseTests: the Julian dates of its tables (Verification/calcasts_cases.py)
-calcasts.cpp	Indian	cases	CalendarCaseTests: the Julian dates of its tables (Verification/calcasts_cases.py)
-calcasts.cpp	Coptic	cases	CalendarCaseTests: the Julian dates of its tables (Verification/calcasts_cases.py)
-calcasts.cpp	Ethiopic	cases	CalendarCaseTests: the Julian dates of its tables (Verification/calcasts_cases.py)
-calregts.cpp	test4100311	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-calregts.cpp	test4074758	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-calregts.cpp	test4028518	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-calregts.cpp	test4031502	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-calregts.cpp	test4035301	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-calregts.cpp	test4040996	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-calregts.cpp	test4051765	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-calregts.cpp	test4061476	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-calregts.cpp	test4070502	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-calregts.cpp	test4071197	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-calregts.cpp	test4071385	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-calregts.cpp	test4073929	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-calregts.cpp	test4086724	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-calregts.cpp	test4096231	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-calregts.cpp	test4096539	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-calregts.cpp	test41003112	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-calregts.cpp	test4103271	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	test4100311	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+calregts.cpp	test4074758	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+calregts.cpp	test4028518	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+calregts.cpp	test4031502	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+calregts.cpp	test4035301	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+calregts.cpp	test4040996	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+calregts.cpp	test4051765	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+calregts.cpp	test4061476	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+calregts.cpp	test4070502	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+calregts.cpp	test4071197	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+calregts.cpp	test4071385	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+calregts.cpp	test4073929	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+calregts.cpp	test4086724	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+calregts.cpp	test4096231	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+calregts.cpp	test4096539	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+calregts.cpp	test41003112	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+calregts.cpp	test4103271	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
 calregts.cpp	test4106136	not applicable	Calendar::createInstance for each available locale; nothing formats or reads fields
-calregts.cpp	test4108764	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-calregts.cpp	test4114578	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-calregts.cpp	test4118384	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-calregts.cpp	test4125881	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-calregts.cpp	test4125892	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-calregts.cpp	test4141665	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-calregts.cpp	test4142933	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-calregts.cpp	test4145158	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-calregts.cpp	test4145983	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-calregts.cpp	test4147269	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-calregts.cpp	Test4149677	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-calregts.cpp	Test4162587	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-calregts.cpp	Test4165343	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-calregts.cpp	Test4166109	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-calregts.cpp	Test4167060	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-calregts.cpp	Test4197699	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-calregts.cpp	TestJ81	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-calregts.cpp	TestJ438	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-calregts.cpp	TestLeapFieldDifference	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	test4108764	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+calregts.cpp	test4114578	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+calregts.cpp	test4118384	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+calregts.cpp	test4125881	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+calregts.cpp	test4125892	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+calregts.cpp	test4141665	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+calregts.cpp	test4142933	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+calregts.cpp	test4145158	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+calregts.cpp	test4145983	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+calregts.cpp	test4147269	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+calregts.cpp	Test4149677	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+calregts.cpp	Test4162587	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+calregts.cpp	Test4165343	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+calregts.cpp	Test4166109	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+calregts.cpp	Test4167060	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+calregts.cpp	Test4197699	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+calregts.cpp	TestJ81	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+calregts.cpp	TestJ438	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+calregts.cpp	TestLeapFieldDifference	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
 calregts.cpp	TestMalaysianInstance	not applicable	Calendar::createInstance for each available locale; nothing formats or reads fields
-calregts.cpp	test4059654	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-calregts.cpp	test4092362	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-calregts.cpp	TestWeekShift	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-calregts.cpp	TestTimeZoneTransitionAdd	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-calregts.cpp	TestDeprecates	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-calregts.cpp	TestT5555	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-calregts.cpp	TestT6745	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-calregts.cpp	TestT8057	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-calregts.cpp	TestT8596	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-calregts.cpp	Test9019	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-calregts.cpp	TestT9452	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-calregts.cpp	TestT11632	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-calregts.cpp	TestPersianCalOverflow	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-calregts.cpp	TestIslamicCalOverflow	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-calregts.cpp	TestWeekOfYear13548	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-calregts.cpp	Test13745	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-calregts.cpp	TestAsiaManilaAfterSetGregorianChange22043	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-calregts.cpp	TestExplicitCutoverMatchesDefault23489	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-calregts.cpp	TestWeekOfMonthInCutoverYear23489	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-calregts.cpp	TestDayOfYearRoundTripInCutoverYear23489	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-calregts.cpp	TestWeekOfMonthNon1582Cutover3350	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-calregts.cpp	TestWeekOfMonthOutOfRangeMonth3350	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-calregts.cpp	TestWeekOfMonthDefaultMonth3350	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-calregts.cpp	TestWeekOfMonthTimeZoneDependentCutover3350	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestDOW943	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+calregts.cpp	test4059654	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+calregts.cpp	test4092362	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+calregts.cpp	TestWeekShift	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+calregts.cpp	TestTimeZoneTransitionAdd	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+calregts.cpp	TestDeprecates	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+calregts.cpp	TestT5555	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+calregts.cpp	TestT6745	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+calregts.cpp	TestT8057	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+calregts.cpp	TestT8596	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+calregts.cpp	Test9019	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+calregts.cpp	TestT9452	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+calregts.cpp	TestT11632	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+calregts.cpp	TestPersianCalOverflow	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+calregts.cpp	TestIslamicCalOverflow	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+calregts.cpp	TestWeekOfYear13548	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+calregts.cpp	Test13745	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+calregts.cpp	TestAsiaManilaAfterSetGregorianChange22043	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+calregts.cpp	TestExplicitCutoverMatchesDefault23489	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+calregts.cpp	TestWeekOfMonthInCutoverYear23489	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+calregts.cpp	TestDayOfYearRoundTripInCutoverYear23489	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+calregts.cpp	TestWeekOfMonthNon1582Cutover3350	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+calregts.cpp	TestWeekOfMonthOutOfRangeMonth3350	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+calregts.cpp	TestWeekOfMonthDefaultMonth3350	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+calregts.cpp	TestWeekOfMonthTimeZoneDependentCutover3350	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestDOW943	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
 caltest.cpp	TestClonesUnique908	not applicable	Calendar objects: clone, getLocale, createInstance
-caltest.cpp	TestGregorianChange768	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestDisambiguation765	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestGMTvsLocal4064654	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestAddSetOrder621	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestAdd520	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestFieldSet4781	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestSecondsZero121	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestAddSetGet0610	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestFields060	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestDOWProgression	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestGenericAPI	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestAddRollExtensive	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestDOW_LOCALandYEAR_WOY	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestWOY	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestRog	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestYWOY	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestJD	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestGregorianChange768	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestDisambiguation765	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestGMTvsLocal4064654	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestAddSetOrder621	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestAdd520	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestFieldSet4781	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestSecondsZero121	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestAddSetGet0610	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestFields060	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestDOWProgression	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestGenericAPI	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestAddRollExtensive	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestDOW_LOCALandYEAR_WOY	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestWOY	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestRog	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestYWOY	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestJD	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
 caltest.cpp	TestDebug	not applicable	it checks ICU4C's own test framework (the udbg enum tables)
 caltest.cpp	Test6703	not applicable	Calendar objects: clone, getLocale, createInstance
-caltest.cpp	Test1624	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	Test1624	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
 caltest.cpp	TestTimeStamp	not applicable	a timing loop of Calendar::getTime
-caltest.cpp	TestISO8601	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestAmbiguousWallTimeAPIs	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestRepeatedWallTime	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestSkippedWallTime	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestISO8601	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestAmbiguousWallTimeAPIs	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestRepeatedWallTime	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestSkippedWallTime	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
 caltest.cpp	TestCloneLocale	not applicable	Calendar objects: clone, getLocale, createInstance
-caltest.cpp	TestIslamicUmAlQura	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestHebrewMonthValidation	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestAddAcrossZoneTransition	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestIslamicUmAlQura	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestHebrewMonthValidation	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestAddAcrossZoneTransition	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
 caltest.cpp	TestTimeZoneInLocale	not applicable	the default time zone of a Calendar object from the locale's tz keyword
 caltest.cpp	TestBasicConversionISO8601	cases	CalendarBasicConversionTests.TestBasicConversion: the 23 fields of each calendar (Tests/Golden/caltest-basic-conversion.tsv)
 caltest.cpp	TestBasicConversionJapanese	cases	CalendarBasicConversionTests.TestBasicConversion: the 23 fields of each calendar (Tests/Golden/caltest-basic-conversion.tsv)
@@ -114,72 +110,72 @@ caltest.cpp	TestBasicConversionIndian	cases	CalendarBasicConversionTests.TestBas
 caltest.cpp	TestBasicConversionCoptic	cases	CalendarBasicConversionTests.TestBasicConversion: the 23 fields of each calendar (Tests/Golden/caltest-basic-conversion.tsv)
 caltest.cpp	TestBasicConversionEthiopic	cases	CalendarBasicConversionTests.TestBasicConversion: the 23 fields of each calendar (Tests/Golden/caltest-basic-conversion.tsv)
 caltest.cpp	TestBasicConversionEthiopicAmeteAlem	cases	CalendarBasicConversionTests.TestBasicConversion: the 23 fields of each calendar (Tests/Golden/caltest-basic-conversion.tsv)
-caltest.cpp	TestGregorianCalendarInTemporalLeapYear	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestChineseCalendarInTemporalLeapYear	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestDangiCalendarInTemporalLeapYear	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestHebrewCalendarInTemporalLeapYear	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestIslamicCalendarInTemporalLeapYear	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestIslamicCivilCalendarInTemporalLeapYear	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestIslamicUmalquraCalendarInTemporalLeapYear	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestIslamicRGSACalendarInTemporalLeapYear	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestIslamicTBLACalendarInTemporalLeapYear	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestPersianCalendarInTemporalLeapYear	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestIndianCalendarInTemporalLeapYear	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestTaiwanCalendarInTemporalLeapYear	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestJapaneseCalendarInTemporalLeapYear	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestBuddhistCalendarInTemporalLeapYear	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestCopticCalendarInTemporalLeapYear	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestEthiopicCalendarInTemporalLeapYear	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestEthiopicAmeteAlemCalendarInTemporalLeapYear	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestChineseCalendarGetTemporalMonthCode	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestDangiCalendarGetTemporalMonthCode	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestHebrewCalendarGetTemporalMonthCode	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestCopticCalendarGetTemporalMonthCode	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestEthiopicCalendarGetTemporalMonthCode	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestEthiopicAmeteAlemCalendarGetTemporalMonthCode	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestGregorianCalendarSetTemporalMonthCode	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestChineseCalendarSetTemporalMonthCode	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestHebrewCalendarSetTemporalMonthCode	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestCopticCalendarSetTemporalMonthCode	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestEthiopicCalendarSetTemporalMonthCode	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestMostCalendarsOrdinalMonthSet	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestChineseCalendarOrdinalMonthSet	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestDangiCalendarOrdinalMonthSet	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestHebrewCalendarOrdinalMonthSet	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestCalendarAddOrdinalMonth	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestCalendarRollOrdinalMonth	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestLimitsOrdinalMonth	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestActualLimitsOrdinalMonth	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestMaxActualLimitsWithoutGet23006	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestClearMonth	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestDangiOverflowIsLeapMonthBetween22507	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestRollWeekOfYear	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	Test22633ChineseOverflow	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	Test22962ChineseOverflow	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	Test22962BuddhistOverflow	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	Test22633IndianOverflow	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	Test22633IslamicUmalquraOverflow	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	Test22633PersianOverflow	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	Test22633HebrewOverflow	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	Test22633AMPMOverflow	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	Test22633SetGetTimeOverflow	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	Test22633Set2FieldsGetTimeOverflow	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	Test22633SetAddGetTimeOverflow	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	Test22633SetRollGetTimeOverflow	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	Test22633AddTwiceGetTimeOverflow	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	Test22633RollTwiceGetTimeOverflow	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	Test22633HebrewLargeNegativeDay	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	Test23069HebrewHanukkah	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	Test23007HebrewYearZero	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	Test23070HebrewGaRadMaT	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	Test22441Year88369	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	Test22730JapaneseOverflow	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	Test22730CopticOverflow	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	Test22962ComputeJulianDayOverflow	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestAddOverflow	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	Test22750Roll	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	TestChineseCalendarComputeMonthStart	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-caltest.cpp	Test22962MonthAddOneOverflow	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+caltest.cpp	TestGregorianCalendarInTemporalLeapYear	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestChineseCalendarInTemporalLeapYear	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestDangiCalendarInTemporalLeapYear	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestHebrewCalendarInTemporalLeapYear	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestIslamicCalendarInTemporalLeapYear	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestIslamicCivilCalendarInTemporalLeapYear	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestIslamicUmalquraCalendarInTemporalLeapYear	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestIslamicRGSACalendarInTemporalLeapYear	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestIslamicTBLACalendarInTemporalLeapYear	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestPersianCalendarInTemporalLeapYear	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestIndianCalendarInTemporalLeapYear	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestTaiwanCalendarInTemporalLeapYear	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestJapaneseCalendarInTemporalLeapYear	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestBuddhistCalendarInTemporalLeapYear	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestCopticCalendarInTemporalLeapYear	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestEthiopicCalendarInTemporalLeapYear	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestEthiopicAmeteAlemCalendarInTemporalLeapYear	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestChineseCalendarGetTemporalMonthCode	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestDangiCalendarGetTemporalMonthCode	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestHebrewCalendarGetTemporalMonthCode	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestCopticCalendarGetTemporalMonthCode	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestEthiopicCalendarGetTemporalMonthCode	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestEthiopicAmeteAlemCalendarGetTemporalMonthCode	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestGregorianCalendarSetTemporalMonthCode	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestChineseCalendarSetTemporalMonthCode	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestHebrewCalendarSetTemporalMonthCode	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestCopticCalendarSetTemporalMonthCode	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestEthiopicCalendarSetTemporalMonthCode	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestMostCalendarsOrdinalMonthSet	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestChineseCalendarOrdinalMonthSet	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestDangiCalendarOrdinalMonthSet	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestHebrewCalendarOrdinalMonthSet	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestCalendarAddOrdinalMonth	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestCalendarRollOrdinalMonth	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestLimitsOrdinalMonth	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestActualLimitsOrdinalMonth	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestMaxActualLimitsWithoutGet23006	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestClearMonth	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestDangiOverflowIsLeapMonthBetween22507	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestRollWeekOfYear	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	Test22633ChineseOverflow	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	Test22962ChineseOverflow	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	Test22962BuddhistOverflow	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	Test22633IndianOverflow	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	Test22633IslamicUmalquraOverflow	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	Test22633PersianOverflow	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	Test22633HebrewOverflow	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	Test22633AMPMOverflow	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	Test22633SetGetTimeOverflow	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	Test22633Set2FieldsGetTimeOverflow	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	Test22633SetAddGetTimeOverflow	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	Test22633SetRollGetTimeOverflow	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	Test22633AddTwiceGetTimeOverflow	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	Test22633RollTwiceGetTimeOverflow	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	Test22633HebrewLargeNegativeDay	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	Test23069HebrewHanukkah	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	Test23007HebrewYearZero	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	Test23070HebrewGaRadMaT	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	Test22441Year88369	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	Test22730JapaneseOverflow	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	Test22730CopticOverflow	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	Test22962ComputeJulianDayOverflow	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestAddOverflow	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	Test22750Roll	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	TestChineseCalendarComputeMonthStart	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+caltest.cpp	Test22962MonthAddOneOverflow	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
 compactdecimalformattest.cpp	TestFieldPosition	not built	field positions (FieldPosition, FieldPositionIterator): icu4s gives the text only
 compactdecimalformattest.cpp	TestBug12975	not applicable	the body is empty or commented out in ICU4C
 displayoptions_test.cpp	testDisplayOptionsDefault	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
@@ -275,30 +271,30 @@ dtptngts.cpp	testFallbackWithDefaultRootLocale	not applicable	the default locale
 dtptngts.cpp	testGetDefaultHourCycle_OnEmptyInstance	not applicable	the default locale of the process, an empty generator object
 dtptngts.cpp	testDateTimePatterns	waiting	decision 84: the public API of the pattern generator (skeletons, field names, date-time patterns, adding patterns)
 erarulestest.cpp	testAPIs	not applicable	EraRules, an internal class of ICU4C (the eras themselves are compared through the formats)
-incaltst.cpp	TestBug21043Indian	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-incaltst.cpp	TestBug21044Hebrew	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-incaltst.cpp	TestBug21045Islamic	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-incaltst.cpp	TestBug21046IslamicUmalqura	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+incaltst.cpp	TestBug21043Indian	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+incaltst.cpp	TestBug21044Hebrew	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+incaltst.cpp	TestBug21045Islamic	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+incaltst.cpp	TestBug21046IslamicUmalqura	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
 incaltst.cpp	TestJapanese3860	waiting	parsing (not planned yet; your decision)
-incaltst.cpp	TestConsistencyGregorian	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-incaltst.cpp	TestConsistencyCoptic	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-incaltst.cpp	TestConsistencyEthiopic	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-incaltst.cpp	TestConsistencyROC	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-incaltst.cpp	TestConsistencyChinese	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-incaltst.cpp	TestConsistencyDangi	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-incaltst.cpp	TestConsistencyBuddhist	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-incaltst.cpp	TestConsistencyEthiopicAmeteAlem	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-incaltst.cpp	TestConsistencyHebrew	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-incaltst.cpp	TestConsistencyIndian	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-incaltst.cpp	TestConsistencyIslamic	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-incaltst.cpp	TestConsistencyIslamicCivil	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-incaltst.cpp	TestConsistencyIslamicRGSA	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-incaltst.cpp	TestConsistencyIslamicTBLA	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-incaltst.cpp	TestConsistencyIslamicUmalqura	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-incaltst.cpp	TestConsistencyPersian	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-incaltst.cpp	TestConsistencyJapanese	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-incaltst.cpp	TestIslamicUmalquraCalendarSlow	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-incaltst.cpp	TestJapaneseLargeEra	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+incaltst.cpp	TestConsistencyGregorian	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+incaltst.cpp	TestConsistencyCoptic	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+incaltst.cpp	TestConsistencyEthiopic	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+incaltst.cpp	TestConsistencyROC	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+incaltst.cpp	TestConsistencyChinese	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+incaltst.cpp	TestConsistencyDangi	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+incaltst.cpp	TestConsistencyBuddhist	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+incaltst.cpp	TestConsistencyEthiopicAmeteAlem	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+incaltst.cpp	TestConsistencyHebrew	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+incaltst.cpp	TestConsistencyIndian	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+incaltst.cpp	TestConsistencyIslamic	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+incaltst.cpp	TestConsistencyIslamicCivil	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+incaltst.cpp	TestConsistencyIslamicRGSA	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+incaltst.cpp	TestConsistencyIslamicTBLA	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+incaltst.cpp	TestConsistencyIslamicUmalqura	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+incaltst.cpp	TestConsistencyPersian	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+incaltst.cpp	TestConsistencyJapanese	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+incaltst.cpp	TestIslamicUmalquraCalendarSlow	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+incaltst.cpp	TestJapaneseLargeEra	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
 itrbnf.cpp	TestEnglishSpellout	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
 itrbnf.cpp	TestOrdinalAbbreviations	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
 itrbnf.cpp	TestDurations	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
@@ -791,7 +787,7 @@ tzfmttst.cpp	Test22614GetMetaZoneNamesNotCrash	not built	the TZDB abbreviations 
 tzregts.cpp	Test4052967	not applicable	the body is empty or commented out in ICU4C
 tzregts.cpp	Test4073215	not applicable	the body is empty or commented out in ICU4C
 tzregts.cpp	Test4096952	not applicable	the body is empty or commented out in ICU4C
-tzregts.cpp	Test4109314	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+tzregts.cpp	Test4109314	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
 tzregts.cpp	Test4151406	not built	the identifier API of time zones (lists by region, canonical and equivalent IDs, regions, Windows IDs)
 tzregts.cpp	Test4151429	not applicable	the body is empty or commented out in ICU4C
 tzregts.cpp	Test4154537	not built	time zone objects with rules of their own (SimpleTimeZone, setStartRule, custom zones): icu4s has zones only from the data
@@ -848,23 +844,23 @@ tztest.cpp	TestGMTMinus24ICU22526	not built	time zone objects with rules of thei
 units_router_test.cpp	testBasic	not applicable	the body is empty or commented out in ICU4C
 units_test.cpp	testUnitConstantFreshness	not applicable	it checks ICU4C's constants in code against its own data file
 units_test.cpp	testMeasureUnit_withConstantDenominator	not built	units with a constant denominator as an operation (withConstantDenominator)
-ccaltst.c	TestGetSetDateAPI	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-ccaltst.c	TestFieldGetSet	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-ccaltst.c	TestAddRollExtensive	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-ccaltst.c	TestGetLimits	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-ccaltst.c	TestDOWProgression	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-ccaltst.c	TestGMTvsLocal	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-ccaltst.c	TestGregorianChange	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+ccaltst.c	TestGetSetDateAPI	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+ccaltst.c	TestFieldGetSet	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+ccaltst.c	TestAddRollExtensive	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+ccaltst.c	TestGetLimits	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+ccaltst.c	TestDOWProgression	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+ccaltst.c	TestGMTvsLocal	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+ccaltst.c	TestGregorianChange	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
 ccaltst.c	TestWeekend	not built	the weekend days (ucal_getDayOfWeekType): icu4s has no weekend data yet
-ccaltst.c	TestFieldDifference	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-ccaltst.c	TestAmbiguousWallTime	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
-ccaltst.c	TestAddRollEra0AndEraBounds	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+ccaltst.c	TestFieldDifference	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+ccaltst.c	TestAmbiguousWallTime	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+ccaltst.c	TestAddRollEra0AndEraBounds	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
 ccaltst.c	TestGetTZTransition	not built	the transitions of a zone as API (the rules are in the data)
 ccaltst.c	TestGetWindowsTimeZoneID	not built	the identifier API of time zones (lists by region, canonical and equivalent IDs, regions, Windows IDs)
 ccaltst.c	TestGetTimeZoneIDByWindowsID	not built	the identifier API of time zones (lists by region, canonical and equivalent IDs, regions, Windows IDs)
-ccaltst.c	TestJpnCalAddSetNextEra	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+ccaltst.c	TestJpnCalAddSetNextEra	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
 ccaltst.c	TestUcalOpenBufferRead	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
-ccaltst.c	TestGetTimeZoneOffsetFromLocal	waiting	decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object
+ccaltst.c	TestGetTimeZoneOffsetFromLocal	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
 ccaltst.c	TestGetIanaTimeZoneID	not built	the identifier API of time zones (lists by region, canonical and equivalent IDs, regions, Windows IDs)
 ccapitst.c	TestFlushCache	not applicable	C-only converter API: the cache, the default converter of the process, safeClone into caller memory, null and bad arguments
 ccapitst.c	TestConvertSafeClone	not applicable	C-only converter API: the cache, the default converter of the process, safeClone into caller memory, null and bad arguments

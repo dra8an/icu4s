@@ -5,6 +5,7 @@
 // of the other calendar. The operation cases (add, roll) are not here: the library has no calendar arithmetic.
 
 import Testing
+import Dates
 @testable import ICU4S
 import TestSupport
 
@@ -253,6 +254,38 @@ import TestSupport
             counts[parts[0], default: 0] += 1
         }
         #expect(counts == ["islamic-civil": 33, "hebrew": 63, "indian": 42, "coptic": 27, "ethiopic": 27, "ethiopic-amete-alem": 27], "\(counts)")
+    }
+
+    /// The other direction of calcasts.cpp (doTestCases sets the fields and checks the time): a PlainDate made from the
+    /// era, year, month and day of each case is the case's day (decisions 102, 104). ICU4C's eras: Coptic era 0 counts
+    /// back from year 1, Ethiopic era 0 is Amete Alem (5500 years more than Amete Mihret); ICU4C's Hebrew month is the
+    /// slot (6 Adar I, 7 Adar or Adar II).
+    @Test func calendarCasesFromFields() throws {
+        var count = 0
+        func check<C: CalendarProtocol>(_ calendar: C, _ year: Int32, _ month: Month, _ day: Int, _ rd: Int64, _ line: Substring) throws {
+            let date = try PlainDate(year: .extended(year), month: month, day: UInt8(day), calendar: calendar, overflow: .reject)
+            #expect(date.rataDie == RataDie(rd), "\(line)")
+            count += 1
+        }
+        for line in golden("calcasts-cases.tsv") {
+            let parts = line.split(separator: "\t").map(String.init)
+            let n = parts[2...].map { Int($0)! }
+            let (era, year, month, day) = (n[0], Int32(n[1]), n[2], n[3])
+            // The Julian date of midnight (x.5) and the rata die: JD 1,721,425.5 is the rata die 1.
+            let rd = Int64(Double(parts[1])! - 1_721_424.5)
+            switch parts[0] {
+            case "islamic-civil": try check(IslamicCivil(), year, .new(UInt8(month)), day, rd, line)
+            case "indian": try check(Indian(), year, .new(UInt8(month)), day, rd, line)
+            case "coptic": try check(Coptic(), era == 0 ? 1 - year : year, .new(UInt8(month)), day, rd, line)
+            case "ethiopic": try check(Ethiopian(), era == 0 ? year - 5500 : year, .new(UInt8(month)), day, rd, line)
+            case "ethiopic-amete-alem": try check(EthiopianAmeteAlem(), year, .new(UInt8(month)), day, rd, line)
+            case "hebrew":
+                let code: Month = month == 6 ? .leap(5) : .new(UInt8(month <= 5 ? month : month - 1))
+                try check(Hebrew(), year, code, day, rd, line)
+            default: Issue.record("\(parts[0])")
+            }
+        }
+        #expect(count == 219)
     }
 
     /// The full date of ar_JO in islamic-civil, from a point in time of 2,486,076.5 milliseconds.

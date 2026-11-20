@@ -4,7 +4,7 @@
 # The hand classification of the audit: for each ICU4C file, (regex on the function name, status, reason), first match wins.
 # Writes Verification/icu4c-test-audit-manual.tsv for the functions that the script left open.
 import os, re, sys
-D76 = "waiting", "decision 76, calendar arithmetic: it sets fields, adds, rolls or reads limits of a Calendar object"
+D76 = "not applicable", "by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests"
 PARSE = "waiting", "parsing (not planned yet; your decision)"
 R = {}
 R["caltest.cpp"] = [
