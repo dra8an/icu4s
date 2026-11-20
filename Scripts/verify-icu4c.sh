@@ -361,7 +361,7 @@ echo "Tests/Golden/zone-offsets-icu4c.txt: $(wc -l < Tests/Golden/zone-offsets-i
 
 # ---------------------------------------------------------------------------------------------------- numbers
 numbers() {
-oracle icu_ranges.cpp "$I18N"; oracle icu_rule_numbers.cpp "$I18N"; oracle icu_numbers.cpp "$I18N"; oracle icu_patterns.cpp "$I18N"; oracle icu_currencies.cpp "$I18N"; oracle icu_region_currency.cpp "$I18N"; oracle icu_plurals.cpp "$I18N"
+oracle icu_ranges.cpp "$I18N"; oracle icu_rule_numbers.cpp "$I18N"; oracle icu_numbers.cpp "$I18N"; oracle icu_formatters.cpp "$I18N"; oracle icu_patterns.cpp "$I18N"; oracle icu_currencies.cpp "$I18N"; oracle icu_region_currency.cpp "$I18N"; oracle icu_plurals.cpp "$I18N"
 {
 echo "== number ranges: the pattern of a range by numbering system, and the plural ranges, with ICU4C's data files =="
 python3 -I -B Verification/number_ranges_icu_data.py Data/full.pack $ICU_DATA
@@ -401,6 +401,15 @@ $VERIFY numbers Verification/number-skeletons.txt Verification/numbers.txt < $W/
 icu $W/icu_numbers Verification/number-skeletons.txt Verification/numbers.txt < $W/locales.txt > $W/numbers-icu.txt
 python3 -I -B Verification/compare_lines.py $W/numbers-swift.txt $W/numbers-icu.txt | head -2 | cut -c1-300
 python3 -I -B Verification/known_number_differences.py $W/numbers-swift.txt $W/numbers-icu.txt
+# The small formatters of a DecimalNumber (decision 109), against ICU4C's NumberFormatter with the skeleton that writes the
+# same digits (Verification/formatter_cases.py writes the cases).
+echo
+echo "== the formatters of a DecimalNumber: $(wc -l < Verification/formatter-cases.txt | tr -d ' ') cases (formatter, number) =="
+$VERIFY formatters Verification/formatter-cases.txt < $W/locales.txt > $W/formatters-swift.txt
+icu $W/icu_formatters Verification/formatter-cases.txt < $W/locales.txt > $W/formatters-icu.txt
+python3 -I -B Verification/compare_lines.py $W/formatters-swift.txt $W/formatters-icu.txt | cut -c1-300
+python3 -I -B Verification/known_number_differences.py $W/formatters-swift.txt $W/formatters-icu.txt
+awk -F'\t' '$1=="en" || $1=="de" || $1=="ar"' $W/formatters-icu.txt > Tests/Golden/formatters-icu4c.txt
 # Number patterns and the styles of a locale, as ICU4C's DecimalFormat writes them.
 echo
 echo "== number patterns and styles: $(wc -l < Verification/number-patterns.txt | tr -d ' ') patterns and styles, $(wc -l < Verification/numbers.txt | tr -d ' ') numbers =="

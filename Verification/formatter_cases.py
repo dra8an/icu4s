@@ -1,0 +1,84 @@
+"""Writes Verification/formatter-cases.txt: the cases of the small number formatters of decision 109 (DecimalFormatter,
+PercentFormatter, ScientificFormatter, CompactDecimalFormatter, CurrencyFormatter, UnitsFormatter), each with the number
+skeleton of ICU4C's NumberFormatter that writes the same text.
+
+    python3 -I -B Verification/formatter_cases.py > Verification/formatter-cases.txt
+
+Each line: the formatter ("decimal group-off", "currency EUR long"), the skeleton for ICU4C, the number as DecimalNumber
+reads it. icu4s-verify reads the first and the third column, the oracle (icu_formatters.cpp) the second and the third.
+A skeleton that starts with "~ " is formatted by ICU4C as a range of the number to itself with the approximately sign.
+
+The skeleton says what the claim is: a DecimalNumber is written as it is. Its digits after the decimal point are an
+exact count (".00"), its digits before it a minimum ("integer-width/*000"), a plus sign is "sign-always". Scientific
+notation has exactly the significant digits that the number shows ("@@@"). Compact notation rounds as ICU4C does by
+default, so its skeleton has no precision.
+"""
+
+NUMBERS = ["0", "-0", "+0", "5", "+5", "-5", "1", "0.5", "1.50", "-1.50", "0042", "0042.10", "1234", "12345",
+           "1234567.891", "-1234.5000", "0.00120", "1500", "999.995", "1e-7", "1.5e3", "123456789012345678901234.5"]
+
+
+def shape(number):
+    """The digits that the number shows before and after the decimal point, as DecimalNumber reads it."""
+    text = number.lstrip("+-")
+    exponent = 0
+    if "e" in text:
+        text, e = text.split("e")
+        exponent = int(e)
+    whole, _, fraction = text.partition(".")
+    return max(1, len(whole) + exponent), max(0, len(fraction) - exponent)
+
+
+def significant(number):
+    """The significant digits that the number shows (DecimalNumber.significantDigitsShown)."""
+    from decimal import Decimal
+    text = number.lstrip("+-")
+    value = Decimal(text)
+    if value == 0:
+        return 1
+    top = value.adjusted()
+    digits = value.as_tuple().digits
+    exponent = value.as_tuple().exponent
+    # The lowest digit that is not 0.
+    lowest_nonzero = exponent + next(i for i, d in enumerate(reversed(digits)) if d != 0)
+    lowest_shown = -shape(number)[1]
+    lowest = min(lowest_nonzero, lowest_shown) if lowest_shown < 0 else lowest_nonzero
+    return top - lowest + 1
+
+
+def exact(number):
+    """The skeleton that writes the number with the digits that it shows."""
+    integer, fraction = shape(number)
+    parts = ["." + "0" * fraction if fraction else "precision-integer"]
+    if integer > 1:
+        parts.append("integer-width/*" + "0" * integer)
+    if number.startswith("+"):
+        parts.append("sign-always")
+    return parts
+
+
+FORMATTERS = []
+for grouping, skeleton in [("auto", None), ("off", "group-off"), ("min2", "group-min2"), ("onAligned", "group-on-aligned"), ("thousands", "group-thousands")]:
+    FORMATTERS.append((f"decimal {grouping}", lambda n, s=skeleton: exact(n) + ([s] if s else [])))
+FORMATTERS += [
+    ("percent standard", lambda n: ["percent"] + exact(n)),
+    ("percent explicitSign", lambda n: ["percent"] + [p for p in exact(n) if p != "sign-always"] + (["sign-always"] if not n.startswith("-") else [])),
+    ("percent approximate", lambda n: ["~", "percent"] + exact(n)),
+    ("scientific", lambda n: ["scientific", "@" * significant(n)] + (["sign-always"] if n.startswith("+") else [])),
+    ("engineering", lambda n: ["engineering", "@" * significant(n)] + (["sign-always"] if n.startswith("+") else [])),
+    ("compact short", lambda n: ["compact-short"] + (["sign-always"] if n.startswith("+") else [])),
+    ("compact long", lambda n: ["compact-long"] + (["sign-always"] if n.startswith("+") else [])),
+]
+for currency in ["EUR", "USD", "JPY", "CHF"]:
+    for width, skeleton in [("short", None), ("narrow", "unit-width-narrow"), ("long", "unit-width-full-name")]:
+        FORMATTERS.append((f"currency {currency} {width}", lambda n, c=currency, s=skeleton: [f"currency/{c}"] + ([s] if s else []) + exact(n)))
+for unit, category in [("meter", "length"), ("kilogram", "mass"), ("hour", "duration"), ("kilometer-per-hour", "speed"), ("percent", "concentr")]:
+    for width, skeleton in [("short", None), ("narrow", "unit-width-narrow"), ("long", "unit-width-full-name")]:
+        FORMATTERS.append((f"units {unit} {width}", lambda n, u=unit, c=category, s=skeleton:
+                           [f"measure-unit/{c}-{u}" if "-per-" not in u else f"unit/{u}"] + ([s] if s else []) + exact(n)))
+
+for name, make in FORMATTERS:
+    for number in NUMBERS:
+        parts = make(number)
+        skeleton = ("~ " if parts[0] == "~" else "") + " ".join(p for p in parts if p != "~")
+        print(f"{name}\t{skeleton}\t{number}")

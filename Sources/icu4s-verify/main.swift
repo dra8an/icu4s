@@ -320,6 +320,21 @@ case "numbers":
         }
         print(out, terminator: "")
     }
+case "formatters":
+    // icu4s-verify formatters <cases file>     standard input: one locale on each line
+    // A case: the formatter ("decimal off", "percent approximate", "currency EUR long", "units meter short"), the
+    // skeleton of ICU4C (not read here), the number as DecimalNumber reads it (Verification/formatter_cases.py).
+    // Each line of the output: locale, formatter, number, the text.
+    let cases = try! String(contentsOfFile: arguments[1], encoding: .utf8).split(separator: "\n").map { $0.split(separator: "\t").map(String.init) }
+    while let locale = readLine() {
+        var out = "", made: [String: (DecimalNumber) -> String] = [:]
+        for fields in cases {
+            let format = made[fields[0]] ?? smallNumberFormatter(fields[0], locale: locale)
+            made[fields[0]] = format
+            out += "\(locale)\t\(fields[0])\t\(fields[2])\t\(DecimalNumber(fields[2]).map(format) ?? "ERROR")\n"
+        }
+        print(out, terminator: "")
+    }
 case "patterns":
     // icu4s-verify patterns <items file> <numbers file>     standard input: one locale on each line
     // An item: a number pattern, "style:decimal" (or percent, scientific), "style:currency:EUR" (or accounting),

@@ -1,0 +1,429 @@
+-0.42		-0.42
+-0.42	pad_start 1	-0.42
+-0.42	pad_start 1|pad_start 4	-0000.42
+-0.42	pad_start 1|pad_start 4|pad_start 2	-00.42
+1000		1000
+1000	set_max_position 2	00
+1000	set_max_position 2|set_max_position 0	0
+1000	set_max_position 2|set_max_position 0|set_max_position 3	000
+0.456		0.456
+0.456	set_max_position 0	0.456
+0.456	set_max_position 0|set_max_position -1	0.056
+0.456	set_max_position 0|set_max_position -1|set_max_position -2	0.006
+0.456	set_max_position 0|set_max_position -1|set_max_position -2|set_max_position -3	0.000
+0.456	set_max_position 0|set_max_position -1|set_max_position -2|set_max_position -3|set_max_position -4	0.0000
+100.01	set_max_position 1	0.01
+3.234	ceil 0	4
+2.222	ceil -1	2.3
+22.222	ceil -2	22.23
+99.999	ceil -2	100.00
+99.999	ceil -5	99.99900
+-99.999	ceil -5	-99.99900
+-99.999	ceil -2	-99.99
+99.999	ceil 4	10000
+-99.999	ceil 4	-0000
+0.009	ceil -1	0.1
+-0.009	ceil -1	-0.0
+3.234	round_with_mode 0 HalfCeil	3
+3.534	round_with_mode 0 HalfCeil	4
+3.934	round_with_mode 0 HalfCeil	4
+2.222	round_with_mode -1 HalfCeil	2.2
+2.44	round_with_mode -1 HalfCeil	2.4
+2.45	round_with_mode -1 HalfCeil	2.5
+-2.44	round_with_mode -1 HalfCeil	-2.4
+-2.45	round_with_mode -1 HalfCeil	-2.4
+22.222	round_with_mode -2 HalfCeil	22.22
+99.999	round_with_mode -2 HalfCeil	100.00
+99.999	round_with_mode -5 HalfCeil	99.99900
+-99.999	round_with_mode -5 HalfCeil	-99.99900
+-99.999	round_with_mode -2 HalfCeil	-100.00
+99.999	round_with_mode 4 HalfCeil	0000
+-99.999	round_with_mode 4 HalfCeil	-0000
+0.009	round_with_mode -1 HalfCeil	0.0
+-0.009	round_with_mode -1 HalfCeil	-0.0
+3.234	floor 0	3
+2.222	floor -1	2.2
+99.999	floor -2	99.99
+99.999	floor -10	99.9990000000
+-99.999	floor -10	-99.9990000000
+99.999	floor 10	0000000000
+-99.999	floor 10	-10000000000
+3.234	round_with_mode 0 HalfFloor	3
+3.534	round_with_mode 0 HalfFloor	4
+3.934	round_with_mode 0 HalfFloor	4
+2.222	round_with_mode -1 HalfFloor	2.2
+2.44	round_with_mode -1 HalfFloor	2.4
+2.45	round_with_mode -1 HalfFloor	2.4
+-2.44	round_with_mode -1 HalfFloor	-2.4
+-2.45	round_with_mode -1 HalfFloor	-2.5
+22.222	round_with_mode -2 HalfFloor	22.22
+99.999	round_with_mode -2 HalfFloor	100.00
+99.999	round_with_mode -5 HalfFloor	99.99900
+-99.999	round_with_mode -5 HalfFloor	-99.99900
+-99.999	round_with_mode -2 HalfFloor	-100.00
+99.999	round_with_mode 4 HalfFloor	0000
+-99.999	round_with_mode 4 HalfFloor	-0000
+0.009	round_with_mode -1 HalfFloor	0.0
+-0.009	round_with_mode -1 HalfFloor	-0.0
+4235970	multiply_pow10 -3	4235.970
+4235970	multiply_pow10 -3|trunc -5	4235.97000
+4235970	multiply_pow10 -3|trunc -5|trunc -1	4235.9
+4235970	multiply_pow10 -3|trunc -5|trunc -1|trunc 0	4235
+4235970	multiply_pow10 -3|trunc -5|trunc -1|trunc 0|trunc 1	4230
+4235970	multiply_pow10 -3|trunc -5|trunc -1|trunc 0|trunc 1|trunc 5	00000
+4235970	multiply_pow10 -3|trunc -5|trunc -1|trunc 0|trunc 1|trunc 5|trunc 2	00000
+-99.999	trunc -2	-99.99
+1234.56	trunc -1	1234.5
+0.009	trunc -1	0.0
+4235970	multiply_pow10 -3	4235.970
+3.234	expand 0	4
+2.222	expand -1	2.3
+22.222	expand -2	22.23
+99.999	expand -2	100.00
+99.999	expand -5	99.99900
+-99.999	expand -5	-99.99900
+-99.999	expand -2	-100.00
+99.999	expand 4	10000
+-99.999	expand 4	-10000
+0.009	expand -1	0.1
+-0.009	expand -1	-0.1
+3.954	expand 0	4
+3.234	round_with_mode 0 HalfExpand	3
+3.534	round_with_mode 0 HalfExpand	4
+3.934	round_with_mode 0 HalfExpand	4
+2.222	round_with_mode -1 HalfExpand	2.2
+2.44	round_with_mode -1 HalfExpand	2.4
+2.45	round_with_mode -1 HalfExpand	2.5
+-2.44	round_with_mode -1 HalfExpand	-2.4
+-2.45	round_with_mode -1 HalfExpand	-2.5
+22.222	round_with_mode -2 HalfExpand	22.22
+99.999	round_with_mode -2 HalfExpand	100.00
+99.999	round_with_mode -5 HalfExpand	99.99900
+-99.999	round_with_mode -5 HalfExpand	-99.99900
+-99.999	round_with_mode -2 HalfExpand	-100.00
+99.999	round_with_mode 4 HalfExpand	0000
+-99.999	round_with_mode 4 HalfExpand	-0000
+0.009	round_with_mode -1 HalfExpand	0.0
+-0.009	round_with_mode -1 HalfExpand	-0.0
+1.108	round_with_mode -2 HalfEven	1.11
+1.108	expand -2	1.11
+1.108	trunc -2	1.10
+2.78536913177	round_with_mode -2 HalfEven	2.79
+4235970	multiply_pow10 -3	4235.970
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 Trunc MultiplesOf2	4235.96
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 Trunc MultiplesOf2|round_with_mode_and_increment -1 Trunc MultiplesOf5	4235.5
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 Trunc MultiplesOf2|round_with_mode_and_increment -1 Trunc MultiplesOf5|round_with_mode_and_increment 0 Trunc MultiplesOf25	4225
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 Trunc MultiplesOf2|round_with_mode_and_increment -1 Trunc MultiplesOf5|round_with_mode_and_increment 0 Trunc MultiplesOf25|round_with_mode_and_increment 5 Trunc MultiplesOf5	00000
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 Trunc MultiplesOf2|round_with_mode_and_increment -1 Trunc MultiplesOf5|round_with_mode_and_increment 0 Trunc MultiplesOf25|round_with_mode_and_increment 5 Trunc MultiplesOf5|round_with_mode_and_increment 2 Trunc MultiplesOf2	00000
+-99.999	round_with_mode_and_increment -2 Trunc MultiplesOf25	-99.75
+1234.56	round_with_mode_and_increment -1 Trunc MultiplesOf2	1234.4
+0.009	round_with_mode_and_increment -1 Trunc MultiplesOf5	0.0
+0.60	round_with_mode_and_increment -2 Trunc MultiplesOf25	0.50
+0.40	round_with_mode_and_increment -2 Trunc MultiplesOf25	0.25
+0.7000000099	round_with_mode_and_increment -3 Trunc MultiplesOf2	0.700
+5	round_with_mode_and_increment 0 Trunc MultiplesOf25	0
+4235970	multiply_pow10 -3	4235.970
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 Expand MultiplesOf2	4235.98
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 Expand MultiplesOf2|round_with_mode_and_increment -1 Expand MultiplesOf5	4236.0
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 Expand MultiplesOf2|round_with_mode_and_increment -1 Expand MultiplesOf5|round_with_mode_and_increment 0 Expand MultiplesOf25	4250
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 Expand MultiplesOf2|round_with_mode_and_increment -1 Expand MultiplesOf5|round_with_mode_and_increment 0 Expand MultiplesOf25|round_with_mode_and_increment 5 Expand MultiplesOf5	500000
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 Expand MultiplesOf2|round_with_mode_and_increment -1 Expand MultiplesOf5|round_with_mode_and_increment 0 Expand MultiplesOf25|round_with_mode_and_increment 5 Expand MultiplesOf5|round_with_mode_and_increment 2 Expand MultiplesOf2	500000
+-99.999	round_with_mode_and_increment -2 Expand MultiplesOf25	-100.00
+1234.56	round_with_mode_and_increment -1 Expand MultiplesOf2	1234.6
+0.009	round_with_mode_and_increment -1 Expand MultiplesOf5	0.5
+0.60	round_with_mode_and_increment -2 Expand MultiplesOf25	0.75
+0.40	round_with_mode_and_increment -2 Expand MultiplesOf25	0.50
+0.7000000099	round_with_mode_and_increment -3 Expand MultiplesOf2	0.702
+5	round_with_mode_and_increment 0 Expand MultiplesOf25	25
+4235970	multiply_pow10 -3	4235.970
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 HalfTrunc MultiplesOf2	4235.96
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 HalfTrunc MultiplesOf2|round_with_mode_and_increment -1 HalfTrunc MultiplesOf5	4236.0
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 HalfTrunc MultiplesOf2|round_with_mode_and_increment -1 HalfTrunc MultiplesOf5|round_with_mode_and_increment 0 HalfTrunc MultiplesOf25	4225
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 HalfTrunc MultiplesOf2|round_with_mode_and_increment -1 HalfTrunc MultiplesOf5|round_with_mode_and_increment 0 HalfTrunc MultiplesOf25|round_with_mode_and_increment 5 HalfTrunc MultiplesOf5	00000
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 HalfTrunc MultiplesOf2|round_with_mode_and_increment -1 HalfTrunc MultiplesOf5|round_with_mode_and_increment 0 HalfTrunc MultiplesOf25|round_with_mode_and_increment 5 HalfTrunc MultiplesOf5|round_with_mode_and_increment 2 HalfTrunc MultiplesOf2	00000
+-99.999	round_with_mode_and_increment -2 HalfTrunc MultiplesOf25	-100.00
+1234.56	round_with_mode_and_increment -1 HalfTrunc MultiplesOf2	1234.6
+0.009	round_with_mode_and_increment -1 HalfTrunc MultiplesOf5	0.0
+0.60	round_with_mode_and_increment -2 HalfTrunc MultiplesOf25	0.50
+0.40	round_with_mode_and_increment -2 HalfTrunc MultiplesOf25	0.50
+0.7000000099	round_with_mode_and_increment -3 HalfTrunc MultiplesOf2	0.700
+5	round_with_mode_and_increment 0 HalfTrunc MultiplesOf25	0
+4235970	multiply_pow10 -3	4235.970
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 HalfExpand MultiplesOf2	4235.98
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 HalfExpand MultiplesOf2|round_with_mode_and_increment -1 HalfExpand MultiplesOf5	4236.0
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 HalfExpand MultiplesOf2|round_with_mode_and_increment -1 HalfExpand MultiplesOf5|round_with_mode_and_increment 0 HalfExpand MultiplesOf25	4225
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 HalfExpand MultiplesOf2|round_with_mode_and_increment -1 HalfExpand MultiplesOf5|round_with_mode_and_increment 0 HalfExpand MultiplesOf25|round_with_mode_and_increment 5 HalfExpand MultiplesOf5	00000
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 HalfExpand MultiplesOf2|round_with_mode_and_increment -1 HalfExpand MultiplesOf5|round_with_mode_and_increment 0 HalfExpand MultiplesOf25|round_with_mode_and_increment 5 HalfExpand MultiplesOf5|round_with_mode_and_increment 2 HalfExpand MultiplesOf2	00000
+-99.999	round_with_mode_and_increment -2 HalfExpand MultiplesOf25	-100.00
+1234.56	round_with_mode_and_increment -1 HalfExpand MultiplesOf2	1234.6
+0.009	round_with_mode_and_increment -1 HalfExpand MultiplesOf5	0.0
+0.60	round_with_mode_and_increment -2 HalfExpand MultiplesOf25	0.50
+0.40	round_with_mode_and_increment -2 HalfExpand MultiplesOf25	0.50
+0.7000000099	round_with_mode_and_increment -3 HalfExpand MultiplesOf2	0.700
+5	round_with_mode_and_increment 0 HalfExpand MultiplesOf25	0
+4235970	multiply_pow10 -3	4235.970
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 Ceil MultiplesOf2	4235.98
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 Ceil MultiplesOf2|round_with_mode_and_increment -1 Ceil MultiplesOf5	4236.0
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 Ceil MultiplesOf2|round_with_mode_and_increment -1 Ceil MultiplesOf5|round_with_mode_and_increment 0 Ceil MultiplesOf25	4250
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 Ceil MultiplesOf2|round_with_mode_and_increment -1 Ceil MultiplesOf5|round_with_mode_and_increment 0 Ceil MultiplesOf25|round_with_mode_and_increment 5 Ceil MultiplesOf5	500000
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 Ceil MultiplesOf2|round_with_mode_and_increment -1 Ceil MultiplesOf5|round_with_mode_and_increment 0 Ceil MultiplesOf25|round_with_mode_and_increment 5 Ceil MultiplesOf5|round_with_mode_and_increment 2 Ceil MultiplesOf2	500000
+-99.999	round_with_mode_and_increment -2 Ceil MultiplesOf25	-99.75
+1234.56	round_with_mode_and_increment -1 Ceil MultiplesOf2	1234.6
+0.009	round_with_mode_and_increment -1 Ceil MultiplesOf5	0.5
+0.60	round_with_mode_and_increment -2 Ceil MultiplesOf25	0.75
+0.40	round_with_mode_and_increment -2 Ceil MultiplesOf25	0.50
+0.7000000099	round_with_mode_and_increment -3 Ceil MultiplesOf2	0.702
+5	round_with_mode_and_increment 0 Ceil MultiplesOf25	25
+4235970	multiply_pow10 -3	4235.970
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 HalfCeil MultiplesOf2	4235.98
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 HalfCeil MultiplesOf2|round_with_mode_and_increment -1 HalfCeil MultiplesOf5	4236.0
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 HalfCeil MultiplesOf2|round_with_mode_and_increment -1 HalfCeil MultiplesOf5|round_with_mode_and_increment 0 HalfCeil MultiplesOf25	4225
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 HalfCeil MultiplesOf2|round_with_mode_and_increment -1 HalfCeil MultiplesOf5|round_with_mode_and_increment 0 HalfCeil MultiplesOf25|round_with_mode_and_increment 5 HalfCeil MultiplesOf5	00000
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 HalfCeil MultiplesOf2|round_with_mode_and_increment -1 HalfCeil MultiplesOf5|round_with_mode_and_increment 0 HalfCeil MultiplesOf25|round_with_mode_and_increment 5 HalfCeil MultiplesOf5|round_with_mode_and_increment 2 HalfCeil MultiplesOf2	00000
+-99.999	round_with_mode_and_increment -2 HalfCeil MultiplesOf25	-100.00
+1234.56	round_with_mode_and_increment -1 HalfCeil MultiplesOf2	1234.6
+0.009	round_with_mode_and_increment -1 HalfCeil MultiplesOf5	0.0
+0.60	round_with_mode_and_increment -2 HalfCeil MultiplesOf25	0.50
+0.40	round_with_mode_and_increment -2 HalfCeil MultiplesOf25	0.50
+0.7000000099	round_with_mode_and_increment -3 HalfCeil MultiplesOf2	0.700
+5	round_with_mode_and_increment 0 HalfCeil MultiplesOf25	0
+4235970	multiply_pow10 -3	4235.970
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 Floor MultiplesOf2	4235.96
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 Floor MultiplesOf2|round_with_mode_and_increment -1 Floor MultiplesOf5	4235.5
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 Floor MultiplesOf2|round_with_mode_and_increment -1 Floor MultiplesOf5|round_with_mode_and_increment 0 Floor MultiplesOf25	4225
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 Floor MultiplesOf2|round_with_mode_and_increment -1 Floor MultiplesOf5|round_with_mode_and_increment 0 Floor MultiplesOf25|round_with_mode_and_increment 5 Floor MultiplesOf5	00000
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 Floor MultiplesOf2|round_with_mode_and_increment -1 Floor MultiplesOf5|round_with_mode_and_increment 0 Floor MultiplesOf25|round_with_mode_and_increment 5 Floor MultiplesOf5|round_with_mode_and_increment 2 Floor MultiplesOf2	00000
+-99.999	round_with_mode_and_increment -2 Floor MultiplesOf25	-100.00
+1234.56	round_with_mode_and_increment -1 Floor MultiplesOf2	1234.4
+0.009	round_with_mode_and_increment -1 Floor MultiplesOf5	0.0
+0.60	round_with_mode_and_increment -2 Floor MultiplesOf25	0.50
+0.40	round_with_mode_and_increment -2 Floor MultiplesOf25	0.25
+0.7000000099	round_with_mode_and_increment -3 Floor MultiplesOf2	0.700
+5	round_with_mode_and_increment 0 Floor MultiplesOf25	0
+4235970	multiply_pow10 -3	4235.970
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 HalfFloor MultiplesOf2	4235.96
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 HalfFloor MultiplesOf2|round_with_mode_and_increment -1 HalfFloor MultiplesOf5	4236.0
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 HalfFloor MultiplesOf2|round_with_mode_and_increment -1 HalfFloor MultiplesOf5|round_with_mode_and_increment 0 HalfFloor MultiplesOf25	4225
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 HalfFloor MultiplesOf2|round_with_mode_and_increment -1 HalfFloor MultiplesOf5|round_with_mode_and_increment 0 HalfFloor MultiplesOf25|round_with_mode_and_increment 5 HalfFloor MultiplesOf5	00000
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 HalfFloor MultiplesOf2|round_with_mode_and_increment -1 HalfFloor MultiplesOf5|round_with_mode_and_increment 0 HalfFloor MultiplesOf25|round_with_mode_and_increment 5 HalfFloor MultiplesOf5|round_with_mode_and_increment 2 HalfFloor MultiplesOf2	00000
+-99.999	round_with_mode_and_increment -2 HalfFloor MultiplesOf25	-100.00
+1234.56	round_with_mode_and_increment -1 HalfFloor MultiplesOf2	1234.6
+0.009	round_with_mode_and_increment -1 HalfFloor MultiplesOf5	0.0
+0.60	round_with_mode_and_increment -2 HalfFloor MultiplesOf25	0.50
+0.40	round_with_mode_and_increment -2 HalfFloor MultiplesOf25	0.50
+0.7000000099	round_with_mode_and_increment -3 HalfFloor MultiplesOf2	0.700
+5	round_with_mode_and_increment 0 HalfFloor MultiplesOf25	0
+4235970	multiply_pow10 -3	4235.970
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 HalfEven MultiplesOf2	4235.96
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 HalfEven MultiplesOf2|round_with_mode_and_increment -1 HalfEven MultiplesOf5	4236.0
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 HalfEven MultiplesOf2|round_with_mode_and_increment -1 HalfEven MultiplesOf5|round_with_mode_and_increment 0 HalfEven MultiplesOf25	4225
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 HalfEven MultiplesOf2|round_with_mode_and_increment -1 HalfEven MultiplesOf5|round_with_mode_and_increment 0 HalfEven MultiplesOf25|round_with_mode_and_increment 5 HalfEven MultiplesOf5	00000
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 HalfEven MultiplesOf2|round_with_mode_and_increment -1 HalfEven MultiplesOf5|round_with_mode_and_increment 0 HalfEven MultiplesOf25|round_with_mode_and_increment 5 HalfEven MultiplesOf5|round_with_mode_and_increment 2 HalfEven MultiplesOf2	00000
+-99.999	round_with_mode_and_increment -2 HalfEven MultiplesOf25	-100.00
+1234.56	round_with_mode_and_increment -1 HalfEven MultiplesOf2	1234.6
+0.009	round_with_mode_and_increment -1 HalfEven MultiplesOf5	0.0
+0.60	round_with_mode_and_increment -2 HalfEven MultiplesOf25	0.50
+0.40	round_with_mode_and_increment -2 HalfEven MultiplesOf25	0.50
+0.7000000099	round_with_mode_and_increment -3 HalfEven MultiplesOf2	0.700
+5	round_with_mode_and_increment 0 HalfEven MultiplesOf25	0
+1.108	round_with_mode_and_increment -2 Expand MultiplesOf2	1.12
+1.108	round_with_mode_and_increment -2 Expand MultiplesOf5	1.15
+1.108	round_with_mode_and_increment -2 Expand MultiplesOf25	1.25
+0	round_with_mode_and_increment 0 Expand MultiplesOf2	0
+0	round_with_mode_and_increment 0 Expand MultiplesOf5	0
+0	round_with_mode_and_increment 0 Expand MultiplesOf25	0
+0.1	round_with_mode_and_increment 0 Expand MultiplesOf2	2
+0.1	round_with_mode_and_increment 0 Expand MultiplesOf5	5
+0.1	round_with_mode_and_increment 0 Expand MultiplesOf25	25
+1	round_with_mode_and_increment 0 Expand MultiplesOf2	2
+1	round_with_mode_and_increment 0 Expand MultiplesOf5	5
+1	round_with_mode_and_increment 0 Expand MultiplesOf25	25
+2	round_with_mode_and_increment 0 Expand MultiplesOf2	2
+2	round_with_mode_and_increment 0 Expand MultiplesOf5	5
+2.1	round_with_mode_and_increment 0 Expand MultiplesOf2	4
+2.1	round_with_mode_and_increment 0 Expand MultiplesOf5	5
+4	round_with_mode_and_increment 0 Expand MultiplesOf2	4
+4	round_with_mode_and_increment 0 Expand MultiplesOf5	5
+4.1	round_with_mode_and_increment 0 Expand MultiplesOf2	6
+4.1	round_with_mode_and_increment 0 Expand MultiplesOf5	5
+5	round_with_mode_and_increment 0 Expand MultiplesOf2	6
+5	round_with_mode_and_increment 0 Expand MultiplesOf5	5
+5.1	round_with_mode_and_increment 0 Expand MultiplesOf2	6
+5.1	round_with_mode_and_increment 0 Expand MultiplesOf5	10
+6	round_with_mode_and_increment 0 Expand MultiplesOf2	6
+6	round_with_mode_and_increment 0 Expand MultiplesOf5	10
+0.50	round_with_mode_and_increment -2 Expand MultiplesOf25	0.50
+1.1025	round_with_mode_and_increment -3 HalfTrunc MultiplesOf5	1.100
+1.10125	round_with_mode_and_increment -4 HalfExpand MultiplesOf25	1.1025
+-1.25	round_with_mode_and_increment -1 HalfCeil MultiplesOf5	-1.0
+-1.251	round_with_mode_and_increment -1 HalfCeil MultiplesOf5	-1.5
+-1.125	round_with_mode_and_increment -2 HalfFloor MultiplesOf25	-1.25
+2.71	round_with_mode_and_increment -2 HalfEven MultiplesOf2	2.72
+2.73	round_with_mode_and_increment -2 HalfEven MultiplesOf2	2.72
+2.75	round_with_mode_and_increment -2 HalfEven MultiplesOf2	2.76
+2.77	round_with_mode_and_increment -2 HalfEven MultiplesOf2	2.76
+2.79	round_with_mode_and_increment -2 HalfEven MultiplesOf2	2.80
+2.41	round_with_mode_and_increment -2 HalfEven MultiplesOf2	2.40
+2.43	round_with_mode_and_increment -2 HalfEven MultiplesOf2	2.44
+2.45	round_with_mode_and_increment -2 HalfEven MultiplesOf2	2.44
+2.47	round_with_mode_and_increment -2 HalfEven MultiplesOf2	2.48
+2.49	round_with_mode_and_increment -2 HalfEven MultiplesOf2	2.48
+2.725	round_with_mode_and_increment -2 HalfEven MultiplesOf5	2.70
+2.775	round_with_mode_and_increment -2 HalfEven MultiplesOf5	2.80
+2.875	round_with_mode_and_increment -2 HalfEven MultiplesOf25	3.00
+2.375	round_with_mode_and_increment -2 HalfEven MultiplesOf25	2.50
+2.125	round_with_mode_and_increment -2 HalfEven MultiplesOf25	2.00
+2.625	round_with_mode_and_increment -2 HalfEven MultiplesOf25	2.50
+0.42		0.42
+0.42	pad_start 1	0.42
+0.42	pad_start 1|pad_start 4	0000.42
+0.42	pad_start 1|pad_start 4|pad_start 2	00.42
+1000		1000
+1000	set_max_position 2	00
+1000	set_max_position 2|set_max_position 0	0
+1000	set_max_position 2|set_max_position 0|set_max_position 3	000
+0.456		0.456
+0.456	set_max_position 0	0.456
+0.456	set_max_position 0|set_max_position -1	0.056
+0.456	set_max_position 0|set_max_position -1|set_max_position -2	0.006
+0.456	set_max_position 0|set_max_position -1|set_max_position -2|set_max_position -3	0.000
+0.456	set_max_position 0|set_max_position -1|set_max_position -2|set_max_position -3|set_max_position -4	0.0000
+100.01	set_max_position 1	0.01
+4235970	multiply_pow10 -3	4235.970
+4235970	multiply_pow10 -3|trunc -5	4235.97000
+4235970	multiply_pow10 -3|trunc -5|trunc -1	4235.9
+4235970	multiply_pow10 -3|trunc -5|trunc -1|trunc 0	4235
+4235970	multiply_pow10 -3|trunc -5|trunc -1|trunc 0|trunc 1	4230
+4235970	multiply_pow10 -3|trunc -5|trunc -1|trunc 0|trunc 1|trunc 5	00000
+4235970	multiply_pow10 -3|trunc -5|trunc -1|trunc 0|trunc 1|trunc 5|trunc 2	00000
+1234.56	trunc -1	1234.5
+0.009	trunc -1	0.0
+4235970	multiply_pow10 -3	4235.970
+3.234	expand 0	4
+2.222	expand -1	2.3
+22.222	expand -2	22.23
+99.999	expand -2	100.00
+99.999	expand -5	99.99900
+99.999	expand 4	10000
+0.009	expand -1	0.1
+3.954	expand 0	4
+3.234	round_with_mode 0 HalfExpand	3
+3.534	round_with_mode 0 HalfExpand	4
+3.934	round_with_mode 0 HalfExpand	4
+2.222	round_with_mode -1 HalfExpand	2.2
+2.44	round_with_mode -1 HalfExpand	2.4
+2.45	round_with_mode -1 HalfExpand	2.5
+22.222	round_with_mode -2 HalfExpand	22.22
+99.999	round_with_mode -2 HalfExpand	100.00
+99.999	round_with_mode -5 HalfExpand	99.99900
+99.999	round_with_mode 4 HalfExpand	0000
+0.009	round_with_mode -1 HalfExpand	0.0
+1.108	round_with_mode -2 HalfEven	1.11
+1.108	expand -2	1.11
+1.108	trunc -2	1.10
+2.78536913177	round_with_mode -2 HalfEven	2.79
+4235970	multiply_pow10 -3	4235.970
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 Trunc MultiplesOf2	4235.96
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 Trunc MultiplesOf2|round_with_mode_and_increment -1 Trunc MultiplesOf5	4235.5
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 Trunc MultiplesOf2|round_with_mode_and_increment -1 Trunc MultiplesOf5|round_with_mode_and_increment 0 Trunc MultiplesOf25	4225
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 Trunc MultiplesOf2|round_with_mode_and_increment -1 Trunc MultiplesOf5|round_with_mode_and_increment 0 Trunc MultiplesOf25|round_with_mode_and_increment 5 Trunc MultiplesOf5	00000
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 Trunc MultiplesOf2|round_with_mode_and_increment -1 Trunc MultiplesOf5|round_with_mode_and_increment 0 Trunc MultiplesOf25|round_with_mode_and_increment 5 Trunc MultiplesOf5|round_with_mode_and_increment 2 Trunc MultiplesOf2	00000
+1234.56	round_with_mode_and_increment -1 Trunc MultiplesOf2	1234.4
+0.009	round_with_mode_and_increment -1 Trunc MultiplesOf5	0.0
+0.60	round_with_mode_and_increment -2 Trunc MultiplesOf25	0.50
+0.40	round_with_mode_and_increment -2 Trunc MultiplesOf25	0.25
+0.7000000099	round_with_mode_and_increment -3 Trunc MultiplesOf2	0.700
+5	round_with_mode_and_increment 0 Trunc MultiplesOf25	0
+4235970	multiply_pow10 -3	4235.970
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 Expand MultiplesOf2	4235.98
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 Expand MultiplesOf2|round_with_mode_and_increment -1 Expand MultiplesOf5	4236.0
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 Expand MultiplesOf2|round_with_mode_and_increment -1 Expand MultiplesOf5|round_with_mode_and_increment 0 Expand MultiplesOf25	4250
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 Expand MultiplesOf2|round_with_mode_and_increment -1 Expand MultiplesOf5|round_with_mode_and_increment 0 Expand MultiplesOf25|round_with_mode_and_increment 5 Expand MultiplesOf5	500000
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 Expand MultiplesOf2|round_with_mode_and_increment -1 Expand MultiplesOf5|round_with_mode_and_increment 0 Expand MultiplesOf25|round_with_mode_and_increment 5 Expand MultiplesOf5|round_with_mode_and_increment 2 Expand MultiplesOf2	500000
+1234.56	round_with_mode_and_increment -1 Expand MultiplesOf2	1234.6
+0.009	round_with_mode_and_increment -1 Expand MultiplesOf5	0.5
+0.60	round_with_mode_and_increment -2 Expand MultiplesOf25	0.75
+0.40	round_with_mode_and_increment -2 Expand MultiplesOf25	0.50
+0.7000000099	round_with_mode_and_increment -3 Expand MultiplesOf2	0.702
+5	round_with_mode_and_increment 0 Expand MultiplesOf25	25
+4235970	multiply_pow10 -3	4235.970
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 HalfTrunc MultiplesOf2	4235.96
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 HalfTrunc MultiplesOf2|round_with_mode_and_increment -1 HalfTrunc MultiplesOf5	4236.0
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 HalfTrunc MultiplesOf2|round_with_mode_and_increment -1 HalfTrunc MultiplesOf5|round_with_mode_and_increment 0 HalfTrunc MultiplesOf25	4225
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 HalfTrunc MultiplesOf2|round_with_mode_and_increment -1 HalfTrunc MultiplesOf5|round_with_mode_and_increment 0 HalfTrunc MultiplesOf25|round_with_mode_and_increment 5 HalfTrunc MultiplesOf5	00000
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 HalfTrunc MultiplesOf2|round_with_mode_and_increment -1 HalfTrunc MultiplesOf5|round_with_mode_and_increment 0 HalfTrunc MultiplesOf25|round_with_mode_and_increment 5 HalfTrunc MultiplesOf5|round_with_mode_and_increment 2 HalfTrunc MultiplesOf2	00000
+1234.56	round_with_mode_and_increment -1 HalfTrunc MultiplesOf2	1234.6
+0.009	round_with_mode_and_increment -1 HalfTrunc MultiplesOf5	0.0
+0.60	round_with_mode_and_increment -2 HalfTrunc MultiplesOf25	0.50
+0.40	round_with_mode_and_increment -2 HalfTrunc MultiplesOf25	0.50
+0.7000000099	round_with_mode_and_increment -3 HalfTrunc MultiplesOf2	0.700
+5	round_with_mode_and_increment 0 HalfTrunc MultiplesOf25	0
+4235970	multiply_pow10 -3	4235.970
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 HalfExpand MultiplesOf2	4235.98
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 HalfExpand MultiplesOf2|round_with_mode_and_increment -1 HalfExpand MultiplesOf5	4236.0
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 HalfExpand MultiplesOf2|round_with_mode_and_increment -1 HalfExpand MultiplesOf5|round_with_mode_and_increment 0 HalfExpand MultiplesOf25	4225
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 HalfExpand MultiplesOf2|round_with_mode_and_increment -1 HalfExpand MultiplesOf5|round_with_mode_and_increment 0 HalfExpand MultiplesOf25|round_with_mode_and_increment 5 HalfExpand MultiplesOf5	00000
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 HalfExpand MultiplesOf2|round_with_mode_and_increment -1 HalfExpand MultiplesOf5|round_with_mode_and_increment 0 HalfExpand MultiplesOf25|round_with_mode_and_increment 5 HalfExpand MultiplesOf5|round_with_mode_and_increment 2 HalfExpand MultiplesOf2	00000
+1234.56	round_with_mode_and_increment -1 HalfExpand MultiplesOf2	1234.6
+0.009	round_with_mode_and_increment -1 HalfExpand MultiplesOf5	0.0
+0.60	round_with_mode_and_increment -2 HalfExpand MultiplesOf25	0.50
+0.40	round_with_mode_and_increment -2 HalfExpand MultiplesOf25	0.50
+0.7000000099	round_with_mode_and_increment -3 HalfExpand MultiplesOf2	0.700
+5	round_with_mode_and_increment 0 HalfExpand MultiplesOf25	0
+4235970	multiply_pow10 -3	4235.970
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 HalfEven MultiplesOf2	4235.96
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 HalfEven MultiplesOf2|round_with_mode_and_increment -1 HalfEven MultiplesOf5	4236.0
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 HalfEven MultiplesOf2|round_with_mode_and_increment -1 HalfEven MultiplesOf5|round_with_mode_and_increment 0 HalfEven MultiplesOf25	4225
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 HalfEven MultiplesOf2|round_with_mode_and_increment -1 HalfEven MultiplesOf5|round_with_mode_and_increment 0 HalfEven MultiplesOf25|round_with_mode_and_increment 5 HalfEven MultiplesOf5	00000
+4235970	multiply_pow10 -3|round_with_mode_and_increment -2 HalfEven MultiplesOf2|round_with_mode_and_increment -1 HalfEven MultiplesOf5|round_with_mode_and_increment 0 HalfEven MultiplesOf25|round_with_mode_and_increment 5 HalfEven MultiplesOf5|round_with_mode_and_increment 2 HalfEven MultiplesOf2	00000
+1234.56	round_with_mode_and_increment -1 HalfEven MultiplesOf2	1234.6
+0.009	round_with_mode_and_increment -1 HalfEven MultiplesOf5	0.0
+0.60	round_with_mode_and_increment -2 HalfEven MultiplesOf25	0.50
+0.40	round_with_mode_and_increment -2 HalfEven MultiplesOf25	0.50
+0.7000000099	round_with_mode_and_increment -3 HalfEven MultiplesOf2	0.700
+5	round_with_mode_and_increment 0 HalfEven MultiplesOf25	0
+1.108	round_with_mode_and_increment -2 Expand MultiplesOf2	1.12
+1.108	round_with_mode_and_increment -2 Expand MultiplesOf5	1.15
+1.108	round_with_mode_and_increment -2 Expand MultiplesOf25	1.25
+0	round_with_mode_and_increment 0 Expand MultiplesOf2	0
+0	round_with_mode_and_increment 0 Expand MultiplesOf5	0
+0	round_with_mode_and_increment 0 Expand MultiplesOf25	0
+0.1	round_with_mode_and_increment 0 Expand MultiplesOf2	2
+0.1	round_with_mode_and_increment 0 Expand MultiplesOf5	5
+0.1	round_with_mode_and_increment 0 Expand MultiplesOf25	25
+1	round_with_mode_and_increment 0 Expand MultiplesOf2	2
+1	round_with_mode_and_increment 0 Expand MultiplesOf5	5
+1	round_with_mode_and_increment 0 Expand MultiplesOf25	25
+2	round_with_mode_and_increment 0 Expand MultiplesOf2	2
+2	round_with_mode_and_increment 0 Expand MultiplesOf5	5
+2.1	round_with_mode_and_increment 0 Expand MultiplesOf2	4
+2.1	round_with_mode_and_increment 0 Expand MultiplesOf5	5
+4	round_with_mode_and_increment 0 Expand MultiplesOf2	4
+4	round_with_mode_and_increment 0 Expand MultiplesOf5	5
+4.1	round_with_mode_and_increment 0 Expand MultiplesOf2	6
+4.1	round_with_mode_and_increment 0 Expand MultiplesOf5	5
+5	round_with_mode_and_increment 0 Expand MultiplesOf2	6
+5	round_with_mode_and_increment 0 Expand MultiplesOf5	5
+5.1	round_with_mode_and_increment 0 Expand MultiplesOf2	6
+5.1	round_with_mode_and_increment 0 Expand MultiplesOf5	10
+6	round_with_mode_and_increment 0 Expand MultiplesOf2	6
+6	round_with_mode_and_increment 0 Expand MultiplesOf5	10
+0.50	round_with_mode_and_increment -2 Expand MultiplesOf25	0.50
+1.1025	round_with_mode_and_increment -3 HalfTrunc MultiplesOf5	1.100
+1.10125	round_with_mode_and_increment -4 HalfExpand MultiplesOf25	1.1025
+2.71	round_with_mode_and_increment -2 HalfEven MultiplesOf2	2.72
+2.73	round_with_mode_and_increment -2 HalfEven MultiplesOf2	2.72
+2.75	round_with_mode_and_increment -2 HalfEven MultiplesOf2	2.76
+2.77	round_with_mode_and_increment -2 HalfEven MultiplesOf2	2.76
+2.79	round_with_mode_and_increment -2 HalfEven MultiplesOf2	2.80
+2.41	round_with_mode_and_increment -2 HalfEven MultiplesOf2	2.40
+2.43	round_with_mode_and_increment -2 HalfEven MultiplesOf2	2.44
+2.45	round_with_mode_and_increment -2 HalfEven MultiplesOf2	2.44
+2.47	round_with_mode_and_increment -2 HalfEven MultiplesOf2	2.48
+2.49	round_with_mode_and_increment -2 HalfEven MultiplesOf2	2.48
+2.725	round_with_mode_and_increment -2 HalfEven MultiplesOf5	2.70
+2.775	round_with_mode_and_increment -2 HalfEven MultiplesOf5	2.80
+2.875	round_with_mode_and_increment -2 HalfEven MultiplesOf25	3.00
+2.375	round_with_mode_and_increment -2 HalfEven MultiplesOf25	2.50
+2.125	round_with_mode_and_increment -2 HalfEven MultiplesOf25	2.00
+2.625	round_with_mode_and_increment -2 HalfEven MultiplesOf25	2.50

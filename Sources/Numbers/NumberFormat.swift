@@ -193,6 +193,10 @@ public struct ICUNumberFormatter: Sendable {
     /// The pattern around the number, and the precision, that a conversion gave for one number.
     var convertedPattern: String?
     var convertedPrecision: NumberPrecision?
+    /// For the formatters of a DecimalNumber (decision 109): the number is written as it is, with the digits and the
+    /// zeros that it shows, and no rounding; `plusSign`: it has a plus sign ("+5", "+0").
+    package var writesAsIs = false
+    package var plusSign = false
     /// For a range of numbers: the pattern of the locale ("{0}–{1}"), and its plural ranges (3 digits for each pair of
     /// plural forms: start, end, result; see DataBuild/kind_plurals.py).
     package let rangePattern: String
@@ -328,7 +332,7 @@ public struct ICUNumberFormatter: Sendable {
 
     /// RoundingImpl::apply of ICU4C.
     func round(_ value: inout DecimalQuantity) {
-        if value.isNaN || value.isInfinite { return }
+        if value.isNaN || value.isInfinite || writesAsIs { return }
         let mode = options.roundingMode
         let noLimit = Int.min
         func fractionMagnitude(_ max: Int?) -> Int { max.map { -$0 } ?? noLimit }
@@ -417,6 +421,26 @@ public struct ICUNumberFormatter: Sendable {
     }
 
     func format(_ input: DecimalQuantity) -> String { formatChecked(input) ?? "" }
+
+    /// A DecimalNumber as it is (see `writesAsIs`); a formatter whose own settings round (compact notation) rounds it.
+    /// `approximately`: with the approximately sign of the locale ("~5%").
+    package func format(_ number: DecimalNumber, asIs: Bool = true, approximately: Bool = false) -> String {
+        var copy = self
+        copy.writesAsIs = asIs
+        copy.plusSign = number.sign == .positive
+        var quantity = number.quantity
+        // A notation that moves the digits (scientific, compact) has its own digits: the zeros that the number shows
+        // before and after its digits do not count.
+        if !asIs {
+            quantity.minInteger = 0
+            quantity.minFraction = 0
+        }
+        if approximately {
+            let made = copy.pieces(quantity, approximately: true)
+            return made.tooManyDigits ? "" : copy.assemble(made)
+        }
+        return copy.format(quantity)
+    }
 
     /// The text, or nil for a number with too many digits (see `NumberPieces.maxDigits`).
     func formatChecked(_ input: DecimalQuantity) -> String? {
@@ -585,7 +609,7 @@ public struct ICUNumberFormatter: Sendable {
         }
         // "Not a number" counts as zero for the sign, as in ICU4C.
         // NaN counts as a zero (Signum of ICU4C): "-NaN" with auto and always, "NaN" with except-zero.
-        let sign = NumberPattern.signType(options.sign, negative: value.isNegative, zero: value.isZeroish && !value.isInfinite)
+        let sign = NumberPattern.signType(plusSign && options.sign == .auto ? .always : options.sign, negative: value.isNegative, zero: value.isZeroish && !value.isInfinite)
         let perMille = options.unit == .permille
         let hidden = currency != nil && options.currencyWidth == .hidden
         let prefix = pattern.affixText(prefix: true, sign, approximately: approximately, perMilleReplacesPercent: perMille, dropCurrencySigns: hidden, affixSymbols)

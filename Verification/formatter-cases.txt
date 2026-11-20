@@ -1,0 +1,858 @@
+decimal auto	precision-integer	0
+decimal auto	precision-integer	-0
+decimal auto	precision-integer sign-always	+0
+decimal auto	precision-integer	5
+decimal auto	precision-integer sign-always	+5
+decimal auto	precision-integer	-5
+decimal auto	precision-integer	1
+decimal auto	.0	0.5
+decimal auto	.00	1.50
+decimal auto	.00	-1.50
+decimal auto	precision-integer integer-width/*0000	0042
+decimal auto	.00 integer-width/*0000	0042.10
+decimal auto	precision-integer integer-width/*0000	1234
+decimal auto	precision-integer integer-width/*00000	12345
+decimal auto	.000 integer-width/*0000000	1234567.891
+decimal auto	.0000 integer-width/*0000	-1234.5000
+decimal auto	.00000	0.00120
+decimal auto	precision-integer integer-width/*0000	1500
+decimal auto	.000 integer-width/*000	999.995
+decimal auto	.0000000	1e-7
+decimal auto	precision-integer integer-width/*0000	1.5e3
+decimal auto	.0 integer-width/*000000000000000000000000	123456789012345678901234.5
+decimal off	precision-integer group-off	0
+decimal off	precision-integer group-off	-0
+decimal off	precision-integer sign-always group-off	+0
+decimal off	precision-integer group-off	5
+decimal off	precision-integer sign-always group-off	+5
+decimal off	precision-integer group-off	-5
+decimal off	precision-integer group-off	1
+decimal off	.0 group-off	0.5
+decimal off	.00 group-off	1.50
+decimal off	.00 group-off	-1.50
+decimal off	precision-integer integer-width/*0000 group-off	0042
+decimal off	.00 integer-width/*0000 group-off	0042.10
+decimal off	precision-integer integer-width/*0000 group-off	1234
+decimal off	precision-integer integer-width/*00000 group-off	12345
+decimal off	.000 integer-width/*0000000 group-off	1234567.891
+decimal off	.0000 integer-width/*0000 group-off	-1234.5000
+decimal off	.00000 group-off	0.00120
+decimal off	precision-integer integer-width/*0000 group-off	1500
+decimal off	.000 integer-width/*000 group-off	999.995
+decimal off	.0000000 group-off	1e-7
+decimal off	precision-integer integer-width/*0000 group-off	1.5e3
+decimal off	.0 integer-width/*000000000000000000000000 group-off	123456789012345678901234.5
+decimal min2	precision-integer group-min2	0
+decimal min2	precision-integer group-min2	-0
+decimal min2	precision-integer sign-always group-min2	+0
+decimal min2	precision-integer group-min2	5
+decimal min2	precision-integer sign-always group-min2	+5
+decimal min2	precision-integer group-min2	-5
+decimal min2	precision-integer group-min2	1
+decimal min2	.0 group-min2	0.5
+decimal min2	.00 group-min2	1.50
+decimal min2	.00 group-min2	-1.50
+decimal min2	precision-integer integer-width/*0000 group-min2	0042
+decimal min2	.00 integer-width/*0000 group-min2	0042.10
+decimal min2	precision-integer integer-width/*0000 group-min2	1234
+decimal min2	precision-integer integer-width/*00000 group-min2	12345
+decimal min2	.000 integer-width/*0000000 group-min2	1234567.891
+decimal min2	.0000 integer-width/*0000 group-min2	-1234.5000
+decimal min2	.00000 group-min2	0.00120
+decimal min2	precision-integer integer-width/*0000 group-min2	1500
+decimal min2	.000 integer-width/*000 group-min2	999.995
+decimal min2	.0000000 group-min2	1e-7
+decimal min2	precision-integer integer-width/*0000 group-min2	1.5e3
+decimal min2	.0 integer-width/*000000000000000000000000 group-min2	123456789012345678901234.5
+decimal onAligned	precision-integer group-on-aligned	0
+decimal onAligned	precision-integer group-on-aligned	-0
+decimal onAligned	precision-integer sign-always group-on-aligned	+0
+decimal onAligned	precision-integer group-on-aligned	5
+decimal onAligned	precision-integer sign-always group-on-aligned	+5
+decimal onAligned	precision-integer group-on-aligned	-5
+decimal onAligned	precision-integer group-on-aligned	1
+decimal onAligned	.0 group-on-aligned	0.5
+decimal onAligned	.00 group-on-aligned	1.50
+decimal onAligned	.00 group-on-aligned	-1.50
+decimal onAligned	precision-integer integer-width/*0000 group-on-aligned	0042
+decimal onAligned	.00 integer-width/*0000 group-on-aligned	0042.10
+decimal onAligned	precision-integer integer-width/*0000 group-on-aligned	1234
+decimal onAligned	precision-integer integer-width/*00000 group-on-aligned	12345
+decimal onAligned	.000 integer-width/*0000000 group-on-aligned	1234567.891
+decimal onAligned	.0000 integer-width/*0000 group-on-aligned	-1234.5000
+decimal onAligned	.00000 group-on-aligned	0.00120
+decimal onAligned	precision-integer integer-width/*0000 group-on-aligned	1500
+decimal onAligned	.000 integer-width/*000 group-on-aligned	999.995
+decimal onAligned	.0000000 group-on-aligned	1e-7
+decimal onAligned	precision-integer integer-width/*0000 group-on-aligned	1.5e3
+decimal onAligned	.0 integer-width/*000000000000000000000000 group-on-aligned	123456789012345678901234.5
+decimal thousands	precision-integer group-thousands	0
+decimal thousands	precision-integer group-thousands	-0
+decimal thousands	precision-integer sign-always group-thousands	+0
+decimal thousands	precision-integer group-thousands	5
+decimal thousands	precision-integer sign-always group-thousands	+5
+decimal thousands	precision-integer group-thousands	-5
+decimal thousands	precision-integer group-thousands	1
+decimal thousands	.0 group-thousands	0.5
+decimal thousands	.00 group-thousands	1.50
+decimal thousands	.00 group-thousands	-1.50
+decimal thousands	precision-integer integer-width/*0000 group-thousands	0042
+decimal thousands	.00 integer-width/*0000 group-thousands	0042.10
+decimal thousands	precision-integer integer-width/*0000 group-thousands	1234
+decimal thousands	precision-integer integer-width/*00000 group-thousands	12345
+decimal thousands	.000 integer-width/*0000000 group-thousands	1234567.891
+decimal thousands	.0000 integer-width/*0000 group-thousands	-1234.5000
+decimal thousands	.00000 group-thousands	0.00120
+decimal thousands	precision-integer integer-width/*0000 group-thousands	1500
+decimal thousands	.000 integer-width/*000 group-thousands	999.995
+decimal thousands	.0000000 group-thousands	1e-7
+decimal thousands	precision-integer integer-width/*0000 group-thousands	1.5e3
+decimal thousands	.0 integer-width/*000000000000000000000000 group-thousands	123456789012345678901234.5
+percent standard	percent precision-integer	0
+percent standard	percent precision-integer	-0
+percent standard	percent precision-integer sign-always	+0
+percent standard	percent precision-integer	5
+percent standard	percent precision-integer sign-always	+5
+percent standard	percent precision-integer	-5
+percent standard	percent precision-integer	1
+percent standard	percent .0	0.5
+percent standard	percent .00	1.50
+percent standard	percent .00	-1.50
+percent standard	percent precision-integer integer-width/*0000	0042
+percent standard	percent .00 integer-width/*0000	0042.10
+percent standard	percent precision-integer integer-width/*0000	1234
+percent standard	percent precision-integer integer-width/*00000	12345
+percent standard	percent .000 integer-width/*0000000	1234567.891
+percent standard	percent .0000 integer-width/*0000	-1234.5000
+percent standard	percent .00000	0.00120
+percent standard	percent precision-integer integer-width/*0000	1500
+percent standard	percent .000 integer-width/*000	999.995
+percent standard	percent .0000000	1e-7
+percent standard	percent precision-integer integer-width/*0000	1.5e3
+percent standard	percent .0 integer-width/*000000000000000000000000	123456789012345678901234.5
+percent explicitSign	percent precision-integer sign-always	0
+percent explicitSign	percent precision-integer	-0
+percent explicitSign	percent precision-integer sign-always	+0
+percent explicitSign	percent precision-integer sign-always	5
+percent explicitSign	percent precision-integer sign-always	+5
+percent explicitSign	percent precision-integer	-5
+percent explicitSign	percent precision-integer sign-always	1
+percent explicitSign	percent .0 sign-always	0.5
+percent explicitSign	percent .00 sign-always	1.50
+percent explicitSign	percent .00	-1.50
+percent explicitSign	percent precision-integer integer-width/*0000 sign-always	0042
+percent explicitSign	percent .00 integer-width/*0000 sign-always	0042.10
+percent explicitSign	percent precision-integer integer-width/*0000 sign-always	1234
+percent explicitSign	percent precision-integer integer-width/*00000 sign-always	12345
+percent explicitSign	percent .000 integer-width/*0000000 sign-always	1234567.891
+percent explicitSign	percent .0000 integer-width/*0000	-1234.5000
+percent explicitSign	percent .00000 sign-always	0.00120
+percent explicitSign	percent precision-integer integer-width/*0000 sign-always	1500
+percent explicitSign	percent .000 integer-width/*000 sign-always	999.995
+percent explicitSign	percent .0000000 sign-always	1e-7
+percent explicitSign	percent precision-integer integer-width/*0000 sign-always	1.5e3
+percent explicitSign	percent .0 integer-width/*000000000000000000000000 sign-always	123456789012345678901234.5
+percent approximate	~ percent precision-integer	0
+percent approximate	~ percent precision-integer	-0
+percent approximate	~ percent precision-integer sign-always	+0
+percent approximate	~ percent precision-integer	5
+percent approximate	~ percent precision-integer sign-always	+5
+percent approximate	~ percent precision-integer	-5
+percent approximate	~ percent precision-integer	1
+percent approximate	~ percent .0	0.5
+percent approximate	~ percent .00	1.50
+percent approximate	~ percent .00	-1.50
+percent approximate	~ percent precision-integer integer-width/*0000	0042
+percent approximate	~ percent .00 integer-width/*0000	0042.10
+percent approximate	~ percent precision-integer integer-width/*0000	1234
+percent approximate	~ percent precision-integer integer-width/*00000	12345
+percent approximate	~ percent .000 integer-width/*0000000	1234567.891
+percent approximate	~ percent .0000 integer-width/*0000	-1234.5000
+percent approximate	~ percent .00000	0.00120
+percent approximate	~ percent precision-integer integer-width/*0000	1500
+percent approximate	~ percent .000 integer-width/*000	999.995
+percent approximate	~ percent .0000000	1e-7
+percent approximate	~ percent precision-integer integer-width/*0000	1.5e3
+percent approximate	~ percent .0 integer-width/*000000000000000000000000	123456789012345678901234.5
+scientific	scientific @	0
+scientific	scientific @	-0
+scientific	scientific @ sign-always	+0
+scientific	scientific @	5
+scientific	scientific @ sign-always	+5
+scientific	scientific @	-5
+scientific	scientific @	1
+scientific	scientific @	0.5
+scientific	scientific @@@	1.50
+scientific	scientific @@@	-1.50
+scientific	scientific @@	0042
+scientific	scientific @@@@	0042.10
+scientific	scientific @@@@	1234
+scientific	scientific @@@@@	12345
+scientific	scientific @@@@@@@@@@	1234567.891
+scientific	scientific @@@@@@@@	-1234.5000
+scientific	scientific @@@	0.00120
+scientific	scientific @@	1500
+scientific	scientific @@@@@@	999.995
+scientific	scientific @	1e-7
+scientific	scientific @@	1.5e3
+scientific	scientific @@@@@@@@@@@@@@@@@@@@@@@@@	123456789012345678901234.5
+engineering	engineering @	0
+engineering	engineering @	-0
+engineering	engineering @ sign-always	+0
+engineering	engineering @	5
+engineering	engineering @ sign-always	+5
+engineering	engineering @	-5
+engineering	engineering @	1
+engineering	engineering @	0.5
+engineering	engineering @@@	1.50
+engineering	engineering @@@	-1.50
+engineering	engineering @@	0042
+engineering	engineering @@@@	0042.10
+engineering	engineering @@@@	1234
+engineering	engineering @@@@@	12345
+engineering	engineering @@@@@@@@@@	1234567.891
+engineering	engineering @@@@@@@@	-1234.5000
+engineering	engineering @@@	0.00120
+engineering	engineering @@	1500
+engineering	engineering @@@@@@	999.995
+engineering	engineering @	1e-7
+engineering	engineering @@	1.5e3
+engineering	engineering @@@@@@@@@@@@@@@@@@@@@@@@@	123456789012345678901234.5
+compact short	compact-short	0
+compact short	compact-short	-0
+compact short	compact-short sign-always	+0
+compact short	compact-short	5
+compact short	compact-short sign-always	+5
+compact short	compact-short	-5
+compact short	compact-short	1
+compact short	compact-short	0.5
+compact short	compact-short	1.50
+compact short	compact-short	-1.50
+compact short	compact-short	0042
+compact short	compact-short	0042.10
+compact short	compact-short	1234
+compact short	compact-short	12345
+compact short	compact-short	1234567.891
+compact short	compact-short	-1234.5000
+compact short	compact-short	0.00120
+compact short	compact-short	1500
+compact short	compact-short	999.995
+compact short	compact-short	1e-7
+compact short	compact-short	1.5e3
+compact short	compact-short	123456789012345678901234.5
+compact long	compact-long	0
+compact long	compact-long	-0
+compact long	compact-long sign-always	+0
+compact long	compact-long	5
+compact long	compact-long sign-always	+5
+compact long	compact-long	-5
+compact long	compact-long	1
+compact long	compact-long	0.5
+compact long	compact-long	1.50
+compact long	compact-long	-1.50
+compact long	compact-long	0042
+compact long	compact-long	0042.10
+compact long	compact-long	1234
+compact long	compact-long	12345
+compact long	compact-long	1234567.891
+compact long	compact-long	-1234.5000
+compact long	compact-long	0.00120
+compact long	compact-long	1500
+compact long	compact-long	999.995
+compact long	compact-long	1e-7
+compact long	compact-long	1.5e3
+compact long	compact-long	123456789012345678901234.5
+currency EUR short	currency/EUR precision-integer	0
+currency EUR short	currency/EUR precision-integer	-0
+currency EUR short	currency/EUR precision-integer sign-always	+0
+currency EUR short	currency/EUR precision-integer	5
+currency EUR short	currency/EUR precision-integer sign-always	+5
+currency EUR short	currency/EUR precision-integer	-5
+currency EUR short	currency/EUR precision-integer	1
+currency EUR short	currency/EUR .0	0.5
+currency EUR short	currency/EUR .00	1.50
+currency EUR short	currency/EUR .00	-1.50
+currency EUR short	currency/EUR precision-integer integer-width/*0000	0042
+currency EUR short	currency/EUR .00 integer-width/*0000	0042.10
+currency EUR short	currency/EUR precision-integer integer-width/*0000	1234
+currency EUR short	currency/EUR precision-integer integer-width/*00000	12345
+currency EUR short	currency/EUR .000 integer-width/*0000000	1234567.891
+currency EUR short	currency/EUR .0000 integer-width/*0000	-1234.5000
+currency EUR short	currency/EUR .00000	0.00120
+currency EUR short	currency/EUR precision-integer integer-width/*0000	1500
+currency EUR short	currency/EUR .000 integer-width/*000	999.995
+currency EUR short	currency/EUR .0000000	1e-7
+currency EUR short	currency/EUR precision-integer integer-width/*0000	1.5e3
+currency EUR short	currency/EUR .0 integer-width/*000000000000000000000000	123456789012345678901234.5
+currency EUR narrow	currency/EUR unit-width-narrow precision-integer	0
+currency EUR narrow	currency/EUR unit-width-narrow precision-integer	-0
+currency EUR narrow	currency/EUR unit-width-narrow precision-integer sign-always	+0
+currency EUR narrow	currency/EUR unit-width-narrow precision-integer	5
+currency EUR narrow	currency/EUR unit-width-narrow precision-integer sign-always	+5
+currency EUR narrow	currency/EUR unit-width-narrow precision-integer	-5
+currency EUR narrow	currency/EUR unit-width-narrow precision-integer	1
+currency EUR narrow	currency/EUR unit-width-narrow .0	0.5
+currency EUR narrow	currency/EUR unit-width-narrow .00	1.50
+currency EUR narrow	currency/EUR unit-width-narrow .00	-1.50
+currency EUR narrow	currency/EUR unit-width-narrow precision-integer integer-width/*0000	0042
+currency EUR narrow	currency/EUR unit-width-narrow .00 integer-width/*0000	0042.10
+currency EUR narrow	currency/EUR unit-width-narrow precision-integer integer-width/*0000	1234
+currency EUR narrow	currency/EUR unit-width-narrow precision-integer integer-width/*00000	12345
+currency EUR narrow	currency/EUR unit-width-narrow .000 integer-width/*0000000	1234567.891
+currency EUR narrow	currency/EUR unit-width-narrow .0000 integer-width/*0000	-1234.5000
+currency EUR narrow	currency/EUR unit-width-narrow .00000	0.00120
+currency EUR narrow	currency/EUR unit-width-narrow precision-integer integer-width/*0000	1500
+currency EUR narrow	currency/EUR unit-width-narrow .000 integer-width/*000	999.995
+currency EUR narrow	currency/EUR unit-width-narrow .0000000	1e-7
+currency EUR narrow	currency/EUR unit-width-narrow precision-integer integer-width/*0000	1.5e3
+currency EUR narrow	currency/EUR unit-width-narrow .0 integer-width/*000000000000000000000000	123456789012345678901234.5
+currency EUR long	currency/EUR unit-width-full-name precision-integer	0
+currency EUR long	currency/EUR unit-width-full-name precision-integer	-0
+currency EUR long	currency/EUR unit-width-full-name precision-integer sign-always	+0
+currency EUR long	currency/EUR unit-width-full-name precision-integer	5
+currency EUR long	currency/EUR unit-width-full-name precision-integer sign-always	+5
+currency EUR long	currency/EUR unit-width-full-name precision-integer	-5
+currency EUR long	currency/EUR unit-width-full-name precision-integer	1
+currency EUR long	currency/EUR unit-width-full-name .0	0.5
+currency EUR long	currency/EUR unit-width-full-name .00	1.50
+currency EUR long	currency/EUR unit-width-full-name .00	-1.50
+currency EUR long	currency/EUR unit-width-full-name precision-integer integer-width/*0000	0042
+currency EUR long	currency/EUR unit-width-full-name .00 integer-width/*0000	0042.10
+currency EUR long	currency/EUR unit-width-full-name precision-integer integer-width/*0000	1234
+currency EUR long	currency/EUR unit-width-full-name precision-integer integer-width/*00000	12345
+currency EUR long	currency/EUR unit-width-full-name .000 integer-width/*0000000	1234567.891
+currency EUR long	currency/EUR unit-width-full-name .0000 integer-width/*0000	-1234.5000
+currency EUR long	currency/EUR unit-width-full-name .00000	0.00120
+currency EUR long	currency/EUR unit-width-full-name precision-integer integer-width/*0000	1500
+currency EUR long	currency/EUR unit-width-full-name .000 integer-width/*000	999.995
+currency EUR long	currency/EUR unit-width-full-name .0000000	1e-7
+currency EUR long	currency/EUR unit-width-full-name precision-integer integer-width/*0000	1.5e3
+currency EUR long	currency/EUR unit-width-full-name .0 integer-width/*000000000000000000000000	123456789012345678901234.5
+currency USD short	currency/USD precision-integer	0
+currency USD short	currency/USD precision-integer	-0
+currency USD short	currency/USD precision-integer sign-always	+0
+currency USD short	currency/USD precision-integer	5
+currency USD short	currency/USD precision-integer sign-always	+5
+currency USD short	currency/USD precision-integer	-5
+currency USD short	currency/USD precision-integer	1
+currency USD short	currency/USD .0	0.5
+currency USD short	currency/USD .00	1.50
+currency USD short	currency/USD .00	-1.50
+currency USD short	currency/USD precision-integer integer-width/*0000	0042
+currency USD short	currency/USD .00 integer-width/*0000	0042.10
+currency USD short	currency/USD precision-integer integer-width/*0000	1234
+currency USD short	currency/USD precision-integer integer-width/*00000	12345
+currency USD short	currency/USD .000 integer-width/*0000000	1234567.891
+currency USD short	currency/USD .0000 integer-width/*0000	-1234.5000
+currency USD short	currency/USD .00000	0.00120
+currency USD short	currency/USD precision-integer integer-width/*0000	1500
+currency USD short	currency/USD .000 integer-width/*000	999.995
+currency USD short	currency/USD .0000000	1e-7
+currency USD short	currency/USD precision-integer integer-width/*0000	1.5e3
+currency USD short	currency/USD .0 integer-width/*000000000000000000000000	123456789012345678901234.5
+currency USD narrow	currency/USD unit-width-narrow precision-integer	0
+currency USD narrow	currency/USD unit-width-narrow precision-integer	-0
+currency USD narrow	currency/USD unit-width-narrow precision-integer sign-always	+0
+currency USD narrow	currency/USD unit-width-narrow precision-integer	5
+currency USD narrow	currency/USD unit-width-narrow precision-integer sign-always	+5
+currency USD narrow	currency/USD unit-width-narrow precision-integer	-5
+currency USD narrow	currency/USD unit-width-narrow precision-integer	1
+currency USD narrow	currency/USD unit-width-narrow .0	0.5
+currency USD narrow	currency/USD unit-width-narrow .00	1.50
+currency USD narrow	currency/USD unit-width-narrow .00	-1.50
+currency USD narrow	currency/USD unit-width-narrow precision-integer integer-width/*0000	0042
+currency USD narrow	currency/USD unit-width-narrow .00 integer-width/*0000	0042.10
+currency USD narrow	currency/USD unit-width-narrow precision-integer integer-width/*0000	1234
+currency USD narrow	currency/USD unit-width-narrow precision-integer integer-width/*00000	12345
+currency USD narrow	currency/USD unit-width-narrow .000 integer-width/*0000000	1234567.891
+currency USD narrow	currency/USD unit-width-narrow .0000 integer-width/*0000	-1234.5000
+currency USD narrow	currency/USD unit-width-narrow .00000	0.00120
+currency USD narrow	currency/USD unit-width-narrow precision-integer integer-width/*0000	1500
+currency USD narrow	currency/USD unit-width-narrow .000 integer-width/*000	999.995
+currency USD narrow	currency/USD unit-width-narrow .0000000	1e-7
+currency USD narrow	currency/USD unit-width-narrow precision-integer integer-width/*0000	1.5e3
+currency USD narrow	currency/USD unit-width-narrow .0 integer-width/*000000000000000000000000	123456789012345678901234.5
+currency USD long	currency/USD unit-width-full-name precision-integer	0
+currency USD long	currency/USD unit-width-full-name precision-integer	-0
+currency USD long	currency/USD unit-width-full-name precision-integer sign-always	+0
+currency USD long	currency/USD unit-width-full-name precision-integer	5
+currency USD long	currency/USD unit-width-full-name precision-integer sign-always	+5
+currency USD long	currency/USD unit-width-full-name precision-integer	-5
+currency USD long	currency/USD unit-width-full-name precision-integer	1
+currency USD long	currency/USD unit-width-full-name .0	0.5
+currency USD long	currency/USD unit-width-full-name .00	1.50
+currency USD long	currency/USD unit-width-full-name .00	-1.50
+currency USD long	currency/USD unit-width-full-name precision-integer integer-width/*0000	0042
+currency USD long	currency/USD unit-width-full-name .00 integer-width/*0000	0042.10
+currency USD long	currency/USD unit-width-full-name precision-integer integer-width/*0000	1234
+currency USD long	currency/USD unit-width-full-name precision-integer integer-width/*00000	12345
+currency USD long	currency/USD unit-width-full-name .000 integer-width/*0000000	1234567.891
+currency USD long	currency/USD unit-width-full-name .0000 integer-width/*0000	-1234.5000
+currency USD long	currency/USD unit-width-full-name .00000	0.00120
+currency USD long	currency/USD unit-width-full-name precision-integer integer-width/*0000	1500
+currency USD long	currency/USD unit-width-full-name .000 integer-width/*000	999.995
+currency USD long	currency/USD unit-width-full-name .0000000	1e-7
+currency USD long	currency/USD unit-width-full-name precision-integer integer-width/*0000	1.5e3
+currency USD long	currency/USD unit-width-full-name .0 integer-width/*000000000000000000000000	123456789012345678901234.5
+currency JPY short	currency/JPY precision-integer	0
+currency JPY short	currency/JPY precision-integer	-0
+currency JPY short	currency/JPY precision-integer sign-always	+0
+currency JPY short	currency/JPY precision-integer	5
+currency JPY short	currency/JPY precision-integer sign-always	+5
+currency JPY short	currency/JPY precision-integer	-5
+currency JPY short	currency/JPY precision-integer	1
+currency JPY short	currency/JPY .0	0.5
+currency JPY short	currency/JPY .00	1.50
+currency JPY short	currency/JPY .00	-1.50
+currency JPY short	currency/JPY precision-integer integer-width/*0000	0042
+currency JPY short	currency/JPY .00 integer-width/*0000	0042.10
+currency JPY short	currency/JPY precision-integer integer-width/*0000	1234
+currency JPY short	currency/JPY precision-integer integer-width/*00000	12345
+currency JPY short	currency/JPY .000 integer-width/*0000000	1234567.891
+currency JPY short	currency/JPY .0000 integer-width/*0000	-1234.5000
+currency JPY short	currency/JPY .00000	0.00120
+currency JPY short	currency/JPY precision-integer integer-width/*0000	1500
+currency JPY short	currency/JPY .000 integer-width/*000	999.995
+currency JPY short	currency/JPY .0000000	1e-7
+currency JPY short	currency/JPY precision-integer integer-width/*0000	1.5e3
+currency JPY short	currency/JPY .0 integer-width/*000000000000000000000000	123456789012345678901234.5
+currency JPY narrow	currency/JPY unit-width-narrow precision-integer	0
+currency JPY narrow	currency/JPY unit-width-narrow precision-integer	-0
+currency JPY narrow	currency/JPY unit-width-narrow precision-integer sign-always	+0
+currency JPY narrow	currency/JPY unit-width-narrow precision-integer	5
+currency JPY narrow	currency/JPY unit-width-narrow precision-integer sign-always	+5
+currency JPY narrow	currency/JPY unit-width-narrow precision-integer	-5
+currency JPY narrow	currency/JPY unit-width-narrow precision-integer	1
+currency JPY narrow	currency/JPY unit-width-narrow .0	0.5
+currency JPY narrow	currency/JPY unit-width-narrow .00	1.50
+currency JPY narrow	currency/JPY unit-width-narrow .00	-1.50
+currency JPY narrow	currency/JPY unit-width-narrow precision-integer integer-width/*0000	0042
+currency JPY narrow	currency/JPY unit-width-narrow .00 integer-width/*0000	0042.10
+currency JPY narrow	currency/JPY unit-width-narrow precision-integer integer-width/*0000	1234
+currency JPY narrow	currency/JPY unit-width-narrow precision-integer integer-width/*00000	12345
+currency JPY narrow	currency/JPY unit-width-narrow .000 integer-width/*0000000	1234567.891
+currency JPY narrow	currency/JPY unit-width-narrow .0000 integer-width/*0000	-1234.5000
+currency JPY narrow	currency/JPY unit-width-narrow .00000	0.00120
+currency JPY narrow	currency/JPY unit-width-narrow precision-integer integer-width/*0000	1500
+currency JPY narrow	currency/JPY unit-width-narrow .000 integer-width/*000	999.995
+currency JPY narrow	currency/JPY unit-width-narrow .0000000	1e-7
+currency JPY narrow	currency/JPY unit-width-narrow precision-integer integer-width/*0000	1.5e3
+currency JPY narrow	currency/JPY unit-width-narrow .0 integer-width/*000000000000000000000000	123456789012345678901234.5
+currency JPY long	currency/JPY unit-width-full-name precision-integer	0
+currency JPY long	currency/JPY unit-width-full-name precision-integer	-0
+currency JPY long	currency/JPY unit-width-full-name precision-integer sign-always	+0
+currency JPY long	currency/JPY unit-width-full-name precision-integer	5
+currency JPY long	currency/JPY unit-width-full-name precision-integer sign-always	+5
+currency JPY long	currency/JPY unit-width-full-name precision-integer	-5
+currency JPY long	currency/JPY unit-width-full-name precision-integer	1
+currency JPY long	currency/JPY unit-width-full-name .0	0.5
+currency JPY long	currency/JPY unit-width-full-name .00	1.50
+currency JPY long	currency/JPY unit-width-full-name .00	-1.50
+currency JPY long	currency/JPY unit-width-full-name precision-integer integer-width/*0000	0042
+currency JPY long	currency/JPY unit-width-full-name .00 integer-width/*0000	0042.10
+currency JPY long	currency/JPY unit-width-full-name precision-integer integer-width/*0000	1234
+currency JPY long	currency/JPY unit-width-full-name precision-integer integer-width/*00000	12345
+currency JPY long	currency/JPY unit-width-full-name .000 integer-width/*0000000	1234567.891
+currency JPY long	currency/JPY unit-width-full-name .0000 integer-width/*0000	-1234.5000
+currency JPY long	currency/JPY unit-width-full-name .00000	0.00120
+currency JPY long	currency/JPY unit-width-full-name precision-integer integer-width/*0000	1500
+currency JPY long	currency/JPY unit-width-full-name .000 integer-width/*000	999.995
+currency JPY long	currency/JPY unit-width-full-name .0000000	1e-7
+currency JPY long	currency/JPY unit-width-full-name precision-integer integer-width/*0000	1.5e3
+currency JPY long	currency/JPY unit-width-full-name .0 integer-width/*000000000000000000000000	123456789012345678901234.5
+currency CHF short	currency/CHF precision-integer	0
+currency CHF short	currency/CHF precision-integer	-0
+currency CHF short	currency/CHF precision-integer sign-always	+0
+currency CHF short	currency/CHF precision-integer	5
+currency CHF short	currency/CHF precision-integer sign-always	+5
+currency CHF short	currency/CHF precision-integer	-5
+currency CHF short	currency/CHF precision-integer	1
+currency CHF short	currency/CHF .0	0.5
+currency CHF short	currency/CHF .00	1.50
+currency CHF short	currency/CHF .00	-1.50
+currency CHF short	currency/CHF precision-integer integer-width/*0000	0042
+currency CHF short	currency/CHF .00 integer-width/*0000	0042.10
+currency CHF short	currency/CHF precision-integer integer-width/*0000	1234
+currency CHF short	currency/CHF precision-integer integer-width/*00000	12345
+currency CHF short	currency/CHF .000 integer-width/*0000000	1234567.891
+currency CHF short	currency/CHF .0000 integer-width/*0000	-1234.5000
+currency CHF short	currency/CHF .00000	0.00120
+currency CHF short	currency/CHF precision-integer integer-width/*0000	1500
+currency CHF short	currency/CHF .000 integer-width/*000	999.995
+currency CHF short	currency/CHF .0000000	1e-7
+currency CHF short	currency/CHF precision-integer integer-width/*0000	1.5e3
+currency CHF short	currency/CHF .0 integer-width/*000000000000000000000000	123456789012345678901234.5
+currency CHF narrow	currency/CHF unit-width-narrow precision-integer	0
+currency CHF narrow	currency/CHF unit-width-narrow precision-integer	-0
+currency CHF narrow	currency/CHF unit-width-narrow precision-integer sign-always	+0
+currency CHF narrow	currency/CHF unit-width-narrow precision-integer	5
+currency CHF narrow	currency/CHF unit-width-narrow precision-integer sign-always	+5
+currency CHF narrow	currency/CHF unit-width-narrow precision-integer	-5
+currency CHF narrow	currency/CHF unit-width-narrow precision-integer	1
+currency CHF narrow	currency/CHF unit-width-narrow .0	0.5
+currency CHF narrow	currency/CHF unit-width-narrow .00	1.50
+currency CHF narrow	currency/CHF unit-width-narrow .00	-1.50
+currency CHF narrow	currency/CHF unit-width-narrow precision-integer integer-width/*0000	0042
+currency CHF narrow	currency/CHF unit-width-narrow .00 integer-width/*0000	0042.10
+currency CHF narrow	currency/CHF unit-width-narrow precision-integer integer-width/*0000	1234
+currency CHF narrow	currency/CHF unit-width-narrow precision-integer integer-width/*00000	12345
+currency CHF narrow	currency/CHF unit-width-narrow .000 integer-width/*0000000	1234567.891
+currency CHF narrow	currency/CHF unit-width-narrow .0000 integer-width/*0000	-1234.5000
+currency CHF narrow	currency/CHF unit-width-narrow .00000	0.00120
+currency CHF narrow	currency/CHF unit-width-narrow precision-integer integer-width/*0000	1500
+currency CHF narrow	currency/CHF unit-width-narrow .000 integer-width/*000	999.995
+currency CHF narrow	currency/CHF unit-width-narrow .0000000	1e-7
+currency CHF narrow	currency/CHF unit-width-narrow precision-integer integer-width/*0000	1.5e3
+currency CHF narrow	currency/CHF unit-width-narrow .0 integer-width/*000000000000000000000000	123456789012345678901234.5
+currency CHF long	currency/CHF unit-width-full-name precision-integer	0
+currency CHF long	currency/CHF unit-width-full-name precision-integer	-0
+currency CHF long	currency/CHF unit-width-full-name precision-integer sign-always	+0
+currency CHF long	currency/CHF unit-width-full-name precision-integer	5
+currency CHF long	currency/CHF unit-width-full-name precision-integer sign-always	+5
+currency CHF long	currency/CHF unit-width-full-name precision-integer	-5
+currency CHF long	currency/CHF unit-width-full-name precision-integer	1
+currency CHF long	currency/CHF unit-width-full-name .0	0.5
+currency CHF long	currency/CHF unit-width-full-name .00	1.50
+currency CHF long	currency/CHF unit-width-full-name .00	-1.50
+currency CHF long	currency/CHF unit-width-full-name precision-integer integer-width/*0000	0042
+currency CHF long	currency/CHF unit-width-full-name .00 integer-width/*0000	0042.10
+currency CHF long	currency/CHF unit-width-full-name precision-integer integer-width/*0000	1234
+currency CHF long	currency/CHF unit-width-full-name precision-integer integer-width/*00000	12345
+currency CHF long	currency/CHF unit-width-full-name .000 integer-width/*0000000	1234567.891
+currency CHF long	currency/CHF unit-width-full-name .0000 integer-width/*0000	-1234.5000
+currency CHF long	currency/CHF unit-width-full-name .00000	0.00120
+currency CHF long	currency/CHF unit-width-full-name precision-integer integer-width/*0000	1500
+currency CHF long	currency/CHF unit-width-full-name .000 integer-width/*000	999.995
+currency CHF long	currency/CHF unit-width-full-name .0000000	1e-7
+currency CHF long	currency/CHF unit-width-full-name precision-integer integer-width/*0000	1.5e3
+currency CHF long	currency/CHF unit-width-full-name .0 integer-width/*000000000000000000000000	123456789012345678901234.5
+units meter short	measure-unit/length-meter precision-integer	0
+units meter short	measure-unit/length-meter precision-integer	-0
+units meter short	measure-unit/length-meter precision-integer sign-always	+0
+units meter short	measure-unit/length-meter precision-integer	5
+units meter short	measure-unit/length-meter precision-integer sign-always	+5
+units meter short	measure-unit/length-meter precision-integer	-5
+units meter short	measure-unit/length-meter precision-integer	1
+units meter short	measure-unit/length-meter .0	0.5
+units meter short	measure-unit/length-meter .00	1.50
+units meter short	measure-unit/length-meter .00	-1.50
+units meter short	measure-unit/length-meter precision-integer integer-width/*0000	0042
+units meter short	measure-unit/length-meter .00 integer-width/*0000	0042.10
+units meter short	measure-unit/length-meter precision-integer integer-width/*0000	1234
+units meter short	measure-unit/length-meter precision-integer integer-width/*00000	12345
+units meter short	measure-unit/length-meter .000 integer-width/*0000000	1234567.891
+units meter short	measure-unit/length-meter .0000 integer-width/*0000	-1234.5000
+units meter short	measure-unit/length-meter .00000	0.00120
+units meter short	measure-unit/length-meter precision-integer integer-width/*0000	1500
+units meter short	measure-unit/length-meter .000 integer-width/*000	999.995
+units meter short	measure-unit/length-meter .0000000	1e-7
+units meter short	measure-unit/length-meter precision-integer integer-width/*0000	1.5e3
+units meter short	measure-unit/length-meter .0 integer-width/*000000000000000000000000	123456789012345678901234.5
+units meter narrow	measure-unit/length-meter unit-width-narrow precision-integer	0
+units meter narrow	measure-unit/length-meter unit-width-narrow precision-integer	-0
+units meter narrow	measure-unit/length-meter unit-width-narrow precision-integer sign-always	+0
+units meter narrow	measure-unit/length-meter unit-width-narrow precision-integer	5
+units meter narrow	measure-unit/length-meter unit-width-narrow precision-integer sign-always	+5
+units meter narrow	measure-unit/length-meter unit-width-narrow precision-integer	-5
+units meter narrow	measure-unit/length-meter unit-width-narrow precision-integer	1
+units meter narrow	measure-unit/length-meter unit-width-narrow .0	0.5
+units meter narrow	measure-unit/length-meter unit-width-narrow .00	1.50
+units meter narrow	measure-unit/length-meter unit-width-narrow .00	-1.50
+units meter narrow	measure-unit/length-meter unit-width-narrow precision-integer integer-width/*0000	0042
+units meter narrow	measure-unit/length-meter unit-width-narrow .00 integer-width/*0000	0042.10
+units meter narrow	measure-unit/length-meter unit-width-narrow precision-integer integer-width/*0000	1234
+units meter narrow	measure-unit/length-meter unit-width-narrow precision-integer integer-width/*00000	12345
+units meter narrow	measure-unit/length-meter unit-width-narrow .000 integer-width/*0000000	1234567.891
+units meter narrow	measure-unit/length-meter unit-width-narrow .0000 integer-width/*0000	-1234.5000
+units meter narrow	measure-unit/length-meter unit-width-narrow .00000	0.00120
+units meter narrow	measure-unit/length-meter unit-width-narrow precision-integer integer-width/*0000	1500
+units meter narrow	measure-unit/length-meter unit-width-narrow .000 integer-width/*000	999.995
+units meter narrow	measure-unit/length-meter unit-width-narrow .0000000	1e-7
+units meter narrow	measure-unit/length-meter unit-width-narrow precision-integer integer-width/*0000	1.5e3
+units meter narrow	measure-unit/length-meter unit-width-narrow .0 integer-width/*000000000000000000000000	123456789012345678901234.5
+units meter long	measure-unit/length-meter unit-width-full-name precision-integer	0
+units meter long	measure-unit/length-meter unit-width-full-name precision-integer	-0
+units meter long	measure-unit/length-meter unit-width-full-name precision-integer sign-always	+0
+units meter long	measure-unit/length-meter unit-width-full-name precision-integer	5
+units meter long	measure-unit/length-meter unit-width-full-name precision-integer sign-always	+5
+units meter long	measure-unit/length-meter unit-width-full-name precision-integer	-5
+units meter long	measure-unit/length-meter unit-width-full-name precision-integer	1
+units meter long	measure-unit/length-meter unit-width-full-name .0	0.5
+units meter long	measure-unit/length-meter unit-width-full-name .00	1.50
+units meter long	measure-unit/length-meter unit-width-full-name .00	-1.50
+units meter long	measure-unit/length-meter unit-width-full-name precision-integer integer-width/*0000	0042
+units meter long	measure-unit/length-meter unit-width-full-name .00 integer-width/*0000	0042.10
+units meter long	measure-unit/length-meter unit-width-full-name precision-integer integer-width/*0000	1234
+units meter long	measure-unit/length-meter unit-width-full-name precision-integer integer-width/*00000	12345
+units meter long	measure-unit/length-meter unit-width-full-name .000 integer-width/*0000000	1234567.891
+units meter long	measure-unit/length-meter unit-width-full-name .0000 integer-width/*0000	-1234.5000
+units meter long	measure-unit/length-meter unit-width-full-name .00000	0.00120
+units meter long	measure-unit/length-meter unit-width-full-name precision-integer integer-width/*0000	1500
+units meter long	measure-unit/length-meter unit-width-full-name .000 integer-width/*000	999.995
+units meter long	measure-unit/length-meter unit-width-full-name .0000000	1e-7
+units meter long	measure-unit/length-meter unit-width-full-name precision-integer integer-width/*0000	1.5e3
+units meter long	measure-unit/length-meter unit-width-full-name .0 integer-width/*000000000000000000000000	123456789012345678901234.5
+units kilogram short	measure-unit/mass-kilogram precision-integer	0
+units kilogram short	measure-unit/mass-kilogram precision-integer	-0
+units kilogram short	measure-unit/mass-kilogram precision-integer sign-always	+0
+units kilogram short	measure-unit/mass-kilogram precision-integer	5
+units kilogram short	measure-unit/mass-kilogram precision-integer sign-always	+5
+units kilogram short	measure-unit/mass-kilogram precision-integer	-5
+units kilogram short	measure-unit/mass-kilogram precision-integer	1
+units kilogram short	measure-unit/mass-kilogram .0	0.5
+units kilogram short	measure-unit/mass-kilogram .00	1.50
+units kilogram short	measure-unit/mass-kilogram .00	-1.50
+units kilogram short	measure-unit/mass-kilogram precision-integer integer-width/*0000	0042
+units kilogram short	measure-unit/mass-kilogram .00 integer-width/*0000	0042.10
+units kilogram short	measure-unit/mass-kilogram precision-integer integer-width/*0000	1234
+units kilogram short	measure-unit/mass-kilogram precision-integer integer-width/*00000	12345
+units kilogram short	measure-unit/mass-kilogram .000 integer-width/*0000000	1234567.891
+units kilogram short	measure-unit/mass-kilogram .0000 integer-width/*0000	-1234.5000
+units kilogram short	measure-unit/mass-kilogram .00000	0.00120
+units kilogram short	measure-unit/mass-kilogram precision-integer integer-width/*0000	1500
+units kilogram short	measure-unit/mass-kilogram .000 integer-width/*000	999.995
+units kilogram short	measure-unit/mass-kilogram .0000000	1e-7
+units kilogram short	measure-unit/mass-kilogram precision-integer integer-width/*0000	1.5e3
+units kilogram short	measure-unit/mass-kilogram .0 integer-width/*000000000000000000000000	123456789012345678901234.5
+units kilogram narrow	measure-unit/mass-kilogram unit-width-narrow precision-integer	0
+units kilogram narrow	measure-unit/mass-kilogram unit-width-narrow precision-integer	-0
+units kilogram narrow	measure-unit/mass-kilogram unit-width-narrow precision-integer sign-always	+0
+units kilogram narrow	measure-unit/mass-kilogram unit-width-narrow precision-integer	5
+units kilogram narrow	measure-unit/mass-kilogram unit-width-narrow precision-integer sign-always	+5
+units kilogram narrow	measure-unit/mass-kilogram unit-width-narrow precision-integer	-5
+units kilogram narrow	measure-unit/mass-kilogram unit-width-narrow precision-integer	1
+units kilogram narrow	measure-unit/mass-kilogram unit-width-narrow .0	0.5
+units kilogram narrow	measure-unit/mass-kilogram unit-width-narrow .00	1.50
+units kilogram narrow	measure-unit/mass-kilogram unit-width-narrow .00	-1.50
+units kilogram narrow	measure-unit/mass-kilogram unit-width-narrow precision-integer integer-width/*0000	0042
+units kilogram narrow	measure-unit/mass-kilogram unit-width-narrow .00 integer-width/*0000	0042.10
+units kilogram narrow	measure-unit/mass-kilogram unit-width-narrow precision-integer integer-width/*0000	1234
+units kilogram narrow	measure-unit/mass-kilogram unit-width-narrow precision-integer integer-width/*00000	12345
+units kilogram narrow	measure-unit/mass-kilogram unit-width-narrow .000 integer-width/*0000000	1234567.891
+units kilogram narrow	measure-unit/mass-kilogram unit-width-narrow .0000 integer-width/*0000	-1234.5000
+units kilogram narrow	measure-unit/mass-kilogram unit-width-narrow .00000	0.00120
+units kilogram narrow	measure-unit/mass-kilogram unit-width-narrow precision-integer integer-width/*0000	1500
+units kilogram narrow	measure-unit/mass-kilogram unit-width-narrow .000 integer-width/*000	999.995
+units kilogram narrow	measure-unit/mass-kilogram unit-width-narrow .0000000	1e-7
+units kilogram narrow	measure-unit/mass-kilogram unit-width-narrow precision-integer integer-width/*0000	1.5e3
+units kilogram narrow	measure-unit/mass-kilogram unit-width-narrow .0 integer-width/*000000000000000000000000	123456789012345678901234.5
+units kilogram long	measure-unit/mass-kilogram unit-width-full-name precision-integer	0
+units kilogram long	measure-unit/mass-kilogram unit-width-full-name precision-integer	-0
+units kilogram long	measure-unit/mass-kilogram unit-width-full-name precision-integer sign-always	+0
+units kilogram long	measure-unit/mass-kilogram unit-width-full-name precision-integer	5
+units kilogram long	measure-unit/mass-kilogram unit-width-full-name precision-integer sign-always	+5
+units kilogram long	measure-unit/mass-kilogram unit-width-full-name precision-integer	-5
+units kilogram long	measure-unit/mass-kilogram unit-width-full-name precision-integer	1
+units kilogram long	measure-unit/mass-kilogram unit-width-full-name .0	0.5
+units kilogram long	measure-unit/mass-kilogram unit-width-full-name .00	1.50
+units kilogram long	measure-unit/mass-kilogram unit-width-full-name .00	-1.50
+units kilogram long	measure-unit/mass-kilogram unit-width-full-name precision-integer integer-width/*0000	0042
+units kilogram long	measure-unit/mass-kilogram unit-width-full-name .00 integer-width/*0000	0042.10
+units kilogram long	measure-unit/mass-kilogram unit-width-full-name precision-integer integer-width/*0000	1234
+units kilogram long	measure-unit/mass-kilogram unit-width-full-name precision-integer integer-width/*00000	12345
+units kilogram long	measure-unit/mass-kilogram unit-width-full-name .000 integer-width/*0000000	1234567.891
+units kilogram long	measure-unit/mass-kilogram unit-width-full-name .0000 integer-width/*0000	-1234.5000
+units kilogram long	measure-unit/mass-kilogram unit-width-full-name .00000	0.00120
+units kilogram long	measure-unit/mass-kilogram unit-width-full-name precision-integer integer-width/*0000	1500
+units kilogram long	measure-unit/mass-kilogram unit-width-full-name .000 integer-width/*000	999.995
+units kilogram long	measure-unit/mass-kilogram unit-width-full-name .0000000	1e-7
+units kilogram long	measure-unit/mass-kilogram unit-width-full-name precision-integer integer-width/*0000	1.5e3
+units kilogram long	measure-unit/mass-kilogram unit-width-full-name .0 integer-width/*000000000000000000000000	123456789012345678901234.5
+units hour short	measure-unit/duration-hour precision-integer	0
+units hour short	measure-unit/duration-hour precision-integer	-0
+units hour short	measure-unit/duration-hour precision-integer sign-always	+0
+units hour short	measure-unit/duration-hour precision-integer	5
+units hour short	measure-unit/duration-hour precision-integer sign-always	+5
+units hour short	measure-unit/duration-hour precision-integer	-5
+units hour short	measure-unit/duration-hour precision-integer	1
+units hour short	measure-unit/duration-hour .0	0.5
+units hour short	measure-unit/duration-hour .00	1.50
+units hour short	measure-unit/duration-hour .00	-1.50
+units hour short	measure-unit/duration-hour precision-integer integer-width/*0000	0042
+units hour short	measure-unit/duration-hour .00 integer-width/*0000	0042.10
+units hour short	measure-unit/duration-hour precision-integer integer-width/*0000	1234
+units hour short	measure-unit/duration-hour precision-integer integer-width/*00000	12345
+units hour short	measure-unit/duration-hour .000 integer-width/*0000000	1234567.891
+units hour short	measure-unit/duration-hour .0000 integer-width/*0000	-1234.5000
+units hour short	measure-unit/duration-hour .00000	0.00120
+units hour short	measure-unit/duration-hour precision-integer integer-width/*0000	1500
+units hour short	measure-unit/duration-hour .000 integer-width/*000	999.995
+units hour short	measure-unit/duration-hour .0000000	1e-7
+units hour short	measure-unit/duration-hour precision-integer integer-width/*0000	1.5e3
+units hour short	measure-unit/duration-hour .0 integer-width/*000000000000000000000000	123456789012345678901234.5
+units hour narrow	measure-unit/duration-hour unit-width-narrow precision-integer	0
+units hour narrow	measure-unit/duration-hour unit-width-narrow precision-integer	-0
+units hour narrow	measure-unit/duration-hour unit-width-narrow precision-integer sign-always	+0
+units hour narrow	measure-unit/duration-hour unit-width-narrow precision-integer	5
+units hour narrow	measure-unit/duration-hour unit-width-narrow precision-integer sign-always	+5
+units hour narrow	measure-unit/duration-hour unit-width-narrow precision-integer	-5
+units hour narrow	measure-unit/duration-hour unit-width-narrow precision-integer	1
+units hour narrow	measure-unit/duration-hour unit-width-narrow .0	0.5
+units hour narrow	measure-unit/duration-hour unit-width-narrow .00	1.50
+units hour narrow	measure-unit/duration-hour unit-width-narrow .00	-1.50
+units hour narrow	measure-unit/duration-hour unit-width-narrow precision-integer integer-width/*0000	0042
+units hour narrow	measure-unit/duration-hour unit-width-narrow .00 integer-width/*0000	0042.10
+units hour narrow	measure-unit/duration-hour unit-width-narrow precision-integer integer-width/*0000	1234
+units hour narrow	measure-unit/duration-hour unit-width-narrow precision-integer integer-width/*00000	12345
+units hour narrow	measure-unit/duration-hour unit-width-narrow .000 integer-width/*0000000	1234567.891
+units hour narrow	measure-unit/duration-hour unit-width-narrow .0000 integer-width/*0000	-1234.5000
+units hour narrow	measure-unit/duration-hour unit-width-narrow .00000	0.00120
+units hour narrow	measure-unit/duration-hour unit-width-narrow precision-integer integer-width/*0000	1500
+units hour narrow	measure-unit/duration-hour unit-width-narrow .000 integer-width/*000	999.995
+units hour narrow	measure-unit/duration-hour unit-width-narrow .0000000	1e-7
+units hour narrow	measure-unit/duration-hour unit-width-narrow precision-integer integer-width/*0000	1.5e3
+units hour narrow	measure-unit/duration-hour unit-width-narrow .0 integer-width/*000000000000000000000000	123456789012345678901234.5
+units hour long	measure-unit/duration-hour unit-width-full-name precision-integer	0
+units hour long	measure-unit/duration-hour unit-width-full-name precision-integer	-0
+units hour long	measure-unit/duration-hour unit-width-full-name precision-integer sign-always	+0
+units hour long	measure-unit/duration-hour unit-width-full-name precision-integer	5
+units hour long	measure-unit/duration-hour unit-width-full-name precision-integer sign-always	+5
+units hour long	measure-unit/duration-hour unit-width-full-name precision-integer	-5
+units hour long	measure-unit/duration-hour unit-width-full-name precision-integer	1
+units hour long	measure-unit/duration-hour unit-width-full-name .0	0.5
+units hour long	measure-unit/duration-hour unit-width-full-name .00	1.50
+units hour long	measure-unit/duration-hour unit-width-full-name .00	-1.50
+units hour long	measure-unit/duration-hour unit-width-full-name precision-integer integer-width/*0000	0042
+units hour long	measure-unit/duration-hour unit-width-full-name .00 integer-width/*0000	0042.10
+units hour long	measure-unit/duration-hour unit-width-full-name precision-integer integer-width/*0000	1234
+units hour long	measure-unit/duration-hour unit-width-full-name precision-integer integer-width/*00000	12345
+units hour long	measure-unit/duration-hour unit-width-full-name .000 integer-width/*0000000	1234567.891
+units hour long	measure-unit/duration-hour unit-width-full-name .0000 integer-width/*0000	-1234.5000
+units hour long	measure-unit/duration-hour unit-width-full-name .00000	0.00120
+units hour long	measure-unit/duration-hour unit-width-full-name precision-integer integer-width/*0000	1500
+units hour long	measure-unit/duration-hour unit-width-full-name .000 integer-width/*000	999.995
+units hour long	measure-unit/duration-hour unit-width-full-name .0000000	1e-7
+units hour long	measure-unit/duration-hour unit-width-full-name precision-integer integer-width/*0000	1.5e3
+units hour long	measure-unit/duration-hour unit-width-full-name .0 integer-width/*000000000000000000000000	123456789012345678901234.5
+units kilometer-per-hour short	unit/kilometer-per-hour precision-integer	0
+units kilometer-per-hour short	unit/kilometer-per-hour precision-integer	-0
+units kilometer-per-hour short	unit/kilometer-per-hour precision-integer sign-always	+0
+units kilometer-per-hour short	unit/kilometer-per-hour precision-integer	5
+units kilometer-per-hour short	unit/kilometer-per-hour precision-integer sign-always	+5
+units kilometer-per-hour short	unit/kilometer-per-hour precision-integer	-5
+units kilometer-per-hour short	unit/kilometer-per-hour precision-integer	1
+units kilometer-per-hour short	unit/kilometer-per-hour .0	0.5
+units kilometer-per-hour short	unit/kilometer-per-hour .00	1.50
+units kilometer-per-hour short	unit/kilometer-per-hour .00	-1.50
+units kilometer-per-hour short	unit/kilometer-per-hour precision-integer integer-width/*0000	0042
+units kilometer-per-hour short	unit/kilometer-per-hour .00 integer-width/*0000	0042.10
+units kilometer-per-hour short	unit/kilometer-per-hour precision-integer integer-width/*0000	1234
+units kilometer-per-hour short	unit/kilometer-per-hour precision-integer integer-width/*00000	12345
+units kilometer-per-hour short	unit/kilometer-per-hour .000 integer-width/*0000000	1234567.891
+units kilometer-per-hour short	unit/kilometer-per-hour .0000 integer-width/*0000	-1234.5000
+units kilometer-per-hour short	unit/kilometer-per-hour .00000	0.00120
+units kilometer-per-hour short	unit/kilometer-per-hour precision-integer integer-width/*0000	1500
+units kilometer-per-hour short	unit/kilometer-per-hour .000 integer-width/*000	999.995
+units kilometer-per-hour short	unit/kilometer-per-hour .0000000	1e-7
+units kilometer-per-hour short	unit/kilometer-per-hour precision-integer integer-width/*0000	1.5e3
+units kilometer-per-hour short	unit/kilometer-per-hour .0 integer-width/*000000000000000000000000	123456789012345678901234.5
+units kilometer-per-hour narrow	unit/kilometer-per-hour unit-width-narrow precision-integer	0
+units kilometer-per-hour narrow	unit/kilometer-per-hour unit-width-narrow precision-integer	-0
+units kilometer-per-hour narrow	unit/kilometer-per-hour unit-width-narrow precision-integer sign-always	+0
+units kilometer-per-hour narrow	unit/kilometer-per-hour unit-width-narrow precision-integer	5
+units kilometer-per-hour narrow	unit/kilometer-per-hour unit-width-narrow precision-integer sign-always	+5
+units kilometer-per-hour narrow	unit/kilometer-per-hour unit-width-narrow precision-integer	-5
+units kilometer-per-hour narrow	unit/kilometer-per-hour unit-width-narrow precision-integer	1
+units kilometer-per-hour narrow	unit/kilometer-per-hour unit-width-narrow .0	0.5
+units kilometer-per-hour narrow	unit/kilometer-per-hour unit-width-narrow .00	1.50
+units kilometer-per-hour narrow	unit/kilometer-per-hour unit-width-narrow .00	-1.50
+units kilometer-per-hour narrow	unit/kilometer-per-hour unit-width-narrow precision-integer integer-width/*0000	0042
+units kilometer-per-hour narrow	unit/kilometer-per-hour unit-width-narrow .00 integer-width/*0000	0042.10
+units kilometer-per-hour narrow	unit/kilometer-per-hour unit-width-narrow precision-integer integer-width/*0000	1234
+units kilometer-per-hour narrow	unit/kilometer-per-hour unit-width-narrow precision-integer integer-width/*00000	12345
+units kilometer-per-hour narrow	unit/kilometer-per-hour unit-width-narrow .000 integer-width/*0000000	1234567.891
+units kilometer-per-hour narrow	unit/kilometer-per-hour unit-width-narrow .0000 integer-width/*0000	-1234.5000
+units kilometer-per-hour narrow	unit/kilometer-per-hour unit-width-narrow .00000	0.00120
+units kilometer-per-hour narrow	unit/kilometer-per-hour unit-width-narrow precision-integer integer-width/*0000	1500
+units kilometer-per-hour narrow	unit/kilometer-per-hour unit-width-narrow .000 integer-width/*000	999.995
+units kilometer-per-hour narrow	unit/kilometer-per-hour unit-width-narrow .0000000	1e-7
+units kilometer-per-hour narrow	unit/kilometer-per-hour unit-width-narrow precision-integer integer-width/*0000	1.5e3
+units kilometer-per-hour narrow	unit/kilometer-per-hour unit-width-narrow .0 integer-width/*000000000000000000000000	123456789012345678901234.5
+units kilometer-per-hour long	unit/kilometer-per-hour unit-width-full-name precision-integer	0
+units kilometer-per-hour long	unit/kilometer-per-hour unit-width-full-name precision-integer	-0
+units kilometer-per-hour long	unit/kilometer-per-hour unit-width-full-name precision-integer sign-always	+0
+units kilometer-per-hour long	unit/kilometer-per-hour unit-width-full-name precision-integer	5
+units kilometer-per-hour long	unit/kilometer-per-hour unit-width-full-name precision-integer sign-always	+5
+units kilometer-per-hour long	unit/kilometer-per-hour unit-width-full-name precision-integer	-5
+units kilometer-per-hour long	unit/kilometer-per-hour unit-width-full-name precision-integer	1
+units kilometer-per-hour long	unit/kilometer-per-hour unit-width-full-name .0	0.5
+units kilometer-per-hour long	unit/kilometer-per-hour unit-width-full-name .00	1.50
+units kilometer-per-hour long	unit/kilometer-per-hour unit-width-full-name .00	-1.50
+units kilometer-per-hour long	unit/kilometer-per-hour unit-width-full-name precision-integer integer-width/*0000	0042
+units kilometer-per-hour long	unit/kilometer-per-hour unit-width-full-name .00 integer-width/*0000	0042.10
+units kilometer-per-hour long	unit/kilometer-per-hour unit-width-full-name precision-integer integer-width/*0000	1234
+units kilometer-per-hour long	unit/kilometer-per-hour unit-width-full-name precision-integer integer-width/*00000	12345
+units kilometer-per-hour long	unit/kilometer-per-hour unit-width-full-name .000 integer-width/*0000000	1234567.891
+units kilometer-per-hour long	unit/kilometer-per-hour unit-width-full-name .0000 integer-width/*0000	-1234.5000
+units kilometer-per-hour long	unit/kilometer-per-hour unit-width-full-name .00000	0.00120
+units kilometer-per-hour long	unit/kilometer-per-hour unit-width-full-name precision-integer integer-width/*0000	1500
+units kilometer-per-hour long	unit/kilometer-per-hour unit-width-full-name .000 integer-width/*000	999.995
+units kilometer-per-hour long	unit/kilometer-per-hour unit-width-full-name .0000000	1e-7
+units kilometer-per-hour long	unit/kilometer-per-hour unit-width-full-name precision-integer integer-width/*0000	1.5e3
+units kilometer-per-hour long	unit/kilometer-per-hour unit-width-full-name .0 integer-width/*000000000000000000000000	123456789012345678901234.5
+units percent short	measure-unit/concentr-percent precision-integer	0
+units percent short	measure-unit/concentr-percent precision-integer	-0
+units percent short	measure-unit/concentr-percent precision-integer sign-always	+0
+units percent short	measure-unit/concentr-percent precision-integer	5
+units percent short	measure-unit/concentr-percent precision-integer sign-always	+5
+units percent short	measure-unit/concentr-percent precision-integer	-5
+units percent short	measure-unit/concentr-percent precision-integer	1
+units percent short	measure-unit/concentr-percent .0	0.5
+units percent short	measure-unit/concentr-percent .00	1.50
+units percent short	measure-unit/concentr-percent .00	-1.50
+units percent short	measure-unit/concentr-percent precision-integer integer-width/*0000	0042
+units percent short	measure-unit/concentr-percent .00 integer-width/*0000	0042.10
+units percent short	measure-unit/concentr-percent precision-integer integer-width/*0000	1234
+units percent short	measure-unit/concentr-percent precision-integer integer-width/*00000	12345
+units percent short	measure-unit/concentr-percent .000 integer-width/*0000000	1234567.891
+units percent short	measure-unit/concentr-percent .0000 integer-width/*0000	-1234.5000
+units percent short	measure-unit/concentr-percent .00000	0.00120
+units percent short	measure-unit/concentr-percent precision-integer integer-width/*0000	1500
+units percent short	measure-unit/concentr-percent .000 integer-width/*000	999.995
+units percent short	measure-unit/concentr-percent .0000000	1e-7
+units percent short	measure-unit/concentr-percent precision-integer integer-width/*0000	1.5e3
+units percent short	measure-unit/concentr-percent .0 integer-width/*000000000000000000000000	123456789012345678901234.5
+units percent narrow	measure-unit/concentr-percent unit-width-narrow precision-integer	0
+units percent narrow	measure-unit/concentr-percent unit-width-narrow precision-integer	-0
+units percent narrow	measure-unit/concentr-percent unit-width-narrow precision-integer sign-always	+0
+units percent narrow	measure-unit/concentr-percent unit-width-narrow precision-integer	5
+units percent narrow	measure-unit/concentr-percent unit-width-narrow precision-integer sign-always	+5
+units percent narrow	measure-unit/concentr-percent unit-width-narrow precision-integer	-5
+units percent narrow	measure-unit/concentr-percent unit-width-narrow precision-integer	1
+units percent narrow	measure-unit/concentr-percent unit-width-narrow .0	0.5
+units percent narrow	measure-unit/concentr-percent unit-width-narrow .00	1.50
+units percent narrow	measure-unit/concentr-percent unit-width-narrow .00	-1.50
+units percent narrow	measure-unit/concentr-percent unit-width-narrow precision-integer integer-width/*0000	0042
+units percent narrow	measure-unit/concentr-percent unit-width-narrow .00 integer-width/*0000	0042.10
+units percent narrow	measure-unit/concentr-percent unit-width-narrow precision-integer integer-width/*0000	1234
+units percent narrow	measure-unit/concentr-percent unit-width-narrow precision-integer integer-width/*00000	12345
+units percent narrow	measure-unit/concentr-percent unit-width-narrow .000 integer-width/*0000000	1234567.891
+units percent narrow	measure-unit/concentr-percent unit-width-narrow .0000 integer-width/*0000	-1234.5000
+units percent narrow	measure-unit/concentr-percent unit-width-narrow .00000	0.00120
+units percent narrow	measure-unit/concentr-percent unit-width-narrow precision-integer integer-width/*0000	1500
+units percent narrow	measure-unit/concentr-percent unit-width-narrow .000 integer-width/*000	999.995
+units percent narrow	measure-unit/concentr-percent unit-width-narrow .0000000	1e-7
+units percent narrow	measure-unit/concentr-percent unit-width-narrow precision-integer integer-width/*0000	1.5e3
+units percent narrow	measure-unit/concentr-percent unit-width-narrow .0 integer-width/*000000000000000000000000	123456789012345678901234.5
+units percent long	measure-unit/concentr-percent unit-width-full-name precision-integer	0
+units percent long	measure-unit/concentr-percent unit-width-full-name precision-integer	-0
+units percent long	measure-unit/concentr-percent unit-width-full-name precision-integer sign-always	+0
+units percent long	measure-unit/concentr-percent unit-width-full-name precision-integer	5
+units percent long	measure-unit/concentr-percent unit-width-full-name precision-integer sign-always	+5
+units percent long	measure-unit/concentr-percent unit-width-full-name precision-integer	-5
+units percent long	measure-unit/concentr-percent unit-width-full-name precision-integer	1
+units percent long	measure-unit/concentr-percent unit-width-full-name .0	0.5
+units percent long	measure-unit/concentr-percent unit-width-full-name .00	1.50
+units percent long	measure-unit/concentr-percent unit-width-full-name .00	-1.50
+units percent long	measure-unit/concentr-percent unit-width-full-name precision-integer integer-width/*0000	0042
+units percent long	measure-unit/concentr-percent unit-width-full-name .00 integer-width/*0000	0042.10
+units percent long	measure-unit/concentr-percent unit-width-full-name precision-integer integer-width/*0000	1234
+units percent long	measure-unit/concentr-percent unit-width-full-name precision-integer integer-width/*00000	12345
+units percent long	measure-unit/concentr-percent unit-width-full-name .000 integer-width/*0000000	1234567.891
+units percent long	measure-unit/concentr-percent unit-width-full-name .0000 integer-width/*0000	-1234.5000
+units percent long	measure-unit/concentr-percent unit-width-full-name .00000	0.00120
+units percent long	measure-unit/concentr-percent unit-width-full-name precision-integer integer-width/*0000	1500
+units percent long	measure-unit/concentr-percent unit-width-full-name .000 integer-width/*000	999.995
+units percent long	measure-unit/concentr-percent unit-width-full-name .0000000	1e-7
+units percent long	measure-unit/concentr-percent unit-width-full-name precision-integer integer-width/*0000	1.5e3
+units percent long	measure-unit/concentr-percent unit-width-full-name .0 integer-width/*000000000000000000000000	123456789012345678901234.5

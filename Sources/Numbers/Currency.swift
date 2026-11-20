@@ -205,3 +205,48 @@ extension CompactCurrencyFormat {
                                   currencies: TableReader(table: self.currencies, locales: self.locales, kind: 9, name: "currencies"))
     }
 }
+
+/// Writes an amount of money: "€1,234.50", "1.234,50 €", or with the name "1,234.50 euros". The number is written as it
+/// is: the caller rounds it to the digits of the currency. ICU4X's CurrencyFormatter (short and narrow) and
+/// LongCurrencyFormatter (long), decision 109.
+public struct CurrencyFormatter: Sendable {
+    public enum Width: Sendable, Hashable {
+        /// The symbol of the locale: "$", "US$". The default.
+        case short
+        /// The shortest symbol: "$" for every dollar.
+        case narrow
+        /// The name, in the plural form of the number: "1.00 US dollars".
+        case long
+    }
+
+    let base: ICUNumberFormatter
+
+    public func format(_ number: DecimalNumber) -> String { base.format(number) }
+}
+
+extension CurrencyFormat {
+    /// A formatter of amounts in a currency that the code names (`.eur`).
+    public func currencyFormatter(currency: CurrencyIdentifier, width: CurrencyFormatter.Width = .short, in locale: ICULocale) -> CurrencyFormatter {
+        CurrencyFormatter(base: resolve(String(cString: currency.code), currencyOptions(width), String(cString: locale.identifier)))
+    }
+
+    public func currencyFormatter(currency: CurrencyIdentifier, width: CurrencyFormatter.Width = .short, inLocaleIdentifier identifier: String) -> CurrencyFormatter {
+        CurrencyFormatter(base: resolve(String(cString: currency.code), currencyOptions(width), identifier))
+    }
+
+    /// A formatter of amounts in a currency that is known only at run time ("EUR").
+    public func currencyFormatter(currencyCode: String, width: CurrencyFormatter.Width = .short, in locale: ICULocale) -> CurrencyFormatter {
+        CurrencyFormatter(base: resolve(currencyCode, currencyOptions(width), String(cString: locale.identifier)))
+    }
+
+    public func currencyFormatter(currencyCode: String, width: CurrencyFormatter.Width = .short, inLocaleIdentifier identifier: String) -> CurrencyFormatter {
+        CurrencyFormatter(base: resolve(currencyCode, currencyOptions(width), identifier))
+    }
+
+    func currencyOptions(_ width: CurrencyFormatter.Width) -> NumberOptions {
+        var options = NumberOptions()
+        options.precision = .unlimited
+        options.currencyWidth = width == .short ? .short : width == .narrow ? .narrow : .fullName
+        return options
+    }
+}

@@ -388,7 +388,7 @@ What it touches: 71 type names (about 3,600 uses), 27 of them from the generated
 The user's direction (decision 101; the document `~/Projects/dra8an/Docs/Icu4Swift/API direction 2026-11-19.md`, which extends the master plan): simple, basic APIs that are atomic operations and building blocks, not a copy of Foundation's wide APIs. ICU4C and ICU4X went different ways (a mutable Calendar object with add and roll against date values with Temporal arithmetic; any pattern against field sets); the document has the facts, checked in ICU4C 80 and ICU4X 2.4.0. ICU4C's output stays the bar; the shape of the API changes.
 
 - [x] D1. Check the user's understanding of ICU4C and ICU4X (calendars, date formatting, numbers) and write the direction down.
-- [ ] D2. The user's answers to the open questions of the document. Answered: 1, arithmetic as ICU4X and Temporal (decision 102). Open: field sets for dates, number values, what stays a port of ICU4C's API, the audit.
+- [ ] D2. The user's answers to the open questions of the document. Answered: 1, arithmetic as ICU4X and Temporal (decision 102); field sets for dates (decision 108); a number value with small formatters (decision 109). Open: converters, the waiting tests of the audit (locale type, parsing, spelled-out numbers).
 - [ ] D3. Measure where ICU4C's add and Temporal's add differ (single-field adds against one duration, leap months, the difference of 2 dates): no longer needed for the decision; to do for `known-differences.md` when the arithmetic is in.
 - [ ] D4. A design of the public API of each component on the agreed principles, with the current API mapped to it; then the changes, one component at a time.
 - [ ] D5. The audit of ICU4C's tests again: the tests of ICU4C's object APIs become "not applicable by design".
@@ -404,3 +404,19 @@ Dates as values, as ICU4X: made from fields at once (overflow constrain or rejec
 - [x] A3 (2026-11-19, see the ICU4X section of `Verification/icu4c-tests.md`). ICU4X's tests: `components/calendar/src/tests/arithmetic.rs` and its 51 snapshot files (each calendar), `tests/arithmetic.rs`, `extrema.rs`, `continuity_test.rs`, as golden files taken out by a script, and icu-swift's `DateArithmeticTests`.
 - [ ] A4. An ICU4X oracle, as the ICU4C oracle: a small Rust program on the clone of ICU4X (the Rust tools are in `~/.cargo/bin`; building needs ICU4X's crates, so ask the user first).
 - [x] A5 (2026-11-19): calcasts.cpp in both directions (219 dates, `calendarCasesFromFields`); the audit's 188 calendar tests are "not applicable by design" (decision 102). Was: ICU4C's tests that turn valid fields into a date (calcasts, dadrcal, the other direction of incaltst) on "a date from fields"; the audit's 188 calendar tests to "not applicable by design" where they test add, roll, set or limits.
+
+## Formatters as ICU4X (plan of 2026-11-19, decisions 108, 109)
+
+The user: "I strongly agree going with A for both", to be done without the user until it is done; scope "Everything". The
+ICU4C-style formatters (`ICUNumberFormatter`, `ICUDateFormatter`) stay public as the lower layer; the new API is built on
+them and each part is checked against ICU4C's output.
+
+- [x] F1 (2026-11-19). `DecimalNumber`: ICU4X's Decimal (rounding at a position with a mode and an increment, padding, trimming, the max position, the sign and the sign display), on `DecimalQuantity`. ICU4X's tests of fixed_decimal (`test_pad`, `test_set_max_position`, `test_rounding`, `test_rounding_increment` of decimal.rs and signed_decimal.rs: 429 cases, `Verification/icu4x_decimal_cases.py`; and `test_from_str`, `test_sign_display`, `test_float`): all pass (`DecimalNumberTests`).
+- [x] F2 (2026-11-19). The small formatters: `DecimalFormatter` (grouping), `PercentFormatter` (standard, approximate, explicit sign), `ScientificFormatter` (and engineering), `CompactDecimalFormatter` (short, long), `CurrencyFormatter` (short, narrow, long), `UnitsFormatter` (Units; short, narrow, long). Made from the data structs as the other formatters (`NumberFormat.tables.decimalFormatter(in: .de)`), so the data tool sees them. Against ICU4C with the skeleton that writes the same digits (`Verification/formatter_cases.py`: 858 cases × 1,000 identifiers): 854,676 the same; the 3,324 others are all known (the 7 fallback identifiers of decision 93, the currency and unit names of sr-Cyrl-ME, the exponent in digits outside the first plane). Golden file `formatters-icu4c.txt` (en, de, ar), `FormatterGoldenTests`.
+- [ ] F3. Plural rules on a DecimalNumber (ICU4X's PluralRules::category_for), and number ranges with the small formatters.
+- [ ] F4. `PlainTime`, `PlainDateTime`, `ZonedDateTime` (Temporal's names, decision 108), and the convenience from Foundation's `Date` and a time zone.
+- [ ] F5. `DateTimeFormatter` with ICU4X's field sets for dates, times and both (length, alignment, year style, time precision), checked against ICU4C with the skeleton that ICU4X's field set stands for.
+- [ ] F6. The zone field sets (specific, generic, location, offset; long and short).
+- [ ] F7. Date intervals, relative dates on the new values.
+- [ ] F8. README, the API direction document (a new document that extends it), the audit, the example apps, a full `Scripts/verify-icu4c.sh`.
+
