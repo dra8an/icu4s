@@ -433,5 +433,5 @@ them and each part is checked against ICU4C's output.
 - [x] B1. A benchmark of number formatting (`Scripts/bench-numbers.py`): the size of an app for each formatter and the speed. Baseline at 9c95442: every formatter 236 KB, units 423 KB.
 - [x] B2. The names without ICU (decision 116).
 - [x] B3. `Numbers` split into a core and `CompactNumbers`, `Currencies`, `NumberSkeletons` (decision 117), with no code copied: decimal, percent, scientific 140 KB, compact 174 KB, currency 192 KB; the speed the same. All tests pass; the example apps as before.
-- [ ] B4. The lower layer (265 KB) and units (436 KB) grew: find why (code across modules) and bring them back.
+- [ ] B4. The lower layer (265 KB) and units (436 KB) grew. Found (2026-11-20): each module emits its own copies of the same specializations of the standard library (33 functions, 16 KB in the skeleton app: splitting strings, growing arrays, sets of strings), which one module shared, and the interfaces between the engine and the modules add about 8.5 KB (protocol witnesses, closures). Units depends on NumberSkeletons only for the precision skeletons of the unit preferences. Waiting for the user: accept, or move the skeleton parser into the core.
 
