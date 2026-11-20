@@ -31,6 +31,11 @@ compared: 1716000 (locales: 1000). The same: 1705748. Different: 10252
     locales with a difference: 8. ky-TR 1576, sr-RO 1576, sr-TR 1576, ku-AM 1374, ku-AZ 1374, ku-GE 1374, ku-TM 1374, ur-IN 28
     by style: a 0 7 12, a 1 0 20, a 1 1 20, a 1 10 20, a 1 12 20, a 1 2 20, a 1 3 20, a 1 4 21, a 1 5 20, a 1 6 20, a 1 7 12, a 1 8 20, a 1 9 20, a 2 0 20, a 2 1 20, a 2 10 20, a 2 12 20, a 2 13 12, a 2 14 12, a 2 2 20, a 2 3 20, a 2 4 20, a 2 5 20, a 2 6 20, a 2 7 12, a 2 8 20, a 2 9 20, a 3 0 20, 
 
+== relative time (RelativeTimeFormatter, decision 109): 3 widths, 8 units, numeric always and auto, 16 numbers written as they are ==
+compared: 768000 (locales: 1000). The same: 762706. Different: 5294
+    locales with a difference: 8. ky-TR 768, sr-RO 768, sr-TR 768, ku-AM 738, ku-AZ 738, ku-GE 738, ku-TM 738, ur-IN 38
+    by style: day 636, hour 660, minute 660, month 660, quarter 660, second 660, week 698, year 660
+
 == the relative date styles (UDAT_*_RELATIVE): 4 date styles, 3 time styles, 4 capitalizations, 7 days around today ==
 compared: 336000 (locales: 1000). The same: 333840. Different: 2160
     locales with a difference: 7. ky-TR 336, ku-AM 312, ku-AZ 312, ku-GE 312, ku-TM 312, sr-RO 288, sr-TR 288
@@ -40,6 +45,16 @@ compared: 336000 (locales: 1000). The same: 333840. Different: 2160
 compared: 572000 (locales: 1000). The same: 568656. Different: 3344
     locales with a difference: 10. ku-AM 500, ku-AZ 500, ku-GE 500, ku-TM 500, ky-TR 472, sr-RO 417, sr-TR 417, sr-Cyrl-ME 22, es-PY 8, es-VE 8
     by style: 0 232, 1 232, 10 352, 2 237, 3 269, 4 293, 5 293, 6 353, 7 352, 8 363, 9 368
+
+== field sets (DateTimeFormatter): 101 field sets, 7 instants, every calendar ==
+compared: 12726000 (locales: 1000). The same: 12665098. Different: 60902
+    locales with a difference: 26. ku-AM 8982, ku-AZ 8982, ku-GE 8982, ku-TM 8982, ky-TR 7717, sr-RO 7599, sr-TR 7599, sr-Cyrl-ME 594, ckb-IR 245, cs 168, cs-CZ 168, es-PY 126, ks-Deva 98, ks-Deva-IN 98, es-BR 91, es-BZ 91, es-JP 91, es-UY 91, kn 42, kn-IN 42, es-MX 39, es-VE 35, id 10, id-ID 10, in
+    by style: de long auto auto - - 882, de medium auto auto - - 854, de short auto auto - - 854, dt long auto auto minute - 504, dt medium auto auto minute - 504, dt short auto auto minute - 504, e long auto auto - - 922, e medium auto auto - - 378, e short auto auto - - 378, et long auto auto minu
+
+== ranges of field sets (DateRangeFormatter): the field sets, 7 pairs of instants, the Gregorian, Japanese, Hebrew and Chinese calendars ==
+compared: 2828000 (locales: 1000). The same: 2813036. Different: 14964
+    locales with a difference: 19. ku-AM 2361, ku-AZ 2361, ku-GE 2361, ku-TM 2361, ky-TR 1836, sr-RO 1706, sr-TR 1706, sr-Cyrl-ME 152, kn 18, kn-IN 18, es-PY 15, ks-Deva 14, ks-Deva-IN 14, es-VE 8, es-BR 7, es-BZ 7, es-JP 7, es-UY 7, es-MX 5
+    by style: d long auto auto - - 87, d medium auto auto - - 87, d medium column auto - - 87, d short auto auto - - 87, d short column auto - - 87, de long auto auto - - 196, de medium auto auto - - 196, de short auto auto - - 196, dt long auto auto minute - 148, dt medium auto auto minute - 148, d
 
 == date intervals: 20 skeletons, the calendar japanese ==
 compared: 220000 (locales: 1000). The same: 218586. Different: 1414
@@ -318,12 +333,18 @@ compared: 392 (locales: 1). The same: 392. Different: 0
 == number formatting: 133 skeletons, 88 numbers ==
 compared: 11704000 (locales: 1000). The same: 11672133. Different: 31867
     locales with a difference: 1000. ky-TR 9886, ku-AM 2606, ku-AZ 2606, ku-GE 2606, ku-TM 2606, sr-RO 1169, sr-TR 1169, sr-Cyrl-ME 531, ccp 360, ccp-BD 360, ccp-IN 360, ff-Adlm 360, ff-Adlm-BF 360, ff-Adlm-CM 360, ff-Adlm-GH 360, ff-Adlm-GM 360, ff-Adlm-GN 360, ff-Adlm-GW 360, ff-Adlm-LR 360, ff-Ad
-of them known: 5712 (an exponent in digits outside of the first plane) + 3006 (a very large number to an increment) + 528 (the currency names of sr-Cyrl-ME). Not known: 22621
+of them known: 5712 (an exponent in digits outside of the first plane) + 3006 (a very large number to an increment) + 528 (the currency and unit names of sr-Cyrl-ME) + 22621 (the fallback of the 7 identifiers of decision 93). Not known: 0
+
+== the formatters of a DecimalNumber: 930 cases (formatter, number) ==
+compared: 930000 (locales: 1000). The same: 926480. Different: 3520
+    locales with a difference: 24. ky-TR 787, ku-AM 477, ku-AZ 477, ku-GE 477, ku-TM 477, sr-RO 271, sr-TR 271, sr-Cyrl-ME 251, ccp 2, ccp-BD 2, ccp-IN 2, ff-Adlm 2, ff-Adlm-BF 2, ff-Adlm-CM 2, ff-Adlm-GH 2, ff-Adlm-GM 2, ff-Adlm-GN 2, ff-Adlm-GW 2, ff-Adlm-LR 2, ff-Adlm-MR 2, ff-Adlm-NE 2, ff-Adlm-
+    by style: +0 138, +5 138, -0 138, -0..0 18, -1.50 152, -1234.5000 160, -5 138, -5..5 18, 0 138, 0.00120 152, 0.5 150, 0042 147, 0042..7 20, 0042.10 150, 1 138, 1..5 18, 1.50 152, 1.50..2 23, 1.5e3 158, 1234 158, 1234..12345 30, 12345 159, 1234567.891 160, 123456789012345678901234.5 192, 1500 158
+of them known: 32 (an exponent in digits outside of the first plane) + 0 (a very large number to an increment) + 251 (the currency and unit names of sr-Cyrl-ME) + 3237 (the fallback of the 7 identifiers of decision 93). Not known: 0
 
 == number patterns and styles: 73 patterns and styles, 88 numbers ==
 compared: 6424000 (locales: 1000). The same: 6410358. Different: 13642
     locales with a difference: 1000. ky-TR 4432, ku-AM 711, ku-AZ 711, ku-GE 711, ku-TM 711, ccp 259, ccp-BD 259, ccp-IN 259, ff-Adlm 259, ff-Adlm-BF 259, ff-Adlm-CM 259, ff-Adlm-GH 259, ff-Adlm-GM 259, ff-Adlm-GN 259, ff-Adlm-GW 259, ff-Adlm-LR 259, ff-Adlm-MR 259, ff-Adlm-NE 259, ff-Adlm-NG 259, f
-of them known: 4112 (an exponent in digits outside of the first plane) + 2000 (a very large number to an increment) + 88 (the currency names of sr-Cyrl-ME). Not known: 7442
+of them known: 4112 (an exponent in digits outside of the first plane) + 2000 (a very large number to an increment) + 88 (the currency and unit names of sr-Cyrl-ME) + 7442 (the fallback of the 7 identifiers of decision 93). Not known: 0
 
 == currencies: the symbol, 3 more symbols, the name, and the name for 6 plural forms, of 308 currencies ==
 compared: 3388000 (locales: 1000). The same: 3372168. Different: 15832

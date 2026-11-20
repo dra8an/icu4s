@@ -27,6 +27,11 @@ compared: 1716000 (locales: 1000). The same: 1705748. Different: 10252
     locales with a difference: 8. ky-TR 1576, sr-RO 1576, sr-TR 1576, ku-AM 1374, ku-AZ 1374, ku-GE 1374, ku-TM 1374, ur-IN 28
     by style: a 0 7 12, a 1 0 20, a 1 1 20, a 1 10 20, a 1 12 20, a 1 2 20, a 1 3 20, a 1 4 21, a 1 5 20, a 1 6 20, a 1 7 12, a 1 8 20, a 1 9 20, a 2 0 20, a 2 1 20, a 2 10 20, a 2 12 20, a 2 13 12, a 2 14 12, a 2 2 20, a 2 3 20, a 2 4 20, a 2 5 20, a 2 6 20, a 2 7 12, a 2 8 20, a 2 9 20, a 3 0 20, 
 
+== relative time (RelativeTimeFormatter, decision 109): 3 widths, 8 units, numeric always and auto, 16 numbers written as they are ==
+compared: 768000 (locales: 1000). The same: 762706. Different: 5294
+    locales with a difference: 8. ky-TR 768, sr-RO 768, sr-TR 768, ku-AM 738, ku-AZ 738, ku-GE 738, ku-TM 738, ur-IN 38
+    by style: day 636, hour 660, minute 660, month 660, quarter 660, second 660, week 698, year 660
+
 == the relative date styles (UDAT_*_RELATIVE): 4 date styles, 3 time styles, 4 capitalizations, 7 days around today ==
 compared: 336000 (locales: 1000). The same: 333840. Different: 2160
     locales with a difference: 7. ky-TR 336, ku-AM 312, ku-AZ 312, ku-GE 312, ku-TM 312, sr-RO 288, sr-TR 288
@@ -36,6 +41,16 @@ compared: 336000 (locales: 1000). The same: 333840. Different: 2160
 compared: 572000 (locales: 1000). The same: 568656. Different: 3344
     locales with a difference: 10. ku-AM 500, ku-AZ 500, ku-GE 500, ku-TM 500, ky-TR 472, sr-RO 417, sr-TR 417, sr-Cyrl-ME 22, es-PY 8, es-VE 8
     by style: 0 232, 1 232, 10 352, 2 237, 3 269, 4 293, 5 293, 6 353, 7 352, 8 363, 9 368
+
+== field sets (DateTimeFormatter): 101 field sets, 7 instants, every calendar ==
+compared: 12726000 (locales: 1000). The same: 12665098. Different: 60902
+    locales with a difference: 26. ku-AM 8982, ku-AZ 8982, ku-GE 8982, ku-TM 8982, ky-TR 7717, sr-RO 7599, sr-TR 7599, sr-Cyrl-ME 594, ckb-IR 245, cs 168, cs-CZ 168, es-PY 126, ks-Deva 98, ks-Deva-IN 98, es-BR 91, es-BZ 91, es-JP 91, es-UY 91, kn 42, kn-IN 42, es-MX 39, es-VE 35, id 10, id-ID 10, in
+    by style: de long auto auto - - 882, de medium auto auto - - 854, de short auto auto - - 854, dt long auto auto minute - 504, dt medium auto auto minute - 504, dt short auto auto minute - 504, e long auto auto - - 922, e medium auto auto - - 378, e short auto auto - - 378, et long auto auto minu
+
+== ranges of field sets (DateRangeFormatter): the field sets, 7 pairs of instants, the Gregorian, Japanese, Hebrew and Chinese calendars ==
+compared: 2828000 (locales: 1000). The same: 2813036. Different: 14964
+    locales with a difference: 19. ku-AM 2361, ku-AZ 2361, ku-GE 2361, ku-TM 2361, ky-TR 1836, sr-RO 1706, sr-TR 1706, sr-Cyrl-ME 152, kn 18, kn-IN 18, es-PY 15, ks-Deva 14, ks-Deva-IN 14, es-VE 8, es-BR 7, es-BZ 7, es-JP 7, es-UY 7, es-MX 5
+    by style: d long auto auto - - 87, d medium auto auto - - 87, d medium column auto - - 87, d short auto auto - - 87, d short column auto - - 87, de long auto auto - - 196, de medium auto auto - - 196, de short auto auto - - 196, dt long auto auto minute - 148, dt medium auto auto minute - 148, d
 
 == date intervals: 20 skeletons, the calendar japanese ==
 compared: 220000 (locales: 1000). The same: 218586. Different: 1414
