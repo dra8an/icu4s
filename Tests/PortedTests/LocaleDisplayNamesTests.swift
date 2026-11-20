@@ -9,6 +9,9 @@ import Testing
 @testable import DisplayNames
 @testable import LocaleNames
 import Numbers
+import CompactNumbers
+import Currencies
+import NumberSkeletons
 import DataKit
 import TestSupport
 

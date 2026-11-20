@@ -5,6 +5,9 @@
 import Testing
 import ICU4S
 import Numbers
+import CompactNumbers
+import Currencies
+import NumberSkeletons
 import TestSupport
 
 private func roundingMode(_ name: Substring) -> RoundingMode {

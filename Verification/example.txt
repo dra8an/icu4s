@@ -321,7 +321,7 @@ data: in total          53,212 bytes
 Build complete!
 de money: 1.234,50 €
 de number: 1.234,5
-the app: 964056 bytes
+the app: 934904 bytes
 -- the code takes a currency at run time, with no list of currencies
 icu-data.manifest.json: written
   + currency JPY (kind currencies)
@@ -368,7 +368,7 @@ data: units              1,565 bytes (the full table: 3,120,651 bytes). Locales 
 data: in total          54,418 bytes
 Build complete!
 de unit: 120 km/h, 1,5 Meter
-the app: 1227112 bytes
+the app: 1356376 bytes
 -- the code takes a unit at run time, with no list of units
 icu-data.manifest.json: written
   + unit acre (kind units)
@@ -486,4 +486,4 @@ en-IN field set: Sunday, January 5, 2025
 en-IN zoned: 2:37 PM GMT+05:30
 en-IN number: 1,234.50, money: INR 1,234.50
 en-IN unit: 5 parsec   [the data has no unit parsec]
-the app: 1923304 bytes
+the app: 2052616 bytes

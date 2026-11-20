@@ -4,6 +4,9 @@
 
 import Testing
 @testable import Numbers
+@testable import CompactNumbers
+@testable import Currencies
+@testable import NumberSkeletons
 import Units
 import TestSupport
 

@@ -3,6 +3,7 @@
 // The rules are those of ICU4C (i18n/number_longnames.cpp).
 
 import CData
+import CompactNumbers
 import ICU4S
 import Numbers
 
@@ -116,7 +117,7 @@ func unitFormatter(_ unit: String?, _ given: NumberOptions, _ locale: String, nu
     }
     var formatter = NumberOptionsFormatter(numbers: NumbersTable(table: TableReader(table: numbers, locales: locales, kind: 3, name: "numbers")),
                                        locale: locale, options: options,
-                                       compact: compact.map { TableReader(table: $0, locales: locales, kind: 8, name: "numbers/compact") },
+                                       compact: compact.map { compactPatterns(TableReader(table: $0, locales: locales, kind: 8, name: "numbers/compact"), locale: locale) },
                                        plurals: TableReader(table: plurals, locales: locales, kind: 7, name: "plurals"))
     guard options.isUnitOfMeasure else { return formatter }
     var name: String

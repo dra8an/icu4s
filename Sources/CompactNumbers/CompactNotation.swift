@@ -3,6 +3,7 @@
 
 import CData
 import ICU4S
+import Numbers
 
 extension CompactNumberFormat: @unchecked @retroactive Sendable {}
 
@@ -106,20 +107,43 @@ struct CompactData: Sendable {
     }
 }
 
-extension DecimalQuantity {
-    /// What the plural rules look at, for the number as it will be written. With an exponent that a notation took
-    /// out of the number, the digits are those of the whole number (1.2 with the exponent 6 is 1200000).
-    func pluralOperands() -> PluralOperands {
-        var digits: [UInt8] = []
-        if !isZeroish {
-            var magnitude = self.magnitude
-            while magnitude >= lowerDisplayMagnitudeOfDigits {
-                digits.append(digit(magnitude))
-                magnitude -= 1
+extension CompactData: CompactFacts {
+    /// CompactHandler of ICU4C: the number is moved by the zeros of the pattern for its magnitude ("00K": by 3), then
+    /// rounded; when the rounding gives one digit more (999,999 is 1,000K), moved again for the next magnitude.
+    func apply(_ value: inout DecimalQuantity, round: (inout DecimalQuantity) -> Void, rules: CompiledPluralRules?) -> (pattern: NumberPattern?, omitsNumber: Bool) {
+        var magnitude = 0, compactExponent = 0
+        defer { value.exponent = compactExponent }
+        if value.isZeroish {
+            round(&value)
+        } else {
+            let before = value.magnitude
+            var chosen = multiplier(before)
+            value.adjustMagnitude(chosen)
+            round(&value)
+            if !value.isZeroish && value.magnitude != before + chosen {
+                let other = multiplier(before + 1)
+                if other != chosen {
+                    value.adjustMagnitude(other - chosen)
+                    round(&value)
+                    chosen = other
+                }
             }
+            magnitude = (value.isZeroish ? 0 : value.magnitude) - chosen
+            compactExponent = -chosen
         }
-        return PluralOperands(digits: digits, scale: (isZeroish ? 0 : lowerDisplayMagnitudeOfDigits) + exponent,
-                              visibleFraction: max(0, -lowerDisplayMagnitude - exponent), exponent: exponent)
+        value.exponent = 0
+        guard let text = pattern(magnitude, value, rules), let parsed = parsed[text] else { return (nil, false) }
+        // A pattern with no place for the number ("mille" for exactly 1000 in French): the text alone.
+        return (parsed, parsed.positive.integerTotal == 0)
+    }
+}
+
+/// The compact patterns of a locale for a formatter (its `compact` maker): of a numbering system, a style, and for an
+/// amount of money or not. nil where the locale has none.
+package func compactPatterns(_ table: TableReader, locale: String) -> (String, Bool, Bool) -> (any CompactFacts)? {
+    { system, long, forCurrency in
+        CompactData(table: table, start: LocaleStart(table: table, kind: "numbers/compact", identifier: locale).start, system: system, long: long,
+                    currency: forCurrency)
     }
 }
 
@@ -140,7 +164,7 @@ extension CompactNumberFormat {
         if case .compact = options.notation {} else { options.notation = .compact(long: false) }
         return NumberOptionsFormatter(numbers: NumbersTable(table: TableReader(table: self.numbers, locales: self.locales, kind: 3, name: "numbers")),
                                   locale: locale, options: options,
-                                  compact: TableReader(table: self.compact, locales: self.locales, kind: 8, name: "numbers/compact"),
+                                  compact: compactPatterns(TableReader(table: self.compact, locales: self.locales, kind: 8, name: "numbers/compact"), locale: locale),
                                   plurals: TableReader(table: self.plurals, locales: self.locales, kind: 7, name: "plurals"))
     }
 }

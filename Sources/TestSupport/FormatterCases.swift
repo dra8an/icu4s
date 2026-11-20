@@ -3,6 +3,9 @@
 
 import ICU4S
 import Numbers
+import CompactNumbers
+import Currencies
+import NumberSkeletons
 import NumberRanges
 import Units
 

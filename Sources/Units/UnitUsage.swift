@@ -6,6 +6,7 @@
 import CData
 import ICU4S
 import Numbers
+import NumberSkeletons
 
 extension ConversionData {
     struct Preference {

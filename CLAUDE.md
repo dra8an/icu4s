@@ -24,7 +24,7 @@ ICU 4 Swift: a modular, pure-Swift ICU. An app ships exactly the data it uses: d
 | Path | What |
 |---|---|
 | `Sources/ICU4S` | core: locales, tables, region names, date formatting with the Gregorian-based calendars |
-| `Sources/Calendars`, `Dates`, `DateTimeFormats`, `Numbers`, `NumberRanges`, `RuleNumbers`, `Units`, `MeasureUnits`, `RelativeDates`, `RelativeDateStyles`, `DateIntervals`, `DisplayNames`, `LocaleNames`, `Converters` | one SwiftPM product per feature. Public symbols stay in an app, so a feature that not every app needs is a product of its own. Internals are shared with `package` access. |
+| `Sources/Calendars`, `Dates`, `DateTimeFormats`, `Numbers`, `CompactNumbers`, `Currencies`, `NumberSkeletons`, `NumberRanges`, `RuleNumbers`, `Units`, `MeasureUnits`, `RelativeDates`, `RelativeDateStyles`, `DateIntervals`, `DisplayNames`, `LocaleNames`, `Converters` | one SwiftPM product per feature. Public symbols stay in an app, so a feature that not every app needs is a product of its own. Internals are shared with `package` access. |
 | `Sources/CData` | the C declarations of the data symbols. `include/CData.h` is generated; do not edit it by hand. |
 | `Sources/DataKit`, `icu4s-data` | the app-side tool in Swift: reads the pack and cuts it. Its output must be byte-identical to the Python build's. |
 | `Sources/icu4s-verify` | prints what the library gives, in the same line form as the C++ oracles |
@@ -66,6 +66,7 @@ A component writes `Verification/results/<component>.txt` and its golden files (
 - **Make scripted edits with an exact-match assert** (`assert s.count(old) == 1`), so that an edit that matches nothing, or matches twice, fails loudly.
 - **Keep comments and documents in plain, simple English sentences**, as the existing files are written.
 - **No `ICU` or `ICU4S` prefix on file, type and module names** (the user's rule, decision 100): `NumberOptions`, `Converter`, the module `Numbers`. Only the core module `ICU4S` keeps it. A type whose plain name Foundation has gets a name that says what it is, not a prefix (decision 116): `LocaleIdentifier`, `TimeZoneRules`, `DatePatternFormatter`, `NumberOptionsFormatter`, `DateIntervalSkeletonFormatter`. A type may not have the name of its module.
+- **Measure number formatting with `python3 -I -B Scripts/bench-numbers.py`** before and after a change of the number code: the size of an app for each formatter and the speed (`Verification/benchmarks/`). Swift keeps all public and package code of a linked module, so a part that not every formatter needs belongs in a module of its own (decision 117).
 - **Measure the size of an app with clean builds.** `Scripts/check-example.sh` builds each example app incrementally, and its sizes can be off by 20 KB from a clean build. To compare 2 commits, build the same example app clean against each (a git worktree of the old commit, the app's `Package.swift` pointing at it).
 
 ## Commits

@@ -3,6 +3,7 @@
 // The rules are those of ICU4C (i18n/number_skeletons.cpp).
 
 import ICU4S
+import Numbers
 
 extension NumberOptions {
     /// The settings that a number skeleton gives. nil for a skeleton with an error, and for a setting that

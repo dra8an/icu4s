@@ -1,45 +1,53 @@
 // A number pattern of CLDR ("#,##0.00 ¤;(#,##0.00 ¤)"), read as ICU4C reads it
 // (i18n/number_patternstring.cpp, i18n/number_affixutils.cpp).
 
-struct NumberPattern: Sendable {
+package struct NumberPattern: Sendable {
     /// One half of a pattern: the part for positive numbers, or the part after ";" for negative numbers.
-    struct Part: Sendable {
+    package struct Part: Sendable {
         /// The text before and after the digits, as it is in the pattern (with quotes and signs).
-        var prefix = ""
-        var suffix = ""
+        package var prefix = ""
+        package var suffix = ""
         /// The sizes of the groups from the right, -1 where the pattern has none: "#,##,##0" is 3, 2, 1.
-        var grouping = (primary: 0, secondary: -1, tertiary: -1)
-        var integerLeadingHashSigns = 0
-        var integerTrailingHashSigns = 0
-        var integerNumerals = 0
-        var integerAtSigns = 0
-        var integerTotal = 0
-        var fractionNumerals = 0
-        var fractionHashSigns = 0
-        var fractionTotal = 0
-        var hasDecimal = false
-        var hasCurrencyDecimal = false
-        var widthExceptAffixes = 0
+        package var grouping = (primary: 0, secondary: -1, tertiary: -1)
+        package var integerLeadingHashSigns = 0
+        package var integerTrailingHashSigns = 0
+        package var integerNumerals = 0
+        package var integerAtSigns = 0
+        package var integerTotal = 0
+        package var fractionNumerals = 0
+        package var fractionHashSigns = 0
+        package var fractionTotal = 0
+        package var hasDecimal = false
+        package var hasCurrencyDecimal = false
+        package var widthExceptAffixes = 0
         /// The digits of the pattern when they are not all 0: an increment to round to ("0.05").
-        var increment: DecimalQuantity?
-        var hasExponent = false
-        var exponentHasPlusSign = false
-        var exponentZeros = 0
+        package var increment: DecimalQuantity?
+        package var hasExponent = false
+        package var exponentHasPlusSign = false
+        package var exponentZeros = 0
         /// Padding ("*x"): where it is (0 before the prefix, 1 after it, 2 before the suffix, 3 after it), and the character.
-        var paddingLocation: Int?
-        var paddingText = ""
-        var hasPercentSign = false
-        var hasPerMilleSign = false
-        var hasCurrencySign = false
-        var hasMinusSign = false
-        var hasPlusSign = false
+        package var paddingLocation: Int?
+        package var paddingText = ""
+        package var hasPercentSign = false
+        package var hasPerMilleSign = false
+        package var hasCurrencySign = false
+        package var hasMinusSign = false
+        package var hasPlusSign = false
+
+        package init() {}
     }
 
-    var positive = Part()
-    var negative: Part?
+    package var positive = Part()
+    package var negative: Part?
+
+    /// A pattern from its 2 parts (the module NumberSkeletons makes one from the properties of a DecimalFormat).
+    package init(positive: Part, negative: Part?) {
+        self.positive = positive
+        self.negative = negative
+    }
 
     /// nil for a pattern that ICU4C does not take.
-    init?(_ pattern: String) {
+    package init?(_ pattern: String) {
         var parser = Parser(scalars: Array(pattern.unicodeScalars))
         guard let positive = parser.part() else { return nil }
         self.positive = positive
@@ -223,27 +231,27 @@ public enum SignDisplay: Sendable {
     case negative
     case accountingNegative
 
-    var isAccounting: Bool {
+    package var isAccounting: Bool {
         self == .accounting || self == .accountingAlways || self == .accountingExceptZero || self == .accountingNegative
     }
 }
 
 /// The symbols that take the place of the signs of a pattern.
-struct NumberAffixSymbols: Sendable {
-    var minus = "-"
-    var plus = "+"
-    var percent = "%"
-    var perMille = "\u{2030}"
-    var approximately = "~"
+package struct NumberAffixSymbols: Sendable {
+    package var minus = "-"
+    package var plus = "+"
+    package var percent = "%"
+    package var perMille = "\u{2030}"
+    package var approximately = "~"
     /// The text for 1 to 5 currency signs: the symbol, the ISO code, the long name, the formal symbol, the narrow symbol.
-    var currency: [String] = ["\u{A4}", "XXX", "XXX"]
+    package var currency: [String] = ["\u{A4}", "XXX", "XXX"]
 }
 
 extension NumberPattern {
-    enum SignType { case positive, positiveWithSign, negative }
+    package enum SignType { case positive, positiveWithSign, negative }
 
     /// resolveSignDisplay of ICU4C. `signum`: -1 negative, 0 zero (with `negativeZero`), 1 positive.
-    static func signType(_ display: SignDisplay, negative: Bool, zero: Bool) -> SignType {
+    package static func signType(_ display: SignDisplay, negative: Bool, zero: Bool) -> SignType {
         switch display {
         case .auto, .accounting:
             return negative ? .negative : .positive
@@ -259,7 +267,7 @@ extension NumberPattern {
     }
 
     /// The prefix or the suffix for a number, with the signs of the locale.
-    func affix(prefix isPrefix: Bool, _ sign: SignType, approximately: Bool = false, perMilleReplacesPercent: Bool = false,
+    package func affix(prefix isPrefix: Bool, _ sign: SignType, approximately: Bool = false, perMilleReplacesPercent: Bool = false,
                dropCurrencySigns: Bool = false, _ symbols: NumberAffixSymbols) -> String {
         affixText(prefix: isPrefix, sign, approximately: approximately, perMilleReplacesPercent: perMilleReplacesPercent,
                   dropCurrencySigns: dropCurrencySigns, symbols).text
@@ -267,7 +275,7 @@ extension NumberPattern {
 
     /// The prefix or the suffix for a number, with the signs of the locale (patternInfoToStringBuilder and unescape of ICU4C),
     /// and whether it starts or ends with the currency: the space between a currency and a number depends on it.
-    func affixText(prefix isPrefix: Bool, _ sign: SignType, approximately: Bool = false, perMilleReplacesPercent: Bool = false,
+    package func affixText(prefix isPrefix: Bool, _ sign: SignType, approximately: Bool = false, perMilleReplacesPercent: Bool = false,
                    dropCurrencySigns: Bool = false, _ symbols: NumberAffixSymbols)
         -> (text: String, startsWithCurrency: Bool, endsWithCurrency: Bool, hasCurrency: Bool, hasPercent: Bool) {
         // Does "+" take the place of "-"?

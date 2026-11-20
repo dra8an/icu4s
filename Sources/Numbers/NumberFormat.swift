@@ -118,25 +118,61 @@ public struct NumberOptions: Sendable {
     /// The numbering system, for example "arab". nil: the default system of the locale.
     public var numberingSystem: String?
 
-    // What a pattern sets, beside the settings above (see NumberStyle.swift).
-    /// The properties of a formatter that is made from a pattern, as those of ICU4C's DecimalFormat. They become
-    /// settings when the formatter is made: the digits of a currency are known only then.
-    var decimalFormat: DecimalFormatProperties?
+    // What a pattern sets, beside the settings above (the module NumberSkeletons reads patterns: NumberStyle.swift).
+    /// What the module NumberSkeletons keeps for a formatter that is made from a pattern: the properties of ICU4C's
+    /// DecimalFormat. They become settings when the formatter is made (the digits of a currency are known only then),
+    /// by `resolver`. The core does not read them.
+    package var formatState: (any Sendable)?
+    /// Turns `formatState` or `patternStyle` into settings, when the formatter is made (set by NumberSkeletons).
+    package var resolver: (@Sendable (inout NumberOptions, NumberOptionsContext) -> Void)?
     /// The pattern of a formatter that is made from a pattern or a style: its affixes take the place of the locale's.
-    var affixPattern: NumberPattern?
+    package var affixPattern: NumberPattern?
     /// A style of the locale: the item of its pattern in the data (0 decimal, 1 percent, 2 scientific, 3 currency, 4 accounting).
-    var patternStyle: Int?
+    package var patternStyle: Int?
     /// The group sizes of a pattern (-1: none), and the least number of digits before the first separator
     /// (-2: that of the locale; -3: that of the locale, but at least 2). nil: those of the locale.
-    var patternGrouping: (primary: Int, secondary: Int, minimum: Int)?
+    package var patternGrouping: (primary: Int, secondary: Int, minimum: Int)?
     /// Padding to a width: the text of one character, and where (0 before the prefix, 1 after it, 2 before the suffix, 3 after it).
-    var padding: (width: Int, text: String, position: Int)?
+    package var padding: (width: Int, text: String, position: Int)?
     /// Scientific notation of a pattern: the digits before the decimal point ("##0.0E0": 3), and whether the
     /// pattern asks for all of them ("00.0E0").
-    var scientificInterval: Int?
-    var requireMinInteger = false
+    package var scientificInterval: Int?
+    package var requireMinInteger = false
 
     public init() {}
+}
+
+/// What a resolver of NumberOptions (a DecimalFormat pattern or a style of the locale, from the module NumberSkeletons)
+/// reads when the formatter is made.
+package struct NumberOptionsContext {
+    /// A pattern of the locale and its numbering system: 0 decimal, 1 percent, 2 scientific, 3 currency, 4 accounting
+    /// (3 and 4: the currency's own pattern when it has one).
+    package let localePattern: (Int) -> String?
+    /// The digits of the currency after the decimal point, for cash or not (2 without a currency).
+    package let currencyDigits: (Bool) -> Int
+    /// The settings have a currency.
+    package let hasCurrency: Bool
+}
+
+/// What the formatter needs of a currency in a locale: its symbols, names, digits (the module Currencies reads them).
+package protocol CurrencyFacts: Sendable {
+    var code: String { get }
+    var ownPattern: String? { get }
+    var ownDecimal: String? { get }
+    var ownGroup: String? { get }
+    /// The digits after the decimal point and the rounding of the last one; then the same for cash.
+    var digits: [Int] { get }
+    func symbol(_ width: NumberOptions.CurrencyWidth) -> String
+    func name(_ category: PluralCategory) -> String
+    func unitPattern(_ category: PluralCategory) -> String?
+    func precision(cash: Bool) -> NumberPrecision
+}
+
+/// Compact notation (the module CompactNumbers): CompactHandler of ICU4C.
+package protocol CompactFacts: Sendable {
+    /// Moves the number for its magnitude and rounds it with `round` (again when the rounding gives one digit more); the
+    /// pattern for it (nil: none, the formatter's own), and whether that pattern has no place for the number.
+    func apply(_ value: inout DecimalQuantity, round: (inout DecimalQuantity) -> Void, rules: CompiledPluralRules?) -> (pattern: NumberPattern?, omitsNumber: Bool)
 }
 
 /// A formatter of numbers in one locale.
@@ -163,24 +199,24 @@ public struct NumberOptionsFormatter: Sendable {
     /// The numbering system of the digits, for example "latn".
     public let numberingSystem: String
 
-    let digits: [String]
+    package let digits: [String]
     /// A formatter of a style (ICU4C's NumberFormat) whose numbering system is written by rules ("hant", "armn"):
     /// the rules, which write the whole number, as ICU4C's rule-based number format. A skeleton or a pattern has the
     /// digits of ASCII for such a system, as ICU4C's NumberFormatter and DecimalFormat.
-    let rules: (text: String, symbols: String)?
+    package let rules: (text: String, symbols: String)?
     /// The same for a system that the library writes by hand (roman, hebr, ...): its digits, for whole numbers.
-    let byHand: Digits?
-    let symbols: [String]           // by the item numbers of the table (see DataBuild/tables.py)
-    let affixSymbols: NumberAffixSymbols
-    let pattern: NumberPattern
-    let groupingPrimary: Int
-    let groupingSecondary: Int
-    let minGrouping: Int
-    /// For compact notation: the patterns, and the plural rules that choose among them.
-    let compact: CompactData?
-    let pluralRules: CompiledPluralRules?
-    /// For an amount of money: the symbols, the names and the digits of the currency.
-    let currency: CurrencyData?
+    package let byHand: Digits?
+    package let symbols: [String]           // by the item numbers of the table (see DataBuild/tables.py)
+    package let affixSymbols: NumberAffixSymbols
+    package let pattern: NumberPattern
+    package let groupingPrimary: Int
+    package let groupingSecondary: Int
+    package let minGrouping: Int
+    /// For compact notation: the patterns (the module CompactNumbers), and the plural rules that choose among them.
+    package let compact: (any CompactFacts)?
+    package let pluralRules: CompiledPluralRules?
+    /// For an amount of money: the symbols, the names and the digits of the currency (the module Currencies).
+    package let currency: (any CurrencyFacts)?
     /// What the formatter cannot do, because its data does not have it: "compact notation" for a formatter
     /// that is not from `CompactNumberFormat`. Such a formatter writes the number in simple notation.
     public package(set) var missing: [String]
@@ -191,8 +227,8 @@ public struct NumberOptionsFormatter: Sendable {
     /// around it ("5 ft, {0} in"), and a precision when the unit has one of its own.
     package var unitConversion: (@Sendable (Double, NumberOptionsFormatter) -> (value: Double, pattern: String?, precision: NumberPrecision?))?
     /// The pattern around the number, and the precision, that a conversion gave for one number.
-    var convertedPattern: String?
-    var convertedPrecision: NumberPrecision?
+    package var convertedPattern: String?
+    package var convertedPrecision: NumberPrecision?
     /// For the formatters of a DecimalNumber (decision 109): the number is written as it is, with the digits and the
     /// zeros that it shows, and no rounding.
     package var writesAsIs = false
@@ -201,13 +237,14 @@ public struct NumberOptionsFormatter: Sendable {
     package let rangePattern: String
     package internal(set) var pluralRanges = ""
 
-    package init(numbers: NumbersTable, locale: String, options given: NumberOptions, compact compactTable: TableReader? = nil, plurals: TableReader? = nil,
-                 currencies: TableReader? = nil) {
+    /// `compact`: makes the compact patterns for a numbering system, the long style or not, and for an amount of money
+    /// or not (the module CompactNumbers). `currency`: makes the facts of a currency by its code (the module Currencies).
+    package init(numbers: NumbersTable, locale: String, options given: NumberOptions,
+                 compact makeCompact: ((_ system: String, _ long: Bool, _ forCurrency: Bool) -> (any CompactFacts)?)? = nil,
+                 plurals: TableReader? = nil, currency makeCurrency: ((String) -> (any CurrencyFacts)?)? = nil) {
         var options = given
-        var currency: CurrencyData?
-        if case .currency(let code) = options.unit, let currencies {
-            currency = CurrencyData(table: currencies, start: LocaleStart(table: currencies, kind: "currencies", identifier: locale).start, code: code)
-        }
+        var currency: (any CurrencyFacts)?
+        if case .currency(let code) = options.unit, let makeCurrency { currency = makeCurrency(code) }
         self.currency = currency
         let place = LocaleStart(table: numbers.table, kind: "numbers", identifier: locale)
         requestedLocale = place.requested
@@ -215,20 +252,15 @@ public struct NumberOptionsFormatter: Sendable {
         let system = options.numberingSystem ?? numbers.system(keyword: LocaleKeywords(locale)["nu"], from: place.start)
         let found = numbers.digits(of: system, from: place.start)
         numberingSystem = found.digits == nil && system != "latn" ? "latn" : system     // a system with no digits: those of ASCII
-        // A style of the locale: its pattern gives the settings (the digits, the groups, the notation).
-        if let item = options.patternStyle {
-            let text = (item >= 3 ? currency?.ownPattern : nil) ?? numbers.pattern(item, system: numberingSystem, from: place.start)
-            if let pattern = text.flatMap(NumberPattern.init) {
-                // The pattern of a currency style says nothing about the digits: the currency does.
-                var properties = DecimalFormatProperties()
-                properties.apply(pattern, ignoreRounding: item >= 3 ? .always : .ifCurrency)
-                options.decimalFormat = properties
-            }
-        }
-        if let properties = options.decimalFormat {
+        // A pattern or a style of the locale: its properties become settings (the module NumberSkeletons).
+        if let resolver = options.resolver {
             var hasCurrency = false
             if case .currency = options.unit { hasCurrency = true }
-            options.resolve(properties, hasCurrency: hasCurrency) { cash in currency.map { $0.digits[cash ? 2 : 0] } ?? 2 }
+            let system = numberingSystem
+            let context = NumberOptionsContext(
+                localePattern: { item in (item >= 3 ? currency?.ownPattern : nil) ?? numbers.pattern(item, system: system, from: place.start) },
+                currencyDigits: { cash in currency.map { $0.digits[cash ? 2 : 0] } ?? 2 }, hasCurrency: hasCurrency)
+            resolver(&options, context)
         }
         self.options = options
         digits = found.digits ?? (0...9).map(String.init)
@@ -290,12 +322,10 @@ public struct NumberOptionsFormatter: Sendable {
         }
         }
         // Compact notation.
-        var compact: CompactData?, pluralRules: CompiledPluralRules?
-        if case .compact(let long) = options.notation, let compactTable {
-            let start = LocaleStart(table: compactTable, kind: "numbers/compact", identifier: locale).start
+        var compact: (any CompactFacts)?, pluralRules: CompiledPluralRules?
+        if case .compact(let long) = options.notation, let makeCompact {
             // An amount of money has compact patterns of its own ("$0K"), but not with the name of the currency.
-            compact = CompactData(table: compactTable, start: start, system: numberingSystem, long: long,
-                                  currency: currency != nil && options.currencyWidth != .fullName)
+            compact = makeCompact(numberingSystem, long, currency != nil && options.currencyWidth != .fullName)
         }
         if let plurals, compact != nil || currency != nil || options.isUnitOfMeasure || options.selectsPluralForms {
             let start = LocaleStart(table: plurals, kind: "plurals", identifier: locale).start
@@ -330,7 +360,7 @@ public struct NumberOptionsFormatter: Sendable {
     // ------------------------------------------------------------ rounding
 
     /// RoundingImpl::apply of ICU4C.
-    func round(_ value: inout DecimalQuantity) {
+    package func round(_ value: inout DecimalQuantity) {
         if value.isNaN || value.isInfinite || writesAsIs { return }
         let mode = options.roundingMode
         let noLimit = Int.min
@@ -424,7 +454,7 @@ public struct NumberOptionsFormatter: Sendable {
         pluralRules?.category(DecimalQuantity(value).pluralOperands()) ?? .other
     }
 
-    func format(_ input: DecimalQuantity) -> String { formatChecked(input) ?? "" }
+    package func format(_ input: DecimalQuantity) -> String { formatChecked(input) ?? "" }
 
     /// A DecimalNumber as it is (see `writesAsIs`); a formatter whose own settings round (compact notation) rounds it.
     /// `approximately`: with the approximately sign of the locale ("~5%").
@@ -442,7 +472,7 @@ public struct NumberOptionsFormatter: Sendable {
     }
 
     /// The text, or nil for a number with too many digits (see `NumberPieces.maxDigits`).
-    func formatChecked(_ input: DecimalQuantity) -> String? {
+    package func formatChecked(_ input: DecimalQuantity) -> String? {
         if let rules, let text = Digits.byRules(input.doubleValue, rules: rules.text, symbols: rules.symbols) { return text }
         if let byHand, let whole = Int(exactly: input.doubleValue), whole >= 0 { return byHand.text(whole) }
         if let unitConversion {
@@ -499,35 +529,10 @@ public struct NumberOptionsFormatter: Sendable {
         case .simple:
             round(&value)
         case .compact:
-            // CompactHandler of ICU4C: the number is moved by the zeros of the pattern for its magnitude ("00K": by 3),
-            // then rounded; when the rounding gives one digit more (999,999 is 1,000K), moved again for the next magnitude.
+            // The module CompactNumbers moves and rounds the number, and gives the pattern for it.
             guard let compact, !value.isNaN, !value.isInfinite else { round(&value); break }
-            var magnitude = 0, compactExponent = 0
-            defer { value.exponent = compactExponent }
-            if value.isZeroish {
-                round(&value)
-            } else {
-                let before = value.magnitude
-                var chosen = compact.multiplier(before)
-                value.adjustMagnitude(chosen)
-                round(&value)
-                if !value.isZeroish && value.magnitude != before + chosen {
-                    let other = compact.multiplier(before + 1)
-                    if other != chosen {
-                        value.adjustMagnitude(other - chosen)
-                        round(&value)
-                        chosen = other
-                    }
-                }
-                magnitude = (value.isZeroish ? 0 : value.magnitude) - chosen
-                compactExponent = -chosen
-            }
-            value.exponent = 0
-            if let text = compact.pattern(magnitude, value, pluralRules), let parsed = compact.parsed[text] {
-                pattern = parsed
-                // A pattern with no place for the number ("mille" for exactly 1000 in French): the text alone.
-                omitsNumber = parsed.positive.integerTotal == 0
-            }
+            let found = compact.apply(&value, round: { self.round(&$0) }, rules: pluralRules)
+            if let parsed = found.pattern { (pattern, omitsNumber) = (parsed, found.omitsNumber) }
         case .scientific(let engineering, let minExponentDigits, let exponentSign):
             // ScientificHandler of ICU4C: the number is moved so that it has one digit before the decimal point
             // (1 to 3 digits with "engineering"), then rounded; when the rounding gives one digit more, moved again.
@@ -684,7 +689,7 @@ public struct NumberOptionsFormatter: Sendable {
     }
 
     /// The set "not a symbol and not a separator" of CLDR's rule for the space after a currency.
-    static func isNoSymbolOrSpace(_ scalar: Unicode.Scalar) -> Bool {
+    package static func isNoSymbolOrSpace(_ scalar: Unicode.Scalar) -> Bool {
         switch scalar.properties.generalCategory {
         case .mathSymbol, .currencySymbol, .modifierSymbol, .otherSymbol, .spaceSeparator, .lineSeparator, .paragraphSeparator: return false
         default: return true
@@ -701,13 +706,13 @@ public struct NumberOptionsFormatter: Sendable {
 
 extension DecimalQuantity {
     /// The lowest power of 10 that has a digit: below 0 when the number has a fraction.
-    var lowerDisplayMagnitudeOfDigits: Int { isZeroish ? 0 : magnitude - precision + 1 }
+    package var lowerDisplayMagnitudeOfDigits: Int { isZeroish ? 0 : magnitude - precision + 1 }
 }
 
 extension NumbersTable {
     /// A pattern of the locale for a numbering system (see DataBuild/tables.py: the set 3). When no locale of the
     /// chain has it, root says where else to look (the set 4): the pattern of "latn", or the currency pattern.
-    func pattern(_ item: Int, system: String, from start: Int?) -> String? {
+    package func pattern(_ item: Int, system: String, from start: Int?) -> String? {
         guard var code = numberingSystemCodes[system], let root = table.locales.locale("und".utf8) else { return nil }
         var item = item
         for _ in 0..<4 {
@@ -721,7 +726,7 @@ extension NumbersTable {
     }
 
     /// The fewest digits before the first group separator that a number must have to get separators at all.
-    func minimumGrouping(from start: Int?) -> String? {
+    package func minimumGrouping(from start: Int?) -> String? {
         table.find(from: start, key: 4).map { table.string($0.reference) }
     }
 }
@@ -740,7 +745,7 @@ extension NumberFormat {
         resolve(options, identifier)
     }
 
-    func resolve(_ options: NumberOptions, _ locale: String) -> NumberOptionsFormatter {
+    package func resolve(_ options: NumberOptions, _ locale: String) -> NumberOptionsFormatter {
         let table = TableReader(table: self.numbers, locales: self.locales, kind: 3, name: "numbers")
         return NumberOptionsFormatter(numbers: NumbersTable(table: table), locale: locale, options: options)
     }
@@ -751,11 +756,11 @@ package struct NumberPieces {
     package internal(set) var number = "", exponent = ""
     package internal(set) var exponentValue: Int?
     package internal(set) var prefix = "", suffix = ""
-    var prefixEndsWithCurrency = false, suffixStartsWithCurrency = false
+    package var prefixEndsWithCurrency = false, suffixStartsWithCurrency = false
     /// The affixes have a currency, a percent or per mille sign (the fields that the collapse "unit" looks for).
     package internal(set) var hasCurrency = false, hasPercent = false
     /// The number as it was rounded, for the comparison of 2 numbers.
-    var quantity = DecimalQuantity(0)
+    package var quantity = DecimalQuantity(0)
     /// The pattern of a unit or of a currency name for each plural form (in the order of PluralCategory), and the
     /// form of this number. nil: none.
     package internal(set) var outer: [String?]?
@@ -765,5 +770,5 @@ package struct NumberPieces {
     /// The number has more digits before or after the decimal separator than ICU4C writes (kMaxFormattedDigits):
     /// ICU4C gives U_ILLEGAL_ARGUMENT_ERROR, and the library no text.
     package internal(set) var tooManyDigits = false
-    static let maxDigits = 999_999
+    package static let maxDigits = 999_999
 }

@@ -3,6 +3,8 @@
 // 0.15 with one digit after the decimal point is 0.2 (the half goes to the even digit),
 // and not 0.1, which the binary value of 0.15 (0.1499999...) would give.
 
+import ICU4S
+
 /// How to round. The names are those of ICU4C.
 public enum RoundingMode: Sendable {
     /// To the next number toward positive infinity.
@@ -29,36 +31,36 @@ package struct DecimalQuantity: Sendable {
     private(set) var digits: [UInt8] = []
     /// The power of 10 of the least significant digit. 0 for the value zero.
     private(set) var scale = 0
-    var isNegative = false
+    package var isNegative = false
     /// A plus sign (DecimalNumber's sign `.positive`): the formatter writes it as with the sign display `.always`.
-    var plusSign = false
-    var isInfinite = false
-    var isNaN = false
+    package var plusSign = false
+    package var isInfinite = false
+    package var isNaN = false
     /// The fewest digits to show before and after the decimal point.
-    var minInteger = 0
-    var minFraction = 0
+    package var minInteger = 0
+    package var minFraction = 0
     /// The exponent that a notation took out of the number (scientific, compact), for the plural rules.
-    var exponent = 0
+    package var exponent = 0
 
-    var precision: Int { digits.count }
-    var isZeroish: Bool { digits.isEmpty }
+    package var precision: Int { digits.count }
+    package var isZeroish: Bool { digits.isEmpty }
     /// The power of 10 of the most significant digit. Only for a value that is not zero.
-    var magnitude: Int { scale + digits.count - 1 }
+    package var magnitude: Int { scale + digits.count - 1 }
 
     private func digit(atPosition position: Int) -> UInt8 {
         position >= 0 && position < digits.count ? digits[position] : 0
     }
 
     /// The digit at a power of 10: 0 where the number has none.
-    func digit(_ magnitude: Int) -> UInt8 { digit(atPosition: magnitude - scale) }
+    package func digit(_ magnitude: Int) -> UInt8 { digit(atPosition: magnitude - scale) }
 
     /// The highest and the lowest power of 10 to show.
-    var upperDisplayMagnitude: Int { max(minInteger, scale + digits.count) - 1 }
-    var lowerDisplayMagnitude: Int { min(-minFraction, scale) }
+    package var upperDisplayMagnitude: Int { max(minInteger, scale + digits.count) - 1 }
+    package var lowerDisplayMagnitude: Int { min(-minFraction, scale) }
 
-    init() {}
+    package init() {}
 
-    init(_ value: Int) {
+    package init(_ value: Int) {
         isNegative = value < 0
         var left = value.magnitude
         while left > 0 {
@@ -128,7 +130,7 @@ package struct DecimalQuantity: Sendable {
     }
 
     /// Multiplies by a power of 10.
-    mutating func adjustMagnitude(_ delta: Int) {
+    package mutating func adjustMagnitude(_ delta: Int) {
         if !digits.isEmpty { scale += delta }
     }
 
@@ -143,7 +145,7 @@ package struct DecimalQuantity: Sendable {
     }
 
     /// Keeps at most this many digits before the decimal point: the higher ones are cut off (12345 with 3 is 345).
-    mutating func applyMaxInteger(_ maximum: Int) {
+    package mutating func applyMaxInteger(_ maximum: Int) {
         guard !digits.isEmpty else { return }
         if maximum <= scale {
             digits = []
@@ -175,7 +177,7 @@ package struct DecimalQuantity: Sendable {
     }
 
     /// Rounds to a power of 10: -2 keeps 2 digits after the decimal point. `nickel`: to 5 of that power (0.05).
-    mutating func round(toMagnitude magnitude: Int, _ mode: RoundingMode, nickel: Bool = false) {
+    package mutating func round(toMagnitude magnitude: Int, _ mode: RoundingMode, nickel: Bool = false) {
         // The digits below this position are rounded away.
         guard magnitude > Int.min / 2 else { return }
         let position = magnitude - scale
@@ -233,7 +235,7 @@ package struct DecimalQuantity: Sendable {
     }
 
     /// Rounds to a multiple of an increment: 5 at the magnitude -2 is 0.05.
-    mutating func round(toIncrement increment: UInt64, magnitude: Int, _ mode: RoundingMode) {
+    package mutating func round(toIncrement increment: UInt64, magnitude: Int, _ mode: RoundingMode) {
         guard !digits.isEmpty, increment > 0 else { return }
         // The value divided by the increment, down to 2 digits after the decimal point; a rest that is not zero is one
         // more digit, so the rounding is exact.
@@ -280,7 +282,7 @@ package struct DecimalQuantity: Sendable {
     }
 
     /// Multiplies by another number, digit by digit: the result is exact.
-    mutating func multiply(by other: DecimalQuantity) {
+    package mutating func multiply(by other: DecimalQuantity) {
         guard !isNaN, !isInfinite, !other.isNaN, !other.isInfinite else { return }
         if other.isNegative { isNegative.toggle() }
         if digits.isEmpty { return }
@@ -331,5 +333,22 @@ package struct DecimalQuantity: Sendable {
         if digits.isEmpty { return isNegative ? -0.0 : 0 }
         let text = String(decoding: digits.reversed().map { $0 + 48 }, as: UTF8.self) + "e\(scale)"
         return (isNegative ? -1 : 1) * (Double(text) ?? 0)
+    }
+}
+
+extension DecimalQuantity {
+    /// What the plural rules look at, for the number as it will be written. With an exponent that a notation took
+    /// out of the number, the digits are those of the whole number (1.2 with the exponent 6 is 1200000).
+    package func pluralOperands() -> PluralOperands {
+        var digits: [UInt8] = []
+        if !isZeroish {
+            var magnitude = self.magnitude
+            while magnitude >= lowerDisplayMagnitudeOfDigits {
+                digits.append(digit(magnitude))
+                magnitude -= 1
+            }
+        }
+        return PluralOperands(digits: digits, scale: (isZeroish ? 0 : lowerDisplayMagnitudeOfDigits) + exponent,
+                              visibleFraction: max(0, -lowerDisplayMagnitude - exponent), exponent: exponent)
     }
 }

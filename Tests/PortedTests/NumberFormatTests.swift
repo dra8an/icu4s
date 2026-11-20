@@ -6,6 +6,9 @@ import Foundation
 import Testing
 @testable import ICU4S
 @testable import Numbers
+@testable import CompactNumbers
+@testable import Currencies
+@testable import NumberSkeletons
 import TestSupport
 
 /// ICU4C's DecimalFormat, for the tests: a locale, the properties, and a currency that is set.

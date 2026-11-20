@@ -428,3 +428,10 @@ them and each part is checked against ICU4C's output.
 - [x] S4 (2026-11-20). One form of each initializer of the new formatters (`locale:` with a string, a Foundation `Locale` or `.de`), `@_alwaysEmitIntoClient`; the same for the currency, the unit and the zone. `DateTimeFormatter` and `DateRangeFormatter` take a calendar that the code names, Gregorian by default.
 - [x] S5 (2026-11-20). `check-example.sh`: the cases of values at run time without a list now get the defaults; case 12 uses the one-form calls with values at run time and values that the data does not have. README. The initializers call the data structs, which the test targets do not link, so the example apps are their test.
 
+## Number formatting in modules (2026-11-20, decisions 116, 117)
+
+- [x] B1. A benchmark of number formatting (`Scripts/bench-numbers.py`): the size of an app for each formatter and the speed. Baseline at 9c95442: every formatter 236 KB, units 423 KB.
+- [x] B2. The names without ICU (decision 116).
+- [x] B3. `Numbers` split into a core and `CompactNumbers`, `Currencies`, `NumberSkeletons` (decision 117), with no code copied: decimal, percent, scientific 140 KB, compact 174 KB, currency 192 KB; the speed the same. All tests pass; the example apps as before.
+- [ ] B4. The lower layer (265 KB) and units (436 KB) grew: find why (code across modules) and bring them back.
+

@@ -5,7 +5,9 @@
 // i18n/number_mapper.cpp: oldToNew), also where they are odd, because the text must be the same.
 
 import CData
+import Currencies
 import ICU4S
+import Numbers
 
 /// The styles of a locale for a number. The decimal style has at most 3 digits after the decimal point in most
 /// locales (the default settings of `NumberOptions` have 6); the percent style multiplies by 100.
@@ -23,51 +25,51 @@ public enum CurrencyStyle: Int, Sendable {
 
 /// The properties of ICU4C's `DecimalFormat` (i18n/number_decimfmtprops.h): what a pattern says, and what the
 /// setters of `DecimalFormat` change after it. -1 and nil: not set.
-struct DecimalFormatProperties: Sendable {
+package struct DecimalFormatProperties: Sendable {
     /// The use of the currency (`setCurrencyUsage`): cash or not.
-    var currencyCash: Bool?
-    var decimalSeparatorAlwaysShown = false
-    var exponentSignAlwaysShown = false
-    var currencyAsDecimal = false
-    var formatWidth = -1
-    var groupingSize = -1
-    var groupingUsed = true
-    var magnitudeMultiplier = 0
-    var maximumFractionDigits = -1
-    var maximumIntegerDigits = -1
-    var maximumSignificantDigits = -1
-    var minimumExponentDigits = -1
-    var minimumFractionDigits = -1
+    package var currencyCash: Bool?
+    package var decimalSeparatorAlwaysShown = false
+    package var exponentSignAlwaysShown = false
+    package var currencyAsDecimal = false
+    package var formatWidth = -1
+    package var groupingSize = -1
+    package var groupingUsed = true
+    package var magnitudeMultiplier = 0
+    package var maximumFractionDigits = -1
+    package var maximumIntegerDigits = -1
+    package var maximumSignificantDigits = -1
+    package var minimumExponentDigits = -1
+    package var minimumFractionDigits = -1
     /// -2: that of the locale; -3: that of the locale, but at least 2.
-    var minimumGroupingDigits = -1
-    var minimumIntegerDigits = -1
-    var minimumSignificantDigits = -1
-    var multiplier = 1
+    package var minimumGroupingDigits = -1
+    package var minimumIntegerDigits = -1
+    package var minimumSignificantDigits = -1
+    package var multiplier = 1
     /// A power of 10 to multiply by, beside the multiplier (`setMultiplierScale`).
-    var multiplierScale = 0
+    package var multiplierScale = 0
     /// The text around the number as the setters give it (plain text), and as the pattern gives it (with quotes and signs).
-    var negativePrefix: String?
-    var negativePrefixPattern: String?
-    var negativeSuffix: String?
-    var negativeSuffixPattern: String?
-    var padPosition: Int?
-    var padString: String?
-    var positivePrefix: String?
-    var positivePrefixPattern: String?
-    var positiveSuffix: String?
-    var positiveSuffixPattern: String?
-    var roundingIncrement = 0.0
-    var roundingMode: RoundingMode?
-    var secondaryGroupingSize = -1
-    var signAlwaysShown = false
+    package var negativePrefix: String?
+    package var negativePrefixPattern: String?
+    package var negativeSuffix: String?
+    package var negativeSuffixPattern: String?
+    package var padPosition: Int?
+    package var padString: String?
+    package var positivePrefix: String?
+    package var positivePrefixPattern: String?
+    package var positiveSuffix: String?
+    package var positiveSuffixPattern: String?
+    package var roundingIncrement = 0.0
+    package var roundingMode: RoundingMode?
+    package var secondaryGroupingSize = -1
+    package var signAlwaysShown = false
 
     /// When the digits of a pattern do not count: the currency gives them.
-    enum IgnoreRounding { case never, ifCurrency, always }
+    package enum IgnoreRounding { case never, ifCurrency, always }
 
-    init() {}
+    package init() {}
 
     /// nil for a pattern with an error.
-    init?(pattern: String, ignoreRounding: IgnoreRounding = .ifCurrency) {
+    package init?(pattern: String, ignoreRounding: IgnoreRounding = .ifCurrency) {
         // An empty pattern gives the default properties, as in ICU4C (parseToExistingPropertiesImpl).
         if pattern.isEmpty { return }
         guard let parsed = NumberPattern(pattern) else { return nil }
@@ -75,7 +77,7 @@ struct DecimalFormatProperties: Sendable {
     }
 
     /// PatternParser::patternInfoToProperties of ICU4C.
-    mutating func apply(_ pattern: NumberPattern, ignoreRounding rule: IgnoreRounding) {
+    package mutating func apply(_ pattern: NumberPattern, ignoreRounding rule: IgnoreRounding) {
         let positive = pattern.positive
         let ignoreRounding = rule == .always || (rule == .ifCurrency && positive.hasCurrencySign)
         if positive.grouping.secondary != -1 {
@@ -140,45 +142,45 @@ struct DecimalFormatProperties: Sendable {
 
     // The setters of DecimalFormat (i18n/decimfmt.cpp): of a least and a most that do not agree, the last one set counts.
 
-    mutating func setMinimumIntegerDigits(_ value: Int) {
+    package mutating func setMinimumIntegerDigits(_ value: Int) {
         if maximumIntegerDigits >= 0 && maximumIntegerDigits < value { maximumIntegerDigits = value }
         minimumIntegerDigits = value
     }
 
-    mutating func setMaximumIntegerDigits(_ value: Int) {
+    package mutating func setMaximumIntegerDigits(_ value: Int) {
         if minimumIntegerDigits >= 0 && minimumIntegerDigits > value { minimumIntegerDigits = value }
         maximumIntegerDigits = value
     }
 
-    mutating func setMinimumFractionDigits(_ value: Int) {
+    package mutating func setMinimumFractionDigits(_ value: Int) {
         if maximumFractionDigits >= 0 && maximumFractionDigits < value { maximumFractionDigits = value }
         minimumFractionDigits = value
     }
 
-    mutating func setMaximumFractionDigits(_ given: Int) {
+    package mutating func setMaximumFractionDigits(_ given: Int) {
         let value = min(given, 999)
         if minimumFractionDigits >= 0 && minimumFractionDigits > value { minimumFractionDigits = value }
         maximumFractionDigits = value
     }
 
-    mutating func setSignificantDigitsUsed(_ used: Bool) {
+    package mutating func setSignificantDigitsUsed(_ used: Bool) {
         // Nothing to do when they are used already, or not used already.
         if used == (minimumSignificantDigits != -1 || maximumSignificantDigits != -1) { return }
         (minimumSignificantDigits, maximumSignificantDigits) = used ? (1, 6) : (-1, -1)
     }
 
-    mutating func setMinimumSignificantDigits(_ value: Int) {
+    package mutating func setMinimumSignificantDigits(_ value: Int) {
         if maximumSignificantDigits >= 0 && maximumSignificantDigits < value { maximumSignificantDigits = value }
         minimumSignificantDigits = value
     }
 
-    mutating func setMaximumSignificantDigits(_ value: Int) {
+    package mutating func setMaximumSignificantDigits(_ value: Int) {
         if minimumSignificantDigits >= 0 && minimumSignificantDigits > value { minimumSignificantDigits = value }
         maximumSignificantDigits = value
     }
 
     /// A multiplier that is a power of 10 moves the digits; another one multiplies.
-    mutating func setMultiplier(_ given: Int) {
+    package mutating func setMultiplier(_ given: Int) {
         let multiplier = given == 0 ? 1 : given
         var delta = 0, value = multiplier
         while value != 1 {
@@ -190,23 +192,18 @@ struct DecimalFormatProperties: Sendable {
         (magnitudeMultiplier, self.multiplier) = delta != -1 ? (delta, 1) : (0, multiplier)
     }
 
-    mutating func setPadCharacter(_ text: String) {
+    package mutating func setPadCharacter(_ text: String) {
         padString = text.unicodeScalars.first.map { String($0) }
     }
 
-    mutating func setScientificNotation(_ used: Bool) {
+    package mutating func setScientificNotation(_ used: Bool) {
         minimumExponentDigits = used ? 1 : -1
     }
 }
 
 extension NumberPattern {
-    init(positive: Part, negative: Part?) {
-        self.positive = positive
-        self.negative = negative
-    }
-
     /// The length of the text around a number, without its quotes (AffixUtils::estimateLength of ICU4C).
-    static func estimateLength(_ affix: String) -> Int {
+    package static func estimateLength(_ affix: String) -> Int {
         var count = 0
         let scalars = Array(affix.unicodeScalars)
         var index = 0
@@ -222,7 +219,7 @@ extension NumberPattern {
     }
 
     /// Plain text as the text around a number in a pattern: the signs in quotes (AffixUtils::escape of ICU4C).
-    static func escapeAffix(_ text: String) -> String {
+    package static func escapeAffix(_ text: String) -> String {
         var out = String.UnicodeScalarView(), quoted = false
         for scalar in text.unicodeScalars {
             switch scalar {
@@ -241,7 +238,7 @@ extension NumberPattern {
     }
 
     /// One half of a pattern with only the text around the number: the signs that are in it, outside of quotes.
-    static func affixPart(prefix: String, suffix: String) -> Part {
+    package static func affixPart(prefix: String, suffix: String) -> Part {
         var part = Part()
         (part.prefix, part.suffix) = (prefix, suffix)
         for text in [prefix, suffix] {
@@ -275,9 +272,40 @@ extension NumberOptions {
         decimalFormat = properties
     }
 
+    /// The properties of a formatter that is made from a pattern, as those of ICU4C's DecimalFormat. They become
+    /// settings when the formatter is made (the digits of a currency are known only then): the core keeps them in
+    /// `formatState`, and calls `resolver`.
+    package var decimalFormat: DecimalFormatProperties? {
+        get { formatState as? DecimalFormatProperties }
+        set {
+            formatState = newValue
+            resolver = newValue == nil && patternStyle == nil ? nil : NumberOptions.resolveFormat
+        }
+    }
+
+    /// A style of the locale (`NumberStyle`, `CurrencyStyle`): its pattern gives the settings when the formatter is made.
+    package mutating func useStyle(_ item: Int) {
+        patternStyle = item
+        resolver = NumberOptions.resolveFormat
+    }
+
+    /// What the core calls when it makes the formatter: the pattern of a style becomes the properties, and the
+    /// properties become settings.
+    package static let resolveFormat: @Sendable (inout NumberOptions, NumberOptionsContext) -> Void = { options, context in
+        if let item = options.patternStyle, let pattern = context.localePattern(item).flatMap(NumberPattern.init) {
+            // The pattern of a currency style says nothing about the digits: the currency does.
+            var properties = DecimalFormatProperties()
+            properties.apply(pattern, ignoreRounding: item >= 3 ? .always : .ifCurrency)
+            options.formatState = properties
+        }
+        if let properties = options.formatState as? DecimalFormatProperties {
+            options.resolve(properties, hasCurrency: context.hasCurrency, currencyDigits: context.currencyDigits)
+        }
+    }
+
     /// Takes the settings of the properties of a DecimalFormat (NumberPropertyMapper::oldToNew of ICU4C).
     /// `hasCurrency`: the formatter has a currency. `currencyDigits`: the digits of that currency, for cash or not.
-    mutating func resolve(_ properties: DecimalFormatProperties, hasCurrency: Bool, currencyDigits: (Bool) -> Int) {
+    package mutating func resolve(_ properties: DecimalFormatProperties, hasCurrency: Bool, currencyDigits: (Bool) -> Int) {
         // The text around the number: what a setter gave, else what the pattern gave.
         let positivePattern = properties.positivePrefixPattern, positiveSuffixPattern = properties.positiveSuffixPattern
         let positivePrefix = properties.positivePrefix.map(NumberPattern.escapeAffix) ?? positivePattern ?? ""
@@ -410,14 +438,14 @@ extension NumberFormat {
     /// A formatter for a style of a locale that the code names.
     public func formatter(style: NumberStyle, in locale: LocaleIdentifier) -> NumberOptionsFormatter {
         var options = NumberOptions()
-        options.patternStyle = style.rawValue
+        options.useStyle(style.rawValue)
         return resolve(options, String(cString: locale.identifier))
     }
 
     /// A formatter for a style of a locale that is known only at run time.
     public func formatter(style: NumberStyle, inLocaleIdentifier identifier: String) -> NumberOptionsFormatter {
         var options = NumberOptions()
-        options.patternStyle = style.rawValue
+        options.useStyle(style.rawValue)
         return resolve(options, identifier)
     }
 
@@ -436,14 +464,14 @@ extension CurrencyFormat {
     /// A formatter for a currency style of a locale, with a currency and a locale that the code names.
     public func formatter(style: CurrencyStyle, currency: CurrencyIdentifier, in locale: LocaleIdentifier) -> NumberOptionsFormatter {
         var options = NumberOptions()
-        options.patternStyle = style.rawValue
+        options.useStyle(style.rawValue)
         return resolve(String(cString: currency.code), options, String(cString: locale.identifier))
     }
 
     /// A formatter for a currency style of a locale, with a currency and a locale that are known only at run time.
     public func formatter(style: CurrencyStyle, currencyCode: String, inLocaleIdentifier identifier: String) -> NumberOptionsFormatter {
         var options = NumberOptions()
-        options.patternStyle = style.rawValue
+        options.useStyle(style.rawValue)
         return resolve(currencyCode, options, identifier)
     }
 

@@ -3,6 +3,8 @@
 // NumberOptionsFormatter: what both ends have is written once as `collapse` says, and 2 equal numbers give what
 // `identityFallback` says.
 
+import CompactNumbers
+import Currencies
 import ICU4S
 import Numbers
 

@@ -29,12 +29,12 @@ CASES = {
     "reference": ([], None, None),
     "decimal": (["Numbers"], 'DecimalFormatter(locale: place)', "f.format(n)"),
     "percent": (["Numbers"], 'PercentFormatter(locale: place)', "f.format(n)"),
-    "currency": (["Numbers"], 'CurrencyFormatter(currency: "EUR", locale: place)', "f.format(n)"),
-    "compact": (["Numbers"], 'CompactDecimalFormatter(locale: place)', "f.format(n)"),
+    "currency": (["Numbers", "Currencies"], 'CurrencyFormatter(currency: "EUR", locale: place)', "f.format(n)"),
+    "compact": (["Numbers", "CompactNumbers"], 'CompactDecimalFormatter(locale: place)', "f.format(n)"),
     "scientific": (["Numbers"], 'ScientificFormatter(locale: place)', "f.format(n)"),
     "units": (["Numbers", "Units"], 'UnitsFormatter(unit: "meter", locale: place)', "f.format(n)"),
     # The lower layer: the formatter of a skeleton, with the number as a decimal text (it has no DecimalNumber).
-    "skeleton": (["Numbers"], 'NumberFormat.tables.formatter(NumberOptions(skeleton: ".00 group-auto")!, inLocaleIdentifier: place)',
+    "skeleton": (["Numbers", "NumberSkeletons"], 'NumberFormat.tables.formatter(NumberOptions(skeleton: ".00 group-auto")!, inLocaleIdentifier: place)',
                  'f.format(decimal: n.description) ?? ""'),
 }
 ALL = ["decimal", "percent", "currency", "compact", "scientific", "units", "skeleton"]

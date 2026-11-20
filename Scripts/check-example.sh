@@ -113,8 +113,8 @@ echo "the app: $(stat -f%z work/ZoneApp/.build/release/DemoApp) bytes"
 echo
 echo "== 9. An app that writes amounts of money =="
 copy_app MoneyApp
-sed -i '' 's|dependencies: \[.product(name: "ICU4S", package: "icu4s"), "DemoAppICUData"\]|dependencies: [.product(name: "ICU4S", package: "icu4s"), .product(name: "Numbers", package: "icu4s"), "DemoAppICUData"]|' work/MoneyApp/Package.swift
-sed -i '' 's|^import ICU4S$|import ICU4S\nimport Numbers|' work/MoneyApp/Sources/DemoApp/main.swift
+sed -i '' 's|dependencies: \[.product(name: "ICU4S", package: "icu4s"), "DemoAppICUData"\]|dependencies: [.product(name: "ICU4S", package: "icu4s"), .product(name: "Numbers", package: "icu4s"), .product(name: "Currencies", package: "icu4s"), "DemoAppICUData"]|' work/MoneyApp/Package.swift
+sed -i '' 's|^import ICU4S$|import ICU4S\nimport Numbers\nimport Currencies|' work/MoneyApp/Sources/DemoApp/main.swift
 cat >> work/MoneyApp/Sources/DemoApp/main.swift <<'SWIFT'
 print("de money: " + CurrencyFormat.tables.formatter(currency: .eur, in: .de).format(1234.5))
 print("de number: " + NumberFormat.tables.formatter(in: .de).format(1234.5))
@@ -185,8 +185,8 @@ echo "the app: $(stat -f%z work/NamesApp/.build/release/DemoApp) bytes"
 echo
 echo "== 12. An app of the new building blocks (decisions 108, 109, 112): one form of each call, values at run time =="
 copy_app FieldSetApp
-sed -i '' 's|dependencies: \[.product(name: "ICU4S", package: "icu4s"), "DemoAppICUData"\]|dependencies: [.product(name: "ICU4S", package: "icu4s"), .product(name: "Dates", package: "icu4s"), .product(name: "DateTimeFormats", package: "icu4s"), .product(name: "Numbers", package: "icu4s"), .product(name: "Units", package: "icu4s"), "DemoAppICUData"]|' work/FieldSetApp/Package.swift
-sed -i '' 's|^import ICU4S$|import ICU4S\nimport Dates\nimport DateTimeFormats\nimport Numbers\nimport Units|' work/FieldSetApp/Sources/DemoApp/main.swift
+sed -i '' 's|dependencies: \[.product(name: "ICU4S", package: "icu4s"), "DemoAppICUData"\]|dependencies: [.product(name: "ICU4S", package: "icu4s"), .product(name: "Dates", package: "icu4s"), .product(name: "DateTimeFormats", package: "icu4s"), .product(name: "Numbers", package: "icu4s"), .product(name: "Currencies", package: "icu4s"), .product(name: "Units", package: "icu4s"), "DemoAppICUData"]|' work/FieldSetApp/Package.swift
+sed -i '' 's|^import ICU4S$|import ICU4S\nimport Dates\nimport DateTimeFormats\nimport Numbers\nimport Currencies\nimport Units|' work/FieldSetApp/Sources/DemoApp/main.swift
 cat >> work/FieldSetApp/Sources/DemoApp/main.swift <<'SWIFT'
 // The locale, the currency, the unit and the zone of the last 4 arguments, at run time; else the same values as literals.
 let given = Array(CommandLine.arguments.dropFirst())

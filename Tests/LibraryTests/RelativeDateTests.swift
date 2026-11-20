@@ -6,6 +6,9 @@ import Testing
 @testable import ICU4S
 import RelativeDateStyles
 import Numbers
+import CompactNumbers
+import Currencies
+import NumberSkeletons
 import RelativeDates
 import TestSupport
 

@@ -2,6 +2,9 @@
 
 import ICU4S
 import Numbers
+import CompactNumbers
+import Currencies
+import NumberSkeletons
 import Units
 
 /// The formatter of the library for a number skeleton of ICU. nil: the library does not take the skeleton,
