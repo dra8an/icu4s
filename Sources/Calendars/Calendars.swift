@@ -10,7 +10,6 @@
 
 import CalendarComplex
 import CalendarCore
-import CalendarIslamic
 import CData
 import ICU4S
 
@@ -119,7 +118,7 @@ public func icu4sFieldsIslamicCivil(_ seconds: Double, _ offset: Int32, _ out: U
 
 @_cdecl("icu4s_fields_islamic_tbla")
 public func icu4sFieldsIslamicTbla(_ seconds: Double, _ offset: Int32, _ out: UnsafeMutablePointer<icu4s_date_fields>) {
-    out.pointee = islamic(IslamicTabular(epoch: .thursday), seconds, offset)
+    out.pointee = islamic(IslamicTabular(), seconds, offset)
 }
 
 @_cdecl("icu4s_fields_islamic_umalqura")

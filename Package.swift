@@ -5,7 +5,7 @@ import PackageDescription
 // It holds no data tables: each app brings its own, written by the tool `icu4s-data`.
 let package = Package(
     name: "icu4s",
-    platforms: [.macOS(.v15)],
+    platforms: [.macOS("27.0"), .iOS("27.0"), .tvOS("27.0"), .watchOS("27.0"), .visionOS("27.0")],
     products: [
         .library(name: "ICU4S", targets: ["ICU4S"]),
         .library(name: "Calendars", targets: ["Calendars"]),
@@ -33,14 +33,12 @@ let package = Package(
         .target(name: "CalendarComplex", dependencies: ["CalendarCore", "CalendarSimple"], path: "Sources/CalendarEngines/CalendarComplex"),
         .target(name: "AstronomicalEngine", dependencies: ["CalendarCore"], path: "Sources/CalendarEngines/AstronomicalEngine"),
         // The folder CalendarAstronomical of icu-swift is 2 targets here: the Islamic calendars need no astronomy.
-        .target(name: "CalendarIslamic", dependencies: ["CalendarCore", "CalendarSimple"], path: "Sources/CalendarEngines/CalendarAstronomical",
-                sources: ["IslamicTabular.swift", "IslamicUmmAlQura.swift", "IslamicAstronomical.swift"]),
         .target(name: "CalendarAstronomical", dependencies: ["CalendarCore", "CalendarSimple", "AstronomicalEngine"], path: "Sources/CalendarEngines/CalendarAstronomical",
                 sources: ["ChineseCalendar.swift", "PackedChineseYear.swift"]),
         // The library. It has the calendars that are built on the Gregorian calendar.
         .target(name: "ICU4S", dependencies: ["CData"]),
         // The functions of the other calendars. An app adds this product when it names one of them.
-        .target(name: "Calendars", dependencies: ["ICU4S", "CData", "CalendarCore", "CalendarComplex", "CalendarIslamic"]),
+        .target(name: "Calendars", dependencies: ["ICU4S", "CData", "CalendarCore", "CalendarComplex"]),
         // Number formatting. An app adds this product when it formats numbers; an app that formats only
         // dates does not get this code (the linker keeps all public code of a module that an app links).
         .target(name: "Numbers", dependencies: ["ICU4S", "CData"]),
@@ -66,7 +64,7 @@ let package = Package(
         // Conversion between Unicode and other charsets. A product of its own.
         .target(name: "Converters", dependencies: ["ICU4S", "CData"]),
         // Dates as values with Temporal arithmetic (decisions 102, 103): PlainDate, added, until.
-        .target(name: "Dates", dependencies: ["CalendarCore", "CalendarSimple", "CalendarComplex", "CalendarIslamic", "CalendarAstronomical"]),
+        .target(name: "Dates", dependencies: ["CalendarCore", "CalendarSimple", "CalendarComplex", "CalendarAstronomical"]),
         // The data set format, the cut and the manifest: what the tool and the tests share.
         .target(name: "DataKit"),
         // The tool of an app developer: update, check, emit.
