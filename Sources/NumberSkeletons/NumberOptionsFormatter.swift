@@ -239,7 +239,7 @@ public struct NumberOptionsFormatter: Sendable, NumberPiecesWriter {
             var copy = value
             round(&copy)
             let category = copy.isNaN || copy.isInfinite ? .other : pluralRules?.category(copy.pluralOperands()) ?? .other
-            affixSymbols.currency[2] = currency.name(category)
+            affixSymbols = affixSymbols.withCurrencyName(currency.name(category))
         }
         switch options.notation {
         case .simple:

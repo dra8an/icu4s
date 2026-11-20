@@ -149,7 +149,7 @@ extension NumberWriter {
     /// (NumberRangeDataSink of ICU4C). Looked up here, so that a formatter that writes no ranges does not carry it.
     var rangePattern: String {
         [numberingSystem, "latn"].lazy.compactMap { name in
-            numberingSystemCodes[name].flatMap { self.numbers.table.find(from: self.localeStart, key: $0 << 24 | 5 << 16).map { self.numbers.table.string($0.reference) } }
+            numberingSystemCode(name).flatMap { self.numbers.table.find(from: self.localeStart, key: $0 << 24 | 5 << 16).map { self.numbers.table.string($0.reference) } }
         }.first ?? "{0}\u{2013}{1}"
     }
 }

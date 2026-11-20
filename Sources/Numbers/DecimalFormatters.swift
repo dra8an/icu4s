@@ -137,7 +137,7 @@ extension NumberFormat {
     }
 
     /// The writer of numbers in a locale, with the table of numbers.
-    package func writer(_ request: NumberWriterRequest, _ locale: String) -> NumberWriter {
+    package func writer(_ request: consuming NumberWriterRequest, _ locale: String) -> NumberWriter {
         NumberWriter(numbers: NumbersTable(table: TableReader(table: self.numbers, locales: self.locales, kind: 3, name: "numbers")), locale: locale, request)
     }
 }

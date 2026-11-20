@@ -1,7 +1,8 @@
 // A number pattern of CLDR ("#,##0.00 ¤;(#,##0.00 ¤)"), read as ICU4C reads it
 // (i18n/number_patternstring.cpp, i18n/number_affixutils.cpp).
 
-package struct NumberPattern: Sendable {
+/// A final class (the rule on types in CLAUDE.md): a pattern is made once and then only read, and a copy is one reference.
+package final class NumberPattern: Sendable {
     /// One half of a pattern: the part for positive numbers, or the part after ";" for negative numbers.
     package struct Part: Sendable {
         /// The text before and after the digits, as it is in the pattern (with quotes and signs).
@@ -37,8 +38,8 @@ package struct NumberPattern: Sendable {
         package init() {}
     }
 
-    package var positive = Part()
-    package var negative: Part?
+    package let positive: Part
+    package let negative: Part?
 
     /// A pattern from its 2 parts (the module NumberSkeletons makes one from the properties of a DecimalFormat).
     package init(positive: Part, negative: Part?) {
@@ -50,15 +51,17 @@ package struct NumberPattern: Sendable {
     package init?(_ pattern: String) {
         var parser = Parser(scalars: Array(pattern.unicodeScalars))
         guard let positive = parser.part() else { return nil }
-        self.positive = positive
+        var negative: Part?
         if parser.peek == ";" {
             parser.offset += 1
             if parser.peek != nil {
-                guard let negative = parser.part() else { return nil }
-                self.negative = negative
+                guard let part = parser.part() else { return nil }
+                negative = part
             }
         }
         if parser.peek != nil { return nil }
+        self.positive = positive
+        self.negative = negative
     }
 
     private struct Parser {
@@ -237,14 +240,27 @@ public enum SignDisplay: Sendable {
 }
 
 /// The symbols that take the place of the signs of a pattern.
-package struct NumberAffixSymbols: Sendable {
-    package var minus = "-"
-    package var plus = "+"
-    package var percent = "%"
-    package var perMille = "\u{2030}"
-    package var approximately = "~"
+/// A final class (the rule on types in CLAUDE.md): made once for a writer, and then only read.
+package final class NumberAffixSymbols: Sendable {
+    package let minus: String
+    package let plus: String
+    package let percent: String
+    package let perMille: String
+    package let approximately: String
     /// The text for 1 to 5 currency signs: the symbol, the ISO code, the long name, the formal symbol, the narrow symbol.
-    package var currency: [String] = ["\u{A4}", "XXX", "XXX"]
+    package let currency: [String]
+
+    package init(minus: String = "-", plus: String = "+", percent: String = "%", perMille: String = "\u{2030}",
+                 approximately: String = "~", currency: [String] = ["\u{A4}", "XXX", "XXX"]) {
+        (self.minus, self.plus, self.percent, self.perMille, self.approximately, self.currency) = (minus, plus, percent, perMille, approximately, currency)
+    }
+
+    /// The same symbols with another long name of the currency (the name in the plural form of one number).
+    package func withCurrencyName(_ name: String) -> NumberAffixSymbols {
+        var texts = currency
+        texts[2] = name
+        return NumberAffixSymbols(minus: minus, plus: plus, percent: percent, perMille: perMille, approximately: approximately, currency: texts)
+    }
 }
 
 extension NumberPattern {

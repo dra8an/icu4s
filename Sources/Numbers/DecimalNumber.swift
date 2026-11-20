@@ -67,7 +67,7 @@ public struct DecimalNumber: Sendable, Hashable, CustomStringConvertible, Lossle
         let mantissa = bytes.prefix { $0 != UInt8(ascii: "e") && $0 != UInt8(ascii: "E") }
         var exponent = 0
         if mantissa.count < bytes.count {
-            guard let value = Int(String(decoding: bytes[(mantissa.count + 1)...], as: UTF8.self)) else { return nil }
+            guard let value = decimalInteger(bytes[(mantissa.count + 1)...]) else { return nil }
             exponent = value
         }
         let point = mantissa.firstIndex(of: UInt8(ascii: ".")) ?? mantissa.endIndex

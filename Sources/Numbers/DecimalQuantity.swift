@@ -102,7 +102,7 @@ package struct DecimalQuantity: Sendable {
             } else if byte == UInt8(ascii: "."), !seenPoint {
                 seenPoint = true
             } else if byte == UInt8(ascii: "e") || byte == UInt8(ascii: "E") {
-                guard let value = Int(String(decoding: bytes[(index + 1)...], as: UTF8.self)) else { return false }
+                guard let value = decimalInteger(bytes[(index + 1)...]) else { return false }
                 exponent = value
                 break
             } else {

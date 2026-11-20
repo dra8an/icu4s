@@ -14,6 +14,13 @@ ICU 4 Swift: a modular, pure-Swift ICU. An app ships exactly the data it uses: d
 ## Rules of the project
 
 - **No Foundation in the library** (the user's rule, decision 114): the library modules import only the Swift standard library and the C library (`Darwin`, `Glibc`, ... for mathematics). Swift lets an import of one file serve the other files of its module, so check with `grep -rln "import Foundation" Sources` (only the data tool, `icu4s-verify` and `TestSupport` may have it). The data tool and the tests may use Foundation: they do not ship in an app.
+- **No per-type copy code** (the user's strict rule, 2026-11-20). For every struct that holds a `String`, an `Array`, a class reference or an `any` value, Swift writes copy and destroy functions (value witnesses), and an app keeps them even if nothing calls them: they were 14 KB of the 65 KB of code of the decimal formatter. So:
+  - What is made once and then only read (formatters' state, writers, patterns, parsed table data, the facts of a currency) is a `final class` with only `let`s.
+  - What is made on every call (a number, its pieces, the fields of a date) is a struct of plain numbers (`Int`, `Bool`, offsets into a table): such structs share the runtime's copy code. Allocations on that path make formatting slower.
+  - A value that is only passed into an initializer (settings of a writer) is `~Copyable`, or its fields are parameters.
+  - Public values that a caller changes and compares (`DecimalNumber`, `PlainDate`, identifiers) stay structs; keep their stored fields few and plain.
+  - A public struct whose only field is one class reference (a formatter around its writer) costs nothing.
+  - Check a new type with the benchmark (`assignWithCopy for <Type>` in `nm` of the app).
 - **Data size comes first.** Storage may be limited, not only memory. A feature that adds data must say how many bytes, and an app must get only what it calls.
 - **The bar is ICU4C 80 (CLDR 49).** Take expected values from ICU4C's output (the oracles below), never from memory or by hand. Port ICU4C's own tests. Where we differ, record it in `known-differences.md`.
 - **Never rewrite the user's design documents of 2026-10-19.** A change of design goes into a new document that says it extends the old one.
@@ -67,6 +74,7 @@ A component writes `Verification/results/<component>.txt` and its golden files (
 - **Keep comments and documents in plain, simple English sentences**, as the existing files are written.
 - **No `ICU` or `ICU4S` prefix on file, type and module names** (the user's rule, decision 100): `NumberOptions`, `Converter`, the module `Numbers`. Only the core module `ICU4S` keeps it. A type whose plain name Foundation has gets a name that says what it is, not a prefix (decision 116): `LocaleIdentifier`, `TimeZoneRules`, `DatePatternFormatter`, `NumberOptionsFormatter`, `DateIntervalSkeletonFormatter`. A type may not have the name of its module.
 - **Measure number formatting with `python3 -I -B Scripts/bench-numbers.py --internalize`** before and after a change of the number code: the size of an app for each formatter and the speed (`Verification/benchmarks/`), built as an app should build. Without `-internalize-at-link`, swiftc marks all public and package code "no dead strip" and an app keeps all of each module it links (PROGRESS B6); with it, the linker drops what is not called, but type metadata and conformances stay, so a part that not every formatter needs still belongs outside the core (decisions 117, 119).
+- **Run only the tests of the code you changed.** For the number code: `Scripts/test-numbers.sh` (seconds). The whole `swift test` (2 minutes) is for the end of a piece of work, and only after asking the user.
 - **Check work in progress against ICU4C on a sample of locales** (seconds): run `.build/release/icu4s-verify <check>` with a few locales, in the order of `work/verify/locales.txt`, and compare with the lines of those locales in `work/verify/*-icu.txt`. The full `Scripts/verify-icu4c.sh` takes long: ask the user before it.
 - **Measure the size of an app with clean builds.** `Scripts/check-example.sh` builds each example app incrementally, and its sizes can be off by 20 KB from a clean build. To compare 2 commits, build the same example app clean against each (a git worktree of the old commit, the app's `Package.swift` pointing at it).
 

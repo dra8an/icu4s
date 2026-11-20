@@ -202,7 +202,7 @@ extension NumberOptions {
             }
             return "scale"
         case "numbering-system":
-            guard stemOptions.count == 1, numberingSystemCodes[stemOptions[0]] != nil else { return nil }
+            guard stemOptions.count == 1, numberingSystemCode(String(stemOptions[0])) != nil else { return nil }
             numberingSystem = stemOptions[0]
             return "numbering system"
         case "latin":

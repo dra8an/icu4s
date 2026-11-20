@@ -150,7 +150,7 @@ package struct NumbersTable: Sendable {
         case "native": item = 1
         case "traditional", "traditio": item = 2    // "traditio": the form of BCP 47 (a subtag has up to 8 letters)
         case "finance": item = 3
-        case let name? where numberingSystemCodes[name] != nil: return name
+        case let name? where numberingSystemCode(name) != nil: return name
         default: item = 0
         }
         while true {
@@ -164,7 +164,7 @@ package struct NumbersTable: Sendable {
     /// A system with no symbol of its own in the locale and its parents has the symbol of "latn".
     package func symbol(_ item: Int, system: String, from start: Int?) -> String? {
         for name in system == "latn" ? ["latn"] : [system, "latn"] {
-            guard let code = numberingSystemCodes[name] else { continue }
+            guard let code = numberingSystemCode(name) else { continue }
             if let found = table.find(from: start, key: code << 24 | 2 << 16 | item) { return table.string(found.reference) }
         }
         return nil
@@ -173,7 +173,7 @@ package struct NumbersTable: Sendable {
     /// The rules of a numbering system that is written by rules ("hant", "armn"; set 6 in root). nil for a system with
     /// digits, one written by hand, or one whose rules a cut left out.
     package func ruleText(of system: String) -> String? {
-        guard let code = numberingSystemCodes[system], let root = table.locales.locale("und".utf8),
+        guard let code = numberingSystemCode(system), let root = table.locales.locale("und".utf8),
               let reference = table.reference(locale: root, key: code << 24 | 6 << 16) else { return nil }
         return table.string(reference)
     }
@@ -196,7 +196,7 @@ package struct NumbersTable: Sendable {
     /// gives the digits of ASCII, or its own rule (see `Digits.text`).
     package func digits(of system: String, from start: Int?) -> Digits {
         var result = Digits(system: system, digits: nil)
-        if system != "latn", let code = numberingSystemCodes[system], let root = table.locales.locale("und".utf8),
+        if system != "latn", let code = numberingSystemCode(system), let root = table.locales.locale("und".utf8),
            let reference = table.reference(locale: root, key: code << 24 | 1 << 16) {
             let digits = table.string(reference).map(String.init)
             if digits.count == 10 { result = Digits(system: system, digits: digits) }
@@ -207,15 +207,66 @@ package struct NumbersTable: Sendable {
     }
 }
 
-/// The codes of the numbering systems. The same list as in DataBuild/tables.py. A code never changes.
-package let numberingSystemCodes: [String: Int] = {
-    let names = """
+/// The names of the numbering systems, in the order of their codes (1 is adlm). The same list as in DataBuild/tables.py.
+/// A code never changes.
+private let numberingSystemNames = """
         adlm ahom arab arabext armn armnlow bali beng bhks brah cakm cham cyrl deva diak ethi fullwide gara geor gong
         gonm grek greklow gujr gukh guru hanidays hanidec hans hansfin hant hantfin hebr hmng hmnp java jpan jpanfin
         jpanyear kali kawi khmr knda krai lana lanatham laoo latn lepc limb mathbold mathdbl mathmono mathsanb
         mathsans mlym modi mong mroo mtei mymr mymrepka mymrpao mymrshan mymrtlng nagm newa nkoo olck onao orya osma
         outlined rohg roman romanlow saur segment shrd sind sinh sora sund sunu takr talu taml tamldec telu thai tibt
         tirh tnsa tols vaii wara wcho
-        """.split(whereSeparator: { $0 == " " || $0 == "\n" })
-    return Dictionary(uniqueKeysWithValues: names.enumerated().map { (String($1), $0 + 1) })
+        """
+
+/// The names of the list, each as one number: its bytes (at most 8) from the lowest byte up. Made once, at the first use.
+private let numberingSystemKeys: [UInt64] = {
+    var keys: [UInt64] = [], key: UInt64 = 0, shift: UInt64 = 0
+    for byte in numberingSystemNames.utf8 {
+        if byte == 0x20 || byte == 0x0A {
+            if shift > 0 { keys.append(key) }
+            (key, shift) = (0, 0)
+        } else {
+            key |= UInt64(byte) << shift
+            shift += 8
+        }
+    }
+    if shift > 0 { keys.append(key) }
+    return keys
 }()
+
+/// The code of a numbering system: its place in the list, from 1. A search of the names as numbers, with no dictionary
+/// (the rule on code size in CLAUDE.md). nil for a name that is not in the list.
+package func numberingSystemCode(_ name: String) -> Int? {
+    var key: UInt64 = 0, shift: UInt64 = 0
+    for byte in name.utf8 {
+        guard shift < 64, byte != 0 else { return nil }
+        key |= UInt64(byte) << shift
+        shift += 8
+    }
+    guard shift > 0 else { return nil }
+    return numberingSystemKeys.firstIndex(of: key).map { $0 + 1 }
+}
+
+/// A whole number in decimal digits, with an optional sign ("12", "-3", "+4"), as `Int(_: String)` reads it; nil for
+/// any other text or a number too large. A loop of its own, so that an app does not carry the generic parser of the
+/// standard library.
+package func decimalInteger(_ bytes: ArraySlice<UInt8>) -> Int? {
+    var index = bytes.startIndex
+    var negative = false
+    if index < bytes.endIndex, bytes[index] == 0x2B || bytes[index] == 0x2D {
+        negative = bytes[index] == 0x2D
+        index += 1
+    }
+    guard index < bytes.endIndex else { return nil }
+    var value = 0
+    while index < bytes.endIndex {
+        let byte = bytes[index]
+        guard byte >= 0x30 && byte <= 0x39 else { return nil }
+        let (times, overflow1) = value.multipliedReportingOverflow(by: 10)
+        let (next, overflow2) = negative ? times.subtractingReportingOverflow(Int(byte - 0x30)) : times.addingReportingOverflow(Int(byte - 0x30))
+        if overflow1 || overflow2 { return nil }
+        value = next
+        index += 1
+    }
+    return value
+}

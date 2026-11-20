@@ -228,3 +228,27 @@ import TestSupport
         #expect(same == 15_488 && different == 0)
     }
 }
+
+/// The small readers that take the place of the standard library's (decision 120): the same answers.
+@Suite struct SmallReaderTests {
+    /// Every numbering system of DataBuild/tables.py has its code (its place in the list, from 1); other names have none.
+    @Test func numberingSystemCodes() throws {
+        let source = try String(contentsOfFile: #filePath.replacingOccurrences(of: "Tests/LibraryTests/NumberFormatTests.swift", with: "DataBuild/tables.py"), encoding: .utf8)
+        let start = try #require(source.range(of: "\nNUMBERING_SYSTEMS = "))
+        // NUMBERING_SYSTEMS = {name: code + 1 for code, name in enumerate("""adlm ahom ...""".split())}
+        let list = source[start.upperBound...]
+        let open = try #require(list.range(of: "\"\"\""))
+        let close = try #require(list[open.upperBound...].range(of: "\"\"\""))
+        let names = list[open.upperBound..<close.lowerBound].split(whereSeparator: { $0 == " " || $0 == "\n" }).map(String.init)
+        #expect(names.count > 90)
+        for (index, name) in names.enumerated() { #expect(numberingSystemCode(name) == index + 1, "\(name)") }
+        for name in ["", "lat", "latnx", "LATN", "xyz", " latn", "latn "] { #expect(numberingSystemCode(name) == nil, "\(name)") }
+    }
+
+    @Test func decimalIntegers() {
+        for text in ["0", "7", "-7", "+7", "0042", "-0", "9223372036854775807", "-9223372036854775808", "9223372036854775808",
+                     "-9223372036854775809", "", "+", "-", "1.5", "1e3", " 1", "1 ", "12a", "--1", "+-1"] {
+            #expect(decimalInteger(ArraySlice(text.utf8)) == Int(text), "\(text)")
+        }
+    }
+}

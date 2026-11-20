@@ -7,8 +7,9 @@
 
 import ICU4S
 
-/// What a writer is made for, beside its locale.
-package struct NumberWriterRequest {
+/// What a writer is made for, beside its locale. Not copyable (the rule on types in CLAUDE.md): it is only passed into
+/// the writer's initializer, so the compiler writes no copy code for it.
+package struct NumberWriterRequest: ~Copyable {
     /// The numbering system that the caller asks for; nil: the locale's (or its keyword nu).
     package var numberingSystem: String?
     /// The pattern of the locale: 0 decimal, 1 percent, 2 scientific, 3 currency, 4 accounting.
@@ -66,7 +67,7 @@ package final class NumberWriter: Sendable {
         return (found.digits == nil && system != "latn" ? "latn" : system, found)
     }
 
-    package init(numbers: NumbersTable, locale: String, _ request: NumberWriterRequest) {
+    package init(numbers: NumbersTable, locale: String, _ request: borrowing NumberWriterRequest) {
         let place = LocaleStart(table: numbers.table, kind: "numbers", identifier: locale)
         requestedLocale = place.requested
         isComplete = place.isComplete
@@ -91,11 +92,8 @@ package final class NumberWriter: Sendable {
             if let group = currency.ownGroup { symbols[14] = group }
         }
         self.symbols = symbols
-        var affixSymbols = NumberAffixSymbols(minus: symbols[5], plus: symbols[4], percent: symbols[3], perMille: symbols[9], approximately: symbols[6])
-        if let currency {
-            affixSymbols.currency = [currency.symbol(request.currencyWidth), currency.code, currency.name(.other)]
-        }
-        self.affixSymbols = affixSymbols
+        affixSymbols = NumberAffixSymbols(minus: symbols[5], plus: symbols[4], percent: symbols[3], perMille: symbols[9], approximately: symbols[6],
+                                          currency: currency.map { [$0.symbol(request.currencyWidth), $0.code, $0.name(.other)] } ?? ["\u{A4}", "XXX", "XXX"])
         // The pattern gives the places of the signs and the sizes of the groups: the pattern of the currency itself, or
         // the pattern for the kind of number.
         let item = request.patternItem
@@ -395,13 +393,15 @@ extension NumbersTable {
     /// A pattern of the locale for a numbering system (see DataBuild/tables.py: the set 3). When no locale of the
     /// chain has it, root says where else to look (the set 4): the pattern of "latn", or the currency pattern.
     package func pattern(_ item: Int, system: String, from start: Int?) -> String? {
-        guard var code = numberingSystemCodes[system], let root = table.locales.locale("und".utf8) else { return nil }
+        guard var code = numberingSystemCode(system), let root = table.locales.locale("und".utf8) else { return nil }
         var item = item
         for _ in 0..<4 {
             if let found = table.find(from: start, key: code << 24 | 3 << 16 | item) { return table.string(found.reference) }
             guard let reference = table.reference(locale: root, key: code << 24 | 4 << 16 | item) else { return nil }
-            let parts = table.string(reference).split(separator: "/")
-            guard parts.count == 2, let nextCode = numberingSystemCodes[String(parts[0])], let nextItem = Int(parts[1]) else { return nil }
+            // "latn/0": the system and the item.
+            let bytes = Array(table.string(reference).utf8)
+            guard let slash = bytes.firstIndex(of: 0x2F), let nextCode = numberingSystemCode(String(decoding: bytes[..<slash], as: UTF8.self)),
+                  let nextItem = decimalInteger(bytes[(slash + 1)...]) else { return nil }
             (code, item) = (nextCode, nextItem)
         }
         return nil

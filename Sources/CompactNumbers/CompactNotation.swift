@@ -28,13 +28,13 @@ struct CompactData: Sendable {
         // The groups to look in: the group itself, then where root says "the same as".
         func sources(_ system: String, _ group: Int) -> [(code: Int, group: Int)] {
             var result: [(Int, Int)] = []
-            guard var code = numberingSystemCodes[system] else { return [] }
+            guard var code = numberingSystemCode(system) else { return [] }
             var group = group
             for _ in 0..<4 {
                 result.append((code, group))
                 guard let reference = table.reference(locale: root, key: code << 24 | (128 + group) << 16) else { break }
                 let parts = table.string(reference).split(separator: "/")
-                guard parts.count == 2, let nextCode = numberingSystemCodes[String(parts[0])], let nextGroup = Int(parts[1]) else { break }
+                guard parts.count == 2, let nextCode = numberingSystemCode(String(parts[0])), let nextGroup = Int(parts[1]) else { break }
                 (code, group) = (nextCode, nextGroup)
             }
             return result
