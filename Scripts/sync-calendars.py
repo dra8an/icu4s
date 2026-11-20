@@ -88,8 +88,17 @@ write("CalendarUtility.swift", "CalendarUtility.swift", "HEAD",
       "enum _CalendarUtility {\n" + block(utility, r"^    static func floorDiv<") + "\n}")
 
 gregorian = show("HEAD", "Calendar_Gregorian.swift")
-write("GregorianLeapYear.swift", "Calendar_Gregorian.swift", "HEAD",
-      "enum _CalendarGregorian {\n" + block(gregorian, r"^    package static func isLeapYear\(") + "\n}")
+cutover = re.search(r"^\s*let kDefaultJulianCutoverDay = \d+", gregorian, re.M).group(0).strip()
+assert re.search(r"self\.gregorianStartYear = 1582$", gregorian, re.M)
+pieces = [block(gregorian, pattern) for pattern in (
+    r"^    package static func isLeapYear\(", r"^    func gregorianYearIsLeap\(", r"^    func numberOfDaysInMonth\(",
+    r"^    static func yearMonthDayFromJulianDay\(", r"^    func julianDay\(ofDay day: Int")]
+write("Gregorian.swift", "Calendar_Gregorian.swift", "HEAD",
+      "// The members of _CalendarGregorian (a class of Foundation in the source) that turn a day into a year, month and\n"
+      "// day and back, with the change from the Julian calendar: the default cutover of the source (its init with no\n"
+      "// gregorianStartDate: 15 October 1582).\n"
+      "final class _CalendarGregorian: Sendable {\n    " + cutover + "\n    var julianCutoverDay: Int { kDefaultJulianCutoverDay }\n    let gregorianStartYear = 1582\n\n"
+      + "\n\n".join(pieces) + "\n}")
 
 hebrew = show("HEAD", "Calendar_Hebrew.swift")
 write("HebrewArithmetic.swift", "Calendar_Hebrew.swift", "HEAD",

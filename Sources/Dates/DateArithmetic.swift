@@ -38,6 +38,9 @@ final class YearShapes<C: CalendarProtocol> {
         while day < end {
             starts.append(day)
             day += Int64(calendar.daysInMonth(calendar.fromRataDie(RataDie(day))))
+            // The month that this lands in starts on its day 1. (Only October 1582 of the Gregorian-based calendars needs
+            // it: it has 31 days by number, as in Foundation and ICU, but 21 days from the change to the Gregorian calendar.)
+            day -= Int64(calendar.dayOfMonth(calendar.fromRataDie(RataDie(day)))) - 1
         }
         starts.append(end)
         let shape = YearShape(year: year, starts: starts)
@@ -66,6 +69,8 @@ struct YearMonthDay {
     var year: Int32
     var month: Int
     var day: Int64
+    /// The day number of the date (not always the first day of the month plus the day: October 1582 has a gap).
+    var dayNumber: Int64 = 0
 }
 
 extension YearShapes {
@@ -90,13 +95,9 @@ extension YearShapes {
         guard RataDie.validRange.contains(RataDie(dayNumber)) else { return nil }
         let inner = calendar.fromRataDie(RataDie(dayNumber))
         return YearMonthDay(year: calendar.yearInfo(inner).extendedYear, month: Int(calendar.monthInfo(inner).ordinal),
-                            day: Int64(calendar.dayOfMonth(inner)))
+                            day: Int64(calendar.dayOfMonth(inner)), dayNumber: dayNumber)
     }
 
-    func rataDie(_ date: YearMonthDay) -> RataDie? {
-        guard let shape = shape(date.year) else { return nil }
-        return RataDie(shape.starts[date.month - 1] + date.day - 1)
-    }
 }
 
 // ICU4X's limits on a duration (GENEROUS_MAX_YEARS, _MONTHS, _DAYS): far larger than any range of dates, so that the
@@ -134,8 +135,8 @@ extension PlainDate {
         // 3. The weeks and the days.
         guard let result = years.balanced(year: endOfMonth.year, month: Int64(endOfMonth.month),
                                           day: regulatedDay + 7 * duration.signedWeeks + duration.signedDays),
-              let dayNumber = years.rataDie(result), RataDie.validRange.contains(dayNumber) else { throw DateAddError.overflow }
-        return PlainDate.fromRataDie(dayNumber, calendar: calendar)
+              RataDie.validRange.contains(RataDie(result.dayNumber)) else { throw DateAddError.overflow }
+        return PlainDate.fromRataDie(RataDie(result.dayNumber), calendar: calendar)
     }
 
     /// The duration that, added to this date, gives `other` (Temporal's NonISODateUntil), with no part larger than

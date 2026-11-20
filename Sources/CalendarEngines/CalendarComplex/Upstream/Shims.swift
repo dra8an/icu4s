@@ -9,3 +9,10 @@ enum Calendar {
         case chinese, dangi, vietnamese
     }
 }
+
+/// Foundation's GregorianCalendarError, for `_CalendarGregorian.julianDay(ofDay:month:year:useJulianReference:)`, which
+/// throws only `.overflow(nil, nil, nil)`. The source's payloads are a Calendar.Component and 2 Dates; here they can
+/// only be nil.
+enum GregorianCalendarError: Error {
+    case overflow(Never?, Never?, Never?)
+}

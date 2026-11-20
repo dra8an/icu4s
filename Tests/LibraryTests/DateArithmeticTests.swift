@@ -323,3 +323,35 @@ struct DayArithmeticExhaustiveTests {
         }
     }
 }
+
+/// What the Gregorian-based calendars match (decision 105): Foundation and ICU, the Julian calendar before
+/// 15 October 1582. ICU4X's Gregorian calendar is proleptic; these cases differ from it on purpose.
+@Suite struct GregorianChangeTests {
+    @Test func theChangeOf1582() throws {
+        let last = try PlainDate(year: 1582, month: .new(10), day: 4, calendar: Gregorian(), overflow: .reject)
+        #expect(last.rataDie == RataDie(577_735))
+        let first = try last.added(.forDays(1))
+        #expect((first.extendedYear, first.month.ordinal, first.day) == (1582, 10, 15))
+        #expect(first.rataDie == RataDie(577_736))
+        #expect(last.until(first) == .forDays(1))
+    }
+
+    @Test func julianLeapYearsBeforeTheChange() throws {
+        // 1500 is a leap year by the Julian rule (not by the Gregorian one); 1700 is not.
+        #expect(try PlainDate(year: 1500, month: .new(2), day: 29, calendar: Gregorian(), overflow: .reject).isInLeapYear)
+        #expect((try? PlainDate(year: 1700, month: .new(2), day: 29, calendar: Gregorian(), overflow: .reject)) == nil)
+        // A Julian date before the change is the same day as in the Julian calendar.
+        let julian = try PlainDate(year: 1000, month: .new(3), day: 1, calendar: Julian(), overflow: .reject)
+        let gregorian = julian.converting(to: Gregorian())
+        #expect((gregorian.extendedYear, gregorian.month.ordinal, gregorian.day) == (1000, 3, 1))
+    }
+
+    @Test func theCalendarsOnTheGregorianOneChangeTheSameDay() throws {
+        let rd = RataDie(577_735)
+        for (year, calendar) in [(1582, PlainDate.fromRataDie(rd, calendar: Iso()).extendedYear), (2125, PlainDate.fromRataDie(rd, calendar: Buddhist()).extendedYear),
+                                 (-329, PlainDate.fromRataDie(rd, calendar: Roc()).extendedYear)] {
+            #expect(year == Int(calendar))
+        }
+        #expect(PlainDate.fromRataDie(rd, calendar: Iso()).day == 4 && PlainDate.fromRataDie(rd + 1, calendar: Iso()).day == 15)
+    }
+}

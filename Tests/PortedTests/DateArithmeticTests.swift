@@ -69,6 +69,8 @@ private func adds<C: CalendarProtocol>(_ calendar: C, _ rows: [[String]]) -> (co
 /// test_date_until_snapshot: until between 2 day numbers, with each largest unit.
 /// The cases of the Chinese and Korean calendars before 1645 that differ from ICU4X (see untils).
 nonisolated(unsafe) private var knownEastAsian = 0
+/// The cases of the Gregorian-based calendars before 1582 that differ from ICU4X (see untils).
+nonisolated(unsafe) private var knownJulian = 0
 
 private func untils<C: CalendarProtocol>(_ calendar: C, _ rows: [[String]]) -> (count: Int, issues: Issues) {
     var issues: Issues = []
@@ -82,6 +84,10 @@ private func untils<C: CalendarProtocol>(_ calendar: C, _ rows: [[String]]) -> (
         // ICU4C does. The months differ, and so the durations (known-differences.md).
         let east = C.calendarIdentifier == "chinese" || C.calendarIdentifier == "dangi"
         if east && min(Int64(f[1])!, Int64(f[2])!) < 600_000 && have != want { knownEastAsian += 1; continue }
+        // Known difference: before 15 October 1582 (rata die 577,736) the Gregorian-based calendars are Julian, as in
+        // Foundation and ICU (decision 105); ICU4X's are proleptic Gregorian.
+        let gregorianBased = ["gregorian", "iso8601", "buddhist", "roc"].contains(C.calendarIdentifier)
+        if gregorianBased && min(Int64(f[1])!, Int64(f[2])!) < 577_736 && have != want { knownJulian += 1; continue }
         if have != want { issues.append("\(f[1]) → \(f[2]) \(f[3]): \(text(have)), ICU4X \(text(want))") }
     }
     return (rows.count, issues)
@@ -157,9 +163,13 @@ private func run<R>(_ name: String, _ rows: [[String]], _ body: (any CalendarPro
 
     @Test func test_date_until_snapshot() {
         knownEastAsian = 0
+        knownJulian = 0
         let results = eachCalendar("icu4x-date-until.tsv") { name, rows in run(name, rows) { calendar in untils(calendar, rows) } }
         #expect(report(results) == 0)
-        if ProcessInfo.processInfo.environment["ARITHMETIC_CALENDARS"] == nil { #expect(knownEastAsian == 226) }
+        if ProcessInfo.processInfo.environment["ARITHMETIC_CALENDARS"] == nil {
+            #expect(knownEastAsian == 226)
+            print("known differences: Chinese and Korean before 1645: \(knownEastAsian); Gregorian-based before 1582: \(knownJulian)")
+        }
         #expect(results.values.map(\.count).reduce(0, +) == 7744)
     }
 }
