@@ -237,7 +237,7 @@ public struct PluralRuleSet: Sendable {
 
 extension PluralRules {
     /// The rules of a locale that the code names.
-    public func rules(_ type: PluralType = .cardinal, in locale: ICULocale) -> PluralRuleSet {
+    public func rules(_ type: PluralType = .cardinal, in locale: LocaleIdentifier) -> PluralRuleSet {
         resolve(type, String(cString: locale.identifier))
     }
 

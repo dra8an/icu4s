@@ -83,7 +83,7 @@ import TestSupport
 
     /// ICU4C 80: 40 compound units, old names and texts that are no units, in 3 widths with 14 numbers, in 6 locales.
     @Test func compoundUnitsAgainstICU4C() {
-        var formatters: [String: ICUNumberFormatter] = [:]
+        var formatters: [String: NumberOptionsFormatter] = [:]
         var same = 0, different: [String] = []
         let widths: [String: NumberOptions.CurrencyWidth] = ["long": .fullName, "short": .short, "narrow": .narrow]
         for line in golden("compound-units-icu4c.txt") {
@@ -130,7 +130,7 @@ import TestSupport
 
     /// ICU4C 80: 38 skeletons with a mixed unit or a usage, 13 numbers, 10 locales with different regions.
     @Test func mixedUnitsAndUsageAgainstICU4C() throws {
-        var formatters: [String: ICUNumberFormatter?] = [:]
+        var formatters: [String: NumberOptionsFormatter?] = [:]
         var same = 0, different: [String] = []
         for line in golden("unit-skeletons-icu4c.txt") {
             let fields = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
@@ -149,7 +149,7 @@ import TestSupport
 
     /// ICU4C 80: each 4th unit of CLDR in 3 widths with 14 numbers, and the names of the units, in 5 locales.
     @Test func againstICU4C() {
-        var formatters: [String: ICUNumberFormatter] = [:]
+        var formatters: [String: NumberOptionsFormatter] = [:]
         var same = 0, different: [String] = []
         let widths: [String: NumberOptions.CurrencyWidth] = ["long": .fullName, "short": .short, "narrow": .narrow]
         for line in golden("units-icu4c.txt") {

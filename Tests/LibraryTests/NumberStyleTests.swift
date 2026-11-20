@@ -80,7 +80,7 @@ import TestSupport
 
     /// ICU4C 80 for 71 patterns and styles with 88 numbers in 6 locales.
     @Test func againstICU4C() throws {
-        var formatters: [String: ICUNumberFormatter] = [:]
+        var formatters: [String: NumberOptionsFormatter] = [:]
         var same = 0, different = 0
         for line in golden("patterns-icu4c.txt") {
             let fields = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)

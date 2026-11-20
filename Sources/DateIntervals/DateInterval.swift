@@ -20,15 +20,15 @@ extension DateIntervalFormat {
     /// A formatter of intervals for a skeleton ("yMMMd", "hm"), in a calendar among those that the code names and a
     /// locale that is known only at run time. nil: the calendar is none of them.
     public func formatter(skeleton: String, capitalization: DateCapitalization = .none, calendarIdentifier: String = "gregorian",
-                          among calendars: [CalendarIdentifier], inLocaleIdentifier identifier: String) -> ICUDateIntervalFormatter? {
+                          among calendars: [CalendarIdentifier], inLocaleIdentifier identifier: String) -> DateIntervalSkeletonFormatter? {
         let format = dateFormat
         guard let calendar = format.chosen(calendarIdentifier, calendars) else { return nil }
-        return ICUDateIntervalFormatter(format: format, intervals: intervals, skeleton: skeleton, capitalization: capitalization,
+        return DateIntervalSkeletonFormatter(format: format, intervals: intervals, skeleton: skeleton, capitalization: capitalization,
                                         calendar: calendar, locale: identifier)
     }
 }
 
-public struct ICUDateIntervalFormatter: Sendable {
+public struct DateIntervalSkeletonFormatter: Sendable {
     /// The pattern for one greatest difference: the part for the first date and the part for the second date
     /// (PatternInfo of ICU4C). `laterFirst`: the first part is for the later date.
     struct Part: Sendable {
@@ -44,7 +44,7 @@ public struct ICUDateIntervalFormatter: Sendable {
     static let fieldLevels = [0, 10, 20, 30, 40, 50, 60, 70, 80]
 
     /// The formatter for the skeleton as a whole (createInstanceForSkeleton).
-    let base: ICUDateFormatter
+    let base: DatePatternFormatter
     let parts: [Part]
     /// The best patterns for the date fields and for the time fields of the skeleton, and the pattern that joins a
     /// date and a time (fDatePattern, fTimePattern, fDateTimeFormat). nil where ICU4C has none.
@@ -89,8 +89,8 @@ public struct ICUDateIntervalFormatter: Sendable {
         fallback = info.fallback
 
         var builder = Builder(info: info, skeleton: Array(skeleton.utf16), best: best)
-        let converted = ICUDateIntervalFormatter.normalizedHours(Array(skeleton.utf16), best: best)
-        let split = ICUDateIntervalFormatter.dateTimeSkeletons(converted)
+        let converted = DateIntervalSkeletonFormatter.normalizedHours(Array(skeleton.utf16), best: best)
+        let split = DateIntervalSkeletonFormatter.dateTimeSkeletons(converted)
         var glue: String?
         if !split.time.isEmpty && !split.date.isEmpty {
             // DateTimePatterns[kDateTime] of the Gregorian calendar, whatever the calendar: the medium date-time pattern.
@@ -107,7 +107,7 @@ public struct ICUDateIntervalFormatter: Sendable {
     }
 
     /// The text of an interval between two points in time in a time zone (seconds from 1 January 1970 UTC).
-    public func format(fromSecondsSince1970 from: Double, toSecondsSince1970 to: Double, in zone: ICUTimeZone) -> String {
+    public func format(fromSecondsSince1970 from: Double, toSecondsSince1970 to: Double, in zone: TimeZoneRules) -> String {
         format(base.fields(secondsSince1970: from, in: zone), base.fields(secondsSince1970: to, in: zone))
     }
 
@@ -129,10 +129,10 @@ public struct ICUDateIntervalFormatter: Sendable {
             // The same in all fields down to the millisecond: one date.
             return text(base.pattern, true, a)
         }
-        let sameDay = field >= ICUDateIntervalFormatter.amPm
+        let sameDay = field >= DateIntervalSkeletonFormatter.amPm
         let part = parts[field]
         if part.first.isEmpty && part.second.isEmpty {
-            if ICUDateIntervalFormatter.isFieldUnitIgnored(Array(base.pattern.utf16), field) {
+            if DateIntervalSkeletonFormatter.isFieldUnitIgnored(Array(base.pattern.utf16), field) {
                 // The greatest difference is smaller than the smallest field of the pattern.
                 return text(base.pattern, true, a)
             }
@@ -156,7 +156,7 @@ public struct ICUDateIntervalFormatter: Sendable {
 
     /// fallbackFormatRange: the two dates in the fallback pattern of the locale.
     private func range(_ pattern: String, _ capitalize: Bool, _ a: (DateFields, ZoneContext), _ b: (DateFields, ZoneContext)) -> String {
-        let (t, zeroFirst) = ICUDateIntervalFormatter.twoParts(fallback)
+        let (t, zeroFirst) = DateIntervalSkeletonFormatter.twoParts(fallback)
         return zeroFirst ? t[0] + text(pattern, capitalize, a) + t[1] + text(pattern, false, b) + t[2]
                          : t[0] + text(pattern, capitalize, b) + t[1] + text(pattern, false, a) + t[2]
     }
@@ -164,7 +164,7 @@ public struct ICUDateIntervalFormatter: Sendable {
     /// fallbackFormat: on the same day with a date and a time, the date once and the range of the times.
     private func fallbackFormat(_ pattern: String, _ sameDay: Bool, _ a: (DateFields, ZoneContext), _ b: (DateFields, ZoneContext)) -> String {
         guard sameDay, let datePattern, let timePattern, let glue else { return range(pattern, true, a, b) }
-        let (t, timeFirst) = ICUDateIntervalFormatter.twoParts(glue)
+        let (t, timeFirst) = DateIntervalSkeletonFormatter.twoParts(glue)
         if timeFirst {
             return t[0] + range(timePattern, true, a, b) + t[1] + text(datePattern, false, a) + t[2]
         }
@@ -206,13 +206,13 @@ struct IntervalInfo {
     /// The field of a letter of greatest difference, as ICU4C reads it; nil for the letters that it skips.
     static func field(_ letter: UInt8) -> Int? {
         switch letter {
-        case UInt8(ascii: "G"): return ICUDateIntervalFormatter.era
-        case UInt8(ascii: "y"): return ICUDateIntervalFormatter.year
-        case UInt8(ascii: "M"): return ICUDateIntervalFormatter.month
-        case UInt8(ascii: "d"): return ICUDateIntervalFormatter.date
-        case UInt8(ascii: "a"), UInt8(ascii: "B"): return ICUDateIntervalFormatter.amPm
-        case UInt8(ascii: "h"), UInt8(ascii: "H"): return ICUDateIntervalFormatter.hour
-        case UInt8(ascii: "m"): return ICUDateIntervalFormatter.minute
+        case UInt8(ascii: "G"): return DateIntervalSkeletonFormatter.era
+        case UInt8(ascii: "y"): return DateIntervalSkeletonFormatter.year
+        case UInt8(ascii: "M"): return DateIntervalSkeletonFormatter.month
+        case UInt8(ascii: "d"): return DateIntervalSkeletonFormatter.date
+        case UInt8(ascii: "a"), UInt8(ascii: "B"): return DateIntervalSkeletonFormatter.amPm
+        case UInt8(ascii: "h"), UInt8(ascii: "H"): return DateIntervalSkeletonFormatter.hour
+        case UInt8(ascii: "m"): return DateIntervalSkeletonFormatter.minute
         default: return nil
         }
     }
@@ -362,7 +362,7 @@ struct IntervalInfo {
 
 // MARK: - Making the parts (DateIntervalFormat::initializePattern)
 
-extension ICUDateIntervalFormatter {
+extension DateIntervalSkeletonFormatter {
     struct Builder {
         let info: IntervalInfo
         /// The skeleton as the caller gave it (fSkeleton).
@@ -395,7 +395,7 @@ extension ICUDateIntervalFormatter {
                 order = false
                 pattern.removeFirst(earliest.count)
             }
-            let split = ICUDateIntervalFormatter.splitPoint(pattern)
+            let split = DateIntervalSkeletonFormatter.splitPoint(pattern)
             parts[field] = Part(first: Array(pattern[..<split]), second: Array(pattern[split...]), laterFirst: order)
         }
 
@@ -405,8 +405,8 @@ extension ICUDateIntervalFormatter {
                 // A time with no date: the time with a short date, for a difference of a day or more.
                 let withDate = Array("yMd".utf16) + split.time
                 let pattern = bestPattern(withDate)
-                for field in [ICUDateIntervalFormatter.date, ICUDateIntervalFormatter.month, ICUDateIntervalFormatter.year] { setSecond(field, pattern) }
-                setSecond(ICUDateIntervalFormatter.era, bestPattern([UInt16(UInt8(ascii: "G"))] + withDate))
+                for field in [DateIntervalSkeletonFormatter.date, DateIntervalSkeletonFormatter.month, DateIntervalSkeletonFormatter.year] { setSecond(field, pattern) }
+                setSecond(DateIntervalSkeletonFormatter.era, bestPattern([UInt16(UInt8(ascii: "G"))] + withDate))
             }
             if !found {
                 if !split.time.isEmpty && split.date.isEmpty { timeOnly() }
@@ -419,8 +419,8 @@ extension ICUDateIntervalFormatter {
             }
             // A date and a time. A difference in a field that the skeleton does not have: the skeleton with that field.
             var extended = skeleton
-            for (field, letter) in [(ICUDateIntervalFormatter.date, "d"), (ICUDateIntervalFormatter.month, "M"),
-                                    (ICUDateIntervalFormatter.year, "y"), (ICUDateIntervalFormatter.era, "G")] {
+            for (field, letter) in [(DateIntervalSkeletonFormatter.date, "d"), (DateIntervalSkeletonFormatter.month, "M"),
+                                    (DateIntervalSkeletonFormatter.year, "y"), (DateIntervalSkeletonFormatter.era, "G")] {
                 let unit = letter.utf16.first!
                 if !split.date.contains(unit) {
                     extended.insert(unit, at: 0)
@@ -430,7 +430,7 @@ extension ICUDateIntervalFormatter {
             // A difference within the day: the date, joined to the interval of the times.
             guard let glue else { return }
             let date = bestPattern(split.date)
-            for field in [ICUDateIntervalFormatter.amPm, ICUDateIntervalFormatter.hour, ICUDateIntervalFormatter.minute] {
+            for field in [DateIntervalSkeletonFormatter.amPm, DateIntervalSkeletonFormatter.hour, DateIntervalSkeletonFormatter.minute] {
                 let part = parts[field]
                 if !part.first.isEmpty {
                     let time = String(decoding: part.first + part.second, as: UTF16.self)
@@ -450,17 +450,17 @@ extension ICUDateIntervalFormatter {
             if difference == -1 { return false }
             var extended: ([UInt16], [UInt16]) = ([], [])
             if time.isEmpty {
-                _ = setFromData(ICUDateIntervalFormatter.date, wanted, bestSkeleton, difference, extend: true, aliased: false, &extended)
-                let isExtended = setFromData(ICUDateIntervalFormatter.month, wanted, bestSkeleton, difference, extend: true, aliased: false, &extended)
+                _ = setFromData(DateIntervalSkeletonFormatter.date, wanted, bestSkeleton, difference, extend: true, aliased: false, &extended)
+                let isExtended = setFromData(DateIntervalSkeletonFormatter.month, wanted, bestSkeleton, difference, extend: true, aliased: false, &extended)
                 // From here ICU4C's skeleton and best skeleton are the extended ones, which later steps change in place.
                 let aliased = isExtended
                 if isExtended { (wanted, bestSkeleton) = extended }
-                for field in [ICUDateIntervalFormatter.year, ICUDateIntervalFormatter.era] {
+                for field in [DateIntervalSkeletonFormatter.year, DateIntervalSkeletonFormatter.era] {
                     if aliased { (wanted, bestSkeleton) = extended }
                     _ = setFromData(field, wanted, bestSkeleton, difference, extend: true, aliased: aliased, &extended)
                 }
             } else {
-                for field in [ICUDateIntervalFormatter.minute, ICUDateIntervalFormatter.hour, ICUDateIntervalFormatter.amPm] {
+                for field in [DateIntervalSkeletonFormatter.minute, DateIntervalSkeletonFormatter.hour, DateIntervalSkeletonFormatter.amPm] {
                     _ = setFromData(field, wanted, bestSkeleton, difference, extend: false, aliased: false, &extended)
                 }
             }
@@ -475,17 +475,17 @@ extension ICUDateIntervalFormatter {
             var skeleton = givenSkeleton, best = givenBest, difference = givenDifference
             var pattern = info.pattern(best, field)
             if pattern.isEmpty {
-                if ICUDateIntervalFormatter.isFieldUnitIgnored(best, field) { return false }
-                if field == ICUDateIntervalFormatter.amPm {
-                    pattern = info.pattern(best, ICUDateIntervalFormatter.hour)
+                if DateIntervalSkeletonFormatter.isFieldUnitIgnored(best, field) { return false }
+                if field == DateIntervalSkeletonFormatter.amPm {
+                    pattern = info.pattern(best, DateIntervalSkeletonFormatter.hour)
                     if !pattern.isEmpty {
-                        set(field, ICUDateIntervalFormatter.adjustFieldWidth(skeleton, best, pattern, difference,
+                        set(field, DateIntervalSkeletonFormatter.adjustFieldWidth(skeleton, best, pattern, difference,
                                                                              suppressDayPeriod: self.skeleton.contains(UInt16(UInt8(ascii: "J")))))
                     }
                     return false
                 }
                 if extend {
-                    let letter = ICUDateIntervalFormatter.fieldLetters[field]
+                    let letter = DateIntervalSkeletonFormatter.fieldLetters[field]
                     extended = ([letter] + skeleton, [letter] + best)
                     if aliased { (skeleton, best) = extended }
                     pattern = info.pattern(extended.1, field)
@@ -502,7 +502,7 @@ extension ICUDateIntervalFormatter {
             guard !pattern.isEmpty else { return false }
             let suppress = self.skeleton.contains(UInt16(UInt8(ascii: "J")))
             if difference != 0 || suppress {
-                set(field, ICUDateIntervalFormatter.adjustFieldWidth(skeleton, best, pattern, difference, suppressDayPeriod: suppress))
+                set(field, DateIntervalSkeletonFormatter.adjustFieldWidth(skeleton, best, pattern, difference, suppressDayPeriod: suppress))
             } else {
                 set(field, pattern)
             }

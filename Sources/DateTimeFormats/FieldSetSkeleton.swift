@@ -121,7 +121,7 @@ extension DateFormat {
 
     /// A formatter for a field set (the DateTimeFormatter of the product DateTimeFormats builds on it). nil when the data
     /// has no such calendar.
-    package func formatter(fieldSet request: FieldSetRequest, calendar: CalendarIdentifier, locale: String) -> ICUDateFormatter? {
+    package func formatter(fieldSet request: FieldSetRequest, calendar: CalendarIdentifier, locale: String) -> DatePatternFormatter? {
         resolve(nil, nil, nil, calendar, locale, choose: DateFormat.fieldSet(request))
     }
 }

@@ -96,7 +96,7 @@ import TestSupport
         // "test select": the plural form of the number as the pattern rounds it.
         options.selectsPluralForms = tuple["plural"] != nil
         // The currency: the one that is set. A pattern with a currency sign and no currency has the currency of the region of the locale.
-        let formatter: ICUNumberFormatter
+        let formatter: NumberOptionsFormatter
         if let code = tuple["currency"] {
             formatter = full.currencyFormat.resolve(code, options, locale)
         } else {

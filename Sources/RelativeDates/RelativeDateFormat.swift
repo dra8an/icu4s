@@ -48,7 +48,7 @@ extension RelativeDateFormat {
 
     /// A formatter of relative dates in a locale that the code names.
     public func formatter(style: RelativeDateStyle = .long, capitalization: RelativeCapitalization = .none,
-                          numberOptions: NumberOptions? = nil, in locale: ICULocale) -> RelativeDateFormatter {
+                          numberOptions: NumberOptions? = nil, in locale: LocaleIdentifier) -> RelativeDateFormatter {
         RelativeDateFormatter(tables: self, style: style, capitalization: capitalization, numberOptions: numberOptions,
                                  locale: String(cString: locale.identifier))
     }
@@ -59,7 +59,7 @@ public struct RelativeDateFormatter: Sendable {
     let start: Int?
     let style: RelativeDateStyle
     let capitalization: RelativeCapitalization
-    let numbers: ICUNumberFormatter
+    let numbers: NumberOptionsFormatter
     /// The language of the locale, for the rules of title case.
     let language: String
     /// True when the texts are those that the full data gives for the locale.
@@ -82,7 +82,7 @@ public struct RelativeDateFormatter: Sendable {
         var options = numberOptions ?? NumberOptions()
         if numberOptions == nil { options.groupingAsDecimalFormat = true }
         options.selectsPluralForms = true
-        numbers = ICUNumberFormatter(numbers: NumbersTable(table: TableReader(table: tables.numbers, locales: tables.locales, kind: 3, name: "numbers")),
+        numbers = NumberOptionsFormatter(numbers: NumbersTable(table: TableReader(table: tables.numbers, locales: tables.locales, kind: 3, name: "numbers")),
                                      locale: locale, options: options, compact: nil,
                                      plurals: TableReader(table: tables.plurals, locales: tables.locales, kind: 7, name: "plurals"))
     }
@@ -273,7 +273,7 @@ public struct RelativeTimeFormatter: Sendable {
     }
 
     @_alwaysEmitIntoClient
-    public init(unit: Unit, width: RelativeDateStyle = .long, numeric: Numeric = .always, locale: ICULocale) {
+    public init(unit: Unit, width: RelativeDateStyle = .long, numeric: Numeric = .always, locale: LocaleIdentifier) {
         self = RelativeDateFormat.tables.relativeTimeFormatter(unit: unit, width: width, numeric: numeric, in: locale)
     }
 
@@ -302,7 +302,7 @@ public struct RelativeTimeFormatter: Sendable {
 extension RelativeDateFormat {
     /// A formatter of one unit of relative time in a locale that the code names.
     public func relativeTimeFormatter(unit: RelativeTimeFormatter.Unit, width: RelativeDateStyle = .long, numeric: RelativeTimeFormatter.Numeric = .always,
-                                      in locale: ICULocale) -> RelativeTimeFormatter {
+                                      in locale: LocaleIdentifier) -> RelativeTimeFormatter {
         RelativeTimeFormatter(base: formatter(style: width, in: locale), unit: unit, numeric: numeric)
     }
 

@@ -22,7 +22,7 @@ public func fieldSetFormatter(_ spec: String, calendar: String, locale: String) 
     case let other where other.hasPrefix("subsecond"): .subsecond(digits: Int(other.dropFirst(9))!)
     default: nil
     }
-    var zone: (ZoneStyle, ICUTimeZone)?
+    var zone: (ZoneStyle, TimeZoneRules)?
     if words[5] != "-" {
         let parts = words[5].split(separator: "@").map(String.init)
         let styles: [String: ZoneStyle] = ["specificLong": .specificLong, "specificShort": .specificShort, "genericLong": .genericLong,
@@ -97,7 +97,7 @@ public func fieldSetRangeFormatter(_ spec: String, calendar: String, locale: Str
     case let other where other.hasPrefix("subsecond"): .subsecond(digits: Int(other.dropFirst(9))!)
     default: nil
     }
-    var zone: (ZoneStyle, ICUTimeZone)?
+    var zone: (ZoneStyle, TimeZoneRules)?
     if words[5] != "-" {
         let parts = words[5].split(separator: "@").map(String.init)
         let styles: [String: ZoneStyle] = ["specificLong": .specificLong, "specificShort": .specificShort, "genericLong": .genericLong,

@@ -81,7 +81,7 @@ struct MixedUnitPatterns: Sendable {
     /// The list patterns: for 2 parts, the start, the middle, the end.
     var list: [String]
     /// The formatter of the whole numbers of the larger units (with the digits of the locale).
-    var integers: ICUNumberFormatter
+    var integers: NumberOptionsFormatter
 
     static let categories = PluralCategory.allCases
 
@@ -107,7 +107,7 @@ struct MixedUnitPatterns: Sendable {
 
     /// The number to write, and the pattern around it: "5 ft, {0} in" (getMixedUnitModifier of ICU4C).
     /// Of a negative measure, only the first number has the sign.
-    func pattern(values: [Double], indexOfQuantity: Int, formatter: ICUNumberFormatter, precision: NumberPrecision?) -> (value: Double, pattern: String) {
+    func pattern(values: [Double], indexOfQuantity: Int, formatter: NumberOptionsFormatter, precision: NumberPrecision?) -> (value: Double, pattern: String) {
         var quantity = values[indexOfQuantity]
         var items: [String] = []
         for index in values.indices {
@@ -182,7 +182,7 @@ struct UnitsRouter: Sendable {
 /// A formatter for a unit that is converted. `usage`: nil for a mixed unit as it is.
 func convertedUnitFormatter(_ unit: String?, usage given: String?, _ given2: NumberOptions, _ locale: String, numbers: UnsafePointer<UInt8>,
                             units: UnsafePointer<UInt8>, plurals: UnsafePointer<UInt8>, conversion: UnsafePointer<UInt8>,
-                            locales: UnsafePointer<UInt8>) -> ICUNumberFormatter {
+                            locales: UnsafePointer<UInt8>) -> NumberOptionsFormatter {
     var options = given2
     if let unit { options.unit = .measure(unit) }
     if let given { options.usage = given }
@@ -199,7 +199,7 @@ func convertedUnitFormatter(_ unit: String?, usage given: String?, _ given2: Num
         return unitFormatter(nil, options, locale, numbers: numbers, units: units, plurals: plurals, compact: nil, locales: locales)
     }
     let numbersTable = NumbersTable(table: TableReader(table: numbers, locales: locales, kind: 3, name: "numbers"))
-    var formatter = ICUNumberFormatter(numbers: numbersTable, locale: locale, options: options,
+    var formatter = NumberOptionsFormatter(numbers: numbersTable, locale: locale, options: options,
                                        plurals: TableReader(table: plurals, locales: locales, kind: 7, name: "plurals"))
     formatter.missing.removeAll { $0 == "units" }
     let width = options.currencyWidth.unitWidth
@@ -216,7 +216,7 @@ func convertedUnitFormatter(_ unit: String?, usage given: String?, _ given2: Num
             parts.append((0..<6).map { unitData.form(number, width: width, $0) })
         }
         guard let list = (0..<4).map({ unitData.listPattern(width: width, part: $0) }) as? [String] else { return nil }
-        return (nil, MixedUnitPatterns(parts: parts, list: list, integers: ICUNumberFormatter(numbers: numbersTable, locale: locale, options: NumberOptions())))
+        return (nil, MixedUnitPatterns(parts: parts, list: list, integers: NumberOptionsFormatter(numbers: numbersTable, locale: locale, options: NumberOptions())))
     }
 
     if let usage = options.usage {
@@ -277,13 +277,13 @@ extension ConvertedUnitFormat {
     ///   "road", "weather", "vehicle-fuel", …
     /// The data of the app must have the units that the numbers are written in: the configuration lists them.
     public func formatter(unitIdentifier: String?, usage: String? = nil, _ options: NumberOptions = NumberOptions(),
-                          inLocaleIdentifier identifier: String) -> ICUNumberFormatter {
+                          inLocaleIdentifier identifier: String) -> NumberOptionsFormatter {
         convertedUnitFormatter(unitIdentifier, usage: usage, options, identifier, numbers: self.numbers, units: self.units, plurals: self.plurals,
                                conversion: self.conversion, locales: self.locales)
     }
 
     /// The same, in a locale that the code names.
-    public func formatter(unitIdentifier: String?, usage: String? = nil, _ options: NumberOptions = NumberOptions(), in locale: ICULocale) -> ICUNumberFormatter {
+    public func formatter(unitIdentifier: String?, usage: String? = nil, _ options: NumberOptions = NumberOptions(), in locale: LocaleIdentifier) -> NumberOptionsFormatter {
         convertedUnitFormatter(unitIdentifier, usage: usage, options, String(cString: locale.identifier), numbers: self.numbers, units: self.units,
                                plurals: self.plurals, conversion: self.conversion, locales: self.locales)
     }

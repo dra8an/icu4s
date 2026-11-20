@@ -17,7 +17,7 @@ import TestSupport
         let collapses: [String: RangeCollapse] = ["auto": .auto, "none": .none, "unit": .unit, "all": .all]
         let fallbacks: [String: RangeIdentityFallback] = ["single": .singleValue, "approxOrSingle": .approximatelyOrSingleValue,
                                                              "approx": .approximately, "range": .range]
-        var formatters: [String: ICUNumberFormatter] = [:]
+        var formatters: [String: NumberOptionsFormatter] = [:]
         var count = 0, wrong: [String] = []
         for line in golden("ranges-icu4c.txt") {
             let f = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
@@ -327,7 +327,7 @@ import TestSupport
     /// Padding is set by a pattern ("*x#,##0") in the library, so the test sets it on the settings. Positions: 0 before
     /// the prefix, 1 after it, 2 before the suffix, 3 after it.
     @Test func padding() throws {
-        func formatter(_ skeleton: String, _ width: Int, _ text: String, _ position: Int) throws -> ICUNumberFormatter {
+        func formatter(_ skeleton: String, _ width: Int, _ text: String, _ position: Int) throws -> NumberOptionsFormatter {
             var options = try #require(NumberOptions(skeleton: skeleton))
             options.padding = (width, text, position)
             return try #require(numberFormatter(options: options, locale: "en"))

@@ -139,7 +139,7 @@ func seconds(_ year: Int, _ month: Int, _ day: Int, _ hour: Int = 0, _ minute: I
 }
 
 @Suite struct DateFormatterTests {
-    func formatter(_ date: DateStyle?, _ time: DateStyle?, _ locale: String) throws -> ICUDateFormatter {
+    func formatter(_ date: DateStyle?, _ time: DateStyle?, _ locale: String) throws -> DatePatternFormatter {
         try #require(full.dateFormat.formatter(date: date, time: time, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: locale))
     }
 
@@ -250,7 +250,7 @@ func seconds(_ year: Int, _ month: Int, _ day: Int, _ hour: Int = 0, _ minute: I
     /// in the Gregorian calendar (the week rule of the locale) and the ISO 8601 calendar (Monday, 4 days).
     @Test func weeksAgainstICU4C() throws {
         var same = 0, different: [String] = []
-        var cache: [String: ICUDateFormatter] = [:]
+        var cache: [String: DatePatternFormatter] = [:]
         for line in golden("weeks-icu4c.txt") {
             let fields = line.split(separator: "\t", omittingEmptySubsequences: false)
             let key = "\(fields[0]) \(fields[1])"
@@ -280,7 +280,7 @@ func seconds(_ year: Int, _ month: Int, _ day: Int, _ hour: Int = 0, _ minute: I
     /// The date styles of the other calendars, as ICU4C 80 formats them for the sample locales.
     @Test func otherCalendarsAgainstICU4C() throws {
         var same = 0, different: [String: Int] = [:]
-        var cache: [String: ICUDateFormatter] = [:]
+        var cache: [String: DatePatternFormatter] = [:]
         for line in golden("format-calendars-icu4c.txt") {
             let fields = line.split(separator: "\t", omittingEmptySubsequences: false)
             let key = "\(fields[0]) \(fields[1]) \(fields[2])"
@@ -298,7 +298,7 @@ func seconds(_ year: Int, _ month: Int, _ day: Int, _ hour: Int = 0, _ minute: I
     /// 16 points in time from 44 BC to the year 10000, in UTC.
     @Test func againstICU4C() throws {
         var same = 0, different: [String: Int] = [:]
-        var cache: [String: ICUDateFormatter] = [:]
+        var cache: [String: DatePatternFormatter] = [:]
         for line in golden("format-icu4c.txt") {
             let fields = line.split(separator: "\t", omittingEmptySubsequences: false)
             let locale = String(fields[0]), styles = String(fields[2])
@@ -363,7 +363,7 @@ func seconds(_ year: Int, _ month: Int, _ day: Int, _ hour: Int = 0, _ minute: I
     /// leap months (the cycle, the year, the month with the leap pattern, the day, the name of the year, the weeks).
     @Test func againstICU4C() throws {
         for calendar in ["chinese", "dangi"] {
-            var formatter: ICUDateFormatter?
+            var formatter: DatePatternFormatter?
             var same = 0, different = 0
             for line in golden("\(calendar)-days-icu4c.txt") {
                 let fields = line.split(separator: "\t", omittingEmptySubsequences: false)

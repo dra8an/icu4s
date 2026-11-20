@@ -25,7 +25,7 @@ func show(_ names: CalendarNames) {
 
 let berlin = TimeZones.table.zone(.europe_berlin)
 
-func show(_ formatter: ICUDateFormatter) {
+func show(_ formatter: DatePatternFormatter) {
     print("\(formatter.requestedLocale) date: \(formatter.format(secondsSince1970: moment, in: berlin))\(formatter.isComplete ? "" : "   [the data is not complete for this locale]")")
 }
 

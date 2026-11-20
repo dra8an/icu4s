@@ -1,6 +1,6 @@
 // Ranges of numbers: "3–5", "$3–5", "3–5 meters", "~5" (NumberRangeFormatter of ICU4C, numrange_impl.cpp). A product
 // of its own: public code stays in an app (decision 74), so an app that formats numbers but no ranges does not carry
-// this code. The data (the range pattern in numbers, the plural ranges in plurals) is read by ICUNumberFormatter.
+// this code. The data (the range pattern in numbers, the plural ranges in plurals) is read by NumberOptionsFormatter.
 
 import ICU4S
 import Numbers
@@ -14,7 +14,7 @@ public enum RangeCollapse: Sendable { case auto, none, unit, all }
 /// "~5" when they were equal only after rounding, else "5"; `approximately` "~5"; `range` "5–5".
 public enum RangeIdentityFallback: Sendable { case singleValue, approximatelyOrSingleValue, approximately, range }
 
-extension ICUNumberFormatter {
+extension NumberOptionsFormatter {
     /// A range of 2 numbers: "3–5", "$3–5", "3–5 meters", "~5" (NumberRangeFormatter of ICU4C, with this formatter for
     /// both numbers).
     public func formatRange(_ first: Double, _ second: Double, collapse: RangeCollapse = .auto,
@@ -83,8 +83,8 @@ extension ICUNumberFormatter {
         // A space on both sides of the infix when something is written twice.
         let repeats = (!collapseInner && !a.exponent.isEmpty) || (!collapseMiddle && !(a.prefix + a.suffix).isEmpty) || (!collapseOuter && a.outerPattern != nil)
         if repeats {
-            if let first = infix.unicodeScalars.first, !ICUNumberFormatter.isPatternWhiteSpace(first) { infix = " " + infix }
-            if let last = infix.unicodeScalars.last, !ICUNumberFormatter.isPatternWhiteSpace(last) { infix += " " }
+            if let first = infix.unicodeScalars.first, !NumberOptionsFormatter.isPatternWhiteSpace(first) { infix = " " + infix }
+            if let last = infix.unicodeScalars.last, !NumberOptionsFormatter.isPatternWhiteSpace(last) { infix += " " }
         }
         // The modifiers from the inside out: the exponent, the affixes, the unit or currency name. One that is not
         // collapsed goes around each number. One that is collapsed goes around both, as ICU4C applies it: its prefix

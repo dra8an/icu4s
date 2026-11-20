@@ -46,7 +46,7 @@ extension RegionNames {
     // the app show which of the 2 the app uses. The manifest tool reads that.
 
     /// The names in a locale that the code names, for example `.de`.
-    public func names(in locale: ICULocale) -> LocalizedNames {
+    public func names(in locale: LocaleIdentifier) -> LocalizedNames {
         resolve(String(cString: locale.identifier))
     }
 

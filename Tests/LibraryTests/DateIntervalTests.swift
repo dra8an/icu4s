@@ -12,7 +12,7 @@ import TestSupport
     @Test func againstICU4C() throws {
         let data = LoadedData.full
         let zone = try #require(data.timeZones.zone(identifier: "America/Los_Angeles"))
-        var formatters: [String: ICUDateIntervalFormatter] = [:]
+        var formatters: [String: DateIntervalSkeletonFormatter] = [:]
         var wrong: [String] = [], count = 0
         for line in golden("date-intervals-icu4c.txt") {
             let f = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
@@ -36,20 +36,20 @@ import TestSupport
     @Test func patternSteps() {
         func units(_ text: String) -> [UInt16] { Array(text.utf16) }
         // The first part ends where a letter comes again; quoted text is not a letter.
-        #expect(ICUDateIntervalFormatter.splitPoint(units("MMM d – d, y")) == 8)
-        #expect(ICUDateIntervalFormatter.splitPoint(units("h:mm – h:mm a")) == 7)
+        #expect(DateIntervalSkeletonFormatter.splitPoint(units("MMM d – d, y")) == 8)
+        #expect(DateIntervalSkeletonFormatter.splitPoint(units("h:mm – h:mm a")) == 7)
         // A letter in quotes does not end the first part; the repeated "d" at the end is the second part alone.
-        #expect(ICUDateIntervalFormatter.splitPoint(units("'d' d – 'd' d")) == 12)
-        #expect(ICUDateIntervalFormatter.splitPoint(units("y")) == 1)
+        #expect(DateIntervalSkeletonFormatter.splitPoint(units("'d' d – 'd' d")) == 12)
+        #expect(DateIntervalSkeletonFormatter.splitPoint(units("y")) == 1)
         // The widths of the input skeleton: "MMMMd" with the pattern of "MMMd".
-        #expect(String(decoding: ICUDateIntervalFormatter.adjustFieldWidth(units("MMMMd"), units("MMMd"), units("MMM d – d"), 1, suppressDayPeriod: false),
+        #expect(String(decoding: DateIntervalSkeletonFormatter.adjustFieldWidth(units("MMMMd"), units("MMMd"), units("MMM d – d"), 1, suppressDayPeriod: false),
                        as: UTF16.self) == "MMMM d – d")
         // A field is ignored when every field of the pattern is greater.
-        #expect(ICUDateIntervalFormatter.isFieldUnitIgnored(units("y MMM"), ICUDateIntervalFormatter.date))
-        #expect(!ICUDateIntervalFormatter.isFieldUnitIgnored(units("y MMM d"), ICUDateIntervalFormatter.date))
-        #expect(ICUDateIntervalFormatter.isFieldUnitIgnored(units("'h' y"), ICUDateIntervalFormatter.hour))
+        #expect(DateIntervalSkeletonFormatter.isFieldUnitIgnored(units("y MMM"), DateIntervalSkeletonFormatter.date))
+        #expect(!DateIntervalSkeletonFormatter.isFieldUnitIgnored(units("y MMM d"), DateIntervalSkeletonFormatter.date))
+        #expect(DateIntervalSkeletonFormatter.isFieldUnitIgnored(units("'h' y"), DateIntervalSkeletonFormatter.hour))
         // The date and the time letters, and their normalized forms.
-        let split = ICUDateIntervalFormatter.dateTimeSkeletons(units("yMMMEEEEdhmmv"))
+        let split = DateIntervalSkeletonFormatter.dateTimeSkeletons(units("yMMMEEEEdhmmv"))
         #expect(String(decoding: split.normalizedDate, as: UTF16.self) == "yMMMEEEEd")
         #expect(String(decoding: split.normalizedTime, as: UTF16.self) == "hmv")
     }

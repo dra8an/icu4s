@@ -6,7 +6,7 @@ extension TimeZones: @unchecked @retroactive Sendable {}
 extension TimeZoneIdentifier: @unchecked @retroactive Sendable {}
 
 /// A time zone, for example "Europe/Berlin".
-public struct ICUTimeZone: Sendable {
+public struct TimeZoneRules: Sendable {
     /// The identifier that the caller asked for.
     public let identifier: String
     /// The identifier of the zone that has the rules, when the identifier is an alias: "Europe/Busingen" has the rules of "Europe/Zurich".
@@ -21,7 +21,7 @@ public struct ICUTimeZone: Sendable {
     let names: TableReader
 
     /// A zone of the table of rules by its identifier.
-    static func find(_ identifier: String, rules table: TableReader, names namesTable: TableReader) -> ICUTimeZone? {
+    static func find(_ identifier: String, rules table: TableReader, names namesTable: TableReader) -> TimeZoneRules? {
         guard table.section != 0, let root = table.locales.locale("und".utf8) else { return nil }
         let names = StringList(bytes: table.bytes, at: table.section)
         guard var index = names.index(of: identifier) else { return nil }
@@ -31,7 +31,7 @@ public struct ICUTimeZone: Sendable {
             index = target
         }
         guard let reference = table.reference(locale: root, key: index) else { return nil }
-        return ICUTimeZone(identifier: identifier, rulesIdentifier: String(decoding: names.string(index), as: UTF8.self),
+        return TimeZoneRules(identifier: identifier, rulesIdentifier: String(decoding: names.string(index), as: UTF8.self),
                            bytes: table.bytes, at: table.value(reference).at, rules: table, names: namesTable)
     }
 
@@ -258,7 +258,7 @@ extension TimeZones {
     // which of them the app uses: a zone that is known only at run time needs a list of the zones to ship.
 
     /// A time zone that the code names, for example `.europe_berlin`.
-    public func zone(_ identifier: TimeZoneIdentifier) -> ICUTimeZone {
+    public func zone(_ identifier: TimeZoneIdentifier) -> TimeZoneRules {
         let name = String(cString: identifier.identifier)
         guard let zone = resolve(name) else {
             // The app linked the anchor of the zone, so its data target says that it has the zone.
@@ -268,13 +268,13 @@ extension TimeZones {
     }
 
     /// A time zone by its identifier, known only at run time. nil when the data does not have the zone.
-    public func zone(identifier: String) -> ICUTimeZone? {
+    public func zone(identifier: String) -> TimeZoneRules? {
         resolve(identifier)
     }
 
-    func resolve(_ identifier: String) -> ICUTimeZone? {
+    func resolve(_ identifier: String) -> TimeZoneRules? {
         let table = TableReader(table: self.rules, locales: self.locales, kind: 5, name: "zones/rules")
-        guard let zone = ICUTimeZone.find(identifier, rules: table,
+        guard let zone = TimeZoneRules.find(identifier, rules: table,
                                           names: TableReader(table: self.names, locales: self.locales, kind: 6, name: "zones/names")) else { return nil }
         if Recorder.isOn { Recorder.write("key\tzones/rules\tzone\t\(identifier)") }
         return zone

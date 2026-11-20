@@ -30,7 +30,7 @@ struct DecimalFormatModel {
     /// A currency style has the currency of the region of the locale, or the one of the keyword "currency".
     init(style: Int, _ locale: String, currencyKeyword: String? = nil) {
         self.locale = locale
-        let made: ICUNumberFormatter
+        let made: NumberOptionsFormatter
         if style >= 3 {
             currency = currencyKeyword ?? full.currencyFormat.localCurrencyCode(inLocaleIdentifier: locale) ?? "XXX"
             made = full.currencyFormat.formatter(style: style == 3 ? .standard : .accounting, currencyCode: currency!, inLocaleIdentifier: locale)
@@ -45,7 +45,7 @@ struct DecimalFormatModel {
         properties.apply(try #require(NumberPattern(pattern)), ignoreRounding: .never)
     }
 
-    var formatter: ICUNumberFormatter {
+    var formatter: NumberOptionsFormatter {
         var options = NumberOptions()
         options.decimalFormat = properties
         return currency.map { full.currencyFormat.resolve($0, options, locale) } ?? full.numberFormat.resolve(options, locale)

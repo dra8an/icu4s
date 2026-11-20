@@ -336,11 +336,11 @@ def header(args):
             out.append("static inline icu4s_unit %s_value(void) ICU4S_NAME(\"getter:UnitIdentifier.%s()\") { icu4s_unit value = { %s }; return value; }"
                        % (symbol, member, symbol))
     out += ["", "// The locales.",
-            "typedef struct ICU4S_NAME(\"ICULocale\") icu4s_locale { const char * _Nonnull identifier; } icu4s_locale;"]
+            "typedef struct ICU4S_NAME(\"LocaleIdentifier\") icu4s_locale { const char * _Nonnull identifier; } icu4s_locale;"]
     for locale in locales:
         symbol = LOCALE_SYMBOL + locale.replace("-", "_")
         out.append("extern const char %s[];" % symbol)
-        out.append("static inline icu4s_locale %s_value(void) ICU4S_NAME(\"getter:ICULocale.%s()\") { icu4s_locale value = { %s }; return value; }"
+        out.append("static inline icu4s_locale %s_value(void) ICU4S_NAME(\"getter:LocaleIdentifier.%s()\") { icu4s_locale value = { %s }; return value; }"
                    % (symbol, swift_member(locale), symbol))
     out += ["", "#endif", ""]
     with open(args.out, "w") as output:

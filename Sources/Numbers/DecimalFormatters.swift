@@ -2,25 +2,25 @@
 // own data; the caller rounds and pads the number first (DecimalNumber), and the formatter writes it as it is. Compact
 // notation is the exception: it rounds the number it moves, as in ICU4X and ICU4C ("1.2K").
 //
-// They are built on the formatter of ICU4C's settings (ICUNumberFormatter), which stays public as the lower layer. Each
+// They are built on the formatter of ICU4C's settings (NumberOptionsFormatter), which stays public as the lower layer. Each
 // is checked against ICU4C's NumberFormatter with the settings that write the same digits (Verification/formatter-cases.txt).
 
 import ICU4S
 
 /// A formatter of the lower layer, shared by the copies of a small formatter.
 package final class NumberFormatterBox: Sendable {
-    package let value: ICUNumberFormatter
-    package init(_ value: ICUNumberFormatter) { self.value = value }
+    package let value: NumberOptionsFormatter
+    package init(_ value: NumberOptionsFormatter) { self.value = value }
 }
 
 /// Writes a number with the symbols and the digits of a locale: "1,234.50", "-0,5". ICU4X's DecimalFormatter.
 public struct DecimalFormatter: Sendable {
     /// The formatter of the lower layer, in a box: a copy of this formatter is one reference (a struct of the size of
-    /// ICUNumberFormatter would give every app large code to copy it).
+    /// NumberOptionsFormatter would give every app large code to copy it).
     let storage: NumberFormatterBox
-    package var base: ICUNumberFormatter { storage.value }
+    package var base: NumberOptionsFormatter { storage.value }
 
-    init(base: ICUNumberFormatter) { storage = NumberFormatterBox(base) }
+    init(base: NumberOptionsFormatter) { storage = NumberFormatterBox(base) }
 
     /// The number as it is, with its sign and the zeros it shows.
     public func format(_ number: DecimalNumber) -> String { base.format(number) }
@@ -38,11 +38,11 @@ public struct PercentFormatter: Sendable {
     }
 
     /// The formatter of the lower layer, in a box: a copy of this formatter is one reference (a struct of the size of
-    /// ICUNumberFormatter would give every app large code to copy it).
+    /// NumberOptionsFormatter would give every app large code to copy it).
     let storage: NumberFormatterBox
-    package var base: ICUNumberFormatter { storage.value }
+    package var base: NumberOptionsFormatter { storage.value }
 
-    init(base: ICUNumberFormatter, display: Display) {
+    init(base: NumberOptionsFormatter, display: Display) {
         storage = NumberFormatterBox(base)
         self.display = display
     }
@@ -61,11 +61,11 @@ public struct PercentFormatter: Sendable {
 /// "1.5E3". `engineering`: the exponent is a multiple of 3 (12345 is "12.345E3").
 public struct ScientificFormatter: Sendable {
     /// The formatter of the lower layer, in a box: a copy of this formatter is one reference (a struct of the size of
-    /// ICUNumberFormatter would give every app large code to copy it).
+    /// NumberOptionsFormatter would give every app large code to copy it).
     let storage: NumberFormatterBox
-    package var base: ICUNumberFormatter { storage.value }
+    package var base: NumberOptionsFormatter { storage.value }
 
-    init(base: ICUNumberFormatter) { storage = NumberFormatterBox(base) }
+    init(base: NumberOptionsFormatter) { storage = NumberFormatterBox(base) }
 
     public func format(_ number: DecimalNumber) -> String {
         var copy = base
@@ -78,11 +78,11 @@ public struct ScientificFormatter: Sendable {
 /// to a whole number of the unit, or to 2 significant digits. ICU4X's CompactDecimalFormatter.
 public struct CompactDecimalFormatter: Sendable {
     /// The formatter of the lower layer, in a box: a copy of this formatter is one reference (a struct of the size of
-    /// ICUNumberFormatter would give every app large code to copy it).
+    /// NumberOptionsFormatter would give every app large code to copy it).
     let storage: NumberFormatterBox
-    package var base: ICUNumberFormatter { storage.value }
+    package var base: NumberOptionsFormatter { storage.value }
 
-    init(base: ICUNumberFormatter) { storage = NumberFormatterBox(base) }
+    init(base: NumberOptionsFormatter) { storage = NumberFormatterBox(base) }
 
     public func format(_ number: DecimalNumber) -> String { base.format(number, asIs: false) }
 }
@@ -109,7 +109,7 @@ extension NumberFormat {
     // only at run time (see the note in NumberFormat.swift).
 
     /// A formatter of numbers, with groups as `grouping` says (the default: as the locale has them).
-    public func decimalFormatter(grouping: NumberGrouping = .auto, in locale: ICULocale) -> DecimalFormatter {
+    public func decimalFormatter(grouping: NumberGrouping = .auto, in locale: LocaleIdentifier) -> DecimalFormatter {
         DecimalFormatter(base: resolve(decimalOptions(grouping), String(cString: locale.identifier)))
     }
 
@@ -118,7 +118,7 @@ extension NumberFormat {
     }
 
     /// A formatter of percentages.
-    public func percentFormatter(display: PercentFormatter.Display = .standard, in locale: ICULocale) -> PercentFormatter {
+    public func percentFormatter(display: PercentFormatter.Display = .standard, in locale: LocaleIdentifier) -> PercentFormatter {
         PercentFormatter(base: resolve(percentOptions(), String(cString: locale.identifier)), display: display)
     }
 
@@ -127,7 +127,7 @@ extension NumberFormat {
     }
 
     /// A formatter of numbers in scientific notation.
-    public func scientificFormatter(engineering: Bool = false, in locale: ICULocale) -> ScientificFormatter {
+    public func scientificFormatter(engineering: Bool = false, in locale: LocaleIdentifier) -> ScientificFormatter {
         ScientificFormatter(base: resolve(scientificOptions(engineering), String(cString: locale.identifier)))
     }
 
@@ -158,7 +158,7 @@ extension NumberFormat {
 
 extension CompactNumberFormat {
     /// A formatter of numbers in compact notation: short ("1.2K") or long ("1.2 thousand").
-    public func compactDecimalFormatter(long: Bool = false, in locale: ICULocale) -> CompactDecimalFormatter {
+    public func compactDecimalFormatter(long: Bool = false, in locale: LocaleIdentifier) -> CompactDecimalFormatter {
         CompactDecimalFormatter(base: resolve(compactOptions(long), String(cString: locale.identifier)))
     }
 

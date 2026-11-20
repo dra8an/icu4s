@@ -125,7 +125,7 @@ extension DateNames {
     // takes an identifier at run time needs a list of the locales or calendars to ship.
 
     /// The names of a calendar and a locale that the code names, for example `.gregorian` and `.de`.
-    public func names(for calendar: CalendarIdentifier, in locale: ICULocale) -> CalendarNames {
+    public func names(for calendar: CalendarIdentifier, in locale: LocaleIdentifier) -> CalendarNames {
         named(calendar, String(cString: locale.identifier))
     }
 
@@ -135,7 +135,7 @@ extension DateNames {
     }
 
     /// The names of a calendar that is known only at run time. The result is nil when the data does not have the calendar.
-    public func names(forCalendarIdentifier calendar: String, in locale: ICULocale) -> CalendarNames? {
+    public func names(forCalendarIdentifier calendar: String, in locale: LocaleIdentifier) -> CalendarNames? {
         resolve(calendar, String(cString: locale.identifier))
     }
 

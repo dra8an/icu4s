@@ -211,7 +211,7 @@ extension ScriptNames: @unchecked @retroactive Sendable {}
 
 extension LanguageNames {
     /// The names of languages in a locale that the code names.
-    public func names(_ options: DisplayNameOptions = DisplayNameOptions(), in locale: ICULocale) -> CodeNames {
+    public func names(_ options: DisplayNameOptions = DisplayNameOptions(), in locale: LocaleIdentifier) -> CodeNames {
         resolve(options, String(cString: locale.identifier))
     }
 
@@ -228,7 +228,7 @@ extension LanguageNames {
 
 extension ScriptNames {
     /// The names of scripts in a locale that the code names.
-    public func names(_ options: DisplayNameOptions = DisplayNameOptions(), in locale: ICULocale) -> CodeNames {
+    public func names(_ options: DisplayNameOptions = DisplayNameOptions(), in locale: LocaleIdentifier) -> CodeNames {
         resolve(options, String(cString: locale.identifier))
     }
 
@@ -245,7 +245,7 @@ extension ScriptNames {
 
 extension RegionNames {
     /// The names of regions, with settings (the short names, a capital letter for a menu), in a locale that the code names.
-    public func regionNames(_ options: DisplayNameOptions, in locale: ICULocale) -> CodeNames {
+    public func regionNames(_ options: DisplayNameOptions, in locale: LocaleIdentifier) -> CodeNames {
         resolveRegions(options, String(cString: locale.identifier))
     }
 

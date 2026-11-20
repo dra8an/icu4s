@@ -408,47 +408,47 @@ extension NumberOptions {
 
 extension NumberFormat {
     /// A formatter for a style of a locale that the code names.
-    public func formatter(style: NumberStyle, in locale: ICULocale) -> ICUNumberFormatter {
+    public func formatter(style: NumberStyle, in locale: LocaleIdentifier) -> NumberOptionsFormatter {
         var options = NumberOptions()
         options.patternStyle = style.rawValue
         return resolve(options, String(cString: locale.identifier))
     }
 
     /// A formatter for a style of a locale that is known only at run time.
-    public func formatter(style: NumberStyle, inLocaleIdentifier identifier: String) -> ICUNumberFormatter {
+    public func formatter(style: NumberStyle, inLocaleIdentifier identifier: String) -> NumberOptionsFormatter {
         var options = NumberOptions()
         options.patternStyle = style.rawValue
         return resolve(options, identifier)
     }
 
     /// A formatter for a number pattern ("#,##0.00"), with the symbols of a locale that the code names. nil for a pattern with an error.
-    public func formatter(pattern: String, in locale: ICULocale) -> ICUNumberFormatter? {
+    public func formatter(pattern: String, in locale: LocaleIdentifier) -> NumberOptionsFormatter? {
         NumberOptions(pattern: pattern).map { resolve($0, String(cString: locale.identifier)) }
     }
 
     /// A formatter for a number pattern, with the symbols of a locale that is known only at run time.
-    public func formatter(pattern: String, inLocaleIdentifier identifier: String) -> ICUNumberFormatter? {
+    public func formatter(pattern: String, inLocaleIdentifier identifier: String) -> NumberOptionsFormatter? {
         NumberOptions(pattern: pattern).map { resolve($0, identifier) }
     }
 }
 
 extension CurrencyFormat {
     /// A formatter for a currency style of a locale, with a currency and a locale that the code names.
-    public func formatter(style: CurrencyStyle, currency: CurrencyIdentifier, in locale: ICULocale) -> ICUNumberFormatter {
+    public func formatter(style: CurrencyStyle, currency: CurrencyIdentifier, in locale: LocaleIdentifier) -> NumberOptionsFormatter {
         var options = NumberOptions()
         options.patternStyle = style.rawValue
         return resolve(String(cString: currency.code), options, String(cString: locale.identifier))
     }
 
     /// A formatter for a currency style of a locale, with a currency and a locale that are known only at run time.
-    public func formatter(style: CurrencyStyle, currencyCode: String, inLocaleIdentifier identifier: String) -> ICUNumberFormatter {
+    public func formatter(style: CurrencyStyle, currencyCode: String, inLocaleIdentifier identifier: String) -> NumberOptionsFormatter {
         var options = NumberOptions()
         options.patternStyle = style.rawValue
         return resolve(currencyCode, options, identifier)
     }
 
     /// A formatter for a pattern with a currency sign ("¤ #,##0.00"), with a currency and a locale that are known only at run time.
-    public func formatter(pattern: String, currencyCode: String, inLocaleIdentifier identifier: String) -> ICUNumberFormatter? {
+    public func formatter(pattern: String, currencyCode: String, inLocaleIdentifier identifier: String) -> NumberOptionsFormatter? {
         NumberOptions(pattern: pattern).map { resolve(currencyCode, $0, identifier) }
     }
 }

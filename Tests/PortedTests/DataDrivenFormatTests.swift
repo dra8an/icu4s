@@ -71,7 +71,7 @@ import TestSupport
                 let formatter = try #require(tables.formatter(date: date, time: time, calendarIdentifier: calendar, among: allCalendars, inLocaleIdentifier: locale))
                 return formatter.format(secondsSince1970: seconds, in: zone, now: now)
             }
-            let formatter: ICUDateFormatter
+            let formatter: DatePatternFormatter
             if spec.hasPrefix("PATTERN=") {
                 formatter = try #require(full.dateFormat.formatter(pattern: String(spec.dropFirst(8)), calendarIdentifier: calendar, among: allCalendars, inLocaleIdentifier: locale))
             } else {

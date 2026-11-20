@@ -289,7 +289,7 @@ case "numbers":
         var out = ""
         for skeleton in skeletons {
             // A skeleton with compact notation: the formatter with the compact patterns.
-            let formatter = NumberOptions(skeleton: skeleton).map { options -> ICUNumberFormatter in
+            let formatter = NumberOptions(skeleton: skeleton).map { options -> NumberOptionsFormatter in
                 var isCompact = false
                 if case .compact = options.notation { isCompact = true }
                 if case .currency = options.unit {
@@ -405,7 +405,7 @@ case "patterns":
     while let locale = readLine() {
         var out = ""
         for item in items {
-            let formatter: ICUNumberFormatter?
+            let formatter: NumberOptionsFormatter?
             if item.hasPrefix("style:") {
                 let parts = item.split(separator: ":").map(String.init)
                 switch parts[1] {

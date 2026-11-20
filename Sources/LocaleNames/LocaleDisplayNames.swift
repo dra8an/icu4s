@@ -182,7 +182,7 @@ extension LocaleDisplayNames: @unchecked @retroactive Sendable {}
 
 extension LocaleDisplayNames {
     /// The display names in a locale that the code names.
-    public func names(_ options: DisplayNameOptions = DisplayNameOptions(), in locale: ICULocale) -> LocaleNamesFormatter {
+    public func names(_ options: DisplayNameOptions = DisplayNameOptions(), in locale: LocaleIdentifier) -> LocaleNamesFormatter {
         resolve(options, String(cString: locale.identifier))
     }
 

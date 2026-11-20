@@ -2,7 +2,7 @@
 // fields; at the time of formatting, the year style and the time precision choose among the patterns of the set (a
 // two-digit year or the full year, with the era where the year needs it; the minutes only when they are not 0).
 //
-// It is built on ICUDateFormatter, which stays public as the lower layer: each pattern is the one that ICU4C's
+// It is built on DatePatternFormatter, which stays public as the lower layer: each pattern is the one that ICU4C's
 // DateTimePatternGenerator gives for the skeleton of the field set (FieldSetSkeleton.swift). The checks
 // against ICU4C are in Scripts/verify-icu4c.sh dates.
 
@@ -24,17 +24,17 @@ public struct DateTimeFormatter<FS: FieldSet>: Sendable {
 
     /// The patterns, by the year variant (0 as the locale has it, 1 the full year, 2 with the era) and whether the
     /// minutes are shown (for `.minuteOptional`).
-    let variants: [Variant: ICUDateFormatter]
+    let variants: [Variant: DatePatternFormatter]
 
     struct Variant: Hashable {
         var year: Int
         var minuteHidden: Bool
     }
 
-    init?(fieldSet: FS, make: (FieldSetRequest) -> ICUDateFormatter?) {
+    init?(fieldSet: FS, make: (FieldSetRequest) -> DatePatternFormatter?) {
         self.fieldSet = fieldSet
         let spec = fieldSet.spec
-        var variants: [Variant: ICUDateFormatter] = [:]
+        var variants: [Variant: DatePatternFormatter] = [:]
         for variant in spec.variants {
             guard let formatter = make(variant.request) else { return nil }
             variants[Variant(year: variant.year, minuteHidden: variant.minuteHidden)] = formatter
@@ -49,7 +49,7 @@ public struct DateTimeFormatter<FS: FieldSet>: Sendable {
     /// The text of a local time (seconds since 1970-01-01 00:00 with no offset), or of an instant in a zone.
     /// The text of an instant at an offset from UTC (a local time: its seconds since 1970 at the offset 0), or in a zone of
     /// the data.
-    func text(_ instant: Double, offset: Int, zone: ICUTimeZone?, minute: UInt8) -> String {
+    func text(_ instant: Double, offset: Int, zone: TimeZoneRules?, minute: UInt8) -> String {
         let spec = fieldSet.spec
         let base = variants[Variant(year: 0, minuteHidden: false)]!
         var variant = Variant(year: 0, minuteHidden: false)
@@ -138,7 +138,7 @@ extension DateTimeFormatter {
     }
 
     @_alwaysEmitIntoClient
-    public init(_ fieldSet: FS, calendar: CalendarIdentifier = .gregorian, locale: ICULocale) {
+    public init(_ fieldSet: FS, calendar: CalendarIdentifier = .gregorian, locale: LocaleIdentifier) {
         self = DateFormat.tables.dateTimeFormatter(fieldSet, calendar: calendar, in: locale)
     }
 
@@ -149,7 +149,7 @@ extension DateFormat {
     // calendars that the code names; a locale that the code names (`in:`) or one known at run time (`inLocaleIdentifier:`).
 
     /// A formatter of a field set with a calendar and a locale that the code names.
-    public func dateTimeFormatter<FS: FieldSet>(_ fieldSet: FS, calendar: CalendarIdentifier, in locale: ICULocale) -> DateTimeFormatter<FS> {
+    public func dateTimeFormatter<FS: FieldSet>(_ fieldSet: FS, calendar: CalendarIdentifier, in locale: LocaleIdentifier) -> DateTimeFormatter<FS> {
         fieldSetFormatter(fieldSet, calendar, String(cString: locale.identifier))
     }
 

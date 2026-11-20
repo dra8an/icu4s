@@ -6,16 +6,16 @@ import Units
 
 /// The formatter of the library for a number skeleton of ICU. nil: the library does not take the skeleton,
 /// or its formatter says that it cannot do a part of it (a unit of measure, a percentage as a unit).
-public func numberFormatter(skeleton: String, locale: String, data full: LoadedData = .full) -> ICUNumberFormatter? {
+public func numberFormatter(skeleton: String, locale: String, data full: LoadedData = .full) -> NumberOptionsFormatter? {
     guard let options = NumberOptions(skeleton: skeleton) else { return nil }
     return numberFormatter(options: options, locale: locale, data: full)
 }
 
 /// A formatter with the settings, from the table that they need (units, currencies, compact notation).
-public func numberFormatter(options: NumberOptions, locale: String, data full: LoadedData = .full) -> ICUNumberFormatter? {
+public func numberFormatter(options: NumberOptions, locale: String, data full: LoadedData = .full) -> NumberOptionsFormatter? {
     var isCompact = false
     if case .compact = options.notation { isCompact = true }
-    let formatter: ICUNumberFormatter
+    let formatter: NumberOptionsFormatter
     var isMixed = false
     if case .measure(let name) = options.unit { isMixed = name.contains("-and-") }
     if options.usage != nil || isMixed {

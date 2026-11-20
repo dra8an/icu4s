@@ -24,7 +24,7 @@ enum TestSetup {
     }
 
     /// A time of the clock in a zone, as seconds from 1970 (`date(y, m, d, ...)` of ICU4C's tests; the month is from 1 here).
-    static func date(_ year: Int, _ month: Int, _ day: Int, _ hour: Int = 0, _ minute: Int = 0, _ second: Int = 0, in zone: ICUTimeZone = zone) -> Double {
+    static func date(_ year: Int, _ month: Int, _ day: Int, _ hour: Int = 0, _ minute: Int = 0, _ second: Int = 0, in zone: TimeZoneRules = zone) -> Double {
         let wall = self.day(year, month, day) * 86_400 + hour * 3600 + minute * 60 + second
         let offset = zone.offset(atLocalSeconds: wall)
         return Double(wall - offset.standard - offset.daylight)
@@ -46,7 +46,7 @@ enum TestSetup {
         return Double(wall - found.standard - found.daylight) + millis
     }
 
-    static func formatter(_ pattern: String, _ locale: String, calendar: String = "gregorian") throws -> ICUDateFormatter {
+    static func formatter(_ pattern: String, _ locale: String, calendar: String = "gregorian") throws -> DatePatternFormatter {
         // "es_MX", "zh@calendar=chinese"
         let parts = locale.split(separator: "@")
         let calendar = parts.count > 1 ? String(parts[1].dropFirst("calendar=".count)) : calendar
@@ -243,7 +243,7 @@ extension DateFormatTests {
             let parts = locale.split(separator: "@")
             let identifier = parts[0] == "root" ? "und" : parts[0].replacingOccurrences(of: "_", with: "-")
             let calendar = String(parts[1].dropFirst("calendar=".count))
-            let formatter: ICUDateFormatter
+            let formatter: DatePatternFormatter
             if let pattern = patterns[style] {
                 formatter = try #require(full.dateFormat.formatter(pattern: pattern, calendarIdentifier: calendar, among: allCalendars, inLocaleIdentifier: identifier))
             } else {

@@ -1,6 +1,6 @@
 // Ranges of dates and times with a field set (decision 108; ICU4X's DateRangeFormatter): "Jan 10 – 20, 2025",
 // "10:00 – 11:30 AM". The skeleton of the field set is the one of DateTimeFormatter (ICU4X's rules, from the date pattern
-// of the locale); the range is ICU4C's DateIntervalFormat for that skeleton (ICUDateIntervalFormatter, the lower layer).
+// of the locale); the range is ICU4C's DateIntervalFormat for that skeleton (DateIntervalSkeletonFormatter, the lower layer).
 // As ICU4X, the year style chooses the pattern by the first date of the range; `.minuteOptional` hides the minutes when
 // both ends have none.
 
@@ -11,16 +11,16 @@ import ICU4S
 /// Formats a range of 2 dates or times with the fields of a field set, in a locale and a calendar.
 public struct DateRangeFormatter<FS: FieldSet>: Sendable {
     public let fieldSet: FS
-    let variants: [Key: ICUDateIntervalFormatter]
+    let variants: [Key: DateIntervalSkeletonFormatter]
 
     struct Key: Hashable {
         var year: Int
         var minuteHidden: Bool
     }
 
-    init?(fieldSet: FS, make: (FieldSetRequest) -> ICUDateIntervalFormatter?) {
+    init?(fieldSet: FS, make: (FieldSetRequest) -> DateIntervalSkeletonFormatter?) {
         self.fieldSet = fieldSet
-        var variants: [Key: ICUDateIntervalFormatter] = [:]
+        var variants: [Key: DateIntervalSkeletonFormatter] = [:]
         for variant in fieldSet.spec.variants {
             guard let formatter = make(variant.request) else { return nil }
             variants[Key(year: variant.year, minuteHidden: variant.minuteHidden)] = formatter
@@ -29,7 +29,7 @@ public struct DateRangeFormatter<FS: FieldSet>: Sendable {
     }
 
     /// The text of a range of local times (seconds since 1970-01-01 00:00 with no offset), or of 2 instants in a zone.
-    func text(_ from: Double, _ to: Double, minutes: (UInt8, UInt8), zone: ICUTimeZone?, offset: Int = 0) -> String {
+    func text(_ from: Double, _ to: Double, minutes: (UInt8, UInt8), zone: TimeZoneRules?, offset: Int = 0) -> String {
         let spec = fieldSet.spec
         let base = variants[Key(year: 0, minuteHidden: false)]!
         var key = Key(year: 0, minuteHidden: false)
@@ -87,7 +87,7 @@ extension DateRangeFormatter {
     }
 
     @_alwaysEmitIntoClient
-    public init(_ fieldSet: FS, calendar: CalendarIdentifier = .gregorian, locale: ICULocale) {
+    public init(_ fieldSet: FS, calendar: CalendarIdentifier = .gregorian, locale: LocaleIdentifier) {
         self = DateIntervalFormat.tables.dateRangeFormatter(fieldSet, calendar: calendar, in: locale)
     }
 
@@ -95,7 +95,7 @@ extension DateRangeFormatter {
 
 extension DateIntervalFormat {
     /// A formatter of ranges with a field set, a calendar and a locale that the code names.
-    public func dateRangeFormatter<FS: FieldSet>(_ fieldSet: FS, calendar: CalendarIdentifier, in locale: ICULocale) -> DateRangeFormatter<FS> {
+    public func dateRangeFormatter<FS: FieldSet>(_ fieldSet: FS, calendar: CalendarIdentifier, in locale: LocaleIdentifier) -> DateRangeFormatter<FS> {
         rangeFormatter(fieldSet, calendar, String(cString: locale.identifier))
     }
 
@@ -115,7 +115,7 @@ extension DateIntervalFormat {
         let format = dateFormat
         let made = DateRangeFormatter(fieldSet: fieldSet) { request in
             format.skeleton(fieldSet: request, calendar: calendar, locale: locale).flatMap {
-                ICUDateIntervalFormatter(format: format, intervals: intervals, skeleton: $0, capitalization: .none, calendar: calendar, locale: locale)
+                DateIntervalSkeletonFormatter(format: format, intervals: intervals, skeleton: $0, capitalization: .none, calendar: calendar, locale: locale)
             }
         }
         guard let made else { preconditionFailure("date formatting has no data or no code for the calendar \(String(cString: calendar.identifier))") }

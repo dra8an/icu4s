@@ -27,7 +27,7 @@ extension RelativeDateStyleFormat {
 
 public struct RelativeDateStyleFormatter: Sendable {
     /// The date style alone, the time style alone, and the glue of the date style (nil where there is none).
-    let dateFormatter: ICUDateFormatter?, timeFormatter: ICUDateFormatter?
+    let dateFormatter: DatePatternFormatter?, timeFormatter: DatePatternFormatter?
     let glue: String?
     /// The texts of the days -2 to 3 from today (only -2 to 2 are in CLDR): "the day before yesterday" ... .
     let days: [Int: String]
@@ -60,9 +60,9 @@ public struct RelativeDateStyleFormatter: Sendable {
     }
 
     /// The text of a point in time in a zone, with "now" for the day difference (ICU4C takes the clock).
-    public func format(secondsSince1970 seconds: Double, in zone: ICUTimeZone, now: Double) -> String {
+    public func format(secondsSince1970 seconds: Double, in zone: TimeZoneRules, now: Double) -> String {
         func localDay(_ value: Double) -> Int {
-            let pinned = ICUDateFormatter.pinned(value)
+            let pinned = DatePatternFormatter.pinned(value)
             return Int(((pinned + Double(zone.totalOffset(atSecondsSince1970: pinned))) / 86_400).rounded(.down))
         }
         var relativeDay = days[localDay(seconds) - localDay(now)] ?? ""
@@ -74,7 +74,7 @@ public struct RelativeDateStyleFormatter: Sendable {
             // At the start of a sentence; in a list or menu or alone as the locale's contextTransforms/relative say.
             let flags = dateFormatter?.relativeCapitalization ?? 0
             if capitalization == .beginningOfSentence || (capitalization == .uiListOrMenu && flags & 1 != 0) || (capitalization == .standalone && flags & 2 != 0) {
-                relativeDay = ICUDateFormatter.titlecased(relativeDay, language: locale)
+                relativeDay = DatePatternFormatter.titlecased(relativeDay, language: locale)
             }
             context = .none
         }

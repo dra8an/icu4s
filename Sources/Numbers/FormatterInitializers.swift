@@ -12,7 +12,7 @@ import ICU4S
 
 extension DecimalFormatter {
     @_alwaysEmitIntoClient
-    public init(locale: ICULocale, grouping: NumberGrouping = .auto) {
+    public init(locale: LocaleIdentifier, grouping: NumberGrouping = .auto) {
         self = NumberFormat.tables.decimalFormatter(grouping: grouping, in: locale)
     }
 
@@ -25,7 +25,7 @@ extension DecimalFormatter {
 
 extension PercentFormatter {
     @_alwaysEmitIntoClient
-    public init(locale: ICULocale, display: Display = .standard) {
+    public init(locale: LocaleIdentifier, display: Display = .standard) {
         self = NumberFormat.tables.percentFormatter(display: display, in: locale)
     }
 
@@ -38,7 +38,7 @@ extension PercentFormatter {
 
 extension ScientificFormatter {
     @_alwaysEmitIntoClient
-    public init(locale: ICULocale, engineering: Bool = false) {
+    public init(locale: LocaleIdentifier, engineering: Bool = false) {
         self = NumberFormat.tables.scientificFormatter(engineering: engineering, in: locale)
     }
 
@@ -51,7 +51,7 @@ extension ScientificFormatter {
 
 extension CompactDecimalFormatter {
     @_alwaysEmitIntoClient
-    public init(locale: ICULocale, long: Bool = false) {
+    public init(locale: LocaleIdentifier, long: Bool = false) {
         self = CompactNumberFormat.tables.compactDecimalFormatter(long: long, in: locale)
     }
 
@@ -70,7 +70,7 @@ extension CurrencyFormatter {
     }
 
     @_alwaysEmitIntoClient
-    public init(currency: String, width: Width = .short, locale: ICULocale) {
+    public init(currency: String, width: Width = .short, locale: LocaleIdentifier) {
         self = CurrencyFormat.tables.currencyFormatter(currencyCode: currency, width: width, in: locale)
     }
 
@@ -82,7 +82,7 @@ extension CurrencyFormatter {
     }
 
     @_alwaysEmitIntoClient
-    public init(currency: CurrencyIdentifier, width: Width = .short, locale: ICULocale) {
+    public init(currency: CurrencyIdentifier, width: Width = .short, locale: LocaleIdentifier) {
         self = CurrencyFormat.tables.currencyFormatter(currency: currency, width: width, in: locale)
     }
 

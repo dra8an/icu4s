@@ -16,7 +16,7 @@ import TestSupport
 
     /// A formatter as ICU4C's tests make one: a locale (with "-u-ca-" for a calendar) and a skeleton.
     static func formatter(_ locale: String, _ skeleton: String, calendar: String = "gregorian",
-                          capitalization: DateCapitalization = .none) throws -> ICUDateIntervalFormatter {
+                          capitalization: DateCapitalization = .none) throws -> DateIntervalSkeletonFormatter {
         var identifier = locale, calendar = calendar
         if let range = locale.range(of: "-u-ca-") {
             calendar = String(locale[range.upperBound...])
@@ -26,7 +26,7 @@ import TestSupport
                                                               among: allCalendars, inLocaleIdentifier: identifier))
     }
 
-    static func format(_ formatter: ICUDateIntervalFormatter, _ from: Double, _ to: Double, in zone: ICUTimeZone = zone) -> String {
+    static func format(_ formatter: DateIntervalSkeletonFormatter, _ from: Double, _ to: Double, in zone: TimeZoneRules = zone) -> String {
         formatter.format(fromSecondsSince1970: from / 1000, toSecondsSince1970: to / 1000, in: zone)
     }
 

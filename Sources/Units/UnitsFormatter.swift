@@ -1,6 +1,6 @@
 // The small formatter of a number with a unit (decision 109), as ICU4X's UnitsFormatter: the caller rounds and pads the
 // number (DecimalNumber), and the formatter writes it as it is, with the pattern of the unit for its plural form ("1.00
-// meters"). Built on the formatter of ICU4C's settings (ICUNumberFormatter), the lower layer.
+// meters"). Built on the formatter of ICU4C's settings (NumberOptionsFormatter), the lower layer.
 
 import ICU4S
 import Numbers
@@ -17,14 +17,14 @@ public struct UnitsFormatter: Sendable {
     }
 
     /// The formatter of the lower layer, in a box: a copy of this formatter is one reference (a struct of the size of
-    /// ICUNumberFormatter would give every app large code to copy it).
+    /// NumberOptionsFormatter would give every app large code to copy it).
     let storage: NumberFormatterBox
-    package var base: ICUNumberFormatter { storage.value }
+    package var base: NumberOptionsFormatter { storage.value }
 
     /// The unit, as the caller gave it ("meter").
     public let unit: String
 
-    init(base: ICUNumberFormatter, unit: String) {
+    init(base: NumberOptionsFormatter, unit: String) {
         storage = NumberFormatterBox(base)
         self.unit = unit
     }
@@ -41,7 +41,7 @@ public struct UnitsFormatter: Sendable {
 
 extension UnitFormat {
     /// A formatter of numbers with a unit that the code names (`.meter`).
-    public func unitsFormatter(unit: UnitIdentifier, width: UnitsFormatter.Width = .short, in locale: ICULocale) -> UnitsFormatter {
+    public func unitsFormatter(unit: UnitIdentifier, width: UnitsFormatter.Width = .short, in locale: LocaleIdentifier) -> UnitsFormatter {
         UnitsFormatter(base: resolve(String(cString: unit.identifier), unitsOptions(width), String(cString: locale.identifier)), unit: String(cString: unit.identifier))
     }
 
@@ -50,7 +50,7 @@ extension UnitFormat {
     }
 
     /// A formatter of numbers with a unit that is known only at run time ("meter", "kilometer-per-hour").
-    public func unitsFormatter(unitIdentifier: String, width: UnitsFormatter.Width = .short, in locale: ICULocale) -> UnitsFormatter {
+    public func unitsFormatter(unitIdentifier: String, width: UnitsFormatter.Width = .short, in locale: LocaleIdentifier) -> UnitsFormatter {
         UnitsFormatter(base: resolve(unitIdentifier, unitsOptions(width), String(cString: locale.identifier)), unit: unitIdentifier)
     }
 
@@ -75,7 +75,7 @@ extension UnitsFormatter {
     }
 
     @_alwaysEmitIntoClient
-    public init(unit: String, width: Width = .short, locale: ICULocale) {
+    public init(unit: String, width: Width = .short, locale: LocaleIdentifier) {
         self = UnitFormat.tables.unitsFormatter(unitIdentifier: unit, width: width, in: locale)
     }
 
@@ -86,7 +86,7 @@ extension UnitsFormatter {
     }
 
     @_alwaysEmitIntoClient
-    public init(unit: UnitIdentifier, width: Width = .short, locale: ICULocale) {
+    public init(unit: UnitIdentifier, width: Width = .short, locale: LocaleIdentifier) {
         self = UnitFormat.tables.unitsFormatter(unit: unit, width: width, in: locale)
     }
 

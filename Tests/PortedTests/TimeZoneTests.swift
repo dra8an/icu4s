@@ -11,10 +11,10 @@ import TestSupport
 @Suite struct TimeZoneTests {
     let now = Date().timeIntervalSince1970
 
-    func zone(_ identifier: String) throws -> ICUTimeZone { try #require(full.timeZones.zone(identifier: identifier), "\(identifier)") }
+    func zone(_ identifier: String) throws -> TimeZoneRules { try #require(full.timeZones.zone(identifier: identifier), "\(identifier)") }
 
     /// useDaylightTime: daylight time at some time of the current year (each 6 hours).
-    func usesDaylight(_ zone: ICUTimeZone) -> Bool {
+    func usesDaylight(_ zone: TimeZoneRules) -> Bool {
         let year = Calendar(identifier: .gregorian).component(.year, from: Date())
         let start = Double(GregorianCalendar.daysFromCivil(year, 1, 1) * 86_400), end = Double(GregorianCalendar.daysFromCivil(year + 1, 1, 1) * 86_400)
         return stride(from: start, to: end, by: 6 * 3600).contains { zone.offset(atSecondsSince1970: $0).daylight != 0 }
@@ -121,7 +121,7 @@ import TestSupport
 /// ICU4C's regression tests of time zones (tzregts.cpp), the 4 with real zones; the other 16 build SimpleTimeZone
 /// objects with rules of their own, or are empty in C++.
 @Suite struct TimeZoneRegressionTests {
-    func zone(_ identifier: String) throws -> ICUTimeZone { try #require(full.timeZones.zone(identifier: identifier), "\(identifier)") }
+    func zone(_ identifier: String) throws -> TimeZoneRules { try #require(full.timeZones.zone(identifier: identifier), "\(identifier)") }
 
     /// Two zones of one identifier are two values, each with its own identifier.
     @Test func Test4073209() throws {

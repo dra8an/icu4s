@@ -93,7 +93,7 @@ import TestSupport
 
     /// ICU4C 80 for 133 skeletons and 88 numbers in 3 locales.
     @Test func againstICU4C() throws {
-        var formatters: [String: ICUNumberFormatter] = [:]
+        var formatters: [String: NumberOptionsFormatter] = [:]
         var same = 0, different = 0
         for line in golden("numbers-icu4c.txt") {
             let fields = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)

@@ -9,7 +9,7 @@ import Testing
 import TestSupport
 
 @Suite struct DateFormatRegressionTests {
-    func styles(_ date: DateStyle?, _ time: DateStyle?, _ locale: String) -> ICUDateFormatter {
+    func styles(_ date: DateStyle?, _ time: DateStyle?, _ locale: String) -> DatePatternFormatter {
         full.dateFormat.formatter(date: date, time: time, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: locale)!
     }
 

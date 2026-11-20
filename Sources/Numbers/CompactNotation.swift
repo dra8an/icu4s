@@ -126,19 +126,19 @@ extension DecimalQuantity {
 extension CompactNumberFormat {
     /// A formatter of numbers in compact notation, in a locale that the code names. With settings that have another
     /// notation, the notation is the short compact one ("1.2K").
-    public func formatter(_ options: NumberOptions = NumberOptions(), in locale: ICULocale) -> ICUNumberFormatter {
+    public func formatter(_ options: NumberOptions = NumberOptions(), in locale: LocaleIdentifier) -> NumberOptionsFormatter {
         resolve(options, String(cString: locale.identifier))
     }
 
     /// A formatter of numbers in compact notation, in a locale that is known only at run time.
-    public func formatter(_ options: NumberOptions = NumberOptions(), inLocaleIdentifier identifier: String) -> ICUNumberFormatter {
+    public func formatter(_ options: NumberOptions = NumberOptions(), inLocaleIdentifier identifier: String) -> NumberOptionsFormatter {
         resolve(options, identifier)
     }
 
-    func resolve(_ given: NumberOptions, _ locale: String) -> ICUNumberFormatter {
+    func resolve(_ given: NumberOptions, _ locale: String) -> NumberOptionsFormatter {
         var options = given
         if case .compact = options.notation {} else { options.notation = .compact(long: false) }
-        return ICUNumberFormatter(numbers: NumbersTable(table: TableReader(table: self.numbers, locales: self.locales, kind: 3, name: "numbers")),
+        return NumberOptionsFormatter(numbers: NumbersTable(table: TableReader(table: self.numbers, locales: self.locales, kind: 3, name: "numbers")),
                                   locale: locale, options: options,
                                   compact: TableReader(table: self.compact, locales: self.locales, kind: 8, name: "numbers/compact"),
                                   plurals: TableReader(table: self.plurals, locales: self.locales, kind: 7, name: "plurals"))

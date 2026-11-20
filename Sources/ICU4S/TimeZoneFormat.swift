@@ -100,7 +100,7 @@ struct ZoneNames: Sendable {
 
     /// The generic name of a zone at a point in time: "Pacific Time", "PT". nil when the locale has no such name.
     /// `canonical`: the identifier of CLDR for the zone.
-    func generic(_ zone: ICUTimeZone, canonical: String, long: Bool, at seconds: Double, offset: (standard: Int, daylight: Int)) -> String? {
+    func generic(_ zone: TimeZoneRules, canonical: String, long: Bool, at seconds: Double, offset: (standard: Int, daylight: Int)) -> String? {
         let type = long ? 0 : 3
         if let own = text(2 + type, canonical) { return own }
         guard let metazone = metazone(of: canonical, at: seconds) else { return nil }
@@ -129,7 +129,7 @@ struct ZoneNames: Sendable {
             name = metazoneName
             let target = localeRegion ?? text(0, 8) ?? ""
             if let golden = referenceZone(of: metazone, region: target), golden != canonical,
-               let other = ICUTimeZone.find(golden, rules: zone.rules, names: zone.names) {
+               let other = TimeZoneRules.find(golden, rules: zone.rules, names: zone.names) {
                 let there = other.offset(atLocalSeconds: time + offset.standard + offset.daylight)
                 if there.standard != offset.standard || there.daylight != offset.daylight {
                     name = partialLocation(canonical, metazone: metazone, name: metazoneName)
@@ -244,18 +244,18 @@ extension String {
 
 /// What a formatter knows of the time zone of a date: the offset, and the zone when the caller gave one.
 package struct ZoneContext: Sendable {
-    let zone: ICUTimeZone?
+    let zone: TimeZoneRules?
     let seconds: Double
     /// The whole offset from UTC, and the part of it that is daylight saving, in seconds.
     let offset: Int
     let daylight: Int
 
-    package init(zone: ICUTimeZone?, seconds: Double, offset: Int, daylight: Int) {
+    package init(zone: TimeZoneRules?, seconds: Double, offset: Int, daylight: Int) {
         (self.zone, self.seconds, self.offset, self.daylight) = (zone, seconds, offset, daylight)
     }
 }
 
-extension ICUDateFormatter {
+extension DatePatternFormatter {
     /// The text of a time zone field. The letter and its count choose the form, as in ICU4C:
     /// z a name of the zone at that time ("PST", "Pacific Standard Time"); v a name of the zone for the whole year
     /// ("PT", "Pacific Time"); Z, X and x an offset in digits; O an offset with the words of the locale;

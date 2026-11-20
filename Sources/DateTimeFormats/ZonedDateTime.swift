@@ -17,7 +17,7 @@ public struct ZonedDateTime<C: CalendarProtocol>: Sendable {
     /// The identifier of the zone, as it was given ("Europe/Berlin").
     public let zoneIdentifier: String
     /// The zone in the app's data; nil when the data does not have it (then the offset is 0).
-    public let zone: ICUTimeZone?
+    public let zone: TimeZoneRules?
     /// The offset from UTC at the instant, in seconds (with daylight saving time).
     public let offsetSeconds: Int
     /// The date and the time of day in the zone.
@@ -31,12 +31,12 @@ public struct ZonedDateTime<C: CalendarProtocol>: Sendable {
     // MARK: - From an instant
 
     /// The instant `secondsSince1970` in a zone of the data.
-    public init(secondsSince1970: Double, zone: ICUTimeZone, calendar: C) {
+    public init(secondsSince1970: Double, zone: TimeZoneRules, calendar: C) {
         self.init(secondsSince1970: secondsSince1970, zoneIdentifier: zone.identifier, zone: zone, calendar: calendar)
     }
 
     @usableFromInline
-    package init(secondsSince1970: Double, zoneIdentifier: String, zone: ICUTimeZone?, calendar: C) {
+    package init(secondsSince1970: Double, zoneIdentifier: String, zone: TimeZoneRules?, calendar: C) {
         self.secondsSince1970 = secondsSince1970
         self.zoneIdentifier = zoneIdentifier
         self.zone = zone
@@ -60,7 +60,7 @@ public struct ZonedDateTime<C: CalendarProtocol>: Sendable {
 
     /// A date and time in a zone, as Temporal's "compatible" disambiguation: a time that the zone has twice (when the
     /// clocks go back) is the earlier one; a time that it skips (when they go forward) is moved forward by the gap.
-    public init(_ dateTime: PlainDateTime<C>, zone: ICUTimeZone) {
+    public init(_ dateTime: PlainDateTime<C>, zone: TimeZoneRules) {
         self.init(dateTime, zoneIdentifier: zone.identifier, zone: zone)
     }
 
@@ -71,7 +71,7 @@ public struct ZonedDateTime<C: CalendarProtocol>: Sendable {
     }
 
     @usableFromInline
-    package init(_ dateTime: PlainDateTime<C>, zoneIdentifier: String, zone: ICUTimeZone?) {
+    package init(_ dateTime: PlainDateTime<C>, zoneIdentifier: String, zone: TimeZoneRules?) {
         let local = Double((dateTime.date.rataDie.dayNumber - RataDie.unixEpoch.dayNumber) * 86_400 + Int64(dateTime.time.secondOfDay))
             + Double(dateTime.time.nanosecond) / 1e9
         func offset(_ seconds: Double) -> Int { ZonedDateTime.offset(at: seconds, zone: zone, identifier: zoneIdentifier) }
@@ -86,7 +86,7 @@ public struct ZonedDateTime<C: CalendarProtocol>: Sendable {
     // MARK: -
 
     /// The offset of the zone at an instant: from the data, else 0 (UTC).
-    static func offset(at seconds: Double, zone: ICUTimeZone?, identifier: String) -> Int {
+    static func offset(at seconds: Double, zone: TimeZoneRules?, identifier: String) -> Int {
         zone?.totalOffset(atSecondsSince1970: seconds) ?? 0
     }
 

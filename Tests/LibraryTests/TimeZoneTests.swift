@@ -7,7 +7,7 @@ import DataKit
 import TestSupport
 
 @Suite struct TimeZoneTests {
-    func zone(_ identifier: String) throws -> ICUTimeZone { try #require(full.timeZones.zone(identifier: identifier)) }
+    func zone(_ identifier: String) throws -> TimeZoneRules { try #require(full.timeZones.zone(identifier: identifier)) }
 
     @Test func someOffsets() throws {
         let berlin = try zone("Europe/Berlin")
@@ -131,8 +131,8 @@ import TestSupport
     /// 17 forms of a zone in a pattern, as ICU4C 80 writes them: 24 zones, 7 points in time, 13 locales.
     @Test func againstICU4C() throws {
         var same = 0, different: [String] = []
-        var formatters: [String: ICUDateFormatter] = [:]
-        var zones: [String: ICUTimeZone] = [:]
+        var formatters: [String: DatePatternFormatter] = [:]
+        var zones: [String: TimeZoneRules] = [:]
         for line in golden("zones-icu4c.txt") {
             let fields = line.split(separator: "\t", omittingEmptySubsequences: false)
             let locale = String(fields[0]), identifier = String(fields[1])

@@ -1,12 +1,12 @@
 // Ranges of DecimalNumber with the small formatters of decision 109: "3–5", "€3–5", "3–5 meters", "~5". The numbers are
 // written as they are (compact notation rounds them); the range follows ICU4C's NumberRangeFormatter, as for
-// ICUNumberFormatter: what both ends have is written once as `collapse` says, and 2 equal numbers give what
+// NumberOptionsFormatter: what both ends have is written once as `collapse` says, and 2 equal numbers give what
 // `identityFallback` says.
 
 import ICU4S
 import Numbers
 
-extension ICUNumberFormatter {
+extension NumberOptionsFormatter {
     func formatRange(_ first: DecimalNumber, _ second: DecimalNumber, asIs: Bool, collapse: RangeCollapse,
                      identityFallback: RangeIdentityFallback) -> String {
         var copy = self

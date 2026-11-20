@@ -6,7 +6,7 @@
 
 @_exported import CData
 
-extension ICULocale: @unchecked @retroactive Sendable {}
+extension LocaleIdentifier: @unchecked @retroactive Sendable {}
 
 /// A reader of bytes in place. All numbers are little-endian.
 package struct Bytes: @unchecked Sendable {

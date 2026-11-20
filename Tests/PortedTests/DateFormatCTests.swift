@@ -8,9 +8,9 @@ import RelativeDateStyles
 import TestSupport
 
 @Suite struct DateFormatCTests {
-    func zone(_ identifier: String) throws -> ICUTimeZone { try #require(full.timeZones.zone(identifier: identifier), "\(identifier)") }
+    func zone(_ identifier: String) throws -> TimeZoneRules { try #require(full.timeZones.zone(identifier: identifier), "\(identifier)") }
 
-    func styles(_ date: DateStyle?, _ time: DateStyle?, _ locale: String, calendar: String = "gregorian") throws -> ICUDateFormatter {
+    func styles(_ date: DateStyle?, _ time: DateStyle?, _ locale: String, calendar: String = "gregorian") throws -> DatePatternFormatter {
         try #require(full.dateFormat.formatter(date: date, time: time, calendarIdentifier: calendar, among: allCalendars, inLocaleIdentifier: locale))
     }
 

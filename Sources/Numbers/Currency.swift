@@ -93,30 +93,30 @@ extension CurrencyFormat {
     // the currencies to ship.
 
     /// A formatter of amounts in a currency that the code names, in a locale that the code names.
-    public func formatter(currency: CurrencyIdentifier, _ options: NumberOptions = NumberOptions(), in locale: ICULocale) -> ICUNumberFormatter {
+    public func formatter(currency: CurrencyIdentifier, _ options: NumberOptions = NumberOptions(), in locale: LocaleIdentifier) -> NumberOptionsFormatter {
         resolve(String(cString: currency.code), options, String(cString: locale.identifier))
     }
 
     /// A formatter of amounts in a currency that the code names, in a locale that is known only at run time.
-    public func formatter(currency: CurrencyIdentifier, _ options: NumberOptions = NumberOptions(), inLocaleIdentifier identifier: String) -> ICUNumberFormatter {
+    public func formatter(currency: CurrencyIdentifier, _ options: NumberOptions = NumberOptions(), inLocaleIdentifier identifier: String) -> NumberOptionsFormatter {
         resolve(String(cString: currency.code), options, identifier)
     }
 
     /// A formatter of amounts in a currency that is known only at run time ("EUR").
     /// `currencyCode`: nil when the settings already have a currency.
-    public func formatter(currencyCode: String?, _ options: NumberOptions = NumberOptions(), in locale: ICULocale) -> ICUNumberFormatter {
+    public func formatter(currencyCode: String?, _ options: NumberOptions = NumberOptions(), in locale: LocaleIdentifier) -> NumberOptionsFormatter {
         resolve(currencyCode, options, String(cString: locale.identifier))
     }
 
     /// A formatter of amounts in a currency and a locale that are known only at run time.
-    public func formatter(currencyCode: String?, _ options: NumberOptions = NumberOptions(), inLocaleIdentifier identifier: String) -> ICUNumberFormatter {
+    public func formatter(currencyCode: String?, _ options: NumberOptions = NumberOptions(), inLocaleIdentifier identifier: String) -> NumberOptionsFormatter {
         resolve(currencyCode, options, identifier)
     }
 
-    func resolve(_ currency: String?, _ given: NumberOptions, _ locale: String) -> ICUNumberFormatter {
+    func resolve(_ currency: String?, _ given: NumberOptions, _ locale: String) -> NumberOptionsFormatter {
         var options = given
         if let currency { options.unit = .currency(currency) }
-        return ICUNumberFormatter(numbers: NumbersTable(table: TableReader(table: self.numbers, locales: self.locales, kind: 3, name: "numbers")),
+        return NumberOptionsFormatter(numbers: NumbersTable(table: TableReader(table: self.numbers, locales: self.locales, kind: 3, name: "numbers")),
                                   locale: locale, options: options,
                                   plurals: TableReader(table: self.plurals, locales: self.locales, kind: 7, name: "plurals"),
                                   currencies: TableReader(table: self.currencies, locales: self.locales, kind: 9, name: "currencies"))
@@ -175,30 +175,30 @@ extension CurrencyFormat {
 
 extension CompactCurrencyFormat {
     /// A formatter of amounts in compact notation ("$1.2K"), in a currency and a locale that the code names.
-    public func formatter(currency: CurrencyIdentifier, _ options: NumberOptions = NumberOptions(), in locale: ICULocale) -> ICUNumberFormatter {
+    public func formatter(currency: CurrencyIdentifier, _ options: NumberOptions = NumberOptions(), in locale: LocaleIdentifier) -> NumberOptionsFormatter {
         resolve(String(cString: currency.code), options, String(cString: locale.identifier))
     }
 
     /// A formatter of amounts in compact notation, in a currency that the code names and a locale that is known only at run time.
-    public func formatter(currency: CurrencyIdentifier, _ options: NumberOptions = NumberOptions(), inLocaleIdentifier identifier: String) -> ICUNumberFormatter {
+    public func formatter(currency: CurrencyIdentifier, _ options: NumberOptions = NumberOptions(), inLocaleIdentifier identifier: String) -> NumberOptionsFormatter {
         resolve(String(cString: currency.code), options, identifier)
     }
 
     /// A formatter of amounts in compact notation, in a currency that is known only at run time ("EUR").
-    public func formatter(currencyCode: String?, _ options: NumberOptions = NumberOptions(), in locale: ICULocale) -> ICUNumberFormatter {
+    public func formatter(currencyCode: String?, _ options: NumberOptions = NumberOptions(), in locale: LocaleIdentifier) -> NumberOptionsFormatter {
         resolve(currencyCode, options, String(cString: locale.identifier))
     }
 
     /// A formatter of amounts in compact notation, in a currency and a locale that are known only at run time.
-    public func formatter(currencyCode: String?, _ options: NumberOptions = NumberOptions(), inLocaleIdentifier identifier: String) -> ICUNumberFormatter {
+    public func formatter(currencyCode: String?, _ options: NumberOptions = NumberOptions(), inLocaleIdentifier identifier: String) -> NumberOptionsFormatter {
         resolve(currencyCode, options, identifier)
     }
 
-    func resolve(_ currency: String?, _ given: NumberOptions, _ locale: String) -> ICUNumberFormatter {
+    func resolve(_ currency: String?, _ given: NumberOptions, _ locale: String) -> NumberOptionsFormatter {
         var options = given
         if let currency { options.unit = .currency(currency) }
         if case .compact = options.notation {} else { options.notation = .compact(long: false) }
-        return ICUNumberFormatter(numbers: NumbersTable(table: TableReader(table: self.numbers, locales: self.locales, kind: 3, name: "numbers")),
+        return NumberOptionsFormatter(numbers: NumbersTable(table: TableReader(table: self.numbers, locales: self.locales, kind: 3, name: "numbers")),
                                   locale: locale, options: options,
                                   compact: TableReader(table: self.compact, locales: self.locales, kind: 8, name: "numbers/compact"),
                                   plurals: TableReader(table: self.plurals, locales: self.locales, kind: 7, name: "plurals"),
@@ -220,18 +220,18 @@ public struct CurrencyFormatter: Sendable {
     }
 
     /// The formatter of the lower layer, in a box: a copy of this formatter is one reference (a struct of the size of
-    /// ICUNumberFormatter would give every app large code to copy it).
+    /// NumberOptionsFormatter would give every app large code to copy it).
     let storage: NumberFormatterBox
-    package var base: ICUNumberFormatter { storage.value }
+    package var base: NumberOptionsFormatter { storage.value }
 
-    init(base: ICUNumberFormatter) { storage = NumberFormatterBox(base) }
+    init(base: NumberOptionsFormatter) { storage = NumberFormatterBox(base) }
 
     public func format(_ number: DecimalNumber) -> String { base.format(number) }
 }
 
 extension CurrencyFormat {
     /// A formatter of amounts in a currency that the code names (`.eur`).
-    public func currencyFormatter(currency: CurrencyIdentifier, width: CurrencyFormatter.Width = .short, in locale: ICULocale) -> CurrencyFormatter {
+    public func currencyFormatter(currency: CurrencyIdentifier, width: CurrencyFormatter.Width = .short, in locale: LocaleIdentifier) -> CurrencyFormatter {
         CurrencyFormatter(base: resolve(String(cString: currency.code), currencyOptions(width), String(cString: locale.identifier)))
     }
 
@@ -240,7 +240,7 @@ extension CurrencyFormat {
     }
 
     /// A formatter of amounts in a currency that is known only at run time ("EUR").
-    public func currencyFormatter(currencyCode: String, width: CurrencyFormatter.Width = .short, in locale: ICULocale) -> CurrencyFormatter {
+    public func currencyFormatter(currencyCode: String, width: CurrencyFormatter.Width = .short, in locale: LocaleIdentifier) -> CurrencyFormatter {
         CurrencyFormatter(base: resolve(currencyCode, currencyOptions(width), String(cString: locale.identifier)))
     }
 

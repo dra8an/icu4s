@@ -154,7 +154,7 @@ extension NumberOptions {
     }
 }
 
-public struct ICUNumberFormatter: Sendable {
+public struct NumberOptionsFormatter: Sendable {
     public let options: NumberOptions
     /// The locale that the caller asked for, in canonical form.
     public let requestedLocale: String
@@ -189,7 +189,7 @@ public struct ICUNumberFormatter: Sendable {
     /// For a unit that is converted before it is written (a mixed unit, the unit of a region for a usage), from the
     /// product Units: it takes the number, and gives the number to write, the pattern of the unit or units
     /// around it ("5 ft, {0} in"), and a precision when the unit has one of its own.
-    package var unitConversion: (@Sendable (Double, ICUNumberFormatter) -> (value: Double, pattern: String?, precision: NumberPrecision?))?
+    package var unitConversion: (@Sendable (Double, NumberOptionsFormatter) -> (value: Double, pattern: String?, precision: NumberPrecision?))?
     /// The pattern around the number, and the precision, that a conversion gave for one number.
     var convertedPattern: String?
     var convertedPrecision: NumberPrecision?
@@ -666,11 +666,11 @@ public struct ICUNumberFormatter: Sendable {
     package func affixes(_ pieces: NumberPieces, _ inner: String) -> (prefix: String, suffix: String) {
         var prefix = pieces.prefix, suffix = pieces.suffix
         if currency != nil, !inner.isEmpty {
-            if pieces.prefixEndsWithCurrency, let last = prefix.unicodeScalars.last, ICUNumberFormatter.isNoSymbolOrSpace(last),
+            if pieces.prefixEndsWithCurrency, let last = prefix.unicodeScalars.last, NumberOptionsFormatter.isNoSymbolOrSpace(last),
                let first = inner.unicodeScalars.first, first.properties.generalCategory == .decimalNumber {
                 prefix += "\u{A0}"
             }
-            if pieces.suffixStartsWithCurrency, let first = suffix.unicodeScalars.first, ICUNumberFormatter.isNoSymbolOrSpace(first),
+            if pieces.suffixStartsWithCurrency, let first = suffix.unicodeScalars.first, NumberOptionsFormatter.isNoSymbolOrSpace(first),
                let last = inner.unicodeScalars.last, last.properties.generalCategory == .decimalNumber {
                 suffix = "\u{A0}" + suffix
             }
@@ -731,22 +731,22 @@ extension NumberFormat {
     // them the app uses (see the same note in DateFormat.swift).
 
     /// A formatter of numbers in a locale that the code names.
-    public func formatter(_ options: NumberOptions = NumberOptions(), in locale: ICULocale) -> ICUNumberFormatter {
+    public func formatter(_ options: NumberOptions = NumberOptions(), in locale: LocaleIdentifier) -> NumberOptionsFormatter {
         resolve(options, String(cString: locale.identifier))
     }
 
     /// A formatter of numbers in a locale that is known only at run time.
-    public func formatter(_ options: NumberOptions = NumberOptions(), inLocaleIdentifier identifier: String) -> ICUNumberFormatter {
+    public func formatter(_ options: NumberOptions = NumberOptions(), inLocaleIdentifier identifier: String) -> NumberOptionsFormatter {
         resolve(options, identifier)
     }
 
-    func resolve(_ options: NumberOptions, _ locale: String) -> ICUNumberFormatter {
+    func resolve(_ options: NumberOptions, _ locale: String) -> NumberOptionsFormatter {
         let table = TableReader(table: self.numbers, locales: self.locales, kind: 3, name: "numbers")
-        return ICUNumberFormatter(numbers: NumbersTable(table: table), locale: locale, options: options)
+        return NumberOptionsFormatter(numbers: NumbersTable(table: table), locale: locale, options: options)
     }
 }
 
-/// The pieces of one formatted number (see `ICUNumberFormatter.pieces`).
+/// The pieces of one formatted number (see `NumberOptionsFormatter.pieces`).
 package struct NumberPieces {
     package internal(set) var number = "", exponent = ""
     package internal(set) var exponentValue: Int?
