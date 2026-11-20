@@ -89,7 +89,7 @@ read -r -a CALENDARS < $W/calendars.txt
 
 # ---------------------------------------------------------------------------------------------------- dates
 dates() {
-oracle icu_dates.cpp "$I18N"; oracle icu_relative.cpp "$I18N"; oracle icu_relative_styles.cpp "$I18N"; oracle icu_date_intervals.cpp "$I18N"; oracle icu_format.cpp "$I18N"; oracle icu_pattern.cpp "$I18N"; oracle icu_skeletons.cpp "$I18N"; oracle icu_calendar_type.cpp "$I18N"; oracle icu_resolve.cpp "$I18N"
+oracle icu_dates.cpp "$I18N"; oracle icu_relative.cpp "$I18N"; oracle icu_relative_styles.cpp "$I18N"; oracle icu_date_intervals.cpp "$I18N"; oracle icu_format.cpp "$I18N"; oracle icu_pattern.cpp "$I18N"; oracle icu_skeletons.cpp "$I18N"; oracle icu_calendar_type.cpp "$I18N"; oracle icu_resolve.cpp "$I18N"; oracle icu_field_sets.cpp "$I18N"; oracle icu_relative_time.cpp "$I18N"
 {
 echo "== dates/names =="
 $VERIFY dates "${CALENDARS[@]}" < $W/locales.txt > $W/dates-swift.txt
@@ -109,6 +109,12 @@ python3 -I -B Verification/compare_lines.py $W/relative-swift.txt $W/relative-ic
 # For the tests: en, ar, pl.
 awk -F'\t' '$1=="en" || $1=="ar" || $1=="pl"' $W/relative-icu.txt > Tests/Golden/relative-icu4c.txt
 echo
+echo "== relative time (RelativeTimeFormatter, decision 109): 3 widths, 8 units, numeric always and auto, $(wc -l < Verification/relative-time-numbers.txt | tr -d ' ') numbers written as they are =="
+$VERIFY relative-time Verification/relative-time-numbers.txt < $W/locales.txt > $W/reltime-swift.txt
+icu $W/icu_relative_time Verification/relative-time-numbers.txt < $W/locales.txt > $W/reltime-icu.txt
+python3 -I -B Verification/compare_lines.py $W/reltime-swift.txt $W/reltime-icu.txt | cut -c1-300
+awk -F'\t' '$1=="en" || $1=="de" || $1=="ar" || $1=="pl"' $W/reltime-icu.txt > Tests/Golden/relative-time-icu4c.txt
+echo
 echo "== the relative date styles (UDAT_*_RELATIVE): 4 date styles, 3 time styles, 4 capitalizations, 7 days around today =="
 NOW=$(date +%s)
 $VERIFY relative-styles $NOW < $W/locales.txt > $W/relstyles-swift.txt
@@ -126,6 +132,29 @@ icu $W/icu_date_intervals gregorian America/Los_Angeles "${INTERVAL_SKELETONS[@]
 python3 -I -B Verification/compare_lines.py $W/intervals-swift.txt $W/intervals-icu.txt | cut -c1-300
 # For the tests: en, de, ar, ja.
 awk -F'\t' '$1=="en" || $1=="de" || $1=="ar" || $1=="ja"' $W/intervals-icu.txt > Tests/Golden/date-intervals-icu4c.txt
+# The field sets of decision 108 (DateTimeFormatter): ICU4X's rules for the skeleton of a field set, written again in
+# the oracle from ICU4C's date patterns; the pattern and the text are ICU4C's (Verification/fieldset_cases.py).
+echo
+echo "== field sets (DateTimeFormatter): $(wc -l < Verification/fieldset-cases.txt | tr -d ' ') field sets, $(wc -l < Verification/fieldset-instants.txt | tr -d ' ') instants, every calendar =="
+for CALENDAR in "${CALENDARS[@]}"; do
+    $VERIFY fieldsets Verification/fieldset-cases.txt Verification/fieldset-instants.txt $CALENDAR < $W/locales.txt
+done > $W/fieldsets-swift.txt
+for CALENDAR in "${CALENDARS[@]}"; do
+    icu $W/icu_field_sets Verification/fieldset-cases.txt Verification/fieldset-instants.txt $CALENDAR < $W/locales.txt
+done > $W/fieldsets-icu.txt
+python3 -I -B Verification/compare_lines.py $W/fieldsets-swift.txt $W/fieldsets-icu.txt | cut -c1-300
+# For the tests: en, de, ar, ja in the Gregorian, Japanese, Hebrew and Chinese calendars.
+awk -F'\t' '($1=="en" || $1=="de" || $1=="ar" || $1=="ja") && ($2=="gregorian" || $2=="japanese" || $2=="hebrew" || $2=="chinese")' $W/fieldsets-icu.txt > Tests/Golden/fieldsets-icu4c.txt
+echo
+echo "== ranges of field sets (DateRangeFormatter): the field sets, $(wc -l < Verification/fieldset-pairs.txt | tr -d ' ') pairs of instants, the Gregorian, Japanese, Hebrew and Chinese calendars =="
+for CALENDAR in gregorian japanese hebrew chinese; do
+    $VERIFY fieldset-ranges Verification/fieldset-cases.txt Verification/fieldset-pairs.txt $CALENDAR < $W/locales.txt
+done > $W/fieldset-ranges-swift.txt
+for CALENDAR in gregorian japanese hebrew chinese; do
+    icu $W/icu_field_sets Verification/fieldset-cases.txt Verification/fieldset-pairs.txt $CALENDAR ranges < $W/locales.txt
+done > $W/fieldset-ranges-icu.txt
+python3 -I -B Verification/compare_lines.py $W/fieldset-ranges-swift.txt $W/fieldset-ranges-icu.txt | cut -c1-300
+awk -F'\t' '($1=="en" || $1=="de" || $1=="ar" || $1=="ja") && ($2=="gregorian" || $2=="japanese" || $2=="hebrew" || $2=="chinese")' $W/fieldset-ranges-icu.txt > Tests/Golden/fieldset-ranges-icu4c.txt
 # Other calendars: the skeletons with a time differ where the pattern generator does (known-differences.md).
 for CALENDAR in japanese hebrew chinese; do
     echo

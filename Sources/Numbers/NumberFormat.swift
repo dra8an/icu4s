@@ -414,6 +414,11 @@ public struct ICUNumberFormatter: Sendable {
         return pluralRules?.category(quantity.pluralOperands()) ?? .other
     }
 
+    /// The plural form of a DecimalNumber as it is shown (its zeros count); "other" without plural rules.
+    package func pluralCategory(of number: DecimalNumber) -> PluralCategory {
+        pluralRules?.category(number.quantity.pluralOperands()) ?? .other
+    }
+
     /// The plural form of a whole number.
     package func pluralCategory(of value: Int) -> PluralCategory {
         pluralRules?.category(DecimalQuantity(value).pluralOperands()) ?? .other

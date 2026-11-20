@@ -230,3 +230,66 @@ extension String {
         return self
     }
 }
+
+/// "in 3 days", "3 days ago", "yesterday": a number of one unit of time, before or after now (decision 109; ICU4X's
+/// RelativeTimeFormatter). The number is a DecimalNumber, written as it is: "in 1.50 days". Its sign gives the direction
+/// (a negative number, also "-0", is in the past).
+public struct RelativeTimeFormatter: Sendable {
+    /// The unit of the formatter (ICU4X makes one formatter for each unit and width).
+    public enum Unit: Sendable, Hashable, CaseIterable {
+        case second, minute, hour, day, week, month, quarter, year
+
+        var dateTimeUnit: RelativeDateTimeUnit {
+            switch self {
+            case .second: .second
+            case .minute: .minute
+            case .hour: .hour
+            case .day: .day
+            case .week: .week
+            case .month: .month
+            case .quarter: .quarter
+            case .year: .year
+            }
+        }
+    }
+
+    /// Whether a word of the locale stands for a small number (ICU4X's Numeric): `.always` "in 1 day"; `.auto`
+    /// "tomorrow" where the locale has a word for the number (a single digit, -2 to 2, with no fraction shown).
+    public enum Numeric: Sendable, Hashable {
+        case always, auto
+    }
+
+    let base: RelativeDateFormatter
+    public let unit: Unit
+    public let numeric: Numeric
+
+    public func format(_ value: DecimalNumber) -> String {
+        let past = value.sign == .negative
+        let magnitude = value.withSign(.none)
+        if numeric == .auto && magnitude.shownMagnitudes == 0...0 && !(past && magnitude.isZero) {
+            let digit = Int(magnitude.digit(at: 0)) * (past ? -1 : 1)
+            if (-2...2).contains(digit) {
+                let text = base.format(offset: Double(digit), unit.dateTimeUnit)
+                // A word of the locale, not the numeric text.
+                if text != base.formatNumeric(Double(digit), unit.dateTimeUnit) { return text }
+            }
+        }
+        let field = RelativeDateFormatter.dateTimeFields[unit.dateTimeUnit.rawValue]
+        guard let pattern = base.pattern(field, future: !past, base.numbers.pluralCategory(of: magnitude)) else { return "" }
+        return base.adjusted(pattern.replacingFirst("{0}", with: base.numbers.format(magnitude)))
+    }
+}
+
+extension RelativeDateFormat {
+    /// A formatter of one unit of relative time in a locale that the code names.
+    public func relativeTimeFormatter(unit: RelativeTimeFormatter.Unit, width: RelativeDateStyle = .long, numeric: RelativeTimeFormatter.Numeric = .always,
+                                      in locale: ICULocale) -> RelativeTimeFormatter {
+        RelativeTimeFormatter(base: formatter(style: width, in: locale), unit: unit, numeric: numeric)
+    }
+
+    /// A formatter of one unit of relative time in a locale that is known only at run time.
+    public func relativeTimeFormatter(unit: RelativeTimeFormatter.Unit, width: RelativeDateStyle = .long, numeric: RelativeTimeFormatter.Numeric = .always,
+                                      inLocaleIdentifier identifier: String) -> RelativeTimeFormatter {
+        RelativeTimeFormatter(base: formatter(style: width, inLocaleIdentifier: identifier), unit: unit, numeric: numeric)
+    }
+}

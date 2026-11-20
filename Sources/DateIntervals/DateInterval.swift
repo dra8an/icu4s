@@ -108,7 +108,19 @@ public struct ICUDateIntervalFormatter: Sendable {
 
     /// The text of an interval between two points in time in a time zone (seconds from 1 January 1970 UTC).
     public func format(fromSecondsSince1970 from: Double, toSecondsSince1970 to: Double, in zone: ICUTimeZone) -> String {
-        let a = base.fields(secondsSince1970: from, in: zone), b = base.fields(secondsSince1970: to, in: zone)
+        format(base.fields(secondsSince1970: from, in: zone), base.fields(secondsSince1970: to, in: zone))
+    }
+
+    /// The text of an interval between two local times: seconds from 1 January 1970 at an offset from UTC (the zone
+    /// fields of the pattern show the offset).
+    package func format(fromSecondsSince1970 from: Double, toSecondsSince1970 to: Double, offsetFromUTC offset: Int) -> String {
+        func value(_ seconds: Double) -> (DateFields, ZoneContext) {
+            (base.fields(secondsSince1970: seconds, offsetFromUTC: offset), ZoneContext(zone: nil, seconds: seconds, offset: offset, daylight: 0))
+        }
+        return format(value(from), value(to))
+    }
+
+    func format(_ a: (DateFields, ZoneContext), _ b: (DateFields, ZoneContext)) -> String {
         func values(_ f: DateFields) -> [Int] {
             [f.era, f.year, f.month, f.day, f.hour < 12 ? 0 : 1, f.hour % 12, f.minute, f.second, f.millisecond]
         }

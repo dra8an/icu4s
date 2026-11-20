@@ -192,3 +192,24 @@ import TestSupport
     }
 }
 
+
+/// RelativeTimeFormatter (decision 109) against ICU4C (Tests/Golden/relative-time-icu4c.txt, the output of
+/// Verification/oracle/icu_relative_time.cpp in en, de, ar, pl): 3 widths, 8 units, numeric always and auto, numbers
+/// written as they are.
+@Suite struct RelativeTimeGoldenTests {
+    @Test func againstICU4C() throws {
+        let widths: [String: RelativeDateStyle] = ["long": .long, "short": .short, "narrow": .narrow]
+        let units = Dictionary(uniqueKeysWithValues: RelativeTimeFormatter.Unit.allCases.map { ("\($0)", $0) })
+        var wrong: [String] = [], count = 0
+        for line in golden("relative-time-icu4c.txt") {
+            let f = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
+            let formatter = full.relativeDateFormat.relativeTimeFormatter(unit: units[f[2]]!, width: widths[f[1]]!, numeric: f[3] == "auto" ? .auto : .always,
+                                                                          inLocaleIdentifier: f[0])
+            let text = formatter.format(try #require(DecimalNumber(f[4])))
+            if text != f[5] { wrong.append("\(line) → \(text)") }
+            count += 1
+        }
+        #expect(wrong.isEmpty, "\(wrong.prefix(5))")
+        #expect(count == 3072)
+    }
+}

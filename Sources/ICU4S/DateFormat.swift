@@ -261,6 +261,13 @@ public struct ICUDateFormatter: Sendable {
         return (DateFields(fields), ZoneContext(zone: zone, seconds: secondsSince1970, offset: total, daylight: offset.daylight))
     }
 
+    /// The fields of a point in time at an offset from UTC, in the calendar of the formatter.
+    package func fields(secondsSince1970 given: Double, offsetFromUTC: Int) -> DateFields {
+        var fields = icu4s_date_fields()
+        calendarFunction(ICUDateFormatter.pinned(given), Int32(offsetFromUTC), &fields)
+        return DateFields(fields)
+    }
+
     /// A point in time within ICU4C's range (MIN_MILLIS, MAX_MILLIS: ±0x7F000000 Julian days from the epoch's
     /// Julian day 2,440,588, about 5.8 million years): ICU4C's calendars, lenient by default, pin a time outside it.
     package static func pinned(_ seconds: Double) -> Double {

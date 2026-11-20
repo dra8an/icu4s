@@ -1,0 +1,3072 @@
+ar	long	second	always	0	خلال 0 ثانية
+ar	long	second	auto	0	الآن
+ar	long	minute	always	0	خلال 0 دقيقة
+ar	long	minute	auto	0	هذه الدقيقة
+ar	long	hour	always	0	خلال 0 ساعة
+ar	long	hour	auto	0	الساعة الحالية
+ar	long	day	always	0	خلال 0 يوم
+ar	long	day	auto	0	اليوم
+ar	long	week	always	0	خلال 0 أسبوع
+ar	long	week	auto	0	هذا الأسبوع
+ar	long	month	always	0	خلال 0 شهر
+ar	long	month	auto	0	هذا الشهر
+ar	long	quarter	always	0	خلال 0 ربع سنة
+ar	long	quarter	auto	0	هذا الربع
+ar	long	year	always	0	خلال 0 سنة
+ar	long	year	auto	0	السنة الحالية
+ar	long	second	always	-0	قبل 0 ثانية
+ar	long	second	auto	-0	قبل 0 ثانية
+ar	long	minute	always	-0	قبل 0 دقيقة
+ar	long	minute	auto	-0	قبل 0 دقيقة
+ar	long	hour	always	-0	قبل 0 ساعة
+ar	long	hour	auto	-0	قبل 0 ساعة
+ar	long	day	always	-0	قبل 0 يوم
+ar	long	day	auto	-0	قبل 0 يوم
+ar	long	week	always	-0	قبل 0 أسبوع
+ar	long	week	auto	-0	قبل 0 أسبوع
+ar	long	month	always	-0	قبل 0 شهر
+ar	long	month	auto	-0	قبل 0 شهر
+ar	long	quarter	always	-0	قبل 0 ربع سنة
+ar	long	quarter	auto	-0	قبل 0 ربع سنة
+ar	long	year	always	-0	قبل 0 سنة
+ar	long	year	auto	-0	قبل 0 سنة
+ar	long	second	always	1	خلال ثانية واحدة
+ar	long	second	auto	1	خلال ثانية واحدة
+ar	long	minute	always	1	خلال دقيقة واحدة
+ar	long	minute	auto	1	خلال دقيقة واحدة
+ar	long	hour	always	1	خلال ساعة واحدة
+ar	long	hour	auto	1	خلال ساعة واحدة
+ar	long	day	always	1	خلال يوم واحد
+ar	long	day	auto	1	غدًا
+ar	long	week	always	1	خلال أسبوع واحد
+ar	long	week	auto	1	الأسبوع القادم
+ar	long	month	always	1	خلال شهر واحد
+ar	long	month	auto	1	الشهر القادم
+ar	long	quarter	always	1	خلال ربع سنة واحد
+ar	long	quarter	auto	1	الربع القادم
+ar	long	year	always	1	خلال سنة واحدة
+ar	long	year	auto	1	السنة القادمة
+ar	long	second	always	-1	قبل ثانية واحدة
+ar	long	second	auto	-1	قبل ثانية واحدة
+ar	long	minute	always	-1	قبل دقيقة واحدة
+ar	long	minute	auto	-1	قبل دقيقة واحدة
+ar	long	hour	always	-1	قبل ساعة واحدة
+ar	long	hour	auto	-1	قبل ساعة واحدة
+ar	long	day	always	-1	قبل يوم واحد
+ar	long	day	auto	-1	أمس
+ar	long	week	always	-1	قبل أسبوع واحد
+ar	long	week	auto	-1	الأسبوع الماضي
+ar	long	month	always	-1	قبل شهر واحد
+ar	long	month	auto	-1	الشهر الماضي
+ar	long	quarter	always	-1	قبل ربع سنة واحد
+ar	long	quarter	auto	-1	الربع الأخير
+ar	long	year	always	-1	قبل سنة واحدة
+ar	long	year	auto	-1	السنة الماضية
+ar	long	second	always	2	خلال ثانيتين
+ar	long	second	auto	2	خلال ثانيتين
+ar	long	minute	always	2	خلال دقيقتين
+ar	long	minute	auto	2	خلال دقيقتين
+ar	long	hour	always	2	خلال ساعتين
+ar	long	hour	auto	2	خلال ساعتين
+ar	long	day	always	2	خلال يومين
+ar	long	day	auto	2	بعد الغد
+ar	long	week	always	2	خلال أسبوعين
+ar	long	week	auto	2	خلال أسبوعين
+ar	long	month	always	2	خلال شهرين
+ar	long	month	auto	2	خلال شهرين
+ar	long	quarter	always	2	خلال ربعي سنة
+ar	long	quarter	auto	2	خلال ربعي سنة
+ar	long	year	always	2	خلال سنتين
+ar	long	year	auto	2	خلال سنتين
+ar	long	second	always	-2	قبل ثانيتين
+ar	long	second	auto	-2	قبل ثانيتين
+ar	long	minute	always	-2	قبل دقيقتين
+ar	long	minute	auto	-2	قبل دقيقتين
+ar	long	hour	always	-2	قبل ساعتين
+ar	long	hour	auto	-2	قبل ساعتين
+ar	long	day	always	-2	قبل يومين
+ar	long	day	auto	-2	أول أمس
+ar	long	week	always	-2	قبل أسبوعين
+ar	long	week	auto	-2	قبل أسبوعين
+ar	long	month	always	-2	قبل شهرين
+ar	long	month	auto	-2	قبل شهرين
+ar	long	quarter	always	-2	قبل ربعي سنة
+ar	long	quarter	auto	-2	قبل ربعي سنة
+ar	long	year	always	-2	قبل سنتين
+ar	long	year	auto	-2	قبل سنتين
+ar	long	second	always	3	خلال 3 ثوانٍ
+ar	long	second	auto	3	خلال 3 ثوانٍ
+ar	long	minute	always	3	خلال 3 دقائق
+ar	long	minute	auto	3	خلال 3 دقائق
+ar	long	hour	always	3	خلال 3 ساعات
+ar	long	hour	auto	3	خلال 3 ساعات
+ar	long	day	always	3	خلال 3 أيام
+ar	long	day	auto	3	خلال 3 أيام
+ar	long	week	always	3	خلال 3 أسابيع
+ar	long	week	auto	3	خلال 3 أسابيع
+ar	long	month	always	3	خلال 3 أشهر
+ar	long	month	auto	3	خلال 3 أشهر
+ar	long	quarter	always	3	خلال 3 أرباع سنة
+ar	long	quarter	auto	3	خلال 3 أرباع سنة
+ar	long	year	always	3	خلال 3 سنوات
+ar	long	year	auto	3	خلال 3 سنوات
+ar	long	second	always	-3	قبل 3 ثوانِ
+ar	long	second	auto	-3	قبل 3 ثوانِ
+ar	long	minute	always	-3	قبل 3 دقائق
+ar	long	minute	auto	-3	قبل 3 دقائق
+ar	long	hour	always	-3	قبل 3 ساعات
+ar	long	hour	auto	-3	قبل 3 ساعات
+ar	long	day	always	-3	قبل 3 أيام
+ar	long	day	auto	-3	قبل 3 أيام
+ar	long	week	always	-3	قبل 3 أسابيع
+ar	long	week	auto	-3	قبل 3 أسابيع
+ar	long	month	always	-3	قبل 3 أشهر
+ar	long	month	auto	-3	قبل 3 أشهر
+ar	long	quarter	always	-3	قبل 3 أرباع سنة
+ar	long	quarter	auto	-3	قبل 3 أرباع سنة
+ar	long	year	always	-3	قبل 3 سنوات
+ar	long	year	auto	-3	قبل 3 سنوات
+ar	long	second	always	5	خلال 5 ثوانٍ
+ar	long	second	auto	5	خلال 5 ثوانٍ
+ar	long	minute	always	5	خلال 5 دقائق
+ar	long	minute	auto	5	خلال 5 دقائق
+ar	long	hour	always	5	خلال 5 ساعات
+ar	long	hour	auto	5	خلال 5 ساعات
+ar	long	day	always	5	خلال 5 أيام
+ar	long	day	auto	5	خلال 5 أيام
+ar	long	week	always	5	خلال 5 أسابيع
+ar	long	week	auto	5	خلال 5 أسابيع
+ar	long	month	always	5	خلال 5 أشهر
+ar	long	month	auto	5	خلال 5 أشهر
+ar	long	quarter	always	5	خلال 5 أرباع سنة
+ar	long	quarter	auto	5	خلال 5 أرباع سنة
+ar	long	year	always	5	خلال 5 سنوات
+ar	long	year	auto	5	خلال 5 سنوات
+ar	long	second	always	1.0	خلال ثانية واحدة
+ar	long	second	auto	1.0	خلال ثانية واحدة
+ar	long	minute	always	1.0	خلال دقيقة واحدة
+ar	long	minute	auto	1.0	خلال دقيقة واحدة
+ar	long	hour	always	1.0	خلال ساعة واحدة
+ar	long	hour	auto	1.0	خلال ساعة واحدة
+ar	long	day	always	1.0	خلال يوم واحد
+ar	long	day	auto	1.0	خلال يوم واحد
+ar	long	week	always	1.0	خلال أسبوع واحد
+ar	long	week	auto	1.0	خلال أسبوع واحد
+ar	long	month	always	1.0	خلال شهر واحد
+ar	long	month	auto	1.0	خلال شهر واحد
+ar	long	quarter	always	1.0	خلال ربع سنة واحد
+ar	long	quarter	auto	1.0	خلال ربع سنة واحد
+ar	long	year	always	1.0	خلال سنة واحدة
+ar	long	year	auto	1.0	خلال سنة واحدة
+ar	long	second	always	1.50	خلال 1.50 ثانية
+ar	long	second	auto	1.50	خلال 1.50 ثانية
+ar	long	minute	always	1.50	خلال 1.50 دقيقة
+ar	long	minute	auto	1.50	خلال 1.50 دقيقة
+ar	long	hour	always	1.50	خلال 1.50 ساعة
+ar	long	hour	auto	1.50	خلال 1.50 ساعة
+ar	long	day	always	1.50	خلال 1.50 يوم
+ar	long	day	auto	1.50	خلال 1.50 يوم
+ar	long	week	always	1.50	خلال 1.50 أسبوع
+ar	long	week	auto	1.50	خلال 1.50 أسبوع
+ar	long	month	always	1.50	خلال 1.50 شهر
+ar	long	month	auto	1.50	خلال 1.50 شهر
+ar	long	quarter	always	1.50	خلال 1.50 ربع سنة
+ar	long	quarter	auto	1.50	خلال 1.50 ربع سنة
+ar	long	year	always	1.50	خلال 1.50 سنة
+ar	long	year	auto	1.50	خلال 1.50 سنة
+ar	long	second	always	-1.50	قبل 1.50 ثانية
+ar	long	second	auto	-1.50	قبل 1.50 ثانية
+ar	long	minute	always	-1.50	قبل 1.50 دقيقة
+ar	long	minute	auto	-1.50	قبل 1.50 دقيقة
+ar	long	hour	always	-1.50	قبل 1.50 ساعة
+ar	long	hour	auto	-1.50	قبل 1.50 ساعة
+ar	long	day	always	-1.50	قبل 1.50 يوم
+ar	long	day	auto	-1.50	قبل 1.50 يوم
+ar	long	week	always	-1.50	قبل 1.50 أسبوع
+ar	long	week	auto	-1.50	قبل 1.50 أسبوع
+ar	long	month	always	-1.50	قبل 1.50 شهر
+ar	long	month	auto	-1.50	قبل 1.50 شهر
+ar	long	quarter	always	-1.50	قبل 1.50 ربع سنة
+ar	long	quarter	auto	-1.50	قبل 1.50 ربع سنة
+ar	long	year	always	-1.50	قبل 1.50 سنة
+ar	long	year	auto	-1.50	قبل 1.50 سنة
+ar	long	second	always	0.5	خلال 0.5 ثانية
+ar	long	second	auto	0.5	خلال 0.5 ثانية
+ar	long	minute	always	0.5	خلال 0.5 دقيقة
+ar	long	minute	auto	0.5	خلال 0.5 دقيقة
+ar	long	hour	always	0.5	خلال 0.5 ساعة
+ar	long	hour	auto	0.5	خلال 0.5 ساعة
+ar	long	day	always	0.5	خلال 0.5 يوم
+ar	long	day	auto	0.5	خلال 0.5 يوم
+ar	long	week	always	0.5	خلال 0.5 أسبوع
+ar	long	week	auto	0.5	خلال 0.5 أسبوع
+ar	long	month	always	0.5	خلال 0.5 شهر
+ar	long	month	auto	0.5	خلال 0.5 شهر
+ar	long	quarter	always	0.5	خلال 0.5 ربع سنة
+ar	long	quarter	auto	0.5	خلال 0.5 ربع سنة
+ar	long	year	always	0.5	خلال 0.5 سنة
+ar	long	year	auto	0.5	خلال 0.5 سنة
+ar	long	second	always	0042	خلال 0,042 ثانية
+ar	long	second	auto	0042	خلال 0,042 ثانية
+ar	long	minute	always	0042	خلال 0,042 دقيقة
+ar	long	minute	auto	0042	خلال 0,042 دقيقة
+ar	long	hour	always	0042	خلال 0,042 ساعة
+ar	long	hour	auto	0042	خلال 0,042 ساعة
+ar	long	day	always	0042	خلال 0,042 يومًا
+ar	long	day	auto	0042	خلال 0,042 يومًا
+ar	long	week	always	0042	خلال 0,042 أسبوعًا
+ar	long	week	auto	0042	خلال 0,042 أسبوعًا
+ar	long	month	always	0042	خلال 0,042 شهرًا
+ar	long	month	auto	0042	خلال 0,042 شهرًا
+ar	long	quarter	always	0042	خلال 0,042 ربع سنة
+ar	long	quarter	auto	0042	خلال 0,042 ربع سنة
+ar	long	year	always	0042	خلال 0,042 سنة
+ar	long	year	auto	0042	خلال 0,042 سنة
+ar	long	second	always	12345	خلال 12,345 ثانية
+ar	long	second	auto	12345	خلال 12,345 ثانية
+ar	long	minute	always	12345	خلال 12,345 دقيقة
+ar	long	minute	auto	12345	خلال 12,345 دقيقة
+ar	long	hour	always	12345	خلال 12,345 ساعة
+ar	long	hour	auto	12345	خلال 12,345 ساعة
+ar	long	day	always	12345	خلال 12,345 يومًا
+ar	long	day	auto	12345	خلال 12,345 يومًا
+ar	long	week	always	12345	خلال 12,345 أسبوعًا
+ar	long	week	auto	12345	خلال 12,345 أسبوعًا
+ar	long	month	always	12345	خلال 12,345 شهرًا
+ar	long	month	auto	12345	خلال 12,345 شهرًا
+ar	long	quarter	always	12345	خلال 12,345 ربع سنة
+ar	long	quarter	auto	12345	خلال 12,345 ربع سنة
+ar	long	year	always	12345	خلال 12,345 سنة
+ar	long	year	auto	12345	خلال 12,345 سنة
+ar	long	second	always	1234567.5	خلال 1,234,567.5 ثانية
+ar	long	second	auto	1234567.5	خلال 1,234,567.5 ثانية
+ar	long	minute	always	1234567.5	خلال 1,234,567.5 دقيقة
+ar	long	minute	auto	1234567.5	خلال 1,234,567.5 دقيقة
+ar	long	hour	always	1234567.5	خلال 1,234,567.5 ساعة
+ar	long	hour	auto	1234567.5	خلال 1,234,567.5 ساعة
+ar	long	day	always	1234567.5	خلال 1,234,567.5 يوم
+ar	long	day	auto	1234567.5	خلال 1,234,567.5 يوم
+ar	long	week	always	1234567.5	خلال 1,234,567.5 أسبوع
+ar	long	week	auto	1234567.5	خلال 1,234,567.5 أسبوع
+ar	long	month	always	1234567.5	خلال 1,234,567.5 شهر
+ar	long	month	auto	1234567.5	خلال 1,234,567.5 شهر
+ar	long	quarter	always	1234567.5	خلال 1,234,567.5 ربع سنة
+ar	long	quarter	auto	1234567.5	خلال 1,234,567.5 ربع سنة
+ar	long	year	always	1234567.5	خلال 1,234,567.5 سنة
+ar	long	year	auto	1234567.5	خلال 1,234,567.5 سنة
+ar	short	second	always	0	خلال 0 ثانية
+ar	short	second	auto	0	الآن
+ar	short	minute	always	0	خلال 0 دقيقة
+ar	short	minute	auto	0	هذه الدقيقة
+ar	short	hour	always	0	خلال 0 ساعة
+ar	short	hour	auto	0	الساعة الحالية
+ar	short	day	always	0	خلال 0 يوم
+ar	short	day	auto	0	اليوم
+ar	short	week	always	0	خلال 0 أسبوع
+ar	short	week	auto	0	هذا الأسبوع
+ar	short	month	always	0	خلال 0 شهر
+ar	short	month	auto	0	هذا الشهر
+ar	short	quarter	always	0	خلال 0 ربع سنة
+ar	short	quarter	auto	0	هذا الربع
+ar	short	year	always	0	خلال 0 سنة
+ar	short	year	auto	0	السنة الحالية
+ar	short	second	always	-0	قبل 0 ثانية
+ar	short	second	auto	-0	قبل 0 ثانية
+ar	short	minute	always	-0	قبل 0 دقيقة
+ar	short	minute	auto	-0	قبل 0 دقيقة
+ar	short	hour	always	-0	قبل 0 ساعة
+ar	short	hour	auto	-0	قبل 0 ساعة
+ar	short	day	always	-0	قبل 0 يوم
+ar	short	day	auto	-0	قبل 0 يوم
+ar	short	week	always	-0	قبل 0 أسبوع
+ar	short	week	auto	-0	قبل 0 أسبوع
+ar	short	month	always	-0	قبل 0 شهر
+ar	short	month	auto	-0	قبل 0 شهر
+ar	short	quarter	always	-0	قبل 0 ربع سنة
+ar	short	quarter	auto	-0	قبل 0 ربع سنة
+ar	short	year	always	-0	قبل 0 سنة
+ar	short	year	auto	-0	قبل 0 سنة
+ar	short	second	always	1	خلال ثانية واحدة
+ar	short	second	auto	1	خلال ثانية واحدة
+ar	short	minute	always	1	خلال دقيقة واحدة
+ar	short	minute	auto	1	خلال دقيقة واحدة
+ar	short	hour	always	1	خلال ساعة واحدة
+ar	short	hour	auto	1	خلال ساعة واحدة
+ar	short	day	always	1	خلال يوم واحد
+ar	short	day	auto	1	غدًا
+ar	short	week	always	1	خلال أسبوع واحد
+ar	short	week	auto	1	الأسبوع القادم
+ar	short	month	always	1	خلال شهر واحد
+ar	short	month	auto	1	الشهر القادم
+ar	short	quarter	always	1	خلال ربع سنة واحد
+ar	short	quarter	auto	1	الربع القادم
+ar	short	year	always	1	خلال سنة واحدة
+ar	short	year	auto	1	السنة القادمة
+ar	short	second	always	-1	قبل ثانية واحدة
+ar	short	second	auto	-1	قبل ثانية واحدة
+ar	short	minute	always	-1	قبل دقيقة واحدة
+ar	short	minute	auto	-1	قبل دقيقة واحدة
+ar	short	hour	always	-1	قبل ساعة واحدة
+ar	short	hour	auto	-1	قبل ساعة واحدة
+ar	short	day	always	-1	قبل يوم واحد
+ar	short	day	auto	-1	أمس
+ar	short	week	always	-1	قبل أسبوع واحد
+ar	short	week	auto	-1	الأسبوع الماضي
+ar	short	month	always	-1	قبل شهر واحد
+ar	short	month	auto	-1	الشهر الماضي
+ar	short	quarter	always	-1	قبل ربع سنة واحد
+ar	short	quarter	auto	-1	الربع الأخير
+ar	short	year	always	-1	قبل سنة واحدة
+ar	short	year	auto	-1	السنة الماضية
+ar	short	second	always	2	خلال ثانيتين
+ar	short	second	auto	2	خلال ثانيتين
+ar	short	minute	always	2	خلال دقيقتين
+ar	short	minute	auto	2	خلال دقيقتين
+ar	short	hour	always	2	خلال ساعتين
+ar	short	hour	auto	2	خلال ساعتين
+ar	short	day	always	2	خلال يومين
+ar	short	day	auto	2	بعد الغد
+ar	short	week	always	2	خلال 2 أسبوعين
+ar	short	week	auto	2	خلال 2 أسبوعين
+ar	short	month	always	2	خلال شهرين
+ar	short	month	auto	2	خلال شهرين
+ar	short	quarter	always	2	خلال ربعي سنة
+ar	short	quarter	auto	2	خلال ربعي سنة
+ar	short	year	always	2	خلال سنتين
+ar	short	year	auto	2	خلال سنتين
+ar	short	second	always	-2	قبل ثانيتين
+ar	short	second	auto	-2	قبل ثانيتين
+ar	short	minute	always	-2	قبل دقيقتين
+ar	short	minute	auto	-2	قبل دقيقتين
+ar	short	hour	always	-2	قبل ساعتين
+ar	short	hour	auto	-2	قبل ساعتين
+ar	short	day	always	-2	قبل يومين
+ar	short	day	auto	-2	أول أمس
+ar	short	week	always	-2	قبل أسبوعين
+ar	short	week	auto	-2	قبل أسبوعين
+ar	short	month	always	-2	قبل شهرين
+ar	short	month	auto	-2	قبل شهرين
+ar	short	quarter	always	-2	قبل ربعي سنة
+ar	short	quarter	auto	-2	قبل ربعي سنة
+ar	short	year	always	-2	قبل سنتين
+ar	short	year	auto	-2	قبل سنتين
+ar	short	second	always	3	خلال 3 ثوانٍ
+ar	short	second	auto	3	خلال 3 ثوانٍ
+ar	short	minute	always	3	خلال 3 دقائق
+ar	short	minute	auto	3	خلال 3 دقائق
+ar	short	hour	always	3	خلال 3 ساعات
+ar	short	hour	auto	3	خلال 3 ساعات
+ar	short	day	always	3	خلال 3 أيام
+ar	short	day	auto	3	خلال 3 أيام
+ar	short	week	always	3	خلال 3 أسابيع
+ar	short	week	auto	3	خلال 3 أسابيع
+ar	short	month	always	3	خلال 3 أشهر
+ar	short	month	auto	3	خلال 3 أشهر
+ar	short	quarter	always	3	خلال 3 أرباع سنة
+ar	short	quarter	auto	3	خلال 3 أرباع سنة
+ar	short	year	always	3	خلال 3 سنوات
+ar	short	year	auto	3	خلال 3 سنوات
+ar	short	second	always	-3	قبل 3 ثوانٍ
+ar	short	second	auto	-3	قبل 3 ثوانٍ
+ar	short	minute	always	-3	قبل 3 دقائق
+ar	short	minute	auto	-3	قبل 3 دقائق
+ar	short	hour	always	-3	قبل 3 ساعات
+ar	short	hour	auto	-3	قبل 3 ساعات
+ar	short	day	always	-3	قبل 3 أيام
+ar	short	day	auto	-3	قبل 3 أيام
+ar	short	week	always	-3	قبل 3 أسابيع
+ar	short	week	auto	-3	قبل 3 أسابيع
+ar	short	month	always	-3	خلال 3 أشهر
+ar	short	month	auto	-3	خلال 3 أشهر
+ar	short	quarter	always	-3	قبل 3 أرباع سنة
+ar	short	quarter	auto	-3	قبل 3 أرباع سنة
+ar	short	year	always	-3	قبل 3 سنوات
+ar	short	year	auto	-3	قبل 3 سنوات
+ar	short	second	always	5	خلال 5 ثوانٍ
+ar	short	second	auto	5	خلال 5 ثوانٍ
+ar	short	minute	always	5	خلال 5 دقائق
+ar	short	minute	auto	5	خلال 5 دقائق
+ar	short	hour	always	5	خلال 5 ساعات
+ar	short	hour	auto	5	خلال 5 ساعات
+ar	short	day	always	5	خلال 5 أيام
+ar	short	day	auto	5	خلال 5 أيام
+ar	short	week	always	5	خلال 5 أسابيع
+ar	short	week	auto	5	خلال 5 أسابيع
+ar	short	month	always	5	خلال 5 أشهر
+ar	short	month	auto	5	خلال 5 أشهر
+ar	short	quarter	always	5	خلال 5 أرباع سنة
+ar	short	quarter	auto	5	خلال 5 أرباع سنة
+ar	short	year	always	5	خلال 5 سنوات
+ar	short	year	auto	5	خلال 5 سنوات
+ar	short	second	always	1.0	خلال ثانية واحدة
+ar	short	second	auto	1.0	خلال ثانية واحدة
+ar	short	minute	always	1.0	خلال دقيقة واحدة
+ar	short	minute	auto	1.0	خلال دقيقة واحدة
+ar	short	hour	always	1.0	خلال ساعة واحدة
+ar	short	hour	auto	1.0	خلال ساعة واحدة
+ar	short	day	always	1.0	خلال يوم واحد
+ar	short	day	auto	1.0	خلال يوم واحد
+ar	short	week	always	1.0	خلال أسبوع واحد
+ar	short	week	auto	1.0	خلال أسبوع واحد
+ar	short	month	always	1.0	خلال شهر واحد
+ar	short	month	auto	1.0	خلال شهر واحد
+ar	short	quarter	always	1.0	خلال ربع سنة واحد
+ar	short	quarter	auto	1.0	خلال ربع سنة واحد
+ar	short	year	always	1.0	خلال سنة واحدة
+ar	short	year	auto	1.0	خلال سنة واحدة
+ar	short	second	always	1.50	خلال 1.50 ثانية
+ar	short	second	auto	1.50	خلال 1.50 ثانية
+ar	short	minute	always	1.50	خلال 1.50 دقيقة
+ar	short	minute	auto	1.50	خلال 1.50 دقيقة
+ar	short	hour	always	1.50	خلال 1.50 ساعة
+ar	short	hour	auto	1.50	خلال 1.50 ساعة
+ar	short	day	always	1.50	خلال 1.50 يوم
+ar	short	day	auto	1.50	خلال 1.50 يوم
+ar	short	week	always	1.50	خلال 1.50 أسبوع
+ar	short	week	auto	1.50	خلال 1.50 أسبوع
+ar	short	month	always	1.50	خلال 1.50 شهر
+ar	short	month	auto	1.50	خلال 1.50 شهر
+ar	short	quarter	always	1.50	خلال 1.50 ربع سنة
+ar	short	quarter	auto	1.50	خلال 1.50 ربع سنة
+ar	short	year	always	1.50	خلال 1.50 سنة
+ar	short	year	auto	1.50	خلال 1.50 سنة
+ar	short	second	always	-1.50	قبل 1.50 ثانية
+ar	short	second	auto	-1.50	قبل 1.50 ثانية
+ar	short	minute	always	-1.50	قبل 1.50 دقيقة
+ar	short	minute	auto	-1.50	قبل 1.50 دقيقة
+ar	short	hour	always	-1.50	قبل 1.50 ساعة
+ar	short	hour	auto	-1.50	قبل 1.50 ساعة
+ar	short	day	always	-1.50	قبل 1.50 يوم
+ar	short	day	auto	-1.50	قبل 1.50 يوم
+ar	short	week	always	-1.50	قبل 1.50 أسبوع
+ar	short	week	auto	-1.50	قبل 1.50 أسبوع
+ar	short	month	always	-1.50	قبل 1.50 شهر
+ar	short	month	auto	-1.50	قبل 1.50 شهر
+ar	short	quarter	always	-1.50	قبل 1.50 ربع سنة
+ar	short	quarter	auto	-1.50	قبل 1.50 ربع سنة
+ar	short	year	always	-1.50	قبل 1.50 سنة
+ar	short	year	auto	-1.50	قبل 1.50 سنة
+ar	short	second	always	0.5	خلال 0.5 ثانية
+ar	short	second	auto	0.5	خلال 0.5 ثانية
+ar	short	minute	always	0.5	خلال 0.5 دقيقة
+ar	short	minute	auto	0.5	خلال 0.5 دقيقة
+ar	short	hour	always	0.5	خلال 0.5 ساعة
+ar	short	hour	auto	0.5	خلال 0.5 ساعة
+ar	short	day	always	0.5	خلال 0.5 يوم
+ar	short	day	auto	0.5	خلال 0.5 يوم
+ar	short	week	always	0.5	خلال 0.5 أسبوع
+ar	short	week	auto	0.5	خلال 0.5 أسبوع
+ar	short	month	always	0.5	خلال 0.5 شهر
+ar	short	month	auto	0.5	خلال 0.5 شهر
+ar	short	quarter	always	0.5	خلال 0.5 ربع سنة
+ar	short	quarter	auto	0.5	خلال 0.5 ربع سنة
+ar	short	year	always	0.5	خلال 0.5 سنة
+ar	short	year	auto	0.5	خلال 0.5 سنة
+ar	short	second	always	0042	خلال 0,042 ثانية
+ar	short	second	auto	0042	خلال 0,042 ثانية
+ar	short	minute	always	0042	خلال 0,042 دقيقة
+ar	short	minute	auto	0042	خلال 0,042 دقيقة
+ar	short	hour	always	0042	خلال 0,042 ساعة
+ar	short	hour	auto	0042	خلال 0,042 ساعة
+ar	short	day	always	0042	خلال 0,042 يومًا
+ar	short	day	auto	0042	خلال 0,042 يومًا
+ar	short	week	always	0042	خلال 0,042 أسبوعًا
+ar	short	week	auto	0042	خلال 0,042 أسبوعًا
+ar	short	month	always	0042	خلال 0,042 شهرًا
+ar	short	month	auto	0042	خلال 0,042 شهرًا
+ar	short	quarter	always	0042	خلال 0,042 ربع سنة
+ar	short	quarter	auto	0042	خلال 0,042 ربع سنة
+ar	short	year	always	0042	خلال 0,042 سنة
+ar	short	year	auto	0042	خلال 0,042 سنة
+ar	short	second	always	12345	خلال 12,345 ثانية
+ar	short	second	auto	12345	خلال 12,345 ثانية
+ar	short	minute	always	12345	خلال 12,345 دقيقة
+ar	short	minute	auto	12345	خلال 12,345 دقيقة
+ar	short	hour	always	12345	خلال 12,345 ساعة
+ar	short	hour	auto	12345	خلال 12,345 ساعة
+ar	short	day	always	12345	خلال 12,345 يومًا
+ar	short	day	auto	12345	خلال 12,345 يومًا
+ar	short	week	always	12345	خلال 12,345 أسبوعًا
+ar	short	week	auto	12345	خلال 12,345 أسبوعًا
+ar	short	month	always	12345	خلال 12,345 شهرًا
+ar	short	month	auto	12345	خلال 12,345 شهرًا
+ar	short	quarter	always	12345	خلال 12,345 ربع سنة
+ar	short	quarter	auto	12345	خلال 12,345 ربع سنة
+ar	short	year	always	12345	خلال 12,345 سنة
+ar	short	year	auto	12345	خلال 12,345 سنة
+ar	short	second	always	1234567.5	خلال 1,234,567.5 ثانية
+ar	short	second	auto	1234567.5	خلال 1,234,567.5 ثانية
+ar	short	minute	always	1234567.5	خلال 1,234,567.5 دقيقة
+ar	short	minute	auto	1234567.5	خلال 1,234,567.5 دقيقة
+ar	short	hour	always	1234567.5	خلال 1,234,567.5 ساعة
+ar	short	hour	auto	1234567.5	خلال 1,234,567.5 ساعة
+ar	short	day	always	1234567.5	خلال 1,234,567.5 يوم
+ar	short	day	auto	1234567.5	خلال 1,234,567.5 يوم
+ar	short	week	always	1234567.5	خلال 1,234,567.5 أسبوع
+ar	short	week	auto	1234567.5	خلال 1,234,567.5 أسبوع
+ar	short	month	always	1234567.5	خلال 1,234,567.5 شهر
+ar	short	month	auto	1234567.5	خلال 1,234,567.5 شهر
+ar	short	quarter	always	1234567.5	خلال 1,234,567.5 ربع سنة
+ar	short	quarter	auto	1234567.5	خلال 1,234,567.5 ربع سنة
+ar	short	year	always	1234567.5	خلال 1,234,567.5 سنة
+ar	short	year	auto	1234567.5	خلال 1,234,567.5 سنة
+ar	narrow	second	always	0	خلال 0 ثانية
+ar	narrow	second	auto	0	الآن
+ar	narrow	minute	always	0	خلال 0 دقيقة
+ar	narrow	minute	auto	0	هذه الدقيقة
+ar	narrow	hour	always	0	خلال 0 ساعة
+ar	narrow	hour	auto	0	الساعة الحالية
+ar	narrow	day	always	0	خلال 0 يوم
+ar	narrow	day	auto	0	اليوم
+ar	narrow	week	always	0	خلال 0 أسبوع
+ar	narrow	week	auto	0	هذا الأسبوع
+ar	narrow	month	always	0	خلال 0 شهر
+ar	narrow	month	auto	0	هذا الشهر
+ar	narrow	quarter	always	0	خلال 0 ربع سنة
+ar	narrow	quarter	auto	0	هذا الربع
+ar	narrow	year	always	0	خلال 0 سنة
+ar	narrow	year	auto	0	السنة الحالية
+ar	narrow	second	always	-0	قبل 0 ثانية
+ar	narrow	second	auto	-0	قبل 0 ثانية
+ar	narrow	minute	always	-0	قبل 0 دقيقة
+ar	narrow	minute	auto	-0	قبل 0 دقيقة
+ar	narrow	hour	always	-0	قبل 0 ساعة
+ar	narrow	hour	auto	-0	قبل 0 ساعة
+ar	narrow	day	always	-0	قبل 0 يوم
+ar	narrow	day	auto	-0	قبل 0 يوم
+ar	narrow	week	always	-0	قبل 0 أسبوع
+ar	narrow	week	auto	-0	قبل 0 أسبوع
+ar	narrow	month	always	-0	قبل 0 شهر
+ar	narrow	month	auto	-0	قبل 0 شهر
+ar	narrow	quarter	always	-0	قبل 0 ربع سنة
+ar	narrow	quarter	auto	-0	قبل 0 ربع سنة
+ar	narrow	year	always	-0	قبل 0 سنة
+ar	narrow	year	auto	-0	قبل 0 سنة
+ar	narrow	second	always	1	خلال ثانية واحدة
+ar	narrow	second	auto	1	خلال ثانية واحدة
+ar	narrow	minute	always	1	خلال دقيقة واحدة
+ar	narrow	minute	auto	1	خلال دقيقة واحدة
+ar	narrow	hour	always	1	خلال ساعة واحدة
+ar	narrow	hour	auto	1	خلال ساعة واحدة
+ar	narrow	day	always	1	خلال يوم واحد
+ar	narrow	day	auto	1	غدًا
+ar	narrow	week	always	1	خلال أسبوع واحد
+ar	narrow	week	auto	1	الأسبوع القادم
+ar	narrow	month	always	1	خلال شهر واحد
+ar	narrow	month	auto	1	الشهر القادم
+ar	narrow	quarter	always	1	خلال ربع سنة واحد
+ar	narrow	quarter	auto	1	الربع القادم
+ar	narrow	year	always	1	خلال سنة واحدة
+ar	narrow	year	auto	1	السنة القادمة
+ar	narrow	second	always	-1	قبل ثانية واحدة
+ar	narrow	second	auto	-1	قبل ثانية واحدة
+ar	narrow	minute	always	-1	قبل دقيقة واحدة
+ar	narrow	minute	auto	-1	قبل دقيقة واحدة
+ar	narrow	hour	always	-1	قبل ساعة واحدة
+ar	narrow	hour	auto	-1	قبل ساعة واحدة
+ar	narrow	day	always	-1	قبل يوم واحد
+ar	narrow	day	auto	-1	أمس
+ar	narrow	week	always	-1	قبل أسبوع واحد
+ar	narrow	week	auto	-1	الأسبوع الماضي
+ar	narrow	month	always	-1	قبل شهر واحد
+ar	narrow	month	auto	-1	الشهر الماضي
+ar	narrow	quarter	always	-1	قبل ربع سنة واحد
+ar	narrow	quarter	auto	-1	الربع الأخير
+ar	narrow	year	always	-1	قبل سنة واحدة
+ar	narrow	year	auto	-1	السنة الماضية
+ar	narrow	second	always	2	خلال ثانيتين
+ar	narrow	second	auto	2	خلال ثانيتين
+ar	narrow	minute	always	2	خلال دقيقتين
+ar	narrow	minute	auto	2	خلال دقيقتين
+ar	narrow	hour	always	2	خلال ساعتين
+ar	narrow	hour	auto	2	خلال ساعتين
+ar	narrow	day	always	2	خلال يومين
+ar	narrow	day	auto	2	بعد الغد
+ar	narrow	week	always	2	خلال أسبوعين
+ar	narrow	week	auto	2	خلال أسبوعين
+ar	narrow	month	always	2	خلال شهرين
+ar	narrow	month	auto	2	خلال شهرين
+ar	narrow	quarter	always	2	خلال ربعي سنة
+ar	narrow	quarter	auto	2	خلال ربعي سنة
+ar	narrow	year	always	2	خلال سنتين
+ar	narrow	year	auto	2	خلال سنتين
+ar	narrow	second	always	-2	قبل ثانيتين
+ar	narrow	second	auto	-2	قبل ثانيتين
+ar	narrow	minute	always	-2	قبل دقيقتين
+ar	narrow	minute	auto	-2	قبل دقيقتين
+ar	narrow	hour	always	-2	قبل ساعتين
+ar	narrow	hour	auto	-2	قبل ساعتين
+ar	narrow	day	always	-2	قبل يومين
+ar	narrow	day	auto	-2	أول أمس
+ar	narrow	week	always	-2	قبل أسبوعين
+ar	narrow	week	auto	-2	قبل أسبوعين
+ar	narrow	month	always	-2	قبل شهرين
+ar	narrow	month	auto	-2	قبل شهرين
+ar	narrow	quarter	always	-2	قبل ربعي سنة
+ar	narrow	quarter	auto	-2	قبل ربعي سنة
+ar	narrow	year	always	-2	قبل سنتين
+ar	narrow	year	auto	-2	قبل سنتين
+ar	narrow	second	always	3	خلال 3 ثوانٍ
+ar	narrow	second	auto	3	خلال 3 ثوانٍ
+ar	narrow	minute	always	3	خلال 3 دقائق
+ar	narrow	minute	auto	3	خلال 3 دقائق
+ar	narrow	hour	always	3	خلال 3 ساعات
+ar	narrow	hour	auto	3	خلال 3 ساعات
+ar	narrow	day	always	3	خلال 3 أيام
+ar	narrow	day	auto	3	خلال 3 أيام
+ar	narrow	week	always	3	خلال 3 أسابيع
+ar	narrow	week	auto	3	خلال 3 أسابيع
+ar	narrow	month	always	3	خلال 3 أشهر
+ar	narrow	month	auto	3	خلال 3 أشهر
+ar	narrow	quarter	always	3	خلال 3 أرباع سنة
+ar	narrow	quarter	auto	3	خلال 3 أرباع سنة
+ar	narrow	year	always	3	خلال 3 سنوات
+ar	narrow	year	auto	3	خلال 3 سنوات
+ar	narrow	second	always	-3	قبل 3 ثوانٍ
+ar	narrow	second	auto	-3	قبل 3 ثوانٍ
+ar	narrow	minute	always	-3	قبل 3 دقائق
+ar	narrow	minute	auto	-3	قبل 3 دقائق
+ar	narrow	hour	always	-3	قبل 3 ساعات
+ar	narrow	hour	auto	-3	قبل 3 ساعات
+ar	narrow	day	always	-3	قبل 3 أيام
+ar	narrow	day	auto	-3	قبل 3 أيام
+ar	narrow	week	always	-3	قبل 3 أسابيع
+ar	narrow	week	auto	-3	قبل 3 أسابيع
+ar	narrow	month	always	-3	قبل 3 أشهر
+ar	narrow	month	auto	-3	قبل 3 أشهر
+ar	narrow	quarter	always	-3	قبل 3 أرباع سنة
+ar	narrow	quarter	auto	-3	قبل 3 أرباع سنة
+ar	narrow	year	always	-3	قبل 3 سنوات
+ar	narrow	year	auto	-3	قبل 3 سنوات
+ar	narrow	second	always	5	خلال 5 ثوانٍ
+ar	narrow	second	auto	5	خلال 5 ثوانٍ
+ar	narrow	minute	always	5	خلال 5 دقائق
+ar	narrow	minute	auto	5	خلال 5 دقائق
+ar	narrow	hour	always	5	خلال 5 ساعات
+ar	narrow	hour	auto	5	خلال 5 ساعات
+ar	narrow	day	always	5	خلال 5 أيام
+ar	narrow	day	auto	5	خلال 5 أيام
+ar	narrow	week	always	5	خلال 5 أسابيع
+ar	narrow	week	auto	5	خلال 5 أسابيع
+ar	narrow	month	always	5	خلال 5 أشهر
+ar	narrow	month	auto	5	خلال 5 أشهر
+ar	narrow	quarter	always	5	خلال 5 أرباع سنة
+ar	narrow	quarter	auto	5	خلال 5 أرباع سنة
+ar	narrow	year	always	5	خلال 5 سنوات
+ar	narrow	year	auto	5	خلال 5 سنوات
+ar	narrow	second	always	1.0	خلال ثانية واحدة
+ar	narrow	second	auto	1.0	خلال ثانية واحدة
+ar	narrow	minute	always	1.0	خلال دقيقة واحدة
+ar	narrow	minute	auto	1.0	خلال دقيقة واحدة
+ar	narrow	hour	always	1.0	خلال ساعة واحدة
+ar	narrow	hour	auto	1.0	خلال ساعة واحدة
+ar	narrow	day	always	1.0	خلال يوم واحد
+ar	narrow	day	auto	1.0	خلال يوم واحد
+ar	narrow	week	always	1.0	خلال أسبوع واحد
+ar	narrow	week	auto	1.0	خلال أسبوع واحد
+ar	narrow	month	always	1.0	خلال شهر واحد
+ar	narrow	month	auto	1.0	خلال شهر واحد
+ar	narrow	quarter	always	1.0	خلال ربع سنة واحد
+ar	narrow	quarter	auto	1.0	خلال ربع سنة واحد
+ar	narrow	year	always	1.0	خلال سنة واحدة
+ar	narrow	year	auto	1.0	خلال سنة واحدة
+ar	narrow	second	always	1.50	خلال 1.50 ثانية
+ar	narrow	second	auto	1.50	خلال 1.50 ثانية
+ar	narrow	minute	always	1.50	خلال 1.50 دقيقة
+ar	narrow	minute	auto	1.50	خلال 1.50 دقيقة
+ar	narrow	hour	always	1.50	خلال 1.50 ساعة
+ar	narrow	hour	auto	1.50	خلال 1.50 ساعة
+ar	narrow	day	always	1.50	خلال 1.50 يوم
+ar	narrow	day	auto	1.50	خلال 1.50 يوم
+ar	narrow	week	always	1.50	خلال 1.50 أسبوع
+ar	narrow	week	auto	1.50	خلال 1.50 أسبوع
+ar	narrow	month	always	1.50	خلال 1.50 شهر
+ar	narrow	month	auto	1.50	خلال 1.50 شهر
+ar	narrow	quarter	always	1.50	خلال 1.50 ربع سنة
+ar	narrow	quarter	auto	1.50	خلال 1.50 ربع سنة
+ar	narrow	year	always	1.50	خلال 1.50 سنة
+ar	narrow	year	auto	1.50	خلال 1.50 سنة
+ar	narrow	second	always	-1.50	قبل 1.50 ثانية
+ar	narrow	second	auto	-1.50	قبل 1.50 ثانية
+ar	narrow	minute	always	-1.50	قبل 1.50 دقيقة
+ar	narrow	minute	auto	-1.50	قبل 1.50 دقيقة
+ar	narrow	hour	always	-1.50	قبل 1.50 ساعة
+ar	narrow	hour	auto	-1.50	قبل 1.50 ساعة
+ar	narrow	day	always	-1.50	قبل 1.50 يوم
+ar	narrow	day	auto	-1.50	قبل 1.50 يوم
+ar	narrow	week	always	-1.50	قبل 1.50 أسبوع
+ar	narrow	week	auto	-1.50	قبل 1.50 أسبوع
+ar	narrow	month	always	-1.50	قبل 1.50 شهر
+ar	narrow	month	auto	-1.50	قبل 1.50 شهر
+ar	narrow	quarter	always	-1.50	قبل 1.50 ربع سنة
+ar	narrow	quarter	auto	-1.50	قبل 1.50 ربع سنة
+ar	narrow	year	always	-1.50	قبل 1.50 سنة
+ar	narrow	year	auto	-1.50	قبل 1.50 سنة
+ar	narrow	second	always	0.5	خلال 0.5 ثانية
+ar	narrow	second	auto	0.5	خلال 0.5 ثانية
+ar	narrow	minute	always	0.5	خلال 0.5 دقيقة
+ar	narrow	minute	auto	0.5	خلال 0.5 دقيقة
+ar	narrow	hour	always	0.5	خلال 0.5 ساعة
+ar	narrow	hour	auto	0.5	خلال 0.5 ساعة
+ar	narrow	day	always	0.5	خلال 0.5 يوم
+ar	narrow	day	auto	0.5	خلال 0.5 يوم
+ar	narrow	week	always	0.5	خلال 0.5 أسبوع
+ar	narrow	week	auto	0.5	خلال 0.5 أسبوع
+ar	narrow	month	always	0.5	خلال 0.5 شهر
+ar	narrow	month	auto	0.5	خلال 0.5 شهر
+ar	narrow	quarter	always	0.5	خلال 0.5 ربع سنة
+ar	narrow	quarter	auto	0.5	خلال 0.5 ربع سنة
+ar	narrow	year	always	0.5	خلال 0.5 سنة
+ar	narrow	year	auto	0.5	خلال 0.5 سنة
+ar	narrow	second	always	0042	خلال 0,042 ثانية
+ar	narrow	second	auto	0042	خلال 0,042 ثانية
+ar	narrow	minute	always	0042	خلال 0,042 دقيقة
+ar	narrow	minute	auto	0042	خلال 0,042 دقيقة
+ar	narrow	hour	always	0042	خلال 0,042 ساعة
+ar	narrow	hour	auto	0042	خلال 0,042 ساعة
+ar	narrow	day	always	0042	خلال 0,042 يومًا
+ar	narrow	day	auto	0042	خلال 0,042 يومًا
+ar	narrow	week	always	0042	خلال 0,042 أسبوعًا
+ar	narrow	week	auto	0042	خلال 0,042 أسبوعًا
+ar	narrow	month	always	0042	خلال 0,042 شهرًا
+ar	narrow	month	auto	0042	خلال 0,042 شهرًا
+ar	narrow	quarter	always	0042	خلال 0,042 ربع سنة
+ar	narrow	quarter	auto	0042	خلال 0,042 ربع سنة
+ar	narrow	year	always	0042	خلال 0,042 سنة
+ar	narrow	year	auto	0042	خلال 0,042 سنة
+ar	narrow	second	always	12345	خلال 12,345 ثانية
+ar	narrow	second	auto	12345	خلال 12,345 ثانية
+ar	narrow	minute	always	12345	خلال 12,345 دقيقة
+ar	narrow	minute	auto	12345	خلال 12,345 دقيقة
+ar	narrow	hour	always	12345	خلال 12,345 ساعة
+ar	narrow	hour	auto	12345	خلال 12,345 ساعة
+ar	narrow	day	always	12345	خلال 12,345 يومًا
+ar	narrow	day	auto	12345	خلال 12,345 يومًا
+ar	narrow	week	always	12345	خلال 12,345 أسبوعًا
+ar	narrow	week	auto	12345	خلال 12,345 أسبوعًا
+ar	narrow	month	always	12345	خلال 12,345 شهرًا
+ar	narrow	month	auto	12345	خلال 12,345 شهرًا
+ar	narrow	quarter	always	12345	خلال 12,345 ربع سنة
+ar	narrow	quarter	auto	12345	خلال 12,345 ربع سنة
+ar	narrow	year	always	12345	خلال 12,345 سنة
+ar	narrow	year	auto	12345	خلال 12,345 سنة
+ar	narrow	second	always	1234567.5	خلال 1,234,567.5 ثانية
+ar	narrow	second	auto	1234567.5	خلال 1,234,567.5 ثانية
+ar	narrow	minute	always	1234567.5	خلال 1,234,567.5 دقيقة
+ar	narrow	minute	auto	1234567.5	خلال 1,234,567.5 دقيقة
+ar	narrow	hour	always	1234567.5	خلال 1,234,567.5 ساعة
+ar	narrow	hour	auto	1234567.5	خلال 1,234,567.5 ساعة
+ar	narrow	day	always	1234567.5	خلال 1,234,567.5 يوم
+ar	narrow	day	auto	1234567.5	خلال 1,234,567.5 يوم
+ar	narrow	week	always	1234567.5	خلال 1,234,567.5 أسبوع
+ar	narrow	week	auto	1234567.5	خلال 1,234,567.5 أسبوع
+ar	narrow	month	always	1234567.5	خلال 1,234,567.5 شهر
+ar	narrow	month	auto	1234567.5	خلال 1,234,567.5 شهر
+ar	narrow	quarter	always	1234567.5	خلال 1,234,567.5 ربع سنة
+ar	narrow	quarter	auto	1234567.5	خلال 1,234,567.5 ربع سنة
+ar	narrow	year	always	1234567.5	خلال 1,234,567.5 سنة
+ar	narrow	year	auto	1234567.5	خلال 1,234,567.5 سنة
+de	long	second	always	0	in 0 Sekunden
+de	long	second	auto	0	jetzt
+de	long	minute	always	0	in 0 Minuten
+de	long	minute	auto	0	in dieser Minute
+de	long	hour	always	0	in 0 Stunden
+de	long	hour	auto	0	in dieser Stunde
+de	long	day	always	0	in 0 Tagen
+de	long	day	auto	0	heute
+de	long	week	always	0	in 0 Wochen
+de	long	week	auto	0	diese Woche
+de	long	month	always	0	in 0 Monaten
+de	long	month	auto	0	diesen Monat
+de	long	quarter	always	0	in 0 Quartalen
+de	long	quarter	auto	0	dieses Quartal
+de	long	year	always	0	in 0 Jahren
+de	long	year	auto	0	dieses Jahr
+de	long	second	always	-0	vor 0 Sekunden
+de	long	second	auto	-0	vor 0 Sekunden
+de	long	minute	always	-0	vor 0 Minuten
+de	long	minute	auto	-0	vor 0 Minuten
+de	long	hour	always	-0	vor 0 Stunden
+de	long	hour	auto	-0	vor 0 Stunden
+de	long	day	always	-0	vor 0 Tagen
+de	long	day	auto	-0	vor 0 Tagen
+de	long	week	always	-0	vor 0 Wochen
+de	long	week	auto	-0	vor 0 Wochen
+de	long	month	always	-0	vor 0 Monaten
+de	long	month	auto	-0	vor 0 Monaten
+de	long	quarter	always	-0	vor 0 Quartalen
+de	long	quarter	auto	-0	vor 0 Quartalen
+de	long	year	always	-0	vor 0 Jahren
+de	long	year	auto	-0	vor 0 Jahren
+de	long	second	always	1	in 1 Sekunde
+de	long	second	auto	1	in 1 Sekunde
+de	long	minute	always	1	in 1 Minute
+de	long	minute	auto	1	in 1 Minute
+de	long	hour	always	1	in 1 Stunde
+de	long	hour	auto	1	in 1 Stunde
+de	long	day	always	1	in 1 Tag
+de	long	day	auto	1	morgen
+de	long	week	always	1	in 1 Woche
+de	long	week	auto	1	nächste Woche
+de	long	month	always	1	in 1 Monat
+de	long	month	auto	1	nächsten Monat
+de	long	quarter	always	1	in 1 Quartal
+de	long	quarter	auto	1	nächstes Quartal
+de	long	year	always	1	in 1 Jahr
+de	long	year	auto	1	nächstes Jahr
+de	long	second	always	-1	vor 1 Sekunde
+de	long	second	auto	-1	vor 1 Sekunde
+de	long	minute	always	-1	vor 1 Minute
+de	long	minute	auto	-1	vor 1 Minute
+de	long	hour	always	-1	vor 1 Stunde
+de	long	hour	auto	-1	vor 1 Stunde
+de	long	day	always	-1	vor 1 Tag
+de	long	day	auto	-1	gestern
+de	long	week	always	-1	vor 1 Woche
+de	long	week	auto	-1	letzte Woche
+de	long	month	always	-1	vor 1 Monat
+de	long	month	auto	-1	letzten Monat
+de	long	quarter	always	-1	vor 1 Quartal
+de	long	quarter	auto	-1	letztes Quartal
+de	long	year	always	-1	vor 1 Jahr
+de	long	year	auto	-1	letztes Jahr
+de	long	second	always	2	in 2 Sekunden
+de	long	second	auto	2	in 2 Sekunden
+de	long	minute	always	2	in 2 Minuten
+de	long	minute	auto	2	in 2 Minuten
+de	long	hour	always	2	in 2 Stunden
+de	long	hour	auto	2	in 2 Stunden
+de	long	day	always	2	in 2 Tagen
+de	long	day	auto	2	übermorgen
+de	long	week	always	2	in 2 Wochen
+de	long	week	auto	2	in 2 Wochen
+de	long	month	always	2	in 2 Monaten
+de	long	month	auto	2	in 2 Monaten
+de	long	quarter	always	2	in 2 Quartalen
+de	long	quarter	auto	2	in 2 Quartalen
+de	long	year	always	2	in 2 Jahren
+de	long	year	auto	2	in 2 Jahren
+de	long	second	always	-2	vor 2 Sekunden
+de	long	second	auto	-2	vor 2 Sekunden
+de	long	minute	always	-2	vor 2 Minuten
+de	long	minute	auto	-2	vor 2 Minuten
+de	long	hour	always	-2	vor 2 Stunden
+de	long	hour	auto	-2	vor 2 Stunden
+de	long	day	always	-2	vor 2 Tagen
+de	long	day	auto	-2	vorgestern
+de	long	week	always	-2	vor 2 Wochen
+de	long	week	auto	-2	vor 2 Wochen
+de	long	month	always	-2	vor 2 Monaten
+de	long	month	auto	-2	vor 2 Monaten
+de	long	quarter	always	-2	vor 2 Quartalen
+de	long	quarter	auto	-2	vor 2 Quartalen
+de	long	year	always	-2	vor 2 Jahren
+de	long	year	auto	-2	vor 2 Jahren
+de	long	second	always	3	in 3 Sekunden
+de	long	second	auto	3	in 3 Sekunden
+de	long	minute	always	3	in 3 Minuten
+de	long	minute	auto	3	in 3 Minuten
+de	long	hour	always	3	in 3 Stunden
+de	long	hour	auto	3	in 3 Stunden
+de	long	day	always	3	in 3 Tagen
+de	long	day	auto	3	in 3 Tagen
+de	long	week	always	3	in 3 Wochen
+de	long	week	auto	3	in 3 Wochen
+de	long	month	always	3	in 3 Monaten
+de	long	month	auto	3	in 3 Monaten
+de	long	quarter	always	3	in 3 Quartalen
+de	long	quarter	auto	3	in 3 Quartalen
+de	long	year	always	3	in 3 Jahren
+de	long	year	auto	3	in 3 Jahren
+de	long	second	always	-3	vor 3 Sekunden
+de	long	second	auto	-3	vor 3 Sekunden
+de	long	minute	always	-3	vor 3 Minuten
+de	long	minute	auto	-3	vor 3 Minuten
+de	long	hour	always	-3	vor 3 Stunden
+de	long	hour	auto	-3	vor 3 Stunden
+de	long	day	always	-3	vor 3 Tagen
+de	long	day	auto	-3	vor 3 Tagen
+de	long	week	always	-3	vor 3 Wochen
+de	long	week	auto	-3	vor 3 Wochen
+de	long	month	always	-3	vor 3 Monaten
+de	long	month	auto	-3	vor 3 Monaten
+de	long	quarter	always	-3	vor 3 Quartalen
+de	long	quarter	auto	-3	vor 3 Quartalen
+de	long	year	always	-3	vor 3 Jahren
+de	long	year	auto	-3	vor 3 Jahren
+de	long	second	always	5	in 5 Sekunden
+de	long	second	auto	5	in 5 Sekunden
+de	long	minute	always	5	in 5 Minuten
+de	long	minute	auto	5	in 5 Minuten
+de	long	hour	always	5	in 5 Stunden
+de	long	hour	auto	5	in 5 Stunden
+de	long	day	always	5	in 5 Tagen
+de	long	day	auto	5	in 5 Tagen
+de	long	week	always	5	in 5 Wochen
+de	long	week	auto	5	in 5 Wochen
+de	long	month	always	5	in 5 Monaten
+de	long	month	auto	5	in 5 Monaten
+de	long	quarter	always	5	in 5 Quartalen
+de	long	quarter	auto	5	in 5 Quartalen
+de	long	year	always	5	in 5 Jahren
+de	long	year	auto	5	in 5 Jahren
+de	long	second	always	1.0	in 1,0 Sekunden
+de	long	second	auto	1.0	in 1,0 Sekunden
+de	long	minute	always	1.0	in 1,0 Minuten
+de	long	minute	auto	1.0	in 1,0 Minuten
+de	long	hour	always	1.0	in 1,0 Stunden
+de	long	hour	auto	1.0	in 1,0 Stunden
+de	long	day	always	1.0	in 1,0 Tagen
+de	long	day	auto	1.0	in 1,0 Tagen
+de	long	week	always	1.0	in 1,0 Wochen
+de	long	week	auto	1.0	in 1,0 Wochen
+de	long	month	always	1.0	in 1,0 Monaten
+de	long	month	auto	1.0	in 1,0 Monaten
+de	long	quarter	always	1.0	in 1,0 Quartalen
+de	long	quarter	auto	1.0	in 1,0 Quartalen
+de	long	year	always	1.0	in 1,0 Jahren
+de	long	year	auto	1.0	in 1,0 Jahren
+de	long	second	always	1.50	in 1,50 Sekunden
+de	long	second	auto	1.50	in 1,50 Sekunden
+de	long	minute	always	1.50	in 1,50 Minuten
+de	long	minute	auto	1.50	in 1,50 Minuten
+de	long	hour	always	1.50	in 1,50 Stunden
+de	long	hour	auto	1.50	in 1,50 Stunden
+de	long	day	always	1.50	in 1,50 Tagen
+de	long	day	auto	1.50	in 1,50 Tagen
+de	long	week	always	1.50	in 1,50 Wochen
+de	long	week	auto	1.50	in 1,50 Wochen
+de	long	month	always	1.50	in 1,50 Monaten
+de	long	month	auto	1.50	in 1,50 Monaten
+de	long	quarter	always	1.50	in 1,50 Quartalen
+de	long	quarter	auto	1.50	in 1,50 Quartalen
+de	long	year	always	1.50	in 1,50 Jahren
+de	long	year	auto	1.50	in 1,50 Jahren
+de	long	second	always	-1.50	vor 1,50 Sekunden
+de	long	second	auto	-1.50	vor 1,50 Sekunden
+de	long	minute	always	-1.50	vor 1,50 Minuten
+de	long	minute	auto	-1.50	vor 1,50 Minuten
+de	long	hour	always	-1.50	vor 1,50 Stunden
+de	long	hour	auto	-1.50	vor 1,50 Stunden
+de	long	day	always	-1.50	vor 1,50 Tagen
+de	long	day	auto	-1.50	vor 1,50 Tagen
+de	long	week	always	-1.50	vor 1,50 Wochen
+de	long	week	auto	-1.50	vor 1,50 Wochen
+de	long	month	always	-1.50	vor 1,50 Monaten
+de	long	month	auto	-1.50	vor 1,50 Monaten
+de	long	quarter	always	-1.50	vor 1,50 Quartalen
+de	long	quarter	auto	-1.50	vor 1,50 Quartalen
+de	long	year	always	-1.50	vor 1,50 Jahren
+de	long	year	auto	-1.50	vor 1,50 Jahren
+de	long	second	always	0.5	in 0,5 Sekunden
+de	long	second	auto	0.5	in 0,5 Sekunden
+de	long	minute	always	0.5	in 0,5 Minuten
+de	long	minute	auto	0.5	in 0,5 Minuten
+de	long	hour	always	0.5	in 0,5 Stunden
+de	long	hour	auto	0.5	in 0,5 Stunden
+de	long	day	always	0.5	in 0,5 Tagen
+de	long	day	auto	0.5	in 0,5 Tagen
+de	long	week	always	0.5	in 0,5 Wochen
+de	long	week	auto	0.5	in 0,5 Wochen
+de	long	month	always	0.5	in 0,5 Monaten
+de	long	month	auto	0.5	in 0,5 Monaten
+de	long	quarter	always	0.5	in 0,5 Quartalen
+de	long	quarter	auto	0.5	in 0,5 Quartalen
+de	long	year	always	0.5	in 0,5 Jahren
+de	long	year	auto	0.5	in 0,5 Jahren
+de	long	second	always	0042	in 0.042 Sekunden
+de	long	second	auto	0042	in 0.042 Sekunden
+de	long	minute	always	0042	in 0.042 Minuten
+de	long	minute	auto	0042	in 0.042 Minuten
+de	long	hour	always	0042	in 0.042 Stunden
+de	long	hour	auto	0042	in 0.042 Stunden
+de	long	day	always	0042	in 0.042 Tagen
+de	long	day	auto	0042	in 0.042 Tagen
+de	long	week	always	0042	in 0.042 Wochen
+de	long	week	auto	0042	in 0.042 Wochen
+de	long	month	always	0042	in 0.042 Monaten
+de	long	month	auto	0042	in 0.042 Monaten
+de	long	quarter	always	0042	in 0.042 Quartalen
+de	long	quarter	auto	0042	in 0.042 Quartalen
+de	long	year	always	0042	in 0.042 Jahren
+de	long	year	auto	0042	in 0.042 Jahren
+de	long	second	always	12345	in 12.345 Sekunden
+de	long	second	auto	12345	in 12.345 Sekunden
+de	long	minute	always	12345	in 12.345 Minuten
+de	long	minute	auto	12345	in 12.345 Minuten
+de	long	hour	always	12345	in 12.345 Stunden
+de	long	hour	auto	12345	in 12.345 Stunden
+de	long	day	always	12345	in 12.345 Tagen
+de	long	day	auto	12345	in 12.345 Tagen
+de	long	week	always	12345	in 12.345 Wochen
+de	long	week	auto	12345	in 12.345 Wochen
+de	long	month	always	12345	in 12.345 Monaten
+de	long	month	auto	12345	in 12.345 Monaten
+de	long	quarter	always	12345	in 12.345 Quartalen
+de	long	quarter	auto	12345	in 12.345 Quartalen
+de	long	year	always	12345	in 12.345 Jahren
+de	long	year	auto	12345	in 12.345 Jahren
+de	long	second	always	1234567.5	in 1.234.567,5 Sekunden
+de	long	second	auto	1234567.5	in 1.234.567,5 Sekunden
+de	long	minute	always	1234567.5	in 1.234.567,5 Minuten
+de	long	minute	auto	1234567.5	in 1.234.567,5 Minuten
+de	long	hour	always	1234567.5	in 1.234.567,5 Stunden
+de	long	hour	auto	1234567.5	in 1.234.567,5 Stunden
+de	long	day	always	1234567.5	in 1.234.567,5 Tagen
+de	long	day	auto	1234567.5	in 1.234.567,5 Tagen
+de	long	week	always	1234567.5	in 1.234.567,5 Wochen
+de	long	week	auto	1234567.5	in 1.234.567,5 Wochen
+de	long	month	always	1234567.5	in 1.234.567,5 Monaten
+de	long	month	auto	1234567.5	in 1.234.567,5 Monaten
+de	long	quarter	always	1234567.5	in 1.234.567,5 Quartalen
+de	long	quarter	auto	1234567.5	in 1.234.567,5 Quartalen
+de	long	year	always	1234567.5	in 1.234.567,5 Jahren
+de	long	year	auto	1234567.5	in 1.234.567,5 Jahren
+de	short	second	always	0	in 0 Sek.
+de	short	second	auto	0	jetzt
+de	short	minute	always	0	in 0 Min.
+de	short	minute	auto	0	in dieser Minute
+de	short	hour	always	0	in 0 Std.
+de	short	hour	auto	0	in dieser Stunde
+de	short	day	always	0	in 0 Tagen
+de	short	day	auto	0	heute
+de	short	week	always	0	in 0 Wochen
+de	short	week	auto	0	diese Woche
+de	short	month	always	0	in 0 Monaten
+de	short	month	auto	0	diesen Monat
+de	short	quarter	always	0	in 0 Quart.
+de	short	quarter	auto	0	dieses Quartal
+de	short	year	always	0	in 0 Jahren
+de	short	year	auto	0	dieses Jahr
+de	short	second	always	-0	vor 0 Sek.
+de	short	second	auto	-0	vor 0 Sek.
+de	short	minute	always	-0	vor 0 Min.
+de	short	minute	auto	-0	vor 0 Min.
+de	short	hour	always	-0	vor 0 Std.
+de	short	hour	auto	-0	vor 0 Std.
+de	short	day	always	-0	vor 0 Tagen
+de	short	day	auto	-0	vor 0 Tagen
+de	short	week	always	-0	vor 0 Wochen
+de	short	week	auto	-0	vor 0 Wochen
+de	short	month	always	-0	vor 0 Monaten
+de	short	month	auto	-0	vor 0 Monaten
+de	short	quarter	always	-0	vor 0 Quart.
+de	short	quarter	auto	-0	vor 0 Quart.
+de	short	year	always	-0	vor 0 Jahren
+de	short	year	auto	-0	vor 0 Jahren
+de	short	second	always	1	in 1 Sek.
+de	short	second	auto	1	in 1 Sek.
+de	short	minute	always	1	in 1 Min.
+de	short	minute	auto	1	in 1 Min.
+de	short	hour	always	1	in 1 Std.
+de	short	hour	auto	1	in 1 Std.
+de	short	day	always	1	in 1 Tag
+de	short	day	auto	1	morgen
+de	short	week	always	1	in 1 Woche
+de	short	week	auto	1	nächste Woche
+de	short	month	always	1	in 1 Monat
+de	short	month	auto	1	nächsten Monat
+de	short	quarter	always	1	in 1 Quart.
+de	short	quarter	auto	1	nächstes Quartal
+de	short	year	always	1	in 1 Jahr
+de	short	year	auto	1	nächstes Jahr
+de	short	second	always	-1	vor 1 Sek.
+de	short	second	auto	-1	vor 1 Sek.
+de	short	minute	always	-1	vor 1 Min.
+de	short	minute	auto	-1	vor 1 Min.
+de	short	hour	always	-1	vor 1 Std.
+de	short	hour	auto	-1	vor 1 Std.
+de	short	day	always	-1	vor 1 Tag
+de	short	day	auto	-1	gestern
+de	short	week	always	-1	vor 1 Woche
+de	short	week	auto	-1	letzte Woche
+de	short	month	always	-1	vor 1 Monat
+de	short	month	auto	-1	letzten Monat
+de	short	quarter	always	-1	vor 1 Quart.
+de	short	quarter	auto	-1	letztes Quartal
+de	short	year	always	-1	vor 1 Jahr
+de	short	year	auto	-1	letztes Jahr
+de	short	second	always	2	in 2 Sek.
+de	short	second	auto	2	in 2 Sek.
+de	short	minute	always	2	in 2 Min.
+de	short	minute	auto	2	in 2 Min.
+de	short	hour	always	2	in 2 Std.
+de	short	hour	auto	2	in 2 Std.
+de	short	day	always	2	in 2 Tagen
+de	short	day	auto	2	übermorgen
+de	short	week	always	2	in 2 Wochen
+de	short	week	auto	2	in 2 Wochen
+de	short	month	always	2	in 2 Monaten
+de	short	month	auto	2	in 2 Monaten
+de	short	quarter	always	2	in 2 Quart.
+de	short	quarter	auto	2	in 2 Quart.
+de	short	year	always	2	in 2 Jahren
+de	short	year	auto	2	in 2 Jahren
+de	short	second	always	-2	vor 2 Sek.
+de	short	second	auto	-2	vor 2 Sek.
+de	short	minute	always	-2	vor 2 Min.
+de	short	minute	auto	-2	vor 2 Min.
+de	short	hour	always	-2	vor 2 Std.
+de	short	hour	auto	-2	vor 2 Std.
+de	short	day	always	-2	vor 2 Tagen
+de	short	day	auto	-2	vorgestern
+de	short	week	always	-2	vor 2 Wochen
+de	short	week	auto	-2	vor 2 Wochen
+de	short	month	always	-2	vor 2 Monaten
+de	short	month	auto	-2	vor 2 Monaten
+de	short	quarter	always	-2	vor 2 Quart.
+de	short	quarter	auto	-2	vor 2 Quart.
+de	short	year	always	-2	vor 2 Jahren
+de	short	year	auto	-2	vor 2 Jahren
+de	short	second	always	3	in 3 Sek.
+de	short	second	auto	3	in 3 Sek.
+de	short	minute	always	3	in 3 Min.
+de	short	minute	auto	3	in 3 Min.
+de	short	hour	always	3	in 3 Std.
+de	short	hour	auto	3	in 3 Std.
+de	short	day	always	3	in 3 Tagen
+de	short	day	auto	3	in 3 Tagen
+de	short	week	always	3	in 3 Wochen
+de	short	week	auto	3	in 3 Wochen
+de	short	month	always	3	in 3 Monaten
+de	short	month	auto	3	in 3 Monaten
+de	short	quarter	always	3	in 3 Quart.
+de	short	quarter	auto	3	in 3 Quart.
+de	short	year	always	3	in 3 Jahren
+de	short	year	auto	3	in 3 Jahren
+de	short	second	always	-3	vor 3 Sek.
+de	short	second	auto	-3	vor 3 Sek.
+de	short	minute	always	-3	vor 3 Min.
+de	short	minute	auto	-3	vor 3 Min.
+de	short	hour	always	-3	vor 3 Std.
+de	short	hour	auto	-3	vor 3 Std.
+de	short	day	always	-3	vor 3 Tagen
+de	short	day	auto	-3	vor 3 Tagen
+de	short	week	always	-3	vor 3 Wochen
+de	short	week	auto	-3	vor 3 Wochen
+de	short	month	always	-3	vor 3 Monaten
+de	short	month	auto	-3	vor 3 Monaten
+de	short	quarter	always	-3	vor 3 Quart.
+de	short	quarter	auto	-3	vor 3 Quart.
+de	short	year	always	-3	vor 3 Jahren
+de	short	year	auto	-3	vor 3 Jahren
+de	short	second	always	5	in 5 Sek.
+de	short	second	auto	5	in 5 Sek.
+de	short	minute	always	5	in 5 Min.
+de	short	minute	auto	5	in 5 Min.
+de	short	hour	always	5	in 5 Std.
+de	short	hour	auto	5	in 5 Std.
+de	short	day	always	5	in 5 Tagen
+de	short	day	auto	5	in 5 Tagen
+de	short	week	always	5	in 5 Wochen
+de	short	week	auto	5	in 5 Wochen
+de	short	month	always	5	in 5 Monaten
+de	short	month	auto	5	in 5 Monaten
+de	short	quarter	always	5	in 5 Quart.
+de	short	quarter	auto	5	in 5 Quart.
+de	short	year	always	5	in 5 Jahren
+de	short	year	auto	5	in 5 Jahren
+de	short	second	always	1.0	in 1,0 Sek.
+de	short	second	auto	1.0	in 1,0 Sek.
+de	short	minute	always	1.0	in 1,0 Min.
+de	short	minute	auto	1.0	in 1,0 Min.
+de	short	hour	always	1.0	in 1,0 Std.
+de	short	hour	auto	1.0	in 1,0 Std.
+de	short	day	always	1.0	in 1,0 Tagen
+de	short	day	auto	1.0	in 1,0 Tagen
+de	short	week	always	1.0	in 1,0 Wochen
+de	short	week	auto	1.0	in 1,0 Wochen
+de	short	month	always	1.0	in 1,0 Monaten
+de	short	month	auto	1.0	in 1,0 Monaten
+de	short	quarter	always	1.0	in 1,0 Quart.
+de	short	quarter	auto	1.0	in 1,0 Quart.
+de	short	year	always	1.0	in 1,0 Jahren
+de	short	year	auto	1.0	in 1,0 Jahren
+de	short	second	always	1.50	in 1,50 Sek.
+de	short	second	auto	1.50	in 1,50 Sek.
+de	short	minute	always	1.50	in 1,50 Min.
+de	short	minute	auto	1.50	in 1,50 Min.
+de	short	hour	always	1.50	in 1,50 Std.
+de	short	hour	auto	1.50	in 1,50 Std.
+de	short	day	always	1.50	in 1,50 Tagen
+de	short	day	auto	1.50	in 1,50 Tagen
+de	short	week	always	1.50	in 1,50 Wochen
+de	short	week	auto	1.50	in 1,50 Wochen
+de	short	month	always	1.50	in 1,50 Monaten
+de	short	month	auto	1.50	in 1,50 Monaten
+de	short	quarter	always	1.50	in 1,50 Quart.
+de	short	quarter	auto	1.50	in 1,50 Quart.
+de	short	year	always	1.50	in 1,50 Jahren
+de	short	year	auto	1.50	in 1,50 Jahren
+de	short	second	always	-1.50	vor 1,50 Sek.
+de	short	second	auto	-1.50	vor 1,50 Sek.
+de	short	minute	always	-1.50	vor 1,50 Min.
+de	short	minute	auto	-1.50	vor 1,50 Min.
+de	short	hour	always	-1.50	vor 1,50 Std.
+de	short	hour	auto	-1.50	vor 1,50 Std.
+de	short	day	always	-1.50	vor 1,50 Tagen
+de	short	day	auto	-1.50	vor 1,50 Tagen
+de	short	week	always	-1.50	vor 1,50 Wochen
+de	short	week	auto	-1.50	vor 1,50 Wochen
+de	short	month	always	-1.50	vor 1,50 Monaten
+de	short	month	auto	-1.50	vor 1,50 Monaten
+de	short	quarter	always	-1.50	vor 1,50 Quart.
+de	short	quarter	auto	-1.50	vor 1,50 Quart.
+de	short	year	always	-1.50	vor 1,50 Jahren
+de	short	year	auto	-1.50	vor 1,50 Jahren
+de	short	second	always	0.5	in 0,5 Sek.
+de	short	second	auto	0.5	in 0,5 Sek.
+de	short	minute	always	0.5	in 0,5 Min.
+de	short	minute	auto	0.5	in 0,5 Min.
+de	short	hour	always	0.5	in 0,5 Std.
+de	short	hour	auto	0.5	in 0,5 Std.
+de	short	day	always	0.5	in 0,5 Tagen
+de	short	day	auto	0.5	in 0,5 Tagen
+de	short	week	always	0.5	in 0,5 Wochen
+de	short	week	auto	0.5	in 0,5 Wochen
+de	short	month	always	0.5	in 0,5 Monaten
+de	short	month	auto	0.5	in 0,5 Monaten
+de	short	quarter	always	0.5	in 0,5 Quart.
+de	short	quarter	auto	0.5	in 0,5 Quart.
+de	short	year	always	0.5	in 0,5 Jahren
+de	short	year	auto	0.5	in 0,5 Jahren
+de	short	second	always	0042	in 0.042 Sek.
+de	short	second	auto	0042	in 0.042 Sek.
+de	short	minute	always	0042	in 0.042 Min.
+de	short	minute	auto	0042	in 0.042 Min.
+de	short	hour	always	0042	in 0.042 Std.
+de	short	hour	auto	0042	in 0.042 Std.
+de	short	day	always	0042	in 0.042 Tagen
+de	short	day	auto	0042	in 0.042 Tagen
+de	short	week	always	0042	in 0.042 Wochen
+de	short	week	auto	0042	in 0.042 Wochen
+de	short	month	always	0042	in 0.042 Monaten
+de	short	month	auto	0042	in 0.042 Monaten
+de	short	quarter	always	0042	in 0.042 Quart.
+de	short	quarter	auto	0042	in 0.042 Quart.
+de	short	year	always	0042	in 0.042 Jahren
+de	short	year	auto	0042	in 0.042 Jahren
+de	short	second	always	12345	in 12.345 Sek.
+de	short	second	auto	12345	in 12.345 Sek.
+de	short	minute	always	12345	in 12.345 Min.
+de	short	minute	auto	12345	in 12.345 Min.
+de	short	hour	always	12345	in 12.345 Std.
+de	short	hour	auto	12345	in 12.345 Std.
+de	short	day	always	12345	in 12.345 Tagen
+de	short	day	auto	12345	in 12.345 Tagen
+de	short	week	always	12345	in 12.345 Wochen
+de	short	week	auto	12345	in 12.345 Wochen
+de	short	month	always	12345	in 12.345 Monaten
+de	short	month	auto	12345	in 12.345 Monaten
+de	short	quarter	always	12345	in 12.345 Quart.
+de	short	quarter	auto	12345	in 12.345 Quart.
+de	short	year	always	12345	in 12.345 Jahren
+de	short	year	auto	12345	in 12.345 Jahren
+de	short	second	always	1234567.5	in 1.234.567,5 Sek.
+de	short	second	auto	1234567.5	in 1.234.567,5 Sek.
+de	short	minute	always	1234567.5	in 1.234.567,5 Min.
+de	short	minute	auto	1234567.5	in 1.234.567,5 Min.
+de	short	hour	always	1234567.5	in 1.234.567,5 Std.
+de	short	hour	auto	1234567.5	in 1.234.567,5 Std.
+de	short	day	always	1234567.5	in 1.234.567,5 Tagen
+de	short	day	auto	1234567.5	in 1.234.567,5 Tagen
+de	short	week	always	1234567.5	in 1.234.567,5 Wochen
+de	short	week	auto	1234567.5	in 1.234.567,5 Wochen
+de	short	month	always	1234567.5	in 1.234.567,5 Monaten
+de	short	month	auto	1234567.5	in 1.234.567,5 Monaten
+de	short	quarter	always	1234567.5	in 1.234.567,5 Quart.
+de	short	quarter	auto	1234567.5	in 1.234.567,5 Quart.
+de	short	year	always	1234567.5	in 1.234.567,5 Jahren
+de	short	year	auto	1234567.5	in 1.234.567,5 Jahren
+de	narrow	second	always	0	in 0 s
+de	narrow	second	auto	0	jetzt
+de	narrow	minute	always	0	in 0 m
+de	narrow	minute	auto	0	in dieser Minute
+de	narrow	hour	always	0	in 0 Std.
+de	narrow	hour	auto	0	in dieser Stunde
+de	narrow	day	always	0	in 0 Tagen
+de	narrow	day	auto	0	heute
+de	narrow	week	always	0	in 0 Wo.
+de	narrow	week	auto	0	diese Woche
+de	narrow	month	always	0	in 0 Monaten
+de	narrow	month	auto	0	diesen Monat
+de	narrow	quarter	always	0	in 0 Q
+de	narrow	quarter	auto	0	dieses Quartal
+de	narrow	year	always	0	in 0 Jahren
+de	narrow	year	auto	0	dieses Jahr
+de	narrow	second	always	-0	vor 0 s
+de	narrow	second	auto	-0	vor 0 s
+de	narrow	minute	always	-0	vor 0 m
+de	narrow	minute	auto	-0	vor 0 m
+de	narrow	hour	always	-0	vor 0 Std.
+de	narrow	hour	auto	-0	vor 0 Std.
+de	narrow	day	always	-0	vor 0 Tagen
+de	narrow	day	auto	-0	vor 0 Tagen
+de	narrow	week	always	-0	vor 0 Wo.
+de	narrow	week	auto	-0	vor 0 Wo.
+de	narrow	month	always	-0	vor 0 Monaten
+de	narrow	month	auto	-0	vor 0 Monaten
+de	narrow	quarter	always	-0	vor 0 Q
+de	narrow	quarter	auto	-0	vor 0 Q
+de	narrow	year	always	-0	vor 0 Jahren
+de	narrow	year	auto	-0	vor 0 Jahren
+de	narrow	second	always	1	in 1 s
+de	narrow	second	auto	1	in 1 s
+de	narrow	minute	always	1	in 1 m
+de	narrow	minute	auto	1	in 1 m
+de	narrow	hour	always	1	in 1 Std.
+de	narrow	hour	auto	1	in 1 Std.
+de	narrow	day	always	1	in 1 Tag
+de	narrow	day	auto	1	morgen
+de	narrow	week	always	1	in 1 Wo.
+de	narrow	week	auto	1	nächste Woche
+de	narrow	month	always	1	in 1 Monat
+de	narrow	month	auto	1	nächsten Monat
+de	narrow	quarter	always	1	in 1 Q
+de	narrow	quarter	auto	1	nächstes Quartal
+de	narrow	year	always	1	in 1 Jahr
+de	narrow	year	auto	1	nächstes Jahr
+de	narrow	second	always	-1	vor 1 s
+de	narrow	second	auto	-1	vor 1 s
+de	narrow	minute	always	-1	vor 1 m
+de	narrow	minute	auto	-1	vor 1 m
+de	narrow	hour	always	-1	vor 1 Std.
+de	narrow	hour	auto	-1	vor 1 Std.
+de	narrow	day	always	-1	vor 1 Tag
+de	narrow	day	auto	-1	gestern
+de	narrow	week	always	-1	vor 1 Wo.
+de	narrow	week	auto	-1	letzte Woche
+de	narrow	month	always	-1	vor 1 Monat
+de	narrow	month	auto	-1	letzten Monat
+de	narrow	quarter	always	-1	vor 1 Q
+de	narrow	quarter	auto	-1	letztes Quartal
+de	narrow	year	always	-1	vor 1 Jahr
+de	narrow	year	auto	-1	letztes Jahr
+de	narrow	second	always	2	in 2 s
+de	narrow	second	auto	2	in 2 s
+de	narrow	minute	always	2	in 2 m
+de	narrow	minute	auto	2	in 2 m
+de	narrow	hour	always	2	in 2 Std.
+de	narrow	hour	auto	2	in 2 Std.
+de	narrow	day	always	2	in 2 Tagen
+de	narrow	day	auto	2	übermorgen
+de	narrow	week	always	2	in 2 Wo.
+de	narrow	week	auto	2	in 2 Wo.
+de	narrow	month	always	2	in 2 Monaten
+de	narrow	month	auto	2	in 2 Monaten
+de	narrow	quarter	always	2	in 2 Q
+de	narrow	quarter	auto	2	in 2 Q
+de	narrow	year	always	2	in 2 Jahren
+de	narrow	year	auto	2	in 2 Jahren
+de	narrow	second	always	-2	vor 2 s
+de	narrow	second	auto	-2	vor 2 s
+de	narrow	minute	always	-2	vor 2 m
+de	narrow	minute	auto	-2	vor 2 m
+de	narrow	hour	always	-2	vor 2 Std.
+de	narrow	hour	auto	-2	vor 2 Std.
+de	narrow	day	always	-2	vor 2 Tagen
+de	narrow	day	auto	-2	vorgestern
+de	narrow	week	always	-2	vor 2 Wo.
+de	narrow	week	auto	-2	vor 2 Wo.
+de	narrow	month	always	-2	vor 2 Monaten
+de	narrow	month	auto	-2	vor 2 Monaten
+de	narrow	quarter	always	-2	vor 2 Q
+de	narrow	quarter	auto	-2	vor 2 Q
+de	narrow	year	always	-2	vor 2 Jahren
+de	narrow	year	auto	-2	vor 2 Jahren
+de	narrow	second	always	3	in 3 s
+de	narrow	second	auto	3	in 3 s
+de	narrow	minute	always	3	in 3 m
+de	narrow	minute	auto	3	in 3 m
+de	narrow	hour	always	3	in 3 Std.
+de	narrow	hour	auto	3	in 3 Std.
+de	narrow	day	always	3	in 3 Tagen
+de	narrow	day	auto	3	in 3 Tagen
+de	narrow	week	always	3	in 3 Wo.
+de	narrow	week	auto	3	in 3 Wo.
+de	narrow	month	always	3	in 3 Monaten
+de	narrow	month	auto	3	in 3 Monaten
+de	narrow	quarter	always	3	in 3 Q
+de	narrow	quarter	auto	3	in 3 Q
+de	narrow	year	always	3	in 3 Jahren
+de	narrow	year	auto	3	in 3 Jahren
+de	narrow	second	always	-3	vor 3 s
+de	narrow	second	auto	-3	vor 3 s
+de	narrow	minute	always	-3	vor 3 m
+de	narrow	minute	auto	-3	vor 3 m
+de	narrow	hour	always	-3	vor 3 Std.
+de	narrow	hour	auto	-3	vor 3 Std.
+de	narrow	day	always	-3	vor 3 Tagen
+de	narrow	day	auto	-3	vor 3 Tagen
+de	narrow	week	always	-3	vor 3 Wo.
+de	narrow	week	auto	-3	vor 3 Wo.
+de	narrow	month	always	-3	vor 3 Monaten
+de	narrow	month	auto	-3	vor 3 Monaten
+de	narrow	quarter	always	-3	vor 3 Q
+de	narrow	quarter	auto	-3	vor 3 Q
+de	narrow	year	always	-3	vor 3 Jahren
+de	narrow	year	auto	-3	vor 3 Jahren
+de	narrow	second	always	5	in 5 s
+de	narrow	second	auto	5	in 5 s
+de	narrow	minute	always	5	in 5 m
+de	narrow	minute	auto	5	in 5 m
+de	narrow	hour	always	5	in 5 Std.
+de	narrow	hour	auto	5	in 5 Std.
+de	narrow	day	always	5	in 5 Tagen
+de	narrow	day	auto	5	in 5 Tagen
+de	narrow	week	always	5	in 5 Wo.
+de	narrow	week	auto	5	in 5 Wo.
+de	narrow	month	always	5	in 5 Monaten
+de	narrow	month	auto	5	in 5 Monaten
+de	narrow	quarter	always	5	in 5 Q
+de	narrow	quarter	auto	5	in 5 Q
+de	narrow	year	always	5	in 5 Jahren
+de	narrow	year	auto	5	in 5 Jahren
+de	narrow	second	always	1.0	in 1,0 s
+de	narrow	second	auto	1.0	in 1,0 s
+de	narrow	minute	always	1.0	in 1,0 m
+de	narrow	minute	auto	1.0	in 1,0 m
+de	narrow	hour	always	1.0	in 1,0 Std.
+de	narrow	hour	auto	1.0	in 1,0 Std.
+de	narrow	day	always	1.0	in 1,0 Tagen
+de	narrow	day	auto	1.0	in 1,0 Tagen
+de	narrow	week	always	1.0	in 1,0 Wo.
+de	narrow	week	auto	1.0	in 1,0 Wo.
+de	narrow	month	always	1.0	in 1,0 Monaten
+de	narrow	month	auto	1.0	in 1,0 Monaten
+de	narrow	quarter	always	1.0	in 1,0 Q
+de	narrow	quarter	auto	1.0	in 1,0 Q
+de	narrow	year	always	1.0	in 1,0 Jahren
+de	narrow	year	auto	1.0	in 1,0 Jahren
+de	narrow	second	always	1.50	in 1,50 s
+de	narrow	second	auto	1.50	in 1,50 s
+de	narrow	minute	always	1.50	in 1,50 m
+de	narrow	minute	auto	1.50	in 1,50 m
+de	narrow	hour	always	1.50	in 1,50 Std.
+de	narrow	hour	auto	1.50	in 1,50 Std.
+de	narrow	day	always	1.50	in 1,50 Tagen
+de	narrow	day	auto	1.50	in 1,50 Tagen
+de	narrow	week	always	1.50	in 1,50 Wo.
+de	narrow	week	auto	1.50	in 1,50 Wo.
+de	narrow	month	always	1.50	in 1,50 Monaten
+de	narrow	month	auto	1.50	in 1,50 Monaten
+de	narrow	quarter	always	1.50	in 1,50 Q
+de	narrow	quarter	auto	1.50	in 1,50 Q
+de	narrow	year	always	1.50	in 1,50 Jahren
+de	narrow	year	auto	1.50	in 1,50 Jahren
+de	narrow	second	always	-1.50	vor 1,50 s
+de	narrow	second	auto	-1.50	vor 1,50 s
+de	narrow	minute	always	-1.50	vor 1,50 m
+de	narrow	minute	auto	-1.50	vor 1,50 m
+de	narrow	hour	always	-1.50	vor 1,50 Std.
+de	narrow	hour	auto	-1.50	vor 1,50 Std.
+de	narrow	day	always	-1.50	vor 1,50 Tagen
+de	narrow	day	auto	-1.50	vor 1,50 Tagen
+de	narrow	week	always	-1.50	vor 1,50 Wo.
+de	narrow	week	auto	-1.50	vor 1,50 Wo.
+de	narrow	month	always	-1.50	vor 1,50 Monaten
+de	narrow	month	auto	-1.50	vor 1,50 Monaten
+de	narrow	quarter	always	-1.50	vor 1,50 Q
+de	narrow	quarter	auto	-1.50	vor 1,50 Q
+de	narrow	year	always	-1.50	vor 1,50 Jahren
+de	narrow	year	auto	-1.50	vor 1,50 Jahren
+de	narrow	second	always	0.5	in 0,5 s
+de	narrow	second	auto	0.5	in 0,5 s
+de	narrow	minute	always	0.5	in 0,5 m
+de	narrow	minute	auto	0.5	in 0,5 m
+de	narrow	hour	always	0.5	in 0,5 Std.
+de	narrow	hour	auto	0.5	in 0,5 Std.
+de	narrow	day	always	0.5	in 0,5 Tagen
+de	narrow	day	auto	0.5	in 0,5 Tagen
+de	narrow	week	always	0.5	in 0,5 Wo.
+de	narrow	week	auto	0.5	in 0,5 Wo.
+de	narrow	month	always	0.5	in 0,5 Monaten
+de	narrow	month	auto	0.5	in 0,5 Monaten
+de	narrow	quarter	always	0.5	in 0,5 Q
+de	narrow	quarter	auto	0.5	in 0,5 Q
+de	narrow	year	always	0.5	in 0,5 Jahren
+de	narrow	year	auto	0.5	in 0,5 Jahren
+de	narrow	second	always	0042	in 0.042 s
+de	narrow	second	auto	0042	in 0.042 s
+de	narrow	minute	always	0042	in 0.042 m
+de	narrow	minute	auto	0042	in 0.042 m
+de	narrow	hour	always	0042	in 0.042 Std.
+de	narrow	hour	auto	0042	in 0.042 Std.
+de	narrow	day	always	0042	in 0.042 Tagen
+de	narrow	day	auto	0042	in 0.042 Tagen
+de	narrow	week	always	0042	in 0.042 Wo.
+de	narrow	week	auto	0042	in 0.042 Wo.
+de	narrow	month	always	0042	in 0.042 Monaten
+de	narrow	month	auto	0042	in 0.042 Monaten
+de	narrow	quarter	always	0042	in 0.042 Q
+de	narrow	quarter	auto	0042	in 0.042 Q
+de	narrow	year	always	0042	in 0.042 Jahren
+de	narrow	year	auto	0042	in 0.042 Jahren
+de	narrow	second	always	12345	in 12.345 s
+de	narrow	second	auto	12345	in 12.345 s
+de	narrow	minute	always	12345	in 12.345 m
+de	narrow	minute	auto	12345	in 12.345 m
+de	narrow	hour	always	12345	in 12.345 Std.
+de	narrow	hour	auto	12345	in 12.345 Std.
+de	narrow	day	always	12345	in 12.345 Tagen
+de	narrow	day	auto	12345	in 12.345 Tagen
+de	narrow	week	always	12345	in 12.345 Wo.
+de	narrow	week	auto	12345	in 12.345 Wo.
+de	narrow	month	always	12345	in 12.345 Monaten
+de	narrow	month	auto	12345	in 12.345 Monaten
+de	narrow	quarter	always	12345	in 12.345 Q
+de	narrow	quarter	auto	12345	in 12.345 Q
+de	narrow	year	always	12345	in 12.345 Jahren
+de	narrow	year	auto	12345	in 12.345 Jahren
+de	narrow	second	always	1234567.5	in 1.234.567,5 s
+de	narrow	second	auto	1234567.5	in 1.234.567,5 s
+de	narrow	minute	always	1234567.5	in 1.234.567,5 m
+de	narrow	minute	auto	1234567.5	in 1.234.567,5 m
+de	narrow	hour	always	1234567.5	in 1.234.567,5 Std.
+de	narrow	hour	auto	1234567.5	in 1.234.567,5 Std.
+de	narrow	day	always	1234567.5	in 1.234.567,5 Tagen
+de	narrow	day	auto	1234567.5	in 1.234.567,5 Tagen
+de	narrow	week	always	1234567.5	in 1.234.567,5 Wo.
+de	narrow	week	auto	1234567.5	in 1.234.567,5 Wo.
+de	narrow	month	always	1234567.5	in 1.234.567,5 Monaten
+de	narrow	month	auto	1234567.5	in 1.234.567,5 Monaten
+de	narrow	quarter	always	1234567.5	in 1.234.567,5 Q
+de	narrow	quarter	auto	1234567.5	in 1.234.567,5 Q
+de	narrow	year	always	1234567.5	in 1.234.567,5 Jahren
+de	narrow	year	auto	1234567.5	in 1.234.567,5 Jahren
+en	long	second	always	0	in 0 seconds
+en	long	second	auto	0	now
+en	long	minute	always	0	in 0 minutes
+en	long	minute	auto	0	this minute
+en	long	hour	always	0	in 0 hours
+en	long	hour	auto	0	this hour
+en	long	day	always	0	in 0 days
+en	long	day	auto	0	today
+en	long	week	always	0	in 0 weeks
+en	long	week	auto	0	this week
+en	long	month	always	0	in 0 months
+en	long	month	auto	0	this month
+en	long	quarter	always	0	in 0 quarters
+en	long	quarter	auto	0	this quarter
+en	long	year	always	0	in 0 years
+en	long	year	auto	0	this year
+en	long	second	always	-0	0 seconds ago
+en	long	second	auto	-0	0 seconds ago
+en	long	minute	always	-0	0 minutes ago
+en	long	minute	auto	-0	0 minutes ago
+en	long	hour	always	-0	0 hours ago
+en	long	hour	auto	-0	0 hours ago
+en	long	day	always	-0	0 days ago
+en	long	day	auto	-0	0 days ago
+en	long	week	always	-0	0 weeks ago
+en	long	week	auto	-0	0 weeks ago
+en	long	month	always	-0	0 months ago
+en	long	month	auto	-0	0 months ago
+en	long	quarter	always	-0	0 quarters ago
+en	long	quarter	auto	-0	0 quarters ago
+en	long	year	always	-0	0 years ago
+en	long	year	auto	-0	0 years ago
+en	long	second	always	1	in 1 second
+en	long	second	auto	1	in 1 second
+en	long	minute	always	1	in 1 minute
+en	long	minute	auto	1	in 1 minute
+en	long	hour	always	1	in 1 hour
+en	long	hour	auto	1	in 1 hour
+en	long	day	always	1	in 1 day
+en	long	day	auto	1	tomorrow
+en	long	week	always	1	in 1 week
+en	long	week	auto	1	next week
+en	long	month	always	1	in 1 month
+en	long	month	auto	1	next month
+en	long	quarter	always	1	in 1 quarter
+en	long	quarter	auto	1	next quarter
+en	long	year	always	1	in 1 year
+en	long	year	auto	1	next year
+en	long	second	always	-1	1 second ago
+en	long	second	auto	-1	1 second ago
+en	long	minute	always	-1	1 minute ago
+en	long	minute	auto	-1	1 minute ago
+en	long	hour	always	-1	1 hour ago
+en	long	hour	auto	-1	1 hour ago
+en	long	day	always	-1	1 day ago
+en	long	day	auto	-1	yesterday
+en	long	week	always	-1	1 week ago
+en	long	week	auto	-1	last week
+en	long	month	always	-1	1 month ago
+en	long	month	auto	-1	last month
+en	long	quarter	always	-1	1 quarter ago
+en	long	quarter	auto	-1	last quarter
+en	long	year	always	-1	1 year ago
+en	long	year	auto	-1	last year
+en	long	second	always	2	in 2 seconds
+en	long	second	auto	2	in 2 seconds
+en	long	minute	always	2	in 2 minutes
+en	long	minute	auto	2	in 2 minutes
+en	long	hour	always	2	in 2 hours
+en	long	hour	auto	2	in 2 hours
+en	long	day	always	2	in 2 days
+en	long	day	auto	2	in 2 days
+en	long	week	always	2	in 2 weeks
+en	long	week	auto	2	in 2 weeks
+en	long	month	always	2	in 2 months
+en	long	month	auto	2	in 2 months
+en	long	quarter	always	2	in 2 quarters
+en	long	quarter	auto	2	in 2 quarters
+en	long	year	always	2	in 2 years
+en	long	year	auto	2	in 2 years
+en	long	second	always	-2	2 seconds ago
+en	long	second	auto	-2	2 seconds ago
+en	long	minute	always	-2	2 minutes ago
+en	long	minute	auto	-2	2 minutes ago
+en	long	hour	always	-2	2 hours ago
+en	long	hour	auto	-2	2 hours ago
+en	long	day	always	-2	2 days ago
+en	long	day	auto	-2	2 days ago
+en	long	week	always	-2	2 weeks ago
+en	long	week	auto	-2	2 weeks ago
+en	long	month	always	-2	2 months ago
+en	long	month	auto	-2	2 months ago
+en	long	quarter	always	-2	2 quarters ago
+en	long	quarter	auto	-2	2 quarters ago
+en	long	year	always	-2	2 years ago
+en	long	year	auto	-2	2 years ago
+en	long	second	always	3	in 3 seconds
+en	long	second	auto	3	in 3 seconds
+en	long	minute	always	3	in 3 minutes
+en	long	minute	auto	3	in 3 minutes
+en	long	hour	always	3	in 3 hours
+en	long	hour	auto	3	in 3 hours
+en	long	day	always	3	in 3 days
+en	long	day	auto	3	in 3 days
+en	long	week	always	3	in 3 weeks
+en	long	week	auto	3	in 3 weeks
+en	long	month	always	3	in 3 months
+en	long	month	auto	3	in 3 months
+en	long	quarter	always	3	in 3 quarters
+en	long	quarter	auto	3	in 3 quarters
+en	long	year	always	3	in 3 years
+en	long	year	auto	3	in 3 years
+en	long	second	always	-3	3 seconds ago
+en	long	second	auto	-3	3 seconds ago
+en	long	minute	always	-3	3 minutes ago
+en	long	minute	auto	-3	3 minutes ago
+en	long	hour	always	-3	3 hours ago
+en	long	hour	auto	-3	3 hours ago
+en	long	day	always	-3	3 days ago
+en	long	day	auto	-3	3 days ago
+en	long	week	always	-3	3 weeks ago
+en	long	week	auto	-3	3 weeks ago
+en	long	month	always	-3	3 months ago
+en	long	month	auto	-3	3 months ago
+en	long	quarter	always	-3	3 quarters ago
+en	long	quarter	auto	-3	3 quarters ago
+en	long	year	always	-3	3 years ago
+en	long	year	auto	-3	3 years ago
+en	long	second	always	5	in 5 seconds
+en	long	second	auto	5	in 5 seconds
+en	long	minute	always	5	in 5 minutes
+en	long	minute	auto	5	in 5 minutes
+en	long	hour	always	5	in 5 hours
+en	long	hour	auto	5	in 5 hours
+en	long	day	always	5	in 5 days
+en	long	day	auto	5	in 5 days
+en	long	week	always	5	in 5 weeks
+en	long	week	auto	5	in 5 weeks
+en	long	month	always	5	in 5 months
+en	long	month	auto	5	in 5 months
+en	long	quarter	always	5	in 5 quarters
+en	long	quarter	auto	5	in 5 quarters
+en	long	year	always	5	in 5 years
+en	long	year	auto	5	in 5 years
+en	long	second	always	1.0	in 1.0 seconds
+en	long	second	auto	1.0	in 1.0 seconds
+en	long	minute	always	1.0	in 1.0 minutes
+en	long	minute	auto	1.0	in 1.0 minutes
+en	long	hour	always	1.0	in 1.0 hours
+en	long	hour	auto	1.0	in 1.0 hours
+en	long	day	always	1.0	in 1.0 days
+en	long	day	auto	1.0	in 1.0 days
+en	long	week	always	1.0	in 1.0 weeks
+en	long	week	auto	1.0	in 1.0 weeks
+en	long	month	always	1.0	in 1.0 months
+en	long	month	auto	1.0	in 1.0 months
+en	long	quarter	always	1.0	in 1.0 quarters
+en	long	quarter	auto	1.0	in 1.0 quarters
+en	long	year	always	1.0	in 1.0 years
+en	long	year	auto	1.0	in 1.0 years
+en	long	second	always	1.50	in 1.50 seconds
+en	long	second	auto	1.50	in 1.50 seconds
+en	long	minute	always	1.50	in 1.50 minutes
+en	long	minute	auto	1.50	in 1.50 minutes
+en	long	hour	always	1.50	in 1.50 hours
+en	long	hour	auto	1.50	in 1.50 hours
+en	long	day	always	1.50	in 1.50 days
+en	long	day	auto	1.50	in 1.50 days
+en	long	week	always	1.50	in 1.50 weeks
+en	long	week	auto	1.50	in 1.50 weeks
+en	long	month	always	1.50	in 1.50 months
+en	long	month	auto	1.50	in 1.50 months
+en	long	quarter	always	1.50	in 1.50 quarters
+en	long	quarter	auto	1.50	in 1.50 quarters
+en	long	year	always	1.50	in 1.50 years
+en	long	year	auto	1.50	in 1.50 years
+en	long	second	always	-1.50	1.50 seconds ago
+en	long	second	auto	-1.50	1.50 seconds ago
+en	long	minute	always	-1.50	1.50 minutes ago
+en	long	minute	auto	-1.50	1.50 minutes ago
+en	long	hour	always	-1.50	1.50 hours ago
+en	long	hour	auto	-1.50	1.50 hours ago
+en	long	day	always	-1.50	1.50 days ago
+en	long	day	auto	-1.50	1.50 days ago
+en	long	week	always	-1.50	1.50 weeks ago
+en	long	week	auto	-1.50	1.50 weeks ago
+en	long	month	always	-1.50	1.50 months ago
+en	long	month	auto	-1.50	1.50 months ago
+en	long	quarter	always	-1.50	1.50 quarters ago
+en	long	quarter	auto	-1.50	1.50 quarters ago
+en	long	year	always	-1.50	1.50 years ago
+en	long	year	auto	-1.50	1.50 years ago
+en	long	second	always	0.5	in 0.5 seconds
+en	long	second	auto	0.5	in 0.5 seconds
+en	long	minute	always	0.5	in 0.5 minutes
+en	long	minute	auto	0.5	in 0.5 minutes
+en	long	hour	always	0.5	in 0.5 hours
+en	long	hour	auto	0.5	in 0.5 hours
+en	long	day	always	0.5	in 0.5 days
+en	long	day	auto	0.5	in 0.5 days
+en	long	week	always	0.5	in 0.5 weeks
+en	long	week	auto	0.5	in 0.5 weeks
+en	long	month	always	0.5	in 0.5 months
+en	long	month	auto	0.5	in 0.5 months
+en	long	quarter	always	0.5	in 0.5 quarters
+en	long	quarter	auto	0.5	in 0.5 quarters
+en	long	year	always	0.5	in 0.5 years
+en	long	year	auto	0.5	in 0.5 years
+en	long	second	always	0042	in 0,042 seconds
+en	long	second	auto	0042	in 0,042 seconds
+en	long	minute	always	0042	in 0,042 minutes
+en	long	minute	auto	0042	in 0,042 minutes
+en	long	hour	always	0042	in 0,042 hours
+en	long	hour	auto	0042	in 0,042 hours
+en	long	day	always	0042	in 0,042 days
+en	long	day	auto	0042	in 0,042 days
+en	long	week	always	0042	in 0,042 weeks
+en	long	week	auto	0042	in 0,042 weeks
+en	long	month	always	0042	in 0,042 months
+en	long	month	auto	0042	in 0,042 months
+en	long	quarter	always	0042	in 0,042 quarters
+en	long	quarter	auto	0042	in 0,042 quarters
+en	long	year	always	0042	in 0,042 years
+en	long	year	auto	0042	in 0,042 years
+en	long	second	always	12345	in 12,345 seconds
+en	long	second	auto	12345	in 12,345 seconds
+en	long	minute	always	12345	in 12,345 minutes
+en	long	minute	auto	12345	in 12,345 minutes
+en	long	hour	always	12345	in 12,345 hours
+en	long	hour	auto	12345	in 12,345 hours
+en	long	day	always	12345	in 12,345 days
+en	long	day	auto	12345	in 12,345 days
+en	long	week	always	12345	in 12,345 weeks
+en	long	week	auto	12345	in 12,345 weeks
+en	long	month	always	12345	in 12,345 months
+en	long	month	auto	12345	in 12,345 months
+en	long	quarter	always	12345	in 12,345 quarters
+en	long	quarter	auto	12345	in 12,345 quarters
+en	long	year	always	12345	in 12,345 years
+en	long	year	auto	12345	in 12,345 years
+en	long	second	always	1234567.5	in 1,234,567.5 seconds
+en	long	second	auto	1234567.5	in 1,234,567.5 seconds
+en	long	minute	always	1234567.5	in 1,234,567.5 minutes
+en	long	minute	auto	1234567.5	in 1,234,567.5 minutes
+en	long	hour	always	1234567.5	in 1,234,567.5 hours
+en	long	hour	auto	1234567.5	in 1,234,567.5 hours
+en	long	day	always	1234567.5	in 1,234,567.5 days
+en	long	day	auto	1234567.5	in 1,234,567.5 days
+en	long	week	always	1234567.5	in 1,234,567.5 weeks
+en	long	week	auto	1234567.5	in 1,234,567.5 weeks
+en	long	month	always	1234567.5	in 1,234,567.5 months
+en	long	month	auto	1234567.5	in 1,234,567.5 months
+en	long	quarter	always	1234567.5	in 1,234,567.5 quarters
+en	long	quarter	auto	1234567.5	in 1,234,567.5 quarters
+en	long	year	always	1234567.5	in 1,234,567.5 years
+en	long	year	auto	1234567.5	in 1,234,567.5 years
+en	short	second	always	0	in 0 sec.
+en	short	second	auto	0	now
+en	short	minute	always	0	in 0 min.
+en	short	minute	auto	0	this minute
+en	short	hour	always	0	in 0 hr.
+en	short	hour	auto	0	this hour
+en	short	day	always	0	in 0 days
+en	short	day	auto	0	today
+en	short	week	always	0	in 0 wk.
+en	short	week	auto	0	this wk.
+en	short	month	always	0	in 0 mo.
+en	short	month	auto	0	this mo.
+en	short	quarter	always	0	in 0 qtrs.
+en	short	quarter	auto	0	this qtr.
+en	short	year	always	0	in 0 yr.
+en	short	year	auto	0	this yr.
+en	short	second	always	-0	0 sec. ago
+en	short	second	auto	-0	0 sec. ago
+en	short	minute	always	-0	0 min. ago
+en	short	minute	auto	-0	0 min. ago
+en	short	hour	always	-0	0 hr. ago
+en	short	hour	auto	-0	0 hr. ago
+en	short	day	always	-0	0 days ago
+en	short	day	auto	-0	0 days ago
+en	short	week	always	-0	0 wk. ago
+en	short	week	auto	-0	0 wk. ago
+en	short	month	always	-0	0 mo. ago
+en	short	month	auto	-0	0 mo. ago
+en	short	quarter	always	-0	0 qtrs. ago
+en	short	quarter	auto	-0	0 qtrs. ago
+en	short	year	always	-0	0 yr. ago
+en	short	year	auto	-0	0 yr. ago
+en	short	second	always	1	in 1 sec.
+en	short	second	auto	1	in 1 sec.
+en	short	minute	always	1	in 1 min.
+en	short	minute	auto	1	in 1 min.
+en	short	hour	always	1	in 1 hr.
+en	short	hour	auto	1	in 1 hr.
+en	short	day	always	1	in 1 day
+en	short	day	auto	1	tomorrow
+en	short	week	always	1	in 1 wk.
+en	short	week	auto	1	next wk.
+en	short	month	always	1	in 1 mo.
+en	short	month	auto	1	next mo.
+en	short	quarter	always	1	in 1 qtr.
+en	short	quarter	auto	1	next qtr.
+en	short	year	always	1	in 1 yr.
+en	short	year	auto	1	next yr.
+en	short	second	always	-1	1 sec. ago
+en	short	second	auto	-1	1 sec. ago
+en	short	minute	always	-1	1 min. ago
+en	short	minute	auto	-1	1 min. ago
+en	short	hour	always	-1	1 hr. ago
+en	short	hour	auto	-1	1 hr. ago
+en	short	day	always	-1	1 day ago
+en	short	day	auto	-1	yesterday
+en	short	week	always	-1	1 wk. ago
+en	short	week	auto	-1	last wk.
+en	short	month	always	-1	1 mo. ago
+en	short	month	auto	-1	last mo.
+en	short	quarter	always	-1	1 qtr. ago
+en	short	quarter	auto	-1	last qtr.
+en	short	year	always	-1	1 yr. ago
+en	short	year	auto	-1	last yr.
+en	short	second	always	2	in 2 sec.
+en	short	second	auto	2	in 2 sec.
+en	short	minute	always	2	in 2 min.
+en	short	minute	auto	2	in 2 min.
+en	short	hour	always	2	in 2 hr.
+en	short	hour	auto	2	in 2 hr.
+en	short	day	always	2	in 2 days
+en	short	day	auto	2	in 2 days
+en	short	week	always	2	in 2 wk.
+en	short	week	auto	2	in 2 wk.
+en	short	month	always	2	in 2 mo.
+en	short	month	auto	2	in 2 mo.
+en	short	quarter	always	2	in 2 qtrs.
+en	short	quarter	auto	2	in 2 qtrs.
+en	short	year	always	2	in 2 yr.
+en	short	year	auto	2	in 2 yr.
+en	short	second	always	-2	2 sec. ago
+en	short	second	auto	-2	2 sec. ago
+en	short	minute	always	-2	2 min. ago
+en	short	minute	auto	-2	2 min. ago
+en	short	hour	always	-2	2 hr. ago
+en	short	hour	auto	-2	2 hr. ago
+en	short	day	always	-2	2 days ago
+en	short	day	auto	-2	2 days ago
+en	short	week	always	-2	2 wk. ago
+en	short	week	auto	-2	2 wk. ago
+en	short	month	always	-2	2 mo. ago
+en	short	month	auto	-2	2 mo. ago
+en	short	quarter	always	-2	2 qtrs. ago
+en	short	quarter	auto	-2	2 qtrs. ago
+en	short	year	always	-2	2 yr. ago
+en	short	year	auto	-2	2 yr. ago
+en	short	second	always	3	in 3 sec.
+en	short	second	auto	3	in 3 sec.
+en	short	minute	always	3	in 3 min.
+en	short	minute	auto	3	in 3 min.
+en	short	hour	always	3	in 3 hr.
+en	short	hour	auto	3	in 3 hr.
+en	short	day	always	3	in 3 days
+en	short	day	auto	3	in 3 days
+en	short	week	always	3	in 3 wk.
+en	short	week	auto	3	in 3 wk.
+en	short	month	always	3	in 3 mo.
+en	short	month	auto	3	in 3 mo.
+en	short	quarter	always	3	in 3 qtrs.
+en	short	quarter	auto	3	in 3 qtrs.
+en	short	year	always	3	in 3 yr.
+en	short	year	auto	3	in 3 yr.
+en	short	second	always	-3	3 sec. ago
+en	short	second	auto	-3	3 sec. ago
+en	short	minute	always	-3	3 min. ago
+en	short	minute	auto	-3	3 min. ago
+en	short	hour	always	-3	3 hr. ago
+en	short	hour	auto	-3	3 hr. ago
+en	short	day	always	-3	3 days ago
+en	short	day	auto	-3	3 days ago
+en	short	week	always	-3	3 wk. ago
+en	short	week	auto	-3	3 wk. ago
+en	short	month	always	-3	3 mo. ago
+en	short	month	auto	-3	3 mo. ago
+en	short	quarter	always	-3	3 qtrs. ago
+en	short	quarter	auto	-3	3 qtrs. ago
+en	short	year	always	-3	3 yr. ago
+en	short	year	auto	-3	3 yr. ago
+en	short	second	always	5	in 5 sec.
+en	short	second	auto	5	in 5 sec.
+en	short	minute	always	5	in 5 min.
+en	short	minute	auto	5	in 5 min.
+en	short	hour	always	5	in 5 hr.
+en	short	hour	auto	5	in 5 hr.
+en	short	day	always	5	in 5 days
+en	short	day	auto	5	in 5 days
+en	short	week	always	5	in 5 wk.
+en	short	week	auto	5	in 5 wk.
+en	short	month	always	5	in 5 mo.
+en	short	month	auto	5	in 5 mo.
+en	short	quarter	always	5	in 5 qtrs.
+en	short	quarter	auto	5	in 5 qtrs.
+en	short	year	always	5	in 5 yr.
+en	short	year	auto	5	in 5 yr.
+en	short	second	always	1.0	in 1.0 sec.
+en	short	second	auto	1.0	in 1.0 sec.
+en	short	minute	always	1.0	in 1.0 min.
+en	short	minute	auto	1.0	in 1.0 min.
+en	short	hour	always	1.0	in 1.0 hr.
+en	short	hour	auto	1.0	in 1.0 hr.
+en	short	day	always	1.0	in 1.0 days
+en	short	day	auto	1.0	in 1.0 days
+en	short	week	always	1.0	in 1.0 wk.
+en	short	week	auto	1.0	in 1.0 wk.
+en	short	month	always	1.0	in 1.0 mo.
+en	short	month	auto	1.0	in 1.0 mo.
+en	short	quarter	always	1.0	in 1.0 qtrs.
+en	short	quarter	auto	1.0	in 1.0 qtrs.
+en	short	year	always	1.0	in 1.0 yr.
+en	short	year	auto	1.0	in 1.0 yr.
+en	short	second	always	1.50	in 1.50 sec.
+en	short	second	auto	1.50	in 1.50 sec.
+en	short	minute	always	1.50	in 1.50 min.
+en	short	minute	auto	1.50	in 1.50 min.
+en	short	hour	always	1.50	in 1.50 hr.
+en	short	hour	auto	1.50	in 1.50 hr.
+en	short	day	always	1.50	in 1.50 days
+en	short	day	auto	1.50	in 1.50 days
+en	short	week	always	1.50	in 1.50 wk.
+en	short	week	auto	1.50	in 1.50 wk.
+en	short	month	always	1.50	in 1.50 mo.
+en	short	month	auto	1.50	in 1.50 mo.
+en	short	quarter	always	1.50	in 1.50 qtrs.
+en	short	quarter	auto	1.50	in 1.50 qtrs.
+en	short	year	always	1.50	in 1.50 yr.
+en	short	year	auto	1.50	in 1.50 yr.
+en	short	second	always	-1.50	1.50 sec. ago
+en	short	second	auto	-1.50	1.50 sec. ago
+en	short	minute	always	-1.50	1.50 min. ago
+en	short	minute	auto	-1.50	1.50 min. ago
+en	short	hour	always	-1.50	1.50 hr. ago
+en	short	hour	auto	-1.50	1.50 hr. ago
+en	short	day	always	-1.50	1.50 days ago
+en	short	day	auto	-1.50	1.50 days ago
+en	short	week	always	-1.50	1.50 wk. ago
+en	short	week	auto	-1.50	1.50 wk. ago
+en	short	month	always	-1.50	1.50 mo. ago
+en	short	month	auto	-1.50	1.50 mo. ago
+en	short	quarter	always	-1.50	1.50 qtrs. ago
+en	short	quarter	auto	-1.50	1.50 qtrs. ago
+en	short	year	always	-1.50	1.50 yr. ago
+en	short	year	auto	-1.50	1.50 yr. ago
+en	short	second	always	0.5	in 0.5 sec.
+en	short	second	auto	0.5	in 0.5 sec.
+en	short	minute	always	0.5	in 0.5 min.
+en	short	minute	auto	0.5	in 0.5 min.
+en	short	hour	always	0.5	in 0.5 hr.
+en	short	hour	auto	0.5	in 0.5 hr.
+en	short	day	always	0.5	in 0.5 days
+en	short	day	auto	0.5	in 0.5 days
+en	short	week	always	0.5	in 0.5 wk.
+en	short	week	auto	0.5	in 0.5 wk.
+en	short	month	always	0.5	in 0.5 mo.
+en	short	month	auto	0.5	in 0.5 mo.
+en	short	quarter	always	0.5	in 0.5 qtrs.
+en	short	quarter	auto	0.5	in 0.5 qtrs.
+en	short	year	always	0.5	in 0.5 yr.
+en	short	year	auto	0.5	in 0.5 yr.
+en	short	second	always	0042	in 0,042 sec.
+en	short	second	auto	0042	in 0,042 sec.
+en	short	minute	always	0042	in 0,042 min.
+en	short	minute	auto	0042	in 0,042 min.
+en	short	hour	always	0042	in 0,042 hr.
+en	short	hour	auto	0042	in 0,042 hr.
+en	short	day	always	0042	in 0,042 days
+en	short	day	auto	0042	in 0,042 days
+en	short	week	always	0042	in 0,042 wk.
+en	short	week	auto	0042	in 0,042 wk.
+en	short	month	always	0042	in 0,042 mo.
+en	short	month	auto	0042	in 0,042 mo.
+en	short	quarter	always	0042	in 0,042 qtrs.
+en	short	quarter	auto	0042	in 0,042 qtrs.
+en	short	year	always	0042	in 0,042 yr.
+en	short	year	auto	0042	in 0,042 yr.
+en	short	second	always	12345	in 12,345 sec.
+en	short	second	auto	12345	in 12,345 sec.
+en	short	minute	always	12345	in 12,345 min.
+en	short	minute	auto	12345	in 12,345 min.
+en	short	hour	always	12345	in 12,345 hr.
+en	short	hour	auto	12345	in 12,345 hr.
+en	short	day	always	12345	in 12,345 days
+en	short	day	auto	12345	in 12,345 days
+en	short	week	always	12345	in 12,345 wk.
+en	short	week	auto	12345	in 12,345 wk.
+en	short	month	always	12345	in 12,345 mo.
+en	short	month	auto	12345	in 12,345 mo.
+en	short	quarter	always	12345	in 12,345 qtrs.
+en	short	quarter	auto	12345	in 12,345 qtrs.
+en	short	year	always	12345	in 12,345 yr.
+en	short	year	auto	12345	in 12,345 yr.
+en	short	second	always	1234567.5	in 1,234,567.5 sec.
+en	short	second	auto	1234567.5	in 1,234,567.5 sec.
+en	short	minute	always	1234567.5	in 1,234,567.5 min.
+en	short	minute	auto	1234567.5	in 1,234,567.5 min.
+en	short	hour	always	1234567.5	in 1,234,567.5 hr.
+en	short	hour	auto	1234567.5	in 1,234,567.5 hr.
+en	short	day	always	1234567.5	in 1,234,567.5 days
+en	short	day	auto	1234567.5	in 1,234,567.5 days
+en	short	week	always	1234567.5	in 1,234,567.5 wk.
+en	short	week	auto	1234567.5	in 1,234,567.5 wk.
+en	short	month	always	1234567.5	in 1,234,567.5 mo.
+en	short	month	auto	1234567.5	in 1,234,567.5 mo.
+en	short	quarter	always	1234567.5	in 1,234,567.5 qtrs.
+en	short	quarter	auto	1234567.5	in 1,234,567.5 qtrs.
+en	short	year	always	1234567.5	in 1,234,567.5 yr.
+en	short	year	auto	1234567.5	in 1,234,567.5 yr.
+en	narrow	second	always	0	in 0s
+en	narrow	second	auto	0	now
+en	narrow	minute	always	0	in 0m
+en	narrow	minute	auto	0	this minute
+en	narrow	hour	always	0	in 0h
+en	narrow	hour	auto	0	this hour
+en	narrow	day	always	0	in 0d
+en	narrow	day	auto	0	today
+en	narrow	week	always	0	in 0w
+en	narrow	week	auto	0	this wk.
+en	narrow	month	always	0	in 0mo
+en	narrow	month	auto	0	this mo.
+en	narrow	quarter	always	0	in 0q
+en	narrow	quarter	auto	0	this qtr.
+en	narrow	year	always	0	in 0y
+en	narrow	year	auto	0	this yr.
+en	narrow	second	always	-0	0s ago
+en	narrow	second	auto	-0	0s ago
+en	narrow	minute	always	-0	0m ago
+en	narrow	minute	auto	-0	0m ago
+en	narrow	hour	always	-0	0h ago
+en	narrow	hour	auto	-0	0h ago
+en	narrow	day	always	-0	0d ago
+en	narrow	day	auto	-0	0d ago
+en	narrow	week	always	-0	0w ago
+en	narrow	week	auto	-0	0w ago
+en	narrow	month	always	-0	0mo ago
+en	narrow	month	auto	-0	0mo ago
+en	narrow	quarter	always	-0	0q ago
+en	narrow	quarter	auto	-0	0q ago
+en	narrow	year	always	-0	0y ago
+en	narrow	year	auto	-0	0y ago
+en	narrow	second	always	1	in 1s
+en	narrow	second	auto	1	in 1s
+en	narrow	minute	always	1	in 1m
+en	narrow	minute	auto	1	in 1m
+en	narrow	hour	always	1	in 1h
+en	narrow	hour	auto	1	in 1h
+en	narrow	day	always	1	in 1d
+en	narrow	day	auto	1	tomorrow
+en	narrow	week	always	1	in 1w
+en	narrow	week	auto	1	next wk.
+en	narrow	month	always	1	in 1mo
+en	narrow	month	auto	1	next mo.
+en	narrow	quarter	always	1	in 1q
+en	narrow	quarter	auto	1	next qtr.
+en	narrow	year	always	1	in 1y
+en	narrow	year	auto	1	next yr.
+en	narrow	second	always	-1	1s ago
+en	narrow	second	auto	-1	1s ago
+en	narrow	minute	always	-1	1m ago
+en	narrow	minute	auto	-1	1m ago
+en	narrow	hour	always	-1	1h ago
+en	narrow	hour	auto	-1	1h ago
+en	narrow	day	always	-1	1d ago
+en	narrow	day	auto	-1	yesterday
+en	narrow	week	always	-1	1w ago
+en	narrow	week	auto	-1	last wk.
+en	narrow	month	always	-1	1mo ago
+en	narrow	month	auto	-1	last mo.
+en	narrow	quarter	always	-1	1q ago
+en	narrow	quarter	auto	-1	last qtr.
+en	narrow	year	always	-1	1y ago
+en	narrow	year	auto	-1	last yr.
+en	narrow	second	always	2	in 2s
+en	narrow	second	auto	2	in 2s
+en	narrow	minute	always	2	in 2m
+en	narrow	minute	auto	2	in 2m
+en	narrow	hour	always	2	in 2h
+en	narrow	hour	auto	2	in 2h
+en	narrow	day	always	2	in 2d
+en	narrow	day	auto	2	in 2d
+en	narrow	week	always	2	in 2w
+en	narrow	week	auto	2	in 2w
+en	narrow	month	always	2	in 2mo
+en	narrow	month	auto	2	in 2mo
+en	narrow	quarter	always	2	in 2q
+en	narrow	quarter	auto	2	in 2q
+en	narrow	year	always	2	in 2y
+en	narrow	year	auto	2	in 2y
+en	narrow	second	always	-2	2s ago
+en	narrow	second	auto	-2	2s ago
+en	narrow	minute	always	-2	2m ago
+en	narrow	minute	auto	-2	2m ago
+en	narrow	hour	always	-2	2h ago
+en	narrow	hour	auto	-2	2h ago
+en	narrow	day	always	-2	2d ago
+en	narrow	day	auto	-2	2d ago
+en	narrow	week	always	-2	2w ago
+en	narrow	week	auto	-2	2w ago
+en	narrow	month	always	-2	2mo ago
+en	narrow	month	auto	-2	2mo ago
+en	narrow	quarter	always	-2	2q ago
+en	narrow	quarter	auto	-2	2q ago
+en	narrow	year	always	-2	2y ago
+en	narrow	year	auto	-2	2y ago
+en	narrow	second	always	3	in 3s
+en	narrow	second	auto	3	in 3s
+en	narrow	minute	always	3	in 3m
+en	narrow	minute	auto	3	in 3m
+en	narrow	hour	always	3	in 3h
+en	narrow	hour	auto	3	in 3h
+en	narrow	day	always	3	in 3d
+en	narrow	day	auto	3	in 3d
+en	narrow	week	always	3	in 3w
+en	narrow	week	auto	3	in 3w
+en	narrow	month	always	3	in 3mo
+en	narrow	month	auto	3	in 3mo
+en	narrow	quarter	always	3	in 3q
+en	narrow	quarter	auto	3	in 3q
+en	narrow	year	always	3	in 3y
+en	narrow	year	auto	3	in 3y
+en	narrow	second	always	-3	3s ago
+en	narrow	second	auto	-3	3s ago
+en	narrow	minute	always	-3	3m ago
+en	narrow	minute	auto	-3	3m ago
+en	narrow	hour	always	-3	3h ago
+en	narrow	hour	auto	-3	3h ago
+en	narrow	day	always	-3	3d ago
+en	narrow	day	auto	-3	3d ago
+en	narrow	week	always	-3	3w ago
+en	narrow	week	auto	-3	3w ago
+en	narrow	month	always	-3	3mo ago
+en	narrow	month	auto	-3	3mo ago
+en	narrow	quarter	always	-3	3q ago
+en	narrow	quarter	auto	-3	3q ago
+en	narrow	year	always	-3	3y ago
+en	narrow	year	auto	-3	3y ago
+en	narrow	second	always	5	in 5s
+en	narrow	second	auto	5	in 5s
+en	narrow	minute	always	5	in 5m
+en	narrow	minute	auto	5	in 5m
+en	narrow	hour	always	5	in 5h
+en	narrow	hour	auto	5	in 5h
+en	narrow	day	always	5	in 5d
+en	narrow	day	auto	5	in 5d
+en	narrow	week	always	5	in 5w
+en	narrow	week	auto	5	in 5w
+en	narrow	month	always	5	in 5mo
+en	narrow	month	auto	5	in 5mo
+en	narrow	quarter	always	5	in 5q
+en	narrow	quarter	auto	5	in 5q
+en	narrow	year	always	5	in 5y
+en	narrow	year	auto	5	in 5y
+en	narrow	second	always	1.0	in 1.0s
+en	narrow	second	auto	1.0	in 1.0s
+en	narrow	minute	always	1.0	in 1.0m
+en	narrow	minute	auto	1.0	in 1.0m
+en	narrow	hour	always	1.0	in 1.0h
+en	narrow	hour	auto	1.0	in 1.0h
+en	narrow	day	always	1.0	in 1.0d
+en	narrow	day	auto	1.0	in 1.0d
+en	narrow	week	always	1.0	in 1.0w
+en	narrow	week	auto	1.0	in 1.0w
+en	narrow	month	always	1.0	in 1.0mo
+en	narrow	month	auto	1.0	in 1.0mo
+en	narrow	quarter	always	1.0	in 1.0q
+en	narrow	quarter	auto	1.0	in 1.0q
+en	narrow	year	always	1.0	in 1.0y
+en	narrow	year	auto	1.0	in 1.0y
+en	narrow	second	always	1.50	in 1.50s
+en	narrow	second	auto	1.50	in 1.50s
+en	narrow	minute	always	1.50	in 1.50m
+en	narrow	minute	auto	1.50	in 1.50m
+en	narrow	hour	always	1.50	in 1.50h
+en	narrow	hour	auto	1.50	in 1.50h
+en	narrow	day	always	1.50	in 1.50d
+en	narrow	day	auto	1.50	in 1.50d
+en	narrow	week	always	1.50	in 1.50w
+en	narrow	week	auto	1.50	in 1.50w
+en	narrow	month	always	1.50	in 1.50mo
+en	narrow	month	auto	1.50	in 1.50mo
+en	narrow	quarter	always	1.50	in 1.50q
+en	narrow	quarter	auto	1.50	in 1.50q
+en	narrow	year	always	1.50	in 1.50y
+en	narrow	year	auto	1.50	in 1.50y
+en	narrow	second	always	-1.50	1.50s ago
+en	narrow	second	auto	-1.50	1.50s ago
+en	narrow	minute	always	-1.50	1.50m ago
+en	narrow	minute	auto	-1.50	1.50m ago
+en	narrow	hour	always	-1.50	1.50h ago
+en	narrow	hour	auto	-1.50	1.50h ago
+en	narrow	day	always	-1.50	1.50d ago
+en	narrow	day	auto	-1.50	1.50d ago
+en	narrow	week	always	-1.50	1.50w ago
+en	narrow	week	auto	-1.50	1.50w ago
+en	narrow	month	always	-1.50	1.50mo ago
+en	narrow	month	auto	-1.50	1.50mo ago
+en	narrow	quarter	always	-1.50	1.50q ago
+en	narrow	quarter	auto	-1.50	1.50q ago
+en	narrow	year	always	-1.50	1.50y ago
+en	narrow	year	auto	-1.50	1.50y ago
+en	narrow	second	always	0.5	in 0.5s
+en	narrow	second	auto	0.5	in 0.5s
+en	narrow	minute	always	0.5	in 0.5m
+en	narrow	minute	auto	0.5	in 0.5m
+en	narrow	hour	always	0.5	in 0.5h
+en	narrow	hour	auto	0.5	in 0.5h
+en	narrow	day	always	0.5	in 0.5d
+en	narrow	day	auto	0.5	in 0.5d
+en	narrow	week	always	0.5	in 0.5w
+en	narrow	week	auto	0.5	in 0.5w
+en	narrow	month	always	0.5	in 0.5mo
+en	narrow	month	auto	0.5	in 0.5mo
+en	narrow	quarter	always	0.5	in 0.5q
+en	narrow	quarter	auto	0.5	in 0.5q
+en	narrow	year	always	0.5	in 0.5y
+en	narrow	year	auto	0.5	in 0.5y
+en	narrow	second	always	0042	in 0,042s
+en	narrow	second	auto	0042	in 0,042s
+en	narrow	minute	always	0042	in 0,042m
+en	narrow	minute	auto	0042	in 0,042m
+en	narrow	hour	always	0042	in 0,042h
+en	narrow	hour	auto	0042	in 0,042h
+en	narrow	day	always	0042	in 0,042d
+en	narrow	day	auto	0042	in 0,042d
+en	narrow	week	always	0042	in 0,042w
+en	narrow	week	auto	0042	in 0,042w
+en	narrow	month	always	0042	in 0,042mo
+en	narrow	month	auto	0042	in 0,042mo
+en	narrow	quarter	always	0042	in 0,042q
+en	narrow	quarter	auto	0042	in 0,042q
+en	narrow	year	always	0042	in 0,042y
+en	narrow	year	auto	0042	in 0,042y
+en	narrow	second	always	12345	in 12,345s
+en	narrow	second	auto	12345	in 12,345s
+en	narrow	minute	always	12345	in 12,345m
+en	narrow	minute	auto	12345	in 12,345m
+en	narrow	hour	always	12345	in 12,345h
+en	narrow	hour	auto	12345	in 12,345h
+en	narrow	day	always	12345	in 12,345d
+en	narrow	day	auto	12345	in 12,345d
+en	narrow	week	always	12345	in 12,345w
+en	narrow	week	auto	12345	in 12,345w
+en	narrow	month	always	12345	in 12,345mo
+en	narrow	month	auto	12345	in 12,345mo
+en	narrow	quarter	always	12345	in 12,345q
+en	narrow	quarter	auto	12345	in 12,345q
+en	narrow	year	always	12345	in 12,345y
+en	narrow	year	auto	12345	in 12,345y
+en	narrow	second	always	1234567.5	in 1,234,567.5s
+en	narrow	second	auto	1234567.5	in 1,234,567.5s
+en	narrow	minute	always	1234567.5	in 1,234,567.5m
+en	narrow	minute	auto	1234567.5	in 1,234,567.5m
+en	narrow	hour	always	1234567.5	in 1,234,567.5h
+en	narrow	hour	auto	1234567.5	in 1,234,567.5h
+en	narrow	day	always	1234567.5	in 1,234,567.5d
+en	narrow	day	auto	1234567.5	in 1,234,567.5d
+en	narrow	week	always	1234567.5	in 1,234,567.5w
+en	narrow	week	auto	1234567.5	in 1,234,567.5w
+en	narrow	month	always	1234567.5	in 1,234,567.5mo
+en	narrow	month	auto	1234567.5	in 1,234,567.5mo
+en	narrow	quarter	always	1234567.5	in 1,234,567.5q
+en	narrow	quarter	auto	1234567.5	in 1,234,567.5q
+en	narrow	year	always	1234567.5	in 1,234,567.5y
+en	narrow	year	auto	1234567.5	in 1,234,567.5y
+pl	long	second	always	0	za 0 sekund
+pl	long	second	auto	0	teraz
+pl	long	minute	always	0	za 0 minut
+pl	long	minute	auto	0	ta minuta
+pl	long	hour	always	0	za 0 godzin
+pl	long	hour	auto	0	ta godzina
+pl	long	day	always	0	za 0 dni
+pl	long	day	auto	0	dzisiaj
+pl	long	week	always	0	za 0 tygodni
+pl	long	week	auto	0	w tym tygodniu
+pl	long	month	always	0	za 0 miesięcy
+pl	long	month	auto	0	w tym miesiącu
+pl	long	quarter	always	0	za 0 kwartałów
+pl	long	quarter	auto	0	w tym kwartale
+pl	long	year	always	0	za 0 lat
+pl	long	year	auto	0	w tym roku
+pl	long	second	always	-0	0 sekund temu
+pl	long	second	auto	-0	0 sekund temu
+pl	long	minute	always	-0	0 minut temu
+pl	long	minute	auto	-0	0 minut temu
+pl	long	hour	always	-0	0 godzin temu
+pl	long	hour	auto	-0	0 godzin temu
+pl	long	day	always	-0	0 dni temu
+pl	long	day	auto	-0	0 dni temu
+pl	long	week	always	-0	0 tygodni temu
+pl	long	week	auto	-0	0 tygodni temu
+pl	long	month	always	-0	0 miesięcy temu
+pl	long	month	auto	-0	0 miesięcy temu
+pl	long	quarter	always	-0	0 kwartałów temu
+pl	long	quarter	auto	-0	0 kwartałów temu
+pl	long	year	always	-0	0 lat temu
+pl	long	year	auto	-0	0 lat temu
+pl	long	second	always	1	za 1 sekundę
+pl	long	second	auto	1	za 1 sekundę
+pl	long	minute	always	1	za 1 minutę
+pl	long	minute	auto	1	za 1 minutę
+pl	long	hour	always	1	za 1 godzinę
+pl	long	hour	auto	1	za 1 godzinę
+pl	long	day	always	1	za 1 dzień
+pl	long	day	auto	1	jutro
+pl	long	week	always	1	za 1 tydzień
+pl	long	week	auto	1	w przyszłym tygodniu
+pl	long	month	always	1	za 1 miesiąc
+pl	long	month	auto	1	w przyszłym miesiącu
+pl	long	quarter	always	1	za 1 kwartał
+pl	long	quarter	auto	1	w przyszłym kwartale
+pl	long	year	always	1	za 1 rok
+pl	long	year	auto	1	w przyszłym roku
+pl	long	second	always	-1	1 sekundę temu
+pl	long	second	auto	-1	1 sekundę temu
+pl	long	minute	always	-1	1 minutę temu
+pl	long	minute	auto	-1	1 minutę temu
+pl	long	hour	always	-1	1 godzinę temu
+pl	long	hour	auto	-1	1 godzinę temu
+pl	long	day	always	-1	1 dzień temu
+pl	long	day	auto	-1	wczoraj
+pl	long	week	always	-1	1 tydzień temu
+pl	long	week	auto	-1	w zeszłym tygodniu
+pl	long	month	always	-1	1 miesiąc temu
+pl	long	month	auto	-1	w zeszłym miesiącu
+pl	long	quarter	always	-1	1 kwartał temu
+pl	long	quarter	auto	-1	w zeszłym kwartale
+pl	long	year	always	-1	1 rok temu
+pl	long	year	auto	-1	w zeszłym roku
+pl	long	second	always	2	za 2 sekundy
+pl	long	second	auto	2	za 2 sekundy
+pl	long	minute	always	2	za 2 minuty
+pl	long	minute	auto	2	za 2 minuty
+pl	long	hour	always	2	za 2 godziny
+pl	long	hour	auto	2	za 2 godziny
+pl	long	day	always	2	za 2 dni
+pl	long	day	auto	2	pojutrze
+pl	long	week	always	2	za 2 tygodnie
+pl	long	week	auto	2	za 2 tygodnie
+pl	long	month	always	2	za 2 miesiące
+pl	long	month	auto	2	za 2 miesiące
+pl	long	quarter	always	2	za 2 kwartały
+pl	long	quarter	auto	2	za 2 kwartały
+pl	long	year	always	2	za 2 lata
+pl	long	year	auto	2	za 2 lata
+pl	long	second	always	-2	2 sekundy temu
+pl	long	second	auto	-2	2 sekundy temu
+pl	long	minute	always	-2	2 minuty temu
+pl	long	minute	auto	-2	2 minuty temu
+pl	long	hour	always	-2	2 godziny temu
+pl	long	hour	auto	-2	2 godziny temu
+pl	long	day	always	-2	2 dni temu
+pl	long	day	auto	-2	przedwczoraj
+pl	long	week	always	-2	2 tygodnie temu
+pl	long	week	auto	-2	2 tygodnie temu
+pl	long	month	always	-2	2 miesiące temu
+pl	long	month	auto	-2	2 miesiące temu
+pl	long	quarter	always	-2	2 kwartały temu
+pl	long	quarter	auto	-2	2 kwartały temu
+pl	long	year	always	-2	2 lata temu
+pl	long	year	auto	-2	2 lata temu
+pl	long	second	always	3	za 3 sekundy
+pl	long	second	auto	3	za 3 sekundy
+pl	long	minute	always	3	za 3 minuty
+pl	long	minute	auto	3	za 3 minuty
+pl	long	hour	always	3	za 3 godziny
+pl	long	hour	auto	3	za 3 godziny
+pl	long	day	always	3	za 3 dni
+pl	long	day	auto	3	za 3 dni
+pl	long	week	always	3	za 3 tygodnie
+pl	long	week	auto	3	za 3 tygodnie
+pl	long	month	always	3	za 3 miesiące
+pl	long	month	auto	3	za 3 miesiące
+pl	long	quarter	always	3	za 3 kwartały
+pl	long	quarter	auto	3	za 3 kwartały
+pl	long	year	always	3	za 3 lata
+pl	long	year	auto	3	za 3 lata
+pl	long	second	always	-3	3 sekundy temu
+pl	long	second	auto	-3	3 sekundy temu
+pl	long	minute	always	-3	3 minuty temu
+pl	long	minute	auto	-3	3 minuty temu
+pl	long	hour	always	-3	3 godziny temu
+pl	long	hour	auto	-3	3 godziny temu
+pl	long	day	always	-3	3 dni temu
+pl	long	day	auto	-3	3 dni temu
+pl	long	week	always	-3	3 tygodnie temu
+pl	long	week	auto	-3	3 tygodnie temu
+pl	long	month	always	-3	3 miesiące temu
+pl	long	month	auto	-3	3 miesiące temu
+pl	long	quarter	always	-3	3 kwartały temu
+pl	long	quarter	auto	-3	3 kwartały temu
+pl	long	year	always	-3	3 lata temu
+pl	long	year	auto	-3	3 lata temu
+pl	long	second	always	5	za 5 sekund
+pl	long	second	auto	5	za 5 sekund
+pl	long	minute	always	5	za 5 minut
+pl	long	minute	auto	5	za 5 minut
+pl	long	hour	always	5	za 5 godzin
+pl	long	hour	auto	5	za 5 godzin
+pl	long	day	always	5	za 5 dni
+pl	long	day	auto	5	za 5 dni
+pl	long	week	always	5	za 5 tygodni
+pl	long	week	auto	5	za 5 tygodni
+pl	long	month	always	5	za 5 miesięcy
+pl	long	month	auto	5	za 5 miesięcy
+pl	long	quarter	always	5	za 5 kwartałów
+pl	long	quarter	auto	5	za 5 kwartałów
+pl	long	year	always	5	za 5 lat
+pl	long	year	auto	5	za 5 lat
+pl	long	second	always	1.0	za 1,0 sekundy
+pl	long	second	auto	1.0	za 1,0 sekundy
+pl	long	minute	always	1.0	za 1,0 minuty
+pl	long	minute	auto	1.0	za 1,0 minuty
+pl	long	hour	always	1.0	za 1,0 godziny
+pl	long	hour	auto	1.0	za 1,0 godziny
+pl	long	day	always	1.0	za 1,0 dnia
+pl	long	day	auto	1.0	za 1,0 dnia
+pl	long	week	always	1.0	za 1,0 tygodnia
+pl	long	week	auto	1.0	za 1,0 tygodnia
+pl	long	month	always	1.0	za 1,0 miesiąca
+pl	long	month	auto	1.0	za 1,0 miesiąca
+pl	long	quarter	always	1.0	za 1,0 kwartału
+pl	long	quarter	auto	1.0	za 1,0 kwartału
+pl	long	year	always	1.0	za 1,0 roku
+pl	long	year	auto	1.0	za 1,0 roku
+pl	long	second	always	1.50	za 1,50 sekundy
+pl	long	second	auto	1.50	za 1,50 sekundy
+pl	long	minute	always	1.50	za 1,50 minuty
+pl	long	minute	auto	1.50	za 1,50 minuty
+pl	long	hour	always	1.50	za 1,50 godziny
+pl	long	hour	auto	1.50	za 1,50 godziny
+pl	long	day	always	1.50	za 1,50 dnia
+pl	long	day	auto	1.50	za 1,50 dnia
+pl	long	week	always	1.50	za 1,50 tygodnia
+pl	long	week	auto	1.50	za 1,50 tygodnia
+pl	long	month	always	1.50	za 1,50 miesiąca
+pl	long	month	auto	1.50	za 1,50 miesiąca
+pl	long	quarter	always	1.50	za 1,50 kwartału
+pl	long	quarter	auto	1.50	za 1,50 kwartału
+pl	long	year	always	1.50	za 1,50 roku
+pl	long	year	auto	1.50	za 1,50 roku
+pl	long	second	always	-1.50	1,50 sekundy temu
+pl	long	second	auto	-1.50	1,50 sekundy temu
+pl	long	minute	always	-1.50	1,50 minuty temu
+pl	long	minute	auto	-1.50	1,50 minuty temu
+pl	long	hour	always	-1.50	1,50 godziny temu
+pl	long	hour	auto	-1.50	1,50 godziny temu
+pl	long	day	always	-1.50	1,50 dnia temu
+pl	long	day	auto	-1.50	1,50 dnia temu
+pl	long	week	always	-1.50	1,50 tygodnia temu
+pl	long	week	auto	-1.50	1,50 tygodnia temu
+pl	long	month	always	-1.50	1,50 miesiąca temu
+pl	long	month	auto	-1.50	1,50 miesiąca temu
+pl	long	quarter	always	-1.50	1,50 kwartału temu
+pl	long	quarter	auto	-1.50	1,50 kwartału temu
+pl	long	year	always	-1.50	1,50 roku temu
+pl	long	year	auto	-1.50	1,50 roku temu
+pl	long	second	always	0.5	za 0,5 sekundy
+pl	long	second	auto	0.5	za 0,5 sekundy
+pl	long	minute	always	0.5	za 0,5 minuty
+pl	long	minute	auto	0.5	za 0,5 minuty
+pl	long	hour	always	0.5	za 0,5 godziny
+pl	long	hour	auto	0.5	za 0,5 godziny
+pl	long	day	always	0.5	za 0,5 dnia
+pl	long	day	auto	0.5	za 0,5 dnia
+pl	long	week	always	0.5	za 0,5 tygodnia
+pl	long	week	auto	0.5	za 0,5 tygodnia
+pl	long	month	always	0.5	za 0,5 miesiąca
+pl	long	month	auto	0.5	za 0,5 miesiąca
+pl	long	quarter	always	0.5	za 0,5 kwartału
+pl	long	quarter	auto	0.5	za 0,5 kwartału
+pl	long	year	always	0.5	za 0,5 roku
+pl	long	year	auto	0.5	za 0,5 roku
+pl	long	second	always	0042	za 0 042 sekundy
+pl	long	second	auto	0042	za 0 042 sekundy
+pl	long	minute	always	0042	za 0 042 minuty
+pl	long	minute	auto	0042	za 0 042 minuty
+pl	long	hour	always	0042	za 0 042 godziny
+pl	long	hour	auto	0042	za 0 042 godziny
+pl	long	day	always	0042	za 0 042 dni
+pl	long	day	auto	0042	za 0 042 dni
+pl	long	week	always	0042	za 0 042 tygodnie
+pl	long	week	auto	0042	za 0 042 tygodnie
+pl	long	month	always	0042	za 0 042 miesiące
+pl	long	month	auto	0042	za 0 042 miesiące
+pl	long	quarter	always	0042	za 0 042 kwartały
+pl	long	quarter	auto	0042	za 0 042 kwartały
+pl	long	year	always	0042	za 0 042 lata
+pl	long	year	auto	0042	za 0 042 lata
+pl	long	second	always	12345	za 12 345 sekund
+pl	long	second	auto	12345	za 12 345 sekund
+pl	long	minute	always	12345	za 12 345 minut
+pl	long	minute	auto	12345	za 12 345 minut
+pl	long	hour	always	12345	za 12 345 godzin
+pl	long	hour	auto	12345	za 12 345 godzin
+pl	long	day	always	12345	za 12 345 dni
+pl	long	day	auto	12345	za 12 345 dni
+pl	long	week	always	12345	za 12 345 tygodni
+pl	long	week	auto	12345	za 12 345 tygodni
+pl	long	month	always	12345	za 12 345 miesięcy
+pl	long	month	auto	12345	za 12 345 miesięcy
+pl	long	quarter	always	12345	za 12 345 kwartałów
+pl	long	quarter	auto	12345	za 12 345 kwartałów
+pl	long	year	always	12345	za 12 345 lat
+pl	long	year	auto	12345	za 12 345 lat
+pl	long	second	always	1234567.5	za 1 234 567,5 sekundy
+pl	long	second	auto	1234567.5	za 1 234 567,5 sekundy
+pl	long	minute	always	1234567.5	za 1 234 567,5 minuty
+pl	long	minute	auto	1234567.5	za 1 234 567,5 minuty
+pl	long	hour	always	1234567.5	za 1 234 567,5 godziny
+pl	long	hour	auto	1234567.5	za 1 234 567,5 godziny
+pl	long	day	always	1234567.5	za 1 234 567,5 dnia
+pl	long	day	auto	1234567.5	za 1 234 567,5 dnia
+pl	long	week	always	1234567.5	za 1 234 567,5 tygodnia
+pl	long	week	auto	1234567.5	za 1 234 567,5 tygodnia
+pl	long	month	always	1234567.5	za 1 234 567,5 miesiąca
+pl	long	month	auto	1234567.5	za 1 234 567,5 miesiąca
+pl	long	quarter	always	1234567.5	za 1 234 567,5 kwartału
+pl	long	quarter	auto	1234567.5	za 1 234 567,5 kwartału
+pl	long	year	always	1234567.5	za 1 234 567,5 roku
+pl	long	year	auto	1234567.5	za 1 234 567,5 roku
+pl	short	second	always	0	za 0 sek.
+pl	short	second	auto	0	teraz
+pl	short	minute	always	0	za 0 min
+pl	short	minute	auto	0	ta minuta
+pl	short	hour	always	0	za 0 godz.
+pl	short	hour	auto	0	ta godzina
+pl	short	day	always	0	za 0 dni
+pl	short	day	auto	0	dzisiaj
+pl	short	week	always	0	za 0 tyg.
+pl	short	week	auto	0	w tym tyg.
+pl	short	month	always	0	za 0 mies.
+pl	short	month	auto	0	w tym mies.
+pl	short	quarter	always	0	za 0 kw.
+pl	short	quarter	auto	0	w tym kwartale
+pl	short	year	always	0	za 0 lat
+pl	short	year	auto	0	w tym roku
+pl	short	second	always	-0	0 sek. temu
+pl	short	second	auto	-0	0 sek. temu
+pl	short	minute	always	-0	0 min temu
+pl	short	minute	auto	-0	0 min temu
+pl	short	hour	always	-0	0 godz. temu
+pl	short	hour	auto	-0	0 godz. temu
+pl	short	day	always	-0	0 dni temu
+pl	short	day	auto	-0	0 dni temu
+pl	short	week	always	-0	0 tyg. temu
+pl	short	week	auto	-0	0 tyg. temu
+pl	short	month	always	-0	0 mies. temu
+pl	short	month	auto	-0	0 mies. temu
+pl	short	quarter	always	-0	0 kw. temu
+pl	short	quarter	auto	-0	0 kw. temu
+pl	short	year	always	-0	0 lat temu
+pl	short	year	auto	-0	0 lat temu
+pl	short	second	always	1	za 1 sek.
+pl	short	second	auto	1	za 1 sek.
+pl	short	minute	always	1	za 1 min
+pl	short	minute	auto	1	za 1 min
+pl	short	hour	always	1	za 1 godz.
+pl	short	hour	auto	1	za 1 godz.
+pl	short	day	always	1	za 1 dzień
+pl	short	day	auto	1	jutro
+pl	short	week	always	1	za 1 tydz.
+pl	short	week	auto	1	w przyszłym tyg.
+pl	short	month	always	1	za 1 mies.
+pl	short	month	auto	1	w przyszłym mies.
+pl	short	quarter	always	1	za 1 kw.
+pl	short	quarter	auto	1	w przyszłym kwartale
+pl	short	year	always	1	za 1 rok
+pl	short	year	auto	1	w przyszłym roku
+pl	short	second	always	-1	1 sek. temu
+pl	short	second	auto	-1	1 sek. temu
+pl	short	minute	always	-1	1 min temu
+pl	short	minute	auto	-1	1 min temu
+pl	short	hour	always	-1	1 godz. temu
+pl	short	hour	auto	-1	1 godz. temu
+pl	short	day	always	-1	1 dzień temu
+pl	short	day	auto	-1	wczoraj
+pl	short	week	always	-1	1 tydz. temu
+pl	short	week	auto	-1	w zeszłym tyg.
+pl	short	month	always	-1	1 mies. temu
+pl	short	month	auto	-1	w zeszłym mies.
+pl	short	quarter	always	-1	1 kw. temu
+pl	short	quarter	auto	-1	w zeszłym kwartale
+pl	short	year	always	-1	1 rok temu
+pl	short	year	auto	-1	w zeszłym roku
+pl	short	second	always	2	za 2 sek.
+pl	short	second	auto	2	za 2 sek.
+pl	short	minute	always	2	za 2 min
+pl	short	minute	auto	2	za 2 min
+pl	short	hour	always	2	za 2 godz.
+pl	short	hour	auto	2	za 2 godz.
+pl	short	day	always	2	za 2 dni
+pl	short	day	auto	2	pojutrze
+pl	short	week	always	2	za 2 tyg.
+pl	short	week	auto	2	za 2 tyg.
+pl	short	month	always	2	za 2 mies.
+pl	short	month	auto	2	za 2 mies.
+pl	short	quarter	always	2	za 2 kw.
+pl	short	quarter	auto	2	za 2 kw.
+pl	short	year	always	2	za 2 lata
+pl	short	year	auto	2	za 2 lata
+pl	short	second	always	-2	2 sek. temu
+pl	short	second	auto	-2	2 sek. temu
+pl	short	minute	always	-2	2 min temu
+pl	short	minute	auto	-2	2 min temu
+pl	short	hour	always	-2	2 godz. temu
+pl	short	hour	auto	-2	2 godz. temu
+pl	short	day	always	-2	2 dni temu
+pl	short	day	auto	-2	przedwczoraj
+pl	short	week	always	-2	2 tyg. temu
+pl	short	week	auto	-2	2 tyg. temu
+pl	short	month	always	-2	2 mies. temu
+pl	short	month	auto	-2	2 mies. temu
+pl	short	quarter	always	-2	2 kw. temu
+pl	short	quarter	auto	-2	2 kw. temu
+pl	short	year	always	-2	2 lata temu
+pl	short	year	auto	-2	2 lata temu
+pl	short	second	always	3	za 3 sek.
+pl	short	second	auto	3	za 3 sek.
+pl	short	minute	always	3	za 3 min
+pl	short	minute	auto	3	za 3 min
+pl	short	hour	always	3	za 3 godz.
+pl	short	hour	auto	3	za 3 godz.
+pl	short	day	always	3	za 3 dni
+pl	short	day	auto	3	za 3 dni
+pl	short	week	always	3	za 3 tyg.
+pl	short	week	auto	3	za 3 tyg.
+pl	short	month	always	3	za 3 mies.
+pl	short	month	auto	3	za 3 mies.
+pl	short	quarter	always	3	za 3 kw.
+pl	short	quarter	auto	3	za 3 kw.
+pl	short	year	always	3	za 3 lata
+pl	short	year	auto	3	za 3 lata
+pl	short	second	always	-3	3 sek. temu
+pl	short	second	auto	-3	3 sek. temu
+pl	short	minute	always	-3	3 min temu
+pl	short	minute	auto	-3	3 min temu
+pl	short	hour	always	-3	3 godz. temu
+pl	short	hour	auto	-3	3 godz. temu
+pl	short	day	always	-3	3 dni temu
+pl	short	day	auto	-3	3 dni temu
+pl	short	week	always	-3	3 tyg. temu
+pl	short	week	auto	-3	3 tyg. temu
+pl	short	month	always	-3	3 mies. temu
+pl	short	month	auto	-3	3 mies. temu
+pl	short	quarter	always	-3	3 kw. temu
+pl	short	quarter	auto	-3	3 kw. temu
+pl	short	year	always	-3	3 lata temu
+pl	short	year	auto	-3	3 lata temu
+pl	short	second	always	5	za 5 sek.
+pl	short	second	auto	5	za 5 sek.
+pl	short	minute	always	5	za 5 min
+pl	short	minute	auto	5	za 5 min
+pl	short	hour	always	5	za 5 godz.
+pl	short	hour	auto	5	za 5 godz.
+pl	short	day	always	5	za 5 dni
+pl	short	day	auto	5	za 5 dni
+pl	short	week	always	5	za 5 tyg.
+pl	short	week	auto	5	za 5 tyg.
+pl	short	month	always	5	za 5 mies.
+pl	short	month	auto	5	za 5 mies.
+pl	short	quarter	always	5	za 5 kw.
+pl	short	quarter	auto	5	za 5 kw.
+pl	short	year	always	5	za 5 lat
+pl	short	year	auto	5	za 5 lat
+pl	short	second	always	1.0	za 1,0 sek.
+pl	short	second	auto	1.0	za 1,0 sek.
+pl	short	minute	always	1.0	za 1,0 min
+pl	short	minute	auto	1.0	za 1,0 min
+pl	short	hour	always	1.0	za 1,0 godz.
+pl	short	hour	auto	1.0	za 1,0 godz.
+pl	short	day	always	1.0	za 1,0 dnia
+pl	short	day	auto	1.0	za 1,0 dnia
+pl	short	week	always	1.0	za 1,0 tyg.
+pl	short	week	auto	1.0	za 1,0 tyg.
+pl	short	month	always	1.0	za 1,0 mies.
+pl	short	month	auto	1.0	za 1,0 mies.
+pl	short	quarter	always	1.0	za 1,0 kw.
+pl	short	quarter	auto	1.0	za 1,0 kw.
+pl	short	year	always	1.0	za 1,0 roku
+pl	short	year	auto	1.0	za 1,0 roku
+pl	short	second	always	1.50	za 1,50 sek.
+pl	short	second	auto	1.50	za 1,50 sek.
+pl	short	minute	always	1.50	za 1,50 min
+pl	short	minute	auto	1.50	za 1,50 min
+pl	short	hour	always	1.50	za 1,50 godz.
+pl	short	hour	auto	1.50	za 1,50 godz.
+pl	short	day	always	1.50	za 1,50 dnia
+pl	short	day	auto	1.50	za 1,50 dnia
+pl	short	week	always	1.50	za 1,50 tyg.
+pl	short	week	auto	1.50	za 1,50 tyg.
+pl	short	month	always	1.50	za 1,50 mies.
+pl	short	month	auto	1.50	za 1,50 mies.
+pl	short	quarter	always	1.50	za 1,50 kw.
+pl	short	quarter	auto	1.50	za 1,50 kw.
+pl	short	year	always	1.50	za 1,50 roku
+pl	short	year	auto	1.50	za 1,50 roku
+pl	short	second	always	-1.50	1,50 sek. temu
+pl	short	second	auto	-1.50	1,50 sek. temu
+pl	short	minute	always	-1.50	1,50 min temu
+pl	short	minute	auto	-1.50	1,50 min temu
+pl	short	hour	always	-1.50	1,50 godz. temu
+pl	short	hour	auto	-1.50	1,50 godz. temu
+pl	short	day	always	-1.50	1,50 dnia temu
+pl	short	day	auto	-1.50	1,50 dnia temu
+pl	short	week	always	-1.50	1,50 tyg. temu
+pl	short	week	auto	-1.50	1,50 tyg. temu
+pl	short	month	always	-1.50	1,50 mies. temu
+pl	short	month	auto	-1.50	1,50 mies. temu
+pl	short	quarter	always	-1.50	1,50 kw. temu
+pl	short	quarter	auto	-1.50	1,50 kw. temu
+pl	short	year	always	-1.50	1,50 roku temu
+pl	short	year	auto	-1.50	1,50 roku temu
+pl	short	second	always	0.5	za 0,5 sek.
+pl	short	second	auto	0.5	za 0,5 sek.
+pl	short	minute	always	0.5	za 0,5 min
+pl	short	minute	auto	0.5	za 0,5 min
+pl	short	hour	always	0.5	za 0,5 godz.
+pl	short	hour	auto	0.5	za 0,5 godz.
+pl	short	day	always	0.5	za 0,5 dnia
+pl	short	day	auto	0.5	za 0,5 dnia
+pl	short	week	always	0.5	za 0,5 tyg.
+pl	short	week	auto	0.5	za 0,5 tyg.
+pl	short	month	always	0.5	za 0,5 mies.
+pl	short	month	auto	0.5	za 0,5 mies.
+pl	short	quarter	always	0.5	za 0,5 kw.
+pl	short	quarter	auto	0.5	za 0,5 kw.
+pl	short	year	always	0.5	za 0,5 roku
+pl	short	year	auto	0.5	za 0,5 roku
+pl	short	second	always	0042	za 0 042 sek.
+pl	short	second	auto	0042	za 0 042 sek.
+pl	short	minute	always	0042	za 0 042 min
+pl	short	minute	auto	0042	za 0 042 min
+pl	short	hour	always	0042	za 0 042 godz.
+pl	short	hour	auto	0042	za 0 042 godz.
+pl	short	day	always	0042	za 0 042 dni
+pl	short	day	auto	0042	za 0 042 dni
+pl	short	week	always	0042	za 0 042 tyg.
+pl	short	week	auto	0042	za 0 042 tyg.
+pl	short	month	always	0042	za 0 042 mies.
+pl	short	month	auto	0042	za 0 042 mies.
+pl	short	quarter	always	0042	za 0 042 kw.
+pl	short	quarter	auto	0042	za 0 042 kw.
+pl	short	year	always	0042	za 0 042 lata
+pl	short	year	auto	0042	za 0 042 lata
+pl	short	second	always	12345	za 12 345 sek.
+pl	short	second	auto	12345	za 12 345 sek.
+pl	short	minute	always	12345	za 12 345 min
+pl	short	minute	auto	12345	za 12 345 min
+pl	short	hour	always	12345	za 12 345 godz.
+pl	short	hour	auto	12345	za 12 345 godz.
+pl	short	day	always	12345	za 12 345 dni
+pl	short	day	auto	12345	za 12 345 dni
+pl	short	week	always	12345	za 12 345 tyg.
+pl	short	week	auto	12345	za 12 345 tyg.
+pl	short	month	always	12345	za 12 345 mies.
+pl	short	month	auto	12345	za 12 345 mies.
+pl	short	quarter	always	12345	za 12 345 kw.
+pl	short	quarter	auto	12345	za 12 345 kw.
+pl	short	year	always	12345	za 12 345 lat
+pl	short	year	auto	12345	za 12 345 lat
+pl	short	second	always	1234567.5	za 1 234 567,5 sek.
+pl	short	second	auto	1234567.5	za 1 234 567,5 sek.
+pl	short	minute	always	1234567.5	za 1 234 567,5 min
+pl	short	minute	auto	1234567.5	za 1 234 567,5 min
+pl	short	hour	always	1234567.5	za 1 234 567,5 godz.
+pl	short	hour	auto	1234567.5	za 1 234 567,5 godz.
+pl	short	day	always	1234567.5	za 1 234 567,5 dnia
+pl	short	day	auto	1234567.5	za 1 234 567,5 dnia
+pl	short	week	always	1234567.5	za 1 234 567,5 tyg.
+pl	short	week	auto	1234567.5	za 1 234 567,5 tyg.
+pl	short	month	always	1234567.5	za 1 234 567,5 mies.
+pl	short	month	auto	1234567.5	za 1 234 567,5 mies.
+pl	short	quarter	always	1234567.5	za 1 234 567,5 kw.
+pl	short	quarter	auto	1234567.5	za 1 234 567,5 kw.
+pl	short	year	always	1234567.5	za 1 234 567,5 roku
+pl	short	year	auto	1234567.5	za 1 234 567,5 roku
+pl	narrow	second	always	0	za 0 s
+pl	narrow	second	auto	0	teraz
+pl	narrow	minute	always	0	za 0 min
+pl	narrow	minute	auto	0	ta minuta
+pl	narrow	hour	always	0	za 0 g.
+pl	narrow	hour	auto	0	ta godzina
+pl	narrow	day	always	0	za 0 dni
+pl	narrow	day	auto	0	dziś
+pl	narrow	week	always	0	za 0 tyg.
+pl	narrow	week	auto	0	w tym tyg.
+pl	narrow	month	always	0	za 0 mies.
+pl	narrow	month	auto	0	w tym mies.
+pl	narrow	quarter	always	0	za 0 kw.
+pl	narrow	quarter	auto	0	w tym kwartale
+pl	narrow	year	always	0	za 0 lat
+pl	narrow	year	auto	0	w tym roku
+pl	narrow	second	always	-0	0 s temu
+pl	narrow	second	auto	-0	0 s temu
+pl	narrow	minute	always	-0	0 min temu
+pl	narrow	minute	auto	-0	0 min temu
+pl	narrow	hour	always	-0	0 g. temu
+pl	narrow	hour	auto	-0	0 g. temu
+pl	narrow	day	always	-0	0 dni temu
+pl	narrow	day	auto	-0	0 dni temu
+pl	narrow	week	always	-0	0 tyg. temu
+pl	narrow	week	auto	-0	0 tyg. temu
+pl	narrow	month	always	-0	0 mies. temu
+pl	narrow	month	auto	-0	0 mies. temu
+pl	narrow	quarter	always	-0	0 kw. temu
+pl	narrow	quarter	auto	-0	0 kw. temu
+pl	narrow	year	always	-0	0 lat temu
+pl	narrow	year	auto	-0	0 lat temu
+pl	narrow	second	always	1	za 1 s
+pl	narrow	second	auto	1	za 1 s
+pl	narrow	minute	always	1	za 1 min
+pl	narrow	minute	auto	1	za 1 min
+pl	narrow	hour	always	1	za 1 g.
+pl	narrow	hour	auto	1	za 1 g.
+pl	narrow	day	always	1	za 1 dzień
+pl	narrow	day	auto	1	jutro
+pl	narrow	week	always	1	za 1 tydz.
+pl	narrow	week	auto	1	w przyszłym tyg.
+pl	narrow	month	always	1	za 1 mies.
+pl	narrow	month	auto	1	w przyszłym mies.
+pl	narrow	quarter	always	1	za 1 kw.
+pl	narrow	quarter	auto	1	w przyszłym kwartale
+pl	narrow	year	always	1	za 1 rok
+pl	narrow	year	auto	1	w przyszłym roku
+pl	narrow	second	always	-1	1 s temu
+pl	narrow	second	auto	-1	1 s temu
+pl	narrow	minute	always	-1	1 min temu
+pl	narrow	minute	auto	-1	1 min temu
+pl	narrow	hour	always	-1	1 g. temu
+pl	narrow	hour	auto	-1	1 g. temu
+pl	narrow	day	always	-1	1 dzień temu
+pl	narrow	day	auto	-1	wcz.
+pl	narrow	week	always	-1	1 tydz. temu
+pl	narrow	week	auto	-1	w zeszłym tyg.
+pl	narrow	month	always	-1	1 mies. temu
+pl	narrow	month	auto	-1	w zeszłym mies.
+pl	narrow	quarter	always	-1	1 kw. temu
+pl	narrow	quarter	auto	-1	w zeszłym kwartale
+pl	narrow	year	always	-1	1 rok temu
+pl	narrow	year	auto	-1	w zeszłym roku
+pl	narrow	second	always	2	za 2 s
+pl	narrow	second	auto	2	za 2 s
+pl	narrow	minute	always	2	za 2 min
+pl	narrow	minute	auto	2	za 2 min
+pl	narrow	hour	always	2	za 2 g.
+pl	narrow	hour	auto	2	za 2 g.
+pl	narrow	day	always	2	za 2 dni
+pl	narrow	day	auto	2	pojutrze
+pl	narrow	week	always	2	za 2 tyg.
+pl	narrow	week	auto	2	za 2 tyg.
+pl	narrow	month	always	2	za 2 mies.
+pl	narrow	month	auto	2	za 2 mies.
+pl	narrow	quarter	always	2	za 2 kw.
+pl	narrow	quarter	auto	2	za 2 kw.
+pl	narrow	year	always	2	za 2 lata
+pl	narrow	year	auto	2	za 2 lata
+pl	narrow	second	always	-2	2 s temu
+pl	narrow	second	auto	-2	2 s temu
+pl	narrow	minute	always	-2	2 min temu
+pl	narrow	minute	auto	-2	2 min temu
+pl	narrow	hour	always	-2	2 g. temu
+pl	narrow	hour	auto	-2	2 g. temu
+pl	narrow	day	always	-2	2 dni temu
+pl	narrow	day	auto	-2	przedwczoraj
+pl	narrow	week	always	-2	2 tyg. temu
+pl	narrow	week	auto	-2	2 tyg. temu
+pl	narrow	month	always	-2	2 mies. temu
+pl	narrow	month	auto	-2	2 mies. temu
+pl	narrow	quarter	always	-2	2 kw. temu
+pl	narrow	quarter	auto	-2	2 kw. temu
+pl	narrow	year	always	-2	2 lata temu
+pl	narrow	year	auto	-2	2 lata temu
+pl	narrow	second	always	3	za 3 s
+pl	narrow	second	auto	3	za 3 s
+pl	narrow	minute	always	3	za 3 min
+pl	narrow	minute	auto	3	za 3 min
+pl	narrow	hour	always	3	za 3 g.
+pl	narrow	hour	auto	3	za 3 g.
+pl	narrow	day	always	3	za 3 dni
+pl	narrow	day	auto	3	za 3 dni
+pl	narrow	week	always	3	za 3 tyg.
+pl	narrow	week	auto	3	za 3 tyg.
+pl	narrow	month	always	3	za 3 mies.
+pl	narrow	month	auto	3	za 3 mies.
+pl	narrow	quarter	always	3	za 3 kw.
+pl	narrow	quarter	auto	3	za 3 kw.
+pl	narrow	year	always	3	za 3 lata
+pl	narrow	year	auto	3	za 3 lata
+pl	narrow	second	always	-3	3 s temu
+pl	narrow	second	auto	-3	3 s temu
+pl	narrow	minute	always	-3	3 min temu
+pl	narrow	minute	auto	-3	3 min temu
+pl	narrow	hour	always	-3	3 g. temu
+pl	narrow	hour	auto	-3	3 g. temu
+pl	narrow	day	always	-3	3 dni temu
+pl	narrow	day	auto	-3	3 dni temu
+pl	narrow	week	always	-3	3 tyg. temu
+pl	narrow	week	auto	-3	3 tyg. temu
+pl	narrow	month	always	-3	3 mies. temu
+pl	narrow	month	auto	-3	3 mies. temu
+pl	narrow	quarter	always	-3	3 kw. temu
+pl	narrow	quarter	auto	-3	3 kw. temu
+pl	narrow	year	always	-3	3 lata temu
+pl	narrow	year	auto	-3	3 lata temu
+pl	narrow	second	always	5	za 5 s
+pl	narrow	second	auto	5	za 5 s
+pl	narrow	minute	always	5	za 5 min
+pl	narrow	minute	auto	5	za 5 min
+pl	narrow	hour	always	5	za 5 g.
+pl	narrow	hour	auto	5	za 5 g.
+pl	narrow	day	always	5	za 5 dni
+pl	narrow	day	auto	5	za 5 dni
+pl	narrow	week	always	5	za 5 tyg.
+pl	narrow	week	auto	5	za 5 tyg.
+pl	narrow	month	always	5	za 5 mies.
+pl	narrow	month	auto	5	za 5 mies.
+pl	narrow	quarter	always	5	za 5 kw.
+pl	narrow	quarter	auto	5	za 5 kw.
+pl	narrow	year	always	5	za 5 lat
+pl	narrow	year	auto	5	za 5 lat
+pl	narrow	second	always	1.0	za 1,0 s
+pl	narrow	second	auto	1.0	za 1,0 s
+pl	narrow	minute	always	1.0	za 1,0 min
+pl	narrow	minute	auto	1.0	za 1,0 min
+pl	narrow	hour	always	1.0	za 1,0 g.
+pl	narrow	hour	auto	1.0	za 1,0 g.
+pl	narrow	day	always	1.0	za 1,0 dnia
+pl	narrow	day	auto	1.0	za 1,0 dnia
+pl	narrow	week	always	1.0	za 1,0 tyg.
+pl	narrow	week	auto	1.0	za 1,0 tyg.
+pl	narrow	month	always	1.0	za 1,0 mies.
+pl	narrow	month	auto	1.0	za 1,0 mies.
+pl	narrow	quarter	always	1.0	za 1,0 kw.
+pl	narrow	quarter	auto	1.0	za 1,0 kw.
+pl	narrow	year	always	1.0	za 1,0 roku
+pl	narrow	year	auto	1.0	za 1,0 roku
+pl	narrow	second	always	1.50	za 1,50 s
+pl	narrow	second	auto	1.50	za 1,50 s
+pl	narrow	minute	always	1.50	za 1,50 min
+pl	narrow	minute	auto	1.50	za 1,50 min
+pl	narrow	hour	always	1.50	za 1,50 g.
+pl	narrow	hour	auto	1.50	za 1,50 g.
+pl	narrow	day	always	1.50	za 1,50 dnia
+pl	narrow	day	auto	1.50	za 1,50 dnia
+pl	narrow	week	always	1.50	za 1,50 tyg.
+pl	narrow	week	auto	1.50	za 1,50 tyg.
+pl	narrow	month	always	1.50	za 1,50 mies.
+pl	narrow	month	auto	1.50	za 1,50 mies.
+pl	narrow	quarter	always	1.50	za 1,50 kw.
+pl	narrow	quarter	auto	1.50	za 1,50 kw.
+pl	narrow	year	always	1.50	za 1,50 roku
+pl	narrow	year	auto	1.50	za 1,50 roku
+pl	narrow	second	always	-1.50	1,50 s temu
+pl	narrow	second	auto	-1.50	1,50 s temu
+pl	narrow	minute	always	-1.50	1,50 min temu
+pl	narrow	minute	auto	-1.50	1,50 min temu
+pl	narrow	hour	always	-1.50	1,50 g. temu
+pl	narrow	hour	auto	-1.50	1,50 g. temu
+pl	narrow	day	always	-1.50	1,50 dnia temu
+pl	narrow	day	auto	-1.50	1,50 dnia temu
+pl	narrow	week	always	-1.50	1,50 tyg. temu
+pl	narrow	week	auto	-1.50	1,50 tyg. temu
+pl	narrow	month	always	-1.50	1,50 mies. temu
+pl	narrow	month	auto	-1.50	1,50 mies. temu
+pl	narrow	quarter	always	-1.50	1,50 kw. temu
+pl	narrow	quarter	auto	-1.50	1,50 kw. temu
+pl	narrow	year	always	-1.50	1,50 roku temu
+pl	narrow	year	auto	-1.50	1,50 roku temu
+pl	narrow	second	always	0.5	za 0,5 s
+pl	narrow	second	auto	0.5	za 0,5 s
+pl	narrow	minute	always	0.5	za 0,5 min
+pl	narrow	minute	auto	0.5	za 0,5 min
+pl	narrow	hour	always	0.5	za 0,5 g.
+pl	narrow	hour	auto	0.5	za 0,5 g.
+pl	narrow	day	always	0.5	za 0,5 dnia
+pl	narrow	day	auto	0.5	za 0,5 dnia
+pl	narrow	week	always	0.5	za 0,5 tyg.
+pl	narrow	week	auto	0.5	za 0,5 tyg.
+pl	narrow	month	always	0.5	za 0,5 mies.
+pl	narrow	month	auto	0.5	za 0,5 mies.
+pl	narrow	quarter	always	0.5	za 0,5 kw.
+pl	narrow	quarter	auto	0.5	za 0,5 kw.
+pl	narrow	year	always	0.5	za 0,5 roku
+pl	narrow	year	auto	0.5	za 0,5 roku
+pl	narrow	second	always	0042	za 0 042 s
+pl	narrow	second	auto	0042	za 0 042 s
+pl	narrow	minute	always	0042	za 0 042 min
+pl	narrow	minute	auto	0042	za 0 042 min
+pl	narrow	hour	always	0042	za 0 042 g.
+pl	narrow	hour	auto	0042	za 0 042 g.
+pl	narrow	day	always	0042	za 0 042 dni
+pl	narrow	day	auto	0042	za 0 042 dni
+pl	narrow	week	always	0042	za 0 042 tyg.
+pl	narrow	week	auto	0042	za 0 042 tyg.
+pl	narrow	month	always	0042	za 0 042 mies.
+pl	narrow	month	auto	0042	za 0 042 mies.
+pl	narrow	quarter	always	0042	za 0 042 kw.
+pl	narrow	quarter	auto	0042	za 0 042 kw.
+pl	narrow	year	always	0042	za 0 042 lata
+pl	narrow	year	auto	0042	za 0 042 lata
+pl	narrow	second	always	12345	za 12 345 s
+pl	narrow	second	auto	12345	za 12 345 s
+pl	narrow	minute	always	12345	za 12 345 min
+pl	narrow	minute	auto	12345	za 12 345 min
+pl	narrow	hour	always	12345	za 12 345 g.
+pl	narrow	hour	auto	12345	za 12 345 g.
+pl	narrow	day	always	12345	za 12 345 dni
+pl	narrow	day	auto	12345	za 12 345 dni
+pl	narrow	week	always	12345	za 12 345 tyg.
+pl	narrow	week	auto	12345	za 12 345 tyg.
+pl	narrow	month	always	12345	za 12 345 mies.
+pl	narrow	month	auto	12345	za 12 345 mies.
+pl	narrow	quarter	always	12345	za 12 345 kw.
+pl	narrow	quarter	auto	12345	za 12 345 kw.
+pl	narrow	year	always	12345	za 12 345 lat
+pl	narrow	year	auto	12345	za 12 345 lat
+pl	narrow	second	always	1234567.5	za 1 234 567,5 s
+pl	narrow	second	auto	1234567.5	za 1 234 567,5 s
+pl	narrow	minute	always	1234567.5	za 1 234 567,5 min
+pl	narrow	minute	auto	1234567.5	za 1 234 567,5 min
+pl	narrow	hour	always	1234567.5	za 1 234 567,5 g.
+pl	narrow	hour	auto	1234567.5	za 1 234 567,5 g.
+pl	narrow	day	always	1234567.5	za 1 234 567,5 dnia
+pl	narrow	day	auto	1234567.5	za 1 234 567,5 dnia
+pl	narrow	week	always	1234567.5	za 1 234 567,5 tyg.
+pl	narrow	week	auto	1234567.5	za 1 234 567,5 tyg.
+pl	narrow	month	always	1234567.5	za 1 234 567,5 mies.
+pl	narrow	month	auto	1234567.5	za 1 234 567,5 mies.
+pl	narrow	quarter	always	1234567.5	za 1 234 567,5 kw.
+pl	narrow	quarter	auto	1234567.5	za 1 234 567,5 kw.
+pl	narrow	year	always	1234567.5	za 1 234 567,5 roku
+pl	narrow	year	auto	1234567.5	za 1 234 567,5 roku

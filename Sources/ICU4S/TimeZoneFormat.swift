@@ -249,6 +249,10 @@ package struct ZoneContext: Sendable {
     /// The whole offset from UTC, and the part of it that is daylight saving, in seconds.
     let offset: Int
     let daylight: Int
+
+    package init(zone: ICUTimeZone?, seconds: Double, offset: Int, daylight: Int) {
+        (self.zone, self.seconds, self.offset, self.daylight) = (zone, seconds, offset, daylight)
+    }
 }
 
 extension ICUDateFormatter {

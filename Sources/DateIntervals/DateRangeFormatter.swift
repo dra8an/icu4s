@@ -1,0 +1,112 @@
+// Ranges of dates and times with a field set (decision 108; ICU4X's DateRangeFormatter): "Jan 10 – 20, 2025",
+// "10:00 – 11:30 AM". The skeleton of the field set is the one of DateTimeFormatter (ICU4X's rules, from the date pattern
+// of the locale); the range is ICU4C's DateIntervalFormat for that skeleton (ICUDateIntervalFormatter, the lower layer).
+// As ICU4X, the year style chooses the pattern by the first date of the range; `.minuteOptional` hides the minutes when
+// both ends have none.
+
+import CalendarCore
+import DateTimeFormats
+import ICU4S
+
+/// Formats a range of 2 dates or times with the fields of a field set, in a locale and a calendar.
+public struct DateRangeFormatter<FS: FieldSet>: Sendable {
+    public let fieldSet: FS
+    let variants: [Key: ICUDateIntervalFormatter]
+
+    struct Key: Hashable {
+        var year: Int
+        var minuteHidden: Bool
+    }
+
+    init?(fieldSet: FS, make: (FieldSetRequest) -> ICUDateIntervalFormatter?) {
+        self.fieldSet = fieldSet
+        var variants: [Key: ICUDateIntervalFormatter] = [:]
+        for variant in fieldSet.spec.variants {
+            guard let formatter = make(variant.request) else { return nil }
+            variants[Key(year: variant.year, minuteHidden: variant.minuteHidden)] = formatter
+        }
+        self.variants = variants
+    }
+
+    /// The text of a range of local times (seconds since 1970-01-01 00:00 with no offset), or of 2 instants in a zone.
+    func text(_ from: Double, _ to: Double, minutes: (UInt8, UInt8), zone: ICUTimeZone?) -> String {
+        let spec = fieldSet.spec
+        let base = variants[Key(year: 0, minuteHidden: false)]!
+        var key = Key(year: 0, minuteHidden: false)
+        if spec.request.year {
+            let fields = zone.map { base.base.fields(secondsSince1970: from, in: $0).0 } ?? base.base.fields(secondsSince1970: from, offsetFromUTC: 0)
+            key.year = DateTimeFormatter<FS>.yearVariant(spec.yearStyle, DateTimeFormatter<FS>.ambiguity(calendar: base.base.calendar, fields))
+        }
+        if spec.precision == .minuteOptional && minutes == (0, 0) {
+            let hour = variants[Key(year: 0, minuteHidden: true)]!.base.pattern
+            if hour.contains("h") || hour.contains("K") { key.minuteHidden = true }
+        }
+        let formatter = variants[key]!
+        if let zone { return formatter.format(fromSecondsSince1970: from, toSecondsSince1970: to, in: zone) }
+        return formatter.format(fromSecondsSince1970: from, toSecondsSince1970: to, offsetFromUTC: 0)
+    }
+
+    static func seconds<C>(_ value: PlainDateTime<C>) -> Double {
+        Double((value.date.rataDie.dayNumber - RataDie.unixEpoch.dayNumber) * 86_400 + Int64(value.time.secondOfDay)) + Double(value.time.nanosecond) / 1e9
+    }
+}
+
+extension DateRangeFormatter where FS: FormatsPlainDate {
+    /// A range of 2 dates.
+    public func format<C>(_ from: PlainDate<C>, _ to: PlainDate<C>) -> String {
+        func seconds(_ date: PlainDate<C>) -> Double { Double((date.rataDie.dayNumber - RataDie.unixEpoch.dayNumber) * 86_400) }
+        return text(seconds(from), seconds(to), minutes: (0, 0), zone: nil)
+    }
+}
+
+extension DateRangeFormatter where FS: FormatsPlainTime {
+    /// A range of 2 times of day.
+    public func format(_ from: PlainTime, _ to: PlainTime) -> String {
+        func seconds(_ time: PlainTime) -> Double { Double(time.secondOfDay) + Double(time.nanosecond) / 1e9 }
+        return text(seconds(from), seconds(to), minutes: (from.minute, to.minute), zone: nil)
+    }
+}
+
+extension DateRangeFormatter where FS: FormatsPlainDateTime {
+    /// A range of 2 dates and times.
+    public func format<C>(_ from: PlainDateTime<C>, _ to: PlainDateTime<C>) -> String {
+        text(DateRangeFormatter.seconds(from), DateRangeFormatter.seconds(to), minutes: (from.time.minute, to.time.minute), zone: nil)
+    }
+}
+
+extension DateRangeFormatter {
+    /// A range of 2 instants, in the zone of the first.
+    public func format<C>(_ from: ZonedDateTime<C>, _ to: ZonedDateTime<C>) -> String {
+        text(from.secondsSince1970, to.secondsSince1970, minutes: (from.dateTime.time.minute, to.dateTime.time.minute), zone: from.zone)
+    }
+}
+
+extension DateIntervalFormat {
+    /// A formatter of ranges with a field set, a calendar and a locale that the code names.
+    public func dateRangeFormatter<FS: FieldSet>(_ fieldSet: FS, calendar: CalendarIdentifier, in locale: ICULocale) -> DateRangeFormatter<FS> {
+        rangeFormatter(fieldSet, calendar, String(cString: locale.identifier))
+    }
+
+    /// A formatter of ranges with a calendar that the code names, in a locale known only at run time.
+    public func dateRangeFormatter<FS: FieldSet>(_ fieldSet: FS, calendar: CalendarIdentifier, inLocaleIdentifier identifier: String) -> DateRangeFormatter<FS> {
+        rangeFormatter(fieldSet, calendar, identifier)
+    }
+
+    /// A formatter of ranges with a calendar known only at run time, one of the calendars that the code names; nil when
+    /// the identifier is none of them.
+    public func dateRangeFormatter<FS: FieldSet>(_ fieldSet: FS, calendarIdentifier: String, among calendars: [CalendarIdentifier],
+                                                 inLocaleIdentifier identifier: String) -> DateRangeFormatter<FS>? {
+        dateFormat.chosen(calendarIdentifier, calendars).map { rangeFormatter(fieldSet, $0, identifier) }
+    }
+
+    func rangeFormatter<FS: FieldSet>(_ fieldSet: FS, _ calendar: CalendarIdentifier, _ locale: String) -> DateRangeFormatter<FS> {
+        let format = dateFormat
+        let made = DateRangeFormatter(fieldSet: fieldSet) { request in
+            format.skeleton(fieldSet: request, calendar: calendar, locale: locale).flatMap {
+                ICUDateIntervalFormatter(format: format, intervals: intervals, skeleton: $0, capitalization: .none, calendar: calendar, locale: locale)
+            }
+        }
+        guard let made else { preconditionFailure("date formatting has no data or no code for the calendar \(String(cString: calendar.identifier))") }
+        return made
+    }
+}

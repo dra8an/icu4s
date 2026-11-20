@@ -341,6 +341,61 @@ case "formatters":
         }
         print(out, terminator: "")
     }
+case "fieldset-ranges":
+    // icu4s-verify fieldset-ranges <field sets file> <pairs file> <calendar>     standard input: one locale on each line
+    // DateRangeFormatter with the field sets of decision 108; a line of the pairs file is 2 instants ("a b"). The output
+    // is as that of "fieldsets", with the pair as the instant.
+    let sets = try! String(contentsOfFile: arguments[1], encoding: .utf8).split(separator: "\n").map(String.init)
+    let pairs = try! String(contentsOfFile: arguments[2], encoding: .utf8).split(separator: "\n").map(String.init)
+    let calendar = arguments[3]
+    while let locale = readLine() {
+        var out = ""
+        for set in sets {
+            let format = fieldSetRangeFormatter(set, calendar: calendar, locale: locale)
+            for pair in pairs {
+                let ends = pair.split(separator: " ").map { Double($0)! }
+                out += "\(locale)\t\(calendar)\t\(set)\t\(pair)\t\(format?(ends[0], ends[1]) ?? "ERROR")\n"
+            }
+        }
+        print(out, terminator: "")
+    }
+case "relative-time":
+    // icu4s-verify relative-time <numbers file>     standard input: one locale on each line
+    // The RelativeTimeFormatter of decision 109 (see Verification/oracle/icu_relative_time.cpp). Each line of the output:
+    // locale, width, unit, numeric, number, the text.
+    let numbers = try! String(contentsOfFile: arguments[1], encoding: .utf8).split(separator: "\n").map(String.init)
+    let widths: [(String, RelativeDateStyle)] = [("long", .long), ("short", .short), ("narrow", .narrow)]
+    while let locale = readLine() {
+        var out = ""
+        for (widthName, width) in widths {
+            for number in numbers {
+                for unit in RelativeTimeFormatter.Unit.allCases {
+                    for (numericName, numeric) in [("always", RelativeTimeFormatter.Numeric.always), ("auto", .auto)] {
+                        let formatter = data.relativeDateFormat.relativeTimeFormatter(unit: unit, width: width, numeric: numeric, inLocaleIdentifier: locale)
+                        out += "\(locale)\t\(widthName)\t\(unit)\t\(numericName)\t\(number)\t\(formatter.format(DecimalNumber(number)!))\n"
+                    }
+                }
+            }
+        }
+        print(out, terminator: "")
+    }
+case "fieldsets":
+    // icu4s-verify fieldsets <field sets file> <instants file> <calendar>     standard input: one locale on each line
+    // The field sets of decision 108 (Verification/fieldset_cases.py). Each line of the output: locale, calendar, field
+    // set, instant, the text.
+    let sets = try! String(contentsOfFile: arguments[1], encoding: .utf8).split(separator: "\n").map(String.init)
+    let instants = try! String(contentsOfFile: arguments[2], encoding: .utf8).split(separator: "\n").map(String.init)
+    let calendar = arguments[3]
+    while let locale = readLine() {
+        var out = ""
+        for set in sets {
+            let format = fieldSetFormatter(set, calendar: calendar, locale: locale)
+            for instant in instants {
+                out += "\(locale)\t\(calendar)\t\(set)\t\(instant)\t\(format?(Double(instant)!) ?? "ERROR")\n"
+            }
+        }
+        print(out, terminator: "")
+    }
 case "patterns":
     // icu4s-verify patterns <items file> <numbers file>     standard input: one locale on each line
     // An item: a number pattern, "style:decimal" (or percent, scientific), "style:currency:EUR" (or accounting),

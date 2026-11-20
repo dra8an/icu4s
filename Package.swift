@@ -21,6 +21,7 @@ let package = Package(
         .library(name: "LocaleNames", targets: ["LocaleNames"]),
         .library(name: "Converters", targets: ["Converters"]),
         .library(name: "Dates", targets: ["Dates"]),
+        .library(name: "DateTimeFormats", targets: ["DateTimeFormats"]),
         .executable(name: "icu4s-data", targets: ["icu4s-data"]),
         .plugin(name: "DataCommand", targets: ["DataCommand"]),
     ],
@@ -52,7 +53,7 @@ let package = Package(
         // The relative styles of the date format ("today, 10:30"), and date intervals ("Jan 10 – 20"): products of their
         // own, so that an app that formats only dates does not carry their code.
         .target(name: "RelativeDateStyles", dependencies: ["ICU4S", "CData"]),
-        .target(name: "DateIntervals", dependencies: ["ICU4S", "CData"]),
+        .target(name: "DateIntervals", dependencies: ["ICU4S", "CData", "DateTimeFormats", "CalendarCore"]),
         // The display names of languages, scripts and regions. A product of its own.
         .target(name: "DisplayNames", dependencies: ["ICU4S", "CData"]),
         // The display name of a whole locale, and the reading of a locale identifier. A product of its own: an app
@@ -62,6 +63,7 @@ let package = Package(
         .target(name: "Converters", dependencies: ["ICU4S", "CData"]),
         // Dates as values with Temporal arithmetic (decisions 102, 103): PlainDate, added, until.
         .target(name: "Dates", dependencies: ["CalendarCore", "CalendarSimple", "CalendarComplex"]),
+        .target(name: "DateTimeFormats", dependencies: ["ICU4S", "CalendarCore"]),
         // The data set format, the cut and the manifest: what the tool and the tests share.
         .target(name: "DataKit"),
         // The tool of an app developer: update, check, emit.
@@ -75,11 +77,11 @@ let package = Package(
             dependencies: ["icu4s-data"]
         ),
         // For tests and for the comparison with ICU4C: the library on a data set that is loaded at run time.
-        .target(name: "TestSupport", dependencies: ["ICU4S", "Calendars", "Numbers", "NumberRanges", "RuleNumbers", "Units", "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters", "DataKit"]),
+        .target(name: "TestSupport", dependencies: ["ICU4S", "Calendars", "Dates", "DateTimeFormats", "DateIntervals", "Numbers", "NumberRanges", "RuleNumbers", "Units", "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters", "DataKit"]),
         // Prints what the library gives, in the form of the ICU4C programs of Verification/oracle.
-        .executableTarget(name: "icu4s-verify", dependencies: ["ICU4S", "Numbers", "NumberRanges", "Units", "MeasureUnits", "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters", "TestSupport"]),
+        .executableTarget(name: "icu4s-verify", dependencies: ["ICU4S", "Dates", "DateTimeFormats", "Numbers", "NumberRanges", "Units", "MeasureUnits", "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters", "TestSupport"]),
         .testTarget(name: "DataKitTests", dependencies: ["DataKit"]),
-        .testTarget(name: "LibraryTests", dependencies: ["ICU4S", "Dates", "Numbers", "NumberRanges", "RuleNumbers", "Units", "MeasureUnits", "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters", "DataKit", "TestSupport"]),
-        .testTarget(name: "PortedTests", dependencies: ["ICU4S", "Dates", "Numbers", "NumberRanges", "RuleNumbers", "Units", "MeasureUnits", "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters", "DataKit", "TestSupport"]),
+        .testTarget(name: "LibraryTests", dependencies: ["ICU4S", "Dates", "DateTimeFormats", "Numbers", "NumberRanges", "RuleNumbers", "Units", "MeasureUnits", "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters", "DataKit", "TestSupport"]),
+        .testTarget(name: "PortedTests", dependencies: ["ICU4S", "Dates", "DateTimeFormats", "Numbers", "NumberRanges", "RuleNumbers", "Units", "MeasureUnits", "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters", "DataKit", "TestSupport"]),
     ]
 )

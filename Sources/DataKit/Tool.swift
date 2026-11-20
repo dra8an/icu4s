@@ -45,7 +45,8 @@ public struct Tool {
     static let runTimeUnit = "unitIdentifier:"
     // The modules of the library. A function of the library is "Module.Type.function(...)" in a demangled name.
     static let libraryModules = ["ICU4S", "Calendars", "Numbers", "NumberRanges", "RuleNumbers", "Units", "MeasureUnits",
-                                 "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters"]
+                                 "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters",
+                                 "DateTimeFormats"]
 
     /// Whether a demangled name names something of a module of the library: the module name and a dot, with no
     /// letter, digit or underscore before it (so "MyNumbers." is not "Numbers.").
