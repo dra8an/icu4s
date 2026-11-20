@@ -90,3 +90,7 @@ write("CalendarUtility.swift", "CalendarUtility.swift", "HEAD",
 gregorian = show("HEAD", "Calendar_Gregorian.swift")
 write("GregorianLeapYear.swift", "Calendar_Gregorian.swift", "HEAD",
       "enum _CalendarGregorian {\n" + block(gregorian, r"^    package static func isLeapYear\(") + "\n}")
+
+hebrew = show("HEAD", "Calendar_Hebrew.swift")
+write("HebrewArithmetic.swift", "Calendar_Hebrew.swift", "HEAD",
+      "internal import Synchronization\n\n" + block(hebrew, r"^internal enum HebrewArithmetic \{"))
