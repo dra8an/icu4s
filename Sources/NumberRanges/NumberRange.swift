@@ -4,6 +4,7 @@
 
 import ICU4S
 import Numbers
+import NumberSkeletons
 
 /// How a range of numbers writes what both ends have (UNumberRangeCollapse of ICU4C): `auto` the unit and the
 /// currency, and an affix of more than one character; `none` nothing; `unit` the unit, the currency and the percent
@@ -21,7 +22,7 @@ extension NumberOptionsFormatter {
                             identityFallback: RangeIdentityFallback = .approximately) -> String {
         let (a, b) = (DecimalQuantity(first), DecimalQuantity(second))
         // A number with more than 999,999 digits (a large scale): ICU4C gives an error, the library an empty text.
-        if pieces(a).tooManyDigits || pieces(b).tooManyDigits { return "" }
+        if pieces(a, approximately: false).tooManyDigits || pieces(b, approximately: false).tooManyDigits { return "" }
         return formatRange(a, b, equalBeforeRounding: first == second, collapse: collapse, identityFallback: identityFallback)
     }
 
@@ -30,14 +31,19 @@ extension NumberOptionsFormatter {
                             identityFallback: RangeIdentityFallback = .approximately) -> String? {
         guard let a = DecimalQuantity(decimal: first), let b = DecimalQuantity(decimal: second) else { return nil }
         // A number with more than 999,999 digits before or after the decimal separator: an error in ICU4C, nil here.
-        if pieces(a).tooManyDigits || pieces(b).tooManyDigits { return nil }
+        if pieces(a, approximately: false).tooManyDigits || pieces(b, approximately: false).tooManyDigits { return nil }
         return formatRange(a, b, equalBeforeRounding: a.doubleValue == b.doubleValue && first == second, collapse: collapse, identityFallback: identityFallback)
     }
+}
+
+// The range itself, for every formatter that writes the pieces of a number: the lower layer's engine and the small
+// formatters (decision 117), with one implementation.
+extension NumberPiecesWriter {
 
     /// NumberRangeFormatterImpl::format of ICU4C.
     func formatRange(_ first: DecimalQuantity, _ second: DecimalQuantity, equalBeforeRounding: Bool, collapse: RangeCollapse,
                      identityFallback: RangeIdentityFallback) -> String {
-        let a = pieces(first), b = pieces(second)
+        let a = pieces(first, approximately: false), b = pieces(second, approximately: false)
         // Different modifiers: a range.
         let innerSame = a.exponentValue == b.exponentValue && a.exponent.isEmpty == b.exponent.isEmpty
         let middleSame = a.prefix == b.prefix && a.suffix == b.suffix
@@ -76,15 +82,15 @@ extension NumberOptionsFormatter {
             }
         }
         // The range pattern: the text before {0}, between the 2, after {1} (SimpleModifier::formatTwoArgPattern).
-        let marked = icuSimpleFormat(rangePattern, ["\u{F0000}", "\u{F0001}"])
+        let marked = icuSimpleFormat(writer.rangePattern, ["\u{F0000}", "\u{F0001}"])
         let parts = marked.split(omittingEmptySubsequences: false, whereSeparator: { $0 == "\u{F0000}" || $0 == "\u{F0001}" }).map(String.init)
         let rangePrefix = parts.first ?? "", rangeSuffix = parts.count > 2 ? parts[2] : ""
         var infix = parts.count > 1 ? parts[1] : ""
         // A space on both sides of the infix when something is written twice.
         let repeats = (!collapseInner && !a.exponent.isEmpty) || (!collapseMiddle && !(a.prefix + a.suffix).isEmpty) || (!collapseOuter && a.outerPattern != nil)
         if repeats {
-            if let first = infix.unicodeScalars.first, !NumberOptionsFormatter.isPatternWhiteSpace(first) { infix = " " + infix }
-            if let last = infix.unicodeScalars.last, !NumberOptionsFormatter.isPatternWhiteSpace(last) { infix += " " }
+            if let first = infix.unicodeScalars.first, !NumberWriter.isPatternWhiteSpace(first) { infix = " " + infix }
+            if let last = infix.unicodeScalars.last, !NumberWriter.isPatternWhiteSpace(last) { infix += " " }
         }
         // The modifiers from the inside out: the exponent, the affixes, the unit or currency name. One that is not
         // collapsed goes around each number. One that is collapsed goes around both, as ICU4C applies it: its prefix
@@ -102,11 +108,11 @@ extension NumberOptionsFormatter {
         // The affixes, with the space between a currency and a digit.
         if collapseMiddle {
             let inside = block ?? one + infix + two + rangeSuffix
-            let around = affixes(a, inside)
+            let around = writer.affixes(a, inside)
             collapsed(around.prefix, around.suffix)
         } else {
-            one = withAffixes(a, one)
-            two = withAffixes(b, two)
+            one = writer.withAffixes(a, one)
+            two = writer.withAffixes(b, two)
         }
         // The unit or the currency name; when collapsed, in the plural form of the range (StandardPluralRanges::resolve).
         func split(_ pattern: String) -> (String, String) {
@@ -135,10 +141,5 @@ extension NumberOptionsFormatter {
             index += 3
         }
         return 5
-    }
-
-    /// Pattern_White_Space of Unicode (PatternProps::isWhiteSpace of ICU4C).
-    static func isPatternWhiteSpace(_ scalar: Unicode.Scalar) -> Bool {
-        [0x09, 0x0A, 0x0B, 0x0C, 0x0D, 0x20, 0x85, 0x200E, 0x200F, 0x2028, 0x2029].contains(scalar.value)
     }
 }

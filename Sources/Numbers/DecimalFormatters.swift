@@ -1,33 +1,32 @@
 // The small formatters of a DecimalNumber (decision 109), as ICU4X has them: each one does one thing and loads only its
-// own data; the caller rounds and pads the number first (DecimalNumber), and the formatter writes it as it is. Compact
-// notation is the exception: it rounds the number it moves, as in ICU4X and ICU4C ("1.2K").
+// own data; the caller rounds and pads the number first (DecimalNumber), and the formatter writes it as it is.
 //
-// They are built on the formatter of ICU4C's settings (NumberOptionsFormatter), which stays public as the lower layer. Each
-// is checked against ICU4C's NumberFormatter with the settings that write the same digits (Verification/formatter-cases.txt).
+// They are made of the writer of the core (NumberWriter, decision 117), as the lower layer's engine is. Each is checked
+// against ICU4C's NumberFormatter with the settings that write the same digits (Verification/formatter-cases.txt).
 
 import ICU4S
 
-/// A formatter of the lower layer, shared by the copies of a small formatter.
-package final class NumberFormatterBox: Sendable {
-    package let value: NumberOptionsFormatter
-    package init(_ value: NumberOptionsFormatter) { self.value = value }
-}
-
 /// Writes a number with the symbols and the digits of a locale: "1,234.50", "-0,5". ICU4X's DecimalFormatter.
-public struct DecimalFormatter: Sendable {
-    /// The formatter of the lower layer, in a box: a copy of this formatter is one reference (a struct of the size of
-    /// NumberOptionsFormatter would give every app large code to copy it).
-    let storage: NumberFormatterBox
-    package var base: NumberOptionsFormatter { storage.value }
+public struct DecimalFormatter: Sendable, NumberPiecesWriter {
+    package let writer: NumberWriter
+    package var pluralRanges: String { "" }
 
-    init(base: NumberOptionsFormatter) { storage = NumberFormatterBox(base) }
+    package init(writer: NumberWriter) { self.writer = writer }
 
     /// The number as it is, with its sign and the zeros it shows.
-    public func format(_ number: DecimalNumber) -> String { base.format(number) }
+    public func format(_ number: DecimalNumber) -> String { text(pieces(number.quantity, approximately: false)) }
+
+    package func pieces(_ value: DecimalQuantity, approximately: Bool) -> NumberPieces {
+        var value = value
+        value.minInteger = max(value.minInteger, 1)
+        return writer.pieces(value, approximately: approximately)
+    }
+
+    package func assemble(_ pieces: NumberPieces) -> String { writer.assemble(pieces) }
 }
 
 /// Writes a number as a percentage: "12,345.67%". The number is not multiplied by 100. ICU4X's PercentFormatter.
-public struct PercentFormatter: Sendable {
+public struct PercentFormatter: Sendable, NumberPiecesWriter {
     public enum Display: Sendable, Hashable {
         /// The sign that the number has: "5%", "-5%".
         case standard
@@ -37,41 +36,61 @@ public struct PercentFormatter: Sendable {
         case explicitSign
     }
 
-    /// The formatter of the lower layer, in a box: a copy of this formatter is one reference (a struct of the size of
-    /// NumberOptionsFormatter would give every app large code to copy it).
-    let storage: NumberFormatterBox
-    package var base: NumberOptionsFormatter { storage.value }
+    package let writer: NumberWriter
+    public let display: Display
+    package var pluralRanges: String { "" }
 
-    init(base: NumberOptionsFormatter, display: Display) {
-        storage = NumberFormatterBox(base)
+    package init(writer: NumberWriter, display: Display) {
+        self.writer = writer
         self.display = display
     }
-    public let display: Display
 
     public func format(_ number: DecimalNumber) -> String {
         switch display {
-        case .standard: return base.format(number)
-        case .approximate: return base.format(number, approximately: true)
-        case .explicitSign: return base.format(number.sign == .negative ? number : number.withSign(.positive))
+        case .standard: return text(pieces(number.quantity, approximately: false))
+        case .approximate: return text(pieces(number.quantity, approximately: true))
+        case .explicitSign: return text(pieces((number.sign == .negative ? number : number.withSign(.positive)).quantity, approximately: false))
         }
     }
+
+    package func pieces(_ value: DecimalQuantity, approximately: Bool) -> NumberPieces {
+        var value = value
+        value.minInteger = max(value.minInteger, 1)
+        return writer.pieces(value, approximately: approximately)
+    }
+
+    package func assemble(_ pieces: NumberPieces) -> String { writer.assemble(pieces) }
 }
 
 /// Writes a number in scientific notation, with the digits that it shows: 1.50 is "1.50E0", 0.00120 "1.20E-3", 1500
 /// "1.5E3". `engineering`: the exponent is a multiple of 3 (12345 is "12.345E3").
 public struct ScientificFormatter: Sendable {
-    /// The formatter of the lower layer, in a box: a copy of this formatter is one reference (a struct of the size of
-    /// NumberOptionsFormatter would give every app large code to copy it).
-    let storage: NumberFormatterBox
-    package var base: NumberOptionsFormatter { storage.value }
+    package let writer: NumberWriter
+    let engineering: Bool
 
-    init(base: NumberOptionsFormatter) { storage = NumberFormatterBox(base) }
+    package init(writer: NumberWriter, engineering: Bool) {
+        self.writer = writer
+        self.engineering = engineering
+    }
 
     public func format(_ number: DecimalNumber) -> String {
-        var copy = base
-        copy.convertedPrecision = .significant(min: number.significantDigitsShown, max: number.significantDigitsShown)
-        return copy.format(number, asIs: false)
+        // The notation has its own digits: the zeros that the number shows before and after its digits do not count.
+        var value = number.quantity.unpadded
+        let shown = number.significantDigitsShown
+        let exponent = writer.scientific(&value, interval: engineering ? 3 : 1, requireMinInteger: false, zeroFraction: nil, minExponentDigits: 1,
+                                         exponentSign: .auto, round: {
+            applyPrecision(.significant(min: shown, max: shown), to: &$0, mode: .halfEven, hideTrailingZerosIfWhole: false)
+        })
+        value.minInteger = max(value.minInteger, 1)
+        var pieces = writer.pieces(value)
+        (pieces.exponent, pieces.exponentValue) = (exponent, exponent.isEmpty ? nil : value.exponent)
+        return pieces.tooManyDigits ? "" : writer.assemble(pieces)
     }
+}
+
+extension NumberPiecesWriter {
+    /// The text of the pieces of a number; empty for a number with more digits than ICU4C writes.
+    package func text(_ pieces: NumberPieces) -> String { pieces.tooManyDigits ? "" : assemble(pieces) }
 }
 
 extension DecimalNumber {
@@ -93,52 +112,53 @@ extension DecimalNumber {
 
 extension NumberFormat {
     // The functions with `in locale:` take a locale that the code names; with `inLocaleIdentifier:`, one that is known
-    // only at run time (see the note in NumberFormat.swift).
+    // only at run time (the data tool reads which of them the app calls).
 
     /// A formatter of numbers, with groups as `grouping` says (the default: as the locale has them).
     public func decimalFormatter(grouping: NumberGrouping = .auto, in locale: LocaleIdentifier) -> DecimalFormatter {
-        DecimalFormatter(base: resolve(decimalOptions(grouping), String(cString: locale.identifier)))
+        DecimalFormatter(writer: writer(.decimal(grouping), String(cString: locale.identifier)))
     }
 
     public func decimalFormatter(grouping: NumberGrouping = .auto, inLocaleIdentifier identifier: String) -> DecimalFormatter {
-        DecimalFormatter(base: resolve(decimalOptions(grouping), identifier))
+        DecimalFormatter(writer: writer(.decimal(grouping), identifier))
     }
 
     /// A formatter of percentages.
     public func percentFormatter(display: PercentFormatter.Display = .standard, in locale: LocaleIdentifier) -> PercentFormatter {
-        PercentFormatter(base: resolve(percentOptions(), String(cString: locale.identifier)), display: display)
+        PercentFormatter(writer: writer(.percent, String(cString: locale.identifier)), display: display)
     }
 
     public func percentFormatter(display: PercentFormatter.Display = .standard, inLocaleIdentifier identifier: String) -> PercentFormatter {
-        PercentFormatter(base: resolve(percentOptions(), identifier), display: display)
+        PercentFormatter(writer: writer(.percent, identifier), display: display)
     }
 
     /// A formatter of numbers in scientific notation.
     public func scientificFormatter(engineering: Bool = false, in locale: LocaleIdentifier) -> ScientificFormatter {
-        ScientificFormatter(base: resolve(scientificOptions(engineering), String(cString: locale.identifier)))
+        ScientificFormatter(writer: writer(NumberWriterRequest(), String(cString: locale.identifier)), engineering: engineering)
     }
 
     public func scientificFormatter(engineering: Bool = false, inLocaleIdentifier identifier: String) -> ScientificFormatter {
-        ScientificFormatter(base: resolve(scientificOptions(engineering), identifier))
+        ScientificFormatter(writer: writer(NumberWriterRequest(), identifier), engineering: engineering)
     }
 
-    func decimalOptions(_ grouping: NumberGrouping) -> NumberOptions {
-        var options = NumberOptions()
-        options.precision = .unlimited
-        options.grouping = grouping
-        return options
+    /// The writer of numbers in a locale, with the table of numbers.
+    package func writer(_ request: NumberWriterRequest, _ locale: String) -> NumberWriter {
+        NumberWriter(numbers: NumbersTable(table: TableReader(table: self.numbers, locales: self.locales, kind: 3, name: "numbers")), locale: locale, request)
+    }
+}
+
+extension NumberWriterRequest {
+    /// For plain numbers, with the groups of `grouping`.
+    package static func decimal(_ grouping: NumberGrouping) -> NumberWriterRequest {
+        var request = NumberWriterRequest()
+        request.grouping = grouping
+        return request
     }
 
-    func percentOptions() -> NumberOptions {
-        var options = NumberOptions()
-        options.precision = .unlimited
-        options.unit = .percent
-        return options
-    }
-
-    func scientificOptions(_ engineering: Bool) -> NumberOptions {
-        var options = NumberOptions()
-        options.notation = .scientific(engineering: engineering)
-        return options
+    /// For percentages: the locale's percent pattern.
+    package static var percent: NumberWriterRequest {
+        var request = NumberWriterRequest()
+        request.patternItem = 1
+        return request
     }
 }

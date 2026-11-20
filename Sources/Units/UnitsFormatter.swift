@@ -4,6 +4,7 @@
 
 import ICU4S
 import Numbers
+import NumberSkeletons
 
 /// Writes a number with a unit: "5 m", "5m", "5 meters".
 public struct UnitsFormatter: Sendable {

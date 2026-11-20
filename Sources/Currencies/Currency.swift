@@ -68,6 +68,12 @@ struct CurrencyData: CurrencyFacts {
         pluralNames[PluralCategory.allCases.firstIndex(of: category) ?? 5] ?? pluralNames[5] ?? displayName ?? code
     }
 
+    /// The pattern of the name with a number for each plural form: the locale's pattern for a number and a name ("{0} {1}")
+    /// with the name of the form.
+    var namePatterns: [String?] {
+        PluralCategory.allCases.map { form in unitPattern(form).map { $0.replacing("{1}", with: name(form)) } }
+    }
+
     func unitPattern(_ category: PluralCategory) -> String? {
         unitPatterns[PluralCategory.allCases.firstIndex(of: category) ?? 5] ?? unitPatterns[5]
     }
@@ -84,42 +90,6 @@ struct CurrencyData: CurrencyFacts {
         let lowest = quantity.magnitude - quantity.precision + 1
         for power in stride(from: quantity.magnitude, through: lowest, by: -1) { mantissa = mantissa * 10 + UInt64(quantity.digit(power)) }
         return .increment(mantissa, magnitude: lowest, minFraction: max(0, -lowest))
-    }
-}
-
-extension CurrencyFormat {
-    // A currency is a value that the code names (`.eur`): the tool sees it and ships the names of this currency.
-    // The functions with `currencyCode:` take the 3 letters at run time; then the configuration of the app lists
-    // the currencies to ship.
-
-    /// A formatter of amounts in a currency that the code names, in a locale that the code names.
-    public func formatter(currency: CurrencyIdentifier, _ options: NumberOptions = NumberOptions(), in locale: LocaleIdentifier) -> NumberOptionsFormatter {
-        resolve(String(cString: currency.code), options, String(cString: locale.identifier))
-    }
-
-    /// A formatter of amounts in a currency that the code names, in a locale that is known only at run time.
-    public func formatter(currency: CurrencyIdentifier, _ options: NumberOptions = NumberOptions(), inLocaleIdentifier identifier: String) -> NumberOptionsFormatter {
-        resolve(String(cString: currency.code), options, identifier)
-    }
-
-    /// A formatter of amounts in a currency that is known only at run time ("EUR").
-    /// `currencyCode`: nil when the settings already have a currency.
-    public func formatter(currencyCode: String?, _ options: NumberOptions = NumberOptions(), in locale: LocaleIdentifier) -> NumberOptionsFormatter {
-        resolve(currencyCode, options, String(cString: locale.identifier))
-    }
-
-    /// A formatter of amounts in a currency and a locale that are known only at run time.
-    public func formatter(currencyCode: String?, _ options: NumberOptions = NumberOptions(), inLocaleIdentifier identifier: String) -> NumberOptionsFormatter {
-        resolve(currencyCode, options, identifier)
-    }
-
-    package func resolve(_ currency: String?, _ given: NumberOptions, _ locale: String) -> NumberOptionsFormatter {
-        var options = given
-        if let currency { options.unit = .currency(currency) }
-        return NumberOptionsFormatter(numbers: NumbersTable(table: TableReader(table: self.numbers, locales: self.locales, kind: 3, name: "numbers")),
-                                  locale: locale, options: options,
-                                  plurals: TableReader(table: self.plurals, locales: self.locales, kind: 7, name: "plurals"),
-                                  currency: currencyFacts(TableReader(table: self.currencies, locales: self.locales, kind: 9, name: "currencies"), locale: locale))
     }
 }
 
@@ -181,8 +151,10 @@ extension CurrencyFormat {
 
 /// Writes an amount of money: "€1,234.50", "1.234,50 €", or with the name "1,234.50 euros". The number is written as it
 /// is: the caller rounds it to the digits of the currency. ICU4X's CurrencyFormatter (short and narrow) and
-/// LongCurrencyFormatter (long), decision 109.
-public struct CurrencyFormatter: Sendable {
+/// Writes an amount of money: "€1,234.50", "1.234,50 €", or with the name "1,234.50 euros". The number is written as it
+/// is: the caller rounds it to the digits of the currency. ICU4X's CurrencyFormatter (short and narrow) and
+/// LongCurrencyFormatter (long), decision 109. Made of the writer of the core (decision 117).
+public struct CurrencyFormatter: Sendable, NumberPiecesWriter {
     public enum Width: Sendable, Hashable {
         /// The symbol of the locale: "$", "US$". The default.
         case short
@@ -192,44 +164,64 @@ public struct CurrencyFormatter: Sendable {
         case long
     }
 
-    /// The formatter of the lower layer, in a box: a copy of this formatter is one reference (a struct of the size of
-    /// NumberOptionsFormatter would give every app large code to copy it).
-    let storage: NumberFormatterBox
-    package var base: NumberOptionsFormatter { storage.value }
+    package let writer: NumberWriter
+    let currency: CurrencyData
+    let width: Width
+    let pluralRules: CompiledPluralRules?
+    package let pluralRanges: String
 
-    init(base: NumberOptionsFormatter) { storage = NumberFormatterBox(base) }
+    public func format(_ number: DecimalNumber) -> String { text(pieces(number.quantity, approximately: false)) }
 
-    public func format(_ number: DecimalNumber) -> String { base.format(number) }
+    package func pieces(_ input: DecimalQuantity, approximately: Bool) -> NumberPieces {
+        var value = input
+        value.minInteger = max(value.minInteger, 1)
+        var pieces = writer.pieces(value, approximately: approximately)
+        // The name of the currency, in the plural form of the number, with the locale's pattern for a number and a name.
+        if width == .long {
+            pieces.outer = currency.namePatterns
+            let category = value.isNaN || value.isInfinite ? .other : pluralRules?.category(value.pluralOperands()) ?? .other
+            pieces.outerCategory = PluralCategory.allCases.firstIndex(of: category) ?? 5
+        }
+        return pieces
+    }
+
+    package func assemble(_ pieces: NumberPieces) -> String { writer.assemble(pieces) }
 }
 
 extension CurrencyFormat {
     /// A formatter of amounts in a currency that the code names (`.eur`).
     public func currencyFormatter(currency: CurrencyIdentifier, width: CurrencyFormatter.Width = .short, in locale: LocaleIdentifier) -> CurrencyFormatter {
-        CurrencyFormatter(base: resolve(String(cString: currency.code), currencyOptions(width), String(cString: locale.identifier)))
+        currencyFormatter(String(cString: currency.code), width, String(cString: locale.identifier))
     }
 
     public func currencyFormatter(currency: CurrencyIdentifier, width: CurrencyFormatter.Width = .short, inLocaleIdentifier identifier: String) -> CurrencyFormatter {
-        CurrencyFormatter(base: resolve(String(cString: currency.code), currencyOptions(width), identifier))
+        currencyFormatter(String(cString: currency.code), width, identifier)
     }
 
     /// A formatter of amounts in a currency that is known only at run time ("EUR").
     public func currencyFormatter(currencyCode: String, width: CurrencyFormatter.Width = .short, in locale: LocaleIdentifier) -> CurrencyFormatter {
-        CurrencyFormatter(base: resolve(currencyCode, currencyOptions(width), String(cString: locale.identifier)))
+        currencyFormatter(currencyCode, width, String(cString: locale.identifier))
     }
 
     public func currencyFormatter(currencyCode: String, width: CurrencyFormatter.Width = .short, inLocaleIdentifier identifier: String) -> CurrencyFormatter {
-        CurrencyFormatter(base: resolve(currencyCode, currencyOptions(width), identifier))
+        currencyFormatter(currencyCode, width, identifier)
     }
 
-    func currencyOptions(_ width: CurrencyFormatter.Width) -> NumberOptions {
-        var options = NumberOptions()
-        options.precision = .unlimited
-        options.currencyWidth = width == .short ? .short : width == .narrow ? .narrow : .fullName
-        return options
+    func currencyFormatter(_ code: String, _ width: CurrencyFormatter.Width, _ locale: String) -> CurrencyFormatter {
+        let table = TableReader(table: self.currencies, locales: self.locales, kind: 9, name: "currencies")
+        let currency = CurrencyData(table: table, start: LocaleStart(table: table, kind: "currencies", identifier: locale).start, code: code)
+        // The pattern of a currency, or with the name of the currency the pattern of a number (as the lower layer).
+        var request = NumberWriterRequest()
+        request.patternItem = width == .long ? 0 : 3
+        request.currency = currency
+        request.currencyWidth = width == .short ? .short : width == .narrow ? .narrow : .fullName
+        let writer = NumberWriter(numbers: NumbersTable(table: TableReader(table: self.numbers, locales: self.locales, kind: 3, name: "numbers")),
+                                  locale: locale, request)
+        let plurals = pluralRulesAndRanges(TableReader(table: self.plurals, locales: self.locales, kind: 7, name: "plurals"), locale: locale)
+        return CurrencyFormatter(writer: writer, currency: currency, width: width, pluralRules: plurals.rules, pluralRanges: plurals.ranges)
     }
 }
 
-// One form of each initializer (decision 112; see Numbers/FormatterInitializers.swift).
 extension CurrencyFormatter {
     /// A currency by its 3 letters ("EUR"), known at run time or not.
     @_alwaysEmitIntoClient
@@ -256,4 +248,4 @@ extension CurrencyFormatter {
 
 }
 
-extension CurrencyFormatter { public var isComplete: Bool { base.isComplete && base.missing.isEmpty } }
+extension CurrencyFormatter { public var isComplete: Bool { writer.isComplete } }

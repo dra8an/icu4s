@@ -1,0 +1,313 @@
+// The lower layer's number formatter: ICU4C's NumberFormatter with all its settings (NumberOptions), from a skeleton,
+// a DecimalFormat pattern or a style of the locale (i18n/number_formatimpl.cpp, number_rounding.cpp, number_scientific.cpp,
+// number_longnames.cpp), so that the text is ICU4C's. It writes with the writer of the core (NumberWriter), as the small
+// formatters do (decision 117): here are only the steps that the settings add: the scale, the rounding of the settings,
+// the notations, the names of a currency, the patterns of a unit, the padding.
+
+import CData
+import ICU4S
+import Numbers
+
+public struct NumberOptionsFormatter: Sendable, NumberPiecesWriter {
+    public let options: NumberOptions
+    /// The writer of the digits and the text around them.
+    package let writer: NumberWriter
+    /// The locale that the caller asked for, in canonical form.
+    public var requestedLocale: String { writer.requestedLocale }
+    /// True when the data has all that the full data has for the locale.
+    public var isComplete: Bool { writer.isComplete }
+    /// The numbering system of the digits, for example "latn".
+    public var numberingSystem: String { writer.numberingSystem }
+
+    /// A formatter of a style (ICU4C's NumberFormat) whose numbering system is written by rules ("hant", "armn"):
+    /// the rules, which write the whole number, as ICU4C's rule-based number format. A skeleton or a pattern has the
+    /// digits of ASCII for such a system, as ICU4C's NumberFormatter and DecimalFormat.
+    let rules: (text: String, symbols: String)?
+    /// The same for a system that the library writes by hand (roman, hebr, ...): its digits, for whole numbers.
+    let byHand: Digits?
+    /// For compact notation: the patterns (the module CompactNumbers), and the plural rules that choose among them.
+    let compact: (any CompactFacts)?
+    package let pluralRules: CompiledPluralRules?
+    /// For an amount of money: the symbols, the names and the digits of the currency (the module Currencies).
+    let currency: (any CurrencyFacts)?
+    /// What the formatter cannot do, because its data does not have it: "compact notation" for a formatter
+    /// that is not from `CompactNumberFormat`. Such a formatter writes the number in simple notation.
+    public package(set) var missing: [String]
+    /// For a unit of measure: the pattern for each plural form ("{0} meters"), from the product Units.
+    package var unitPatterns: [String?]?
+    /// For a unit that is converted before it is written (a mixed unit, the unit of a region for a usage), from the
+    /// product Units: it takes the number, and gives the number to write, the pattern of the unit or units
+    /// around it ("5 ft, {0} in"), and a precision when the unit has one of its own.
+    package var unitConversion: (@Sendable (Double, NumberOptionsFormatter) -> (value: Double, pattern: String?, precision: NumberPrecision?))?
+    /// The pattern around the number, and the precision, that a conversion gave for one number.
+    var convertedPattern: String?
+    package var convertedPrecision: NumberPrecision?
+    /// For the formatters of a DecimalNumber (decision 109): the number is written as it is, with the digits and the
+    /// zeros that it shows, and no rounding.
+    package var writesAsIs = false
+    /// The plural ranges of the locale (3 digits for each pair of plural forms: start, end, result; DataBuild/kind_plurals.py).
+    package internal(set) var pluralRanges = ""
+    /// The pattern of a range of numbers in the locale ("{0}–{1}").
+    package var rangePattern: String { writer.rangePattern }
+
+    /// `compact`: makes the compact patterns for a numbering system, the long style or not, and for an amount of money
+    /// or not (the module CompactNumbers). `currency`: makes the facts of a currency by its code (the module Currencies).
+    package init(numbers: NumbersTable, locale: String, options given: NumberOptions,
+                 compact makeCompact: ((_ system: String, _ long: Bool, _ forCurrency: Bool) -> (any CompactFacts)?)? = nil,
+                 plurals: TableReader? = nil, currency makeCurrency: ((String) -> (any CurrencyFacts)?)? = nil) {
+        var options = given
+        var currency: (any CurrencyFacts)?
+        if case .currency(let code) = options.unit, let makeCurrency { currency = makeCurrency(code) }
+        self.currency = currency
+        let place = LocaleStart(table: numbers.table, kind: "numbers", identifier: locale)
+        let (system, found) = NumberWriter.system(numbers, locale: locale, requested: options.numberingSystem)
+        // A pattern or a style of the locale: its properties become settings (NumberStyle.swift).
+        if let resolver = options.resolver {
+            var hasCurrency = false
+            if case .currency = options.unit { hasCurrency = true }
+            let context = NumberOptionsContext(
+                localePattern: { item in (item >= 3 ? currency?.ownPattern : nil) ?? numbers.pattern(item, system: system, from: place.start) },
+                currencyDigits: { cash in currency.map { $0.digits[cash ? 2 : 0] } ?? 2 }, hasCurrency: hasCurrency)
+            resolver(&options, context)
+        }
+        self.options = options
+        rules = options.patternStyle != nil ? found.rules : nil
+        // `system` is the one that is written (latn for a system with no digits); `found.system` the one asked for.
+        byHand = options.patternStyle != nil && found.digits == nil && found.rules == nil && found.isSupported && found.system != "latn" ? found : nil
+        // The pattern of the locale for the kind of number: a currency with its name has the pattern of a plain number
+        // (but a pattern of the currency itself also then, as in ICU4C).
+        var request = NumberWriterRequest()
+        request.numberingSystem = options.numberingSystem
+        switch options.unit {
+        case .none, .measure: request.patternItem = 0
+        // A percentage with its name, or in compact notation, is a unit of measure (as in ICU4C).
+        case .percent, .permille: request.patternItem = options.isUnitOfMeasure ? 0 : 1
+        case .currency: request.patternItem = currency == nil || options.currencyWidth == .fullName ? 0 : options.sign.isAccounting ? 4 : 3
+        }
+        request.currency = currency
+        request.currencyWidth = options.currencyWidth
+        request.patternOverride = options.affixPattern
+        request.grouping = options.grouping
+        var isCompact = false
+        if case .compact = options.notation { isCompact = true }
+        request.isCompact = isCompact
+        request.groupingAsDecimalFormat = options.groupingAsDecimalFormat
+        request.patternGrouping = options.patternGrouping
+        writer = NumberWriter(numbers: numbers, locale: locale, request)
+        // Compact notation.
+        var compact: (any CompactFacts)?, pluralRules: CompiledPluralRules?
+        if case .compact(let long) = options.notation, let makeCompact {
+            // An amount of money has compact patterns of its own ("$0K"), but not with the name of the currency.
+            compact = makeCompact(writer.numberingSystem, long, currency != nil && options.currencyWidth != .fullName)
+        }
+        if let plurals, compact != nil || currency != nil || options.isUnitOfMeasure || options.selectsPluralForms {
+            (pluralRules, pluralRanges) = pluralRulesAndRanges(plurals, locale: locale)
+        }
+        self.compact = compact
+        self.pluralRules = pluralRules
+        var missing: [String] = []
+        if isCompact && compact == nil { missing.append("compact notation") }
+        // A unit of measure: the product Units gives the patterns, and takes this away.
+        if options.isUnitOfMeasure { missing.append("units") }
+        if case .currency = options.unit, currency == nil { missing.append("currencies") }
+        self.missing = missing
+    }
+
+    /// The text of a number. Empty when it would have more than 999,999 digits before or after the decimal separator
+    /// (a scale of 1e200000000), where ICU4C gives an error.
+    public func format(_ value: Double) -> String { format(DecimalQuantity(value)) }
+    public func format(_ value: Int) -> String { format(DecimalQuantity(value)) }
+
+    /// A number in decimal notation, with every digit of it: "1234567890.0123456789". nil when the text is not a number,
+    /// or when the number would have more than 999,999 digits before or after the decimal separator ("1e220000000"),
+    /// where ICU4C gives an error (U_ILLEGAL_ARGUMENT_ERROR).
+    public func format(decimal text: String) -> String? { DecimalQuantity(decimal: text).flatMap(formatChecked) }
+
+    // ------------------------------------------------------------ rounding
+
+    /// RoundingImpl::apply of ICU4C, with the precision of the settings, of a conversion, of compact notation or of the
+    /// currency.
+    package func round(_ value: inout DecimalQuantity) {
+        if writesAsIs { return }
+        var precision = convertedPrecision ?? options.precision ?? .fraction(min: 0, max: 6)
+        if options.precision == nil && convertedPrecision == nil {
+            if compact != nil {
+                precision = compactPrecision
+            } else if currency != nil {
+                precision = .currency(cash: false)
+            }
+        }
+        if case .currency(let cash) = precision { precision = currency?.precision(cash: cash) ?? .fraction(min: 2, max: 2) }
+        applyPrecision(precision, to: &value, mode: options.roundingMode, hideTrailingZerosIfWhole: options.hideTrailingZerosIfWhole)
+    }
+
+    // ------------------------------------------------------------ the text
+
+    /// A number as the formatter rounds it, for a conversion that needs it before the number is written.
+    package func rounded(_ value: Double, precision: NumberPrecision?) -> Double {
+        var copy = self
+        copy.convertedPrecision = precision
+        var quantity = DecimalQuantity(value)
+        copy.round(&quantity)
+        return quantity.doubleValue
+    }
+
+    /// The plural form of a number as the formatter rounds it; "other" for a number that is not finite.
+    package func pluralCategory(ofRounded value: Double, precision: NumberPrecision?) -> PluralCategory {
+        if value.isNaN || value.isInfinite { return .other }
+        var copy = self
+        copy.convertedPrecision = precision
+        var quantity = DecimalQuantity(value)
+        copy.round(&quantity)
+        return pluralRules?.category(quantity.pluralOperands()) ?? .other
+    }
+
+    /// The plural form of a DecimalNumber as it is shown (its zeros count); "other" without plural rules.
+    package func pluralCategory(of number: DecimalNumber) -> PluralCategory {
+        pluralRules?.category(number.quantity.pluralOperands()) ?? .other
+    }
+
+    /// The plural form of a whole number.
+    package func pluralCategory(of value: Int) -> PluralCategory {
+        pluralRules?.category(DecimalQuantity(value).pluralOperands()) ?? .other
+    }
+
+    package func format(_ input: DecimalQuantity) -> String { formatChecked(input) ?? "" }
+
+    /// A DecimalNumber as it is (see `writesAsIs`); a formatter whose own settings round (compact notation) rounds it.
+    /// `approximately`: with the approximately sign of the locale ("~5%").
+    package func format(_ number: DecimalNumber, asIs: Bool = true, approximately: Bool = false) -> String {
+        var copy = self
+        copy.writesAsIs = asIs
+        // A notation that moves the digits (scientific, compact) has its own digits: the zeros that the number shows
+        // before and after its digits do not count.
+        let quantity = asIs ? number.quantity : number.quantity.unpadded
+        if approximately {
+            let made = copy.pieces(quantity, approximately: true)
+            return made.tooManyDigits ? "" : copy.assemble(made)
+        }
+        return copy.format(quantity)
+    }
+
+    /// The text, or nil for a number with too many digits (see `NumberPieces.maxDigits`).
+    func formatChecked(_ input: DecimalQuantity) -> String? {
+        if let rules, let text = Digits.byRules(input.doubleValue, rules: rules.text, symbols: rules.symbols) { return text }
+        if let byHand, let whole = Int(exactly: input.doubleValue), whole >= 0 { return byHand.text(whole) }
+        if let unitConversion {
+            let converted = unitConversion(input.doubleValue, self)
+            var plain = self
+            plain.unitConversion = nil
+            plain.unitPatterns = nil
+            plain.convertedPattern = converted.pattern
+            plain.convertedPrecision = converted.precision
+            return plain.formatChecked(DecimalQuantity(converted.value))
+        }
+        let made = pieces(input, approximately: false)
+        return made.tooManyDigits ? nil : assemble(made)
+    }
+
+    /// The pieces of one formatted number, as ICU4C's NumberFormatterImpl has them before it joins them: the digits, the
+    /// exponent (the inner modifier), the prefix and the suffix of the pattern (the middle one), the pattern of a unit or
+    /// a currency name (the outer one). `approximately`: with the approximately sign ("~5").
+    package func pieces(_ input: DecimalQuantity, approximately: Bool = false) -> NumberPieces {
+        if let unitConversion {
+            let converted = unitConversion(input.doubleValue, self)
+            var plain = self
+            plain.unitConversion = nil
+            plain.unitPatterns = nil
+            plain.convertedPattern = converted.pattern
+            plain.convertedPrecision = converted.precision
+            return plain.pieces(DecimalQuantity(converted.value), approximately: approximately)
+        }
+        var value = input
+        if !value.isNaN && !value.isInfinite {
+            value.adjustMagnitude(options.scalePowerOfTen)
+            if let factor = options.scaleFactor.flatMap(DecimalQuantity.init(decimal:)) { value.multiply(by: factor) }
+        }
+        var exponentText = ""
+        var pattern = writer.pattern
+        var omitsNumber = false
+        // The name of a currency depends on the plural form of the number as it is rounded, before a compact notation moves it.
+        var nameOperands: PluralOperands?
+        if (currency != nil && options.currencyWidth == .fullName) || unitPatterns != nil, options.notation == .simple || compact != nil {
+            var copy = value
+            round(&copy)
+            nameOperands = copy.pluralOperands()
+        }
+        // A pattern with the name of the currency in it ("#,##0.00 ¤¤¤"): the name in the plural form of the rounded number.
+        var affixSymbols = writer.affixSymbols
+        if let currency, [pattern.positive.prefix, pattern.positive.suffix, pattern.negative?.prefix ?? "", pattern.negative?.suffix ?? ""]
+            .contains(where: { $0.contains("\u{A4}\u{A4}\u{A4}") }) {
+            var copy = value
+            round(&copy)
+            let category = copy.isNaN || copy.isInfinite ? .other : pluralRules?.category(copy.pluralOperands()) ?? .other
+            affixSymbols.currency[2] = currency.name(category)
+        }
+        switch options.notation {
+        case .simple:
+            round(&value)
+        case .compact:
+            // The module CompactNumbers moves and rounds the number, and gives the pattern for it.
+            guard let compact, !value.isNaN, !value.isInfinite else { round(&value); break }
+            let found = compact.apply(&value, round: { self.round(&$0) }, rules: pluralRules)
+            if let parsed = found.pattern { (pattern, omitsNumber) = (parsed, found.omitsNumber) }
+        case .scientific(let engineering, let minExponentDigits, let exponentSign):
+            var zeroFraction: Int?
+            if case .significant(let minSignificant, _)? = options.precision {
+                zeroFraction = max(0, minSignificant - (options.scientificInterval ?? 1))
+            }
+            exponentText = writer.scientific(&value, interval: options.scientificInterval ?? (engineering ? 3 : 1), requireMinInteger: options.requireMinInteger,
+                                             zeroFraction: zeroFraction, minExponentDigits: minExponentDigits, exponentSign: exponentSign,
+                                             round: { self.round(&$0) })
+        }
+        // The width of the whole part.
+        value.minInteger = max(value.minInteger, options.minIntegerDigits)
+        if let maximum = options.maxIntegerDigits { value.applyMaxInteger(maximum) }
+        var pieces = writer.pieces(value, pattern: pattern, affixSymbols: affixSymbols, sign: options.sign, approximately: approximately,
+                                   perMille: options.unit == .permille, dropCurrencySigns: currency != nil && options.currencyWidth == .hidden,
+                                   decimalSeparatorAlways: options.decimalSeparatorAlways)
+        (pieces.exponent, pieces.exponentValue) = (exponentText, exponentText.isEmpty ? nil : value.exponent)
+        if omitsNumber { (pieces.number, pieces.exponent) = ("", "") }
+        // The name of the currency, with the pattern of the locale for a number and a name: "{0} {1}"; or the pattern of
+        // a unit of measure ("{0} meters"); for each plural form, and the form of this number.
+        let category = value.isNaN || value.isInfinite ? .other : pluralRules?.category(nameOperands ?? value.pluralOperands()) ?? .other
+        pieces.outerCategory = PluralCategory.allCases.firstIndex(of: category) ?? 5
+        if let currency, options.currencyWidth == .fullName { pieces.outer = currency.namePatterns }
+        if let convertedPattern { pieces.outer = Array(repeating: convertedPattern, count: 6) }
+        if let unitPatterns { pieces.outer = (0..<6).map { unitPatterns[$0] ?? unitPatterns[5] } }
+        return pieces
+    }
+
+    /// One number from its pieces, with the padding of the settings.
+    package func assemble(_ pieces: NumberPieces) -> String { writer.assemble(pieces, padding: options.padding) }
+
+    /// One number from its pieces, without padding when `padded` is false (the ends of a range).
+    package func assemble(_ pieces: NumberPieces, padded: Bool) -> String { writer.assemble(pieces, padding: padded ? options.padding : nil) }
+}
+
+extension NumberFormat {
+    // The public functions call `resolve`, which is internal, so the object files of an app show which of
+    // them the app uses (see the same note in DateFormat.swift).
+
+    /// A formatter of numbers in a locale that the code names.
+    public func formatter(_ options: NumberOptions = NumberOptions(), in locale: LocaleIdentifier) -> NumberOptionsFormatter {
+        resolve(options, String(cString: locale.identifier))
+    }
+
+    /// A formatter of numbers in a locale that is known only at run time.
+    public func formatter(_ options: NumberOptions = NumberOptions(), inLocaleIdentifier identifier: String) -> NumberOptionsFormatter {
+        resolve(options, identifier)
+    }
+
+    package func resolve(_ options: NumberOptions, _ locale: String) -> NumberOptionsFormatter {
+        let table = TableReader(table: self.numbers, locales: self.locales, kind: 3, name: "numbers")
+        return NumberOptionsFormatter(numbers: NumbersTable(table: table), locale: locale, options: options)
+    }
+}
+
+/// A formatter of the lower layer, shared by the copies of a small formatter that is made of one (UnitsFormatter): a copy
+/// is one reference, not the copy of a large struct.
+package final class NumberFormatterBox: Sendable {
+    package let value: NumberOptionsFormatter
+    package init(_ value: NumberOptionsFormatter) { self.value = value }
+}

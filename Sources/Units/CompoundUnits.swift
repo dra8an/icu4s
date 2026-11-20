@@ -5,6 +5,7 @@
 
 import ICU4S
 import Numbers
+import NumberSkeletons
 
 /// The texts of a unit: the patterns for the 6 plural forms, and the "per" pattern.
 struct UnitTexts {

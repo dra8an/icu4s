@@ -51,12 +51,12 @@ let package = Package(
         // an app refers to it only when the app has such a system.
         .target(name: "RuleNumbers"),
         // Ranges of numbers ("3–5 kg"): a product of its own (decision 74).
-        .target(name: "NumberRanges", dependencies: ["ICU4S", "Numbers", "CompactNumbers", "Currencies"]),
+        .target(name: "NumberRanges", dependencies: ["ICU4S", "Numbers", "CompactNumbers", "Currencies", "NumberSkeletons"]),
         // Numbers with a unit of measure. A product of its own, as number formatting is.
         .target(name: "Units", dependencies: ["ICU4S", "Numbers", "CompactNumbers", "NumberSkeletons", "CData"]),
         // Units as values, with ICU4C's operations on them (product, reciprocal, prefixes): a product of its own.
         .target(name: "MeasureUnits", dependencies: ["ICU4S", "Units", "CData"]),
-        .target(name: "RelativeDates", dependencies: ["ICU4S", "Numbers", "CData"]),
+        .target(name: "RelativeDates", dependencies: ["ICU4S", "Numbers", "NumberSkeletons", "CData"]),
         // The relative styles of the date format ("today, 10:30"), and date intervals ("Jan 10 – 20"): products of their
         // own, so that an app that formats only dates does not carry their code.
         .target(name: "RelativeDateStyles", dependencies: ["ICU4S", "CData"]),

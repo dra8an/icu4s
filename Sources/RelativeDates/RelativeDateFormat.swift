@@ -5,6 +5,7 @@
 import CData
 import ICU4S
 import Numbers
+import NumberSkeletons
 
 /// The width of the texts (UDateRelativeDateTimeFormatterStyle): "in 3 days", "in 3 days" (short: "in 3 days" in English,
 /// "in 3 Tagen" / "in 3 Tg." in German), "in 3d".

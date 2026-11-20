@@ -8,17 +8,17 @@ import Currencies
 import ICU4S
 import Numbers
 
-extension NumberOptionsFormatter {
+extension NumberPiecesWriter {
+    /// A range of 2 DecimalNumbers. `asIs`: the formatter writes a number as it is (else it rounds it, as compact
+    /// notation does, and the zeros that a number shows do not count).
     func formatRange(_ first: DecimalNumber, _ second: DecimalNumber, asIs: Bool, collapse: RangeCollapse,
                      identityFallback: RangeIdentityFallback) -> String {
-        var copy = self
-        copy.writesAsIs = asIs
         let (a, b) = asIs ? (first.quantity, second.quantity) : (first.quantity.unpadded, second.quantity.unpadded)
-        if copy.pieces(a).tooManyDigits || copy.pieces(b).tooManyDigits { return "" }
+        if pieces(a, approximately: false).tooManyDigits || pieces(b, approximately: false).tooManyDigits { return "" }
         // Written as they are, 2 numbers are equal when they are shown the same ("5" and "5.0" are a range, "5–5.0");
         // rounded by the notation, when their values are.
         let equal = asIs ? first == second : a.hasSameValue(as: b)
-        return copy.formatRange(a, b, equalBeforeRounding: equal, collapse: collapse, identityFallback: identityFallback)
+        return formatRange(a, b, equalBeforeRounding: equal, collapse: collapse, identityFallback: identityFallback)
     }
 }
 
@@ -26,7 +26,7 @@ extension DecimalFormatter {
     /// A range of 2 numbers: "3–5", "~5".
     public func formatRange(_ first: DecimalNumber, _ second: DecimalNumber, collapse: RangeCollapse = .auto,
                             identityFallback: RangeIdentityFallback = .approximately) -> String {
-        base.formatRange(first, second, asIs: true, collapse: collapse, identityFallback: identityFallback)
+        formatRange(first, second, asIs: true, collapse: collapse, identityFallback: identityFallback)
     }
 }
 
@@ -34,7 +34,7 @@ extension PercentFormatter {
     /// A range of 2 percentages: "3–5%". The display of the formatter is not used: the range has its own signs.
     public func formatRange(_ first: DecimalNumber, _ second: DecimalNumber, collapse: RangeCollapse = .auto,
                             identityFallback: RangeIdentityFallback = .approximately) -> String {
-        base.formatRange(first, second, asIs: true, collapse: collapse, identityFallback: identityFallback)
+        formatRange(first, second, asIs: true, collapse: collapse, identityFallback: identityFallback)
     }
 }
 
@@ -42,7 +42,7 @@ extension CompactDecimalFormatter {
     /// A range of 2 numbers in compact notation: "3K–5M", "3–5K" (with `collapse: .all`).
     public func formatRange(_ first: DecimalNumber, _ second: DecimalNumber, collapse: RangeCollapse = .auto,
                             identityFallback: RangeIdentityFallback = .approximately) -> String {
-        base.formatRange(first, second, asIs: false, collapse: collapse, identityFallback: identityFallback)
+        formatRange(first, second, asIs: false, collapse: collapse, identityFallback: identityFallback)
     }
 }
 
@@ -50,6 +50,6 @@ extension CurrencyFormatter {
     /// A range of 2 amounts: "€3–5", "3–5 euros".
     public func formatRange(_ first: DecimalNumber, _ second: DecimalNumber, collapse: RangeCollapse = .auto,
                             identityFallback: RangeIdentityFallback = .approximately) -> String {
-        base.formatRange(first, second, asIs: true, collapse: collapse, identityFallback: identityFallback)
+        formatRange(first, second, asIs: true, collapse: collapse, identityFallback: identityFallback)
     }
 }

@@ -51,6 +51,6 @@ extension ScientificFormatter {
 
 // Whether the data has all that the full data has for the locale (and the currency): a locale that the data does not have
 // is written with its parent's data or root's, a currency with its code.
-extension DecimalFormatter { public var isComplete: Bool { base.isComplete } }
-extension PercentFormatter { public var isComplete: Bool { base.isComplete } }
-extension ScientificFormatter { public var isComplete: Bool { base.isComplete } }
+extension DecimalFormatter { public var isComplete: Bool { writer.isComplete } }
+extension PercentFormatter { public var isComplete: Bool { writer.isComplete } }
+extension ScientificFormatter { public var isComplete: Bool { writer.isComplete } }

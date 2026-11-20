@@ -6,6 +6,7 @@ import CData
 import CompactNumbers
 import ICU4S
 import Numbers
+import NumberSkeletons
 
 /// The unit data of a locale.
 package struct UnitData {

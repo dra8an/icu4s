@@ -7,31 +7,59 @@ import Numbers
 
 /// Writes a number in compact notation: "1.2K", or long "1.2 thousand". The number is rounded as ICU4X and ICU4C do it:
 /// to a whole number of the unit, or to 2 significant digits. ICU4X's CompactDecimalFormatter.
-public struct CompactDecimalFormatter: Sendable {
-    /// The formatter of the lower layer, in a box: a copy of this formatter is one reference (a struct of the size of
-    /// NumberOptionsFormatter would give every app large code to copy it).
-    let storage: NumberFormatterBox
-    package var base: NumberOptionsFormatter { storage.value }
+public struct CompactDecimalFormatter: Sendable, NumberPiecesWriter {
+    package let writer: NumberWriter
+    /// The compact patterns of the locale; nil when the data has none (then the number is written in simple notation).
+    let compact: CompactData?
+    let pluralRules: CompiledPluralRules?
+    package let pluralRanges: String
 
-    init(base: NumberOptionsFormatter) { storage = NumberFormatterBox(base) }
+    public func format(_ number: DecimalNumber) -> String {
+        // The notation has its own digits: the zeros that the number shows before and after its digits do not count.
+        text(pieces(number.quantity.unpadded, approximately: false))
+    }
 
-    public func format(_ number: DecimalNumber) -> String { base.format(number, asIs: false) }
+    package func pieces(_ input: DecimalQuantity, approximately: Bool) -> NumberPieces {
+        var value = input
+        var pattern = writer.pattern, omitsNumber = false
+        // As the lower layer: the rounding of compact notation, or the default one when there are no patterns.
+        let precision = compact == nil ? NumberPrecision.fraction(min: 0, max: 6) : compactPrecision
+        let round: (inout DecimalQuantity) -> Void = { applyPrecision(precision, to: &$0, mode: .halfEven, hideTrailingZerosIfWhole: false) }
+        if let compact, !value.isNaN, !value.isInfinite {
+            let found = compact.apply(&value, round: round, rules: pluralRules)
+            if let parsed = found.pattern { (pattern, omitsNumber) = (parsed, found.omitsNumber) }
+        } else {
+            round(&value)
+        }
+        value.minInteger = max(value.minInteger, 1)
+        var pieces = writer.pieces(value, pattern: pattern, approximately: approximately)
+        if omitsNumber { pieces.number = "" }
+        return pieces
+    }
+
+    package func assemble(_ pieces: NumberPieces) -> String { writer.assemble(pieces) }
 }
 
 extension CompactNumberFormat {
     /// A formatter of numbers in compact notation: short ("1.2K") or long ("1.2 thousand").
     public func compactDecimalFormatter(long: Bool = false, in locale: LocaleIdentifier) -> CompactDecimalFormatter {
-        CompactDecimalFormatter(base: resolve(compactOptions(long), String(cString: locale.identifier)))
+        compactDecimalFormatter(long, String(cString: locale.identifier))
     }
 
     public func compactDecimalFormatter(long: Bool = false, inLocaleIdentifier identifier: String) -> CompactDecimalFormatter {
-        CompactDecimalFormatter(base: resolve(compactOptions(long), identifier))
+        compactDecimalFormatter(long, identifier)
     }
 
-    func compactOptions(_ long: Bool) -> NumberOptions {
-        var options = NumberOptions()
-        options.notation = .compact(long: long)
-        return options
+    func compactDecimalFormatter(_ long: Bool, _ locale: String) -> CompactDecimalFormatter {
+        var request = NumberWriterRequest()
+        request.isCompact = true
+        let writer = NumberWriter(numbers: NumbersTable(table: TableReader(table: self.numbers, locales: self.locales, kind: 3, name: "numbers")),
+                                  locale: locale, request)
+        let table = TableReader(table: self.compact, locales: self.locales, kind: 8, name: "numbers/compact")
+        let compact = CompactData(table: table, start: LocaleStart(table: table, kind: "numbers/compact", identifier: locale).start,
+                                  system: writer.numberingSystem, long: long, currency: false)
+        let plurals = compact == nil ? nil : pluralRulesAndRanges(TableReader(table: self.plurals, locales: self.locales, kind: 7, name: "plurals"), locale: locale)
+        return CompactDecimalFormatter(writer: writer, compact: compact, pluralRules: plurals?.rules, pluralRanges: plurals?.ranges ?? "")
     }
 }
 
@@ -48,4 +76,4 @@ extension CompactDecimalFormatter {
 
 }
 
-extension CompactDecimalFormatter { public var isComplete: Bool { base.isComplete && base.missing.isEmpty } }
+extension CompactDecimalFormatter { public var isComplete: Bool { writer.isComplete && compact != nil } }
