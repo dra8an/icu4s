@@ -30,6 +30,8 @@ package struct DecimalQuantity: Sendable {
     /// The power of 10 of the least significant digit. 0 for the value zero.
     private(set) var scale = 0
     var isNegative = false
+    /// A plus sign (DecimalNumber's sign `.positive`): the formatter writes it as with the sign display `.always`.
+    var plusSign = false
     var isInfinite = false
     var isNaN = false
     /// The fewest digits to show before and after the decimal point.
@@ -306,6 +308,20 @@ package struct DecimalQuantity: Sendable {
         digits = product.map(UInt8.init)
         scale += other.scale
         compact()
+    }
+
+    /// The number without the zeros that it shows before and after its digits: for a notation that moves the digits
+    /// (scientific, compact), which has digits of its own.
+    package var unpadded: DecimalQuantity {
+        var copy = self
+        copy.minInteger = 0
+        copy.minFraction = 0
+        return copy
+    }
+
+    /// The same number, as ICU4C's DecimalQuantity::operator== compares them (the digits, the scale, the sign).
+    package func hasSameValue(as other: DecimalQuantity) -> Bool {
+        digits == other.digits && scale == other.scale && isNegative == other.isNegative && isNaN == other.isNaN && isInfinite == other.isInfinite
     }
 
     /// The value as a Double, for the plural rules.

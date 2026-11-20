@@ -3,6 +3,7 @@
 // Verification/icu4x_decimal_cases.py (Tests/Golden/icu4x-decimal.tsv).
 
 import Testing
+import ICU4S
 import Numbers
 import TestSupport
 
@@ -127,18 +128,33 @@ private func apply(_ operation: Substring, to number: inout DecimalNumber) {
 /// of all identifiers is in Scripts/verify-icu4c.sh numbers.
 @Suite struct FormatterGoldenTests {
     @Test func againstICU4C() throws {
-        var formatters: [String: (DecimalNumber) -> String] = [:]
         var count = 0, wrong: [String] = []
         for line in golden("formatters-icu4c.txt") {
             let f = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
-            let key = f[0] + " " + f[1]
-            let format = formatters[key] ?? smallNumberFormatter(f[1], locale: f[0])
-            formatters[key] = format
-            let text = format(try #require(DecimalNumber(f[2])))
-            if text != f[3] { wrong.append("\(f[0]) \(f[1]) \(f[2]): \(text) | ICU4C \(f[3])") }
+            let text = smallNumberFormatterCase(f[1], f[2], locale: f[0])
+            if text != f[3] { wrong.append("\(f[0]) \(f[1]) \(f[2]): \(text ?? "nil") | ICU4C \(f[3])") }
             count += 1
         }
         #expect(wrong.isEmpty, "\(wrong.prefix(5))")
-        #expect(count == 2574)
+        #expect(count == 2790)
+    }
+
+    /// The plural form of a DecimalNumber is that of its text as ICU4C's PluralRules::select of a decimal number gives it
+    /// (`category(forDecimal:)`, checked against ICU4C in Scripts/verify-icu4c.sh numbers): the zeros it shows count.
+    @Test func pluralCategory() throws {
+        let numbers = ["0", "1", "1.0", "1.50", "2", "0.5", "11", "21", "101", "1000000", "1e6", "0042", "-1", "1.5e3", "0.00"]
+        let full = LoadedData.full
+        var wrong: [String] = []
+        for locale in ["en", "fr", "ru", "ar", "pl", "lt", "cy", "he", "es", "it", "pt", "ja"] {
+            let rules = full.pluralRules.rules(inLocaleIdentifier: locale)
+            for text in numbers {
+                let number = try #require(DecimalNumber(text))
+                if rules.category(for: number) != rules.category(forDecimal: number.description) { wrong.append("\(locale) \(text)") }
+            }
+        }
+        #expect(wrong.isEmpty, "\(wrong)")
+        let english = full.pluralRules.rules(inLocaleIdentifier: "en")
+        #expect(english.category(for: DecimalNumber(1)) == .one)
+        #expect(english.category(for: DecimalNumber("1.0")!) == .other)
     }
 }

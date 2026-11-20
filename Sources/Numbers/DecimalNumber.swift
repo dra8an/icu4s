@@ -5,6 +5,8 @@
 //
 // A position is a power of 10: 0 is the ones, 2 the hundreds, -2 the hundredths.
 
+import ICU4S
+
 /// A decimal number with the zeros that it shows.
 public struct DecimalNumber: Sendable, Hashable, CustomStringConvertible, LosslessStringConvertible {
     /// The sign of a number: none (no sign is shown for it), negative ("-5", also "-0"), or positive ("+5").
@@ -37,8 +39,6 @@ public struct DecimalNumber: Sendable, Hashable, CustomStringConvertible, Lossle
     }
 
     package private(set) var quantity: DecimalQuantity
-    /// A plus sign, which the quantity does not have.
-    private var plus = false
 
     package init(quantity: DecimalQuantity) {
         self.quantity = quantity
@@ -75,8 +75,8 @@ public struct DecimalNumber: Sendable, Hashable, CustomStringConvertible, Lossle
         let fractionDigits = point == mantissa.endIndex ? 0 : mantissa.distance(from: point, to: mantissa.endIndex) - 1
         quantity.minInteger = max(0, integerDigits + exponent)
         quantity.minFraction = max(0, fractionDigits - exponent)
+        quantity.plusSign = plus
         self.quantity = quantity
-        self.plus = plus
     }
 
     /// A Double with the digits that `precision` says; nil for "not a number", for an infinity, and for a Double that
@@ -101,10 +101,10 @@ public struct DecimalNumber: Sendable, Hashable, CustomStringConvertible, Lossle
     // ------------------------------------------------------------ what the number is
 
     public var sign: Sign {
-        get { quantity.isNegative ? .negative : plus ? .positive : .none }
+        get { quantity.isNegative ? .negative : quantity.plusSign ? .positive : .none }
         set {
             quantity.isNegative = newValue == .negative
-            plus = newValue == .positive
+            quantity.plusSign = newValue == .positive
         }
     }
 
@@ -278,4 +278,12 @@ public struct DecimalNumber: Sendable, Hashable, CustomStringConvertible, Lossle
     public static func == (lhs: DecimalNumber, rhs: DecimalNumber) -> Bool { lhs.description == rhs.description }
 
     public func hash(into hasher: inout Hasher) { hasher.combine(description) }
+}
+
+extension PluralRuleSet {
+    /// The plural form of a number as it is shown: "1" is one, "1.0" and "1.50" are other in English (ICU4X's
+    /// PluralRules::category_for of a Decimal).
+    public func category(for number: DecimalNumber) -> PluralCategory {
+        rules.category(number.quantity.pluralOperands())
+    }
 }

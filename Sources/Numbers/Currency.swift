@@ -219,7 +219,7 @@ public struct CurrencyFormatter: Sendable {
         case long
     }
 
-    let base: ICUNumberFormatter
+    package let base: ICUNumberFormatter
 
     public func format(_ number: DecimalNumber) -> String { base.format(number) }
 }

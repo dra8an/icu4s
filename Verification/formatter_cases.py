@@ -7,6 +7,7 @@ skeleton of ICU4C's NumberFormatter that writes the same text.
 Each line: the formatter ("decimal group-off", "currency EUR long"), the skeleton for ICU4C, the number as DecimalNumber
 reads it. icu4s-verify reads the first and the third column, the oracle (icu_formatters.cpp) the second and the third.
 A skeleton that starts with "~ " is formatted by ICU4C as a range of the number to itself with the approximately sign.
+A range ("range decimal auto", the number "1..5") has a skeleton for each end ("first | second").
 
 The skeleton says what the claim is: a DecimalNumber is written as it is. Its digits after the decimal point are an
 exact count (".00"), its digits before it a minimum ("integer-width/*000"), a plus sign is "sign-always". Scientific
@@ -82,3 +83,16 @@ for name, make in FORMATTERS:
         parts = make(number)
         skeleton = ("~ " if parts[0] == "~" else "") + " ".join(p for p in parts if p != "~")
         print(f"{name}\t{skeleton}\t{number}")
+
+# Ranges ("range decimal auto"): the 2 numbers as "a..b", and the skeleton of each end ("first | second"). ICU4C formats
+# them with NumberRangeFormatter (collapse auto, identity fallback approximately), a formatter for each end.
+PAIRS = [("1", "5"), ("1.50", "2"), ("5", "5"), ("5", "5.0"), ("0042", "7"), ("-5", "5"), ("1234", "12345"), ("-0", "0"), ("1500", "2500000")]
+RANGED = ["decimal auto", "decimal off", "percent standard", "compact short", "compact long", "currency EUR short", "currency USD long", "currency JPY narrow"]
+for name, make in FORMATTERS:
+    if name not in RANGED:
+        continue
+    for a, b in PAIRS:
+        first, second = make(a), make(b)
+        if name.startswith("percent"):
+            first, second = [p for p in first if p != "~"], [p for p in second if p != "~"]
+        print(f"range {name}\t{' '.join(first)} | {' '.join(second)}\t{a}..{b}")

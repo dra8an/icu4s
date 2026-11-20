@@ -856,6 +856,78 @@ ar	units percent long	999.995	999.995 بالمائة
 ar	units percent long	1e-7	0.0000001 بالمائة
 ar	units percent long	1.5e3	1,500 بالمائة
 ar	units percent long	123456789012345678901234.5	123,456,789,012,345,678,901,234.5٪
+ar	range decimal auto	1..5	1–5
+ar	range decimal auto	1.50..2	1.50–2
+ar	range decimal auto	5..5	~5
+ar	range decimal auto	5..5.0	5–5.0
+ar	range decimal auto	0042..7	0,042–7
+ar	range decimal auto	-5..5	‎-5 – 5
+ar	range decimal auto	1234..12345	1,234–12,345
+ar	range decimal auto	-0..0	‎-0 – 0
+ar	range decimal auto	1500..2500000	1,500–2,500,000
+ar	range decimal off	1..5	1–5
+ar	range decimal off	1.50..2	1.50–2
+ar	range decimal off	5..5	~5
+ar	range decimal off	5..5.0	5–5.0
+ar	range decimal off	0042..7	0042–7
+ar	range decimal off	-5..5	‎-5 – 5
+ar	range decimal off	1234..12345	1234–12345
+ar	range decimal off	-0..0	‎-0 – 0
+ar	range decimal off	1500..2500000	1500–2500000
+ar	range percent standard	1..5	1–5‎%‎
+ar	range percent standard	1.50..2	1.50–2‎%‎
+ar	range percent standard	5..5	~5‎%‎
+ar	range percent standard	5..5.0	5–5.0‎%‎
+ar	range percent standard	0042..7	0,042–7‎%‎
+ar	range percent standard	-5..5	‎-5‎%‎ – 5‎%‎
+ar	range percent standard	1234..12345	1,234–12,345‎%‎
+ar	range percent standard	-0..0	‎-0‎%‎ – 0‎%‎
+ar	range percent standard	1500..2500000	1,500–2,500,000‎%‎
+ar	range compact short	1..5	1–5
+ar	range compact short	1.50..2	1.5–2
+ar	range compact short	5..5	~5
+ar	range compact short	5..5.0	~5
+ar	range compact short	0042..7	42–7
+ar	range compact short	-5..5	‎-5 – 5
+ar	range compact short	1234..12345	1.2–12 ألف
+ar	range compact short	-0..0	‎-0 – 0
+ar	range compact short	1500..2500000	1.5 ألف – 2.5 مليون
+ar	range compact long	1..5	1–5
+ar	range compact long	1.50..2	1.5–2
+ar	range compact long	5..5	~5
+ar	range compact long	5..5.0	~5
+ar	range compact long	0042..7	42–7
+ar	range compact long	-5..5	‎-5 – 5
+ar	range compact long	1234..12345	1.2–12 ألف
+ar	range compact long	-0..0	‎-0 – 0
+ar	range compact long	1500..2500000	1.5 ألف – 2.5 مليون
+ar	range currency EUR short	1..5	‏1–5 €
+ar	range currency EUR short	1.50..2	‏1.50–2 €
+ar	range currency EUR short	5..5	‏~5 €
+ar	range currency EUR short	5..5.0	‏5–5.0 €
+ar	range currency EUR short	0042..7	‏0,042–7 €
+ar	range currency EUR short	-5..5	‏‎-5 € – ‏5 €
+ar	range currency EUR short	1234..12345	‏1,234–12,345 €
+ar	range currency EUR short	-0..0	‏‎-0 € – ‏0 €
+ar	range currency EUR short	1500..2500000	‏1,500–2,500,000 €
+ar	range currency USD long	1..5	1–5 دولار أمريكي
+ar	range currency USD long	1.50..2	1.50–2 دولار أمريكي
+ar	range currency USD long	5..5	~5 دولار أمريكي
+ar	range currency USD long	5..5.0	5–5.0 دولار أمريكي
+ar	range currency USD long	0042..7	0,042–7 دولار أمريكي
+ar	range currency USD long	-5..5	‎-5 – 5 دولار أمريكي
+ar	range currency USD long	1234..12345	1,234–12,345 دولار أمريكي
+ar	range currency USD long	-0..0	‎-0 – 0 دولار أمريكي
+ar	range currency USD long	1500..2500000	1,500–2,500,000 دولار أمريكي
+ar	range currency JPY narrow	1..5	‏1–5 JP¥
+ar	range currency JPY narrow	1.50..2	‏1.50–2 JP¥
+ar	range currency JPY narrow	5..5	‏~5 JP¥
+ar	range currency JPY narrow	5..5.0	‏5–5.0 JP¥
+ar	range currency JPY narrow	0042..7	‏0,042–7 JP¥
+ar	range currency JPY narrow	-5..5	‏‎-5 JP¥ – ‏5 JP¥
+ar	range currency JPY narrow	1234..12345	‏1,234–12,345 JP¥
+ar	range currency JPY narrow	-0..0	‏‎-0 JP¥ – ‏0 JP¥
+ar	range currency JPY narrow	1500..2500000	‏1,500–2,500,000 JP¥
 de	decimal auto	0	0
 de	decimal auto	-0	-0
 de	decimal auto	+0	+0
@@ -1714,6 +1786,78 @@ de	units percent long	999.995	999,995 Prozent
 de	units percent long	1e-7	0,0000001 Prozent
 de	units percent long	1.5e3	1.500 Prozent
 de	units percent long	123456789012345678901234.5	123.456.789.012.345.678.901.234,5 Prozent
+de	range decimal auto	1..5	1–5
+de	range decimal auto	1.50..2	1,50–2
+de	range decimal auto	5..5	≈5
+de	range decimal auto	5..5.0	5–5,0
+de	range decimal auto	0042..7	0.042–7
+de	range decimal auto	-5..5	-5 – 5
+de	range decimal auto	1234..12345	1.234–12.345
+de	range decimal auto	-0..0	-0 – 0
+de	range decimal auto	1500..2500000	1.500–2.500.000
+de	range decimal off	1..5	1–5
+de	range decimal off	1.50..2	1,50–2
+de	range decimal off	5..5	≈5
+de	range decimal off	5..5.0	5–5,0
+de	range decimal off	0042..7	0042–7
+de	range decimal off	-5..5	-5 – 5
+de	range decimal off	1234..12345	1234–12345
+de	range decimal off	-0..0	-0 – 0
+de	range decimal off	1500..2500000	1500–2500000
+de	range percent standard	1..5	1–5 %
+de	range percent standard	1.50..2	1,50–2 %
+de	range percent standard	5..5	≈5 %
+de	range percent standard	5..5.0	5–5,0 %
+de	range percent standard	0042..7	0.042–7 %
+de	range percent standard	-5..5	-5 % – 5 %
+de	range percent standard	1234..12345	1.234–12.345 %
+de	range percent standard	-0..0	-0 % – 0 %
+de	range percent standard	1500..2500000	1.500–2.500.000 %
+de	range compact short	1..5	1–5
+de	range compact short	1.50..2	1,5–2
+de	range compact short	5..5	≈5
+de	range compact short	5..5.0	≈5
+de	range compact short	0042..7	42–7
+de	range compact short	-5..5	-5 – 5
+de	range compact short	1234..12345	1234–12.345
+de	range compact short	-0..0	-0 – 0
+de	range compact short	1500..2500000	1500–2,5 Mio.
+de	range compact long	1..5	1–5
+de	range compact long	1.50..2	1,5–2
+de	range compact long	5..5	≈5
+de	range compact long	5..5.0	≈5
+de	range compact long	0042..7	42–7
+de	range compact long	-5..5	-5 – 5
+de	range compact long	1234..12345	1,2–12 Tausend
+de	range compact long	-0..0	-0 – 0
+de	range compact long	1500..2500000	1,5 Tausend – 2,5 Millionen
+de	range currency EUR short	1..5	1–5 €
+de	range currency EUR short	1.50..2	1,50–2 €
+de	range currency EUR short	5..5	≈5 €
+de	range currency EUR short	5..5.0	5–5,0 €
+de	range currency EUR short	0042..7	0.042–7 €
+de	range currency EUR short	-5..5	-5 € – 5 €
+de	range currency EUR short	1234..12345	1.234–12.345 €
+de	range currency EUR short	-0..0	-0 € – 0 €
+de	range currency EUR short	1500..2500000	1.500–2.500.000 €
+de	range currency USD long	1..5	1–5 US-Dollar
+de	range currency USD long	1.50..2	1,50–2 US-Dollar
+de	range currency USD long	5..5	≈5 US-Dollar
+de	range currency USD long	5..5.0	5–5,0 US-Dollar
+de	range currency USD long	0042..7	0.042–7 US-Dollar
+de	range currency USD long	-5..5	-5 – 5 US-Dollar
+de	range currency USD long	1234..12345	1.234–12.345 US-Dollar
+de	range currency USD long	-0..0	-0 – 0 US-Dollar
+de	range currency USD long	1500..2500000	1.500–2.500.000 US-Dollar
+de	range currency JPY narrow	1..5	1–5 ¥
+de	range currency JPY narrow	1.50..2	1,50–2 ¥
+de	range currency JPY narrow	5..5	≈5 ¥
+de	range currency JPY narrow	5..5.0	5–5,0 ¥
+de	range currency JPY narrow	0042..7	0.042–7 ¥
+de	range currency JPY narrow	-5..5	-5 ¥ – 5 ¥
+de	range currency JPY narrow	1234..12345	1.234–12.345 ¥
+de	range currency JPY narrow	-0..0	-0 ¥ – 0 ¥
+de	range currency JPY narrow	1500..2500000	1.500–2.500.000 ¥
 en	decimal auto	0	0
 en	decimal auto	-0	-0
 en	decimal auto	+0	+0
@@ -2572,3 +2716,75 @@ en	units percent long	999.995	999.995 percent
 en	units percent long	1e-7	0.0000001 percent
 en	units percent long	1.5e3	1,500 percent
 en	units percent long	123456789012345678901234.5	123,456,789,012,345,678,901,234.5 percent
+en	range decimal auto	1..5	1–5
+en	range decimal auto	1.50..2	1.50–2
+en	range decimal auto	5..5	~5
+en	range decimal auto	5..5.0	5–5.0
+en	range decimal auto	0042..7	0,042–7
+en	range decimal auto	-5..5	-5 – 5
+en	range decimal auto	1234..12345	1,234–12,345
+en	range decimal auto	-0..0	-0 – 0
+en	range decimal auto	1500..2500000	1,500–2,500,000
+en	range decimal off	1..5	1–5
+en	range decimal off	1.50..2	1.50–2
+en	range decimal off	5..5	~5
+en	range decimal off	5..5.0	5–5.0
+en	range decimal off	0042..7	0042–7
+en	range decimal off	-5..5	-5 – 5
+en	range decimal off	1234..12345	1234–12345
+en	range decimal off	-0..0	-0 – 0
+en	range decimal off	1500..2500000	1500–2500000
+en	range percent standard	1..5	1% – 5%
+en	range percent standard	1.50..2	1.50% – 2%
+en	range percent standard	5..5	~5%
+en	range percent standard	5..5.0	5% – 5.0%
+en	range percent standard	0042..7	0,042% – 7%
+en	range percent standard	-5..5	-5% – 5%
+en	range percent standard	1234..12345	1,234% – 12,345%
+en	range percent standard	-0..0	-0% – 0%
+en	range percent standard	1500..2500000	1,500% – 2,500,000%
+en	range compact short	1..5	1–5
+en	range compact short	1.50..2	1.5–2
+en	range compact short	5..5	~5
+en	range compact short	5..5.0	~5
+en	range compact short	0042..7	42–7
+en	range compact short	-5..5	-5 – 5
+en	range compact short	1234..12345	1.2K – 12K
+en	range compact short	-0..0	-0 – 0
+en	range compact short	1500..2500000	1.5K – 2.5M
+en	range compact long	1..5	1–5
+en	range compact long	1.50..2	1.5–2
+en	range compact long	5..5	~5
+en	range compact long	5..5.0	~5
+en	range compact long	0042..7	42–7
+en	range compact long	-5..5	-5 – 5
+en	range compact long	1234..12345	1.2–12 thousand
+en	range compact long	-0..0	-0 – 0
+en	range compact long	1500..2500000	1.5 thousand – 2.5 million
+en	range currency EUR short	1..5	€1 – €5
+en	range currency EUR short	1.50..2	€1.50 – €2
+en	range currency EUR short	5..5	~€5
+en	range currency EUR short	5..5.0	€5 – €5.0
+en	range currency EUR short	0042..7	€0,042 – €7
+en	range currency EUR short	-5..5	-€5 – €5
+en	range currency EUR short	1234..12345	€1,234 – €12,345
+en	range currency EUR short	-0..0	-€0 – €0
+en	range currency EUR short	1500..2500000	€1,500 – €2,500,000
+en	range currency USD long	1..5	1–5 US dollars
+en	range currency USD long	1.50..2	1.50–2 US dollars
+en	range currency USD long	5..5	~5 US dollars
+en	range currency USD long	5..5.0	5–5.0 US dollars
+en	range currency USD long	0042..7	0,042–7 US dollars
+en	range currency USD long	-5..5	-5 – 5 US dollars
+en	range currency USD long	1234..12345	1,234–12,345 US dollars
+en	range currency USD long	-0..0	-0 – 0 US dollars
+en	range currency USD long	1500..2500000	1,500–2,500,000 US dollars
+en	range currency JPY narrow	1..5	¥1 – ¥5
+en	range currency JPY narrow	1.50..2	¥1.50 – ¥2
+en	range currency JPY narrow	5..5	~¥5
+en	range currency JPY narrow	5..5.0	¥5 – ¥5.0
+en	range currency JPY narrow	0042..7	¥0,042 – ¥7
+en	range currency JPY narrow	-5..5	-¥5 – ¥5
+en	range currency JPY narrow	1234..12345	¥1,234 – ¥12,345
+en	range currency JPY narrow	-0..0	-¥0 – ¥0
+en	range currency JPY narrow	1500..2500000	¥1,500 – ¥2,500,000

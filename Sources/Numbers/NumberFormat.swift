@@ -194,9 +194,8 @@ public struct ICUNumberFormatter: Sendable {
     var convertedPattern: String?
     var convertedPrecision: NumberPrecision?
     /// For the formatters of a DecimalNumber (decision 109): the number is written as it is, with the digits and the
-    /// zeros that it shows, and no rounding; `plusSign`: it has a plus sign ("+5", "+0").
+    /// zeros that it shows, and no rounding.
     package var writesAsIs = false
-    package var plusSign = false
     /// For a range of numbers: the pattern of the locale ("{0}–{1}"), and its plural ranges (3 digits for each pair of
     /// plural forms: start, end, result; see DataBuild/kind_plurals.py).
     package let rangePattern: String
@@ -427,14 +426,9 @@ public struct ICUNumberFormatter: Sendable {
     package func format(_ number: DecimalNumber, asIs: Bool = true, approximately: Bool = false) -> String {
         var copy = self
         copy.writesAsIs = asIs
-        copy.plusSign = number.sign == .positive
-        var quantity = number.quantity
         // A notation that moves the digits (scientific, compact) has its own digits: the zeros that the number shows
         // before and after its digits do not count.
-        if !asIs {
-            quantity.minInteger = 0
-            quantity.minFraction = 0
-        }
+        let quantity = asIs ? number.quantity : number.quantity.unpadded
         if approximately {
             let made = copy.pieces(quantity, approximately: true)
             return made.tooManyDigits ? "" : copy.assemble(made)
@@ -609,7 +603,7 @@ public struct ICUNumberFormatter: Sendable {
         }
         // "Not a number" counts as zero for the sign, as in ICU4C.
         // NaN counts as a zero (Signum of ICU4C): "-NaN" with auto and always, "NaN" with except-zero.
-        let sign = NumberPattern.signType(plusSign && options.sign == .auto ? .always : options.sign, negative: value.isNegative, zero: value.isZeroish && !value.isInfinite)
+        let sign = NumberPattern.signType(value.plusSign && options.sign == .auto ? .always : options.sign, negative: value.isNegative, zero: value.isZeroish && !value.isInfinite)
         let perMille = options.unit == .permille
         let hidden = currency != nil && options.currencyWidth == .hidden
         let prefix = pattern.affixText(prefix: true, sign, approximately: approximately, perMilleReplacesPercent: perMille, dropCurrencySigns: hidden, affixSymbols)

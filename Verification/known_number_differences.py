@@ -26,7 +26,7 @@ large = [key for key in different if key not in broken and key[2] == "d:1.797693
 # (In the lines of the small formatters, the formatter is "currency EUR long".) ICU4C ships no unit data for sr-Cyrl-ME
 # either (known-differences.md, "Units: the texts"): the lines of "units ..." in it.
 serbian = [key for key in different if key not in broken and key not in large and key[0] == "sr-Cyrl-ME"
-           and ("full-name" in key[1] or "\u00a4\u00a4\u00a4" in key[1] or (key[1].startswith("currency ") and key[1].endswith(" long"))
+           and ("full-name" in key[1] or "\u00a4\u00a4\u00a4" in key[1] or (key[1].removeprefix("range ").startswith("currency ") and key[1].endswith(" long"))
                 or key[1].startswith("units "))]
 # The 7 identifiers that ICU4C falls back from in another way (decision 93, known-differences.md).
 FALLBACK = {"ky-TR", "ku-AM", "ku-AZ", "ku-GE", "ku-TM", "sr-RO", "sr-TR"}

@@ -1,6 +1,7 @@
 // Prints the cases of the small number formatters (decision 109) as ICU4C's NumberFormatter writes them, in the same
 // form as "icu4s-verify formatters". Argument: Verification/formatter-cases.txt (formatter, skeleton, number). A skeleton
-// that starts with "~ " is formatted as a range of the number to itself with the approximately sign ("~5%").
+// that starts with "~ " is formatted as a range of the number to itself with the approximately sign ("~5%"). A number
+// "a..b" is a range, with a skeleton for each end ("first | second").
 // Standard input: one locale on each line (BCP 47, root is "und").
 // Each line of the output: locale, formatter, number, the text. A skeleton with an error has "ERROR" as the text.
 
@@ -36,7 +37,22 @@ int main(int argc, char **argv) {
             UErrorCode status = U_ZERO_ERROR;
             std::string utf8;
             UnicodeString text;
-            if (item.skeleton.rfind("~ ", 0) == 0) {
+            size_t dots = item.number.find("..");
+            if (dots != std::string::npos) {
+                // The same skeleton for both ends: one formatter, so that 2 equal numbers give "~5" (with 2 formatters,
+                // ICU4C always writes a range).
+                size_t bar = item.skeleton.find(" | ");
+                std::string one = item.skeleton.substr(0, bar), other = item.skeleton.substr(bar + 3);
+                number::UnlocalizedNumberRangeFormatter settings = one == other
+                    ? number::NumberRangeFormatter::with().numberFormatterBoth(number::NumberFormatter::forSkeleton(UnicodeString::fromUTF8(one), status))
+                    : number::NumberRangeFormatter::with()
+                          .numberFormatterFirst(number::NumberFormatter::forSkeleton(UnicodeString::fromUTF8(one), status))
+                          .numberFormatterSecond(number::NumberFormatter::forSkeleton(UnicodeString::fromUTF8(other), status));
+                number::LocalizedNumberRangeFormatter range = settings.locale(icuLocale);
+                Formattable first(StringPiece(item.number.substr(0, dots).c_str()), status);
+                Formattable second(StringPiece(item.number.substr(dots + 2).c_str()), status);
+                if (U_SUCCESS(status)) { text = range.formatFormattableRange(first, second, status).toString(status); }
+            } else if (item.skeleton.rfind("~ ", 0) == 0) {
                 number::UnlocalizedNumberFormatter inner = number::NumberFormatter::forSkeleton(UnicodeString::fromUTF8(item.skeleton.substr(2)), status);
                 number::LocalizedNumberRangeFormatter range = number::NumberRangeFormatter::with()
                     .numberFormatterBoth(inner).identityFallback(UNUM_IDENTITY_FALLBACK_APPROXIMATELY).locale(icuLocale);

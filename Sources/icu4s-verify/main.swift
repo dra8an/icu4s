@@ -329,9 +329,15 @@ case "formatters":
     while let locale = readLine() {
         var out = "", made: [String: (DecimalNumber) -> String] = [:]
         for fields in cases {
-            let format = made[fields[0]] ?? smallNumberFormatter(fields[0], locale: locale)
-            made[fields[0]] = format
-            out += "\(locale)\t\(fields[0])\t\(fields[2])\t\(DecimalNumber(fields[2]).map(format) ?? "ERROR")\n"
+            let text: String?
+            if fields[0].hasPrefix("range ") {
+                text = smallNumberFormatterCase(fields[0], fields[2], locale: locale)
+            } else {
+                let format = made[fields[0]] ?? smallNumberFormatter(fields[0], locale: locale)
+                made[fields[0]] = format
+                text = DecimalNumber(fields[2]).map(format)
+            }
+            out += "\(locale)\t\(fields[0])\t\(fields[2])\t\(text ?? "ERROR")\n"
         }
         print(out, terminator: "")
     }

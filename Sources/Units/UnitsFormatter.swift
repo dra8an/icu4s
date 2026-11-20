@@ -16,7 +16,7 @@ public struct UnitsFormatter: Sendable {
         case narrow
     }
 
-    let base: ICUNumberFormatter
+    package let base: ICUNumberFormatter
 
     public func format(_ number: DecimalNumber) -> String { base.format(number) }
 }

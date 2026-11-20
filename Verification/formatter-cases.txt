@@ -856,3 +856,75 @@ units percent long	measure-unit/concentr-percent unit-width-full-name .000 integ
 units percent long	measure-unit/concentr-percent unit-width-full-name .0000000	1e-7
 units percent long	measure-unit/concentr-percent unit-width-full-name precision-integer integer-width/*0000	1.5e3
 units percent long	measure-unit/concentr-percent unit-width-full-name .0 integer-width/*000000000000000000000000	123456789012345678901234.5
+range decimal auto	precision-integer | precision-integer	1..5
+range decimal auto	.00 | precision-integer	1.50..2
+range decimal auto	precision-integer | precision-integer	5..5
+range decimal auto	precision-integer | .0	5..5.0
+range decimal auto	precision-integer integer-width/*0000 | precision-integer	0042..7
+range decimal auto	precision-integer | precision-integer	-5..5
+range decimal auto	precision-integer integer-width/*0000 | precision-integer integer-width/*00000	1234..12345
+range decimal auto	precision-integer | precision-integer	-0..0
+range decimal auto	precision-integer integer-width/*0000 | precision-integer integer-width/*0000000	1500..2500000
+range decimal off	precision-integer group-off | precision-integer group-off	1..5
+range decimal off	.00 group-off | precision-integer group-off	1.50..2
+range decimal off	precision-integer group-off | precision-integer group-off	5..5
+range decimal off	precision-integer group-off | .0 group-off	5..5.0
+range decimal off	precision-integer integer-width/*0000 group-off | precision-integer group-off	0042..7
+range decimal off	precision-integer group-off | precision-integer group-off	-5..5
+range decimal off	precision-integer integer-width/*0000 group-off | precision-integer integer-width/*00000 group-off	1234..12345
+range decimal off	precision-integer group-off | precision-integer group-off	-0..0
+range decimal off	precision-integer integer-width/*0000 group-off | precision-integer integer-width/*0000000 group-off	1500..2500000
+range percent standard	percent precision-integer | percent precision-integer	1..5
+range percent standard	percent .00 | percent precision-integer	1.50..2
+range percent standard	percent precision-integer | percent precision-integer	5..5
+range percent standard	percent precision-integer | percent .0	5..5.0
+range percent standard	percent precision-integer integer-width/*0000 | percent precision-integer	0042..7
+range percent standard	percent precision-integer | percent precision-integer	-5..5
+range percent standard	percent precision-integer integer-width/*0000 | percent precision-integer integer-width/*00000	1234..12345
+range percent standard	percent precision-integer | percent precision-integer	-0..0
+range percent standard	percent precision-integer integer-width/*0000 | percent precision-integer integer-width/*0000000	1500..2500000
+range compact short	compact-short | compact-short	1..5
+range compact short	compact-short | compact-short	1.50..2
+range compact short	compact-short | compact-short	5..5
+range compact short	compact-short | compact-short	5..5.0
+range compact short	compact-short | compact-short	0042..7
+range compact short	compact-short | compact-short	-5..5
+range compact short	compact-short | compact-short	1234..12345
+range compact short	compact-short | compact-short	-0..0
+range compact short	compact-short | compact-short	1500..2500000
+range compact long	compact-long | compact-long	1..5
+range compact long	compact-long | compact-long	1.50..2
+range compact long	compact-long | compact-long	5..5
+range compact long	compact-long | compact-long	5..5.0
+range compact long	compact-long | compact-long	0042..7
+range compact long	compact-long | compact-long	-5..5
+range compact long	compact-long | compact-long	1234..12345
+range compact long	compact-long | compact-long	-0..0
+range compact long	compact-long | compact-long	1500..2500000
+range currency EUR short	currency/EUR precision-integer | currency/EUR precision-integer	1..5
+range currency EUR short	currency/EUR .00 | currency/EUR precision-integer	1.50..2
+range currency EUR short	currency/EUR precision-integer | currency/EUR precision-integer	5..5
+range currency EUR short	currency/EUR precision-integer | currency/EUR .0	5..5.0
+range currency EUR short	currency/EUR precision-integer integer-width/*0000 | currency/EUR precision-integer	0042..7
+range currency EUR short	currency/EUR precision-integer | currency/EUR precision-integer	-5..5
+range currency EUR short	currency/EUR precision-integer integer-width/*0000 | currency/EUR precision-integer integer-width/*00000	1234..12345
+range currency EUR short	currency/EUR precision-integer | currency/EUR precision-integer	-0..0
+range currency EUR short	currency/EUR precision-integer integer-width/*0000 | currency/EUR precision-integer integer-width/*0000000	1500..2500000
+range currency USD long	currency/USD unit-width-full-name precision-integer | currency/USD unit-width-full-name precision-integer	1..5
+range currency USD long	currency/USD unit-width-full-name .00 | currency/USD unit-width-full-name precision-integer	1.50..2
+range currency USD long	currency/USD unit-width-full-name precision-integer | currency/USD unit-width-full-name precision-integer	5..5
+range currency USD long	currency/USD unit-width-full-name precision-integer | currency/USD unit-width-full-name .0	5..5.0
+range currency USD long	currency/USD unit-width-full-name precision-integer integer-width/*0000 | currency/USD unit-width-full-name precision-integer	0042..7
+range currency USD long	currency/USD unit-width-full-name precision-integer | currency/USD unit-width-full-name precision-integer	-5..5
+range currency USD long	currency/USD unit-width-full-name precision-integer integer-width/*0000 | currency/USD unit-width-full-name precision-integer integer-width/*00000	1234..12345
+range currency USD long	currency/USD unit-width-full-name precision-integer | currency/USD unit-width-full-name precision-integer	-0..0
+range currency USD long	currency/USD unit-width-full-name precision-integer integer-width/*0000 | currency/USD unit-width-full-name precision-integer integer-width/*0000000	1500..2500000
+range currency JPY narrow	currency/JPY unit-width-narrow precision-integer | currency/JPY unit-width-narrow precision-integer	1..5
+range currency JPY narrow	currency/JPY unit-width-narrow .00 | currency/JPY unit-width-narrow precision-integer	1.50..2
+range currency JPY narrow	currency/JPY unit-width-narrow precision-integer | currency/JPY unit-width-narrow precision-integer	5..5
+range currency JPY narrow	currency/JPY unit-width-narrow precision-integer | currency/JPY unit-width-narrow .0	5..5.0
+range currency JPY narrow	currency/JPY unit-width-narrow precision-integer integer-width/*0000 | currency/JPY unit-width-narrow precision-integer	0042..7
+range currency JPY narrow	currency/JPY unit-width-narrow precision-integer | currency/JPY unit-width-narrow precision-integer	-5..5
+range currency JPY narrow	currency/JPY unit-width-narrow precision-integer integer-width/*0000 | currency/JPY unit-width-narrow precision-integer integer-width/*00000	1234..12345
+range currency JPY narrow	currency/JPY unit-width-narrow precision-integer | currency/JPY unit-width-narrow precision-integer	-0..0
+range currency JPY narrow	currency/JPY unit-width-narrow precision-integer integer-width/*0000 | currency/JPY unit-width-narrow precision-integer integer-width/*0000000	1500..2500000
