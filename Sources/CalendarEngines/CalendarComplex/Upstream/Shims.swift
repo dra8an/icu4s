@@ -2,11 +2,17 @@
 // (Scripts/sync-calendars.py). Only what that code needs.
 
 /// Foundation's Calendar.Identifier, for `_CalendarFixedMonth.Arithmetic.init?(identifier:)` and
-/// `ChineseCalendarVariant.init?(identifier:)`.
+/// `ChineseCalendarVariant.init?(identifier:)`; and Calendar.SearchDirection for the eras.
 enum Calendar {
     enum Identifier {
         case coptic, ethiopicAmeteMihret, ethiopicAmeteAlem, persian, indian, islamicCivil, islamicTabular, islamicUmmAlQura
         case chinese, dangi, vietnamese
+        case buddhist, japanese, republicOfChina
+    }
+
+    /// For the direction in which an era counts its years (`GregorianFamilyCalendarEra`).
+    enum SearchDirection: Sendable {
+        case forward, backward
     }
 }
 

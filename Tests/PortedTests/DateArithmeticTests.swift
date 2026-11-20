@@ -1,6 +1,6 @@
 // ICU4X's tests of date arithmetic (components/calendar/src/tests, ICU4X 2.4.0), on PlainDate (decision 102: the bar
 // for date arithmetic is ICU4X). The cases are taken out of ICU4X's snapshot files by
-// Verification/icu4x_arithmetic_cases.py (Tests/Golden/icu4x-*.tsv). The Japanese calendar waits for step A2b.
+// Verification/icu4x_arithmetic_cases.py (Tests/Golden/icu4x-*.tsv).
 
 import Foundation
 import Testing
@@ -86,7 +86,7 @@ private func untils<C: CalendarProtocol>(_ calendar: C, _ rows: [[String]]) -> (
         if east && min(Int64(f[1])!, Int64(f[2])!) < 600_000 && have != want { knownEastAsian += 1; continue }
         // Known difference: before 15 October 1582 (rata die 577,736) the Gregorian-based calendars are Julian, as in
         // Foundation and ICU (decision 105); ICU4X's are proleptic Gregorian.
-        let gregorianBased = ["gregorian", "iso8601", "buddhist", "roc"].contains(C.calendarIdentifier)
+        let gregorianBased = ["gregorian", "iso8601", "buddhist", "roc", "japanese"].contains(C.calendarIdentifier)
         if gregorianBased && min(Int64(f[1])!, Int64(f[2])!) < 577_736 && have != want { knownJulian += 1; continue }
         if have != want { issues.append("\(f[1]) → \(f[2]) \(f[3]): \(text(have)), ICU4X \(text(want))") }
     }
@@ -129,7 +129,8 @@ private func run<R>(_ name: String, _ rows: [[String]], _ body: (any CalendarPro
     case "Korean": return body(Dangi())
     case "Persian": return body(Persian())
     case "ROC": return body(Roc())
-    default: return nil   // Japanese: step A2b
+    case "Japanese": return body(Japanese())
+    default: return nil
     }
 }
 
@@ -146,19 +147,19 @@ private func run<R>(_ name: String, _ rows: [[String]], _ body: (any CalendarPro
     }
 
     /// test_arithmetic: ±30 months, ±10 years, with ±1 month and ±1 day, from the first and last days of each month of
-    /// 2000–2004 (the lines that ICU4X keeps in its snapshots): 137,586 cases in 16 calendars.
+    /// 2000–2004 (the lines that ICU4X keeps in its snapshots): 146,759 cases in 17 calendars.
     @Test func test_arithmetic() {
         let results = eachCalendar("icu4x-arithmetic.tsv") { name, rows in
             run(name, rows) { calendar in arithmetic(calendar, rows) }
         }
         #expect(report(results) == 0)
-        #expect(results.values.map(\.count).reduce(0, +) == 137_586)
+        #expect(results.values.map(\.count).reduce(0, +) == 146_759)
     }
 
     @Test func date_add_snapshot() {
         let results = eachCalendar("icu4x-date-add.tsv") { name, rows in run(name, rows) { calendar in adds(calendar, rows) } }
         #expect(report(results) == 0)
-        #expect(results.values.map(\.count).reduce(0, +) == 192)
+        #expect(results.values.map(\.count).reduce(0, +) == 204)
     }
 
     @Test func test_date_until_snapshot() {
@@ -170,6 +171,6 @@ private func run<R>(_ name: String, _ rows: [[String]], _ body: (any CalendarPro
             #expect(knownEastAsian == 226)
             print("known differences: Chinese and Korean before 1645: \(knownEastAsian); Gregorian-based before 1582: \(knownJulian)")
         }
-        #expect(results.values.map(\.count).reduce(0, +) == 7744)
+        #expect(results.values.map(\.count).reduce(0, +) == 8228)
     }
 }

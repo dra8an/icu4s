@@ -27,6 +27,8 @@ protocol GregorianBased: CalendarProtocol where DateInner == GregorianDateInner 
     static var yearOffset: Int32 { get }
     func eraYear(_ extendedYear: Int32) -> EraYear
     func extendedYear(era: String, year: Int32) -> Int32?
+    /// The era of a date: by default that of its year; the Japanese eras start in the middle of a year.
+    func eraYear(of date: GregorianDateInner) -> EraYear
 }
 
 extension GregorianBased {
@@ -62,7 +64,9 @@ extension GregorianBased {
         return GregorianDateInner(year: Int32(f.year), month: UInt8(f.month), day: UInt8(f.day))
     }
 
-    public func yearInfo(_ date: GregorianDateInner) -> YearInfo { .era(eraYear(date.year + Self.yearOffset)) }
+    func eraYear(of date: GregorianDateInner) -> EraYear { eraYear(date.year + Self.yearOffset) }
+
+    public func yearInfo(_ date: GregorianDateInner) -> YearInfo { .era(eraYear(of: date)) }
 
     public func monthInfo(_ date: GregorianDateInner) -> MonthInfo { MonthInfo(ordinal: date.month, month: .new(date.month)) }
 
@@ -138,4 +142,31 @@ public struct Roc: GregorianBased, Sendable {
             : EraYear(era: "broc", year: 1 - y, extendedYear: y, ambiguity: .eraAndCenturyRequired)
     }
     func extendedYear(era: String, year: Int32) -> Int32? { era == "roc" ? year : era == "broc" ? 1 - year : nil }
+}
+
+/// The Japanese calendar: the Gregorian calendar (with the change of 1582) and the 5 modern eras of the user's
+/// swift-foundation table (`GregorianFamilyCalendarEras.japanese`, Meiji from 23 October 1868 to Reiwa). Before Meiji a
+/// date has the Gregorian era (ce, bce), as in that code and in ICU4X. The era codes are ICU4X's; the table numbers
+/// the eras 232 (Meiji) to 236 (Reiwa), as ICU does. The extended year is the Gregorian year (2019 for Reiwa 1).
+public struct Japanese: GregorianBased, Sendable {
+    public static let calendarIdentifier = "japanese"
+    static let yearOffset: Int32 = 0
+    private static let codes = [232: "meiji", 233: "taisho", 234: "showa", 235: "heisei", 236: "reiwa"]
+    public init() {}
+
+    func eraYear(_ y: Int32) -> EraYear { Gregorian().eraYear(y) }
+
+    func eraYear(of date: GregorianDateInner) -> EraYear {
+        guard let era = GregorianFamilyCalendarEras.japanese.entry(extendedYear: Int(date.year), month: Int(date.month), day: Int(date.day)),
+              let code = Self.codes[era.eraNumber] else { return Gregorian().eraYear(date.year) }
+        return EraYear(era: code, year: Int32(era.eraYear(fromExtendedYear: Int(date.year))), extendedYear: date.year, ambiguity: .eraRequired)
+    }
+
+    func extendedYear(era: String, year: Int32) -> Int32? {
+        if let number = Self.codes.first(where: { $0.value == era })?.key,
+           let entry = GregorianFamilyCalendarEras.japanese.entry(eraNumber: number) {
+            return Int32(entry.extendedYear(fromEraYear: Int(year)))
+        }
+        return Gregorian().extendedYear(era: era, year: year)
+    }
 }

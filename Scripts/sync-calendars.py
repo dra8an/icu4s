@@ -110,3 +110,6 @@ baked = chinese[chinese.index("// MARK: - Baked table"):]
 write("ChineseRules.swift", "Calendar_Chinese.swift", "HEAD",
       "// The type that holds the baked tables and the year lookups (a class of Foundation in the source).\n"
       "enum _CalendarChinese {}\n\n" + rules + block(baked, r"^extension _CalendarChinese \{"))
+
+eras = show("HEAD", "CalendarEra.swift")
+write("CalendarEra.swift", "CalendarEra.swift", "HEAD", without_license(eras))

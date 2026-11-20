@@ -298,7 +298,7 @@ struct DayArithmeticExhaustiveTests {
     }
 
     @Test(arguments: ["gregorian", "iso8601", "julian", "buddhist", "roc", "coptic", "ethiopian", "ethiopic-amete-alem", "hebrew", "indian",
-                      "persian", "islamic-civil", "islamic-tbla", "islamic-umalqura", "islamic", "chinese", "dangi"])
+                      "persian", "islamic-civil", "islamic-tbla", "islamic-umalqura", "islamic", "chinese", "dangi", "japanese"])
     func calendar(_ name: String) throws {
         // ROUNDTRIP_CALENDAR=hebrew: only that calendar (to find one that fails).
         if let only = ProcessInfo.processInfo.environment["ROUNDTRIP_CALENDAR"], only != name { return }
@@ -319,6 +319,7 @@ struct DayArithmeticExhaustiveTests {
         case "islamic-umalqura": try check(IslamicUmmAlQura())
         case "islamic": try check(IslamicAstronomical())
         case "chinese": try check(Chinese())
+        case "japanese": try check(Japanese())
         default: try check(Dangi())
         }
     }
@@ -353,5 +354,33 @@ struct DayArithmeticExhaustiveTests {
             #expect(year == Int(calendar))
         }
         #expect(PlainDate.fromRataDie(rd, calendar: Iso()).day == 4 && PlainDate.fromRataDie(rd + 1, calendar: Iso()).day == 15)
+    }
+}
+
+/// The eras of the Japanese calendar, as the user's swift-foundation table has them (decision 104): the 5 modern eras,
+/// Meiji from 23 October 1868; before it the Gregorian era. ICU4X has the same eras.
+@Suite struct JapaneseEraTests {
+    func era(_ year: Int32, _ month: UInt8, _ day: UInt8) throws -> (String, Int32) {
+        let date = try PlainDate(year: .extended(year), month: .new(month), day: day, calendar: Japanese(), overflow: .reject)
+        guard case .era(let era) = date.year else { return ("", 0) }
+        return (era.era, era.year)
+    }
+
+    @Test func boundaries() throws {
+        #expect(try era(1868, 10, 22) == ("ce", 1868))
+        #expect(try era(1868, 10, 23) == ("meiji", 1))
+        #expect(try era(1912, 7, 29) == ("meiji", 45))
+        #expect(try era(1912, 7, 30) == ("taisho", 1))
+        #expect(try era(1926, 12, 25) == ("showa", 1))
+        #expect(try era(1989, 1, 7) == ("showa", 64))
+        #expect(try era(1989, 1, 8) == ("heisei", 1))
+        #expect(try era(2019, 4, 30) == ("heisei", 31))
+        #expect(try era(2019, 5, 1) == ("reiwa", 1))
+    }
+
+    @Test func fromAnEraAndAYear() throws {
+        let date = try PlainDate(year: .eraYear(era: "reiwa", year: 5), month: .new(1), day: 1, calendar: Japanese(), overflow: .reject)
+        #expect(date.extendedYear == 2023)
+        #expect(date.converting(to: Gregorian()).extendedYear == 2023)
     }
 }
