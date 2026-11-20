@@ -38,8 +38,7 @@ public struct DateRangeFormatter<FS: FieldSet>: Sendable {
             key.year = DateTimeFormatter<FS>.yearVariant(spec.yearStyle, DateTimeFormatter<FS>.ambiguity(calendar: base.base.calendar, fields))
         }
         if spec.precision == .minuteOptional && minutes == (0, 0) {
-            let hour = variants[Key(year: 0, minuteHidden: true)]!.base.pattern
-            if hour.contains("h") || hour.contains("K") { key.minuteHidden = true }
+            if variants[Key(year: 0, minuteHidden: true)]!.base.hasTwelveHourField { key.minuteHidden = true }
         }
         let formatter = variants[key]!
         if let zone { return formatter.format(fromSecondsSince1970: from, toSecondsSince1970: to, in: zone) }

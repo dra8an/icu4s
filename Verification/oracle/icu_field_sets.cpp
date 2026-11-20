@@ -207,7 +207,13 @@ int main(int argc, char **argv) {
                     other->setTime(secondsTo * 1000.0, local);
                     if (precision == "minuteOptional" && fields->get(UCAL_MINUTE, local) == 0 && other->get(UCAL_MINUTE, local) == 0) {
                         UnicodeString hour = generator->getBestPattern(UnicodeString(base.column ? "jj" : "j"), base.column ? UDATPG_MATCH_HOUR_FIELD_LENGTH : UDATPG_MATCH_NO_OPTIONS, local);
-                        if (hour.indexOf(u'h') >= 0 || hour.indexOf(u'K') >= 0) { request.time = "j"; }
+                        // A 12-hour clock: the field h or K, not a letter in quotes ("HH 'Uhr'").
+                        bool quoted = false, twelve = false;
+                        for (int32_t i = 0; i < hour.length(); i++) {
+                            char16_t c = hour.charAt(i);
+                            if (c == u'\'') { quoted = !quoted; } else if (!quoted && (c == u'h' || c == u'K')) { twelve = true; }
+                        }
+                        if (twelve) { request.time = "j"; }
                     }
                 }
                 std::string text = skeleton(request, datePatterns[base.length]);

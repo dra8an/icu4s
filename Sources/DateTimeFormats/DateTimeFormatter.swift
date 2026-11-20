@@ -3,7 +3,7 @@
 // two-digit year or the full year, with the era where the year needs it; the minutes only when they are not 0).
 //
 // It is built on ICUDateFormatter, which stays public as the lower layer: each pattern is the one that ICU4C's
-// DateTimePatternGenerator gives for the skeleton of the field set (FieldSetSkeleton.swift in the core). The checks
+// DateTimePatternGenerator gives for the skeleton of the field set (FieldSetSkeleton.swift). The checks
 // against ICU4C are in Scripts/verify-icu4c.sh dates.
 
 import CalendarCore
@@ -57,8 +57,7 @@ public struct DateTimeFormatter<FS: FieldSet>: Sendable {
         }
         if spec.precision == .minuteOptional && minute == 0 {
             // Only with a 12-hour clock: "3 PM", but "15:00".
-            let time = variants[Variant(year: 0, minuteHidden: true)]!.pattern
-            if time.contains("h") || time.contains("K") { variant.minuteHidden = true }
+            if variants[Variant(year: 0, minuteHidden: true)]!.hasTwelveHourField { variant.minuteHidden = true }
         }
         let formatter = variants[variant]!
         if let zone { return formatter.format(secondsSince1970: instant, in: zone) }

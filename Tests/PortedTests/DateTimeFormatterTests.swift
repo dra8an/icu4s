@@ -25,6 +25,17 @@ private func formatter<FS: FieldSet>(_ fieldSet: FS, _ locale: String = "en-US")
         #expect(try formatter(DateFieldSet.ymd(.long)).format(date) == "January 1, 2000")
     }
 
+    /// A field set by a leading dot, where the function takes any field set.
+    @Test func leadingDot() throws {
+        let date = try gregorian(2025, 1, 5)
+        #expect(full.dateFormat.dateTimeFormatter(.ymde(.long), calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: "de")?.format(date)
+                == "Sonntag, 5. Januar 2025")
+        #expect(full.dateFormat.dateTimeFormatter(.ym(.long), calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: "en")?.format(date)
+                == "January 2025")
+        #expect(full.dateFormat.dateTimeFormatter(.t(.hour), calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: "de")?
+            .format(try PlainTime(hour: 15)) == "15 Uhr")
+    }
+
     /// The example of Alignment.
     @Test func alignment() throws {
         let date = try gregorian(2025, 1, 1)

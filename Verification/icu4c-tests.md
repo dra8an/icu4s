@@ -201,3 +201,12 @@ ICU4X 2.4.0, `components/calendar`. The tests are in `Tests/PortedTests/DateArit
 | `src/tests/not_enough_fields.rs` | not applicable: dates from partial fields or ordinal months |
 | `tests/reference_year.rs` | not applicable: month-day values (Temporal's PlainMonthDay) |
 | `tests/reingold.rs` | not applicable: a comparison with another Rust library |
+
+## ICU4X's tests of the decimal number and the field sets (decisions 108, 109)
+
+| ICU4X file | Status |
+|---|---|
+| `utils/fixed_decimal/src/decimal.rs`, `signed_decimal.rs`: `test_pad`, `test_set_max_position`, `test_rounding`, `test_rounding_increment` | **ported** (`DecimalNumberTests.icu4xCases`, 429 cases taken out by `Verification/icu4x_decimal_cases.py`); the cases at the limits of `i16` positions are not applicable (a position of DecimalNumber is an `Int`) |
+| the same files: `test_from_str`, `test_sign_display`, `test_float` | **ported** (`DecimalNumberTests`: the cases of the text and of the signs as written; the doubles with each precision) |
+| `components/datetime/src/options/mod.rs`: the examples of Length, Alignment, YearStyle, TimePrecision, SubsecondDigits | **ported** (`DateTimeFormatterTests`); YearStyle's NoEra is not in the library |
+

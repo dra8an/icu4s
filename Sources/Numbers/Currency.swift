@@ -219,7 +219,12 @@ public struct CurrencyFormatter: Sendable {
         case long
     }
 
-    package let base: ICUNumberFormatter
+    /// The formatter of the lower layer, in a box: a copy of this formatter is one reference (a struct of the size of
+    /// ICUNumberFormatter would give every app large code to copy it).
+    let storage: NumberFormatterBox
+    package var base: ICUNumberFormatter { storage.value }
+
+    init(base: ICUNumberFormatter) { storage = NumberFormatterBox(base) }
 
     public func format(_ number: DecimalNumber) -> String { base.format(number) }
 }

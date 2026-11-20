@@ -1182,19 +1182,19 @@ de	gregorian	t - column auto subsecond3 -	2524607999	23:59:59,000
 de	gregorian	t - column auto subsecond3 -	0	00:00:00,000
 de	gregorian	t - column auto subsecond3 -	-93692548800	12:00:00,000
 de	gregorian	t - auto auto minuteOptional -	1736089629.25	15:07
-de	gregorian	t - auto auto minuteOptional -	1720944000	08 Uhr
-de	gregorian	t - auto auto minuteOptional -	-2192198400	08 Uhr
-de	gregorian	t - auto auto minuteOptional -	-59721667200	00 Uhr
+de	gregorian	t - auto auto minuteOptional -	1720944000	08:00
+de	gregorian	t - auto auto minuteOptional -	-2192198400	08:00
+de	gregorian	t - auto auto minuteOptional -	-59721667200	00:00
 de	gregorian	t - auto auto minuteOptional -	2524607999	23:59
-de	gregorian	t - auto auto minuteOptional -	0	00 Uhr
-de	gregorian	t - auto auto minuteOptional -	-93692548800	12 Uhr
+de	gregorian	t - auto auto minuteOptional -	0	00:00
+de	gregorian	t - auto auto minuteOptional -	-93692548800	12:00
 de	gregorian	t - column auto minuteOptional -	1736089629.25	15:07
-de	gregorian	t - column auto minuteOptional -	1720944000	08 Uhr
-de	gregorian	t - column auto minuteOptional -	-2192198400	08 Uhr
-de	gregorian	t - column auto minuteOptional -	-59721667200	00 Uhr
+de	gregorian	t - column auto minuteOptional -	1720944000	08:00
+de	gregorian	t - column auto minuteOptional -	-2192198400	08:00
+de	gregorian	t - column auto minuteOptional -	-59721667200	00:00
 de	gregorian	t - column auto minuteOptional -	2524607999	23:59
-de	gregorian	t - column auto minuteOptional -	0	00 Uhr
-de	gregorian	t - column auto minuteOptional -	-93692548800	12 Uhr
+de	gregorian	t - column auto minuteOptional -	0	00:00
+de	gregorian	t - column auto minuteOptional -	-93692548800	12:00
 de	gregorian	ymdt long auto auto minute -	1736089629.25	5. Januar 2025 um 15:07
 de	gregorian	ymdt long auto auto minute -	1720944000	14. Juli 2024 um 08:00
 de	gregorian	ymdt long auto auto minute -	-2192198400	14. Juli 1900 um 08:00
@@ -1308,12 +1308,12 @@ de	gregorian	ymdt short auto auto second -	2524607999	31.12.49, 23:59:59
 de	gregorian	ymdt short auto auto second -	0	01.01.70, 00:00:00
 de	gregorian	ymdt short auto auto second -	-93692548800	10.01.1000 v. Chr., 12:00:00
 de	gregorian	ymdt medium auto auto minuteOptional -	1736089629.25	05.01.2025, 15:07
-de	gregorian	ymdt medium auto auto minuteOptional -	1720944000	14.07.2024, 08 Uhr
-de	gregorian	ymdt medium auto auto minuteOptional -	-2192198400	14.07.1900, 08 Uhr
-de	gregorian	ymdt medium auto auto minuteOptional -	-59721667200	02.07.77 n. Chr., 00 Uhr
+de	gregorian	ymdt medium auto auto minuteOptional -	1720944000	14.07.2024, 08:00
+de	gregorian	ymdt medium auto auto minuteOptional -	-2192198400	14.07.1900, 08:00
+de	gregorian	ymdt medium auto auto minuteOptional -	-59721667200	02.07.77 n. Chr., 00:00
 de	gregorian	ymdt medium auto auto minuteOptional -	2524607999	31.12.2049, 23:59
-de	gregorian	ymdt medium auto auto minuteOptional -	0	01.01.1970, 00 Uhr
-de	gregorian	ymdt medium auto auto minuteOptional -	-93692548800	10.01.1000 v. Chr., 12 Uhr
+de	gregorian	ymdt medium auto auto minuteOptional -	0	01.01.1970, 00:00
+de	gregorian	ymdt medium auto auto minuteOptional -	-93692548800	10.01.1000 v. Chr., 12:00
 de	gregorian	ymdt short column full minute -	1736089629.25	05.01.2025, 15:07
 de	gregorian	ymdt short column full minute -	1720944000	14.07.2024, 08:00
 de	gregorian	ymdt short column full minute -	-2192198400	14.07.1900, 08:00
@@ -4010,19 +4010,19 @@ de	japanese	t - column auto subsecond3 -	2524607999	23:59:59,000
 de	japanese	t - column auto subsecond3 -	0	00:00:00,000
 de	japanese	t - column auto subsecond3 -	-93692548800	12:00:00,000
 de	japanese	t - auto auto minuteOptional -	1736089629.25	15:07
-de	japanese	t - auto auto minuteOptional -	1720944000	08 Uhr
-de	japanese	t - auto auto minuteOptional -	-2192198400	08 Uhr
-de	japanese	t - auto auto minuteOptional -	-59721667200	00 Uhr
+de	japanese	t - auto auto minuteOptional -	1720944000	08:00
+de	japanese	t - auto auto minuteOptional -	-2192198400	08:00
+de	japanese	t - auto auto minuteOptional -	-59721667200	00:00
 de	japanese	t - auto auto minuteOptional -	2524607999	23:59
-de	japanese	t - auto auto minuteOptional -	0	00 Uhr
-de	japanese	t - auto auto minuteOptional -	-93692548800	12 Uhr
+de	japanese	t - auto auto minuteOptional -	0	00:00
+de	japanese	t - auto auto minuteOptional -	-93692548800	12:00
 de	japanese	t - column auto minuteOptional -	1736089629.25	15:07
-de	japanese	t - column auto minuteOptional -	1720944000	08 Uhr
-de	japanese	t - column auto minuteOptional -	-2192198400	08 Uhr
-de	japanese	t - column auto minuteOptional -	-59721667200	00 Uhr
+de	japanese	t - column auto minuteOptional -	1720944000	08:00
+de	japanese	t - column auto minuteOptional -	-2192198400	08:00
+de	japanese	t - column auto minuteOptional -	-59721667200	00:00
 de	japanese	t - column auto minuteOptional -	2524607999	23:59
-de	japanese	t - column auto minuteOptional -	0	00 Uhr
-de	japanese	t - column auto minuteOptional -	-93692548800	12 Uhr
+de	japanese	t - column auto minuteOptional -	0	00:00
+de	japanese	t - column auto minuteOptional -	-93692548800	12:00
 de	japanese	ymdt long auto auto minute -	1736089629.25	5. Januar 7 Reiwa um 15:07
 de	japanese	ymdt long auto auto minute -	1720944000	14. Juli 6 Reiwa um 08:00
 de	japanese	ymdt long auto auto minute -	-2192198400	14. Juli 33 Meiji um 08:00
@@ -4136,12 +4136,12 @@ de	japanese	ymdt short auto auto second -	2524607999	31.12.31 R, 23:59:59
 de	japanese	ymdt short auto auto second -	0	01.01.45 S, 00:00:00
 de	japanese	ymdt short auto auto second -	-93692548800	10.01.00 v. Chr., 12:00:00
 de	japanese	ymdt medium auto auto minuteOptional -	1736089629.25	05.01.7 Reiwa, 15:07
-de	japanese	ymdt medium auto auto minuteOptional -	1720944000	14.07.6 Reiwa, 08 Uhr
-de	japanese	ymdt medium auto auto minuteOptional -	-2192198400	14.07.33 Meiji, 08 Uhr
-de	japanese	ymdt medium auto auto minuteOptional -	-59721667200	02.07.77 n. Chr., 00 Uhr
+de	japanese	ymdt medium auto auto minuteOptional -	1720944000	14.07.6 Reiwa, 08:00
+de	japanese	ymdt medium auto auto minuteOptional -	-2192198400	14.07.33 Meiji, 08:00
+de	japanese	ymdt medium auto auto minuteOptional -	-59721667200	02.07.77 n. Chr., 00:00
 de	japanese	ymdt medium auto auto minuteOptional -	2524607999	31.12.31 Reiwa, 23:59
-de	japanese	ymdt medium auto auto minuteOptional -	0	01.01.45 Shōwa, 00 Uhr
-de	japanese	ymdt medium auto auto minuteOptional -	-93692548800	10.01.1000 v. Chr., 12 Uhr
+de	japanese	ymdt medium auto auto minuteOptional -	0	01.01.45 Shōwa, 00:00
+de	japanese	ymdt medium auto auto minuteOptional -	-93692548800	10.01.1000 v. Chr., 12:00
 de	japanese	ymdt short column full minute -	1736089629.25	05.01.07 R, 15:07
 de	japanese	ymdt short column full minute -	1720944000	14.07.06 R, 08:00
 de	japanese	ymdt short column full minute -	-2192198400	14.07.33 M, 08:00
@@ -6838,19 +6838,19 @@ de	hebrew	t - column auto subsecond3 -	2524607999	23:59:59,000
 de	hebrew	t - column auto subsecond3 -	0	00:00:00,000
 de	hebrew	t - column auto subsecond3 -	-93692548800	12:00:00,000
 de	hebrew	t - auto auto minuteOptional -	1736089629.25	15:07
-de	hebrew	t - auto auto minuteOptional -	1720944000	08 Uhr
-de	hebrew	t - auto auto minuteOptional -	-2192198400	08 Uhr
-de	hebrew	t - auto auto minuteOptional -	-59721667200	00 Uhr
+de	hebrew	t - auto auto minuteOptional -	1720944000	08:00
+de	hebrew	t - auto auto minuteOptional -	-2192198400	08:00
+de	hebrew	t - auto auto minuteOptional -	-59721667200	00:00
 de	hebrew	t - auto auto minuteOptional -	2524607999	23:59
-de	hebrew	t - auto auto minuteOptional -	0	00 Uhr
-de	hebrew	t - auto auto minuteOptional -	-93692548800	12 Uhr
+de	hebrew	t - auto auto minuteOptional -	0	00:00
+de	hebrew	t - auto auto minuteOptional -	-93692548800	12:00
 de	hebrew	t - column auto minuteOptional -	1736089629.25	15:07
-de	hebrew	t - column auto minuteOptional -	1720944000	08 Uhr
-de	hebrew	t - column auto minuteOptional -	-2192198400	08 Uhr
-de	hebrew	t - column auto minuteOptional -	-59721667200	00 Uhr
+de	hebrew	t - column auto minuteOptional -	1720944000	08:00
+de	hebrew	t - column auto minuteOptional -	-2192198400	08:00
+de	hebrew	t - column auto minuteOptional -	-59721667200	00:00
 de	hebrew	t - column auto minuteOptional -	2524607999	23:59
-de	hebrew	t - column auto minuteOptional -	0	00 Uhr
-de	hebrew	t - column auto minuteOptional -	-93692548800	12 Uhr
+de	hebrew	t - column auto minuteOptional -	0	00:00
+de	hebrew	t - column auto minuteOptional -	-93692548800	12:00
 de	hebrew	ymdt long auto auto minute -	1736089629.25	5. Tevet 5785 AM um 15:07
 de	hebrew	ymdt long auto auto minute -	1720944000	8. Tammus 5784 AM um 08:00
 de	hebrew	ymdt long auto auto minute -	-2192198400	17. Tammus 5660 AM um 08:00
@@ -6964,12 +6964,12 @@ de	hebrew	ymdt short auto auto second -	2524607999	06.04.10 AM, 23:59:59
 de	hebrew	ymdt short auto auto second -	0	23.04.30 AM, 00:00:00
 de	hebrew	ymdt short auto auto second -	-93692548800	11.05.61 AM, 12:00:00
 de	hebrew	ymdt medium auto auto minuteOptional -	1736089629.25	05.04.5785 AM, 15:07
-de	hebrew	ymdt medium auto auto minuteOptional -	1720944000	08.11.5784 AM, 08 Uhr
-de	hebrew	ymdt medium auto auto minuteOptional -	-2192198400	17.11.5660 AM, 08 Uhr
-de	hebrew	ymdt medium auto auto minuteOptional -	-59721667200	23.10.3837 AM, 00 Uhr
+de	hebrew	ymdt medium auto auto minuteOptional -	1720944000	08.11.5784 AM, 08:00
+de	hebrew	ymdt medium auto auto minuteOptional -	-2192198400	17.11.5660 AM, 08:00
+de	hebrew	ymdt medium auto auto minuteOptional -	-59721667200	23.10.3837 AM, 00:00
 de	hebrew	ymdt medium auto auto minuteOptional -	2524607999	06.04.5810 AM, 23:59
-de	hebrew	ymdt medium auto auto minuteOptional -	0	23.04.5730 AM, 00 Uhr
-de	hebrew	ymdt medium auto auto minuteOptional -	-93692548800	11.05.2761 AM, 12 Uhr
+de	hebrew	ymdt medium auto auto minuteOptional -	0	23.04.5730 AM, 00:00
+de	hebrew	ymdt medium auto auto minuteOptional -	-93692548800	11.05.2761 AM, 12:00
 de	hebrew	ymdt short column full minute -	1736089629.25	05.04.85 AM, 15:07
 de	hebrew	ymdt short column full minute -	1720944000	08.11.84 AM, 08:00
 de	hebrew	ymdt short column full minute -	-2192198400	17.11.60 AM, 08:00
@@ -9666,19 +9666,19 @@ de	chinese	t - column auto subsecond3 -	2524607999	23:59:59,000
 de	chinese	t - column auto subsecond3 -	0	00:00:00,000
 de	chinese	t - column auto subsecond3 -	-93692548800	12:00:00,000
 de	chinese	t - auto auto minuteOptional -	1736089629.25	15:07
-de	chinese	t - auto auto minuteOptional -	1720944000	08 Uhr
-de	chinese	t - auto auto minuteOptional -	-2192198400	08 Uhr
-de	chinese	t - auto auto minuteOptional -	-59721667200	00 Uhr
+de	chinese	t - auto auto minuteOptional -	1720944000	08:00
+de	chinese	t - auto auto minuteOptional -	-2192198400	08:00
+de	chinese	t - auto auto minuteOptional -	-59721667200	00:00
 de	chinese	t - auto auto minuteOptional -	2524607999	23:59
-de	chinese	t - auto auto minuteOptional -	0	00 Uhr
-de	chinese	t - auto auto minuteOptional -	-93692548800	12 Uhr
+de	chinese	t - auto auto minuteOptional -	0	00:00
+de	chinese	t - auto auto minuteOptional -	-93692548800	12:00
 de	chinese	t - column auto minuteOptional -	1736089629.25	15:07
-de	chinese	t - column auto minuteOptional -	1720944000	08 Uhr
-de	chinese	t - column auto minuteOptional -	-2192198400	08 Uhr
-de	chinese	t - column auto minuteOptional -	-59721667200	00 Uhr
+de	chinese	t - column auto minuteOptional -	1720944000	08:00
+de	chinese	t - column auto minuteOptional -	-2192198400	08:00
+de	chinese	t - column auto minuteOptional -	-59721667200	00:00
 de	chinese	t - column auto minuteOptional -	2524607999	23:59
-de	chinese	t - column auto minuteOptional -	0	00 Uhr
-de	chinese	t - column auto minuteOptional -	-93692548800	12 Uhr
+de	chinese	t - column auto minuteOptional -	0	00:00
+de	chinese	t - column auto minuteOptional -	-93692548800	12:00
 de	chinese	ymdt long auto auto minute -	1736089629.25	6. M12 jia-chen um 15:07
 de	chinese	ymdt long auto auto minute -	1720944000	9. M06 jia-chen um 08:00
 de	chinese	ymdt long auto auto minute -	-2192198400	18. M06 geng-zi um 08:00
@@ -9792,12 +9792,12 @@ de	chinese	ymdt short auto auto second -	2524607999	07.12.06, 23:59:59
 de	chinese	ymdt short auto auto second -	0	24.11.46, 00:00:00
 de	chinese	ymdt short auto auto second -	-93692548800	12.11.17, 12:00:00
 de	chinese	ymdt medium auto auto minuteOptional -	1736089629.25	06.12 jia-chen, 15:07
-de	chinese	ymdt medium auto auto minuteOptional -	1720944000	09.06 jia-chen, 08 Uhr
-de	chinese	ymdt medium auto auto minuteOptional -	-2192198400	18.06 geng-zi, 08 Uhr
-de	chinese	ymdt medium auto auto minuteOptional -	-59721667200	24.05 ding-chou, 00 Uhr
+de	chinese	ymdt medium auto auto minuteOptional -	1720944000	09.06 jia-chen, 08:00
+de	chinese	ymdt medium auto auto minuteOptional -	-2192198400	18.06 geng-zi, 08:00
+de	chinese	ymdt medium auto auto minuteOptional -	-59721667200	24.05 ding-chou, 00:00
 de	chinese	ymdt medium auto auto minuteOptional -	2524607999	07.12 ji-si, 23:59
-de	chinese	ymdt medium auto auto minuteOptional -	0	24.11 ji-you, 00 Uhr
-de	chinese	ymdt medium auto auto minuteOptional -	-93692548800	12.11 geng-chen, 12 Uhr
+de	chinese	ymdt medium auto auto minuteOptional -	0	24.11 ji-you, 00:00
+de	chinese	ymdt medium auto auto minuteOptional -	-93692548800	12.11 geng-chen, 12:00
 de	chinese	ymdt short column full minute -	1736089629.25	06. M12 jia-chen, 15:07
 de	chinese	ymdt short column full minute -	1720944000	09. M06 jia-chen, 08:00
 de	chinese	ymdt short column full minute -	-2192198400	18. M06 geng-zi, 08:00

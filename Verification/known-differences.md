@@ -108,6 +108,16 @@ What PlainDate matches (decisions 102 to 105): the day of each date is the user'
 - **The Gregorian-based calendars before 15 October 1582** are Julian, as in Foundation and ICU; ICU4X's are proleptic Gregorian. No case of ICU4X's snapshots differs; `GregorianChangeTests` pin the change.
 - **Accepted by the user (2026-11-19, decision 107):** at the ends of the range of ECMAScript dates (100,000,000 days from 1970, about the years -271,821 and 275,760) the astronomy of the Chinese calendar code gives a month that is not 29 or 30 days long, and the `assert` in `_CalendarChinese.year(relatedISOYear:)` stops a debug build (a release build goes on with that month). ICU4X uses its approximation there. `ICU4XExtremaTests.check_ecma_extrema` leaves the Chinese and Korean calendars out. Years within ±10,000 work (`ICU4XContinuityTests`).
 
+## The building blocks of decisions 108 and 109
+
+Each is compared with ICU4C in every identifier (`Scripts/verify-icu4c.sh numbers` and `dates`); the differences are the ones above, and no new one:
+
+- **The small number formatters** (858 cases and 72 ranges × 1,000 identifiers, against ICU4C's NumberFormatter with the skeleton that writes the same digits): the 7 identifiers of decision 93, the currency and unit names of `sr-Cyrl-ME`, an exponent in digits outside the first plane.
+- **Field sets** (101 field sets × 7 instants × 18 calendars × 1,000 identifiers, against ICU4C's pattern generator and SimpleDateFormat with the skeleton of each field set): the 7 identifiers, `es-PY`/`es-VE` short months, `sr-Cyrl-ME` zone names, `ckb-IR` Persian months, `cs` short Dangi months, and, with a time in the calendars other than Gregorian, the time patterns of `es-419` and its children, `kn` and `ks-Deva` (section 1).
+- **Ranges of field sets** (DateIntervalFormat with the skeleton of each field set) and **relative time** (RelativeDateTimeFormatter with a NumberFormat of the same digits): the 7 identifiers, the names above, and the relative texts of `ur-IN`.
+
+What ICU4C cannot show, because it has no such API, is ICU4X's own choice of a pattern: the library takes ICU4X's rules for the skeleton of a field set, and ICU4C's pattern generator for its pattern, so a text can differ from ICU4X's where ICU4X's matcher picks another pattern (decision 111). The examples of ICU4X's documentation of field sets and of its decimal number pass (`DateTimeFormatterTests`, `DecimalNumberTests`).
+
 ## 3. Not yet done
 
 | What | Why |

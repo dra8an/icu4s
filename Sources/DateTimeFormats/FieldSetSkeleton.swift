@@ -8,6 +8,8 @@
 // patterns), filtered to the fields of the set; a month or a day without a year has its own lengths. Where ICU4X then
 // matches the skeleton with its own matcher, the library takes ICU4C's pattern generator: the bar is ICU4C's output.
 
+import ICU4S
+
 /// What a field set asks for, for one skeleton.
 package struct FieldSetRequest: Sendable, Hashable {
     package var year = false, month = false, day = false, weekday = false
@@ -27,6 +29,7 @@ package struct FieldSetRequest: Sendable, Hashable {
     /// The fields of the date pattern of the length, by their letter: "y" "yy", "M" "MMM", "d", "G", "E".
     static func lengths(of pattern: String) -> [Character: String] {
         var result: [Character: String] = [:]
+        // By Unicode scalars: a combining mark after a quote ("'̌" in nnh) must not hide the quote.
         var quoted = false, previous: Character?, run = ""
         func flush() {
             if let letter = previous, !run.isEmpty {
@@ -37,7 +40,8 @@ package struct FieldSetRequest: Sendable, Hashable {
             }
             run = ""
         }
-        for c in pattern {
+        for scalar in pattern.unicodeScalars {
+            let c = Character(scalar)
             if c == "'" { flush(); previous = nil; quoted.toggle(); continue }
             if quoted { continue }
             if c.isASCII && c.isLetter {

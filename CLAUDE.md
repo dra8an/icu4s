@@ -8,6 +8,7 @@ ICU 4 Swift: a modular, pure-Swift ICU. An app ships exactly the data it uses: d
 - `DECISIONS.md`: numbered decisions made for the user, and questions still open for the user. Add a new number for each decision. Do not renumber.
 - `Verification/icu4c-tests.md`: which ICU4C test files are ported and what is left.
 - `~/Projects/dra8an/Docs/Icu4Swift/API direction 2026-11-19.md`: the shape of the API (simple building blocks, not Foundation's wide APIs; decision 101). Read it before designing a public API.
+- `~/Projects/dra8an/Docs/Icu4Swift/Building blocks 2026-11-19.md`: the field sets and the number value built on it (decisions 108–111): the new API is a thin layer on the ICU4C-style formatters, which stay public.
 - `Verification/known-differences.md`: every known difference from ICU4C, with its reason.
 
 ## Rules of the project
@@ -22,7 +23,7 @@ ICU 4 Swift: a modular, pure-Swift ICU. An app ships exactly the data it uses: d
 | Path | What |
 |---|---|
 | `Sources/ICU4S` | core: locales, tables, region names, date formatting with the Gregorian-based calendars |
-| `Sources/Calendars`, `Numbers`, `NumberRanges`, `RuleNumbers`, `Units`, `MeasureUnits`, `RelativeDates`, `RelativeDateStyles`, `DateIntervals`, `DisplayNames`, `LocaleNames`, `Converters` | one SwiftPM product per feature. Public symbols stay in an app, so a feature that not every app needs is a product of its own. Internals are shared with `package` access. |
+| `Sources/Calendars`, `Dates`, `DateTimeFormats`, `Numbers`, `NumberRanges`, `RuleNumbers`, `Units`, `MeasureUnits`, `RelativeDates`, `RelativeDateStyles`, `DateIntervals`, `DisplayNames`, `LocaleNames`, `Converters` | one SwiftPM product per feature. Public symbols stay in an app, so a feature that not every app needs is a product of its own. Internals are shared with `package` access. |
 | `Sources/CData` | the C declarations of the data symbols. `include/CData.h` is generated; do not edit it by hand. |
 | `Sources/DataKit`, `icu4s-data` | the app-side tool in Swift: reads the pack and cuts it. Its output must be byte-identical to the Python build's. |
 | `Sources/icu4s-verify` | prints what the library gives, in the same line form as the C++ oracles |

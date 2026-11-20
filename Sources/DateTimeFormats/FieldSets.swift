@@ -233,3 +233,36 @@ public struct ZonedFieldSet: FieldSet, Hashable {
         ZonedFieldSet(spec: FieldSetSpec(length: .medium, alignment: .auto, zone: style))
     }
 }
+
+// The field sets by a leading dot where a function takes any field set: `dateTimeFormatter(.ymd(.long), ...)`.
+extension FieldSet where Self == DateFieldSet {
+    public static func d(_ length: FieldSetLength = .medium, alignment: FieldSetAlignment = .auto) -> DateFieldSet { DateFieldSet.d(length, alignment: alignment) }
+    public static func md(_ length: FieldSetLength = .medium, alignment: FieldSetAlignment = .auto) -> DateFieldSet { DateFieldSet.md(length, alignment: alignment) }
+    public static func ymd(_ length: FieldSetLength = .medium, alignment: FieldSetAlignment = .auto, yearStyle: YearStyle = .auto) -> DateFieldSet {
+        DateFieldSet.ymd(length, alignment: alignment, yearStyle: yearStyle)
+    }
+    public static func de(_ length: FieldSetLength = .medium, alignment: FieldSetAlignment = .auto) -> DateFieldSet { DateFieldSet.de(length, alignment: alignment) }
+    public static func mde(_ length: FieldSetLength = .medium, alignment: FieldSetAlignment = .auto) -> DateFieldSet { DateFieldSet.mde(length, alignment: alignment) }
+    public static func ymde(_ length: FieldSetLength = .medium, alignment: FieldSetAlignment = .auto, yearStyle: YearStyle = .auto) -> DateFieldSet {
+        DateFieldSet.ymde(length, alignment: alignment, yearStyle: yearStyle)
+    }
+    public static func e(_ length: FieldSetLength = .medium) -> DateFieldSet { DateFieldSet.e(length) }
+}
+
+extension FieldSet where Self == CalendarPeriodFieldSet {
+    public static func y(_ length: FieldSetLength = .medium, alignment: FieldSetAlignment = .auto, yearStyle: YearStyle = .auto) -> CalendarPeriodFieldSet {
+        CalendarPeriodFieldSet.y(length, alignment: alignment, yearStyle: yearStyle)
+    }
+    public static func m(_ length: FieldSetLength = .medium, alignment: FieldSetAlignment = .auto) -> CalendarPeriodFieldSet { CalendarPeriodFieldSet.m(length, alignment: alignment) }
+    public static func ym(_ length: FieldSetLength = .medium, alignment: FieldSetAlignment = .auto, yearStyle: YearStyle = .auto) -> CalendarPeriodFieldSet {
+        CalendarPeriodFieldSet.ym(length, alignment: alignment, yearStyle: yearStyle)
+    }
+}
+
+extension FieldSet where Self == TimeFieldSet {
+    public static func t(_ precision: TimePrecision = .minute, alignment: FieldSetAlignment = .auto) -> TimeFieldSet { TimeFieldSet.t(precision, alignment: alignment) }
+}
+
+extension FieldSet where Self == ZonedFieldSet {
+    public static func zone(_ style: ZoneStyle) -> ZonedFieldSet { ZonedFieldSet.zone(style) }
+}

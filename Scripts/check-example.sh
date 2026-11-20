@@ -181,3 +181,21 @@ tool work/NamesApp update | grep -E '^  [+~]|^data: names|in total' | cut -c1-20
 build work/NamesApp
 work/NamesApp/.build/release/DemoApp | tail -1
 echo "the app: $(stat -f%z work/NamesApp/.build/release/DemoApp) bytes"
+
+echo
+echo "== 12. An app that uses the field sets and the number value (decisions 108, 109) =="
+copy_app FieldSetApp
+sed -i '' 's|dependencies: \[.product(name: "ICU4S", package: "icu4s"), "DemoAppICUData"\]|dependencies: [.product(name: "ICU4S", package: "icu4s"), .product(name: "Dates", package: "icu4s"), .product(name: "DateTimeFormats", package: "icu4s"), .product(name: "Numbers", package: "icu4s"), "DemoAppICUData"]|' work/FieldSetApp/Package.swift
+sed -i '' 's|^import ICU4S$|import ICU4S\nimport Dates\nimport DateTimeFormats\nimport Numbers|' work/FieldSetApp/Sources/DemoApp/main.swift
+cat >> work/FieldSetApp/Sources/DemoApp/main.swift <<'SWIFT'
+let day = try! PlainDate(year: .extended(2025), month: .new(1), day: 5, calendar: Gregorian())
+print("de field set: " + DateFormat.tables.dateTimeFormatter(.ymde(.long), calendar: .gregorian, in: .de).format(day))
+print("de zoned: " + DateFormat.tables.dateTimeFormatter(TimeFieldSet.t().withZone(.genericLong), calendar: .gregorian, in: .de)
+    .format(ZonedDateTime(secondsSince1970: moment, zone: berlin, calendar: Gregorian())))
+print("de number: " + NumberFormat.tables.decimalFormatter(in: .de).format(DecimalNumber("1234.50")!))
+SWIFT
+echo "-- the code names the locale .de, the calendar .gregorian and the zone .europe_berlin, as the demo app"
+tool work/FieldSetApp update | grep -E '^  [+~]|^data: (dates|numbers|zones)|in total' | cut -c1-200
+build work/FieldSetApp
+work/FieldSetApp/.build/release/DemoApp | tail -3
+echo "the app: $(stat -f%z work/FieldSetApp/.build/release/DemoApp) bytes"

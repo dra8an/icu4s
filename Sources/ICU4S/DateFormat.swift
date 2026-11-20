@@ -190,6 +190,11 @@ public struct ICUDateFormatter: Sendable {
 
     static let dateLetters = Set("GyYuUrQqMLlwWdDFgEec".utf8)
 
+    /// Whether the pattern has an hour of a 12-hour clock (the field h or K, not a letter in quotes).
+    package var hasTwelveHourField: Bool {
+        items.contains { if case .field(let letter, _) = $0 { return letter == UInt8(ascii: "h") || letter == UInt8(ascii: "K") } else { return false } }
+    }
+
     init(pattern: String, names: CalendarNames, digits: Digits, fieldDigits: [UInt8: Digits] = [:], calendarFunction: @escaping icu4s_calendar_function, isComplete: Bool) {
         self.calendarFunction = calendarFunction
         self.pattern = pattern

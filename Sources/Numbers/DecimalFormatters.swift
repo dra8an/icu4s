@@ -7,9 +7,20 @@
 
 import ICU4S
 
+/// A formatter of the lower layer, shared by the copies of a small formatter.
+package final class NumberFormatterBox: Sendable {
+    package let value: ICUNumberFormatter
+    package init(_ value: ICUNumberFormatter) { self.value = value }
+}
+
 /// Writes a number with the symbols and the digits of a locale: "1,234.50", "-0,5". ICU4X's DecimalFormatter.
 public struct DecimalFormatter: Sendable {
-    package let base: ICUNumberFormatter
+    /// The formatter of the lower layer, in a box: a copy of this formatter is one reference (a struct of the size of
+    /// ICUNumberFormatter would give every app large code to copy it).
+    let storage: NumberFormatterBox
+    package var base: ICUNumberFormatter { storage.value }
+
+    init(base: ICUNumberFormatter) { storage = NumberFormatterBox(base) }
 
     /// The number as it is, with its sign and the zeros it shows.
     public func format(_ number: DecimalNumber) -> String { base.format(number) }
@@ -26,7 +37,15 @@ public struct PercentFormatter: Sendable {
         case explicitSign
     }
 
-    package let base: ICUNumberFormatter
+    /// The formatter of the lower layer, in a box: a copy of this formatter is one reference (a struct of the size of
+    /// ICUNumberFormatter would give every app large code to copy it).
+    let storage: NumberFormatterBox
+    package var base: ICUNumberFormatter { storage.value }
+
+    init(base: ICUNumberFormatter, display: Display) {
+        storage = NumberFormatterBox(base)
+        self.display = display
+    }
     public let display: Display
 
     public func format(_ number: DecimalNumber) -> String {
@@ -41,7 +60,12 @@ public struct PercentFormatter: Sendable {
 /// Writes a number in scientific notation, with the digits that it shows: 1.50 is "1.50E0", 0.00120 "1.20E-3", 1500
 /// "1.5E3". `engineering`: the exponent is a multiple of 3 (12345 is "12.345E3").
 public struct ScientificFormatter: Sendable {
-    package let base: ICUNumberFormatter
+    /// The formatter of the lower layer, in a box: a copy of this formatter is one reference (a struct of the size of
+    /// ICUNumberFormatter would give every app large code to copy it).
+    let storage: NumberFormatterBox
+    package var base: ICUNumberFormatter { storage.value }
+
+    init(base: ICUNumberFormatter) { storage = NumberFormatterBox(base) }
 
     public func format(_ number: DecimalNumber) -> String {
         var copy = base
@@ -53,7 +77,12 @@ public struct ScientificFormatter: Sendable {
 /// Writes a number in compact notation: "1.2K", or long "1.2 thousand". The number is rounded as ICU4X and ICU4C do it:
 /// to a whole number of the unit, or to 2 significant digits. ICU4X's CompactDecimalFormatter.
 public struct CompactDecimalFormatter: Sendable {
-    package let base: ICUNumberFormatter
+    /// The formatter of the lower layer, in a box: a copy of this formatter is one reference (a struct of the size of
+    /// ICUNumberFormatter would give every app large code to copy it).
+    let storage: NumberFormatterBox
+    package var base: ICUNumberFormatter { storage.value }
+
+    init(base: ICUNumberFormatter) { storage = NumberFormatterBox(base) }
 
     public func format(_ number: DecimalNumber) -> String { base.format(number, asIs: false) }
 }
