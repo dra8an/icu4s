@@ -497,7 +497,10 @@ public struct Tool {
             }
             if kind == "zones/rules" {
                 zoneAnchors = table.strings
-                line += " Zones: \(table.strings.count < full.tables[kind]!.strings.count ? String(table.strings.count) : "all \(table.strings.count)")."
+                // A record from a year on (decision 115) has the mark 1 in byte 9 of its header.
+                let recent = (table.entries["und"] ?? [:]).filter { $0.key >> 16 == 0 && $0.value.count > 9 && $0.value[9] == 1 }.count
+                line += " Zones: \(table.strings.count < full.tables[kind]!.strings.count ? String(table.strings.count) : "all \(table.strings.count)")"
+                    + (recent > 0 ? ", \(recent) of them with their rules from \(Registry.recentZoneYear) only." : ".")
             }
             if Registry.currencyKinds.contains(kind) {
                 // An anchor for each currency that the app asked for, also one with no data: its amounts have the 3 letters.

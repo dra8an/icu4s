@@ -288,7 +288,7 @@ data: names/regions     28,095 bytes (the full table: 1,181,068 bytes). Locales 
 data: numbers              977 bytes (the full table: 55,224 bytes). Locales with data: de en es es-419 ja sv und.
 data: regions/preferences        68 bytes (the full table: 4,168 bytes). Locales with data: .
 data: zones/names       14,810 bytes (the full table: 3,898,935 bytes). Locales with data: de en es es-419 es-MX ja sv und.
-data: zones/rules       44,332 bytes (the full table: 131,028 bytes). Locales with data: und. Zones: all 639.
+data: zones/rules       44,332 bytes (the full table: 131,028 bytes). Locales with data: und. Zones: all 639, 277 of them with their rules from 2020 only.
 data: in total         107,514 bytes
 exit code: 0
 -- with a list in the configuration: Asia/Tokyo
@@ -470,7 +470,7 @@ data: dates/names        9,849 bytes (the full table: 527,831 bytes). Locales wi
 data: dates/patterns     7,923 bytes (the full table: 214,297 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: gregorian.
 data: units             25,853 bytes (the full table: 3,120,651 bytes). Locales with data: de en es es-419 es-MX ja sv und. Units: acre celsius centimeter cubic-centimeter cubic-foot cubic-inch cubic-
 data: zones/names       14,814 bytes (the full table: 3,898,935 bytes). Locales with data: de en es es-419 es-MX ja sv und.
-data: zones/rules       44,332 bytes (the full table: 131,028 bytes). Locales with data: und. Zones: all 639.
+data: zones/rules       44,332 bytes (the full table: 131,028 bytes). Locales with data: und. Zones: all 639, 277 of them with their rules from 2020 only.
 data: in total         135,839 bytes
 Build complete!
 de field set: Sonntag, 5. Januar 2025
