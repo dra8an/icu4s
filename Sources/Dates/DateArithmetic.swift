@@ -7,7 +7,6 @@
 @_exported import CalendarCore
 @_exported import CalendarSimple
 @_exported import CalendarComplex
-@_exported import CalendarAstronomical
 
 /// The months of one year of a calendar: where each starts, as day numbers.
 struct YearShape {

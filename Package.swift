@@ -27,14 +27,11 @@ let package = Package(
     targets: [
         // Only the declarations of the data symbols. The data target of an app defines them.
         .target(name: "CData"),
-        // The calendar code, a copy from the repository icu-swift (see Sources/CalendarEngines/README.md).
+        // The calendar code (see Sources/CalendarEngines/README.md): the core and the Gregorian family from icu-swift, the other
+        // calendars from the user's swift-foundation work (decision 104).
         .target(name: "CalendarCore", path: "Sources/CalendarEngines/CalendarCore"),
         .target(name: "CalendarSimple", dependencies: ["CalendarCore"], path: "Sources/CalendarEngines/CalendarSimple"),
         .target(name: "CalendarComplex", dependencies: ["CalendarCore", "CalendarSimple"], path: "Sources/CalendarEngines/CalendarComplex"),
-        .target(name: "AstronomicalEngine", dependencies: ["CalendarCore"], path: "Sources/CalendarEngines/AstronomicalEngine"),
-        // The folder CalendarAstronomical of icu-swift is 2 targets here: the Islamic calendars need no astronomy.
-        .target(name: "CalendarAstronomical", dependencies: ["CalendarCore", "CalendarSimple", "AstronomicalEngine"], path: "Sources/CalendarEngines/CalendarAstronomical",
-                sources: ["ChineseCalendar.swift", "PackedChineseYear.swift"]),
         // The library. It has the calendars that are built on the Gregorian calendar.
         .target(name: "ICU4S", dependencies: ["CData"]),
         // The functions of the other calendars. An app adds this product when it names one of them.
@@ -64,7 +61,7 @@ let package = Package(
         // Conversion between Unicode and other charsets. A product of its own.
         .target(name: "Converters", dependencies: ["ICU4S", "CData"]),
         // Dates as values with Temporal arithmetic (decisions 102, 103): PlainDate, added, until.
-        .target(name: "Dates", dependencies: ["CalendarCore", "CalendarSimple", "CalendarComplex", "CalendarAstronomical"]),
+        .target(name: "Dates", dependencies: ["CalendarCore", "CalendarSimple", "CalendarComplex"]),
         // The data set format, the cut and the manifest: what the tool and the tests share.
         .target(name: "DataKit"),
         // The tool of an app developer: update, check, emit.

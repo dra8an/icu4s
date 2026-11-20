@@ -94,3 +94,10 @@ write("GregorianLeapYear.swift", "Calendar_Gregorian.swift", "HEAD",
 hebrew = show("HEAD", "Calendar_Hebrew.swift")
 write("HebrewArithmetic.swift", "Calendar_Hebrew.swift", "HEAD",
       "internal import Synchronization\n\n" + block(hebrew, r"^internal enum HebrewArithmetic \{"))
+
+chinese = show("HEAD", "Calendar_Chinese.swift")
+rules = chinese[chinese.index("// MARK: - Variants"):chinese.index("// MARK: - _CalendarChinese")]
+baked = chinese[chinese.index("// MARK: - Baked table"):]
+write("ChineseRules.swift", "Calendar_Chinese.swift", "HEAD",
+      "// The type that holds the baked tables and the year lookups (a class of Foundation in the source).\n"
+      "enum _CalendarChinese {}\n\n" + rules + block(baked, r"^extension _CalendarChinese \{"))

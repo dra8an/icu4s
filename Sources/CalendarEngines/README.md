@@ -6,4 +6,4 @@ These 5 modules are a copy of the calendar code of the repository `icu-swift` (t
 
 Not copied: the Hindu calendars, the Japanese calendar (ICU4S builds it on its own Gregorian calendar, as ICU4C does), the date arithmetic and the adapter for Foundation.
 
-Since 2026-11-19 (decision 104) the engines are being taken from the user's swift-foundation work instead: `CalendarComplex/Upstream` is written by `Scripts/sync-calendars.py` (do not edit it), `CalendarComplex/FixedMonthCalendars.swift` fits it to the protocol of the engines. Done: the fixed-month calendars. The module `CalendarIslamic` is gone (`.islamic` is Umm al-Qura for now, decision 105).
+Since 2026-11-19 (decision 104) the engines are being taken from the user's swift-foundation work instead: `CalendarComplex/Upstream` is written by `Scripts/sync-calendars.py` (do not edit it), `CalendarComplex/FixedMonthCalendars.swift` fits it to the protocol of the engines. Done: the fixed-month calendars, Hebrew, the Chinese family (the modules `CalendarAstronomical` and `AstronomicalEngine` are gone). The module `CalendarIslamic` is gone (`.islamic` is Umm al-Qura for now, decision 105).
