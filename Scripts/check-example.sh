@@ -183,19 +183,29 @@ work/NamesApp/.build/release/DemoApp | tail -1
 echo "the app: $(stat -f%z work/NamesApp/.build/release/DemoApp) bytes"
 
 echo
-echo "== 12. An app that uses the field sets and the number value (decisions 108, 109) =="
+echo "== 12. An app of the new building blocks (decisions 108, 109, 112): one form of each call, values at run time =="
 copy_app FieldSetApp
-sed -i '' 's|dependencies: \[.product(name: "ICU4S", package: "icu4s"), "DemoAppICUData"\]|dependencies: [.product(name: "ICU4S", package: "icu4s"), .product(name: "Dates", package: "icu4s"), .product(name: "DateTimeFormats", package: "icu4s"), .product(name: "Numbers", package: "icu4s"), "DemoAppICUData"]|' work/FieldSetApp/Package.swift
-sed -i '' 's|^import ICU4S$|import ICU4S\nimport Dates\nimport DateTimeFormats\nimport Numbers|' work/FieldSetApp/Sources/DemoApp/main.swift
+sed -i '' 's|dependencies: \[.product(name: "ICU4S", package: "icu4s"), "DemoAppICUData"\]|dependencies: [.product(name: "ICU4S", package: "icu4s"), .product(name: "Dates", package: "icu4s"), .product(name: "DateTimeFormats", package: "icu4s"), .product(name: "Numbers", package: "icu4s"), .product(name: "Units", package: "icu4s"), "DemoAppICUData"]|' work/FieldSetApp/Package.swift
+sed -i '' 's|^import ICU4S$|import ICU4S\nimport Dates\nimport DateTimeFormats\nimport Numbers\nimport Units|' work/FieldSetApp/Sources/DemoApp/main.swift
 cat >> work/FieldSetApp/Sources/DemoApp/main.swift <<'SWIFT'
+// The locale, the currency, the unit and the zone of the last 4 arguments, at run time; else the same values as literals.
+let given = Array(CommandLine.arguments.dropFirst())
+let (place, money, unit, zone) = given.count == 4 ? (given[0], given[1], given[2], given[3]) : ("de", "EUR", "meter", "Europe/Berlin")
 let day = try! PlainDate(year: .extended(2025), month: .new(1), day: 5, calendar: Gregorian())
-print("de field set: " + DateFormat.tables.dateTimeFormatter(.ymde(.long), calendar: .gregorian, in: .de).format(day))
-print("de zoned: " + DateFormat.tables.dateTimeFormatter(TimeFieldSet.t().withZone(.genericLong), calendar: .gregorian, in: .de)
-    .format(ZonedDateTime(secondsSince1970: moment, zone: berlin, calendar: Gregorian())))
-print("de number: " + NumberFormat.tables.decimalFormatter(in: .de).format(DecimalNumber("1234.50")!))
+print("\(place) field set: " + DateTimeFormatter(.ymde(.long), locale: place).format(day))
+let zoned = ZonedDateTime(secondsSince1970: moment, zone: zone, calendar: Gregorian())
+print("\(place) zoned: " + DateTimeFormatter(TimeFieldSet.t().withZone(.genericLong), locale: place).format(zoned) + (zoned.isComplete ? "" : "   [the data has no zone \(zone)]"))
+var price = DecimalNumber("1234.5")!
+price.round(at: -2)
+print("\(place) number: " + DecimalFormatter(locale: place).format(price) + ", money: " + CurrencyFormatter(currency: money, locale: place).format(price))
+let units = UnitsFormatter(unit: unit, width: .long, locale: place)
+print("\(place) unit: " + units.format(DecimalNumber(5)) + (units.isComplete ? "" : "   [the data has no unit \(unit)]"))
 SWIFT
-echo "-- the code names the locale .de, the calendar .gregorian and the zone .europe_berlin, as the demo app"
-tool work/FieldSetApp update | grep -E '^  [+~]|^data: (dates|numbers|zones)|in total' | cut -c1-200
+echo "-- nothing lists the values that the code takes at run time"
+tool work/FieldSetApp update | grep -E '^note|^data: (currencies|units|zones|dates)|in total' | cut -c1-200
 build work/FieldSetApp
-work/FieldSetApp/.build/release/DemoApp | tail -3
+work/FieldSetApp/.build/release/DemoApp | tail -4
+work/FieldSetApp/.build/release/DemoApp ja JPY kilometer-per-hour Asia/Tokyo | tail -4
+echo "-- values that the data does not have: a zone, a unit, a locale"
+work/FieldSetApp/.build/release/DemoApp en-IN INR parsec Asia/Kolkata | tail -4
 echo "the app: $(stat -f%z work/FieldSetApp/.build/release/DemoApp) bytes"

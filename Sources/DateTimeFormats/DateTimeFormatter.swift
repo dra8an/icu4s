@@ -6,6 +6,11 @@
 // DateTimePatternGenerator gives for the skeleton of the field set (FieldSetSkeleton.swift). The checks
 // against ICU4C are in Scripts/verify-icu4c.sh dates.
 
+#if canImport(FoundationEssentials)
+import FoundationEssentials
+#else
+import Foundation
+#endif
 import CalendarCore
 import ICU4S
 
@@ -47,12 +52,14 @@ public struct DateTimeFormatter<FS: FieldSet>: Sendable {
     public var pattern: String { variants[Variant(year: 0, minuteHidden: false)]!.pattern }
 
     /// The text of a local time (seconds since 1970-01-01 00:00 with no offset), or of an instant in a zone.
-    func text(localSeconds: Double, minute: UInt8, zone: ICUTimeZone?, instant: Double) -> String {
+    /// The text of an instant at an offset from UTC (a local time: its seconds since 1970 at the offset 0), or in a zone of
+    /// the data.
+    func text(_ instant: Double, offset: Int, zone: ICUTimeZone?, minute: UInt8) -> String {
         let spec = fieldSet.spec
         let base = variants[Variant(year: 0, minuteHidden: false)]!
         var variant = Variant(year: 0, minuteHidden: false)
         if spec.request.year {
-            let fields = zone.map { base.fields(secondsSince1970: instant, in: $0).0 } ?? base.fields(secondsSince1970: localSeconds, offsetFromUTC: 0)
+            let fields = zone.map { base.fields(secondsSince1970: instant, in: $0).0 } ?? base.fields(secondsSince1970: instant, offsetFromUTC: offset)
             variant.year = DateTimeFormatter.yearVariant(spec.yearStyle, DateTimeFormatter.ambiguity(calendar: calendar, fields))
         }
         if spec.precision == .minuteOptional && minute == 0 {
@@ -61,7 +68,7 @@ public struct DateTimeFormatter<FS: FieldSet>: Sendable {
         }
         let formatter = variants[variant]!
         if let zone { return formatter.format(secondsSince1970: instant, in: zone) }
-        return formatter.format(secondsSince1970: localSeconds, offsetFromUTC: 0)
+        return formatter.format(secondsSince1970: instant, offsetFromUTC: offset)
     }
 
     /// ICU4X's resolve_date_variant: the year style and the ambiguity of the year give the variant.
@@ -96,7 +103,7 @@ extension DateTimeFormatter where FS: FormatsPlainDate {
     /// A date. In another calendar than the formatter's, it is the same day.
     public func format<C>(_ date: PlainDate<C>) -> String {
         let seconds = Double((date.rataDie.dayNumber - RataDie.unixEpoch.dayNumber) * 86_400)
-        return text(localSeconds: seconds, minute: 0, zone: nil, instant: seconds)
+        return text(seconds, offset: 0, zone: nil, minute: 0)
     }
 }
 
@@ -104,7 +111,7 @@ extension DateTimeFormatter where FS: FormatsPlainTime {
     /// A time of day.
     public func format(_ time: PlainTime) -> String {
         let seconds = Double(time.secondOfDay) + Double(time.nanosecond) / 1e9
-        return text(localSeconds: seconds, minute: time.minute, zone: nil, instant: seconds)
+        return text(seconds, offset: 0, zone: nil, minute: time.minute)
     }
 }
 
@@ -113,14 +120,36 @@ extension DateTimeFormatter where FS: FormatsPlainDateTime {
     public func format<C>(_ dateTime: PlainDateTime<C>) -> String {
         let seconds = Double((dateTime.date.rataDie.dayNumber - RataDie.unixEpoch.dayNumber) * 86_400 + Int64(dateTime.time.secondOfDay))
             + Double(dateTime.time.nanosecond) / 1e9
-        return text(localSeconds: seconds, minute: dateTime.time.minute, zone: nil, instant: seconds)
+        return text(seconds, offset: 0, zone: nil, minute: dateTime.time.minute)
     }
 }
 
 extension DateTimeFormatter {
-    /// An instant in a zone: every field set formats it.
+    /// An instant in a zone: every field set formats it. A zone that the data does not have is written as its offset.
     public func format<C>(_ zoned: ZonedDateTime<C>) -> String {
-        text(localSeconds: 0, minute: zoned.dateTime.time.minute, zone: zoned.zone, instant: zoned.secondsSince1970)
+        text(zoned.secondsSince1970, offset: zoned.offsetSeconds, zone: zoned.zone, minute: zoned.dateTime.time.minute)
+    }
+
+    /// Whether the data has all that the full data has for the locale.
+    public var isComplete: Bool { variants.values.allSatisfy(\.isComplete) }
+
+    // One form of each initializer (decision 112; see Numbers/FormatterInitializers.swift): the locale as a string (known
+    // at run time or not), a Foundation locale, or a value that the code names; the calendar a value that the code names,
+    // the Gregorian calendar by default.
+
+    @_alwaysEmitIntoClient
+    public init(_ fieldSet: FS, calendar: CalendarIdentifier = .gregorian, locale: String) {
+        self = DateFormat.tables.dateTimeFormatter(fieldSet, calendar: calendar, inLocaleIdentifier: locale)
+    }
+
+    @_alwaysEmitIntoClient
+    public init(_ fieldSet: FS, calendar: CalendarIdentifier = .gregorian, locale: ICULocale) {
+        self = DateFormat.tables.dateTimeFormatter(fieldSet, calendar: calendar, in: locale)
+    }
+
+    @_alwaysEmitIntoClient
+    public init(_ fieldSet: FS, calendar: CalendarIdentifier = .gregorian, locale: Locale) {
+        self.init(fieldSet, calendar: calendar, locale: locale.identifier(.bcp47))
     }
 }
 

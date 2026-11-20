@@ -4,6 +4,11 @@
 // As ICU4X, the year style chooses the pattern by the first date of the range; `.minuteOptional` hides the minutes when
 // both ends have none.
 
+#if canImport(FoundationEssentials)
+import FoundationEssentials
+#else
+import Foundation
+#endif
 import CalendarCore
 import DateTimeFormats
 import ICU4S
@@ -29,12 +34,12 @@ public struct DateRangeFormatter<FS: FieldSet>: Sendable {
     }
 
     /// The text of a range of local times (seconds since 1970-01-01 00:00 with no offset), or of 2 instants in a zone.
-    func text(_ from: Double, _ to: Double, minutes: (UInt8, UInt8), zone: ICUTimeZone?) -> String {
+    func text(_ from: Double, _ to: Double, minutes: (UInt8, UInt8), zone: ICUTimeZone?, offset: Int = 0) -> String {
         let spec = fieldSet.spec
         let base = variants[Key(year: 0, minuteHidden: false)]!
         var key = Key(year: 0, minuteHidden: false)
         if spec.request.year {
-            let fields = zone.map { base.base.fields(secondsSince1970: from, in: $0).0 } ?? base.base.fields(secondsSince1970: from, offsetFromUTC: 0)
+            let fields = zone.map { base.base.fields(secondsSince1970: from, in: $0).0 } ?? base.base.fields(secondsSince1970: from, offsetFromUTC: offset)
             key.year = DateTimeFormatter<FS>.yearVariant(spec.yearStyle, DateTimeFormatter<FS>.ambiguity(calendar: base.base.calendar, fields))
         }
         if spec.precision == .minuteOptional && minutes == (0, 0) {
@@ -42,7 +47,7 @@ public struct DateRangeFormatter<FS: FieldSet>: Sendable {
         }
         let formatter = variants[key]!
         if let zone { return formatter.format(fromSecondsSince1970: from, toSecondsSince1970: to, in: zone) }
-        return formatter.format(fromSecondsSince1970: from, toSecondsSince1970: to, offsetFromUTC: 0)
+        return formatter.format(fromSecondsSince1970: from, toSecondsSince1970: to, offsetFromUTC: offset)
     }
 
     static func seconds<C>(_ value: PlainDateTime<C>) -> Double {
@@ -74,9 +79,26 @@ extension DateRangeFormatter where FS: FormatsPlainDateTime {
 }
 
 extension DateRangeFormatter {
-    /// A range of 2 instants, in the zone of the first.
+    /// A range of 2 instants, in the zone of the first. A zone that the data does not have is written as its offset.
     public func format<C>(_ from: ZonedDateTime<C>, _ to: ZonedDateTime<C>) -> String {
-        text(from.secondsSince1970, to.secondsSince1970, minutes: (from.dateTime.time.minute, to.dateTime.time.minute), zone: from.zone)
+        text(from.secondsSince1970, to.secondsSince1970, minutes: (from.dateTime.time.minute, to.dateTime.time.minute), zone: from.zone,
+             offset: from.offsetSeconds)
+    }
+
+    // One form of each initializer (decision 112; see Numbers/FormatterInitializers.swift).
+    @_alwaysEmitIntoClient
+    public init(_ fieldSet: FS, calendar: CalendarIdentifier = .gregorian, locale: String) {
+        self = DateIntervalFormat.tables.dateRangeFormatter(fieldSet, calendar: calendar, inLocaleIdentifier: locale)
+    }
+
+    @_alwaysEmitIntoClient
+    public init(_ fieldSet: FS, calendar: CalendarIdentifier = .gregorian, locale: ICULocale) {
+        self = DateIntervalFormat.tables.dateRangeFormatter(fieldSet, calendar: calendar, in: locale)
+    }
+
+    @_alwaysEmitIntoClient
+    public init(_ fieldSet: FS, calendar: CalendarIdentifier = .gregorian, locale: Locale) {
+        self.init(fieldSet, calendar: calendar, locale: locale.identifier(.bcp47))
     }
 }
 

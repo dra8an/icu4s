@@ -2,6 +2,11 @@
 // RelativeDateTimeFormatter (icu4c/source/i18n/reldatefmt.cpp), with the texts of the kind dates/relative
 // (DataBuild/kind_relative_dates.py), the number formatting and the plural rules of Numbers.
 
+#if canImport(FoundationEssentials)
+import FoundationEssentials
+#else
+import Foundation
+#endif
 import CData
 import ICU4S
 import Numbers
@@ -262,6 +267,29 @@ public struct RelativeTimeFormatter: Sendable {
     let base: RelativeDateFormatter
     public let unit: Unit
     public let numeric: Numeric
+
+    /// Whether the data has all that the full data has for the locale.
+    public var isComplete: Bool { base.isComplete }
+
+    // One form of each initializer (decision 112; see Numbers/FormatterInitializers.swift).
+    @_alwaysEmitIntoClient
+    public init(unit: Unit, width: RelativeDateStyle = .long, numeric: Numeric = .always, locale: String) {
+        self = RelativeDateFormat.tables.relativeTimeFormatter(unit: unit, width: width, numeric: numeric, inLocaleIdentifier: locale)
+    }
+
+    @_alwaysEmitIntoClient
+    public init(unit: Unit, width: RelativeDateStyle = .long, numeric: Numeric = .always, locale: ICULocale) {
+        self = RelativeDateFormat.tables.relativeTimeFormatter(unit: unit, width: width, numeric: numeric, in: locale)
+    }
+
+    @_alwaysEmitIntoClient
+    public init(unit: Unit, width: RelativeDateStyle = .long, numeric: Numeric = .always, locale: Locale) {
+        self.init(unit: unit, width: width, numeric: numeric, locale: locale.identifier(.bcp47))
+    }
+
+    init(base: RelativeDateFormatter, unit: Unit, numeric: Numeric) {
+        (self.base, self.unit, self.numeric) = (base, unit, numeric)
+    }
 
     public func format(_ value: DecimalNumber) -> String {
         let past = value.sign == .negative

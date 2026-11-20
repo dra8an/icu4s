@@ -38,7 +38,7 @@ The names of languages, scripts and regions are the product `DisplayNames`: `Lan
 
 Numbers with a unit of measure are the product `Units` (`UnitFormat.tables.formatter(unit: .meter, in: .de)`); units as values with ICU4C's operations on them (`MeasureUnit`: product, reciprocal, prefixes) are the product `MeasureUnits`. Number formatting is the product `Numbers`: an app that formats numbers adds it to its dependencies and writes `import Numbers`. A formatter is made from settings (`NumberOptions`, or a number skeleton of ICU), from a style of the locale (`formatter(style: .percent, in: .de)`), or from a number pattern (`formatter(pattern: "#,##0.00", in: .de)`). Ranges of numbers ("3–5 kg", "~5") are the product `NumberRanges`: `import NumberRanges` adds `formatRange` to a formatter. The numbering systems that are written by rules (`hant` 一千二百三十四, `armn`, `ethi`, ...) need the product `RuleNumbers` when the app's data has one of them; the data tool says so, and the link fails without it.
 
-The simple building blocks of decisions 108 and 109 sit on top of these formatters, which stay as the lower layer:
+The simple building blocks of decisions 108 and 109 sit on top of these formatters, which stay as the lower layer. Each has one form of call, the same for a value written in the code and one known only at run time; the data tool finds what the app needs (decision 112):
 
 ```swift
 import Dates            // PlainDate and its arithmetic (added, until)
@@ -46,15 +46,19 @@ import DateTimeFormats  // field sets, DateTimeFormatter, ZonedDateTime
 import Numbers          // DecimalNumber and its small formatters
 
 let day = try PlainDate(year: .extended(2025), month: .new(1), day: 5, calendar: Gregorian())
-DateFormat.tables.dateTimeFormatter(.ymde(.long), calendar: .gregorian, in: .de).format(day)    // Sonntag, 5. Januar 2025
-DateFormat.tables.dateTimeFormatter(DateFieldSet.ymd(.short).withTime(.minute), calendar: .gregorian, in: .de)
+DateTimeFormatter(.ymde(.long), locale: "de").format(day)                         // Sonntag, 5. Januar 2025
+DateTimeFormatter(.ymd(.short), locale: userLocale).format(day)                   // a string or a Foundation Locale
+let now = ZonedDateTime(Date(), zone: "Europe/Berlin", calendar: Gregorian())
+DateTimeFormatter(TimeFieldSet.t().withZone(.genericLong), locale: "de").format(now)
 var price = DecimalNumber("1234.5")!
-price.round(at: -2)                                                                             // 1234.50
-NumberFormat.tables.decimalFormatter(in: .de).format(price)                                     // 1.234,50
-CurrencyFormat.tables.currencyFormatter(currency: .eur, in: .de).format(price)                  // 1.234,50 €
+price.round(at: -2)                                                               // 1234.50
+DecimalFormatter(locale: "de").format(price)                                      // 1.234,50
+CurrencyFormatter(currency: "EUR", locale: "de").format(price)                    // 1.234,50 €
 ```
 
 A field set says which fields to show (`.ymd`, `.mde`, `.t`, a zone) and how long they are; the locale picks the pattern. The formatter takes only values that have the fields of its set (`PlainDate`, `PlainTime`, `PlainDateTime`, `ZonedDateTime`). Ranges of dates are `DateRangeFormatter` (product `DateIntervals`), relative times of one unit are `RelativeTimeFormatter` (product `RelativeDates`, "in 1.50 days"). A `DecimalNumber` is rounded and padded by the caller and written as it is by `DecimalFormatter`, `PercentFormatter`, `ScientificFormatter`, `CompactDecimalFormatter`, `CurrencyFormatter` and `UnitsFormatter` (product `Units`); `PluralRuleSet.category(for:)` sees the zeros that it shows.
+
+The data tool reads the locales of the app's localizations, of its code and of `icu-data.json`. For a currency, a unit or a zone that the code takes at run time, it ships those of the regions of these locales and says so; listing them in `icu-data.json` is an optimization, never a requirement. A value that the data does not have still gives a text (a currency's code, a unit's identifier, a zone's offset), and the formatter's `isComplete` is false.
 
 Relative dates ("in 3 days", "yesterday") are the product `RelativeDates`; the relative styles of the date format ("today, 10:30") are the product `RelativeDateStyles`; date intervals ("Jan 10 – 20, 2007") are the product `DateIntervals` (`DateIntervalFormat.tables.formatter(skeleton: "yMMMd", among: [.gregorian], inLocaleIdentifier: "de")`). Each is a product of its own because the linker keeps all public code of a module that an app links.
 
