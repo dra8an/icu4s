@@ -179,11 +179,12 @@ public struct Tool {
             }
         }
         var calendars: Set<String> = [], zones: Set<String> = [], currencies: Set<String> = [], units: Set<String> = []
+        let fullPack = try Tool.readPack(pack)
         // The units of the full data, without their categories ("meter"), by their symbols.
-        let unitNames = ((try Tool.readPack(pack)).tables["units"]?.units ?? []).map { String($0.split(separator: "-", maxSplits: 1).last!) }
+        let unitNames = (fullPack.tables["units"]?.units ?? []).map { String($0.split(separator: "-", maxSplits: 1).last!) }
         let unitOfSymbol = Dictionary(uniqueKeysWithValues: unitNames.map { ($0.split(separator: "-").joined(separator: "_"), $0) })
         // The time zones of the full data, by their symbols.
-        let zoneNames = (try Tool.readPack(pack)).tables["zones/rules"]?.strings ?? []
+        let zoneNames = fullPack.tables["zones/rules"]?.strings ?? []
         let zoneOfSymbol = Dictionary(uniqueKeysWithValues: zoneNames.map { (Registry.zoneSymbol($0), $0) })
         for name in symbols.sorted(by: byBytes) {
             if name == Registry.localeListSymbol { continue }   // every kind refers to the list of locales
@@ -275,12 +276,48 @@ public struct Tool {
             throw Stop("\(Tool.configurationFile): not a calendar: \(name)")
         }
 
+        // A locale taken at run time when nothing lists one: the default localization of the package ("en" without one),
+        // so that the app works (decision 112).
+        if runTimeLocale && !result.locales.keys.contains(where: { !Set(result.locales[$0]!).subtracting(["code"]).isEmpty }) {
+            let manifestText = (try? String(contentsOfFile: package + "/Package.swift", encoding: .utf8)) ?? ""
+            let development = manifestText.range(of: #"defaultLocalization:\s*"([^"]+)""#, options: .regularExpression)
+                .map { String(manifestText[$0]).split(separator: "\"")[1] }.map(String.init) ?? "en"
+            try result.add(source: "default", locales: [development])
+            notes.append("the app takes locales at run time and nothing lists them: it gets \(development), the default localization; "
+                + "add localizations or list locales in \(Tool.configurationFile)")
+        }
+        // The values that the app takes at run time and that nothing lists: the defaults of the regions of its locales
+        // (decision 112). With "*" in the locales, all of them.
+        let appLocales = try result.locales.keys.map(Manifest.canonicalLocale).filter { $0 != Manifest.all }.sorted(by: byBytes)
+        let allLocales = result.locales.keys.contains(Manifest.all)
+        let defaults = Defaults(full: fullPack, locales: appLocales)
+        let regions = defaults.regions
+        let regionText = regions.sorted(by: byBytes).joined(separator: " ")
+        func chosen(_ what: String, _ names: [String], _ key: String, _ example: String) -> [String] {
+            if allLocales {
+                notes.append("the app takes \(what) at run time: it gets all, as it has all locales")
+                return [Manifest.all]
+            }
+            notes.append("the app takes \(what) at run time and nothing lists them: it gets those of the regions of its locales (\(regionText)), \(names.count) in all; "
+                + "to choose others, list them in \(Tool.configurationFile): {\"keys\": {\"\(key)\": [\(example)]}}")
+            return names
+        }
+        if runTimeCalendar && listedCalendars.isEmpty && result.kinds.keys.contains(where: Tool.hasCalendars) {
+            listedCalendars = allLocales ? [Manifest.all] : defaults.calendars
+            notes.append("the app takes calendars at run time and nothing lists them: it gets the calendars that its locales prefer: \(listedCalendars.joined(separator: " "))")
+        }
+        if runTimeZone && listedZones.isEmpty && result.kinds.keys.contains(where: Registry.zoneKinds.contains) {
+            listedZones = chosen("time zones", defaults.zones(regions) + zoneNames.filter { $0 == "Etc/UTC" }, "zone", "\"Europe/Berlin\"")
+        }
+        if runTimeCurrency && listedCurrencies.isEmpty && result.kinds.keys.contains(where: Registry.currencyKinds.contains) {
+            listedCurrencies = chosen("currencies", defaults.currencies(regions), "currency", "\"EUR\", \"USD\"")
+        }
+        if runTimeUnit && listedUnits.isEmpty && result.kinds.keys.contains(where: Registry.unitKinds.contains) {
+            listedUnits = chosen("units of measure", defaults.units(regions).filter { unitNames.contains($0) || $0.contains("-") }, "unit", "\"meter\"")
+        }
+
         // A calendar goes to every kind of the app that has calendars.
         for kind in result.kinds.keys.sorted(by: byBytes) where Tool.hasCalendars(kind) {
-            if runTimeCalendar && listedCalendars.isEmpty {
-                throw Stop("the app takes a calendar at run time, and nothing says which calendars to ship.\n"
-                    + "Add them to \(Tool.configurationFile), for example {\"keys\": {\"calendar\": [\"gregorian\", \"japanese\"]}}, or use \"*\" for all calendars.")
-            }
             if !listedCalendars.contains(Manifest.all) {   // with "*", the kind has no list of calendars: it gets all
                 result.kinds[kind]!.keys = ["calendar": calendars.union(listedCalendars).sorted(by: byBytes)]
             }
@@ -288,10 +325,6 @@ public struct Tool {
 
         // A time zone goes to the kinds of time zones.
         for kind in result.kinds.keys.sorted(by: byBytes) where Registry.zoneKinds.contains(kind) {
-            if runTimeZone && listedZones.isEmpty {
-                throw Stop("the app takes a time zone at run time, and nothing says which zones to ship.\n"
-                    + "Add them to \(Tool.configurationFile), for example {\"keys\": {\"zone\": [\"Europe/Berlin\", \"Asia/Tokyo\"]}}, or use \"*\" for all zones.")
-            }
             if !listedZones.contains(Manifest.all) {   // with "*", the kind has no list of zones: it gets all
                 var keys = result.kinds[kind]!.keys ?? [:]
                 keys["zone"] = zones.union(listedZones).sorted(by: byBytes)
@@ -301,10 +334,6 @@ public struct Tool {
 
         // A currency goes to the kind of currencies.
         for kind in result.kinds.keys.sorted(by: byBytes) where Registry.currencyKinds.contains(kind) {
-            if runTimeCurrency && listedCurrencies.isEmpty {
-                throw Stop("the app takes a currency at run time, and nothing says which currencies to ship.\n"
-                    + "Add them to \(Tool.configurationFile), for example {\"keys\": {\"currency\": [\"EUR\", \"USD\"]}}, or use \"*\" for all currencies.")
-            }
             if !listedCurrencies.contains(Manifest.all) {   // with "*", the kind has no list of currencies: it gets all
                 var keys = result.kinds[kind]!.keys ?? [:]
                 keys["currency"] = currencies.union(listedCurrencies).sorted(by: byBytes)
@@ -323,10 +352,6 @@ public struct Tool {
 
         // A unit goes to the kind of units.
         for kind in result.kinds.keys.sorted(by: byBytes) where Registry.unitKinds.contains(kind) {
-            if runTimeUnit && listedUnits.isEmpty {
-                throw Stop("the app takes a unit of measure at run time, and nothing says which units to ship.\n"
-                    + "Add them to \(Tool.configurationFile), for example {\"keys\": {\"unit\": [\"meter\", \"kilometer-per-hour\"]}}, or use \"*\" for all units.")
-            }
             if !listedUnits.contains(Manifest.all) {   // with "*", the kind has no list of units: it gets all
                 var keys = result.kinds[kind]!.keys ?? [:]
                 keys["unit"] = units.union(listedUnits).sorted(by: byBytes)
@@ -335,16 +360,9 @@ public struct Tool {
         }
 
         result = try result.normalized()
-        let listed = result.locales.filter { !Set($0.value).subtracting(["code"]).isEmpty }
-        if runTimeLocale && listed.isEmpty {
-            throw Stop("the app takes a locale at run time, and nothing says which locales to ship.\n"
-                + "Add them to \(Tool.configurationFile), for example {\"locales\": [\"de\", \"fr\"]}, or use \"*\" for all locales.")
+        if runTimeLocale && result.locales.values.contains(where: { $0.contains("localizations") || $0.contains("configuration") }) {
+            notes.append("the app takes locales at run time: it gets the locales of its localizations and of the configuration")
         }
-        if runTimeLocale { notes.append("the app takes locales at run time: it gets the locales of its localizations and of the configuration") }
-        if runTimeCalendar { notes.append("the app takes calendars at run time: it gets the calendars of the configuration") }
-        if runTimeZone { notes.append("the app takes time zones at run time: it gets the zones of the configuration") }
-        if runTimeCurrency { notes.append("the app takes currencies at run time: it gets the currencies of the configuration") }
-        if runTimeUnit { notes.append("the app takes units of measure at run time: it gets the units of the configuration") }
         return (result, notes)
     }
 

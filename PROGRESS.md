@@ -423,7 +423,7 @@ them and each part is checked against ICU4C's output.
 ## Data without the user's knowledge (plan of 2026-11-20, decision 112)
 
 - [x] S1 (2026-11-20). The cost of default sets of keys for apps that take them at run time (`Verification/measure_defaults.py`): see decision 112.
-- [ ] S2. The data tool: for a currency, a unit or a zone taken at run time and not listed, the defaults of the regions of the app's locales; the report of what it chose. A design document that extends "Data management design".
+- [x] S2 (2026-11-20, `Sources/DataKit/Defaults.swift`; the document `Data without the user's knowledge 2026-11-20.md`). The data tool: for a currency, a unit or a zone taken at run time and not listed, the defaults of the regions of the app's locales; the report of what it chose. A design document that extends "Data management design".
 - [ ] S3. At run time, a value that was not shipped falls back, and the formatter says so.
 - [ ] S4. One form of each initializer of the new formatters (`locale:` with a string, a Foundation `Locale` or `.de`), compiled into the app; the same for the currency, the unit and the zone.
 - [ ] S5. The example apps (their cases of values at run time without a list), README, the tests.
