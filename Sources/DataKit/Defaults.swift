@@ -5,11 +5,13 @@
 //   the region of a locale     its own ("de-AT" is AT), else CLDR's likely subtags (zones/names, set 0, item 8: "en" is US)
 //   currencies                 the currency of each region (currencies, sets 6 to 8), as ICU4C's ucurr_forLocale takes it
 //   zones                      the zones of each region (zones/names, set 18: the region of a zone)
-//   units                      the units of CLDR's unit preferences for each region and for the world (units/conversion)
+//   units                      the units of CLDR's unit preferences of the default use of the everyday quantities (length,
+//                              mass, temperature, volume, speed, area, duration), for each region and for the world
+//                              (units/conversion; decision 113)
 //   calendars                  the calendars that each locale prefers (dates/names, key 4), and the Gregorian calendar
 //
-// Measured for decision 112 (Verification/measure_defaults.py): an app of "de" gets 26 KB of data in all, of "en" 51 KB,
-// of 8 locales 185 KB.
+// Measured for decisions 112 and 113 (Verification/measure_defaults.py): the units of an app of "de" are 5.7 KB (23 units),
+// of "en" 8.0 KB (37), of 8 locales 41 KB (37).
 
 struct Defaults {
     let full: DataSet
@@ -57,8 +59,11 @@ struct Defaults {
         return result.sorted(by: byBytes)
     }
 
-    /// The units of the unit preferences of the regions and of the world, for every usage ("length person-height US\t
-    /// foot-and-inch,3,;inch,,"): each unit of a mixed unit counts.
+    /// The quantities of everyday life, whose units are the default (decision 113).
+    static let everydayQuantities: Set<Substring> = ["length", "mass", "temperature", "volume", "speed", "area", "duration"]
+
+    /// The units of the unit preferences of the regions and of the world, for the default use of the everyday quantities
+    /// ("length default US\tmile,,;foot,,"): each unit of a mixed unit counts.
     func units(_ regions: Set<String>) -> [String] {
         guard let root = full.tables["units/conversion"]?.entries["und"] else { return [] }
         let wanted = regions.union(["001"])
@@ -66,7 +71,9 @@ struct Defaults {
         for (key, value) in root where key & 0xF000_0000 == 0x4000_0000 {
             let text = String(decoding: value, as: UTF8.self)
             let parts = text.split(separator: "\t", maxSplits: 1).map(String.init)
-            guard parts.count == 2, let region = parts[0].split(separator: " ").last, wanted.contains(String(region)) else { continue }
+            let words = parts.first?.split(separator: " ") ?? []
+            guard parts.count == 2, words.count == 3, Defaults.everydayQuantities.contains(words[0]), words[1] == "default",
+                  wanted.contains(String(words[2])) else { continue }
             for choice in parts[1].split(separator: ";") {
                 guard let unit = choice.split(separator: ",", omittingEmptySubsequences: false).first else { continue }
                 for part in unit.components(separatedBy: "-and-") where !part.isEmpty { result.insert(part) }

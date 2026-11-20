@@ -372,69 +372,31 @@ the app: 1227352 bytes
 -- the code takes a unit at run time, with no list of units
 icu-data.manifest.json: written
   + unit acre (kind units)
-  + unit barrel (kind units)
   + unit celsius (kind units)
   + unit centimeter (kind units)
-  + unit centimeter-per-hour (kind units)
   + unit cubic-centimeter (kind units)
   + unit cubic-foot (kind units)
   + unit cubic-inch (kind units)
   + unit cubic-meter (kind units)
-  + unit cup (kind units)
   + unit day (kind units)
   + unit fahrenheit (kind units)
-  + unit fluid-ounce (kind units)
-  + unit foodcalorie (kind units)
   + unit foot (kind units)
-  + unit gallon (kind units)
-  + unit gigawatt (kind units)
   + unit gram (kind units)
   + unit hectare (kind units)
-  + unit hectopascal (kind units)
-  + unit horsepower (kind units)
   + unit hour (kind units)
   + unit inch (kind units)
-  + unit inch-ofhg (kind units)
-  + unit inch-per-hour (kind units)
-  + unit item-per-cubic-meter (kind units)
-  + unit kilocalorie (kind units)
   + unit kilogram (kind units)
-  + unit kilogram-per-cubic-meter (kind units)
   + unit kilometer (kind units)
-  + unit kilowatt (kind units)
-  + unit kilowatt-hour (kind units)
-  + unit liter (kind units)
-  + unit liter-per-100-kilometer (kind units)
-  + unit liter-per-kilometer (kind units)
-  + unit megapascal (kind units)
-  + unit megawatt (kind units)
-  + unit meter-per-second (kind units)
   + unit microgram (kind units)
   + unit microsecond (kind units)
   + unit mile (kind units)
-  + unit mile-per-gallon (kind units)
   + unit mile-per-hour (kind units)
-  + unit mile-scandinavian (kind units)
   + unit milligram (kind units)
-  + unit milligram-ofglucose-per-deciliter (kind units)
-  + unit milliliter (kind units)
-  + unit millimeter (kind units)
-  + unit millimeter-ofhg (kind units)
-  + unit millimeter-per-hour (kind units)
-  + unit millimole-per-liter (kind units)
   + unit millisecond (kind units)
-  + unit milliwatt (kind units)
   + unit minute (kind units)
-  + unit month (kind units)
-  + unit month-person (kind units)
   + unit nanosecond (kind units)
-  + unit newton (kind units)
   + unit ounce (kind units)
-  + unit pascal (kind units)
-  + unit pint (kind units)
   + unit pound (kind units)
-  + unit pound-force-per-square-inch (kind units)
-  + unit quart (kind units)
   + unit second (kind units)
   + unit square-centimeter (kind units)
   + unit square-foot (kind units)
@@ -442,13 +404,8 @@ icu-data.manifest.json: written
   + unit square-kilometer (kind units)
   + unit square-meter (kind units)
   + unit square-mile (kind units)
-  + unit tablespoon (kind units)
-  + unit teaspoon (kind units)
   + unit ton (kind units)
   + unit tonne (kind units)
-  + unit watt (kind units)
-  + unit year (kind units)
-  + unit year-person (kind units)
   currencies         locales: de en es-MX ja sv; currency: EUR JPY MXN SEK USD   (asked by: code)
   dates/names        locales: de en es-MX ja sv; calendar: gregorian   (asked by: code)
   dates/patterns     locales: de en es-MX ja sv; calendar: gregorian   (asked by: code)
@@ -457,11 +414,11 @@ icu-data.manifest.json: written
   numbers/compact    locales: de en es-MX ja sv   (asked by: code)
   plurals            locales: de en es-MX ja sv   (asked by: code)
   regions/preferences region:    (asked by: code)
-  units              locales: de en es-MX ja sv; unit: acre barrel celsius centimeter centimeter-per-hour cubic-centimeter cubic-foot cubic-inch cubic-meter cup day fahrenheit fluid-ounce foodcalorie foot gallon gigawatt gram hectare hectopascal horsepower hour inch inch-ofhg inch-per-hour item-per-cubic-meter kilocalorie kilogram kilogram-per-cubic-meter kilometer kilometer-per-hour kilowatt kilowatt-hour liter liter-per-100-kilometer liter-per-kilometer megapascal megawatt meter meter-per-second microgram microsecond mile mile-per-gallon mile-per-hour mile-scandinavian milligram milligram-ofglucose-per-deciliter milliliter millimeter millimeter-ofhg millimeter-per-hour millimole-per-liter millisecond milliwatt minute month month-person nanosecond newton ounce pascal pint pound pound-force-per-square-inch quart second square-centimeter square-foot square-inch square-kilometer square-meter square-mile tablespoon teaspoon ton tonne watt year year-person   (asked by: code)
+  units              locales: de en es-MX ja sv; unit: acre celsius centimeter cubic-centimeter cubic-foot cubic-inch cubic-meter day fahrenheit foot gram hectare hour inch kilogram kilometer kilometer-per-hour meter microgram microsecond mile mile-per-hour milligram millisecond minute nanosecond ounce pound second square-centimeter square-foot square-inch square-kilometer square-meter square-mile ton tonne   (asked by: code)
   zones/names        locales: de en es-MX ja sv; zone: Europe/Berlin   (asked by: code)
   zones/rules        zone: Europe/Berlin   (asked by: code)
 note: the app takes currencies at run time and nothing lists them: it gets those of the regions of its locales (DE JP MX SE US), 5 in all; to choose others, list them in icu-data.json: {"keys": {"currency": ["EUR", "USD"]}}
-note: the app takes units of measure at run time and nothing lists them: it gets those of the regions of its locales (DE JP MX SE US), 80 in all; to choose others, list them in icu-data.json: {"keys": {"unit": ["meter"]}}
+note: the app takes units of measure at run time and nothing lists them: it gets those of the regions of its locales (DE JP MX SE US), 37 in all; to choose others, list them in icu-data.json: {"keys": {"unit": ["meter"]}}
 note: the app takes locales at run time: it gets the locales of its localizations and of the configuration
 data: the locales        1,768 bytes (the full list: 10,028 bytes). 174 locales, 166 of them helper records
 data: currencies         1,631 bytes (the full table: 2,218,942 bytes). Locales with data: de en es es-419 es-MX ja sv und. Currencies: EUR JPY MXN SEK USD.
@@ -472,12 +429,13 @@ data: numbers              981 bytes (the full table: 55,224 bytes). Locales wit
 data: numbers/compact     8,019 bytes (the full table: 157,868 bytes). Locales with data: de en es es-419 es-MX ja sv und.
 data: plurals              521 bytes (the full table: 8,406 bytes). Locales with data: de en es ja sv und.
 data: regions/preferences        68 bytes (the full table: 4,168 bytes). Locales with data: .
-data: units             60,444 bytes (the full table: 3,120,651 bytes). Locales with data: de en es es-419 es-MX ja sv und. Units: acre barrel celsius centimeter cubic-centimeter cubic-foot cubic-inch cubic-meter cup day fahrenheit fluid-ounce foodcalorie foot gallon gigawatt gram hectare hectopascal horsepower hour inch inch-ofhg kilocalorie kilogram kilometer kilometer-per-hour kilowatt kilowatt-hour liter liter-per-100-kilometer liter-per-kilometer megapascal megawatt meter meter-per-second microgram microsecond mile mile-per-gallon mile-per-hour mile-scandinavian milligram milligram-ofglucose-per-deciliter milliliter millimeter millimeter-ofhg millimole-per-liter millisecond milliwatt minute month month-person nanosecond newton ounce pascal pint pound pound-force-per-square-inch quart second square-centimeter square-foot square-inch square-kilometer square-meter square-mile tablespoon teaspoon ton tonne watt year year-person.
+data: units             25,853 bytes (the full table: 3,120,651 bytes). Locales with data: de en es es-419 es-MX ja sv und. Units: acre celsius centimeter cubic-centimeter cubic-foot cubic-inch cubic-meter day fahrenheit foot gram hectare hour inch kilogram kilometer kilometer-per-hour meter microgram microsecond mile mile-per-hour milligram millisecond minute nanosecond ounce pound second square-centimeter square-foot square-inch square-kilometer square-meter square-mile ton tonne.
 data: zones/names        2,453 bytes (the full table: 3,898,935 bytes). Locales with data: de en es es-419 ja sv und.
 data: zones/rules        1,191 bytes (the full table: 131,028 bytes). Locales with data: und. Zones: 3.
-data: in total         122,947 bytes
+data: in total          88,356 bytes
 exit code: 0
 -- with a list in the configuration: liter and celsius
+  + unit liter (kind units)
 data: units              2,928 bytes (the full table: 3,120,651 bytes). Locales with data: de en es es-MX ja sv und. Units: celsius kilometer-per-hour liter meter.
 data: in total          65,431 bytes
 Build complete!
@@ -509,15 +467,15 @@ the app: 948456 bytes
 -- nothing lists the values that the code takes at run time
 note: the app takes time zones at run time and nothing lists them: it gets those of the regions of its locales (DE JP MX SE US), 46 in all; to choose others, list them in icu-data.json: {"keys": {"zon
 note: the app takes currencies at run time and nothing lists them: it gets those of the regions of its locales (DE JP MX SE US), 5 in all; to choose others, list them in icu-data.json: {"keys": {"curr
-note: the app takes units of measure at run time and nothing lists them: it gets those of the regions of its locales (DE JP MX SE US), 80 in all; to choose others, list them in icu-data.json: {"keys":
+note: the app takes units of measure at run time and nothing lists them: it gets those of the regions of its locales (DE JP MX SE US), 37 in all; to choose others, list them in icu-data.json: {"keys":
 note: the app takes locales at run time: it gets the locales of its localizations and of the configuration
 data: currencies         1,631 bytes (the full table: 2,218,942 bytes). Locales with data: de en es es-419 es-MX ja sv und. Currencies: EUR JPY MXN SEK USD.
 data: dates/names        9,849 bytes (the full table: 527,831 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: gregorian.
 data: dates/patterns     7,923 bytes (the full table: 214,297 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: gregorian.
-data: units             60,444 bytes (the full table: 3,120,651 bytes). Locales with data: de en es es-419 es-MX ja sv und. Units: acre barrel celsius centimeter cubic-centimeter cubic-foot cubic-inch
+data: units             25,853 bytes (the full table: 3,120,651 bytes). Locales with data: de en es es-419 es-MX ja sv und. Units: acre celsius centimeter cubic-centimeter cubic-foot cubic-inch cubic-
 data: zones/names       14,814 bytes (the full table: 3,898,935 bytes). Locales with data: de en es es-419 es-MX ja sv und.
 data: zones/rules       21,660 bytes (the full table: 131,028 bytes). Locales with data: und. Zones: 50.
-data: in total         155,777 bytes
+data: in total         121,186 bytes
 Build complete!
 de field set: Sonntag, 5. Januar 2025
 de zoned: 10:07 Mitteleuropäische Zeit
@@ -532,4 +490,4 @@ en-IN field set: Sunday, January 5, 2025
 en-IN zoned: 2:37 PM GMT+05:30   [the data has no zone Asia/Kolkata]
 en-IN number: 1,234.50, money: INR 1,234.50
 en-IN unit: 5 parsec   [the data has no unit parsec]
-the app: 1941768 bytes
+the app: 1908744 bytes
