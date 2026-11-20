@@ -20,6 +20,7 @@ let package = Package(
         .library(name: "DisplayNames", targets: ["DisplayNames"]),
         .library(name: "LocaleNames", targets: ["LocaleNames"]),
         .library(name: "Converters", targets: ["Converters"]),
+        .library(name: "Dates", targets: ["Dates"]),
         .executable(name: "icu4s-data", targets: ["icu4s-data"]),
         .plugin(name: "DataCommand", targets: ["DataCommand"]),
     ],
@@ -64,6 +65,8 @@ let package = Package(
         .target(name: "LocaleNames", dependencies: ["ICU4S", "DisplayNames", "CData"]),
         // Conversion between Unicode and other charsets. A product of its own.
         .target(name: "Converters", dependencies: ["ICU4S", "CData"]),
+        // Dates as values with Temporal arithmetic (decisions 102, 103): PlainDate, added, until.
+        .target(name: "Dates", dependencies: ["CalendarCore", "CalendarSimple", "CalendarComplex", "CalendarIslamic", "CalendarAstronomical"]),
         // The data set format, the cut and the manifest: what the tool and the tests share.
         .target(name: "DataKit"),
         // The tool of an app developer: update, check, emit.
@@ -81,7 +84,7 @@ let package = Package(
         // Prints what the library gives, in the form of the ICU4C programs of Verification/oracle.
         .executableTarget(name: "icu4s-verify", dependencies: ["ICU4S", "Numbers", "NumberRanges", "Units", "MeasureUnits", "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters", "TestSupport"]),
         .testTarget(name: "DataKitTests", dependencies: ["DataKit"]),
-        .testTarget(name: "LibraryTests", dependencies: ["ICU4S", "Numbers", "NumberRanges", "RuleNumbers", "Units", "MeasureUnits", "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters", "DataKit", "TestSupport"]),
-        .testTarget(name: "PortedTests", dependencies: ["ICU4S", "Numbers", "NumberRanges", "RuleNumbers", "Units", "MeasureUnits", "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters", "DataKit", "TestSupport"]),
+        .testTarget(name: "LibraryTests", dependencies: ["ICU4S", "Dates", "Numbers", "NumberRanges", "RuleNumbers", "Units", "MeasureUnits", "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters", "DataKit", "TestSupport"]),
+        .testTarget(name: "PortedTests", dependencies: ["ICU4S", "Dates", "Numbers", "NumberRanges", "RuleNumbers", "Units", "MeasureUnits", "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters", "DataKit", "TestSupport"]),
     ]
 )

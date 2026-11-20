@@ -16,23 +16,23 @@ import ICU4S
 
 /// The date fields of a calendar of the calendar modules, on the time fields of the day: one era (0),
 /// the year with no era. `related` is what to add to the year for the year of the Gregorian calendar in which it starts.
-func fields<C: CalendarProtocol>(_ calendar: C, _ seconds: Double, _ offset: Int32, related: Int32) -> (fields: icu4s_date_fields, date: Date<C>) {
+func fields<C: CalendarProtocol>(_ calendar: C, _ seconds: Double, _ offset: Int32, related: Int32) -> (fields: icu4s_date_fields, date: PlainDate<C>) {
     // The time of day and the day of the week are the same in every calendar.
     var fields = icu4s_date_fields()
     icu4s_fields_gregorian(seconds, offset, &fields)
     let local = DateFields.milliseconds(seconds) + Double(offset) * 1000
-    let date = Date.fromRataDie(RataDie.fromUnixEpochDays(Int64((local / 86_400_000).rounded(.down))), calendar: calendar)
+    let date = PlainDate.fromRataDie(RataDie.fromUnixEpochDays(Int64((local / 86_400_000).rounded(.down))), calendar: calendar)
     fields.era = 0
     fields.year = date.extendedYear
     fields.extendedYear = date.extendedYear
     fields.month = Int32(date.month.ordinal)
     fields.monthName = -1
-    fields.day = Int32(date.dayOfMonth)
+    fields.day = Int32(date.day)
     fields.dayOfYear = Int32(date.dayOfYear)
     fields.relatedYear = date.extendedYear + related
     // The days of this year and of the year before, for the week of the year.
     fields.daysInYear = Int32(date.daysInYear)
-    let lastDayBefore = Date.fromRataDie(date.rataDie - Int64(date.dayOfYear), calendar: calendar)
+    let lastDayBefore = PlainDate.fromRataDie(date.rataDie - Int64(date.dayOfYear), calendar: calendar)
     fields.daysInPreviousYear = Int32(lastDayBefore.daysInYear)
     return (fields, date)
 }

@@ -48,10 +48,14 @@ public struct PackedChineseYearData: Sendable, Equatable {
         UInt8((raw >> 17) & 0x3F)
     }
 
+    /// Bit 23: the offset counts from December 19 of the year before (January 19 minus 31 days). Only a computed year
+    /// far from the present has it (a new year before January 19, as Dangi in 1048); the baked table never does.
+    private var offsetFromDecember: Bool { raw >> 23 & 1 == 1 }
+
     /// RataDie of new year given the related ISO year.
     func newYear(relatedIso: Int32) -> RataDie {
         let jan19 = GregorianArithmetic.fixedFromGregorian(year: relatedIso, month: 1, day: 19)
-        return jan19 + Int64(newYearOffset)
+        return jan19 + Int64(newYearOffset) - (offsetFromDecember ? 31 : 0)
     }
 
     /// Length of a given ordinal month (1-indexed). Returns 29 or 30.
@@ -120,7 +124,14 @@ public struct PackedChineseYearData: Sendable, Equatable {
 
         // New year offset from Jan 19 (bits 17-22)
         let jan19 = GregorianArithmetic.fixedFromGregorian(year: relatedIso, month: 1, day: 19)
-        let offset = yearData.newYear.dayNumber - jan19.dayNumber
+        var offset = yearData.newYear.dayNumber - jan19.dayNumber
+        // A new year before January 19 (a computed year far from the present): the offset from December 19, with bit 23.
+        // The copy from icu-swift trapped here ("Negative value is not representable").
+        if offset < 0 {
+            offset += 31
+            bits |= 1 << 23
+        }
+        precondition((0...63).contains(offset), "new year offset out of range: \(offset)")
         bits |= (UInt32(offset) & 0x3F) << 17
 
         return PackedChineseYearData(raw: bits)

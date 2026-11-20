@@ -149,10 +149,11 @@ public struct ChineseCalendar<V: EastAsianVariant>: CalendarProtocol, Sendable {
 
     public func yearInfo(_ date: ChineseDateInner) -> YearInfo {
         let relIso = date.relatedIso
-        // 60-year cycle: (relatedIso - epoch_year) mod 60
-        let epochYear = GregorianArithmetic.yearFromFixed(V.epoch)
-        var cyclePos = ((Int64(relIso) - Int64(epochYear)) % 60)
-        if cyclePos <= 0 { cyclePos += 60 }
+        // The sexagenary cycle, the same for the Chinese and the Korean calendar: ISO 4 is its year 1 (2022 is 39), as in
+        // ICU4X. The copy from icu-swift counted from each calendar's epoch: 1 too few for Chinese, 5 for Dangi.
+        var cyclePos = (Int64(relIso) - 4) % 60
+        if cyclePos < 0 { cyclePos += 60 }
+        cyclePos += 1
         return .cyclic(CyclicYear(yearOfCycle: UInt8(cyclePos), relatedIso: relIso))
     }
 
@@ -188,7 +189,9 @@ public struct ChineseCalendar<V: EastAsianVariant>: CalendarProtocol, Sendable {
 
     /// Get packed year data: table lookup for 1901–2099, Moshier fallback otherwise.
     private func packedYear(_ relatedIso: Int32) -> PackedChineseYearData {
-        if let p = ChineseYearTable.lookup(relatedIso) {
+        // The table is the Chinese calendar of the Hong Kong Observatory: only for the Chinese variant. (The copy from
+        // icu-swift used it for the Korean calendar too.)
+        if V.self == China.self, let p = ChineseYearTable.lookup(relatedIso) {
             return p
         }
         let yd = ChineseYearCache.shared.get(relatedIso: relatedIso, variant: V.self)
@@ -266,7 +269,8 @@ public struct ChineseDateInner: Equatable, Comparable, Hashable, Sendable {
 /// Caching avoids repeating this for consecutive dates in the same year.
 final class ChineseYearCache: @unchecked Sendable {
     private var cache: [(key: Int64, data: ChineseYearData)] = []
-    private let maxSize = 8
+    // 64 years (the copy from icu-swift kept 8, too few for arithmetic over ±10 years).
+    private let maxSize = 64
     private let lock: UnsafeMutablePointer<os_unfair_lock>
 
     static let shared = ChineseYearCache()
@@ -282,7 +286,9 @@ final class ChineseYearCache: @unchecked Sendable {
     }
 
     func get<V: EastAsianVariant>(relatedIso: Int32, variant: V.Type) -> ChineseYearData {
-        let key = (Int64(relatedIso) << 1) | (V.calendarIdentifier == "chinese" ? 0 : 1)
+        // One key for each variant (the copy from icu-swift gave Korea and Vietnam the same key).
+        let variantNumber: Int64 = V.calendarIdentifier == "chinese" ? 0 : V.calendarIdentifier == "dangi" ? 1 : 2
+        let key = (Int64(relatedIso) << 2) | variantNumber
 
         os_unfair_lock_lock(lock)
         if let idx = cache.firstIndex(where: { $0.key == key }) {

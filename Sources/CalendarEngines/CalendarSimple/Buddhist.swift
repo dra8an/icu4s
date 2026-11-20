@@ -45,7 +45,9 @@ public struct Buddhist: CalendarProtocol, Sendable {
         return .era(EraYear(
             era: "be",
             year: beYear,
-            extendedYear: date.year,
+            // The extended year is the Buddhist year, as newDate(year: .extended) takes it and as in ICU4X (2543 for
+            // 2000). The copy from icu-swift gave the ISO year here, which made the arithmetic of PlainDate drift.
+            extendedYear: beYear,
             ambiguity: .centuryRequired
         ))
     }

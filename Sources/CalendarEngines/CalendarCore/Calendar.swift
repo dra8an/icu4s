@@ -1,7 +1,7 @@
 /// A calendar system that can convert dates to and from `RataDie`.
 ///
 /// This is the core protocol that all calendar implementations conform to.
-/// Users typically interact with `Date<C>` rather than calling these methods directly.
+/// Users typically interact with `PlainDate<C>` rather than calling these methods directly.
 ///
 /// Calendar types should be lightweight — most are zero-size value types
 /// (e.g., `Gregorian`, `Buddhist`) that exist purely as type-level markers.

@@ -45,14 +45,14 @@ public struct Roc: CalendarProtocol, Sendable {
             return .era(EraYear(
                 era: "roc",
                 year: rocExtYear,
-                extendedYear: date.year,
+                extendedYear: rocExtYear,  // the ROC extended year, as newDate takes it and as in ICU4X (89 for 2000)
                 ambiguity: .centuryRequired
             ))
         } else {
             return .era(EraYear(
                 era: "broc",
                 year: 1 - rocExtYear,
-                extendedYear: date.year,
+                extendedYear: rocExtYear,  // the ROC extended year, as newDate takes it and as in ICU4X (89 for 2000)
                 ambiguity: .eraAndCenturyRequired
             ))
         }
