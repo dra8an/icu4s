@@ -149,9 +149,29 @@ public struct Tool {
                 throw Stop("the app does not compile:\n" + lines.joined(separator: "\n"))
             }
         }
-        let objects = Tool.objectFiles(under: scanPath)
-        if objects.isEmpty { throw Stop("the build made no object files") }
+        // Only the objects of the app's own targets: the library's objects are not the app's code. (Each initializer of the
+        // new API is @_alwaysEmitIntoClient, and the library's object has a copy of it too, with the data symbols in it.)
+        let targets = try appTargets()
+        let objects = Tool.objectFiles(under: scanPath).filter { path in
+            let parts = path.split(separator: "/").map(String.init)
+            if parts.contains("Products") { return false }
+            return parts.contains { part in targets.contains { part == $0 + ".build" || part == $0 + "-t.build" || part == $0 + "-p.build" } }
+        }
+        if objects.isEmpty { throw Stop("the build made no object files of the app's targets (\(targets.sorted(by: byBytes).joined(separator: ", ")))") }
         return objects
+    }
+
+    /// The names of the targets of the app's package (`swift package describe`).
+    func appTargets() throws -> Set<String> {
+        let result = try Tool.run(["swift", "package", "describe", "--type", "json"], directory: package)
+        guard result.code == 0, let start = result.output.firstIndex(of: "{") else { throw Stop("swift package describe failed:\n" + result.output.suffix(500)) }
+        guard case .object(let root) = try JSON.parse(String(result.output[start...])), case .array(let targets)? = root["targets"] else {
+            throw Stop("swift package describe: no targets")
+        }
+        return Set(targets.compactMap { target -> String? in
+            if case .object(let fields) = target, case .string(let name)? = fields["name"] { return name }
+            return nil
+        })
     }
 
     // ---------------------------------------------------------------- collect
