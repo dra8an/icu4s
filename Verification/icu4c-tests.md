@@ -280,6 +280,49 @@ The comparison with ICU4C: `Scripts/verify-icu4c.sh gender`.
 
 The comparison with ICU4C: `Scripts/verify-icu4c.sh messageformat`.
 
+### Not applicable by design (2026-11-21, decision 140)
+
+These areas of ICU4C have no counterpart in icu4s by design. The audit lists each of their test functions as "not
+applicable" with the reason (Verification/icu4c-test-audit-manual.tsv). ICU4C's ustdio (test/iotest: filetst.c,
+iotest.cpp, stream.cpp, strtst.c, trnstst.c) is not applicable either (Swift has its own I/O); the audit does not read
+the iotest suite.
+
+| File | What | Status |
+|---|---|---|
+| `ustrtest.cpp` | ICU4C's string, UTF and utility API | not applicable |
+| `strtest.cpp` | ICU4C's string, UTF and utility API | not applicable |
+| `utfiteratortest.cpp` | ICU4C's string, UTF and utility API | not applicable |
+| `utfstringtest.cpp` | ICU4C's string, UTF and utility API | not applicable |
+| `utf8tst.c` | ICU4C's string, UTF and utility API | not applicable |
+| `utf16tst.c` | ICU4C's string, UTF and utility API | not applicable |
+| `cstrtest.c` | ICU4C's string, UTF and utility API | not applicable |
+| `custrtst.c` | ICU4C's string, UTF and utility API | not applicable |
+| `custrtrn.c` | ICU4C's string, UTF and utility API | not applicable |
+| `utxttest.cpp` | ICU4C's string, UTF and utility API | not applicable |
+| `utexttst.c` | ICU4C's string, UTF and utility API | not applicable |
+| `reptest.cpp` | ICU4C's string, UTF and utility API | not applicable |
+| `uenumtst.c` | ICU4C's string, UTF and utility API | not applicable |
+| `chashtst.c` | ICU4C's string, UTF and utility API | not applicable |
+| `itutil.cpp` | ICU4C's string, UTF and utility API | not applicable |
+| `putiltst.c` | ICU4C's string, UTF and utility API | not applicable |
+| `tsputil.cpp` | ICU4C's string, UTF and utility API | not applicable |
+| `uobjtest.cpp` | ICU4C's string, UTF and utility API | not applicable |
+| `unifiedcachetest.cpp` | ICU4C's string, UTF and utility API | not applicable |
+| `tsmthred.cpp` | ICU4C's string, UTF and utility API | not applicable |
+| `tracetst.c` | ICU4C's string, UTF and utility API | not applicable |
+| `hpmufn.c` | ICU4C's string, UTF and utility API | not applicable |
+| `intltesttest.cpp` | ICU4C's string, UTF and utility API | not applicable |
+| `cposxtst.c` | ICU4C's string, UTF and utility API | not applicable |
+| `utmstest.c` | ICU4C's string, UTF and utility API | not applicable |
+| `restsnew.cpp` | ICU4C's resource bundles, data loading and services | not applicable |
+| `crestst.c` | ICU4C's resource bundles, data loading and services | not applicable |
+| `creststn.c` | ICU4C's resource bundles, data loading and services | not applicable |
+| `udatatst.c` | ICU4C's resource bundles, data loading and services | not applicable |
+| `aliastst.cpp` | ICU4C's resource bundles, data loading and services | not applicable |
+| `icusvtst.cpp` | ICU4C's resource bundles, data loading and services | not applicable |
+| `cldrtest.c` | ICU4C's resource bundles, data loading and services | not applicable |
+| `astrotst.cpp` | ICU4C's CalendarAstronomer | not applicable |
+
 ### Converters
 
 Compared with ICU4C itself (`Scripts/verify-icu4c.sh converters`): the tables of all 190 converters with a mapping table, made by the data build from ICU4C's mapping files, are byte for byte the .cnv files of ICU4C (5,121,628 bytes); the 20 converters with no data (UTF-8, CESU-8, ISO-8859-1, US-ASCII, UTF-16 and UTF-32 in all their forms, UTF-7, IMAP-mailbox-name, BOCU-1, SCSU): 767,826 conversions (to Unicode and from it; texts in many scripts, bytes that are not valid, surrogates with no partner, what ICU4C itself wrote and the same damaged; 9 or 12 callbacks; all at once with offsets, and in pieces), all the same. The 190 converters with a mapping table, from the full data, and 5 of them with the option swaplfnl: 6,802,890 conversions in the same way, all the same. The 36 converters with states (HZ; ISO-2022-JP 0 to 4, -KR 0 and 1, -CN 0 to 2; LMBCS 1 to 19, with locales; ISCII 0 to 8; compound text): 1,359,702 conversions, all the same. The Unicode sets (`ucnv_getUnicodeSet`, roundtrip and with fallbacks) of all of them, code points and strings: all the same. The names: the alias table of the data build is byte for byte ICU4C's `cnvalias.icu`; 7,284 names (each name of `convrtrs.txt` and forms of it) give the same canonical name, aliases, names in each standard and converter of `ucnv_open` with options, with none left out.

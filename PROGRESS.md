@@ -475,6 +475,6 @@ The user's instructions: the areas of ICU4C that are not started, each in a modu
 - [x] M8 (2026-11-21, decision 139). MessageFormat (ICU4C's first) ported in the module `MessageFormats`, on the existing number, plural and date modules. 103,000 lines against ICU4C: the same but 75 (decision 93's identifiers, the existing date code). MessageFormat 2 not built (a question).
 - [ ] M9. Transliteration.
 - [ ] M10. Regular expressions.
-- [ ] M11. The areas not applicable by design, in the audit.
+- [x] M11 (2026-11-21, decision 140). The areas not applicable by design (strings and utilities, resource bundles, astronomy, ustdio) in the audit, and a status for every test function of both runs' components.
 - [ ] M3b. StringPrep (RFC 3454 profiles; ICU4C's usprep).
 
