@@ -175,6 +175,7 @@ numbers: a key is 32 bits: numbering system (8 bits), set (8 bits), item (16 bit
                            Only the systems that the library does not write by hand (DataBuild/kind_numbers.py).
     No section.
 """
+import os
 import struct
 import zlib
 
@@ -200,6 +201,11 @@ KIND_CODES = {"names/regions": 1, "dates/names": 2, "numbers": 3, "dates/pattern
               "casemap": 26, "casemap/title": 27,
               "segmentation/line": 28, "segmentation/line/styles": 29,
               "collation": 30, "collation/types": 31, "bidi": 32}
+# The kinds of the Unicode properties (decision 132), one for each property: DataBuild/properties.tsv.
+PROPERTY_KINDS = [line.split("\t")[1] for line in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "properties.tsv"), encoding="utf-8")
+                  if not line.startswith("#")]
+KIND_CODES.update({line.split("\t")[1]: int(line.split("\t")[0]) for line in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "properties.tsv"), encoding="utf-8")
+                   if not line.startswith("#")})
 KIND_NAMES = {code: name for name, code in KIND_CODES.items()}
 KEY_SIZES = {"names/regions": 2, "dates/names": 4, "numbers": 4, "dates/patterns": 4, "zones/rules": 4, "zones/names": 4, "plurals": 2, "numbers/compact": 4, "currencies": 4, "units": 4, "units/conversion": 4, "names/languages": 4, "names/scripts": 4, "names/locales": 4, "converters": 4, "converters/names": 4, "dates/relative": 4, "dates/intervals": 4, "regions/preferences": 2, "lists": 2, "normalization": 2, "normalization/compat": 2, "segmentation/grapheme": 2, "segmentation/word": 2, "segmentation/sentence": 2, "casemap": 2, "casemap/title": 2, "segmentation/line": 2, "segmentation/line/styles": 2, "collation": 2, "collation/types": 2, "bidi": 2}
 # The styles of lists (kind_lists.py), as CLDR names them. The place of a style is a part of a key: new ones go to the end.
@@ -308,6 +314,9 @@ BINARY_KINDS = {"zones/rules", "converters", "converters/names", "normalization"
 # The kinds whose values have a length of 32 bits (a converter can be more than 64 KB).
 LARGE_VALUE_KINDS = {"converters", "converters/names", "normalization", "normalization/compat", "segmentation/grapheme", "segmentation/word", "segmentation/sentence", "casemap", "casemap/title", "segmentation/line", "segmentation/line/styles", "collation", "collation/types", "bidi"}
 # The kinds that a cut can limit to some converters.
+KEY_SIZES.update({kind: 2 for kind in PROPERTY_KINDS})
+BINARY_KINDS |= set(PROPERTY_KINDS)
+LARGE_VALUE_KINDS |= set(PROPERTY_KINDS)
 CONVERTER_KINDS = {"converters"}
 # The kinds whose keys start with a calendar and a set, and that have the fallbacks of root.
 CALENDAR_KINDS = {"dates/names", "dates/patterns", "dates/intervals"}

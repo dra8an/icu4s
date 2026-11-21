@@ -41,6 +41,7 @@ from kind_segmentation import Segmentation, SegmentationOther  # noqa: E402
 from kind_casemap import CaseMap, CaseMapTitle  # noqa: E402
 from kind_collation import Collation, CollationTypes  # noqa: E402
 from kind_bidi import Bidi  # noqa: E402
+import kind_properties  # noqa: E402
 from kind_region_preferences import RegionPreferences  # noqa: E402
 from kind_relative_dates import RelativeDates  # noqa: E402
 from kind_date_intervals import DateIntervals  # noqa: E402
@@ -90,6 +91,8 @@ SYMBOLS = {
     "collation/types": "icu4s_collation_types_v1",
     "bidi": "icu4s_bidi_v1",
 }
+# The kinds of the Unicode properties (decision 132).
+SYMBOLS.update({row[1]: kind_properties.symbol(row[1]) for row in kind_properties.property_list()})
 # The values that app code names: (Swift type, C type, Swift name of the value, what it is, [(field, kind)]).
 # A value refers to the tables of its kinds and to the list of locales.
 VALUES = [
@@ -148,6 +151,7 @@ VALUES = [
      [("names", "dates/names"), ("patterns", "dates/patterns"), ("numbers", "numbers"), ("intervals", "dates/intervals"),
       ("regions", "regions/preferences")]),
 ]
+VALUES += kind_properties.c_values()   # the Unicode properties (decision 132)
 
 
 def pack(args):
@@ -163,7 +167,7 @@ def pack(args):
     segmentation = Segmentation(os.path.join(os.path.dirname(args.unidata), "brkitr"), args.brk)
     kinds += [segmentation, SegmentationOther(segmentation, "segmentation/word"), SegmentationOther(segmentation, "segmentation/sentence"),
               SegmentationOther(segmentation, "segmentation/line"), SegmentationOther(segmentation, "segmentation/line/styles")]
-    kinds += [CaseMap(os.path.dirname(os.path.dirname(args.unidata)), args.unidata), CaseMapTitle(args.unidata), Collation(args.collation), CollationTypes(args.collation), Bidi(args.unidata)]
+    kinds += [CaseMap(os.path.dirname(os.path.dirname(args.unidata)), args.unidata), CaseMapTitle(args.unidata), Collation(args.collation), CollationTypes(args.collation), Bidi(args.unidata)] + kind_properties.kinds()
     for locale, root in cldr.main_files(args.cldr, shipped):
         for kind in kinds:
             kind.read(locale, root)

@@ -44,6 +44,112 @@ extern const uint8_t icu4s_segmentation_line_styles_v1[];   // segmentation/line
 extern const uint8_t icu4s_collation_v1[];   // collation
 extern const uint8_t icu4s_collation_types_v1[];   // collation/types
 extern const uint8_t icu4s_bidi_v1[];   // bidi
+extern const uint8_t icu4s_properties_Alpha_v1[];   // properties/Alpha
+extern const uint8_t icu4s_properties_AHex_v1[];   // properties/AHex
+extern const uint8_t icu4s_properties_Bidi_C_v1[];   // properties/Bidi_C
+extern const uint8_t icu4s_properties_Bidi_M_v1[];   // properties/Bidi_M
+extern const uint8_t icu4s_properties_Dash_v1[];   // properties/Dash
+extern const uint8_t icu4s_properties_DI_v1[];   // properties/DI
+extern const uint8_t icu4s_properties_Dep_v1[];   // properties/Dep
+extern const uint8_t icu4s_properties_Dia_v1[];   // properties/Dia
+extern const uint8_t icu4s_properties_Ext_v1[];   // properties/Ext
+extern const uint8_t icu4s_properties_Comp_Ex_v1[];   // properties/Comp_Ex
+extern const uint8_t icu4s_properties_Gr_Base_v1[];   // properties/Gr_Base
+extern const uint8_t icu4s_properties_Gr_Ext_v1[];   // properties/Gr_Ext
+extern const uint8_t icu4s_properties_Gr_Link_v1[];   // properties/Gr_Link
+extern const uint8_t icu4s_properties_Hex_v1[];   // properties/Hex
+extern const uint8_t icu4s_properties_Hyphen_v1[];   // properties/Hyphen
+extern const uint8_t icu4s_properties_IDC_v1[];   // properties/IDC
+extern const uint8_t icu4s_properties_IDS_v1[];   // properties/IDS
+extern const uint8_t icu4s_properties_Ideo_v1[];   // properties/Ideo
+extern const uint8_t icu4s_properties_IDSB_v1[];   // properties/IDSB
+extern const uint8_t icu4s_properties_IDST_v1[];   // properties/IDST
+extern const uint8_t icu4s_properties_Join_C_v1[];   // properties/Join_C
+extern const uint8_t icu4s_properties_LOE_v1[];   // properties/LOE
+extern const uint8_t icu4s_properties_Lower_v1[];   // properties/Lower
+extern const uint8_t icu4s_properties_Math_v1[];   // properties/Math
+extern const uint8_t icu4s_properties_NChar_v1[];   // properties/NChar
+extern const uint8_t icu4s_properties_QMark_v1[];   // properties/QMark
+extern const uint8_t icu4s_properties_Radical_v1[];   // properties/Radical
+extern const uint8_t icu4s_properties_SD_v1[];   // properties/SD
+extern const uint8_t icu4s_properties_Term_v1[];   // properties/Term
+extern const uint8_t icu4s_properties_UIdeo_v1[];   // properties/UIdeo
+extern const uint8_t icu4s_properties_Upper_v1[];   // properties/Upper
+extern const uint8_t icu4s_properties_WSpace_v1[];   // properties/WSpace
+extern const uint8_t icu4s_properties_XIDC_v1[];   // properties/XIDC
+extern const uint8_t icu4s_properties_XIDS_v1[];   // properties/XIDS
+extern const uint8_t icu4s_properties_Sensitive_v1[];   // properties/Sensitive
+extern const uint8_t icu4s_properties_STerm_v1[];   // properties/STerm
+extern const uint8_t icu4s_properties_VS_v1[];   // properties/VS
+extern const uint8_t icu4s_properties_nfdinert_v1[];   // properties/nfdinert
+extern const uint8_t icu4s_properties_nfkdinert_v1[];   // properties/nfkdinert
+extern const uint8_t icu4s_properties_nfcinert_v1[];   // properties/nfcinert
+extern const uint8_t icu4s_properties_nfkcinert_v1[];   // properties/nfkcinert
+extern const uint8_t icu4s_properties_segstart_v1[];   // properties/segstart
+extern const uint8_t icu4s_properties_Pat_Syn_v1[];   // properties/Pat_Syn
+extern const uint8_t icu4s_properties_Pat_WS_v1[];   // properties/Pat_WS
+extern const uint8_t icu4s_properties_alnum_v1[];   // properties/alnum
+extern const uint8_t icu4s_properties_blank_v1[];   // properties/blank
+extern const uint8_t icu4s_properties_graph_v1[];   // properties/graph
+extern const uint8_t icu4s_properties_print_v1[];   // properties/print
+extern const uint8_t icu4s_properties_xdigit_v1[];   // properties/xdigit
+extern const uint8_t icu4s_properties_Cased_v1[];   // properties/Cased
+extern const uint8_t icu4s_properties_CI_v1[];   // properties/CI
+extern const uint8_t icu4s_properties_CWL_v1[];   // properties/CWL
+extern const uint8_t icu4s_properties_CWU_v1[];   // properties/CWU
+extern const uint8_t icu4s_properties_CWT_v1[];   // properties/CWT
+extern const uint8_t icu4s_properties_CWCF_v1[];   // properties/CWCF
+extern const uint8_t icu4s_properties_CWCM_v1[];   // properties/CWCM
+extern const uint8_t icu4s_properties_CWKCF_v1[];   // properties/CWKCF
+extern const uint8_t icu4s_properties_Emoji_v1[];   // properties/Emoji
+extern const uint8_t icu4s_properties_EPres_v1[];   // properties/EPres
+extern const uint8_t icu4s_properties_EMod_v1[];   // properties/EMod
+extern const uint8_t icu4s_properties_EBase_v1[];   // properties/EBase
+extern const uint8_t icu4s_properties_EComp_v1[];   // properties/EComp
+extern const uint8_t icu4s_properties_RI_v1[];   // properties/RI
+extern const uint8_t icu4s_properties_PCM_v1[];   // properties/PCM
+extern const uint8_t icu4s_properties_ExtPict_v1[];   // properties/ExtPict
+extern const uint8_t icu4s_properties_Basic_Emoji_v1[];   // properties/Basic_Emoji
+extern const uint8_t icu4s_properties_Emoji_Keycap_Sequence_v1[];   // properties/Emoji_Keycap_Sequence
+extern const uint8_t icu4s_properties_RGI_Emoji_Modifier_Sequence_v1[];   // properties/RGI_Emoji_Modifier_Sequence
+extern const uint8_t icu4s_properties_RGI_Emoji_Flag_Sequence_v1[];   // properties/RGI_Emoji_Flag_Sequence
+extern const uint8_t icu4s_properties_RGI_Emoji_Tag_Sequence_v1[];   // properties/RGI_Emoji_Tag_Sequence
+extern const uint8_t icu4s_properties_RGI_Emoji_ZWJ_Sequence_v1[];   // properties/RGI_Emoji_ZWJ_Sequence
+extern const uint8_t icu4s_properties_RGI_Emoji_v1[];   // properties/RGI_Emoji
+extern const uint8_t icu4s_properties_IDSU_v1[];   // properties/IDSU
+extern const uint8_t icu4s_properties_ID_Compat_Math_Start_v1[];   // properties/ID_Compat_Math_Start
+extern const uint8_t icu4s_properties_ID_Compat_Math_Continue_v1[];   // properties/ID_Compat_Math_Continue
+extern const uint8_t icu4s_properties_MCM_v1[];   // properties/MCM
+extern const uint8_t icu4s_properties_bc_v1[];   // properties/bc
+extern const uint8_t icu4s_properties_blk_v1[];   // properties/blk
+extern const uint8_t icu4s_properties_ccc_v1[];   // properties/ccc
+extern const uint8_t icu4s_properties_dt_v1[];   // properties/dt
+extern const uint8_t icu4s_properties_ea_v1[];   // properties/ea
+extern const uint8_t icu4s_properties_gc_v1[];   // properties/gc
+extern const uint8_t icu4s_properties_jg_v1[];   // properties/jg
+extern const uint8_t icu4s_properties_jt_v1[];   // properties/jt
+extern const uint8_t icu4s_properties_lb_v1[];   // properties/lb
+extern const uint8_t icu4s_properties_nt_v1[];   // properties/nt
+extern const uint8_t icu4s_properties_sc_v1[];   // properties/sc
+extern const uint8_t icu4s_properties_hst_v1[];   // properties/hst
+extern const uint8_t icu4s_properties_NFD_QC_v1[];   // properties/NFD_QC
+extern const uint8_t icu4s_properties_NFKD_QC_v1[];   // properties/NFKD_QC
+extern const uint8_t icu4s_properties_NFC_QC_v1[];   // properties/NFC_QC
+extern const uint8_t icu4s_properties_NFKC_QC_v1[];   // properties/NFKC_QC
+extern const uint8_t icu4s_properties_lccc_v1[];   // properties/lccc
+extern const uint8_t icu4s_properties_tccc_v1[];   // properties/tccc
+extern const uint8_t icu4s_properties_GCB_v1[];   // properties/GCB
+extern const uint8_t icu4s_properties_SB_v1[];   // properties/SB
+extern const uint8_t icu4s_properties_WB_v1[];   // properties/WB
+extern const uint8_t icu4s_properties_bpt_v1[];   // properties/bpt
+extern const uint8_t icu4s_properties_InPC_v1[];   // properties/InPC
+extern const uint8_t icu4s_properties_InSC_v1[];   // properties/InSC
+extern const uint8_t icu4s_properties_vo_v1[];   // properties/vo
+extern const uint8_t icu4s_properties_ID_Status_v1[];   // properties/ID_Status
+extern const uint8_t icu4s_properties_InCB_v1[];   // properties/InCB
+extern const uint8_t icu4s_properties_nv_v1[];   // properties/nv
+extern const uint8_t icu4s_properties_scx_v1[];   // properties/scx
+extern const uint8_t icu4s_properties_names_v1[];   // properties/names
 
 // The display names of regions: names/regions.
 typedef struct ICU4S_NAME("RegionNames") icu4s_display_names { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_display_names;
@@ -180,6 +286,430 @@ static inline icu4s_relative_date_style_format icu4s_relative_date_style_format_
 // Date intervals (Jan 10 – 20, 2007): dates/names, dates/patterns, numbers, dates/intervals, regions/preferences.
 typedef struct ICU4S_NAME("DateIntervalFormat") icu4s_date_interval_format { const uint8_t * _Nonnull names; const uint8_t * _Nonnull patterns; const uint8_t * _Nonnull numbers; const uint8_t * _Nonnull intervals; const uint8_t * _Nonnull regions; const uint8_t * _Nonnull locales; } icu4s_date_interval_format;
 static inline icu4s_date_interval_format icu4s_date_interval_format_tables(void) ICU4S_NAME("getter:DateIntervalFormat.tables()") { icu4s_date_interval_format value = { icu4s_dates_names_v1, icu4s_dates_patterns_v1, icu4s_numbers_v1, icu4s_dates_intervals_v1, icu4s_regions_preferences_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Alphabetic: properties/Alpha.
+typedef struct ICU4S_NAME("PropertyAlphabetic") icu4s_property_alpha { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_alpha;
+static inline icu4s_property_alpha icu4s_property_alpha_table(void) ICU4S_NAME("getter:PropertyAlphabetic.table()") { icu4s_property_alpha value = { icu4s_properties_Alpha_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property ASCII_Hex_Digit: properties/AHex.
+typedef struct ICU4S_NAME("PropertyAsciiHexDigit") icu4s_property_ahex { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_ahex;
+static inline icu4s_property_ahex icu4s_property_ahex_table(void) ICU4S_NAME("getter:PropertyAsciiHexDigit.table()") { icu4s_property_ahex value = { icu4s_properties_AHex_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Bidi_Control: properties/Bidi_C.
+typedef struct ICU4S_NAME("PropertyBidiControl") icu4s_property_bidi_c { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_bidi_c;
+static inline icu4s_property_bidi_c icu4s_property_bidi_c_table(void) ICU4S_NAME("getter:PropertyBidiControl.table()") { icu4s_property_bidi_c value = { icu4s_properties_Bidi_C_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Bidi_Mirrored: properties/Bidi_M.
+typedef struct ICU4S_NAME("PropertyBidiMirrored") icu4s_property_bidi_m { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_bidi_m;
+static inline icu4s_property_bidi_m icu4s_property_bidi_m_table(void) ICU4S_NAME("getter:PropertyBidiMirrored.table()") { icu4s_property_bidi_m value = { icu4s_properties_Bidi_M_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Dash: properties/Dash.
+typedef struct ICU4S_NAME("PropertyDash") icu4s_property_dash { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_dash;
+static inline icu4s_property_dash icu4s_property_dash_table(void) ICU4S_NAME("getter:PropertyDash.table()") { icu4s_property_dash value = { icu4s_properties_Dash_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Default_Ignorable_Code_Point: properties/DI.
+typedef struct ICU4S_NAME("PropertyDefaultIgnorableCodePoint") icu4s_property_di { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_di;
+static inline icu4s_property_di icu4s_property_di_table(void) ICU4S_NAME("getter:PropertyDefaultIgnorableCodePoint.table()") { icu4s_property_di value = { icu4s_properties_DI_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Deprecated: properties/Dep.
+typedef struct ICU4S_NAME("PropertyDeprecated") icu4s_property_dep { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_dep;
+static inline icu4s_property_dep icu4s_property_dep_table(void) ICU4S_NAME("getter:PropertyDeprecated.table()") { icu4s_property_dep value = { icu4s_properties_Dep_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Diacritic: properties/Dia.
+typedef struct ICU4S_NAME("PropertyDiacritic") icu4s_property_dia { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_dia;
+static inline icu4s_property_dia icu4s_property_dia_table(void) ICU4S_NAME("getter:PropertyDiacritic.table()") { icu4s_property_dia value = { icu4s_properties_Dia_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Extender: properties/Ext.
+typedef struct ICU4S_NAME("PropertyExtender") icu4s_property_ext { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_ext;
+static inline icu4s_property_ext icu4s_property_ext_table(void) ICU4S_NAME("getter:PropertyExtender.table()") { icu4s_property_ext value = { icu4s_properties_Ext_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Full_Composition_Exclusion: properties/Comp_Ex.
+typedef struct ICU4S_NAME("PropertyFullCompositionExclusion") icu4s_property_comp_ex { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_comp_ex;
+static inline icu4s_property_comp_ex icu4s_property_comp_ex_table(void) ICU4S_NAME("getter:PropertyFullCompositionExclusion.table()") { icu4s_property_comp_ex value = { icu4s_properties_Comp_Ex_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Grapheme_Base: properties/Gr_Base.
+typedef struct ICU4S_NAME("PropertyGraphemeBase") icu4s_property_gr_base { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_gr_base;
+static inline icu4s_property_gr_base icu4s_property_gr_base_table(void) ICU4S_NAME("getter:PropertyGraphemeBase.table()") { icu4s_property_gr_base value = { icu4s_properties_Gr_Base_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Grapheme_Extend: properties/Gr_Ext.
+typedef struct ICU4S_NAME("PropertyGraphemeExtend") icu4s_property_gr_ext { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_gr_ext;
+static inline icu4s_property_gr_ext icu4s_property_gr_ext_table(void) ICU4S_NAME("getter:PropertyGraphemeExtend.table()") { icu4s_property_gr_ext value = { icu4s_properties_Gr_Ext_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Grapheme_Link: properties/Gr_Link.
+typedef struct ICU4S_NAME("PropertyGraphemeLink") icu4s_property_gr_link { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_gr_link;
+static inline icu4s_property_gr_link icu4s_property_gr_link_table(void) ICU4S_NAME("getter:PropertyGraphemeLink.table()") { icu4s_property_gr_link value = { icu4s_properties_Gr_Link_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Hex_Digit: properties/Hex.
+typedef struct ICU4S_NAME("PropertyHexDigit") icu4s_property_hex { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_hex;
+static inline icu4s_property_hex icu4s_property_hex_table(void) ICU4S_NAME("getter:PropertyHexDigit.table()") { icu4s_property_hex value = { icu4s_properties_Hex_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Hyphen: properties/Hyphen.
+typedef struct ICU4S_NAME("PropertyHyphen") icu4s_property_hyphen { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_hyphen;
+static inline icu4s_property_hyphen icu4s_property_hyphen_table(void) ICU4S_NAME("getter:PropertyHyphen.table()") { icu4s_property_hyphen value = { icu4s_properties_Hyphen_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property ID_Continue: properties/IDC.
+typedef struct ICU4S_NAME("PropertyIdContinue") icu4s_property_idc { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_idc;
+static inline icu4s_property_idc icu4s_property_idc_table(void) ICU4S_NAME("getter:PropertyIdContinue.table()") { icu4s_property_idc value = { icu4s_properties_IDC_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property ID_Start: properties/IDS.
+typedef struct ICU4S_NAME("PropertyIdStart") icu4s_property_ids { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_ids;
+static inline icu4s_property_ids icu4s_property_ids_table(void) ICU4S_NAME("getter:PropertyIdStart.table()") { icu4s_property_ids value = { icu4s_properties_IDS_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Ideographic: properties/Ideo.
+typedef struct ICU4S_NAME("PropertyIdeographic") icu4s_property_ideo { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_ideo;
+static inline icu4s_property_ideo icu4s_property_ideo_table(void) ICU4S_NAME("getter:PropertyIdeographic.table()") { icu4s_property_ideo value = { icu4s_properties_Ideo_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property IDS_Binary_Operator: properties/IDSB.
+typedef struct ICU4S_NAME("PropertyIdsBinaryOperator") icu4s_property_idsb { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_idsb;
+static inline icu4s_property_idsb icu4s_property_idsb_table(void) ICU4S_NAME("getter:PropertyIdsBinaryOperator.table()") { icu4s_property_idsb value = { icu4s_properties_IDSB_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property IDS_Trinary_Operator: properties/IDST.
+typedef struct ICU4S_NAME("PropertyIdsTrinaryOperator") icu4s_property_idst { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_idst;
+static inline icu4s_property_idst icu4s_property_idst_table(void) ICU4S_NAME("getter:PropertyIdsTrinaryOperator.table()") { icu4s_property_idst value = { icu4s_properties_IDST_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Join_Control: properties/Join_C.
+typedef struct ICU4S_NAME("PropertyJoinControl") icu4s_property_join_c { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_join_c;
+static inline icu4s_property_join_c icu4s_property_join_c_table(void) ICU4S_NAME("getter:PropertyJoinControl.table()") { icu4s_property_join_c value = { icu4s_properties_Join_C_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Logical_Order_Exception: properties/LOE.
+typedef struct ICU4S_NAME("PropertyLogicalOrderException") icu4s_property_loe { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_loe;
+static inline icu4s_property_loe icu4s_property_loe_table(void) ICU4S_NAME("getter:PropertyLogicalOrderException.table()") { icu4s_property_loe value = { icu4s_properties_LOE_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Lowercase: properties/Lower.
+typedef struct ICU4S_NAME("PropertyLowercase") icu4s_property_lower { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_lower;
+static inline icu4s_property_lower icu4s_property_lower_table(void) ICU4S_NAME("getter:PropertyLowercase.table()") { icu4s_property_lower value = { icu4s_properties_Lower_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Math: properties/Math.
+typedef struct ICU4S_NAME("PropertyMath") icu4s_property_math { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_math;
+static inline icu4s_property_math icu4s_property_math_table(void) ICU4S_NAME("getter:PropertyMath.table()") { icu4s_property_math value = { icu4s_properties_Math_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Noncharacter_Code_Point: properties/NChar.
+typedef struct ICU4S_NAME("PropertyNoncharacterCodePoint") icu4s_property_nchar { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_nchar;
+static inline icu4s_property_nchar icu4s_property_nchar_table(void) ICU4S_NAME("getter:PropertyNoncharacterCodePoint.table()") { icu4s_property_nchar value = { icu4s_properties_NChar_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Quotation_Mark: properties/QMark.
+typedef struct ICU4S_NAME("PropertyQuotationMark") icu4s_property_qmark { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_qmark;
+static inline icu4s_property_qmark icu4s_property_qmark_table(void) ICU4S_NAME("getter:PropertyQuotationMark.table()") { icu4s_property_qmark value = { icu4s_properties_QMark_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Radical: properties/Radical.
+typedef struct ICU4S_NAME("PropertyRadical") icu4s_property_radical { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_radical;
+static inline icu4s_property_radical icu4s_property_radical_table(void) ICU4S_NAME("getter:PropertyRadical.table()") { icu4s_property_radical value = { icu4s_properties_Radical_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Soft_Dotted: properties/SD.
+typedef struct ICU4S_NAME("PropertySoftDotted") icu4s_property_sd { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_sd;
+static inline icu4s_property_sd icu4s_property_sd_table(void) ICU4S_NAME("getter:PropertySoftDotted.table()") { icu4s_property_sd value = { icu4s_properties_SD_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Terminal_Punctuation: properties/Term.
+typedef struct ICU4S_NAME("PropertyTerminalPunctuation") icu4s_property_term { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_term;
+static inline icu4s_property_term icu4s_property_term_table(void) ICU4S_NAME("getter:PropertyTerminalPunctuation.table()") { icu4s_property_term value = { icu4s_properties_Term_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Unified_Ideograph: properties/UIdeo.
+typedef struct ICU4S_NAME("PropertyUnifiedIdeograph") icu4s_property_uideo { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_uideo;
+static inline icu4s_property_uideo icu4s_property_uideo_table(void) ICU4S_NAME("getter:PropertyUnifiedIdeograph.table()") { icu4s_property_uideo value = { icu4s_properties_UIdeo_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Uppercase: properties/Upper.
+typedef struct ICU4S_NAME("PropertyUppercase") icu4s_property_upper { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_upper;
+static inline icu4s_property_upper icu4s_property_upper_table(void) ICU4S_NAME("getter:PropertyUppercase.table()") { icu4s_property_upper value = { icu4s_properties_Upper_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property White_Space: properties/WSpace.
+typedef struct ICU4S_NAME("PropertyWhiteSpace") icu4s_property_wspace { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_wspace;
+static inline icu4s_property_wspace icu4s_property_wspace_table(void) ICU4S_NAME("getter:PropertyWhiteSpace.table()") { icu4s_property_wspace value = { icu4s_properties_WSpace_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property XID_Continue: properties/XIDC.
+typedef struct ICU4S_NAME("PropertyXidContinue") icu4s_property_xidc { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_xidc;
+static inline icu4s_property_xidc icu4s_property_xidc_table(void) ICU4S_NAME("getter:PropertyXidContinue.table()") { icu4s_property_xidc value = { icu4s_properties_XIDC_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property XID_Start: properties/XIDS.
+typedef struct ICU4S_NAME("PropertyXidStart") icu4s_property_xids { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_xids;
+static inline icu4s_property_xids icu4s_property_xids_table(void) ICU4S_NAME("getter:PropertyXidStart.table()") { icu4s_property_xids value = { icu4s_properties_XIDS_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Case_Sensitive: properties/Sensitive.
+typedef struct ICU4S_NAME("PropertyCaseSensitive") icu4s_property_sensitive { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_sensitive;
+static inline icu4s_property_sensitive icu4s_property_sensitive_table(void) ICU4S_NAME("getter:PropertyCaseSensitive.table()") { icu4s_property_sensitive value = { icu4s_properties_Sensitive_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Sentence_Terminal: properties/STerm.
+typedef struct ICU4S_NAME("PropertySentenceTerminal") icu4s_property_sterm { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_sterm;
+static inline icu4s_property_sterm icu4s_property_sterm_table(void) ICU4S_NAME("getter:PropertySentenceTerminal.table()") { icu4s_property_sterm value = { icu4s_properties_STerm_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Variation_Selector: properties/VS.
+typedef struct ICU4S_NAME("PropertyVariationSelector") icu4s_property_vs { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_vs;
+static inline icu4s_property_vs icu4s_property_vs_table(void) ICU4S_NAME("getter:PropertyVariationSelector.table()") { icu4s_property_vs value = { icu4s_properties_VS_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property NFD_Inert: properties/nfdinert.
+typedef struct ICU4S_NAME("PropertyNfdInert") icu4s_property_nfdinert { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_nfdinert;
+static inline icu4s_property_nfdinert icu4s_property_nfdinert_table(void) ICU4S_NAME("getter:PropertyNfdInert.table()") { icu4s_property_nfdinert value = { icu4s_properties_nfdinert_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property NFKD_Inert: properties/nfkdinert.
+typedef struct ICU4S_NAME("PropertyNfkdInert") icu4s_property_nfkdinert { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_nfkdinert;
+static inline icu4s_property_nfkdinert icu4s_property_nfkdinert_table(void) ICU4S_NAME("getter:PropertyNfkdInert.table()") { icu4s_property_nfkdinert value = { icu4s_properties_nfkdinert_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property NFC_Inert: properties/nfcinert.
+typedef struct ICU4S_NAME("PropertyNfcInert") icu4s_property_nfcinert { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_nfcinert;
+static inline icu4s_property_nfcinert icu4s_property_nfcinert_table(void) ICU4S_NAME("getter:PropertyNfcInert.table()") { icu4s_property_nfcinert value = { icu4s_properties_nfcinert_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property NFKC_Inert: properties/nfkcinert.
+typedef struct ICU4S_NAME("PropertyNfkcInert") icu4s_property_nfkcinert { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_nfkcinert;
+static inline icu4s_property_nfkcinert icu4s_property_nfkcinert_table(void) ICU4S_NAME("getter:PropertyNfkcInert.table()") { icu4s_property_nfkcinert value = { icu4s_properties_nfkcinert_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Segment_Starter: properties/segstart.
+typedef struct ICU4S_NAME("PropertySegmentStarter") icu4s_property_segstart { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_segstart;
+static inline icu4s_property_segstart icu4s_property_segstart_table(void) ICU4S_NAME("getter:PropertySegmentStarter.table()") { icu4s_property_segstart value = { icu4s_properties_segstart_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Pattern_Syntax: properties/Pat_Syn.
+typedef struct ICU4S_NAME("PropertyPatternSyntax") icu4s_property_pat_syn { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_pat_syn;
+static inline icu4s_property_pat_syn icu4s_property_pat_syn_table(void) ICU4S_NAME("getter:PropertyPatternSyntax.table()") { icu4s_property_pat_syn value = { icu4s_properties_Pat_Syn_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Pattern_White_Space: properties/Pat_WS.
+typedef struct ICU4S_NAME("PropertyPatternWhiteSpace") icu4s_property_pat_ws { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_pat_ws;
+static inline icu4s_property_pat_ws icu4s_property_pat_ws_table(void) ICU4S_NAME("getter:PropertyPatternWhiteSpace.table()") { icu4s_property_pat_ws value = { icu4s_properties_Pat_WS_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property posix_alnum: properties/alnum.
+typedef struct ICU4S_NAME("PropertyPosixAlnum") icu4s_property_alnum { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_alnum;
+static inline icu4s_property_alnum icu4s_property_alnum_table(void) ICU4S_NAME("getter:PropertyPosixAlnum.table()") { icu4s_property_alnum value = { icu4s_properties_alnum_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property posix_blank: properties/blank.
+typedef struct ICU4S_NAME("PropertyPosixBlank") icu4s_property_blank { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_blank;
+static inline icu4s_property_blank icu4s_property_blank_table(void) ICU4S_NAME("getter:PropertyPosixBlank.table()") { icu4s_property_blank value = { icu4s_properties_blank_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property posix_graph: properties/graph.
+typedef struct ICU4S_NAME("PropertyPosixGraph") icu4s_property_graph { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_graph;
+static inline icu4s_property_graph icu4s_property_graph_table(void) ICU4S_NAME("getter:PropertyPosixGraph.table()") { icu4s_property_graph value = { icu4s_properties_graph_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property posix_print: properties/print.
+typedef struct ICU4S_NAME("PropertyPosixPrint") icu4s_property_print { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_print;
+static inline icu4s_property_print icu4s_property_print_table(void) ICU4S_NAME("getter:PropertyPosixPrint.table()") { icu4s_property_print value = { icu4s_properties_print_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property posix_xdigit: properties/xdigit.
+typedef struct ICU4S_NAME("PropertyPosixXdigit") icu4s_property_xdigit { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_xdigit;
+static inline icu4s_property_xdigit icu4s_property_xdigit_table(void) ICU4S_NAME("getter:PropertyPosixXdigit.table()") { icu4s_property_xdigit value = { icu4s_properties_xdigit_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Cased: properties/Cased.
+typedef struct ICU4S_NAME("PropertyCased") icu4s_property_cased { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_cased;
+static inline icu4s_property_cased icu4s_property_cased_table(void) ICU4S_NAME("getter:PropertyCased.table()") { icu4s_property_cased value = { icu4s_properties_Cased_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Case_Ignorable: properties/CI.
+typedef struct ICU4S_NAME("PropertyCaseIgnorable") icu4s_property_ci { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_ci;
+static inline icu4s_property_ci icu4s_property_ci_table(void) ICU4S_NAME("getter:PropertyCaseIgnorable.table()") { icu4s_property_ci value = { icu4s_properties_CI_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Changes_When_Lowercased: properties/CWL.
+typedef struct ICU4S_NAME("PropertyChangesWhenLowercased") icu4s_property_cwl { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_cwl;
+static inline icu4s_property_cwl icu4s_property_cwl_table(void) ICU4S_NAME("getter:PropertyChangesWhenLowercased.table()") { icu4s_property_cwl value = { icu4s_properties_CWL_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Changes_When_Uppercased: properties/CWU.
+typedef struct ICU4S_NAME("PropertyChangesWhenUppercased") icu4s_property_cwu { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_cwu;
+static inline icu4s_property_cwu icu4s_property_cwu_table(void) ICU4S_NAME("getter:PropertyChangesWhenUppercased.table()") { icu4s_property_cwu value = { icu4s_properties_CWU_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Changes_When_Titlecased: properties/CWT.
+typedef struct ICU4S_NAME("PropertyChangesWhenTitlecased") icu4s_property_cwt { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_cwt;
+static inline icu4s_property_cwt icu4s_property_cwt_table(void) ICU4S_NAME("getter:PropertyChangesWhenTitlecased.table()") { icu4s_property_cwt value = { icu4s_properties_CWT_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Changes_When_Casefolded: properties/CWCF.
+typedef struct ICU4S_NAME("PropertyChangesWhenCasefolded") icu4s_property_cwcf { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_cwcf;
+static inline icu4s_property_cwcf icu4s_property_cwcf_table(void) ICU4S_NAME("getter:PropertyChangesWhenCasefolded.table()") { icu4s_property_cwcf value = { icu4s_properties_CWCF_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Changes_When_Casemapped: properties/CWCM.
+typedef struct ICU4S_NAME("PropertyChangesWhenCasemapped") icu4s_property_cwcm { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_cwcm;
+static inline icu4s_property_cwcm icu4s_property_cwcm_table(void) ICU4S_NAME("getter:PropertyChangesWhenCasemapped.table()") { icu4s_property_cwcm value = { icu4s_properties_CWCM_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Changes_When_NFKC_Casefolded: properties/CWKCF.
+typedef struct ICU4S_NAME("PropertyChangesWhenNFKCCasefolded") icu4s_property_cwkcf { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_cwkcf;
+static inline icu4s_property_cwkcf icu4s_property_cwkcf_table(void) ICU4S_NAME("getter:PropertyChangesWhenNFKCCasefolded.table()") { icu4s_property_cwkcf value = { icu4s_properties_CWKCF_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Emoji: properties/Emoji.
+typedef struct ICU4S_NAME("PropertyEmoji") icu4s_property_emoji { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_emoji;
+static inline icu4s_property_emoji icu4s_property_emoji_table(void) ICU4S_NAME("getter:PropertyEmoji.table()") { icu4s_property_emoji value = { icu4s_properties_Emoji_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Emoji_Presentation: properties/EPres.
+typedef struct ICU4S_NAME("PropertyEmojiPresentation") icu4s_property_epres { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_epres;
+static inline icu4s_property_epres icu4s_property_epres_table(void) ICU4S_NAME("getter:PropertyEmojiPresentation.table()") { icu4s_property_epres value = { icu4s_properties_EPres_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Emoji_Modifier: properties/EMod.
+typedef struct ICU4S_NAME("PropertyEmojiModifier") icu4s_property_emod { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_emod;
+static inline icu4s_property_emod icu4s_property_emod_table(void) ICU4S_NAME("getter:PropertyEmojiModifier.table()") { icu4s_property_emod value = { icu4s_properties_EMod_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Emoji_Modifier_Base: properties/EBase.
+typedef struct ICU4S_NAME("PropertyEmojiModifierBase") icu4s_property_ebase { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_ebase;
+static inline icu4s_property_ebase icu4s_property_ebase_table(void) ICU4S_NAME("getter:PropertyEmojiModifierBase.table()") { icu4s_property_ebase value = { icu4s_properties_EBase_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Emoji_Component: properties/EComp.
+typedef struct ICU4S_NAME("PropertyEmojiComponent") icu4s_property_ecomp { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_ecomp;
+static inline icu4s_property_ecomp icu4s_property_ecomp_table(void) ICU4S_NAME("getter:PropertyEmojiComponent.table()") { icu4s_property_ecomp value = { icu4s_properties_EComp_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Regional_Indicator: properties/RI.
+typedef struct ICU4S_NAME("PropertyRegionalIndicator") icu4s_property_ri { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_ri;
+static inline icu4s_property_ri icu4s_property_ri_table(void) ICU4S_NAME("getter:PropertyRegionalIndicator.table()") { icu4s_property_ri value = { icu4s_properties_RI_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Prepended_Concatenation_Mark: properties/PCM.
+typedef struct ICU4S_NAME("PropertyPrependedConcatenationMark") icu4s_property_pcm { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_pcm;
+static inline icu4s_property_pcm icu4s_property_pcm_table(void) ICU4S_NAME("getter:PropertyPrependedConcatenationMark.table()") { icu4s_property_pcm value = { icu4s_properties_PCM_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Extended_Pictographic: properties/ExtPict.
+typedef struct ICU4S_NAME("PropertyExtendedPictographic") icu4s_property_extpict { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_extpict;
+static inline icu4s_property_extpict icu4s_property_extpict_table(void) ICU4S_NAME("getter:PropertyExtendedPictographic.table()") { icu4s_property_extpict value = { icu4s_properties_ExtPict_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Basic_Emoji: properties/Basic_Emoji.
+typedef struct ICU4S_NAME("PropertyBasicEmoji") icu4s_property_basic_emoji { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_basic_emoji;
+static inline icu4s_property_basic_emoji icu4s_property_basic_emoji_table(void) ICU4S_NAME("getter:PropertyBasicEmoji.table()") { icu4s_property_basic_emoji value = { icu4s_properties_Basic_Emoji_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Emoji_Keycap_Sequence: properties/Emoji_Keycap_Sequence.
+typedef struct ICU4S_NAME("PropertyEmojiKeycapSequence") icu4s_property_emoji_keycap_sequence { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_emoji_keycap_sequence;
+static inline icu4s_property_emoji_keycap_sequence icu4s_property_emoji_keycap_sequence_table(void) ICU4S_NAME("getter:PropertyEmojiKeycapSequence.table()") { icu4s_property_emoji_keycap_sequence value = { icu4s_properties_Emoji_Keycap_Sequence_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property RGI_Emoji_Modifier_Sequence: properties/RGI_Emoji_Modifier_Sequence.
+typedef struct ICU4S_NAME("PropertyRgiEmojiModifierSequence") icu4s_property_rgi_emoji_modifier_sequence { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_rgi_emoji_modifier_sequence;
+static inline icu4s_property_rgi_emoji_modifier_sequence icu4s_property_rgi_emoji_modifier_sequence_table(void) ICU4S_NAME("getter:PropertyRgiEmojiModifierSequence.table()") { icu4s_property_rgi_emoji_modifier_sequence value = { icu4s_properties_RGI_Emoji_Modifier_Sequence_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property RGI_Emoji_Flag_Sequence: properties/RGI_Emoji_Flag_Sequence.
+typedef struct ICU4S_NAME("PropertyRgiEmojiFlagSequence") icu4s_property_rgi_emoji_flag_sequence { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_rgi_emoji_flag_sequence;
+static inline icu4s_property_rgi_emoji_flag_sequence icu4s_property_rgi_emoji_flag_sequence_table(void) ICU4S_NAME("getter:PropertyRgiEmojiFlagSequence.table()") { icu4s_property_rgi_emoji_flag_sequence value = { icu4s_properties_RGI_Emoji_Flag_Sequence_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property RGI_Emoji_Tag_Sequence: properties/RGI_Emoji_Tag_Sequence.
+typedef struct ICU4S_NAME("PropertyRgiEmojiTagSequence") icu4s_property_rgi_emoji_tag_sequence { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_rgi_emoji_tag_sequence;
+static inline icu4s_property_rgi_emoji_tag_sequence icu4s_property_rgi_emoji_tag_sequence_table(void) ICU4S_NAME("getter:PropertyRgiEmojiTagSequence.table()") { icu4s_property_rgi_emoji_tag_sequence value = { icu4s_properties_RGI_Emoji_Tag_Sequence_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property RGI_Emoji_ZWJ_Sequence: properties/RGI_Emoji_ZWJ_Sequence.
+typedef struct ICU4S_NAME("PropertyRgiEmojiZWJSequence") icu4s_property_rgi_emoji_zwj_sequence { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_rgi_emoji_zwj_sequence;
+static inline icu4s_property_rgi_emoji_zwj_sequence icu4s_property_rgi_emoji_zwj_sequence_table(void) ICU4S_NAME("getter:PropertyRgiEmojiZWJSequence.table()") { icu4s_property_rgi_emoji_zwj_sequence value = { icu4s_properties_RGI_Emoji_ZWJ_Sequence_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property RGI_Emoji: properties/RGI_Emoji.
+typedef struct ICU4S_NAME("PropertyRgiEmoji") icu4s_property_rgi_emoji { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_rgi_emoji;
+static inline icu4s_property_rgi_emoji icu4s_property_rgi_emoji_table(void) ICU4S_NAME("getter:PropertyRgiEmoji.table()") { icu4s_property_rgi_emoji value = { icu4s_properties_RGI_Emoji_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property IDS_Unary_Operator: properties/IDSU.
+typedef struct ICU4S_NAME("PropertyIdsUnaryOperator") icu4s_property_idsu { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_idsu;
+static inline icu4s_property_idsu icu4s_property_idsu_table(void) ICU4S_NAME("getter:PropertyIdsUnaryOperator.table()") { icu4s_property_idsu value = { icu4s_properties_IDSU_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property ID_Compat_Math_Start: properties/ID_Compat_Math_Start.
+typedef struct ICU4S_NAME("PropertyIdCompatMathStart") icu4s_property_id_compat_math_start { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_id_compat_math_start;
+static inline icu4s_property_id_compat_math_start icu4s_property_id_compat_math_start_table(void) ICU4S_NAME("getter:PropertyIdCompatMathStart.table()") { icu4s_property_id_compat_math_start value = { icu4s_properties_ID_Compat_Math_Start_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property ID_Compat_Math_Continue: properties/ID_Compat_Math_Continue.
+typedef struct ICU4S_NAME("PropertyIdCompatMathContinue") icu4s_property_id_compat_math_continue { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_id_compat_math_continue;
+static inline icu4s_property_id_compat_math_continue icu4s_property_id_compat_math_continue_table(void) ICU4S_NAME("getter:PropertyIdCompatMathContinue.table()") { icu4s_property_id_compat_math_continue value = { icu4s_properties_ID_Compat_Math_Continue_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Modifier_Combining_Mark: properties/MCM.
+typedef struct ICU4S_NAME("PropertyModifierCombiningMark") icu4s_property_mcm { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_mcm;
+static inline icu4s_property_mcm icu4s_property_mcm_table(void) ICU4S_NAME("getter:PropertyModifierCombiningMark.table()") { icu4s_property_mcm value = { icu4s_properties_MCM_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Bidi_Class: properties/bc.
+typedef struct ICU4S_NAME("PropertyBidiClass") icu4s_property_bc { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_bc;
+static inline icu4s_property_bc icu4s_property_bc_table(void) ICU4S_NAME("getter:PropertyBidiClass.table()") { icu4s_property_bc value = { icu4s_properties_bc_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Block: properties/blk.
+typedef struct ICU4S_NAME("PropertyBlock") icu4s_property_blk { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_blk;
+static inline icu4s_property_blk icu4s_property_blk_table(void) ICU4S_NAME("getter:PropertyBlock.table()") { icu4s_property_blk value = { icu4s_properties_blk_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Canonical_Combining_Class: properties/ccc.
+typedef struct ICU4S_NAME("PropertyCanonicalCombiningClass") icu4s_property_ccc { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_ccc;
+static inline icu4s_property_ccc icu4s_property_ccc_table(void) ICU4S_NAME("getter:PropertyCanonicalCombiningClass.table()") { icu4s_property_ccc value = { icu4s_properties_ccc_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Decomposition_Type: properties/dt.
+typedef struct ICU4S_NAME("PropertyDecompositionType") icu4s_property_dt { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_dt;
+static inline icu4s_property_dt icu4s_property_dt_table(void) ICU4S_NAME("getter:PropertyDecompositionType.table()") { icu4s_property_dt value = { icu4s_properties_dt_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property East_Asian_Width: properties/ea.
+typedef struct ICU4S_NAME("PropertyEastAsianWidth") icu4s_property_ea { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_ea;
+static inline icu4s_property_ea icu4s_property_ea_table(void) ICU4S_NAME("getter:PropertyEastAsianWidth.table()") { icu4s_property_ea value = { icu4s_properties_ea_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property General_Category: properties/gc.
+typedef struct ICU4S_NAME("PropertyGeneralCategory") icu4s_property_gc { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_gc;
+static inline icu4s_property_gc icu4s_property_gc_table(void) ICU4S_NAME("getter:PropertyGeneralCategory.table()") { icu4s_property_gc value = { icu4s_properties_gc_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Joining_Group: properties/jg.
+typedef struct ICU4S_NAME("PropertyJoiningGroup") icu4s_property_jg { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_jg;
+static inline icu4s_property_jg icu4s_property_jg_table(void) ICU4S_NAME("getter:PropertyJoiningGroup.table()") { icu4s_property_jg value = { icu4s_properties_jg_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Joining_Type: properties/jt.
+typedef struct ICU4S_NAME("PropertyJoiningType") icu4s_property_jt { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_jt;
+static inline icu4s_property_jt icu4s_property_jt_table(void) ICU4S_NAME("getter:PropertyJoiningType.table()") { icu4s_property_jt value = { icu4s_properties_jt_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Line_Break: properties/lb.
+typedef struct ICU4S_NAME("PropertyLineBreak") icu4s_property_lb { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_lb;
+static inline icu4s_property_lb icu4s_property_lb_table(void) ICU4S_NAME("getter:PropertyLineBreak.table()") { icu4s_property_lb value = { icu4s_properties_lb_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Numeric_Type: properties/nt.
+typedef struct ICU4S_NAME("PropertyNumericType") icu4s_property_nt { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_nt;
+static inline icu4s_property_nt icu4s_property_nt_table(void) ICU4S_NAME("getter:PropertyNumericType.table()") { icu4s_property_nt value = { icu4s_properties_nt_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Script: properties/sc.
+typedef struct ICU4S_NAME("PropertyScript") icu4s_property_sc { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_sc;
+static inline icu4s_property_sc icu4s_property_sc_table(void) ICU4S_NAME("getter:PropertyScript.table()") { icu4s_property_sc value = { icu4s_properties_sc_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Hangul_Syllable_Type: properties/hst.
+typedef struct ICU4S_NAME("PropertyHangulSyllableType") icu4s_property_hst { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_hst;
+static inline icu4s_property_hst icu4s_property_hst_table(void) ICU4S_NAME("getter:PropertyHangulSyllableType.table()") { icu4s_property_hst value = { icu4s_properties_hst_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property NFD_Quick_Check: properties/NFD_QC.
+typedef struct ICU4S_NAME("PropertyNfdQuickCheck") icu4s_property_nfd_qc { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_nfd_qc;
+static inline icu4s_property_nfd_qc icu4s_property_nfd_qc_table(void) ICU4S_NAME("getter:PropertyNfdQuickCheck.table()") { icu4s_property_nfd_qc value = { icu4s_properties_NFD_QC_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property NFKD_Quick_Check: properties/NFKD_QC.
+typedef struct ICU4S_NAME("PropertyNfkdQuickCheck") icu4s_property_nfkd_qc { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_nfkd_qc;
+static inline icu4s_property_nfkd_qc icu4s_property_nfkd_qc_table(void) ICU4S_NAME("getter:PropertyNfkdQuickCheck.table()") { icu4s_property_nfkd_qc value = { icu4s_properties_NFKD_QC_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property NFC_Quick_Check: properties/NFC_QC.
+typedef struct ICU4S_NAME("PropertyNfcQuickCheck") icu4s_property_nfc_qc { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_nfc_qc;
+static inline icu4s_property_nfc_qc icu4s_property_nfc_qc_table(void) ICU4S_NAME("getter:PropertyNfcQuickCheck.table()") { icu4s_property_nfc_qc value = { icu4s_properties_NFC_QC_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property NFKC_Quick_Check: properties/NFKC_QC.
+typedef struct ICU4S_NAME("PropertyNfkcQuickCheck") icu4s_property_nfkc_qc { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_nfkc_qc;
+static inline icu4s_property_nfkc_qc icu4s_property_nfkc_qc_table(void) ICU4S_NAME("getter:PropertyNfkcQuickCheck.table()") { icu4s_property_nfkc_qc value = { icu4s_properties_NFKC_QC_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Lead_Canonical_Combining_Class: properties/lccc.
+typedef struct ICU4S_NAME("PropertyLeadCanonicalCombiningClass") icu4s_property_lccc { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_lccc;
+static inline icu4s_property_lccc icu4s_property_lccc_table(void) ICU4S_NAME("getter:PropertyLeadCanonicalCombiningClass.table()") { icu4s_property_lccc value = { icu4s_properties_lccc_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Trail_Canonical_Combining_Class: properties/tccc.
+typedef struct ICU4S_NAME("PropertyTrailCanonicalCombiningClass") icu4s_property_tccc { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_tccc;
+static inline icu4s_property_tccc icu4s_property_tccc_table(void) ICU4S_NAME("getter:PropertyTrailCanonicalCombiningClass.table()") { icu4s_property_tccc value = { icu4s_properties_tccc_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Grapheme_Cluster_Break: properties/GCB.
+typedef struct ICU4S_NAME("PropertyGraphemeClusterBreak") icu4s_property_gcb { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_gcb;
+static inline icu4s_property_gcb icu4s_property_gcb_table(void) ICU4S_NAME("getter:PropertyGraphemeClusterBreak.table()") { icu4s_property_gcb value = { icu4s_properties_GCB_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Sentence_Break: properties/SB.
+typedef struct ICU4S_NAME("PropertySentenceBreak") icu4s_property_sb { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_sb;
+static inline icu4s_property_sb icu4s_property_sb_table(void) ICU4S_NAME("getter:PropertySentenceBreak.table()") { icu4s_property_sb value = { icu4s_properties_SB_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Word_Break: properties/WB.
+typedef struct ICU4S_NAME("PropertyWordBreak") icu4s_property_wb { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_wb;
+static inline icu4s_property_wb icu4s_property_wb_table(void) ICU4S_NAME("getter:PropertyWordBreak.table()") { icu4s_property_wb value = { icu4s_properties_WB_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Bidi_Paired_Bracket_Type: properties/bpt.
+typedef struct ICU4S_NAME("PropertyBidiPairedBracketType") icu4s_property_bpt { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_bpt;
+static inline icu4s_property_bpt icu4s_property_bpt_table(void) ICU4S_NAME("getter:PropertyBidiPairedBracketType.table()") { icu4s_property_bpt value = { icu4s_properties_bpt_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Indic_Positional_Category: properties/InPC.
+typedef struct ICU4S_NAME("PropertyIndicPositionalCategory") icu4s_property_inpc { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_inpc;
+static inline icu4s_property_inpc icu4s_property_inpc_table(void) ICU4S_NAME("getter:PropertyIndicPositionalCategory.table()") { icu4s_property_inpc value = { icu4s_properties_InPC_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Indic_Syllabic_Category: properties/InSC.
+typedef struct ICU4S_NAME("PropertyIndicSyllabicCategory") icu4s_property_insc { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_insc;
+static inline icu4s_property_insc icu4s_property_insc_table(void) ICU4S_NAME("getter:PropertyIndicSyllabicCategory.table()") { icu4s_property_insc value = { icu4s_properties_InSC_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Vertical_Orientation: properties/vo.
+typedef struct ICU4S_NAME("PropertyVerticalOrientation") icu4s_property_vo { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_vo;
+static inline icu4s_property_vo icu4s_property_vo_table(void) ICU4S_NAME("getter:PropertyVerticalOrientation.table()") { icu4s_property_vo value = { icu4s_properties_vo_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Identifier_Status: properties/ID_Status.
+typedef struct ICU4S_NAME("PropertyIdentifierStatus") icu4s_property_id_status { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_id_status;
+static inline icu4s_property_id_status icu4s_property_id_status_table(void) ICU4S_NAME("getter:PropertyIdentifierStatus.table()") { icu4s_property_id_status value = { icu4s_properties_ID_Status_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Indic_Conjunct_Break: properties/InCB.
+typedef struct ICU4S_NAME("PropertyIndicConjunctBreak") icu4s_property_incb { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_incb;
+static inline icu4s_property_incb icu4s_property_incb_table(void) ICU4S_NAME("getter:PropertyIndicConjunctBreak.table()") { icu4s_property_incb value = { icu4s_properties_InCB_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Numeric_Value: properties/nv.
+typedef struct ICU4S_NAME("PropertyNumericValue") icu4s_property_nv { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_nv;
+static inline icu4s_property_nv icu4s_property_nv_table(void) ICU4S_NAME("getter:PropertyNumericValue.table()") { icu4s_property_nv value = { icu4s_properties_nv_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Script_Extensions: properties/scx.
+typedef struct ICU4S_NAME("PropertyScriptExtensions") icu4s_property_scx { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_scx;
+static inline icu4s_property_scx icu4s_property_scx_table(void) ICU4S_NAME("getter:PropertyScriptExtensions.table()") { icu4s_property_scx value = { icu4s_properties_scx_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property names: properties/names.
+typedef struct ICU4S_NAME("PropertyNameData") icu4s_property_names { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_names;
+static inline icu4s_property_names icu4s_property_names_table(void) ICU4S_NAME("getter:PropertyNameData.table()") { icu4s_property_names value = { icu4s_properties_names_v1, icu4s_locales_v1 }; return value; }
 
 // Numbering systems written by rules ("hant", "armn"; decision 91). The data of an app defines the hook: it
 // returns the engine of the product RuleNumbers when the data has the rules of such a system, else NULL.

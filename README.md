@@ -85,6 +85,7 @@ Code that names a locale or a calendar that the data does not have does not link
 | `Sources/Collation` | the order of strings in a language: compare, sort keys (the engine of the user's collation branch, ICU4C's data) |
 | `Sources/CollationSearch` | search with a collator (no public API yet) |
 | `Sources/Bidi` | the bidirectional algorithm (UAX #9): levels, paragraphs, the visual order of a line |
+| `Sources/UnicodeProperties` | the Unicode properties, a data kind for each (ICU4C's values and names) |
 | `Sources/Calendars` | the functions of the calendars that are not built on the Gregorian calendar |
 | `Sources/CalendarEngines` | the calendar code, a copy from `icu-swift` |
 | `Sources/CData` | the declarations of the data symbols (generated) |

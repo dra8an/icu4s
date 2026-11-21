@@ -5,7 +5,7 @@
 #
 # Usage: Scripts/verify-icu4c.sh [component...]      no component: all of them
 #        Scripts/verify-icu4c.sh --list               the components, and what each compares
-# The components: dates zones numbers units names converters lists normalization segmentation casemap collation bidi.
+# The components: dates zones numbers units names converters lists normalization segmentation casemap collation bidi properties.
 # The ICU4C install must have its full data. The defaults are the build of experiment 02; to use another one, set
 # ICU (the prefix of the install) and ICU_DATA (the data folder of the ICU source), and ICU_CNV (the folder of the .cnv
 # files of its data build).
@@ -14,7 +14,7 @@ cd "$(dirname "$0")/.."
 ICU=${ICU:-experiments/02-icu4c-manifest/work/icu-full}
 ICU_DATA=${ICU_DATA:-experiments/02-icu4c-manifest/work/src/icu4c/source/data}
 W=work/verify
-ALL="dates zones numbers units names converters lists normalization segmentation casemap collation bidi"
+ALL="dates zones numbers units names converters lists normalization segmentation casemap collation bidi properties"
 
 if [ "$1" = "--list" ]; then
     cat <<'END'
@@ -36,6 +36,7 @@ segmentation  grapheme clusters, words (with rule statuses), sentences of the te
 casemap     lower, upper, title case and folding of every code point alone (root), and of casemap-texts.txt in every locale.
 collation   the sort keys of the strings of collation-strings.txt with 8 sets of options, in every locale.
 bidi        the levels and the visual order of 20,000 random texts (Verification/bidi_texts.py) in 3 directions.
+properties  every Unicode property of every code point (binary, enumerated, numeric values, script extensions).
 END
     exit 0
 fi
@@ -747,6 +748,16 @@ $VERIFY bidi < $W/bidi-texts.txt > $W/bidi-swift.txt
 icu $W/icu_bidi < $W/bidi-texts.txt > $W/bidi-icu.txt
 python3 -I -B Verification/compare_bidi.py $W/bidi-swift.txt $W/bidi-icu.txt --show 10
 } | tee Verification/results/bidi.txt
+}
+
+properties() {
+oracle icu_properties.cpp "$ICUUC"
+{
+echo "== properties: every code point in each of $(grep -cv '^#' DataBuild/properties.tsv) property kinds (DataBuild/properties.tsv) but the names =="
+$VERIFY properties > $W/properties-swift.txt
+grep -v '^#' DataBuild/properties.tsv | awk -F'\t' '$3 != "names" {print $3 "\t" $4}' | icu $W/icu_properties > $W/properties-icu.txt
+python3 -I -B Verification/compare_lines.py $W/properties-swift.txt $W/properties-icu.txt --show 10
+} | tee Verification/results/properties.txt
 }
 
 # ---------------------------------------------------------------------------------------------------- run

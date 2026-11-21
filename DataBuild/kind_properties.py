@@ -1,0 +1,246 @@
+"""The Unicode properties of ICU4C 80 (decision 132), from Scripts/get-icu-properties.sh (work/icu-properties/properties.txt,
+ICU4C's own API, so that the values have ICU4C's numbers). A kind for each property, so that an app gets only the
+properties that it uses: "properties/<ICU4C's short name>" (properties/Alpha, properties/gc), and properties/nv (numeric
+values), properties/scx (script extensions), properties/names (the names of properties and values). Root only, key 0.
+
+The list of the kinds, with their codes and their names in Swift, is DataBuild/properties.tsv (in git):
+    python3 -I -B DataBuild/kind_properties.py list > DataBuild/properties.tsv
+
+Values:
+  binary  an inversion list: u32 count, then the boundaries (u32): the first code point of each range that has the
+          property, then the first one after it, and so on.
+  int     a CompactTrie (DataBuild/compact_trie.py) of the value of each code point (0 where the property's value is 0).
+  nv      a CompactTrie of 1 + the index of the value, then the values as float64 (u32 count first).
+  scx     a CompactTrie of (offset << 8 | count) into its buffer of 16-bit script codes.
+  names   lines of UTF-8 text: "P\\t<UProperty>\\t<names>" and "V\\t<UProperty>\\t<value>\\t<names>"; names are ICU4C's
+          aliases, short name first, separated by "|".
+"""
+import os
+import struct
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+
+import compact_trie  # noqa: E402
+
+EXPORT = "work/icu-properties/properties.txt"
+LIST = os.path.join(HERE, "properties.tsv")
+FIRST_CODE = 100
+
+
+def swift_name(long_name):
+    """lowerCamel of ICU4C's long name: ASCII_Hex_Digit -> asciiHexDigit, ID_Continue -> idContinue."""
+    parts = [p for p in long_name.replace("-", "_").split("_") if p]
+    first = parts[0].lower() if parts[0].isupper() or len(parts[0]) <= 1 else parts[0][0].lower() + parts[0][1:]
+    return first + "".join(p[0].upper() + p[1:] for p in parts[1:])
+
+
+def read_export(path=EXPORT):
+    """{kind name: (type, UProperty, names, payload)} in the order of the export, and the names lines."""
+    result, names = {}, []
+    if not os.path.exists(path):
+        raise SystemExit("no %s: run Scripts/get-icu-properties.sh first" % path)
+    for line in open(path, encoding="utf-8"):
+        fields = line.rstrip("\n").split("\t")
+        kind = fields[0]
+        if kind in ("binary", "int", "numeric", "scx", "mask", "string"):
+            number, aliases = int(fields[1]), fields[2]
+            names.append("P\t%d\t%s" % (number, aliases))
+            short = aliases.split("|")[0] or aliases.split("|")[1]
+            if kind == "binary":
+                result["properties/" + short] = ("binary", number, aliases, fields[3])
+            elif kind == "int":
+                result["properties/" + short] = ("int", number, aliases, fields[5])
+            elif kind == "numeric":
+                result["properties/nv"] = ("numeric", number, aliases, fields[3])
+            elif kind == "scx":
+                result["properties/scx"] = ("scx", number, aliases, fields[3])
+        elif kind == "value":
+            names.append("V\t%s\t%s\t%s" % (fields[1], fields[2], fields[3]))
+    result["properties/names"] = ("names", -1, "names", "\n".join(names) + "\n")
+    return result
+
+
+def property_list():
+    """[(code, kind, type, UProperty, long name, Swift name)] from DataBuild/properties.tsv."""
+    rows = []
+    for line in open(LIST, encoding="utf-8"):
+        if line.startswith("#"):
+            continue
+        code, kind, type_, number, long_name, swift = line.rstrip("\n").split("\t")
+        rows.append((int(code), kind, type_, int(number), long_name, swift))
+    return rows
+
+
+def ranges(text):
+    for part in text.split(",") if text else []:
+        span, _, value = part.partition(":")
+        start, end = (int(x, 16) for x in span.split("-"))
+        yield start, end, value
+
+
+def best_trie(values, buffer=()):
+    """The smallest CompactTrie of the values: 4-bit entries when there are at most 16 values, else 16-bit entries
+    with the shifts that give the fewest bytes."""
+    distinct = len(set(values.values()) | {0})
+    if distinct <= 16:
+        return compact_trie.pack_trie(values, list(buffer), small=True)
+    return min((compact_trie.pack_trie(values, list(buffer), False, top, data, nibbles=False)
+                for top in (9, 10, 11, 12) for data in (3, 4, 5, 6) if data < top), key=len)
+
+
+def value_bytes(type_, payload):
+    if type_ == "binary":
+        bounds = []
+        for start, end, _ in ranges(payload):
+            bounds += [start, end + 1]
+        return struct.pack("<I%dI" % len(bounds), len(bounds), *bounds)
+    if type_ == "int":
+        values = {}
+        for start, end, value in ranges(payload):
+            for cp in range(start, end + 1):
+                values[cp] = int(value)
+        return best_trie(values)
+    if type_ == "numeric":
+        table, values = [], {}
+        for start, end, value in ranges(payload):
+            number = float(value)
+            if number not in table:
+                table.append(number)
+            for cp in range(start, end + 1):
+                values[cp] = table.index(number) + 1
+        trie = best_trie(values)
+        return struct.pack("<I", len(trie)) + trie + struct.pack("<I%dd" % len(table), len(table), *table)
+    if type_ == "scx":
+        lists, buffer, values = {}, [], {}
+        for start, end, value in ranges(payload):
+            scripts = tuple(int(s) for s in value.split(" "))
+            if scripts not in lists:
+                lists[scripts] = len(buffer)
+                buffer += list(scripts)
+            for cp in range(start, end + 1):
+                values[cp] = lists[scripts] << 8 | len(scripts)
+        return best_trie(values, buffer)
+    if type_ == "names":
+        return payload.encode("utf-8")
+    raise ValueError(type_)
+
+
+class Property:
+    """One kind of properties (build.py makes one for each line of DataBuild/properties.tsv)."""
+    _export = None
+
+    def __init__(self, kind, type_):
+        self.kind = kind
+        self.type = type_
+
+    def read(self, locale, root):
+        pass
+
+    def finish(self, locales):
+        import tables
+        if Property._export is None:
+            Property._export = read_export()
+        type_, number, aliases, payload = Property._export[self.kind]
+        table = tables.Table(self.kind)
+        table.entries = {"und": {0: value_bytes(type_, payload)}}
+        return table
+
+
+def kinds():
+    return [Property(kind, type_) for _, kind, type_, _, _, _ in property_list()]
+
+
+def symbol(kind):
+    return "icu4s_" + kind.replace("/", "_") + "_v1"
+
+
+def type_name(long_name):
+    """The name of the C value of a property in Swift: Property + UpperCamel of the long name."""
+    if long_name == "names":
+        return "PropertyNameData"   # not PropertyNames: the Swift class of the names
+    name = swift_name(long_name)
+    return "Property" + name[0].upper() + name[1:]
+
+
+def c_values():
+    """The C values of build.py's VALUES, one for each property kind."""
+    return [(type_name(long_name), "icu4s_property_" + kind.split("/", 1)[1].lower(), "table", "Unicode property " + long_name,
+             [("table", kind)]) for _, kind, _, _, long_name, _ in property_list()]
+
+
+def registry_swift():
+    """Sources/DataKit/RegistryProperties.swift."""
+    rows = property_list()
+    lines = ["// Generated by `python3 -I -B DataBuild/kind_properties.py swift` from DataBuild/properties.tsv: the kinds of the",
+             "// Unicode properties (decision 132), which Registry adds to its lists. Do not edit by hand.", "",
+             "extension Registry {", "    /// Each kind: its code, its type (binary, int, numeric, scx, names) and ICU4C's UProperty.",
+             "    public static let propertyKinds: [(kind: String, code: Int, type: String, property: Int)] = ["]
+    lines += ['        ("%s", %d, "%s", %d),' % (kind, code, type_, number) for code, kind, type_, number, _, _ in rows]
+    lines += ["    ]", "", "    static var propertyKindCodes: [String: Int] { Dictionary(uniqueKeysWithValues: propertyKinds.map { ($0.kind, $0.code) }) }",
+              "    static var propertyKeySizes: [String: Int] { Dictionary(uniqueKeysWithValues: propertyKinds.map { ($0.kind, 2) }) }",
+              '    static var propertySymbols: [String: String] { Dictionary(uniqueKeysWithValues: propertyKinds.map { ($0.kind, "icu4s_" + $0.kind.replacingOccurrences(of: "/", with: "_") + "_v1") }) }',
+              "    static var propertyKindSet: Set<String> { Set(propertyKinds.map(\\.kind)) }",
+              "    static var propertyManifestKinds: [String: (localeDependent: Bool, keys: [String])] { Dictionary(uniqueKeysWithValues: propertyKinds.map { ($0.kind, (false, [])) }) }",
+              "}"]
+    return "\n".join(lines) + "\n"
+
+
+def module_swift():
+    """Sources/UnicodeProperties/Properties.generated.swift: an accessor for each property, each reading only its own
+    data symbol, so that the data tool gives an app only the properties that it calls."""
+    rows = property_list()
+    out = ["// Generated by `python3 -I -B DataBuild/kind_properties.py swift` from DataBuild/properties.tsv (decision 132). Do",
+           "// not edit by hand. Each accessor reads only the data symbol of its property: it is emitted into the app that",
+           "// calls it (decision 112), so that the app links only the data of the properties that it uses.", "", "import Core", ""]
+    for _, kind, _, _, long_name, _ in rows:
+        out.append("extension %s: @unchecked @retroactive Sendable {}" % type_name(long_name))
+    groups = [("binary", "BinaryProperty", "CodePointSet", "The binary properties of ICU4C (u_hasBinaryProperty): the code points that have the property."),
+              ("int", "EnumeratedProperty", "CodePointMap", "The enumerated properties of ICU4C (u_getIntPropertyValue): the value of each code point, with ICU4C's numbers.")]
+    for type_, enum, result, doc in groups:
+        out += ["", "/// " + doc, "public enum %s {" % enum]
+        for code, kind, t, number, long_name, swift in rows:
+            if t != type_:
+                continue
+            out += ["    /// %s (%s; ICU4C's UProperty %d)." % (long_name, kind.split("/", 1)[1], number),
+                    "    public static var %s: %s { @_alwaysEmitIntoClient get { %s(%s.table.table, %s.table.locales, kind: %d, name: \"%s\", property: %d) } }"
+                    % (swift if swift != "default" else "`default`", result, result, type_name(long_name), type_name(long_name), code, kind, number)]
+        out.append("}")
+    extra = {r[2]: r for r in rows if r[2] in ("numeric", "scx", "names")}
+    for type_, accessor, result in [("numeric", "numericValues", "NumericValues"), ("scx", "scriptExtensions", "ScriptExtensions"), ("names", "names", "PropertyNames")]:
+        code, kind, _, number, long_name, _ = extra[type_]
+        out += ["", "extension %s {" % result,
+                "    /// The data of the kind %s." % kind,
+                "    public static var data: %s { @_alwaysEmitIntoClient get { %s(%s.table.table, %s.table.locales, kind: %d, name: \"%s\") } }" % (result, result, type_name(long_name), type_name(long_name), code, kind),
+                "}"]
+    return "\n".join(out) + "\n"
+
+
+def main():
+    if sys.argv[1:] == ["swift"]:
+        open(os.path.join(HERE, "..", "Sources", "DataKit", "RegistryProperties.swift"), "w").write(registry_swift())
+        os.makedirs(os.path.join(HERE, "..", "Sources", "UnicodeProperties"), exist_ok=True)
+        open(os.path.join(HERE, "..", "Sources", "UnicodeProperties", "Properties.generated.swift"), "w").write(module_swift())
+        return
+    if sys.argv[1:] == ["list"]:
+        print("# The kinds of Unicode properties (decision 132): code, kind, type, ICU4C's UProperty, long name, name in Swift.")
+        print("# Made by `python3 -I -B DataBuild/kind_properties.py list` from work/icu-properties/properties.txt.")
+        for index, (kind, (type_, number, aliases, _)) in enumerate(read_export().items()):
+            parts = aliases.split("|")
+            long_name = parts[1] if len(parts) > 1 else parts[0]
+            if type_ == "binary" and not parts[0]:
+                long_name = "posix_" + long_name   # alnum, blank, graph, print, xdigit: ICU4C's POSIX properties
+            print("%d\t%s\t%s\t%d\t%s\t%s" % (FIRST_CODE + index, kind, type_, number, long_name, swift_name(long_name)))
+    elif sys.argv[1:2] == ["sizes"]:
+        export = read_export()
+        total = 0
+        for kind, (type_, _, _, payload) in export.items():
+            size = len(value_bytes(type_, payload))
+            total += size
+            print("%7d  %s" % (size, kind))
+        print("%7d  in total" % total)
+
+
+if __name__ == "__main__":
+    main()

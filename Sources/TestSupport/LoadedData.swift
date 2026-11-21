@@ -10,6 +10,7 @@ import Segmentation
 import CaseMapping
 import Collation
 import Bidi
+import UnicodeProperties
 import DatePatterns
 import DataKit
 
@@ -99,6 +100,9 @@ public final class LoadedData: @unchecked Sendable {
         LineStyleSegmentation(line: UnsafePointer(tables["segmentation/line"]!), styles: UnsafePointer(tables["segmentation/line/styles"]!), locales: UnsafePointer(list))
     }
     public var sentenceSegmentation: SentenceSegmentation { SentenceSegmentation(table: UnsafePointer(tables["segmentation/sentence"]!), locales: UnsafePointer(list)) }
+    /// The table of a kind and the list of locales, for the kinds that have no C value here (the Unicode properties).
+    public func table(_ kind: String) -> (table: UnsafePointer<UInt8>, locales: UnsafePointer<UInt8>) { (UnsafePointer(tables[kind]!), UnsafePointer(list)) }
+
     public var bidiData: BidiData { BidiData(table: UnsafePointer(tables["bidi"]!), locales: UnsafePointer(list)) }
     public var collationTables: CollationTables {
         CollationTables(collation: UnsafePointer(tables["collation"]!), normalization: UnsafePointer(tables["normalization"]!), locales: UnsafePointer(list))

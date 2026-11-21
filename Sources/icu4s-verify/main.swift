@@ -12,6 +12,8 @@ import Segmentation
 import CaseMapping
 import Collation
 import Bidi
+import UnicodeProperties
+import DataKit
 import Plurals
 import DatePatterns
 import Numbers
@@ -370,6 +372,40 @@ case "fieldset-ranges":
         }
         print(out, terminator: "")
     }
+case "properties":
+    // icu4s-verify properties
+    // Every Unicode property of the module UnicodeProperties, code point by code point, as ranges (see
+    // Verification/oracle/icu_properties.cpp): "<UProperty>\t<start-end:value,...>"; numeric values as the bits of the
+    // double in hexadecimal; script extensions as the scripts.
+    for (kind, code, type, property) in Registry.propertyKinds where type != "names" {
+        let (table, list) = data.table(kind)
+        var value: (UInt32) -> String
+        switch type {
+        case "binary":
+            let set = CodePointSet(table, list, kind: code, name: kind, property: property)
+            value = { set.contains($0) ? "1" : "" }
+        case "int":
+            let map = CodePointMap(table, list, kind: code, name: kind, property: property)
+            value = { let v = map.value($0); return v == 0 ? "" : String(v) }
+        case "numeric":
+            let numbers = NumericValues(table, list, kind: code, name: kind)
+            value = { numbers.value($0).map { String($0.bitPattern, radix: 16) } ?? "" }
+        default:
+            let extensions = ScriptExtensions(table, list, kind: code, name: kind)
+            value = { extensions.scripts($0).map { $0.map(String.init).joined(separator: " ") } ?? "" }
+        }
+        var parts: [String] = [], start: UInt32 = 0, current = value(0)
+        for c in UInt32(1)...0x110000 {
+            let v = c <= 0x10FFFF ? value(c) : "end"
+            if v != current {
+                if !current.isEmpty { parts.append(String(start, radix: 16, uppercase: true) + "-" + String(c - 1, radix: 16, uppercase: true) + ":" + current) }
+                start = c
+                current = v
+            }
+        }
+        print("\(property)\t\(parts.joined(separator: ","))")
+    }
+
 case "bidi":
     // icu4s-verify bidi      standard input: one text on each line, as hexadecimal code points
     // What the module Bidi gives in 3 directions (see Verification/oracle/icu_bidi.cpp): the paragraphs, the levels of

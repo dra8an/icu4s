@@ -462,10 +462,11 @@ The user's instructions: "you dont stop until all of that is done. if you get bl
 
 The user's instructions: the areas of ICU4C that are not started, each in a module that is easy to separate from the main ones; "Dont touch current modules"; not the tests of formatting and locales; decide when stuck.
 
-**Existing modules touched:** none. Shared lists only: Package.swift, the data tool's registry and module list, `tables.py`, `build.py`, TestSupport, icu4s-verify, the verify script, `dead-code.py`, the reference cuts; `DataBuild/compact_trie.py` got an optional parameter (decision 131; the output of the other kinds is the same).
+**Existing modules touched:** none. Shared lists only: Package.swift, the data tool's registry and module list, `tables.py`, `build.py`, TestSupport, icu4s-verify, the verify script, `dead-code.py`, the reference cuts; `DataBuild/compact_trie.py` got an optional parameter (decision 131; the output of the other kinds is the same). For the 106 property kinds (decision 132), DataKit's `Registry` merges a generated list (`RegistryProperties.swift`) into its 4 lists, and TestSupport's `LoadedData` got `table(_:)`.
 
 - [x] M1 (2026-11-21, decision 131). Bidi: UAX #9 in the module `Bidi`, the kind `bidi` (19.5 KB). BidiTest.txt and BidiCharacterTest.txt: all pass. Against ICU4C's ubidi, 60,000 lines: the same but 84 (2 behaviors of ICU4C, known-differences.md). An app: +54.5 KB.
-- [ ] M2. Unicode properties and sets.
+- [x] M2a (2026-11-21, decision 132). Unicode properties: the module `UnicodeProperties`, a kind for each of 106 properties from ICU4C's API (509 KB for all; an app gets only what it uses). Every property of every code point: the same as ICU4C. An app with 2 properties: +59 KB.
+- [ ] M2b. UnicodeSet (sets, patterns with properties).
 - [ ] M3. IDNA (UTS #46) and StringPrep.
 - [ ] M4. Spoof checking and confusables.
 - [ ] M5. The alphabetic index.
