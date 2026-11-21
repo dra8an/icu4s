@@ -264,6 +264,17 @@ public struct Table: Equatable, Sendable {
 
     /// regions/preferences: the table with these regions and the world (001), and the regions valid for rg (key 0).
     /// With no region at all, the table is empty: the keyword rg then changes nothing.
+    /// collation/types: the table with only these collation types (ICU4C's names). The same as cut_collation_types.
+    public func cutCollationTypes(_ asked: [String]) -> Table {
+        let keep = Set(asked.compactMap { Registry.collationTypes.firstIndex(of: $0) })
+        var result = Table(kind: kind)
+        for (locale, own) in entries {
+            let left = own.filter { keep.contains($0.key) }
+            if !left.isEmpty { result.entries[locale] = left }
+        }
+        return result
+    }
+
     public func cutRegions(_ regions: [String]) -> Table {
         guard !regions.isEmpty else { return Table(kind: kind) }
         let keep = Set(regions.compactMap(Registry.regionNumber)).union([Registry.regionNumber("001")!, 0])
@@ -571,6 +582,8 @@ public struct CutRequest: Sendable {
     public var converters: [String]?
     /// For the kind of region preferences: the regions to ship ("GB", "001"). nil means all; none, an empty table.
     public var regions: [String]?
+    /// For collation/types: the collation types to ship (ICU4C's names: "phonebook", "pinyin"). nil means all.
+    public var collationTypes: [String]?
     public init(locales: [String]? = nil, calendars: [String]? = nil, numberingSystems: [String]? = nil, zones: [String]? = nil, currencies: [String]? = nil,
                 units: [String]? = nil, converters: [String]? = nil, regions: [String]? = nil) {
         self.regions = regions
@@ -676,6 +689,7 @@ public struct DataSet: Sendable {
                 if kind == "zones/rules", let names = requests["zones/names"] { zones += referenceZones(zones, locales: names.locales) }
                 table = table.cutZones(zones, recent: kind == "zones/rules" ? request.recentZones : nil)
             }
+            if let types = request.collationTypes, kind == "collation/types" { table = table.cutCollationTypes(types) }
             if let regions = request.regions, Registry.regionKinds.contains(kind) { table = table.cutRegions(regions) }
             if let currencies = request.currencies, Registry.currencyKinds.contains(kind) { table = table.cutCurrencies(currencies) }
             if let converters = request.converters, Registry.converterKinds.contains(kind) {

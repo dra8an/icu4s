@@ -44,7 +44,7 @@ public struct Tool {
     static let runTimeCurrency = "currencyCode:"
     static let runTimeUnit = "unitIdentifier:"
     // The modules of the library. A function of the library is "Module.Type.function(...)" in a demangled name.
-    static let libraryModules = ["Core", "DatePatterns", "Plurals", "Lists", "Normalization", "Segmentation", "CaseMapping", "Calendars", "Numbers", "NumberRanges", "RuleNumbers", "Units", "MeasureUnits",
+    static let libraryModules = ["Core", "DatePatterns", "Plurals", "Lists", "Normalization", "Segmentation", "CaseMapping", "Collation", "Calendars", "Numbers", "NumberRanges", "RuleNumbers", "Units", "MeasureUnits",
                                  "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters",
                                  "DateTimeFormats", "CompactNumbers", "Currencies", "NumberSkeletons"]
 
@@ -418,10 +418,22 @@ public struct Tool {
             request.currencies = entry.keys?["currency"]
             request.regions = entry.keys?["region"]
             request.converters = entry.keys?["encoding"]
+            if let types = entry.keys?["type"] {
+                let missing = types.filter { !Registry.collationTypes.contains($0) }
+                if !missing.isEmpty { throw Stop("no collation type \(missing.joined(separator: ", ")); the types: \(Registry.collationTypes.joined(separator: " "))") }
+                request.collationTypes = types
+            }
             request.units = entry.keys?["unit"]
             let asked = manifest.effectiveLocales(kind).keys.sorted(by: byBytes)
             if !asked.contains(Manifest.all) { request.locales = asked }
             requests[kind] = request
+        }
+        // The collation types other than "standard" (the default order) of the kind collation are in the kind
+        // collation/types, for the same locales (decision 129).
+        if let collation = requests["collation"], let types = collation.collationTypes?.filter({ $0 != "standard" }), !types.isEmpty {
+            var typed = requests["collation/types"] ?? CutRequest(locales: collation.locales)
+            if typed.collationTypes != nil { typed.collationTypes = Array(Set(typed.collationTypes! + types)).sorted(by: byBytes) } else if requests["collation/types"] == nil { typed.collationTypes = types }
+            requests["collation/types"] = typed
         }
         return full.cut(requests)
     }

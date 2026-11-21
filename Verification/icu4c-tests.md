@@ -188,6 +188,19 @@ The comparison of every locale: `Scripts/verify-icu4c.sh segmentation` (24 texts
 
 The comparison of every code point and of texts in every locale: `Scripts/verify-icu4c.sh casemap`, with the golden file `Tests/Golden/casemap-icu4c.txt` for 8 locales (`CaseMapGoldenTests`).
 
+### Collation (2026-11-20, decision 129)
+
+The tests of the user's collation branch of swift-foundation, which ported these, are ported with ICU4C 80's test files (in `Tests/Golden`), in `Tests/PortedTests/CollationTests.swift`.
+
+| File | What | Status |
+|---|---|---|
+| `ucaconf.cpp` with `CollationTest_NON_IGNORABLE_SHORT.txt`, `CollationTest_SHIFTED_SHORT.txt` | UCA conformance: the strings are in the root order | **ported** (`UCAConformanceTest`): every pair of neighbors, compare and sort keys, strength identical; lines with a lone surrogate left out (a Swift String cannot hold one) |
+| `collationtest.cpp` with `collationtest.txt` | TestDataDriven: relations in root and in locales, with attributes | **ported** (`CollationTest`): 456 lines checked (both orders, the level of the difference, the NFD forms); left out: 109 sections with rules (no rule builder), 5 with `% reorder` and 1 locale with `-u-kr-` (no reordering by options), 6 lines with a lone surrogate |
+| `thcoll.cpp` with `riwords.txt` | TestDictionary: Thai words in order | **ported** (`CollationThaiTest`) |
+| `apicoll.cpp`, `regcoll.cpp`, `g7coll.cpp`, `cmsccoll.cpp`, `usrchtst.cpp` and the others | the C++ API, rules, regressions, search | not ported: much of them builds collators from rules or tests ICU4C's object API; the comparison below covers the locales. The branch has JSON forms of g7coll, regcoll and cmsccoll (a later step) |
+
+The comparison of every locale: `Scripts/verify-icu4c.sh collation`: the sort keys (`ucol_getSortKey`) and 2 compares (`ucol_strcoll`) of each of the 61 strings of `Verification/collation-strings.txt` with 8 sets of options, in every locale and in the 459 identifiers with a collation type of `Verification/collation-type-locales.txt`, with the golden file `Tests/Golden/collation-icu4c.txt` for 10 locales (`CollationGoldenTests`).
+
 ### Converters
 
 Compared with ICU4C itself (`Scripts/verify-icu4c.sh converters`): the tables of all 190 converters with a mapping table, made by the data build from ICU4C's mapping files, are byte for byte the .cnv files of ICU4C (5,121,628 bytes); the 20 converters with no data (UTF-8, CESU-8, ISO-8859-1, US-ASCII, UTF-16 and UTF-32 in all their forms, UTF-7, IMAP-mailbox-name, BOCU-1, SCSU): 767,826 conversions (to Unicode and from it; texts in many scripts, bytes that are not valid, surrogates with no partner, what ICU4C itself wrote and the same damaged; 9 or 12 callbacks; all at once with offsets, and in pieces), all the same. The 190 converters with a mapping table, from the full data, and 5 of them with the option swaplfnl: 6,802,890 conversions in the same way, all the same. The 36 converters with states (HZ; ISO-2022-JP 0 to 4, -KR 0 and 1, -CN 0 to 2; LMBCS 1 to 19, with locales; ISCII 0 to 8; compound text): 1,359,702 conversions, all the same. The Unicode sets (`ucnv_getUnicodeSet`, roundtrip and with fallbacks) of all of them, code points and strings: all the same. The names: the alias table of the data build is byte for byte ICU4C's `cnvalias.icu`; 7,284 names (each name of `convrtrs.txt` and forms of it) give the same canonical name, aliases, names in each standard and converter of `ucnv_open` with options, with none left out.

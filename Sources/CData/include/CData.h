@@ -41,6 +41,8 @@ extern const uint8_t icu4s_casemap_v1[];   // casemap
 extern const uint8_t icu4s_casemap_title_v1[];   // casemap/title
 extern const uint8_t icu4s_segmentation_line_v1[];   // segmentation/line
 extern const uint8_t icu4s_segmentation_line_styles_v1[];   // segmentation/line/styles
+extern const uint8_t icu4s_collation_v1[];   // collation
+extern const uint8_t icu4s_collation_types_v1[];   // collation/types
 
 // The display names of regions: names/regions.
 typedef struct ICU4S_NAME("RegionNames") icu4s_display_names { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_display_names;
@@ -81,6 +83,14 @@ static inline icu4s_line_style_segmentation icu4s_line_style_segmentation_tables
 // Case mapping: lower case, upper case, folding: casemap.
 typedef struct ICU4S_NAME("CaseMapData") icu4s_case_map_data { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_case_map_data;
 static inline icu4s_case_map_data icu4s_case_map_data_table(void) ICU4S_NAME("getter:CaseMapData.table()") { icu4s_case_map_data value = { icu4s_casemap_v1, icu4s_locales_v1 }; return value; }
+
+// Collation: the order of strings in a language: collation, normalization.
+typedef struct ICU4S_NAME("CollationTables") icu4s_collation_tables { const uint8_t * _Nonnull collation; const uint8_t * _Nonnull normalization; const uint8_t * _Nonnull locales; } icu4s_collation_tables;
+static inline icu4s_collation_tables icu4s_collation_tables_tables(void) ICU4S_NAME("getter:CollationTables.tables()") { icu4s_collation_tables value = { icu4s_collation_v1, icu4s_normalization_v1, icu4s_locales_v1 }; return value; }
+
+// Collation types other than the default: "de-u-co-phonebk", "zh-u-co-stroke": collation/types, collation, normalization.
+typedef struct ICU4S_NAME("CollationTypeTables") icu4s_collation_type_tables { const uint8_t * _Nonnull types; const uint8_t * _Nonnull collation; const uint8_t * _Nonnull normalization; const uint8_t * _Nonnull locales; } icu4s_collation_type_tables;
+static inline icu4s_collation_type_tables icu4s_collation_type_tables_tables(void) ICU4S_NAME("getter:CollationTypeTables.tables()") { icu4s_collation_type_tables value = { icu4s_collation_types_v1, icu4s_collation_v1, icu4s_normalization_v1, icu4s_locales_v1 }; return value; }
 
 // Title case: casemap, casemap/title.
 typedef struct ICU4S_NAME("TitleCaseMapData") icu4s_title_case_map_data { const uint8_t * _Nonnull casemap; const uint8_t * _Nonnull title; const uint8_t * _Nonnull locales; } icu4s_title_case_map_data;

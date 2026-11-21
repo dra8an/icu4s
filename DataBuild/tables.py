@@ -186,6 +186,11 @@ LIST_HEADER = 32
 HEADER = 64
 NO_PARENT = 0xFFFF
 
+# The collation types of ICU4C (ucol_getKeywordValues), keys 0 to 13 of collation/types, in this order (the manifest's
+# key "type" of collation/types; DataKit's Registry.collationTypes, the module Collation's CollationType).
+COLLATION_TYPES = ["standard", "compat", "search", "traditional", "phonebook", "emoji", "eor", "unihan", "searchjl", "phonetic",
+                   "dictionary", "pinyin", "stroke", "zhuyin"]
+
 KIND_CODES = {"names/regions": 1, "dates/names": 2, "numbers": 3, "dates/patterns": 4, "zones/rules": 5, "zones/names": 6, "plurals": 7,
               "numbers/compact": 8, "currencies": 9, "units": 10, "units/conversion": 11, "names/languages": 12, "names/scripts": 13, "names/locales": 14,
               "converters": 15, "converters/names": 16, "dates/relative": 17, "dates/intervals": 18,
@@ -193,9 +198,10 @@ KIND_CODES = {"names/regions": 1, "dates/names": 2, "numbers": 3, "dates/pattern
               "normalization": 21, "normalization/compat": 22,
               "segmentation/grapheme": 23, "segmentation/word": 24, "segmentation/sentence": 25,
               "casemap": 26, "casemap/title": 27,
-              "segmentation/line": 28, "segmentation/line/styles": 29}
+              "segmentation/line": 28, "segmentation/line/styles": 29,
+              "collation": 30, "collation/types": 31}
 KIND_NAMES = {code: name for name, code in KIND_CODES.items()}
-KEY_SIZES = {"names/regions": 2, "dates/names": 4, "numbers": 4, "dates/patterns": 4, "zones/rules": 4, "zones/names": 4, "plurals": 2, "numbers/compact": 4, "currencies": 4, "units": 4, "units/conversion": 4, "names/languages": 4, "names/scripts": 4, "names/locales": 4, "converters": 4, "converters/names": 4, "dates/relative": 4, "dates/intervals": 4, "regions/preferences": 2, "lists": 2, "normalization": 2, "normalization/compat": 2, "segmentation/grapheme": 2, "segmentation/word": 2, "segmentation/sentence": 2, "casemap": 2, "casemap/title": 2, "segmentation/line": 2, "segmentation/line/styles": 2}
+KEY_SIZES = {"names/regions": 2, "dates/names": 4, "numbers": 4, "dates/patterns": 4, "zones/rules": 4, "zones/names": 4, "plurals": 2, "numbers/compact": 4, "currencies": 4, "units": 4, "units/conversion": 4, "names/languages": 4, "names/scripts": 4, "names/locales": 4, "converters": 4, "converters/names": 4, "dates/relative": 4, "dates/intervals": 4, "regions/preferences": 2, "lists": 2, "normalization": 2, "normalization/compat": 2, "segmentation/grapheme": 2, "segmentation/word": 2, "segmentation/sentence": 2, "casemap": 2, "casemap/title": 2, "segmentation/line": 2, "segmentation/line/styles": 2, "collation": 2, "collation/types": 2}
 # The styles of lists (kind_lists.py), as CLDR names them. The place of a style is a part of a key: new ones go to the end.
 LIST_STYLES = ["standard", "standard-short", "standard-narrow", "or", "or-short", "or-narrow", "unit", "unit-short", "unit-narrow"]
 
@@ -298,9 +304,9 @@ def kind_zone_rules_recent(record):
 # The kinds that a cut can limit to some time zones.
 ZONE_KINDS = {"zones/rules", "zones/names"}
 # The kinds whose values are bytes, not text.
-BINARY_KINDS = {"zones/rules", "converters", "converters/names", "normalization", "normalization/compat", "segmentation/grapheme", "segmentation/word", "segmentation/sentence", "casemap", "casemap/title", "segmentation/line", "segmentation/line/styles"}
+BINARY_KINDS = {"zones/rules", "converters", "converters/names", "normalization", "normalization/compat", "segmentation/grapheme", "segmentation/word", "segmentation/sentence", "casemap", "casemap/title", "segmentation/line", "segmentation/line/styles", "collation", "collation/types"}
 # The kinds whose values have a length of 32 bits (a converter can be more than 64 KB).
-LARGE_VALUE_KINDS = {"converters", "converters/names", "normalization", "normalization/compat", "segmentation/grapheme", "segmentation/word", "segmentation/sentence", "casemap", "casemap/title", "segmentation/line", "segmentation/line/styles"}
+LARGE_VALUE_KINDS = {"converters", "converters/names", "normalization", "normalization/compat", "segmentation/grapheme", "segmentation/word", "segmentation/sentence", "casemap", "casemap/title", "segmentation/line", "segmentation/line/styles", "collation", "collation/types"}
 # The kinds that a cut can limit to some converters.
 CONVERTER_KINDS = {"converters"}
 # The kinds whose keys start with a calendar and a set, and that have the fallbacks of root.
@@ -645,6 +651,16 @@ class Table:
         """units: the units that the table has, with their categories ("length-meter")."""
         return sorted(text for key, text in self.entries.get("und", {}).items() if key & 0xFFFF == 1 << 14 | 9)
 
+    def cut_collation_types(self, asked):
+        """collation/types: the table with only these collation types (ICU4C's names, COLLATION_TYPES)."""
+        keep = {COLLATION_TYPES.index(name) for name in asked if name in COLLATION_TYPES}
+        result = Table(self.kind)
+        for locale, entries in self.entries.items():
+            left = {key: value for key, value in entries.items() if key in keep}
+            if left:
+                result.entries[locale] = left
+        return result
+
     def cut_regions(self, regions):
         """regions/preferences: the table with these regions and the world (001), and the regions valid for rg (key 0).
         With no region at all, the table is empty: the keyword rg then changes nothing."""
@@ -938,6 +954,8 @@ class DataSet:
                 if kind == "zones/rules" and "zones/names" in requests and "zones/names" in self.tables:
                     zones += self.reference_zones(zones, requests["zones/names"].get("locales"))
                 table = table.cut_zones(zones, request.get("recent_zones") if kind == "zones/rules" else None)
+            if request.get("types") is not None and kind == "collation/types":
+                table = table.cut_collation_types(request["types"])
             if request.get("regions") is not None and kind in REGION_KINDS:
                 table = table.cut_regions(request["regions"])
             if request.get("currencies") is not None and kind in CURRENCY_KINDS:

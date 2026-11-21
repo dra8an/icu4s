@@ -20,7 +20,7 @@ func groups(_ calendars: [String]) -> [Int] {
 
     @Test func fullPack() throws {
         #expect(full.locales.count == 1000)
-        #expect(full.kinds == ["names/regions", "dates/names", "numbers", "dates/patterns", "zones/rules", "zones/names", "plurals", "numbers/compact", "currencies", "units", "units/conversion", "names/languages", "names/scripts", "names/locales", "converters", "converters/names", "dates/relative", "dates/intervals", "regions/preferences", "lists"])
+        #expect(full.kinds == ["names/regions", "dates/names", "numbers", "dates/patterns", "zones/rules", "zones/names", "plurals", "numbers/compact", "currencies", "units", "units/conversion", "names/languages", "names/scripts", "names/locales", "converters", "converters/names", "dates/relative", "dates/intervals", "regions/preferences", "lists", "normalization", "normalization/compat", "segmentation/grapheme", "segmentation/word", "segmentation/sentence", "casemap", "casemap/title", "segmentation/line", "segmentation/line/styles", "collation", "collation/types"])
         // The time zones: 639 identifiers, 359 zones with rules and 280 aliases, all in root. Their values are bytes.
         #expect(full.tables["zones/rules"]!.strings.count == 639 && full.tables["zones/rules"]!.entries.keys.sorted() == ["und"])
         #expect(full.tables["zones/rules"]!.entries["und"]!.keys.filter { $0 >> 16 == 0 }.count == 359)
@@ -100,6 +100,7 @@ let cutCases: [CutCase] = {
                                                     currencies: value["currencies"] as? [String], units: value["units"] as? [String],
                                                     converters: value["converters"] as? [String], regions: value["regions"] as? [String])
             one.requests[kind]!.recentZones = value["recent_zones"] as? [String]
+            one.requests[kind]!.collationTypes = value["types"] as? [String]
         }
         one.list = item["list"] as! Int
         one.helpers = item["helpers"] as! Int
@@ -159,6 +160,10 @@ let five = ["de", "en", "ja", "sv", "es-MX"]
             } else if Registry.converterKinds.contains(kind), let converters = one.requests[kind]!.converters {
                 // The converters of the cut.
                 let numbers = Set(converters.map(Registry.converterNumber))
+                keys = Set(table.entries.values.flatMap(\.keys)).filter { numbers.contains($0) }.sorted()
+            } else if kind == "collation/types", let types = one.requests[kind]!.collationTypes {
+                // The collation types of the cut.
+                let numbers = Set(types.compactMap { Registry.collationTypes.firstIndex(of: $0) })
                 keys = Set(table.entries.values.flatMap(\.keys)).filter { numbers.contains($0) }.sorted()
             } else if Registry.unitKinds.contains(kind), let units = one.requests[kind]!.units {
                 // The units of the cut.

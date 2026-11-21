@@ -8,6 +8,7 @@ import Lists
 import Normalization
 import Segmentation
 import CaseMapping
+import Collation
 import DatePatterns
 import DataKit
 
@@ -97,6 +98,13 @@ public final class LoadedData: @unchecked Sendable {
         LineStyleSegmentation(line: UnsafePointer(tables["segmentation/line"]!), styles: UnsafePointer(tables["segmentation/line/styles"]!), locales: UnsafePointer(list))
     }
     public var sentenceSegmentation: SentenceSegmentation { SentenceSegmentation(table: UnsafePointer(tables["segmentation/sentence"]!), locales: UnsafePointer(list)) }
+    public var collationTables: CollationTables {
+        CollationTables(collation: UnsafePointer(tables["collation"]!), normalization: UnsafePointer(tables["normalization"]!), locales: UnsafePointer(list))
+    }
+    public var collationTypeTables: CollationTypeTables {
+        CollationTypeTables(types: UnsafePointer(tables["collation/types"]!), collation: UnsafePointer(tables["collation"]!),
+                            normalization: UnsafePointer(tables["normalization"]!), locales: UnsafePointer(list))
+    }
     public var caseMapData: CaseMapData { CaseMapData(table: UnsafePointer(tables["casemap"]!), locales: UnsafePointer(list)) }
     public var titleCaseMapData: TitleCaseMapData {
         TitleCaseMapData(casemap: UnsafePointer(tables["casemap"]!), title: UnsafePointer(tables["casemap/title"]!), locales: UnsafePointer(list))

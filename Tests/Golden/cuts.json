@@ -20,6 +20,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -36,6 +37,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    }
@@ -63,6 +65,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -75,6 +78,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    }
@@ -103,6 +107,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -116,6 +121,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    }
@@ -143,6 +149,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -155,6 +162,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    }
@@ -183,6 +191,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -197,6 +206,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    }
@@ -242,6 +252,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -255,6 +266,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    }
@@ -279,6 +291,7 @@
     "locales": [],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -289,6 +302,7 @@
     "locales": [],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    }
@@ -316,6 +330,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -330,6 +345,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    }
@@ -357,6 +373,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -369,6 +386,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    }
@@ -399,6 +417,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -417,6 +436,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -433,6 +453,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    }
@@ -460,6 +481,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -474,6 +496,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -486,6 +509,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    }
@@ -517,6 +541,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -535,6 +560,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -549,6 +575,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    }
@@ -578,6 +605,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -594,6 +622,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -607,6 +636,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    }
@@ -635,6 +665,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -650,6 +681,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -662,6 +694,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -675,6 +708,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    }
@@ -703,6 +737,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -717,6 +752,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -729,6 +765,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -741,6 +778,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": [
      "Europe/Berlin"
@@ -753,6 +791,7 @@
     "locales": [],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": [
      "Europe/Berlin"
@@ -788,6 +827,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -806,6 +846,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -822,6 +863,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -838,6 +880,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": [
      "Asia/Kolkata",
@@ -854,6 +897,7 @@
     "locales": [],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": [
      "Asia/Kolkata",
@@ -890,6 +934,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -905,6 +950,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -918,6 +964,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -931,6 +978,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -941,6 +989,7 @@
     "locales": [],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    }
@@ -968,6 +1017,7 @@
     "locales": null,
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -980,6 +1030,7 @@
     "locales": null,
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -990,6 +1041,7 @@
     "locales": null,
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -1000,6 +1052,7 @@
     "locales": null,
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": [
      "Europe/Berlin",
@@ -1013,6 +1066,7 @@
     "locales": [],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": [
      "Europe/Berlin",
@@ -1045,6 +1099,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -1059,6 +1114,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -1071,6 +1127,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -1083,6 +1140,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": [
      "Europe/Berlin"
@@ -1097,6 +1155,7 @@
      "*"
     ],
     "regions": null,
+    "types": null,
     "units": null,
     "zones": [
      "Europe/Berlin"
@@ -1132,6 +1191,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -1150,6 +1210,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -1166,6 +1227,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -1182,6 +1244,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": [
      "Asia/Kolkata",
@@ -1200,6 +1263,7 @@
      "Etc/UTC"
     ],
     "regions": null,
+    "types": null,
     "units": null,
     "zones": [
      "Asia/Kolkata",
@@ -1232,6 +1296,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -1244,6 +1309,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -1256,6 +1322,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    }
@@ -1288,6 +1355,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -1302,6 +1370,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -1316,6 +1385,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    }
@@ -1341,6 +1411,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -1353,6 +1424,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -1365,6 +1437,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    }
@@ -1390,6 +1463,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -1402,6 +1476,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -1414,6 +1489,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": [
      "meter"
     ],
@@ -1443,6 +1519,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -1457,6 +1534,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -1471,6 +1549,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": [
      "kilometer-per-hour",
      "duration-year",
@@ -1501,6 +1580,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -1513,6 +1593,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -1525,6 +1606,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    }
@@ -1551,6 +1633,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -1564,6 +1647,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -1577,6 +1661,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": [
      "foot",
      "inch",
@@ -1591,6 +1676,7 @@
     "locales": null,
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    }
@@ -1618,6 +1704,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    }
@@ -1642,6 +1729,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -1655,6 +1743,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -1668,6 +1757,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -1681,6 +1771,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    }
@@ -1710,6 +1801,7 @@
     "locales": null,
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    }
@@ -1731,6 +1823,7 @@
     "locales": null,
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    }
@@ -1752,12 +1845,82 @@
     "locales": null,
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    }
   },
   "tables": {
    "converters/names": 64058
+  }
+ },
+ {
+  "crc": 2429093966,
+  "helpers": 26,
+  "list": 368,
+  "locales": 32,
+  "requests": {
+   "collation": {
+    "calendars": null,
+    "converters": null,
+    "currencies": null,
+    "locales": [
+     "de",
+     "sv",
+     "zh-TW"
+    ],
+    "recent_zones": null,
+    "regions": null,
+    "types": null,
+    "units": null,
+    "zones": null
+   },
+   "collation/types": {
+    "calendars": null,
+    "converters": null,
+    "currencies": null,
+    "locales": [
+     "de",
+     "zh-TW"
+    ],
+    "recent_zones": null,
+    "regions": null,
+    "types": [
+     "phonebook",
+     "pinyin",
+     "search"
+    ],
+    "units": null,
+    "zones": null
+   }
+  },
+  "tables": {
+   "collation": 840886,
+   "collation/types": 160963
+  }
+ },
+ {
+  "crc": 1115533891,
+  "helpers": 0,
+  "list": 10028,
+  "locales": 1000,
+  "requests": {
+   "collation/types": {
+    "calendars": null,
+    "converters": null,
+    "currencies": null,
+    "locales": null,
+    "recent_zones": null,
+    "regions": null,
+    "types": [
+     "emoji"
+    ],
+    "units": null,
+    "zones": null
+   }
+  },
+  "tables": {
+   "collation/types": 38680
   }
  },
  {
@@ -1781,6 +1944,7 @@
     "locales": null,
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    }
@@ -1809,6 +1973,7 @@
     "locales": null,
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    }
@@ -1834,6 +1999,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    }
@@ -1863,6 +2029,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    }
@@ -1886,6 +2053,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    }
@@ -1911,6 +2079,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -1925,6 +2094,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    }
@@ -1951,6 +2121,7 @@
      "TH",
      "ES"
     ],
+    "types": null,
     "units": null,
     "zones": null
    }
@@ -1972,6 +2143,7 @@
     "locales": null,
     "recent_zones": null,
     "regions": [],
+    "types": null,
     "units": null,
     "zones": null
    }
@@ -1993,6 +2165,7 @@
     "locales": null,
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    }
@@ -2018,6 +2191,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -2032,6 +2206,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -2044,6 +2219,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -2058,6 +2234,7 @@
      "001",
      "XX"
     ],
+    "types": null,
     "units": null,
     "zones": null
    }
@@ -2084,6 +2261,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    }
@@ -2109,6 +2287,7 @@
     ],
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    }
@@ -2130,6 +2309,7 @@
     "locales": null,
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    }
@@ -2153,6 +2333,7 @@
     "locales": null,
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -2165,6 +2346,7 @@
     "locales": null,
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -2175,6 +2357,7 @@
     "locales": null,
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -2185,6 +2368,7 @@
     "locales": null,
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    }
@@ -2209,6 +2393,7 @@
     "locales": null,
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -2219,6 +2404,7 @@
     "locales": null,
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -2229,6 +2415,7 @@
     "locales": null,
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    },
@@ -2239,6 +2426,7 @@
     "locales": null,
     "recent_zones": null,
     "regions": null,
+    "types": null,
     "units": null,
     "zones": null
    }

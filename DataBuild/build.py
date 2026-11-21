@@ -39,6 +39,7 @@ from kind_lists import Lists                  # noqa: E402
 from kind_normalization import Normalization, NormalizationCompat  # noqa: E402
 from kind_segmentation import Segmentation, SegmentationOther  # noqa: E402
 from kind_casemap import CaseMap, CaseMapTitle  # noqa: E402
+from kind_collation import Collation, CollationTypes  # noqa: E402
 from kind_region_preferences import RegionPreferences  # noqa: E402
 from kind_relative_dates import RelativeDates  # noqa: E402
 from kind_date_intervals import DateIntervals  # noqa: E402
@@ -84,6 +85,8 @@ SYMBOLS = {
     "casemap/title": "icu4s_casemap_title_v1",
     "segmentation/line": "icu4s_segmentation_line_v1",
     "segmentation/line/styles": "icu4s_segmentation_line_styles_v1",
+    "collation": "icu4s_collation_v1",
+    "collation/types": "icu4s_collation_types_v1",
 }
 # The values that app code names: (Swift type, C type, Swift name of the value, what it is, [(field, kind)]).
 # A value refers to the tables of its kinds and to the list of locales.
@@ -100,6 +103,10 @@ VALUES = [
     ("LineStyleSegmentation", "icu4s_line_style_segmentation", "tables", "Lines in the styles of ICU4C's lb and lw keywords",
      [("line", "segmentation/line"), ("styles", "segmentation/line/styles")]),
     ("CaseMapData", "icu4s_case_map_data", "table", "Case mapping: lower case, upper case, folding", [("table", "casemap")]),
+    ("CollationTables", "icu4s_collation_tables", "tables", "Collation: the order of strings in a language",
+     [("collation", "collation"), ("normalization", "normalization")]),
+    ("CollationTypeTables", "icu4s_collation_type_tables", "tables", "Collation types other than the default: \"de-u-co-phonebk\", \"zh-u-co-stroke\"",
+     [("types", "collation/types"), ("collation", "collation"), ("normalization", "normalization")]),
     ("TitleCaseMapData", "icu4s_title_case_map_data", "tables", "Title case", [("casemap", "casemap"), ("title", "casemap/title")]),
     ("LanguageNames", "icu4s_language_names", "table", "The display names of languages", [("table", "names/languages")]),
     ("ScriptNames", "icu4s_script_names", "table", "The display names of scripts", [("table", "names/scripts")]),
@@ -153,7 +160,7 @@ def pack(args):
     segmentation = Segmentation(os.path.join(os.path.dirname(args.unidata), "brkitr"), args.brk)
     kinds += [segmentation, SegmentationOther(segmentation, "segmentation/word"), SegmentationOther(segmentation, "segmentation/sentence"),
               SegmentationOther(segmentation, "segmentation/line"), SegmentationOther(segmentation, "segmentation/line/styles")]
-    kinds += [CaseMap(os.path.dirname(os.path.dirname(args.unidata)), args.unidata), CaseMapTitle(args.unidata)]
+    kinds += [CaseMap(os.path.dirname(os.path.dirname(args.unidata)), args.unidata), CaseMapTitle(args.unidata), Collation(args.collation), CollationTypes(args.collation)]
     for locale, root in cldr.main_files(args.cldr, shipped):
         for kind in kinds:
             kind.read(locale, root)
@@ -389,6 +396,7 @@ if __name__ == "__main__":
                         help="the Unicode data of ICU4C's sources (normalization: norm2/nfc.txt, nfkc.txt)")
     parser.add_argument("--brk", default=os.path.join(os.path.dirname(HERE), "experiments", "02-icu4c-manifest", "work", "build-full", "data", "out", "build", "icudt80l", "brkitr"),
                         help="the break rules of ICU4C as its data build compiled them (segmentation)")
+    parser.add_argument("--collation", default="work/icu-collation", help="ICU4C's collation data (Scripts/get-icu-collation.sh)")
     parser.add_argument("--locales", default=os.path.join(HERE, "icu-locales.txt"))
     parser.add_argument("--aliases", default=os.path.join(HERE, "icu-locale-aliases.txt"))
     parser.add_argument("--pack")

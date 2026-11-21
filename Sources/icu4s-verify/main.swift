@@ -10,6 +10,7 @@ import Lists
 import Normalization
 import Segmentation
 import CaseMapping
+import Collation
 import Plurals
 import DatePatterns
 import Numbers
@@ -368,6 +369,33 @@ case "fieldset-ranges":
         }
         print(out, terminator: "")
     }
+case "collate":
+    // icu4s-verify collate <strings file>     standard input: one locale on each line
+    // The sort keys of the collator of each locale with 8 sets of options (see Verification/oracle/icu_collation.cpp).
+    // Each line of the output: locale, options, the number of the string, the key in hexadecimal, and compare of the
+    // string before it (cyclic) with it and of it with the string 7 places on (-1, 0, 1).
+    let strings = try! String(contentsOfFile: arguments[1], encoding: .utf8).split(separator: "\n").map(String.init)
+    let sets: [(String, Collator.Options)] = [("default", Collator.Options()), ("primary", Collator.Options(strength: .primary)),
+        ("secondary", Collator.Options(strength: .secondary)), ("shifted", Collator.Options(ignoresPunctuation: true)),
+        ("numeric", Collator.Options(numeric: true)), ("upperFirst", Collator.Options(caseFirst: .upperFirst)),
+        ("caseLevel", Collator.Options(caseLevel: true)), ("identical", Collator.Options(strength: .identical))]
+    while let locale = readLine() {
+        var out = ""
+        for (name, options) in sets {
+            // An identifier with the keyword "co" takes its collation type (the kind collation/types).
+            let collator = LocaleKeywords(locale).values["co"] == nil ? data.collationTables.collator(options, inLocaleIdentifier: locale)
+                : data.collationTypeTables.collator(options, inLocaleIdentifier: locale)
+            func order(_ a: String, _ b: String) -> Int {
+                switch collator.compare(a, b) { case .ascending: return -1; case .same: return 0; case .descending: return 1 }
+            }
+            for (number, string) in strings.enumerated() {
+                let previous = strings[(number + strings.count - 1) % strings.count], further = strings[(number + 7) % strings.count]
+                out += "\(locale)\t\(name)\t\(number + 1)\t\(collator.sortKey(string).map { String(format: "%02X", $0) }.joined()) \(order(previous, string)) \(order(string, further))\n"
+            }
+        }
+        print(out, terminator: "")
+    }
+
 case "casemap":
     // icu4s-verify casemap <texts file | all>     standard input: one locale on each line
     // Lower case, upper case, title case (with the boundaries of the locale's WordSegmenter, as ICU4C's u_strToTitle),

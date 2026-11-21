@@ -10,7 +10,7 @@ the distance to the next symbol in the section __text. Each function is found in
 is counted for its module and its source file.
 
 The cases: the reference (a region name only) and the number cases of bench-numbers.py, and these: date (a date with a
-field set), zoned (a time with a zone name), list (a list of 3 items), nfc (a text in NFC), graphemes, words (the boundaries of a text), lines, lowercase, titlecase.
+field set), zoned (a time with a zone name), list (a list of 3 items), nfc (a text in NFC), graphemes, words (the boundaries of a text), lines, lowercase, titlecase, collation (a comparison of 2 strings).
 """
 import collections
 import glob
@@ -53,6 +53,9 @@ print(CaseMapper().lowercase("İSTANBUL", locale: place))
 '''),
     "titlecase": (["CaseMapping"], '''import CaseMapping
 print(TitlecaseMapper().titlecaseSegment("hello", locale: place))
+'''),
+    "collation": (["Collation"], '''import Collation
+print(Collator(locale: place).compare("Äpfel", "Apfel"))
 '''),
     "zoned": (["Dates", "DateTimeFormats"], '''import Dates
 import DateTimeFormats

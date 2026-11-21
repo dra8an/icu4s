@@ -82,6 +82,8 @@ Code that names a locale or a calendar that the data does not have does not link
 | `Sources/Normalization` | NFC, NFD, NFKC, NFKD |
 | `Sources/Segmentation` | grapheme clusters, words, sentences, lines (ICU4C's break rules) |
 | `Sources/CaseMapping` | lower, upper and title case, folding |
+| `Sources/Collation` | the order of strings in a language: compare, sort keys (the engine of the user's collation branch, ICU4C's data) |
+| `Sources/CollationSearch` | search with a collator (no public API yet) |
 | `Sources/Calendars` | the functions of the calendars that are not built on the Gregorian calendar |
 | `Sources/CalendarEngines` | the calendar code, a copy from `icu-swift` |
 | `Sources/CData` | the declarations of the data symbols (generated) |

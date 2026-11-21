@@ -46,6 +46,17 @@ package struct UTrie2: @unchecked Sendable {
         return UInt32(index(at))
     }
 
+    /// The data offset of the block of 32 values that holds a BMP code point: get(c) is dataValue(bmpBlockOffset(c) + c & 0x1F).
+    /// For a scan of the data one block at a time (the collator's set-up, from the user's collation branch).
+    package func bmpBlockOffset(_ c: UInt32) -> Int {
+        let i2 = (0xD800...0xDBFF).contains(c) ? 0x140 + (c >> 5) : c >> 5
+        return index(Int(i2)) << 2
+    }
+
+    /// The value at an offset of the data.
+    @inline(__always)
+    package func dataValue(_ at: Int) -> UInt32 { data(at) }
+
     /// The value of a code point (UTRIE2_GET16 / UTRIE2_GET32, _UTRIE2_INDEX_FROM_CP of ICU4C).
     @inline(__always)
     package func get(_ c: UInt32) -> UInt32 {

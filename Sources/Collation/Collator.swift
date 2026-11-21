@@ -1,0 +1,234 @@
+// The public face of collation in icu4s (decision 129): a collator for a locale, from the data of the app (the kind
+// collation, ICU4C 80's root data and tailorings), with the engine of the user's collation branch of swift-foundation
+// (RootCollator) and the NFD of the module Normalization. As ICU4X's Collator and CollatorOptions. The public API is a
+// draft for the user's review (Docs: "New components 2026-11-20").
+
+import Core
+import Normalization
+
+extension CollationTables: @unchecked @retroactive Sendable {}
+extension CollationTypeTables: @unchecked @retroactive Sendable {}
+
+/// Compares and sorts strings in the order of a language: "ä" after "a" in German, after "z" in Swedish; "ch" after "h" in
+/// Slovak. ICU4X's Collator.
+public struct Collator: Sendable {
+    /// The settings of the comparison; nil: the locale's own (ICU4X's CollatorOptions, ICU4C's attributes).
+    public struct Options: Sendable, Hashable {
+        public enum Strength: Sendable, Hashable {
+            /// Base letters only: "a" = "á" = "A".
+            case primary
+            /// And accents: "a" < "á", "a" = "A".
+            case secondary
+            /// And case and variants: "a" < "A" (the default).
+            case tertiary
+            case quaternary
+            /// And the code points, when all else is equal.
+            case identical
+        }
+
+        public enum CaseFirst: Sendable, Hashable { case off, lowerFirst, upperFirst }
+
+        /// Which characters "shifted" ignores: up to spaces, punctuation (the default), symbols, currency symbols.
+        public enum MaxVariable: Sendable, Hashable { case space, punctuation, symbol, currency }
+
+        public var strength: Strength?
+        /// True: spaces and punctuation are ignored at the first levels ("shifted"; ICU4C's alternate handling).
+        public var ignoresPunctuation: Bool?
+        public var maxVariable: MaxVariable?
+        public var caseFirst: CaseFirst?
+        /// A level of case of its own, between accents and the rest.
+        public var caseLevel: Bool?
+        /// Digits as numbers: "2" < "10".
+        public var numeric: Bool?
+        /// Accents compared from the end of the string (French of Canada does it).
+        public var backwardSecondary: Bool?
+
+        public init(strength: Strength? = nil, ignoresPunctuation: Bool? = nil, maxVariable: MaxVariable? = nil, caseFirst: CaseFirst? = nil,
+                    caseLevel: Bool? = nil, numeric: Bool? = nil, backwardSecondary: Bool? = nil) {
+            (self.strength, self.ignoresPunctuation, self.maxVariable, self.caseFirst) = (strength, ignoresPunctuation, maxVariable, caseFirst)
+            (self.caseLevel, self.numeric, self.backwardSecondary) = (caseLevel, numeric, backwardSecondary)
+        }
+
+        /// The engine's options: the locale's, with these over them.
+        func applied(to defaults: CollationOptions) -> CollationOptions {
+            var options = defaults
+            if let strength {
+                switch strength {
+                case .primary: options.strength = .primary
+                case .secondary: options.strength = .secondary
+                case .tertiary: options.strength = .tertiary
+                case .quaternary: options.strength = .quaternary
+                case .identical: options.strength = .identical
+                }
+            }
+            if let ignoresPunctuation { options.alternate = ignoresPunctuation ? .shifted : .nonIgnorable }
+            if let maxVariable {
+                switch maxVariable {
+                case .space: options.maxVariable = .space
+                case .punctuation: options.maxVariable = .punctuation
+                case .symbol: options.maxVariable = .symbol
+                case .currency: options.maxVariable = .currency
+                }
+            }
+            if let caseFirst {
+                switch caseFirst {
+                case .off: options.caseFirst = .off
+                case .lowerFirst: options.caseFirst = .lowerFirst
+                case .upperFirst: options.caseFirst = .upperFirst
+                }
+            }
+            if let caseLevel { options.caseLevel = caseLevel }
+            if let numeric { options.numeric = numeric }
+            if let backwardSecondary { options.backwardSecondary = backwardSecondary }
+            return options
+        }
+    }
+
+    /// The result of a comparison.
+    public enum Order: Sendable, Hashable { case ascending, same, descending }
+
+    /// An order other than the locale's default (ICU4C's collation types, the "co" keyword: "de-u-co-phonebk"). A type
+    /// that a locale does not have gives its default order, as in ICU4C. In the order of ICU4C's list (the data's keys).
+    public enum CollationType: Int, Sendable, Hashable, CaseIterable {
+        case standard, compat, search, traditional, phonebook, emoji, eor, unihan, searchjl, phonetic, dictionary, pinyin, stroke, zhuyin
+
+        /// The type of a value of the keyword "co", in BCP 47 ("phonebk") or ICU4C's form ("phonebook"); nil for another.
+        public init?(keyword: String) {
+            switch keyword.lowercased() {
+            case "phonebk", "phonebook": self = .phonebook
+            case "dict", "dictionary": self = .dictionary
+            case "trad", "traditional": self = .traditional
+            default:
+                guard let type = CollationType.allCases.first(where: { "\($0)" == keyword.lowercased() }) else { return nil }
+                self = type
+            }
+        }
+    }
+
+    /// One class reference, so that an app has no copy code for the collator (the rule of CLAUDE.md).
+    let state: CollatorState
+    package var engine: RootCollator { state.engine }
+    package var options: CollationOptions { state.options }
+
+    init(engine: RootCollator, options: CollationOptions) { state = CollatorState(engine: engine, options: options) }
+
+    /// The order of 2 strings.
+    public func compare(_ left: String, _ right: String) -> Order {
+        // The data is the app's own, checked when it was made: the engine does not fail on it.
+        switch try! engine.compare(left, right, options: options) {
+        case .ascending: return .ascending
+        case .same: return .same
+        case .descending: return .descending
+        }
+    }
+
+    /// True when `left` comes before `right`: for `sorted(by:)`.
+    public func areInIncreasingOrder(_ left: String, _ right: String) -> Bool { compare(left, right) == .ascending }
+
+    /// The sort key of a string: keys compare as bytes in the order of the strings (ICU4C's ucol_getSortKey, the same bytes).
+    public func sortKey(_ text: String) -> [UInt8] { try! engine.sortKey(for: text, options: options) }
+}
+
+/// What a collator is made of: its engine and its options, read only.
+final class CollatorState: Sendable {
+    let engine: RootCollator
+    let options: CollationOptions
+
+    init(engine: RootCollator, options: CollationOptions) { (self.engine, self.options) = (engine, options) }
+}
+
+extension CollationTables {
+    /// A collator for a locale that the code names.
+    public func collator(_ options: Collator.Options = Collator.Options(), in locale: LocaleIdentifier) -> Collator {
+        collator(options, String(cString: locale.identifier))
+    }
+
+    /// A collator for a locale that is known only at run time.
+    public func collator(_ options: Collator.Options = Collator.Options(), inLocaleIdentifier identifier: String) -> Collator {
+        collator(options, identifier)
+    }
+
+    func collator(_ options: Collator.Options, _ locale: String) -> Collator {
+        let table = TableReader(table: self.collation, locales: self.locales, kind: 30, name: "collation")
+        return makeCollator(options, table, rootOrder(table, locale), self.normalization, self.locales)
+    }
+}
+
+extension CollationTypeTables {
+    /// A collator for a collation type in a locale that the code names.
+    public func collator(_ options: Collator.Options = Collator.Options(), type: Collator.CollationType, in locale: LocaleIdentifier) -> Collator {
+        collator(options, type, String(cString: locale.identifier))
+    }
+
+    /// A collator for a locale that is known only at run time; the type nil: the one of its keyword "co"
+    /// ("de-u-co-phonebk", "de@collation=phonebook"), else the default.
+    public func collator(_ options: Collator.Options = Collator.Options(), type: Collator.CollationType? = nil, inLocaleIdentifier identifier: String) -> Collator {
+        collator(options, type ?? LocaleKeywords(identifier).values["co"].flatMap(Collator.CollationType.init(keyword:)), identifier)
+    }
+
+    func collator(_ options: Collator.Options, _ type: Collator.CollationType?, _ locale: String) -> Collator {
+        let table = TableReader(table: self.collation, locales: self.locales, kind: 30, name: "collation")
+        if let type {
+            let types = TableReader(table: self.types, locales: self.locales, kind: 31, name: "collation/types")
+            // "=": the locale's default order.
+            if let found = truncationLookup(types, "collation/types", locale, key: type.rawValue), !(found.count == 1 && found[0] == UInt8(ascii: "=")) {
+                return makeCollator(options, table, found.isEmpty ? nil : found, self.normalization, self.locales)
+            }
+        }
+        return makeCollator(options, table, rootOrder(table, locale), self.normalization, self.locales)
+    }
+}
+
+/// The value of a key for a locale, by ICU4C's fallback of collation data: the canonical identifier without its
+/// extensions, then each truncation ("az-IQ", "az", "und"), not the run-time fallbacks of the other data (az-IQ to az-Arab,
+/// decision 93). The data has an entry for every identifier of its list where this gives another value than ICU4C.
+func truncationLookup(_ table: TableReader, _ kind: String, _ locale: String, key: Int) -> UnsafeRawBufferPointer? {
+    var candidate = LocaleKeywords(LocaleStart(table: table, kind: kind, identifier: locale).requested).base
+    while true {
+        if let index = table.locales.locale(candidate.utf8), let reference = table.reference(locale: index, key: key) {
+            return table.largeValue(reference)
+        }
+        // Then root ("und"): root has the types emoji, eor, search and searchjl.
+        if candidate == "und" { return nil }
+        candidate = candidate.lastIndex(of: "-").map { String(candidate[..<$0]) } ?? "und"
+    }
+}
+
+/// The tailoring of the locale's default order; nil: the root order (also an empty value: a locale whose ICU4C
+/// collator is root under one with a tailoring).
+func rootOrder(_ table: TableReader, _ locale: String) -> UnsafeRawBufferPointer? {
+    truncationLookup(table, "collation", locale, key: 1).flatMap { $0.isEmpty ? nil : $0 }
+}
+
+func makeCollator(_ options: Collator.Options, _ table: TableReader, _ tailoring: UnsafeRawBufferPointer?,
+                  _ normalization: UnsafePointer<UInt8>, _ locales: UnsafePointer<UInt8>) -> Collator {
+    guard let root = table.locales.locale("und".utf8), let rootReference = table.reference(locale: root, key: 0) else {
+        preconditionFailure("the data has no collation root")
+    }
+    let norm = CanonicalNormalization(table: normalization, locales: locales).data
+    // The data is the app's own, checked when it was made: the engine does not fail on it.
+    let engine = try! RootCollator(root: try! CollationData.root(raw: table.largeValue(rootReference)), tailoring: tailoring, norm: norm)
+    return Collator(engine: engine, options: options.applied(to: engine.defaultOptions))
+}
+
+// One form of each initializer (decision 112).
+
+extension Collator {
+    @_alwaysEmitIntoClient
+    public init(locale: LocaleIdentifier, options: Options = Options()) { self = CollationTables.tables.collator(options, in: locale) }
+
+    @_alwaysEmitIntoClient
+    public init(locale: String, options: Options = Options()) { self = CollationTables.tables.collator(options, inLocaleIdentifier: locale) }
+
+    /// A collation type: its data is apart (the kind collation/types), so only an app that calls this gets it.
+    @_alwaysEmitIntoClient
+    public init(type: CollationType, locale: LocaleIdentifier, options: Options = Options()) {
+        self = CollationTypeTables.tables.collator(options, type: type, in: locale)
+    }
+
+    /// A collation type; nil: the one of the keyword "co" of the identifier ("de-u-co-phonebk"), else the default.
+    @_alwaysEmitIntoClient
+    public init(type: CollationType?, locale: String, options: Options = Options()) {
+        self = CollationTypeTables.tables.collator(options, type: type, inLocaleIdentifier: locale)
+    }
+}

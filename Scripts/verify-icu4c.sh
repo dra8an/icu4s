@@ -5,7 +5,7 @@
 #
 # Usage: Scripts/verify-icu4c.sh [component...]      no component: all of them
 #        Scripts/verify-icu4c.sh --list               the components, and what each compares
-# The components: dates zones numbers units names converters lists normalization segmentation casemap.
+# The components: dates zones numbers units names converters lists normalization segmentation casemap collation.
 # The ICU4C install must have its full data. The defaults are the build of experiment 02; to use another one, set
 # ICU (the prefix of the install) and ICU_DATA (the data folder of the ICU source), and ICU_CNV (the folder of the .cnv
 # files of its data build).
@@ -14,7 +14,7 @@ cd "$(dirname "$0")/.."
 ICU=${ICU:-experiments/02-icu4c-manifest/work/icu-full}
 ICU_DATA=${ICU_DATA:-experiments/02-icu4c-manifest/work/src/icu4c/source/data}
 W=work/verify
-ALL="dates zones numbers units names converters lists normalization segmentation casemap"
+ALL="dates zones numbers units names converters lists normalization segmentation casemap collation"
 
 if [ "$1" = "--list" ]; then
     cat <<'END'
@@ -34,6 +34,7 @@ lists       lists in 9 styles (and, or, unit; wide, short, narrow), the cases of
 normalization  NFC, NFD, NFKC, NFKD of every code point alone, and of every text of Unicode's NormalizationTest.txt.
 segmentation  grapheme clusters, words (with rule statuses), sentences of the texts of segment-texts.txt, in every locale.
 casemap     lower, upper, title case and folding of every code point alone (root), and of casemap-texts.txt in every locale.
+collation   the sort keys of the strings of collation-strings.txt with 8 sets of options, in every locale.
 END
     exit 0
 fi
@@ -719,6 +720,21 @@ icu $W/icu_casemap Verification/casemap-texts.txt < $W/locales.txt > $W/casemap-
 python3 -I -B Verification/compare_lines.py $W/casemap-swift.txt $W/casemap-icu.txt --show 10
 printf "en\ntr\naz\nlt\nel\nnl\nhy\nde\n" | icu $W/icu_casemap Verification/casemap-texts.txt > Tests/Golden/casemap-icu4c.txt
 } | tee Verification/results/casemap.txt
+}
+
+collation() {
+oracle icu_collation.cpp "$I18N"
+{
+echo "== collation: the sort keys of $(wc -l < Verification/collation-strings.txt | tr -d ' ') strings (Verification/collation-strings.txt), 8 sets of options, in every locale =="
+$VERIFY collate Verification/collation-strings.txt < $W/locales.txt > $W/collate-swift.txt
+icu $W/icu_collation Verification/collation-strings.txt < $W/locales.txt > $W/collate-icu.txt
+python3 -I -B Verification/compare_lines.py $W/collate-swift.txt $W/collate-icu.txt --show 10
+echo "== collation types: the same, for $(wc -l < Verification/collation-type-locales.txt | tr -d ' ') identifiers with the keyword co (Verification/collation-type-locales.txt) =="
+$VERIFY collate Verification/collation-strings.txt < Verification/collation-type-locales.txt > $W/collate-types-swift.txt
+icu $W/icu_collation Verification/collation-strings.txt < Verification/collation-type-locales.txt > $W/collate-types-icu.txt
+python3 -I -B Verification/compare_lines.py $W/collate-types-swift.txt $W/collate-types-icu.txt --show 10
+printf "en\nde\nsv\nes\nja\nzh\nzh-Hant\nko\nth\ntr\n" | icu $W/icu_collation Verification/collation-strings.txt > Tests/Golden/collation-icu4c.txt
+} | tee Verification/results/collation.txt
 }
 
 # ---------------------------------------------------------------------------------------------------- run

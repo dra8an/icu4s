@@ -9,9 +9,9 @@ public enum Registry {
     /// The functions of the calendars. They are code of the library, not data: the tool passes over them.
     public static let calendarFunctionPrefix = "icu4s_fields_"
 
-    public static let kindCodes: [String: Int] = ["names/regions": 1, "dates/names": 2, "numbers": 3, "dates/patterns": 4, "zones/rules": 5, "zones/names": 6, "plurals": 7, "numbers/compact": 8, "currencies": 9, "units": 10, "units/conversion": 11, "names/languages": 12, "names/scripts": 13, "names/locales": 14, "converters": 15, "converters/names": 16, "dates/relative": 17, "dates/intervals": 18, "regions/preferences": 19, "lists": 20, "normalization": 21, "normalization/compat": 22, "segmentation/grapheme": 23, "segmentation/word": 24, "segmentation/sentence": 25, "casemap": 26, "casemap/title": 27, "segmentation/line": 28, "segmentation/line/styles": 29]
+    public static let kindCodes: [String: Int] = ["names/regions": 1, "dates/names": 2, "numbers": 3, "dates/patterns": 4, "zones/rules": 5, "zones/names": 6, "plurals": 7, "numbers/compact": 8, "currencies": 9, "units": 10, "units/conversion": 11, "names/languages": 12, "names/scripts": 13, "names/locales": 14, "converters": 15, "converters/names": 16, "dates/relative": 17, "dates/intervals": 18, "regions/preferences": 19, "lists": 20, "normalization": 21, "normalization/compat": 22, "segmentation/grapheme": 23, "segmentation/word": 24, "segmentation/sentence": 25, "casemap": 26, "casemap/title": 27, "segmentation/line": 28, "segmentation/line/styles": 29, "collation": 30, "collation/types": 31]
     public static let kindNames: [Int: String] = Dictionary(uniqueKeysWithValues: kindCodes.map { ($1, $0) })
-    public static let keySizes: [String: Int] = ["names/regions": 2, "dates/names": 4, "numbers": 4, "dates/patterns": 4, "zones/rules": 4, "zones/names": 4, "plurals": 2, "numbers/compact": 4, "currencies": 4, "units": 4, "units/conversion": 4, "names/languages": 4, "names/scripts": 4, "names/locales": 4, "converters": 4, "converters/names": 4, "dates/relative": 4, "dates/intervals": 4, "regions/preferences": 2, "lists": 2, "normalization": 2, "normalization/compat": 2, "segmentation/grapheme": 2, "segmentation/word": 2, "segmentation/sentence": 2, "casemap": 2, "casemap/title": 2, "segmentation/line": 2, "segmentation/line/styles": 2]
+    public static let keySizes: [String: Int] = ["names/regions": 2, "dates/names": 4, "numbers": 4, "dates/patterns": 4, "zones/rules": 4, "zones/names": 4, "plurals": 2, "numbers/compact": 4, "currencies": 4, "units": 4, "units/conversion": 4, "names/languages": 4, "names/scripts": 4, "names/locales": 4, "converters": 4, "converters/names": 4, "dates/relative": 4, "dates/intervals": 4, "regions/preferences": 2, "lists": 2, "normalization": 2, "normalization/compat": 2, "segmentation/grapheme": 2, "segmentation/word": 2, "segmentation/sentence": 2, "casemap": 2, "casemap/title": 2, "segmentation/line": 2, "segmentation/line/styles": 2, "collation": 2, "collation/types": 2]
     public static let kindSymbols: [String: String] = [
         "names/regions": "icu4s_names_regions_v1",
         "dates/names": "icu4s_dates_names_v1",
@@ -42,11 +42,13 @@ public enum Registry {
         "casemap/title": "icu4s_casemap_title_v1",
         "segmentation/line": "icu4s_segmentation_line_v1",
         "segmentation/line/styles": "icu4s_segmentation_line_styles_v1",
+        "collation": "icu4s_collation_v1",
+        "collation/types": "icu4s_collation_types_v1",
     ]
     /// The kinds that a cut can limit to some converters.
     public static let converterKinds: Set<String> = ["converters"]
     /// The kinds whose values have a length of 32 bits, not 16 (a converter can be more than 64 KB).
-    public static let largeValueKinds: Set<String> = ["converters", "converters/names", "normalization", "normalization/compat", "segmentation/grapheme", "segmentation/word", "segmentation/sentence", "casemap", "casemap/title", "segmentation/line", "segmentation/line/styles"]
+    public static let largeValueKinds: Set<String> = ["converters", "converters/names", "normalization", "normalization/compat", "segmentation/grapheme", "segmentation/word", "segmentation/sentence", "casemap", "casemap/title", "segmentation/line", "segmentation/line/styles", "collation", "collation/types"]
 
     /// The canonical name of the converter that a name opens, in ICU4C's alias table (findConverter of ucnv_io.cpp; the
     /// same as find_converter_name of DataBuild/tables.py). The table is normalized: its names are stripped for comparison.
@@ -250,6 +252,10 @@ public enum Registry {
         ($0.split(separator: "-").joined(separator: "_"), $0)
     })
 
+    /// The collation types of ICU4C, keys 0 to 13 of collation/types (COLLATION_TYPES of DataBuild/tables.py).
+    public static let collationTypes = ["standard", "compat", "search", "traditional", "phonebook", "emoji", "eor", "unihan", "searchjl", "phonetic",
+                                        "dictionary", "pinyin", "stroke", "zhuyin"]
+
     /// The kinds of manifest format 1: does the kind depend on the locale, and its keys.
     public static let manifestKinds: [String: (localeDependent: Bool, keys: [String])] = [
         "names/regions": (true, []),
@@ -278,8 +284,11 @@ public enum Registry {
         "casemap/title": (false, []),
         "segmentation/line": (true, []),
         "segmentation/line/styles": (true, []),
+        "collation/types": (true, ["type"]),
         "zones/names": (true, ["zone"]),
         "zones/rules": (false, ["zone", "zone-recent"]),
+        // The key type of collation: the collation types of the app; one other than "standard" brings the kind
+        // collation/types with those types (decision 129).
         "collation": (true, ["type"]),
         "break/rules": (true, []),
         "break/dictionaries": (false, ["script"]),
