@@ -2,7 +2,7 @@
 // of its own: public code stays in an app (decision 74), so an app that formats numbers but no ranges does not carry
 // this code. The data (the range pattern in numbers, the plural ranges in plurals) is read by NumberOptionsFormatter.
 
-import ICU4S
+import Core
 import Numbers
 import NumberSkeletons
 

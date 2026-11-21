@@ -4,7 +4,7 @@
 
 import CData
 import CompactNumbers
-import ICU4S
+import Core
 import Numbers
 import NumberSkeletons
 

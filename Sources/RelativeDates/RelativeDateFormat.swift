@@ -3,7 +3,7 @@
 // (DataBuild/kind_relative_dates.py), the number formatting and the plural rules of Numbers.
 
 import CData
-import ICU4S
+import Core
 import Numbers
 import NumberSkeletons
 

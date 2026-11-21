@@ -2,7 +2,7 @@
 // modules CompactNumbers and Currencies. The lower layer's settings (NumberOptions) are in the module NumberSkeletons.
 
 import CData
-import ICU4S
+import Core
 
 extension NumberFormat: @unchecked @retroactive Sendable {}
 

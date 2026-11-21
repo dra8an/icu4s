@@ -15,7 +15,7 @@ import WASILibc
 #elseif canImport(CRT)
 import CRT
 #endif
-import ICU4S
+import Core
 
 /// The conversion data: the kind units/conversion, and the unit data for reading unit identifiers.
 struct ConversionData {

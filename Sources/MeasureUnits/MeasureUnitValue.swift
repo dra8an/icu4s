@@ -4,7 +4,7 @@
 // the result is nil. A product of its own (decision 86): an app that formats units but does not compute with them
 // does not carry this code.
 
-import ICU4S
+import Core
 import Units
 
 /// A unit of measure: one unit ("kilometer", "per-cubic-centimeter"), a compound unit ("meter-per-second"), a mixed unit

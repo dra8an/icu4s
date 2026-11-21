@@ -1,7 +1,7 @@
 // The settings of the lower layer's number formatter (ICU4C's NumberFormatter settings, with what a DecimalFormat pattern
 // or a style adds). Here and not in the core (decision 118): an app with only the small formatters does not carry them.
 
-import ICU4S
+import Core
 import Numbers
 
 /// The settings of a number formatter. The defaults are those of ICU4C's NumberFormatter.

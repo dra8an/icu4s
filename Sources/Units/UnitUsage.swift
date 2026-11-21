@@ -4,7 +4,7 @@
 //   United States (units_router.cpp, number_usageprefs.cpp, units_data.cpp).
 
 import CData
-import ICU4S
+import Core
 import Numbers
 import NumberSkeletons
 

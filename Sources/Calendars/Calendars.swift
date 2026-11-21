@@ -2,7 +2,7 @@
 //
 // An app that names one of these calendars (`.hebrew`) adds the product Calendars to its
 // dependencies. Without it, the app does not link: the function of the calendar is missing.
-// An app that names only the calendars of ICU4S itself does not get this code.
+// An app that names only the calendars of the core does not get this code.
 //
 // The calendars come from the calendar modules (Sources/CalendarEngines). This file gives their
 // fields the meaning that ICU4C and the names of CLDR have: the number of the era, the year,
@@ -11,7 +11,7 @@
 import CalendarComplex
 import CalendarCore
 import CData
-import ICU4S
+import Core
 
 /// The date fields of a calendar of the calendar modules, on the time fields of the day: one era (0),
 /// the year with no era. `related` is what to add to the year for the year of the Gregorian calendar in which it starts.

@@ -3,7 +3,7 @@
 
 import Foundation
 import Testing
-@testable import ICU4S
+@testable import Core
 @testable import Units
 @testable import MeasureUnits
 import TestSupport

@@ -2,7 +2,7 @@
 // ucnv_getPlatform, ucnv_isFixedWidth, ucnv_isAmbiguous, ucnv_getStarters). For the converters with a table it comes
 // from the table's static data; for the others, from ICU4C's static data of each converter.
 
-import ICU4S
+import Core
 
 /// ICU4C's UConverterType, with its numbers.
 public enum ConverterType: Int, Sendable {

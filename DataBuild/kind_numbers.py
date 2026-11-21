@@ -9,7 +9,7 @@ import cldr
 import tables
 
 OTHERS = {"native": 1, "traditional": 2, "finance": 3}
-# The numbering systems that the library writes by hand (ICU4S/Numbers.swift); the others written by rules get
+# The numbering systems that the library writes by hand (Sources/Core/Numbers.swift); the others written by rules get
 # their rules as data.
 BY_HAND = {"roman", "romanlow", "hebr", "jpanyear", "hanidays"}
 # The element of each kind of pattern, and the names of its patterns (tables.NUMBER_PATTERNS, before a "-").

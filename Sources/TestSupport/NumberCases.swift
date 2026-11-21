@@ -1,6 +1,6 @@
 // The formatter for a number skeleton of ICU4C, as the tests and the comparison with ICU4C make it.
 
-import ICU4S
+import Core
 import Numbers
 import CompactNumbers
 import Currencies

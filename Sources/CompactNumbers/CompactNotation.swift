@@ -2,7 +2,7 @@
 // The rules are those of ICU4C (i18n/number_compact.cpp).
 
 import CData
-import ICU4S
+import Core
 import Numbers
 
 extension CompactNumberFormat: @unchecked @retroactive Sendable {}

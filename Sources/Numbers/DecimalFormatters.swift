@@ -4,7 +4,7 @@
 // They are made of the writer of the core (NumberWriter, decision 117), as the lower layer's engine is. Each is checked
 // against ICU4C's NumberFormatter with the settings that write the same digits (Verification/formatter-cases.txt).
 
-import ICU4S
+import Core
 
 /// Writes a number with the symbols and the digits of a locale: "1,234.50", "-0,5". ICU4X's DecimalFormatter.
 public struct DecimalFormatter: Sendable {

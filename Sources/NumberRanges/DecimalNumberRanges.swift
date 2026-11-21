@@ -5,7 +5,7 @@
 
 import CompactNumbers
 import Currencies
-import ICU4S
+import Core
 import Numbers
 
 // The small formatters write ranges with the range code of every formatter. Their conformances are here, not in their

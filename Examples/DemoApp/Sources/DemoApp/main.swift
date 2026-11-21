@@ -2,7 +2,7 @@
 // .europe_berlin. It is localized in English and Japanese. Each argument is one more locale,
 // known only at run time.
 
-import ICU4S
+import Core
 
 /// 5 January 2024, 09:07:03 UTC.
 let moment = 1_704_445_623.0

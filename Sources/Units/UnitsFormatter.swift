@@ -2,7 +2,7 @@
 // number (DecimalNumber), and the formatter writes it as it is, with the pattern of the unit for its plural form ("1.00
 // meters"). Built on the formatter of ICU4C's settings (NumberOptionsFormatter), the lower layer.
 
-import ICU4S
+import Core
 import Numbers
 import NumberSkeletons
 

@@ -7,7 +7,7 @@
 // ICU4C keeps the winter solstices and the new years that it found. This code keeps nothing.
 
 import CData
-import ICU4S
+import Core
 
 struct ChineseByMoon {
     /// The offset from UTC of the days of the calendar at a point in time, both in milliseconds.

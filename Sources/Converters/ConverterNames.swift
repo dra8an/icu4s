@@ -6,7 +6,7 @@
 // ("UTF-8", "utf8" and "Utf 08" are the same). A standard (IANA, MIME, WINDOWS, JAVA, IBM, UTR22, ...) lists some
 // aliases of a converter, its preferred one first.
 
-import ICU4S
+import Core
 
 extension ConverterNames: @unchecked @retroactive Sendable {}
 

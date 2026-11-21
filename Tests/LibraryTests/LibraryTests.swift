@@ -3,7 +3,7 @@
 
 import Foundation
 import Testing
-import ICU4S
+import Core
 import DataKit
 import TestSupport
 

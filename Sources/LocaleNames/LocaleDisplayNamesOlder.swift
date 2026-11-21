@@ -3,7 +3,7 @@
 // a script alone has its stand-alone name ("Simplified Han", not "Simplified"), a keyword is "key=value", a
 // locale with no language is "Unknown language", and the parts of the identifier are read one by one.
 
-import ICU4S
+import Core
 import DisplayNames
 
 extension LocaleNamesFormatter {

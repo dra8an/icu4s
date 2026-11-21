@@ -1,6 +1,6 @@
 // One case of the comparison of the converters with ICU4C, as "icu4s-verify convert" and the tests run it.
 
-import ICU4S
+import Core
 import Converters
 
 private func hex2(_ value: UInt8) -> String { (value < 16 ? "0" : "") + String(value, radix: 16, uppercase: false) }

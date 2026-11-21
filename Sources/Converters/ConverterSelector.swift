@@ -5,7 +5,7 @@
 // ranges, and a text is checked against each of them; the answers are the same. ucnvsel_serialize has no
 // counterpart: a selector is made again from the converters, which an app has anyway.
 
-import ICU4S
+import Core
 
 public struct ConverterSelector: Sendable {
     /// The names of the converters, as they were given, in their order.

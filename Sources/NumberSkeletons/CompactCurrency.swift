@@ -4,7 +4,7 @@
 import CData
 import CompactNumbers
 import Currencies
-import ICU4S
+import Core
 import Numbers
 
 extension CompactCurrencyFormat: @unchecked @retroactive Sendable {}

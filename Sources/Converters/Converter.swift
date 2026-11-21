@@ -1,7 +1,7 @@
 // A converter: one charset, with its settings. This file has the converters with no data, and the way to the
 // converters with a mapping table, whose data is the kind converters.
 
-import ICU4S
+import Core
 
 /// A converter between Unicode and one charset. The settings are those of ICU4C's UConverter.
 public struct Converter: Sendable {

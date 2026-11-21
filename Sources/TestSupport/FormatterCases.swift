@@ -1,7 +1,7 @@
 // The small number formatters of decision 109 by their names in Verification/formatter-cases.txt, for icu4s-verify
 // formatters and for FormatterGoldenTests.
 
-import ICU4S
+import Core
 import Numbers
 import CompactNumbers
 import Currencies

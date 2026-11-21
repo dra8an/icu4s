@@ -3,7 +3,7 @@
 // defines it and as ICU4C does it (LongNameHandler::forArbitraryUnit and processPatternTimes in
 // i18n/number_longnames.cpp). The comments with numbers are the steps of the algorithm in CLDR's specification.
 
-import ICU4S
+import Core
 import Numbers
 import NumberSkeletons
 

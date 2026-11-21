@@ -2,7 +2,7 @@
 // Numbers/DecimalFormatters.swift and Numbers/FormatterInitializers.swift. A module of its own (decision 117): an app that
 // writes no compact numbers does not carry the compact patterns and their code.
 
-import ICU4S
+import Core
 import Numbers
 
 /// Writes a number in compact notation: "1.2K", or long "1.2 thousand". The number is rounded as ICU4X and ICU4C do it:

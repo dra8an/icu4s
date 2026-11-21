@@ -3,7 +3,7 @@
 // 0.15 with one digit after the decimal point is 0.2 (the half goes to the even digit),
 // and not 0.1, which the binary value of 0.15 (0.1499999...) would give.
 
-import ICU4S
+import Core
 
 /// How to round. The names are those of ICU4C.
 public enum RoundingMode: Sendable {

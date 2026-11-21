@@ -4,7 +4,7 @@
 // and of other calendars is in Scripts/verify-icu4c.sh dates.
 
 import Testing
-@testable import ICU4S
+@testable import Core
 @testable import DateIntervals
 import TestSupport
 

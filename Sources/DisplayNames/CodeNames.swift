@@ -6,7 +6,7 @@
 // The name of a whole locale ("Chinese (Traditional, Taiwan)") is the product LocaleNames.
 
 import CData
-import ICU4S
+import Core
 
 /// Where a name is shown: it decides whether its first letter becomes a capital. The names are those of ICU4C.
 public enum DisplayNameCapitalization: Sendable {

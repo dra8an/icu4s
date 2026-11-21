@@ -2,7 +2,7 @@
 
 import Foundation
 import Testing
-@testable import ICU4S
+@testable import Core
 @testable import Numbers
 @testable import CompactNumbers
 @testable import Currencies

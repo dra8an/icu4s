@@ -4,7 +4,7 @@
 // The names of languages, scripts and regions alone are the product DisplayNames, which this one is built on.
 
 import CData
-import ICU4S
+import Core
 import DisplayNames
 
 /// The display names of one locale, with settings.

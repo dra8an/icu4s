@@ -3,7 +3,7 @@
 // the setters of symbols) is not here.
 
 import Testing
-@testable import ICU4S
+@testable import Core
 @testable import Numbers
 @testable import CompactNumbers
 @testable import Currencies

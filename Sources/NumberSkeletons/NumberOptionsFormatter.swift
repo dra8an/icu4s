@@ -5,7 +5,7 @@
 // the notations, the names of a currency, the patterns of a unit, the padding.
 
 import CData
-import ICU4S
+import Core
 import Numbers
 
 public struct NumberOptionsFormatter: Sendable, NumberPiecesWriter {

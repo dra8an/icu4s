@@ -8,7 +8,7 @@
 // false then, and for an instant before the rules that the data has.
 
 import CalendarCore
-import ICU4S
+import Core
 
 /// An instant in a time zone, with the date and time that it is there.
 public struct ZonedDateTime<C: CalendarProtocol>: Sendable {

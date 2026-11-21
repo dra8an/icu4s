@@ -7,7 +7,7 @@ let package = Package(
     name: "icu4s",
     platforms: [.macOS("27.0"), .iOS("27.0"), .tvOS("27.0"), .watchOS("27.0"), .visionOS("27.0")],
     products: [
-        .library(name: "ICU4S", targets: ["ICU4S"]),
+        .library(name: "Core", targets: ["Core"]),
         .library(name: "Calendars", targets: ["Calendars"]),
         .library(name: "Numbers", targets: ["Numbers"]),
         .library(name: "CompactNumbers", targets: ["CompactNumbers"]),
@@ -37,40 +37,40 @@ let package = Package(
         .target(name: "CalendarSimple", dependencies: ["CalendarCore"], path: "Sources/CalendarEngines/CalendarSimple"),
         .target(name: "CalendarComplex", dependencies: ["CalendarCore", "CalendarSimple"], path: "Sources/CalendarEngines/CalendarComplex"),
         // The library. It has the calendars that are built on the Gregorian calendar.
-        .target(name: "ICU4S", dependencies: ["CData"]),
+        .target(name: "Core", dependencies: ["CData"]),
         // The functions of the other calendars. An app adds this product when it names one of them.
-        .target(name: "Calendars", dependencies: ["ICU4S", "CData", "CalendarCore", "CalendarComplex"]),
+        .target(name: "Calendars", dependencies: ["Core", "CData", "CalendarCore", "CalendarComplex"]),
         // Number formatting. An app adds this product when it formats numbers; an app that formats only
         // dates does not get this code (the linker keeps all public code of a module that an app links).
-        .target(name: "Numbers", dependencies: ["ICU4S", "CData"]),
+        .target(name: "Numbers", dependencies: ["Core", "CData"]),
         // The parts of number formatting that not every app needs (decision 117): each its own module, on the core of Numbers.
-        .target(name: "CompactNumbers", dependencies: ["ICU4S", "CData", "Numbers"]),
-        .target(name: "Currencies", dependencies: ["ICU4S", "CData", "Numbers"]),
-        .target(name: "NumberSkeletons", dependencies: ["ICU4S", "CData", "Numbers", "CompactNumbers", "Currencies"]),
+        .target(name: "CompactNumbers", dependencies: ["Core", "CData", "Numbers"]),
+        .target(name: "Currencies", dependencies: ["Core", "CData", "Numbers"]),
+        .target(name: "NumberSkeletons", dependencies: ["Core", "CData", "Numbers", "CompactNumbers", "Currencies"]),
         // Numbering systems written by rules ("hant", "armn"): the engine, a product of its own (decision 91). The data of
         // an app refers to it only when the app has such a system.
         .target(name: "RuleNumbers"),
         // Ranges of numbers ("3–5 kg"): a product of its own (decision 74).
-        .target(name: "NumberRanges", dependencies: ["ICU4S", "Numbers", "CompactNumbers", "Currencies", "NumberSkeletons"]),
+        .target(name: "NumberRanges", dependencies: ["Core", "Numbers", "CompactNumbers", "Currencies", "NumberSkeletons"]),
         // Numbers with a unit of measure. A product of its own, as number formatting is.
-        .target(name: "Units", dependencies: ["ICU4S", "Numbers", "CompactNumbers", "NumberSkeletons", "CData"]),
+        .target(name: "Units", dependencies: ["Core", "Numbers", "CompactNumbers", "NumberSkeletons", "CData"]),
         // Units as values, with ICU4C's operations on them (product, reciprocal, prefixes): a product of its own.
-        .target(name: "MeasureUnits", dependencies: ["ICU4S", "Units", "CData"]),
-        .target(name: "RelativeDates", dependencies: ["ICU4S", "Numbers", "NumberSkeletons", "CData"]),
+        .target(name: "MeasureUnits", dependencies: ["Core", "Units", "CData"]),
+        .target(name: "RelativeDates", dependencies: ["Core", "Numbers", "NumberSkeletons", "CData"]),
         // The relative styles of the date format ("today, 10:30"), and date intervals ("Jan 10 – 20"): products of their
         // own, so that an app that formats only dates does not carry their code.
-        .target(name: "RelativeDateStyles", dependencies: ["ICU4S", "CData"]),
-        .target(name: "DateIntervals", dependencies: ["ICU4S", "CData", "DateTimeFormats", "CalendarCore"]),
+        .target(name: "RelativeDateStyles", dependencies: ["Core", "CData"]),
+        .target(name: "DateIntervals", dependencies: ["Core", "CData", "DateTimeFormats", "CalendarCore"]),
         // The display names of languages, scripts and regions. A product of its own.
-        .target(name: "DisplayNames", dependencies: ["ICU4S", "CData"]),
+        .target(name: "DisplayNames", dependencies: ["Core", "CData"]),
         // The display name of a whole locale, and the reading of a locale identifier. A product of its own: an app
         // that shows a list of languages does not carry it.
-        .target(name: "LocaleNames", dependencies: ["ICU4S", "DisplayNames", "CData"]),
+        .target(name: "LocaleNames", dependencies: ["Core", "DisplayNames", "CData"]),
         // Conversion between Unicode and other charsets. A product of its own.
-        .target(name: "Converters", dependencies: ["ICU4S", "CData"]),
+        .target(name: "Converters", dependencies: ["Core", "CData"]),
         // Dates as values with Temporal arithmetic (decisions 102, 103): PlainDate, added, until.
         .target(name: "Dates", dependencies: ["CalendarCore", "CalendarSimple", "CalendarComplex"]),
-        .target(name: "DateTimeFormats", dependencies: ["ICU4S", "CalendarCore"]),
+        .target(name: "DateTimeFormats", dependencies: ["Core", "CalendarCore"]),
         // The data set format, the cut and the manifest: what the tool and the tests share.
         .target(name: "DataKit"),
         // The tool of an app developer: update, check, emit.
@@ -84,11 +84,11 @@ let package = Package(
             dependencies: ["icu4s-data"]
         ),
         // For tests and for the comparison with ICU4C: the library on a data set that is loaded at run time.
-        .target(name: "TestSupport", dependencies: ["ICU4S", "Calendars", "Dates", "DateTimeFormats", "DateIntervals", "Numbers", "CompactNumbers", "Currencies", "NumberSkeletons", "NumberRanges", "RuleNumbers", "Units", "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters", "DataKit"]),
+        .target(name: "TestSupport", dependencies: ["Core", "Calendars", "Dates", "DateTimeFormats", "DateIntervals", "Numbers", "CompactNumbers", "Currencies", "NumberSkeletons", "NumberRanges", "RuleNumbers", "Units", "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters", "DataKit"]),
         // Prints what the library gives, in the form of the ICU4C programs of Verification/oracle.
-        .executableTarget(name: "icu4s-verify", dependencies: ["ICU4S", "Dates", "DateTimeFormats", "Numbers", "CompactNumbers", "Currencies", "NumberSkeletons", "NumberRanges", "Units", "MeasureUnits", "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters", "TestSupport"]),
+        .executableTarget(name: "icu4s-verify", dependencies: ["Core", "Dates", "DateTimeFormats", "Numbers", "CompactNumbers", "Currencies", "NumberSkeletons", "NumberRanges", "Units", "MeasureUnits", "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters", "TestSupport"]),
         .testTarget(name: "DataKitTests", dependencies: ["DataKit"]),
-        .testTarget(name: "LibraryTests", dependencies: ["ICU4S", "Dates", "DateTimeFormats", "Numbers", "CompactNumbers", "Currencies", "NumberSkeletons", "NumberRanges", "RuleNumbers", "Units", "MeasureUnits", "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters", "DataKit", "TestSupport"]),
-        .testTarget(name: "PortedTests", dependencies: ["ICU4S", "Dates", "DateTimeFormats", "Numbers", "CompactNumbers", "Currencies", "NumberSkeletons", "NumberRanges", "RuleNumbers", "Units", "MeasureUnits", "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters", "DataKit", "TestSupport"]),
+        .testTarget(name: "LibraryTests", dependencies: ["Core", "Dates", "DateTimeFormats", "Numbers", "CompactNumbers", "Currencies", "NumberSkeletons", "NumberRanges", "RuleNumbers", "Units", "MeasureUnits", "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters", "DataKit", "TestSupport"]),
+        .testTarget(name: "PortedTests", dependencies: ["Core", "Dates", "DateTimeFormats", "Numbers", "CompactNumbers", "Currencies", "NumberSkeletons", "NumberRanges", "RuleNumbers", "Units", "MeasureUnits", "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters", "DataKit", "TestSupport"]),
     ]
 )

@@ -4,7 +4,7 @@
 
 import Foundation
 import Testing
-@testable import ICU4S
+@testable import Core
 import TestSupport
 
 @Suite struct PatternGeneratorTests {

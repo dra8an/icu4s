@@ -3,7 +3,7 @@
 // identifiers is in Scripts/verify-icu4c.sh dates.
 
 import Testing
-@testable import ICU4S
+@testable import Core
 import RelativeDateStyles
 import Numbers
 import CompactNumbers

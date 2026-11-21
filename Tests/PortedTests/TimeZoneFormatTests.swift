@@ -3,7 +3,7 @@
 // zzzz, ZONE_ID VV, ZONE_ID_SHORT V, EXEMPLAR_LOCATION VVV. What is not here is in Verification/icu4c-tests.md.
 
 import Testing
-@testable import ICU4S
+@testable import Core
 import TestSupport
 
 @Suite struct TimeZoneFormatTests {

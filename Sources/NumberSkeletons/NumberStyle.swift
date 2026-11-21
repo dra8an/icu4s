@@ -6,7 +6,7 @@
 
 import CData
 import Currencies
-import ICU4S
+import Core
 import Numbers
 
 /// The styles of a locale for a number. The decimal style has at most 3 digits after the decimal point in most

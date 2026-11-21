@@ -7,7 +7,7 @@
 // against ICU4C are in Scripts/verify-icu4c.sh dates.
 
 import CalendarCore
-import ICU4S
+import Core
 
 /// Formats dates and times with the fields of a field set, in a locale and a calendar.
 ///

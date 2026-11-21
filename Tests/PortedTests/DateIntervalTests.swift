@@ -6,7 +6,7 @@
 // which Verification/dtifmtts_cases.py takes from the C++ file (with the points in time of its dates).
 
 import Testing
-@testable import ICU4S
+@testable import Core
 @testable import DateIntervals
 import TestSupport
 

@@ -3,7 +3,7 @@
 
 import Testing
 import DataKit
-import ICU4S
+import Core
 import TestSupport
 
 @Suite struct RecentZoneTests {

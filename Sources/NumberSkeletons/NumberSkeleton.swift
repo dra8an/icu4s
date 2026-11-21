@@ -2,7 +2,7 @@
 // "percent .00 rounding-mode-half-up", "scientific/+ee/sign-always", "@@# group-off".
 // The rules are those of ICU4C (i18n/number_skeletons.cpp).
 
-import ICU4S
+import Core
 import Numbers
 
 extension NumberOptions {

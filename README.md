@@ -9,7 +9,7 @@ A modular ICU in Swift. An app ships only the data that it uses: the kinds of da
 `Examples/DemoApp` is a complete app. Its code:
 
 ```swift
-import ICU4S
+import Core
 
 let regions = RegionNames.regions.names(in: .de)
 regions["JP"]                     // "Japan"
@@ -23,6 +23,10 @@ formatter.format(secondsSince1970: 1_704_445_623, in: berlin)
 // Freitag, 5. Januar 2024 um 10:07:03 Mitteleuropäische Normalzeit
 ```
 
+If your app already has another module named `Core` (from another package, or one of its own), Swift reports
+`multiple similar targets 'Core'`. Give one of them another name in your `Package.swift`, for example:
+`.product(name: "Core", package: "icu4s", moduleAliases: ["Core": "ICUCore"])`, and `import ICUCore` in your code.
+
 The app has one more target for its data, with files that a tool writes:
 
 ```
@@ -32,7 +36,7 @@ swift build
 
 `update` compiles the app, reads which kinds, calendars and locales the code names, adds the localizations of the app and the file `icu-data.json`, writes `icu-data.manifest.json`, and writes the data. `check` does the same with no change of a file, for CI. Both are also a SwiftPM command: `swift package --allow-writing-to-package-directory icu-data update`.
 
-The library `ICU4S` has the calendars that are built on the Gregorian calendar (Gregorian, ISO 8601, Buddhist, ROC, Japanese). An app that names another calendar (`.hebrew`, `.persian`, `.islamic_umalqura`, ...) adds the product `Calendars` to its dependencies.
+The core module `Core` has the calendars that are built on the Gregorian calendar (Gregorian, ISO 8601, Buddhist, ROC, Japanese). An app that names another calendar (`.hebrew`, `.persian`, `.islamic_umalqura`, ...) adds the product `Calendars` to its dependencies.
 
 The names of languages, scripts and regions are the product `DisplayNames`: `LanguageNames.table.names(in: .de)["fr"]` for a list of languages (the app then has only the names of languages in its data). The name of a whole locale ("Chinese (Traditional, Taiwan)") is the product `LocaleNames`: `LocaleDisplayNames.tables.names(in: .de).localeDisplayName("zh-Hant-TW")`.
 
@@ -70,7 +74,7 @@ Code that names a locale or a calendar that the data does not have does not link
 
 | Path | Content |
 |---|---|
-| `Sources/ICU4S` | the library |
+| `Sources/Core` | the core module `Core` |
 | `Sources/Calendars` | the functions of the calendars that are not built on the Gregorian calendar |
 | `Sources/CalendarEngines` | the calendar code, a copy from `icu-swift` |
 | `Sources/CData` | the declarations of the data symbols (generated) |

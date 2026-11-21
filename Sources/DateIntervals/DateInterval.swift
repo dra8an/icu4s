@@ -11,7 +11,7 @@
 // Patterns are worked on as UTF-16 code units, as ICU4C does.
 
 import CData
-import ICU4S
+import Core
 
 extension DateIntervalFormat {
     // The C value has the 6 tables; the date format reads 4 of them.

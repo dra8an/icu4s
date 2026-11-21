@@ -3,7 +3,7 @@
 // (common/ucurr.cpp, i18n/number_currencysymbols.cpp, i18n/number_longnames.cpp).
 
 import CData
-import ICU4S
+import Core
 import Numbers
 
 extension CurrencyFormat: @unchecked @retroactive Sendable {}

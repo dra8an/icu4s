@@ -8,7 +8,7 @@
 // the app, so the app's object files show the data tool the kinds, the named values and the values taken at run time,
 // as the functions of the data structs do (`NumberFormat.tables.decimalFormatter(in:)` stays as the lower form).
 
-import ICU4S
+import Core
 
 extension DecimalFormatter {
     @_alwaysEmitIntoClient

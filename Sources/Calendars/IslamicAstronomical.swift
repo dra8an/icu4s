@@ -5,7 +5,7 @@
 // In ICU4C the 2 calendars have the same rules.
 
 import CData
-import ICU4S
+import Core
 
 enum IslamicByMoon {
     static let hijraMillis = -42521587200000.0     // 16 July 622, 00:00

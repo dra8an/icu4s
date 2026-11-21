@@ -8,7 +8,7 @@
 // patterns), filtered to the fields of the set; a month or a day without a year has its own lengths. Where ICU4X then
 // matches the skeleton with its own matcher, the library takes ICU4C's pattern generator: the bar is ICU4C's output.
 
-import ICU4S
+import Core
 
 /// What a field set asks for, for one skeleton.
 package struct FieldSetRequest: Sendable, Hashable {

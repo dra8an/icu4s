@@ -3,7 +3,7 @@
 // Verification/icu4x_decimal_cases.py (Tests/Golden/icu4x-decimal.tsv).
 
 import Testing
-import ICU4S
+import Core
 import Numbers
 import CompactNumbers
 import Currencies

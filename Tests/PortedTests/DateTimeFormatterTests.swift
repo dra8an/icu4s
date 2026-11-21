@@ -3,7 +3,7 @@
 // ICU4C's pattern generator (the bar for the text is ICU4C, checked in Scripts/verify-icu4c.sh dates).
 
 import Testing
-import ICU4S
+import Core
 @testable import DateTimeFormats
 import Dates
 import TestSupport

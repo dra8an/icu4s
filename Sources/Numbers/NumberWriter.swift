@@ -5,7 +5,7 @@
 // and of the modules CompactNumbers and Currencies are made of it and little more, and the lower layer's engine
 // (NumberOptionsFormatter, the module NumberSkeletons) writes its text with it. The code of each step is here once.
 
-import ICU4S
+import Core
 
 /// What a writer is made for, beside its locale. Not copyable (the rule on types in CLAUDE.md): it is only passed into
 /// the writer's initializer, so the compiler writes no copy code for it.

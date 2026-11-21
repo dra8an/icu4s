@@ -43,7 +43,7 @@ CASES = {
 ALL = ["decimal", "percent", "currency", "compact", "scientific", "units", "skeleton"]
 
 TEMPLATE = '''// The benchmark app of Scripts/bench-numbers.py: case {name}.
-import ICU4S
+import Core
 {imports}
 
 let place = CommandLine.arguments.count > 2 ? CommandLine.arguments[2] : "de"
@@ -87,11 +87,18 @@ def run(arguments, cwd=None, check=True):
 
 def make_app(name):
     products, make, format_code = CASES[name]
-    folder = os.path.join(WORK, name)
+    body = "" if make is None else BODY.format(make=make, format=format_code)
+    imports = "\n".join("import " + p for p in products)
+    return write_app(os.path.join(WORK, name), products, TEMPLATE.format(name=name, imports=imports, body=body))
+
+
+def write_app(folder, products, source):
+    """A small app in `folder` that links the products and runs `source`, with the data of the locale "de" (also used by
+    Scripts/dead-code.py)."""
     shutil.rmtree(folder, ignore_errors=True)
     os.makedirs(os.path.join(folder, "Sources", "Bench"))
     os.makedirs(os.path.join(folder, "Sources", "BenchICUData"))
-    dependencies = ", ".join(['.product(name: "%s", package: "icu4s")' % p for p in ["ICU4S"] + products] + ['"BenchICUData"'])
+    dependencies = ", ".join(['.product(name: "%s", package: "icu4s")' % p for p in ["Core"] + products] + ['"BenchICUData"'])
     with open(os.path.join(folder, "Package.swift"), "w") as f:
         f.write('''// swift-tools-version: 6.0
 import PackageDescription
@@ -99,17 +106,15 @@ import PackageDescription
 let package = Package(
     name: "Bench",
     platforms: [.macOS("27.0")],
-    dependencies: [.package(path: "../../..")],
+    dependencies: [.package(path: "%s")],
     targets: [
         .executableTarget(name: "Bench", dependencies: [%s]),
         .target(name: "BenchICUData"),
     ]
 )
-''' % dependencies)
-    body = "" if make is None else BODY.format(make=make, format=format_code)
-    imports = "\n".join("import " + p for p in products)
+''' % (os.path.relpath(ROOT, folder), dependencies))
     with open(os.path.join(folder, "Sources", "Bench", "main.swift"), "w") as f:
-        f.write(TEMPLATE.format(name=name, imports=imports, body=body))
+        f.write(source)
     with open(os.path.join(folder, "icu-data.json"), "w") as f:
         f.write('{"locales": ["de"]}\n')
     run([TOOL, "update", "--package", folder, "--data-target", "BenchICUData"])
@@ -170,4 +175,5 @@ def main():
     print("wrote", os.path.relpath(path, ROOT))
 
 
-main()
+if __name__ == "__main__":
+    main()

@@ -7,7 +7,7 @@
 // RelativeDateFormat::loadDates takes it.
 
 import CData
-import ICU4S
+import Core
 
 extension RelativeDateStyleFormat {
     // The C value has the 5 tables; the date format reads 4 of them.

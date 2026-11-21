@@ -5,7 +5,7 @@
 // row of dtfmrgts.cpp in Verification/icu4c-tests.md lists them.
 
 import Testing
-@testable import ICU4S
+@testable import Core
 import TestSupport
 
 @Suite struct DateFormatRegressionTests {

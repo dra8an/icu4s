@@ -6,7 +6,7 @@
 // date field set takes a PlainDate, a time field set a PlainTime, a set of both a PlainDateTime, a set with a zone a
 // ZonedDateTime. The formatter takes a value only if it has the fields of the set.
 
-import ICU4S
+import Core
 
 /// The length of the fields of a field set (ICU4X's Length): "January 5, 2025", "Jan 5, 2025", "1/5/25".
 public enum FieldSetLength: Sendable, Hashable {

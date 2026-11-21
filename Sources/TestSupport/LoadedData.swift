@@ -3,7 +3,7 @@
 // they need the full data, and many different cuts, in one program.
 
 import Foundation
-import ICU4S
+import Core
 import DataKit
 
 public final class LoadedData: @unchecked Sendable {

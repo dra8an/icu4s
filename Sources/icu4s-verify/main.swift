@@ -5,7 +5,7 @@
 //     icu4s-verify format <calendar> <seconds>...   standard input: one locale on each line
 
 import Foundation
-import ICU4S
+import Core
 import Numbers
 import CompactNumbers
 import Currencies

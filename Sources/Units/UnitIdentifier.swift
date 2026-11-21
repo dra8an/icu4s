@@ -2,7 +2,7 @@
 // "foot-and-inch". Read, put in order and written as ICU4C does (i18n/measunit_extra.cpp, i18n/measunit_impl.h).
 // The simple units ("meter") and the old names of units ("metric-ton") are data of the kind units.
 
-import ICU4S
+import Core
 
 /// A prefix of a unit: kilo is 10 to the power 3, kibi is 1024 to the power 1.
 package struct UnitPrefix: Equatable, Sendable {

@@ -6,7 +6,7 @@
 
 import CalendarCore
 import DateTimeFormats
-import ICU4S
+import Core
 
 /// Formats a range of 2 dates or times with the fields of a field set, in a locale and a calendar.
 public struct DateRangeFormatter<FS: FieldSet>: Sendable {
