@@ -5,7 +5,7 @@
 #
 # Usage: Scripts/verify-icu4c.sh [component...]      no component: all of them
 #        Scripts/verify-icu4c.sh --list               the components, and what each compares
-# The components: dates zones numbers units names converters.
+# The components: dates zones numbers units names converters lists.
 # The ICU4C install must have its full data. The defaults are the build of experiment 02; to use another one, set
 # ICU (the prefix of the install) and ICU_DATA (the data folder of the ICU source), and ICU_CNV (the folder of the .cnv
 # files of its data build).
@@ -14,7 +14,7 @@ cd "$(dirname "$0")/.."
 ICU=${ICU:-experiments/02-icu4c-manifest/work/icu-full}
 ICU_DATA=${ICU_DATA:-experiments/02-icu4c-manifest/work/src/icu4c/source/data}
 W=work/verify
-ALL="dates zones numbers units names converters"
+ALL="dates zones numbers units names converters lists"
 
 if [ "$1" = "--list" ]; then
     cat <<'END'
@@ -30,6 +30,7 @@ names       region names; the display name data against ICU4C's files; display n
 converters  the converters with no data, those with a mapping table and those with states, both ways, with each callback, at once and
             in pieces; the tables of the data against ICU4C's .cnv files.
             The cases of conversion.txt.
+lists       lists in 9 styles (and, or, unit; wide, short, narrow), the cases of list-cases.txt, in every locale.
 END
     exit 0
 fi
@@ -666,6 +667,18 @@ python3 -I -B Verification/c_next_uchar_cases.py $ICU_DATA/.. > Tests/Golden/c-n
 python3 -I -B Verification/c_roundtrip_cases.py $ICU_DATA/.. > Tests/Golden/c-roundtrip-cases.tsv
 python3 -I -B Verification/c_callback_cases.py $ICU_DATA/.. > Tests/Golden/c-callback-cases.tsv
 python3 -I -B Verification/c_ncnvtst_cases.py $ICU_DATA/.. 2>/dev/null > Tests/Golden/c-ncnvtst-cases.tsv
+}
+
+lists() {
+oracle icu_lists.cpp "$I18N"
+{
+echo "== lists: 9 styles, $(wc -l < Verification/list-cases.txt | tr -d ' ') cases (Verification/list-cases.txt) =="
+$VERIFY lists Verification/list-cases.txt < $W/locales.txt > $W/lists-swift.txt
+icu $W/icu_lists Verification/list-cases.txt < $W/locales.txt > $W/lists-icu.txt
+python3 -I -B Verification/compare_lines.py $W/lists-swift.txt $W/lists-icu.txt --show 10
+# The golden file of the Swift tests: ICU4C's lists in some locales.
+printf "en\nes\nes-MX\nhe\nde\nja\nar\nen-IN\n" | icu $W/icu_lists Verification/list-cases.txt > Tests/Golden/lists-icu4c.txt
+} | tee Verification/results/lists.txt
 }
 
 # ---------------------------------------------------------------------------------------------------- run

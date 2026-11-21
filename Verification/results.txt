@@ -458,3 +458,19 @@ the alias table: 63970 bytes, ICU4C's: 63970 bytes. The same.
 
 == the tables of the converters with a mapping table, with ICU4C's .cnv files ==
 converters with a mapping table: 190. the same 190. Bytes that are the same: 5121628
+
+######## lists
+== lists: 9 styles, 36 cases (Verification/list-cases.txt) ==
+compared: 324000 (locales: 1000). The same: 322742. Different: 1258
+    locales with a difference: 7. sr-RO 306, sr-TR 306, ky-TR 238, ku-AM 102, ku-AZ 102, ku-GE 102, ku-TM 102
+    by style: 10 37, 11 37, 12 37, 13 37, 14 37, 15 37, 16 37, 17 37, 18 37, 19 37, 20 37, 21 37, 22 37, 23 37, 24 37, 25 37, 26 37, 27 37, 28 37, 29 37, 3 37, 30 37, 31 37, 32 37, 33 37, 34 37, 35 37, 36 37, 4 37, 5 37, 6 37, 7 37, 8 37, 9 37
+    ku-AM standard 10: ours 'x, Hielo', ICU4C 'x and Hielo'
+    ku-AM standard 11: ours 'x, hiato', ICU4C 'x and hiato'
+    ku-AM standard 12: ours 'x, hie', ICU4C 'x and hie'
+    ku-AM standard 13: ours 'x, hi', ICU4C 'x and hi'
+    ku-AM standard 14: ours 'x, h', ICU4C 'x and h'
+    ku-AM standard 15: ours 'x, i', ICU4C 'x and i'
+    ku-AM standard 16: ours 'x, otro', ICU4C 'x and otro'
+    ku-AM standard 17: ours 'x, Ola', ICU4C 'x and Ola'
+    ku-AM standard 18: ours 'x, hora', ICU4C 'x and hora'
+    ku-AM standard 19: ours 'x, 8', ICU4C 'x and 8'

@@ -2070,6 +2070,75 @@
   }
  },
  {
+  "crc": 840635367,
+  "helpers": 7,
+  "list": 120,
+  "locales": 9,
+  "requests": {
+   "lists": {
+    "calendars": null,
+    "converters": null,
+    "currencies": null,
+    "locales": [
+     "de"
+    ],
+    "recent_zones": null,
+    "regions": null,
+    "units": null,
+    "zones": null
+   }
+  },
+  "tables": {
+   "lists": 314
+  }
+ },
+ {
+  "crc": 2930821214,
+  "helpers": 155,
+  "list": 1660,
+  "locales": 163,
+  "requests": {
+   "lists": {
+    "calendars": null,
+    "converters": null,
+    "currencies": null,
+    "locales": [
+     "es-MX",
+     "he",
+     "en-IN"
+    ],
+    "recent_zones": null,
+    "regions": null,
+    "units": null,
+    "zones": null
+   }
+  },
+  "tables": {
+   "lists": 745
+  }
+ },
+ {
+  "crc": 519826761,
+  "helpers": 0,
+  "list": 10028,
+  "locales": 1000,
+  "requests": {
+   "lists": {
+    "calendars": null,
+    "converters": null,
+    "currencies": null,
+    "locales": null,
+    "recent_zones": null,
+    "regions": null,
+    "units": null,
+    "zones": null
+   }
+  },
+  "tables": {
+   "lists": 14796
+  }
+ },
+ {
   "crc": 2550720996,
   "helpers": 0,
   "list": 10028,

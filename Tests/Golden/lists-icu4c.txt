@@ -1,0 +1,2592 @@
+en	standard	1	
+en	standard	2	a
+en	standard	3	a and b
+en	standard	4	a, b, and c
+en	standard	5	a, b, c, and d
+en	standard	6	a, b, c, d, e, and f
+en	standard	7	x and iglesia
+en	standard	8	x and Iglesia
+en	standard	9	x and hijo
+en	standard	10	x and Hielo
+en	standard	11	x and hiato
+en	standard	12	x and hie
+en	standard	13	x and hi
+en	standard	14	x and h
+en	standard	15	x and i
+en	standard	16	x and otro
+en	standard	17	x and Ola
+en	standard	18	x and hora
+en	standard	19	x and 8
+en	standard	20	x and 80
+en	standard	21	x and 11
+en	standard	22	x and 11 casas
+en	standard	23	x and 110
+en	standard	24	x and 11-12
+en	standard	25	x, y, and isla
+en	standard	26	a, b, and ocho
+en	standard	27	a, b, c, and hora
+en	standard	28	א and ב
+en	standard	29	א and A
+en	standard	30	א and 1
+en	standard	31	א and ְ
+en	standard	32	א, ב, and C
+en	standard	33	א, ב, and ג
+en	standard	34	x and 
+en	standard	35	{0}, 'b', and {1}
+en	standard	36	Ünïcödé, 日本, and 🙂
+en	standard-short	1	
+en	standard-short	2	a
+en	standard-short	3	a & b
+en	standard-short	4	a, b, & c
+en	standard-short	5	a, b, c, & d
+en	standard-short	6	a, b, c, d, e, & f
+en	standard-short	7	x & iglesia
+en	standard-short	8	x & Iglesia
+en	standard-short	9	x & hijo
+en	standard-short	10	x & Hielo
+en	standard-short	11	x & hiato
+en	standard-short	12	x & hie
+en	standard-short	13	x & hi
+en	standard-short	14	x & h
+en	standard-short	15	x & i
+en	standard-short	16	x & otro
+en	standard-short	17	x & Ola
+en	standard-short	18	x & hora
+en	standard-short	19	x & 8
+en	standard-short	20	x & 80
+en	standard-short	21	x & 11
+en	standard-short	22	x & 11 casas
+en	standard-short	23	x & 110
+en	standard-short	24	x & 11-12
+en	standard-short	25	x, y, & isla
+en	standard-short	26	a, b, & ocho
+en	standard-short	27	a, b, c, & hora
+en	standard-short	28	א & ב
+en	standard-short	29	א & A
+en	standard-short	30	א & 1
+en	standard-short	31	א & ְ
+en	standard-short	32	א, ב, & C
+en	standard-short	33	א, ב, & ג
+en	standard-short	34	x & 
+en	standard-short	35	{0}, 'b', & {1}
+en	standard-short	36	Ünïcödé, 日本, & 🙂
+en	standard-narrow	1	
+en	standard-narrow	2	a
+en	standard-narrow	3	a, b
+en	standard-narrow	4	a, b, c
+en	standard-narrow	5	a, b, c, d
+en	standard-narrow	6	a, b, c, d, e, f
+en	standard-narrow	7	x, iglesia
+en	standard-narrow	8	x, Iglesia
+en	standard-narrow	9	x, hijo
+en	standard-narrow	10	x, Hielo
+en	standard-narrow	11	x, hiato
+en	standard-narrow	12	x, hie
+en	standard-narrow	13	x, hi
+en	standard-narrow	14	x, h
+en	standard-narrow	15	x, i
+en	standard-narrow	16	x, otro
+en	standard-narrow	17	x, Ola
+en	standard-narrow	18	x, hora
+en	standard-narrow	19	x, 8
+en	standard-narrow	20	x, 80
+en	standard-narrow	21	x, 11
+en	standard-narrow	22	x, 11 casas
+en	standard-narrow	23	x, 110
+en	standard-narrow	24	x, 11-12
+en	standard-narrow	25	x, y, isla
+en	standard-narrow	26	a, b, ocho
+en	standard-narrow	27	a, b, c, hora
+en	standard-narrow	28	א, ב
+en	standard-narrow	29	א, A
+en	standard-narrow	30	א, 1
+en	standard-narrow	31	א, ְ
+en	standard-narrow	32	א, ב, C
+en	standard-narrow	33	א, ב, ג
+en	standard-narrow	34	x, 
+en	standard-narrow	35	{0}, 'b', {1}
+en	standard-narrow	36	Ünïcödé, 日本, 🙂
+en	or	1	
+en	or	2	a
+en	or	3	a or b
+en	or	4	a, b, or c
+en	or	5	a, b, c, or d
+en	or	6	a, b, c, d, e, or f
+en	or	7	x or iglesia
+en	or	8	x or Iglesia
+en	or	9	x or hijo
+en	or	10	x or Hielo
+en	or	11	x or hiato
+en	or	12	x or hie
+en	or	13	x or hi
+en	or	14	x or h
+en	or	15	x or i
+en	or	16	x or otro
+en	or	17	x or Ola
+en	or	18	x or hora
+en	or	19	x or 8
+en	or	20	x or 80
+en	or	21	x or 11
+en	or	22	x or 11 casas
+en	or	23	x or 110
+en	or	24	x or 11-12
+en	or	25	x, y, or isla
+en	or	26	a, b, or ocho
+en	or	27	a, b, c, or hora
+en	or	28	א or ב
+en	or	29	א or A
+en	or	30	א or 1
+en	or	31	א or ְ
+en	or	32	א, ב, or C
+en	or	33	א, ב, or ג
+en	or	34	x or 
+en	or	35	{0}, 'b', or {1}
+en	or	36	Ünïcödé, 日本, or 🙂
+en	or-short	1	
+en	or-short	2	a
+en	or-short	3	a or b
+en	or-short	4	a, b, or c
+en	or-short	5	a, b, c, or d
+en	or-short	6	a, b, c, d, e, or f
+en	or-short	7	x or iglesia
+en	or-short	8	x or Iglesia
+en	or-short	9	x or hijo
+en	or-short	10	x or Hielo
+en	or-short	11	x or hiato
+en	or-short	12	x or hie
+en	or-short	13	x or hi
+en	or-short	14	x or h
+en	or-short	15	x or i
+en	or-short	16	x or otro
+en	or-short	17	x or Ola
+en	or-short	18	x or hora
+en	or-short	19	x or 8
+en	or-short	20	x or 80
+en	or-short	21	x or 11
+en	or-short	22	x or 11 casas
+en	or-short	23	x or 110
+en	or-short	24	x or 11-12
+en	or-short	25	x, y, or isla
+en	or-short	26	a, b, or ocho
+en	or-short	27	a, b, c, or hora
+en	or-short	28	א or ב
+en	or-short	29	א or A
+en	or-short	30	א or 1
+en	or-short	31	א or ְ
+en	or-short	32	א, ב, or C
+en	or-short	33	א, ב, or ג
+en	or-short	34	x or 
+en	or-short	35	{0}, 'b', or {1}
+en	or-short	36	Ünïcödé, 日本, or 🙂
+en	or-narrow	1	
+en	or-narrow	2	a
+en	or-narrow	3	a or b
+en	or-narrow	4	a, b, or c
+en	or-narrow	5	a, b, c, or d
+en	or-narrow	6	a, b, c, d, e, or f
+en	or-narrow	7	x or iglesia
+en	or-narrow	8	x or Iglesia
+en	or-narrow	9	x or hijo
+en	or-narrow	10	x or Hielo
+en	or-narrow	11	x or hiato
+en	or-narrow	12	x or hie
+en	or-narrow	13	x or hi
+en	or-narrow	14	x or h
+en	or-narrow	15	x or i
+en	or-narrow	16	x or otro
+en	or-narrow	17	x or Ola
+en	or-narrow	18	x or hora
+en	or-narrow	19	x or 8
+en	or-narrow	20	x or 80
+en	or-narrow	21	x or 11
+en	or-narrow	22	x or 11 casas
+en	or-narrow	23	x or 110
+en	or-narrow	24	x or 11-12
+en	or-narrow	25	x, y, or isla
+en	or-narrow	26	a, b, or ocho
+en	or-narrow	27	a, b, c, or hora
+en	or-narrow	28	א or ב
+en	or-narrow	29	א or A
+en	or-narrow	30	א or 1
+en	or-narrow	31	א or ְ
+en	or-narrow	32	א, ב, or C
+en	or-narrow	33	א, ב, or ג
+en	or-narrow	34	x or 
+en	or-narrow	35	{0}, 'b', or {1}
+en	or-narrow	36	Ünïcödé, 日本, or 🙂
+en	unit	1	
+en	unit	2	a
+en	unit	3	a, b
+en	unit	4	a, b, c
+en	unit	5	a, b, c, d
+en	unit	6	a, b, c, d, e, f
+en	unit	7	x, iglesia
+en	unit	8	x, Iglesia
+en	unit	9	x, hijo
+en	unit	10	x, Hielo
+en	unit	11	x, hiato
+en	unit	12	x, hie
+en	unit	13	x, hi
+en	unit	14	x, h
+en	unit	15	x, i
+en	unit	16	x, otro
+en	unit	17	x, Ola
+en	unit	18	x, hora
+en	unit	19	x, 8
+en	unit	20	x, 80
+en	unit	21	x, 11
+en	unit	22	x, 11 casas
+en	unit	23	x, 110
+en	unit	24	x, 11-12
+en	unit	25	x, y, isla
+en	unit	26	a, b, ocho
+en	unit	27	a, b, c, hora
+en	unit	28	א, ב
+en	unit	29	א, A
+en	unit	30	א, 1
+en	unit	31	א, ְ
+en	unit	32	א, ב, C
+en	unit	33	א, ב, ג
+en	unit	34	x, 
+en	unit	35	{0}, 'b', {1}
+en	unit	36	Ünïcödé, 日本, 🙂
+en	unit-short	1	
+en	unit-short	2	a
+en	unit-short	3	a, b
+en	unit-short	4	a, b, c
+en	unit-short	5	a, b, c, d
+en	unit-short	6	a, b, c, d, e, f
+en	unit-short	7	x, iglesia
+en	unit-short	8	x, Iglesia
+en	unit-short	9	x, hijo
+en	unit-short	10	x, Hielo
+en	unit-short	11	x, hiato
+en	unit-short	12	x, hie
+en	unit-short	13	x, hi
+en	unit-short	14	x, h
+en	unit-short	15	x, i
+en	unit-short	16	x, otro
+en	unit-short	17	x, Ola
+en	unit-short	18	x, hora
+en	unit-short	19	x, 8
+en	unit-short	20	x, 80
+en	unit-short	21	x, 11
+en	unit-short	22	x, 11 casas
+en	unit-short	23	x, 110
+en	unit-short	24	x, 11-12
+en	unit-short	25	x, y, isla
+en	unit-short	26	a, b, ocho
+en	unit-short	27	a, b, c, hora
+en	unit-short	28	א, ב
+en	unit-short	29	א, A
+en	unit-short	30	א, 1
+en	unit-short	31	א, ְ
+en	unit-short	32	א, ב, C
+en	unit-short	33	א, ב, ג
+en	unit-short	34	x, 
+en	unit-short	35	{0}, 'b', {1}
+en	unit-short	36	Ünïcödé, 日本, 🙂
+en	unit-narrow	1	
+en	unit-narrow	2	a
+en	unit-narrow	3	a b
+en	unit-narrow	4	a b c
+en	unit-narrow	5	a b c d
+en	unit-narrow	6	a b c d e f
+en	unit-narrow	7	x iglesia
+en	unit-narrow	8	x Iglesia
+en	unit-narrow	9	x hijo
+en	unit-narrow	10	x Hielo
+en	unit-narrow	11	x hiato
+en	unit-narrow	12	x hie
+en	unit-narrow	13	x hi
+en	unit-narrow	14	x h
+en	unit-narrow	15	x i
+en	unit-narrow	16	x otro
+en	unit-narrow	17	x Ola
+en	unit-narrow	18	x hora
+en	unit-narrow	19	x 8
+en	unit-narrow	20	x 80
+en	unit-narrow	21	x 11
+en	unit-narrow	22	x 11 casas
+en	unit-narrow	23	x 110
+en	unit-narrow	24	x 11-12
+en	unit-narrow	25	x y isla
+en	unit-narrow	26	a b ocho
+en	unit-narrow	27	a b c hora
+en	unit-narrow	28	א ב
+en	unit-narrow	29	א A
+en	unit-narrow	30	א 1
+en	unit-narrow	31	א ְ
+en	unit-narrow	32	א ב C
+en	unit-narrow	33	א ב ג
+en	unit-narrow	34	x 
+en	unit-narrow	35	{0} 'b' {1}
+en	unit-narrow	36	Ünïcödé 日本 🙂
+es	standard	1	
+es	standard	2	a
+es	standard	3	a y b
+es	standard	4	a, b y c
+es	standard	5	a, b, c y d
+es	standard	6	a, b, c, d, e y f
+es	standard	7	x e iglesia
+es	standard	8	x e Iglesia
+es	standard	9	x e hijo
+es	standard	10	x y Hielo
+es	standard	11	x y hiato
+es	standard	12	x y hie
+es	standard	13	x e hi
+es	standard	14	x y h
+es	standard	15	x e i
+es	standard	16	x y otro
+es	standard	17	x y Ola
+es	standard	18	x y hora
+es	standard	19	x y 8
+es	standard	20	x y 80
+es	standard	21	x y 11
+es	standard	22	x y 11 casas
+es	standard	23	x y 110
+es	standard	24	x y 11-12
+es	standard	25	x, y e isla
+es	standard	26	a, b y ocho
+es	standard	27	a, b, c y hora
+es	standard	28	א y ב
+es	standard	29	א y A
+es	standard	30	א y 1
+es	standard	31	א y ְ
+es	standard	32	א, ב y C
+es	standard	33	א, ב y ג
+es	standard	34	x y 
+es	standard	35	{0}, 'b' y {1}
+es	standard	36	Ünïcödé, 日本 y 🙂
+es	standard-short	1	
+es	standard-short	2	a
+es	standard-short	3	a y b
+es	standard-short	4	a, b y c
+es	standard-short	5	a, b, c y d
+es	standard-short	6	a, b, c, d, e y f
+es	standard-short	7	x e iglesia
+es	standard-short	8	x e Iglesia
+es	standard-short	9	x e hijo
+es	standard-short	10	x y Hielo
+es	standard-short	11	x y hiato
+es	standard-short	12	x y hie
+es	standard-short	13	x e hi
+es	standard-short	14	x y h
+es	standard-short	15	x e i
+es	standard-short	16	x y otro
+es	standard-short	17	x y Ola
+es	standard-short	18	x y hora
+es	standard-short	19	x y 8
+es	standard-short	20	x y 80
+es	standard-short	21	x y 11
+es	standard-short	22	x y 11 casas
+es	standard-short	23	x y 110
+es	standard-short	24	x y 11-12
+es	standard-short	25	x, y e isla
+es	standard-short	26	a, b y ocho
+es	standard-short	27	a, b, c y hora
+es	standard-short	28	א y ב
+es	standard-short	29	א y A
+es	standard-short	30	א y 1
+es	standard-short	31	א y ְ
+es	standard-short	32	א, ב y C
+es	standard-short	33	א, ב y ג
+es	standard-short	34	x y 
+es	standard-short	35	{0}, 'b' y {1}
+es	standard-short	36	Ünïcödé, 日本 y 🙂
+es	standard-narrow	1	
+es	standard-narrow	2	a
+es	standard-narrow	3	a y b
+es	standard-narrow	4	a, b y c
+es	standard-narrow	5	a, b, c y d
+es	standard-narrow	6	a, b, c, d, e y f
+es	standard-narrow	7	x e iglesia
+es	standard-narrow	8	x e Iglesia
+es	standard-narrow	9	x e hijo
+es	standard-narrow	10	x y Hielo
+es	standard-narrow	11	x y hiato
+es	standard-narrow	12	x y hie
+es	standard-narrow	13	x e hi
+es	standard-narrow	14	x y h
+es	standard-narrow	15	x e i
+es	standard-narrow	16	x y otro
+es	standard-narrow	17	x y Ola
+es	standard-narrow	18	x y hora
+es	standard-narrow	19	x y 8
+es	standard-narrow	20	x y 80
+es	standard-narrow	21	x y 11
+es	standard-narrow	22	x y 11 casas
+es	standard-narrow	23	x y 110
+es	standard-narrow	24	x y 11-12
+es	standard-narrow	25	x, y e isla
+es	standard-narrow	26	a, b y ocho
+es	standard-narrow	27	a, b, c y hora
+es	standard-narrow	28	א y ב
+es	standard-narrow	29	א y A
+es	standard-narrow	30	א y 1
+es	standard-narrow	31	א y ְ
+es	standard-narrow	32	א, ב y C
+es	standard-narrow	33	א, ב y ג
+es	standard-narrow	34	x y 
+es	standard-narrow	35	{0}, 'b' y {1}
+es	standard-narrow	36	Ünïcödé, 日本 y 🙂
+es	or	1	
+es	or	2	a
+es	or	3	a o b
+es	or	4	a, b o c
+es	or	5	a, b, c o d
+es	or	6	a, b, c, d, e o f
+es	or	7	x o iglesia
+es	or	8	x o Iglesia
+es	or	9	x o hijo
+es	or	10	x o Hielo
+es	or	11	x o hiato
+es	or	12	x o hie
+es	or	13	x o hi
+es	or	14	x o h
+es	or	15	x o i
+es	or	16	x u otro
+es	or	17	x u Ola
+es	or	18	x u hora
+es	or	19	x u 8
+es	or	20	x u 80
+es	or	21	x u 11
+es	or	22	x u 11 casas
+es	or	23	x o 110
+es	or	24	x o 11-12
+es	or	25	x, y o isla
+es	or	26	a, b u ocho
+es	or	27	a, b, c u hora
+es	or	28	א o ב
+es	or	29	א o A
+es	or	30	א o 1
+es	or	31	א o ְ
+es	or	32	א, ב o C
+es	or	33	א, ב o ג
+es	or	34	x o 
+es	or	35	{0}, 'b' o {1}
+es	or	36	Ünïcödé, 日本 o 🙂
+es	or-short	1	
+es	or-short	2	a
+es	or-short	3	a o b
+es	or-short	4	a, b o c
+es	or-short	5	a, b, c o d
+es	or-short	6	a, b, c, d, e o f
+es	or-short	7	x o iglesia
+es	or-short	8	x o Iglesia
+es	or-short	9	x o hijo
+es	or-short	10	x o Hielo
+es	or-short	11	x o hiato
+es	or-short	12	x o hie
+es	or-short	13	x o hi
+es	or-short	14	x o h
+es	or-short	15	x o i
+es	or-short	16	x u otro
+es	or-short	17	x u Ola
+es	or-short	18	x u hora
+es	or-short	19	x u 8
+es	or-short	20	x u 80
+es	or-short	21	x u 11
+es	or-short	22	x u 11 casas
+es	or-short	23	x o 110
+es	or-short	24	x o 11-12
+es	or-short	25	x, y o isla
+es	or-short	26	a, b u ocho
+es	or-short	27	a, b, c u hora
+es	or-short	28	א o ב
+es	or-short	29	א o A
+es	or-short	30	א o 1
+es	or-short	31	א o ְ
+es	or-short	32	א, ב o C
+es	or-short	33	א, ב o ג
+es	or-short	34	x o 
+es	or-short	35	{0}, 'b' o {1}
+es	or-short	36	Ünïcödé, 日本 o 🙂
+es	or-narrow	1	
+es	or-narrow	2	a
+es	or-narrow	3	a o b
+es	or-narrow	4	a, b o c
+es	or-narrow	5	a, b, c o d
+es	or-narrow	6	a, b, c, d, e o f
+es	or-narrow	7	x o iglesia
+es	or-narrow	8	x o Iglesia
+es	or-narrow	9	x o hijo
+es	or-narrow	10	x o Hielo
+es	or-narrow	11	x o hiato
+es	or-narrow	12	x o hie
+es	or-narrow	13	x o hi
+es	or-narrow	14	x o h
+es	or-narrow	15	x o i
+es	or-narrow	16	x u otro
+es	or-narrow	17	x u Ola
+es	or-narrow	18	x u hora
+es	or-narrow	19	x u 8
+es	or-narrow	20	x u 80
+es	or-narrow	21	x u 11
+es	or-narrow	22	x u 11 casas
+es	or-narrow	23	x o 110
+es	or-narrow	24	x o 11-12
+es	or-narrow	25	x, y o isla
+es	or-narrow	26	a, b u ocho
+es	or-narrow	27	a, b, c u hora
+es	or-narrow	28	א o ב
+es	or-narrow	29	א o A
+es	or-narrow	30	א o 1
+es	or-narrow	31	א o ְ
+es	or-narrow	32	א, ב o C
+es	or-narrow	33	א, ב o ג
+es	or-narrow	34	x o 
+es	or-narrow	35	{0}, 'b' o {1}
+es	or-narrow	36	Ünïcödé, 日本 o 🙂
+es	unit	1	
+es	unit	2	a
+es	unit	3	a y b
+es	unit	4	a, b y c
+es	unit	5	a, b, c y d
+es	unit	6	a, b, c, d, e y f
+es	unit	7	x e iglesia
+es	unit	8	x e Iglesia
+es	unit	9	x e hijo
+es	unit	10	x y Hielo
+es	unit	11	x y hiato
+es	unit	12	x y hie
+es	unit	13	x e hi
+es	unit	14	x y h
+es	unit	15	x e i
+es	unit	16	x y otro
+es	unit	17	x y Ola
+es	unit	18	x y hora
+es	unit	19	x y 8
+es	unit	20	x y 80
+es	unit	21	x y 11
+es	unit	22	x y 11 casas
+es	unit	23	x y 110
+es	unit	24	x y 11-12
+es	unit	25	x, y e isla
+es	unit	26	a, b y ocho
+es	unit	27	a, b, c y hora
+es	unit	28	א y ב
+es	unit	29	א y A
+es	unit	30	א y 1
+es	unit	31	א y ְ
+es	unit	32	א, ב y C
+es	unit	33	א, ב y ג
+es	unit	34	x y 
+es	unit	35	{0}, 'b' y {1}
+es	unit	36	Ünïcödé, 日本 y 🙂
+es	unit-short	1	
+es	unit-short	2	a
+es	unit-short	3	a y b
+es	unit-short	4	a, b, c
+es	unit-short	5	a, b, c, d
+es	unit-short	6	a, b, c, d, e, f
+es	unit-short	7	x e iglesia
+es	unit-short	8	x e Iglesia
+es	unit-short	9	x e hijo
+es	unit-short	10	x y Hielo
+es	unit-short	11	x y hiato
+es	unit-short	12	x y hie
+es	unit-short	13	x e hi
+es	unit-short	14	x y h
+es	unit-short	15	x e i
+es	unit-short	16	x y otro
+es	unit-short	17	x y Ola
+es	unit-short	18	x y hora
+es	unit-short	19	x y 8
+es	unit-short	20	x y 80
+es	unit-short	21	x y 11
+es	unit-short	22	x y 11 casas
+es	unit-short	23	x y 110
+es	unit-short	24	x y 11-12
+es	unit-short	25	x, y, isla
+es	unit-short	26	a, b, ocho
+es	unit-short	27	a, b, c, hora
+es	unit-short	28	א y ב
+es	unit-short	29	א y A
+es	unit-short	30	א y 1
+es	unit-short	31	א y ְ
+es	unit-short	32	א, ב, C
+es	unit-short	33	א, ב, ג
+es	unit-short	34	x y 
+es	unit-short	35	{0}, 'b', {1}
+es	unit-short	36	Ünïcödé, 日本, 🙂
+es	unit-narrow	1	
+es	unit-narrow	2	a
+es	unit-narrow	3	a b
+es	unit-narrow	4	a b c
+es	unit-narrow	5	a b c d
+es	unit-narrow	6	a b c d e f
+es	unit-narrow	7	x iglesia
+es	unit-narrow	8	x Iglesia
+es	unit-narrow	9	x hijo
+es	unit-narrow	10	x Hielo
+es	unit-narrow	11	x hiato
+es	unit-narrow	12	x hie
+es	unit-narrow	13	x hi
+es	unit-narrow	14	x h
+es	unit-narrow	15	x i
+es	unit-narrow	16	x otro
+es	unit-narrow	17	x Ola
+es	unit-narrow	18	x hora
+es	unit-narrow	19	x 8
+es	unit-narrow	20	x 80
+es	unit-narrow	21	x 11
+es	unit-narrow	22	x 11 casas
+es	unit-narrow	23	x 110
+es	unit-narrow	24	x 11-12
+es	unit-narrow	25	x y isla
+es	unit-narrow	26	a b ocho
+es	unit-narrow	27	a b c hora
+es	unit-narrow	28	א ב
+es	unit-narrow	29	א A
+es	unit-narrow	30	א 1
+es	unit-narrow	31	א ְ
+es	unit-narrow	32	א ב C
+es	unit-narrow	33	א ב ג
+es	unit-narrow	34	x 
+es	unit-narrow	35	{0} 'b' {1}
+es	unit-narrow	36	Ünïcödé 日本 🙂
+es-MX	standard	1	
+es-MX	standard	2	a
+es-MX	standard	3	a y b
+es-MX	standard	4	a, b y c
+es-MX	standard	5	a, b, c y d
+es-MX	standard	6	a, b, c, d, e y f
+es-MX	standard	7	x e iglesia
+es-MX	standard	8	x e Iglesia
+es-MX	standard	9	x e hijo
+es-MX	standard	10	x y Hielo
+es-MX	standard	11	x y hiato
+es-MX	standard	12	x y hie
+es-MX	standard	13	x e hi
+es-MX	standard	14	x y h
+es-MX	standard	15	x e i
+es-MX	standard	16	x y otro
+es-MX	standard	17	x y Ola
+es-MX	standard	18	x y hora
+es-MX	standard	19	x y 8
+es-MX	standard	20	x y 80
+es-MX	standard	21	x y 11
+es-MX	standard	22	x y 11 casas
+es-MX	standard	23	x y 110
+es-MX	standard	24	x y 11-12
+es-MX	standard	25	x, y e isla
+es-MX	standard	26	a, b y ocho
+es-MX	standard	27	a, b, c y hora
+es-MX	standard	28	א y ב
+es-MX	standard	29	א y A
+es-MX	standard	30	א y 1
+es-MX	standard	31	א y ְ
+es-MX	standard	32	א, ב y C
+es-MX	standard	33	א, ב y ג
+es-MX	standard	34	x y 
+es-MX	standard	35	{0}, 'b' y {1}
+es-MX	standard	36	Ünïcödé, 日本 y 🙂
+es-MX	standard-short	1	
+es-MX	standard-short	2	a
+es-MX	standard-short	3	a y b
+es-MX	standard-short	4	a, b y c
+es-MX	standard-short	5	a, b, c y d
+es-MX	standard-short	6	a, b, c, d, e y f
+es-MX	standard-short	7	x e iglesia
+es-MX	standard-short	8	x e Iglesia
+es-MX	standard-short	9	x e hijo
+es-MX	standard-short	10	x y Hielo
+es-MX	standard-short	11	x y hiato
+es-MX	standard-short	12	x y hie
+es-MX	standard-short	13	x e hi
+es-MX	standard-short	14	x y h
+es-MX	standard-short	15	x e i
+es-MX	standard-short	16	x y otro
+es-MX	standard-short	17	x y Ola
+es-MX	standard-short	18	x y hora
+es-MX	standard-short	19	x y 8
+es-MX	standard-short	20	x y 80
+es-MX	standard-short	21	x y 11
+es-MX	standard-short	22	x y 11 casas
+es-MX	standard-short	23	x y 110
+es-MX	standard-short	24	x y 11-12
+es-MX	standard-short	25	x, y e isla
+es-MX	standard-short	26	a, b y ocho
+es-MX	standard-short	27	a, b, c y hora
+es-MX	standard-short	28	א y ב
+es-MX	standard-short	29	א y A
+es-MX	standard-short	30	א y 1
+es-MX	standard-short	31	א y ְ
+es-MX	standard-short	32	א, ב y C
+es-MX	standard-short	33	א, ב y ג
+es-MX	standard-short	34	x y 
+es-MX	standard-short	35	{0}, 'b' y {1}
+es-MX	standard-short	36	Ünïcödé, 日本 y 🙂
+es-MX	standard-narrow	1	
+es-MX	standard-narrow	2	a
+es-MX	standard-narrow	3	a y b
+es-MX	standard-narrow	4	a, b y c
+es-MX	standard-narrow	5	a, b, c y d
+es-MX	standard-narrow	6	a, b, c, d, e y f
+es-MX	standard-narrow	7	x e iglesia
+es-MX	standard-narrow	8	x e Iglesia
+es-MX	standard-narrow	9	x e hijo
+es-MX	standard-narrow	10	x y Hielo
+es-MX	standard-narrow	11	x y hiato
+es-MX	standard-narrow	12	x y hie
+es-MX	standard-narrow	13	x e hi
+es-MX	standard-narrow	14	x y h
+es-MX	standard-narrow	15	x e i
+es-MX	standard-narrow	16	x y otro
+es-MX	standard-narrow	17	x y Ola
+es-MX	standard-narrow	18	x y hora
+es-MX	standard-narrow	19	x y 8
+es-MX	standard-narrow	20	x y 80
+es-MX	standard-narrow	21	x y 11
+es-MX	standard-narrow	22	x y 11 casas
+es-MX	standard-narrow	23	x y 110
+es-MX	standard-narrow	24	x y 11-12
+es-MX	standard-narrow	25	x, y e isla
+es-MX	standard-narrow	26	a, b y ocho
+es-MX	standard-narrow	27	a, b, c y hora
+es-MX	standard-narrow	28	א y ב
+es-MX	standard-narrow	29	א y A
+es-MX	standard-narrow	30	א y 1
+es-MX	standard-narrow	31	א y ְ
+es-MX	standard-narrow	32	א, ב y C
+es-MX	standard-narrow	33	א, ב y ג
+es-MX	standard-narrow	34	x y 
+es-MX	standard-narrow	35	{0}, 'b' y {1}
+es-MX	standard-narrow	36	Ünïcödé, 日本 y 🙂
+es-MX	or	1	
+es-MX	or	2	a
+es-MX	or	3	a o b
+es-MX	or	4	a, b o c
+es-MX	or	5	a, b, c o d
+es-MX	or	6	a, b, c, d, e o f
+es-MX	or	7	x o iglesia
+es-MX	or	8	x o Iglesia
+es-MX	or	9	x o hijo
+es-MX	or	10	x o Hielo
+es-MX	or	11	x o hiato
+es-MX	or	12	x o hie
+es-MX	or	13	x o hi
+es-MX	or	14	x o h
+es-MX	or	15	x o i
+es-MX	or	16	x u otro
+es-MX	or	17	x u Ola
+es-MX	or	18	x u hora
+es-MX	or	19	x u 8
+es-MX	or	20	x u 80
+es-MX	or	21	x u 11
+es-MX	or	22	x u 11 casas
+es-MX	or	23	x o 110
+es-MX	or	24	x o 11-12
+es-MX	or	25	x, y o isla
+es-MX	or	26	a, b u ocho
+es-MX	or	27	a, b, c u hora
+es-MX	or	28	א o ב
+es-MX	or	29	א o A
+es-MX	or	30	א o 1
+es-MX	or	31	א o ְ
+es-MX	or	32	א, ב o C
+es-MX	or	33	א, ב o ג
+es-MX	or	34	x o 
+es-MX	or	35	{0}, 'b' o {1}
+es-MX	or	36	Ünïcödé, 日本 o 🙂
+es-MX	or-short	1	
+es-MX	or-short	2	a
+es-MX	or-short	3	a o b
+es-MX	or-short	4	a, b o c
+es-MX	or-short	5	a, b, c o d
+es-MX	or-short	6	a, b, c, d, e o f
+es-MX	or-short	7	x o iglesia
+es-MX	or-short	8	x o Iglesia
+es-MX	or-short	9	x o hijo
+es-MX	or-short	10	x o Hielo
+es-MX	or-short	11	x o hiato
+es-MX	or-short	12	x o hie
+es-MX	or-short	13	x o hi
+es-MX	or-short	14	x o h
+es-MX	or-short	15	x o i
+es-MX	or-short	16	x u otro
+es-MX	or-short	17	x u Ola
+es-MX	or-short	18	x u hora
+es-MX	or-short	19	x u 8
+es-MX	or-short	20	x u 80
+es-MX	or-short	21	x u 11
+es-MX	or-short	22	x u 11 casas
+es-MX	or-short	23	x o 110
+es-MX	or-short	24	x o 11-12
+es-MX	or-short	25	x, y o isla
+es-MX	or-short	26	a, b u ocho
+es-MX	or-short	27	a, b, c u hora
+es-MX	or-short	28	א o ב
+es-MX	or-short	29	א o A
+es-MX	or-short	30	א o 1
+es-MX	or-short	31	א o ְ
+es-MX	or-short	32	א, ב o C
+es-MX	or-short	33	א, ב o ג
+es-MX	or-short	34	x o 
+es-MX	or-short	35	{0}, 'b' o {1}
+es-MX	or-short	36	Ünïcödé, 日本 o 🙂
+es-MX	or-narrow	1	
+es-MX	or-narrow	2	a
+es-MX	or-narrow	3	a o b
+es-MX	or-narrow	4	a, b o c
+es-MX	or-narrow	5	a, b, c o d
+es-MX	or-narrow	6	a, b, c, d, e o f
+es-MX	or-narrow	7	x o iglesia
+es-MX	or-narrow	8	x o Iglesia
+es-MX	or-narrow	9	x o hijo
+es-MX	or-narrow	10	x o Hielo
+es-MX	or-narrow	11	x o hiato
+es-MX	or-narrow	12	x o hie
+es-MX	or-narrow	13	x o hi
+es-MX	or-narrow	14	x o h
+es-MX	or-narrow	15	x o i
+es-MX	or-narrow	16	x u otro
+es-MX	or-narrow	17	x u Ola
+es-MX	or-narrow	18	x u hora
+es-MX	or-narrow	19	x u 8
+es-MX	or-narrow	20	x u 80
+es-MX	or-narrow	21	x u 11
+es-MX	or-narrow	22	x u 11 casas
+es-MX	or-narrow	23	x o 110
+es-MX	or-narrow	24	x o 11-12
+es-MX	or-narrow	25	x, y o isla
+es-MX	or-narrow	26	a, b u ocho
+es-MX	or-narrow	27	a, b, c u hora
+es-MX	or-narrow	28	א o ב
+es-MX	or-narrow	29	א o A
+es-MX	or-narrow	30	א o 1
+es-MX	or-narrow	31	א o ְ
+es-MX	or-narrow	32	א, ב o C
+es-MX	or-narrow	33	א, ב o ג
+es-MX	or-narrow	34	x o 
+es-MX	or-narrow	35	{0}, 'b' o {1}
+es-MX	or-narrow	36	Ünïcödé, 日本 o 🙂
+es-MX	unit	1	
+es-MX	unit	2	a
+es-MX	unit	3	a y b
+es-MX	unit	4	a, b y c
+es-MX	unit	5	a, b, c y d
+es-MX	unit	6	a, b, c, d, e y f
+es-MX	unit	7	x e iglesia
+es-MX	unit	8	x e Iglesia
+es-MX	unit	9	x e hijo
+es-MX	unit	10	x y Hielo
+es-MX	unit	11	x y hiato
+es-MX	unit	12	x y hie
+es-MX	unit	13	x e hi
+es-MX	unit	14	x y h
+es-MX	unit	15	x e i
+es-MX	unit	16	x y otro
+es-MX	unit	17	x y Ola
+es-MX	unit	18	x y hora
+es-MX	unit	19	x y 8
+es-MX	unit	20	x y 80
+es-MX	unit	21	x y 11
+es-MX	unit	22	x y 11 casas
+es-MX	unit	23	x y 110
+es-MX	unit	24	x y 11-12
+es-MX	unit	25	x, y e isla
+es-MX	unit	26	a, b y ocho
+es-MX	unit	27	a, b, c y hora
+es-MX	unit	28	א y ב
+es-MX	unit	29	א y A
+es-MX	unit	30	א y 1
+es-MX	unit	31	א y ְ
+es-MX	unit	32	א, ב y C
+es-MX	unit	33	א, ב y ג
+es-MX	unit	34	x y 
+es-MX	unit	35	{0}, 'b' y {1}
+es-MX	unit	36	Ünïcödé, 日本 y 🙂
+es-MX	unit-short	1	
+es-MX	unit-short	2	a
+es-MX	unit-short	3	a y b
+es-MX	unit-short	4	a, b, c
+es-MX	unit-short	5	a, b, c, d
+es-MX	unit-short	6	a, b, c, d, e, f
+es-MX	unit-short	7	x e iglesia
+es-MX	unit-short	8	x e Iglesia
+es-MX	unit-short	9	x e hijo
+es-MX	unit-short	10	x y Hielo
+es-MX	unit-short	11	x y hiato
+es-MX	unit-short	12	x y hie
+es-MX	unit-short	13	x e hi
+es-MX	unit-short	14	x y h
+es-MX	unit-short	15	x e i
+es-MX	unit-short	16	x y otro
+es-MX	unit-short	17	x y Ola
+es-MX	unit-short	18	x y hora
+es-MX	unit-short	19	x y 8
+es-MX	unit-short	20	x y 80
+es-MX	unit-short	21	x y 11
+es-MX	unit-short	22	x y 11 casas
+es-MX	unit-short	23	x y 110
+es-MX	unit-short	24	x y 11-12
+es-MX	unit-short	25	x, y, isla
+es-MX	unit-short	26	a, b, ocho
+es-MX	unit-short	27	a, b, c, hora
+es-MX	unit-short	28	א y ב
+es-MX	unit-short	29	א y A
+es-MX	unit-short	30	א y 1
+es-MX	unit-short	31	א y ְ
+es-MX	unit-short	32	א, ב, C
+es-MX	unit-short	33	א, ב, ג
+es-MX	unit-short	34	x y 
+es-MX	unit-short	35	{0}, 'b', {1}
+es-MX	unit-short	36	Ünïcödé, 日本, 🙂
+es-MX	unit-narrow	1	
+es-MX	unit-narrow	2	a
+es-MX	unit-narrow	3	a b
+es-MX	unit-narrow	4	a b c
+es-MX	unit-narrow	5	a b c d
+es-MX	unit-narrow	6	a b c d e f
+es-MX	unit-narrow	7	x iglesia
+es-MX	unit-narrow	8	x Iglesia
+es-MX	unit-narrow	9	x hijo
+es-MX	unit-narrow	10	x Hielo
+es-MX	unit-narrow	11	x hiato
+es-MX	unit-narrow	12	x hie
+es-MX	unit-narrow	13	x hi
+es-MX	unit-narrow	14	x h
+es-MX	unit-narrow	15	x i
+es-MX	unit-narrow	16	x otro
+es-MX	unit-narrow	17	x Ola
+es-MX	unit-narrow	18	x hora
+es-MX	unit-narrow	19	x 8
+es-MX	unit-narrow	20	x 80
+es-MX	unit-narrow	21	x 11
+es-MX	unit-narrow	22	x 11 casas
+es-MX	unit-narrow	23	x 110
+es-MX	unit-narrow	24	x 11-12
+es-MX	unit-narrow	25	x y isla
+es-MX	unit-narrow	26	a b ocho
+es-MX	unit-narrow	27	a b c hora
+es-MX	unit-narrow	28	א ב
+es-MX	unit-narrow	29	א A
+es-MX	unit-narrow	30	א 1
+es-MX	unit-narrow	31	א ְ
+es-MX	unit-narrow	32	א ב C
+es-MX	unit-narrow	33	א ב ג
+es-MX	unit-narrow	34	x 
+es-MX	unit-narrow	35	{0} 'b' {1}
+es-MX	unit-narrow	36	Ünïcödé 日本 🙂
+he	standard	1	
+he	standard	2	a
+he	standard	3	a ו-b
+he	standard	4	a, b ו-c
+he	standard	5	a, b, c ו-d
+he	standard	6	a, b, c, d, e ו-f
+he	standard	7	x ו-iglesia
+he	standard	8	x ו-Iglesia
+he	standard	9	x ו-hijo
+he	standard	10	x ו-Hielo
+he	standard	11	x ו-hiato
+he	standard	12	x ו-hie
+he	standard	13	x ו-hi
+he	standard	14	x ו-h
+he	standard	15	x ו-i
+he	standard	16	x ו-otro
+he	standard	17	x ו-Ola
+he	standard	18	x ו-hora
+he	standard	19	x ו-8
+he	standard	20	x ו-80
+he	standard	21	x ו-11
+he	standard	22	x ו-11 casas
+he	standard	23	x ו-110
+he	standard	24	x ו-11-12
+he	standard	25	x, y ו-isla
+he	standard	26	a, b ו-ocho
+he	standard	27	a, b, c ו-hora
+he	standard	28	א וב
+he	standard	29	א ו-A
+he	standard	30	א ו-1
+he	standard	31	א וְ
+he	standard	32	א, ב ו-C
+he	standard	33	א, ב וג
+he	standard	34	x ו
+he	standard	35	{0}, 'b' ו-{1}
+he	standard	36	Ünïcödé, 日本 ו-🙂
+he	standard-short	1	
+he	standard-short	2	a
+he	standard-short	3	a ו-b
+he	standard-short	4	a, b ו-c
+he	standard-short	5	a, b, c ו-d
+he	standard-short	6	a, b, c, d, e ו-f
+he	standard-short	7	x ו-iglesia
+he	standard-short	8	x ו-Iglesia
+he	standard-short	9	x ו-hijo
+he	standard-short	10	x ו-Hielo
+he	standard-short	11	x ו-hiato
+he	standard-short	12	x ו-hie
+he	standard-short	13	x ו-hi
+he	standard-short	14	x ו-h
+he	standard-short	15	x ו-i
+he	standard-short	16	x ו-otro
+he	standard-short	17	x ו-Ola
+he	standard-short	18	x ו-hora
+he	standard-short	19	x ו-8
+he	standard-short	20	x ו-80
+he	standard-short	21	x ו-11
+he	standard-short	22	x ו-11 casas
+he	standard-short	23	x ו-110
+he	standard-short	24	x ו-11-12
+he	standard-short	25	x, y ו-isla
+he	standard-short	26	a, b ו-ocho
+he	standard-short	27	a, b, c ו-hora
+he	standard-short	28	א וב
+he	standard-short	29	א ו-A
+he	standard-short	30	א ו-1
+he	standard-short	31	א וְ
+he	standard-short	32	א, ב ו-C
+he	standard-short	33	א, ב וג
+he	standard-short	34	x ו
+he	standard-short	35	{0}, 'b' ו-{1}
+he	standard-short	36	Ünïcödé, 日本 ו-🙂
+he	standard-narrow	1	
+he	standard-narrow	2	a
+he	standard-narrow	3	a ו-b
+he	standard-narrow	4	a, b ו-c
+he	standard-narrow	5	a, b, c ו-d
+he	standard-narrow	6	a, b, c, d, e ו-f
+he	standard-narrow	7	x ו-iglesia
+he	standard-narrow	8	x ו-Iglesia
+he	standard-narrow	9	x ו-hijo
+he	standard-narrow	10	x ו-Hielo
+he	standard-narrow	11	x ו-hiato
+he	standard-narrow	12	x ו-hie
+he	standard-narrow	13	x ו-hi
+he	standard-narrow	14	x ו-h
+he	standard-narrow	15	x ו-i
+he	standard-narrow	16	x ו-otro
+he	standard-narrow	17	x ו-Ola
+he	standard-narrow	18	x ו-hora
+he	standard-narrow	19	x ו-8
+he	standard-narrow	20	x ו-80
+he	standard-narrow	21	x ו-11
+he	standard-narrow	22	x ו-11 casas
+he	standard-narrow	23	x ו-110
+he	standard-narrow	24	x ו-11-12
+he	standard-narrow	25	x, y ו-isla
+he	standard-narrow	26	a, b ו-ocho
+he	standard-narrow	27	a, b, c ו-hora
+he	standard-narrow	28	א וב
+he	standard-narrow	29	א ו-A
+he	standard-narrow	30	א ו-1
+he	standard-narrow	31	א וְ
+he	standard-narrow	32	א, ב ו-C
+he	standard-narrow	33	א, ב וג
+he	standard-narrow	34	x ו
+he	standard-narrow	35	{0}, 'b' ו-{1}
+he	standard-narrow	36	Ünïcödé, 日本 ו-🙂
+he	or	1	
+he	or	2	a
+he	or	3	a או b
+he	or	4	a, b או c
+he	or	5	a, b, c או d
+he	or	6	a, b, c, d, e או f
+he	or	7	x או iglesia
+he	or	8	x או Iglesia
+he	or	9	x או hijo
+he	or	10	x או Hielo
+he	or	11	x או hiato
+he	or	12	x או hie
+he	or	13	x או hi
+he	or	14	x או h
+he	or	15	x או i
+he	or	16	x או otro
+he	or	17	x או Ola
+he	or	18	x או hora
+he	or	19	x או 8
+he	or	20	x או 80
+he	or	21	x או 11
+he	or	22	x או 11 casas
+he	or	23	x או 110
+he	or	24	x או 11-12
+he	or	25	x, y או isla
+he	or	26	a, b או ocho
+he	or	27	a, b, c או hora
+he	or	28	א או ב
+he	or	29	א או A
+he	or	30	א או 1
+he	or	31	א או ְ
+he	or	32	א, ב או C
+he	or	33	א, ב או ג
+he	or	34	x או 
+he	or	35	{0}, 'b' או {1}
+he	or	36	Ünïcödé, 日本 או 🙂
+he	or-short	1	
+he	or-short	2	a
+he	or-short	3	a או b
+he	or-short	4	a, b או c
+he	or-short	5	a, b, c או d
+he	or-short	6	a, b, c, d, e או f
+he	or-short	7	x או iglesia
+he	or-short	8	x או Iglesia
+he	or-short	9	x או hijo
+he	or-short	10	x או Hielo
+he	or-short	11	x או hiato
+he	or-short	12	x או hie
+he	or-short	13	x או hi
+he	or-short	14	x או h
+he	or-short	15	x או i
+he	or-short	16	x או otro
+he	or-short	17	x או Ola
+he	or-short	18	x או hora
+he	or-short	19	x או 8
+he	or-short	20	x או 80
+he	or-short	21	x או 11
+he	or-short	22	x או 11 casas
+he	or-short	23	x או 110
+he	or-short	24	x או 11-12
+he	or-short	25	x, y או isla
+he	or-short	26	a, b או ocho
+he	or-short	27	a, b, c או hora
+he	or-short	28	א או ב
+he	or-short	29	א או A
+he	or-short	30	א או 1
+he	or-short	31	א או ְ
+he	or-short	32	א, ב או C
+he	or-short	33	א, ב או ג
+he	or-short	34	x או 
+he	or-short	35	{0}, 'b' או {1}
+he	or-short	36	Ünïcödé, 日本 או 🙂
+he	or-narrow	1	
+he	or-narrow	2	a
+he	or-narrow	3	a או b
+he	or-narrow	4	a, b או c
+he	or-narrow	5	a, b, c או d
+he	or-narrow	6	a, b, c, d, e או f
+he	or-narrow	7	x או iglesia
+he	or-narrow	8	x או Iglesia
+he	or-narrow	9	x או hijo
+he	or-narrow	10	x או Hielo
+he	or-narrow	11	x או hiato
+he	or-narrow	12	x או hie
+he	or-narrow	13	x או hi
+he	or-narrow	14	x או h
+he	or-narrow	15	x או i
+he	or-narrow	16	x או otro
+he	or-narrow	17	x או Ola
+he	or-narrow	18	x או hora
+he	or-narrow	19	x או 8
+he	or-narrow	20	x או 80
+he	or-narrow	21	x או 11
+he	or-narrow	22	x או 11 casas
+he	or-narrow	23	x או 110
+he	or-narrow	24	x או 11-12
+he	or-narrow	25	x, y או isla
+he	or-narrow	26	a, b או ocho
+he	or-narrow	27	a, b, c או hora
+he	or-narrow	28	א או ב
+he	or-narrow	29	א או A
+he	or-narrow	30	א או 1
+he	or-narrow	31	א או ְ
+he	or-narrow	32	א, ב או C
+he	or-narrow	33	א, ב או ג
+he	or-narrow	34	x או 
+he	or-narrow	35	{0}, 'b' או {1}
+he	or-narrow	36	Ünïcödé, 日本 או 🙂
+he	unit	1	
+he	unit	2	a
+he	unit	3	a, b
+he	unit	4	a, b, c
+he	unit	5	a, b, c, d
+he	unit	6	a, b, c, d, e, f
+he	unit	7	x, iglesia
+he	unit	8	x, Iglesia
+he	unit	9	x, hijo
+he	unit	10	x, Hielo
+he	unit	11	x, hiato
+he	unit	12	x, hie
+he	unit	13	x, hi
+he	unit	14	x, h
+he	unit	15	x, i
+he	unit	16	x, otro
+he	unit	17	x, Ola
+he	unit	18	x, hora
+he	unit	19	x, 8
+he	unit	20	x, 80
+he	unit	21	x, 11
+he	unit	22	x, 11 casas
+he	unit	23	x, 110
+he	unit	24	x, 11-12
+he	unit	25	x, y, isla
+he	unit	26	a, b, ocho
+he	unit	27	a, b, c, hora
+he	unit	28	א, ב
+he	unit	29	א, A
+he	unit	30	א, 1
+he	unit	31	א, ְ
+he	unit	32	א, ב, C
+he	unit	33	א, ב, ג
+he	unit	34	x, 
+he	unit	35	{0}, 'b', {1}
+he	unit	36	Ünïcödé, 日本, 🙂
+he	unit-short	1	
+he	unit-short	2	a
+he	unit-short	3	a, b
+he	unit-short	4	a, b, c
+he	unit-short	5	a, b, c, d
+he	unit-short	6	a, b, c, d, e, f
+he	unit-short	7	x, iglesia
+he	unit-short	8	x, Iglesia
+he	unit-short	9	x, hijo
+he	unit-short	10	x, Hielo
+he	unit-short	11	x, hiato
+he	unit-short	12	x, hie
+he	unit-short	13	x, hi
+he	unit-short	14	x, h
+he	unit-short	15	x, i
+he	unit-short	16	x, otro
+he	unit-short	17	x, Ola
+he	unit-short	18	x, hora
+he	unit-short	19	x, 8
+he	unit-short	20	x, 80
+he	unit-short	21	x, 11
+he	unit-short	22	x, 11 casas
+he	unit-short	23	x, 110
+he	unit-short	24	x, 11-12
+he	unit-short	25	x, y, isla
+he	unit-short	26	a, b, ocho
+he	unit-short	27	a, b, c, hora
+he	unit-short	28	א, ב
+he	unit-short	29	א, A
+he	unit-short	30	א, 1
+he	unit-short	31	א, ְ
+he	unit-short	32	א, ב, C
+he	unit-short	33	א, ב, ג
+he	unit-short	34	x, 
+he	unit-short	35	{0}, 'b', {1}
+he	unit-short	36	Ünïcödé, 日本, 🙂
+he	unit-narrow	1	
+he	unit-narrow	2	a
+he	unit-narrow	3	a b
+he	unit-narrow	4	a b c
+he	unit-narrow	5	a b c d
+he	unit-narrow	6	a b c d e f
+he	unit-narrow	7	x iglesia
+he	unit-narrow	8	x Iglesia
+he	unit-narrow	9	x hijo
+he	unit-narrow	10	x Hielo
+he	unit-narrow	11	x hiato
+he	unit-narrow	12	x hie
+he	unit-narrow	13	x hi
+he	unit-narrow	14	x h
+he	unit-narrow	15	x i
+he	unit-narrow	16	x otro
+he	unit-narrow	17	x Ola
+he	unit-narrow	18	x hora
+he	unit-narrow	19	x 8
+he	unit-narrow	20	x 80
+he	unit-narrow	21	x 11
+he	unit-narrow	22	x 11 casas
+he	unit-narrow	23	x 110
+he	unit-narrow	24	x 11-12
+he	unit-narrow	25	x y isla
+he	unit-narrow	26	a b ocho
+he	unit-narrow	27	a b c hora
+he	unit-narrow	28	א ב
+he	unit-narrow	29	א A
+he	unit-narrow	30	א 1
+he	unit-narrow	31	א ְ
+he	unit-narrow	32	א ב C
+he	unit-narrow	33	א ב ג
+he	unit-narrow	34	x 
+he	unit-narrow	35	{0} 'b' {1}
+he	unit-narrow	36	Ünïcödé 日本 🙂
+de	standard	1	
+de	standard	2	a
+de	standard	3	a und b
+de	standard	4	a, b und c
+de	standard	5	a, b, c und d
+de	standard	6	a, b, c, d, e und f
+de	standard	7	x und iglesia
+de	standard	8	x und Iglesia
+de	standard	9	x und hijo
+de	standard	10	x und Hielo
+de	standard	11	x und hiato
+de	standard	12	x und hie
+de	standard	13	x und hi
+de	standard	14	x und h
+de	standard	15	x und i
+de	standard	16	x und otro
+de	standard	17	x und Ola
+de	standard	18	x und hora
+de	standard	19	x und 8
+de	standard	20	x und 80
+de	standard	21	x und 11
+de	standard	22	x und 11 casas
+de	standard	23	x und 110
+de	standard	24	x und 11-12
+de	standard	25	x, y und isla
+de	standard	26	a, b und ocho
+de	standard	27	a, b, c und hora
+de	standard	28	א und ב
+de	standard	29	א und A
+de	standard	30	א und 1
+de	standard	31	א und ְ
+de	standard	32	א, ב und C
+de	standard	33	א, ב und ג
+de	standard	34	x und 
+de	standard	35	{0}, 'b' und {1}
+de	standard	36	Ünïcödé, 日本 und 🙂
+de	standard-short	1	
+de	standard-short	2	a
+de	standard-short	3	a und b
+de	standard-short	4	a, b und c
+de	standard-short	5	a, b, c und d
+de	standard-short	6	a, b, c, d, e und f
+de	standard-short	7	x und iglesia
+de	standard-short	8	x und Iglesia
+de	standard-short	9	x und hijo
+de	standard-short	10	x und Hielo
+de	standard-short	11	x und hiato
+de	standard-short	12	x und hie
+de	standard-short	13	x und hi
+de	standard-short	14	x und h
+de	standard-short	15	x und i
+de	standard-short	16	x und otro
+de	standard-short	17	x und Ola
+de	standard-short	18	x und hora
+de	standard-short	19	x und 8
+de	standard-short	20	x und 80
+de	standard-short	21	x und 11
+de	standard-short	22	x und 11 casas
+de	standard-short	23	x und 110
+de	standard-short	24	x und 11-12
+de	standard-short	25	x, y und isla
+de	standard-short	26	a, b und ocho
+de	standard-short	27	a, b, c und hora
+de	standard-short	28	א und ב
+de	standard-short	29	א und A
+de	standard-short	30	א und 1
+de	standard-short	31	א und ְ
+de	standard-short	32	א, ב und C
+de	standard-short	33	א, ב und ג
+de	standard-short	34	x und 
+de	standard-short	35	{0}, 'b' und {1}
+de	standard-short	36	Ünïcödé, 日本 und 🙂
+de	standard-narrow	1	
+de	standard-narrow	2	a
+de	standard-narrow	3	a und b
+de	standard-narrow	4	a, b und c
+de	standard-narrow	5	a, b, c und d
+de	standard-narrow	6	a, b, c, d, e und f
+de	standard-narrow	7	x und iglesia
+de	standard-narrow	8	x und Iglesia
+de	standard-narrow	9	x und hijo
+de	standard-narrow	10	x und Hielo
+de	standard-narrow	11	x und hiato
+de	standard-narrow	12	x und hie
+de	standard-narrow	13	x und hi
+de	standard-narrow	14	x und h
+de	standard-narrow	15	x und i
+de	standard-narrow	16	x und otro
+de	standard-narrow	17	x und Ola
+de	standard-narrow	18	x und hora
+de	standard-narrow	19	x und 8
+de	standard-narrow	20	x und 80
+de	standard-narrow	21	x und 11
+de	standard-narrow	22	x und 11 casas
+de	standard-narrow	23	x und 110
+de	standard-narrow	24	x und 11-12
+de	standard-narrow	25	x, y und isla
+de	standard-narrow	26	a, b und ocho
+de	standard-narrow	27	a, b, c und hora
+de	standard-narrow	28	א und ב
+de	standard-narrow	29	א und A
+de	standard-narrow	30	א und 1
+de	standard-narrow	31	א und ְ
+de	standard-narrow	32	א, ב und C
+de	standard-narrow	33	א, ב und ג
+de	standard-narrow	34	x und 
+de	standard-narrow	35	{0}, 'b' und {1}
+de	standard-narrow	36	Ünïcödé, 日本 und 🙂
+de	or	1	
+de	or	2	a
+de	or	3	a oder b
+de	or	4	a, b oder c
+de	or	5	a, b, c oder d
+de	or	6	a, b, c, d, e oder f
+de	or	7	x oder iglesia
+de	or	8	x oder Iglesia
+de	or	9	x oder hijo
+de	or	10	x oder Hielo
+de	or	11	x oder hiato
+de	or	12	x oder hie
+de	or	13	x oder hi
+de	or	14	x oder h
+de	or	15	x oder i
+de	or	16	x oder otro
+de	or	17	x oder Ola
+de	or	18	x oder hora
+de	or	19	x oder 8
+de	or	20	x oder 80
+de	or	21	x oder 11
+de	or	22	x oder 11 casas
+de	or	23	x oder 110
+de	or	24	x oder 11-12
+de	or	25	x, y oder isla
+de	or	26	a, b oder ocho
+de	or	27	a, b, c oder hora
+de	or	28	א oder ב
+de	or	29	א oder A
+de	or	30	א oder 1
+de	or	31	א oder ְ
+de	or	32	א, ב oder C
+de	or	33	א, ב oder ג
+de	or	34	x oder 
+de	or	35	{0}, 'b' oder {1}
+de	or	36	Ünïcödé, 日本 oder 🙂
+de	or-short	1	
+de	or-short	2	a
+de	or-short	3	a oder b
+de	or-short	4	a, b oder c
+de	or-short	5	a, b, c oder d
+de	or-short	6	a, b, c, d, e oder f
+de	or-short	7	x oder iglesia
+de	or-short	8	x oder Iglesia
+de	or-short	9	x oder hijo
+de	or-short	10	x oder Hielo
+de	or-short	11	x oder hiato
+de	or-short	12	x oder hie
+de	or-short	13	x oder hi
+de	or-short	14	x oder h
+de	or-short	15	x oder i
+de	or-short	16	x oder otro
+de	or-short	17	x oder Ola
+de	or-short	18	x oder hora
+de	or-short	19	x oder 8
+de	or-short	20	x oder 80
+de	or-short	21	x oder 11
+de	or-short	22	x oder 11 casas
+de	or-short	23	x oder 110
+de	or-short	24	x oder 11-12
+de	or-short	25	x, y oder isla
+de	or-short	26	a, b oder ocho
+de	or-short	27	a, b, c oder hora
+de	or-short	28	א oder ב
+de	or-short	29	א oder A
+de	or-short	30	א oder 1
+de	or-short	31	א oder ְ
+de	or-short	32	א, ב oder C
+de	or-short	33	א, ב oder ג
+de	or-short	34	x oder 
+de	or-short	35	{0}, 'b' oder {1}
+de	or-short	36	Ünïcödé, 日本 oder 🙂
+de	or-narrow	1	
+de	or-narrow	2	a
+de	or-narrow	3	a oder b
+de	or-narrow	4	a, b oder c
+de	or-narrow	5	a, b, c oder d
+de	or-narrow	6	a, b, c, d, e oder f
+de	or-narrow	7	x oder iglesia
+de	or-narrow	8	x oder Iglesia
+de	or-narrow	9	x oder hijo
+de	or-narrow	10	x oder Hielo
+de	or-narrow	11	x oder hiato
+de	or-narrow	12	x oder hie
+de	or-narrow	13	x oder hi
+de	or-narrow	14	x oder h
+de	or-narrow	15	x oder i
+de	or-narrow	16	x oder otro
+de	or-narrow	17	x oder Ola
+de	or-narrow	18	x oder hora
+de	or-narrow	19	x oder 8
+de	or-narrow	20	x oder 80
+de	or-narrow	21	x oder 11
+de	or-narrow	22	x oder 11 casas
+de	or-narrow	23	x oder 110
+de	or-narrow	24	x oder 11-12
+de	or-narrow	25	x, y oder isla
+de	or-narrow	26	a, b oder ocho
+de	or-narrow	27	a, b, c oder hora
+de	or-narrow	28	א oder ב
+de	or-narrow	29	א oder A
+de	or-narrow	30	א oder 1
+de	or-narrow	31	א oder ְ
+de	or-narrow	32	א, ב oder C
+de	or-narrow	33	א, ב oder ג
+de	or-narrow	34	x oder 
+de	or-narrow	35	{0}, 'b' oder {1}
+de	or-narrow	36	Ünïcödé, 日本 oder 🙂
+de	unit	1	
+de	unit	2	a
+de	unit	3	a, b
+de	unit	4	a, b und c
+de	unit	5	a, b, c und d
+de	unit	6	a, b, c, d, e und f
+de	unit	7	x, iglesia
+de	unit	8	x, Iglesia
+de	unit	9	x, hijo
+de	unit	10	x, Hielo
+de	unit	11	x, hiato
+de	unit	12	x, hie
+de	unit	13	x, hi
+de	unit	14	x, h
+de	unit	15	x, i
+de	unit	16	x, otro
+de	unit	17	x, Ola
+de	unit	18	x, hora
+de	unit	19	x, 8
+de	unit	20	x, 80
+de	unit	21	x, 11
+de	unit	22	x, 11 casas
+de	unit	23	x, 110
+de	unit	24	x, 11-12
+de	unit	25	x, y und isla
+de	unit	26	a, b und ocho
+de	unit	27	a, b, c und hora
+de	unit	28	א, ב
+de	unit	29	א, A
+de	unit	30	א, 1
+de	unit	31	א, ְ
+de	unit	32	א, ב und C
+de	unit	33	א, ב und ג
+de	unit	34	x, 
+de	unit	35	{0}, 'b' und {1}
+de	unit	36	Ünïcödé, 日本 und 🙂
+de	unit-short	1	
+de	unit-short	2	a
+de	unit-short	3	a, b
+de	unit-short	4	a, b und c
+de	unit-short	5	a, b, c und d
+de	unit-short	6	a, b, c, d, e und f
+de	unit-short	7	x, iglesia
+de	unit-short	8	x, Iglesia
+de	unit-short	9	x, hijo
+de	unit-short	10	x, Hielo
+de	unit-short	11	x, hiato
+de	unit-short	12	x, hie
+de	unit-short	13	x, hi
+de	unit-short	14	x, h
+de	unit-short	15	x, i
+de	unit-short	16	x, otro
+de	unit-short	17	x, Ola
+de	unit-short	18	x, hora
+de	unit-short	19	x, 8
+de	unit-short	20	x, 80
+de	unit-short	21	x, 11
+de	unit-short	22	x, 11 casas
+de	unit-short	23	x, 110
+de	unit-short	24	x, 11-12
+de	unit-short	25	x, y und isla
+de	unit-short	26	a, b und ocho
+de	unit-short	27	a, b, c und hora
+de	unit-short	28	א, ב
+de	unit-short	29	א, A
+de	unit-short	30	א, 1
+de	unit-short	31	א, ְ
+de	unit-short	32	א, ב und C
+de	unit-short	33	א, ב und ג
+de	unit-short	34	x, 
+de	unit-short	35	{0}, 'b' und {1}
+de	unit-short	36	Ünïcödé, 日本 und 🙂
+de	unit-narrow	1	
+de	unit-narrow	2	a
+de	unit-narrow	3	a, b
+de	unit-narrow	4	a, b und c
+de	unit-narrow	5	a, b, c und d
+de	unit-narrow	6	a, b, c, d, e und f
+de	unit-narrow	7	x, iglesia
+de	unit-narrow	8	x, Iglesia
+de	unit-narrow	9	x, hijo
+de	unit-narrow	10	x, Hielo
+de	unit-narrow	11	x, hiato
+de	unit-narrow	12	x, hie
+de	unit-narrow	13	x, hi
+de	unit-narrow	14	x, h
+de	unit-narrow	15	x, i
+de	unit-narrow	16	x, otro
+de	unit-narrow	17	x, Ola
+de	unit-narrow	18	x, hora
+de	unit-narrow	19	x, 8
+de	unit-narrow	20	x, 80
+de	unit-narrow	21	x, 11
+de	unit-narrow	22	x, 11 casas
+de	unit-narrow	23	x, 110
+de	unit-narrow	24	x, 11-12
+de	unit-narrow	25	x, y und isla
+de	unit-narrow	26	a, b und ocho
+de	unit-narrow	27	a, b, c und hora
+de	unit-narrow	28	א, ב
+de	unit-narrow	29	א, A
+de	unit-narrow	30	א, 1
+de	unit-narrow	31	א, ְ
+de	unit-narrow	32	א, ב und C
+de	unit-narrow	33	א, ב und ג
+de	unit-narrow	34	x, 
+de	unit-narrow	35	{0}, 'b' und {1}
+de	unit-narrow	36	Ünïcödé, 日本 und 🙂
+ja	standard	1	
+ja	standard	2	a
+ja	standard	3	a、b
+ja	standard	4	a、b、c
+ja	standard	5	a、b、c、d
+ja	standard	6	a、b、c、d、e、f
+ja	standard	7	x、iglesia
+ja	standard	8	x、Iglesia
+ja	standard	9	x、hijo
+ja	standard	10	x、Hielo
+ja	standard	11	x、hiato
+ja	standard	12	x、hie
+ja	standard	13	x、hi
+ja	standard	14	x、h
+ja	standard	15	x、i
+ja	standard	16	x、otro
+ja	standard	17	x、Ola
+ja	standard	18	x、hora
+ja	standard	19	x、8
+ja	standard	20	x、80
+ja	standard	21	x、11
+ja	standard	22	x、11 casas
+ja	standard	23	x、110
+ja	standard	24	x、11-12
+ja	standard	25	x、y、isla
+ja	standard	26	a、b、ocho
+ja	standard	27	a、b、c、hora
+ja	standard	28	א、ב
+ja	standard	29	א、A
+ja	standard	30	א、1
+ja	standard	31	א、ְ
+ja	standard	32	א、ב、C
+ja	standard	33	א、ב、ג
+ja	standard	34	x、
+ja	standard	35	{0}、'b'、{1}
+ja	standard	36	Ünïcödé、日本、🙂
+ja	standard-short	1	
+ja	standard-short	2	a
+ja	standard-short	3	a、b
+ja	standard-short	4	a、b、c
+ja	standard-short	5	a、b、c、d
+ja	standard-short	6	a、b、c、d、e、f
+ja	standard-short	7	x、iglesia
+ja	standard-short	8	x、Iglesia
+ja	standard-short	9	x、hijo
+ja	standard-short	10	x、Hielo
+ja	standard-short	11	x、hiato
+ja	standard-short	12	x、hie
+ja	standard-short	13	x、hi
+ja	standard-short	14	x、h
+ja	standard-short	15	x、i
+ja	standard-short	16	x、otro
+ja	standard-short	17	x、Ola
+ja	standard-short	18	x、hora
+ja	standard-short	19	x、8
+ja	standard-short	20	x、80
+ja	standard-short	21	x、11
+ja	standard-short	22	x、11 casas
+ja	standard-short	23	x、110
+ja	standard-short	24	x、11-12
+ja	standard-short	25	x、y、isla
+ja	standard-short	26	a、b、ocho
+ja	standard-short	27	a、b、c、hora
+ja	standard-short	28	א、ב
+ja	standard-short	29	א、A
+ja	standard-short	30	א、1
+ja	standard-short	31	א、ְ
+ja	standard-short	32	א、ב、C
+ja	standard-short	33	א、ב、ג
+ja	standard-short	34	x、
+ja	standard-short	35	{0}、'b'、{1}
+ja	standard-short	36	Ünïcödé、日本、🙂
+ja	standard-narrow	1	
+ja	standard-narrow	2	a
+ja	standard-narrow	3	a、b
+ja	standard-narrow	4	a、b、c
+ja	standard-narrow	5	a、b、c、d
+ja	standard-narrow	6	a、b、c、d、e、f
+ja	standard-narrow	7	x、iglesia
+ja	standard-narrow	8	x、Iglesia
+ja	standard-narrow	9	x、hijo
+ja	standard-narrow	10	x、Hielo
+ja	standard-narrow	11	x、hiato
+ja	standard-narrow	12	x、hie
+ja	standard-narrow	13	x、hi
+ja	standard-narrow	14	x、h
+ja	standard-narrow	15	x、i
+ja	standard-narrow	16	x、otro
+ja	standard-narrow	17	x、Ola
+ja	standard-narrow	18	x、hora
+ja	standard-narrow	19	x、8
+ja	standard-narrow	20	x、80
+ja	standard-narrow	21	x、11
+ja	standard-narrow	22	x、11 casas
+ja	standard-narrow	23	x、110
+ja	standard-narrow	24	x、11-12
+ja	standard-narrow	25	x、y、isla
+ja	standard-narrow	26	a、b、ocho
+ja	standard-narrow	27	a、b、c、hora
+ja	standard-narrow	28	א、ב
+ja	standard-narrow	29	א、A
+ja	standard-narrow	30	א、1
+ja	standard-narrow	31	א、ְ
+ja	standard-narrow	32	א、ב、C
+ja	standard-narrow	33	א、ב、ג
+ja	standard-narrow	34	x、
+ja	standard-narrow	35	{0}、'b'、{1}
+ja	standard-narrow	36	Ünïcödé、日本、🙂
+ja	or	1	
+ja	or	2	a
+ja	or	3	aまたはb
+ja	or	4	a、b、またはc
+ja	or	5	a、b、c、またはd
+ja	or	6	a、b、c、d、e、またはf
+ja	or	7	xまたはiglesia
+ja	or	8	xまたはIglesia
+ja	or	9	xまたはhijo
+ja	or	10	xまたはHielo
+ja	or	11	xまたはhiato
+ja	or	12	xまたはhie
+ja	or	13	xまたはhi
+ja	or	14	xまたはh
+ja	or	15	xまたはi
+ja	or	16	xまたはotro
+ja	or	17	xまたはOla
+ja	or	18	xまたはhora
+ja	or	19	xまたは8
+ja	or	20	xまたは80
+ja	or	21	xまたは11
+ja	or	22	xまたは11 casas
+ja	or	23	xまたは110
+ja	or	24	xまたは11-12
+ja	or	25	x、y、またはisla
+ja	or	26	a、b、またはocho
+ja	or	27	a、b、c、またはhora
+ja	or	28	אまたはב
+ja	or	29	אまたはA
+ja	or	30	אまたは1
+ja	or	31	אまたはְ
+ja	or	32	א、ב、またはC
+ja	or	33	א、ב、またはג
+ja	or	34	xまたは
+ja	or	35	{0}、'b'、または{1}
+ja	or	36	Ünïcödé、日本、または🙂
+ja	or-short	1	
+ja	or-short	2	a
+ja	or-short	3	aまたはb
+ja	or-short	4	a、b、またはc
+ja	or-short	5	a、b、c、またはd
+ja	or-short	6	a、b、c、d、e、またはf
+ja	or-short	7	xまたはiglesia
+ja	or-short	8	xまたはIglesia
+ja	or-short	9	xまたはhijo
+ja	or-short	10	xまたはHielo
+ja	or-short	11	xまたはhiato
+ja	or-short	12	xまたはhie
+ja	or-short	13	xまたはhi
+ja	or-short	14	xまたはh
+ja	or-short	15	xまたはi
+ja	or-short	16	xまたはotro
+ja	or-short	17	xまたはOla
+ja	or-short	18	xまたはhora
+ja	or-short	19	xまたは8
+ja	or-short	20	xまたは80
+ja	or-short	21	xまたは11
+ja	or-short	22	xまたは11 casas
+ja	or-short	23	xまたは110
+ja	or-short	24	xまたは11-12
+ja	or-short	25	x、y、またはisla
+ja	or-short	26	a、b、またはocho
+ja	or-short	27	a、b、c、またはhora
+ja	or-short	28	אまたはב
+ja	or-short	29	אまたはA
+ja	or-short	30	אまたは1
+ja	or-short	31	אまたはְ
+ja	or-short	32	א、ב、またはC
+ja	or-short	33	א、ב、またはג
+ja	or-short	34	xまたは
+ja	or-short	35	{0}、'b'、または{1}
+ja	or-short	36	Ünïcödé、日本、または🙂
+ja	or-narrow	1	
+ja	or-narrow	2	a
+ja	or-narrow	3	aまたはb
+ja	or-narrow	4	a、b、またはc
+ja	or-narrow	5	a、b、c、またはd
+ja	or-narrow	6	a、b、c、d、e、またはf
+ja	or-narrow	7	xまたはiglesia
+ja	or-narrow	8	xまたはIglesia
+ja	or-narrow	9	xまたはhijo
+ja	or-narrow	10	xまたはHielo
+ja	or-narrow	11	xまたはhiato
+ja	or-narrow	12	xまたはhie
+ja	or-narrow	13	xまたはhi
+ja	or-narrow	14	xまたはh
+ja	or-narrow	15	xまたはi
+ja	or-narrow	16	xまたはotro
+ja	or-narrow	17	xまたはOla
+ja	or-narrow	18	xまたはhora
+ja	or-narrow	19	xまたは8
+ja	or-narrow	20	xまたは80
+ja	or-narrow	21	xまたは11
+ja	or-narrow	22	xまたは11 casas
+ja	or-narrow	23	xまたは110
+ja	or-narrow	24	xまたは11-12
+ja	or-narrow	25	x、y、またはisla
+ja	or-narrow	26	a、b、またはocho
+ja	or-narrow	27	a、b、c、またはhora
+ja	or-narrow	28	אまたはב
+ja	or-narrow	29	אまたはA
+ja	or-narrow	30	אまたは1
+ja	or-narrow	31	אまたはְ
+ja	or-narrow	32	א、ב、またはC
+ja	or-narrow	33	א、ב、またはג
+ja	or-narrow	34	xまたは
+ja	or-narrow	35	{0}、'b'、または{1}
+ja	or-narrow	36	Ünïcödé、日本、または🙂
+ja	unit	1	
+ja	unit	2	a
+ja	unit	3	a b
+ja	unit	4	a b c
+ja	unit	5	a b c d
+ja	unit	6	a b c d e f
+ja	unit	7	x iglesia
+ja	unit	8	x Iglesia
+ja	unit	9	x hijo
+ja	unit	10	x Hielo
+ja	unit	11	x hiato
+ja	unit	12	x hie
+ja	unit	13	x hi
+ja	unit	14	x h
+ja	unit	15	x i
+ja	unit	16	x otro
+ja	unit	17	x Ola
+ja	unit	18	x hora
+ja	unit	19	x 8
+ja	unit	20	x 80
+ja	unit	21	x 11
+ja	unit	22	x 11 casas
+ja	unit	23	x 110
+ja	unit	24	x 11-12
+ja	unit	25	x y isla
+ja	unit	26	a b ocho
+ja	unit	27	a b c hora
+ja	unit	28	א ב
+ja	unit	29	א A
+ja	unit	30	א 1
+ja	unit	31	א ְ
+ja	unit	32	א ב C
+ja	unit	33	א ב ג
+ja	unit	34	x 
+ja	unit	35	{0} 'b' {1}
+ja	unit	36	Ünïcödé 日本 🙂
+ja	unit-short	1	
+ja	unit-short	2	a
+ja	unit-short	3	a b
+ja	unit-short	4	a b c
+ja	unit-short	5	a b c d
+ja	unit-short	6	a b c d e f
+ja	unit-short	7	x iglesia
+ja	unit-short	8	x Iglesia
+ja	unit-short	9	x hijo
+ja	unit-short	10	x Hielo
+ja	unit-short	11	x hiato
+ja	unit-short	12	x hie
+ja	unit-short	13	x hi
+ja	unit-short	14	x h
+ja	unit-short	15	x i
+ja	unit-short	16	x otro
+ja	unit-short	17	x Ola
+ja	unit-short	18	x hora
+ja	unit-short	19	x 8
+ja	unit-short	20	x 80
+ja	unit-short	21	x 11
+ja	unit-short	22	x 11 casas
+ja	unit-short	23	x 110
+ja	unit-short	24	x 11-12
+ja	unit-short	25	x y isla
+ja	unit-short	26	a b ocho
+ja	unit-short	27	a b c hora
+ja	unit-short	28	א ב
+ja	unit-short	29	א A
+ja	unit-short	30	א 1
+ja	unit-short	31	א ְ
+ja	unit-short	32	א ב C
+ja	unit-short	33	א ב ג
+ja	unit-short	34	x 
+ja	unit-short	35	{0} 'b' {1}
+ja	unit-short	36	Ünïcödé 日本 🙂
+ja	unit-narrow	1	
+ja	unit-narrow	2	a
+ja	unit-narrow	3	ab
+ja	unit-narrow	4	abc
+ja	unit-narrow	5	abcd
+ja	unit-narrow	6	abcdef
+ja	unit-narrow	7	xiglesia
+ja	unit-narrow	8	xIglesia
+ja	unit-narrow	9	xhijo
+ja	unit-narrow	10	xHielo
+ja	unit-narrow	11	xhiato
+ja	unit-narrow	12	xhie
+ja	unit-narrow	13	xhi
+ja	unit-narrow	14	xh
+ja	unit-narrow	15	xi
+ja	unit-narrow	16	xotro
+ja	unit-narrow	17	xOla
+ja	unit-narrow	18	xhora
+ja	unit-narrow	19	x8
+ja	unit-narrow	20	x80
+ja	unit-narrow	21	x11
+ja	unit-narrow	22	x11 casas
+ja	unit-narrow	23	x110
+ja	unit-narrow	24	x11-12
+ja	unit-narrow	25	xyisla
+ja	unit-narrow	26	abocho
+ja	unit-narrow	27	abchora
+ja	unit-narrow	28	אב
+ja	unit-narrow	29	אA
+ja	unit-narrow	30	א1
+ja	unit-narrow	31	אְ
+ja	unit-narrow	32	אבC
+ja	unit-narrow	33	אבג
+ja	unit-narrow	34	x
+ja	unit-narrow	35	{0}'b'{1}
+ja	unit-narrow	36	Ünïcödé日本🙂
+ar	standard	1	
+ar	standard	2	a
+ar	standard	3	a وb
+ar	standard	4	a وb وc
+ar	standard	5	a وb وc وd
+ar	standard	6	a وb وc وd وe وf
+ar	standard	7	x وiglesia
+ar	standard	8	x وIglesia
+ar	standard	9	x وhijo
+ar	standard	10	x وHielo
+ar	standard	11	x وhiato
+ar	standard	12	x وhie
+ar	standard	13	x وhi
+ar	standard	14	x وh
+ar	standard	15	x وi
+ar	standard	16	x وotro
+ar	standard	17	x وOla
+ar	standard	18	x وhora
+ar	standard	19	x و8
+ar	standard	20	x و80
+ar	standard	21	x و11
+ar	standard	22	x و11 casas
+ar	standard	23	x و110
+ar	standard	24	x و11-12
+ar	standard	25	x وy وisla
+ar	standard	26	a وb وocho
+ar	standard	27	a وb وc وhora
+ar	standard	28	א وב
+ar	standard	29	א وA
+ar	standard	30	א و1
+ar	standard	31	א وְ
+ar	standard	32	א وב وC
+ar	standard	33	א وב وג
+ar	standard	34	x و
+ar	standard	35	{0} و'b' و{1}
+ar	standard	36	Ünïcödé و日本 و🙂
+ar	standard-short	1	
+ar	standard-short	2	a
+ar	standard-short	3	a وb
+ar	standard-short	4	a وb وc
+ar	standard-short	5	a وb وc وd
+ar	standard-short	6	a وb وc وd وe وf
+ar	standard-short	7	x وiglesia
+ar	standard-short	8	x وIglesia
+ar	standard-short	9	x وhijo
+ar	standard-short	10	x وHielo
+ar	standard-short	11	x وhiato
+ar	standard-short	12	x وhie
+ar	standard-short	13	x وhi
+ar	standard-short	14	x وh
+ar	standard-short	15	x وi
+ar	standard-short	16	x وotro
+ar	standard-short	17	x وOla
+ar	standard-short	18	x وhora
+ar	standard-short	19	x و8
+ar	standard-short	20	x و80
+ar	standard-short	21	x و11
+ar	standard-short	22	x و11 casas
+ar	standard-short	23	x و110
+ar	standard-short	24	x و11-12
+ar	standard-short	25	x وy وisla
+ar	standard-short	26	a وb وocho
+ar	standard-short	27	a وb وc وhora
+ar	standard-short	28	א وב
+ar	standard-short	29	א وA
+ar	standard-short	30	א و1
+ar	standard-short	31	א وְ
+ar	standard-short	32	א وב وC
+ar	standard-short	33	א وב وג
+ar	standard-short	34	x و
+ar	standard-short	35	{0} و'b' و{1}
+ar	standard-short	36	Ünïcödé و日本 و🙂
+ar	standard-narrow	1	
+ar	standard-narrow	2	a
+ar	standard-narrow	3	a وb
+ar	standard-narrow	4	a وb وc
+ar	standard-narrow	5	a وb وc وd
+ar	standard-narrow	6	a وb وc وd وe وf
+ar	standard-narrow	7	x وiglesia
+ar	standard-narrow	8	x وIglesia
+ar	standard-narrow	9	x وhijo
+ar	standard-narrow	10	x وHielo
+ar	standard-narrow	11	x وhiato
+ar	standard-narrow	12	x وhie
+ar	standard-narrow	13	x وhi
+ar	standard-narrow	14	x وh
+ar	standard-narrow	15	x وi
+ar	standard-narrow	16	x وotro
+ar	standard-narrow	17	x وOla
+ar	standard-narrow	18	x وhora
+ar	standard-narrow	19	x و8
+ar	standard-narrow	20	x و80
+ar	standard-narrow	21	x و11
+ar	standard-narrow	22	x و11 casas
+ar	standard-narrow	23	x و110
+ar	standard-narrow	24	x و11-12
+ar	standard-narrow	25	x وy وisla
+ar	standard-narrow	26	a وb وocho
+ar	standard-narrow	27	a وb وc وhora
+ar	standard-narrow	28	א وב
+ar	standard-narrow	29	א وA
+ar	standard-narrow	30	א و1
+ar	standard-narrow	31	א وְ
+ar	standard-narrow	32	א وב وC
+ar	standard-narrow	33	א وב وג
+ar	standard-narrow	34	x و
+ar	standard-narrow	35	{0} و'b' و{1}
+ar	standard-narrow	36	Ünïcödé و日本 و🙂
+ar	or	1	
+ar	or	2	a
+ar	or	3	a أو b
+ar	or	4	a أو b أو c
+ar	or	5	a أو b أو c أو d
+ar	or	6	a أو b أو c أو d أو e أو f
+ar	or	7	x أو iglesia
+ar	or	8	x أو Iglesia
+ar	or	9	x أو hijo
+ar	or	10	x أو Hielo
+ar	or	11	x أو hiato
+ar	or	12	x أو hie
+ar	or	13	x أو hi
+ar	or	14	x أو h
+ar	or	15	x أو i
+ar	or	16	x أو otro
+ar	or	17	x أو Ola
+ar	or	18	x أو hora
+ar	or	19	x أو 8
+ar	or	20	x أو 80
+ar	or	21	x أو 11
+ar	or	22	x أو 11 casas
+ar	or	23	x أو 110
+ar	or	24	x أو 11-12
+ar	or	25	x أو y أو isla
+ar	or	26	a أو b أو ocho
+ar	or	27	a أو b أو c أو hora
+ar	or	28	א أو ב
+ar	or	29	א أو A
+ar	or	30	א أو 1
+ar	or	31	א أو ְ
+ar	or	32	א أو ב أو C
+ar	or	33	א أو ב أو ג
+ar	or	34	x أو 
+ar	or	35	{0} أو 'b' أو {1}
+ar	or	36	Ünïcödé أو 日本 أو 🙂
+ar	or-short	1	
+ar	or-short	2	a
+ar	or-short	3	a أو b
+ar	or-short	4	a أو b أو c
+ar	or-short	5	a أو b أو c أو d
+ar	or-short	6	a أو b أو c أو d أو e أو f
+ar	or-short	7	x أو iglesia
+ar	or-short	8	x أو Iglesia
+ar	or-short	9	x أو hijo
+ar	or-short	10	x أو Hielo
+ar	or-short	11	x أو hiato
+ar	or-short	12	x أو hie
+ar	or-short	13	x أو hi
+ar	or-short	14	x أو h
+ar	or-short	15	x أو i
+ar	or-short	16	x أو otro
+ar	or-short	17	x أو Ola
+ar	or-short	18	x أو hora
+ar	or-short	19	x أو 8
+ar	or-short	20	x أو 80
+ar	or-short	21	x أو 11
+ar	or-short	22	x أو 11 casas
+ar	or-short	23	x أو 110
+ar	or-short	24	x أو 11-12
+ar	or-short	25	x أو y أو isla
+ar	or-short	26	a أو b أو ocho
+ar	or-short	27	a أو b أو c أو hora
+ar	or-short	28	א أو ב
+ar	or-short	29	א أو A
+ar	or-short	30	א أو 1
+ar	or-short	31	א أو ְ
+ar	or-short	32	א أو ב أو C
+ar	or-short	33	א أو ב أو ג
+ar	or-short	34	x أو 
+ar	or-short	35	{0} أو 'b' أو {1}
+ar	or-short	36	Ünïcödé أو 日本 أو 🙂
+ar	or-narrow	1	
+ar	or-narrow	2	a
+ar	or-narrow	3	a أو b
+ar	or-narrow	4	a أو b أو c
+ar	or-narrow	5	a أو b أو c أو d
+ar	or-narrow	6	a أو b أو c أو d أو e أو f
+ar	or-narrow	7	x أو iglesia
+ar	or-narrow	8	x أو Iglesia
+ar	or-narrow	9	x أو hijo
+ar	or-narrow	10	x أو Hielo
+ar	or-narrow	11	x أو hiato
+ar	or-narrow	12	x أو hie
+ar	or-narrow	13	x أو hi
+ar	or-narrow	14	x أو h
+ar	or-narrow	15	x أو i
+ar	or-narrow	16	x أو otro
+ar	or-narrow	17	x أو Ola
+ar	or-narrow	18	x أو hora
+ar	or-narrow	19	x أو 8
+ar	or-narrow	20	x أو 80
+ar	or-narrow	21	x أو 11
+ar	or-narrow	22	x أو 11 casas
+ar	or-narrow	23	x أو 110
+ar	or-narrow	24	x أو 11-12
+ar	or-narrow	25	x أو y أو isla
+ar	or-narrow	26	a أو b أو ocho
+ar	or-narrow	27	a أو b أو c أو hora
+ar	or-narrow	28	א أو ב
+ar	or-narrow	29	א أو A
+ar	or-narrow	30	א أو 1
+ar	or-narrow	31	א أو ְ
+ar	or-narrow	32	א أو ב أو C
+ar	or-narrow	33	א أو ב أو ג
+ar	or-narrow	34	x أو 
+ar	or-narrow	35	{0} أو 'b' أو {1}
+ar	or-narrow	36	Ünïcödé أو 日本 أو 🙂
+ar	unit	1	
+ar	unit	2	a
+ar	unit	3	a وb
+ar	unit	4	a، وb، وc
+ar	unit	5	a، وb، وc، وd
+ar	unit	6	a، وb، وc، وd، وe، وf
+ar	unit	7	x وiglesia
+ar	unit	8	x وIglesia
+ar	unit	9	x وhijo
+ar	unit	10	x وHielo
+ar	unit	11	x وhiato
+ar	unit	12	x وhie
+ar	unit	13	x وhi
+ar	unit	14	x وh
+ar	unit	15	x وi
+ar	unit	16	x وotro
+ar	unit	17	x وOla
+ar	unit	18	x وhora
+ar	unit	19	x و8
+ar	unit	20	x و80
+ar	unit	21	x و11
+ar	unit	22	x و11 casas
+ar	unit	23	x و110
+ar	unit	24	x و11-12
+ar	unit	25	x، وy، وisla
+ar	unit	26	a، وb، وocho
+ar	unit	27	a، وb، وc، وhora
+ar	unit	28	א وב
+ar	unit	29	א وA
+ar	unit	30	א و1
+ar	unit	31	א وְ
+ar	unit	32	א، وב، وC
+ar	unit	33	א، وב، وג
+ar	unit	34	x و
+ar	unit	35	{0}، و'b'، و{1}
+ar	unit	36	Ünïcödé، و日本، و🙂
+ar	unit-short	1	
+ar	unit-short	2	a
+ar	unit-short	3	a وb
+ar	unit-short	4	a، وb، وc
+ar	unit-short	5	a، وb، وc، وd
+ar	unit-short	6	a، وb، وc، وd، وe، وf
+ar	unit-short	7	x وiglesia
+ar	unit-short	8	x وIglesia
+ar	unit-short	9	x وhijo
+ar	unit-short	10	x وHielo
+ar	unit-short	11	x وhiato
+ar	unit-short	12	x وhie
+ar	unit-short	13	x وhi
+ar	unit-short	14	x وh
+ar	unit-short	15	x وi
+ar	unit-short	16	x وotro
+ar	unit-short	17	x وOla
+ar	unit-short	18	x وhora
+ar	unit-short	19	x و8
+ar	unit-short	20	x و80
+ar	unit-short	21	x و11
+ar	unit-short	22	x و11 casas
+ar	unit-short	23	x و110
+ar	unit-short	24	x و11-12
+ar	unit-short	25	x، وy، وisla
+ar	unit-short	26	a، وb، وocho
+ar	unit-short	27	a، وb، وc، وhora
+ar	unit-short	28	א وב
+ar	unit-short	29	א وA
+ar	unit-short	30	א و1
+ar	unit-short	31	א وְ
+ar	unit-short	32	א، وב، وC
+ar	unit-short	33	א، وב، وג
+ar	unit-short	34	x و
+ar	unit-short	35	{0}، و'b'، و{1}
+ar	unit-short	36	Ünïcödé، و日本، و🙂
+ar	unit-narrow	1	
+ar	unit-narrow	2	a
+ar	unit-narrow	3	a وb
+ar	unit-narrow	4	a وb وc
+ar	unit-narrow	5	a وb وc وd
+ar	unit-narrow	6	a وb وc وd وe وf
+ar	unit-narrow	7	x وiglesia
+ar	unit-narrow	8	x وIglesia
+ar	unit-narrow	9	x وhijo
+ar	unit-narrow	10	x وHielo
+ar	unit-narrow	11	x وhiato
+ar	unit-narrow	12	x وhie
+ar	unit-narrow	13	x وhi
+ar	unit-narrow	14	x وh
+ar	unit-narrow	15	x وi
+ar	unit-narrow	16	x وotro
+ar	unit-narrow	17	x وOla
+ar	unit-narrow	18	x وhora
+ar	unit-narrow	19	x و8
+ar	unit-narrow	20	x و80
+ar	unit-narrow	21	x و11
+ar	unit-narrow	22	x و11 casas
+ar	unit-narrow	23	x و110
+ar	unit-narrow	24	x و11-12
+ar	unit-narrow	25	x وy وisla
+ar	unit-narrow	26	a وb وocho
+ar	unit-narrow	27	a وb وc وhora
+ar	unit-narrow	28	א وב
+ar	unit-narrow	29	א وA
+ar	unit-narrow	30	א و1
+ar	unit-narrow	31	א وְ
+ar	unit-narrow	32	א وב وC
+ar	unit-narrow	33	א وב وג
+ar	unit-narrow	34	x و
+ar	unit-narrow	35	{0} و'b' و{1}
+ar	unit-narrow	36	Ünïcödé و日本 و🙂
+en-IN	standard	1	
+en-IN	standard	2	a
+en-IN	standard	3	a and b
+en-IN	standard	4	a, b and c
+en-IN	standard	5	a, b, c and d
+en-IN	standard	6	a, b, c, d, e and f
+en-IN	standard	7	x and iglesia
+en-IN	standard	8	x and Iglesia
+en-IN	standard	9	x and hijo
+en-IN	standard	10	x and Hielo
+en-IN	standard	11	x and hiato
+en-IN	standard	12	x and hie
+en-IN	standard	13	x and hi
+en-IN	standard	14	x and h
+en-IN	standard	15	x and i
+en-IN	standard	16	x and otro
+en-IN	standard	17	x and Ola
+en-IN	standard	18	x and hora
+en-IN	standard	19	x and 8
+en-IN	standard	20	x and 80
+en-IN	standard	21	x and 11
+en-IN	standard	22	x and 11 casas
+en-IN	standard	23	x and 110
+en-IN	standard	24	x and 11-12
+en-IN	standard	25	x, y and isla
+en-IN	standard	26	a, b and ocho
+en-IN	standard	27	a, b, c and hora
+en-IN	standard	28	א and ב
+en-IN	standard	29	א and A
+en-IN	standard	30	א and 1
+en-IN	standard	31	א and ְ
+en-IN	standard	32	א, ב and C
+en-IN	standard	33	א, ב and ג
+en-IN	standard	34	x and 
+en-IN	standard	35	{0}, 'b' and {1}
+en-IN	standard	36	Ünïcödé, 日本 and 🙂
+en-IN	standard-short	1	
+en-IN	standard-short	2	a
+en-IN	standard-short	3	a and b
+en-IN	standard-short	4	a, b and c
+en-IN	standard-short	5	a, b, c and d
+en-IN	standard-short	6	a, b, c, d, e and f
+en-IN	standard-short	7	x and iglesia
+en-IN	standard-short	8	x and Iglesia
+en-IN	standard-short	9	x and hijo
+en-IN	standard-short	10	x and Hielo
+en-IN	standard-short	11	x and hiato
+en-IN	standard-short	12	x and hie
+en-IN	standard-short	13	x and hi
+en-IN	standard-short	14	x and h
+en-IN	standard-short	15	x and i
+en-IN	standard-short	16	x and otro
+en-IN	standard-short	17	x and Ola
+en-IN	standard-short	18	x and hora
+en-IN	standard-short	19	x and 8
+en-IN	standard-short	20	x and 80
+en-IN	standard-short	21	x and 11
+en-IN	standard-short	22	x and 11 casas
+en-IN	standard-short	23	x and 110
+en-IN	standard-short	24	x and 11-12
+en-IN	standard-short	25	x, y and isla
+en-IN	standard-short	26	a, b and ocho
+en-IN	standard-short	27	a, b, c and hora
+en-IN	standard-short	28	א and ב
+en-IN	standard-short	29	א and A
+en-IN	standard-short	30	א and 1
+en-IN	standard-short	31	א and ְ
+en-IN	standard-short	32	א, ב and C
+en-IN	standard-short	33	א, ב and ג
+en-IN	standard-short	34	x and 
+en-IN	standard-short	35	{0}, 'b' and {1}
+en-IN	standard-short	36	Ünïcödé, 日本 and 🙂
+en-IN	standard-narrow	1	
+en-IN	standard-narrow	2	a
+en-IN	standard-narrow	3	a, b
+en-IN	standard-narrow	4	a, b, c
+en-IN	standard-narrow	5	a, b, c, d
+en-IN	standard-narrow	6	a, b, c, d, e, f
+en-IN	standard-narrow	7	x, iglesia
+en-IN	standard-narrow	8	x, Iglesia
+en-IN	standard-narrow	9	x, hijo
+en-IN	standard-narrow	10	x, Hielo
+en-IN	standard-narrow	11	x, hiato
+en-IN	standard-narrow	12	x, hie
+en-IN	standard-narrow	13	x, hi
+en-IN	standard-narrow	14	x, h
+en-IN	standard-narrow	15	x, i
+en-IN	standard-narrow	16	x, otro
+en-IN	standard-narrow	17	x, Ola
+en-IN	standard-narrow	18	x, hora
+en-IN	standard-narrow	19	x, 8
+en-IN	standard-narrow	20	x, 80
+en-IN	standard-narrow	21	x, 11
+en-IN	standard-narrow	22	x, 11 casas
+en-IN	standard-narrow	23	x, 110
+en-IN	standard-narrow	24	x, 11-12
+en-IN	standard-narrow	25	x, y, isla
+en-IN	standard-narrow	26	a, b, ocho
+en-IN	standard-narrow	27	a, b, c, hora
+en-IN	standard-narrow	28	א, ב
+en-IN	standard-narrow	29	א, A
+en-IN	standard-narrow	30	א, 1
+en-IN	standard-narrow	31	א, ְ
+en-IN	standard-narrow	32	א, ב, C
+en-IN	standard-narrow	33	א, ב, ג
+en-IN	standard-narrow	34	x, 
+en-IN	standard-narrow	35	{0}, 'b', {1}
+en-IN	standard-narrow	36	Ünïcödé, 日本, 🙂
+en-IN	or	1	
+en-IN	or	2	a
+en-IN	or	3	a or b
+en-IN	or	4	a, b or c
+en-IN	or	5	a, b, c or d
+en-IN	or	6	a, b, c, d, e or f
+en-IN	or	7	x or iglesia
+en-IN	or	8	x or Iglesia
+en-IN	or	9	x or hijo
+en-IN	or	10	x or Hielo
+en-IN	or	11	x or hiato
+en-IN	or	12	x or hie
+en-IN	or	13	x or hi
+en-IN	or	14	x or h
+en-IN	or	15	x or i
+en-IN	or	16	x or otro
+en-IN	or	17	x or Ola
+en-IN	or	18	x or hora
+en-IN	or	19	x or 8
+en-IN	or	20	x or 80
+en-IN	or	21	x or 11
+en-IN	or	22	x or 11 casas
+en-IN	or	23	x or 110
+en-IN	or	24	x or 11-12
+en-IN	or	25	x, y or isla
+en-IN	or	26	a, b or ocho
+en-IN	or	27	a, b, c or hora
+en-IN	or	28	א or ב
+en-IN	or	29	א or A
+en-IN	or	30	א or 1
+en-IN	or	31	א or ְ
+en-IN	or	32	א, ב or C
+en-IN	or	33	א, ב or ג
+en-IN	or	34	x or 
+en-IN	or	35	{0}, 'b' or {1}
+en-IN	or	36	Ünïcödé, 日本 or 🙂
+en-IN	or-short	1	
+en-IN	or-short	2	a
+en-IN	or-short	3	a or b
+en-IN	or-short	4	a, b or c
+en-IN	or-short	5	a, b, c or d
+en-IN	or-short	6	a, b, c, d, e or f
+en-IN	or-short	7	x or iglesia
+en-IN	or-short	8	x or Iglesia
+en-IN	or-short	9	x or hijo
+en-IN	or-short	10	x or Hielo
+en-IN	or-short	11	x or hiato
+en-IN	or-short	12	x or hie
+en-IN	or-short	13	x or hi
+en-IN	or-short	14	x or h
+en-IN	or-short	15	x or i
+en-IN	or-short	16	x or otro
+en-IN	or-short	17	x or Ola
+en-IN	or-short	18	x or hora
+en-IN	or-short	19	x or 8
+en-IN	or-short	20	x or 80
+en-IN	or-short	21	x or 11
+en-IN	or-short	22	x or 11 casas
+en-IN	or-short	23	x or 110
+en-IN	or-short	24	x or 11-12
+en-IN	or-short	25	x, y or isla
+en-IN	or-short	26	a, b or ocho
+en-IN	or-short	27	a, b, c or hora
+en-IN	or-short	28	א or ב
+en-IN	or-short	29	א or A
+en-IN	or-short	30	א or 1
+en-IN	or-short	31	א or ְ
+en-IN	or-short	32	א, ב or C
+en-IN	or-short	33	א, ב or ג
+en-IN	or-short	34	x or 
+en-IN	or-short	35	{0}, 'b' or {1}
+en-IN	or-short	36	Ünïcödé, 日本 or 🙂
+en-IN	or-narrow	1	
+en-IN	or-narrow	2	a
+en-IN	or-narrow	3	a or b
+en-IN	or-narrow	4	a, b or c
+en-IN	or-narrow	5	a, b, c or d
+en-IN	or-narrow	6	a, b, c, d, e or f
+en-IN	or-narrow	7	x or iglesia
+en-IN	or-narrow	8	x or Iglesia
+en-IN	or-narrow	9	x or hijo
+en-IN	or-narrow	10	x or Hielo
+en-IN	or-narrow	11	x or hiato
+en-IN	or-narrow	12	x or hie
+en-IN	or-narrow	13	x or hi
+en-IN	or-narrow	14	x or h
+en-IN	or-narrow	15	x or i
+en-IN	or-narrow	16	x or otro
+en-IN	or-narrow	17	x or Ola
+en-IN	or-narrow	18	x or hora
+en-IN	or-narrow	19	x or 8
+en-IN	or-narrow	20	x or 80
+en-IN	or-narrow	21	x or 11
+en-IN	or-narrow	22	x or 11 casas
+en-IN	or-narrow	23	x or 110
+en-IN	or-narrow	24	x or 11-12
+en-IN	or-narrow	25	x, y or isla
+en-IN	or-narrow	26	a, b or ocho
+en-IN	or-narrow	27	a, b, c or hora
+en-IN	or-narrow	28	א or ב
+en-IN	or-narrow	29	א or A
+en-IN	or-narrow	30	א or 1
+en-IN	or-narrow	31	א or ְ
+en-IN	or-narrow	32	א, ב or C
+en-IN	or-narrow	33	א, ב or ג
+en-IN	or-narrow	34	x or 
+en-IN	or-narrow	35	{0}, 'b' or {1}
+en-IN	or-narrow	36	Ünïcödé, 日本 or 🙂
+en-IN	unit	1	
+en-IN	unit	2	a
+en-IN	unit	3	a, b
+en-IN	unit	4	a, b, c
+en-IN	unit	5	a, b, c, d
+en-IN	unit	6	a, b, c, d, e, f
+en-IN	unit	7	x, iglesia
+en-IN	unit	8	x, Iglesia
+en-IN	unit	9	x, hijo
+en-IN	unit	10	x, Hielo
+en-IN	unit	11	x, hiato
+en-IN	unit	12	x, hie
+en-IN	unit	13	x, hi
+en-IN	unit	14	x, h
+en-IN	unit	15	x, i
+en-IN	unit	16	x, otro
+en-IN	unit	17	x, Ola
+en-IN	unit	18	x, hora
+en-IN	unit	19	x, 8
+en-IN	unit	20	x, 80
+en-IN	unit	21	x, 11
+en-IN	unit	22	x, 11 casas
+en-IN	unit	23	x, 110
+en-IN	unit	24	x, 11-12
+en-IN	unit	25	x, y, isla
+en-IN	unit	26	a, b, ocho
+en-IN	unit	27	a, b, c, hora
+en-IN	unit	28	א, ב
+en-IN	unit	29	א, A
+en-IN	unit	30	א, 1
+en-IN	unit	31	א, ְ
+en-IN	unit	32	א, ב, C
+en-IN	unit	33	א, ב, ג
+en-IN	unit	34	x, 
+en-IN	unit	35	{0}, 'b', {1}
+en-IN	unit	36	Ünïcödé, 日本, 🙂
+en-IN	unit-short	1	
+en-IN	unit-short	2	a
+en-IN	unit-short	3	a, b
+en-IN	unit-short	4	a, b, c
+en-IN	unit-short	5	a, b, c, d
+en-IN	unit-short	6	a, b, c, d, e, f
+en-IN	unit-short	7	x, iglesia
+en-IN	unit-short	8	x, Iglesia
+en-IN	unit-short	9	x, hijo
+en-IN	unit-short	10	x, Hielo
+en-IN	unit-short	11	x, hiato
+en-IN	unit-short	12	x, hie
+en-IN	unit-short	13	x, hi
+en-IN	unit-short	14	x, h
+en-IN	unit-short	15	x, i
+en-IN	unit-short	16	x, otro
+en-IN	unit-short	17	x, Ola
+en-IN	unit-short	18	x, hora
+en-IN	unit-short	19	x, 8
+en-IN	unit-short	20	x, 80
+en-IN	unit-short	21	x, 11
+en-IN	unit-short	22	x, 11 casas
+en-IN	unit-short	23	x, 110
+en-IN	unit-short	24	x, 11-12
+en-IN	unit-short	25	x, y, isla
+en-IN	unit-short	26	a, b, ocho
+en-IN	unit-short	27	a, b, c, hora
+en-IN	unit-short	28	א, ב
+en-IN	unit-short	29	א, A
+en-IN	unit-short	30	א, 1
+en-IN	unit-short	31	א, ְ
+en-IN	unit-short	32	א, ב, C
+en-IN	unit-short	33	א, ב, ג
+en-IN	unit-short	34	x, 
+en-IN	unit-short	35	{0}, 'b', {1}
+en-IN	unit-short	36	Ünïcödé, 日本, 🙂
+en-IN	unit-narrow	1	
+en-IN	unit-narrow	2	a
+en-IN	unit-narrow	3	a b
+en-IN	unit-narrow	4	a b c
+en-IN	unit-narrow	5	a b c d
+en-IN	unit-narrow	6	a b c d e f
+en-IN	unit-narrow	7	x iglesia
+en-IN	unit-narrow	8	x Iglesia
+en-IN	unit-narrow	9	x hijo
+en-IN	unit-narrow	10	x Hielo
+en-IN	unit-narrow	11	x hiato
+en-IN	unit-narrow	12	x hie
+en-IN	unit-narrow	13	x hi
+en-IN	unit-narrow	14	x h
+en-IN	unit-narrow	15	x i
+en-IN	unit-narrow	16	x otro
+en-IN	unit-narrow	17	x Ola
+en-IN	unit-narrow	18	x hora
+en-IN	unit-narrow	19	x 8
+en-IN	unit-narrow	20	x 80
+en-IN	unit-narrow	21	x 11
+en-IN	unit-narrow	22	x 11 casas
+en-IN	unit-narrow	23	x 110
+en-IN	unit-narrow	24	x 11-12
+en-IN	unit-narrow	25	x y isla
+en-IN	unit-narrow	26	a b ocho
+en-IN	unit-narrow	27	a b c hora
+en-IN	unit-narrow	28	א ב
+en-IN	unit-narrow	29	א A
+en-IN	unit-narrow	30	א 1
+en-IN	unit-narrow	31	א ְ
+en-IN	unit-narrow	32	א ב C
+en-IN	unit-narrow	33	א ב ג
+en-IN	unit-narrow	34	x 
+en-IN	unit-narrow	35	{0} 'b' {1}
+en-IN	unit-narrow	36	Ünïcödé 日本 🙂

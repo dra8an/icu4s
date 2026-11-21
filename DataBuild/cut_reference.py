@@ -110,6 +110,10 @@ CUTS = [
     {"regions/preferences": request(None, regions=[])},
     {"regions/preferences": request(None)},
     dict(formatting(["de"], ["gregorian"]), **{"regions/preferences": request(None, regions=["DE", "001", "XX"])}),
+    # Lists: one locale; locales with their parents (es-MX: es-419 and es; he: the Hebrew rule; en-IN: en-001); all.
+    {"lists": request(["de"])},
+    {"lists": request(["es-MX", "he", "en-IN"])},
+    {"lists": request(None)},
     # All 4 kinds, all locales, one calendar. And everything.
     dict(formatting(None, ["gregorian"]), **{"names/regions": request(None)}),
     dict(formatting(None, None), **{"names/regions": request(None)}),

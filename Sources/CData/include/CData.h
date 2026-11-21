@@ -31,10 +31,15 @@ extern const uint8_t icu4s_converters_names_v1[];   // converters/names
 extern const uint8_t icu4s_dates_relative_v1[];   // dates/relative
 extern const uint8_t icu4s_dates_intervals_v1[];   // dates/intervals
 extern const uint8_t icu4s_regions_preferences_v1[];   // regions/preferences
+extern const uint8_t icu4s_lists_v1[];   // lists
 
 // The display names of regions: names/regions.
 typedef struct ICU4S_NAME("RegionNames") icu4s_display_names { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_display_names;
 static inline icu4s_display_names icu4s_display_names_regions(void) ICU4S_NAME("getter:RegionNames.regions()") { icu4s_display_names value = { icu4s_names_regions_v1, icu4s_locales_v1 }; return value; }
+
+// Lists: a, b, and c: lists.
+typedef struct ICU4S_NAME("ListFormat") icu4s_list_format { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_list_format;
+static inline icu4s_list_format icu4s_list_format_table(void) ICU4S_NAME("getter:ListFormat.table()") { icu4s_list_format value = { icu4s_lists_v1, icu4s_locales_v1 }; return value; }
 
 // The display names of languages: names/languages.
 typedef struct ICU4S_NAME("LanguageNames") icu4s_language_names { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_language_names;

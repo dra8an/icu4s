@@ -78,6 +78,7 @@ Code that names a locale or a calendar that the data does not have does not link
 | `Sources/Core` | the core module `Core`: locales, tables, region names, digits |
 | `Sources/DatePatterns` | date formatting with patterns, the pattern generator, time zones, date names, the Gregorian-based calendars |
 | `Sources/Plurals` | the plural rules |
+| `Sources/Lists` | lists: "a, b, and c" |
 | `Sources/Calendars` | the functions of the calendars that are not built on the Gregorian calendar |
 | `Sources/CalendarEngines` | the calendar code, a copy from `icu-swift` |
 | `Sources/CData` | the declarations of the data symbols (generated) |

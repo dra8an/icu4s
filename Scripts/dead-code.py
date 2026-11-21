@@ -10,7 +10,7 @@ the distance to the next symbol in the section __text. Each function is found in
 is counted for its module and its source file.
 
 The cases: the reference (a region name only) and the number cases of bench-numbers.py, and these: date (a date with a
-field set), zoned (a time with a zone name).
+field set), zoned (a time with a zone name), list (a list of 3 items).
 """
 import collections
 import glob
@@ -27,11 +27,14 @@ spec.loader.exec_module(bench)
 WORK = os.path.join(ROOT, "work", "deadcode")
 FLAG = ["-Xswiftc", "-Xfrontend", "-Xswiftc", "-internalize-at-link"]
 
-DATE_CASES = {
+EXTRA_CASES = {
     "date": (["Dates", "DateTimeFormats"], '''import Dates
 import DateTimeFormats
 let day = try! PlainDate(year: .extended(2025), month: .new(1), day: 5, calendar: Gregorian())
 print(DateTimeFormatter(.ymd(.long), locale: place).format(day))
+'''),
+    "list": (["Lists"], '''import Lists
+print(ItemListFormatter(locale: place).format(["a", "b", "c"]))
 '''),
     "zoned": (["Dates", "DateTimeFormats"], '''import Dates
 import DateTimeFormats
@@ -42,8 +45,8 @@ print(DateTimeFormatter(TimeFieldSet.t().withZone(.genericLong), locale: place).
 
 
 def source(name):
-    if name in DATE_CASES:
-        return DATE_CASES[name][0], bench.TEMPLATE.format(name=name, imports=DATE_CASES[name][1], body="")
+    if name in EXTRA_CASES:
+        return EXTRA_CASES[name][0], bench.TEMPLATE.format(name=name, imports=EXTRA_CASES[name][1], body="")
     products, make, format_code = bench.CASES[name]
     body = "" if make is None else bench.BODY.format(make=make, format=format_code)
     return products, bench.TEMPLATE.format(name=name, imports="\n".join("import " + p for p in products), body=body)

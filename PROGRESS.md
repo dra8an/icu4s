@@ -441,3 +441,16 @@ them and each part is checked against ICU4C's output.
 - [x] B7 (2026-11-20, decision 119). The core without NumberOptions, the range conformances and the range pattern; the benchmark has `--internalize`. Decimal 95 KB with the flag (was 112).
 - [x] B8 (2026-11-20, decision 120). No per-type copy code in the number core: NumberPattern and NumberAffixSymbols final classes, the request ~Copyable, small readers for numbering systems and whole numbers. Decimal 78 KB with the flag (was 95).
 
+## New components (the unattended run from 2026-11-20 evening; the plan the user agreed to)
+
+The user's instructions: "you dont stop until all of that is done. if you get blocked, unblock yourself with a documented decision. just keep working. if you touch any of existing modules, calendars and formatting, document that strongly and present me when I am back." Order: lists, normalization (from the NFD of the user's collation branch), segmentation, case mapping, line breaking, collation (ported from the user's swift-foundation branch `port/collation`). The public APIs are drafts for review: `~/Projects/dra8an/Docs/Icu4Swift/New components 2026-11-20.md`. Decisions made alone are marked so in DECISIONS.md.
+
+**Existing modules touched (for the user's review):** none so far, except the shared lists of the project (Package.swift, the data tool's registry and module list, TestSupport, icu4s-verify, the verify script, the reference cuts and the pinned kind lists of the data tool's tests).
+
+- [x] N1 (2026-11-20, decision 124). Lists: the kind `lists` (14.8 KB for all locales), the module `Lists` with `ItemListFormatter` (and, or, unit; wide, short, narrow), as ICU4C's ListFormatter with its Spanish and Hebrew rules. Against ICU4C: 324,000 lines in all locales, the same but for the 7 known identifiers (decision 93). ICU4C's tests: 15 ported. An app pays 2.8 KB. `DataBuild/ppucd.py` reads ICU's preparsed Unicode data for this and the next components.
+- [ ] N2. Normalization.
+- [ ] N3. Segmentation: grapheme, word, sentence.
+- [ ] N4. Case mapping.
+- [ ] N5. Line breaking.
+- [ ] N6. Collation, from the user's branch.
+

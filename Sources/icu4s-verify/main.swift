@@ -6,6 +6,7 @@
 
 import Foundation
 import Core
+import Lists
 import Plurals
 import DatePatterns
 import Numbers
@@ -364,6 +365,27 @@ case "fieldset-ranges":
         }
         print(out, terminator: "")
     }
+case "lists":
+    // icu4s-verify lists <cases file>     standard input: one locale on each line
+    // The ItemListFormatter of the module Lists in its 9 styles (see Verification/oracle/icu_lists.cpp). A case is a line of
+    // items separated by "|"; "(none)" is no items. Each line of the output: locale, style, the number of the case, the text.
+    let cases = try! String(contentsOfFile: arguments[1], encoding: .utf8).split(separator: "\n").map { line in
+        // By code points: a combining mark after "|" would make one character of both.
+        line == "(none)" ? [] : line.unicodeScalars.split(separator: "|", omittingEmptySubsequences: false).map { String(String.UnicodeScalarView($0)) }
+    }
+    let styles: [(String, ItemListFormatter.ListType, ItemListFormatter.Width)] = [
+        ("standard", .and, .wide), ("standard-short", .and, .short), ("standard-narrow", .and, .narrow),
+        ("or", .or, .wide), ("or-short", .or, .short), ("or-narrow", .or, .narrow),
+        ("unit", .unit, .wide), ("unit-short", .unit, .short), ("unit-narrow", .unit, .narrow)]
+    while let locale = readLine() {
+        var out = ""
+        for (name, type, width) in styles {
+            let formatter = data.listFormat.formatter(type, width: width, inLocaleIdentifier: locale)
+            for (index, items) in cases.enumerated() { out += "\(locale)\t\(name)\t\(index + 1)\t\(formatter.format(items))\n" }
+        }
+        print(out, terminator: "")
+    }
+
 case "relative-time":
     // icu4s-verify relative-time <numbers file>     standard input: one locale on each line
     // The RelativeTimeFormatter of decision 109 (see Verification/oracle/icu_relative_time.cpp). Each line of the output:

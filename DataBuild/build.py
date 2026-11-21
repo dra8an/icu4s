@@ -35,6 +35,7 @@ from kind_date_patterns import DatePatterns   # noqa: E402
 from kind_numbers import Numbers              # noqa: E402
 from kind_plurals import Plurals              # noqa: E402
 from kind_regions import Regions              # noqa: E402
+from kind_lists import Lists                  # noqa: E402
 from kind_region_preferences import RegionPreferences  # noqa: E402
 from kind_relative_dates import RelativeDates  # noqa: E402
 from kind_date_intervals import DateIntervals  # noqa: E402
@@ -70,11 +71,13 @@ SYMBOLS = {
     "dates/relative": "icu4s_dates_relative_v1",
     "dates/intervals": "icu4s_dates_intervals_v1",
     "regions/preferences": "icu4s_regions_preferences_v1",
+    "lists": "icu4s_lists_v1",
 }
 # The values that app code names: (Swift type, C type, Swift name of the value, what it is, [(field, kind)]).
 # A value refers to the tables of its kinds and to the list of locales.
 VALUES = [
     ("RegionNames", "icu4s_display_names", "regions", "The display names of regions", [("table", "names/regions")]),
+    ("ListFormat", "icu4s_list_format", "table", "Lists: a, b, and c", [("table", "lists")]),
     ("LanguageNames", "icu4s_language_names", "table", "The display names of languages", [("table", "names/languages")]),
     ("ScriptNames", "icu4s_script_names", "table", "The display names of scripts", [("table", "names/scripts")]),
     ("LocaleDisplayNames", "icu4s_locale_display_names", "tables", "The display name of a locale: English (United States)",
@@ -121,7 +124,7 @@ def pack(args):
     numbers = Numbers(args.cldr)
     kinds = [Regions(), DateNames(args.cldr), numbers, DatePatterns(), rules, ZoneNames(args.cldr, rules), Plurals(args.cldr), Compact(),
              Currencies(args.cldr, numbers), Units(args.cldr), UnitConversion(args.cldr), Languages(args.cldr), Scripts(), LocaleNames(args.cldr),
-             Converters(args.mappings), ConverterNames(args.mappings), RelativeDates(args.cldr), DateIntervals(), RegionPreferences(args.cldr)]
+             Converters(args.mappings), ConverterNames(args.mappings), RelativeDates(args.cldr), DateIntervals(), RegionPreferences(args.cldr), Lists()]
     for locale, root in cldr.main_files(args.cldr, shipped):
         for kind in kinds:
             kind.read(locale, root)
