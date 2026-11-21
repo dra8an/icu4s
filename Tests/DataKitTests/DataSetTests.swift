@@ -20,7 +20,7 @@ func groups(_ calendars: [String]) -> [Int] {
 
     @Test func fullPack() throws {
         #expect(full.locales.count == 1000)
-        #expect(full.kinds == ["names/regions", "dates/names", "numbers", "dates/patterns", "zones/rules", "zones/names", "plurals", "numbers/compact", "currencies", "units", "units/conversion", "names/languages", "names/scripts", "names/locales", "converters", "converters/names", "dates/relative", "dates/intervals", "regions/preferences", "lists", "normalization", "normalization/compat", "segmentation/grapheme", "segmentation/word", "segmentation/sentence", "casemap", "casemap/title", "segmentation/line", "segmentation/line/styles", "collation", "collation/types"])
+        #expect(full.kinds == ["names/regions", "dates/names", "numbers", "dates/patterns", "zones/rules", "zones/names", "plurals", "numbers/compact", "currencies", "units", "units/conversion", "names/languages", "names/scripts", "names/locales", "converters", "converters/names", "dates/relative", "dates/intervals", "regions/preferences", "lists", "normalization", "normalization/compat", "segmentation/grapheme", "segmentation/word", "segmentation/sentence", "casemap", "casemap/title", "segmentation/line", "segmentation/line/styles", "collation", "collation/types", "bidi"])
         // The time zones: 639 identifiers, 359 zones with rules and 280 aliases, all in root. Their values are bytes.
         #expect(full.tables["zones/rules"]!.strings.count == 639 && full.tables["zones/rules"]!.entries.keys.sorted() == ["und"])
         #expect(full.tables["zones/rules"]!.entries["und"]!.keys.filter { $0 >> 16 == 0 }.count == 359)
