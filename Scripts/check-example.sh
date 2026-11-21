@@ -1,13 +1,26 @@
 #!/bin/bash
 # Runs the tool on the example app, in the cases that an app developer meets.
 # It writes Verification/example.txt. Usage: Scripts/check-example.sh
+# It fails (exit code 1) when a build that should work fails, or a build that should fail works.
 cd "$(dirname "$0")/.."
 ROOT=$PWD
 plain() { sed 's/\x1b\[[0-9;]*m//g'; }
 swift build 2>&1 | plain | grep -E "error|Build complete"
+[ "${PIPESTATUS[0]}" -eq 0 ] || { echo "FAILED: the build of the library"; exit 1; }
 TOOL=$ROOT/.build/debug/icu4s-data
 tool() { local package=$1; shift; $TOOL "$@" --package "$package" --data-target DemoAppICUData; }
-build() { (cd "$1" && swift build -c release 2>&1 | plain | grep -E 'Undefined symbols|^  "_|Build complete|error: [^L]' | grep -v 'linker command failed' | sed 's/ ([0-9.]* sec)//' | cut -c1-150 | head -6); }
+FAILURES=()
+# The release build of an app, with the lines that matter of its output; $? is the exit code of the build.
+build_quietly() {
+    local out status
+    out=$(cd "$1" && swift build -c release 2>&1); status=$?
+    printf '%s\n' "$out" | plain | grep -E 'Undefined symbols|^  "_|Build complete|error: [^L]' | grep -v 'linker command failed' | sed 's/ ([0-9.]* sec)//' | cut -c1-150 | head -6
+    return $status
+}
+# A build that must work.
+build() { build_quietly "$1" || { echo "FAILED: the build of $1"; FAILURES+=("the build of $1 failed"); }; }
+# A build that must fail (the case shows the error that an app developer gets).
+build_fails() { if build_quietly "$1"; then echo "FAILED: the build of $1 worked, and should not"; FAILURES+=("the build of $1 worked, and should not"); fi; }
 copy_app() { rm -rf "work/$1" && rsync -a --exclude .build Examples/DemoApp/ "work/$1/"; }
 mkdir -p work
 exec > >(tee Verification/example.txt) 2>&1
@@ -24,7 +37,7 @@ echo; echo "== 2. The code starts to use the Japanese calendar, and nobody runs 
 copy_app StaleApp
 echo 'show(DateNames.table.names(for: .japanese, in: .ja))' >> work/StaleApp/Sources/DemoApp/main.swift
 echo "-- the normal build"
-build work/StaleApp
+build_fails work/StaleApp
 echo "-- the check for CI"
 tool work/StaleApp check; echo "exit code: $?"
 echo "-- the update, then the build"
@@ -69,7 +82,7 @@ copy_app MixedApp
 echo '{"locales": ["fr"]}' > work/MixedApp/icu-data.json
 tool work/MixedApp update > /dev/null
 cp Examples/DemoApp/Sources/DemoAppICUData/dates_names.c work/MixedApp/Sources/DemoAppICUData/dates_names.c
-(cd work/MixedApp && swift build 2>&1 | plain | grep -E 'error' | head -3)
+(cd work/MixedApp && swift build 2>&1 | plain | grep -E 'error' | head -3; exit "${PIPESTATUS[0]}") || { echo "FAILED: the debug build of work/MixedApp"; FAILURES+=("the debug build of work/MixedApp failed"); }
 echo "the debug build says: $(work/MixedApp/.build/debug/DemoApp 2>&1 | grep -o 'Precondition failed.*' | head -1)"
 
 echo; echo "== 7. An app that names a calendar of the product Calendars =="
@@ -77,7 +90,7 @@ copy_app HebrewApp
 echo 'show(DateFormat.tables.formatter(date: .full, calendar: .hebrew, in: .de))' >> work/HebrewApp/Sources/DemoApp/main.swift
 tool work/HebrewApp update | grep -E '^  [+~]|in total'
 echo "-- without the product: the function of the calendar is missing"
-build work/HebrewApp
+build_fails work/HebrewApp
 echo "-- with the product in the dependencies of the app"
 sed -i '' 's|dependencies: \[.product(name: "Core", package: "icu4s"), .product(name: "DatePatterns", package: "icu4s"), "DemoAppICUData"\]|dependencies: [.product(name: "Core", package: "icu4s"), .product(name: "DatePatterns", package: "icu4s"), .product(name: "Calendars", package: "icu4s"), "DemoAppICUData"]|' work/HebrewApp/Package.swift
 build work/HebrewApp
@@ -209,3 +222,10 @@ work/FieldSetApp/.build/release/DemoApp ja JPY kilometer-per-hour Asia/Tokyo | t
 echo "-- values that the data does not have: a zone, a unit, a locale"
 work/FieldSetApp/.build/release/DemoApp en-IN INR parsec Asia/Kolkata | tail -4
 echo "the app: $(stat -f%z work/FieldSetApp/.build/release/DemoApp) bytes"
+
+if [ ${#FAILURES[@]} -gt 0 ]; then
+    echo
+    echo "FAILED: ${#FAILURES[@]} of the builds did not do what they should:"
+    printf '  %s\n' "${FAILURES[@]}"
+    exit 1
+fi
