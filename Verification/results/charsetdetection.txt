@@ -1,0 +1,2 @@
+== charsetdetection: detectAll of 2343 inputs (Verification/charset_inputs.py), 2 settings ==
+compared: 4686 lines. The same: 4686. Different: 0

@@ -44,6 +44,7 @@ from kind_bidi import Bidi  # noqa: E402
 from kind_idna import IDNA  # noqa: E402
 from kind_spoof import Spoof  # noqa: E402
 from kind_alphaindex import AlphaIndex  # noqa: E402
+from kind_charsetdetection import CharsetDetection  # noqa: E402
 import kind_properties  # noqa: E402
 from kind_region_preferences import RegionPreferences  # noqa: E402
 from kind_relative_dates import RelativeDates  # noqa: E402
@@ -96,6 +97,7 @@ SYMBOLS = {
     "idna": "icu4s_idna_v1",
     "spoof": "icu4s_spoof_v1",
     "alphaindex": "icu4s_alphaindex_v1",
+    "charsetdetection": "icu4s_charsetdetection_v1",
 }
 # The kinds of the Unicode properties (decision 132).
 SYMBOLS.update({row[1]: kind_properties.symbol(row[1]) for row in kind_properties.property_list()})
@@ -117,6 +119,7 @@ VALUES = [
     ("BidiData", "icu4s_bidi_data", "table", "The bidirectional algorithm (UAX #9)", [("table", "bidi")]),
     ("IDNAData", "icu4s_idna_data", "tables", "IDNA (UTS #46)", [("idna", "idna"), ("normalization", "normalization")]),
     ("SpoofData", "icu4s_spoof_data", "tables", "Spoof checking (UTS #39)", [("spoof", "spoof"), ("normalization", "normalization")]),
+    ("CharsetDetectionData", "icu4s_charset_detection_data", "table", "Charset detection", [("table", "charsetdetection")]),
     ("AlphabeticIndexData", "icu4s_alphabetic_index_data", "tables", "The alphabetic index: buckets of names",
      [("buckets", "alphaindex"), ("collation", "collation"), ("normalization", "normalization")]),
     ("CollationTables", "icu4s_collation_tables", "tables", "Collation: the order of strings in a language",
@@ -177,7 +180,7 @@ def pack(args):
     segmentation = Segmentation(os.path.join(os.path.dirname(args.unidata), "brkitr"), args.brk)
     kinds += [segmentation, SegmentationOther(segmentation, "segmentation/word"), SegmentationOther(segmentation, "segmentation/sentence"),
               SegmentationOther(segmentation, "segmentation/line"), SegmentationOther(segmentation, "segmentation/line/styles")]
-    kinds += [CaseMap(os.path.dirname(os.path.dirname(args.unidata)), args.unidata), CaseMapTitle(args.unidata), Collation(args.collation), CollationTypes(args.collation), Bidi(args.unidata), IDNA(), Spoof(), AlphaIndex()] + kind_properties.kinds()
+    kinds += [CaseMap(os.path.dirname(os.path.dirname(args.unidata)), args.unidata), CaseMapTitle(args.unidata), Collation(args.collation), CollationTypes(args.collation), Bidi(args.unidata), IDNA(), Spoof(), AlphaIndex(), CharsetDetection()] + kind_properties.kinds()
     for locale, root in cldr.main_files(args.cldr, shipped):
         for kind in kinds:
             kind.read(locale, root)

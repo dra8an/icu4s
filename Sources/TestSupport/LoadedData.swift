@@ -13,6 +13,7 @@ import Bidi
 import IDNA
 import Spoof
 import AlphabeticIndexes
+import CharsetDetection
 import UnicodeProperties
 import DatePatterns
 import DataKit
@@ -110,6 +111,7 @@ public final class LoadedData: @unchecked Sendable {
         AlphabeticIndexData(buckets: UnsafePointer(tables["alphaindex"]!), collation: UnsafePointer(tables["collation"]!),
                             normalization: UnsafePointer(tables["normalization"]!), locales: UnsafePointer(list))
     }
+    public var charsetDetectionData: CharsetDetectionData { CharsetDetectionData(table: UnsafePointer(tables["charsetdetection"]!), locales: UnsafePointer(list)) }
     public var spoofData: SpoofData { SpoofData(spoof: UnsafePointer(tables["spoof"]!), normalization: UnsafePointer(tables["normalization"]!), locales: UnsafePointer(list)) }
     public var idnaData: IDNAData { IDNAData(idna: UnsafePointer(tables["idna"]!), normalization: UnsafePointer(tables["normalization"]!), locales: UnsafePointer(list)) }
     public var bidiData: BidiData { BidiData(table: UnsafePointer(tables["bidi"]!), locales: UnsafePointer(list)) }

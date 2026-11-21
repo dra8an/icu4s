@@ -15,6 +15,7 @@ import Bidi
 import IDNA
 import Spoof
 import AlphabeticIndexes
+import CharsetDetection
 import UnicodeProperties
 import UnicodeSets
 import DataKit
@@ -490,6 +491,22 @@ case "alphaindex":
         let index = data.alphabeticIndexData.index(inLocaleIdentifier: locale)
         out += "\(locale)\tlabels\t\(zip(index.labels, index.labelTypes).map { "\($0)|\($1.rawValue)" }.joined(separator: " "))\n"
         for (n, name) in names.enumerated() { out += "\(locale)\t\(n + 1)\t\(index.bucketIndex(of: name))\n" }
+        if out.utf8.count > 1 << 16 { print(out, terminator: ""); out = "" }
+    }
+    print(out, terminator: "")
+
+case "charsetdetection":
+    // icu4s-verify charsetdetection      standard input: hexadecimal bytes on each line (see Verification/oracle/icu_charsetdetection.cpp)
+    let detectors = [("default", data.charsetDetectionData.detector()), ("strip", data.charsetDetectionData.detector(stripTags: true))]
+    var number = 0
+    var out = ""
+    while let line = readLine() {
+        number += 1
+        let bytes = line.split(separator: " ").map { UInt8($0, radix: 16)! }
+        for (name, detector) in detectors {
+            let matches = detector.detectAll(bytes)
+            out += "\(number)\t\(name)\t\(matches.isEmpty ? "none" : matches.map { "\($0.name)|\($0.language ?? "")|\($0.confidence)" }.joined(separator: " "))\n"
+        }
         if out.utf8.count > 1 << 16 { print(out, terminator: ""); out = "" }
     }
     print(out, terminator: "")

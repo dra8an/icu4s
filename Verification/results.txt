@@ -537,3 +537,7 @@ compared: 20000 lines. The same: 20000. Different: 0
 ######## alphaindex
 == alphaindex: the labels of every locale and the buckets of 57 names (Verification/alphaindex-names.txt) ==
 compared: 58000 lines. The same: 58000. Different: 0
+
+######## charsetdetection
+== charsetdetection: detectAll of 2343 inputs (Verification/charset_inputs.py), 2 settings ==
+compared: 4686 lines. The same: 4686. Different: 0
