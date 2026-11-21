@@ -9,9 +9,9 @@ public enum Registry {
     /// The functions of the calendars. They are code of the library, not data: the tool passes over them.
     public static let calendarFunctionPrefix = "icu4s_fields_"
 
-    public static let kindCodes: [String: Int] = ["names/regions": 1, "dates/names": 2, "numbers": 3, "dates/patterns": 4, "zones/rules": 5, "zones/names": 6, "plurals": 7, "numbers/compact": 8, "currencies": 9, "units": 10, "units/conversion": 11, "names/languages": 12, "names/scripts": 13, "names/locales": 14, "converters": 15, "converters/names": 16, "dates/relative": 17, "dates/intervals": 18, "regions/preferences": 19, "lists": 20, "normalization": 21, "normalization/compat": 22, "segmentation/grapheme": 23, "segmentation/word": 24, "segmentation/sentence": 25, "casemap": 26, "casemap/title": 27, "segmentation/line": 28, "segmentation/line/styles": 29, "collation": 30, "collation/types": 31, "bidi": 32, "idna": 33, "spoof": 34, "alphaindex": 35, "charsetdetection": 36].merging(propertyKindCodes) { own, _ in own }
+    public static let kindCodes: [String: Int] = ["names/regions": 1, "dates/names": 2, "numbers": 3, "dates/patterns": 4, "zones/rules": 5, "zones/names": 6, "plurals": 7, "numbers/compact": 8, "currencies": 9, "units": 10, "units/conversion": 11, "names/languages": 12, "names/scripts": 13, "names/locales": 14, "converters": 15, "converters/names": 16, "dates/relative": 17, "dates/intervals": 18, "regions/preferences": 19, "lists": 20, "normalization": 21, "normalization/compat": 22, "segmentation/grapheme": 23, "segmentation/word": 24, "segmentation/sentence": 25, "casemap": 26, "casemap/title": 27, "segmentation/line": 28, "segmentation/line/styles": 29, "collation": 30, "collation/types": 31, "bidi": 32, "idna": 33, "spoof": 34, "alphaindex": 35, "charsetdetection": 36, "gender": 37].merging(propertyKindCodes) { own, _ in own }
     public static let kindNames: [Int: String] = Dictionary(uniqueKeysWithValues: kindCodes.map { ($1, $0) })
-    public static let keySizes: [String: Int] = ["names/regions": 2, "dates/names": 4, "numbers": 4, "dates/patterns": 4, "zones/rules": 4, "zones/names": 4, "plurals": 2, "numbers/compact": 4, "currencies": 4, "units": 4, "units/conversion": 4, "names/languages": 4, "names/scripts": 4, "names/locales": 4, "converters": 4, "converters/names": 4, "dates/relative": 4, "dates/intervals": 4, "regions/preferences": 2, "lists": 2, "normalization": 2, "normalization/compat": 2, "segmentation/grapheme": 2, "segmentation/word": 2, "segmentation/sentence": 2, "casemap": 2, "casemap/title": 2, "segmentation/line": 2, "segmentation/line/styles": 2, "collation": 2, "collation/types": 2, "bidi": 2, "idna": 2, "spoof": 2, "alphaindex": 2, "charsetdetection": 2].merging(propertyKeySizes) { own, _ in own }
+    public static let keySizes: [String: Int] = ["names/regions": 2, "dates/names": 4, "numbers": 4, "dates/patterns": 4, "zones/rules": 4, "zones/names": 4, "plurals": 2, "numbers/compact": 4, "currencies": 4, "units": 4, "units/conversion": 4, "names/languages": 4, "names/scripts": 4, "names/locales": 4, "converters": 4, "converters/names": 4, "dates/relative": 4, "dates/intervals": 4, "regions/preferences": 2, "lists": 2, "normalization": 2, "normalization/compat": 2, "segmentation/grapheme": 2, "segmentation/word": 2, "segmentation/sentence": 2, "casemap": 2, "casemap/title": 2, "segmentation/line": 2, "segmentation/line/styles": 2, "collation": 2, "collation/types": 2, "bidi": 2, "idna": 2, "spoof": 2, "alphaindex": 2, "charsetdetection": 2, "gender": 2].merging(propertyKeySizes) { own, _ in own }
     public static let kindSymbols: [String: String] = [
         "names/regions": "icu4s_names_regions_v1",
         "dates/names": "icu4s_dates_names_v1",
@@ -49,6 +49,7 @@ public enum Registry {
         "spoof": "icu4s_spoof_v1",
         "alphaindex": "icu4s_alphaindex_v1",
         "charsetdetection": "icu4s_charsetdetection_v1",
+        "gender": "icu4s_gender_v1",
     ].merging(propertySymbols) { own, _ in own }
     /// The kinds that a cut can limit to some converters.
     public static let converterKinds: Set<String> = ["converters"]
@@ -295,6 +296,7 @@ public enum Registry {
         "spoof": (false, []),
         "alphaindex": (true, []),
         "charsetdetection": (false, []),
+        "gender": (true, []),
         "zones/names": (true, ["zone"]),
         "zones/rules": (false, ["zone", "zone-recent"]),
         // The key type of collation: the collation types of the app; one other than "standard" brings the kind

@@ -16,6 +16,7 @@ import IDNA
 import Spoof
 import AlphabeticIndexes
 import CharsetDetection
+import Gender
 import UnicodeProperties
 import UnicodeSets
 import DataKit
@@ -508,6 +509,19 @@ case "charsetdetection":
             out += "\(number)\t\(name)\t\(matches.isEmpty ? "none" : matches.map { "\($0.name)|\($0.language ?? "")|\($0.confidence)" }.joined(separator: " "))\n"
         }
         if out.utf8.count > 1 << 16 { print(out, terminator: ""); out = "" }
+    }
+    print(out, terminator: "")
+
+case "gender":
+    // icu4s-verify gender      standard input: one locale on each line (see Verification/oracle/icu_gender.cpp)
+    let lists = ["", "m", "f", "o", "mm", "ff", "oo", "mf", "fm", "mo", "fo", "om", "of", "mmf", "ffm", "fff", "mmm", "fmo"]
+    var out = ""
+    while let locale = readLine() {
+        let info = data.genderData.genderInfo(inLocaleIdentifier: locale)
+        for list in lists {
+            let genders = list.map { $0 == "m" ? Gender.male : $0 == "f" ? .female : .other }
+            out += "\(locale)\t\(list.isEmpty ? "-" : list)\t\(info.listGender(genders).rawValue)\n"
+        }
     }
     print(out, terminator: "")
 

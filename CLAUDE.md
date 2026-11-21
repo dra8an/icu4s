@@ -63,7 +63,7 @@ python3 -I -B DataBuild/build.py pack --cldr work/cldr/common --out Data/full.pa
 python3 -I -B DataBuild/build.py header --pack Data/full.pack --out Sources/CData/include/CData.h
 python3 -I -B DataBuild/cut_reference.py              # Tests/Golden/cuts.json: the reference cuts that both tools must match
 Scripts/verify-icu4c.sh [component...]                # the comparison with ICU4C, one or more components; none: all (~10 min)
-Scripts/verify-icu4c.sh --list                        # the components: dates (1.5 min), zones (1.5), numbers (2.5), units (2), names (3), converters (4.5), lists (3 s), normalization (20 s), segmentation (3 s), casemap (35 s), collation (10 s), bidi (5 s), properties (5 s), unicodeset (15 s), idna (5 s), spoof (5 s), alphaindex (5 s), charsetdetection (5 s)
+Scripts/verify-icu4c.sh --list                        # the components: dates (1.5 min), zones (1.5), numbers (2.5), units (2), names (3), converters (4.5), lists (3 s), normalization (20 s), segmentation (3 s), casemap (35 s), collation (10 s), bidi (5 s), properties (5 s), unicodeset (15 s), idna (5 s), spoof (5 s), alphaindex (5 s), charsetdetection (5 s), gender (2 s)
 Scripts/check-example.sh                              # the tool on example apps (~3 min). It writes Verification/example.txt; exit code 1 when a build does not do what it should
 python3 -I -B Verification/icu4c_test_audit.py <icu4c/source> > Verification/icu4c-test-audit.tsv   # every ICU4C test of the components and what covers it
 ```

@@ -48,6 +48,7 @@ extern const uint8_t icu4s_idna_v1[];   // idna
 extern const uint8_t icu4s_spoof_v1[];   // spoof
 extern const uint8_t icu4s_alphaindex_v1[];   // alphaindex
 extern const uint8_t icu4s_charsetdetection_v1[];   // charsetdetection
+extern const uint8_t icu4s_gender_v1[];   // gender
 extern const uint8_t icu4s_properties_Alpha_v1[];   // properties/Alpha
 extern const uint8_t icu4s_properties_AHex_v1[];   // properties/AHex
 extern const uint8_t icu4s_properties_Bidi_C_v1[];   // properties/Bidi_C
@@ -211,6 +212,10 @@ static inline icu4s_spoof_data icu4s_spoof_data_tables(void) ICU4S_NAME("getter:
 // Charset detection: charsetdetection.
 typedef struct ICU4S_NAME("CharsetDetectionData") icu4s_charset_detection_data { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_charset_detection_data;
 static inline icu4s_charset_detection_data icu4s_charset_detection_data_table(void) ICU4S_NAME("getter:CharsetDetectionData.table()") { icu4s_charset_detection_data value = { icu4s_charsetdetection_v1, icu4s_locales_v1 }; return value; }
+
+// The gender of a list of persons: gender.
+typedef struct ICU4S_NAME("GenderData") icu4s_gender_data { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_gender_data;
+static inline icu4s_gender_data icu4s_gender_data_table(void) ICU4S_NAME("getter:GenderData.table()") { icu4s_gender_data value = { icu4s_gender_v1, icu4s_locales_v1 }; return value; }
 
 // The alphabetic index: buckets of names: alphaindex, collation, normalization.
 typedef struct ICU4S_NAME("AlphabeticIndexData") icu4s_alphabetic_index_data { const uint8_t * _Nonnull buckets; const uint8_t * _Nonnull collation; const uint8_t * _Nonnull normalization; const uint8_t * _Nonnull locales; } icu4s_alphabetic_index_data;

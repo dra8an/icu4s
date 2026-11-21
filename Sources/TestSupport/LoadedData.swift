@@ -14,6 +14,7 @@ import IDNA
 import Spoof
 import AlphabeticIndexes
 import CharsetDetection
+import Gender
 import UnicodeProperties
 import DatePatterns
 import DataKit
@@ -112,6 +113,7 @@ public final class LoadedData: @unchecked Sendable {
                             normalization: UnsafePointer(tables["normalization"]!), locales: UnsafePointer(list))
     }
     public var charsetDetectionData: CharsetDetectionData { CharsetDetectionData(table: UnsafePointer(tables["charsetdetection"]!), locales: UnsafePointer(list)) }
+    public var genderData: GenderData { GenderData(table: UnsafePointer(tables["gender"]!), locales: UnsafePointer(list)) }
     public var spoofData: SpoofData { SpoofData(spoof: UnsafePointer(tables["spoof"]!), normalization: UnsafePointer(tables["normalization"]!), locales: UnsafePointer(list)) }
     public var idnaData: IDNAData { IDNAData(idna: UnsafePointer(tables["idna"]!), normalization: UnsafePointer(tables["normalization"]!), locales: UnsafePointer(list)) }
     public var bidiData: BidiData { BidiData(table: UnsafePointer(tables["bidi"]!), locales: UnsafePointer(list)) }

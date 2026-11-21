@@ -471,7 +471,7 @@ The user's instructions: the areas of ICU4C that are not started, each in a modu
 - [x] M4 (2026-11-21, decision 135). Spoof checking (UTS #39) ported from ICU4C in the module `Spoof`, the kind `spoof` (95 KB). 20,000 lines against ICU4C: the same. An app: +193 KB.
 - [x] M5 (2026-11-21, decision 136). The alphabetic index: the module `AlphabeticIndexes`, ICU4C's buckets of each locale as data (the kind `alphaindex`, 125 KB). 58,000 lines against ICU4C: the same. A collation finding (Hangul after a contraction) documented.
 - [x] M6 (2026-11-21, decision 137). Charset detection ported from ICU4C in the module `CharsetDetection`, ICU4C's tables as the kind `charsetdetection` (12 KB). 4,686 lines against ICU4C: the same. An app: +52 KB.
-- [ ] M7. The gender of lists.
+- [x] M7 (2026-11-21, decision 138). The gender of lists: the module `Gender`, the kind `gender` (CLDR's genderList). 18,000 lines against ICU4C: the same.
 - [ ] M8. Message formatting.
 - [ ] M9. Transliteration.
 - [ ] M10. Regular expressions.
