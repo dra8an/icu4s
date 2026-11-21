@@ -458,3 +458,21 @@ The user's instructions: "you dont stop until all of that is done. if you get bl
 - [x] N5 (2026-11-20, decision 128). Line breaking: `LineSegmenter` on the engine of N3, the kinds segmentation/line (the default style) and segmentation/line/styles (the others). Against ICU4C in every locale: the same; LineBreakTest.txt and ICU4C's 144 line cases pass. An app: +36 KB.
 - [x] N6 (2026-11-20, decision 129). Collation: the engine of the user's branch in the module `Collation` (search apart in `CollationSearch`), on ICU4C 80's data: the kinds `collation` (root 602 KB, the default tailoring of each locale) and `collation/types` (ICU4C's 14 types, cut by type). Against ICU4C's sort keys and ucol_strcoll in every locale and 459 typed identifiers (711,992 lines): the same. A bug of the branch found and fixed (fast Latin for en-US-POSIX and the search types). UCA conformance, collationtest.txt, riwords.txt ported. An app that compares: +826 KB (602 KB root data; question 1 of decision 129).
 
+## New components 2 (the unattended run from 2026-11-21; decision 130)
+
+The user's instructions: the areas of ICU4C that are not started, each in a module that is easy to separate from the main ones; "Dont touch current modules"; not the tests of formatting and locales; decide when stuck.
+
+**Existing modules touched:** none. Shared lists only: Package.swift, the data tool's registry and module list, `tables.py`, `build.py`, TestSupport, icu4s-verify, the verify script, `dead-code.py`, the reference cuts; `DataBuild/compact_trie.py` got an optional parameter (decision 131; the output of the other kinds is the same).
+
+- [x] M1 (2026-11-21, decision 131). Bidi: UAX #9 in the module `Bidi`, the kind `bidi` (19.5 KB). BidiTest.txt and BidiCharacterTest.txt: all pass. Against ICU4C's ubidi, 60,000 lines: the same but 84 (2 behaviors of ICU4C, known-differences.md). An app: +54.5 KB.
+- [ ] M2. Unicode properties and sets.
+- [ ] M3. IDNA (UTS #46) and StringPrep.
+- [ ] M4. Spoof checking and confusables.
+- [ ] M5. The alphabetic index.
+- [ ] M6. Charset detection.
+- [ ] M7. The gender of lists.
+- [ ] M8. Message formatting.
+- [ ] M9. Transliteration.
+- [ ] M10. Regular expressions.
+- [ ] M11. The areas not applicable by design, in the audit.
+

@@ -43,6 +43,7 @@ extern const uint8_t icu4s_segmentation_line_v1[];   // segmentation/line
 extern const uint8_t icu4s_segmentation_line_styles_v1[];   // segmentation/line/styles
 extern const uint8_t icu4s_collation_v1[];   // collation
 extern const uint8_t icu4s_collation_types_v1[];   // collation/types
+extern const uint8_t icu4s_bidi_v1[];   // bidi
 
 // The display names of regions: names/regions.
 typedef struct ICU4S_NAME("RegionNames") icu4s_display_names { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_display_names;
@@ -83,6 +84,10 @@ static inline icu4s_line_style_segmentation icu4s_line_style_segmentation_tables
 // Case mapping: lower case, upper case, folding: casemap.
 typedef struct ICU4S_NAME("CaseMapData") icu4s_case_map_data { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_case_map_data;
 static inline icu4s_case_map_data icu4s_case_map_data_table(void) ICU4S_NAME("getter:CaseMapData.table()") { icu4s_case_map_data value = { icu4s_casemap_v1, icu4s_locales_v1 }; return value; }
+
+// The bidirectional algorithm (UAX #9): bidi.
+typedef struct ICU4S_NAME("BidiData") icu4s_bidi_data { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_bidi_data;
+static inline icu4s_bidi_data icu4s_bidi_data_table(void) ICU4S_NAME("getter:BidiData.table()") { icu4s_bidi_data value = { icu4s_bidi_v1, icu4s_locales_v1 }; return value; }
 
 // Collation: the order of strings in a language: collation, normalization.
 typedef struct ICU4S_NAME("CollationTables") icu4s_collation_tables { const uint8_t * _Nonnull collation; const uint8_t * _Nonnull normalization; const uint8_t * _Nonnull locales; } icu4s_collation_tables;

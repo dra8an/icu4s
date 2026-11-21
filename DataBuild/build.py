@@ -40,6 +40,7 @@ from kind_normalization import Normalization, NormalizationCompat  # noqa: E402
 from kind_segmentation import Segmentation, SegmentationOther  # noqa: E402
 from kind_casemap import CaseMap, CaseMapTitle  # noqa: E402
 from kind_collation import Collation, CollationTypes  # noqa: E402
+from kind_bidi import Bidi  # noqa: E402
 from kind_region_preferences import RegionPreferences  # noqa: E402
 from kind_relative_dates import RelativeDates  # noqa: E402
 from kind_date_intervals import DateIntervals  # noqa: E402
@@ -87,6 +88,7 @@ SYMBOLS = {
     "segmentation/line/styles": "icu4s_segmentation_line_styles_v1",
     "collation": "icu4s_collation_v1",
     "collation/types": "icu4s_collation_types_v1",
+    "bidi": "icu4s_bidi_v1",
 }
 # The values that app code names: (Swift type, C type, Swift name of the value, what it is, [(field, kind)]).
 # A value refers to the tables of its kinds and to the list of locales.
@@ -103,6 +105,7 @@ VALUES = [
     ("LineStyleSegmentation", "icu4s_line_style_segmentation", "tables", "Lines in the styles of ICU4C's lb and lw keywords",
      [("line", "segmentation/line"), ("styles", "segmentation/line/styles")]),
     ("CaseMapData", "icu4s_case_map_data", "table", "Case mapping: lower case, upper case, folding", [("table", "casemap")]),
+    ("BidiData", "icu4s_bidi_data", "table", "The bidirectional algorithm (UAX #9)", [("table", "bidi")]),
     ("CollationTables", "icu4s_collation_tables", "tables", "Collation: the order of strings in a language",
      [("collation", "collation"), ("normalization", "normalization")]),
     ("CollationTypeTables", "icu4s_collation_type_tables", "tables", "Collation types other than the default: \"de-u-co-phonebk\", \"zh-u-co-stroke\"",
@@ -160,7 +163,7 @@ def pack(args):
     segmentation = Segmentation(os.path.join(os.path.dirname(args.unidata), "brkitr"), args.brk)
     kinds += [segmentation, SegmentationOther(segmentation, "segmentation/word"), SegmentationOther(segmentation, "segmentation/sentence"),
               SegmentationOther(segmentation, "segmentation/line"), SegmentationOther(segmentation, "segmentation/line/styles")]
-    kinds += [CaseMap(os.path.dirname(os.path.dirname(args.unidata)), args.unidata), CaseMapTitle(args.unidata), Collation(args.collation), CollationTypes(args.collation)]
+    kinds += [CaseMap(os.path.dirname(os.path.dirname(args.unidata)), args.unidata), CaseMapTitle(args.unidata), Collation(args.collation), CollationTypes(args.collation), Bidi(args.unidata)]
     for locale, root in cldr.main_files(args.cldr, shipped):
         for kind in kinds:
             kind.read(locale, root)

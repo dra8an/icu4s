@@ -5,7 +5,7 @@
 #
 # Usage: Scripts/verify-icu4c.sh [component...]      no component: all of them
 #        Scripts/verify-icu4c.sh --list               the components, and what each compares
-# The components: dates zones numbers units names converters lists normalization segmentation casemap collation.
+# The components: dates zones numbers units names converters lists normalization segmentation casemap collation bidi.
 # The ICU4C install must have its full data. The defaults are the build of experiment 02; to use another one, set
 # ICU (the prefix of the install) and ICU_DATA (the data folder of the ICU source), and ICU_CNV (the folder of the .cnv
 # files of its data build).
@@ -14,7 +14,7 @@ cd "$(dirname "$0")/.."
 ICU=${ICU:-experiments/02-icu4c-manifest/work/icu-full}
 ICU_DATA=${ICU_DATA:-experiments/02-icu4c-manifest/work/src/icu4c/source/data}
 W=work/verify
-ALL="dates zones numbers units names converters lists normalization segmentation casemap collation"
+ALL="dates zones numbers units names converters lists normalization segmentation casemap collation bidi"
 
 if [ "$1" = "--list" ]; then
     cat <<'END'
@@ -35,6 +35,7 @@ normalization  NFC, NFD, NFKC, NFKD of every code point alone, and of every text
 segmentation  grapheme clusters, words (with rule statuses), sentences of the texts of segment-texts.txt, in every locale.
 casemap     lower, upper, title case and folding of every code point alone (root), and of casemap-texts.txt in every locale.
 collation   the sort keys of the strings of collation-strings.txt with 8 sets of options, in every locale.
+bidi        the levels and the visual order of 20,000 random texts (Verification/bidi_texts.py) in 3 directions.
 END
     exit 0
 fi
@@ -735,6 +736,17 @@ icu $W/icu_collation Verification/collation-strings.txt < Verification/collation
 python3 -I -B Verification/compare_lines.py $W/collate-types-swift.txt $W/collate-types-icu.txt --show 10
 printf "en\nde\nsv\nes\nja\nzh\nzh-Hant\nko\nth\ntr\n" | icu $W/icu_collation Verification/collation-strings.txt > Tests/Golden/collation-icu4c.txt
 } | tee Verification/results/collation.txt
+}
+
+bidi() {
+oracle icu_bidi.cpp "$ICUUC"
+{
+python3 -I -B Verification/bidi_texts.py 20000 > $W/bidi-texts.txt
+echo "== bidi: the paragraphs, levels and visual order of $(wc -l < $W/bidi-texts.txt | tr -d ' ') random texts (Verification/bidi_texts.py), 3 directions =="
+$VERIFY bidi < $W/bidi-texts.txt > $W/bidi-swift.txt
+icu $W/icu_bidi < $W/bidi-texts.txt > $W/bidi-icu.txt
+python3 -I -B Verification/compare_bidi.py $W/bidi-swift.txt $W/bidi-icu.txt --show 10
+} | tee Verification/results/bidi.txt
 }
 
 # ---------------------------------------------------------------------------------------------------- run

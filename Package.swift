@@ -15,6 +15,7 @@ let package = Package(
         .library(name: "Segmentation", targets: ["Segmentation"]),
         .library(name: "CaseMapping", targets: ["CaseMapping"]),
         .library(name: "Collation", targets: ["Collation"]),
+        .library(name: "Bidi", targets: ["Bidi"]),
         .library(name: "Calendars", targets: ["Calendars"]),
         .library(name: "Numbers", targets: ["Numbers"]),
         .library(name: "CompactNumbers", targets: ["CompactNumbers"]),
@@ -59,6 +60,8 @@ let package = Package(
         .target(name: "CaseMapping", dependencies: ["Core", "CData"]),
         // Collation, ported from the user's collation branch of swift-foundation (decision 129).
         .target(name: "Collation", dependencies: ["Core", "CData", "Normalization"]),
+        // The bidirectional algorithm (decision 131); new components of 2026-11-21 are modules of their own, on Core only.
+        .target(name: "Bidi", dependencies: ["Core", "CData"]),
         // The search with a collator (decision 129): apart, so that an app that only compares does not get it.
         .target(name: "CollationSearch", dependencies: ["Core", "Collation"]),
         // The functions of the other calendars. An app adds this product when it names one of them.
@@ -107,11 +110,11 @@ let package = Package(
             dependencies: ["icu4s-data"]
         ),
         // For tests and for the comparison with ICU4C: the library on a data set that is loaded at run time.
-        .target(name: "TestSupport", dependencies: ["Core", "Collation", "CaseMapping", "Segmentation", "Normalization", "Lists", "DatePatterns", "Calendars", "Dates", "DateTimeFormats", "DateIntervals", "Numbers", "CompactNumbers", "Currencies", "NumberSkeletons", "NumberRanges", "RuleNumbers", "Units", "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters", "DataKit"]),
+        .target(name: "TestSupport", dependencies: ["Core", "Bidi", "Collation", "CaseMapping", "Segmentation", "Normalization", "Lists", "DatePatterns", "Calendars", "Dates", "DateTimeFormats", "DateIntervals", "Numbers", "CompactNumbers", "Currencies", "NumberSkeletons", "NumberRanges", "RuleNumbers", "Units", "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters", "DataKit"]),
         // Prints what the library gives, in the form of the ICU4C programs of Verification/oracle.
-        .executableTarget(name: "icu4s-verify", dependencies: ["Core", "Collation", "CaseMapping", "Segmentation", "Normalization", "Lists", "DatePatterns", "Dates", "DateTimeFormats", "Numbers", "CompactNumbers", "Currencies", "NumberSkeletons", "NumberRanges", "Units", "MeasureUnits", "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters", "TestSupport", "Plurals"]),
+        .executableTarget(name: "icu4s-verify", dependencies: ["Core", "Bidi", "Collation", "CaseMapping", "Segmentation", "Normalization", "Lists", "DatePatterns", "Dates", "DateTimeFormats", "Numbers", "CompactNumbers", "Currencies", "NumberSkeletons", "NumberRanges", "Units", "MeasureUnits", "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters", "TestSupport", "Plurals"]),
         .testTarget(name: "DataKitTests", dependencies: ["DataKit"]),
         .testTarget(name: "LibraryTests", dependencies: ["Core", "Collation", "CaseMapping", "Segmentation", "Normalization", "Lists", "DatePatterns", "Dates", "DateTimeFormats", "Numbers", "CompactNumbers", "Currencies", "NumberSkeletons", "NumberRanges", "RuleNumbers", "Units", "MeasureUnits", "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters", "DataKit", "TestSupport", "Plurals"]),
-        .testTarget(name: "PortedTests", dependencies: ["Core", "CollationSearch", "Collation", "CaseMapping", "Segmentation", "Normalization", "Lists", "DatePatterns", "Dates", "DateTimeFormats", "Numbers", "CompactNumbers", "Currencies", "NumberSkeletons", "NumberRanges", "RuleNumbers", "Units", "MeasureUnits", "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters", "DataKit", "TestSupport"]),
+        .testTarget(name: "PortedTests", dependencies: ["Core", "Bidi", "CollationSearch", "Collation", "CaseMapping", "Segmentation", "Normalization", "Lists", "DatePatterns", "Dates", "DateTimeFormats", "Numbers", "CompactNumbers", "Currencies", "NumberSkeletons", "NumberRanges", "RuleNumbers", "Units", "MeasureUnits", "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters", "DataKit", "TestSupport"]),
     ]
 )

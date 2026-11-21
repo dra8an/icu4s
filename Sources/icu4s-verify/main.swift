@@ -11,6 +11,7 @@ import Normalization
 import Segmentation
 import CaseMapping
 import Collation
+import Bidi
 import Plurals
 import DatePatterns
 import Numbers
@@ -369,6 +370,35 @@ case "fieldset-ranges":
         }
         print(out, terminator: "")
     }
+case "bidi":
+    // icu4s-verify bidi      standard input: one text on each line, as hexadecimal code points
+    // What the module Bidi gives in 3 directions (see Verification/oracle/icu_bidi.cpp): the paragraphs, the levels of
+    // each paragraph as a line ("x" for what X9 removes), the visual order of each paragraph without those.
+    let resolver = data.bidiData.resolver()
+    let properties = data.bidiData.properties
+    var number = 0
+    var out = ""
+    while let line = readLine() {
+        number += 1
+        var scalars = String.UnicodeScalarView()
+        for hex in line.split(separator: " ") { scalars.append(Unicode.Scalar(UInt32(hex, radix: 16)!)!) }
+        let removed = scalars.map { properties.bidiClass($0.value).isRemovedByX9 }
+        for (name, direction) in [("ltr", BidiDirection.leftToRight), ("rtl", .rightToLeft), ("auto", .auto)] {
+            let text = resolver.resolve(String(scalars), direction: direction)
+            var levels: [String] = [], order: [String] = []
+            for paragraph in text.paragraphs {
+                for (offset, level) in text.lineLevels(paragraph.range).enumerated() {
+                    levels.append(removed[paragraph.range.lowerBound + offset] ? "x" : String(level))
+                }
+                order += text.visualOrder(paragraph.range).filter { !removed[$0] }.map(String.init)
+            }
+            let paragraphs = text.paragraphs.map { "\($0.range.lowerBound)-\($0.range.upperBound):\($0.level)" }.joined(separator: ",")
+            out += "\(number)\t\(name)\t\(paragraphs)\t\(levels.joined(separator: " "))\t\(order.joined(separator: " "))\n"
+        }
+        if out.utf8.count > 1 << 16 { print(out, terminator: ""); out = "" }
+    }
+    print(out, terminator: "")
+
 case "collate":
     // icu4s-verify collate <strings file>     standard input: one locale on each line
     // The sort keys of the collator of each locale with 8 sets of options (see Verification/oracle/icu_collation.cpp).

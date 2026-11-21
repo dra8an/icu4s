@@ -15,12 +15,14 @@ import struct
 TOP_SHIFT, DATA_SHIFT = 9, 4
 
 
-def pack_trie(values, buffer, small=False, top_shift=TOP_SHIFT, data_shift=DATA_SHIFT):
+def pack_trie(values, buffer, small=False, top_shift=TOP_SHIFT, data_shift=DATA_SHIFT, nibbles=None):
     """The bytes of a trie of the values (a dictionary code point -> value) and of the buffer (code points). small: at
-    most 16 distinct values, in 4 bits each, with the shifts that give the fewest bytes."""
+    most 16 distinct values, in 4 bits each, with the shifts that give the fewest bytes. nibbles False: entries of 16
+    bits with other shifts than the default (the kind bidi); None: 4 bits exactly when the shifts are not the default."""
     if small:
         return min((pack_trie(values, buffer, False, top, data) for top in (9, 10, 11, 12) for data in (4, 5, 6) if data < top), key=len)
-    nibbles = small or (top_shift, data_shift) != (TOP_SHIFT, DATA_SHIFT)
+    if nibbles is None:
+        nibbles = (top_shift, data_shift) != (TOP_SHIFT, DATA_SHIFT)
     last = max((cp for cp, value in values.items() if value), default=0)
     limit = ((last >> top_shift) + 1) << top_shift
     distinct = [0] + sorted(set(values.values()) - {0})
