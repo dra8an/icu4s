@@ -450,7 +450,7 @@ The user's instructions: "you dont stop until all of that is done. if you get bl
 - [x] N1 (2026-11-20, decision 124). Lists: the kind `lists` (14.8 KB for all locales), the module `Lists` with `ItemListFormatter` (and, or, unit; wide, short, narrow), as ICU4C's ListFormatter with its Spanish and Hebrew rules. Against ICU4C: 324,000 lines in all locales, the same but for the 7 known identifiers (decision 93). ICU4C's tests: 15 ported. An app pays 2.8 KB. `DataBuild/ppucd.py` reads ICU's preparsed Unicode data for this and the next components.
 - [x] N2 (2026-11-20, decision 125). Normalization: the kinds `normalization` (36.9 KB) and `normalization/compat` (26.9 KB), the module `Normalization` from the user's collation branch (its NFD iterator and lookups; new data from ICU4C 80, Unicode 18). NormalizationTest.txt: all pass; against ICU4C, 1,150,015 texts in 4 forms: the same. 15 ICU4C tests ported. An app with NFC: +69.6 KB.
 - [x] N3 (2026-11-20, decision 126). Segmentation: ICU4C's compiled break rules (the kinds segmentation/grapheme, /word, /sentence: 12.4, 19.9, 18.3 KB) run by a port of ICU4C's RBBI engine and UCPTrie, in the module `Segmentation`. Against ICU4C: 72,000 lines the same; Unicode's 3 break test files and ICU4C's TestExtended pass. No dictionaries.
-- [ ] N4. Case mapping.
+- [x] N4 (2026-11-20, decision 127). Case mapping: ICU4C's case data (casemap 31.9 KB) and the general categories of title casing (casemap/title 12.9 KB), a port of ucase.cpp and ustrcase.cpp in the module `CaseMapping`. Against ICU4C: 5,560,320 + 65,000 lines the same. `UTrie2` and `CompactTrie` are in `Core` now.
 - [ ] N5. Line breaking.
 - [ ] N6. Collation, from the user's branch.
 

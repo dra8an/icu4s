@@ -37,6 +37,8 @@ extern const uint8_t icu4s_normalization_compat_v1[];   // normalization/compat
 extern const uint8_t icu4s_segmentation_grapheme_v1[];   // segmentation/grapheme
 extern const uint8_t icu4s_segmentation_word_v1[];   // segmentation/word
 extern const uint8_t icu4s_segmentation_sentence_v1[];   // segmentation/sentence
+extern const uint8_t icu4s_casemap_v1[];   // casemap
+extern const uint8_t icu4s_casemap_title_v1[];   // casemap/title
 
 // The display names of regions: names/regions.
 typedef struct ICU4S_NAME("RegionNames") icu4s_display_names { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_display_names;
@@ -65,6 +67,14 @@ static inline icu4s_word_segmentation icu4s_word_segmentation_table(void) ICU4S_
 // Sentences: segmentation/sentence.
 typedef struct ICU4S_NAME("SentenceSegmentation") icu4s_sentence_segmentation { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_sentence_segmentation;
 static inline icu4s_sentence_segmentation icu4s_sentence_segmentation_table(void) ICU4S_NAME("getter:SentenceSegmentation.table()") { icu4s_sentence_segmentation value = { icu4s_segmentation_sentence_v1, icu4s_locales_v1 }; return value; }
+
+// Case mapping: lower case, upper case, folding: casemap.
+typedef struct ICU4S_NAME("CaseMapData") icu4s_case_map_data { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_case_map_data;
+static inline icu4s_case_map_data icu4s_case_map_data_table(void) ICU4S_NAME("getter:CaseMapData.table()") { icu4s_case_map_data value = { icu4s_casemap_v1, icu4s_locales_v1 }; return value; }
+
+// Title case: casemap, casemap/title.
+typedef struct ICU4S_NAME("TitleCaseMapData") icu4s_title_case_map_data { const uint8_t * _Nonnull casemap; const uint8_t * _Nonnull title; const uint8_t * _Nonnull locales; } icu4s_title_case_map_data;
+static inline icu4s_title_case_map_data icu4s_title_case_map_data_tables(void) ICU4S_NAME("getter:TitleCaseMapData.tables()") { icu4s_title_case_map_data value = { icu4s_casemap_v1, icu4s_casemap_title_v1, icu4s_locales_v1 }; return value; }
 
 // The display names of languages: names/languages.
 typedef struct ICU4S_NAME("LanguageNames") icu4s_language_names { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_language_names;

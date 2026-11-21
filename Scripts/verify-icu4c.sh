@@ -5,7 +5,7 @@
 #
 # Usage: Scripts/verify-icu4c.sh [component...]      no component: all of them
 #        Scripts/verify-icu4c.sh --list               the components, and what each compares
-# The components: dates zones numbers units names converters lists normalization segmentation.
+# The components: dates zones numbers units names converters lists normalization segmentation casemap.
 # The ICU4C install must have its full data. The defaults are the build of experiment 02; to use another one, set
 # ICU (the prefix of the install) and ICU_DATA (the data folder of the ICU source), and ICU_CNV (the folder of the .cnv
 # files of its data build).
@@ -14,7 +14,7 @@ cd "$(dirname "$0")/.."
 ICU=${ICU:-experiments/02-icu4c-manifest/work/icu-full}
 ICU_DATA=${ICU_DATA:-experiments/02-icu4c-manifest/work/src/icu4c/source/data}
 W=work/verify
-ALL="dates zones numbers units names converters lists normalization segmentation"
+ALL="dates zones numbers units names converters lists normalization segmentation casemap"
 
 if [ "$1" = "--list" ]; then
     cat <<'END'
@@ -33,6 +33,7 @@ converters  the converters with no data, those with a mapping table and those wi
 lists       lists in 9 styles (and, or, unit; wide, short, narrow), the cases of list-cases.txt, in every locale.
 normalization  NFC, NFD, NFKC, NFKD of every code point alone, and of every text of Unicode's NormalizationTest.txt.
 segmentation  grapheme clusters, words (with rule statuses), sentences of the texts of segment-texts.txt, in every locale.
+casemap     lower, upper, title case and folding of every code point alone (root), and of casemap-texts.txt in every locale.
 END
     exit 0
 fi
@@ -704,6 +705,20 @@ icu $W/icu_segment Verification/segment-texts.txt < $W/locales.txt > $W/segment-
 python3 -I -B Verification/compare_lines.py $W/segment-swift.txt $W/segment-icu.txt --show 10
 printf "en\nen-US-POSIX\nel\nde\nar\nhe\nru\nhi\n" | icu $W/icu_segment Verification/segment-texts.txt > Tests/Golden/segment-icu4c.txt
 } | tee Verification/results/segmentation.txt
+}
+
+casemap() {
+oracle icu_casemap.cpp "$I18N"
+{
+echo "== casemap: every code point alone in root; $(wc -l < Verification/casemap-texts.txt | tr -d ' ') texts (Verification/casemap-texts.txt) in every locale; 5 forms =="
+echo und | $VERIFY casemap all > $W/casemap-all-swift.txt
+echo und | icu $W/icu_casemap all > $W/casemap-all-icu.txt
+python3 -I -B Verification/compare_lines.py $W/casemap-all-swift.txt $W/casemap-all-icu.txt --show 10
+$VERIFY casemap Verification/casemap-texts.txt < $W/locales.txt > $W/casemap-swift.txt
+icu $W/icu_casemap Verification/casemap-texts.txt < $W/locales.txt > $W/casemap-icu.txt
+python3 -I -B Verification/compare_lines.py $W/casemap-swift.txt $W/casemap-icu.txt --show 10
+printf "en\ntr\naz\nlt\nel\nnl\nhy\nde\n" | icu $W/icu_casemap Verification/casemap-texts.txt > Tests/Golden/casemap-icu4c.txt
+} | tee Verification/results/casemap.txt
 }
 
 # ---------------------------------------------------------------------------------------------------- run

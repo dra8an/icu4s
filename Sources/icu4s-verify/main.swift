@@ -9,6 +9,7 @@ import Core
 import Lists
 import Normalization
 import Segmentation
+import CaseMapping
 import Plurals
 import DatePatterns
 import Numbers
@@ -367,6 +368,34 @@ case "fieldset-ranges":
         }
         print(out, terminator: "")
     }
+case "casemap":
+    // icu4s-verify casemap <texts file | all>     standard input: one locale on each line
+    // Lower case, upper case, title case (with the boundaries of the locale's WordSegmenter, as ICU4C's u_strToTitle),
+    // folding (default and Turkic) of each text, or of every code point alone ("all"); see
+    // Verification/oracle/icu_casemap.cpp. Each line of the output: locale, form, the number of the text (or the code point),
+    // the result as code points.
+    let mapper = data.caseMapData.caseMapper(), titles = data.titleCaseMapData.titlecaseMapper()
+    func hex(_ text: String) -> String { text.unicodeScalars.map { String($0.value, radix: 16, uppercase: true) }.joined(separator: " ") }
+    let all = arguments[1] == "all"
+    let texts = all ? [] : try! String(contentsOfFile: arguments[1], encoding: .utf8).split(separator: "\n").map(String.init)
+    while let locale = readLine() {
+        var out = ""
+        let words = data.wordSegmentation.segmenter(inLocaleIdentifier: locale)
+        func line(_ key: String, _ text: String) {
+            out += "\(locale)\tlower\t\(key)\t\(hex(mapper.lowercase(text, locale: locale)))\n"
+            out += "\(locale)\tupper\t\(key)\t\(hex(mapper.uppercase(text, locale: locale)))\n"
+            out += "\(locale)\ttitle\t\(key)\t\(hex(titles.titlecase(text, boundaries: words.segment(text), locale: locale)))\n"
+            out += "\(locale)\tfold\t\(key)\t\(hex(mapper.fold(text)))\n"
+            out += "\(locale)\tfoldTurkic\t\(key)\t\(hex(mapper.fold(text, turkic: true)))\n"
+        }
+        if all {
+            for value in UInt32(0)...0x10FFFF { if let scalar = Unicode.Scalar(value) { line(String(value, radix: 16, uppercase: true), String(scalar)) } }
+        } else {
+            for (number, text) in texts.enumerated() { line(String(number + 1), text) }
+        }
+        print(out, terminator: "")
+    }
+
 case "segment":
     // icu4s-verify segment <texts file>     standard input: one locale on each line
     // Grapheme clusters, words, sentences of each text (one on each line, with \n for a line break), in each locale (see

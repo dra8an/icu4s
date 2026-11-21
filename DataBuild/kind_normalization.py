@@ -15,16 +15,13 @@ normalization/compat, key 0: the compatibility data, a trie whose value is the o
     UTF-16 units (0..4) of the full compatibility decomposition (NFKD), for the code points where it differs from the
     canonical one.
 
-A trie: u32 limit (from there on, every value is 0), u32 top shift (9), u32 data shift (4), u32 count of values, u32
-count of top entries, u32 count of middle entries, u32 count of data entries, u32 count of buffer units; then u32
-values[] (the distinct values; values[0] is 0), u16 top[] (a middle block for each 2^9 code points), u16 middle[] (a data
-block for each 2^4 code points: blocks of 2^5 entries), u16 data[] (the number of a value for each code point: blocks of
-2^4 entries), u16 buffer[] (the decompositions, in UTF-16). The blocks of each level are kept once.
+A trie: the layout of DataBuild/compact_trie.py.
 """
 import os
 import struct
 
 import tables
+from compact_trie import pack_trie, trie_value, utf16  # noqa: F401  (trie_value: for checks)
 
 HANGUL_FIRST, HANGUL_LAST = 0xAC00, 0xD7A3
 
@@ -78,63 +75,6 @@ def full_decomposition(cp, mappings, fallback=None):
     for part in mapping:
         result.extend(full_decomposition(part, mappings, fallback))
     return result
-
-
-TOP_SHIFT, DATA_SHIFT = 9, 4
-
-
-def pack_trie(values, buffer):
-    """The bytes of a trie of the values (a dictionary code point -> value) and of the buffer (code points)."""
-    last = max((cp for cp, value in values.items() if value), default=0)
-    limit = ((last >> TOP_SHIFT) + 1) << TOP_SHIFT
-    distinct = [0] + sorted(set(values.values()) - {0})
-    number = {value: index for index, value in enumerate(distinct)}
-    data_blocks, middle_blocks, top, middle, data = {}, {}, [], [], []
-    for top_start in range(0, limit, 1 << TOP_SHIFT):
-        block = []
-        for start in range(top_start, top_start + (1 << TOP_SHIFT), 1 << DATA_SHIFT):
-            entries = tuple(number[values.get(cp, 0)] for cp in range(start, start + (1 << DATA_SHIFT)))
-            if entries not in data_blocks:
-                data_blocks[entries] = len(data_blocks)
-                data.extend(entries)
-            block.append(data_blocks[entries])
-        block = tuple(block)
-        if block not in middle_blocks:
-            middle_blocks[block] = len(middle_blocks)
-            middle.extend(block)
-        top.append(middle_blocks[block])
-    units = utf16(buffer)
-    assert max(top + middle + data) < 65536 and len(distinct) < 65536
-    return (struct.pack("<8I", limit, TOP_SHIFT, DATA_SHIFT, len(distinct), len(top), len(middle), len(data), len(units))
-            + struct.pack("<%dI" % len(distinct), *distinct) + struct.pack("<%dH" % len(top), *top)
-            + struct.pack("<%dH" % len(middle), *middle) + struct.pack("<%dH" % len(data), *data)
-            + struct.pack("<%dH" % len(units), *units))
-
-
-def trie_value(blob, cp):
-    """The value of a code point in the bytes of a trie (the lookup of the module Normalization, for a check)."""
-    limit, top_shift, data_shift, nv, nt, nm, nd, nb = struct.unpack_from("<8I", blob)
-    if cp >= limit:
-        return 0
-    at = 32
-    values_at, top_at = at, at + 4 * nv
-    middle_at = top_at + 2 * nt
-    data_at = middle_at + 2 * nm
-    top = struct.unpack_from("<H", blob, top_at + 2 * (cp >> top_shift))[0]
-    middle = struct.unpack_from("<H", blob, middle_at + 2 * ((top << (top_shift - data_shift)) + ((cp >> data_shift) & ((1 << (top_shift - data_shift)) - 1))))[0]
-    data = struct.unpack_from("<H", blob, data_at + 2 * ((middle << data_shift) + (cp & ((1 << data_shift) - 1))))[0]
-    return struct.unpack_from("<I", blob, values_at + 4 * data)[0]
-
-
-def utf16(code_points):
-    units = []
-    for cp in code_points:
-        if cp > 0xFFFF:
-            cp -= 0x10000
-            units.extend([0xD800 + (cp >> 10), 0xDC00 + (cp & 0x3FF)])
-        else:
-            units.append(cp)
-    return units
 
 
 def build(folder):

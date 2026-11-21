@@ -8,76 +8,13 @@
 
 import Core
 
-/// A trie of the values of code points, and its buffer of decompositions (see DataBuild/kind_normalization.py).
-package struct NormalizationTrie: @unchecked Sendable {
-    let base: UnsafeRawPointer
-    package let limit: UInt32
-    package let topShift: UInt32
-    package let dataShift: UInt32
-    let valuesAt: Int
-    package let topAt: Int
-    package let middleAt: Int
-    package let dataAt: Int
-    let bufferAt: Int
-
-    /// The trie in the bytes of a value of the data.
-    init(_ bytes: UnsafeRawBufferPointer) {
-        let base = bytes.baseAddress!
-        func u32(_ at: Int) -> Int { Int(UInt32(littleEndian: base.loadUnaligned(fromByteOffset: at, as: UInt32.self))) }
-        self.base = base
-        limit = UInt32(u32(0))
-        topShift = UInt32(u32(4))
-        dataShift = UInt32(u32(8))
-        valuesAt = 32
-        topAt = valuesAt + 4 * u32(12)
-        middleAt = topAt + 2 * u32(16)
-        dataAt = middleAt + 2 * u32(20)
-        bufferAt = dataAt + 2 * u32(24)
-        precondition(bufferAt + 2 * u32(28) == bytes.count, "the normalization data has an unknown format")
-    }
-
-    @inline(__always)
-    private func u16(_ at: Int) -> Int { Int(UInt16(littleEndian: base.loadUnaligned(fromByteOffset: at, as: UInt16.self))) }
-
-    /// The value of a code point; 0 from `limit` on.
-    @inline(__always)
-    func value(_ c: UInt32) -> UInt32 {
-        guard c < limit else { return 0 }
-        let top = u16(topAt + 2 * Int(c >> topShift))
-        let middle = u16(middleAt + 2 * ((top << Int(topShift - dataShift)) + Int((c >> dataShift) & ((1 << (topShift - dataShift)) - 1))))
-        let data = u16(dataAt + 2 * ((middle << Int(dataShift)) + Int(c & ((1 << dataShift) - 1))))
-        return UInt32(littleEndian: base.loadUnaligned(fromByteOffset: valuesAt + 4 * data, as: UInt32.self))
-    }
-
-    /// Appends the code points of `count` UTF-16 units of the buffer, from `offset` on.
-    @inline(__always)
-    func appendUnits(_ offset: Int, _ count: Int, to out: inout [UInt32]) {
-        var index = offset
-        let end = offset + count
-        while index < end {
-            let unit = UInt32(u16(bufferAt + 2 * index))
-            if unit & 0xFC00 == 0xD800, index + 1 < end {
-                out.append(0x10000 + ((unit - 0xD800) << 10) + (UInt32(u16(bufferAt + 2 * (index + 1))) - 0xDC00))
-                index += 2
-            } else {
-                out.append(unit)
-                index += 1
-            }
-        }
-    }
-
-    /// The UTF-16 unit of the buffer at an offset.
-    @inline(__always)
-    func unit(_ offset: Int) -> UInt32 { UInt32(u16(bufferAt + 2 * offset)) }
-}
-
 /// Canonical decomposition (full NFD) and the canonical combining class: the kind normalization, key 0. A value is ccc
 /// (bits 0..7), lead ccc (8..15), the length of the decomposition in UTF-16 units (16..18; 7: a Hangul syllable, by
 /// arithmetic), its offset in the buffer (19..31); 0: inert.
 package struct NormalizationData: Sendable {
-    package let trie: NormalizationTrie
+    package let trie: CompactTrie
 
-    package init(trie: NormalizationTrie) { self.trie = trie }
+    package init(trie: CompactTrie) { self.trie = trie }
 
     /// The packed value of a scalar (see above).
     @inline(__always)
@@ -147,7 +84,7 @@ package struct NormalizationData: Sendable {
 /// The full compatibility decomposition (NFKD) where it differs from the canonical one: the kind normalization/compat.
 /// A value is the offset (bits 5..31) and the length in UTF-16 units (0..4).
 package struct CompatibilityData: Sendable {
-    package let trie: NormalizationTrie
+    package let trie: CompactTrie
 
     /// True if `c` has a compatibility decomposition of its own.
     @inline(__always)
@@ -226,7 +163,7 @@ func rootValue(_ table: TableReader, _ key: Int) -> UnsafeRawBufferPointer {
 extension CanonicalNormalization {
     /// The canonical data, for normalization and for collation (which needs only NFD).
     package var data: NormalizationData {
-        NormalizationData(trie: NormalizationTrie(rootValue(TableReader(table: self.table, locales: self.locales, kind: 21, name: "normalization"), 0)))
+        NormalizationData(trie: CompactTrie(rootValue(TableReader(table: self.table, locales: self.locales, kind: 21, name: "normalization"), 0)))
     }
 
     package var compositions: Compositions {
@@ -236,7 +173,7 @@ extension CanonicalNormalization {
 
 extension CompatibilityNormalization {
     package var data: NormalizationData {
-        NormalizationData(trie: NormalizationTrie(rootValue(TableReader(table: self.canonical, locales: self.locales, kind: 21, name: "normalization"), 0)))
+        NormalizationData(trie: CompactTrie(rootValue(TableReader(table: self.canonical, locales: self.locales, kind: 21, name: "normalization"), 0)))
     }
 
     package var compositions: Compositions {
@@ -244,6 +181,6 @@ extension CompatibilityNormalization {
     }
 
     package var compatibility: CompatibilityData {
-        CompatibilityData(trie: NormalizationTrie(rootValue(TableReader(table: self.compat, locales: self.locales, kind: 22, name: "normalization/compat"), 0)))
+        CompatibilityData(trie: CompactTrie(rootValue(TableReader(table: self.compat, locales: self.locales, kind: 22, name: "normalization/compat"), 0)))
     }
 }

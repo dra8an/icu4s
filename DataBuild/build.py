@@ -38,6 +38,7 @@ from kind_regions import Regions              # noqa: E402
 from kind_lists import Lists                  # noqa: E402
 from kind_normalization import Normalization, NormalizationCompat  # noqa: E402
 from kind_segmentation import Segmentation, SegmentationOther  # noqa: E402
+from kind_casemap import CaseMap, CaseMapTitle  # noqa: E402
 from kind_region_preferences import RegionPreferences  # noqa: E402
 from kind_relative_dates import RelativeDates  # noqa: E402
 from kind_date_intervals import DateIntervals  # noqa: E402
@@ -79,6 +80,8 @@ SYMBOLS = {
     "segmentation/grapheme": "icu4s_segmentation_grapheme_v1",
     "segmentation/word": "icu4s_segmentation_word_v1",
     "segmentation/sentence": "icu4s_segmentation_sentence_v1",
+    "casemap": "icu4s_casemap_v1",
+    "casemap/title": "icu4s_casemap_title_v1",
 }
 # The values that app code names: (Swift type, C type, Swift name of the value, what it is, [(field, kind)]).
 # A value refers to the tables of its kinds and to the list of locales.
@@ -91,6 +94,8 @@ VALUES = [
     ("GraphemeSegmentation", "icu4s_grapheme_segmentation", "table", "Grapheme clusters: the characters that a user sees", [("table", "segmentation/grapheme")]),
     ("WordSegmentation", "icu4s_word_segmentation", "table", "Words", [("table", "segmentation/word")]),
     ("SentenceSegmentation", "icu4s_sentence_segmentation", "table", "Sentences", [("table", "segmentation/sentence")]),
+    ("CaseMapData", "icu4s_case_map_data", "table", "Case mapping: lower case, upper case, folding", [("table", "casemap")]),
+    ("TitleCaseMapData", "icu4s_title_case_map_data", "tables", "Title case", [("casemap", "casemap"), ("title", "casemap/title")]),
     ("LanguageNames", "icu4s_language_names", "table", "The display names of languages", [("table", "names/languages")]),
     ("ScriptNames", "icu4s_script_names", "table", "The display names of scripts", [("table", "names/scripts")]),
     ("LocaleDisplayNames", "icu4s_locale_display_names", "tables", "The display name of a locale: English (United States)",
@@ -142,6 +147,7 @@ def pack(args):
     kinds += [normalization, NormalizationCompat(normalization)]
     segmentation = Segmentation(os.path.join(os.path.dirname(args.unidata), "brkitr"), args.brk)
     kinds += [segmentation, SegmentationOther(segmentation, "segmentation/word"), SegmentationOther(segmentation, "segmentation/sentence")]
+    kinds += [CaseMap(os.path.dirname(os.path.dirname(args.unidata)), args.unidata), CaseMapTitle(args.unidata)]
     for locale, root in cldr.main_files(args.cldr, shipped):
         for kind in kinds:
             kind.read(locale, root)

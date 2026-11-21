@@ -180,6 +180,14 @@ The comparison of every code point: `Scripts/verify-icu4c.sh normalization` (ICU
 
 The comparison of every locale: `Scripts/verify-icu4c.sh segmentation` (24 texts of `Verification/segment-texts.txt`, 3 kinds), with the golden file `Tests/Golden/segment-icu4c.txt` for 8 locales (`SegmentGoldenTests`).
 
+### Case mapping (2026-11-20, decision 127)
+
+| File | Lines | What | Status |
+|---|---|---|---|
+| `strcase.cpp` with `casing.txt` | 1,900 | case mapping of strings | **ported** in part (`StringCaseTests`): TestCasing (all of casing.txt but 1 title case with UBRK_TITLE), TestGreekUpper, TestArmenian, TestDutchTitle (its 2 texts). Not built: the title break iterator, edits (TestEdits, TestCopyMoveEdits, TestEditsFindFwdBwd, TestMergeEdits, TestCaseMapWithEdits, TestCaseMapUTF8WithEdits, TestCaseMapEditsIteratorDocs, the edit column of TestDutchTitle), UTF-8 and in-place APIs (TestMalformedUTF8, TestCaseMapUTF8ToString, TestInPlaceTitle, TestBufferOverflow), TestFullCaseFoldingIterator (case closure), TestCaseConversion, TestTitleOptions, TestLongUpper, TestLongUnicodeString, TestBug13127, TestCaseMapToString, TestCaseMapGreekExtended (to port next). |
+
+The comparison of every code point and of texts in every locale: `Scripts/verify-icu4c.sh casemap`, with the golden file `Tests/Golden/casemap-icu4c.txt` for 8 locales (`CaseMapGoldenTests`).
+
 ### Converters
 
 Compared with ICU4C itself (`Scripts/verify-icu4c.sh converters`): the tables of all 190 converters with a mapping table, made by the data build from ICU4C's mapping files, are byte for byte the .cnv files of ICU4C (5,121,628 bytes); the 20 converters with no data (UTF-8, CESU-8, ISO-8859-1, US-ASCII, UTF-16 and UTF-32 in all their forms, UTF-7, IMAP-mailbox-name, BOCU-1, SCSU): 767,826 conversions (to Unicode and from it; texts in many scripts, bytes that are not valid, surrogates with no partner, what ICU4C itself wrote and the same damaged; 9 or 12 callbacks; all at once with offsets, and in pieces), all the same. The 190 converters with a mapping table, from the full data, and 5 of them with the option swaplfnl: 6,802,890 conversions in the same way, all the same. The 36 converters with states (HZ; ISO-2022-JP 0 to 4, -KR 0 and 1, -CN 0 to 2; LMBCS 1 to 19, with locales; ISCII 0 to 8; compound text): 1,359,702 conversions, all the same. The Unicode sets (`ucnv_getUnicodeSet`, roundtrip and with fallbacks) of all of them, code points and strings: all the same. The names: the alias table of the data build is byte for byte ICU4C's `cnvalias.icu`; 7,284 names (each name of `convrtrs.txt` and forms of it) give the same canonical name, aliases, names in each standard and converter of `ucnv_open` with options, with none left out.
