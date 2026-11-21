@@ -1,4 +1,36 @@
 suite	file	function	status	evidence
+intltest	apicoll.cpp	TestProperty		
+intltest	apicoll.cpp	TestKeywordValues		
+intltest	apicoll.cpp	TestOperators		
+intltest	apicoll.cpp	TestDuplicate		
+intltest	apicoll.cpp	TestCompare		
+intltest	apicoll.cpp	TestHashCode		
+intltest	apicoll.cpp	TestCollationKey		
+intltest	apicoll.cpp	TestElemIter		
+intltest	apicoll.cpp	TestGetAll		
+intltest	apicoll.cpp	TestRuleBasedColl		
+intltest	apicoll.cpp	TestDecomposition		
+intltest	apicoll.cpp	TestSafeClone		
+intltest	apicoll.cpp	TestSortKey		
+intltest	apicoll.cpp	TestSortKeyOverflow		
+intltest	apicoll.cpp	TestMaxExpansion		
+intltest	apicoll.cpp	TestDisplayName		
+intltest	apicoll.cpp	TestAttribute		
+intltest	apicoll.cpp	TestVariableTopSetting		
+intltest	apicoll.cpp	TestMaxVariable		
+intltest	apicoll.cpp	TestRules		
+intltest	apicoll.cpp	TestGetLocale		
+intltest	apicoll.cpp	TestBounds		
+intltest	apicoll.cpp	TestGetTailoredSet		
+intltest	apicoll.cpp	TestUClassID		
+intltest	apicoll.cpp	TestSubclass		
+intltest	apicoll.cpp	TestNullptrCharTailoring		
+intltest	apicoll.cpp	TestClone		
+intltest	apicoll.cpp	TestCloneBinary		
+intltest	apicoll.cpp	TestIterNumeric		
+intltest	apicoll.cpp	TestBadKeywords		
+intltest	apicoll.cpp	TestGapTooSmall		
+intltest	apicoll.cpp	TestNFCNull		
 intltest	calcasts.cpp	IslamicCivil	covered	named in PortedTests/CalendarDataDrivenTests.swift
 intltest	calcasts.cpp	Hebrew	covered	named in PortedTests/CalendarDataDrivenTests.swift
 intltest	calcasts.cpp	Indian	covered	named in PortedTests/CalendarDataDrivenTests.swift
@@ -193,6 +225,25 @@ intltest	caltest.cpp	TestAddOverflow	not applicable	by design (decision 102): IC
 intltest	caltest.cpp	Test22750Roll	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
 intltest	caltest.cpp	TestChineseCalendarComputeMonthStart	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
 intltest	caltest.cpp	Test22962MonthAddOneOverflow	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
+intltest	collationtest.cpp	TestMinMax		
+intltest	collationtest.cpp	TestImplicits		
+intltest	collationtest.cpp	TestNulTerminated		
+intltest	collationtest.cpp	TestIllegalUTF8		
+intltest	collationtest.cpp	TestShortFCDData		
+intltest	collationtest.cpp	TestFCD		
+intltest	collationtest.cpp	TestCollationWeights		
+intltest	collationtest.cpp	TestRootElements		
+intltest	collationtest.cpp	TestTailoredElements		
+intltest	collationtest.cpp	TestDataDriven	ported	PortedTests/CollationTests.swift
+intltest	collationtest.cpp	TestLongLocale		
+intltest	collationtest.cpp	TestBuilderContextsOverflow		
+intltest	collationtest.cpp	TestHang22414		
+intltest	collationtest.cpp	TestCollatorPredicates		
+intltest	collationtest.cpp	TestUCollatorPredicates		
+intltest	collationtest.cpp	TestCollatorPredicateTypes		
+intltest	collationtest.cpp	TestUCollatorPredicateTypes		
+intltest	collationtest.cpp	TestCollatorMap		
+intltest	collationtest.cpp	TestColItrInfiniteLoop22511		
 intltest	compactdecimalformattest.cpp	TestEnglishShort	ported	PortedTests/NumberTests.swift
 intltest	compactdecimalformattest.cpp	TestSerbianShort	ported	PortedTests/NumberTests.swift
 intltest	compactdecimalformattest.cpp	TestSerbianLong	ported	PortedTests/NumberTests.swift
@@ -724,6 +775,9 @@ intltest	miscdtfm.cpp	test4097450	waiting	parsing (not planned yet; your decisio
 intltest	miscdtfm.cpp	test4099975	not built	date symbols set by code (DateFormatSymbols setters)
 intltest	miscdtfm.cpp	test4117335	ported	PortedTests/DateFormatTests.swift
 intltest	nmfmtrt.cpp	start	waiting	parsing (not planned yet; your decision)
+intltest	normconf.cpp	TestConformance	ported	PortedTests/NormalizationTests.swift
+intltest	normconf.cpp	TestConformance32	covered	named in PortedTests/NormalizationTests.swift
+intltest	normconf.cpp	TestCase6	ported	PortedTests/NormalizationTests.swift
 intltest	numbertest_affixutils.cpp	testEscape	not applicable	internal classes of ICU4C's formatter (affixes, modifiers, double conversion); their effect is in the texts compared with ICU4C
 intltest	numbertest_affixutils.cpp	testUnescape	not applicable	internal classes of ICU4C's formatter (affixes, modifiers, double conversion); their effect is in the texts compared with ICU4C
 intltest	numbertest_affixutils.cpp	testContainsReplaceType	not applicable	internal classes of ICU4C's formatter (affixes, modifiers, double conversion); their effect is in the texts compared with ICU4C
@@ -1120,6 +1174,112 @@ intltest	plurults.cpp	testSelectTrailingZeros	ported	PortedTests/NumberTests.swi
 intltest	plurults.cpp	testLocaleExtension	ported	PortedTests/NumberTests.swift
 intltest	plurults.cpp	testDoubleEqualSign	not built	PluralRules::createRules: rules from the caller's text, with keywords of their own (a, s, r) and syntax errors; icu4s reads only CLDR's rules, and skips a rule that it cannot read
 intltest	plurults.cpp	test22638LongNumberValue	not built	PluralRules::createRules: rules from the caller's text, with keywords of their own (a, s, r) and syntax errors; icu4s reads only CLDR's rules, and skips a rule that it cannot read
+intltest	rbbitst.cpp	TestBug4153072		
+intltest	rbbitst.cpp	TestUnicodeFiles	ported	PortedTests/SegmentationTests.swift
+intltest	rbbitst.cpp	TestGetAvailableLocales		
+intltest	rbbitst.cpp	TestGetDisplayName		
+intltest	rbbitst.cpp	TestEndBehaviour		
+intltest	rbbitst.cpp	TestPreceding_NegativeIndex		
+intltest	rbbitst.cpp	TestWordBreaks		
+intltest	rbbitst.cpp	TestWordBoundary		
+intltest	rbbitst.cpp	TestLineBreaks		
+intltest	rbbitst.cpp	TestSentBreaks		
+intltest	rbbitst.cpp	TestExtended	ported	PortedTests/SegmentationTests.swift
+intltest	rbbitst.cpp	TestMonkey		
+intltest	rbbitst.cpp	TestBug3818		
+intltest	rbbitst.cpp	TestDebug		
+intltest	rbbitst.cpp	TestBug5775		
+intltest	rbbitst.cpp	TestBug9983		
+intltest	rbbitst.cpp	TestDictRules		
+intltest	rbbitst.cpp	TestBug5532		
+intltest	rbbitst.cpp	TestBug7547		
+intltest	rbbitst.cpp	TestBug12797		
+intltest	rbbitst.cpp	TestBug12918		
+intltest	rbbitst.cpp	TestBug12932		
+intltest	rbbitst.cpp	TestEmoji		
+intltest	rbbitst.cpp	TestBug12519		
+intltest	rbbitst.cpp	TestBug12677		
+intltest	rbbitst.cpp	TestTableRedundancies		
+intltest	rbbitst.cpp	TestBug13447		
+intltest	rbbitst.cpp	TestReverse		
+intltest	rbbitst.cpp	TestSafePairDensity		
+intltest	rbbitst.cpp	TestBug13692		
+intltest	rbbitst.cpp	TestDebugRules		
+intltest	rbbitst.cpp	Test8BitsTrieWith8BitStateTable		
+intltest	rbbitst.cpp	Test8BitsTrieWith16BitStateTable		
+intltest	rbbitst.cpp	Test16BitsTrieWith8BitStateTable		
+intltest	rbbitst.cpp	Test16BitsTrieWith16BitStateTable		
+intltest	rbbitst.cpp	TestTable_8_16_Bits		
+intltest	rbbitst.cpp	TestBug13590		
+intltest	rbbitst.cpp	TestUnpairedSurrogate		
+intltest	rbbitst.cpp	TestLSTMThai		
+intltest	rbbitst.cpp	TestLSTMBurmese		
+intltest	rbbitst.cpp	TestRandomAccess		
+intltest	rbbitst.cpp	TestExternalBreakEngineWithFakeTaiLe		
+intltest	rbbitst.cpp	TestExternalBreakEngineWithFakeYue		
+intltest	rbbitst.cpp	TestBug22579		
+intltest	rbbitst.cpp	TestBug22581		
+intltest	rbbitst.cpp	TestBug22584		
+intltest	rbbitst.cpp	TestBug22585		
+intltest	rbbitst.cpp	TestBug22602		
+intltest	rbbitst.cpp	TestBug22636		
+intltest	rbbitst.cpp	TestLookaheadPolychromy		
+intltest	rbbitst.cpp	TestBug23449		
+intltest	rbbitst.cpp	TestICU23593		
+intltest	rbbitst.cpp	TestTraceCreateCharacter		
+intltest	rbbitst.cpp	TestTraceCreateWord		
+intltest	rbbitst.cpp	TestTraceCreateSentence		
+intltest	rbbitst.cpp	TestTraceCreateTitle		
+intltest	rbbitst.cpp	TestTraceCreateLine		
+intltest	rbbitst.cpp	TestTraceCreateLineNormal		
+intltest	rbbitst.cpp	TestTraceCreateLineLoose		
+intltest	rbbitst.cpp	TestTraceCreateLineStrict		
+intltest	rbbitst.cpp	TestTraceCreateLineNormalPhrase		
+intltest	rbbitst.cpp	TestTraceCreateLineLoosePhrase		
+intltest	rbbitst.cpp	TestTraceCreateLineStrictPhrase		
+intltest	rbbitst.cpp	TestTraceCreateLinePhrase		
+intltest	rbbitst.cpp	TestTraceCreateBreakEngine		
+intltest	regcoll.cpp	Test4048446		
+intltest	regcoll.cpp	Test4051866		
+intltest	regcoll.cpp	Test4053636		
+intltest	regcoll.cpp	Test4054238		
+intltest	regcoll.cpp	Test4054734		
+intltest	regcoll.cpp	Test4054736		
+intltest	regcoll.cpp	Test4058613		
+intltest	regcoll.cpp	Test4059820		
+intltest	regcoll.cpp	Test4060154		
+intltest	regcoll.cpp	Test4062418		
+intltest	regcoll.cpp	Test4065540		
+intltest	regcoll.cpp	Test4066189		
+intltest	regcoll.cpp	Test4066696		
+intltest	regcoll.cpp	Test4076676		
+intltest	regcoll.cpp	Test4078588		
+intltest	regcoll.cpp	Test4079231		
+intltest	regcoll.cpp	Test4081866		
+intltest	regcoll.cpp	Test4087241		
+intltest	regcoll.cpp	Test4087243		
+intltest	regcoll.cpp	Test4092260		
+intltest	regcoll.cpp	Test4095316		
+intltest	regcoll.cpp	Test4101940		
+intltest	regcoll.cpp	Test4103436		
+intltest	regcoll.cpp	Test4114076		
+intltest	regcoll.cpp	Test4114077		
+intltest	regcoll.cpp	Test4124632		
+intltest	regcoll.cpp	Test4132736		
+intltest	regcoll.cpp	Test4133509		
+intltest	regcoll.cpp	Test4139572		
+intltest	regcoll.cpp	Test4141640		
+intltest	regcoll.cpp	Test4179216		
+intltest	regcoll.cpp	TestT7189		
+intltest	regcoll.cpp	TestCaseFirstCompression		
+intltest	regcoll.cpp	TestTrailingComment		
+intltest	regcoll.cpp	TestBeforeWithTooStrongAfter		
+intltest	regcoll.cpp	TestICU22277		
+intltest	regcoll.cpp	TestICU22517		
+intltest	regcoll.cpp	TestICU22555InfinityLoop		
+intltest	regcoll.cpp	TestICU23280IntOverFlow		
+intltest	regcoll.cpp	TestICU23467		
+intltest	regcoll.cpp	TestICU21992		
 intltest	reldatefmttest.cpp	TestEnglish	cases	56 cases in reldatefmttest-cases.tsv
 intltest	reldatefmttest.cpp	TestEnglishCaps	cases	56 cases in reldatefmttest-cases.tsv
 intltest	reldatefmttest.cpp	TestEnglishShort	cases	56 cases in reldatefmttest-cases.tsv
@@ -1150,12 +1310,69 @@ intltest	scientificnumberformattertest.cpp	TestPlusSignInExponentMarkup	waiting	
 intltest	scientificnumberformattertest.cpp	TestPlusSignInExponentSuperscript	waiting	decision 97: ScientificNumberFormatter
 intltest	scientificnumberformattertest.cpp	TestFixedDecimalMarkup	waiting	decision 97: ScientificNumberFormatter
 intltest	scientificnumberformattertest.cpp	TestFixedDecimalSuperscript	waiting	decision 97: ScientificNumberFormatter
+intltest	strcase.cpp	TestCaseConversion		
+intltest	strcase.cpp	TestCasing	ported	PortedTests/CaseMappingTests.swift
+intltest	strcase.cpp	TestTitleOptions		
+intltest	strcase.cpp	TestDutchTitle	ported	PortedTests/CaseMappingTests.swift
+intltest	strcase.cpp	TestFullCaseFoldingIterator	covered	named in PortedTests/CaseMappingTests.swift
+intltest	strcase.cpp	TestGreekUpper	ported	PortedTests/CaseMappingTests.swift
+intltest	strcase.cpp	TestArmenian	ported	PortedTests/CaseMappingTests.swift
+intltest	strcase.cpp	TestLongUpper		
+intltest	strcase.cpp	TestMalformedUTF8		
+intltest	strcase.cpp	TestBufferOverflow		
+intltest	strcase.cpp	TestEdits	covered	named in PortedTests/CaseMappingTests.swift
+intltest	strcase.cpp	TestCopyMoveEdits		
+intltest	strcase.cpp	TestEditsFindFwdBwd		
+intltest	strcase.cpp	TestMergeEdits		
+intltest	strcase.cpp	TestCaseMapWithEdits		
+intltest	strcase.cpp	TestCaseMapUTF8WithEdits		
+intltest	strcase.cpp	TestCaseMapToString		
+intltest	strcase.cpp	TestCaseMapUTF8ToString		
+intltest	strcase.cpp	TestLongUnicodeString		
+intltest	strcase.cpp	TestBug13127		
+intltest	strcase.cpp	TestInPlaceTitle		
+intltest	strcase.cpp	TestCaseMapEditsIteratorDocs		
+intltest	strcase.cpp	TestCaseMapGreekExtended		
+intltest	thcoll.cpp	TestDictionary	ported	PortedTests/CollationTests.swift
+intltest	thcoll.cpp	TestCornerCases		
+intltest	thcoll.cpp	TestNamesList		
+intltest	thcoll.cpp	TestInvalidThai		
+intltest	thcoll.cpp	TestReordering		
 intltest	tsdtfmsy.cpp	TestSymbols	not applicable	no expected text: the test only logs, or checks that nothing crashes in C++
 intltest	tsdtfmsy.cpp	TestGetMonths	not applicable	no expected text: the test only logs, or checks that nothing crashes in C++
 intltest	tsdtfmsy.cpp	TestGetMonths2	not applicable	no expected text: the test only logs, or checks that nothing crashes in C++
 intltest	tsdtfmsy.cpp	TestGetWeekdays2	not applicable	no expected text: the test only logs, or checks that nothing crashes in C++
 intltest	tsdtfmsy.cpp	TestGetEraNames	not applicable	no expected text: the test only logs, or checks that nothing crashes in C++
 intltest	tsdtfmsy.cpp	TestGetSetSpecificItems	not built	date symbols set by code (DateFormatSymbols setters)
+intltest	tstnorm.cpp	TestDecomp	ported	PortedTests/NormalizationTests.swift
+intltest	tstnorm.cpp	TestCompatDecomp	ported	PortedTests/NormalizationTests.swift
+intltest	tstnorm.cpp	TestCanonCompose	ported	PortedTests/NormalizationTests.swift
+intltest	tstnorm.cpp	TestCompatCompose	ported	PortedTests/NormalizationTests.swift
+intltest	tstnorm.cpp	TestPrevious		
+intltest	tstnorm.cpp	TestHangulDecomp	ported	PortedTests/NormalizationTests.swift
+intltest	tstnorm.cpp	TestHangulCompose	ported	PortedTests/NormalizationTests.swift
+intltest	tstnorm.cpp	TestTibetan	ported	PortedTests/NormalizationTests.swift
+intltest	tstnorm.cpp	TestCompositionExclusion	ported	PortedTests/NormalizationTests.swift
+intltest	tstnorm.cpp	TestZeroIndex	ported	PortedTests/NormalizationTests.swift
+intltest	tstnorm.cpp	TestVerisign	ported	PortedTests/NormalizationTests.swift
+intltest	tstnorm.cpp	TestPreviousNext		
+intltest	tstnorm.cpp	TestNormalizerAPI		
+intltest	tstnorm.cpp	TestConcatenate		
+intltest	tstnorm.cpp	FindFoldFCDExceptions		
+intltest	tstnorm.cpp	TestCompare		
+intltest	tstnorm.cpp	TestSkippable		
+intltest	tstnorm.cpp	TestCustomComp		
+intltest	tstnorm.cpp	TestCustomFCC		
+intltest	tstnorm.cpp	TestFilteredNormalizer2Coverage		
+intltest	tstnorm.cpp	TestComposeUTF8WithEdits		
+intltest	tstnorm.cpp	TestDecomposeUTF8WithEdits		
+intltest	tstnorm.cpp	TestLowMappingToEmpty_D		
+intltest	tstnorm.cpp	TestLowMappingToEmpty_FCD		
+intltest	tstnorm.cpp	TestNormalizeIllFormedText		
+intltest	tstnorm.cpp	TestComposeJamoTBase	ported	PortedTests/NormalizationTests.swift
+intltest	tstnorm.cpp	TestComposeBoundaryAfter	ported	PortedTests/NormalizationTests.swift
+intltest	tstnorm.cpp	TestNFKC_SCF		
+intltest	tstnorm.cpp	TestReorderingBufferOverflow		
 intltest	tufmtts.cpp	testBasic	ported	PortedTests/NumberTests.swift
 intltest	tufmtts.cpp	testAPI	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
 intltest	tufmtts.cpp	testGreekWithFallback	ported	PortedTests/NumberTests.swift
@@ -1246,6 +1463,10 @@ intltest	tztest.cpp	TestRawOffsetAndOffsetConsistency22041	ported	PortedTests/Ti
 intltest	tztest.cpp	TestGetIanaID	not built	the identifier API of time zones (lists by region, canonical and equivalent IDs, regions, Windows IDs)
 intltest	tztest.cpp	TestGMTMinus24ICU22526	not built	time zone objects with rules of their own (SimpleTimeZone, setStartRule, custom zones): icu4s has zones only from the data
 intltest	tztest.cpp	TestInDaylightTimeErrorStatus	ported	PortedTests/TimeZoneTests.swift
+intltest	ucaconf.cpp	TestTableNonIgnorable	covered	named in PortedTests/CollationTests.swift
+intltest	ucaconf.cpp	TestTableShifted	covered	named in PortedTests/CollationTests.swift
+intltest	ucaconf.cpp	TestRulesNonIgnorable		
+intltest	ucaconf.cpp	TestRulesShifted		
 intltest	units_data_test.cpp	testGetUnitCategory	ported	PortedTests/UnitsTests.swift
 intltest	units_data_test.cpp	testGetAllConversionRates	ported	PortedTests/UnitsTests.swift
 intltest	units_data_test.cpp	testGetPreferencesFor	ported	PortedTests/UnitsTests.swift
