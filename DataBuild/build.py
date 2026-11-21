@@ -46,6 +46,7 @@ from kind_spoof import Spoof  # noqa: E402
 from kind_alphaindex import AlphaIndex  # noqa: E402
 from kind_charsetdetection import CharsetDetection  # noqa: E402
 from kind_gender import Gender  # noqa: E402
+import kind_stringprep  # noqa: E402
 import kind_properties  # noqa: E402
 from kind_region_preferences import RegionPreferences  # noqa: E402
 from kind_relative_dates import RelativeDates  # noqa: E402
@@ -100,6 +101,19 @@ SYMBOLS = {
     "alphaindex": "icu4s_alphaindex_v1",
     "charsetdetection": "icu4s_charsetdetection_v1",
     "gender": "icu4s_gender_v1",
+    "stringprep/rfc3491": "icu4s_stringprep_rfc3491_v1",
+    "stringprep/rfc3530cs": "icu4s_stringprep_rfc3530cs_v1",
+    "stringprep/rfc3530csci": "icu4s_stringprep_rfc3530csci_v1",
+    "stringprep/rfc3530mixp": "icu4s_stringprep_rfc3530mixp_v1",
+    "stringprep/rfc3722": "icu4s_stringprep_rfc3722_v1",
+    "stringprep/rfc3920node": "icu4s_stringprep_rfc3920node_v1",
+    "stringprep/rfc3920res": "icu4s_stringprep_rfc3920res_v1",
+    "stringprep/rfc4011": "icu4s_stringprep_rfc4011_v1",
+    "stringprep/rfc4013": "icu4s_stringprep_rfc4013_v1",
+    "stringprep/rfc4505": "icu4s_stringprep_rfc4505_v1",
+    "stringprep/rfc4518": "icu4s_stringprep_rfc4518_v1",
+    "stringprep/rfc4518ci": "icu4s_stringprep_rfc4518ci_v1",
+    "stringprep/unicode32": "icu4s_stringprep_unicode32_v1",
 }
 # The kinds of the Unicode properties (decision 132).
 SYMBOLS.update({row[1]: kind_properties.symbol(row[1]) for row in kind_properties.property_list()})
@@ -123,6 +137,30 @@ VALUES = [
     ("SpoofData", "icu4s_spoof_data", "tables", "Spoof checking (UTS #39)", [("spoof", "spoof"), ("normalization", "normalization")]),
     ("CharsetDetectionData", "icu4s_charset_detection_data", "table", "Charset detection", [("table", "charsetdetection")]),
     ("GenderData", "icu4s_gender_data", "table", "The gender of a list of persons", [("table", "gender")]),
+    ("StringPrepRFC3491", "icu4s_stringprep_rfc3491", "tables", "StringPrep profile rfc3491",
+     [("profile", "stringprep/rfc3491"), ("unicode32", "stringprep/unicode32"), ("bidi", "properties/bc"), ("canonical", "normalization"), ("compat", "normalization/compat")]),
+    ("StringPrepRFC3530CS", "icu4s_stringprep_rfc3530cs", "tables", "StringPrep profile rfc3530cs",
+     [("profile", "stringprep/rfc3530cs"), ("unicode32", "stringprep/unicode32"), ("bidi", "properties/bc"), ("canonical", "normalization"), ("compat", "normalization/compat")]),
+    ("StringPrepRFC3530CSCI", "icu4s_stringprep_rfc3530csci", "tables", "StringPrep profile rfc3530csci",
+     [("profile", "stringprep/rfc3530csci"), ("unicode32", "stringprep/unicode32"), ("bidi", "properties/bc"), ("canonical", "normalization"), ("compat", "normalization/compat")]),
+    ("StringPrepRFC3530MIXP", "icu4s_stringprep_rfc3530mixp", "tables", "StringPrep profile rfc3530mixp",
+     [("profile", "stringprep/rfc3530mixp"), ("unicode32", "stringprep/unicode32"), ("bidi", "properties/bc"), ("canonical", "normalization"), ("compat", "normalization/compat")]),
+    ("StringPrepRFC3722", "icu4s_stringprep_rfc3722", "tables", "StringPrep profile rfc3722",
+     [("profile", "stringprep/rfc3722"), ("unicode32", "stringprep/unicode32"), ("bidi", "properties/bc"), ("canonical", "normalization"), ("compat", "normalization/compat")]),
+    ("StringPrepRFC3920NODE", "icu4s_stringprep_rfc3920node", "tables", "StringPrep profile rfc3920node",
+     [("profile", "stringprep/rfc3920node"), ("unicode32", "stringprep/unicode32"), ("bidi", "properties/bc"), ("canonical", "normalization"), ("compat", "normalization/compat")]),
+    ("StringPrepRFC3920RES", "icu4s_stringprep_rfc3920res", "tables", "StringPrep profile rfc3920res",
+     [("profile", "stringprep/rfc3920res"), ("unicode32", "stringprep/unicode32"), ("bidi", "properties/bc"), ("canonical", "normalization"), ("compat", "normalization/compat")]),
+    ("StringPrepRFC4011", "icu4s_stringprep_rfc4011", "tables", "StringPrep profile rfc4011",
+     [("profile", "stringprep/rfc4011"), ("unicode32", "stringprep/unicode32"), ("bidi", "properties/bc"), ("canonical", "normalization"), ("compat", "normalization/compat")]),
+    ("StringPrepRFC4013", "icu4s_stringprep_rfc4013", "tables", "StringPrep profile rfc4013",
+     [("profile", "stringprep/rfc4013"), ("unicode32", "stringprep/unicode32"), ("bidi", "properties/bc"), ("canonical", "normalization"), ("compat", "normalization/compat")]),
+    ("StringPrepRFC4505", "icu4s_stringprep_rfc4505", "tables", "StringPrep profile rfc4505",
+     [("profile", "stringprep/rfc4505"), ("unicode32", "stringprep/unicode32"), ("bidi", "properties/bc"), ("canonical", "normalization"), ("compat", "normalization/compat")]),
+    ("StringPrepRFC4518", "icu4s_stringprep_rfc4518", "tables", "StringPrep profile rfc4518",
+     [("profile", "stringprep/rfc4518"), ("unicode32", "stringprep/unicode32"), ("bidi", "properties/bc"), ("canonical", "normalization"), ("compat", "normalization/compat")]),
+    ("StringPrepRFC4518CI", "icu4s_stringprep_rfc4518ci", "tables", "StringPrep profile rfc4518ci",
+     [("profile", "stringprep/rfc4518ci"), ("unicode32", "stringprep/unicode32"), ("bidi", "properties/bc"), ("canonical", "normalization"), ("compat", "normalization/compat")]),
     ("MessageFormatData", "icu4s_message_format_data", "tables", "Message formatting: numbers, plurals, dates, currencies",
      [("names", "dates/names"), ("patterns", "dates/patterns"), ("numbers", "numbers"), ("regions", "regions/preferences"),
       ("currencies", "currencies"), ("plurals", "plurals"), ("compact", "numbers/compact")]),
@@ -186,7 +224,7 @@ def pack(args):
     segmentation = Segmentation(os.path.join(os.path.dirname(args.unidata), "brkitr"), args.brk)
     kinds += [segmentation, SegmentationOther(segmentation, "segmentation/word"), SegmentationOther(segmentation, "segmentation/sentence"),
               SegmentationOther(segmentation, "segmentation/line"), SegmentationOther(segmentation, "segmentation/line/styles")]
-    kinds += [CaseMap(os.path.dirname(os.path.dirname(args.unidata)), args.unidata), CaseMapTitle(args.unidata), Collation(args.collation), CollationTypes(args.collation), Bidi(args.unidata), IDNA(), Spoof(), AlphaIndex(), CharsetDetection(), Gender(args.cldr)] + kind_properties.kinds()
+    kinds += [CaseMap(os.path.dirname(os.path.dirname(args.unidata)), args.unidata), CaseMapTitle(args.unidata), Collation(args.collation), CollationTypes(args.collation), Bidi(args.unidata), IDNA(), Spoof(), AlphaIndex(), CharsetDetection(), Gender(args.cldr)] + kind_stringprep.kinds() + kind_properties.kinds()
     for locale, root in cldr.main_files(args.cldr, shipped):
         for kind in kinds:
             kind.read(locale, root)

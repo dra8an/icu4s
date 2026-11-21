@@ -476,5 +476,5 @@ The user's instructions: the areas of ICU4C that are not started, each in a modu
 - [ ] M9. Transliteration.
 - [ ] M10. Regular expressions.
 - [x] M11 (2026-11-21, decision 140). The areas not applicable by design (strings and utilities, resource bundles, astronomy, ustdio) in the audit, and a status for every test function of both runs' components.
-- [ ] M3b. StringPrep (RFC 3454 profiles; ICU4C's usprep).
+- [x] M3b (2026-11-21, decision 141). StringPrep (RFC 3454 profiles; ICU4C's usprep). Module `StringPrep`, one data kind for each of ICU4C's 12 profile files. Every code point and 20,000 random texts in the 12 profiles: 2,979,648 lines, all the same as ICU4C.
 

@@ -15,6 +15,7 @@ import Spoof
 import AlphabeticIndexes
 import CharsetDetection
 import Gender
+import StringPrep
 import MessageFormats
 import UnicodeProperties
 import DatePatterns
@@ -122,6 +123,25 @@ public final class LoadedData: @unchecked Sendable {
     }
     public var spoofData: SpoofData { SpoofData(spoof: UnsafePointer(tables["spoof"]!), normalization: UnsafePointer(tables["normalization"]!), locales: UnsafePointer(list)) }
     public var idnaData: IDNAData { IDNAData(idna: UnsafePointer(tables["idna"]!), normalization: UnsafePointer(tables["normalization"]!), locales: UnsafePointer(list)) }
+    /// The StringPrep profile of a file of ICU4C (data/sprep/<file>.txt).
+    public func stringPrepProfile(_ file: String) -> StringPrepProfile {
+        func t(_ kind: String) -> UnsafePointer<UInt8> { UnsafePointer(tables[kind]!) }
+        return switch file {
+        case "rfc3491": StringPrepRFC3491(profile: t("stringprep/rfc3491"), unicode32: t("stringprep/unicode32"), bidi: t("properties/bc"), canonical: t("normalization"), compat: t("normalization/compat"), locales: UnsafePointer(list)).profile()
+        case "rfc3530cs": StringPrepRFC3530CS(profile: t("stringprep/rfc3530cs"), unicode32: t("stringprep/unicode32"), bidi: t("properties/bc"), canonical: t("normalization"), compat: t("normalization/compat"), locales: UnsafePointer(list)).profile()
+        case "rfc3530csci": StringPrepRFC3530CSCI(profile: t("stringprep/rfc3530csci"), unicode32: t("stringprep/unicode32"), bidi: t("properties/bc"), canonical: t("normalization"), compat: t("normalization/compat"), locales: UnsafePointer(list)).profile()
+        case "rfc3530mixp": StringPrepRFC3530MIXP(profile: t("stringprep/rfc3530mixp"), unicode32: t("stringprep/unicode32"), bidi: t("properties/bc"), canonical: t("normalization"), compat: t("normalization/compat"), locales: UnsafePointer(list)).profile()
+        case "rfc3722": StringPrepRFC3722(profile: t("stringprep/rfc3722"), unicode32: t("stringprep/unicode32"), bidi: t("properties/bc"), canonical: t("normalization"), compat: t("normalization/compat"), locales: UnsafePointer(list)).profile()
+        case "rfc3920node": StringPrepRFC3920NODE(profile: t("stringprep/rfc3920node"), unicode32: t("stringprep/unicode32"), bidi: t("properties/bc"), canonical: t("normalization"), compat: t("normalization/compat"), locales: UnsafePointer(list)).profile()
+        case "rfc3920res": StringPrepRFC3920RES(profile: t("stringprep/rfc3920res"), unicode32: t("stringprep/unicode32"), bidi: t("properties/bc"), canonical: t("normalization"), compat: t("normalization/compat"), locales: UnsafePointer(list)).profile()
+        case "rfc4011": StringPrepRFC4011(profile: t("stringprep/rfc4011"), unicode32: t("stringprep/unicode32"), bidi: t("properties/bc"), canonical: t("normalization"), compat: t("normalization/compat"), locales: UnsafePointer(list)).profile()
+        case "rfc4013": StringPrepRFC4013(profile: t("stringprep/rfc4013"), unicode32: t("stringprep/unicode32"), bidi: t("properties/bc"), canonical: t("normalization"), compat: t("normalization/compat"), locales: UnsafePointer(list)).profile()
+        case "rfc4505": StringPrepRFC4505(profile: t("stringprep/rfc4505"), unicode32: t("stringprep/unicode32"), bidi: t("properties/bc"), canonical: t("normalization"), compat: t("normalization/compat"), locales: UnsafePointer(list)).profile()
+        case "rfc4518": StringPrepRFC4518(profile: t("stringprep/rfc4518"), unicode32: t("stringprep/unicode32"), bidi: t("properties/bc"), canonical: t("normalization"), compat: t("normalization/compat"), locales: UnsafePointer(list)).profile()
+        case "rfc4518ci": StringPrepRFC4518CI(profile: t("stringprep/rfc4518ci"), unicode32: t("stringprep/unicode32"), bidi: t("properties/bc"), canonical: t("normalization"), compat: t("normalization/compat"), locales: UnsafePointer(list)).profile()
+        default: preconditionFailure("no StringPrep profile \(file)")
+        }
+    }
     public var bidiData: BidiData { BidiData(table: UnsafePointer(tables["bidi"]!), locales: UnsafePointer(list)) }
     public var collationTables: CollationTables {
         CollationTables(collation: UnsafePointer(tables["collation"]!), normalization: UnsafePointer(tables["normalization"]!), locales: UnsafePointer(list))

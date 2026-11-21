@@ -573,3 +573,7 @@ compared: 103000 lines. The same: 102925. Different: 75
     ICU4C:  ku-AM	87	11/14/23
     ours:   ku-AM	103	A x B 2 C 2023-11-14 22:13
     ICU4C:  ku-AM	103	A x B 2 C 11/14/23, 22:13
+
+######## stringprep
+== stringprep: 228304 texts (Verification/stringprep_inputs.py: every code point, 20,000 random texts) in the 12 profiles ==
+compared: 2979648 lines. The same: 2979648. Different: 0

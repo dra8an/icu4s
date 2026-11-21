@@ -17,6 +17,7 @@ import Spoof
 import AlphabeticIndexes
 import CharsetDetection
 import Gender
+import StringPrep
 import MessageFormats
 import UnicodeProperties
 import UnicodeSets
@@ -508,6 +509,37 @@ case "charsetdetection":
         for (name, detector) in detectors {
             let matches = detector.detectAll(bytes)
             out += "\(number)\t\(name)\t\(matches.isEmpty ? "none" : matches.map { "\($0.name)|\($0.language ?? "")|\($0.confidence)" }.joined(separator: " "))\n"
+        }
+        if out.utf8.count > 1 << 16 { print(out, terminator: ""); out = "" }
+    }
+    print(out, terminator: "")
+
+case "stringprep":
+    // icu4s-verify stringprep      standard input: one text on each line (see Verification/oracle/icu_stringprep.cpp)
+    let files = ["rfc3491", "rfc3530cs", "rfc3530csci", "rfc3530mixp", "rfc3722", "rfc3920node", "rfc3920res", "rfc4011", "rfc4013", "rfc4505", "rfc4518", "rfc4518ci"]
+    let profiles = files.map { data.stringPrepProfile($0) }
+    var number = 0
+    var out = ""
+    while let line = readLine() {
+        number += 1
+        let both = line.hasPrefix("*")
+        var scalars = String.UnicodeScalarView()
+        for hex in line.split(separator: " ") where hex != "*" { scalars.append(Unicode.Scalar(UInt32(hex, radix: 16)!)!) }
+        let text = String(scalars)
+        for (f, profile) in profiles.enumerated() {
+            for option in 0..<(both ? 2 : 1) {
+                out += "\(number)\t\(files[f])\t\(option)\t"
+                do {
+                    let result = try profile.prepare(text, allowUnassigned: option == 1)
+                    out += result.utf16.map { String($0, radix: 16, uppercase: true) }.joined(separator: ".") + "\n"
+                } catch let error as StringPrepError {
+                    switch error {
+                    case .unassigned(let offset): out += "U_STRINGPREP_UNASSIGNED_ERROR \(offset)\n"
+                    case .prohibited(let offset): out += "U_STRINGPREP_PROHIBITED_ERROR \(offset)\n"
+                    case .bidi(let offset): out += "U_STRINGPREP_CHECK_BIDI_ERROR \(offset)\n"
+                    }
+                } catch { out += "\(error)\n" }
+            }
         }
         if out.utf8.count > 1 << 16 { print(out, terminator: ""); out = "" }
     }

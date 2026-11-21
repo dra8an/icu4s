@@ -1,0 +1,2 @@
+== stringprep: 228304 texts (Verification/stringprep_inputs.py: every code point, 20,000 random texts) in the 12 profiles ==
+compared: 2979648 lines. The same: 2979648. Different: 0

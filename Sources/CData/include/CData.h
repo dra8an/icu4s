@@ -49,6 +49,19 @@ extern const uint8_t icu4s_spoof_v1[];   // spoof
 extern const uint8_t icu4s_alphaindex_v1[];   // alphaindex
 extern const uint8_t icu4s_charsetdetection_v1[];   // charsetdetection
 extern const uint8_t icu4s_gender_v1[];   // gender
+extern const uint8_t icu4s_stringprep_rfc3491_v1[];   // stringprep/rfc3491
+extern const uint8_t icu4s_stringprep_rfc3530cs_v1[];   // stringprep/rfc3530cs
+extern const uint8_t icu4s_stringprep_rfc3530csci_v1[];   // stringprep/rfc3530csci
+extern const uint8_t icu4s_stringprep_rfc3530mixp_v1[];   // stringprep/rfc3530mixp
+extern const uint8_t icu4s_stringprep_rfc3722_v1[];   // stringprep/rfc3722
+extern const uint8_t icu4s_stringprep_rfc3920node_v1[];   // stringprep/rfc3920node
+extern const uint8_t icu4s_stringprep_rfc3920res_v1[];   // stringprep/rfc3920res
+extern const uint8_t icu4s_stringprep_rfc4011_v1[];   // stringprep/rfc4011
+extern const uint8_t icu4s_stringprep_rfc4013_v1[];   // stringprep/rfc4013
+extern const uint8_t icu4s_stringprep_rfc4505_v1[];   // stringprep/rfc4505
+extern const uint8_t icu4s_stringprep_rfc4518_v1[];   // stringprep/rfc4518
+extern const uint8_t icu4s_stringprep_rfc4518ci_v1[];   // stringprep/rfc4518ci
+extern const uint8_t icu4s_stringprep_unicode32_v1[];   // stringprep/unicode32
 extern const uint8_t icu4s_properties_Alpha_v1[];   // properties/Alpha
 extern const uint8_t icu4s_properties_AHex_v1[];   // properties/AHex
 extern const uint8_t icu4s_properties_Bidi_C_v1[];   // properties/Bidi_C
@@ -216,6 +229,54 @@ static inline icu4s_charset_detection_data icu4s_charset_detection_data_table(vo
 // The gender of a list of persons: gender.
 typedef struct ICU4S_NAME("GenderData") icu4s_gender_data { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_gender_data;
 static inline icu4s_gender_data icu4s_gender_data_table(void) ICU4S_NAME("getter:GenderData.table()") { icu4s_gender_data value = { icu4s_gender_v1, icu4s_locales_v1 }; return value; }
+
+// StringPrep profile rfc3491: stringprep/rfc3491, stringprep/unicode32, properties/bc, normalization, normalization/compat.
+typedef struct ICU4S_NAME("StringPrepRFC3491") icu4s_stringprep_rfc3491 { const uint8_t * _Nonnull profile; const uint8_t * _Nonnull unicode32; const uint8_t * _Nonnull bidi; const uint8_t * _Nonnull canonical; const uint8_t * _Nonnull compat; const uint8_t * _Nonnull locales; } icu4s_stringprep_rfc3491;
+static inline icu4s_stringprep_rfc3491 icu4s_stringprep_rfc3491_tables(void) ICU4S_NAME("getter:StringPrepRFC3491.tables()") { icu4s_stringprep_rfc3491 value = { icu4s_stringprep_rfc3491_v1, icu4s_stringprep_unicode32_v1, icu4s_properties_bc_v1, icu4s_normalization_v1, icu4s_normalization_compat_v1, icu4s_locales_v1 }; return value; }
+
+// StringPrep profile rfc3530cs: stringprep/rfc3530cs, stringprep/unicode32, properties/bc, normalization, normalization/compat.
+typedef struct ICU4S_NAME("StringPrepRFC3530CS") icu4s_stringprep_rfc3530cs { const uint8_t * _Nonnull profile; const uint8_t * _Nonnull unicode32; const uint8_t * _Nonnull bidi; const uint8_t * _Nonnull canonical; const uint8_t * _Nonnull compat; const uint8_t * _Nonnull locales; } icu4s_stringprep_rfc3530cs;
+static inline icu4s_stringprep_rfc3530cs icu4s_stringprep_rfc3530cs_tables(void) ICU4S_NAME("getter:StringPrepRFC3530CS.tables()") { icu4s_stringprep_rfc3530cs value = { icu4s_stringprep_rfc3530cs_v1, icu4s_stringprep_unicode32_v1, icu4s_properties_bc_v1, icu4s_normalization_v1, icu4s_normalization_compat_v1, icu4s_locales_v1 }; return value; }
+
+// StringPrep profile rfc3530csci: stringprep/rfc3530csci, stringprep/unicode32, properties/bc, normalization, normalization/compat.
+typedef struct ICU4S_NAME("StringPrepRFC3530CSCI") icu4s_stringprep_rfc3530csci { const uint8_t * _Nonnull profile; const uint8_t * _Nonnull unicode32; const uint8_t * _Nonnull bidi; const uint8_t * _Nonnull canonical; const uint8_t * _Nonnull compat; const uint8_t * _Nonnull locales; } icu4s_stringprep_rfc3530csci;
+static inline icu4s_stringprep_rfc3530csci icu4s_stringprep_rfc3530csci_tables(void) ICU4S_NAME("getter:StringPrepRFC3530CSCI.tables()") { icu4s_stringprep_rfc3530csci value = { icu4s_stringprep_rfc3530csci_v1, icu4s_stringprep_unicode32_v1, icu4s_properties_bc_v1, icu4s_normalization_v1, icu4s_normalization_compat_v1, icu4s_locales_v1 }; return value; }
+
+// StringPrep profile rfc3530mixp: stringprep/rfc3530mixp, stringprep/unicode32, properties/bc, normalization, normalization/compat.
+typedef struct ICU4S_NAME("StringPrepRFC3530MIXP") icu4s_stringprep_rfc3530mixp { const uint8_t * _Nonnull profile; const uint8_t * _Nonnull unicode32; const uint8_t * _Nonnull bidi; const uint8_t * _Nonnull canonical; const uint8_t * _Nonnull compat; const uint8_t * _Nonnull locales; } icu4s_stringprep_rfc3530mixp;
+static inline icu4s_stringprep_rfc3530mixp icu4s_stringprep_rfc3530mixp_tables(void) ICU4S_NAME("getter:StringPrepRFC3530MIXP.tables()") { icu4s_stringprep_rfc3530mixp value = { icu4s_stringprep_rfc3530mixp_v1, icu4s_stringprep_unicode32_v1, icu4s_properties_bc_v1, icu4s_normalization_v1, icu4s_normalization_compat_v1, icu4s_locales_v1 }; return value; }
+
+// StringPrep profile rfc3722: stringprep/rfc3722, stringprep/unicode32, properties/bc, normalization, normalization/compat.
+typedef struct ICU4S_NAME("StringPrepRFC3722") icu4s_stringprep_rfc3722 { const uint8_t * _Nonnull profile; const uint8_t * _Nonnull unicode32; const uint8_t * _Nonnull bidi; const uint8_t * _Nonnull canonical; const uint8_t * _Nonnull compat; const uint8_t * _Nonnull locales; } icu4s_stringprep_rfc3722;
+static inline icu4s_stringprep_rfc3722 icu4s_stringprep_rfc3722_tables(void) ICU4S_NAME("getter:StringPrepRFC3722.tables()") { icu4s_stringprep_rfc3722 value = { icu4s_stringprep_rfc3722_v1, icu4s_stringprep_unicode32_v1, icu4s_properties_bc_v1, icu4s_normalization_v1, icu4s_normalization_compat_v1, icu4s_locales_v1 }; return value; }
+
+// StringPrep profile rfc3920node: stringprep/rfc3920node, stringprep/unicode32, properties/bc, normalization, normalization/compat.
+typedef struct ICU4S_NAME("StringPrepRFC3920NODE") icu4s_stringprep_rfc3920node { const uint8_t * _Nonnull profile; const uint8_t * _Nonnull unicode32; const uint8_t * _Nonnull bidi; const uint8_t * _Nonnull canonical; const uint8_t * _Nonnull compat; const uint8_t * _Nonnull locales; } icu4s_stringprep_rfc3920node;
+static inline icu4s_stringprep_rfc3920node icu4s_stringprep_rfc3920node_tables(void) ICU4S_NAME("getter:StringPrepRFC3920NODE.tables()") { icu4s_stringprep_rfc3920node value = { icu4s_stringprep_rfc3920node_v1, icu4s_stringprep_unicode32_v1, icu4s_properties_bc_v1, icu4s_normalization_v1, icu4s_normalization_compat_v1, icu4s_locales_v1 }; return value; }
+
+// StringPrep profile rfc3920res: stringprep/rfc3920res, stringprep/unicode32, properties/bc, normalization, normalization/compat.
+typedef struct ICU4S_NAME("StringPrepRFC3920RES") icu4s_stringprep_rfc3920res { const uint8_t * _Nonnull profile; const uint8_t * _Nonnull unicode32; const uint8_t * _Nonnull bidi; const uint8_t * _Nonnull canonical; const uint8_t * _Nonnull compat; const uint8_t * _Nonnull locales; } icu4s_stringprep_rfc3920res;
+static inline icu4s_stringprep_rfc3920res icu4s_stringprep_rfc3920res_tables(void) ICU4S_NAME("getter:StringPrepRFC3920RES.tables()") { icu4s_stringprep_rfc3920res value = { icu4s_stringprep_rfc3920res_v1, icu4s_stringprep_unicode32_v1, icu4s_properties_bc_v1, icu4s_normalization_v1, icu4s_normalization_compat_v1, icu4s_locales_v1 }; return value; }
+
+// StringPrep profile rfc4011: stringprep/rfc4011, stringprep/unicode32, properties/bc, normalization, normalization/compat.
+typedef struct ICU4S_NAME("StringPrepRFC4011") icu4s_stringprep_rfc4011 { const uint8_t * _Nonnull profile; const uint8_t * _Nonnull unicode32; const uint8_t * _Nonnull bidi; const uint8_t * _Nonnull canonical; const uint8_t * _Nonnull compat; const uint8_t * _Nonnull locales; } icu4s_stringprep_rfc4011;
+static inline icu4s_stringprep_rfc4011 icu4s_stringprep_rfc4011_tables(void) ICU4S_NAME("getter:StringPrepRFC4011.tables()") { icu4s_stringprep_rfc4011 value = { icu4s_stringprep_rfc4011_v1, icu4s_stringprep_unicode32_v1, icu4s_properties_bc_v1, icu4s_normalization_v1, icu4s_normalization_compat_v1, icu4s_locales_v1 }; return value; }
+
+// StringPrep profile rfc4013: stringprep/rfc4013, stringprep/unicode32, properties/bc, normalization, normalization/compat.
+typedef struct ICU4S_NAME("StringPrepRFC4013") icu4s_stringprep_rfc4013 { const uint8_t * _Nonnull profile; const uint8_t * _Nonnull unicode32; const uint8_t * _Nonnull bidi; const uint8_t * _Nonnull canonical; const uint8_t * _Nonnull compat; const uint8_t * _Nonnull locales; } icu4s_stringprep_rfc4013;
+static inline icu4s_stringprep_rfc4013 icu4s_stringprep_rfc4013_tables(void) ICU4S_NAME("getter:StringPrepRFC4013.tables()") { icu4s_stringprep_rfc4013 value = { icu4s_stringprep_rfc4013_v1, icu4s_stringprep_unicode32_v1, icu4s_properties_bc_v1, icu4s_normalization_v1, icu4s_normalization_compat_v1, icu4s_locales_v1 }; return value; }
+
+// StringPrep profile rfc4505: stringprep/rfc4505, stringprep/unicode32, properties/bc, normalization, normalization/compat.
+typedef struct ICU4S_NAME("StringPrepRFC4505") icu4s_stringprep_rfc4505 { const uint8_t * _Nonnull profile; const uint8_t * _Nonnull unicode32; const uint8_t * _Nonnull bidi; const uint8_t * _Nonnull canonical; const uint8_t * _Nonnull compat; const uint8_t * _Nonnull locales; } icu4s_stringprep_rfc4505;
+static inline icu4s_stringprep_rfc4505 icu4s_stringprep_rfc4505_tables(void) ICU4S_NAME("getter:StringPrepRFC4505.tables()") { icu4s_stringprep_rfc4505 value = { icu4s_stringprep_rfc4505_v1, icu4s_stringprep_unicode32_v1, icu4s_properties_bc_v1, icu4s_normalization_v1, icu4s_normalization_compat_v1, icu4s_locales_v1 }; return value; }
+
+// StringPrep profile rfc4518: stringprep/rfc4518, stringprep/unicode32, properties/bc, normalization, normalization/compat.
+typedef struct ICU4S_NAME("StringPrepRFC4518") icu4s_stringprep_rfc4518 { const uint8_t * _Nonnull profile; const uint8_t * _Nonnull unicode32; const uint8_t * _Nonnull bidi; const uint8_t * _Nonnull canonical; const uint8_t * _Nonnull compat; const uint8_t * _Nonnull locales; } icu4s_stringprep_rfc4518;
+static inline icu4s_stringprep_rfc4518 icu4s_stringprep_rfc4518_tables(void) ICU4S_NAME("getter:StringPrepRFC4518.tables()") { icu4s_stringprep_rfc4518 value = { icu4s_stringprep_rfc4518_v1, icu4s_stringprep_unicode32_v1, icu4s_properties_bc_v1, icu4s_normalization_v1, icu4s_normalization_compat_v1, icu4s_locales_v1 }; return value; }
+
+// StringPrep profile rfc4518ci: stringprep/rfc4518ci, stringprep/unicode32, properties/bc, normalization, normalization/compat.
+typedef struct ICU4S_NAME("StringPrepRFC4518CI") icu4s_stringprep_rfc4518ci { const uint8_t * _Nonnull profile; const uint8_t * _Nonnull unicode32; const uint8_t * _Nonnull bidi; const uint8_t * _Nonnull canonical; const uint8_t * _Nonnull compat; const uint8_t * _Nonnull locales; } icu4s_stringprep_rfc4518ci;
+static inline icu4s_stringprep_rfc4518ci icu4s_stringprep_rfc4518ci_tables(void) ICU4S_NAME("getter:StringPrepRFC4518CI.tables()") { icu4s_stringprep_rfc4518ci value = { icu4s_stringprep_rfc4518ci_v1, icu4s_stringprep_unicode32_v1, icu4s_properties_bc_v1, icu4s_normalization_v1, icu4s_normalization_compat_v1, icu4s_locales_v1 }; return value; }
 
 // Message formatting: numbers, plurals, dates, currencies: dates/names, dates/patterns, numbers, regions/preferences, currencies, plurals, numbers/compact.
 typedef struct ICU4S_NAME("MessageFormatData") icu4s_message_format_data { const uint8_t * _Nonnull names; const uint8_t * _Nonnull patterns; const uint8_t * _Nonnull numbers; const uint8_t * _Nonnull regions; const uint8_t * _Nonnull currencies; const uint8_t * _Nonnull plurals; const uint8_t * _Nonnull compact; const uint8_t * _Nonnull locales; } icu4s_message_format_data;

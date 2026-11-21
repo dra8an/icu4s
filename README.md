@@ -92,6 +92,7 @@ Code that names a locale or a calendar that the data does not have does not link
 | `Sources/AlphabeticIndexes` | the alphabetic index: the labels of an index of names, and the bucket of a name |
 | `Sources/CharsetDetection` | which charset bytes are in |
 | `Sources/Gender` | the gender of a list of persons in a language |
+| `Sources/StringPrep` | StringPrep (RFC 3454): ICU4C's profiles (nameprep, SASLprep, XMPP, LDAP, NFS4, iSCSI, ...) |
 | `Sources/MessageFormats` | ICU4C's MessageFormat: messages with numbers, plurals, select, choice, dates |
 | `Sources/Calendars` | the functions of the calendars that are not built on the Gregorian calendar |
 | `Sources/CalendarEngines` | the calendar code, a copy from `icu-swift` |

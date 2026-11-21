@@ -14,7 +14,7 @@ cd "$(dirname "$0")/.."
 ICU=${ICU:-experiments/02-icu4c-manifest/work/icu-full}
 ICU_DATA=${ICU_DATA:-experiments/02-icu4c-manifest/work/src/icu4c/source/data}
 W=work/verify
-ALL="dates zones numbers units names converters lists normalization segmentation casemap collation bidi properties unicodeset idna spoof alphaindex charsetdetection gender messageformat"
+ALL="dates zones numbers units names converters lists normalization segmentation casemap collation bidi properties unicodeset idna spoof alphaindex charsetdetection gender messageformat stringprep"
 
 if [ "$1" = "--list" ]; then
     cat <<'END'
@@ -44,6 +44,7 @@ alphaindex  the labels of the alphabetic index of every locale, and the bucket o
 charsetdetection  detectAll of texts of 25 languages in 32 charsets and of random bytes, with and without stripping markup.
 gender      the gender of 18 lists of persons in every locale.
 messageformat  the cases of Verification/messageformat-cases.txt in every locale.
+stringprep  every code point and 20,000 random texts in the 12 StringPrep profiles.
 END
     exit 0
 fi
@@ -819,6 +820,17 @@ $VERIFY charsetdetection < $W/charset-inputs.txt > $W/charset-swift.txt
 icu $W/icu_charsetdetection < $W/charset-inputs.txt > $W/charset-icu.txt
 python3 -I -B Verification/compare_exact.py $W/charset-swift.txt $W/charset-icu.txt --show 10
 } | tee Verification/results/charsetdetection.txt
+}
+
+stringprep() {
+oracle icu_stringprep.cpp "$ICUUC"
+{
+python3 -I -B Verification/stringprep_inputs.py 20000 > $W/stringprep-inputs.txt
+echo "== stringprep: $(wc -l < $W/stringprep-inputs.txt | tr -d ' ') texts (Verification/stringprep_inputs.py: every code point, 20,000 random texts) in the 12 profiles =="
+$VERIFY stringprep < $W/stringprep-inputs.txt > $W/stringprep-swift.txt
+icu $W/icu_stringprep < $W/stringprep-inputs.txt > $W/stringprep-icu.txt
+python3 -I -B Verification/compare_exact.py $W/stringprep-swift.txt $W/stringprep-icu.txt --show 10
+} | tee Verification/results/stringprep.txt
 }
 
 gender() {

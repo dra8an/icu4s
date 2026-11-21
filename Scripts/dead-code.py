@@ -82,6 +82,9 @@ print(CharsetDetector().detect(Array("Grüße aus Köln".utf8))?.name ?? "")
     "message": (["MessageFormats"], '''import MessageFormats
 print(try! MessageFormat("{n, plural, one {# file} other {# files}}", locale: place).format(named: ["n": .double(3)]))
 '''),
+    "stringprep": (["StringPrep"], '''import StringPrep
+print(try! StringPrepProfile.saslprep.prepare("user\\u{00A0}\\u{00AD}name" + place))
+'''),
     "zoned": (["Dates", "DateTimeFormats"], '''import Dates
 import DateTimeFormats
 let now = ZonedDateTime(secondsSince1970: 1_704_445_623, zone: "Europe/Berlin", calendar: Gregorian())
