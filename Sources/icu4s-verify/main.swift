@@ -515,6 +515,107 @@ case "charsetdetection":
     }
     print(out, terminator: "")
 
+case "regex-swift":
+    // icu4s-verify regex-swift <regextst.txt>      ICU4C's data-driven regular expression tests (test/testdata/regextst.txt)
+    // on Swift's own Regex (the standard library), with ICU4C's semantics where Swift has an option for them: code points
+    // (unicodeScalar), simple word boundaries, the flags i x s m as inline options, Q as a verbatim pattern. Cases with
+    // regions (<r>), bounds (a b), \\N{...} names or flags without a counterpart are skipped. Decision 143.
+    let text = try! String(contentsOfFile: CommandLine.arguments[2], encoding: .utf8)
+    var counts: [String: Int] = [:]
+    var shown = 0
+    func quoted(_ line: inout Substring) -> String? {
+        line = line.drop { $0 == " " || $0 == "\t" }
+        guard let q = line.first, q == "\"" || q == "'" || q == "/" else { return nil }
+        let rest = line.dropFirst()
+        guard let end = rest.firstIndex(of: q) else { return nil }
+        let value = String(rest[..<end])
+        line = rest[rest.index(after: end)...]
+        return value
+    }
+    for (number, raw) in text.split(separator: "\n", omittingEmptySubsequences: false).enumerated() {
+        var line = Substring(raw.hasSuffix("\r") ? raw.dropLast() : raw)
+        guard let pattern = quoted(&line) else { continue }
+        line = line.drop { $0 == " " || $0 == "\t" }
+        let flags = String(line.prefix { !$0.isWhitespace && $0 != "\"" && $0 != "'" && $0 != "/" })
+        line = line.dropFirst(flags.count)
+        guard let tagged = quoted(&line) else { counts["unreadable", default: 0] += 1; continue }
+        if tagged.contains("<r>") || flags.contains(where: { "abtdvyYzZDe".contains($0) }) || pattern.contains("\\N{") {
+            counts["skipped", default: 0] += 1
+            continue
+        }
+        // The input: ICU4C's unescape, then the tags <n> and </n> out, with their UTF-16 offsets.
+        let input = unescapedText(tagged)
+        var starts: [Int: Int] = [:], ends: [Int: Int] = [:]
+        var plain = String.UnicodeScalarView()
+        var utf16 = 0
+        let scalars = Array(input.unicodeScalars)
+        var i = 0
+        while i < scalars.count {
+            if scalars[i] == "<" {
+                var j = i + 1
+                let close = j < scalars.count && scalars[j] == "/"
+                if close { j += 1 }
+                var digits = ""
+                while j < scalars.count, ("0"..."9").contains(scalars[j]) { digits.unicodeScalars.append(scalars[j]); j += 1 }
+                if !digits.isEmpty, j < scalars.count, scalars[j] == ">", let n = Int(digits) {
+                    if close { ends[n] = utf16 } else { starts[n] = utf16 }
+                    i = j + 1
+                    continue
+                }
+            }
+            plain.append(scalars[i])
+            utf16 += scalars[i].utf16.count
+            i += 1
+        }
+        let subject = String(plain)
+        var options = ""
+        for (flag, inline) in [("i", "i"), ("x", "x"), ("s", "s"), ("m", "m")] where flags.contains(flag) { options += inline }
+        let regex: Regex<AnyRegexOutput>
+        do {
+            if flags.contains("Q") {
+                regex = Regex(verbatim: pattern).matchingSemantics(.unicodeScalar)
+            } else {
+                regex = try Regex((options.isEmpty ? "" : "(?\(options))") + pattern).matchingSemantics(.unicodeScalar).wordBoundaryKind(.simple)
+            }
+        } catch {
+            counts[flags.contains("E") ? "same (both refuse the pattern)" : "Swift refuses a pattern that ICU4C takes", default: 0] += 1
+            if !flags.contains("E") && CommandLine.arguments.count > 4 { print("refused, line \(number + 1): \(pattern)") }
+            continue
+        }
+        if flags.contains("E") { counts["Swift takes a pattern that ICU4C refuses", default: 0] += 1; continue }
+        var finds = 1
+        for d in 2...9 where flags.contains(String(d)) { finds = d }
+        var match: Regex<AnyRegexOutput>.Match? = nil
+        if flags.contains("M") {
+            match = try? regex.wholeMatch(in: subject)
+        } else if flags.contains("L") {
+            match = try? regex.prefixMatch(in: subject)
+        } else {
+            var found = 0
+            for m in subject.matches(of: regex) {
+                found += 1
+                if found == finds { match = m; break }
+            }
+        }
+        func offset(_ index: String.Index) -> Int { subject.utf16.distance(from: subject.startIndex, to: index) }
+        var same = (match != nil) == (starts[0] != nil)
+        if same, let match, !flags.contains("G") {
+            for (n, start) in starts {
+                guard n < match.output.count, let range = match.output[n].range, offset(range.lowerBound) == start, offset(range.upperBound) == ends[n] else {
+                    same = false
+                    break
+                }
+            }
+            for n in 1..<max(match.output.count, 1) where starts[n] == nil && match.output[n].range != nil { same = false }
+        }
+        counts[same ? "same" : "different", default: 0] += 1
+        if !same && shown < Int(CommandLine.arguments.count > 3 ? CommandLine.arguments[3] : "0")! {
+            shown += 1
+            print("line \(number + 1): \"\(pattern)\" \(flags) \"\(tagged)\"")
+        }
+    }
+    for (name, count) in counts.sorted(by: { $0.value > $1.value }) { print("\(count)\t\(name)") }
+
 case "translit-deps":
     // icu4s-verify translit-deps <identifiers>      for each identifier, forward and reverse: the names of the values of
     // the kind transliteration that making it reads (all scripts of its Any transliterators too). DataBuild reads it.

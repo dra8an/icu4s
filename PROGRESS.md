@@ -474,7 +474,7 @@ The user's instructions: the areas of ICU4C that are not started, each in a modu
 - [x] M7 (2026-11-21, decision 138). The gender of lists: the module `Gender`, the kind `gender` (CLDR's genderList). 18,000 lines against ICU4C: the same.
 - [x] M8 (2026-11-21, decision 139). MessageFormat (ICU4C's first) ported in the module `MessageFormats`, on the existing number, plural and date modules. 103,000 lines against ICU4C: the same but 75 (decision 93's identifiers, the existing date code). MessageFormat 2 not built (a question).
 - [x] M9 (2026-11-21, decision 142). Transliteration ported from ICU4C in the module `Transliteration`, with ICU4C's registry and rules as data, cut by the identifiers an app names. 758 transliterators both ways on 30 texts: 45,480 lines, the same as ICU4C but 266 (4 transliterators not built; Thai words).
-- [ ] M10. Regular expressions.
+- [x] M10 (2026-11-21, decision 143). ICU4C's regular expressions not ported: Swift's own Regex gives ICU4C's result on 1,754 of 1,964 cases of regextst.txt (Verification/results/regex-swift.txt); the gaps listed. A question for the user.
 - [x] M11 (2026-11-21, decision 140). The areas not applicable by design (strings and utilities, resource bundles, astronomy, ustdio) in the audit, and a status for every test function of both runs' components.
 - [x] M3b (2026-11-21, decision 141). StringPrep (RFC 3454 profiles; ICU4C's usprep). Module `StringPrep`, one data kind for each of ICU4C's 12 profile files. Every code point and 20,000 random texts in the 12 profiles: 2,979,648 lines, all the same as ICU4C.
 
