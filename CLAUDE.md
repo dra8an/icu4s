@@ -56,11 +56,12 @@ swift test 2>&1 | sed 's/\x1b\[[0-9;]*m//g' | grep -E "error:|✘ Test.*(recorde
 Scripts/get-icu-mappings.sh                           # ICU4C's mapping files of converters into work/icu-mappings (the data build reads them)
 Scripts/get-icu-collation.sh                          # ICU4C's collation data (root, tailorings, types) into work/icu-collation (the data build reads them)
 Scripts/get-icu-properties.sh                         # ICU4C's Unicode properties into work/icu-properties (the data build reads them)
+Scripts/get-icu-idna.sh                               # ICU4C's UTS #46 data into work/icu-idna (the data build reads it)
 python3 -I -B DataBuild/build.py pack --cldr work/cldr/common --out Data/full.pack                  # after a change in DataBuild
 python3 -I -B DataBuild/build.py header --pack Data/full.pack --out Sources/CData/include/CData.h
 python3 -I -B DataBuild/cut_reference.py              # Tests/Golden/cuts.json: the reference cuts that both tools must match
 Scripts/verify-icu4c.sh [component...]                # the comparison with ICU4C, one or more components; none: all (~10 min)
-Scripts/verify-icu4c.sh --list                        # the components: dates (1.5 min), zones (1.5), numbers (2.5), units (2), names (3), converters (4.5), lists (3 s), normalization (20 s), segmentation (3 s), casemap (35 s), collation (10 s), bidi (5 s), properties (5 s), unicodeset (15 s)
+Scripts/verify-icu4c.sh --list                        # the components: dates (1.5 min), zones (1.5), numbers (2.5), units (2), names (3), converters (4.5), lists (3 s), normalization (20 s), segmentation (3 s), casemap (35 s), collation (10 s), bidi (5 s), properties (5 s), unicodeset (15 s), idna (5 s)
 Scripts/check-example.sh                              # the tool on example apps (~3 min). It writes Verification/example.txt; exit code 1 when a build does not do what it should
 python3 -I -B Verification/icu4c_test_audit.py <icu4c/source> > Verification/icu4c-test-audit.tsv   # every ICU4C test of the components and what covers it
 ```

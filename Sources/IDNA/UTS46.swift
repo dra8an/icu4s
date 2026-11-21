@@ -1,0 +1,691 @@
+// IDNA (UTS #46), ported from ICU4C 80's uts46.cpp and punycode.cpp (decision 134). The processing works on UTF-16 code
+// units, as ICU4C's does, so that the errors and the lengths are ICU4C's. The mapping of ICU4C's "uts46" normalizer is
+// the kind idna (its decompositions that differ from the canonical ones) followed by NFC of the module Normalization,
+// which gives the same text. The public API is a draft for the user's review (Docs: "New components 2026-11-21").
+
+import Core
+import Normalization
+
+extension IDNAData: @unchecked @retroactive Sendable {}
+
+/// The errors of IDNA processing, with ICU4C's values (UIDNA_ERROR_...).
+public struct IDNAErrors: OptionSet, Sendable, Hashable {
+    public let rawValue: UInt32
+    public init(rawValue: UInt32) { self.rawValue = rawValue }
+    public static let emptyLabel = IDNAErrors(rawValue: 0x1)
+    public static let labelTooLong = IDNAErrors(rawValue: 0x2)
+    public static let domainNameTooLong = IDNAErrors(rawValue: 0x4)
+    public static let leadingHyphen = IDNAErrors(rawValue: 0x8)
+    public static let trailingHyphen = IDNAErrors(rawValue: 0x10)
+    public static let hyphen3And4 = IDNAErrors(rawValue: 0x20)
+    public static let leadingCombiningMark = IDNAErrors(rawValue: 0x40)
+    public static let disallowed = IDNAErrors(rawValue: 0x80)
+    public static let punycode = IDNAErrors(rawValue: 0x100)
+    public static let labelHasDot = IDNAErrors(rawValue: 0x200)
+    public static let invalidACELabel = IDNAErrors(rawValue: 0x400)
+    public static let bidi = IDNAErrors(rawValue: 0x800)
+    public static let contextJ = IDNAErrors(rawValue: 0x1000)
+    public static let contextOPunctuation = IDNAErrors(rawValue: 0x2000)
+    public static let contextODigits = IDNAErrors(rawValue: 0x4000)
+}
+
+/// The result of an IDNA conversion: the text, the errors, and whether transitional processing would give another text
+/// (ICU4C's IDNAInfo).
+public struct IDNAResult: Sendable, Hashable {
+    public let text: String
+    public let errors: IDNAErrors
+    public let isTransitionalDifferent: Bool
+}
+
+/// The data of UTS #46 that the processing reads (the kind idna, DataBuild/kind_idna.py).
+struct IDNAProperties: @unchecked Sendable {
+    let mapping: CompactTrie
+    let properties: CompactTrie
+
+    init(_ bytes: UnsafeRawBufferPointer) {
+        let length = Int(UInt32(littleEndian: bytes.loadUnaligned(as: UInt32.self)))
+        mapping = CompactTrie(UnsafeRawBufferPointer(rebasing: bytes[4..<(4 + length)]))
+        properties = CompactTrie(UnsafeRawBufferPointer(rebasing: bytes[(4 + length)...]))
+    }
+
+    @inline(__always) func direction(_ c: UInt32) -> UInt32 { properties.value(c) & 0x1F }
+    @inline(__always) func joiningType(_ c: UInt32) -> UInt32 { (properties.value(c) >> 5) & 7 }
+    @inline(__always) func isMark(_ c: UInt32) -> Bool { properties.value(c) & 0x100 != 0 }
+    @inline(__always) func isVirama(_ c: UInt32) -> Bool { properties.value(c) & 0x200 != 0 }
+    @inline(__always) func scriptGroup(_ c: UInt32) -> UInt32 { (properties.value(c) >> 10) & 3 }
+}
+
+/// UTS #46 processing (ICU4C's IDNA::createUTS46Instance, uidna_openUTS46).
+public struct UTS46: Sendable {
+    /// ICU4C's options of UTS #46 (UIDNA_...), with its values.
+    public struct Options: OptionSet, Sendable, Hashable {
+        public let rawValue: UInt32
+        public init(rawValue: UInt32) { self.rawValue = rawValue }
+        public static let useSTD3Rules = Options(rawValue: 0x2)
+        public static let checkBidi = Options(rawValue: 0x4)
+        public static let checkContextJ = Options(rawValue: 0x8)
+        public static let nontransitionalToASCII = Options(rawValue: 0x10)
+        public static let nontransitionalToUnicode = Options(rawValue: 0x20)
+        public static let checkContextO = Options(rawValue: 0x40)
+        /// ICU4C 80's UIDNA_DEFAULT: nontransitional processing both ways.
+        public static let `default`: Options = [.nontransitionalToASCII, .nontransitionalToUnicode]
+    }
+
+    let data: IDNAProperties
+    let nfc: ComposingNormalizer
+    public let options: Options
+
+    init(data: IDNAProperties, nfc: ComposingNormalizer, options: Options) { (self.data, self.nfc, self.options) = (data, nfc, options) }
+
+    public func labelToASCII(_ label: String) -> IDNAResult { process(label, isLabel: true, toASCII: true) }
+    public func labelToUnicode(_ label: String) -> IDNAResult { process(label, isLabel: true, toASCII: false) }
+    public func nameToASCII(_ name: String) -> IDNAResult {
+        // UTS46::nameToASCII: a name of more than 253 ASCII characters (not counting a trailing dot) is too long.
+        let result = process(name, isLabel: false, toASCII: true)
+        let units = Array(result.text.utf16)
+        if units.count >= 254 && !result.errors.contains(.domainNameTooLong) && units.allSatisfy({ $0 < 0x80 }) && (units.count > 254 || units[253] != 0x2E) {
+            return IDNAResult(text: result.text, errors: result.errors.union(.domainNameTooLong), isTransitionalDifferent: result.isTransitionalDifferent)
+        }
+        return result
+    }
+    public func nameToUnicode(_ name: String) -> IDNAResult { process(name, isLabel: false, toASCII: false) }
+
+    // ------------------------------------------------------------------------------------------------ ICU4C's code
+
+    static let severeErrors: UInt32 = 0x40 | 0x80 | 0x100 | 0x200 | 0x400
+
+    /// -1 disallowed, 0 valid, 1 mapped (lowercase), for ASCII (ICU4C's asciiData).
+    static let asciiData: [Int8] = {
+        var data = [Int8](repeating: -1, count: 128)
+        data[0x2D] = 0
+        data[0x2E] = 0
+        for c in 0x30...0x39 { data[c] = 0 }
+        for c in 0x41...0x5A { data[c] = 1 }
+        for c in 0x61...0x7A { data[c] = 0 }
+        return data
+    }()
+
+    struct Info {
+        var errors: UInt32 = 0, labelErrors: UInt32 = 0
+        var isTransDiff = false, isBiDi = false, isOkBiDi = true
+    }
+
+    /// The mapping and normalization of ICU4C's "uts46" normalizer.
+    func normalize(_ units: ArraySlice<UInt16>) -> [UInt16] {
+        var mapped = String.UnicodeScalarView()
+        var i = units.startIndex
+        while i < units.endIndex {
+            var c = UInt32(units[i])
+            i += 1
+            if c & 0xFC00 == 0xD800, i < units.endIndex, units[i] & 0xFC00 == 0xDC00 {
+                c = 0x10000 + ((c - 0xD800) << 10) + UInt32(units[i] - 0xDC00)
+                i += 1
+            }
+            let value = data.mapping.value(c)
+            if value & 1 == 0 {
+                mapped.append(Unicode.Scalar(c) ?? "\u{FFFD}")
+            } else {
+                var codePoints: [UInt32] = []
+                data.mapping.appendUnits(Int(value >> 8), Int((value >> 1) & 0x7F), to: &codePoints)
+                for d in codePoints { mapped.append(Unicode.Scalar(d) ?? "\u{FFFD}") }
+            }
+        }
+        return Array(nfc.normalize(String(mapped)).utf16)
+    }
+
+    func isNormalized(_ units: [UInt16]) -> Bool { normalize(units[...]) == units }
+
+    func process(_ text: String, isLabel: Bool, toASCII: Bool) -> IDNAResult {
+        let src = Array(text.utf16)
+        var info = Info()
+        var dest: [UInt16] = []
+        func result() -> IDNAResult {
+            IDNAResult(text: String(decoding: dest, as: UTF16.self), errors: IDNAErrors(rawValue: info.errors), isTransitionalDifferent: info.isTransDiff)
+        }
+        if src.isEmpty {
+            info.errors |= IDNAErrors.emptyLabel.rawValue
+            return result()
+        }
+        // The ASCII fast path.
+        let disallowNonLDHDot = options.contains(.useSTD3Rules)
+        var labelStart = 0
+        var i = 0
+        while true {
+            if i == src.count {
+                if toASCII {
+                    if i - labelStart > 63 { info.labelErrors |= IDNAErrors.labelTooLong.rawValue }
+                    if !isLabel && i >= 254 && (i > 254 || labelStart < i) { info.errors |= IDNAErrors.domainNameTooLong.rawValue }
+                }
+                info.errors |= info.labelErrors
+                return result()
+            }
+            let c = src[i]
+            if c > 0x7F { break }
+            let cData = UTS46.asciiData[Int(c)]
+            if cData > 0 {
+                dest.append(c + 0x20)
+            } else if cData < 0 && disallowNonLDHDot {
+                break
+            } else {
+                dest.append(c)
+                if c == 0x2D {
+                    if i == labelStart + 3 && src[i - 1] == 0x2D {
+                        i += 1
+                        break
+                    }
+                    if i == labelStart { info.labelErrors |= IDNAErrors.leadingHyphen.rawValue }
+                    if i + 1 == src.count || src[i + 1] == 0x2E { info.labelErrors |= IDNAErrors.trailingHyphen.rawValue }
+                } else if c == 0x2E {
+                    if isLabel {
+                        i += 1
+                        break
+                    }
+                    if i == labelStart { info.labelErrors |= IDNAErrors.emptyLabel.rawValue }
+                    if toASCII && i - labelStart > 63 { info.labelErrors |= IDNAErrors.labelTooLong.rawValue }
+                    info.errors |= info.labelErrors
+                    info.labelErrors = 0
+                    labelStart = i + 1
+                }
+            }
+            i += 1
+        }
+        info.errors |= info.labelErrors
+        processUnicode(src, labelStart, i, isLabel, toASCII, &dest, &info)
+        if info.isBiDi && info.errors & UTS46.severeErrors == 0 && (!info.isOkBiDi || (labelStart > 0 && !UTS46.isASCIIOkBiDi(dest, labelStart))) {
+            info.errors |= IDNAErrors.bidi.rawValue
+        }
+        return result()
+    }
+
+    func processUnicode(_ src: [UInt16], _ start: Int, _ mappingStart: Int, _ isLabel: Bool, _ toASCII: Bool, _ dest: inout [UInt16], _ info: inout Info) {
+        var labelStart = start
+        // normalizeSecondAndAppend: the first part is normalized ASCII, so normalizing the whole gives the same.
+        dest = mappingStart == 0 ? normalize(src[...]) : normalize((dest + src[mappingStart...])[...])
+        var doMapDevChars = toASCII ? !options.contains(.nontransitionalToASCII) : !options.contains(.nontransitionalToUnicode)
+        var labelLimit = labelStart
+        while labelLimit < dest.count {
+            let c = dest[labelLimit]
+            if c == 0x2E && !isLabel {
+                let labelLength = labelLimit - labelStart
+                let newLength = processLabel(&dest, labelStart, labelLength, toASCII, &info)
+                info.errors |= info.labelErrors
+                info.labelErrors = 0
+                labelStart += newLength + 1
+                labelLimit = labelStart
+                continue
+            } else if c < 0xDF {
+            } else if c <= 0x200D && (c == 0xDF || c == 0x3C2 || c >= 0x200C) {
+                info.isTransDiff = true
+                if doMapDevChars {
+                    mapDevChars(&dest, labelStart, labelLimit)
+                    doMapDevChars = false
+                    continue
+                }
+            } else if c & 0xF800 == 0xD800 {
+                let unpaired = c & 0x400 == 0 ? labelLimit + 1 == dest.count || dest[labelLimit + 1] & 0xFC00 != 0xDC00
+                                              : labelLimit == labelStart || dest[labelLimit - 1] & 0xFC00 != 0xD800
+                if unpaired {
+                    info.labelErrors |= IDNAErrors.disallowed.rawValue
+                    dest[labelLimit] = 0xFFFD
+                }
+            }
+            labelLimit += 1
+        }
+        if labelStart == 0 || labelStart < labelLimit {
+            _ = processLabel(&dest, labelStart, labelLimit - labelStart, toASCII, &info)
+            info.errors |= info.labelErrors
+        }
+    }
+
+    /// Transitional processing: ß to ss, ς to σ, ZWJ and ZWNJ removed, from mappingStart to the end; then normalized again.
+    func mapDevChars(_ dest: inout [UInt16], _ labelStart: Int, _ mappingStart: Int) {
+        var out = Array(dest[..<mappingStart])
+        var changed = false
+        for c in dest[mappingStart...] {
+            switch c {
+            case 0xDF: out += [0x73, 0x73]; changed = true
+            case 0x3C2: out.append(0x3C3); changed = true
+            case 0x200C, 0x200D: changed = true
+            default: out.append(c)
+            }
+        }
+        dest = out
+        if changed { dest = Array(dest[..<labelStart]) + normalize(dest[labelStart...]) }
+    }
+
+    /// Returns the new length of the label in dest.
+    func processLabel(_ dest: inout [UInt16], _ start: Int, _ length: Int, _ toASCII: Bool, _ info: inout Info) -> Int {
+        let destLabelStart = start, destLabelLength = length
+        var label = Array(dest[start..<(start + length)])
+        var wasPunycode = false
+        func replace(_ with: [UInt16]) -> Int {
+            dest.replaceSubrange(destLabelStart..<(destLabelStart + destLabelLength), with: with)
+            return with.count
+        }
+        if label.count >= 4 && label[0] == 0x78 && label[1] == 0x6E && label[2] == 0x2D && label[3] == 0x2D {
+            if label.count == 4 || (label.count > 5 && label[label.count - 1] == 0x2D) {
+                info.labelErrors |= IDNAErrors.invalidACELabel.rawValue
+                return markBadACELabel(&dest, start, length, toASCII, &info)
+            }
+            wasPunycode = true
+            guard let decoded = Punycode.decode(label[4...]) else {
+                info.labelErrors |= IDNAErrors.punycode.rawValue
+                return markBadACELabel(&dest, start, length, toASCII, &info)
+            }
+            let startsWithXN = decoded.count >= 4 && decoded[0] == 0x78 && decoded[1] == 0x6E && decoded[2] == 0x2D && decoded[3] == 0x2D
+            if !isNormalized(decoded) || startsWithXN {
+                info.labelErrors |= IDNAErrors.invalidACELabel.rawValue
+                return markBadACELabel(&dest, start, length, toASCII, &info)
+            }
+            label = decoded
+        }
+        if label.isEmpty {
+            info.labelErrors |= IDNAErrors.emptyLabel.rawValue
+            return replace(label)
+        }
+        if label.count >= 4 && label[2] == 0x2D && label[3] == 0x2D { info.labelErrors |= IDNAErrors.hyphen3And4.rawValue }
+        if label[0] == 0x2D { info.labelErrors |= IDNAErrors.leadingHyphen.rawValue }
+        if label[label.count - 1] == 0x2D { info.labelErrors |= IDNAErrors.trailingHyphen.rawValue }
+        var oredChars: UInt16 = 0
+        let disallowNonLDHDot = options.contains(.useSTD3Rules)
+        for k in label.indices {
+            let c = label[k]
+            if c <= 0x7F {
+                if c == 0x2E {
+                    info.labelErrors |= IDNAErrors.labelHasDot.rawValue
+                    label[k] = 0xFFFD
+                } else if disallowNonLDHDot && UTS46.asciiData[Int(c)] < 0 {
+                    info.labelErrors |= IDNAErrors.disallowed.rawValue
+                    label[k] = 0xFFFD
+                }
+            } else {
+                oredChars |= c
+                if c == 0xFFFD { info.labelErrors |= IDNAErrors.disallowed.rawValue }
+            }
+        }
+        // A leading combining mark, after the other checks.
+        let (first, firstLength) = UTS46.codePoint(label, 0)
+        if data.isMark(first) {
+            info.labelErrors |= IDNAErrors.leadingCombiningMark.rawValue
+            label.replaceSubrange(0..<firstLength, with: [0xFFFD])
+        }
+        if info.labelErrors & UTS46.severeErrors == 0 {
+            if options.contains(.checkBidi) && (!info.isBiDi || info.isOkBiDi) { checkLabelBiDi(label, &info) }
+            if options.contains(.checkContextJ) && oredChars & 0x200C == 0x200C && !isLabelOkContextJ(label) {
+                info.labelErrors |= IDNAErrors.contextJ.rawValue
+            }
+            if options.contains(.checkContextO) && oredChars >= 0xB7 { checkLabelContextO(label, &info) }
+            if toASCII {
+                if wasPunycode {
+                    // A Punycode label without severe errors stays as it is.
+                    if destLabelLength > 63 { info.labelErrors |= IDNAErrors.labelTooLong.rawValue }
+                    return destLabelLength
+                } else if oredChars >= 0x80 {
+                    guard let encoded = Punycode.encode(label) else {
+                        info.labelErrors |= IDNAErrors.labelTooLong.rawValue
+                        return destLabelLength
+                    }
+                    let punycode: [UInt16] = [0x78, 0x6E, 0x2D, 0x2D] + encoded
+                    if punycode.count > 63 { info.labelErrors |= IDNAErrors.labelTooLong.rawValue }
+                    return replace(punycode)
+                } else if label.count > 63 {
+                    info.labelErrors |= IDNAErrors.labelTooLong.rawValue
+                }
+            }
+        } else if wasPunycode {
+            info.labelErrors |= IDNAErrors.invalidACELabel.rawValue
+            return markBadACELabel(&dest, destLabelStart, destLabelLength, toASCII, &info)
+        }
+        return replace(label)
+    }
+
+    /// An ACE label must not look valid: U+FFFD at its end if it has only LDH characters.
+    func markBadACELabel(_ dest: inout [UInt16], _ start: Int, _ length: Int, _ toASCII: Bool, _ info: inout Info) -> Int {
+        let disallowNonLDHDot = options.contains(.useSTD3Rules)
+        var isASCII = true, onlyLDH = true
+        var k = start + 4
+        while k < start + length {
+            let c = dest[k]
+            if c <= 0x7F {
+                if c == 0x2E {
+                    info.labelErrors |= IDNAErrors.labelHasDot.rawValue
+                    dest[k] = 0xFFFD
+                    isASCII = false
+                    onlyLDH = false
+                } else if UTS46.asciiData[Int(c)] < 0 {
+                    onlyLDH = false
+                    if disallowNonLDHDot {
+                        dest[k] = 0xFFFD
+                        isASCII = false
+                    }
+                }
+            } else {
+                isASCII = false
+                onlyLDH = false
+            }
+            k += 1
+        }
+        if onlyLDH {
+            dest.insert(0xFFFD, at: start + length)
+            return length + 1
+        }
+        if toASCII && isASCII && length > 63 { info.labelErrors |= IDNAErrors.labelTooLong.rawValue }
+        return length
+    }
+
+    static func codePoint(_ s: [UInt16], _ i: Int) -> (UInt32, Int) {
+        let c = UInt32(s[i])
+        if c & 0xFC00 == 0xD800, i + 1 < s.count, s[i + 1] & 0xFC00 == 0xDC00 {
+            return (0x10000 + ((c - 0xD800) << 10) + UInt32(s[i + 1] - 0xDC00), 2)
+        }
+        return (c, 1)
+    }
+
+    static func previousCodePoint(_ s: [UInt16], _ end: Int) -> (UInt32, Int) {
+        let c = UInt32(s[end - 1])
+        if c & 0xFC00 == 0xDC00, end >= 2, s[end - 2] & 0xFC00 == 0xD800 {
+            return (0x10000 + ((UInt32(s[end - 2]) - 0xD800) << 10) + (c - 0xDC00), 2)
+        }
+        return (c, 1)
+    }
+
+    // The bidi classes as ICU4C's masks (U_MASK of UCharDirection).
+    static let L: UInt32 = 1 << 0, R: UInt32 = 1 << 1, EN: UInt32 = 1 << 2, ES: UInt32 = 1 << 3, ET: UInt32 = 1 << 4, AN: UInt32 = 1 << 5
+    static let CS: UInt32 = 1 << 6, ON: UInt32 = 1 << 10, AL: UInt32 = 1 << 13, NSM: UInt32 = 1 << 17, BN: UInt32 = 1 << 18
+    static let rAL = R | AL, lRAL = L | R | AL, rALAN = R | AL | AN, enAN = EN | AN, rALENAN = R | AL | EN | AN, lEN = L | EN
+    static let esCSETONBNNSM = ES | CS | ET | ON | BN | NSM
+
+    func checkLabelBiDi(_ label: [UInt16], _ info: inout Info) {
+        var (c, i) = UTS46.codePoint(label, 0)
+        let firstMask: UInt32 = 1 << data.direction(c)
+        if firstMask & ~UTS46.lRAL != 0 { info.isOkBiDi = false }
+        var lastMask: UInt32
+        var end = label.count
+        while true {
+            if i >= end {
+                lastMask = firstMask
+                break
+            }
+            let (d, n) = UTS46.previousCodePoint(label, end)
+            end -= n
+            c = d
+            let direction = data.direction(c)
+            if direction != 17 {
+                lastMask = 1 << direction
+                break
+            }
+        }
+        if firstMask & UTS46.L != 0 ? lastMask & ~UTS46.lEN != 0 : lastMask & ~UTS46.rALENAN != 0 { info.isOkBiDi = false }
+        var mask = firstMask | lastMask
+        while i < end {
+            let (d, n) = UTS46.codePoint(label, i)
+            i += n
+            mask |= 1 << data.direction(d)
+        }
+        if firstMask & UTS46.L != 0 {
+            if mask & ~(UTS46.lEN | UTS46.esCSETONBNNSM) != 0 { info.isOkBiDi = false }
+        } else {
+            if mask & ~(UTS46.rAL | UTS46.enAN | UTS46.esCSETONBNNSM) != 0 { info.isOkBiDi = false }
+            if mask & UTS46.enAN == UTS46.enAN { info.isOkBiDi = false }
+        }
+        if mask & UTS46.rALAN != 0 { info.isBiDi = true }
+    }
+
+    static func isASCIIOkBiDi(_ s: [UInt16], _ length: Int) -> Bool {
+        var labelStart = 0
+        for i in 0..<length {
+            var c = s[i]
+            if c == 0x2E {
+                if i > labelStart {
+                    c = s[i - 1]
+                    if !(0x61...0x7A).contains(c) && !(0x30...0x39).contains(c) { return false }
+                }
+                labelStart = i + 1
+            } else if i == labelStart {
+                if !(0x61...0x7A).contains(c) { return false }
+            } else if c <= 0x20 && (c >= 0x1C || (9...0xD).contains(c)) {
+                return false
+            }
+        }
+        return true
+    }
+
+    // ICU4C's UJoiningType: 1 join causing, 2 dual, 3 left, 4 right, 5 transparent.
+    func isLabelOkContextJ(_ label: [UInt16]) -> Bool {
+        for i in label.indices {
+            if label[i] == 0x200C {
+                if i == 0 { return false }
+                var j = i
+                var (c, n) = UTS46.previousCodePoint(label, j)
+                j -= n
+                if data.isVirama(c) { continue }
+                while true {
+                    let type = data.joiningType(c)
+                    if type == 5 {
+                        if j == 0 { return false }
+                        (c, n) = UTS46.previousCodePoint(label, j)
+                        j -= n
+                    } else if type == 3 || type == 2 {
+                        break
+                    } else {
+                        return false
+                    }
+                }
+                j = i + 1
+                while true {
+                    if j == label.count { return false }
+                    let (d, m) = UTS46.codePoint(label, j)
+                    j += m
+                    let type = data.joiningType(d)
+                    if type == 5 {
+                    } else if type == 4 || type == 2 {
+                        break
+                    } else {
+                        return false
+                    }
+                }
+            } else if label[i] == 0x200D {
+                if i == 0 { return false }
+                let (c, _) = UTS46.previousCodePoint(label, i)
+                if !data.isVirama(c) { return false }
+            }
+        }
+        return true
+    }
+
+    func checkLabelContextO(_ label: [UInt16], _ info: inout Info) {
+        let labelEnd = label.count - 1
+        var arabicDigits = 0
+        var i = 0
+        while i <= labelEnd {
+            let c = UInt32(label[i])
+            if c < 0xB7 {
+            } else if c <= 0x6F9 {
+                if c == 0xB7 {
+                    if !(0 < i && label[i - 1] == 0x6C && i < labelEnd && label[i + 1] == 0x6C) { info.labelErrors |= IDNAErrors.contextOPunctuation.rawValue }
+                } else if c == 0x375 {
+                    var greek = false
+                    if i < labelEnd { greek = data.scriptGroup(UTS46.codePoint(label, i + 1).0) == 1 }
+                    if !greek { info.labelErrors |= IDNAErrors.contextOPunctuation.rawValue }
+                } else if c == 0x5F3 || c == 0x5F4 {
+                    var hebrew = false
+                    if 0 < i { hebrew = data.scriptGroup(UTS46.previousCodePoint(label, i).0) == 2 }
+                    if !hebrew { info.labelErrors |= IDNAErrors.contextOPunctuation.rawValue }
+                } else if 0x660 <= c {
+                    if c <= 0x669 {
+                        if arabicDigits > 0 { info.labelErrors |= IDNAErrors.contextODigits.rawValue }
+                        arabicDigits = -1
+                    } else if 0x6F0 <= c {
+                        if arabicDigits < 0 { info.labelErrors |= IDNAErrors.contextODigits.rawValue }
+                        arabicDigits = 1
+                    }
+                }
+            } else if c == 0x30FB {
+                var j = 0
+                while true {
+                    if j > labelEnd {
+                        info.labelErrors |= IDNAErrors.contextOPunctuation.rawValue
+                        break
+                    }
+                    let (d, n) = UTS46.codePoint(label, j)
+                    j += n
+                    if data.scriptGroup(d) == 3 { break }
+                }
+            }
+            i += 1
+        }
+    }
+}
+
+/// Punycode (RFC 3492), as ICU4C's punycode.cpp, on UTF-16 code units.
+enum Punycode {
+    static let base = 36, tMin = 1, tMax = 26, skew = 38, damp = 700, initialBias = 72, initialN = 0x80
+
+    static func adaptBias(_ delta: Int, _ length: Int, _ firstTime: Bool) -> Int {
+        var delta = firstTime ? delta / damp : delta / 2
+        delta += delta / length
+        var count = 0
+        while delta > ((base - tMin) * tMax) / 2 {
+            delta /= base - tMin
+            count += base
+        }
+        return count + ((base - tMin + 1) * delta) / (delta + skew)
+    }
+
+    static func digitToBasic(_ digit: Int) -> UInt16 { digit < 26 ? UInt16(0x61 + digit) : UInt16(0x30 - 26 + digit) }
+
+    static func decodeDigit(_ c: UInt16) -> Int {
+        switch c {
+        case 0x30...0x39: return Int(c) - 0x30 + 26
+        case 0x41...0x5A: return Int(c) - 0x41
+        case 0x61...0x7A: return Int(c) - 0x61
+        default: return -1
+        }
+    }
+
+    /// nil for an error (ICU4C's U_INPUT_TOO_LONG_ERROR, U_INVALID_CHAR_FOUND, U_INTERNAL_PROGRAM_ERROR).
+    static func encode(_ src: [UInt16]) -> [UInt16]? {
+        guard src.count <= 1000 else { return nil }
+        var codePoints: [Int] = []
+        var dest: [UInt16] = []
+        var j = 0
+        while j < src.count {
+            let c = src[j]
+            if c < 0x80 {
+                codePoints.append(0)
+                dest.append(c)
+            } else if c & 0xF800 != 0xD800 {
+                codePoints.append(Int(c))
+            } else if c & 0x400 == 0, j + 1 < src.count, src[j + 1] & 0xFC00 == 0xDC00 {
+                codePoints.append(0x10000 + ((Int(c) - 0xD800) << 10) + (Int(src[j + 1]) - 0xDC00))
+                j += 1
+            } else {
+                return nil
+            }
+            j += 1
+        }
+        let basicLength = dest.count
+        if basicLength > 0 { dest.append(0x2D) }
+        var n = initialN, delta = 0, bias = initialBias
+        var handled = basicLength
+        while handled < codePoints.count {
+            var m = 0x7FFFFFFF
+            for q in codePoints where n <= q && q < m { m = q }
+            if m - n > (0x7FFFFFFF - handled - delta) / (handled + 1) { return nil }
+            delta += (m - n) * (handled + 1)
+            n = m
+            for q0 in codePoints {
+                if q0 < n {
+                    delta += 1
+                } else if q0 == n {
+                    var q = delta
+                    var k = base
+                    while true {
+                        var t = k - bias
+                        if t < tMin { t = tMin } else if k >= bias + tMax { t = tMax }
+                        if q < t { break }
+                        dest.append(digitToBasic(t + (q - t) % (base - t)))
+                        q = (q - t) / (base - t)
+                        k += base
+                    }
+                    dest.append(digitToBasic(q))
+                    bias = adaptBias(delta, handled + 1, handled == basicLength)
+                    delta = 0
+                    handled += 1
+                }
+            }
+            delta += 1
+            n += 1
+        }
+        return dest
+    }
+
+    /// nil for an error.
+    static func decode(_ src: ArraySlice<UInt16>) -> [UInt16]? {
+        let src = Array(src)
+        guard src.count <= 2000 else { return nil }
+        var j = src.count
+        while j > 0 {
+            j -= 1
+            if src[j] == 0x2D { break }
+        }
+        let basicLength = j
+        var output: [Int] = []
+        for k in 0..<basicLength {
+            guard src[k] < 0x80 else { return nil }
+            output.append(Int(src[k]))
+        }
+        var n = initialN, i = 0, bias = initialBias
+        var at = basicLength > 0 ? basicLength + 1 : 0
+        while at < src.count {
+            let oldi = i
+            var w = 1
+            var k = base
+            while true {
+                guard at < src.count else { return nil }
+                let digit = decodeDigit(src[at])
+                at += 1
+                guard digit >= 0, digit <= (0x7FFFFFFF - i) / w else { return nil }
+                i += digit * w
+                var t = k - bias
+                if t < tMin { t = tMin } else if k >= bias + tMax { t = tMax }
+                if digit < t { break }
+                guard w <= 0x7FFFFFFF / (base - t) else { return nil }
+                w *= base - t
+                k += base
+            }
+            let count = output.count + 1
+            bias = adaptBias(i - oldi, count, oldi == 0)
+            guard i / count <= 0x7FFFFFFF - n else { return nil }
+            n += i / count
+            i %= count
+            guard n <= 0x10FFFF, !(0xD800...0xDFFF).contains(n) else { return nil }
+            output.insert(n, at: i)
+            i += 1
+        }
+        var units: [UInt16] = []
+        for c in output {
+            if c < 0x10000 { units.append(UInt16(c)) } else {
+                units.append(UInt16(0xD800 + ((c - 0x10000) >> 10)))
+                units.append(UInt16(0xDC00 + ((c - 0x10000) & 0x3FF)))
+            }
+        }
+        return units
+    }
+}
+
+extension IDNAData {
+    public func uts46(options: UTS46.Options = .default) -> UTS46 {
+        let table = TableReader(table: self.idna, locales: self.locales, kind: 33, name: "idna")
+        guard let root = table.locales.locale("und".utf8), let reference = table.reference(locale: root, key: 0) else { preconditionFailure("no idna data") }
+        let nfc = CanonicalNormalization(table: self.normalization, locales: self.locales).composingNormalizer()
+        return UTS46(data: IDNAProperties(table.largeValue(reference)), nfc: nfc, options: options)
+    }
+}
+
+// One form of each initializer (decision 112). The data does not depend on the locale.
+
+extension UTS46 {
+    @_alwaysEmitIntoClient
+    public init(options: Options = .default) { self = IDNAData.tables.uts46(options: options) }
+}

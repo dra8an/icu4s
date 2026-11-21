@@ -467,7 +467,7 @@ The user's instructions: the areas of ICU4C that are not started, each in a modu
 - [x] M1 (2026-11-21, decision 131). Bidi: UAX #9 in the module `Bidi`, the kind `bidi` (19.5 KB). BidiTest.txt and BidiCharacterTest.txt: all pass. Against ICU4C's ubidi, 60,000 lines: the same but 84 (2 behaviors of ICU4C, known-differences.md). An app: +54.5 KB.
 - [x] M2a (2026-11-21, decision 132). Unicode properties: the module `UnicodeProperties`, a kind for each of 106 properties from ICU4C's API (509 KB for all; an app gets only what it uses). Every property of every code point: the same as ICU4C. An app with 2 properties: +59 KB.
 - [x] M2b (2026-11-21, decision 133). UnicodeSet: the module `UnicodeSets` (sets, operations, ICU4C's patterns with properties, Age and properties of strings, ICU4C's generated patterns). 4,516 patterns: the same as ICU4C. An app with a pattern: +742 KB (all properties).
-- [ ] M3. IDNA (UTS #46) and StringPrep.
+- [x] M3a (2026-11-21, decision 134). IDNA: UTS #46 ported from ICU4C in the module `IDNA`, the kind `idna` (76 KB). 102,304 lines against ICU4C: the same; IdnaTestV2.txt: all pass. IDNA2003 not built (deprecated by ICU4C). An app: +176 KB.
 - [ ] M4. Spoof checking and confusables.
 - [ ] M5. The alphabetic index.
 - [ ] M6. Charset detection.
@@ -476,4 +476,5 @@ The user's instructions: the areas of ICU4C that are not started, each in a modu
 - [ ] M9. Transliteration.
 - [ ] M10. Regular expressions.
 - [ ] M11. The areas not applicable by design, in the audit.
+- [ ] M3b. StringPrep (RFC 3454 profiles; ICU4C's usprep).
 

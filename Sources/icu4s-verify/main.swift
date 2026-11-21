@@ -12,6 +12,7 @@ import Segmentation
 import CaseMapping
 import Collation
 import Bidi
+import IDNA
 import UnicodeProperties
 import UnicodeSets
 import DataKit
@@ -425,6 +426,29 @@ case "unicodeset":
         let ranges = set.ranges.map { String($0.lowerBound, radix: 16, uppercase: true) + "-" + String($0.upperBound, radix: 16, uppercase: true) }.joined(separator: ",")
         let strings = set.multiCodePointStrings.map { s in s.isEmpty ? "{}" : s.unicodeScalars.map { String($0.value, radix: 16, uppercase: true) }.joined(separator: " ") }.joined(separator: ",")
         out += "\(number)\t\(set.pattern)|\(ranges)|\(strings)\n"
+        if out.utf8.count > 1 << 16 { print(out, terminator: ""); out = "" }
+    }
+    print(out, terminator: "")
+
+case "idna":
+    // icu4s-verify idna      standard input: one text on each line, as hexadecimal code points
+    // What the module IDNA gives (see Verification/oracle/icu_idna.cpp).
+    let sets: [UInt32] = [0x30, 0, 0x7E, 0x4E]
+    let processors = sets.map { data.idnaData.uts46(options: UTS46.Options(rawValue: $0)) }
+    var number = 0
+    var out = ""
+    while let line = readLine() {
+        number += 1
+        var scalars = String.UnicodeScalarView()
+        for hex in line.split(separator: " ") { scalars.append(Unicode.Scalar(UInt32(hex, radix: 16)!)!) }
+        let text = String(scalars)
+        for (o, processor) in processors.enumerated() {
+            for (name, result) in [("nameToASCII", processor.nameToASCII(text)), ("nameToUnicode", processor.nameToUnicode(text)),
+                                   ("labelToASCII", processor.labelToASCII(text)), ("labelToUnicode", processor.labelToUnicode(text))] {
+                let units = result.text.utf16.map { String($0, radix: 16, uppercase: true) }.joined(separator: ".")
+                out += "\(number)\t\(String(sets[o], radix: 16, uppercase: true))\t\(name)\t\(units) \(String(result.errors.rawValue, radix: 16, uppercase: true)) \(result.isTransitionalDifferent ? 1 : 0)\n"
+            }
+        }
         if out.utf8.count > 1 << 16 { print(out, terminator: ""); out = "" }
     }
     print(out, terminator: "")

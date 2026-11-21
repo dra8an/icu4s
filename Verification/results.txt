@@ -525,3 +525,7 @@ compared: 106 (locales: 106). The same: 106. Different: 0
 ######## unicodeset
 == unicodeset: the pattern, ranges and strings of 4516 patterns (Verification/unicodeset-patterns.txt and every property and value) ==
 compared: 4516 lines. The same: 4516. Different: 0
+
+######## idna
+== idna: 6394 texts (the sources of IdnaTestV2.txt), 4 functions, 4 sets of options ==
+compared: 102304 lines. The same: 102304. Different: 0
