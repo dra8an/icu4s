@@ -163,6 +163,15 @@ Compared with ICU4C itself (`Scripts/verify-icu4c.sh`): the 4 kinds of names wit
 
 The comparison of every locale: `Scripts/verify-icu4c.sh lists` (9 styles × 36 cases of `Verification/list-cases.txt`), with the golden file `Tests/Golden/lists-icu4c.txt` for 8 locales (`ListGoldenTests`).
 
+### Normalization (2026-11-20, decision 125)
+
+| File | Lines | What | Status |
+|---|---|---|---|
+| `normconf.cpp` | 690 | Unicode's NormalizationTest.txt | **ported** (`NormalizerConformanceTests`): TestConformance (every line in all 4 forms and isNormalized; every code point not in Part 1 unchanged), TestCase6. Not built: TestConformance32 (Unicode 3.2 normalization, for IDNA2003). |
+| `tstnorm.cpp` | 1,920 | the Normalizer and Normalizer2 | **ported**, the tests that normalize a text (`NormalizationBasicTests`, 13): TestDecomp, TestCompatDecomp, TestCanonCompose, TestCompatCompose, TestHangulDecomp, TestHangulCompose (the tables, by `Verification/tstnorm_cases.py`), TestTibetan, TestCompositionExclusion, TestZeroIndex (the texts), TestVerisign, TestComposeJamoTBase, TestComposeBoundaryAfter (the text). Not built: ICU4C's iterating Normalizer (TestPrevious, TestPreviousNext, TestNormalizerAPI), TestConcatenate, TestCompare, FCD (FindFoldFCDExceptions, TestCustomFCC, TestLowMappingToEmpty_FCD), TestSkippable, custom data (TestCustomComp), filtered normalizers, edits (TestComposeUTF8WithEdits, TestDecomposeUTF8WithEdits), NFKC_SCF, TestLowMappingToEmpty_D, TestNormalizeIllFormedText (UTF-8 input), TestReorderingBufferOverflow. |
+
+The comparison of every code point: `Scripts/verify-icu4c.sh normalization` (ICU4C's Normalizer2, all 4 forms).
+
 ### Converters
 
 Compared with ICU4C itself (`Scripts/verify-icu4c.sh converters`): the tables of all 190 converters with a mapping table, made by the data build from ICU4C's mapping files, are byte for byte the .cnv files of ICU4C (5,121,628 bytes); the 20 converters with no data (UTF-8, CESU-8, ISO-8859-1, US-ASCII, UTF-16 and UTF-32 in all their forms, UTF-7, IMAP-mailbox-name, BOCU-1, SCSU): 767,826 conversions (to Unicode and from it; texts in many scripts, bytes that are not valid, surrogates with no partner, what ICU4C itself wrote and the same damaged; 9 or 12 callbacks; all at once with offsets, and in pieces), all the same. The 190 converters with a mapping table, from the full data, and 5 of them with the option swaplfnl: 6,802,890 conversions in the same way, all the same. The 36 converters with states (HZ; ISO-2022-JP 0 to 4, -KR 0 and 1, -CN 0 to 2; LMBCS 1 to 19, with locales; ISCII 0 to 8; compound text): 1,359,702 conversions, all the same. The Unicode sets (`ucnv_getUnicodeSet`, roundtrip and with fallbacks) of all of them, code points and strings: all the same. The names: the alias table of the data build is byte for byte ICU4C's `cnvalias.icu`; 7,284 names (each name of `convrtrs.txt` and forms of it) give the same canonical name, aliases, names in each standard and converter of `ucnv_open` with options, with none left out.

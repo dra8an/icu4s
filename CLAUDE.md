@@ -58,7 +58,7 @@ python3 -I -B DataBuild/build.py pack --cldr work/cldr/common --out Data/full.pa
 python3 -I -B DataBuild/build.py header --pack Data/full.pack --out Sources/CData/include/CData.h
 python3 -I -B DataBuild/cut_reference.py              # Tests/Golden/cuts.json: the reference cuts that both tools must match
 Scripts/verify-icu4c.sh [component...]                # the comparison with ICU4C, one or more components; none: all (~10 min)
-Scripts/verify-icu4c.sh --list                        # the components: dates (1.5 min), zones (1.5), numbers (2.5), units (2), names (3), converters (4.5), lists (3 s)
+Scripts/verify-icu4c.sh --list                        # the components: dates (1.5 min), zones (1.5), numbers (2.5), units (2), names (3), converters (4.5), lists (3 s), normalization (20 s)
 Scripts/check-example.sh                              # the tool on example apps (~3 min). It writes Verification/example.txt; exit code 1 when a build does not do what it should
 python3 -I -B Verification/icu4c_test_audit.py <icu4c/source> > Verification/icu4c-test-audit.tsv   # every ICU4C test of the components and what covers it
 ```
@@ -73,6 +73,7 @@ A component writes `Verification/results/<component>.txt` and its golden files (
 - **CLDR's files are the vetting form, with `↑↑↑` marks.** ICU's data comes from the production form, so the rules for marks and inheritance must be found per kind by comparison with ICU4C's `.txt` data files.
 - **Never `git checkout` a file that has edits you want.** It has thrown away uncommitted work before.
 - **The shell is zsh, which does not split `$var` into words.** Wrap loops that need splitting in `bash -c '…'`.
+- **In tests, compare texts by code points** (`a.unicodeScalars.elementsEqual(b.unicodeScalars)`), not with `==`: Swift compares strings by canonical equivalence, so a test with `==` cannot tell NFC from NFD, or U+0340 from U+0300.
 - **Make scripted edits with an exact-match assert** (`assert s.count(old) == 1`), so that an edit that matches nothing, or matches twice, fails loudly.
 - **Keep comments and documents in plain, simple English sentences**, as the existing files are written.
 - **No `ICU` or `ICU4S` prefix on file, type and module names** (the user's rule, decision 100): `NumberOptions`, `Converter`, the module `Numbers`. The core module is `Core` (decision 122; never `ICU4S` or `ICU`). A type whose plain name Foundation has gets a name that says what it is, not a prefix (decision 116): `LocaleIdentifier`, `TimeZoneRules`, `DatePatternFormatter`, `NumberOptionsFormatter`, `DateIntervalSkeletonFormatter`. A type may not have the name of its module.

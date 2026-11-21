@@ -448,7 +448,7 @@ The user's instructions: "you dont stop until all of that is done. if you get bl
 **Existing modules touched (for the user's review):** none so far, except the shared lists of the project (Package.swift, the data tool's registry and module list, TestSupport, icu4s-verify, the verify script, the reference cuts and the pinned kind lists of the data tool's tests).
 
 - [x] N1 (2026-11-20, decision 124). Lists: the kind `lists` (14.8 KB for all locales), the module `Lists` with `ItemListFormatter` (and, or, unit; wide, short, narrow), as ICU4C's ListFormatter with its Spanish and Hebrew rules. Against ICU4C: 324,000 lines in all locales, the same but for the 7 known identifiers (decision 93). ICU4C's tests: 15 ported. An app pays 2.8 KB. `DataBuild/ppucd.py` reads ICU's preparsed Unicode data for this and the next components.
-- [ ] N2. Normalization.
+- [x] N2 (2026-11-20, decision 125). Normalization: the kinds `normalization` (36.9 KB) and `normalization/compat` (26.9 KB), the module `Normalization` from the user's collation branch (its NFD iterator and lookups; new data from ICU4C 80, Unicode 18). NormalizationTest.txt: all pass; against ICU4C, 1,150,015 texts in 4 forms: the same. 15 ICU4C tests ported. An app with NFC: +69.6 KB.
 - [ ] N3. Segmentation: grapheme, word, sentence.
 - [ ] N4. Case mapping.
 - [ ] N5. Line breaking.

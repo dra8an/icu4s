@@ -32,6 +32,8 @@ extern const uint8_t icu4s_dates_relative_v1[];   // dates/relative
 extern const uint8_t icu4s_dates_intervals_v1[];   // dates/intervals
 extern const uint8_t icu4s_regions_preferences_v1[];   // regions/preferences
 extern const uint8_t icu4s_lists_v1[];   // lists
+extern const uint8_t icu4s_normalization_v1[];   // normalization
+extern const uint8_t icu4s_normalization_compat_v1[];   // normalization/compat
 
 // The display names of regions: names/regions.
 typedef struct ICU4S_NAME("RegionNames") icu4s_display_names { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_display_names;
@@ -40,6 +42,14 @@ static inline icu4s_display_names icu4s_display_names_regions(void) ICU4S_NAME("
 // Lists: a, b, and c: lists.
 typedef struct ICU4S_NAME("ListFormat") icu4s_list_format { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_list_format;
 static inline icu4s_list_format icu4s_list_format_table(void) ICU4S_NAME("getter:ListFormat.table()") { icu4s_list_format value = { icu4s_lists_v1, icu4s_locales_v1 }; return value; }
+
+// Normalization: NFC and NFD: normalization.
+typedef struct ICU4S_NAME("CanonicalNormalization") icu4s_canonical_normalization { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_canonical_normalization;
+static inline icu4s_canonical_normalization icu4s_canonical_normalization_table(void) ICU4S_NAME("getter:CanonicalNormalization.table()") { icu4s_canonical_normalization value = { icu4s_normalization_v1, icu4s_locales_v1 }; return value; }
+
+// Normalization: NFKC and NFKD: normalization, normalization/compat.
+typedef struct ICU4S_NAME("CompatibilityNormalization") icu4s_compatibility_normalization { const uint8_t * _Nonnull canonical; const uint8_t * _Nonnull compat; const uint8_t * _Nonnull locales; } icu4s_compatibility_normalization;
+static inline icu4s_compatibility_normalization icu4s_compatibility_normalization_tables(void) ICU4S_NAME("getter:CompatibilityNormalization.tables()") { icu4s_compatibility_normalization value = { icu4s_normalization_v1, icu4s_normalization_compat_v1, icu4s_locales_v1 }; return value; }
 
 // The display names of languages: names/languages.
 typedef struct ICU4S_NAME("LanguageNames") icu4s_language_names { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_language_names;

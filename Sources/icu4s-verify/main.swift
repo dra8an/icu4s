@@ -7,6 +7,7 @@
 import Foundation
 import Core
 import Lists
+import Normalization
 import Plurals
 import DatePatterns
 import Numbers
@@ -365,6 +366,26 @@ case "fieldset-ranges":
         }
         print(out, terminator: "")
     }
+case "normalize":
+    // icu4s-verify normalize      standard input: one text on each line, as code points in hexadecimal separated by spaces
+    // ("all": every code point alone, 0 to 10FFFF without the surrogates). Each line of the output: the text, then its
+    // NFC, NFD, NFKC, NFKD, as code points (see Verification/oracle/icu_normalize.cpp).
+    let forms = [data.canonicalNormalization.composingNormalizer().normalize, data.canonicalNormalization.decomposingNormalizer().normalize,
+                 data.compatibilityNormalization.composingNormalizer().normalize, data.compatibilityNormalization.decomposingNormalizer().normalize]
+    func hex(_ text: String) -> String { text.unicodeScalars.map { String($0.value, radix: 16, uppercase: true) }.joined(separator: " ") }
+    func line(_ text: String) -> String { hex(text) + "\t" + forms.map { hex($0(text)) }.joined(separator: "\t") + "\n" }
+    while let input = readLine() {
+        var out = ""
+        if input == "all" {
+            for value in UInt32(0)...0x10FFFF { if let scalar = Unicode.Scalar(value) { out += line(String(scalar)) } }
+        } else {
+            var scalars = String.UnicodeScalarView()
+            for part in input.split(separator: " ") { scalars.append(Unicode.Scalar(UInt32(part, radix: 16)!)!) }
+            out += line(String(scalars))
+        }
+        print(out, terminator: "")
+    }
+
 case "lists":
     // icu4s-verify lists <cases file>     standard input: one locale on each line
     // The ItemListFormatter of the module Lists in its 9 styles (see Verification/oracle/icu_lists.cpp). A case is a line of

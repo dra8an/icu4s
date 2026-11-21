@@ -1,0 +1,2 @@
+== normalization: every code point alone, and the texts of NormalizationTest.txt, in NFC, NFD, NFKC, NFKD ==
+texts compared: 1150015. Different: 0

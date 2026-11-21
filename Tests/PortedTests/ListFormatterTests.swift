@@ -177,7 +177,8 @@ private func formatter(_ locale: String, _ type: ItemListFormatter.ListType = .a
             let f = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
             let (type, width) = try #require(styles[f[1]])
             let text = formatter(f[0], type, width).format(cases[Int(f[2])! - 1])
-            if text != f[3] { wrong.append("\(f[0]) \(f[1]) \(f[2]): \(text) | ICU4C \(f[3])") }
+            // By code points: Swift's == compares by canonical equivalence.
+            if !text.unicodeScalars.elementsEqual(f[3].unicodeScalars) { wrong.append("\(f[0]) \(f[1]) \(f[2]): \(text) | ICU4C \(f[3])") }
             count += 1
         }
         #expect(wrong.isEmpty, "\(wrong.prefix(5))")

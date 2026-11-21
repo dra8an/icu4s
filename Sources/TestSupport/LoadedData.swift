@@ -5,6 +5,7 @@
 import Foundation
 import Core
 import Lists
+import Normalization
 import DatePatterns
 import DataKit
 
@@ -84,6 +85,12 @@ public final class LoadedData: @unchecked Sendable {
     public var converterTables: ConverterTables { ConverterTables(table: UnsafePointer(tables["converters"]!), locales: UnsafePointer(list)) }
     public var languageNames: LanguageNames { LanguageNames(table: UnsafePointer(tables["names/languages"]!), locales: UnsafePointer(list)) }
     public var listFormat: ListFormat { ListFormat(table: UnsafePointer(tables["lists"]!), locales: UnsafePointer(list)) }
+    public var canonicalNormalization: CanonicalNormalization {
+        CanonicalNormalization(table: UnsafePointer(tables["normalization"]!), locales: UnsafePointer(list))
+    }
+    public var compatibilityNormalization: CompatibilityNormalization {
+        CompatibilityNormalization(canonical: UnsafePointer(tables["normalization"]!), compat: UnsafePointer(tables["normalization/compat"]!), locales: UnsafePointer(list))
+    }
     public var scriptNames: ScriptNames { ScriptNames(table: UnsafePointer(tables["names/scripts"]!), locales: UnsafePointer(list)) }
     public var localeDisplayNames: LocaleDisplayNames {
         LocaleDisplayNames(languages: UnsafePointer(tables["names/languages"]!), scripts: UnsafePointer(tables["names/scripts"]!),

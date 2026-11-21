@@ -1,0 +1,176 @@
+// ICU4C's conformance test of normalization (test/intltest/normconf.cpp) on the module Normalization, with Unicode's
+// NormalizationTest.txt of ICU4C 80 (Unicode 18.0, copied to Tests/Golden). Not built: TestConformance32 (the
+// normalization of Unicode 3.2, for IDNA2003). The comparison of every code point with ICU4C's Normalizer2:
+// Scripts/verify-icu4c.sh normalization.
+
+import Testing
+import Core
+import Normalization
+import TestSupport
+
+private let nfc = full.canonicalNormalization.composingNormalizer()
+private let nfd = full.canonicalNormalization.decomposingNormalizer()
+private let nfkc = full.compatibilityNormalization.composingNormalizer()
+private let nfkd = full.compatibilityNormalization.decomposingNormalizer()
+
+/// A field of NormalizationTest.txt: code points in hexadecimal, separated by spaces.
+private func text(_ field: Substring) -> String {
+    var scalars = String.UnicodeScalarView()
+    for part in field.split(separator: " ") { scalars.append(Unicode.Scalar(UInt32(part, radix: 16)!)!) }
+    return String(scalars)
+}
+
+private func scalars(_ text: String) -> String { text.unicodeScalars.map { String($0.value, radix: 16, uppercase: true) }.joined(separator: " ") }
+
+/// The same code points. Not `==`: Swift compares strings by canonical equivalence, so NFC and NFD of a text are "equal".
+private func same(_ a: String, _ b: String) -> Bool { a.unicodeScalars.elementsEqual(b.unicodeScalars) }
+
+/// checkConformance of normconf.cpp: the 5 columns c1..c5 against the 4 forms, and isNormalized.
+private func check(_ c: [String], _ line: Substring, _ wrong: inout [String]) {
+    func expect(_ form: String, _ got: String, _ want: String) {
+        if !same(got, want) && wrong.count < 40 { wrong.append("\(line) \(form): \(scalars(got))") }
+    }
+    for i in 0..<3 {
+        expect("NFC(c\(i + 1))", nfc.normalize(c[i]), c[1])
+        expect("NFD(c\(i + 1))", nfd.normalize(c[i]), c[2])
+    }
+    for i in 3..<5 {
+        expect("NFC(c\(i + 1))", nfc.normalize(c[i]), c[3])
+        expect("NFD(c\(i + 1))", nfd.normalize(c[i]), c[4])
+    }
+    for i in 0..<5 {
+        expect("NFKC(c\(i + 1))", nfkc.normalize(c[i]), c[3])
+        expect("NFKD(c\(i + 1))", nfkd.normalize(c[i]), c[4])
+    }
+    if !nfc.isNormalized(c[1]) || !nfd.isNormalized(c[2]) || !nfkc.isNormalized(c[3]) || !nfkd.isNormalized(c[4]) {
+        if wrong.count < 40 { wrong.append("\(line) isNormalized") }
+    }
+}
+
+@Suite struct NormalizerConformanceTests {
+    /// TestConformance: every line of NormalizationTest.txt; and every code point that is not in Part 1 is the same in all
+    /// 4 forms.
+    @Test func TestConformance() {
+        var wrong: [String] = [], lines = 0, inPart1 = false
+        var part1 = Set<UInt32>()
+        for line in golden("NormalizationTest.txt") {
+            if line.hasPrefix("@Part") { inPart1 = line.hasPrefix("@Part1"); continue }
+            let data = line.split(separator: "#", maxSplits: 1, omittingEmptySubsequences: false)[0]
+            guard !data.allSatisfy({ $0 == " " }) else { continue }
+            let fields = data.split(separator: ";", omittingEmptySubsequences: false)
+            let c = (0..<5).map { text(fields[$0]) }
+            if inPart1, let only = c[0].unicodeScalars.first, c[0].unicodeScalars.count == 1 { part1.insert(only.value) }
+            check(c, line, &wrong)
+            lines += 1
+        }
+        #expect(lines > 20000)
+        var unchanged = 0
+        for value in UInt32(0)...0x10FFFF where !part1.contains(value) {
+            guard let scalar = Unicode.Scalar(value) else { continue }
+            let one = String(scalar)
+            if !same(nfc.normalize(one), one) || !same(nfd.normalize(one), one) || !same(nfkc.normalize(one), one) || !same(nfkd.normalize(one), one) {
+                if wrong.count < 40 { wrong.append("U+\(String(value, radix: 16)) is not in Part 1 and changes") }
+            } else {
+                unchanged += 1
+            }
+        }
+        #expect(unchanged > 1_000_000)
+        #expect(wrong.isEmpty, "\(wrong.count): \(wrong.prefix(10))")
+    }
+
+    /// TestCase6: U+0385 GREEK DIALYTIKA TONOS.
+    @Test func TestCase6() {
+        var wrong: [String] = []
+        let line: Substring = "0385;0385;00A8 0301;0020 0308 0301;0020 0308 0301;"
+        let fields = line.split(separator: ";", omittingEmptySubsequences: false)
+        check((0..<5).map { text(fields[$0]) }, line, &wrong)
+        #expect(wrong.isEmpty, "\(wrong)")
+    }
+}
+
+/// The tests of ICU4C's test/intltest/tstnorm.cpp that normalize a text (their staticTest half; ICU4C's iterating
+/// Normalizer, compare, concatenate, FCD, custom data and edits are not built). The tables canonTests, compatTests and
+/// hangulCanon are taken out by Verification/tstnorm_cases.py (Tests/Golden/tstnorm-cases.tsv).
+@Suite struct NormalizationBasicTests {
+    /// The rows of a table: (source, decomposition, composition).
+    func table(_ name: String) -> [(String, String, String)] {
+        golden("tstnorm-cases.tsv").compactMap { line in
+            let f = line.split(separator: "\t", omittingEmptySubsequences: false)
+            return f[0] == name ? (text(f[2]), text(f[3]), text(f[4])) : nil
+        }
+    }
+
+    func check(_ rows: [(String, String, String)], _ normalize: (String) -> String, _ column: Int, _ count: Int) {
+        #expect(rows.count == count)
+        for row in rows {
+            let want = column == 1 ? row.1 : row.2
+            #expect(same(normalize(row.0), want), "\(scalars(row.0)) -> \(scalars(normalize(row.0))), want \(scalars(want))")
+        }
+    }
+
+    @Test func TestDecomp() { check(table("canonTests"), nfd.normalize, 1, 24) }
+    @Test func TestCompatDecomp() { check(table("compatTests"), nfkd.normalize, 1, 11) }
+    @Test func TestCanonCompose() { check(table("canonTests"), nfc.normalize, 2, 24) }
+    @Test func TestCompatCompose() { check(table("compatTests"), nfkc.normalize, 2, 11) }
+    @Test func TestHangulDecomp() { check(table("hangulCanon"), nfd.normalize, 1, 2) }
+    @Test func TestHangulCompose() { check(table("hangulCanon"), nfc.normalize, 2, 2) }
+
+    @Test func TestTibetan() {
+        #expect(same(nfd.normalize("\u{0F77}"), "\u{0F77}"))
+        #expect(same(nfkd.normalize("\u{0F77}"), "\u{0FB2}\u{0F71}\u{0F80}"))
+        #expect(same(nfc.normalize("\u{0FB2}\u{0F71}\u{0F80}"), "\u{0FB2}\u{0F71}\u{0F80}"))
+        #expect(same(nfkc.normalize("\u{0FB2}\u{0F71}\u{0F80}"), "\u{0FB2}\u{0F71}\u{0F80}"))
+    }
+
+    /// A composition exclusion does not come back: NFC(NFKD(c)) is not c.
+    @Test func TestCompositionExclusion() {
+        let excluded: [UInt32] = [0x0340, 0x0341, 0x0343, 0x0344, 0x0374, 0x037E, 0x0387, 0x0958, 0x0959, 0x095A, 0x095B, 0x095C,
+            0x095D, 0x095E, 0x095F, 0x09DC, 0x09DD, 0x09DF, 0x0A33, 0x0A36, 0x0A59, 0x0A5A, 0x0A5B, 0x0A5E, 0x0B5C, 0x0B5D, 0x0F43,
+            0x0F4D, 0x0F52, 0x0F57, 0x0F5C, 0x0F69, 0x0F73, 0x0F75, 0x0F76, 0x0F78, 0x0F81, 0x0F93, 0x0F9D, 0x0FA2, 0x0FA7, 0x0FAC,
+            0x0FB9, 0x1F71, 0x1F73, 0x1F75, 0x1F77, 0x1F79, 0x1F7B, 0x1F7D, 0x1FBB, 0x1FBE, 0x1FC9, 0x1FCB, 0x1FD3, 0x1FDB, 0x1FE3,
+            0x1FEB, 0x1FEE, 0x1FEF, 0x1FF9, 0x1FFB, 0x1FFD, 0x2000, 0x2001, 0x2126, 0x212A, 0x212B, 0x2329, 0x232A, 0xF900, 0xFA10,
+            0xFA12, 0xFA15, 0xFA20, 0xFA22, 0xFA25, 0xFA26, 0xFA2A, 0xFB1F, 0xFB2A, 0xFB2B, 0xFB2C, 0xFB2D, 0xFB2E, 0xFB2F, 0xFB30,
+            0xFB31, 0xFB32, 0xFB33, 0xFB34, 0xFB35, 0xFB36, 0xFB38, 0xFB39, 0xFB3A, 0xFB3B, 0xFB3C, 0xFB3E, 0xFB40, 0xFB41, 0xFB43,
+            0xFB44, 0xFB46, 0xFB47, 0xFB48, 0xFB49, 0xFB4A, 0xFB4B, 0xFB4C, 0xFB4D, 0xFB4E]
+        for value in excluded {
+            let a = String(Unicode.Scalar(value)!)
+            #expect(!same(nfc.normalize(nfkd.normalize(a)), a), "U+\(String(value, radix: 16))")
+        }
+    }
+
+    /// TestZeroIndex: the texts (not the index mapping). Each row: the source, its NFC, its NFD.
+    @Test func TestZeroIndex() {
+        let data = ["A\u{0316}\u{0300}", "\u{00C0}\u{0316}", "A\u{0316}\u{0300}",
+                    "A\u{0300}\u{0316}", "\u{00C0}\u{0316}", "A\u{0316}\u{0300}",
+                    "A\u{0327}\u{0300}", "\u{00C0}\u{0327}", "A\u{0327}\u{0300}",
+                    "c\u{0321}\u{0327}", "c\u{0321}\u{0327}", "c\u{0321}\u{0327}",
+                    "c\u{0327}\u{0321}", "\u{00E7}\u{0321}", "c\u{0327}\u{0321}"]
+        for i in stride(from: 0, to: data.count, by: 3) {
+            #expect(scalars(nfc.normalize(data[i])) == scalars(data[i + 1]), "NFC \(scalars(data[i]))")
+            #expect(scalars(nfd.normalize(data[i])) == scalars(data[i + 2]), "NFD \(scalars(data[i]))")
+        }
+    }
+
+    @Test func TestVerisign() {
+        let data = [("\u{05B8}\u{05B9}\u{05B1}\u{0591}\u{05C3}\u{05B0}\u{05AC}\u{059F}", "\u{05B1}\u{05B8}\u{05B9}\u{0591}\u{05C3}\u{05B0}\u{05AC}\u{059F}"),
+                    ("\u{0592}\u{05B7}\u{05BC}\u{05A5}\u{05B0}\u{05C0}\u{05C4}\u{05AD}", "\u{05B0}\u{05B7}\u{05BC}\u{05A5}\u{0592}\u{05C0}\u{05AD}\u{05C4}")]
+        for (source, want) in data {
+            #expect(scalars(nfd.normalize(source)) == scalars(want))
+            #expect(scalars(nfc.normalize(source)) == scalars(want))
+        }
+    }
+
+    /// A Hangul LV syllable does not compose with U+11A7, which is not a trailing jamo of a syllable.
+    @Test func TestComposeJamoTBase() {
+        let source = "\u{1100}\u{1161}\u{11A7}\u{1100}\u{314F}\u{11A7}\u{AC00}\u{11A7}"
+        let want = "\u{AC00}\u{11A7}\u{AC00}\u{11A7}\u{AC00}\u{11A7}"
+        #expect(scalars(nfkc.normalize(source)) == scalars(want))
+        #expect(!nfkc.isNormalized(source))
+        #expect(nfkc.isNormalized(nfkc.normalize(source)))
+    }
+
+    /// TestComposeBoundaryAfter: the text (hasBoundaryAfter is not built).
+    @Test func TestComposeBoundaryAfter() {
+        #expect(scalars(nfkc.normalize("\u{02DA}\u{0339} \u{FB2C}\u{05B6}")) == scalars(" \u{0339}\u{030A} \u{05E9}\u{05B6}\u{05BC}\u{05C1}"))
+    }
+}

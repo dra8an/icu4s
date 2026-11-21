@@ -36,6 +36,7 @@ from kind_numbers import Numbers              # noqa: E402
 from kind_plurals import Plurals              # noqa: E402
 from kind_regions import Regions              # noqa: E402
 from kind_lists import Lists                  # noqa: E402
+from kind_normalization import Normalization, NormalizationCompat  # noqa: E402
 from kind_region_preferences import RegionPreferences  # noqa: E402
 from kind_relative_dates import RelativeDates  # noqa: E402
 from kind_date_intervals import DateIntervals  # noqa: E402
@@ -72,12 +73,17 @@ SYMBOLS = {
     "dates/intervals": "icu4s_dates_intervals_v1",
     "regions/preferences": "icu4s_regions_preferences_v1",
     "lists": "icu4s_lists_v1",
+    "normalization": "icu4s_normalization_v1",
+    "normalization/compat": "icu4s_normalization_compat_v1",
 }
 # The values that app code names: (Swift type, C type, Swift name of the value, what it is, [(field, kind)]).
 # A value refers to the tables of its kinds and to the list of locales.
 VALUES = [
     ("RegionNames", "icu4s_display_names", "regions", "The display names of regions", [("table", "names/regions")]),
     ("ListFormat", "icu4s_list_format", "table", "Lists: a, b, and c", [("table", "lists")]),
+    ("CanonicalNormalization", "icu4s_canonical_normalization", "table", "Normalization: NFC and NFD", [("table", "normalization")]),
+    ("CompatibilityNormalization", "icu4s_compatibility_normalization", "tables", "Normalization: NFKC and NFKD",
+     [("canonical", "normalization"), ("compat", "normalization/compat")]),
     ("LanguageNames", "icu4s_language_names", "table", "The display names of languages", [("table", "names/languages")]),
     ("ScriptNames", "icu4s_script_names", "table", "The display names of scripts", [("table", "names/scripts")]),
     ("LocaleDisplayNames", "icu4s_locale_display_names", "tables", "The display name of a locale: English (United States)",
@@ -125,6 +131,8 @@ def pack(args):
     kinds = [Regions(), DateNames(args.cldr), numbers, DatePatterns(), rules, ZoneNames(args.cldr, rules), Plurals(args.cldr), Compact(),
              Currencies(args.cldr, numbers), Units(args.cldr), UnitConversion(args.cldr), Languages(args.cldr), Scripts(), LocaleNames(args.cldr),
              Converters(args.mappings), ConverterNames(args.mappings), RelativeDates(args.cldr), DateIntervals(), RegionPreferences(args.cldr), Lists()]
+    normalization = Normalization(os.path.join(args.unidata, "norm2"))
+    kinds += [normalization, NormalizationCompat(normalization)]
     for locale, root in cldr.main_files(args.cldr, shipped):
         for kind in kinds:
             kind.read(locale, root)
@@ -356,6 +364,8 @@ if __name__ == "__main__":
     parser.add_argument("command", choices=["pack", "header", "info"])
     parser.add_argument("--cldr")
     parser.add_argument("--mappings", default="work/icu-mappings", help="ICU4C's mapping files of converters (Scripts/get-icu-mappings.sh)")
+    parser.add_argument("--unidata", default=os.path.join(os.path.dirname(HERE), "experiments", "02-icu4c-manifest", "work", "src", "icu4c", "source", "data", "unidata"),
+                        help="the Unicode data of ICU4C's sources (normalization: norm2/nfc.txt, nfkc.txt)")
     parser.add_argument("--locales", default=os.path.join(HERE, "icu-locales.txt"))
     parser.add_argument("--aliases", default=os.path.join(HERE, "icu-locale-aliases.txt"))
     parser.add_argument("--pack")
