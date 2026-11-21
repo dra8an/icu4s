@@ -92,6 +92,10 @@ public final class LoadedData: @unchecked Sendable {
     }
     public var graphemeSegmentation: GraphemeSegmentation { GraphemeSegmentation(table: UnsafePointer(tables["segmentation/grapheme"]!), locales: UnsafePointer(list)) }
     public var wordSegmentation: WordSegmentation { WordSegmentation(table: UnsafePointer(tables["segmentation/word"]!), locales: UnsafePointer(list)) }
+    public var lineSegmentation: LineSegmentation { LineSegmentation(table: UnsafePointer(tables["segmentation/line"]!), locales: UnsafePointer(list)) }
+    public var lineStyleSegmentation: LineStyleSegmentation {
+        LineStyleSegmentation(line: UnsafePointer(tables["segmentation/line"]!), styles: UnsafePointer(tables["segmentation/line/styles"]!), locales: UnsafePointer(list))
+    }
     public var sentenceSegmentation: SentenceSegmentation { SentenceSegmentation(table: UnsafePointer(tables["segmentation/sentence"]!), locales: UnsafePointer(list)) }
     public var caseMapData: CaseMapData { CaseMapData(table: UnsafePointer(tables["casemap"]!), locales: UnsafePointer(list)) }
     public var titleCaseMapData: TitleCaseMapData {

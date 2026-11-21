@@ -7,6 +7,8 @@ import Core
 extension GraphemeSegmentation: @unchecked @retroactive Sendable {}
 extension WordSegmentation: @unchecked @retroactive Sendable {}
 extension SentenceSegmentation: @unchecked @retroactive Sendable {}
+extension LineSegmentation: @unchecked @retroactive Sendable {}
+extension LineStyleSegmentation: @unchecked @retroactive Sendable {}
 
 /// The code points of a text, and the index of each in the text (and the end).
 private func scalarsAndIndexes(_ text: String) -> ([UInt32], [String.Index]) {
@@ -89,6 +91,27 @@ public struct SentenceSegmenter: Sendable {
     package func ruleStatuses(_ text: String) -> [Int] { Segmentation.segment(text, rules).dropFirst().map(\.status) }
 }
 
+/// Finds where a text may break into lines (UAX #14 as ICU4C's line rules have it). ICU4X's LineSegmenter (without
+/// dictionaries: Thai, Lao, Khmer, Burmese are broken by the rules alone).
+public struct LineSegmenter: Sendable {
+    /// How strictly a line may not start with some punctuation (ICU4C's keyword lb; CSS line-break).
+    public enum Strictness: Sendable, Hashable {
+        /// The locale's default.
+        case `default`
+        case loose
+        case normal
+        case strict
+    }
+
+    let rules: BreakRules
+
+    /// The boundaries: the start of the text, then each position where a line may end.
+    public func segment(_ text: String) -> [String.Index] { Segmentation.segment(text, rules).map(\.index) }
+
+    /// The rule statuses (ICU4C's UBRK_LINE_SOFT 0, UBRK_LINE_HARD 100: after a line break character), for a check.
+    package func ruleStatuses(_ text: String) -> [Int] { Segmentation.segment(text, rules).dropFirst().map(\.status) }
+}
+
 /// The rules of a kind of segmentation for a locale: the entry of the first locale of the chain that has some.
 func rules(_ table: UnsafePointer<UInt8>, _ locales: UnsafePointer<UInt8>, kind: Int, name: String, locale: String) -> BreakRules {
     let reader = TableReader(table: table, locales: locales, kind: kind, name: name)
@@ -120,6 +143,38 @@ extension SentenceSegmentation {
     }
 }
 
+extension LineSegmentation {
+    /// The locale's default style of line breaking.
+    public func segmenter(in locale: LocaleIdentifier) -> LineSegmenter { segmenter(String(cString: locale.identifier)) }
+    public func segmenter(inLocaleIdentifier identifier: String) -> LineSegmenter { segmenter(identifier) }
+    func segmenter(_ locale: String) -> LineSegmenter {
+        LineSegmenter(rules: rules(self.table, self.locales, kind: 28, name: "segmentation/line", locale: locale))
+    }
+}
+
+extension LineStyleSegmentation {
+    /// A style of line breaking: ICU4C's keywords lb (loose, normal, strict) and lw=phrase (phrases: only Japanese and
+    /// Korean have them). A style that the data does not have for the locale gives the default style.
+    public func segmenter(strictness: LineSegmenter.Strictness, phrases: Bool = false, in locale: LocaleIdentifier) -> LineSegmenter {
+        segmenter(strictness, phrases, String(cString: locale.identifier))
+    }
+
+    public func segmenter(strictness: LineSegmenter.Strictness, phrases: Bool = false, inLocaleIdentifier identifier: String) -> LineSegmenter {
+        segmenter(strictness, phrases, identifier)
+    }
+
+    func segmenter(_ strictness: LineSegmenter.Strictness, _ phrases: Bool, _ locale: String) -> LineSegmenter {
+        // BreakIterator::makeInstance of ICU4C: "line", "_" and the strictness, "_phrase" for ja and ko.
+        let language = locale.prefix { $0 != "-" && $0 != "_" }
+        var style = strictness == .loose ? 1 : strictness == .normal ? 2 : strictness == .strict ? 3 : 0
+        if phrases && (language == "ja" || language == "ko") { style = style == 0 ? 4 : style + 4 }
+        let reader = TableReader(table: self.styles, locales: self.locales, kind: 29, name: "segmentation/line/styles")
+        let start = LocaleStart(table: reader, kind: "segmentation/line/styles", identifier: locale).start
+        if style > 0, let found = reader.find(from: start, key: style) { return LineSegmenter(rules: BreakRules(reader.largeValue(found.reference))) }
+        return LineSegmenter(rules: rules(self.line, self.locales, kind: 28, name: "segmentation/line", locale: locale))
+    }
+}
+
 // One form of each initializer (decision 112).
 
 extension GraphemeClusterSegmenter {
@@ -141,4 +196,22 @@ extension SentenceSegmenter {
 
     @_alwaysEmitIntoClient
     public init(locale: String) { self = SentenceSegmentation.table.segmenter(inLocaleIdentifier: locale) }
+}
+
+extension LineSegmenter {
+    @_alwaysEmitIntoClient
+    public init(locale: LocaleIdentifier) { self = LineSegmentation.table.segmenter(in: locale) }
+
+    @_alwaysEmitIntoClient
+    public init(locale: String) { self = LineSegmentation.table.segmenter(inLocaleIdentifier: locale) }
+
+    @_alwaysEmitIntoClient
+    public init(strictness: Strictness, phrases: Bool = false, locale: LocaleIdentifier) {
+        self = LineStyleSegmentation.tables.segmenter(strictness: strictness, phrases: phrases, in: locale)
+    }
+
+    @_alwaysEmitIntoClient
+    public init(strictness: Strictness, phrases: Bool = false, locale: String) {
+        self = LineStyleSegmentation.tables.segmenter(strictness: strictness, phrases: phrases, inLocaleIdentifier: locale)
+    }
 }

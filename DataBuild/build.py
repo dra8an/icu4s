@@ -82,6 +82,8 @@ SYMBOLS = {
     "segmentation/sentence": "icu4s_segmentation_sentence_v1",
     "casemap": "icu4s_casemap_v1",
     "casemap/title": "icu4s_casemap_title_v1",
+    "segmentation/line": "icu4s_segmentation_line_v1",
+    "segmentation/line/styles": "icu4s_segmentation_line_styles_v1",
 }
 # The values that app code names: (Swift type, C type, Swift name of the value, what it is, [(field, kind)]).
 # A value refers to the tables of its kinds and to the list of locales.
@@ -94,6 +96,9 @@ VALUES = [
     ("GraphemeSegmentation", "icu4s_grapheme_segmentation", "table", "Grapheme clusters: the characters that a user sees", [("table", "segmentation/grapheme")]),
     ("WordSegmentation", "icu4s_word_segmentation", "table", "Words", [("table", "segmentation/word")]),
     ("SentenceSegmentation", "icu4s_sentence_segmentation", "table", "Sentences", [("table", "segmentation/sentence")]),
+    ("LineSegmentation", "icu4s_line_segmentation", "table", "Lines: where a text may wrap", [("table", "segmentation/line")]),
+    ("LineStyleSegmentation", "icu4s_line_style_segmentation", "tables", "Lines in the styles of ICU4C's lb and lw keywords",
+     [("line", "segmentation/line"), ("styles", "segmentation/line/styles")]),
     ("CaseMapData", "icu4s_case_map_data", "table", "Case mapping: lower case, upper case, folding", [("table", "casemap")]),
     ("TitleCaseMapData", "icu4s_title_case_map_data", "tables", "Title case", [("casemap", "casemap"), ("title", "casemap/title")]),
     ("LanguageNames", "icu4s_language_names", "table", "The display names of languages", [("table", "names/languages")]),
@@ -146,7 +151,8 @@ def pack(args):
     normalization = Normalization(os.path.join(args.unidata, "norm2"))
     kinds += [normalization, NormalizationCompat(normalization)]
     segmentation = Segmentation(os.path.join(os.path.dirname(args.unidata), "brkitr"), args.brk)
-    kinds += [segmentation, SegmentationOther(segmentation, "segmentation/word"), SegmentationOther(segmentation, "segmentation/sentence")]
+    kinds += [segmentation, SegmentationOther(segmentation, "segmentation/word"), SegmentationOther(segmentation, "segmentation/sentence"),
+              SegmentationOther(segmentation, "segmentation/line"), SegmentationOther(segmentation, "segmentation/line/styles")]
     kinds += [CaseMap(os.path.dirname(os.path.dirname(args.unidata)), args.unidata), CaseMapTitle(args.unidata)]
     for locale, root in cldr.main_files(args.cldr, shipped):
         for kind in kinds:

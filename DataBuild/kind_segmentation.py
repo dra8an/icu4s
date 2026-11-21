@@ -2,8 +2,8 @@
 rules of ICU4C 80 as its rule compiler made them (the .brk files of the data build of ICU4C: build-full/data/out/build/
 icudt80l/brkitr), and which rules each locale takes (data/brkitr/*.txt of ICU4C's sources: "boundaries").
 
-A key is 16 bits: 0, the rules of the locale for this kind (for segmentation/line: 0 line, 1 line_loose, 2 line_normal,
-3 line_strict, 4 line_phrase, 5 line_loose_phrase, 6 line_normal_phrase). The rules are an entry of the locale that
+A key is 16 bits: 0, the rules of the locale for this kind; in segmentation/line/styles, the style of LINE_STYLES (1
+line_loose, 2 line_normal, 3 line_strict, 4 line_phrase, 5 line_loose_phrase, 6 line_normal_phrase, 7 line_strict_phrase). The rules are an entry of the locale that
 takes them, and of no other locale (root has the rules of most locales; en-US-POSIX has its own word rules, el its own
 sentence rules), so that the data tool's cut by locale gives an app only the rules of its locales. The values have a
 length of 32 bits (tables.LARGE_VALUE_KINDS).
@@ -21,8 +21,11 @@ import struct
 import cldr
 import tables
 
-KINDS = {"grapheme": "segmentation/grapheme", "word": "segmentation/word", "sentence": "segmentation/sentence"}
-LINE_STYLES = ["line", "line_loose", "line_normal", "line_strict", "line_phrase", "line_loose_phrase", "line_normal_phrase"]
+KINDS = {"grapheme": "segmentation/grapheme", "word": "segmentation/word", "sentence": "segmentation/sentence", "line": "segmentation/line"}
+# The styles of line breaking (ICU4C's "lb" and "lw" keywords), keys 1 to 7 of segmentation/line/styles; key 0 of
+# segmentation/line is the default style ("line"). Apart, so that an app that uses only the default style does not get
+# the others (about 32 KB each).
+LINE_STYLES = ["line", "line_loose", "line_normal", "line_strict", "line_phrase", "line_loose_phrase", "line_normal_phrase", "line_strict_phrase"]
 
 
 def boundaries(path):
@@ -87,6 +90,16 @@ class Segmentation:
             table.entries = cldr.without_inherited(own, locales.parents)
             result[kind] = table
             sizes[kind] = {locale: len(values[0]) for locale, values in table.entries.items()}
+        # The other styles of line breaking.
+        own = {}
+        for locale, found in per_locale.items():
+            styles = {index: compact(os.path.join(self.compiled, found[name])) for index, name in enumerate(LINE_STYLES) if index and name in found}
+            if styles and locale in locales.parents:
+                own[locale] = styles
+        table = tables.Table("segmentation/line/styles")
+        table.entries = cldr.without_inherited(own, locales.parents)
+        result["segmentation/line/styles"] = table
+        sizes["segmentation/line/styles"] = {locale: sum(len(v) for v in values.values()) for locale, values in table.entries.items()}
         print("segmentation: %s" % sizes)
         self.others = {kind: table for kind, table in result.items() if kind != self.kind}
         return result[self.kind]

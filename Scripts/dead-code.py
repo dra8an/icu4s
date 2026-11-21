@@ -10,7 +10,7 @@ the distance to the next symbol in the section __text. Each function is found in
 is counted for its module and its source file.
 
 The cases: the reference (a region name only) and the number cases of bench-numbers.py, and these: date (a date with a
-field set), zoned (a time with a zone name), list (a list of 3 items), nfc (a text in NFC), graphemes, words (the boundaries of a text), lowercase, titlecase.
+field set), zoned (a time with a zone name), list (a list of 3 items), nfc (a text in NFC), graphemes, words (the boundaries of a text), lines, lowercase, titlecase.
 """
 import collections
 import glob
@@ -44,6 +44,9 @@ print(GraphemeClusterSegmenter().segment("a\\u{301}🇩🇪").count)
 '''),
     "words": (["Segmentation"], '''import Segmentation
 print(WordSegmenter(locale: place).segment("Hello, world.").count)
+'''),
+    "lines": (["Segmentation"], '''import Segmentation
+print(LineSegmenter(locale: place).segment("Hello, world. A long line.").count)
 '''),
     "lowercase": (["CaseMapping"], '''import CaseMapping
 print(CaseMapper().lowercase("İSTANBUL", locale: place))

@@ -398,7 +398,7 @@ case "casemap":
 
 case "segment":
     // icu4s-verify segment <texts file>     standard input: one locale on each line
-    // Grapheme clusters, words, sentences of each text (one on each line, with \n for a line break), in each locale (see
+    // Grapheme clusters, words, sentences, lines (the locale's default style) of each text (one on each line, with \n for a line break), in each locale (see
     // Verification/oracle/icu_segment.cpp). Each line of the output: locale, kind, the number of the text, the boundaries
     // as offsets in UTF-16 units (with the rule status of each for words: offset/status).
     let texts = try! String(contentsOfFile: arguments[1], encoding: .utf8).split(separator: "\n").map {
@@ -409,11 +409,14 @@ case "segment":
     while let locale = readLine() {
         var out = ""
         let word = data.wordSegmentation.segmenter(inLocaleIdentifier: locale), sentence = data.sentenceSegmentation.segmenter(inLocaleIdentifier: locale)
+        let line = data.lineSegmentation.segmenter(inLocaleIdentifier: locale)
         for (number, text) in texts.enumerated() {
             out += "\(locale)\tgrapheme\t\(number + 1)\t\(utf16Offsets(text, grapheme.segment(text)).map(String.init).joined(separator: " "))\n"
             let statuses = [0] + word.ruleStatuses(text)
             out += "\(locale)\tword\t\(number + 1)\t\(zip(utf16Offsets(text, word.segment(text)), statuses).map { "\($0)/\($1)" }.joined(separator: " "))\n"
             out += "\(locale)\tsentence\t\(number + 1)\t\(utf16Offsets(text, sentence.segment(text)).map(String.init).joined(separator: " "))\n"
+            let lineStatuses = [0] + line.ruleStatuses(text)
+            out += "\(locale)\tline\t\(number + 1)\t\(zip(utf16Offsets(text, line.segment(text)), lineStatuses).map { "\($0)/\($1)" }.joined(separator: " "))\n"
         }
         print(out, terminator: "")
     }

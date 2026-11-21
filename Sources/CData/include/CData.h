@@ -39,6 +39,8 @@ extern const uint8_t icu4s_segmentation_word_v1[];   // segmentation/word
 extern const uint8_t icu4s_segmentation_sentence_v1[];   // segmentation/sentence
 extern const uint8_t icu4s_casemap_v1[];   // casemap
 extern const uint8_t icu4s_casemap_title_v1[];   // casemap/title
+extern const uint8_t icu4s_segmentation_line_v1[];   // segmentation/line
+extern const uint8_t icu4s_segmentation_line_styles_v1[];   // segmentation/line/styles
 
 // The display names of regions: names/regions.
 typedef struct ICU4S_NAME("RegionNames") icu4s_display_names { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_display_names;
@@ -67,6 +69,14 @@ static inline icu4s_word_segmentation icu4s_word_segmentation_table(void) ICU4S_
 // Sentences: segmentation/sentence.
 typedef struct ICU4S_NAME("SentenceSegmentation") icu4s_sentence_segmentation { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_sentence_segmentation;
 static inline icu4s_sentence_segmentation icu4s_sentence_segmentation_table(void) ICU4S_NAME("getter:SentenceSegmentation.table()") { icu4s_sentence_segmentation value = { icu4s_segmentation_sentence_v1, icu4s_locales_v1 }; return value; }
+
+// Lines: where a text may wrap: segmentation/line.
+typedef struct ICU4S_NAME("LineSegmentation") icu4s_line_segmentation { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_line_segmentation;
+static inline icu4s_line_segmentation icu4s_line_segmentation_table(void) ICU4S_NAME("getter:LineSegmentation.table()") { icu4s_line_segmentation value = { icu4s_segmentation_line_v1, icu4s_locales_v1 }; return value; }
+
+// Lines in the styles of ICU4C's lb and lw keywords: segmentation/line, segmentation/line/styles.
+typedef struct ICU4S_NAME("LineStyleSegmentation") icu4s_line_style_segmentation { const uint8_t * _Nonnull line; const uint8_t * _Nonnull styles; const uint8_t * _Nonnull locales; } icu4s_line_style_segmentation;
+static inline icu4s_line_style_segmentation icu4s_line_style_segmentation_tables(void) ICU4S_NAME("getter:LineStyleSegmentation.tables()") { icu4s_line_style_segmentation value = { icu4s_segmentation_line_v1, icu4s_segmentation_line_styles_v1, icu4s_locales_v1 }; return value; }
 
 // Case mapping: lower case, upper case, folding: casemap.
 typedef struct ICU4S_NAME("CaseMapData") icu4s_case_map_data { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_case_map_data;

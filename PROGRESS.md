@@ -451,6 +451,6 @@ The user's instructions: "you dont stop until all of that is done. if you get bl
 - [x] N2 (2026-11-20, decision 125). Normalization: the kinds `normalization` (36.9 KB) and `normalization/compat` (26.9 KB), the module `Normalization` from the user's collation branch (its NFD iterator and lookups; new data from ICU4C 80, Unicode 18). NormalizationTest.txt: all pass; against ICU4C, 1,150,015 texts in 4 forms: the same. 15 ICU4C tests ported. An app with NFC: +69.6 KB.
 - [x] N3 (2026-11-20, decision 126). Segmentation: ICU4C's compiled break rules (the kinds segmentation/grapheme, /word, /sentence: 12.4, 19.9, 18.3 KB) run by a port of ICU4C's RBBI engine and UCPTrie, in the module `Segmentation`. Against ICU4C: 72,000 lines the same; Unicode's 3 break test files and ICU4C's TestExtended pass. No dictionaries.
 - [x] N4 (2026-11-20, decision 127). Case mapping: ICU4C's case data (casemap 31.9 KB) and the general categories of title casing (casemap/title 12.9 KB), a port of ucase.cpp and ustrcase.cpp in the module `CaseMapping`. Against ICU4C: 5,560,320 + 65,000 lines the same. `UTrie2` and `CompactTrie` are in `Core` now.
-- [ ] N5. Line breaking.
+- [x] N5 (2026-11-20, decision 128). Line breaking: `LineSegmenter` on the engine of N3, the kinds segmentation/line (the default style) and segmentation/line/styles (the others). Against ICU4C in every locale: the same; LineBreakTest.txt and ICU4C's 144 line cases pass. An app: +36 KB.
 - [ ] N6. Collation, from the user's branch.
 
