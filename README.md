@@ -89,6 +89,7 @@ Code that names a locale or a calendar that the data does not have does not link
 | `Sources/UnicodeSets` | UnicodeSet: sets of code points and strings, ICU4C's patterns |
 | `Sources/IDNA` | IDNA, UTS #46: domain names to ASCII and Unicode |
 | `Sources/Spoof` | spoof checking, UTS #39: skeletons, confusable identifiers |
+| `Sources/AlphabeticIndexes` | the alphabetic index: the labels of an index of names, and the bucket of a name |
 | `Sources/Calendars` | the functions of the calendars that are not built on the Gregorian calendar |
 | `Sources/CalendarEngines` | the calendar code, a copy from `icu-swift` |
 | `Sources/CData` | the declarations of the data symbols (generated) |

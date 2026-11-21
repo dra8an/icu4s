@@ -14,6 +14,7 @@ import Collation
 import Bidi
 import IDNA
 import Spoof
+import AlphabeticIndexes
 import UnicodeProperties
 import UnicodeSets
 import DataKit
@@ -476,6 +477,19 @@ case "spoof":
         let level = result.restrictionLevel.map { String($0.rawValue, radix: 16, uppercase: true) } ?? "0"
         out += "\(number)\tcheck\t\(String(result.checks.rawValue, radix: 16, uppercase: true)) \(level) \(result.numerics.map { String($0, radix: 16, uppercase: true) }.joined(separator: ","))\n"
         out += "\(number)\tskeleton\t\(checker.skeleton(id).unicodeScalars.map { String($0.value, radix: 16, uppercase: true) }.joined(separator: " "))\n"
+        if out.utf8.count > 1 << 16 { print(out, terminator: ""); out = "" }
+    }
+    print(out, terminator: "")
+
+case "alphaindex":
+    // icu4s-verify alphaindex <names file>      standard input: one locale on each line
+    // The labels of the alphabetic index of each locale and the bucket of each name (see Verification/oracle/icu_alphaindex.cpp).
+    let names = try! String(contentsOfFile: arguments[1], encoding: .utf8).split(separator: "\n").map(String.init)
+    var out = ""
+    while let locale = readLine() {
+        let index = data.alphabeticIndexData.index(inLocaleIdentifier: locale)
+        out += "\(locale)\tlabels\t\(zip(index.labels, index.labelTypes).map { "\($0)|\($1.rawValue)" }.joined(separator: " "))\n"
+        for (n, name) in names.enumerated() { out += "\(locale)\t\(n + 1)\t\(index.bucketIndex(of: name))\n" }
         if out.utf8.count > 1 << 16 { print(out, terminator: ""); out = "" }
     }
     print(out, terminator: "")

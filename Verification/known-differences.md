@@ -127,6 +127,16 @@ The comparison with ICU4C's ubidi (`Scripts/verify-icu4c.sh bidi`, 60,000 lines)
 
 Not differences: ICU4C's ubidi_getLevels gives the paragraph level for every character when all the levels of the text have the same parity (it sets the direction to LTR or RTL), and a line object does it too; the order is the same. The comparison applies that to both sides (`Verification/compare_bidi.py`).
 
+## Collation: contractions before a precomposed Hangul syllable (found 2026-11-21, decision 136)
+
+The engine of the module Collation (the user's branch) decomposes its input to NFD before it matches contractions, so a
+contraction whose next character is a precomposed Hangul syllable does not match: "\uFDD1\uAC00" gets another sort key
+than in ICU4C (root: ICU4C 7C 04 02 ..., icu4s FE 12 37 E2 ...). ICU4C matches it on its FCD text. In ICU4C's data such
+contractions are the U+FDD1 script boundaries of the alphabetic index (and U+FDD0 ones of some tailorings), which do not
+occur in ordinary text; ICU4C gives the decomposed form the same key as icu4s. The alphabetic index works around it
+with ICU4C's keys of its boundaries. Not fixed: the run did not change existing modules (Docs: "Collation fast Latin bug
+2026-11-20", second finding).
+
 ## 3. Not yet done
 
 | What | Why |
