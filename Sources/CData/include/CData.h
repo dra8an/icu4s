@@ -62,6 +62,7 @@ extern const uint8_t icu4s_stringprep_rfc4505_v1[];   // stringprep/rfc4505
 extern const uint8_t icu4s_stringprep_rfc4518_v1[];   // stringprep/rfc4518
 extern const uint8_t icu4s_stringprep_rfc4518ci_v1[];   // stringprep/rfc4518ci
 extern const uint8_t icu4s_stringprep_unicode32_v1[];   // stringprep/unicode32
+extern const uint8_t icu4s_transliteration_v1[];   // transliteration
 extern const uint8_t icu4s_properties_Alpha_v1[];   // properties/Alpha
 extern const uint8_t icu4s_properties_AHex_v1[];   // properties/AHex
 extern const uint8_t icu4s_properties_Bidi_C_v1[];   // properties/Bidi_C
@@ -229,6 +230,10 @@ static inline icu4s_charset_detection_data icu4s_charset_detection_data_table(vo
 // The gender of a list of persons: gender.
 typedef struct ICU4S_NAME("GenderData") icu4s_gender_data { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_gender_data;
 static inline icu4s_gender_data icu4s_gender_data_table(void) ICU4S_NAME("getter:GenderData.table()") { icu4s_gender_data value = { icu4s_gender_v1, icu4s_locales_v1 }; return value; }
+
+// Transliteration: transliteration, normalization, normalization/compat, casemap, casemap/title, segmentation/word.
+typedef struct ICU4S_NAME("TransliterationData") icu4s_transliteration_data { const uint8_t * _Nonnull rules; const uint8_t * _Nonnull canonical; const uint8_t * _Nonnull compat; const uint8_t * _Nonnull casemap; const uint8_t * _Nonnull title; const uint8_t * _Nonnull word; const uint8_t * _Nonnull locales; } icu4s_transliteration_data;
+static inline icu4s_transliteration_data icu4s_transliteration_data_tables(void) ICU4S_NAME("getter:TransliterationData.tables()") { icu4s_transliteration_data value = { icu4s_transliteration_v1, icu4s_normalization_v1, icu4s_normalization_compat_v1, icu4s_casemap_v1, icu4s_casemap_title_v1, icu4s_segmentation_word_v1, icu4s_locales_v1 }; return value; }
 
 // StringPrep profile rfc3491: stringprep/rfc3491, stringprep/unicode32, properties/bc, normalization, normalization/compat.
 typedef struct ICU4S_NAME("StringPrepRFC3491") icu4s_stringprep_rfc3491 { const uint8_t * _Nonnull profile; const uint8_t * _Nonnull unicode32; const uint8_t * _Nonnull bidi; const uint8_t * _Nonnull canonical; const uint8_t * _Nonnull compat; const uint8_t * _Nonnull locales; } icu4s_stringprep_rfc3491;

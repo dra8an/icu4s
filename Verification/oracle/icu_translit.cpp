@@ -1,0 +1,50 @@
+// Prints what ICU4C's transliterators give, in the same form as "icu4s-verify translit":
+//   icu_translit ids                         the identifiers of Transliterator::getAvailableIDs, sorted
+//   icu_translit <ids> <texts> [reverse]     for each identifier and each text: "<id>\t<n>\t<result>" (tab and newline
+//                                            escaped), or "<id>\t<n>\tU_INVALID_ID" when it cannot be made
+// The texts are lines (not "#") with ICU4C's escapes (UnicodeString::unescape).
+
+#include <cstdio>
+#include <fstream>
+#include <set>
+#include <string>
+#include <vector>
+#include "unicode/translit.h"
+#include "unicode/strenum.h"
+using namespace icu;
+
+int main(int argc, char **argv) {
+    if (argc == 2) {
+        UErrorCode status = U_ZERO_ERROR;
+        StringEnumeration *ids = Transliterator::getAvailableIDs(status);
+        std::set<std::string> sorted;
+        const UnicodeString *id;
+        while ((id = ids->snext(status)) != nullptr) { std::string s; id->toUTF8String(s); sorted.insert(s); }
+        delete ids;
+        for (auto &s : sorted) printf("%s\n", s.c_str());
+        return 0;
+    }
+    std::vector<std::string> ids, texts;
+    std::ifstream a(argv[1]), b(argv[2]);
+    for (std::string l; std::getline(a, l);) if (!l.empty()) ids.push_back(l);
+    for (std::string l; std::getline(b, l);) if (!l.empty() && l[0] != '#') texts.push_back(l);
+    for (auto &id : ids) {
+        UErrorCode status = U_ZERO_ERROR;
+        UParseError pe;
+        Transliterator *t = Transliterator::createInstance(UnicodeString::fromUTF8(id), argc > 3 ? UTRANS_REVERSE : UTRANS_FORWARD, pe, status);
+        if (U_FAILURE(status)) {
+            for (size_t i = 0; i < texts.size(); i++) printf("%s\t%zu\tU_INVALID_ID\n", id.c_str(), i + 1);
+            continue;
+        }
+        for (size_t i = 0; i < texts.size(); i++) {
+            UnicodeString s = UnicodeString::fromUTF8(texts[i]).unescape();
+            t->transliterate(s);
+            std::string o, e;
+            s.toUTF8String(o);
+            for (char c : o) { if (c == '\t') e += "\\t"; else if (c == '\n') e += "\\n"; else e += c; }
+            printf("%s\t%zu\t%s\n", id.c_str(), i + 1, e.c_str());
+        }
+        delete t;
+    }
+    return 0;
+}

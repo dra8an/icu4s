@@ -18,9 +18,9 @@ FIVE = ["de", "en", "ja", "sv", "es-MX"]
 DATES = ["dates/names", "dates/patterns", "numbers"]
 
 
-def request(locales, calendars=None, zones=None, currencies=None, units=None, converters=None, regions=None, recent_zones=None, types=None):
+def request(locales, calendars=None, zones=None, currencies=None, units=None, converters=None, regions=None, recent_zones=None, types=None, ids=None):
     return {"locales": locales, "calendars": calendars, "zones": zones, "currencies": currencies, "units": units, "converters": converters,
-            "regions": regions, "recent_zones": recent_zones, "types": types}
+            "regions": regions, "recent_zones": recent_zones, "types": types, "ids": ids}
 
 
 def measures(locales, units):
@@ -97,6 +97,7 @@ CUTS = [
     {"converters/names": request(None)},
     {"collation": request(["de", "sv", "zh-TW"]), "collation/types": request(["de", "zh-TW"], types=["phonebook", "pinyin", "search"])},
     {"collation/types": request(None, types=["emoji"])},
+    {"transliteration": request(None, ids=["Greek-Latin", "Any-Latin", "Latin-ASCII"])},
     # Any name of ICU4C, with options; an extension-only converter brings the converter whose table it extends.
     {"converters": request(None, converters=["windows-1252", "Shift_JIS", "x-UTF-8", "ibm-1047-s390", "ibm-939_P120-1999", "ibm-1390,swaplfnl", "no-such"])},
     # Converters with states bring the tables that they read.

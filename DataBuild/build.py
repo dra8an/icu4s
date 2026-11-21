@@ -47,6 +47,7 @@ from kind_alphaindex import AlphaIndex  # noqa: E402
 from kind_charsetdetection import CharsetDetection  # noqa: E402
 from kind_gender import Gender  # noqa: E402
 import kind_stringprep  # noqa: E402
+from kind_transliteration import Transliteration  # noqa: E402
 import kind_properties  # noqa: E402
 from kind_region_preferences import RegionPreferences  # noqa: E402
 from kind_relative_dates import RelativeDates  # noqa: E402
@@ -114,6 +115,7 @@ SYMBOLS = {
     "stringprep/rfc4518": "icu4s_stringprep_rfc4518_v1",
     "stringprep/rfc4518ci": "icu4s_stringprep_rfc4518ci_v1",
     "stringprep/unicode32": "icu4s_stringprep_unicode32_v1",
+    "transliteration": "icu4s_transliteration_v1",
 }
 # The kinds of the Unicode properties (decision 132).
 SYMBOLS.update({row[1]: kind_properties.symbol(row[1]) for row in kind_properties.property_list()})
@@ -137,6 +139,8 @@ VALUES = [
     ("SpoofData", "icu4s_spoof_data", "tables", "Spoof checking (UTS #39)", [("spoof", "spoof"), ("normalization", "normalization")]),
     ("CharsetDetectionData", "icu4s_charset_detection_data", "table", "Charset detection", [("table", "charsetdetection")]),
     ("GenderData", "icu4s_gender_data", "table", "The gender of a list of persons", [("table", "gender")]),
+    ("TransliterationData", "icu4s_transliteration_data", "tables", "Transliteration",
+     [("rules", "transliteration"), ("canonical", "normalization"), ("compat", "normalization/compat"), ("casemap", "casemap"), ("title", "casemap/title"), ("word", "segmentation/word")]),
     ("StringPrepRFC3491", "icu4s_stringprep_rfc3491", "tables", "StringPrep profile rfc3491",
      [("profile", "stringprep/rfc3491"), ("unicode32", "stringprep/unicode32"), ("bidi", "properties/bc"), ("canonical", "normalization"), ("compat", "normalization/compat")]),
     ("StringPrepRFC3530CS", "icu4s_stringprep_rfc3530cs", "tables", "StringPrep profile rfc3530cs",
@@ -224,7 +228,7 @@ def pack(args):
     segmentation = Segmentation(os.path.join(os.path.dirname(args.unidata), "brkitr"), args.brk)
     kinds += [segmentation, SegmentationOther(segmentation, "segmentation/word"), SegmentationOther(segmentation, "segmentation/sentence"),
               SegmentationOther(segmentation, "segmentation/line"), SegmentationOther(segmentation, "segmentation/line/styles")]
-    kinds += [CaseMap(os.path.dirname(os.path.dirname(args.unidata)), args.unidata), CaseMapTitle(args.unidata), Collation(args.collation), CollationTypes(args.collation), Bidi(args.unidata), IDNA(), Spoof(), AlphaIndex(), CharsetDetection(), Gender(args.cldr)] + kind_stringprep.kinds() + kind_properties.kinds()
+    kinds += [CaseMap(os.path.dirname(os.path.dirname(args.unidata)), args.unidata), CaseMapTitle(args.unidata), Collation(args.collation), CollationTypes(args.collation), Bidi(args.unidata), IDNA(), Spoof(), AlphaIndex(), CharsetDetection(), Gender(args.cldr)] + kind_stringprep.kinds() + [Transliteration(args.cldr)] + kind_properties.kinds()
     for locale, root in cldr.main_files(args.cldr, shipped):
         for kind in kinds:
             kind.read(locale, root)

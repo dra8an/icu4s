@@ -275,6 +275,24 @@ public struct Table: Equatable, Sendable {
         return result
     }
 
+    /// transliteration: only the values that these identifiers need (their "deps:" lists) and the values that every
+    /// transliterator reads; no "deps:" values. The same as cut_transliteration.
+    public func cutTransliteration(_ ids: [String]) -> Table {
+        let root = entries["und"] ?? [:]
+        var keep = Set(["likely", "bundles", "parents"].map(Registry.transliterationKey))
+        for (key, value) in root where value.starts(with: Array("anytarget\t".utf8)) { keep.insert(key) }
+        for id in ids {
+            guard let value = root[Registry.transliterationKey("deps:" + id.lowercased())] else { continue }
+            let fields = String(decoding: value, as: UTF8.self).split(separator: "\t", omittingEmptySubsequences: false)
+            guard fields.count > 2 else { continue }
+            for hex in fields[2].split(separator: " ") { if let key = Int(hex, radix: 16) { keep.insert(key) } }
+        }
+        var result = Table(kind: kind)
+        let left = root.filter { keep.contains($0.key) }
+        if !left.isEmpty { result.entries["und"] = left }
+        return result
+    }
+
     public func cutRegions(_ regions: [String]) -> Table {
         guard !regions.isEmpty else { return Table(kind: kind) }
         let keep = Set(regions.compactMap(Registry.regionNumber)).union([Registry.regionNumber("001")!, 0])
@@ -584,6 +602,8 @@ public struct CutRequest: Sendable {
     public var regions: [String]?
     /// For collation/types: the collation types to ship (ICU4C's names: "phonebook", "pinyin"). nil means all.
     public var collationTypes: [String]?
+    /// For transliteration: the identifiers of the transliterators to ship ("Greek-Latin"). nil means all.
+    public var transliterators: [String]?
     public init(locales: [String]? = nil, calendars: [String]? = nil, numberingSystems: [String]? = nil, zones: [String]? = nil, currencies: [String]? = nil,
                 units: [String]? = nil, converters: [String]? = nil, regions: [String]? = nil) {
         self.regions = regions
@@ -690,6 +710,7 @@ public struct DataSet: Sendable {
                 table = table.cutZones(zones, recent: kind == "zones/rules" ? request.recentZones : nil)
             }
             if let types = request.collationTypes, kind == "collation/types" { table = table.cutCollationTypes(types) }
+            if let ids = request.transliterators, kind == "transliteration" { table = table.cutTransliteration(ids) }
             if let regions = request.regions, Registry.regionKinds.contains(kind) { table = table.cutRegions(regions) }
             if let currencies = request.currencies, Registry.currencyKinds.contains(kind) { table = table.cutCurrencies(currencies) }
             if let converters = request.converters, Registry.converterKinds.contains(kind) {

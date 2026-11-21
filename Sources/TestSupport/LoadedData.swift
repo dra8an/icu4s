@@ -16,6 +16,7 @@ import AlphabeticIndexes
 import CharsetDetection
 import Gender
 import StringPrep
+import Transliteration
 import MessageFormats
 import UnicodeProperties
 import DatePatterns
@@ -123,6 +124,20 @@ public final class LoadedData: @unchecked Sendable {
     }
     public var spoofData: SpoofData { SpoofData(spoof: UnsafePointer(tables["spoof"]!), normalization: UnsafePointer(tables["normalization"]!), locales: UnsafePointer(list)) }
     public var idnaData: IDNAData { IDNAData(idna: UnsafePointer(tables["idna"]!), normalization: UnsafePointer(tables["normalization"]!), locales: UnsafePointer(list)) }
+    public var transliterationData: TransliterationData {
+        TransliterationData(rules: UnsafePointer(tables["transliteration"]!), canonical: UnsafePointer(tables["normalization"]!),
+                            compat: UnsafePointer(tables["normalization/compat"]!), casemap: UnsafePointer(tables["casemap"]!),
+                            title: UnsafePointer(tables["casemap/title"]!), word: UnsafePointer(tables["segmentation/word"]!), locales: UnsafePointer(list))
+    }
+
+    /// Every property of the data (as PropertySource.all).
+    public var propertySource: PropertySource {
+        PropertySource(Registry.propertyKinds.map { row in
+            let (table, locales) = table(row.kind)
+            return (row.property, row.code, row.kind, row.type, table, locales)
+        })
+    }
+
     /// The StringPrep profile of a file of ICU4C (data/sprep/<file>.txt).
     public func stringPrepProfile(_ file: String) -> StringPrepProfile {
         func t(_ kind: String) -> UnsafePointer<UInt8> { UnsafePointer(tables[kind]!) }

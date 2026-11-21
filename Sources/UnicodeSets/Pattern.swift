@@ -4,8 +4,18 @@
 // (\uXXXX, \UXXXXXXXX, \x{...}, \xXX, \t and the others), and properties "[:Lu:]", "[:^L:]", "\p{Script=Greek}",
 // "\P{Alpha}", resolved as ICU4C's applyPropertyAlias (also [:age=3.0:], the code points assigned in 3.0 or before, and
 // the properties of strings, as [:Basic_Emoji:]); an unescaped "$" before "]" is U+FFFF (ICU4C's anchor). Not built:
-// \N{name} (character names), case insensitivity (USET_CASE_INSENSITIVE), symbol tables (variables of transliteration
-// rules).
+// \N{name} (character names), case insensitivity (USET_CASE_INSENSITIVE). For other syntaxes (transliteration rules,
+// decision 142), a set can be read from the middle of a text with a table of variables (ICU4C's SymbolTable).
+
+/// The variables of a syntax that has sets inside it (ICU4C's SymbolTable): the rules of transliteration.
+package protocol UnicodeSetSymbols {
+    /// The name of a variable that starts at `at` (after its "$"), and where the name ends; nil when none starts there.
+    func parseReference(_ text: [Unicode.Scalar], _ at: Int) -> (name: String, end: Int)?
+    /// The set that a variable stands for, when it is a set.
+    func lookupSet(_ name: String) -> UnicodeSet?
+    /// The text of a variable's value, nil when the variable is not defined.
+    func lookup(_ name: String) -> [Unicode.Scalar]?
+}
 
 import Core
 import UnicodeProperties
@@ -28,12 +38,30 @@ extension UnicodeSet {
         parser.skipWhiteSpace()
         guard parser.at == parser.text.count else { throw parser.error("text after the set") }
     }
+
+    /// The set of a pattern that starts at `at` in a longer text, with the variables of a syntax (ICU4C's
+    /// UnicodeSet(pattern, ParsePosition, USET_IGNORE_SPACE, symbols)); `at` is moved past the set.
+    package init(pattern text: [Unicode.Scalar], at: inout Int, properties: PropertySource, symbols: (any UnicodeSetSymbols)?) throws {
+        var parser = PatternParser(text, properties)
+        parser.at = at
+        parser.symbols = symbols
+        self = try parser.parseSet()
+        at = parser.at
+    }
+
+    /// True when a set starts at `at` (ICU4C's resemblesPattern): "[" and one more character, "[:", "\\p{", "\\P{".
+    package static func resemblesPattern(_ text: [Unicode.Scalar], _ at: Int) -> Bool {
+        var parser = PatternParser(text, PropertySource([]))
+        parser.at = at
+        return (at + 1 < text.count && text[at] == "[") || parser.atProperty()
+    }
 }
 
 struct PatternParser {
     let text: [Unicode.Scalar]
     let properties: PropertySource
     var at = 0
+    var symbols: (any UnicodeSetSymbols)? = nil
 
     init(_ text: [Unicode.Scalar], _ properties: PropertySource) { (self.text, self.properties) = (text, properties) }
 
@@ -54,6 +82,37 @@ struct PatternParser {
     }
 
     func atSet() -> Bool { peek() == 0x5B || atProperty() }
+
+    enum Element {
+        case set(UnicodeSet)
+        case character(UInt32)
+    }
+
+    /// The variable at "$" (moved past it): a set or one character; nil when no name follows the "$".
+    mutating func variableElement() throws -> Element? {
+        guard let symbols, let (name, end) = symbols.parseReference(text, at + 1) else { return nil }
+        at = end
+        if let set = symbols.lookupSet(name) { return .set(set) }
+        guard let expression = symbols.lookup(name) else { throw error("an undefined variable $\(name)") }
+        var inner = PatternParser(expression, properties)
+        inner.skipWhiteSpace()
+        if inner.atSet() {
+            let value = try inner.parseSet()
+            inner.skipWhiteSpace()
+            guard inner.at == expression.count else { throw error("a variable that is not one set: $\(name)") }
+            return .set(value)
+        }
+        let character = try inner.parseCharacter()
+        inner.skipWhiteSpace()
+        guard inner.at == expression.count else { throw error("a variable that is not one element: $\(name)") }
+        return .character(character)
+    }
+
+    /// A variable of the symbol table ("$name"), which stands for a set or an element.
+    func atVariable() -> Bool {
+        guard peek() == 0x24, let symbols else { return false }
+        return symbols.parseReference(text, at + 1) != nil
+    }
 
     /// An unescaped "$" followed by "]" (after Pattern_White_Space): ICU4C's anchor, U+FFFF.
     func atAnchor() -> Bool {
@@ -85,8 +144,22 @@ struct PatternParser {
                 if operation == 0x2D { set.insert(0x2D...0x2D) } else if operation != nil { throw error("& without a set after it") }
                 break
             }
-            if atSet() {
-                let nested = try parseSet()
+            var variable: UnicodeSet? = nil
+            if c == 0x24, symbols != nil, let element = try variableElement() {
+                // A variable: a set, or one element (ICU4C's Lexer::evaluateVariable).
+                switch element {
+                case .set(let value):
+                    variable = value
+                case .character(let character):
+                    if let p = pending { set.insert(p...p) }
+                    pending = character
+                    lastWasSet = false
+                    items += 1
+                    continue
+                }
+            }
+            if variable != nil || atSet() {
+                let nested = try variable ?? parseSet()
                 if let p = pending { set.insert(p...p); pending = nil }
                 switch operation {
                 case 0x26: set.formIntersection(nested)
@@ -104,17 +177,20 @@ struct PatternParser {
                 // "&" between 2 sets.
                 at += 1
                 skipWhiteSpace()
-                guard lastWasSet, pending == nil, operation == nil, atSet() else { throw error("& must stand between 2 sets") }
+                guard lastWasSet, pending == nil, operation == nil, atSet() || atVariable() else { throw error("& must stand between 2 sets") }
                 operation = 0x26
                 continue
             }
             if c == 0x2D {
                 at += 1
                 skipWhiteSpace()
-                if let p = pending, let next = peek(), next != 0x5D, !atSet() {
-                    // A range.
-                    if atAnchor() { throw error("a range to the anchor $") }
-                    let end = try parseCharacter()
+                let save = at
+                var variableEnd: UInt32? = nil
+                if pending != nil, atVariable(), case .character(let character)? = try variableElement() { variableEnd = character } else { at = save }
+                if let p = pending, variableEnd != nil || (peek() != nil && peek() != 0x5D && !atSet() && !atVariable()) {
+                    // A range (its end may be a variable of one character).
+                    if variableEnd == nil && atAnchor() { throw error("a range to the anchor $") }
+                    let end = try variableEnd ?? parseCharacter()
                     guard p <= end else { throw error("a range from a higher to a lower code point") }
                     set.insert(p...end)
                     pending = nil
@@ -122,7 +198,7 @@ struct PatternParser {
                     items += 1
                     continue
                 }
-                if lastWasSet && pending == nil && operation == nil && atSet() {
+                if lastWasSet && pending == nil && operation == nil && (atSet() || atVariable()) {
                     operation = 0x2D
                     continue
                 }

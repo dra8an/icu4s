@@ -1,0 +1,103 @@
+// Transliteration (decision 142): ICU4C 80's Transliterator, with its rules from ICU4C's data (CLDR's transforms), its
+// identifiers, compounds, filters, inverses, and its built-in transliterators. The public API is a draft for the
+// user's review (Docs: "New components 2026-11-21").
+
+import Core
+import UnicodeProperties
+import UnicodeSets
+import Normalization
+import CaseMapping
+import Segmentation
+internal import Synchronization
+
+extension TransliterationData: @unchecked @retroactive Sendable {}
+
+/// The engine of a data and a transliterator of it.
+final class TransliteratorState: @unchecked Sendable {
+    let engine: Engine
+    let instance: Instance
+
+    init(_ engine: Engine, _ instance: Instance) { (self.engine, self.instance) = (engine, instance) }
+}
+
+private let engines = Mutex<[Int: Engine]>([:])
+
+extension TransliterationData {
+    /// The engine of this data with these properties, made once.
+    func engine(_ properties: PropertySource) -> Engine {
+        engines.withLock { cache in
+            let key = Int(bitPattern: rules)
+            if let engine = cache[key] { return engine }
+            let canonical = CanonicalNormalization(table: self.canonical, locales: locales)
+            let compatibility = CompatibilityNormalization(canonical: self.canonical, compat: compat, locales: locales)
+            let engine = Engine(rules: rules, locales: locales, properties: properties, nfc: canonical.composingNormalizer(),
+                                nfkc: compatibility.composingNormalizer(), nfd: canonical.decomposingNormalizer(),
+                                nfkd: compatibility.decomposingNormalizer(), caseMapper: CaseMapData(table: casemap, locales: locales).caseMapper(),
+                                titlecaseMapper: TitleCaseMapData(casemap: casemap, title: title, locales: locales).titlecaseMapper(),
+                                words: WordSegmentation(table: word, locales: locales).segmenter(inLocaleIdentifier: "en"))
+            cache[key] = engine
+            return engine
+        }
+    }
+}
+
+/// A transliterator (ICU4C's Transliterator): changes text from one script or form to another, by an identifier such as
+/// "Greek-Latin", "Any-Latin; Latin-ASCII", "[:Lu:] Lower", "NFD; [:Nonspacing Mark:] Remove; NFC", or by rules.
+public struct Transliterator: Sendable {
+    let state: TransliteratorState
+
+    /// The transliterator of an identifier, from this data (an app that calls it ships the rules of the data and every
+    /// property: the rules name properties at run time).
+    public init(_ identifier: String, direction: TransliterationDirection = .forward, data: TransliterationData,
+                properties: PropertySource) throws {
+        let engine = data.engine(properties)
+        state = TransliteratorState(engine, try engine.createInstance(identifier, direction))
+    }
+
+    /// A transliterator of rules (ICU4C's createFromRules), with an identifier of its own.
+    public init(rules: String, identifier: String = "", direction: TransliterationDirection = .forward, data: TransliterationData,
+                properties: PropertySource) throws {
+        let engine = data.engine(properties)
+        state = TransliteratorState(engine, try engine.createFromRules(identifier, rules, direction))
+    }
+
+    /// The canonical identifier ("Any-Latin;Latin-ASCII").
+    public var identifier: String { state.instance.id }
+
+    /// The text transliterated.
+    public func transliterate(_ text: String) -> String {
+        var values = Chars.codePoints(text)
+        state.instance.transliterate(&values)
+        return Chars.string(values)
+    }
+
+    /// The inverse: the transliterator of the same identifier in the other direction (ICU4C's createInverse).
+    public func inverse() throws -> Transliterator {
+        Transliterator(state: TransliteratorState(state.engine, try state.engine.createInstance(state.instance.id, .reverse)))
+    }
+
+    init(state: TransliteratorState) { self.state = state }
+
+    /// Makes the transliterators of every script that an Any transliterator in it can reach (for the trace of data).
+    package func loadAllScripts() {
+        func visit(_ instance: Instance) {
+            if let any = instance.body as? AnyScript { for script in 0..<220 { _ = any.transliterator(script) } }
+            if let compound = instance.body as? Compound { compound.parts.forEach(visit) }
+        }
+        visit(state.instance)
+    }
+}
+
+extension Transliterator {
+    /// The transliterator of an identifier, from the app's data.
+    @_alwaysEmitIntoClient
+    public init(_ identifier: String, direction: TransliterationDirection = .forward) throws {
+        try self.init(identifier, direction: direction, data: TransliterationData.tables, properties: PropertySource.all)
+    }
+
+    /// A transliterator of rules, from the app's data.
+    @_alwaysEmitIntoClient
+    public init(rules: String, identifier: String = "", direction: TransliterationDirection = .forward) throws {
+        try self.init(rules: rules, identifier: identifier, direction: direction, data: TransliterationData.tables, properties: PropertySource.all)
+    }
+}

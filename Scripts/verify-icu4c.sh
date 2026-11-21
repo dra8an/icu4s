@@ -14,7 +14,7 @@ cd "$(dirname "$0")/.."
 ICU=${ICU:-experiments/02-icu4c-manifest/work/icu-full}
 ICU_DATA=${ICU_DATA:-experiments/02-icu4c-manifest/work/src/icu4c/source/data}
 W=work/verify
-ALL="dates zones numbers units names converters lists normalization segmentation casemap collation bidi properties unicodeset idna spoof alphaindex charsetdetection gender messageformat stringprep"
+ALL="dates zones numbers units names converters lists normalization segmentation casemap collation bidi properties unicodeset idna spoof alphaindex charsetdetection gender messageformat stringprep translit"
 
 if [ "$1" = "--list" ]; then
     cat <<'END'
@@ -45,6 +45,7 @@ charsetdetection  detectAll of texts of 25 languages in 32 charsets and of rando
 gender      the gender of 18 lists of persons in every locale.
 messageformat  the cases of Verification/messageformat-cases.txt in every locale.
 stringprep  every code point and 20,000 random texts in the 12 StringPrep profiles.
+translit    every transliterator of ICU4C, both directions, on the texts of Verification/translit-texts.txt.
 END
     exit 0
 fi
@@ -820,6 +821,19 @@ $VERIFY charsetdetection < $W/charset-inputs.txt > $W/charset-swift.txt
 icu $W/icu_charsetdetection < $W/charset-inputs.txt > $W/charset-icu.txt
 python3 -I -B Verification/compare_exact.py $W/charset-swift.txt $W/charset-icu.txt --show 10
 } | tee Verification/results/charsetdetection.txt
+}
+
+translit() {
+oracle icu_translit.cpp "$I18N"
+{
+icu $W/icu_translit ids > $W/translit-ids.txt
+echo "== translit: $(wc -l < $W/translit-ids.txt | tr -d ' ') transliterators, forward and reverse, on $(grep -cv '^#' Verification/translit-texts.txt) texts (Verification/translit-texts.txt) =="
+$VERIFY translit $W/translit-ids.txt Verification/translit-texts.txt > $W/translit-swift.txt
+icu $W/icu_translit $W/translit-ids.txt Verification/translit-texts.txt > $W/translit-icu.txt
+$VERIFY translit $W/translit-ids.txt Verification/translit-texts.txt reverse >> $W/translit-swift.txt
+icu $W/icu_translit $W/translit-ids.txt Verification/translit-texts.txt reverse >> $W/translit-icu.txt
+python3 -I -B Verification/compare_exact.py $W/translit-swift.txt $W/translit-icu.txt --show 10
+} | tee Verification/results/translit.txt
 }
 
 stringprep() {

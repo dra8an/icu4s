@@ -18,6 +18,7 @@ import AlphabeticIndexes
 import CharsetDetection
 import Gender
 import StringPrep
+import Transliteration
 import MessageFormats
 import UnicodeProperties
 import UnicodeSets
@@ -513,6 +514,47 @@ case "charsetdetection":
         if out.utf8.count > 1 << 16 { print(out, terminator: ""); out = "" }
     }
     print(out, terminator: "")
+
+case "translit-deps":
+    // icu4s-verify translit-deps <identifiers>      for each identifier, forward and reverse: the names of the values of
+    // the kind transliteration that making it reads (all scripts of its Any transliterators too). DataBuild reads it.
+    let ids = try! String(contentsOfFile: CommandLine.arguments[2], encoding: .utf8).split(separator: "\n").map(String.init)
+    let translitData = data.transliterationData
+    let properties = data.propertySource
+    for id in ids {
+        for direction in [TransliterationDirection.forward, .reverse] {
+            startTransliterationTrace()
+            if let t = try? Transliterator(id, direction: direction, data: translitData, properties: properties) { t.loadAllScripts() }
+            let names = endTransliterationTrace()
+            print("\(direction == .forward ? "F" : "R")\t\(id)\t\(names.sorted().joined(separator: "\t"))")
+        }
+    }
+
+case "translit":
+    // icu4s-verify translit <identifiers> <texts>      each identifier on each text (see work/translit/run.cpp)
+    let ids = try! String(contentsOfFile: CommandLine.arguments[2], encoding: .utf8).split(separator: "\n").map(String.init)
+    let texts = try! String(contentsOfFile: CommandLine.arguments[3], encoding: .utf8).split(separator: "\n").filter { !$0.hasPrefix("#") }
+        .map { unescapedText(String($0)) }
+    let translitData = data.transliterationData
+    let properties = data.propertySource
+    var out = ""
+    for id in ids {
+        let t: Transliterator
+        // A line "@<path>" is a file of rules (for work on the port).
+        do {
+            t = id.hasPrefix("@") ? try Transliterator(rules: String(contentsOfFile: String(id.dropFirst()), encoding: .utf8), data: translitData, properties: properties)
+                : try Transliterator(id, direction: CommandLine.arguments.count > 4 ? .reverse : .forward, data: translitData, properties: properties)
+        } catch {
+            FileHandle.standardError.write("\(id): \(error)\n".data(using: .utf8)!)
+            for i in texts.indices { print("\(id)\t\(i + 1)\tU_INVALID_ID") }
+            continue
+        }
+        for (i, text) in texts.enumerated() {
+            let result = t.transliterate(text).replacingOccurrences(of: "\t", with: "\\t").replacingOccurrences(of: "\n", with: "\\n")
+            out += "\(id)\t\(i + 1)\t\(result)\n"
+        }
+        print(out, terminator: ""); out = ""
+    }
 
 case "stringprep":
     // icu4s-verify stringprep      standard input: one text on each line (see Verification/oracle/icu_stringprep.cpp)

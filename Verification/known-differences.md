@@ -141,6 +141,12 @@ with ICU4C's keys of its boundaries. Not fixed: the run did not change existing 
 
 `Scripts/verify-icu4c.sh messageformat` (103 cases in every locale): 75 lines differ. 68 are in the 7 identifiers of decision 93 (the date and compact number data of those identifiers). 7 come from the existing date code, which the run did not change: the skeleton yMMMd in the Persian calendar (az-IR, kk-AF, kk-IR, ku-IR, uz-AF, uz-Arab-AF: icu4s's pattern has the era, "AP 1402 Aban 23"; ICU4C's "1402 Aban 23"), and the skeleton jmm in root (icu4s 24 hours "22:13", ICU4C "10:13 PM").
 
+## Transliteration (decision 142)
+
+`Scripts/verify-icu4c.sh translit` (every transliterator of ICU4C, both directions, on 30 texts): 266 of 45,480 lines differ. 210 are the transliterators that are not built (Any-FCD and Name-Any both ways, Any-Name both ways, Any-FCC forward: icu4s cannot make them). 56 are the Thai text: Thai-Latin puts a space between Thai words with ICU4C's dictionary of word breaks (Any-BreakInternal); icu4s's word breaks have no dictionaries (decision 125), so its Thai words are not separated ("p̣hās̄ʹāthịy" for ICU4C's "p̣hās̄ʹā thịy").
+
+The likely scripts in the data have the languages of the Latin script only when CLDR has their locale or an identifier names them; ICU4C knows all of CLDR's likely subtags. A spec of another such language ("xx-Latin") then has no script in icu4s, and the Latin script in ICU4C.
+
 ## 3. Not yet done
 
 | What | Why |

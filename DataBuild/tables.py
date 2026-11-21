@@ -201,14 +201,14 @@ KIND_CODES = {"names/regions": 1, "dates/names": 2, "numbers": 3, "dates/pattern
               "casemap": 26, "casemap/title": 27,
               "segmentation/line": 28, "segmentation/line/styles": 29,
               "collation": 30, "collation/types": 31, "bidi": 32, "idna": 33, "spoof": 34, "alphaindex": 35, "charsetdetection": 36, "gender": 37,
-              "stringprep/rfc3491": 38, "stringprep/rfc3530cs": 39, "stringprep/rfc3530csci": 40, "stringprep/rfc3530mixp": 41, "stringprep/rfc3722": 42, "stringprep/rfc3920node": 43, "stringprep/rfc3920res": 44, "stringprep/rfc4011": 45, "stringprep/rfc4013": 46, "stringprep/rfc4505": 47, "stringprep/rfc4518": 48, "stringprep/rfc4518ci": 49, "stringprep/unicode32": 50}
+              "stringprep/rfc3491": 38, "stringprep/rfc3530cs": 39, "stringprep/rfc3530csci": 40, "stringprep/rfc3530mixp": 41, "stringprep/rfc3722": 42, "stringprep/rfc3920node": 43, "stringprep/rfc3920res": 44, "stringprep/rfc4011": 45, "stringprep/rfc4013": 46, "stringprep/rfc4505": 47, "stringprep/rfc4518": 48, "stringprep/rfc4518ci": 49, "stringprep/unicode32": 50, "transliteration": 51}
 # The kinds of the Unicode properties (decision 132), one for each property: DataBuild/properties.tsv.
 PROPERTY_KINDS = [line.split("\t")[1] for line in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "properties.tsv"), encoding="utf-8")
                   if not line.startswith("#")]
 KIND_CODES.update({line.split("\t")[1]: int(line.split("\t")[0]) for line in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "properties.tsv"), encoding="utf-8")
                    if not line.startswith("#")})
 KIND_NAMES = {code: name for name, code in KIND_CODES.items()}
-KEY_SIZES = {"names/regions": 2, "dates/names": 4, "numbers": 4, "dates/patterns": 4, "zones/rules": 4, "zones/names": 4, "plurals": 2, "numbers/compact": 4, "currencies": 4, "units": 4, "units/conversion": 4, "names/languages": 4, "names/scripts": 4, "names/locales": 4, "converters": 4, "converters/names": 4, "dates/relative": 4, "dates/intervals": 4, "regions/preferences": 2, "lists": 2, "normalization": 2, "normalization/compat": 2, "segmentation/grapheme": 2, "segmentation/word": 2, "segmentation/sentence": 2, "casemap": 2, "casemap/title": 2, "segmentation/line": 2, "segmentation/line/styles": 2, "collation": 2, "collation/types": 2, "bidi": 2, "idna": 2, "spoof": 2, "alphaindex": 2, "charsetdetection": 2, "gender": 2, "stringprep/rfc3491": 2, "stringprep/rfc3530cs": 2, "stringprep/rfc3530csci": 2, "stringprep/rfc3530mixp": 2, "stringprep/rfc3722": 2, "stringprep/rfc3920node": 2, "stringprep/rfc3920res": 2, "stringprep/rfc4011": 2, "stringprep/rfc4013": 2, "stringprep/rfc4505": 2, "stringprep/rfc4518": 2, "stringprep/rfc4518ci": 2, "stringprep/unicode32": 2}
+KEY_SIZES = {"names/regions": 2, "dates/names": 4, "numbers": 4, "dates/patterns": 4, "zones/rules": 4, "zones/names": 4, "plurals": 2, "numbers/compact": 4, "currencies": 4, "units": 4, "units/conversion": 4, "names/languages": 4, "names/scripts": 4, "names/locales": 4, "converters": 4, "converters/names": 4, "dates/relative": 4, "dates/intervals": 4, "regions/preferences": 2, "lists": 2, "normalization": 2, "normalization/compat": 2, "segmentation/grapheme": 2, "segmentation/word": 2, "segmentation/sentence": 2, "casemap": 2, "casemap/title": 2, "segmentation/line": 2, "segmentation/line/styles": 2, "collation": 2, "collation/types": 2, "bidi": 2, "idna": 2, "spoof": 2, "alphaindex": 2, "charsetdetection": 2, "gender": 2, "stringprep/rfc3491": 2, "stringprep/rfc3530cs": 2, "stringprep/rfc3530csci": 2, "stringprep/rfc3530mixp": 2, "stringprep/rfc3722": 2, "stringprep/rfc3920node": 2, "stringprep/rfc3920res": 2, "stringprep/rfc4011": 2, "stringprep/rfc4013": 2, "stringprep/rfc4505": 2, "stringprep/rfc4518": 2, "stringprep/rfc4518ci": 2, "stringprep/unicode32": 2, "transliteration": 4}
 # The styles of lists (kind_lists.py), as CLDR names them. The place of a style is a part of a key: new ones go to the end.
 LIST_STYLES = ["standard", "standard-short", "standard-narrow", "or", "or-short", "or-narrow", "unit", "unit-short", "unit-narrow"]
 
@@ -311,9 +311,9 @@ def kind_zone_rules_recent(record):
 # The kinds that a cut can limit to some time zones.
 ZONE_KINDS = {"zones/rules", "zones/names"}
 # The kinds whose values are bytes, not text.
-BINARY_KINDS = {"zones/rules", "converters", "converters/names", "normalization", "normalization/compat", "segmentation/grapheme", "segmentation/word", "segmentation/sentence", "casemap", "casemap/title", "segmentation/line", "segmentation/line/styles", "collation", "collation/types", "bidi", "idna", "spoof", "alphaindex", "charsetdetection", "stringprep/rfc3491", "stringprep/rfc3530cs", "stringprep/rfc3530csci", "stringprep/rfc3530mixp", "stringprep/rfc3722", "stringprep/rfc3920node", "stringprep/rfc3920res", "stringprep/rfc4011", "stringprep/rfc4013", "stringprep/rfc4505", "stringprep/rfc4518", "stringprep/rfc4518ci", "stringprep/unicode32"}
+BINARY_KINDS = {"zones/rules", "converters", "converters/names", "normalization", "normalization/compat", "segmentation/grapheme", "segmentation/word", "segmentation/sentence", "casemap", "casemap/title", "segmentation/line", "segmentation/line/styles", "collation", "collation/types", "bidi", "idna", "spoof", "alphaindex", "charsetdetection", "stringprep/rfc3491", "stringprep/rfc3530cs", "stringprep/rfc3530csci", "stringprep/rfc3530mixp", "stringprep/rfc3722", "stringprep/rfc3920node", "stringprep/rfc3920res", "stringprep/rfc4011", "stringprep/rfc4013", "stringprep/rfc4505", "stringprep/rfc4518", "stringprep/rfc4518ci", "stringprep/unicode32", "transliteration"}
 # The kinds whose values have a length of 32 bits (a converter can be more than 64 KB).
-LARGE_VALUE_KINDS = {"converters", "converters/names", "normalization", "normalization/compat", "segmentation/grapheme", "segmentation/word", "segmentation/sentence", "casemap", "casemap/title", "segmentation/line", "segmentation/line/styles", "collation", "collation/types", "bidi", "idna", "spoof", "alphaindex", "charsetdetection", "stringprep/rfc3491", "stringprep/rfc3530cs", "stringprep/rfc3530csci", "stringprep/rfc3530mixp", "stringprep/rfc3722", "stringprep/rfc3920node", "stringprep/rfc3920res", "stringprep/rfc4011", "stringprep/rfc4013", "stringprep/rfc4505", "stringprep/rfc4518", "stringprep/rfc4518ci", "stringprep/unicode32"}
+LARGE_VALUE_KINDS = {"converters", "converters/names", "normalization", "normalization/compat", "segmentation/grapheme", "segmentation/word", "segmentation/sentence", "casemap", "casemap/title", "segmentation/line", "segmentation/line/styles", "collation", "collation/types", "bidi", "idna", "spoof", "alphaindex", "charsetdetection", "stringprep/rfc3491", "stringprep/rfc3530cs", "stringprep/rfc3530csci", "stringprep/rfc3530mixp", "stringprep/rfc3722", "stringprep/rfc3920node", "stringprep/rfc3920res", "stringprep/rfc4011", "stringprep/rfc4013", "stringprep/rfc4505", "stringprep/rfc4518", "stringprep/rfc4518ci", "stringprep/unicode32", "transliteration"}
 # The kinds that a cut can limit to some converters.
 KEY_SIZES.update({kind: 2 for kind in PROPERTY_KINDS})
 BINARY_KINDS |= set(PROPERTY_KINDS)
@@ -671,6 +671,22 @@ class Table:
                 result.entries[locale] = left
         return result
 
+    def cut_transliteration(self, ids):
+        """transliteration: only the values that these identifiers need (their "deps:" lists), and the values that every
+        transliterator reads (DataBuild/kind_transliteration.py); no "deps:" values."""
+        root = self.entries.get("und", {})
+        keep = {transliteration_key(name) for name in ("likely", "bundles", "parents")}
+        keep |= {key for key, value in root.items() if value.startswith(b"anytarget\t")}
+        for identifier in ids:
+            value = root.get(transliteration_key("deps:" + identifier.lower()))
+            if value is not None:
+                keep |= {int(k, 16) for k in value.decode("utf-8").split("\t")[2].split()}
+        result = Table(self.kind)
+        left = {key: value for key, value in root.items() if key in keep}
+        if left:
+            result.entries["und"] = left
+        return result
+
     def cut_regions(self, regions):
         """regions/preferences: the table with these regions and the world (001), and the regions valid for rg (key 0).
         With no region at all, the table is empty: the keyword rg then changes nothing."""
@@ -966,6 +982,8 @@ class DataSet:
                 table = table.cut_zones(zones, request.get("recent_zones") if kind == "zones/rules" else None)
             if request.get("types") is not None and kind == "collation/types":
                 table = table.cut_collation_types(request["types"])
+            if request.get("ids") is not None and kind == "transliteration":
+                table = table.cut_transliteration(request["ids"])
             if request.get("regions") is not None and kind in REGION_KINDS:
                 table = table.cut_regions(request["regions"])
             if request.get("currencies") is not None and kind in CURRENCY_KINDS:
@@ -1169,3 +1187,11 @@ def stateful_tables(name):
         if lang[:2] in ("zh", "cn") and version <= 2:
             return ["ibm-5478_P100-1995", "cns-11643-1992"] + (["iso-ir-165"] if version >= 1 else [])
     return []
+
+
+def transliteration_key(name):
+    """The key of a value of the kind transliteration: the FNV-1a hash of its name, 31 bits."""
+    h = 0x811C9DC5
+    for b in name.encode("utf-8"):
+        h = ((h ^ b) * 0x01000193) & 0xFFFFFFFF
+    return h & 0x7FFFFFFF

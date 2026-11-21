@@ -577,3 +577,27 @@ compared: 103000 lines. The same: 102925. Different: 75
 ######## stringprep
 == stringprep: 228304 texts (Verification/stringprep_inputs.py: every code point, 20,000 random texts) in the 12 profiles ==
 compared: 2979648 lines. The same: 2979648. Different: 0
+
+######## translit
+== translit: 758 transliterators, forward and reverse, on 30 texts (Verification/translit-texts.txt) ==
+compared: 45480 lines. The same: 45214. Different: 266
+    ours:   Any-Any	12	සිංහල භාෂාව; p̣hās̄ʹāthịy s̄wạs̄dīkhrạb krungthephmh̄ānkhr; ພາສາລາວ; ភាសាខ្មែរ; myanmarbharsar; བོད་སྐད་
+    ICU4C:  Any-Any	12	සිංහල භාෂාව; p̣hās̄ʹā thịy s̄wạs̄dī khrạb krungthephmh̄ānkhr; ພາສາລາວ; ភាសាខ្មែរ; myanmarbharsar; བོད་སྐད་
+    ours:   Any-FCC	1	U_INVALID_ID
+    ICU4C:  Any-FCC	1	Hello, World! 123 ABC xyz.
+    ours:   Any-FCC	2	U_INVALID_ID
+    ICU4C:  Any-FCC	2	Ångström façade naïve coöperate résumé Straße Œuvre ĳ ﬁ ½ ™ © ‘quoted’ “double” — – … •
+    ours:   Any-FCC	3	U_INVALID_ID
+    ICU4C:  Any-FCC	3	The quick brown fox jumps over the lazy dog; THE QUICK. McDonald O'Neil
+    ours:   Any-FCC	4	U_INVALID_ID
+    ICU4C:  Any-FCC	4	Ὀλίγοι ἔμφονες πολλῶν ἀφρόνων φοβερώτεροι — Πλάτωνος; ᾂ ᾳ ὠς Ὠς ὨΣ
+    ours:   Any-FCC	5	U_INVALID_ID
+    ICU4C:  Any-FCC	5	Ελληνικά: Αθήνα, Θεσσαλονίκη, ψυχή, ευαγγέλιο, μπαμπάς, ντομάτα, γκρι, ΟΔΟΣ
+    ours:   Any-FCC	6	U_INVALID_ID
+    ICU4C:  Any-FCC	6	Москва, Санкт-Петербург, Щёлково, Объём, ЮЖНЫЙ, ёжик, Київ, Ґанок, Їжак, Беларусь, Ўзбекистон, Српски, Ђорђе, Љубљана, Њујорк, Џеп
+    ours:   Any-FCC	7	U_INVALID_ID
+    ICU4C:  Any-FCC	7	Македонија, Ѓорче, Ќерка, Ѕвезда; Қазақстан, Өскемен, Ұлы, Үй, Һ; Монгол Улс, Өвөр
+    ours:   Any-FCC	8	U_INVALID_ID
+    ICU4C:  Any-FCC	8	مرحبا بالعالم، القاهرة. كتاب ١٢٣ قرآن إسلام؛ فارسی: پژوهش گچ ژاله چای؛ اردو: ٹوپی ڈاک ڑ ے
+    ours:   Any-FCC	9	U_INVALID_ID
+    ICU4C:  Any-FCC	9	שלום עולם, ירושלים, תל־אביב, חֲנֻכָּה, ש׃ ױ ײ

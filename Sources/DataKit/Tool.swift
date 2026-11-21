@@ -19,6 +19,7 @@
 //     localizations   the .lproj folders of the package
 //     configuration   the file icu-data.json of the package:
 //                     {"locales": ["sv", ...], "keys": {"calendar": ["japanese", ...], "zone": ["Europe/Berlin", ...]}}
+//                     (the key "transliterator": the identifiers of the transliterators that the app makes, decision 142)
 //
 // Files in the app package:
 //     icu-data.json             the configuration, written by a person (optional)
@@ -44,7 +45,7 @@ public struct Tool {
     static let runTimeCurrency = "currencyCode:"
     static let runTimeUnit = "unitIdentifier:"
     // The modules of the library. A function of the library is "Module.Type.function(...)" in a demangled name.
-    static let libraryModules = ["Core", "DatePatterns", "Plurals", "Lists", "Normalization", "Segmentation", "CaseMapping", "Collation", "Bidi", "UnicodeProperties", "UnicodeSets", "IDNA", "Spoof", "AlphabeticIndexes", "CharsetDetection", "Gender", "MessageFormats", "StringPrep", "Calendars", "Numbers", "NumberRanges", "RuleNumbers", "Units", "MeasureUnits",
+    static let libraryModules = ["Core", "DatePatterns", "Plurals", "Lists", "Normalization", "Segmentation", "CaseMapping", "Collation", "Bidi", "UnicodeProperties", "UnicodeSets", "IDNA", "Spoof", "AlphabeticIndexes", "CharsetDetection", "Gender", "MessageFormats", "StringPrep", "Transliteration", "Calendars", "Numbers", "NumberRanges", "RuleNumbers", "Units", "MeasureUnits",
                                  "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters",
                                  "DateTimeFormats", "CompactNumbers", "Currencies", "NumberSkeletons"]
 
@@ -379,6 +380,17 @@ public struct Tool {
             }
         }
 
+        // The transliterators go to the kind of transliteration (decision 142); without a list, it ships all of them.
+        if let text = try? String(contentsOfFile: configurationPath, encoding: .utf8), case .object(let configuration) = try JSON.parse(text),
+           case .object(let keys)? = configuration["keys"], case .array(let items)? = keys["transliterator"], result.kinds["transliteration"] != nil {
+            let ids = items.compactMap { if case .string(let name) = $0 { return name } else { return nil } }
+            if !ids.contains(Manifest.all) {
+                var kindKeys = result.kinds["transliteration"]!.keys ?? [:]
+                kindKeys["id"] = Set(ids).sorted(by: byBytes)
+                result.kinds["transliteration"]!.keys = kindKeys
+            }
+        }
+
         // A unit goes to the kind of units.
         for kind in result.kinds.keys.sorted(by: byBytes) where Registry.unitKinds.contains(kind) {
             if !listedUnits.contains(Manifest.all) {   // with "*", the kind has no list of units: it gets all
@@ -424,6 +436,12 @@ public struct Tool {
                 request.collationTypes = types
             }
             request.units = entry.keys?["unit"]
+            if let ids = entry.keys?["id"], kind == "transliteration" {
+                let root = full.tables["transliteration"]?.entries["und"] ?? [:]
+                let missing = ids.filter { root[Registry.transliterationKey("deps:" + $0.lowercased())] == nil }
+                if !missing.isEmpty { throw Stop("no transliterator \(missing.joined(separator: ", ")) in the data (the identifiers of ICU4C's registry)") }
+                request.transliterators = ids
+            }
             let asked = manifest.effectiveLocales(kind).keys.sorted(by: byBytes)
             if !asked.contains(Manifest.all) { request.locales = asked }
             requests[kind] = request
