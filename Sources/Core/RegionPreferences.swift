@@ -5,11 +5,11 @@
 // A cut of the data has the regions that the configuration of the app lists. With none, the table is empty, and
 // the keyword changes nothing.
 
-struct RegionPreferences {
+package struct RegionPreferences {
     let table: TableReader
     let root: Int?
 
-    init(table pointer: UnsafePointer<UInt8>, locales: UnsafePointer<UInt8>) {
+    package init(table pointer: UnsafePointer<UInt8>, locales: UnsafePointer<UInt8>) {
         table = TableReader(table: pointer, locales: locales, kind: 19, name: "regions/preferences")
         root = table.locales.locale("und".utf8)
     }
@@ -34,7 +34,7 @@ struct RegionPreferences {
     /// The region of a value of the keyword rg, as ICU4C accepts it (GetRegionFromKey): 3 to 6 characters whose
     /// first 2 are letters that name a valid region ("gbzzzz" is GB). nil for any other value, and when the data has
     /// no regions.
-    func region(ofKeyword value: String?) -> String? {
+    package func region(ofKeyword value: String?) -> String? {
         guard let value, let bits = text(0).map({ Array($0.utf8) }) else { return nil }
         let bytes = Array(value.uppercased().utf8)
         guard (3...6).contains(bytes.count), bytes[0] >= 65, bytes[0] <= 90, bytes[1] >= 65, bytes[1] <= 90 else { return nil }
@@ -51,7 +51,7 @@ struct RegionPreferences {
     /// identifier that the list of locales does not have ("fr-TH": Thailand, not France); else, with `subdivision`
     /// (for the week and the calendar, not the hour cycle) and no region subtag, the region of the keyword sd ("usca"
     /// is US). nil: the locale's own data.
-    func region(of identifier: String, keywords: LocaleKeywords, isExact: Bool, subdivision: Bool) -> String? {
+    package func region(of identifier: String, keywords: LocaleKeywords, isExact: Bool, subdivision: Bool) -> String? {
         if let region = region(ofKeyword: keywords["rg"]) { return region }
         let parts: [String] = canonicalLocale(identifier).split(separator: "-").map(String.init)
         if let subtag = parts.dropFirst().first(where: { part in
@@ -68,14 +68,14 @@ struct RegionPreferences {
     }
 
     /// The week rule of a region, else of the world (Calendar::setWeekData).
-    func weekRule(_ region: String) -> (firstWeekday: Int, minimalDays: Int)? {
+    package func weekRule(_ region: String) -> (firstWeekday: Int, minimalDays: Int)? {
         guard let digits = (text(region, 0) ?? text("001", 0)).map({ Array($0.utf8) }), digits.count == 2 else { return nil }
         return (Int(digits[0]) - 48, Int(digits[1]) - 48)
     }
 
     /// The hour cycle of a language in a region ("H|H h hB"), as DateTimePatternGenerator::getAllowedHourFormats finds it:
     /// for the language in the region, else for the region, else "H|H".
-    func hourCycle(language: String, region: String) -> String {
+    package func hourCycle(language: String, region: String) -> String {
         if let list = text(region, 2) {
             for part in list.split(separator: ";") where part.hasPrefix(language + "=") { return String(part.dropFirst(language.count + 1)) }
         }
@@ -84,7 +84,7 @@ struct RegionPreferences {
 
     /// The first calendar that a region prefers, else the one that the world prefers.
     /// The calendars that a region prefers, in order, else those of the world.
-    func calendars(_ region: String) -> [String]? {
+    package func calendars(_ region: String) -> [String]? {
         (text(region, 3) ?? text("001", 3)).map { $0.split(separator: " ").map(String.init) }
     }
 }

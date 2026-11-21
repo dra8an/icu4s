@@ -4,6 +4,7 @@
 
 import CData
 import Core
+import Plurals
 import Numbers
 
 extension CurrencyFormat: @unchecked @retroactive Sendable {}

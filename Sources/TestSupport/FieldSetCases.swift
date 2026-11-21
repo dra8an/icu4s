@@ -5,6 +5,7 @@ import Dates
 import DateIntervals
 import DateTimeFormats
 import Core
+import DatePatterns
 
 /// The function that formats an instant (seconds since 1970) with a field set: a local time (at GMT) without a zone,
 /// the instant in the zone with one. nil when the data has no such calendar.

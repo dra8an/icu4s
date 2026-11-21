@@ -6,7 +6,9 @@
 
 import CData
 import Core
+import Plurals
 import Numbers
+import CompactNumbers
 
 public struct NumberOptionsFormatter: Sendable, NumberPiecesWriter {
     public let options: NumberOptions

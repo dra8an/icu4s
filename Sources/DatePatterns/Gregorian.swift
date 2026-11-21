@@ -1,5 +1,8 @@
 // The Gregorian calendar as ICU4C has it by default: the Julian calendar before 15 October 1582.
 
+import CData
+import Core
+
 /// The fields of a point in time, in one calendar and at one offset from UTC.
 public struct DateFields: Sendable {
     /// 0 is the era before the year 1 (BC), 1 is the era from the year 1 (AD).

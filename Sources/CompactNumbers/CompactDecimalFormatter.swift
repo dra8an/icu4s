@@ -3,6 +3,7 @@
 // writes no compact numbers does not carry the compact patterns and their code.
 
 import Core
+import Plurals
 import Numbers
 
 /// Writes a number in compact notation: "1.2K", or long "1.2 thousand". The number is rounded as ICU4X and ICU4C do it:

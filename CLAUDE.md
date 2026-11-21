@@ -30,7 +30,9 @@ ICU 4 Swift: a modular, pure-Swift ICU. An app ships exactly the data it uses: d
 
 | Path | What |
 |---|---|
-| `Sources/Core` | the core module `Core`: locales, tables, region names, date formatting with the Gregorian-based calendars |
+| `Sources/Core` | the core module `Core`: locales, tables, region names, digits and numbering systems, the plural operands and forms, the simple formatter ("{0}") |
+| `Sources/DatePatterns` | date formatting with patterns, the pattern generator, time zones, date names, the Gregorian-based calendars (decision 123) |
+| `Sources/Plurals` | the plural rules; on the core only, so that date formatting can use them without the numbers (decision 123) |
 | `Sources/Calendars`, `Dates`, `DateTimeFormats`, `Numbers`, `CompactNumbers`, `Currencies`, `NumberSkeletons`, `NumberRanges`, `RuleNumbers`, `Units`, `MeasureUnits`, `RelativeDates`, `RelativeDateStyles`, `DateIntervals`, `DisplayNames`, `LocaleNames`, `Converters` | one SwiftPM product per feature. Public symbols stay in an app, so a feature that not every app needs is a product of its own. Internals are shared with `package` access. |
 | `Sources/CData` | the C declarations of the data symbols. `include/CData.h` is generated; do not edit it by hand. |
 | `Sources/DataKit`, `icu4s-data` | the app-side tool in Swift: reads the pack and cuts it. Its output must be byte-identical to the Python build's. |

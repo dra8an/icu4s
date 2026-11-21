@@ -1,0 +1,59 @@
+// The plural forms of CLDR. In the core: the formatters name a form (the name of a currency, the pattern of a unit)
+// without the rules that choose it (the module Plurals, decision 123).
+
+/// The 6 categories of CLDR. A language has some of them; every language has "other".
+public enum PluralCategory: String, Sendable, CaseIterable {
+    case zero, one, two, few, many, other
+}
+
+/// What the plural rules look at in a number: the value, and its digits as they are written (ICU4X's PluralOperands). In
+/// the core, as plain numbers: a number makes its operands without the rules (the module Plurals, decision 123).
+public struct PluralOperands: Sendable {
+    /// The value, without its sign.
+    package var n: Double
+    /// The digits before the decimal point.
+    package var i: UInt64
+    /// The count of the digits after the decimal point, with and without the zeros at the end.
+    package var v: Int
+    package var w: Int
+    /// The digits after the decimal point as a number, with and without the zeros at the end.
+    package var f: UInt64
+    package var t: UInt64
+    /// The exponent of a compact notation ("1.2M" has 6).
+    package var e: Int
+
+    /// From the digits of a number, the most significant first, and the power of 10 of the last digit.
+    /// `visibleFraction`: the digits after the decimal point that the text of the number shows.
+    package init(digits: [UInt8], scale: Int, visibleFraction: Int, exponent: Int = 0) {
+        let text = digits.isEmpty ? "0" : String(decoding: digits.map { $0 + 48 }, as: UTF8.self) + "e\(scale)"
+        n = Double(text) ?? 0
+        func digit(_ magnitude: Int) -> UInt64 {
+            let index = digits.count - 1 - (magnitude - scale)
+            return index >= 0 && index < digits.count ? UInt64(digits[index]) : 0
+        }
+        // As ICU4C: at most 18 digits before the decimal point.
+        i = 0
+        var magnitude = min(scale + digits.count - 1, 17)
+        while magnitude >= 0 {
+            i = i * 10 + digit(magnitude)
+            magnitude -= 1
+        }
+        v = max(visibleFraction, 0)
+        w = digits.isEmpty ? 0 : max(0, -scale)
+        f = 0
+        magnitude = -1
+        while magnitude >= -v, f <= 1_000_000_000_000_000_000 {
+            f = f * 10 + digit(magnitude)
+            magnitude -= 1
+        }
+        t = f
+        while t > 0 && t % 10 == 0 { t /= 10 }
+        e = exponent
+    }
+}
+
+/// A number that has plural operands, so that the plural rules (the module Plurals) can choose its form:
+/// `rules.category(for: number)`. ICU4X's `Into<PluralOperands>`.
+public protocol PluralOperandsConvertible {
+    var pluralOperands: PluralOperands { get }
+}

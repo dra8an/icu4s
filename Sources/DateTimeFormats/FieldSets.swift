@@ -7,6 +7,7 @@
 // ZonedDateTime. The formatter takes a value only if it has the fields of the set.
 
 import Core
+import DatePatterns
 
 /// The length of the fields of a field set (ICU4X's Length): "January 5, 2025", "Jan 5, 2025", "1/5/25".
 public enum FieldSetLength: Sendable, Hashable {

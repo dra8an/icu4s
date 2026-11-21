@@ -3,6 +3,7 @@
 // known only at run time.
 
 import Core
+import DatePatterns
 
 /// 5 January 2024, 09:07:03 UTC.
 let moment = 1_704_445_623.0

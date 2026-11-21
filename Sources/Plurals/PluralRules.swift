@@ -1,13 +1,12 @@
 // The plural rules of a locale: which form of a word goes with a number ("1 day", "2 days";
 // "1st", "2nd", "3rd"). The kind "plurals" (see DataBuild/kind_plurals.py).
-// The rules are read and applied as ICU4C does it (i18n/plurrule.cpp).
+// The rules are read and applied as ICU4C does it (i18n/plurrule.cpp). A module of its own (decision 123): a formatter
+// that chooses no text by the plural form of a number does not carry the rules.
+
+import CData
+import Core
 
 extension PluralRules: @unchecked @retroactive Sendable {}
-
-/// The 6 categories of CLDR. A language has some of them; every language has "other".
-public enum PluralCategory: String, Sendable, CaseIterable {
-    case zero, one, two, few, many, other
-}
 
 public enum PluralType: Int, Sendable {
     /// For a count: "1 day", "2 days".
@@ -16,50 +15,7 @@ public enum PluralType: Int, Sendable {
     case ordinal = 1
 }
 
-/// What the rules look at in a number: the value, and its digits as they are written.
-package struct PluralOperands: Sendable {
-    /// The value, without its sign.
-    package var n: Double
-    /// The digits before the decimal point.
-    package var i: UInt64
-    /// The count of the digits after the decimal point, with and without the zeros at the end.
-    package var v: Int
-    package var w: Int
-    /// The digits after the decimal point as a number, with and without the zeros at the end.
-    package var f: UInt64
-    package var t: UInt64
-    /// The exponent of a compact notation ("1.2M" has 6).
-    package var e: Int
-
-    /// From the digits of a number, the most significant first, and the power of 10 of the last digit.
-    /// `visibleFraction`: the digits after the decimal point that the text of the number shows.
-    package init(digits: [UInt8], scale: Int, visibleFraction: Int, exponent: Int = 0) {
-        let text = digits.isEmpty ? "0" : String(decoding: digits.map { $0 + 48 }, as: UTF8.self) + "e\(scale)"
-        n = Double(text) ?? 0
-        func digit(_ magnitude: Int) -> UInt64 {
-            let index = digits.count - 1 - (magnitude - scale)
-            return index >= 0 && index < digits.count ? UInt64(digits[index]) : 0
-        }
-        // As ICU4C: at most 18 digits before the decimal point.
-        i = 0
-        var magnitude = min(scale + digits.count - 1, 17)
-        while magnitude >= 0 {
-            i = i * 10 + digit(magnitude)
-            magnitude -= 1
-        }
-        v = max(visibleFraction, 0)
-        w = digits.isEmpty ? 0 : max(0, -scale)
-        f = 0
-        magnitude = -1
-        while magnitude >= -v, f <= 1_000_000_000_000_000_000 {
-            f = f * 10 + digit(magnitude)
-            magnitude -= 1
-        }
-        t = f
-        while t > 0 && t % 10 == 0 { t /= 10 }
-        e = exponent
-    }
-
+extension PluralOperands {
     package init(_ value: Int) {
         self.init(digits: Array(String(value.magnitude).utf8).map { $0 - 48 }, scale: 0, visibleFraction: 0)
     }

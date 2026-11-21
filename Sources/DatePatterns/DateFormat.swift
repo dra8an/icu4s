@@ -1,6 +1,9 @@
 // Date formatting: a pattern from the kind "dates/patterns", names from "dates/names",
 // digits from "numbers", and the fields of the calendar.
 
+import CData
+import Core
+
 extension DateFormat: @unchecked @retroactive Sendable {}
 
 /// The 4 lengths of a date or a time, as CLDR has them.

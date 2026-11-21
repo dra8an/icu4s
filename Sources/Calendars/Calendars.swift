@@ -12,6 +12,7 @@ import CalendarComplex
 import CalendarCore
 import CData
 import Core
+import DatePatterns
 
 /// The date fields of a calendar of the calendar modules, on the time fields of the day: one era (0),
 /// the year with no era. `related` is what to add to the year for the year of the Gregorian calendar in which it starts.

@@ -11,7 +11,7 @@ let package = Package(
     targets: [
         .executableTarget(
             name: "DemoApp",
-            dependencies: [.product(name: "Core", package: "icu4s"), "DemoAppICUData"],
+            dependencies: [.product(name: "Core", package: "icu4s"), .product(name: "DatePatterns", package: "icu4s"), "DemoAppICUData"],
             resources: [.process("Resources")]
         ),
         // The data of this app. The update command of the data tool writes its files.

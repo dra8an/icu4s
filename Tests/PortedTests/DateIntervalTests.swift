@@ -7,6 +7,7 @@
 
 import Testing
 @testable import Core
+@testable import DatePatterns
 @testable import DateIntervals
 import TestSupport
 

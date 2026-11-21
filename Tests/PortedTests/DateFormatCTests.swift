@@ -4,6 +4,7 @@
 import Foundation
 import Testing
 @testable import Core
+@testable import DatePatterns
 import RelativeDateStyles
 import TestSupport
 

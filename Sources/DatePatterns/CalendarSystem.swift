@@ -9,6 +9,9 @@
 // calendar before 1582): Gregorian, ISO 8601, Buddhist, ROC, Japanese. The functions of the
 // other calendars are in the product Calendars, which an app adds when it names one of them.
 
+import CData
+import Core
+
 extension DateFields {
     /// The fields as the function of a calendar gives them.
     init(_ c: icu4s_date_fields) {

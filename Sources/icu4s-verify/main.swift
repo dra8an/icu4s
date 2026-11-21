@@ -6,6 +6,8 @@
 
 import Foundation
 import Core
+import Plurals
+import DatePatterns
 import Numbers
 import CompactNumbers
 import Currencies

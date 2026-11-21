@@ -1,6 +1,10 @@
 // The names of months, days, quarters and eras, and am/pm: the kind "dates/names".
 // A key is a calendar, a set and an item (see tools/tables.py).
 
+import CData
+import Core
+import Plurals
+
 extension DateNames: @unchecked @retroactive Sendable {}
 extension CalendarIdentifier: @unchecked @retroactive Sendable {}
 

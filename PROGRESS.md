@@ -437,7 +437,7 @@ them and each part is checked against ICU4C's output.
 - [x] B5 (2026-11-20, decision 118). The small formatters are made of a core `NumberWriter`; the ICU4C engine is in `NumberSkeletons`, on the same writer; ranges are one implementation on `NumberPiecesWriter`. The ICU4C comparison found 2 bugs during the work, both fixed (a numbering system written by hand; a currency's own pattern for every kind of pattern). Benchmark: `Verification/benchmarks/numbers-writer.txt`.
 - [x] B6. Found (2026-11-20): swiftc marks public code "no dead strip". Decided (decision 121): the flag `-internalize-at-link` does not ship (SwiftPM refuses unsafeFlags in a dependency by version), so the measure is without it; the way forward is modules of the right size.
 - [x] B10 (2026-11-20, decision 122). The core module `ICU4S` renamed `Core`. `Scripts/dead-code.py`: the code an app ships and never calls, by module and file.
-- [ ] B9. The core module `Core` (was `ICU4S`) holds about 200 KB that the reference app (a region name only) does not call: date formatting, the pattern generator, time zones. Measure what a split would save; the user decides.
+- [x] B9 (2026-11-20, decision 123). The core split: `DatePatterns` and `Plurals` out of `Core`. Reference app 315 → 132 KB, decimal 420 → 237 KB; date apps +7 KB.
 - [x] B7 (2026-11-20, decision 119). The core without NumberOptions, the range conformances and the range pattern; the benchmark has `--internalize`. Decimal 95 KB with the flag (was 112).
 - [x] B8 (2026-11-20, decision 120). No per-type copy code in the number core: NumberPattern and NumberAffixSymbols final classes, the request ~Copyable, small readers for numbering systems and whole numbers. Decimal 78 KB with the flag (was 95).
 

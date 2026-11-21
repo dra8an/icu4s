@@ -9,6 +9,7 @@
 
 import CalendarCore
 import Core
+import DatePatterns
 
 /// An instant in a time zone, with the date and time that it is there.
 public struct ZonedDateTime<C: CalendarProtocol>: Sendable {

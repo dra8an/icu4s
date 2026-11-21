@@ -8,6 +8,7 @@
 
 import CData
 import Core
+import DatePatterns
 
 struct ChineseByMoon {
     /// The offset from UTC of the days of the calendar at a point in time, both in milliseconds.

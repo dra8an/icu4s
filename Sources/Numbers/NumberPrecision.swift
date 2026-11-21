@@ -70,10 +70,3 @@ package protocol CurrencyFacts: Sendable {
     /// The patterns of the currency's name with a number, for each plural form (in the order of PluralCategory): "{0} euros".
     var namePatterns: [String?] { get }
 }
-
-/// Compact notation (the module CompactNumbers): CompactHandler of ICU4C.
-package protocol CompactFacts: Sendable {
-    /// Moves the number for its magnitude and rounds it with `round` (again when the rounding gives one digit more); the
-    /// pattern for it (nil: none, the formatter's own), and whether that pattern has no place for the number.
-    func apply(_ value: inout DecimalQuantity, round: (inout DecimalQuantity) -> Void, rules: CompiledPluralRules?) -> (pattern: NumberPattern?, omitsNumber: Bool)
-}

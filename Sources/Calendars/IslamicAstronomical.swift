@@ -6,6 +6,7 @@
 
 import CData
 import Core
+import DatePatterns
 
 enum IslamicByMoon {
     static let hijraMillis = -42521587200000.0     // 16 July 622, 00:00

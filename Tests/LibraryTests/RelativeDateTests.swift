@@ -4,6 +4,7 @@
 
 import Testing
 @testable import Core
+@testable import DatePatterns
 import RelativeDateStyles
 import Numbers
 import CompactNumbers

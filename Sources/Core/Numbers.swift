@@ -10,18 +10,18 @@ package struct Digits: Sendable {
     /// The 10 digits, from 0 to 9. nil for the digits of ASCII.
     package let digits: [String]?
     /// The minus sign of the locale for the system. In Arabic it has a mark for the direction of the text.
-    var minusSign = "-"
+    package var minusSign = "-"
     /// For a system written by rules ("hant", "armn"): the rules, and the symbols of the locale for the decimal
     /// patterns in them (decimal, group, minus, with a tab between them). nil for any other system.
     package var rules: (text: String, symbols: String)?
 
     /// A whole number, with the minus sign of the locale when it is below 0.
-    func signed(_ value: Int, minimum: Int = 1) -> String {
+    package func signed(_ value: Int, minimum: Int = 1) -> String {
         value < 0 ? minusSign + text(-value, minimum: minimum) : text(value, minimum: minimum)
     }
     /// True when this version can write numbers in the system.
     /// Digits by place (latn, arab, thai, ...), not numbers by a rule (roman, hebr).
-    var isPositional: Bool { digits != nil || system == "latn" }
+    package var isPositional: Bool { digits != nil || system == "latn" }
     package var isSupported: Bool { digits != nil || rules != nil || ["latn", "roman", "romanlow", "jpanyear", "hebr", "hanidays"].contains(system) }
 
     /// A number written by the rules of a system, through the engine of the product RuleNumbers (decision 91).
@@ -67,7 +67,7 @@ package struct Digits: Sendable {
         return letters(value / 1000, alone: false) + "\u{05F3}" + (value % 1000 == 0 ? "" : letters(value % 1000, alone: true))
     }
 
-    static let latin = Digits(system: "latn", digits: nil)
+    package static let latin = Digits(system: "latn", digits: nil)
 
     /// A day of a month of the Chinese calendar, as the rules of CLDR for "hanidays" write it:
     /// 初一 to 初十, 十一 to 二十, 廿一 to 廿九, 三十, 卅一. nil above 99: then the digits of ASCII.

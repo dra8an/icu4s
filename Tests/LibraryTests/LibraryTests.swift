@@ -4,6 +4,7 @@
 import Foundation
 import Testing
 import Core
+import DatePatterns
 import DataKit
 import TestSupport
 

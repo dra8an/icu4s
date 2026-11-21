@@ -2,6 +2,9 @@
 // The layout of a zone is in DataBuild/kind_zone_rules.py. The rules are those of ICU4C
 // (its classes OlsonTimeZone and SimpleTimeZone), so the offsets are the same.
 
+import CData
+import Core
+
 extension TimeZones: @unchecked @retroactive Sendable {}
 extension TimeZoneIdentifier: @unchecked @retroactive Sendable {}
 

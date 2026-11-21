@@ -3,6 +3,9 @@
 // This is a port of the date-time pattern generator of ICU4C (i18n/dtptngen.cpp), function by
 // function, so that the result is the same pattern. The names in the comments are those of ICU4C.
 
+import CData
+import Core
+
 /// One row of the table of pattern letters: the letter, its field, how it shows the field
 /// (a number is above 0, a name is below 0), and the smallest count of letters for the row.
 private struct FieldRow {
@@ -211,11 +214,6 @@ public struct SkeletonOptions: OptionSet, Sendable {
     public static let minuteLength = SkeletonOptions(rawValue: 1 << 12)
     public static let secondLength = SkeletonOptions(rawValue: 1 << 13)
     public static let allLengths: SkeletonOptions = [.hourLength, .minuteLength, .secondLength]
-}
-
-/// The simple formatter of ICU with any number of arguments: "{0} ({2}: {1})".
-package func icuSimpleFormat(_ format: String, _ values: [String]) -> String {
-    PatternGenerator.simpleFormat(format, values)
 }
 
 /// The patterns of one locale and one calendar, and the best pattern for a skeleton.
@@ -496,33 +494,7 @@ package struct PatternGenerator {
     }
 
     /// The simple formatter of ICU with any number of arguments: "{0} ({2}: {1})".
-    static func simpleFormat(_ format: String, _ values: [String]) -> String {
-        var out = ""
-        let scalars = Array(format.unicodeScalars)
-        var index = 0, quoted = false
-        while index < scalars.count {
-            let scalar = scalars[index]
-            let next: UnicodeScalar? = index + 1 < scalars.count ? scalars[index + 1] : nil
-            if quoted {
-                if scalar == "'" { quoted = false } else { out.unicodeScalars.append(scalar) }
-                index += 1
-            } else if scalar == "'", next == "'" {
-                out += "'"
-                index += 2
-            } else if scalar == "'", next == "{" || next == "}" {
-                quoted = true
-                index += 1
-            } else if scalar == "{", index + 2 < scalars.count, scalars[index + 2] == "}", let digit = next, digit.value >= 48, digit.value <= 57,
-                      Int(digit.value) - 48 < values.count {
-                out += values[Int(digit.value) - 48]
-                index += 3
-            } else {
-                out.unicodeScalars.append(scalar)
-                index += 1
-            }
-        }
-        return out
-    }
+    static func simpleFormat(_ format: String, _ values: [String]) -> String { icuSimpleFormat(format, values) }
 
     /// getBestPattern of ICU4C.
     package func bestPattern(_ skeletonText: String, options: SkeletonOptions = []) -> String {

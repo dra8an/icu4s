@@ -12,6 +12,7 @@
 
 import CData
 import Core
+import DatePatterns
 
 extension DateIntervalFormat {
     // The C value has the 6 tables; the date format reads 4 of them.

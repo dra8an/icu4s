@@ -9,6 +9,7 @@
 // matches the skeleton with its own matcher, the library takes ICU4C's pattern generator: the bar is ICU4C's output.
 
 import Core
+import DatePatterns
 
 /// What a field set asks for, for one skeleton.
 package struct FieldSetRequest: Sendable, Hashable {

@@ -1,6 +1,9 @@
 // How a date pattern writes a time zone: the kind "zones/names" (see DataBuild/kind_zone_names.py).
 // The rules are those of the class TimeZoneFormat of ICU4C.
 
+import CData
+import Core
+
 /// The names of zones in one locale.
 struct ZoneNames: Sendable {
     let table: TableReader

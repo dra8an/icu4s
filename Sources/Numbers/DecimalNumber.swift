@@ -280,10 +280,7 @@ public struct DecimalNumber: Sendable, Hashable, CustomStringConvertible, Lossle
     public func hash(into hasher: inout Hasher) { hasher.combine(description) }
 }
 
-extension PluralRuleSet {
-    /// The plural form of a number as it is shown: "1" is one, "1.0" and "1.50" are other in English (ICU4X's
-    /// PluralRules::category_for of a Decimal).
-    public func category(for number: DecimalNumber) -> PluralCategory {
-        rules.category(number.quantity.pluralOperands())
-    }
+extension DecimalNumber: PluralOperandsConvertible {
+    /// What the plural rules look at in the number as it is shown: "1.0" has a visible fraction, "1" has none.
+    public var pluralOperands: PluralOperands { quantity.pluralOperands() }
 }

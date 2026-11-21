@@ -4,6 +4,7 @@
 
 import Foundation
 import Core
+import DatePatterns
 import DataKit
 
 public final class LoadedData: @unchecked Sendable {

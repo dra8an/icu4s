@@ -9,7 +9,8 @@ A modular ICU in Swift. An app ships only the data that it uses: the kinds of da
 `Examples/DemoApp` is a complete app. Its code:
 
 ```swift
-import Core
+import Core           // locales, region names
+import DatePatterns   // date names, date formatting with patterns, time zones
 
 let regions = RegionNames.regions.names(in: .de)
 regions["JP"]                     // "Japan"
@@ -74,7 +75,9 @@ Code that names a locale or a calendar that the data does not have does not link
 
 | Path | Content |
 |---|---|
-| `Sources/Core` | the core module `Core` |
+| `Sources/Core` | the core module `Core`: locales, tables, region names, digits |
+| `Sources/DatePatterns` | date formatting with patterns, the pattern generator, time zones, date names, the Gregorian-based calendars |
+| `Sources/Plurals` | the plural rules |
 | `Sources/Calendars` | the functions of the calendars that are not built on the Gregorian calendar |
 | `Sources/CalendarEngines` | the calendar code, a copy from `icu-swift` |
 | `Sources/CData` | the declarations of the data symbols (generated) |

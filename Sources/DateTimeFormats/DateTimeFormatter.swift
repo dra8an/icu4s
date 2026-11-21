@@ -8,6 +8,7 @@
 
 import CalendarCore
 import Core
+import DatePatterns
 
 /// Formats dates and times with the fields of a field set, in a locale and a calendar.
 ///

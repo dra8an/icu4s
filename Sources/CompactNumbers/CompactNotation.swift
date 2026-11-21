@@ -4,6 +4,7 @@
 import CData
 import Core
 import Numbers
+import Plurals
 
 extension CompactNumberFormat: @unchecked @retroactive Sendable {}
 
@@ -145,4 +146,11 @@ package func compactPatterns(_ table: TableReader, locale: String) -> (String, B
         CompactData(table: table, start: LocaleStart(table: table, kind: "numbers/compact", identifier: locale).start, system: system, long: long,
                     currency: forCurrency)
     }
+}
+
+/// Compact notation, as the lower layer's engine (the module NumberSkeletons) asks for it: CompactHandler of ICU4C.
+package protocol CompactFacts: Sendable {
+    /// Moves the number for its magnitude and rounds it with `round` (again when the rounding gives one digit more); the
+    /// pattern for it (nil: none, the formatter's own), and whether that pattern has no place for the number.
+    func apply(_ value: inout DecimalQuantity, round: (inout DecimalQuantity) -> Void, rules: CompiledPluralRules?) -> (pattern: NumberPattern?, omitsNumber: Bool)
 }

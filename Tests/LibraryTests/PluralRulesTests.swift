@@ -3,6 +3,7 @@
 import Foundation
 import Testing
 @testable import Core
+@testable import Plurals
 import TestSupport
 
 @Suite struct PluralRulesTests {
