@@ -150,6 +150,7 @@ extern const uint8_t icu4s_properties_InCB_v1[];   // properties/InCB
 extern const uint8_t icu4s_properties_nv_v1[];   // properties/nv
 extern const uint8_t icu4s_properties_scx_v1[];   // properties/scx
 extern const uint8_t icu4s_properties_names_v1[];   // properties/names
+extern const uint8_t icu4s_properties_age_v1[];   // properties/age
 
 // The display names of regions: names/regions.
 typedef struct ICU4S_NAME("RegionNames") icu4s_display_names { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_display_names;
@@ -710,6 +711,10 @@ static inline icu4s_property_scx icu4s_property_scx_table(void) ICU4S_NAME("gett
 // Unicode property names: properties/names.
 typedef struct ICU4S_NAME("PropertyNameData") icu4s_property_names { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_names;
 static inline icu4s_property_names icu4s_property_names_table(void) ICU4S_NAME("getter:PropertyNameData.table()") { icu4s_property_names value = { icu4s_properties_names_v1, icu4s_locales_v1 }; return value; }
+
+// Unicode property Age: properties/age.
+typedef struct ICU4S_NAME("PropertyAge") icu4s_property_age { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_age;
+static inline icu4s_property_age icu4s_property_age_table(void) ICU4S_NAME("getter:PropertyAge.table()") { icu4s_property_age value = { icu4s_properties_age_v1, icu4s_locales_v1 }; return value; }
 
 // Numbering systems written by rules ("hant", "armn"; decision 91). The data of an app defines the hook: it
 // returns the engine of the product RuleNumbers when the data has the rules of such a system, else NULL.

@@ -5,7 +5,7 @@
 #
 # Usage: Scripts/verify-icu4c.sh [component...]      no component: all of them
 #        Scripts/verify-icu4c.sh --list               the components, and what each compares
-# The components: dates zones numbers units names converters lists normalization segmentation casemap collation bidi properties.
+# The components: dates zones numbers units names converters lists normalization segmentation casemap collation bidi properties unicodeset.
 # The ICU4C install must have its full data. The defaults are the build of experiment 02; to use another one, set
 # ICU (the prefix of the install) and ICU_DATA (the data folder of the ICU source), and ICU_CNV (the folder of the .cnv
 # files of its data build).
@@ -14,7 +14,7 @@ cd "$(dirname "$0")/.."
 ICU=${ICU:-experiments/02-icu4c-manifest/work/icu-full}
 ICU_DATA=${ICU_DATA:-experiments/02-icu4c-manifest/work/src/icu4c/source/data}
 W=work/verify
-ALL="dates zones numbers units names converters lists normalization segmentation casemap collation bidi properties"
+ALL="dates zones numbers units names converters lists normalization segmentation casemap collation bidi properties unicodeset"
 
 if [ "$1" = "--list" ]; then
     cat <<'END'
@@ -37,6 +37,7 @@ casemap     lower, upper, title case and folding of every code point alone (root
 collation   the sort keys of the strings of collation-strings.txt with 8 sets of options, in every locale.
 bidi        the levels and the visual order of 20,000 random texts (Verification/bidi_texts.py) in 3 directions.
 properties  every Unicode property of every code point (binary, enumerated, numeric values, script extensions).
+unicodeset  the sets of patterns: Verification/unicodeset-patterns.txt and every property and value (unicodeset_patterns.py).
 END
     exit 0
 fi
@@ -758,6 +759,17 @@ $VERIFY properties > $W/properties-swift.txt
 grep -v '^#' DataBuild/properties.tsv | awk -F'\t' '$3 != "names" {print $3 "\t" $4}' | icu $W/icu_properties > $W/properties-icu.txt
 python3 -I -B Verification/compare_lines.py $W/properties-swift.txt $W/properties-icu.txt --show 10
 } | tee Verification/results/properties.txt
+}
+
+unicodeset() {
+oracle icu_unicodeset.cpp "$ICUUC"
+{
+python3 -I -B Verification/unicodeset_patterns.py > $W/unicodeset-patterns.txt
+echo "== unicodeset: the pattern, ranges and strings of $(wc -l < $W/unicodeset-patterns.txt | tr -d ' ') patterns (Verification/unicodeset-patterns.txt and every property and value) =="
+$VERIFY unicodeset < $W/unicodeset-patterns.txt > $W/unicodeset-swift.txt
+icu $W/icu_unicodeset < $W/unicodeset-patterns.txt > $W/unicodeset-icu.txt
+python3 -I -B Verification/compare_exact.py $W/unicodeset-swift.txt $W/unicodeset-icu.txt --inputs $W/unicodeset-patterns.txt --show 12
+} | tee Verification/results/unicodeset.txt
 }
 
 # ---------------------------------------------------------------------------------------------------- run

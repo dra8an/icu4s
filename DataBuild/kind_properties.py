@@ -8,7 +8,9 @@ The list of the kinds, with their codes and their names in Swift, is DataBuild/p
 
 Values:
   binary  an inversion list: u32 count, then the boundaries (u32): the first code point of each range that has the
-          property, then the first one after it, and so on.
+          property, then the first one after it, and so on; then u32 count of strings and the strings (the properties
+          of strings, as Basic_Emoji: each a u8 length and UTF-8 bytes).
+  age     a CompactTrie of the age of each code point (major << 8 | minor; 0 for unassigned).
   int     a CompactTrie (DataBuild/compact_trie.py) of the value of each code point (0 where the property's value is 0).
   nv      a CompactTrie of 1 + the index of the value, then the values as float64 (u32 count first).
   scx     a CompactTrie of (offset << 8 | count) into its buffer of 16-bit script codes.
@@ -44,12 +46,14 @@ def read_export(path=EXPORT):
     for line in open(path, encoding="utf-8"):
         fields = line.rstrip("\n").split("\t")
         kind = fields[0]
-        if kind in ("binary", "int", "numeric", "scx", "mask", "string"):
+        if kind in ("binary", "int", "numeric", "scx", "mask", "string", "age"):
             number, aliases = int(fields[1]), fields[2]
             names.append("P\t%d\t%s" % (number, aliases))
             short = aliases.split("|")[0] or aliases.split("|")[1]
             if kind == "binary":
-                result["properties/" + short] = ("binary", number, aliases, fields[3])
+                result["properties/" + short] = ("binary", number, aliases, fields[3] + "\t" + fields[4])
+            elif kind == "age":
+                result["properties/age"] = ("age", number, aliases, fields[3])
             elif kind == "int":
                 result["properties/" + short] = ("int", number, aliases, fields[5])
             elif kind == "numeric":
@@ -92,10 +96,24 @@ def best_trie(values, buffer=()):
 
 def value_bytes(type_, payload):
     if type_ == "binary":
+        code_points, strings = payload.split("\t")
         bounds = []
-        for start, end, _ in ranges(payload):
+        for start, end, _ in ranges(code_points):
             bounds += [start, end + 1]
-        return struct.pack("<I%dI" % len(bounds), len(bounds), *bounds)
+        out = struct.pack("<I%dI" % len(bounds), len(bounds), *bounds)
+        texts = ["".join(chr(int(c, 16)) for c in item.split(" ")).encode("utf-8") for item in strings.split(",")] if strings else []
+        out += struct.pack("<I", len(texts))
+        for text in texts:
+            assert len(text) < 256
+            out += bytes([len(text)]) + text
+        return out
+    if type_ == "age":
+        values = {}
+        for start, end, value in ranges(payload):
+            major, minor = (int(x) for x in value.split("."))
+            for cp in range(start, end + 1):
+                values[cp] = major << 8 | minor
+        return best_trie(values)
     if type_ == "int":
         values = {}
         for start, end, value in ranges(payload):
@@ -207,13 +225,21 @@ def module_swift():
                     "    public static var %s: %s { @_alwaysEmitIntoClient get { %s(%s.table.table, %s.table.locales, kind: %d, name: \"%s\", property: %d) } }"
                     % (swift if swift != "default" else "`default`", result, result, type_name(long_name), type_name(long_name), code, kind, number)]
         out.append("}")
-    extra = {r[2]: r for r in rows if r[2] in ("numeric", "scx", "names")}
-    for type_, accessor, result in [("numeric", "numericValues", "NumericValues"), ("scx", "scriptExtensions", "ScriptExtensions"), ("names", "names", "PropertyNames")]:
+    extra = {r[2]: r for r in rows if r[2] in ("numeric", "scx", "names", "age")}
+    for type_, accessor, result in [("numeric", "numericValues", "NumericValues"), ("scx", "scriptExtensions", "ScriptExtensions"), ("names", "names", "PropertyNames"), ("age", "ages", "CharacterAges")]:
         code, kind, _, number, long_name, _ = extra[type_]
         out += ["", "extension %s {" % result,
                 "    /// The data of the kind %s." % kind,
                 "    public static var data: %s { @_alwaysEmitIntoClient get { %s(%s.table.table, %s.table.locales, kind: %d, name: \"%s\") } }" % (result, result, type_name(long_name), type_name(long_name), code, kind),
                 "}"]
+    out += ["", "extension PropertySource {",
+            "    /// Every property of the data: an app that calls this ships all of them (about 509 KB).",
+            "    public static var all: PropertySource {",
+            "        @_alwaysEmitIntoClient get {",
+            "            PropertySource(["]
+    for code, kind, type_, number, long_name, _ in rows:
+        out.append('                (%d, %d, "%s", "%s", %s.table.table, %s.table.locales),' % (number, code, kind, type_, type_name(long_name), type_name(long_name)))
+    out += ["            ])", "        }", "    }", "}"]
     return "\n".join(out) + "\n"
 
 
@@ -224,14 +250,21 @@ def main():
         open(os.path.join(HERE, "..", "Sources", "UnicodeProperties", "Properties.generated.swift"), "w").write(module_swift())
         return
     if sys.argv[1:] == ["list"]:
+        # The kinds keep their codes; a new kind takes the next code.
+        codes = {row[1]: row[0] for row in property_list()} if os.path.exists(LIST) else {}
         print("# The kinds of Unicode properties (decision 132): code, kind, type, ICU4C's UProperty, long name, name in Swift.")
         print("# Made by `python3 -I -B DataBuild/kind_properties.py list` from work/icu-properties/properties.txt.")
-        for index, (kind, (type_, number, aliases, _)) in enumerate(read_export().items()):
+        rows = []
+        for kind, (type_, number, aliases, _) in read_export().items():
             parts = aliases.split("|")
             long_name = parts[1] if len(parts) > 1 else parts[0]
             if type_ == "binary" and not parts[0]:
                 long_name = "posix_" + long_name   # alnum, blank, graph, print, xdigit: ICU4C's POSIX properties
-            print("%d\t%s\t%s\t%d\t%s\t%s" % (FIRST_CODE + index, kind, type_, number, long_name, swift_name(long_name)))
+            if kind not in codes:
+                codes[kind] = max(list(codes.values()) + [FIRST_CODE - 1]) + 1
+            rows.append((codes[kind], kind, type_, number, long_name, swift_name(long_name)))
+        for row in sorted(rows):
+            print("%d\t%s\t%s\t%d\t%s\t%s" % row)
     elif sys.argv[1:2] == ["sizes"]:
         export = read_export()
         total = 0

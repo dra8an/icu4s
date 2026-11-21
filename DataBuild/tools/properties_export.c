@@ -4,7 +4,9 @@
  *
  * Usage: properties_export > properties.txt
  * Lines (fields separated by tabs; names are all the aliases of ICU4C, short name first, separated by "|"):
- *   binary  <UProperty>  <names>  <ranges: start-end,...>                        (u_getBinaryPropertySet, code points only)
+ *   binary  <UProperty>  <names>  <ranges: start-end,...>  <strings: hex hex ...,...>  (u_getBinaryPropertySet; the strings of
+ *           the properties of strings, as Basic_Emoji)
+ *   age     <UProperty>  <names>  <ranges: start-end:major.minor,...>              (u_charAge, where it is not 0.0)
  *   int     <UProperty>  <names>  <min>  <max>  <ranges: start-end:value,...>  (u_getIntPropertyMap, the ranges whose value is not 0)
  *   value   <UProperty>  <value>  <names>                                       (u_getPropertyValueName)
  *   numeric <ranges: start-end:value,...>                                       (u_getNumericValue, where it has one; %.17g)
@@ -17,6 +19,7 @@
 #include "unicode/uscript.h"
 #include "unicode/uset.h"
 #include "unicode/ucpmap.h"
+#include "unicode/utf16.h"
 
 static void names(UProperty p) {
     for (int choice = 0; choice < 8; choice++) {
@@ -42,11 +45,19 @@ int main(void) {
         const USet *set = u_getBinaryPropertySet(p, &status);
         if (U_FAILURE(status)) { fprintf(stderr, "binary %d: %s\n", p, u_errorName(status)); return 1; }
         printf("binary\t%d\t", p); names(p); printf("\t");
-        int32_t n = uset_getRangeCount(set);
+        int32_t n = uset_getRangeCount(set), items = uset_getItemCount(set);
         for (int32_t i = 0; i < n; i++) {
             UChar32 start, end;
             uset_getItem(set, i, &start, &end, NULL, 0, &status);
             printf("%s%X-%X", i ? "," : "", start, end);
+        }
+        printf("\t");
+        for (int32_t i = n; i < items; i++) {
+            UChar32 start, end;
+            UChar string[256];
+            int32_t length = uset_getItem(set, i, &start, &end, string, 256, &status);
+            printf("%s", i > n ? "," : "");
+            for (int32_t k = 0; k < length;) { UChar32 c; U16_NEXT(string, k, length, c); printf("%s%X", k > U16_LENGTH(c) ? " " : "", c); }
         }
         printf("\n");
     }
@@ -72,6 +83,21 @@ int main(void) {
     for (size_t i = 0; i < sizeof(masks) / sizeof(masks[0]); i++) {
         int32_t v = u_getPropertyValueEnum(UCHAR_GENERAL_CATEGORY_MASK, masks[i]);
         printf("value\t%d\t%d\t", UCHAR_GENERAL_CATEGORY_MASK, v); valueNames(UCHAR_GENERAL_CATEGORY_MASK, v); printf("\n");
+    }
+    /* Age. */
+    printf("age\t%d\t", UCHAR_AGE); names(UCHAR_AGE); printf("\t");
+    {
+        int first = 1;
+        UChar32 runStart = -1; int runValue = 0;
+        for (UChar32 c = 0; c <= 0x110000; c++) {
+            int v = 0;
+            if (c <= 0x10FFFF) { UVersionInfo age; u_charAge(c, age); v = age[0] << 8 | age[1]; }
+            if (runStart >= 0 && (c > 0x10FFFF || v != runValue)) {
+                printf("%s%X-%X:%d.%d", first ? "" : ",", runStart, c - 1, runValue >> 8, runValue & 0xFF); first = 0; runStart = -1;
+            }
+            if (c <= 0x10FFFF && v != 0 && runStart < 0) { runStart = c; runValue = v; }
+        }
+        printf("\n");
     }
     /* Numeric values. */
     printf("numeric\t%d\t", UCHAR_NUMERIC_VALUE); names(UCHAR_NUMERIC_VALUE); printf("\t");
@@ -109,6 +135,9 @@ int main(void) {
     }
     printf("\n");
     /* Other names: the properties that are neither binary nor int (for the names table). */
-    for (UProperty p = UCHAR_STRING_START; p < UCHAR_STRING_LIMIT; p = (UProperty)(p + 1)) { printf("string\t%d\t", p); names(p); printf("\n"); }
+    for (UProperty p = UCHAR_STRING_START; p < UCHAR_STRING_LIMIT; p = (UProperty)(p + 1)) {
+        if (p == UCHAR_AGE) { continue; }
+        printf("string\t%d\t", p); names(p); printf("\n");
+    }
     return 0;
 }

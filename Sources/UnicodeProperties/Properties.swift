@@ -5,6 +5,7 @@
 // a draft for the user's review (Docs: "New components 2026-11-21").
 
 import Core
+internal import Synchronization
 
 /// The bytes of the root value of a property kind.
 func rootValue(_ table: UnsafePointer<UInt8>, _ locales: UnsafePointer<UInt8>, kind: Int, name: String) -> UnsafeRawBufferPointer {
@@ -49,6 +50,36 @@ public struct CodePointSet: @unchecked Sendable {
     /// The ranges of code points that have the property, in order.
     public var ranges: [ClosedRange<UInt32>] {
         stride(from: 0, to: count, by: 2).map { i in bound(i)...((i + 1 < count ? bound(i + 1) : 0x110000) - 1) }
+    }
+
+    /// The strings that have the property: only the properties of strings (Basic_Emoji, RGI_Emoji, ...) have them.
+    public var strings: [String] {
+        var at = 4 * count
+        let n = Int(UInt32(littleEndian: bounds.loadUnaligned(fromByteOffset: at, as: UInt32.self)))
+        at += 4
+        var result: [String] = []
+        for _ in 0..<n {
+            let length = Int(bounds.load(fromByteOffset: at, as: UInt8.self))
+            result.append(String(decoding: UnsafeRawBufferPointer(start: bounds + at + 1, count: length), as: UTF8.self))
+            at += 1 + length
+        }
+        return result
+    }
+}
+
+/// The Unicode version in which each code point was assigned (ICU4C's u_charAge).
+public struct CharacterAges: @unchecked Sendable {
+    let trie: CompactTrie
+
+    @usableFromInline
+    package init(_ table: UnsafePointer<UInt8>, _ locales: UnsafePointer<UInt8>, kind: Int, name: String) {
+        trie = CompactTrie(rootValue(table, locales, kind: kind, name: name))
+    }
+
+    /// The major and minor version; nil for a code point that is not assigned.
+    public func age(_ c: UInt32) -> (major: Int, minor: Int)? {
+        let value = trie.value(c)
+        return value == 0 ? nil : (Int(value >> 8), Int(value & 0xFF))
     }
 }
 
@@ -171,4 +202,63 @@ public final class PropertyNames: Sendable {
 
     /// The names of a value of a property, short name first.
     public func names(of value: Int, property: Int) -> [String] { values[property]?[value] ?? [] }
+}
+
+/// Where a parser of property patterns (UnicodeSet's "[:Lu:]", "\p{Script=Greek}") finds the properties: the data of
+/// each property by ICU4C's UProperty, made into a set or map only when a pattern names it. `PropertySource.all`
+/// (generated) has every property, so an app that calls it ships all of them (509 KB).
+public final class PropertySource: @unchecked Sendable {
+    package struct Entry {
+        let code: Int, kind: String, type: String, table: UnsafePointer<UInt8>, locales: UnsafePointer<UInt8>
+    }
+    let entries: [Int: Entry]
+    let namesEntry: Entry?
+
+    @usableFromInline
+    package init(_ list: [(property: Int, code: Int, kind: String, type: String, table: UnsafePointer<UInt8>, locales: UnsafePointer<UInt8>)]) {
+        var entries: [Int: Entry] = [:], names: Entry?
+        for item in list {
+            let entry = Entry(code: item.code, kind: item.kind, type: item.type, table: item.table, locales: item.locales)
+            if item.type == "names" { names = entry } else { entries[item.property] = entry }
+        }
+        (self.entries, self.namesEntry) = (entries, names)
+    }
+
+    /// The names of properties and values (parsed once for each data).
+    package var names: PropertyNames? {
+        guard let entry = namesEntry else { return nil }
+        return PropertySource.namesCache.withLock { cache in
+            let key = Int(bitPattern: entry.table)
+            if let names = cache[key] { return names }
+            let names = PropertyNames(entry.table, entry.locales, kind: entry.code, name: entry.kind)
+            cache[key] = names
+            return names
+        }
+    }
+    private static let namesCache = Mutex<[Int: PropertyNames]>([:])
+
+    package func set(_ property: Int) -> CodePointSet? {
+        guard let e = entries[property], e.type == "binary" else { return nil }
+        return CodePointSet(e.table, e.locales, kind: e.code, name: e.kind, property: property)
+    }
+
+    package func map(_ property: Int) -> CodePointMap? {
+        guard let e = entries[property], e.type == "int" else { return nil }
+        return CodePointMap(e.table, e.locales, kind: e.code, name: e.kind, property: property)
+    }
+
+    package var numericValues: NumericValues? {
+        guard let e = entries.values.first(where: { $0.type == "numeric" }) else { return nil }
+        return NumericValues(e.table, e.locales, kind: e.code, name: e.kind)
+    }
+
+    package var ages: CharacterAges? {
+        guard let e = entries.values.first(where: { $0.type == "age" }) else { return nil }
+        return CharacterAges(e.table, e.locales, kind: e.code, name: e.kind)
+    }
+
+    package var scriptExtensions: ScriptExtensions? {
+        guard let e = entries.values.first(where: { $0.type == "scx" }) else { return nil }
+        return ScriptExtensions(e.table, e.locales, kind: e.code, name: e.kind)
+    }
 }

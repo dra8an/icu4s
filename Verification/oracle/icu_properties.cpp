@@ -28,6 +28,13 @@ static std::string value(const char *type, int property, UChar32 c) {
         snprintf(buffer, sizeof(buffer), "%llx", bits);
         return buffer;
     }
+    if (strcmp(type, "age") == 0) {
+        UVersionInfo age;
+        u_charAge(c, age);
+        if (age[0] == 0 && age[1] == 0) { return ""; }
+        snprintf(buffer, sizeof(buffer), "%d.%d", age[0], age[1]);
+        return buffer;
+    }
     UScriptCode scripts[64];
     UErrorCode status = U_ZERO_ERROR;
     int32_t n = uscript_getScriptExtensions(c, scripts, 64, &status);

@@ -519,5 +519,9 @@ compared: 60000 lines. The same: 59916. Different: 84
     ICU4C:  2997	auto	0-16:1,16-19:0	1 1 1 1 1 1 1 1 1 2 1 1 1 1 1 1 2 2 0	15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0 16 17 18
 
 ######## properties
-== properties: every code point in each of 106 property kinds (DataBuild/properties.tsv) but the names ==
-compared: 105 (locales: 105). The same: 105. Different: 0
+== properties: every code point in each of 107 property kinds (DataBuild/properties.tsv) but the names ==
+compared: 106 (locales: 106). The same: 106. Different: 0
+
+######## unicodeset
+== unicodeset: the pattern, ranges and strings of 4516 patterns (Verification/unicodeset-patterns.txt and every property and value) ==
+compared: 4516 lines. The same: 4516. Different: 0

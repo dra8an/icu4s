@@ -110,6 +110,7 @@ extension PropertyIndicConjunctBreak: @unchecked @retroactive Sendable {}
 extension PropertyNumericValue: @unchecked @retroactive Sendable {}
 extension PropertyScriptExtensions: @unchecked @retroactive Sendable {}
 extension PropertyNameData: @unchecked @retroactive Sendable {}
+extension PropertyAge: @unchecked @retroactive Sendable {}
 
 /// The binary properties of ICU4C (u_hasBinaryProperty): the code points that have the property.
 public enum BinaryProperty {
@@ -338,4 +339,126 @@ extension ScriptExtensions {
 extension PropertyNames {
     /// The data of the kind properties/names.
     public static var data: PropertyNames { @_alwaysEmitIntoClient get { PropertyNames(PropertyNameData.table.table, PropertyNameData.table.locales, kind: 205, name: "properties/names") } }
+}
+
+extension CharacterAges {
+    /// The data of the kind properties/age.
+    public static var data: CharacterAges { @_alwaysEmitIntoClient get { CharacterAges(PropertyAge.table.table, PropertyAge.table.locales, kind: 206, name: "properties/age") } }
+}
+
+extension PropertySource {
+    /// Every property of the data: an app that calls this ships all of them (about 509 KB).
+    public static var all: PropertySource {
+        @_alwaysEmitIntoClient get {
+            PropertySource([
+                (0, 100, "properties/Alpha", "binary", PropertyAlphabetic.table.table, PropertyAlphabetic.table.locales),
+                (1, 101, "properties/AHex", "binary", PropertyAsciiHexDigit.table.table, PropertyAsciiHexDigit.table.locales),
+                (2, 102, "properties/Bidi_C", "binary", PropertyBidiControl.table.table, PropertyBidiControl.table.locales),
+                (3, 103, "properties/Bidi_M", "binary", PropertyBidiMirrored.table.table, PropertyBidiMirrored.table.locales),
+                (4, 104, "properties/Dash", "binary", PropertyDash.table.table, PropertyDash.table.locales),
+                (5, 105, "properties/DI", "binary", PropertyDefaultIgnorableCodePoint.table.table, PropertyDefaultIgnorableCodePoint.table.locales),
+                (6, 106, "properties/Dep", "binary", PropertyDeprecated.table.table, PropertyDeprecated.table.locales),
+                (7, 107, "properties/Dia", "binary", PropertyDiacritic.table.table, PropertyDiacritic.table.locales),
+                (8, 108, "properties/Ext", "binary", PropertyExtender.table.table, PropertyExtender.table.locales),
+                (9, 109, "properties/Comp_Ex", "binary", PropertyFullCompositionExclusion.table.table, PropertyFullCompositionExclusion.table.locales),
+                (10, 110, "properties/Gr_Base", "binary", PropertyGraphemeBase.table.table, PropertyGraphemeBase.table.locales),
+                (11, 111, "properties/Gr_Ext", "binary", PropertyGraphemeExtend.table.table, PropertyGraphemeExtend.table.locales),
+                (12, 112, "properties/Gr_Link", "binary", PropertyGraphemeLink.table.table, PropertyGraphemeLink.table.locales),
+                (13, 113, "properties/Hex", "binary", PropertyHexDigit.table.table, PropertyHexDigit.table.locales),
+                (14, 114, "properties/Hyphen", "binary", PropertyHyphen.table.table, PropertyHyphen.table.locales),
+                (15, 115, "properties/IDC", "binary", PropertyIdContinue.table.table, PropertyIdContinue.table.locales),
+                (16, 116, "properties/IDS", "binary", PropertyIdStart.table.table, PropertyIdStart.table.locales),
+                (17, 117, "properties/Ideo", "binary", PropertyIdeographic.table.table, PropertyIdeographic.table.locales),
+                (18, 118, "properties/IDSB", "binary", PropertyIdsBinaryOperator.table.table, PropertyIdsBinaryOperator.table.locales),
+                (19, 119, "properties/IDST", "binary", PropertyIdsTrinaryOperator.table.table, PropertyIdsTrinaryOperator.table.locales),
+                (20, 120, "properties/Join_C", "binary", PropertyJoinControl.table.table, PropertyJoinControl.table.locales),
+                (21, 121, "properties/LOE", "binary", PropertyLogicalOrderException.table.table, PropertyLogicalOrderException.table.locales),
+                (22, 122, "properties/Lower", "binary", PropertyLowercase.table.table, PropertyLowercase.table.locales),
+                (23, 123, "properties/Math", "binary", PropertyMath.table.table, PropertyMath.table.locales),
+                (24, 124, "properties/NChar", "binary", PropertyNoncharacterCodePoint.table.table, PropertyNoncharacterCodePoint.table.locales),
+                (25, 125, "properties/QMark", "binary", PropertyQuotationMark.table.table, PropertyQuotationMark.table.locales),
+                (26, 126, "properties/Radical", "binary", PropertyRadical.table.table, PropertyRadical.table.locales),
+                (27, 127, "properties/SD", "binary", PropertySoftDotted.table.table, PropertySoftDotted.table.locales),
+                (28, 128, "properties/Term", "binary", PropertyTerminalPunctuation.table.table, PropertyTerminalPunctuation.table.locales),
+                (29, 129, "properties/UIdeo", "binary", PropertyUnifiedIdeograph.table.table, PropertyUnifiedIdeograph.table.locales),
+                (30, 130, "properties/Upper", "binary", PropertyUppercase.table.table, PropertyUppercase.table.locales),
+                (31, 131, "properties/WSpace", "binary", PropertyWhiteSpace.table.table, PropertyWhiteSpace.table.locales),
+                (32, 132, "properties/XIDC", "binary", PropertyXidContinue.table.table, PropertyXidContinue.table.locales),
+                (33, 133, "properties/XIDS", "binary", PropertyXidStart.table.table, PropertyXidStart.table.locales),
+                (34, 134, "properties/Sensitive", "binary", PropertyCaseSensitive.table.table, PropertyCaseSensitive.table.locales),
+                (35, 135, "properties/STerm", "binary", PropertySentenceTerminal.table.table, PropertySentenceTerminal.table.locales),
+                (36, 136, "properties/VS", "binary", PropertyVariationSelector.table.table, PropertyVariationSelector.table.locales),
+                (37, 137, "properties/nfdinert", "binary", PropertyNfdInert.table.table, PropertyNfdInert.table.locales),
+                (38, 138, "properties/nfkdinert", "binary", PropertyNfkdInert.table.table, PropertyNfkdInert.table.locales),
+                (39, 139, "properties/nfcinert", "binary", PropertyNfcInert.table.table, PropertyNfcInert.table.locales),
+                (40, 140, "properties/nfkcinert", "binary", PropertyNfkcInert.table.table, PropertyNfkcInert.table.locales),
+                (41, 141, "properties/segstart", "binary", PropertySegmentStarter.table.table, PropertySegmentStarter.table.locales),
+                (42, 142, "properties/Pat_Syn", "binary", PropertyPatternSyntax.table.table, PropertyPatternSyntax.table.locales),
+                (43, 143, "properties/Pat_WS", "binary", PropertyPatternWhiteSpace.table.table, PropertyPatternWhiteSpace.table.locales),
+                (44, 144, "properties/alnum", "binary", PropertyPosixAlnum.table.table, PropertyPosixAlnum.table.locales),
+                (45, 145, "properties/blank", "binary", PropertyPosixBlank.table.table, PropertyPosixBlank.table.locales),
+                (46, 146, "properties/graph", "binary", PropertyPosixGraph.table.table, PropertyPosixGraph.table.locales),
+                (47, 147, "properties/print", "binary", PropertyPosixPrint.table.table, PropertyPosixPrint.table.locales),
+                (48, 148, "properties/xdigit", "binary", PropertyPosixXdigit.table.table, PropertyPosixXdigit.table.locales),
+                (49, 149, "properties/Cased", "binary", PropertyCased.table.table, PropertyCased.table.locales),
+                (50, 150, "properties/CI", "binary", PropertyCaseIgnorable.table.table, PropertyCaseIgnorable.table.locales),
+                (51, 151, "properties/CWL", "binary", PropertyChangesWhenLowercased.table.table, PropertyChangesWhenLowercased.table.locales),
+                (52, 152, "properties/CWU", "binary", PropertyChangesWhenUppercased.table.table, PropertyChangesWhenUppercased.table.locales),
+                (53, 153, "properties/CWT", "binary", PropertyChangesWhenTitlecased.table.table, PropertyChangesWhenTitlecased.table.locales),
+                (54, 154, "properties/CWCF", "binary", PropertyChangesWhenCasefolded.table.table, PropertyChangesWhenCasefolded.table.locales),
+                (55, 155, "properties/CWCM", "binary", PropertyChangesWhenCasemapped.table.table, PropertyChangesWhenCasemapped.table.locales),
+                (56, 156, "properties/CWKCF", "binary", PropertyChangesWhenNFKCCasefolded.table.table, PropertyChangesWhenNFKCCasefolded.table.locales),
+                (57, 157, "properties/Emoji", "binary", PropertyEmoji.table.table, PropertyEmoji.table.locales),
+                (58, 158, "properties/EPres", "binary", PropertyEmojiPresentation.table.table, PropertyEmojiPresentation.table.locales),
+                (59, 159, "properties/EMod", "binary", PropertyEmojiModifier.table.table, PropertyEmojiModifier.table.locales),
+                (60, 160, "properties/EBase", "binary", PropertyEmojiModifierBase.table.table, PropertyEmojiModifierBase.table.locales),
+                (61, 161, "properties/EComp", "binary", PropertyEmojiComponent.table.table, PropertyEmojiComponent.table.locales),
+                (62, 162, "properties/RI", "binary", PropertyRegionalIndicator.table.table, PropertyRegionalIndicator.table.locales),
+                (63, 163, "properties/PCM", "binary", PropertyPrependedConcatenationMark.table.table, PropertyPrependedConcatenationMark.table.locales),
+                (64, 164, "properties/ExtPict", "binary", PropertyExtendedPictographic.table.table, PropertyExtendedPictographic.table.locales),
+                (65, 165, "properties/Basic_Emoji", "binary", PropertyBasicEmoji.table.table, PropertyBasicEmoji.table.locales),
+                (66, 166, "properties/Emoji_Keycap_Sequence", "binary", PropertyEmojiKeycapSequence.table.table, PropertyEmojiKeycapSequence.table.locales),
+                (67, 167, "properties/RGI_Emoji_Modifier_Sequence", "binary", PropertyRgiEmojiModifierSequence.table.table, PropertyRgiEmojiModifierSequence.table.locales),
+                (68, 168, "properties/RGI_Emoji_Flag_Sequence", "binary", PropertyRgiEmojiFlagSequence.table.table, PropertyRgiEmojiFlagSequence.table.locales),
+                (69, 169, "properties/RGI_Emoji_Tag_Sequence", "binary", PropertyRgiEmojiTagSequence.table.table, PropertyRgiEmojiTagSequence.table.locales),
+                (70, 170, "properties/RGI_Emoji_ZWJ_Sequence", "binary", PropertyRgiEmojiZWJSequence.table.table, PropertyRgiEmojiZWJSequence.table.locales),
+                (71, 171, "properties/RGI_Emoji", "binary", PropertyRgiEmoji.table.table, PropertyRgiEmoji.table.locales),
+                (72, 172, "properties/IDSU", "binary", PropertyIdsUnaryOperator.table.table, PropertyIdsUnaryOperator.table.locales),
+                (73, 173, "properties/ID_Compat_Math_Start", "binary", PropertyIdCompatMathStart.table.table, PropertyIdCompatMathStart.table.locales),
+                (74, 174, "properties/ID_Compat_Math_Continue", "binary", PropertyIdCompatMathContinue.table.table, PropertyIdCompatMathContinue.table.locales),
+                (75, 175, "properties/MCM", "binary", PropertyModifierCombiningMark.table.table, PropertyModifierCombiningMark.table.locales),
+                (4096, 176, "properties/bc", "int", PropertyBidiClass.table.table, PropertyBidiClass.table.locales),
+                (4097, 177, "properties/blk", "int", PropertyBlock.table.table, PropertyBlock.table.locales),
+                (4098, 178, "properties/ccc", "int", PropertyCanonicalCombiningClass.table.table, PropertyCanonicalCombiningClass.table.locales),
+                (4099, 179, "properties/dt", "int", PropertyDecompositionType.table.table, PropertyDecompositionType.table.locales),
+                (4100, 180, "properties/ea", "int", PropertyEastAsianWidth.table.table, PropertyEastAsianWidth.table.locales),
+                (4101, 181, "properties/gc", "int", PropertyGeneralCategory.table.table, PropertyGeneralCategory.table.locales),
+                (4102, 182, "properties/jg", "int", PropertyJoiningGroup.table.table, PropertyJoiningGroup.table.locales),
+                (4103, 183, "properties/jt", "int", PropertyJoiningType.table.table, PropertyJoiningType.table.locales),
+                (4104, 184, "properties/lb", "int", PropertyLineBreak.table.table, PropertyLineBreak.table.locales),
+                (4105, 185, "properties/nt", "int", PropertyNumericType.table.table, PropertyNumericType.table.locales),
+                (4106, 186, "properties/sc", "int", PropertyScript.table.table, PropertyScript.table.locales),
+                (4107, 187, "properties/hst", "int", PropertyHangulSyllableType.table.table, PropertyHangulSyllableType.table.locales),
+                (4108, 188, "properties/NFD_QC", "int", PropertyNfdQuickCheck.table.table, PropertyNfdQuickCheck.table.locales),
+                (4109, 189, "properties/NFKD_QC", "int", PropertyNfkdQuickCheck.table.table, PropertyNfkdQuickCheck.table.locales),
+                (4110, 190, "properties/NFC_QC", "int", PropertyNfcQuickCheck.table.table, PropertyNfcQuickCheck.table.locales),
+                (4111, 191, "properties/NFKC_QC", "int", PropertyNfkcQuickCheck.table.table, PropertyNfkcQuickCheck.table.locales),
+                (4112, 192, "properties/lccc", "int", PropertyLeadCanonicalCombiningClass.table.table, PropertyLeadCanonicalCombiningClass.table.locales),
+                (4113, 193, "properties/tccc", "int", PropertyTrailCanonicalCombiningClass.table.table, PropertyTrailCanonicalCombiningClass.table.locales),
+                (4114, 194, "properties/GCB", "int", PropertyGraphemeClusterBreak.table.table, PropertyGraphemeClusterBreak.table.locales),
+                (4115, 195, "properties/SB", "int", PropertySentenceBreak.table.table, PropertySentenceBreak.table.locales),
+                (4116, 196, "properties/WB", "int", PropertyWordBreak.table.table, PropertyWordBreak.table.locales),
+                (4117, 197, "properties/bpt", "int", PropertyBidiPairedBracketType.table.table, PropertyBidiPairedBracketType.table.locales),
+                (4118, 198, "properties/InPC", "int", PropertyIndicPositionalCategory.table.table, PropertyIndicPositionalCategory.table.locales),
+                (4119, 199, "properties/InSC", "int", PropertyIndicSyllabicCategory.table.table, PropertyIndicSyllabicCategory.table.locales),
+                (4120, 200, "properties/vo", "int", PropertyVerticalOrientation.table.table, PropertyVerticalOrientation.table.locales),
+                (4121, 201, "properties/ID_Status", "int", PropertyIdentifierStatus.table.table, PropertyIdentifierStatus.table.locales),
+                (4122, 202, "properties/InCB", "int", PropertyIndicConjunctBreak.table.table, PropertyIndicConjunctBreak.table.locales),
+                (12288, 203, "properties/nv", "numeric", PropertyNumericValue.table.table, PropertyNumericValue.table.locales),
+                (28672, 204, "properties/scx", "scx", PropertyScriptExtensions.table.table, PropertyScriptExtensions.table.locales),
+                (-1, 205, "properties/names", "names", PropertyNameData.table.table, PropertyNameData.table.locales),
+                (16384, 206, "properties/age", "age", PropertyAge.table.table, PropertyAge.table.locales),
+            ])
+        }
+    }
 }

@@ -1,0 +1,2 @@
+== unicodeset: the pattern, ranges and strings of 4516 patterns (Verification/unicodeset-patterns.txt and every property and value) ==
+compared: 4516 lines. The same: 4516. Different: 0

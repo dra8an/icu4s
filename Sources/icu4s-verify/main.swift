@@ -13,6 +13,7 @@ import CaseMapping
 import Collation
 import Bidi
 import UnicodeProperties
+import UnicodeSets
 import DataKit
 import Plurals
 import DatePatterns
@@ -390,6 +391,9 @@ case "properties":
         case "numeric":
             let numbers = NumericValues(table, list, kind: code, name: kind)
             value = { numbers.value($0).map { String($0.bitPattern, radix: 16) } ?? "" }
+        case "age":
+            let ages = CharacterAges(table, list, kind: code, name: kind)
+            value = { ages.age($0).map { "\($0.major).\($0.minor)" } ?? "" }
         default:
             let extensions = ScriptExtensions(table, list, kind: code, name: kind)
             value = { extensions.scripts($0).map { $0.map(String.init).joined(separator: " ") } ?? "" }
@@ -405,6 +409,25 @@ case "properties":
         }
         print("\(property)\t\(parts.joined(separator: ","))")
     }
+
+case "unicodeset":
+    // icu4s-verify unicodeset      standard input: one pattern on each line
+    // What the module UnicodeSets makes of each pattern (see Verification/oracle/icu_unicodeset.cpp).
+    let source = PropertySource(Registry.propertyKinds.map { row in
+        let (table, locales) = data.table(row.kind)
+        return (row.property, row.code, row.kind, row.type, table, locales)
+    })
+    var number = 0
+    var out = ""
+    while let line = readLine(strippingNewline: true) {
+        number += 1
+        guard let set = try? UnicodeSet(pattern: line, properties: source) else { out += "\(number)\terror\n"; continue }
+        let ranges = set.ranges.map { String($0.lowerBound, radix: 16, uppercase: true) + "-" + String($0.upperBound, radix: 16, uppercase: true) }.joined(separator: ",")
+        let strings = set.multiCodePointStrings.map { s in s.isEmpty ? "{}" : s.unicodeScalars.map { String($0.value, radix: 16, uppercase: true) }.joined(separator: " ") }.joined(separator: ",")
+        out += "\(number)\t\(set.pattern)|\(ranges)|\(strings)\n"
+        if out.utf8.count > 1 << 16 { print(out, terminator: ""); out = "" }
+    }
+    print(out, terminator: "")
 
 case "bidi":
     // icu4s-verify bidi      standard input: one text on each line, as hexadecimal code points
