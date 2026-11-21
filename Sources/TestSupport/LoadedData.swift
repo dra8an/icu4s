@@ -11,6 +11,7 @@ import CaseMapping
 import Collation
 import Bidi
 import IDNA
+import Spoof
 import UnicodeProperties
 import DatePatterns
 import DataKit
@@ -104,6 +105,7 @@ public final class LoadedData: @unchecked Sendable {
     /// The table of a kind and the list of locales, for the kinds that have no C value here (the Unicode properties).
     public func table(_ kind: String) -> (table: UnsafePointer<UInt8>, locales: UnsafePointer<UInt8>) { (UnsafePointer(tables[kind]!), UnsafePointer(list)) }
 
+    public var spoofData: SpoofData { SpoofData(spoof: UnsafePointer(tables["spoof"]!), normalization: UnsafePointer(tables["normalization"]!), locales: UnsafePointer(list)) }
     public var idnaData: IDNAData { IDNAData(idna: UnsafePointer(tables["idna"]!), normalization: UnsafePointer(tables["normalization"]!), locales: UnsafePointer(list)) }
     public var bidiData: BidiData { BidiData(table: UnsafePointer(tables["bidi"]!), locales: UnsafePointer(list)) }
     public var collationTables: CollationTables {

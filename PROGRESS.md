@@ -468,7 +468,7 @@ The user's instructions: the areas of ICU4C that are not started, each in a modu
 - [x] M2a (2026-11-21, decision 132). Unicode properties: the module `UnicodeProperties`, a kind for each of 106 properties from ICU4C's API (509 KB for all; an app gets only what it uses). Every property of every code point: the same as ICU4C. An app with 2 properties: +59 KB.
 - [x] M2b (2026-11-21, decision 133). UnicodeSet: the module `UnicodeSets` (sets, operations, ICU4C's patterns with properties, Age and properties of strings, ICU4C's generated patterns). 4,516 patterns: the same as ICU4C. An app with a pattern: +742 KB (all properties).
 - [x] M3a (2026-11-21, decision 134). IDNA: UTS #46 ported from ICU4C in the module `IDNA`, the kind `idna` (76 KB). 102,304 lines against ICU4C: the same; IdnaTestV2.txt: all pass. IDNA2003 not built (deprecated by ICU4C). An app: +176 KB.
-- [ ] M4. Spoof checking and confusables.
+- [x] M4 (2026-11-21, decision 135). Spoof checking (UTS #39) ported from ICU4C in the module `Spoof`, the kind `spoof` (95 KB). 20,000 lines against ICU4C: the same. An app: +193 KB.
 - [ ] M5. The alphabetic index.
 - [ ] M6. Charset detection.
 - [ ] M7. The gender of lists.

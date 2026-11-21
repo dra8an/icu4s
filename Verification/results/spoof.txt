@@ -1,0 +1,2 @@
+== spoof: the checks and skeletons of 5,000 random identifiers, areConfusable of 10,000 pairs (Verification/spoof_inputs.py) ==
+compared: 20000 lines. The same: 20000. Different: 0

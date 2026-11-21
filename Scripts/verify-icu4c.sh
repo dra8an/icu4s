@@ -5,7 +5,7 @@
 #
 # Usage: Scripts/verify-icu4c.sh [component...]      no component: all of them
 #        Scripts/verify-icu4c.sh --list               the components, and what each compares
-# The components: dates zones numbers units names converters lists normalization segmentation casemap collation bidi properties unicodeset idna.
+# The components: dates zones numbers units names converters lists normalization segmentation casemap collation bidi properties unicodeset idna spoof.
 # The ICU4C install must have its full data. The defaults are the build of experiment 02; to use another one, set
 # ICU (the prefix of the install) and ICU_DATA (the data folder of the ICU source), and ICU_CNV (the folder of the .cnv
 # files of its data build).
@@ -14,7 +14,7 @@ cd "$(dirname "$0")/.."
 ICU=${ICU:-experiments/02-icu4c-manifest/work/icu-full}
 ICU_DATA=${ICU_DATA:-experiments/02-icu4c-manifest/work/src/icu4c/source/data}
 W=work/verify
-ALL="dates zones numbers units names converters lists normalization segmentation casemap collation bidi properties unicodeset idna"
+ALL="dates zones numbers units names converters lists normalization segmentation casemap collation bidi properties unicodeset idna spoof"
 
 if [ "$1" = "--list" ]; then
     cat <<'END'
@@ -39,6 +39,7 @@ bidi        the levels and the visual order of 20,000 random texts (Verification
 properties  every Unicode property of every code point (binary, enumerated, numeric values, script extensions).
 unicodeset  the sets of patterns: Verification/unicodeset-patterns.txt and every property and value (unicodeset_patterns.py).
 idna        UTS #46: every source of IdnaTestV2.txt, 4 functions, 4 sets of options.
+spoof       UTS #39: the checks and skeletons of 5,000 random identifiers, areConfusable of 10,000 pairs.
 END
     exit 0
 fi
@@ -782,6 +783,17 @@ $VERIFY idna < $W/idna-inputs.txt > $W/idna-swift.txt
 icu $W/icu_idna < $W/idna-inputs.txt > $W/idna-icu.txt
 python3 -I -B Verification/compare_exact.py $W/idna-swift.txt $W/idna-icu.txt --inputs $W/idna-inputs.txt --show 12
 } | tee Verification/results/idna.txt
+}
+
+spoof() {
+oracle icu_spoof.cpp "$I18N"
+{
+python3 -I -B Verification/spoof_inputs.py 5000 > $W/spoof-inputs.txt
+echo "== spoof: the checks and skeletons of 5,000 random identifiers, areConfusable of 10,000 pairs (Verification/spoof_inputs.py) =="
+$VERIFY spoof < $W/spoof-inputs.txt > $W/spoof-swift.txt
+icu $W/icu_spoof < $W/spoof-inputs.txt > $W/spoof-icu.txt
+python3 -I -B Verification/compare_exact.py $W/spoof-swift.txt $W/spoof-icu.txt --inputs $W/spoof-inputs.txt --show 12
+} | tee Verification/results/spoof.txt
 }
 
 # ---------------------------------------------------------------------------------------------------- run

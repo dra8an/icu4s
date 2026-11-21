@@ -13,6 +13,7 @@ import CaseMapping
 import Collation
 import Bidi
 import IDNA
+import Spoof
 import UnicodeProperties
 import UnicodeSets
 import DataKit
@@ -449,6 +450,32 @@ case "idna":
                 out += "\(number)\t\(String(sets[o], radix: 16, uppercase: true))\t\(name)\t\(units) \(String(result.errors.rawValue, radix: 16, uppercase: true)) \(result.isTransitionalDifferent ? 1 : 0)\n"
             }
         }
+        if out.utf8.count > 1 << 16 { print(out, terminator: ""); out = "" }
+    }
+    print(out, terminator: "")
+
+case "spoof":
+    // icu4s-verify spoof      standard input: identifiers and pairs id1/id2 (see Verification/oracle/icu_spoof.cpp)
+    let checker = data.spoofData.spoofChecker()
+    func text(_ hex: Substring) -> String {
+        var scalars = String.UnicodeScalarView()
+        for part in hex.split(separator: " ") { scalars.append(Unicode.Scalar(UInt32(part, radix: 16)!)!) }
+        return String(scalars)
+    }
+    var number = 0
+    var out = ""
+    while let line = readLine() {
+        number += 1
+        let parts = line.split(separator: "/", omittingEmptySubsequences: false)
+        if parts.count == 2 {
+            out += "\(number)\tconfusable\t\(String(checker.areConfusable(text(parts[0]), text(parts[1])).rawValue, radix: 16, uppercase: true))\n"
+            continue
+        }
+        let id = text(parts[0])
+        let result = checker.check(id)
+        let level = result.restrictionLevel.map { String($0.rawValue, radix: 16, uppercase: true) } ?? "0"
+        out += "\(number)\tcheck\t\(String(result.checks.rawValue, radix: 16, uppercase: true)) \(level) \(result.numerics.map { String($0, radix: 16, uppercase: true) }.joined(separator: ","))\n"
+        out += "\(number)\tskeleton\t\(checker.skeleton(id).unicodeScalars.map { String($0.value, radix: 16, uppercase: true) }.joined(separator: " "))\n"
         if out.utf8.count > 1 << 16 { print(out, terminator: ""); out = "" }
     }
     print(out, terminator: "")

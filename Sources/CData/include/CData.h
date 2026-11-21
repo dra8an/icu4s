@@ -45,6 +45,7 @@ extern const uint8_t icu4s_collation_v1[];   // collation
 extern const uint8_t icu4s_collation_types_v1[];   // collation/types
 extern const uint8_t icu4s_bidi_v1[];   // bidi
 extern const uint8_t icu4s_idna_v1[];   // idna
+extern const uint8_t icu4s_spoof_v1[];   // spoof
 extern const uint8_t icu4s_properties_Alpha_v1[];   // properties/Alpha
 extern const uint8_t icu4s_properties_AHex_v1[];   // properties/AHex
 extern const uint8_t icu4s_properties_Bidi_C_v1[];   // properties/Bidi_C
@@ -200,6 +201,10 @@ static inline icu4s_bidi_data icu4s_bidi_data_table(void) ICU4S_NAME("getter:Bid
 // IDNA (UTS #46): idna, normalization.
 typedef struct ICU4S_NAME("IDNAData") icu4s_idna_data { const uint8_t * _Nonnull idna; const uint8_t * _Nonnull normalization; const uint8_t * _Nonnull locales; } icu4s_idna_data;
 static inline icu4s_idna_data icu4s_idna_data_tables(void) ICU4S_NAME("getter:IDNAData.tables()") { icu4s_idna_data value = { icu4s_idna_v1, icu4s_normalization_v1, icu4s_locales_v1 }; return value; }
+
+// Spoof checking (UTS #39): spoof, normalization.
+typedef struct ICU4S_NAME("SpoofData") icu4s_spoof_data { const uint8_t * _Nonnull spoof; const uint8_t * _Nonnull normalization; const uint8_t * _Nonnull locales; } icu4s_spoof_data;
+static inline icu4s_spoof_data icu4s_spoof_data_tables(void) ICU4S_NAME("getter:SpoofData.tables()") { icu4s_spoof_data value = { icu4s_spoof_v1, icu4s_normalization_v1, icu4s_locales_v1 }; return value; }
 
 // Collation: the order of strings in a language: collation, normalization.
 typedef struct ICU4S_NAME("CollationTables") icu4s_collation_tables { const uint8_t * _Nonnull collation; const uint8_t * _Nonnull normalization; const uint8_t * _Nonnull locales; } icu4s_collation_tables;

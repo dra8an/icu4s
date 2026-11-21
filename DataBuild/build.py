@@ -42,6 +42,7 @@ from kind_casemap import CaseMap, CaseMapTitle  # noqa: E402
 from kind_collation import Collation, CollationTypes  # noqa: E402
 from kind_bidi import Bidi  # noqa: E402
 from kind_idna import IDNA  # noqa: E402
+from kind_spoof import Spoof  # noqa: E402
 import kind_properties  # noqa: E402
 from kind_region_preferences import RegionPreferences  # noqa: E402
 from kind_relative_dates import RelativeDates  # noqa: E402
@@ -92,6 +93,7 @@ SYMBOLS = {
     "collation/types": "icu4s_collation_types_v1",
     "bidi": "icu4s_bidi_v1",
     "idna": "icu4s_idna_v1",
+    "spoof": "icu4s_spoof_v1",
 }
 # The kinds of the Unicode properties (decision 132).
 SYMBOLS.update({row[1]: kind_properties.symbol(row[1]) for row in kind_properties.property_list()})
@@ -112,6 +114,7 @@ VALUES = [
     ("CaseMapData", "icu4s_case_map_data", "table", "Case mapping: lower case, upper case, folding", [("table", "casemap")]),
     ("BidiData", "icu4s_bidi_data", "table", "The bidirectional algorithm (UAX #9)", [("table", "bidi")]),
     ("IDNAData", "icu4s_idna_data", "tables", "IDNA (UTS #46)", [("idna", "idna"), ("normalization", "normalization")]),
+    ("SpoofData", "icu4s_spoof_data", "tables", "Spoof checking (UTS #39)", [("spoof", "spoof"), ("normalization", "normalization")]),
     ("CollationTables", "icu4s_collation_tables", "tables", "Collation: the order of strings in a language",
      [("collation", "collation"), ("normalization", "normalization")]),
     ("CollationTypeTables", "icu4s_collation_type_tables", "tables", "Collation types other than the default: \"de-u-co-phonebk\", \"zh-u-co-stroke\"",
@@ -170,7 +173,7 @@ def pack(args):
     segmentation = Segmentation(os.path.join(os.path.dirname(args.unidata), "brkitr"), args.brk)
     kinds += [segmentation, SegmentationOther(segmentation, "segmentation/word"), SegmentationOther(segmentation, "segmentation/sentence"),
               SegmentationOther(segmentation, "segmentation/line"), SegmentationOther(segmentation, "segmentation/line/styles")]
-    kinds += [CaseMap(os.path.dirname(os.path.dirname(args.unidata)), args.unidata), CaseMapTitle(args.unidata), Collation(args.collation), CollationTypes(args.collation), Bidi(args.unidata), IDNA()] + kind_properties.kinds()
+    kinds += [CaseMap(os.path.dirname(os.path.dirname(args.unidata)), args.unidata), CaseMapTitle(args.unidata), Collation(args.collation), CollationTypes(args.collation), Bidi(args.unidata), IDNA(), Spoof()] + kind_properties.kinds()
     for locale, root in cldr.main_files(args.cldr, shipped):
         for kind in kinds:
             kind.read(locale, root)
