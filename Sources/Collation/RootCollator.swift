@@ -24,9 +24,7 @@ internal import Synchronization
 // - full context-dependent mappings: contraction (suffix) matching including discontiguous contractions per UTS #10 S2.1, and prefix matching over the two preceding scalars (sufficient for all CLDR prefixes)
 // - root plus compiled tailorings with script reordering; works against both the regular root data (with canonical closure) and the NFD-only variant
 
-#if canImport(FoundationEssentials)
-import FoundationEssentials
-#endif
+// (icu4s: the branch's import of FoundationEssentials is gone: no Foundation in the library, decision 114.)
 
 // @unchecked: the two stored views (fast Latin table, restart safety) point into the storage owned by `data`/`base`/`norm`, which the struct retains; everything is immutable after init.
 // TODO: Keep the buffer views in one Sendable wrapper type for immutable buffers, so that only that type needs @unchecked Sendable and this one can drop it.
