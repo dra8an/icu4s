@@ -37,6 +37,7 @@ from kind_plurals import Plurals              # noqa: E402
 from kind_regions import Regions              # noqa: E402
 from kind_lists import Lists                  # noqa: E402
 from kind_normalization import Normalization, NormalizationCompat  # noqa: E402
+from kind_segmentation import Segmentation, SegmentationOther  # noqa: E402
 from kind_region_preferences import RegionPreferences  # noqa: E402
 from kind_relative_dates import RelativeDates  # noqa: E402
 from kind_date_intervals import DateIntervals  # noqa: E402
@@ -75,6 +76,9 @@ SYMBOLS = {
     "lists": "icu4s_lists_v1",
     "normalization": "icu4s_normalization_v1",
     "normalization/compat": "icu4s_normalization_compat_v1",
+    "segmentation/grapheme": "icu4s_segmentation_grapheme_v1",
+    "segmentation/word": "icu4s_segmentation_word_v1",
+    "segmentation/sentence": "icu4s_segmentation_sentence_v1",
 }
 # The values that app code names: (Swift type, C type, Swift name of the value, what it is, [(field, kind)]).
 # A value refers to the tables of its kinds and to the list of locales.
@@ -84,6 +88,9 @@ VALUES = [
     ("CanonicalNormalization", "icu4s_canonical_normalization", "table", "Normalization: NFC and NFD", [("table", "normalization")]),
     ("CompatibilityNormalization", "icu4s_compatibility_normalization", "tables", "Normalization: NFKC and NFKD",
      [("canonical", "normalization"), ("compat", "normalization/compat")]),
+    ("GraphemeSegmentation", "icu4s_grapheme_segmentation", "table", "Grapheme clusters: the characters that a user sees", [("table", "segmentation/grapheme")]),
+    ("WordSegmentation", "icu4s_word_segmentation", "table", "Words", [("table", "segmentation/word")]),
+    ("SentenceSegmentation", "icu4s_sentence_segmentation", "table", "Sentences", [("table", "segmentation/sentence")]),
     ("LanguageNames", "icu4s_language_names", "table", "The display names of languages", [("table", "names/languages")]),
     ("ScriptNames", "icu4s_script_names", "table", "The display names of scripts", [("table", "names/scripts")]),
     ("LocaleDisplayNames", "icu4s_locale_display_names", "tables", "The display name of a locale: English (United States)",
@@ -133,6 +140,8 @@ def pack(args):
              Converters(args.mappings), ConverterNames(args.mappings), RelativeDates(args.cldr), DateIntervals(), RegionPreferences(args.cldr), Lists()]
     normalization = Normalization(os.path.join(args.unidata, "norm2"))
     kinds += [normalization, NormalizationCompat(normalization)]
+    segmentation = Segmentation(os.path.join(os.path.dirname(args.unidata), "brkitr"), args.brk)
+    kinds += [segmentation, SegmentationOther(segmentation, "segmentation/word"), SegmentationOther(segmentation, "segmentation/sentence")]
     for locale, root in cldr.main_files(args.cldr, shipped):
         for kind in kinds:
             kind.read(locale, root)
@@ -366,6 +375,8 @@ if __name__ == "__main__":
     parser.add_argument("--mappings", default="work/icu-mappings", help="ICU4C's mapping files of converters (Scripts/get-icu-mappings.sh)")
     parser.add_argument("--unidata", default=os.path.join(os.path.dirname(HERE), "experiments", "02-icu4c-manifest", "work", "src", "icu4c", "source", "data", "unidata"),
                         help="the Unicode data of ICU4C's sources (normalization: norm2/nfc.txt, nfkc.txt)")
+    parser.add_argument("--brk", default=os.path.join(os.path.dirname(HERE), "experiments", "02-icu4c-manifest", "work", "build-full", "data", "out", "build", "icudt80l", "brkitr"),
+                        help="the break rules of ICU4C as its data build compiled them (segmentation)")
     parser.add_argument("--locales", default=os.path.join(HERE, "icu-locales.txt"))
     parser.add_argument("--aliases", default=os.path.join(HERE, "icu-locale-aliases.txt"))
     parser.add_argument("--pack")

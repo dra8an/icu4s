@@ -5,7 +5,7 @@
 #
 # Usage: Scripts/verify-icu4c.sh [component...]      no component: all of them
 #        Scripts/verify-icu4c.sh --list               the components, and what each compares
-# The components: dates zones numbers units names converters lists normalization.
+# The components: dates zones numbers units names converters lists normalization segmentation.
 # The ICU4C install must have its full data. The defaults are the build of experiment 02; to use another one, set
 # ICU (the prefix of the install) and ICU_DATA (the data folder of the ICU source), and ICU_CNV (the folder of the .cnv
 # files of its data build).
@@ -14,7 +14,7 @@ cd "$(dirname "$0")/.."
 ICU=${ICU:-experiments/02-icu4c-manifest/work/icu-full}
 ICU_DATA=${ICU_DATA:-experiments/02-icu4c-manifest/work/src/icu4c/source/data}
 W=work/verify
-ALL="dates zones numbers units names converters lists normalization"
+ALL="dates zones numbers units names converters lists normalization segmentation"
 
 if [ "$1" = "--list" ]; then
     cat <<'END'
@@ -32,6 +32,7 @@ converters  the converters with no data, those with a mapping table and those wi
             The cases of conversion.txt.
 lists       lists in 9 styles (and, or, unit; wide, short, narrow), the cases of list-cases.txt, in every locale.
 normalization  NFC, NFD, NFKC, NFKD of every code point alone, and of every text of Unicode's NormalizationTest.txt.
+segmentation  grapheme clusters, words (with rule statuses), sentences of the texts of segment-texts.txt, in every locale.
 END
     exit 0
 fi
@@ -692,6 +693,17 @@ icu $W/icu_normalize < $W/normalize-input.txt > $W/normalize-icu.txt
 echo "texts compared: $(wc -l < $W/normalize-swift.txt | tr -d ' '). Different: $(paste -d'|' $W/normalize-swift.txt $W/normalize-icu.txt | awk -F'|' '$1 != $2' | wc -l | tr -d ' ')"
 paste -d'|' $W/normalize-swift.txt $W/normalize-icu.txt | awk -F'|' '$1 != $2' | head -5 | sed 's/|/   ICU4C: /'
 } | tee Verification/results/normalization.txt
+}
+
+segmentation() {
+oracle icu_segment.cpp "$I18N"
+{
+echo "== segmentation: grapheme clusters, words, sentences, $(wc -l < Verification/segment-texts.txt | tr -d ' ') texts (Verification/segment-texts.txt) =="
+$VERIFY segment Verification/segment-texts.txt < $W/locales.txt > $W/segment-swift.txt
+icu $W/icu_segment Verification/segment-texts.txt < $W/locales.txt > $W/segment-icu.txt
+python3 -I -B Verification/compare_lines.py $W/segment-swift.txt $W/segment-icu.txt --show 10
+printf "en\nen-US-POSIX\nel\nde\nar\nhe\nru\nhi\n" | icu $W/icu_segment Verification/segment-texts.txt > Tests/Golden/segment-icu4c.txt
+} | tee Verification/results/segmentation.txt
 }
 
 # ---------------------------------------------------------------------------------------------------- run

@@ -8,6 +8,7 @@ import Foundation
 import Core
 import Lists
 import Normalization
+import Segmentation
 import Plurals
 import DatePatterns
 import Numbers
@@ -366,6 +367,28 @@ case "fieldset-ranges":
         }
         print(out, terminator: "")
     }
+case "segment":
+    // icu4s-verify segment <texts file>     standard input: one locale on each line
+    // Grapheme clusters, words, sentences of each text (one on each line, with \n for a line break), in each locale (see
+    // Verification/oracle/icu_segment.cpp). Each line of the output: locale, kind, the number of the text, the boundaries
+    // as offsets in UTF-16 units (with the rule status of each for words: offset/status).
+    let texts = try! String(contentsOfFile: arguments[1], encoding: .utf8).split(separator: "\n").map {
+        $0.replacingOccurrences(of: "\\r", with: "\r").replacingOccurrences(of: "\\n", with: "\n").replacingOccurrences(of: "\\t", with: "\t")
+    }
+    func utf16Offsets(_ text: String, _ indexes: [String.Index]) -> [Int] { indexes.map { text.utf16.distance(from: text.startIndex, to: $0) } }
+    let grapheme = data.graphemeSegmentation.segmenter()
+    while let locale = readLine() {
+        var out = ""
+        let word = data.wordSegmentation.segmenter(inLocaleIdentifier: locale), sentence = data.sentenceSegmentation.segmenter(inLocaleIdentifier: locale)
+        for (number, text) in texts.enumerated() {
+            out += "\(locale)\tgrapheme\t\(number + 1)\t\(utf16Offsets(text, grapheme.segment(text)).map(String.init).joined(separator: " "))\n"
+            let statuses = [0] + word.ruleStatuses(text)
+            out += "\(locale)\tword\t\(number + 1)\t\(zip(utf16Offsets(text, word.segment(text)), statuses).map { "\($0)/\($1)" }.joined(separator: " "))\n"
+            out += "\(locale)\tsentence\t\(number + 1)\t\(utf16Offsets(text, sentence.segment(text)).map(String.init).joined(separator: " "))\n"
+        }
+        print(out, terminator: "")
+    }
+
 case "normalize":
     // icu4s-verify normalize      standard input: one text on each line, as code points in hexadecimal separated by spaces
     // ("all": every code point alone, 0 to 10FFFF without the surrogates). Each line of the output: the text, then its

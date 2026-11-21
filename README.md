@@ -80,6 +80,7 @@ Code that names a locale or a calendar that the data does not have does not link
 | `Sources/Plurals` | the plural rules |
 | `Sources/Lists` | lists: "a, b, and c" |
 | `Sources/Normalization` | NFC, NFD, NFKC, NFKD |
+| `Sources/Segmentation` | grapheme clusters, words, sentences (ICU4C's break rules) |
 | `Sources/Calendars` | the functions of the calendars that are not built on the Gregorian calendar |
 | `Sources/CalendarEngines` | the calendar code, a copy from `icu-swift` |
 | `Sources/CData` | the declarations of the data symbols (generated) |

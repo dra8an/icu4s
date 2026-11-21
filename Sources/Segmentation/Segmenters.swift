@@ -1,0 +1,144 @@
+// Grapheme clusters, words and sentences (UAX #29) as ICU4C's BreakIterator finds them: ICU4C's own compiled rules, run
+// by the engine of BreakRules.swift. As ICU4X's GraphemeClusterSegmenter, WordSegmenter, SentenceSegmenter. Decision 126;
+// the public API is a draft for the user's review (Docs: "New components 2026-11-20").
+
+import Core
+
+extension GraphemeSegmentation: @unchecked @retroactive Sendable {}
+extension WordSegmentation: @unchecked @retroactive Sendable {}
+extension SentenceSegmentation: @unchecked @retroactive Sendable {}
+
+/// The code points of a text, and the index of each in the text (and the end).
+private func scalarsAndIndexes(_ text: String) -> ([UInt32], [String.Index]) {
+    var values: [UInt32] = [], indexes: [String.Index] = []
+    var index = text.unicodeScalars.startIndex
+    for scalar in text.unicodeScalars {
+        values.append(scalar.value)
+        indexes.append(index)
+        text.unicodeScalars.formIndex(after: &index)
+    }
+    indexes.append(text.endIndex)
+    return (values, indexes)
+}
+
+/// The boundaries of a text by some rules: its start, the end of each segment, and the rule status of each.
+private func segment(_ text: String, _ rules: BreakRules) -> [(index: String.Index, status: Int)] {
+    let (values, indexes) = scalarsAndIndexes(text)
+    if values.isEmpty { return [(text.startIndex, 0)] }
+    return rules.boundaries(values).map { (indexes[$0.offset], $0.status) }
+}
+
+/// Finds the grapheme clusters of a text: the characters that a user sees ("é" of 2 code points is one, "🇩🇪" is one).
+/// ICU4X's GraphemeClusterSegmenter.
+public struct GraphemeClusterSegmenter: Sendable {
+    let rules: BreakRules
+
+    /// The boundaries: the start of the text, then the end of each cluster.
+    public func segment(_ text: String) -> [String.Index] { Segmentation.segment(text, rules).map(\.index) }
+
+    /// The rule statuses of the segments, as ICU4C's getRuleStatus gives them (for a check against ICU4C).
+    package func ruleStatuses(_ text: String) -> [Int] { Segmentation.segment(text, rules).dropFirst().map(\.status) }
+}
+
+/// Finds the words of a text, and the spaces and punctuation between them. ICU4X's WordSegmenter (without dictionaries:
+/// Thai, Lao, Khmer, Burmese, Chinese and Japanese are segmented by the rules alone).
+public struct WordSegmenter: Sendable {
+    /// What a segment is, by the rule that ended it (ICU4C's rule status: UBRK_WORD_NONE, _NUMBER, _LETTER, _KANA, _IDEO).
+    public enum WordType: Sendable, Hashable {
+        /// Spaces, punctuation, symbols.
+        case none
+        case number
+        case letter
+        case kana
+        case ideographic
+
+        init(status: Int) {
+            switch status {
+            case 100..<200: self = .number
+            case 200..<300: self = .letter
+            case 300..<400: self = .kana
+            case 400..<500: self = .ideographic
+            default: self = .none
+            }
+        }
+    }
+
+    let rules: BreakRules
+
+    /// The boundaries: the start of the text, then the end of each segment.
+    public func segment(_ text: String) -> [String.Index] { Segmentation.segment(text, rules).map(\.index) }
+
+    /// The segments, each with its type.
+    public func segments(_ text: String) -> [(range: Range<String.Index>, type: WordType)] {
+        let found = Segmentation.segment(text, rules)
+        return zip(found, found.dropFirst()).map { ($0.index..<$1.index, WordType(status: $1.status)) }
+    }
+
+    /// The rule statuses of the segments, as ICU4C's getRuleStatus gives them (for a check against ICU4C).
+    package func ruleStatuses(_ text: String) -> [Int] { Segmentation.segment(text, rules).dropFirst().map(\.status) }
+}
+
+/// Finds the sentences of a text. ICU4X's SentenceSegmenter.
+public struct SentenceSegmenter: Sendable {
+    let rules: BreakRules
+
+    /// The boundaries: the start of the text, then the end of each sentence.
+    public func segment(_ text: String) -> [String.Index] { Segmentation.segment(text, rules).map(\.index) }
+
+    /// The rule statuses of the sentences (ICU4C's UBRK_SENTENCE_TERM 0, UBRK_SENTENCE_SEP 100), for a check against ICU4C.
+    package func ruleStatuses(_ text: String) -> [Int] { Segmentation.segment(text, rules).dropFirst().map(\.status) }
+}
+
+/// The rules of a kind of segmentation for a locale: the entry of the first locale of the chain that has some.
+func rules(_ table: UnsafePointer<UInt8>, _ locales: UnsafePointer<UInt8>, kind: Int, name: String, locale: String) -> BreakRules {
+    let reader = TableReader(table: table, locales: locales, kind: kind, name: name)
+    let start = LocaleStart(table: reader, kind: name, identifier: locale).start
+    guard let found = reader.find(from: start, key: 0) else { preconditionFailure("the data table \(name) has no rules") }
+    return BreakRules(reader.largeValue(found.reference))
+}
+
+extension GraphemeSegmentation {
+    /// Grapheme clusters are the same in every locale.
+    public func segmenter() -> GraphemeClusterSegmenter {
+        GraphemeClusterSegmenter(rules: rules(self.table, self.locales, kind: 23, name: "segmentation/grapheme", locale: "und"))
+    }
+}
+
+extension WordSegmentation {
+    public func segmenter(in locale: LocaleIdentifier) -> WordSegmenter { segmenter(String(cString: locale.identifier)) }
+    public func segmenter(inLocaleIdentifier identifier: String) -> WordSegmenter { segmenter(identifier) }
+    func segmenter(_ locale: String) -> WordSegmenter {
+        WordSegmenter(rules: rules(self.table, self.locales, kind: 24, name: "segmentation/word", locale: locale))
+    }
+}
+
+extension SentenceSegmentation {
+    public func segmenter(in locale: LocaleIdentifier) -> SentenceSegmenter { segmenter(String(cString: locale.identifier)) }
+    public func segmenter(inLocaleIdentifier identifier: String) -> SentenceSegmenter { segmenter(identifier) }
+    func segmenter(_ locale: String) -> SentenceSegmenter {
+        SentenceSegmenter(rules: rules(self.table, self.locales, kind: 25, name: "segmentation/sentence", locale: locale))
+    }
+}
+
+// One form of each initializer (decision 112).
+
+extension GraphemeClusterSegmenter {
+    @_alwaysEmitIntoClient
+    public init() { self = GraphemeSegmentation.table.segmenter() }
+}
+
+extension WordSegmenter {
+    @_alwaysEmitIntoClient
+    public init(locale: LocaleIdentifier) { self = WordSegmentation.table.segmenter(in: locale) }
+
+    @_alwaysEmitIntoClient
+    public init(locale: String) { self = WordSegmentation.table.segmenter(inLocaleIdentifier: locale) }
+}
+
+extension SentenceSegmenter {
+    @_alwaysEmitIntoClient
+    public init(locale: LocaleIdentifier) { self = SentenceSegmentation.table.segmenter(in: locale) }
+
+    @_alwaysEmitIntoClient
+    public init(locale: String) { self = SentenceSegmentation.table.segmenter(inLocaleIdentifier: locale) }
+}

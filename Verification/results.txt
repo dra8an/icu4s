@@ -478,3 +478,7 @@ compared: 324000 (locales: 1000). The same: 322742. Different: 1258
 ######## normalization
 == normalization: every code point alone, and the texts of NormalizationTest.txt, in NFC, NFD, NFKC, NFKD ==
 texts compared: 1150015. Different: 0
+
+######## segmentation
+== segmentation: grapheme clusters, words, sentences, 24 texts (Verification/segment-texts.txt) ==
+compared: 72000 (locales: 1000). The same: 72000. Different: 0

@@ -1,0 +1,24 @@
+Hello, world! How are you? I'm fine.
+Mr. Smith went to Washington D.C. on Jan. 5th. He paid $1,234.56 (approx.) for it.
+The value is 3.14159, or about 22/7; see section 4.2.1.
+"Quoted sentence." Another one! And a third?
+Visit https://example.com/path?q=1 or mail me@example.org today.
+e-mail, co-operate, don't, rock'n'roll, O'Neil's
+Café crème brûlée — naïve façade.
+áëô combining marks
+👍🏽 👨‍👩‍👧‍👦 🇩🇪🇫🇷 🏳️‍🌈 ❤️ 1️⃣
+Ich heiße Jürgen. Er wohnt in München, oder? Ja!
+Привет, мир! Как дела? Всё хорошо.
+مرحبا بالعالم! كيف حالك؟ أنا بخير.
+שלום עולם! מה שלומך? ה"ח וצה"ל, ג'ירפה.
+Γεια σου κόσμε; Τι κάνεις; Καλά.
+नमस्ते दुनिया। क्षत्रिय, स्त्री, द्वितीय।
+안녕하세요 세계. 한국어 문장입니다! ᄀᄀ각
+Line one\r\nLine two\nLine three\rLine four
+Tabs\tand  multiple   spaces.
+123,456.78 1.2e10 -5 +7 50% $12 €3,50 #hashtag @user
+U.S.A. is big. The end.
+He said "Stop." Then he left.
+Numbers: 1. One 2. Two 3. Three
+ellipsis... and more...! really?!
+a.b.c d,e,f g:h i_j

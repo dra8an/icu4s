@@ -6,6 +6,7 @@ import Foundation
 import Core
 import Lists
 import Normalization
+import Segmentation
 import DatePatterns
 import DataKit
 
@@ -88,6 +89,9 @@ public final class LoadedData: @unchecked Sendable {
     public var canonicalNormalization: CanonicalNormalization {
         CanonicalNormalization(table: UnsafePointer(tables["normalization"]!), locales: UnsafePointer(list))
     }
+    public var graphemeSegmentation: GraphemeSegmentation { GraphemeSegmentation(table: UnsafePointer(tables["segmentation/grapheme"]!), locales: UnsafePointer(list)) }
+    public var wordSegmentation: WordSegmentation { WordSegmentation(table: UnsafePointer(tables["segmentation/word"]!), locales: UnsafePointer(list)) }
+    public var sentenceSegmentation: SentenceSegmentation { SentenceSegmentation(table: UnsafePointer(tables["segmentation/sentence"]!), locales: UnsafePointer(list)) }
     public var compatibilityNormalization: CompatibilityNormalization {
         CompatibilityNormalization(canonical: UnsafePointer(tables["normalization"]!), compat: UnsafePointer(tables["normalization/compat"]!), locales: UnsafePointer(list))
     }

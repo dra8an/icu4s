@@ -44,7 +44,7 @@ public struct Tool {
     static let runTimeCurrency = "currencyCode:"
     static let runTimeUnit = "unitIdentifier:"
     // The modules of the library. A function of the library is "Module.Type.function(...)" in a demangled name.
-    static let libraryModules = ["Core", "DatePatterns", "Plurals", "Lists", "Normalization", "Calendars", "Numbers", "NumberRanges", "RuleNumbers", "Units", "MeasureUnits",
+    static let libraryModules = ["Core", "DatePatterns", "Plurals", "Lists", "Normalization", "Segmentation", "Calendars", "Numbers", "NumberRanges", "RuleNumbers", "Units", "MeasureUnits",
                                  "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters",
                                  "DateTimeFormats", "CompactNumbers", "Currencies", "NumberSkeletons"]
 

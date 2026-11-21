@@ -34,6 +34,9 @@ extern const uint8_t icu4s_regions_preferences_v1[];   // regions/preferences
 extern const uint8_t icu4s_lists_v1[];   // lists
 extern const uint8_t icu4s_normalization_v1[];   // normalization
 extern const uint8_t icu4s_normalization_compat_v1[];   // normalization/compat
+extern const uint8_t icu4s_segmentation_grapheme_v1[];   // segmentation/grapheme
+extern const uint8_t icu4s_segmentation_word_v1[];   // segmentation/word
+extern const uint8_t icu4s_segmentation_sentence_v1[];   // segmentation/sentence
 
 // The display names of regions: names/regions.
 typedef struct ICU4S_NAME("RegionNames") icu4s_display_names { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_display_names;
@@ -50,6 +53,18 @@ static inline icu4s_canonical_normalization icu4s_canonical_normalization_table(
 // Normalization: NFKC and NFKD: normalization, normalization/compat.
 typedef struct ICU4S_NAME("CompatibilityNormalization") icu4s_compatibility_normalization { const uint8_t * _Nonnull canonical; const uint8_t * _Nonnull compat; const uint8_t * _Nonnull locales; } icu4s_compatibility_normalization;
 static inline icu4s_compatibility_normalization icu4s_compatibility_normalization_tables(void) ICU4S_NAME("getter:CompatibilityNormalization.tables()") { icu4s_compatibility_normalization value = { icu4s_normalization_v1, icu4s_normalization_compat_v1, icu4s_locales_v1 }; return value; }
+
+// Grapheme clusters: the characters that a user sees: segmentation/grapheme.
+typedef struct ICU4S_NAME("GraphemeSegmentation") icu4s_grapheme_segmentation { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_grapheme_segmentation;
+static inline icu4s_grapheme_segmentation icu4s_grapheme_segmentation_table(void) ICU4S_NAME("getter:GraphemeSegmentation.table()") { icu4s_grapheme_segmentation value = { icu4s_segmentation_grapheme_v1, icu4s_locales_v1 }; return value; }
+
+// Words: segmentation/word.
+typedef struct ICU4S_NAME("WordSegmentation") icu4s_word_segmentation { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_word_segmentation;
+static inline icu4s_word_segmentation icu4s_word_segmentation_table(void) ICU4S_NAME("getter:WordSegmentation.table()") { icu4s_word_segmentation value = { icu4s_segmentation_word_v1, icu4s_locales_v1 }; return value; }
+
+// Sentences: segmentation/sentence.
+typedef struct ICU4S_NAME("SentenceSegmentation") icu4s_sentence_segmentation { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_sentence_segmentation;
+static inline icu4s_sentence_segmentation icu4s_sentence_segmentation_table(void) ICU4S_NAME("getter:SentenceSegmentation.table()") { icu4s_sentence_segmentation value = { icu4s_segmentation_sentence_v1, icu4s_locales_v1 }; return value; }
 
 // The display names of languages: names/languages.
 typedef struct ICU4S_NAME("LanguageNames") icu4s_language_names { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_language_names;
