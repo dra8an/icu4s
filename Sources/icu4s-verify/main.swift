@@ -17,6 +17,7 @@ import Spoof
 import AlphabeticIndexes
 import CharsetDetection
 import Gender
+import MessageFormats
 import UnicodeProperties
 import UnicodeSets
 import DataKit
@@ -522,6 +523,43 @@ case "gender":
             let genders = list.map { $0 == "m" ? Gender.male : $0 == "f" ? .female : .other }
             out += "\(locale)\t\(list.isEmpty ? "-" : list)\t\(info.listGender(genders).rawValue)\n"
         }
+    }
+    print(out, terminator: "")
+
+case "messageformat":
+    // icu4s-verify messageformat <cases file>      standard input: one locale on each line (see Verification/oracle/icu_messageformat.cpp)
+    let cases = try! String(contentsOfFile: arguments[1], encoding: .utf8).split(separator: "\n", omittingEmptySubsequences: true)
+        .filter { !$0.hasPrefix("#") }.map { $0.split(separator: "\t", omittingEmptySubsequences: false).map(String.init) }
+    var out = ""
+    while let locale = readLine() {
+        for (n, fields) in cases.enumerated() {
+            var positional: [MessageArgument] = [], named: [String: MessageArgument] = [:]
+            for var token in fields.dropFirst() {
+                var name: String? = nil
+                if let eq = token.firstIndex(of: "="), let colon = token.firstIndex(of: ":"), eq < colon {
+                    name = String(token[..<eq])
+                    token = String(token[token.index(after: eq)...])
+                }
+                let value = String(token.dropFirst(2))
+                let argument: MessageArgument
+                switch token.first {
+                case "s": argument = .string(value)
+                case "d": argument = .double(Double(value)!)
+                case "i": argument = .int(Int(value)!)
+                default: argument = .date(secondsSince1970: Double(value)!)
+                }
+                if let name { named[name] = argument } else { positional.append(argument) }
+            }
+            let result: String
+            do {
+                let format = try data.messageFormatData.messageFormat(fields[0], inLocaleIdentifier: locale, calendars: allCalendars, fallback: allCalendars[0], offsetFromUTC: 0)
+                result = named.isEmpty ? try format.format(positional) : try format.format(named: named)
+            } catch {
+                result = "ERROR"
+            }
+            out += "\(locale)\t\(n + 1)\t\(result)\n"
+        }
+        if out.utf8.count > 1 << 16 { print(out, terminator: ""); out = "" }
     }
     print(out, terminator: "")
 

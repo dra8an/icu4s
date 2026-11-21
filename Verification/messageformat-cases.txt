@@ -1,0 +1,106 @@
+# The cases of the comparison of MessageFormat with ICU4C (Scripts/verify-icu4c.sh messageformat): a pattern, then its
+# arguments, separated by tabs. An argument is s:text, d:number (a double), i:number (an integer), t:seconds since 1970
+# (a date); a named one is name=s:text. Every case is formatted in each locale of the comparison.
+Hello, world!
+Hello, {0}!	s:Ada
+{0} and {1}	s:A	s:B
+{1} before {0}	s:A	s:B
+missing {3} here	s:A
+{name} is here	name=s:Ada
+{0}	d:1234.5
+{0}	i:1234567
+{0}	d:-0.25
+{0}	d:1e21
+{0}	t:1700000000
+{0, number}	d:1234.5678
+{0, number, integer}	d:1234.5
+{0, number, integer}	d:2.5
+{0, number, percent}	d:0.256
+{0, number, currency}	d:1234.5
+{0, number, ::compact-short}	d:12345
+{0, number, ::precision-integer group-off}	d:12345.6
+{0, number, ::.00}	d:3
+{0, number, #,##0.###}	d:1234.56789
+{0, number, 00.00}	d:3.14159
+{0, number,   percent  }	d:0.5
+{0, NUMBER, Integer}	d:7.7
+{n, plural, one {# file} other {# files}}	n=d:1
+{n, plural, one {# file} other {# files}}	n=d:0
+{n, plural, one {# file} other {# files}}	n=d:2
+{n, plural, one {# file} other {# files}}	n=d:1.5
+{n, plural, one {# file} other {# files}}	n=d:1000000
+{n, plural, =0 {none} =1 {exactly one} one {# one} few {# few} many {# many} other {# other}}	n=d:0
+{n, plural, =0 {none} =1 {exactly one} one {# one} few {# few} many {# many} other {# other}}	n=d:1
+{n, plural, =0 {none} =1 {exactly one} one {# one} few {# few} many {# many} other {# other}}	n=d:3
+{n, plural, =0 {none} =1 {exactly one} one {# one} few {# few} many {# many} other {# other}}	n=d:5
+{n, plural, =0 {none} =1 {exactly one} one {# one} few {# few} many {# many} other {# other}}	n=d:21
+{n, plural, =0 {none} =1 {exactly one} one {# one} few {# few} many {# many} other {# other}}	n=d:22
+{n, plural, =0 {none} =1 {exactly one} one {# one} few {# few} many {# many} other {# other}}	n=d:25
+{n, plural, =0 {none} =1 {exactly one} one {# one} few {# few} many {# many} other {# other}}	n=d:101
+{n, plural, =0 {none} =1 {exactly one} one {# one} few {# few} many {# many} other {# other}}	n=d:2.5
+{n, plural, zero {zero #} two {two #} other {other #}}	n=d:2
+{n, plural, zero {zero #} two {two #} other {other #}}	n=d:0
+{n, plural, offset:1 =0 {nobody} =1 {{who}} one {{who} and # other} other {{who} and # others}}	n=d:0	who=s:Ada
+{n, plural, offset:1 =0 {nobody} =1 {{who}} one {{who} and # other} other {{who} and # others}}	n=d:1	who=s:Ada
+{n, plural, offset:1 =0 {nobody} =1 {{who}} one {{who} and # other} other {{who} and # others}}	n=d:2	who=s:Ada
+{n, plural, offset:1 =0 {nobody} =1 {{who}} one {{who} and # other} other {{who} and # others}}	n=d:5	who=s:Ada
+{n, plural, other {{n, number, integer} items}}	n=d:3.7
+{n, plural, one {{n, number, ::precision-integer} one} other {{n, number, ::precision-integer} other}}	n=d:1.2
+{n, plural, one {one: {n}} other {other: {n}}}	n=d:1
+{n, plural, other {# and {n}}}	n=d:4
+{n, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}	n=d:1
+{n, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}	n=d:2
+{n, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}	n=d:3
+{n, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}	n=d:11
+{n, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}	n=d:23
+{n, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}	n=d:100
+{g, select, female {she} male {he} other {they}}	g=s:female
+{g, select, female {she} male {he} other {they}}	g=s:male
+{g, select, female {she} male {he} other {they}}	g=s:x
+{g, select, female {{n, plural, one {she has # cat} other {she has # cats}}} other {{n, plural, one {they have # cat} other {they have # cats}}}}	g=s:female	n=d:1
+{g, select, female {{n, plural, one {she has # cat} other {she has # cats}}} other {{n, plural, one {they have # cat} other {they have # cats}}}}	g=s:other	n=d:3
+{0, choice, 0#no files|1#one file|1<{0, number, integer} files}	d:0
+{0, choice, 0#no files|1#one file|1<{0, number, integer} files}	d:1
+{0, choice, 0#no files|1#one file|1<{0, number, integer} files}	d:2.5
+{0, choice, 0#no files|1#one file|1<{0, number, integer} files}	d:-1
+{0, choice, -∞#minus|0≤zero|1#one}	d:-5
+{0, choice, -∞#minus|0≤zero|1#one}	d:0.5
+{0, choice, 0#a|1.5#b|2<c}	d:1.5
+it''s	s:x
+'{0}' is literal	s:x
+'{0} {1}' is literal	s:x	s:y
+a '' b	s:x
+the {0}'s	s:x
+'#' {n, plural, other {'#' is #}}	n=d:3
+it'	s:x
+'	s:x
+'{'	s:x
+{0, choice, 0#a'|'b|1#c}	d:0
+{0, date, short}	t:1700000000
+{0, date, medium}	t:1700000000
+{0, date, long}	t:1700000000
+{0, date, full}	t:1700000000
+{0, date}	t:1700000000
+{0, time, short}	t:1700000000
+{0, time, medium}	t:1700000000
+{0, date, ::yMMMd}	t:1700000000
+{0, date, ::jmm}	t:1700000000
+{0, date, yyyy-MM-dd}	t:1700000000
+{0, time, HH:mm}	t:0
+{0, date, short}	d:1700000000000
+{0, number}	s:text
+{0, plural, other {#}}	s:text
+{0, select, other {x}}	d:1
+{0, choice, 0#a}	s:x
+{0, foo}	d:1
+{0, number, ::unknown-skeleton}	d:1
+{0, plural, one {a}}	d:1
+{0, plural, one {a} other {b}	d:1
+{0	d:1
+{}	d:1
+{0, select}	s:x
+{0, plural, offset:1 other {#}}	d:1
+{n, plural, =2 {two} other {#}}	n=i:2
+{n, plural, one {#} other {#}}	n=i:1
+{0, number, integer} and {0, number, percent}	d:0.5
+A {0} B {1, number, integer} C {2}	s:x	d:2	t:1700000000

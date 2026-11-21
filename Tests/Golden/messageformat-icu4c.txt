@@ -1,0 +1,412 @@
+en	1	Hello, world!
+en	2	Hello, Ada!
+en	3	A and B
+en	4	B before A
+en	5	missing {3} here
+en	6	Ada is here
+en	7	1,234.5
+en	8	1,234,567
+en	9	-0.25
+en	10	1,000,000,000,000,000,000,000
+en	11	11/14/23, 10:13 PM
+en	12	1,234.568
+en	13	1,234
+en	14	2
+en	15	26%
+en	16	¤1,234.50
+en	17	12K
+en	18	12346
+en	19	3.00
+en	20	 1,234.568
+en	21	 03.14
+en	22	50%
+en	23	8
+en	24	1 file
+en	25	0 files
+en	26	2 files
+en	27	1.5 files
+en	28	1,000,000 files
+en	29	none
+en	30	exactly one
+en	31	3 other
+en	32	5 other
+en	33	21 other
+en	34	22 other
+en	35	25 other
+en	36	101 other
+en	37	2.5 other
+en	38	other 2
+en	39	other 0
+en	40	nobody
+en	41	Ada
+en	42	Ada and 1 other
+en	43	Ada and 4 others
+en	44	4 items
+en	45	1 other
+en	46	one: 1
+en	47	4 and 4
+en	48	1st
+en	49	2nd
+en	50	3rd
+en	51	11th
+en	52	23rd
+en	53	100th
+en	54	she
+en	55	he
+en	56	they
+en	57	she has 1 cat
+en	58	they have 3 cats
+en	59	no files
+en	60	one file
+en	61	2 files
+en	62	no files
+en	63	minus
+en	64	zero
+en	65	b
+en	66	it's
+en	67	{0} is literal
+en	68	{0} {1} is literal
+en	69	a ' b
+en	70	the x's
+en	71	'#' # is 3
+en	72	it'
+en	73	'
+en	74	{
+en	75	a|b
+en	76	11/14/23
+en	77	Nov 14, 2023
+en	78	November 14, 2023
+en	79	Tuesday, November 14, 2023
+en	80	Nov 14, 2023
+en	81	10:13 PM
+en	82	10:13:20 PM
+en	83	Nov 14, 2023
+en	84	10:13 PM
+en	85	 2023-11-14
+en	86	 00:00
+en	87	11/14/23
+en	88	ERROR
+en	89	ERROR
+en	90	ERROR
+en	91	ERROR
+en	92	ERROR
+en	93	ERROR
+en	94	ERROR
+en	95	ERROR
+en	96	ERROR
+en	97	ERROR
+en	98	ERROR
+en	99	0
+en	100	two
+en	101	1
+en	102	0 and 50%
+en	103	A x B 2 C 11/14/23, 10:13 PM
+de	1	Hello, world!
+de	2	Hello, Ada!
+de	3	A and B
+de	4	B before A
+de	5	missing {3} here
+de	6	Ada is here
+de	7	1.234,5
+de	8	1.234.567
+de	9	-0,25
+de	10	1.000.000.000.000.000.000.000
+de	11	14.11.23, 22:13
+de	12	1.234,568
+de	13	1.234
+de	14	2
+de	15	26 %
+de	16	1.234,50 XXX
+de	17	12.345
+de	18	12346
+de	19	3,00
+de	20	 1.234,568
+de	21	 03,14
+de	22	50 %
+de	23	8
+de	24	1 file
+de	25	0 files
+de	26	2 files
+de	27	1,5 files
+de	28	1.000.000 files
+de	29	none
+de	30	exactly one
+de	31	3 other
+de	32	5 other
+de	33	21 other
+de	34	22 other
+de	35	25 other
+de	36	101 other
+de	37	2,5 other
+de	38	other 2
+de	39	other 0
+de	40	nobody
+de	41	Ada
+de	42	Ada and 1 other
+de	43	Ada and 4 others
+de	44	4 items
+de	45	1 other
+de	46	one: 1
+de	47	4 and 4
+de	48	1th
+de	49	2th
+de	50	3th
+de	51	11th
+de	52	23th
+de	53	100th
+de	54	she
+de	55	he
+de	56	they
+de	57	she has 1 cat
+de	58	they have 3 cats
+de	59	no files
+de	60	one file
+de	61	2 files
+de	62	no files
+de	63	minus
+de	64	zero
+de	65	b
+de	66	it's
+de	67	{0} is literal
+de	68	{0} {1} is literal
+de	69	a ' b
+de	70	the x's
+de	71	'#' # is 3
+de	72	it'
+de	73	'
+de	74	{
+de	75	a|b
+de	76	14.11.23
+de	77	14.11.2023
+de	78	14. November 2023
+de	79	Dienstag, 14. November 2023
+de	80	14.11.2023
+de	81	22:13
+de	82	22:13:20
+de	83	14. Nov. 2023
+de	84	22:13
+de	85	 2023-11-14
+de	86	 00:00
+de	87	14.11.23
+de	88	ERROR
+de	89	ERROR
+de	90	ERROR
+de	91	ERROR
+de	92	ERROR
+de	93	ERROR
+de	94	ERROR
+de	95	ERROR
+de	96	ERROR
+de	97	ERROR
+de	98	ERROR
+de	99	0
+de	100	two
+de	101	1
+de	102	0 and 50 %
+de	103	A x B 2 C 14.11.23, 22:13
+ru	1	Hello, world!
+ru	2	Hello, Ada!
+ru	3	A and B
+ru	4	B before A
+ru	5	missing {3} here
+ru	6	Ada is here
+ru	7	1 234,5
+ru	8	1 234 567
+ru	9	-0,25
+ru	10	1 000 000 000 000 000 000 000
+ru	11	14.11.2023, 22:13
+ru	12	1 234,568
+ru	13	1 234
+ru	14	2
+ru	15	26 %
+ru	16	1 234,50 XXXX
+ru	17	12 тыс.
+ru	18	12346
+ru	19	3,00
+ru	20	 1 234,568
+ru	21	 03,14
+ru	22	50 %
+ru	23	8
+ru	24	1 file
+ru	25	0 files
+ru	26	2 files
+ru	27	1,5 files
+ru	28	1 000 000 files
+ru	29	none
+ru	30	exactly one
+ru	31	3 few
+ru	32	5 many
+ru	33	21 one
+ru	34	22 few
+ru	35	25 many
+ru	36	101 one
+ru	37	2,5 other
+ru	38	other 2
+ru	39	other 0
+ru	40	nobody
+ru	41	Ada
+ru	42	Ada and 1 other
+ru	43	Ada and 4 others
+ru	44	4 items
+ru	45	1 other
+ru	46	one: 1
+ru	47	4 and 4
+ru	48	1th
+ru	49	2th
+ru	50	3th
+ru	51	11th
+ru	52	23th
+ru	53	100th
+ru	54	she
+ru	55	he
+ru	56	they
+ru	57	she has 1 cat
+ru	58	they have 3 cats
+ru	59	no files
+ru	60	one file
+ru	61	2 files
+ru	62	no files
+ru	63	minus
+ru	64	zero
+ru	65	b
+ru	66	it's
+ru	67	{0} is literal
+ru	68	{0} {1} is literal
+ru	69	a ' b
+ru	70	the x's
+ru	71	'#' # is 3
+ru	72	it'
+ru	73	'
+ru	74	{
+ru	75	a|b
+ru	76	14.11.2023
+ru	77	14 нояб. 2023 г.
+ru	78	14 ноября 2023 г.
+ru	79	вторник, 14 ноября 2023 г.
+ru	80	14 нояб. 2023 г.
+ru	81	22:13
+ru	82	22:13:20
+ru	83	14 нояб. 2023 г.
+ru	84	22:13
+ru	85	 2023-11-14
+ru	86	 00:00
+ru	87	14.11.2023
+ru	88	ERROR
+ru	89	ERROR
+ru	90	ERROR
+ru	91	ERROR
+ru	92	ERROR
+ru	93	ERROR
+ru	94	ERROR
+ru	95	ERROR
+ru	96	ERROR
+ru	97	ERROR
+ru	98	ERROR
+ru	99	0
+ru	100	two
+ru	101	1
+ru	102	0 and 50 %
+ru	103	A x B 2 C 14.11.2023, 22:13
+ar	1	Hello, world!
+ar	2	Hello, Ada!
+ar	3	A and B
+ar	4	B before A
+ar	5	missing {3} here
+ar	6	Ada is here
+ar	7	1,234.5
+ar	8	1,234,567
+ar	9	‎-0.25
+ar	10	1,000,000,000,000,000,000,000
+ar	11	14‏/11‏/2023، 10:13 م
+ar	12	1,234.568
+ar	13	1,234
+ar	14	2
+ar	15	26‎%‎
+ar	16	‏1,234.50 ¤
+ar	17	12 ألف
+ar	18	12346
+ar	19	3.00
+ar	20	 1,234.568
+ar	21	 03.14
+ar	22	50‎%‎
+ar	23	8
+ar	24	1 file
+ar	25	0 files
+ar	26	2 files
+ar	27	1.5 files
+ar	28	1,000,000 files
+ar	29	none
+ar	30	exactly one
+ar	31	3 few
+ar	32	5 few
+ar	33	21 many
+ar	34	22 many
+ar	35	25 many
+ar	36	101 other
+ar	37	2.5 other
+ar	38	two 2
+ar	39	zero 0
+ar	40	nobody
+ar	41	Ada
+ar	42	Ada and 1 other
+ar	43	Ada and 4 others
+ar	44	4 items
+ar	45	1 other
+ar	46	one: 1
+ar	47	4 and 4
+ar	48	1th
+ar	49	2th
+ar	50	3th
+ar	51	11th
+ar	52	23th
+ar	53	100th
+ar	54	she
+ar	55	he
+ar	56	they
+ar	57	she has 1 cat
+ar	58	they have 3 cats
+ar	59	no files
+ar	60	one file
+ar	61	2 files
+ar	62	no files
+ar	63	minus
+ar	64	zero
+ar	65	b
+ar	66	it's
+ar	67	{0} is literal
+ar	68	{0} {1} is literal
+ar	69	a ' b
+ar	70	the x's
+ar	71	'#' # is 3
+ar	72	it'
+ar	73	'
+ar	74	{
+ar	75	a|b
+ar	76	14‏/11‏/2023
+ar	77	14‏/11‏/2023
+ar	78	14 نوفمبر 2023
+ar	79	الثلاثاء، 14 نوفمبر 2023
+ar	80	14‏/11‏/2023
+ar	81	10:13 م
+ar	82	10:13:20 م
+ar	83	14 نوفمبر 2023
+ar	84	10:13 م
+ar	85	 2023-11-14
+ar	86	 00:00
+ar	87	14‏/11‏/2023
+ar	88	ERROR
+ar	89	ERROR
+ar	90	ERROR
+ar	91	ERROR
+ar	92	ERROR
+ar	93	ERROR
+ar	94	ERROR
+ar	95	ERROR
+ar	96	ERROR
+ar	97	ERROR
+ar	98	ERROR
+ar	99	0
+ar	100	two
+ar	101	1
+ar	102	0 and 50‎%‎
+ar	103	A x B 2 C 14‏/11‏/2023، 10:13 م

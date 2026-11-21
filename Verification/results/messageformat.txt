@@ -1,0 +1,26 @@
+== messageformat: 103 cases (Verification/messageformat-cases.txt) in every locale ==
+compared: 103000 lines. The same: 102925. Different: 75
+    ours:   az-IR	83	AP 1402 Aban 23
+    ICU4C:  az-IR	83	1402 Aban 23
+    ours:   kk-AF	83	Aban 23، 1402 AP
+    ICU4C:  kk-AF	83	1402 23- Aban
+    ours:   kk-IR	83	Aban 23، 1402 AP
+    ICU4C:  kk-IR	83	1402 23- Aban
+    ours:   ku-AM	11	2023-11-14 22:13
+    ICU4C:  ku-AM	11	11/14/23, 22:13
+    ours:   ku-AM	76	2023-11-14
+    ICU4C:  ku-AM	76	11/14/23
+    ours:   ku-AM	77	2023 M11 14
+    ICU4C:  ku-AM	77	Nov 14, 2023
+    ours:   ku-AM	78	2023 M11 14
+    ICU4C:  ku-AM	78	November 14, 2023
+    ours:   ku-AM	79	2023 M11 14, Tue
+    ICU4C:  ku-AM	79	Tuesday, November 14, 2023
+    ours:   ku-AM	80	2023 M11 14
+    ICU4C:  ku-AM	80	Nov 14, 2023
+    ours:   ku-AM	83	2023 M11 14
+    ICU4C:  ku-AM	83	Nov 14, 2023
+    ours:   ku-AM	87	2023-11-14
+    ICU4C:  ku-AM	87	11/14/23
+    ours:   ku-AM	103	A x B 2 C 2023-11-14 22:13
+    ICU4C:  ku-AM	103	A x B 2 C 11/14/23, 22:13

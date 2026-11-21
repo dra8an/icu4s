@@ -23,6 +23,7 @@ let package = Package(
         .library(name: "AlphabeticIndexes", targets: ["AlphabeticIndexes"]),
         .library(name: "CharsetDetection", targets: ["CharsetDetection"]),
         .library(name: "Gender", targets: ["Gender"]),
+        .library(name: "MessageFormats", targets: ["MessageFormats"]),
         .library(name: "Calendars", targets: ["Calendars"]),
         .library(name: "Numbers", targets: ["Numbers"]),
         .library(name: "CompactNumbers", targets: ["CompactNumbers"]),
@@ -83,6 +84,8 @@ let package = Package(
         .target(name: "CharsetDetection", dependencies: ["Core", "CData"]),
         // The gender of a list of persons (decision 138).
         .target(name: "Gender", dependencies: ["Core", "CData"]),
+        // Message formatting (decision 139).
+        .target(name: "MessageFormats", dependencies: ["Core", "CData", "Numbers", "NumberSkeletons", "Plurals", "DatePatterns", "Currencies", "CompactNumbers"]),
         // The search with a collator (decision 129): apart, so that an app that only compares does not get it.
         .target(name: "CollationSearch", dependencies: ["Core", "Collation"]),
         // The functions of the other calendars. An app adds this product when it names one of them.
@@ -131,11 +134,11 @@ let package = Package(
             dependencies: ["icu4s-data"]
         ),
         // For tests and for the comparison with ICU4C: the library on a data set that is loaded at run time.
-        .target(name: "TestSupport", dependencies: ["Core", "Gender", "CharsetDetection", "AlphabeticIndexes", "Spoof", "IDNA", "UnicodeSets", "UnicodeProperties", "Bidi", "Collation", "CaseMapping", "Segmentation", "Normalization", "Lists", "DatePatterns", "Calendars", "Dates", "DateTimeFormats", "DateIntervals", "Numbers", "CompactNumbers", "Currencies", "NumberSkeletons", "NumberRanges", "RuleNumbers", "Units", "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters", "DataKit"]),
+        .target(name: "TestSupport", dependencies: ["Core", "MessageFormats", "Gender", "CharsetDetection", "AlphabeticIndexes", "Spoof", "IDNA", "UnicodeSets", "UnicodeProperties", "Bidi", "Collation", "CaseMapping", "Segmentation", "Normalization", "Lists", "DatePatterns", "Calendars", "Dates", "DateTimeFormats", "DateIntervals", "Numbers", "CompactNumbers", "Currencies", "NumberSkeletons", "NumberRanges", "RuleNumbers", "Units", "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters", "DataKit"]),
         // Prints what the library gives, in the form of the ICU4C programs of Verification/oracle.
-        .executableTarget(name: "icu4s-verify", dependencies: ["Core", "Gender", "CharsetDetection", "AlphabeticIndexes", "Spoof", "IDNA", "UnicodeSets", "UnicodeProperties", "Bidi", "Collation", "CaseMapping", "Segmentation", "Normalization", "Lists", "DatePatterns", "Dates", "DateTimeFormats", "Numbers", "CompactNumbers", "Currencies", "NumberSkeletons", "NumberRanges", "Units", "MeasureUnits", "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters", "TestSupport", "Plurals"]),
+        .executableTarget(name: "icu4s-verify", dependencies: ["Core", "MessageFormats", "Gender", "CharsetDetection", "AlphabeticIndexes", "Spoof", "IDNA", "UnicodeSets", "UnicodeProperties", "Bidi", "Collation", "CaseMapping", "Segmentation", "Normalization", "Lists", "DatePatterns", "Dates", "DateTimeFormats", "Numbers", "CompactNumbers", "Currencies", "NumberSkeletons", "NumberRanges", "Units", "MeasureUnits", "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters", "TestSupport", "Plurals"]),
         .testTarget(name: "DataKitTests", dependencies: ["DataKit"]),
         .testTarget(name: "LibraryTests", dependencies: ["Core", "Collation", "CaseMapping", "Segmentation", "Normalization", "Lists", "DatePatterns", "Dates", "DateTimeFormats", "Numbers", "CompactNumbers", "Currencies", "NumberSkeletons", "NumberRanges", "RuleNumbers", "Units", "MeasureUnits", "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters", "DataKit", "TestSupport", "Plurals"]),
-        .testTarget(name: "PortedTests", dependencies: ["Core", "Gender", "CharsetDetection", "AlphabeticIndexes", "Spoof", "IDNA", "UnicodeSets", "UnicodeProperties", "Bidi", "CollationSearch", "Collation", "CaseMapping", "Segmentation", "Normalization", "Lists", "DatePatterns", "Dates", "DateTimeFormats", "Numbers", "CompactNumbers", "Currencies", "NumberSkeletons", "NumberRanges", "RuleNumbers", "Units", "MeasureUnits", "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters", "DataKit", "TestSupport"]),
+        .testTarget(name: "PortedTests", dependencies: ["Core", "MessageFormats", "Gender", "CharsetDetection", "AlphabeticIndexes", "Spoof", "IDNA", "UnicodeSets", "UnicodeProperties", "Bidi", "CollationSearch", "Collation", "CaseMapping", "Segmentation", "Normalization", "Lists", "DatePatterns", "Dates", "DateTimeFormats", "Numbers", "CompactNumbers", "Currencies", "NumberSkeletons", "NumberRanges", "RuleNumbers", "Units", "MeasureUnits", "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters", "DataKit", "TestSupport"]),
     ]
 )

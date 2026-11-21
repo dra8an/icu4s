@@ -15,6 +15,7 @@ import Spoof
 import AlphabeticIndexes
 import CharsetDetection
 import Gender
+import MessageFormats
 import UnicodeProperties
 import DatePatterns
 import DataKit
@@ -114,6 +115,11 @@ public final class LoadedData: @unchecked Sendable {
     }
     public var charsetDetectionData: CharsetDetectionData { CharsetDetectionData(table: UnsafePointer(tables["charsetdetection"]!), locales: UnsafePointer(list)) }
     public var genderData: GenderData { GenderData(table: UnsafePointer(tables["gender"]!), locales: UnsafePointer(list)) }
+    public var messageFormatData: MessageFormatData {
+        MessageFormatData(names: UnsafePointer(tables["dates/names"]!), patterns: UnsafePointer(tables["dates/patterns"]!), numbers: UnsafePointer(tables["numbers"]!),
+                          regions: UnsafePointer(tables["regions/preferences"]!), currencies: UnsafePointer(tables["currencies"]!),
+                          plurals: UnsafePointer(tables["plurals"]!), compact: UnsafePointer(tables["numbers/compact"]!), locales: UnsafePointer(list))
+    }
     public var spoofData: SpoofData { SpoofData(spoof: UnsafePointer(tables["spoof"]!), normalization: UnsafePointer(tables["normalization"]!), locales: UnsafePointer(list)) }
     public var idnaData: IDNAData { IDNAData(idna: UnsafePointer(tables["idna"]!), normalization: UnsafePointer(tables["normalization"]!), locales: UnsafePointer(list)) }
     public var bidiData: BidiData { BidiData(table: UnsafePointer(tables["bidi"]!), locales: UnsafePointer(list)) }

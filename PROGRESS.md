@@ -472,7 +472,7 @@ The user's instructions: the areas of ICU4C that are not started, each in a modu
 - [x] M5 (2026-11-21, decision 136). The alphabetic index: the module `AlphabeticIndexes`, ICU4C's buckets of each locale as data (the kind `alphaindex`, 125 KB). 58,000 lines against ICU4C: the same. A collation finding (Hangul after a contraction) documented.
 - [x] M6 (2026-11-21, decision 137). Charset detection ported from ICU4C in the module `CharsetDetection`, ICU4C's tables as the kind `charsetdetection` (12 KB). 4,686 lines against ICU4C: the same. An app: +52 KB.
 - [x] M7 (2026-11-21, decision 138). The gender of lists: the module `Gender`, the kind `gender` (CLDR's genderList). 18,000 lines against ICU4C: the same.
-- [ ] M8. Message formatting.
+- [x] M8 (2026-11-21, decision 139). MessageFormat (ICU4C's first) ported in the module `MessageFormats`, on the existing number, plural and date modules. 103,000 lines against ICU4C: the same but 75 (decision 93's identifiers, the existing date code). MessageFormat 2 not built (a question).
 - [ ] M9. Transliteration.
 - [ ] M10. Regular expressions.
 - [ ] M11. The areas not applicable by design, in the audit.

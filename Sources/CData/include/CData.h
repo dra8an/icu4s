@@ -217,6 +217,10 @@ static inline icu4s_charset_detection_data icu4s_charset_detection_data_table(vo
 typedef struct ICU4S_NAME("GenderData") icu4s_gender_data { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_gender_data;
 static inline icu4s_gender_data icu4s_gender_data_table(void) ICU4S_NAME("getter:GenderData.table()") { icu4s_gender_data value = { icu4s_gender_v1, icu4s_locales_v1 }; return value; }
 
+// Message formatting: numbers, plurals, dates, currencies: dates/names, dates/patterns, numbers, regions/preferences, currencies, plurals, numbers/compact.
+typedef struct ICU4S_NAME("MessageFormatData") icu4s_message_format_data { const uint8_t * _Nonnull names; const uint8_t * _Nonnull patterns; const uint8_t * _Nonnull numbers; const uint8_t * _Nonnull regions; const uint8_t * _Nonnull currencies; const uint8_t * _Nonnull plurals; const uint8_t * _Nonnull compact; const uint8_t * _Nonnull locales; } icu4s_message_format_data;
+static inline icu4s_message_format_data icu4s_message_format_data_tables(void) ICU4S_NAME("getter:MessageFormatData.tables()") { icu4s_message_format_data value = { icu4s_dates_names_v1, icu4s_dates_patterns_v1, icu4s_numbers_v1, icu4s_regions_preferences_v1, icu4s_currencies_v1, icu4s_plurals_v1, icu4s_numbers_compact_v1, icu4s_locales_v1 }; return value; }
+
 // The alphabetic index: buckets of names: alphaindex, collation, normalization.
 typedef struct ICU4S_NAME("AlphabeticIndexData") icu4s_alphabetic_index_data { const uint8_t * _Nonnull buckets; const uint8_t * _Nonnull collation; const uint8_t * _Nonnull normalization; const uint8_t * _Nonnull locales; } icu4s_alphabetic_index_data;
 static inline icu4s_alphabetic_index_data icu4s_alphabetic_index_data_tables(void) ICU4S_NAME("getter:AlphabeticIndexData.tables()") { icu4s_alphabetic_index_data value = { icu4s_alphaindex_v1, icu4s_collation_v1, icu4s_normalization_v1, icu4s_locales_v1 }; return value; }

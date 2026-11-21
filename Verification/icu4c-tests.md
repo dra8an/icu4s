@@ -270,6 +270,16 @@ The comparison with ICU4C: `Scripts/verify-icu4c.sh charsetdetection`.
 
 The comparison with ICU4C: `Scripts/verify-icu4c.sh gender`.
 
+### MessageFormat (2026-11-21, decision 139)
+
+| File | What | Status |
+|---|---|---|
+| `tmsgfmt.cpp`, `msfmrgts.cpp`, `cmsgtst.c` | MessageFormat | in part (`MessageFormatTest`: TestPattern, a golden file of ICU4C in 4 locales); the comparison covers the syntax and the argument types in every locale; not built: spellout/ordinal/duration, setFormat, parsing |
+| `selfmts.cpp`, `tchcfmt.cpp`, `plurfmts.cpp` | SelectFormat, ChoiceFormat, PluralFormat as classes | covered inside MessageFormat (the sub-message choice); the classes are not built on their own |
+| `messageformat2test.cpp` | MessageFormat 2 | not built (decision 139) |
+
+The comparison with ICU4C: `Scripts/verify-icu4c.sh messageformat`.
+
 ### Converters
 
 Compared with ICU4C itself (`Scripts/verify-icu4c.sh converters`): the tables of all 190 converters with a mapping table, made by the data build from ICU4C's mapping files, are byte for byte the .cnv files of ICU4C (5,121,628 bytes); the 20 converters with no data (UTF-8, CESU-8, ISO-8859-1, US-ASCII, UTF-16 and UTF-32 in all their forms, UTF-7, IMAP-mailbox-name, BOCU-1, SCSU): 767,826 conversions (to Unicode and from it; texts in many scripts, bytes that are not valid, surrogates with no partner, what ICU4C itself wrote and the same damaged; 9 or 12 callbacks; all at once with offsets, and in pieces), all the same. The 190 converters with a mapping table, from the full data, and 5 of them with the option swaplfnl: 6,802,890 conversions in the same way, all the same. The 36 converters with states (HZ; ISO-2022-JP 0 to 4, -KR 0 and 1, -CN 0 to 2; LMBCS 1 to 19, with locales; ISCII 0 to 8; compound text): 1,359,702 conversions, all the same. The Unicode sets (`ucnv_getUnicodeSet`, roundtrip and with fallbacks) of all of them, code points and strings: all the same. The names: the alias table of the data build is byte for byte ICU4C's `cnvalias.icu`; 7,284 names (each name of `convrtrs.txt` and forms of it) give the same canonical name, aliases, names in each standard and converter of `ucnv_open` with options, with none left out.

@@ -137,6 +137,10 @@ occur in ordinary text; ICU4C gives the decomposed form the same key as icu4s. T
 with ICU4C's keys of its boundaries. Not fixed: the run did not change existing modules (Docs: "Collation fast Latin bug
 2026-11-20", second finding).
 
+## MessageFormat (decision 139)
+
+`Scripts/verify-icu4c.sh messageformat` (103 cases in every locale): 75 lines differ. 68 are in the 7 identifiers of decision 93 (the date and compact number data of those identifiers). 7 come from the existing date code, which the run did not change: the skeleton yMMMd in the Persian calendar (az-IR, kk-AF, kk-IR, ku-IR, uz-AF, uz-Arab-AF: icu4s's pattern has the era, "AP 1402 Aban 23"; ICU4C's "1402 Aban 23"), and the skeleton jmm in root (icu4s 24 hours "22:13", ICU4C "10:13 PM").
+
 ## 3. Not yet done
 
 | What | Why |
