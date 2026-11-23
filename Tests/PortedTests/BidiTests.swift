@@ -29,7 +29,8 @@ private func expected(_ levels: [UInt8], _ order: [Int], _ removed: [Bool]) -> (
 @Suite struct BiDiConformanceTest {
     /// TestBidiTest: BidiTest.txt, sequences of bidi classes with the paragraph levels to try (1 auto, 2 LTR, 4 RTL).
     @Test func TestBidiTest() {
-        let names: [String: BidiClass] = ["L": .L, "R": .R, "EN": .EN, "ES": .ES, "ET": .ET, "AN": .AN, "CS": .CS, "B": .B, "S": .S, "WS": .WS,
+        // Bidi's own classes, not CData's BidiClass (the values of the property Bidi_Class).
+        let names: [String: Bidi.BidiClass] = ["L": .L, "R": .R, "EN": .EN, "ES": .ES, "ET": .ET, "AN": .AN, "CS": .CS, "B": .B, "S": .S, "WS": .WS,
                                           "ON": .ON, "LRE": .LRE, "LRO": .LRO, "AL": .AL, "RLE": .RLE, "RLO": .RLO, "PDF": .PDF, "NSM": .NSM,
                                           "BN": .BN, "FSI": .FSI, "LRI": .LRI, "RLI": .RLI, "PDI": .PDI]
         var levelsLine = "", orderLine = "", checked = 0, failures = 0

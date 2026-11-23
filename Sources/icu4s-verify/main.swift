@@ -404,7 +404,7 @@ case "properties":
             value = { ages.age($0).map { "\($0.major).\($0.minor)" } ?? "" }
         default:
             let extensions = ScriptExtensions(table, list, kind: code, name: kind)
-            value = { extensions.scripts($0).map { $0.map(String.init).joined(separator: " ") } ?? "" }
+            value = { extensions.scriptCodes($0).map { $0.map(String.init).joined(separator: " ") } ?? "" }
         }
         var parts: [String] = [], start: UInt32 = 0, current = value(0)
         for c in UInt32(1)...0x110000 {

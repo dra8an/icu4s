@@ -5,6 +5,9 @@
 
 #define ICU4S_NAME(name) __attribute__((swift_name(name)))
 
+// The values of the enumerated Unicode properties as C enums (decision 146; DataBuild/kind_properties.py).
+#include "PropertyValues.h"
+
 // A value below refers to the symbols of its data. Its function is inline, so the references
 // are in the object file of the code that uses the value, not in the library.
 

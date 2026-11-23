@@ -115,6 +115,26 @@ public struct CodePointMap: @unchecked Sendable {
     }
 }
 
+/// The values of an enumerated property as its type (`EnumeratedProperty.script.value("α") == .greek`; decision 146):
+/// ICU4X's typed values, as the open C enums of CData's PropertyValues.h with ICU4C's numbers (`Script.greek.rawValue`
+/// is 14). A value that a later Unicode adds is a new case; a switch over them needs `@unknown default`.
+public struct PropertyMap<Value: RawRepresentable & Sendable>: Sendable where Value.RawValue == Int32 {
+    /// The map with ICU4C's numbers.
+    public let raw: CodePointMap
+
+    @usableFromInline
+    package init(_ raw: CodePointMap) { self.raw = raw }
+
+    /// The value of a code point.
+    @inline(__always)
+    public func value(_ c: UInt32) -> Value { Value(rawValue: Int32(raw.value(c)))! }
+
+    public func value(_ scalar: Unicode.Scalar) -> Value { value(scalar.value) }
+
+    /// The ranges of code points with a value (a walk over all code points).
+    public func ranges(of wanted: Value) -> [ClosedRange<UInt32>] { raw.ranges(of: Int(wanted.rawValue)) }
+}
+
 /// The numeric values of code points (ICU4C's u_getNumericValue).
 public struct NumericValues: @unchecked Sendable {
     let trie: CompactTrie
@@ -145,8 +165,11 @@ public struct ScriptExtensions: @unchecked Sendable {
         trie = CompactTrie(rootValue(table, locales, kind: kind, name: name))
     }
 
-    /// The scripts of a code point's Script_Extensions (UScriptCode values); nil when they are only its Script.
-    public func scripts(_ c: UInt32) -> [Int]? {
+    /// The scripts of a code point's Script_Extensions; nil when they are only its Script.
+    public func scripts(_ c: UInt32) -> [Script]? { scriptCodes(c)?.map { Script(rawValue: Int32($0))! } }
+
+    /// The scripts of a code point's Script_Extensions as UScriptCode values; nil when they are only its Script.
+    package func scriptCodes(_ c: UInt32) -> [Int]? {
         let value = trie.value(c)
         guard value != 0 else { return nil }
         var units: [UInt32] = []

@@ -34,6 +34,9 @@ print(try! UnicodeSet(pattern: "[[:L:]&[:Greek:]]").count)
 let pattern = CommandLine.arguments.count > 3 ? CommandLine.arguments[3] : "[:Lu:]"
 print(try! UnicodeSet(pattern: pattern).count)
 ''', []),
+    "property": (["UnicodeProperties"], '''import UnicodeProperties
+print(BinaryProperty.whiteSpace.contains(" "), EnumeratedProperty.generalCategory.value("A") == .uppercaseLetter)
+''', []),
     "translit-greek": (["Transliteration"], '''import Transliteration
 print(try! Transliterator("Greek-Latin").transliterate("Ελληνικά Αθήνα"))
 ''', ["Greek-Latin"]),

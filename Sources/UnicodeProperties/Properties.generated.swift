@@ -271,59 +271,59 @@ public enum BinaryProperty {
 /// The enumerated properties of ICU4C (u_getIntPropertyValue): the value of each code point, with ICU4C's numbers.
 public enum EnumeratedProperty {
     /// Bidi_Class (bc; ICU4C's UProperty 4096).
-    public static var bidiClass: CodePointMap { @_alwaysEmitIntoClient get { CodePointMap(PropertyBidiClass.table.table, PropertyBidiClass.table.locales, kind: 176, name: "properties/bc", property: 4096) } }
+    public static var bidiClass: PropertyMap<BidiClass> { @_alwaysEmitIntoClient get { PropertyMap(CodePointMap(PropertyBidiClass.table.table, PropertyBidiClass.table.locales, kind: 176, name: "properties/bc", property: 4096)) } }
     /// Block (blk; ICU4C's UProperty 4097).
-    public static var block: CodePointMap { @_alwaysEmitIntoClient get { CodePointMap(PropertyBlock.table.table, PropertyBlock.table.locales, kind: 177, name: "properties/blk", property: 4097) } }
+    public static var block: PropertyMap<Block> { @_alwaysEmitIntoClient get { PropertyMap(CodePointMap(PropertyBlock.table.table, PropertyBlock.table.locales, kind: 177, name: "properties/blk", property: 4097)) } }
     /// Canonical_Combining_Class (ccc; ICU4C's UProperty 4098).
-    public static var canonicalCombiningClass: CodePointMap { @_alwaysEmitIntoClient get { CodePointMap(PropertyCanonicalCombiningClass.table.table, PropertyCanonicalCombiningClass.table.locales, kind: 178, name: "properties/ccc", property: 4098) } }
+    public static var canonicalCombiningClass: PropertyMap<CanonicalCombiningClass> { @_alwaysEmitIntoClient get { PropertyMap(CodePointMap(PropertyCanonicalCombiningClass.table.table, PropertyCanonicalCombiningClass.table.locales, kind: 178, name: "properties/ccc", property: 4098)) } }
     /// Decomposition_Type (dt; ICU4C's UProperty 4099).
-    public static var decompositionType: CodePointMap { @_alwaysEmitIntoClient get { CodePointMap(PropertyDecompositionType.table.table, PropertyDecompositionType.table.locales, kind: 179, name: "properties/dt", property: 4099) } }
+    public static var decompositionType: PropertyMap<DecompositionType> { @_alwaysEmitIntoClient get { PropertyMap(CodePointMap(PropertyDecompositionType.table.table, PropertyDecompositionType.table.locales, kind: 179, name: "properties/dt", property: 4099)) } }
     /// East_Asian_Width (ea; ICU4C's UProperty 4100).
-    public static var eastAsianWidth: CodePointMap { @_alwaysEmitIntoClient get { CodePointMap(PropertyEastAsianWidth.table.table, PropertyEastAsianWidth.table.locales, kind: 180, name: "properties/ea", property: 4100) } }
+    public static var eastAsianWidth: PropertyMap<EastAsianWidth> { @_alwaysEmitIntoClient get { PropertyMap(CodePointMap(PropertyEastAsianWidth.table.table, PropertyEastAsianWidth.table.locales, kind: 180, name: "properties/ea", property: 4100)) } }
     /// General_Category (gc; ICU4C's UProperty 4101).
-    public static var generalCategory: CodePointMap { @_alwaysEmitIntoClient get { CodePointMap(PropertyGeneralCategory.table.table, PropertyGeneralCategory.table.locales, kind: 181, name: "properties/gc", property: 4101) } }
+    public static var generalCategory: PropertyMap<GeneralCategory> { @_alwaysEmitIntoClient get { PropertyMap(CodePointMap(PropertyGeneralCategory.table.table, PropertyGeneralCategory.table.locales, kind: 181, name: "properties/gc", property: 4101)) } }
     /// Joining_Group (jg; ICU4C's UProperty 4102).
-    public static var joiningGroup: CodePointMap { @_alwaysEmitIntoClient get { CodePointMap(PropertyJoiningGroup.table.table, PropertyJoiningGroup.table.locales, kind: 182, name: "properties/jg", property: 4102) } }
+    public static var joiningGroup: PropertyMap<JoiningGroup> { @_alwaysEmitIntoClient get { PropertyMap(CodePointMap(PropertyJoiningGroup.table.table, PropertyJoiningGroup.table.locales, kind: 182, name: "properties/jg", property: 4102)) } }
     /// Joining_Type (jt; ICU4C's UProperty 4103).
-    public static var joiningType: CodePointMap { @_alwaysEmitIntoClient get { CodePointMap(PropertyJoiningType.table.table, PropertyJoiningType.table.locales, kind: 183, name: "properties/jt", property: 4103) } }
+    public static var joiningType: PropertyMap<JoiningType> { @_alwaysEmitIntoClient get { PropertyMap(CodePointMap(PropertyJoiningType.table.table, PropertyJoiningType.table.locales, kind: 183, name: "properties/jt", property: 4103)) } }
     /// Line_Break (lb; ICU4C's UProperty 4104).
-    public static var lineBreak: CodePointMap { @_alwaysEmitIntoClient get { CodePointMap(PropertyLineBreak.table.table, PropertyLineBreak.table.locales, kind: 184, name: "properties/lb", property: 4104) } }
+    public static var lineBreak: PropertyMap<LineBreak> { @_alwaysEmitIntoClient get { PropertyMap(CodePointMap(PropertyLineBreak.table.table, PropertyLineBreak.table.locales, kind: 184, name: "properties/lb", property: 4104)) } }
     /// Numeric_Type (nt; ICU4C's UProperty 4105).
-    public static var numericType: CodePointMap { @_alwaysEmitIntoClient get { CodePointMap(PropertyNumericType.table.table, PropertyNumericType.table.locales, kind: 185, name: "properties/nt", property: 4105) } }
+    public static var numericType: PropertyMap<NumericType> { @_alwaysEmitIntoClient get { PropertyMap(CodePointMap(PropertyNumericType.table.table, PropertyNumericType.table.locales, kind: 185, name: "properties/nt", property: 4105)) } }
     /// Script (sc; ICU4C's UProperty 4106).
-    public static var script: CodePointMap { @_alwaysEmitIntoClient get { CodePointMap(PropertyScript.table.table, PropertyScript.table.locales, kind: 186, name: "properties/sc", property: 4106) } }
+    public static var script: PropertyMap<Script> { @_alwaysEmitIntoClient get { PropertyMap(CodePointMap(PropertyScript.table.table, PropertyScript.table.locales, kind: 186, name: "properties/sc", property: 4106)) } }
     /// Hangul_Syllable_Type (hst; ICU4C's UProperty 4107).
-    public static var hangulSyllableType: CodePointMap { @_alwaysEmitIntoClient get { CodePointMap(PropertyHangulSyllableType.table.table, PropertyHangulSyllableType.table.locales, kind: 187, name: "properties/hst", property: 4107) } }
+    public static var hangulSyllableType: PropertyMap<HangulSyllableType> { @_alwaysEmitIntoClient get { PropertyMap(CodePointMap(PropertyHangulSyllableType.table.table, PropertyHangulSyllableType.table.locales, kind: 187, name: "properties/hst", property: 4107)) } }
     /// NFD_Quick_Check (NFD_QC; ICU4C's UProperty 4108).
-    public static var nfdQuickCheck: CodePointMap { @_alwaysEmitIntoClient get { CodePointMap(PropertyNfdQuickCheck.table.table, PropertyNfdQuickCheck.table.locales, kind: 188, name: "properties/NFD_QC", property: 4108) } }
+    public static var nfdQuickCheck: PropertyMap<NormalizationQuickCheck> { @_alwaysEmitIntoClient get { PropertyMap(CodePointMap(PropertyNfdQuickCheck.table.table, PropertyNfdQuickCheck.table.locales, kind: 188, name: "properties/NFD_QC", property: 4108)) } }
     /// NFKD_Quick_Check (NFKD_QC; ICU4C's UProperty 4109).
-    public static var nfkdQuickCheck: CodePointMap { @_alwaysEmitIntoClient get { CodePointMap(PropertyNfkdQuickCheck.table.table, PropertyNfkdQuickCheck.table.locales, kind: 189, name: "properties/NFKD_QC", property: 4109) } }
+    public static var nfkdQuickCheck: PropertyMap<NormalizationQuickCheck> { @_alwaysEmitIntoClient get { PropertyMap(CodePointMap(PropertyNfkdQuickCheck.table.table, PropertyNfkdQuickCheck.table.locales, kind: 189, name: "properties/NFKD_QC", property: 4109)) } }
     /// NFC_Quick_Check (NFC_QC; ICU4C's UProperty 4110).
-    public static var nfcQuickCheck: CodePointMap { @_alwaysEmitIntoClient get { CodePointMap(PropertyNfcQuickCheck.table.table, PropertyNfcQuickCheck.table.locales, kind: 190, name: "properties/NFC_QC", property: 4110) } }
+    public static var nfcQuickCheck: PropertyMap<NormalizationQuickCheck> { @_alwaysEmitIntoClient get { PropertyMap(CodePointMap(PropertyNfcQuickCheck.table.table, PropertyNfcQuickCheck.table.locales, kind: 190, name: "properties/NFC_QC", property: 4110)) } }
     /// NFKC_Quick_Check (NFKC_QC; ICU4C's UProperty 4111).
-    public static var nfkcQuickCheck: CodePointMap { @_alwaysEmitIntoClient get { CodePointMap(PropertyNfkcQuickCheck.table.table, PropertyNfkcQuickCheck.table.locales, kind: 191, name: "properties/NFKC_QC", property: 4111) } }
+    public static var nfkcQuickCheck: PropertyMap<NormalizationQuickCheck> { @_alwaysEmitIntoClient get { PropertyMap(CodePointMap(PropertyNfkcQuickCheck.table.table, PropertyNfkcQuickCheck.table.locales, kind: 191, name: "properties/NFKC_QC", property: 4111)) } }
     /// Lead_Canonical_Combining_Class (lccc; ICU4C's UProperty 4112).
-    public static var leadCanonicalCombiningClass: CodePointMap { @_alwaysEmitIntoClient get { CodePointMap(PropertyLeadCanonicalCombiningClass.table.table, PropertyLeadCanonicalCombiningClass.table.locales, kind: 192, name: "properties/lccc", property: 4112) } }
+    public static var leadCanonicalCombiningClass: PropertyMap<CanonicalCombiningClass> { @_alwaysEmitIntoClient get { PropertyMap(CodePointMap(PropertyLeadCanonicalCombiningClass.table.table, PropertyLeadCanonicalCombiningClass.table.locales, kind: 192, name: "properties/lccc", property: 4112)) } }
     /// Trail_Canonical_Combining_Class (tccc; ICU4C's UProperty 4113).
-    public static var trailCanonicalCombiningClass: CodePointMap { @_alwaysEmitIntoClient get { CodePointMap(PropertyTrailCanonicalCombiningClass.table.table, PropertyTrailCanonicalCombiningClass.table.locales, kind: 193, name: "properties/tccc", property: 4113) } }
+    public static var trailCanonicalCombiningClass: PropertyMap<CanonicalCombiningClass> { @_alwaysEmitIntoClient get { PropertyMap(CodePointMap(PropertyTrailCanonicalCombiningClass.table.table, PropertyTrailCanonicalCombiningClass.table.locales, kind: 193, name: "properties/tccc", property: 4113)) } }
     /// Grapheme_Cluster_Break (GCB; ICU4C's UProperty 4114).
-    public static var graphemeClusterBreak: CodePointMap { @_alwaysEmitIntoClient get { CodePointMap(PropertyGraphemeClusterBreak.table.table, PropertyGraphemeClusterBreak.table.locales, kind: 194, name: "properties/GCB", property: 4114) } }
+    public static var graphemeClusterBreak: PropertyMap<GraphemeClusterBreak> { @_alwaysEmitIntoClient get { PropertyMap(CodePointMap(PropertyGraphemeClusterBreak.table.table, PropertyGraphemeClusterBreak.table.locales, kind: 194, name: "properties/GCB", property: 4114)) } }
     /// Sentence_Break (SB; ICU4C's UProperty 4115).
-    public static var sentenceBreak: CodePointMap { @_alwaysEmitIntoClient get { CodePointMap(PropertySentenceBreak.table.table, PropertySentenceBreak.table.locales, kind: 195, name: "properties/SB", property: 4115) } }
+    public static var sentenceBreak: PropertyMap<SentenceBreak> { @_alwaysEmitIntoClient get { PropertyMap(CodePointMap(PropertySentenceBreak.table.table, PropertySentenceBreak.table.locales, kind: 195, name: "properties/SB", property: 4115)) } }
     /// Word_Break (WB; ICU4C's UProperty 4116).
-    public static var wordBreak: CodePointMap { @_alwaysEmitIntoClient get { CodePointMap(PropertyWordBreak.table.table, PropertyWordBreak.table.locales, kind: 196, name: "properties/WB", property: 4116) } }
+    public static var wordBreak: PropertyMap<WordBreak> { @_alwaysEmitIntoClient get { PropertyMap(CodePointMap(PropertyWordBreak.table.table, PropertyWordBreak.table.locales, kind: 196, name: "properties/WB", property: 4116)) } }
     /// Bidi_Paired_Bracket_Type (bpt; ICU4C's UProperty 4117).
-    public static var bidiPairedBracketType: CodePointMap { @_alwaysEmitIntoClient get { CodePointMap(PropertyBidiPairedBracketType.table.table, PropertyBidiPairedBracketType.table.locales, kind: 197, name: "properties/bpt", property: 4117) } }
+    public static var bidiPairedBracketType: PropertyMap<BidiPairedBracketType> { @_alwaysEmitIntoClient get { PropertyMap(CodePointMap(PropertyBidiPairedBracketType.table.table, PropertyBidiPairedBracketType.table.locales, kind: 197, name: "properties/bpt", property: 4117)) } }
     /// Indic_Positional_Category (InPC; ICU4C's UProperty 4118).
-    public static var indicPositionalCategory: CodePointMap { @_alwaysEmitIntoClient get { CodePointMap(PropertyIndicPositionalCategory.table.table, PropertyIndicPositionalCategory.table.locales, kind: 198, name: "properties/InPC", property: 4118) } }
+    public static var indicPositionalCategory: PropertyMap<IndicPositionalCategory> { @_alwaysEmitIntoClient get { PropertyMap(CodePointMap(PropertyIndicPositionalCategory.table.table, PropertyIndicPositionalCategory.table.locales, kind: 198, name: "properties/InPC", property: 4118)) } }
     /// Indic_Syllabic_Category (InSC; ICU4C's UProperty 4119).
-    public static var indicSyllabicCategory: CodePointMap { @_alwaysEmitIntoClient get { CodePointMap(PropertyIndicSyllabicCategory.table.table, PropertyIndicSyllabicCategory.table.locales, kind: 199, name: "properties/InSC", property: 4119) } }
+    public static var indicSyllabicCategory: PropertyMap<IndicSyllabicCategory> { @_alwaysEmitIntoClient get { PropertyMap(CodePointMap(PropertyIndicSyllabicCategory.table.table, PropertyIndicSyllabicCategory.table.locales, kind: 199, name: "properties/InSC", property: 4119)) } }
     /// Vertical_Orientation (vo; ICU4C's UProperty 4120).
-    public static var verticalOrientation: CodePointMap { @_alwaysEmitIntoClient get { CodePointMap(PropertyVerticalOrientation.table.table, PropertyVerticalOrientation.table.locales, kind: 200, name: "properties/vo", property: 4120) } }
+    public static var verticalOrientation: PropertyMap<VerticalOrientation> { @_alwaysEmitIntoClient get { PropertyMap(CodePointMap(PropertyVerticalOrientation.table.table, PropertyVerticalOrientation.table.locales, kind: 200, name: "properties/vo", property: 4120)) } }
     /// Identifier_Status (ID_Status; ICU4C's UProperty 4121).
-    public static var identifierStatus: CodePointMap { @_alwaysEmitIntoClient get { CodePointMap(PropertyIdentifierStatus.table.table, PropertyIdentifierStatus.table.locales, kind: 201, name: "properties/ID_Status", property: 4121) } }
+    public static var identifierStatus: PropertyMap<IdentifierStatus> { @_alwaysEmitIntoClient get { PropertyMap(CodePointMap(PropertyIdentifierStatus.table.table, PropertyIdentifierStatus.table.locales, kind: 201, name: "properties/ID_Status", property: 4121)) } }
     /// Indic_Conjunct_Break (InCB; ICU4C's UProperty 4122).
-    public static var indicConjunctBreak: CodePointMap { @_alwaysEmitIntoClient get { CodePointMap(PropertyIndicConjunctBreak.table.table, PropertyIndicConjunctBreak.table.locales, kind: 202, name: "properties/InCB", property: 4122) } }
+    public static var indicConjunctBreak: PropertyMap<IndicConjunctBreak> { @_alwaysEmitIntoClient get { PropertyMap(CodePointMap(PropertyIndicConjunctBreak.table.table, PropertyIndicConjunctBreak.table.locales, kind: 202, name: "properties/InCB", property: 4122)) } }
 }
 
 extension NumericValues {

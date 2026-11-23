@@ -473,7 +473,7 @@ struct PatternParser {
             for c in UInt32(0)...0x110000 {
                 var inside = false
                 if c <= 0x10FFFF {
-                    if let scripts = extensions.scripts(c) { inside = scripts.contains(wanted) } else { inside = m.value(c) == wanted }
+                    if let scripts = extensions.scriptCodes(c) { inside = scripts.contains(wanted) } else { inside = m.value(c) == wanted }
                 }
                 if inside, start == nil { start = c }
                 if !inside, let s = start { set.insert(s...(c - 1)); start = nil }

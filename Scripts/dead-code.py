@@ -62,7 +62,7 @@ let text = BidiResolver().resolve("abc \\u{05D0}\\u{05D1} (1)", direction: .auto
 print(text.reordered(0..<text.count))
 '''),
     "property": (["UnicodeProperties"], '''import UnicodeProperties
-print(BinaryProperty.whiteSpace.contains(" "), EnumeratedProperty.generalCategory.value("A"))
+print(BinaryProperty.whiteSpace.contains(" "), EnumeratedProperty.generalCategory.value("A") == .uppercaseLetter)
 '''),
     "unicodeset": (["UnicodeSets"], '''import UnicodeSets
 print(try! UnicodeSet(pattern: "[[:L:]&[:Greek:]]").count)

@@ -61,6 +61,30 @@ private let names: PropertyNames = {
         #expect(numbers.value(0xBD) == 0.5 && numbers.value(0x661) == 1 && numbers.value(0x41) == nil)
         let x = kind("properties/scx")
         let extensions = ScriptExtensions(x.table, x.locales, kind: x.code, name: "properties/scx")
-        #expect(extensions.scripts(0x640)?.contains(2) == true && extensions.scripts(0x41) == nil)   // U+0640 ARABIC TATWEEL: Arab, Syrc, ...
+        #expect(extensions.scripts(0x640)?.contains(.arabic) == true && extensions.scripts(0x41) == nil)   // U+0640 ARABIC TATWEEL: Arab, Syrc, ...
+    }
+
+    /// The typed values (decision 146): the generated constants have ICU4C's numbers (its C headers uchar.h and
+    /// uscript.h), and a typed map gives them.
+    @Test func typedValues() {
+        #expect(GeneralCategory.uppercaseLetter.rawValue == 1 && GeneralCategory.decimalNumber.rawValue == 9)   // U_UPPERCASE_LETTER, U_DECIMAL_DIGIT_NUMBER
+        #expect(Script.arabic.rawValue == 2 && Script.greek.rawValue == 14 && Script.han.rawValue == 17)       // USCRIPT_ARABIC, _GREEK, _HAN
+        #expect(Block.basicLatin.rawValue == 1 && Block.greekAndCoptic.rawValue == 8)                         // UBLOCK_BASIC_LATIN, UBLOCK_GREEK
+        #expect(LineBreak.alphabetic.rawValue == 2 && LineBreak.ideographic.rawValue == 14)                   // U_LB_ALPHABETIC, U_LB_IDEOGRAPHIC
+        #expect(WordBreak.aLetter.rawValue == 1 && GraphemeClusterBreak.extend.rawValue == 3)                 // U_WB_ALETTER, U_GCB_EXTEND
+        #expect(NormalizationQuickCheck.maybe.rawValue == 2 && CanonicalCombiningClass.virama.rawValue == 9)
+        func map<V: RawRepresentable & Sendable>(_ name: String, _ type: V.Type) -> PropertyMap<V> where V.RawValue == Int32 {
+            let k = kind(name)
+            return PropertyMap(CodePointMap(k.table, k.locales, kind: k.code, name: name, property: k.property))
+        }
+        let gc = map("properties/gc", GeneralCategory.self), sc = map("properties/sc", Script.self), lb = map("properties/lb", LineBreak.self)
+        #expect(gc.value("A") == .uppercaseLetter && gc.value("7") == .decimalNumber)
+        #expect(sc.value("α") == .greek && sc.value("ب") == .arabic && sc.value("一") == .han && sc.value(" ") == .common)
+        #expect(lb.value("一") == .ideographic && lb.value("a") == .alphabetic)
+        #expect(gc.ranges(of: .uppercaseLetter).first == 0x41...0x5A)
+        #expect(map("properties/ccc", CanonicalCombiningClass.self).value("\u{94D}") == .virama)   // DEVANAGARI SIGN VIRAMA
+        // A value that ICU4C does not name has no constant, but works (the C enums are open).
+        #expect(CanonicalCombiningClass(rawValue: 2)?.rawValue == 2)
+        #expect(map("properties/ccc", CanonicalCombiningClass.self).value("\u{1DCE}").rawValue == 214)   // COMBINING OGONEK ABOVE
     }
 }

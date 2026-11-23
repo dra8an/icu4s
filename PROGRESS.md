@@ -478,5 +478,6 @@ The user's instructions: the areas of ICU4C that are not started, each in a modu
 - [x] M11 (2026-11-21, decision 140). The areas not applicable by design (strings and utilities, resource bundles, astronomy, ustdio) in the audit, and a status for every test function of both runs' components.
 - [x] P1 (2026-11-23, decision 144). Patterns and transliterators ship only the properties they need: resolved sets in the data for ICU4C's rules and for an app's literal patterns, `PropertySource.shipped` from a hook of the app's data. Greek-Latin app 1,252,064 → 639,408 bytes; a literal pattern 874,912 → 229,312 (`Scripts/app-size.py`).
 - [x] P2 (2026-11-23, decision 145). An 8-bit mode of CompactTrie for the properties of 17 to 256 values: 14 kinds about 25% smaller (59,864 bytes); General_Category 30,704 → 22,784, Script 31,376 → 23,520.
+- [x] P3 (2026-11-23, decision 146). Typed values of the enumerated properties (`Script.greek`) as open C enums in CData's PropertyValues.h: +1.4 KB in an app (Swift structs were +54 KB and were dropped).
 - [x] M3b (2026-11-21, decision 141). StringPrep (RFC 3454 profiles; ICU4C's usprep). Module `StringPrep`, one data kind for each of ICU4C's 12 profile files. Every code point and 20,000 random texts in the 12 profiles: 2,979,648 lines, all the same as ICU4C.
 
