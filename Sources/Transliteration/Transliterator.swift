@@ -1,6 +1,6 @@
 // Transliteration (decision 142): ICU4C 80's Transliterator, with its rules from ICU4C's data (CLDR's transforms), its
-// identifiers, compounds, filters, inverses, and its built-in transliterators. The public API is a draft for the
-// user's review (Docs: "New components 2026-11-21").
+// identifiers, compounds, filters, inverses, and its built-in transliterators. The API was a draft of the unattended
+// run, reviewed with the user on 2026-11-23: errors with an index in the caller's rules (decision 159).
 
 import Core
 import UnicodeProperties
@@ -52,14 +52,22 @@ public struct Transliterator: Sendable {
     public init(_ identifier: String, direction: TransliterationDirection = .forward, data: TransliterationData,
                 properties: PropertySource) throws {
         let engine = data.engine(properties)
-        state = TransliteratorState(engine, try engine.createInstance(identifier, direction))
+        do {
+            state = TransliteratorState(engine, try engine.createInstance(identifier, direction))
+        } catch let failure as TransliterationFailure {
+            throw failure.error(in: nil)
+        }
     }
 
     /// A transliterator of rules (ICU4C's createFromRules), with an identifier of its own.
     public init(rules: String, identifier: String = "", direction: TransliterationDirection = .forward, data: TransliterationData,
                 properties: PropertySource) throws {
         let engine = data.engine(properties)
-        state = TransliteratorState(engine, try engine.createFromRules(identifier, rules, direction))
+        do {
+            state = TransliteratorState(engine, try engine.createFromRules(identifier, rules, direction))
+        } catch let failure as TransliterationFailure {
+            throw failure.error(in: rules)
+        }
     }
 
     /// The canonical identifier ("Any-Latin;Latin-ASCII").
@@ -74,7 +82,11 @@ public struct Transliterator: Sendable {
 
     /// The inverse: the transliterator of the same identifier in the other direction (ICU4C's createInverse).
     public func inverse() throws -> Transliterator {
-        Transliterator(state: TransliteratorState(state.engine, try state.engine.createInstance(state.instance.id, .reverse)))
+        do {
+            return Transliterator(state: TransliteratorState(state.engine, try state.engine.createInstance(state.instance.id, .reverse)))
+        } catch let failure as TransliterationFailure {
+            throw failure.error(in: nil)
+        }
     }
 
     init(state: TransliteratorState) { self.state = state }

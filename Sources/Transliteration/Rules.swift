@@ -385,7 +385,7 @@ final class RuleData: @unchecked Sendable {
             if upper - lower < 2 { continue }
             for j in lower..<(upper - 1) {
                 for k in (j + 1)..<upper where indexed[j].masks(indexed[k]) {
-                    throw TransliterationError(message: "a rule masks a later one", offset: -1)
+                    throw TransliterationFailure(message: "a rule masks a later one", offset: -1)
                 }
             }
         }

@@ -594,7 +594,13 @@ final class Engine: @unchecked Sendable {
     func parse(_ key: String, _ text: String, _ direction: TransliterationDirection) throws -> ParsedRules {
         let cacheKey = key + (direction == .forward ? ">" : "<")
         if !tracing, let cached = parsed.withLock({ $0[cacheKey] }) { return cached }
-        let result = try RuleParser(engine: self, rules: Chars.codePoints(text), direction: direction).parse()
+        let result: ParsedRules
+        do {
+            result = try RuleParser(engine: self, rules: Chars.codePoints(text), direction: direction).parse()
+        } catch let failure as TransliterationFailure {
+            // An error in a rule file of the data: its offset is not in the caller's text.
+            throw TransliterationFailure(message: "\(failure.message) (in the rules \(key) of the data)", offset: -1)
+        }
         parsed.withLock { $0[cacheKey] = result }
         return result
     }
@@ -621,7 +627,7 @@ final class Engine: @unchecked Sendable {
 
     /// Transliterator::createBasicInstance.
     func createBasic(_ id: String, canon: String?) throws -> Instance {
-        guard let entry = find(id) else { throw TransliterationError(message: "no transliterator \(id)", offset: -1) }
+        guard let entry = find(id) else { throw TransliterationFailure(message: "no transliterator \(id)", offset: -1) }
         let t: Instance
         switch entry {
         case .builtin(let key):
@@ -646,7 +652,7 @@ final class Engine: @unchecked Sendable {
     /// Transliterator::createInstance.
     func createInstance(_ id: String, _ direction: TransliterationDirection) throws -> Instance {
         guard let (canonID, list, globalFilter) = parseCompoundID(Chars.codePoints(id), direction) else {
-            throw TransliterationError(message: "an invalid identifier: \(id)", offset: -1)
+            throw TransliterationFailure(message: "an invalid identifier: \(id)", offset: -1)
         }
         var parts: [Instance] = []
         for single in list where !single.basicID.isEmpty { parts.append(try createSingle(single)) }

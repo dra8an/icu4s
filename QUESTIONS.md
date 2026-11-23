@@ -18,6 +18,7 @@ Status: **answered** (a decision), **deferred** (the user said not now), **open*
 | 8 | A lighter MessageFormat without dates and currencies | d139 q1 | Dropped: MF1 is frozen for existing translations (decision 148, 2026-11-23) |
 | 9 | MessageFormat 2 | d139 q2 | To be the message API of icu4s, as a new module; a plan with an estimate to schedule (decision 148, 2026-11-23). Its names are open, to revisit with the plan (the user, 2026-11-23: "we can revisit later, this one is work in progress"): ICU4C has the namespace `icu::message2` (messageformat2.h) with the class `MessageFormatter`, ICU4J the package `com.ibm.icu.message2`; for icu4s, for example, a module `MessageFormat2` with `MessageFormatter`, MF1 keeping `MessageFormat` |
 | 11 | The plan of the second run, made alone (the areas chosen, the order) | d130 | Accepted as carried out; objections to a module go to question 12 (decision 149, 2026-11-23) |
+| 12 | The API drafts of the modules of the second run, one by one | design doc "New components 2026-11-21" §1–11 | Bidi: `String.Index` positions (decision 150); UnicodeProperties: `init()`, a typed `Property` (151); UnicodeSets: the error's index, comparisons (152); IDNA: `DomainNameConverter`, a default with CheckBidi and CheckJoiners (153); Spoof: Swift names, the module SpoofBidi (154); AlphabeticIndexes: English labels, sections (155); CharsetDetection: deferred (33); Gender: the module `Genders`, `ListGender` (156); MessageFormats: a time zone, the `LocaleIdentifier` form (157); StringPrep: errors with the character (158); Transliteration: the error's index (159). 2026-11-23 |
 
 ## Deferred
 
@@ -35,7 +36,6 @@ Status: **answered** (a decision), **deferred** (the user said not now), **open*
 
 | # | Question | From |
 |---|---|---|
-| 12 | The API drafts of the modules of the second run, one by one: ~~Bidi (d131)~~ done (decision 150: `String.Index` positions), ~~UnicodeProperties (d132, the rest of it)~~ done (decision 151: `init()`, a typed `Property`), ~~UnicodeSets (d133)~~ done (decision 152: the error's index, comparisons), ~~IDNA (d134; IDNA2003 not built)~~ done (decision 153: `DomainNameConverter`, a default with CheckBidi and CheckJoiners), ~~Spoof (d135)~~ done (decision 154: Swift names, the module SpoofBidi), ~~AlphabeticIndexes (d136)~~ done (decision 155: English labels, sections), CharsetDetection (d137) deferred (see Deferred, 33), ~~Gender (d138)~~ done (decision 156: the module `Genders`, `ListGender`), ~~MessageFormats (d139)~~ done (decision 157: a time zone for dates, the `LocaleIdentifier` form; MF2's names open at 9), ~~StringPrep (d141; custom profiles)~~ done (decision 158: errors with the character; no custom profiles), Transliteration (d142) | design doc "New components 2026-11-21" §1–11 |
 | 13 | The test audit's areas "not applicable by design" (strings and UTF utilities, resource bundles, services, astronomy, ustdio) | d140 |
 
 ### B. The first unattended run (decisions 124–129; design doc "New components 2026-11-20")
@@ -78,4 +78,6 @@ The points marked "to check with you" in `DECISIONS.md`: 42 (a style and the 4-d
 - **The FNV-1a hash is written 7 times** in older modules (Units, DisplayNames, Converters, DataKit); `TableReader.nameKey` in Core could serve them all (decision 144).
 - **A compound identifier in the configuration** ("Greek-Latin; Latin-ASCII") has no "deps:" list: it ships all properties, and only the values of the identifiers that the data lists (decision 144).
 - **PRECIS** (RFC 8264; RFC 7622 for XMPP, RFC 8265 for SASL: OpaqueString, UsernameCaseMapped) replaces StringPrep in newer protocols. ICU4C has no PRECIS: a module would be measured against the RFCs' rules and test vectors, not ICU4C (decision 158).
+- **The code of Transliteration** (decision 159): it links Normalization, CaseMapping, Segmentation, UnicodeSets and UnicodeProperties whole (Swift keeps all their public code); of the Greek-Latin app's 525 KB over the reference, 180 KB is data and the rest code. Separate modules for the built-ins that need case mapping and word breaks could save some of it; to be measured module by module first.
+- **The Greek-Latin app grew 17 KB in one day** (640,976 bytes at decision 147, 658,032 before decision 159, both by `Scripts/app-size.py translit-greek`), more than the changes that were measured (UnicodeSets +688, UnicodeProperties +64, ...): not traced yet.
 - **The order and importance of the bugs found:** `~/Projects/dra8an/Docs/ICU4C-bugs/` (14, with a suggested priority) and `~/Projects/dra8an/Docs/Swift-Foundation-bugs/` (3).

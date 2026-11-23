@@ -98,4 +98,24 @@ private func expect(_ ruleText: String, _ source: String, _ expected: String, so
         #expect(try id("NFC", .reverse).identifier == "NFD")
         expect(try id("Latin-Greek", .reverse), "\u{03B1}\u{03B2}\u{03B3}", "abg")
     }
+
+    /// The error's index in the caller's rules (decision 159); nil for an identifier.
+    @Test func errorIndex() throws {
+        let text = "a > b;\n$undefined > c;"
+        do {
+            _ = try rules(text)
+            Issue.record("no error")
+        } catch let error as TransliterationError {
+            // In the second rule, which names a variable that no rule defines.
+            let index = try #require(error.index)
+            let secondRule = text.firstIndex(of: "$")!
+            #expect(index >= secondRule && index < text.endIndex, "\(error.message) at \(text.unicodeScalars.distance(from: text.startIndex, to: index))")
+        }
+        do {
+            _ = try id("No-Such")
+            Issue.record("no error")
+        } catch let error as TransliterationError {
+            #expect(error.index == nil)
+        }
+    }
 }

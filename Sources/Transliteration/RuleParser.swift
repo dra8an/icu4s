@@ -6,12 +6,26 @@ import Core
 import UnicodeSets
 
 /// An error of a transliterator: an identifier that cannot be made, or rules that cannot be read (ICU4C's
-/// U_INVALID_ID and parse errors), with the offset in the rules (-1 when none).
+/// U_INVALID_ID and parse errors). Decision 159.
 public struct TransliterationError: Error, Sendable, Hashable {
     public let message: String
-    public let offset: Int
+    /// Where in the rules that the caller gave the error is (`Transliterator(rules:)`); nil for an identifier, and for an
+    /// error in the rules of the data or of a transliterator that the rules name.
+    public let index: String.Index?
+}
 
-    public init(message: String, offset: Int) { (self.message, self.offset) = (message, offset) }
+/// The error inside: the offset in the Unicode scalars of the rules being read (-1 when none). An error in a rule file
+/// of the data has -1, so that an offset is always in the caller's rules. The public initializers turn it into
+/// `TransliterationError`.
+package struct TransliterationFailure: Error {
+    package let message: String
+    package let offset: Int
+
+    /// The public error, with the index in the rules that the caller gave, if any.
+    package func error(in rules: String?) -> TransliterationError {
+        guard let rules, offset >= 0, offset <= rules.unicodeScalars.count else { return TransliterationError(message: message, index: nil) }
+        return TransliterationError(message: message, index: rules.unicodeScalars.index(rules.startIndex, offsetBy: offset))
+    }
 }
 
 private let halfEnders: Set<UInt32> = [0x3D, 0x3E, 0x3C, 0x2192, 0x2190, 0x2194, 0x3B]
@@ -78,8 +92,8 @@ final class RuleParser: UnicodeSetSymbols {
         ruleScalars = Chars.scalars(rules)
     }
 
-    func error(_ message: String, _ at: Int? = nil) -> TransliterationError {
-        TransliterationError(message: message, offset: at ?? ruleStart)
+    func error(_ message: String, _ at: Int? = nil) -> TransliterationFailure {
+        TransliterationFailure(message: message, offset: at ?? ruleStart)
     }
 
     // MARK: The symbol table (ICU4C's ParseData).
