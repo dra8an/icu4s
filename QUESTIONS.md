@@ -16,7 +16,7 @@ Status: **answered** (a decision), **deferred** (the user said not now), **open*
 | 3 | Typed property values (`Script.greek`) | d132 q2 | Built as open C enums, +1.4 KB (Swift structs +54 KB, dropped) (decision 146, 2026-11-23) |
 | 7 | Transliterator identifiers as strings or typed | d142 q5 | Typed values beside strings: the data tool sees them, +32 bytes (decision 147, 2026-11-23) |
 | 8 | A lighter MessageFormat without dates and currencies | d139 q1 | Dropped: MF1 is frozen for existing translations (decision 148, 2026-11-23) |
-| 9 | MessageFormat 2 | d139 q2 | To be the message API of icu4s, as a new module; a plan with an estimate to schedule (decision 148, 2026-11-23) |
+| 9 | MessageFormat 2 | d139 q2 | To be the message API of icu4s, as a new module; a plan with an estimate to schedule (decision 148, 2026-11-23). Its names are open, to revisit with the plan (the user, 2026-11-23: "we can revisit later, this one is work in progress"): ICU4C has the namespace `icu::message2` (messageformat2.h) with the class `MessageFormatter`, ICU4J the package `com.ibm.icu.message2`; for icu4s, for example, a module `MessageFormat2` with `MessageFormatter`, MF1 keeping `MessageFormat` |
 | 11 | The plan of the second run, made alone (the areas chosen, the order) | d130 | Accepted as carried out; objections to a module go to question 12 (decision 149, 2026-11-23) |
 
 ## Deferred
