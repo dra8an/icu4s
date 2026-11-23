@@ -631,6 +631,23 @@ case "translit-deps":
         }
     }
 
+case "translit-sets":
+    // icu4s-verify translit-sets <identifiers>      the property expressions of the rules of these identifiers, forward and
+    // reverse ("[:Greek:]", "\\p{Lu}"), each with its set as a pattern without properties (decision 144). DataBuild reads it.
+    let ids = try! String(contentsOfFile: CommandLine.arguments[2], encoding: .utf8).split(separator: "\n").map(String.init)
+    let translitData = data.transliterationData
+    let properties = data.propertySource
+    startTransliterationSetMisses()
+    for id in ids {
+        for direction in [TransliterationDirection.forward, .reverse] {
+            if let t = try? Transliterator(id, direction: direction, data: translitData, properties: properties) { t.loadAllScripts() }
+        }
+    }
+    for expression in endTransliterationSetMisses().sorted() {
+        let set = try! UnicodeSet(pattern: expression, properties: properties)
+        print("\(expression)\t\(set.pattern)")
+    }
+
 case "translit":
     // icu4s-verify translit <identifiers> <texts>      each identifier on each text (see work/translit/run.cpp)
     let ids = try! String(contentsOfFile: CommandLine.arguments[2], encoding: .utf8).split(separator: "\n").map(String.init)

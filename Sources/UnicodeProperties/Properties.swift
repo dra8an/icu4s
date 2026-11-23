@@ -206,7 +206,8 @@ public final class PropertyNames: Sendable {
 
 /// Where a parser of property patterns (UnicodeSet's "[:Lu:]", "\p{Script=Greek}") finds the properties: the data of
 /// each property by ICU4C's UProperty, made into a set or map only when a pattern names it. `PropertySource.all`
-/// (generated) has every property, so an app that calls it ships all of them (509 KB).
+/// (generated) has every property, so an app that calls it ships all of them (509 KB); `PropertySource.shipped` has
+/// those that the data tool gave the app (decision 144).
 public final class PropertySource: @unchecked Sendable {
     package struct Entry {
         let code: Int, kind: String, type: String, table: UnsafePointer<UInt8>, locales: UnsafePointer<UInt8>
@@ -262,3 +263,25 @@ public final class PropertySource: @unchecked Sendable {
         return ScriptExtensions(e.table, e.locales, kind: e.code, name: e.kind)
     }
 }
+
+extension PropertySource {
+    /// The properties that the data of the app has (decision 144): the source of the property patterns and the
+    /// transliteration rules that the app's calls read at run time. The data tool chooses which properties the data has
+    /// (only those that the app's patterns and transliterators need) and writes their list into the hook
+    /// `icu4s_property_source_hook`, so that the app links only those.
+    public static var shipped: PropertySource { shippedSource }
+}
+
+/// The source of the hook's list, made once.
+private let shippedSource: PropertySource = {
+    let list = icu4s_property_source_hook()
+    var rows: [(property: Int, code: Int, kind: String, type: String, table: UnsafePointer<UInt8>, locales: UnsafePointer<UInt8>)] = []
+    if let tables = list.tables {
+        for i in 0..<Int(list.count) {
+            let code = Int(tables[i].code)
+            guard let entry = PropertySource.catalog[code] else { continue }
+            rows.append((entry.property, code, entry.kind, entry.type, tables[i].table, list.locales))
+        }
+    }
+    return PropertySource(rows)
+}()

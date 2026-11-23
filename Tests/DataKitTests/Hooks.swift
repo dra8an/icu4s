@@ -1,0 +1,12 @@
+// The hooks that the library calls and that an app's data defines (decisions 91, 144), for the tests of DataKit, which
+// links the library to resolve patterns and never calls them: no rule-based numbering systems, no properties.
+
+import CData
+
+@_cdecl("icu4s_rule_numbers_hook")
+public func icu4sRuleNumbersHook() -> icu4s_rule_numbers_function? { nil }
+
+nonisolated(unsafe) private let noLocales = UnsafeMutablePointer<UInt8>.allocate(capacity: 1)
+
+@_cdecl("icu4s_property_source_hook")
+public func icu4sPropertySourceHook() -> icu4s_property_list { icu4s_property_list(count: 0, tables: nil, locales: noLocales) }

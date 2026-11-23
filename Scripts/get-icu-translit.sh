@@ -1,8 +1,10 @@
 #!/bin/bash
 # ICU4C 80's transliteration data as its runtime reads it, for the data build (DataBuild/kind_transliteration.py):
 # DataBuild/tools/translit_export.cpp against ICU4C, into work/icu-translit/translit.jsonl (not in git). Decision 142.
-# After a change of the rules or of the module Transliteration, also renew the lists of dependencies:
-#   .build/release/icu4s-verify translit-deps <ids> > DataBuild/transliteration-deps.txt   (ids: icu_translit ids)
+# After a change of the rules or of the module Transliteration, renew the resolved property sets of the rules and the
+# lists of dependencies (decision 144), each followed by a build of the pack:
+#   .build/release/icu4s-verify translit-sets <ids> > DataBuild/transliteration-sets.txt   (ids: icu_translit ids)
+#   .build/release/icu4s-verify translit-deps <ids> > DataBuild/transliteration-deps.txt
 cd "$(dirname "$0")/.."
 ICU=${ICU:-experiments/02-icu4c-manifest/work/icu-full}
 SOURCE=${SOURCE:-experiments/02-icu4c-manifest/work/src/icu4c/source}

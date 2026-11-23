@@ -162,7 +162,7 @@ final class RuleParser: UnicodeSetSymbols {
     func dotStandInCharacter() throws -> UInt32 {
         if let dotStandIn { return dotStandIn }
         var at = 0
-        let set = try UnicodeSet(pattern: Array("[^[:Zp:][:Zl:]\r\n$]".unicodeScalars), at: &at, properties: engine.properties, symbols: nil)
+        let set = try UnicodeSet(pattern: Array("[^[:Zp:][:Zl:]\r\n$]".unicodeScalars), at: &at, properties: engine.properties, symbols: nil, resolver: engine.resolvedSet)
         let c = try generateStandIn(.set(SetMatcher(set)))
         dotStandIn = c
         return c
@@ -432,7 +432,7 @@ final class RuleParser: UnicodeSetSymbols {
                 var at = pos - 1
                 let set: UnicodeSet
                 do {
-                    set = try UnicodeSet(pattern: ruleScalars, at: &at, properties: engine.properties, symbols: self)
+                    set = try UnicodeSet(pattern: ruleScalars, at: &at, properties: engine.properties, symbols: self, resolver: engine.resolvedSet)
                 } catch let e as UnicodeSetPatternError {
                     throw error("a malformed set: \(e.message)", e.offset)
                 }

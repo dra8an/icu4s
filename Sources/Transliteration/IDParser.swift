@@ -52,7 +52,7 @@ extension Engine {
     /// A set at `at` (ICU4C's UnicodeSet(id, ParsePosition, USET_IGNORE_SPACE, nullptr)): the set and where it ends.
     func parseSet(_ text: [UInt32], _ at: Int) -> (UnicodeSet, Int)? {
         var end = at
-        guard let set = try? UnicodeSet(pattern: Chars.scalars(text), at: &end, properties: properties, symbols: nil) else { return nil }
+        guard let set = try? UnicodeSet(pattern: Chars.scalars(text), at: &end, properties: properties, symbols: nil, resolver: resolvedSet) else { return nil }
         return (set, end)
     }
 

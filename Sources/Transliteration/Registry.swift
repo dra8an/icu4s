@@ -17,6 +17,23 @@ let transliterationTrace = Mutex<Set<String>?>(nil)
 
 package func startTransliterationTrace() { transliterationTrace.withLock { $0 = [] } }
 
+/// True while a trace runs: then the caches of parsed rules and sets are not used, so that each transliterator's
+/// reads are all recorded, also those that another transliterator made before.
+var tracing: Bool { transliterationTrace.withLock { $0 != nil } }
+
+/// The property expressions of rules ("[:Greek:]") that had no set in the data while it is not nil (for the data
+/// build's resolved sets, DataBuild/transliteration-sets.txt; decision 144).
+let transliterationSetMisses = Mutex<Set<String>?>(nil)
+
+package func startTransliterationSetMisses() { transliterationSetMisses.withLock { $0 = [] } }
+
+package func endTransliterationSetMisses() -> Set<String> {
+    transliterationSetMisses.withLock { misses in
+        defer { misses = nil }
+        return misses ?? []
+    }
+}
+
 package func endTransliterationTrace() -> Set<String> {
     transliterationTrace.withLock { trace in
         defer { trace = nil }
@@ -36,13 +53,22 @@ enum Entry {
 final class Engine: @unchecked Sendable {
     let reader: TableReader
     let root: Int
+    /// The properties of the data (PropertySource.shipped in an app): rules that the app makes at run time read them.
+    /// The rules of the data read their property sets from the data (decision 144), and each property below is read
+    /// only by the transliterators that need it, which the data build records ("property:<kind>" in the trace), so that
+    /// the data tool ships it. Without it (nil), a transliterator acts as on an unassigned code point.
     let properties: PropertySource
-    let generalCategory: CodePointMap
-    let scripts: CodePointMap
-    let names: PropertyNames
-    let numbers: NumericValues
-    let cased: CodePointSet
-    let caseIgnorable: CodePointSet
+    let generalCategory: CodePointMap?
+    let scripts: CodePointMap?
+    let numbers: NumericValues?
+    let cased: CodePointSet?
+    let caseIgnorable: CodePointSet?
+    /// The names of the scripts (ICU4C's names of the values of UCHAR_SCRIPT), from the value "scripts" of the data: the
+    /// names by script code, short name first, and the script of each name (matched loosely, as UAX #44 LM3).
+    let scriptNames: [Int: [String]]
+    let scriptOfName: [String: Int]
+    /// The sets of the property expressions of the data's rules, parsed once.
+    let resolvedSets = Mutex<[String: UnicodeSet]>([:])
     let nfc: ComposingNormalizer, nfkc: ComposingNormalizer
     let nfd: DecomposingNormalizer, nfkd: DecomposingNormalizer
     let caseMapper: CaseMapper
@@ -59,12 +85,22 @@ final class Engine: @unchecked Sendable {
         reader = TableReader(table: rules, locales: locales, kind: 51, name: "transliteration")
         root = reader.locales.locale("und".utf8)!
         self.properties = properties
-        generalCategory = properties.map(0x1005)!
-        scripts = properties.map(0x100A)!
-        names = properties.names!
-        numbers = properties.numericValues!
-        cased = properties.set(49)!
-        caseIgnorable = properties.set(50)!
+        generalCategory = properties.map(0x1005)
+        scripts = properties.map(0x100A)
+        numbers = properties.numericValues
+        cased = properties.set(49)
+        caseIgnorable = properties.set(50)
+        var scriptNames: [Int: [String]] = [:], scriptOfName: [String: Int] = [:]
+        if let value = Engine.value(reader, root, "scripts"), value.count > 2 {
+            for item in value[2].split(separator: ";") {
+                let parts = item.split(separator: "=", maxSplits: 1)
+                guard parts.count == 2, let code = Int(parts[0]) else { continue }
+                let names = parts[1].split(separator: "|", omittingEmptySubsequences: false).map(String.init)
+                scriptNames[code] = names
+                for name in names where !name.isEmpty { scriptOfName[PropertyNames.loose(name)] = code }
+            }
+        }
+        (self.scriptNames, self.scriptOfName) = (scriptNames, scriptOfName)
         (self.nfc, self.nfkc, self.nfd, self.nfkd) = (nfc, nfkc, nfd, nfkd)
         self.caseMapper = caseMapper
         self.titlecaseMapper = titlecaseMapper
@@ -91,19 +127,15 @@ final class Engine: @unchecked Sendable {
     }
 
     /// The FNV-1a hash (31 bits) of a name: the key of its value.
-    static func key(_ name: String) -> Int {
-        var h: UInt32 = 0x811C_9DC5
-        for b in name.utf8 { h = (h ^ UInt32(b)) &* 0x0100_0193 }
-        return Int(h & 0x7FFF_FFFF)
-    }
+    static func key(_ name: String) -> Int { TableReader.nameKey(name) }
 
     /// The fields of the value of a name, or nil when the data has none.
     static func value(_ reader: TableReader, _ root: Int, _ name: String) -> [String]? {
         guard let reference = reader.reference(locale: root, key: key(name)) else { return nil }
         let kind = name.split(separator: ":", maxSplits: 1).first.map(String.init) ?? name
-        // Rules may hold tabs: their text is all that follows the second tab.
+        // Rules and sets may hold tabs: their text is all that follows the second tab.
         let fields = String(decoding: reader.largeValue(reference), as: UTF8.self)
-            .split(separator: "\t", maxSplits: kind == "rules" ? 2 : Int.max, omittingEmptySubsequences: false).map(String.init)
+            .split(separator: "\t", maxSplits: kind == "rules" || kind == "set" ? 2 : Int.max, omittingEmptySubsequences: false).map(String.init)
         guard fields.first == kind else { return nil }
         if name.contains(":") {
             // The name after the kind, in the value: a check against a collision of hashes.
@@ -121,22 +153,50 @@ final class Engine: @unchecked Sendable {
 
     // MARK: Properties.
 
-    func generalCategory(_ c: UInt32) -> Int { c <= 0x10FFFF ? generalCategory.value(c) : 0 }
+    /// Records that a transliterator reads a property kind (for the data build's lists of dependencies, decision 144).
+    func needs(_ kind: String) { transliterationTrace.withLock { trace in _ = trace?.insert("property:" + kind) } }
+
+    func generalCategory(_ c: UInt32) -> Int {
+        guard let generalCategory, c <= 0x10FFFF else { return 0 }
+        return generalCategory.value(c)
+    }
+
+    /// The general category of a character of rules or of an identifier: ASCII without the property (so that the rules
+    /// of the data, whose names are ASCII, do not need it), the property for other characters.
+    func ruleCategory(_ c: UInt32) -> Int {
+        switch c {
+        case 0x41...0x5A: return 1          // Lu
+        case 0x61...0x7A: return 2          // Ll
+        case 0x30...0x39: return 9          // Nd
+        case 0x5F: return 22                // Pc
+        case 0x00...0x1F, 0x7F: return 15   // Cc
+        case 0x20: return 12                // Zs
+        case 0x21...0x7E: return 0          // punctuation and symbols: none of the categories asked below
+        default:
+            needs("properties/gc")
+            return generalCategory(c)
+        }
+    }
 
     /// u_isIDStart: a letter or a letter number.
-    func isIDStart(_ c: UInt32) -> Bool { [1, 2, 3, 4, 5, 10].contains(generalCategory(c)) }
+    func isIDStart(_ c: UInt32) -> Bool { [1, 2, 3, 4, 5, 10].contains(ruleCategory(c)) }
 
     /// u_isIDPart.
     func isIDPart(_ c: UInt32) -> Bool {
-        if [1, 2, 3, 4, 5, 10, 6, 8, 9, 22].contains(generalCategory(c)) { return true }
+        if [1, 2, 3, 4, 5, 10, 6, 8, 9, 22].contains(ruleCategory(c)) { return true }
         if c <= 0x9F { return c <= 8 || (0x0E...0x1B).contains(c) || (0x7F...0x9F).contains(c) }
-        return generalCategory(c) == 16
+        return ruleCategory(c) == 16
     }
 
     /// u_digit: a decimal digit of any script, or a Latin letter (also full width) as 10 to 35; nil at or above the radix.
     func digit(_ c: UInt32, _ radix: Int) -> Int? {
         var value = -1
-        if generalCategory(c) == 9, let v = numbers.value(c) { value = Int(v) }
+        if (0x30...0x39).contains(c) {
+            value = Int(c) - 0x30
+        } else if c >= 0x80, ruleCategory(c) == 9 {
+            needs("properties/nv")
+            if let v = numbers?.value(c) { value = Int(v) }
+        }
         if value < 0 {
             switch c {
             case 0x61...0x7A: value = Int(c) - 0x57
@@ -152,17 +212,34 @@ final class Engine: @unchecked Sendable {
     func isLetterOrMark(_ c: UInt32) -> Bool { (1...8).contains(generalCategory(c)) }
 
     /// uscript_getScript.
-    func script(_ c: UInt32) -> Int { c <= 0x10FFFF ? scripts.value(c) : 103 }
+    func script(_ c: UInt32) -> Int {
+        guard let scripts, c <= 0x10FFFF else { return 103 }
+        return scripts.value(c)
+    }
 
-    func scriptShortName(_ script: Int) -> String { names.names(of: script, property: 0x100A).first ?? "Zzzz" }
+    func scriptShortName(_ script: Int) -> String { scriptNames[script]?.first ?? "Zzzz" }
 
     func scriptLongName(_ script: Int) -> String {
-        let all = names.names(of: script, property: 0x100A)
+        let all = scriptNames[script] ?? []
         return all.count > 1 ? all[1] : (all.first ?? "")
     }
 
     /// ucase_getTypeOrIgnorable as ICU4C's title casing uses it: 0 neither cased nor case-ignorable, more otherwise.
-    func caseType(_ c: UInt32) -> Int { (cased.contains(c) ? 1 : 0) + (caseIgnorable.contains(c) ? 4 : 0) }
+    func caseType(_ c: UInt32) -> Int { (cased?.contains(c) == true ? 1 : 0) + (caseIgnorable?.contains(c) == true ? 4 : 0) }
+
+    /// The set of a property expression of rules ("[:Greek:]", "\\p{Lu}") from the data (decision 144): the data build
+    /// resolved the expressions of the data's rules. Nil for another expression (rules made at run time), which then
+    /// reads the properties.
+    func resolvedSet(_ expression: String) -> UnicodeSet? {
+        if !tracing, let set = resolvedSets.withLock({ $0[expression] }) { return set }
+        guard let value = value("set:" + expression), value.count > 2,
+              let set = try? UnicodeSet(pattern: value[2], properties: PropertySource([])) else {
+            transliterationSetMisses.withLock { misses in _ = misses?.insert(expression) }
+            return nil
+        }
+        resolvedSets.withLock { $0[expression] = set }
+        return set
+    }
 
     /// The full upper case of a code point in the root locale; nil when unchanged.
     func upper(_ c: UInt32) -> [UInt32]? {
@@ -186,8 +263,8 @@ final class Engine: @unchecked Sendable {
                 var j = from
                 while j >= contextStart && j < contextLimit {
                     let d = text[j]
-                    if caseIgnorable.contains(d) { j += step; continue }
-                    return cased.contains(d)
+                    if caseIgnorable?.contains(d) == true { j += step; continue }
+                    return cased?.contains(d) == true
                 }
                 return false
             }
@@ -215,7 +292,7 @@ final class Engine: @unchecked Sendable {
 
     // MARK: Scripts of specs (uscript_getCode).
 
-    func scriptValue(_ name: String) -> Int? { names.value(named: name, of: 0x100A) }
+    func scriptValue(_ name: String) -> Int? { scriptOfName[PropertyNames.loose(name)] }
 
     /// getCodesFromLocale: the script of a locale's script subtag, and of ja, ko and zh-Hant.
     func scriptOfLocale(_ locale: String) -> Int? {
@@ -516,7 +593,7 @@ final class Engine: @unchecked Sendable {
 
     func parse(_ key: String, _ text: String, _ direction: TransliterationDirection) throws -> ParsedRules {
         let cacheKey = key + (direction == .forward ? ">" : "<")
-        if let cached = parsed.withLock({ $0[cacheKey] }) { return cached }
+        if !tracing, let cached = parsed.withLock({ $0[cacheKey] }) { return cached }
         let result = try RuleParser(engine: self, rules: Chars.codePoints(text), direction: direction).parse()
         parsed.withLock { $0[cacheKey] = result }
         return result

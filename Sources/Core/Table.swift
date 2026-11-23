@@ -54,6 +54,14 @@ package struct LocaleList: Sendable {
 
 /// A reader of one table in format 3 (see tools/tables.py).
 package struct TableReader: Sendable {
+    /// The key of a value by its name, in the kinds whose keys are names (transliteration, unicodeset/patterns): the
+    /// FNV-1a hash of the name's UTF-8, 31 bits.
+    package static func nameKey(_ name: String) -> Int {
+        var h: UInt32 = 0x811C_9DC5
+        for b in name.utf8 { h = (h ^ UInt32(b)) &* 0x0100_0193 }
+        return Int(h & 0x7FFF_FFFF)
+    }
+
     package let bytes: Bytes
     package let locales: LocaleList
 

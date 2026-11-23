@@ -63,6 +63,7 @@ extern const uint8_t icu4s_stringprep_rfc4518_v1[];   // stringprep/rfc4518
 extern const uint8_t icu4s_stringprep_rfc4518ci_v1[];   // stringprep/rfc4518ci
 extern const uint8_t icu4s_stringprep_unicode32_v1[];   // stringprep/unicode32
 extern const uint8_t icu4s_transliteration_v1[];   // transliteration
+extern const uint8_t icu4s_unicodeset_patterns_v1[];   // unicodeset/patterns
 extern const uint8_t icu4s_properties_Alpha_v1[];   // properties/Alpha
 extern const uint8_t icu4s_properties_AHex_v1[];   // properties/AHex
 extern const uint8_t icu4s_properties_Bidi_C_v1[];   // properties/Bidi_C
@@ -230,6 +231,10 @@ static inline icu4s_charset_detection_data icu4s_charset_detection_data_table(vo
 // The gender of a list of persons: gender.
 typedef struct ICU4S_NAME("GenderData") icu4s_gender_data { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_gender_data;
 static inline icu4s_gender_data icu4s_gender_data_table(void) ICU4S_NAME("getter:GenderData.table()") { icu4s_gender_data value = { icu4s_gender_v1, icu4s_locales_v1 }; return value; }
+
+// The sets of the literal patterns of an app (decision 144): unicodeset/patterns.
+typedef struct ICU4S_NAME("UnicodeSetPatterns") icu4s_unicodeset_patterns { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_unicodeset_patterns;
+static inline icu4s_unicodeset_patterns icu4s_unicodeset_patterns_table(void) ICU4S_NAME("getter:UnicodeSetPatterns.table()") { icu4s_unicodeset_patterns value = { icu4s_unicodeset_patterns_v1, icu4s_locales_v1 }; return value; }
 
 // Transliteration: transliteration, normalization, normalization/compat, casemap, casemap/title, segmentation/word.
 typedef struct ICU4S_NAME("TransliterationData") icu4s_transliteration_data { const uint8_t * _Nonnull rules; const uint8_t * _Nonnull canonical; const uint8_t * _Nonnull compat; const uint8_t * _Nonnull casemap; const uint8_t * _Nonnull title; const uint8_t * _Nonnull word; const uint8_t * _Nonnull locales; } icu4s_transliteration_data;
@@ -817,6 +822,13 @@ static inline icu4s_property_age icu4s_property_age_table(void) ICU4S_NAME("gett
 typedef int32_t (*icu4s_rule_numbers_function)(const char * _Nonnull rules, const char * _Nonnull symbols, double value, char * _Nullable out, int32_t capacity);
 extern int32_t icu4s_rule_numbers_format(const char * _Nonnull rules, const char * _Nonnull symbols, double value, char * _Nullable out, int32_t capacity);
 extern icu4s_rule_numbers_function _Nullable icu4s_rule_numbers_hook(void);
+
+// The Unicode properties that the data of an app has (decision 144). The data of an app defines the hook: it lists
+// the property tables of the data by their kind codes, so that PropertySource.shipped (the properties of patterns
+// and transliteration) links only those. The data tool chooses them.
+typedef struct icu4s_property_table { int32_t code; const uint8_t * _Nonnull table; } icu4s_property_table;
+typedef struct icu4s_property_list { int32_t count; const icu4s_property_table * _Nullable tables; const uint8_t * _Nonnull locales; } icu4s_property_list;
+extern icu4s_property_list icu4s_property_source_hook(void);
 
 // The calendars: the values of the key "calendar".
 // A value refers to 2 symbols: the anchor of the calendar in the data, and the function of the library

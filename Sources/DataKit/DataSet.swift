@@ -279,7 +279,7 @@ public struct Table: Equatable, Sendable {
     /// transliterator reads; no "deps:" values. The same as cut_transliteration.
     public func cutTransliteration(_ ids: [String]) -> Table {
         let root = entries["und"] ?? [:]
-        var keep = Set(["likely", "bundles", "parents"].map(Registry.transliterationKey))
+        var keep = Set(["likely", "bundles", "parents", "scripts"].map(Registry.transliterationKey))
         for (key, value) in root where value.starts(with: Array("anytarget\t".utf8)) { keep.insert(key) }
         for id in ids {
             guard let value = root[Registry.transliterationKey("deps:" + id.lowercased())] else { continue }
@@ -291,6 +291,14 @@ public struct Table: Equatable, Sendable {
         let left = root.filter { keep.contains($0.key) }
         if !left.isEmpty { result.entries["und"] = left }
         return result
+    }
+
+    /// transliteration: the property kinds that a transliterator of the data reads (its "deps:" value, decision 144); nil
+    /// when the data has no list for the identifier.
+    public func transliterationProperties(_ id: String) -> [String]? {
+        guard let value = entries["und"]?[Registry.transliterationKey("deps:" + id.lowercased())] else { return nil }
+        let fields = String(decoding: value, as: UTF8.self).split(separator: "\t", omittingEmptySubsequences: false)
+        return fields.count > 3 ? fields[3].split(separator: " ").map(String.init) : []
     }
 
     public func cutRegions(_ regions: [String]) -> Table {
@@ -604,6 +612,8 @@ public struct CutRequest: Sendable {
     public var collationTypes: [String]?
     /// For transliteration: the identifiers of the transliterators to ship ("Greek-Latin"). nil means all.
     public var transliterators: [String]?
+    /// For the kind unicodeset/patterns: the app's literal patterns, whose sets the cut resolves (decision 144).
+    public var patterns: [String]?
     public init(locales: [String]? = nil, calendars: [String]? = nil, numberingSystems: [String]? = nil, zones: [String]? = nil, currencies: [String]? = nil,
                 units: [String]? = nil, converters: [String]? = nil, regions: [String]? = nil) {
         self.regions = regions
@@ -711,6 +721,7 @@ public struct DataSet: Sendable {
             }
             if let types = request.collationTypes, kind == "collation/types" { table = table.cutCollationTypes(types) }
             if let ids = request.transliterators, kind == "transliteration" { table = table.cutTransliteration(ids) }
+            if let patterns = request.patterns, kind == Registry.patternKind, let resolved = try? resolvedPatterns(patterns) { table = resolved }
             if let regions = request.regions, Registry.regionKinds.contains(kind) { table = table.cutRegions(regions) }
             if let currencies = request.currencies, Registry.currencyKinds.contains(kind) { table = table.cutCurrencies(currencies) }
             if let converters = request.converters, Registry.converterKinds.contains(kind) {

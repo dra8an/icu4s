@@ -1,0 +1,102 @@
+"""The size of small apps that use properties: what a pattern or a transliterator costs, and which data kinds it ships.
+
+    python3 -I -B Scripts/app-size.py [--label NAME] [case ...]
+
+Each case is a small app under work/appsize/<case>, made as Scripts/bench-numbers.py makes its apps (the locale "de"),
+with the configuration of the case (icu-data.json). The data tool writes its data, the app is built clean in release
+and stripped. For each case: the app stripped, that less the reference app (which only names a region), the bytes of
+data the data tool wrote, and the kinds of properties among them.
+
+It writes Verification/benchmarks/app-size-<label>.txt (with no --label: the commit of the checkout, "+" after it when
+the checkout has changes), so that 2 runs (before and after a change) can be compared line by line.
+"""
+import glob
+import importlib.util
+import json
+import os
+import re
+import subprocess
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+spec = importlib.util.spec_from_file_location("bench", os.path.join(ROOT, "Scripts", "bench-numbers.py"))
+bench = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(bench)
+WORK = os.path.join(ROOT, "work", "appsize")
+
+# Each case: the products, the code, the transliterators of the configuration.
+CASES = {
+    "reference": ([], "", []),
+    "pattern-literal": (["UnicodeSets"], '''import UnicodeSets
+print(try! UnicodeSet(pattern: "[[:L:]&[:Greek:]]").count)
+''', []),
+    "pattern-runtime": (["UnicodeSets"], '''import UnicodeSets
+let pattern = CommandLine.arguments.count > 3 ? CommandLine.arguments[3] : "[:Lu:]"
+print(try! UnicodeSet(pattern: pattern).count)
+''', []),
+    "translit-greek": (["Transliteration"], '''import Transliteration
+print(try! Transliterator("Greek-Latin").transliterate("Ελληνικά Αθήνα"))
+''', ["Greek-Latin"]),
+    "translit-any": (["Transliteration"], '''import Transliteration
+print(try! Transliterator("Any-Latin").transliterate("Ελληνικά Москва"))
+''', ["Any-Latin"]),
+    "translit-lower": (["Transliteration"], '''import Transliteration
+print(try! Transliterator("Any-Lower").transliterate("ΟΔΟΣ"))
+''', ["Any-Lower"]),
+}
+
+
+def data_kinds(folder):
+    """The kinds the data tool wrote, with their sizes: the arrays of the data target's C files."""
+    kinds = {}
+    for path in glob.glob(os.path.join(folder, "Sources", "BenchICUData", "*.c")):
+        text = open(path).read()
+        for symbol, size in re.findall(r"const uint8_t (\w+)\[(\d+)\]", text):
+            kinds[symbol] = int(size)
+    return kinds
+
+
+def main():
+    args = sys.argv[1:]
+    label = None
+    if "--label" in args:
+        i = args.index("--label")
+        label = args[i + 1]
+        del args[i:i + 2]
+    names = args or list(CASES)
+    if "reference" not in names:
+        names = ["reference"] + names
+    bench.run(["swift", "build", "--product", "icu4s-data"], cwd=ROOT)
+    commit = bench.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT).strip()
+    if bench.run(["git", "status", "--porcelain"], cwd=ROOT).strip():
+        commit += "+"
+    lines = ["# Scripts/app-size.py at %s" % commit,
+             "# case\tstripped\tover reference\tdata bytes\tproperty kinds (bytes)"]
+    reference = None
+    for name in names:
+        products, code, transliterators = CASES[name]
+        text = bench.TEMPLATE.format(name=name, imports="", body=code)
+        folder = os.path.join(WORK, name)
+        bench.write_app(folder, products, text)
+        if transliterators:
+            with open(os.path.join(folder, "icu-data.json"), "w") as f:
+                json.dump({"locales": ["de"], "keys": {"transliterator": transliterators}}, f)
+            bench.run([bench.TOOL, "update", "--package", folder, "--data-target", "BenchICUData"])
+        result = bench.measure("reference", folder)
+        stripped = result["stripped"]
+        if name == "reference":
+            reference = stripped
+        kinds = data_kinds(folder)
+        properties = {k: v for k, v in kinds.items() if k.startswith("icu4s_properties_")}
+        line = "%s\t%d\t%+d\t%d\t%d kinds, %d bytes" % (name, stripped, stripped - reference, sum(kinds.values()),
+                                                        len(properties), sum(properties.values()))
+        print(line)
+        sys.stdout.flush()
+        lines.append(line)
+    out = os.path.join(ROOT, "Verification", "benchmarks", "app-size-%s.txt" % (label or commit))
+    with open(out, "w") as f:
+        f.write("\n".join(lines) + "\n")
+    print("written:", os.path.relpath(out, ROOT))
+
+
+main()

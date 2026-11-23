@@ -46,8 +46,9 @@ extension TransliterationData {
 public struct Transliterator: Sendable {
     let state: TransliteratorState
 
-    /// The transliterator of an identifier, from this data (an app that calls it ships the rules of the data and every
-    /// property: the rules name properties at run time).
+    /// The transliterator of an identifier, from this data. The rules of the data read their property sets from the data
+    /// (decision 144); `properties` serves the few properties that some transliterators read (the script for Any-,
+    /// Cased and Case_Ignorable for Lower and Title) and the rules that an app makes at run time.
     public init(_ identifier: String, direction: TransliterationDirection = .forward, data: TransliterationData,
                 properties: PropertySource) throws {
         let engine = data.engine(properties)
@@ -92,12 +93,12 @@ extension Transliterator {
     /// The transliterator of an identifier, from the app's data.
     @_alwaysEmitIntoClient
     public init(_ identifier: String, direction: TransliterationDirection = .forward) throws {
-        try self.init(identifier, direction: direction, data: TransliterationData.tables, properties: PropertySource.all)
+        try self.init(identifier, direction: direction, data: TransliterationData.tables, properties: PropertySource.shipped)
     }
 
     /// A transliterator of rules, from the app's data.
     @_alwaysEmitIntoClient
     public init(rules: String, identifier: String = "", direction: TransliterationDirection = .forward) throws {
-        try self.init(rules: rules, identifier: identifier, direction: direction, data: TransliterationData.tables, properties: PropertySource.all)
+        try self.init(rules: rules, identifier: identifier, direction: direction, data: TransliterationData.tables, properties: PropertySource.shipped)
     }
 }

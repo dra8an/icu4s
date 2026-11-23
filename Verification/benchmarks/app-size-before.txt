@@ -1,0 +1,8 @@
+# Scripts/app-size.py at 908892e (before decision 144)
+# case	stripped	over reference	data bytes	property kinds (bytes)
+reference	132608	+0	5986	0 kinds, 0 bytes
+pattern-literal	874912	+742304	642894	107 kinds, 636908 bytes
+pattern-runtime	874912	+742304	642894	107 kinds, 636908 bytes
+translit-greek	1252064	+1119456	796467	107 kinds, 636908 bytes
+translit-any	1532768	+1400160	1074834	107 kinds, 636908 bytes
+translit-lower	1252064	+1119456	790457	107 kinds, 636908 bytes

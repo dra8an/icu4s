@@ -27,9 +27,27 @@ public struct UnicodeSetPatternError: Error, Sendable, Hashable {
 }
 
 extension UnicodeSet {
-    /// The set of a pattern, with every property of the data (an app that calls this ships all the properties).
+    /// The set of a pattern, with the properties that the data tool gives the app (decision 144): for a pattern written as
+    /// a literal, none (the tool ships the set itself); for a pattern made at run time, all of them.
     @_alwaysEmitIntoClient
-    public init(pattern: String) throws { try self.init(pattern: pattern, properties: PropertySource.all) }
+    public init(pattern: String) throws {
+        try self.init(pattern: pattern, resolved: UnicodeSetPatterns.table, properties: PropertySource.shipped)
+    }
+
+    /// The set of a pattern: from the sets that the data tool resolved for the app's literal patterns when the data has
+    /// it (decision 144), else read with the properties of a source.
+    public init(pattern: String, resolved: UnicodeSetPatterns, properties: PropertySource) throws {
+        let reader = TableReader(table: resolved.table, locales: resolved.locales, kind: 52, name: "unicodeset/patterns")
+        if let root = reader.locales.locale("und".utf8), let reference = reader.reference(locale: root, key: TableReader.nameKey(pattern)) {
+            let value = String(decoding: reader.largeValue(reference), as: UTF8.self)
+            let fields = value.split(separator: "\t", maxSplits: 1, omittingEmptySubsequences: false)
+            if fields.count == 2, fields[0] == pattern, let set = try? UnicodeSet(pattern: String(fields[1]), properties: PropertySource([])) {
+                self = set
+                return
+            }
+        }
+        try self.init(pattern: pattern, properties: properties)
+    }
 
     /// The set of a pattern, with the properties of a source.
     public init(pattern: String, properties: PropertySource) throws {
@@ -40,11 +58,15 @@ extension UnicodeSet {
     }
 
     /// The set of a pattern that starts at `at` in a longer text, with the variables of a syntax (ICU4C's
-    /// UnicodeSet(pattern, ParsePosition, USET_IGNORE_SPACE, symbols)); `at` is moved past the set.
-    package init(pattern text: [Unicode.Scalar], at: inout Int, properties: PropertySource, symbols: (any UnicodeSetSymbols)?) throws {
+    /// UnicodeSet(pattern, ParsePosition, USET_IGNORE_SPACE, symbols)); `at` is moved past the set. A resolver gives
+    /// the set of a property expression ("[:Greek:]", "\p{Lu}", by its text) when it has it ready, so that the
+    /// properties are not read (transliteration's rules, decision 144).
+    package init(pattern text: [Unicode.Scalar], at: inout Int, properties: PropertySource, symbols: (any UnicodeSetSymbols)?,
+                 resolver: ((String) -> UnicodeSet?)? = nil) throws {
         var parser = PatternParser(text, properties)
         parser.at = at
         parser.symbols = symbols
+        parser.resolver = resolver
         self = try parser.parseSet()
         at = parser.at
     }
@@ -62,6 +84,7 @@ struct PatternParser {
     let properties: PropertySource
     var at = 0
     var symbols: (any UnicodeSetSymbols)? = nil
+    var resolver: ((String) -> UnicodeSet?)? = nil
 
     init(_ text: [Unicode.Scalar], _ properties: PropertySource) { (self.text, self.properties) = (text, properties) }
 
@@ -95,6 +118,7 @@ struct PatternParser {
         if let set = symbols.lookupSet(name) { return .set(set) }
         guard let expression = symbols.lookup(name) else { throw error("an undefined variable $\(name)") }
         var inner = PatternParser(expression, properties)
+        inner.resolver = resolver
         inner.skipWhiteSpace()
         if inner.atSet() {
             let value = try inner.parseSet()
@@ -306,6 +330,7 @@ struct PatternParser {
 
     /// "[:name:]", "[:name=value:]", "[:^...:]", "\p{...}", "\P{...}".
     mutating func parseProperty() throws -> UnicodeSet {
+        let start = at
         var invert = false
         var closing: [UInt32]
         if peek() == 0x5B {
@@ -327,6 +352,7 @@ struct PatternParser {
             if c == 0x3D && !inValue { inValue = true; continue }
             if inValue { value.append(Unicode.Scalar(c)!) } else { name.append(Unicode.Scalar(c)!) }
         }
+        if let resolver, let set = resolver(String(String.UnicodeScalarView(text[start..<at]))) { return set }
         var set = try propertySet(String(name), inValue ? String(value) : nil)
         if invert {
             set.complement()

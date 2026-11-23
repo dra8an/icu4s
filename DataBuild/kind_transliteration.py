@@ -12,21 +12,30 @@ name, so that a lookup by an identifier is one hash. Every value starts with its
     "bundle:<locale>:<resource>"      -> "bundle\\t<locale>:<resource>\\t<items separated by tabs>"
     "bundles"                         -> "bundles\\t<the locales with a bundle, separated by tabs>"
     "parents"                         -> "parents\\t<child=parent ...>"   (CLDR's parent locales)
-    "deps:<identifier in lower case>" -> "deps\\t<identifier>\\t<hexadecimal keys ...>"   (what it needs; not in a cut)
+    "deps:<identifier in lower case>" -> "deps\\t<identifier>\\t<hexadecimal keys ...>\\t<property kinds ...>"
+                                         (the values it needs, and the property kinds that it reads; not in a cut)
+    "set:<property expression>"       -> "set\\t<expression>\\t<the set as a pattern without properties>"
+                                         (each "[:Greek:]", "\\p{Lu}" of the rules, resolved: decision 144)
+    "scripts"                         -> "scripts\\t\\t<code>=<names>;..."   (the names of the scripts, short name first,
+                                         separated by "|": ICU4C's uscript_getCode and uscript_getName without the
+                                         property names)
     "likely"                          -> "likely\\t<language[_REGION][=<script code>] ...>"   (no script: Latn)
 """
 import json
 import os
 import re
 
+import kind_properties
 import tables
 
 EXPORT = "work/icu-translit/translit.jsonl"
 # For each identifier, forward and reverse: the names of the values that making it reads (written by
 # "icu4s-verify translit-deps"; the cut of a manifest's identifiers keeps them).
 DEPENDENCIES = "DataBuild/transliteration-deps.txt"
+# The property expressions of the rules with their sets (written by "icu4s-verify translit-sets"; decision 144).
+SETS = "DataBuild/transliteration-sets.txt"
 # The values that every cut keeps (read when the data is opened, or by the special inverses).
-ALWAYS = ["likely", "bundles", "parents"]
+ALWAYS = ["likely", "bundles", "parents", "scripts"]
 
 
 fnv = tables.transliteration_key
@@ -113,13 +122,43 @@ class Transliteration:
                 continue
             likely.append(source if script == "Latn" else source + "=" + script)
         put("likely", "\t".join(["likely", " ".join(likely)]))
+        # The names of the scripts (UCHAR_SCRIPT, 0x100A), from the export of the properties.
+        script_names = []
+        for line in kind_properties.read_export()["properties/names"][3].split("\n"):
+            fields = line.split("\t")
+            if len(fields) == 4 and fields[0] == "V" and fields[1] == "4106":
+                script_names.append((int(fields[2]), fields[3]))
+        put("scripts", "\t".join(["scripts", "", ";".join("%d=%s" % item for item in sorted(script_names))]))
+        for line in open(SETS, encoding="utf-8"):
+            expression, pattern = line.rstrip("\n").split("\t", 1)
+            put("set:" + expression, "\t".join(["set", expression, pattern]))
         deps = {}
         for line in open(DEPENDENCIES, encoding="utf-8"):
             fields = line.rstrip("\n").split("\t")
             deps.setdefault(fields[1].lower(), (fields[1], set()))[1].update(name for name in fields[2:] if name)
         for key, (identifier, names) in sorted(deps.items()):
-            put("deps:" + key, "\t".join(["deps", identifier, " ".join("%x" % fnv(name) for name in sorted(names))]))
+            values = sorted(name for name in names if not name.startswith("property:"))
+            properties = sorted(name[len("property:"):] for name in names if name.startswith("property:"))
+            put("deps:" + key, "\t".join(["deps", identifier, " ".join("%x" % fnv(name) for name in values), " ".join(properties)]))
         table = tables.Table(self.kind)
         table.entries = {"und": entries}
         print("transliteration: %d entries, %d rule texts, %d bytes" % (len(entries), len(rules), sum(len(v) for v in entries.values())))
         return table
+
+
+class UnicodeSetPatterns:
+    """The kind unicodeset/patterns (decision 144): the sets of the patterns that an app writes as literals
+    (UnicodeSet(pattern: "[[:L:]&[:Greek:]]")), each resolved by the data tool when it makes the app's data, so that the
+    app needs no property for them. The pack has the kind with no values: the data tool computes them for the patterns
+    of the manifest (key "pattern"). Root only; keys of 4 bytes, the FNV-1a hash (31 bits) of the pattern, as the kind
+    transliteration.
+
+    "<pattern>" -> "<pattern>\\t<the set as a pattern without properties>"
+    """
+    kind = "unicodeset/patterns"
+
+    def read(self, locale, root):
+        pass
+
+    def finish(self, locales):
+        return tables.Table(self.kind)

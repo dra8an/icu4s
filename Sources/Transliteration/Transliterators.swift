@@ -132,7 +132,10 @@ final class CaseMap: Body, @unchecked Sendable {
     let engine: Engine
     let upper: Bool
 
-    init(_ engine: Engine, upper: Bool) { (self.engine, self.upper) = (engine, upper) }
+    init(_ engine: Engine, upper: Bool) {
+        (self.engine, self.upper) = (engine, upper)
+        if !upper { ["properties/Cased", "properties/CI"].forEach(engine.needs) }   // Final_Sigma
+    }
 
     override func handle(_ text: inout [UInt32], _ pos: inout Position) {
         if pos.start >= pos.limit { return }
@@ -148,7 +151,10 @@ final class CaseMap: Body, @unchecked Sendable {
 final class Title: Body, @unchecked Sendable {
     let engine: Engine
 
-    init(_ engine: Engine) { self.engine = engine }
+    init(_ engine: Engine) {
+        self.engine = engine
+        ["properties/Cased", "properties/CI"].forEach(engine.needs)
+    }
 
     override func handle(_ text: inout [UInt32], _ pos: inout Position) {
         if pos.start >= pos.limit { return }
@@ -266,6 +272,7 @@ final class Unescape: Body, @unchecked Sendable {
 
     init(_ engine: Engine, _ forms: [(String, String, Int, Int, Int)]) {
         self.engine = engine
+        ["properties/gc", "properties/nv"].forEach(engine.needs)   // the digits of any script (u_digit)
         self.forms = forms.map { (Chars.codePoints($0.0), Chars.codePoints($0.1), $0.2, $0.3, $0.4) }
     }
 
@@ -324,7 +331,10 @@ final class Unescape: Body, @unchecked Sendable {
 final class BreakInternal: Body, @unchecked Sendable {
     let engine: Engine
 
-    init(_ engine: Engine) { self.engine = engine }
+    init(_ engine: Engine) {
+        self.engine = engine
+        engine.needs("properties/gc")
+    }
 
     override func handle(_ text: inout [UInt32], _ pos: inout Position) {
         let boundaries = engine.wordBoundaries(text)
@@ -349,7 +359,10 @@ final class AnyScript: Body, @unchecked Sendable {
     let targetScript: Int
     let cache = Mutex<[Int: Instance?]>([:])
 
-    init(_ engine: Engine, target: String, targetScript: Int) { (self.engine, self.target, self.targetScript) = (engine, target, targetScript) }
+    init(_ engine: Engine, target: String, targetScript: Int) {
+        (self.engine, self.target, self.targetScript) = (engine, target, targetScript)
+        engine.needs("properties/sc")
+    }
 
     func transliterator(_ source: Int) -> Instance? {
         if source == targetScript || source < 0 { return nil }

@@ -233,6 +233,13 @@ def module_swift():
                 "    public static var data: %s { @_alwaysEmitIntoClient get { %s(%s.table.table, %s.table.locales, kind: %d, name: \"%s\") } }" % (result, result, type_name(long_name), type_name(long_name), code, kind),
                 "}"]
     out += ["", "extension PropertySource {",
+            "    /// Each kind of property by its code: ICU4C's UProperty, the kind and its type (for the properties of",
+            "    /// `shipped`, which the hook of the app's data lists by their codes).",
+            "    package static let catalog: [Int: (property: Int, kind: String, type: String)] = ["]
+    for code, kind, type_, number, long_name, _ in rows:
+        out.append('        %d: (%d, "%s", "%s"),' % (code, number, kind, type_))
+    out += ["    ]", "}"]
+    out += ["", "extension PropertySource {",
             "    /// Every property of the data: an app that calls this ships all of them (about 509 KB).",
             "    public static var all: PropertySource {",
             "        @_alwaysEmitIntoClient get {",

@@ -48,6 +48,7 @@ from kind_charsetdetection import CharsetDetection  # noqa: E402
 from kind_gender import Gender  # noqa: E402
 import kind_stringprep  # noqa: E402
 from kind_transliteration import Transliteration  # noqa: E402
+from kind_transliteration import UnicodeSetPatterns  # noqa: E402
 import kind_properties  # noqa: E402
 from kind_region_preferences import RegionPreferences  # noqa: E402
 from kind_relative_dates import RelativeDates  # noqa: E402
@@ -116,6 +117,7 @@ SYMBOLS = {
     "stringprep/rfc4518ci": "icu4s_stringprep_rfc4518ci_v1",
     "stringprep/unicode32": "icu4s_stringprep_unicode32_v1",
     "transliteration": "icu4s_transliteration_v1",
+    "unicodeset/patterns": "icu4s_unicodeset_patterns_v1",
 }
 # The kinds of the Unicode properties (decision 132).
 SYMBOLS.update({row[1]: kind_properties.symbol(row[1]) for row in kind_properties.property_list()})
@@ -139,6 +141,7 @@ VALUES = [
     ("SpoofData", "icu4s_spoof_data", "tables", "Spoof checking (UTS #39)", [("spoof", "spoof"), ("normalization", "normalization")]),
     ("CharsetDetectionData", "icu4s_charset_detection_data", "table", "Charset detection", [("table", "charsetdetection")]),
     ("GenderData", "icu4s_gender_data", "table", "The gender of a list of persons", [("table", "gender")]),
+    ("UnicodeSetPatterns", "icu4s_unicodeset_patterns", "table", "The sets of the literal patterns of an app (decision 144)", [("table", "unicodeset/patterns")]),
     ("TransliterationData", "icu4s_transliteration_data", "tables", "Transliteration",
      [("rules", "transliteration"), ("canonical", "normalization"), ("compat", "normalization/compat"), ("casemap", "casemap"), ("title", "casemap/title"), ("word", "segmentation/word")]),
     ("StringPrepRFC3491", "icu4s_stringprep_rfc3491", "tables", "StringPrep profile rfc3491",
@@ -228,7 +231,7 @@ def pack(args):
     segmentation = Segmentation(os.path.join(os.path.dirname(args.unidata), "brkitr"), args.brk)
     kinds += [segmentation, SegmentationOther(segmentation, "segmentation/word"), SegmentationOther(segmentation, "segmentation/sentence"),
               SegmentationOther(segmentation, "segmentation/line"), SegmentationOther(segmentation, "segmentation/line/styles")]
-    kinds += [CaseMap(os.path.dirname(os.path.dirname(args.unidata)), args.unidata), CaseMapTitle(args.unidata), Collation(args.collation), CollationTypes(args.collation), Bidi(args.unidata), IDNA(), Spoof(), AlphaIndex(), CharsetDetection(), Gender(args.cldr)] + kind_stringprep.kinds() + [Transliteration(args.cldr)] + kind_properties.kinds()
+    kinds += [CaseMap(os.path.dirname(os.path.dirname(args.unidata)), args.unidata), CaseMapTitle(args.unidata), Collation(args.collation), CollationTypes(args.collation), Bidi(args.unidata), IDNA(), Spoof(), AlphaIndex(), CharsetDetection(), Gender(args.cldr)] + kind_stringprep.kinds() + [Transliteration(args.cldr), UnicodeSetPatterns()] + kind_properties.kinds()
     for locale, root in cldr.main_files(args.cldr, shipped):
         for kind in kinds:
             kind.read(locale, root)
@@ -391,7 +394,15 @@ def header(args):
             "char * _Nullable out, int32_t capacity);",
             "extern int32_t icu4s_rule_numbers_format(const char * _Nonnull rules, const char * _Nonnull symbols, double value, "
             "char * _Nullable out, int32_t capacity);",
-            "extern icu4s_rule_numbers_function _Nullable icu4s_rule_numbers_hook(void);"]
+            "extern icu4s_rule_numbers_function _Nullable icu4s_rule_numbers_hook(void);",
+            "",
+            "// The Unicode properties that the data of an app has (decision 144). The data of an app defines the hook: it lists",
+            "// the property tables of the data by their kind codes, so that PropertySource.shipped (the properties of patterns",
+            "// and transliteration) links only those. The data tool chooses them.",
+            "typedef struct icu4s_property_table { int32_t code; const uint8_t * _Nonnull table; } icu4s_property_table;",
+            "typedef struct icu4s_property_list { int32_t count; const icu4s_property_table * _Nullable tables; "
+            "const uint8_t * _Nonnull locales; } icu4s_property_list;",
+            "extern icu4s_property_list icu4s_property_source_hook(void);"]
     out += ["", "// The calendars: the values of the key \"calendar\".",
             "// A value refers to 2 symbols: the anchor of the calendar in the data, and the function of the library",
             "// that computes the fields of the calendar. So an app links the code of the calendars that it names, and no other.",

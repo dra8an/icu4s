@@ -44,6 +44,10 @@ public struct Tool {
     static let runTimeZone = "zone(identifier:"
     static let runTimeCurrency = "currencyCode:"
     static let runTimeUnit = "unitIdentifier:"
+    // The property source of patterns and transliteration (decision 144): the data tool chooses its properties.
+    static let shippedProperties = "PropertySource.shipped"
+    static let runTimeRules = "Transliterator.init(rules:"
+    static let runTimePattern = "UnicodeSet.init(pattern:"
     // The modules of the library. A function of the library is "Module.Type.function(...)" in a demangled name.
     static let libraryModules = ["Core", "DatePatterns", "Plurals", "Lists", "Normalization", "Segmentation", "CaseMapping", "Collation", "Bidi", "UnicodeProperties", "UnicodeSets", "IDNA", "Spoof", "AlphabeticIndexes", "CharsetDetection", "Gender", "MessageFormats", "StringPrep", "Transliteration", "Calendars", "Numbers", "NumberRanges", "RuleNumbers", "Units", "MeasureUnits",
                                  "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters",
@@ -190,7 +194,10 @@ public struct Tool {
         } else {
             objects = try compileApp(package + "/.build/icu-data-scan")
         }
-        let listing = try Tool.run(["nm", "-u"] + objects).output
+        // Not the objects of the data target itself: its hook of the properties names the property tables of the last
+        // update (decision 144), which are not a need of the code.
+        let ownData = objects.filter { $0.contains("/\(dataTarget)-t.build/") || $0.hasSuffix("/\(dataTarget).o") }
+        let listing = try Tool.run(["nm", "-u"] + objects.filter { !ownData.contains($0) }).output
         var symbols: Set<String> = []
         for line in listing.split(separator: "\n") {
             guard var name = line.split(separator: " ").last.map(String.init) else { continue }
@@ -391,6 +398,43 @@ public struct Tool {
             }
         }
 
+        // The properties of PropertySource.shipped (decision 144): what the app's patterns and transliterators read at run
+        // time. A transliterator of the data needs the property kinds of its "deps:" value; rules or patterns that the
+        // app makes at run time can name any property, and so can a transliterator that the data has no list for.
+        // A pattern that the app writes as a literal gets its set from the data tool (the kind unicodeset/patterns), and
+        // needs no property; one that the app makes at run time can name any property.
+        if used.contains(where: { $0.contains(Tool.shippedProperties) }) {
+            var kinds: Set<String> = []
+            var all = used.contains { $0.contains(Tool.runTimeRules) }
+            var known = all
+            if used.contains(where: { $0.contains(Tool.runTimePattern) }) {
+                known = true
+                let (patterns, allLiteral) = try Tool.patternLiterals(in: package, dataTarget: dataTarget)
+                if allLiteral, result.kinds[Registry.patternKind] != nil {
+                    var keys = result.kinds[Registry.patternKind]!.keys ?? [:]
+                    keys["pattern"] = Set(patterns).sorted(by: byBytes)
+                    result.kinds[Registry.patternKind]!.keys = keys
+                } else {
+                    all = true
+                }
+            }
+            if result.kinds["transliteration"] != nil, let table = fullPack.tables["transliteration"] {
+                known = true
+                if let ids = result.kinds["transliteration"]!.keys?["id"] {
+                    for id in ids {
+                        if let needed = table.transliterationProperties(id) { kinds.formUnion(needed) } else { all = true }
+                    }
+                } else {
+                    all = true
+                }
+            }
+            if !known { all = true }    // a use that this tool does not know: all properties, so that the app works
+            for kind in all ? Registry.propertyKinds.map(\.kind) : kinds.sorted(by: byBytes) {
+                try result.add(source: "code", kind: kind)
+            }
+            if all { notes.append("the app reads properties at run time (rules or patterns made at run time): it gets all of them") }
+        }
+
         // A unit goes to the kind of units.
         for kind in result.kinds.keys.sorted(by: byBytes) where Registry.unitKinds.contains(kind) {
             if !listedUnits.contains(Manifest.all) {   // with "*", the kind has no list of units: it gets all
@@ -436,6 +480,7 @@ public struct Tool {
                 request.collationTypes = types
             }
             request.units = entry.keys?["unit"]
+            if kind == Registry.patternKind { request.patterns = entry.keys?["pattern"] ?? [] }
             if let ids = entry.keys?["id"], kind == "transliteration" {
                 let root = full.tables["transliteration"]?.entries["und"] ?? [:]
                 let missing = ids.filter { root[Registry.transliterationKey("deps:" + $0.lowercased())] == nil }
@@ -454,6 +499,103 @@ public struct Tool {
             requests["collation/types"] = typed
         }
         return full.cut(requests)
+    }
+
+    /// The patterns of the app's calls `UnicodeSet(pattern: "...")` written as string literals (decision 144), and whether
+    /// every such call in the app's Swift files has one. A pattern made at run time, an interpolation, a multi-line or a
+    /// raw string with escapes, or a call as ".init(pattern:" is not a literal that this tool reads.
+    static func patternLiterals(in package: String, dataTarget: String) throws -> (patterns: [String], allLiteral: Bool) {
+        var patterns: [String] = []
+        var allLiteral = true
+        let sources = package + "/Sources"
+        let files = (FileManager.default.enumerator(atPath: sources)?.compactMap { $0 as? String } ?? [])
+            .filter { $0.hasSuffix(".swift") && !$0.hasPrefix(dataTarget + "/") }
+        let call = try NSRegularExpression(pattern: #"\bUnicodeSet\s*\(\s*pattern\s*:\s*"#)
+        let initCall = try NSRegularExpression(pattern: #"\.init\s*\(\s*pattern\s*:"#)
+        for file in files.sorted() {
+            guard let text = try? String(contentsOfFile: sources + "/" + file, encoding: .utf8) else { continue }
+            let range = NSRange(text.startIndex..., in: text)
+            if initCall.firstMatch(in: text, range: range) != nil { allLiteral = false }
+            for match in call.matches(in: text, range: range) {
+                let start = text.index(text.startIndex, offsetBy: match.range.location + match.range.length)
+                if let literal = Tool.stringLiteral(text[start...]) { patterns.append(literal) } else { allLiteral = false }
+            }
+        }
+        return (patterns, allLiteral && !patterns.isEmpty)
+    }
+
+    /// The value of a Swift string literal at the start of a text ("...", or #"..."# without escapes); nil otherwise.
+    static func stringLiteral(_ text: Substring) -> String? {
+        var scalars = Array(text.unicodeScalars.prefix(4096))
+        var hashes = 0
+        while hashes < scalars.count && scalars[hashes] == "#" { hashes += 1 }
+        guard hashes < scalars.count, scalars[hashes] == "\"" else { return nil }
+        scalars.removeFirst(hashes + 1)
+        if scalars.starts(with: ["\"", "\""]) { return nil }   // """: multi-line
+        var out = String.UnicodeScalarView()
+        var i = 0
+        while i < scalars.count {
+            let c = scalars[i]
+            if c == "\n" { return nil }
+            if c == "\"" {
+                if hashes == 0 { return String(out) }
+                let end = i + 1 + hashes
+                if end <= scalars.count && scalars[(i + 1)..<end].allSatisfy({ $0 == "#" }) { return String(out) }
+            }
+            if c == "\\" && hashes > 0 {
+                // In a raw string a backslash is itself, unless the hashes follow it: an escape, which this tool does not read.
+                let end = i + 1 + hashes
+                if end <= scalars.count && scalars[(i + 1)..<end].allSatisfy({ $0 == "#" }) { return nil }
+                out.append(c)
+                i += 1
+                continue
+            }
+            if c == "\\" {
+                guard i + 1 < scalars.count else { return nil }
+                let e = scalars[i + 1]
+                switch e {
+                case "\\": out.append("\\")
+                case "\"": out.append("\"")
+                case "'": out.append("'")
+                case "n": out.append("\n")
+                case "t": out.append("\t")
+                case "r": out.append("\r")
+                case "0": out.append("\0")
+                case "u":
+                    guard i + 2 < scalars.count, scalars[i + 2] == "{", let close = scalars[(i + 3)...].firstIndex(of: "}"),
+                          let value = UInt32(String(String.UnicodeScalarView(scalars[(i + 3)..<close])), radix: 16),
+                          let scalar = Unicode.Scalar(value) else { return nil }
+                    out.append(scalar)
+                    i = close + 1
+                    continue
+                default: return nil   // "\(": an interpolation
+                }
+                i += 2
+                continue
+            }
+            out.append(c)
+            i += 1
+        }
+        return nil
+    }
+
+    /// The C file of the hook of the properties (decision 144): the list of the property tables of the data.
+    static func propertyHook(_ kinds: [String]) -> String {
+        let codes = Dictionary(uniqueKeysWithValues: Registry.propertyKinds.map { ($0.kind, $0.code) })
+        let sorted = kinds.sorted { codes[$0]! < codes[$1]! }
+        var text = note + "#include <stdint.h>\n"
+            + "typedef struct icu4s_property_table { int32_t code; const uint8_t *table; } icu4s_property_table;\n"
+            + "typedef struct icu4s_property_list { int32_t count; const icu4s_property_table *tables; const uint8_t *locales; } icu4s_property_list;\n"
+            + "extern const uint8_t \(Registry.localeListSymbol)[];\n"
+        for kind in sorted { text += "extern const uint8_t \(Registry.kindSymbols[kind]!)[];\n" }
+        if sorted.isEmpty {
+            text += "icu4s_property_list icu4s_property_source_hook(void) { icu4s_property_list list = { 0, 0, \(Registry.localeListSymbol) }; return list; }\n"
+        } else {
+            text += "static const icu4s_property_table tables[\(sorted.count)] = {\n"
+                + sorted.map { "  { \(codes[$0]!), \(Registry.kindSymbols[$0]!) }" }.joined(separator: ",\n") + "\n};\n"
+                + "icu4s_property_list icu4s_property_source_hook(void) { icu4s_property_list list = { \(sorted.count), tables, \(Registry.localeListSymbol) }; return list; }\n"
+        }
+        return text
     }
 
     static func cArray(_ symbol: String, _ data: [UInt8]) -> String {
@@ -561,6 +703,8 @@ public struct Tool {
             report.append("Numbering systems written by rules: \(names.joined(separator: " ")) (the app needs the product RuleNumbers).")
         }
         try Tool.write(hook, target + "/rule_numbers.c")
+        // The hook of the properties (decision 144): the property tables of the data, for PropertySource.shipped.
+        try Tool.write(Tool.propertyHook(smaller.tables.keys.filter { Registry.propertyKindSet.contains($0) }), target + "/property_source.c")
         report.append("\(Tool.padded("in total", 14)) \(Tool.right(Tool.grouped(total), 9)) bytes")
         // A locale or a calendar has an anchor when the data has it. Code that names another one does not link.
         var anchors = Tool.note
