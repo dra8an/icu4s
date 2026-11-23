@@ -14,6 +14,7 @@ import Collation
 import Bidi
 import IDNA
 import Spoof
+import SpoofBidi
 import AlphabeticIndexes
 import CharsetDetection
 import Gender
@@ -463,6 +464,9 @@ case "idna":
 case "spoof":
     // icu4s-verify spoof      standard input: identifiers and pairs id1/id2 (see Verification/oracle/icu_spoof.cpp)
     let checker = data.spoofData.spoofChecker()
+    let bidi = data.spoofBidiData
+    let directions: [(String, SpoofChecker.ParagraphDirection)] = [("L", .leftToRight), ("R", .rightToLeft)]
+    func hex(_ text: String) -> String { text.unicodeScalars.map { String($0.value, radix: 16, uppercase: true) }.joined(separator: " ") }
     func text(_ hex: Substring) -> String {
         var scalars = String.UnicodeScalarView()
         for part in hex.split(separator: " ") { scalars.append(Unicode.Scalar(UInt32(part, radix: 16)!)!) }
@@ -475,13 +479,18 @@ case "spoof":
         let parts = line.split(separator: "/", omittingEmptySubsequences: false)
         if parts.count == 2 {
             out += "\(number)\tconfusable\t\(String(checker.areConfusable(text(parts[0]), text(parts[1])).rawValue, radix: 16, uppercase: true))\n"
+            for (name, direction) in directions {
+                let result = bidi.areBidiConfusable(text(parts[0]), text(parts[1]), direction: direction, checker: checker)
+                out += "\(number)\tbidiconfusable \(name)\t\(String(result.rawValue, radix: 16, uppercase: true))\n"
+            }
             continue
         }
         let id = text(parts[0])
         let result = checker.check(id)
         let level = result.restrictionLevel.map { String($0.rawValue, radix: 16, uppercase: true) } ?? "0"
-        out += "\(number)\tcheck\t\(String(result.checks.rawValue, radix: 16, uppercase: true)) \(level) \(result.numerics.map { String($0, radix: 16, uppercase: true) }.joined(separator: ","))\n"
-        out += "\(number)\tskeleton\t\(checker.skeleton(id).unicodeScalars.map { String($0.value, radix: 16, uppercase: true) }.joined(separator: " "))\n"
+        out += "\(number)\tcheck\t\(String(result.checks.rawValue, radix: 16, uppercase: true)) \(level) \(result.digitSets.map { String($0.value, radix: 16, uppercase: true) }.joined(separator: ","))\n"
+        out += "\(number)\tskeleton\t\(hex(checker.skeleton(id)))\n"
+        for (name, direction) in directions { out += "\(number)\tbidiskeleton \(name)\t\(hex(bidi.bidiSkeleton(id, direction: direction, checker: checker)))\n" }
         if out.utf8.count > 1 << 16 { print(out, terminator: ""); out = "" }
     }
     print(out, terminator: "")

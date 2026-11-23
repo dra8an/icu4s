@@ -107,7 +107,8 @@ public struct SpoofChecker: Sendable {
         public static let confusable: Checks = [.singleScriptConfusable, .mixedScriptConfusable, .wholeScriptConfusable]
         public static let restrictionLevel = Checks(rawValue: 16)
         public static let invisible = Checks(rawValue: 32)
-        public static let charLimit = Checks(rawValue: 64)
+        /// A character outside `allowedCharacters` (ICU4C's USPOOF_CHAR_LIMIT; decision 154).
+        public static let characterNotAllowed = Checks(rawValue: 64)
         public static let mixedNumbers = Checks(rawValue: 128)
         public static let hiddenOverlay = Checks(rawValue: 256)
         public static let all = Checks(rawValue: 0xFFFF)
@@ -126,8 +127,9 @@ public struct SpoofChecker: Sendable {
         public let checks: Checks
         /// The restriction level of the identifier (when the restriction level is checked).
         public let restrictionLevel: RestrictionLevel?
-        /// The zero digits of the decimal digit sets of the identifier (when mixed numbers are checked).
-        public let numerics: [UInt32]
+        /// The zero digit of each decimal digit set in the identifier, in code point order (when mixed numbers are
+        /// checked; ICU4C's numerics).
+        public let digitSets: [Unicode.Scalar]
     }
 
     let tables: SpoofTables
@@ -164,7 +166,13 @@ public struct SpoofChecker: Sendable {
 
     /// uspoof_areConfusable: 0 when the skeletons differ; else single-script, or mixed-script (and whole-script) confusable.
     public func areConfusable(_ id1: String, _ id2: String) -> Checks {
-        guard skeleton(id1).unicodeScalars.elementsEqual(skeleton(id2).unicodeScalars) else { return [] }
+        confusability(id1, id2, sameSkeletons: skeleton(id1).unicodeScalars.elementsEqual(skeleton(id2).unicodeScalars))
+    }
+
+    /// The kinds of confusability of 2 identifiers whose skeletons are compared by the caller (the skeletons, or the
+    /// bidi skeletons of the module SpoofBidi), as UTS #39 section 4 says.
+    package func confusability(_ id1: String, _ id2: String, sameSkeletons: Bool) -> Checks {
+        guard sameSkeletons else { return [] }
         let a = resolvedScriptSet(id1), b = resolvedScriptSet(id2)
         var result: Checks = []
         if a.intersects(b) {
@@ -180,7 +188,7 @@ public struct SpoofChecker: Sendable {
     public func check(_ id: String) -> CheckResult {
         var result: Checks = []
         var level: RestrictionLevel? = nil
-        var numerics: [UInt32] = []
+        var digitSets: [Unicode.Scalar] = []
         let scalars = id.unicodeScalars.map(\.value)
         if checks.contains(.restrictionLevel) {
             let own = restrictionLevel(of: id)
@@ -190,12 +198,12 @@ public struct SpoofChecker: Sendable {
         if checks.contains(.mixedNumbers) {
             var zeros = Set<UInt32>()
             for c in scalars { if let d = tables.digit(c) { zeros.insert(c - d) } }
-            numerics = zeros.sorted()
+            digitSets = zeros.sorted().compactMap(Unicode.Scalar.init)
             if zeros.count > 1 { result.insert(.mixedNumbers) }
         }
         if checks.contains(.hiddenOverlay) && findHiddenOverlay(scalars) != nil { result.insert(.hiddenOverlay) }
-        if checks.contains(.charLimit), allowedCharacters != nil, scalars.contains(where: { !isAllowed($0) }) {
-            result.insert(.charLimit)
+        if checks.contains(.characterNotAllowed), allowedCharacters != nil, scalars.contains(where: { !isAllowed($0) }) {
+            result.insert(.characterNotAllowed)
         }
         if checks.contains(.invisible) {
             // The same nonspacing mark twice in one combining sequence (after NFD).
@@ -214,7 +222,7 @@ public struct SpoofChecker: Sendable {
                 seen.insert(c)
             }
         }
-        return CheckResult(checks: result, restrictionLevel: level, numerics: numerics)
+        return CheckResult(checks: result, restrictionLevel: level, digitSets: digitSets)
     }
 
     // ------------------------------------------------------------------------------------------------ ICU4C's code

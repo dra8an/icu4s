@@ -123,6 +123,7 @@ public final class LoadedData: @unchecked Sendable {
                           plurals: UnsafePointer(tables["plurals"]!), compact: UnsafePointer(tables["numbers/compact"]!), locales: UnsafePointer(list))
     }
     public var spoofData: SpoofData { SpoofData(spoof: UnsafePointer(tables["spoof"]!), normalization: UnsafePointer(tables["normalization"]!), locales: UnsafePointer(list)) }
+    public var spoofBidiData: SpoofBidiData { SpoofBidiData(bidi: UnsafePointer(tables["bidi"]!), generalCategory: UnsafePointer(tables["properties/gc"]!), locales: UnsafePointer(list)) }
     public var idnaData: IDNAData { IDNAData(idna: UnsafePointer(tables["idna"]!), normalization: UnsafePointer(tables["normalization"]!), locales: UnsafePointer(list)) }
     public var transliterationData: TransliterationData {
         TransliterationData(rules: UnsafePointer(tables["transliteration"]!), canonical: UnsafePointer(tables["normalization"]!),

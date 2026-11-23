@@ -1,7 +1,9 @@
 // Prints what ICU4C's spoof checker (uspoof_open, its default settings) gives, in the same form as "icu4s-verify spoof":
 // for an identifier (hexadecimal code points on a line of standard input), "<number>\tcheck\t<checks> <restriction
 // level> <zero digits>" (uspoof_check2 with a USpoofCheckResult) and "<number>\tskeleton\t<code points>"; for a pair
-// "id1/id2", "<number>\tconfusable\t<uspoof_areConfusable>".
+// "id1/id2", "<number>\tconfusable\t<uspoof_areConfusable>". With the bidi skeletons (decision 154): for an identifier
+// "<number>\tbidiskeleton <L|R>\t<code points>" (uspoof_getBidiSkeleton, UBIDI_LTR and UBIDI_RTL), for a pair
+// "<number>\tbidiconfusable <L|R>\t<uspoof_areBidiConfusable>".
 
 #include <cstdio>
 #include <cstring>
@@ -39,6 +41,11 @@ int main() {
             UErrorCode s = U_ZERO_ERROR;
             int32_t r = uspoof_areConfusable(sc, a.data(), (int32_t)a.size(), b.data(), (int32_t)b.size(), &s);
             printf("%d\tconfusable\t%X\n", number, U_SUCCESS(s) ? r : -1);
+            for (int d = 0; d < 2; d++) {
+                UErrorCode t = U_ZERO_ERROR;
+                int32_t q = uspoof_areBidiConfusable(sc, d ? UBIDI_RTL : UBIDI_LTR, a.data(), (int32_t)a.size(), b.data(), (int32_t)b.size(), &t);
+                printf("%d\tbidiconfusable %c\t%X\n", number, d ? 'R' : 'L', U_SUCCESS(t) ? q : -1);
+            }
             continue;
         }
         std::vector<UChar> id = parse(line);
@@ -59,6 +66,13 @@ int main() {
         std::string out;
         for (int32_t k = 0; k < n;) { UChar32 c; U16_NEXT(skeleton, k, n, c); snprintf(b, sizeof(b), "%s%X", out.empty() ? "" : " ", c); out += b; }
         printf("%d\tskeleton\t%s\n", number, out.c_str());
+        for (int d = 0; d < 2; d++) {
+            UErrorCode t = U_ZERO_ERROR;
+            int32_t m = uspoof_getBidiSkeleton(sc, d ? UBIDI_RTL : UBIDI_LTR, id.data(), (int32_t)id.size(), skeleton, 1024, &t);
+            std::string bidi;
+            for (int32_t k = 0; U_SUCCESS(t) && k < m;) { UChar32 c; U16_NEXT(skeleton, k, m, c); snprintf(b, sizeof(b), "%s%X", bidi.empty() ? "" : " ", c); bidi += b; }
+            printf("%d\tbidiskeleton %c\t%s\n", number, d ? 'R' : 'L', U_SUCCESS(t) ? bidi.c_str() : "error");
+        }
     }
     uspoof_closeCheckResult(result);
     uspoof_close(sc);

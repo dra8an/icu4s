@@ -227,6 +227,10 @@ static inline icu4s_idna_data icu4s_idna_data_tables(void) ICU4S_NAME("getter:ID
 typedef struct ICU4S_NAME("SpoofData") icu4s_spoof_data { const uint8_t * _Nonnull spoof; const uint8_t * _Nonnull normalization; const uint8_t * _Nonnull locales; } icu4s_spoof_data;
 static inline icu4s_spoof_data icu4s_spoof_data_tables(void) ICU4S_NAME("getter:SpoofData.tables()") { icu4s_spoof_data value = { icu4s_spoof_v1, icu4s_normalization_v1, icu4s_locales_v1 }; return value; }
 
+// The bidi skeletons of spoof checking (UTS #39; decision 154): bidi, properties/gc.
+typedef struct ICU4S_NAME("SpoofBidiData") icu4s_spoof_bidi_data { const uint8_t * _Nonnull bidi; const uint8_t * _Nonnull generalCategory; const uint8_t * _Nonnull locales; } icu4s_spoof_bidi_data;
+static inline icu4s_spoof_bidi_data icu4s_spoof_bidi_data_tables(void) ICU4S_NAME("getter:SpoofBidiData.tables()") { icu4s_spoof_bidi_data value = { icu4s_bidi_v1, icu4s_properties_gc_v1, icu4s_locales_v1 }; return value; }
+
 // Charset detection: charsetdetection.
 typedef struct ICU4S_NAME("CharsetDetectionData") icu4s_charset_detection_data { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_charset_detection_data;
 static inline icu4s_charset_detection_data icu4s_charset_detection_data_table(void) ICU4S_NAME("getter:CharsetDetectionData.table()") { icu4s_charset_detection_data value = { icu4s_charsetdetection_v1, icu4s_locales_v1 }; return value; }

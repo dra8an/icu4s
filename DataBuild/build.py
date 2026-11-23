@@ -140,6 +140,8 @@ VALUES = [
     ("BidiData", "icu4s_bidi_data", "table", "The bidirectional algorithm (UAX #9)", [("table", "bidi")]),
     ("IDNAData", "icu4s_idna_data", "tables", "IDNA (UTS #46)", [("idna", "idna"), ("normalization", "normalization")]),
     ("SpoofData", "icu4s_spoof_data", "tables", "Spoof checking (UTS #39)", [("spoof", "spoof"), ("normalization", "normalization")]),
+    ("SpoofBidiData", "icu4s_spoof_bidi_data", "tables", "The bidi skeletons of spoof checking (UTS #39; decision 154)",
+     [("bidi", "bidi"), ("generalCategory", "properties/gc")]),
     ("CharsetDetectionData", "icu4s_charset_detection_data", "table", "Charset detection", [("table", "charsetdetection")]),
     ("GenderData", "icu4s_gender_data", "table", "The gender of a list of persons", [("table", "gender")]),
     ("UnicodeSetPatterns", "icu4s_unicodeset_patterns", "table", "The sets of the literal patterns of an app (decision 144)", [("table", "unicodeset/patterns")]),

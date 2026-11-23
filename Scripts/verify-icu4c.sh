@@ -795,7 +795,7 @@ spoof() {
 oracle icu_spoof.cpp "$I18N"
 {
 python3 -I -B Verification/spoof_inputs.py 5000 > $W/spoof-inputs.txt
-echo "== spoof: the checks and skeletons of 5,000 random identifiers, areConfusable of 10,000 pairs (Verification/spoof_inputs.py) =="
+echo "== spoof: the checks, skeletons and bidi skeletons of 8,000 random identifiers, areConfusable and areBidiConfusable of 16,000 pairs (Verification/spoof_inputs.py) =="
 $VERIFY spoof < $W/spoof-inputs.txt > $W/spoof-swift.txt
 icu $W/icu_spoof < $W/spoof-inputs.txt > $W/spoof-icu.txt
 python3 -I -B Verification/compare_exact.py $W/spoof-swift.txt $W/spoof-icu.txt --inputs $W/spoof-inputs.txt --show 12

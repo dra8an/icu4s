@@ -1,10 +1,12 @@
 // ICU4C's tests of spoof checking (test/intltest/itspoof.cpp) on the module Spoof, in part: testSkeleton,
-// testMixedNumbers, testCombiningDot, testAreConfusable, testRestrictionLevel (their cases). The comparison with ICU4C's
+// testMixedNumbers, testCombiningDot, testAreConfusable, testRestrictionLevel (their cases), testBidiSkeleton and
+// testAreBidiConfusable on the module SpoofBidi (decision 154). The comparison with ICU4C's
 // spoof checker (checks, skeletons, areConfusable) is Scripts/verify-icu4c.sh spoof.
 
 import Testing
 import Core
 import Spoof
+import SpoofBidi
 import TestSupport
 
 private let checker = full.spoofData.spoofChecker()
@@ -25,7 +27,7 @@ private func same(_ a: String, _ b: String) -> Bool { a.unicodeScalars.elementsE
                                            ("\u{0061}\u{2665}", []), ("\u{0061}\u{0031}\u{0661}", [0x30, 0x660]), ("\u{0061}\u{0031}\u{0661}\u{06F1}", [0x30, 0x660, 0x6F0])]
         for (id, zeros) in cases {
             let result = checker.check(id)
-            #expect(result.numerics == zeros, "\(id)")
+            #expect(result.digitSets.map(\.value) == zeros, "\(id)")
             #expect(result.checks.contains(.mixedNumbers) == (zeros.count > 1), "\(id)")
         }
     }
@@ -51,5 +53,23 @@ private func same(_ a: String, _ b: String) -> Bool { a.unicodeScalars.elementsE
         #expect(checker.check("a\u{4E00}").restrictionLevel == .highlyRestrictive)
         #expect(checker.check("aα").restrictionLevel == .minimallyRestrictive)
         #expect(checker.check("aα").checks.contains(.restrictionLevel))
+    }
+
+    /// testBidiSkeleton: the bidi skeletons of 2 identifiers in both directions (as ICU4C's CHECK_BIDI_SKELETON).
+    @Test func testBidiSkeleton() {
+        let data = full.spoofBidiData
+        func skeleton(_ id: String, _ direction: SpoofChecker.ParagraphDirection) -> String { data.bidiSkeleton(id, direction: direction, checker: checker) }
+        #expect(same(skeleton("A1<\u{05E9}\u{05C2}", .leftToRight), "Al<\u{05E9}\u{0307}"))
+        #expect(same(skeleton("\u{0391}\u{05E9}\u{05BA}>1", .leftToRight), "Al<\u{05E9}\u{0307}"))
+        #expect(same(skeleton("A1<\u{05E9}\u{05C2}", .rightToLeft), "\u{05E9}\u{0307}>Al"))
+        #expect(same(skeleton("\u{0391}\u{05E9}\u{05BA}>1", .rightToLeft), "l<\u{05E9}\u{0307}A"))
+    }
+
+    /// testAreBidiConfusable: "J-2" and "J‏2–‏" (right-to-left marks around "2–", with an en dash) from left to right.
+    @Test func testAreBidiConfusable() {
+        let data = full.spoofBidiData
+        #expect(data.areBidiConfusable("J-2", "J\u{200F}2\u{2013}\u{200F}", direction: .leftToRight, checker: checker) == .singleScriptConfusable)
+        // Not confusable without the reordering: their plain skeletons differ.
+        #expect(checker.areConfusable("J-2", "J\u{200F}2\u{2013}\u{200F}") == [])
     }
 }

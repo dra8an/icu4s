@@ -588,7 +588,7 @@ intltest	itrbnfrt.cpp	TestPortugueseSpelloutRT	waiting	spelled-out numbers (Rule
 intltest	itrbnfrt.cpp	TestRBNFDisabled	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
 intltest	itspoof.cpp	testSpoofAPI	missing	not ported one by one; its kind of result is compared with ICU4C: checks, skeletons and areConfusable (Scripts/verify-icu4c.sh spoof) (classified by its name, 2026-11-21)
 intltest	itspoof.cpp	testSkeleton	ported	PortedTests/SpoofTests.swift
-intltest	itspoof.cpp	testBidiSkeleton	not built	a part that the new component does not have (classified by its name, 2026-11-21; see the decision of the component)
+intltest	itspoof.cpp	testBidiSkeleton	ported	PortedTests/SpoofTests.swift
 intltest	itspoof.cpp	testAreConfusable	ported	PortedTests/SpoofTests.swift
 intltest	itspoof.cpp	testInvisible	missing	not ported one by one; its kind of result is compared with ICU4C: checks, skeletons and areConfusable (Scripts/verify-icu4c.sh spoof) (classified by its name, 2026-11-21)
 intltest	itspoof.cpp	testConfData	not built	a part that the new component does not have (classified by its name, 2026-11-21; see the decision of the component)

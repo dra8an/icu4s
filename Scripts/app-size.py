@@ -48,6 +48,13 @@ print(NumericValues().value(0xBD) ?? 0, PropertyNames().property(named: "gc") ==
     "idna": (["IDNA"], '''import IDNA
 print(DomainNameConverter().toASCII("Bücher.example").text)
 ''', []),
+    "spoof": (["Spoof"], '''import Spoof
+print(SpoofChecker().areConfusable("paypal", "p\\u{430}ypal"))
+''', []),
+    "spoof-bidi": (["SpoofBidi"], '''import Spoof
+import SpoofBidi
+print(SpoofChecker().areBidiConfusable("J-2", "J\\u{200F}2\\u{2013}\\u{200F}", direction: .leftToRight))
+''', []),
     "translit-greek": (["Transliteration"], '''import Transliteration
 print(try! Transliterator("Greek-Latin").transliterate("Ελληνικά Αθήνα"))
 ''', ["Greek-Latin"]),

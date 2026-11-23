@@ -1515,7 +1515,6 @@ collationtest.cpp	TestCollatorMap	not applicable	by design (decision 101): an AP
 collationtest.cpp	TestColItrInfiniteLoop22511	not applicable	by design (decision 101): an API of ICU4C's objects or buffers, not a result (classified by its name, 2026-11-21)
 idnaconf.cpp	Test	not built	IDNA2003, deprecated by ICU4C (decision 134)
 itspoof.cpp	testSpoofAPI	missing	not ported one by one; its kind of result is compared with ICU4C: checks, skeletons and areConfusable (Scripts/verify-icu4c.sh spoof) (classified by its name, 2026-11-21)
-itspoof.cpp	testBidiSkeleton	not built	a part that the new component does not have (classified by its name, 2026-11-21; see the decision of the component)
 itspoof.cpp	testInvisible	missing	not ported one by one; its kind of result is compared with ICU4C: checks, skeletons and areConfusable (Scripts/verify-icu4c.sh spoof) (classified by its name, 2026-11-21)
 itspoof.cpp	testConfData	not built	a part that the new component does not have (classified by its name, 2026-11-21; see the decision of the component)
 itspoof.cpp	testBug8654	missing	not ported one by one; its kind of result is compared with ICU4C: checks, skeletons and areConfusable (Scripts/verify-icu4c.sh spoof) (classified by its name, 2026-11-21)

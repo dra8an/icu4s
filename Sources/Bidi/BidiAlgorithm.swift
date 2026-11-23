@@ -2,7 +2,9 @@
 // and neutral types (W1-W7, N0-N2), the implicit levels (I1-I2), and for a line the reset of L1 and the order of L2.
 // Written from the text of UAX #9; checked with Unicode's BidiTest.txt and BidiCharacterTest.txt and against ICU4C's
 // ubidi (decision 131). The characters that X9 removes (BN and the explicit embeddings and overrides) keep a level here,
-// the level of the character before them (UAX #9, 5.2), as ICU4C's ubidi gives them one too.
+// as ICU4C's ubidi gives them (its adjustWSLevels): the level of the character after them, and at the end of a paragraph
+// or before a separator the paragraph level (L1). UAX #9 leaves their levels open (5.2), but they decide where these
+// characters go in a reordered text, as the bidi skeletons of spoof checking read it (decision 154).
 
 /// The bidi classes, in the order of ICU4C's UCharDirection (the values of the data, DataBuild/kind_bidi.py).
 package enum BidiClass: UInt8, Sendable {
@@ -225,10 +227,11 @@ private func resolveParagraph(_ original: [BidiClass], _ brackets: BidiBrackets,
         }
     }
 
-    // The characters that X9 removed: the level of the character before them, else the paragraph level.
-    var previous = paragraphLevel
-    for i in 0..<count {
-        if orig(i).isRemovedByX9 { levelsHere[i] = previous } else { previous = levelsHere[i] }
+    // The characters that X9 removed: the level of the character after them, else (at the end) the paragraph level, as
+    // ICU4C's adjustWSLevels; L1 (lineLevels) then resets them before separators and at the end of a line.
+    var next = paragraphLevel
+    for i in stride(from: count - 1, through: 0, by: -1) {
+        if orig(i).isRemovedByX9 { levelsHere[i] = next } else { next = levelsHere[i] }
     }
     for i in 0..<count { levels[start + i] = levelsHere[i] }
 }

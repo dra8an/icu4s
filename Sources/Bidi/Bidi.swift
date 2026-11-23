@@ -120,38 +120,13 @@ public final class BidiText: Sendable {
 
     /// The runs of a line in visual order, from left to right, with their levels after rule L1.
     public func runs(_ line: Range<String.Index>) -> [BidiRun] {
-        let line = offsets(line)
-        let order = visualOrder(line)
-        let levels = lineLevels(line)
-        var runs: [BidiRun] = []
-        var k = 0
-        while k < order.count {
-            let level = levels[order[k] - line.lowerBound]
-            var j = k + 1
-            // A run: consecutive offsets in the same direction, with the same level.
-            let step = level & 1 == 1 ? -1 : 1
-            while j < order.count && order[j] == order[j - 1] + step && levels[order[j] - line.lowerBound] == level { j += 1 }
-            let low = min(order[k], order[j - 1]), high = max(order[k], order[j - 1])
-            runs.append(BidiRun(range: starts[low]..<starts[high + 1], level: level))
-            k = j
-        }
-        return runs
+        runOffsets(offsets(line)).map { BidiRun(range: starts[$0.range.lowerBound]..<starts[$0.range.upperBound], level: $0.level) }
     }
 
     /// The text of a line in visual order; with mirroring, the characters at odd levels that have a mirror image are
     /// replaced by it (rule L4; ICU4C's UBIDI_DO_MIRRORING).
     public func reordered(_ line: Range<String.Index>, mirroring: Bool = true) -> String {
-        let line = offsets(line)
-        let levels = lineLevels(line)
-        var out = String.UnicodeScalarView()
-        for i in visualOrder(line) {
-            var scalar = text.unicodeScalars[starts[i]]
-            if mirroring && levels[i - line.lowerBound] & 1 == 1, let mirrored = Unicode.Scalar(properties.mirror(scalar.value)) {
-                scalar = mirrored
-            }
-            out.append(scalar)
-        }
-        return String(out)
+        reordered(offsets(line), mirroring: mirroring)
     }
 
     // The same on offsets of Unicode scalars: the conformance tests and the comparison with ICU4C.
@@ -183,6 +158,59 @@ public final class BidiText: Sendable {
         return result
     }
 
+    /// The runs of a line in visual order as offsets of Unicode scalars. Across paragraphs, the line is ordered as one
+    /// (ICU4C's runs of a paragraph object of several paragraphs); else each paragraph by itself.
+    package func runOffsets(_ line: Range<Int>, acrossParagraphs: Bool = false) -> [(range: Range<Int>, level: UInt8)] {
+        let levels = lineLevels(line)
+        let order = acrossParagraphs ? Bidi.visualOrder(levels).map { $0 + line.lowerBound } : visualOrder(line)
+        var runs: [(range: Range<Int>, level: UInt8)] = []
+        var k = 0
+        while k < order.count {
+            let level = levels[order[k] - line.lowerBound]
+            var j = k + 1
+            // A run: consecutive offsets in the same direction, with the same level.
+            let step = level & 1 == 1 ? -1 : 1
+            while j < order.count && order[j] == order[j - 1] + step && levels[order[j] - line.lowerBound] == level { j += 1 }
+            let low = min(order[k], order[j - 1]), high = max(order[k], order[j - 1])
+            runs.append((low..<(high + 1), level))
+            k = j
+        }
+        return runs
+    }
+
+    /// The text of a line in visual order, as ICU4C's ubidi_writeReordered: the runs at even levels as they are, the runs
+    /// at odd levels reversed, with mirroring each character's mirror image (UBIDI_DO_MIRRORING). With `isCombining`
+    /// (ICU4C's UBIDI_KEEP_BASE_COMBINING, which it decides with the general categories Mn, Mc and Me), a reversed run
+    /// keeps the combining characters after their base character, and only the base is mirrored. `acrossParagraphs`
+    /// orders a text of several paragraphs as one line, as ubidi_writeReordered on a paragraph object. For the bidi
+    /// skeleton of spoof checking (decision 154).
+    package func reordered(_ line: Range<Int>, mirroring: Bool, isCombining: ((UInt32) -> Bool)? = nil,
+                           acrossParagraphs: Bool = false) -> String {
+        let scalars = text.unicodeScalars
+        var out = String.UnicodeScalarView()
+        for run in runOffsets(line, acrossParagraphs: acrossParagraphs) {
+            if run.level & 1 == 0 {
+                for i in run.range { out.append(scalars[starts[i]]) }
+                continue
+            }
+            var end = run.range.upperBound
+            while end > run.range.lowerBound {
+                // A base character and the combining characters after it (one character without isCombining).
+                var start = end - 1
+                if let isCombining {
+                    while start > run.range.lowerBound && isCombining(scalars[starts[start]].value) { start -= 1 }
+                }
+                for i in start..<end {
+                    var scalar = scalars[starts[i]]
+                    if mirroring && i == start, let mirrored = Unicode.Scalar(properties.mirror(scalar.value)) { scalar = mirrored }
+                    out.append(scalar)
+                }
+                end = start
+            }
+        }
+        return String(out)
+    }
+
     /// The offsets of the Unicode scalars of a line in visual order.
     package func visualOrder(_ line: Range<Int>) -> [Int] {
         var result: [Int] = []
@@ -195,12 +223,17 @@ public final class BidiText: Sendable {
     }
 }
 
-extension BidiData {
-    package var properties: BidiProperties {
-        let table = TableReader(table: self.table, locales: self.locales, kind: 32, name: "bidi")
-        guard let root = table.locales.locale("und".utf8), let reference = table.reference(locale: root, key: 0) else { preconditionFailure("no bidi data") }
-        return BidiProperties(table.largeValue(reference))
+extension BidiProperties {
+    /// The properties in the kind bidi of a data (also for other modules' data values, as spoof checking's).
+    package init(table: UnsafePointer<UInt8>, locales: UnsafePointer<UInt8>) {
+        let reader = TableReader(table: table, locales: locales, kind: 32, name: "bidi")
+        guard let root = reader.locales.locale("und".utf8), let reference = reader.reference(locale: root, key: 0) else { preconditionFailure("no bidi data") }
+        self.init(reader.largeValue(reference))
     }
+}
+
+extension BidiData {
+    package var properties: BidiProperties { BidiProperties(table: table, locales: locales) }
 
     public func resolver() -> BidiResolver { BidiResolver(properties: properties) }
 }

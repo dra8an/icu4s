@@ -240,7 +240,7 @@ The comparison with ICU4C: `Scripts/verify-icu4c.sh idna`, the sources of IdnaTe
 
 | File | What | Status |
 |---|---|---|
-| `itspoof.cpp` | the spoof checker | in part (`IntlTestSpoof`: testSkeleton, testMixedNumbers, testCombiningDot, testAreConfusable, testRestrictionLevel); not built: the bidi skeleton (testBidiSkeleton), allowed locales, serialization (testConfData) |
+| `itspoof.cpp` | the spoof checker | in part (`IntlTestSpoof`: testSkeleton, testMixedNumbers, testCombiningDot, testAreConfusable, testRestrictionLevel; testBidiSkeleton and testAreBidiConfusable on the module SpoofBidi, decision 154); not built: allowed locales, serialization (testConfData) |
 | `spooftest.c` | the C API | covered by the comparison (below) |
 
 The comparison with ICU4C: `Scripts/verify-icu4c.sh spoof`, 5,000 identifiers and 10,000 pairs.
