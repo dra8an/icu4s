@@ -59,7 +59,8 @@ def without_dead_code(text):
 
 def registered(text):
     text = without_dead_code(text)
-    text = re.sub(r"#define\s+TESTCASE[^\n]*", "", text)
+    # Macros are not tests: "#define TESTCASE(...)", and "#define TEST(x) addTest(root, &x, ...)" in usettest.c.
+    text = re.sub(r"#define[^\n]*", "", text)
     names = []
     for pattern in (r"TESTCASE_AUTO(?:_CREATE_CLASS|_CLASS)?\s*\(\s*(\w+)\s*\)", r"TESTCASE\s*\(\s*\d+\s*,\s*(\w+)\s*\)",
                     r"\bCASE\s*\(\s*\d+\s*,\s*(\w+)\s*\)", r"addTest\s*\(\s*\w+\s*,\s*&?\s*(\w+)\s*,",
