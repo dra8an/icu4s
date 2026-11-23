@@ -17,6 +17,7 @@ Status: **answered** (a decision), **deferred** (the user said not now), **open*
 | 7 | Transliterator identifiers as strings or typed | d142 q5 | Typed values beside strings: the data tool sees them, +32 bytes (decision 147, 2026-11-23) |
 | 8 | A lighter MessageFormat without dates and currencies | d139 q1 | Dropped: MF1 is frozen for existing translations (decision 148, 2026-11-23) |
 | 9 | MessageFormat 2 | d139 q2 | To be the message API of icu4s, as a new module; a plan with an estimate to schedule (decision 148, 2026-11-23) |
+| 11 | The plan of the second run, made alone (the areas chosen, the order) | d130 | Accepted as carried out; objections to a module go to question 12 (decision 149, 2026-11-23) |
 
 ## Deferred
 
@@ -33,7 +34,6 @@ Status: **answered** (a decision), **deferred** (the user said not now), **open*
 
 | # | Question | From |
 |---|---|---|
-| 11 | The plan of the second run, made alone (the areas chosen, the order) | d130 |
 | 12 | The API drafts of the modules of the second run, one by one: Bidi (d131), UnicodeProperties (d132, the rest of it), UnicodeSets (d133), IDNA (d134; IDNA2003 not built), Spoof (d135), AlphabeticIndexes (d136), CharsetDetection (d137), Gender (d138), MessageFormats (d139), StringPrep (d141; custom profiles), Transliteration (d142) | design doc "New components 2026-11-21" §1–11 |
 | 13 | The test audit's areas "not applicable by design" (strings and UTF utilities, resource bundles, services, astronomy, ustdio) | d140 |
 
