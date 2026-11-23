@@ -735,7 +735,9 @@ case "gender":
     print(out, terminator: "")
 
 case "messageformat":
-    // icu4s-verify messageformat <cases file>      standard input: one locale on each line (see Verification/oracle/icu_messageformat.cpp)
+    // icu4s-verify messageformat <cases file> [zone]      standard input: one locale on each line (see Verification/oracle/icu_messageformat.cpp)
+    // With a zone (decision 157), dates are in that time zone, else in UTC.
+    let zone = arguments.count > 2 ? data.timeZones.zone(identifier: arguments[2]) : nil
     let cases = try! String(contentsOfFile: arguments[1], encoding: .utf8).split(separator: "\n", omittingEmptySubsequences: true)
         .filter { !$0.hasPrefix("#") }.map { $0.split(separator: "\t", omittingEmptySubsequences: false).map(String.init) }
     var out = ""
@@ -760,7 +762,7 @@ case "messageformat":
             }
             let result: String
             do {
-                let format = try data.messageFormatData.messageFormat(fields[0], inLocaleIdentifier: locale, calendars: allCalendars, fallback: allCalendars[0], offsetFromUTC: 0)
+                let format = try data.messageFormatData.messageFormat(fields[0], inLocaleIdentifier: locale, calendars: allCalendars, fallback: allCalendars[0], offsetFromUTC: 0, timeZone: zone)
                 result = named.isEmpty ? try format.format(positional) : try format.format(named: named)
             } catch {
                 result = "ERROR"

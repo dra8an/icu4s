@@ -1,6 +1,7 @@
 // Prints what ICU4C's MessageFormat gives, in the same form as "icu4s-verify messageformat": for each locale (one on
 // each line of standard input) and each case of the file of the argument (Verification/messageformat-cases.txt),
-// "<locale>\t<number>\t<result>" or "<locale>\t<number>\tERROR". The default time zone is UTC.
+// "<locale>\t<number>\t<result>" or "<locale>\t<number>\tERROR". The default time zone is UTC, or the zone of the second
+// argument (decision 157).
 
 #include <cstdio>
 #include <cstring>
@@ -15,7 +16,7 @@
 using namespace icu;
 
 int main(int argc, char **argv) {
-    TimeZone::adoptDefault(TimeZone::createTimeZone(UnicodeString(u"UTC")));
+    TimeZone::adoptDefault(TimeZone::createTimeZone(argc > 2 ? UnicodeString::fromUTF8(argv[2]) : UnicodeString(u"UTC")));
     std::vector<std::vector<std::string>> cases;
     std::ifstream file(argv[1]);
     for (std::string line; std::getline(file, line);) {

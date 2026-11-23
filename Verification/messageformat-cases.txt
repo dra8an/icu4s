@@ -104,3 +104,6 @@ it'	s:x
 {n, plural, one {#} other {#}}	n=i:1
 {0, number, integer} and {0, number, percent}	d:0.5
 A {0} B {1, number, integer} C {2}	s:x	d:2	t:1700000000
+{0, time, short}	t:1690000000
+{0, date, short} {0, time, medium}	t:1690000000
+{0, date, ::yMMMdjmm}	t:1690000000

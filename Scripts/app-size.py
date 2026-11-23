@@ -68,6 +68,14 @@ for section in index.sections(of: ["Ärger", "Zoe", "Bach"], name: { $0 }) where
     "gender": (["Genders"], '''import Genders
 print(ListGender(locale: "fr").gender(of: [.female, .male]))
 ''', []),
+    "message": (["MessageFormats"], '''import MessageFormats
+print(try! MessageFormat("{n, plural, one {# file} other {# files}}", locale: "en").format(named: ["n": .int(3)]))
+''', []),
+    "message-zone": (["MessageFormats", "DatePatterns"], '''import MessageFormats
+import DatePatterns
+let zone = TimeZones.table.zone(.america_los_angeles)
+print(try! MessageFormat("{0, time, short}", locale: "en", timeZone: zone).format([.date(secondsSince1970: 1_690_000_000)]))
+''', []),
     "translit-greek": (["Transliteration"], '''import Transliteration
 print(try! Transliterator("Greek-Latin").transliterate("Ελληνικά Αθήνα"))
 ''', ["Greek-Latin"]),

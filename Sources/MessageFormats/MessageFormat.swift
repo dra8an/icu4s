@@ -3,7 +3,8 @@
 // with the formatters of icu4s: numbers (NumberSkeletons: the decimal, percent, integer and currency formats,
 // skeletons, patterns), plural rules (Plurals), dates (DatePatterns: date and time styles, skeletons, patterns). Not
 // built: spellout, ordinal, duration (rule-based numbers, which the run leaves to the user), JDK apostrophe mode,
-// custom formats (setFormat). The public API is a draft for the user's review (Docs: "New components 2026-11-21").
+// custom formats (setFormat). Frozen for existing translations (decision 148); reviewed with the user on 2026-11-23: a
+// time zone for dates, and a LocaleIdentifier form of the initializer (decision 157).
 
 import Core
 import Numbers
@@ -57,11 +58,13 @@ public struct MessageFormat: Sendable {
         let cardinal: PluralRuleSet
         let ordinal: PluralRuleSet
         let offsetFromUTC: Int
+        /// When given, dates are in this zone (its offset at each moment), not at `offsetFromUTC`.
+        let timeZone: TimeZoneRules?
 
         init(pattern: MessagePattern, locale: String, formatters: [Int: ArgumentFormatter], defaultNumber: NumberOptionsFormatter,
-             defaultDate: DatePatternFormatter?, cardinal: PluralRuleSet, ordinal: PluralRuleSet, offsetFromUTC: Int) {
+             defaultDate: DatePatternFormatter?, cardinal: PluralRuleSet, ordinal: PluralRuleSet, offsetFromUTC: Int, timeZone: TimeZoneRules?) {
             (self.pattern, self.locale, self.formatters, self.defaultNumber, self.defaultDate) = (pattern, locale, formatters, defaultNumber, defaultDate)
-            (self.cardinal, self.ordinal, self.offsetFromUTC) = (cardinal, ordinal, offsetFromUTC)
+            (self.cardinal, self.ordinal, self.offsetFromUTC, self.timeZone) = (cardinal, ordinal, offsetFromUTC, timeZone)
         }
     }
 
@@ -98,13 +101,19 @@ public struct MessageFormat: Sendable {
         }
     }
 
+    /// A moment in the time zone, else at the offset from UTC (ICU4C: in the default time zone).
+    func formatDate(_ formatter: DatePatternFormatter, _ seconds: Double) -> String {
+        if let zone = state.timeZone { return formatter.format(secondsSince1970: seconds, in: zone) }
+        return formatter.format(secondsSince1970: seconds, offsetFromUTC: state.offsetFromUTC)
+    }
+
     func formatNumber(_ formatter: ArgumentFormatter, _ argument: MessageArgument) throws -> [UInt16] {
         switch (formatter, argument) {
         case (.number(let f, _), .double(let d)): return Array(f.format(d).utf16)
         case (.number(let f, _), .int(let i)): return Array(f.format(i).utf16)
-        case (.date(let f), .date(let s)): return Array(f.format(secondsSince1970: s, offsetFromUTC: state.offsetFromUTC).utf16)
-        case (.date(let f), .double(let ms)): return Array(f.format(secondsSince1970: ms / 1000, offsetFromUTC: state.offsetFromUTC).utf16)
-        case (.date(let f), .int(let ms)): return Array(f.format(secondsSince1970: Double(ms) / 1000, offsetFromUTC: state.offsetFromUTC).utf16)
+        case (.date(let f), .date(let s)): return Array(formatDate(f, s).utf16)
+        case (.date(let f), .double(let ms)): return Array(formatDate(f, ms / 1000).utf16)
+        case (.date(let f), .int(let ms)): return Array(formatDate(f, Double(ms) / 1000).utf16)
         default: throw MessageFormatError.illegalArgument
         }
     }
@@ -155,7 +164,7 @@ public struct MessageFormat: Sendable {
                 case .double, .int: out += try formatNumber(.number(state.defaultNumber, isDecimalFormat: true), value!)
                 case .date(let s):
                     guard let df = state.defaultDate else { throw MessageFormatError.notBuilt("the locale's calendar for a date") }
-                    out += df.format(secondsSince1970: s, offsetFromUTC: state.offsetFromUTC).utf16
+                    out += formatDate(df, s).utf16
                 case .string(let s): out += s.utf16
                 }
             } else if argType == .choice {
@@ -336,10 +345,17 @@ extension MessageFormatData {
     }
 
     /// A formatter of a pattern in a locale. Dates are in the locale's calendar when it is one of `calendars`, else in
-    /// `fallback` (the app names the calendars: each brings its code), at `offsetFromUTC` seconds from UTC (ICU4C: the
-    /// default time zone).
+    /// `fallback` (the app names the calendars: each brings its code), in `timeZone` when given, else at `offsetFromUTC`
+    /// seconds from UTC (ICU4C: the default time zone).
+    public func messageFormat(_ pattern: String, in locale: LocaleIdentifier, calendars: [CalendarIdentifier], fallback: CalendarIdentifier,
+                              offsetFromUTC: Int, timeZone: TimeZoneRules?) throws -> MessageFormat {
+        try messageFormat(pattern, inLocaleIdentifier: String(cString: locale.identifier), calendars: calendars, fallback: fallback,
+                          offsetFromUTC: offsetFromUTC, timeZone: timeZone)
+    }
+
+    /// The same for a locale that is known only at run time.
     public func messageFormat(_ pattern: String, inLocaleIdentifier locale: String, calendars: [CalendarIdentifier], fallback: CalendarIdentifier,
-                              offsetFromUTC: Int) throws -> MessageFormat {
+                              offsetFromUTC: Int, timeZone: TimeZoneRules? = nil) throws -> MessageFormat {
         let parsed = try MessagePattern(pattern)
         let numberFormat = NumberFormat(numbers: self.numbers, locales: self.locales)
         let dateFormat = DateFormat(names: self.names, patterns: self.patterns, numbers: self.numbers, regions: self.regions, locales: self.locales)
@@ -417,7 +433,7 @@ extension MessageFormatData {
         let state = MessageFormat.State(pattern: parsed, locale: locale, formatters: formatters, defaultNumber: defaultNumber,
                                         defaultDate: dateFormatter(date: .short, time: .short),
                                         cardinal: plurals.rules(.cardinal, inLocaleIdentifier: locale), ordinal: plurals.rules(.ordinal, inLocaleIdentifier: locale),
-                                        offsetFromUTC: offsetFromUTC)
+                                        offsetFromUTC: offsetFromUTC, timeZone: timeZone)
         return MessageFormat(state: state)
     }
 }
@@ -425,9 +441,21 @@ extension MessageFormatData {
 // One form of each initializer (decision 112).
 
 extension MessageFormat {
+    /// Dates in the Gregorian calendar, or in the locale's when it is one of `calendars`; in `timeZone` when given (its
+    /// offset at each moment, with summer time), else at `offsetFromUTC` seconds from UTC. The zone comes from the
+    /// app (TimeZones), so that only an app that formats in a zone ships zone data.
     @_alwaysEmitIntoClient
-    /// Dates in the Gregorian calendar, or in the locale's when it is one of `calendars`.
-    public init(_ pattern: String, locale: String, calendars: [CalendarIdentifier] = [], offsetFromUTC: Int = 0) throws {
-        self = try MessageFormatData.tables.messageFormat(pattern, inLocaleIdentifier: locale, calendars: calendars, fallback: .gregorian, offsetFromUTC: offsetFromUTC)
+    public init(_ pattern: String, locale: LocaleIdentifier, calendars: [CalendarIdentifier] = [], offsetFromUTC: Int = 0,
+                timeZone: TimeZoneRules? = nil) throws {
+        self = try MessageFormatData.tables.messageFormat(pattern, in: locale, calendars: calendars, fallback: .gregorian,
+                                                          offsetFromUTC: offsetFromUTC, timeZone: timeZone)
+    }
+
+    /// The same for a locale that is known only at run time.
+    @_alwaysEmitIntoClient
+    public init(_ pattern: String, locale: String, calendars: [CalendarIdentifier] = [], offsetFromUTC: Int = 0,
+                timeZone: TimeZoneRules? = nil) throws {
+        self = try MessageFormatData.tables.messageFormat(pattern, inLocaleIdentifier: locale, calendars: calendars, fallback: .gregorian,
+                                                          offsetFromUTC: offsetFromUTC, timeZone: timeZone)
     }
 }

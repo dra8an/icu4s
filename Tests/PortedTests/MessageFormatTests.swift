@@ -46,7 +46,23 @@ private func run(_ fields: [String], _ locale: String) -> String {
             if ours.unicodeScalars.elementsEqual(parts[2].unicodeScalars) { same += 1 } else { wrong.append("\(parts[0]) \(parts[1]): \(ours) / \(parts[2])") }
         }
         #expect(wrong.isEmpty, "\(wrong.prefix(5))")
-        #expect(same == 412)
+        #expect(same == 424)
+    }
+
+    /// Dates in a time zone with summer time (decision 157): ICU4C's results in America/Los_Angeles (Scripts/verify-icu4c.sh
+    /// messageformat, the zone passes): 2023-11-14 22:13 UTC is 2:13 PM (UTC-8), 2023-07-22 04:26 UTC 9:26 PM of the day
+    /// before (UTC-7). With only an offset, one of the 2 is wrong.
+    @Test func timeZone() throws {
+        let data = full.messageFormatData
+        let zone = try #require(full.timeZones.zone(identifier: "America/Los_Angeles"))
+        let format = try data.messageFormat("{0, time, short}", inLocaleIdentifier: "en", calendars: allCalendars, fallback: allCalendars[0], offsetFromUTC: 0, timeZone: zone)
+        #expect(try format.format([.date(secondsSince1970: 1_700_000_000)]) == "2:13\u{202F}PM")
+        #expect(try format.format([.date(secondsSince1970: 1_690_000_000)]) == "9:26\u{202F}PM")
+        let both = try data.messageFormat("{0, date, short} {0, time, medium}", inLocaleIdentifier: "en", calendars: allCalendars, fallback: allCalendars[0], offsetFromUTC: 0, timeZone: zone)
+        #expect(try both.format([.date(secondsSince1970: 1_690_000_000)]) == "7/21/23 9:26:40\u{202F}PM")
+        // A fixed offset of -8 hours is right in winter only.
+        let fixed = try data.messageFormat("{0, time, short}", inLocaleIdentifier: "en", calendars: allCalendars, fallback: allCalendars[0], offsetFromUTC: -8 * 3600, timeZone: nil)
+        #expect(try fixed.format([.date(secondsSince1970: 1_690_000_000)]) == "8:26\u{202F}PM")
     }
 
     @Test func TestPattern() throws {

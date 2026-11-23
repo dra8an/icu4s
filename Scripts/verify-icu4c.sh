@@ -865,6 +865,13 @@ $VERIFY messageformat Verification/messageformat-cases.txt < $W/locales.txt > $W
 icu $W/icu_messageformat Verification/messageformat-cases.txt < $W/locales.txt > $W/messageformat-icu.txt
 python3 -I -B Verification/compare_exact.py $W/messageformat-swift.txt $W/messageformat-icu.txt --show 12
 printf "en\nde\nru\nar\n" | icu $W/icu_messageformat Verification/messageformat-cases.txt > Tests/Golden/messageformat-icu4c.txt
+# In a time zone with summer time (decision 157): Europe/Berlin and America/Los_Angeles.
+for zone in Europe/Berlin America/Los_Angeles; do
+echo "== messageformat in the time zone $zone =="
+$VERIFY messageformat Verification/messageformat-cases.txt $zone < $W/locales.txt > $W/messageformat-swift-zone.txt
+icu $W/icu_messageformat Verification/messageformat-cases.txt $zone < $W/locales.txt > $W/messageformat-icu-zone.txt
+python3 -I -B Verification/compare_exact.py $W/messageformat-swift-zone.txt $W/messageformat-icu-zone.txt --show 6
+done
 } | tee Verification/results/messageformat.txt
 }
 
