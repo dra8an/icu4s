@@ -92,3 +92,5 @@ A component writes `Verification/results/<component>.txt` and its golden files (
 ## Commits
 
 End each commit message with the attribution line that the session gives.
+
+Commits are local only: commit when a piece of work is done, and **never push** (the user, 2026-11-23). The repository has no remote; do not add one.
