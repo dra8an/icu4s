@@ -91,7 +91,7 @@ Code that names a locale or a calendar that the data does not have does not link
 | `Sources/Spoof` | spoof checking, UTS #39: skeletons, confusable identifiers |
 | `Sources/AlphabeticIndexes` | the alphabetic index: the labels of an index of names, and the bucket of a name |
 | `Sources/CharsetDetection` | which charset bytes are in |
-| `Sources/Gender` | the gender of a list of persons in a language |
+| `Sources/Genders` | the gender of a list of persons in a language (`ListGender`) |
 | `Sources/Transliteration` | ICU4C's transliterators ("Greek-Latin", "Any-Latin; Latin-ASCII", rules), with ICU4C's rules as data |
 | `Sources/StringPrep` | StringPrep (RFC 3454): ICU4C's profiles (nameprep, SASLprep, XMPP, LDAP, NFS4, iSCSI, ...) |
 | `Sources/MessageFormats` | ICU4C's MessageFormat: messages with numbers, plurals, select, choice, dates |

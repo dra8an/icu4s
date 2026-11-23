@@ -65,6 +65,9 @@ print(AlphabeticIndex(addingEnglishLabelsTo: "de").label(of: "Ärger"))
 let index = AlphabeticIndex(locale: "de")
 for section in index.sections(of: ["Ärger", "Zoe", "Bach"], name: { $0 }) where !section.items.isEmpty { print(section.label, section.items) }
 ''', []),
+    "gender": (["Genders"], '''import Genders
+print(ListGender(locale: "fr").gender(of: [.female, .male]))
+''', []),
     "translit-greek": (["Transliteration"], '''import Transliteration
 print(try! Transliterator("Greek-Latin").transliterate("Ελληνικά Αθήνα"))
 ''', ["Greek-Latin"]),

@@ -14,7 +14,7 @@ import IDNA
 import Spoof
 import AlphabeticIndexes
 import CharsetDetection
-import Gender
+import Genders
 import StringPrep
 import Transliteration
 import MessageFormats

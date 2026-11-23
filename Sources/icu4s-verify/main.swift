@@ -17,7 +17,7 @@ import Spoof
 import SpoofBidi
 import AlphabeticIndexes
 import CharsetDetection
-import Gender
+import Genders
 import StringPrep
 import Transliteration
 import MessageFormats
@@ -726,10 +726,10 @@ case "gender":
     let lists = ["", "m", "f", "o", "mm", "ff", "oo", "mf", "fm", "mo", "fo", "om", "of", "mmf", "ffm", "fff", "mmm", "fmo"]
     var out = ""
     while let locale = readLine() {
-        let info = data.genderData.genderInfo(inLocaleIdentifier: locale)
+        let info = data.genderData.listGender(inLocaleIdentifier: locale)
         for list in lists {
             let genders = list.map { $0 == "m" ? Gender.male : $0 == "f" ? .female : .other }
-            out += "\(locale)\t\(list.isEmpty ? "-" : list)\t\(info.listGender(genders).rawValue)\n"
+            out += "\(locale)\t\(list.isEmpty ? "-" : list)\t\(info.gender(of: genders).rawValue)\n"
         }
     }
     print(out, terminator: "")
