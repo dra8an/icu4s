@@ -19,7 +19,7 @@ Status: **answered** (a decision), **deferred** (the user said not now), **open*
 
 | # | Question | From | Deferred | Notes |
 |---|---|---|---|---|
-| 4 | Character names (`u_charName`, `u_charFromName`; Any-Name, Name-Any, `\N{...}` in sets and rules) | d132 q3, d142 q3 | 2026-11-23, "not now" | About 280 KB of data (its own kind and module, only for apps that use names); 1.5–2 hours; would remove 140 of the 266 transliteration differences |
+| 4 | Character names (`u_charName`, `u_charFromName`; Any-Name, Name-Any, `\N{...}` in sets and rules) | d132 q3, d142 q3 | 2026-11-23, "not now" | About 280 KB of data (its own kind and module, only for apps that use names); 1.5–2 hours; would remove 120 of the 266 transliteration differences (Any-Name and Name-Any, both ways, on 30 texts) |
 
 ## Open, in the order they will be shown
 
@@ -27,7 +27,7 @@ Status: **answered** (a decision), **deferred** (the user said not now), **open*
 
 | # | Question | From |
 |---|---|---|
-| 5 | FCD and FCC in the module Normalization (and so Any-FCD, Any-FCC; 70 of the 266 transliteration differences) | d142 q4, design doc 2026-11-20 §2 q2 |
+| 5 | FCD and FCC in the module Normalization (and so Any-FCD both ways and Any-FCC: 90 of the 266 transliteration differences) | d142 q4, design doc 2026-11-20 §2 q2 |
 | 6 | Incremental transliteration (ICU4C's keyboard API, `transliterate` with a position) | d142 q2 |
 | 7 | Transliterator identifiers as strings (ICU4C) or a typed identifier | d142 q5 |
 | 8 | A lighter MessageFormat without dates and currencies (an app chooses it when its patterns have none) | d139 q1 |
