@@ -45,6 +45,9 @@ print(text.reordered(string.startIndex..<string.endIndex))
     "property-names": (["UnicodeProperties"], '''import UnicodeProperties
 print(NumericValues().value(0xBD) ?? 0, PropertyNames().property(named: "gc") == .generalCategory, ScriptExtensions().scripts(0x64B)?.count ?? 0)
 ''', []),
+    "idna": (["IDNA"], '''import IDNA
+print(DomainNameConverter().toASCII("Bücher.example").text)
+''', []),
     "translit-greek": (["Transliteration"], '''import Transliteration
 print(try! Transliterator("Greek-Latin").transliterate("Ελληνικά Αθήνα"))
 ''', ["Greek-Latin"]),

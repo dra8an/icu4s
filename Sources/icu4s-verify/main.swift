@@ -440,8 +440,8 @@ case "unicodeset":
 case "idna":
     // icu4s-verify idna      standard input: one text on each line, as hexadecimal code points
     // What the module IDNA gives (see Verification/oracle/icu_idna.cpp).
-    let sets: [UInt32] = [0x30, 0, 0x7E, 0x4E]
-    let processors = sets.map { data.idnaData.uts46(options: UTS46.Options(rawValue: $0)) }
+    let sets: [UInt32] = [0x30, 0, 0x7E, 0x4E, 0x3C]
+    let processors = sets.map { data.idnaData.converter(options: DomainNameConverter.Options(rawValue: $0)) }
     var number = 0
     var out = ""
     while let line = readLine() {
@@ -450,7 +450,7 @@ case "idna":
         for hex in line.split(separator: " ") { scalars.append(Unicode.Scalar(UInt32(hex, radix: 16)!)!) }
         let text = String(scalars)
         for (o, processor) in processors.enumerated() {
-            for (name, result) in [("nameToASCII", processor.nameToASCII(text)), ("nameToUnicode", processor.nameToUnicode(text)),
+            for (name, result) in [("nameToASCII", processor.toASCII(text)), ("nameToUnicode", processor.toUnicode(text)),
                                    ("labelToASCII", processor.labelToASCII(text)), ("labelToUnicode", processor.labelToUnicode(text))] {
                 let units = result.text.utf16.map { String($0, radix: 16, uppercase: true) }.joined(separator: ".")
                 out += "\(number)\t\(String(sets[o], radix: 16, uppercase: true))\t\(name)\t\(units) \(String(result.errors.rawValue, radix: 16, uppercase: true)) \(result.isTransitionalDifferent ? 1 : 0)\n"

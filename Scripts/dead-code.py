@@ -68,7 +68,7 @@ print(BinaryProperty.whiteSpace.contains(" "), EnumeratedProperty.generalCategor
 print(try! UnicodeSet(pattern: "[[:L:]&[:Greek:]]").count)
 '''),
     "idna": (["IDNA"], '''import IDNA
-print(UTS46().nameToASCII("Bücher.example").text)
+print(DomainNameConverter().toASCII("Bücher.example").text)
 '''),
     "spoof": (["Spoof"], '''import Spoof
 print(SpoofChecker().areConfusable("paypal", "p\\u{0430}ypal").rawValue)

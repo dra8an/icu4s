@@ -784,7 +784,7 @@ idna() {
 oracle icu_idna.cpp "$ICUUC"
 {
 python3 -I -B Verification/idna_inputs.py $ICU_DATA/../test/testdata/IdnaTestV2.txt > $W/idna-inputs.txt
-echo "== idna: $(wc -l < $W/idna-inputs.txt | tr -d ' ') texts (the sources of IdnaTestV2.txt), 4 functions, 4 sets of options =="
+echo "== idna: $(wc -l < $W/idna-inputs.txt | tr -d ' ') texts (the sources of IdnaTestV2.txt), 4 functions, 5 sets of options =="
 $VERIFY idna < $W/idna-inputs.txt > $W/idna-swift.txt
 icu $W/icu_idna < $W/idna-inputs.txt > $W/idna-icu.txt
 python3 -I -B Verification/compare_exact.py $W/idna-swift.txt $W/idna-icu.txt --inputs $W/idna-inputs.txt --show 12

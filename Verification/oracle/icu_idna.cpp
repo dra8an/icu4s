@@ -1,6 +1,6 @@
 // Prints what ICU4C's UTS #46 gives, in the same form as "icu4s-verify idna": for each input (hexadecimal code points on
 // each line of standard input), each set of options (0x30 ICU4C's default, 0 transitional, 0x7E and 0x4E with every
-// check) and each function (nameToASCII, nameToUnicode, labelToASCII, labelToUnicode): "<number>\t<options>\t<function>\t
+// check, 0x3C icu4s's default: CheckBidi, CheckJoiners, nontransitional) and each function (nameToASCII, nameToUnicode, labelToASCII, labelToUnicode): "<number>\t<options>\t<function>\t
 // <result as hexadecimal UTF-16 code units> <errors in hexadecimal> <isTransitionalDifferent>".
 
 #include <cstdio>
@@ -13,9 +13,10 @@
 #include "unicode/utf16.h"
 
 int main() {
-    const uint32_t optionSets[] = {0x30, 0, 0x7E, 0x4E};
-    UIDNA *idna[4];
-    for (int o = 0; o < 4; o++) { UErrorCode status = U_ZERO_ERROR; idna[o] = uidna_openUTS46(optionSets[o], &status); }
+    const uint32_t optionSets[] = {0x30, 0, 0x7E, 0x4E, 0x3C};
+    const int sets = sizeof(optionSets) / sizeof(optionSets[0]);
+    UIDNA *idna[sizeof(optionSets) / sizeof(optionSets[0])];
+    for (int o = 0; o < sets; o++) { UErrorCode status = U_ZERO_ERROR; idna[o] = uidna_openUTS46(optionSets[o], &status); }
     static char line[16384];
     int number = 0;
     while (fgets(line, sizeof(line), stdin) != nullptr) {
@@ -27,7 +28,7 @@ int main() {
             src.insert(src.end(), b, b + n);
         }
         const char *names[] = {"nameToASCII", "nameToUnicode", "labelToASCII", "labelToUnicode"};
-        for (int o = 0; o < 4; o++) {
+        for (int o = 0; o < sets; o++) {
             for (int f = 0; f < 4; f++) {
                 UChar dest[4096];
                 UIDNAInfo info = UIDNA_INFO_INITIALIZER;

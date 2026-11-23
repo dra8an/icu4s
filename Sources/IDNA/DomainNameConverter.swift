@@ -1,7 +1,8 @@
 // IDNA (UTS #46), ported from ICU4C 80's uts46.cpp and punycode.cpp (decision 134). The processing works on UTF-16 code
 // units, as ICU4C's does, so that the errors and the lengths are ICU4C's. The mapping of ICU4C's "uts46" normalizer is
 // the kind idna (its decompositions that differ from the canonical ones) followed by NFC of the module Normalization,
-// which gives the same text. The public API is a draft for the user's review (Docs: "New components 2026-11-21").
+// which gives the same text. The API was a draft of the unattended run, reviewed with the user on 2026-11-23: the names
+// DomainNameConverter, toASCII, toUnicode, and a default with the checks that browsers use (decision 153).
 
 import Core
 import Normalization
@@ -9,31 +10,31 @@ import Normalization
 extension IDNAData: @unchecked @retroactive Sendable {}
 
 /// The errors of IDNA processing, with ICU4C's values (UIDNA_ERROR_...).
-public struct IDNAErrors: OptionSet, Sendable, Hashable {
+public struct DomainNameErrors: OptionSet, Sendable, Hashable {
     public let rawValue: UInt32
     public init(rawValue: UInt32) { self.rawValue = rawValue }
-    public static let emptyLabel = IDNAErrors(rawValue: 0x1)
-    public static let labelTooLong = IDNAErrors(rawValue: 0x2)
-    public static let domainNameTooLong = IDNAErrors(rawValue: 0x4)
-    public static let leadingHyphen = IDNAErrors(rawValue: 0x8)
-    public static let trailingHyphen = IDNAErrors(rawValue: 0x10)
-    public static let hyphen3And4 = IDNAErrors(rawValue: 0x20)
-    public static let leadingCombiningMark = IDNAErrors(rawValue: 0x40)
-    public static let disallowed = IDNAErrors(rawValue: 0x80)
-    public static let punycode = IDNAErrors(rawValue: 0x100)
-    public static let labelHasDot = IDNAErrors(rawValue: 0x200)
-    public static let invalidACELabel = IDNAErrors(rawValue: 0x400)
-    public static let bidi = IDNAErrors(rawValue: 0x800)
-    public static let contextJ = IDNAErrors(rawValue: 0x1000)
-    public static let contextOPunctuation = IDNAErrors(rawValue: 0x2000)
-    public static let contextODigits = IDNAErrors(rawValue: 0x4000)
+    public static let emptyLabel = DomainNameErrors(rawValue: 0x1)
+    public static let labelTooLong = DomainNameErrors(rawValue: 0x2)
+    public static let domainNameTooLong = DomainNameErrors(rawValue: 0x4)
+    public static let leadingHyphen = DomainNameErrors(rawValue: 0x8)
+    public static let trailingHyphen = DomainNameErrors(rawValue: 0x10)
+    public static let hyphen3And4 = DomainNameErrors(rawValue: 0x20)
+    public static let leadingCombiningMark = DomainNameErrors(rawValue: 0x40)
+    public static let disallowed = DomainNameErrors(rawValue: 0x80)
+    public static let punycode = DomainNameErrors(rawValue: 0x100)
+    public static let labelHasDot = DomainNameErrors(rawValue: 0x200)
+    public static let invalidACELabel = DomainNameErrors(rawValue: 0x400)
+    public static let bidi = DomainNameErrors(rawValue: 0x800)
+    public static let contextJ = DomainNameErrors(rawValue: 0x1000)
+    public static let contextOPunctuation = DomainNameErrors(rawValue: 0x2000)
+    public static let contextODigits = DomainNameErrors(rawValue: 0x4000)
 }
 
 /// The result of an IDNA conversion: the text, the errors, and whether transitional processing would give another text
 /// (ICU4C's IDNAInfo).
-public struct IDNAResult: Sendable, Hashable {
+public struct DomainNameResult: Sendable, Hashable {
     public let text: String
-    public let errors: IDNAErrors
+    public let errors: DomainNameErrors
     public let isTransitionalDifferent: Bool
 }
 
@@ -55,8 +56,9 @@ struct IDNAProperties: @unchecked Sendable {
     @inline(__always) func scriptGroup(_ c: UInt32) -> UInt32 { (properties.value(c) >> 10) & 3 }
 }
 
-/// UTS #46 processing (ICU4C's IDNA::createUTS46Instance, uidna_openUTS46).
-public struct UTS46: Sendable {
+/// Converts domain names between Unicode and ASCII ("bücher.de" and "xn--bcher-kva.de"), as UTS #46 says: ICU4C's
+/// IDNA::createUTS46Instance, uidna_openUTS46.
+public struct DomainNameConverter: Sendable {
     /// ICU4C's options of UTS #46 (UIDNA_...), with its values.
     public struct Options: OptionSet, Sendable, Hashable {
         public let rawValue: UInt32
@@ -67,8 +69,10 @@ public struct UTS46: Sendable {
         public static let nontransitionalToASCII = Options(rawValue: 0x10)
         public static let nontransitionalToUnicode = Options(rawValue: 0x20)
         public static let checkContextO = Options(rawValue: 0x40)
-        /// ICU4C 80's UIDNA_DEFAULT: nontransitional processing both ways.
-        public static let `default`: Options = [.nontransitionalToASCII, .nontransitionalToUnicode]
+        /// Nontransitional processing both ways, with the checks of bidi (CheckBidi) and of joiners (CheckJoiners), as
+        /// the WHATWG URL Standard uses UTS #46 (decision 153). ICU4C 80's UIDNA_DEFAULT is only
+        /// `[.nontransitionalToASCII, .nontransitionalToUnicode]`, without the checks.
+        public static let `default`: Options = [.checkBidi, .checkContextJ, .nontransitionalToASCII, .nontransitionalToUnicode]
     }
 
     let data: IDNAProperties
@@ -77,18 +81,22 @@ public struct UTS46: Sendable {
 
     init(data: IDNAProperties, nfc: ComposingNormalizer, options: Options) { (self.data, self.nfc, self.options) = (data, nfc, options) }
 
-    public func labelToASCII(_ label: String) -> IDNAResult { process(label, isLabel: true, toASCII: true) }
-    public func labelToUnicode(_ label: String) -> IDNAResult { process(label, isLabel: true, toASCII: false) }
-    public func nameToASCII(_ name: String) -> IDNAResult {
+    /// One label (no dots) to ASCII (ICU4C's labelToASCII).
+    public func labelToASCII(_ label: String) -> DomainNameResult { process(label, isLabel: true, toASCII: true) }
+    /// One label (no dots) to Unicode (ICU4C's labelToUnicode).
+    public func labelToUnicode(_ label: String) -> DomainNameResult { process(label, isLabel: true, toASCII: false) }
+    /// A domain name to ASCII (ICU4C's nameToASCII).
+    public func toASCII(_ name: String) -> DomainNameResult {
         // UTS46::nameToASCII: a name of more than 253 ASCII characters (not counting a trailing dot) is too long.
         let result = process(name, isLabel: false, toASCII: true)
         let units = Array(result.text.utf16)
         if units.count >= 254 && !result.errors.contains(.domainNameTooLong) && units.allSatisfy({ $0 < 0x80 }) && (units.count > 254 || units[253] != 0x2E) {
-            return IDNAResult(text: result.text, errors: result.errors.union(.domainNameTooLong), isTransitionalDifferent: result.isTransitionalDifferent)
+            return DomainNameResult(text: result.text, errors: result.errors.union(.domainNameTooLong), isTransitionalDifferent: result.isTransitionalDifferent)
         }
         return result
     }
-    public func nameToUnicode(_ name: String) -> IDNAResult { process(name, isLabel: false, toASCII: false) }
+    /// A domain name to Unicode (ICU4C's nameToUnicode).
+    public func toUnicode(_ name: String) -> DomainNameResult { process(name, isLabel: false, toASCII: false) }
 
     // ------------------------------------------------------------------------------------------------ ICU4C's code
 
@@ -135,15 +143,15 @@ public struct UTS46: Sendable {
 
     func isNormalized(_ units: [UInt16]) -> Bool { normalize(units[...]) == units }
 
-    func process(_ text: String, isLabel: Bool, toASCII: Bool) -> IDNAResult {
+    func process(_ text: String, isLabel: Bool, toASCII: Bool) -> DomainNameResult {
         let src = Array(text.utf16)
         var info = Info()
         var dest: [UInt16] = []
-        func result() -> IDNAResult {
-            IDNAResult(text: String(decoding: dest, as: UTF16.self), errors: IDNAErrors(rawValue: info.errors), isTransitionalDifferent: info.isTransDiff)
+        func result() -> DomainNameResult {
+            DomainNameResult(text: String(decoding: dest, as: UTF16.self), errors: DomainNameErrors(rawValue: info.errors), isTransitionalDifferent: info.isTransDiff)
         }
         if src.isEmpty {
-            info.errors |= IDNAErrors.emptyLabel.rawValue
+            info.errors |= DomainNameErrors.emptyLabel.rawValue
             return result()
         }
         // The ASCII fast path.
@@ -153,15 +161,15 @@ public struct UTS46: Sendable {
         while true {
             if i == src.count {
                 if toASCII {
-                    if i - labelStart > 63 { info.labelErrors |= IDNAErrors.labelTooLong.rawValue }
-                    if !isLabel && i >= 254 && (i > 254 || labelStart < i) { info.errors |= IDNAErrors.domainNameTooLong.rawValue }
+                    if i - labelStart > 63 { info.labelErrors |= DomainNameErrors.labelTooLong.rawValue }
+                    if !isLabel && i >= 254 && (i > 254 || labelStart < i) { info.errors |= DomainNameErrors.domainNameTooLong.rawValue }
                 }
                 info.errors |= info.labelErrors
                 return result()
             }
             let c = src[i]
             if c > 0x7F { break }
-            let cData = UTS46.asciiData[Int(c)]
+            let cData = DomainNameConverter.asciiData[Int(c)]
             if cData > 0 {
                 dest.append(c + 0x20)
             } else if cData < 0 && disallowNonLDHDot {
@@ -173,15 +181,15 @@ public struct UTS46: Sendable {
                         i += 1
                         break
                     }
-                    if i == labelStart { info.labelErrors |= IDNAErrors.leadingHyphen.rawValue }
-                    if i + 1 == src.count || src[i + 1] == 0x2E { info.labelErrors |= IDNAErrors.trailingHyphen.rawValue }
+                    if i == labelStart { info.labelErrors |= DomainNameErrors.leadingHyphen.rawValue }
+                    if i + 1 == src.count || src[i + 1] == 0x2E { info.labelErrors |= DomainNameErrors.trailingHyphen.rawValue }
                 } else if c == 0x2E {
                     if isLabel {
                         i += 1
                         break
                     }
-                    if i == labelStart { info.labelErrors |= IDNAErrors.emptyLabel.rawValue }
-                    if toASCII && i - labelStart > 63 { info.labelErrors |= IDNAErrors.labelTooLong.rawValue }
+                    if i == labelStart { info.labelErrors |= DomainNameErrors.emptyLabel.rawValue }
+                    if toASCII && i - labelStart > 63 { info.labelErrors |= DomainNameErrors.labelTooLong.rawValue }
                     info.errors |= info.labelErrors
                     info.labelErrors = 0
                     labelStart = i + 1
@@ -191,8 +199,8 @@ public struct UTS46: Sendable {
         }
         info.errors |= info.labelErrors
         processUnicode(src, labelStart, i, isLabel, toASCII, &dest, &info)
-        if info.isBiDi && info.errors & UTS46.severeErrors == 0 && (!info.isOkBiDi || (labelStart > 0 && !UTS46.isASCIIOkBiDi(dest, labelStart))) {
-            info.errors |= IDNAErrors.bidi.rawValue
+        if info.isBiDi && info.errors & DomainNameConverter.severeErrors == 0 && (!info.isOkBiDi || (labelStart > 0 && !DomainNameConverter.isASCIIOkBiDi(dest, labelStart))) {
+            info.errors |= DomainNameErrors.bidi.rawValue
         }
         return result()
     }
@@ -225,7 +233,7 @@ public struct UTS46: Sendable {
                 let unpaired = c & 0x400 == 0 ? labelLimit + 1 == dest.count || dest[labelLimit + 1] & 0xFC00 != 0xDC00
                                               : labelLimit == labelStart || dest[labelLimit - 1] & 0xFC00 != 0xD800
                 if unpaired {
-                    info.labelErrors |= IDNAErrors.disallowed.rawValue
+                    info.labelErrors |= DomainNameErrors.disallowed.rawValue
                     dest[labelLimit] = 0xFFFD
                 }
             }
@@ -264,76 +272,76 @@ public struct UTS46: Sendable {
         }
         if label.count >= 4 && label[0] == 0x78 && label[1] == 0x6E && label[2] == 0x2D && label[3] == 0x2D {
             if label.count == 4 || (label.count > 5 && label[label.count - 1] == 0x2D) {
-                info.labelErrors |= IDNAErrors.invalidACELabel.rawValue
+                info.labelErrors |= DomainNameErrors.invalidACELabel.rawValue
                 return markBadACELabel(&dest, start, length, toASCII, &info)
             }
             wasPunycode = true
             guard let decoded = Punycode.decode(label[4...]) else {
-                info.labelErrors |= IDNAErrors.punycode.rawValue
+                info.labelErrors |= DomainNameErrors.punycode.rawValue
                 return markBadACELabel(&dest, start, length, toASCII, &info)
             }
             let startsWithXN = decoded.count >= 4 && decoded[0] == 0x78 && decoded[1] == 0x6E && decoded[2] == 0x2D && decoded[3] == 0x2D
             if !isNormalized(decoded) || startsWithXN {
-                info.labelErrors |= IDNAErrors.invalidACELabel.rawValue
+                info.labelErrors |= DomainNameErrors.invalidACELabel.rawValue
                 return markBadACELabel(&dest, start, length, toASCII, &info)
             }
             label = decoded
         }
         if label.isEmpty {
-            info.labelErrors |= IDNAErrors.emptyLabel.rawValue
+            info.labelErrors |= DomainNameErrors.emptyLabel.rawValue
             return replace(label)
         }
-        if label.count >= 4 && label[2] == 0x2D && label[3] == 0x2D { info.labelErrors |= IDNAErrors.hyphen3And4.rawValue }
-        if label[0] == 0x2D { info.labelErrors |= IDNAErrors.leadingHyphen.rawValue }
-        if label[label.count - 1] == 0x2D { info.labelErrors |= IDNAErrors.trailingHyphen.rawValue }
+        if label.count >= 4 && label[2] == 0x2D && label[3] == 0x2D { info.labelErrors |= DomainNameErrors.hyphen3And4.rawValue }
+        if label[0] == 0x2D { info.labelErrors |= DomainNameErrors.leadingHyphen.rawValue }
+        if label[label.count - 1] == 0x2D { info.labelErrors |= DomainNameErrors.trailingHyphen.rawValue }
         var oredChars: UInt16 = 0
         let disallowNonLDHDot = options.contains(.useSTD3Rules)
         for k in label.indices {
             let c = label[k]
             if c <= 0x7F {
                 if c == 0x2E {
-                    info.labelErrors |= IDNAErrors.labelHasDot.rawValue
+                    info.labelErrors |= DomainNameErrors.labelHasDot.rawValue
                     label[k] = 0xFFFD
-                } else if disallowNonLDHDot && UTS46.asciiData[Int(c)] < 0 {
-                    info.labelErrors |= IDNAErrors.disallowed.rawValue
+                } else if disallowNonLDHDot && DomainNameConverter.asciiData[Int(c)] < 0 {
+                    info.labelErrors |= DomainNameErrors.disallowed.rawValue
                     label[k] = 0xFFFD
                 }
             } else {
                 oredChars |= c
-                if c == 0xFFFD { info.labelErrors |= IDNAErrors.disallowed.rawValue }
+                if c == 0xFFFD { info.labelErrors |= DomainNameErrors.disallowed.rawValue }
             }
         }
         // A leading combining mark, after the other checks.
-        let (first, firstLength) = UTS46.codePoint(label, 0)
+        let (first, firstLength) = DomainNameConverter.codePoint(label, 0)
         if data.isMark(first) {
-            info.labelErrors |= IDNAErrors.leadingCombiningMark.rawValue
+            info.labelErrors |= DomainNameErrors.leadingCombiningMark.rawValue
             label.replaceSubrange(0..<firstLength, with: [0xFFFD])
         }
-        if info.labelErrors & UTS46.severeErrors == 0 {
+        if info.labelErrors & DomainNameConverter.severeErrors == 0 {
             if options.contains(.checkBidi) && (!info.isBiDi || info.isOkBiDi) { checkLabelBiDi(label, &info) }
             if options.contains(.checkContextJ) && oredChars & 0x200C == 0x200C && !isLabelOkContextJ(label) {
-                info.labelErrors |= IDNAErrors.contextJ.rawValue
+                info.labelErrors |= DomainNameErrors.contextJ.rawValue
             }
             if options.contains(.checkContextO) && oredChars >= 0xB7 { checkLabelContextO(label, &info) }
             if toASCII {
                 if wasPunycode {
                     // A Punycode label without severe errors stays as it is.
-                    if destLabelLength > 63 { info.labelErrors |= IDNAErrors.labelTooLong.rawValue }
+                    if destLabelLength > 63 { info.labelErrors |= DomainNameErrors.labelTooLong.rawValue }
                     return destLabelLength
                 } else if oredChars >= 0x80 {
                     guard let encoded = Punycode.encode(label) else {
-                        info.labelErrors |= IDNAErrors.labelTooLong.rawValue
+                        info.labelErrors |= DomainNameErrors.labelTooLong.rawValue
                         return destLabelLength
                     }
                     let punycode: [UInt16] = [0x78, 0x6E, 0x2D, 0x2D] + encoded
-                    if punycode.count > 63 { info.labelErrors |= IDNAErrors.labelTooLong.rawValue }
+                    if punycode.count > 63 { info.labelErrors |= DomainNameErrors.labelTooLong.rawValue }
                     return replace(punycode)
                 } else if label.count > 63 {
-                    info.labelErrors |= IDNAErrors.labelTooLong.rawValue
+                    info.labelErrors |= DomainNameErrors.labelTooLong.rawValue
                 }
             }
         } else if wasPunycode {
-            info.labelErrors |= IDNAErrors.invalidACELabel.rawValue
+            info.labelErrors |= DomainNameErrors.invalidACELabel.rawValue
             return markBadACELabel(&dest, destLabelStart, destLabelLength, toASCII, &info)
         }
         return replace(label)
@@ -348,11 +356,11 @@ public struct UTS46: Sendable {
             let c = dest[k]
             if c <= 0x7F {
                 if c == 0x2E {
-                    info.labelErrors |= IDNAErrors.labelHasDot.rawValue
+                    info.labelErrors |= DomainNameErrors.labelHasDot.rawValue
                     dest[k] = 0xFFFD
                     isASCII = false
                     onlyLDH = false
-                } else if UTS46.asciiData[Int(c)] < 0 {
+                } else if DomainNameConverter.asciiData[Int(c)] < 0 {
                     onlyLDH = false
                     if disallowNonLDHDot {
                         dest[k] = 0xFFFD
@@ -369,7 +377,7 @@ public struct UTS46: Sendable {
             dest.insert(0xFFFD, at: start + length)
             return length + 1
         }
-        if toASCII && isASCII && length > 63 { info.labelErrors |= IDNAErrors.labelTooLong.rawValue }
+        if toASCII && isASCII && length > 63 { info.labelErrors |= DomainNameErrors.labelTooLong.rawValue }
         return length
     }
 
@@ -396,9 +404,9 @@ public struct UTS46: Sendable {
     static let esCSETONBNNSM = ES | CS | ET | ON | BN | NSM
 
     func checkLabelBiDi(_ label: [UInt16], _ info: inout Info) {
-        var (c, i) = UTS46.codePoint(label, 0)
+        var (c, i) = DomainNameConverter.codePoint(label, 0)
         let firstMask: UInt32 = 1 << data.direction(c)
-        if firstMask & ~UTS46.lRAL != 0 { info.isOkBiDi = false }
+        if firstMask & ~DomainNameConverter.lRAL != 0 { info.isOkBiDi = false }
         var lastMask: UInt32
         var end = label.count
         while true {
@@ -406,7 +414,7 @@ public struct UTS46: Sendable {
                 lastMask = firstMask
                 break
             }
-            let (d, n) = UTS46.previousCodePoint(label, end)
+            let (d, n) = DomainNameConverter.previousCodePoint(label, end)
             end -= n
             c = d
             let direction = data.direction(c)
@@ -415,20 +423,20 @@ public struct UTS46: Sendable {
                 break
             }
         }
-        if firstMask & UTS46.L != 0 ? lastMask & ~UTS46.lEN != 0 : lastMask & ~UTS46.rALENAN != 0 { info.isOkBiDi = false }
+        if firstMask & DomainNameConverter.L != 0 ? lastMask & ~DomainNameConverter.lEN != 0 : lastMask & ~DomainNameConverter.rALENAN != 0 { info.isOkBiDi = false }
         var mask = firstMask | lastMask
         while i < end {
-            let (d, n) = UTS46.codePoint(label, i)
+            let (d, n) = DomainNameConverter.codePoint(label, i)
             i += n
             mask |= 1 << data.direction(d)
         }
-        if firstMask & UTS46.L != 0 {
-            if mask & ~(UTS46.lEN | UTS46.esCSETONBNNSM) != 0 { info.isOkBiDi = false }
+        if firstMask & DomainNameConverter.L != 0 {
+            if mask & ~(DomainNameConverter.lEN | DomainNameConverter.esCSETONBNNSM) != 0 { info.isOkBiDi = false }
         } else {
-            if mask & ~(UTS46.rAL | UTS46.enAN | UTS46.esCSETONBNNSM) != 0 { info.isOkBiDi = false }
-            if mask & UTS46.enAN == UTS46.enAN { info.isOkBiDi = false }
+            if mask & ~(DomainNameConverter.rAL | DomainNameConverter.enAN | DomainNameConverter.esCSETONBNNSM) != 0 { info.isOkBiDi = false }
+            if mask & DomainNameConverter.enAN == DomainNameConverter.enAN { info.isOkBiDi = false }
         }
-        if mask & UTS46.rALAN != 0 { info.isBiDi = true }
+        if mask & DomainNameConverter.rALAN != 0 { info.isBiDi = true }
     }
 
     static func isASCIIOkBiDi(_ s: [UInt16], _ length: Int) -> Bool {
@@ -456,14 +464,14 @@ public struct UTS46: Sendable {
             if label[i] == 0x200C {
                 if i == 0 { return false }
                 var j = i
-                var (c, n) = UTS46.previousCodePoint(label, j)
+                var (c, n) = DomainNameConverter.previousCodePoint(label, j)
                 j -= n
                 if data.isVirama(c) { continue }
                 while true {
                     let type = data.joiningType(c)
                     if type == 5 {
                         if j == 0 { return false }
-                        (c, n) = UTS46.previousCodePoint(label, j)
+                        (c, n) = DomainNameConverter.previousCodePoint(label, j)
                         j -= n
                     } else if type == 3 || type == 2 {
                         break
@@ -474,7 +482,7 @@ public struct UTS46: Sendable {
                 j = i + 1
                 while true {
                     if j == label.count { return false }
-                    let (d, m) = UTS46.codePoint(label, j)
+                    let (d, m) = DomainNameConverter.codePoint(label, j)
                     j += m
                     let type = data.joiningType(d)
                     if type == 5 {
@@ -486,7 +494,7 @@ public struct UTS46: Sendable {
                 }
             } else if label[i] == 0x200D {
                 if i == 0 { return false }
-                let (c, _) = UTS46.previousCodePoint(label, i)
+                let (c, _) = DomainNameConverter.previousCodePoint(label, i)
                 if !data.isVirama(c) { return false }
             }
         }
@@ -502,21 +510,21 @@ public struct UTS46: Sendable {
             if c < 0xB7 {
             } else if c <= 0x6F9 {
                 if c == 0xB7 {
-                    if !(0 < i && label[i - 1] == 0x6C && i < labelEnd && label[i + 1] == 0x6C) { info.labelErrors |= IDNAErrors.contextOPunctuation.rawValue }
+                    if !(0 < i && label[i - 1] == 0x6C && i < labelEnd && label[i + 1] == 0x6C) { info.labelErrors |= DomainNameErrors.contextOPunctuation.rawValue }
                 } else if c == 0x375 {
                     var greek = false
-                    if i < labelEnd { greek = data.scriptGroup(UTS46.codePoint(label, i + 1).0) == 1 }
-                    if !greek { info.labelErrors |= IDNAErrors.contextOPunctuation.rawValue }
+                    if i < labelEnd { greek = data.scriptGroup(DomainNameConverter.codePoint(label, i + 1).0) == 1 }
+                    if !greek { info.labelErrors |= DomainNameErrors.contextOPunctuation.rawValue }
                 } else if c == 0x5F3 || c == 0x5F4 {
                     var hebrew = false
-                    if 0 < i { hebrew = data.scriptGroup(UTS46.previousCodePoint(label, i).0) == 2 }
-                    if !hebrew { info.labelErrors |= IDNAErrors.contextOPunctuation.rawValue }
+                    if 0 < i { hebrew = data.scriptGroup(DomainNameConverter.previousCodePoint(label, i).0) == 2 }
+                    if !hebrew { info.labelErrors |= DomainNameErrors.contextOPunctuation.rawValue }
                 } else if 0x660 <= c {
                     if c <= 0x669 {
-                        if arabicDigits > 0 { info.labelErrors |= IDNAErrors.contextODigits.rawValue }
+                        if arabicDigits > 0 { info.labelErrors |= DomainNameErrors.contextODigits.rawValue }
                         arabicDigits = -1
                     } else if 0x6F0 <= c {
-                        if arabicDigits < 0 { info.labelErrors |= IDNAErrors.contextODigits.rawValue }
+                        if arabicDigits < 0 { info.labelErrors |= DomainNameErrors.contextODigits.rawValue }
                         arabicDigits = 1
                     }
                 }
@@ -524,10 +532,10 @@ public struct UTS46: Sendable {
                 var j = 0
                 while true {
                     if j > labelEnd {
-                        info.labelErrors |= IDNAErrors.contextOPunctuation.rawValue
+                        info.labelErrors |= DomainNameErrors.contextOPunctuation.rawValue
                         break
                     }
-                    let (d, n) = UTS46.codePoint(label, j)
+                    let (d, n) = DomainNameConverter.codePoint(label, j)
                     j += n
                     if data.scriptGroup(d) == 3 { break }
                 }
@@ -675,17 +683,17 @@ enum Punycode {
 }
 
 extension IDNAData {
-    public func uts46(options: UTS46.Options = .default) -> UTS46 {
+    public func converter(options: DomainNameConverter.Options = .default) -> DomainNameConverter {
         let table = TableReader(table: self.idna, locales: self.locales, kind: 33, name: "idna")
         guard let root = table.locales.locale("und".utf8), let reference = table.reference(locale: root, key: 0) else { preconditionFailure("no idna data") }
         let nfc = CanonicalNormalization(table: self.normalization, locales: self.locales).composingNormalizer()
-        return UTS46(data: IDNAProperties(table.largeValue(reference)), nfc: nfc, options: options)
+        return DomainNameConverter(data: IDNAProperties(table.largeValue(reference)), nfc: nfc, options: options)
     }
 }
 
 // One form of each initializer (decision 112). The data does not depend on the locale.
 
-extension UTS46 {
+extension DomainNameConverter {
     @_alwaysEmitIntoClient
-    public init(options: Options = .default) { self = IDNAData.tables.uts46(options: options) }
+    public init(options: Options = .default) { self = IDNAData.tables.converter(options: options) }
 }

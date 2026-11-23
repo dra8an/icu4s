@@ -1,6 +1,6 @@
 // ICU4C's tests of UTS #46 (test/intltest/uts46test.cpp: IdnaTest with Unicode's IdnaTestV2.txt; TestAPI, TestSomeCases
 // in part) on the module IDNA. IdnaTestV2.txt is read from ICU4C's source tree. Every source of it is compared with
-// ICU4C's UTS46 (4 functions, 4 sets of options) by Scripts/verify-icu4c.sh idna.
+// ICU4C's UTS46 (4 functions, 5 sets of options) by Scripts/verify-icu4c.sh idna.
 
 import Foundation
 import Testing
@@ -42,8 +42,8 @@ private func unescape(_ text: String) -> String? {
 @Suite struct UTS46Test {
     // As uts46test.cpp: UIDNA_USE_STD3_RULES | UIDNA_CHECK_BIDI | UIDNA_CHECK_CONTEXTJ | UIDNA_CHECK_CONTEXTO, transitional
     // and nontransitional.
-    let trans = full.idnaData.uts46(options: [.useSTD3Rules, .checkBidi, .checkContextJ, .checkContextO])
-    let nontrans = full.idnaData.uts46(options: [.useSTD3Rules, .checkBidi, .checkContextJ, .checkContextO, .nontransitionalToASCII, .nontransitionalToUnicode])
+    let trans = full.idnaData.converter(options: [.useSTD3Rules, .checkBidi, .checkContextJ, .checkContextO])
+    let nontrans = full.idnaData.converter(options: [.useSTD3Rules, .checkBidi, .checkContextJ, .checkContextO, .nontransitionalToASCII, .nontransitionalToUnicode])
 
     /// s16FromField: blank is another field, "" the empty string.
     func field(_ text: String, _ sameAs: String?) -> String? {
@@ -54,7 +54,7 @@ private func unescape(_ text: String) -> String? {
 
     /// checkIdnaTestResult: errors exactly when the status is not [], but ICU4C does not report the empty root label
     /// (a trailing dot) in toASCII; the result where there is no error.
-    func check(_ type: String, _ expected: String, _ result: IDNAResult, _ status: String) -> String? {
+    func check(_ type: String, _ expected: String, _ result: DomainNameResult, _ status: String) -> String? {
         var expectedHasErrors = !status.isEmpty && status != "[]"
         if type.hasPrefix("toASCII") && status == "[A4_2]" && result.errors.isEmpty && result.text.hasSuffix(".") && !result.text.contains("..") {
             expectedHasErrors = false
@@ -78,9 +78,9 @@ private func unescape(_ text: String) -> String? {
             let toAsciiNStatus = fields[4].isEmpty ? toUnicodeStatus : fields[4]
             let toAsciiTStatus = fields[6].isEmpty ? toAsciiNStatus : fields[6]
             checked += 1
-            let wrong = [check("toUnicodeNontrans", toUnicode, nontrans.nameToUnicode(source), toUnicodeStatus),
-                         check("toASCIINontrans", toAsciiN, nontrans.nameToASCII(source), toAsciiNStatus),
-                         check("toASCIITrans", toAsciiT, trans.nameToASCII(source), toAsciiTStatus)].compactMap { $0 }
+            let wrong = [check("toUnicodeNontrans", toUnicode, nontrans.toUnicode(source), toUnicodeStatus),
+                         check("toASCIINontrans", toAsciiN, nontrans.toASCII(source), toAsciiNStatus),
+                         check("toASCIITrans", toAsciiT, trans.toASCII(source), toAsciiTStatus)].compactMap { $0 }
             if !wrong.isEmpty {
                 failures += 1
                 if failures <= 5 { Issue.record("\(fields[0]): \(wrong.joined(separator: "; "))") }
@@ -92,14 +92,25 @@ private func unescape(_ text: String) -> String? {
 
     /// TestSomeCases in part: known results.
     @Test func someCases() {
-        let p = full.idnaData.uts46()
-        #expect(p.nameToASCII("www.eXample.cOm").text == "www.example.com")
-        #expect(p.nameToASCII("Bücher.de").text == "xn--bcher-kva.de")
-        #expect(p.nameToUnicode("xn--bcher-kva.de").text == "bücher.de")
-        #expect(p.nameToASCII("faß.de").text == "xn--fa-hia.de")
-        let transitional = full.idnaData.uts46(options: [])
-        #expect(transitional.nameToASCII("faß.de").text == "fass.de" && transitional.nameToASCII("faß.de").isTransitionalDifferent)
-        #expect(p.nameToASCII("a..b").errors.contains(.emptyLabel))
+        let p = full.idnaData.converter()
+        #expect(p.toASCII("www.eXample.cOm").text == "www.example.com")
+        #expect(p.toASCII("Bücher.de").text == "xn--bcher-kva.de")
+        #expect(p.toUnicode("xn--bcher-kva.de").text == "bücher.de")
+        #expect(p.toASCII("faß.de").text == "xn--fa-hia.de")
+        let transitional = full.idnaData.converter(options: [])
+        #expect(transitional.toASCII("faß.de").text == "fass.de" && transitional.toASCII("faß.de").isTransitionalDifferent)
+        #expect(p.toASCII("a..b").errors.contains(.emptyLabel))
         #expect(p.labelToASCII("-abc").errors.contains(.leadingHyphen))
+    }
+
+    /// The default options (decision 153) check bidi and joiners, which ICU4C's default (0x30) does not: a right-to-left
+    /// label that ends with a Latin letter, and a zero width joiner that does not follow a virama. Both are errors in
+    /// ICU4C with these options (Verification/oracle/icu_idna.cpp, the set 0x3C), and not with its default.
+    @Test func defaultOptions() {
+        #expect(DomainNameConverter.Options.default.rawValue == 0x3C)
+        let p = full.idnaData.converter()
+        let icuDefault = full.idnaData.converter(options: [.nontransitionalToASCII, .nontransitionalToUnicode])
+        #expect(p.toASCII("\u{05D0}a.com").errors.contains(.bidi) && icuDefault.toASCII("\u{05D0}a.com").errors.isEmpty)
+        #expect(p.toASCII("a\u{200D}b.com").errors.contains(.contextJ) && icuDefault.toASCII("a\u{200D}b.com").errors.isEmpty)
     }
 }

@@ -1,2 +1,2 @@
-== idna: 6394 texts (the sources of IdnaTestV2.txt), 4 functions, 4 sets of options ==
-compared: 102304 lines. The same: 102304. Different: 0
+== idna: 6394 texts (the sources of IdnaTestV2.txt), 4 functions, 5 sets of options ==
+compared: 127880 lines. The same: 127880. Different: 0
