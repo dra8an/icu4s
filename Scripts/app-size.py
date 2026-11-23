@@ -4,8 +4,13 @@
 
 Each case is a small app under work/appsize/<case>, made as Scripts/bench-numbers.py makes its apps (the locale "de"),
 with the configuration of the case (icu-data.json). The data tool writes its data, the app is built clean in release
-and stripped. For each case: the app stripped, that less the reference app (which only names a region), the bytes of
-data the data tool wrote, and the kinds of properties among them.
+and stripped. For each case: the app stripped, that less the reference app (which only names a region), the content
+(the sum of the sizes of the binary's sections) and that less the reference's, the bytes of data the data tool wrote,
+and the kinds of properties among them.
+
+The size of the file moves in steps of 16 KB (on arm64 each segment takes whole pages of 16 KB), so a change of a few
+bytes can show as +16 KB in it, when it crosses the edge of a page; the content does not jump (traced on 2026-11-23:
+the Greek-Latin app's "+17 KB" was 2,472 bytes of content and one page). Compare the content before and after.
 
 It writes Verification/benchmarks/app-size-<label>.txt (with no --label: the commit of the checkout, "+" after it when
 the checkout has changes), so that 2 runs (before and after a change) can be compared line by line.
@@ -97,6 +102,12 @@ print(try! Transliterator("Any-Lower").transliterate("ΟΔΟΣ"))
 }
 
 
+def content(path):
+    """The sum of the sizes of the sections of a binary (size -m), without the padding of its segments to whole pages."""
+    out = subprocess.run(["size", "-m", path], capture_output=True, text=True, check=True).stdout
+    return sum(int(m) for m in re.findall(r"^\s*Section \S+: (\d+)", out, re.M))
+
+
 def data_kinds(folder):
     """The kinds the data tool wrote, with their sizes: the arrays of the data target's C files."""
     kinds = {}
@@ -122,8 +133,8 @@ def main():
     if bench.run(["git", "status", "--porcelain"], cwd=ROOT).strip():
         commit += "+"
     lines = ["# Scripts/app-size.py at %s" % commit,
-             "# case\tstripped\tover reference\tdata bytes\tproperty kinds (bytes)"]
-    reference = None
+             "# case\tstripped\tover reference\tcontent\tcontent over reference\tdata bytes\tproperty kinds (bytes)"]
+    reference = reference_content = None
     for name in names:
         products, code, transliterators = CASES[name]
         text = bench.TEMPLATE.format(name=name, imports="", body=code)
@@ -135,12 +146,13 @@ def main():
             bench.run([bench.TOOL, "update", "--package", folder, "--data-target", "BenchICUData"])
         result = bench.measure("reference", folder)
         stripped = result["stripped"]
+        inside = content(os.path.join(folder, "Bench.stripped"))
         if name == "reference":
-            reference = stripped
+            reference, reference_content = stripped, inside
         kinds = data_kinds(folder)
         properties = {k: v for k, v in kinds.items() if k.startswith("icu4s_properties_")}
-        line = "%s\t%d\t%+d\t%d\t%d kinds, %d bytes" % (name, stripped, stripped - reference, sum(kinds.values()),
-                                                        len(properties), sum(properties.values()))
+        line = "%s\t%d\t%+d\t%d\t%+d\t%d\t%d kinds, %d bytes" % (name, stripped, stripped - reference, inside, inside - reference_content,
+                                                                sum(kinds.values()), len(properties), sum(properties.values()))
         print(line)
         sys.stdout.flush()
         lines.append(line)
