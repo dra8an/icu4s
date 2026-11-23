@@ -47,6 +47,7 @@ public struct Tool {
     // The property source of patterns and transliteration (decision 144): the data tool chooses its properties.
     static let shippedProperties = "PropertySource.shipped"
     static let runTimeRules = "Transliterator.init(rules:"
+    static let runTimeTransliterator = "Transliterator.init(_: Swift.String, direction:"
     static let runTimePattern = "UnicodeSet.init(pattern:"
     // The modules of the library. A function of the library is "Module.Type.function(...)" in a demangled name.
     static let libraryModules = ["Core", "DatePatterns", "Plurals", "Lists", "Normalization", "Segmentation", "CaseMapping", "Collation", "Bidi", "UnicodeProperties", "UnicodeSets", "IDNA", "Spoof", "AlphabeticIndexes", "CharsetDetection", "Gender", "MessageFormats", "StringPrep", "Transliteration", "Calendars", "Numbers", "NumberRanges", "RuleNumbers", "Units", "MeasureUnits",
@@ -207,6 +208,7 @@ public struct Tool {
             }
         }
         var calendars: Set<String> = [], zones: Set<String> = [], currencies: Set<String> = [], units: Set<String> = []
+        var transliterators: Set<String> = []
         let fullPack = try Tool.readPack(pack)
         // The units of the full data, without their categories ("meter"), by their symbols.
         let unitNames = (fullPack.tables["units"]?.units ?? []).map { String($0.split(separator: "-", maxSplits: 1).last!) }
@@ -214,6 +216,9 @@ public struct Tool {
         // The time zones of the full data, by their symbols.
         let zoneNames = fullPack.tables["zones/rules"]?.strings ?? []
         let zoneOfSymbol = Dictionary(uniqueKeysWithValues: zoneNames.map { (Registry.zoneSymbol($0), $0) })
+        // The transliterators of the full data, by their anchors (decision 147).
+        let transliteratorOfSymbol = Dictionary((fullPack.tables["transliteration"]?.transliterators ?? []).map { (Registry.transliteratorSymbol($0), $0) },
+                                                uniquingKeysWith: { first, _ in first })
         for name in symbols.sorted(by: byBytes) {
             if name == Registry.localeListSymbol { continue }   // every kind refers to the list of locales
             if name.hasPrefix(Registry.calendarFunctionPrefix) { continue }   // code of the library, not data
@@ -232,6 +237,8 @@ public struct Tool {
                 currencies.insert(String(name.dropFirst(Registry.currencySymbolPrefix.count)))
             } else if name.hasPrefix(Registry.unitSymbolPrefix), let unit = unitOfSymbol[String(name.dropFirst(Registry.unitSymbolPrefix.count))] {
                 units.insert(unit)
+            } else if name.hasPrefix(Registry.transliteratorSymbolPrefix), let identifier = transliteratorOfSymbol[name] {
+                transliterators.insert(identifier)
             } else {
                 throw Stop("the code names a data symbol that this tool does not know: \(name)")
             }
@@ -387,13 +394,19 @@ public struct Tool {
             }
         }
 
-        // The transliterators go to the kind of transliteration (decision 142); without a list, it ships all of them.
-        if let text = try? String(contentsOfFile: configurationPath, encoding: .utf8), case .object(let configuration) = try JSON.parse(text),
-           case .object(let keys)? = configuration["keys"], case .array(let items)? = keys["transliterator"], result.kinds["transliteration"] != nil {
-            let ids = items.compactMap { if case .string(let name) = $0 { return name } else { return nil } }
-            if !ids.contains(Manifest.all) {
+        // The transliterators go to the kind of transliteration (decisions 142, 147): those that the code names as values
+        // (`.greekLatin`) and those of the configuration. An identifier or rules made of strings at run time can name
+        // any transliterator: without a list in the configuration, the app then ships all of them.
+        if result.kinds["transliteration"] != nil {
+            var listed: [String]? = nil
+            if let text = try? String(contentsOfFile: configurationPath, encoding: .utf8), case .object(let configuration) = try JSON.parse(text),
+               case .object(let keys)? = configuration["keys"], case .array(let items)? = keys["transliterator"] {
+                listed = items.compactMap { if case .string(let name) = $0 { return name } else { return nil } }
+            }
+            let strings = used.contains { $0.contains(Tool.runTimeTransliterator) || $0.contains(Tool.runTimeRules) }
+            if !(listed?.contains(Manifest.all) ?? false) && !(strings && listed == nil) {
                 var kindKeys = result.kinds["transliteration"]!.keys ?? [:]
-                kindKeys["id"] = Set(ids).sorted(by: byBytes)
+                kindKeys["id"] = transliterators.union(listed ?? []).sorted(by: byBytes)
                 result.kinds["transliteration"]!.keys = kindKeys
             }
         }
@@ -727,6 +740,15 @@ public struct Tool {
             anchors += "const char \(Registry.currencySymbolPrefix)\(name)[] = \"\(name)\";\n"
         }
         try Tool.write(anchors, target + "/currency_codes.c")
+        // The anchors of the transliterators of the data (decision 147); the linker keeps those that the code names.
+        anchors = Tool.note
+        if smaller.tables["transliteration"] != nil {
+            let all = full.tables["transliteration"]?.transliterators ?? []
+            for name in (manifest.kinds["transliteration"]?.keys?["id"] ?? all).filter(all.contains) {
+                anchors += "const char \(Registry.transliteratorSymbol(name))[] = \"\(name)\";\n"
+            }
+        }
+        try Tool.write(anchors, target + "/transliterators.c")
         anchors = Tool.note
         for name in unitAnchors {
             anchors += "const char \(Registry.unitSymbolPrefix)\(name.split(separator: "-").joined(separator: "_"))[] = \"\(name)\";\n"

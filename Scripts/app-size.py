@@ -40,6 +40,12 @@ print(BinaryProperty.whiteSpace.contains(" "), EnumeratedProperty.generalCategor
     "translit-greek": (["Transliteration"], '''import Transliteration
 print(try! Transliterator("Greek-Latin").transliterate("Ελληνικά Αθήνα"))
 ''', ["Greek-Latin"]),
+    "translit-typed": (["Transliteration"], '''import Transliteration
+print(try! Transliterator(.greekLatin).transliterate("Ελληνικά Αθήνα"))
+''', []),
+    "translit-typed-compound": (["Transliteration"], '''import Transliteration
+print(try! Transliterator([.anyLatin, .latinASCII]).transliterate("Ελληνικά Москва"))
+''', []),
     "translit-any": (["Transliteration"], '''import Transliteration
 print(try! Transliterator("Any-Latin").transliterate("Ελληνικά Москва"))
 ''', ["Any-Latin"]),

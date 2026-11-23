@@ -90,6 +90,28 @@ public struct Transliterator: Sendable {
 }
 
 extension Transliterator {
+    /// The transliterators of identifiers, joined as a compound (ICU4C's "A;B"), from this data: the entry of the typed
+    /// identifiers (decision 147), which the data tool tells apart from identifiers made of strings at run time.
+    public init(identifiers: [String], direction: TransliterationDirection = .forward, data: TransliterationData,
+                properties: PropertySource) throws {
+        try self.init(identifiers.joined(separator: ";"), direction: direction, data: data, properties: properties)
+    }
+
+    /// The transliterator of a typed identifier (`Transliterator(.greekLatin)`), from the app's data: the data tool sees
+    /// which transliterators the app names and ships only those (decision 147), with no configuration.
+    @_alwaysEmitIntoClient
+    public init(_ identifier: TransliteratorIdentifier, direction: TransliterationDirection = .forward) throws {
+        try self.init(identifiers: [String(cString: identifier.identifier)], direction: direction, data: TransliterationData.tables,
+                      properties: PropertySource.shipped)
+    }
+
+    /// A compound of typed identifiers (`Transliterator([.anyLatin, .latinASCII])`), from the app's data.
+    @_alwaysEmitIntoClient
+    public init(_ identifiers: [TransliteratorIdentifier], direction: TransliterationDirection = .forward) throws {
+        try self.init(identifiers: identifiers.map { String(cString: $0.identifier) }, direction: direction, data: TransliterationData.tables,
+                      properties: PropertySource.shipped)
+    }
+
     /// The transliterator of an identifier, from the app's data.
     @_alwaysEmitIntoClient
     public init(_ identifier: String, direction: TransliterationDirection = .forward) throws {

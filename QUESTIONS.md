@@ -14,6 +14,7 @@ Status: **answered** (a decision), **deferred** (the user said not now), **open*
 | 1 | Patterns and transliteration ship all properties (637 KB) | d132, d133, d142 | Options 3 and 4: resolved sets in the data, `PropertySource.shipped` (decision 144, 2026-11-23) |
 | 2 | An 8-bit mode of `CompactTrie` | d132 q1 | Built: 14 property kinds about 25% smaller (decision 145, 2026-11-23) |
 | 3 | Typed property values (`Script.greek`) | d132 q2 | Built as open C enums, +1.4 KB (Swift structs +54 KB, dropped) (decision 146, 2026-11-23) |
+| 7 | Transliterator identifiers as strings or typed | d142 q5 | Typed values beside strings: the data tool sees them, +32 bytes (decision 147, 2026-11-23) |
 
 ## Deferred
 
@@ -29,7 +30,6 @@ Status: **answered** (a decision), **deferred** (the user said not now), **open*
 
 | # | Question | From |
 |---|---|---|
-| 7 | Transliterator identifiers as strings (ICU4C) or a typed identifier | d142 q5 |
 | 8 | A lighter MessageFormat without dates and currencies (an app chooses it when its patterns have none) | d139 q1 |
 | 9 | MessageFormat 2 | d139 q2 |
 | 10 | Regular expressions: port ICU4C's engine, or a small bridge that makes a UnicodeSet a component of Swift's Regex | d143 |

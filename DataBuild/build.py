@@ -62,6 +62,7 @@ LOCALE_SYMBOL = "icu4s_locale_"
 CALENDAR_SYMBOL = "icu4s_calendar_"
 ZONE_SYMBOL = "icu4s_zone_"
 CURRENCY_SYMBOL = "icu4s_currency_"
+TRANSLITERATOR_SYMBOL = "icu4s_translit_"   # + the 8 hexadecimal digits of the identifier's key (decision 147)
 UNIT_SYMBOL = "icu4s_unit_"
 CALENDAR_FUNCTION = "icu4s_fields_"    # code of the library, not data: the function of a calendar
 # kind -> symbol
@@ -343,6 +344,15 @@ def info_of(data):
     print("  %-16s %55s %9s bytes" % ("in total", "", format(total, ",")))
 
 
+def transliterator_member(identifier):
+    """The Swift name of a transliterator (decision 147): lowerCamel of the parts of its identifier ("Greek-Latin" gives
+    greekLatin, "Latin-ASCII" latinASCII, "am-am_Latn/BGN" amAmLatnBGN, "ASCII-Latin" asciiLatin)."""
+    parts = [p for p in re.split(r"[^A-Za-z0-9]+", identifier) if p]
+    first = parts[0].lower() if parts[0].isupper() and len(parts[0]) > 1 else parts[0][0].lower() + parts[0][1:]
+    name = first + "".join(p[0].upper() + p[1:] for p in parts[1:])
+    return name if name[0].isalpha() else "id" + name
+
+
 def zone_symbol(identifier):
     """The symbol of a time zone, without the prefix: "Europe/Berlin" gives "Europe_Berlin", "Etc/GMT+5" gives
     "Etc_GMT_plus_5", "Etc/GMT-5" gives "Etc_GMT_minus_5". The tool has the same rule (Registry.zoneSymbol)."""
@@ -436,6 +446,22 @@ def header(args):
             out.append("extern const char %s[];" % symbol)
             out.append("static inline icu4s_zone %s_value(void) ICU4S_NAME(\"getter:TimeZoneIdentifier.%s()\") { icu4s_zone value = { %s }; return value; }"
                        % (symbol, zone_symbol(zone).lower(), symbol))
+    if "transliteration" in full.tables:
+        # The transliterators of the data: the values of the key "id" (decision 147). The symbol has the key of the
+        # identifier (tables.transliteration_key of it in lower case), which both data tools compute.
+        ids = sorted(value.decode("utf-8").split("\t")[1] for value in full.tables["transliteration"].entries.get("und", {}).values()
+                     if value.startswith(b"deps\t"))
+        names = {identifier: transliterator_member(identifier) for identifier in ids}
+        if len(set(names.values())) != len(ids):
+            sys.exit("2 transliterators have the same Swift name")
+        out += ["", "// The transliterators: the values of the key \"id\" (decision 147). A value refers to an anchor that the data",
+                "// of the app defines for the transliterators it ships, so that the data tool sees which ones the app uses.",
+                "typedef struct ICU4S_NAME(\"TransliteratorIdentifier\") icu4s_transliterator { const char * _Nonnull identifier; } icu4s_transliterator;"]
+        for identifier in ids:
+            symbol = TRANSLITERATOR_SYMBOL + "%08x" % tables.transliteration_key(identifier.lower())
+            out.append("extern const char %s[];   // %s" % (symbol, identifier))
+            out.append("static inline icu4s_transliterator %s_value(void) ICU4S_NAME(\"getter:TransliteratorIdentifier.%s()\") { icu4s_transliterator value = { %s }; return value; }"
+                       % (symbol, names[identifier], symbol))
     if "currencies" in full.tables:
         out += ["", "// The currencies: the values of the key \"currency\".",
                 "typedef struct ICU4S_NAME(\"CurrencyIdentifier\") icu4s_currency { const char * _Nonnull code; } icu4s_currency;"]

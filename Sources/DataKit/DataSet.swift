@@ -293,6 +293,14 @@ public struct Table: Equatable, Sendable {
         return result
     }
 
+    /// transliteration: the identifiers of the transliterators of the data (their "deps:" values; decision 147).
+    public var transliterators: [String] {
+        (entries["und"] ?? [:]).values.compactMap { value in
+            guard value.starts(with: Array("deps\t".utf8)) else { return nil }
+            return String(decoding: value, as: UTF8.self).split(separator: "\t", omittingEmptySubsequences: false)[1].description
+        }.sorted(by: byBytes)
+    }
+
     /// transliteration: the property kinds that a transliterator of the data reads (its "deps:" value, decision 144); nil
     /// when the data has no list for the identifier.
     public func transliterationProperties(_ id: String) -> [String]? {

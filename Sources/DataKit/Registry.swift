@@ -225,6 +225,13 @@ public enum Registry {
     /// DataBuild/tables.py).
     public static let recentZoneYear = 2020
     public static let zoneSymbolPrefix = "icu4s_zone_"
+    /// The anchor of a transliterator (decision 147): the prefix and the 8 hexadecimal digits of the key of its identifier
+    /// in lower case (`transliterationKey`), as DataBuild/build.py writes the header.
+    public static let transliteratorSymbolPrefix = "icu4s_translit_"
+    public static func transliteratorSymbol(_ identifier: String) -> String {
+        let hex = String(transliterationKey(identifier.lowercased()), radix: 16)
+        return transliteratorSymbolPrefix + String(repeating: "0", count: max(0, 8 - hex.count)) + hex
+    }
 
     /// The symbol of a time zone, without the prefix: "Europe/Berlin" gives "Europe_Berlin", "Etc/GMT+5" gives
     /// "Etc_GMT_plus_5", "Etc/GMT-5" gives "Etc_GMT_minus_5". The data build has the same rule (DataBuild/build.py).

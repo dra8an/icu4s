@@ -81,3 +81,22 @@ import UnicodeProperties
         #expect(two.contains("{ 181, icu4s_properties_gc_v1 },\n  { 186, icu4s_properties_sc_v1 }"))
     }
 }
+
+/// Typed transliterator identifiers (decision 147): the header's values refer to anchors whose names the data tool
+/// computes the same way, so that it sees which transliterators the code names.
+@Suite struct TransliteratorIdentifierTests {
+    @Test func theHeaderAndTheToolAgree() throws {
+        let header = try String(contentsOfFile: checkout + "/Sources/CData/include/CData.h", encoding: .utf8)
+        let lines = header.split(separator: "\n").filter { $0.hasPrefix("extern const char icu4s_translit_") }
+        let ids = full.tables["transliteration"]!.transliterators
+        #expect(lines.count == ids.count && ids.count == 758)
+        for line in lines {
+            // extern const char icu4s_translit_0380f72c[];   // Greek-Latin
+            let symbol = line.split(separator: " ")[3].dropLast(3)
+            let identifier = String(line.split(separator: "//", maxSplits: 1)[1].dropFirst())
+            #expect(Registry.transliteratorSymbol(identifier) == symbol, "\(identifier)")
+        }
+        #expect(Registry.transliteratorSymbol("Greek-Latin") == "icu4s_translit_0380f72c")
+        #expect(header.contains(#"ICU4S_NAME("getter:TransliteratorIdentifier.greekLatin()")"#))
+    }
+}

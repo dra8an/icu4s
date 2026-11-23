@@ -2181,6 +2181,1526 @@ static inline icu4s_zone icu4s_zone_WET_value(void) ICU4S_NAME("getter:TimeZoneI
 extern const char icu4s_zone_Zulu[];
 static inline icu4s_zone icu4s_zone_Zulu_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.zulu()") { icu4s_zone value = { icu4s_zone_Zulu }; return value; }
 
+// The transliterators: the values of the key "id" (decision 147). A value refers to an anchor that the data
+// of the app defines for the transliterators it ships, so that the data tool sees which ones the app uses.
+typedef struct ICU4S_NAME("TransliteratorIdentifier") icu4s_transliterator { const char * _Nonnull identifier; } icu4s_transliterator;
+extern const char icu4s_translit_7c87a4e3[];   // ASCII-Latin
+static inline icu4s_transliterator icu4s_translit_7c87a4e3_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.asciiLatin()") { icu4s_transliterator value = { icu4s_translit_7c87a4e3 }; return value; }
+extern const char icu4s_translit_66399183[];   // Accents-Any
+static inline icu4s_transliterator icu4s_translit_66399183_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.accentsAny()") { icu4s_transliterator value = { icu4s_translit_66399183 }; return value; }
+extern const char icu4s_translit_33f14fcb[];   // Amharic-Amharic/Geminate
+static inline icu4s_transliterator icu4s_translit_33f14fcb_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.amharicAmharicGeminate()") { icu4s_transliterator value = { icu4s_translit_33f14fcb }; return value; }
+extern const char icu4s_translit_281d2899[];   // Amharic-Latin/BGN
+static inline icu4s_transliterator icu4s_translit_281d2899_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.amharicLatinBGN()") { icu4s_transliterator value = { icu4s_translit_281d2899 }; return value; }
+extern const char icu4s_translit_6f73e497[];   // Any-Accents
+static inline icu4s_transliterator icu4s_translit_6f73e497_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyAccents()") { icu4s_transliterator value = { icu4s_translit_6f73e497 }; return value; }
+extern const char icu4s_translit_5ff7e95a[];   // Any-Any
+static inline icu4s_transliterator icu4s_translit_5ff7e95a_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyAny()") { icu4s_transliterator value = { icu4s_translit_5ff7e95a }; return value; }
+extern const char icu4s_translit_57f13e5c[];   // Any-Arab
+static inline icu4s_transliterator icu4s_translit_57f13e5c_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyArab()") { icu4s_transliterator value = { icu4s_translit_57f13e5c }; return value; }
+extern const char icu4s_translit_010129e4[];   // Any-Arabic
+static inline icu4s_transliterator icu4s_translit_010129e4_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyArabic()") { icu4s_transliterator value = { icu4s_translit_010129e4 }; return value; }
+extern const char icu4s_translit_0674a1f7[];   // Any-Armenian
+static inline icu4s_transliterator icu4s_translit_0674a1f7_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyArmenian()") { icu4s_transliterator value = { icu4s_translit_0674a1f7 }; return value; }
+extern const char icu4s_translit_5c0f59bc[];   // Any-Armn
+static inline icu4s_transliterator icu4s_translit_5c0f59bc_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyArmn()") { icu4s_transliterator value = { icu4s_translit_5c0f59bc }; return value; }
+extern const char icu4s_translit_382f7fd6[];   // Any-Beng
+static inline icu4s_transliterator icu4s_translit_382f7fd6_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyBeng()") { icu4s_transliterator value = { icu4s_translit_382f7fd6 }; return value; }
+extern const char icu4s_translit_2c988b56[];   // Any-Bengali
+static inline icu4s_transliterator icu4s_translit_2c988b56_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyBengali()") { icu4s_transliterator value = { icu4s_translit_2c988b56 }; return value; }
+extern const char icu4s_translit_2dc4ccea[];   // Any-Bopo
+static inline icu4s_transliterator icu4s_translit_2dc4ccea_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyBopo()") { icu4s_transliterator value = { icu4s_translit_2dc4ccea }; return value; }
+extern const char icu4s_translit_1b418fc5[];   // Any-Bopomofo
+static inline icu4s_transliterator icu4s_translit_1b418fc5_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyBopomofo()") { icu4s_transliterator value = { icu4s_translit_1b418fc5 }; return value; }
+extern const char icu4s_translit_075849a7[];   // Any-Braille/Amharic
+static inline icu4s_transliterator icu4s_translit_075849a7_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyBrailleAmharic()") { icu4s_transliterator value = { icu4s_translit_075849a7 }; return value; }
+extern const char icu4s_translit_73cdb049[];   // Any-CanadianAboriginal
+static inline icu4s_transliterator icu4s_translit_73cdb049_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyCanadianAboriginal()") { icu4s_transliterator value = { icu4s_translit_73cdb049 }; return value; }
+extern const char icu4s_translit_378ad9f3[];   // Any-Cans
+static inline icu4s_transliterator icu4s_translit_378ad9f3_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyCans()") { icu4s_transliterator value = { icu4s_translit_378ad9f3 }; return value; }
+extern const char icu4s_translit_5fca345d[];   // Any-Cyrillic
+static inline icu4s_transliterator icu4s_translit_5fca345d_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyCyrillic()") { icu4s_transliterator value = { icu4s_translit_5fca345d }; return value; }
+extern const char icu4s_translit_413c7778[];   // Any-Cyrl/Gutgarts
+static inline icu4s_transliterator icu4s_translit_413c7778_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyCyrlGutgarts()") { icu4s_transliterator value = { icu4s_translit_413c7778 }; return value; }
+extern const char icu4s_translit_3f229d92[];   // Any-Deva
+static inline icu4s_transliterator icu4s_translit_3f229d92_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyDeva()") { icu4s_transliterator value = { icu4s_translit_3f229d92 }; return value; }
+extern const char icu4s_translit_4b808a46[];   // Any-Devanagari
+static inline icu4s_transliterator icu4s_translit_4b808a46_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyDevanagari()") { icu4s_transliterator value = { icu4s_translit_4b808a46 }; return value; }
+extern const char icu4s_translit_482d5e80[];   // Any-Ethi/Gutgarts
+static inline icu4s_transliterator icu4s_translit_482d5e80_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyEthiGutgarts()") { icu4s_transliterator value = { icu4s_translit_482d5e80 }; return value; }
+extern const char icu4s_translit_1f71b431[];   // Any-Ethiopic
+static inline icu4s_transliterator icu4s_translit_1f71b431_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyEthiopic()") { icu4s_transliterator value = { icu4s_translit_1f71b431 }; return value; }
+extern const char icu4s_translit_2c12bb34[];   // Any-Ethiopic/ALALOC
+static inline icu4s_transliterator icu4s_translit_2c12bb34_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyEthiopicALALOC()") { icu4s_transliterator value = { icu4s_translit_2c12bb34 }; return value; }
+extern const char icu4s_translit_4b0e0097[];   // Any-Ethiopic/Aethiopica
+static inline icu4s_transliterator icu4s_translit_4b0e0097_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyEthiopicAethiopica()") { icu4s_transliterator value = { icu4s_translit_4b0e0097 }; return value; }
+extern const char icu4s_translit_2121b528[];   // Any-Ethiopic/Beta_Metsehaf
+static inline icu4s_transliterator icu4s_translit_2121b528_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyEthiopicBetaMetsehaf()") { icu4s_transliterator value = { icu4s_translit_2121b528 }; return value; }
+extern const char icu4s_translit_7f82f44d[];   // Any-Ethiopic/IES_JES_1964
+static inline icu4s_transliterator icu4s_translit_7f82f44d_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyEthiopicIESJES1964()") { icu4s_transliterator value = { icu4s_translit_7f82f44d }; return value; }
+extern const char icu4s_translit_4d272645[];   // Any-Ethiopic/Lambdin
+static inline icu4s_transliterator icu4s_translit_4d272645_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyEthiopicLambdin()") { icu4s_transliterator value = { icu4s_translit_4d272645 }; return value; }
+extern const char icu4s_translit_7efb182b[];   // Any-Ethiopic/SERA
+static inline icu4s_transliterator icu4s_translit_7efb182b_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyEthiopicSERA()") { icu4s_transliterator value = { icu4s_translit_7efb182b }; return value; }
+extern const char icu4s_translit_4ca0c36a[];   // Any-Ethiopic/Tekie_Alibekit
+static inline icu4s_transliterator icu4s_translit_4ca0c36a_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyEthiopicTekieAlibekit()") { icu4s_transliterator value = { icu4s_translit_4ca0c36a }; return value; }
+extern const char icu4s_translit_3299fc8d[];   // Any-Ethiopic/Williamson
+static inline icu4s_transliterator icu4s_translit_3299fc8d_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyEthiopicWilliamson()") { icu4s_transliterator value = { icu4s_translit_3299fc8d }; return value; }
+extern const char icu4s_translit_4860864a[];   // Any-Ethiopic/Xalaget
+static inline icu4s_transliterator icu4s_translit_4860864a_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyEthiopicXalaget()") { icu4s_transliterator value = { icu4s_translit_4860864a }; return value; }
+extern const char icu4s_translit_5efc98a0[];   // Any-FCC
+static inline icu4s_transliterator icu4s_translit_5efc98a0_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyFCC()") { icu4s_transliterator value = { icu4s_translit_5efc98a0 }; return value; }
+extern const char icu4s_translit_65fca3a5[];   // Any-FCD
+static inline icu4s_transliterator icu4s_translit_65fca3a5_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyFCD()") { icu4s_transliterator value = { icu4s_translit_65fca3a5 }; return value; }
+extern const char icu4s_translit_3eda30bd[];   // Any-Geor
+static inline icu4s_transliterator icu4s_translit_3eda30bd_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyGeor()") { icu4s_transliterator value = { icu4s_translit_3eda30bd }; return value; }
+extern const char icu4s_translit_3830c1e6[];   // Any-Georgian
+static inline icu4s_transliterator icu4s_translit_3830c1e6_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyGeorgian()") { icu4s_transliterator value = { icu4s_translit_3830c1e6 }; return value; }
+extern const char icu4s_translit_0b66134c[];   // Any-Greek
+static inline icu4s_transliterator icu4s_translit_0b66134c_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyGreek()") { icu4s_transliterator value = { icu4s_translit_0b66134c }; return value; }
+extern const char icu4s_translit_5a1326ab[];   // Any-Greek/UNGEGN
+static inline icu4s_transliterator icu4s_translit_5a1326ab_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyGreekUNGEGN()") { icu4s_transliterator value = { icu4s_translit_5a1326ab }; return value; }
+extern const char icu4s_translit_083de8e1[];   // Any-Grek
+static inline icu4s_transliterator icu4s_translit_083de8e1_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyGrek()") { icu4s_transliterator value = { icu4s_translit_083de8e1 }; return value; }
+extern const char icu4s_translit_6bf57b90[];   // Any-Grek/UNGEGN
+static inline icu4s_transliterator icu4s_translit_6bf57b90_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyGrekUNGEGN()") { icu4s_transliterator value = { icu4s_translit_6bf57b90 }; return value; }
+extern const char icu4s_translit_422766cb[];   // Any-Gujarati
+static inline icu4s_transliterator icu4s_translit_422766cb_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyGujarati()") { icu4s_transliterator value = { icu4s_translit_422766cb }; return value; }
+extern const char icu4s_translit_0d14fc34[];   // Any-Gujr
+static inline icu4s_transliterator icu4s_translit_0d14fc34_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyGujr()") { icu4s_transliterator value = { icu4s_translit_0d14fc34 }; return value; }
+extern const char icu4s_translit_107eac7a[];   // Any-Gurmukhi
+static inline icu4s_transliterator icu4s_translit_107eac7a_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyGurmukhi()") { icu4s_transliterator value = { icu4s_translit_107eac7a }; return value; }
+extern const char icu4s_translit_7bd8b749[];   // Any-Guru
+static inline icu4s_transliterator icu4s_translit_7bd8b749_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyGuru()") { icu4s_transliterator value = { icu4s_translit_7bd8b749 }; return value; }
+extern const char icu4s_translit_72770ef8[];   // Any-Hang
+static inline icu4s_transliterator icu4s_translit_72770ef8_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyHang()") { icu4s_transliterator value = { icu4s_translit_72770ef8 }; return value; }
+extern const char icu4s_translit_5edd9901[];   // Any-Hangul
+static inline icu4s_transliterator icu4s_translit_5edd9901_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyHangul()") { icu4s_transliterator value = { icu4s_translit_5edd9901 }; return value; }
+extern const char icu4s_translit_06772e74[];   // Any-Hans
+static inline icu4s_transliterator icu4s_translit_06772e74_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyHans()") { icu4s_transliterator value = { icu4s_translit_06772e74 }; return value; }
+extern const char icu4s_translit_05772ce1[];   // Any-Hant
+static inline icu4s_transliterator icu4s_translit_05772ce1_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyHant()") { icu4s_transliterator value = { icu4s_translit_05772ce1 }; return value; }
+extern const char icu4s_translit_3bb9e9f7[];   // Any-Hebr
+static inline icu4s_transliterator icu4s_translit_3bb9e9f7_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyHebr()") { icu4s_transliterator value = { icu4s_translit_3bb9e9f7 }; return value; }
+extern const char icu4s_translit_62b40d73[];   // Any-Hebrew
+static inline icu4s_transliterator icu4s_translit_62b40d73_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyHebrew()") { icu4s_transliterator value = { icu4s_translit_62b40d73 }; return value; }
+extern const char icu4s_translit_5b3a6ded[];   // Any-Hex
+static inline icu4s_transliterator icu4s_translit_5b3a6ded_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyHex()") { icu4s_transliterator value = { icu4s_translit_5b3a6ded }; return value; }
+extern const char icu4s_translit_09c8dfdf[];   // Any-Hex/C
+static inline icu4s_transliterator icu4s_translit_09c8dfdf_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyHexC()") { icu4s_transliterator value = { icu4s_translit_09c8dfdf }; return value; }
+extern const char icu4s_translit_2ad0775e[];   // Any-Hex/Java
+static inline icu4s_transliterator icu4s_translit_2ad0775e_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyHexJava()") { icu4s_transliterator value = { icu4s_translit_2ad0775e }; return value; }
+extern const char icu4s_translit_30e288fb[];   // Any-Hex/Perl
+static inline icu4s_transliterator icu4s_translit_30e288fb_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyHexPerl()") { icu4s_transliterator value = { icu4s_translit_30e288fb }; return value; }
+extern const char icu4s_translit_3af8d151[];   // Any-Hex/Unicode
+static inline icu4s_transliterator icu4s_translit_3af8d151_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyHexUnicode()") { icu4s_transliterator value = { icu4s_translit_3af8d151 }; return value; }
+extern const char icu4s_translit_2ea0e7db[];   // Any-Hex/XML
+static inline icu4s_transliterator icu4s_translit_2ea0e7db_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyHexXML()") { icu4s_transliterator value = { icu4s_translit_2ea0e7db }; return value; }
+extern const char icu4s_translit_6a58bc2a[];   // Any-Hex/XML10
+static inline icu4s_transliterator icu4s_translit_6a58bc2a_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyHexXML10()") { icu4s_transliterator value = { icu4s_translit_6a58bc2a }; return value; }
+extern const char icu4s_translit_7973d7c6[];   // Any-Hira
+static inline icu4s_transliterator icu4s_translit_7973d7c6_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyHira()") { icu4s_transliterator value = { icu4s_translit_7973d7c6 }; return value; }
+extern const char icu4s_translit_49b9dceb[];   // Any-Hiragana
+static inline icu4s_transliterator icu4s_translit_49b9dceb_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyHiragana()") { icu4s_transliterator value = { icu4s_translit_49b9dceb }; return value; }
+extern const char icu4s_translit_2472851d[];   // Any-Jamo
+static inline icu4s_transliterator icu4s_translit_2472851d_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyJamo()") { icu4s_transliterator value = { icu4s_translit_2472851d }; return value; }
+extern const char icu4s_translit_581bd721[];   // Any-Kana
+static inline icu4s_transliterator icu4s_translit_581bd721_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyKana()") { icu4s_transliterator value = { icu4s_translit_581bd721 }; return value; }
+extern const char icu4s_translit_3815ae68[];   // Any-Kannada
+static inline icu4s_transliterator icu4s_translit_3815ae68_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyKannada()") { icu4s_transliterator value = { icu4s_translit_3815ae68 }; return value; }
+extern const char icu4s_translit_354eabf6[];   // Any-Katakana
+static inline icu4s_transliterator icu4s_translit_354eabf6_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyKatakana()") { icu4s_transliterator value = { icu4s_translit_354eabf6 }; return value; }
+extern const char icu4s_translit_18d4bafe[];   // Any-Knda
+static inline icu4s_transliterator icu4s_translit_18d4bafe_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyKnda()") { icu4s_transliterator value = { icu4s_translit_18d4bafe }; return value; }
+extern const char icu4s_translit_09ac5a52[];   // Any-Latin
+static inline icu4s_transliterator icu4s_translit_09ac5a52_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyLatin()") { icu4s_transliterator value = { icu4s_translit_09ac5a52 }; return value; }
+extern const char icu4s_translit_2e5082cd[];   // Any-Latn
+static inline icu4s_transliterator icu4s_translit_2e5082cd_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyLatn()") { icu4s_transliterator value = { icu4s_translit_2e5082cd }; return value; }
+extern const char icu4s_translit_4aa8e965[];   // Any-Lower
+static inline icu4s_transliterator icu4s_translit_4aa8e965_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyLower()") { icu4s_transliterator value = { icu4s_translit_4aa8e965 }; return value; }
+extern const char icu4s_translit_21f42703[];   // Any-Malayalam
+static inline icu4s_transliterator icu4s_translit_21f42703_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyMalayalam()") { icu4s_transliterator value = { icu4s_translit_21f42703 }; return value; }
+extern const char icu4s_translit_0b5ee59f[];   // Any-Mlym
+static inline icu4s_transliterator icu4s_translit_0b5ee59f_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyMlym()") { icu4s_transliterator value = { icu4s_translit_0b5ee59f }; return value; }
+extern const char icu4s_translit_4d9a47e5[];   // Any-NFC
+static inline icu4s_transliterator icu4s_translit_4d9a47e5_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyNFC()") { icu4s_transliterator value = { icu4s_translit_4d9a47e5 }; return value; }
+extern const char icu4s_translit_469a3ce0[];   // Any-NFD
+static inline icu4s_transliterator icu4s_translit_469a3ce0_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyNFD()") { icu4s_transliterator value = { icu4s_translit_469a3ce0 }; return value; }
+extern const char icu4s_translit_5ff26b3a[];   // Any-NFKC
+static inline icu4s_transliterator icu4s_translit_5ff26b3a_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyNFKC()") { icu4s_transliterator value = { icu4s_translit_5ff26b3a }; return value; }
+extern const char icu4s_translit_5af2635b[];   // Any-NFKD
+static inline icu4s_transliterator icu4s_translit_5af2635b_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyNFKD()") { icu4s_transliterator value = { icu4s_translit_5af2635b }; return value; }
+extern const char icu4s_translit_5daab0a3[];   // Any-Name
+static inline icu4s_transliterator icu4s_translit_5daab0a3_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyName()") { icu4s_transliterator value = { icu4s_translit_5daab0a3 }; return value; }
+extern const char icu4s_translit_6c77caad[];   // Any-Null
+static inline icu4s_transliterator icu4s_translit_6c77caad_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyNull()") { icu4s_transliterator value = { icu4s_translit_6c77caad }; return value; }
+extern const char icu4s_translit_3393a09a[];   // Any-Oriya
+static inline icu4s_transliterator icu4s_translit_3393a09a_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyOriya()") { icu4s_transliterator value = { icu4s_translit_3393a09a }; return value; }
+extern const char icu4s_translit_28bc0957[];   // Any-Orya
+static inline icu4s_transliterator icu4s_translit_28bc0957_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyOrya()") { icu4s_transliterator value = { icu4s_translit_28bc0957 }; return value; }
+extern const char icu4s_translit_70fcf6ed[];   // Any-Publishing
+static inline icu4s_transliterator icu4s_translit_70fcf6ed_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyPublishing()") { icu4s_transliterator value = { icu4s_translit_70fcf6ed }; return value; }
+extern const char icu4s_translit_7541daa8[];   // Any-Remove
+static inline icu4s_transliterator icu4s_translit_7541daa8_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyRemove()") { icu4s_transliterator value = { icu4s_translit_7541daa8 }; return value; }
+extern const char icu4s_translit_748b94b4[];   // Any-Sarb
+static inline icu4s_transliterator icu4s_translit_748b94b4_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anySarb()") { icu4s_transliterator value = { icu4s_translit_748b94b4 }; return value; }
+extern const char icu4s_translit_2c22319f[];   // Any-Syrc
+static inline icu4s_transliterator icu4s_translit_2c22319f_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anySyrc()") { icu4s_transliterator value = { icu4s_translit_2c22319f }; return value; }
+extern const char icu4s_translit_149ac735[];   // Any-Syriac
+static inline icu4s_transliterator icu4s_translit_149ac735_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anySyriac()") { icu4s_transliterator value = { icu4s_translit_149ac735 }; return value; }
+extern const char icu4s_translit_6bb4635b[];   // Any-Tamil
+static inline icu4s_transliterator icu4s_translit_6bb4635b_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyTamil()") { icu4s_transliterator value = { icu4s_translit_6bb4635b }; return value; }
+extern const char icu4s_translit_7e104c96[];   // Any-Taml
+static inline icu4s_transliterator icu4s_translit_7e104c96_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyTaml()") { icu4s_transliterator value = { icu4s_translit_7e104c96 }; return value; }
+extern const char icu4s_translit_313f8260[];   // Any-Telu
+static inline icu4s_transliterator icu4s_translit_313f8260_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyTelu()") { icu4s_transliterator value = { icu4s_translit_313f8260 }; return value; }
+extern const char icu4s_translit_70125350[];   // Any-Telugu
+static inline icu4s_transliterator icu4s_translit_70125350_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyTelugu()") { icu4s_transliterator value = { icu4s_translit_70125350 }; return value; }
+extern const char icu4s_translit_082b8672[];   // Any-Thaa
+static inline icu4s_transliterator icu4s_translit_082b8672_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyThaa()") { icu4s_transliterator value = { icu4s_translit_082b8672 }; return value; }
+extern const char icu4s_translit_2cfbf22f[];   // Any-Thaana
+static inline icu4s_transliterator icu4s_translit_2cfbf22f_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyThaana()") { icu4s_transliterator value = { icu4s_translit_2cfbf22f }; return value; }
+extern const char icu4s_translit_102b930a[];   // Any-Thai
+static inline icu4s_transliterator icu4s_translit_102b930a_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyThai()") { icu4s_transliterator value = { icu4s_translit_102b930a }; return value; }
+extern const char icu4s_translit_220d5e56[];   // Any-Title
+static inline icu4s_transliterator icu4s_translit_220d5e56_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyTitle()") { icu4s_transliterator value = { icu4s_translit_220d5e56 }; return value; }
+extern const char icu4s_translit_53bcf2bc[];   // Any-Upper
+static inline icu4s_transliterator icu4s_translit_53bcf2bc_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyUpper()") { icu4s_transliterator value = { icu4s_translit_53bcf2bc }; return value; }
+extern const char icu4s_translit_4aee329a[];   // Any-am
+static inline icu4s_transliterator icu4s_translit_4aee329a_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyAm()") { icu4s_transliterator value = { icu4s_translit_4aee329a }; return value; }
+extern const char icu4s_translit_161f0659[];   // Any-am_Brai
+static inline icu4s_transliterator icu4s_translit_161f0659_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyAmBrai()") { icu4s_transliterator value = { icu4s_translit_161f0659 }; return value; }
+extern const char icu4s_translit_58968916[];   // Any-am_Ethi/Geminate
+static inline icu4s_transliterator icu4s_translit_58968916_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyAmEthiGeminate()") { icu4s_transliterator value = { icu4s_translit_58968916 }; return value; }
+extern const char icu4s_translit_20890372[];   // Any-am_FONIPA
+static inline icu4s_transliterator icu4s_translit_20890372_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyAmFONIPA()") { icu4s_transliterator value = { icu4s_translit_20890372 }; return value; }
+extern const char icu4s_translit_33035916[];   // Any-am_Latn/BGN
+static inline icu4s_transliterator icu4s_translit_33035916_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyAmLatnBGN()") { icu4s_transliterator value = { icu4s_translit_33035916 }; return value; }
+extern const char icu4s_translit_2dee04f3[];   // Any-ar
+static inline icu4s_transliterator icu4s_translit_2dee04f3_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyAr()") { icu4s_transliterator value = { icu4s_translit_2dee04f3 }; return value; }
+extern const char icu4s_translit_2e9141c1[];   // Any-ar_Latn/BGN
+static inline icu4s_transliterator icu4s_translit_2e9141c1_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyArLatnBGN()") { icu4s_transliterator value = { icu4s_translit_2e9141c1 }; return value; }
+extern const char icu4s_translit_61b24abb[];   // Any-az/BGN
+static inline icu4s_transliterator icu4s_translit_61b24abb_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyAzBGN()") { icu4s_transliterator value = { icu4s_translit_61b24abb }; return value; }
+extern const char icu4s_translit_0d58cb83[];   // Any-be_Latn/BGN
+static inline icu4s_transliterator icu4s_translit_0d58cb83_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyBeLatnBGN()") { icu4s_transliterator value = { icu4s_translit_0d58cb83 }; return value; }
+extern const char icu4s_translit_48f243a1[];   // Any-bg_Latn/BGN
+static inline icu4s_transliterator icu4s_translit_48f243a1_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyBgLatnBGN()") { icu4s_transliterator value = { icu4s_translit_48f243a1 }; return value; }
+extern const char icu4s_translit_6cae4e1e[];   // Any-blt_FONIPA
+static inline icu4s_transliterator icu4s_translit_6cae4e1e_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyBltFONIPA()") { icu4s_transliterator value = { icu4s_translit_6cae4e1e }; return value; }
+extern const char icu4s_translit_78f9ffa1[];   // Any-byn_Ethi/Tekie_Alibekit
+static inline icu4s_transliterator icu4s_translit_78f9ffa1_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyBynEthiTekieAlibekit()") { icu4s_transliterator value = { icu4s_translit_78f9ffa1 }; return value; }
+extern const char icu4s_translit_4431771f[];   // Any-byn_Ethi/Xaleget
+static inline icu4s_transliterator icu4s_translit_4431771f_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyBynEthiXaleget()") { icu4s_transliterator value = { icu4s_translit_4431771f }; return value; }
+extern const char icu4s_translit_54c30b74[];   // Any-byn_Latn/Tekie_Alibekit
+static inline icu4s_transliterator icu4s_translit_54c30b74_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyBynLatnTekieAlibekit()") { icu4s_transliterator value = { icu4s_translit_54c30b74 }; return value; }
+extern const char icu4s_translit_467dfa80[];   // Any-byn_Latn/Xaleget
+static inline icu4s_transliterator icu4s_translit_467dfa80_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyBynLatnXaleget()") { icu4s_transliterator value = { icu4s_translit_467dfa80 }; return value; }
+extern const char icu4s_translit_73613045[];   // Any-ch_FONIPA
+static inline icu4s_transliterator icu4s_translit_73613045_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyChFONIPA()") { icu4s_transliterator value = { icu4s_translit_73613045 }; return value; }
+extern const char icu4s_translit_27f942a3[];   // Any-chr
+static inline icu4s_transliterator icu4s_translit_27f942a3_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyChr()") { icu4s_transliterator value = { icu4s_translit_27f942a3 }; return value; }
+extern const char icu4s_translit_4872ea65[];   // Any-chr_FONIPA
+static inline icu4s_transliterator icu4s_translit_4872ea65_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyChrFONIPA()") { icu4s_transliterator value = { icu4s_translit_4872ea65 }; return value; }
+extern const char icu4s_translit_3625415e[];   // Any-cs_FONIPA
+static inline icu4s_transliterator icu4s_translit_3625415e_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyCsFONIPA()") { icu4s_transliterator value = { icu4s_translit_3625415e }; return value; }
+extern const char icu4s_translit_22460ca4[];   // Any-cy_FONIPA
+static inline icu4s_transliterator icu4s_translit_22460ca4_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyCyFONIPA()") { icu4s_transliterator value = { icu4s_translit_22460ca4 }; return value; }
+extern const char icu4s_translit_4e50b463[];   // Any-dsb_FONIPA
+static inline icu4s_transliterator icu4s_translit_4e50b463_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyDsbFONIPA()") { icu4s_transliterator value = { icu4s_translit_4e50b463 }; return value; }
+extern const char icu4s_translit_62057caa[];   // Any-dv_Latn/BGN
+static inline icu4s_transliterator icu4s_translit_62057caa_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyDvLatnBGN()") { icu4s_transliterator value = { icu4s_translit_62057caa }; return value; }
+extern const char icu4s_translit_092c8933[];   // Any-el_Latn/BGN
+static inline icu4s_transliterator icu4s_translit_092c8933_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyElLatnBGN()") { icu4s_transliterator value = { icu4s_translit_092c8933 }; return value; }
+extern const char icu4s_translit_67d48654[];   // Any-eo_FONIPA
+static inline icu4s_transliterator icu4s_translit_67d48654_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyEoFONIPA()") { icu4s_transliterator value = { icu4s_translit_67d48654 }; return value; }
+extern const char icu4s_translit_7a480be7[];   // Any-es_419_FONIPA
+static inline icu4s_transliterator icu4s_translit_7a480be7_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyEs419FONIPA()") { icu4s_transliterator value = { icu4s_translit_7a480be7 }; return value; }
+extern const char icu4s_translit_375608f0[];   // Any-es_FONIPA
+static inline icu4s_transliterator icu4s_translit_375608f0_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyEsFONIPA()") { icu4s_transliterator value = { icu4s_translit_375608f0 }; return value; }
+extern const char icu4s_translit_3efaeba9[];   // Any-fa
+static inline icu4s_transliterator icu4s_translit_3efaeba9_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyFa()") { icu4s_transliterator value = { icu4s_translit_3efaeba9 }; return value; }
+extern const char icu4s_translit_693291b7[];   // Any-fa_FONIPA
+static inline icu4s_transliterator icu4s_translit_693291b7_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyFaFONIPA()") { icu4s_transliterator value = { icu4s_translit_693291b7 }; return value; }
+extern const char icu4s_translit_29ce8393[];   // Any-fa_Latn/BGN
+static inline icu4s_transliterator icu4s_translit_29ce8393_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyFaLatnBGN()") { icu4s_transliterator value = { icu4s_translit_29ce8393 }; return value; }
+extern const char icu4s_translit_69d8905c[];   // Any-gz_Ethi
+static inline icu4s_transliterator icu4s_translit_69d8905c_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyGzEthi()") { icu4s_transliterator value = { icu4s_translit_69d8905c }; return value; }
+extern const char icu4s_translit_034b35f9[];   // Any-ha_NE
+static inline icu4s_transliterator icu4s_translit_034b35f9_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyHaNE()") { icu4s_transliterator value = { icu4s_translit_034b35f9 }; return value; }
+extern const char icu4s_translit_55ac08b5[];   // Any-he_Latn/BGN
+static inline icu4s_transliterator icu4s_translit_55ac08b5_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyHeLatnBGN()") { icu4s_transliterator value = { icu4s_translit_55ac08b5 }; return value; }
+extern const char icu4s_translit_1a6c8c0c[];   // Any-hy_AREVMDA_FONIPA
+static inline icu4s_transliterator icu4s_translit_1a6c8c0c_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyHyAREVMDAFONIPA()") { icu4s_transliterator value = { icu4s_translit_1a6c8c0c }; return value; }
+extern const char icu4s_translit_34e6ee95[];   // Any-hy_FONIPA
+static inline icu4s_transliterator icu4s_translit_34e6ee95_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyHyFONIPA()") { icu4s_transliterator value = { icu4s_translit_34e6ee95 }; return value; }
+extern const char icu4s_translit_42c124c1[];   // Any-hy_Latn/BGN
+static inline icu4s_transliterator icu4s_translit_42c124c1_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyHyLatnBGN()") { icu4s_transliterator value = { icu4s_translit_42c124c1 }; return value; }
+extern const char icu4s_translit_192cfade[];   // Any-ia_FONIPA
+static inline icu4s_transliterator icu4s_translit_192cfade_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyIaFONIPA()") { icu4s_transliterator value = { icu4s_translit_192cfade }; return value; }
+extern const char icu4s_translit_7d091f58[];   // Any-ka_Latn/BGN
+static inline icu4s_transliterator icu4s_translit_7d091f58_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyKaLatnBGN()") { icu4s_transliterator value = { icu4s_translit_7d091f58 }; return value; }
+extern const char icu4s_translit_39cff81c[];   // Any-ka_Latn/BGN_1981
+static inline icu4s_transliterator icu4s_translit_39cff81c_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyKaLatnBGN1981()") { icu4s_transliterator value = { icu4s_translit_39cff81c }; return value; }
+extern const char icu4s_translit_29b4334e[];   // Any-kk_FONIPA
+static inline icu4s_transliterator icu4s_translit_29b4334e_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyKkFONIPA()") { icu4s_transliterator value = { icu4s_translit_29b4334e }; return value; }
+extern const char icu4s_translit_76355faa[];   // Any-kk_Latn/BGN
+static inline icu4s_transliterator icu4s_translit_76355faa_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyKkLatnBGN()") { icu4s_transliterator value = { icu4s_translit_76355faa }; return value; }
+extern const char icu4s_translit_2d3383ac[];   // Any-ky_FONIPA
+static inline icu4s_transliterator icu4s_translit_2d3383ac_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyKyFONIPA()") { icu4s_transliterator value = { icu4s_translit_2d3383ac }; return value; }
+extern const char icu4s_translit_46778000[];   // Any-ky_Latn/BGN
+static inline icu4s_transliterator icu4s_translit_46778000_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyKyLatnBGN()") { icu4s_transliterator value = { icu4s_translit_46778000 }; return value; }
+extern const char icu4s_translit_3a270519[];   // Any-la_FONIPA
+static inline icu4s_transliterator icu4s_translit_3a270519_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyLaFONIPA()") { icu4s_transliterator value = { icu4s_translit_3a270519 }; return value; }
+extern const char icu4s_translit_01f2479c[];   // Any-mk_Latn/BGN
+static inline icu4s_transliterator icu4s_translit_01f2479c_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyMkLatnBGN()") { icu4s_transliterator value = { icu4s_translit_01f2479c }; return value; }
+extern const char icu4s_translit_105bb649[];   // Any-mn_Latn/BGN
+static inline icu4s_transliterator icu4s_translit_105bb649_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyMnLatnBGN()") { icu4s_transliterator value = { icu4s_translit_105bb649 }; return value; }
+extern const char icu4s_translit_0711b216[];   // Any-mn_Latn/MNS
+static inline icu4s_transliterator icu4s_translit_0711b216_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyMnLatnMNS()") { icu4s_transliterator value = { icu4s_translit_0711b216 }; return value; }
+extern const char icu4s_translit_3f0c34ca[];   // Any-my
+static inline icu4s_transliterator icu4s_translit_3f0c34ca_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyMy()") { icu4s_transliterator value = { icu4s_translit_3f0c34ca }; return value; }
+extern const char icu4s_translit_2340ac42[];   // Any-my_FONIPA
+static inline icu4s_transliterator icu4s_translit_2340ac42_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyMyFONIPA()") { icu4s_transliterator value = { icu4s_translit_2340ac42 }; return value; }
+extern const char icu4s_translit_455ca9ce[];   // Any-my_Latn
+static inline icu4s_transliterator icu4s_translit_455ca9ce_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyMyLatn()") { icu4s_transliterator value = { icu4s_translit_455ca9ce }; return value; }
+extern const char icu4s_translit_68a15580[];   // Any-nv_FONIPA
+static inline icu4s_transliterator icu4s_translit_68a15580_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyNvFONIPA()") { icu4s_transliterator value = { icu4s_translit_68a15580 }; return value; }
+extern const char icu4s_translit_2b398be0[];   // Any-pl_FONIPA
+static inline icu4s_transliterator icu4s_translit_2b398be0_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyPlFONIPA()") { icu4s_transliterator value = { icu4s_translit_2b398be0 }; return value; }
+extern const char icu4s_translit_35b89183[];   // Any-ps_Latn/BGN
+static inline icu4s_transliterator icu4s_translit_35b89183_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyPsLatnBGN()") { icu4s_transliterator value = { icu4s_translit_35b89183 }; return value; }
+extern const char icu4s_translit_76c25610[];   // Any-rm_FONIPA_SURSILV
+static inline icu4s_transliterator icu4s_translit_76c25610_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyRmFONIPASURSILV()") { icu4s_transliterator value = { icu4s_translit_76c25610 }; return value; }
+extern const char icu4s_translit_0f9e66ad[];   // Any-ro_FONIPA
+static inline icu4s_transliterator icu4s_translit_0f9e66ad_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyRoFONIPA()") { icu4s_transliterator value = { icu4s_translit_0f9e66ad }; return value; }
+extern const char icu4s_translit_3318edd9[];   // Any-ru
+static inline icu4s_transliterator icu4s_translit_3318edd9_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyRu()") { icu4s_transliterator value = { icu4s_translit_3318edd9 }; return value; }
+extern const char icu4s_translit_745ac7e3[];   // Any-ru_Latn/BGN
+static inline icu4s_transliterator icu4s_translit_745ac7e3_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyRuLatnBGN()") { icu4s_transliterator value = { icu4s_translit_745ac7e3 }; return value; }
+extern const char icu4s_translit_19e37730[];   // Any-sat_FONIPA
+static inline icu4s_transliterator icu4s_translit_19e37730_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anySatFONIPA()") { icu4s_transliterator value = { icu4s_translit_19e37730 }; return value; }
+extern const char icu4s_translit_1b48effd[];   // Any-sgw_Ethi/Gurage_2013
+static inline icu4s_transliterator icu4s_translit_1b48effd_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anySgwEthiGurage2013()") { icu4s_transliterator value = { icu4s_translit_1b48effd }; return value; }
+extern const char icu4s_translit_335442e4[];   // Any-si_FONIPA
+static inline icu4s_transliterator icu4s_translit_335442e4_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anySiFONIPA()") { icu4s_transliterator value = { icu4s_translit_335442e4 }; return value; }
+extern const char icu4s_translit_3fa12038[];   // Any-si_Latn
+static inline icu4s_transliterator icu4s_translit_3fa12038_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anySiLatn()") { icu4s_transliterator value = { icu4s_translit_3fa12038 }; return value; }
+extern const char icu4s_translit_667c12b6[];   // Any-sk_FONIPA
+static inline icu4s_transliterator icu4s_translit_667c12b6_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anySkFONIPA()") { icu4s_transliterator value = { icu4s_translit_667c12b6 }; return value; }
+extern const char icu4s_translit_02a8180b[];   // Any-sr_Latn/BGN
+static inline icu4s_transliterator icu4s_translit_02a8180b_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anySrLatnBGN()") { icu4s_transliterator value = { icu4s_translit_02a8180b }; return value; }
+extern const char icu4s_translit_672dbed1[];   // Any-ta_FONIPA
+static inline icu4s_transliterator icu4s_translit_672dbed1_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyTaFONIPA()") { icu4s_transliterator value = { icu4s_translit_672dbed1 }; return value; }
+extern const char icu4s_translit_0726b2b5[];   // Any-tk/BGN
+static inline icu4s_transliterator icu4s_translit_0726b2b5_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyTkBGN()") { icu4s_transliterator value = { icu4s_translit_0726b2b5 }; return value; }
+extern const char icu4s_translit_7762096c[];   // Any-ug_FONIPA
+static inline icu4s_transliterator icu4s_translit_7762096c_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyUgFONIPA()") { icu4s_transliterator value = { icu4s_translit_7762096c }; return value; }
+extern const char icu4s_translit_6086e4f4[];   // Any-uk_Latn/BGN
+static inline icu4s_transliterator icu4s_translit_6086e4f4_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyUkLatnBGN()") { icu4s_transliterator value = { icu4s_translit_6086e4f4 }; return value; }
+extern const char icu4s_translit_693e89ab[];   // Any-und_FONIPA
+static inline icu4s_transliterator icu4s_translit_693e89ab_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyUndFONIPA()") { icu4s_transliterator value = { icu4s_translit_693e89ab }; return value; }
+extern const char icu4s_translit_44a58ac6[];   // Any-und_FONXSAMP
+static inline icu4s_transliterator icu4s_translit_44a58ac6_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyUndFONXSAMP()") { icu4s_transliterator value = { icu4s_translit_44a58ac6 }; return value; }
+extern const char icu4s_translit_461fc787[];   // Any-ur
+static inline icu4s_transliterator icu4s_translit_461fc787_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyUr()") { icu4s_transliterator value = { icu4s_translit_461fc787 }; return value; }
+extern const char icu4s_translit_55e96967[];   // Any-uz/BGN
+static inline icu4s_transliterator icu4s_translit_55e96967_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyUzBGN()") { icu4s_transliterator value = { icu4s_translit_55e96967 }; return value; }
+extern const char icu4s_translit_673f295e[];   // Any-uz_Cyrl
+static inline icu4s_transliterator icu4s_translit_673f295e_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyUzCyrl()") { icu4s_transliterator value = { icu4s_translit_673f295e }; return value; }
+extern const char icu4s_translit_2bf7aa9d[];   // Any-uz_Latn
+static inline icu4s_transliterator icu4s_translit_2bf7aa9d_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyUzLatn()") { icu4s_transliterator value = { icu4s_translit_2bf7aa9d }; return value; }
+extern const char icu4s_translit_3e3e1aba[];   // Any-vec_FONIPA
+static inline icu4s_transliterator icu4s_translit_3e3e1aba_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyVecFONIPA()") { icu4s_transliterator value = { icu4s_translit_3e3e1aba }; return value; }
+extern const char icu4s_translit_08701684[];   // Any-xh_FONIPA
+static inline icu4s_transliterator icu4s_translit_08701684_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyXhFONIPA()") { icu4s_transliterator value = { icu4s_translit_08701684 }; return value; }
+extern const char icu4s_translit_60755971[];   // Any-yo_BJ
+static inline icu4s_transliterator icu4s_translit_60755971_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyYoBJ()") { icu4s_transliterator value = { icu4s_translit_60755971 }; return value; }
+extern const char icu4s_translit_2e2c6db2[];   // Any-zh
+static inline icu4s_transliterator icu4s_translit_2e2c6db2_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyZh()") { icu4s_transliterator value = { icu4s_translit_2e2c6db2 }; return value; }
+extern const char icu4s_translit_637d1e7f[];   // Any-zu_FONIPA
+static inline icu4s_transliterator icu4s_translit_637d1e7f_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.anyZuFONIPA()") { icu4s_transliterator value = { icu4s_translit_637d1e7f }; return value; }
+extern const char icu4s_translit_6b7e8001[];   // Arab-Latn
+static inline icu4s_transliterator icu4s_translit_6b7e8001_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.arabLatn()") { icu4s_transliterator value = { icu4s_translit_6b7e8001 }; return value; }
+extern const char icu4s_translit_6c095d5e[];   // Arabic-Latin
+static inline icu4s_transliterator icu4s_translit_6c095d5e_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.arabicLatin()") { icu4s_transliterator value = { icu4s_translit_6c095d5e }; return value; }
+extern const char icu4s_translit_02aa49f6[];   // Arabic-Latin/BGN
+static inline icu4s_transliterator icu4s_translit_02aa49f6_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.arabicLatinBGN()") { icu4s_transliterator value = { icu4s_translit_02aa49f6 }; return value; }
+extern const char icu4s_translit_01205a99[];   // Armenian-Latin
+static inline icu4s_transliterator icu4s_translit_01205a99_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.armenianLatin()") { icu4s_transliterator value = { icu4s_translit_01205a99 }; return value; }
+extern const char icu4s_translit_49d722b1[];   // Armenian-Latin/BGN
+static inline icu4s_transliterator icu4s_translit_49d722b1_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.armenianLatinBGN()") { icu4s_transliterator value = { icu4s_translit_49d722b1 }; return value; }
+extern const char icu4s_translit_4d382b29[];   // Armn-Latn
+static inline icu4s_transliterator icu4s_translit_4d382b29_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.armnLatn()") { icu4s_transliterator value = { icu4s_translit_4d382b29 }; return value; }
+extern const char icu4s_translit_40ec8198[];   // Azerbaijani-Latin/BGN
+static inline icu4s_transliterator icu4s_translit_40ec8198_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.azerbaijaniLatinBGN()") { icu4s_transliterator value = { icu4s_translit_40ec8198 }; return value; }
+extern const char icu4s_translit_0e4420ea[];   // Belarusian-Latin/BGN
+static inline icu4s_transliterator icu4s_translit_0e4420ea_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.belarusianLatinBGN()") { icu4s_transliterator value = { icu4s_translit_0e4420ea }; return value; }
+extern const char icu4s_translit_6836c182[];   // Beng-Arab
+static inline icu4s_transliterator icu4s_translit_6836c182_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.bengArab()") { icu4s_transliterator value = { icu4s_translit_6836c182 }; return value; }
+extern const char icu4s_translit_3831919c[];   // Beng-Deva
+static inline icu4s_transliterator icu4s_translit_3831919c_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.bengDeva()") { icu4s_transliterator value = { icu4s_translit_3831919c }; return value; }
+extern const char icu4s_translit_41ea5a66[];   // Beng-Gujr
+static inline icu4s_transliterator icu4s_translit_41ea5a66_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.bengGujr()") { icu4s_transliterator value = { icu4s_translit_41ea5a66 }; return value; }
+extern const char icu4s_translit_54d6f097[];   // Beng-Guru
+static inline icu4s_transliterator icu4s_translit_54d6f097_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.bengGuru()") { icu4s_transliterator value = { icu4s_translit_54d6f097 }; return value; }
+extern const char icu4s_translit_0e2f04ac[];   // Beng-Knda
+static inline icu4s_transliterator icu4s_translit_0e2f04ac_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.bengKnda()") { icu4s_transliterator value = { icu4s_translit_0e2f04ac }; return value; }
+extern const char icu4s_translit_01514ab7[];   // Beng-Latn
+static inline icu4s_transliterator icu4s_translit_01514ab7_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.bengLatn()") { icu4s_transliterator value = { icu4s_translit_01514ab7 }; return value; }
+extern const char icu4s_translit_1bf00ebd[];   // Beng-Mlym
+static inline icu4s_transliterator icu4s_translit_1bf00ebd_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.bengMlym()") { icu4s_transliterator value = { icu4s_translit_1bf00ebd }; return value; }
+extern const char icu4s_translit_191c47cd[];   // Beng-Orya
+static inline icu4s_transliterator icu4s_translit_191c47cd_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.bengOrya()") { icu4s_transliterator value = { icu4s_translit_191c47cd }; return value; }
+extern const char icu4s_translit_1f1c6d74[];   // Beng-Taml
+static inline icu4s_transliterator icu4s_translit_1f1c6d74_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.bengTaml()") { icu4s_transliterator value = { icu4s_translit_1f1c6d74 }; return value; }
+extern const char icu4s_translit_578327f6[];   // Beng-Telu
+static inline icu4s_transliterator icu4s_translit_578327f6_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.bengTelu()") { icu4s_transliterator value = { icu4s_translit_578327f6 }; return value; }
+extern const char icu4s_translit_673cea89[];   // Beng-ur
+static inline icu4s_transliterator icu4s_translit_673cea89_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.bengUr()") { icu4s_transliterator value = { icu4s_translit_673cea89 }; return value; }
+extern const char icu4s_translit_4586fc20[];   // Bengali-Arabic
+static inline icu4s_transliterator icu4s_translit_4586fc20_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.bengaliArabic()") { icu4s_transliterator value = { icu4s_translit_4586fc20 }; return value; }
+extern const char icu4s_translit_698b2e3a[];   // Bengali-Devanagari
+static inline icu4s_transliterator icu4s_translit_698b2e3a_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.bengaliDevanagari()") { icu4s_transliterator value = { icu4s_translit_698b2e3a }; return value; }
+extern const char icu4s_translit_61fcee9f[];   // Bengali-Gujarati
+static inline icu4s_transliterator icu4s_translit_61fcee9f_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.bengaliGujarati()") { icu4s_transliterator value = { icu4s_translit_61fcee9f }; return value; }
+extern const char icu4s_translit_3c0a2746[];   // Bengali-Gurmukhi
+static inline icu4s_transliterator icu4s_translit_3c0a2746_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.bengaliGurmukhi()") { icu4s_transliterator value = { icu4s_translit_3c0a2746 }; return value; }
+extern const char icu4s_translit_4cbccc94[];   // Bengali-Kannada
+static inline icu4s_transliterator icu4s_translit_4cbccc94_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.bengaliKannada()") { icu4s_transliterator value = { icu4s_translit_4cbccc94 }; return value; }
+extern const char icu4s_translit_4bf6a10e[];   // Bengali-Latin
+static inline icu4s_transliterator icu4s_translit_4bf6a10e_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.bengaliLatin()") { icu4s_transliterator value = { icu4s_translit_4bf6a10e }; return value; }
+extern const char icu4s_translit_40157067[];   // Bengali-Malayalam
+static inline icu4s_transliterator icu4s_translit_40157067_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.bengaliMalayalam()") { icu4s_transliterator value = { icu4s_translit_40157067 }; return value; }
+extern const char icu4s_translit_1c981ed6[];   // Bengali-Oriya
+static inline icu4s_transliterator icu4s_translit_1c981ed6_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.bengaliOriya()") { icu4s_transliterator value = { icu4s_translit_1c981ed6 }; return value; }
+extern const char icu4s_translit_4994ab67[];   // Bengali-Tamil
+static inline icu4s_transliterator icu4s_translit_4994ab67_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.bengaliTamil()") { icu4s_transliterator value = { icu4s_translit_4994ab67 }; return value; }
+extern const char icu4s_translit_0412bfec[];   // Bengali-Telugu
+static inline icu4s_transliterator icu4s_translit_0412bfec_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.bengaliTelugu()") { icu4s_transliterator value = { icu4s_translit_0412bfec }; return value; }
+extern const char icu4s_translit_105d859f[];   // Bopo-Latn
+static inline icu4s_transliterator icu4s_translit_105d859f_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.bopoLatn()") { icu4s_transliterator value = { icu4s_translit_105d859f }; return value; }
+extern const char icu4s_translit_096cc2eb[];   // Bopomofo-Latin
+static inline icu4s_transliterator icu4s_translit_096cc2eb_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.bopomofoLatin()") { icu4s_transliterator value = { icu4s_translit_096cc2eb }; return value; }
+extern const char icu4s_translit_72ff6ed6[];   // Braille-Ethiopic/Amharic
+static inline icu4s_transliterator icu4s_translit_72ff6ed6_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.brailleEthiopicAmharic()") { icu4s_transliterator value = { icu4s_translit_72ff6ed6 }; return value; }
+extern const char icu4s_translit_5bfc428d[];   // Bulgarian-Latin/BGN
+static inline icu4s_transliterator icu4s_translit_5bfc428d_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.bulgarianLatinBGN()") { icu4s_transliterator value = { icu4s_translit_5bfc428d }; return value; }
+extern const char icu4s_translit_164947fb[];   // Burmese-Latin
+static inline icu4s_transliterator icu4s_translit_164947fb_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.burmeseLatin()") { icu4s_transliterator value = { icu4s_translit_164947fb }; return value; }
+extern const char icu4s_translit_52c530f3[];   // CanadianAboriginal-Latin
+static inline icu4s_transliterator icu4s_translit_52c530f3_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.canadianAboriginalLatin()") { icu4s_transliterator value = { icu4s_translit_52c530f3 }; return value; }
+extern const char icu4s_translit_458bd368[];   // Cans-Latn
+static inline icu4s_transliterator icu4s_translit_458bd368_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.cansLatn()") { icu4s_transliterator value = { icu4s_translit_458bd368 }; return value; }
+extern const char icu4s_translit_3b972efc[];   // Cyrillic-Ethiopic/Gutgarts
+static inline icu4s_transliterator icu4s_translit_3b972efc_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.cyrillicEthiopicGutgarts()") { icu4s_transliterator value = { icu4s_translit_3b972efc }; return value; }
+extern const char icu4s_translit_2d3202c3[];   // Cyrillic-Latin
+static inline icu4s_transliterator icu4s_translit_2d3202c3_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.cyrillicLatin()") { icu4s_transliterator value = { icu4s_translit_2d3202c3 }; return value; }
+extern const char icu4s_translit_6de5a89e[];   // Cyrl-Ethi/Gutgarts
+static inline icu4s_transliterator icu4s_translit_6de5a89e_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.cyrlEthiGutgarts()") { icu4s_transliterator value = { icu4s_translit_6de5a89e }; return value; }
+extern const char icu4s_translit_77dd2aaf[];   // Cyrl-Latn
+static inline icu4s_transliterator icu4s_translit_77dd2aaf_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.cyrlLatn()") { icu4s_transliterator value = { icu4s_translit_77dd2aaf }; return value; }
+extern const char icu4s_translit_785ca2b2[];   // Deva-Arab
+static inline icu4s_transliterator icu4s_translit_785ca2b2_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.devaArab()") { icu4s_transliterator value = { icu4s_translit_785ca2b2 }; return value; }
+extern const char icu4s_translit_6a220c30[];   // Deva-Beng
+static inline icu4s_transliterator icu4s_translit_6a220c30_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.devaBeng()") { icu4s_transliterator value = { icu4s_translit_6a220c30 }; return value; }
+extern const char icu4s_translit_72106df6[];   // Deva-Gujr
+static inline icu4s_transliterator icu4s_translit_72106df6_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.devaGujr()") { icu4s_transliterator value = { icu4s_translit_72106df6 }; return value; }
+extern const char icu4s_translit_054b2307[];   // Deva-Guru
+static inline icu4s_transliterator icu4s_translit_054b2307_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.devaGuru()") { icu4s_transliterator value = { icu4s_translit_054b2307 }; return value; }
+extern const char icu4s_translit_2830fdfc[];   // Deva-Knda
+static inline icu4s_transliterator icu4s_translit_2830fdfc_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.devaKnda()") { icu4s_transliterator value = { icu4s_translit_2830fdfc }; return value; }
+extern const char icu4s_translit_6f3b17e7[];   // Deva-Latn
+static inline icu4s_transliterator icu4s_translit_6f3b17e7_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.devaLatn()") { icu4s_transliterator value = { icu4s_translit_6f3b17e7 }; return value; }
+extern const char icu4s_translit_4eef0b2d[];   // Deva-Mlym
+static inline icu4s_transliterator icu4s_translit_4eef0b2d_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.devaMlym()") { icu4s_transliterator value = { icu4s_translit_4eef0b2d }; return value; }
+extern const char icu4s_translit_2991dadd[];   // Deva-Orya
+static inline icu4s_transliterator icu4s_translit_2991dadd_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.devaOrya()") { icu4s_transliterator value = { icu4s_translit_2991dadd }; return value; }
+extern const char icu4s_translit_33974e24[];   // Deva-Taml
+static inline icu4s_transliterator icu4s_translit_33974e24_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.devaTaml()") { icu4s_transliterator value = { icu4s_translit_33974e24 }; return value; }
+extern const char icu4s_translit_0bfca806[];   // Deva-Telu
+static inline icu4s_transliterator icu4s_translit_0bfca806_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.devaTelu()") { icu4s_transliterator value = { icu4s_translit_0bfca806 }; return value; }
+extern const char icu4s_translit_000ee399[];   // Deva-ur
+static inline icu4s_transliterator icu4s_translit_000ee399_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.devaUr()") { icu4s_transliterator value = { icu4s_translit_000ee399 }; return value; }
+extern const char icu4s_translit_5c4cb7c6[];   // Devanagari-Arabic
+static inline icu4s_transliterator icu4s_translit_5c4cb7c6_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.devanagariArabic()") { icu4s_transliterator value = { icu4s_translit_5c4cb7c6 }; return value; }
+extern const char icu4s_translit_79c8f7fc[];   // Devanagari-Bengali
+static inline icu4s_transliterator icu4s_translit_79c8f7fc_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.devanagariBengali()") { icu4s_transliterator value = { icu4s_translit_79c8f7fc }; return value; }
+extern const char icu4s_translit_6482e85d[];   // Devanagari-Gujarati
+static inline icu4s_transliterator icu4s_translit_6482e85d_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.devanagariGujarati()") { icu4s_transliterator value = { icu4s_translit_6482e85d }; return value; }
+extern const char icu4s_translit_6aed4a64[];   // Devanagari-Gurmukhi
+static inline icu4s_transliterator icu4s_translit_6aed4a64_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.devanagariGurmukhi()") { icu4s_transliterator value = { icu4s_translit_6aed4a64 }; return value; }
+extern const char icu4s_translit_5ff05b36[];   // Devanagari-Kannada
+static inline icu4s_transliterator icu4s_translit_5ff05b36_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.devanagariKannada()") { icu4s_transliterator value = { icu4s_translit_5ff05b36 }; return value; }
+extern const char icu4s_translit_0a16cb80[];   // Devanagari-Latin
+static inline icu4s_transliterator icu4s_translit_0a16cb80_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.devanagariLatin()") { icu4s_transliterator value = { icu4s_translit_0a16cb80 }; return value; }
+extern const char icu4s_translit_613adadd[];   // Devanagari-Malayalam
+static inline icu4s_transliterator icu4s_translit_613adadd_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.devanagariMalayalam()") { icu4s_transliterator value = { icu4s_translit_613adadd }; return value; }
+extern const char icu4s_translit_184a232c[];   // Devanagari-Oriya
+static inline icu4s_transliterator icu4s_translit_184a232c_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.devanagariOriya()") { icu4s_transliterator value = { icu4s_translit_184a232c }; return value; }
+extern const char icu4s_translit_4201f5c5[];   // Devanagari-Tamil
+static inline icu4s_transliterator icu4s_translit_4201f5c5_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.devanagariTamil()") { icu4s_transliterator value = { icu4s_translit_4201f5c5 }; return value; }
+extern const char icu4s_translit_38462c72[];   // Devanagari-Telugu
+static inline icu4s_transliterator icu4s_translit_38462c72_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.devanagariTelugu()") { icu4s_transliterator value = { icu4s_translit_38462c72 }; return value; }
+extern const char icu4s_translit_75f9e6bd[];   // Digit-Tone
+static inline icu4s_transliterator icu4s_translit_75f9e6bd_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.digitTone()") { icu4s_transliterator value = { icu4s_translit_75f9e6bd }; return value; }
+extern const char icu4s_translit_6ead0836[];   // Ethi-Cyrl/Gutgarts
+static inline icu4s_transliterator icu4s_translit_6ead0836_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.ethiCyrlGutgarts()") { icu4s_transliterator value = { icu4s_translit_6ead0836 }; return value; }
+extern const char icu4s_translit_4b65adaf[];   // Ethi-Latn
+static inline icu4s_transliterator icu4s_translit_4b65adaf_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.ethiLatn()") { icu4s_transliterator value = { icu4s_translit_4b65adaf }; return value; }
+extern const char icu4s_translit_61b41522[];   // Ethi-Latn/ALALOC
+static inline icu4s_transliterator icu4s_translit_61b41522_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.ethiLatnALALOC()") { icu4s_transliterator value = { icu4s_translit_61b41522 }; return value; }
+extern const char icu4s_translit_00573b23[];   // Ethi-Latn/ALALOC_Geminate
+static inline icu4s_transliterator icu4s_translit_00573b23_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.ethiLatnALALOCGeminate()") { icu4s_transliterator value = { icu4s_translit_00573b23 }; return value; }
+extern const char icu4s_translit_58d2e669[];   // Ethi-Latn/Aethiopi
+static inline icu4s_transliterator icu4s_translit_58d2e669_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.ethiLatnAethiopi()") { icu4s_transliterator value = { icu4s_translit_58d2e669 }; return value; }
+extern const char icu4s_translit_4a8e7abe[];   // Ethi-Latn/Aethiopi_Geminate
+static inline icu4s_transliterator icu4s_translit_4a8e7abe_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.ethiLatnAethiopiGeminate()") { icu4s_transliterator value = { icu4s_translit_4a8e7abe }; return value; }
+extern const char icu4s_translit_32528f02[];   // Ethi-Latn/Beta_Metsehaf
+static inline icu4s_transliterator icu4s_translit_32528f02_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.ethiLatnBetaMetsehaf()") { icu4s_transliterator value = { icu4s_translit_32528f02 }; return value; }
+extern const char icu4s_translit_2c2f59c3[];   // Ethi-Latn/Beta_Metsehaf_Geminate
+static inline icu4s_transliterator icu4s_translit_2c2f59c3_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.ethiLatnBetaMetsehafGeminate()") { icu4s_transliterator value = { icu4s_translit_2c2f59c3 }; return value; }
+extern const char icu4s_translit_168457d1[];   // Ethi-Latn/ES3842
+static inline icu4s_transliterator icu4s_translit_168457d1_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.ethiLatnES3842()") { icu4s_transliterator value = { icu4s_translit_168457d1 }; return value; }
+extern const char icu4s_translit_09151583[];   // Ethi-Latn/IES_JES_1964
+static inline icu4s_transliterator icu4s_translit_09151583_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.ethiLatnIESJES1964()") { icu4s_transliterator value = { icu4s_translit_09151583 }; return value; }
+extern const char icu4s_translit_359e9a48[];   // Ethi-Latn/IES_JES_1964_Geminate
+static inline icu4s_transliterator icu4s_translit_359e9a48_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.ethiLatnIESJES1964Geminate()") { icu4s_transliterator value = { icu4s_translit_359e9a48 }; return value; }
+extern const char icu4s_translit_6e46b987[];   // Ethi-Latn/Lambdin
+static inline icu4s_transliterator icu4s_translit_6e46b987_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.ethiLatnLambdin()") { icu4s_transliterator value = { icu4s_translit_6e46b987 }; return value; }
+extern const char icu4s_translit_7543a519[];   // Ethi-Latn/SERA
+static inline icu4s_transliterator icu4s_translit_7543a519_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.ethiLatnSERA()") { icu4s_transliterator value = { icu4s_translit_7543a519 }; return value; }
+extern const char icu4s_translit_6bb3ca0b[];   // Ethi-Latn/Williamson
+static inline icu4s_transliterator icu4s_translit_6bb3ca0b_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.ethiLatnWilliamson()") { icu4s_transliterator value = { icu4s_translit_6bb3ca0b }; return value; }
+extern const char icu4s_translit_48c442d7[];   // Ethi-sgw_Ethi/Gurage_2013
+static inline icu4s_transliterator icu4s_translit_48c442d7_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.ethiSgwEthiGurage2013()") { icu4s_transliterator value = { icu4s_translit_48c442d7 }; return value; }
+extern const char icu4s_translit_4f6d07f6[];   // Ethiopic-Braille/Amharic
+static inline icu4s_transliterator icu4s_translit_4f6d07f6_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.ethiopicBrailleAmharic()") { icu4s_transliterator value = { icu4s_translit_4f6d07f6 }; return value; }
+extern const char icu4s_translit_1e1ab790[];   // Ethiopic-Cyrillic/Gutgarts
+static inline icu4s_transliterator icu4s_translit_1e1ab790_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.ethiopicCyrillicGutgarts()") { icu4s_transliterator value = { icu4s_translit_1e1ab790 }; return value; }
+extern const char icu4s_translit_7b12d89e[];   // Ethiopic-Ethiopic/Gurage
+static inline icu4s_transliterator icu4s_translit_7b12d89e_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.ethiopicEthiopicGurage()") { icu4s_transliterator value = { icu4s_translit_7b12d89e }; return value; }
+extern const char icu4s_translit_60a1ebdb[];   // Ethiopic-Latin
+static inline icu4s_transliterator icu4s_translit_60a1ebdb_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.ethiopicLatin()") { icu4s_transliterator value = { icu4s_translit_60a1ebdb }; return value; }
+extern const char icu4s_translit_378166e6[];   // Ethiopic-Latin/ALALOC
+static inline icu4s_transliterator icu4s_translit_378166e6_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.ethiopicLatinALALOC()") { icu4s_transliterator value = { icu4s_translit_378166e6 }; return value; }
+extern const char icu4s_translit_3bbe25a7[];   // Ethiopic-Latin/ALALOC_Geminate
+static inline icu4s_transliterator icu4s_translit_3bbe25a7_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.ethiopicLatinALALOCGeminate()") { icu4s_transliterator value = { icu4s_translit_3bbe25a7 }; return value; }
+extern const char icu4s_translit_1e565661[];   // Ethiopic-Latin/Aethiopica
+static inline icu4s_transliterator icu4s_translit_1e565661_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.ethiopicLatinAethiopica()") { icu4s_transliterator value = { icu4s_translit_1e565661 }; return value; }
+extern const char icu4s_translit_253954c6[];   // Ethiopic-Latin/Aethiopica_Geminate
+static inline icu4s_transliterator icu4s_translit_253954c6_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.ethiopicLatinAethiopicaGeminate()") { icu4s_transliterator value = { icu4s_translit_253954c6 }; return value; }
+extern const char icu4s_translit_32091570[];   // Ethiopic-Latin/BetaMetsehaf_Geminate
+static inline icu4s_transliterator icu4s_translit_32091570_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.ethiopicLatinBetaMetsehafGeminate()") { icu4s_transliterator value = { icu4s_translit_32091570 }; return value; }
+extern const char icu4s_translit_046a0b86[];   // Ethiopic-Latin/Beta_Metsehaf
+static inline icu4s_transliterator icu4s_translit_046a0b86_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.ethiopicLatinBetaMetsehaf()") { icu4s_transliterator value = { icu4s_translit_046a0b86 }; return value; }
+extern const char icu4s_translit_4ec71d6d[];   // Ethiopic-Latin/ES3842
+static inline icu4s_transliterator icu4s_translit_4ec71d6d_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.ethiopicLatinES3842()") { icu4s_transliterator value = { icu4s_translit_4ec71d6d }; return value; }
+extern const char icu4s_translit_75c5309f[];   // Ethiopic-Latin/IES_JES_1964
+static inline icu4s_transliterator icu4s_translit_75c5309f_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.ethiopicLatinIESJES1964()") { icu4s_transliterator value = { icu4s_translit_75c5309f }; return value; }
+extern const char icu4s_translit_2600ef04[];   // Ethiopic-Latin/IES_JES_1964_Geminate
+static inline icu4s_transliterator icu4s_translit_2600ef04_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.ethiopicLatinIESJES1964Geminate()") { icu4s_transliterator value = { icu4s_translit_2600ef04 }; return value; }
+extern const char icu4s_translit_4ad0b60b[];   // Ethiopic-Latin/Lambdin
+static inline icu4s_transliterator icu4s_translit_4ad0b60b_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.ethiopicLatinLambdin()") { icu4s_transliterator value = { icu4s_translit_4ad0b60b }; return value; }
+extern const char icu4s_translit_16bbddbd[];   // Ethiopic-Latin/SERA
+static inline icu4s_transliterator icu4s_translit_16bbddbd_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.ethiopicLatinSERA()") { icu4s_transliterator value = { icu4s_translit_16bbddbd }; return value; }
+extern const char icu4s_translit_0e8b030c[];   // Ethiopic-Latin/Tekie_Alibekit
+static inline icu4s_transliterator icu4s_translit_0e8b030c_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.ethiopicLatinTekieAlibekit()") { icu4s_transliterator value = { icu4s_translit_0e8b030c }; return value; }
+extern const char icu4s_translit_00931fa7[];   // Ethiopic-Latin/Williamson
+static inline icu4s_transliterator icu4s_translit_00931fa7_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.ethiopicLatinWilliamson()") { icu4s_transliterator value = { icu4s_translit_00931fa7 }; return value; }
+extern const char icu4s_translit_704a91f8[];   // Ethiopic-Latin/Xaleget
+static inline icu4s_transliterator icu4s_translit_704a91f8_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.ethiopicLatinXaleget()") { icu4s_transliterator value = { icu4s_translit_704a91f8 }; return value; }
+extern const char icu4s_translit_69b8bbde[];   // Fullwidth-Halfwidth
+static inline icu4s_transliterator icu4s_translit_69b8bbde_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.fullwidthHalfwidth()") { icu4s_transliterator value = { icu4s_translit_69b8bbde }; return value; }
+extern const char icu4s_translit_4ee09848[];   // Geez-Ethiopic
+static inline icu4s_transliterator icu4s_translit_4ee09848_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.geezEthiopic()") { icu4s_transliterator value = { icu4s_translit_4ee09848 }; return value; }
+extern const char icu4s_translit_553ed2f3[];   // Geez-Musnad
+static inline icu4s_transliterator icu4s_translit_553ed2f3_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.geezMusnad()") { icu4s_transliterator value = { icu4s_translit_553ed2f3 }; return value; }
+extern const char icu4s_translit_7f0c0d86[];   // Geor-Latn
+static inline icu4s_transliterator icu4s_translit_7f0c0d86_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.georLatn()") { icu4s_transliterator value = { icu4s_translit_7f0c0d86 }; return value; }
+extern const char icu4s_translit_181dc43c[];   // Georgian-Latin
+static inline icu4s_transliterator icu4s_translit_181dc43c_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.georgianLatin()") { icu4s_transliterator value = { icu4s_translit_181dc43c }; return value; }
+extern const char icu4s_translit_5f869a84[];   // Georgian-Latin/BGN
+static inline icu4s_transliterator icu4s_translit_5f869a84_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.georgianLatinBGN()") { icu4s_transliterator value = { icu4s_translit_5f869a84 }; return value; }
+extern const char icu4s_translit_0380f72c[];   // Greek-Latin
+static inline icu4s_transliterator icu4s_translit_0380f72c_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.greekLatin()") { icu4s_transliterator value = { icu4s_translit_0380f72c }; return value; }
+extern const char icu4s_translit_1f3ee874[];   // Greek-Latin/BGN
+static inline icu4s_transliterator icu4s_translit_1f3ee874_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.greekLatinBGN()") { icu4s_transliterator value = { icu4s_translit_1f3ee874 }; return value; }
+extern const char icu4s_translit_72ca488b[];   // Greek-Latin/UNGEGN
+static inline icu4s_transliterator icu4s_translit_72ca488b_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.greekLatinUNGEGN()") { icu4s_transliterator value = { icu4s_translit_72ca488b }; return value; }
+extern const char icu4s_translit_53dc4f66[];   // Grek-Latn
+static inline icu4s_transliterator icu4s_translit_53dc4f66_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.grekLatn()") { icu4s_transliterator value = { icu4s_translit_53dc4f66 }; return value; }
+extern const char icu4s_translit_71657fed[];   // Grek-Latn/UNGEGN
+static inline icu4s_transliterator icu4s_translit_71657fed_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.grekLatnUNGEGN()") { icu4s_transliterator value = { icu4s_translit_71657fed }; return value; }
+extern const char icu4s_translit_0d474845[];   // Gujarati-Arabic
+static inline icu4s_transliterator icu4s_translit_0d474845_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.gujaratiArabic()") { icu4s_transliterator value = { icu4s_translit_0d474845 }; return value; }
+extern const char icu4s_translit_76dfc1fd[];   // Gujarati-Bengali
+static inline icu4s_transliterator icu4s_translit_76dfc1fd_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.gujaratiBengali()") { icu4s_transliterator value = { icu4s_translit_76dfc1fd }; return value; }
+extern const char icu4s_translit_6274087b[];   // Gujarati-Devanagari
+static inline icu4s_transliterator icu4s_translit_6274087b_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.gujaratiDevanagari()") { icu4s_transliterator value = { icu4s_translit_6274087b }; return value; }
+extern const char icu4s_translit_023e2c27[];   // Gujarati-Gurmukhi
+static inline icu4s_transliterator icu4s_translit_023e2c27_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.gujaratiGurmukhi()") { icu4s_transliterator value = { icu4s_translit_023e2c27 }; return value; }
+extern const char icu4s_translit_29868d1b[];   // Gujarati-Kannada
+static inline icu4s_transliterator icu4s_translit_29868d1b_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.gujaratiKannada()") { icu4s_transliterator value = { icu4s_translit_29868d1b }; return value; }
+extern const char icu4s_translit_0739ddfd[];   // Gujarati-Latin
+static inline icu4s_transliterator icu4s_translit_0739ddfd_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.gujaratiLatin()") { icu4s_transliterator value = { icu4s_translit_0739ddfd }; return value; }
+extern const char icu4s_translit_4df031a0[];   // Gujarati-Malayalam
+static inline icu4s_transliterator icu4s_translit_4df031a0_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.gujaratiMalayalam()") { icu4s_transliterator value = { icu4s_translit_4df031a0 }; return value; }
+extern const char icu4s_translit_42e8a55d[];   // Gujarati-Oriya
+static inline icu4s_transliterator icu4s_translit_42e8a55d_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.gujaratiOriya()") { icu4s_transliterator value = { icu4s_translit_42e8a55d }; return value; }
+extern const char icu4s_translit_35a07c48[];   // Gujarati-Tamil
+static inline icu4s_transliterator icu4s_translit_35a07c48_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.gujaratiTamil()") { icu4s_transliterator value = { icu4s_translit_35a07c48 }; return value; }
+extern const char icu4s_translit_7af93c0d[];   // Gujarati-Telugu
+static inline icu4s_transliterator icu4s_translit_7af93c0d_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.gujaratiTelugu()") { icu4s_transliterator value = { icu4s_translit_7af93c0d }; return value; }
+extern const char icu4s_translit_26870130[];   // Gujr-Arab
+static inline icu4s_transliterator icu4s_translit_26870130_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.gujrArab()") { icu4s_transliterator value = { icu4s_translit_26870130 }; return value; }
+extern const char icu4s_translit_57fbe882[];   // Gujr-Beng
+static inline icu4s_transliterator icu4s_translit_57fbe882_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.gujrBeng()") { icu4s_transliterator value = { icu4s_translit_57fbe882 }; return value; }
+extern const char icu4s_translit_08fc4e4e[];   // Gujr-Deva
+static inline icu4s_transliterator icu4s_translit_08fc4e4e_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.gujrDeva()") { icu4s_transliterator value = { icu4s_translit_08fc4e4e }; return value; }
+extern const char icu4s_translit_047a8ec5[];   // Gujr-Guru
+static inline icu4s_transliterator icu4s_translit_047a8ec5_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.gujrGuru()") { icu4s_transliterator value = { icu4s_translit_047a8ec5 }; return value; }
+extern const char icu4s_translit_2f909d72[];   // Gujr-Knda
+static inline icu4s_transliterator icu4s_translit_2f909d72_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.gujrKnda()") { icu4s_transliterator value = { icu4s_translit_2f909d72 }; return value; }
+extern const char icu4s_translit_496d5ed9[];   // Gujr-Latn
+static inline icu4s_transliterator icu4s_translit_496d5ed9_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.gujrLatn()") { icu4s_transliterator value = { icu4s_translit_496d5ed9 }; return value; }
+extern const char icu4s_translit_5fcff26b[];   // Gujr-Mlym
+static inline icu4s_transliterator icu4s_translit_5fcff26b_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.gujrMlym()") { icu4s_transliterator value = { icu4s_translit_5fcff26b }; return value; }
+extern const char icu4s_translit_377c5543[];   // Gujr-Orya
+static inline icu4s_transliterator icu4s_translit_377c5543_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.gujrOrya()") { icu4s_transliterator value = { icu4s_translit_377c5543 }; return value; }
+extern const char icu4s_translit_67ec3c42[];   // Gujr-Taml
+static inline icu4s_transliterator icu4s_translit_67ec3c42_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.gujrTaml()") { icu4s_transliterator value = { icu4s_translit_67ec3c42 }; return value; }
+extern const char icu4s_translit_118b62b4[];   // Gujr-Telu
+static inline icu4s_transliterator icu4s_translit_118b62b4_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.gujrTelu()") { icu4s_transliterator value = { icu4s_translit_118b62b4 }; return value; }
+extern const char icu4s_translit_51c772d3[];   // Gujr-ur
+static inline icu4s_transliterator icu4s_translit_51c772d3_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.gujrUr()") { icu4s_transliterator value = { icu4s_translit_51c772d3 }; return value; }
+extern const char icu4s_translit_2dad07ea[];   // Gurage-Ethiopic
+static inline icu4s_transliterator icu4s_translit_2dad07ea_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.gurageEthiopic()") { icu4s_transliterator value = { icu4s_translit_2dad07ea }; return value; }
+extern const char icu4s_translit_0e2f848a[];   // Gurmukhi-Arabic
+static inline icu4s_transliterator icu4s_translit_0e2f848a_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.gurmukhiArabic()") { icu4s_transliterator value = { icu4s_translit_0e2f848a }; return value; }
+extern const char icu4s_translit_2289e8d8[];   // Gurmukhi-Bengali
+static inline icu4s_transliterator icu4s_translit_2289e8d8_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.gurmukhiBengali()") { icu4s_transliterator value = { icu4s_translit_2289e8d8 }; return value; }
+extern const char icu4s_translit_2d692230[];   // Gurmukhi-Devanagari
+static inline icu4s_transliterator icu4s_translit_2d692230_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.gurmukhiDevanagari()") { icu4s_transliterator value = { icu4s_translit_2d692230 }; return value; }
+extern const char icu4s_translit_4b70e7a9[];   // Gurmukhi-Gujarati
+static inline icu4s_transliterator icu4s_translit_4b70e7a9_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.gurmukhiGujarati()") { icu4s_transliterator value = { icu4s_translit_4b70e7a9 }; return value; }
+extern const char icu4s_translit_30196b1a[];   // Gurmukhi-Kannada
+static inline icu4s_transliterator icu4s_translit_30196b1a_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.gurmukhiKannada()") { icu4s_transliterator value = { icu4s_translit_30196b1a }; return value; }
+extern const char icu4s_translit_4b5111e4[];   // Gurmukhi-Latin
+static inline icu4s_transliterator icu4s_translit_4b5111e4_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.gurmukhiLatin()") { icu4s_transliterator value = { icu4s_translit_4b5111e4 }; return value; }
+extern const char icu4s_translit_7c669679[];   // Gurmukhi-Malayalam
+static inline icu4s_transliterator icu4s_translit_7c669679_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.gurmukhiMalayalam()") { icu4s_transliterator value = { icu4s_translit_7c669679 }; return value; }
+extern const char icu4s_translit_52e9f720[];   // Gurmukhi-Oriya
+static inline icu4s_transliterator icu4s_translit_52e9f720_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.gurmukhiOriya()") { icu4s_transliterator value = { icu4s_translit_52e9f720 }; return value; }
+extern const char icu4s_translit_0f6fbbb9[];   // Gurmukhi-Tamil
+static inline icu4s_transliterator icu4s_translit_0f6fbbb9_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.gurmukhiTamil()") { icu4s_transliterator value = { icu4s_translit_0f6fbbb9 }; return value; }
+extern const char icu4s_translit_0d42dcd6[];   // Gurmukhi-Telugu
+static inline icu4s_transliterator icu4s_translit_0d42dcd6_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.gurmukhiTelugu()") { icu4s_transliterator value = { icu4s_translit_0d42dcd6 }; return value; }
+extern const char icu4s_translit_29d077bf[];   // Guru-Arab
+static inline icu4s_transliterator icu4s_translit_29d077bf_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.guruArab()") { icu4s_transliterator value = { icu4s_translit_29d077bf }; return value; }
+extern const char icu4s_translit_0f2c25f9[];   // Guru-Beng
+static inline icu4s_transliterator icu4s_translit_0f2c25f9_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.guruBeng()") { icu4s_transliterator value = { icu4s_translit_0f2c25f9 }; return value; }
+extern const char icu4s_translit_03bbfb99[];   // Guru-Deva
+static inline icu4s_transliterator icu4s_translit_03bbfb99_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.guruDeva()") { icu4s_transliterator value = { icu4s_translit_03bbfb99 }; return value; }
+extern const char icu4s_translit_7f79e1c3[];   // Guru-Gujr
+static inline icu4s_transliterator icu4s_translit_7f79e1c3_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.guruGujr()") { icu4s_transliterator value = { icu4s_translit_7f79e1c3 }; return value; }
+extern const char icu4s_translit_23d183a9[];   // Guru-Knda
+static inline icu4s_transliterator icu4s_translit_23d183a9_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.guruKnda()") { icu4s_transliterator value = { icu4s_translit_23d183a9 }; return value; }
+extern const char icu4s_translit_1151254a[];   // Guru-Latn
+static inline icu4s_transliterator icu4s_translit_1151254a_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.guruLatn()") { icu4s_transliterator value = { icu4s_translit_1151254a }; return value; }
+extern const char icu4s_translit_2db4cb74[];   // Guru-Mlym
+static inline icu4s_transliterator icu4s_translit_2db4cb74_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.guruMlym()") { icu4s_transliterator value = { icu4s_translit_2db4cb74 }; return value; }
+extern const char icu4s_translit_2507f640[];   // Guru-Orya
+static inline icu4s_transliterator icu4s_translit_2507f640_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.guruOrya()") { icu4s_transliterator value = { icu4s_translit_2507f640 }; return value; }
+extern const char icu4s_translit_13cf171d[];   // Guru-Taml
+static inline icu4s_transliterator icu4s_translit_13cf171d_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.guruTaml()") { icu4s_transliterator value = { icu4s_translit_13cf171d }; return value; }
+extern const char icu4s_translit_622fe413[];   // Guru-Telu
+static inline icu4s_transliterator icu4s_translit_622fe413_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.guruTelu()") { icu4s_transliterator value = { icu4s_translit_622fe413 }; return value; }
+extern const char icu4s_translit_6d883850[];   // Guru-ur
+static inline icu4s_transliterator icu4s_translit_6d883850_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.guruUr()") { icu4s_transliterator value = { icu4s_translit_6d883850 }; return value; }
+extern const char icu4s_translit_2461ab4e[];   // Halfwidth-Fullwidth
+static inline icu4s_transliterator icu4s_translit_2461ab4e_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.halfwidthFullwidth()") { icu4s_transliterator value = { icu4s_translit_2461ab4e }; return value; }
+extern const char icu4s_translit_0619f647[];   // Han-Latin
+static inline icu4s_transliterator icu4s_translit_0619f647_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.hanLatin()") { icu4s_transliterator value = { icu4s_translit_0619f647 }; return value; }
+extern const char icu4s_translit_715344b8[];   // Han-Latin/Names
+static inline icu4s_transliterator icu4s_translit_715344b8_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.hanLatinNames()") { icu4s_transliterator value = { icu4s_translit_715344b8 }; return value; }
+extern const char icu4s_translit_727f8a01[];   // Hang-Latn
+static inline icu4s_transliterator icu4s_translit_727f8a01_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.hangLatn()") { icu4s_transliterator value = { icu4s_translit_727f8a01 }; return value; }
+extern const char icu4s_translit_1774480b[];   // Hangul-Latin
+static inline icu4s_transliterator icu4s_translit_1774480b_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.hangulLatin()") { icu4s_transliterator value = { icu4s_translit_1774480b }; return value; }
+extern const char icu4s_translit_743cf617[];   // Hani-Latn
+static inline icu4s_transliterator icu4s_translit_743cf617_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.haniLatn()") { icu4s_transliterator value = { icu4s_translit_743cf617 }; return value; }
+extern const char icu4s_translit_7b33bde9[];   // Hans-Hant
+static inline icu4s_transliterator icu4s_translit_7b33bde9_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.hansHant()") { icu4s_transliterator value = { icu4s_translit_7b33bde9 }; return value; }
+extern const char icu4s_translit_05a33a55[];   // Hans-Latn
+static inline icu4s_transliterator icu4s_translit_05a33a55_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.hansLatn()") { icu4s_transliterator value = { icu4s_translit_05a33a55 }; return value; }
+extern const char icu4s_translit_65f87dc7[];   // Hant-Hans
+static inline icu4s_transliterator icu4s_translit_65f87dc7_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.hantHans()") { icu4s_transliterator value = { icu4s_translit_65f87dc7 }; return value; }
+extern const char icu4s_translit_5197cc06[];   // Hant-Latn
+static inline icu4s_transliterator icu4s_translit_5197cc06_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.hantLatn()") { icu4s_transliterator value = { icu4s_translit_5197cc06 }; return value; }
+extern const char icu4s_translit_56ec2030[];   // Hebr-Latn
+static inline icu4s_transliterator icu4s_translit_56ec2030_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.hebrLatn()") { icu4s_transliterator value = { icu4s_translit_56ec2030 }; return value; }
+extern const char icu4s_translit_375a66b5[];   // Hebrew-Latin
+static inline icu4s_transliterator icu4s_translit_375a66b5_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.hebrewLatin()") { icu4s_transliterator value = { icu4s_translit_375a66b5 }; return value; }
+extern const char icu4s_translit_5177e0f5[];   // Hebrew-Latin/BGN
+static inline icu4s_transliterator icu4s_translit_5177e0f5_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.hebrewLatinBGN()") { icu4s_transliterator value = { icu4s_translit_5177e0f5 }; return value; }
+extern const char icu4s_translit_7633972d[];   // Hex-Any
+static inline icu4s_transliterator icu4s_translit_7633972d_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.hexAny()") { icu4s_transliterator value = { icu4s_translit_7633972d }; return value; }
+extern const char icu4s_translit_2a24149f[];   // Hex-Any/C
+static inline icu4s_transliterator icu4s_translit_2a24149f_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.hexAnyC()") { icu4s_transliterator value = { icu4s_translit_2a24149f }; return value; }
+extern const char icu4s_translit_44813c1e[];   // Hex-Any/Java
+static inline icu4s_transliterator icu4s_translit_44813c1e_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.hexAnyJava()") { icu4s_transliterator value = { icu4s_translit_44813c1e }; return value; }
+extern const char icu4s_translit_63e002bb[];   // Hex-Any/Perl
+static inline icu4s_transliterator icu4s_translit_63e002bb_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.hexAnyPerl()") { icu4s_transliterator value = { icu4s_translit_63e002bb }; return value; }
+extern const char icu4s_translit_06714b11[];   // Hex-Any/Unicode
+static inline icu4s_transliterator icu4s_translit_06714b11_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.hexAnyUnicode()") { icu4s_transliterator value = { icu4s_translit_06714b11 }; return value; }
+extern const char icu4s_translit_53709f9b[];   // Hex-Any/XML
+static inline icu4s_transliterator icu4s_translit_53709f9b_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.hexAnyXML()") { icu4s_transliterator value = { icu4s_translit_53709f9b }; return value; }
+extern const char icu4s_translit_709c99ea[];   // Hex-Any/XML10
+static inline icu4s_transliterator icu4s_translit_709c99ea_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.hexAnyXML10()") { icu4s_transliterator value = { icu4s_translit_709c99ea }; return value; }
+extern const char icu4s_translit_2c284623[];   // Hira-Kana
+static inline icu4s_transliterator icu4s_translit_2c284623_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.hiraKana()") { icu4s_transliterator value = { icu4s_translit_2c284623 }; return value; }
+extern const char icu4s_translit_71843343[];   // Hira-Latn
+static inline icu4s_transliterator icu4s_translit_71843343_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.hiraLatn()") { icu4s_transliterator value = { icu4s_translit_71843343 }; return value; }
+extern const char icu4s_translit_06d0f607[];   // Hiragana-Katakana
+static inline icu4s_transliterator icu4s_translit_06d0f607_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.hiraganaKatakana()") { icu4s_transliterator value = { icu4s_translit_06d0f607 }; return value; }
+extern const char icu4s_translit_1f6884ed[];   // Hiragana-Latin
+static inline icu4s_transliterator icu4s_translit_1f6884ed_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.hiraganaLatin()") { icu4s_transliterator value = { icu4s_translit_1f6884ed }; return value; }
+extern const char icu4s_translit_2b03f746[];   // IPA-XSampa
+static inline icu4s_transliterator icu4s_translit_2b03f746_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.ipaXSampa()") { icu4s_transliterator value = { icu4s_translit_2b03f746 }; return value; }
+extern const char icu4s_translit_5aebae1f[];   // Jamo-Latin
+static inline icu4s_transliterator icu4s_translit_5aebae1f_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.jamoLatin()") { icu4s_transliterator value = { icu4s_translit_5aebae1f }; return value; }
+extern const char icu4s_translit_31d6b08a[];   // Jamo-Latn
+static inline icu4s_transliterator icu4s_translit_31d6b08a_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.jamoLatn()") { icu4s_transliterator value = { icu4s_translit_31d6b08a }; return value; }
+extern const char icu4s_translit_15b03085[];   // Kana-Hira
+static inline icu4s_transliterator icu4s_translit_15b03085_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.kanaHira()") { icu4s_transliterator value = { icu4s_translit_15b03085 }; return value; }
+extern const char icu4s_translit_20853212[];   // Kana-Latn
+static inline icu4s_transliterator icu4s_translit_20853212_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.kanaLatn()") { icu4s_transliterator value = { icu4s_translit_20853212 }; return value; }
+extern const char icu4s_translit_486f4b6e[];   // Kannada-Arabic
+static inline icu4s_transliterator icu4s_translit_486f4b6e_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.kannadaArabic()") { icu4s_transliterator value = { icu4s_translit_486f4b6e }; return value; }
+extern const char icu4s_translit_6965f8b4[];   // Kannada-Bengali
+static inline icu4s_transliterator icu4s_translit_6965f8b4_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.kannadaBengali()") { icu4s_transliterator value = { icu4s_translit_6965f8b4 }; return value; }
+extern const char icu4s_translit_01d6738c[];   // Kannada-Devanagari
+static inline icu4s_transliterator icu4s_translit_01d6738c_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.kannadaDevanagari()") { icu4s_transliterator value = { icu4s_translit_01d6738c }; return value; }
+extern const char icu4s_translit_65f312f5[];   // Kannada-Gujarati
+static inline icu4s_transliterator icu4s_translit_65f312f5_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.kannadaGujarati()") { icu4s_transliterator value = { icu4s_translit_65f312f5 }; return value; }
+extern const char icu4s_translit_69555abc[];   // Kannada-Gurmukhi
+static inline icu4s_transliterator icu4s_translit_69555abc_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.kannadaGurmukhi()") { icu4s_transliterator value = { icu4s_translit_69555abc }; return value; }
+extern const char icu4s_translit_60ae5898[];   // Kannada-Latin
+static inline icu4s_transliterator icu4s_translit_60ae5898_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.kannadaLatin()") { icu4s_transliterator value = { icu4s_translit_60ae5898 }; return value; }
+extern const char icu4s_translit_07bb56d5[];   // Kannada-Malayalam
+static inline icu4s_transliterator icu4s_translit_07bb56d5_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.kannadaMalayalam()") { icu4s_transliterator value = { icu4s_translit_07bb56d5 }; return value; }
+extern const char icu4s_translit_2f0d4684[];   // Kannada-Oriya
+static inline icu4s_transliterator icu4s_translit_2f0d4684_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.kannadaOriya()") { icu4s_transliterator value = { icu4s_translit_2f0d4684 }; return value; }
+extern const char icu4s_translit_469a1bdd[];   // Kannada-Tamil
+static inline icu4s_transliterator icu4s_translit_469a1bdd_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.kannadaTamil()") { icu4s_transliterator value = { icu4s_translit_469a1bdd }; return value; }
+extern const char icu4s_translit_08dc037a[];   // Kannada-Telugu
+static inline icu4s_transliterator icu4s_translit_08dc037a_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.kannadaTelugu()") { icu4s_transliterator value = { icu4s_translit_08dc037a }; return value; }
+extern const char icu4s_translit_66559881[];   // Katakana-Hiragana
+static inline icu4s_transliterator icu4s_translit_66559881_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.katakanaHiragana()") { icu4s_transliterator value = { icu4s_translit_66559881 }; return value; }
+extern const char icu4s_translit_41bec724[];   // Katakana-Latin
+static inline icu4s_transliterator icu4s_translit_41bec724_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.katakanaLatin()") { icu4s_transliterator value = { icu4s_translit_41bec724 }; return value; }
+extern const char icu4s_translit_2f3e604c[];   // Katakana-Latin/BGN
+static inline icu4s_transliterator icu4s_translit_2f3e604c_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.katakanaLatinBGN()") { icu4s_transliterator value = { icu4s_translit_2f3e604c }; return value; }
+extern const char icu4s_translit_38987b9c[];   // Kazakh-Latin/BGN
+static inline icu4s_transliterator icu4s_translit_38987b9c_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.kazakhLatinBGN()") { icu4s_transliterator value = { icu4s_translit_38987b9c }; return value; }
+extern const char icu4s_translit_59e03562[];   // Kirghiz-Latin/BGN
+static inline icu4s_transliterator icu4s_translit_59e03562_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.kirghizLatinBGN()") { icu4s_transliterator value = { icu4s_translit_59e03562 }; return value; }
+extern const char icu4s_translit_35e65c96[];   // Knda-Arab
+static inline icu4s_transliterator icu4s_translit_35e65c96_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.kndaArab()") { icu4s_transliterator value = { icu4s_translit_35e65c96 }; return value; }
+extern const char icu4s_translit_54f8d70c[];   // Knda-Beng
+static inline icu4s_transliterator icu4s_translit_54f8d70c_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.kndaBeng()") { icu4s_transliterator value = { icu4s_translit_54f8d70c }; return value; }
+extern const char icu4s_translit_16e20728[];   // Knda-Deva
+static inline icu4s_transliterator icu4s_translit_16e20728_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.kndaDeva()") { icu4s_transliterator value = { icu4s_translit_16e20728 }; return value; }
+extern const char icu4s_translit_7e2bf08a[];   // Knda-Gujr
+static inline icu4s_transliterator icu4s_translit_7e2bf08a_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.kndaGujr()") { icu4s_transliterator value = { icu4s_translit_7e2bf08a }; return value; }
+extern const char icu4s_translit_691847c3[];   // Knda-Guru
+static inline icu4s_transliterator icu4s_translit_691847c3_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.kndaGuru()") { icu4s_transliterator value = { icu4s_translit_691847c3 }; return value; }
+extern const char icu4s_translit_78ce5a03[];   // Knda-Latn
+static inline icu4s_transliterator icu4s_translit_78ce5a03_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.kndaLatn()") { icu4s_transliterator value = { icu4s_translit_78ce5a03 }; return value; }
+extern const char icu4s_translit_0c99da99[];   // Knda-Mlym
+static inline icu4s_transliterator icu4s_translit_0c99da99_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.kndaMlym()") { icu4s_transliterator value = { icu4s_translit_0c99da99 }; return value; }
+extern const char icu4s_translit_58ae19a9[];   // Knda-Orya
+static inline icu4s_transliterator icu4s_translit_58ae19a9_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.kndaOrya()") { icu4s_transliterator value = { icu4s_translit_58ae19a9 }; return value; }
+extern const char icu4s_translit_7347c210[];   // Knda-Taml
+static inline icu4s_transliterator icu4s_translit_7347c210_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.kndaTaml()") { icu4s_transliterator value = { icu4s_translit_7347c210 }; return value; }
+extern const char icu4s_translit_2497433a[];   // Knda-Telu
+static inline icu4s_transliterator icu4s_translit_2497433a_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.kndaTelu()") { icu4s_transliterator value = { icu4s_translit_2497433a }; return value; }
+extern const char icu4s_translit_2a86fd25[];   // Knda-ur
+static inline icu4s_transliterator icu4s_translit_2a86fd25_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.kndaUr()") { icu4s_transliterator value = { icu4s_translit_2a86fd25 }; return value; }
+extern const char icu4s_translit_398673ee[];   // Korean-Latin/BGN
+static inline icu4s_transliterator icu4s_translit_398673ee_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.koreanLatinBGN()") { icu4s_transliterator value = { icu4s_translit_398673ee }; return value; }
+extern const char icu4s_translit_72eaaab7[];   // Latin-ASCII
+static inline icu4s_transliterator icu4s_translit_72eaaab7_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latinASCII()") { icu4s_transliterator value = { icu4s_translit_72eaaab7 }; return value; }
+extern const char icu4s_translit_505ae258[];   // Latin-Arabic
+static inline icu4s_transliterator icu4s_translit_505ae258_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latinArabic()") { icu4s_transliterator value = { icu4s_translit_505ae258 }; return value; }
+extern const char icu4s_translit_7e43719b[];   // Latin-Armenian
+static inline icu4s_transliterator icu4s_translit_7e43719b_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latinArmenian()") { icu4s_transliterator value = { icu4s_translit_7e43719b }; return value; }
+extern const char icu4s_translit_0181b522[];   // Latin-Bengali
+static inline icu4s_transliterator icu4s_translit_0181b522_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latinBengali()") { icu4s_transliterator value = { icu4s_translit_0181b522 }; return value; }
+extern const char icu4s_translit_2bd09359[];   // Latin-Bopomofo
+static inline icu4s_transliterator icu4s_translit_2bd09359_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latinBopomofo()") { icu4s_transliterator value = { icu4s_translit_2bd09359 }; return value; }
+extern const char icu4s_translit_31f6fe75[];   // Latin-CanadianAboriginal
+static inline icu4s_transliterator icu4s_translit_31f6fe75_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latinCanadianAboriginal()") { icu4s_transliterator value = { icu4s_translit_31f6fe75 }; return value; }
+extern const char icu4s_translit_0b2bb961[];   // Latin-Cyrillic
+static inline icu4s_transliterator icu4s_translit_0b2bb961_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latinCyrillic()") { icu4s_transliterator value = { icu4s_translit_0b2bb961 }; return value; }
+extern const char icu4s_translit_6ec902c2[];   // Latin-Devanagari
+static inline icu4s_transliterator icu4s_translit_6ec902c2_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latinDevanagari()") { icu4s_transliterator value = { icu4s_translit_6ec902c2 }; return value; }
+extern const char icu4s_translit_169c78bd[];   // Latin-Ethiopic
+static inline icu4s_transliterator icu4s_translit_169c78bd_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latinEthiopic()") { icu4s_transliterator value = { icu4s_translit_169c78bd }; return value; }
+extern const char icu4s_translit_07664798[];   // Latin-Ethiopic/ALALOC
+static inline icu4s_transliterator icu4s_translit_07664798_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latinEthiopicALALOC()") { icu4s_transliterator value = { icu4s_translit_07664798 }; return value; }
+extern const char icu4s_translit_5362769b[];   // Latin-Ethiopic/Aethiopica
+static inline icu4s_transliterator icu4s_translit_5362769b_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latinEthiopicAethiopica()") { icu4s_transliterator value = { icu4s_translit_5362769b }; return value; }
+extern const char icu4s_translit_1ac5a17c[];   // Latin-Ethiopic/Beta_Metsehaf
+static inline icu4s_transliterator icu4s_translit_1ac5a17c_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latinEthiopicBetaMetsehaf()") { icu4s_transliterator value = { icu4s_translit_1ac5a17c }; return value; }
+extern const char icu4s_translit_4c9ef1e9[];   // Latin-Ethiopic/IES_JES_1964
+static inline icu4s_transliterator icu4s_translit_4c9ef1e9_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latinEthiopicIESJES1964()") { icu4s_transliterator value = { icu4s_translit_4c9ef1e9 }; return value; }
+extern const char icu4s_translit_0333eb99[];   // Latin-Ethiopic/Lambdin
+static inline icu4s_transliterator icu4s_translit_0333eb99_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latinEthiopicLambdin()") { icu4s_transliterator value = { icu4s_translit_0333eb99 }; return value; }
+extern const char icu4s_translit_312cf9ef[];   // Latin-Ethiopic/SERA
+static inline icu4s_transliterator icu4s_translit_312cf9ef_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latinEthiopicSERA()") { icu4s_transliterator value = { icu4s_translit_312cf9ef }; return value; }
+extern const char icu4s_translit_3b1485ee[];   // Latin-Ethiopic/Tekie_Alibekit
+static inline icu4s_transliterator icu4s_translit_3b1485ee_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latinEthiopicTekieAlibekit()") { icu4s_transliterator value = { icu4s_translit_3b1485ee }; return value; }
+extern const char icu4s_translit_7c49d679[];   // Latin-Ethiopic/Williamson
+static inline icu4s_transliterator icu4s_translit_7c49d679_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latinEthiopicWilliamson()") { icu4s_transliterator value = { icu4s_translit_7c49d679 }; return value; }
+extern const char icu4s_translit_7fd180be[];   // Latin-Ethiopic/Xalaget
+static inline icu4s_transliterator icu4s_translit_7fd180be_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latinEthiopicXalaget()") { icu4s_transliterator value = { icu4s_translit_7fd180be }; return value; }
+extern const char icu4s_translit_54b1f6f2[];   // Latin-Georgian
+static inline icu4s_transliterator icu4s_translit_54b1f6f2_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latinGeorgian()") { icu4s_transliterator value = { icu4s_translit_54b1f6f2 }; return value; }
+extern const char icu4s_translit_5138e270[];   // Latin-Greek
+static inline icu4s_transliterator icu4s_translit_5138e270_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latinGreek()") { icu4s_transliterator value = { icu4s_translit_5138e270 }; return value; }
+extern const char icu4s_translit_4d238dcf[];   // Latin-Greek/UNGEGN
+static inline icu4s_transliterator icu4s_translit_4d238dcf_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latinGreekUNGEGN()") { icu4s_transliterator value = { icu4s_translit_4d238dcf }; return value; }
+extern const char icu4s_translit_0f7bf667[];   // Latin-Gujarati
+static inline icu4s_transliterator icu4s_translit_0f7bf667_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latinGujarati()") { icu4s_transliterator value = { icu4s_translit_0f7bf667 }; return value; }
+extern const char icu4s_translit_16f5ea0e[];   // Latin-Gurmukhi
+static inline icu4s_transliterator icu4s_translit_16f5ea0e_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latinGurmukhi()") { icu4s_transliterator value = { icu4s_translit_16f5ea0e }; return value; }
+extern const char icu4s_translit_53bda275[];   // Latin-Hangul
+static inline icu4s_transliterator icu4s_translit_53bda275_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latinHangul()") { icu4s_transliterator value = { icu4s_translit_53bda275 }; return value; }
+extern const char icu4s_translit_464972ff[];   // Latin-Hebrew
+static inline icu4s_transliterator icu4s_translit_464972ff_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latinHebrew()") { icu4s_transliterator value = { icu4s_translit_464972ff }; return value; }
+extern const char icu4s_translit_19c709cf[];   // Latin-Hiragana
+static inline icu4s_transliterator icu4s_translit_19c709cf_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latinHiragana()") { icu4s_transliterator value = { icu4s_translit_19c709cf }; return value; }
+extern const char icu4s_translit_0ba160e1[];   // Latin-Jamo
+static inline icu4s_transliterator icu4s_translit_0ba160e1_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latinJamo()") { icu4s_transliterator value = { icu4s_translit_0ba160e1 }; return value; }
+extern const char icu4s_translit_7bfd767c[];   // Latin-Kannada
+static inline icu4s_transliterator icu4s_translit_7bfd767c_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latinKannada()") { icu4s_transliterator value = { icu4s_translit_7bfd767c }; return value; }
+extern const char icu4s_translit_40b5b47a[];   // Latin-Katakana
+static inline icu4s_transliterator icu4s_translit_40b5b47a_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latinKatakana()") { icu4s_transliterator value = { icu4s_translit_40b5b47a }; return value; }
+extern const char icu4s_translit_0585356f[];   // Latin-Malayalam
+static inline icu4s_transliterator icu4s_translit_0585356f_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latinMalayalam()") { icu4s_transliterator value = { icu4s_translit_0585356f }; return value; }
+extern const char icu4s_translit_459758ee[];   // Latin-NumericPinyin
+static inline icu4s_transliterator icu4s_translit_459758ee_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latinNumericPinyin()") { icu4s_transliterator value = { icu4s_translit_459758ee }; return value; }
+extern const char icu4s_translit_6804fb9e[];   // Latin-Oriya
+static inline icu4s_transliterator icu4s_translit_6804fb9e_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latinOriya()") { icu4s_transliterator value = { icu4s_translit_6804fb9e }; return value; }
+extern const char icu4s_translit_64e32941[];   // Latin-Russian/BGN
+static inline icu4s_transliterator icu4s_translit_64e32941_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latinRussianBGN()") { icu4s_transliterator value = { icu4s_translit_64e32941 }; return value; }
+extern const char icu4s_translit_18449949[];   // Latin-Syriac
+static inline icu4s_transliterator icu4s_translit_18449949_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latinSyriac()") { icu4s_transliterator value = { icu4s_translit_18449949 }; return value; }
+extern const char icu4s_translit_7fdc5acf[];   // Latin-Tamil
+static inline icu4s_transliterator icu4s_translit_7fdc5acf_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latinTamil()") { icu4s_transliterator value = { icu4s_translit_7fdc5acf }; return value; }
+extern const char icu4s_translit_1853e784[];   // Latin-Telugu
+static inline icu4s_transliterator icu4s_translit_1853e784_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latinTelugu()") { icu4s_transliterator value = { icu4s_translit_1853e784 }; return value; }
+extern const char icu4s_translit_6e7355e3[];   // Latin-Thaana
+static inline icu4s_transliterator icu4s_translit_6e7355e3_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latinThaana()") { icu4s_transliterator value = { icu4s_translit_6e7355e3 }; return value; }
+extern const char icu4s_translit_1de54146[];   // Latin-Thai
+static inline icu4s_transliterator icu4s_translit_1de54146_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latinThai()") { icu4s_transliterator value = { icu4s_translit_1de54146 }; return value; }
+extern const char icu4s_translit_0dfedde3[];   // Latn-Arab
+static inline icu4s_transliterator icu4s_translit_0dfedde3_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latnArab()") { icu4s_transliterator value = { icu4s_translit_0dfedde3 }; return value; }
+extern const char icu4s_translit_1a1b72db[];   // Latn-Armn
+static inline icu4s_transliterator icu4s_translit_1a1b72db_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latnArmn()") { icu4s_transliterator value = { icu4s_translit_1a1b72db }; return value; }
+extern const char icu4s_translit_794dd965[];   // Latn-Beng
+static inline icu4s_transliterator icu4s_translit_794dd965_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latnBeng()") { icu4s_transliterator value = { icu4s_translit_794dd965 }; return value; }
+extern const char icu4s_translit_3f09853d[];   // Latn-Bopo
+static inline icu4s_transliterator icu4s_translit_3f09853d_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latnBopo()") { icu4s_transliterator value = { icu4s_translit_3f09853d }; return value; }
+extern const char icu4s_translit_68b21538[];   // Latn-Cans
+static inline icu4s_transliterator icu4s_translit_68b21538_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latnCans()") { icu4s_transliterator value = { icu4s_translit_68b21538 }; return value; }
+extern const char icu4s_translit_3e66f671[];   // Latn-Cyrl
+static inline icu4s_transliterator icu4s_translit_3e66f671_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latnCyrl()") { icu4s_transliterator value = { icu4s_translit_3e66f671 }; return value; }
+extern const char icu4s_translit_2bcd7085[];   // Latn-Deva
+static inline icu4s_transliterator icu4s_translit_2bcd7085_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latnDeva()") { icu4s_transliterator value = { icu4s_translit_2bcd7085 }; return value; }
+extern const char icu4s_translit_64c17629[];   // Latn-Ethi
+static inline icu4s_transliterator icu4s_translit_64c17629_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latnEthi()") { icu4s_transliterator value = { icu4s_translit_64c17629 }; return value; }
+extern const char icu4s_translit_7ed7de5c[];   // Latn-Ethi/ALALOC
+static inline icu4s_transliterator icu4s_translit_7ed7de5c_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latnEthiALALOC()") { icu4s_transliterator value = { icu4s_translit_7ed7de5c }; return value; }
+extern const char icu4s_translit_327e239f[];   // Latn-Ethi/Aethiopi
+static inline icu4s_transliterator icu4s_translit_327e239f_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latnEthiAethiopi()") { icu4s_transliterator value = { icu4s_translit_327e239f }; return value; }
+extern const char icu4s_translit_53f12e20[];   // Latn-Ethi/Beta_Metsehaf
+static inline icu4s_transliterator icu4s_translit_53f12e20_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latnEthiBetaMetsehaf()") { icu4s_transliterator value = { icu4s_translit_53f12e20 }; return value; }
+extern const char icu4s_translit_47a7a135[];   // Latn-Ethi/IES_JES_1964
+static inline icu4s_transliterator icu4s_translit_47a7a135_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latnEthiIESJES1964()") { icu4s_transliterator value = { icu4s_translit_47a7a135 }; return value; }
+extern const char icu4s_translit_3bf4b64d[];   // Latn-Ethi/Lambdin
+static inline icu4s_transliterator icu4s_translit_3bf4b64d_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latnEthiLambdin()") { icu4s_transliterator value = { icu4s_translit_3bf4b64d }; return value; }
+extern const char icu4s_translit_2d860d63[];   // Latn-Ethi/SERA
+static inline icu4s_transliterator icu4s_translit_2d860d63_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latnEthiSERA()") { icu4s_transliterator value = { icu4s_translit_2d860d63 }; return value; }
+extern const char icu4s_translit_634134d5[];   // Latn-Ethi/Williamson
+static inline icu4s_transliterator icu4s_translit_634134d5_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latnEthiWilliamson()") { icu4s_transliterator value = { icu4s_translit_634134d5 }; return value; }
+extern const char icu4s_translit_2e798d46[];   // Latn-Geor
+static inline icu4s_transliterator icu4s_translit_2e798d46_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latnGeor()") { icu4s_transliterator value = { icu4s_translit_2e798d46 }; return value; }
+extern const char icu4s_translit_2f4da686[];   // Latn-Grek
+static inline icu4s_transliterator icu4s_translit_2f4da686_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latnGrek()") { icu4s_transliterator value = { icu4s_translit_2f4da686 }; return value; }
+extern const char icu4s_translit_69191f0d[];   // Latn-Grek/UNGEGN
+static inline icu4s_transliterator icu4s_translit_69191f0d_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latnGrekUNGEGN()") { icu4s_transliterator value = { icu4s_translit_69191f0d }; return value; }
+extern const char icu4s_translit_182d25f7[];   // Latn-Gujr
+static inline icu4s_transliterator icu4s_translit_182d25f7_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latnGujr()") { icu4s_transliterator value = { icu4s_translit_182d25f7 }; return value; }
+extern const char icu4s_translit_05693236[];   // Latn-Guru
+static inline icu4s_transliterator icu4s_translit_05693236_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latnGuru()") { icu4s_transliterator value = { icu4s_translit_05693236 }; return value; }
+extern const char icu4s_translit_101a58cb[];   // Latn-Hang
+static inline icu4s_transliterator icu4s_translit_101a58cb_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latnHang()") { icu4s_transliterator value = { icu4s_translit_101a58cb }; return value; }
+extern const char icu4s_translit_6e385904[];   // Latn-Hebr
+static inline icu4s_transliterator icu4s_translit_6e385904_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latnHebr()") { icu4s_transliterator value = { icu4s_translit_6e385904 }; return value; }
+extern const char icu4s_translit_24d768f1[];   // Latn-Hira
+static inline icu4s_transliterator icu4s_translit_24d768f1_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latnHira()") { icu4s_transliterator value = { icu4s_translit_24d768f1 }; return value; }
+extern const char icu4s_translit_6d7f9816[];   // Latn-Jamo
+static inline icu4s_transliterator icu4s_translit_6d7f9816_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latnJamo()") { icu4s_transliterator value = { icu4s_translit_6d7f9816 }; return value; }
+extern const char icu4s_translit_623fb0c6[];   // Latn-Kana
+static inline icu4s_transliterator icu4s_translit_623fb0c6_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latnKana()") { icu4s_transliterator value = { icu4s_translit_623fb0c6 }; return value; }
+extern const char icu4s_translit_1b7896bd[];   // Latn-Knda
+static inline icu4s_transliterator icu4s_translit_1b7896bd_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latnKnda()") { icu4s_transliterator value = { icu4s_translit_1b7896bd }; return value; }
+extern const char icu4s_translit_005dced0[];   // Latn-Mlym
+static inline icu4s_transliterator icu4s_translit_005dced0_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latnMlym()") { icu4s_transliterator value = { icu4s_translit_005dced0 }; return value; }
+extern const char icu4s_translit_6246492c[];   // Latn-Orya
+static inline icu4s_transliterator icu4s_translit_6246492c_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latnOrya()") { icu4s_transliterator value = { icu4s_translit_6246492c }; return value; }
+extern const char icu4s_translit_23f688bc[];   // Latn-Syrc
+static inline icu4s_transliterator icu4s_translit_23f688bc_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latnSyrc()") { icu4s_transliterator value = { icu4s_translit_23f688bc }; return value; }
+extern const char icu4s_translit_2b860059[];   // Latn-Taml
+static inline icu4s_transliterator icu4s_translit_2b860059_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latnTaml()") { icu4s_transliterator value = { icu4s_translit_2b860059 }; return value; }
+extern const char icu4s_translit_72cf93f7[];   // Latn-Telu
+static inline icu4s_transliterator icu4s_translit_72cf93f7_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latnTelu()") { icu4s_transliterator value = { icu4s_translit_72cf93f7 }; return value; }
+extern const char icu4s_translit_4c3b5915[];   // Latn-Thaa
+static inline icu4s_transliterator icu4s_translit_4c3b5915_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latnThaa()") { icu4s_transliterator value = { icu4s_translit_4c3b5915 }; return value; }
+extern const char icu4s_translit_543b65ad[];   // Latn-Thai
+static inline icu4s_transliterator icu4s_translit_543b65ad_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.latnThai()") { icu4s_transliterator value = { icu4s_translit_543b65ad }; return value; }
+extern const char icu4s_translit_5f7c116f[];   // Macedonian-Latin/BGN
+static inline icu4s_transliterator icu4s_translit_5f7c116f_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.macedonianLatinBGN()") { icu4s_transliterator value = { icu4s_translit_5f7c116f }; return value; }
+extern const char icu4s_translit_09157993[];   // Malayalam-Arabic
+static inline icu4s_transliterator icu4s_translit_09157993_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.malayalamArabic()") { icu4s_transliterator value = { icu4s_translit_09157993 }; return value; }
+extern const char icu4s_translit_6c0c429f[];   // Malayalam-Bengali
+static inline icu4s_transliterator icu4s_translit_6c0c429f_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.malayalamBengali()") { icu4s_transliterator value = { icu4s_translit_6c0c429f }; return value; }
+extern const char icu4s_translit_5aee74cd[];   // Malayalam-Devanagari
+static inline icu4s_transliterator icu4s_translit_5aee74cd_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.malayalamDevanagari()") { icu4s_transliterator value = { icu4s_translit_5aee74cd }; return value; }
+extern const char icu4s_translit_346ea400[];   // Malayalam-Gujarati
+static inline icu4s_transliterator icu4s_translit_346ea400_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.malayalamGujarati()") { icu4s_transliterator value = { icu4s_translit_346ea400 }; return value; }
+extern const char icu4s_translit_61187d7d[];   // Malayalam-Gurmukhi
+static inline icu4s_transliterator icu4s_translit_61187d7d_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.malayalamGurmukhi()") { icu4s_transliterator value = { icu4s_translit_61187d7d }; return value; }
+extern const char icu4s_translit_19783a15[];   // Malayalam-Kannada
+static inline icu4s_transliterator icu4s_translit_19783a15_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.malayalamKannada()") { icu4s_transliterator value = { icu4s_translit_19783a15 }; return value; }
+extern const char icu4s_translit_7863b15f[];   // Malayalam-Latin
+static inline icu4s_transliterator icu4s_translit_7863b15f_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.malayalamLatin()") { icu4s_transliterator value = { icu4s_translit_7863b15f }; return value; }
+extern const char icu4s_translit_5c80057b[];   // Malayalam-Oriya
+static inline icu4s_transliterator icu4s_translit_5c80057b_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.malayalamOriya()") { icu4s_transliterator value = { icu4s_translit_5c80057b }; return value; }
+extern const char icu4s_translit_31a82096[];   // Malayalam-Tamil
+static inline icu4s_transliterator icu4s_translit_31a82096_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.malayalamTamil()") { icu4s_transliterator value = { icu4s_translit_31a82096 }; return value; }
+extern const char icu4s_translit_1d39644b[];   // Malayalam-Telugu
+static inline icu4s_transliterator icu4s_translit_1d39644b_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.malayalamTelugu()") { icu4s_transliterator value = { icu4s_translit_1d39644b }; return value; }
+extern const char icu4s_translit_3025a6db[];   // Maldivian-Latin/BGN
+static inline icu4s_transliterator icu4s_translit_3025a6db_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.maldivianLatinBGN()") { icu4s_transliterator value = { icu4s_translit_3025a6db }; return value; }
+extern const char icu4s_translit_3999bb15[];   // Mlym-Arab
+static inline icu4s_transliterator icu4s_translit_3999bb15_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.mlymArab()") { icu4s_transliterator value = { icu4s_translit_3999bb15 }; return value; }
+extern const char icu4s_translit_361d49ab[];   // Mlym-Beng
+static inline icu4s_transliterator icu4s_translit_361d49ab_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.mlymBeng()") { icu4s_transliterator value = { icu4s_translit_361d49ab }; return value; }
+extern const char icu4s_translit_039db28b[];   // Mlym-Deva
+static inline icu4s_transliterator icu4s_translit_039db28b_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.mlymDeva()") { icu4s_transliterator value = { icu4s_translit_039db28b }; return value; }
+extern const char icu4s_translit_79a552fd[];   // Mlym-Gujr
+static inline icu4s_transliterator icu4s_translit_79a552fd_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.mlymGujr()") { icu4s_transliterator value = { icu4s_translit_79a552fd }; return value; }
+extern const char icu4s_translit_62b8b680[];   // Mlym-Guru
+static inline icu4s_transliterator icu4s_translit_62b8b680_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.mlymGuru()") { icu4s_transliterator value = { icu4s_translit_62b8b680 }; return value; }
+extern const char icu4s_translit_35d92cc7[];   // Mlym-Knda
+static inline icu4s_transliterator icu4s_translit_35d92cc7_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.mlymKnda()") { icu4s_transliterator value = { icu4s_translit_35d92cc7 }; return value; }
+extern const char icu4s_translit_33592a84[];   // Mlym-Latn
+static inline icu4s_transliterator icu4s_translit_33592a84_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.mlymLatn()") { icu4s_transliterator value = { icu4s_translit_33592a84 }; return value; }
+extern const char icu4s_translit_0d7dcaa6[];   // Mlym-Orya
+static inline icu4s_transliterator icu4s_translit_0d7dcaa6_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.mlymOrya()") { icu4s_transliterator value = { icu4s_translit_0d7dcaa6 }; return value; }
+extern const char icu4s_translit_4ad4192b[];   // Mlym-Taml
+static inline icu4s_transliterator icu4s_translit_4ad4192b_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.mlymTaml()") { icu4s_transliterator value = { icu4s_translit_4ad4192b }; return value; }
+extern const char icu4s_translit_2184a499[];   // Mlym-Telu
+static inline icu4s_transliterator icu4s_translit_2184a499_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.mlymTelu()") { icu4s_transliterator value = { icu4s_translit_2184a499 }; return value; }
+extern const char icu4s_translit_1a293a2a[];   // Mlym-ur
+static inline icu4s_transliterator icu4s_translit_1a293a2a_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.mlymUr()") { icu4s_transliterator value = { icu4s_translit_1a293a2a }; return value; }
+extern const char icu4s_translit_03afbb48[];   // Mongolian-Latin/BGN
+static inline icu4s_transliterator icu4s_translit_03afbb48_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.mongolianLatinBGN()") { icu4s_transliterator value = { icu4s_translit_03afbb48 }; return value; }
+extern const char icu4s_translit_098c9c2b[];   // Myanmar-Latin
+static inline icu4s_transliterator icu4s_translit_098c9c2b_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.myanmarLatin()") { icu4s_transliterator value = { icu4s_translit_098c9c2b }; return value; }
+extern const char icu4s_translit_19deefd9[];   // Name-Any
+static inline icu4s_transliterator icu4s_translit_19deefd9_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.nameAny()") { icu4s_transliterator value = { icu4s_translit_19deefd9 }; return value; }
+extern const char icu4s_translit_5b96d6ea[];   // NumericPinyin-Latin
+static inline icu4s_transliterator icu4s_translit_5b96d6ea_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.numericPinyinLatin()") { icu4s_transliterator value = { icu4s_translit_5b96d6ea }; return value; }
+extern const char icu4s_translit_23df8f15[];   // NumericPinyin-Pinyin
+static inline icu4s_transliterator icu4s_translit_23df8f15_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.numericPinyinPinyin()") { icu4s_transliterator value = { icu4s_translit_23df8f15 }; return value; }
+extern const char icu4s_translit_0b464248[];   // Oriya-Arabic
+static inline icu4s_transliterator icu4s_translit_0b464248_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.oriyaArabic()") { icu4s_transliterator value = { icu4s_translit_0b464248 }; return value; }
+extern const char icu4s_translit_0042d952[];   // Oriya-Bengali
+static inline icu4s_transliterator icu4s_translit_0042d952_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.oriyaBengali()") { icu4s_transliterator value = { icu4s_translit_0042d952 }; return value; }
+extern const char icu4s_translit_1971ab52[];   // Oriya-Devanagari
+static inline icu4s_transliterator icu4s_translit_1971ab52_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.oriyaDevanagari()") { icu4s_transliterator value = { icu4s_translit_1971ab52 }; return value; }
+extern const char icu4s_translit_417a7297[];   // Oriya-Gujarati
+static inline icu4s_transliterator icu4s_translit_417a7297_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.oriyaGujarati()") { icu4s_transliterator value = { icu4s_translit_417a7297 }; return value; }
+extern const char icu4s_translit_1fcb763e[];   // Oriya-Gurmukhi
+static inline icu4s_transliterator icu4s_translit_1fcb763e_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.oriyaGurmukhi()") { icu4s_transliterator value = { icu4s_translit_1fcb763e }; return value; }
+extern const char icu4s_translit_614918ac[];   // Oriya-Kannada
+static inline icu4s_transliterator icu4s_translit_614918ac_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.oriyaKannada()") { icu4s_transliterator value = { icu4s_translit_614918ac }; return value; }
+extern const char icu4s_translit_7331dd06[];   // Oriya-Latin
+static inline icu4s_transliterator icu4s_translit_7331dd06_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.oriyaLatin()") { icu4s_transliterator value = { icu4s_translit_7331dd06 }; return value; }
+extern const char icu4s_translit_13be06ff[];   // Oriya-Malayalam
+static inline icu4s_transliterator icu4s_translit_13be06ff_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.oriyaMalayalam()") { icu4s_transliterator value = { icu4s_translit_13be06ff }; return value; }
+extern const char icu4s_translit_0bde245f[];   // Oriya-Tamil
+static inline icu4s_transliterator icu4s_translit_0bde245f_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.oriyaTamil()") { icu4s_transliterator value = { icu4s_translit_0bde245f }; return value; }
+extern const char icu4s_translit_28895634[];   // Oriya-Telugu
+static inline icu4s_transliterator icu4s_translit_28895634_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.oriyaTelugu()") { icu4s_transliterator value = { icu4s_translit_28895634 }; return value; }
+extern const char icu4s_translit_57d26a81[];   // Orya-Arab
+static inline icu4s_transliterator icu4s_translit_57d26a81_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.oryaArab()") { icu4s_transliterator value = { icu4s_translit_57d26a81 }; return value; }
+extern const char icu4s_translit_5c5ee20f[];   // Orya-Beng
+static inline icu4s_transliterator icu4s_translit_5c5ee20f_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.oryaBeng()") { icu4s_transliterator value = { icu4s_translit_5c5ee20f }; return value; }
+extern const char icu4s_translit_2fae568f[];   // Orya-Deva
+static inline icu4s_transliterator icu4s_translit_2fae568f_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.oryaDeva()") { icu4s_transliterator value = { icu4s_translit_2fae568f }; return value; }
+extern const char icu4s_translit_7a3172a9[];   // Orya-Gujr
+static inline icu4s_transliterator icu4s_translit_7a3172a9_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.oryaGujr()") { icu4s_transliterator value = { icu4s_translit_7a3172a9 }; return value; }
+extern const char icu4s_translit_0af56344[];   // Orya-Guru
+static inline icu4s_transliterator icu4s_translit_0af56344_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.oryaGuru()") { icu4s_transliterator value = { icu4s_translit_0af56344 }; return value; }
+extern const char icu4s_translit_0125ef23[];   // Orya-Knda
+static inline icu4s_transliterator icu4s_translit_0125ef23_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.oryaKnda()") { icu4s_transliterator value = { icu4s_translit_0125ef23 }; return value; }
+extern const char icu4s_translit_486268d8[];   // Orya-Latn
+static inline icu4s_transliterator icu4s_translit_486268d8_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.oryaLatn()") { icu4s_transliterator value = { icu4s_translit_486268d8 }; return value; }
+extern const char icu4s_translit_1b38349e[];   // Orya-Mlym
+static inline icu4s_transliterator icu4s_translit_1b38349e_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.oryaMlym()") { icu4s_transliterator value = { icu4s_translit_1b38349e }; return value; }
+extern const char icu4s_translit_69e3f02f[];   // Orya-Taml
+static inline icu4s_transliterator icu4s_translit_69e3f02f_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.oryaTaml()") { icu4s_transliterator value = { icu4s_translit_69e3f02f }; return value; }
+extern const char icu4s_translit_09cca895[];   // Orya-Telu
+static inline icu4s_transliterator icu4s_translit_09cca895_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.oryaTelu()") { icu4s_transliterator value = { icu4s_translit_09cca895 }; return value; }
+extern const char icu4s_translit_1472cece[];   // Orya-ur
+static inline icu4s_transliterator icu4s_translit_1472cece_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.oryaUr()") { icu4s_transliterator value = { icu4s_translit_1472cece }; return value; }
+extern const char icu4s_translit_58ff9d1b[];   // Pashto-Latin/BGN
+static inline icu4s_transliterator icu4s_translit_58ff9d1b_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.pashtoLatinBGN()") { icu4s_transliterator value = { icu4s_translit_58ff9d1b }; return value; }
+extern const char icu4s_translit_56086f64[];   // Persian-Latin/BGN
+static inline icu4s_transliterator icu4s_translit_56086f64_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.persianLatinBGN()") { icu4s_transliterator value = { icu4s_translit_56086f64 }; return value; }
+extern const char icu4s_translit_511fe16b[];   // Pinyin-NumericPinyin
+static inline icu4s_transliterator icu4s_translit_511fe16b_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.pinyinNumericPinyin()") { icu4s_transliterator value = { icu4s_translit_511fe16b }; return value; }
+extern const char icu4s_translit_712df9c7[];   // Publishing-Any
+static inline icu4s_transliterator icu4s_translit_712df9c7_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.publishingAny()") { icu4s_transliterator value = { icu4s_translit_712df9c7 }; return value; }
+extern const char icu4s_translit_4dccdf7d[];   // Russian-Latin/BGN
+static inline icu4s_transliterator icu4s_translit_4dccdf7d_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.russianLatinBGN()") { icu4s_transliterator value = { icu4s_translit_4dccdf7d }; return value; }
+extern const char icu4s_translit_53dd41b0[];   // Sarb-gz_Ethi
+static inline icu4s_transliterator icu4s_translit_53dd41b0_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.sarbGzEthi()") { icu4s_transliterator value = { icu4s_translit_53dd41b0 }; return value; }
+extern const char icu4s_translit_3b7e0724[];   // Serbian-Latin/BGN
+static inline icu4s_transliterator icu4s_translit_3b7e0724_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.serbianLatinBGN()") { icu4s_transliterator value = { icu4s_translit_3b7e0724 }; return value; }
+extern const char icu4s_translit_1fd399eb[];   // Simplified-Traditional
+static inline icu4s_transliterator icu4s_translit_1fd399eb_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.simplifiedTraditional()") { icu4s_transliterator value = { icu4s_translit_1fd399eb }; return value; }
+extern const char icu4s_translit_085600cc[];   // Syrc-Latn
+static inline icu4s_transliterator icu4s_translit_085600cc_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.syrcLatn()") { icu4s_transliterator value = { icu4s_translit_085600cc }; return value; }
+extern const char icu4s_translit_710ad7e3[];   // Syriac-Latin
+static inline icu4s_transliterator icu4s_translit_710ad7e3_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.syriacLatin()") { icu4s_transliterator value = { icu4s_translit_710ad7e3 }; return value; }
+extern const char icu4s_translit_2814b423[];   // Tamil-Arabic
+static inline icu4s_transliterator icu4s_translit_2814b423_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.tamilArabic()") { icu4s_transliterator value = { icu4s_translit_2814b423 }; return value; }
+extern const char icu4s_translit_6c2af22f[];   // Tamil-Bengali
+static inline icu4s_transliterator icu4s_translit_6c2af22f_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.tamilBengali()") { icu4s_transliterator value = { icu4s_translit_6c2af22f }; return value; }
+extern const char icu4s_translit_617e01fd[];   // Tamil-Devanagari
+static inline icu4s_transliterator icu4s_translit_617e01fd_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.tamilDevanagari()") { icu4s_transliterator value = { icu4s_translit_617e01fd }; return value; }
+extern const char icu4s_translit_693b1190[];   // Tamil-Gujarati
+static inline icu4s_transliterator icu4s_translit_693b1190_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.tamilGujarati()") { icu4s_transliterator value = { icu4s_translit_693b1190 }; return value; }
+extern const char icu4s_translit_06158e8d[];   // Tamil-Gurmukhi
+static inline icu4s_transliterator icu4s_translit_06158e8d_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.tamilGurmukhi()") { icu4s_transliterator value = { icu4s_translit_06158e8d }; return value; }
+extern const char icu4s_translit_7a70d465[];   // Tamil-Kannada
+static inline icu4s_transliterator icu4s_translit_7a70d465_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.tamilKannada()") { icu4s_transliterator value = { icu4s_translit_7a70d465 }; return value; }
+extern const char icu4s_translit_121b908f[];   // Tamil-Latin
+static inline icu4s_transliterator icu4s_translit_121b908f_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.tamilLatin()") { icu4s_transliterator value = { icu4s_translit_121b908f }; return value; }
+extern const char icu4s_translit_40365316[];   // Tamil-Malayalam
+static inline icu4s_transliterator icu4s_translit_40365316_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.tamilMalayalam()") { icu4s_transliterator value = { icu4s_translit_40365316 }; return value; }
+extern const char icu4s_translit_5330ea4b[];   // Tamil-Oriya
+static inline icu4s_transliterator icu4s_translit_5330ea4b_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.tamilOriya()") { icu4s_transliterator value = { icu4s_translit_5330ea4b }; return value; }
+extern const char icu4s_translit_274677db[];   // Tamil-Telugu
+static inline icu4s_transliterator icu4s_translit_274677db_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.tamilTelugu()") { icu4s_transliterator value = { icu4s_translit_274677db }; return value; }
+extern const char icu4s_translit_07f7a4d2[];   // Taml-Arab
+static inline icu4s_transliterator icu4s_translit_07f7a4d2_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.tamlArab()") { icu4s_transliterator value = { icu4s_translit_07f7a4d2 }; return value; }
+extern const char icu4s_translit_7c390a50[];   // Taml-Beng
+static inline icu4s_transliterator icu4s_translit_7c390a50_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.tamlBeng()") { icu4s_transliterator value = { icu4s_translit_7c390a50 }; return value; }
+extern const char icu4s_translit_2180096c[];   // Taml-Deva
+static inline icu4s_transliterator icu4s_translit_2180096c_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.tamlDeva()") { icu4s_transliterator value = { icu4s_translit_2180096c }; return value; }
+extern const char icu4s_translit_0425d916[];   // Taml-Gujr
+static inline icu4s_transliterator icu4s_translit_0425d916_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.tamlGujr()") { icu4s_transliterator value = { icu4s_translit_0425d916 }; return value; }
+extern const char icu4s_translit_17608e27[];   // Taml-Guru
+static inline icu4s_transliterator icu4s_translit_17608e27_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.tamlGuru()") { icu4s_transliterator value = { icu4s_translit_17608e27 }; return value; }
+extern const char icu4s_translit_37cd931c[];   // Taml-Knda
+static inline icu4s_transliterator icu4s_translit_37cd931c_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.tamlKnda()") { icu4s_transliterator value = { icu4s_translit_37cd931c }; return value; }
+extern const char icu4s_translit_7ed61a07[];   // Taml-Latn
+static inline icu4s_transliterator icu4s_translit_7ed61a07_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.tamlLatn()") { icu4s_transliterator value = { icu4s_translit_7ed61a07 }; return value; }
+extern const char icu4s_translit_453d584d[];   // Taml-Mlym
+static inline icu4s_transliterator icu4s_translit_453d584d_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.tamlMlym()") { icu4s_transliterator value = { icu4s_translit_453d584d }; return value; }
+extern const char icu4s_translit_392cdcfd[];   // Taml-Orya
+static inline icu4s_transliterator icu4s_translit_392cdcfd_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.tamlOrya()") { icu4s_transliterator value = { icu4s_translit_392cdcfd }; return value; }
+extern const char icu4s_translit_1b97aa26[];   // Taml-Telu
+static inline icu4s_transliterator icu4s_translit_1b97aa26_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.tamlTelu()") { icu4s_transliterator value = { icu4s_translit_1b97aa26 }; return value; }
+extern const char icu4s_translit_774577b9[];   // Taml-ur
+static inline icu4s_transliterator icu4s_translit_774577b9_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.tamlUr()") { icu4s_transliterator value = { icu4s_translit_774577b9 }; return value; }
+extern const char icu4s_translit_6b3b5dec[];   // Telu-Arab
+static inline icu4s_transliterator icu4s_translit_6b3b5dec_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.teluArab()") { icu4s_transliterator value = { icu4s_translit_6b3b5dec }; return value; }
+extern const char icu4s_translit_66749ec6[];   // Telu-Beng
+static inline icu4s_transliterator icu4s_translit_66749ec6_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.teluBeng()") { icu4s_transliterator value = { icu4s_translit_66749ec6 }; return value; }
+extern const char icu4s_translit_2db4ad22[];   // Telu-Deva
+static inline icu4s_transliterator icu4s_translit_2db4ad22_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.teluDeva()") { icu4s_transliterator value = { icu4s_translit_2db4ad22 }; return value; }
+extern const char icu4s_translit_3de35224[];   // Telu-Gujr
+static inline icu4s_transliterator icu4s_translit_3de35224_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.teluGujr()") { icu4s_transliterator value = { icu4s_translit_3de35224 }; return value; }
+extern const char icu4s_translit_2cf6bf19[];   // Telu-Guru
+static inline icu4s_transliterator icu4s_translit_2cf6bf19_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.teluGuru()") { icu4s_transliterator value = { icu4s_translit_2cf6bf19 }; return value; }
+extern const char icu4s_translit_4f47a7ae[];   // Telu-Knda
+static inline icu4s_transliterator icu4s_translit_4f47a7ae_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.teluKnda()") { icu4s_transliterator value = { icu4s_translit_4f47a7ae }; return value; }
+extern const char icu4s_translit_5ce3c09d[];   // Telu-Latn
+static inline icu4s_transliterator icu4s_translit_5ce3c09d_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.teluLatn()") { icu4s_transliterator value = { icu4s_translit_5ce3c09d }; return value; }
+extern const char icu4s_translit_4182206f[];   // Telu-Mlym
+static inline icu4s_transliterator icu4s_translit_4182206f_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.teluMlym()") { icu4s_transliterator value = { icu4s_translit_4182206f }; return value; }
+extern const char icu4s_translit_7c54ac87[];   // Telu-Orya
+static inline icu4s_transliterator icu4s_translit_7c54ac87_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.teluOrya()") { icu4s_transliterator value = { icu4s_translit_7c54ac87 }; return value; }
+extern const char icu4s_translit_74af20a6[];   // Telu-Taml
+static inline icu4s_transliterator icu4s_translit_74af20a6_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.teluTaml()") { icu4s_transliterator value = { icu4s_translit_74af20a6 }; return value; }
+extern const char icu4s_translit_297358f7[];   // Telu-ur
+static inline icu4s_transliterator icu4s_translit_297358f7_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.teluUr()") { icu4s_transliterator value = { icu4s_translit_297358f7 }; return value; }
+extern const char icu4s_translit_3309fb98[];   // Telugu-Arabic
+static inline icu4s_transliterator icu4s_translit_3309fb98_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.teluguArabic()") { icu4s_transliterator value = { icu4s_translit_3309fb98 }; return value; }
+extern const char icu4s_translit_2f7ca562[];   // Telugu-Bengali
+static inline icu4s_transliterator icu4s_translit_2f7ca562_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.teluguBengali()") { icu4s_transliterator value = { icu4s_translit_2f7ca562 }; return value; }
+extern const char icu4s_translit_26391202[];   // Telugu-Devanagari
+static inline icu4s_transliterator icu4s_translit_26391202_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.teluguDevanagari()") { icu4s_transliterator value = { icu4s_translit_26391202 }; return value; }
+extern const char icu4s_translit_30a504a7[];   // Telugu-Gujarati
+static inline icu4s_transliterator icu4s_translit_30a504a7_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.teluguGujarati()") { icu4s_transliterator value = { icu4s_translit_30a504a7 }; return value; }
+extern const char icu4s_translit_214cac4e[];   // Telugu-Gurmukhi
+static inline icu4s_transliterator icu4s_translit_214cac4e_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.teluguGurmukhi()") { icu4s_transliterator value = { icu4s_translit_214cac4e }; return value; }
+extern const char icu4s_translit_2c2f70bc[];   // Telugu-Kannada
+static inline icu4s_transliterator icu4s_translit_2c2f70bc_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.teluguKannada()") { icu4s_transliterator value = { icu4s_translit_2c2f70bc }; return value; }
+extern const char icu4s_translit_69362a76[];   // Telugu-Latin
+static inline icu4s_transliterator icu4s_translit_69362a76_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.teluguLatin()") { icu4s_transliterator value = { icu4s_translit_69362a76 }; return value; }
+extern const char icu4s_translit_500983af[];   // Telugu-Malayalam
+static inline icu4s_transliterator icu4s_translit_500983af_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.teluguMalayalam()") { icu4s_transliterator value = { icu4s_translit_500983af }; return value; }
+extern const char icu4s_translit_31f727de[];   // Telugu-Oriya
+static inline icu4s_transliterator icu4s_translit_31f727de_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.teluguOriya()") { icu4s_transliterator value = { icu4s_translit_31f727de }; return value; }
+extern const char icu4s_translit_78866e0f[];   // Telugu-Tamil
+static inline icu4s_transliterator icu4s_translit_78866e0f_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.teluguTamil()") { icu4s_transliterator value = { icu4s_translit_78866e0f }; return value; }
+extern const char icu4s_translit_1868c50b[];   // Thaa-Latn
+static inline icu4s_transliterator icu4s_translit_1868c50b_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.thaaLatn()") { icu4s_transliterator value = { icu4s_translit_1868c50b }; return value; }
+extern const char icu4s_translit_4017cb79[];   // Thaana-Latin
+static inline icu4s_transliterator icu4s_translit_4017cb79_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.thaanaLatin()") { icu4s_transliterator value = { icu4s_translit_4017cb79 }; return value; }
+extern const char icu4s_translit_325b2ec4[];   // Thai-Latin
+static inline icu4s_transliterator icu4s_translit_325b2ec4_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.thaiLatin()") { icu4s_transliterator value = { icu4s_translit_325b2ec4 }; return value; }
+extern const char icu4s_translit_441158e3[];   // Thai-Latn
+static inline icu4s_transliterator icu4s_translit_441158e3_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.thaiLatn()") { icu4s_transliterator value = { icu4s_translit_441158e3 }; return value; }
+extern const char icu4s_translit_3bccbd79[];   // Tone-Digit
+static inline icu4s_transliterator icu4s_translit_3bccbd79_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.toneDigit()") { icu4s_transliterator value = { icu4s_translit_3bccbd79 }; return value; }
+extern const char icu4s_translit_596e9a73[];   // Traditional-Simplified
+static inline icu4s_transliterator icu4s_translit_596e9a73_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.traditionalSimplified()") { icu4s_transliterator value = { icu4s_translit_596e9a73 }; return value; }
+extern const char icu4s_translit_07773250[];   // Turkmen-Latin/BGN
+static inline icu4s_transliterator icu4s_translit_07773250_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.turkmenLatinBGN()") { icu4s_transliterator value = { icu4s_translit_07773250 }; return value; }
+extern const char icu4s_translit_050a06a2[];   // Ukrainian-Latin/BGN
+static inline icu4s_transliterator icu4s_translit_050a06a2_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.ukrainianLatinBGN()") { icu4s_transliterator value = { icu4s_translit_050a06a2 }; return value; }
+extern const char icu4s_translit_5359c7bb[];   // Uzbek-Latin/BGN
+static inline icu4s_transliterator icu4s_translit_5359c7bb_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.uzbekLatinBGN()") { icu4s_transliterator value = { icu4s_translit_5359c7bb }; return value; }
+extern const char icu4s_translit_692d1cfc[];   // XSampa-IPA
+static inline icu4s_transliterator icu4s_translit_692d1cfc_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.xSampaIPA()") { icu4s_transliterator value = { icu4s_translit_692d1cfc }; return value; }
+extern const char icu4s_translit_642e8c75[];   // Zawgyi-my
+static inline icu4s_transliterator icu4s_translit_642e8c75_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.zawgyiMy()") { icu4s_transliterator value = { icu4s_translit_642e8c75 }; return value; }
+extern const char icu4s_translit_49ff7e10[];   // am-am_FONIPA
+static inline icu4s_transliterator icu4s_translit_49ff7e10_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.amAmFONIPA()") { icu4s_transliterator value = { icu4s_translit_49ff7e10 }; return value; }
+extern const char icu4s_translit_186caa8c[];   // am-am_Latn/BGN
+static inline icu4s_transliterator icu4s_translit_186caa8c_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.amAmLatnBGN()") { icu4s_transliterator value = { icu4s_translit_186caa8c }; return value; }
+extern const char icu4s_translit_32948c69[];   // am-ar
+static inline icu4s_transliterator icu4s_translit_32948c69_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.amAr()") { icu4s_transliterator value = { icu4s_translit_32948c69 }; return value; }
+extern const char icu4s_translit_6208b741[];   // am-chr
+static inline icu4s_transliterator icu4s_translit_6208b741_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.amChr()") { icu4s_transliterator value = { icu4s_translit_6208b741 }; return value; }
+extern const char icu4s_translit_4796ec0f[];   // am-fa
+static inline icu4s_transliterator icu4s_translit_4796ec0f_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.amFa()") { icu4s_transliterator value = { icu4s_translit_4796ec0f }; return value; }
+extern const char icu4s_translit_25e8a676[];   // am_Brai-am_Ethi
+static inline icu4s_transliterator icu4s_translit_25e8a676_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.amBraiAmEthi()") { icu4s_transliterator value = { icu4s_translit_25e8a676 }; return value; }
+extern const char icu4s_translit_1e70f2be[];   // am_Ethi-am_Brai
+static inline icu4s_transliterator icu4s_translit_1e70f2be_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.amEthiAmBrai()") { icu4s_transliterator value = { icu4s_translit_1e70f2be }; return value; }
+extern const char icu4s_translit_3f1ad26b[];   // am_Ethi-am_Ethi/Geminate
+static inline icu4s_transliterator icu4s_translit_3f1ad26b_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.amEthiAmEthiGeminate()") { icu4s_transliterator value = { icu4s_translit_3f1ad26b }; return value; }
+extern const char icu4s_translit_716c0a58[];   // am_Ethi-d0_Morse
+static inline icu4s_transliterator icu4s_translit_716c0a58_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.amEthiD0Morse()") { icu4s_transliterator value = { icu4s_translit_716c0a58 }; return value; }
+extern const char icu4s_translit_0803b412[];   // am_FONIPA-am
+static inline icu4s_transliterator icu4s_translit_0803b412_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.amFONIPAAm()") { icu4s_transliterator value = { icu4s_translit_0803b412 }; return value; }
+extern const char icu4s_translit_67db8a66[];   // ar-ar_Latn/BGN
+static inline icu4s_transliterator icu4s_translit_67db8a66_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.arArLatnBGN()") { icu4s_transliterator value = { icu4s_translit_67db8a66 }; return value; }
+extern const char icu4s_translit_10fbc1e2[];   // az-Lower
+static inline icu4s_transliterator icu4s_translit_10fbc1e2_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.azLower()") { icu4s_transliterator value = { icu4s_translit_10fbc1e2 }; return value; }
+extern const char icu4s_translit_5e564591[];   // az-Title
+static inline icu4s_transliterator icu4s_translit_5e564591_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.azTitle()") { icu4s_transliterator value = { icu4s_translit_5e564591 }; return value; }
+extern const char icu4s_translit_0e69cc8f[];   // az-Upper
+static inline icu4s_transliterator icu4s_translit_0e69cc8f_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.azUpper()") { icu4s_transliterator value = { icu4s_translit_0e69cc8f }; return value; }
+extern const char icu4s_translit_7a331047[];   // az_Cyrl-az/BGN
+static inline icu4s_transliterator icu4s_translit_7a331047_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.azCyrlAzBGN()") { icu4s_transliterator value = { icu4s_translit_7a331047 }; return value; }
+extern const char icu4s_translit_006c05fa[];   // be-be_Latn/BGN
+static inline icu4s_transliterator icu4s_translit_006c05fa_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.beBeLatnBGN()") { icu4s_transliterator value = { icu4s_translit_006c05fa }; return value; }
+extern const char icu4s_translit_78dbf586[];   // bg-bg_Latn/BGN
+static inline icu4s_transliterator icu4s_translit_78dbf586_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.bgBgLatnBGN()") { icu4s_transliterator value = { icu4s_translit_78dbf586 }; return value; }
+extern const char icu4s_translit_212a455e[];   // blt-blt_FONIPA
+static inline icu4s_transliterator icu4s_translit_212a455e_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.bltBltFONIPA()") { icu4s_transliterator value = { icu4s_translit_212a455e }; return value; }
+extern const char icu4s_translit_75e36d6c[];   // byn_Ethi-byn_Latn/Tekie_Alibekit
+static inline icu4s_transliterator icu4s_translit_75e36d6c_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.bynEthiBynLatnTekieAlibekit()") { icu4s_transliterator value = { icu4s_translit_75e36d6c }; return value; }
+extern const char icu4s_translit_78f90818[];   // byn_Ethi-byn_Latn/Xaleget
+static inline icu4s_transliterator icu4s_translit_78f90818_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.bynEthiBynLatnXaleget()") { icu4s_transliterator value = { icu4s_translit_78f90818 }; return value; }
+extern const char icu4s_translit_3bb09fa6[];   // byn_Latn-byn_Ethi/Tekie_Alibekit
+static inline icu4s_transliterator icu4s_translit_3bb09fa6_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.bynLatnBynEthiTekieAlibekit()") { icu4s_transliterator value = { icu4s_translit_3bb09fa6 }; return value; }
+extern const char icu4s_translit_3362701a[];   // byn_Latn-byn_Ethi/Xaleget
+static inline icu4s_transliterator icu4s_translit_3362701a_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.bynLatnBynEthiXaleget()") { icu4s_transliterator value = { icu4s_translit_3362701a }; return value; }
+extern const char icu4s_translit_5f44511f[];   // ch-am
+static inline icu4s_transliterator icu4s_translit_5f44511f_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.chAm()") { icu4s_transliterator value = { icu4s_translit_5f44511f }; return value; }
+extern const char icu4s_translit_7444722e[];   // ch-ar
+static inline icu4s_transliterator icu4s_translit_7444722e_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.chAr()") { icu4s_transliterator value = { icu4s_translit_7444722e }; return value; }
+extern const char icu4s_translit_01b5667a[];   // ch-ch_FONIPA
+static inline icu4s_transliterator icu4s_translit_01b5667a_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.chChFONIPA()") { icu4s_transliterator value = { icu4s_translit_01b5667a }; return value; }
+extern const char icu4s_translit_24adcd60[];   // ch-chr
+static inline icu4s_transliterator icu4s_translit_24adcd60_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.chChr()") { icu4s_transliterator value = { icu4s_translit_24adcd60 }; return value; }
+extern const char icu4s_translit_6b55ad24[];   // ch-fa
+static inline icu4s_transliterator icu4s_translit_6b55ad24_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.chFa()") { icu4s_transliterator value = { icu4s_translit_6b55ad24 }; return value; }
+extern const char icu4s_translit_29427826[];   // chr-chr_FONIPA
+static inline icu4s_transliterator icu4s_translit_29427826_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.chrChrFONIPA()") { icu4s_transliterator value = { icu4s_translit_29427826 }; return value; }
+extern const char icu4s_translit_527f9384[];   // cs-am
+static inline icu4s_transliterator icu4s_translit_527f9384_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.csAm()") { icu4s_transliterator value = { icu4s_translit_527f9384 }; return value; }
+extern const char icu4s_translit_597f9e89[];   // cs-ar
+static inline icu4s_transliterator icu4s_translit_597f9e89_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.csAr()") { icu4s_transliterator value = { icu4s_translit_597f9e89 }; return value; }
+extern const char icu4s_translit_039b71e1[];   // cs-chr
+static inline icu4s_transliterator icu4s_translit_039b71e1_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.csChr()") { icu4s_transliterator value = { icu4s_translit_039b71e1 }; return value; }
+extern const char icu4s_translit_69f18bec[];   // cs-cs_FONIPA
+static inline icu4s_transliterator icu4s_translit_69f18bec_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.csCsFONIPA()") { icu4s_transliterator value = { icu4s_translit_69f18bec }; return value; }
+extern const char icu4s_translit_6e81fe2f[];   // cs-fa
+static inline icu4s_transliterator icu4s_translit_6e81fe2f_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.csFa()") { icu4s_transliterator value = { icu4s_translit_6e81fe2f }; return value; }
+extern const char icu4s_translit_6663dc83[];   // cs-ja
+static inline icu4s_transliterator icu4s_translit_6663dc83_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.csJa()") { icu4s_transliterator value = { icu4s_translit_6663dc83 }; return value; }
+extern const char icu4s_translit_5465fec4[];   // cs-ko
+static inline icu4s_transliterator icu4s_translit_5465fec4_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.csKo()") { icu4s_transliterator value = { icu4s_translit_5465fec4 }; return value; }
+extern const char icu4s_translit_73eaa305[];   // cs_FONIPA-ja
+static inline icu4s_transliterator icu4s_translit_73eaa305_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.csFONIPAJa()") { icu4s_transliterator value = { icu4s_translit_73eaa305 }; return value; }
+extern const char icu4s_translit_15ed1722[];   // cs_FONIPA-ko
+static inline icu4s_transliterator icu4s_translit_15ed1722_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.csFONIPAKo()") { icu4s_transliterator value = { icu4s_translit_15ed1722 }; return value; }
+extern const char icu4s_translit_45254a30[];   // cy-cy_FONIPA
+static inline icu4s_transliterator icu4s_translit_45254a30_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.cyCyFONIPA()") { icu4s_transliterator value = { icu4s_translit_45254a30 }; return value; }
+extern const char icu4s_translit_62f43d44[];   // d0_Morse-am_Ethi
+static inline icu4s_transliterator icu4s_translit_62f43d44_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.d0MorseAmEthi()") { icu4s_transliterator value = { icu4s_translit_62f43d44 }; return value; }
+extern const char icu4s_translit_06fef018[];   // de-ASCII
+static inline icu4s_transliterator icu4s_translit_06fef018_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.deASCII()") { icu4s_transliterator value = { icu4s_translit_06fef018 }; return value; }
+extern const char icu4s_translit_5776f52a[];   // dsb-dsb_FONIPA
+static inline icu4s_transliterator icu4s_translit_5776f52a_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.dsbDsbFONIPA()") { icu4s_transliterator value = { icu4s_translit_5776f52a }; return value; }
+extern const char icu4s_translit_61fa5188[];   // dv-dv_Latn/BGN
+static inline icu4s_transliterator icu4s_translit_61fa5188_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.dvDvLatnBGN()") { icu4s_transliterator value = { icu4s_translit_61fa5188 }; return value; }
+extern const char icu4s_translit_370a6208[];   // el-Lower
+static inline icu4s_transliterator icu4s_translit_370a6208_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.elLower()") { icu4s_transliterator value = { icu4s_translit_370a6208 }; return value; }
+extern const char icu4s_translit_1885d32b[];   // el-Title
+static inline icu4s_transliterator icu4s_translit_1885d32b_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.elTitle()") { icu4s_transliterator value = { icu4s_translit_1885d32b }; return value; }
+extern const char icu4s_translit_223a5a5d[];   // el-Upper
+static inline icu4s_transliterator icu4s_translit_223a5a5d_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.elUpper()") { icu4s_transliterator value = { icu4s_translit_223a5a5d }; return value; }
+extern const char icu4s_translit_5d9391ee[];   // el-el_Latn/BGN
+static inline icu4s_transliterator icu4s_translit_5d9391ee_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.elElLatnBGN()") { icu4s_transliterator value = { icu4s_translit_5d9391ee }; return value; }
+extern const char icu4s_translit_3af2a70a[];   // eo-am
+static inline icu4s_transliterator icu4s_translit_3af2a70a_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.eoAm()") { icu4s_transliterator value = { icu4s_translit_3af2a70a }; return value; }
+extern const char icu4s_translit_3df2abc3[];   // eo-ar
+static inline icu4s_transliterator icu4s_translit_3df2abc3_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.eoAr()") { icu4s_transliterator value = { icu4s_translit_3df2abc3 }; return value; }
+extern const char icu4s_translit_11772a53[];   // eo-chr
+static inline icu4s_transliterator icu4s_translit_11772a53_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.eoChr()") { icu4s_transliterator value = { icu4s_translit_11772a53 }; return value; }
+extern const char icu4s_translit_60cface4[];   // eo-eo_FONIPA
+static inline icu4s_transliterator icu4s_translit_60cface4_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.eoEoFONIPA()") { icu4s_transliterator value = { icu4s_translit_60cface4 }; return value; }
+extern const char icu4s_translit_2eff6019[];   // eo-fa
+static inline icu4s_transliterator icu4s_translit_2eff6019_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.eoFa()") { icu4s_transliterator value = { icu4s_translit_2eff6019 }; return value; }
+extern const char icu4s_translit_712d8c8e[];   // es-am
+static inline icu4s_transliterator icu4s_translit_712d8c8e_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.esAm()") { icu4s_transliterator value = { icu4s_translit_712d8c8e }; return value; }
+extern const char icu4s_translit_5c2d6b7f[];   // es-ar
+static inline icu4s_transliterator icu4s_translit_5c2d6b7f_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.esAr()") { icu4s_transliterator value = { icu4s_translit_5c2d6b7f }; return value; }
+extern const char icu4s_translit_01c7b107[];   // es-chr
+static inline icu4s_transliterator icu4s_translit_01c7b107_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.esChr()") { icu4s_transliterator value = { icu4s_translit_01c7b107 }; return value; }
+extern const char icu4s_translit_3e9cedfc[];   // es-es_FONIPA
+static inline icu4s_transliterator icu4s_translit_3e9cedfc_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.esEsFONIPA()") { icu4s_transliterator value = { icu4s_translit_3e9cedfc }; return value; }
+extern const char icu4s_translit_7d2550ad[];   // es-fa
+static inline icu4s_transliterator icu4s_translit_7d2550ad_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.esFa()") { icu4s_transliterator value = { icu4s_translit_7d2550ad }; return value; }
+extern const char icu4s_translit_651c3089[];   // es-ja
+static inline icu4s_transliterator icu4s_translit_651c3089_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.esJa()") { icu4s_transliterator value = { icu4s_translit_651c3089 }; return value; }
+extern const char icu4s_translit_4c43189e[];   // es-zh
+static inline icu4s_transliterator icu4s_translit_4c43189e_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.esZh()") { icu4s_transliterator value = { icu4s_translit_4c43189e }; return value; }
+extern const char icu4s_translit_098ad12d[];   // es_419-am
+static inline icu4s_transliterator icu4s_translit_098ad12d_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.es419Am()") { icu4s_transliterator value = { icu4s_translit_098ad12d }; return value; }
+extern const char icu4s_translit_6a8aa060[];   // es_419-ar
+static inline icu4s_transliterator icu4s_translit_6a8aa060_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.es419Ar()") { icu4s_transliterator value = { icu4s_translit_6a8aa060 }; return value; }
+extern const char icu4s_translit_0925265a[];   // es_419-chr
+static inline icu4s_transliterator icu4s_translit_0925265a_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.es419Chr()") { icu4s_transliterator value = { icu4s_translit_0925265a }; return value; }
+extern const char icu4s_translit_7d7df256[];   // es_419-fa
+static inline icu4s_transliterator icu4s_translit_7d7df256_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.es419Fa()") { icu4s_transliterator value = { icu4s_translit_7d7df256 }; return value; }
+extern const char icu4s_translit_059c1402[];   // es_419-ja
+static inline icu4s_transliterator icu4s_translit_059c1402_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.es419Ja()") { icu4s_transliterator value = { icu4s_translit_059c1402 }; return value; }
+extern const char icu4s_translit_6ec4923d[];   // es_419-zh
+static inline icu4s_transliterator icu4s_translit_6ec4923d_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.es419Zh()") { icu4s_transliterator value = { icu4s_translit_6ec4923d }; return value; }
+extern const char icu4s_translit_0ebe4510[];   // es_FONIPA-am
+static inline icu4s_transliterator icu4s_translit_0ebe4510_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.esFONIPAAm()") { icu4s_transliterator value = { icu4s_translit_0ebe4510 }; return value; }
+extern const char icu4s_translit_1c333b51[];   // es_FONIPA-es_419_FONIPA
+static inline icu4s_transliterator icu4s_translit_1c333b51_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.esFONIPAEs419FONIPA()") { icu4s_transliterator value = { icu4s_translit_1c333b51 }; return value; }
+extern const char icu4s_translit_7aa3e217[];   // es_FONIPA-ja
+static inline icu4s_transliterator icu4s_translit_7aa3e217_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.esFONIPAJa()") { icu4s_transliterator value = { icu4s_translit_7aa3e217 }; return value; }
+extern const char icu4s_translit_11cb15bc[];   // es_FONIPA-zh
+static inline icu4s_transliterator icu4s_translit_11cb15bc_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.esFONIPAZh()") { icu4s_transliterator value = { icu4s_translit_11cb15bc }; return value; }
+extern const char icu4s_translit_7d8d3eee[];   // fa-fa_FONIPA
+static inline icu4s_transliterator icu4s_translit_7d8d3eee_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.faFaFONIPA()") { icu4s_transliterator value = { icu4s_translit_7d8d3eee }; return value; }
+extern const char icu4s_translit_6144c24a[];   // fa-fa_Latn/BGN
+static inline icu4s_transliterator icu4s_translit_6144c24a_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.faFaLatnBGN()") { icu4s_transliterator value = { icu4s_translit_6144c24a }; return value; }
+extern const char icu4s_translit_4a35cf1a[];   // gz_Ethi-Sarb
+static inline icu4s_transliterator icu4s_translit_4a35cf1a_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.gzEthiSarb()") { icu4s_transliterator value = { icu4s_translit_4a35cf1a }; return value; }
+extern const char icu4s_translit_00155582[];   // ha-ha_NE
+static inline icu4s_transliterator icu4s_translit_00155582_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.haHaNE()") { icu4s_transliterator value = { icu4s_translit_00155582 }; return value; }
+extern const char icu4s_translit_721d3b06[];   // he-he_Latn/BGN
+static inline icu4s_transliterator icu4s_translit_721d3b06_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.heHeLatnBGN()") { icu4s_transliterator value = { icu4s_translit_721d3b06 }; return value; }
+extern const char icu4s_translit_306fd253[];   // hy-am
+static inline icu4s_transliterator icu4s_translit_306fd253_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.hyAm()") { icu4s_transliterator value = { icu4s_translit_306fd253 }; return value; }
+extern const char icu4s_translit_4d6ffffa[];   // hy-ar
+static inline icu4s_transliterator icu4s_translit_4d6ffffa_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.hyAr()") { icu4s_transliterator value = { icu4s_translit_4d6ffffa }; return value; }
+extern const char icu4s_translit_5065de74[];   // hy-chr
+static inline icu4s_transliterator icu4s_translit_5065de74_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.hyChr()") { icu4s_transliterator value = { icu4s_translit_5065de74 }; return value; }
+extern const char icu4s_translit_546dcc68[];   // hy-fa
+static inline icu4s_transliterator icu4s_translit_546dcc68_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.hyFa()") { icu4s_transliterator value = { icu4s_translit_546dcc68 }; return value; }
+extern const char icu4s_translit_3937ac22[];   // hy-hy_FONIPA
+static inline icu4s_transliterator icu4s_translit_3937ac22_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.hyHyFONIPA()") { icu4s_transliterator value = { icu4s_translit_3937ac22 }; return value; }
+extern const char icu4s_translit_7a918106[];   // hy-hy_Latn/BGN
+static inline icu4s_transliterator icu4s_translit_7a918106_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.hyHyLatnBGN()") { icu4s_transliterator value = { icu4s_translit_7a918106 }; return value; }
+extern const char icu4s_translit_2a6cf9b6[];   // hy_AREVMDA-am
+static inline icu4s_transliterator icu4s_translit_2a6cf9b6_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.hyAREVMDAAm()") { icu4s_transliterator value = { icu4s_translit_2a6cf9b6 }; return value; }
+extern const char icu4s_translit_256cf1d7[];   // hy_AREVMDA-ar
+static inline icu4s_transliterator icu4s_translit_256cf1d7_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.hyAREVMDAAr()") { icu4s_transliterator value = { icu4s_translit_256cf1d7 }; return value; }
+extern const char icu4s_translit_6acc39ff[];   // hy_AREVMDA-chr
+static inline icu4s_transliterator icu4s_translit_6acc39ff_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.hyAREVMDAChr()") { icu4s_transliterator value = { icu4s_translit_6acc39ff }; return value; }
+extern const char icu4s_translit_06660545[];   // hy_AREVMDA-fa
+static inline icu4s_transliterator icu4s_translit_06660545_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.hyAREVMDAFa()") { icu4s_transliterator value = { icu4s_translit_06660545 }; return value; }
+extern const char icu4s_translit_34ecd220[];   // hy_AREVMDA-hy_AREVMDA_FONIPA
+static inline icu4s_transliterator icu4s_translit_34ecd220_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.hyAREVMDAHyAREVMDAFONIPA()") { icu4s_transliterator value = { icu4s_translit_34ecd220 }; return value; }
+extern const char icu4s_translit_30856fe8[];   // ia-am
+static inline icu4s_transliterator icu4s_translit_30856fe8_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.iaAm()") { icu4s_transliterator value = { icu4s_translit_30856fe8 }; return value; }
+extern const char icu4s_translit_1f855525[];   // ia-ar
+static inline icu4s_transliterator icu4s_translit_1f855525_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.iaAr()") { icu4s_transliterator value = { icu4s_translit_1f855525 }; return value; }
+extern const char icu4s_translit_1a4b65d5[];   // ia-chr
+static inline icu4s_transliterator icu4s_translit_1a4b65d5_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.iaChr()") { icu4s_transliterator value = { icu4s_translit_1a4b65d5 }; return value; }
+extern const char icu4s_translit_247413e3[];   // ia-fa
+static inline icu4s_transliterator icu4s_translit_247413e3_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.iaFa()") { icu4s_transliterator value = { icu4s_translit_247413e3 }; return value; }
+extern const char icu4s_translit_1c3805d0[];   // ia-ia_FONIPA
+static inline icu4s_transliterator icu4s_translit_1c3805d0_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.iaIaFONIPA()") { icu4s_transliterator value = { icu4s_translit_1c3805d0 }; return value; }
+extern const char icu4s_translit_7ebf7d6d[];   // it-am
+static inline icu4s_transliterator icu4s_translit_7ebf7d6d_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.itAm()") { icu4s_transliterator value = { icu4s_translit_7ebf7d6d }; return value; }
+extern const char icu4s_translit_7ad0c042[];   // it-ja
+static inline icu4s_transliterator icu4s_translit_7ad0c042_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.itJa()") { icu4s_transliterator value = { icu4s_translit_7ad0c042 }; return value; }
+extern const char icu4s_translit_2c962cba[];   // ja_Hrkt-ja_Latn/BGN
+static inline icu4s_transliterator icu4s_translit_2c962cba_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.jaHrktJaLatnBGN()") { icu4s_transliterator value = { icu4s_translit_2c962cba }; return value; }
+extern const char icu4s_translit_07d9bbad[];   // ja_Latn-ko
+static inline icu4s_transliterator icu4s_translit_07d9bbad_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.jaLatnKo()") { icu4s_transliterator value = { icu4s_translit_07d9bbad }; return value; }
+extern const char icu4s_translit_01c8691a[];   // ja_Latn-ru
+static inline icu4s_transliterator icu4s_translit_01c8691a_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.jaLatnRu()") { icu4s_transliterator value = { icu4s_translit_01c8691a }; return value; }
+extern const char icu4s_translit_73bc48ec[];   // ka-ka_Latn/BGN
+static inline icu4s_transliterator icu4s_translit_73bc48ec_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.kaKaLatnBGN()") { icu4s_transliterator value = { icu4s_translit_73bc48ec }; return value; }
+extern const char icu4s_translit_104a29f0[];   // ka-ka_Latn/BGN_1981
+static inline icu4s_transliterator icu4s_translit_104a29f0_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.kaKaLatnBGN1981()") { icu4s_transliterator value = { icu4s_translit_104a29f0 }; return value; }
+extern const char icu4s_translit_799442a4[];   // kk-am
+static inline icu4s_transliterator icu4s_translit_799442a4_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.kkAm()") { icu4s_transliterator value = { icu4s_translit_799442a4 }; return value; }
+extern const char icu4s_translit_00944da9[];   // kk-ar
+static inline icu4s_transliterator icu4s_translit_00944da9_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.kkAr()") { icu4s_transliterator value = { icu4s_translit_00944da9 }; return value; }
+extern const char icu4s_translit_692abc81[];   // kk-chr
+static inline icu4s_transliterator icu4s_translit_692abc81_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.kkChr()") { icu4s_transliterator value = { icu4s_translit_692abc81 }; return value; }
+extern const char icu4s_translit_1596ad4f[];   // kk-fa
+static inline icu4s_transliterator icu4s_translit_1596ad4f_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.kkFa()") { icu4s_transliterator value = { icu4s_translit_1596ad4f }; return value; }
+extern const char icu4s_translit_75fc134c[];   // kk-kk_FONIPA
+static inline icu4s_transliterator icu4s_translit_75fc134c_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.kkKkFONIPA()") { icu4s_transliterator value = { icu4s_translit_75fc134c }; return value; }
+extern const char icu4s_translit_13b0f120[];   // kk-kk_Latn/BGN
+static inline icu4s_transliterator icu4s_translit_13b0f120_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.kkKkLatnBGN()") { icu4s_transliterator value = { icu4s_translit_13b0f120 }; return value; }
+extern const char icu4s_translit_0e0761e0[];   // ko-ko_Latn/BGN
+static inline icu4s_transliterator icu4s_translit_0e0761e0_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.koKoLatnBGN()") { icu4s_transliterator value = { icu4s_translit_0e0761e0 }; return value; }
+extern const char icu4s_translit_2c99028e[];   // ky-am
+static inline icu4s_transliterator icu4s_translit_2c99028e_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.kyAm()") { icu4s_transliterator value = { icu4s_translit_2c99028e }; return value; }
+extern const char icu4s_translit_1798e17f[];   // ky-ar
+static inline icu4s_transliterator icu4s_translit_1798e17f_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.kyAr()") { icu4s_transliterator value = { icu4s_translit_1798e17f }; return value; }
+extern const char icu4s_translit_0bf27307[];   // ky-chr
+static inline icu4s_transliterator icu4s_translit_0bf27307_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.kyChr()") { icu4s_transliterator value = { icu4s_translit_0bf27307 }; return value; }
+extern const char icu4s_translit_3890c6ad[];   // ky-fa
+static inline icu4s_transliterator icu4s_translit_3890c6ad_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.kyFa()") { icu4s_transliterator value = { icu4s_translit_3890c6ad }; return value; }
+extern const char icu4s_translit_25eb8620[];   // ky-ky_FONIPA
+static inline icu4s_transliterator icu4s_translit_25eb8620_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.kyKyFONIPA()") { icu4s_transliterator value = { icu4s_translit_25eb8620 }; return value; }
+extern const char icu4s_translit_4525c39c[];   // ky-ky_Latn/BGN
+static inline icu4s_transliterator icu4s_translit_4525c39c_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.kyKyLatnBGN()") { icu4s_transliterator value = { icu4s_translit_4525c39c }; return value; }
+extern const char icu4s_translit_1a4c5352[];   // la-la_FONIPA
+static inline icu4s_transliterator icu4s_translit_1a4c5352_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.laLaFONIPA()") { icu4s_transliterator value = { icu4s_translit_1a4c5352 }; return value; }
+extern const char icu4s_translit_20b08a05[];   // lt-Lower
+static inline icu4s_transliterator icu4s_translit_20b08a05_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.ltLower()") { icu4s_transliterator value = { icu4s_translit_20b08a05 }; return value; }
+extern const char icu4s_translit_7a90faf6[];   // lt-Title
+static inline icu4s_transliterator icu4s_translit_7a90faf6_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.ltTitle()") { icu4s_transliterator value = { icu4s_translit_7a90faf6 }; return value; }
+extern const char icu4s_translit_2c3efc5c[];   // lt-Upper
+static inline icu4s_transliterator icu4s_translit_2c3efc5c_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.ltUpper()") { icu4s_transliterator value = { icu4s_translit_2c3efc5c }; return value; }
+extern const char icu4s_translit_0313bf30[];   // mk-mk_Latn/BGN
+static inline icu4s_transliterator icu4s_translit_0313bf30_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.mkMkLatnBGN()") { icu4s_transliterator value = { icu4s_translit_0313bf30 }; return value; }
+extern const char icu4s_translit_504f6016[];   // mn-mn_Latn/BGN
+static inline icu4s_transliterator icu4s_translit_504f6016_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.mnMnLatnBGN()") { icu4s_transliterator value = { icu4s_translit_504f6016 }; return value; }
+extern const char icu4s_translit_54f5b46d[];   // mn-mn_Latn/MNS
+static inline icu4s_transliterator icu4s_translit_54f5b46d_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.mnMnLatnMNS()") { icu4s_transliterator value = { icu4s_translit_54f5b46d }; return value; }
+extern const char icu4s_translit_6a74fd83[];   // my-Zawgyi
+static inline icu4s_transliterator icu4s_translit_6a74fd83_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.myZawgyi()") { icu4s_transliterator value = { icu4s_translit_6a74fd83 }; return value; }
+extern const char icu4s_translit_6f3d2124[];   // my-am
+static inline icu4s_transliterator icu4s_translit_6f3d2124_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.myAm()") { icu4s_transliterator value = { icu4s_translit_6f3d2124 }; return value; }
+extern const char icu4s_translit_763d2c29[];   // my-ar
+static inline icu4s_transliterator icu4s_translit_763d2c29_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.myAr()") { icu4s_transliterator value = { icu4s_translit_763d2c29 }; return value; }
+extern const char icu4s_translit_22010001[];   // my-chr
+static inline icu4s_transliterator icu4s_translit_22010001_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.myChr()") { icu4s_transliterator value = { icu4s_translit_22010001 }; return value; }
+extern const char icu4s_translit_0b3f8bcf[];   // my-fa
+static inline icu4s_transliterator icu4s_translit_0b3f8bcf_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.myFa()") { icu4s_transliterator value = { icu4s_translit_0b3f8bcf }; return value; }
+extern const char icu4s_translit_2f2dc1b0[];   // my-my_FONIPA
+static inline icu4s_transliterator icu4s_translit_2f2dc1b0_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.myMyFONIPA()") { icu4s_transliterator value = { icu4s_translit_2f2dc1b0 }; return value; }
+extern const char icu4s_translit_0411f884[];   // my-my_Latn
+static inline icu4s_transliterator icu4s_translit_0411f884_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.myMyLatn()") { icu4s_transliterator value = { icu4s_translit_0411f884 }; return value; }
+extern const char icu4s_translit_7cf41798[];   // nl-Title
+static inline icu4s_transliterator icu4s_translit_7cf41798_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.nlTitle()") { icu4s_transliterator value = { icu4s_translit_7cf41798 }; return value; }
+extern const char icu4s_translit_67731f58[];   // nv-nv_FONIPA
+static inline icu4s_transliterator icu4s_translit_67731f58_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.nvNvFONIPA()") { icu4s_transliterator value = { icu4s_translit_67731f58 }; return value; }
+extern const char icu4s_translit_45ae98fe[];   // pl-am
+static inline icu4s_transliterator icu4s_translit_45ae98fe_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.plAm()") { icu4s_transliterator value = { icu4s_translit_45ae98fe }; return value; }
+extern const char icu4s_translit_50aeaa4f[];   // pl-ar
+static inline icu4s_transliterator icu4s_translit_50aeaa4f_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.plAr()") { icu4s_transliterator value = { icu4s_translit_50aeaa4f }; return value; }
+extern const char icu4s_translit_18ee77b7[];   // pl-chr
+static inline icu4s_transliterator icu4s_translit_18ee77b7_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.plChr()") { icu4s_transliterator value = { icu4s_translit_18ee77b7 }; return value; }
+extern const char icu4s_translit_51a65d1d[];   // pl-fa
+static inline icu4s_transliterator icu4s_translit_51a65d1d_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.plFa()") { icu4s_transliterator value = { icu4s_translit_51a65d1d }; return value; }
+extern const char icu4s_translit_399d3cf9[];   // pl-ja
+static inline icu4s_transliterator icu4s_translit_399d3cf9_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.plJa()") { icu4s_transliterator value = { icu4s_translit_399d3cf9 }; return value; }
+extern const char icu4s_translit_236568cc[];   // pl-pl_FONIPA
+static inline icu4s_transliterator icu4s_translit_236568cc_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.plPlFONIPA()") { icu4s_transliterator value = { icu4s_translit_236568cc }; return value; }
+extern const char icu4s_translit_61f60727[];   // pl_FONIPA-ja
+static inline icu4s_transliterator icu4s_translit_61f60727_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.plFONIPAJa()") { icu4s_transliterator value = { icu4s_translit_61f60727 }; return value; }
+extern const char icu4s_translit_13fb5822[];   // ps-ps_Latn/BGN
+static inline icu4s_transliterator icu4s_translit_13fb5822_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.psPsLatnBGN()") { icu4s_transliterator value = { icu4s_translit_13fb5822 }; return value; }
+extern const char icu4s_translit_7d06b6c4[];   // rm_SURSILV-am
+static inline icu4s_transliterator icu4s_translit_7d06b6c4_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.rmSURSILVAm()") { icu4s_transliterator value = { icu4s_translit_7d06b6c4 }; return value; }
+extern const char icu4s_translit_0406c1c9[];   // rm_SURSILV-ar
+static inline icu4s_transliterator icu4s_translit_0406c1c9_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.rmSURSILVAr()") { icu4s_transliterator value = { icu4s_translit_0406c1c9 }; return value; }
+extern const char icu4s_translit_38d32221[];   // rm_SURSILV-chr
+static inline icu4s_transliterator icu4s_translit_38d32221_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.rmSURSILVChr()") { icu4s_transliterator value = { icu4s_translit_38d32221 }; return value; }
+extern const char icu4s_translit_1909216f[];   // rm_SURSILV-fa
+static inline icu4s_transliterator icu4s_translit_1909216f_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.rmSURSILVFa()") { icu4s_transliterator value = { icu4s_translit_1909216f }; return value; }
+extern const char icu4s_translit_185ad2a6[];   // rm_SURSILV-rm_FONIPA_SURSILV
+static inline icu4s_transliterator icu4s_translit_185ad2a6_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.rmSURSILVRmFONIPASURSILV()") { icu4s_transliterator value = { icu4s_translit_185ad2a6 }; return value; }
+extern const char icu4s_translit_37374b5f[];   // ro-am
+static inline icu4s_transliterator icu4s_translit_37374b5f_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.roAm()") { icu4s_transliterator value = { icu4s_translit_37374b5f }; return value; }
+extern const char icu4s_translit_4c376c6e[];   // ro-ar
+static inline icu4s_transliterator icu4s_translit_4c376c6e_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.roAr()") { icu4s_transliterator value = { icu4s_translit_4c376c6e }; return value; }
+extern const char icu4s_translit_5aa8f2a0[];   // ro-chr
+static inline icu4s_transliterator icu4s_translit_5aa8f2a0_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.roChr()") { icu4s_transliterator value = { icu4s_translit_5aa8f2a0 }; return value; }
+extern const char icu4s_translit_4348a764[];   // ro-fa
+static inline icu4s_transliterator icu4s_translit_4348a764_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.roFa()") { icu4s_transliterator value = { icu4s_translit_4348a764 }; return value; }
+extern const char icu4s_translit_3b2c18b8[];   // ro-ja
+static inline icu4s_transliterator icu4s_translit_3b2c18b8_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.roJa()") { icu4s_transliterator value = { icu4s_translit_3b2c18b8 }; return value; }
+extern const char icu4s_translit_629bca52[];   // ro-ro_FONIPA
+static inline icu4s_transliterator icu4s_translit_629bca52_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.roRoFONIPA()") { icu4s_transliterator value = { icu4s_translit_629bca52 }; return value; }
+extern const char icu4s_translit_1ad9cb78[];   // ro_FONIPA-ja
+static inline icu4s_transliterator icu4s_translit_1ad9cb78_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.roFONIPAJa()") { icu4s_transliterator value = { icu4s_translit_1ad9cb78 }; return value; }
+extern const char icu4s_translit_48e336b2[];   // ru-ja
+static inline icu4s_transliterator icu4s_translit_48e336b2_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.ruJa()") { icu4s_transliterator value = { icu4s_translit_48e336b2 }; return value; }
+extern const char icu4s_translit_3bad3f9a[];   // ru-ru_Latn/BGN
+static inline icu4s_transliterator icu4s_translit_3bad3f9a_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.ruRuLatnBGN()") { icu4s_transliterator value = { icu4s_translit_3bad3f9a }; return value; }
+extern const char icu4s_translit_71bad4cd[];   // ru-zh
+static inline icu4s_transliterator icu4s_translit_71bad4cd_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.ruZh()") { icu4s_transliterator value = { icu4s_translit_71bad4cd }; return value; }
+extern const char icu4s_translit_19c418ee[];   // ru_Latn-ru/BGN
+static inline icu4s_transliterator icu4s_translit_19c418ee_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.ruLatnRuBGN()") { icu4s_transliterator value = { icu4s_translit_19c418ee }; return value; }
+extern const char icu4s_translit_47b05cf0[];   // sat-am
+static inline icu4s_transliterator icu4s_translit_47b05cf0_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.satAm()") { icu4s_transliterator value = { icu4s_translit_47b05cf0 }; return value; }
+extern const char icu4s_translit_46b05b5d[];   // sat-ar
+static inline icu4s_transliterator icu4s_translit_46b05b5d_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.satAr()") { icu4s_transliterator value = { icu4s_translit_46b05b5d }; return value; }
+extern const char icu4s_translit_1da7114d[];   // sat-chr
+static inline icu4s_transliterator icu4s_translit_1da7114d_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.satChr()") { icu4s_transliterator value = { icu4s_translit_1da7114d }; return value; }
+extern const char icu4s_translit_4b9f1a1b[];   // sat-fa
+static inline icu4s_transliterator icu4s_translit_4b9f1a1b_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.satFa()") { icu4s_transliterator value = { icu4s_translit_4b9f1a1b }; return value; }
+extern const char icu4s_translit_0177d644[];   // sat_Olck-sat_FONIPA
+static inline icu4s_transliterator icu4s_translit_0177d644_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.satOlckSatFONIPA()") { icu4s_transliterator value = { icu4s_translit_0177d644 }; return value; }
+extern const char icu4s_translit_77c9c357[];   // sgw_Ethi-Ethi/Gurage_2013
+static inline icu4s_transliterator icu4s_translit_77c9c357_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.sgwEthiEthiGurage2013()") { icu4s_transliterator value = { icu4s_translit_77c9c357 }; return value; }
+extern const char icu4s_translit_202f4626[];   // si-am
+static inline icu4s_transliterator icu4s_translit_202f4626_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.siAm()") { icu4s_transliterator value = { icu4s_translit_202f4626 }; return value; }
+extern const char icu4s_translit_3b2f70a7[];   // si-ar
+static inline icu4s_transliterator icu4s_translit_3b2f70a7_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.siAr()") { icu4s_transliterator value = { icu4s_translit_3b2f70a7 }; return value; }
+extern const char icu4s_translit_5c48916f[];   // si-chr
+static inline icu4s_transliterator icu4s_translit_5c48916f_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.siChr()") { icu4s_transliterator value = { icu4s_translit_5c48916f }; return value; }
+extern const char icu4s_translit_3c28b675[];   // si-fa
+static inline icu4s_transliterator icu4s_translit_3c28b675_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.siFa()") { icu4s_transliterator value = { icu4s_translit_3c28b675 }; return value; }
+extern const char icu4s_translit_727f0190[];   // si-si_FONIPA
+static inline icu4s_transliterator icu4s_translit_727f0190_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.siSiFONIPA()") { icu4s_transliterator value = { icu4s_translit_727f0190 }; return value; }
+extern const char icu4s_translit_0f147964[];   // si-si_Latn
+static inline icu4s_transliterator icu4s_translit_0f147964_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.siSiLatn()") { icu4s_transliterator value = { icu4s_translit_0f147964 }; return value; }
+extern const char icu4s_translit_1456d56c[];   // sk-am
+static inline icu4s_transliterator icu4s_translit_1456d56c_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.skAm()") { icu4s_transliterator value = { icu4s_translit_1456d56c }; return value; }
+extern const char icu4s_translit_2b56f9a1[];   // sk-ar
+static inline icu4s_transliterator icu4s_translit_2b56f9a1_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.skAr()") { icu4s_transliterator value = { icu4s_translit_2b56f9a1 }; return value; }
+extern const char icu4s_translit_3128b299[];   // sk-chr
+static inline icu4s_transliterator icu4s_translit_3128b299_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.skChr()") { icu4s_transliterator value = { icu4s_translit_3128b299 }; return value; }
+extern const char icu4s_translit_40595947[];   // sk-fa
+static inline icu4s_transliterator icu4s_translit_40595947_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.skFa()") { icu4s_transliterator value = { icu4s_translit_40595947 }; return value; }
+extern const char icu4s_translit_186214ab[];   // sk-ja
+static inline icu4s_transliterator icu4s_translit_186214ab_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.skJa()") { icu4s_transliterator value = { icu4s_translit_186214ab }; return value; }
+extern const char icu4s_translit_0063bb9c[];   // sk-sk_FONIPA
+static inline icu4s_transliterator icu4s_translit_0063bb9c_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.skSkFONIPA()") { icu4s_transliterator value = { icu4s_translit_0063bb9c }; return value; }
+extern const char icu4s_translit_4421c93d[];   // sk_FONIPA-ja
+static inline icu4s_transliterator icu4s_translit_4421c93d_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.skFONIPAJa()") { icu4s_transliterator value = { icu4s_translit_4421c93d }; return value; }
+extern const char icu4s_translit_76798e86[];   // sr-sr_Latn/BGN
+static inline icu4s_transliterator icu4s_translit_76798e86_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.srSrLatnBGN()") { icu4s_transliterator value = { icu4s_translit_76798e86 }; return value; }
+extern const char icu4s_translit_66b9a8d2[];   // ta-ta_FONIPA
+static inline icu4s_transliterator icu4s_translit_66b9a8d2_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.taTaFONIPA()") { icu4s_transliterator value = { icu4s_translit_66b9a8d2 }; return value; }
+extern const char icu4s_translit_22bb95ff[];   // tk_Cyrl-tk/BGN
+static inline icu4s_transliterator icu4s_translit_22bb95ff_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.tkCyrlTkBGN()") { icu4s_transliterator value = { icu4s_translit_22bb95ff }; return value; }
+extern const char icu4s_translit_201e4db8[];   // tlh-am
+static inline icu4s_transliterator icu4s_translit_201e4db8_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.tlhAm()") { icu4s_transliterator value = { icu4s_translit_201e4db8 }; return value; }
+extern const char icu4s_translit_2f1e6555[];   // tlh-ar
+static inline icu4s_transliterator icu4s_translit_2f1e6555_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.tlhAr()") { icu4s_transliterator value = { icu4s_translit_2f1e6555 }; return value; }
+extern const char icu4s_translit_788efc25[];   // tlh-chr
+static inline icu4s_transliterator icu4s_translit_788efc25_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.tlhChr()") { icu4s_transliterator value = { icu4s_translit_788efc25 }; return value; }
+extern const char icu4s_translit_140cf1b3[];   // tlh-fa
+static inline icu4s_transliterator icu4s_translit_140cf1b3_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.tlhFa()") { icu4s_transliterator value = { icu4s_translit_140cf1b3 }; return value; }
+extern const char icu4s_translit_1af2c1fa[];   // tlh-tlh_FONIPA
+static inline icu4s_transliterator icu4s_translit_1af2c1fa_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.tlhTlhFONIPA()") { icu4s_transliterator value = { icu4s_translit_1af2c1fa }; return value; }
+extern const char icu4s_translit_601646c7[];   // tr-Lower
+static inline icu4s_transliterator icu4s_translit_601646c7_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.trLower()") { icu4s_transliterator value = { icu4s_translit_601646c7 }; return value; }
+extern const char icu4s_translit_75ae795c[];   // tr-Title
+static inline icu4s_transliterator icu4s_translit_75ae795c_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.trTitle()") { icu4s_transliterator value = { icu4s_translit_75ae795c }; return value; }
+extern const char icu4s_translit_3cdaa846[];   // tr-Upper
+static inline icu4s_transliterator icu4s_translit_3cdaa846_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.trUpper()") { icu4s_transliterator value = { icu4s_translit_3cdaa846 }; return value; }
+extern const char icu4s_translit_7a469d64[];   // ug-ug_FONIPA
+static inline icu4s_transliterator icu4s_translit_7a469d64_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.ugUgFONIPA()") { icu4s_transliterator value = { icu4s_translit_7a469d64 }; return value; }
+extern const char icu4s_translit_7ef52e40[];   // uk-uk_Latn/BGN
+static inline icu4s_transliterator icu4s_translit_7ef52e40_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.ukUkLatnBGN()") { icu4s_transliterator value = { icu4s_translit_7ef52e40 }; return value; }
+extern const char icu4s_translit_69e46f42[];   // und_FONIPA-ar
+static inline icu4s_transliterator icu4s_translit_69e46f42_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.undFONIPAAr()") { icu4s_transliterator value = { icu4s_translit_69e46f42 }; return value; }
+extern const char icu4s_translit_4389017c[];   // und_FONIPA-chr
+static inline icu4s_transliterator icu4s_translit_4389017c_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.undFONIPAChr()") { icu4s_transliterator value = { icu4s_translit_4389017c }; return value; }
+extern const char icu4s_translit_70e0a8b0[];   // und_FONIPA-fa
+static inline icu4s_transliterator icu4s_translit_70e0a8b0_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.undFONIPAFa()") { icu4s_transliterator value = { icu4s_translit_70e0a8b0 }; return value; }
+extern const char icu4s_translit_269eb773[];   // und_FONIPA-und_FONXSAMP
+static inline icu4s_transliterator icu4s_translit_269eb773_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.undFONIPAUndFONXSAMP()") { icu4s_transliterator value = { icu4s_translit_269eb773 }; return value; }
+extern const char icu4s_translit_3f8919c9[];   // und_FONXSAMP-und_FONIPA
+static inline icu4s_transliterator icu4s_translit_3f8919c9_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.undFONXSAMPUndFONIPA()") { icu4s_transliterator value = { icu4s_translit_3f8919c9 }; return value; }
+extern const char icu4s_translit_342823df[];   // uz_Cyrl-uz/BGN
+static inline icu4s_transliterator icu4s_translit_342823df_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.uzCyrlUzBGN()") { icu4s_transliterator value = { icu4s_translit_342823df }; return value; }
+extern const char icu4s_translit_7e52e8b5[];   // uz_Cyrl-uz_Latn
+static inline icu4s_transliterator icu4s_translit_7e52e8b5_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.uzCyrlUzLatn()") { icu4s_transliterator value = { icu4s_translit_7e52e8b5 }; return value; }
+extern const char icu4s_translit_66dc02e5[];   // uz_Latn-uz_Cyrl
+static inline icu4s_transliterator icu4s_translit_66dc02e5_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.uzLatnUzCyrl()") { icu4s_transliterator value = { icu4s_translit_66dc02e5 }; return value; }
+extern const char icu4s_translit_2d77a932[];   // vec-vec_FONIPA
+static inline icu4s_transliterator icu4s_translit_2d77a932_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.vecVecFONIPA()") { icu4s_transliterator value = { icu4s_translit_2d77a932 }; return value; }
+extern const char icu4s_translit_31951caa[];   // xh-am
+static inline icu4s_transliterator icu4s_translit_31951caa_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.xhAm()") { icu4s_transliterator value = { icu4s_translit_31951caa }; return value; }
+extern const char icu4s_translit_34952163[];   // xh-ar
+static inline icu4s_transliterator icu4s_translit_34952163_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.xhAr()") { icu4s_transliterator value = { icu4s_translit_34952163 }; return value; }
+extern const char icu4s_translit_30bb8773[];   // xh-chr
+static inline icu4s_transliterator icu4s_translit_30bb8773_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.xhChr()") { icu4s_transliterator value = { icu4s_translit_30bb8773 }; return value; }
+extern const char icu4s_translit_25a042b9[];   // xh-fa
+static inline icu4s_transliterator icu4s_translit_25a042b9_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.xhFa()") { icu4s_transliterator value = { icu4s_translit_25a042b9 }; return value; }
+extern const char icu4s_translit_4a18f514[];   // xh-xh_FONIPA
+static inline icu4s_transliterator icu4s_translit_4a18f514_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.xhXhFONIPA()") { icu4s_transliterator value = { icu4s_translit_4a18f514 }; return value; }
+extern const char icu4s_translit_791865fd[];   // yo-yo_BJ
+static inline icu4s_transliterator icu4s_translit_791865fd_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.yoYoBJ()") { icu4s_transliterator value = { icu4s_translit_791865fd }; return value; }
+extern const char icu4s_translit_57dc4f07[];   // zh_Latn_PINYIN-ru
+static inline icu4s_transliterator icu4s_translit_57dc4f07_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.zhLatnPINYINRu()") { icu4s_transliterator value = { icu4s_translit_57dc4f07 }; return value; }
+extern const char icu4s_translit_39023fb5[];   // zu-am
+static inline icu4s_transliterator icu4s_translit_39023fb5_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.zuAm()") { icu4s_transliterator value = { icu4s_translit_39023fb5 }; return value; }
+extern const char icu4s_translit_2a022818[];   // zu-ar
+static inline icu4s_transliterator icu4s_translit_2a022818_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.zuAr()") { icu4s_transliterator value = { icu4s_translit_2a022818 }; return value; }
+extern const char icu4s_translit_2a7612f2[];   // zu-chr
+static inline icu4s_transliterator icu4s_translit_2a7612f2_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.zuChr()") { icu4s_transliterator value = { icu4s_translit_2a7612f2 }; return value; }
+extern const char icu4s_translit_3cf70d0e[];   // zu-fa
+static inline icu4s_transliterator icu4s_translit_3cf70d0e_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.zuFa()") { icu4s_transliterator value = { icu4s_translit_3cf70d0e }; return value; }
+extern const char icu4s_translit_2b80b8be[];   // zu-zu_FONIPA
+static inline icu4s_transliterator icu4s_translit_2b80b8be_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.zuZuFONIPA()") { icu4s_transliterator value = { icu4s_translit_2b80b8be }; return value; }
+
 // The currencies: the values of the key "currency".
 typedef struct ICU4S_NAME("CurrencyIdentifier") icu4s_currency { const char * _Nonnull code; } icu4s_currency;
 extern const char icu4s_currency_ADP[];
