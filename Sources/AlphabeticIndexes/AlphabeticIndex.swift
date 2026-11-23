@@ -18,8 +18,9 @@ public struct AlphabeticIndex: Sendable {
         case normal = 0, underflow, inflow, overflow
     }
 
+    @usableFromInline
     final class State: Sendable {
-        let labels: [String]
+        @usableFromInline let labels: [String]
         let labelTypes: [LabelType]
         /// All the buckets (also the invisible ones): the sort keys of their lower boundaries at primary strength (ICU4C's),
         /// with the index of their visible bucket.
@@ -28,14 +29,14 @@ public struct AlphabeticIndex: Sendable {
         /// At primary strength: the bucket of a name.
         let collator: Collator
         /// With the locale's own options: the order of the items in a section (as ICU4C sorts its records).
-        let sorting: Collator
+        @usableFromInline let sorting: Collator
 
         init(labels: [String], labelTypes: [LabelType], boundaries: [[UInt8]], displayIndexes: [Int], collator: Collator, sorting: Collator) {
             (self.labels, self.labelTypes, self.boundaries, self.displayIndexes, self.collator, self.sorting) = (labels, labelTypes, boundaries, displayIndexes, collator, sorting)
         }
     }
 
-    let state: State
+    @usableFromInline let state: State
 
     /// The labels of the visible buckets, in order.
     public var labels: [String] { state.labels }
@@ -58,7 +59,9 @@ public struct AlphabeticIndex: Sendable {
 
     /// The items in sections, one for each label (also the empty ones, so that an index bar can show every label): the
     /// items of a section sorted by their names with the collator of the locale, items of equal names in their order
-    /// (ICU4C's AlphabeticIndex with records: addRecord, then its buckets with their records). Decision 155.
+    /// (ICU4C's AlphabeticIndex with records: addRecord, then its buckets with their records). Decision 155. Emitted into
+    /// the app that calls it, so that an app that only finds buckets does not keep its generic code.
+    @_alwaysEmitIntoClient
     public func sections<Item>(of items: some Sequence<Item>, name: (Item) -> String) -> [(label: String, items: [Item])] {
         var keyed: [(key: [UInt8], position: Int, bucket: Int, item: Item)] = []
         for (position, item) in items.enumerated() {
