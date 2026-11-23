@@ -25,6 +25,7 @@ Status: **answered** (a decision), **deferred** (the user said not now), **open*
 | 4 | Character names (`u_charName`, `u_charFromName`; Any-Name, Name-Any, `\N{...}` in sets and rules) | d132 q3, d142 q3 | 2026-11-23, "not now" | About 280 KB of data (its own kind and module, only for apps that use names); 1.5–2 hours; would remove 120 of the 266 transliteration differences (Any-Name and Name-Any, both ways, on 30 texts) |
 | 5 | FCD and FCC in the module Normalization (and so Any-FCD both ways and Any-FCC) | d125 §2 q2, d142 q4 | 2026-11-23, "lets do this later" | 45–60 minutes (FCD check and making a text FCD from the existing data; FCC as a flag of the composer; ICU4C's FCD tests; the normalization comparison); +20–30 minutes and some KB if a table of lead and trail combining classes is needed. Removes 90 of the 266 transliteration differences; the building block for matching ICU4C's collation on FCD text (Docs/Swift-Foundation-bugs/port-collation) |
 | 6 | Incremental transliteration (ICU4C's keyboard API: `transliterate` with a position, `finishTransliteration`) | d142 q2 | 2026-11-23, "later" | 1.5–2.5 hours, code only: the incremental paths of rule matching, filteredTransliterate (rollback of compounds), compounds and Any-; an API to design (a session value: append, pending, finish); the keyboard halves of transtst.cpp's expect cases; a comparison with ICU4C that feeds each text one character at a time. For apps with transliterating input (phonetic keyboards) |
+| 10 | Regular expressions: port ICU4C's engine (2–4 days), or a bridge that makes a UnicodeSet a component of Swift's Regex (1–1.5 hours; ICU's set syntax and every property inside Swift regexes), or nothing (Swift's Regex: 1,754 of 1,964 of regextst.txt as ICU4C) | d143 | 2026-11-23, "later" | The suggestion was the bridge, not the port |
 
 ## Open, in the order they will be shown
 
@@ -32,7 +33,6 @@ Status: **answered** (a decision), **deferred** (the user said not now), **open*
 
 | # | Question | From |
 |---|---|---|
-| 10 | Regular expressions: port ICU4C's engine, or a small bridge that makes a UnicodeSet a component of Swift's Regex | d143 |
 | 11 | The plan of the second run, made alone (the areas chosen, the order) | d130 |
 | 12 | The API drafts of the modules of the second run, one by one: Bidi (d131), UnicodeProperties (d132, the rest of it), UnicodeSets (d133), IDNA (d134; IDNA2003 not built), Spoof (d135), AlphabeticIndexes (d136), CharsetDetection (d137), Gender (d138), MessageFormats (d139), StringPrep (d141; custom profiles), Transliteration (d142) | design doc "New components 2026-11-21" §1–11 |
 | 13 | The test audit's areas "not applicable by design" (strings and UTF utilities, resource bundles, services, astronomy, ustdio) | d140 |
