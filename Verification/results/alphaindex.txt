@@ -1,2 +1,2 @@
-== alphaindex: the labels of every locale and the buckets of 57 names (Verification/alphaindex-names.txt) ==
-compared: 58000 lines. The same: 58000. Different: 0
+== alphaindex: the labels of every locale, alone and with the labels of English, the buckets of 57 names (Verification/alphaindex-names.txt) in both, and the names as records in sections ==
+compared: 147216 lines. The same: 147216. Different: 0

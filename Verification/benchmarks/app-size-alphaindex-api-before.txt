@@ -1,0 +1,4 @@
+# Scripts/app-size.py at b83d2fd+
+# case	stripped	over reference	data bytes	property kinds (bytes)
+reference	132640	+0	5986	0 kinds, 0 bytes
+alphaindex	975824	+843184	645215	0 kinds, 0 bytes

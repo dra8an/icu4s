@@ -805,7 +805,7 @@ python3 -I -B Verification/compare_exact.py $W/spoof-swift.txt $W/spoof-icu.txt 
 alphaindex() {
 oracle icu_alphaindex.cpp "$I18N"
 {
-echo "== alphaindex: the labels of every locale and the buckets of $(wc -l < Verification/alphaindex-names.txt | tr -d ' ') names (Verification/alphaindex-names.txt) =="
+echo "== alphaindex: the labels of every locale, alone and with the labels of English, the buckets of $(wc -l < Verification/alphaindex-names.txt | tr -d ' ') names (Verification/alphaindex-names.txt) in both, and the names as records in sections =="
 $VERIFY alphaindex Verification/alphaindex-names.txt < $W/locales.txt > $W/alphaindex-swift.txt
 icu $W/icu_alphaindex Verification/alphaindex-names.txt < $W/locales.txt > $W/alphaindex-icu.txt
 python3 -I -B Verification/compare_exact.py $W/alphaindex-swift.txt $W/alphaindex-icu.txt --show 10

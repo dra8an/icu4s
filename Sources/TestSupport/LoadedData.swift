@@ -115,6 +115,10 @@ public final class LoadedData: @unchecked Sendable {
         AlphabeticIndexData(buckets: UnsafePointer(tables["alphaindex"]!), collation: UnsafePointer(tables["collation"]!),
                             normalization: UnsafePointer(tables["normalization"]!), locales: UnsafePointer(list))
     }
+    public var alphabeticIndexEnglishData: AlphabeticIndexEnglishData {
+        AlphabeticIndexEnglishData(buckets: UnsafePointer(tables["alphaindex/english"]!), collation: UnsafePointer(tables["collation"]!),
+                                   normalization: UnsafePointer(tables["normalization"]!), locales: UnsafePointer(list))
+    }
     public var charsetDetectionData: CharsetDetectionData { CharsetDetectionData(table: UnsafePointer(tables["charsetdetection"]!), locales: UnsafePointer(list)) }
     public var genderData: GenderData { GenderData(table: UnsafePointer(tables["gender"]!), locales: UnsafePointer(list)) }
     public var messageFormatData: MessageFormatData {

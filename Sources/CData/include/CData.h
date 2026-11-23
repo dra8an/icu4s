@@ -67,6 +67,7 @@ extern const uint8_t icu4s_stringprep_rfc4518ci_v1[];   // stringprep/rfc4518ci
 extern const uint8_t icu4s_stringprep_unicode32_v1[];   // stringprep/unicode32
 extern const uint8_t icu4s_transliteration_v1[];   // transliteration
 extern const uint8_t icu4s_unicodeset_patterns_v1[];   // unicodeset/patterns
+extern const uint8_t icu4s_alphaindex_english_v1[];   // alphaindex/english
 extern const uint8_t icu4s_properties_Alpha_v1[];   // properties/Alpha
 extern const uint8_t icu4s_properties_AHex_v1[];   // properties/AHex
 extern const uint8_t icu4s_properties_Bidi_C_v1[];   // properties/Bidi_C
@@ -302,6 +303,10 @@ static inline icu4s_message_format_data icu4s_message_format_data_tables(void) I
 // The alphabetic index: buckets of names: alphaindex, collation, normalization.
 typedef struct ICU4S_NAME("AlphabeticIndexData") icu4s_alphabetic_index_data { const uint8_t * _Nonnull buckets; const uint8_t * _Nonnull collation; const uint8_t * _Nonnull normalization; const uint8_t * _Nonnull locales; } icu4s_alphabetic_index_data;
 static inline icu4s_alphabetic_index_data icu4s_alphabetic_index_data_tables(void) ICU4S_NAME("getter:AlphabeticIndexData.tables()") { icu4s_alphabetic_index_data value = { icu4s_alphaindex_v1, icu4s_collation_v1, icu4s_normalization_v1, icu4s_locales_v1 }; return value; }
+
+// The alphabetic index with the labels of English added (decision 155): alphaindex/english, collation, normalization.
+typedef struct ICU4S_NAME("AlphabeticIndexEnglishData") icu4s_alphabetic_index_english_data { const uint8_t * _Nonnull buckets; const uint8_t * _Nonnull collation; const uint8_t * _Nonnull normalization; const uint8_t * _Nonnull locales; } icu4s_alphabetic_index_english_data;
+static inline icu4s_alphabetic_index_english_data icu4s_alphabetic_index_english_data_tables(void) ICU4S_NAME("getter:AlphabeticIndexEnglishData.tables()") { icu4s_alphabetic_index_english_data value = { icu4s_alphaindex_english_v1, icu4s_collation_v1, icu4s_normalization_v1, icu4s_locales_v1 }; return value; }
 
 // Collation: the order of strings in a language: collation, normalization.
 typedef struct ICU4S_NAME("CollationTables") icu4s_collation_tables { const uint8_t * _Nonnull collation; const uint8_t * _Nonnull normalization; const uint8_t * _Nonnull locales; } icu4s_collation_tables;

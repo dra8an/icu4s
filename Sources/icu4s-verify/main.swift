@@ -504,6 +504,13 @@ case "alphaindex":
         let index = data.alphabeticIndexData.index(inLocaleIdentifier: locale)
         out += "\(locale)\tlabels\t\(zip(index.labels, index.labelTypes).map { "\($0)|\($1.rawValue)" }.joined(separator: " "))\n"
         for (n, name) in names.enumerated() { out += "\(locale)\t\(n + 1)\t\(index.bucketIndex(of: name))\n" }
+        // With the labels of English, and the sections of the names (decision 155).
+        let english = data.alphabeticIndexEnglishData.index(inLocaleIdentifier: locale)
+        out += "\(locale)\tlabels-english\t\(zip(english.labels, english.labelTypes).map { "\($0)|\($1.rawValue)" }.joined(separator: " "))\n"
+        for (n, name) in names.enumerated() { out += "\(locale)\te\(n + 1)\t\(english.bucketIndex(of: name))\n" }
+        for (b, section) in index.sections(of: names.enumerated(), name: \.element).enumerated() {
+            out += "\(locale)\tsection\t\(b)\t\(section.label)\t\(section.items.map { String($0.offset + 1) }.joined(separator: ","))\n"
+        }
         if out.utf8.count > 1 << 16 { print(out, terminator: ""); out = "" }
     }
     print(out, terminator: "")

@@ -4,6 +4,8 @@
 // createBucketList; the code follows it closely, with ICU4C's own classes and its @internal collator functions), and
 // the comparison (Scripts/verify-icu4c.sh alphaindex) checks the result against ICU4C's real AlphabeticIndex.
 //
+// With the argument "english", the labels of English are added to each locale's (decision 155).
+//
 // Standard input: one locale on each line. Output for each locale: lines "<locale>\tL\t<label>\t<type>" for the visible
 // buckets (type: 0 normal, 1 underflow, 2 inflow, 3 overflow) and "<locale>\tB\t<lower boundary>\t<display index>\t<key>"
 // for all buckets, in order; labels and boundaries as hexadecimal UTF-16 code units separated by "."; key: the sort key
@@ -100,7 +102,38 @@ static bool better(const Normalizer2 &nfkd, const UnicodeString &one, const Unic
     return one.compareCodePointOrder(other) < 0;
 }
 
-static void run(const char *name) {
+// ICU4C's addIndexExemplars: the index exemplars of a locale, else ones made from its standard exemplars, uppercased
+// for the locale. Also ICU4C's addLabels(locale), which adds them for another locale (decision 155: English).
+static void addIndexExemplars(const Locale &locale, UnicodeSet &initial) {
+    UErrorCode e = U_ZERO_ERROR;
+    ULocaleData *uld = ulocdata_open(locale.getName(), &e);
+    UnicodeSet exemplars;
+    ulocdata_getExemplarSet(uld, exemplars.toUSet(), 0, ULOCDATA_ES_INDEX, &e);
+    if (U_SUCCESS(e)) {
+        initial.addAll(exemplars);
+    } else {
+        e = U_ZERO_ERROR;
+        ulocdata_getExemplarSet(uld, exemplars.toUSet(), 0, ULOCDATA_ES_STANDARD, &e);
+        if (U_SUCCESS(e)) {
+            if (exemplars.containsSome(0x61, 0x7A) || exemplars.isEmpty()) { exemplars.add(0x61, 0x7A); }
+            if (exemplars.containsSome(0xAC00, 0xD7A3)) {
+                exemplars.remove(0xAC00, 0xD7A3).add(0xAC00).add(0xB098).add(0xB2E4).add(0xB77C).add(0xB9C8).add(0xBC14).add(0xC0AC)
+                    .add(0xC544).add(0xC790).add(0xCC28).add(0xCE74).add(0xD0C0).add(0xD30C).add(0xD558);
+            }
+            if (exemplars.containsSome(0x1200, 0x137F)) {
+                UErrorCode e2 = U_ZERO_ERROR;
+                UnicodeSet ethiopic(UnicodeString(u"[ሀለሐመሠረሰሸቀቈቐቘበቨተቸኀኈነኘአከኰኸዀወዐዘዠየደዸጀገጐጘጠጨጰጸፀፈፐፘ]"), e2);
+                ethiopic.retainAll(exemplars);
+                exemplars.remove(u'ሀ', 0x137F).addAll(ethiopic);
+            }
+            UnicodeSetIterator ei(exemplars);
+            while (ei.next()) { UnicodeString upper = ei.getString(); upper.toUpper(locale); initial.add(upper); }
+        }
+    }
+    ulocdata_close(uld);
+}
+
+static void run(const char *name, bool english) {
     UErrorCode status = U_ZERO_ERROR;
     // ICU4C's form of the identifier, as the other oracles give it ("no_NO_NY" is not a language tag).
     std::string icuName = strcmp(name, "und") == 0 ? "root" : name;
@@ -135,33 +168,9 @@ static void run(const char *name) {
             if (0x41 <= c && c <= 0x5A) { initial.add(0x41, 0x5A); break; }
         }
     } else {
-        UErrorCode e = U_ZERO_ERROR;
-        ULocaleData *uld = ulocdata_open(locale.getName(), &e);
-        UnicodeSet exemplars;
-        ulocdata_getExemplarSet(uld, exemplars.toUSet(), 0, ULOCDATA_ES_INDEX, &e);
-        if (U_SUCCESS(e)) {
-            initial.addAll(exemplars);
-        } else {
-            e = U_ZERO_ERROR;
-            ulocdata_getExemplarSet(uld, exemplars.toUSet(), 0, ULOCDATA_ES_STANDARD, &e);
-            if (U_SUCCESS(e)) {
-                if (exemplars.containsSome(0x61, 0x7A) || exemplars.isEmpty()) { exemplars.add(0x61, 0x7A); }
-                if (exemplars.containsSome(0xAC00, 0xD7A3)) {
-                    exemplars.remove(0xAC00, 0xD7A3).add(0xAC00).add(0xB098).add(0xB2E4).add(0xB77C).add(0xB9C8).add(0xBC14).add(0xC0AC)
-                        .add(0xC544).add(0xC790).add(0xCC28).add(0xCE74).add(0xD0C0).add(0xD30C).add(0xD558);
-                }
-                if (exemplars.containsSome(0x1200, 0x137F)) {
-                    UErrorCode e2 = U_ZERO_ERROR;
-                    UnicodeSet ethiopic(UnicodeString(u"[ሀለሐመሠረሰሸቀቈቐቘበቨተቸኀኈነኘአከኰኸዀወዐዘዠየደዸጀገጐጘጠጨጰጸፀፈፐፘ]"), e2);
-                    ethiopic.retainAll(exemplars);
-                    exemplars.remove(u'ሀ', 0x137F).addAll(ethiopic);
-                }
-                UnicodeSetIterator ei(exemplars);
-                while (ei.next()) { UnicodeString upper = ei.getString(); upper.toUpper(locale); initial.add(upper); }
-            }
-        }
-        ulocdata_close(uld);
+        addIndexExemplars(locale, initial);
     }
+    if (english) { addIndexExemplars(Locale::getEnglish(), initial); }
     // initLabels.
     UErrorCode e = U_ZERO_ERROR;
     const Normalizer2 *nfkd = Normalizer2::getNFKDInstance(e);
@@ -296,11 +305,13 @@ static void run(const char *name) {
     }
 }
 
-int main() {
+int main(int argc, char **argv) {
+    // With the argument "english": the labels of English added to those of each locale (ICU4C's addLabels(Locale::getEnglish())).
+    bool english = argc > 1 && strcmp(argv[1], "english") == 0;
     static char line[256];
     while (fgets(line, sizeof(line), stdin) != nullptr) {
         line[strcspn(line, "\n")] = 0;
-        run(line);
+        run(line, english);
     }
     return 0;
 }

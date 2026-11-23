@@ -55,6 +55,16 @@ print(SpoofChecker().areConfusable("paypal", "p\\u{430}ypal"))
 import SpoofBidi
 print(SpoofChecker().areBidiConfusable("J-2", "J\\u{200F}2\\u{2013}\\u{200F}", direction: .leftToRight))
 ''', []),
+    "alphaindex": (["AlphabeticIndexes"], '''import AlphabeticIndexes
+print(AlphabeticIndex(locale: "de").label(of: "Ärger"))
+''', []),
+    "alphaindex-english": (["AlphabeticIndexes"], '''import AlphabeticIndexes
+print(AlphabeticIndex(addingEnglishLabelsTo: "de").label(of: "Ärger"))
+''', []),
+    "alphaindex-sections": (["AlphabeticIndexes"], '''import AlphabeticIndexes
+let index = AlphabeticIndex(locale: "de")
+for section in index.sections(of: ["Ärger", "Zoe", "Bach"], name: { $0 }) where !section.items.isEmpty { print(section.label, section.items) }
+''', []),
     "translit-greek": (["Transliteration"], '''import Transliteration
 print(try! Transliterator("Greek-Latin").transliterate("Ελληνικά Αθήνα"))
 ''', ["Greek-Latin"]),

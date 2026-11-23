@@ -43,7 +43,7 @@ from kind_collation import Collation, CollationTypes  # noqa: E402
 from kind_bidi import Bidi  # noqa: E402
 from kind_idna import IDNA  # noqa: E402
 from kind_spoof import Spoof  # noqa: E402
-from kind_alphaindex import AlphaIndex  # noqa: E402
+from kind_alphaindex import AlphaIndex, AlphaIndexEnglish  # noqa: E402
 from kind_charsetdetection import CharsetDetection  # noqa: E402
 from kind_gender import Gender  # noqa: E402
 import kind_stringprep  # noqa: E402
@@ -102,6 +102,7 @@ SYMBOLS = {
     "idna": "icu4s_idna_v1",
     "spoof": "icu4s_spoof_v1",
     "alphaindex": "icu4s_alphaindex_v1",
+    "alphaindex/english": "icu4s_alphaindex_english_v1",
     "charsetdetection": "icu4s_charsetdetection_v1",
     "gender": "icu4s_gender_v1",
     "stringprep/rfc3491": "icu4s_stringprep_rfc3491_v1",
@@ -176,6 +177,8 @@ VALUES = [
       ("currencies", "currencies"), ("plurals", "plurals"), ("compact", "numbers/compact")]),
     ("AlphabeticIndexData", "icu4s_alphabetic_index_data", "tables", "The alphabetic index: buckets of names",
      [("buckets", "alphaindex"), ("collation", "collation"), ("normalization", "normalization")]),
+    ("AlphabeticIndexEnglishData", "icu4s_alphabetic_index_english_data", "tables", "The alphabetic index with the labels of English added (decision 155)",
+     [("buckets", "alphaindex/english"), ("collation", "collation"), ("normalization", "normalization")]),
     ("CollationTables", "icu4s_collation_tables", "tables", "Collation: the order of strings in a language",
      [("collation", "collation"), ("normalization", "normalization")]),
     ("CollationTypeTables", "icu4s_collation_type_tables", "tables", "Collation types other than the default: \"de-u-co-phonebk\", \"zh-u-co-stroke\"",
@@ -234,7 +237,7 @@ def pack(args):
     segmentation = Segmentation(os.path.join(os.path.dirname(args.unidata), "brkitr"), args.brk)
     kinds += [segmentation, SegmentationOther(segmentation, "segmentation/word"), SegmentationOther(segmentation, "segmentation/sentence"),
               SegmentationOther(segmentation, "segmentation/line"), SegmentationOther(segmentation, "segmentation/line/styles")]
-    kinds += [CaseMap(os.path.dirname(os.path.dirname(args.unidata)), args.unidata), CaseMapTitle(args.unidata), Collation(args.collation), CollationTypes(args.collation), Bidi(args.unidata), IDNA(), Spoof(), AlphaIndex(), CharsetDetection(), Gender(args.cldr)] + kind_stringprep.kinds() + [Transliteration(args.cldr), UnicodeSetPatterns()] + kind_properties.kinds()
+    kinds += [CaseMap(os.path.dirname(os.path.dirname(args.unidata)), args.unidata), CaseMapTitle(args.unidata), Collation(args.collation), CollationTypes(args.collation), Bidi(args.unidata), IDNA(), Spoof(), AlphaIndex(), AlphaIndexEnglish(), CharsetDetection(), Gender(args.cldr)] + kind_stringprep.kinds() + [Transliteration(args.cldr), UnicodeSetPatterns()] + kind_properties.kinds()
     for locale, root in cldr.main_files(args.cldr, shipped):
         for kind in kinds:
             kind.read(locale, root)

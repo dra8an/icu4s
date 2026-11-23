@@ -10,4 +10,6 @@ import sys; sys.path.insert(0, 'DataBuild')
 import tables
 print('\n'.join(sorted(tables.read_pack('Data/full.pack').locales.parents)))" > work/icu-alphaindex/locales.txt
 DYLD_LIBRARY_PATH=$ICU/lib work/alphaindex_export < work/icu-alphaindex/locales.txt > work/icu-alphaindex/buckets.txt || exit 1
+# With the labels of English added (decision 155; the kind alphaindex/english).
+DYLD_LIBRARY_PATH=$ICU/lib work/alphaindex_export english < work/icu-alphaindex/locales.txt > work/icu-alphaindex/buckets-english.txt || exit 1
 echo "work/icu-alphaindex/buckets.txt: $(wc -l < work/icu-alphaindex/locales.txt | tr -d ' ') locales, $(grep -c '	L	' work/icu-alphaindex/buckets.txt) labels"
