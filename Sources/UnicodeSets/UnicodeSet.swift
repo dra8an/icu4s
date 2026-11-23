@@ -128,6 +128,29 @@ public struct UnicodeSet: Sendable, Hashable {
     public func symmetricDifference(_ other: UnicodeSet) -> UnicodeSet { var copy = self; copy.formSymmetricDifference(other); return copy }
     public func complemented() -> UnicodeSet { var copy = self; copy.complement(); return copy }
 
+    // Comparisons (decision 152), with the names of Swift's SetAlgebra (the set has code points and strings, so it does
+    // not conform: SetAlgebra has one Element). ICU4C's containsAll is isSuperset(of:), containsNone isDisjoint(with:),
+    // containsSome !isDisjoint(with:).
+
+    /// True when every code point and string of the other set is in this one (ICU4C's containsAll).
+    public func isSuperset(of other: UnicodeSet) -> Bool {
+        UnicodeSet.merge(other.list, list) { $0 && !$1 }.isEmpty && other.strings.allSatisfy { contains($0) }
+    }
+
+    /// True when every code point and string of this set is in the other one.
+    public func isSubset(of other: UnicodeSet) -> Bool { other.isSuperset(of: self) }
+
+    /// True when the sets have no code point and no string in common (ICU4C's containsNone).
+    public func isDisjoint(with other: UnicodeSet) -> Bool {
+        UnicodeSet.merge(list, other.list) { $0 && $1 }.isEmpty && !strings.contains { other.contains($0) }
+    }
+
+    /// True when this set is a subset of the other one and not equal to it.
+    public func isStrictSubset(of other: UnicodeSet) -> Bool { self != other && isSubset(of: other) }
+
+    /// True when this set is a superset of the other one and not equal to it.
+    public func isStrictSuperset(of other: UnicodeSet) -> Bool { self != other && isSuperset(of: other) }
+
     // ------------------------------------------------------------------------------------------------ pattern
 
     /// The pattern of the set, as ICU4C's toPattern(false) writes it for a set that was not made from a pattern

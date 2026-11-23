@@ -433,7 +433,7 @@ final class RuleParser: UnicodeSetSymbols {
                 let set: UnicodeSet
                 do {
                     set = try UnicodeSet(pattern: ruleScalars, at: &at, properties: engine.properties, symbols: self, resolver: engine.resolvedSet)
-                } catch let e as UnicodeSetPatternError {
+                } catch let e as PatternFailure {
                     throw error("a malformed set: \(e.message)", e.offset)
                 }
                 buffer.append(try generateStandIn(.set(SetMatcher(set))))

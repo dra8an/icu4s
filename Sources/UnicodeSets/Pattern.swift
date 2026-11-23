@@ -20,10 +20,19 @@ package protocol UnicodeSetSymbols {
 import Core
 import UnicodeProperties
 
-/// A pattern that cannot be read: what is wrong, and where (an offset in Unicode scalars).
+/// A pattern that cannot be read: what is wrong, and where in the pattern (decision 152).
 public struct UnicodeSetPatternError: Error, Sendable, Hashable {
     public let message: String
-    public let offset: Int
+    /// The index in the pattern where reading stopped (the pattern's end index when the pattern ends too early).
+    public let index: String.Index
+}
+
+/// The parser's error: where, as an offset in the Unicode scalars of the text that it reads. The public initializers
+/// turn it into `UnicodeSetPatternError`; the rules of transliteration, which read sets inside their own text, take the
+/// offset.
+package struct PatternFailure: Error {
+    package let message: String
+    package let offset: Int
 }
 
 extension UnicodeSet {
@@ -35,8 +44,10 @@ extension UnicodeSet {
     }
 
     /// The set of a pattern: from the sets that the data tool resolved for the app's literal patterns when the data has
-    /// it (decision 144), else read with the properties of a source.
-    public init(pattern: String, resolved: UnicodeSetPatterns, properties: PropertySource) throws {
+    /// it (decision 144), else read with the properties of a source. Only for `init(pattern:)`, which is emitted into the
+    /// app (decision 152: not public).
+    @usableFromInline
+    package init(pattern: String, resolved: UnicodeSetPatterns, properties: PropertySource) throws {
         let reader = TableReader(table: resolved.table, locales: resolved.locales, kind: 52, name: "unicodeset/patterns")
         if let root = reader.locales.locale("und".utf8), let reference = reader.reference(locale: root, key: TableReader.nameKey(pattern)) {
             let value = String(decoding: reader.largeValue(reference), as: UTF8.self)
@@ -52,9 +63,14 @@ extension UnicodeSet {
     /// The set of a pattern, with the properties of a source.
     public init(pattern: String, properties: PropertySource) throws {
         var parser = PatternParser(Array(pattern.unicodeScalars), properties)
-        self = try parser.parseSet()
-        parser.skipWhiteSpace()
-        guard parser.at == parser.text.count else { throw parser.error("text after the set") }
+        do {
+            self = try parser.parseSet()
+            parser.skipWhiteSpace()
+            guard parser.at == parser.text.count else { throw parser.error("text after the set") }
+        } catch let failure as PatternFailure {
+            let index = pattern.unicodeScalars.index(pattern.startIndex, offsetBy: failure.offset)
+            throw UnicodeSetPatternError(message: failure.message, index: index)
+        }
     }
 
     /// The set of a pattern that starts at `at` in a longer text, with the variables of a syntax (ICU4C's
@@ -88,7 +104,7 @@ struct PatternParser {
 
     init(_ text: [Unicode.Scalar], _ properties: PropertySource) { (self.text, self.properties) = (text, properties) }
 
-    func error(_ message: String) -> UnicodeSetPatternError { UnicodeSetPatternError(message: message, offset: at) }
+    func error(_ message: String) -> PatternFailure { PatternFailure(message: message, offset: at) }
 
     func peek(_ offset: Int = 0) -> UInt32? { at + offset < text.count ? text[at + offset].value : nil }
 
