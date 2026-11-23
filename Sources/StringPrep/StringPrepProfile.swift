@@ -1,7 +1,8 @@
 // StringPrep (RFC 3454), ported from ICU4C 80's common/usprep.cpp (decision 141): the profiles of ICU4C (nameprep,
 // NFS4, iSCSI, XMPP nodeprep and resourceprep, MIB, SASLprep, trace, LDAP) as data (the kinds stringprep/<file>), the
 // mapping, ICU4C's filtered NFKC (only the code points of Unicode 3.2 are normalized), the prohibited code points and the
-// bidi check. The public API is a draft for the user's review (Docs: "New components 2026-11-21").
+// bidi check. The API was a draft of the unattended run, reviewed with the user on 2026-11-23: errors with the character
+// that fails, not ICU4C's offsets (decision 158).
 
 import Core
 import Normalization
@@ -16,11 +17,23 @@ func rootBytes(_ table: UnsafePointer<UInt8>, _ locales: UnsafePointer<UInt8>, k
     return reader.largeValue(reference)
 }
 
-/// An error of StringPrep (ICU4C's U_STRINGPREP_... errors), with the offset in UTF-16 code units.
+/// An error of StringPrep (ICU4C's U_STRINGPREP_... errors), with the character that fails (decision 158).
 public enum StringPrepError: Error, Sendable, Hashable {
-    case unassigned(offset: Int)
-    case prohibited(offset: Int)
-    case bidi(offset: Int)
+    /// A character not assigned in Unicode 3.2 (without `allowUnassigned`).
+    case unassigned(Unicode.Scalar)
+    /// A character that the profile prohibits, after its mapping and normalization: the character of the prepared text.
+    case prohibited(Unicode.Scalar)
+    /// The bidi rule of RFC 3454 section 6: the text has right-to-left and left-to-right characters, or a right-to-left
+    /// text does not start and end with a right-to-left character.
+    case bidi
+}
+
+/// The error with ICU4C's offset in UTF-16 code units, for the comparison with ICU4C: in the given text for an
+/// unassigned character, in the text after mapping and normalization for the others (which the caller does not see,
+/// so the public error has the character).
+package struct StringPrepFailure: Error {
+    package let error: StringPrepError
+    package let offset: Int
 }
 
 /// A StringPrep profile (ICU4C's UStringPrepProfile).
@@ -42,7 +55,16 @@ public struct StringPrepProfile: @unchecked Sendable {
     }
 
     /// usprep_prepare: the prepared text, or the error. allowUnassigned: ICU4C's USPREP_ALLOW_UNASSIGNED.
-    public func prepare(_ text: String, allowUnassigned: Bool = false) throws -> String {
+    public func prepare(_ text: String, allowUnassigned: Bool = false) throws(StringPrepError) -> String {
+        do {
+            return try prepareReportingOffset(text, allowUnassigned: allowUnassigned)
+        } catch {
+            throw error.error
+        }
+    }
+
+    /// The same, with ICU4C's offset in the error.
+    package func prepareReportingOffset(_ text: String, allowUnassigned: Bool = false) throws(StringPrepFailure) -> String {
         // usprep_map.
         var mapped: [UInt16] = []
         var at = 0
@@ -52,7 +74,7 @@ public struct StringPrepProfile: @unchecked Sendable {
             let type = value & 3
             let length = scalar.utf16.count
             defer { at += length }
-            if type == 1 && !allowUnassigned { throw StringPrepError.unassigned(offset: at) }
+            if type == 1 && !allowUnassigned { throw StringPrepFailure(error: .unassigned(scalar), offset: at) }
             if type == 3 {
                 var units: [UInt32] = []
                 trie.appendUnits(Int(value >> 8), Int((value >> 3) & 0x1F), to: &units)
@@ -88,7 +110,7 @@ public struct StringPrepProfile: @unchecked Sendable {
             let c = scalar.value
             index += scalar.utf16.count
             let value = trie.value(c)
-            if value & 3 == 2 || (value & 3 == 3 && value & 4 != 0) { throw StringPrepError.prohibited(offset: index - scalar.utf16.count) }
+            if value & 3 == 2 || (value & 3 == 3 && value & 4 != 0) { throw StringPrepFailure(error: .prohibited(scalar), offset: index - scalar.utf16.count) }
             if flags & 2 != 0 {
                 direction = bidi.value(c)
                 if firstDirection < 0 { firstDirection = direction }
@@ -97,9 +119,9 @@ public struct StringPrepProfile: @unchecked Sendable {
             }
         }
         if flags & 2 != 0 {
-            if leftToRight && rightToLeft { throw StringPrepError.bidi(offset: max(rtlPosition, ltrPosition)) }
+            if leftToRight && rightToLeft { throw StringPrepFailure(error: .bidi, offset: max(rtlPosition, ltrPosition)) }
             if rightToLeft && !((firstDirection == 1 || firstDirection == 13) && (direction == 1 || direction == 13)) {
-                throw StringPrepError.bidi(offset: rtlPosition)
+                throw StringPrepFailure(error: .bidi, offset: rtlPosition)
             }
         }
         return result

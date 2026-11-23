@@ -32,4 +32,24 @@ import TestSupport
             #expect(result.map { Array($0.unicodeScalars) } == expected.map { Array($0.unicodeScalars) }, "\(file): \(source)")
         }
     }
+
+    /// The errors with the character that fails (decision 158); ICU4C's errors and offsets for the same texts in SASLprep
+    /// (its oracle: U_STRINGPREP_PROHIBITED_ERROR 1, U_STRINGPREP_UNASSIGNED_ERROR 1, U_STRINGPREP_CHECK_BIDI_ERROR 0).
+    @Test func errors() throws {
+        let saslprep = full.stringPrepProfile("rfc4013")
+        func failure(_ text: String) -> (StringPrepError, Int)? {
+            do { _ = try saslprep.prepareReportingOffset(text); return nil } catch { return (error.error, error.offset) }
+        }
+        #expect(failure("I\u{7}X")! == (.prohibited("\u{7}"), 1))
+        #expect(failure("a\u{221}b")! == (.unassigned("\u{221}"), 1))
+        #expect(failure("\u{627}1")! == (.bidi, 0))
+        // The public error: the same, without the offset.
+        do {
+            _ = try saslprep.prepare("a\u{221}b")
+            Issue.record("no error")
+        } catch {
+            #expect(error == .unassigned("\u{221}"))
+        }
+        #expect(try saslprep.prepare("a\u{221}b", allowUnassigned: true) == "a\u{221}b")
+    }
 }

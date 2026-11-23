@@ -706,15 +706,15 @@ case "stringprep":
             for option in 0..<(both ? 2 : 1) {
                 out += "\(number)\t\(files[f])\t\(option)\t"
                 do {
-                    let result = try profile.prepare(text, allowUnassigned: option == 1)
+                    let result = try profile.prepareReportingOffset(text, allowUnassigned: option == 1)
                     out += result.utf16.map { String($0, radix: 16, uppercase: true) }.joined(separator: ".") + "\n"
-                } catch let error as StringPrepError {
-                    switch error {
-                    case .unassigned(let offset): out += "U_STRINGPREP_UNASSIGNED_ERROR \(offset)\n"
-                    case .prohibited(let offset): out += "U_STRINGPREP_PROHIBITED_ERROR \(offset)\n"
-                    case .bidi(let offset): out += "U_STRINGPREP_CHECK_BIDI_ERROR \(offset)\n"
+                } catch {
+                    switch error.error {
+                    case .unassigned: out += "U_STRINGPREP_UNASSIGNED_ERROR \(error.offset)\n"
+                    case .prohibited: out += "U_STRINGPREP_PROHIBITED_ERROR \(error.offset)\n"
+                    case .bidi: out += "U_STRINGPREP_CHECK_BIDI_ERROR \(error.offset)\n"
                     }
-                } catch { out += "\(error)\n" }
+                }
             }
         }
         if out.utf8.count > 1 << 16 { print(out, terminator: ""); out = "" }

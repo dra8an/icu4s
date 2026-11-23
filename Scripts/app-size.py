@@ -76,6 +76,9 @@ import DatePatterns
 let zone = TimeZones.table.zone(.america_los_angeles)
 print(try! MessageFormat("{0, time, short}", locale: "en", timeZone: zone).format([.date(secondsSince1970: 1_690_000_000)]))
 ''', []),
+    "saslprep": (["StringPrep"], '''import StringPrep
+print((try? StringPrepProfile.saslprep.prepare("I\\u{AD}X")) ?? "error")
+''', []),
     "translit-greek": (["Transliteration"], '''import Transliteration
 print(try! Transliterator("Greek-Latin").transliterate("Ελληνικά Αθήνα"))
 ''', ["Greek-Latin"]),
