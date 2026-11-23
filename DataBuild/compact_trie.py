@@ -8,25 +8,28 @@ block for each 2^4 code points: blocks of 2^5 entries), u16 data[] (the number o
 2^4 entries), u16 buffer[] (the decompositions, in UTF-16). The blocks of each level are kept once.
 The data shift field has bit 8 set when the data entries have 4 bits, 2 in a byte, the lower 4 bits first (a trie of at most
 16 distinct values, made with small=True, whose shifts are the ones that give the fewest bytes); its count is then the
-number of entries.
+number of entries. It has bit 9 set when the data entries have 8 bits, one byte each (a trie of at most 256 distinct
+values, made with bytes_=True; decision 145). In both, the data is padded to an even number of bytes.
 """
 import struct
 
 TOP_SHIFT, DATA_SHIFT = 9, 4
 
 
-def pack_trie(values, buffer, small=False, top_shift=TOP_SHIFT, data_shift=DATA_SHIFT, nibbles=None):
+def pack_trie(values, buffer, small=False, top_shift=TOP_SHIFT, data_shift=DATA_SHIFT, nibbles=None, bytes_=False):
     """The bytes of a trie of the values (a dictionary code point -> value) and of the buffer (code points). small: at
     most 16 distinct values, in 4 bits each, with the shifts that give the fewest bytes. nibbles False: entries of 16
-    bits with other shifts than the default (the kind bidi); None: 4 bits exactly when the shifts are not the default."""
+    bits with other shifts than the default (the kind bidi); None: 4 bits exactly when the shifts are not the default.
+    bytes_: entries of 8 bits (at most 256 distinct values; decision 145)."""
     if small:
         return min((pack_trie(values, buffer, False, top, data) for top in (9, 10, 11, 12) for data in (4, 5, 6) if data < top), key=len)
     if nibbles is None:
-        nibbles = (top_shift, data_shift) != (TOP_SHIFT, DATA_SHIFT)
+        nibbles = (top_shift, data_shift) != (TOP_SHIFT, DATA_SHIFT) and not bytes_
     last = max((cp for cp, value in values.items() if value), default=0)
     limit = ((last >> top_shift) + 1) << top_shift
     distinct = [0] + sorted(set(values.values()) - {0})
     assert not nibbles or len(distinct) <= 16
+    assert not bytes_ or (len(distinct) <= 256 and not nibbles)
     number = {value: index for index, value in enumerate(distinct)}
     data_blocks, middle_blocks, top, middle, data = {}, {}, [], [], []
     for top_start in range(0, limit, 1 << top_shift):
@@ -47,9 +50,11 @@ def pack_trie(values, buffer, small=False, top_shift=TOP_SHIFT, data_shift=DATA_
     if nibbles:
         packed = bytes(data[i] | (data[i + 1] << 4 if i + 1 < len(data) else 0) for i in range(0, len(data), 2))
         data_bytes = packed + (b"\0" if len(packed) % 2 else b"")
+    elif bytes_:
+        data_bytes = bytes(data) + (b"\0" if len(data) % 2 else b"")
     else:
         data_bytes = struct.pack("<%dH" % len(data), *data)
-    return (struct.pack("<8I", limit, top_shift, data_shift | (0x100 if nibbles else 0), len(distinct), len(top), len(middle), len(data), len(units))
+    return (struct.pack("<8I", limit, top_shift, data_shift | (0x100 if nibbles else 0) | (0x200 if bytes_ else 0), len(distinct), len(top), len(middle), len(data), len(units))
             + struct.pack("<%dI" % len(distinct), *distinct) + struct.pack("<%dH" % len(top), *top)
             + struct.pack("<%dH" % len(middle), *middle) + data_bytes + struct.pack("<%dH" % len(units), *units))
 
@@ -57,7 +62,7 @@ def pack_trie(values, buffer, small=False, top_shift=TOP_SHIFT, data_shift=DATA_
 def trie_value(blob, cp):
     """The value of a code point in the bytes of a trie (the lookup of the module Normalization, for a check)."""
     limit, top_shift, data_shift, nv, nt, nm, nd, nb = struct.unpack_from("<8I", blob)
-    nibbles, data_shift = data_shift & 0x100, data_shift & 0xFF
+    nibbles, eight, data_shift = data_shift & 0x100, data_shift & 0x200, data_shift & 0xFF
     if cp >= limit:
         return 0
     at = 32
@@ -67,7 +72,12 @@ def trie_value(blob, cp):
     top = struct.unpack_from("<H", blob, top_at + 2 * (cp >> top_shift))[0]
     middle = struct.unpack_from("<H", blob, middle_at + 2 * ((top << (top_shift - data_shift)) + ((cp >> data_shift) & ((1 << (top_shift - data_shift)) - 1))))[0]
     entry = (middle << data_shift) + (cp & ((1 << data_shift) - 1))
-    data = (blob[data_at + entry // 2] >> (4 * (entry & 1))) & 15 if nibbles else struct.unpack_from("<H", blob, data_at + 2 * entry)[0]
+    if nibbles:
+        data = (blob[data_at + entry // 2] >> (4 * (entry & 1))) & 15
+    elif eight:
+        data = blob[data_at + entry]
+    else:
+        data = struct.unpack_from("<H", blob, data_at + 2 * entry)[0]
     return struct.unpack_from("<I", blob, values_at + 4 * data)[0]
 
 

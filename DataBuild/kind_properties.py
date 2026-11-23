@@ -85,12 +85,12 @@ def ranges(text):
 
 
 def best_trie(values, buffer=()):
-    """The smallest CompactTrie of the values: 4-bit entries when there are at most 16 values, else 16-bit entries
-    with the shifts that give the fewest bytes."""
+    """The smallest CompactTrie of the values: 4-bit entries when there are at most 16 values, 8-bit entries when there
+    are at most 256 (decision 145), else 16-bit entries; each with the shifts that give the fewest bytes."""
     distinct = len(set(values.values()) | {0})
     if distinct <= 16:
         return compact_trie.pack_trie(values, list(buffer), small=True)
-    return min((compact_trie.pack_trie(values, list(buffer), False, top, data, nibbles=False)
+    return min((compact_trie.pack_trie(values, list(buffer), False, top, data, nibbles=False, bytes_=distinct <= 256)
                 for top in (9, 10, 11, 12) for data in (3, 4, 5, 6) if data < top), key=len)
 
 

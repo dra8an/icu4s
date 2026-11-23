@@ -11,6 +11,8 @@ package struct CompactTrie: @unchecked Sendable {
     let dataShift: UInt32
     /// The data entries have 4 bits, 2 in a byte (a trie of at most 16 values).
     let nibbles: Bool
+    /// The data entries have 8 bits (a trie of at most 256 values; decision 145).
+    let eight: Bool
     let valuesAt: Int
     let topAt: Int
     let middleAt: Int
@@ -26,11 +28,12 @@ package struct CompactTrie: @unchecked Sendable {
         topShift = UInt32(u32(4))
         dataShift = UInt32(u32(8) & 0xFF)
         nibbles = u32(8) & 0x100 != 0
+        eight = u32(8) & 0x200 != 0
         valuesAt = 32
         topAt = valuesAt + 4 * u32(12)
         middleAt = topAt + 2 * u32(16)
         dataAt = middleAt + 2 * u32(20)
-        bufferAt = dataAt + (nibbles ? ((u32(24) + 1) / 2 + 1) & ~1 : 2 * u32(24))
+        bufferAt = dataAt + (nibbles ? ((u32(24) + 1) / 2 + 1) & ~1 : eight ? (u32(24) + 1) & ~1 : 2 * u32(24))
         precondition(bufferAt + 2 * u32(28) == bytes.count, "the normalization data has an unknown format")
     }
 
@@ -44,7 +47,8 @@ package struct CompactTrie: @unchecked Sendable {
         let top = u16(topAt + 2 * Int(c >> topShift))
         let middle = u16(middleAt + 2 * ((top << Int(topShift - dataShift)) + Int((c >> dataShift) & ((1 << (topShift - dataShift)) - 1))))
         let entry = (middle << Int(dataShift)) + Int(c & ((1 << dataShift) - 1))
-        let data = nibbles ? Int(base.load(fromByteOffset: dataAt + entry / 2, as: UInt8.self) >> UInt8(4 * (entry & 1)) & 15) : u16(dataAt + 2 * entry)
+        let data = nibbles ? Int(base.load(fromByteOffset: dataAt + entry / 2, as: UInt8.self) >> UInt8(4 * (entry & 1)) & 15)
+            : eight ? Int(base.load(fromByteOffset: dataAt + entry, as: UInt8.self)) : u16(dataAt + 2 * entry)
         return UInt32(littleEndian: base.loadUnaligned(fromByteOffset: valuesAt + 4 * data, as: UInt32.self))
     }
 
