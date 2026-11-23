@@ -134,8 +134,8 @@ contraction whose next character is a precomposed Hangul syllable does not match
 than in ICU4C (root: ICU4C 7C 04 02 ..., icu4s FE 12 37 E2 ...). ICU4C matches it on its FCD text. In ICU4C's data such
 contractions are the U+FDD1 script boundaries of the alphabetic index (and U+FDD0 ones of some tailorings), which do not
 occur in ordinary text; ICU4C gives the decomposed form the same key as icu4s. The alphabetic index works around it
-with ICU4C's keys of its boundaries. Not fixed: the run did not change existing modules (Docs: "Collation fast Latin bug
-2026-11-20", second finding).
+with ICU4C's keys of its boundaries. Not fixed: the run did not change existing modules (Docs/Swift-Foundation-bugs/port-collation/
+Contractions-before-a-Hangul-syllable-2026-11-21.md).
 
 ## MessageFormat (decision 139)
 
