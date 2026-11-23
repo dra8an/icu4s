@@ -364,12 +364,16 @@ struct PatternParser {
     /// ICU4C's applyPropertyAlias and applyIntPropertyValue.
     func propertySet(_ name: String, _ value: String?) throws -> UnicodeSet {
         guard let names = properties.names else { throw error("no names of properties in the data") }
-        let generalCategoryMask = 0x2000, script = 0x100A, scriptExtensions = 0x7000, numericValue = 0x3000
+        let generalCategoryMask = Int(Property.generalCategoryMask.rawValue), script = Int(Property.script.rawValue)
+        let scriptExtensions = Int(Property.scriptExtensions.rawValue), numericValue = Int(Property.numericValue.rawValue)
+        let generalCategory = Int(Property.generalCategory.rawValue), age = Int(Property.age.rawValue)
+        // The names data works with properties as Property; this parser with their numbers (ranges of UProperty).
+        func valueNumber(_ name: String, of property: Int) -> Int? { names.value(named: name, of: Property(rawValue: Int32(property))!) }
         var property: Int
         var wanted: Int
         if let value {
-            guard let p = names.property(named: name) else { throw error("an unknown property: \(name)") }
-            property = p == 0x1005 ? generalCategoryMask : p
+            guard let p = names.property(named: name).map({ Int($0.rawValue) }) else { throw error("an unknown property: \(name)") }
+            property = p == generalCategory ? generalCategoryMask : p
             switch property {
             case 0..<0x1000:
                 // A binary property: yes or no.
@@ -379,7 +383,7 @@ struct PatternParser {
                 default: throw error("a value of a binary property: \(value)")
                 }
             case 0x1000..<0x2000, generalCategoryMask:
-                if let v = names.value(named: value, of: property) {
+                if let v = valueNumber(value, of: property) {
                     wanted = v
                 } else if [0x1002, 0x1010, 0x1011].contains(property), let v = Double(value), v >= 0, v <= 255, v == v.rounded() {
                     wanted = Int(v)   // a combining class as a number
@@ -398,9 +402,9 @@ struct PatternParser {
                 }
                 return set
             case scriptExtensions:
-                guard let v = names.value(named: value, of: script) else { throw error("an unknown script: \(value)") }
+                guard let v = valueNumber(value, of: script) else { throw error("an unknown script: \(value)") }
                 wanted = v
-            case 0x4000:
+            case age:
                 // Age: the code points assigned in that version or before (ICU4C's versionFilter). The version is read as
                 // ICU4C's u_versionFromString: numbers separated by ".", up to the first that is not one ("x" is 0.0).
                 guard let ages = properties.ages else { throw error("no ages in the data") }
@@ -426,11 +430,11 @@ struct PatternParser {
             }
         } else {
             // A value of the general category mask, of the script, a binary property, or Any, ASCII, Assigned.
-            if let v = names.value(named: name, of: generalCategoryMask) {
+            if let v = valueNumber(name, of: generalCategoryMask) {
                 (property, wanted) = (generalCategoryMask, v)
-            } else if let v = names.value(named: name, of: script) {
+            } else if let v = valueNumber(name, of: script) {
                 (property, wanted) = (script, v)
-            } else if let p = names.property(named: name), p < 0x1000 {
+            } else if let p = names.property(named: name).map({ Int($0.rawValue) }), p < 0x1000 {
                 (property, wanted) = (p, 1)
             } else {
                 switch PropertyNames.loose(name) {

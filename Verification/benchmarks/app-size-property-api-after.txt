@@ -1,0 +1,5 @@
+# Scripts/app-size.py at 5633449+
+# case	stripped	over reference	data bytes	property kinds (bytes)
+reference	132640	+0	5986	0 kinds, 0 bytes
+property	210560	+77920	28946	2 kinds, 22960 bytes
+property-names	243616	+110976	69056	3 kinds, 63070 bytes

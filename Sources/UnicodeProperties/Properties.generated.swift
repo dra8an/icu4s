@@ -328,22 +328,26 @@ public enum EnumeratedProperty {
 
 extension NumericValues {
     /// The data of the kind properties/nv.
-    public static var data: NumericValues { @_alwaysEmitIntoClient get { NumericValues(PropertyNumericValue.table.table, PropertyNumericValue.table.locales, kind: 203, name: "properties/nv") } }
+    @_alwaysEmitIntoClient
+    public init() { self.init(PropertyNumericValue.table.table, PropertyNumericValue.table.locales, kind: 203, name: "properties/nv") }
 }
 
 extension ScriptExtensions {
     /// The data of the kind properties/scx.
-    public static var data: ScriptExtensions { @_alwaysEmitIntoClient get { ScriptExtensions(PropertyScriptExtensions.table.table, PropertyScriptExtensions.table.locales, kind: 204, name: "properties/scx") } }
+    @_alwaysEmitIntoClient
+    public init() { self.init(PropertyScriptExtensions.table.table, PropertyScriptExtensions.table.locales, kind: 204, name: "properties/scx") }
 }
 
 extension PropertyNames {
     /// The data of the kind properties/names.
-    public static var data: PropertyNames { @_alwaysEmitIntoClient get { PropertyNames(PropertyNameData.table.table, PropertyNameData.table.locales, kind: 205, name: "properties/names") } }
+    @_alwaysEmitIntoClient
+    public convenience init() { self.init(PropertyNameData.table.table, PropertyNameData.table.locales, kind: 205, name: "properties/names") }
 }
 
 extension CharacterAges {
     /// The data of the kind properties/age.
-    public static var data: CharacterAges { @_alwaysEmitIntoClient get { CharacterAges(PropertyAge.table.table, PropertyAge.table.locales, kind: 206, name: "properties/age") } }
+    @_alwaysEmitIntoClient
+    public init() { self.init(PropertyAge.table.table, PropertyAge.table.locales, kind: 206, name: "properties/age") }
 }
 
 extension PropertySource {

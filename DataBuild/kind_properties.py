@@ -267,7 +267,32 @@ def values_header():
             label = long_value if short in ("", long_value) else "%s (%s)" % (long_value, short)
             out.append("    %s_%s __attribute__((swift_name(\"%s\"))) = %d,   // %s" % (c_name, constant, constant, value, label))
         out.append("} %s;" % c_name)
+    out += property_enum()
     return "\n".join(out) + "\n"
+
+
+def property_enum():
+    """The properties themselves as an open C enum with ICU4C's UProperty numbers (Property.generalCategory; decision
+    151): every property that the names data has, so that PropertyNames and CodePointSet.property are typed."""
+    out = ["", "/// The Unicode properties, with ICU4C's numbers (UProperty).",
+           "typedef enum __attribute__((enum_extensibility(open))) __attribute__((swift_name(\"Property\"))) icu4s_property : int32_t {"]
+    seen = {}
+    for line in read_export()["properties/names"][3].split("\n"):
+        fields = line.split("\t")
+        if len(fields) != 3 or fields[0] != "P":
+            continue
+        number, parts = int(fields[1]), fields[2].split("|")
+        long_name = parts[1] if len(parts) > 1 and parts[1] else parts[0]
+        if not parts[0]:
+            long_name = "posix_" + long_name   # alnum, blank, graph, print, xdigit: as DataBuild/properties.tsv
+        constant = swift_name(long_name)
+        assert constant.isalnum() and constant not in seen, (constant, number)
+        seen[constant] = number
+        label = long_name if parts[0] in ("", long_name) else "%s (%s)" % (long_name, parts[0])
+        # Not icu4s_property_<name>: those are the C values of the data (build.py).
+        out.append("    icu4s_uproperty_%s __attribute__((swift_name(\"%s\"))) = %d,   // %s" % (constant, constant, number, label))
+    out.append("} icu4s_property;")
+    return out
 
 
 def module_swift():
@@ -298,13 +323,15 @@ def module_swift():
                     "    public static var %s: %s { @_alwaysEmitIntoClient get { %s } }"
                     % (swift if swift != "default" else "`default`", result_type, body)]
         out.append("}")
-    # The types of the values are C enums of Sources/CData/include/PropertyValues.h (decision 146).
+    # The types of the values are C enums of Sources/CData/include/PropertyValues.h (decision 146). The other properties
+    # are made with init(), as the other modules' types (decisions 112, 151).
     extra = {r[2]: r for r in rows if r[2] in ("numeric", "scx", "names", "age")}
-    for type_, accessor, result in [("numeric", "numericValues", "NumericValues"), ("scx", "scriptExtensions", "ScriptExtensions"), ("names", "names", "PropertyNames"), ("age", "ages", "CharacterAges")]:
+    for type_, result, convenience in [("numeric", "NumericValues", ""), ("scx", "ScriptExtensions", ""), ("names", "PropertyNames", "convenience "), ("age", "CharacterAges", "")]:
         code, kind, _, number, long_name, _ = extra[type_]
         out += ["", "extension %s {" % result,
                 "    /// The data of the kind %s." % kind,
-                "    public static var data: %s { @_alwaysEmitIntoClient get { %s(%s.table.table, %s.table.locales, kind: %d, name: \"%s\") } }" % (result, result, type_name(long_name), type_name(long_name), code, kind),
+                "    @_alwaysEmitIntoClient",
+                "    public %sinit() { self.init(%s.table.table, %s.table.locales, kind: %d, name: \"%s\") }" % (convenience, type_name(long_name), type_name(long_name), code, kind),
                 "}"]
     out += ["", "extension PropertySource {",
             "    /// Each kind of property by its code: ICU4C's UProperty, the kind and its type (for the properties of",

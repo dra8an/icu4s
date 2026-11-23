@@ -35,16 +35,19 @@ private let names: PropertyNames = {
     @Test func TestPropertyNames() {
         var checked = 0
         for row in Registry.propertyKinds where row.type != "names" {
-            for alias in names.names(of: row.property) where !alias.isEmpty {
+            let property = Property(rawValue: Int32(row.property))!
+            for alias in names.names(of: property) where !alias.isEmpty {
                 for variant in [alias, alias.uppercased(), alias.lowercased(), alias.replacingOccurrences(of: "_", with: " "), alias.replacingOccurrences(of: "_", with: "-")] {
-                    #expect(names.property(named: variant) == row.property, "\(variant)")
+                    #expect(names.property(named: variant) == property, "\(variant)")
                     checked += 1
                 }
             }
         }
-        #expect(names.value(named: "Lu", of: 0x1005) == 1 && names.value(named: "uppercase letter", of: 0x1005) == 1)
-        #expect(names.value(named: "Greek", of: 0x100A) == 14 && names.value(named: "grek", of: 0x100A) == 14)
-        #expect(names.names(of: 14, property: 0x100A).prefix(2) == ["Grek", "Greek"])
+        #expect(names.value(named: "Lu", of: .generalCategory) == 1 && names.value(named: "uppercase letter", of: .generalCategory) == 1)
+        #expect(names.value(named: "Greek", of: .script) == 14 && names.value(named: "grek", of: .script) == 14)
+        #expect(names.names(of: 14, property: .script).prefix(2) == ["Grek", "Greek"])
+        #expect(names.names(of: .generalCategory).prefix(2) == ["gc", "General_Category"])
+        #expect(names.property(named: "Script_Extensions") == .scriptExtensions)
         #expect(names.property(named: "no such property") == nil)
         #expect(checked > 500)
     }
@@ -86,5 +89,23 @@ private let names: PropertyNames = {
         // A value that ICU4C does not name has no constant, but works (the C enums are open).
         #expect(CanonicalCombiningClass(rawValue: 2)?.rawValue == 2)
         #expect(map("properties/ccc", CanonicalCombiningClass.self).value("\u{1DCE}").rawValue == 214)   // COMBINING OGONEK ABOVE
+    }
+
+    /// The properties themselves (decision 151): ICU4C's UProperty numbers (uchar.h), every kind of the data has one.
+    @Test func typedProperties() {
+        #expect(Property.alphabetic.rawValue == 0 && Property.whiteSpace.rawValue == 31)             // UCHAR_ALPHABETIC, UCHAR_WHITE_SPACE
+        #expect(Property.bidiClass.rawValue == 0x1000 && Property.generalCategory.rawValue == 0x1005)   // UCHAR_BIDI_CLASS, UCHAR_GENERAL_CATEGORY
+        #expect(Property.script.rawValue == 0x100A && Property.generalCategoryMask.rawValue == 0x2000)  // UCHAR_SCRIPT, UCHAR_GENERAL_CATEGORY_MASK
+        #expect(Property.numericValue.rawValue == 0x3000 && Property.age.rawValue == 0x4000)           // UCHAR_NUMERIC_VALUE, UCHAR_AGE
+        #expect(Property.scriptExtensions.rawValue == 0x7000)                                          // UCHAR_SCRIPT_EXTENSIONS
+        #expect(set("properties/WSpace").property == .whiteSpace && map("properties/gc").property == .generalCategory)
+        // Each property of the data is named by a constant of the enum, as its kind's long name.
+        let header = (try? String(contentsOfFile: LoadedData.checkout + "/Sources/CData/include/PropertyValues.h", encoding: .utf8)) ?? ""
+        let numbers = Set(header.split(separator: "\n").filter { $0.hasPrefix("    icu4s_uproperty_") }
+            .compactMap { Int($0.split(separator: "= ")[1].prefix { $0 != "," }) })
+        #expect(numbers.count > 110)
+        for row in Registry.propertyKinds where row.type != "names" {
+            #expect(numbers.contains(row.property), "\(row.kind)")
+        }
     }
 }

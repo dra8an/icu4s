@@ -42,6 +42,9 @@ let string = "abc \\u{05D0}\\u{05D1} (1)"
 let text = BidiResolver().resolve(string, direction: .auto)
 print(text.reordered(string.startIndex..<string.endIndex))
 ''', []),
+    "property-names": (["UnicodeProperties"], '''import UnicodeProperties
+print(NumericValues().value(0xBD) ?? 0, PropertyNames().property(named: "gc") == .generalCategory, ScriptExtensions().scripts(0x64B)?.count ?? 0)
+''', []),
     "translit-greek": (["Transliteration"], '''import Transliteration
 print(try! Transliterator("Greek-Latin").transliterate("Ελληνικά Αθήνα"))
 ''', ["Greek-Latin"]),

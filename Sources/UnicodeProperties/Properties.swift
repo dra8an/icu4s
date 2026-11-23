@@ -20,15 +20,17 @@ func rootValue(_ table: UnsafePointer<UInt8>, _ locales: UnsafePointer<UInt8>, k
 public struct CodePointSet: @unchecked Sendable {
     let bounds: UnsafeRawPointer
     let count: Int
-    /// ICU4C's UProperty of the property.
-    public let property: Int
+    /// ICU4C's UProperty number of the property.
+    package let code: Int
+    /// The property.
+    public var property: Property { Property(rawValue: Int32(code))! }
 
     @usableFromInline
     package init(_ table: UnsafePointer<UInt8>, _ locales: UnsafePointer<UInt8>, kind: Int, name: String, property: Int) {
         let bytes = rootValue(table, locales, kind: kind, name: name)
         bounds = bytes.baseAddress! + 4
         count = Int(UInt32(littleEndian: bytes.loadUnaligned(as: UInt32.self)))
-        self.property = property
+        code = property
     }
 
     @inline(__always)
@@ -87,13 +89,15 @@ public struct CharacterAges: @unchecked Sendable {
 /// UCharCategory for the general category, UScriptCode for the script, and so on.
 public struct CodePointMap: @unchecked Sendable {
     let trie: CompactTrie
-    /// ICU4C's UProperty of the property.
-    public let property: Int
+    /// ICU4C's UProperty number of the property.
+    package let code: Int
+    /// The property.
+    public var property: Property { Property(rawValue: Int32(code))! }
 
     @usableFromInline
     package init(_ table: UnsafePointer<UInt8>, _ locales: UnsafePointer<UInt8>, kind: Int, name: String, property: Int) {
         trie = CompactTrie(rootValue(table, locales, kind: kind, name: name))
-        self.property = property
+        code = property
     }
 
     /// The value of a code point.
@@ -214,17 +218,22 @@ public final class PropertyNames: Sendable {
         }))
     }
 
-    /// ICU4C's UProperty of a property name ("Alphabetic", "alpha", "gc"); nil for an unknown name.
-    public func property(named name: String) -> Int? { propertyByName[PropertyNames.loose(name)] }
+    /// The property of a name ("Alphabetic", "alpha", "gc"); nil for an unknown name.
+    public func property(named name: String) -> Property? {
+        propertyByName[PropertyNames.loose(name)].map { Property(rawValue: Int32($0))! }
+    }
 
-    /// The value of a value name of a property ("Lu", "Uppercase_Letter" for the general category); nil when unknown.
-    public func value(named name: String, of property: Int) -> Int? { valueByName[property]?[PropertyNames.loose(name)] }
+    /// The value of a value name of a property, with ICU4C's numbers ("Lu", "Uppercase_Letter" of the general category:
+    /// `GeneralCategory.uppercaseLetter.rawValue`); nil when unknown.
+    public func value(named name: String, of property: Property) -> Int? {
+        valueByName[Int(property.rawValue)]?[PropertyNames.loose(name)]
+    }
 
     /// The names of a property: short name first ("" when it has none), then the long name and the other aliases.
-    public func names(of property: Int) -> [String] { properties[property] ?? [] }
+    public func names(of property: Property) -> [String] { properties[Int(property.rawValue)] ?? [] }
 
     /// The names of a value of a property, short name first.
-    public func names(of value: Int, property: Int) -> [String] { values[property]?[value] ?? [] }
+    public func names(of value: Int, property: Property) -> [String] { values[Int(property.rawValue)]?[value] ?? [] }
 }
 
 /// Where a parser of property patterns (UnicodeSet's "[:Lu:]", "\p{Script=Greek}") finds the properties: the data of

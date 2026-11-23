@@ -480,5 +480,7 @@ The user's instructions: the areas of ICU4C that are not started, each in a modu
 - [x] P2 (2026-11-23, decision 145). An 8-bit mode of CompactTrie for the properties of 17 to 256 values: 14 kinds about 25% smaller (59,864 bytes); General_Category 30,704 → 22,784, Script 31,376 → 23,520.
 - [x] P3 (2026-11-23, decision 146). Typed values of the enumerated properties (`Script.greek`) as open C enums in CData's PropertyValues.h: +1.4 KB in an app (Swift structs were +54 KB and were dropped).
 - [x] P4 (2026-11-23, decision 147). Typed transliterator identifiers (`Transliterator(.greekLatin)`): the data tool sees them, no configuration needed; +32 bytes against a string with a configuration.
+- [x] P5 (2026-11-23, decision 150). Bidi's positions are `String.Index` (as ICU4C and ICU4X count in their encoding's code units): ranges of paragraphs, runs and lines; +608 bytes.
+- [x] P6 (2026-11-23, decision 151). UnicodeProperties: `NumericValues()`, `ScriptExtensions()`, `CharacterAges()`, `PropertyNames()` in place of `.data`; a typed `Property` (118 properties, an open C enum with ICU4C's UProperty numbers) for `PropertyNames` and `CodePointSet.property`; +64 bytes.
 - [x] M3b (2026-11-21, decision 141). StringPrep (RFC 3454 profiles; ICU4C's usprep). Module `StringPrep`, one data kind for each of ICU4C's 12 profile files. Every code point and 20,000 random texts in the 12 profiles: 2,979,648 lines, all the same as ICU4C.
 
