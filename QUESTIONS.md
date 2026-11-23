@@ -15,6 +15,8 @@ Status: **answered** (a decision), **deferred** (the user said not now), **open*
 | 2 | An 8-bit mode of `CompactTrie` | d132 q1 | Built: 14 property kinds about 25% smaller (decision 145, 2026-11-23) |
 | 3 | Typed property values (`Script.greek`) | d132 q2 | Built as open C enums, +1.4 KB (Swift structs +54 KB, dropped) (decision 146, 2026-11-23) |
 | 7 | Transliterator identifiers as strings or typed | d142 q5 | Typed values beside strings: the data tool sees them, +32 bytes (decision 147, 2026-11-23) |
+| 8 | A lighter MessageFormat without dates and currencies | d139 q1 | Dropped: MF1 is frozen for existing translations (decision 148, 2026-11-23) |
+| 9 | MessageFormat 2 | d139 q2 | To be the message API of icu4s, as a new module; a plan with an estimate to schedule (decision 148, 2026-11-23) |
 
 ## Deferred
 
@@ -30,8 +32,6 @@ Status: **answered** (a decision), **deferred** (the user said not now), **open*
 
 | # | Question | From |
 |---|---|---|
-| 8 | A lighter MessageFormat without dates and currencies (an app chooses it when its patterns have none) | d139 q1 |
-| 9 | MessageFormat 2 | d139 q2 |
 | 10 | Regular expressions: port ICU4C's engine, or a small bridge that makes a UnicodeSet a component of Swift's Regex | d143 |
 | 11 | The plan of the second run, made alone (the areas chosen, the order) | d130 |
 | 12 | The API drafts of the modules of the second run, one by one: Bidi (d131), UnicodeProperties (d132, the rest of it), UnicodeSets (d133), IDNA (d134; IDNA2003 not built), Spoof (d135), AlphabeticIndexes (d136), CharsetDetection (d137), Gender (d138), MessageFormats (d139), StringPrep (d141; custom profiles), Transliteration (d142) | design doc "New components 2026-11-21" §1–11 |
