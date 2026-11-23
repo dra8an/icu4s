@@ -59,7 +59,7 @@ print(Collator(locale: place).compare("Äpfel", "Apfel"))
 '''),
     "bidi": (["Bidi"], '''import Bidi
 let text = BidiResolver().resolve("abc \\u{05D0}\\u{05D1} (1)", direction: .auto)
-print(text.reordered(0..<text.count))
+print(text.reordered(text.text.startIndex..<text.text.endIndex))
 '''),
     "property": (["UnicodeProperties"], '''import UnicodeProperties
 print(BinaryProperty.whiteSpace.contains(" "), EnumeratedProperty.generalCategory.value("A") == .uppercaseLetter)

@@ -1,7 +1,8 @@
 // The public face of the bidirectional algorithm (decision 131): the levels of a text, its paragraphs, and the visual
 // order of a line. As ICU4C's ubidi in its default mode (ubidi_setPara, ubidi_setLine, ubidi_getVisualMap,
-// ubidi_writeReordered with UBIDI_DO_MIRRORING) and ICU4X's unicode_bidi (BidiInfo). Positions are offsets of Unicode
-// scalars in the text. The public API is a draft for the user's review (Docs: "New components 2026-11-21").
+// ubidi_writeReordered with UBIDI_DO_MIRRORING) and ICU4X's unicode_bidi (BidiInfo). Positions are indices of the text
+// (String.Index, decision 150). The API was a draft of the unattended run (Docs: "New components 2026-11-21"), reviewed
+// with the user on 2026-11-23.
 
 import Core
 
@@ -37,16 +38,16 @@ public enum BidiDirection: Sendable, Hashable {
     case auto
 }
 
-/// A paragraph: its range of Unicode scalars (with its separator) and its level (0 left to right, 1 right to left).
+/// A paragraph: its range in the text (with its separator) and its level (0 left to right, 1 right to left).
 public struct BidiParagraph: Sendable, Hashable {
-    public let range: Range<Int>
+    public let range: Range<String.Index>
     public let level: UInt8
     public var isRightToLeft: Bool { level & 1 == 1 }
 }
 
-/// A run of a line in visual order: a range of Unicode scalars with one level; odd levels are shown right to left.
+/// A run of a line in visual order: a range of the text with one level; odd levels are shown right to left.
 public struct BidiRun: Sendable, Hashable {
-    public let range: Range<Int>
+    public let range: Range<String.Index>
     public let level: UInt8
     public var isRightToLeft: Bool { level & 1 == 1 }
 }
@@ -59,13 +60,15 @@ public struct BidiResolver: Sendable {
 
     /// The levels of a text and its paragraphs (rules P1 to I2).
     public func resolve(_ text: String, direction: BidiDirection = .auto) -> BidiText {
-        let scalars = Array(text.unicodeScalars)
+        var starts: [String.Index] = []
         var classes: [BidiClass] = []
         var types: [UInt8] = []
         var keys: [UInt32] = []
-        classes.reserveCapacity(scalars.count)
-        for scalar in scalars {
-            let c = scalar.value
+        let scalars = text.unicodeScalars
+        var i = scalars.startIndex
+        while i < scalars.endIndex {
+            starts.append(i)
+            let c = scalars[i].value
             classes.append(properties.bidiClass(c))
             let type = properties.bracketType(c)
             types.append(type)
@@ -73,53 +76,51 @@ public struct BidiResolver: Sendable {
             var key = type == 1 ? properties.mirror(c) : c
             if key == 0x2329 { key = 0x3008 } else if key == 0x232A { key = 0x3009 }
             keys.append(key)
+            scalars.formIndex(after: &i)
         }
+        starts.append(scalars.endIndex)
         let level: UInt8? = direction == .leftToRight ? 0 : direction == .rightToLeft ? 1 : nil
         let resolved = resolveBidi(classes, brackets: BidiBrackets(types: types, keys: keys), paragraphLevel: level)
-        return BidiText(scalars: scalars, classes: classes, levels: resolved.levels,
-                        paragraphs: resolved.paragraphs.map { BidiParagraph(range: $0.start..<$0.end, level: $0.level) },
-                        properties: properties)
+        return BidiText(text: text, starts: starts, classes: classes, levels: resolved.levels,
+                        paragraphs: resolved.paragraphs.map { ($0.start..<$0.end, $0.level) }, properties: properties)
     }
 }
 
 /// A text with its resolved levels. Made once, then only read.
+///
+/// Positions are indices of the text (`String.Index`), as ICU4X's BidiInfo has byte offsets and ICU4C's ubidi UTF-16
+/// offsets: the ranges of runs and paragraphs slice the text directly, and `text.utf16` turns them into UTF-16
+/// offsets. An index inside a Unicode scalar counts as that scalar's start.
 public final class BidiText: Sendable {
-    let scalars: [Unicode.Scalar]
+    /// The text that was resolved.
+    public let text: String
+    public let paragraphs: [BidiParagraph]
+    /// The start of each Unicode scalar, and the end of the text.
+    let starts: [String.Index]
     let classes: [BidiClass]
     let properties: BidiProperties
-    /// The level of each Unicode scalar of the text (before the line rules L1, L2).
-    public let levels: [UInt8]
-    public let paragraphs: [BidiParagraph]
+    /// The level of each Unicode scalar (before the line rules L1, L2).
+    package let levels: [UInt8]
+    /// The paragraphs as offsets of Unicode scalars.
+    package let paragraphOffsets: [(range: Range<Int>, level: UInt8)]
 
-    init(scalars: [Unicode.Scalar], classes: [BidiClass], levels: [UInt8], paragraphs: [BidiParagraph], properties: BidiProperties) {
-        (self.scalars, self.classes, self.levels, self.paragraphs, self.properties) = (scalars, classes, levels, paragraphs, properties)
+    init(text: String, starts: [String.Index], classes: [BidiClass], levels: [UInt8], paragraphs: [(Range<Int>, UInt8)],
+         properties: BidiProperties) {
+        (self.text, self.starts, self.classes, self.levels, self.properties) = (text, starts, classes, levels, properties)
+        paragraphOffsets = paragraphs.map { (range: $0.0, level: $0.1) }
+        self.paragraphs = paragraphs.map { BidiParagraph(range: starts[$0.0.lowerBound]..<starts[$0.0.upperBound], level: $0.1) }
     }
 
-    /// The levels of a line after rule L1 (trailing whitespace and separators at the paragraph level). A line that
-    /// crosses paragraphs is taken paragraph by paragraph.
-    public func lineLevels(_ line: Range<Int>) -> [UInt8] {
-        var result: [UInt8] = []
-        for paragraph in paragraphs where paragraph.range.overlaps(line) {
-            let part = max(line.lowerBound, paragraph.range.lowerBound)..<min(line.upperBound, paragraph.range.upperBound)
-            result += Bidi.lineLevels(levels[part], classes[part], paragraphLevel: paragraph.level)
-        }
-        return result
-    }
+    /// The level of the Unicode scalar at an index, before the line rules (as ICU4C's ubidi_getLevelAt on a paragraph).
+    public func level(at index: String.Index) -> UInt8 { levels[offset(index)] }
 
-    /// The offsets of the Unicode scalars of a line in visual order, from left to right (rule L2). Each paragraph of the
-    /// line is ordered by itself; paragraphs keep their order.
-    public func visualOrder(_ line: Range<Int>) -> [Int] {
-        var result: [Int] = []
-        for paragraph in paragraphs where paragraph.range.overlaps(line) {
-            let part = max(line.lowerBound, paragraph.range.lowerBound)..<min(line.upperBound, paragraph.range.upperBound)
-            let levels = Bidi.lineLevels(self.levels[part], classes[part], paragraphLevel: paragraph.level)
-            result += Bidi.visualOrder(levels).map { $0 + part.lowerBound }
-        }
-        return result
-    }
+    /// The indices of the Unicode scalars of a line in visual order, from left to right (rule L2). Each paragraph of
+    /// the line is ordered by itself; paragraphs keep their order.
+    public func visualOrder(_ line: Range<String.Index>) -> [String.Index] { visualOrder(offsets(line)).map { starts[$0] } }
 
-    /// The runs of a line in visual order, from left to right.
-    public func runs(_ line: Range<Int>) -> [BidiRun] {
+    /// The runs of a line in visual order, from left to right, with their levels after rule L1.
+    public func runs(_ line: Range<String.Index>) -> [BidiRun] {
+        let line = offsets(line)
         let order = visualOrder(line)
         let levels = lineLevels(line)
         var runs: [BidiRun] = []
@@ -131,7 +132,7 @@ public final class BidiText: Sendable {
             let step = level & 1 == 1 ? -1 : 1
             while j < order.count && order[j] == order[j - 1] + step && levels[order[j] - line.lowerBound] == level { j += 1 }
             let low = min(order[k], order[j - 1]), high = max(order[k], order[j - 1])
-            runs.append(BidiRun(range: low..<(high + 1), level: level))
+            runs.append(BidiRun(range: starts[low]..<starts[high + 1], level: level))
             k = j
         }
         return runs
@@ -139,11 +140,12 @@ public final class BidiText: Sendable {
 
     /// The text of a line in visual order; with mirroring, the characters at odd levels that have a mirror image are
     /// replaced by it (rule L4; ICU4C's UBIDI_DO_MIRRORING).
-    public func reordered(_ line: Range<Int>, mirroring: Bool = true) -> String {
+    public func reordered(_ line: Range<String.Index>, mirroring: Bool = true) -> String {
+        let line = offsets(line)
         let levels = lineLevels(line)
         var out = String.UnicodeScalarView()
         for i in visualOrder(line) {
-            var scalar = scalars[i]
+            var scalar = text.unicodeScalars[starts[i]]
             if mirroring && levels[i - line.lowerBound] & 1 == 1, let mirrored = Unicode.Scalar(properties.mirror(scalar.value)) {
                 scalar = mirrored
             }
@@ -152,8 +154,45 @@ public final class BidiText: Sendable {
         return String(out)
     }
 
+    // The same on offsets of Unicode scalars: the conformance tests and the comparison with ICU4C.
+
     /// The number of Unicode scalars of the text.
-    public var count: Int { scalars.count }
+    package var count: Int { starts.count - 1 }
+
+    /// The offset of the Unicode scalar that contains an index (the number of scalars for the end of the text).
+    package func offset(_ index: String.Index) -> Int {
+        // The last start at or before the index.
+        var low = 0, high = starts.count - 1
+        while low < high {
+            let middle = (low + high + 1) / 2
+            if starts[middle] <= index { low = middle } else { high = middle - 1 }
+        }
+        return low
+    }
+
+    package func offsets(_ range: Range<String.Index>) -> Range<Int> { offset(range.lowerBound)..<offset(range.upperBound) }
+
+    /// The levels of a line after rule L1 (trailing whitespace and separators at the paragraph level). A line that
+    /// crosses paragraphs is taken paragraph by paragraph.
+    package func lineLevels(_ line: Range<Int>) -> [UInt8] {
+        var result: [UInt8] = []
+        for paragraph in paragraphOffsets where paragraph.range.overlaps(line) {
+            let part = max(line.lowerBound, paragraph.range.lowerBound)..<min(line.upperBound, paragraph.range.upperBound)
+            result += Bidi.lineLevels(levels[part], classes[part], paragraphLevel: paragraph.level)
+        }
+        return result
+    }
+
+    /// The offsets of the Unicode scalars of a line in visual order.
+    package func visualOrder(_ line: Range<Int>) -> [Int] {
+        var result: [Int] = []
+        for paragraph in paragraphOffsets where paragraph.range.overlaps(line) {
+            let part = max(line.lowerBound, paragraph.range.lowerBound)..<min(line.upperBound, paragraph.range.upperBound)
+            let levels = Bidi.lineLevels(self.levels[part], classes[part], paragraphLevel: paragraph.level)
+            result += Bidi.visualOrder(levels).map { $0 + part.lowerBound }
+        }
+        return result
+    }
 }
 
 extension BidiData {

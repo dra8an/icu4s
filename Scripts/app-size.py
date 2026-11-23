@@ -37,6 +37,11 @@ print(try! UnicodeSet(pattern: pattern).count)
     "property": (["UnicodeProperties"], '''import UnicodeProperties
 print(BinaryProperty.whiteSpace.contains(" "), EnumeratedProperty.generalCategory.value("A") == .uppercaseLetter)
 ''', []),
+    "bidi": (["Bidi"], '''import Bidi
+let string = "abc \\u{05D0}\\u{05D1} (1)"
+let text = BidiResolver().resolve(string, direction: .auto)
+print(text.reordered(string.startIndex..<string.endIndex))
+''', []),
     "translit-greek": (["Transliteration"], '''import Transliteration
 print(try! Transliterator("Greek-Latin").transliterate("Ελληνικά Αθήνα"))
 ''', ["Greek-Latin"]),

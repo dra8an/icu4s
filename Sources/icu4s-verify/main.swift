@@ -771,13 +771,16 @@ case "bidi":
         for (name, direction) in [("ltr", BidiDirection.leftToRight), ("rtl", .rightToLeft), ("auto", .auto)] {
             let text = resolver.resolve(String(scalars), direction: direction)
             var levels: [String] = [], order: [String] = []
+            // Through the public API (indices of the text), turned into offsets of Unicode scalars for the comparison.
             for paragraph in text.paragraphs {
-                for (offset, level) in text.lineLevels(paragraph.range).enumerated() {
-                    levels.append(removed[paragraph.range.lowerBound + offset] ? "x" : String(level))
-                }
-                order += text.visualOrder(paragraph.range).filter { !removed[$0] }.map(String.init)
+                let range = text.offsets(paragraph.range)
+                var lineLevels = [UInt8](repeating: 0, count: range.count)
+                for run in text.runs(paragraph.range) { for i in text.offsets(run.range) { lineLevels[i - range.lowerBound] = run.level } }
+                for (offset, level) in lineLevels.enumerated() { levels.append(removed[range.lowerBound + offset] ? "x" : String(level)) }
+                order += text.visualOrder(paragraph.range).map(text.offset).filter { !removed[$0] }.map(String.init)
             }
-            let paragraphs = text.paragraphs.map { "\($0.range.lowerBound)-\($0.range.upperBound):\($0.level)" }.joined(separator: ",")
+            let paragraphs = text.paragraphs.map { text.offsets($0.range) }.enumerated()
+                .map { "\($1.lowerBound)-\($1.upperBound):\(text.paragraphs[$0].level)" }.joined(separator: ",")
             out += "\(number)\t\(name)\t\(paragraphs)\t\(levels.joined(separator: " "))\t\(order.joined(separator: " "))\n"
         }
         if out.utf8.count > 1 << 16 { print(out, terminator: ""); out = "" }
