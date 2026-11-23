@@ -21,6 +21,7 @@ Status: **answered** (a decision), **deferred** (the user said not now), **open*
 |---|---|---|---|---|
 | 4 | Character names (`u_charName`, `u_charFromName`; Any-Name, Name-Any, `\N{...}` in sets and rules) | d132 q3, d142 q3 | 2026-11-23, "not now" | About 280 KB of data (its own kind and module, only for apps that use names); 1.5–2 hours; would remove 120 of the 266 transliteration differences (Any-Name and Name-Any, both ways, on 30 texts) |
 | 5 | FCD and FCC in the module Normalization (and so Any-FCD both ways and Any-FCC) | d125 §2 q2, d142 q4 | 2026-11-23, "lets do this later" | 45–60 minutes (FCD check and making a text FCD from the existing data; FCC as a flag of the composer; ICU4C's FCD tests; the normalization comparison); +20–30 minutes and some KB if a table of lead and trail combining classes is needed. Removes 90 of the 266 transliteration differences; the building block for matching ICU4C's collation on FCD text (Docs/Swift-Foundation-bugs/port-collation) |
+| 6 | Incremental transliteration (ICU4C's keyboard API: `transliterate` with a position, `finishTransliteration`) | d142 q2 | 2026-11-23, "later" | 1.5–2.5 hours, code only: the incremental paths of rule matching, filteredTransliterate (rollback of compounds), compounds and Any-; an API to design (a session value: append, pending, finish); the keyboard halves of transtst.cpp's expect cases; a comparison with ICU4C that feeds each text one character at a time. For apps with transliterating input (phonetic keyboards) |
 
 ## Open, in the order they will be shown
 
@@ -28,7 +29,6 @@ Status: **answered** (a decision), **deferred** (the user said not now), **open*
 
 | # | Question | From |
 |---|---|---|
-| 6 | Incremental transliteration (ICU4C's keyboard API, `transliterate` with a position) | d142 q2 |
 | 7 | Transliterator identifiers as strings (ICU4C) or a typed identifier | d142 q5 |
 | 8 | A lighter MessageFormat without dates and currencies (an app chooses it when its patterns have none) | d139 q1 |
 | 9 | MessageFormat 2 | d139 q2 |
