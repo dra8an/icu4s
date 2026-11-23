@@ -1,0 +1,79 @@
+# Questions for the user
+
+Every question that waits for the user, in one list (started 2026-11-23, when the user went through the questions one
+by one). The full text of each is in `DECISIONS.md` under its decision number, or in the design document named. Keep
+this list current: when the user answers, move the question to "Answered" with its new decision number; when the
+user says "not now", move it to "Deferred" with the date.
+
+Status: **answered** (a decision), **deferred** (the user said not now), **open** (not shown to the user yet).
+
+## Answered
+
+| # | Question | From | Answer |
+|---|---|---|---|
+| 1 | Patterns and transliteration ship all properties (637 KB) | d132, d133, d142 | Options 3 and 4: resolved sets in the data, `PropertySource.shipped` (decision 144, 2026-11-23) |
+| 2 | An 8-bit mode of `CompactTrie` | d132 q1 | Built: 14 property kinds about 25% smaller (decision 145, 2026-11-23) |
+| 3 | Typed property values (`Script.greek`) | d132 q2 | Built as open C enums, +1.4 KB (Swift structs +54 KB, dropped) (decision 146, 2026-11-23) |
+
+## Deferred
+
+| # | Question | From | Deferred | Notes |
+|---|---|---|---|---|
+| 4 | Character names (`u_charName`, `u_charFromName`; Any-Name, Name-Any, `\N{...}` in sets and rules) | d132 q3, d142 q3 | 2026-11-23, "not now" | About 280 KB of data (its own kind and module, only for apps that use names); 1.5–2 hours; would remove 140 of the 266 transliteration differences |
+
+## Open, in the order they will be shown
+
+### A. The second unattended run (decisions 130–143)
+
+| # | Question | From |
+|---|---|---|
+| 5 | FCD and FCC in the module Normalization (and so Any-FCD, Any-FCC; 70 of the 266 transliteration differences) | d142 q4, design doc 2026-11-20 §2 q2 |
+| 6 | Incremental transliteration (ICU4C's keyboard API, `transliterate` with a position) | d142 q2 |
+| 7 | Transliterator identifiers as strings (ICU4C) or a typed identifier | d142 q5 |
+| 8 | A lighter MessageFormat without dates and currencies (an app chooses it when its patterns have none) | d139 q1 |
+| 9 | MessageFormat 2 | d139 q2 |
+| 10 | Regular expressions: port ICU4C's engine, or a small bridge that makes a UnicodeSet a component of Swift's Regex | d143 |
+| 11 | The plan of the second run, made alone (the areas chosen, the order) | d130 |
+| 12 | The API drafts of the modules of the second run, one by one: Bidi (d131), UnicodeProperties (d132, the rest of it), UnicodeSets (d133), IDNA (d134; IDNA2003 not built), Spoof (d135), AlphabeticIndexes (d136), CharsetDetection (d137), Gender (d138), MessageFormats (d139), StringPrep (d141; custom profiles), Transliteration (d142) | design doc "New components 2026-11-21" §1–11 |
+| 13 | The test audit's areas "not applicable by design" (strings and UTF utilities, resource bundles, services, astronomy, ustdio) | d140 |
+
+### B. The first unattended run (decisions 124–129; design doc "New components 2026-11-20")
+
+| # | Question | From |
+|---|---|---|
+| 14 | Collation root data: 602 KB in every app that collates (518 KB is ICU4C's "unihan" root); keep it, use the smaller "implicithan" root (about 400 KB less), or offer both | d129 q1 |
+| 15 | Should `Collator(locale:)` read the option keywords of the identifier (`-u-kn-`, `-u-kf-`, `-u-ka-`, `-u-ks-`) | d129 q2 |
+| 16 | The keyword `-u-co-`: `Collator(locale:)` does not read it, `Collator(type:locale:)` does; the right split? | d129 q3 |
+| 17 | A public search API (ICU4C's usearch): what shape, if any | d129 q4 |
+| 18 | Lists: the name (`ItemListFormatter` is a placeholder: `ListJoiner`, `ListPatternFormatter`); `[String]` or a generic sequence; field positions (not built) | d124, §1 |
+| 19 | Normalization: a quick check for `isNormalized` (faster, a few KB of data); not built: UTS #46 mappings, NFKC_Casefold, UTF-8 in place, appending | d125, §2 |
+| 20 | Segmentation: boundaries as `[String.Index]` or an iterator; dictionaries for Thai, Lao, Khmer, Burmese, Chinese, Japanese (ICU4C's are large; ICU4X has small LSTM models) — the cause of the 56 Thai transliteration differences; sentence exceptions after abbreviations | d126, §3 |
+| 21 | Case mapping: the locale at initialization or in each call; title casing of a text with word boundaries in a convenience module; not built: edits, case closure, simple mappings | d127, §4 |
+| 22 | Line breaking: read `-u-lb-` and `-u-lw-` from the identifier (every line-breaking app would ship the styles); ICU4X's keep-all | d128, §5 |
+
+### C. Older open questions
+
+| # | Question | From |
+|---|---|---|
+| 23 | B4: the lower layer (265 KB) and units (436 KB) grew; accept, or move the skeleton parser into the core | PROGRESS B4 |
+| 24 | The leftovers of decisions 110 and 111: field set names, Int and Double shortcuts, the default calendar Gregorian | d110, d111 |
+| 25 | A public locale type (`LocaleIdentifier` as a parsed value); 176 waiting ICU4C tests need it | PROGRESS D2 |
+| 26 | The converters API | PROGRESS D2 |
+| 27 | The waiting tests of the audit: parsing, spelled-out numbers (decisions 43, 84, 97, 62) | PROGRESS D2 |
+| 28 | A time zone taken at run time whose rules the data does not have: UTC with `isComplete` false now; or ship all zone rules (131 KB), or read the system's tz files | d114 |
+| 29 | Calendars as objects (fields to a point in time, add, roll; ICU4C's caltest): where calendar arithmetic lives, and whether parsing is wanted | d76, PROGRESS "Open" 6 and 7 |
+| 30 | Likely subtags at run time (the week rule and hour cycle of a locale outside the data: `dv`, `und-Hira`; root with a keyword) | PROGRESS "Open" 4, known-differences §1 |
+| 31 | An ICU4X oracle (a small Rust program, as the ICU4C oracle) | PROGRESS A4 |
+| 32 | The API design of each component on the agreed principles, and the audit of ICU4C's object-API tests | PROGRESS D4, D5 |
+
+### D. Decisions 49–99 (made during the first unattended run; the user said on 2026-11-19 to keep them open)
+
+The points marked "to check with you" in `DECISIONS.md`: 42 (a style and the 4-digit grouping rule), 50 (currency names in locale names; the dialect-name behaviour of ICU4C that looks like a bug, see `Docs/ICU4C-bugs`), 51 (ICU4C's older 3-letter code lists), 52 (both sets of display names, or only the newer), 54 (a product per converter family), 57 and 60 (copy ICU4C's converter offsets or fix them), 61 (`ucnv_getNextUChar` exact), 62 (the pending counts of the converter C API, about a day), 63 (a trie for the converter selector), 64 (alias locales' time styles), 70 (date interval names), 71 (keywords never override arguments), 72 and 73 (the calendar of a locale; `-u-rg-` regions default), 76 (see 29), 97 (ScientificNumberFormatter).
+
+## Findings for later (not questions yet)
+
+- **Exported symbols are part of every app's size:** an executable exports the public symbols of the icu4s modules it links (12 KB of export trie in the smallest property app). An app can turn it off in its own build (`-Wl,-no_exported_symbols`), which ships (decision 146).
+- **Block as a list of ranges:** its 354 values are about 350 contiguous ranges, much smaller than its 16-bit trie (25.5 KB) (decision 145).
+- **The FNV-1a hash is written 7 times** in older modules (Units, DisplayNames, Converters, DataKit); `TableReader.nameKey` in Core could serve them all (decision 144).
+- **A compound identifier in the configuration** ("Greek-Latin; Latin-ASCII") has no "deps:" list: it ships all properties, and only the values of the identifiers that the data lists (decision 144).
+- **The order and importance of the bugs found:** `~/Projects/dra8an/Docs/ICU4C-bugs/` (14, with a suggested priority) and `~/Projects/dra8an/Docs/Swift-Foundation-bugs/` (3).
