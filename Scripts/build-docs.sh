@@ -59,6 +59,17 @@ import re
 GENERATED_TYPES |= {n for n in re.findall(r'swift_name\("([A-Z][A-Za-z]*)"\)', open("Sources/CData/include/PropertyValues.h").read())}
 rows, total = [], [0, 0, 0]
 generated = 0
+# The check (the user, 2026-11-24): the public symbols without a comment may not grow. The committed file's counts,
+# read before it is written again; the total, not each module, so that moving code between modules is not a failure.
+# From the last commit, not the file on disk: a failed run has written the file already, and a second run must fail too.
+import subprocess
+before = {}
+committed = subprocess.run(["git", "show", "HEAD:Verification/docs-coverage.txt"], capture_output=True, text=True)
+if committed.returncode == 0:
+    for line in committed.stdout.splitlines(keepends=True):
+        fields = line.rstrip("\n").split("\t")
+        if len(fields) == 4 and not line.startswith("#"):
+            before[fields[0]] = int(fields[1]) - int(fields[2].split(" ")[0])
 links = []
 for m in modules:
     path = "work/docs/%s.doccarchive/documentation-coverage.json" % m
@@ -87,4 +98,12 @@ with open("Verification/docs-coverage.txt", "w") as f:
 with open("work/docs/index.html", "w") as f:
     f.write("<!doctype html><meta charset=utf-8><title>icu4s API</title><h1>icu4s: the modules</h1><ul>%s</ul>\n" % "".join(links))
 print("Verification/docs-coverage.txt: %d modules, %d public symbols, %d with a comment" % (len(rows), total[0], total[1]))
+missing = total[0] - total[1]
+if "all" in before and missing > before["all"]:
+    print("FAILED: %d public symbols without a comment, %d before (CLAUDE.md: every new public symbol gets a /// comment)" % (missing, before["all"]))
+    for m, n, a, c in rows:
+        if n - a > before.get(m, 0):
+            print("  %s: %d without a comment, %d before" % (m, n - a, before.get(m, 0)))
+    sys.exit(1)
+print("without a comment: %d (before: %s)" % (missing, before.get("all", "none")))
 PYEND
