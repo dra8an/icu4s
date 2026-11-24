@@ -9,6 +9,7 @@ main.swift is the block as it is, with the products that the block imports and a
 fills; then it builds, runs each executable and compares its lines with the outputs. Exit code 1 when a page's
 example does not build or prints something else (overnight D1, decision 179).
 """
+import json
 import os
 import re
 import subprocess
@@ -27,6 +28,9 @@ def example(module):
     if not found:
         return None
     code = found.group(1)
+    # A page may show the app's icu-data.json (a ```json block after the example): its locales and keys are merged
+    # into the configuration of the example package.
+    configs = [json.loads(block) for block in re.findall(r"```json\n(.*?)```", overview, re.S)]
     expected, lines = [], code.rstrip("\n").split("\n")
     for line in lines:
         if "print(" in line and "   // " in line:
@@ -34,7 +38,7 @@ def example(module):
     while lines and lines[-1].startswith("// "):   # the outputs of a print in a loop, after the block's code
         lines.pop()
     tail = [line[3:] for line in code.rstrip("\n").split("\n")[len(lines):]]
-    return code, expected + tail
+    return code, expected + tail, configs
 
 
 def main():
@@ -47,11 +51,25 @@ def main():
         open(placeholder, "w").write("// The data tool writes the data here.\n")
     open(os.path.join(BASE, "Sources", "DocExamplesData", "include", "DocExamplesData.h"), "w").write("\n")
     targets = []
-    for module, (code, _) in examples.items():
+    configuration = {"locales": set(), "keys": {}}
+    for _, _, configs in examples.values():
+        for config in configs:
+            configuration["locales"].update(config.get("locales", []))
+            for key, values in config.get("keys", {}).items():
+                configuration["keys"].setdefault(key, set()).update(values)
+    written = {"keys": {k: sorted(v) for k, v in configuration["keys"].items()}}
+    if configuration["locales"]:
+        written["locales"] = sorted(configuration["locales"])
+    open(os.path.join(BASE, "icu-data.json"), "w").write(json.dumps(written, ensure_ascii=False) + "\n")
+    for module, (code, _, _) in examples.items():
         name = "Ex" + module
         os.makedirs(os.path.join(BASE, "Sources", name), exist_ok=True)
         open(os.path.join(BASE, "Sources", name, "main.swift"), "w", encoding="utf-8").write(code)
         imports = [i for i in re.findall(r"^import (\w+)$", code, re.M) if i in PRODUCTS]
+        # The data's hook calls the engine of RuleNumbers when the data has a system written by rules, and all the
+        # examples share one data target: each one links the product then.
+        if configuration["keys"].get("numbering-system") and "RuleNumbers" not in imports:
+            imports.append("RuleNumbers")
         deps = "".join('.product(name: "%s", package: "icu4s"), ' % i for i in imports)
         targets.append('        .executableTarget(name: "%s", dependencies: [%s"DocExamplesData"]),' % (name, deps))
     open(os.path.join(BASE, "Package.swift"), "w").write('''// swift-tools-version: 6.0
@@ -74,7 +92,7 @@ let package = Package(
         return 1
     build = subprocess.run(["swift", "build"], cwd=BASE, capture_output=True, text=True)
     failures = 0
-    for module, (_, expected) in examples.items():
+    for module, (_, expected, _) in examples.items():
         binary = os.path.join(BASE, ".build", "debug", "Ex" + module)
         if not os.path.exists(binary):
             errors = [l for l in build.stdout.split("\n") if "/Ex%s/" % module in l and "error:" in l]

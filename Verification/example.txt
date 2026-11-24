@@ -493,3 +493,13 @@ note: the target DemoApp lists the product Collation, and nothing in the app cal
 
 == 14. A package with 2 executables: one update reads the code of both (D1, 2026-11-24) ==
 the second app says: ￥1,500
+
+== 15. A numbering system written by rules, listed in icu-data.json (question 39, 2026-11-24) ==
+-- not listed: the note, and Latin digits
+note: the app lists the product RuleNumbers, and icu-data.json lists no numbering system: the rules of a system written 
+-- listed: the rules ship
+data: Numbering systems written by rules: hant (the app needs the product RuleNumbers).
+Build complete!
+hant: 一千二百三十四
+-- a name that is not a numbering system
+icu-data: icu-data.json: not a numbering system of the data (for example "hant", "roman", "arab"): klingon

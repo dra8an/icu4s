@@ -247,6 +247,25 @@ tool work/TwoAppsApp update | grep -E '^  \+ currency|^icu-data:' | cut -c1-120
 (cd work/TwoAppsApp && swift build 2>&1 | plain | grep -E 'error|Undefined' | head -3; exit "${PIPESTATUS[0]}") || { echo "FAILED: the build of work/TwoAppsApp"; FAILURES+=("the build of work/TwoAppsApp failed"); }
 echo "the second app says: $(work/TwoAppsApp/.build/debug/SecondApp)"
 
+echo; echo "== 15. A numbering system written by rules, listed in icu-data.json (question 39, 2026-11-24) =="
+copy_app RuleSystemApp
+cat >> work/RuleSystemApp/Sources/DemoApp/main.swift <<'SWIFT'
+import NumberSkeletons
+print("hant: " + NumberFormat.tables.formatter(style: .decimal, inLocaleIdentifier: "zh-u-nu-hant").format(1234))
+SWIFT
+perl -i -pe 's|\.product\(name: "DatePatterns", package: "icu4s"\), "DemoAppICUData"\]|.product(name: "DatePatterns", package: "icu4s"), .product(name: "NumberSkeletons", package: "icu4s"), .product(name: "RuleNumbers", package: "icu4s"), "DemoAppICUData"]|' work/RuleSystemApp/Package.swift
+echo "-- not listed: the note, and Latin digits"
+tool work/RuleSystemApp update | grep -E 'lists no numbering system' | cut -c1-120
+echo '{"locales": ["zh"], "keys": {"numbering-system": ["hant"]}}' > work/RuleSystemApp/icu-data.json
+echo "-- listed: the rules ship"
+tool work/RuleSystemApp update | grep -E 'written by rules' | cut -c1-120
+build work/RuleSystemApp
+work/RuleSystemApp/.build/release/DemoApp | grep '^hant'
+[ "$(work/RuleSystemApp/.build/release/DemoApp | grep '^hant')" = "hant: 一千二百三十四" ] || { echo "FAILED: hant"; FAILURES+=("the rules of hant did not ship"); }
+echo '{"keys": {"numbering-system": ["klingon"]}}' > work/RuleSystemApp/icu-data.json
+echo "-- a name that is not a numbering system"
+tool work/RuleSystemApp update 2>&1 | grep -E 'not a numbering system' | cut -c1-120
+
 if [ ${#FAILURES[@]} -gt 0 ]; then
     echo
     echo "FAILED: ${#FAILURES[@]} of the builds did not do what they should:"

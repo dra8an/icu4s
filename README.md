@@ -65,6 +65,8 @@ A field set says which fields to show (`.ymd`, `.mde`, `.t`, a zone) and how lon
 
 The data tool reads the locales of the app's localizations, of its code and of `icu-data.json`. For a currency, a unit or a zone that the code takes at run time, it ships those of the regions of these locales and says so; listing them in `icu-data.json` is an optimization, never a requirement. A value that the data does not have still gives a text (a currency's code, a unit's identifier; a zone whose rules the data does not have is UTC), and the formatter's `isComplete` is false.
 
+A numbering system written by rules ("hant": 一千二百三十四, "armn", ...) is asked for by a locale's keyword ("zh-u-nu-hant"), which the code cannot name as a value, so its rules ship only when `icu-data.json` lists it: `{"keys": {"numbering-system": ["hant"]}}`, with the product RuleNumbers among the app's dependencies (the tool says so when the app lists RuleNumbers and no system). The formatter of a locale's style uses it (`NumberFormat.tables.formatter(style: .decimal, inLocaleIdentifier: "zh-u-nu-hant")`), as ICU4C's NumberFormat; the small formatters write Latin digits, as ICU4C's NumberFormatter.
+
 The library depends on nothing but the Swift standard library and the C library (decision 114): no Foundation.
 
 Relative dates ("in 3 days", "yesterday") are the product `RelativeDates`; the relative styles of the date format ("today, 10:30") are the product `RelativeDateStyles`; date intervals ("Jan 10 – 20, 2007") are the product `DateIntervals` (`DateIntervalFormat.tables.formatter(skeleton: "yMMMd", among: [.gregorian], inLocaleIdentifier: "de")`). Each is a product of its own because the linker keeps all public code of a module that an app links.

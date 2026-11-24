@@ -512,6 +512,27 @@ public struct Tool {
             }
         }
 
+        // The numbering systems of the configuration go to the kind numbers (question 39, 2026-11-24): a system written
+        // by rules ("hant", "roman", "armn") is named only in a locale's keyword (\"zh-u-nu-hant\"), which the code
+        // cannot name as a value, so its rules ship only when icu-data.json lists it.
+        var listedSystems: [String] = []
+        if let text = try? String(contentsOfFile: configurationPath, encoding: .utf8), case .object(let configuration) = try JSON.parse(text),
+           case .object(let keys)? = configuration["keys"], case .array(let items)? = keys["numbering-system"] {
+            listedSystems = items.compactMap { if case .string(let name) = $0 { return name } else { return nil } }
+        }
+        for name in listedSystems where Registry.numberingSystems[name] == nil {
+            throw Stop("\(Tool.configurationFile): not a numbering system of the data (for example \"hant\", \"roman\", \"arab\"): \(name)")
+        }
+        if !listedSystems.isEmpty, result.kinds["numbers"] != nil {
+            var keys = result.kinds["numbers"]!.keys ?? [:]
+            keys["numbering-system"] = Set(listedSystems).sorted(by: byBytes)
+            result.kinds["numbers"]!.keys = keys
+        }
+        if listedSystems.isEmpty, products.values.contains(where: { $0.contains("RuleNumbers") }) {
+            notes.append("the app lists the product RuleNumbers, and \(Tool.configurationFile) lists no numbering system: the rules of a "
+                + "system written by rules ship only when it is listed, for example {\"keys\": {\"numbering-system\": [\"hant\", \"roman\"]}}")
+        }
+
         // The regions go to the kind of region preferences.
         for kind in result.kinds.keys.sorted(by: byBytes) where Registry.regionKinds.contains(kind) {
             if !listedRegions.contains(Manifest.all) {   // with "*", the kind has no list of regions: it gets all
