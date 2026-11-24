@@ -1,0 +1,172 @@
+[
+{
+"pattern": "[:Latin:]",
+"in": "aA",
+"out": "Αα"
+},
+{
+"pattern": "[\\p{Greek}]",
+"in": "Αα",
+"out": "aA"
+},
+{
+"pattern": "\\P{ GENERAL Category = upper case letter }",
+"in": "abc",
+"out": "ABC"
+},
+{
+"pattern": "\\p{ccc=Nukta}",
+"in": "઼",
+"out": "abc"
+},
+{
+"pattern": "\\p{Canonical Combining Class = 11}",
+"in": "ֱ",
+"out": "ֲ"
+},
+{
+"pattern": "[:c c c = iota subscript :]",
+"in": "ͅ",
+"out": "xyz"
+},
+{
+"pattern": "\\p{bidiclass=lefttoright}",
+"in": "abc",
+"out": "ٱٲ"
+},
+{
+"pattern": "\\p{ideographic}",
+"in": "上",
+"out": "x"
+},
+{
+"pattern": "[:math=false:]",
+"in": "q)*(",
+"out": "+<>^"
+},
+{
+"pattern": "[:Ascii:]",
+"in": "abc\u0000",
+"out": "一"
+},
+{
+"pattern": "[:any:]",
+"in": "a􏿿",
+"out": ""
+},
+{
+"pattern": "[:nv=0.5:]",
+"in": "½༪",
+"out": "¼"
+},
+{
+"pattern": "[:Age=1.1:]",
+"in": "ϖ",
+"out": "Ϙϙ"
+},
+{
+"pattern": "[:Age=3.1:]",
+"in": "᠀㐀丽",
+"out": "Ƞ͏ヿ㏿ﹳ𐀀񐀀"
+},
+{
+"pattern": "[:Case Sensitive:]",
+"in": "Aῼ𐐐",
+"out": ";´𐔀"
+},
+{
+"pattern": "[:blank:]",
+"in": " \t",
+"out": "1-9A-Z"
+},
+{
+"pattern": "[:graph:]",
+"in": "19AZ",
+"out": " \u0003\u0007\t\n\r"
+},
+{
+"pattern": "[:punct:]",
+"in": "!@#%&*()[]{}-_\\/;:,.?'\"",
+"out": "09azAZ"
+},
+{
+"pattern": "[:xdigit:]",
+"in": "09afAF",
+"out": "gG!"
+},
+{
+"pattern": "[-b]",
+"in": "-b",
+"out": "ac"
+},
+{
+"pattern": "[^-b]",
+"in": "ac",
+"out": "-b"
+},
+{
+"pattern": "[b-]",
+"in": "-b",
+"out": "ac"
+},
+{
+"pattern": "[^b-]",
+"in": "ac",
+"out": "-b"
+},
+{
+"pattern": "[a-b-]",
+"in": "ab-",
+"out": "c="
+},
+{
+"pattern": "[[a-q]&[p-z]-]",
+"in": "pq-",
+"out": "or="
+},
+{
+"pattern": "[\\s|\\)|:|$|\\>]",
+"in": "s|):$>",
+"out": "abc"
+},
+{
+"pattern": "[:^lccc=0:]",
+"in": "̀́",
+"out": "abcdÀÅ"
+},
+{
+"pattern": "[:^tccc=0:]",
+"in": "̀́ÀÅ",
+"out": "abcd"
+},
+{
+"pattern": "[[:^lccc=0:][:^tccc=0:]]",
+"in": "̀́ÀÅ",
+"out": "abcd"
+},
+{
+"pattern": "[[:^lccc=0:]-[:^tccc=0:]]",
+"in": "",
+"out": "abcd̀́ÀÅ"
+},
+{
+"pattern": "[[:ccc=0:]-[:lccc=0:]-[:tccc=0:]]",
+"in": "ཱཱཱིྀུ",
+"out": "abcd̀́ÀÅ"
+},
+{
+"pattern": "[:Assigned:]",
+"in": "Aﷇ𐀀􏿽",
+"out": "՗﷓￾񐀅"
+},
+{
+"pattern": "[:scx=Arab:]",
+"in": "؞؟ؠءؿـِٞﷱﷲﷳ",
+"out": "﷯﻾"
+},
+{
+"pattern": "[[:Script_Extensions=Arabic:]-[:Arab:]]",
+"in": "ـًِٕ",
+"out": "ﷲ"
+}
+]

@@ -114,3 +114,43 @@ private func unescape(_ text: String) -> String? {
         #expect(p.toASCII("a\u{200D}b.com").errors.contains(.contextJ) && icuDefault.toASCII("a\u{200D}b.com").errors.isEmpty)
     }
 }
+
+/// ICU4C's uts46test.cpp tests that the audit listed as missing (overnight D9): TestNotSTD3, TestInvalidPunycodeDigits,
+/// TestACELabelEdgeCases, TestDefaultNontransitional. TestTooLong is not applicable (it tests ICU4C's public Punycode
+/// API, which icu4s does not have).
+struct UTS46EdgeTests {
+    private func converter(_ options: DomainNameConverter.Options) -> DomainNameConverter { full.idnaData.converter(options: options) }
+
+    @Test func notSTD3() {
+        let not3 = converter(.checkBidi)
+        let result = not3.toUnicode("\u{0}A_2+2=4\n.e\u{DF}en.net")
+        #expect(result.text == "\u{0}a_2+2=4\n.essen.net" && result.errors.isEmpty, "\(result)")
+        let ascii = not3.toASCII("a z.xn--4db.edu")
+        #expect(ascii.text == "a z.xn--4db.edu" && ascii.errors == .bidi, "\(ascii)")
+    }
+
+    @Test func invalidPunycodeDigits() {
+        let idna = converter([])
+        let normal = idna.toUnicode("xn--pleP")
+        #expect(!normal.errors.contains(.punycode) && normal.text == "ᔼᔴ", "\(normal)")
+        for name in ["xn--pleѐ", "xn--ple/", "xn--ple:", "xn--ple@", "xn--ple[", "xn--ple`", "xn--ple{"] {
+            #expect(idna.toUnicode(name).errors.contains(.punycode), "\(name)")
+        }
+    }
+
+    @Test func aceLabelEdgeCases() {
+        let idna = converter([])
+        #expect(idna.labelToUnicode("xn--").errors.contains(.invalidACELabel))
+        #expect(idna.labelToUnicode("xN--ASCII-").errors.contains(.invalidACELabel))
+        #expect(idna.labelToUnicode("Xn---").errors.contains(.punycode))
+        #expect(idna.labelToUnicode("xn--xn---epa").errors.contains(.invalidACELabel))
+    }
+
+    @Test func defaultNontransitional() {
+        let forZero = converter([]), forDefault = converter(.default)
+        #expect(forZero.labelToUnicode("Fⓤßẞ").text == "fussss")
+        #expect(forZero.labelToASCII("Fⓤßẞ").text == "fussss")
+        #expect(forDefault.labelToUnicode("Fⓤßẞ").text == "fußß")
+        #expect(forDefault.labelToASCII("Fⓤßẞ").text == "xn--fu-hiaa")
+    }
+}

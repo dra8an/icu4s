@@ -37,7 +37,7 @@ Significant work that the user decided on, to be done in the next unattended ses
 | B6 | **Done (decision 173, P25): one FNV-1a (it was written 8 times in Swift, 5 in Python); 13 enumerated properties as lists of ranges, Block 25,448 → 1,632 bytes, 82 KB less in all.** Findings: the FNV-1a hash written 7 times → Core's `TableReader.nameKey`; the property Block as a list of ranges instead of its 25.5 KB trie | 1–1.5 h |
 | B7 | At the end: the whole `swift test` and the whole `Scripts/verify-icu4c.sh` | 15 min |
 | C8 | Briefing notes for the next session's big areas (parsing, spell-out, the locale machinery, calendar objects, MF2): what ICU4C and ICU4X offer, what icu4s has toward it, the options with estimates, the audit tests each unlocks; with the compiled sizes and speed of ICU4C's LSTM models against its dictionaries (for q20). No code | 1.5–2 h |
-| D9 | Port a batch of the audit's "missing" tests (time-boxed) | 2–3 h |
+| D9 | **Done (decision 174, P26): 30 tests ported, 1 not applicable (missing 254 → 223); regcoll.cpp's TestICU21992 found a real bug, fixed.** Port a batch of the audit's "missing" tests (time-boxed) | 2–3 h |
 | D10 | Patches for the user's swift-foundation branches as files in `~/Projects/dra8an/Docs/Swift-Foundation-bugs/` (the fast Latin table, contractions before Hangul, the Chinese month-length assert); no git writes in that repository | 1–1.5 h |
 | D11 | The 14 ICU4C bugs of `~/Projects/dra8an/Docs/ICU4C-bugs/` as reports ready to file (ICU's Jira form, minimal reproductions, checked again against ICU4C 80); nothing submitted | 1 h |
 | D12 | Group D: one paragraph for each "to check with you" point, with the facts and a recommendation | 1 h |
