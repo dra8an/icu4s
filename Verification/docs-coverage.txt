@@ -2,7 +2,7 @@
 # those curated on a page of the module (DocC's experimental documentation coverage)
 # module	symbols	with a comment	curated
 Core	977	34 (3%)	201
-DatePatterns	140	70 (50%)	50
+DatePatterns	140	98 (70%)	50
 Plurals	20	12 (60%)	7
 Lists	24	16 (66%)	3
 Normalization	33	26 (78%)	7
@@ -41,5 +41,5 @@ LocaleNames	24	21 (87%)	3
 Converters	140	128 (91%)	18
 Dates	479	348 (72%)	222
 DateTimeFormats	121	108 (89%)	42
-all	3279	1747 (53%)	784
+all	3279	1775 (54%)	784
 # and 4196 generated identifier constants (LocaleIdentifier.de, CurrencyIdentifier.eur, ...), not counted

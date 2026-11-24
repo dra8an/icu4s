@@ -13,14 +13,19 @@ public struct DateFields: Sendable {
     public var extendedYear: Int
     /// From 1.
     public var month: Int
+    /// The day of the month, from 1.
     public var day: Int
     /// 0 is Sunday.
     public var weekday: Int
     /// From 1.
     public var dayOfYear: Int
+    /// The hour, 0 to 23.
     public var hour: Int
+    /// The minute, 0 to 59.
     public var minute: Int
+    /// The second, 0 to 59.
     public var second: Int
+    /// The millisecond, 0 to 999.
     public var millisecond: Int
     /// The offset from UTC of these fields, in seconds.
     public var offset: Int
@@ -33,6 +38,7 @@ public struct DateFields: Sendable {
     public var isLeapMonth = false
     /// The days of the year of the date, and of the year before it: for the week of the year. 0: not known.
     public var daysInYear: Int = 0
+    /// The days of the year before the date's year; 0: not known.
     public var daysInPreviousYear: Int = 0
     /// The week rule of the calendar itself, in place of the rule of the locale: the first day of the week
     /// (0 is Sunday) and the days that the first week of a year must have. nil: the rule of the locale.

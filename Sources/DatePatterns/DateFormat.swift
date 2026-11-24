@@ -8,14 +8,28 @@ extension DateFormat: @unchecked @retroactive Sendable {}
 
 /// The 4 lengths of a date or a time, as CLDR has them.
 public enum DateStyle: Int, Sendable, CaseIterable {
-    case full = 0, long, medium, short
+    /// "Sunday, January 5, 2025".
+    case full = 0
+    /// "January 5, 2025".
+    case long
+    /// "Jan 5, 2025".
+    case medium
+    /// "1/5/25".
+    case short
 }
 
 /// How a text starts (ICU4C's UDisplayContext of the type capitalization): as the data has it; with a capital letter at
 /// the start of a sentence; or, as the locale says for the kind of its first field (CLDR's contextTransforms), with a
 /// capital in a list or menu, or in a text that stands alone.
 public enum DateCapitalization: Sendable {
-    case none, beginningOfSentence, uiListOrMenu, standalone
+    /// As the data has it.
+    case none
+    /// With a capital letter, for the start of a sentence.
+    case beginningOfSentence
+    /// As the locale writes it in a list or a menu.
+    case uiListOrMenu
+    /// As the locale writes it on its own, as in a calendar's title.
+    case standalone
 }
 
 /// One part of a date pattern: text as it is, or a field (a letter and how many times it is written).

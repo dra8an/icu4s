@@ -8,12 +8,20 @@ import Plurals
 extension DateNames: @unchecked @retroactive Sendable {}
 extension CalendarIdentifier: @unchecked @retroactive Sendable {}
 
+/// The width of the names of months, days, quarters and eras.
 public enum NameWidth: Int, Sendable, CaseIterable {
-    case wide = 0, abbreviated, narrow
+    /// "January", "Sunday".
+    case wide = 0
+    /// "Jan", "Sun".
+    case abbreviated
+    /// "J", "S".
+    case narrow
     /// Only the names of days have this width.
     case short
 }
 
+/// Where a name stands: inside a date, or on its own (some languages use other forms, as Russian "января" and
+/// "январь").
 public enum NameContext: Int, Sendable, CaseIterable {
     /// A name inside a date, for example "5. Januar".
     case format = 0
@@ -63,6 +71,7 @@ public struct CalendarNames: Sendable {
         names(type: 1, context, width).map(\.name)
     }
 
+    /// The names of the quarters: "1st quarter" to "4th quarter".
     public func quarters(_ width: NameWidth = .wide, context: NameContext = .format) -> [String] {
         names(type: 2, context, width).map(\.name)
     }

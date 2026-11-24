@@ -211,8 +211,11 @@ public struct SkeletonOptions: OptionSet, Sendable {
     public init(rawValue: Int) { self.rawValue = rawValue }
     /// The hour has the length that the skeleton gives: "hhmm" gives "hh:mm a".
     public static let hourLength = SkeletonOptions(rawValue: 1 << 11)
+    /// The minute has the length that the skeleton gives.
     public static let minuteLength = SkeletonOptions(rawValue: 1 << 12)
+    /// The second has the length that the skeleton gives.
     public static let secondLength = SkeletonOptions(rawValue: 1 << 13)
+    /// The hour, the minute and the second have the lengths that the skeleton gives.
     public static let allLengths: SkeletonOptions = [.hourLength, .minuteLength, .secondLength]
 }
 
