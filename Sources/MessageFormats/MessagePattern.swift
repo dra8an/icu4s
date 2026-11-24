@@ -4,11 +4,17 @@
 
 /// An error of a message pattern or of its formatting (ICU4C's UErrorCode).
 public enum MessageFormatError: Error, Sendable, Hashable {
+    /// The pattern is not valid at this offset, in UTF-16 code units (U_PATTERN_SYNTAX_ERROR).
     case patternSyntax(offset: Int)
+    /// A "{" without its "}", or the other way (U_UNMATCHED_BRACES).
     case unmatchedBraces
+    /// A number, a name or a nesting of the pattern is too large (U_INDEX_OUTOFBOUNDS_ERROR).
     case indexOutOfBounds
+    /// A plural or select argument has no "other" message (U_DEFAULT_KEYWORD_MISSING).
     case defaultKeywordMissing
+    /// An argument's value does not fit its format, as text for a number (U_ILLEGAL_ARGUMENT_ERROR).
     case illegalArgument
+    /// What the pattern asks for is not built in icu4s (a unit of measure in a number skeleton, ...); the text says what.
     case notBuilt(String)
 }
 

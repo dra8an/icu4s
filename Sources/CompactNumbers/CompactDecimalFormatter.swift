@@ -15,6 +15,7 @@ public struct CompactDecimalFormatter: Sendable {
     let pluralRules: CompiledPluralRules?
     package let pluralRanges: String
 
+    /// The text of a number in compact notation: 1234 is "1.2K", or with `long` "1.2 thousand".
     public func format(_ number: DecimalNumber) -> String {
         // The notation has its own digits: the zeros that the number shows before and after its digits do not count.
         writer.text(pieces(number.quantity.unpadded, approximately: false))
@@ -47,6 +48,7 @@ extension CompactNumberFormat {
         compactDecimalFormatter(long, String(cString: locale.identifier))
     }
 
+    /// A formatter of numbers in compact notation in a locale that is known only at run time (an identifier such as "de-AT").
     public func compactDecimalFormatter(long: Bool = false, inLocaleIdentifier identifier: String) -> CompactDecimalFormatter {
         compactDecimalFormatter(long, identifier)
     }
@@ -65,11 +67,13 @@ extension CompactNumberFormat {
 }
 
 extension CompactDecimalFormatter {
+    /// A formatter of numbers in compact notation in a locale that the code names (`.de`); `long`: "1.2 thousand".
     @_alwaysEmitIntoClient
     public init(locale: LocaleIdentifier, long: Bool = false) {
         self = CompactNumberFormat.tables.compactDecimalFormatter(long: long, in: locale)
     }
 
+    /// A formatter of numbers in compact notation in a locale that is known only at run time (an identifier such as "de-AT"); `long`: "1.2 thousand".
     @_alwaysEmitIntoClient
     public init(locale: String, long: Bool = false) {
         self = CompactNumberFormat.tables.compactDecimalFormatter(long: long, inLocaleIdentifier: locale)
@@ -77,4 +81,8 @@ extension CompactDecimalFormatter {
 
 }
 
-extension CompactDecimalFormatter { public var isComplete: Bool { writer.isComplete && compact != nil } }
+extension CompactDecimalFormatter {
+    /// Whether the data has all that the full data has for the locale, the compact patterns too (without them the
+    /// number is written in simple notation).
+    public var isComplete: Bool { writer.isComplete && compact != nil }
+}

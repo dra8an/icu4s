@@ -159,6 +159,7 @@ public struct TitlecaseMapper: Sendable {
 
     /// What happens to the rest of a segment (ICU4X's TrailingCase).
     public enum TrailingCase: Sendable, Hashable {
+        /// In lowercase: "hELLO" is "Hello" (the default).
         case lower
         /// Unchanged (U_TITLECASE_NO_LOWERCASE).
         case unchanged
@@ -294,10 +295,12 @@ extension CaseMapData {
         return CaseProperties(table.largeValue(reference))
     }
 
+    /// A case mapper over this data.
     public func caseMapper() -> CaseMapper { CaseMapper(properties: properties) }
 }
 
 extension TitleCaseMapData {
+    /// A title case mapper over this data.
     public func titlecaseMapper() -> TitlecaseMapper {
         let caseTable = TableReader(table: self.casemap, locales: self.locales, kind: 26, name: "casemap")
         let titleTable = TableReader(table: self.title, locales: self.locales, kind: 27, name: "casemap/title")
@@ -310,11 +313,13 @@ extension TitleCaseMapData {
 // One form of each initializer (decision 112). The data does not depend on the locale: the methods take it.
 
 extension CaseMapper {
+    /// A case mapper. The data is the same in every locale; the methods take the locale.
     @_alwaysEmitIntoClient
     public init() { self = CaseMapData.table.caseMapper() }
 }
 
 extension TitlecaseMapper {
+    /// A title case mapper. The data is the same in every locale; the methods take the locale.
     @_alwaysEmitIntoClient
     public init() { self = TitleCaseMapData.tables.titlecaseMapper() }
 }

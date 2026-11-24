@@ -18,9 +18,13 @@ extension MessageFormatData: @unchecked @retroactive Sendable {}
 
 /// A value of an argument (ICU4C's Formattable): a string, a number, or a moment (seconds since 1970).
 public enum MessageArgument: Sendable, Hashable {
+    /// A text.
     case string(String)
+    /// A number.
     case double(Double)
+    /// A whole number.
     case int(Int)
+    /// A moment, in seconds since 1970 (UTC).
     case date(secondsSince1970: Double)
 
     var isNumeric: Bool {
