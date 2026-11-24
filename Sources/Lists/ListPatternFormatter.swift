@@ -1,14 +1,16 @@
 // Lists of items in a locale: "a, b, and c", "a, b, or c", "3 feet, 7 inches" (the kind "lists", DataBuild/kind_lists.py).
 // As ICU4C's ListFormatter (i18n/listformatter.cpp), and ICU4X's ListFormatter: 3 types (and, or, unit) in 3 widths.
-// A module of its own (decision 124). The public API is a draft for the user's review (Docs: "New components 2026-11-20").
+// A module of its own (decision 124). Reviewed with the user on 2026-11-23: the name ListPatternFormatter, a sequence of
+// items, and the place of each item in the text (decision 167).
 
 import CData
 import Core
 
 extension ListFormat: @unchecked @retroactive Sendable {}
 
-/// Writes a list of items: "a, b, and c" in English, "a, b y c" in Spanish. ICU4X's ListFormatter (named for what it does: Foundation has a ListFormatter, decision 116).
-public struct ItemListFormatter: Sendable {
+/// Writes a list of items: "a, b, and c" in English, "a, b y c" in Spanish. ICU4X's ListFormatter (named after CLDR's
+/// listPatterns, as DatePatternFormatter: Foundation has a ListFormatter, decision 116; the name of decision 167).
+public struct ListPatternFormatter: Sendable {
     /// What the list says of its items.
     public enum ListType: Sendable, Hashable {
         /// All of them: "a, b, and c".
@@ -30,7 +32,7 @@ public struct ItemListFormatter: Sendable {
     }
 
     /// The patterns, in a final class: a copy of the formatter is one reference (the rule on types in CLAUDE.md).
-    let patterns: ListPatterns
+    @usableFromInline let patterns: ListPatterns
 
     /// The locale that the caller asked for, in canonical form.
     public var requestedLocale: String { patterns.requestedLocale }
@@ -39,20 +41,74 @@ public struct ItemListFormatter: Sendable {
 
     /// The text of the list. No items: an empty text; 1 item: the item.
     public func format(_ items: [String]) -> String {
-        switch items.count {
-        case 0: return ""
-        case 1: return items[0]
-        case 2: return icuSimpleFormat(patterns.two(before: items[1]), [items[0], items[1]])
-        default:
-            var text = icuSimpleFormat(patterns.start, [items[0], items[1]])
-            for item in items[2..<(items.count - 1)] { text = icuSimpleFormat(patterns.middle, [text, item]) }
-            return icuSimpleFormat(patterns.end(before: items[items.count - 1]), [text, items[items.count - 1]])
-        }
+        guard var text = items.first else { return "" }
+        for i in items.indices.dropFirst() { text = icuSimpleFormat(pattern(joining: i, of: items), [text, items[i]]) }
+        return text
     }
+
+    /// The pattern that joins the text so far ({0}) and the item at `i` ({1}), as ICU4C's ListFormatter: "two" for 2
+    /// items, else "start" for the second, "end" for the last, "middle" between.
+    @usableFromInline
+    func pattern(joining i: Int, of items: [String]) -> String {
+        if items.count == 2 { return patterns.two(before: items[1]) }
+        return i == 1 ? patterns.start : i == items.count - 1 ? patterns.end(before: items[i]) : patterns.middle
+    }
+
+    /// The text of the list and the place of each item in it, one range for each item in the order of the items (ICU4C's
+    /// FormattedList with its element fields; the rest of the text is the literal words between them). An empty item has
+    /// an empty range, where ICU4C's FormattedList has no field. Emitted into the app that calls it, so that an app that
+    /// only formats does not keep its code. Decision 167.
+    @_alwaysEmitIntoClient
+    public func formatToParts(_ items: [String]) -> (text: String, items: [Range<String.Index>]) {
+        guard var text = items.first else { return ("", []) }
+        var offsets = [0..<text.utf8.count]
+        for i in items.indices.dropFirst() { ListPatternFormatter.join(pattern(joining: i, of: items), &text, &offsets, items[i]) }
+        let utf8 = text.utf8
+        return (text, offsets.map { utf8.index(utf8.startIndex, offsetBy: $0.lowerBound)..<utf8.index(utf8.startIndex, offsetBy: $0.upperBound) })
+    }
+
+    /// Applies a pattern of 2 places: the text so far for {0}, an item for {1}; the UTF-8 offsets of the items follow
+    /// the text.
+    @_alwaysEmitIntoClient
+    static func join(_ pattern: String, _ text: inout String, _ offsets: inout [Range<Int>], _ item: String) {
+        // The pattern's literal pieces, by formatting it with 2 noncharacters (which no pattern has; Swift's string
+        // literals refuse noncharacters, so they are made from their values).
+        let first = Unicode.Scalar(UInt32(0xFDD0))!, second = Unicode.Scalar(UInt32(0xFDD1))!
+        let scalars = Array(icuSimpleFormat(pattern, [String(first), String(second)]).unicodeScalars)
+        guard let zero = scalars.firstIndex(of: first), let one = scalars.firstIndex(of: second) else {
+            text = icuSimpleFormat(pattern, [text, item])
+            return
+        }
+        func piece(_ range: Range<Int>) -> String { String(String.UnicodeScalarView(scalars[range])) }
+        var result = piece(0..<min(zero, one))
+        if zero < one {
+            let shift = result.utf8.count
+            offsets = offsets.map { ($0.lowerBound + shift)..<($0.upperBound + shift) }
+            result += text + piece((zero + 1)..<one)
+            offsets.append(result.utf8.count..<(result.utf8.count + item.utf8.count))
+            result += item
+        } else {
+            offsets.append(result.utf8.count..<(result.utf8.count + item.utf8.count))
+            result += item + piece((one + 1)..<zero)
+            let shift = result.utf8.count
+            offsets = offsets.map { ($0.lowerBound + shift)..<($0.upperBound + shift) }
+            result += text
+        }
+        result += piece((max(zero, one) + 1)..<scalars.count)
+        text = result
+    }
+
+    /// The text of a list of any sequence of items (a set, a slice, a lazy map): emitted into the app, as the array form.
+    @_alwaysEmitIntoClient
+    public func format(_ items: some Sequence<String>) -> String { format(Array(items)) }
+
+    @_alwaysEmitIntoClient
+    public func formatToParts(_ items: some Sequence<String>) -> (text: String, items: [Range<String.Index>]) { formatToParts(Array(items)) }
 }
 
 /// The 4 patterns of a style in a locale, and the rule of the language that changes the word before some items
 /// (ContextualHandler of ICU4C).
+@usableFromInline
 final class ListPatterns: Sendable {
     let requestedLocale: String
     let isComplete: Bool
@@ -132,15 +188,15 @@ extension ListFormat {
     // only at run time (the data tool reads which of them the app calls).
 
     /// A formatter of lists.
-    public func formatter(_ type: ItemListFormatter.ListType = .and, width: ItemListFormatter.Width = .wide, in locale: LocaleIdentifier) -> ItemListFormatter {
+    public func formatter(_ type: ListPatternFormatter.ListType = .and, width: ListPatternFormatter.Width = .wide, in locale: LocaleIdentifier) -> ListPatternFormatter {
         resolve(type, width, String(cString: locale.identifier))
     }
 
-    public func formatter(_ type: ItemListFormatter.ListType = .and, width: ItemListFormatter.Width = .wide, inLocaleIdentifier identifier: String) -> ItemListFormatter {
+    public func formatter(_ type: ListPatternFormatter.ListType = .and, width: ListPatternFormatter.Width = .wide, inLocaleIdentifier identifier: String) -> ListPatternFormatter {
         resolve(type, width, identifier)
     }
 
-    func resolve(_ type: ItemListFormatter.ListType, _ width: ItemListFormatter.Width, _ locale: String) -> ItemListFormatter {
+    func resolve(_ type: ListPatternFormatter.ListType, _ width: ListPatternFormatter.Width, _ locale: String) -> ListPatternFormatter {
         let table = TableReader(table: self.table, locales: self.locales, kind: 20, name: "lists")
         let place = LocaleStart(table: table, kind: "lists", identifier: locale)
         // The style (DataBuild/tables.py LIST_STYLES): standard, or, unit, each in 3 widths.
@@ -158,7 +214,7 @@ extension ListFormat {
             style = next
         }
         let language = place.requested.prefix { $0 != "-" && $0 != "_" }
-        return ItemListFormatter(patterns: ListPatterns(requestedLocale: place.requested, isComplete: place.isComplete, language: language,
+        return ListPatternFormatter(patterns: ListPatterns(requestedLocale: place.requested, isComplete: place.isComplete, language: language,
                                                     start: parts[0] ?? "{0}, {1}", middle: parts[1] ?? "{0}, {1}",
                                                     end: parts[2] ?? "{0}, {1}", two: parts[3] ?? "{0}, {1}"))
     }
@@ -167,7 +223,7 @@ extension ListFormat {
 /// The styles of the data, in the order of their numbers (DataBuild/tables.py LIST_STYLES).
 let listStyles = ["standard", "standard-short", "standard-narrow", "or", "or-short", "or-narrow", "unit", "unit-short", "unit-narrow"]
 
-extension ItemListFormatter {
+extension ListPatternFormatter {
     // One form of each initializer (decision 112): a locale that the code names (.de), or a string known at run time.
 
     @_alwaysEmitIntoClient

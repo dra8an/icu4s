@@ -34,7 +34,7 @@ let day = try! PlainDate(year: .extended(2025), month: .new(1), day: 5, calendar
 print(DateTimeFormatter(.ymd(.long), locale: place).format(day))
 '''),
     "list": (["Lists"], '''import Lists
-print(ItemListFormatter(locale: place).format(["a", "b", "c"]))
+print(ListPatternFormatter(locale: place).format(["a", "b", "c"]))
 '''),
     "nfc": (["Normalization"], '''import Normalization
 print(ComposingNormalizer.nfc().normalize("Cafe\\u{301}"))

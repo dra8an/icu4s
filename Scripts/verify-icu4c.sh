@@ -691,6 +691,10 @@ echo "== lists: 9 styles, $(wc -l < Verification/list-cases.txt | tr -d ' ') cas
 $VERIFY lists Verification/list-cases.txt < $W/locales.txt > $W/lists-swift.txt
 icu $W/icu_lists Verification/list-cases.txt < $W/locales.txt > $W/lists-icu.txt
 python3 -I -B Verification/compare_lines.py $W/lists-swift.txt $W/lists-icu.txt --show 10
+echo "== lists: the place of each item (FormattedList's element fields; decision 167), the same cases =="
+$VERIFY lists Verification/list-cases.txt parts < $W/locales.txt > $W/lists-parts-swift.txt
+icu $W/icu_lists Verification/list-cases.txt parts < $W/locales.txt > $W/lists-parts-icu.txt
+python3 -I -B Verification/compare_lines.py $W/lists-parts-swift.txt $W/lists-parts-icu.txt --show 10
 # The golden file of the Swift tests: ICU4C's lists in some locales.
 printf "en\nes\nes-MX\nhe\nde\nja\nar\nen-IN\n" | icu $W/icu_lists Verification/list-cases.txt > Tests/Golden/lists-icu4c.txt
 } | tee Verification/results/lists.txt

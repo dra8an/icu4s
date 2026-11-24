@@ -87,6 +87,12 @@ print((try? StringPrepProfile.saslprep.prepare("I\\u{AD}X")) ?? "error")
     "collation": (["Collation"], '''import Collation
 print(Collator(locale: "de").compare("Äpfel", "Apfel"))
 ''', []),
+    "list": (["Lists"], '''import Lists
+print(ListPatternFormatter(locale: "de").format(["Anna", "Ben", "Clara"]))
+''', []),
+    "list-parts": (["Lists"], '''import Lists
+print(ListPatternFormatter(locale: "de").formatToParts(["Anna", "Ben", "Clara"]).items.count)
+''', []),
     "translit-greek": (["Transliteration"], '''import Transliteration
 print(try! Transliterator("Greek-Latin").transliterate("Ελληνικά Αθήνα"))
 ''', ["Greek-Latin"]),

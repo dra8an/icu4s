@@ -906,14 +906,15 @@ case "normalize":
     }
 
 case "lists":
-    // icu4s-verify lists <cases file>     standard input: one locale on each line
-    // The ItemListFormatter of the module Lists in its 9 styles (see Verification/oracle/icu_lists.cpp). A case is a line of
+    // icu4s-verify lists <cases file> [parts]     standard input: one locale on each line
+    // With "parts" (decision 167): then a tab and the place of each item in UTF-16 code units ("start-limit", by ",").
+    // The ListPatternFormatter of the module Lists in its 9 styles (see Verification/oracle/icu_lists.cpp). A case is a line of
     // items separated by "|"; "(none)" is no items. Each line of the output: locale, style, the number of the case, the text.
     let cases = try! String(contentsOfFile: arguments[1], encoding: .utf8).split(separator: "\n").map { line in
         // By code points: a combining mark after "|" would make one character of both.
         line == "(none)" ? [] : line.unicodeScalars.split(separator: "|", omittingEmptySubsequences: false).map { String(String.UnicodeScalarView($0)) }
     }
-    let styles: [(String, ItemListFormatter.ListType, ItemListFormatter.Width)] = [
+    let styles: [(String, ListPatternFormatter.ListType, ListPatternFormatter.Width)] = [
         ("standard", .and, .wide), ("standard-short", .and, .short), ("standard-narrow", .and, .narrow),
         ("or", .or, .wide), ("or-short", .or, .short), ("or-narrow", .or, .narrow),
         ("unit", .unit, .wide), ("unit-short", .unit, .short), ("unit-narrow", .unit, .narrow)]
@@ -921,7 +922,16 @@ case "lists":
         var out = ""
         for (name, type, width) in styles {
             let formatter = data.listFormat.formatter(type, width: width, inLocaleIdentifier: locale)
-            for (index, items) in cases.enumerated() { out += "\(locale)\t\(name)\t\(index + 1)\t\(formatter.format(items))\n" }
+            for (index, items) in cases.enumerated() {
+                if arguments.count > 2 && arguments[2] == "parts" {
+                    let (text, ranges) = formatter.formatToParts(items)
+                    // ICU4C's FormattedList has no field for an empty item; formatToParts has an empty range for it.
+                    let spans = ranges.filter { !$0.isEmpty }.map { "\(text.utf16.distance(from: text.startIndex, to: $0.lowerBound))-\(text.utf16.distance(from: text.startIndex, to: $0.upperBound))" }
+                    out += "\(locale)\t\(name)\t\(index + 1)\t\(text)\t\(spans.joined(separator: ","))\n"
+                } else {
+                    out += "\(locale)\t\(name)\t\(index + 1)\t\(formatter.format(items))\n"
+                }
+            }
         }
         print(out, terminator: "")
     }

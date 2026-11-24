@@ -2,6 +2,8 @@
 // unit, each wide, short, narrow) for each case.
 // Argument: a file with one case on each line: items separated by "|", or "(none)" for no items.
 // Standard input: one locale on each line. Each line of the output: locale, style, the number of the case, the text.
+// With a second argument "parts" (decision 167): then a tab and the element fields of FormattedList, "start-limit" in
+// UTF-16 code units, separated by ",".
 
 #include <cstdio>
 #include <cstring>
@@ -15,6 +17,7 @@
 using namespace icu;
 
 int main(int argc, char **argv) {
+    const bool parts = argc > 2 && strcmp(argv[2], "parts") == 0;
     std::vector<std::vector<UnicodeString>> cases;
     std::ifstream file(argv[1]);
     for (std::string line; std::getline(file, line);) {
@@ -46,10 +49,25 @@ int main(int argc, char **argv) {
             for (size_t c = 0; c < cases.size(); c++) {
                 UErrorCode local = status;
                 UnicodeString out;
-                if (U_SUCCESS(local)) { formatter->format(cases[c].data(), (int32_t)cases[c].size(), out, local); }
+                std::string spans;
+                if (U_SUCCESS(local) && parts) {
+                    FormattedList formatted = formatter->formatStringsToValue(cases[c].data(), (int32_t)cases[c].size(), local);
+                    out = formatted.toString(local);
+                    ConstrainedFieldPosition position;
+                    position.constrainField(UFIELD_CATEGORY_LIST, ULISTFMT_ELEMENT_FIELD);
+                    while (U_SUCCESS(local) && formatted.nextPosition(position, local)) {
+                        spans += (spans.empty() ? "" : ",") + std::to_string(position.getStart()) + "-" + std::to_string(position.getLimit());
+                    }
+                } else if (U_SUCCESS(local)) {
+                    formatter->format(cases[c].data(), (int32_t)cases[c].size(), out, local);
+                }
                 std::string utf8;
                 out.toUTF8String(utf8);
-                printf("%s\t%s\t%zu\t%s\n", locale, names[s], c + 1, U_SUCCESS(local) ? utf8.c_str() : "ERROR");
+                if (parts) {
+                    printf("%s\t%s\t%zu\t%s\t%s\n", locale, names[s], c + 1, U_SUCCESS(local) ? utf8.c_str() : "ERROR", spans.c_str());
+                } else {
+                    printf("%s\t%s\t%zu\t%s\n", locale, names[s], c + 1, U_SUCCESS(local) ? utf8.c_str() : "ERROR");
+                }
             }
         }
     }

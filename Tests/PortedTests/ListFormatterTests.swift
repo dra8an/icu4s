@@ -1,5 +1,5 @@
 // ICU4C's tests of ListFormatter (test/intltest/listformattertest.cpp) and of its C API (test/cintltst/ulistfmttest.c),
-// on the ItemListFormatter of the module Lists, with the expected texts of the C++ and C files. Not ported: the tests of
+// on the ListPatternFormatter of the module Lists, with the expected texts of the C++ and C files. Not ported: the tests of
 // field positions (TestFieldPositionIterator*, TestFormattedValue, TestNextPosition, Test21871, TestUListFmtToValue,
 // TestUList21871_*: the library has no field positions yet), TestOutOfOrderPatterns (patterns of the caller),
 // TestBogus (ICU4C falls back to the default locale of the process; the library has none, by design), TestInt32Overflow
@@ -10,7 +10,7 @@ import Core
 import Lists
 import TestSupport
 
-private func formatter(_ locale: String, _ type: ItemListFormatter.ListType = .and, _ width: ItemListFormatter.Width = .wide) -> ItemListFormatter {
+private func formatter(_ locale: String, _ type: ListPatternFormatter.ListType = .and, _ width: ListPatternFormatter.Width = .wide) -> ListPatternFormatter {
     full.listFormat.formatter(type, width: width, inLocaleIdentifier: locale)
 }
 
@@ -78,7 +78,7 @@ private func formatter(_ locale: String, _ type: ItemListFormatter.ListType = .a
     }
 
     @Test func TestCreateStyled() {
-        let cases: [(String, ItemListFormatter.ListType, ItemListFormatter.Width, String, String, String)] = [
+        let cases: [(String, ListPatternFormatter.ListType, ListPatternFormatter.Width, String, String, String)] = [
             ("pt", .and, .wide, "A, B e C", "A e B", "A"), ("pt", .and, .short, "A, B e C", "A e B", "A"),
             ("pt", .and, .narrow, "A, B, C", "A, B", "A"), ("pt", .or, .wide, "A, B ou C", "A ou B", "A"),
             ("pt", .or, .short, "A, B ou C", "A ou B", "A"), ("pt", .or, .narrow, "A, B ou C", "A ou B", "A"),
@@ -101,7 +101,7 @@ private func formatter(_ locale: String, _ type: ItemListFormatter.ListType = .a
     /// The Spanish "e" and "u", the Hebrew "ו-": in every width, and in 4 spellings of each locale.
     @Test func TestContextual() {
         let es = ["es", "es-419", "es-PY", "es-DO"], he = ["he", "he-IL", "iw", "iw-IL"]
-        let cases: [([String], ItemListFormatter.ListType, String, [String])] = [
+        let cases: [([String], ListPatternFormatter.ListType, String, [String])] = [
             (es, .and, "fascinante e increíblemente", ["fascinante", "increíblemente"]),
             (es, .and, "Comunicaciones Industriales e IIoT", ["Comunicaciones Industriales", "IIoT"]),
             (es, .and, "España e Italia", ["España", "Italia"]),
@@ -130,7 +130,7 @@ private func formatter(_ locale: String, _ type: ItemListFormatter.ListType = .a
             (he, .and, "אהבה ומקווה", ["אהבה", "מקווה"]),
             (he, .and, "אהבה, מקווה ואמונה", ["אהבה", "מקווה", "אמונה"]),
         ]
-        for width in [ItemListFormatter.Width.wide, .short, .narrow] {
+        for width in [ListPatternFormatter.Width.wide, .short, .narrow] {
             for (locales, type, expected, items) in cases {
                 for locale in locales {
                     #expect(formatter(locale, type, width).format(items) == expected, "\(locale) \(type) \(width)")
@@ -168,7 +168,7 @@ private func formatter(_ locale: String, _ type: ItemListFormatter.ListType = .a
         let cases = try String(contentsOfFile: LoadedData.checkout + "/Verification/list-cases.txt", encoding: .utf8).split(separator: "\n").map { line in
             line == "(none)" ? [] : line.unicodeScalars.split(separator: "|", omittingEmptySubsequences: false).map { String(String.UnicodeScalarView($0)) }
         }
-        let styles: [String: (ItemListFormatter.ListType, ItemListFormatter.Width)] = [
+        let styles: [String: (ListPatternFormatter.ListType, ListPatternFormatter.Width)] = [
             "standard": (.and, .wide), "standard-short": (.and, .short), "standard-narrow": (.and, .narrow),
             "or": (.or, .wide), "or-short": (.or, .short), "or-narrow": (.or, .narrow),
             "unit": (.unit, .wide), "unit-short": (.unit, .short), "unit-narrow": (.unit, .narrow)]
@@ -183,5 +183,47 @@ private func formatter(_ locale: String, _ type: ItemListFormatter.ListType = .a
         }
         #expect(wrong.isEmpty, "\(wrong.prefix(5))")
         #expect(count == 8 * 9 * 36)
+    }
+}
+
+/// The place of each item (decision 167): ICU4C's TestFieldPositionIteratorWith1Item ... With3ItemsPatternShift. The values
+/// are ICU4C's (the element fields of its tests; the literal fields are the rest of the text). Every case in every locale
+/// is compared with ICU4C's FormattedList by Scripts/verify-icu4c.sh lists.
+@Suite struct ListFieldPositionTest {
+    func offsets(_ result: (text: String, items: [Range<String.Index>])) -> [[Int]] {
+        result.items.map { [result.text.utf16.distance(from: result.text.startIndex, to: $0.lowerBound), result.text.utf16.distance(from: result.text.startIndex, to: $0.upperBound)] }
+    }
+
+    @Test func TestFieldPositionIteratorWith1Item() {
+        let result = full.listFormat.formatter(inLocaleIdentifier: "en").formatToParts(["cc"])
+        #expect(result.text == "cc" && offsets(result) == [[0, 2]])
+    }
+
+    @Test func TestFieldPositionIteratorWith2Items() {
+        let result = full.listFormat.formatter(inLocaleIdentifier: "en").formatToParts(["bbb", "cc"])
+        #expect(result.text == "bbb and cc" && offsets(result) == [[0, 3], [8, 10]])
+    }
+
+    @Test func TestFieldPositionIteratorWith3Items() {
+        let result = full.listFormat.formatter(inLocaleIdentifier: "en").formatToParts(["a", "bbb", "cc"])
+        #expect(result.text == "a, bbb, and cc" && offsets(result) == [[0, 1], [3, 6], [12, 14]])
+    }
+
+    @Test func TestFieldPositionIteratorWith2ItemsPatternShift() {
+        let result = full.listFormat.formatter(inLocaleIdentifier: "ur-IN").formatToParts(["bbb", "cc"])
+        #expect(result.text.unicodeScalars.elementsEqual("bbb اور cc".unicodeScalars) && offsets(result) == [[0, 3], [8, 10]])
+    }
+
+    @Test func TestFieldPositionIteratorWith3ItemsPatternShift() {
+        let result = full.listFormat.formatter(inLocaleIdentifier: "ur-IN").formatToParts(["a", "bbb", "cc"])
+        #expect(result.text.unicodeScalars.elementsEqual("a، bbb، اور cc".unicodeScalars) && offsets(result) == [[0, 1], [3, 6], [12, 14]])
+    }
+
+    /// Any sequence of items, and an empty item's empty range.
+    @Test func sequencesAndEmptyItems() {
+        let formatter = full.listFormat.formatter(inLocaleIdentifier: "en")
+        #expect(formatter.format(Set(["b"])) == "b" && formatter.format(["a", "b", "c"].lazy.map { $0.uppercased() }) == "A, B, and C")
+        let result = formatter.formatToParts(["x", ""])
+        #expect(result.text == "x and " && result.items.count == 2 && result.items[1].isEmpty)
     }
 }

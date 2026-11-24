@@ -2,6 +2,7 @@
 // of ICU ('{' and '' ). In the core: numbers, units, dates and names all use it.
 
 /// The text of `format` with `values` in the places {0}, {1}, ...
+@usableFromInline
 package func icuSimpleFormat(_ format: String, _ values: [String]) -> String {
     var out = ""
     let scalars = Array(format.unicodeScalars)

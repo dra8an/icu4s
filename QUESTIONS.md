@@ -32,6 +32,7 @@ Significant work that the user decided on, to be done in the next unattended ses
 | 34 | UnicodeSet's parser against ICU4C 80's (found by decision 161): ≠, [a-a], at most 100 levels (icu4s crashed on deep nesting) | d161 | Fixed: a port of ICU4C 80's parser (decision 162, 2026-11-23) |
 | 15 | Should `Collator(locale:)` read the option keywords of the identifier (`-u-kn-`, `-u-kf-`, `-u-ka-`, `-u-ks-`) | d129 q2 | Yes: -u-ks-, -ka-, -kv-, -kf-, -kc-, -kn-, -kb- and the legacy forms, an argument over them (decision 164, 2026-11-23) |
 | 16 | The keyword `-u-co-`: `Collator(locale:)` does not read it, `Collator(type:locale:)` does; the right split? | d129 q3 | Yes, kept and documented (decision 165, 2026-11-23) |
+| 18 | Lists: the name (`ItemListFormatter`), `[String]` or a sequence, field positions | d124 | `ListPatternFormatter`, any sequence, `formatToParts` with the range of each item (decision 167, 2026-11-23) |
 
 ## Deferred
 
@@ -54,7 +55,6 @@ Significant work that the user decided on, to be done in the next unattended ses
 
 | # | Question | From |
 |---|---|---|
-| 18 | Lists: the name (`ItemListFormatter` is a placeholder: `ListJoiner`, `ListPatternFormatter`); `[String]` or a generic sequence; field positions (not built) | d124, §1 |
 | 19 | Normalization: a quick check for `isNormalized` (faster, a few KB of data); not built: UTS #46 mappings, NFKC_Casefold, UTF-8 in place, appending | d125, §2 |
 | 20 | Segmentation: boundaries as `[String.Index]` or an iterator; dictionaries for Thai, Lao, Khmer, Burmese, Chinese, Japanese (ICU4C's are large; ICU4X has small LSTM models) — the cause of the 56 Thai transliteration differences; sentence exceptions after abbreviations | d126, §3 |
 | 21 | Case mapping: the locale at initialization or in each call; title casing of a text with word boundaries in a convenience module; not built: edits, case closure, simple mappings | d127, §4 |

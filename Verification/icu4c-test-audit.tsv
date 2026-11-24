@@ -662,11 +662,11 @@ intltest	listformattertest.cpp	Test9946	ported	PortedTests/ListFormatterTests.sw
 intltest	listformattertest.cpp	TestEnglishGB	ported	PortedTests/ListFormatterTests.swift
 intltest	listformattertest.cpp	TestNynorsk	ported	PortedTests/ListFormatterTests.swift
 intltest	listformattertest.cpp	TestChineseTradHK	ported	PortedTests/ListFormatterTests.swift
-intltest	listformattertest.cpp	TestFieldPositionIteratorWith1Item	not built	field positions (formatToValue, FieldPositionIterator) of lists: not built (decision 124)
-intltest	listformattertest.cpp	TestFieldPositionIteratorWith2Items	not built	field positions (formatToValue, FieldPositionIterator) of lists: not built (decision 124)
-intltest	listformattertest.cpp	TestFieldPositionIteratorWith2ItemsPatternShift	not built	field positions (formatToValue, FieldPositionIterator) of lists: not built (decision 124)
-intltest	listformattertest.cpp	TestFieldPositionIteratorWith3Items	not built	field positions (formatToValue, FieldPositionIterator) of lists: not built (decision 124)
-intltest	listformattertest.cpp	TestFieldPositionIteratorWith3ItemsPatternShift	not built	field positions (formatToValue, FieldPositionIterator) of lists: not built (decision 124)
+intltest	listformattertest.cpp	TestFieldPositionIteratorWith1Item	ported	PortedTests/ListFormatterTests.swift
+intltest	listformattertest.cpp	TestFieldPositionIteratorWith2Items	ported	PortedTests/ListFormatterTests.swift
+intltest	listformattertest.cpp	TestFieldPositionIteratorWith2ItemsPatternShift	ported	PortedTests/ListFormatterTests.swift
+intltest	listformattertest.cpp	TestFieldPositionIteratorWith3Items	ported	PortedTests/ListFormatterTests.swift
+intltest	listformattertest.cpp	TestFieldPositionIteratorWith3ItemsPatternShift	ported	PortedTests/ListFormatterTests.swift
 intltest	listformattertest.cpp	TestFormattedValue	covered	named in PortedTests/ListFormatterTests.swift
 intltest	listformattertest.cpp	TestDifferentStyles	ported	PortedTests/ListFormatterTests.swift
 intltest	listformattertest.cpp	TestCreateStyled	ported	PortedTests/ListFormatterTests.swift

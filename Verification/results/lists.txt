@@ -12,3 +12,6 @@ compared: 324000 (locales: 1000). The same: 322742. Different: 1258
     ku-AM standard 17: ours 'x, Ola', ICU4C 'x and Ola'
     ku-AM standard 18: ours 'x, hora', ICU4C 'x and hora'
     ku-AM standard 19: ours 'x, 8', ICU4C 'x and 8'
+== lists: the place of each item (FormattedList's element fields; decision 167), the same cases ==
+the 2 files do not have the same lines: 1258 only ours, 1258 only theirs
+compared: 322742 (locales: 1000). The same: 322742. Different: 0
