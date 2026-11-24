@@ -6,7 +6,7 @@ DatePatterns	140	70 (50%)	50
 Plurals	20	12 (60%)	7
 Lists	24	16 (66%)	3
 Normalization	33	26 (78%)	7
-Segmentation	47	17 (36%)	6
+Segmentation	47	39 (82%)	6
 CaseMapping	24	14 (58%)	4
 Collation	69	57 (82%)	3
 CollationSearch	7	6 (85%)	2
@@ -41,5 +41,5 @@ LocaleNames	24	21 (87%)	3
 Converters	140	128 (91%)	18
 Dates	479	336 (70%)	222
 DateTimeFormats	121	108 (89%)	42
-all	3279	1577 (48%)	784
+all	3279	1599 (48%)	784
 # and 4196 generated identifier constants (LocaleIdentifier.de, CurrencyIdentifier.eur, ...), not counted

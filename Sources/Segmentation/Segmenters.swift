@@ -49,9 +49,13 @@ public struct WordSegmenter: Sendable {
     public enum WordType: Sendable, Hashable {
         /// Spaces, punctuation, symbols.
         case none
+        /// A number: "123", "3.14".
         case number
+        /// A word of letters: "hello".
         case letter
+        /// Kana: "カタカナ".
         case kana
+        /// Han characters, one at a time without a dictionary: "漢".
         case ideographic
 
         init(status: Int) {
@@ -98,8 +102,11 @@ public struct LineSegmenter: Sendable {
     public enum Strictness: Sendable, Hashable {
         /// The locale's default.
         case `default`
+        /// The fewest limits: a line may also start with iteration marks and some punctuation (CSS line-break: loose).
         case loose
+        /// The usual limits: a line may start with small kana (CSS line-break: normal).
         case normal
+        /// The most limits: no line starts with small kana or a prolonged sound mark (CSS line-break: strict).
         case strict
     }
 
@@ -128,7 +135,9 @@ extension GraphemeSegmentation {
 }
 
 extension WordSegmentation {
+    /// A word segmenter for a locale that the code names (`.de`).
     public func segmenter(in locale: LocaleIdentifier) -> WordSegmenter { segmenter(String(cString: locale.identifier)) }
+    /// A word segmenter for a locale that is known only at run time.
     public func segmenter(inLocaleIdentifier identifier: String) -> WordSegmenter { segmenter(identifier) }
     func segmenter(_ locale: String) -> WordSegmenter {
         WordSegmenter(rules: rules(self.table, self.locales, kind: 24, name: "segmentation/word", locale: locale))
@@ -136,7 +145,9 @@ extension WordSegmentation {
 }
 
 extension SentenceSegmentation {
+    /// A sentence segmenter for a locale that the code names (`.de`).
     public func segmenter(in locale: LocaleIdentifier) -> SentenceSegmenter { segmenter(String(cString: locale.identifier)) }
+    /// A sentence segmenter for a locale that is known only at run time.
     public func segmenter(inLocaleIdentifier identifier: String) -> SentenceSegmenter { segmenter(identifier) }
     func segmenter(_ locale: String) -> SentenceSegmenter {
         SentenceSegmenter(rules: rules(self.table, self.locales, kind: 25, name: "segmentation/sentence", locale: locale))
@@ -146,6 +157,7 @@ extension SentenceSegmentation {
 extension LineSegmentation {
     /// The locale's default style of line breaking.
     public func segmenter(in locale: LocaleIdentifier) -> LineSegmenter { segmenter(String(cString: locale.identifier)) }
+    /// The locale's default style of line breaking, for a locale that is known only at run time.
     public func segmenter(inLocaleIdentifier identifier: String) -> LineSegmenter { segmenter(identifier) }
     func segmenter(_ locale: String) -> LineSegmenter {
         LineSegmenter(rules: rules(self.table, self.locales, kind: 28, name: "segmentation/line", locale: locale))
@@ -159,6 +171,7 @@ extension LineStyleSegmentation {
         segmenter(strictness, phrases, String(cString: locale.identifier))
     }
 
+    /// A style of line breaking, for a locale that is known only at run time.
     public func segmenter(strictness: LineSegmenter.Strictness, phrases: Bool = false, inLocaleIdentifier identifier: String) -> LineSegmenter {
         segmenter(strictness, phrases, identifier)
     }
@@ -178,38 +191,49 @@ extension LineStyleSegmentation {
 // One form of each initializer (decision 112).
 
 extension GraphemeClusterSegmenter {
+    /// A segmenter of grapheme clusters: the same in every locale.
     @_alwaysEmitIntoClient
     public init() { self = GraphemeSegmentation.table.segmenter() }
 }
 
 extension WordSegmenter {
+    /// A word segmenter for a locale that the code names (`.de`): the data tool gives the app that locale's rules.
     @_alwaysEmitIntoClient
     public init(locale: LocaleIdentifier) { self = WordSegmentation.table.segmenter(in: locale) }
 
+    /// A word segmenter for a locale that is known only at run time (an identifier such as "de-AT").
     @_alwaysEmitIntoClient
     public init(locale: String) { self = WordSegmentation.table.segmenter(inLocaleIdentifier: locale) }
 }
 
 extension SentenceSegmenter {
+    /// A sentence segmenter for a locale that the code names (`.de`): the data tool gives the app that locale's rules.
     @_alwaysEmitIntoClient
     public init(locale: LocaleIdentifier) { self = SentenceSegmentation.table.segmenter(in: locale) }
 
+    /// A sentence segmenter for a locale that is known only at run time (an identifier such as "de-AT").
     @_alwaysEmitIntoClient
     public init(locale: String) { self = SentenceSegmentation.table.segmenter(inLocaleIdentifier: locale) }
 }
 
 extension LineSegmenter {
+    /// A line segmenter for a locale that the code names (`.de`): the data tool gives the app that locale's rules.
     @_alwaysEmitIntoClient
     public init(locale: LocaleIdentifier) { self = LineSegmentation.table.segmenter(in: locale) }
 
+    /// A line segmenter for a locale that is known only at run time (an identifier such as "de-AT").
     @_alwaysEmitIntoClient
     public init(locale: String) { self = LineSegmentation.table.segmenter(inLocaleIdentifier: locale) }
 
+    /// A style of line breaking for a locale that the code names: the strictness (ICU4C's keyword lb), and with `phrases`
+    /// breaks only between phrases (lw=phrase: Japanese and Korean). A style that the data does not have gives the
+    /// locale's default style.
     @_alwaysEmitIntoClient
     public init(strictness: Strictness, phrases: Bool = false, locale: LocaleIdentifier) {
         self = LineStyleSegmentation.tables.segmenter(strictness: strictness, phrases: phrases, in: locale)
     }
 
+    /// A style of line breaking for a locale that is known only at run time; see `init(strictness:phrases:locale:)`.
     @_alwaysEmitIntoClient
     public init(strictness: Strictness, phrases: Bool = false, locale: String) {
         self = LineStyleSegmentation.tables.segmenter(strictness: strictness, phrases: phrases, inLocaleIdentifier: locale)
