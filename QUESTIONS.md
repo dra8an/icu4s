@@ -29,6 +29,7 @@ Significant work that the user decided on, to be done in the next unattended ses
 | 12 | The API drafts of the modules of the second run, one by one | design doc "New components 2026-11-21" §1–11 | Bidi: `String.Index` positions (decision 150); UnicodeProperties: `init()`, a typed `Property` (151); UnicodeSets: the error's index, comparisons (152); IDNA: `DomainNameConverter`, a default with CheckBidi and CheckJoiners (153); Spoof: Swift names, the module SpoofBidi (154); AlphabeticIndexes: English labels, sections (155); CharsetDetection: deferred (33); Gender: the module `Genders`, `ListGender` (156); MessageFormats: a time zone, the `LocaleIdentifier` form (157); StringPrep: errors with the character (158); Transliteration: the error's index (159). 2026-11-23 |
 | 13 | The test audit's areas "not applicable by design" (strings and UTF utilities, resource bundles, services, astronomy, ustdio) | d140 | Accepted (decision 160, 2026-11-23); the 541 statuses given by a test's name alone checked by reading each test (decision 161) |
 | 34 | UnicodeSet's parser against ICU4C 80's (found by decision 161): ≠, [a-a], at most 100 levels (icu4s crashed on deep nesting) | d161 | Fixed: a port of ICU4C 80's parser (decision 162, 2026-11-23) |
+| 15 | Should `Collator(locale:)` read the option keywords of the identifier (`-u-kn-`, `-u-kf-`, `-u-ka-`, `-u-ks-`) | d129 q2 | Yes: -u-ks-, -ka-, -kv-, -kf-, -kc-, -kn-, -kb- and the legacy forms, an argument over them (decision 164, 2026-11-23) |
 
 ## Deferred
 
@@ -51,7 +52,6 @@ Significant work that the user decided on, to be done in the next unattended ses
 
 | # | Question | From |
 |---|---|---|
-| 15 | Should `Collator(locale:)` read the option keywords of the identifier (`-u-kn-`, `-u-kf-`, `-u-ka-`, `-u-ks-`) | d129 q2 |
 | 16 | The keyword `-u-co-`: `Collator(locale:)` does not read it, `Collator(type:locale:)` does; the right split? | d129 q3 |
 | 17 | A public search API (ICU4C's usearch): what shape, if any | d129 q4 |
 | 18 | Lists: the name (`ItemListFormatter` is a placeholder: `ListJoiner`, `ListPatternFormatter`); `[String]` or a generic sequence; field positions (not built) | d124, §1 |

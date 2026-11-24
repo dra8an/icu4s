@@ -323,3 +323,25 @@ private func keyOrder(_ a: [UInt8], _ b: [UInt8]) -> Collator.Order {
         #expect(same == 4880)
     }
 }
+
+/// The option keywords of an identifier (decision 164; ICU4C's setAttributesFromKeywords). Every keyword against ICU4C is
+/// in Scripts/verify-icu4c.sh collation (Verification/collation-keyword-locales.txt).
+@Suite struct CollationKeywordTest {
+    let tables = full.collationTables
+
+    @Test func keywords() {
+        // -u-kn-true: digits as numbers; "-u-kn" alone is true (BCP 47).
+        for identifier in ["de-u-kn-true", "de-u-kn", "de@colNumeric=yes"] {
+            #expect(tables.collator(inLocaleIdentifier: identifier).compare("a2", "a10") == .ascending, "\(identifier)")
+        }
+        #expect(tables.collator(inLocaleIdentifier: "de").compare("a2", "a10") == .descending)
+        // -u-ks-level1 and ICU4C's legacy form give the same keys.
+        let level1 = tables.collator(inLocaleIdentifier: "en-u-ks-level1"), legacy = tables.collator(inLocaleIdentifier: "en@colStrength=primary")
+        #expect(level1.compare("a", "Á") == .same && level1.sortKey("Résumé") == legacy.sortKey("Résumé"))
+        // An argument wins over the identifier's keyword.
+        let argument = tables.collator(Collator.Options(strength: .tertiary), inLocaleIdentifier: "en-u-ks-level1")
+        #expect(argument.compare("a", "A") == .ascending)
+        // A value that ICU4C refuses is ignored (ICU4C's ucol_open fails; known-differences.md).
+        #expect(tables.collator(inLocaleIdentifier: "en-u-ks-bogus").sortKey("Ab") == tables.collator(inLocaleIdentifier: "en").sortKey("Ab"))
+    }
+}

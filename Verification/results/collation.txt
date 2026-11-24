@@ -2,3 +2,5 @@
 compared: 488000 (locales: 1000). The same: 488000. Different: 0
 == collation types: the same, for 459 identifiers with the keyword co (Verification/collation-type-locales.txt) ==
 compared: 223992 (locales: 459). The same: 223992. Different: 0
+== collation keywords: the same, for 30 identifiers with option keywords (-u-ks-, -u-kn-, ...; Verification/collation-keyword-locales.txt; decision 164) ==
+compared: 14640 (locales: 30). The same: 14640. Different: 0

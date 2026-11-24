@@ -127,6 +127,10 @@ The comparison with ICU4C's ubidi (`Scripts/verify-icu4c.sh bidi`, 60,000 lines)
 
 Not differences: ICU4C's ubidi_getLevels gives the paragraph level for every character when all the levels of the text have the same parity (it sets the direction to LTR or RTL), and a line object does it too; the order is the same. The comparison applies that to both sides (`Verification/compare_bidi.py`).
 
+## Collation: the option keywords of an identifier (decision 164)
+
+`Collator(locale:)` reads `-u-ks-`, `-u-ka-`, `-u-kv-`, `-u-kf-`, `-u-kc-`, `-u-kn-`, `-u-kb-` and ICU4C's legacy `@colStrength=...` forms, as ICU4C does (the comparison: 30 identifiers with keywords, 14,640 lines, the same). Where icu4s differs by design: a value that ICU4C refuses (`-u-ks-bogus`, `-u-kv-digit`) and the deprecated `@colHiraganaQuaternary=...` and `@variableTop=...` make ICU4C's `ucol_open` fail; icu4s has no failure there and ignores them. `-u-kr-` (script reordering) is read by ICU4C and not built in icu4s (decision 129), so it is ignored. `-u-kk-` (normalization check) is ignored: icu4s always normalizes, which gives the same order.
+
 ## Collation: contractions before a precomposed Hangul syllable (found 2026-11-21, decision 136)
 
 The engine of the module Collation (the user's branch) decomposes its input to NFD before it matches contractions, so a

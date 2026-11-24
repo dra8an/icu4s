@@ -49,6 +49,61 @@ public struct Collator: Sendable {
             (self.caseLevel, self.numeric, self.backwardSecondary) = (caseLevel, numeric, backwardSecondary)
         }
 
+        /// The options of the identifier's keywords (ICU4C's setAttributesFromKeywords; decision 164): "-u-ks-", "-u-ka-",
+        /// "-u-kv-", "-u-kf-", "-u-kc-", "-u-kn-", "-u-kb-" and ICU4C's "@colStrength=...", ... They are the locale's own
+        /// values: an option given as an argument wins. A value that ICU4C refuses (its ucol_open fails) is ignored, as
+        /// are "-u-kk-" (the text is always normalized, which gives the same order) and "-u-kr-" (reordering is not built).
+        static func keywords(of identifier: String) -> Options {
+            let values = LocaleKeywords(identifier).values
+            func value(_ key: String, _ legacy: String) -> String? { values[key] ?? values[legacy] }
+            func flag(_ key: String, _ legacy: String) -> Bool? {
+                switch value(key, legacy) {
+                case "true", "yes": return true
+                case "false", "no": return false
+                default: return nil
+                }
+            }
+            var options = Options()
+            switch value("ks", "colstrength") {
+            case "level1", "primary": options.strength = .primary
+            case "level2", "secondary": options.strength = .secondary
+            case "level3", "tertiary": options.strength = .tertiary
+            case "level4", "quaternary": options.strength = .quaternary
+            case "identic", "identical": options.strength = .identical
+            default: break
+            }
+            switch value("ka", "colalternate") {
+            case "shifted": options.ignoresPunctuation = true
+            case "noignore", "non-ignorable": options.ignoresPunctuation = false
+            default: break
+            }
+            switch values["kv"] {
+            case "space": options.maxVariable = .space
+            case "punct": options.maxVariable = .punctuation
+            case "symbol": options.maxVariable = .symbol
+            case "currency": options.maxVariable = .currency
+            default: break
+            }
+            switch value("kf", "colcasefirst") {
+            case "upper": options.caseFirst = .upperFirst
+            case "lower": options.caseFirst = .lowerFirst
+            case "false", "no": options.caseFirst = .off
+            default: break
+            }
+            options.caseLevel = flag("kc", "colcaselevel")
+            options.numeric = flag("kn", "colnumeric")
+            options.backwardSecondary = flag("kb", "colbackwards")
+            return options
+        }
+
+        /// These options over others (an argument over the identifier's keywords).
+        func over(_ others: Options) -> Options {
+            Options(strength: strength ?? others.strength, ignoresPunctuation: ignoresPunctuation ?? others.ignoresPunctuation,
+                    maxVariable: maxVariable ?? others.maxVariable, caseFirst: caseFirst ?? others.caseFirst,
+                    caseLevel: caseLevel ?? others.caseLevel, numeric: numeric ?? others.numeric,
+                    backwardSecondary: backwardSecondary ?? others.backwardSecondary)
+        }
+
         /// The engine's options: the locale's, with these over them.
         func applied(to defaults: CollationOptions) -> CollationOptions {
             var options = defaults
@@ -150,7 +205,7 @@ extension CollationTables {
 
     func collator(_ options: Collator.Options, _ locale: String) -> Collator {
         let table = TableReader(table: self.collation, locales: self.locales, kind: 30, name: "collation")
-        return makeCollator(options, table, rootOrder(table, locale), self.normalization, self.locales)
+        return makeCollator(options.over(.keywords(of: locale)), table, rootOrder(table, locale), self.normalization, self.locales)
     }
 }
 
@@ -167,6 +222,7 @@ extension CollationTypeTables {
     }
 
     func collator(_ options: Collator.Options, _ type: Collator.CollationType?, _ locale: String) -> Collator {
+        let options = options.over(.keywords(of: locale))
         let table = TableReader(table: self.collation, locales: self.locales, kind: 30, name: "collation")
         if let type {
             let types = TableReader(table: self.types, locales: self.locales, kind: 31, name: "collation/types")

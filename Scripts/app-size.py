@@ -84,6 +84,9 @@ print(try! MessageFormat("{0, time, short}", locale: "en", timeZone: zone).forma
     "saslprep": (["StringPrep"], '''import StringPrep
 print((try? StringPrepProfile.saslprep.prepare("I\\u{AD}X")) ?? "error")
 ''', []),
+    "collation": (["Collation"], '''import Collation
+print(Collator(locale: "de").compare("Äpfel", "Apfel"))
+''', []),
     "translit-greek": (["Transliteration"], '''import Transliteration
 print(try! Transliterator("Greek-Latin").transliterate("Ελληνικά Αθήνα"))
 ''', ["Greek-Latin"]),

@@ -744,6 +744,10 @@ echo "== collation types: the same, for $(wc -l < Verification/collation-type-lo
 $VERIFY collate Verification/collation-strings.txt < Verification/collation-type-locales.txt > $W/collate-types-swift.txt
 icu $W/icu_collation Verification/collation-strings.txt < Verification/collation-type-locales.txt > $W/collate-types-icu.txt
 python3 -I -B Verification/compare_lines.py $W/collate-types-swift.txt $W/collate-types-icu.txt --show 10
+echo "== collation keywords: the same, for $(wc -l < Verification/collation-keyword-locales.txt | tr -d ' ') identifiers with option keywords (-u-ks-, -u-kn-, ...; Verification/collation-keyword-locales.txt; decision 164) =="
+$VERIFY collate Verification/collation-strings.txt < Verification/collation-keyword-locales.txt > $W/collate-keywords-swift.txt
+icu $W/icu_collation Verification/collation-strings.txt < Verification/collation-keyword-locales.txt > $W/collate-keywords-icu.txt
+python3 -I -B Verification/compare_lines.py $W/collate-keywords-swift.txt $W/collate-keywords-icu.txt --show 10
 printf "en\nde\nsv\nes\nja\nzh\nzh-Hant\nko\nth\ntr\n" | icu $W/icu_collation Verification/collation-strings.txt > Tests/Golden/collation-icu4c.txt
 } | tee Verification/results/collation.txt
 }
