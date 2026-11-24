@@ -123,7 +123,8 @@ public enum DetectedCharset: UInt8, Sendable, Hashable {
     }
 }
 
-/// A language that the detector's recognizers know (decision 172). `code` is its language code.
+// Decision 172.
+/// A language that the detector's recognizers know. `code` is its language code.
 public enum DetectedLanguage: UInt8, Sendable, Hashable {
     case ar
     case cs
@@ -206,8 +207,9 @@ public enum DetectedLanguage: UInt8, Sendable, Hashable {
     }
 }
 
+// Decision 172.
 /// One result of detection (ICU4C's CharsetMatch): the charset, the language when the recognizer knows it, and the
-/// confidence (0 to 100). Plain values (decision 172).
+/// confidence (0 to 100). Plain values.
 public struct CharsetMatch: Sendable, Hashable {
     public let charset: DetectedCharset
     public let language: DetectedLanguage?

@@ -111,6 +111,8 @@ Code that names a locale or a calendar that the data does not have does not link
 | `experiments` | the 8 experiments that led here, each with a README of its results |
 | `manifest` | the first implementation of the manifest format, in Python |
 
+The API documentation: `bash Scripts/build-docs.sh` (DocC, from the toolchain) writes an archive for each module into `work/docs` (`python3 -m http.server -d work/docs`, then `index.html`).
+
 ## The checks
 
 | Command | What it checks | Needs |

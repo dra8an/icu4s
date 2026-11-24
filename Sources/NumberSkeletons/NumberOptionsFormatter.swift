@@ -44,7 +44,8 @@ public struct NumberOptionsFormatter: Sendable, NumberPiecesWriter {
     /// The pattern around the number, and the precision, that a conversion gave for one number.
     var convertedPattern: String?
     package var convertedPrecision: NumberPrecision?
-    /// For the formatters of a DecimalNumber (decision 109): the number is written as it is, with the digits and the
+    // Decision 109.
+    /// For the formatters of a DecimalNumber: the number is written as it is, with the digits and the
     /// zeros that it shows, and no rounding.
     package var writesAsIs = false
     /// The plural ranges of the locale (3 digits for each pair of plural forms: start, end, result; DataBuild/kind_plurals.py).

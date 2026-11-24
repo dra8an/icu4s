@@ -150,11 +150,12 @@ extension CurrencyFormat {
 }
 
 
+// Decision 117.
 /// Writes an amount of money: "€1,234.50", "1.234,50 €", or with the name "1,234.50 euros". The number is written as it
 /// is: the caller rounds it to the digits of the currency. ICU4X's CurrencyFormatter (short and narrow) and
 /// Writes an amount of money: "€1,234.50", "1.234,50 €", or with the name "1,234.50 euros". The number is written as it
 /// is: the caller rounds it to the digits of the currency. ICU4X's CurrencyFormatter (short and narrow) and
-/// LongCurrencyFormatter (long), decision 109. Made of the writer of the core (decision 117).
+/// LongCurrencyFormatter (long), decision 109. Made of the writer of the core.
 public struct CurrencyFormatter: Sendable {
     public enum Width: Sendable, Hashable {
         /// The symbol of the locale: "$", "US$". The default.

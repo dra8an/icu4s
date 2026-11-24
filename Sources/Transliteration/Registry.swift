@@ -53,8 +53,9 @@ enum Entry {
 final class Engine: @unchecked Sendable {
     let reader: TableReader
     let root: Int
+    // Decision 144.
     /// The properties of the data (PropertySource.shipped in an app): rules that the app makes at run time read them.
-    /// The rules of the data read their property sets from the data (decision 144), and each property below is read
+    /// The rules of the data read their property sets from the data, and each property below is read
     /// only by the transliterators that need it, which the data build records ("property:<kind>" in the trace), so that
     /// the data tool ships it. Without it (nil), a transliterator acts as on an unassigned code point.
     let properties: PropertySource
@@ -227,7 +228,8 @@ final class Engine: @unchecked Sendable {
     /// ucase_getTypeOrIgnorable as ICU4C's title casing uses it: 0 neither cased nor case-ignorable, more otherwise.
     func caseType(_ c: UInt32) -> Int { (cased?.contains(c) == true ? 1 : 0) + (caseIgnorable?.contains(c) == true ? 4 : 0) }
 
-    /// The set of a property expression of rules ("[:Greek:]", "\\p{Lu}") from the data (decision 144): the data build
+    // Decision 144.
+    /// The set of a property expression of rules ("[:Greek:]", "\\p{Lu}") from the data: the data build
     /// resolved the expressions of the data's rules. Nil for another expression (rules made at run time), which then
     /// reads the properties.
     func resolvedSet(_ expression: String) -> UnicodeSet? {

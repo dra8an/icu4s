@@ -46,8 +46,9 @@ extension TransliterationData {
 public struct Transliterator: Sendable {
     let state: TransliteratorState
 
+    // Decision 144.
     /// The transliterator of an identifier, from this data. The rules of the data read their property sets from the data
-    /// (decision 144); `properties` serves the few properties that some transliterators read (the script for Any-,
+    ///; `properties` serves the few properties that some transliterators read (the script for Any-,
     /// Cased and Case_Ignorable for Lower and Title) and the rules that an app makes at run time.
     public init(_ identifier: String, direction: TransliterationDirection = .forward, data: TransliterationData,
                 properties: PropertySource) throws {
@@ -102,15 +103,17 @@ public struct Transliterator: Sendable {
 }
 
 extension Transliterator {
+    // Decision 147.
     /// The transliterators of identifiers, joined as a compound (ICU4C's "A;B"), from this data: the entry of the typed
-    /// identifiers (decision 147), which the data tool tells apart from identifiers made of strings at run time.
+    /// identifiers, which the data tool tells apart from identifiers made of strings at run time.
     public init(identifiers: [String], direction: TransliterationDirection = .forward, data: TransliterationData,
                 properties: PropertySource) throws {
         try self.init(identifiers.joined(separator: ";"), direction: direction, data: data, properties: properties)
     }
 
+    // Decision 147.
     /// The transliterator of a typed identifier (`Transliterator(.greekLatin)`), from the app's data: the data tool sees
-    /// which transliterators the app names and ships only those (decision 147), with no configuration.
+    /// which transliterators the app names and ships only those, with no configuration.
     @_alwaysEmitIntoClient
     public init(_ identifier: TransliteratorIdentifier, direction: TransliterationDirection = .forward) throws {
         try self.init(identifiers: [String(cString: identifier.identifier)], direction: direction, data: TransliterationData.tables,

@@ -5,8 +5,9 @@
 import Core
 import UnicodeSets
 
+// Decision 159.
 /// An error of a transliterator: an identifier that cannot be made, or rules that cannot be read (ICU4C's
-/// U_INVALID_ID and parse errors). Decision 159.
+/// U_INVALID_ID and parse errors).
 public struct TransliterationError: Error, Sendable, Hashable {
     public let message: String
     /// Where in the rules that the caller gave the error is (`Transliterator(rules:)`); nil for an identifier, and for an

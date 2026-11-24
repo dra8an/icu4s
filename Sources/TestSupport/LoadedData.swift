@@ -57,15 +57,17 @@ public final class LoadedData: @unchecked Sendable {
         try self.init(try Tool.readPack(packPath))
     }
 
+    // Decision 177.
     /// The full data of the checkout, read once.
-    /// The full data, with its character names installed (decision 177).
+    /// The full data, with its character names installed.
     public static let full: LoadedData = {
         let data = try! LoadedData()
         data.characterNames.install()
         return data
     }()
 
-    /// The character names of the data (decision 177).
+    // Decision 177.
+    /// The character names of the data.
     public var characterNames: CharacterNames {
         let (table, locales) = table("properties/na")
         return CharacterNames(table, locales, kind: 207, name: "properties/na")
@@ -182,7 +184,8 @@ public final class LoadedData: @unchecked Sendable {
     public var collationTables: CollationTables {
         CollationTables(collation: UnsafePointer(tables["collation"]!), normalization: UnsafePointer(tables["normalization"]!), locales: UnsafePointer(list))
     }
-    /// The collation of ICU4C's other root, implicithan (decision 168).
+    // Decision 168.
+    /// The collation of ICU4C's other root, implicithan.
     public var implicithanCollationTables: CollationTables {
         CollationTables(collation: UnsafePointer(tables["collation+implicithan"]!), normalization: UnsafePointer(tables["normalization"]!), locales: UnsafePointer(list))
     }

@@ -159,8 +159,9 @@ public struct IslamicUmmAlQura: FixedMonthCalendar, Sendable {
     func extendedYear(era: String, year: Int32) -> Int32? { islamicExtendedYear(era: era, year: year) }
 }
 
+// Decision 105.
 /// `.islamic`, the calendar by the moon: for now the Umm al-Qura arithmetic, as ICU4X does, until the user's work on it
-/// is finished (decision 105). Date formatting of "islamic" does not use it: it has its own port of ICU4C.
+/// is finished. Date formatting of "islamic" does not use it: it has its own port of ICU4C.
 public struct IslamicAstronomical: FixedMonthCalendar, Sendable {
     public static let calendarIdentifier = "islamic"
     static let arithmetic = _CalendarFixedMonth.Arithmetic.islamicUmmAlQura

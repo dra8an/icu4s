@@ -178,12 +178,13 @@ public final class BidiText: Sendable {
         return runs
     }
 
+    // Decision 154.
     /// The text of a line in visual order, as ICU4C's ubidi_writeReordered: the runs at even levels as they are, the runs
     /// at odd levels reversed, with mirroring each character's mirror image (UBIDI_DO_MIRRORING). With `isCombining`
     /// (ICU4C's UBIDI_KEEP_BASE_COMBINING, which it decides with the general categories Mn, Mc and Me), a reversed run
     /// keeps the combining characters after their base character, and only the base is mirrored. `acrossParagraphs`
     /// orders a text of several paragraphs as one line, as ubidi_writeReordered on a paragraph object. For the bidi
-    /// skeleton of spoof checking (decision 154).
+    /// skeleton of spoof checking.
     package func reordered(_ line: Range<Int>, mirroring: Bool, isCombining: ((UInt32) -> Bool)? = nil,
                            acrossParagraphs: Bool = false) -> String {
         let scalars = text.unicodeScalars

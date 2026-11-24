@@ -32,7 +32,8 @@ package struct CalendarTable: Sendable {
         return nil
     }
 
-    /// Where the date, time and joining patterns of a calendar other than the Gregorian one are looked up (decision 98),
+    // Decision 98.
+    /// Where the date, time and joining patterns of a calendar other than the Gregorian one are looked up,
     /// as ICU4C finds its list of them (DateTimePatterns): the list is whole in the first locale of the chain that has
     /// any of them; where no locale has it, root's list, which for most calendars is an alias that is looked up again
     /// from the locale ("/LOCALE/calendar/generic/DateTimePatterns": Hebrew is generic, dangi is Chinese; the fallback
@@ -56,11 +57,12 @@ package struct CalendarTable: Sendable {
         return (start, code)
     }
 
+    // Decision 96.
     /// The pattern that joins a date and a time, for a style (0 full to 3 short), as ICU4C finds it (CalendarData
     /// and DateTimePatternGenerator::setDateTimeFromCalendar): the "at time" pattern of the calendar in the locale and
     /// its parents, else the one of the Gregorian calendar, else the standard pattern of the calendar (with the
     /// fallbacks of its set), else the one of the Gregorian calendar. Root's alias from "at time" to the standard
-    /// pattern is not ICU4C's order (decision 96).
+    /// pattern is not ICU4C's order.
     package func joiningPattern(from start: Int?, calendar code: Int, style: Int) -> String? {
         let gregorian = calendarCodes["gregorian"] ?? 1
         for calendar in [code, gregorian] {

@@ -31,8 +31,9 @@ public struct CharacterNames: @unchecked Sendable {
     @_alwaysEmitIntoClient
     public init() { self.init(PropertyName.table.table, PropertyName.table.locales, kind: 207, name: "properties/na") }
 
+    // Decision 177.
     /// Makes these names the ones of `\\N{...}` in patterns and rules made at run time and of the transliterators
-    /// Any-Name and Name-Any (decision 177). Without it, as ICU4C without name data: a pattern with `\\N{...}` fails, and
+    /// Any-Name and Name-Any. Without it, as ICU4C without name data: a pattern with `\\N{...}` fails, and
     /// Any-Name and Name-Any do nothing (a literal pattern needs no names: the data tool resolves it).
     public func install() {
         let names = self

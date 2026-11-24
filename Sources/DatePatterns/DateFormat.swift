@@ -554,10 +554,11 @@ extension DateFormat {
         chosen(calendarIdentifier, calendars).flatMap { resolve(nil, nil, pattern, $0, identifier, numbering: numbering) }
     }
 
+    // Decision 71.
     /// The calendar that a locale asks for, as ICU4C's Calendar::getCalendarTypeFromLocale finds it: the keyword
     /// `-u-ca-` (or `@calendar=`) when it names a calendar, else the first calendar that the region of the locale
     /// prefers ("persian" for "fa", "buddhist" for "th"; the region of the keyword `-u-rg-` first), else "gregorian". A formatter takes it as its calendar
-    /// identifier; the formatter itself never reads the keyword (decision 71).
+    /// identifier; the formatter itself never reads the keyword.
     public func calendarIdentifier(ofLocaleIdentifier identifier: String) -> String {
         let keywords = LocaleKeywords(identifier)
         if let keyword = keywords["ca"], keyword != "generic", calendarCodes[keyword] != nil { return keyword }

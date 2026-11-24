@@ -47,7 +47,8 @@ public struct Tool {
     static let runTimeUnit = "unitIdentifier:"
     // The property source of patterns and transliteration (decision 144): the data tool chooses its properties.
     static let shippedProperties = "PropertySource.shipped"
-    /// The character names (decision 177): not in "all properties"; an app that makes a CharacterNames gets them.
+    // Decision 177.
+    /// The character names: not in "all properties"; an app that makes a CharacterNames gets them.
     static let characterNamesKind = "properties/na"
     static let runTimeRules = "Transliterator.init(rules:"
     static let runTimeTransliterator = "Transliterator.init(_: Swift.String, direction:"
@@ -542,7 +543,8 @@ public struct Tool {
         return full.cut(requests)
     }
 
-    /// The patterns of the app's calls `UnicodeSet(pattern: "...")` written as string literals (decision 144), and whether
+    // Decision 144.
+    /// The patterns of the app's calls `UnicodeSet(pattern: "...")` written as string literals, and whether
     /// every such call in the app's Swift files has one. A pattern made at run time, an interpolation, a multi-line or a
     /// raw string with escapes, or a call as ".init(pattern:" is not a literal that this tool reads.
     static func patternLiterals(in package: String, dataTarget: String) throws -> (patterns: [String], allLiteral: Bool) {
@@ -620,7 +622,8 @@ public struct Tool {
         return nil
     }
 
-    /// The C file of the hook of the properties (decision 144): the list of the property tables of the data.
+    // Decision 144.
+    /// The C file of the hook of the properties: the list of the property tables of the data.
     static func propertyHook(_ kinds: [String]) -> String {
         let codes = Dictionary(uniqueKeysWithValues: Registry.propertyKinds.map { ($0.kind, $0.code) })
         let sorted = kinds.sorted { codes[$0]! < codes[$1]! }

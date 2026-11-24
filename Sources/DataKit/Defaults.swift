@@ -59,7 +59,8 @@ struct Defaults {
         return result.sorted(by: byBytes)
     }
 
-    /// The quantities of everyday life, whose units are the default (decision 113).
+    // Decision 113.
+    /// The quantities of everyday life, whose units are the default.
     static let everydayQuantities: Set<Substring> = ["length", "mass", "temperature", "volume", "speed", "area", "duration"]
 
     /// The units of the unit preferences of the regions and of the world, for the default use of the everyday quantities

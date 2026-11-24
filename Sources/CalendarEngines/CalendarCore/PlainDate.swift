@@ -1,4 +1,5 @@
-/// A day in one calendar system, with no time of day and no time zone (decision 103), as ECMAScript Temporal's
+// Decision 103.
+/// A day in one calendar system, with no time of day and no time zone, as ECMAScript Temporal's
 /// PlainDate and ICU4X's `Date`. A value: nothing changes it in place. It is made from its fields at once, or from
 /// a day number; it is "changed" only by making a new one (`added` and `until` are in the product `Dates`).
 ///

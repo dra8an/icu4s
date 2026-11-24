@@ -54,10 +54,11 @@ public struct ListPatternFormatter: Sendable {
         return i == 1 ? patterns.start : i == items.count - 1 ? patterns.end(before: items[i]) : patterns.middle
     }
 
+    // Decision 167.
     /// The text of the list and the place of each item in it, one range for each item in the order of the items (ICU4C's
     /// FormattedList with its element fields; the rest of the text is the literal words between them). An empty item has
     /// an empty range, where ICU4C's FormattedList has no field. Emitted into the app that calls it, so that an app that
-    /// only formats does not keep its code. Decision 167.
+    /// only formats does not keep its code.
     @_alwaysEmitIntoClient
     public func formatToParts(_ items: [String]) -> (text: String, items: [Range<String.Index>]) {
         guard var text = items.first else { return ("", []) }

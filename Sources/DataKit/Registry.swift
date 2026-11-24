@@ -72,8 +72,9 @@ public enum Registry {
     ].merging(propertySymbols) { own, _ in own }
     /// The kinds that a cut can limit to some converters.
     public static let converterKinds: Set<String> = ["converters"]
+    // Decision 144.
     /// The kinds whose values have a length of 32 bits, not 16 (a converter can be more than 64 KB).
-    /// The kind of the sets of an app's literal patterns, which the data tool computes (decision 144).
+    /// The kind of the sets of an app's literal patterns, which the data tool computes.
     public static let patternKind = "unicodeset/patterns"
     public static let largeValueKinds: Set<String> = Set(["converters", "converters/names", "normalization", "normalization/compat", "segmentation/grapheme", "segmentation/word", "segmentation/sentence", "casemap", "casemap/title", "segmentation/line", "segmentation/line/styles", "collation", "collation/implicithan", "collation/types", "bidi", "idna", "spoof", "alphaindex", "alphaindex/english", "charsetdetection", "stringprep/rfc3491", "stringprep/rfc3530cs", "stringprep/rfc3530csci", "stringprep/rfc3530mixp", "stringprep/rfc3722", "stringprep/rfc3920node", "stringprep/rfc3920res", "stringprep/rfc4011", "stringprep/rfc4013", "stringprep/rfc4505", "stringprep/rfc4518", "stringprep/rfc4518ci", "stringprep/unicode32", "transliteration", "unicodeset/patterns"]).union(propertyKindSet)
 
@@ -227,7 +228,8 @@ public enum Registry {
     /// DataBuild/tables.py).
     public static let recentZoneYear = 2020
     public static let zoneSymbolPrefix = "icu4s_zone_"
-    /// The anchor of a transliterator (decision 147): the prefix and the 8 hexadecimal digits of the key of its identifier
+    // Decision 147.
+    /// The anchor of a transliterator: the prefix and the 8 hexadecimal digits of the key of its identifier
     /// in lower case (`transliterationKey`), as DataBuild/build.py writes the header.
     public static let transliteratorSymbolPrefix = "icu4s_translit_"
     public static func transliteratorSymbol(_ identifier: String) -> String {
@@ -263,9 +265,10 @@ public enum Registry {
     ]
     public static let calendarNames: [Int: String] = Dictionary(uniqueKeysWithValues: calendars.map { ($1, $0) })
 
+    // Decision 91.
     /// The codes of the numbering systems, from 1. The same list as in DataBuild/tables.py.
     /// The hook of the numbering systems written by rules, which the data of every app defines, and the engine of the
-    /// product RuleNumbers that it returns (decision 91). Code of the library, not data.
+    /// product RuleNumbers that it returns. Code of the library, not data.
     public static let ruleNumbersHookSymbol = "icu4s_rule_numbers_hook", ruleNumbersFunctionSymbol = "icu4s_rule_numbers_format"
 
     public static let numberingSystems: [String: Int] = {

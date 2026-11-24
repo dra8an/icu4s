@@ -17,7 +17,8 @@ func rootBytes(_ table: UnsafePointer<UInt8>, _ locales: UnsafePointer<UInt8>, k
     return reader.largeValue(reference)
 }
 
-/// An error of StringPrep (ICU4C's U_STRINGPREP_... errors), with the character that fails (decision 158).
+// Decision 158.
+/// An error of StringPrep (ICU4C's U_STRINGPREP_... errors), with the character that fails.
 public enum StringPrepError: Error, Sendable, Hashable {
     /// A character not assigned in Unicode 3.2 (without `allowUnassigned`).
     case unassigned(Unicode.Scalar)

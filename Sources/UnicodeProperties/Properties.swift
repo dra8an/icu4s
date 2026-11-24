@@ -7,8 +7,9 @@
 import Core
 internal import Synchronization
 
+// Decision 177.
 /// The bytes of the root value of a property kind.
-/// The character names for UnicodeSets and Transliteration (decision 177), set by UnicodeNames' `CharacterNames.install()`:
+/// The character names for UnicodeSets and Transliteration, set by UnicodeNames' `CharacterNames.install()`:
 /// closures, so that a module that reads names through them does not carry the names' code.
 package struct CharacterNameHooks: Sendable {
     package let codePoint: @Sendable (String) -> UInt32?
@@ -302,10 +303,11 @@ public final class PropertyNames: Sendable {
     public func names(of value: Int, property: Property) -> [String] { values[Int(property.rawValue)]?[value] ?? [] }
 }
 
+// Decision 144.
 /// Where a parser of property patterns (UnicodeSet's "[:Lu:]", "\p{Script=Greek}") finds the properties: the data of
 /// each property by ICU4C's UProperty, made into a set or map only when a pattern names it. `PropertySource.all`
 /// (generated) has every property, so an app that calls it ships all of them (509 KB); `PropertySource.shipped` has
-/// those that the data tool gave the app (decision 144).
+/// those that the data tool gave the app.
 public final class PropertySource: @unchecked Sendable {
     package struct Entry {
         let code: Int, kind: String, type: String, table: UnsafePointer<UInt8>, locales: UnsafePointer<UInt8>
@@ -363,7 +365,8 @@ public final class PropertySource: @unchecked Sendable {
 }
 
 extension PropertySource {
-    /// The properties that the data of the app has (decision 144): the source of the property patterns and the
+    // Decision 144.
+    /// The properties that the data of the app has: the source of the property patterns and the
     /// transliteration rules that the app's calls read at run time. The data tool chooses which properties the data has
     /// (only those that the app's patterns and transliterators need) and writes their list into the hook
     /// `icu4s_property_source_hook`, so that the app links only those.

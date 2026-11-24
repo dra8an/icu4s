@@ -347,14 +347,15 @@ public struct Table: Equatable, Sendable {
         return codes.map(Registry.currencyName).sorted(by: byBytes)
     }
 
+    // Decision 115.
     /// zones/rules and zones/names: the table with these zones, what they need, and nothing of the other zones.
     ///
     /// zones/rules: an alias needs the zone that has its rules. zones/names: a zone needs its identifier of
     /// CLDR, and the metazones that it is in at any time. The strings of the section are only what is kept,
     /// so the items of the keys get new numbers.
-    /// `recent` (zones/rules only): more zones, with only their rules from `Registry.recentZoneYear` on (decision 115); "*"
+    /// `recent` (zones/rules only): more zones, with only their rules from `Registry.recentZoneYear` on; "*"
     /// in it is every zone. A zone of `asked` keeps all its rules. The same as cut_zones of DataBuild/tables.py.
-    /// The record of a zone with only its rules from 1 January of `year` (UTC) on (decision 115): the transitions before that
+    /// The record of a zone with only its rules from 1 January of `year` (UTC) on: the transitions before that
     /// instant are gone, and the type in force at it becomes type 0 (the type before the first transition). Byte 9 of the
     /// header is 1, bytes 10 and 11 the year. A zone with no transition before the instant keeps its record. The same as
     /// recent_record of DataBuild/kind_zone_rules.py, byte for byte.
@@ -613,7 +614,8 @@ public struct CutRequest: Sendable {
     public var numberingSystems: [String]?
     /// For the kinds of time zones: the zones to ship. nil means all.
     public var zones: [String]?
-    /// For zones/rules: more zones, with only their rules from `Registry.recentZoneYear` on (decision 115); "*": all zones.
+    // Decision 115.
+    /// For zones/rules: more zones, with only their rules from `Registry.recentZoneYear` on; "*": all zones.
     public var recentZones: [String]?
     /// For the kind of currencies: the currencies to ship. nil means all.
     public var currencies: [String]?
@@ -625,11 +627,13 @@ public struct CutRequest: Sendable {
     public var regions: [String]?
     /// For collation/types: the collation types to ship (ICU4C's names: "phonebook", "pinyin"). nil means all.
     public var collationTypes: [String]?
-    /// For collation: "implicithan", ICU4C's other root (decision 168); nil, the default root.
+    // Decision 168.
+    /// For collation: "implicithan", ICU4C's other root; nil, the default root.
     public var collationRoot: String?
     /// For transliteration: the identifiers of the transliterators to ship ("Greek-Latin"). nil means all.
     public var transliterators: [String]?
-    /// For the kind unicodeset/patterns: the app's literal patterns, whose sets the cut resolves (decision 144).
+    // Decision 144.
+    /// For the kind unicodeset/patterns: the app's literal patterns, whose sets the cut resolves.
     public var patterns: [String]?
     public init(locales: [String]? = nil, calendars: [String]? = nil, numberingSystems: [String]? = nil, zones: [String]? = nil, currencies: [String]? = nil,
                 units: [String]? = nil, converters: [String]? = nil, regions: [String]? = nil) {

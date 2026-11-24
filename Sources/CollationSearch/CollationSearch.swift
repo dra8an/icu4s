@@ -102,9 +102,10 @@ struct CollationSearch {
     @inline(__always)
     private static func hasPrimary(_ ce: Int64) -> Bool { ce != endCE && ce >> 32 > 1 }
 
+    // Decision 169.
     /// The CE as the last of a match. ICU4C's search splits a 64-bit CE into two 32-bit ones (CollationElementIterator); the
     /// second, when it is not ignorable at the strength, has the offsets low == high, the end of the character
-    /// (decision 169): a match that ends with it ends differently (a Han character before ignorable characters).
+    ///: a match that ends with it ends differently (a Han character before ignorable characters).
     @inline(__always)
     private func asLast(_ e: AnnotatedCE) -> AnnotatedCE {
         // Not the end, not a variable CE kept as a quaternary weight; the half is there and not ignorable at the strength.

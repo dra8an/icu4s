@@ -24,7 +24,8 @@ package struct Digits: Sendable {
     package var isPositional: Bool { digits != nil || system == "latn" }
     package var isSupported: Bool { digits != nil || rules != nil || ["latn", "roman", "romanlow", "jpanyear", "hebr", "hanidays"].contains(system) }
 
-    /// A number written by the rules of a system, through the engine of the product RuleNumbers (decision 91).
+    // Decision 91.
+    /// A number written by the rules of a system, through the engine of the product RuleNumbers.
     /// nil when the app has no engine (its data has no such system) or the rules cannot be read.
     package static func byRules(_ value: Double, rules: String, symbols: String) -> String? {
         guard let engine = icu4s_rule_numbers_hook() else { return nil }

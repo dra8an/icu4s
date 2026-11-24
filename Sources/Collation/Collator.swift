@@ -270,15 +270,17 @@ func makeCollator(_ options: Collator.Options, _ table: TableReader, _ tailoring
 // One form of each initializer (decision 112).
 
 extension Collator {
+    // Decision 165.
     /// The locale's default order, with the option keywords of the identifier ("-u-kn-true", decision 164). The keyword
     /// "co" ("de-u-co-phonebk") is not read: the collation types are data of their own (the kind collation/types), which
-    /// only an app that asks for a type gets. For "co", use `Collator(type: nil, locale:)` (decision 165).
+    /// only an app that asks for a type gets. For "co", use `Collator(type: nil, locale:)`.
     @_alwaysEmitIntoClient
     public init(locale: LocaleIdentifier, options: Options = Options()) { self = CollationTables.tables.collator(options, in: locale) }
 
+    // Decision 165.
     /// The locale's default order, with the option keywords of the identifier ("-u-kn-true", decision 164). The keyword
     /// "co" ("de-u-co-phonebk") is not read: the collation types are data of their own (the kind collation/types), which
-    /// only an app that asks for a type gets. For "co", use `Collator(type: nil, locale:)` (decision 165).
+    /// only an app that asks for a type gets. For "co", use `Collator(type: nil, locale:)`.
     @_alwaysEmitIntoClient
     public init(locale: String, options: Options = Options()) { self = CollationTables.tables.collator(options, inLocaleIdentifier: locale) }
 

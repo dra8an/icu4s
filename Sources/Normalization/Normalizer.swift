@@ -66,7 +66,8 @@ public struct ComposingNormalizer: Sendable {
     @usableFromInline let decomposing: DecomposingNormalizer
     let compositions: Compositions
     @usableFromInline let quickChecks: NFCQuickCheck
-    /// FCC (decision 171): a mark composes only with the character right before it (ICU4C's UNORM2_COMPOSE_CONTIGUOUS).
+    // Decision 171.
+    /// FCC: a mark composes only with the character right before it (ICU4C's UNORM2_COMPOSE_CONTIGUOUS).
     @usableFromInline let contiguous: Bool
 
     package init(data: NormalizationData, compat: CompatibilityData?, compositions: Compositions, quickChecks: NFCQuickCheck,
@@ -182,7 +183,8 @@ public struct ComposingNormalizer: Sendable {
     }
 }
 
-/// Writes text in FCD (decision 171): "fast C or D", a text that canonical closure does not need to decompose; the
+// Decision 171.
+/// Writes text in FCD: "fast C or D", a text that canonical closure does not need to decompose; the
 /// pieces that are out of canonical order are decomposed and put in order, the rest stays as it is. ICU4C's
 /// Normalizer2 with UNORM2_FCD (makeFCD). Not a normalization form: two canonically equivalent texts can have different
 /// FCD texts. ICU4X has none.
@@ -252,13 +254,15 @@ public struct FCDNormalizer: Sendable {
 }
 
 extension CanonicalNormalization {
-    /// FCD (decision 171).
+    // Decision 171.
+    /// FCD.
     @_alwaysEmitIntoClient
     public func fcdNormalizer() -> FCDNormalizer {
         FCDNormalizer(decomposing: decomposingNormalizer())
     }
 
-    /// FCC (decision 171): NFC with contiguous composition only.
+    // Decision 171.
+    /// FCC: NFC with contiguous composition only.
     @_alwaysEmitIntoClient
     public func contiguousComposingNormalizer() -> ComposingNormalizer {
         composingNormalizer().withContiguousComposition()
@@ -299,14 +303,16 @@ extension ComposingNormalizer {
     @_alwaysEmitIntoClient
     public static func nfkc() -> ComposingNormalizer { CompatibilityNormalization.tables.composingNormalizer() }
 
-    /// FCC (decision 171): canonical decomposition, then canonical composition of a mark only with the character right
+    // Decision 171.
+    /// FCC: canonical decomposition, then canonical composition of a mark only with the character right
     /// before it. ICU4C's Normalizer2 "nfc" with UNORM2_COMPOSE_CONTIGUOUS.
     @_alwaysEmitIntoClient
     public static func fcc() -> ComposingNormalizer { CanonicalNormalization.table.contiguousComposingNormalizer() }
 }
 
 extension FCDNormalizer {
-    /// FCD (decision 171).
+    // Decision 171.
+    /// FCD.
     @_alwaysEmitIntoClient
     public static func fcd() -> FCDNormalizer { CanonicalNormalization.table.fcdNormalizer() }
 }

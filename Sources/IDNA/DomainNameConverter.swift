@@ -69,8 +69,9 @@ public struct DomainNameConverter: Sendable {
         public static let nontransitionalToASCII = Options(rawValue: 0x10)
         public static let nontransitionalToUnicode = Options(rawValue: 0x20)
         public static let checkContextO = Options(rawValue: 0x40)
+        // Decision 153.
         /// Nontransitional processing both ways, with the checks of bidi (CheckBidi) and of joiners (CheckJoiners), as
-        /// the WHATWG URL Standard uses UTS #46 (decision 153). ICU4C 80's UIDNA_DEFAULT is only
+        /// the WHATWG URL Standard uses UTS #46. ICU4C 80's UIDNA_DEFAULT is only
         /// `[.nontransitionalToASCII, .nontransitionalToUnicode]`, without the checks.
         public static let `default`: Options = [.checkBidi, .checkContextJ, .nontransitionalToASCII, .nontransitionalToUnicode]
     }

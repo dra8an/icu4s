@@ -57,9 +57,10 @@ public struct AlphabeticIndex: Sendable {
     /// The label of the bucket of a name.
     public func label(of name: String) -> String { state.labels[bucketIndex(of: name)] }
 
+    // Decision 155.
     /// The items in sections, one for each label (also the empty ones, so that an index bar can show every label): the
     /// items of a section sorted by their names with the collator of the locale, items of equal names in their order
-    /// (ICU4C's AlphabeticIndex with records: addRecord, then its buckets with their records). Decision 155. Emitted into
+    /// (ICU4C's AlphabeticIndex with records: addRecord, then its buckets with their records). Emitted into
     /// the app that calls it, so that an app that only finds buckets does not keep its generic code.
     @_alwaysEmitIntoClient
     public func sections<Item>(of items: some Sequence<Item>, name: (Item) -> String) -> [(label: String, items: [Item])] {
@@ -150,9 +151,10 @@ extension AlphabeticIndex {
     @_alwaysEmitIntoClient
     public init(locale: String) { self = AlphabeticIndexData.tables.index(inLocaleIdentifier: locale) }
 
+    // Decision 155.
     /// The index of a locale with the labels of English added (ICU4C's addLabels(Locale::getEnglish())): for a locale
     /// of another script, names in Latin letters get the buckets A to Z, not one "…" bucket. Its own data (the kind
-    /// alphaindex/english), which only an app that calls this ships (decision 155).
+    /// alphaindex/english), which only an app that calls this ships.
     @_alwaysEmitIntoClient
     public init(addingEnglishLabelsTo locale: LocaleIdentifier) { self = AlphabeticIndexEnglishData.tables.index(in: locale) }
 

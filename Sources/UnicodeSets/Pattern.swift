@@ -21,7 +21,8 @@ package protocol UnicodeSetSymbols {
 import Core
 import UnicodeProperties
 
-/// A pattern that cannot be read: what is wrong, and where in the pattern (decision 152).
+// Decision 152.
+/// A pattern that cannot be read: what is wrong, and where in the pattern.
 public struct UnicodeSetPatternError: Error, Sendable, Hashable {
     public let message: String
     /// The index in the pattern where reading stopped (the pattern's end index when the pattern ends too early).
@@ -37,15 +38,17 @@ package struct PatternFailure: Error {
 }
 
 extension UnicodeSet {
-    /// The set of a pattern, with the properties that the data tool gives the app (decision 144): for a pattern written as
+    // Decision 144.
+    /// The set of a pattern, with the properties that the data tool gives the app: for a pattern written as
     /// a literal, none (the tool ships the set itself); for a pattern made at run time, all of them.
     @_alwaysEmitIntoClient
     public init(pattern: String) throws {
         try self.init(pattern: pattern, resolved: UnicodeSetPatterns.table, properties: PropertySource.shipped)
     }
 
+    // Decision 144.
     /// The set of a pattern: from the sets that the data tool resolved for the app's literal patterns when the data has
-    /// it (decision 144), else read with the properties of a source. Only for `init(pattern:)`, which is emitted into the
+    /// it, else read with the properties of a source. Only for `init(pattern:)`, which is emitted into the
     /// app (decision 152: not public).
     @usableFromInline
     package init(pattern: String, resolved: UnicodeSetPatterns, properties: PropertySource) throws {
@@ -96,9 +99,10 @@ extension UnicodeSet {
     }
 }
 
+// Decision 162.
 /// The parser of patterns, a port of ICU4C 80's (common/uniset_props.cpp: UnicodeSet::Lexer, parseUnicodeSet,
 /// parseContent, parseMutation, parseSetOperations, parseElements; the grammar of UTS #61), so that the patterns that
-/// it accepts and refuses are ICU4C 80's (decision 162): at most 100 levels of nested sets, the property queries with
+/// it accepts and refuses are ICU4C 80's: at most 100 levels of nested sets, the property queries with
 /// "≠", a range from a lower to a higher code point only, the lexical rules between elements, the string literals
 /// without spaces, the escapes of u_unescapeAt in 12 UTF-16 units. Not built: named elements (\N{...}, question 4).
 struct PatternParser {
