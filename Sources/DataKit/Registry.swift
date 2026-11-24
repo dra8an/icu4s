@@ -224,7 +224,8 @@ public enum Registry {
 
     /// The kinds that a cut can limit to some time zones.
     public static let zoneKinds: Set<String> = ["zones/rules", "zones/names"]
-    /// The year from which a zone of the "recent" zones of a cut keeps its rules (decision 115; RECENT_ZONE_YEAR of
+    // Decision 115.
+    /// The year from which a zone of the "recent" zones of a cut keeps its rules (RECENT_ZONE_YEAR of
     /// DataBuild/tables.py).
     public static let recentZoneYear = 2020
     public static let zoneSymbolPrefix = "icu4s_zone_"

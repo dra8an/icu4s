@@ -476,8 +476,9 @@ def module_swift():
         out.append('        %d: (%d, "%s", "%s"),' % (code, number, kind, type_))
     out += ["    ]", "}"]
     out += ["", "extension PropertySource {",
-            "    /// Every property of the data but the character names (properties/na, 338 KB, decision 177): an app that",
-            "    /// calls this ships all of them (about 509 KB).",
+            "    // Decision 177.",
+            "    /// Every property of the data but the character names (properties/na, 338 KB: the module UnicodeNames): an",
+            "    /// app that calls this ships all of them (about 509 KB).",
             "    public static var all: PropertySource {",
             "        @_alwaysEmitIntoClient get {",
             "            PropertySource(["]

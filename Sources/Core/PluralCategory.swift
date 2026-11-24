@@ -6,8 +6,9 @@ public enum PluralCategory: String, Sendable, CaseIterable {
     case zero, one, two, few, many, other
 }
 
+// Decision 123.
 /// What the plural rules look at in a number: the value, and its digits as they are written (ICU4X's PluralOperands). In
-/// the core, as plain numbers: a number makes its operands without the rules (the module Plurals, decision 123).
+/// the core, as plain numbers: a number makes its operands without the rules (the module Plurals).
 public struct PluralOperands: Sendable {
     /// The value, without its sign.
     package var n: Double

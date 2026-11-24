@@ -21,8 +21,9 @@ package func startTransliterationTrace() { transliterationTrace.withLock { $0 = 
 /// reads are all recorded, also those that another transliterator made before.
 var tracing: Bool { transliterationTrace.withLock { $0 != nil } }
 
+// Decision 144.
 /// The property expressions of rules ("[:Greek:]") that had no set in the data while it is not nil (for the data
-/// build's resolved sets, DataBuild/transliteration-sets.txt; decision 144).
+/// build's resolved sets, DataBuild/transliteration-sets.txt).
 let transliterationSetMisses = Mutex<Set<String>?>(nil)
 
 package func startTransliterationSetMisses() { transliterationSetMisses.withLock { $0 = [] } }
@@ -154,7 +155,8 @@ final class Engine: @unchecked Sendable {
 
     // MARK: Properties.
 
-    /// Records that a transliterator reads a property kind (for the data build's lists of dependencies, decision 144).
+    // Decision 144.
+    /// Records that a transliterator reads a property kind (for the data build's lists of dependencies).
     func needs(_ kind: String) { transliterationTrace.withLock { trace in _ = trace?.insert("property:" + kind) } }
 
     func generalCategory(_ c: UInt32) -> Int {

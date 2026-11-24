@@ -211,7 +211,8 @@ final class Normalize: Body, @unchecked Sendable {
     }
 }
 
-/// Any-Name (ICU4C's UnicodeNameTransliterator; decision 177): each character to "\\N{" its extended name "}". With
+// Decision 177.
+/// Any-Name (ICU4C's UnicodeNameTransliterator): each character to "\\N{" its extended name "}". With
 /// no names installed (UnicodeNames' CharacterNames.install()), as ICU4C with no name data: like Any-Null.
 final class CharacterToName: Body, @unchecked Sendable {
     let names: CharacterNameHooks?
@@ -233,7 +234,8 @@ final class CharacterToName: Body, @unchecked Sendable {
     }
 }
 
-/// Name-Any (ICU4C's NameUnicodeTransliterator; decision 177): "\\N{name}" (white space allowed after the N and around
+// Decision 177.
+/// Name-Any (ICU4C's NameUnicodeTransliterator): "\\N{name}" (white space allowed after the N and around
 /// the brace, runs of white space in the name read as one space) to the character of an extended name; a name that is
 /// not found stays as it is.
 final class NameToCharacter: Body, @unchecked Sendable {

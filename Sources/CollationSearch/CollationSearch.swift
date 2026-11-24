@@ -113,11 +113,12 @@ struct CollationSearch {
         return AnnotatedCE(ce: e.ce, nfdStart: e.nfdEnd, nfdEnd: e.nfdEnd)
     }
 
+    // Decision 169.
     /// The byte-scan fast paths are sound only when every clean-ASCII byte is guaranteed a nonzero collation element and
     /// byte equality is collation equality: strength at least tertiary (case differences stay significant), numeric off
     /// (digit runs would collapse into single elements), alternate=nonIgnorable (shifted drops spaces/punctuation below the
     /// mask), and no tailoring (a tailoring can make contractions of ASCII letters: cs "ch", da "aa"; found by the
-    /// comparison with ICU4C, decision 169).
+    /// comparison with ICU4C).
     private var byteScanEligible: Bool {
         options.strength.rawValue >= CollationOptions.Strength.tertiary.rawValue
             && !numeric

@@ -116,7 +116,8 @@ public struct CharacterAges: @unchecked Sendable {
 /// The values of an enumerated property (ICU4X's CodePointMapData; ICU4C's u_getIntPropertyValue), with ICU4C's numbers:
 /// UCharCategory for the general category, UScriptCode for the script, and so on.
 public struct CodePointMap: @unchecked Sendable {
-    /// The value in one of 2 forms (decision 173; DataBuild/kind_properties.py): a trie, or a sorted list of ranges (the
+    // Decision 173.
+    /// The value in one of 2 forms (DataBuild/kind_properties.py): a trie, or a sorted list of ranges (the
     /// first code point of each range in 21 bits, its value in 11), when that is at most half the trie's bytes (Block:
     /// 1,632 bytes for a trie of 25,448).
     let trie: CompactTrie?
@@ -186,7 +187,8 @@ public struct CodePointMap: @unchecked Sendable {
     }
 }
 
-/// The values of an enumerated property as its type (`EnumeratedProperty.script.value("α") == .greek`; decision 146):
+// Decision 146.
+/// The values of an enumerated property as its type (`EnumeratedProperty.script.value("α") == .greek`):
 /// ICU4X's typed values, as the open C enums of CData's PropertyValues.h with ICU4C's numbers (`Script.greek.rawValue`
 /// is 14). A value that a later Unicode adds is a new case; a switch over them needs `@unknown default`.
 public struct PropertyMap<Value: RawRepresentable & Sendable>: Sendable where Value.RawValue == Int32 {

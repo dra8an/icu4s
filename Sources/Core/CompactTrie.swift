@@ -11,7 +11,8 @@ package struct CompactTrie: @unchecked Sendable {
     let dataShift: UInt32
     /// The data entries have 4 bits, 2 in a byte (a trie of at most 16 values).
     let nibbles: Bool
-    /// The data entries have 8 bits (a trie of at most 256 values; decision 145).
+    // Decision 145.
+    /// The data entries have 8 bits (a trie of at most 256 values).
     let eight: Bool
     let valuesAt: Int
     let topAt: Int

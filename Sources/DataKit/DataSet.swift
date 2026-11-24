@@ -262,10 +262,11 @@ public struct Table: Equatable, Sendable {
         (entries["und"] ?? [:]).filter { $0.key & 0xFFFF == 1 << 14 | 9 }.map { String(decoding: $0.value, as: UTF8.self) }.sorted(by: byBytes)
     }
 
+    // Decision 168.
     /// regions/preferences: the table with these regions and the world (001), and the regions valid for rg (key 0).
     /// With no region at all, the table is empty: the keyword rg then changes nothing.
     /// collation/types: the table with only these collation types (ICU4C's names). The same as cut_collation_types.
-    /// collation: the table with another root (key 0 of und; decision 168): the tailorings are the same.
+    /// collation: the table with another root (key 0 of und): the tailorings are the same.
     public func withCollationRoot(_ root: [UInt8]) -> Table {
         var result = self
         result.entries["und", default: [:]][0] = root
@@ -300,7 +301,8 @@ public struct Table: Equatable, Sendable {
         return result
     }
 
-    /// transliteration: the identifiers of the transliterators of the data (their "deps:" values; decision 147).
+    // Decision 147.
+    /// transliteration: the identifiers of the transliterators of the data (their "deps:" values).
     public var transliterators: [String] {
         (entries["und"] ?? [:]).values.compactMap { value in
             guard value.starts(with: Array("deps\t".utf8)) else { return nil }
@@ -308,7 +310,8 @@ public struct Table: Equatable, Sendable {
         }.sorted(by: byBytes)
     }
 
-    /// transliteration: the property kinds that a transliterator of the data reads (its "deps:" value, decision 144); nil
+    // Decision 144.
+    /// transliteration: the property kinds that a transliterator of the data reads (its "deps:" value); nil
     /// when the data has no list for the identifier.
     public func transliterationProperties(_ id: String) -> [String]? {
         guard let value = entries["und"]?[Registry.transliterationKey("deps:" + id.lowercased())] else { return nil }

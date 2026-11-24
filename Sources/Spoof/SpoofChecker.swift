@@ -107,7 +107,8 @@ public struct SpoofChecker: Sendable {
         public static let confusable: Checks = [.singleScriptConfusable, .mixedScriptConfusable, .wholeScriptConfusable]
         public static let restrictionLevel = Checks(rawValue: 16)
         public static let invisible = Checks(rawValue: 32)
-        /// A character outside `allowedCharacters` (ICU4C's USPOOF_CHAR_LIMIT; decision 154).
+        // Decision 154.
+        /// A character outside `allowedCharacters` (ICU4C's USPOOF_CHAR_LIMIT).
         public static let characterNotAllowed = Checks(rawValue: 64)
         public static let mixedNumbers = Checks(rawValue: 128)
         public static let hiddenOverlay = Checks(rawValue: 256)

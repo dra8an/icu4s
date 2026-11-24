@@ -77,10 +77,11 @@ extension UnicodeSet {
         }
     }
 
+    // Decision 144.
     /// The set of a pattern that starts at `at` in a longer text, with the variables of a syntax (ICU4C's
     /// UnicodeSet(pattern, ParsePosition, USET_IGNORE_SPACE, symbols)); `at` is moved past the set. A resolver gives
     /// the set of a property expression ("[:Greek:]", "\p{Lu}", by its text) when it has it ready, so that the
-    /// properties are not read (transliteration's rules, decision 144).
+    /// properties are not read (transliteration's rules).
     package init(pattern text: [Unicode.Scalar], at: inout Int, properties: PropertySource, symbols: (any UnicodeSetSymbols)?,
                  resolver: ((String) -> UnicodeSet?)? = nil) throws {
         var parser = PatternParser(text, properties)
@@ -156,7 +157,8 @@ struct PatternParser {
             case escaped
             /// A string literal of one code point ("{z}"): an element, also at the end of a range.
             case bracketed
-            /// A named element ("\N{LATIN SMALL LETTER A}", decision 177): an element, also at the end of a range.
+            // Decision 177.
+            /// A named element ("\N{LATIN SMALL LETTER A}"): an element, also at the end of a range.
             case named
             /// `value` is the index of the string in `strings`.
             case string
@@ -311,7 +313,8 @@ struct PatternParser {
         }
     }
 
-    /// A named element at "\\N" (ICU4C 80's scanNamedElementBrackets; decision 177): "{name}", or with the code point in
+    // Decision 177.
+    /// A named element at "\\N" (ICU4C 80's scanNamedElementBrackets): "{name}", or with the code point in
     /// hexadecimal and the character before it, which must agree ("{0041:A:LATIN CAPITAL LETTER A}"). The name is a
     /// character name or a name alias (ICU4C's getCharacterByName), in invariant characters.
     func scanNamedElement(at i: Int) -> Result<(UInt32, Int), PatternFailure> {

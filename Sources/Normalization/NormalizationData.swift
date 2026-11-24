@@ -183,7 +183,8 @@ package struct Compositions: @unchecked Sendable {
     }
 }
 
-/// The property NFC_QC (the kind normalization, key 3; decision 170): the code points that are Maybe (a sorted list) and
+// Decision 170.
+/// The property NFC_QC (the kind normalization, key 3): the code points that are Maybe (a sorted list) and
 /// the ranges that are No (sorted); the others are Yes.
 @usableFromInline
 package struct NFCQuickCheck: @unchecked Sendable {

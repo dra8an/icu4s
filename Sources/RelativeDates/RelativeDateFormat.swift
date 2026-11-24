@@ -232,7 +232,8 @@ extension String {
     }
 }
 
-/// "in 3 days", "3 days ago", "yesterday": a number of one unit of time, before or after now (decision 109; ICU4X's
+// Decision 109.
+/// "in 3 days", "3 days ago", "yesterday": a number of one unit of time, before or after now (ICU4X's
 /// RelativeTimeFormatter). The number is a DecimalNumber, written as it is: "in 1.50 days". Its sign gives the direction
 /// (a negative number, also "-0", is in the past).
 public struct RelativeTimeFormatter: Sendable {
