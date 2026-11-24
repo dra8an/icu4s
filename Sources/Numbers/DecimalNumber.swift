@@ -11,7 +11,12 @@ import Core
 public struct DecimalNumber: Sendable, Hashable, CustomStringConvertible, LosslessStringConvertible {
     /// The sign of a number: none (no sign is shown for it), negative ("-5", also "-0"), or positive ("+5").
     public enum Sign: Sendable, Hashable {
-        case none, negative, positive
+        /// No sign is shown: "5".
+        case none
+        /// Negative: "-5", also "-0".
+        case negative
+        /// A plus sign is shown: "+5".
+        case positive
     }
 
     /// The multiples that a rounding may give at its position. ICU4X's RoundingIncrement.
@@ -100,6 +105,7 @@ public struct DecimalNumber: Sendable, Hashable, CustomStringConvertible, Lossle
 
     // ------------------------------------------------------------ what the number is
 
+    /// The sign that the number shows.
     public var sign: Sign {
         get { quantity.isNegative ? .negative : quantity.plusSign ? .positive : .none }
         set {
@@ -161,6 +167,7 @@ public struct DecimalNumber: Sendable, Hashable, CustomStringConvertible, Lossle
         if quantity.minInteger > 0 { quantity.minInteger = Swift.max(0, quantity.minInteger + delta) }
     }
 
+    /// A copy with `multiplyPow10(_:)` applied.
     public func multipliedPow10(_ delta: Int) -> DecimalNumber {
         var copy = self
         copy.multiplyPow10(delta)
@@ -174,6 +181,7 @@ public struct DecimalNumber: Sendable, Hashable, CustomStringConvertible, Lossle
         quantity.minInteger = position
     }
 
+    /// A copy with `padStart(_:)` applied.
     public func paddedStart(_ position: Int) -> DecimalNumber {
         var copy = self
         copy.padStart(position)
@@ -187,6 +195,7 @@ public struct DecimalNumber: Sendable, Hashable, CustomStringConvertible, Lossle
         quantity.minFraction = -position
     }
 
+    /// A copy with `padEnd(_:)` applied.
     public func paddedEnd(_ position: Int) -> DecimalNumber {
         var copy = self
         copy.padEnd(position)
@@ -196,6 +205,7 @@ public struct DecimalNumber: Sendable, Hashable, CustomStringConvertible, Lossle
     /// Takes away the zeros before the number: "0042" is "42", "00.5" is "0.5".
     public mutating func trimStart() { quantity.minInteger = 0 }
 
+    /// A copy with `trimStart()` applied.
     public func trimmedStart() -> DecimalNumber {
         var copy = self
         copy.trimStart()
@@ -205,6 +215,7 @@ public struct DecimalNumber: Sendable, Hashable, CustomStringConvertible, Lossle
     /// Takes away the zeros after the number: "1.500" is "1.5", "2.00" is "2".
     public mutating func trimEnd() { quantity.minFraction = 0 }
 
+    /// A copy with `trimEnd()` applied.
     public func trimmedEnd() -> DecimalNumber {
         var copy = self
         copy.trimEnd()
@@ -216,6 +227,7 @@ public struct DecimalNumber: Sendable, Hashable, CustomStringConvertible, Lossle
         if quantity.isZeroish || quantity.scale >= 0 { quantity.minFraction = 0 }
     }
 
+    /// A copy with `trimEndIfInteger()` applied.
     public func trimmedEndIfInteger() -> DecimalNumber {
         var copy = self
         copy.trimEndIfInteger()
@@ -231,6 +243,7 @@ public struct DecimalNumber: Sendable, Hashable, CustomStringConvertible, Lossle
         quantity.minFraction = Swift.max(0, -lower, -position)
     }
 
+    /// A copy with `setMaxPosition(_:)` applied.
     public func withMaxPosition(_ position: Int) -> DecimalNumber {
         var copy = self
         copy.setMaxPosition(position)
@@ -256,6 +269,7 @@ public struct DecimalNumber: Sendable, Hashable, CustomStringConvertible, Lossle
         }
     }
 
+    /// A copy with `applySignDisplay(_:)` applied.
     public func withSignDisplay(_ display: SignDisplay) -> DecimalNumber {
         var copy = self
         copy.applySignDisplay(display)

@@ -11,11 +11,13 @@
 import Core
 
 extension DecimalFormatter {
+    /// A formatter of decimal numbers in a locale that the code names (`.de`): the data tool gives the app exactly that locale's data; `grouping`: when to show group separators.
     @_alwaysEmitIntoClient
     public init(locale: LocaleIdentifier, grouping: NumberGrouping = .auto) {
         self = NumberFormat.tables.decimalFormatter(grouping: grouping, in: locale)
     }
 
+    /// A formatter of decimal numbers in a locale that is known only at run time (an identifier such as "de-AT"); `grouping`: when to show group separators.
     @_alwaysEmitIntoClient
     public init(locale: String, grouping: NumberGrouping = .auto) {
         self = NumberFormat.tables.decimalFormatter(grouping: grouping, inLocaleIdentifier: locale)
@@ -24,11 +26,13 @@ extension DecimalFormatter {
 }
 
 extension PercentFormatter {
+    /// A formatter of percentages in a locale that the code names (`.de`): the data tool gives the app exactly that locale's data.
     @_alwaysEmitIntoClient
     public init(locale: LocaleIdentifier, display: Display = .standard) {
         self = NumberFormat.tables.percentFormatter(display: display, in: locale)
     }
 
+    /// A formatter of percentages in a locale that is known only at run time (an identifier such as "de-AT").
     @_alwaysEmitIntoClient
     public init(locale: String, display: Display = .standard) {
         self = NumberFormat.tables.percentFormatter(display: display, inLocaleIdentifier: locale)
@@ -37,11 +41,13 @@ extension PercentFormatter {
 }
 
 extension ScientificFormatter {
+    /// A formatter of numbers in scientific notation in a locale that the code names (`.de`): the data tool gives the app exactly that locale's data; `engineering`: the exponent a multiple of 3.
     @_alwaysEmitIntoClient
     public init(locale: LocaleIdentifier, engineering: Bool = false) {
         self = NumberFormat.tables.scientificFormatter(engineering: engineering, in: locale)
     }
 
+    /// A formatter of numbers in scientific notation in a locale that is known only at run time (an identifier such as "de-AT"); `engineering`: the exponent a multiple of 3.
     @_alwaysEmitIntoClient
     public init(locale: String, engineering: Bool = false) {
         self = NumberFormat.tables.scientificFormatter(engineering: engineering, inLocaleIdentifier: locale)
@@ -51,6 +57,18 @@ extension ScientificFormatter {
 
 // Whether the data has all that the full data has for the locale (and the currency): a locale that the data does not have
 // is written with its parent's data or root's, a currency with its code.
-extension DecimalFormatter { public var isComplete: Bool { writer.isComplete } }
-extension PercentFormatter { public var isComplete: Bool { writer.isComplete } }
-extension ScientificFormatter { public var isComplete: Bool { writer.isComplete } }
+extension DecimalFormatter {
+    /// Whether the data has all that the full data has for the locale; if not, the locale's parent's or root's data
+    /// writes the numbers.
+    public var isComplete: Bool { writer.isComplete }
+}
+extension PercentFormatter {
+    /// Whether the data has all that the full data has for the locale; if not, the locale's parent's or root's data
+    /// writes the numbers.
+    public var isComplete: Bool { writer.isComplete }
+}
+extension ScientificFormatter {
+    /// Whether the data has all that the full data has for the locale; if not, the locale's parent's or root's data
+    /// writes the numbers.
+    public var isComplete: Bool { writer.isComplete }
+}

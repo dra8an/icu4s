@@ -6,7 +6,9 @@ import Numbers
 
 /// The settings of a number formatter. The defaults are those of ICU4C's NumberFormatter.
 public struct NumberOptions: Sendable {
+    /// How the number is written.
     public enum Notation: Sendable, Equatable {
+        /// As it is: "1,234".
         case simple
         /// "1.234E3". `engineering`: the exponent is a multiple of 3.
         case scientific(engineering: Bool = false, minExponentDigits: Int = 1, exponentSign: SignDisplay = .auto)
@@ -14,10 +16,13 @@ public struct NumberOptions: Sendable {
         case compact(long: Bool = false)
     }
 
+    /// What the number counts.
     public enum Unit: Sendable, Equatable {
+        /// Nothing: a plain number.
         case none
-        /// The percent sign of the locale. The number is not multiplied by 100: see `scale`.
+        /// The percent sign of the locale. The number is not multiplied by 100: see `scalePowerOfTen`.
         case percent
+        /// The per mille sign of the locale ("‰"). The number is not multiplied by 1000: see `scalePowerOfTen`.
         case permille
         /// An amount of money, with the 3 letters of the currency ("EUR"). Only a formatter of `CurrencyFormat` has
         /// the data for it.
@@ -37,7 +42,9 @@ public struct NumberOptions: Sendable {
     /// How a currency is written (the type is in the core, for the writer and the currency data).
     public typealias CurrencyWidth = Numbers.CurrencyWidth
 
+    /// How the number is written; simple by default.
     public var notation = Notation.simple
+    /// What the number counts; nothing by default.
     public var unit = Unit.none
     /// How the currency is written. (In a number skeleton this is the unit width; for a percentage, only the
     /// full name differs, and the library does not have it yet.)
@@ -47,6 +54,7 @@ public struct NumberOptions: Sendable {
     public var precision: NumberPrecision?
     /// True: no decimal point and no zeros after it when the rounded number is whole.
     public var hideTrailingZerosIfWhole = false
+    /// How the number is rounded to the precision; half to even by default, as in ICU4C.
     public var roundingMode = RoundingMode.halfEven
     /// nil: `auto`. In compact notation: `min2`.
     public var grouping: NumberGrouping?
@@ -58,7 +66,9 @@ public struct NumberOptions: Sendable {
     package var selectsPluralForms = false
     /// The digits before the decimal point: at least this many (with zeros), and at most this many (nil: no limit).
     public var minIntegerDigits = 1
+    /// At most this many digits before the decimal point; the higher ones are dropped. nil: no limit.
     public var maxIntegerDigits: Int?
+    /// When the sign is shown; the minus sign only by default.
     public var sign = SignDisplay.auto
     /// True: a decimal point also after a whole number.
     public var decimalSeparatorAlways = false
@@ -90,6 +100,7 @@ public struct NumberOptions: Sendable {
     package var scientificInterval: Int?
     package var requireMinInteger = false
 
+    /// The defaults of ICU4C's NumberFormatter.
     public init() {}
 }
 
