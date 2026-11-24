@@ -368,7 +368,7 @@ data: units              1,565 bytes (the full table: 3,120,651 bytes). Locales 
 data: in total          54,418 bytes
 Build complete!
 de unit: 120 km/h, 1,5 Meter
-the app: 1411080 bytes
+the app: 1427592 bytes
 -- the code takes a unit at run time, with no list of units
 icu-data.manifest.json: written
   + unit acre (kind units)
@@ -479,14 +479,14 @@ de number: 1.234,50, money: 1.234,50 €
 de unit: 5 Meter
 ja field set: 2025/1/5日曜日
 ja zoned: 18:07 日本標準時
-ja number: 1,234.50, money: ￥1,234.50
+ja number: 1,234.50, money: ￥1,234
 ja unit: 時速 5 キロメートル
 -- values that the data does not have: a zone, a unit, a locale
 en-IN field set: Sunday, January 5, 2025
 en-IN zoned: 2:37 PM GMT+05:30
 en-IN number: 1,234.50, money: INR 1,234.50
 en-IN unit: 5 parsec   [the data has no unit parsec]
-the app: 2107640 bytes
+the app: 2107912 bytes
 
 == 13. An app that lists a product it does not use (decision 181) ==
 note: the target DemoApp lists the product Collation, and nothing in the app calls into that module: an app keeps all public code of each module it links, used or not; remove it from the target's depe

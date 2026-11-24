@@ -262,270 +262,270 @@ compact long	compact-long	999.995
 compact long	compact-long	1e-7
 compact long	compact-long	1.5e3
 compact long	compact-long	123456789012345678901234.5
-currency EUR short	currency/EUR precision-integer	0
-currency EUR short	currency/EUR precision-integer	-0
-currency EUR short	currency/EUR precision-integer sign-always	+0
-currency EUR short	currency/EUR precision-integer	5
-currency EUR short	currency/EUR precision-integer sign-always	+5
-currency EUR short	currency/EUR precision-integer	-5
-currency EUR short	currency/EUR precision-integer	1
-currency EUR short	currency/EUR .0	0.5
-currency EUR short	currency/EUR .00	1.50
-currency EUR short	currency/EUR .00	-1.50
-currency EUR short	currency/EUR precision-integer integer-width/*0000	0042
-currency EUR short	currency/EUR .00 integer-width/*0000	0042.10
-currency EUR short	currency/EUR precision-integer integer-width/*0000	1234
-currency EUR short	currency/EUR precision-integer integer-width/*00000	12345
-currency EUR short	currency/EUR .000 integer-width/*0000000	1234567.891
-currency EUR short	currency/EUR .0000 integer-width/*0000	-1234.5000
-currency EUR short	currency/EUR .00000	0.00120
-currency EUR short	currency/EUR precision-integer integer-width/*0000	1500
-currency EUR short	currency/EUR .000 integer-width/*000	999.995
-currency EUR short	currency/EUR .0000000	1e-7
-currency EUR short	currency/EUR precision-integer integer-width/*0000	1.5e3
-currency EUR short	currency/EUR .0 integer-width/*000000000000000000000000	123456789012345678901234.5
-currency EUR narrow	currency/EUR unit-width-narrow precision-integer	0
-currency EUR narrow	currency/EUR unit-width-narrow precision-integer	-0
-currency EUR narrow	currency/EUR unit-width-narrow precision-integer sign-always	+0
-currency EUR narrow	currency/EUR unit-width-narrow precision-integer	5
-currency EUR narrow	currency/EUR unit-width-narrow precision-integer sign-always	+5
-currency EUR narrow	currency/EUR unit-width-narrow precision-integer	-5
-currency EUR narrow	currency/EUR unit-width-narrow precision-integer	1
-currency EUR narrow	currency/EUR unit-width-narrow .0	0.5
-currency EUR narrow	currency/EUR unit-width-narrow .00	1.50
-currency EUR narrow	currency/EUR unit-width-narrow .00	-1.50
-currency EUR narrow	currency/EUR unit-width-narrow precision-integer integer-width/*0000	0042
-currency EUR narrow	currency/EUR unit-width-narrow .00 integer-width/*0000	0042.10
-currency EUR narrow	currency/EUR unit-width-narrow precision-integer integer-width/*0000	1234
-currency EUR narrow	currency/EUR unit-width-narrow precision-integer integer-width/*00000	12345
-currency EUR narrow	currency/EUR unit-width-narrow .000 integer-width/*0000000	1234567.891
-currency EUR narrow	currency/EUR unit-width-narrow .0000 integer-width/*0000	-1234.5000
-currency EUR narrow	currency/EUR unit-width-narrow .00000	0.00120
-currency EUR narrow	currency/EUR unit-width-narrow precision-integer integer-width/*0000	1500
-currency EUR narrow	currency/EUR unit-width-narrow .000 integer-width/*000	999.995
-currency EUR narrow	currency/EUR unit-width-narrow .0000000	1e-7
-currency EUR narrow	currency/EUR unit-width-narrow precision-integer integer-width/*0000	1.5e3
-currency EUR narrow	currency/EUR unit-width-narrow .0 integer-width/*000000000000000000000000	123456789012345678901234.5
-currency EUR long	currency/EUR unit-width-full-name precision-integer	0
-currency EUR long	currency/EUR unit-width-full-name precision-integer	-0
-currency EUR long	currency/EUR unit-width-full-name precision-integer sign-always	+0
-currency EUR long	currency/EUR unit-width-full-name precision-integer	5
-currency EUR long	currency/EUR unit-width-full-name precision-integer sign-always	+5
-currency EUR long	currency/EUR unit-width-full-name precision-integer	-5
-currency EUR long	currency/EUR unit-width-full-name precision-integer	1
-currency EUR long	currency/EUR unit-width-full-name .0	0.5
-currency EUR long	currency/EUR unit-width-full-name .00	1.50
-currency EUR long	currency/EUR unit-width-full-name .00	-1.50
-currency EUR long	currency/EUR unit-width-full-name precision-integer integer-width/*0000	0042
-currency EUR long	currency/EUR unit-width-full-name .00 integer-width/*0000	0042.10
-currency EUR long	currency/EUR unit-width-full-name precision-integer integer-width/*0000	1234
-currency EUR long	currency/EUR unit-width-full-name precision-integer integer-width/*00000	12345
-currency EUR long	currency/EUR unit-width-full-name .000 integer-width/*0000000	1234567.891
-currency EUR long	currency/EUR unit-width-full-name .0000 integer-width/*0000	-1234.5000
-currency EUR long	currency/EUR unit-width-full-name .00000	0.00120
-currency EUR long	currency/EUR unit-width-full-name precision-integer integer-width/*0000	1500
-currency EUR long	currency/EUR unit-width-full-name .000 integer-width/*000	999.995
-currency EUR long	currency/EUR unit-width-full-name .0000000	1e-7
-currency EUR long	currency/EUR unit-width-full-name precision-integer integer-width/*0000	1.5e3
-currency EUR long	currency/EUR unit-width-full-name .0 integer-width/*000000000000000000000000	123456789012345678901234.5
-currency USD short	currency/USD precision-integer	0
-currency USD short	currency/USD precision-integer	-0
-currency USD short	currency/USD precision-integer sign-always	+0
-currency USD short	currency/USD precision-integer	5
-currency USD short	currency/USD precision-integer sign-always	+5
-currency USD short	currency/USD precision-integer	-5
-currency USD short	currency/USD precision-integer	1
-currency USD short	currency/USD .0	0.5
-currency USD short	currency/USD .00	1.50
-currency USD short	currency/USD .00	-1.50
-currency USD short	currency/USD precision-integer integer-width/*0000	0042
-currency USD short	currency/USD .00 integer-width/*0000	0042.10
-currency USD short	currency/USD precision-integer integer-width/*0000	1234
-currency USD short	currency/USD precision-integer integer-width/*00000	12345
-currency USD short	currency/USD .000 integer-width/*0000000	1234567.891
-currency USD short	currency/USD .0000 integer-width/*0000	-1234.5000
-currency USD short	currency/USD .00000	0.00120
-currency USD short	currency/USD precision-integer integer-width/*0000	1500
-currency USD short	currency/USD .000 integer-width/*000	999.995
-currency USD short	currency/USD .0000000	1e-7
-currency USD short	currency/USD precision-integer integer-width/*0000	1.5e3
-currency USD short	currency/USD .0 integer-width/*000000000000000000000000	123456789012345678901234.5
-currency USD narrow	currency/USD unit-width-narrow precision-integer	0
-currency USD narrow	currency/USD unit-width-narrow precision-integer	-0
-currency USD narrow	currency/USD unit-width-narrow precision-integer sign-always	+0
-currency USD narrow	currency/USD unit-width-narrow precision-integer	5
-currency USD narrow	currency/USD unit-width-narrow precision-integer sign-always	+5
-currency USD narrow	currency/USD unit-width-narrow precision-integer	-5
-currency USD narrow	currency/USD unit-width-narrow precision-integer	1
-currency USD narrow	currency/USD unit-width-narrow .0	0.5
-currency USD narrow	currency/USD unit-width-narrow .00	1.50
-currency USD narrow	currency/USD unit-width-narrow .00	-1.50
-currency USD narrow	currency/USD unit-width-narrow precision-integer integer-width/*0000	0042
-currency USD narrow	currency/USD unit-width-narrow .00 integer-width/*0000	0042.10
-currency USD narrow	currency/USD unit-width-narrow precision-integer integer-width/*0000	1234
-currency USD narrow	currency/USD unit-width-narrow precision-integer integer-width/*00000	12345
-currency USD narrow	currency/USD unit-width-narrow .000 integer-width/*0000000	1234567.891
-currency USD narrow	currency/USD unit-width-narrow .0000 integer-width/*0000	-1234.5000
-currency USD narrow	currency/USD unit-width-narrow .00000	0.00120
-currency USD narrow	currency/USD unit-width-narrow precision-integer integer-width/*0000	1500
-currency USD narrow	currency/USD unit-width-narrow .000 integer-width/*000	999.995
-currency USD narrow	currency/USD unit-width-narrow .0000000	1e-7
-currency USD narrow	currency/USD unit-width-narrow precision-integer integer-width/*0000	1.5e3
-currency USD narrow	currency/USD unit-width-narrow .0 integer-width/*000000000000000000000000	123456789012345678901234.5
-currency USD long	currency/USD unit-width-full-name precision-integer	0
-currency USD long	currency/USD unit-width-full-name precision-integer	-0
-currency USD long	currency/USD unit-width-full-name precision-integer sign-always	+0
-currency USD long	currency/USD unit-width-full-name precision-integer	5
-currency USD long	currency/USD unit-width-full-name precision-integer sign-always	+5
-currency USD long	currency/USD unit-width-full-name precision-integer	-5
-currency USD long	currency/USD unit-width-full-name precision-integer	1
-currency USD long	currency/USD unit-width-full-name .0	0.5
-currency USD long	currency/USD unit-width-full-name .00	1.50
-currency USD long	currency/USD unit-width-full-name .00	-1.50
-currency USD long	currency/USD unit-width-full-name precision-integer integer-width/*0000	0042
-currency USD long	currency/USD unit-width-full-name .00 integer-width/*0000	0042.10
-currency USD long	currency/USD unit-width-full-name precision-integer integer-width/*0000	1234
-currency USD long	currency/USD unit-width-full-name precision-integer integer-width/*00000	12345
-currency USD long	currency/USD unit-width-full-name .000 integer-width/*0000000	1234567.891
-currency USD long	currency/USD unit-width-full-name .0000 integer-width/*0000	-1234.5000
-currency USD long	currency/USD unit-width-full-name .00000	0.00120
-currency USD long	currency/USD unit-width-full-name precision-integer integer-width/*0000	1500
-currency USD long	currency/USD unit-width-full-name .000 integer-width/*000	999.995
-currency USD long	currency/USD unit-width-full-name .0000000	1e-7
-currency USD long	currency/USD unit-width-full-name precision-integer integer-width/*0000	1.5e3
-currency USD long	currency/USD unit-width-full-name .0 integer-width/*000000000000000000000000	123456789012345678901234.5
-currency JPY short	currency/JPY precision-integer	0
-currency JPY short	currency/JPY precision-integer	-0
-currency JPY short	currency/JPY precision-integer sign-always	+0
-currency JPY short	currency/JPY precision-integer	5
-currency JPY short	currency/JPY precision-integer sign-always	+5
-currency JPY short	currency/JPY precision-integer	-5
-currency JPY short	currency/JPY precision-integer	1
-currency JPY short	currency/JPY .0	0.5
-currency JPY short	currency/JPY .00	1.50
-currency JPY short	currency/JPY .00	-1.50
-currency JPY short	currency/JPY precision-integer integer-width/*0000	0042
-currency JPY short	currency/JPY .00 integer-width/*0000	0042.10
-currency JPY short	currency/JPY precision-integer integer-width/*0000	1234
-currency JPY short	currency/JPY precision-integer integer-width/*00000	12345
-currency JPY short	currency/JPY .000 integer-width/*0000000	1234567.891
-currency JPY short	currency/JPY .0000 integer-width/*0000	-1234.5000
-currency JPY short	currency/JPY .00000	0.00120
-currency JPY short	currency/JPY precision-integer integer-width/*0000	1500
-currency JPY short	currency/JPY .000 integer-width/*000	999.995
-currency JPY short	currency/JPY .0000000	1e-7
-currency JPY short	currency/JPY precision-integer integer-width/*0000	1.5e3
-currency JPY short	currency/JPY .0 integer-width/*000000000000000000000000	123456789012345678901234.5
-currency JPY narrow	currency/JPY unit-width-narrow precision-integer	0
-currency JPY narrow	currency/JPY unit-width-narrow precision-integer	-0
-currency JPY narrow	currency/JPY unit-width-narrow precision-integer sign-always	+0
-currency JPY narrow	currency/JPY unit-width-narrow precision-integer	5
-currency JPY narrow	currency/JPY unit-width-narrow precision-integer sign-always	+5
-currency JPY narrow	currency/JPY unit-width-narrow precision-integer	-5
-currency JPY narrow	currency/JPY unit-width-narrow precision-integer	1
-currency JPY narrow	currency/JPY unit-width-narrow .0	0.5
-currency JPY narrow	currency/JPY unit-width-narrow .00	1.50
-currency JPY narrow	currency/JPY unit-width-narrow .00	-1.50
-currency JPY narrow	currency/JPY unit-width-narrow precision-integer integer-width/*0000	0042
-currency JPY narrow	currency/JPY unit-width-narrow .00 integer-width/*0000	0042.10
-currency JPY narrow	currency/JPY unit-width-narrow precision-integer integer-width/*0000	1234
-currency JPY narrow	currency/JPY unit-width-narrow precision-integer integer-width/*00000	12345
-currency JPY narrow	currency/JPY unit-width-narrow .000 integer-width/*0000000	1234567.891
-currency JPY narrow	currency/JPY unit-width-narrow .0000 integer-width/*0000	-1234.5000
-currency JPY narrow	currency/JPY unit-width-narrow .00000	0.00120
-currency JPY narrow	currency/JPY unit-width-narrow precision-integer integer-width/*0000	1500
-currency JPY narrow	currency/JPY unit-width-narrow .000 integer-width/*000	999.995
-currency JPY narrow	currency/JPY unit-width-narrow .0000000	1e-7
-currency JPY narrow	currency/JPY unit-width-narrow precision-integer integer-width/*0000	1.5e3
-currency JPY narrow	currency/JPY unit-width-narrow .0 integer-width/*000000000000000000000000	123456789012345678901234.5
-currency JPY long	currency/JPY unit-width-full-name precision-integer	0
-currency JPY long	currency/JPY unit-width-full-name precision-integer	-0
-currency JPY long	currency/JPY unit-width-full-name precision-integer sign-always	+0
-currency JPY long	currency/JPY unit-width-full-name precision-integer	5
-currency JPY long	currency/JPY unit-width-full-name precision-integer sign-always	+5
-currency JPY long	currency/JPY unit-width-full-name precision-integer	-5
-currency JPY long	currency/JPY unit-width-full-name precision-integer	1
-currency JPY long	currency/JPY unit-width-full-name .0	0.5
-currency JPY long	currency/JPY unit-width-full-name .00	1.50
-currency JPY long	currency/JPY unit-width-full-name .00	-1.50
-currency JPY long	currency/JPY unit-width-full-name precision-integer integer-width/*0000	0042
-currency JPY long	currency/JPY unit-width-full-name .00 integer-width/*0000	0042.10
-currency JPY long	currency/JPY unit-width-full-name precision-integer integer-width/*0000	1234
-currency JPY long	currency/JPY unit-width-full-name precision-integer integer-width/*00000	12345
-currency JPY long	currency/JPY unit-width-full-name .000 integer-width/*0000000	1234567.891
-currency JPY long	currency/JPY unit-width-full-name .0000 integer-width/*0000	-1234.5000
-currency JPY long	currency/JPY unit-width-full-name .00000	0.00120
-currency JPY long	currency/JPY unit-width-full-name precision-integer integer-width/*0000	1500
-currency JPY long	currency/JPY unit-width-full-name .000 integer-width/*000	999.995
-currency JPY long	currency/JPY unit-width-full-name .0000000	1e-7
-currency JPY long	currency/JPY unit-width-full-name precision-integer integer-width/*0000	1.5e3
-currency JPY long	currency/JPY unit-width-full-name .0 integer-width/*000000000000000000000000	123456789012345678901234.5
-currency CHF short	currency/CHF precision-integer	0
-currency CHF short	currency/CHF precision-integer	-0
-currency CHF short	currency/CHF precision-integer sign-always	+0
-currency CHF short	currency/CHF precision-integer	5
-currency CHF short	currency/CHF precision-integer sign-always	+5
-currency CHF short	currency/CHF precision-integer	-5
-currency CHF short	currency/CHF precision-integer	1
-currency CHF short	currency/CHF .0	0.5
-currency CHF short	currency/CHF .00	1.50
-currency CHF short	currency/CHF .00	-1.50
-currency CHF short	currency/CHF precision-integer integer-width/*0000	0042
-currency CHF short	currency/CHF .00 integer-width/*0000	0042.10
-currency CHF short	currency/CHF precision-integer integer-width/*0000	1234
-currency CHF short	currency/CHF precision-integer integer-width/*00000	12345
-currency CHF short	currency/CHF .000 integer-width/*0000000	1234567.891
-currency CHF short	currency/CHF .0000 integer-width/*0000	-1234.5000
-currency CHF short	currency/CHF .00000	0.00120
-currency CHF short	currency/CHF precision-integer integer-width/*0000	1500
-currency CHF short	currency/CHF .000 integer-width/*000	999.995
-currency CHF short	currency/CHF .0000000	1e-7
-currency CHF short	currency/CHF precision-integer integer-width/*0000	1.5e3
-currency CHF short	currency/CHF .0 integer-width/*000000000000000000000000	123456789012345678901234.5
-currency CHF narrow	currency/CHF unit-width-narrow precision-integer	0
-currency CHF narrow	currency/CHF unit-width-narrow precision-integer	-0
-currency CHF narrow	currency/CHF unit-width-narrow precision-integer sign-always	+0
-currency CHF narrow	currency/CHF unit-width-narrow precision-integer	5
-currency CHF narrow	currency/CHF unit-width-narrow precision-integer sign-always	+5
-currency CHF narrow	currency/CHF unit-width-narrow precision-integer	-5
-currency CHF narrow	currency/CHF unit-width-narrow precision-integer	1
-currency CHF narrow	currency/CHF unit-width-narrow .0	0.5
-currency CHF narrow	currency/CHF unit-width-narrow .00	1.50
-currency CHF narrow	currency/CHF unit-width-narrow .00	-1.50
-currency CHF narrow	currency/CHF unit-width-narrow precision-integer integer-width/*0000	0042
-currency CHF narrow	currency/CHF unit-width-narrow .00 integer-width/*0000	0042.10
-currency CHF narrow	currency/CHF unit-width-narrow precision-integer integer-width/*0000	1234
-currency CHF narrow	currency/CHF unit-width-narrow precision-integer integer-width/*00000	12345
-currency CHF narrow	currency/CHF unit-width-narrow .000 integer-width/*0000000	1234567.891
-currency CHF narrow	currency/CHF unit-width-narrow .0000 integer-width/*0000	-1234.5000
-currency CHF narrow	currency/CHF unit-width-narrow .00000	0.00120
-currency CHF narrow	currency/CHF unit-width-narrow precision-integer integer-width/*0000	1500
-currency CHF narrow	currency/CHF unit-width-narrow .000 integer-width/*000	999.995
-currency CHF narrow	currency/CHF unit-width-narrow .0000000	1e-7
-currency CHF narrow	currency/CHF unit-width-narrow precision-integer integer-width/*0000	1.5e3
-currency CHF narrow	currency/CHF unit-width-narrow .0 integer-width/*000000000000000000000000	123456789012345678901234.5
-currency CHF long	currency/CHF unit-width-full-name precision-integer	0
-currency CHF long	currency/CHF unit-width-full-name precision-integer	-0
-currency CHF long	currency/CHF unit-width-full-name precision-integer sign-always	+0
-currency CHF long	currency/CHF unit-width-full-name precision-integer	5
-currency CHF long	currency/CHF unit-width-full-name precision-integer sign-always	+5
-currency CHF long	currency/CHF unit-width-full-name precision-integer	-5
-currency CHF long	currency/CHF unit-width-full-name precision-integer	1
-currency CHF long	currency/CHF unit-width-full-name .0	0.5
-currency CHF long	currency/CHF unit-width-full-name .00	1.50
-currency CHF long	currency/CHF unit-width-full-name .00	-1.50
-currency CHF long	currency/CHF unit-width-full-name precision-integer integer-width/*0000	0042
-currency CHF long	currency/CHF unit-width-full-name .00 integer-width/*0000	0042.10
-currency CHF long	currency/CHF unit-width-full-name precision-integer integer-width/*0000	1234
-currency CHF long	currency/CHF unit-width-full-name precision-integer integer-width/*00000	12345
-currency CHF long	currency/CHF unit-width-full-name .000 integer-width/*0000000	1234567.891
-currency CHF long	currency/CHF unit-width-full-name .0000 integer-width/*0000	-1234.5000
-currency CHF long	currency/CHF unit-width-full-name .00000	0.00120
-currency CHF long	currency/CHF unit-width-full-name precision-integer integer-width/*0000	1500
-currency CHF long	currency/CHF unit-width-full-name .000 integer-width/*000	999.995
-currency CHF long	currency/CHF unit-width-full-name .0000000	1e-7
-currency CHF long	currency/CHF unit-width-full-name precision-integer integer-width/*0000	1.5e3
-currency CHF long	currency/CHF unit-width-full-name .0 integer-width/*000000000000000000000000	123456789012345678901234.5
+currency EUR short	currency/EUR	0
+currency EUR short	currency/EUR	-0
+currency EUR short	currency/EUR sign-always	+0
+currency EUR short	currency/EUR	5
+currency EUR short	currency/EUR sign-always	+5
+currency EUR short	currency/EUR	-5
+currency EUR short	currency/EUR	1
+currency EUR short	currency/EUR	0.5
+currency EUR short	currency/EUR	1.50
+currency EUR short	currency/EUR	-1.50
+currency EUR short	currency/EUR integer-width/*0000	0042
+currency EUR short	currency/EUR integer-width/*0000	0042.10
+currency EUR short	currency/EUR integer-width/*0000	1234
+currency EUR short	currency/EUR integer-width/*00000	12345
+currency EUR short	currency/EUR integer-width/*0000000	1234567.891
+currency EUR short	currency/EUR integer-width/*0000	-1234.5000
+currency EUR short	currency/EUR	0.00120
+currency EUR short	currency/EUR integer-width/*0000	1500
+currency EUR short	currency/EUR integer-width/*000	999.995
+currency EUR short	currency/EUR	1e-7
+currency EUR short	currency/EUR integer-width/*0000	1.5e3
+currency EUR short	currency/EUR integer-width/*000000000000000000000000	123456789012345678901234.5
+currency EUR narrow	currency/EUR unit-width-narrow	0
+currency EUR narrow	currency/EUR unit-width-narrow	-0
+currency EUR narrow	currency/EUR unit-width-narrow sign-always	+0
+currency EUR narrow	currency/EUR unit-width-narrow	5
+currency EUR narrow	currency/EUR unit-width-narrow sign-always	+5
+currency EUR narrow	currency/EUR unit-width-narrow	-5
+currency EUR narrow	currency/EUR unit-width-narrow	1
+currency EUR narrow	currency/EUR unit-width-narrow	0.5
+currency EUR narrow	currency/EUR unit-width-narrow	1.50
+currency EUR narrow	currency/EUR unit-width-narrow	-1.50
+currency EUR narrow	currency/EUR unit-width-narrow integer-width/*0000	0042
+currency EUR narrow	currency/EUR unit-width-narrow integer-width/*0000	0042.10
+currency EUR narrow	currency/EUR unit-width-narrow integer-width/*0000	1234
+currency EUR narrow	currency/EUR unit-width-narrow integer-width/*00000	12345
+currency EUR narrow	currency/EUR unit-width-narrow integer-width/*0000000	1234567.891
+currency EUR narrow	currency/EUR unit-width-narrow integer-width/*0000	-1234.5000
+currency EUR narrow	currency/EUR unit-width-narrow	0.00120
+currency EUR narrow	currency/EUR unit-width-narrow integer-width/*0000	1500
+currency EUR narrow	currency/EUR unit-width-narrow integer-width/*000	999.995
+currency EUR narrow	currency/EUR unit-width-narrow	1e-7
+currency EUR narrow	currency/EUR unit-width-narrow integer-width/*0000	1.5e3
+currency EUR narrow	currency/EUR unit-width-narrow integer-width/*000000000000000000000000	123456789012345678901234.5
+currency EUR long	currency/EUR unit-width-full-name	0
+currency EUR long	currency/EUR unit-width-full-name	-0
+currency EUR long	currency/EUR unit-width-full-name sign-always	+0
+currency EUR long	currency/EUR unit-width-full-name	5
+currency EUR long	currency/EUR unit-width-full-name sign-always	+5
+currency EUR long	currency/EUR unit-width-full-name	-5
+currency EUR long	currency/EUR unit-width-full-name	1
+currency EUR long	currency/EUR unit-width-full-name	0.5
+currency EUR long	currency/EUR unit-width-full-name	1.50
+currency EUR long	currency/EUR unit-width-full-name	-1.50
+currency EUR long	currency/EUR unit-width-full-name integer-width/*0000	0042
+currency EUR long	currency/EUR unit-width-full-name integer-width/*0000	0042.10
+currency EUR long	currency/EUR unit-width-full-name integer-width/*0000	1234
+currency EUR long	currency/EUR unit-width-full-name integer-width/*00000	12345
+currency EUR long	currency/EUR unit-width-full-name integer-width/*0000000	1234567.891
+currency EUR long	currency/EUR unit-width-full-name integer-width/*0000	-1234.5000
+currency EUR long	currency/EUR unit-width-full-name	0.00120
+currency EUR long	currency/EUR unit-width-full-name integer-width/*0000	1500
+currency EUR long	currency/EUR unit-width-full-name integer-width/*000	999.995
+currency EUR long	currency/EUR unit-width-full-name	1e-7
+currency EUR long	currency/EUR unit-width-full-name integer-width/*0000	1.5e3
+currency EUR long	currency/EUR unit-width-full-name integer-width/*000000000000000000000000	123456789012345678901234.5
+currency USD short	currency/USD	0
+currency USD short	currency/USD	-0
+currency USD short	currency/USD sign-always	+0
+currency USD short	currency/USD	5
+currency USD short	currency/USD sign-always	+5
+currency USD short	currency/USD	-5
+currency USD short	currency/USD	1
+currency USD short	currency/USD	0.5
+currency USD short	currency/USD	1.50
+currency USD short	currency/USD	-1.50
+currency USD short	currency/USD integer-width/*0000	0042
+currency USD short	currency/USD integer-width/*0000	0042.10
+currency USD short	currency/USD integer-width/*0000	1234
+currency USD short	currency/USD integer-width/*00000	12345
+currency USD short	currency/USD integer-width/*0000000	1234567.891
+currency USD short	currency/USD integer-width/*0000	-1234.5000
+currency USD short	currency/USD	0.00120
+currency USD short	currency/USD integer-width/*0000	1500
+currency USD short	currency/USD integer-width/*000	999.995
+currency USD short	currency/USD	1e-7
+currency USD short	currency/USD integer-width/*0000	1.5e3
+currency USD short	currency/USD integer-width/*000000000000000000000000	123456789012345678901234.5
+currency USD narrow	currency/USD unit-width-narrow	0
+currency USD narrow	currency/USD unit-width-narrow	-0
+currency USD narrow	currency/USD unit-width-narrow sign-always	+0
+currency USD narrow	currency/USD unit-width-narrow	5
+currency USD narrow	currency/USD unit-width-narrow sign-always	+5
+currency USD narrow	currency/USD unit-width-narrow	-5
+currency USD narrow	currency/USD unit-width-narrow	1
+currency USD narrow	currency/USD unit-width-narrow	0.5
+currency USD narrow	currency/USD unit-width-narrow	1.50
+currency USD narrow	currency/USD unit-width-narrow	-1.50
+currency USD narrow	currency/USD unit-width-narrow integer-width/*0000	0042
+currency USD narrow	currency/USD unit-width-narrow integer-width/*0000	0042.10
+currency USD narrow	currency/USD unit-width-narrow integer-width/*0000	1234
+currency USD narrow	currency/USD unit-width-narrow integer-width/*00000	12345
+currency USD narrow	currency/USD unit-width-narrow integer-width/*0000000	1234567.891
+currency USD narrow	currency/USD unit-width-narrow integer-width/*0000	-1234.5000
+currency USD narrow	currency/USD unit-width-narrow	0.00120
+currency USD narrow	currency/USD unit-width-narrow integer-width/*0000	1500
+currency USD narrow	currency/USD unit-width-narrow integer-width/*000	999.995
+currency USD narrow	currency/USD unit-width-narrow	1e-7
+currency USD narrow	currency/USD unit-width-narrow integer-width/*0000	1.5e3
+currency USD narrow	currency/USD unit-width-narrow integer-width/*000000000000000000000000	123456789012345678901234.5
+currency USD long	currency/USD unit-width-full-name	0
+currency USD long	currency/USD unit-width-full-name	-0
+currency USD long	currency/USD unit-width-full-name sign-always	+0
+currency USD long	currency/USD unit-width-full-name	5
+currency USD long	currency/USD unit-width-full-name sign-always	+5
+currency USD long	currency/USD unit-width-full-name	-5
+currency USD long	currency/USD unit-width-full-name	1
+currency USD long	currency/USD unit-width-full-name	0.5
+currency USD long	currency/USD unit-width-full-name	1.50
+currency USD long	currency/USD unit-width-full-name	-1.50
+currency USD long	currency/USD unit-width-full-name integer-width/*0000	0042
+currency USD long	currency/USD unit-width-full-name integer-width/*0000	0042.10
+currency USD long	currency/USD unit-width-full-name integer-width/*0000	1234
+currency USD long	currency/USD unit-width-full-name integer-width/*00000	12345
+currency USD long	currency/USD unit-width-full-name integer-width/*0000000	1234567.891
+currency USD long	currency/USD unit-width-full-name integer-width/*0000	-1234.5000
+currency USD long	currency/USD unit-width-full-name	0.00120
+currency USD long	currency/USD unit-width-full-name integer-width/*0000	1500
+currency USD long	currency/USD unit-width-full-name integer-width/*000	999.995
+currency USD long	currency/USD unit-width-full-name	1e-7
+currency USD long	currency/USD unit-width-full-name integer-width/*0000	1.5e3
+currency USD long	currency/USD unit-width-full-name integer-width/*000000000000000000000000	123456789012345678901234.5
+currency JPY short	currency/JPY	0
+currency JPY short	currency/JPY	-0
+currency JPY short	currency/JPY sign-always	+0
+currency JPY short	currency/JPY	5
+currency JPY short	currency/JPY sign-always	+5
+currency JPY short	currency/JPY	-5
+currency JPY short	currency/JPY	1
+currency JPY short	currency/JPY	0.5
+currency JPY short	currency/JPY	1.50
+currency JPY short	currency/JPY	-1.50
+currency JPY short	currency/JPY integer-width/*0000	0042
+currency JPY short	currency/JPY integer-width/*0000	0042.10
+currency JPY short	currency/JPY integer-width/*0000	1234
+currency JPY short	currency/JPY integer-width/*00000	12345
+currency JPY short	currency/JPY integer-width/*0000000	1234567.891
+currency JPY short	currency/JPY integer-width/*0000	-1234.5000
+currency JPY short	currency/JPY	0.00120
+currency JPY short	currency/JPY integer-width/*0000	1500
+currency JPY short	currency/JPY integer-width/*000	999.995
+currency JPY short	currency/JPY	1e-7
+currency JPY short	currency/JPY integer-width/*0000	1.5e3
+currency JPY short	currency/JPY integer-width/*000000000000000000000000	123456789012345678901234.5
+currency JPY narrow	currency/JPY unit-width-narrow	0
+currency JPY narrow	currency/JPY unit-width-narrow	-0
+currency JPY narrow	currency/JPY unit-width-narrow sign-always	+0
+currency JPY narrow	currency/JPY unit-width-narrow	5
+currency JPY narrow	currency/JPY unit-width-narrow sign-always	+5
+currency JPY narrow	currency/JPY unit-width-narrow	-5
+currency JPY narrow	currency/JPY unit-width-narrow	1
+currency JPY narrow	currency/JPY unit-width-narrow	0.5
+currency JPY narrow	currency/JPY unit-width-narrow	1.50
+currency JPY narrow	currency/JPY unit-width-narrow	-1.50
+currency JPY narrow	currency/JPY unit-width-narrow integer-width/*0000	0042
+currency JPY narrow	currency/JPY unit-width-narrow integer-width/*0000	0042.10
+currency JPY narrow	currency/JPY unit-width-narrow integer-width/*0000	1234
+currency JPY narrow	currency/JPY unit-width-narrow integer-width/*00000	12345
+currency JPY narrow	currency/JPY unit-width-narrow integer-width/*0000000	1234567.891
+currency JPY narrow	currency/JPY unit-width-narrow integer-width/*0000	-1234.5000
+currency JPY narrow	currency/JPY unit-width-narrow	0.00120
+currency JPY narrow	currency/JPY unit-width-narrow integer-width/*0000	1500
+currency JPY narrow	currency/JPY unit-width-narrow integer-width/*000	999.995
+currency JPY narrow	currency/JPY unit-width-narrow	1e-7
+currency JPY narrow	currency/JPY unit-width-narrow integer-width/*0000	1.5e3
+currency JPY narrow	currency/JPY unit-width-narrow integer-width/*000000000000000000000000	123456789012345678901234.5
+currency JPY long	currency/JPY unit-width-full-name	0
+currency JPY long	currency/JPY unit-width-full-name	-0
+currency JPY long	currency/JPY unit-width-full-name sign-always	+0
+currency JPY long	currency/JPY unit-width-full-name	5
+currency JPY long	currency/JPY unit-width-full-name sign-always	+5
+currency JPY long	currency/JPY unit-width-full-name	-5
+currency JPY long	currency/JPY unit-width-full-name	1
+currency JPY long	currency/JPY unit-width-full-name	0.5
+currency JPY long	currency/JPY unit-width-full-name	1.50
+currency JPY long	currency/JPY unit-width-full-name	-1.50
+currency JPY long	currency/JPY unit-width-full-name integer-width/*0000	0042
+currency JPY long	currency/JPY unit-width-full-name integer-width/*0000	0042.10
+currency JPY long	currency/JPY unit-width-full-name integer-width/*0000	1234
+currency JPY long	currency/JPY unit-width-full-name integer-width/*00000	12345
+currency JPY long	currency/JPY unit-width-full-name integer-width/*0000000	1234567.891
+currency JPY long	currency/JPY unit-width-full-name integer-width/*0000	-1234.5000
+currency JPY long	currency/JPY unit-width-full-name	0.00120
+currency JPY long	currency/JPY unit-width-full-name integer-width/*0000	1500
+currency JPY long	currency/JPY unit-width-full-name integer-width/*000	999.995
+currency JPY long	currency/JPY unit-width-full-name	1e-7
+currency JPY long	currency/JPY unit-width-full-name integer-width/*0000	1.5e3
+currency JPY long	currency/JPY unit-width-full-name integer-width/*000000000000000000000000	123456789012345678901234.5
+currency CHF short	currency/CHF	0
+currency CHF short	currency/CHF	-0
+currency CHF short	currency/CHF sign-always	+0
+currency CHF short	currency/CHF	5
+currency CHF short	currency/CHF sign-always	+5
+currency CHF short	currency/CHF	-5
+currency CHF short	currency/CHF	1
+currency CHF short	currency/CHF	0.5
+currency CHF short	currency/CHF	1.50
+currency CHF short	currency/CHF	-1.50
+currency CHF short	currency/CHF integer-width/*0000	0042
+currency CHF short	currency/CHF integer-width/*0000	0042.10
+currency CHF short	currency/CHF integer-width/*0000	1234
+currency CHF short	currency/CHF integer-width/*00000	12345
+currency CHF short	currency/CHF integer-width/*0000000	1234567.891
+currency CHF short	currency/CHF integer-width/*0000	-1234.5000
+currency CHF short	currency/CHF	0.00120
+currency CHF short	currency/CHF integer-width/*0000	1500
+currency CHF short	currency/CHF integer-width/*000	999.995
+currency CHF short	currency/CHF	1e-7
+currency CHF short	currency/CHF integer-width/*0000	1.5e3
+currency CHF short	currency/CHF integer-width/*000000000000000000000000	123456789012345678901234.5
+currency CHF narrow	currency/CHF unit-width-narrow	0
+currency CHF narrow	currency/CHF unit-width-narrow	-0
+currency CHF narrow	currency/CHF unit-width-narrow sign-always	+0
+currency CHF narrow	currency/CHF unit-width-narrow	5
+currency CHF narrow	currency/CHF unit-width-narrow sign-always	+5
+currency CHF narrow	currency/CHF unit-width-narrow	-5
+currency CHF narrow	currency/CHF unit-width-narrow	1
+currency CHF narrow	currency/CHF unit-width-narrow	0.5
+currency CHF narrow	currency/CHF unit-width-narrow	1.50
+currency CHF narrow	currency/CHF unit-width-narrow	-1.50
+currency CHF narrow	currency/CHF unit-width-narrow integer-width/*0000	0042
+currency CHF narrow	currency/CHF unit-width-narrow integer-width/*0000	0042.10
+currency CHF narrow	currency/CHF unit-width-narrow integer-width/*0000	1234
+currency CHF narrow	currency/CHF unit-width-narrow integer-width/*00000	12345
+currency CHF narrow	currency/CHF unit-width-narrow integer-width/*0000000	1234567.891
+currency CHF narrow	currency/CHF unit-width-narrow integer-width/*0000	-1234.5000
+currency CHF narrow	currency/CHF unit-width-narrow	0.00120
+currency CHF narrow	currency/CHF unit-width-narrow integer-width/*0000	1500
+currency CHF narrow	currency/CHF unit-width-narrow integer-width/*000	999.995
+currency CHF narrow	currency/CHF unit-width-narrow	1e-7
+currency CHF narrow	currency/CHF unit-width-narrow integer-width/*0000	1.5e3
+currency CHF narrow	currency/CHF unit-width-narrow integer-width/*000000000000000000000000	123456789012345678901234.5
+currency CHF long	currency/CHF unit-width-full-name	0
+currency CHF long	currency/CHF unit-width-full-name	-0
+currency CHF long	currency/CHF unit-width-full-name sign-always	+0
+currency CHF long	currency/CHF unit-width-full-name	5
+currency CHF long	currency/CHF unit-width-full-name sign-always	+5
+currency CHF long	currency/CHF unit-width-full-name	-5
+currency CHF long	currency/CHF unit-width-full-name	1
+currency CHF long	currency/CHF unit-width-full-name	0.5
+currency CHF long	currency/CHF unit-width-full-name	1.50
+currency CHF long	currency/CHF unit-width-full-name	-1.50
+currency CHF long	currency/CHF unit-width-full-name integer-width/*0000	0042
+currency CHF long	currency/CHF unit-width-full-name integer-width/*0000	0042.10
+currency CHF long	currency/CHF unit-width-full-name integer-width/*0000	1234
+currency CHF long	currency/CHF unit-width-full-name integer-width/*00000	12345
+currency CHF long	currency/CHF unit-width-full-name integer-width/*0000000	1234567.891
+currency CHF long	currency/CHF unit-width-full-name integer-width/*0000	-1234.5000
+currency CHF long	currency/CHF unit-width-full-name	0.00120
+currency CHF long	currency/CHF unit-width-full-name integer-width/*0000	1500
+currency CHF long	currency/CHF unit-width-full-name integer-width/*000	999.995
+currency CHF long	currency/CHF unit-width-full-name	1e-7
+currency CHF long	currency/CHF unit-width-full-name integer-width/*0000	1.5e3
+currency CHF long	currency/CHF unit-width-full-name integer-width/*000000000000000000000000	123456789012345678901234.5
 units meter short	measure-unit/length-meter precision-integer	0
 units meter short	measure-unit/length-meter precision-integer	-0
 units meter short	measure-unit/length-meter precision-integer sign-always	+0
@@ -901,30 +901,30 @@ range compact long	compact-long | compact-long	-5..5
 range compact long	compact-long | compact-long	1234..12345
 range compact long	compact-long | compact-long	-0..0
 range compact long	compact-long | compact-long	1500..2500000
-range currency EUR short	currency/EUR precision-integer | currency/EUR precision-integer	1..5
-range currency EUR short	currency/EUR .00 | currency/EUR precision-integer	1.50..2
-range currency EUR short	currency/EUR precision-integer | currency/EUR precision-integer	5..5
-range currency EUR short	currency/EUR precision-integer | currency/EUR .0	5..5.0
-range currency EUR short	currency/EUR precision-integer integer-width/*0000 | currency/EUR precision-integer	0042..7
-range currency EUR short	currency/EUR precision-integer | currency/EUR precision-integer	-5..5
-range currency EUR short	currency/EUR precision-integer integer-width/*0000 | currency/EUR precision-integer integer-width/*00000	1234..12345
-range currency EUR short	currency/EUR precision-integer | currency/EUR precision-integer	-0..0
-range currency EUR short	currency/EUR precision-integer integer-width/*0000 | currency/EUR precision-integer integer-width/*0000000	1500..2500000
-range currency USD long	currency/USD unit-width-full-name precision-integer | currency/USD unit-width-full-name precision-integer	1..5
-range currency USD long	currency/USD unit-width-full-name .00 | currency/USD unit-width-full-name precision-integer	1.50..2
-range currency USD long	currency/USD unit-width-full-name precision-integer | currency/USD unit-width-full-name precision-integer	5..5
-range currency USD long	currency/USD unit-width-full-name precision-integer | currency/USD unit-width-full-name .0	5..5.0
-range currency USD long	currency/USD unit-width-full-name precision-integer integer-width/*0000 | currency/USD unit-width-full-name precision-integer	0042..7
-range currency USD long	currency/USD unit-width-full-name precision-integer | currency/USD unit-width-full-name precision-integer	-5..5
-range currency USD long	currency/USD unit-width-full-name precision-integer integer-width/*0000 | currency/USD unit-width-full-name precision-integer integer-width/*00000	1234..12345
-range currency USD long	currency/USD unit-width-full-name precision-integer | currency/USD unit-width-full-name precision-integer	-0..0
-range currency USD long	currency/USD unit-width-full-name precision-integer integer-width/*0000 | currency/USD unit-width-full-name precision-integer integer-width/*0000000	1500..2500000
-range currency JPY narrow	currency/JPY unit-width-narrow precision-integer | currency/JPY unit-width-narrow precision-integer	1..5
-range currency JPY narrow	currency/JPY unit-width-narrow .00 | currency/JPY unit-width-narrow precision-integer	1.50..2
-range currency JPY narrow	currency/JPY unit-width-narrow precision-integer | currency/JPY unit-width-narrow precision-integer	5..5
-range currency JPY narrow	currency/JPY unit-width-narrow precision-integer | currency/JPY unit-width-narrow .0	5..5.0
-range currency JPY narrow	currency/JPY unit-width-narrow precision-integer integer-width/*0000 | currency/JPY unit-width-narrow precision-integer	0042..7
-range currency JPY narrow	currency/JPY unit-width-narrow precision-integer | currency/JPY unit-width-narrow precision-integer	-5..5
-range currency JPY narrow	currency/JPY unit-width-narrow precision-integer integer-width/*0000 | currency/JPY unit-width-narrow precision-integer integer-width/*00000	1234..12345
-range currency JPY narrow	currency/JPY unit-width-narrow precision-integer | currency/JPY unit-width-narrow precision-integer	-0..0
-range currency JPY narrow	currency/JPY unit-width-narrow precision-integer integer-width/*0000 | currency/JPY unit-width-narrow precision-integer integer-width/*0000000	1500..2500000
+range currency EUR short	currency/EUR | currency/EUR	1..5
+range currency EUR short	currency/EUR | currency/EUR	1.50..2
+range currency EUR short	currency/EUR | currency/EUR	5..5
+range currency EUR short	currency/EUR | currency/EUR	5..5.0
+range currency EUR short	currency/EUR integer-width/*0000 | currency/EUR	0042..7
+range currency EUR short	currency/EUR | currency/EUR	-5..5
+range currency EUR short	currency/EUR integer-width/*0000 | currency/EUR integer-width/*00000	1234..12345
+range currency EUR short	currency/EUR | currency/EUR	-0..0
+range currency EUR short	currency/EUR integer-width/*0000 | currency/EUR integer-width/*0000000	1500..2500000
+range currency USD long	currency/USD unit-width-full-name | currency/USD unit-width-full-name	1..5
+range currency USD long	currency/USD unit-width-full-name | currency/USD unit-width-full-name	1.50..2
+range currency USD long	currency/USD unit-width-full-name | currency/USD unit-width-full-name	5..5
+range currency USD long	currency/USD unit-width-full-name | currency/USD unit-width-full-name	5..5.0
+range currency USD long	currency/USD unit-width-full-name integer-width/*0000 | currency/USD unit-width-full-name	0042..7
+range currency USD long	currency/USD unit-width-full-name | currency/USD unit-width-full-name	-5..5
+range currency USD long	currency/USD unit-width-full-name integer-width/*0000 | currency/USD unit-width-full-name integer-width/*00000	1234..12345
+range currency USD long	currency/USD unit-width-full-name | currency/USD unit-width-full-name	-0..0
+range currency USD long	currency/USD unit-width-full-name integer-width/*0000 | currency/USD unit-width-full-name integer-width/*0000000	1500..2500000
+range currency JPY narrow	currency/JPY unit-width-narrow | currency/JPY unit-width-narrow	1..5
+range currency JPY narrow	currency/JPY unit-width-narrow | currency/JPY unit-width-narrow	1.50..2
+range currency JPY narrow	currency/JPY unit-width-narrow | currency/JPY unit-width-narrow	5..5
+range currency JPY narrow	currency/JPY unit-width-narrow | currency/JPY unit-width-narrow	5..5.0
+range currency JPY narrow	currency/JPY unit-width-narrow integer-width/*0000 | currency/JPY unit-width-narrow	0042..7
+range currency JPY narrow	currency/JPY unit-width-narrow | currency/JPY unit-width-narrow	-5..5
+range currency JPY narrow	currency/JPY unit-width-narrow integer-width/*0000 | currency/JPY unit-width-narrow integer-width/*00000	1234..12345
+range currency JPY narrow	currency/JPY unit-width-narrow | currency/JPY unit-width-narrow	-0..0
+range currency JPY narrow	currency/JPY unit-width-narrow integer-width/*0000 | currency/JPY unit-width-narrow integer-width/*0000000	1500..2500000

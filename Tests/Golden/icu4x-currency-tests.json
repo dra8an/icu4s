@@ -1,0 +1,596 @@
+[
+{
+"test": "test_en_us",
+"kind": "symbol",
+"locale": "en-US",
+"currency": "USD",
+"accounting": false,
+"value": "12345.67",
+"expected": "$12,345.67"
+},
+{
+"test": "test_en_us",
+"kind": "symbol",
+"locale": "en-US",
+"currency": "USD",
+"accounting": true,
+"value": "12345.67",
+"expected": "$12,345.67"
+},
+{
+"test": "test_en_us",
+"kind": "symbol",
+"locale": "en-US",
+"currency": "USD",
+"accounting": false,
+"value": "-12345.67",
+"expected": "-$12,345.67"
+},
+{
+"test": "test_en_us",
+"kind": "symbol",
+"locale": "en-US",
+"currency": "USD",
+"accounting": true,
+"value": "-12345.67",
+"expected": "($12,345.67)"
+},
+{
+"test": "test_en_us",
+"kind": "symbol",
+"locale": "en-US",
+"currency": "USD",
+"accounting": false,
+"value": "123",
+"expected": "$123.00"
+},
+{
+"test": "test_en_us",
+"kind": "symbol",
+"locale": "en-US",
+"currency": "USD",
+"accounting": false,
+"value": "123.4567",
+"expected": "$123.46"
+},
+{
+"test": "test_en_us",
+"kind": "symbol_narrow",
+"locale": "en-US",
+"currency": "USD",
+"accounting": false,
+"value": "12345.67",
+"expected": "$12,345.67"
+},
+{
+"test": "test_en_us",
+"kind": "symbol_narrow",
+"locale": "en-US",
+"currency": "USD",
+"accounting": true,
+"value": "12345.67",
+"expected": "$12,345.67"
+},
+{
+"test": "test_en_us",
+"kind": "symbol_narrow",
+"locale": "en-US",
+"currency": "USD",
+"accounting": false,
+"value": "-12345.67",
+"expected": "-$12,345.67"
+},
+{
+"test": "test_en_us",
+"kind": "symbol_narrow",
+"locale": "en-US",
+"currency": "USD",
+"accounting": true,
+"value": "-12345.67",
+"expected": "($12,345.67)"
+},
+{
+"test": "test_en_us",
+"kind": "symbol_narrow",
+"locale": "en-US",
+"currency": "USD",
+"accounting": false,
+"value": "123",
+"expected": "$123.00"
+},
+{
+"test": "test_en_us",
+"kind": "symbol_narrow",
+"locale": "en-US",
+"currency": "USD",
+"accounting": false,
+"value": "123.4567",
+"expected": "$123.46"
+},
+{
+"test": "test_en_us",
+"kind": "name",
+"locale": "en-US",
+"currency": "USD",
+"accounting": false,
+"value": "12345.67",
+"expected": "12,345.67 US dollars"
+},
+{
+"test": "test_en_us",
+"kind": "name",
+"locale": "en-US",
+"currency": "USD",
+"accounting": false,
+"value": "-12345.67",
+"expected": "-12,345.67 US dollars"
+},
+{
+"test": "test_en_us",
+"kind": "name",
+"locale": "en-US",
+"currency": "USD",
+"accounting": false,
+"value": "123",
+"expected": "123.00 US dollars"
+},
+{
+"test": "test_en_us",
+"kind": "name",
+"locale": "en-US",
+"currency": "USD",
+"accounting": false,
+"value": "123.4567",
+"expected": "123.46 US dollars"
+},
+{
+"test": "test_pt_pt_escudo",
+"kind": "symbol",
+"locale": "pt-PT",
+"currency": "PTE",
+"accounting": false,
+"value": "12345.67",
+"expected": "12,345$67"
+},
+{
+"test": "test_pt_pt_escudo",
+"kind": "symbol_narrow",
+"locale": "pt-PT",
+"currency": "PTE",
+"accounting": false,
+"value": "12345.67",
+"expected": "12,345$67"
+},
+{
+"test": "test_pt_pt_escudo",
+"kind": "code",
+"locale": "pt-PT",
+"currency": "PTE",
+"accounting": false,
+"value": "12345.67",
+"expected": "12,345$67 PTE"
+},
+{
+"test": "test_pt_pt_escudo",
+"kind": "name",
+"locale": "pt-PT",
+"currency": "PTE",
+"accounting": false,
+"value": "12345.67",
+"expected": "12,345$67 escudos portugueses"
+},
+{
+"test": "test_pt_pt_escudo",
+"kind": "no_currency",
+"locale": "pt-PT",
+"currency": "PTE",
+"accounting": false,
+"value": "12345.67",
+"expected": "12,345$67"
+},
+{
+"test": "test_pt_pt_escudo",
+"kind": "symbol",
+"locale": "pt-PT",
+"currency": "EUR",
+"accounting": false,
+"value": "12345.67",
+"expected": "12 345,67 €"
+},
+{
+"test": "test_fr_fr",
+"kind": "symbol",
+"locale": "fr-FR",
+"currency": "EUR",
+"accounting": false,
+"value": "12345.67",
+"expected": "12 345,67 €"
+},
+{
+"test": "test_fr_fr",
+"kind": "symbol",
+"locale": "fr-FR",
+"currency": "EUR",
+"accounting": false,
+"value": "-12345.67",
+"expected": "-12 345,67 €"
+},
+{
+"test": "test_fr_fr",
+"kind": "symbol_narrow",
+"locale": "fr-FR",
+"currency": "EUR",
+"accounting": false,
+"value": "12345.67",
+"expected": "12 345,67 €"
+},
+{
+"test": "test_fr_fr",
+"kind": "symbol_narrow",
+"locale": "fr-FR",
+"currency": "EUR",
+"accounting": false,
+"value": "-12345.67",
+"expected": "-12 345,67 €"
+},
+{
+"test": "test_fr_fr",
+"kind": "name",
+"locale": "fr-FR",
+"currency": "EUR",
+"accounting": false,
+"value": "12345.67",
+"expected": "12 345,67 euros"
+},
+{
+"test": "test_fr_fr",
+"kind": "name",
+"locale": "fr-FR",
+"currency": "EUR",
+"accounting": false,
+"value": "-12345.67",
+"expected": "-12 345,67 euros"
+},
+{
+"test": "test_ar_eg",
+"kind": "symbol",
+"locale": "ar-EG",
+"currency": "EGP",
+"accounting": false,
+"value": "12345.67",
+"expected": "‏١٢٬٣٤٥٫٦٧ ج.م.‏"
+},
+{
+"test": "test_ar_eg",
+"kind": "symbol",
+"locale": "ar-EG",
+"currency": "EGP",
+"accounting": false,
+"value": "-12345.67",
+"expected": "؜-‏١٢٬٣٤٥٫٦٧ ج.م.‏"
+},
+{
+"test": "test_ar_eg",
+"kind": "symbol_narrow",
+"locale": "ar-EG",
+"currency": "EGP",
+"accounting": false,
+"value": "12345.67",
+"expected": "‏١٢٬٣٤٥٫٦٧ E£"
+},
+{
+"test": "test_ar_eg",
+"kind": "symbol_narrow",
+"locale": "ar-EG",
+"currency": "EGP",
+"accounting": false,
+"value": "-12345.67",
+"expected": "؜-‏١٢٬٣٤٥٫٦٧ E£"
+},
+{
+"test": "test_ar_eg",
+"kind": "name",
+"locale": "ar-EG",
+"currency": "EGP",
+"accounting": false,
+"value": "12345.67",
+"expected": "١٢٬٣٤٥٫٦٧ جنيه مصري"
+},
+{
+"test": "test_ar_eg",
+"kind": "name",
+"locale": "ar-EG",
+"currency": "EGP",
+"accounting": false,
+"value": "-12345.67",
+"expected": "؜-١٢٬٣٤٥٫٦٧ جنيه مصري"
+},
+{
+"test": "test_usd_in_fr_fr",
+"kind": "symbol",
+"locale": "fr-FR",
+"currency": "USD",
+"accounting": false,
+"value": "12345.67",
+"expected": "12 345,67 $US"
+},
+{
+"test": "test_usd_in_fr_fr",
+"kind": "symbol_narrow",
+"locale": "fr-FR",
+"currency": "USD",
+"accounting": false,
+"value": "12345.67",
+"expected": "12 345,67 $"
+},
+{
+"test": "test_explicit_negative_pattern",
+"kind": "symbol",
+"locale": "ar-EG-u-nu-latn",
+"currency": "EGP",
+"accounting": false,
+"value": "-12345.67",
+"expected": "‏‎-12,345.67 ج.م.‏"
+},
+{
+"test": "test_explicit_negative_pattern",
+"kind": "symbol",
+"locale": "de-CH",
+"currency": "CHF",
+"accounting": false,
+"value": "-12345.67",
+"expected": "CHF-12'345.67"
+},
+{
+"test": "test_numbering_system_override",
+"kind": "symbol",
+"locale": "ar-EG",
+"currency": "EGP",
+"accounting": false,
+"value": "12345.67",
+"expected": "‏١٢٬٣٤٥٫٦٧ ج.م.‏"
+},
+{
+"test": "test_numbering_system_override",
+"kind": "symbol",
+"locale": "ar-EG-u-nu-latn",
+"currency": "EGP",
+"accounting": false,
+"value": "12345.67",
+"expected": "‏12,345.67 ج.م.‏"
+},
+{
+"test": "test_numbering_system_override",
+"kind": "symbol_narrow",
+"locale": "ar-EG",
+"currency": "EGP",
+"accounting": false,
+"value": "12345.67",
+"expected": "‏١٢٬٣٤٥٫٦٧ E£"
+},
+{
+"test": "test_numbering_system_override",
+"kind": "symbol_narrow",
+"locale": "ar-EG-u-nu-latn",
+"currency": "EGP",
+"accounting": false,
+"value": "12345.67",
+"expected": "‏12,345.67 E£"
+},
+{
+"test": "test_numbering_system_override",
+"kind": "name",
+"locale": "ar-EG",
+"currency": "EGP",
+"accounting": false,
+"value": "12345.67",
+"expected": "١٢٬٣٤٥٫٦٧ جنيه مصري"
+},
+{
+"test": "test_numbering_system_override",
+"kind": "name",
+"locale": "ar-EG-u-nu-latn",
+"currency": "EGP",
+"accounting": false,
+"value": "12345.67",
+"expected": "12,345.67 جنيه مصري"
+},
+{
+"test": "test_en_us_cad",
+"kind": "symbol",
+"locale": "en-US",
+"currency": "CAD",
+"accounting": false,
+"value": "12345.67",
+"expected": "CA$12,345.67"
+},
+{
+"test": "test_en_us_cad",
+"kind": "symbol_narrow",
+"locale": "en-US",
+"currency": "CAD",
+"accounting": false,
+"value": "12345.67",
+"expected": "$12,345.67"
+},
+{
+"test": "test_code",
+"kind": "code",
+"locale": "en-US",
+"currency": "USD",
+"accounting": false,
+"value": "12345.67",
+"expected": "USD 12,345.67"
+},
+{
+"test": "test_code",
+"kind": "code",
+"locale": "en-US",
+"currency": "USD",
+"accounting": true,
+"value": "12345.67",
+"expected": "USD 12,345.67"
+},
+{
+"test": "test_code",
+"kind": "code",
+"locale": "en-US",
+"currency": "USD",
+"accounting": false,
+"value": "-12345.67",
+"expected": "-USD 12,345.67"
+},
+{
+"test": "test_code",
+"kind": "code",
+"locale": "en-US",
+"currency": "USD",
+"accounting": true,
+"value": "-12345.67",
+"expected": "(USD 12,345.67)"
+},
+{
+"test": "test_code",
+"kind": "code",
+"locale": "fr-FR",
+"currency": "EUR",
+"accounting": false,
+"value": "12345.67",
+"expected": "12 345,67 EUR"
+},
+{
+"test": "test_name_fallback_to_iso_code_name",
+"kind": "name",
+"locale": "en-US",
+"currency": "XYZ",
+"accounting": false,
+"value": "12345.67",
+"expected": "12,345.67 XYZ"
+},
+{
+"test": "test_symbol_fallback_to_iso_code_symbol",
+"kind": "symbol",
+"locale": "en-US",
+"currency": "XYZ",
+"accounting": false,
+"value": "12345.67",
+"expected": "XYZ 12,345.67"
+},
+{
+"test": "test_symbol_fallback_to_iso_code_symbol",
+"kind": "symbol_narrow",
+"locale": "en-US",
+"currency": "XYZ",
+"accounting": false,
+"value": "12345.67",
+"expected": "XYZ 12,345.67"
+},
+{
+"test": "test_jpy",
+"kind": "symbol",
+"locale": "en-US",
+"currency": "JPY",
+"accounting": false,
+"value": "12345.67",
+"expected": "¥12,346"
+},
+{
+"test": "test_jpy",
+"kind": "symbol_narrow",
+"locale": "en-US",
+"currency": "JPY",
+"accounting": false,
+"value": "12345.67",
+"expected": "¥12,346"
+},
+{
+"test": "test_jpy",
+"kind": "name",
+"locale": "en-US",
+"currency": "JPY",
+"accounting": false,
+"value": "12345.67",
+"expected": "12,346 Japanese yen"
+},
+{
+"test": "test_no_currency",
+"kind": "no_currency",
+"locale": "en-US",
+"currency": "USD",
+"accounting": false,
+"value": "12345.67",
+"expected": "12,345.67"
+},
+{
+"test": "test_no_currency",
+"kind": "no_currency",
+"locale": "en-US",
+"currency": "USD",
+"accounting": false,
+"value": "-12345.67",
+"expected": "-12,345.67"
+},
+{
+"test": "test_no_currency",
+"kind": "no_currency",
+"locale": "en-US",
+"currency": "USD",
+"accounting": true,
+"value": "-12345.67",
+"expected": "(12,345.67)"
+},
+{
+"test": "test_no_currency",
+"kind": "no_currency",
+"locale": "en-US",
+"currency": "USD",
+"accounting": false,
+"value": "123",
+"expected": "123.00"
+},
+{
+"test": "test_no_currency",
+"kind": "no_currency",
+"locale": "en-US",
+"currency": "JPY",
+"accounting": false,
+"value": "12345.67",
+"expected": "12,346"
+},
+{
+"test": "test_no_currency",
+"kind": "no_currency",
+"locale": "en-US",
+"currency": "BHD",
+"accounting": false,
+"value": "12345.67",
+"expected": "12,345.670"
+},
+{
+"test": "test_no_currency",
+"kind": "no_currency",
+"locale": "fr-FR",
+"currency": "EUR",
+"accounting": false,
+"value": "12345.67",
+"expected": "12 345,67"
+},
+{
+"test": "test_no_currency",
+"kind": "no_currency",
+"locale": "ar-EG",
+"currency": "EGP",
+"accounting": false,
+"value": "12345.67",
+"expected": "١٢٬٣٤٥٫٦٧"
+},
+{
+"test": "test_no_currency",
+"kind": "no_currency",
+"locale": "ar-EG",
+"currency": "EGP",
+"accounting": true,
+"value": "-12345.67",
+"expected": "؜-١٢٬٣٤٥٫٦٧"
+}
+]

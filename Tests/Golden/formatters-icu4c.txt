@@ -262,138 +262,138 @@ ar	compact long	999.995	1 ألف
 ar	compact long	1e-7	0.0000001
 ar	compact long	1.5e3	1.5 ألف
 ar	compact long	123456789012345678901234.5	123,456,789,012 ترليون
-ar	currency EUR short	0	‏0 €
-ar	currency EUR short	-0	‏‎-0 €
-ar	currency EUR short	+0	‏‎+0 €
-ar	currency EUR short	5	‏5 €
-ar	currency EUR short	+5	‏‎+5 €
-ar	currency EUR short	-5	‏‎-5 €
-ar	currency EUR short	1	‏1 €
-ar	currency EUR short	0.5	‏0.5 €
+ar	currency EUR short	0	‏0.00 €
+ar	currency EUR short	-0	‏‎-0.00 €
+ar	currency EUR short	+0	‏‎+0.00 €
+ar	currency EUR short	5	‏5.00 €
+ar	currency EUR short	+5	‏‎+5.00 €
+ar	currency EUR short	-5	‏‎-5.00 €
+ar	currency EUR short	1	‏1.00 €
+ar	currency EUR short	0.5	‏0.50 €
 ar	currency EUR short	1.50	‏1.50 €
 ar	currency EUR short	-1.50	‏‎-1.50 €
-ar	currency EUR short	0042	‏0,042 €
+ar	currency EUR short	0042	‏0,042.00 €
 ar	currency EUR short	0042.10	‏0,042.10 €
-ar	currency EUR short	1234	‏1,234 €
-ar	currency EUR short	12345	‏12,345 €
-ar	currency EUR short	1234567.891	‏1,234,567.891 €
-ar	currency EUR short	-1234.5000	‏‎-1,234.5000 €
-ar	currency EUR short	0.00120	‏0.00120 €
-ar	currency EUR short	1500	‏1,500 €
-ar	currency EUR short	999.995	‏999.995 €
-ar	currency EUR short	1e-7	‏0.0000001 €
-ar	currency EUR short	1.5e3	‏1,500 €
-ar	currency EUR short	123456789012345678901234.5	‏123,456,789,012,345,678,901,234.5 €
-ar	currency EUR narrow	0	‏0 €
-ar	currency EUR narrow	-0	‏‎-0 €
-ar	currency EUR narrow	+0	‏‎+0 €
-ar	currency EUR narrow	5	‏5 €
-ar	currency EUR narrow	+5	‏‎+5 €
-ar	currency EUR narrow	-5	‏‎-5 €
-ar	currency EUR narrow	1	‏1 €
-ar	currency EUR narrow	0.5	‏0.5 €
+ar	currency EUR short	1234	‏1,234.00 €
+ar	currency EUR short	12345	‏12,345.00 €
+ar	currency EUR short	1234567.891	‏1,234,567.89 €
+ar	currency EUR short	-1234.5000	‏‎-1,234.50 €
+ar	currency EUR short	0.00120	‏0.00 €
+ar	currency EUR short	1500	‏1,500.00 €
+ar	currency EUR short	999.995	‏1,000.00 €
+ar	currency EUR short	1e-7	‏0.00 €
+ar	currency EUR short	1.5e3	‏1,500.00 €
+ar	currency EUR short	123456789012345678901234.5	‏123,456,789,012,345,678,901,234.50 €
+ar	currency EUR narrow	0	‏0.00 €
+ar	currency EUR narrow	-0	‏‎-0.00 €
+ar	currency EUR narrow	+0	‏‎+0.00 €
+ar	currency EUR narrow	5	‏5.00 €
+ar	currency EUR narrow	+5	‏‎+5.00 €
+ar	currency EUR narrow	-5	‏‎-5.00 €
+ar	currency EUR narrow	1	‏1.00 €
+ar	currency EUR narrow	0.5	‏0.50 €
 ar	currency EUR narrow	1.50	‏1.50 €
 ar	currency EUR narrow	-1.50	‏‎-1.50 €
-ar	currency EUR narrow	0042	‏0,042 €
+ar	currency EUR narrow	0042	‏0,042.00 €
 ar	currency EUR narrow	0042.10	‏0,042.10 €
-ar	currency EUR narrow	1234	‏1,234 €
-ar	currency EUR narrow	12345	‏12,345 €
-ar	currency EUR narrow	1234567.891	‏1,234,567.891 €
-ar	currency EUR narrow	-1234.5000	‏‎-1,234.5000 €
-ar	currency EUR narrow	0.00120	‏0.00120 €
-ar	currency EUR narrow	1500	‏1,500 €
-ar	currency EUR narrow	999.995	‏999.995 €
-ar	currency EUR narrow	1e-7	‏0.0000001 €
-ar	currency EUR narrow	1.5e3	‏1,500 €
-ar	currency EUR narrow	123456789012345678901234.5	‏123,456,789,012,345,678,901,234.5 €
-ar	currency EUR long	0	0 يورو
-ar	currency EUR long	-0	‎-0 يورو
-ar	currency EUR long	+0	‎+0 يورو
-ar	currency EUR long	5	5 يورو
-ar	currency EUR long	+5	‎+5 يورو
-ar	currency EUR long	-5	‎-5 يورو
-ar	currency EUR long	1	1 يورو
-ar	currency EUR long	0.5	0.5 يورو
+ar	currency EUR narrow	1234	‏1,234.00 €
+ar	currency EUR narrow	12345	‏12,345.00 €
+ar	currency EUR narrow	1234567.891	‏1,234,567.89 €
+ar	currency EUR narrow	-1234.5000	‏‎-1,234.50 €
+ar	currency EUR narrow	0.00120	‏0.00 €
+ar	currency EUR narrow	1500	‏1,500.00 €
+ar	currency EUR narrow	999.995	‏1,000.00 €
+ar	currency EUR narrow	1e-7	‏0.00 €
+ar	currency EUR narrow	1.5e3	‏1,500.00 €
+ar	currency EUR narrow	123456789012345678901234.5	‏123,456,789,012,345,678,901,234.50 €
+ar	currency EUR long	0	0.00 يورو
+ar	currency EUR long	-0	‎-0.00 يورو
+ar	currency EUR long	+0	‎+0.00 يورو
+ar	currency EUR long	5	5.00 يورو
+ar	currency EUR long	+5	‎+5.00 يورو
+ar	currency EUR long	-5	‎-5.00 يورو
+ar	currency EUR long	1	1.00 يورو
+ar	currency EUR long	0.5	0.50 يورو
 ar	currency EUR long	1.50	1.50 يورو
 ar	currency EUR long	-1.50	‎-1.50 يورو
-ar	currency EUR long	0042	0,042 يورو
+ar	currency EUR long	0042	0,042.00 يورو
 ar	currency EUR long	0042.10	0,042.10 يورو
-ar	currency EUR long	1234	1,234 يورو
-ar	currency EUR long	12345	12,345 يورو
-ar	currency EUR long	1234567.891	1,234,567.891 يورو
-ar	currency EUR long	-1234.5000	‎-1,234.5000 يورو
-ar	currency EUR long	0.00120	0.00120 يورو
-ar	currency EUR long	1500	1,500 يورو
-ar	currency EUR long	999.995	999.995 يورو
-ar	currency EUR long	1e-7	0.0000001 يورو
-ar	currency EUR long	1.5e3	1,500 يورو
-ar	currency EUR long	123456789012345678901234.5	123,456,789,012,345,678,901,234.5 يورو
-ar	currency USD short	0	‏0 US$
-ar	currency USD short	-0	‏‎-0 US$
-ar	currency USD short	+0	‏‎+0 US$
-ar	currency USD short	5	‏5 US$
-ar	currency USD short	+5	‏‎+5 US$
-ar	currency USD short	-5	‏‎-5 US$
-ar	currency USD short	1	‏1 US$
-ar	currency USD short	0.5	‏0.5 US$
+ar	currency EUR long	1234	1,234.00 يورو
+ar	currency EUR long	12345	12,345.00 يورو
+ar	currency EUR long	1234567.891	1,234,567.89 يورو
+ar	currency EUR long	-1234.5000	‎-1,234.50 يورو
+ar	currency EUR long	0.00120	0.00 يورو
+ar	currency EUR long	1500	1,500.00 يورو
+ar	currency EUR long	999.995	1,000.00 يورو
+ar	currency EUR long	1e-7	0.00 يورو
+ar	currency EUR long	1.5e3	1,500.00 يورو
+ar	currency EUR long	123456789012345678901234.5	123,456,789,012,345,678,901,234.50 يورو
+ar	currency USD short	0	‏0.00 US$
+ar	currency USD short	-0	‏‎-0.00 US$
+ar	currency USD short	+0	‏‎+0.00 US$
+ar	currency USD short	5	‏5.00 US$
+ar	currency USD short	+5	‏‎+5.00 US$
+ar	currency USD short	-5	‏‎-5.00 US$
+ar	currency USD short	1	‏1.00 US$
+ar	currency USD short	0.5	‏0.50 US$
 ar	currency USD short	1.50	‏1.50 US$
 ar	currency USD short	-1.50	‏‎-1.50 US$
-ar	currency USD short	0042	‏0,042 US$
+ar	currency USD short	0042	‏0,042.00 US$
 ar	currency USD short	0042.10	‏0,042.10 US$
-ar	currency USD short	1234	‏1,234 US$
-ar	currency USD short	12345	‏12,345 US$
-ar	currency USD short	1234567.891	‏1,234,567.891 US$
-ar	currency USD short	-1234.5000	‏‎-1,234.5000 US$
-ar	currency USD short	0.00120	‏0.00120 US$
-ar	currency USD short	1500	‏1,500 US$
-ar	currency USD short	999.995	‏999.995 US$
-ar	currency USD short	1e-7	‏0.0000001 US$
-ar	currency USD short	1.5e3	‏1,500 US$
-ar	currency USD short	123456789012345678901234.5	‏123,456,789,012,345,678,901,234.5 US$
-ar	currency USD narrow	0	‏0 US$
-ar	currency USD narrow	-0	‏‎-0 US$
-ar	currency USD narrow	+0	‏‎+0 US$
-ar	currency USD narrow	5	‏5 US$
-ar	currency USD narrow	+5	‏‎+5 US$
-ar	currency USD narrow	-5	‏‎-5 US$
-ar	currency USD narrow	1	‏1 US$
-ar	currency USD narrow	0.5	‏0.5 US$
+ar	currency USD short	1234	‏1,234.00 US$
+ar	currency USD short	12345	‏12,345.00 US$
+ar	currency USD short	1234567.891	‏1,234,567.89 US$
+ar	currency USD short	-1234.5000	‏‎-1,234.50 US$
+ar	currency USD short	0.00120	‏0.00 US$
+ar	currency USD short	1500	‏1,500.00 US$
+ar	currency USD short	999.995	‏1,000.00 US$
+ar	currency USD short	1e-7	‏0.00 US$
+ar	currency USD short	1.5e3	‏1,500.00 US$
+ar	currency USD short	123456789012345678901234.5	‏123,456,789,012,345,678,901,234.50 US$
+ar	currency USD narrow	0	‏0.00 US$
+ar	currency USD narrow	-0	‏‎-0.00 US$
+ar	currency USD narrow	+0	‏‎+0.00 US$
+ar	currency USD narrow	5	‏5.00 US$
+ar	currency USD narrow	+5	‏‎+5.00 US$
+ar	currency USD narrow	-5	‏‎-5.00 US$
+ar	currency USD narrow	1	‏1.00 US$
+ar	currency USD narrow	0.5	‏0.50 US$
 ar	currency USD narrow	1.50	‏1.50 US$
 ar	currency USD narrow	-1.50	‏‎-1.50 US$
-ar	currency USD narrow	0042	‏0,042 US$
+ar	currency USD narrow	0042	‏0,042.00 US$
 ar	currency USD narrow	0042.10	‏0,042.10 US$
-ar	currency USD narrow	1234	‏1,234 US$
-ar	currency USD narrow	12345	‏12,345 US$
-ar	currency USD narrow	1234567.891	‏1,234,567.891 US$
-ar	currency USD narrow	-1234.5000	‏‎-1,234.5000 US$
-ar	currency USD narrow	0.00120	‏0.00120 US$
-ar	currency USD narrow	1500	‏1,500 US$
-ar	currency USD narrow	999.995	‏999.995 US$
-ar	currency USD narrow	1e-7	‏0.0000001 US$
-ar	currency USD narrow	1.5e3	‏1,500 US$
-ar	currency USD narrow	123456789012345678901234.5	‏123,456,789,012,345,678,901,234.5 US$
-ar	currency USD long	0	0 دولار أمريكي
-ar	currency USD long	-0	‎-0 دولار أمريكي
-ar	currency USD long	+0	‎+0 دولار أمريكي
-ar	currency USD long	5	5 دولار أمريكي
-ar	currency USD long	+5	‎+5 دولار أمريكي
-ar	currency USD long	-5	‎-5 دولار أمريكي
-ar	currency USD long	1	1 دولار أمريكي
-ar	currency USD long	0.5	0.5 دولار أمريكي
+ar	currency USD narrow	1234	‏1,234.00 US$
+ar	currency USD narrow	12345	‏12,345.00 US$
+ar	currency USD narrow	1234567.891	‏1,234,567.89 US$
+ar	currency USD narrow	-1234.5000	‏‎-1,234.50 US$
+ar	currency USD narrow	0.00120	‏0.00 US$
+ar	currency USD narrow	1500	‏1,500.00 US$
+ar	currency USD narrow	999.995	‏1,000.00 US$
+ar	currency USD narrow	1e-7	‏0.00 US$
+ar	currency USD narrow	1.5e3	‏1,500.00 US$
+ar	currency USD narrow	123456789012345678901234.5	‏123,456,789,012,345,678,901,234.50 US$
+ar	currency USD long	0	0.00 دولار أمريكي
+ar	currency USD long	-0	‎-0.00 دولار أمريكي
+ar	currency USD long	+0	‎+0.00 دولار أمريكي
+ar	currency USD long	5	5.00 دولار أمريكي
+ar	currency USD long	+5	‎+5.00 دولار أمريكي
+ar	currency USD long	-5	‎-5.00 دولار أمريكي
+ar	currency USD long	1	1.00 دولار أمريكي
+ar	currency USD long	0.5	0.50 دولار أمريكي
 ar	currency USD long	1.50	1.50 دولار أمريكي
 ar	currency USD long	-1.50	‎-1.50 دولار أمريكي
-ar	currency USD long	0042	0,042 دولار أمريكي
+ar	currency USD long	0042	0,042.00 دولار أمريكي
 ar	currency USD long	0042.10	0,042.10 دولار أمريكي
-ar	currency USD long	1234	1,234 دولار أمريكي
-ar	currency USD long	12345	12,345 دولار أمريكي
-ar	currency USD long	1234567.891	1,234,567.891 دولار أمريكي
-ar	currency USD long	-1234.5000	‎-1,234.5000 دولار أمريكي
-ar	currency USD long	0.00120	0.00120 دولار أمريكي
-ar	currency USD long	1500	1,500 دولار أمريكي
-ar	currency USD long	999.995	999.995 دولار أمريكي
-ar	currency USD long	1e-7	0.0000001 دولار أمريكي
-ar	currency USD long	1.5e3	1,500 دولار أمريكي
-ar	currency USD long	123456789012345678901234.5	123,456,789,012,345,678,901,234.5 دولار أمريكي
+ar	currency USD long	1234	1,234.00 دولار أمريكي
+ar	currency USD long	12345	12,345.00 دولار أمريكي
+ar	currency USD long	1234567.891	1,234,567.89 دولار أمريكي
+ar	currency USD long	-1234.5000	‎-1,234.50 دولار أمريكي
+ar	currency USD long	0.00120	0.00 دولار أمريكي
+ar	currency USD long	1500	1,500.00 دولار أمريكي
+ar	currency USD long	999.995	1,000.00 دولار أمريكي
+ar	currency USD long	1e-7	0.00 دولار أمريكي
+ar	currency USD long	1.5e3	1,500.00 دولار أمريكي
+ar	currency USD long	123456789012345678901234.5	123,456,789,012,345,678,901,234.50 دولار أمريكي
 ar	currency JPY short	0	‏0 JP¥
 ar	currency JPY short	-0	‏‎-0 JP¥
 ar	currency JPY short	+0	‏‎+0 JP¥
@@ -401,21 +401,21 @@ ar	currency JPY short	5	‏5 JP¥
 ar	currency JPY short	+5	‏‎+5 JP¥
 ar	currency JPY short	-5	‏‎-5 JP¥
 ar	currency JPY short	1	‏1 JP¥
-ar	currency JPY short	0.5	‏0.5 JP¥
-ar	currency JPY short	1.50	‏1.50 JP¥
-ar	currency JPY short	-1.50	‏‎-1.50 JP¥
+ar	currency JPY short	0.5	‏0 JP¥
+ar	currency JPY short	1.50	‏2 JP¥
+ar	currency JPY short	-1.50	‏‎-2 JP¥
 ar	currency JPY short	0042	‏0,042 JP¥
-ar	currency JPY short	0042.10	‏0,042.10 JP¥
+ar	currency JPY short	0042.10	‏0,042 JP¥
 ar	currency JPY short	1234	‏1,234 JP¥
 ar	currency JPY short	12345	‏12,345 JP¥
-ar	currency JPY short	1234567.891	‏1,234,567.891 JP¥
-ar	currency JPY short	-1234.5000	‏‎-1,234.5000 JP¥
-ar	currency JPY short	0.00120	‏0.00120 JP¥
+ar	currency JPY short	1234567.891	‏1,234,568 JP¥
+ar	currency JPY short	-1234.5000	‏‎-1,234 JP¥
+ar	currency JPY short	0.00120	‏0 JP¥
 ar	currency JPY short	1500	‏1,500 JP¥
-ar	currency JPY short	999.995	‏999.995 JP¥
-ar	currency JPY short	1e-7	‏0.0000001 JP¥
+ar	currency JPY short	999.995	‏1,000 JP¥
+ar	currency JPY short	1e-7	‏0 JP¥
 ar	currency JPY short	1.5e3	‏1,500 JP¥
-ar	currency JPY short	123456789012345678901234.5	‏123,456,789,012,345,678,901,234.5 JP¥
+ar	currency JPY short	123456789012345678901234.5	‏123,456,789,012,345,678,901,234 JP¥
 ar	currency JPY narrow	0	‏0 JP¥
 ar	currency JPY narrow	-0	‏‎-0 JP¥
 ar	currency JPY narrow	+0	‏‎+0 JP¥
@@ -423,21 +423,21 @@ ar	currency JPY narrow	5	‏5 JP¥
 ar	currency JPY narrow	+5	‏‎+5 JP¥
 ar	currency JPY narrow	-5	‏‎-5 JP¥
 ar	currency JPY narrow	1	‏1 JP¥
-ar	currency JPY narrow	0.5	‏0.5 JP¥
-ar	currency JPY narrow	1.50	‏1.50 JP¥
-ar	currency JPY narrow	-1.50	‏‎-1.50 JP¥
+ar	currency JPY narrow	0.5	‏0 JP¥
+ar	currency JPY narrow	1.50	‏2 JP¥
+ar	currency JPY narrow	-1.50	‏‎-2 JP¥
 ar	currency JPY narrow	0042	‏0,042 JP¥
-ar	currency JPY narrow	0042.10	‏0,042.10 JP¥
+ar	currency JPY narrow	0042.10	‏0,042 JP¥
 ar	currency JPY narrow	1234	‏1,234 JP¥
 ar	currency JPY narrow	12345	‏12,345 JP¥
-ar	currency JPY narrow	1234567.891	‏1,234,567.891 JP¥
-ar	currency JPY narrow	-1234.5000	‏‎-1,234.5000 JP¥
-ar	currency JPY narrow	0.00120	‏0.00120 JP¥
+ar	currency JPY narrow	1234567.891	‏1,234,568 JP¥
+ar	currency JPY narrow	-1234.5000	‏‎-1,234 JP¥
+ar	currency JPY narrow	0.00120	‏0 JP¥
 ar	currency JPY narrow	1500	‏1,500 JP¥
-ar	currency JPY narrow	999.995	‏999.995 JP¥
-ar	currency JPY narrow	1e-7	‏0.0000001 JP¥
+ar	currency JPY narrow	999.995	‏1,000 JP¥
+ar	currency JPY narrow	1e-7	‏0 JP¥
 ar	currency JPY narrow	1.5e3	‏1,500 JP¥
-ar	currency JPY narrow	123456789012345678901234.5	‏123,456,789,012,345,678,901,234.5 JP¥
+ar	currency JPY narrow	123456789012345678901234.5	‏123,456,789,012,345,678,901,234 JP¥
 ar	currency JPY long	0	0 ين ياباني
 ar	currency JPY long	-0	‎-0 ين ياباني
 ar	currency JPY long	+0	‎+0 ين ياباني
@@ -445,87 +445,87 @@ ar	currency JPY long	5	5 ين ياباني
 ar	currency JPY long	+5	‎+5 ين ياباني
 ar	currency JPY long	-5	‎-5 ين ياباني
 ar	currency JPY long	1	1 ين ياباني
-ar	currency JPY long	0.5	0.5 ين ياباني
-ar	currency JPY long	1.50	1.50 ين ياباني
-ar	currency JPY long	-1.50	‎-1.50 ين ياباني
+ar	currency JPY long	0.5	0 ين ياباني
+ar	currency JPY long	1.50	2 ين ياباني
+ar	currency JPY long	-1.50	‎-2 ين ياباني
 ar	currency JPY long	0042	0,042 ين ياباني
-ar	currency JPY long	0042.10	0,042.10 ين ياباني
+ar	currency JPY long	0042.10	0,042 ين ياباني
 ar	currency JPY long	1234	1,234 ين ياباني
 ar	currency JPY long	12345	12,345 ين ياباني
-ar	currency JPY long	1234567.891	1,234,567.891 ين ياباني
-ar	currency JPY long	-1234.5000	‎-1,234.5000 ين ياباني
-ar	currency JPY long	0.00120	0.00120 ين ياباني
+ar	currency JPY long	1234567.891	1,234,568 ين ياباني
+ar	currency JPY long	-1234.5000	‎-1,234 ين ياباني
+ar	currency JPY long	0.00120	0 ين ياباني
 ar	currency JPY long	1500	1,500 ين ياباني
-ar	currency JPY long	999.995	999.995 ين ياباني
-ar	currency JPY long	1e-7	0.0000001 ين ياباني
+ar	currency JPY long	999.995	1,000 ين ياباني
+ar	currency JPY long	1e-7	0 ين ياباني
 ar	currency JPY long	1.5e3	1,500 ين ياباني
-ar	currency JPY long	123456789012345678901234.5	123,456,789,012,345,678,901,234.5 ين ياباني
-ar	currency CHF short	0	‏0 CHF
-ar	currency CHF short	-0	‏‎-0 CHF
-ar	currency CHF short	+0	‏‎+0 CHF
-ar	currency CHF short	5	‏5 CHF
-ar	currency CHF short	+5	‏‎+5 CHF
-ar	currency CHF short	-5	‏‎-5 CHF
-ar	currency CHF short	1	‏1 CHF
-ar	currency CHF short	0.5	‏0.5 CHF
+ar	currency JPY long	123456789012345678901234.5	123,456,789,012,345,678,901,234 ين ياباني
+ar	currency CHF short	0	‏0.00 CHF
+ar	currency CHF short	-0	‏‎-0.00 CHF
+ar	currency CHF short	+0	‏‎+0.00 CHF
+ar	currency CHF short	5	‏5.00 CHF
+ar	currency CHF short	+5	‏‎+5.00 CHF
+ar	currency CHF short	-5	‏‎-5.00 CHF
+ar	currency CHF short	1	‏1.00 CHF
+ar	currency CHF short	0.5	‏0.50 CHF
 ar	currency CHF short	1.50	‏1.50 CHF
 ar	currency CHF short	-1.50	‏‎-1.50 CHF
-ar	currency CHF short	0042	‏0,042 CHF
+ar	currency CHF short	0042	‏0,042.00 CHF
 ar	currency CHF short	0042.10	‏0,042.10 CHF
-ar	currency CHF short	1234	‏1,234 CHF
-ar	currency CHF short	12345	‏12,345 CHF
-ar	currency CHF short	1234567.891	‏1,234,567.891 CHF
-ar	currency CHF short	-1234.5000	‏‎-1,234.5000 CHF
-ar	currency CHF short	0.00120	‏0.00120 CHF
-ar	currency CHF short	1500	‏1,500 CHF
-ar	currency CHF short	999.995	‏999.995 CHF
-ar	currency CHF short	1e-7	‏0.0000001 CHF
-ar	currency CHF short	1.5e3	‏1,500 CHF
-ar	currency CHF short	123456789012345678901234.5	‏123,456,789,012,345,678,901,234.5 CHF
-ar	currency CHF narrow	0	‏0 Fr
-ar	currency CHF narrow	-0	‏‎-0 Fr
-ar	currency CHF narrow	+0	‏‎+0 Fr
-ar	currency CHF narrow	5	‏5 Fr
-ar	currency CHF narrow	+5	‏‎+5 Fr
-ar	currency CHF narrow	-5	‏‎-5 Fr
-ar	currency CHF narrow	1	‏1 Fr
-ar	currency CHF narrow	0.5	‏0.5 Fr
+ar	currency CHF short	1234	‏1,234.00 CHF
+ar	currency CHF short	12345	‏12,345.00 CHF
+ar	currency CHF short	1234567.891	‏1,234,567.89 CHF
+ar	currency CHF short	-1234.5000	‏‎-1,234.50 CHF
+ar	currency CHF short	0.00120	‏0.00 CHF
+ar	currency CHF short	1500	‏1,500.00 CHF
+ar	currency CHF short	999.995	‏1,000.00 CHF
+ar	currency CHF short	1e-7	‏0.00 CHF
+ar	currency CHF short	1.5e3	‏1,500.00 CHF
+ar	currency CHF short	123456789012345678901234.5	‏123,456,789,012,345,678,901,234.50 CHF
+ar	currency CHF narrow	0	‏0.00 Fr
+ar	currency CHF narrow	-0	‏‎-0.00 Fr
+ar	currency CHF narrow	+0	‏‎+0.00 Fr
+ar	currency CHF narrow	5	‏5.00 Fr
+ar	currency CHF narrow	+5	‏‎+5.00 Fr
+ar	currency CHF narrow	-5	‏‎-5.00 Fr
+ar	currency CHF narrow	1	‏1.00 Fr
+ar	currency CHF narrow	0.5	‏0.50 Fr
 ar	currency CHF narrow	1.50	‏1.50 Fr
 ar	currency CHF narrow	-1.50	‏‎-1.50 Fr
-ar	currency CHF narrow	0042	‏0,042 Fr
+ar	currency CHF narrow	0042	‏0,042.00 Fr
 ar	currency CHF narrow	0042.10	‏0,042.10 Fr
-ar	currency CHF narrow	1234	‏1,234 Fr
-ar	currency CHF narrow	12345	‏12,345 Fr
-ar	currency CHF narrow	1234567.891	‏1,234,567.891 Fr
-ar	currency CHF narrow	-1234.5000	‏‎-1,234.5000 Fr
-ar	currency CHF narrow	0.00120	‏0.00120 Fr
-ar	currency CHF narrow	1500	‏1,500 Fr
-ar	currency CHF narrow	999.995	‏999.995 Fr
-ar	currency CHF narrow	1e-7	‏0.0000001 Fr
-ar	currency CHF narrow	1.5e3	‏1,500 Fr
-ar	currency CHF narrow	123456789012345678901234.5	‏123,456,789,012,345,678,901,234.5 Fr
-ar	currency CHF long	0	0 فرنك سويسري
-ar	currency CHF long	-0	‎-0 فرنك سويسري
-ar	currency CHF long	+0	‎+0 فرنك سويسري
-ar	currency CHF long	5	5 فرنك سويسري
-ar	currency CHF long	+5	‎+5 فرنك سويسري
-ar	currency CHF long	-5	‎-5 فرنك سويسري
-ar	currency CHF long	1	1 فرنك سويسري
-ar	currency CHF long	0.5	0.5 فرنك سويسري
+ar	currency CHF narrow	1234	‏1,234.00 Fr
+ar	currency CHF narrow	12345	‏12,345.00 Fr
+ar	currency CHF narrow	1234567.891	‏1,234,567.89 Fr
+ar	currency CHF narrow	-1234.5000	‏‎-1,234.50 Fr
+ar	currency CHF narrow	0.00120	‏0.00 Fr
+ar	currency CHF narrow	1500	‏1,500.00 Fr
+ar	currency CHF narrow	999.995	‏1,000.00 Fr
+ar	currency CHF narrow	1e-7	‏0.00 Fr
+ar	currency CHF narrow	1.5e3	‏1,500.00 Fr
+ar	currency CHF narrow	123456789012345678901234.5	‏123,456,789,012,345,678,901,234.50 Fr
+ar	currency CHF long	0	0.00 فرنك سويسري
+ar	currency CHF long	-0	‎-0.00 فرنك سويسري
+ar	currency CHF long	+0	‎+0.00 فرنك سويسري
+ar	currency CHF long	5	5.00 فرنك سويسري
+ar	currency CHF long	+5	‎+5.00 فرنك سويسري
+ar	currency CHF long	-5	‎-5.00 فرنك سويسري
+ar	currency CHF long	1	1.00 فرنك سويسري
+ar	currency CHF long	0.5	0.50 فرنك سويسري
 ar	currency CHF long	1.50	1.50 فرنك سويسري
 ar	currency CHF long	-1.50	‎-1.50 فرنك سويسري
-ar	currency CHF long	0042	0,042 فرنك سويسري
+ar	currency CHF long	0042	0,042.00 فرنك سويسري
 ar	currency CHF long	0042.10	0,042.10 فرنك سويسري
-ar	currency CHF long	1234	1,234 فرنك سويسري
-ar	currency CHF long	12345	12,345 فرنك سويسري
-ar	currency CHF long	1234567.891	1,234,567.891 فرنك سويسري
-ar	currency CHF long	-1234.5000	‎-1,234.5000 فرنك سويسري
-ar	currency CHF long	0.00120	0.00120 فرنك سويسري
-ar	currency CHF long	1500	1,500 فرنك سويسري
-ar	currency CHF long	999.995	999.995 فرنك سويسري
-ar	currency CHF long	1e-7	0.0000001 فرنك سويسري
-ar	currency CHF long	1.5e3	1,500 فرنك سويسري
-ar	currency CHF long	123456789012345678901234.5	123,456,789,012,345,678,901,234.5 فرنك سويسري
+ar	currency CHF long	1234	1,234.00 فرنك سويسري
+ar	currency CHF long	12345	12,345.00 فرنك سويسري
+ar	currency CHF long	1234567.891	1,234,567.89 فرنك سويسري
+ar	currency CHF long	-1234.5000	‎-1,234.50 فرنك سويسري
+ar	currency CHF long	0.00120	0.00 فرنك سويسري
+ar	currency CHF long	1500	1,500.00 فرنك سويسري
+ar	currency CHF long	999.995	1,000.00 فرنك سويسري
+ar	currency CHF long	1e-7	0.00 فرنك سويسري
+ar	currency CHF long	1.5e3	1,500.00 فرنك سويسري
+ar	currency CHF long	123456789012345678901234.5	123,456,789,012,345,678,901,234.50 فرنك سويسري
 ar	units meter short	0	0 متر
 ar	units meter short	-0	‎-0 متر
 ar	units meter short	+0	‎+0 متر
@@ -901,28 +901,28 @@ ar	range compact long	-5..5	‎-5 – 5
 ar	range compact long	1234..12345	1.2–12 ألف
 ar	range compact long	-0..0	‎-0 – 0
 ar	range compact long	1500..2500000	1.5 ألف – 2.5 مليون
-ar	range currency EUR short	1..5	‏1–5 €
-ar	range currency EUR short	1.50..2	‏1.50–2 €
-ar	range currency EUR short	5..5	‏~5 €
-ar	range currency EUR short	5..5.0	‏5–5.0 €
-ar	range currency EUR short	0042..7	‏0,042–7 €
-ar	range currency EUR short	-5..5	‏‎-5 € – ‏5 €
-ar	range currency EUR short	1234..12345	‏1,234–12,345 €
-ar	range currency EUR short	-0..0	‏‎-0 € – ‏0 €
-ar	range currency EUR short	1500..2500000	‏1,500–2,500,000 €
-ar	range currency USD long	1..5	1–5 دولار أمريكي
-ar	range currency USD long	1.50..2	1.50–2 دولار أمريكي
-ar	range currency USD long	5..5	~5 دولار أمريكي
-ar	range currency USD long	5..5.0	5–5.0 دولار أمريكي
-ar	range currency USD long	0042..7	0,042–7 دولار أمريكي
-ar	range currency USD long	-5..5	‎-5 – 5 دولار أمريكي
-ar	range currency USD long	1234..12345	1,234–12,345 دولار أمريكي
-ar	range currency USD long	-0..0	‎-0 – 0 دولار أمريكي
-ar	range currency USD long	1500..2500000	1,500–2,500,000 دولار أمريكي
+ar	range currency EUR short	1..5	‏1.00–5.00 €
+ar	range currency EUR short	1.50..2	‏1.50–2.00 €
+ar	range currency EUR short	5..5	‏~5.00 €
+ar	range currency EUR short	5..5.0	‏~5.00 €
+ar	range currency EUR short	0042..7	‏0,042.00–7.00 €
+ar	range currency EUR short	-5..5	‏‎-5.00 € – ‏5.00 €
+ar	range currency EUR short	1234..12345	‏1,234.00–12,345.00 €
+ar	range currency EUR short	-0..0	‏‎-0.00 € – ‏0.00 €
+ar	range currency EUR short	1500..2500000	‏1,500.00–2,500,000.00 €
+ar	range currency USD long	1..5	1.00–5.00 دولار أمريكي
+ar	range currency USD long	1.50..2	1.50–2.00 دولار أمريكي
+ar	range currency USD long	5..5	~5.00 دولار أمريكي
+ar	range currency USD long	5..5.0	~5.00 دولار أمريكي
+ar	range currency USD long	0042..7	0,042.00–7.00 دولار أمريكي
+ar	range currency USD long	-5..5	‎-5.00 – 5.00 دولار أمريكي
+ar	range currency USD long	1234..12345	1,234.00–12,345.00 دولار أمريكي
+ar	range currency USD long	-0..0	‎-0.00 – 0.00 دولار أمريكي
+ar	range currency USD long	1500..2500000	1,500.00–2,500,000.00 دولار أمريكي
 ar	range currency JPY narrow	1..5	‏1–5 JP¥
-ar	range currency JPY narrow	1.50..2	‏1.50–2 JP¥
+ar	range currency JPY narrow	1.50..2	‏~2 JP¥
 ar	range currency JPY narrow	5..5	‏~5 JP¥
-ar	range currency JPY narrow	5..5.0	‏5–5.0 JP¥
+ar	range currency JPY narrow	5..5.0	‏~5 JP¥
 ar	range currency JPY narrow	0042..7	‏0,042–7 JP¥
 ar	range currency JPY narrow	-5..5	‏‎-5 JP¥ – ‏5 JP¥
 ar	range currency JPY narrow	1234..12345	‏1,234–12,345 JP¥
@@ -1192,138 +1192,138 @@ de	compact long	999.995	1 Tausend
 de	compact long	1e-7	0,0000001
 de	compact long	1.5e3	1,5 Tausend
 de	compact long	123456789012345678901234.5	123.456.789.012 Billionen
-de	currency EUR short	0	0 €
-de	currency EUR short	-0	-0 €
-de	currency EUR short	+0	+0 €
-de	currency EUR short	5	5 €
-de	currency EUR short	+5	+5 €
-de	currency EUR short	-5	-5 €
-de	currency EUR short	1	1 €
-de	currency EUR short	0.5	0,5 €
+de	currency EUR short	0	0,00 €
+de	currency EUR short	-0	-0,00 €
+de	currency EUR short	+0	+0,00 €
+de	currency EUR short	5	5,00 €
+de	currency EUR short	+5	+5,00 €
+de	currency EUR short	-5	-5,00 €
+de	currency EUR short	1	1,00 €
+de	currency EUR short	0.5	0,50 €
 de	currency EUR short	1.50	1,50 €
 de	currency EUR short	-1.50	-1,50 €
-de	currency EUR short	0042	0.042 €
+de	currency EUR short	0042	0.042,00 €
 de	currency EUR short	0042.10	0.042,10 €
-de	currency EUR short	1234	1.234 €
-de	currency EUR short	12345	12.345 €
-de	currency EUR short	1234567.891	1.234.567,891 €
-de	currency EUR short	-1234.5000	-1.234,5000 €
-de	currency EUR short	0.00120	0,00120 €
-de	currency EUR short	1500	1.500 €
-de	currency EUR short	999.995	999,995 €
-de	currency EUR short	1e-7	0,0000001 €
-de	currency EUR short	1.5e3	1.500 €
-de	currency EUR short	123456789012345678901234.5	123.456.789.012.345.678.901.234,5 €
-de	currency EUR narrow	0	0 €
-de	currency EUR narrow	-0	-0 €
-de	currency EUR narrow	+0	+0 €
-de	currency EUR narrow	5	5 €
-de	currency EUR narrow	+5	+5 €
-de	currency EUR narrow	-5	-5 €
-de	currency EUR narrow	1	1 €
-de	currency EUR narrow	0.5	0,5 €
+de	currency EUR short	1234	1.234,00 €
+de	currency EUR short	12345	12.345,00 €
+de	currency EUR short	1234567.891	1.234.567,89 €
+de	currency EUR short	-1234.5000	-1.234,50 €
+de	currency EUR short	0.00120	0,00 €
+de	currency EUR short	1500	1.500,00 €
+de	currency EUR short	999.995	1.000,00 €
+de	currency EUR short	1e-7	0,00 €
+de	currency EUR short	1.5e3	1.500,00 €
+de	currency EUR short	123456789012345678901234.5	123.456.789.012.345.678.901.234,50 €
+de	currency EUR narrow	0	0,00 €
+de	currency EUR narrow	-0	-0,00 €
+de	currency EUR narrow	+0	+0,00 €
+de	currency EUR narrow	5	5,00 €
+de	currency EUR narrow	+5	+5,00 €
+de	currency EUR narrow	-5	-5,00 €
+de	currency EUR narrow	1	1,00 €
+de	currency EUR narrow	0.5	0,50 €
 de	currency EUR narrow	1.50	1,50 €
 de	currency EUR narrow	-1.50	-1,50 €
-de	currency EUR narrow	0042	0.042 €
+de	currency EUR narrow	0042	0.042,00 €
 de	currency EUR narrow	0042.10	0.042,10 €
-de	currency EUR narrow	1234	1.234 €
-de	currency EUR narrow	12345	12.345 €
-de	currency EUR narrow	1234567.891	1.234.567,891 €
-de	currency EUR narrow	-1234.5000	-1.234,5000 €
-de	currency EUR narrow	0.00120	0,00120 €
-de	currency EUR narrow	1500	1.500 €
-de	currency EUR narrow	999.995	999,995 €
-de	currency EUR narrow	1e-7	0,0000001 €
-de	currency EUR narrow	1.5e3	1.500 €
-de	currency EUR narrow	123456789012345678901234.5	123.456.789.012.345.678.901.234,5 €
-de	currency EUR long	0	0 Euro
-de	currency EUR long	-0	-0 Euro
-de	currency EUR long	+0	+0 Euro
-de	currency EUR long	5	5 Euro
-de	currency EUR long	+5	+5 Euro
-de	currency EUR long	-5	-5 Euro
-de	currency EUR long	1	1 Euro
-de	currency EUR long	0.5	0,5 Euro
+de	currency EUR narrow	1234	1.234,00 €
+de	currency EUR narrow	12345	12.345,00 €
+de	currency EUR narrow	1234567.891	1.234.567,89 €
+de	currency EUR narrow	-1234.5000	-1.234,50 €
+de	currency EUR narrow	0.00120	0,00 €
+de	currency EUR narrow	1500	1.500,00 €
+de	currency EUR narrow	999.995	1.000,00 €
+de	currency EUR narrow	1e-7	0,00 €
+de	currency EUR narrow	1.5e3	1.500,00 €
+de	currency EUR narrow	123456789012345678901234.5	123.456.789.012.345.678.901.234,50 €
+de	currency EUR long	0	0,00 Euro
+de	currency EUR long	-0	-0,00 Euro
+de	currency EUR long	+0	+0,00 Euro
+de	currency EUR long	5	5,00 Euro
+de	currency EUR long	+5	+5,00 Euro
+de	currency EUR long	-5	-5,00 Euro
+de	currency EUR long	1	1,00 Euro
+de	currency EUR long	0.5	0,50 Euro
 de	currency EUR long	1.50	1,50 Euro
 de	currency EUR long	-1.50	-1,50 Euro
-de	currency EUR long	0042	0.042 Euro
+de	currency EUR long	0042	0.042,00 Euro
 de	currency EUR long	0042.10	0.042,10 Euro
-de	currency EUR long	1234	1.234 Euro
-de	currency EUR long	12345	12.345 Euro
-de	currency EUR long	1234567.891	1.234.567,891 Euro
-de	currency EUR long	-1234.5000	-1.234,5000 Euro
-de	currency EUR long	0.00120	0,00120 Euro
-de	currency EUR long	1500	1.500 Euro
-de	currency EUR long	999.995	999,995 Euro
-de	currency EUR long	1e-7	0,0000001 Euro
-de	currency EUR long	1.5e3	1.500 Euro
-de	currency EUR long	123456789012345678901234.5	123.456.789.012.345.678.901.234,5 Euro
-de	currency USD short	0	0 $
-de	currency USD short	-0	-0 $
-de	currency USD short	+0	+0 $
-de	currency USD short	5	5 $
-de	currency USD short	+5	+5 $
-de	currency USD short	-5	-5 $
-de	currency USD short	1	1 $
-de	currency USD short	0.5	0,5 $
+de	currency EUR long	1234	1.234,00 Euro
+de	currency EUR long	12345	12.345,00 Euro
+de	currency EUR long	1234567.891	1.234.567,89 Euro
+de	currency EUR long	-1234.5000	-1.234,50 Euro
+de	currency EUR long	0.00120	0,00 Euro
+de	currency EUR long	1500	1.500,00 Euro
+de	currency EUR long	999.995	1.000,00 Euro
+de	currency EUR long	1e-7	0,00 Euro
+de	currency EUR long	1.5e3	1.500,00 Euro
+de	currency EUR long	123456789012345678901234.5	123.456.789.012.345.678.901.234,50 Euro
+de	currency USD short	0	0,00 $
+de	currency USD short	-0	-0,00 $
+de	currency USD short	+0	+0,00 $
+de	currency USD short	5	5,00 $
+de	currency USD short	+5	+5,00 $
+de	currency USD short	-5	-5,00 $
+de	currency USD short	1	1,00 $
+de	currency USD short	0.5	0,50 $
 de	currency USD short	1.50	1,50 $
 de	currency USD short	-1.50	-1,50 $
-de	currency USD short	0042	0.042 $
+de	currency USD short	0042	0.042,00 $
 de	currency USD short	0042.10	0.042,10 $
-de	currency USD short	1234	1.234 $
-de	currency USD short	12345	12.345 $
-de	currency USD short	1234567.891	1.234.567,891 $
-de	currency USD short	-1234.5000	-1.234,5000 $
-de	currency USD short	0.00120	0,00120 $
-de	currency USD short	1500	1.500 $
-de	currency USD short	999.995	999,995 $
-de	currency USD short	1e-7	0,0000001 $
-de	currency USD short	1.5e3	1.500 $
-de	currency USD short	123456789012345678901234.5	123.456.789.012.345.678.901.234,5 $
-de	currency USD narrow	0	0 $
-de	currency USD narrow	-0	-0 $
-de	currency USD narrow	+0	+0 $
-de	currency USD narrow	5	5 $
-de	currency USD narrow	+5	+5 $
-de	currency USD narrow	-5	-5 $
-de	currency USD narrow	1	1 $
-de	currency USD narrow	0.5	0,5 $
+de	currency USD short	1234	1.234,00 $
+de	currency USD short	12345	12.345,00 $
+de	currency USD short	1234567.891	1.234.567,89 $
+de	currency USD short	-1234.5000	-1.234,50 $
+de	currency USD short	0.00120	0,00 $
+de	currency USD short	1500	1.500,00 $
+de	currency USD short	999.995	1.000,00 $
+de	currency USD short	1e-7	0,00 $
+de	currency USD short	1.5e3	1.500,00 $
+de	currency USD short	123456789012345678901234.5	123.456.789.012.345.678.901.234,50 $
+de	currency USD narrow	0	0,00 $
+de	currency USD narrow	-0	-0,00 $
+de	currency USD narrow	+0	+0,00 $
+de	currency USD narrow	5	5,00 $
+de	currency USD narrow	+5	+5,00 $
+de	currency USD narrow	-5	-5,00 $
+de	currency USD narrow	1	1,00 $
+de	currency USD narrow	0.5	0,50 $
 de	currency USD narrow	1.50	1,50 $
 de	currency USD narrow	-1.50	-1,50 $
-de	currency USD narrow	0042	0.042 $
+de	currency USD narrow	0042	0.042,00 $
 de	currency USD narrow	0042.10	0.042,10 $
-de	currency USD narrow	1234	1.234 $
-de	currency USD narrow	12345	12.345 $
-de	currency USD narrow	1234567.891	1.234.567,891 $
-de	currency USD narrow	-1234.5000	-1.234,5000 $
-de	currency USD narrow	0.00120	0,00120 $
-de	currency USD narrow	1500	1.500 $
-de	currency USD narrow	999.995	999,995 $
-de	currency USD narrow	1e-7	0,0000001 $
-de	currency USD narrow	1.5e3	1.500 $
-de	currency USD narrow	123456789012345678901234.5	123.456.789.012.345.678.901.234,5 $
-de	currency USD long	0	0 US-Dollar
-de	currency USD long	-0	-0 US-Dollar
-de	currency USD long	+0	+0 US-Dollar
-de	currency USD long	5	5 US-Dollar
-de	currency USD long	+5	+5 US-Dollar
-de	currency USD long	-5	-5 US-Dollar
-de	currency USD long	1	1 US-Dollar
-de	currency USD long	0.5	0,5 US-Dollar
+de	currency USD narrow	1234	1.234,00 $
+de	currency USD narrow	12345	12.345,00 $
+de	currency USD narrow	1234567.891	1.234.567,89 $
+de	currency USD narrow	-1234.5000	-1.234,50 $
+de	currency USD narrow	0.00120	0,00 $
+de	currency USD narrow	1500	1.500,00 $
+de	currency USD narrow	999.995	1.000,00 $
+de	currency USD narrow	1e-7	0,00 $
+de	currency USD narrow	1.5e3	1.500,00 $
+de	currency USD narrow	123456789012345678901234.5	123.456.789.012.345.678.901.234,50 $
+de	currency USD long	0	0,00 US-Dollar
+de	currency USD long	-0	-0,00 US-Dollar
+de	currency USD long	+0	+0,00 US-Dollar
+de	currency USD long	5	5,00 US-Dollar
+de	currency USD long	+5	+5,00 US-Dollar
+de	currency USD long	-5	-5,00 US-Dollar
+de	currency USD long	1	1,00 US-Dollar
+de	currency USD long	0.5	0,50 US-Dollar
 de	currency USD long	1.50	1,50 US-Dollar
 de	currency USD long	-1.50	-1,50 US-Dollar
-de	currency USD long	0042	0.042 US-Dollar
+de	currency USD long	0042	0.042,00 US-Dollar
 de	currency USD long	0042.10	0.042,10 US-Dollar
-de	currency USD long	1234	1.234 US-Dollar
-de	currency USD long	12345	12.345 US-Dollar
-de	currency USD long	1234567.891	1.234.567,891 US-Dollar
-de	currency USD long	-1234.5000	-1.234,5000 US-Dollar
-de	currency USD long	0.00120	0,00120 US-Dollar
-de	currency USD long	1500	1.500 US-Dollar
-de	currency USD long	999.995	999,995 US-Dollar
-de	currency USD long	1e-7	0,0000001 US-Dollar
-de	currency USD long	1.5e3	1.500 US-Dollar
-de	currency USD long	123456789012345678901234.5	123.456.789.012.345.678.901.234,5 US-Dollar
+de	currency USD long	1234	1.234,00 US-Dollar
+de	currency USD long	12345	12.345,00 US-Dollar
+de	currency USD long	1234567.891	1.234.567,89 US-Dollar
+de	currency USD long	-1234.5000	-1.234,50 US-Dollar
+de	currency USD long	0.00120	0,00 US-Dollar
+de	currency USD long	1500	1.500,00 US-Dollar
+de	currency USD long	999.995	1.000,00 US-Dollar
+de	currency USD long	1e-7	0,00 US-Dollar
+de	currency USD long	1.5e3	1.500,00 US-Dollar
+de	currency USD long	123456789012345678901234.5	123.456.789.012.345.678.901.234,50 US-Dollar
 de	currency JPY short	0	0 ¥
 de	currency JPY short	-0	-0 ¥
 de	currency JPY short	+0	+0 ¥
@@ -1331,21 +1331,21 @@ de	currency JPY short	5	5 ¥
 de	currency JPY short	+5	+5 ¥
 de	currency JPY short	-5	-5 ¥
 de	currency JPY short	1	1 ¥
-de	currency JPY short	0.5	0,5 ¥
-de	currency JPY short	1.50	1,50 ¥
-de	currency JPY short	-1.50	-1,50 ¥
+de	currency JPY short	0.5	0 ¥
+de	currency JPY short	1.50	2 ¥
+de	currency JPY short	-1.50	-2 ¥
 de	currency JPY short	0042	0.042 ¥
-de	currency JPY short	0042.10	0.042,10 ¥
+de	currency JPY short	0042.10	0.042 ¥
 de	currency JPY short	1234	1.234 ¥
 de	currency JPY short	12345	12.345 ¥
-de	currency JPY short	1234567.891	1.234.567,891 ¥
-de	currency JPY short	-1234.5000	-1.234,5000 ¥
-de	currency JPY short	0.00120	0,00120 ¥
+de	currency JPY short	1234567.891	1.234.568 ¥
+de	currency JPY short	-1234.5000	-1.234 ¥
+de	currency JPY short	0.00120	0 ¥
 de	currency JPY short	1500	1.500 ¥
-de	currency JPY short	999.995	999,995 ¥
-de	currency JPY short	1e-7	0,0000001 ¥
+de	currency JPY short	999.995	1.000 ¥
+de	currency JPY short	1e-7	0 ¥
 de	currency JPY short	1.5e3	1.500 ¥
-de	currency JPY short	123456789012345678901234.5	123.456.789.012.345.678.901.234,5 ¥
+de	currency JPY short	123456789012345678901234.5	123.456.789.012.345.678.901.234 ¥
 de	currency JPY narrow	0	0 ¥
 de	currency JPY narrow	-0	-0 ¥
 de	currency JPY narrow	+0	+0 ¥
@@ -1353,21 +1353,21 @@ de	currency JPY narrow	5	5 ¥
 de	currency JPY narrow	+5	+5 ¥
 de	currency JPY narrow	-5	-5 ¥
 de	currency JPY narrow	1	1 ¥
-de	currency JPY narrow	0.5	0,5 ¥
-de	currency JPY narrow	1.50	1,50 ¥
-de	currency JPY narrow	-1.50	-1,50 ¥
+de	currency JPY narrow	0.5	0 ¥
+de	currency JPY narrow	1.50	2 ¥
+de	currency JPY narrow	-1.50	-2 ¥
 de	currency JPY narrow	0042	0.042 ¥
-de	currency JPY narrow	0042.10	0.042,10 ¥
+de	currency JPY narrow	0042.10	0.042 ¥
 de	currency JPY narrow	1234	1.234 ¥
 de	currency JPY narrow	12345	12.345 ¥
-de	currency JPY narrow	1234567.891	1.234.567,891 ¥
-de	currency JPY narrow	-1234.5000	-1.234,5000 ¥
-de	currency JPY narrow	0.00120	0,00120 ¥
+de	currency JPY narrow	1234567.891	1.234.568 ¥
+de	currency JPY narrow	-1234.5000	-1.234 ¥
+de	currency JPY narrow	0.00120	0 ¥
 de	currency JPY narrow	1500	1.500 ¥
-de	currency JPY narrow	999.995	999,995 ¥
-de	currency JPY narrow	1e-7	0,0000001 ¥
+de	currency JPY narrow	999.995	1.000 ¥
+de	currency JPY narrow	1e-7	0 ¥
 de	currency JPY narrow	1.5e3	1.500 ¥
-de	currency JPY narrow	123456789012345678901234.5	123.456.789.012.345.678.901.234,5 ¥
+de	currency JPY narrow	123456789012345678901234.5	123.456.789.012.345.678.901.234 ¥
 de	currency JPY long	0	0 Japanische Yen
 de	currency JPY long	-0	-0 Japanische Yen
 de	currency JPY long	+0	+0 Japanische Yen
@@ -1375,87 +1375,87 @@ de	currency JPY long	5	5 Japanische Yen
 de	currency JPY long	+5	+5 Japanische Yen
 de	currency JPY long	-5	-5 Japanische Yen
 de	currency JPY long	1	1 Japanischer Yen
-de	currency JPY long	0.5	0,5 Japanische Yen
-de	currency JPY long	1.50	1,50 Japanische Yen
-de	currency JPY long	-1.50	-1,50 Japanische Yen
+de	currency JPY long	0.5	0 Japanische Yen
+de	currency JPY long	1.50	2 Japanische Yen
+de	currency JPY long	-1.50	-2 Japanische Yen
 de	currency JPY long	0042	0.042 Japanische Yen
-de	currency JPY long	0042.10	0.042,10 Japanische Yen
+de	currency JPY long	0042.10	0.042 Japanische Yen
 de	currency JPY long	1234	1.234 Japanische Yen
 de	currency JPY long	12345	12.345 Japanische Yen
-de	currency JPY long	1234567.891	1.234.567,891 Japanische Yen
-de	currency JPY long	-1234.5000	-1.234,5000 Japanische Yen
-de	currency JPY long	0.00120	0,00120 Japanische Yen
+de	currency JPY long	1234567.891	1.234.568 Japanische Yen
+de	currency JPY long	-1234.5000	-1.234 Japanische Yen
+de	currency JPY long	0.00120	0 Japanische Yen
 de	currency JPY long	1500	1.500 Japanische Yen
-de	currency JPY long	999.995	999,995 Japanische Yen
-de	currency JPY long	1e-7	0,0000001 Japanische Yen
+de	currency JPY long	999.995	1.000 Japanische Yen
+de	currency JPY long	1e-7	0 Japanische Yen
 de	currency JPY long	1.5e3	1.500 Japanische Yen
-de	currency JPY long	123456789012345678901234.5	123.456.789.012.345.678.901.234,5 Japanische Yen
-de	currency CHF short	0	0 CHF
-de	currency CHF short	-0	-0 CHF
-de	currency CHF short	+0	+0 CHF
-de	currency CHF short	5	5 CHF
-de	currency CHF short	+5	+5 CHF
-de	currency CHF short	-5	-5 CHF
-de	currency CHF short	1	1 CHF
-de	currency CHF short	0.5	0,5 CHF
+de	currency JPY long	123456789012345678901234.5	123.456.789.012.345.678.901.234 Japanische Yen
+de	currency CHF short	0	0,00 CHF
+de	currency CHF short	-0	-0,00 CHF
+de	currency CHF short	+0	+0,00 CHF
+de	currency CHF short	5	5,00 CHF
+de	currency CHF short	+5	+5,00 CHF
+de	currency CHF short	-5	-5,00 CHF
+de	currency CHF short	1	1,00 CHF
+de	currency CHF short	0.5	0,50 CHF
 de	currency CHF short	1.50	1,50 CHF
 de	currency CHF short	-1.50	-1,50 CHF
-de	currency CHF short	0042	0.042 CHF
+de	currency CHF short	0042	0.042,00 CHF
 de	currency CHF short	0042.10	0.042,10 CHF
-de	currency CHF short	1234	1.234 CHF
-de	currency CHF short	12345	12.345 CHF
-de	currency CHF short	1234567.891	1.234.567,891 CHF
-de	currency CHF short	-1234.5000	-1.234,5000 CHF
-de	currency CHF short	0.00120	0,00120 CHF
-de	currency CHF short	1500	1.500 CHF
-de	currency CHF short	999.995	999,995 CHF
-de	currency CHF short	1e-7	0,0000001 CHF
-de	currency CHF short	1.5e3	1.500 CHF
-de	currency CHF short	123456789012345678901234.5	123.456.789.012.345.678.901.234,5 CHF
-de	currency CHF narrow	0	0 Fr.
-de	currency CHF narrow	-0	-0 Fr.
-de	currency CHF narrow	+0	+0 Fr.
-de	currency CHF narrow	5	5 Fr.
-de	currency CHF narrow	+5	+5 Fr.
-de	currency CHF narrow	-5	-5 Fr.
-de	currency CHF narrow	1	1 Fr.
-de	currency CHF narrow	0.5	0,5 Fr.
+de	currency CHF short	1234	1.234,00 CHF
+de	currency CHF short	12345	12.345,00 CHF
+de	currency CHF short	1234567.891	1.234.567,89 CHF
+de	currency CHF short	-1234.5000	-1.234,50 CHF
+de	currency CHF short	0.00120	0,00 CHF
+de	currency CHF short	1500	1.500,00 CHF
+de	currency CHF short	999.995	1.000,00 CHF
+de	currency CHF short	1e-7	0,00 CHF
+de	currency CHF short	1.5e3	1.500,00 CHF
+de	currency CHF short	123456789012345678901234.5	123.456.789.012.345.678.901.234,50 CHF
+de	currency CHF narrow	0	0,00 Fr.
+de	currency CHF narrow	-0	-0,00 Fr.
+de	currency CHF narrow	+0	+0,00 Fr.
+de	currency CHF narrow	5	5,00 Fr.
+de	currency CHF narrow	+5	+5,00 Fr.
+de	currency CHF narrow	-5	-5,00 Fr.
+de	currency CHF narrow	1	1,00 Fr.
+de	currency CHF narrow	0.5	0,50 Fr.
 de	currency CHF narrow	1.50	1,50 Fr.
 de	currency CHF narrow	-1.50	-1,50 Fr.
-de	currency CHF narrow	0042	0.042 Fr.
+de	currency CHF narrow	0042	0.042,00 Fr.
 de	currency CHF narrow	0042.10	0.042,10 Fr.
-de	currency CHF narrow	1234	1.234 Fr.
-de	currency CHF narrow	12345	12.345 Fr.
-de	currency CHF narrow	1234567.891	1.234.567,891 Fr.
-de	currency CHF narrow	-1234.5000	-1.234,5000 Fr.
-de	currency CHF narrow	0.00120	0,00120 Fr.
-de	currency CHF narrow	1500	1.500 Fr.
-de	currency CHF narrow	999.995	999,995 Fr.
-de	currency CHF narrow	1e-7	0,0000001 Fr.
-de	currency CHF narrow	1.5e3	1.500 Fr.
-de	currency CHF narrow	123456789012345678901234.5	123.456.789.012.345.678.901.234,5 Fr.
-de	currency CHF long	0	0 Schweizer Franken
-de	currency CHF long	-0	-0 Schweizer Franken
-de	currency CHF long	+0	+0 Schweizer Franken
-de	currency CHF long	5	5 Schweizer Franken
-de	currency CHF long	+5	+5 Schweizer Franken
-de	currency CHF long	-5	-5 Schweizer Franken
-de	currency CHF long	1	1 Schweizer Franken
-de	currency CHF long	0.5	0,5 Schweizer Franken
+de	currency CHF narrow	1234	1.234,00 Fr.
+de	currency CHF narrow	12345	12.345,00 Fr.
+de	currency CHF narrow	1234567.891	1.234.567,89 Fr.
+de	currency CHF narrow	-1234.5000	-1.234,50 Fr.
+de	currency CHF narrow	0.00120	0,00 Fr.
+de	currency CHF narrow	1500	1.500,00 Fr.
+de	currency CHF narrow	999.995	1.000,00 Fr.
+de	currency CHF narrow	1e-7	0,00 Fr.
+de	currency CHF narrow	1.5e3	1.500,00 Fr.
+de	currency CHF narrow	123456789012345678901234.5	123.456.789.012.345.678.901.234,50 Fr.
+de	currency CHF long	0	0,00 Schweizer Franken
+de	currency CHF long	-0	-0,00 Schweizer Franken
+de	currency CHF long	+0	+0,00 Schweizer Franken
+de	currency CHF long	5	5,00 Schweizer Franken
+de	currency CHF long	+5	+5,00 Schweizer Franken
+de	currency CHF long	-5	-5,00 Schweizer Franken
+de	currency CHF long	1	1,00 Schweizer Franken
+de	currency CHF long	0.5	0,50 Schweizer Franken
 de	currency CHF long	1.50	1,50 Schweizer Franken
 de	currency CHF long	-1.50	-1,50 Schweizer Franken
-de	currency CHF long	0042	0.042 Schweizer Franken
+de	currency CHF long	0042	0.042,00 Schweizer Franken
 de	currency CHF long	0042.10	0.042,10 Schweizer Franken
-de	currency CHF long	1234	1.234 Schweizer Franken
-de	currency CHF long	12345	12.345 Schweizer Franken
-de	currency CHF long	1234567.891	1.234.567,891 Schweizer Franken
-de	currency CHF long	-1234.5000	-1.234,5000 Schweizer Franken
-de	currency CHF long	0.00120	0,00120 Schweizer Franken
-de	currency CHF long	1500	1.500 Schweizer Franken
-de	currency CHF long	999.995	999,995 Schweizer Franken
-de	currency CHF long	1e-7	0,0000001 Schweizer Franken
-de	currency CHF long	1.5e3	1.500 Schweizer Franken
-de	currency CHF long	123456789012345678901234.5	123.456.789.012.345.678.901.234,5 Schweizer Franken
+de	currency CHF long	1234	1.234,00 Schweizer Franken
+de	currency CHF long	12345	12.345,00 Schweizer Franken
+de	currency CHF long	1234567.891	1.234.567,89 Schweizer Franken
+de	currency CHF long	-1234.5000	-1.234,50 Schweizer Franken
+de	currency CHF long	0.00120	0,00 Schweizer Franken
+de	currency CHF long	1500	1.500,00 Schweizer Franken
+de	currency CHF long	999.995	1.000,00 Schweizer Franken
+de	currency CHF long	1e-7	0,00 Schweizer Franken
+de	currency CHF long	1.5e3	1.500,00 Schweizer Franken
+de	currency CHF long	123456789012345678901234.5	123.456.789.012.345.678.901.234,50 Schweizer Franken
 de	units meter short	0	0 m
 de	units meter short	-0	-0 m
 de	units meter short	+0	+0 m
@@ -1831,28 +1831,28 @@ de	range compact long	-5..5	-5 – 5
 de	range compact long	1234..12345	1,2–12 Tausend
 de	range compact long	-0..0	-0 – 0
 de	range compact long	1500..2500000	1,5 Tausend – 2,5 Millionen
-de	range currency EUR short	1..5	1–5 €
-de	range currency EUR short	1.50..2	1,50–2 €
-de	range currency EUR short	5..5	≈5 €
-de	range currency EUR short	5..5.0	5–5,0 €
-de	range currency EUR short	0042..7	0.042–7 €
-de	range currency EUR short	-5..5	-5 € – 5 €
-de	range currency EUR short	1234..12345	1.234–12.345 €
-de	range currency EUR short	-0..0	-0 € – 0 €
-de	range currency EUR short	1500..2500000	1.500–2.500.000 €
-de	range currency USD long	1..5	1–5 US-Dollar
-de	range currency USD long	1.50..2	1,50–2 US-Dollar
-de	range currency USD long	5..5	≈5 US-Dollar
-de	range currency USD long	5..5.0	5–5,0 US-Dollar
-de	range currency USD long	0042..7	0.042–7 US-Dollar
-de	range currency USD long	-5..5	-5 – 5 US-Dollar
-de	range currency USD long	1234..12345	1.234–12.345 US-Dollar
-de	range currency USD long	-0..0	-0 – 0 US-Dollar
-de	range currency USD long	1500..2500000	1.500–2.500.000 US-Dollar
+de	range currency EUR short	1..5	1,00–5,00 €
+de	range currency EUR short	1.50..2	1,50–2,00 €
+de	range currency EUR short	5..5	≈5,00 €
+de	range currency EUR short	5..5.0	≈5,00 €
+de	range currency EUR short	0042..7	0.042,00–7,00 €
+de	range currency EUR short	-5..5	-5,00 € – 5,00 €
+de	range currency EUR short	1234..12345	1.234,00–12.345,00 €
+de	range currency EUR short	-0..0	-0,00 € – 0,00 €
+de	range currency EUR short	1500..2500000	1.500,00–2.500.000,00 €
+de	range currency USD long	1..5	1,00–5,00 US-Dollar
+de	range currency USD long	1.50..2	1,50–2,00 US-Dollar
+de	range currency USD long	5..5	≈5,00 US-Dollar
+de	range currency USD long	5..5.0	≈5,00 US-Dollar
+de	range currency USD long	0042..7	0.042,00–7,00 US-Dollar
+de	range currency USD long	-5..5	-5,00 – 5,00 US-Dollar
+de	range currency USD long	1234..12345	1.234,00–12.345,00 US-Dollar
+de	range currency USD long	-0..0	-0,00 – 0,00 US-Dollar
+de	range currency USD long	1500..2500000	1.500,00–2.500.000,00 US-Dollar
 de	range currency JPY narrow	1..5	1–5 ¥
-de	range currency JPY narrow	1.50..2	1,50–2 ¥
+de	range currency JPY narrow	1.50..2	≈2 ¥
 de	range currency JPY narrow	5..5	≈5 ¥
-de	range currency JPY narrow	5..5.0	5–5,0 ¥
+de	range currency JPY narrow	5..5.0	≈5 ¥
 de	range currency JPY narrow	0042..7	0.042–7 ¥
 de	range currency JPY narrow	-5..5	-5 ¥ – 5 ¥
 de	range currency JPY narrow	1234..12345	1.234–12.345 ¥
@@ -2122,138 +2122,138 @@ en	compact long	999.995	1 thousand
 en	compact long	1e-7	0.0000001
 en	compact long	1.5e3	1.5 thousand
 en	compact long	123456789012345678901234.5	123,456,789,012 trillion
-en	currency EUR short	0	€0
-en	currency EUR short	-0	-€0
-en	currency EUR short	+0	+€0
-en	currency EUR short	5	€5
-en	currency EUR short	+5	+€5
-en	currency EUR short	-5	-€5
-en	currency EUR short	1	€1
-en	currency EUR short	0.5	€0.5
+en	currency EUR short	0	€0.00
+en	currency EUR short	-0	-€0.00
+en	currency EUR short	+0	+€0.00
+en	currency EUR short	5	€5.00
+en	currency EUR short	+5	+€5.00
+en	currency EUR short	-5	-€5.00
+en	currency EUR short	1	€1.00
+en	currency EUR short	0.5	€0.50
 en	currency EUR short	1.50	€1.50
 en	currency EUR short	-1.50	-€1.50
-en	currency EUR short	0042	€0,042
+en	currency EUR short	0042	€0,042.00
 en	currency EUR short	0042.10	€0,042.10
-en	currency EUR short	1234	€1,234
-en	currency EUR short	12345	€12,345
-en	currency EUR short	1234567.891	€1,234,567.891
-en	currency EUR short	-1234.5000	-€1,234.5000
-en	currency EUR short	0.00120	€0.00120
-en	currency EUR short	1500	€1,500
-en	currency EUR short	999.995	€999.995
-en	currency EUR short	1e-7	€0.0000001
-en	currency EUR short	1.5e3	€1,500
-en	currency EUR short	123456789012345678901234.5	€123,456,789,012,345,678,901,234.5
-en	currency EUR narrow	0	€0
-en	currency EUR narrow	-0	-€0
-en	currency EUR narrow	+0	+€0
-en	currency EUR narrow	5	€5
-en	currency EUR narrow	+5	+€5
-en	currency EUR narrow	-5	-€5
-en	currency EUR narrow	1	€1
-en	currency EUR narrow	0.5	€0.5
+en	currency EUR short	1234	€1,234.00
+en	currency EUR short	12345	€12,345.00
+en	currency EUR short	1234567.891	€1,234,567.89
+en	currency EUR short	-1234.5000	-€1,234.50
+en	currency EUR short	0.00120	€0.00
+en	currency EUR short	1500	€1,500.00
+en	currency EUR short	999.995	€1,000.00
+en	currency EUR short	1e-7	€0.00
+en	currency EUR short	1.5e3	€1,500.00
+en	currency EUR short	123456789012345678901234.5	€123,456,789,012,345,678,901,234.50
+en	currency EUR narrow	0	€0.00
+en	currency EUR narrow	-0	-€0.00
+en	currency EUR narrow	+0	+€0.00
+en	currency EUR narrow	5	€5.00
+en	currency EUR narrow	+5	+€5.00
+en	currency EUR narrow	-5	-€5.00
+en	currency EUR narrow	1	€1.00
+en	currency EUR narrow	0.5	€0.50
 en	currency EUR narrow	1.50	€1.50
 en	currency EUR narrow	-1.50	-€1.50
-en	currency EUR narrow	0042	€0,042
+en	currency EUR narrow	0042	€0,042.00
 en	currency EUR narrow	0042.10	€0,042.10
-en	currency EUR narrow	1234	€1,234
-en	currency EUR narrow	12345	€12,345
-en	currency EUR narrow	1234567.891	€1,234,567.891
-en	currency EUR narrow	-1234.5000	-€1,234.5000
-en	currency EUR narrow	0.00120	€0.00120
-en	currency EUR narrow	1500	€1,500
-en	currency EUR narrow	999.995	€999.995
-en	currency EUR narrow	1e-7	€0.0000001
-en	currency EUR narrow	1.5e3	€1,500
-en	currency EUR narrow	123456789012345678901234.5	€123,456,789,012,345,678,901,234.5
-en	currency EUR long	0	0 euros
-en	currency EUR long	-0	-0 euros
-en	currency EUR long	+0	+0 euros
-en	currency EUR long	5	5 euros
-en	currency EUR long	+5	+5 euros
-en	currency EUR long	-5	-5 euros
-en	currency EUR long	1	1 euro
-en	currency EUR long	0.5	0.5 euros
+en	currency EUR narrow	1234	€1,234.00
+en	currency EUR narrow	12345	€12,345.00
+en	currency EUR narrow	1234567.891	€1,234,567.89
+en	currency EUR narrow	-1234.5000	-€1,234.50
+en	currency EUR narrow	0.00120	€0.00
+en	currency EUR narrow	1500	€1,500.00
+en	currency EUR narrow	999.995	€1,000.00
+en	currency EUR narrow	1e-7	€0.00
+en	currency EUR narrow	1.5e3	€1,500.00
+en	currency EUR narrow	123456789012345678901234.5	€123,456,789,012,345,678,901,234.50
+en	currency EUR long	0	0.00 euros
+en	currency EUR long	-0	-0.00 euros
+en	currency EUR long	+0	+0.00 euros
+en	currency EUR long	5	5.00 euros
+en	currency EUR long	+5	+5.00 euros
+en	currency EUR long	-5	-5.00 euros
+en	currency EUR long	1	1.00 euros
+en	currency EUR long	0.5	0.50 euros
 en	currency EUR long	1.50	1.50 euros
 en	currency EUR long	-1.50	-1.50 euros
-en	currency EUR long	0042	0,042 euros
+en	currency EUR long	0042	0,042.00 euros
 en	currency EUR long	0042.10	0,042.10 euros
-en	currency EUR long	1234	1,234 euros
-en	currency EUR long	12345	12,345 euros
-en	currency EUR long	1234567.891	1,234,567.891 euros
-en	currency EUR long	-1234.5000	-1,234.5000 euros
-en	currency EUR long	0.00120	0.00120 euros
-en	currency EUR long	1500	1,500 euros
-en	currency EUR long	999.995	999.995 euros
-en	currency EUR long	1e-7	0.0000001 euros
-en	currency EUR long	1.5e3	1,500 euros
-en	currency EUR long	123456789012345678901234.5	123,456,789,012,345,678,901,234.5 euros
-en	currency USD short	0	$0
-en	currency USD short	-0	-$0
-en	currency USD short	+0	+$0
-en	currency USD short	5	$5
-en	currency USD short	+5	+$5
-en	currency USD short	-5	-$5
-en	currency USD short	1	$1
-en	currency USD short	0.5	$0.5
+en	currency EUR long	1234	1,234.00 euros
+en	currency EUR long	12345	12,345.00 euros
+en	currency EUR long	1234567.891	1,234,567.89 euros
+en	currency EUR long	-1234.5000	-1,234.50 euros
+en	currency EUR long	0.00120	0.00 euros
+en	currency EUR long	1500	1,500.00 euros
+en	currency EUR long	999.995	1,000.00 euros
+en	currency EUR long	1e-7	0.00 euros
+en	currency EUR long	1.5e3	1,500.00 euros
+en	currency EUR long	123456789012345678901234.5	123,456,789,012,345,678,901,234.50 euros
+en	currency USD short	0	$0.00
+en	currency USD short	-0	-$0.00
+en	currency USD short	+0	+$0.00
+en	currency USD short	5	$5.00
+en	currency USD short	+5	+$5.00
+en	currency USD short	-5	-$5.00
+en	currency USD short	1	$1.00
+en	currency USD short	0.5	$0.50
 en	currency USD short	1.50	$1.50
 en	currency USD short	-1.50	-$1.50
-en	currency USD short	0042	$0,042
+en	currency USD short	0042	$0,042.00
 en	currency USD short	0042.10	$0,042.10
-en	currency USD short	1234	$1,234
-en	currency USD short	12345	$12,345
-en	currency USD short	1234567.891	$1,234,567.891
-en	currency USD short	-1234.5000	-$1,234.5000
-en	currency USD short	0.00120	$0.00120
-en	currency USD short	1500	$1,500
-en	currency USD short	999.995	$999.995
-en	currency USD short	1e-7	$0.0000001
-en	currency USD short	1.5e3	$1,500
-en	currency USD short	123456789012345678901234.5	$123,456,789,012,345,678,901,234.5
-en	currency USD narrow	0	$0
-en	currency USD narrow	-0	-$0
-en	currency USD narrow	+0	+$0
-en	currency USD narrow	5	$5
-en	currency USD narrow	+5	+$5
-en	currency USD narrow	-5	-$5
-en	currency USD narrow	1	$1
-en	currency USD narrow	0.5	$0.5
+en	currency USD short	1234	$1,234.00
+en	currency USD short	12345	$12,345.00
+en	currency USD short	1234567.891	$1,234,567.89
+en	currency USD short	-1234.5000	-$1,234.50
+en	currency USD short	0.00120	$0.00
+en	currency USD short	1500	$1,500.00
+en	currency USD short	999.995	$1,000.00
+en	currency USD short	1e-7	$0.00
+en	currency USD short	1.5e3	$1,500.00
+en	currency USD short	123456789012345678901234.5	$123,456,789,012,345,678,901,234.50
+en	currency USD narrow	0	$0.00
+en	currency USD narrow	-0	-$0.00
+en	currency USD narrow	+0	+$0.00
+en	currency USD narrow	5	$5.00
+en	currency USD narrow	+5	+$5.00
+en	currency USD narrow	-5	-$5.00
+en	currency USD narrow	1	$1.00
+en	currency USD narrow	0.5	$0.50
 en	currency USD narrow	1.50	$1.50
 en	currency USD narrow	-1.50	-$1.50
-en	currency USD narrow	0042	$0,042
+en	currency USD narrow	0042	$0,042.00
 en	currency USD narrow	0042.10	$0,042.10
-en	currency USD narrow	1234	$1,234
-en	currency USD narrow	12345	$12,345
-en	currency USD narrow	1234567.891	$1,234,567.891
-en	currency USD narrow	-1234.5000	-$1,234.5000
-en	currency USD narrow	0.00120	$0.00120
-en	currency USD narrow	1500	$1,500
-en	currency USD narrow	999.995	$999.995
-en	currency USD narrow	1e-7	$0.0000001
-en	currency USD narrow	1.5e3	$1,500
-en	currency USD narrow	123456789012345678901234.5	$123,456,789,012,345,678,901,234.5
-en	currency USD long	0	0 US dollars
-en	currency USD long	-0	-0 US dollars
-en	currency USD long	+0	+0 US dollars
-en	currency USD long	5	5 US dollars
-en	currency USD long	+5	+5 US dollars
-en	currency USD long	-5	-5 US dollars
-en	currency USD long	1	1 US dollar
-en	currency USD long	0.5	0.5 US dollars
+en	currency USD narrow	1234	$1,234.00
+en	currency USD narrow	12345	$12,345.00
+en	currency USD narrow	1234567.891	$1,234,567.89
+en	currency USD narrow	-1234.5000	-$1,234.50
+en	currency USD narrow	0.00120	$0.00
+en	currency USD narrow	1500	$1,500.00
+en	currency USD narrow	999.995	$1,000.00
+en	currency USD narrow	1e-7	$0.00
+en	currency USD narrow	1.5e3	$1,500.00
+en	currency USD narrow	123456789012345678901234.5	$123,456,789,012,345,678,901,234.50
+en	currency USD long	0	0.00 US dollars
+en	currency USD long	-0	-0.00 US dollars
+en	currency USD long	+0	+0.00 US dollars
+en	currency USD long	5	5.00 US dollars
+en	currency USD long	+5	+5.00 US dollars
+en	currency USD long	-5	-5.00 US dollars
+en	currency USD long	1	1.00 US dollars
+en	currency USD long	0.5	0.50 US dollars
 en	currency USD long	1.50	1.50 US dollars
 en	currency USD long	-1.50	-1.50 US dollars
-en	currency USD long	0042	0,042 US dollars
+en	currency USD long	0042	0,042.00 US dollars
 en	currency USD long	0042.10	0,042.10 US dollars
-en	currency USD long	1234	1,234 US dollars
-en	currency USD long	12345	12,345 US dollars
-en	currency USD long	1234567.891	1,234,567.891 US dollars
-en	currency USD long	-1234.5000	-1,234.5000 US dollars
-en	currency USD long	0.00120	0.00120 US dollars
-en	currency USD long	1500	1,500 US dollars
-en	currency USD long	999.995	999.995 US dollars
-en	currency USD long	1e-7	0.0000001 US dollars
-en	currency USD long	1.5e3	1,500 US dollars
-en	currency USD long	123456789012345678901234.5	123,456,789,012,345,678,901,234.5 US dollars
+en	currency USD long	1234	1,234.00 US dollars
+en	currency USD long	12345	12,345.00 US dollars
+en	currency USD long	1234567.891	1,234,567.89 US dollars
+en	currency USD long	-1234.5000	-1,234.50 US dollars
+en	currency USD long	0.00120	0.00 US dollars
+en	currency USD long	1500	1,500.00 US dollars
+en	currency USD long	999.995	1,000.00 US dollars
+en	currency USD long	1e-7	0.00 US dollars
+en	currency USD long	1.5e3	1,500.00 US dollars
+en	currency USD long	123456789012345678901234.5	123,456,789,012,345,678,901,234.50 US dollars
 en	currency JPY short	0	¥0
 en	currency JPY short	-0	-¥0
 en	currency JPY short	+0	+¥0
@@ -2261,21 +2261,21 @@ en	currency JPY short	5	¥5
 en	currency JPY short	+5	+¥5
 en	currency JPY short	-5	-¥5
 en	currency JPY short	1	¥1
-en	currency JPY short	0.5	¥0.5
-en	currency JPY short	1.50	¥1.50
-en	currency JPY short	-1.50	-¥1.50
+en	currency JPY short	0.5	¥0
+en	currency JPY short	1.50	¥2
+en	currency JPY short	-1.50	-¥2
 en	currency JPY short	0042	¥0,042
-en	currency JPY short	0042.10	¥0,042.10
+en	currency JPY short	0042.10	¥0,042
 en	currency JPY short	1234	¥1,234
 en	currency JPY short	12345	¥12,345
-en	currency JPY short	1234567.891	¥1,234,567.891
-en	currency JPY short	-1234.5000	-¥1,234.5000
-en	currency JPY short	0.00120	¥0.00120
+en	currency JPY short	1234567.891	¥1,234,568
+en	currency JPY short	-1234.5000	-¥1,234
+en	currency JPY short	0.00120	¥0
 en	currency JPY short	1500	¥1,500
-en	currency JPY short	999.995	¥999.995
-en	currency JPY short	1e-7	¥0.0000001
+en	currency JPY short	999.995	¥1,000
+en	currency JPY short	1e-7	¥0
 en	currency JPY short	1.5e3	¥1,500
-en	currency JPY short	123456789012345678901234.5	¥123,456,789,012,345,678,901,234.5
+en	currency JPY short	123456789012345678901234.5	¥123,456,789,012,345,678,901,234
 en	currency JPY narrow	0	¥0
 en	currency JPY narrow	-0	-¥0
 en	currency JPY narrow	+0	+¥0
@@ -2283,21 +2283,21 @@ en	currency JPY narrow	5	¥5
 en	currency JPY narrow	+5	+¥5
 en	currency JPY narrow	-5	-¥5
 en	currency JPY narrow	1	¥1
-en	currency JPY narrow	0.5	¥0.5
-en	currency JPY narrow	1.50	¥1.50
-en	currency JPY narrow	-1.50	-¥1.50
+en	currency JPY narrow	0.5	¥0
+en	currency JPY narrow	1.50	¥2
+en	currency JPY narrow	-1.50	-¥2
 en	currency JPY narrow	0042	¥0,042
-en	currency JPY narrow	0042.10	¥0,042.10
+en	currency JPY narrow	0042.10	¥0,042
 en	currency JPY narrow	1234	¥1,234
 en	currency JPY narrow	12345	¥12,345
-en	currency JPY narrow	1234567.891	¥1,234,567.891
-en	currency JPY narrow	-1234.5000	-¥1,234.5000
-en	currency JPY narrow	0.00120	¥0.00120
+en	currency JPY narrow	1234567.891	¥1,234,568
+en	currency JPY narrow	-1234.5000	-¥1,234
+en	currency JPY narrow	0.00120	¥0
 en	currency JPY narrow	1500	¥1,500
-en	currency JPY narrow	999.995	¥999.995
-en	currency JPY narrow	1e-7	¥0.0000001
+en	currency JPY narrow	999.995	¥1,000
+en	currency JPY narrow	1e-7	¥0
 en	currency JPY narrow	1.5e3	¥1,500
-en	currency JPY narrow	123456789012345678901234.5	¥123,456,789,012,345,678,901,234.5
+en	currency JPY narrow	123456789012345678901234.5	¥123,456,789,012,345,678,901,234
 en	currency JPY long	0	0 Japanese yen
 en	currency JPY long	-0	-0 Japanese yen
 en	currency JPY long	+0	+0 Japanese yen
@@ -2305,87 +2305,87 @@ en	currency JPY long	5	5 Japanese yen
 en	currency JPY long	+5	+5 Japanese yen
 en	currency JPY long	-5	-5 Japanese yen
 en	currency JPY long	1	1 Japanese yen
-en	currency JPY long	0.5	0.5 Japanese yen
-en	currency JPY long	1.50	1.50 Japanese yen
-en	currency JPY long	-1.50	-1.50 Japanese yen
+en	currency JPY long	0.5	0 Japanese yen
+en	currency JPY long	1.50	2 Japanese yen
+en	currency JPY long	-1.50	-2 Japanese yen
 en	currency JPY long	0042	0,042 Japanese yen
-en	currency JPY long	0042.10	0,042.10 Japanese yen
+en	currency JPY long	0042.10	0,042 Japanese yen
 en	currency JPY long	1234	1,234 Japanese yen
 en	currency JPY long	12345	12,345 Japanese yen
-en	currency JPY long	1234567.891	1,234,567.891 Japanese yen
-en	currency JPY long	-1234.5000	-1,234.5000 Japanese yen
-en	currency JPY long	0.00120	0.00120 Japanese yen
+en	currency JPY long	1234567.891	1,234,568 Japanese yen
+en	currency JPY long	-1234.5000	-1,234 Japanese yen
+en	currency JPY long	0.00120	0 Japanese yen
 en	currency JPY long	1500	1,500 Japanese yen
-en	currency JPY long	999.995	999.995 Japanese yen
-en	currency JPY long	1e-7	0.0000001 Japanese yen
+en	currency JPY long	999.995	1,000 Japanese yen
+en	currency JPY long	1e-7	0 Japanese yen
 en	currency JPY long	1.5e3	1,500 Japanese yen
-en	currency JPY long	123456789012345678901234.5	123,456,789,012,345,678,901,234.5 Japanese yen
-en	currency CHF short	0	CHF 0
-en	currency CHF short	-0	-CHF 0
-en	currency CHF short	+0	+CHF 0
-en	currency CHF short	5	CHF 5
-en	currency CHF short	+5	+CHF 5
-en	currency CHF short	-5	-CHF 5
-en	currency CHF short	1	CHF 1
-en	currency CHF short	0.5	CHF 0.5
+en	currency JPY long	123456789012345678901234.5	123,456,789,012,345,678,901,234 Japanese yen
+en	currency CHF short	0	CHF 0.00
+en	currency CHF short	-0	-CHF 0.00
+en	currency CHF short	+0	+CHF 0.00
+en	currency CHF short	5	CHF 5.00
+en	currency CHF short	+5	+CHF 5.00
+en	currency CHF short	-5	-CHF 5.00
+en	currency CHF short	1	CHF 1.00
+en	currency CHF short	0.5	CHF 0.50
 en	currency CHF short	1.50	CHF 1.50
 en	currency CHF short	-1.50	-CHF 1.50
-en	currency CHF short	0042	CHF 0,042
+en	currency CHF short	0042	CHF 0,042.00
 en	currency CHF short	0042.10	CHF 0,042.10
-en	currency CHF short	1234	CHF 1,234
-en	currency CHF short	12345	CHF 12,345
-en	currency CHF short	1234567.891	CHF 1,234,567.891
-en	currency CHF short	-1234.5000	-CHF 1,234.5000
-en	currency CHF short	0.00120	CHF 0.00120
-en	currency CHF short	1500	CHF 1,500
-en	currency CHF short	999.995	CHF 999.995
-en	currency CHF short	1e-7	CHF 0.0000001
-en	currency CHF short	1.5e3	CHF 1,500
-en	currency CHF short	123456789012345678901234.5	CHF 123,456,789,012,345,678,901,234.5
-en	currency CHF narrow	0	Fr. 0
-en	currency CHF narrow	-0	-Fr. 0
-en	currency CHF narrow	+0	+Fr. 0
-en	currency CHF narrow	5	Fr. 5
-en	currency CHF narrow	+5	+Fr. 5
-en	currency CHF narrow	-5	-Fr. 5
-en	currency CHF narrow	1	Fr. 1
-en	currency CHF narrow	0.5	Fr. 0.5
+en	currency CHF short	1234	CHF 1,234.00
+en	currency CHF short	12345	CHF 12,345.00
+en	currency CHF short	1234567.891	CHF 1,234,567.89
+en	currency CHF short	-1234.5000	-CHF 1,234.50
+en	currency CHF short	0.00120	CHF 0.00
+en	currency CHF short	1500	CHF 1,500.00
+en	currency CHF short	999.995	CHF 1,000.00
+en	currency CHF short	1e-7	CHF 0.00
+en	currency CHF short	1.5e3	CHF 1,500.00
+en	currency CHF short	123456789012345678901234.5	CHF 123,456,789,012,345,678,901,234.50
+en	currency CHF narrow	0	Fr. 0.00
+en	currency CHF narrow	-0	-Fr. 0.00
+en	currency CHF narrow	+0	+Fr. 0.00
+en	currency CHF narrow	5	Fr. 5.00
+en	currency CHF narrow	+5	+Fr. 5.00
+en	currency CHF narrow	-5	-Fr. 5.00
+en	currency CHF narrow	1	Fr. 1.00
+en	currency CHF narrow	0.5	Fr. 0.50
 en	currency CHF narrow	1.50	Fr. 1.50
 en	currency CHF narrow	-1.50	-Fr. 1.50
-en	currency CHF narrow	0042	Fr. 0,042
+en	currency CHF narrow	0042	Fr. 0,042.00
 en	currency CHF narrow	0042.10	Fr. 0,042.10
-en	currency CHF narrow	1234	Fr. 1,234
-en	currency CHF narrow	12345	Fr. 12,345
-en	currency CHF narrow	1234567.891	Fr. 1,234,567.891
-en	currency CHF narrow	-1234.5000	-Fr. 1,234.5000
-en	currency CHF narrow	0.00120	Fr. 0.00120
-en	currency CHF narrow	1500	Fr. 1,500
-en	currency CHF narrow	999.995	Fr. 999.995
-en	currency CHF narrow	1e-7	Fr. 0.0000001
-en	currency CHF narrow	1.5e3	Fr. 1,500
-en	currency CHF narrow	123456789012345678901234.5	Fr. 123,456,789,012,345,678,901,234.5
-en	currency CHF long	0	0 Swiss francs
-en	currency CHF long	-0	-0 Swiss francs
-en	currency CHF long	+0	+0 Swiss francs
-en	currency CHF long	5	5 Swiss francs
-en	currency CHF long	+5	+5 Swiss francs
-en	currency CHF long	-5	-5 Swiss francs
-en	currency CHF long	1	1 Swiss franc
-en	currency CHF long	0.5	0.5 Swiss francs
+en	currency CHF narrow	1234	Fr. 1,234.00
+en	currency CHF narrow	12345	Fr. 12,345.00
+en	currency CHF narrow	1234567.891	Fr. 1,234,567.89
+en	currency CHF narrow	-1234.5000	-Fr. 1,234.50
+en	currency CHF narrow	0.00120	Fr. 0.00
+en	currency CHF narrow	1500	Fr. 1,500.00
+en	currency CHF narrow	999.995	Fr. 1,000.00
+en	currency CHF narrow	1e-7	Fr. 0.00
+en	currency CHF narrow	1.5e3	Fr. 1,500.00
+en	currency CHF narrow	123456789012345678901234.5	Fr. 123,456,789,012,345,678,901,234.50
+en	currency CHF long	0	0.00 Swiss francs
+en	currency CHF long	-0	-0.00 Swiss francs
+en	currency CHF long	+0	+0.00 Swiss francs
+en	currency CHF long	5	5.00 Swiss francs
+en	currency CHF long	+5	+5.00 Swiss francs
+en	currency CHF long	-5	-5.00 Swiss francs
+en	currency CHF long	1	1.00 Swiss francs
+en	currency CHF long	0.5	0.50 Swiss francs
 en	currency CHF long	1.50	1.50 Swiss francs
 en	currency CHF long	-1.50	-1.50 Swiss francs
-en	currency CHF long	0042	0,042 Swiss francs
+en	currency CHF long	0042	0,042.00 Swiss francs
 en	currency CHF long	0042.10	0,042.10 Swiss francs
-en	currency CHF long	1234	1,234 Swiss francs
-en	currency CHF long	12345	12,345 Swiss francs
-en	currency CHF long	1234567.891	1,234,567.891 Swiss francs
-en	currency CHF long	-1234.5000	-1,234.5000 Swiss francs
-en	currency CHF long	0.00120	0.00120 Swiss francs
-en	currency CHF long	1500	1,500 Swiss francs
-en	currency CHF long	999.995	999.995 Swiss francs
-en	currency CHF long	1e-7	0.0000001 Swiss francs
-en	currency CHF long	1.5e3	1,500 Swiss francs
-en	currency CHF long	123456789012345678901234.5	123,456,789,012,345,678,901,234.5 Swiss francs
+en	currency CHF long	1234	1,234.00 Swiss francs
+en	currency CHF long	12345	12,345.00 Swiss francs
+en	currency CHF long	1234567.891	1,234,567.89 Swiss francs
+en	currency CHF long	-1234.5000	-1,234.50 Swiss francs
+en	currency CHF long	0.00120	0.00 Swiss francs
+en	currency CHF long	1500	1,500.00 Swiss francs
+en	currency CHF long	999.995	1,000.00 Swiss francs
+en	currency CHF long	1e-7	0.00 Swiss francs
+en	currency CHF long	1.5e3	1,500.00 Swiss francs
+en	currency CHF long	123456789012345678901234.5	123,456,789,012,345,678,901,234.50 Swiss francs
 en	units meter short	0	0 m
 en	units meter short	-0	-0 m
 en	units meter short	+0	+0 m
@@ -2761,28 +2761,28 @@ en	range compact long	-5..5	-5 – 5
 en	range compact long	1234..12345	1.2–12 thousand
 en	range compact long	-0..0	-0 – 0
 en	range compact long	1500..2500000	1.5 thousand – 2.5 million
-en	range currency EUR short	1..5	€1 – €5
-en	range currency EUR short	1.50..2	€1.50 – €2
-en	range currency EUR short	5..5	~€5
-en	range currency EUR short	5..5.0	€5 – €5.0
-en	range currency EUR short	0042..7	€0,042 – €7
-en	range currency EUR short	-5..5	-€5 – €5
-en	range currency EUR short	1234..12345	€1,234 – €12,345
-en	range currency EUR short	-0..0	-€0 – €0
-en	range currency EUR short	1500..2500000	€1,500 – €2,500,000
-en	range currency USD long	1..5	1–5 US dollars
-en	range currency USD long	1.50..2	1.50–2 US dollars
-en	range currency USD long	5..5	~5 US dollars
-en	range currency USD long	5..5.0	5–5.0 US dollars
-en	range currency USD long	0042..7	0,042–7 US dollars
-en	range currency USD long	-5..5	-5 – 5 US dollars
-en	range currency USD long	1234..12345	1,234–12,345 US dollars
-en	range currency USD long	-0..0	-0 – 0 US dollars
-en	range currency USD long	1500..2500000	1,500–2,500,000 US dollars
+en	range currency EUR short	1..5	€1.00 – €5.00
+en	range currency EUR short	1.50..2	€1.50 – €2.00
+en	range currency EUR short	5..5	~€5.00
+en	range currency EUR short	5..5.0	~€5.00
+en	range currency EUR short	0042..7	€0,042.00 – €7.00
+en	range currency EUR short	-5..5	-€5.00 – €5.00
+en	range currency EUR short	1234..12345	€1,234.00 – €12,345.00
+en	range currency EUR short	-0..0	-€0.00 – €0.00
+en	range currency EUR short	1500..2500000	€1,500.00 – €2,500,000.00
+en	range currency USD long	1..5	1.00–5.00 US dollars
+en	range currency USD long	1.50..2	1.50–2.00 US dollars
+en	range currency USD long	5..5	~5.00 US dollars
+en	range currency USD long	5..5.0	~5.00 US dollars
+en	range currency USD long	0042..7	0,042.00–7.00 US dollars
+en	range currency USD long	-5..5	-5.00 – 5.00 US dollars
+en	range currency USD long	1234..12345	1,234.00–12,345.00 US dollars
+en	range currency USD long	-0..0	-0.00 – 0.00 US dollars
+en	range currency USD long	1500..2500000	1,500.00–2,500,000.00 US dollars
 en	range currency JPY narrow	1..5	¥1 – ¥5
-en	range currency JPY narrow	1.50..2	¥1.50 – ¥2
+en	range currency JPY narrow	1.50..2	~¥2
 en	range currency JPY narrow	5..5	~¥5
-en	range currency JPY narrow	5..5.0	¥5 – ¥5.0
+en	range currency JPY narrow	5..5.0	~¥5
 en	range currency JPY narrow	0042..7	¥0,042 – ¥7
 en	range currency JPY narrow	-5..5	-¥5 – ¥5
 en	range currency JPY narrow	1234..12345	¥1,234 – ¥12,345

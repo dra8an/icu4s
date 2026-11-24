@@ -419,6 +419,13 @@ them and each part is checked against ICU4C's output.
 - [x] F6 (2026-11-19). The zone styles (specific, generic, localized offset, long and short; location; exemplar city), alone or with a time or a date and time; in the comparison of F5.
 - [x] F7. Date intervals, relative dates on the new values. Done 2026-11-19: `DateRangeFormatter<FS>` (DateIntervals, on ICUDateIntervalFormatter with the skeleton of the field set; against ICU4C's DateIntervalFormat: 703,150 of 707,000 the same in the Gregorian calendar, the others known; golden tests in 4 calendars); `RelativeTimeFormatter` (RelativeDates; ICU4X's unit, width and numeric, a DecimalNumber written as it is; against ICU4C's RelativeDateTimeFormatter with a NumberFormat of the same digits: 762,706 of 768,000 the same, the others known: the 7 fallback identifiers, ur-IN). Every calendar (full run of 2026-11-19, after 2 fixes that it found: a combining mark after a quote in `nnh`'s patterns; a 12-hour clock is the field h or K, not a quoted letter in `gd`, `vi`, `de`): field sets 12,665,098 of 12,726,000 the same (18 calendars), ranges 2,813,036 of 2,828,000 (4 calendars); every difference is of a known kind (`known-differences.md`, "The building blocks").
 - [x] F8. README, the API direction document (a new document that extends it), the audit, the example apps, a full `Scripts/verify-icu4c.sh`. Done 2026-11-19: README, `Building blocks 2026-11-19.md` (extends the API direction document), `known-differences.md`, `icu4c-tests.md`, `check-example.sh` case 12 (it found that `.ymd(.long)` did not compile with a leading dot: fixed). The size of apps that do not use the new API: decision 110. A full `Scripts/verify-icu4c.sh`: the results of before are unchanged; the number comparisons now also count the 7 identifiers of decision 93 as known.
+- 2026-11-24. `CurrencyFormatter` rounds to the currency's digits (CLDR currencyData, half to even) and pads, as ICU4C's
+  NumberFormatter and ICU4X's CurrencyFormatter: "€5.00", not "€5" (found by the user; decision 109's correction). The
+  comparison's currency cases now give ICU4C the currency's own precision (`Verification/formatter_cases.py`; with the
+  old code 223,339 lines differ, with the new the same 3,520 known ones). ICU4X's currency tests ported:
+  `CurrencyFormatterICU4XTests` (66 cases from `Verification/icu4x_currency_cases.py`; 46 run, 2 follow ICU4C: the
+  escudo's space before its empty symbol; 20 need the code, no-currency or accounting forms, which only the lower
+  layer has).
 
 ## Data without the user's knowledge (plan of 2026-11-20, decision 112)
 

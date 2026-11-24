@@ -152,9 +152,9 @@ extension CurrencyFormat {
 
 // Decision 117.
 // Decision 109.
-/// Writes an amount of money: "€1,234.50", "1.234,50 €", or with the name "1,234.50 euros". The number is written as it
-/// is: the caller rounds it to the digits of the currency. ICU4X's CurrencyFormatter (short and narrow) and
-/// LongCurrencyFormatter (long). Made of the writer of the core.
+/// Writes an amount of money: "€1,234.50", "1.234,50 €", or with the name "1,234.50 euros". The number is rounded to the
+/// digits of the currency and padded with zeros (5 is "€5.00", ¥1500.4 is "¥1,500"), half to even, as ICU4C's
+/// NumberFormatter and ICU4X's CurrencyFormatter (short and narrow) and LongCurrencyFormatter (long).
 public struct CurrencyFormatter: Sendable {
     /// How the currency is written.
     public enum Width: Sendable, Hashable {
@@ -172,11 +172,15 @@ public struct CurrencyFormatter: Sendable {
     let pluralRules: CompiledPluralRules?
     package let pluralRanges: String
 
-    /// The text of an amount: "€1,234.50". The number is written as it is; round it to the currency's digits first.
+    /// The text of an amount: "€1,234.50"; the number rounded to the currency's digits.
     public func format(_ number: DecimalNumber) -> String { writer.text(pieces(number.quantity, approximately: false)) }
 
     package func pieces(_ input: DecimalQuantity, approximately: Bool) -> NumberPieces {
         var value = input
+        // The digits of the currency (CLDR's currencyData: 2 for EUR, 0 for JPY, 3 for BHD), rounded half to even and
+        // padded with zeros, as ICU4C's NumberFormatter and ICU4X's CurrencyFormatter do: 5 is "€5.00", 1234.567
+        // "€1,234.57" (found 2026-11-24: it wrote the number as it was, "€5").
+        applyPrecision(currency.precision(cash: false), to: &value, mode: .halfEven, hideTrailingZerosIfWhole: false)
         value.minInteger = max(value.minInteger, 1)
         var pieces = writer.pieces(value, approximately: approximately)
         // The name of the currency, in the plural form of the number, with the locale's pattern for a number and a name.

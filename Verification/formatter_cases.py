@@ -72,7 +72,12 @@ FORMATTERS += [
 ]
 for currency in ["EUR", "USD", "JPY", "CHF"]:
     for width, skeleton in [("short", None), ("narrow", "unit-width-narrow"), ("long", "unit-width-full-name")]:
-        FORMATTERS.append((f"currency {currency} {width}", lambda n, c=currency, s=skeleton: [f"currency/{c}"] + ([s] if s else []) + exact(n)))
+        # ICU4C's own precision of the currency (its digits from CLDR, half to even), not the digits that the number
+        # shows: CurrencyFormatter rounds as ICU4C's NumberFormatter and ICU4X's CurrencyFormatter do (2026-11-24: with
+        # the number's own digits here, ICU4C was told to write "€5" and the comparison could not find that
+        # CurrencyFormatter did not round). Only the integer width and the sign of `exact` stay.
+        FORMATTERS.append((f"currency {currency} {width}", lambda n, c=currency, s=skeleton: [f"currency/{c}"] + ([s] if s else [])
+                           + [p for p in exact(n) if not p.startswith(".") and p != "precision-integer"]))
 for unit, category in [("meter", "length"), ("kilogram", "mass"), ("hour", "duration"), ("kilometer-per-hour", "speed"), ("percent", "concentr")]:
     for width, skeleton in [("short", None), ("narrow", "unit-width-narrow"), ("long", "unit-width-full-name")]:
         FORMATTERS.append((f"units {unit} {width}", lambda n, u=unit, c=category, s=skeleton:
