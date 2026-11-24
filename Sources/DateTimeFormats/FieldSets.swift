@@ -11,7 +11,12 @@ import DatePatterns
 
 /// The length of the fields of a field set (ICU4X's Length): "January 5, 2025", "Jan 5, 2025", "1/5/25".
 public enum FieldSetLength: Sendable, Hashable {
-    case long, medium, short
+    /// "January 5, 2025".
+    case long
+    /// "Jan 5, 2025".
+    case medium
+    /// "1/5/25".
+    case short
 
     var style: DateStyle { self == .long ? .long : self == .medium ? .medium : .short }
 }
@@ -19,7 +24,10 @@ public enum FieldSetLength: Sendable, Hashable {
 /// How the numeric fields line up (ICU4X's Alignment): `.auto` as the locale writes them; `.column` padded with zeros,
 /// for a column of dates ("05/06/2025").
 public enum FieldSetAlignment: Sendable, Hashable {
-    case auto, column
+    /// As the locale writes the numbers: "5/6/2025".
+    case auto
+    /// Padded with zeros, for a column of dates: "05/06/2025".
+    case column
 }
 
 /// How much of the year to show (ICU4X's YearStyle).
@@ -126,6 +134,7 @@ public struct FieldSetSpec: Sendable, Hashable {
 
 /// A field set: the fields to show.
 public protocol FieldSet: Sendable {
+    /// What the set asks for: the fields, their length, the alignment, the year style and the precision of the time.
     var spec: FieldSetSpec { get }
 }
 
@@ -139,6 +148,7 @@ public protocol FormatsPlainDateTime: FieldSet {}
 /// The fields of a date: the day of the month, with the month, the year, the weekday (ICU4X's D, MD, YMD, DE, MDE, YMDE,
 /// E).
 public struct DateFieldSet: FormatsPlainDate, Hashable {
+    /// What the set asks for: the fields, their length, the alignment, the year style and the precision of the time.
     public let spec: FieldSetSpec
 
     /// "5" (D).
@@ -180,6 +190,7 @@ public struct DateFieldSet: FormatsPlainDate, Hashable {
 
 /// A period of the calendar: a year, a month, a month of a year (ICU4X's Y, M, YM).
 public struct CalendarPeriodFieldSet: FormatsPlainDate, Hashable {
+    /// What the set asks for: the fields, their length, the alignment, the year style and the precision of the time.
     public let spec: FieldSetSpec
 
     /// "2025" (Y).
@@ -198,8 +209,10 @@ public struct CalendarPeriodFieldSet: FormatsPlainDate, Hashable {
 
 /// The time of day (ICU4X's T): "3:05 PM".
 public struct TimeFieldSet: FormatsPlainTime, Hashable {
+    /// What the set asks for: the fields, their length, the alignment, the year style and the precision of the time.
     public let spec: FieldSetSpec
 
+    /// "3:05 PM" (T): the time of day, to the minute by default.
     public static func t(_ precision: TimePrecision = .minute, alignment: FieldSetAlignment = .auto) -> TimeFieldSet {
         TimeFieldSet(spec: FieldSetSpec(length: .medium, alignment: alignment, precision: precision))
     }
@@ -214,6 +227,7 @@ public struct TimeFieldSet: FormatsPlainTime, Hashable {
 
 /// A date and a time: "Jan 5, 2025, 3:05 PM". Made with `DateFieldSet.withTime`.
 public struct DateAndTimeFieldSet: FormatsPlainDateTime, Hashable {
+    /// What the set asks for: the fields, their length, the alignment, the year style and the precision of the time.
     public let spec: FieldSetSpec
 
     /// The date and the time with a zone: "Jan 5, 2025, 3:05 PM CEST".
@@ -227,6 +241,7 @@ public struct DateAndTimeFieldSet: FormatsPlainDateTime, Hashable {
 /// A time zone alone (ICU4X's zone field sets), or a time, or a date and a time, with a zone. It formats only a
 /// ZonedDateTime.
 public struct ZonedFieldSet: FieldSet, Hashable {
+    /// What the set asks for: the fields, their length, the alignment, the year style and the precision of the time.
     public let spec: FieldSetSpec
 
     /// The zone alone: "Central European Summer Time".
@@ -237,33 +252,45 @@ public struct ZonedFieldSet: FieldSet, Hashable {
 
 // The field sets by a leading dot where a function takes any field set: `dateTimeFormatter(.ymd(.long), ...)`.
 extension FieldSet where Self == DateFieldSet {
+    /// "5" (D). The same as `DateFieldSet.d`, for a function that takes any field set.
     public static func d(_ length: FieldSetLength = .medium, alignment: FieldSetAlignment = .auto) -> DateFieldSet { DateFieldSet.d(length, alignment: alignment) }
+    /// "Jan 5" (MD). The same as `DateFieldSet.md`, for a function that takes any field set.
     public static func md(_ length: FieldSetLength = .medium, alignment: FieldSetAlignment = .auto) -> DateFieldSet { DateFieldSet.md(length, alignment: alignment) }
+    /// "Jan 5, 2025" (YMD). The same as `DateFieldSet.ymd`, for a function that takes any field set.
     public static func ymd(_ length: FieldSetLength = .medium, alignment: FieldSetAlignment = .auto, yearStyle: YearStyle = .auto) -> DateFieldSet {
         DateFieldSet.ymd(length, alignment: alignment, yearStyle: yearStyle)
     }
+    /// "Sun 5" (DE). The same as `DateFieldSet.de`, for a function that takes any field set.
     public static func de(_ length: FieldSetLength = .medium, alignment: FieldSetAlignment = .auto) -> DateFieldSet { DateFieldSet.de(length, alignment: alignment) }
+    /// "Sun, Jan 5" (MDE). The same as `DateFieldSet.mde`, for a function that takes any field set.
     public static func mde(_ length: FieldSetLength = .medium, alignment: FieldSetAlignment = .auto) -> DateFieldSet { DateFieldSet.mde(length, alignment: alignment) }
+    /// "Sun, Jan 5, 2025" (YMDE). The same as `DateFieldSet.ymde`, for a function that takes any field set.
     public static func ymde(_ length: FieldSetLength = .medium, alignment: FieldSetAlignment = .auto, yearStyle: YearStyle = .auto) -> DateFieldSet {
         DateFieldSet.ymde(length, alignment: alignment, yearStyle: yearStyle)
     }
+    /// "Sunday" (E). The same as `DateFieldSet.e`, for a function that takes any field set.
     public static func e(_ length: FieldSetLength = .medium) -> DateFieldSet { DateFieldSet.e(length) }
 }
 
 extension FieldSet where Self == CalendarPeriodFieldSet {
+    /// "2025" (Y). The same as `CalendarPeriodFieldSet.y`, for a function that takes any field set.
     public static func y(_ length: FieldSetLength = .medium, alignment: FieldSetAlignment = .auto, yearStyle: YearStyle = .auto) -> CalendarPeriodFieldSet {
         CalendarPeriodFieldSet.y(length, alignment: alignment, yearStyle: yearStyle)
     }
+    /// "Jan" (M). The same as `CalendarPeriodFieldSet.m`, for a function that takes any field set.
     public static func m(_ length: FieldSetLength = .medium, alignment: FieldSetAlignment = .auto) -> CalendarPeriodFieldSet { CalendarPeriodFieldSet.m(length, alignment: alignment) }
+    /// "Jan 2025" (YM). The same as `CalendarPeriodFieldSet.ym`, for a function that takes any field set.
     public static func ym(_ length: FieldSetLength = .medium, alignment: FieldSetAlignment = .auto, yearStyle: YearStyle = .auto) -> CalendarPeriodFieldSet {
         CalendarPeriodFieldSet.ym(length, alignment: alignment, yearStyle: yearStyle)
     }
 }
 
 extension FieldSet where Self == TimeFieldSet {
+    /// "3:05 PM" (T). The same as `TimeFieldSet.t`, for a function that takes any field set.
     public static func t(_ precision: TimePrecision = .minute, alignment: FieldSetAlignment = .auto) -> TimeFieldSet { TimeFieldSet.t(precision, alignment: alignment) }
 }
 
 extension FieldSet where Self == ZonedFieldSet {
+    /// The zone alone: "Central European Summer Time". The same as `ZonedFieldSet.zone`, for a function that takes any field set.
     public static func zone(_ style: ZoneStyle) -> ZonedFieldSet { ZonedFieldSet.zone(style) }
 }

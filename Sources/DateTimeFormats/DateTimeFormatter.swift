@@ -19,6 +19,7 @@ import DatePatterns
 ///
 /// A date in another calendar is formatted in the calendar of the formatter: the same day.
 public struct DateTimeFormatter<FS: FieldSet>: Sendable {
+    /// The fields that the formatter shows.
     public let fieldSet: FS
     /// The calendar of the formatter, for example "gregorian".
     public let calendar: String
@@ -133,11 +134,15 @@ extension DateTimeFormatter {
     // at run time or not) or a value that the code names; the calendar a value that the code names, the Gregorian calendar
     // by default.
 
+    /// A formatter of a field set in a locale that is known only at run time (an identifier such as "de-AT"), in a
+    /// calendar that the code names (the Gregorian calendar by default).
     @_alwaysEmitIntoClient
     public init(_ fieldSet: FS, calendar: CalendarIdentifier = .gregorian, locale: String) {
         self = DateFormat.tables.dateTimeFormatter(fieldSet, calendar: calendar, inLocaleIdentifier: locale)
     }
 
+    /// A formatter of a field set in a locale that the code names (`.de`), in a calendar that the code names (the
+    /// Gregorian calendar by default): the data tool gives the app the data of that locale and calendar.
     @_alwaysEmitIntoClient
     public init(_ fieldSet: FS, calendar: CalendarIdentifier = .gregorian, locale: LocaleIdentifier) {
         self = DateFormat.tables.dateTimeFormatter(fieldSet, calendar: calendar, in: locale)

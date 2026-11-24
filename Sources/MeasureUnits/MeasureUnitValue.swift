@@ -12,24 +12,87 @@ import Units
 /// are, as in ICU4C.
 public struct MeasureUnit: Equatable, Sendable {
     /// UMeasureUnitComplexity of ICU4C.
-    public enum Complexity: Sendable { case single, compound, mixed }
+    public enum Complexity: Sendable {
+        /// One unit, with a prefix and a power or not: "kilometer", "square-meter".
+        case single
+        /// A product or quotient of units: "meter-per-second".
+        case compound
+        /// Units added up, as in "5 ft, 10 in": "foot-and-inch".
+        case mixed
+    }
 
     /// A prefix of a unit: kilo is 10 to the power 3, kibi is 1024 to the power 1 (UMeasurePrefix of ICU4C).
     public struct Prefix: Equatable, Sendable {
+        /// The base of the prefix: 10 for the SI prefixes (kilo), 1024 for the binary ones (kibi).
         public let base: Int
+        /// The power of the base: 3 for kilo (10³), 1 for kibi (1024¹).
         public let power: Int
+        /// No prefix: 10⁰.
         public static let one = Prefix(base: 10, power: 0)
-        public static let quecto = Prefix(base: 10, power: -30), ronto = Prefix(base: 10, power: -27), yocto = Prefix(base: 10, power: -24)
-        public static let zepto = Prefix(base: 10, power: -21), atto = Prefix(base: 10, power: -18), femto = Prefix(base: 10, power: -15)
-        public static let pico = Prefix(base: 10, power: -12), nano = Prefix(base: 10, power: -9), micro = Prefix(base: 10, power: -6)
-        public static let milli = Prefix(base: 10, power: -3), centi = Prefix(base: 10, power: -2), deci = Prefix(base: 10, power: -1)
-        public static let deka = Prefix(base: 10, power: 1), hecto = Prefix(base: 10, power: 2), kilo = Prefix(base: 10, power: 3)
-        public static let mega = Prefix(base: 10, power: 6), giga = Prefix(base: 10, power: 9), tera = Prefix(base: 10, power: 12)
-        public static let peta = Prefix(base: 10, power: 15), exa = Prefix(base: 10, power: 18), zetta = Prefix(base: 10, power: 21)
-        public static let yotta = Prefix(base: 10, power: 24), ronna = Prefix(base: 10, power: 27), quetta = Prefix(base: 10, power: 30)
-        public static let kibi = Prefix(base: 1024, power: 1), mebi = Prefix(base: 1024, power: 2), gibi = Prefix(base: 1024, power: 3)
-        public static let tebi = Prefix(base: 1024, power: 4), pebi = Prefix(base: 1024, power: 5), exbi = Prefix(base: 1024, power: 6)
-        public static let zebi = Prefix(base: 1024, power: 7), yobi = Prefix(base: 1024, power: 8)
+        /// Quecto: 10⁻³⁰.
+        public static let quecto = Prefix(base: 10, power: -30)
+        /// Ronto: 10⁻²⁷.
+        public static let ronto = Prefix(base: 10, power: -27)
+        /// Yocto: 10⁻²⁴.
+        public static let yocto = Prefix(base: 10, power: -24)
+        /// Zepto: 10⁻²¹.
+        public static let zepto = Prefix(base: 10, power: -21)
+        /// Atto: 10⁻¹⁸.
+        public static let atto = Prefix(base: 10, power: -18)
+        /// Femto: 10⁻¹⁵.
+        public static let femto = Prefix(base: 10, power: -15)
+        /// Pico: 10⁻¹².
+        public static let pico = Prefix(base: 10, power: -12)
+        /// Nano: 10⁻⁹.
+        public static let nano = Prefix(base: 10, power: -9)
+        /// Micro: 10⁻⁶.
+        public static let micro = Prefix(base: 10, power: -6)
+        /// Milli: 10⁻³.
+        public static let milli = Prefix(base: 10, power: -3)
+        /// Centi: 10⁻².
+        public static let centi = Prefix(base: 10, power: -2)
+        /// Deci: 10⁻¹.
+        public static let deci = Prefix(base: 10, power: -1)
+        /// Deka: 10¹.
+        public static let deka = Prefix(base: 10, power: 1)
+        /// Hecto: 10².
+        public static let hecto = Prefix(base: 10, power: 2)
+        /// Kilo: 10³.
+        public static let kilo = Prefix(base: 10, power: 3)
+        /// Mega: 10⁶.
+        public static let mega = Prefix(base: 10, power: 6)
+        /// Giga: 10⁹.
+        public static let giga = Prefix(base: 10, power: 9)
+        /// Tera: 10¹².
+        public static let tera = Prefix(base: 10, power: 12)
+        /// Peta: 10¹⁵.
+        public static let peta = Prefix(base: 10, power: 15)
+        /// Exa: 10¹⁸.
+        public static let exa = Prefix(base: 10, power: 18)
+        /// Zetta: 10²¹.
+        public static let zetta = Prefix(base: 10, power: 21)
+        /// Yotta: 10²⁴.
+        public static let yotta = Prefix(base: 10, power: 24)
+        /// Ronna: 10²⁷.
+        public static let ronna = Prefix(base: 10, power: 27)
+        /// Quetta: 10³⁰.
+        public static let quetta = Prefix(base: 10, power: 30)
+        /// Kibi: 1024¹.
+        public static let kibi = Prefix(base: 1024, power: 1)
+        /// Mebi: 1024².
+        public static let mebi = Prefix(base: 1024, power: 2)
+        /// Gibi: 1024³.
+        public static let gibi = Prefix(base: 1024, power: 3)
+        /// Tebi: 1024⁴.
+        public static let tebi = Prefix(base: 1024, power: 4)
+        /// Pebi: 1024⁵.
+        public static let pebi = Prefix(base: 1024, power: 5)
+        /// Exbi: 1024⁶.
+        public static let exbi = Prefix(base: 1024, power: 6)
+        /// Zebi: 1024⁷.
+        public static let zebi = Prefix(base: 1024, power: 7)
+        /// Yobi: 1024⁸.
+        public static let yobi = Prefix(base: 1024, power: 8)
 
         init(base: Int, power: Int) { (self.base, self.power) = (base, power) }
 
@@ -55,6 +118,7 @@ public struct MeasureUnit: Equatable, Sendable {
 
     public static func == (a: MeasureUnit, b: MeasureUnit) -> Bool { a.identifier == b.identifier }
 
+    /// Whether the unit is one unit, a compound or a mixed unit.
     public var complexity: Complexity { unit.isMixed ? .mixed : unit.isCompound ? .compound : .single }
 
     /// The prefix of a single unit; one for no unit. nil for a compound or mixed unit.

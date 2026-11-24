@@ -32,7 +32,7 @@ NumberSkeletons	82	50 (60%)	12
 NumberRanges	28	13 (46%)	9
 RuleNumbers	2	2 (100%)	2
 Units	36	22 (61%)	3
-MeasureUnits	59	14 (23%)	4
+MeasureUnits	59	53 (89%)	4
 RelativeDates	110	85 (77%)	26
 RelativeDateStyles	6	3 (50%)	3
 DateIntervals	17	11 (64%)	4
@@ -40,6 +40,6 @@ DisplayNames	30	19 (63%)	6
 LocaleNames	24	21 (87%)	3
 Converters	140	78 (55%)	18
 Dates	479	336 (70%)	222
-DateTimeFormats	121	69 (57%)	42
-all	3279	1364 (41%)	784
+DateTimeFormats	121	108 (89%)	42
+all	3279	1442 (43%)	784
 # and 4196 generated identifier constants (LocaleIdentifier.de, CurrencyIdentifier.eur, ...), not counted
