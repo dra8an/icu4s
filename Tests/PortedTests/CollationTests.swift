@@ -344,4 +344,12 @@ private func keyOrder(_ a: [UInt8], _ b: [UInt8]) -> Collator.Order {
         // A value that ICU4C refuses is ignored (ICU4C's ucol_open fails; known-differences.md).
         #expect(tables.collator(inLocaleIdentifier: "en-u-ks-bogus").sortKey("Ab") == tables.collator(inLocaleIdentifier: "en").sortKey("Ab"))
     }
+
+    /// The keyword co is read only by the initializer of types (decision 165): the plain one gives the default order.
+    @Test func coKeyword() {
+        let plain = tables.collator(inLocaleIdentifier: "de-u-co-phonebk"), standard = tables.collator(inLocaleIdentifier: "de")
+        let typed = full.collationTypeTables.collator(type: nil, inLocaleIdentifier: "de-u-co-phonebk")
+        #expect(plain.sortKey("Müller") == standard.sortKey("Müller"))
+        #expect(typed.sortKey("Müller") != standard.sortKey("Müller"))
+    }
 }
