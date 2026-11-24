@@ -228,6 +228,7 @@ Each entry: the date, the decision, the reason, and how to change it. The user w
     - To Unicode, at an illegal byte of a table with one state (gsm-03.38-2009), the error has no input: escape callbacks write nothing, and a substitution has the offset of the next byte. The extra offset of the point above happens here too.
     - To Unicode, after an extension mapping of more than one byte, the offsets of the next characters are off, because ICU4C counts those bytes once more.
     These are 7 + 7,275 of the 6.4 million conversions of the comparison. I chose to copy them because the bar of the project is ICU4C's output; the code that does it is small and only runs for these tables (`leavesStaleOffset`, `MBCSToUnicode.icuOffsets`). *To check with you:* whether you would rather have correct offsets there and list them in `known-differences.md`.
+    - **The group D review, 2026-11-24:** keep copying ICU4C's offsets of the fast single-byte paths ("yes, keep copying").
 
 58. **A table converter is found by ICU4C's canonical name for now** (`tables.converter(named: "ibm-1252_P100-2000")`), as the data keys are. Aliases ("windows-1252", "Shift_JIS") come with C4, with ICU4C's rule for a name of more than one converter: the one where the name has a default tag (`WINDOWS*`). `useFallback` (ICU4C's `ucnv_setFallback`) is a setting of `ICUConverter`; as in ICU4C, fallbacks to Unicode and from private use characters are always used.
 
