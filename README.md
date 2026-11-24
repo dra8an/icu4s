@@ -55,13 +55,14 @@ DateTimeFormatter(.yearMonthDayWeekday(.long), locale: "de").format(day)        
 DateTimeFormatter(.yearMonthDay(.short), locale: userLocale).format(day)                   // a string known only at run time
 let now = ZonedDateTime(secondsSince1970: seconds, zone: "Europe/Berlin", calendar: Gregorian())
 DateTimeFormatter(TimeFieldSet.time().withZone(.genericLong), locale: "de").format(now)
+DecimalFormatter(locale: "de").format(1234.5)                                     // 1.234,5
+CurrencyFormatter(currency: "EUR", locale: "de").format(1234.5)                   // 1.234,50 € (the euro's 2 digits)
 var price = DecimalNumber("1234.5")!
 price.round(at: -2)                                                               // 1234.50
 DecimalFormatter(locale: "de").format(price)                                      // 1.234,50
-CurrencyFormatter(currency: "EUR", locale: "de").format(price)                    // 1.234,50 €
 ```
 
-A field set says which fields to show (`.ymd`, `.mde`, `.t`, a zone) and how long they are; the locale picks the pattern. The formatter takes only values that have the fields of its set (`PlainDate`, `PlainTime`, `PlainDateTime`, `ZonedDateTime`). Ranges of dates are `DateRangeFormatter` (product `DateIntervals`), relative times of one unit are `RelativeTimeFormatter` (product `RelativeDates`, "in 1.50 days"). A `DecimalNumber` is rounded and padded by the caller and written as it is by `DecimalFormatter`, `PercentFormatter`, `ScientificFormatter`, `CompactDecimalFormatter`, `CurrencyFormatter` and `UnitsFormatter` (product `Units`); `PluralRuleSet.category(for:)` sees the zeros that it shows.
+A field set says which fields to show (`.yearMonthDay`, `.monthDayWeekday`, `.time`, a zone) and how long they are; the locale picks the pattern. The formatter takes only values that have the fields of its set (`PlainDate`, `PlainTime`, `PlainDateTime`, `ZonedDateTime`). Ranges of dates are `DateRangeFormatter` (product `DateIntervals`), relative times of one unit are `RelativeTimeFormatter` (product `RelativeDates`, "in 1.50 days"). The number formatters (`DecimalFormatter`, `PercentFormatter`, `ScientificFormatter`, `CompactDecimalFormatter`, `CurrencyFormatter`, `UnitsFormatter` in product `Units`) take an `Int`, a `Double` (with the fewest digits that give it back) or a `DecimalNumber`, which the caller rounds and pads to choose the digits; `CompactDecimalFormatter` rounds as its notation does, and `CurrencyFormatter` to the currency's digits (2 for the euro, 0 for the yen), as ICU4C and ICU4X do. `PluralRuleSet.category(for:)` sees the zeros that a `DecimalNumber` shows.
 
 The data tool reads the locales of the app's localizations, of its code and of `icu-data.json`. For a currency, a unit or a zone that the code takes at run time, it ships those of the regions of these locales and says so; listing them in `icu-data.json` is an optimization, never a requirement. A value that the data does not have still gives a text (a currency's code, a unit's identifier; a zone whose rules the data does not have is UTC), and the formatter's `isComplete` is false.
 

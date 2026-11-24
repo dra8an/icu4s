@@ -12,8 +12,8 @@ import Core
 import Numbers
 import Units
 
-print(UnitsFormatter(unit: .kilometerPerHour, locale: .de).format(DecimalNumber(120)))   // 120 km/h
-print(UnitsFormatter(unit: .liter, width: .long, locale: .en).format(DecimalNumber(2)))   // 2 liters
+print(UnitsFormatter(unit: .kilometerPerHour, locale: .de).format(120))   // 120 km/h
+print(UnitsFormatter(unit: .liter, width: .long, locale: .en).format(2))   // 2 liters
 print(UnitConversion.tables.convert(100, from: "mile", to: "kilometer") ?? 0)   // 160.9344
 ```
 

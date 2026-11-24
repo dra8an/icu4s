@@ -434,6 +434,10 @@ them and each part is checked against ICU4C's output.
   currency tests now take compact_format.rs too (121 cases; the 2 that the first reading missed are in), store ICU4C's
   text with each case (from the oracle) and expect it, on the small formatter and on the lower layer; ICU4X differs
   from ICU4C in 26 (pinned). One difference from ICU4C kept: the escudo's long name (known-differences.md).
+- 2026-11-24. Decision 183: `format(_: Int)` and `format(_: Double)` on the 7 small formatters (emitted into the app;
+  NaN and the infinities as ICU4C writes them, compared in all identifiers). Fixed on the way: "today" for NaN with
+  `.auto` in RelativeTimeFormatter, and the plural form of NaN and ∞ ("other"). The overview pages and the README use
+  plain numbers; the README had the field set names of before question 24a.
 
 ## Data without the user's knowledge (plan of 2026-11-20, decision 112)
 

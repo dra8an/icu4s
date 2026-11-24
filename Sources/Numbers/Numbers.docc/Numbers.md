@@ -11,9 +11,14 @@ ICU4C's NumberFormatter.
 ```swift
 import Numbers
 
-print(DecimalFormatter(locale: .de).format(DecimalNumber("1234.5")!))   // 1.234,5
-print(PercentFormatter(locale: .en).format(DecimalNumber(12)))   // 12%
-print(ScientificFormatter(locale: .en).format(DecimalNumber(1234)))   // 1.234E3
+print(DecimalFormatter(locale: .de).format(1234.5))   // 1.234,5
+print(PercentFormatter(locale: .en).format(12))   // 12%
+print(ScientificFormatter(locale: .en).format(1234))   // 1.234E3
+
+// A DecimalNumber chooses the digits: rounded at the hundredths, 1234.5 shows 2 of them.
+var price = DecimalNumber("1234.5")!
+price.round(at: -2)
+print(DecimalFormatter(locale: .de).format(price))   // 1.234,50
 ```
 
 ### Data

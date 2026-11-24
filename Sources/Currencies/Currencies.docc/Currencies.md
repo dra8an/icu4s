@@ -12,8 +12,8 @@ the euro, none for the yen) and padded with zeros, as ICU4C and ICU4X do.
 import Numbers
 import Currencies
 
-print(CurrencyFormatter(currency: .eur, locale: .de).format(DecimalNumber("1234.5")!))   // 1.234,50 €
-print(CurrencyFormatter(currency: .usd, width: .long, locale: .en).format(DecimalNumber("3.00")!))   // 3.00 US dollars
+print(CurrencyFormatter(currency: .eur, locale: .de).format(1234.5))   // 1.234,50 €
+print(CurrencyFormatter(currency: .usd, width: .long, locale: .en).format(3))   // 3.00 US dollars
 ```
 
 ### Data

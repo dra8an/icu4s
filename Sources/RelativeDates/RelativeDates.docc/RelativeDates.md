@@ -11,8 +11,8 @@ Relative dates and times, as ICU4C's RelativeDateTimeFormatter and ICU4X's Relat
 import Numbers
 import RelativeDates
 
-print(RelativeTimeFormatter(unit: .day, numeric: .auto, locale: .en).format(DecimalNumber(-1)))   // yesterday
-print(RelativeTimeFormatter(unit: .hour, locale: .de).format(DecimalNumber(3)))   // in 3 Stunden
+print(RelativeTimeFormatter(unit: .day, numeric: .auto, locale: .en).format(-1))   // yesterday
+print(RelativeTimeFormatter(unit: .hour, locale: .de).format(3))   // in 3 Stunden
 ```
 
 ### Data

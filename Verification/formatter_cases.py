@@ -17,6 +17,10 @@ default, so its skeleton has no precision.
 
 NUMBERS = ["0", "-0", "+0", "5", "+5", "-5", "1", "0.5", "1.50", "-1.50", "0042", "0042.10", "1234", "12345",
            "1234567.891", "-1234.5000", "0.00120", "1500", "999.995", "1e-7", "1.5e3", "123456789012345678901234.5"]
+# A Double that is not a number or infinite (2026-11-24, the Double overloads of the formatters): icu4s-verify gives it
+# to format(_: Double), and ICU4C gets the formatter's settings without digits.
+NONFINITE = ["NaN", "Infinity", "-Infinity"]
+NUMBERS += NONFINITE
 
 
 def shape(number):
@@ -33,6 +37,8 @@ def shape(number):
 def significant(number):
     """The significant digits that the number shows (DecimalNumber.significantDigitsShown)."""
     from decimal import Decimal
+    if number in NONFINITE:
+        return 0
     text = number.lstrip("+-")
     value = Decimal(text)
     if value == 0:
@@ -49,6 +55,8 @@ def significant(number):
 
 def exact(number):
     """The skeleton that writes the number with the digits that it shows."""
+    if number in NONFINITE:
+        return []
     integer, fraction = shape(number)
     parts = ["." + "0" * fraction if fraction else "precision-integer"]
     if integer > 1:
@@ -86,7 +94,7 @@ for unit, category in [("meter", "length"), ("kilogram", "mass"), ("hour", "dura
 for name, make in FORMATTERS:
     for number in NUMBERS:
         parts = make(number)
-        skeleton = ("~ " if parts[0] == "~" else "") + " ".join(p for p in parts if p != "~")
+        skeleton = ("~ " if parts[:1] == ["~"] else "") + " ".join(p for p in parts if p not in ("~", ""))
         print(f"{name}\t{skeleton}\t{number}")
 
 # Ranges ("range decimal auto"): the 2 numbers as "a..b", and the skeleton of each end ("first | second"). ICU4C formats

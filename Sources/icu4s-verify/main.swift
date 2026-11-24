@@ -352,17 +352,25 @@ case "formatters":
     // A case: the formatter ("decimal off", "percent approximate", "currency EUR long", "units meter short"), the
     // skeleton of ICU4C (not read here), the number as DecimalNumber reads it (Verification/formatter_cases.py).
     // Each line of the output: locale, formatter, number, the text.
-    let cases = try! String(contentsOfFile: arguments[1], encoding: .utf8).split(separator: "\n").map { $0.split(separator: "\t").map(String.init) }
+    // The skeleton may be empty (a Double that is not a number, with no digits to give ICU4C): keep empty columns.
+    let cases = try! String(contentsOfFile: arguments[1], encoding: .utf8).split(separator: "\n")
+        .map { $0.split(separator: "\t", omittingEmptySubsequences: false).map(String.init) }
     while let locale = readLine() {
-        var out = "", made: [String: (DecimalNumber) -> String] = [:]
+        var out = "", made: [String: any SmallNumberFormatter] = [:]
         for fields in cases {
             let text: String?
             if fields[0].hasPrefix("range ") {
                 text = smallNumberFormatterCase(fields[0], fields[2], locale: locale)
             } else {
-                let format = made[fields[0]] ?? smallNumberFormatter(fields[0], locale: locale)
-                made[fields[0]] = format
-                text = DecimalNumber(fields[2]).map(format)
+                let formatter = made[fields[0]] ?? smallNumberFormatterValue(fields[0], locale: locale)
+                made[fields[0]] = formatter
+                // NaN and the infinities go to format(_: Double), the rest as DecimalNumber reads them.
+                switch fields[2] {
+                case "NaN": text = formatter.format(Double.nan)
+                case "Infinity": text = formatter.format(Double.infinity)
+                case "-Infinity": text = formatter.format(-Double.infinity)
+                default: text = DecimalNumber(fields[2]).map { formatter.format($0) }
+                }
             }
             out += "\(locale)\t\(fields[0])\t\(fields[2])\t\(text ?? "ERROR")\n"
         }
@@ -1109,7 +1117,7 @@ case "relative-time":
                 for unit in RelativeTimeFormatter.Unit.allCases {
                     for (numericName, numeric) in [("always", RelativeTimeFormatter.Numeric.always), ("auto", .auto)] {
                         let formatter = data.relativeDateFormat.relativeTimeFormatter(unit: unit, width: width, numeric: numeric, inLocaleIdentifier: locale)
-                        out += "\(locale)\t\(widthName)\t\(unit)\t\(numericName)\t\(number)\t\(formatter.format(DecimalNumber(number)!))\n"
+                        out += "\(locale)\t\(widthName)\t\(unit)\t\(numericName)\t\(number)\t\(Double(number).flatMap { $0.isFinite ? nil : formatter.format($0) } ?? formatter.format(DecimalNumber(number)!))\n"
                     }
                 }
             }

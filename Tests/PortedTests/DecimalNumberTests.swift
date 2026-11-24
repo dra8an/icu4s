@@ -139,7 +139,7 @@ private func apply(_ operation: Substring, to number: inout DecimalNumber) {
             count += 1
         }
         #expect(wrong.isEmpty, "\(wrong.prefix(5))")
-        #expect(count == 2790)
+        #expect(count == 3141)
     }
 
     /// The plural form of a DecimalNumber is that of its text as ICU4C's PluralRules::select of a decimal number gives it

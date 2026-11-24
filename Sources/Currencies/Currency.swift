@@ -264,3 +264,25 @@ extension CurrencyFormatter {
     /// not have is written with its code.
     public var isComplete: Bool { writer.isComplete }
 }
+
+// The Int and Double overloads (the user, 2026-11-24, question 24b: wrapping a number in DecimalNumber on a known
+// formatter is "incredible user unfriendly"). They are emitted into the app that calls them: the library exports only
+// the small function for a Double that is not a number or infinite.
+extension CurrencyFormatter {
+    /// The text of a whole number: 5 is "€5.00" in English.
+    @_alwaysEmitIntoClient
+    public func format(_ value: Int) -> String { format(DecimalNumber(value)) }
+
+    /// The text of a Double, with the fewest digits that give the same Double back: 1234.5 is "€1,234.50" in English.
+    /// Use a ``DecimalNumber`` to choose the digits. Not a number and the infinities are written as ICU4C writes them
+    /// ("NaN", "∞").
+    @_alwaysEmitIntoClient
+    public func format(_ value: Double) -> String {
+        if let number = DecimalNumber(value) { return format(number) }
+        return format(nonFinite: value)
+    }
+
+    /// The text of a Double that is not a number or infinite, as the formatter writes a number.
+    @usableFromInline
+    func format(nonFinite value: Double) -> String { format(DecimalNumber(quantity: DecimalQuantity(value))) }
+}

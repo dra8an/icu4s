@@ -169,7 +169,9 @@ public struct NumberOptionsFormatter: Sendable, NumberPiecesWriter {
 
     /// The plural form of a DecimalNumber as it is shown (its zeros count); "other" without plural rules.
     package func pluralCategory(of number: DecimalNumber) -> PluralCategory {
-        pluralRules?.category(number.quantity.pluralOperands()) ?? .other
+        // Not a number and the infinities are "other", as ICU4C's PluralRules::select gives them.
+        if number.quantity.isNaN || number.quantity.isInfinite { return .other }
+        return pluralRules?.category(number.quantity.pluralOperands()) ?? .other
     }
 
     /// The plural form of a whole number.

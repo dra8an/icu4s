@@ -1,1863 +1,3 @@
-ar	decimal auto	0	0
-ar	decimal auto	-0	‎-0
-ar	decimal auto	+0	‎+0
-ar	decimal auto	5	5
-ar	decimal auto	+5	‎+5
-ar	decimal auto	-5	‎-5
-ar	decimal auto	1	1
-ar	decimal auto	0.5	0.5
-ar	decimal auto	1.50	1.50
-ar	decimal auto	-1.50	‎-1.50
-ar	decimal auto	0042	0,042
-ar	decimal auto	0042.10	0,042.10
-ar	decimal auto	1234	1,234
-ar	decimal auto	12345	12,345
-ar	decimal auto	1234567.891	1,234,567.891
-ar	decimal auto	-1234.5000	‎-1,234.5000
-ar	decimal auto	0.00120	0.00120
-ar	decimal auto	1500	1,500
-ar	decimal auto	999.995	999.995
-ar	decimal auto	1e-7	0.0000001
-ar	decimal auto	1.5e3	1,500
-ar	decimal auto	123456789012345678901234.5	123,456,789,012,345,678,901,234.5
-ar	decimal off	0	0
-ar	decimal off	-0	‎-0
-ar	decimal off	+0	‎+0
-ar	decimal off	5	5
-ar	decimal off	+5	‎+5
-ar	decimal off	-5	‎-5
-ar	decimal off	1	1
-ar	decimal off	0.5	0.5
-ar	decimal off	1.50	1.50
-ar	decimal off	-1.50	‎-1.50
-ar	decimal off	0042	0042
-ar	decimal off	0042.10	0042.10
-ar	decimal off	1234	1234
-ar	decimal off	12345	12345
-ar	decimal off	1234567.891	1234567.891
-ar	decimal off	-1234.5000	‎-1234.5000
-ar	decimal off	0.00120	0.00120
-ar	decimal off	1500	1500
-ar	decimal off	999.995	999.995
-ar	decimal off	1e-7	0.0000001
-ar	decimal off	1.5e3	1500
-ar	decimal off	123456789012345678901234.5	123456789012345678901234.5
-ar	decimal min2	0	0
-ar	decimal min2	-0	‎-0
-ar	decimal min2	+0	‎+0
-ar	decimal min2	5	5
-ar	decimal min2	+5	‎+5
-ar	decimal min2	-5	‎-5
-ar	decimal min2	1	1
-ar	decimal min2	0.5	0.5
-ar	decimal min2	1.50	1.50
-ar	decimal min2	-1.50	‎-1.50
-ar	decimal min2	0042	0042
-ar	decimal min2	0042.10	0042.10
-ar	decimal min2	1234	1234
-ar	decimal min2	12345	12,345
-ar	decimal min2	1234567.891	1,234,567.891
-ar	decimal min2	-1234.5000	‎-1234.5000
-ar	decimal min2	0.00120	0.00120
-ar	decimal min2	1500	1500
-ar	decimal min2	999.995	999.995
-ar	decimal min2	1e-7	0.0000001
-ar	decimal min2	1.5e3	1500
-ar	decimal min2	123456789012345678901234.5	123,456,789,012,345,678,901,234.5
-ar	decimal onAligned	0	0
-ar	decimal onAligned	-0	‎-0
-ar	decimal onAligned	+0	‎+0
-ar	decimal onAligned	5	5
-ar	decimal onAligned	+5	‎+5
-ar	decimal onAligned	-5	‎-5
-ar	decimal onAligned	1	1
-ar	decimal onAligned	0.5	0.5
-ar	decimal onAligned	1.50	1.50
-ar	decimal onAligned	-1.50	‎-1.50
-ar	decimal onAligned	0042	0,042
-ar	decimal onAligned	0042.10	0,042.10
-ar	decimal onAligned	1234	1,234
-ar	decimal onAligned	12345	12,345
-ar	decimal onAligned	1234567.891	1,234,567.891
-ar	decimal onAligned	-1234.5000	‎-1,234.5000
-ar	decimal onAligned	0.00120	0.00120
-ar	decimal onAligned	1500	1,500
-ar	decimal onAligned	999.995	999.995
-ar	decimal onAligned	1e-7	0.0000001
-ar	decimal onAligned	1.5e3	1,500
-ar	decimal onAligned	123456789012345678901234.5	123,456,789,012,345,678,901,234.5
-ar	decimal thousands	0	0
-ar	decimal thousands	-0	‎-0
-ar	decimal thousands	+0	‎+0
-ar	decimal thousands	5	5
-ar	decimal thousands	+5	‎+5
-ar	decimal thousands	-5	‎-5
-ar	decimal thousands	1	1
-ar	decimal thousands	0.5	0.5
-ar	decimal thousands	1.50	1.50
-ar	decimal thousands	-1.50	‎-1.50
-ar	decimal thousands	0042	0,042
-ar	decimal thousands	0042.10	0,042.10
-ar	decimal thousands	1234	1,234
-ar	decimal thousands	12345	12,345
-ar	decimal thousands	1234567.891	1,234,567.891
-ar	decimal thousands	-1234.5000	‎-1,234.5000
-ar	decimal thousands	0.00120	0.00120
-ar	decimal thousands	1500	1,500
-ar	decimal thousands	999.995	999.995
-ar	decimal thousands	1e-7	0.0000001
-ar	decimal thousands	1.5e3	1,500
-ar	decimal thousands	123456789012345678901234.5	123,456,789,012,345,678,901,234.5
-ar	percent standard	0	0‎%‎
-ar	percent standard	-0	‎-0‎%‎
-ar	percent standard	+0	‎+0‎%‎
-ar	percent standard	5	5‎%‎
-ar	percent standard	+5	‎+5‎%‎
-ar	percent standard	-5	‎-5‎%‎
-ar	percent standard	1	1‎%‎
-ar	percent standard	0.5	0.5‎%‎
-ar	percent standard	1.50	1.50‎%‎
-ar	percent standard	-1.50	‎-1.50‎%‎
-ar	percent standard	0042	0,042‎%‎
-ar	percent standard	0042.10	0,042.10‎%‎
-ar	percent standard	1234	1,234‎%‎
-ar	percent standard	12345	12,345‎%‎
-ar	percent standard	1234567.891	1,234,567.891‎%‎
-ar	percent standard	-1234.5000	‎-1,234.5000‎%‎
-ar	percent standard	0.00120	0.00120‎%‎
-ar	percent standard	1500	1,500‎%‎
-ar	percent standard	999.995	999.995‎%‎
-ar	percent standard	1e-7	0.0000001‎%‎
-ar	percent standard	1.5e3	1,500‎%‎
-ar	percent standard	123456789012345678901234.5	123,456,789,012,345,678,901,234.5‎%‎
-ar	percent explicitSign	0	‎+0‎%‎
-ar	percent explicitSign	-0	‎-0‎%‎
-ar	percent explicitSign	+0	‎+0‎%‎
-ar	percent explicitSign	5	‎+5‎%‎
-ar	percent explicitSign	+5	‎+5‎%‎
-ar	percent explicitSign	-5	‎-5‎%‎
-ar	percent explicitSign	1	‎+1‎%‎
-ar	percent explicitSign	0.5	‎+0.5‎%‎
-ar	percent explicitSign	1.50	‎+1.50‎%‎
-ar	percent explicitSign	-1.50	‎-1.50‎%‎
-ar	percent explicitSign	0042	‎+0,042‎%‎
-ar	percent explicitSign	0042.10	‎+0,042.10‎%‎
-ar	percent explicitSign	1234	‎+1,234‎%‎
-ar	percent explicitSign	12345	‎+12,345‎%‎
-ar	percent explicitSign	1234567.891	‎+1,234,567.891‎%‎
-ar	percent explicitSign	-1234.5000	‎-1,234.5000‎%‎
-ar	percent explicitSign	0.00120	‎+0.00120‎%‎
-ar	percent explicitSign	1500	‎+1,500‎%‎
-ar	percent explicitSign	999.995	‎+999.995‎%‎
-ar	percent explicitSign	1e-7	‎+0.0000001‎%‎
-ar	percent explicitSign	1.5e3	‎+1,500‎%‎
-ar	percent explicitSign	123456789012345678901234.5	‎+123,456,789,012,345,678,901,234.5‎%‎
-ar	percent approximate	0	~0‎%‎
-ar	percent approximate	-0	~‎-0‎%‎
-ar	percent approximate	+0	~‎+0‎%‎
-ar	percent approximate	5	~5‎%‎
-ar	percent approximate	+5	~‎+5‎%‎
-ar	percent approximate	-5	~‎-5‎%‎
-ar	percent approximate	1	~1‎%‎
-ar	percent approximate	0.5	~0.5‎%‎
-ar	percent approximate	1.50	~1.50‎%‎
-ar	percent approximate	-1.50	~‎-1.50‎%‎
-ar	percent approximate	0042	~0,042‎%‎
-ar	percent approximate	0042.10	~0,042.10‎%‎
-ar	percent approximate	1234	~1,234‎%‎
-ar	percent approximate	12345	~12,345‎%‎
-ar	percent approximate	1234567.891	~1,234,567.891‎%‎
-ar	percent approximate	-1234.5000	~‎-1,234.5000‎%‎
-ar	percent approximate	0.00120	~0.00120‎%‎
-ar	percent approximate	1500	~1,500‎%‎
-ar	percent approximate	999.995	~999.995‎%‎
-ar	percent approximate	1e-7	~0.0000001‎%‎
-ar	percent approximate	1.5e3	~1,500‎%‎
-ar	percent approximate	123456789012345678901234.5	~123,456,789,012,345,678,901,234.5‎%‎
-ar	scientific	0	0E0
-ar	scientific	-0	‎-0E0
-ar	scientific	+0	‎+0E0
-ar	scientific	5	5E0
-ar	scientific	+5	‎+5E0
-ar	scientific	-5	‎-5E0
-ar	scientific	1	1E0
-ar	scientific	0.5	5E‎-1
-ar	scientific	1.50	1.50E0
-ar	scientific	-1.50	‎-1.50E0
-ar	scientific	0042	4.2E1
-ar	scientific	0042.10	4.210E1
-ar	scientific	1234	1.234E3
-ar	scientific	12345	1.2345E4
-ar	scientific	1234567.891	1.234567891E6
-ar	scientific	-1234.5000	‎-1.2345000E3
-ar	scientific	0.00120	1.20E‎-3
-ar	scientific	1500	1.5E3
-ar	scientific	999.995	9.99995E2
-ar	scientific	1e-7	1E‎-7
-ar	scientific	1.5e3	1.5E3
-ar	scientific	123456789012345678901234.5	1.234567890123456789012345E23
-ar	engineering	0	0E0
-ar	engineering	-0	‎-0E0
-ar	engineering	+0	‎+0E0
-ar	engineering	5	5E0
-ar	engineering	+5	‎+5E0
-ar	engineering	-5	‎-5E0
-ar	engineering	1	1E0
-ar	engineering	0.5	500E‎-3
-ar	engineering	1.50	1.50E0
-ar	engineering	-1.50	‎-1.50E0
-ar	engineering	0042	42E0
-ar	engineering	0042.10	42.10E0
-ar	engineering	1234	1.234E3
-ar	engineering	12345	12.345E3
-ar	engineering	1234567.891	1.234567891E6
-ar	engineering	-1234.5000	‎-1.2345000E3
-ar	engineering	0.00120	1.20E‎-3
-ar	engineering	1500	1.5E3
-ar	engineering	999.995	999.995E0
-ar	engineering	1e-7	100E‎-9
-ar	engineering	1.5e3	1.5E3
-ar	engineering	123456789012345678901234.5	123.4567890123456789012345E21
-ar	compact short	0	0
-ar	compact short	-0	‎-0
-ar	compact short	+0	‎+0
-ar	compact short	5	5
-ar	compact short	+5	‎+5
-ar	compact short	-5	‎-5
-ar	compact short	1	1
-ar	compact short	0.5	0.5
-ar	compact short	1.50	1.5
-ar	compact short	-1.50	‎-1.5
-ar	compact short	0042	42
-ar	compact short	0042.10	42
-ar	compact short	1234	1.2 ألف
-ar	compact short	12345	12 ألف
-ar	compact short	1234567.891	1.2 مليون
-ar	compact short	-1234.5000	‎-1.2 ألف
-ar	compact short	0.00120	0.0012
-ar	compact short	1500	1.5 ألف
-ar	compact short	999.995	1 ألف
-ar	compact short	1e-7	0.0000001
-ar	compact short	1.5e3	1.5 ألف
-ar	compact short	123456789012345678901234.5	123,456,789,012 ترليون
-ar	compact long	0	0
-ar	compact long	-0	‎-0
-ar	compact long	+0	‎+0
-ar	compact long	5	5
-ar	compact long	+5	‎+5
-ar	compact long	-5	‎-5
-ar	compact long	1	1
-ar	compact long	0.5	0.5
-ar	compact long	1.50	1.5
-ar	compact long	-1.50	‎-1.5
-ar	compact long	0042	42
-ar	compact long	0042.10	42
-ar	compact long	1234	1.2 ألف
-ar	compact long	12345	12 ألف
-ar	compact long	1234567.891	1.2 مليون
-ar	compact long	-1234.5000	‎-1.2 ألف
-ar	compact long	0.00120	0.0012
-ar	compact long	1500	1.5 ألف
-ar	compact long	999.995	1 ألف
-ar	compact long	1e-7	0.0000001
-ar	compact long	1.5e3	1.5 ألف
-ar	compact long	123456789012345678901234.5	123,456,789,012 ترليون
-ar	currency EUR short	0	‏0.00 €
-ar	currency EUR short	-0	‏‎-0.00 €
-ar	currency EUR short	+0	‏‎+0.00 €
-ar	currency EUR short	5	‏5.00 €
-ar	currency EUR short	+5	‏‎+5.00 €
-ar	currency EUR short	-5	‏‎-5.00 €
-ar	currency EUR short	1	‏1.00 €
-ar	currency EUR short	0.5	‏0.50 €
-ar	currency EUR short	1.50	‏1.50 €
-ar	currency EUR short	-1.50	‏‎-1.50 €
-ar	currency EUR short	0042	‏0,042.00 €
-ar	currency EUR short	0042.10	‏0,042.10 €
-ar	currency EUR short	1234	‏1,234.00 €
-ar	currency EUR short	12345	‏12,345.00 €
-ar	currency EUR short	1234567.891	‏1,234,567.89 €
-ar	currency EUR short	-1234.5000	‏‎-1,234.50 €
-ar	currency EUR short	0.00120	‏0.00 €
-ar	currency EUR short	1500	‏1,500.00 €
-ar	currency EUR short	999.995	‏1,000.00 €
-ar	currency EUR short	1e-7	‏0.00 €
-ar	currency EUR short	1.5e3	‏1,500.00 €
-ar	currency EUR short	123456789012345678901234.5	‏123,456,789,012,345,678,901,234.50 €
-ar	currency EUR narrow	0	‏0.00 €
-ar	currency EUR narrow	-0	‏‎-0.00 €
-ar	currency EUR narrow	+0	‏‎+0.00 €
-ar	currency EUR narrow	5	‏5.00 €
-ar	currency EUR narrow	+5	‏‎+5.00 €
-ar	currency EUR narrow	-5	‏‎-5.00 €
-ar	currency EUR narrow	1	‏1.00 €
-ar	currency EUR narrow	0.5	‏0.50 €
-ar	currency EUR narrow	1.50	‏1.50 €
-ar	currency EUR narrow	-1.50	‏‎-1.50 €
-ar	currency EUR narrow	0042	‏0,042.00 €
-ar	currency EUR narrow	0042.10	‏0,042.10 €
-ar	currency EUR narrow	1234	‏1,234.00 €
-ar	currency EUR narrow	12345	‏12,345.00 €
-ar	currency EUR narrow	1234567.891	‏1,234,567.89 €
-ar	currency EUR narrow	-1234.5000	‏‎-1,234.50 €
-ar	currency EUR narrow	0.00120	‏0.00 €
-ar	currency EUR narrow	1500	‏1,500.00 €
-ar	currency EUR narrow	999.995	‏1,000.00 €
-ar	currency EUR narrow	1e-7	‏0.00 €
-ar	currency EUR narrow	1.5e3	‏1,500.00 €
-ar	currency EUR narrow	123456789012345678901234.5	‏123,456,789,012,345,678,901,234.50 €
-ar	currency EUR long	0	0.00 يورو
-ar	currency EUR long	-0	‎-0.00 يورو
-ar	currency EUR long	+0	‎+0.00 يورو
-ar	currency EUR long	5	5.00 يورو
-ar	currency EUR long	+5	‎+5.00 يورو
-ar	currency EUR long	-5	‎-5.00 يورو
-ar	currency EUR long	1	1.00 يورو
-ar	currency EUR long	0.5	0.50 يورو
-ar	currency EUR long	1.50	1.50 يورو
-ar	currency EUR long	-1.50	‎-1.50 يورو
-ar	currency EUR long	0042	0,042.00 يورو
-ar	currency EUR long	0042.10	0,042.10 يورو
-ar	currency EUR long	1234	1,234.00 يورو
-ar	currency EUR long	12345	12,345.00 يورو
-ar	currency EUR long	1234567.891	1,234,567.89 يورو
-ar	currency EUR long	-1234.5000	‎-1,234.50 يورو
-ar	currency EUR long	0.00120	0.00 يورو
-ar	currency EUR long	1500	1,500.00 يورو
-ar	currency EUR long	999.995	1,000.00 يورو
-ar	currency EUR long	1e-7	0.00 يورو
-ar	currency EUR long	1.5e3	1,500.00 يورو
-ar	currency EUR long	123456789012345678901234.5	123,456,789,012,345,678,901,234.50 يورو
-ar	currency USD short	0	‏0.00 US$
-ar	currency USD short	-0	‏‎-0.00 US$
-ar	currency USD short	+0	‏‎+0.00 US$
-ar	currency USD short	5	‏5.00 US$
-ar	currency USD short	+5	‏‎+5.00 US$
-ar	currency USD short	-5	‏‎-5.00 US$
-ar	currency USD short	1	‏1.00 US$
-ar	currency USD short	0.5	‏0.50 US$
-ar	currency USD short	1.50	‏1.50 US$
-ar	currency USD short	-1.50	‏‎-1.50 US$
-ar	currency USD short	0042	‏0,042.00 US$
-ar	currency USD short	0042.10	‏0,042.10 US$
-ar	currency USD short	1234	‏1,234.00 US$
-ar	currency USD short	12345	‏12,345.00 US$
-ar	currency USD short	1234567.891	‏1,234,567.89 US$
-ar	currency USD short	-1234.5000	‏‎-1,234.50 US$
-ar	currency USD short	0.00120	‏0.00 US$
-ar	currency USD short	1500	‏1,500.00 US$
-ar	currency USD short	999.995	‏1,000.00 US$
-ar	currency USD short	1e-7	‏0.00 US$
-ar	currency USD short	1.5e3	‏1,500.00 US$
-ar	currency USD short	123456789012345678901234.5	‏123,456,789,012,345,678,901,234.50 US$
-ar	currency USD narrow	0	‏0.00 US$
-ar	currency USD narrow	-0	‏‎-0.00 US$
-ar	currency USD narrow	+0	‏‎+0.00 US$
-ar	currency USD narrow	5	‏5.00 US$
-ar	currency USD narrow	+5	‏‎+5.00 US$
-ar	currency USD narrow	-5	‏‎-5.00 US$
-ar	currency USD narrow	1	‏1.00 US$
-ar	currency USD narrow	0.5	‏0.50 US$
-ar	currency USD narrow	1.50	‏1.50 US$
-ar	currency USD narrow	-1.50	‏‎-1.50 US$
-ar	currency USD narrow	0042	‏0,042.00 US$
-ar	currency USD narrow	0042.10	‏0,042.10 US$
-ar	currency USD narrow	1234	‏1,234.00 US$
-ar	currency USD narrow	12345	‏12,345.00 US$
-ar	currency USD narrow	1234567.891	‏1,234,567.89 US$
-ar	currency USD narrow	-1234.5000	‏‎-1,234.50 US$
-ar	currency USD narrow	0.00120	‏0.00 US$
-ar	currency USD narrow	1500	‏1,500.00 US$
-ar	currency USD narrow	999.995	‏1,000.00 US$
-ar	currency USD narrow	1e-7	‏0.00 US$
-ar	currency USD narrow	1.5e3	‏1,500.00 US$
-ar	currency USD narrow	123456789012345678901234.5	‏123,456,789,012,345,678,901,234.50 US$
-ar	currency USD long	0	0.00 دولار أمريكي
-ar	currency USD long	-0	‎-0.00 دولار أمريكي
-ar	currency USD long	+0	‎+0.00 دولار أمريكي
-ar	currency USD long	5	5.00 دولار أمريكي
-ar	currency USD long	+5	‎+5.00 دولار أمريكي
-ar	currency USD long	-5	‎-5.00 دولار أمريكي
-ar	currency USD long	1	1.00 دولار أمريكي
-ar	currency USD long	0.5	0.50 دولار أمريكي
-ar	currency USD long	1.50	1.50 دولار أمريكي
-ar	currency USD long	-1.50	‎-1.50 دولار أمريكي
-ar	currency USD long	0042	0,042.00 دولار أمريكي
-ar	currency USD long	0042.10	0,042.10 دولار أمريكي
-ar	currency USD long	1234	1,234.00 دولار أمريكي
-ar	currency USD long	12345	12,345.00 دولار أمريكي
-ar	currency USD long	1234567.891	1,234,567.89 دولار أمريكي
-ar	currency USD long	-1234.5000	‎-1,234.50 دولار أمريكي
-ar	currency USD long	0.00120	0.00 دولار أمريكي
-ar	currency USD long	1500	1,500.00 دولار أمريكي
-ar	currency USD long	999.995	1,000.00 دولار أمريكي
-ar	currency USD long	1e-7	0.00 دولار أمريكي
-ar	currency USD long	1.5e3	1,500.00 دولار أمريكي
-ar	currency USD long	123456789012345678901234.5	123,456,789,012,345,678,901,234.50 دولار أمريكي
-ar	currency JPY short	0	‏0 JP¥
-ar	currency JPY short	-0	‏‎-0 JP¥
-ar	currency JPY short	+0	‏‎+0 JP¥
-ar	currency JPY short	5	‏5 JP¥
-ar	currency JPY short	+5	‏‎+5 JP¥
-ar	currency JPY short	-5	‏‎-5 JP¥
-ar	currency JPY short	1	‏1 JP¥
-ar	currency JPY short	0.5	‏0 JP¥
-ar	currency JPY short	1.50	‏2 JP¥
-ar	currency JPY short	-1.50	‏‎-2 JP¥
-ar	currency JPY short	0042	‏0,042 JP¥
-ar	currency JPY short	0042.10	‏0,042 JP¥
-ar	currency JPY short	1234	‏1,234 JP¥
-ar	currency JPY short	12345	‏12,345 JP¥
-ar	currency JPY short	1234567.891	‏1,234,568 JP¥
-ar	currency JPY short	-1234.5000	‏‎-1,234 JP¥
-ar	currency JPY short	0.00120	‏0 JP¥
-ar	currency JPY short	1500	‏1,500 JP¥
-ar	currency JPY short	999.995	‏1,000 JP¥
-ar	currency JPY short	1e-7	‏0 JP¥
-ar	currency JPY short	1.5e3	‏1,500 JP¥
-ar	currency JPY short	123456789012345678901234.5	‏123,456,789,012,345,678,901,234 JP¥
-ar	currency JPY narrow	0	‏0 JP¥
-ar	currency JPY narrow	-0	‏‎-0 JP¥
-ar	currency JPY narrow	+0	‏‎+0 JP¥
-ar	currency JPY narrow	5	‏5 JP¥
-ar	currency JPY narrow	+5	‏‎+5 JP¥
-ar	currency JPY narrow	-5	‏‎-5 JP¥
-ar	currency JPY narrow	1	‏1 JP¥
-ar	currency JPY narrow	0.5	‏0 JP¥
-ar	currency JPY narrow	1.50	‏2 JP¥
-ar	currency JPY narrow	-1.50	‏‎-2 JP¥
-ar	currency JPY narrow	0042	‏0,042 JP¥
-ar	currency JPY narrow	0042.10	‏0,042 JP¥
-ar	currency JPY narrow	1234	‏1,234 JP¥
-ar	currency JPY narrow	12345	‏12,345 JP¥
-ar	currency JPY narrow	1234567.891	‏1,234,568 JP¥
-ar	currency JPY narrow	-1234.5000	‏‎-1,234 JP¥
-ar	currency JPY narrow	0.00120	‏0 JP¥
-ar	currency JPY narrow	1500	‏1,500 JP¥
-ar	currency JPY narrow	999.995	‏1,000 JP¥
-ar	currency JPY narrow	1e-7	‏0 JP¥
-ar	currency JPY narrow	1.5e3	‏1,500 JP¥
-ar	currency JPY narrow	123456789012345678901234.5	‏123,456,789,012,345,678,901,234 JP¥
-ar	currency JPY long	0	0 ين ياباني
-ar	currency JPY long	-0	‎-0 ين ياباني
-ar	currency JPY long	+0	‎+0 ين ياباني
-ar	currency JPY long	5	5 ين ياباني
-ar	currency JPY long	+5	‎+5 ين ياباني
-ar	currency JPY long	-5	‎-5 ين ياباني
-ar	currency JPY long	1	1 ين ياباني
-ar	currency JPY long	0.5	0 ين ياباني
-ar	currency JPY long	1.50	2 ين ياباني
-ar	currency JPY long	-1.50	‎-2 ين ياباني
-ar	currency JPY long	0042	0,042 ين ياباني
-ar	currency JPY long	0042.10	0,042 ين ياباني
-ar	currency JPY long	1234	1,234 ين ياباني
-ar	currency JPY long	12345	12,345 ين ياباني
-ar	currency JPY long	1234567.891	1,234,568 ين ياباني
-ar	currency JPY long	-1234.5000	‎-1,234 ين ياباني
-ar	currency JPY long	0.00120	0 ين ياباني
-ar	currency JPY long	1500	1,500 ين ياباني
-ar	currency JPY long	999.995	1,000 ين ياباني
-ar	currency JPY long	1e-7	0 ين ياباني
-ar	currency JPY long	1.5e3	1,500 ين ياباني
-ar	currency JPY long	123456789012345678901234.5	123,456,789,012,345,678,901,234 ين ياباني
-ar	currency CHF short	0	‏0.00 CHF
-ar	currency CHF short	-0	‏‎-0.00 CHF
-ar	currency CHF short	+0	‏‎+0.00 CHF
-ar	currency CHF short	5	‏5.00 CHF
-ar	currency CHF short	+5	‏‎+5.00 CHF
-ar	currency CHF short	-5	‏‎-5.00 CHF
-ar	currency CHF short	1	‏1.00 CHF
-ar	currency CHF short	0.5	‏0.50 CHF
-ar	currency CHF short	1.50	‏1.50 CHF
-ar	currency CHF short	-1.50	‏‎-1.50 CHF
-ar	currency CHF short	0042	‏0,042.00 CHF
-ar	currency CHF short	0042.10	‏0,042.10 CHF
-ar	currency CHF short	1234	‏1,234.00 CHF
-ar	currency CHF short	12345	‏12,345.00 CHF
-ar	currency CHF short	1234567.891	‏1,234,567.89 CHF
-ar	currency CHF short	-1234.5000	‏‎-1,234.50 CHF
-ar	currency CHF short	0.00120	‏0.00 CHF
-ar	currency CHF short	1500	‏1,500.00 CHF
-ar	currency CHF short	999.995	‏1,000.00 CHF
-ar	currency CHF short	1e-7	‏0.00 CHF
-ar	currency CHF short	1.5e3	‏1,500.00 CHF
-ar	currency CHF short	123456789012345678901234.5	‏123,456,789,012,345,678,901,234.50 CHF
-ar	currency CHF narrow	0	‏0.00 Fr
-ar	currency CHF narrow	-0	‏‎-0.00 Fr
-ar	currency CHF narrow	+0	‏‎+0.00 Fr
-ar	currency CHF narrow	5	‏5.00 Fr
-ar	currency CHF narrow	+5	‏‎+5.00 Fr
-ar	currency CHF narrow	-5	‏‎-5.00 Fr
-ar	currency CHF narrow	1	‏1.00 Fr
-ar	currency CHF narrow	0.5	‏0.50 Fr
-ar	currency CHF narrow	1.50	‏1.50 Fr
-ar	currency CHF narrow	-1.50	‏‎-1.50 Fr
-ar	currency CHF narrow	0042	‏0,042.00 Fr
-ar	currency CHF narrow	0042.10	‏0,042.10 Fr
-ar	currency CHF narrow	1234	‏1,234.00 Fr
-ar	currency CHF narrow	12345	‏12,345.00 Fr
-ar	currency CHF narrow	1234567.891	‏1,234,567.89 Fr
-ar	currency CHF narrow	-1234.5000	‏‎-1,234.50 Fr
-ar	currency CHF narrow	0.00120	‏0.00 Fr
-ar	currency CHF narrow	1500	‏1,500.00 Fr
-ar	currency CHF narrow	999.995	‏1,000.00 Fr
-ar	currency CHF narrow	1e-7	‏0.00 Fr
-ar	currency CHF narrow	1.5e3	‏1,500.00 Fr
-ar	currency CHF narrow	123456789012345678901234.5	‏123,456,789,012,345,678,901,234.50 Fr
-ar	currency CHF long	0	0.00 فرنك سويسري
-ar	currency CHF long	-0	‎-0.00 فرنك سويسري
-ar	currency CHF long	+0	‎+0.00 فرنك سويسري
-ar	currency CHF long	5	5.00 فرنك سويسري
-ar	currency CHF long	+5	‎+5.00 فرنك سويسري
-ar	currency CHF long	-5	‎-5.00 فرنك سويسري
-ar	currency CHF long	1	1.00 فرنك سويسري
-ar	currency CHF long	0.5	0.50 فرنك سويسري
-ar	currency CHF long	1.50	1.50 فرنك سويسري
-ar	currency CHF long	-1.50	‎-1.50 فرنك سويسري
-ar	currency CHF long	0042	0,042.00 فرنك سويسري
-ar	currency CHF long	0042.10	0,042.10 فرنك سويسري
-ar	currency CHF long	1234	1,234.00 فرنك سويسري
-ar	currency CHF long	12345	12,345.00 فرنك سويسري
-ar	currency CHF long	1234567.891	1,234,567.89 فرنك سويسري
-ar	currency CHF long	-1234.5000	‎-1,234.50 فرنك سويسري
-ar	currency CHF long	0.00120	0.00 فرنك سويسري
-ar	currency CHF long	1500	1,500.00 فرنك سويسري
-ar	currency CHF long	999.995	1,000.00 فرنك سويسري
-ar	currency CHF long	1e-7	0.00 فرنك سويسري
-ar	currency CHF long	1.5e3	1,500.00 فرنك سويسري
-ar	currency CHF long	123456789012345678901234.5	123,456,789,012,345,678,901,234.50 فرنك سويسري
-ar	units meter short	0	0 متر
-ar	units meter short	-0	‎-0 متر
-ar	units meter short	+0	‎+0 متر
-ar	units meter short	5	5 أمتار
-ar	units meter short	+5	‎+5 أمتار
-ar	units meter short	-5	‎-5 أمتار
-ar	units meter short	1	متر
-ar	units meter short	0.5	0.5 متر
-ar	units meter short	1.50	1.50 متر
-ar	units meter short	-1.50	‎-1.50 متر
-ar	units meter short	0042	0,042 مترًا
-ar	units meter short	0042.10	0,042.10 متر
-ar	units meter short	1234	1,234 مترًا
-ar	units meter short	12345	12,345 مترًا
-ar	units meter short	1234567.891	1,234,567.891 متر
-ar	units meter short	-1234.5000	‎-1,234.5000 متر
-ar	units meter short	0.00120	0.00120 متر
-ar	units meter short	1500	1,500 متر
-ar	units meter short	999.995	999.995 متر
-ar	units meter short	1e-7	0.0000001 متر
-ar	units meter short	1.5e3	1,500 متر
-ar	units meter short	123456789012345678901234.5	123,456,789,012,345,678,901,234.5 أمتار
-ar	units meter narrow	0	0 م
-ar	units meter narrow	-0	‎-0 م
-ar	units meter narrow	+0	‎+0 م
-ar	units meter narrow	5	5 م
-ar	units meter narrow	+5	‎+5 م
-ar	units meter narrow	-5	‎-5 م
-ar	units meter narrow	1	1 م
-ar	units meter narrow	0.5	0.5 م
-ar	units meter narrow	1.50	1.50 م
-ar	units meter narrow	-1.50	‎-1.50 م
-ar	units meter narrow	0042	0,042 م
-ar	units meter narrow	0042.10	0,042.10 م
-ar	units meter narrow	1234	1,234 م
-ar	units meter narrow	12345	12,345 م
-ar	units meter narrow	1234567.891	1,234,567.891 م
-ar	units meter narrow	-1234.5000	‎-1,234.5000 م
-ar	units meter narrow	0.00120	0.00120 م
-ar	units meter narrow	1500	1,500 م
-ar	units meter narrow	999.995	999.995 م
-ar	units meter narrow	1e-7	0.0000001 م
-ar	units meter narrow	1.5e3	1,500 م
-ar	units meter narrow	123456789012345678901234.5	123,456,789,012,345,678,901,234.5 م
-ar	units meter long	0	0 متر
-ar	units meter long	-0	‎-0 متر
-ar	units meter long	+0	‎+0 متر
-ar	units meter long	5	5 أمتار
-ar	units meter long	+5	‎+5 أمتار
-ar	units meter long	-5	‎-5 أمتار
-ar	units meter long	1	متر
-ar	units meter long	0.5	0.5 متر
-ar	units meter long	1.50	1.50 متر
-ar	units meter long	-1.50	‎-1.50 متر
-ar	units meter long	0042	0,042 مترًا
-ar	units meter long	0042.10	0,042.10 متر
-ar	units meter long	1234	1,234 مترًا
-ar	units meter long	12345	12,345 مترًا
-ar	units meter long	1234567.891	1,234,567.891 متر
-ar	units meter long	-1234.5000	‎-1,234.5000 متر
-ar	units meter long	0.00120	0.00120 متر
-ar	units meter long	1500	1,500 متر
-ar	units meter long	999.995	999.995 متر
-ar	units meter long	1e-7	0.0000001 متر
-ar	units meter long	1.5e3	1,500 متر
-ar	units meter long	123456789012345678901234.5	123,456,789,012,345,678,901,234.5 أمتار
-ar	units kilogram short	0	0 كغم
-ar	units kilogram short	-0	‎-0 كغم
-ar	units kilogram short	+0	‎+0 كغم
-ar	units kilogram short	5	5 كغم
-ar	units kilogram short	+5	‎+5 كغم
-ar	units kilogram short	-5	‎-5 كغم
-ar	units kilogram short	1	1 كغم
-ar	units kilogram short	0.5	0.5 كغم
-ar	units kilogram short	1.50	1.50 كغم
-ar	units kilogram short	-1.50	‎-1.50 كغم
-ar	units kilogram short	0042	0,042 كغم
-ar	units kilogram short	0042.10	0,042.10 كغم
-ar	units kilogram short	1234	1,234 كغم
-ar	units kilogram short	12345	12,345 كغم
-ar	units kilogram short	1234567.891	1,234,567.891 كغم
-ar	units kilogram short	-1234.5000	‎-1,234.5000 كغم
-ar	units kilogram short	0.00120	0.00120 كغم
-ar	units kilogram short	1500	1,500 كغم
-ar	units kilogram short	999.995	999.995 كغم
-ar	units kilogram short	1e-7	0.0000001 كغم
-ar	units kilogram short	1.5e3	1,500 كغم
-ar	units kilogram short	123456789012345678901234.5	123,456,789,012,345,678,901,234.5 كغم
-ar	units kilogram narrow	0	0 كغ
-ar	units kilogram narrow	-0	‎-0 كغ
-ar	units kilogram narrow	+0	‎+0 كغ
-ar	units kilogram narrow	5	5 كغ
-ar	units kilogram narrow	+5	‎+5 كغ
-ar	units kilogram narrow	-5	‎-5 كغ
-ar	units kilogram narrow	1	1 كغ
-ar	units kilogram narrow	0.5	0.5 كغ
-ar	units kilogram narrow	1.50	1.50 كغ
-ar	units kilogram narrow	-1.50	‎-1.50 كغ
-ar	units kilogram narrow	0042	0,042 كغ
-ar	units kilogram narrow	0042.10	0,042.10 كغ
-ar	units kilogram narrow	1234	1,234 كغ
-ar	units kilogram narrow	12345	12,345 كغ
-ar	units kilogram narrow	1234567.891	1,234,567.891 كغ
-ar	units kilogram narrow	-1234.5000	‎-1,234.5000 كغ
-ar	units kilogram narrow	0.00120	0.00120 كغ
-ar	units kilogram narrow	1500	1,500 كغ
-ar	units kilogram narrow	999.995	999.995 كغ
-ar	units kilogram narrow	1e-7	0.0000001 كغ
-ar	units kilogram narrow	1.5e3	1,500 كغ
-ar	units kilogram narrow	123456789012345678901234.5	123,456,789,012,345,678,901,234.5 كغ
-ar	units kilogram long	0	0 كيلوغرام
-ar	units kilogram long	-0	‎-0 كيلوغرام
-ar	units kilogram long	+0	‎+0 كيلوغرام
-ar	units kilogram long	5	5 كيلوغرام
-ar	units kilogram long	+5	‎+5 كيلوغرام
-ar	units kilogram long	-5	‎-5 كيلوغرام
-ar	units kilogram long	1	1 كيلوغرام
-ar	units kilogram long	0.5	0.5 كيلوغرام
-ar	units kilogram long	1.50	1.50 كيلوغرام
-ar	units kilogram long	-1.50	‎-1.50 كيلوغرام
-ar	units kilogram long	0042	0,042 كيلوغرام
-ar	units kilogram long	0042.10	0,042.10 كيلوغرام
-ar	units kilogram long	1234	1,234 كيلوغرام
-ar	units kilogram long	12345	12,345 كيلوغرام
-ar	units kilogram long	1234567.891	1,234,567.891 كيلوغرام
-ar	units kilogram long	-1234.5000	‎-1,234.5000 كيلوغرام
-ar	units kilogram long	0.00120	0.00120 كيلوغرام
-ar	units kilogram long	1500	1,500 كيلوغرام
-ar	units kilogram long	999.995	999.995 كيلوغرام
-ar	units kilogram long	1e-7	0.0000001 كيلوغرام
-ar	units kilogram long	1.5e3	1,500 كيلوغرام
-ar	units kilogram long	123456789012345678901234.5	123,456,789,012,345,678,901,234.5 كيلوغرام
-ar	units hour short	0	0 س
-ar	units hour short	-0	‎-0 س
-ar	units hour short	+0	‎+0 س
-ar	units hour short	5	5 س
-ar	units hour short	+5	‎+5 س
-ar	units hour short	-5	‎-5 س
-ar	units hour short	1	1 س
-ar	units hour short	0.5	0.5 س
-ar	units hour short	1.50	1.50 س
-ar	units hour short	-1.50	‎-1.50 س
-ar	units hour short	0042	0,042 س
-ar	units hour short	0042.10	0,042.10 س
-ar	units hour short	1234	1,234 س
-ar	units hour short	12345	12,345 س
-ar	units hour short	1234567.891	1,234,567.891 س
-ar	units hour short	-1234.5000	‎-1,234.5000 س
-ar	units hour short	0.00120	0.00120 س
-ar	units hour short	1500	1,500 س
-ar	units hour short	999.995	999.995 س
-ar	units hour short	1e-7	0.0000001 س
-ar	units hour short	1.5e3	1,500 س
-ar	units hour short	123456789012345678901234.5	123,456,789,012,345,678,901,234.5 س
-ar	units hour narrow	0	0 س
-ar	units hour narrow	-0	‎-0 س
-ar	units hour narrow	+0	‎+0 س
-ar	units hour narrow	5	5 س
-ar	units hour narrow	+5	‎+5 س
-ar	units hour narrow	-5	‎-5 س
-ar	units hour narrow	1	1 س
-ar	units hour narrow	0.5	0.5 س
-ar	units hour narrow	1.50	1.50 س
-ar	units hour narrow	-1.50	‎-1.50 س
-ar	units hour narrow	0042	0,042 س
-ar	units hour narrow	0042.10	0,042.10 س
-ar	units hour narrow	1234	1,234 س
-ar	units hour narrow	12345	12,345 س
-ar	units hour narrow	1234567.891	1,234,567.891 س
-ar	units hour narrow	-1234.5000	‎-1,234.5000 س
-ar	units hour narrow	0.00120	0.00120 س
-ar	units hour narrow	1500	1,500 س
-ar	units hour narrow	999.995	999.995 س
-ar	units hour narrow	1e-7	0.0000001 س
-ar	units hour narrow	1.5e3	1,500 س
-ar	units hour narrow	123456789012345678901234.5	123,456,789,012,345,678,901,234.5 س
-ar	units hour long	0	0 ساعة
-ar	units hour long	-0	‎-0 ساعة
-ar	units hour long	+0	‎+0 ساعة
-ar	units hour long	5	5 ساعات
-ar	units hour long	+5	‎+5 ساعات
-ar	units hour long	-5	‎-5 ساعات
-ar	units hour long	1	ساعة
-ar	units hour long	0.5	0.5 ساعة
-ar	units hour long	1.50	1.50 ساعة
-ar	units hour long	-1.50	‎-1.50 ساعة
-ar	units hour long	0042	0,042 ساعة
-ar	units hour long	0042.10	0,042.10 ساعة
-ar	units hour long	1234	1,234 ساعة
-ar	units hour long	12345	12,345 ساعة
-ar	units hour long	1234567.891	1,234,567.891 ساعة
-ar	units hour long	-1234.5000	‎-1,234.5000 ساعة
-ar	units hour long	0.00120	0.00120 ساعة
-ar	units hour long	1500	1,500 ساعة
-ar	units hour long	999.995	999.995 ساعة
-ar	units hour long	1e-7	0.0000001 ساعة
-ar	units hour long	1.5e3	1,500 ساعة
-ar	units hour long	123456789012345678901234.5	123,456,789,012,345,678,901,234.5 ساعات
-ar	units kilometer-per-hour short	0	0 كم/س
-ar	units kilometer-per-hour short	-0	‎-0 كم/س
-ar	units kilometer-per-hour short	+0	‎+0 كم/س
-ar	units kilometer-per-hour short	5	5 كم/س
-ar	units kilometer-per-hour short	+5	‎+5 كم/س
-ar	units kilometer-per-hour short	-5	‎-5 كم/س
-ar	units kilometer-per-hour short	1	1 كم/س
-ar	units kilometer-per-hour short	0.5	0.5 كم/س
-ar	units kilometer-per-hour short	1.50	1.50 كم/س
-ar	units kilometer-per-hour short	-1.50	‎-1.50 كم/س
-ar	units kilometer-per-hour short	0042	0,042 كم/س
-ar	units kilometer-per-hour short	0042.10	0,042.10 كم/س
-ar	units kilometer-per-hour short	1234	1,234 كم/س
-ar	units kilometer-per-hour short	12345	12,345 كم/س
-ar	units kilometer-per-hour short	1234567.891	1,234,567.891 كم/س
-ar	units kilometer-per-hour short	-1234.5000	‎-1,234.5000 كم/س
-ar	units kilometer-per-hour short	0.00120	0.00120 كم/س
-ar	units kilometer-per-hour short	1500	1,500 كم/س
-ar	units kilometer-per-hour short	999.995	999.995 كم/س
-ar	units kilometer-per-hour short	1e-7	0.0000001 كم/س
-ar	units kilometer-per-hour short	1.5e3	1,500 كم/س
-ar	units kilometer-per-hour short	123456789012345678901234.5	123,456,789,012,345,678,901,234.5 كم/س
-ar	units kilometer-per-hour narrow	0	0 كم/س
-ar	units kilometer-per-hour narrow	-0	‎-0 كم/س
-ar	units kilometer-per-hour narrow	+0	‎+0 كم/س
-ar	units kilometer-per-hour narrow	5	5 كم/س
-ar	units kilometer-per-hour narrow	+5	‎+5 كم/س
-ar	units kilometer-per-hour narrow	-5	‎-5 كم/س
-ar	units kilometer-per-hour narrow	1	1 كم/س
-ar	units kilometer-per-hour narrow	0.5	0.5 كم/س
-ar	units kilometer-per-hour narrow	1.50	1.50 كم/س
-ar	units kilometer-per-hour narrow	-1.50	‎-1.50 كم/س
-ar	units kilometer-per-hour narrow	0042	0,042 كم/س
-ar	units kilometer-per-hour narrow	0042.10	0,042.10 كم/س
-ar	units kilometer-per-hour narrow	1234	1,234 كم/س
-ar	units kilometer-per-hour narrow	12345	12,345 كم/س
-ar	units kilometer-per-hour narrow	1234567.891	1,234,567.891 كم/س
-ar	units kilometer-per-hour narrow	-1234.5000	‎-1,234.5000 كم/س
-ar	units kilometer-per-hour narrow	0.00120	0.00120 كم/س
-ar	units kilometer-per-hour narrow	1500	1,500 كم/س
-ar	units kilometer-per-hour narrow	999.995	999.995 كم/س
-ar	units kilometer-per-hour narrow	1e-7	0.0000001 كم/س
-ar	units kilometer-per-hour narrow	1.5e3	1,500 كم/س
-ar	units kilometer-per-hour narrow	123456789012345678901234.5	123,456,789,012,345,678,901,234.5 كم/س
-ar	units kilometer-per-hour long	0	0 كيلومتر في الساعة
-ar	units kilometer-per-hour long	-0	‎-0 كيلومتر في الساعة
-ar	units kilometer-per-hour long	+0	‎+0 كيلومتر في الساعة
-ar	units kilometer-per-hour long	5	5 كيلومتر في الساعة
-ar	units kilometer-per-hour long	+5	‎+5 كيلومتر في الساعة
-ar	units kilometer-per-hour long	-5	‎-5 كيلومتر في الساعة
-ar	units kilometer-per-hour long	1	1 كيلومتر في الساعة
-ar	units kilometer-per-hour long	0.5	0.5 كيلومتر في الساعة
-ar	units kilometer-per-hour long	1.50	1.50 كيلومتر في الساعة
-ar	units kilometer-per-hour long	-1.50	‎-1.50 كيلومتر في الساعة
-ar	units kilometer-per-hour long	0042	0,042 كيلومتر في الساعة
-ar	units kilometer-per-hour long	0042.10	0,042.10 كيلومتر في الساعة
-ar	units kilometer-per-hour long	1234	1,234 كيلومتر في الساعة
-ar	units kilometer-per-hour long	12345	12,345 كيلومتر في الساعة
-ar	units kilometer-per-hour long	1234567.891	1,234,567.891 كيلومتر في الساعة
-ar	units kilometer-per-hour long	-1234.5000	‎-1,234.5000 كيلومتر في الساعة
-ar	units kilometer-per-hour long	0.00120	0.00120 كيلومتر في الساعة
-ar	units kilometer-per-hour long	1500	1,500 كيلومتر في الساعة
-ar	units kilometer-per-hour long	999.995	999.995 كيلومتر في الساعة
-ar	units kilometer-per-hour long	1e-7	0.0000001 كيلومتر في الساعة
-ar	units kilometer-per-hour long	1.5e3	1,500 كيلومتر في الساعة
-ar	units kilometer-per-hour long	123456789012345678901234.5	123,456,789,012,345,678,901,234.5 كيلومتر في الساعة
-ar	units percent short	0	0‎%‎
-ar	units percent short	-0	‎-0‎%‎
-ar	units percent short	+0	‎+0‎%‎
-ar	units percent short	5	5‎%‎
-ar	units percent short	+5	‎+5‎%‎
-ar	units percent short	-5	‎-5‎%‎
-ar	units percent short	1	1‎%‎
-ar	units percent short	0.5	0.5‎%‎
-ar	units percent short	1.50	1.50‎%‎
-ar	units percent short	-1.50	‎-1.50‎%‎
-ar	units percent short	0042	0,042‎%‎
-ar	units percent short	0042.10	0,042.10‎%‎
-ar	units percent short	1234	1,234‎%‎
-ar	units percent short	12345	12,345‎%‎
-ar	units percent short	1234567.891	1,234,567.891‎%‎
-ar	units percent short	-1234.5000	‎-1,234.5000‎%‎
-ar	units percent short	0.00120	0.00120‎%‎
-ar	units percent short	1500	1,500‎%‎
-ar	units percent short	999.995	999.995‎%‎
-ar	units percent short	1e-7	0.0000001‎%‎
-ar	units percent short	1.5e3	1,500‎%‎
-ar	units percent short	123456789012345678901234.5	123,456,789,012,345,678,901,234.5‎%‎
-ar	units percent narrow	0	0‎%‎
-ar	units percent narrow	-0	‎-0‎%‎
-ar	units percent narrow	+0	‎+0‎%‎
-ar	units percent narrow	5	5‎%‎
-ar	units percent narrow	+5	‎+5‎%‎
-ar	units percent narrow	-5	‎-5‎%‎
-ar	units percent narrow	1	1‎%‎
-ar	units percent narrow	0.5	0.5‎%‎
-ar	units percent narrow	1.50	1.50‎%‎
-ar	units percent narrow	-1.50	‎-1.50‎%‎
-ar	units percent narrow	0042	0,042‎%‎
-ar	units percent narrow	0042.10	0,042.10‎%‎
-ar	units percent narrow	1234	1,234‎%‎
-ar	units percent narrow	12345	12,345‎%‎
-ar	units percent narrow	1234567.891	1,234,567.891‎%‎
-ar	units percent narrow	-1234.5000	‎-1,234.5000‎%‎
-ar	units percent narrow	0.00120	0.00120‎%‎
-ar	units percent narrow	1500	1,500‎%‎
-ar	units percent narrow	999.995	999.995‎%‎
-ar	units percent narrow	1e-7	0.0000001‎%‎
-ar	units percent narrow	1.5e3	1,500‎%‎
-ar	units percent narrow	123456789012345678901234.5	123,456,789,012,345,678,901,234.5‎%‎
-ar	units percent long	0	0٪
-ar	units percent long	-0	‎-0٪
-ar	units percent long	+0	‎+0٪
-ar	units percent long	5	5٪
-ar	units percent long	+5	‎+5٪
-ar	units percent long	-5	‎-5٪
-ar	units percent long	1	1 بالمائة
-ar	units percent long	0.5	0.5 بالمائة
-ar	units percent long	1.50	1.50 بالمائة
-ar	units percent long	-1.50	‎-1.50 بالمائة
-ar	units percent long	0042	0,042٪
-ar	units percent long	0042.10	0,042.10 بالمائة
-ar	units percent long	1234	1,234٪
-ar	units percent long	12345	12,345٪
-ar	units percent long	1234567.891	1,234,567.891 بالمائة
-ar	units percent long	-1234.5000	‎-1,234.5000 بالمائة
-ar	units percent long	0.00120	0.00120 بالمائة
-ar	units percent long	1500	1,500 بالمائة
-ar	units percent long	999.995	999.995 بالمائة
-ar	units percent long	1e-7	0.0000001 بالمائة
-ar	units percent long	1.5e3	1,500 بالمائة
-ar	units percent long	123456789012345678901234.5	123,456,789,012,345,678,901,234.5٪
-ar	range decimal auto	1..5	1–5
-ar	range decimal auto	1.50..2	1.50–2
-ar	range decimal auto	5..5	~5
-ar	range decimal auto	5..5.0	5–5.0
-ar	range decimal auto	0042..7	0,042–7
-ar	range decimal auto	-5..5	‎-5 – 5
-ar	range decimal auto	1234..12345	1,234–12,345
-ar	range decimal auto	-0..0	‎-0 – 0
-ar	range decimal auto	1500..2500000	1,500–2,500,000
-ar	range decimal off	1..5	1–5
-ar	range decimal off	1.50..2	1.50–2
-ar	range decimal off	5..5	~5
-ar	range decimal off	5..5.0	5–5.0
-ar	range decimal off	0042..7	0042–7
-ar	range decimal off	-5..5	‎-5 – 5
-ar	range decimal off	1234..12345	1234–12345
-ar	range decimal off	-0..0	‎-0 – 0
-ar	range decimal off	1500..2500000	1500–2500000
-ar	range percent standard	1..5	1–5‎%‎
-ar	range percent standard	1.50..2	1.50–2‎%‎
-ar	range percent standard	5..5	~5‎%‎
-ar	range percent standard	5..5.0	5–5.0‎%‎
-ar	range percent standard	0042..7	0,042–7‎%‎
-ar	range percent standard	-5..5	‎-5‎%‎ – 5‎%‎
-ar	range percent standard	1234..12345	1,234–12,345‎%‎
-ar	range percent standard	-0..0	‎-0‎%‎ – 0‎%‎
-ar	range percent standard	1500..2500000	1,500–2,500,000‎%‎
-ar	range compact short	1..5	1–5
-ar	range compact short	1.50..2	1.5–2
-ar	range compact short	5..5	~5
-ar	range compact short	5..5.0	~5
-ar	range compact short	0042..7	42–7
-ar	range compact short	-5..5	‎-5 – 5
-ar	range compact short	1234..12345	1.2–12 ألف
-ar	range compact short	-0..0	‎-0 – 0
-ar	range compact short	1500..2500000	1.5 ألف – 2.5 مليون
-ar	range compact long	1..5	1–5
-ar	range compact long	1.50..2	1.5–2
-ar	range compact long	5..5	~5
-ar	range compact long	5..5.0	~5
-ar	range compact long	0042..7	42–7
-ar	range compact long	-5..5	‎-5 – 5
-ar	range compact long	1234..12345	1.2–12 ألف
-ar	range compact long	-0..0	‎-0 – 0
-ar	range compact long	1500..2500000	1.5 ألف – 2.5 مليون
-ar	range currency EUR short	1..5	‏1.00–5.00 €
-ar	range currency EUR short	1.50..2	‏1.50–2.00 €
-ar	range currency EUR short	5..5	‏~5.00 €
-ar	range currency EUR short	5..5.0	‏~5.00 €
-ar	range currency EUR short	0042..7	‏0,042.00–7.00 €
-ar	range currency EUR short	-5..5	‏‎-5.00 € – ‏5.00 €
-ar	range currency EUR short	1234..12345	‏1,234.00–12,345.00 €
-ar	range currency EUR short	-0..0	‏‎-0.00 € – ‏0.00 €
-ar	range currency EUR short	1500..2500000	‏1,500.00–2,500,000.00 €
-ar	range currency USD long	1..5	1.00–5.00 دولار أمريكي
-ar	range currency USD long	1.50..2	1.50–2.00 دولار أمريكي
-ar	range currency USD long	5..5	~5.00 دولار أمريكي
-ar	range currency USD long	5..5.0	~5.00 دولار أمريكي
-ar	range currency USD long	0042..7	0,042.00–7.00 دولار أمريكي
-ar	range currency USD long	-5..5	‎-5.00 – 5.00 دولار أمريكي
-ar	range currency USD long	1234..12345	1,234.00–12,345.00 دولار أمريكي
-ar	range currency USD long	-0..0	‎-0.00 – 0.00 دولار أمريكي
-ar	range currency USD long	1500..2500000	1,500.00–2,500,000.00 دولار أمريكي
-ar	range currency JPY narrow	1..5	‏1–5 JP¥
-ar	range currency JPY narrow	1.50..2	‏~2 JP¥
-ar	range currency JPY narrow	5..5	‏~5 JP¥
-ar	range currency JPY narrow	5..5.0	‏~5 JP¥
-ar	range currency JPY narrow	0042..7	‏0,042–7 JP¥
-ar	range currency JPY narrow	-5..5	‏‎-5 JP¥ – ‏5 JP¥
-ar	range currency JPY narrow	1234..12345	‏1,234–12,345 JP¥
-ar	range currency JPY narrow	-0..0	‏‎-0 JP¥ – ‏0 JP¥
-ar	range currency JPY narrow	1500..2500000	‏1,500–2,500,000 JP¥
-de	decimal auto	0	0
-de	decimal auto	-0	-0
-de	decimal auto	+0	+0
-de	decimal auto	5	5
-de	decimal auto	+5	+5
-de	decimal auto	-5	-5
-de	decimal auto	1	1
-de	decimal auto	0.5	0,5
-de	decimal auto	1.50	1,50
-de	decimal auto	-1.50	-1,50
-de	decimal auto	0042	0.042
-de	decimal auto	0042.10	0.042,10
-de	decimal auto	1234	1.234
-de	decimal auto	12345	12.345
-de	decimal auto	1234567.891	1.234.567,891
-de	decimal auto	-1234.5000	-1.234,5000
-de	decimal auto	0.00120	0,00120
-de	decimal auto	1500	1.500
-de	decimal auto	999.995	999,995
-de	decimal auto	1e-7	0,0000001
-de	decimal auto	1.5e3	1.500
-de	decimal auto	123456789012345678901234.5	123.456.789.012.345.678.901.234,5
-de	decimal off	0	0
-de	decimal off	-0	-0
-de	decimal off	+0	+0
-de	decimal off	5	5
-de	decimal off	+5	+5
-de	decimal off	-5	-5
-de	decimal off	1	1
-de	decimal off	0.5	0,5
-de	decimal off	1.50	1,50
-de	decimal off	-1.50	-1,50
-de	decimal off	0042	0042
-de	decimal off	0042.10	0042,10
-de	decimal off	1234	1234
-de	decimal off	12345	12345
-de	decimal off	1234567.891	1234567,891
-de	decimal off	-1234.5000	-1234,5000
-de	decimal off	0.00120	0,00120
-de	decimal off	1500	1500
-de	decimal off	999.995	999,995
-de	decimal off	1e-7	0,0000001
-de	decimal off	1.5e3	1500
-de	decimal off	123456789012345678901234.5	123456789012345678901234,5
-de	decimal min2	0	0
-de	decimal min2	-0	-0
-de	decimal min2	+0	+0
-de	decimal min2	5	5
-de	decimal min2	+5	+5
-de	decimal min2	-5	-5
-de	decimal min2	1	1
-de	decimal min2	0.5	0,5
-de	decimal min2	1.50	1,50
-de	decimal min2	-1.50	-1,50
-de	decimal min2	0042	0042
-de	decimal min2	0042.10	0042,10
-de	decimal min2	1234	1234
-de	decimal min2	12345	12.345
-de	decimal min2	1234567.891	1.234.567,891
-de	decimal min2	-1234.5000	-1234,5000
-de	decimal min2	0.00120	0,00120
-de	decimal min2	1500	1500
-de	decimal min2	999.995	999,995
-de	decimal min2	1e-7	0,0000001
-de	decimal min2	1.5e3	1500
-de	decimal min2	123456789012345678901234.5	123.456.789.012.345.678.901.234,5
-de	decimal onAligned	0	0
-de	decimal onAligned	-0	-0
-de	decimal onAligned	+0	+0
-de	decimal onAligned	5	5
-de	decimal onAligned	+5	+5
-de	decimal onAligned	-5	-5
-de	decimal onAligned	1	1
-de	decimal onAligned	0.5	0,5
-de	decimal onAligned	1.50	1,50
-de	decimal onAligned	-1.50	-1,50
-de	decimal onAligned	0042	0.042
-de	decimal onAligned	0042.10	0.042,10
-de	decimal onAligned	1234	1.234
-de	decimal onAligned	12345	12.345
-de	decimal onAligned	1234567.891	1.234.567,891
-de	decimal onAligned	-1234.5000	-1.234,5000
-de	decimal onAligned	0.00120	0,00120
-de	decimal onAligned	1500	1.500
-de	decimal onAligned	999.995	999,995
-de	decimal onAligned	1e-7	0,0000001
-de	decimal onAligned	1.5e3	1.500
-de	decimal onAligned	123456789012345678901234.5	123.456.789.012.345.678.901.234,5
-de	decimal thousands	0	0
-de	decimal thousands	-0	-0
-de	decimal thousands	+0	+0
-de	decimal thousands	5	5
-de	decimal thousands	+5	+5
-de	decimal thousands	-5	-5
-de	decimal thousands	1	1
-de	decimal thousands	0.5	0,5
-de	decimal thousands	1.50	1,50
-de	decimal thousands	-1.50	-1,50
-de	decimal thousands	0042	0.042
-de	decimal thousands	0042.10	0.042,10
-de	decimal thousands	1234	1.234
-de	decimal thousands	12345	12.345
-de	decimal thousands	1234567.891	1.234.567,891
-de	decimal thousands	-1234.5000	-1.234,5000
-de	decimal thousands	0.00120	0,00120
-de	decimal thousands	1500	1.500
-de	decimal thousands	999.995	999,995
-de	decimal thousands	1e-7	0,0000001
-de	decimal thousands	1.5e3	1.500
-de	decimal thousands	123456789012345678901234.5	123.456.789.012.345.678.901.234,5
-de	percent standard	0	0 %
-de	percent standard	-0	-0 %
-de	percent standard	+0	+0 %
-de	percent standard	5	5 %
-de	percent standard	+5	+5 %
-de	percent standard	-5	-5 %
-de	percent standard	1	1 %
-de	percent standard	0.5	0,5 %
-de	percent standard	1.50	1,50 %
-de	percent standard	-1.50	-1,50 %
-de	percent standard	0042	0.042 %
-de	percent standard	0042.10	0.042,10 %
-de	percent standard	1234	1.234 %
-de	percent standard	12345	12.345 %
-de	percent standard	1234567.891	1.234.567,891 %
-de	percent standard	-1234.5000	-1.234,5000 %
-de	percent standard	0.00120	0,00120 %
-de	percent standard	1500	1.500 %
-de	percent standard	999.995	999,995 %
-de	percent standard	1e-7	0,0000001 %
-de	percent standard	1.5e3	1.500 %
-de	percent standard	123456789012345678901234.5	123.456.789.012.345.678.901.234,5 %
-de	percent explicitSign	0	+0 %
-de	percent explicitSign	-0	-0 %
-de	percent explicitSign	+0	+0 %
-de	percent explicitSign	5	+5 %
-de	percent explicitSign	+5	+5 %
-de	percent explicitSign	-5	-5 %
-de	percent explicitSign	1	+1 %
-de	percent explicitSign	0.5	+0,5 %
-de	percent explicitSign	1.50	+1,50 %
-de	percent explicitSign	-1.50	-1,50 %
-de	percent explicitSign	0042	+0.042 %
-de	percent explicitSign	0042.10	+0.042,10 %
-de	percent explicitSign	1234	+1.234 %
-de	percent explicitSign	12345	+12.345 %
-de	percent explicitSign	1234567.891	+1.234.567,891 %
-de	percent explicitSign	-1234.5000	-1.234,5000 %
-de	percent explicitSign	0.00120	+0,00120 %
-de	percent explicitSign	1500	+1.500 %
-de	percent explicitSign	999.995	+999,995 %
-de	percent explicitSign	1e-7	+0,0000001 %
-de	percent explicitSign	1.5e3	+1.500 %
-de	percent explicitSign	123456789012345678901234.5	+123.456.789.012.345.678.901.234,5 %
-de	percent approximate	0	≈0 %
-de	percent approximate	-0	≈-0 %
-de	percent approximate	+0	≈+0 %
-de	percent approximate	5	≈5 %
-de	percent approximate	+5	≈+5 %
-de	percent approximate	-5	≈-5 %
-de	percent approximate	1	≈1 %
-de	percent approximate	0.5	≈0,5 %
-de	percent approximate	1.50	≈1,50 %
-de	percent approximate	-1.50	≈-1,50 %
-de	percent approximate	0042	≈0.042 %
-de	percent approximate	0042.10	≈0.042,10 %
-de	percent approximate	1234	≈1.234 %
-de	percent approximate	12345	≈12.345 %
-de	percent approximate	1234567.891	≈1.234.567,891 %
-de	percent approximate	-1234.5000	≈-1.234,5000 %
-de	percent approximate	0.00120	≈0,00120 %
-de	percent approximate	1500	≈1.500 %
-de	percent approximate	999.995	≈999,995 %
-de	percent approximate	1e-7	≈0,0000001 %
-de	percent approximate	1.5e3	≈1.500 %
-de	percent approximate	123456789012345678901234.5	≈123.456.789.012.345.678.901.234,5 %
-de	scientific	0	0E0
-de	scientific	-0	-0E0
-de	scientific	+0	+0E0
-de	scientific	5	5E0
-de	scientific	+5	+5E0
-de	scientific	-5	-5E0
-de	scientific	1	1E0
-de	scientific	0.5	5E-1
-de	scientific	1.50	1,50E0
-de	scientific	-1.50	-1,50E0
-de	scientific	0042	4,2E1
-de	scientific	0042.10	4,210E1
-de	scientific	1234	1,234E3
-de	scientific	12345	1,2345E4
-de	scientific	1234567.891	1,234567891E6
-de	scientific	-1234.5000	-1,2345000E3
-de	scientific	0.00120	1,20E-3
-de	scientific	1500	1,5E3
-de	scientific	999.995	9,99995E2
-de	scientific	1e-7	1E-7
-de	scientific	1.5e3	1,5E3
-de	scientific	123456789012345678901234.5	1,234567890123456789012345E23
-de	engineering	0	0E0
-de	engineering	-0	-0E0
-de	engineering	+0	+0E0
-de	engineering	5	5E0
-de	engineering	+5	+5E0
-de	engineering	-5	-5E0
-de	engineering	1	1E0
-de	engineering	0.5	500E-3
-de	engineering	1.50	1,50E0
-de	engineering	-1.50	-1,50E0
-de	engineering	0042	42E0
-de	engineering	0042.10	42,10E0
-de	engineering	1234	1,234E3
-de	engineering	12345	12,345E3
-de	engineering	1234567.891	1,234567891E6
-de	engineering	-1234.5000	-1,2345000E3
-de	engineering	0.00120	1,20E-3
-de	engineering	1500	1,5E3
-de	engineering	999.995	999,995E0
-de	engineering	1e-7	100E-9
-de	engineering	1.5e3	1,5E3
-de	engineering	123456789012345678901234.5	123,4567890123456789012345E21
-de	compact short	0	0
-de	compact short	-0	-0
-de	compact short	+0	+0
-de	compact short	5	5
-de	compact short	+5	+5
-de	compact short	-5	-5
-de	compact short	1	1
-de	compact short	0.5	0,5
-de	compact short	1.50	1,5
-de	compact short	-1.50	-1,5
-de	compact short	0042	42
-de	compact short	0042.10	42
-de	compact short	1234	1234
-de	compact short	12345	12.345
-de	compact short	1234567.891	1,2 Mio.
-de	compact short	-1234.5000	-1234
-de	compact short	0.00120	0,0012
-de	compact short	1500	1500
-de	compact short	999.995	1000
-de	compact short	1e-7	0,0000001
-de	compact short	1.5e3	1500
-de	compact short	123456789012345678901234.5	123.456.789.012 Bio.
-de	compact long	0	0
-de	compact long	-0	-0
-de	compact long	+0	+0
-de	compact long	5	5
-de	compact long	+5	+5
-de	compact long	-5	-5
-de	compact long	1	1
-de	compact long	0.5	0,5
-de	compact long	1.50	1,5
-de	compact long	-1.50	-1,5
-de	compact long	0042	42
-de	compact long	0042.10	42
-de	compact long	1234	1,2 Tausend
-de	compact long	12345	12 Tausend
-de	compact long	1234567.891	1,2 Millionen
-de	compact long	-1234.5000	-1,2 Tausend
-de	compact long	0.00120	0,0012
-de	compact long	1500	1,5 Tausend
-de	compact long	999.995	1 Tausend
-de	compact long	1e-7	0,0000001
-de	compact long	1.5e3	1,5 Tausend
-de	compact long	123456789012345678901234.5	123.456.789.012 Billionen
-de	currency EUR short	0	0,00 €
-de	currency EUR short	-0	-0,00 €
-de	currency EUR short	+0	+0,00 €
-de	currency EUR short	5	5,00 €
-de	currency EUR short	+5	+5,00 €
-de	currency EUR short	-5	-5,00 €
-de	currency EUR short	1	1,00 €
-de	currency EUR short	0.5	0,50 €
-de	currency EUR short	1.50	1,50 €
-de	currency EUR short	-1.50	-1,50 €
-de	currency EUR short	0042	0.042,00 €
-de	currency EUR short	0042.10	0.042,10 €
-de	currency EUR short	1234	1.234,00 €
-de	currency EUR short	12345	12.345,00 €
-de	currency EUR short	1234567.891	1.234.567,89 €
-de	currency EUR short	-1234.5000	-1.234,50 €
-de	currency EUR short	0.00120	0,00 €
-de	currency EUR short	1500	1.500,00 €
-de	currency EUR short	999.995	1.000,00 €
-de	currency EUR short	1e-7	0,00 €
-de	currency EUR short	1.5e3	1.500,00 €
-de	currency EUR short	123456789012345678901234.5	123.456.789.012.345.678.901.234,50 €
-de	currency EUR narrow	0	0,00 €
-de	currency EUR narrow	-0	-0,00 €
-de	currency EUR narrow	+0	+0,00 €
-de	currency EUR narrow	5	5,00 €
-de	currency EUR narrow	+5	+5,00 €
-de	currency EUR narrow	-5	-5,00 €
-de	currency EUR narrow	1	1,00 €
-de	currency EUR narrow	0.5	0,50 €
-de	currency EUR narrow	1.50	1,50 €
-de	currency EUR narrow	-1.50	-1,50 €
-de	currency EUR narrow	0042	0.042,00 €
-de	currency EUR narrow	0042.10	0.042,10 €
-de	currency EUR narrow	1234	1.234,00 €
-de	currency EUR narrow	12345	12.345,00 €
-de	currency EUR narrow	1234567.891	1.234.567,89 €
-de	currency EUR narrow	-1234.5000	-1.234,50 €
-de	currency EUR narrow	0.00120	0,00 €
-de	currency EUR narrow	1500	1.500,00 €
-de	currency EUR narrow	999.995	1.000,00 €
-de	currency EUR narrow	1e-7	0,00 €
-de	currency EUR narrow	1.5e3	1.500,00 €
-de	currency EUR narrow	123456789012345678901234.5	123.456.789.012.345.678.901.234,50 €
-de	currency EUR long	0	0,00 Euro
-de	currency EUR long	-0	-0,00 Euro
-de	currency EUR long	+0	+0,00 Euro
-de	currency EUR long	5	5,00 Euro
-de	currency EUR long	+5	+5,00 Euro
-de	currency EUR long	-5	-5,00 Euro
-de	currency EUR long	1	1,00 Euro
-de	currency EUR long	0.5	0,50 Euro
-de	currency EUR long	1.50	1,50 Euro
-de	currency EUR long	-1.50	-1,50 Euro
-de	currency EUR long	0042	0.042,00 Euro
-de	currency EUR long	0042.10	0.042,10 Euro
-de	currency EUR long	1234	1.234,00 Euro
-de	currency EUR long	12345	12.345,00 Euro
-de	currency EUR long	1234567.891	1.234.567,89 Euro
-de	currency EUR long	-1234.5000	-1.234,50 Euro
-de	currency EUR long	0.00120	0,00 Euro
-de	currency EUR long	1500	1.500,00 Euro
-de	currency EUR long	999.995	1.000,00 Euro
-de	currency EUR long	1e-7	0,00 Euro
-de	currency EUR long	1.5e3	1.500,00 Euro
-de	currency EUR long	123456789012345678901234.5	123.456.789.012.345.678.901.234,50 Euro
-de	currency USD short	0	0,00 $
-de	currency USD short	-0	-0,00 $
-de	currency USD short	+0	+0,00 $
-de	currency USD short	5	5,00 $
-de	currency USD short	+5	+5,00 $
-de	currency USD short	-5	-5,00 $
-de	currency USD short	1	1,00 $
-de	currency USD short	0.5	0,50 $
-de	currency USD short	1.50	1,50 $
-de	currency USD short	-1.50	-1,50 $
-de	currency USD short	0042	0.042,00 $
-de	currency USD short	0042.10	0.042,10 $
-de	currency USD short	1234	1.234,00 $
-de	currency USD short	12345	12.345,00 $
-de	currency USD short	1234567.891	1.234.567,89 $
-de	currency USD short	-1234.5000	-1.234,50 $
-de	currency USD short	0.00120	0,00 $
-de	currency USD short	1500	1.500,00 $
-de	currency USD short	999.995	1.000,00 $
-de	currency USD short	1e-7	0,00 $
-de	currency USD short	1.5e3	1.500,00 $
-de	currency USD short	123456789012345678901234.5	123.456.789.012.345.678.901.234,50 $
-de	currency USD narrow	0	0,00 $
-de	currency USD narrow	-0	-0,00 $
-de	currency USD narrow	+0	+0,00 $
-de	currency USD narrow	5	5,00 $
-de	currency USD narrow	+5	+5,00 $
-de	currency USD narrow	-5	-5,00 $
-de	currency USD narrow	1	1,00 $
-de	currency USD narrow	0.5	0,50 $
-de	currency USD narrow	1.50	1,50 $
-de	currency USD narrow	-1.50	-1,50 $
-de	currency USD narrow	0042	0.042,00 $
-de	currency USD narrow	0042.10	0.042,10 $
-de	currency USD narrow	1234	1.234,00 $
-de	currency USD narrow	12345	12.345,00 $
-de	currency USD narrow	1234567.891	1.234.567,89 $
-de	currency USD narrow	-1234.5000	-1.234,50 $
-de	currency USD narrow	0.00120	0,00 $
-de	currency USD narrow	1500	1.500,00 $
-de	currency USD narrow	999.995	1.000,00 $
-de	currency USD narrow	1e-7	0,00 $
-de	currency USD narrow	1.5e3	1.500,00 $
-de	currency USD narrow	123456789012345678901234.5	123.456.789.012.345.678.901.234,50 $
-de	currency USD long	0	0,00 US-Dollar
-de	currency USD long	-0	-0,00 US-Dollar
-de	currency USD long	+0	+0,00 US-Dollar
-de	currency USD long	5	5,00 US-Dollar
-de	currency USD long	+5	+5,00 US-Dollar
-de	currency USD long	-5	-5,00 US-Dollar
-de	currency USD long	1	1,00 US-Dollar
-de	currency USD long	0.5	0,50 US-Dollar
-de	currency USD long	1.50	1,50 US-Dollar
-de	currency USD long	-1.50	-1,50 US-Dollar
-de	currency USD long	0042	0.042,00 US-Dollar
-de	currency USD long	0042.10	0.042,10 US-Dollar
-de	currency USD long	1234	1.234,00 US-Dollar
-de	currency USD long	12345	12.345,00 US-Dollar
-de	currency USD long	1234567.891	1.234.567,89 US-Dollar
-de	currency USD long	-1234.5000	-1.234,50 US-Dollar
-de	currency USD long	0.00120	0,00 US-Dollar
-de	currency USD long	1500	1.500,00 US-Dollar
-de	currency USD long	999.995	1.000,00 US-Dollar
-de	currency USD long	1e-7	0,00 US-Dollar
-de	currency USD long	1.5e3	1.500,00 US-Dollar
-de	currency USD long	123456789012345678901234.5	123.456.789.012.345.678.901.234,50 US-Dollar
-de	currency JPY short	0	0 ¥
-de	currency JPY short	-0	-0 ¥
-de	currency JPY short	+0	+0 ¥
-de	currency JPY short	5	5 ¥
-de	currency JPY short	+5	+5 ¥
-de	currency JPY short	-5	-5 ¥
-de	currency JPY short	1	1 ¥
-de	currency JPY short	0.5	0 ¥
-de	currency JPY short	1.50	2 ¥
-de	currency JPY short	-1.50	-2 ¥
-de	currency JPY short	0042	0.042 ¥
-de	currency JPY short	0042.10	0.042 ¥
-de	currency JPY short	1234	1.234 ¥
-de	currency JPY short	12345	12.345 ¥
-de	currency JPY short	1234567.891	1.234.568 ¥
-de	currency JPY short	-1234.5000	-1.234 ¥
-de	currency JPY short	0.00120	0 ¥
-de	currency JPY short	1500	1.500 ¥
-de	currency JPY short	999.995	1.000 ¥
-de	currency JPY short	1e-7	0 ¥
-de	currency JPY short	1.5e3	1.500 ¥
-de	currency JPY short	123456789012345678901234.5	123.456.789.012.345.678.901.234 ¥
-de	currency JPY narrow	0	0 ¥
-de	currency JPY narrow	-0	-0 ¥
-de	currency JPY narrow	+0	+0 ¥
-de	currency JPY narrow	5	5 ¥
-de	currency JPY narrow	+5	+5 ¥
-de	currency JPY narrow	-5	-5 ¥
-de	currency JPY narrow	1	1 ¥
-de	currency JPY narrow	0.5	0 ¥
-de	currency JPY narrow	1.50	2 ¥
-de	currency JPY narrow	-1.50	-2 ¥
-de	currency JPY narrow	0042	0.042 ¥
-de	currency JPY narrow	0042.10	0.042 ¥
-de	currency JPY narrow	1234	1.234 ¥
-de	currency JPY narrow	12345	12.345 ¥
-de	currency JPY narrow	1234567.891	1.234.568 ¥
-de	currency JPY narrow	-1234.5000	-1.234 ¥
-de	currency JPY narrow	0.00120	0 ¥
-de	currency JPY narrow	1500	1.500 ¥
-de	currency JPY narrow	999.995	1.000 ¥
-de	currency JPY narrow	1e-7	0 ¥
-de	currency JPY narrow	1.5e3	1.500 ¥
-de	currency JPY narrow	123456789012345678901234.5	123.456.789.012.345.678.901.234 ¥
-de	currency JPY long	0	0 Japanische Yen
-de	currency JPY long	-0	-0 Japanische Yen
-de	currency JPY long	+0	+0 Japanische Yen
-de	currency JPY long	5	5 Japanische Yen
-de	currency JPY long	+5	+5 Japanische Yen
-de	currency JPY long	-5	-5 Japanische Yen
-de	currency JPY long	1	1 Japanischer Yen
-de	currency JPY long	0.5	0 Japanische Yen
-de	currency JPY long	1.50	2 Japanische Yen
-de	currency JPY long	-1.50	-2 Japanische Yen
-de	currency JPY long	0042	0.042 Japanische Yen
-de	currency JPY long	0042.10	0.042 Japanische Yen
-de	currency JPY long	1234	1.234 Japanische Yen
-de	currency JPY long	12345	12.345 Japanische Yen
-de	currency JPY long	1234567.891	1.234.568 Japanische Yen
-de	currency JPY long	-1234.5000	-1.234 Japanische Yen
-de	currency JPY long	0.00120	0 Japanische Yen
-de	currency JPY long	1500	1.500 Japanische Yen
-de	currency JPY long	999.995	1.000 Japanische Yen
-de	currency JPY long	1e-7	0 Japanische Yen
-de	currency JPY long	1.5e3	1.500 Japanische Yen
-de	currency JPY long	123456789012345678901234.5	123.456.789.012.345.678.901.234 Japanische Yen
-de	currency CHF short	0	0,00 CHF
-de	currency CHF short	-0	-0,00 CHF
-de	currency CHF short	+0	+0,00 CHF
-de	currency CHF short	5	5,00 CHF
-de	currency CHF short	+5	+5,00 CHF
-de	currency CHF short	-5	-5,00 CHF
-de	currency CHF short	1	1,00 CHF
-de	currency CHF short	0.5	0,50 CHF
-de	currency CHF short	1.50	1,50 CHF
-de	currency CHF short	-1.50	-1,50 CHF
-de	currency CHF short	0042	0.042,00 CHF
-de	currency CHF short	0042.10	0.042,10 CHF
-de	currency CHF short	1234	1.234,00 CHF
-de	currency CHF short	12345	12.345,00 CHF
-de	currency CHF short	1234567.891	1.234.567,89 CHF
-de	currency CHF short	-1234.5000	-1.234,50 CHF
-de	currency CHF short	0.00120	0,00 CHF
-de	currency CHF short	1500	1.500,00 CHF
-de	currency CHF short	999.995	1.000,00 CHF
-de	currency CHF short	1e-7	0,00 CHF
-de	currency CHF short	1.5e3	1.500,00 CHF
-de	currency CHF short	123456789012345678901234.5	123.456.789.012.345.678.901.234,50 CHF
-de	currency CHF narrow	0	0,00 Fr.
-de	currency CHF narrow	-0	-0,00 Fr.
-de	currency CHF narrow	+0	+0,00 Fr.
-de	currency CHF narrow	5	5,00 Fr.
-de	currency CHF narrow	+5	+5,00 Fr.
-de	currency CHF narrow	-5	-5,00 Fr.
-de	currency CHF narrow	1	1,00 Fr.
-de	currency CHF narrow	0.5	0,50 Fr.
-de	currency CHF narrow	1.50	1,50 Fr.
-de	currency CHF narrow	-1.50	-1,50 Fr.
-de	currency CHF narrow	0042	0.042,00 Fr.
-de	currency CHF narrow	0042.10	0.042,10 Fr.
-de	currency CHF narrow	1234	1.234,00 Fr.
-de	currency CHF narrow	12345	12.345,00 Fr.
-de	currency CHF narrow	1234567.891	1.234.567,89 Fr.
-de	currency CHF narrow	-1234.5000	-1.234,50 Fr.
-de	currency CHF narrow	0.00120	0,00 Fr.
-de	currency CHF narrow	1500	1.500,00 Fr.
-de	currency CHF narrow	999.995	1.000,00 Fr.
-de	currency CHF narrow	1e-7	0,00 Fr.
-de	currency CHF narrow	1.5e3	1.500,00 Fr.
-de	currency CHF narrow	123456789012345678901234.5	123.456.789.012.345.678.901.234,50 Fr.
-de	currency CHF long	0	0,00 Schweizer Franken
-de	currency CHF long	-0	-0,00 Schweizer Franken
-de	currency CHF long	+0	+0,00 Schweizer Franken
-de	currency CHF long	5	5,00 Schweizer Franken
-de	currency CHF long	+5	+5,00 Schweizer Franken
-de	currency CHF long	-5	-5,00 Schweizer Franken
-de	currency CHF long	1	1,00 Schweizer Franken
-de	currency CHF long	0.5	0,50 Schweizer Franken
-de	currency CHF long	1.50	1,50 Schweizer Franken
-de	currency CHF long	-1.50	-1,50 Schweizer Franken
-de	currency CHF long	0042	0.042,00 Schweizer Franken
-de	currency CHF long	0042.10	0.042,10 Schweizer Franken
-de	currency CHF long	1234	1.234,00 Schweizer Franken
-de	currency CHF long	12345	12.345,00 Schweizer Franken
-de	currency CHF long	1234567.891	1.234.567,89 Schweizer Franken
-de	currency CHF long	-1234.5000	-1.234,50 Schweizer Franken
-de	currency CHF long	0.00120	0,00 Schweizer Franken
-de	currency CHF long	1500	1.500,00 Schweizer Franken
-de	currency CHF long	999.995	1.000,00 Schweizer Franken
-de	currency CHF long	1e-7	0,00 Schweizer Franken
-de	currency CHF long	1.5e3	1.500,00 Schweizer Franken
-de	currency CHF long	123456789012345678901234.5	123.456.789.012.345.678.901.234,50 Schweizer Franken
-de	units meter short	0	0 m
-de	units meter short	-0	-0 m
-de	units meter short	+0	+0 m
-de	units meter short	5	5 m
-de	units meter short	+5	+5 m
-de	units meter short	-5	-5 m
-de	units meter short	1	1 m
-de	units meter short	0.5	0,5 m
-de	units meter short	1.50	1,50 m
-de	units meter short	-1.50	-1,50 m
-de	units meter short	0042	0.042 m
-de	units meter short	0042.10	0.042,10 m
-de	units meter short	1234	1.234 m
-de	units meter short	12345	12.345 m
-de	units meter short	1234567.891	1.234.567,891 m
-de	units meter short	-1234.5000	-1.234,5000 m
-de	units meter short	0.00120	0,00120 m
-de	units meter short	1500	1.500 m
-de	units meter short	999.995	999,995 m
-de	units meter short	1e-7	0,0000001 m
-de	units meter short	1.5e3	1.500 m
-de	units meter short	123456789012345678901234.5	123.456.789.012.345.678.901.234,5 m
-de	units meter narrow	0	0 m
-de	units meter narrow	-0	-0 m
-de	units meter narrow	+0	+0 m
-de	units meter narrow	5	5 m
-de	units meter narrow	+5	+5 m
-de	units meter narrow	-5	-5 m
-de	units meter narrow	1	1 m
-de	units meter narrow	0.5	0,5 m
-de	units meter narrow	1.50	1,50 m
-de	units meter narrow	-1.50	-1,50 m
-de	units meter narrow	0042	0.042 m
-de	units meter narrow	0042.10	0.042,10 m
-de	units meter narrow	1234	1.234 m
-de	units meter narrow	12345	12.345 m
-de	units meter narrow	1234567.891	1.234.567,891 m
-de	units meter narrow	-1234.5000	-1.234,5000 m
-de	units meter narrow	0.00120	0,00120 m
-de	units meter narrow	1500	1.500 m
-de	units meter narrow	999.995	999,995 m
-de	units meter narrow	1e-7	0,0000001 m
-de	units meter narrow	1.5e3	1.500 m
-de	units meter narrow	123456789012345678901234.5	123.456.789.012.345.678.901.234,5 m
-de	units meter long	0	0 Meter
-de	units meter long	-0	-0 Meter
-de	units meter long	+0	+0 Meter
-de	units meter long	5	5 Meter
-de	units meter long	+5	+5 Meter
-de	units meter long	-5	-5 Meter
-de	units meter long	1	1 Meter
-de	units meter long	0.5	0,5 Meter
-de	units meter long	1.50	1,50 Meter
-de	units meter long	-1.50	-1,50 Meter
-de	units meter long	0042	0.042 Meter
-de	units meter long	0042.10	0.042,10 Meter
-de	units meter long	1234	1.234 Meter
-de	units meter long	12345	12.345 Meter
-de	units meter long	1234567.891	1.234.567,891 Meter
-de	units meter long	-1234.5000	-1.234,5000 Meter
-de	units meter long	0.00120	0,00120 Meter
-de	units meter long	1500	1.500 Meter
-de	units meter long	999.995	999,995 Meter
-de	units meter long	1e-7	0,0000001 Meter
-de	units meter long	1.5e3	1.500 Meter
-de	units meter long	123456789012345678901234.5	123.456.789.012.345.678.901.234,5 Meter
-de	units kilogram short	0	0 kg
-de	units kilogram short	-0	-0 kg
-de	units kilogram short	+0	+0 kg
-de	units kilogram short	5	5 kg
-de	units kilogram short	+5	+5 kg
-de	units kilogram short	-5	-5 kg
-de	units kilogram short	1	1 kg
-de	units kilogram short	0.5	0,5 kg
-de	units kilogram short	1.50	1,50 kg
-de	units kilogram short	-1.50	-1,50 kg
-de	units kilogram short	0042	0.042 kg
-de	units kilogram short	0042.10	0.042,10 kg
-de	units kilogram short	1234	1.234 kg
-de	units kilogram short	12345	12.345 kg
-de	units kilogram short	1234567.891	1.234.567,891 kg
-de	units kilogram short	-1234.5000	-1.234,5000 kg
-de	units kilogram short	0.00120	0,00120 kg
-de	units kilogram short	1500	1.500 kg
-de	units kilogram short	999.995	999,995 kg
-de	units kilogram short	1e-7	0,0000001 kg
-de	units kilogram short	1.5e3	1.500 kg
-de	units kilogram short	123456789012345678901234.5	123.456.789.012.345.678.901.234,5 kg
-de	units kilogram narrow	0	0 kg
-de	units kilogram narrow	-0	-0 kg
-de	units kilogram narrow	+0	+0 kg
-de	units kilogram narrow	5	5 kg
-de	units kilogram narrow	+5	+5 kg
-de	units kilogram narrow	-5	-5 kg
-de	units kilogram narrow	1	1 kg
-de	units kilogram narrow	0.5	0,5 kg
-de	units kilogram narrow	1.50	1,50 kg
-de	units kilogram narrow	-1.50	-1,50 kg
-de	units kilogram narrow	0042	0.042 kg
-de	units kilogram narrow	0042.10	0.042,10 kg
-de	units kilogram narrow	1234	1.234 kg
-de	units kilogram narrow	12345	12.345 kg
-de	units kilogram narrow	1234567.891	1.234.567,891 kg
-de	units kilogram narrow	-1234.5000	-1.234,5000 kg
-de	units kilogram narrow	0.00120	0,00120 kg
-de	units kilogram narrow	1500	1.500 kg
-de	units kilogram narrow	999.995	999,995 kg
-de	units kilogram narrow	1e-7	0,0000001 kg
-de	units kilogram narrow	1.5e3	1.500 kg
-de	units kilogram narrow	123456789012345678901234.5	123.456.789.012.345.678.901.234,5 kg
-de	units kilogram long	0	0 Kilogramm
-de	units kilogram long	-0	-0 Kilogramm
-de	units kilogram long	+0	+0 Kilogramm
-de	units kilogram long	5	5 Kilogramm
-de	units kilogram long	+5	+5 Kilogramm
-de	units kilogram long	-5	-5 Kilogramm
-de	units kilogram long	1	1 Kilogramm
-de	units kilogram long	0.5	0,5 Kilogramm
-de	units kilogram long	1.50	1,50 Kilogramm
-de	units kilogram long	-1.50	-1,50 Kilogramm
-de	units kilogram long	0042	0.042 Kilogramm
-de	units kilogram long	0042.10	0.042,10 Kilogramm
-de	units kilogram long	1234	1.234 Kilogramm
-de	units kilogram long	12345	12.345 Kilogramm
-de	units kilogram long	1234567.891	1.234.567,891 Kilogramm
-de	units kilogram long	-1234.5000	-1.234,5000 Kilogramm
-de	units kilogram long	0.00120	0,00120 Kilogramm
-de	units kilogram long	1500	1.500 Kilogramm
-de	units kilogram long	999.995	999,995 Kilogramm
-de	units kilogram long	1e-7	0,0000001 Kilogramm
-de	units kilogram long	1.5e3	1.500 Kilogramm
-de	units kilogram long	123456789012345678901234.5	123.456.789.012.345.678.901.234,5 Kilogramm
-de	units hour short	0	0 Std.
-de	units hour short	-0	-0 Std.
-de	units hour short	+0	+0 Std.
-de	units hour short	5	5 Std.
-de	units hour short	+5	+5 Std.
-de	units hour short	-5	-5 Std.
-de	units hour short	1	1 Std.
-de	units hour short	0.5	0,5 Std.
-de	units hour short	1.50	1,50 Std.
-de	units hour short	-1.50	-1,50 Std.
-de	units hour short	0042	0.042 Std.
-de	units hour short	0042.10	0.042,10 Std.
-de	units hour short	1234	1.234 Std.
-de	units hour short	12345	12.345 Std.
-de	units hour short	1234567.891	1.234.567,891 Std.
-de	units hour short	-1234.5000	-1.234,5000 Std.
-de	units hour short	0.00120	0,00120 Std.
-de	units hour short	1500	1.500 Std.
-de	units hour short	999.995	999,995 Std.
-de	units hour short	1e-7	0,0000001 Std.
-de	units hour short	1.5e3	1.500 Std.
-de	units hour short	123456789012345678901234.5	123.456.789.012.345.678.901.234,5 Std.
-de	units hour narrow	0	0h
-de	units hour narrow	-0	-0h
-de	units hour narrow	+0	+0h
-de	units hour narrow	5	5h
-de	units hour narrow	+5	+5h
-de	units hour narrow	-5	-5h
-de	units hour narrow	1	1h
-de	units hour narrow	0.5	0,5h
-de	units hour narrow	1.50	1,50h
-de	units hour narrow	-1.50	-1,50h
-de	units hour narrow	0042	0.042h
-de	units hour narrow	0042.10	0.042,10h
-de	units hour narrow	1234	1.234h
-de	units hour narrow	12345	12.345h
-de	units hour narrow	1234567.891	1.234.567,891h
-de	units hour narrow	-1234.5000	-1.234,5000h
-de	units hour narrow	0.00120	0,00120h
-de	units hour narrow	1500	1.500h
-de	units hour narrow	999.995	999,995h
-de	units hour narrow	1e-7	0,0000001h
-de	units hour narrow	1.5e3	1.500h
-de	units hour narrow	123456789012345678901234.5	123.456.789.012.345.678.901.234,5h
-de	units hour long	0	0 Stunden
-de	units hour long	-0	-0 Stunden
-de	units hour long	+0	+0 Stunden
-de	units hour long	5	5 Stunden
-de	units hour long	+5	+5 Stunden
-de	units hour long	-5	-5 Stunden
-de	units hour long	1	1 Stunde
-de	units hour long	0.5	0,5 Stunden
-de	units hour long	1.50	1,50 Stunden
-de	units hour long	-1.50	-1,50 Stunden
-de	units hour long	0042	0.042 Stunden
-de	units hour long	0042.10	0.042,10 Stunden
-de	units hour long	1234	1.234 Stunden
-de	units hour long	12345	12.345 Stunden
-de	units hour long	1234567.891	1.234.567,891 Stunden
-de	units hour long	-1234.5000	-1.234,5000 Stunden
-de	units hour long	0.00120	0,00120 Stunden
-de	units hour long	1500	1.500 Stunden
-de	units hour long	999.995	999,995 Stunden
-de	units hour long	1e-7	0,0000001 Stunden
-de	units hour long	1.5e3	1.500 Stunden
-de	units hour long	123456789012345678901234.5	123.456.789.012.345.678.901.234,5 Stunden
-de	units kilometer-per-hour short	0	0 km/h
-de	units kilometer-per-hour short	-0	-0 km/h
-de	units kilometer-per-hour short	+0	+0 km/h
-de	units kilometer-per-hour short	5	5 km/h
-de	units kilometer-per-hour short	+5	+5 km/h
-de	units kilometer-per-hour short	-5	-5 km/h
-de	units kilometer-per-hour short	1	1 km/h
-de	units kilometer-per-hour short	0.5	0,5 km/h
-de	units kilometer-per-hour short	1.50	1,50 km/h
-de	units kilometer-per-hour short	-1.50	-1,50 km/h
-de	units kilometer-per-hour short	0042	0.042 km/h
-de	units kilometer-per-hour short	0042.10	0.042,10 km/h
-de	units kilometer-per-hour short	1234	1.234 km/h
-de	units kilometer-per-hour short	12345	12.345 km/h
-de	units kilometer-per-hour short	1234567.891	1.234.567,891 km/h
-de	units kilometer-per-hour short	-1234.5000	-1.234,5000 km/h
-de	units kilometer-per-hour short	0.00120	0,00120 km/h
-de	units kilometer-per-hour short	1500	1.500 km/h
-de	units kilometer-per-hour short	999.995	999,995 km/h
-de	units kilometer-per-hour short	1e-7	0,0000001 km/h
-de	units kilometer-per-hour short	1.5e3	1.500 km/h
-de	units kilometer-per-hour short	123456789012345678901234.5	123.456.789.012.345.678.901.234,5 km/h
-de	units kilometer-per-hour narrow	0	0 km/h
-de	units kilometer-per-hour narrow	-0	-0 km/h
-de	units kilometer-per-hour narrow	+0	+0 km/h
-de	units kilometer-per-hour narrow	5	5 km/h
-de	units kilometer-per-hour narrow	+5	+5 km/h
-de	units kilometer-per-hour narrow	-5	-5 km/h
-de	units kilometer-per-hour narrow	1	1 km/h
-de	units kilometer-per-hour narrow	0.5	0,5 km/h
-de	units kilometer-per-hour narrow	1.50	1,50 km/h
-de	units kilometer-per-hour narrow	-1.50	-1,50 km/h
-de	units kilometer-per-hour narrow	0042	0.042 km/h
-de	units kilometer-per-hour narrow	0042.10	0.042,10 km/h
-de	units kilometer-per-hour narrow	1234	1.234 km/h
-de	units kilometer-per-hour narrow	12345	12.345 km/h
-de	units kilometer-per-hour narrow	1234567.891	1.234.567,891 km/h
-de	units kilometer-per-hour narrow	-1234.5000	-1.234,5000 km/h
-de	units kilometer-per-hour narrow	0.00120	0,00120 km/h
-de	units kilometer-per-hour narrow	1500	1.500 km/h
-de	units kilometer-per-hour narrow	999.995	999,995 km/h
-de	units kilometer-per-hour narrow	1e-7	0,0000001 km/h
-de	units kilometer-per-hour narrow	1.5e3	1.500 km/h
-de	units kilometer-per-hour narrow	123456789012345678901234.5	123.456.789.012.345.678.901.234,5 km/h
-de	units kilometer-per-hour long	0	0 Kilometer pro Stunde
-de	units kilometer-per-hour long	-0	-0 Kilometer pro Stunde
-de	units kilometer-per-hour long	+0	+0 Kilometer pro Stunde
-de	units kilometer-per-hour long	5	5 Kilometer pro Stunde
-de	units kilometer-per-hour long	+5	+5 Kilometer pro Stunde
-de	units kilometer-per-hour long	-5	-5 Kilometer pro Stunde
-de	units kilometer-per-hour long	1	1 Kilometer pro Stunde
-de	units kilometer-per-hour long	0.5	0,5 Kilometer pro Stunde
-de	units kilometer-per-hour long	1.50	1,50 Kilometer pro Stunde
-de	units kilometer-per-hour long	-1.50	-1,50 Kilometer pro Stunde
-de	units kilometer-per-hour long	0042	0.042 Kilometer pro Stunde
-de	units kilometer-per-hour long	0042.10	0.042,10 Kilometer pro Stunde
-de	units kilometer-per-hour long	1234	1.234 Kilometer pro Stunde
-de	units kilometer-per-hour long	12345	12.345 Kilometer pro Stunde
-de	units kilometer-per-hour long	1234567.891	1.234.567,891 Kilometer pro Stunde
-de	units kilometer-per-hour long	-1234.5000	-1.234,5000 Kilometer pro Stunde
-de	units kilometer-per-hour long	0.00120	0,00120 Kilometer pro Stunde
-de	units kilometer-per-hour long	1500	1.500 Kilometer pro Stunde
-de	units kilometer-per-hour long	999.995	999,995 Kilometer pro Stunde
-de	units kilometer-per-hour long	1e-7	0,0000001 Kilometer pro Stunde
-de	units kilometer-per-hour long	1.5e3	1.500 Kilometer pro Stunde
-de	units kilometer-per-hour long	123456789012345678901234.5	123.456.789.012.345.678.901.234,5 Kilometer pro Stunde
-de	units percent short	0	0 %
-de	units percent short	-0	-0 %
-de	units percent short	+0	+0 %
-de	units percent short	5	5 %
-de	units percent short	+5	+5 %
-de	units percent short	-5	-5 %
-de	units percent short	1	1 %
-de	units percent short	0.5	0,5 %
-de	units percent short	1.50	1,50 %
-de	units percent short	-1.50	-1,50 %
-de	units percent short	0042	0.042 %
-de	units percent short	0042.10	0.042,10 %
-de	units percent short	1234	1.234 %
-de	units percent short	12345	12.345 %
-de	units percent short	1234567.891	1.234.567,891 %
-de	units percent short	-1234.5000	-1.234,5000 %
-de	units percent short	0.00120	0,00120 %
-de	units percent short	1500	1.500 %
-de	units percent short	999.995	999,995 %
-de	units percent short	1e-7	0,0000001 %
-de	units percent short	1.5e3	1.500 %
-de	units percent short	123456789012345678901234.5	123.456.789.012.345.678.901.234,5 %
-de	units percent narrow	0	0 %
-de	units percent narrow	-0	-0 %
-de	units percent narrow	+0	+0 %
-de	units percent narrow	5	5 %
-de	units percent narrow	+5	+5 %
-de	units percent narrow	-5	-5 %
-de	units percent narrow	1	1 %
-de	units percent narrow	0.5	0,5 %
-de	units percent narrow	1.50	1,50 %
-de	units percent narrow	-1.50	-1,50 %
-de	units percent narrow	0042	0.042 %
-de	units percent narrow	0042.10	0.042,10 %
-de	units percent narrow	1234	1.234 %
-de	units percent narrow	12345	12.345 %
-de	units percent narrow	1234567.891	1.234.567,891 %
-de	units percent narrow	-1234.5000	-1.234,5000 %
-de	units percent narrow	0.00120	0,00120 %
-de	units percent narrow	1500	1.500 %
-de	units percent narrow	999.995	999,995 %
-de	units percent narrow	1e-7	0,0000001 %
-de	units percent narrow	1.5e3	1.500 %
-de	units percent narrow	123456789012345678901234.5	123.456.789.012.345.678.901.234,5 %
-de	units percent long	0	0 Prozent
-de	units percent long	-0	-0 Prozent
-de	units percent long	+0	+0 Prozent
-de	units percent long	5	5 Prozent
-de	units percent long	+5	+5 Prozent
-de	units percent long	-5	-5 Prozent
-de	units percent long	1	1 Prozent
-de	units percent long	0.5	0,5 Prozent
-de	units percent long	1.50	1,50 Prozent
-de	units percent long	-1.50	-1,50 Prozent
-de	units percent long	0042	0.042 Prozent
-de	units percent long	0042.10	0.042,10 Prozent
-de	units percent long	1234	1.234 Prozent
-de	units percent long	12345	12.345 Prozent
-de	units percent long	1234567.891	1.234.567,891 Prozent
-de	units percent long	-1234.5000	-1.234,5000 Prozent
-de	units percent long	0.00120	0,00120 Prozent
-de	units percent long	1500	1.500 Prozent
-de	units percent long	999.995	999,995 Prozent
-de	units percent long	1e-7	0,0000001 Prozent
-de	units percent long	1.5e3	1.500 Prozent
-de	units percent long	123456789012345678901234.5	123.456.789.012.345.678.901.234,5 Prozent
-de	range decimal auto	1..5	1–5
-de	range decimal auto	1.50..2	1,50–2
-de	range decimal auto	5..5	≈5
-de	range decimal auto	5..5.0	5–5,0
-de	range decimal auto	0042..7	0.042–7
-de	range decimal auto	-5..5	-5 – 5
-de	range decimal auto	1234..12345	1.234–12.345
-de	range decimal auto	-0..0	-0 – 0
-de	range decimal auto	1500..2500000	1.500–2.500.000
-de	range decimal off	1..5	1–5
-de	range decimal off	1.50..2	1,50–2
-de	range decimal off	5..5	≈5
-de	range decimal off	5..5.0	5–5,0
-de	range decimal off	0042..7	0042–7
-de	range decimal off	-5..5	-5 – 5
-de	range decimal off	1234..12345	1234–12345
-de	range decimal off	-0..0	-0 – 0
-de	range decimal off	1500..2500000	1500–2500000
-de	range percent standard	1..5	1–5 %
-de	range percent standard	1.50..2	1,50–2 %
-de	range percent standard	5..5	≈5 %
-de	range percent standard	5..5.0	5–5,0 %
-de	range percent standard	0042..7	0.042–7 %
-de	range percent standard	-5..5	-5 % – 5 %
-de	range percent standard	1234..12345	1.234–12.345 %
-de	range percent standard	-0..0	-0 % – 0 %
-de	range percent standard	1500..2500000	1.500–2.500.000 %
-de	range compact short	1..5	1–5
-de	range compact short	1.50..2	1,5–2
-de	range compact short	5..5	≈5
-de	range compact short	5..5.0	≈5
-de	range compact short	0042..7	42–7
-de	range compact short	-5..5	-5 – 5
-de	range compact short	1234..12345	1234–12.345
-de	range compact short	-0..0	-0 – 0
-de	range compact short	1500..2500000	1500–2,5 Mio.
-de	range compact long	1..5	1–5
-de	range compact long	1.50..2	1,5–2
-de	range compact long	5..5	≈5
-de	range compact long	5..5.0	≈5
-de	range compact long	0042..7	42–7
-de	range compact long	-5..5	-5 – 5
-de	range compact long	1234..12345	1,2–12 Tausend
-de	range compact long	-0..0	-0 – 0
-de	range compact long	1500..2500000	1,5 Tausend – 2,5 Millionen
-de	range currency EUR short	1..5	1,00–5,00 €
-de	range currency EUR short	1.50..2	1,50–2,00 €
-de	range currency EUR short	5..5	≈5,00 €
-de	range currency EUR short	5..5.0	≈5,00 €
-de	range currency EUR short	0042..7	0.042,00–7,00 €
-de	range currency EUR short	-5..5	-5,00 € – 5,00 €
-de	range currency EUR short	1234..12345	1.234,00–12.345,00 €
-de	range currency EUR short	-0..0	-0,00 € – 0,00 €
-de	range currency EUR short	1500..2500000	1.500,00–2.500.000,00 €
-de	range currency USD long	1..5	1,00–5,00 US-Dollar
-de	range currency USD long	1.50..2	1,50–2,00 US-Dollar
-de	range currency USD long	5..5	≈5,00 US-Dollar
-de	range currency USD long	5..5.0	≈5,00 US-Dollar
-de	range currency USD long	0042..7	0.042,00–7,00 US-Dollar
-de	range currency USD long	-5..5	-5,00 – 5,00 US-Dollar
-de	range currency USD long	1234..12345	1.234,00–12.345,00 US-Dollar
-de	range currency USD long	-0..0	-0,00 – 0,00 US-Dollar
-de	range currency USD long	1500..2500000	1.500,00–2.500.000,00 US-Dollar
-de	range currency JPY narrow	1..5	1–5 ¥
-de	range currency JPY narrow	1.50..2	≈2 ¥
-de	range currency JPY narrow	5..5	≈5 ¥
-de	range currency JPY narrow	5..5.0	≈5 ¥
-de	range currency JPY narrow	0042..7	0.042–7 ¥
-de	range currency JPY narrow	-5..5	-5 ¥ – 5 ¥
-de	range currency JPY narrow	1234..12345	1.234–12.345 ¥
-de	range currency JPY narrow	-0..0	-0 ¥ – 0 ¥
-de	range currency JPY narrow	1500..2500000	1.500–2.500.000 ¥
 en	decimal auto	0	0
 en	decimal auto	-0	-0
 en	decimal auto	+0	+0
@@ -1880,6 +20,9 @@ en	decimal auto	999.995	999.995
 en	decimal auto	1e-7	0.0000001
 en	decimal auto	1.5e3	1,500
 en	decimal auto	123456789012345678901234.5	123,456,789,012,345,678,901,234.5
+en	decimal auto	NaN	NaN
+en	decimal auto	Infinity	∞
+en	decimal auto	-Infinity	-∞
 en	decimal off	0	0
 en	decimal off	-0	-0
 en	decimal off	+0	+0
@@ -1902,6 +45,9 @@ en	decimal off	999.995	999.995
 en	decimal off	1e-7	0.0000001
 en	decimal off	1.5e3	1500
 en	decimal off	123456789012345678901234.5	123456789012345678901234.5
+en	decimal off	NaN	NaN
+en	decimal off	Infinity	∞
+en	decimal off	-Infinity	-∞
 en	decimal min2	0	0
 en	decimal min2	-0	-0
 en	decimal min2	+0	+0
@@ -1924,6 +70,9 @@ en	decimal min2	999.995	999.995
 en	decimal min2	1e-7	0.0000001
 en	decimal min2	1.5e3	1500
 en	decimal min2	123456789012345678901234.5	123,456,789,012,345,678,901,234.5
+en	decimal min2	NaN	NaN
+en	decimal min2	Infinity	∞
+en	decimal min2	-Infinity	-∞
 en	decimal onAligned	0	0
 en	decimal onAligned	-0	-0
 en	decimal onAligned	+0	+0
@@ -1946,6 +95,9 @@ en	decimal onAligned	999.995	999.995
 en	decimal onAligned	1e-7	0.0000001
 en	decimal onAligned	1.5e3	1,500
 en	decimal onAligned	123456789012345678901234.5	123,456,789,012,345,678,901,234.5
+en	decimal onAligned	NaN	NaN
+en	decimal onAligned	Infinity	∞
+en	decimal onAligned	-Infinity	-∞
 en	decimal thousands	0	0
 en	decimal thousands	-0	-0
 en	decimal thousands	+0	+0
@@ -1968,6 +120,9 @@ en	decimal thousands	999.995	999.995
 en	decimal thousands	1e-7	0.0000001
 en	decimal thousands	1.5e3	1,500
 en	decimal thousands	123456789012345678901234.5	123,456,789,012,345,678,901,234.5
+en	decimal thousands	NaN	NaN
+en	decimal thousands	Infinity	∞
+en	decimal thousands	-Infinity	-∞
 en	percent standard	0	0%
 en	percent standard	-0	-0%
 en	percent standard	+0	+0%
@@ -1990,6 +145,9 @@ en	percent standard	999.995	999.995%
 en	percent standard	1e-7	0.0000001%
 en	percent standard	1.5e3	1,500%
 en	percent standard	123456789012345678901234.5	123,456,789,012,345,678,901,234.5%
+en	percent standard	NaN	NaN%
+en	percent standard	Infinity	∞%
+en	percent standard	-Infinity	-∞%
 en	percent explicitSign	0	+0%
 en	percent explicitSign	-0	-0%
 en	percent explicitSign	+0	+0%
@@ -2012,6 +170,9 @@ en	percent explicitSign	999.995	+999.995%
 en	percent explicitSign	1e-7	+0.0000001%
 en	percent explicitSign	1.5e3	+1,500%
 en	percent explicitSign	123456789012345678901234.5	+123,456,789,012,345,678,901,234.5%
+en	percent explicitSign	NaN	+NaN%
+en	percent explicitSign	Infinity	+∞%
+en	percent explicitSign	-Infinity	-∞%
 en	percent approximate	0	~0%
 en	percent approximate	-0	~-0%
 en	percent approximate	+0	~+0%
@@ -2034,6 +195,9 @@ en	percent approximate	999.995	~999.995%
 en	percent approximate	1e-7	~0.0000001%
 en	percent approximate	1.5e3	~1,500%
 en	percent approximate	123456789012345678901234.5	~123,456,789,012,345,678,901,234.5%
+en	percent approximate	NaN	~NaN%
+en	percent approximate	Infinity	~∞%
+en	percent approximate	-Infinity	~-∞%
 en	scientific	0	0E0
 en	scientific	-0	-0E0
 en	scientific	+0	+0E0
@@ -2056,6 +220,9 @@ en	scientific	999.995	9.99995E2
 en	scientific	1e-7	1E-7
 en	scientific	1.5e3	1.5E3
 en	scientific	123456789012345678901234.5	1.234567890123456789012345E23
+en	scientific	NaN	NaN
+en	scientific	Infinity	∞
+en	scientific	-Infinity	-∞
 en	engineering	0	0E0
 en	engineering	-0	-0E0
 en	engineering	+0	+0E0
@@ -2078,6 +245,9 @@ en	engineering	999.995	999.995E0
 en	engineering	1e-7	100E-9
 en	engineering	1.5e3	1.5E3
 en	engineering	123456789012345678901234.5	123.4567890123456789012345E21
+en	engineering	NaN	NaN
+en	engineering	Infinity	∞
+en	engineering	-Infinity	-∞
 en	compact short	0	0
 en	compact short	-0	-0
 en	compact short	+0	+0
@@ -2100,6 +270,9 @@ en	compact short	999.995	1K
 en	compact short	1e-7	0.0000001
 en	compact short	1.5e3	1.5K
 en	compact short	123456789012345678901234.5	123,456,789,012T
+en	compact short	NaN	NaN
+en	compact short	Infinity	∞
+en	compact short	-Infinity	-∞
 en	compact long	0	0
 en	compact long	-0	-0
 en	compact long	+0	+0
@@ -2122,6 +295,9 @@ en	compact long	999.995	1 thousand
 en	compact long	1e-7	0.0000001
 en	compact long	1.5e3	1.5 thousand
 en	compact long	123456789012345678901234.5	123,456,789,012 trillion
+en	compact long	NaN	NaN
+en	compact long	Infinity	∞
+en	compact long	-Infinity	-∞
 en	currency EUR short	0	€0.00
 en	currency EUR short	-0	-€0.00
 en	currency EUR short	+0	+€0.00
@@ -2144,6 +320,9 @@ en	currency EUR short	999.995	€1,000.00
 en	currency EUR short	1e-7	€0.00
 en	currency EUR short	1.5e3	€1,500.00
 en	currency EUR short	123456789012345678901234.5	€123,456,789,012,345,678,901,234.50
+en	currency EUR short	NaN	€NaN
+en	currency EUR short	Infinity	€∞
+en	currency EUR short	-Infinity	-€∞
 en	currency EUR narrow	0	€0.00
 en	currency EUR narrow	-0	-€0.00
 en	currency EUR narrow	+0	+€0.00
@@ -2166,6 +345,9 @@ en	currency EUR narrow	999.995	€1,000.00
 en	currency EUR narrow	1e-7	€0.00
 en	currency EUR narrow	1.5e3	€1,500.00
 en	currency EUR narrow	123456789012345678901234.5	€123,456,789,012,345,678,901,234.50
+en	currency EUR narrow	NaN	€NaN
+en	currency EUR narrow	Infinity	€∞
+en	currency EUR narrow	-Infinity	-€∞
 en	currency EUR long	0	0.00 euros
 en	currency EUR long	-0	-0.00 euros
 en	currency EUR long	+0	+0.00 euros
@@ -2188,6 +370,9 @@ en	currency EUR long	999.995	1,000.00 euros
 en	currency EUR long	1e-7	0.00 euros
 en	currency EUR long	1.5e3	1,500.00 euros
 en	currency EUR long	123456789012345678901234.5	123,456,789,012,345,678,901,234.50 euros
+en	currency EUR long	NaN	NaN euros
+en	currency EUR long	Infinity	∞ euros
+en	currency EUR long	-Infinity	-∞ euros
 en	currency USD short	0	$0.00
 en	currency USD short	-0	-$0.00
 en	currency USD short	+0	+$0.00
@@ -2210,6 +395,9 @@ en	currency USD short	999.995	$1,000.00
 en	currency USD short	1e-7	$0.00
 en	currency USD short	1.5e3	$1,500.00
 en	currency USD short	123456789012345678901234.5	$123,456,789,012,345,678,901,234.50
+en	currency USD short	NaN	$NaN
+en	currency USD short	Infinity	$∞
+en	currency USD short	-Infinity	-$∞
 en	currency USD narrow	0	$0.00
 en	currency USD narrow	-0	-$0.00
 en	currency USD narrow	+0	+$0.00
@@ -2232,6 +420,9 @@ en	currency USD narrow	999.995	$1,000.00
 en	currency USD narrow	1e-7	$0.00
 en	currency USD narrow	1.5e3	$1,500.00
 en	currency USD narrow	123456789012345678901234.5	$123,456,789,012,345,678,901,234.50
+en	currency USD narrow	NaN	$NaN
+en	currency USD narrow	Infinity	$∞
+en	currency USD narrow	-Infinity	-$∞
 en	currency USD long	0	0.00 US dollars
 en	currency USD long	-0	-0.00 US dollars
 en	currency USD long	+0	+0.00 US dollars
@@ -2254,6 +445,9 @@ en	currency USD long	999.995	1,000.00 US dollars
 en	currency USD long	1e-7	0.00 US dollars
 en	currency USD long	1.5e3	1,500.00 US dollars
 en	currency USD long	123456789012345678901234.5	123,456,789,012,345,678,901,234.50 US dollars
+en	currency USD long	NaN	NaN US dollars
+en	currency USD long	Infinity	∞ US dollars
+en	currency USD long	-Infinity	-∞ US dollars
 en	currency JPY short	0	¥0
 en	currency JPY short	-0	-¥0
 en	currency JPY short	+0	+¥0
@@ -2276,6 +470,9 @@ en	currency JPY short	999.995	¥1,000
 en	currency JPY short	1e-7	¥0
 en	currency JPY short	1.5e3	¥1,500
 en	currency JPY short	123456789012345678901234.5	¥123,456,789,012,345,678,901,234
+en	currency JPY short	NaN	¥NaN
+en	currency JPY short	Infinity	¥∞
+en	currency JPY short	-Infinity	-¥∞
 en	currency JPY narrow	0	¥0
 en	currency JPY narrow	-0	-¥0
 en	currency JPY narrow	+0	+¥0
@@ -2298,6 +495,9 @@ en	currency JPY narrow	999.995	¥1,000
 en	currency JPY narrow	1e-7	¥0
 en	currency JPY narrow	1.5e3	¥1,500
 en	currency JPY narrow	123456789012345678901234.5	¥123,456,789,012,345,678,901,234
+en	currency JPY narrow	NaN	¥NaN
+en	currency JPY narrow	Infinity	¥∞
+en	currency JPY narrow	-Infinity	-¥∞
 en	currency JPY long	0	0 Japanese yen
 en	currency JPY long	-0	-0 Japanese yen
 en	currency JPY long	+0	+0 Japanese yen
@@ -2320,6 +520,9 @@ en	currency JPY long	999.995	1,000 Japanese yen
 en	currency JPY long	1e-7	0 Japanese yen
 en	currency JPY long	1.5e3	1,500 Japanese yen
 en	currency JPY long	123456789012345678901234.5	123,456,789,012,345,678,901,234 Japanese yen
+en	currency JPY long	NaN	NaN Japanese yen
+en	currency JPY long	Infinity	∞ Japanese yen
+en	currency JPY long	-Infinity	-∞ Japanese yen
 en	currency CHF short	0	CHF 0.00
 en	currency CHF short	-0	-CHF 0.00
 en	currency CHF short	+0	+CHF 0.00
@@ -2342,6 +545,9 @@ en	currency CHF short	999.995	CHF 1,000.00
 en	currency CHF short	1e-7	CHF 0.00
 en	currency CHF short	1.5e3	CHF 1,500.00
 en	currency CHF short	123456789012345678901234.5	CHF 123,456,789,012,345,678,901,234.50
+en	currency CHF short	NaN	CHFNaN
+en	currency CHF short	Infinity	CHF∞
+en	currency CHF short	-Infinity	-CHF∞
 en	currency CHF narrow	0	Fr. 0.00
 en	currency CHF narrow	-0	-Fr. 0.00
 en	currency CHF narrow	+0	+Fr. 0.00
@@ -2364,6 +570,9 @@ en	currency CHF narrow	999.995	Fr. 1,000.00
 en	currency CHF narrow	1e-7	Fr. 0.00
 en	currency CHF narrow	1.5e3	Fr. 1,500.00
 en	currency CHF narrow	123456789012345678901234.5	Fr. 123,456,789,012,345,678,901,234.50
+en	currency CHF narrow	NaN	Fr.NaN
+en	currency CHF narrow	Infinity	Fr.∞
+en	currency CHF narrow	-Infinity	-Fr.∞
 en	currency CHF long	0	0.00 Swiss francs
 en	currency CHF long	-0	-0.00 Swiss francs
 en	currency CHF long	+0	+0.00 Swiss francs
@@ -2386,6 +595,9 @@ en	currency CHF long	999.995	1,000.00 Swiss francs
 en	currency CHF long	1e-7	0.00 Swiss francs
 en	currency CHF long	1.5e3	1,500.00 Swiss francs
 en	currency CHF long	123456789012345678901234.5	123,456,789,012,345,678,901,234.50 Swiss francs
+en	currency CHF long	NaN	NaN Swiss francs
+en	currency CHF long	Infinity	∞ Swiss francs
+en	currency CHF long	-Infinity	-∞ Swiss francs
 en	units meter short	0	0 m
 en	units meter short	-0	-0 m
 en	units meter short	+0	+0 m
@@ -2408,6 +620,9 @@ en	units meter short	999.995	999.995 m
 en	units meter short	1e-7	0.0000001 m
 en	units meter short	1.5e3	1,500 m
 en	units meter short	123456789012345678901234.5	123,456,789,012,345,678,901,234.5 m
+en	units meter short	NaN	NaN m
+en	units meter short	Infinity	∞ m
+en	units meter short	-Infinity	-∞ m
 en	units meter narrow	0	0m
 en	units meter narrow	-0	-0m
 en	units meter narrow	+0	+0m
@@ -2430,6 +645,9 @@ en	units meter narrow	999.995	999.995m
 en	units meter narrow	1e-7	0.0000001m
 en	units meter narrow	1.5e3	1,500m
 en	units meter narrow	123456789012345678901234.5	123,456,789,012,345,678,901,234.5m
+en	units meter narrow	NaN	NaNm
+en	units meter narrow	Infinity	∞m
+en	units meter narrow	-Infinity	-∞m
 en	units meter long	0	0 meters
 en	units meter long	-0	-0 meters
 en	units meter long	+0	+0 meters
@@ -2452,6 +670,9 @@ en	units meter long	999.995	999.995 meters
 en	units meter long	1e-7	0.0000001 meters
 en	units meter long	1.5e3	1,500 meters
 en	units meter long	123456789012345678901234.5	123,456,789,012,345,678,901,234.5 meters
+en	units meter long	NaN	NaN meters
+en	units meter long	Infinity	∞ meters
+en	units meter long	-Infinity	-∞ meters
 en	units kilogram short	0	0 kg
 en	units kilogram short	-0	-0 kg
 en	units kilogram short	+0	+0 kg
@@ -2474,6 +695,9 @@ en	units kilogram short	999.995	999.995 kg
 en	units kilogram short	1e-7	0.0000001 kg
 en	units kilogram short	1.5e3	1,500 kg
 en	units kilogram short	123456789012345678901234.5	123,456,789,012,345,678,901,234.5 kg
+en	units kilogram short	NaN	NaN kg
+en	units kilogram short	Infinity	∞ kg
+en	units kilogram short	-Infinity	-∞ kg
 en	units kilogram narrow	0	0kg
 en	units kilogram narrow	-0	-0kg
 en	units kilogram narrow	+0	+0kg
@@ -2496,6 +720,9 @@ en	units kilogram narrow	999.995	999.995kg
 en	units kilogram narrow	1e-7	0.0000001kg
 en	units kilogram narrow	1.5e3	1,500kg
 en	units kilogram narrow	123456789012345678901234.5	123,456,789,012,345,678,901,234.5kg
+en	units kilogram narrow	NaN	NaNkg
+en	units kilogram narrow	Infinity	∞kg
+en	units kilogram narrow	-Infinity	-∞kg
 en	units kilogram long	0	0 kilograms
 en	units kilogram long	-0	-0 kilograms
 en	units kilogram long	+0	+0 kilograms
@@ -2518,6 +745,9 @@ en	units kilogram long	999.995	999.995 kilograms
 en	units kilogram long	1e-7	0.0000001 kilograms
 en	units kilogram long	1.5e3	1,500 kilograms
 en	units kilogram long	123456789012345678901234.5	123,456,789,012,345,678,901,234.5 kilograms
+en	units kilogram long	NaN	NaN kilograms
+en	units kilogram long	Infinity	∞ kilograms
+en	units kilogram long	-Infinity	-∞ kilograms
 en	units hour short	0	0 hr
 en	units hour short	-0	-0 hr
 en	units hour short	+0	+0 hr
@@ -2540,6 +770,9 @@ en	units hour short	999.995	999.995 hr
 en	units hour short	1e-7	0.0000001 hr
 en	units hour short	1.5e3	1,500 hr
 en	units hour short	123456789012345678901234.5	123,456,789,012,345,678,901,234.5 hr
+en	units hour short	NaN	NaN hr
+en	units hour short	Infinity	∞ hr
+en	units hour short	-Infinity	-∞ hr
 en	units hour narrow	0	0h
 en	units hour narrow	-0	-0h
 en	units hour narrow	+0	+0h
@@ -2562,6 +795,9 @@ en	units hour narrow	999.995	999.995h
 en	units hour narrow	1e-7	0.0000001h
 en	units hour narrow	1.5e3	1,500h
 en	units hour narrow	123456789012345678901234.5	123,456,789,012,345,678,901,234.5h
+en	units hour narrow	NaN	NaNh
+en	units hour narrow	Infinity	∞h
+en	units hour narrow	-Infinity	-∞h
 en	units hour long	0	0 hours
 en	units hour long	-0	-0 hours
 en	units hour long	+0	+0 hours
@@ -2584,6 +820,9 @@ en	units hour long	999.995	999.995 hours
 en	units hour long	1e-7	0.0000001 hours
 en	units hour long	1.5e3	1,500 hours
 en	units hour long	123456789012345678901234.5	123,456,789,012,345,678,901,234.5 hours
+en	units hour long	NaN	NaN hours
+en	units hour long	Infinity	∞ hours
+en	units hour long	-Infinity	-∞ hours
 en	units kilometer-per-hour short	0	0 km/h
 en	units kilometer-per-hour short	-0	-0 km/h
 en	units kilometer-per-hour short	+0	+0 km/h
@@ -2606,6 +845,9 @@ en	units kilometer-per-hour short	999.995	999.995 km/h
 en	units kilometer-per-hour short	1e-7	0.0000001 km/h
 en	units kilometer-per-hour short	1.5e3	1,500 km/h
 en	units kilometer-per-hour short	123456789012345678901234.5	123,456,789,012,345,678,901,234.5 km/h
+en	units kilometer-per-hour short	NaN	NaN km/h
+en	units kilometer-per-hour short	Infinity	∞ km/h
+en	units kilometer-per-hour short	-Infinity	-∞ km/h
 en	units kilometer-per-hour narrow	0	0km/h
 en	units kilometer-per-hour narrow	-0	-0km/h
 en	units kilometer-per-hour narrow	+0	+0km/h
@@ -2628,6 +870,9 @@ en	units kilometer-per-hour narrow	999.995	999.995km/h
 en	units kilometer-per-hour narrow	1e-7	0.0000001km/h
 en	units kilometer-per-hour narrow	1.5e3	1,500km/h
 en	units kilometer-per-hour narrow	123456789012345678901234.5	123,456,789,012,345,678,901,234.5km/h
+en	units kilometer-per-hour narrow	NaN	NaNkm/h
+en	units kilometer-per-hour narrow	Infinity	∞km/h
+en	units kilometer-per-hour narrow	-Infinity	-∞km/h
 en	units kilometer-per-hour long	0	0 kilometers per hour
 en	units kilometer-per-hour long	-0	-0 kilometers per hour
 en	units kilometer-per-hour long	+0	+0 kilometers per hour
@@ -2650,6 +895,9 @@ en	units kilometer-per-hour long	999.995	999.995 kilometers per hour
 en	units kilometer-per-hour long	1e-7	0.0000001 kilometers per hour
 en	units kilometer-per-hour long	1.5e3	1,500 kilometers per hour
 en	units kilometer-per-hour long	123456789012345678901234.5	123,456,789,012,345,678,901,234.5 kilometers per hour
+en	units kilometer-per-hour long	NaN	NaN kilometers per hour
+en	units kilometer-per-hour long	Infinity	∞ kilometers per hour
+en	units kilometer-per-hour long	-Infinity	-∞ kilometers per hour
 en	units percent short	0	0%
 en	units percent short	-0	-0%
 en	units percent short	+0	+0%
@@ -2672,6 +920,9 @@ en	units percent short	999.995	999.995%
 en	units percent short	1e-7	0.0000001%
 en	units percent short	1.5e3	1,500%
 en	units percent short	123456789012345678901234.5	123,456,789,012,345,678,901,234.5%
+en	units percent short	NaN	NaN%
+en	units percent short	Infinity	∞%
+en	units percent short	-Infinity	-∞%
 en	units percent narrow	0	0%
 en	units percent narrow	-0	-0%
 en	units percent narrow	+0	+0%
@@ -2694,6 +945,9 @@ en	units percent narrow	999.995	999.995%
 en	units percent narrow	1e-7	0.0000001%
 en	units percent narrow	1.5e3	1,500%
 en	units percent narrow	123456789012345678901234.5	123,456,789,012,345,678,901,234.5%
+en	units percent narrow	NaN	NaN%
+en	units percent narrow	Infinity	∞%
+en	units percent narrow	-Infinity	-∞%
 en	units percent long	0	0 percent
 en	units percent long	-0	-0 percent
 en	units percent long	+0	+0 percent
@@ -2716,6 +970,9 @@ en	units percent long	999.995	999.995 percent
 en	units percent long	1e-7	0.0000001 percent
 en	units percent long	1.5e3	1,500 percent
 en	units percent long	123456789012345678901234.5	123,456,789,012,345,678,901,234.5 percent
+en	units percent long	NaN	NaN percent
+en	units percent long	Infinity	∞ percent
+en	units percent long	-Infinity	-∞ percent
 en	range decimal auto	1..5	1–5
 en	range decimal auto	1.50..2	1.50–2
 en	range decimal auto	5..5	~5
@@ -2788,3 +1045,2097 @@ en	range currency JPY narrow	-5..5	-¥5 – ¥5
 en	range currency JPY narrow	1234..12345	¥1,234 – ¥12,345
 en	range currency JPY narrow	-0..0	-¥0 – ¥0
 en	range currency JPY narrow	1500..2500000	¥1,500 – ¥2,500,000
+de	decimal auto	0	0
+de	decimal auto	-0	-0
+de	decimal auto	+0	+0
+de	decimal auto	5	5
+de	decimal auto	+5	+5
+de	decimal auto	-5	-5
+de	decimal auto	1	1
+de	decimal auto	0.5	0,5
+de	decimal auto	1.50	1,50
+de	decimal auto	-1.50	-1,50
+de	decimal auto	0042	0.042
+de	decimal auto	0042.10	0.042,10
+de	decimal auto	1234	1.234
+de	decimal auto	12345	12.345
+de	decimal auto	1234567.891	1.234.567,891
+de	decimal auto	-1234.5000	-1.234,5000
+de	decimal auto	0.00120	0,00120
+de	decimal auto	1500	1.500
+de	decimal auto	999.995	999,995
+de	decimal auto	1e-7	0,0000001
+de	decimal auto	1.5e3	1.500
+de	decimal auto	123456789012345678901234.5	123.456.789.012.345.678.901.234,5
+de	decimal auto	NaN	NaN
+de	decimal auto	Infinity	∞
+de	decimal auto	-Infinity	-∞
+de	decimal off	0	0
+de	decimal off	-0	-0
+de	decimal off	+0	+0
+de	decimal off	5	5
+de	decimal off	+5	+5
+de	decimal off	-5	-5
+de	decimal off	1	1
+de	decimal off	0.5	0,5
+de	decimal off	1.50	1,50
+de	decimal off	-1.50	-1,50
+de	decimal off	0042	0042
+de	decimal off	0042.10	0042,10
+de	decimal off	1234	1234
+de	decimal off	12345	12345
+de	decimal off	1234567.891	1234567,891
+de	decimal off	-1234.5000	-1234,5000
+de	decimal off	0.00120	0,00120
+de	decimal off	1500	1500
+de	decimal off	999.995	999,995
+de	decimal off	1e-7	0,0000001
+de	decimal off	1.5e3	1500
+de	decimal off	123456789012345678901234.5	123456789012345678901234,5
+de	decimal off	NaN	NaN
+de	decimal off	Infinity	∞
+de	decimal off	-Infinity	-∞
+de	decimal min2	0	0
+de	decimal min2	-0	-0
+de	decimal min2	+0	+0
+de	decimal min2	5	5
+de	decimal min2	+5	+5
+de	decimal min2	-5	-5
+de	decimal min2	1	1
+de	decimal min2	0.5	0,5
+de	decimal min2	1.50	1,50
+de	decimal min2	-1.50	-1,50
+de	decimal min2	0042	0042
+de	decimal min2	0042.10	0042,10
+de	decimal min2	1234	1234
+de	decimal min2	12345	12.345
+de	decimal min2	1234567.891	1.234.567,891
+de	decimal min2	-1234.5000	-1234,5000
+de	decimal min2	0.00120	0,00120
+de	decimal min2	1500	1500
+de	decimal min2	999.995	999,995
+de	decimal min2	1e-7	0,0000001
+de	decimal min2	1.5e3	1500
+de	decimal min2	123456789012345678901234.5	123.456.789.012.345.678.901.234,5
+de	decimal min2	NaN	NaN
+de	decimal min2	Infinity	∞
+de	decimal min2	-Infinity	-∞
+de	decimal onAligned	0	0
+de	decimal onAligned	-0	-0
+de	decimal onAligned	+0	+0
+de	decimal onAligned	5	5
+de	decimal onAligned	+5	+5
+de	decimal onAligned	-5	-5
+de	decimal onAligned	1	1
+de	decimal onAligned	0.5	0,5
+de	decimal onAligned	1.50	1,50
+de	decimal onAligned	-1.50	-1,50
+de	decimal onAligned	0042	0.042
+de	decimal onAligned	0042.10	0.042,10
+de	decimal onAligned	1234	1.234
+de	decimal onAligned	12345	12.345
+de	decimal onAligned	1234567.891	1.234.567,891
+de	decimal onAligned	-1234.5000	-1.234,5000
+de	decimal onAligned	0.00120	0,00120
+de	decimal onAligned	1500	1.500
+de	decimal onAligned	999.995	999,995
+de	decimal onAligned	1e-7	0,0000001
+de	decimal onAligned	1.5e3	1.500
+de	decimal onAligned	123456789012345678901234.5	123.456.789.012.345.678.901.234,5
+de	decimal onAligned	NaN	NaN
+de	decimal onAligned	Infinity	∞
+de	decimal onAligned	-Infinity	-∞
+de	decimal thousands	0	0
+de	decimal thousands	-0	-0
+de	decimal thousands	+0	+0
+de	decimal thousands	5	5
+de	decimal thousands	+5	+5
+de	decimal thousands	-5	-5
+de	decimal thousands	1	1
+de	decimal thousands	0.5	0,5
+de	decimal thousands	1.50	1,50
+de	decimal thousands	-1.50	-1,50
+de	decimal thousands	0042	0.042
+de	decimal thousands	0042.10	0.042,10
+de	decimal thousands	1234	1.234
+de	decimal thousands	12345	12.345
+de	decimal thousands	1234567.891	1.234.567,891
+de	decimal thousands	-1234.5000	-1.234,5000
+de	decimal thousands	0.00120	0,00120
+de	decimal thousands	1500	1.500
+de	decimal thousands	999.995	999,995
+de	decimal thousands	1e-7	0,0000001
+de	decimal thousands	1.5e3	1.500
+de	decimal thousands	123456789012345678901234.5	123.456.789.012.345.678.901.234,5
+de	decimal thousands	NaN	NaN
+de	decimal thousands	Infinity	∞
+de	decimal thousands	-Infinity	-∞
+de	percent standard	0	0 %
+de	percent standard	-0	-0 %
+de	percent standard	+0	+0 %
+de	percent standard	5	5 %
+de	percent standard	+5	+5 %
+de	percent standard	-5	-5 %
+de	percent standard	1	1 %
+de	percent standard	0.5	0,5 %
+de	percent standard	1.50	1,50 %
+de	percent standard	-1.50	-1,50 %
+de	percent standard	0042	0.042 %
+de	percent standard	0042.10	0.042,10 %
+de	percent standard	1234	1.234 %
+de	percent standard	12345	12.345 %
+de	percent standard	1234567.891	1.234.567,891 %
+de	percent standard	-1234.5000	-1.234,5000 %
+de	percent standard	0.00120	0,00120 %
+de	percent standard	1500	1.500 %
+de	percent standard	999.995	999,995 %
+de	percent standard	1e-7	0,0000001 %
+de	percent standard	1.5e3	1.500 %
+de	percent standard	123456789012345678901234.5	123.456.789.012.345.678.901.234,5 %
+de	percent standard	NaN	NaN %
+de	percent standard	Infinity	∞ %
+de	percent standard	-Infinity	-∞ %
+de	percent explicitSign	0	+0 %
+de	percent explicitSign	-0	-0 %
+de	percent explicitSign	+0	+0 %
+de	percent explicitSign	5	+5 %
+de	percent explicitSign	+5	+5 %
+de	percent explicitSign	-5	-5 %
+de	percent explicitSign	1	+1 %
+de	percent explicitSign	0.5	+0,5 %
+de	percent explicitSign	1.50	+1,50 %
+de	percent explicitSign	-1.50	-1,50 %
+de	percent explicitSign	0042	+0.042 %
+de	percent explicitSign	0042.10	+0.042,10 %
+de	percent explicitSign	1234	+1.234 %
+de	percent explicitSign	12345	+12.345 %
+de	percent explicitSign	1234567.891	+1.234.567,891 %
+de	percent explicitSign	-1234.5000	-1.234,5000 %
+de	percent explicitSign	0.00120	+0,00120 %
+de	percent explicitSign	1500	+1.500 %
+de	percent explicitSign	999.995	+999,995 %
+de	percent explicitSign	1e-7	+0,0000001 %
+de	percent explicitSign	1.5e3	+1.500 %
+de	percent explicitSign	123456789012345678901234.5	+123.456.789.012.345.678.901.234,5 %
+de	percent explicitSign	NaN	+NaN %
+de	percent explicitSign	Infinity	+∞ %
+de	percent explicitSign	-Infinity	-∞ %
+de	percent approximate	0	≈0 %
+de	percent approximate	-0	≈-0 %
+de	percent approximate	+0	≈+0 %
+de	percent approximate	5	≈5 %
+de	percent approximate	+5	≈+5 %
+de	percent approximate	-5	≈-5 %
+de	percent approximate	1	≈1 %
+de	percent approximate	0.5	≈0,5 %
+de	percent approximate	1.50	≈1,50 %
+de	percent approximate	-1.50	≈-1,50 %
+de	percent approximate	0042	≈0.042 %
+de	percent approximate	0042.10	≈0.042,10 %
+de	percent approximate	1234	≈1.234 %
+de	percent approximate	12345	≈12.345 %
+de	percent approximate	1234567.891	≈1.234.567,891 %
+de	percent approximate	-1234.5000	≈-1.234,5000 %
+de	percent approximate	0.00120	≈0,00120 %
+de	percent approximate	1500	≈1.500 %
+de	percent approximate	999.995	≈999,995 %
+de	percent approximate	1e-7	≈0,0000001 %
+de	percent approximate	1.5e3	≈1.500 %
+de	percent approximate	123456789012345678901234.5	≈123.456.789.012.345.678.901.234,5 %
+de	percent approximate	NaN	≈NaN %
+de	percent approximate	Infinity	≈∞ %
+de	percent approximate	-Infinity	≈-∞ %
+de	scientific	0	0E0
+de	scientific	-0	-0E0
+de	scientific	+0	+0E0
+de	scientific	5	5E0
+de	scientific	+5	+5E0
+de	scientific	-5	-5E0
+de	scientific	1	1E0
+de	scientific	0.5	5E-1
+de	scientific	1.50	1,50E0
+de	scientific	-1.50	-1,50E0
+de	scientific	0042	4,2E1
+de	scientific	0042.10	4,210E1
+de	scientific	1234	1,234E3
+de	scientific	12345	1,2345E4
+de	scientific	1234567.891	1,234567891E6
+de	scientific	-1234.5000	-1,2345000E3
+de	scientific	0.00120	1,20E-3
+de	scientific	1500	1,5E3
+de	scientific	999.995	9,99995E2
+de	scientific	1e-7	1E-7
+de	scientific	1.5e3	1,5E3
+de	scientific	123456789012345678901234.5	1,234567890123456789012345E23
+de	scientific	NaN	NaN
+de	scientific	Infinity	∞
+de	scientific	-Infinity	-∞
+de	engineering	0	0E0
+de	engineering	-0	-0E0
+de	engineering	+0	+0E0
+de	engineering	5	5E0
+de	engineering	+5	+5E0
+de	engineering	-5	-5E0
+de	engineering	1	1E0
+de	engineering	0.5	500E-3
+de	engineering	1.50	1,50E0
+de	engineering	-1.50	-1,50E0
+de	engineering	0042	42E0
+de	engineering	0042.10	42,10E0
+de	engineering	1234	1,234E3
+de	engineering	12345	12,345E3
+de	engineering	1234567.891	1,234567891E6
+de	engineering	-1234.5000	-1,2345000E3
+de	engineering	0.00120	1,20E-3
+de	engineering	1500	1,5E3
+de	engineering	999.995	999,995E0
+de	engineering	1e-7	100E-9
+de	engineering	1.5e3	1,5E3
+de	engineering	123456789012345678901234.5	123,4567890123456789012345E21
+de	engineering	NaN	NaN
+de	engineering	Infinity	∞
+de	engineering	-Infinity	-∞
+de	compact short	0	0
+de	compact short	-0	-0
+de	compact short	+0	+0
+de	compact short	5	5
+de	compact short	+5	+5
+de	compact short	-5	-5
+de	compact short	1	1
+de	compact short	0.5	0,5
+de	compact short	1.50	1,5
+de	compact short	-1.50	-1,5
+de	compact short	0042	42
+de	compact short	0042.10	42
+de	compact short	1234	1234
+de	compact short	12345	12.345
+de	compact short	1234567.891	1,2 Mio.
+de	compact short	-1234.5000	-1234
+de	compact short	0.00120	0,0012
+de	compact short	1500	1500
+de	compact short	999.995	1000
+de	compact short	1e-7	0,0000001
+de	compact short	1.5e3	1500
+de	compact short	123456789012345678901234.5	123.456.789.012 Bio.
+de	compact short	NaN	NaN
+de	compact short	Infinity	∞
+de	compact short	-Infinity	-∞
+de	compact long	0	0
+de	compact long	-0	-0
+de	compact long	+0	+0
+de	compact long	5	5
+de	compact long	+5	+5
+de	compact long	-5	-5
+de	compact long	1	1
+de	compact long	0.5	0,5
+de	compact long	1.50	1,5
+de	compact long	-1.50	-1,5
+de	compact long	0042	42
+de	compact long	0042.10	42
+de	compact long	1234	1,2 Tausend
+de	compact long	12345	12 Tausend
+de	compact long	1234567.891	1,2 Millionen
+de	compact long	-1234.5000	-1,2 Tausend
+de	compact long	0.00120	0,0012
+de	compact long	1500	1,5 Tausend
+de	compact long	999.995	1 Tausend
+de	compact long	1e-7	0,0000001
+de	compact long	1.5e3	1,5 Tausend
+de	compact long	123456789012345678901234.5	123.456.789.012 Billionen
+de	compact long	NaN	NaN
+de	compact long	Infinity	∞
+de	compact long	-Infinity	-∞
+de	currency EUR short	0	0,00 €
+de	currency EUR short	-0	-0,00 €
+de	currency EUR short	+0	+0,00 €
+de	currency EUR short	5	5,00 €
+de	currency EUR short	+5	+5,00 €
+de	currency EUR short	-5	-5,00 €
+de	currency EUR short	1	1,00 €
+de	currency EUR short	0.5	0,50 €
+de	currency EUR short	1.50	1,50 €
+de	currency EUR short	-1.50	-1,50 €
+de	currency EUR short	0042	0.042,00 €
+de	currency EUR short	0042.10	0.042,10 €
+de	currency EUR short	1234	1.234,00 €
+de	currency EUR short	12345	12.345,00 €
+de	currency EUR short	1234567.891	1.234.567,89 €
+de	currency EUR short	-1234.5000	-1.234,50 €
+de	currency EUR short	0.00120	0,00 €
+de	currency EUR short	1500	1.500,00 €
+de	currency EUR short	999.995	1.000,00 €
+de	currency EUR short	1e-7	0,00 €
+de	currency EUR short	1.5e3	1.500,00 €
+de	currency EUR short	123456789012345678901234.5	123.456.789.012.345.678.901.234,50 €
+de	currency EUR short	NaN	NaN €
+de	currency EUR short	Infinity	∞ €
+de	currency EUR short	-Infinity	-∞ €
+de	currency EUR narrow	0	0,00 €
+de	currency EUR narrow	-0	-0,00 €
+de	currency EUR narrow	+0	+0,00 €
+de	currency EUR narrow	5	5,00 €
+de	currency EUR narrow	+5	+5,00 €
+de	currency EUR narrow	-5	-5,00 €
+de	currency EUR narrow	1	1,00 €
+de	currency EUR narrow	0.5	0,50 €
+de	currency EUR narrow	1.50	1,50 €
+de	currency EUR narrow	-1.50	-1,50 €
+de	currency EUR narrow	0042	0.042,00 €
+de	currency EUR narrow	0042.10	0.042,10 €
+de	currency EUR narrow	1234	1.234,00 €
+de	currency EUR narrow	12345	12.345,00 €
+de	currency EUR narrow	1234567.891	1.234.567,89 €
+de	currency EUR narrow	-1234.5000	-1.234,50 €
+de	currency EUR narrow	0.00120	0,00 €
+de	currency EUR narrow	1500	1.500,00 €
+de	currency EUR narrow	999.995	1.000,00 €
+de	currency EUR narrow	1e-7	0,00 €
+de	currency EUR narrow	1.5e3	1.500,00 €
+de	currency EUR narrow	123456789012345678901234.5	123.456.789.012.345.678.901.234,50 €
+de	currency EUR narrow	NaN	NaN €
+de	currency EUR narrow	Infinity	∞ €
+de	currency EUR narrow	-Infinity	-∞ €
+de	currency EUR long	0	0,00 Euro
+de	currency EUR long	-0	-0,00 Euro
+de	currency EUR long	+0	+0,00 Euro
+de	currency EUR long	5	5,00 Euro
+de	currency EUR long	+5	+5,00 Euro
+de	currency EUR long	-5	-5,00 Euro
+de	currency EUR long	1	1,00 Euro
+de	currency EUR long	0.5	0,50 Euro
+de	currency EUR long	1.50	1,50 Euro
+de	currency EUR long	-1.50	-1,50 Euro
+de	currency EUR long	0042	0.042,00 Euro
+de	currency EUR long	0042.10	0.042,10 Euro
+de	currency EUR long	1234	1.234,00 Euro
+de	currency EUR long	12345	12.345,00 Euro
+de	currency EUR long	1234567.891	1.234.567,89 Euro
+de	currency EUR long	-1234.5000	-1.234,50 Euro
+de	currency EUR long	0.00120	0,00 Euro
+de	currency EUR long	1500	1.500,00 Euro
+de	currency EUR long	999.995	1.000,00 Euro
+de	currency EUR long	1e-7	0,00 Euro
+de	currency EUR long	1.5e3	1.500,00 Euro
+de	currency EUR long	123456789012345678901234.5	123.456.789.012.345.678.901.234,50 Euro
+de	currency EUR long	NaN	NaN Euro
+de	currency EUR long	Infinity	∞ Euro
+de	currency EUR long	-Infinity	-∞ Euro
+de	currency USD short	0	0,00 $
+de	currency USD short	-0	-0,00 $
+de	currency USD short	+0	+0,00 $
+de	currency USD short	5	5,00 $
+de	currency USD short	+5	+5,00 $
+de	currency USD short	-5	-5,00 $
+de	currency USD short	1	1,00 $
+de	currency USD short	0.5	0,50 $
+de	currency USD short	1.50	1,50 $
+de	currency USD short	-1.50	-1,50 $
+de	currency USD short	0042	0.042,00 $
+de	currency USD short	0042.10	0.042,10 $
+de	currency USD short	1234	1.234,00 $
+de	currency USD short	12345	12.345,00 $
+de	currency USD short	1234567.891	1.234.567,89 $
+de	currency USD short	-1234.5000	-1.234,50 $
+de	currency USD short	0.00120	0,00 $
+de	currency USD short	1500	1.500,00 $
+de	currency USD short	999.995	1.000,00 $
+de	currency USD short	1e-7	0,00 $
+de	currency USD short	1.5e3	1.500,00 $
+de	currency USD short	123456789012345678901234.5	123.456.789.012.345.678.901.234,50 $
+de	currency USD short	NaN	NaN $
+de	currency USD short	Infinity	∞ $
+de	currency USD short	-Infinity	-∞ $
+de	currency USD narrow	0	0,00 $
+de	currency USD narrow	-0	-0,00 $
+de	currency USD narrow	+0	+0,00 $
+de	currency USD narrow	5	5,00 $
+de	currency USD narrow	+5	+5,00 $
+de	currency USD narrow	-5	-5,00 $
+de	currency USD narrow	1	1,00 $
+de	currency USD narrow	0.5	0,50 $
+de	currency USD narrow	1.50	1,50 $
+de	currency USD narrow	-1.50	-1,50 $
+de	currency USD narrow	0042	0.042,00 $
+de	currency USD narrow	0042.10	0.042,10 $
+de	currency USD narrow	1234	1.234,00 $
+de	currency USD narrow	12345	12.345,00 $
+de	currency USD narrow	1234567.891	1.234.567,89 $
+de	currency USD narrow	-1234.5000	-1.234,50 $
+de	currency USD narrow	0.00120	0,00 $
+de	currency USD narrow	1500	1.500,00 $
+de	currency USD narrow	999.995	1.000,00 $
+de	currency USD narrow	1e-7	0,00 $
+de	currency USD narrow	1.5e3	1.500,00 $
+de	currency USD narrow	123456789012345678901234.5	123.456.789.012.345.678.901.234,50 $
+de	currency USD narrow	NaN	NaN $
+de	currency USD narrow	Infinity	∞ $
+de	currency USD narrow	-Infinity	-∞ $
+de	currency USD long	0	0,00 US-Dollar
+de	currency USD long	-0	-0,00 US-Dollar
+de	currency USD long	+0	+0,00 US-Dollar
+de	currency USD long	5	5,00 US-Dollar
+de	currency USD long	+5	+5,00 US-Dollar
+de	currency USD long	-5	-5,00 US-Dollar
+de	currency USD long	1	1,00 US-Dollar
+de	currency USD long	0.5	0,50 US-Dollar
+de	currency USD long	1.50	1,50 US-Dollar
+de	currency USD long	-1.50	-1,50 US-Dollar
+de	currency USD long	0042	0.042,00 US-Dollar
+de	currency USD long	0042.10	0.042,10 US-Dollar
+de	currency USD long	1234	1.234,00 US-Dollar
+de	currency USD long	12345	12.345,00 US-Dollar
+de	currency USD long	1234567.891	1.234.567,89 US-Dollar
+de	currency USD long	-1234.5000	-1.234,50 US-Dollar
+de	currency USD long	0.00120	0,00 US-Dollar
+de	currency USD long	1500	1.500,00 US-Dollar
+de	currency USD long	999.995	1.000,00 US-Dollar
+de	currency USD long	1e-7	0,00 US-Dollar
+de	currency USD long	1.5e3	1.500,00 US-Dollar
+de	currency USD long	123456789012345678901234.5	123.456.789.012.345.678.901.234,50 US-Dollar
+de	currency USD long	NaN	NaN US-Dollar
+de	currency USD long	Infinity	∞ US-Dollar
+de	currency USD long	-Infinity	-∞ US-Dollar
+de	currency JPY short	0	0 ¥
+de	currency JPY short	-0	-0 ¥
+de	currency JPY short	+0	+0 ¥
+de	currency JPY short	5	5 ¥
+de	currency JPY short	+5	+5 ¥
+de	currency JPY short	-5	-5 ¥
+de	currency JPY short	1	1 ¥
+de	currency JPY short	0.5	0 ¥
+de	currency JPY short	1.50	2 ¥
+de	currency JPY short	-1.50	-2 ¥
+de	currency JPY short	0042	0.042 ¥
+de	currency JPY short	0042.10	0.042 ¥
+de	currency JPY short	1234	1.234 ¥
+de	currency JPY short	12345	12.345 ¥
+de	currency JPY short	1234567.891	1.234.568 ¥
+de	currency JPY short	-1234.5000	-1.234 ¥
+de	currency JPY short	0.00120	0 ¥
+de	currency JPY short	1500	1.500 ¥
+de	currency JPY short	999.995	1.000 ¥
+de	currency JPY short	1e-7	0 ¥
+de	currency JPY short	1.5e3	1.500 ¥
+de	currency JPY short	123456789012345678901234.5	123.456.789.012.345.678.901.234 ¥
+de	currency JPY short	NaN	NaN ¥
+de	currency JPY short	Infinity	∞ ¥
+de	currency JPY short	-Infinity	-∞ ¥
+de	currency JPY narrow	0	0 ¥
+de	currency JPY narrow	-0	-0 ¥
+de	currency JPY narrow	+0	+0 ¥
+de	currency JPY narrow	5	5 ¥
+de	currency JPY narrow	+5	+5 ¥
+de	currency JPY narrow	-5	-5 ¥
+de	currency JPY narrow	1	1 ¥
+de	currency JPY narrow	0.5	0 ¥
+de	currency JPY narrow	1.50	2 ¥
+de	currency JPY narrow	-1.50	-2 ¥
+de	currency JPY narrow	0042	0.042 ¥
+de	currency JPY narrow	0042.10	0.042 ¥
+de	currency JPY narrow	1234	1.234 ¥
+de	currency JPY narrow	12345	12.345 ¥
+de	currency JPY narrow	1234567.891	1.234.568 ¥
+de	currency JPY narrow	-1234.5000	-1.234 ¥
+de	currency JPY narrow	0.00120	0 ¥
+de	currency JPY narrow	1500	1.500 ¥
+de	currency JPY narrow	999.995	1.000 ¥
+de	currency JPY narrow	1e-7	0 ¥
+de	currency JPY narrow	1.5e3	1.500 ¥
+de	currency JPY narrow	123456789012345678901234.5	123.456.789.012.345.678.901.234 ¥
+de	currency JPY narrow	NaN	NaN ¥
+de	currency JPY narrow	Infinity	∞ ¥
+de	currency JPY narrow	-Infinity	-∞ ¥
+de	currency JPY long	0	0 Japanische Yen
+de	currency JPY long	-0	-0 Japanische Yen
+de	currency JPY long	+0	+0 Japanische Yen
+de	currency JPY long	5	5 Japanische Yen
+de	currency JPY long	+5	+5 Japanische Yen
+de	currency JPY long	-5	-5 Japanische Yen
+de	currency JPY long	1	1 Japanischer Yen
+de	currency JPY long	0.5	0 Japanische Yen
+de	currency JPY long	1.50	2 Japanische Yen
+de	currency JPY long	-1.50	-2 Japanische Yen
+de	currency JPY long	0042	0.042 Japanische Yen
+de	currency JPY long	0042.10	0.042 Japanische Yen
+de	currency JPY long	1234	1.234 Japanische Yen
+de	currency JPY long	12345	12.345 Japanische Yen
+de	currency JPY long	1234567.891	1.234.568 Japanische Yen
+de	currency JPY long	-1234.5000	-1.234 Japanische Yen
+de	currency JPY long	0.00120	0 Japanische Yen
+de	currency JPY long	1500	1.500 Japanische Yen
+de	currency JPY long	999.995	1.000 Japanische Yen
+de	currency JPY long	1e-7	0 Japanische Yen
+de	currency JPY long	1.5e3	1.500 Japanische Yen
+de	currency JPY long	123456789012345678901234.5	123.456.789.012.345.678.901.234 Japanische Yen
+de	currency JPY long	NaN	NaN Japanische Yen
+de	currency JPY long	Infinity	∞ Japanische Yen
+de	currency JPY long	-Infinity	-∞ Japanische Yen
+de	currency CHF short	0	0,00 CHF
+de	currency CHF short	-0	-0,00 CHF
+de	currency CHF short	+0	+0,00 CHF
+de	currency CHF short	5	5,00 CHF
+de	currency CHF short	+5	+5,00 CHF
+de	currency CHF short	-5	-5,00 CHF
+de	currency CHF short	1	1,00 CHF
+de	currency CHF short	0.5	0,50 CHF
+de	currency CHF short	1.50	1,50 CHF
+de	currency CHF short	-1.50	-1,50 CHF
+de	currency CHF short	0042	0.042,00 CHF
+de	currency CHF short	0042.10	0.042,10 CHF
+de	currency CHF short	1234	1.234,00 CHF
+de	currency CHF short	12345	12.345,00 CHF
+de	currency CHF short	1234567.891	1.234.567,89 CHF
+de	currency CHF short	-1234.5000	-1.234,50 CHF
+de	currency CHF short	0.00120	0,00 CHF
+de	currency CHF short	1500	1.500,00 CHF
+de	currency CHF short	999.995	1.000,00 CHF
+de	currency CHF short	1e-7	0,00 CHF
+de	currency CHF short	1.5e3	1.500,00 CHF
+de	currency CHF short	123456789012345678901234.5	123.456.789.012.345.678.901.234,50 CHF
+de	currency CHF short	NaN	NaN CHF
+de	currency CHF short	Infinity	∞ CHF
+de	currency CHF short	-Infinity	-∞ CHF
+de	currency CHF narrow	0	0,00 Fr.
+de	currency CHF narrow	-0	-0,00 Fr.
+de	currency CHF narrow	+0	+0,00 Fr.
+de	currency CHF narrow	5	5,00 Fr.
+de	currency CHF narrow	+5	+5,00 Fr.
+de	currency CHF narrow	-5	-5,00 Fr.
+de	currency CHF narrow	1	1,00 Fr.
+de	currency CHF narrow	0.5	0,50 Fr.
+de	currency CHF narrow	1.50	1,50 Fr.
+de	currency CHF narrow	-1.50	-1,50 Fr.
+de	currency CHF narrow	0042	0.042,00 Fr.
+de	currency CHF narrow	0042.10	0.042,10 Fr.
+de	currency CHF narrow	1234	1.234,00 Fr.
+de	currency CHF narrow	12345	12.345,00 Fr.
+de	currency CHF narrow	1234567.891	1.234.567,89 Fr.
+de	currency CHF narrow	-1234.5000	-1.234,50 Fr.
+de	currency CHF narrow	0.00120	0,00 Fr.
+de	currency CHF narrow	1500	1.500,00 Fr.
+de	currency CHF narrow	999.995	1.000,00 Fr.
+de	currency CHF narrow	1e-7	0,00 Fr.
+de	currency CHF narrow	1.5e3	1.500,00 Fr.
+de	currency CHF narrow	123456789012345678901234.5	123.456.789.012.345.678.901.234,50 Fr.
+de	currency CHF narrow	NaN	NaN Fr.
+de	currency CHF narrow	Infinity	∞ Fr.
+de	currency CHF narrow	-Infinity	-∞ Fr.
+de	currency CHF long	0	0,00 Schweizer Franken
+de	currency CHF long	-0	-0,00 Schweizer Franken
+de	currency CHF long	+0	+0,00 Schweizer Franken
+de	currency CHF long	5	5,00 Schweizer Franken
+de	currency CHF long	+5	+5,00 Schweizer Franken
+de	currency CHF long	-5	-5,00 Schweizer Franken
+de	currency CHF long	1	1,00 Schweizer Franken
+de	currency CHF long	0.5	0,50 Schweizer Franken
+de	currency CHF long	1.50	1,50 Schweizer Franken
+de	currency CHF long	-1.50	-1,50 Schweizer Franken
+de	currency CHF long	0042	0.042,00 Schweizer Franken
+de	currency CHF long	0042.10	0.042,10 Schweizer Franken
+de	currency CHF long	1234	1.234,00 Schweizer Franken
+de	currency CHF long	12345	12.345,00 Schweizer Franken
+de	currency CHF long	1234567.891	1.234.567,89 Schweizer Franken
+de	currency CHF long	-1234.5000	-1.234,50 Schweizer Franken
+de	currency CHF long	0.00120	0,00 Schweizer Franken
+de	currency CHF long	1500	1.500,00 Schweizer Franken
+de	currency CHF long	999.995	1.000,00 Schweizer Franken
+de	currency CHF long	1e-7	0,00 Schweizer Franken
+de	currency CHF long	1.5e3	1.500,00 Schweizer Franken
+de	currency CHF long	123456789012345678901234.5	123.456.789.012.345.678.901.234,50 Schweizer Franken
+de	currency CHF long	NaN	NaN Schweizer Franken
+de	currency CHF long	Infinity	∞ Schweizer Franken
+de	currency CHF long	-Infinity	-∞ Schweizer Franken
+de	units meter short	0	0 m
+de	units meter short	-0	-0 m
+de	units meter short	+0	+0 m
+de	units meter short	5	5 m
+de	units meter short	+5	+5 m
+de	units meter short	-5	-5 m
+de	units meter short	1	1 m
+de	units meter short	0.5	0,5 m
+de	units meter short	1.50	1,50 m
+de	units meter short	-1.50	-1,50 m
+de	units meter short	0042	0.042 m
+de	units meter short	0042.10	0.042,10 m
+de	units meter short	1234	1.234 m
+de	units meter short	12345	12.345 m
+de	units meter short	1234567.891	1.234.567,891 m
+de	units meter short	-1234.5000	-1.234,5000 m
+de	units meter short	0.00120	0,00120 m
+de	units meter short	1500	1.500 m
+de	units meter short	999.995	999,995 m
+de	units meter short	1e-7	0,0000001 m
+de	units meter short	1.5e3	1.500 m
+de	units meter short	123456789012345678901234.5	123.456.789.012.345.678.901.234,5 m
+de	units meter short	NaN	NaN m
+de	units meter short	Infinity	∞ m
+de	units meter short	-Infinity	-∞ m
+de	units meter narrow	0	0 m
+de	units meter narrow	-0	-0 m
+de	units meter narrow	+0	+0 m
+de	units meter narrow	5	5 m
+de	units meter narrow	+5	+5 m
+de	units meter narrow	-5	-5 m
+de	units meter narrow	1	1 m
+de	units meter narrow	0.5	0,5 m
+de	units meter narrow	1.50	1,50 m
+de	units meter narrow	-1.50	-1,50 m
+de	units meter narrow	0042	0.042 m
+de	units meter narrow	0042.10	0.042,10 m
+de	units meter narrow	1234	1.234 m
+de	units meter narrow	12345	12.345 m
+de	units meter narrow	1234567.891	1.234.567,891 m
+de	units meter narrow	-1234.5000	-1.234,5000 m
+de	units meter narrow	0.00120	0,00120 m
+de	units meter narrow	1500	1.500 m
+de	units meter narrow	999.995	999,995 m
+de	units meter narrow	1e-7	0,0000001 m
+de	units meter narrow	1.5e3	1.500 m
+de	units meter narrow	123456789012345678901234.5	123.456.789.012.345.678.901.234,5 m
+de	units meter narrow	NaN	NaN m
+de	units meter narrow	Infinity	∞ m
+de	units meter narrow	-Infinity	-∞ m
+de	units meter long	0	0 Meter
+de	units meter long	-0	-0 Meter
+de	units meter long	+0	+0 Meter
+de	units meter long	5	5 Meter
+de	units meter long	+5	+5 Meter
+de	units meter long	-5	-5 Meter
+de	units meter long	1	1 Meter
+de	units meter long	0.5	0,5 Meter
+de	units meter long	1.50	1,50 Meter
+de	units meter long	-1.50	-1,50 Meter
+de	units meter long	0042	0.042 Meter
+de	units meter long	0042.10	0.042,10 Meter
+de	units meter long	1234	1.234 Meter
+de	units meter long	12345	12.345 Meter
+de	units meter long	1234567.891	1.234.567,891 Meter
+de	units meter long	-1234.5000	-1.234,5000 Meter
+de	units meter long	0.00120	0,00120 Meter
+de	units meter long	1500	1.500 Meter
+de	units meter long	999.995	999,995 Meter
+de	units meter long	1e-7	0,0000001 Meter
+de	units meter long	1.5e3	1.500 Meter
+de	units meter long	123456789012345678901234.5	123.456.789.012.345.678.901.234,5 Meter
+de	units meter long	NaN	NaN Meter
+de	units meter long	Infinity	∞ Meter
+de	units meter long	-Infinity	-∞ Meter
+de	units kilogram short	0	0 kg
+de	units kilogram short	-0	-0 kg
+de	units kilogram short	+0	+0 kg
+de	units kilogram short	5	5 kg
+de	units kilogram short	+5	+5 kg
+de	units kilogram short	-5	-5 kg
+de	units kilogram short	1	1 kg
+de	units kilogram short	0.5	0,5 kg
+de	units kilogram short	1.50	1,50 kg
+de	units kilogram short	-1.50	-1,50 kg
+de	units kilogram short	0042	0.042 kg
+de	units kilogram short	0042.10	0.042,10 kg
+de	units kilogram short	1234	1.234 kg
+de	units kilogram short	12345	12.345 kg
+de	units kilogram short	1234567.891	1.234.567,891 kg
+de	units kilogram short	-1234.5000	-1.234,5000 kg
+de	units kilogram short	0.00120	0,00120 kg
+de	units kilogram short	1500	1.500 kg
+de	units kilogram short	999.995	999,995 kg
+de	units kilogram short	1e-7	0,0000001 kg
+de	units kilogram short	1.5e3	1.500 kg
+de	units kilogram short	123456789012345678901234.5	123.456.789.012.345.678.901.234,5 kg
+de	units kilogram short	NaN	NaN kg
+de	units kilogram short	Infinity	∞ kg
+de	units kilogram short	-Infinity	-∞ kg
+de	units kilogram narrow	0	0 kg
+de	units kilogram narrow	-0	-0 kg
+de	units kilogram narrow	+0	+0 kg
+de	units kilogram narrow	5	5 kg
+de	units kilogram narrow	+5	+5 kg
+de	units kilogram narrow	-5	-5 kg
+de	units kilogram narrow	1	1 kg
+de	units kilogram narrow	0.5	0,5 kg
+de	units kilogram narrow	1.50	1,50 kg
+de	units kilogram narrow	-1.50	-1,50 kg
+de	units kilogram narrow	0042	0.042 kg
+de	units kilogram narrow	0042.10	0.042,10 kg
+de	units kilogram narrow	1234	1.234 kg
+de	units kilogram narrow	12345	12.345 kg
+de	units kilogram narrow	1234567.891	1.234.567,891 kg
+de	units kilogram narrow	-1234.5000	-1.234,5000 kg
+de	units kilogram narrow	0.00120	0,00120 kg
+de	units kilogram narrow	1500	1.500 kg
+de	units kilogram narrow	999.995	999,995 kg
+de	units kilogram narrow	1e-7	0,0000001 kg
+de	units kilogram narrow	1.5e3	1.500 kg
+de	units kilogram narrow	123456789012345678901234.5	123.456.789.012.345.678.901.234,5 kg
+de	units kilogram narrow	NaN	NaN kg
+de	units kilogram narrow	Infinity	∞ kg
+de	units kilogram narrow	-Infinity	-∞ kg
+de	units kilogram long	0	0 Kilogramm
+de	units kilogram long	-0	-0 Kilogramm
+de	units kilogram long	+0	+0 Kilogramm
+de	units kilogram long	5	5 Kilogramm
+de	units kilogram long	+5	+5 Kilogramm
+de	units kilogram long	-5	-5 Kilogramm
+de	units kilogram long	1	1 Kilogramm
+de	units kilogram long	0.5	0,5 Kilogramm
+de	units kilogram long	1.50	1,50 Kilogramm
+de	units kilogram long	-1.50	-1,50 Kilogramm
+de	units kilogram long	0042	0.042 Kilogramm
+de	units kilogram long	0042.10	0.042,10 Kilogramm
+de	units kilogram long	1234	1.234 Kilogramm
+de	units kilogram long	12345	12.345 Kilogramm
+de	units kilogram long	1234567.891	1.234.567,891 Kilogramm
+de	units kilogram long	-1234.5000	-1.234,5000 Kilogramm
+de	units kilogram long	0.00120	0,00120 Kilogramm
+de	units kilogram long	1500	1.500 Kilogramm
+de	units kilogram long	999.995	999,995 Kilogramm
+de	units kilogram long	1e-7	0,0000001 Kilogramm
+de	units kilogram long	1.5e3	1.500 Kilogramm
+de	units kilogram long	123456789012345678901234.5	123.456.789.012.345.678.901.234,5 Kilogramm
+de	units kilogram long	NaN	NaN Kilogramm
+de	units kilogram long	Infinity	∞ Kilogramm
+de	units kilogram long	-Infinity	-∞ Kilogramm
+de	units hour short	0	0 Std.
+de	units hour short	-0	-0 Std.
+de	units hour short	+0	+0 Std.
+de	units hour short	5	5 Std.
+de	units hour short	+5	+5 Std.
+de	units hour short	-5	-5 Std.
+de	units hour short	1	1 Std.
+de	units hour short	0.5	0,5 Std.
+de	units hour short	1.50	1,50 Std.
+de	units hour short	-1.50	-1,50 Std.
+de	units hour short	0042	0.042 Std.
+de	units hour short	0042.10	0.042,10 Std.
+de	units hour short	1234	1.234 Std.
+de	units hour short	12345	12.345 Std.
+de	units hour short	1234567.891	1.234.567,891 Std.
+de	units hour short	-1234.5000	-1.234,5000 Std.
+de	units hour short	0.00120	0,00120 Std.
+de	units hour short	1500	1.500 Std.
+de	units hour short	999.995	999,995 Std.
+de	units hour short	1e-7	0,0000001 Std.
+de	units hour short	1.5e3	1.500 Std.
+de	units hour short	123456789012345678901234.5	123.456.789.012.345.678.901.234,5 Std.
+de	units hour short	NaN	NaN Std.
+de	units hour short	Infinity	∞ Std.
+de	units hour short	-Infinity	-∞ Std.
+de	units hour narrow	0	0h
+de	units hour narrow	-0	-0h
+de	units hour narrow	+0	+0h
+de	units hour narrow	5	5h
+de	units hour narrow	+5	+5h
+de	units hour narrow	-5	-5h
+de	units hour narrow	1	1h
+de	units hour narrow	0.5	0,5h
+de	units hour narrow	1.50	1,50h
+de	units hour narrow	-1.50	-1,50h
+de	units hour narrow	0042	0.042h
+de	units hour narrow	0042.10	0.042,10h
+de	units hour narrow	1234	1.234h
+de	units hour narrow	12345	12.345h
+de	units hour narrow	1234567.891	1.234.567,891h
+de	units hour narrow	-1234.5000	-1.234,5000h
+de	units hour narrow	0.00120	0,00120h
+de	units hour narrow	1500	1.500h
+de	units hour narrow	999.995	999,995h
+de	units hour narrow	1e-7	0,0000001h
+de	units hour narrow	1.5e3	1.500h
+de	units hour narrow	123456789012345678901234.5	123.456.789.012.345.678.901.234,5h
+de	units hour narrow	NaN	NaNh
+de	units hour narrow	Infinity	∞h
+de	units hour narrow	-Infinity	-∞h
+de	units hour long	0	0 Stunden
+de	units hour long	-0	-0 Stunden
+de	units hour long	+0	+0 Stunden
+de	units hour long	5	5 Stunden
+de	units hour long	+5	+5 Stunden
+de	units hour long	-5	-5 Stunden
+de	units hour long	1	1 Stunde
+de	units hour long	0.5	0,5 Stunden
+de	units hour long	1.50	1,50 Stunden
+de	units hour long	-1.50	-1,50 Stunden
+de	units hour long	0042	0.042 Stunden
+de	units hour long	0042.10	0.042,10 Stunden
+de	units hour long	1234	1.234 Stunden
+de	units hour long	12345	12.345 Stunden
+de	units hour long	1234567.891	1.234.567,891 Stunden
+de	units hour long	-1234.5000	-1.234,5000 Stunden
+de	units hour long	0.00120	0,00120 Stunden
+de	units hour long	1500	1.500 Stunden
+de	units hour long	999.995	999,995 Stunden
+de	units hour long	1e-7	0,0000001 Stunden
+de	units hour long	1.5e3	1.500 Stunden
+de	units hour long	123456789012345678901234.5	123.456.789.012.345.678.901.234,5 Stunden
+de	units hour long	NaN	NaN Stunden
+de	units hour long	Infinity	∞ Stunden
+de	units hour long	-Infinity	-∞ Stunden
+de	units kilometer-per-hour short	0	0 km/h
+de	units kilometer-per-hour short	-0	-0 km/h
+de	units kilometer-per-hour short	+0	+0 km/h
+de	units kilometer-per-hour short	5	5 km/h
+de	units kilometer-per-hour short	+5	+5 km/h
+de	units kilometer-per-hour short	-5	-5 km/h
+de	units kilometer-per-hour short	1	1 km/h
+de	units kilometer-per-hour short	0.5	0,5 km/h
+de	units kilometer-per-hour short	1.50	1,50 km/h
+de	units kilometer-per-hour short	-1.50	-1,50 km/h
+de	units kilometer-per-hour short	0042	0.042 km/h
+de	units kilometer-per-hour short	0042.10	0.042,10 km/h
+de	units kilometer-per-hour short	1234	1.234 km/h
+de	units kilometer-per-hour short	12345	12.345 km/h
+de	units kilometer-per-hour short	1234567.891	1.234.567,891 km/h
+de	units kilometer-per-hour short	-1234.5000	-1.234,5000 km/h
+de	units kilometer-per-hour short	0.00120	0,00120 km/h
+de	units kilometer-per-hour short	1500	1.500 km/h
+de	units kilometer-per-hour short	999.995	999,995 km/h
+de	units kilometer-per-hour short	1e-7	0,0000001 km/h
+de	units kilometer-per-hour short	1.5e3	1.500 km/h
+de	units kilometer-per-hour short	123456789012345678901234.5	123.456.789.012.345.678.901.234,5 km/h
+de	units kilometer-per-hour short	NaN	NaN km/h
+de	units kilometer-per-hour short	Infinity	∞ km/h
+de	units kilometer-per-hour short	-Infinity	-∞ km/h
+de	units kilometer-per-hour narrow	0	0 km/h
+de	units kilometer-per-hour narrow	-0	-0 km/h
+de	units kilometer-per-hour narrow	+0	+0 km/h
+de	units kilometer-per-hour narrow	5	5 km/h
+de	units kilometer-per-hour narrow	+5	+5 km/h
+de	units kilometer-per-hour narrow	-5	-5 km/h
+de	units kilometer-per-hour narrow	1	1 km/h
+de	units kilometer-per-hour narrow	0.5	0,5 km/h
+de	units kilometer-per-hour narrow	1.50	1,50 km/h
+de	units kilometer-per-hour narrow	-1.50	-1,50 km/h
+de	units kilometer-per-hour narrow	0042	0.042 km/h
+de	units kilometer-per-hour narrow	0042.10	0.042,10 km/h
+de	units kilometer-per-hour narrow	1234	1.234 km/h
+de	units kilometer-per-hour narrow	12345	12.345 km/h
+de	units kilometer-per-hour narrow	1234567.891	1.234.567,891 km/h
+de	units kilometer-per-hour narrow	-1234.5000	-1.234,5000 km/h
+de	units kilometer-per-hour narrow	0.00120	0,00120 km/h
+de	units kilometer-per-hour narrow	1500	1.500 km/h
+de	units kilometer-per-hour narrow	999.995	999,995 km/h
+de	units kilometer-per-hour narrow	1e-7	0,0000001 km/h
+de	units kilometer-per-hour narrow	1.5e3	1.500 km/h
+de	units kilometer-per-hour narrow	123456789012345678901234.5	123.456.789.012.345.678.901.234,5 km/h
+de	units kilometer-per-hour narrow	NaN	NaN km/h
+de	units kilometer-per-hour narrow	Infinity	∞ km/h
+de	units kilometer-per-hour narrow	-Infinity	-∞ km/h
+de	units kilometer-per-hour long	0	0 Kilometer pro Stunde
+de	units kilometer-per-hour long	-0	-0 Kilometer pro Stunde
+de	units kilometer-per-hour long	+0	+0 Kilometer pro Stunde
+de	units kilometer-per-hour long	5	5 Kilometer pro Stunde
+de	units kilometer-per-hour long	+5	+5 Kilometer pro Stunde
+de	units kilometer-per-hour long	-5	-5 Kilometer pro Stunde
+de	units kilometer-per-hour long	1	1 Kilometer pro Stunde
+de	units kilometer-per-hour long	0.5	0,5 Kilometer pro Stunde
+de	units kilometer-per-hour long	1.50	1,50 Kilometer pro Stunde
+de	units kilometer-per-hour long	-1.50	-1,50 Kilometer pro Stunde
+de	units kilometer-per-hour long	0042	0.042 Kilometer pro Stunde
+de	units kilometer-per-hour long	0042.10	0.042,10 Kilometer pro Stunde
+de	units kilometer-per-hour long	1234	1.234 Kilometer pro Stunde
+de	units kilometer-per-hour long	12345	12.345 Kilometer pro Stunde
+de	units kilometer-per-hour long	1234567.891	1.234.567,891 Kilometer pro Stunde
+de	units kilometer-per-hour long	-1234.5000	-1.234,5000 Kilometer pro Stunde
+de	units kilometer-per-hour long	0.00120	0,00120 Kilometer pro Stunde
+de	units kilometer-per-hour long	1500	1.500 Kilometer pro Stunde
+de	units kilometer-per-hour long	999.995	999,995 Kilometer pro Stunde
+de	units kilometer-per-hour long	1e-7	0,0000001 Kilometer pro Stunde
+de	units kilometer-per-hour long	1.5e3	1.500 Kilometer pro Stunde
+de	units kilometer-per-hour long	123456789012345678901234.5	123.456.789.012.345.678.901.234,5 Kilometer pro Stunde
+de	units kilometer-per-hour long	NaN	NaN Kilometer pro Stunde
+de	units kilometer-per-hour long	Infinity	∞ Kilometer pro Stunde
+de	units kilometer-per-hour long	-Infinity	-∞ Kilometer pro Stunde
+de	units percent short	0	0 %
+de	units percent short	-0	-0 %
+de	units percent short	+0	+0 %
+de	units percent short	5	5 %
+de	units percent short	+5	+5 %
+de	units percent short	-5	-5 %
+de	units percent short	1	1 %
+de	units percent short	0.5	0,5 %
+de	units percent short	1.50	1,50 %
+de	units percent short	-1.50	-1,50 %
+de	units percent short	0042	0.042 %
+de	units percent short	0042.10	0.042,10 %
+de	units percent short	1234	1.234 %
+de	units percent short	12345	12.345 %
+de	units percent short	1234567.891	1.234.567,891 %
+de	units percent short	-1234.5000	-1.234,5000 %
+de	units percent short	0.00120	0,00120 %
+de	units percent short	1500	1.500 %
+de	units percent short	999.995	999,995 %
+de	units percent short	1e-7	0,0000001 %
+de	units percent short	1.5e3	1.500 %
+de	units percent short	123456789012345678901234.5	123.456.789.012.345.678.901.234,5 %
+de	units percent short	NaN	NaN %
+de	units percent short	Infinity	∞ %
+de	units percent short	-Infinity	-∞ %
+de	units percent narrow	0	0 %
+de	units percent narrow	-0	-0 %
+de	units percent narrow	+0	+0 %
+de	units percent narrow	5	5 %
+de	units percent narrow	+5	+5 %
+de	units percent narrow	-5	-5 %
+de	units percent narrow	1	1 %
+de	units percent narrow	0.5	0,5 %
+de	units percent narrow	1.50	1,50 %
+de	units percent narrow	-1.50	-1,50 %
+de	units percent narrow	0042	0.042 %
+de	units percent narrow	0042.10	0.042,10 %
+de	units percent narrow	1234	1.234 %
+de	units percent narrow	12345	12.345 %
+de	units percent narrow	1234567.891	1.234.567,891 %
+de	units percent narrow	-1234.5000	-1.234,5000 %
+de	units percent narrow	0.00120	0,00120 %
+de	units percent narrow	1500	1.500 %
+de	units percent narrow	999.995	999,995 %
+de	units percent narrow	1e-7	0,0000001 %
+de	units percent narrow	1.5e3	1.500 %
+de	units percent narrow	123456789012345678901234.5	123.456.789.012.345.678.901.234,5 %
+de	units percent narrow	NaN	NaN %
+de	units percent narrow	Infinity	∞ %
+de	units percent narrow	-Infinity	-∞ %
+de	units percent long	0	0 Prozent
+de	units percent long	-0	-0 Prozent
+de	units percent long	+0	+0 Prozent
+de	units percent long	5	5 Prozent
+de	units percent long	+5	+5 Prozent
+de	units percent long	-5	-5 Prozent
+de	units percent long	1	1 Prozent
+de	units percent long	0.5	0,5 Prozent
+de	units percent long	1.50	1,50 Prozent
+de	units percent long	-1.50	-1,50 Prozent
+de	units percent long	0042	0.042 Prozent
+de	units percent long	0042.10	0.042,10 Prozent
+de	units percent long	1234	1.234 Prozent
+de	units percent long	12345	12.345 Prozent
+de	units percent long	1234567.891	1.234.567,891 Prozent
+de	units percent long	-1234.5000	-1.234,5000 Prozent
+de	units percent long	0.00120	0,00120 Prozent
+de	units percent long	1500	1.500 Prozent
+de	units percent long	999.995	999,995 Prozent
+de	units percent long	1e-7	0,0000001 Prozent
+de	units percent long	1.5e3	1.500 Prozent
+de	units percent long	123456789012345678901234.5	123.456.789.012.345.678.901.234,5 Prozent
+de	units percent long	NaN	NaN Prozent
+de	units percent long	Infinity	∞ Prozent
+de	units percent long	-Infinity	-∞ Prozent
+de	range decimal auto	1..5	1–5
+de	range decimal auto	1.50..2	1,50–2
+de	range decimal auto	5..5	≈5
+de	range decimal auto	5..5.0	5–5,0
+de	range decimal auto	0042..7	0.042–7
+de	range decimal auto	-5..5	-5 – 5
+de	range decimal auto	1234..12345	1.234–12.345
+de	range decimal auto	-0..0	-0 – 0
+de	range decimal auto	1500..2500000	1.500–2.500.000
+de	range decimal off	1..5	1–5
+de	range decimal off	1.50..2	1,50–2
+de	range decimal off	5..5	≈5
+de	range decimal off	5..5.0	5–5,0
+de	range decimal off	0042..7	0042–7
+de	range decimal off	-5..5	-5 – 5
+de	range decimal off	1234..12345	1234–12345
+de	range decimal off	-0..0	-0 – 0
+de	range decimal off	1500..2500000	1500–2500000
+de	range percent standard	1..5	1–5 %
+de	range percent standard	1.50..2	1,50–2 %
+de	range percent standard	5..5	≈5 %
+de	range percent standard	5..5.0	5–5,0 %
+de	range percent standard	0042..7	0.042–7 %
+de	range percent standard	-5..5	-5 % – 5 %
+de	range percent standard	1234..12345	1.234–12.345 %
+de	range percent standard	-0..0	-0 % – 0 %
+de	range percent standard	1500..2500000	1.500–2.500.000 %
+de	range compact short	1..5	1–5
+de	range compact short	1.50..2	1,5–2
+de	range compact short	5..5	≈5
+de	range compact short	5..5.0	≈5
+de	range compact short	0042..7	42–7
+de	range compact short	-5..5	-5 – 5
+de	range compact short	1234..12345	1234–12.345
+de	range compact short	-0..0	-0 – 0
+de	range compact short	1500..2500000	1500–2,5 Mio.
+de	range compact long	1..5	1–5
+de	range compact long	1.50..2	1,5–2
+de	range compact long	5..5	≈5
+de	range compact long	5..5.0	≈5
+de	range compact long	0042..7	42–7
+de	range compact long	-5..5	-5 – 5
+de	range compact long	1234..12345	1,2–12 Tausend
+de	range compact long	-0..0	-0 – 0
+de	range compact long	1500..2500000	1,5 Tausend – 2,5 Millionen
+de	range currency EUR short	1..5	1,00–5,00 €
+de	range currency EUR short	1.50..2	1,50–2,00 €
+de	range currency EUR short	5..5	≈5,00 €
+de	range currency EUR short	5..5.0	≈5,00 €
+de	range currency EUR short	0042..7	0.042,00–7,00 €
+de	range currency EUR short	-5..5	-5,00 € – 5,00 €
+de	range currency EUR short	1234..12345	1.234,00–12.345,00 €
+de	range currency EUR short	-0..0	-0,00 € – 0,00 €
+de	range currency EUR short	1500..2500000	1.500,00–2.500.000,00 €
+de	range currency USD long	1..5	1,00–5,00 US-Dollar
+de	range currency USD long	1.50..2	1,50–2,00 US-Dollar
+de	range currency USD long	5..5	≈5,00 US-Dollar
+de	range currency USD long	5..5.0	≈5,00 US-Dollar
+de	range currency USD long	0042..7	0.042,00–7,00 US-Dollar
+de	range currency USD long	-5..5	-5,00 – 5,00 US-Dollar
+de	range currency USD long	1234..12345	1.234,00–12.345,00 US-Dollar
+de	range currency USD long	-0..0	-0,00 – 0,00 US-Dollar
+de	range currency USD long	1500..2500000	1.500,00–2.500.000,00 US-Dollar
+de	range currency JPY narrow	1..5	1–5 ¥
+de	range currency JPY narrow	1.50..2	≈2 ¥
+de	range currency JPY narrow	5..5	≈5 ¥
+de	range currency JPY narrow	5..5.0	≈5 ¥
+de	range currency JPY narrow	0042..7	0.042–7 ¥
+de	range currency JPY narrow	-5..5	-5 ¥ – 5 ¥
+de	range currency JPY narrow	1234..12345	1.234–12.345 ¥
+de	range currency JPY narrow	-0..0	-0 ¥ – 0 ¥
+de	range currency JPY narrow	1500..2500000	1.500–2.500.000 ¥
+ar	decimal auto	0	0
+ar	decimal auto	-0	‎-0
+ar	decimal auto	+0	‎+0
+ar	decimal auto	5	5
+ar	decimal auto	+5	‎+5
+ar	decimal auto	-5	‎-5
+ar	decimal auto	1	1
+ar	decimal auto	0.5	0.5
+ar	decimal auto	1.50	1.50
+ar	decimal auto	-1.50	‎-1.50
+ar	decimal auto	0042	0,042
+ar	decimal auto	0042.10	0,042.10
+ar	decimal auto	1234	1,234
+ar	decimal auto	12345	12,345
+ar	decimal auto	1234567.891	1,234,567.891
+ar	decimal auto	-1234.5000	‎-1,234.5000
+ar	decimal auto	0.00120	0.00120
+ar	decimal auto	1500	1,500
+ar	decimal auto	999.995	999.995
+ar	decimal auto	1e-7	0.0000001
+ar	decimal auto	1.5e3	1,500
+ar	decimal auto	123456789012345678901234.5	123,456,789,012,345,678,901,234.5
+ar	decimal auto	NaN	ليس رقمًا
+ar	decimal auto	Infinity	∞
+ar	decimal auto	-Infinity	‎-∞
+ar	decimal off	0	0
+ar	decimal off	-0	‎-0
+ar	decimal off	+0	‎+0
+ar	decimal off	5	5
+ar	decimal off	+5	‎+5
+ar	decimal off	-5	‎-5
+ar	decimal off	1	1
+ar	decimal off	0.5	0.5
+ar	decimal off	1.50	1.50
+ar	decimal off	-1.50	‎-1.50
+ar	decimal off	0042	0042
+ar	decimal off	0042.10	0042.10
+ar	decimal off	1234	1234
+ar	decimal off	12345	12345
+ar	decimal off	1234567.891	1234567.891
+ar	decimal off	-1234.5000	‎-1234.5000
+ar	decimal off	0.00120	0.00120
+ar	decimal off	1500	1500
+ar	decimal off	999.995	999.995
+ar	decimal off	1e-7	0.0000001
+ar	decimal off	1.5e3	1500
+ar	decimal off	123456789012345678901234.5	123456789012345678901234.5
+ar	decimal off	NaN	ليس رقمًا
+ar	decimal off	Infinity	∞
+ar	decimal off	-Infinity	‎-∞
+ar	decimal min2	0	0
+ar	decimal min2	-0	‎-0
+ar	decimal min2	+0	‎+0
+ar	decimal min2	5	5
+ar	decimal min2	+5	‎+5
+ar	decimal min2	-5	‎-5
+ar	decimal min2	1	1
+ar	decimal min2	0.5	0.5
+ar	decimal min2	1.50	1.50
+ar	decimal min2	-1.50	‎-1.50
+ar	decimal min2	0042	0042
+ar	decimal min2	0042.10	0042.10
+ar	decimal min2	1234	1234
+ar	decimal min2	12345	12,345
+ar	decimal min2	1234567.891	1,234,567.891
+ar	decimal min2	-1234.5000	‎-1234.5000
+ar	decimal min2	0.00120	0.00120
+ar	decimal min2	1500	1500
+ar	decimal min2	999.995	999.995
+ar	decimal min2	1e-7	0.0000001
+ar	decimal min2	1.5e3	1500
+ar	decimal min2	123456789012345678901234.5	123,456,789,012,345,678,901,234.5
+ar	decimal min2	NaN	ليس رقمًا
+ar	decimal min2	Infinity	∞
+ar	decimal min2	-Infinity	‎-∞
+ar	decimal onAligned	0	0
+ar	decimal onAligned	-0	‎-0
+ar	decimal onAligned	+0	‎+0
+ar	decimal onAligned	5	5
+ar	decimal onAligned	+5	‎+5
+ar	decimal onAligned	-5	‎-5
+ar	decimal onAligned	1	1
+ar	decimal onAligned	0.5	0.5
+ar	decimal onAligned	1.50	1.50
+ar	decimal onAligned	-1.50	‎-1.50
+ar	decimal onAligned	0042	0,042
+ar	decimal onAligned	0042.10	0,042.10
+ar	decimal onAligned	1234	1,234
+ar	decimal onAligned	12345	12,345
+ar	decimal onAligned	1234567.891	1,234,567.891
+ar	decimal onAligned	-1234.5000	‎-1,234.5000
+ar	decimal onAligned	0.00120	0.00120
+ar	decimal onAligned	1500	1,500
+ar	decimal onAligned	999.995	999.995
+ar	decimal onAligned	1e-7	0.0000001
+ar	decimal onAligned	1.5e3	1,500
+ar	decimal onAligned	123456789012345678901234.5	123,456,789,012,345,678,901,234.5
+ar	decimal onAligned	NaN	ليس رقمًا
+ar	decimal onAligned	Infinity	∞
+ar	decimal onAligned	-Infinity	‎-∞
+ar	decimal thousands	0	0
+ar	decimal thousands	-0	‎-0
+ar	decimal thousands	+0	‎+0
+ar	decimal thousands	5	5
+ar	decimal thousands	+5	‎+5
+ar	decimal thousands	-5	‎-5
+ar	decimal thousands	1	1
+ar	decimal thousands	0.5	0.5
+ar	decimal thousands	1.50	1.50
+ar	decimal thousands	-1.50	‎-1.50
+ar	decimal thousands	0042	0,042
+ar	decimal thousands	0042.10	0,042.10
+ar	decimal thousands	1234	1,234
+ar	decimal thousands	12345	12,345
+ar	decimal thousands	1234567.891	1,234,567.891
+ar	decimal thousands	-1234.5000	‎-1,234.5000
+ar	decimal thousands	0.00120	0.00120
+ar	decimal thousands	1500	1,500
+ar	decimal thousands	999.995	999.995
+ar	decimal thousands	1e-7	0.0000001
+ar	decimal thousands	1.5e3	1,500
+ar	decimal thousands	123456789012345678901234.5	123,456,789,012,345,678,901,234.5
+ar	decimal thousands	NaN	ليس رقمًا
+ar	decimal thousands	Infinity	∞
+ar	decimal thousands	-Infinity	‎-∞
+ar	percent standard	0	0‎%‎
+ar	percent standard	-0	‎-0‎%‎
+ar	percent standard	+0	‎+0‎%‎
+ar	percent standard	5	5‎%‎
+ar	percent standard	+5	‎+5‎%‎
+ar	percent standard	-5	‎-5‎%‎
+ar	percent standard	1	1‎%‎
+ar	percent standard	0.5	0.5‎%‎
+ar	percent standard	1.50	1.50‎%‎
+ar	percent standard	-1.50	‎-1.50‎%‎
+ar	percent standard	0042	0,042‎%‎
+ar	percent standard	0042.10	0,042.10‎%‎
+ar	percent standard	1234	1,234‎%‎
+ar	percent standard	12345	12,345‎%‎
+ar	percent standard	1234567.891	1,234,567.891‎%‎
+ar	percent standard	-1234.5000	‎-1,234.5000‎%‎
+ar	percent standard	0.00120	0.00120‎%‎
+ar	percent standard	1500	1,500‎%‎
+ar	percent standard	999.995	999.995‎%‎
+ar	percent standard	1e-7	0.0000001‎%‎
+ar	percent standard	1.5e3	1,500‎%‎
+ar	percent standard	123456789012345678901234.5	123,456,789,012,345,678,901,234.5‎%‎
+ar	percent standard	NaN	ليس رقمًا‎%‎
+ar	percent standard	Infinity	∞‎%‎
+ar	percent standard	-Infinity	‎-∞‎%‎
+ar	percent explicitSign	0	‎+0‎%‎
+ar	percent explicitSign	-0	‎-0‎%‎
+ar	percent explicitSign	+0	‎+0‎%‎
+ar	percent explicitSign	5	‎+5‎%‎
+ar	percent explicitSign	+5	‎+5‎%‎
+ar	percent explicitSign	-5	‎-5‎%‎
+ar	percent explicitSign	1	‎+1‎%‎
+ar	percent explicitSign	0.5	‎+0.5‎%‎
+ar	percent explicitSign	1.50	‎+1.50‎%‎
+ar	percent explicitSign	-1.50	‎-1.50‎%‎
+ar	percent explicitSign	0042	‎+0,042‎%‎
+ar	percent explicitSign	0042.10	‎+0,042.10‎%‎
+ar	percent explicitSign	1234	‎+1,234‎%‎
+ar	percent explicitSign	12345	‎+12,345‎%‎
+ar	percent explicitSign	1234567.891	‎+1,234,567.891‎%‎
+ar	percent explicitSign	-1234.5000	‎-1,234.5000‎%‎
+ar	percent explicitSign	0.00120	‎+0.00120‎%‎
+ar	percent explicitSign	1500	‎+1,500‎%‎
+ar	percent explicitSign	999.995	‎+999.995‎%‎
+ar	percent explicitSign	1e-7	‎+0.0000001‎%‎
+ar	percent explicitSign	1.5e3	‎+1,500‎%‎
+ar	percent explicitSign	123456789012345678901234.5	‎+123,456,789,012,345,678,901,234.5‎%‎
+ar	percent explicitSign	NaN	‎+ليس رقمًا‎%‎
+ar	percent explicitSign	Infinity	‎+∞‎%‎
+ar	percent explicitSign	-Infinity	‎-∞‎%‎
+ar	percent approximate	0	~0‎%‎
+ar	percent approximate	-0	~‎-0‎%‎
+ar	percent approximate	+0	~‎+0‎%‎
+ar	percent approximate	5	~5‎%‎
+ar	percent approximate	+5	~‎+5‎%‎
+ar	percent approximate	-5	~‎-5‎%‎
+ar	percent approximate	1	~1‎%‎
+ar	percent approximate	0.5	~0.5‎%‎
+ar	percent approximate	1.50	~1.50‎%‎
+ar	percent approximate	-1.50	~‎-1.50‎%‎
+ar	percent approximate	0042	~0,042‎%‎
+ar	percent approximate	0042.10	~0,042.10‎%‎
+ar	percent approximate	1234	~1,234‎%‎
+ar	percent approximate	12345	~12,345‎%‎
+ar	percent approximate	1234567.891	~1,234,567.891‎%‎
+ar	percent approximate	-1234.5000	~‎-1,234.5000‎%‎
+ar	percent approximate	0.00120	~0.00120‎%‎
+ar	percent approximate	1500	~1,500‎%‎
+ar	percent approximate	999.995	~999.995‎%‎
+ar	percent approximate	1e-7	~0.0000001‎%‎
+ar	percent approximate	1.5e3	~1,500‎%‎
+ar	percent approximate	123456789012345678901234.5	~123,456,789,012,345,678,901,234.5‎%‎
+ar	percent approximate	NaN	~ليس رقمًا‎%‎
+ar	percent approximate	Infinity	~∞‎%‎
+ar	percent approximate	-Infinity	~‎-∞‎%‎
+ar	scientific	0	0E0
+ar	scientific	-0	‎-0E0
+ar	scientific	+0	‎+0E0
+ar	scientific	5	5E0
+ar	scientific	+5	‎+5E0
+ar	scientific	-5	‎-5E0
+ar	scientific	1	1E0
+ar	scientific	0.5	5E‎-1
+ar	scientific	1.50	1.50E0
+ar	scientific	-1.50	‎-1.50E0
+ar	scientific	0042	4.2E1
+ar	scientific	0042.10	4.210E1
+ar	scientific	1234	1.234E3
+ar	scientific	12345	1.2345E4
+ar	scientific	1234567.891	1.234567891E6
+ar	scientific	-1234.5000	‎-1.2345000E3
+ar	scientific	0.00120	1.20E‎-3
+ar	scientific	1500	1.5E3
+ar	scientific	999.995	9.99995E2
+ar	scientific	1e-7	1E‎-7
+ar	scientific	1.5e3	1.5E3
+ar	scientific	123456789012345678901234.5	1.234567890123456789012345E23
+ar	scientific	NaN	ليس رقمًا
+ar	scientific	Infinity	∞
+ar	scientific	-Infinity	‎-∞
+ar	engineering	0	0E0
+ar	engineering	-0	‎-0E0
+ar	engineering	+0	‎+0E0
+ar	engineering	5	5E0
+ar	engineering	+5	‎+5E0
+ar	engineering	-5	‎-5E0
+ar	engineering	1	1E0
+ar	engineering	0.5	500E‎-3
+ar	engineering	1.50	1.50E0
+ar	engineering	-1.50	‎-1.50E0
+ar	engineering	0042	42E0
+ar	engineering	0042.10	42.10E0
+ar	engineering	1234	1.234E3
+ar	engineering	12345	12.345E3
+ar	engineering	1234567.891	1.234567891E6
+ar	engineering	-1234.5000	‎-1.2345000E3
+ar	engineering	0.00120	1.20E‎-3
+ar	engineering	1500	1.5E3
+ar	engineering	999.995	999.995E0
+ar	engineering	1e-7	100E‎-9
+ar	engineering	1.5e3	1.5E3
+ar	engineering	123456789012345678901234.5	123.4567890123456789012345E21
+ar	engineering	NaN	ليس رقمًا
+ar	engineering	Infinity	∞
+ar	engineering	-Infinity	‎-∞
+ar	compact short	0	0
+ar	compact short	-0	‎-0
+ar	compact short	+0	‎+0
+ar	compact short	5	5
+ar	compact short	+5	‎+5
+ar	compact short	-5	‎-5
+ar	compact short	1	1
+ar	compact short	0.5	0.5
+ar	compact short	1.50	1.5
+ar	compact short	-1.50	‎-1.5
+ar	compact short	0042	42
+ar	compact short	0042.10	42
+ar	compact short	1234	1.2 ألف
+ar	compact short	12345	12 ألف
+ar	compact short	1234567.891	1.2 مليون
+ar	compact short	-1234.5000	‎-1.2 ألف
+ar	compact short	0.00120	0.0012
+ar	compact short	1500	1.5 ألف
+ar	compact short	999.995	1 ألف
+ar	compact short	1e-7	0.0000001
+ar	compact short	1.5e3	1.5 ألف
+ar	compact short	123456789012345678901234.5	123,456,789,012 ترليون
+ar	compact short	NaN	ليس رقمًا
+ar	compact short	Infinity	∞
+ar	compact short	-Infinity	‎-∞
+ar	compact long	0	0
+ar	compact long	-0	‎-0
+ar	compact long	+0	‎+0
+ar	compact long	5	5
+ar	compact long	+5	‎+5
+ar	compact long	-5	‎-5
+ar	compact long	1	1
+ar	compact long	0.5	0.5
+ar	compact long	1.50	1.5
+ar	compact long	-1.50	‎-1.5
+ar	compact long	0042	42
+ar	compact long	0042.10	42
+ar	compact long	1234	1.2 ألف
+ar	compact long	12345	12 ألف
+ar	compact long	1234567.891	1.2 مليون
+ar	compact long	-1234.5000	‎-1.2 ألف
+ar	compact long	0.00120	0.0012
+ar	compact long	1500	1.5 ألف
+ar	compact long	999.995	1 ألف
+ar	compact long	1e-7	0.0000001
+ar	compact long	1.5e3	1.5 ألف
+ar	compact long	123456789012345678901234.5	123,456,789,012 ترليون
+ar	compact long	NaN	ليس رقمًا
+ar	compact long	Infinity	∞
+ar	compact long	-Infinity	‎-∞
+ar	currency EUR short	0	‏0.00 €
+ar	currency EUR short	-0	‏‎-0.00 €
+ar	currency EUR short	+0	‏‎+0.00 €
+ar	currency EUR short	5	‏5.00 €
+ar	currency EUR short	+5	‏‎+5.00 €
+ar	currency EUR short	-5	‏‎-5.00 €
+ar	currency EUR short	1	‏1.00 €
+ar	currency EUR short	0.5	‏0.50 €
+ar	currency EUR short	1.50	‏1.50 €
+ar	currency EUR short	-1.50	‏‎-1.50 €
+ar	currency EUR short	0042	‏0,042.00 €
+ar	currency EUR short	0042.10	‏0,042.10 €
+ar	currency EUR short	1234	‏1,234.00 €
+ar	currency EUR short	12345	‏12,345.00 €
+ar	currency EUR short	1234567.891	‏1,234,567.89 €
+ar	currency EUR short	-1234.5000	‏‎-1,234.50 €
+ar	currency EUR short	0.00120	‏0.00 €
+ar	currency EUR short	1500	‏1,500.00 €
+ar	currency EUR short	999.995	‏1,000.00 €
+ar	currency EUR short	1e-7	‏0.00 €
+ar	currency EUR short	1.5e3	‏1,500.00 €
+ar	currency EUR short	123456789012345678901234.5	‏123,456,789,012,345,678,901,234.50 €
+ar	currency EUR short	NaN	‏ليس رقمًا €
+ar	currency EUR short	Infinity	‏∞ €
+ar	currency EUR short	-Infinity	‏‎-∞ €
+ar	currency EUR narrow	0	‏0.00 €
+ar	currency EUR narrow	-0	‏‎-0.00 €
+ar	currency EUR narrow	+0	‏‎+0.00 €
+ar	currency EUR narrow	5	‏5.00 €
+ar	currency EUR narrow	+5	‏‎+5.00 €
+ar	currency EUR narrow	-5	‏‎-5.00 €
+ar	currency EUR narrow	1	‏1.00 €
+ar	currency EUR narrow	0.5	‏0.50 €
+ar	currency EUR narrow	1.50	‏1.50 €
+ar	currency EUR narrow	-1.50	‏‎-1.50 €
+ar	currency EUR narrow	0042	‏0,042.00 €
+ar	currency EUR narrow	0042.10	‏0,042.10 €
+ar	currency EUR narrow	1234	‏1,234.00 €
+ar	currency EUR narrow	12345	‏12,345.00 €
+ar	currency EUR narrow	1234567.891	‏1,234,567.89 €
+ar	currency EUR narrow	-1234.5000	‏‎-1,234.50 €
+ar	currency EUR narrow	0.00120	‏0.00 €
+ar	currency EUR narrow	1500	‏1,500.00 €
+ar	currency EUR narrow	999.995	‏1,000.00 €
+ar	currency EUR narrow	1e-7	‏0.00 €
+ar	currency EUR narrow	1.5e3	‏1,500.00 €
+ar	currency EUR narrow	123456789012345678901234.5	‏123,456,789,012,345,678,901,234.50 €
+ar	currency EUR narrow	NaN	‏ليس رقمًا €
+ar	currency EUR narrow	Infinity	‏∞ €
+ar	currency EUR narrow	-Infinity	‏‎-∞ €
+ar	currency EUR long	0	0.00 يورو
+ar	currency EUR long	-0	‎-0.00 يورو
+ar	currency EUR long	+0	‎+0.00 يورو
+ar	currency EUR long	5	5.00 يورو
+ar	currency EUR long	+5	‎+5.00 يورو
+ar	currency EUR long	-5	‎-5.00 يورو
+ar	currency EUR long	1	1.00 يورو
+ar	currency EUR long	0.5	0.50 يورو
+ar	currency EUR long	1.50	1.50 يورو
+ar	currency EUR long	-1.50	‎-1.50 يورو
+ar	currency EUR long	0042	0,042.00 يورو
+ar	currency EUR long	0042.10	0,042.10 يورو
+ar	currency EUR long	1234	1,234.00 يورو
+ar	currency EUR long	12345	12,345.00 يورو
+ar	currency EUR long	1234567.891	1,234,567.89 يورو
+ar	currency EUR long	-1234.5000	‎-1,234.50 يورو
+ar	currency EUR long	0.00120	0.00 يورو
+ar	currency EUR long	1500	1,500.00 يورو
+ar	currency EUR long	999.995	1,000.00 يورو
+ar	currency EUR long	1e-7	0.00 يورو
+ar	currency EUR long	1.5e3	1,500.00 يورو
+ar	currency EUR long	123456789012345678901234.5	123,456,789,012,345,678,901,234.50 يورو
+ar	currency EUR long	NaN	ليس رقمًا يورو
+ar	currency EUR long	Infinity	∞ يورو
+ar	currency EUR long	-Infinity	‎-∞ يورو
+ar	currency USD short	0	‏0.00 US$
+ar	currency USD short	-0	‏‎-0.00 US$
+ar	currency USD short	+0	‏‎+0.00 US$
+ar	currency USD short	5	‏5.00 US$
+ar	currency USD short	+5	‏‎+5.00 US$
+ar	currency USD short	-5	‏‎-5.00 US$
+ar	currency USD short	1	‏1.00 US$
+ar	currency USD short	0.5	‏0.50 US$
+ar	currency USD short	1.50	‏1.50 US$
+ar	currency USD short	-1.50	‏‎-1.50 US$
+ar	currency USD short	0042	‏0,042.00 US$
+ar	currency USD short	0042.10	‏0,042.10 US$
+ar	currency USD short	1234	‏1,234.00 US$
+ar	currency USD short	12345	‏12,345.00 US$
+ar	currency USD short	1234567.891	‏1,234,567.89 US$
+ar	currency USD short	-1234.5000	‏‎-1,234.50 US$
+ar	currency USD short	0.00120	‏0.00 US$
+ar	currency USD short	1500	‏1,500.00 US$
+ar	currency USD short	999.995	‏1,000.00 US$
+ar	currency USD short	1e-7	‏0.00 US$
+ar	currency USD short	1.5e3	‏1,500.00 US$
+ar	currency USD short	123456789012345678901234.5	‏123,456,789,012,345,678,901,234.50 US$
+ar	currency USD short	NaN	‏ليس رقمًا US$
+ar	currency USD short	Infinity	‏∞ US$
+ar	currency USD short	-Infinity	‏‎-∞ US$
+ar	currency USD narrow	0	‏0.00 US$
+ar	currency USD narrow	-0	‏‎-0.00 US$
+ar	currency USD narrow	+0	‏‎+0.00 US$
+ar	currency USD narrow	5	‏5.00 US$
+ar	currency USD narrow	+5	‏‎+5.00 US$
+ar	currency USD narrow	-5	‏‎-5.00 US$
+ar	currency USD narrow	1	‏1.00 US$
+ar	currency USD narrow	0.5	‏0.50 US$
+ar	currency USD narrow	1.50	‏1.50 US$
+ar	currency USD narrow	-1.50	‏‎-1.50 US$
+ar	currency USD narrow	0042	‏0,042.00 US$
+ar	currency USD narrow	0042.10	‏0,042.10 US$
+ar	currency USD narrow	1234	‏1,234.00 US$
+ar	currency USD narrow	12345	‏12,345.00 US$
+ar	currency USD narrow	1234567.891	‏1,234,567.89 US$
+ar	currency USD narrow	-1234.5000	‏‎-1,234.50 US$
+ar	currency USD narrow	0.00120	‏0.00 US$
+ar	currency USD narrow	1500	‏1,500.00 US$
+ar	currency USD narrow	999.995	‏1,000.00 US$
+ar	currency USD narrow	1e-7	‏0.00 US$
+ar	currency USD narrow	1.5e3	‏1,500.00 US$
+ar	currency USD narrow	123456789012345678901234.5	‏123,456,789,012,345,678,901,234.50 US$
+ar	currency USD narrow	NaN	‏ليس رقمًا US$
+ar	currency USD narrow	Infinity	‏∞ US$
+ar	currency USD narrow	-Infinity	‏‎-∞ US$
+ar	currency USD long	0	0.00 دولار أمريكي
+ar	currency USD long	-0	‎-0.00 دولار أمريكي
+ar	currency USD long	+0	‎+0.00 دولار أمريكي
+ar	currency USD long	5	5.00 دولار أمريكي
+ar	currency USD long	+5	‎+5.00 دولار أمريكي
+ar	currency USD long	-5	‎-5.00 دولار أمريكي
+ar	currency USD long	1	1.00 دولار أمريكي
+ar	currency USD long	0.5	0.50 دولار أمريكي
+ar	currency USD long	1.50	1.50 دولار أمريكي
+ar	currency USD long	-1.50	‎-1.50 دولار أمريكي
+ar	currency USD long	0042	0,042.00 دولار أمريكي
+ar	currency USD long	0042.10	0,042.10 دولار أمريكي
+ar	currency USD long	1234	1,234.00 دولار أمريكي
+ar	currency USD long	12345	12,345.00 دولار أمريكي
+ar	currency USD long	1234567.891	1,234,567.89 دولار أمريكي
+ar	currency USD long	-1234.5000	‎-1,234.50 دولار أمريكي
+ar	currency USD long	0.00120	0.00 دولار أمريكي
+ar	currency USD long	1500	1,500.00 دولار أمريكي
+ar	currency USD long	999.995	1,000.00 دولار أمريكي
+ar	currency USD long	1e-7	0.00 دولار أمريكي
+ar	currency USD long	1.5e3	1,500.00 دولار أمريكي
+ar	currency USD long	123456789012345678901234.5	123,456,789,012,345,678,901,234.50 دولار أمريكي
+ar	currency USD long	NaN	ليس رقمًا دولار أمريكي
+ar	currency USD long	Infinity	∞ دولار أمريكي
+ar	currency USD long	-Infinity	‎-∞ دولار أمريكي
+ar	currency JPY short	0	‏0 JP¥
+ar	currency JPY short	-0	‏‎-0 JP¥
+ar	currency JPY short	+0	‏‎+0 JP¥
+ar	currency JPY short	5	‏5 JP¥
+ar	currency JPY short	+5	‏‎+5 JP¥
+ar	currency JPY short	-5	‏‎-5 JP¥
+ar	currency JPY short	1	‏1 JP¥
+ar	currency JPY short	0.5	‏0 JP¥
+ar	currency JPY short	1.50	‏2 JP¥
+ar	currency JPY short	-1.50	‏‎-2 JP¥
+ar	currency JPY short	0042	‏0,042 JP¥
+ar	currency JPY short	0042.10	‏0,042 JP¥
+ar	currency JPY short	1234	‏1,234 JP¥
+ar	currency JPY short	12345	‏12,345 JP¥
+ar	currency JPY short	1234567.891	‏1,234,568 JP¥
+ar	currency JPY short	-1234.5000	‏‎-1,234 JP¥
+ar	currency JPY short	0.00120	‏0 JP¥
+ar	currency JPY short	1500	‏1,500 JP¥
+ar	currency JPY short	999.995	‏1,000 JP¥
+ar	currency JPY short	1e-7	‏0 JP¥
+ar	currency JPY short	1.5e3	‏1,500 JP¥
+ar	currency JPY short	123456789012345678901234.5	‏123,456,789,012,345,678,901,234 JP¥
+ar	currency JPY short	NaN	‏ليس رقمًا JP¥
+ar	currency JPY short	Infinity	‏∞ JP¥
+ar	currency JPY short	-Infinity	‏‎-∞ JP¥
+ar	currency JPY narrow	0	‏0 JP¥
+ar	currency JPY narrow	-0	‏‎-0 JP¥
+ar	currency JPY narrow	+0	‏‎+0 JP¥
+ar	currency JPY narrow	5	‏5 JP¥
+ar	currency JPY narrow	+5	‏‎+5 JP¥
+ar	currency JPY narrow	-5	‏‎-5 JP¥
+ar	currency JPY narrow	1	‏1 JP¥
+ar	currency JPY narrow	0.5	‏0 JP¥
+ar	currency JPY narrow	1.50	‏2 JP¥
+ar	currency JPY narrow	-1.50	‏‎-2 JP¥
+ar	currency JPY narrow	0042	‏0,042 JP¥
+ar	currency JPY narrow	0042.10	‏0,042 JP¥
+ar	currency JPY narrow	1234	‏1,234 JP¥
+ar	currency JPY narrow	12345	‏12,345 JP¥
+ar	currency JPY narrow	1234567.891	‏1,234,568 JP¥
+ar	currency JPY narrow	-1234.5000	‏‎-1,234 JP¥
+ar	currency JPY narrow	0.00120	‏0 JP¥
+ar	currency JPY narrow	1500	‏1,500 JP¥
+ar	currency JPY narrow	999.995	‏1,000 JP¥
+ar	currency JPY narrow	1e-7	‏0 JP¥
+ar	currency JPY narrow	1.5e3	‏1,500 JP¥
+ar	currency JPY narrow	123456789012345678901234.5	‏123,456,789,012,345,678,901,234 JP¥
+ar	currency JPY narrow	NaN	‏ليس رقمًا JP¥
+ar	currency JPY narrow	Infinity	‏∞ JP¥
+ar	currency JPY narrow	-Infinity	‏‎-∞ JP¥
+ar	currency JPY long	0	0 ين ياباني
+ar	currency JPY long	-0	‎-0 ين ياباني
+ar	currency JPY long	+0	‎+0 ين ياباني
+ar	currency JPY long	5	5 ين ياباني
+ar	currency JPY long	+5	‎+5 ين ياباني
+ar	currency JPY long	-5	‎-5 ين ياباني
+ar	currency JPY long	1	1 ين ياباني
+ar	currency JPY long	0.5	0 ين ياباني
+ar	currency JPY long	1.50	2 ين ياباني
+ar	currency JPY long	-1.50	‎-2 ين ياباني
+ar	currency JPY long	0042	0,042 ين ياباني
+ar	currency JPY long	0042.10	0,042 ين ياباني
+ar	currency JPY long	1234	1,234 ين ياباني
+ar	currency JPY long	12345	12,345 ين ياباني
+ar	currency JPY long	1234567.891	1,234,568 ين ياباني
+ar	currency JPY long	-1234.5000	‎-1,234 ين ياباني
+ar	currency JPY long	0.00120	0 ين ياباني
+ar	currency JPY long	1500	1,500 ين ياباني
+ar	currency JPY long	999.995	1,000 ين ياباني
+ar	currency JPY long	1e-7	0 ين ياباني
+ar	currency JPY long	1.5e3	1,500 ين ياباني
+ar	currency JPY long	123456789012345678901234.5	123,456,789,012,345,678,901,234 ين ياباني
+ar	currency JPY long	NaN	ليس رقمًا ين ياباني
+ar	currency JPY long	Infinity	∞ ين ياباني
+ar	currency JPY long	-Infinity	‎-∞ ين ياباني
+ar	currency CHF short	0	‏0.00 CHF
+ar	currency CHF short	-0	‏‎-0.00 CHF
+ar	currency CHF short	+0	‏‎+0.00 CHF
+ar	currency CHF short	5	‏5.00 CHF
+ar	currency CHF short	+5	‏‎+5.00 CHF
+ar	currency CHF short	-5	‏‎-5.00 CHF
+ar	currency CHF short	1	‏1.00 CHF
+ar	currency CHF short	0.5	‏0.50 CHF
+ar	currency CHF short	1.50	‏1.50 CHF
+ar	currency CHF short	-1.50	‏‎-1.50 CHF
+ar	currency CHF short	0042	‏0,042.00 CHF
+ar	currency CHF short	0042.10	‏0,042.10 CHF
+ar	currency CHF short	1234	‏1,234.00 CHF
+ar	currency CHF short	12345	‏12,345.00 CHF
+ar	currency CHF short	1234567.891	‏1,234,567.89 CHF
+ar	currency CHF short	-1234.5000	‏‎-1,234.50 CHF
+ar	currency CHF short	0.00120	‏0.00 CHF
+ar	currency CHF short	1500	‏1,500.00 CHF
+ar	currency CHF short	999.995	‏1,000.00 CHF
+ar	currency CHF short	1e-7	‏0.00 CHF
+ar	currency CHF short	1.5e3	‏1,500.00 CHF
+ar	currency CHF short	123456789012345678901234.5	‏123,456,789,012,345,678,901,234.50 CHF
+ar	currency CHF short	NaN	‏ليس رقمًا CHF
+ar	currency CHF short	Infinity	‏∞ CHF
+ar	currency CHF short	-Infinity	‏‎-∞ CHF
+ar	currency CHF narrow	0	‏0.00 Fr
+ar	currency CHF narrow	-0	‏‎-0.00 Fr
+ar	currency CHF narrow	+0	‏‎+0.00 Fr
+ar	currency CHF narrow	5	‏5.00 Fr
+ar	currency CHF narrow	+5	‏‎+5.00 Fr
+ar	currency CHF narrow	-5	‏‎-5.00 Fr
+ar	currency CHF narrow	1	‏1.00 Fr
+ar	currency CHF narrow	0.5	‏0.50 Fr
+ar	currency CHF narrow	1.50	‏1.50 Fr
+ar	currency CHF narrow	-1.50	‏‎-1.50 Fr
+ar	currency CHF narrow	0042	‏0,042.00 Fr
+ar	currency CHF narrow	0042.10	‏0,042.10 Fr
+ar	currency CHF narrow	1234	‏1,234.00 Fr
+ar	currency CHF narrow	12345	‏12,345.00 Fr
+ar	currency CHF narrow	1234567.891	‏1,234,567.89 Fr
+ar	currency CHF narrow	-1234.5000	‏‎-1,234.50 Fr
+ar	currency CHF narrow	0.00120	‏0.00 Fr
+ar	currency CHF narrow	1500	‏1,500.00 Fr
+ar	currency CHF narrow	999.995	‏1,000.00 Fr
+ar	currency CHF narrow	1e-7	‏0.00 Fr
+ar	currency CHF narrow	1.5e3	‏1,500.00 Fr
+ar	currency CHF narrow	123456789012345678901234.5	‏123,456,789,012,345,678,901,234.50 Fr
+ar	currency CHF narrow	NaN	‏ليس رقمًا Fr
+ar	currency CHF narrow	Infinity	‏∞ Fr
+ar	currency CHF narrow	-Infinity	‏‎-∞ Fr
+ar	currency CHF long	0	0.00 فرنك سويسري
+ar	currency CHF long	-0	‎-0.00 فرنك سويسري
+ar	currency CHF long	+0	‎+0.00 فرنك سويسري
+ar	currency CHF long	5	5.00 فرنك سويسري
+ar	currency CHF long	+5	‎+5.00 فرنك سويسري
+ar	currency CHF long	-5	‎-5.00 فرنك سويسري
+ar	currency CHF long	1	1.00 فرنك سويسري
+ar	currency CHF long	0.5	0.50 فرنك سويسري
+ar	currency CHF long	1.50	1.50 فرنك سويسري
+ar	currency CHF long	-1.50	‎-1.50 فرنك سويسري
+ar	currency CHF long	0042	0,042.00 فرنك سويسري
+ar	currency CHF long	0042.10	0,042.10 فرنك سويسري
+ar	currency CHF long	1234	1,234.00 فرنك سويسري
+ar	currency CHF long	12345	12,345.00 فرنك سويسري
+ar	currency CHF long	1234567.891	1,234,567.89 فرنك سويسري
+ar	currency CHF long	-1234.5000	‎-1,234.50 فرنك سويسري
+ar	currency CHF long	0.00120	0.00 فرنك سويسري
+ar	currency CHF long	1500	1,500.00 فرنك سويسري
+ar	currency CHF long	999.995	1,000.00 فرنك سويسري
+ar	currency CHF long	1e-7	0.00 فرنك سويسري
+ar	currency CHF long	1.5e3	1,500.00 فرنك سويسري
+ar	currency CHF long	123456789012345678901234.5	123,456,789,012,345,678,901,234.50 فرنك سويسري
+ar	currency CHF long	NaN	ليس رقمًا فرنك سويسري
+ar	currency CHF long	Infinity	∞ فرنك سويسري
+ar	currency CHF long	-Infinity	‎-∞ فرنك سويسري
+ar	units meter short	0	0 متر
+ar	units meter short	-0	‎-0 متر
+ar	units meter short	+0	‎+0 متر
+ar	units meter short	5	5 أمتار
+ar	units meter short	+5	‎+5 أمتار
+ar	units meter short	-5	‎-5 أمتار
+ar	units meter short	1	متر
+ar	units meter short	0.5	0.5 متر
+ar	units meter short	1.50	1.50 متر
+ar	units meter short	-1.50	‎-1.50 متر
+ar	units meter short	0042	0,042 مترًا
+ar	units meter short	0042.10	0,042.10 متر
+ar	units meter short	1234	1,234 مترًا
+ar	units meter short	12345	12,345 مترًا
+ar	units meter short	1234567.891	1,234,567.891 متر
+ar	units meter short	-1234.5000	‎-1,234.5000 متر
+ar	units meter short	0.00120	0.00120 متر
+ar	units meter short	1500	1,500 متر
+ar	units meter short	999.995	999.995 متر
+ar	units meter short	1e-7	0.0000001 متر
+ar	units meter short	1.5e3	1,500 متر
+ar	units meter short	123456789012345678901234.5	123,456,789,012,345,678,901,234.5 أمتار
+ar	units meter short	NaN	ليس رقمًا متر
+ar	units meter short	Infinity	∞ متر
+ar	units meter short	-Infinity	‎-∞ متر
+ar	units meter narrow	0	0 م
+ar	units meter narrow	-0	‎-0 م
+ar	units meter narrow	+0	‎+0 م
+ar	units meter narrow	5	5 م
+ar	units meter narrow	+5	‎+5 م
+ar	units meter narrow	-5	‎-5 م
+ar	units meter narrow	1	1 م
+ar	units meter narrow	0.5	0.5 م
+ar	units meter narrow	1.50	1.50 م
+ar	units meter narrow	-1.50	‎-1.50 م
+ar	units meter narrow	0042	0,042 م
+ar	units meter narrow	0042.10	0,042.10 م
+ar	units meter narrow	1234	1,234 م
+ar	units meter narrow	12345	12,345 م
+ar	units meter narrow	1234567.891	1,234,567.891 م
+ar	units meter narrow	-1234.5000	‎-1,234.5000 م
+ar	units meter narrow	0.00120	0.00120 م
+ar	units meter narrow	1500	1,500 م
+ar	units meter narrow	999.995	999.995 م
+ar	units meter narrow	1e-7	0.0000001 م
+ar	units meter narrow	1.5e3	1,500 م
+ar	units meter narrow	123456789012345678901234.5	123,456,789,012,345,678,901,234.5 م
+ar	units meter narrow	NaN	ليس رقمًا م
+ar	units meter narrow	Infinity	∞ م
+ar	units meter narrow	-Infinity	‎-∞ م
+ar	units meter long	0	0 متر
+ar	units meter long	-0	‎-0 متر
+ar	units meter long	+0	‎+0 متر
+ar	units meter long	5	5 أمتار
+ar	units meter long	+5	‎+5 أمتار
+ar	units meter long	-5	‎-5 أمتار
+ar	units meter long	1	متر
+ar	units meter long	0.5	0.5 متر
+ar	units meter long	1.50	1.50 متر
+ar	units meter long	-1.50	‎-1.50 متر
+ar	units meter long	0042	0,042 مترًا
+ar	units meter long	0042.10	0,042.10 متر
+ar	units meter long	1234	1,234 مترًا
+ar	units meter long	12345	12,345 مترًا
+ar	units meter long	1234567.891	1,234,567.891 متر
+ar	units meter long	-1234.5000	‎-1,234.5000 متر
+ar	units meter long	0.00120	0.00120 متر
+ar	units meter long	1500	1,500 متر
+ar	units meter long	999.995	999.995 متر
+ar	units meter long	1e-7	0.0000001 متر
+ar	units meter long	1.5e3	1,500 متر
+ar	units meter long	123456789012345678901234.5	123,456,789,012,345,678,901,234.5 أمتار
+ar	units meter long	NaN	ليس رقمًا متر
+ar	units meter long	Infinity	∞ متر
+ar	units meter long	-Infinity	‎-∞ متر
+ar	units kilogram short	0	0 كغم
+ar	units kilogram short	-0	‎-0 كغم
+ar	units kilogram short	+0	‎+0 كغم
+ar	units kilogram short	5	5 كغم
+ar	units kilogram short	+5	‎+5 كغم
+ar	units kilogram short	-5	‎-5 كغم
+ar	units kilogram short	1	1 كغم
+ar	units kilogram short	0.5	0.5 كغم
+ar	units kilogram short	1.50	1.50 كغم
+ar	units kilogram short	-1.50	‎-1.50 كغم
+ar	units kilogram short	0042	0,042 كغم
+ar	units kilogram short	0042.10	0,042.10 كغم
+ar	units kilogram short	1234	1,234 كغم
+ar	units kilogram short	12345	12,345 كغم
+ar	units kilogram short	1234567.891	1,234,567.891 كغم
+ar	units kilogram short	-1234.5000	‎-1,234.5000 كغم
+ar	units kilogram short	0.00120	0.00120 كغم
+ar	units kilogram short	1500	1,500 كغم
+ar	units kilogram short	999.995	999.995 كغم
+ar	units kilogram short	1e-7	0.0000001 كغم
+ar	units kilogram short	1.5e3	1,500 كغم
+ar	units kilogram short	123456789012345678901234.5	123,456,789,012,345,678,901,234.5 كغم
+ar	units kilogram short	NaN	ليس رقمًا كغم
+ar	units kilogram short	Infinity	∞ كغم
+ar	units kilogram short	-Infinity	‎-∞ كغم
+ar	units kilogram narrow	0	0 كغ
+ar	units kilogram narrow	-0	‎-0 كغ
+ar	units kilogram narrow	+0	‎+0 كغ
+ar	units kilogram narrow	5	5 كغ
+ar	units kilogram narrow	+5	‎+5 كغ
+ar	units kilogram narrow	-5	‎-5 كغ
+ar	units kilogram narrow	1	1 كغ
+ar	units kilogram narrow	0.5	0.5 كغ
+ar	units kilogram narrow	1.50	1.50 كغ
+ar	units kilogram narrow	-1.50	‎-1.50 كغ
+ar	units kilogram narrow	0042	0,042 كغ
+ar	units kilogram narrow	0042.10	0,042.10 كغ
+ar	units kilogram narrow	1234	1,234 كغ
+ar	units kilogram narrow	12345	12,345 كغ
+ar	units kilogram narrow	1234567.891	1,234,567.891 كغ
+ar	units kilogram narrow	-1234.5000	‎-1,234.5000 كغ
+ar	units kilogram narrow	0.00120	0.00120 كغ
+ar	units kilogram narrow	1500	1,500 كغ
+ar	units kilogram narrow	999.995	999.995 كغ
+ar	units kilogram narrow	1e-7	0.0000001 كغ
+ar	units kilogram narrow	1.5e3	1,500 كغ
+ar	units kilogram narrow	123456789012345678901234.5	123,456,789,012,345,678,901,234.5 كغ
+ar	units kilogram narrow	NaN	ليس رقمًا كغ
+ar	units kilogram narrow	Infinity	∞ كغ
+ar	units kilogram narrow	-Infinity	‎-∞ كغ
+ar	units kilogram long	0	0 كيلوغرام
+ar	units kilogram long	-0	‎-0 كيلوغرام
+ar	units kilogram long	+0	‎+0 كيلوغرام
+ar	units kilogram long	5	5 كيلوغرام
+ar	units kilogram long	+5	‎+5 كيلوغرام
+ar	units kilogram long	-5	‎-5 كيلوغرام
+ar	units kilogram long	1	1 كيلوغرام
+ar	units kilogram long	0.5	0.5 كيلوغرام
+ar	units kilogram long	1.50	1.50 كيلوغرام
+ar	units kilogram long	-1.50	‎-1.50 كيلوغرام
+ar	units kilogram long	0042	0,042 كيلوغرام
+ar	units kilogram long	0042.10	0,042.10 كيلوغرام
+ar	units kilogram long	1234	1,234 كيلوغرام
+ar	units kilogram long	12345	12,345 كيلوغرام
+ar	units kilogram long	1234567.891	1,234,567.891 كيلوغرام
+ar	units kilogram long	-1234.5000	‎-1,234.5000 كيلوغرام
+ar	units kilogram long	0.00120	0.00120 كيلوغرام
+ar	units kilogram long	1500	1,500 كيلوغرام
+ar	units kilogram long	999.995	999.995 كيلوغرام
+ar	units kilogram long	1e-7	0.0000001 كيلوغرام
+ar	units kilogram long	1.5e3	1,500 كيلوغرام
+ar	units kilogram long	123456789012345678901234.5	123,456,789,012,345,678,901,234.5 كيلوغرام
+ar	units kilogram long	NaN	ليس رقمًا كيلوغرام
+ar	units kilogram long	Infinity	∞ كيلوغرام
+ar	units kilogram long	-Infinity	‎-∞ كيلوغرام
+ar	units hour short	0	0 س
+ar	units hour short	-0	‎-0 س
+ar	units hour short	+0	‎+0 س
+ar	units hour short	5	5 س
+ar	units hour short	+5	‎+5 س
+ar	units hour short	-5	‎-5 س
+ar	units hour short	1	1 س
+ar	units hour short	0.5	0.5 س
+ar	units hour short	1.50	1.50 س
+ar	units hour short	-1.50	‎-1.50 س
+ar	units hour short	0042	0,042 س
+ar	units hour short	0042.10	0,042.10 س
+ar	units hour short	1234	1,234 س
+ar	units hour short	12345	12,345 س
+ar	units hour short	1234567.891	1,234,567.891 س
+ar	units hour short	-1234.5000	‎-1,234.5000 س
+ar	units hour short	0.00120	0.00120 س
+ar	units hour short	1500	1,500 س
+ar	units hour short	999.995	999.995 س
+ar	units hour short	1e-7	0.0000001 س
+ar	units hour short	1.5e3	1,500 س
+ar	units hour short	123456789012345678901234.5	123,456,789,012,345,678,901,234.5 س
+ar	units hour short	NaN	ليس رقمًا س
+ar	units hour short	Infinity	∞ س
+ar	units hour short	-Infinity	‎-∞ س
+ar	units hour narrow	0	0 س
+ar	units hour narrow	-0	‎-0 س
+ar	units hour narrow	+0	‎+0 س
+ar	units hour narrow	5	5 س
+ar	units hour narrow	+5	‎+5 س
+ar	units hour narrow	-5	‎-5 س
+ar	units hour narrow	1	1 س
+ar	units hour narrow	0.5	0.5 س
+ar	units hour narrow	1.50	1.50 س
+ar	units hour narrow	-1.50	‎-1.50 س
+ar	units hour narrow	0042	0,042 س
+ar	units hour narrow	0042.10	0,042.10 س
+ar	units hour narrow	1234	1,234 س
+ar	units hour narrow	12345	12,345 س
+ar	units hour narrow	1234567.891	1,234,567.891 س
+ar	units hour narrow	-1234.5000	‎-1,234.5000 س
+ar	units hour narrow	0.00120	0.00120 س
+ar	units hour narrow	1500	1,500 س
+ar	units hour narrow	999.995	999.995 س
+ar	units hour narrow	1e-7	0.0000001 س
+ar	units hour narrow	1.5e3	1,500 س
+ar	units hour narrow	123456789012345678901234.5	123,456,789,012,345,678,901,234.5 س
+ar	units hour narrow	NaN	ليس رقمًا س
+ar	units hour narrow	Infinity	∞ س
+ar	units hour narrow	-Infinity	‎-∞ س
+ar	units hour long	0	0 ساعة
+ar	units hour long	-0	‎-0 ساعة
+ar	units hour long	+0	‎+0 ساعة
+ar	units hour long	5	5 ساعات
+ar	units hour long	+5	‎+5 ساعات
+ar	units hour long	-5	‎-5 ساعات
+ar	units hour long	1	ساعة
+ar	units hour long	0.5	0.5 ساعة
+ar	units hour long	1.50	1.50 ساعة
+ar	units hour long	-1.50	‎-1.50 ساعة
+ar	units hour long	0042	0,042 ساعة
+ar	units hour long	0042.10	0,042.10 ساعة
+ar	units hour long	1234	1,234 ساعة
+ar	units hour long	12345	12,345 ساعة
+ar	units hour long	1234567.891	1,234,567.891 ساعة
+ar	units hour long	-1234.5000	‎-1,234.5000 ساعة
+ar	units hour long	0.00120	0.00120 ساعة
+ar	units hour long	1500	1,500 ساعة
+ar	units hour long	999.995	999.995 ساعة
+ar	units hour long	1e-7	0.0000001 ساعة
+ar	units hour long	1.5e3	1,500 ساعة
+ar	units hour long	123456789012345678901234.5	123,456,789,012,345,678,901,234.5 ساعات
+ar	units hour long	NaN	ليس رقمًا ساعة
+ar	units hour long	Infinity	∞ ساعة
+ar	units hour long	-Infinity	‎-∞ ساعة
+ar	units kilometer-per-hour short	0	0 كم/س
+ar	units kilometer-per-hour short	-0	‎-0 كم/س
+ar	units kilometer-per-hour short	+0	‎+0 كم/س
+ar	units kilometer-per-hour short	5	5 كم/س
+ar	units kilometer-per-hour short	+5	‎+5 كم/س
+ar	units kilometer-per-hour short	-5	‎-5 كم/س
+ar	units kilometer-per-hour short	1	1 كم/س
+ar	units kilometer-per-hour short	0.5	0.5 كم/س
+ar	units kilometer-per-hour short	1.50	1.50 كم/س
+ar	units kilometer-per-hour short	-1.50	‎-1.50 كم/س
+ar	units kilometer-per-hour short	0042	0,042 كم/س
+ar	units kilometer-per-hour short	0042.10	0,042.10 كم/س
+ar	units kilometer-per-hour short	1234	1,234 كم/س
+ar	units kilometer-per-hour short	12345	12,345 كم/س
+ar	units kilometer-per-hour short	1234567.891	1,234,567.891 كم/س
+ar	units kilometer-per-hour short	-1234.5000	‎-1,234.5000 كم/س
+ar	units kilometer-per-hour short	0.00120	0.00120 كم/س
+ar	units kilometer-per-hour short	1500	1,500 كم/س
+ar	units kilometer-per-hour short	999.995	999.995 كم/س
+ar	units kilometer-per-hour short	1e-7	0.0000001 كم/س
+ar	units kilometer-per-hour short	1.5e3	1,500 كم/س
+ar	units kilometer-per-hour short	123456789012345678901234.5	123,456,789,012,345,678,901,234.5 كم/س
+ar	units kilometer-per-hour short	NaN	ليس رقمًا كم/س
+ar	units kilometer-per-hour short	Infinity	∞ كم/س
+ar	units kilometer-per-hour short	-Infinity	‎-∞ كم/س
+ar	units kilometer-per-hour narrow	0	0 كم/س
+ar	units kilometer-per-hour narrow	-0	‎-0 كم/س
+ar	units kilometer-per-hour narrow	+0	‎+0 كم/س
+ar	units kilometer-per-hour narrow	5	5 كم/س
+ar	units kilometer-per-hour narrow	+5	‎+5 كم/س
+ar	units kilometer-per-hour narrow	-5	‎-5 كم/س
+ar	units kilometer-per-hour narrow	1	1 كم/س
+ar	units kilometer-per-hour narrow	0.5	0.5 كم/س
+ar	units kilometer-per-hour narrow	1.50	1.50 كم/س
+ar	units kilometer-per-hour narrow	-1.50	‎-1.50 كم/س
+ar	units kilometer-per-hour narrow	0042	0,042 كم/س
+ar	units kilometer-per-hour narrow	0042.10	0,042.10 كم/س
+ar	units kilometer-per-hour narrow	1234	1,234 كم/س
+ar	units kilometer-per-hour narrow	12345	12,345 كم/س
+ar	units kilometer-per-hour narrow	1234567.891	1,234,567.891 كم/س
+ar	units kilometer-per-hour narrow	-1234.5000	‎-1,234.5000 كم/س
+ar	units kilometer-per-hour narrow	0.00120	0.00120 كم/س
+ar	units kilometer-per-hour narrow	1500	1,500 كم/س
+ar	units kilometer-per-hour narrow	999.995	999.995 كم/س
+ar	units kilometer-per-hour narrow	1e-7	0.0000001 كم/س
+ar	units kilometer-per-hour narrow	1.5e3	1,500 كم/س
+ar	units kilometer-per-hour narrow	123456789012345678901234.5	123,456,789,012,345,678,901,234.5 كم/س
+ar	units kilometer-per-hour narrow	NaN	ليس رقمًا كم/س
+ar	units kilometer-per-hour narrow	Infinity	∞ كم/س
+ar	units kilometer-per-hour narrow	-Infinity	‎-∞ كم/س
+ar	units kilometer-per-hour long	0	0 كيلومتر في الساعة
+ar	units kilometer-per-hour long	-0	‎-0 كيلومتر في الساعة
+ar	units kilometer-per-hour long	+0	‎+0 كيلومتر في الساعة
+ar	units kilometer-per-hour long	5	5 كيلومتر في الساعة
+ar	units kilometer-per-hour long	+5	‎+5 كيلومتر في الساعة
+ar	units kilometer-per-hour long	-5	‎-5 كيلومتر في الساعة
+ar	units kilometer-per-hour long	1	1 كيلومتر في الساعة
+ar	units kilometer-per-hour long	0.5	0.5 كيلومتر في الساعة
+ar	units kilometer-per-hour long	1.50	1.50 كيلومتر في الساعة
+ar	units kilometer-per-hour long	-1.50	‎-1.50 كيلومتر في الساعة
+ar	units kilometer-per-hour long	0042	0,042 كيلومتر في الساعة
+ar	units kilometer-per-hour long	0042.10	0,042.10 كيلومتر في الساعة
+ar	units kilometer-per-hour long	1234	1,234 كيلومتر في الساعة
+ar	units kilometer-per-hour long	12345	12,345 كيلومتر في الساعة
+ar	units kilometer-per-hour long	1234567.891	1,234,567.891 كيلومتر في الساعة
+ar	units kilometer-per-hour long	-1234.5000	‎-1,234.5000 كيلومتر في الساعة
+ar	units kilometer-per-hour long	0.00120	0.00120 كيلومتر في الساعة
+ar	units kilometer-per-hour long	1500	1,500 كيلومتر في الساعة
+ar	units kilometer-per-hour long	999.995	999.995 كيلومتر في الساعة
+ar	units kilometer-per-hour long	1e-7	0.0000001 كيلومتر في الساعة
+ar	units kilometer-per-hour long	1.5e3	1,500 كيلومتر في الساعة
+ar	units kilometer-per-hour long	123456789012345678901234.5	123,456,789,012,345,678,901,234.5 كيلومتر في الساعة
+ar	units kilometer-per-hour long	NaN	ليس رقمًا كيلومتر في الساعة
+ar	units kilometer-per-hour long	Infinity	∞ كيلومتر في الساعة
+ar	units kilometer-per-hour long	-Infinity	‎-∞ كيلومتر في الساعة
+ar	units percent short	0	0‎%‎
+ar	units percent short	-0	‎-0‎%‎
+ar	units percent short	+0	‎+0‎%‎
+ar	units percent short	5	5‎%‎
+ar	units percent short	+5	‎+5‎%‎
+ar	units percent short	-5	‎-5‎%‎
+ar	units percent short	1	1‎%‎
+ar	units percent short	0.5	0.5‎%‎
+ar	units percent short	1.50	1.50‎%‎
+ar	units percent short	-1.50	‎-1.50‎%‎
+ar	units percent short	0042	0,042‎%‎
+ar	units percent short	0042.10	0,042.10‎%‎
+ar	units percent short	1234	1,234‎%‎
+ar	units percent short	12345	12,345‎%‎
+ar	units percent short	1234567.891	1,234,567.891‎%‎
+ar	units percent short	-1234.5000	‎-1,234.5000‎%‎
+ar	units percent short	0.00120	0.00120‎%‎
+ar	units percent short	1500	1,500‎%‎
+ar	units percent short	999.995	999.995‎%‎
+ar	units percent short	1e-7	0.0000001‎%‎
+ar	units percent short	1.5e3	1,500‎%‎
+ar	units percent short	123456789012345678901234.5	123,456,789,012,345,678,901,234.5‎%‎
+ar	units percent short	NaN	ليس رقمًا‎%‎
+ar	units percent short	Infinity	∞‎%‎
+ar	units percent short	-Infinity	‎-∞‎%‎
+ar	units percent narrow	0	0‎%‎
+ar	units percent narrow	-0	‎-0‎%‎
+ar	units percent narrow	+0	‎+0‎%‎
+ar	units percent narrow	5	5‎%‎
+ar	units percent narrow	+5	‎+5‎%‎
+ar	units percent narrow	-5	‎-5‎%‎
+ar	units percent narrow	1	1‎%‎
+ar	units percent narrow	0.5	0.5‎%‎
+ar	units percent narrow	1.50	1.50‎%‎
+ar	units percent narrow	-1.50	‎-1.50‎%‎
+ar	units percent narrow	0042	0,042‎%‎
+ar	units percent narrow	0042.10	0,042.10‎%‎
+ar	units percent narrow	1234	1,234‎%‎
+ar	units percent narrow	12345	12,345‎%‎
+ar	units percent narrow	1234567.891	1,234,567.891‎%‎
+ar	units percent narrow	-1234.5000	‎-1,234.5000‎%‎
+ar	units percent narrow	0.00120	0.00120‎%‎
+ar	units percent narrow	1500	1,500‎%‎
+ar	units percent narrow	999.995	999.995‎%‎
+ar	units percent narrow	1e-7	0.0000001‎%‎
+ar	units percent narrow	1.5e3	1,500‎%‎
+ar	units percent narrow	123456789012345678901234.5	123,456,789,012,345,678,901,234.5‎%‎
+ar	units percent narrow	NaN	ليس رقمًا‎%‎
+ar	units percent narrow	Infinity	∞‎%‎
+ar	units percent narrow	-Infinity	‎-∞‎%‎
+ar	units percent long	0	0٪
+ar	units percent long	-0	‎-0٪
+ar	units percent long	+0	‎+0٪
+ar	units percent long	5	5٪
+ar	units percent long	+5	‎+5٪
+ar	units percent long	-5	‎-5٪
+ar	units percent long	1	1 بالمائة
+ar	units percent long	0.5	0.5 بالمائة
+ar	units percent long	1.50	1.50 بالمائة
+ar	units percent long	-1.50	‎-1.50 بالمائة
+ar	units percent long	0042	0,042٪
+ar	units percent long	0042.10	0,042.10 بالمائة
+ar	units percent long	1234	1,234٪
+ar	units percent long	12345	12,345٪
+ar	units percent long	1234567.891	1,234,567.891 بالمائة
+ar	units percent long	-1234.5000	‎-1,234.5000 بالمائة
+ar	units percent long	0.00120	0.00120 بالمائة
+ar	units percent long	1500	1,500 بالمائة
+ar	units percent long	999.995	999.995 بالمائة
+ar	units percent long	1e-7	0.0000001 بالمائة
+ar	units percent long	1.5e3	1,500 بالمائة
+ar	units percent long	123456789012345678901234.5	123,456,789,012,345,678,901,234.5٪
+ar	units percent long	NaN	ليس رقمًا بالمائة
+ar	units percent long	Infinity	∞ بالمائة
+ar	units percent long	-Infinity	‎-∞ بالمائة
+ar	range decimal auto	1..5	1–5
+ar	range decimal auto	1.50..2	1.50–2
+ar	range decimal auto	5..5	~5
+ar	range decimal auto	5..5.0	5–5.0
+ar	range decimal auto	0042..7	0,042–7
+ar	range decimal auto	-5..5	‎-5 – 5
+ar	range decimal auto	1234..12345	1,234–12,345
+ar	range decimal auto	-0..0	‎-0 – 0
+ar	range decimal auto	1500..2500000	1,500–2,500,000
+ar	range decimal off	1..5	1–5
+ar	range decimal off	1.50..2	1.50–2
+ar	range decimal off	5..5	~5
+ar	range decimal off	5..5.0	5–5.0
+ar	range decimal off	0042..7	0042–7
+ar	range decimal off	-5..5	‎-5 – 5
+ar	range decimal off	1234..12345	1234–12345
+ar	range decimal off	-0..0	‎-0 – 0
+ar	range decimal off	1500..2500000	1500–2500000
+ar	range percent standard	1..5	1–5‎%‎
+ar	range percent standard	1.50..2	1.50–2‎%‎
+ar	range percent standard	5..5	~5‎%‎
+ar	range percent standard	5..5.0	5–5.0‎%‎
+ar	range percent standard	0042..7	0,042–7‎%‎
+ar	range percent standard	-5..5	‎-5‎%‎ – 5‎%‎
+ar	range percent standard	1234..12345	1,234–12,345‎%‎
+ar	range percent standard	-0..0	‎-0‎%‎ – 0‎%‎
+ar	range percent standard	1500..2500000	1,500–2,500,000‎%‎
+ar	range compact short	1..5	1–5
+ar	range compact short	1.50..2	1.5–2
+ar	range compact short	5..5	~5
+ar	range compact short	5..5.0	~5
+ar	range compact short	0042..7	42–7
+ar	range compact short	-5..5	‎-5 – 5
+ar	range compact short	1234..12345	1.2–12 ألف
+ar	range compact short	-0..0	‎-0 – 0
+ar	range compact short	1500..2500000	1.5 ألف – 2.5 مليون
+ar	range compact long	1..5	1–5
+ar	range compact long	1.50..2	1.5–2
+ar	range compact long	5..5	~5
+ar	range compact long	5..5.0	~5
+ar	range compact long	0042..7	42–7
+ar	range compact long	-5..5	‎-5 – 5
+ar	range compact long	1234..12345	1.2–12 ألف
+ar	range compact long	-0..0	‎-0 – 0
+ar	range compact long	1500..2500000	1.5 ألف – 2.5 مليون
+ar	range currency EUR short	1..5	‏1.00–5.00 €
+ar	range currency EUR short	1.50..2	‏1.50–2.00 €
+ar	range currency EUR short	5..5	‏~5.00 €
+ar	range currency EUR short	5..5.0	‏~5.00 €
+ar	range currency EUR short	0042..7	‏0,042.00–7.00 €
+ar	range currency EUR short	-5..5	‏‎-5.00 € – ‏5.00 €
+ar	range currency EUR short	1234..12345	‏1,234.00–12,345.00 €
+ar	range currency EUR short	-0..0	‏‎-0.00 € – ‏0.00 €
+ar	range currency EUR short	1500..2500000	‏1,500.00–2,500,000.00 €
+ar	range currency USD long	1..5	1.00–5.00 دولار أمريكي
+ar	range currency USD long	1.50..2	1.50–2.00 دولار أمريكي
+ar	range currency USD long	5..5	~5.00 دولار أمريكي
+ar	range currency USD long	5..5.0	~5.00 دولار أمريكي
+ar	range currency USD long	0042..7	0,042.00–7.00 دولار أمريكي
+ar	range currency USD long	-5..5	‎-5.00 – 5.00 دولار أمريكي
+ar	range currency USD long	1234..12345	1,234.00–12,345.00 دولار أمريكي
+ar	range currency USD long	-0..0	‎-0.00 – 0.00 دولار أمريكي
+ar	range currency USD long	1500..2500000	1,500.00–2,500,000.00 دولار أمريكي
+ar	range currency JPY narrow	1..5	‏1–5 JP¥
+ar	range currency JPY narrow	1.50..2	‏~2 JP¥
+ar	range currency JPY narrow	5..5	‏~5 JP¥
+ar	range currency JPY narrow	5..5.0	‏~5 JP¥
+ar	range currency JPY narrow	0042..7	‏0,042–7 JP¥
+ar	range currency JPY narrow	-5..5	‏‎-5 JP¥ – ‏5 JP¥
+ar	range currency JPY narrow	1234..12345	‏1,234–12,345 JP¥
+ar	range currency JPY narrow	-0..0	‏‎-0 JP¥ – ‏0 JP¥
+ar	range currency JPY narrow	1500..2500000	‏1,500–2,500,000 JP¥

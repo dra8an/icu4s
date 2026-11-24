@@ -404,7 +404,9 @@ public struct RelativeTimeFormatter: Sendable {
     public func format(_ value: DecimalNumber) -> String {
         let past = value.sign == .negative
         let magnitude = value.withSign(.none)
-        if numeric == .auto && magnitude.shownMagnitudes == 0...0 && !(past && magnitude.isZero) {
+        // Not a number and the infinities have no digits: never a word ("today" was written for NaN before 2026-11-24).
+        let finite = !value.quantity.isNaN && !value.quantity.isInfinite
+        if numeric == .auto && finite && magnitude.shownMagnitudes == 0...0 && !(past && magnitude.isZero) {
             let digit = Int(magnitude.digit(at: 0)) * (past ? -1 : 1)
             if (-2...2).contains(digit) {
                 let text = base.format(offset: Double(digit), unit.dateTimeUnit)
@@ -430,4 +432,26 @@ extension RelativeDateFormat {
                                       inLocaleIdentifier identifier: String) -> RelativeTimeFormatter {
         RelativeTimeFormatter(base: formatter(style: width, inLocaleIdentifier: identifier), unit: unit, numeric: numeric)
     }
+}
+
+// The Int and Double overloads (the user, 2026-11-24, question 24b: wrapping a number in DecimalNumber on a known
+// formatter is "incredible user unfriendly"). They are emitted into the app that calls them: the library exports only
+// the small function for a Double that is not a number or infinite.
+extension RelativeTimeFormatter {
+    /// The text of a whole number: 3 is "in 3 days", -1 "1 day ago" in English.
+    @_alwaysEmitIntoClient
+    public func format(_ value: Int) -> String { format(DecimalNumber(value)) }
+
+    /// The text of a Double, with the fewest digits that give the same Double back: 1.5 is "in 1.5 days" in English.
+    /// Use a ``DecimalNumber`` to choose the digits. Not a number and the infinities are written as ICU4C writes them
+    /// ("NaN", "∞").
+    @_alwaysEmitIntoClient
+    public func format(_ value: Double) -> String {
+        if let number = DecimalNumber(value) { return format(number) }
+        return format(nonFinite: value)
+    }
+
+    /// The text of a Double that is not a number or infinite, as the formatter writes a number.
+    @usableFromInline
+    func format(nonFinite value: Double) -> String { format(DecimalNumber(quantity: DecimalQuantity(value))) }
 }

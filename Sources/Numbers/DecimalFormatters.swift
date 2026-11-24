@@ -164,3 +164,69 @@ extension NumberWriterRequest {
         return request
     }
 }
+
+// The Int and Double overloads (the user, 2026-11-24, question 24b: wrapping a number in DecimalNumber on a known
+// formatter is "incredible user unfriendly"). They are emitted into the app that calls them: the library exports only
+// the small function for a Double that is not a number or infinite.
+extension DecimalFormatter {
+    /// The text of a whole number: 1234 is "1,234" in English.
+    @_alwaysEmitIntoClient
+    public func format(_ value: Int) -> String { format(DecimalNumber(value)) }
+
+    /// The text of a Double, with the fewest digits that give the same Double back: 1.5 is "1.5", 0.1 is "0.1" in English.
+    /// Use a ``DecimalNumber`` to choose the digits. Not a number and the infinities are written as ICU4C writes them
+    /// ("NaN", "∞").
+    @_alwaysEmitIntoClient
+    public func format(_ value: Double) -> String {
+        if let number = DecimalNumber(value) { return format(number) }
+        return format(nonFinite: value)
+    }
+
+    /// The text of a Double that is not a number or infinite, as the formatter writes a number.
+    @usableFromInline
+    func format(nonFinite value: Double) -> String { format(DecimalNumber(quantity: DecimalQuantity(value))) }
+}
+
+// The Int and Double overloads (the user, 2026-11-24, question 24b: wrapping a number in DecimalNumber on a known
+// formatter is "incredible user unfriendly"). They are emitted into the app that calls them: the library exports only
+// the small function for a Double that is not a number or infinite.
+extension PercentFormatter {
+    /// The text of a whole number: 12 is "12%" (not multiplied by 100) in English.
+    @_alwaysEmitIntoClient
+    public func format(_ value: Int) -> String { format(DecimalNumber(value)) }
+
+    /// The text of a Double, with the fewest digits that give the same Double back: 12.5 is "12.5%" in English.
+    /// Use a ``DecimalNumber`` to choose the digits. Not a number and the infinities are written as ICU4C writes them
+    /// ("NaN", "∞").
+    @_alwaysEmitIntoClient
+    public func format(_ value: Double) -> String {
+        if let number = DecimalNumber(value) { return format(number) }
+        return format(nonFinite: value)
+    }
+
+    /// The text of a Double that is not a number or infinite, as the formatter writes a number.
+    @usableFromInline
+    func format(nonFinite value: Double) -> String { format(DecimalNumber(quantity: DecimalQuantity(value))) }
+}
+
+// The Int and Double overloads (the user, 2026-11-24, question 24b: wrapping a number in DecimalNumber on a known
+// formatter is "incredible user unfriendly"). They are emitted into the app that calls them: the library exports only
+// the small function for a Double that is not a number or infinite.
+extension ScientificFormatter {
+    /// The text of a whole number: 1234 is "1.234E3" in English.
+    @_alwaysEmitIntoClient
+    public func format(_ value: Int) -> String { format(DecimalNumber(value)) }
+
+    /// The text of a Double, with the fewest digits that give the same Double back: 0.00012 is "1.2E-4" in English.
+    /// Use a ``DecimalNumber`` to choose the digits. Not a number and the infinities are written as ICU4C writes them
+    /// ("NaN", "∞").
+    @_alwaysEmitIntoClient
+    public func format(_ value: Double) -> String {
+        if let number = DecimalNumber(value) { return format(number) }
+        return format(nonFinite: value)
+    }
+
+    /// The text of a Double that is not a number or infinite, as the formatter writes a number.
+    @usableFromInline
+    func format(nonFinite value: Double) -> String { format(DecimalNumber(quantity: DecimalQuantity(value))) }
+}

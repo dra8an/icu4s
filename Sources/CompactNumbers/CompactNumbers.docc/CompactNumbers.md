@@ -11,8 +11,8 @@ in each locale's words and plural forms.
 import Numbers
 import CompactNumbers
 
-print(CompactDecimalFormatter(locale: .en).format(DecimalNumber(1_234_567)))   // 1.2M
-print(CompactDecimalFormatter(locale: .de, long: true).format(DecimalNumber(2_500_000)))   // 2,5 Millionen
+print(CompactDecimalFormatter(locale: .en).format(1_234_567))   // 1.2M
+print(CompactDecimalFormatter(locale: .de, long: true).format(2_500_000))   // 2,5 Millionen
 ```
 
 ### Data
