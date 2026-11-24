@@ -101,24 +101,45 @@ public struct SpoofChecker: Sendable {
     public struct Checks: OptionSet, Sendable, Hashable {
         public let rawValue: Int32
         public init(rawValue: Int32) { self.rawValue = rawValue }
+        /// Two identifiers in the same script that look alike (USPOOF_SINGLE_SCRIPT_CONFUSABLE; areConfusable).
         public static let singleScriptConfusable = Checks(rawValue: 1)
+        /// Two identifiers that look alike, at least one of them in more than one script (USPOOF_MIXED_SCRIPT_CONFUSABLE).
         public static let mixedScriptConfusable = Checks(rawValue: 2)
+        /// Two identifiers in different single scripts that look alike, as Latin "scope" and Cyrillic "ѕсоре"
+        /// (USPOOF_WHOLE_SCRIPT_CONFUSABLE).
         public static let wholeScriptConfusable = Checks(rawValue: 4)
+        /// The three confusable checks (USPOOF_CONFUSABLE).
         public static let confusable: Checks = [.singleScriptConfusable, .mixedScriptConfusable, .wholeScriptConfusable]
+        /// The identifier's scripts are more mixed than `restrictionLevel` allows (USPOOF_RESTRICTION_LEVEL).
         public static let restrictionLevel = Checks(rawValue: 16)
+        /// The same nonspacing mark twice on one base character, after NFD (USPOOF_INVISIBLE).
         public static let invisible = Checks(rawValue: 32)
         // Decision 154.
         /// A character outside `allowedCharacters` (ICU4C's USPOOF_CHAR_LIMIT).
         public static let characterNotAllowed = Checks(rawValue: 64)
+        /// Digits of more than one decimal digit set, as "8" and "৪" (USPOOF_MIXED_NUMBERS).
         public static let mixedNumbers = Checks(rawValue: 128)
+        /// A dotless letter ("ı", "ȷ") followed by a combining mark above that hides it (USPOOF_HIDDEN_OVERLAY).
         public static let hiddenOverlay = Checks(rawValue: 256)
+        /// Every check (USPOOF_ALL_CHECKS).
         public static let all = Checks(rawValue: 0xFFFF)
     }
 
     /// ICU4C's restriction levels (URestrictionLevel), with its values.
     public enum RestrictionLevel: Int32, Sendable, Hashable, Comparable {
-        case ascii = 0x10000000, singleScriptRestrictive = 0x20000000, highlyRestrictive = 0x30000000
-        case moderatelyRestrictive = 0x40000000, minimallyRestrictive = 0x50000000, unrestrictive = 0x60000000
+        /// Only ASCII (USPOOF_ASCII).
+        case ascii = 0x10000000
+        /// One script, and the characters that all scripts share (USPOOF_SINGLE_SCRIPT_RESTRICTIVE).
+        case singleScriptRestrictive = 0x20000000
+        /// One script, or Latin with Han and kana (Japanese), with Han and Bopomofo (Chinese), or with Han and Hangul (Korean)
+        /// (USPOOF_HIGHLY_RESTRICTIVE; the default).
+        case highlyRestrictive = 0x30000000
+        /// Also Latin with one other script that is not Cyrillic, Greek or Cherokee (USPOOF_MODERATELY_RESTRICTIVE).
+        case moderatelyRestrictive = 0x40000000
+        /// Any mix of scripts (USPOOF_MINIMALLY_RESTRICTIVE).
+        case minimallyRestrictive = 0x50000000
+        /// No limit. As the level of an identifier: it has a character outside `allowedCharacters` (USPOOF_UNRESTRICTIVE).
+        case unrestrictive = 0x60000000
         public static func < (a: Self, b: Self) -> Bool { a.rawValue < b.rawValue }
     }
 
@@ -135,7 +156,9 @@ public struct SpoofChecker: Sendable {
 
     let tables: SpoofTables
     let nfd: DecomposingNormalizer
+    /// The checks that `check(_:)` and `areConfusable(_:_:)` run.
     public let checks: Checks
+    /// The most mixing of scripts that an identifier may have.
     public let restrictionLevel: RestrictionLevel
     /// The code points allowed (USPOOF_CHAR_LIMIT), sorted ranges (a UnicodeSet's `ranges`); nil: all. Ranges, not a
     /// UnicodeSet, so that an app that checks identifiers does not link the module UnicodeSets.
@@ -294,6 +317,7 @@ public struct SpoofChecker: Sendable {
 }
 
 extension SpoofData {
+    /// A spoof checker over this data; by default all checks, highly restrictive, every character allowed.
     public func spoofChecker(checks: SpoofChecker.Checks = .all, restrictionLevel: SpoofChecker.RestrictionLevel = .highlyRestrictive,
                              allowedCharacters: [ClosedRange<UInt32>]? = nil) -> SpoofChecker {
         let table = TableReader(table: self.spoof, locales: self.locales, kind: 34, name: "spoof")
@@ -306,6 +330,7 @@ extension SpoofData {
 // One form of each initializer (decision 112). The data does not depend on the locale.
 
 extension SpoofChecker {
+    /// A spoof checker; by default ICU4C's: all checks, highly restrictive, every character allowed.
     @_alwaysEmitIntoClient
     public init(checks: Checks = .all, restrictionLevel: RestrictionLevel = .highlyRestrictive, allowedCharacters: [ClosedRange<UInt32>]? = nil) {
         self = SpoofData.tables.spoofChecker(checks: checks, restrictionLevel: restrictionLevel, allowedCharacters: allowedCharacters)
