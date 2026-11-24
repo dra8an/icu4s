@@ -45,7 +45,7 @@ package struct NormalizationData: Sendable {
 
     /// Appends the full canonical decomposition of `c`. False when it has none (nothing appended).
     @inline(__always)
-    func appendDecomposition(of c: UInt32, to out: inout [UInt32]) -> Bool {
+    package func appendDecomposition(of c: UInt32, to out: inout [UInt32]) -> Bool {
         if c < 0xC0 { return false }
         let v = value(c)
         let length = Int((v >> 16) & 7)

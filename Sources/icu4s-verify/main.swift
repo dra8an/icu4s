@@ -11,6 +11,7 @@ import Normalization
 import Segmentation
 import CaseMapping
 import Collation
+import CollationSearch
 import Bidi
 import IDNA
 import Spoof
@@ -804,6 +805,32 @@ case "bidi":
         if out.utf8.count > 1 << 16 { print(out, terminator: ""); out = "" }
     }
     print(out, terminator: "")
+
+case "search":
+    // icu4s-verify search <cases file>      standard input: one locale on each line (see Verification/oracle/icu_search.cpp)
+    // The collation search of the module CollationSearch (decision 169): the first, the last and every match of each
+    // case in 4 sets of options, in UTF-16 code units.
+    let cases = try! String(contentsOfFile: arguments[1], encoding: .utf8).split(separator: "\n").filter { !$0.hasPrefix("#") }
+        .map { $0.split(separator: "\t", maxSplits: 1, omittingEmptySubsequences: false).map(String.init) }
+    let sets: [(String, Collator.Options)] = [("primary", Collator.Options(strength: .primary)), ("secondary", Collator.Options(strength: .secondary)),
+        ("tertiary", Collator.Options(strength: .tertiary)), ("shifted", Collator.Options(strength: .primary, ignoresPunctuation: true)), ("identical", Collator.Options(strength: .identical))]
+    while let locale = readLine() {
+        var out = ""
+        for (name, options) in sets {
+            let collator = LocaleKeywords(locale).values["co"] == nil ? data.collationTables.collator(options, inLocaleIdentifier: locale)
+                : data.collationTypeTables.collator(options, inLocaleIdentifier: locale)
+            for (number, fields) in cases.enumerated() {
+                let pattern = fields[0], text = fields.count > 1 ? fields[1] : ""
+                func span(_ range: Range<String.Index>?) -> String {
+                    guard let range else { return "none" }
+                    return "\(text.utf16.distance(from: text.startIndex, to: range.lowerBound))-\(text.utf16.distance(from: text.startIndex, to: range.upperBound))"
+                }
+                let all = collator.ranges(of: pattern, in: text).map { span($0) }
+                out += "\(locale)\t\(name)\t\(number + 1)\t\(span(collator.firstRange(of: pattern, in: text)))\t\(span(collator.lastRange(of: pattern, in: text)))\t\(all.isEmpty ? "none" : all.joined(separator: ","))\n"
+            }
+        }
+        print(out, terminator: "")
+    }
 
 case "collate":
     // icu4s-verify collate <strings file> [implicithan]     standard input: one locale on each line

@@ -752,6 +752,16 @@ echo "== collation keywords: the same, for $(wc -l < Verification/collation-keyw
 $VERIFY collate Verification/collation-strings.txt < Verification/collation-keyword-locales.txt > $W/collate-keywords-swift.txt
 icu $W/icu_collation Verification/collation-strings.txt < Verification/collation-keyword-locales.txt > $W/collate-keywords-icu.txt
 python3 -I -B Verification/compare_lines.py $W/collate-keywords-swift.txt $W/collate-keywords-icu.txt --show 10
+# Collation search (decision 169): the first, the last and every match of the cases of Verification/search-cases.txt in
+# 5 sets of options, in every locale and the identifiers with the keyword co, against ICU4C's usearch (its default
+# attributes); the known difference: Verification/known_search_differences.py.
+echo "== collation search: $(grep -vc '^#' Verification/search-cases.txt | tr -d ' ') cases, 5 sets of options, in every locale and the identifiers with the keyword co =="
+oracle icu_search.cpp "$I18N"
+cat $W/locales.txt Verification/collation-type-locales.txt > $W/search-locales.txt
+$VERIFY search Verification/search-cases.txt < $W/search-locales.txt > $W/search-swift.txt
+icu $W/icu_search Verification/search-cases.txt < $W/search-locales.txt > $W/search-icu.txt
+python3 -I -B Verification/known_search_differences.py $W/search-swift.txt $W/search-icu.txt
+
 # ICU4C's other root, implicithan (decision 168): ICU4C with that root in ICU_DATA (its collation bundles are the same on both roots),
 # the strings with Han characters of several blocks (Verification/collation-han-strings.txt).
 mkdir -p $W/implicithan-data/icudt80l/coll && cp work/icu-collation/ucadata-implicithan.icu $W/implicithan-data/icudt80l/coll/ucadata.icu

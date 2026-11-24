@@ -87,6 +87,11 @@ print((try? StringPrepProfile.saslprep.prepare("I\\u{AD}X")) ?? "error")
     "collation": (["Collation"], '''import Collation
 print(Collator(locale: "de").compare("Äpfel", "Apfel"))
 ''', []),
+    "collation-search": (["Collation", "CollationSearch"], '''import Collation
+import CollationSearch
+let collator = Collator(locale: "de", options: Collator.Options(strength: .primary))
+print(collator.firstRange(of: "muller", in: "Herr Müller") != nil)
+''', None),
     "collation-implicithan": (["Collation"], '''import Collation
 print(Collator(locale: "de").compare("Äpfel", "Apfel"))
 ''', {"locales": ["de"], "keys": {"collation-root": ["implicithan"]}}),

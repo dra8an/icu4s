@@ -47,89 +47,117 @@ struct CollationSearch {
             let primary = UInt32(truncatingIfNeeded: ce >> 32)
             if primary < variableTop && primary > CollationConstants.mergeSeparatorPrimary {
                 afterVariable = true
-                return nil
+                // At quaternary and identical strength ICU4C keeps the primary as the quaternary weight: the low 32 bits,
+                // with the primary 1 (ICU4C's level separator, the primary of no CE) as the mark.
+                return keepsIgnorables ? Self.quaternaryMark | Int64(primary) : nil
             }
             if primary == 0 && afterVariable { return nil }
-            afterVariable = false
+            // ICU4C compares the second 32-bit half of a CE (CollationElementIterator) with the variable top as a CE of
+            // its own: when it is below, the half is variable and the primary-ignorable CEs after it are ignorable.
+            afterVariable = continuationIsVariable(ce)
         }
         let masked = ce & mask
-        return masked != 0 ? masked : nil
+        // At quaternary and identical strength ICU4C keeps every CE, the ignorable ones too (UCollationPCE::processCE gives
+        // them the quaternary weight FFFF; decision 169).
+        return masked != 0 || keepsIgnorables ? masked : nil
     }
 
-    /// Searches for `pattern` in `text` at the configured collation strength. Returns the range in `text` of the first match, or nil. Direct/test entry: allocates one-off buffers. The hot path (`RootCollator.search`) calls the buffer-reusing overload below.
-    func search(for pattern: String, in text: String) -> Range<String.Index>? {
-        return search(
-            for: pattern, in: text,
-            scratch: ScratchBuffers(data: data, base: base, norm: norm))
+    /// ICU4C's search keeps the CEs of completely ignorable characters at quaternary and identical strength.
+    private var keepsIgnorables: Bool { options.strength.rawValue >= CollationOptions.Strength.quaternary.rawValue }
+
+    /// The second 32-bit half of a CE (ICU4C's CollationElementIterator), 0 when there is none.
+    @inline(__always)
+    private static func secondHalf(_ ce: Int64) -> UInt32 {
+        let p = UInt32(truncatingIfNeeded: ce >> 32), lower = UInt32(truncatingIfNeeded: ce)
+        return (p << 16) | ((lower >> 8) & 0xFF00) | (lower & 0x3F)
     }
 
-    /// Reuses the caller's thread-local scratch (iterator + CE buffers) — no per-call allocations at all. The scratch travels as ONE class reference so the byte-scan fast path — which never touches it — pays no exclusivity scopes at the call boundary, as several inout parameters would.
-    func search(
-        for pattern: String, in text: String, scratch: ScratchBuffers
-    ) -> Range<String.Index>? {
-        if pattern.isEmpty { return text.startIndex..<text.startIndex }
-        if text.isEmpty { return nil }
+    /// True when, with alternate shifted below quaternary strength, ICU4C takes the second half of the CE as variable
+    /// (UCollationPCE::processCE: "variableTop > ce" on the half with its continuation mark C0).
+    @inline(__always)
+    private func continuationIsVariable(_ ce: Int64) -> Bool {
+        let half = Self.secondHalf(ce)
+        return variableTop != 0 && !keepsIgnorables && half >> 16 != 0 && variableTop - 1 > (half | 0xC0)
+    }
 
-        if byteScanEligible {
-            if let range = byteScanSearch(for: pattern, in: text) {
-                return range
-            }
+    /// ICU4C's test of a pattern with no CEs (its old getCE): with alternate shifted, a CE counts only when its primary is
+    /// not variable (at quaternary and identical strength, when it is not 0); a pattern of accents alone has none.
+    private func patternIsIgnorable(masked: [Int64], raw: borrowing CEBuffer) -> Bool {
+        if masked.isEmpty { return true }
+        guard variableTop != 0 else { return false }
+        for i in 0..<raw.count {
+            let ce = raw[i]
+            if ce == CollationConstants.noCE { break }
+            let primary = UInt32(truncatingIfNeeded: ce >> 32)
+            if primary >= variableTop || (keepsIgnorables && primary != 0) { return false }
         }
-
-        // Two access scopes for the whole body — one for the iterator, one for the buffer bundle — instead of one per buffer touched. See ScratchBuffers.SearchBuffers.
-        let mask = strengthMask(for: options.strength)
-        return Self.withPinnedUTF8(pattern, text) { patternBytes, textBytes in
-            searchFused(
-                for: pattern, in: text, mask: mask, patternBytes: patternBytes, textBytes: textBytes,
-                iter: &scratch.left.pointee, buffers: &scratch.search)
-        }
+        return true
     }
 
-    /// The byte-scan fast paths are sound only when every clean-ASCII byte is guaranteed a nonzero collation element: strength at least tertiary (case differences stay significant), numeric off (digit runs would collapse into single elements), and alternate=nonIgnorable (shifted drops spaces/punctuation below the mask).
+    /// The mark of a variable CE kept as a quaternary weight (alternate shifted, quaternary or identical strength).
+    static let quaternaryMark: Int64 = 1 << 32
+
+    /// True when the CE has a primary weight (ICU4C: the processed CE's top 16 bits are not 0): not the end, not a
+    /// variable CE kept as a quaternary weight.
+    @inline(__always)
+    private static func hasPrimary(_ ce: Int64) -> Bool { ce != endCE && ce >> 32 > 1 }
+
+    /// The CE as the last of a match. ICU4C's search splits a 64-bit CE into two 32-bit ones (CollationElementIterator); the
+    /// second, when it is not ignorable at the strength, has the offsets low == high, the end of the character
+    /// (decision 169): a match that ends with it ends differently (a Han character before ignorable characters).
+    @inline(__always)
+    private func asLast(_ e: AnnotatedCE) -> AnnotatedCE {
+        // Not the end, not a variable CE kept as a quaternary weight; the half is there and not ignorable at the strength.
+        guard e.ce != Self.endCE, e.ce >> 32 != 1, Self.secondHalf(e.ce) != 0, !continuationIsVariable(e.ce) else { return e }
+        return AnnotatedCE(ce: e.ce, nfdStart: e.nfdEnd, nfdEnd: e.nfdEnd)
+    }
+
+    /// The byte-scan fast paths are sound only when every clean-ASCII byte is guaranteed a nonzero collation element and
+    /// byte equality is collation equality: strength at least tertiary (case differences stay significant), numeric off
+    /// (digit runs would collapse into single elements), alternate=nonIgnorable (shifted drops spaces/punctuation below the
+    /// mask), and no tailoring (a tailoring can make contractions of ASCII letters: cs "ch", da "aa"; found by the
+    /// comparison with ICU4C, decision 169).
     private var byteScanEligible: Bool {
         options.strength.rawValue >= CollationOptions.Strength.tertiary.rawValue
             && !numeric
             && options.alternate == .nonIgnorable
+            && base == nil
     }
 
-    /// Searches backwards for `pattern` in `text` at the configured collation strength. Returns the range of the last match, or nil. Direct/test entry: allocates one-off buffers.
-    func searchBackwards(for pattern: String, in text: String) -> Range<String.Index>? {
-        return searchBackwards(
-            for: pattern, in: text,
-            scratch: ScratchBuffers(data: data, base: base, norm: norm))
-    }
+    /// The first match at or after the scalar offset `from` (ICU4C's usearch_search with its default attributes), or with
+    /// `backwards` the last match (usearch_searchBackwards from the end of the text): scalar offsets in the text. A
+    /// pattern with no CEs at this strength (only ignorable characters) matches with length 0 at each scalar, as ICU4C's.
+    func match(
+        _ pattern: String, in text: String, from: Int, backwards: Bool, scratch: ScratchBuffers,
+        boundaries: inout TextBoundaries
+    ) -> Range<Int>? {
+        let scalarCount = text.unicodeScalars.count
+        if scalarCount == 0 || from >= scalarCount { return nil }
 
-    /// Reuses the caller's thread-local scratch for backwards search — no per-call allocations (one class reference; see `search`).
-    func searchBackwards(
-        for pattern: String, in text: String, scratch: ScratchBuffers
-    ) -> Range<String.Index>? {
-        if pattern.isEmpty { return text.startIndex..<text.startIndex }
-        if text.isEmpty { return nil }
-
-        if byteScanEligible {
-            if let range = byteScanSearchBackwards(for: pattern, in: text) {
-                return range
+        if from == 0, byteScanEligible {
+            let found = backwards ? byteScanSearchBackwards(for: pattern, in: text) : byteScanSearch(for: pattern, in: text)
+            if let found {
+                // A byte-scan match is in clean ASCII: before it (forwards) or after it (backwards) a byte is a scalar.
+                guard let range = found else { return nil }
+                let utf8 = text.utf8, count = utf8.count
+                let start = utf8.distance(from: utf8.startIndex, to: range.lowerBound), end = utf8.distance(from: utf8.startIndex, to: range.upperBound)
+                return backwards ? (scalarCount - (count - start))..<(scalarCount - (count - end)) : start..<end
             }
         }
 
         let mask = strengthMask(for: options.strength)
-        return Self.withPinnedUTF8(pattern, text) { patternBytes, textBytes in
-            searchBackwardsFused(
-                for: pattern, in: text, mask: mask, patternBytes: patternBytes, textBytes: textBytes,
-                iter: &scratch.left.pointee, buffers: &scratch.search)
+        produceMaskedCEs(for: pattern, bytes: nil, mask: mask, iter: &scratch.left.pointee, into: &scratch.search.patternCEs)
+        if patternIsIgnorable(masked: scratch.search.patternCEs, raw: scratch.left.pointee.ces) {
+            return backwards ? (scalarCount - 1)..<(scalarCount - 1) : from..<from
         }
+        let source = from == 0 ? text : String(text.unicodeScalars[text.unicodeScalars.index(text.unicodeScalars.startIndex, offsetBy: from)...])
+        return matchCEs(
+            pattern: pattern, text: text, source: source, base: from, scalarCount: scalarCount, backwards: backwards, mask: mask,
+            iter: &scratch.left.pointee, buffers: &scratch.search, boundaries: &boundaries)
     }
 
-    /// Returns true if `pattern` appears anywhere in `text`. Fast path: no position tracking, no array allocations for index/NFD maps.
-    ///
-    /// Direct/test entry: allocates a one-off iterator and buffers. The hot path (`RootCollator.contains`) calls the buffer-reusing overload below with the collator's thread-local scratch.
-    func contains(pattern: String, in text: String) -> Bool {
-        return contains(
-            pattern: pattern, in: text,
-            scratch: ScratchBuffers(data: data, base: base, norm: norm))
-    }
-
-    /// Reuses the caller's thread-local scratch for both the pattern and the text — no per-call allocations. `localizedStandardContains` over many strings reuses one scratch set across all calls.
+    /// Returns true if `pattern` appears anywhere in `text` (ICU4C's usearch_first finds a match). The scan in CE space
+    /// with no position tracking answers no; a yes is confirmed by the match with ICU4C's boundaries.
     func contains(
         pattern: String, in text: String, scratch: ScratchBuffers
     ) -> Bool {
@@ -137,11 +165,15 @@ struct CollationSearch {
         if text.isEmpty { return false }
 
         let mask = strengthMask(for: options.strength)
-        return Self.withPinnedUTF8(pattern, text) { patternBytes, textBytes in
+        let candidate = Self.withPinnedUTF8(pattern, text) { patternBytes, textBytes in
             containsFused(
                 pattern: pattern, in: text, mask: mask, patternBytes: patternBytes, textBytes: textBytes,
                 iter: &scratch.left.pointee, buffers: &scratch.search)
         }
+        // No CEs in the pattern: ICU4C's match of length 0.
+        if !candidate && !patternIsIgnorable(masked: scratch.search.patternCEs, raw: scratch.left.pointee.ces) { return false }
+        var boundaries = TextBoundaries()
+        return match(pattern, in: text, from: 0, backwards: false, scratch: scratch, boundaries: &boundaries) != nil
     }
 
     /// Runs `body` with the pinned UTF-8 bytes of both strings when both are contiguous, else with (nil, nil): the scans then read their input through a bytes ScalarSource instead of a String iterator, which retains its string and costs a branch per scalar in the fallback.
@@ -316,222 +348,159 @@ struct CollationSearch {
         }!
     }
 
-    // MARK: - Forward search (lazy CE production)
+    // MARK: - ICU4C's matching (decision 169)
 
-    /// Lazy CE scan with lazy position reporting. No per-call arrays at all: CEs are annotated with raw NFD offsets as they are produced into the caller-owned `window`, and the NFD→source conversion, boundary validation, and String.Index construction all happen in `confirmMatch`, only for candidates whose CEs already match. Out of line on purpose: inlined into its caller, the caller grows so large that `CEIterator.appendMore` — `@inline(__always)` — stays an out-of-line call per character in the scan loop.
-    @inline(never)
-    private func searchForward(
-        patternCEs: [Int64], in text: String, textBytes: UnsafeBufferPointer<UInt8>?, mask: Int64,
-        iter: inout CEIterator, window buffer: inout [AnnotatedCE],
-        nfdMap: inout [Int]
-    ) -> Range<String.Index>? {
-        let patCount = patternCEs.count
+    /// The end of the text in the list of the text's CEs (ICU4C's UCOL_PROCESSED_NULLORDER).
+    static let endCE: Int64 = -1
 
-        reset(&iter, text, bytes: textBytes)
-        // Reserve for the whole text (capped, so that huge inputs do not over-allocate): else a long line grows the buffer of 24-byte AnnotatedCE elements several times. reserveCapacity on the retained-capacity buffer is a no-op once warm.
-        let textUTF8Count = text.utf8.count
-        let reserve = min(textUTF8Count, 1024)
-        iter.ces.reserveCapacity(reserve + 1)
+    /// usearch_search and usearch_searchBackwards of ICU4C 80 (i18n/usearch.cpp), ported with the element comparison
+    /// "standard" (CEs equal after the strength mask). The CEs of the text carry ICU4C's offsets (UCollationPCE): the
+    /// source scalars [low, high) of the character (or contraction) that made the CE; the CEs of a character after its
+    /// first (an expansion, a decomposition, a Hangul syllable) have low == high, the end of the character. In
+    /// AnnotatedCE, nfdStart and nfdEnd hold low and high, in scalar offsets of the whole text.
+    private func matchCEs(
+        pattern: String, text: String, source: String, base: Int, scalarCount: Int, backwards: Bool, mask: Int64,
+        iter: inout CEIterator, buffers: inout ScratchBuffers.SearchBuffers, boundaries: inout TextBoundaries
+    ) -> Range<Int>? {
+        let patternCEs = buffers.patternCEs, patCount = patternCEs.count
+        iter.reset(numeric: numeric, scalars: source.unicodeScalars)
+        if !buffers.annotatedCEs.isEmpty { buffers.annotatedCEs.removeAll(keepingCapacity: true) }
+        var prevCECount = 0, done = false, mapBuilt = false, afterVariable = false
+        let end = AnnotatedCE(ce: Self.endCE, nfdStart: scalarCount, nfdEnd: scalarCount)
 
-        if !buffer.isEmpty { buffer.removeAll(keepingCapacity: true) }
-        buffer.reserveCapacity(reserve)
-        var prevCECount = 0
-        var nextMatchStart = 0
-        var nfdMapBuilt = false
-        var afterVariable = false
-
-        do {
-            while try iter.appendMore() {
-                // The span of the scalars THIS call consumed — not a running count. A discontiguous contraction consumes out of order, so spans can overlap and are not monotonic; confirmedRange takes the min start / max end over a match's CEs for exactly that reason.
-                let spanStart = iter.spanStart
-                let spanEnd = iter.spanEnd
+        // Produces the CEs of the text until there are `count` (or the end, which is then the last).
+        func fill(_ count: Int) {
+            while !done && buffers.annotatedCEs.count < count {
+                guard (try? iter.appendMore()) == true else {
+                    done = true
+                    buffers.annotatedCEs.append(end)
+                    return
+                }
+                // The NFD of the text is the source until the iterator decomposes something.
+                if iter.sawDecomposition && !mapBuilt {
+                    buildNFDSourceMap(for: source, into: &buffers.nfdSourceMap)
+                    mapBuilt = true
+                }
+                let nfdStart = iter.spanStart, nfdEnd = iter.spanEnd
+                var low = nfdStart, high = nfdEnd
+                if mapBuilt {
+                    let map = buffers.nfdSourceMap
+                    high = map[min(nfdEnd, map.count) - 1] + 1
+                    // Not the first NFD scalar of a source scalar: the rest of a decomposition.
+                    low = nfdStart < map.count && (nfdStart == 0 || map[nfdStart - 1] != map[nfdStart]) ? map[nfdStart] : high
+                }
                 for i in prevCECount..<iter.ces.count {
                     let ce = iter.ces[i]
                     if ce == CollationConstants.noCE { break }
                     if let masked = maskedCE(ce, mask: mask, afterVariable: &afterVariable) {
-                        buffer.append(AnnotatedCE(
-                            ce: masked,
-                            nfdStart: spanStart,
-                            nfdEnd: spanEnd
-                        ))
-
-                        // Try matching at each position as soon as we have enough CEs
-                        while nextMatchStart + patCount <= buffer.count {
-                            if let range = confirmMatch(
-                                buffer: buffer, at: nextMatchStart,
-                                patternCEs: patternCEs, text: text,
-                                sawDecomposition: iter.sawDecomposition,
-                                nfdMap: &nfdMap, nfdMapBuilt: &nfdMapBuilt
-                            ) {
-                                return range
-                            }
-                            nextMatchStart += 1
-                        }
+                        buffers.annotatedCEs.append(AnnotatedCE(ce: masked, nfdStart: base + (i == prevCECount ? low : high), nfdEnd: base + high))
                     }
                 }
-
                 prevCECount = iter.ces.count
             }
-        } catch {
-            return nil
         }
 
-        // Check any remaining positions after iteration completes
-        while nextMatchStart + patCount <= buffer.count {
-            if let range = confirmMatch(
-                buffer: buffer, at: nextMatchStart,
-                patternCEs: patternCEs, text: text,
-                sawDecomposition: iter.sawDecomposition,
-                nfdMap: &nfdMap, nfdMapBuilt: &nfdMapBuilt
-            ) {
-                return range
+        // ICU4C's test of the end of a match that is not the end of the text: may it end inside a grapheme cluster
+        // (Indic prefix search, ICU-11750)?
+        func allowsMidClusterEnd(last: AnnotatedCE, next: AnnotatedCE, maxLimit: Int) -> Bool {
+            guard scalarCount > maxLimit, Self.hasPrimary(next.ce),
+                  maxLimit >= last.nfdEnd, next.nfdEnd > maxLimit else { return false }
+            return norm.leadCCC(boundaries.scalar(maxLimit, in: text)) == 0
+                || (maxLimit > 0 && norm.trailCCC(boundaries.scalar(maxLimit - 1, in: text)) == 0)
+        }
+
+        // ICU4C's checkIdentical: at identical strength, the match and the pattern have the same NFD.
+        func identical(_ start: Int, _ limit: Int) -> Bool {
+            guard options.strength == .identical else { return true }
+            boundaries.prepare(text, through: limit)
+            return norm.nfd(boundaries.scalars[start..<limit]) == norm.nfd(pattern.unicodeScalars.map(\.value))
+        }
+
+        if !backwards {
+            var targetIx = 0
+            while true {
+                fill(targetIx + patCount + 1)
+                let ces = buffers.annotatedCEs
+                func at(_ i: Int) -> AnnotatedCE { i < ces.count ? ces[i] : end }
+                var found = true, compared = end
+                for p in 0..<patCount {
+                    compared = at(targetIx + p)
+                    if compared.ce != patternCEs[p] { found = false; break }
+                }
+                if !found {
+                    // Past the end of the text: no match at all.
+                    if compared.ce == Self.endCE { return nil }
+                    targetIx += 1
+                    continue
+                }
+                let first = at(targetIx), last = asLast(at(targetIx + patCount - 1)), next = at(targetIx + patCount)
+                let mStart = first.nfdStart, minLimit = last.nfdStart, maxLimit = next.nfdStart
+                // The next CE is the rest of the character of the last CE of the match.
+                if next.nfdStart == next.nfdEnd && next.ce != Self.endCE { found = false }
+                // The start inside a grapheme cluster, or inside the CEs of a character.
+                if !boundaries.isBoundary(mStart, in: text) || mStart == first.nfdEnd { found = false }
+                let allowMidCluster = allowsMidClusterEnd(last: last, next: next, maxLimit: maxLimit)
+                var mLimit = maxLimit
+                if minLimit < maxLimit {
+                    if minLimit == last.nfdEnd && boundaries.isBoundary(minLimit, in: text) {
+                        mLimit = minLimit
+                    } else {
+                        let nba = boundaries.following(minLimit, in: text)
+                        if nba >= last.nfdEnd && (!allowMidCluster || nba < maxLimit) { mLimit = nba }
+                    }
+                }
+                if !allowMidCluster && (mLimit > maxLimit || !boundaries.isBoundary(mLimit, in: text)) { found = false }
+                if found && identical(mStart, mLimit) { return mStart..<mLimit }
+                targetIx += 1
             }
-            nextMatchStart += 1
         }
 
-        return nil
-    }
-
-    /// Checks the pattern CEs against `buffer` at `start`; on CE equality, converts the match's NFD offsets to source scalar offsets (building the NFD→source map lazily, and only when the iterator actually decomposed something — otherwise the streams are 1:1 and offsets carry over directly), validates the match boundaries, and returns the range in `text`. `nfdMap` is the scratch-owned map buffer; `nfdMapBuilt` tracks whether it holds THIS text's map yet (stale contents from a previous search must not be trusted).
-    private func confirmMatch(
-        buffer: [AnnotatedCE], at start: Int, patternCEs: [Int64],
-        text: String, sawDecomposition: Bool,
-        nfdMap: inout [Int], nfdMapBuilt: inout Bool
-    ) -> Range<String.Index>? {
-        // Hot head — runs at EVERY candidate position; the fail-fast CE comparison must inline into the scan loops. The once-per-match range construction lives in the @inline(never) tail below: with it inline, the whole function grows past the inlining threshold and the scan loops pay an 11-argument call per candidate.
-        for patIx in 0..<patternCEs.count {
-            if buffer[start + patIx].ce != patternCEs[patIx] {
-                return nil
+        // Backwards: every CE of the text, then the match from the end (targetIx 0: the last CE).
+        fill(Int.max)
+        let ces = buffers.annotatedCEs, count = ces.count - 1
+        let before = AnnotatedCE(ce: Self.endCE, nfdStart: -1, nfdEnd: -1)
+        func previous(_ i: Int) -> AnnotatedCE { count - 1 - i >= 0 ? ces[count - 1 - i] : before }
+        var targetIx = 0
+        while true {
+            let last = asLast(previous(targetIx))
+            var found = true, compared = previous(targetIx)
+            for p in stride(from: patCount - 1, through: 0, by: -1) {
+                compared = previous(targetIx + patCount - 1 - p)
+                if compared.ce != patternCEs[p] { found = false; break }
             }
-        }
-        return confirmedRange(
-            buffer: buffer, at: start, patternCEs: patternCEs, text: text,
-            sawDecomposition: sawDecomposition,
-            nfdMap: &nfdMap, nfdMapBuilt: &nfdMapBuilt)
-    }
-
-    /// Cold tail of `confirmMatch`: NFD→source offset conversion, boundary validation, and String.Index construction for a candidate whose CEs fully matched. Runs once per successful search (plus rare boundary-rejected candidates), so it stays out of line by design.
-    @inline(never)
-    private func confirmedRange(
-        buffer: [AnnotatedCE], at start: Int, patternCEs: [Int64],
-        text: String, sawDecomposition: Bool,
-        nfdMap: inout [Int], nfdMapBuilt: inout Bool
-    ) -> Range<String.Index>? {
-        // MIN start and MAX end over the match's CEs, not the first CE's start and the last CE's end: a discontiguous contraction's span is the convex hull of a NON-CONTIGUOUS consumed set, and the marks it skipped produce their own CEs afterwards whose spans sit inside it. Taking first/last would report an end that excludes the far-side scalar and land mid-combining-sequence, which boundary validation then rejects — a missed match. Spans are monotonic for every other input, so this changes nothing elsewhere.
-        var nfdStart = buffer[start].nfdStart
-        var nfdEnd = buffer[start].nfdEnd
-        var endCEStart = buffer[start].nfdStart
-        if patternCEs.count > 1 {
-            for k in 1..<patternCEs.count {
-                let annotated = buffer[start + k]
-                if annotated.nfdStart < nfdStart { nfdStart = annotated.nfdStart }
-                if annotated.nfdEnd > nfdEnd {
-                    nfdEnd = annotated.nfdEnd
-                    endCEStart = annotated.nfdStart
+            if !found {
+                if compared.ce == Self.endCE { return nil }
+                targetIx += 1
+                continue
+            }
+            let first = previous(targetIx + patCount - 1)
+            let mStart = first.nfdStart, minLimit = last.nfdStart
+            if !boundaries.isBoundary(mStart, in: text) || mStart == first.nfdEnd { found = false }
+            var mLimit: Int
+            if targetIx > 0 {
+                let next = previous(targetIx - 1), maxLimit = next.nfdStart
+                if next.nfdStart == next.nfdEnd && next.ce != Self.endCE { found = false }
+                mLimit = maxLimit
+                let allowMidCluster = allowsMidClusterEnd(last: last, next: next, maxLimit: maxLimit)
+                if minLimit < maxLimit {
+                    let nba = boundaries.following(minLimit, in: text)
+                    if nba >= last.nfdEnd && (!allowMidCluster || nba < maxLimit) { mLimit = nba }
+                }
+                if !allowMidCluster && (mLimit > maxLimit || !boundaries.isBoundary(mLimit, in: text)) { found = false }
+            } else {
+                // No CE after the match: it ends at the boundary after the start of its last CE. icu4s: never before the
+                // end of the last CE's characters (ICU4C ends cs "Ch" at the end of a text at "C", da "aa" at "a":
+                // decision 169, Docs/ICU4C-bugs).
+                let nba = boundaries.following(minLimit, in: text)
+                mLimit = nba > 0 && scalarCount > nba ? nba : scalarCount
+                if mLimit < last.nfdEnd {
+                    mLimit = boundaries.isBoundary(last.nfdEnd, in: text) ? last.nfdEnd : boundaries.following(last.nfdEnd, in: text)
+                    if mLimit < 0 { mLimit = scalarCount }
                 }
             }
+            if found && identical(mStart, mLimit) { return mStart..<mLimit }
+            targetIx += 1
         }
-
-        let startScalar: Int
-        let endScalar: Int
-        if !sawDecomposition {
-            startScalar = nfdStart
-            endScalar = nfdEnd
-        } else {
-            if !nfdMapBuilt {
-                buildNFDSourceMap(for: text, into: &nfdMap)
-                nfdMapBuilt = true
-            }
-            // One map entry per NFD scalar, holding its source scalar index; the last entry is always the last source scalar.
-            let scalarCount = nfdMap.isEmpty ? 0 : nfdMap[nfdMap.count - 1] + 1
-            if nfdStart < nfdMap.count {
-                startScalar = nfdMap[nfdStart]
-            } else {
-                startScalar = max(scalarCount - 1, 0)
-            }
-            // Clamp so the match always covers the last CE's own source scalar even when its whole NFD window maps into one scalar.
-            let lastSrcStart = endCEStart < nfdMap.count
-                ? nfdMap[endCEStart]
-                : max(scalarCount - 1, 0)
-            let srcEnd = nfdEnd < nfdMap.count ? nfdMap[nfdEnd] : scalarCount
-            endScalar = max(srcEnd, lastSrcStart + 1)
-        }
-
-        // Boundary validation fused with index construction — ONE bounded walk to startScalar plus the short hop to endScalar. Separate walks to each offset, and a whole-string `scalars.count` walk per confirmed match, would dominate the match confirmation. A boundary is valid when the scalar at it is a starter (ccc 0) or it sits at the text's edge, so the match never splits a combining sequence.
-        let scalars = text.unicodeScalars
-        guard let startIdx = scalars.index(
-            scalars.startIndex, offsetBy: startScalar, limitedBy: scalars.endIndex
-        ) else { return nil }
-        if startScalar != 0 {
-            guard startIdx != scalars.endIndex,
-                  norm.ccc(scalars[startIdx].value) == 0 else { return nil }
-        }
-        let endIdx = scalars.index(
-            startIdx, offsetBy: endScalar - startScalar, limitedBy: scalars.endIndex
-        ) ?? scalars.endIndex
-        if endIdx != scalars.endIndex {
-            guard norm.ccc(scalars[endIdx].value) == 0 else { return nil }
-        }
-        return startIdx..<endIdx
-    }
-
-    // MARK: - Backward search (full pre-production)
-
-    private func searchBackwardMatch(
-        patternCEs: [Int64], annotated: [AnnotatedCE], text: String,
-        sawDecomposition: Bool, nfdMap: inout [Int]
-    ) -> Range<String.Index>? {
-        let patCount = patternCEs.count
-        guard patCount <= annotated.count else { return nil }
-
-        var nfdMapBuilt = false
-        for targetIx in stride(from: annotated.count - patCount, through: 0, by: -1) {
-            if let range = confirmMatch(
-                buffer: annotated, at: targetIx, patternCEs: patternCEs,
-                text: text, sawDecomposition: sawDecomposition,
-                nfdMap: &nfdMap, nfdMapBuilt: &nfdMapBuilt
-            ) {
-                return range
-            }
-        }
-
-        return nil
-    }
-
-    // MARK: - CE production (pattern)
-
-    // MARK: Fused bodies (one access scope per iterator + one per buffer bundle)
-
-    /// The forward search body. Reaching `buffers.patternCEs` / `.annotatedCEs` / `.nfdSourceMap` from here is free: `buffers` is already an `inout` parameter, so field accesses are statically enforced and emit no runtime check. Only the two arguments at the entry open scopes.
-    private func searchFused(
-        for pattern: String, in text: String, mask: Int64,
-        patternBytes: UnsafeBufferPointer<UInt8>?, textBytes: UnsafeBufferPointer<UInt8>?,
-        iter: inout CEIterator, buffers: inout ScratchBuffers.SearchBuffers
-    ) -> Range<String.Index>? {
-        produceMaskedCEs(for: pattern, bytes: patternBytes, mask: mask, iter: &iter, into: &buffers.patternCEs)
-        if buffers.patternCEs.isEmpty { return nil }
-
-        return searchForward(
-            patternCEs: buffers.patternCEs, in: text, textBytes: textBytes, mask: mask,
-            iter: &iter, window: &buffers.annotatedCEs, nfdMap: &buffers.nfdSourceMap)
-    }
-
-    /// The backward search body; same scope accounting as searchFused.
-    private func searchBackwardsFused(
-        for pattern: String, in text: String, mask: Int64,
-        patternBytes: UnsafeBufferPointer<UInt8>?, textBytes: UnsafeBufferPointer<UInt8>?,
-        iter: inout CEIterator, buffers: inout ScratchBuffers.SearchBuffers
-    ) -> Range<String.Index>? {
-        produceMaskedCEs(for: pattern, bytes: patternBytes, mask: mask, iter: &iter, into: &buffers.patternCEs)
-        if buffers.patternCEs.isEmpty { return nil }
-
-        produceAnnotatedCEs(for: text, bytes: textBytes, mask: mask, iter: &iter, into: &buffers.annotatedCEs)
-        if buffers.annotatedCEs.isEmpty { return nil }
-
-        return searchBackwardMatch(
-            patternCEs: buffers.patternCEs, annotated: buffers.annotatedCEs,
-            text: text, sawDecomposition: iter.sawDecomposition,
-            nfdMap: &buffers.nfdSourceMap)
     }
 
     /// The contains body; same scope accounting. Pattern CEs first, reusing the iterator, which is then reset onto the text inside containsScan.
@@ -572,47 +541,6 @@ struct CollationSearch {
         }
     }
 
-    // MARK: - Annotated CE production (full, for backwards search)
-
-    /// Out of line on purpose: inlined into its caller, the caller grows so large that `CEIterator.appendMore` — `@inline(__always)` — stays an out-of-line call per character in the scan loop.
-    @inline(never)
-    private func produceAnnotatedCEs(
-        for text: String, bytes: UnsafeBufferPointer<UInt8>?, mask: Int64, iter: inout CEIterator,
-        into result: inout [AnnotatedCE]
-    ) {
-        reset(&iter, text, bytes: bytes)
-        let textUTF8Count = text.utf8.count
-        let reserve = min(textUTF8Count, 1024)
-        iter.ces.reserveCapacity(reserve + 1)
-
-        if !result.isEmpty { result.removeAll(keepingCapacity: true) }
-        result.reserveCapacity(reserve)
-        var prevCECount = 0
-        var afterVariable = false
-
-        do {
-            while try iter.appendMore() {
-                let spanStart = iter.spanStart
-                let spanEnd = iter.spanEnd
-                for i in prevCECount..<iter.ces.count {
-                    let ce = iter.ces[i]
-                    if ce == CollationConstants.noCE { break }
-                    if let masked = maskedCE(ce, mask: mask, afterVariable: &afterVariable) {
-                        result.append(AnnotatedCE(
-                            ce: masked,
-                            nfdStart: spanStart,
-                            nfdEnd: spanEnd
-                        ))
-                    }
-                }
-
-                prevCECount = iter.ces.count
-            }
-        } catch {
-            result.removeAll(keepingCapacity: true)
-        }
-    }
-
     /// Fills `map` with each NFD scalar position's original source scalar index. Allocation-free: the expansion counts come straight from the trie (`fullDecompositionCount`, the count-only twin of `appendDecomposition`) and the map is a scratch-owned buffer, so a matching search on accented text allocates nothing, per call or per decomposing scalar. The reserve uses the UTF-8 count, not `unicodeScalars.count`, which would walk the whole string.
     private func buildNFDSourceMap(for text: String, into map: inout [Int]) {
         if !map.isEmpty { map.removeAll(keepingCapacity: true) }
@@ -632,72 +560,182 @@ struct CollationSearch {
     // MARK: - Strength mask
 
     private func strengthMask(for strength: CollationOptions.Strength) -> Int64 {
+        // A 64-bit CE is the primary weight (32 bits), the secondary (16) and the tertiary with the case bits (16). The
+        // branch had ICU4C's masks of 32-bit CEs moved up (0xFFFF0000...), which made secondary search primary and tertiary
+        // search secondary (found by the comparison with ICU4C's usearch, decision 169).
         switch strength {
         case .primary:
-            return Int64(bitPattern: 0xFFFF_0000_0000_0000)
-        case .secondary:
             return Int64(bitPattern: 0xFFFF_FFFF_0000_0000)
-        case .tertiary, .quaternary, .identical:
+        case .secondary:
             return Int64(bitPattern: 0xFFFF_FFFF_FFFF_0000)
+        case .tertiary, .quaternary, .identical:
+            // ICU4C's two 32-bit halves keep the high byte of the tertiary weight and the 6 low bits.
+            return Int64(bitPattern: 0xFFFF_FFFF_FFFF_FF3F)
         }
     }
 }
 
-// The search functions of the collator (icu4s: from RootCollator.swift of the user's branch, decision 129).
-extension RootCollator {
-
-    /// Searches for `pattern` within `text` at the given collation strength. Returns the range of the first match, or nil if not found.
-    @inline(__always)
-    package func search(for pattern: String, in text: String) -> Range<String.Index>? {
-        search(for: pattern, in: text, options: defaultOptions)
+// What the search needs of the normalization data (here, so that an app that only compares does not carry it).
+extension NormalizationData {
+    /// The ccc of the last scalar of `c`'s full decomposition (`c`'s own ccc if it has none): "tccc". 0: the NFD of text
+    /// that ends with `c` does not depend on what comes after it (ICU4C's hasBoundaryAfter of NFD).
+    func trailCCC(_ c: UInt32) -> UInt8 {
+        if c < 0xC0 { return 0 }
+        var scalars: [UInt32] = []
+        return appendDecomposition(of: c, to: &scalars) ? ccc(scalars[scalars.count - 1]) : ccc(c)
     }
 
-    package func search(
-        for pattern: String, in text: String, options: CollationOptions
-    ) -> Range<String.Index>? {
+    /// The NFD of the scalars: the full decompositions, then the canonical order of the marks.
+    func nfd(_ input: some Sequence<UInt32>) -> [UInt32] {
+        var out: [UInt32] = []
+        for c in input where !appendDecomposition(of: c, to: &out) { out.append(c) }
+        // The canonical order: a stable sort of each run of marks by ccc (insertion sort; runs are short).
+        var i = 1
+        while i < out.count {
+            let c = ccc(out[i])
+            var j = i
+            while c != 0, j > 0, ccc(out[j - 1]) > c { out.swapAt(j, j - 1); j -= 1 }
+            i += 1
+        }
+        return out
+    }
+}
+
+// The grapheme cluster boundaries of a text (ICU4C's search uses its character break iterator), with its scalars: found
+// as far into the text as a match needs, from its first candidate match on.
+package struct TextBoundaries {
+    package init() {}
+    private(set) var scalars: [UInt32] = []
+    private var marks: [Bool] = []
+    private var characters: String.Index?
+    private var complete = false
+
+    /// Finds the boundaries up to the scalar offset (and the boundary at the end of its grapheme cluster).
+    mutating func prepare(_ text: String, through offset: Int) {
+        if characters == nil { characters = text.startIndex }
+        while !complete && marks.count <= offset {
+            guard let index = characters, index < text.endIndex else {
+                complete = true
+                marks.append(true)  // the end of the text
+                return
+            }
+            let next = text.index(after: index)
+            var first = true
+            for scalar in text.unicodeScalars[index..<next] {
+                scalars.append(scalar.value)
+                marks.append(first)
+                first = false
+            }
+            characters = next
+        }
+    }
+
+    /// ICU4C's isBreakBoundary (after prepare through the offset).
+    mutating func isBoundary(_ offset: Int, in text: String) -> Bool {
+        guard offset >= 0 else { return false }
+        prepare(text, through: offset)
+        return offset < marks.count && marks[offset]
+    }
+
+    /// ICU4C's ubrk_following: the first boundary after the offset; -1 when there is none.
+    mutating func following(_ offset: Int, in text: String) -> Int {
+        var next = max(offset + 1, 0)
+        while true {
+            prepare(text, through: next)
+            if next >= marks.count { return -1 }
+            if marks[next] { return next }
+            next += 1
+        }
+    }
+
+    /// The scalar at the offset.
+    mutating func scalar(_ offset: Int, in text: String) -> UInt32 {
+        prepare(text, through: offset)
+        return scalars[offset]
+    }
+}
+
+// The search functions of the collator (icu4s: from RootCollator.swift of the user's branch, decision 129; the matching of
+// ICU4C's usearch, decision 169).
+extension RootCollator {
+    /// The first match at or after the scalar offset `from`, or the last match: scalar offsets (see CollationSearch.match).
+    package func match(
+        _ pattern: String, in text: String, from: Int = 0, backwards: Bool = false, options: CollationOptions,
+        boundaries: inout TextBoundaries
+    ) -> Range<Int>? {
         let scratch = takeScratch()
         defer { giveScratch(scratch) }
-        let searcher = CollationSearch(
-            storage: storage, options: options,
-            variableTopValue: variableTopValue(options)
-        )
-        return searcher.search(for: pattern, in: text, scratch: scratch)
+        let searcher = CollationSearch(storage: storage, options: options, variableTopValue: variableTopValue(options))
+        return searcher.match(pattern, in: text, from: from, backwards: backwards, scratch: scratch, boundaries: &boundaries)
+    }
+
+    /// Searches for `pattern` in `text`. Returns the range of the first match, or nil if not found.
+    package func search(for pattern: String, in text: String, options: CollationOptions) -> Range<String.Index>? {
+        if pattern.isEmpty { return text.startIndex..<text.startIndex }
+        var boundaries = TextBoundaries()
+        return match(pattern, in: text, options: options, boundaries: &boundaries).map { text.scalarRange($0) }
     }
 
     /// Searches backwards for `pattern` in `text`. Returns the range of the last match, or nil if not found.
-    @inline(__always)
-    package func searchBackwards(for pattern: String, in text: String) -> Range<String.Index>? {
-        searchBackwards(for: pattern, in: text, options: defaultOptions)
-    }
-
-    package func searchBackwards(
-        for pattern: String, in text: String, options: CollationOptions
-    ) -> Range<String.Index>? {
-        let scratch = takeScratch()
-        defer { giveScratch(scratch) }
-        let searcher = CollationSearch(
-            storage: storage, options: options,
-            variableTopValue: variableTopValue(options)
-        )
-        return searcher.searchBackwards(for: pattern, in: text, scratch: scratch)
+    package func searchBackwards(for pattern: String, in text: String, options: CollationOptions) -> Range<String.Index>? {
+        if pattern.isEmpty { return text.startIndex..<text.startIndex }
+        var boundaries = TextBoundaries()
+        return match(pattern, in: text, backwards: true, options: options, boundaries: &boundaries).map { text.scalarRange($0) }
     }
 
     /// Returns true if `text` contains `pattern` at the given collation strength.
-    @inline(__always)
-    package func contains(pattern: String, in text: String) -> Bool {
-        contains(pattern: pattern, in: text, options: defaultOptions)
-    }
-
-    package func contains(
-        pattern: String, in text: String, options: CollationOptions
-    ) -> Bool {
+    package func contains(pattern: String, in text: String, options: CollationOptions) -> Bool {
         // Reuse the thread-local scratch iterator across calls — searching one pattern over many strings (the localizedStandardContains case) then allocates no per-call CEIterator or CE buffer.
         let scratch = takeScratch()
         defer { giveScratch(scratch) }
-        let searcher = CollationSearch(
-            storage: storage, options: options,
-            variableTopValue: variableTopValue(options)
-        )
+        let searcher = CollationSearch(storage: storage, options: options, variableTopValue: variableTopValue(options))
         return searcher.contains(pattern: pattern, in: text, scratch: scratch)
+    }
+}
+
+extension String {
+    /// The range of the scalar offsets.
+    func scalarRange(_ range: Range<Int>) -> Range<String.Index> {
+        let scalars = unicodeScalars
+        let lower = scalars.index(scalars.startIndex, offsetBy: range.lowerBound)
+        return lower..<scalars.index(lower, offsetBy: range.count)
+    }
+}
+
+// The public API (decision 169): a collator finds a text in another by its equality ("muller" finds "Müller" at primary
+// strength), as ICU4C's usearch with its default attributes. In this module, so that an app that only compares does not
+// carry the search.
+
+extension Collator {
+    /// The first place where the pattern is in the text by this collator's equality (ICU4C's usearch_first); nil when
+    /// it is not there. An empty pattern is found at the start.
+    public func firstRange(of pattern: String, in text: String) -> Range<String.Index>? {
+        engine.search(for: pattern, in: text, options: options)
+    }
+
+    /// The last place where the pattern is in the text (ICU4C's usearch_last).
+    public func lastRange(of pattern: String, in text: String) -> Range<String.Index>? {
+        engine.searchBackwards(for: pattern, in: text, options: options)
+    }
+
+    /// True when the pattern is in the text by this collator's equality.
+    public func contains(_ pattern: String, in text: String) -> Bool {
+        engine.contains(pattern: pattern, in: text, options: options)
+    }
+
+    /// Every place where the pattern is in the text, from the start, each after the end of the one before (no overlap:
+    /// ICU4C's usearch_first and usearch_next). An empty pattern gives none.
+    public func ranges(of pattern: String, in text: String) -> [Range<String.Index>] {
+        guard !pattern.isEmpty else { return [] }
+        var result: [Range<Int>] = []
+        var boundaries = TextBoundaries()
+        var from = 0
+        while let found = engine.match(pattern, in: text, from: from, options: options, boundaries: &boundaries) {
+            result.append(found)
+            // The next search starts at the end of this match (a match of length 0, of a pattern of ignorable
+            // characters only: at the next scalar).
+            from = found.isEmpty ? found.lowerBound + 1 : found.upperBound
+        }
+        return result.map { text.scalarRange($0) }
     }
 }

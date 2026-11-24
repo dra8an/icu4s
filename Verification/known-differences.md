@@ -141,6 +141,15 @@ occur in ordinary text; ICU4C gives the decomposed form the same key as icu4s. T
 with ICU4C's keys of its boundaries. Not fixed: the run did not change existing modules (Docs/Swift-Foundation-bugs/port-collation/
 Contractions-before-a-Hangul-syllable-2026-11-21.md).
 
+## Collation search (decision 169)
+
+- The last match (`lastRange(of:in:)`, ICU4C's usearch_last) at the very end of the text ends after a contraction there;
+  ICU4C ends it inside (cs "ch" in "... Ch": 10-12, ICU4C 10-11). 266 of 532,535 lines of the comparison; ICU4C's bug:
+  Docs/ICU4C-bugs/collation/Last-search-match-cuts-a-contraction-at-the-end.md.
+- A text that is not FCD (a + U+0301 + U+0328) in a locale with a contraction of its marks (pl "ą"): the engine works
+  on NFD, ICU4C with normalization off (its default) on the text as it is, and ICU4C's result is then not defined by its
+  documentation. Not in the cases of the comparison.
+
 ## MessageFormat (decision 139)
 
 `Scripts/verify-icu4c.sh messageformat` (103 cases in every locale; 106 since decision 157, the 3 new ones at a moment of summer time): 75 lines differ, 98 since decision 157 (the 23 new lines are of the same kinds; the passes in the time zones Europe/Berlin and America/Los_Angeles have the same lines, no other). The count before was 67 in the 7 identifiers, 7 in the date code below, and 1 in `zh-TH` (from the date code too: its Buddhist calendar's patterns, icu4s "佛曆2566年11月14日" with the era, ICU4C "2566年11月14日"; and in the time of the new cases "4:26" against ICU4C's "04:26"; see the patterns of other calendars above). Earlier this paragraph said: 68 are in the 7 identifiers of decision 93 (the date and compact number data of those identifiers). 7 come from the existing date code, which the run did not change: the skeleton yMMMd in the Persian calendar (az-IR, kk-AF, kk-IR, ku-IR, uz-AF, uz-Arab-AF: icu4s's pattern has the era, "AP 1402 Aban 23"; ICU4C's "1402 Aban 23"), and the skeleton jmm in root (icu4s 24 hours "22:13", ICU4C "10:13 PM").
