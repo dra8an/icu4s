@@ -1,6 +1,8 @@
 // The registry: the kinds, their symbols, their keys. The data build has the same lists
 // (DataBuild/tables.py and DataBuild/build.py). A code never changes.
 
+import Core
+
 public enum Registry {
     public static let format = 3
     public static let localeListSymbol = "icu4s_locales_v1"
@@ -167,8 +169,7 @@ public enum Registry {
     /// The number of a converter in a key, from ICU4C's name of it ("ibm-1252_P100-2000"): 28 bits.
     /// (FNV-1a over the bytes, folded. The same as name_number28 of DataBuild/tables.py.)
     public static func converterNumber(_ name: String) -> Int {
-        var value: UInt32 = 0x811C9DC5
-        for byte in name.utf8 { value = (value ^ UInt32(byte)) &* 0x01000193 }
+        let value = TableReader.fnv1a(name)
         return Int((value ^ (value >> 28)) & 0xFFF_FFFF)
     }
     /// The kinds that a cut can limit to some currencies.
@@ -193,8 +194,7 @@ public enum Registry {
     /// The number of a unit in a key, from its letters without the category ("meter", "kilometer-per-hour"):
     /// 64 and up. (FNV-1a over the bytes, folded to 16 bits.)
     public static func unitNumber(_ name: String) -> Int {
-        var value: UInt32 = 0x811C9DC5
-        for byte in name.utf8 { value = (value ^ UInt32(byte)) &* 0x01000193 }
+        let value = TableReader.fnv1a(name)
         return 64 + Int((value ^ (value >> 16)) & 0xFFFF) % 65472
     }
 
@@ -284,14 +284,10 @@ public enum Registry {
         ($0.split(separator: "-").joined(separator: "_"), $0)
     })
 
-    /// The collation types of ICU4C, keys 0 to 13 of collation/types (COLLATION_TYPES of DataBuild/tables.py).
     /// The key of a value of the kind transliteration: the FNV-1a hash of its name, 31 bits (tables.transliteration_key).
-    public static func transliterationKey(_ name: String) -> Int {
-        var h: UInt32 = 0x811C_9DC5
-        for b in name.utf8 { h = (h ^ UInt32(b)) &* 0x0100_0193 }
-        return Int(h & 0x7FFF_FFFF)
-    }
+    public static func transliterationKey(_ name: String) -> Int { TableReader.nameKey(name) }
 
+    /// The collation types of ICU4C, keys 0 to 13 of collation/types (COLLATION_TYPES of DataBuild/tables.py).
     public static let collationTypes = ["standard", "compat", "search", "traditional", "phonebook", "emoji", "eor", "unihan", "searchjl", "phonetic",
                                         "dictionary", "pinyin", "stroke", "zhuyin"]
 

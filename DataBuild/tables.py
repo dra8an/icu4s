@@ -230,21 +230,26 @@ UNIT_CASES_INDEX = {name: index for index, name in enumerate(UNIT_CASES)}
 UNIT_GENDERS_INDEX = {name: index for index, name in enumerate(UNIT_GENDERS)}
 
 
-def unit_number(name):
-    """The number of a unit in a key, from its letters without the category ("meter", "kilometer-per-hour"):
-    64 and up. (FNV-1a over the bytes, folded to 16 bits.) The data build stops if 2 units of CLDR get one number."""
+def fnv1a(name):
+    """The FNV-1a hash (32 bits) of the name's UTF-8: the numbers of names in keys fold it, each in its own way
+    (TableReader.fnv1a of the module Core)."""
     value = 0x811C9DC5
     for byte in name.encode("utf-8"):
         value = ((value ^ byte) * 0x01000193) & 0xFFFFFFFF
+    return value
+
+
+def unit_number(name):
+    """The number of a unit in a key, from its letters without the category ("meter", "kilometer-per-hour"):
+    64 and up. (FNV-1a over the bytes, folded to 16 bits.) The data build stops if 2 units of CLDR get one number."""
+    value = fnv1a(name)
     return 64 + ((value ^ (value >> 16)) & 0xFFFF) % 65472
 
 
 def name_number(name):
     """A number of 24 bits for a name (FNV-1a over the bytes, folded). The data build stops if 2 names of one
     group get one number."""
-    value = 0x811C9DC5
-    for byte in name.encode("utf-8"):
-        value = ((value ^ byte) * 0x01000193) & 0xFFFFFFFF
+    value = fnv1a(name)
     return (value ^ (value >> 24)) & 0xFFFFFF
 
 
@@ -256,9 +261,7 @@ NAME_FORMS = ["", "short", "long", "variant", "menu", "core", "extension", "stan
 def name_number28(name):
     """A number of 28 bits for a code or a name (FNV-1a over the bytes, folded). The data build stops if 2 names of
     one kind get one number."""
-    value = 0x811C9DC5
-    for byte in name.encode("utf-8"):
-        value = ((value ^ byte) * 0x01000193) & 0xFFFFFFFF
+    value = fnv1a(name)
     return (value ^ (value >> 28)) & 0xFFFFFFF
 
 
@@ -1200,7 +1203,4 @@ def stateful_tables(name):
 
 def transliteration_key(name):
     """The key of a value of the kind transliteration: the FNV-1a hash of its name, 31 bits."""
-    h = 0x811C9DC5
-    for b in name.encode("utf-8"):
-        h = ((h ^ b) * 0x01000193) & 0xFFFFFFFF
-    return h & 0x7FFFFFFF
+    return fnv1a(name) & 0x7FFFFFFF

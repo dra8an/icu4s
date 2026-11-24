@@ -89,8 +89,7 @@ package struct CodeNameLookup: Sendable {
 
     /// The number of a code in a key (the same as name_number28 of DataBuild/tables.py).
     package static func number(_ name: String) -> Int {
-        var value: UInt32 = 0x811C9DC5
-        for byte in name.utf8 { value = (value ^ UInt32(byte)) &* 0x01000193 }
+        let value = TableReader.fnv1a(name)
         return Int((value ^ (value >> 28)) & 0xFFF_FFFF)
     }
 

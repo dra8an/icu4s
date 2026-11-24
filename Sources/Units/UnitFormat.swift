@@ -22,8 +22,7 @@ package struct UnitData {
 
     /// The number of a unit in a key, from its letters ("meter"): as unit_number() of the data build.
     static func number(_ name: String) -> Int {
-        var value: UInt32 = 0x811C9DC5
-        for byte in name.utf8 { value = (value ^ UInt32(byte)) &* 0x01000193 }
+        let value = TableReader.fnv1a(name)
         return 64 + Int((value ^ (value >> 16)) & 0xFFFF) % 65472
     }
 

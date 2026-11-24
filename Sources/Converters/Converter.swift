@@ -201,8 +201,7 @@ extension ConverterTables {
         let reader = TableReader(table: self.table, locales: self.locales, kind: 15, name: "converters")
         let root = LocaleStart(table: reader, kind: "converters", identifier: "und").start
         func data(_ name: String) -> RawBytes? {
-            var value: UInt32 = 0x811C9DC5
-            for byte in name.utf8 { value = (value ^ UInt32(byte)) &* 0x01000193 }
+            let value = TableReader.fnv1a(name)
             let key = Int((value ^ (value >> 28)) & 0xFFF_FFFF)
             guard let found = reader.find(from: root, key: key) else { return nil }
             return RawBytes(base: reader.largeValue(found.reference).baseAddress!)
