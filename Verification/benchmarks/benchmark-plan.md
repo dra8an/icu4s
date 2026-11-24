@@ -58,4 +58,18 @@ read; nothing of them committed) until the user says.
 | Alphabetic index | the buckets of 1,000 names | `AlphabeticIndex` |
 | Genders | the gender of a list | `GenderInfo` |
 
+## Range lists against tries (decision 173; the user, 2026-11-24)
+
+13 enumerated properties are stored as lists of ranges, not tries, to save 82 KB of data (Block, Script, Bidi_Class,
+the combining classes, East_Asian_Width, the four quick-check properties and others); a lookup is a binary search,
+8–12 ns against 2.7 ns for a trie. The user: "For the time being, lets keep size improvement over the speed here", and
+"We may need to make decision here if we can't reach the ICU4C numbers." So:
+
+- S1 has a row for each of the 13 properties alone (a lookup over the code points of the texts, against
+  `u_getIntPropertyValue`), and the same lookups of a trie property (General_Category) as the reference.
+- In S2, for each component that reads one of them per character (StringPrep: Bidi_Class; transliteration: Script;
+  others the profile shows), measure how much of its time the lookups take. If the component cannot reach ICU4C's time
+  because of them, do not change the storage: write it as a question for the user, with the bytes a trie would add
+  (for example Script: about +16 KB) and the nanoseconds it would save, measured.
+
 Estimate: 3–4 hours; the first full table is the baseline of S2.
