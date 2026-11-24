@@ -1,6 +1,6 @@
 """The size of small apps that use properties: what a pattern or a transliterator costs, and which data kinds it ships.
 
-    python3 -I -B Scripts/app-size.py [--label NAME] [case ...]
+    python3 -I -B Scripts/app-size.py [--label NAME] [--no-exported-symbols] [--map] [case ...]
 
 Each case is a small app under work/appsize/<case>, made as Scripts/bench-numbers.py makes its apps (the locale "de"),
 with the configuration of the case (icu-data.json). The data tool writes its data, the app is built clean in release
@@ -11,6 +11,11 @@ and the kinds of properties among them.
 The size of the file moves in steps of 16 KB (on arm64 each segment takes whole pages of 16 KB), so a change of a few
 bytes can show as +16 KB in it, when it crosses the edge of a page; the content does not jump (traced on 2026-11-23:
 the Greek-Latin app's "+17 KB" was 2,472 bytes of content and one page). Compare the content before and after.
+
+--no-exported-symbols links the apps with -Wl,-no_exported_symbols: a diagnostic only (overnight D13), of how much code
+is kept only because Swift exports it (public and @usableFromInline symbols are exported from an executable, so the
+linker does not strip them). --map also writes the linker's map of each app and the bytes of each module in it
+(Verification/benchmarks/app-size-<label>-modules.txt).
 
 It writes Verification/benchmarks/app-size-<label>.txt (with no --label: the commit of the checkout, "+" after it when
 the checkout has changes), so that 2 runs (before and after a change) can be compared line by line.
@@ -159,13 +164,46 @@ def data_kinds(folder):
     return kinds
 
 
+def module_sizes(path):
+    """The bytes of each module in a linker map: the symbols' sizes, by the module of their object file (a .o in
+    <Module>.build/; the Swift and C libraries and the rest are "other")."""
+    files, sizes, section = {}, {}, None
+    for line in open(path, encoding="utf-8", errors="replace"):
+        if line.startswith("# Object files:"):
+            section = "files"
+        elif line.startswith("# Sections:"):
+            section = None
+        elif line.startswith("# Symbols:"):
+            section = "symbols"
+        elif line.startswith("# Dead Stripped Symbols:"):
+            break
+        elif section == "files" and line.startswith("["):
+            number, name = line.split("]", 1)
+            found = re.search(r"/([A-Za-z0-9_]+)\.build/", name) or re.search(r"/Products/[^/]+/([A-Za-z0-9_]+)\.o$", name.strip())
+            files[int(number.strip("[ "))] = found.group(1) if found else "other"
+        elif section == "symbols":
+            found = re.match(r"^0x[0-9A-Fa-f]+\s+(0x[0-9A-Fa-f]+)\s+\[\s*(\d+)\]", line)
+            if found:
+                module = files.get(int(found.group(2)), "other")
+                sizes[module] = sizes.get(module, 0) + int(found.group(1), 16)
+    return sorted(sizes.items(), key=lambda item: -item[1])
+
+
 def main():
     args = sys.argv[1:]
+    module_lines = []
     label = None
     if "--label" in args:
         i = args.index("--label")
         label = args[i + 1]
         del args[i:i + 2]
+    if "--no-exported-symbols" in args:
+        args.remove("--no-exported-symbols")
+        bench.FLAGS.extend(["-Xlinker", "-no_exported_symbols"])
+    with_map = "--map" in args
+    if with_map:
+        args.remove("--map")
+        bench.FLAGS.extend(["-Xlinker", "-map", "-Xlinker", "link.map"])
     names = args or list(CASES)
     if "reference" not in names:
         names = ["reference"] + names
@@ -200,7 +238,14 @@ def main():
         print(line)
         sys.stdout.flush()
         lines.append(line)
+        if with_map:
+            module_lines.append("# " + name)
+            module_lines += ["%s\t%d" % row for row in module_sizes(os.path.join(folder, "link.map"))]
     out = os.path.join(ROOT, "Verification", "benchmarks", "app-size-%s.txt" % (label or commit))
+    if with_map:
+        with open(out.replace(".txt", "-modules.txt"), "w") as f:
+            f.write("# The bytes of each module in the app (the sizes of its symbols in the linker's map, by object file)\n")
+            f.write("\n".join(module_lines) + "\n")
     with open(out, "w") as f:
         f.write("\n".join(lines) + "\n")
     print("written:", os.path.relpath(out, ROOT))

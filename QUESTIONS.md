@@ -41,7 +41,7 @@ Significant work that the user decided on, to be done in the next unattended ses
 | D10 | Patches for the user's swift-foundation branches as files in `~/Projects/dra8an/Docs/Swift-Foundation-bugs/` (the fast Latin table, contractions before Hangul, the Chinese month-length assert); no git writes in that repository | 1–1.5 h |
 | D11 | The 14 ICU4C bugs of `~/Projects/dra8an/Docs/ICU4C-bugs/` as reports ready to file (ICU's Jira form, minimal reproductions, checked again against ICU4C 80); nothing submitted | 1 h |
 | D12 | Group D: one paragraph for each "to check with you" point, with the facts and a recommendation | 1 h |
-| D13 | Code size, measured only: what `-Wl,-no_exported_symbols` saves; what each module costs in a transliteration app | 45 min |
+| D13 | **Done (decision 175, P27; Verification/benchmarks/code-size-d13.md): `-no_exported_symbols` saves 5–45 KB of each file (the export table) and no code; Swift marks external symbols `[no dead strip]`, which is what keeps unused public code; module costs in a transliteration app; Core is 65 KB in every app, about 10 KB of it numbering-system digits.** Code size, measured only: what `-Wl,-no_exported_symbols` saves; what each module costs in a transliteration app | 45 min |
 | D14 | Speed against ICU4C: collation compare and sort keys, normalization, segmentation, number and date formatting | 1.5 h |
 | E15 (q4) | Character names: their own data kind (about 280 KB, only for apps that call them): u_charName and u_charFromName, `\N{...}` in sets and rules, Any-Name and Name-Any; the UnicodeSet and transliteration comparisons | 1.5–2 h |
 | E16 (q10) | The regex bridge: a UnicodeSet as a component of Swift's Regex (not a port of ICU4C's engine) | 1–1.5 h |
@@ -101,6 +101,7 @@ If all is done early: q20's dictionaries (3–4 h) and q31's ICU4X oracle (2–3
 |---|---|---|
 | 35 | Person names (ICU4C's PersonNameFormatter, from ICU 73; CLDR's personNames): wanted, and in what shape? | overview 2026-11-23 |
 | 36 | Duration formatting as a formatter of its own (ICU4X's DurationFormatter; ICU4C's MeasureFormat with durations, and the duration of RBNF): icu4s formats durations only as mixed units now | overview 2026-11-23 |
+| 37 | Core in every app is 65 KB, about 10 KB of it the digits of numbering systems (roman, hebrew, by rules) that an app which only names a region does not use: split Core, or cut the path from locale identifiers to numbering systems? (measured: Verification/benchmarks/code-size-d13.md) | overnight D13, 2026-11-23 |
 
 ### C. Older open questions
 

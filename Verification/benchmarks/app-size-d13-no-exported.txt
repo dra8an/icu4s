@@ -1,0 +1,13 @@
+# Scripts/app-size.py at 6a026c6+
+# case	stripped	over reference	content	content over reference	data bytes	property kinds (bytes)
+reference	127664	+0	75006	+0	5986	0 kinds, 0 bytes
+nfc	194112	+66448	143571	+68565	44088	0 kinds, 0 bytes
+collation	941968	+814304	902630	+827624	645928	0 kinds, 0 bytes
+list	146112	+18448	90321	+15315	6324	0 kinds, 0 bytes
+idna	297680	+170016	246613	+171607	120252	0 kinds, 0 bytes
+message	626768	+499104	571066	+496060	16513	0 kinds, 0 bytes
+charset	178528	+50864	129632	+54626	18242	0 kinds, 0 bytes
+bidi	179504	+51840	135399	+60393	25554	0 kinds, 0 bytes
+property	197632	+69968	146750	+71744	28946	2 kinds, 22960 bytes
+translit-greek	652096	+524432	608441	+533435	180874	0 kinds, 0 bytes
+translit-any	982336	+854672	936437	+861431	508854	2 kinds, 29808 bytes
