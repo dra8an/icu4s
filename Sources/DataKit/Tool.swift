@@ -47,11 +47,13 @@ public struct Tool {
     static let runTimeUnit = "unitIdentifier:"
     // The property source of patterns and transliteration (decision 144): the data tool chooses its properties.
     static let shippedProperties = "PropertySource.shipped"
+    /// The character names (decision 177): not in "all properties"; an app that makes a CharacterNames gets them.
+    static let characterNamesKind = "properties/na"
     static let runTimeRules = "Transliterator.init(rules:"
     static let runTimeTransliterator = "Transliterator.init(_: Swift.String, direction:"
     static let runTimePattern = "UnicodeSet.init(pattern:"
     // The modules of the library. A function of the library is "Module.Type.function(...)" in a demangled name.
-    static let libraryModules = ["Core", "DatePatterns", "Plurals", "Lists", "Normalization", "Segmentation", "CaseMapping", "Collation", "CollationSearch", "Bidi", "UnicodeProperties", "UnicodeSets", "IDNA", "Spoof", "SpoofBidi", "AlphabeticIndexes", "CharsetDetection", "Genders", "MessageFormats", "StringPrep", "Transliteration", "Calendars", "Numbers", "NumberRanges", "RuleNumbers", "Units", "MeasureUnits",
+    static let libraryModules = ["Core", "DatePatterns", "Plurals", "Lists", "Normalization", "Segmentation", "CaseMapping", "Collation", "CollationSearch", "Bidi", "UnicodeNames", "UnicodeProperties", "UnicodeSets", "IDNA", "Spoof", "SpoofBidi", "AlphabeticIndexes", "CharsetDetection", "Genders", "MessageFormats", "StringPrep", "Transliteration", "Calendars", "Numbers", "NumberRanges", "RuleNumbers", "Units", "MeasureUnits",
                                  "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters",
                                  "DateTimeFormats", "CompactNumbers", "Currencies", "NumberSkeletons"]
 
@@ -459,10 +461,13 @@ public struct Tool {
                 }
             }
             if !known { all = true }    // a use that this tool does not know: all properties, so that the app works
-            for kind in all ? Registry.propertyKinds.map(\.kind) : kinds.sorted(by: byBytes) {
+            // All properties but the character names (properties/na, 338 KB; decision 177): an app that reads names makes a
+            // CharacterNames (module UnicodeNames), whose data the app's code names.
+            if all { kinds.formUnion(Registry.propertyKinds.map(\.kind).filter { $0 != Tool.characterNamesKind }) }
+            for kind in kinds.sorted(by: byBytes) {
                 try result.add(source: "code", kind: kind)
             }
-            if all { notes.append("the app reads properties at run time (rules or patterns made at run time): it gets all of them") }
+            if all { notes.append("the app reads properties at run time (rules or patterns made at run time): it gets all of them but the character names") }
         }
 
         // A unit goes to the kind of units.

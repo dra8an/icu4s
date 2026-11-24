@@ -87,6 +87,7 @@ Code that names a locale or a calendar that the data does not have does not link
 | `Sources/Bidi` | the bidirectional algorithm (UAX #9): levels, paragraphs, the visual order of a line |
 | `Sources/UnicodeProperties` | the Unicode properties, a data kind for each (ICU4C's values and names) |
 | `Sources/UnicodeSets` | UnicodeSet: sets of code points and strings, ICU4C's patterns |
+| `Sources/UnicodeNames` | the character names of ICU4C (u_charName, u_charFromName): `CharacterNames().name(of: "é")`, `scalar(named: "latin small letter a")`; `install()` gives `\N{...}` in patterns and rules made at run time and Any-Name, Name-Any (338 KB of data, only in apps that make one) |
 | `Sources/IDNA` | IDNA, UTS #46: domain names to ASCII and Unicode |
 | `Sources/Spoof` | spoof checking, UTS #39: skeletons, confusable identifiers |
 | `Sources/AlphabeticIndexes` | the alphabetic index: the labels of an index of names, and the bucket of a name |

@@ -110,6 +110,18 @@ print(match?.name ?? "", match?.confidence ?? 0)
 let match = CharsetDetector().detect(Array("Grüße aus Köln".utf8))
 print(match?.charset == .utf8, match?.language?.code ?? "", match?.confidence ?? 0)
 ''', None),
+    "names": (["UnicodeNames"], '''import UnicodeNames
+let names = CharacterNames()
+print(names.name(of: "é") ?? "", names.scalar(named: "latin small letter sharp s") ?? "?")
+''', None),
+    "translit-name": (["Transliteration", "UnicodeNames"], '''import Transliteration
+import UnicodeNames
+CharacterNames().install()
+print(try! Transliterator("Any-Name").transliterate("é"))
+''', ["Any-Name"]),
+    "pattern-name-literal": (["UnicodeSets"], '''import UnicodeSets
+print(try! UnicodeSet(pattern: "[\\\\N{LATIN SMALL LETTER A}-\\\\N{LATIN SMALL LETTER Z}]").count)
+''', []),
     "collation-search": (["Collation", "CollationSearch"], '''import Collation
 import CollationSearch
 let collator = Collator(locale: "de", options: Collator.Options(strength: .primary))

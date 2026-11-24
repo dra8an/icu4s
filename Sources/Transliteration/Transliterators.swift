@@ -211,6 +211,120 @@ final class Normalize: Body, @unchecked Sendable {
     }
 }
 
+/// Any-Name (ICU4C's UnicodeNameTransliterator; decision 177): each character to "\\N{" its extended name "}". With
+/// no names installed (UnicodeNames' CharacterNames.install()), as ICU4C with no name data: like Any-Null.
+final class CharacterToName: Body, @unchecked Sendable {
+    let names: CharacterNameHooks?
+
+    init(_ names: CharacterNameHooks?) { self.names = names }
+
+    override func handle(_ text: inout [UInt32], _ pos: inout Position) {
+        guard let names else { pos.start = pos.limit; return }
+        var cursor = pos.start, limit = pos.limit
+        while cursor < limit {
+            let replacement = Chars.codePoints("\\N{" + names.extendedName(text[cursor]) + "}")
+            text.replaceSubrange(cursor..<(cursor + 1), with: replacement)
+            cursor += replacement.count
+            limit += replacement.count - 1
+        }
+        pos.contextLimit += limit - pos.limit
+        pos.limit = limit
+        pos.start = cursor
+    }
+}
+
+/// Name-Any (ICU4C's NameUnicodeTransliterator; decision 177): "\\N{name}" (white space allowed after the N and around
+/// the brace, runs of white space in the name read as one space) to the character of an extended name; a name that is
+/// not found stays as it is.
+final class NameToCharacter: Body, @unchecked Sendable {
+    let names: CharacterNameHooks?
+    let legal: Set<UInt32>
+    let maxLength: Int
+
+    init(_ names: CharacterNameHooks?) {
+        self.names = names
+        let metrics = names?.nameCharacters()
+        legal = metrics?.characters ?? []
+        maxLength = (metrics?.maxLength ?? 0) + 1   // ICU4C: room for a trailing space
+    }
+
+    override func handle(_ text: inout [UInt32], _ pos: inout Position) {
+        guard let names else { pos.start = pos.limit; return }
+        var cursor = pos.start, limit = pos.limit
+        var lookingForName = false
+        var openPosition = -1
+        var name: [UInt32] = []
+        while cursor < limit {
+            let c = text[cursor]
+            if !lookingForName {
+                // "\\N~{~": a backslash, N, white space, a brace, white space.
+                if c == 0x5C {
+                    openPosition = cursor
+                    var i = cursor + 1
+                    if i < limit && text[i] == 0x4E {
+                        i += 1
+                        while i < limit && Chars.isWhiteSpace(text[i]) { i += 1 }
+                        if i < limit && text[i] == 0x7B {
+                            i += 1
+                            while i < limit && Chars.isWhiteSpace(text[i]) { i += 1 }
+                            if i < limit {
+                                lookingForName = true
+                                name = []
+                                cursor = i
+                                continue
+                            }
+                        }
+                    }
+                }
+                cursor += 1
+                continue
+            }
+            if Chars.isWhiteSpace(c) {
+                if !name.isEmpty && name.last != 0x20 {
+                    name.append(0x20)
+                    if name.count > maxLength { lookingForName = false }
+                }
+                cursor += 1
+                continue
+            }
+            if c == 0x7D {
+                var length = name.count
+                if length > 0 && name[length - 1] == 0x20 { length -= 1 }
+                if name[..<length].allSatisfy({ c in c < 0x80 && PatternInvariant.isInvariant(c) }),
+                   let found = names.codePointOfExtendedName(String(String.UnicodeScalarView(name[..<length].compactMap(Unicode.Scalar.init)))) {
+                    cursor += 1
+                    text.replaceSubrange(openPosition..<cursor, with: [found])
+                    let delta = cursor - openPosition - 1
+                    cursor -= delta
+                    limit -= delta
+                }
+                lookingForName = false
+                openPosition = -1
+                continue
+            }
+            if legal.contains(c) {
+                name.append(c)
+                if name.count >= maxLength { lookingForName = false }
+                cursor += 1
+            } else {
+                // Not a character of names: read it again outside a name.
+                lookingForName = false
+            }
+        }
+        pos.contextLimit += limit - pos.limit
+        pos.limit = limit
+        pos.start = cursor
+    }
+}
+
+/// ICU4C's invariant characters (uinvchar.h).
+enum PatternInvariant {
+    static func isInvariant(_ c: UInt32) -> Bool {
+        (c >= 0x61 && c <= 0x7A) || (c >= 0x41 && c <= 0x5A) || (c >= 0x30 && c <= 0x39) || [0x20, 0x22, 0x25, 0x26, 0x27, 0x28, 0x29, 0x2A,
+         0x2B, 0x2C, 0x2D, 0x2E, 0x2F, 0x3A, 0x3B, 0x3C, 0x3D, 0x3E, 0x3F, 0x5F].contains(c)
+    }
+}
+
 /// The digits of a number in a radix, upper case, at least `minimum` of them (ICU_Utility::appendNumber).
 private func digits(_ n: UInt32, _ radix: UInt32, _ minimum: Int) -> [UInt32] {
     var out: [UInt32] = []

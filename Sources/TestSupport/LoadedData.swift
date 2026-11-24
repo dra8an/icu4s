@@ -19,6 +19,7 @@ import StringPrep
 import Transliteration
 import MessageFormats
 import UnicodeProperties
+import UnicodeNames
 import DatePatterns
 import DataKit
 
@@ -57,7 +58,18 @@ public final class LoadedData: @unchecked Sendable {
     }
 
     /// The full data of the checkout, read once.
-    public static let full: LoadedData = try! LoadedData()
+    /// The full data, with its character names installed (decision 177).
+    public static let full: LoadedData = {
+        let data = try! LoadedData()
+        data.characterNames.install()
+        return data
+    }()
+
+    /// The character names of the data (decision 177).
+    public var characterNames: CharacterNames {
+        let (table, locales) = table("properties/na")
+        return CharacterNames(table, locales, kind: 207, name: "properties/na")
+    }
 
     public var regions: RegionNames { RegionNames(table: UnsafePointer(tables["names/regions"]!), locales: UnsafePointer(list)) }
     public var dateNames: DateNames { DateNames(table: UnsafePointer(tables["dates/names"]!), locales: UnsafePointer(list)) }

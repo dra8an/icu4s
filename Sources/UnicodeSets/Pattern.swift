@@ -152,6 +152,8 @@ struct PatternParser {
             case escaped
             /// A string literal of one code point ("{z}"): an element, also at the end of a range.
             case bracketed
+            /// A named element ("\N{LATIN SMALL LETTER A}", decision 177): an element, also at the end of a range.
+            case named
             /// `value` is the index of the string in `strings`.
             case string
             /// A property query or a variable whose value is a set; `value` is the index in `sets`.
@@ -178,7 +180,7 @@ struct PatternParser {
 
         /// The code point of an element that can be the end of a range.
         var codePoint: UInt32? {
-            guard failure == 0, kind == .literal || kind == .escaped || kind == .bracketed else { return nil }
+            guard failure == 0, kind == .literal || kind == .escaped || kind == .bracketed || kind == .named else { return nil }
             return value
         }
     }
@@ -277,8 +279,11 @@ struct PatternParser {
         if (first == 0x5B || first == 0x5C) && i + 1 < text.count {
             let second = text[i + 1].value
             if first == 0x5C && second == 0x4E {
-                // A named element: ICU4C reads character names, which are not built (question 4).
-                return failed("character names (\\N{...}) are not built", at: i, start: i, end: i + 2)
+                // A named element (decision 177).
+                switch scanNamedElement(at: i) {
+                case .success(let (value, end)): return Token(kind: .named, value: value, start: i, end: end)
+                case .failure(let failure): return failed(failure, start: i, end: min(i + 2, text.count))
+                }
             }
             if (first == 0x5B && second == 0x3A) || (first == 0x5C && (second == 0x70 || second == 0x50)) {
                 return scanPropertyQuery(at: i)
@@ -300,6 +305,55 @@ struct PatternParser {
         default:
             return Token(kind: .literal, value: first, start: i, end: i + 1)
         }
+    }
+
+    /// A named element at "\\N" (ICU4C 80's scanNamedElementBrackets; decision 177): "{name}", or with the code point in
+    /// hexadecimal and the character before it, which must agree ("{0041:A:LATIN CAPITAL LETTER A}"). The name is a
+    /// character name or a name alias (ICU4C's getCharacterByName), in invariant characters.
+    func scanNamedElement(at i: Int) -> Result<(UInt32, Int), PatternFailure> {
+        var j = i + 2
+        guard j < text.count, text[j].value == 0x7B else { return .failure(error("\\N without {", at: i)) }
+        j += 1
+        var start = j
+        var hex: UInt32? = nil, literal: UInt32? = nil
+        while j < text.count {
+            let c = text[j].value
+            j += 1
+            if c == 0x3A {
+                if hex == nil {
+                    guard j - 1 > start else { return .failure(error("\\N{:...} with no code point", at: i)) }
+                    var value: UInt32 = 0
+                    for k in start..<(j - 1) {
+                        guard let digit = hexValue(text[k].value) else { return .failure(error("\\N{...} with a code point that is not hexadecimal", at: i)) }
+                        value = value << 4 + digit
+                        if value > 0x10FFFF { return .failure(error("\\N{...} with a code point above 10FFFF", at: i)) }
+                    }
+                    hex = value
+                } else if literal == nil {
+                    guard j - 1 - start == 1 else { return .failure(error("\\N{...} whose character is not one code point", at: i)) }
+                    literal = text[start].value
+                } else {
+                    return .failure(error("\\N{...} with too many parts", at: i))
+                }
+                start = j
+            } else if c == 0x7D {
+                let name = text[start..<(j - 1)]
+                guard name.allSatisfy({ PatternParser.isInvariant($0.value) }) else { return .failure(error("\\N{...} with a character that is not invariant", at: i)) }
+                guard let names = installedCharacterNames else { return .failure(error("no character names: CharacterNames().install() (module UnicodeNames)", at: i)) }
+                guard let found = names.codePoint(String(String.UnicodeScalarView(name))),
+                      hex == nil || hex == found, literal == nil || literal == found else {
+                    return .failure(error("an unknown character name", at: i))
+                }
+                return .success((found, j))
+            }
+        }
+        return .failure(error("\\N{ without its end", at: i))
+    }
+
+    /// ICU4C's invariant characters (uinvchar.h): the letters, digits, space and " % & ' ( ) * + , - . / : ; < = > ? _.
+    static func isInvariant(_ c: UInt32) -> Bool {
+        (c >= 0x61 && c <= 0x7A) || (c >= 0x41 && c <= 0x5A) || (c >= 0x30 && c <= 0x39) || [0x20, 0x22, 0x25, 0x26, 0x27, 0x28, 0x29, 0x2A,
+         0x2B, 0x2C, 0x2D, 0x2E, 0x2F, 0x3A, 0x3B, 0x3C, 0x3D, 0x3E, 0x3F, 0x5F].contains(c)
     }
 
     /// A variable of the symbol table ("$name", ICU4C's Lexer with symbols and evaluateVariable): a set, or the one
@@ -333,7 +387,7 @@ struct PatternParser {
         // The same element, at the place of the variable; its source is the variable's.
         var token = Token(kind: first.kind, value: first.value, start: start, end: end, sourceLength: source.0, sourceKind: source.1)
         switch first.kind {
-        case .literal, .escaped, .bracketed:
+        case .literal, .escaped, .bracketed, .named:
             return token
         case .string:
             strings.append(inner.strings[Int(first.value)])
@@ -359,12 +413,23 @@ struct PatternParser {
             if value == 0x5C {
                 guard j + 1 < text.count else { break }
                 let after = text[j + 1].value
-                if after == 0x4E { return failed("character names (\\N{...}) are not built", at: j, start: i, end: j + 2) }
-                if after == 0x70 || after == 0x50 { return failed("a property query in a string", at: j, start: i, end: j + 2) }
-                guard let (v, end) = unescape(at: j + 1) else { return failed("a malformed escape", at: j, start: i, end: j + 1) }
-                value = v
-                j = end
-                escaped = true
+                if after == 0x4E {
+                    // A named element in a string literal (decision 177).
+                    switch scanNamedElement(at: j) {
+                    case .success(let (v, end)):
+                        value = v
+                        j = end
+                        escaped = true
+                    case .failure(let failure):
+                        return failed(failure, start: i, end: j + 2)
+                    }
+                } else {
+                    if after == 0x70 || after == 0x50 { return failed("a property query in a string", at: j, start: i, end: j + 2) }
+                    guard let (v, end) = unescape(at: j + 1) else { return failed("a malformed escape", at: j, start: i, end: j + 1) }
+                    value = v
+                    j = end
+                    escaped = true
+                }
             } else {
                 if PatternParser.isWhiteSpace(value) { return failed("white space in a string literal", at: j, start: i, end: j + 1) }
                 j += 1
@@ -488,10 +553,17 @@ struct PatternParser {
             var last = Int64(text[j].value)
             j += 1
             if penultimate == 0x5C {
-                if last == 0x4E { return failed("character names (\\N{...}) are not built", j) }
-                // An escape: skip it whole.
-                guard let (_, end) = unescape(at: penultimatePosition + 1) else { return failed("a malformed escape in a property query", j) }
-                j = end
+                if last == 0x4E {
+                    // A named element in a property query: read and checked, then skipped (ICU4C's scanNamedElementBrackets).
+                    switch scanNamedElement(at: penultimatePosition) {
+                    case .success(let (_, end)): j = end
+                    case .failure(let failure): return self.failed(failure, start: i, end: j)
+                    }
+                } else {
+                    // An escape: skip it whole.
+                    guard let (_, end) = unescape(at: penultimatePosition + 1) else { return failed("a malformed escape in a property query", j) }
+                    j = end
+                }
                 last = -1
             } else if operatorPosition == nil && last == 0x3D {
                 operatorPosition = lastPosition
@@ -675,6 +747,11 @@ struct PatternParser {
                 } else {
                     throw error("an unknown value \(value) of \(name)")
                 }
+            case 0x4005:
+                // Name (decision 177): the character of a name or a name alias (ICU4C's getCharacterByName).
+                guard let names = installedCharacterNames else { throw error("no character names: CharacterNames().install() (module UnicodeNames)") }
+                guard let c = names.codePoint(value) else { throw error("an unknown character name: \(value)") }
+                return UnicodeSet(c...c)
             case numericValue:
                 guard let number = PatternParser.number(value) else { throw error("a numeric value: \(value)") }
                 guard let numbers = properties.numericValues else { throw error("no numeric values in the data") }

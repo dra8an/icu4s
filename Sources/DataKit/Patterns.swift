@@ -5,12 +5,19 @@
 import Core
 import UnicodeProperties
 import UnicodeSets
+import UnicodeNames
 
 extension DataSet {
     /// unicodeset/patterns: the set of each pattern, as a pattern without properties ("<pattern>\t<set>"), keyed by the
     /// hash of the pattern. A pattern that is not valid gets no value (the app's call then fails as before).
     public func resolvedPatterns(_ patterns: [String]) throws -> Table {
         let source = try propertySource()
+        // \N{...} in a literal pattern: the names of the pack (decision 177); the app needs none.
+        if let names = tables["properties/na"]?.entries["und"]?[0] {
+            let buffer = UnsafeMutableRawBufferPointer.allocate(byteCount: names.count, alignment: 16)
+            buffer.copyBytes(from: names)
+            CharacterNames(UnsafeRawBufferPointer(buffer)).install()
+        }
         var root: [Int: [UInt8]] = [:]
         for pattern in patterns {
             guard let set = try? UnicodeSet(pattern: pattern, properties: source) else { continue }

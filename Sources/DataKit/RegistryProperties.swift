@@ -111,6 +111,7 @@ extension Registry {
         ("properties/scx", 204, "scx", 28672),
         ("properties/names", 205, "names", -1),
         ("properties/age", 206, "age", 16384),
+        ("properties/na", 207, "charnames", 16389),
     ]
 
     static var propertyKindCodes: [String: Int] { Dictionary(uniqueKeysWithValues: propertyKinds.map { ($0.kind, $0.code) }) }

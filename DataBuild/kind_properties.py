@@ -16,6 +16,17 @@ Values:
           then u32 (first code point << 11 | value) for each range.
   nv      a CompactTrie of 1 + the index of the value, then the values as float64 (u32 count first).
   scx     a CompactTrie of (offset << 8 | count) into its buffer of 16-bit script codes.
+  charnames  the character names (properties/na, decision 177), from Scripts/get-icu-names.sh (work/icu-names/names.txt,
+          ICU4C's u_charName): u32 count of words, u32 offset of every 16th word in the word bytes, u32 length of the word
+          bytes and the words (u8 length, ASCII); u32 count of groups and for each (u32 code point >> 5, u32 offset in the group bytes);
+          u32 length of the group bytes and the groups: u32 the bits of the 32 code points that have a name, then for
+          each of them u8 the length of its tokens and the tokens (a word's number < 0xC0 in 1 byte, else 0xC0 | high,
+          low; the word "-" is a hyphen with no spaces, the other words are joined by spaces); u32 count of aliases and
+          for each (u32 code point, u8 length, the bytes), padded to 4; u32 count of ranges of code points with no name
+          whose label has another category than the reader's rule (assigned, with no name in ICU4C's data) and for each
+          (u32 first, u32 last, u32 the category: ICU4C's charCatNames); u32 count of algorithmic ranges and for each
+          (u32 first, u32 last, u8 type 0: the prefix and the code point in hexadecimal, 1: a Hangul syllable, u8 count of
+          hexadecimal digits, u8 length of the prefix, the prefix), padded to 4.
   names   lines of UTF-8 text: "P\\t<UProperty>\\t<names>" and "V\\t<UProperty>\\t<value>\\t<names>"; names are ICU4C's
           aliases, short name first, separated by "|".
 """
@@ -65,7 +76,107 @@ def read_export(path=EXPORT):
         elif kind == "value":
             names.append("V\t%s\t%s\t%s" % (fields[1], fields[2], fields[3]))
     result["properties/names"] = ("names", -1, "names", "\n".join(names) + "\n")
+    # The character names (decision 177): ICU4C's UCHAR_NAME, from work/icu-names/names.txt.
+    result["properties/na"] = ("charnames", 0x4005, "na|Name", None)
     return result
+
+
+NAMES_EXPORT = "work/icu-names/names.txt"
+# ICU4C's categories of the labels of code points with no name (unames.cpp charCatNames), in its order.
+CATEGORY_LABELS = ["unassigned", "uppercase letter", "lowercase letter", "titlecase letter", "modifier letter", "other letter",
+                   "non spacing mark", "enclosing mark", "combining spacing mark", "decimal digit number", "letter number",
+                   "other number", "space separator", "line separator", "paragraph separator", "control", "format",
+                   "private use area", "surrogate", "dash punctuation", "start punctuation", "end punctuation",
+                   "connector punctuation", "other punctuation", "math symbol", "currency symbol", "modifier symbol",
+                   "other symbol", "initial punctuation", "final punctuation", "noncharacter", "lead surrogate", "trail surrogate"]
+ALGORITHMIC_PREFIXES = ("CJK UNIFIED IDEOGRAPH-", "CJK COMPATIBILITY IDEOGRAPH-", "EGYPTIAN HIEROGLYPH-", "TANGUT IDEOGRAPH-",
+                        "KHITAN SMALL SCRIPT CHARACTER-", "NUSHU CHARACTER-")
+
+
+def names_bytes(path=NAMES_EXPORT):
+    """The value of properties/na (see "charnames" above)."""
+    import re
+    names, aliases, algorithmic, labels = {}, {}, [], []   # algorithmic: [first, last, type, digits, prefix]
+    for line in open(path, encoding="utf-8"):
+        fields = line.rstrip("\n").split("\t")
+        cp, name, alias = fields[:3]
+        c = int(cp, 16)
+        if len(fields) > 3:
+            # A code point with no name and the category of its label (its ranges: labels).
+            category = CATEGORY_LABELS.index(fields[3])
+            if labels and labels[-1][1] == c - 1 and labels[-1][2] == category:
+                labels[-1][1] = c
+            else:
+                labels.append([c, c, category])
+            continue
+        if alias:
+            aliases[c] = alias
+        if not name:
+            continue
+        prefix = next((p for p in ALGORITHMIC_PREFIXES if name.startswith(p) and name[len(p):] == "%04X" % c), None)
+        if prefix is not None or name.startswith("HANGUL SYLLABLE "):
+            kind, digits = (1, 0) if prefix is None else (0, len(name) - len(prefix))
+            prefix = prefix or "HANGUL SYLLABLE "
+            if algorithmic and algorithmic[-1][1] == c - 1 and algorithmic[-1][2:] == [kind, digits, prefix]:
+                algorithmic[-1][1] = c
+            else:
+                algorithmic.append([c, c, kind, digits, prefix])
+            continue
+        names[c] = name
+
+    def tokens(name):
+        # Words split at spaces, and at hyphens between letters or digits ("-" between 2 tokens); a word that starts or
+        # ends with a hyphen ("-UM") stays whole.
+        out = []
+        for space_word in name.split(" "):
+            assert space_word and space_word != "-", name
+            whole = space_word.startswith("-") or space_word.endswith("-") or "--" in space_word
+            for i, part in enumerate([space_word] if whole else space_word.split("-")):
+                if i:
+                    out.append("-")
+                out.append(part)
+        return out
+
+    # Spaces are implicit between words; "-" joins 2 words with no spaces.
+    from collections import Counter
+    counts = Counter(t for name in names.values() for t in tokens(name))
+    words = [w for w, _ in counts.most_common()]
+    number = {w: i for i, w in enumerate(words)}
+    assert len(words) <= 0x3FFF
+    word_bytes, offsets = b"", []
+    for i, w in enumerate(words):
+        if i % 16 == 0:
+            offsets.append(len(word_bytes))
+        assert len(w) < 256
+        word_bytes += bytes([len(w)]) + w.encode("ascii")
+    out = struct.pack("<I", len(words)) + b"".join(struct.pack("<I", o) for o in offsets) + struct.pack("<I", len(word_bytes)) + word_bytes
+    out += b"\0" * (-len(out) % 4)
+    groups, group_bytes = [], b""
+    for group in sorted(set(c >> 5 for c in names)):
+        groups.append((group, len(group_bytes)))
+        bits, body = 0, b""
+        for k in range(32):
+            c = group << 5 | k
+            if c in names:
+                bits |= 1 << k
+                encoded = b""
+                for t in tokens(names[c]):
+                    i = number[t]
+                    encoded += bytes([i]) if i < 0xC0 else bytes([0xC0 | (i >> 8), i & 0xFF])
+                assert len(encoded) < 256, names[c]
+                body += bytes([len(encoded)]) + encoded
+        group_bytes += struct.pack("<I", bits) + body
+        group_bytes += b"\0" * (-len(group_bytes) % 4)
+    out += struct.pack("<I", len(groups)) + b"".join(struct.pack("<2I", g, o) for g, o in groups) + struct.pack("<I", len(group_bytes)) + group_bytes
+    alias_bytes = b"".join(struct.pack("<IB", c, len(a)) + a.encode("ascii") for c, a in sorted(aliases.items()))
+    out += struct.pack("<I", len(aliases)) + alias_bytes
+    out += b"\0" * (-len(out) % 4)
+    out += struct.pack("<I", len(labels)) + b"".join(struct.pack("<3I", first, last, category) for first, last, category in labels)
+    out += struct.pack("<I", len(algorithmic))
+    for first, last, kind, digits, prefix in algorithmic:
+        out += struct.pack("<2I3B", first, last, kind, digits, len(prefix)) + prefix.encode("ascii")
+        out += b"\0" * (-len(out) % 4)
+    return out
 
 
 def property_list():
@@ -109,6 +220,8 @@ def value_bytes(type_, payload):
             assert len(text) < 256
             out += bytes([len(text)]) + text
         return out
+    if type_ == "charnames":
+        return names_bytes()
     if type_ == "age":
         values = {}
         for start, end, value in ranges(payload):
@@ -346,6 +459,7 @@ def module_swift():
         out.append("}")
     # The types of the values are C enums of Sources/CData/include/PropertyValues.h (decision 146). The other properties
     # are made with init(), as the other modules' types (decisions 112, 151).
+    # The character names' init is in the module UnicodeNames (decision 177).
     extra = {r[2]: r for r in rows if r[2] in ("numeric", "scx", "names", "age")}
     for type_, result, convenience in [("numeric", "NumericValues", ""), ("scx", "ScriptExtensions", ""), ("names", "PropertyNames", "convenience "), ("age", "CharacterAges", "")]:
         code, kind, _, number, long_name, _ = extra[type_]
@@ -362,11 +476,14 @@ def module_swift():
         out.append('        %d: (%d, "%s", "%s"),' % (code, number, kind, type_))
     out += ["    ]", "}"]
     out += ["", "extension PropertySource {",
-            "    /// Every property of the data: an app that calls this ships all of them (about 509 KB).",
+            "    /// Every property of the data but the character names (properties/na, 338 KB, decision 177): an app that",
+            "    /// calls this ships all of them (about 509 KB).",
             "    public static var all: PropertySource {",
             "        @_alwaysEmitIntoClient get {",
             "            PropertySource(["]
     for code, kind, type_, number, long_name, _ in rows:
+        if type_ == "charnames":
+            continue
         out.append('                (%d, %d, "%s", "%s", %s.table.table, %s.table.locales),' % (number, code, kind, type_, type_name(long_name), type_name(long_name)))
     out += ["            ])", "        }", "    }", "}"]
     return "\n".join(out) + "\n"

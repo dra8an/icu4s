@@ -1,0 +1,17 @@
+# The bytes of each module in the app (the sizes of its symbols in the linker's map, by object file)
+# reference
+Core	65652
+BenchICUData	5994
+other	2764
+Bench	528
+# translit-greek
+BenchICUData	180934
+Transliteration	179676
+UnicodeProperties	72504
+Core	65668
+UnicodeSets	64204
+Normalization	32063
+CaseMapping	21598
+Segmentation	16652
+other	7840
+Bench	897

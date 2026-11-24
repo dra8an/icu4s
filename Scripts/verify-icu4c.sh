@@ -789,10 +789,17 @@ python3 -I -B Verification/compare_bidi.py $W/bidi-swift.txt $W/bidi-icu.txt --s
 properties() {
 oracle icu_properties.cpp "$ICUUC"
 {
-echo "== properties: every code point in each of $(grep -cv '^#' DataBuild/properties.tsv) property kinds (DataBuild/properties.tsv) but the names =="
+echo "== properties: every code point in each of $(grep -cv '^#' DataBuild/properties.tsv) property kinds (DataBuild/properties.tsv) but the names of properties and of characters =="
 $VERIFY properties > $W/properties-swift.txt
-grep -v '^#' DataBuild/properties.tsv | awk -F'\t' '$3 != "names" {print $3 "\t" $4}' | icu $W/icu_properties > $W/properties-icu.txt
+grep -v '^#' DataBuild/properties.tsv | awk -F'\t' '$3 != "names" && $3 != "charnames" {print $3 "\t" $4}' | icu $W/icu_properties > $W/properties-icu.txt
 python3 -I -B Verification/compare_lines.py $W/properties-swift.txt $W/properties-icu.txt --show 10
+# The character names (decision 177): every code point's name, alias and extended name, and the lookup of each of them
+# and of a loose form (Verification/oracle/icu_names.cpp).
+oracle icu_names.cpp "$ICUUC"
+echo "== properties: the character names of every code point (name, alias, extended name, 4 lookups) =="
+$VERIFY names > $W/names-swift.txt
+icu $W/icu_names > $W/names-icu.txt
+python3 -I -B Verification/compare_exact.py $W/names-swift.txt $W/names-icu.txt --show 10
 } | tee Verification/results/properties.txt
 }
 

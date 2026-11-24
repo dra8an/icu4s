@@ -528,48 +528,17 @@ compared: 60000 lines. The same: 59916. Different: 84
     ICU4C:  2997	auto	0-16:1,16-19:0	1 1 1 1 1 1 1 1 1 2 1 1 1 1 1 1 2 2 0	15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0 16 17 18
 
 ######## properties
-== properties: every code point in each of 107 property kinds (DataBuild/properties.tsv) but the names ==
+== properties: every code point in each of 108 property kinds (DataBuild/properties.tsv) but the names of properties and of characters ==
 compared: 106 (locales: 106). The same: 106. Different: 0
+== properties: the character names of every code point (name, alias, extended name, 4 lookups) ==
+compared: 1114112 lines. The same: 1114112. Different: 0
 
 ######## unicodeset
 == unicodeset: the pattern, ranges and strings of 5012 patterns (Verification/unicodeset-patterns.txt and every property and value) ==
-compared: 5012 lines. The same: 4983. Different: 29
-    input:  [\N{ latin small letter  a  }[:name= latin small letter z:]]
-    ours:   4586	error
-    ICU4C:  4586	[az]|61-61,7A-7A|
+compared: 5012 lines. The same: 5011. Different: 1
     input:  [a\U00020001\U00020400{ab}{b\uD840}{\uDC00a}]
     ours:   4754	error
     ICU4C:  4754	[a𠀁𠐀{ab}{b\uD840}{\uDC00a}]|61-61,20001-20001,20400-20400|61 62,62 D840,DC00 61
-    input:  [\N{ latin small letter a }]
-    ours:   4838	error
-    ICU4C:  4838	[a]|61-61|
-    input:  [ \N{LATIN CAPITAL LETTER Z}eichenmenge ]
-    ours:   4850	error
-    ICU4C:  4850	[Zceg-imn]|5A-5A,63-63,65-65,67-69,6D-6E|
-    input:  [ {\N{LATIN CAPITAL LETTER Z}eichenkette} ]
-    ours:   4852	error
-    ICU4C:  4852	[{Zeichenkette}]||5A 65 69 63 68 65 6E 6B 65 74 74 65
-    input:  [ \N{LATIN CAPITAL LETTER A} - \N{LATIN CAPITAL LETTER Z} ]
-    ours:   4854	error
-    ICU4C:  4854	[A-Z]|41-5A|
-    input:  [ \N{41:A:LATIN CAPITAL LETTER A} - \N{005A:LATIN CAPITAL LETTER Z} ]
-    ours:   4856	error
-    ICU4C:  4856	[A-Z]|41-5A|
-    input:  [ \N{0001226D:𒉭:CUNEIFORM SIGN NUNUZ} ]
-    ours:   4857	error
-    ICU4C:  4857	[𒉭]|1226D-1226D|
-    input:  [ {\N{1202D:CUNEIFORM SIGN AN}\N{12240:𒉀:CUNEIFORM SIGN NAGA}} ]
-    ours:   4859	error
-    ICU4C:  4859	[{𒀭𒉀}]||1202D 12240
-    input:  [ \N{20: :SPACE} ]
-    ours:   4861	error
-    ICU4C:  4861	[\ ]|20-20|
-    input:  [ \N{BED:TAMIL DIGIT SEVEN} ]
-    ours:   4863	error
-    ICU4C:  4863	[௭]|BED-BED|
-    input:  [ \N{BED} ]
-    ours:   4865	error
-    ICU4C:  4865	[🛏]|1F6CF-1F6CF|
 
 ######## idna
 == idna: 6394 texts (the sources of IdnaTestV2.txt), 4 functions, 5 sets of options ==
@@ -654,25 +623,25 @@ compared: 106000 lines. The same: 105904. Different: 96
 compared: 2979648 lines. The same: 2979648. Different: 0
 
 ######## translit
-== translit: 758 transliterators, forward and reverse, on 30 texts (Verification/translit-texts.txt) ==
-compared: 45480 lines. The same: 45304. Different: 176
+== translit: 758 transliterators, forward and reverse, on 31 texts (Verification/translit-texts.txt) ==
+compared: 46996 lines. The same: 46940. Different: 56
     ours:   Any-Any	12	සිංහල භාෂාව; p̣hās̄ʹāthịy s̄wạs̄dīkhrạb krungthephmh̄ānkhr; ພາສາລາວ; ភាសាខ្មែរ; myanmarbharsar; བོད་སྐད་
     ICU4C:  Any-Any	12	සිංහල භාෂාව; p̣hās̄ʹā thịy s̄wạs̄dī khrạb krungthephmh̄ānkhr; ພາສາລາວ; ភាសាខ្មែរ; myanmarbharsar; བོད་སྐད་
     ours:   Any-Latin	12	සිංහල භාෂාව; p̣hās̄ʹāthịy s̄wạs̄dīkhrạb krungthephmh̄ānkhr; ພາສາລາວ; ភាសាខ្មែរ; myanmarbharsar; བོད་སྐད་
     ICU4C:  Any-Latin	12	සිංහල භාෂාව; p̣hās̄ʹā thịy s̄wạs̄dī khrạb krungthephmh̄ānkhr; ພາສາລາວ; ភាសាខ្មែរ; myanmarbharsar; བོད་སྐད་
     ours:   Any-Latn	12	සිංහල භාෂාව; p̣hās̄ʹāthịy s̄wạs̄dīkhrạb krungthephmh̄ānkhr; ພາສາລາວ; ភាសាខ្មែរ; myanmarbharsar; བོད་སྐད་
     ICU4C:  Any-Latn	12	සිංහල භාෂාව; p̣hās̄ʹā thịy s̄wạs̄dī khrạb krungthephmh̄ānkhr; ພາສາລາວ; ភាសាខ្មែរ; myanmarbharsar; བོད་སྐད་
-    ours:   Any-Name	1	U_INVALID_ID
-    ICU4C:  Any-Name	1	\N{LATIN CAPITAL LETTER H}\N{LATIN SMALL LETTER E}\N{LATIN SMALL LETTER L}\N{LATIN SMALL LETTER L}\N{LATIN SMALL LETTER O}\N{COMMA}\N{SPACE}\N{LATIN CAPITAL LETTER W}\N{LATIN SMALL LETTER O}\N{LATIN SMALL LETTER R}\N{LATIN SMALL LETTER L}\N{LATIN SMALL LETTER D}\N{EXCLAMATION MARK}\N{SPAC
-    ours:   Any-Name	2	U_INVALID_ID
-    ICU4C:  Any-Name	2	\N{LATIN CAPITAL LETTER A WITH RING ABOVE}\N{LATIN SMALL LETTER N}\N{LATIN SMALL LETTER G}\N{LATIN SMALL LETTER S}\N{LATIN SMALL LETTER T}\N{LATIN SMALL LETTER R}\N{LATIN SMALL LETTER O WITH DIAERESIS}\N{LATIN SMALL LETTER M}\N{SPACE}\N{LATIN SMALL LETTER F}\N{LATIN SMALL LETTER A}\N{LATI
-    ours:   Any-Name	3	U_INVALID_ID
-    ICU4C:  Any-Name	3	\N{LATIN CAPITAL LETTER T}\N{LATIN SMALL LETTER H}\N{LATIN SMALL LETTER E}\N{SPACE}\N{LATIN SMALL LETTER Q}\N{LATIN SMALL LETTER U}\N{LATIN SMALL LETTER I}\N{LATIN SMALL LETTER C}\N{LATIN SMALL LETTER K}\N{SPACE}\N{LATIN SMALL LETTER B}\N{LATIN SMALL LETTER R}\N{LATIN SMALL LETTER O}\N{LA
-    ours:   Any-Name	4	U_INVALID_ID
-    ICU4C:  Any-Name	4	\N{GREEK CAPITAL LETTER OMICRON WITH PSILI}\N{GREEK SMALL LETTER LAMDA}\N{GREEK SMALL LETTER IOTA WITH TONOS}\N{GREEK SMALL LETTER GAMMA}\N{GREEK SMALL LETTER OMICRON}\N{GREEK SMALL LETTER IOTA}\N{SPACE}\N{GREEK SMALL LETTER EPSILON WITH PSILI AND OXIA}\N{GREEK SMALL LETTER MU}\N{GREEK SM
-    ours:   Any-Name	5	U_INVALID_ID
-    ICU4C:  Any-Name	5	\N{GREEK CAPITAL LETTER EPSILON}\N{GREEK SMALL LETTER LAMDA}\N{GREEK SMALL LETTER LAMDA}\N{GREEK SMALL LETTER ETA}\N{GREEK SMALL LETTER NU}\N{GREEK SMALL LETTER IOTA}\N{GREEK SMALL LETTER KAPPA}\N{GREEK SMALL LETTER ALPHA WITH TONOS}\N{COLON}\N{SPACE}\N{GREEK CAPITAL LETTER ALPHA}\N{GREEK
-    ours:   Any-Name	6	U_INVALID_ID
-    ICU4C:  Any-Name	6	\N{CYRILLIC CAPITAL LETTER EM}\N{CYRILLIC SMALL LETTER O}\N{CYRILLIC SMALL LETTER ES}\N{CYRILLIC SMALL LETTER KA}\N{CYRILLIC SMALL LETTER VE}\N{CYRILLIC SMALL LETTER A}\N{COMMA}\N{SPACE}\N{CYRILLIC CAPITAL LETTER ES}\N{CYRILLIC SMALL LETTER A}\N{CYRILLIC SMALL LETTER EN}\N{CYRILLIC SMALL 
-    ours:   Any-Name	7	U_INVALID_ID
-    ICU4C:  Any-Name	7	\N{CYRILLIC CAPITAL LETTER EM}\N{CYRILLIC SMALL LETTER A}\N{CYRILLIC SMALL LETTER KA}\N{CYRILLIC SMALL LETTER IE}\N{CYRILLIC SMALL LETTER DE}\N{CYRILLIC SMALL LETTER O}\N{CYRILLIC SMALL LETTER EN}\N{CYRILLIC SMALL LETTER I}\N{CYRILLIC SMALL LETTER JE}\N{CYRILLIC SMALL LETTER A}\N{COMMA}\N
+    ours:   Any-am_Latn/BGN	12	සිංහල භාෂාව; p̣hās̄ʹāthịy s̄wạs̄dīkhrạb krungthephmh̄ānkhr; ພາສາລາວ; ភាសាខ្មែរ; myanmarbharsar; བོད་སྐད་
+    ICU4C:  Any-am_Latn/BGN	12	සිංහල භාෂාව; p̣hās̄ʹā thịy s̄wạs̄dī khrạb krungthephmh̄ānkhr; ພາສາລາວ; ភាសាខ្មែរ; myanmarbharsar; བོད་སྐད་
+    ours:   Any-ar_Latn/BGN	12	සිංහල භාෂාව; p̣hās̄ʹāthịy s̄wạs̄dīkhrạb krungthephmh̄ānkhr; ພາສາລາວ; ភាសាខ្មែរ; myanmarbharsar; བོད་སྐད་
+    ICU4C:  Any-ar_Latn/BGN	12	සිංහල භාෂාව; p̣hās̄ʹā thịy s̄wạs̄dī khrạb krungthephmh̄ānkhr; ພາສາລາວ; ភាសាខ្មែរ; myanmarbharsar; བོད་སྐད་
+    ours:   Any-az/BGN	12	සිංහල භාෂාව; p̣hās̄ʹāthịy s̄wạs̄dīkhrạb krungthephmh̄ānkhr; ພາສາລາວ; ភាសាខ្មែរ; myanmarbharsar; བོད་སྐད་
+    ICU4C:  Any-az/BGN	12	සිංහල භාෂාව; p̣hās̄ʹā thịy s̄wạs̄dī khrạb krungthephmh̄ānkhr; ພາສາລາວ; ភាសាខ្មែរ; myanmarbharsar; བོད་སྐད་
+    ours:   Any-be_Latn/BGN	12	සිංහල භාෂාව; p̣hās̄ʹāthịy s̄wạs̄dīkhrạb krungthephmh̄ānkhr; ພາສາລາວ; ភាសាខ្មែរ; myanmarbharsar; བོད་སྐད་
+    ICU4C:  Any-be_Latn/BGN	12	සිංහල භාෂාව; p̣hās̄ʹā thịy s̄wạs̄dī khrạb krungthephmh̄ānkhr; ພາສາລາວ; ភាសាខ្មែរ; myanmarbharsar; བོད་སྐད་
+    ours:   Any-bg_Latn/BGN	12	සිංහල භාෂාව; p̣hās̄ʹāthịy s̄wạs̄dīkhrạb krungthephmh̄ānkhr; ພາສາລາວ; ភាសាខ្មែរ; myanmarbharsar; བོད་སྐད་
+    ICU4C:  Any-bg_Latn/BGN	12	සිංහල භාෂාව; p̣hās̄ʹā thịy s̄wạs̄dī khrạb krungthephmh̄ānkhr; ພາສາລາວ; ភាសាខ្មែរ; myanmarbharsar; བོད་སྐད་
+    ours:   Any-byn_Latn/Tekie_Alibekit	12	සිංහල භාෂාව; p̣hās̄ʹāthịy s̄wạs̄dīkhrạb krungthephmh̄ānkhr; ພາສາລາວ; ភាសាខ្មែរ; myanmarbharsar; བོད་སྐད་
+    ICU4C:  Any-byn_Latn/Tekie_Alibekit	12	සිංහල භාෂාව; p̣hās̄ʹā thịy s̄wạs̄dī khrạb krungthephmh̄ānkhr; ພາສາລາວ; ភាសាខ្មែរ; myanmarbharsar; བོད་སྐད་
+    ours:   Any-byn_Latn/Xaleget	12	සිංහල භාෂාව; p̣hās̄ʹāthịy s̄wạs̄dīkhrạb krungthephmh̄ānkhr; ພາສາລາວ; ភាសាខ្មែរ; myanmarbharsar; བོད་སྐད་
+    ICU4C:  Any-byn_Latn/Xaleget	12	සිංහල භාෂාව; p̣hās̄ʹā thịy s̄wạs̄dī khrạb krungthephmh̄ānkhr; ພາສາລາວ; ភាសាខ្មែរ; myanmarbharsar; བོད་སྐད་

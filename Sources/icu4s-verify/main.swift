@@ -23,6 +23,7 @@ import StringPrep
 import Transliteration
 import MessageFormats
 import UnicodeProperties
+import UnicodeNames
 import UnicodeSets
 import DataKit
 import Plurals
@@ -388,7 +389,8 @@ case "properties":
     // Every Unicode property of the module UnicodeProperties, code point by code point, as ranges (see
     // Verification/oracle/icu_properties.cpp): "<UProperty>\t<start-end:value,...>"; numeric values as the bits of the
     // double in hexadecimal; script extensions as the scripts.
-    for (kind, code, type, property) in Registry.propertyKinds where type != "names" {
+    // Not the names of properties, nor the character names (decision 177: "icu4s-verify names").
+    for (kind, code, type, property) in Registry.propertyKinds where type != "names" && type != "charnames" {
         let (table, list) = data.table(kind)
         var value: (UInt32) -> String
         switch type {
@@ -914,6 +916,22 @@ case "segment":
         }
         print(out, terminator: "")
     }
+
+case "names":
+    // icu4s-verify names: the character names of every code point (decision 177), as Verification/oracle/icu_names.cpp.
+    let names = data.characterNames
+    func lookup(_ name: String) -> String {
+        name.isEmpty ? "" : names.codePoint(named: name).map { String($0, radix: 16, uppercase: true) } ?? "-"
+    }
+    var out = ""
+    for c in UInt32(0)...0x10FFFF {
+        let name = names.name(of: c) ?? "", alias = Unicode.Scalar(c).flatMap { names.nameAlias(of: $0) } ?? ""
+        let extended = names.extendedName(of: c)
+        let loose = String(name.map { $0 == " " ? "_" : Character($0.lowercased()) })
+        out += "\(String(c, radix: 16, uppercase: true))\t\(name)\t\(alias)\t\(extended)\t\(lookup(name))\t\(lookup(alias))\t\(lookup(extended))\t\(lookup(loose))\n"
+        if out.utf8.count > 1 << 20 { print(out, terminator: ""); out = "" }
+    }
+    print(out, terminator: "")
 
 case "bench":
     // icu4s-verify bench <strings file> <texts file>: the speed of the operations of Verification/oracle/icu_bench.cpp

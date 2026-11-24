@@ -8,6 +8,33 @@ import Core
 internal import Synchronization
 
 /// The bytes of the root value of a property kind.
+/// The character names for UnicodeSets and Transliteration (decision 177), set by UnicodeNames' `CharacterNames.install()`:
+/// closures, so that a module that reads names through them does not carry the names' code.
+package struct CharacterNameHooks: Sendable {
+    package let codePoint: @Sendable (String) -> UInt32?
+    package let codePointOfExtendedName: @Sendable (String) -> UInt32?
+    package let extendedName: @Sendable (UInt32) -> String
+    package let nameCharacters: @Sendable () -> (characters: Set<UInt32>, maxLength: Int)
+
+    package init(codePoint: @escaping @Sendable (String) -> UInt32?, codePointOfExtendedName: @escaping @Sendable (String) -> UInt32?,
+                 extendedName: @escaping @Sendable (UInt32) -> String, nameCharacters: @escaping @Sendable () -> (characters: Set<UInt32>, maxLength: Int)) {
+        (self.codePoint, self.codePointOfExtendedName, self.extendedName, self.nameCharacters) = (codePoint, codePointOfExtendedName, extendedName, nameCharacters)
+    }
+}
+
+private let characterNameHooks = Mutex<CharacterNameHooks?>(nil)
+
+/// The installed character names, nil when none.
+package var installedCharacterNames: CharacterNameHooks? { characterNameHooks.withLock { $0 } }
+
+/// Installs character names (UnicodeNames' CharacterNames.install()).
+package func installCharacterNames(_ hooks: CharacterNameHooks) { characterNameHooks.withLock { $0 = hooks } }
+
+/// The value of root of a property kind (for UnicodeNames).
+package func propertyValue(_ table: UnsafePointer<UInt8>, _ locales: UnsafePointer<UInt8>, kind: Int, name: String) -> UnsafeRawBufferPointer {
+    rootValue(table, locales, kind: kind, name: name)
+}
+
 func rootValue(_ table: UnsafePointer<UInt8>, _ locales: UnsafePointer<UInt8>, kind: Int, name: String) -> UnsafeRawBufferPointer {
     let reader = TableReader(table: table, locales: locales, kind: kind, name: name)
     guard let root = reader.locales.locale("und".utf8), let reference = reader.reference(locale: root, key: 0) else {

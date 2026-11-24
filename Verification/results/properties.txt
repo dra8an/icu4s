@@ -1,2 +1,4 @@
-== properties: every code point in each of 107 property kinds (DataBuild/properties.tsv) but the names ==
+== properties: every code point in each of 108 property kinds (DataBuild/properties.tsv) but the names of properties and of characters ==
 compared: 106 (locales: 106). The same: 106. Different: 0
+== properties: the character names of every code point (name, alias, extended name, 4 lookups) ==
+compared: 1114112 lines. The same: 1114112. Different: 0

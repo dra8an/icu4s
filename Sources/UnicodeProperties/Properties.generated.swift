@@ -111,6 +111,7 @@ extension PropertyNumericValue: @unchecked @retroactive Sendable {}
 extension PropertyScriptExtensions: @unchecked @retroactive Sendable {}
 extension PropertyNameData: @unchecked @retroactive Sendable {}
 extension PropertyAge: @unchecked @retroactive Sendable {}
+extension PropertyName: @unchecked @retroactive Sendable {}
 
 /// The binary properties of ICU4C (u_hasBinaryProperty): the code points that have the property.
 public enum BinaryProperty {
@@ -461,11 +462,13 @@ extension PropertySource {
         204: (28672, "properties/scx", "scx"),
         205: (-1, "properties/names", "names"),
         206: (16384, "properties/age", "age"),
+        207: (16389, "properties/na", "charnames"),
     ]
 }
 
 extension PropertySource {
-    /// Every property of the data: an app that calls this ships all of them (about 509 KB).
+    /// Every property of the data but the character names (properties/na, 338 KB, decision 177): an app that
+    /// calls this ships all of them (about 509 KB).
     public static var all: PropertySource {
         @_alwaysEmitIntoClient get {
             PropertySource([

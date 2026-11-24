@@ -160,7 +160,7 @@ Contractions-before-a-Hangul-syllable-2026-11-21.md).
 
 ## Transliteration (decision 142)
 
-`Scripts/verify-icu4c.sh translit` (every transliterator of ICU4C, both directions, on 30 texts): 176 of 45,480 lines differ (266 before FCD and FCC, decision 171). 120 are the transliterators that are not built (Name-Any and Any-Name both ways: icu4s has no character names yet). 56 are the Thai text: Thai-Latin puts a space between Thai words with ICU4C's dictionary of word breaks (Any-BreakInternal); icu4s's word breaks have no dictionaries (decision 125), so its Thai words are not separated ("p̣hās̄ʹāthịy" for ICU4C's "p̣hās̄ʹā thịy").
+`Scripts/verify-icu4c.sh translit` (every transliterator of ICU4C, both directions, on 30 texts): 56 of 46,996 lines differ (266 before FCD and FCC, decision 171, and the character names, decision 177): only the Thai text below. 56 are the Thai text: Thai-Latin puts a space between Thai words with ICU4C's dictionary of word breaks (Any-BreakInternal); icu4s's word breaks have no dictionaries (decision 125), so its Thai words are not separated ("p̣hās̄ʹāthịy" for ICU4C's "p̣hās̄ʹā thịy").
 
 The likely scripts in the data have the languages of the Latin script only when CLDR has their locale or an identifier names them; ICU4C knows all of CLDR's likely subtags. A spec of another such language ("xx-Latin") then has no script in icu4s, and the Latin script in ICU4C.
 

@@ -30,3 +30,4 @@ Numbers: 0123456789 ٠١٢٣٤٥٦٧٨٩ ۰۱۲۳۴۵۶۷۸۹ ०१२३४५
 Case: ǅungla İı ΣΑΣ ΌΣΟΣ ﬃ ŉ ǰ ΐ Ꭰ ꭰ Ⓐ ⓐ Ǳ ǲ ǳ ẞß Ϊ́ ﬀ ﬗ
 ma1ma2ma3 hao3 zhong1guo2 lu:4 nu:e3; Tone: mā má mǎ mà ma ā á ǎ à
 Ⲥⲁϩⲓⲇⲓⲕ; 𐎠𐎡𐎢; ꯃꯤꯇꯩ; ᥖᥭᥰ; ᦑᦟᧂ; ꕙꔤ; ᮞᮥᮔ᮪ᮓ; ꤊꤢꤛ; Ꭶ ᏍᏆᏂ
+Names: \N{LATIN SMALL LETTER A}\N{ latin small letter  b }x\N{<control-0009>}\N{BOGUS NAME}\N{CJK UNIFIED IDEOGRAPH-4E00}\N {HANGUL SYLLABLE GAG}\N{LATIN SMALL LETTER Q}
