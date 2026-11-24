@@ -17,10 +17,21 @@ for M in $MODULES; do
     cp $GRAPHS/$M.symbols.json $D/
     cp $GRAPHS/$M@*.symbols.json $D/ 2>/dev/null || true
     # Not the C symbols of the data (icu4s_*: the anchors that the data tool reads), which an app never calls.
-    python3 -I -B - $D/*.json <<'PYFILTER'
-import json, sys
-for path in sys.argv[1:]:
+    python3 -I -B - $GRAPHS $D/*.json <<'PYFILTER'
+import glob, json, sys
+# The comments of every module of the package, by the symbol's precise identifier: a module's graph has the symbols
+# that it re-exports (Dates: CalendarCore's PlainDate, the calendars of CalendarComplex) without their comments, which
+# are in the graph of the module that declares them (found 2026-11-24: Dates showed 2% though PlainDate has a comment).
+comments = {}
+for other in glob.glob(sys.argv[1] + "/*.symbols.json"):
+    for symbol in json.load(open(other))["symbols"]:
+        if symbol.get("docComment"):
+            comments.setdefault(symbol["identifier"]["precise"], symbol["docComment"])
+for path in sys.argv[2:]:
     graph = json.load(open(path))
+    for symbol in graph["symbols"]:
+        if not symbol.get("docComment") and symbol["identifier"]["precise"] in comments:
+            symbol["docComment"] = comments[symbol["identifier"]["precise"]]
     gone = {s["identifier"]["precise"] for s in graph["symbols"] if s["pathComponents"][0].startswith("icu4s_")}
     graph["symbols"] = [s for s in graph["symbols"] if s["identifier"]["precise"] not in gone]
     graph["relationships"] = [r for r in graph["relationships"] if r["source"] not in gone and r["target"] not in gone]

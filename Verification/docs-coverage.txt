@@ -1,7 +1,7 @@
 # Scripts/build-docs.sh: the public symbols of each module, those with a documentation comment (an abstract) and
 # those curated on a page of the module (DocC's experimental documentation coverage)
 # module	symbols	with a comment	curated
-Core	977	11 (1%)	201
+Core	977	34 (3%)	201
 DatePatterns	140	70 (50%)	50
 Plurals	20	12 (60%)	7
 Lists	24	16 (66%)	3
@@ -39,7 +39,7 @@ DateIntervals	17	11 (64%)	4
 DisplayNames	30	19 (63%)	6
 LocaleNames	24	21 (87%)	3
 Converters	140	78 (55%)	18
-Dates	479	12 (2%)	222
+Dates	479	167 (34%)	222
 DateTimeFormats	121	69 (57%)	42
-all	3279	946 (28%)	784
+all	3279	1124 (34%)	784
 # and 4196 generated identifier constants (LocaleIdentifier.de, CurrencyIdentifier.eur, ...), not counted
