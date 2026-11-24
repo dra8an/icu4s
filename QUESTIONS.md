@@ -7,6 +7,10 @@ user says "not now", move it to "Deferred" with the date.
 
 Status: **answered** (a decision), **deferred** (the user said not now), **open** (not shown to the user yet).
 
+## The review of the night of 2026-11-23 (in progress, 2026-11-24)
+
+The user: "Lets go through last night work and check your decisions and open questions. Give me one at time"; paused at 179 ("lets stop here for the moment. We need to finish the work on this topic"). Done: 168–178, all accepted (each decision has the user's answer). Waiting: **179** (shown: accept the 17 overview pages and the decision numbers moved out of `///`? and the missing comments, 2,333 symbols, and the 32 decision numbers inside sentences: on the overnight list, or not scheduled?), then 180 and 181, then the open questions of the night.
+
 ## Morning summary: the night of 2026-11-23
 
 All of A–G is done, F in part. 19 local commits (none pushed); decisions 168–180 for your review, each in DECISIONS.md.
