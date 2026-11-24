@@ -982,6 +982,9 @@ range decimal auto	precision-integer | precision-integer	-5..5
 range decimal auto	precision-integer integer-width/*0000 | precision-integer integer-width/*00000	1234..12345
 range decimal auto	precision-integer | precision-integer	-0..0
 range decimal auto	precision-integer integer-width/*0000 | precision-integer integer-width/*0000000	1500..2500000
+range decimal auto	precision-integer | 	1..NaN
+range decimal auto	 | 	-Infinity..Infinity
+range decimal auto	 | 	Infinity..Infinity
 range decimal off	precision-integer group-off | precision-integer group-off	1..5
 range decimal off	.00 group-off | precision-integer group-off	1.50..2
 range decimal off	precision-integer group-off | precision-integer group-off	5..5
@@ -991,6 +994,9 @@ range decimal off	precision-integer group-off | precision-integer group-off	-5..
 range decimal off	precision-integer integer-width/*0000 group-off | precision-integer integer-width/*00000 group-off	1234..12345
 range decimal off	precision-integer group-off | precision-integer group-off	-0..0
 range decimal off	precision-integer integer-width/*0000 group-off | precision-integer integer-width/*0000000 group-off	1500..2500000
+range decimal off	precision-integer group-off | group-off	1..NaN
+range decimal off	group-off | group-off	-Infinity..Infinity
+range decimal off	group-off | group-off	Infinity..Infinity
 range percent standard	percent precision-integer | percent precision-integer	1..5
 range percent standard	percent .00 | percent precision-integer	1.50..2
 range percent standard	percent precision-integer | percent precision-integer	5..5
@@ -1000,6 +1006,9 @@ range percent standard	percent precision-integer | percent precision-integer	-5.
 range percent standard	percent precision-integer integer-width/*0000 | percent precision-integer integer-width/*00000	1234..12345
 range percent standard	percent precision-integer | percent precision-integer	-0..0
 range percent standard	percent precision-integer integer-width/*0000 | percent precision-integer integer-width/*0000000	1500..2500000
+range percent standard	percent precision-integer | percent	1..NaN
+range percent standard	percent | percent	-Infinity..Infinity
+range percent standard	percent | percent	Infinity..Infinity
 range compact short	compact-short | compact-short	1..5
 range compact short	compact-short | compact-short	1.50..2
 range compact short	compact-short | compact-short	5..5
@@ -1009,6 +1018,9 @@ range compact short	compact-short | compact-short	-5..5
 range compact short	compact-short | compact-short	1234..12345
 range compact short	compact-short | compact-short	-0..0
 range compact short	compact-short | compact-short	1500..2500000
+range compact short	compact-short | compact-short	1..NaN
+range compact short	compact-short | compact-short	-Infinity..Infinity
+range compact short	compact-short | compact-short	Infinity..Infinity
 range compact long	compact-long | compact-long	1..5
 range compact long	compact-long | compact-long	1.50..2
 range compact long	compact-long | compact-long	5..5
@@ -1018,6 +1030,9 @@ range compact long	compact-long | compact-long	-5..5
 range compact long	compact-long | compact-long	1234..12345
 range compact long	compact-long | compact-long	-0..0
 range compact long	compact-long | compact-long	1500..2500000
+range compact long	compact-long | compact-long	1..NaN
+range compact long	compact-long | compact-long	-Infinity..Infinity
+range compact long	compact-long | compact-long	Infinity..Infinity
 range currency EUR short	currency/EUR | currency/EUR	1..5
 range currency EUR short	currency/EUR | currency/EUR	1.50..2
 range currency EUR short	currency/EUR | currency/EUR	5..5
@@ -1027,6 +1042,9 @@ range currency EUR short	currency/EUR | currency/EUR	-5..5
 range currency EUR short	currency/EUR integer-width/*0000 | currency/EUR integer-width/*00000	1234..12345
 range currency EUR short	currency/EUR | currency/EUR	-0..0
 range currency EUR short	currency/EUR integer-width/*0000 | currency/EUR integer-width/*0000000	1500..2500000
+range currency EUR short	currency/EUR | currency/EUR	1..NaN
+range currency EUR short	currency/EUR | currency/EUR	-Infinity..Infinity
+range currency EUR short	currency/EUR | currency/EUR	Infinity..Infinity
 range currency USD long	currency/USD unit-width-full-name | currency/USD unit-width-full-name	1..5
 range currency USD long	currency/USD unit-width-full-name | currency/USD unit-width-full-name	1.50..2
 range currency USD long	currency/USD unit-width-full-name | currency/USD unit-width-full-name	5..5
@@ -1036,6 +1054,9 @@ range currency USD long	currency/USD unit-width-full-name | currency/USD unit-wi
 range currency USD long	currency/USD unit-width-full-name integer-width/*0000 | currency/USD unit-width-full-name integer-width/*00000	1234..12345
 range currency USD long	currency/USD unit-width-full-name | currency/USD unit-width-full-name	-0..0
 range currency USD long	currency/USD unit-width-full-name integer-width/*0000 | currency/USD unit-width-full-name integer-width/*0000000	1500..2500000
+range currency USD long	currency/USD unit-width-full-name | currency/USD unit-width-full-name	1..NaN
+range currency USD long	currency/USD unit-width-full-name | currency/USD unit-width-full-name	-Infinity..Infinity
+range currency USD long	currency/USD unit-width-full-name | currency/USD unit-width-full-name	Infinity..Infinity
 range currency JPY narrow	currency/JPY unit-width-narrow | currency/JPY unit-width-narrow	1..5
 range currency JPY narrow	currency/JPY unit-width-narrow | currency/JPY unit-width-narrow	1.50..2
 range currency JPY narrow	currency/JPY unit-width-narrow | currency/JPY unit-width-narrow	5..5
@@ -1045,3 +1066,6 @@ range currency JPY narrow	currency/JPY unit-width-narrow | currency/JPY unit-wid
 range currency JPY narrow	currency/JPY unit-width-narrow integer-width/*0000 | currency/JPY unit-width-narrow integer-width/*00000	1234..12345
 range currency JPY narrow	currency/JPY unit-width-narrow | currency/JPY unit-width-narrow	-0..0
 range currency JPY narrow	currency/JPY unit-width-narrow integer-width/*0000 | currency/JPY unit-width-narrow integer-width/*0000000	1500..2500000
+range currency JPY narrow	currency/JPY unit-width-narrow | currency/JPY unit-width-narrow	1..NaN
+range currency JPY narrow	currency/JPY unit-width-narrow | currency/JPY unit-width-narrow	-Infinity..Infinity
+range currency JPY narrow	currency/JPY unit-width-narrow | currency/JPY unit-width-narrow	Infinity..Infinity

@@ -29,7 +29,7 @@ Numbers	122	122 (100%)	12
 CompactNumbers	12	12 (100%)	3
 Currencies	23	23 (100%)	3
 NumberSkeletons	72	72 (100%)	6
-NumberRanges	26	26 (100%)	7
+NumberRanges	34	34 (100%)	7
 RuleNumbers	2	2 (100%)	2
 Units	37	37 (100%)	3
 MeasureUnits	55	55 (100%)	3
@@ -41,7 +41,7 @@ LocaleNames	24	24 (100%)	3
 Converters	131	131 (100%)	10
 Dates	348	348 (100%)	104
 DateTimeFormats	110	110 (100%)	31
-all	2734	2734 (100%)	528
+all	2742	2742 (100%)	528
 # and 4196 generated identifier constants (LocaleIdentifier.de, CurrencyIdentifier.eur, ...), not counted
 # and 559 members that a standard protocol defines (==, hash(into:), ...) or initializers that Swift makes for the
 # C types of the data (init(table:locales:)), not counted: no comment is written for them

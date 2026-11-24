@@ -38,7 +38,7 @@ extension DecimalFormatter {
 }
 
 extension PercentFormatter {
-    /// A range of 2 percentages: "3–5%". The display of the formatter is not used: the range has its own signs.
+    /// A range of 2 percentages: "3% – 5%". The display of the formatter is not used: the range has its own signs.
     public func formatRange(_ first: DecimalNumber, _ second: DecimalNumber, collapse: RangeCollapse = .auto,
                             identityFallback: RangeIdentityFallback = .approximately) -> String {
         formatRange(first, second, asIs: true, collapse: collapse, identityFallback: identityFallback)
@@ -46,7 +46,7 @@ extension PercentFormatter {
 }
 
 extension CompactDecimalFormatter {
-    /// A range of 2 numbers in compact notation: "3K–5M", "3–5K" (with `collapse: .all`).
+    /// A range of 2 numbers in compact notation: "3K – 5M".
     public func formatRange(_ first: DecimalNumber, _ second: DecimalNumber, collapse: RangeCollapse = .auto,
                             identityFallback: RangeIdentityFallback = .approximately) -> String {
         formatRange(first, second, asIs: false, collapse: collapse, identityFallback: identityFallback)
@@ -54,9 +54,80 @@ extension CompactDecimalFormatter {
 }
 
 extension CurrencyFormatter {
-    /// A range of 2 amounts: "€3–5", "3–5 euros".
+    /// A range of 2 amounts: "€3.00 – €5.00", "3.00–5.00 euros".
     public func formatRange(_ first: DecimalNumber, _ second: DecimalNumber, collapse: RangeCollapse = .auto,
                             identityFallback: RangeIdentityFallback = .approximately) -> String {
         formatRange(first, second, asIs: true, collapse: collapse, identityFallback: identityFallback)
+    }
+}
+
+// The Int and Double overloads of the ranges (the user, 2026-11-24, decision 183: "yes, add them to formatRange too").
+// They are emitted into the app that calls them; the library exports only `rangeEnd`.
+
+/// A Double as a number of a range: the fewest digits that give it back; not a number and the infinities as they are.
+@usableFromInline
+func rangeEnd(_ value: Double) -> DecimalNumber { DecimalNumber(value) ?? DecimalNumber(quantity: DecimalQuantity(value)) }
+
+extension DecimalFormatter {
+    /// A range of 2 whole numbers: 3, 5 is "3–5" in English.
+    @_alwaysEmitIntoClient
+    public func formatRange(_ first: Int, _ second: Int, collapse: RangeCollapse = .auto,
+                            identityFallback: RangeIdentityFallback = .approximately) -> String {
+        formatRange(DecimalNumber(first), DecimalNumber(second), collapse: collapse, identityFallback: identityFallback)
+    }
+
+    /// A range of 2 Doubles, each with the fewest digits that give it back: 1.5, 2.5 is "1.5–2.5" in English.
+    @_alwaysEmitIntoClient
+    public func formatRange(_ first: Double, _ second: Double, collapse: RangeCollapse = .auto,
+                            identityFallback: RangeIdentityFallback = .approximately) -> String {
+        formatRange(rangeEnd(first), rangeEnd(second), collapse: collapse, identityFallback: identityFallback)
+    }
+}
+
+extension PercentFormatter {
+    /// A range of 2 whole numbers: 3, 5 is "3% – 5%" in English.
+    @_alwaysEmitIntoClient
+    public func formatRange(_ first: Int, _ second: Int, collapse: RangeCollapse = .auto,
+                            identityFallback: RangeIdentityFallback = .approximately) -> String {
+        formatRange(DecimalNumber(first), DecimalNumber(second), collapse: collapse, identityFallback: identityFallback)
+    }
+
+    /// A range of 2 Doubles, each with the fewest digits that give it back: 2.5, 5 is "2.5% – 5%" in English.
+    @_alwaysEmitIntoClient
+    public func formatRange(_ first: Double, _ second: Double, collapse: RangeCollapse = .auto,
+                            identityFallback: RangeIdentityFallback = .approximately) -> String {
+        formatRange(rangeEnd(first), rangeEnd(second), collapse: collapse, identityFallback: identityFallback)
+    }
+}
+
+extension CompactDecimalFormatter {
+    /// A range of 2 whole numbers: 3000, 5000000 is "3K – 5M" in English.
+    @_alwaysEmitIntoClient
+    public func formatRange(_ first: Int, _ second: Int, collapse: RangeCollapse = .auto,
+                            identityFallback: RangeIdentityFallback = .approximately) -> String {
+        formatRange(DecimalNumber(first), DecimalNumber(second), collapse: collapse, identityFallback: identityFallback)
+    }
+
+    /// A range of 2 Doubles, each with the fewest digits that give it back: 1500, 2500 is "1.5K – 2.5K" in English.
+    @_alwaysEmitIntoClient
+    public func formatRange(_ first: Double, _ second: Double, collapse: RangeCollapse = .auto,
+                            identityFallback: RangeIdentityFallback = .approximately) -> String {
+        formatRange(rangeEnd(first), rangeEnd(second), collapse: collapse, identityFallback: identityFallback)
+    }
+}
+
+extension CurrencyFormatter {
+    /// A range of 2 whole numbers: 3, 5 is "€3.00 – €5.00" in English.
+    @_alwaysEmitIntoClient
+    public func formatRange(_ first: Int, _ second: Int, collapse: RangeCollapse = .auto,
+                            identityFallback: RangeIdentityFallback = .approximately) -> String {
+        formatRange(DecimalNumber(first), DecimalNumber(second), collapse: collapse, identityFallback: identityFallback)
+    }
+
+    /// A range of 2 Doubles, each with the fewest digits that give it back: 2.5, 5 is "€2.50 – €5.00" in English.
+    @_alwaysEmitIntoClient
+    public func formatRange(_ first: Double, _ second: Double, collapse: RangeCollapse = .auto,
+                            identityFallback: RangeIdentityFallback = .approximately) -> String {
+        formatRange(rangeEnd(first), rangeEnd(second), collapse: collapse, identityFallback: identityFallback)
     }
 }

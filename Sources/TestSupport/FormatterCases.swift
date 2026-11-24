@@ -61,9 +61,25 @@ public func smallNumberFormatterCase(_ name: String, _ number: String, locale: S
     }
     guard name.hasPrefix("range ") else { return DecimalNumber(number).map(smallNumberFormatter(name, locale: locale)) }
     let ends = number.components(separatedBy: "..")
-    guard ends.count == 2, let a = DecimalNumber(ends[0]), let b = DecimalNumber(ends[1]) else { return nil }
+    guard ends.count == 2 else { return nil }
     let data = LoadedData.full
     let words = name.split(separator: " ").dropFirst().map(String.init)
+    // NaN and the infinities go to formatRange(_: Double, _: Double) with both ends, the rest as DecimalNumber reads them.
+    let nonFinite = ["NaN", "Infinity", "-Infinity"]
+    if nonFinite.contains(ends[0]) || nonFinite.contains(ends[1]) {
+        func double(_ text: String) -> Double { text == "NaN" ? .nan : text == "Infinity" ? .infinity : text == "-Infinity" ? -.infinity : Double(text)! }
+        let (a, b) = (double(ends[0]), double(ends[1]))
+        switch words[0] {
+        case "decimal": return data.numberFormat.decimalFormatter(grouping: words[1] == "off" ? .off : .auto, inLocaleIdentifier: locale).formatRange(a, b)
+        case "percent": return data.numberFormat.percentFormatter(inLocaleIdentifier: locale).formatRange(a, b)
+        case "compact": return data.compactNumberFormat.compactDecimalFormatter(long: words[1] == "long", inLocaleIdentifier: locale).formatRange(a, b)
+        case "currency":
+            let width: CurrencyFormatter.Width = words[2] == "long" ? .long : words[2] == "narrow" ? .narrow : .short
+            return data.currencyFormat.currencyFormatter(currencyCode: words[1], width: width, inLocaleIdentifier: locale).formatRange(a, b)
+        default: fatalError("range formatter \(name)")
+        }
+    }
+    guard let a = DecimalNumber(ends[0]), let b = DecimalNumber(ends[1]) else { return nil }
     switch words[0] {
     case "decimal": return data.numberFormat.decimalFormatter(grouping: words[1] == "off" ? .off : .auto, inLocaleIdentifier: locale).formatRange(a, b)
     case "percent": return data.numberFormat.percentFormatter(inLocaleIdentifier: locale).formatRange(a, b)

@@ -437,7 +437,8 @@ them and each part is checked against ICU4C's output.
 - 2026-11-24. Decision 183: `format(_: Int)` and `format(_: Double)` on the 7 small formatters (emitted into the app;
   NaN and the infinities as ICU4C writes them, compared in all identifiers). Fixed on the way: "today" for NaN with
   `.auto` in RelativeTimeFormatter, and the plural form of NaN and ∞ ("other"). The overview pages and the README use
-  plain numbers; the README had the field set names of before question 24a.
+  plain numbers; the README had the field set names of before question 24a. The same overloads on `formatRange` (decimal, percent,
+  compact, currency), NaN and infinity pairs compared in all identifiers.
 
 ## Data without the user's knowledge (plan of 2026-11-20, decision 112)
 

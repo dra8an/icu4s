@@ -12,8 +12,8 @@ import Numbers
 import Currencies
 import NumberRanges
 
-print(DecimalFormatter(locale: .en).formatRange(DecimalNumber(3), DecimalNumber(5)))   // 3–5
-print(CurrencyFormatter(currency: .eur, locale: .en).formatRange(DecimalNumber(3), DecimalNumber(5)))   // €3.00 – €5.00
+print(DecimalFormatter(locale: .en).formatRange(3, 5))   // 3–5
+print(CurrencyFormatter(currency: .eur, locale: .en).formatRange(3, 5))   // €3.00 – €5.00
 ```
 
 ### Data

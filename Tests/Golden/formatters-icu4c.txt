@@ -982,6 +982,9 @@ en	range decimal auto	-5..5	-5 – 5
 en	range decimal auto	1234..12345	1,234–12,345
 en	range decimal auto	-0..0	-0 – 0
 en	range decimal auto	1500..2500000	1,500–2,500,000
+en	range decimal auto	1..NaN	1–NaN
+en	range decimal auto	-Infinity..Infinity	-∞ – ∞
+en	range decimal auto	Infinity..Infinity	~∞
 en	range decimal off	1..5	1–5
 en	range decimal off	1.50..2	1.50–2
 en	range decimal off	5..5	~5
@@ -991,6 +994,9 @@ en	range decimal off	-5..5	-5 – 5
 en	range decimal off	1234..12345	1234–12345
 en	range decimal off	-0..0	-0 – 0
 en	range decimal off	1500..2500000	1500–2500000
+en	range decimal off	1..NaN	1–NaN
+en	range decimal off	-Infinity..Infinity	-∞ – ∞
+en	range decimal off	Infinity..Infinity	~∞
 en	range percent standard	1..5	1% – 5%
 en	range percent standard	1.50..2	1.50% – 2%
 en	range percent standard	5..5	~5%
@@ -1000,6 +1006,9 @@ en	range percent standard	-5..5	-5% – 5%
 en	range percent standard	1234..12345	1,234% – 12,345%
 en	range percent standard	-0..0	-0% – 0%
 en	range percent standard	1500..2500000	1,500% – 2,500,000%
+en	range percent standard	1..NaN	1% – NaN%
+en	range percent standard	-Infinity..Infinity	-∞% – ∞%
+en	range percent standard	Infinity..Infinity	~∞%
 en	range compact short	1..5	1–5
 en	range compact short	1.50..2	1.5–2
 en	range compact short	5..5	~5
@@ -1009,6 +1018,9 @@ en	range compact short	-5..5	-5 – 5
 en	range compact short	1234..12345	1.2K – 12K
 en	range compact short	-0..0	-0 – 0
 en	range compact short	1500..2500000	1.5K – 2.5M
+en	range compact short	1..NaN	1–NaN
+en	range compact short	-Infinity..Infinity	-∞ – ∞
+en	range compact short	Infinity..Infinity	~∞
 en	range compact long	1..5	1–5
 en	range compact long	1.50..2	1.5–2
 en	range compact long	5..5	~5
@@ -1018,6 +1030,9 @@ en	range compact long	-5..5	-5 – 5
 en	range compact long	1234..12345	1.2–12 thousand
 en	range compact long	-0..0	-0 – 0
 en	range compact long	1500..2500000	1.5 thousand – 2.5 million
+en	range compact long	1..NaN	1–NaN
+en	range compact long	-Infinity..Infinity	-∞ – ∞
+en	range compact long	Infinity..Infinity	~∞
 en	range currency EUR short	1..5	€1.00 – €5.00
 en	range currency EUR short	1.50..2	€1.50 – €2.00
 en	range currency EUR short	5..5	~€5.00
@@ -1027,6 +1042,9 @@ en	range currency EUR short	-5..5	-€5.00 – €5.00
 en	range currency EUR short	1234..12345	€1,234.00 – €12,345.00
 en	range currency EUR short	-0..0	-€0.00 – €0.00
 en	range currency EUR short	1500..2500000	€1,500.00 – €2,500,000.00
+en	range currency EUR short	1..NaN	€1.00 – €NaN
+en	range currency EUR short	-Infinity..Infinity	-€∞ – €∞
+en	range currency EUR short	Infinity..Infinity	~€∞
 en	range currency USD long	1..5	1.00–5.00 US dollars
 en	range currency USD long	1.50..2	1.50–2.00 US dollars
 en	range currency USD long	5..5	~5.00 US dollars
@@ -1036,6 +1054,9 @@ en	range currency USD long	-5..5	-5.00 – 5.00 US dollars
 en	range currency USD long	1234..12345	1,234.00–12,345.00 US dollars
 en	range currency USD long	-0..0	-0.00 – 0.00 US dollars
 en	range currency USD long	1500..2500000	1,500.00–2,500,000.00 US dollars
+en	range currency USD long	1..NaN	1.00–NaN US dollars
+en	range currency USD long	-Infinity..Infinity	-∞ – ∞ US dollars
+en	range currency USD long	Infinity..Infinity	~∞ US dollars
 en	range currency JPY narrow	1..5	¥1 – ¥5
 en	range currency JPY narrow	1.50..2	~¥2
 en	range currency JPY narrow	5..5	~¥5
@@ -1045,6 +1066,9 @@ en	range currency JPY narrow	-5..5	-¥5 – ¥5
 en	range currency JPY narrow	1234..12345	¥1,234 – ¥12,345
 en	range currency JPY narrow	-0..0	-¥0 – ¥0
 en	range currency JPY narrow	1500..2500000	¥1,500 – ¥2,500,000
+en	range currency JPY narrow	1..NaN	¥1 – ¥NaN
+en	range currency JPY narrow	-Infinity..Infinity	-¥∞ – ¥∞
+en	range currency JPY narrow	Infinity..Infinity	~¥∞
 de	decimal auto	0	0
 de	decimal auto	-0	-0
 de	decimal auto	+0	+0
@@ -2029,6 +2053,9 @@ de	range decimal auto	-5..5	-5 – 5
 de	range decimal auto	1234..12345	1.234–12.345
 de	range decimal auto	-0..0	-0 – 0
 de	range decimal auto	1500..2500000	1.500–2.500.000
+de	range decimal auto	1..NaN	1–NaN
+de	range decimal auto	-Infinity..Infinity	-∞ – ∞
+de	range decimal auto	Infinity..Infinity	≈∞
 de	range decimal off	1..5	1–5
 de	range decimal off	1.50..2	1,50–2
 de	range decimal off	5..5	≈5
@@ -2038,6 +2065,9 @@ de	range decimal off	-5..5	-5 – 5
 de	range decimal off	1234..12345	1234–12345
 de	range decimal off	-0..0	-0 – 0
 de	range decimal off	1500..2500000	1500–2500000
+de	range decimal off	1..NaN	1–NaN
+de	range decimal off	-Infinity..Infinity	-∞ – ∞
+de	range decimal off	Infinity..Infinity	≈∞
 de	range percent standard	1..5	1–5 %
 de	range percent standard	1.50..2	1,50–2 %
 de	range percent standard	5..5	≈5 %
@@ -2047,6 +2077,9 @@ de	range percent standard	-5..5	-5 % – 5 %
 de	range percent standard	1234..12345	1.234–12.345 %
 de	range percent standard	-0..0	-0 % – 0 %
 de	range percent standard	1500..2500000	1.500–2.500.000 %
+de	range percent standard	1..NaN	1–NaN %
+de	range percent standard	-Infinity..Infinity	-∞ % – ∞ %
+de	range percent standard	Infinity..Infinity	≈∞ %
 de	range compact short	1..5	1–5
 de	range compact short	1.50..2	1,5–2
 de	range compact short	5..5	≈5
@@ -2056,6 +2089,9 @@ de	range compact short	-5..5	-5 – 5
 de	range compact short	1234..12345	1234–12.345
 de	range compact short	-0..0	-0 – 0
 de	range compact short	1500..2500000	1500–2,5 Mio.
+de	range compact short	1..NaN	1–NaN
+de	range compact short	-Infinity..Infinity	-∞ – ∞
+de	range compact short	Infinity..Infinity	≈∞
 de	range compact long	1..5	1–5
 de	range compact long	1.50..2	1,5–2
 de	range compact long	5..5	≈5
@@ -2065,6 +2101,9 @@ de	range compact long	-5..5	-5 – 5
 de	range compact long	1234..12345	1,2–12 Tausend
 de	range compact long	-0..0	-0 – 0
 de	range compact long	1500..2500000	1,5 Tausend – 2,5 Millionen
+de	range compact long	1..NaN	1–NaN
+de	range compact long	-Infinity..Infinity	-∞ – ∞
+de	range compact long	Infinity..Infinity	≈∞
 de	range currency EUR short	1..5	1,00–5,00 €
 de	range currency EUR short	1.50..2	1,50–2,00 €
 de	range currency EUR short	5..5	≈5,00 €
@@ -2074,6 +2113,9 @@ de	range currency EUR short	-5..5	-5,00 € – 5,00 €
 de	range currency EUR short	1234..12345	1.234,00–12.345,00 €
 de	range currency EUR short	-0..0	-0,00 € – 0,00 €
 de	range currency EUR short	1500..2500000	1.500,00–2.500.000,00 €
+de	range currency EUR short	1..NaN	1,00–NaN €
+de	range currency EUR short	-Infinity..Infinity	-∞ € – ∞ €
+de	range currency EUR short	Infinity..Infinity	≈∞ €
 de	range currency USD long	1..5	1,00–5,00 US-Dollar
 de	range currency USD long	1.50..2	1,50–2,00 US-Dollar
 de	range currency USD long	5..5	≈5,00 US-Dollar
@@ -2083,6 +2125,9 @@ de	range currency USD long	-5..5	-5,00 – 5,00 US-Dollar
 de	range currency USD long	1234..12345	1.234,00–12.345,00 US-Dollar
 de	range currency USD long	-0..0	-0,00 – 0,00 US-Dollar
 de	range currency USD long	1500..2500000	1.500,00–2.500.000,00 US-Dollar
+de	range currency USD long	1..NaN	1,00–NaN US-Dollar
+de	range currency USD long	-Infinity..Infinity	-∞ – ∞ US-Dollar
+de	range currency USD long	Infinity..Infinity	≈∞ US-Dollar
 de	range currency JPY narrow	1..5	1–5 ¥
 de	range currency JPY narrow	1.50..2	≈2 ¥
 de	range currency JPY narrow	5..5	≈5 ¥
@@ -2092,6 +2137,9 @@ de	range currency JPY narrow	-5..5	-5 ¥ – 5 ¥
 de	range currency JPY narrow	1234..12345	1.234–12.345 ¥
 de	range currency JPY narrow	-0..0	-0 ¥ – 0 ¥
 de	range currency JPY narrow	1500..2500000	1.500–2.500.000 ¥
+de	range currency JPY narrow	1..NaN	1–NaN ¥
+de	range currency JPY narrow	-Infinity..Infinity	-∞ ¥ – ∞ ¥
+de	range currency JPY narrow	Infinity..Infinity	≈∞ ¥
 ar	decimal auto	0	0
 ar	decimal auto	-0	‎-0
 ar	decimal auto	+0	‎+0
@@ -3076,6 +3124,9 @@ ar	range decimal auto	-5..5	‎-5 – 5
 ar	range decimal auto	1234..12345	1,234–12,345
 ar	range decimal auto	-0..0	‎-0 – 0
 ar	range decimal auto	1500..2500000	1,500–2,500,000
+ar	range decimal auto	1..NaN	1–ليس رقمًا
+ar	range decimal auto	-Infinity..Infinity	‎-∞ – ∞
+ar	range decimal auto	Infinity..Infinity	~∞
 ar	range decimal off	1..5	1–5
 ar	range decimal off	1.50..2	1.50–2
 ar	range decimal off	5..5	~5
@@ -3085,6 +3136,9 @@ ar	range decimal off	-5..5	‎-5 – 5
 ar	range decimal off	1234..12345	1234–12345
 ar	range decimal off	-0..0	‎-0 – 0
 ar	range decimal off	1500..2500000	1500–2500000
+ar	range decimal off	1..NaN	1–ليس رقمًا
+ar	range decimal off	-Infinity..Infinity	‎-∞ – ∞
+ar	range decimal off	Infinity..Infinity	~∞
 ar	range percent standard	1..5	1–5‎%‎
 ar	range percent standard	1.50..2	1.50–2‎%‎
 ar	range percent standard	5..5	~5‎%‎
@@ -3094,6 +3148,9 @@ ar	range percent standard	-5..5	‎-5‎%‎ – 5‎%‎
 ar	range percent standard	1234..12345	1,234–12,345‎%‎
 ar	range percent standard	-0..0	‎-0‎%‎ – 0‎%‎
 ar	range percent standard	1500..2500000	1,500–2,500,000‎%‎
+ar	range percent standard	1..NaN	1–ليس رقمًا‎%‎
+ar	range percent standard	-Infinity..Infinity	‎-∞‎%‎ – ∞‎%‎
+ar	range percent standard	Infinity..Infinity	~∞‎%‎
 ar	range compact short	1..5	1–5
 ar	range compact short	1.50..2	1.5–2
 ar	range compact short	5..5	~5
@@ -3103,6 +3160,9 @@ ar	range compact short	-5..5	‎-5 – 5
 ar	range compact short	1234..12345	1.2–12 ألف
 ar	range compact short	-0..0	‎-0 – 0
 ar	range compact short	1500..2500000	1.5 ألف – 2.5 مليون
+ar	range compact short	1..NaN	1–ليس رقمًا
+ar	range compact short	-Infinity..Infinity	‎-∞ – ∞
+ar	range compact short	Infinity..Infinity	~∞
 ar	range compact long	1..5	1–5
 ar	range compact long	1.50..2	1.5–2
 ar	range compact long	5..5	~5
@@ -3112,6 +3172,9 @@ ar	range compact long	-5..5	‎-5 – 5
 ar	range compact long	1234..12345	1.2–12 ألف
 ar	range compact long	-0..0	‎-0 – 0
 ar	range compact long	1500..2500000	1.5 ألف – 2.5 مليون
+ar	range compact long	1..NaN	1–ليس رقمًا
+ar	range compact long	-Infinity..Infinity	‎-∞ – ∞
+ar	range compact long	Infinity..Infinity	~∞
 ar	range currency EUR short	1..5	‏1.00–5.00 €
 ar	range currency EUR short	1.50..2	‏1.50–2.00 €
 ar	range currency EUR short	5..5	‏~5.00 €
@@ -3121,6 +3184,9 @@ ar	range currency EUR short	-5..5	‏‎-5.00 € – ‏5.00 €
 ar	range currency EUR short	1234..12345	‏1,234.00–12,345.00 €
 ar	range currency EUR short	-0..0	‏‎-0.00 € – ‏0.00 €
 ar	range currency EUR short	1500..2500000	‏1,500.00–2,500,000.00 €
+ar	range currency EUR short	1..NaN	‏1.00–ليس رقمًا €
+ar	range currency EUR short	-Infinity..Infinity	‏‎-∞ € – ‏∞ €
+ar	range currency EUR short	Infinity..Infinity	‏~∞ €
 ar	range currency USD long	1..5	1.00–5.00 دولار أمريكي
 ar	range currency USD long	1.50..2	1.50–2.00 دولار أمريكي
 ar	range currency USD long	5..5	~5.00 دولار أمريكي
@@ -3130,6 +3196,9 @@ ar	range currency USD long	-5..5	‎-5.00 – 5.00 دولار أمريكي
 ar	range currency USD long	1234..12345	1,234.00–12,345.00 دولار أمريكي
 ar	range currency USD long	-0..0	‎-0.00 – 0.00 دولار أمريكي
 ar	range currency USD long	1500..2500000	1,500.00–2,500,000.00 دولار أمريكي
+ar	range currency USD long	1..NaN	1.00–ليس رقمًا دولار أمريكي
+ar	range currency USD long	-Infinity..Infinity	‎-∞ – ∞ دولار أمريكي
+ar	range currency USD long	Infinity..Infinity	~∞ دولار أمريكي
 ar	range currency JPY narrow	1..5	‏1–5 JP¥
 ar	range currency JPY narrow	1.50..2	‏~2 JP¥
 ar	range currency JPY narrow	5..5	‏~5 JP¥
@@ -3139,3 +3208,6 @@ ar	range currency JPY narrow	-5..5	‏‎-5 JP¥ – ‏5 JP¥
 ar	range currency JPY narrow	1234..12345	‏1,234–12,345 JP¥
 ar	range currency JPY narrow	-0..0	‏‎-0 JP¥ – ‏0 JP¥
 ar	range currency JPY narrow	1500..2500000	‏1,500–2,500,000 JP¥
+ar	range currency JPY narrow	1..NaN	‏1–ليس رقمًا JP¥
+ar	range currency JPY narrow	-Infinity..Infinity	‏‎-∞ JP¥ – ‏∞ JP¥
+ar	range currency JPY narrow	Infinity..Infinity	‏~∞ JP¥

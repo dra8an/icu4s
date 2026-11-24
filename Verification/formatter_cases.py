@@ -99,7 +99,8 @@ for name, make in FORMATTERS:
 
 # Ranges ("range decimal auto"): the 2 numbers as "a..b", and the skeleton of each end ("first | second"). ICU4C formats
 # them with NumberRangeFormatter (collapse auto, identity fallback approximately), a formatter for each end.
-PAIRS = [("1", "5"), ("1.50", "2"), ("5", "5"), ("5", "5.0"), ("0042", "7"), ("-5", "5"), ("1234", "12345"), ("-0", "0"), ("1500", "2500000")]
+PAIRS = [("1", "5"), ("1.50", "2"), ("5", "5"), ("5", "5.0"), ("0042", "7"), ("-5", "5"), ("1234", "12345"), ("-0", "0"), ("1500", "2500000"),
+         ("1", "NaN"), ("-Infinity", "Infinity"), ("Infinity", "Infinity")]   # the last 3 through formatRange(_: Double, _: Double)
 RANGED = ["decimal auto", "decimal off", "percent standard", "compact short", "compact long", "currency EUR short", "currency USD long", "currency JPY narrow"]
 for name, make in FORMATTERS:
     if name not in RANGED:
