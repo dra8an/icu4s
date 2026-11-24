@@ -11,7 +11,9 @@ Values:
           property, then the first one after it, and so on; then u32 count of strings and the strings (the properties
           of strings, as Basic_Emoji: each a u8 length and UTF-8 bytes).
   age     a CompactTrie of the age of each code point (major << 8 | minor; 0 for unassigned).
-  int     a CompactTrie (DataBuild/compact_trie.py) of the value of each code point (0 where the property's value is 0).
+  int     a CompactTrie (DataBuild/compact_trie.py) of the value of each code point (0 where the property's value is 0),
+          or, when it is at most half the trie's bytes, a sorted list of ranges (decision 173): u32 FFFFFFFF, u32 count,
+          then u32 (first code point << 11 | value) for each range.
   nv      a CompactTrie of 1 + the index of the value, then the values as float64 (u32 count first).
   scx     a CompactTrie of (offset << 8 | count) into its buffer of 16-bit script codes.
   names   lines of UTF-8 text: "P\\t<UProperty>\\t<names>" and "V\\t<UProperty>\\t<value>\\t<names>"; names are ICU4C's
@@ -119,7 +121,26 @@ def value_bytes(type_, payload):
         for start, end, value in ranges(payload):
             for cp in range(start, end + 1):
                 values[cp] = int(value)
-        return best_trie(values)
+        trie = best_trie(values)
+        # Or a sorted list of ranges, when that is at most half the trie (decision 173): u32 FFFFFFFF (a trie starts with
+        # its limit, a multiple of 512), u32 count, then u32 (first code point << 11 | value) for each range, the ranges
+        # of value 0 too; 2 ranges next to each other never have the same value.
+        entries, previous_end = [], -1
+        for start, end, value in ranges(payload):
+            if start != previous_end + 1:
+                entries.append((previous_end + 1, 0))
+            if not entries or entries[-1][1] != int(value):
+                entries.append((start, int(value)))
+            previous_end = end
+        if previous_end < 0x10FFFF:
+            entries.append((previous_end + 1, 0))
+        merged = []
+        for start, value in entries:
+            if not merged or merged[-1][1] != value:
+                merged.append((start, value))
+        assert all(value < 2048 for _, value in merged)
+        listed = struct.pack("<2I", 0xFFFFFFFF, len(merged)) + b"".join(struct.pack("<I", start << 11 | value) for start, value in merged)
+        return listed if 2 * len(listed) <= len(trie) else trie
     if type_ == "numeric":
         table, values = [], {}
         for start, end, value in ranges(payload):

@@ -88,7 +88,12 @@ public struct CharacterAges: @unchecked Sendable {
 /// The values of an enumerated property (ICU4X's CodePointMapData; ICU4C's u_getIntPropertyValue), with ICU4C's numbers:
 /// UCharCategory for the general category, UScriptCode for the script, and so on.
 public struct CodePointMap: @unchecked Sendable {
-    let trie: CompactTrie
+    /// The value in one of 2 forms (decision 173; DataBuild/kind_properties.py): a trie, or a sorted list of ranges (the
+    /// first code point of each range in 21 bits, its value in 11), when that is at most half the trie's bytes (Block:
+    /// 1,632 bytes for a trie of 25,448).
+    let trie: CompactTrie?
+    let ranges: UnsafeRawPointer?
+    let rangeCount: Int
     /// ICU4C's UProperty number of the property.
     package let code: Int
     /// The property.
@@ -96,18 +101,52 @@ public struct CodePointMap: @unchecked Sendable {
 
     @usableFromInline
     package init(_ table: UnsafePointer<UInt8>, _ locales: UnsafePointer<UInt8>, kind: Int, name: String, property: Int) {
-        trie = CompactTrie(rootValue(table, locales, kind: kind, name: name))
+        let bytes = rootValue(table, locales, kind: kind, name: name)
+        let base = bytes.baseAddress!
+        if UInt32(littleEndian: base.loadUnaligned(as: UInt32.self)) == 0xFFFF_FFFF {
+            // The list of ranges: u32 FFFFFFFF, u32 count, then u32 (first << 11 | value) each.
+            rangeCount = Int(UInt32(littleEndian: base.loadUnaligned(fromByteOffset: 4, as: UInt32.self)))
+            precondition(8 + 4 * rangeCount == bytes.count, "the property data has an unknown format")
+            (trie, ranges) = (nil, base + 8)
+        } else {
+            (trie, ranges, rangeCount) = (CompactTrie(bytes), nil, 0)
+        }
         code = property
+    }
+
+    /// The entry of a range: its first code point and its value.
+    @inline(__always)
+    private func range(_ i: Int) -> (first: UInt32, value: Int) {
+        let entry = UInt32(littleEndian: ranges!.loadUnaligned(fromByteOffset: 4 * i, as: UInt32.self))
+        return (entry >> 11, Int(entry & 0x7FF))
     }
 
     /// The value of a code point.
     @inline(__always)
-    public func value(_ c: UInt32) -> Int { Int(trie.value(c)) }
+    public func value(_ c: UInt32) -> Int {
+        if let trie { return Int(trie.value(c)) }
+        // The last range that starts at or before the code point.
+        var low = 0, high = rangeCount - 1
+        while low < high {
+            let middle = (low + high + 1) / 2
+            if range(middle).first <= c { low = middle } else { high = middle - 1 }
+        }
+        return rangeCount == 0 ? 0 : range(low).value
+    }
 
     public func value(_ scalar: Unicode.Scalar) -> Int { value(scalar.value) }
 
-    /// The ranges of code points with a value (a walk over all code points).
+    /// The ranges of code points with a value (from the list, or a walk over all code points).
     public func ranges(of wanted: Int) -> [ClosedRange<UInt32>] {
+        if trie == nil {
+            var result: [ClosedRange<UInt32>] = []
+            for i in 0..<rangeCount where range(i).value == wanted {
+                let last = i + 1 < rangeCount ? range(i + 1).first - 1 : 0x10FFFF
+                // Ranges in the list are never next to one of the same value.
+                result.append(range(i).first...last)
+            }
+            return result
+        }
         var result: [ClosedRange<UInt32>] = []
         var start: UInt32? = nil
         for c in UInt32(0)...0x110000 {

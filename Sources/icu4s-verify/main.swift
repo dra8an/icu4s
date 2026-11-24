@@ -915,6 +915,20 @@ case "segment":
         print(out, terminator: "")
     }
 
+case "time-properties":
+    // icu4s-verify time-properties: nanoseconds of a value lookup over every code point (decision 173): sc and blk (lists
+    // of ranges), gc and lb (tries).
+    let properties = data.propertySource
+    for (name, code) in [("sc", 0x100A), ("blk", 0x1001), ("gc", 0x1005), ("lb", 0x1008)] {
+        let map = properties.map(code)!
+        let start = ContinuousClock.now
+        var sum = 0
+        for c in UInt32(0)...0x10FFFF { sum &+= map.value(c) }
+        let elapsed = ContinuousClock.now - start
+        let nanoseconds = Double(elapsed.components.seconds) * 1e9 + Double(elapsed.components.attoseconds) / 1e9
+        print(name, map.ranges(of: 0).count, String(format: "%.1f ns", nanoseconds / 0x110000), sum)
+    }
+
 case "time-normalized":
     // icu4s-verify time-normalized: nanoseconds of isNormalized (NFC: the quick check, and the old way by composing; NFD)
     // on two texts, 200,000 times each (decision 170; ICU4C's: the same texts with Normalizer2::isNormalized).
