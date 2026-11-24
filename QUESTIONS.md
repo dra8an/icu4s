@@ -202,7 +202,7 @@ If all is done early: q20's dictionaries (3–4 h) and q31's ICU4X oracle (2–3
 | 25 | A public locale type (`LocaleIdentifier` as a parsed value); 176 waiting ICU4C tests need it | PROGRESS D2 |
 | 26 | The converters API | PROGRESS D2 |
 | 27 | The waiting tests of the audit: parsing, spelled-out numbers (decisions 43, 84, 97, 62) | PROGRESS D2 |
-| 28 | A time zone taken at run time whose rules the data does not have: UTC with `isComplete` false now; or ship all zone rules (131 KB), or read the system's tz files | d114 |
+| 28 | **Closed 2026-11-24 ("yes, close it"): answered by decision 115** (every zone has its rules, from 2020 for those outside the app's regions; the gap is a date before 2020 in such a zone, which the data tool's note names; an identifier that is no zone is UTC, as ICU4C's Etc/Unknown). A time zone taken at run time whose rules the data does not have: UTC with `isComplete` false now; or ship all zone rules (131 KB), or read the system's tz files | d114 |
 | 29 | Calendars as objects (fields to a point in time, add, roll; ICU4C's caltest): where calendar arithmetic lives, and whether parsing is wanted | d76, PROGRESS "Open" 6 and 7 |
 | 30 | Likely subtags at run time (the week rule and hour cycle of a locale outside the data: `dv`, `und-Hira`; root with a keyword) | PROGRESS "Open" 4, known-differences §1 |
 | 31 | An ICU4X oracle (a small Rust program, as the ICU4C oracle) | PROGRESS A4 |
