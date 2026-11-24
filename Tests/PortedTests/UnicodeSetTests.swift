@@ -122,4 +122,56 @@ private func set(_ pattern: String) -> UnicodeSet { try! UnicodeSet(pattern: pat
         #expect(set("[\\uD83D\\uDE00]").pattern == "[😀]")
         #expect((try? UnicodeSet(pattern: "[z-a]", properties: source)) == nil)
     }
+
+    /// TestParseErrors (ICU4C 80, the parser of UTS #61; decision 162): every expression is an error. The ones with
+    /// character names (\N{...}) are errors in ICU4C for their names; in icu4s character names are not built.
+    @Test func TestParseErrors() {
+        let expressions: [String] = [
+            #"[\u]"#, #"[\x{}]"#,
+            "[a-[b]]", "a-z", "[[a]&]", "[[a]&-[z]]", "[[a]--[z]]", "[{aa}-{zz}]", "[a&z]", "[{aa}&{zz}]", "[a^z]",
+            "[a-{zz}]", "[[a]-{zz}]", "[[a]&{zz}]", "[{aa]", "[a-$]", "[!-$]", "[a-a]", "[z-a]", "[[a]-z]", "[[a]&z]", "[a-z",
+            #"[{\N{LATIN CAPITAL LETTER Z}]"#, #"[{\Normandie}]"#, #"[{\Picardie}]"#, #"[{Provence-Al\pes-Côte d'Azur}]"#,
+            #"\N{ latin small letter a }"#,
+            "[ { Z e i c h e n k e t t e } Zeichenmenge ]", #"[ { \x5A e i c h e n k e t t e } \x5Aeichenmenge ]"#,
+            "[ { Z e i c h e n k e t t e } [] Zeichenmenge ]", #"[ { \x5A e i c h e n k e t t e } [] \x5Aeichenmenge ]"#,
+            "[\\xD\u{200E}F]", "[\\00\u{200E}7]", "[\\0\u{200E}07]", "[\\uDBFF\u{200E}\\uDFFF]", "[\\x{DBFF}\u{200E}\\U0000DFFF]",
+            "[\u{200E}:Greek:]", #"[\x{DBFF}\x{DFFF}]"#, #"[\U0000DBFF\U0000DFFF]"#,
+            "[:]", #"\p"#, "[:^]", #"\P"#, #"\N"#, #"[\p{Some_Property=\u}]"#, #"[:Some_Property=\u:]"#,
+            #"\p{Some_Property=\N{SOME CHARACTER}}"#, #"[\N{}]"#, #"[ \N{FFFFFFFF:NOT A CODE POINT} ]"#,
+            #"[ \N{0A:LATIN CAPITAL LETTER A} ]"#, #"[ \N{41:a:LATIN CAPITAL LETTER A} ]"#, #"[ \N{BED:BED} ]"#,
+            #"\p{XID_Continue=}"#, #"\p{Uppercase_Letter=}"#, #"[: ^general category = punctuation :]"#,
+            #"\P{Decomposition_Type≠compat}"#, "[:^Noncharacter_Code_Point≠No:]", #"[\N{BEL}]"#,
+            #"[\N{CJK UNIFIED IDEOGRAPH -55B5}]"#, #"[\N{Tibetan mark BKA-SHOG-YIG-MGO}]"#, #"[\N{CJK UNIFIED IDEOGRAPH 55B5-}]"#,
+        ]
+        for expression in expressions {
+            #expect(throws: UnicodeSetPatternError.self, "\(expression)") { try UnicodeSet(pattern: expression, properties: source) }
+        }
+    }
+
+    /// The query operator ≠ (ICU4C 80; TestPropertySet's cases): the complement of the same query with =.
+    @Test func notEqualQueries() throws {
+        let nonchar = set("[:Noncharacter_Code_Point=No:]")
+        #expect(set("[:Noncharacter_Code_Point≠No:]") == nonchar.complemented() && set(#"\p{Noncharacter_Code_Point≠No}"#) == nonchar.complemented())
+        #expect(set(#"\p{dt≠can}"#) == set(#"\p{dt=can}"#).complemented() && set("[:dt≠can:]") == set("[:dt=can:]").complemented())
+        // A numeric value with white space before it, as ICU4C's strtod reads it.
+        #expect(set(#"\p{Canonical Combining Class = 11}"#) == set("[:ccc=11:]") && set("[:ccc=11:]").count == 1)
+    }
+
+    /// TestDeepPattern: 20,000 nested sets are an error, not a crash (ICU4C: at most 100 levels).
+    @Test func TestDeepPattern() {
+        let deep = String(repeating: "[a", count: 20_000) + String(repeating: "]", count: 20_000)
+        #expect(throws: UnicodeSetPatternError.self) { try UnicodeSet(pattern: deep, properties: source) }
+        // 101 levels (depths 0 to 100) are allowed, 102 are not.
+        #expect((try? UnicodeSet(pattern: String(repeating: "[", count: 101) + String(repeating: "]", count: 101), properties: source)) != nil)
+        #expect((try? UnicodeSet(pattern: String(repeating: "[", count: 102) + String(repeating: "]", count: 102), properties: source)) == nil)
+    }
+
+    /// TestIntOverflow and TestUnusedCcc: combining classes as numbers.
+    @Test func TestUnusedCcc() {
+        #expect((try? UnicodeSet(pattern: "[:ccc=2222222222222222222:]", properties: source)) == nil)
+        #expect(set("[:ccc=2:]").isEmpty && set("[:ccc=255:]").isEmpty)
+        for pattern in ["[:ccc=-1:]", "[:ccc=256:]", "[:ccc=1.1:]"] {
+            #expect((try? UnicodeSet(pattern: pattern, properties: source)) == nil, "\(pattern)")
+        }
+    }
 }

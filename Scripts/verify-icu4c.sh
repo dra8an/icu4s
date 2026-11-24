@@ -773,6 +773,8 @@ unicodeset() {
 oracle icu_unicodeset.cpp "$ICUUC"
 {
 python3 -I -B Verification/unicodeset_patterns.py > $W/unicodeset-patterns.txt
+# The patterns of ICU4C's own UnicodeSet tests, for the parser of ICU4C 80 (decision 162).
+python3 -I -B Verification/unicodeset_test_patterns.py $ICU_DATA/../test/intltest/usettest.cpp >> $W/unicodeset-patterns.txt
 echo "== unicodeset: the pattern, ranges and strings of $(wc -l < $W/unicodeset-patterns.txt | tr -d ' ') patterns (Verification/unicodeset-patterns.txt and every property and value) =="
 $VERIFY unicodeset < $W/unicodeset-patterns.txt > $W/unicodeset-swift.txt
 icu $W/icu_unicodeset < $W/unicodeset-patterns.txt > $W/unicodeset-icu.txt

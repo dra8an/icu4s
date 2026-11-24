@@ -20,6 +20,7 @@ Status: **answered** (a decision), **deferred** (the user said not now), **open*
 | 11 | The plan of the second run, made alone (the areas chosen, the order) | d130 | Accepted as carried out; objections to a module go to question 12 (decision 149, 2026-11-23) |
 | 12 | The API drafts of the modules of the second run, one by one | design doc "New components 2026-11-21" §1–11 | Bidi: `String.Index` positions (decision 150); UnicodeProperties: `init()`, a typed `Property` (151); UnicodeSets: the error's index, comparisons (152); IDNA: `DomainNameConverter`, a default with CheckBidi and CheckJoiners (153); Spoof: Swift names, the module SpoofBidi (154); AlphabeticIndexes: English labels, sections (155); CharsetDetection: deferred (33); Gender: the module `Genders`, `ListGender` (156); MessageFormats: a time zone, the `LocaleIdentifier` form (157); StringPrep: errors with the character (158); Transliteration: the error's index (159). 2026-11-23 |
 | 13 | The test audit's areas "not applicable by design" (strings and UTF utilities, resource bundles, services, astronomy, ustdio) | d140 | Accepted (decision 160, 2026-11-23); the 541 statuses given by a test's name alone checked by reading each test (decision 161) |
+| 34 | UnicodeSet's parser against ICU4C 80's (found by decision 161): ≠, [a-a], at most 100 levels (icu4s crashed on deep nesting) | d161 | Fixed: a port of ICU4C 80's parser (decision 162, 2026-11-23) |
 
 ## Deferred
 
@@ -37,12 +38,6 @@ Status: **answered** (a decision), **deferred** (the user said not now), **open*
 
 | # | Question | From |
 |---|---|---|
-
-### A2. Found while checking the audit (2026-11-23)
-
-| # | Question | From |
-|---|---|---|
-| 34 | UnicodeSet's parser against ICU4C 80's (rewritten in ICU4C, uniset_props.cpp): the query operator ≠, a range from a character to itself is an error, at most 100 levels of nesting (icu4s crashes with a stack overflow on deep nesting: a pattern from outside can crash an app), and the other new errors of usettest.cpp TestParseErrors and TestPropertySet; with the patterns added to the comparison | d161 |
 
 ### B. The first unattended run (decisions 124–129; design doc "New components 2026-11-20")
 

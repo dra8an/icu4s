@@ -222,7 +222,7 @@ The comparison with ICU4C: `Scripts/verify-icu4c.sh properties`, 105 properties 
 
 | File | What | Status |
 |---|---|---|
-| `usettest.cpp`, `usettest.c`, `usetheaderonlytest.cpp`, `static_unisets_test.cpp` | UnicodeSet: patterns, operations, strings, spans, closeOver, freezing, serialization, the C++ iterators | in part (`UnicodeSetTest`: TestAddRemove, TestStrings, TestCategories, TestEscapePattern); patterns are compared in full (below). Not built: spans, case closure, freezing, serialization |
+| `usettest.cpp`, `usettest.c`, `usetheaderonlytest.cpp`, `static_unisets_test.cpp` | UnicodeSet: patterns, operations, strings, spans, closeOver, freezing, serialization, the C++ iterators | in part (`UnicodeSetTest`: TestAddRemove, TestStrings, TestCategories, TestEscapePattern, TestContainsAllNoneSome, TestExhaustiveComparisons, TestParseErrors, TestDeepPattern, TestUnusedCcc with TestIntOverflow; decisions 152, 162; all the patterns of usettest.cpp are in the comparison); patterns are compared in full (below). Not built: spans, case closure, freezing, serialization |
 
 The comparison with ICU4C: `Scripts/verify-icu4c.sh unicodeset`, 4,516 patterns.
 

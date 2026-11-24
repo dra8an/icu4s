@@ -1,2 +1,38 @@
-== unicodeset: the pattern, ranges and strings of 4516 patterns (Verification/unicodeset-patterns.txt and every property and value) ==
-compared: 4516 lines. The same: 4516. Different: 0
+== unicodeset: the pattern, ranges and strings of 5012 patterns (Verification/unicodeset-patterns.txt and every property and value) ==
+compared: 5012 lines. The same: 4983. Different: 29
+    input:  [\N{ latin small letter  a  }[:name= latin small letter z:]]
+    ours:   4586	error
+    ICU4C:  4586	[az]|61-61,7A-7A|
+    input:  [a\U00020001\U00020400{ab}{b\uD840}{\uDC00a}]
+    ours:   4754	error
+    ICU4C:  4754	[a𠀁𠐀{ab}{b\uD840}{\uDC00a}]|61-61,20001-20001,20400-20400|61 62,62 D840,DC00 61
+    input:  [\N{ latin small letter a }]
+    ours:   4838	error
+    ICU4C:  4838	[a]|61-61|
+    input:  [ \N{LATIN CAPITAL LETTER Z}eichenmenge ]
+    ours:   4850	error
+    ICU4C:  4850	[Zceg-imn]|5A-5A,63-63,65-65,67-69,6D-6E|
+    input:  [ {\N{LATIN CAPITAL LETTER Z}eichenkette} ]
+    ours:   4852	error
+    ICU4C:  4852	[{Zeichenkette}]||5A 65 69 63 68 65 6E 6B 65 74 74 65
+    input:  [ \N{LATIN CAPITAL LETTER A} - \N{LATIN CAPITAL LETTER Z} ]
+    ours:   4854	error
+    ICU4C:  4854	[A-Z]|41-5A|
+    input:  [ \N{41:A:LATIN CAPITAL LETTER A} - \N{005A:LATIN CAPITAL LETTER Z} ]
+    ours:   4856	error
+    ICU4C:  4856	[A-Z]|41-5A|
+    input:  [ \N{0001226D:𒉭:CUNEIFORM SIGN NUNUZ} ]
+    ours:   4857	error
+    ICU4C:  4857	[𒉭]|1226D-1226D|
+    input:  [ {\N{1202D:CUNEIFORM SIGN AN}\N{12240:𒉀:CUNEIFORM SIGN NAGA}} ]
+    ours:   4859	error
+    ICU4C:  4859	[{𒀭𒉀}]||1202D 12240
+    input:  [ \N{20: :SPACE} ]
+    ours:   4861	error
+    ICU4C:  4861	[\ ]|20-20|
+    input:  [ \N{BED:TAMIL DIGIT SEVEN} ]
+    ours:   4863	error
+    ICU4C:  4863	[௭]|BED-BED|
+    input:  [ \N{BED} ]
+    ours:   4865	error
+    ICU4C:  4865	[🛏]|1F6CF-1F6CF|
