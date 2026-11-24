@@ -10,33 +10,123 @@ import NumberSkeletons
 /// The width of the texts (UDateRelativeDateTimeFormatterStyle): "in 3 days", "in 3 days" (short: "in 3 days" in English,
 /// "in 3 Tagen" / "in 3 Tg." in German), "in 3d".
 public enum RelativeDateStyle: Int, Sendable, CaseIterable {
-    case long = 0, short, narrow
+    /// The full words: "in 3 days".
+    case long = 0
+    /// Short words: "in 3 days" in English, "in 3 Tg." in German.
+    case short
+    /// The shortest form: "in 3d".
+    case narrow
 }
 
 /// UDateDirection: which one of a unit: the one before the last, the last, this one, the next, the one after the next;
 /// or "plain", the unit alone ("Sunday", "day").
 public enum RelativeDirection: Int, Sendable, CaseIterable {
-    case lastTwo = 0, last, this, next, nextTwo, plain
+    /// The one before the last: "the day before yesterday".
+    case lastTwo = 0
+    /// The last: "last week", "yesterday".
+    case last
+    /// This one: "this week", "today".
+    case this
+    /// The next: "next week", "tomorrow".
+    case next
+    /// The one after the next: "the day after tomorrow".
+    case nextTwo
+    /// The unit alone, with no direction: "Sunday", "day".
+    case plain
 }
 
 /// UDateRelativeUnit: a unit counted with a number, for `format(_:_:_:)` ("in 3 days").
 public enum RelativeUnit: Int, Sendable, CaseIterable {
-    case seconds = 0, minutes, hours, days, weeks, months, years
+    /// Seconds: "in 3 seconds".
+    case seconds = 0
+    /// Minutes.
+    case minutes
+    /// Hours.
+    case hours
+    /// Days: "in 3 days".
+    case days
+    /// Weeks.
+    case weeks
+    /// Months.
+    case months
+    /// Years.
+    case years
 }
 
 /// UDateAbsoluteUnit: a unit with a direction and no number, for `format(_:_:)` ("next Tuesday", "this year", "now").
 public enum AbsoluteUnit: Int, Sendable, CaseIterable {
-    case sunday = 0, monday, tuesday, wednesday, thursday, friday, saturday, day, week, month, year, now, quarter, hour, minute
+    /// Sunday: "next Sunday".
+    case sunday = 0
+    /// Monday.
+    case monday
+    /// Tuesday.
+    case tuesday
+    /// Wednesday.
+    case wednesday
+    /// Thursday.
+    case thursday
+    /// Friday.
+    case friday
+    /// Saturday.
+    case saturday
+    /// The day: "yesterday", "today", "tomorrow".
+    case day
+    /// The week: "last week".
+    case week
+    /// The month.
+    case month
+    /// The year: "this year".
+    case year
+    /// Now: "now" (only with `.plain`).
+    case now
+    /// The quarter.
+    case quarter
+    /// The hour: "this hour".
+    case hour
+    /// The minute: "this minute".
+    case minute
 }
 
 /// URelativeDateTimeUnit: the unit of `format(offset:_:)` and `formatNumeric(_:_:)`.
 public enum RelativeDateTimeUnit: Int, Sendable, CaseIterable {
-    case year = 0, quarter, month, week, day, hour, minute, second, sunday, monday, tuesday, wednesday, thursday, friday, saturday
+    /// Years.
+    case year = 0
+    /// Quarters.
+    case quarter
+    /// Months.
+    case month
+    /// Weeks.
+    case week
+    /// Days: "in 3 days", "tomorrow".
+    case day
+    /// Hours.
+    case hour
+    /// Minutes.
+    case minute
+    /// Seconds.
+    case second
+    /// Sundays: "in 3 Sundays", "next Sunday".
+    case sunday
+    /// Mondays.
+    case monday
+    /// Tuesdays.
+    case tuesday
+    /// Wednesdays.
+    case wednesday
+    /// Thursdays.
+    case thursday
+    /// Fridays.
+    case friday
+    /// Saturdays.
+    case saturday
 }
 
 /// How the text starts (UDisplayContext): as it is, or with a capital letter at the start of a sentence.
 public enum RelativeCapitalization: Sendable {
-    case none, beginningOfSentence
+    /// The text as the locale has it.
+    case none
+    /// With a capital letter, for the start of a sentence ("Yesterday").
+    case beginningOfSentence
 }
 
 extension RelativeDateFormat {
@@ -55,6 +145,9 @@ extension RelativeDateFormat {
     }
 }
 
+/// Relative dates and times in one locale, width and capitalization, as ICU4C's RelativeDateTimeFormatter: a number of a
+/// unit ("in 3 days", "2 hours ago"), or a unit with a direction ("yesterday", "next Tuesday", "now"). Made by
+/// `RelativeDateFormat`'s `formatter`.
 public struct RelativeDateFormatter: Sendable {
     let table: TableReader
     let start: Int?
@@ -239,7 +332,22 @@ extension String {
 public struct RelativeTimeFormatter: Sendable {
     /// The unit of the formatter (ICU4X makes one formatter for each unit and width).
     public enum Unit: Sendable, Hashable, CaseIterable {
-        case second, minute, hour, day, week, month, quarter, year
+        /// Seconds.
+        case second
+        /// Minutes.
+        case minute
+        /// Hours.
+        case hour
+        /// Days: "in 3 days", or with `.auto` "tomorrow".
+        case day
+        /// Weeks.
+        case week
+        /// Months.
+        case month
+        /// Quarters.
+        case quarter
+        /// Years.
+        case year
 
         var dateTimeUnit: RelativeDateTimeUnit {
             switch self {
@@ -258,22 +366,29 @@ public struct RelativeTimeFormatter: Sendable {
     /// Whether a word of the locale stands for a small number (ICU4X's Numeric): `.always` "in 1 day"; `.auto`
     /// "tomorrow" where the locale has a word for the number (a single digit, -2 to 2, with no fraction shown).
     public enum Numeric: Sendable, Hashable {
-        case always, auto
+        /// Always the number: "in 1 day".
+        case always
+        /// The locale's word where it has one: "tomorrow", "yesterday".
+        case auto
     }
 
     let base: RelativeDateFormatter
+    /// The unit of the numbers that the formatter writes.
     public let unit: Unit
+    /// Whether the locale's words for small numbers are used.
     public let numeric: Numeric
 
     /// Whether the data has all that the full data has for the locale.
     public var isComplete: Bool { base.isComplete }
 
     // One form of each initializer (decision 112; see Numbers/FormatterInitializers.swift).
+    /// A formatter for one unit in a locale that is known only at run time (an identifier such as "de-AT").
     @_alwaysEmitIntoClient
     public init(unit: Unit, width: RelativeDateStyle = .long, numeric: Numeric = .always, locale: String) {
         self = RelativeDateFormat.tables.relativeTimeFormatter(unit: unit, width: width, numeric: numeric, inLocaleIdentifier: locale)
     }
 
+    /// A formatter for one unit in a locale that the code names (`.de`): the data tool gives the app that locale's texts.
     @_alwaysEmitIntoClient
     public init(unit: Unit, width: RelativeDateStyle = .long, numeric: Numeric = .always, locale: LocaleIdentifier) {
         self = RelativeDateFormat.tables.relativeTimeFormatter(unit: unit, width: width, numeric: numeric, in: locale)
@@ -284,6 +399,8 @@ public struct RelativeTimeFormatter: Sendable {
         (self.base, self.unit, self.numeric) = (base, unit, numeric)
     }
 
+    /// The text for a number of the unit: "in 3 days" for 3, "3 days ago" for -3 (a negative number, also -0, is in the
+    /// past); with `.auto`, "tomorrow" for 1 where the locale has the word.
     public func format(_ value: DecimalNumber) -> String {
         let past = value.sign == .negative
         let magnitude = value.withSign(.none)
