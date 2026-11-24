@@ -17,6 +17,8 @@ extension UnicodeSet: CustomConsumingRegexComponent {
     /// The text that the set matched.
     public typealias RegexOutput = Substring
 
+    /// The match of the set at a position, as ICU4C's regular expressions match a set: the longest string of the set that
+    /// starts there, else one code point that the set contains; nil when neither. The regex engine calls it.
     public func consuming(_ input: String, startingAt index: String.Index, in bounds: Range<String.Index>) throws
         -> (upperBound: String.Index, output: Substring)? {
         guard index < bounds.upperBound else { return nil }

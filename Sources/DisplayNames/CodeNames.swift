@@ -207,6 +207,7 @@ public struct CodeNames: Sendable {
     /// The name of a code: "German" for "de", "Latin" for "Latn", "Japan" for "JP". For a code with no name:
     /// the code, or nil when the settings ask for that.
     public func name(for code: String) -> String? { find(lookup, code) }
+    /// The name of a code, as `name(for:)`: `names["de"]` is "German".
     public subscript(code: String) -> String? { find(lookup, code) }
 }
 

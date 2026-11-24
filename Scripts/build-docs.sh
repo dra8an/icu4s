@@ -108,8 +108,21 @@ GENERATED_TYPES = {"LocaleIdentifier", "CurrencyIdentifier", "TransliteratorIden
 # And the cases of the C value types of Sources/CData/include/PropertyValues.h (Script, Block, ...: generated).
 import re
 GENERATED_TYPES |= {n for n in re.findall(r'swift_name\("([A-Z][A-Za-z]*)"\)', open("Sources/CData/include/PropertyValues.h").read())}
+# Not counted either (D1, decision 179): the members that a protocol of the standard library defines (==, hash(into:),
+# description, ...: DocC shows them under the protocol), and the initializers that Swift makes for a C type of the data
+# (init(table:locales:)), which no comment can reach.
+WITNESSES = {"==(_:_:)", "!=(_:_:)", "<(_:_:)", ">(_:_:)", "<=(_:_:)", ">=(_:_:)", "~=(_:_:)", "hash(into:)", "hashValue",
+             "description", "debugDescription", "init(rawValue:)", "rawValue", "allCases", "encode(to:)", "init(from:)",
+             "init(stringLiteral:)", "init(integerLiteral:)", "...(_:_:)", "..<(_:_:)", "...(_:)", "..<(_:)", "regex"}
+# What an OptionSet gets from SetAlgebra; left out only when it has no comment of its own (UnicodeSet documents its own).
+SET_ALGEBRA = {"insert(_:)", "remove(_:)", "update(with:)", "union(_:)", "intersection(_:)", "symmetricDifference(_:)",
+               "formUnion(_:)", "formIntersection(_:)", "formSymmetricDifference(_:)", "subtracting(_:)", "subtract(_:)",
+               "isSubset(of:)", "isSuperset(of:)", "isDisjoint(with:)", "isStrictSubset(of:)", "isStrictSuperset(of:)",
+               "isEmpty", "contains(_:)", "init(_:)", "init()", "init(arrayLiteral:)"}
+C_TYPES = set(re.findall(r'ICU4S_NAME\("([A-Z][A-Za-z0-9]*)"\)', open("Sources/CData/include/CData.h").read()))
 rows, total = [], [0, 0, 0]
 generated = 0
+protocol_members = 0
 # The check (the user, 2026-11-24): the public symbols without a comment may not grow. The committed file's counts,
 # read before it is written again; the total, not each module, so that moving code between modules is not a failure.
 # From the last commit, not the file on disk: a failed run has written the file already, and a second run must fail too.
@@ -132,7 +145,13 @@ for m in modules:
         return len(parts) >= 3 and parts[1] in GENERATED_TYPES
     made = [e for e in entries if generated_member(e)]
     generated += len(made)
-    entries = [e for e in entries if e not in made]
+    def not_counted(e):
+        parts = e["referencePath"].split("/documentation/", 1)[1].split("/")
+        return (e["title"] in WITNESSES or (len(parts) >= 3 and parts[1] in C_TYPES and e["title"].startswith("init("))
+                or (e["title"] in SET_ALGEBRA and not e["hasAbstract"]))
+    left_out = [e for e in entries if e not in made and not_counted(e)]
+    protocol_members += len(left_out)
+    entries = [e for e in entries if e not in made and e not in left_out]
     with_abstract = sum(1 for e in entries if e["hasAbstract"])
     curated = sum(1 for e in entries if e["isCurated"])
     rows.append((m, len(entries), with_abstract, curated))
@@ -147,6 +166,8 @@ with open("Verification/docs-coverage.txt", "w") as f:
         f.write("%s\t%d\t%d (%d%%)\t%d\n" % (m, n, a, 100 * a // max(n, 1), c))
     f.write("all\t%d\t%d (%d%%)\t%d\n" % (total[0], total[1], 100 * total[1] // max(total[0], 1), total[2]))
     f.write("# and %d generated identifier constants (LocaleIdentifier.de, CurrencyIdentifier.eur, ...), not counted\n" % generated)
+    f.write("# and %d members that a standard protocol defines (==, hash(into:), ...) or initializers that Swift makes for the\n"
+            "# C types of the data (init(table:locales:)), not counted: no comment is written for them\n" % protocol_members)
 with open("work/docs/index.html", "w") as f:
     f.write("<!doctype html><meta charset=utf-8><title>icu4s API</title><h1>icu4s: the modules</h1><ul>%s</ul>\n" % "".join(links))
 print("Verification/docs-coverage.txt: %d modules, %d public symbols, %d with a comment" % (len(rows), total[0], total[1]))

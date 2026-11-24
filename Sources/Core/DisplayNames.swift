@@ -24,6 +24,7 @@ public struct LocalizedNames: Sendable {
         return (table.string(found.reference), source)
     }
 
+    /// The name of a region by its code ("JP": "Japan"), or nil; as `name(for:)` without the locale of the data.
     public subscript(region: String) -> String? { name(for: region)?.name }
 
     /// "DE" gives 82, "001" gives 677. The same rule as in tools/tables.py.

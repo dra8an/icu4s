@@ -18,8 +18,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WITNESSES = {"==(_:_:)", "!=(_:_:)", "<(_:_:)", ">(_:_:)", "<=(_:_:)", ">=(_:_:)", "~=(_:_:)", "hash(into:)", "hashValue",
              "description", "debugDescription", "init(rawValue:)", "rawValue", "RawValue", "allCases", "AllCases",
              "encode(to:)", "init(from:)", "init(stringLiteral:)", "init(integerLiteral:)", "init(extendedGraphemeClusterLiteral:)",
-             "init(unicodeScalarLiteral:)", "makeIterator()", "next()", "startIndex", "endIndex", "index(after:)",
-             "index(before:)", "subscript(_:)", "...(_:_:)", "..<(_:_:)", "...(_:)", "..<(_:)", "consuming(_:startingAt:in:)"}
+             "init(unicodeScalarLiteral:)", "regex", "makeIterator()", "next()", "startIndex", "endIndex", "index(after:)",
+             "index(before:)", "...(_:_:)", "..<(_:_:)", "...(_:)", "..<(_:)", "consuming(_:startingAt:in:)"}
+WITNESSES |= {"insert(_:)", "remove(_:)", "update(with:)", "union(_:)", "intersection(_:)", "symmetricDifference(_:)",
+              "formUnion(_:)", "formIntersection(_:)", "formSymmetricDifference(_:)", "subtracting(_:)", "subtract(_:)",
+              "isSubset(of:)", "isSuperset(of:)", "isDisjoint(with:)", "isStrictSubset(of:)", "isStrictSuperset(of:)",
+              "isEmpty", "contains(_:)", "init(arrayLiteral:)"}   # SetAlgebra's, on the OptionSets
 GENERATED = {"LocaleIdentifier", "CurrencyIdentifier", "TransliteratorIdentifier", "UnitIdentifier", "TimeZoneIdentifier", "CalendarIdentifier"}
 GENERATED |= set(re.findall(r'swift_name\("([A-Z][A-Za-z]*)"\)', open(os.path.join(ROOT, "Sources/CData/include/PropertyValues.h")).read()))
 
