@@ -82,6 +82,7 @@ public struct EraYear: Sendable, Hashable {
     /// Whether the era/century is needed to unambiguously display this year.
     public let ambiguity: YearAmbiguity
 
+    /// The year of an era from its fields; by default a year that needs no era or century to be shown unambiguously.
     public init(era: String, year: Int32, extendedYear: Int32, ambiguity: YearAmbiguity = .unambiguous) {
         self.era = era
         self.year = year
@@ -104,6 +105,7 @@ public struct CyclicYear: Sendable, Hashable {
     /// The ISO year that corresponds to (or is closest to) this cyclic year.
     public let relatedIso: Int32
 
+    /// A year of the 60-year cycle (1 to 60) with the ISO year that it corresponds to.
     public init(yearOfCycle: UInt8, relatedIso: Int32) {
         self.yearOfCycle = yearOfCycle
         self.relatedIso = relatedIso

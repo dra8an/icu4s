@@ -38,18 +38,30 @@ public struct Month: Sendable, Hashable {
         MonthCode(number: number, isLeap: isLeap)
     }
 
-    // Convenience factory methods for common months.
+    // The months of the Gregorian calendar by their names.
+    /// `Month.new(1)`, the first month: January in the Gregorian calendar and the calendars based on it.
     public static func january() -> Month { .new(1) }
+    /// `Month.new(2)`, the second month: February in the Gregorian calendar and the calendars based on it.
     public static func february() -> Month { .new(2) }
+    /// `Month.new(3)`, the third month: March in the Gregorian calendar and the calendars based on it.
     public static func march() -> Month { .new(3) }
+    /// `Month.new(4)`, the fourth month: April in the Gregorian calendar and the calendars based on it.
     public static func april() -> Month { .new(4) }
+    /// `Month.new(5)`, the fifth month: May in the Gregorian calendar and the calendars based on it.
     public static func may() -> Month { .new(5) }
+    /// `Month.new(6)`, the sixth month: June in the Gregorian calendar and the calendars based on it.
     public static func june() -> Month { .new(6) }
+    /// `Month.new(7)`, the seventh month: July in the Gregorian calendar and the calendars based on it.
     public static func july() -> Month { .new(7) }
+    /// `Month.new(8)`, the eighth month: August in the Gregorian calendar and the calendars based on it.
     public static func august() -> Month { .new(8) }
+    /// `Month.new(9)`, the ninth month: September in the Gregorian calendar and the calendars based on it.
     public static func september() -> Month { .new(9) }
+    /// `Month.new(10)`, the tenth month: October in the Gregorian calendar and the calendars based on it.
     public static func october() -> Month { .new(10) }
+    /// `Month.new(11)`, the eleventh month: November in the Gregorian calendar and the calendars based on it.
     public static func november() -> Month { .new(11) }
+    /// `Month.new(12)`, the twelfth month: December in the Gregorian calendar and the calendars based on it.
     public static func december() -> Month { .new(12) }
 }
 

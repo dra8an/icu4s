@@ -3,9 +3,13 @@
 
 /// A time of day, with no date and no time zone: 0:00 to 23:59:59.999999999.
 public struct PlainTime: Sendable, Hashable, Comparable, CustomStringConvertible {
+    /// The hour, 0 to 23.
     public let hour: UInt8
+    /// The minute, 0 to 59.
     public let minute: UInt8
+    /// The second, 0 to 59.
     public let second: UInt8
+    /// The fraction of the second in nanoseconds, 0 to 999,999,999.
     public let nanosecond: UInt32
 
     /// Why a time could not be made.
@@ -60,9 +64,12 @@ public struct PlainTime: Sendable, Hashable, Comparable, CustomStringConvertible
 
 /// A date and a time of day in one calendar system, with no time zone: Temporal's PlainDateTime.
 public struct PlainDateTime<C: CalendarProtocol>: Sendable, Comparable, CustomStringConvertible {
+    /// The date.
     public let date: PlainDate<C>
+    /// The time of day.
     public let time: PlainTime
 
+    /// A date and time from a date and a time of day.
     public init(date: PlainDate<C>, time: PlainTime) {
         self.date = date
         self.time = time

@@ -17,6 +17,7 @@ import CalendarCore
 public struct Julian: CalendarProtocol, Sendable {
     public static let calendarIdentifier = "julian"
 
+    /// The calendar. It has no settings: a value only names the calendar.
     public init() {}
 
     public func newDate(year: YearInput, month: Month, day: UInt8) throws -> JulianDateInner {

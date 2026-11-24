@@ -9,12 +9,25 @@ internal import Synchronization
 
 /// A variant of the Chinese calendar.
 public protocol EastAsianVariant: Sendable {
+    /// The CLDR identifier of the variant's calendar: "chinese", "dangi" or "vietnamese".
     static var calendarIdentifier: String { get }
 }
 
-public enum China: EastAsianVariant { public static let calendarIdentifier = "chinese" }
-public enum Korea: EastAsianVariant { public static let calendarIdentifier = "dangi" }
-public enum Vietnam: EastAsianVariant { public static let calendarIdentifier = "vietnamese" }
+/// The Chinese variant (CLDR "chinese").
+public enum China: EastAsianVariant {
+    /// "chinese".
+    public static let calendarIdentifier = "chinese"
+}
+/// The Korean variant, Dangi (CLDR "dangi").
+public enum Korea: EastAsianVariant {
+    /// "dangi".
+    public static let calendarIdentifier = "dangi"
+}
+/// The Vietnamese variant (CLDR "vietnamese").
+public enum Vietnam: EastAsianVariant {
+    /// "vietnamese".
+    public static let calendarIdentifier = "vietnamese"
+}
 
 /// A date of a Chinese-family calendar: its year (with the lengths of its months), the position of the month in the
 /// year, and the day.
@@ -39,9 +52,13 @@ public struct ChineseDateInner: Comparable, Hashable, Sendable {
     }
 }
 
+/// A lunisolar calendar of the Chinese family, for one variant: use `Chinese`, `Dangi` or `Vietnamese`. The years 1901 to
+/// 2100 come from tables made from ICU, the others from the month rules over the astronomy, as in ICU4C. The extended
+/// year is the related ISO year (2023 for the year that starts in January 2023), as in ICU4X.
 public struct ChineseCalendar<V: EastAsianVariant>: CalendarProtocol, Sendable {
     public static var calendarIdentifier: String { V.calendarIdentifier }
 
+    /// The calendar. It has no settings: a value only names the calendar.
     public init() {}
 
     private var variant: ChineseCalendarVariant {
@@ -107,8 +124,11 @@ public struct ChineseCalendar<V: EastAsianVariant>: CalendarProtocol, Sendable {
     public func isInLeapYear(_ date: ChineseDateInner) -> Bool { date.year.leapOrdinal != nil }
 }
 
+/// The Chinese calendar (CLDR "chinese").
 public typealias Chinese = ChineseCalendar<China>
+/// The Korean calendar, Dangi (CLDR "dangi").
 public typealias Dangi = ChineseCalendar<Korea>
+/// The Vietnamese calendar (CLDR "vietnamese").
 public typealias Vietnamese = ChineseCalendar<Vietnam>
 
 extension _ChineseYear: Hashable {

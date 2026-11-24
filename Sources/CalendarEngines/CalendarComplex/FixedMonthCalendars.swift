@@ -92,17 +92,22 @@ private func islamicExtendedYear(era: String, year: Int32) -> Int32? {
 /// The years of the Amete Alem calendar are those of the Amete Mihret calendar plus 5500.
 private let ameteAlemOffset: Int32 = 5500
 
+/// The Coptic calendar (CLDR "coptic"): 12 months of 30 days and a 13th month of 5 or 6 days, in one era ("am").
 public struct Coptic: FixedMonthCalendar, Sendable {
     public static let calendarIdentifier = "coptic"
     static let arithmetic = _CalendarFixedMonth.Arithmetic.coptic
+    /// The calendar. It has no settings: a value only names the calendar.
     public init() {}
     func eraYear(_ extendedYear: Int32) -> EraYear { singleEra("am", extendedYear) }
     func extendedYear(era: String, year: Int32) -> Int32? { era == "am" ? year : nil }
 }
 
+/// The Ethiopian calendar with the Amete Mihret era (CLDR "ethiopian"): 12 months of 30 days and a 13th month of 5
+/// or 6 days, in the era "incar"; a year of the Amete Alem era ("mundi") is taken back by 5500 years.
 public struct Ethiopian: FixedMonthCalendar, Sendable {
     public static let calendarIdentifier = "ethiopian"
     static let arithmetic = _CalendarFixedMonth.Arithmetic.ethiopicAmeteMihret
+    /// The calendar. It has no settings: a value only names the calendar.
     public init() {}
     func eraYear(_ extendedYear: Int32) -> EraYear { singleEra("incar", extendedYear) }
     func extendedYear(era: String, year: Int32) -> Int32? { era == "incar" ? year : era == "mundi" ? year - ameteAlemOffset : nil }
@@ -112,22 +117,27 @@ public struct Ethiopian: FixedMonthCalendar, Sendable {
 public struct EthiopianAmeteAlem: FixedMonthCalendar, Sendable {
     public static let calendarIdentifier = "ethiopic-amete-alem"
     static let arithmetic = _CalendarFixedMonth.Arithmetic.ethiopicAmeteAlem
+    /// The calendar. It has no settings: a value only names the calendar.
     public init() {}
     func eraYear(_ extendedYear: Int32) -> EraYear { singleEra("mundi", extendedYear) }
     func extendedYear(era: String, year: Int32) -> Int32? { era == "mundi" ? year : era == "incar" ? year + ameteAlemOffset : nil }
 }
 
+/// The Persian (Solar Hijri) calendar (CLDR "persian"), in one era ("ap"), with ICU4C's arithmetic.
 public struct Persian: FixedMonthCalendar, Sendable {
     public static let calendarIdentifier = "persian"
     static let arithmetic = _CalendarFixedMonth.Arithmetic.persian
+    /// The calendar. It has no settings: a value only names the calendar.
     public init() {}
     func eraYear(_ extendedYear: Int32) -> EraYear { singleEra("ap", extendedYear) }
     func extendedYear(era: String, year: Int32) -> Int32? { era == "ap" ? year : nil }
 }
 
+/// The Indian national calendar (Saka; CLDR "indian"), in one era ("shaka").
 public struct Indian: FixedMonthCalendar, Sendable {
     public static let calendarIdentifier = "indian"
     static let arithmetic = _CalendarFixedMonth.Arithmetic.indian
+    /// The calendar. It has no settings: a value only names the calendar.
     public init() {}
     func eraYear(_ extendedYear: Int32) -> EraYear { singleEra("shaka", extendedYear) }
     func extendedYear(era: String, year: Int32) -> Int32? { era == "shaka" ? year : nil }
@@ -137,6 +147,7 @@ public struct Indian: FixedMonthCalendar, Sendable {
 public struct IslamicCivil: FixedMonthCalendar, Sendable {
     public static let calendarIdentifier = "islamic-civil"
     static let arithmetic = _CalendarFixedMonth.Arithmetic.islamicCivil
+    /// The calendar. It has no settings: a value only names the calendar.
     public init() {}
     func eraYear(_ extendedYear: Int32) -> EraYear { islamicEra(extendedYear) }
     func extendedYear(era: String, year: Int32) -> Int32? { islamicExtendedYear(era: era, year: year) }
@@ -146,14 +157,18 @@ public struct IslamicCivil: FixedMonthCalendar, Sendable {
 public struct IslamicTabular: FixedMonthCalendar, Sendable {
     public static let calendarIdentifier = "islamic-tbla"
     static let arithmetic = _CalendarFixedMonth.Arithmetic.islamicTabular
+    /// The calendar. It has no settings: a value only names the calendar.
     public init() {}
     func eraYear(_ extendedYear: Int32) -> EraYear { islamicEra(extendedYear) }
     func extendedYear(era: String, year: Int32) -> Int32? { islamicExtendedYear(era: era, year: year) }
 }
 
+/// The Islamic calendar of Saudi Arabia, Umm al-Qura (CLDR "islamic-umalqura"), in the eras "ah" and "bh" (before the
+/// Hijra).
 public struct IslamicUmmAlQura: FixedMonthCalendar, Sendable {
     public static let calendarIdentifier = "islamic-umalqura"
     static let arithmetic = _CalendarFixedMonth.Arithmetic.islamicUmmAlQura
+    /// The calendar. It has no settings: a value only names the calendar.
     public init() {}
     func eraYear(_ extendedYear: Int32) -> EraYear { islamicEra(extendedYear) }
     func extendedYear(era: String, year: Int32) -> Int32? { islamicExtendedYear(era: era, year: year) }
@@ -165,6 +180,7 @@ public struct IslamicUmmAlQura: FixedMonthCalendar, Sendable {
 public struct IslamicAstronomical: FixedMonthCalendar, Sendable {
     public static let calendarIdentifier = "islamic"
     static let arithmetic = _CalendarFixedMonth.Arithmetic.islamicUmmAlQura
+    /// The calendar. It has no settings: a value only names the calendar.
     public init() {}
     func eraYear(_ extendedYear: Int32) -> EraYear { islamicEra(extendedYear) }
     func extendedYear(era: String, year: Int32) -> Int32? { islamicExtendedYear(era: era, year: year) }

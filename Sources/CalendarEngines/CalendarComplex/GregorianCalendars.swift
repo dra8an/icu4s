@@ -101,9 +101,12 @@ private func gregorianAmbiguity(_ extendedYear: Int32) -> YearAmbiguity {
     }
 }
 
+/// The Gregorian calendar as ICU4C has it (CLDR "gregorian"): the Julian calendar before 15 October 1582 and the
+/// Gregorian rules from that day, in the eras "ce" and "bce" ("ad" and "bc" are taken too).
 public struct Gregorian: GregorianBased, Sendable {
     public static let calendarIdentifier = "gregorian"
     static let yearOffset: Int32 = 0
+    /// The calendar. It has no settings: a value only names the calendar.
     public init() {}
     func eraYear(_ y: Int32) -> EraYear {
         y > 0 ? EraYear(era: "ce", year: y, extendedYear: y, ambiguity: gregorianAmbiguity(y))
@@ -118,6 +121,7 @@ public struct Gregorian: GregorianBased, Sendable {
 public struct Iso: GregorianBased, Sendable {
     public static let calendarIdentifier = "iso8601"
     static let yearOffset: Int32 = 0
+    /// The calendar. It has no settings: a value only names the calendar.
     public init() {}
     func eraYear(_ y: Int32) -> EraYear { EraYear(era: "default", year: y, extendedYear: y, ambiguity: .unambiguous) }
     func extendedYear(era: String, year: Int32) -> Int32? { era == "default" ? year : nil }
@@ -127,6 +131,7 @@ public struct Iso: GregorianBased, Sendable {
 public struct Buddhist: GregorianBased, Sendable {
     public static let calendarIdentifier = "buddhist"
     static let yearOffset: Int32 = 543
+    /// The calendar. It has no settings: a value only names the calendar.
     public init() {}
     func eraYear(_ y: Int32) -> EraYear { EraYear(era: "be", year: y, extendedYear: y, ambiguity: .centuryRequired) }
     func extendedYear(era: String, year: Int32) -> Int32? { era == "be" ? year : nil }
@@ -136,6 +141,7 @@ public struct Buddhist: GregorianBased, Sendable {
 public struct Roc: GregorianBased, Sendable {
     public static let calendarIdentifier = "roc"
     static let yearOffset: Int32 = -1911
+    /// The calendar. It has no settings: a value only names the calendar.
     public init() {}
     func eraYear(_ y: Int32) -> EraYear {
         y > 0 ? EraYear(era: "roc", year: y, extendedYear: y, ambiguity: .centuryRequired)
@@ -152,6 +158,7 @@ public struct Japanese: GregorianBased, Sendable {
     public static let calendarIdentifier = "japanese"
     static let yearOffset: Int32 = 0
     private static let codes = [232: "meiji", 233: "taisho", 234: "showa", 235: "heisei", 236: "reiwa"]
+    /// The calendar. It has no settings: a value only names the calendar.
     public init() {}
 
     func eraYear(_ y: Int32) -> EraYear { Gregorian().eraYear(y) }

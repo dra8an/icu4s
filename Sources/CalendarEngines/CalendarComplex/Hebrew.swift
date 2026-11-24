@@ -20,6 +20,7 @@ import CalendarSimple
 public struct Hebrew: CalendarProtocol, Sendable {
     public static let calendarIdentifier = "hebrew"
 
+    /// The calendar. It has no settings: a value only names the calendar.
     public init() {}
 
     public func newDate(year: YearInput, month: Month, day: UInt8) throws -> HebrewDateInner {

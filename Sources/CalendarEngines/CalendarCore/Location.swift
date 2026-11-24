@@ -7,11 +7,17 @@
 /// - `elevation`: meters above sea level
 /// - `utcOffset`: UTC offset in fractional days (e.g., UTC+1 = 1.0/24.0)
 public struct Location: Sendable {
+    /// The latitude in degrees, -90 to 90 (north is positive).
     public let latitude: Double
+    /// The longitude in degrees, -180 to 180 (east is positive).
     public let longitude: Double
+    /// The elevation in meters above sea level.
     public let elevation: Double
+    /// The offset from UTC in fractions of a day (UTC+1 is 1/24).
     public let utcOffset: Double
 
+    /// A location from its latitude and longitude (degrees), its elevation (meters) and its offset from UTC (fractions
+    /// of a day).
     public init(latitude: Double, longitude: Double, elevation: Double, utcOffset: Double) {
         self.latitude = latitude
         self.longitude = longitude

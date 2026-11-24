@@ -16,6 +16,7 @@ public enum GregorianArithmetic {
     private static let daysInYear: Int64 = 365
     private static let daysIn4YearCycle: Int64 = 365 * 4 + 1          // 1461
     private static let daysIn100YearCycle: Int64 = 25 * 1461 - 1       // 36524
+    /// The days of 400 Gregorian years, after which the calendar repeats: 146,097.
     public static let daysIn400YearCycle: Int64 = 4 * 36524 + 1               // 146097
 
     // MARK: - Leap Year
