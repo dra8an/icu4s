@@ -121,7 +121,10 @@ enum CollationFastLatin {
             if i >= headerLength {
                 return -1  // variableTop >= digits, should not occur
             }
-            miniVarTop = UInt32(table[i])
+            // Turn the max long-primary for the group into a max CE (ICU-21992, ICU4C's fix of 2026-08-21, newer than the
+            // user's branch: non-ASCII spaces are tertiary-greater than the ASCII space, so with maxVariable space their mini
+            // CEs were above the variable top and compared as not variable; found by regcoll.cpp's TestICU21992, D9).
+            miniVarTop = UInt32(table[i]) | CollationFastLatin.tertiaryMask
         }
 
         var digitsAreReordered = false
