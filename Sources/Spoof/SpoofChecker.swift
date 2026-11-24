@@ -119,7 +119,8 @@ public struct SpoofChecker: Sendable {
         public static let characterNotAllowed = Checks(rawValue: 64)
         /// Digits of more than one decimal digit set, as "8" and "৪" (USPOOF_MIXED_NUMBERS).
         public static let mixedNumbers = Checks(rawValue: 128)
-        /// A dotless letter ("ı", "ȷ") followed by a combining mark above that hides it (USPOOF_HIDDEN_OVERLAY).
+        /// A combining dot above (U+0307) after a letter that would hide it: "i", "j", "ı", "ȷ", "l", a soft-dotted letter,
+        /// or one that looks like them (USPOOF_HIDDEN_OVERLAY).
         public static let hiddenOverlay = Checks(rawValue: 256)
         /// Every check (USPOOF_ALL_CHECKS).
         public static let all = Checks(rawValue: 0xFFFF)
