@@ -64,11 +64,22 @@ public struct ComposingNormalizer: Sendable {
     @usableFromInline let decomposing: DecomposingNormalizer
     let compositions: Compositions
     @usableFromInline let quickChecks: NFCQuickCheck
+    /// FCC (decision 171): a mark composes only with the character right before it (ICU4C's UNORM2_COMPOSE_CONTIGUOUS).
+    @usableFromInline let contiguous: Bool
 
-    package init(data: NormalizationData, compat: CompatibilityData?, compositions: Compositions, quickChecks: NFCQuickCheck) {
+    package init(data: NormalizationData, compat: CompatibilityData?, compositions: Compositions, quickChecks: NFCQuickCheck,
+                 contiguous: Bool = false) {
         decomposing = DecomposingNormalizer(data: data, compat: compat)
         self.compositions = compositions
         self.quickChecks = quickChecks
+        self.contiguous = contiguous
+    }
+
+    /// The same form with contiguous composition only: FCC from NFC.
+    @usableFromInline
+    package func withContiguousComposition() -> ComposingNormalizer {
+        ComposingNormalizer(data: decomposing.data, compat: decomposing.compat, compositions: compositions, quickChecks: quickChecks,
+                            contiguous: true)
     }
 
     /// The text in the normalization form.
@@ -102,6 +113,8 @@ public struct ComposingNormalizer: Sendable {
     func checkText(_ text: String) -> QuickCheckResult {
         let data = decomposing.data
         var lastClass: UInt8 = 0
+        // FCC: the trail ccc of the character before, when its own ccc is 0 (a mark below it does not compose with it).
+        var lastTrail: UInt8 = 0
         var result = QuickCheckResult.yes
         for scalar in text.unicodeScalars {
             let c = scalar.value
@@ -110,13 +123,17 @@ public struct ComposingNormalizer: Sendable {
             if c < 0x300 {
                 if c >= 0xA0, decomposing.compat?.hasDecomposition(c) ?? false { return .no }
                 lastClass = 0
+                if contiguous { lastTrail = data.fcd(c).trail }
                 continue
             }
             // A Hangul syllable stays in NFC and NFKC, and never composes with the one before it.
-            if c >= 0xAC00 && c <= 0xD7A3 { lastClass = 0; continue }
+            if c >= 0xAC00 && c <= 0xD7A3 { lastClass = 0; lastTrail = 0; continue }
             let (ccc, decomposes) = data.cccAndDecomposition(c)
             if ccc != 0 && lastClass > ccc { return .no }
+            // FCC (ICU4C's composeQuickCheck with onlyContiguous): out of order with the trail of the character before.
+            if contiguous && ccc != 0 && lastTrail > ccc { return .no }
             lastClass = ccc
+            if contiguous { lastTrail = ccc == 0 ? data.fcd(c).trail : 0 }
             if decomposing.compat?.hasDecomposition(c) ?? false { return .no }
             // NFC_QC of the data: No (a decomposition that does not compose back), Maybe (may compose with the one before).
             if decomposes && quickChecks.isNo(c) { return .no }
@@ -148,7 +165,12 @@ public struct ComposingNormalizer: Sendable {
                 result[starter] = composite
                 continue
             }
-            if chClass == 0 { starter = result.count }
+            if chClass == 0 {
+                starter = result.count
+            } else if contiguous {
+                // FCC: a mark that stays blocks the starter (ICU4C's recompose with onlyContiguous).
+                starter = -1
+            }
             lastClass = chClass
             result.append(c)
         }
@@ -156,7 +178,88 @@ public struct ComposingNormalizer: Sendable {
     }
 }
 
+/// Writes text in FCD (decision 171): "fast C or D", a text that canonical closure does not need to decompose; the
+/// pieces that are out of canonical order are decomposed and put in order, the rest stays as it is. ICU4C's
+/// Normalizer2 with UNORM2_FCD (makeFCD). Not a normalization form: two canonically equivalent texts can have different
+/// FCD texts. ICU4X has none.
+public struct FCDNormalizer: Sendable {
+    @usableFromInline let decomposing: DecomposingNormalizer
+
+    @usableFromInline
+    package init(decomposing: DecomposingNormalizer) { self.decomposing = decomposing }
+
+    // The bodies are emitted into the app that calls them: an app that only uses NFC does not carry FCD.
+
+    /// The text in FCD: ICU4C's makeFCD.
+    @_alwaysEmitIntoClient
+    public func normalize(_ text: String) -> String {
+        let scalars = Array(text.unicodeScalars)
+        var out: [Unicode.Scalar] = []
+        out.reserveCapacity(scalars.count)
+        // The last FCD boundary in the text: before a character with lead ccc 0 whose trail ccc is above 1, else after it;
+        // after a mark in order whose trail ccc is at most 1. The output ends with the text from the boundary, unchanged
+        // (a decomposed piece ends at a boundary).
+        var boundary = 0
+        var lastTrail: UInt8 = 0
+        var i = 0
+        while i < scalars.count {
+            let (lead, trail) = decomposing.data.fcd(scalars[i].value)
+            if lead == 0 {
+                boundary = trail > 1 ? i : i + 1
+            } else if lastTrail <= lead {
+                if trail <= 1 { boundary = i + 1 }
+            } else {
+                // Out of order: decompose and put in order from the boundary to the next character with lead ccc 0.
+                var end = i + 1
+                while end < scalars.count && decomposing.data.fcd(scalars[end].value).lead != 0 { end += 1 }
+                out.removeLast(i - boundary)
+                var piece = String.UnicodeScalarView()
+                piece.append(contentsOf: scalars[boundary..<end])
+                out.append(contentsOf: decomposing.normalize(String(piece)).unicodeScalars)
+                boundary = end
+                lastTrail = 0
+                i = end
+                continue
+            }
+            out.append(scalars[i])
+            lastTrail = trail
+            i += 1
+        }
+        var result = String.UnicodeScalarView()
+        result.append(contentsOf: out)
+        return String(result)
+    }
+
+    /// True when the text is in FCD: no character starts with a mark of a lower class than the end of the one before.
+    @_alwaysEmitIntoClient
+    public func isNormalized(_ text: String) -> Bool { quickCheck(text) == .yes }
+
+    /// The quick check of FCD (ICU4C's FCDNormalizer2): `yes` or `no`, never `maybe`.
+    @_alwaysEmitIntoClient
+    public func quickCheck(_ text: String) -> QuickCheckResult {
+        var lastTrail: UInt8 = 0
+        for scalar in text.unicodeScalars {
+            let (lead, trail) = decomposing.data.fcd(scalar.value)
+            if lead != 0 && lastTrail > lead { return .no }
+            lastTrail = trail
+        }
+        return .yes
+    }
+}
+
 extension CanonicalNormalization {
+    /// FCD (decision 171).
+    @_alwaysEmitIntoClient
+    public func fcdNormalizer() -> FCDNormalizer {
+        FCDNormalizer(decomposing: decomposingNormalizer())
+    }
+
+    /// FCC (decision 171): NFC with contiguous composition only.
+    @_alwaysEmitIntoClient
+    public func contiguousComposingNormalizer() -> ComposingNormalizer {
+        composingNormalizer().withContiguousComposition()
+    }
+
     /// NFC.
     public func composingNormalizer() -> ComposingNormalizer {
         ComposingNormalizer(data: data, compat: nil, compositions: compositions, quickChecks: quickCheck)
@@ -191,6 +294,17 @@ extension ComposingNormalizer {
     /// NFKC: compatibility decomposition, then canonical composition.
     @_alwaysEmitIntoClient
     public static func nfkc() -> ComposingNormalizer { CompatibilityNormalization.tables.composingNormalizer() }
+
+    /// FCC (decision 171): canonical decomposition, then canonical composition of a mark only with the character right
+    /// before it. ICU4C's Normalizer2 "nfc" with UNORM2_COMPOSE_CONTIGUOUS.
+    @_alwaysEmitIntoClient
+    public static func fcc() -> ComposingNormalizer { CanonicalNormalization.table.contiguousComposingNormalizer() }
+}
+
+extension FCDNormalizer {
+    /// FCD (decision 171).
+    @_alwaysEmitIntoClient
+    public static func fcd() -> FCDNormalizer { CanonicalNormalization.table.fcdNormalizer() }
 }
 
 extension DecomposingNormalizer {

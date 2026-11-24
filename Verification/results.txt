@@ -479,8 +479,8 @@ the 2 files do not have the same lines: 1258 only ours, 1258 only theirs
 compared: 322742 (locales: 1000). The same: 322742. Different: 0
 
 ######## normalization
-== normalization: every code point alone, and the texts of NormalizationTest.txt, in NFC, NFD, NFKC, NFKD ==
-texts compared: 1150015. Different: 0
+== normalization: every code point alone, the texts of NormalizationTest.txt and of Verification/normalization-order-texts.txt, in NFC, NFD, NFKC, NFKD, FCD, FCC (the text, the quick check, isNormalized) ==
+texts compared: 1165309. Different: 0
 
 ######## segmentation
 == segmentation: grapheme clusters, words, sentences, 24 texts (Verification/segment-texts.txt) ==
@@ -653,24 +653,24 @@ compared: 2979648 lines. The same: 2979648. Different: 0
 
 ######## translit
 == translit: 758 transliterators, forward and reverse, on 30 texts (Verification/translit-texts.txt) ==
-compared: 45480 lines. The same: 45214. Different: 266
+compared: 45480 lines. The same: 45304. Different: 176
     ours:   Any-Any	12	සිංහල භාෂාව; p̣hās̄ʹāthịy s̄wạs̄dīkhrạb krungthephmh̄ānkhr; ພາສາລາວ; ភាសាខ្មែរ; myanmarbharsar; བོད་སྐད་
     ICU4C:  Any-Any	12	සිංහල භාෂාව; p̣hās̄ʹā thịy s̄wạs̄dī khrạb krungthephmh̄ānkhr; ພາສາລາວ; ភាសាខ្មែរ; myanmarbharsar; བོད་སྐད་
-    ours:   Any-FCC	1	U_INVALID_ID
-    ICU4C:  Any-FCC	1	Hello, World! 123 ABC xyz.
-    ours:   Any-FCC	2	U_INVALID_ID
-    ICU4C:  Any-FCC	2	Ångström façade naïve coöperate résumé Straße Œuvre ĳ ﬁ ½ ™ © ‘quoted’ “double” — – … •
-    ours:   Any-FCC	3	U_INVALID_ID
-    ICU4C:  Any-FCC	3	The quick brown fox jumps over the lazy dog; THE QUICK. McDonald O'Neil
-    ours:   Any-FCC	4	U_INVALID_ID
-    ICU4C:  Any-FCC	4	Ὀλίγοι ἔμφονες πολλῶν ἀφρόνων φοβερώτεροι — Πλάτωνος; ᾂ ᾳ ὠς Ὠς ὨΣ
-    ours:   Any-FCC	5	U_INVALID_ID
-    ICU4C:  Any-FCC	5	Ελληνικά: Αθήνα, Θεσσαλονίκη, ψυχή, ευαγγέλιο, μπαμπάς, ντομάτα, γκρι, ΟΔΟΣ
-    ours:   Any-FCC	6	U_INVALID_ID
-    ICU4C:  Any-FCC	6	Москва, Санкт-Петербург, Щёлково, Объём, ЮЖНЫЙ, ёжик, Київ, Ґанок, Їжак, Беларусь, Ўзбекистон, Српски, Ђорђе, Љубљана, Њујорк, Џеп
-    ours:   Any-FCC	7	U_INVALID_ID
-    ICU4C:  Any-FCC	7	Македонија, Ѓорче, Ќерка, Ѕвезда; Қазақстан, Өскемен, Ұлы, Үй, Һ; Монгол Улс, Өвөр
-    ours:   Any-FCC	8	U_INVALID_ID
-    ICU4C:  Any-FCC	8	مرحبا بالعالم، القاهرة. كتاب ١٢٣ قرآن إسلام؛ فارسی: پژوهش گچ ژاله چای؛ اردو: ٹوپی ڈاک ڑ ے
-    ours:   Any-FCC	9	U_INVALID_ID
-    ICU4C:  Any-FCC	9	שלום עולם, ירושלים, תל־אביב, חֲנֻכָּה, ש׃ ױ ײ
+    ours:   Any-Latin	12	සිංහල භාෂාව; p̣hās̄ʹāthịy s̄wạs̄dīkhrạb krungthephmh̄ānkhr; ພາສາລາວ; ភាសាខ្មែរ; myanmarbharsar; བོད་སྐད་
+    ICU4C:  Any-Latin	12	සිංහල භාෂාව; p̣hās̄ʹā thịy s̄wạs̄dī khrạb krungthephmh̄ānkhr; ພາສາລາວ; ភាសាខ្មែរ; myanmarbharsar; བོད་སྐད་
+    ours:   Any-Latn	12	සිංහල භාෂාව; p̣hās̄ʹāthịy s̄wạs̄dīkhrạb krungthephmh̄ānkhr; ພາສາລາວ; ភាសាខ្មែរ; myanmarbharsar; བོད་སྐད་
+    ICU4C:  Any-Latn	12	සිංහල භාෂාව; p̣hās̄ʹā thịy s̄wạs̄dī khrạb krungthephmh̄ānkhr; ພາສາລາວ; ភាសាខ្មែរ; myanmarbharsar; བོད་སྐད་
+    ours:   Any-Name	1	U_INVALID_ID
+    ICU4C:  Any-Name	1	\N{LATIN CAPITAL LETTER H}\N{LATIN SMALL LETTER E}\N{LATIN SMALL LETTER L}\N{LATIN SMALL LETTER L}\N{LATIN SMALL LETTER O}\N{COMMA}\N{SPACE}\N{LATIN CAPITAL LETTER W}\N{LATIN SMALL LETTER O}\N{LATIN SMALL LETTER R}\N{LATIN SMALL LETTER L}\N{LATIN SMALL LETTER D}\N{EXCLAMATION MARK}\N{SPAC
+    ours:   Any-Name	2	U_INVALID_ID
+    ICU4C:  Any-Name	2	\N{LATIN CAPITAL LETTER A WITH RING ABOVE}\N{LATIN SMALL LETTER N}\N{LATIN SMALL LETTER G}\N{LATIN SMALL LETTER S}\N{LATIN SMALL LETTER T}\N{LATIN SMALL LETTER R}\N{LATIN SMALL LETTER O WITH DIAERESIS}\N{LATIN SMALL LETTER M}\N{SPACE}\N{LATIN SMALL LETTER F}\N{LATIN SMALL LETTER A}\N{LATI
+    ours:   Any-Name	3	U_INVALID_ID
+    ICU4C:  Any-Name	3	\N{LATIN CAPITAL LETTER T}\N{LATIN SMALL LETTER H}\N{LATIN SMALL LETTER E}\N{SPACE}\N{LATIN SMALL LETTER Q}\N{LATIN SMALL LETTER U}\N{LATIN SMALL LETTER I}\N{LATIN SMALL LETTER C}\N{LATIN SMALL LETTER K}\N{SPACE}\N{LATIN SMALL LETTER B}\N{LATIN SMALL LETTER R}\N{LATIN SMALL LETTER O}\N{LA
+    ours:   Any-Name	4	U_INVALID_ID
+    ICU4C:  Any-Name	4	\N{GREEK CAPITAL LETTER OMICRON WITH PSILI}\N{GREEK SMALL LETTER LAMDA}\N{GREEK SMALL LETTER IOTA WITH TONOS}\N{GREEK SMALL LETTER GAMMA}\N{GREEK SMALL LETTER OMICRON}\N{GREEK SMALL LETTER IOTA}\N{SPACE}\N{GREEK SMALL LETTER EPSILON WITH PSILI AND OXIA}\N{GREEK SMALL LETTER MU}\N{GREEK SM
+    ours:   Any-Name	5	U_INVALID_ID
+    ICU4C:  Any-Name	5	\N{GREEK CAPITAL LETTER EPSILON}\N{GREEK SMALL LETTER LAMDA}\N{GREEK SMALL LETTER LAMDA}\N{GREEK SMALL LETTER ETA}\N{GREEK SMALL LETTER NU}\N{GREEK SMALL LETTER IOTA}\N{GREEK SMALL LETTER KAPPA}\N{GREEK SMALL LETTER ALPHA WITH TONOS}\N{COLON}\N{SPACE}\N{GREEK CAPITAL LETTER ALPHA}\N{GREEK
+    ours:   Any-Name	6	U_INVALID_ID
+    ICU4C:  Any-Name	6	\N{CYRILLIC CAPITAL LETTER EM}\N{CYRILLIC SMALL LETTER O}\N{CYRILLIC SMALL LETTER ES}\N{CYRILLIC SMALL LETTER KA}\N{CYRILLIC SMALL LETTER VE}\N{CYRILLIC SMALL LETTER A}\N{COMMA}\N{SPACE}\N{CYRILLIC CAPITAL LETTER ES}\N{CYRILLIC SMALL LETTER A}\N{CYRILLIC SMALL LETTER EN}\N{CYRILLIC SMALL 
+    ours:   Any-Name	7	U_INVALID_ID
+    ICU4C:  Any-Name	7	\N{CYRILLIC CAPITAL LETTER EM}\N{CYRILLIC SMALL LETTER A}\N{CYRILLIC SMALL LETTER KA}\N{CYRILLIC SMALL LETTER IE}\N{CYRILLIC SMALL LETTER DE}\N{CYRILLIC SMALL LETTER O}\N{CYRILLIC SMALL LETTER EN}\N{CYRILLIC SMALL LETTER I}\N{CYRILLIC SMALL LETTER JE}\N{CYRILLIC SMALL LETTER A}\N{COMMA}\N

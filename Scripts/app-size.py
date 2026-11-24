@@ -94,6 +94,9 @@ print(ComposingNormalizer.nfc().normalize("Cafe\\u{301}"))
 let nfc = ComposingNormalizer.nfc()
 print(nfc.normalize("Cafe\\u{301}"), nfc.isNormalized("Café"), nfc.quickCheck("e\\u{301}"))
 ''', None),
+    "fcd": (["Normalization"], '''import Normalization
+print(FCDNormalizer.fcd().normalize("a\\u{301}\\u{316}"), ComposingNormalizer.fcc().normalize("a\\u{316}\\u{300}"))
+''', None),
     "collation-search": (["Collation", "CollationSearch"], '''import Collation
 import CollationSearch
 let collator = Collator(locale: "de", options: Collator.Options(strength: .primary))

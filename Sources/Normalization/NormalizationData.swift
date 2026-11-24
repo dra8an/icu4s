@@ -36,6 +36,24 @@ package struct NormalizationData: Sendable {
     @inline(__always)
     func hasDecomposition(_ c: UInt32) -> Bool { c >= 0xC0 && (value(c) >> 16) & 7 != 0 }
 
+    /// The ccc of the first and of the last code point of `c`'s full canonical decomposition (`c`'s own ccc twice when it
+    /// has none; 0 for a Hangul syllable): ICU4C's FCD16, for FCD and FCC (decision 171). From one lookup, no buffer.
+    @usableFromInline
+    func fcd(_ c: UInt32) -> (lead: UInt8, trail: UInt8) {
+        if c < 0xC0 { return (0, 0) }
+        let v = value(c)
+        let length = Int((v >> 16) & 7)
+        if length == 0 { let own = c < 0x300 ? 0 : UInt8(truncatingIfNeeded: v); return (own, own) }
+        if length == 7 { return (0, 0) }
+        // The last code point of the decomposition (UTF-16 in the buffer: a trail surrogate ends a supplementary one).
+        let end = Int(v >> 19) + length - 1
+        var last = trie.unit(end)
+        if last & 0xFC00 == 0xDC00, length > 1 {
+            last = 0x10000 + ((trie.unit(end - 1) - 0xD800) << 10) + (last - 0xDC00)
+        }
+        return (UInt8(truncatingIfNeeded: v >> 8), ccc(last))
+    }
+
     /// The ccc and whether `c` has a canonical decomposition, from one lookup: for the quick check, whose body is emitted
     /// into the app that calls it (decision 170).
     @usableFromInline

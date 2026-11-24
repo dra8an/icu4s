@@ -365,7 +365,7 @@ final class Engine: @unchecked Sendable {
     }
 
     static let builtins: Set<String> = ["any-null", "any-lower", "any-upper", "any-title", "any-remove", "any-breakinternal", "any-nfc", "any-nfd",
-                                        "any-nfkc", "any-nfkd", "any-hex", "any-hex/unicode", "any-hex/java", "any-hex/c", "any-hex/xml",
+                                        "any-nfkc", "any-nfkd", "any-fcd", "any-fcc", "any-hex", "any-hex/unicode", "any-hex/java", "any-hex/c", "any-hex/xml",
                                         "any-hex/xml10", "any-hex/perl", "hex-any", "hex-any/unicode", "hex-any/java", "hex-any/c", "hex-any/xml",
                                         "hex-any/xml10", "hex-any/perl"]
 
@@ -571,6 +571,9 @@ final class Engine: @unchecked Sendable {
         case "any-nfd": return Normalize { [nfd] in nfd.normalize($0) }
         case "any-nfkc": return Normalize { [nfkc] in nfkc.normalize($0) }
         case "any-nfkd": return Normalize { [nfkd] in nfkd.normalize($0) }
+        // FCD and FCC (decision 171).
+        case "any-fcd": let fcd = FCDNormalizer(decomposing: nfd); return Normalize { fcd.normalize($0) }
+        case "any-fcc": let fcc = nfc.withContiguousComposition(); return Normalize { fcc.normalize($0) }
         case "any-hex/unicode": return Escape("U+", "", radix: 16, minimum: 4, supplementals: true)
         case "any-hex", "any-hex/java": return Escape("\\u", "", radix: 16, minimum: 4, supplementals: false)
         case "any-hex/c":

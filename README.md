@@ -79,7 +79,7 @@ Code that names a locale or a calendar that the data does not have does not link
 | `Sources/DatePatterns` | date formatting with patterns, the pattern generator, time zones, date names, the Gregorian-based calendars |
 | `Sources/Plurals` | the plural rules |
 | `Sources/Lists` | lists: "a, b, and c" |
-| `Sources/Normalization` | NFC, NFD, NFKC, NFKD |
+| `Sources/Normalization` | NFC, NFD, NFKC, NFKD, and ICU4C's FCD and FCC; `quickCheck` and `isNormalized` |
 | `Sources/Segmentation` | grapheme clusters, words, sentences, lines (ICU4C's break rules) |
 | `Sources/CaseMapping` | lower, upper and title case, folding |
 | `Sources/Collation` | the order of strings in a language: compare, sort keys (the engine of the user's collation branch, ICU4C's data). An app that does not sort Han text can take ICU4C's smaller root, 400 KB less: `{"keys": {"collation-root": ["implicithan"]}}` in `icu-data.json` (Han in code point order, as ICU4X's default) |

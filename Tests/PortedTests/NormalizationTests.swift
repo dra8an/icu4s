@@ -208,3 +208,49 @@ struct QuickCheckTests {
         check([0x0300, 0x0654, 0x0655, 0x09D7, 0x0B3E, 0x0DCF, 0x0DDF, 0x102E, 0x11A8, 0x3099], nfkc.quickCheck, .maybe, "NFKC")
     }
 }
+
+/// ICU4C's test of the FCD check (test/cintltst/cnormtst.c: TestCheckFCD; decision 171), with FCDNormalizer. Its random
+/// strings come from a fixed generator here (ICU4C seeds rand() with the time): 1,000 strings of 19 characters, whose FCD
+/// check must say yes exactly when the NFD of each character, one after the other, is the NFD of the string.
+struct FCDTests {
+    private let fcd = full.canonicalNormalization.fcdNormalizer()
+
+    private func text(_ values: [UInt32]) -> String {
+        var scalars = String.UnicodeScalarView()
+        for value in values { scalars.append(Unicode.Scalar(value)!) }
+        return String(scalars)
+    }
+
+    @Test func checkFCD() {
+        #expect(fcd.quickCheck(text([0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0A])) == .yes)
+        #expect(fcd.quickCheck(text([0x0001, 0x0002, 0x02EA, 0x03EB, 0x0300, 0x0301, 0x02B9, 0x0314, 0x0315, 0x0316])) == .no)
+        #expect(fcd.quickCheck(text([0x0030, 0x0040, 0x0440, 0x056D, 0x064F, 0x06E7, 0x0050, 0x0730, 0x09EE, 0x1E10])) == .yes)
+        let data: [([UInt32], QuickCheckResult)] = [([0x0061, 0x030A, 0x1E05, 0x0302], .yes), ([0x0061, 0x030A, 0x00E2, 0x0323], .no),
+                                                    ([0x0061, 0x0323, 0x00E2, 0x0323], .no), ([0x0061, 0x0323, 0x1E05, 0x0302], .yes)]
+        for (values, want) in data { #expect(fcd.quickCheck(text(values)) == want, "\(values)") }
+    }
+
+    @Test func randomStrings() {
+        let characters: [UInt32] = [0x60, 0x61, 0x62, 0x63, 0x64, 0x65, 0x66, 0x67, 0x68, 0x69, 0x6a,
+                                    0xe0, 0xe1, 0xe2, 0xe3, 0xe4, 0xe5, 0xe6, 0xe7, 0xe8, 0xe9, 0xea,
+                                    0x0300, 0x0301, 0x0302, 0x0303, 0x0304, 0x0305, 0x0306, 0x0307, 0x0308, 0x0309, 0x030a,
+                                    0x0320, 0x0321, 0x0322, 0x0323, 0x0324, 0x0325, 0x0326, 0x0327, 0x0328, 0x0329, 0x032a,
+                                    0x1e00, 0x1e01, 0x1e02, 0x1e03, 0x1e04, 0x1e05, 0x1e06, 0x1e07, 0x1e08, 0x1e09, 0x1e0a]
+        var state: UInt64 = 0x9E3779B97F4A7C15
+        func next() -> Int {
+            state = state &* 6364136223846793005 &+ 1442695040888963407
+            return Int(state >> 33) % characters.count
+        }
+        for _ in 0..<1000 {
+            let values = (0..<19).map { _ in characters[next()] }
+            let pieces = values.map { nfd.normalize(text([$0])) }.joined()
+            let whole = nfd.normalize(text(values))
+            let want: QuickCheckResult = pieces.unicodeScalars.elementsEqual(whole.unicodeScalars) ? .yes : .no
+            #expect(fcd.quickCheck(text(values)) == want, "\(values)")
+            // A text in FCD stays as it is; another becomes FCD.
+            let made = fcd.normalize(text(values))
+            #expect(fcd.isNormalized(made))
+            if want == .yes { #expect(made.unicodeScalars.elementsEqual(text(values).unicodeScalars)) }
+        }
+    }
+}

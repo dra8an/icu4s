@@ -703,8 +703,9 @@ printf "en\nes\nes-MX\nhe\nde\nja\nar\nen-IN\n" | icu $W/icu_lists Verification/
 normalization() {
 oracle icu_normalize.cpp "$ICUUC"
 {
-echo "== normalization: every code point alone, and the texts of NormalizationTest.txt, in NFC, NFD, NFKC, NFKD =="
-{ echo all; grep -v "^#\|^@" Tests/Golden/NormalizationTest.txt | cut -d';' -f1-5 | tr ';' '\n' | grep -v '^$' | sort -u; } > $W/normalize-input.txt
+echo "== normalization: every code point alone, the texts of NormalizationTest.txt and of Verification/normalization-order-texts.txt, in NFC, NFD, NFKC, NFKD, FCD, FCC (the text, the quick check, isNormalized) =="
+# And texts with marks in and out of canonical order, for FCD and FCC (decision 171).
+{ echo all; { grep -v "^#\|^@" Tests/Golden/NormalizationTest.txt | cut -d';' -f1-5 | tr ';' '\n'; grep -v "^#" Verification/normalization-order-texts.txt; } | grep -v '^$' | sort -u; } > $W/normalize-input.txt
 $VERIFY normalize < $W/normalize-input.txt > $W/normalize-swift.txt
 icu $W/icu_normalize < $W/normalize-input.txt > $W/normalize-icu.txt
 echo "texts compared: $(wc -l < $W/normalize-swift.txt | tr -d ' '). Different: $(paste -d'|' $W/normalize-swift.txt $W/normalize-icu.txt | awk -F'|' '$1 != $2' | wc -l | tr -d ' ')"

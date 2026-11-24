@@ -934,14 +934,19 @@ case "normalize":
     // icu4s-verify normalize      standard input: one text on each line, as code points in hexadecimal separated by spaces
     // ("all": every code point alone, 0 to 10FFFF without the surrogates). Each line of the output: the text, then its
     // NFC, NFD, NFKC, NFKD, as code points (see Verification/oracle/icu_normalize.cpp).
+    // And FCD and FCC (decision 171).
+    let fcd = data.canonicalNormalization.fcdNormalizer(), fcc = data.canonicalNormalization.contiguousComposingNormalizer()
     let forms = [data.canonicalNormalization.composingNormalizer().normalize, data.canonicalNormalization.decomposingNormalizer().normalize,
-                 data.compatibilityNormalization.composingNormalizer().normalize, data.compatibilityNormalization.decomposingNormalizer().normalize]
+                 data.compatibilityNormalization.composingNormalizer().normalize, data.compatibilityNormalization.decomposingNormalizer().normalize,
+                 fcd.normalize, fcc.normalize]
     func hex(_ text: String) -> String { text.unicodeScalars.map { String($0.value, radix: 16, uppercase: true) }.joined(separator: " ") }
     // Then the quick check of the text in each form (Y, N, M) and isNormalized (1, 0) in each (decision 170).
     let checks = [data.canonicalNormalization.composingNormalizer().quickCheck, data.canonicalNormalization.decomposingNormalizer().quickCheck,
-                  data.compatibilityNormalization.composingNormalizer().quickCheck, data.compatibilityNormalization.decomposingNormalizer().quickCheck]
+                  data.compatibilityNormalization.composingNormalizer().quickCheck, data.compatibilityNormalization.decomposingNormalizer().quickCheck,
+                  fcd.quickCheck, fcc.quickCheck]
     let normalized = [data.canonicalNormalization.composingNormalizer().isNormalized, data.canonicalNormalization.decomposingNormalizer().isNormalized,
-                      data.compatibilityNormalization.composingNormalizer().isNormalized, data.compatibilityNormalization.decomposingNormalizer().isNormalized]
+                      data.compatibilityNormalization.composingNormalizer().isNormalized, data.compatibilityNormalization.decomposingNormalizer().isNormalized,
+                      fcd.isNormalized, fcc.isNormalized]
     func check(_ result: QuickCheckResult) -> String { switch result { case .yes: "Y"; case .no: "N"; case .maybe: "M" } }
     func line(_ text: String) -> String {
         hex(text) + "\t" + forms.map { hex($0(text)) }.joined(separator: "\t") + "\t" + checks.map { check($0(text)) }.joined(separator: "\t")
