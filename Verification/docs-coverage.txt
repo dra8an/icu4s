@@ -15,7 +15,7 @@ UnicodeProperties	140	137 (97%)	11
 UnicodeSets	39	20 (51%)	5
 UnicodeNames	8	8 (100%)	2
 UnicodeSetsRegex	6	2 (33%)	2
-IDNA	94	10 (10%)	31
+IDNA	94	37 (39%)	31
 Spoof	75	13 (17%)	3
 SpoofBidi	13	5 (38%)	3
 AlphabeticIndexes	27	11 (40%)	3
@@ -41,5 +41,5 @@ LocaleNames	24	21 (87%)	3
 Converters	140	128 (91%)	18
 Dates	479	336 (70%)	222
 DateTimeFormats	121	108 (89%)	42
-all	3279	1550 (47%)	784
+all	3279	1577 (48%)	784
 # and 4196 generated identifier constants (LocaleIdentifier.de, CurrencyIdentifier.eur, ...), not counted

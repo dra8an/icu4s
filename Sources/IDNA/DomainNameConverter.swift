@@ -13,28 +13,47 @@ extension IDNAData: @unchecked @retroactive Sendable {}
 public struct DomainNameErrors: OptionSet, Sendable, Hashable {
     public let rawValue: UInt32
     public init(rawValue: UInt32) { self.rawValue = rawValue }
+    /// A label is empty, or the whole name is (UIDNA_ERROR_EMPTY_LABEL).
     public static let emptyLabel = DomainNameErrors(rawValue: 0x1)
+    /// A label is longer than 63 bytes in ASCII (UIDNA_ERROR_LABEL_TOO_LONG; only when converting to ASCII).
     public static let labelTooLong = DomainNameErrors(rawValue: 0x2)
+    /// The name is longer than 253 bytes in ASCII (UIDNA_ERROR_DOMAIN_NAME_TOO_LONG; only when converting to ASCII).
     public static let domainNameTooLong = DomainNameErrors(rawValue: 0x4)
+    /// A label starts with a hyphen (UIDNA_ERROR_LEADING_HYPHEN).
     public static let leadingHyphen = DomainNameErrors(rawValue: 0x8)
+    /// A label ends with a hyphen (UIDNA_ERROR_TRAILING_HYPHEN).
     public static let trailingHyphen = DomainNameErrors(rawValue: 0x10)
+    /// A label has hyphens in its third and fourth positions, as "ab--c" (UIDNA_ERROR_HYPHEN_3_4).
     public static let hyphen3And4 = DomainNameErrors(rawValue: 0x20)
+    /// A label starts with a combining mark (UIDNA_ERROR_LEADING_COMBINING_MARK).
     public static let leadingCombiningMark = DomainNameErrors(rawValue: 0x40)
+    /// A label has a character that UTS #46 does not allow (UIDNA_ERROR_DISALLOWED).
     public static let disallowed = DomainNameErrors(rawValue: 0x80)
+    /// A label starts with "xn--" but is not valid Punycode (UIDNA_ERROR_PUNYCODE).
     public static let punycode = DomainNameErrors(rawValue: 0x100)
+    /// A label has a dot: only for the functions of one label (UIDNA_ERROR_LABEL_HAS_DOT).
     public static let labelHasDot = DomainNameErrors(rawValue: 0x200)
+    /// An "xn--" label decodes to a text that is not a valid label (UIDNA_ERROR_INVALID_ACE_LABEL).
     public static let invalidACELabel = DomainNameErrors(rawValue: 0x400)
+    /// A label does not meet the bidi rules of RFC 5893 (UIDNA_ERROR_BIDI).
     public static let bidi = DomainNameErrors(rawValue: 0x800)
+    /// A zero width joiner or non-joiner is where RFC 5892's CONTEXTJ rules do not allow it (UIDNA_ERROR_CONTEXTJ).
     public static let contextJ = DomainNameErrors(rawValue: 0x1000)
+    /// A punctuation character is where RFC 5892's CONTEXTO rules do not allow it: the middle dot, the Greek keraia, the
+    /// Hebrew geresh and gershayim, the katakana middle dot (UIDNA_ERROR_CONTEXTO_PUNCTUATION).
     public static let contextOPunctuation = DomainNameErrors(rawValue: 0x2000)
+    /// Arabic-Indic digits and extended Arabic-Indic digits are mixed in a label (UIDNA_ERROR_CONTEXTO_DIGITS).
     public static let contextODigits = DomainNameErrors(rawValue: 0x4000)
 }
 
 /// The result of an IDNA conversion: the text, the errors, and whether transitional processing would give another text
 /// (ICU4C's IDNAInfo).
 public struct DomainNameResult: Sendable, Hashable {
+    /// The converted name; with errors, the text that ICU4C gives too.
     public let text: String
+    /// The errors; empty when the name is valid.
     public let errors: DomainNameErrors
+    /// Whether transitional processing would give another text (the name has "ß", "ς", or a joiner).
     public let isTransitionalDifferent: Bool
 }
 
@@ -63,11 +82,17 @@ public struct DomainNameConverter: Sendable {
     public struct Options: OptionSet, Sendable, Hashable {
         public let rawValue: UInt32
         public init(rawValue: UInt32) { self.rawValue = rawValue }
+        /// Only letters, digits and hyphens in ASCII, as the host names of STD 3 (UIDNA_USE_STD3_RULES).
         public static let useSTD3Rules = Options(rawValue: 0x2)
+        /// Check the bidi rules of RFC 5893 (UIDNA_CHECK_BIDI).
         public static let checkBidi = Options(rawValue: 0x4)
+        /// Check RFC 5892's CONTEXTJ rules for the zero width joiner and non-joiner (UIDNA_CHECK_CONTEXTJ).
         public static let checkContextJ = Options(rawValue: 0x8)
+        /// Nontransitional processing to ASCII: "ß" stays "ß" ("xn--zca"), not "ss" (UIDNA_NONTRANSITIONAL_TO_ASCII).
         public static let nontransitionalToASCII = Options(rawValue: 0x10)
+        /// Nontransitional processing to Unicode (UIDNA_NONTRANSITIONAL_TO_UNICODE).
         public static let nontransitionalToUnicode = Options(rawValue: 0x20)
+        /// Check RFC 5892's CONTEXTO rules for some punctuation and digits (UIDNA_CHECK_CONTEXTO).
         public static let checkContextO = Options(rawValue: 0x40)
         // Decision 153.
         /// Nontransitional processing both ways, with the checks of bidi (CheckBidi) and of joiners (CheckJoiners), as
@@ -78,6 +103,7 @@ public struct DomainNameConverter: Sendable {
 
     let data: IDNAProperties
     let nfc: ComposingNormalizer
+    /// The options of the converter.
     public let options: Options
 
     init(data: IDNAProperties, nfc: ComposingNormalizer, options: Options) { (self.data, self.nfc, self.options) = (data, nfc, options) }
@@ -684,6 +710,7 @@ enum Punycode {
 }
 
 extension IDNAData {
+    /// A converter over this data, with `.default` options unless others are given.
     public func converter(options: DomainNameConverter.Options = .default) -> DomainNameConverter {
         let table = TableReader(table: self.idna, locales: self.locales, kind: 33, name: "idna")
         guard let root = table.locales.locale("und".utf8), let reference = table.reference(locale: root, key: 0) else { preconditionFailure("no idna data") }
@@ -695,6 +722,7 @@ extension IDNAData {
 // One form of each initializer (decision 112). The data does not depend on the locale.
 
 extension DomainNameConverter {
+    /// A converter, with `.default` options unless others are given (the WHATWG URL Standard's processing).
     @_alwaysEmitIntoClient
     public init(options: Options = .default) { self = IDNAData.tables.converter(options: options) }
 }
