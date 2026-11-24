@@ -16,6 +16,9 @@ pack = tables.read_pack('Data/full.pack')
 print('\n'.join(sorted(pack.locales.parents)))" > $OUT/locales.txt
 DYLD_LIBRARY_PATH=$ICU/lib work/collation_export $OUT/tailorings < $OUT/locales.txt > $OUT/index.tsv || exit 1
 cp $BUILD/coll/ucadata.icu $OUT/ucadata.icu
+# ICU4C's other root, implicithan (Han in code point order; decision 168): ICU4C's data built with it differs only in this
+# file (its 176 collation bundles are the same bytes on both roots), so it is the root alone.
+cp ${ICU_SOURCE:-experiments/02-icu4c-manifest/work/src/icu4c/source}/data/in/coll/ucadata-implicithan.icu $OUT/ucadata-implicithan.icu
 mkdir -p $OUT/types
 TYPES=$(DYLD_LIBRARY_PATH=$ICU/lib work/collation_export --types | tr '\n' ' ')
 [ "$TYPES" = "standard compat search traditional phonebook emoji eor unihan searchjl phonetic dictionary pinyin stroke zhuyin " ] || { echo "ICU4C's collation types changed: update TYPES of DataBuild/kind_collation.py and the module Collation: $TYPES"; exit 1; }

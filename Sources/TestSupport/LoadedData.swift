@@ -42,6 +42,10 @@ public final class LoadedData: @unchecked Sendable {
         self.data = data
         list = LoadedData.copy(data.locales.bytes())
         for (kind, table) in data.tables { tables[kind] = LoadedData.copy(try table.bytes(data.locales)) }
+        // The kind collation with ICU4C's other root (decision 168), as the cut of an app that asks for it gives it.
+        if let collation = data.tables["collation"], let root = data.tables["collation/implicithan"]?.entries["und"]?[0] {
+            tables["collation+implicithan"] = LoadedData.copy(try collation.withCollationRoot(root).bytes(data.locales))
+        }
         // A data set with no region preferences has the empty table that an app gets when it lists no regions.
         if tables["regions/preferences"] == nil {
             tables["regions/preferences"] = LoadedData.copy(try Table(kind: "regions/preferences").bytes(data.locales))
@@ -165,6 +169,14 @@ public final class LoadedData: @unchecked Sendable {
     public var bidiData: BidiData { BidiData(table: UnsafePointer(tables["bidi"]!), locales: UnsafePointer(list)) }
     public var collationTables: CollationTables {
         CollationTables(collation: UnsafePointer(tables["collation"]!), normalization: UnsafePointer(tables["normalization"]!), locales: UnsafePointer(list))
+    }
+    /// The collation of ICU4C's other root, implicithan (decision 168).
+    public var implicithanCollationTables: CollationTables {
+        CollationTables(collation: UnsafePointer(tables["collation+implicithan"]!), normalization: UnsafePointer(tables["normalization"]!), locales: UnsafePointer(list))
+    }
+    public var implicithanCollationTypeTables: CollationTypeTables {
+        CollationTypeTables(types: UnsafePointer(tables["collation/types"]!), collation: UnsafePointer(tables["collation+implicithan"]!),
+                            normalization: UnsafePointer(tables["normalization"]!), locales: UnsafePointer(list))
     }
     public var collationTypeTables: CollationTypeTables {
         CollationTypeTables(types: UnsafePointer(tables["collation/types"]!), collation: UnsafePointer(tables["collation"]!),

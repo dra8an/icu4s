@@ -29,7 +29,7 @@ bench = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(bench)
 WORK = os.path.join(ROOT, "work", "appsize")
 
-# Each case: the products, the code, the transliterators of the configuration.
+# Each case: the products, the code, the transliterators of the configuration (or the whole icu-data.json, a dict).
 CASES = {
     "reference": ([], "", []),
     "pattern-literal": (["UnicodeSets"], '''import UnicodeSets
@@ -87,6 +87,15 @@ print((try? StringPrepProfile.saslprep.prepare("I\\u{AD}X")) ?? "error")
     "collation": (["Collation"], '''import Collation
 print(Collator(locale: "de").compare("Äpfel", "Apfel"))
 ''', []),
+    "collation-implicithan": (["Collation"], '''import Collation
+print(Collator(locale: "de").compare("Äpfel", "Apfel"))
+''', {"locales": ["de"], "keys": {"collation-root": ["implicithan"]}}),
+    "collation-zh": (["Collation"], '''import Collation
+print(Collator(locale: "zh").compare("北京", "上海"))
+''', {"locales": ["zh"]}),
+    "collation-zh-implicithan": (["Collation"], '''import Collation
+print(Collator(locale: "zh").compare("北京", "上海"))
+''', {"locales": ["zh"], "keys": {"collation-root": ["implicithan"]}}),
     "list": (["Lists"], '''import Lists
 print(ListPatternFormatter(locale: "de").format(["Anna", "Ben", "Clara"]))
 ''', []),
@@ -149,9 +158,12 @@ def main():
         text = bench.TEMPLATE.format(name=name, imports="", body=code)
         folder = os.path.join(WORK, name)
         bench.write_app(folder, products, text)
-        if transliterators:
+        # The configuration: a list of transliterators, or the whole icu-data.json.
+        configuration = transliterators if isinstance(transliterators, dict) else (
+            {"locales": ["de"], "keys": {"transliterator": transliterators}} if transliterators else None)
+        if configuration:
             with open(os.path.join(folder, "icu-data.json"), "w") as f:
-                json.dump({"locales": ["de"], "keys": {"transliterator": transliterators}}, f)
+                json.dump(configuration, f)
             bench.run([bench.TOOL, "update", "--package", folder, "--data-target", "BenchICUData"])
         result = bench.measure("reference", folder)
         stripped = result["stripped"]

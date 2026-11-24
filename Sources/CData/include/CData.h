@@ -68,6 +68,7 @@ extern const uint8_t icu4s_stringprep_unicode32_v1[];   // stringprep/unicode32
 extern const uint8_t icu4s_transliteration_v1[];   // transliteration
 extern const uint8_t icu4s_unicodeset_patterns_v1[];   // unicodeset/patterns
 extern const uint8_t icu4s_alphaindex_english_v1[];   // alphaindex/english
+extern const uint8_t icu4s_collation_implicithan_v1[];   // collation/implicithan
 extern const uint8_t icu4s_properties_Alpha_v1[];   // properties/Alpha
 extern const uint8_t icu4s_properties_AHex_v1[];   // properties/AHex
 extern const uint8_t icu4s_properties_Bidi_C_v1[];   // properties/Bidi_C

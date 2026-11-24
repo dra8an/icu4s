@@ -9,9 +9,9 @@ public enum Registry {
     /// The functions of the calendars. They are code of the library, not data: the tool passes over them.
     public static let calendarFunctionPrefix = "icu4s_fields_"
 
-    public static let kindCodes: [String: Int] = ["names/regions": 1, "dates/names": 2, "numbers": 3, "dates/patterns": 4, "zones/rules": 5, "zones/names": 6, "plurals": 7, "numbers/compact": 8, "currencies": 9, "units": 10, "units/conversion": 11, "names/languages": 12, "names/scripts": 13, "names/locales": 14, "converters": 15, "converters/names": 16, "dates/relative": 17, "dates/intervals": 18, "regions/preferences": 19, "lists": 20, "normalization": 21, "normalization/compat": 22, "segmentation/grapheme": 23, "segmentation/word": 24, "segmentation/sentence": 25, "casemap": 26, "casemap/title": 27, "segmentation/line": 28, "segmentation/line/styles": 29, "collation": 30, "collation/types": 31, "bidi": 32, "idna": 33, "spoof": 34, "alphaindex": 35, "charsetdetection": 36, "gender": 37, "stringprep/rfc3491": 38, "stringprep/rfc3530cs": 39, "stringprep/rfc3530csci": 40, "stringprep/rfc3530mixp": 41, "stringprep/rfc3722": 42, "stringprep/rfc3920node": 43, "stringprep/rfc3920res": 44, "stringprep/rfc4011": 45, "stringprep/rfc4013": 46, "stringprep/rfc4505": 47, "stringprep/rfc4518": 48, "stringprep/rfc4518ci": 49, "stringprep/unicode32": 50, "transliteration": 51, "unicodeset/patterns": 52, "alphaindex/english": 53].merging(propertyKindCodes) { own, _ in own }
+    public static let kindCodes: [String: Int] = ["names/regions": 1, "dates/names": 2, "numbers": 3, "dates/patterns": 4, "zones/rules": 5, "zones/names": 6, "plurals": 7, "numbers/compact": 8, "currencies": 9, "units": 10, "units/conversion": 11, "names/languages": 12, "names/scripts": 13, "names/locales": 14, "converters": 15, "converters/names": 16, "dates/relative": 17, "dates/intervals": 18, "regions/preferences": 19, "lists": 20, "normalization": 21, "normalization/compat": 22, "segmentation/grapheme": 23, "segmentation/word": 24, "segmentation/sentence": 25, "casemap": 26, "casemap/title": 27, "segmentation/line": 28, "segmentation/line/styles": 29, "collation": 30, "collation/types": 31, "bidi": 32, "idna": 33, "spoof": 34, "alphaindex": 35, "charsetdetection": 36, "gender": 37, "stringprep/rfc3491": 38, "stringprep/rfc3530cs": 39, "stringprep/rfc3530csci": 40, "stringprep/rfc3530mixp": 41, "stringprep/rfc3722": 42, "stringprep/rfc3920node": 43, "stringprep/rfc3920res": 44, "stringprep/rfc4011": 45, "stringprep/rfc4013": 46, "stringprep/rfc4505": 47, "stringprep/rfc4518": 48, "stringprep/rfc4518ci": 49, "stringprep/unicode32": 50, "transliteration": 51, "unicodeset/patterns": 52, "alphaindex/english": 53, "collation/implicithan": 54].merging(propertyKindCodes) { own, _ in own }
     public static let kindNames: [Int: String] = Dictionary(uniqueKeysWithValues: kindCodes.map { ($1, $0) })
-    public static let keySizes: [String: Int] = ["names/regions": 2, "dates/names": 4, "numbers": 4, "dates/patterns": 4, "zones/rules": 4, "zones/names": 4, "plurals": 2, "numbers/compact": 4, "currencies": 4, "units": 4, "units/conversion": 4, "names/languages": 4, "names/scripts": 4, "names/locales": 4, "converters": 4, "converters/names": 4, "dates/relative": 4, "dates/intervals": 4, "regions/preferences": 2, "lists": 2, "normalization": 2, "normalization/compat": 2, "segmentation/grapheme": 2, "segmentation/word": 2, "segmentation/sentence": 2, "casemap": 2, "casemap/title": 2, "segmentation/line": 2, "segmentation/line/styles": 2, "collation": 2, "collation/types": 2, "bidi": 2, "idna": 2, "spoof": 2, "alphaindex": 2, "alphaindex/english": 2, "charsetdetection": 2, "gender": 2, "stringprep/rfc3491": 2, "stringprep/rfc3530cs": 2, "stringprep/rfc3530csci": 2, "stringprep/rfc3530mixp": 2, "stringprep/rfc3722": 2, "stringprep/rfc3920node": 2, "stringprep/rfc3920res": 2, "stringprep/rfc4011": 2, "stringprep/rfc4013": 2, "stringprep/rfc4505": 2, "stringprep/rfc4518": 2, "stringprep/rfc4518ci": 2, "stringprep/unicode32": 2, "transliteration": 4, "unicodeset/patterns": 4].merging(propertyKeySizes) { own, _ in own }
+    public static let keySizes: [String: Int] = ["names/regions": 2, "dates/names": 4, "numbers": 4, "dates/patterns": 4, "zones/rules": 4, "zones/names": 4, "plurals": 2, "numbers/compact": 4, "currencies": 4, "units": 4, "units/conversion": 4, "names/languages": 4, "names/scripts": 4, "names/locales": 4, "converters": 4, "converters/names": 4, "dates/relative": 4, "dates/intervals": 4, "regions/preferences": 2, "lists": 2, "normalization": 2, "normalization/compat": 2, "segmentation/grapheme": 2, "segmentation/word": 2, "segmentation/sentence": 2, "casemap": 2, "casemap/title": 2, "segmentation/line": 2, "segmentation/line/styles": 2, "collation": 2, "collation/implicithan": 2, "collation/types": 2, "bidi": 2, "idna": 2, "spoof": 2, "alphaindex": 2, "alphaindex/english": 2, "charsetdetection": 2, "gender": 2, "stringprep/rfc3491": 2, "stringprep/rfc3530cs": 2, "stringprep/rfc3530csci": 2, "stringprep/rfc3530mixp": 2, "stringprep/rfc3722": 2, "stringprep/rfc3920node": 2, "stringprep/rfc3920res": 2, "stringprep/rfc4011": 2, "stringprep/rfc4013": 2, "stringprep/rfc4505": 2, "stringprep/rfc4518": 2, "stringprep/rfc4518ci": 2, "stringprep/unicode32": 2, "transliteration": 4, "unicodeset/patterns": 4].merging(propertyKeySizes) { own, _ in own }
     public static let kindSymbols: [String: String] = [
         "names/regions": "icu4s_names_regions_v1",
         "dates/names": "icu4s_dates_names_v1",
@@ -49,6 +49,7 @@ public enum Registry {
         "spoof": "icu4s_spoof_v1",
         "alphaindex": "icu4s_alphaindex_v1",
         "alphaindex/english": "icu4s_alphaindex_english_v1",
+        "collation/implicithan": "icu4s_collation_implicithan_v1",
         "charsetdetection": "icu4s_charsetdetection_v1",
         "gender": "icu4s_gender_v1",
         "stringprep/rfc3491": "icu4s_stringprep_rfc3491_v1",
@@ -72,7 +73,7 @@ public enum Registry {
     /// The kinds whose values have a length of 32 bits, not 16 (a converter can be more than 64 KB).
     /// The kind of the sets of an app's literal patterns, which the data tool computes (decision 144).
     public static let patternKind = "unicodeset/patterns"
-    public static let largeValueKinds: Set<String> = Set(["converters", "converters/names", "normalization", "normalization/compat", "segmentation/grapheme", "segmentation/word", "segmentation/sentence", "casemap", "casemap/title", "segmentation/line", "segmentation/line/styles", "collation", "collation/types", "bidi", "idna", "spoof", "alphaindex", "alphaindex/english", "charsetdetection", "stringprep/rfc3491", "stringprep/rfc3530cs", "stringprep/rfc3530csci", "stringprep/rfc3530mixp", "stringprep/rfc3722", "stringprep/rfc3920node", "stringprep/rfc3920res", "stringprep/rfc4011", "stringprep/rfc4013", "stringprep/rfc4505", "stringprep/rfc4518", "stringprep/rfc4518ci", "stringprep/unicode32", "transliteration", "unicodeset/patterns"]).union(propertyKindSet)
+    public static let largeValueKinds: Set<String> = Set(["converters", "converters/names", "normalization", "normalization/compat", "segmentation/grapheme", "segmentation/word", "segmentation/sentence", "casemap", "casemap/title", "segmentation/line", "segmentation/line/styles", "collation", "collation/implicithan", "collation/types", "bidi", "idna", "spoof", "alphaindex", "alphaindex/english", "charsetdetection", "stringprep/rfc3491", "stringprep/rfc3530cs", "stringprep/rfc3530csci", "stringprep/rfc3530mixp", "stringprep/rfc3722", "stringprep/rfc3920node", "stringprep/rfc3920res", "stringprep/rfc4011", "stringprep/rfc4013", "stringprep/rfc4505", "stringprep/rfc4518", "stringprep/rfc4518ci", "stringprep/unicode32", "transliteration", "unicodeset/patterns"]).union(propertyKindSet)
 
     /// The canonical name of the converter that a name opens, in ICU4C's alias table (findConverter of ucnv_io.cpp; the
     /// same as find_converter_name of DataBuild/tables.py). The table is normalized: its names are stripped for comparison.
@@ -328,6 +329,8 @@ public enum Registry {
         "spoof": (false, []),
         "alphaindex": (true, []),
         "alphaindex/english": (true, []),
+        // ICU4C's other root (decision 168): never shipped as itself; the key root of collation brings it.
+        "collation/implicithan": (false, []),
         "charsetdetection": (false, []),
         "gender": (true, []),
         "stringprep/rfc3491": (false, []),
@@ -348,8 +351,9 @@ public enum Registry {
         "zones/names": (true, ["zone"]),
         "zones/rules": (false, ["zone", "zone-recent"]),
         // The key type of collation: the collation types of the app; one other than "standard" brings the kind
-        // collation/types with those types (decision 129).
-        "collation": (true, ["type"]),
+        // collation/types with those types (decision 129). The key root: "implicithan" gives the kind ICU4C's other root
+        // (decision 168).
+        "collation": (true, ["type", "root"]),
         "break/rules": (true, []),
         "break/dictionaries": (false, ["script"]),
         "converters": (false, ["encoding"]),

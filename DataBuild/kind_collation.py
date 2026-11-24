@@ -62,6 +62,34 @@ class Collation:
         return table
 
 
+class CollationImplicithanRoot:
+    """The kind collation/implicithan (decision 168): ICU4C's other root, ucadata-implicithan.icu (Han in code point order,
+    as ICU4X's default; 202,576 bytes against the default root's 601,744), key 0 in root only. ICU4C's data built with
+    that root differs from its default data only in the root: its collation bundles are the same bytes on both roots
+    (checked with genrb on all 176), so the tailorings of the kinds collation and collation/types serve both. An app that
+    asks for it in icu-data.json ({"keys": {"collation-root": ["implicithan"]}}) gets the kind collation with this root
+    in the place of the default one; it never ships as a kind of its own."""
+    kind = "collation/implicithan"
+
+    def __init__(self, folder):
+        self.folder = folder
+
+    def read(self, locale, root):
+        pass
+
+    def finish(self, locales):
+        path = os.path.join(self.folder, "ucadata-implicithan.icu")
+        if not os.path.exists(path):
+            raise SystemExit("no %s: run Scripts/get-icu-collation.sh first" % path)
+        data = open(path, "rb").read()
+        # As ICU4C's packaging (icupkg): padded to a multiple of 16 bytes with 0xAA (as the default root of the pack).
+        data += b"\xaa" * (-len(data) % 16)
+        table = tables.Table(self.kind)
+        table.entries = {"und": {0: data}}
+        print("collation/implicithan: root %d bytes" % len(data))
+        return table
+
+
 class CollationTypes:
     """The kind collation/types: the other collation types of a locale ("de-u-co-phonebk", "zh-u-co-stroke"), apart from
     the kind collation so that an app that uses only the default orders does not get them. Key: the index of the type in

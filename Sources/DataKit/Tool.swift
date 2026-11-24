@@ -19,7 +19,8 @@
 //     localizations   the .lproj folders of the package
 //     configuration   the file icu-data.json of the package:
 //                     {"locales": ["sv", ...], "keys": {"calendar": ["japanese", ...], "zone": ["Europe/Berlin", ...]}}
-//                     (the key "transliterator": the identifiers of the transliterators that the app makes, decision 142)
+//                     (the key "transliterator": the identifiers of the transliterators that the app makes, decision 142;
+//                     the key "collation-root": ["implicithan"], ICU4C's smaller root of collation, decision 168)
 //
 // Files in the app package:
 //     icu-data.json             the configuration, written by a person (optional)
@@ -411,6 +412,22 @@ public struct Tool {
             }
         }
 
+        // ICU4C's other root of collation (decision 168): {"keys": {"collation-root": ["implicithan"]}} in the configuration
+        // gives the kind collation the key root, and the cut that root (202,576 bytes in the place of 601,744).
+        if result.kinds["collation"] != nil, let text = try? String(contentsOfFile: configurationPath, encoding: .utf8),
+           case .object(let configuration) = try JSON.parse(text), case .object(let keys)? = configuration["keys"],
+           case .array(let items)? = keys["collation-root"] {
+            let roots = items.compactMap { if case .string(let name) = $0 { return name } else { return nil } }
+            guard roots.count == 1, roots[0] == "implicithan" || roots[0] == "unihan" else {
+                throw Stop("\(Tool.configurationFile): the key collation-root is [\"implicithan\"] or [\"unihan\"] (the default)")
+            }
+            if roots[0] == "implicithan" {
+                var kindKeys = result.kinds["collation"]!.keys ?? [:]
+                kindKeys["root"] = roots
+                result.kinds["collation"]!.keys = kindKeys
+            }
+        }
+
         // The properties of PropertySource.shipped (decision 144): what the app's patterns and transliterators read at run
         // time. A transliterator of the data needs the property kinds of its "deps:" value; rules or patterns that the
         // app makes at run time can name any property, and so can a transliterator that the data has no list for.
@@ -493,6 +510,12 @@ public struct Tool {
                 request.collationTypes = types
             }
             request.units = entry.keys?["unit"]
+            if let roots = entry.keys?["root"], kind == "collation" {
+                guard roots.count == 1, roots[0] == "implicithan" || roots[0] == "unihan" else {
+                    throw Stop("the key root of collation is \"implicithan\" or \"unihan\" (the default), not \(roots.joined(separator: ", "))")
+                }
+                request.collationRoot = roots[0] == "implicithan" ? "implicithan" : nil
+            }
             if kind == Registry.patternKind { request.patterns = entry.keys?["pattern"] ?? [] }
             if let ids = entry.keys?["id"], kind == "transliteration" {
                 let root = full.tables["transliteration"]?.entries["und"] ?? [:]

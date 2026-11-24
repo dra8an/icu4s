@@ -806,7 +806,8 @@ case "bidi":
     print(out, terminator: "")
 
 case "collate":
-    // icu4s-verify collate <strings file>     standard input: one locale on each line
+    // icu4s-verify collate <strings file> [implicithan]     standard input: one locale on each line
+    // With "implicithan": ICU4C's other root (decision 168; the oracle then runs with that root in ICU_DATA).
     // The sort keys of the collator of each locale with 8 sets of options (see Verification/oracle/icu_collation.cpp).
     // Each line of the output: locale, options, the number of the string, the key in hexadecimal, and compare of the
     // string before it (cyclic) with it and of it with the string 7 places on (-1, 0, 1).
@@ -819,8 +820,10 @@ case "collate":
         var out = ""
         for (name, options) in sets {
             // An identifier with the keyword "co" takes its collation type (the kind collation/types).
-            let collator = LocaleKeywords(locale).values["co"] == nil ? data.collationTables.collator(options, inLocaleIdentifier: locale)
-                : data.collationTypeTables.collator(options, inLocaleIdentifier: locale)
+            let implicithan = arguments.count > 2 && arguments[2] == "implicithan"
+            let collator = LocaleKeywords(locale).values["co"] == nil
+                ? (implicithan ? data.implicithanCollationTables : data.collationTables).collator(options, inLocaleIdentifier: locale)
+                : (implicithan ? data.implicithanCollationTypeTables : data.collationTypeTables).collator(options, inLocaleIdentifier: locale)
             func order(_ a: String, _ b: String) -> Int {
                 switch collator.compare(a, b) { case .ascending: return -1; case .same: return 0; case .descending: return 1 }
             }

@@ -265,6 +265,13 @@ public struct Table: Equatable, Sendable {
     /// regions/preferences: the table with these regions and the world (001), and the regions valid for rg (key 0).
     /// With no region at all, the table is empty: the keyword rg then changes nothing.
     /// collation/types: the table with only these collation types (ICU4C's names). The same as cut_collation_types.
+    /// collation: the table with another root (key 0 of und; decision 168): the tailorings are the same.
+    public func withCollationRoot(_ root: [UInt8]) -> Table {
+        var result = self
+        result.entries["und", default: [:]][0] = root
+        return result
+    }
+
     public func cutCollationTypes(_ asked: [String]) -> Table {
         let keep = Set(asked.compactMap { Registry.collationTypes.firstIndex(of: $0) })
         var result = Table(kind: kind)
@@ -618,6 +625,8 @@ public struct CutRequest: Sendable {
     public var regions: [String]?
     /// For collation/types: the collation types to ship (ICU4C's names: "phonebook", "pinyin"). nil means all.
     public var collationTypes: [String]?
+    /// For collation: "implicithan", ICU4C's other root (decision 168); nil, the default root.
+    public var collationRoot: String?
     /// For transliteration: the identifiers of the transliterators to ship ("Greek-Latin"). nil means all.
     public var transliterators: [String]?
     /// For the kind unicodeset/patterns: the app's literal patterns, whose sets the cut resolves (decision 144).
@@ -726,6 +735,9 @@ public struct DataSet: Sendable {
             if var zones = request.zones, Registry.zoneKinds.contains(kind) {
                 if kind == "zones/rules", let names = requests["zones/names"] { zones += referenceZones(zones, locales: names.locales) }
                 table = table.cutZones(zones, recent: kind == "zones/rules" ? request.recentZones : nil)
+            }
+            if request.collationRoot == "implicithan", kind == "collation", let root = tables["collation/implicithan"]?.entries["und"]?[0] {
+                table = table.withCollationRoot(root)
             }
             if let types = request.collationTypes, kind == "collation/types" { table = table.cutCollationTypes(types) }
             if let ids = request.transliterators, kind == "transliteration" { table = table.cutTransliteration(ids) }

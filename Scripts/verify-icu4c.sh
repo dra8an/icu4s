@@ -752,6 +752,14 @@ echo "== collation keywords: the same, for $(wc -l < Verification/collation-keyw
 $VERIFY collate Verification/collation-strings.txt < Verification/collation-keyword-locales.txt > $W/collate-keywords-swift.txt
 icu $W/icu_collation Verification/collation-strings.txt < Verification/collation-keyword-locales.txt > $W/collate-keywords-icu.txt
 python3 -I -B Verification/compare_lines.py $W/collate-keywords-swift.txt $W/collate-keywords-icu.txt --show 10
+# ICU4C's other root, implicithan (decision 168): ICU4C with that root in ICU_DATA (its collation bundles are the same on both roots),
+# the strings with Han characters of several blocks (Verification/collation-han-strings.txt).
+mkdir -p $W/implicithan-data/icudt80l/coll && cp work/icu-collation/ucadata-implicithan.icu $W/implicithan-data/icudt80l/coll/ucadata.icu
+echo "== collation on the root implicithan: $(wc -l < Verification/collation-han-strings.txt | tr -d ' ') strings, 8 sets of options, in every locale and the identifiers with the keyword co =="
+cat $W/locales.txt Verification/collation-type-locales.txt > $W/collate-implicithan-locales.txt
+$VERIFY collate Verification/collation-han-strings.txt implicithan < $W/collate-implicithan-locales.txt > $W/collate-implicithan-swift.txt
+ICU_DATA=$W/implicithan-data icu $W/icu_collation Verification/collation-han-strings.txt < $W/collate-implicithan-locales.txt > $W/collate-implicithan-icu.txt
+python3 -I -B Verification/compare_lines.py $W/collate-implicithan-swift.txt $W/collate-implicithan-icu.txt --show 10
 printf "en\nde\nsv\nes\nja\nzh\nzh-Hant\nko\nth\ntr\n" | icu $W/icu_collation Verification/collation-strings.txt > Tests/Golden/collation-icu4c.txt
 } | tee Verification/results/collation.txt
 }
