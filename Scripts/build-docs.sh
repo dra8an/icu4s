@@ -53,10 +53,17 @@ for path in sys.argv[2:]:
     # A member with no comment that implements a requirement of a protocol of this package gets the requirement's
     # comment, as Xcode's Quick Help shows it (the 19 calendars implement CalendarProtocol's requirements; DocC's
     # --enable-inherited-docs does not cover them).
-    conforms, members = {}, {}
+    conforms, members, extends = {}, {}, {}
     for r in graph["relationships"]:
         if r["kind"] == "conformsTo": conforms.setdefault(r["source"], set()).add(r["target"])
         elif r["kind"] == "memberOf": members[r["source"]] = r["target"]
+        elif r["kind"] == "extensionTo": extends[r["source"]] = r["target"]
+    # An extension's page shows the extended type's comment (a type of another module, or a C type of the data, whose
+    # comments come from DataBuild/build.py header).
+    for symbol in graph["symbols"]:
+        target = extends.get(symbol["identifier"]["precise"])
+        if not symbol.get("docComment") and target in comments:
+            symbol["docComment"] = comments[target]
     for symbol in graph["symbols"]:
         if symbol.get("docComment"): continue
         owner = members.get(symbol["identifier"]["precise"])

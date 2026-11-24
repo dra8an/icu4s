@@ -9,15 +9,15 @@ Normalization	33	26 (78%)	7
 Segmentation	47	17 (36%)	6
 CaseMapping	24	14 (58%)	4
 Collation	69	26 (37%)	3
-CollationSearch	7	5 (71%)	2
+CollationSearch	7	6 (85%)	2
 Bidi	29	13 (44%)	10
 UnicodeProperties	140	137 (97%)	11
 UnicodeSets	39	20 (51%)	5
 UnicodeNames	8	8 (100%)	2
-UnicodeSetsRegex	6	1 (16%)	2
+UnicodeSetsRegex	6	2 (33%)	2
 IDNA	94	10 (10%)	31
 Spoof	75	13 (17%)	3
-SpoofBidi	13	4 (30%)	3
+SpoofBidi	13	5 (38%)	3
 AlphabeticIndexes	27	11 (40%)	3
 CharsetDetection	82	44 (53%)	13
 Genders	25	6 (24%)	8
@@ -29,7 +29,7 @@ Numbers	129	76 (58%)	18
 CompactNumbers	10	3 (30%)	3
 Currencies	22	12 (54%)	3
 NumberSkeletons	82	50 (60%)	12
-NumberRanges	28	9 (32%)	9
+NumberRanges	28	13 (46%)	9
 RuleNumbers	2	2 (100%)	2
 Units	36	22 (61%)	3
 MeasureUnits	59	14 (23%)	4
@@ -41,5 +41,5 @@ LocaleNames	24	21 (87%)	3
 Converters	140	78 (55%)	18
 Dates	479	336 (70%)	222
 DateTimeFormats	121	69 (57%)	42
-all	3279	1293 (39%)	784
+all	3279	1300 (39%)	784
 # and 4196 generated identifier constants (LocaleIdentifier.de, CurrencyIdentifier.eur, ...), not counted

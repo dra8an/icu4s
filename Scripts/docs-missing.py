@@ -36,6 +36,9 @@ for module in modules:
             if title in WITNESSES or (len(parts) >= 2 and parts[0] in GENERATED):
                 other["protocol members and generated constants"] += 1
                 continue
+            if symbol["kind"]["identifier"] == "swift.extension":
+                other["extensions of types without a comment (they show the extended type's)"] += 1
+                continue
             uri = (symbol.get("location") or {}).get("uri", "")
             if not uri or "/CData/" in uri:
                 other["C types of the data (from the header generator)"] += 1
