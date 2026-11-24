@@ -210,6 +210,7 @@ Each entry: the date, the decision, the reason, and how to change it. The user w
     - What is not ported: ICU4C's code for a target buffer that is full. A result has no limit of size here.
     - "UTF-16" and "UTF-32" write the byte order of the machine, as in ICU4C (little endian on all of Apple's machines).
     - The converters with no data are in the product itself; an app that uses only UTF-8 still links the others (the object file of the product is 62 KB of code and constants for all 17). *To check with you:* whether each family should be a product of its own, as for calendars.
+    - **The group D review, 2026-11-24:** decided after overnight H0's report, which measures each converter family's cost and proposes the split ("leave it until H0's report. Make a note in H0 to pay attention to converter though").
 
 55. **The data of the table converters: ICU4C's own format, made by a port of ICU4C's `makeconv` in the data build.** The source is ICU4C's mapping files (`data/mappings/*.ucm`, 190 files). CLDR has no charset data, so this is the one kind whose source is not CLDR. I ported `makeconv` to Python (`DataBuild/makeconv.py`) so that the bytes of each converter are the same as ICU4C's `.cnv` file, and a script compares them byte by byte. The reasons:
     - ICU4C's format is compact (a state table, 16-bit code units, a 3-stage trie with roundtrip flags); a format of my own would have to be as small to keep the size promise, and proving that it behaves the same would be harder than proving that the bytes are the same.
