@@ -156,6 +156,7 @@ extension CurrencyFormat {
 /// is: the caller rounds it to the digits of the currency. ICU4X's CurrencyFormatter (short and narrow) and
 /// LongCurrencyFormatter (long). Made of the writer of the core.
 public struct CurrencyFormatter: Sendable {
+    /// How the currency is written.
     public enum Width: Sendable, Hashable {
         /// The symbol of the locale: "$", "US$". The default.
         case short
@@ -171,6 +172,7 @@ public struct CurrencyFormatter: Sendable {
     let pluralRules: CompiledPluralRules?
     package let pluralRanges: String
 
+    /// The text of an amount: "€1,234.50". The number is written as it is; round it to the currency's digits first.
     public func format(_ number: DecimalNumber) -> String { writer.text(pieces(number.quantity, approximately: false)) }
 
     package func pieces(_ input: DecimalQuantity, approximately: Bool) -> NumberPieces {
@@ -195,6 +197,7 @@ extension CurrencyFormat {
         currencyFormatter(String(cString: currency.code), width, String(cString: locale.identifier))
     }
 
+    /// A formatter of amounts in a currency that the code names, in a locale that is known only at run time (an identifier such as "de-AT").
     public func currencyFormatter(currency: CurrencyIdentifier, width: CurrencyFormatter.Width = .short, inLocaleIdentifier identifier: String) -> CurrencyFormatter {
         currencyFormatter(String(cString: currency.code), width, identifier)
     }
@@ -204,6 +207,7 @@ extension CurrencyFormat {
         currencyFormatter(currencyCode, width, String(cString: locale.identifier))
     }
 
+    /// A formatter of amounts in a currency known only at run time, in a locale that is known only at run time (an identifier such as "de-AT").
     public func currencyFormatter(currencyCode: String, width: CurrencyFormatter.Width = .short, inLocaleIdentifier identifier: String) -> CurrencyFormatter {
         currencyFormatter(currencyCode, width, identifier)
     }
@@ -230,6 +234,7 @@ extension CurrencyFormatter {
         self = CurrencyFormat.tables.currencyFormatter(currencyCode: currency, width: width, inLocaleIdentifier: locale)
     }
 
+    /// A currency by its 3 letters ("EUR") in a locale that the code names (`.de`).
     @_alwaysEmitIntoClient
     public init(currency: String, width: Width = .short, locale: LocaleIdentifier) {
         self = CurrencyFormat.tables.currencyFormatter(currencyCode: currency, width: width, in: locale)
@@ -242,6 +247,7 @@ extension CurrencyFormatter {
         self = CurrencyFormat.tables.currencyFormatter(currency: currency, width: width, inLocaleIdentifier: locale)
     }
 
+    /// A currency and a locale that the code names (`.eur`, `.de`): the data tool ships exactly their data.
     @_alwaysEmitIntoClient
     public init(currency: CurrencyIdentifier, width: Width = .short, locale: LocaleIdentifier) {
         self = CurrencyFormat.tables.currencyFormatter(currency: currency, width: width, in: locale)
@@ -249,4 +255,8 @@ extension CurrencyFormatter {
 
 }
 
-extension CurrencyFormatter { public var isComplete: Bool { writer.isComplete } }
+extension CurrencyFormatter {
+    /// Whether the data has all that the full data has for the locale and the currency; a currency that the data does
+    /// not have is written with its code.
+    public var isComplete: Bool { writer.isComplete }
+}

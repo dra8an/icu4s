@@ -8,6 +8,7 @@ import NumberSkeletons
 
 /// Writes a number with a unit: "5 m", "5m", "5 meters".
 public struct UnitsFormatter: Sendable {
+    /// How the unit is written.
     public enum Width: Sendable, Hashable {
         /// "5 meters".
         case long
@@ -34,6 +35,7 @@ public struct UnitsFormatter: Sendable {
     /// is written with its identifier ("5 parsec").
     public var isComplete: Bool { base.isComplete && base.missing.isEmpty }
 
+    /// The text of a number of the unit: "5 m". A unit that the data does not have is written with its identifier.
     public func format(_ number: DecimalNumber) -> String {
         let text = base.format(number)
         return base.missing.isEmpty ? text : text + " " + unit
@@ -46,6 +48,7 @@ extension UnitFormat {
         UnitsFormatter(base: resolve(String(cString: unit.identifier), unitsOptions(width), String(cString: locale.identifier)), unit: String(cString: unit.identifier))
     }
 
+    /// A formatter of numbers with a unit that the code names, in a locale that is known only at run time (an identifier such as "de-AT").
     public func unitsFormatter(unit: UnitIdentifier, width: UnitsFormatter.Width = .short, inLocaleIdentifier identifier: String) -> UnitsFormatter {
         UnitsFormatter(base: resolve(String(cString: unit.identifier), unitsOptions(width), identifier), unit: String(cString: unit.identifier))
     }
@@ -55,6 +58,7 @@ extension UnitFormat {
         UnitsFormatter(base: resolve(unitIdentifier, unitsOptions(width), String(cString: locale.identifier)), unit: unitIdentifier)
     }
 
+    /// A formatter of numbers with a unit known only at run time, in a locale that is known only at run time (an identifier such as "de-AT").
     public func unitsFormatter(unitIdentifier: String, width: UnitsFormatter.Width = .short, inLocaleIdentifier identifier: String) -> UnitsFormatter {
         UnitsFormatter(base: resolve(unitIdentifier, unitsOptions(width), identifier), unit: unitIdentifier)
     }
@@ -70,22 +74,26 @@ extension UnitFormat {
 // One form of each initializer (decision 112; see Numbers/FormatterInitializers.swift): the unit and the locale as
 // strings, known at run time or not, or as values that the code names (`.meter`, `.de`).
 extension UnitsFormatter {
+    /// A unit by its identifier ("meter", "kilometer-per-hour") in a locale that is known only at run time (an identifier such as "de-AT").
     @_alwaysEmitIntoClient
     public init(unit: String, width: Width = .short, locale: String) {
         self = UnitFormat.tables.unitsFormatter(unitIdentifier: unit, width: width, inLocaleIdentifier: locale)
     }
 
+    /// A unit by its identifier ("meter") in a locale that the code names (`.de`).
     @_alwaysEmitIntoClient
     public init(unit: String, width: Width = .short, locale: LocaleIdentifier) {
         self = UnitFormat.tables.unitsFormatter(unitIdentifier: unit, width: width, in: locale)
     }
 
 
+    /// A unit that the code names (`.meter`): the data tool ships exactly it; in a locale that is known only at run time (an identifier such as "de-AT").
     @_alwaysEmitIntoClient
     public init(unit: UnitIdentifier, width: Width = .short, locale: String) {
         self = UnitFormat.tables.unitsFormatter(unit: unit, width: width, inLocaleIdentifier: locale)
     }
 
+    /// A unit and a locale that the code names (`.meter`, `.de`): the data tool ships exactly their data.
     @_alwaysEmitIntoClient
     public init(unit: UnitIdentifier, width: Width = .short, locale: LocaleIdentifier) {
         self = UnitFormat.tables.unitsFormatter(unit: unit, width: width, in: locale)

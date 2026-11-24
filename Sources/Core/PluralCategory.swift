@@ -3,7 +3,18 @@
 
 /// The 6 categories of CLDR. A language has some of them; every language has "other".
 public enum PluralCategory: String, Sendable, CaseIterable {
-    case zero, one, two, few, many, other
+    /// Zero (Arabic, Welsh, Latvian).
+    case zero
+    /// One: "1 day" in English.
+    case one
+    /// Two (Arabic, Hebrew, Slovenian).
+    case two
+    /// Few: in Russian and Polish 2 to 4, 22 to 24, ...; in Czech 2 to 4.
+    case few
+    /// Many: in Russian and Polish 0, 5 to 20, 25 to 30, ...; in Arabic 11 to 99.
+    case many
+    /// Every other number: "2 days" in English.
+    case other
 }
 
 // Decision 123.
@@ -56,5 +67,6 @@ public struct PluralOperands: Sendable {
 /// A number that has plural operands, so that the plural rules (the module Plurals) can choose its form:
 /// `rules.category(for: number)`. ICU4X's `Into<PluralOperands>`.
 public protocol PluralOperandsConvertible {
+    /// The number's operands for the plural rules.
     var pluralOperands: PluralOperands { get }
 }

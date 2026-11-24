@@ -9,11 +9,29 @@ import NumberSkeletons
 /// How a range of numbers writes what both ends have (UNumberRangeCollapse of ICU4C): `auto` the unit and the
 /// currency, and an affix of more than one character; `none` nothing; `unit` the unit, the currency and the percent
 /// sign; `all` also the exponent and the compact suffix.
-public enum RangeCollapse: Sendable { case auto, none, unit, all }
+public enum RangeCollapse: Sendable {
+    /// The unit, the currency and an affix of more than one character are written once: "3–5 km".
+    case auto
+    /// Nothing is written once: "3 km – 5 km".
+    case none
+    /// The unit, the currency and the percent sign are written once.
+    case unit
+    /// Also the exponent and the compact suffix: "3–5K".
+    case all
+}
 
 /// What a range of 2 equal numbers gives (UNumberRangeIdentityFallback of ICU4C): `singleValue` "5"; `approximatelyOrSingleValue`
 /// "~5" when they were equal only after rounding, else "5"; `approximately` "~5"; `range` "5–5".
-public enum RangeIdentityFallback: Sendable { case singleValue, approximatelyOrSingleValue, approximately, range }
+public enum RangeIdentityFallback: Sendable {
+    /// One number: "5".
+    case singleValue
+    /// "~5" when the numbers were equal only after rounding, else "5".
+    case approximatelyOrSingleValue
+    /// "~5".
+    case approximately
+    /// The range as it is: "5–5".
+    case range
+}
 
 extension NumberOptionsFormatter {
     /// A range of 2 numbers: "3–5", "$3–5", "3–5 meters", "~5" (NumberRangeFormatter of ICU4C, with this formatter for
