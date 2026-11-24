@@ -1,7 +1,7 @@
 # Writes Tests/Golden/usettest-property-set.json: the DATA table of ICU4C 80's UnicodeSetTest::TestPropertySet
 # (test/intltest/usettest.cpp): a pattern, the characters it contains, the characters it does not (overnight D9). Left
-# out: the patterns with \N{...} (character names: not in icu4s yet) and the entries with a lone surrogate (a Swift String
-# cannot hold one). Run: python3 -I -B Verification/usettest_cases.py <icu4c source>
+# out: the entries with a lone surrogate (a Swift String cannot hold one). The patterns with \N{...} and name= are in since
+# character names (decision 177; added 2026-11-24, the review of decision 174). Run: python3 -I -B Verification/usettest_cases.py <icu4c source>
 import json, re, sys
 
 source = sys.argv[1] if len(sys.argv) > 1 else "experiments/02-icu4c-manifest/work/src/icu4c/source"
@@ -27,8 +27,6 @@ cases = []
 for i in range(0, len(strings), 3):
     pattern = c_string(strings[i])
     inside, outside = chars(c_string(strings[i + 1])), chars(c_string(strings[i + 2]))
-    if "\\N{" in pattern or "name=" in pattern:
-        continue
     if any(0xD800 <= ord(c) <= 0xDFFF for c in inside + outside) or re.search(r"\\u[dD][89a-fA-F]", pattern):
         continue
     cases.append({"pattern": pattern, "in": inside, "out": outside})

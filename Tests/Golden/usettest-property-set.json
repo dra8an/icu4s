@@ -50,6 +50,11 @@
 "out": "一"
 },
 {
+"pattern": "[\\N{ latin small letter  a  }[:name= latin small letter z:]]",
+"in": "az",
+"out": "qrs"
+},
+{
 "pattern": "[:any:]",
 "in": "a􏿿",
 "out": ""
