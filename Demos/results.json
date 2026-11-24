@@ -1,0 +1,1656 @@
+{
+ "01-date-time": {
+  "name": "01-date-time",
+  "title": "A date and a time in a locale and a time zone",
+  "group": "scenario",
+  "products": [
+   "DateTimeFormats",
+   "Dates"
+  ],
+  "apis": [
+   "ZonedDateTime(secondsSince1970:zone:calendar:)",
+   "DateTimeFormatter(_:locale:)",
+   "DateFieldSet.ymde/.ymd .withTime()",
+   "TimeFieldSet.t().withZone(.genericLong)"
+  ],
+  "config": {
+   "locales": [
+    "de",
+    "en"
+   ],
+   "keys": {
+    "zone": [
+     "Europe/Berlin"
+    ]
+   }
+  },
+  "data": [
+   "data: the locales        1,164 bytes (the full list: 10,028 bytes). 113 locales, 110 of them helper records",
+   "data: dates/names        5,111 bytes (the full table: 527,831 bytes). Locales with data: de en und. Calendars: gregorian.",
+   "data: dates/patterns     4,688 bytes (the full table: 214,297 bytes). Locales with data: de en und. Calendars: gregorian.",
+   "data: numbers              658 bytes (the full table: 55,224 bytes). Locales with data: de en und.",
+   "data: regions/preferences        68 bytes (the full table: 4,168 bytes). Locales with data: .",
+   "data: zones/names        1,473 bytes (the full table: 3,898,935 bytes). Locales with data: de en und.",
+   "data: zones/rules        1,160 bytes (the full table: 131,028 bytes). Locales with data: und. Zones: 2.",
+   "data: in total          14,322 bytes"
+  ],
+  "data_bytes": 14322,
+  "kinds": [
+   "icu4s_dates_names_v1",
+   "icu4s_dates_patterns_v1",
+   "icu4s_locales_v1",
+   "icu4s_numbers_v1",
+   "icu4s_regions_preferences_v1",
+   "icu4s_zones_names_v1",
+   "icu4s_zones_rules_v1"
+  ],
+  "static": {
+   "file": 594120,
+   "content": 492572
+  },
+  "output": "Sonntag, 23. November 2025 um 14:33\n11/23/25, 2:33 PM\n14:33 Mitteleuropäische Zeit\n",
+  "shared": {
+   "library_file": 702864,
+   "library_content": 478614,
+   "app_file": 70400,
+   "app_content": 16916,
+   "same_output": true
+  }
+ },
+ "02-prices": {
+  "name": "02-prices",
+  "title": "Prices: currencies, compact numbers, percent",
+  "group": "scenario",
+  "products": [
+   "Numbers",
+   "Currencies",
+   "CompactNumbers"
+  ],
+  "apis": [
+   "DecimalNumber",
+   "CurrencyFormatter(currency:width:locale:)",
+   "CompactDecimalFormatter(locale:long:)",
+   "PercentFormatter(locale:)"
+  ],
+  "config": {
+   "locales": [
+    "de",
+    "en"
+   ]
+  },
+  "data": [
+   "data: the locales        1,416 bytes (the full list: 10,028 bytes). 138 locales, 135 of them helper records",
+   "data: currencies           339 bytes (the full table: 2,218,942 bytes). Locales with data: de en und. Currencies: EUR USD.",
+   "data: numbers              662 bytes (the full table: 55,224 bytes). Locales with data: de en und.",
+   "data: numbers/compact     4,327 bytes (the full table: 157,868 bytes). Locales with data: de en und.",
+   "data: plurals              301 bytes (the full table: 8,406 bytes). Locales with data: de en und.",
+   "data: in total           7,045 bytes"
+  ],
+  "data_bytes": 7045,
+  "kinds": [
+   "icu4s_currencies_v1",
+   "icu4s_locales_v1",
+   "icu4s_numbers_compact_v1",
+   "icu4s_numbers_v1",
+   "icu4s_plurals_v1"
+  ],
+  "static": {
+   "file": 308536,
+   "content": 235082
+  },
+  "output": "1.234,50 €\n1,234.50 US dollars\n1.2M\n2,5 Millionen\n12,5 %\n",
+  "shared": {
+   "library_file": 373136,
+   "library_content": 228000,
+   "app_file": 52312,
+   "app_content": 9227,
+   "same_output": true
+  }
+ },
+ "03-relative": {
+  "name": "03-relative",
+  "title": "Relative dates and times",
+  "group": "scenario",
+  "products": [
+   "RelativeDates"
+  ],
+  "apis": [
+   "RelativeTimeFormatter(unit:width:numeric:locale:)"
+  ],
+  "config": {
+   "locales": [
+    "de",
+    "en"
+   ]
+  },
+  "data": [
+   "data: the locales        1,416 bytes (the full list: 10,028 bytes). 138 locales, 135 of them helper records",
+   "data: dates/relative    12,607 bytes (the full table: 807,242 bytes). Locales with data: de en und.",
+   "data: numbers              662 bytes (the full table: 55,224 bytes). Locales with data: de en und.",
+   "data: plurals              301 bytes (the full table: 8,406 bytes). Locales with data: de en und.",
+   "data: in total          14,986 bytes"
+  ],
+  "data_bytes": 14986,
+  "kinds": [
+   "icu4s_dates_relative_v1",
+   "icu4s_locales_v1",
+   "icu4s_numbers_v1",
+   "icu4s_plurals_v1"
+  ],
+  "static": {
+   "file": 458472,
+   "content": 369349
+  },
+  "output": "yesterday\nin 3 Tagen\nvor 2 Std.\n",
+  "shared": {
+   "library_file": 555360,
+   "library_content": 355059,
+   "app_file": 68112,
+   "app_content": 16528,
+   "same_output": true
+  }
+ },
+ "04-units": {
+  "name": "04-units",
+  "title": "Units: conversion and mixed units",
+  "group": "scenario",
+  "products": [
+   "Units"
+  ],
+  "apis": [
+   "UnitConversion.tables.convert(_:from:to:)",
+   "UnitsFormatter(unit:width:locale:)",
+   "UnitFormat.tables.format(measures:)"
+  ],
+  "config": {
+   "locales": [
+    "de",
+    "en"
+   ],
+   "keys": {
+    "unit": [
+     "kilometer-per-hour",
+     "mile-per-hour",
+     "liter",
+     "foot",
+     "inch"
+    ]
+   }
+  },
+  "data": [
+   "data: the locales        1,416 bytes (the full list: 10,028 bytes). 138 locales, 135 of them helper records",
+   "data: numbers              662 bytes (the full table: 55,224 bytes). Locales with data: de en und.",
+   "data: plurals              301 bytes (the full table: 8,406 bytes). Locales with data: de en und.",
+   "data: units              6,401 bytes (the full table: 3,120,651 bytes). Locales with data: de en und. Units: foot inch kilometer-per-hour liter mile-per-hour.",
+   "data: units/conversion    25,329 bytes (the full table: 25,329 bytes). Locales with data: und.",
+   "data: in total          34,109 bytes"
+  ],
+  "data_bytes": 34109,
+  "kinds": [
+   "icu4s_locales_v1",
+   "icu4s_numbers_v1",
+   "icu4s_plurals_v1",
+   "icu4s_units_conversion_v1",
+   "icu4s_units_v1"
+  ],
+  "static": {
+   "file": 592552,
+   "content": 490073
+  },
+  "output": "160,9 km/h\n2 Liter\n5 ft, 10 in\n",
+  "shared": {
+   "library_file": 671968,
+   "library_content": 456295,
+   "app_file": 85848,
+   "app_content": 36327,
+   "same_output": true
+  }
+ },
+ "05-messages": {
+  "name": "05-messages",
+  "title": "Messages with plurals and lists",
+  "group": "scenario",
+  "products": [
+   "MessageFormats",
+   "Lists"
+  ],
+  "apis": [
+   "MessageFormat(_:locale:) with plural",
+   "MessageFormat.format(named:)",
+   "ListPatternFormatter(_:width:locale:)"
+  ],
+  "config": {
+   "locales": [
+    "de",
+    "en"
+   ]
+  },
+  "data": [
+   "data: the locales        1,432 bytes (the full list: 10,028 bytes). 139 locales, 136 of them helper records",
+   "data: currencies           122 bytes (the full table: 2,218,942 bytes). Locales with data: en und. Currencies: .",
+   "data: dates/names        5,115 bytes (the full table: 527,831 bytes). Locales with data: de en und. Calendars: gregorian.",
+   "data: dates/patterns     4,692 bytes (the full table: 214,297 bytes). Locales with data: de en und. Calendars: gregorian.",
+   "data: lists                581 bytes (the full table: 14,796 bytes). Locales with data: de en und.",
+   "data: numbers              662 bytes (the full table: 55,224 bytes). Locales with data: de en und.",
+   "data: numbers/compact     4,327 bytes (the full table: 157,868 bytes). Locales with data: de en und.",
+   "data: plurals              301 bytes (the full table: 8,406 bytes). Locales with data: de en und.",
+   "data: regions/preferences        68 bytes (the full table: 4,168 bytes). Locales with data: .",
+   "data: in total          17,300 bytes"
+  ],
+  "data_bytes": 17300,
+  "kinds": [
+   "icu4s_currencies_v1",
+   "icu4s_dates_names_v1",
+   "icu4s_dates_patterns_v1",
+   "icu4s_lists_v1",
+   "icu4s_locales_v1",
+   "icu4s_numbers_compact_v1",
+   "icu4s_numbers_v1",
+   "icu4s_plurals_v1",
+   "icu4s_regions_preferences_v1"
+  ],
+  "static": {
+   "file": 690696,
+   "content": 586982
+  },
+  "output": "1 Datei in Bilder\n12 Dateien in Dokumente\nAnna, Ben und Clara\ntea, coffee, or water\n",
+  "shared": {
+   "library_file": 806624,
+   "library_content": 569458,
+   "app_file": 69952,
+   "app_content": 20517,
+   "same_output": true
+  }
+ },
+ "06-contacts": {
+  "name": "06-contacts",
+  "title": "A contact list: collation and the alphabetic index",
+  "group": "scenario",
+  "products": [
+   "Collation",
+   "AlphabeticIndexes"
+  ],
+  "apis": [
+   "Collator(locale:)",
+   "Collator.areInIncreasingOrder",
+   "AlphabeticIndex(locale:)",
+   "AlphabeticIndex.sections(of:name:)"
+  ],
+  "config": {
+   "locales": [
+    "de"
+   ]
+  },
+  "data": [
+   "data: the locales           48 bytes (the full list: 10,028 bytes). 2 locales, 0 of them helper records",
+   "data: alphaindex           419 bytes (the full table: 95,083 bytes). Locales with data: und.",
+   "data: collation        601,840 bytes (the full table: 2,062,330 bytes). Locales with data: und.",
+   "data: normalization     38,102 bytes (the full table: 38,102 bytes). Locales with data: und.",
+   "data: in total         640,409 bytes"
+  ],
+  "data_bytes": 640409,
+  "kinds": [
+   "icu4s_alphaindex_v1",
+   "icu4s_collation_v1",
+   "icu4s_locales_v1",
+   "icu4s_normalization_v1"
+  ],
+  "static": {
+   "file": 994504,
+   "content": 925414
+  },
+  "output": "Abel, Ärger, Bach, Ćosić, Mueller, Müller, Öztürk, Zoe\nA [\"Abel\", \"Ärger\"]\nB [\"Bach\"]\nC [\"Ćosić\"]\nM [\"Mueller\", \"Müller\"]\nO [\"Öztürk\"]\nZ [\"Zoe\"]\n",
+  "shared": {
+   "library_file": 385136,
+   "library_content": 273060,
+   "app_file": 714192,
+   "app_content": 654852,
+   "same_output": true
+  }
+ },
+ "07-search": {
+  "name": "07-search",
+  "title": "Search as you type: collation search and normalization",
+  "group": "scenario",
+  "products": [
+   "Collation",
+   "CollationSearch",
+   "Normalization"
+  ],
+  "apis": [
+   "ComposingNormalizer.nfc().normalize",
+   "Collator(locale:options:) primary strength",
+   "Collator.ranges(of:in:)"
+  ],
+  "config": {
+   "locales": [
+    "de"
+   ]
+  },
+  "data": [
+   "data: the locales           48 bytes (the full list: 10,028 bytes). 2 locales, 0 of them helper records",
+   "data: collation        601,840 bytes (the full table: 2,062,330 bytes). Locales with data: und.",
+   "data: normalization     38,102 bytes (the full table: 38,102 bytes). Locales with data: und.",
+   "data: in total         639,990 bytes"
+  ],
+  "data_bytes": 639990,
+  "kinds": [
+   "icu4s_collation_v1",
+   "icu4s_locales_v1",
+   "icu4s_normalization_v1"
+  ],
+  "static": {
+   "file": 994760,
+   "content": 931504
+  },
+  "output": "muller [\"Müller\", \"Müller\"]\nMÜLLER [\"Müller\", \"Müller\"]\nludensch [\"Lüdensch\"]\n",
+  "shared": {
+   "library_file": 401152,
+   "library_content": 291448,
+   "app_file": 697000,
+   "app_content": 642389,
+   "same_output": true
+  }
+ },
+ "08-bidi": {
+  "name": "08-bidi",
+  "title": "Bidi: right-to-left text in display order",
+  "group": "scenario",
+  "products": [
+   "Bidi"
+  ],
+  "apis": [
+   "BidiResolver().resolve(_:direction:)",
+   "BidiText.reordered(_:)",
+   "BidiText.runs(_:)"
+  ],
+  "config": {
+   "locales": []
+  },
+  "data": [
+   "data: the locales           40 bytes (the full list: 10,028 bytes). 1 locales, 0 of them helper records",
+   "data: bidi              19,568 bytes (the full table: 19,568 bytes). Locales with data: und.",
+   "data: in total          19,608 bytes"
+  ],
+  "data_bytes": 19608,
+  "kinds": [
+   "icu4s_bidi_v1",
+   "icu4s_locales_v1"
+  ],
+  "static": {
+   "file": 187920,
+   "content": 130229
+  },
+  "output": "Order 123 םולש done\n[\"LTR: Order \", \"LTR: 123\", \"RTL: שלום \", \"LTR:  done\"]\n",
+  "shared": {
+   "library_file": 189008,
+   "library_content": 110301,
+   "app_file": 68696,
+   "app_content": 21966,
+   "same_output": true
+  }
+ },
+ "09-ascii": {
+  "name": "09-ascii",
+  "title": "Transliteration to ASCII",
+  "group": "scenario",
+  "products": [
+   "Transliteration"
+  ],
+  "apis": [
+   "Transliterator([TransliteratorIdentifier])",
+   ".anyLatin, .latinASCII",
+   "Transliterator.transliterate"
+  ],
+  "config": {
+   "locales": []
+  },
+  "data": [
+   "data: the locales           40 bytes (the full list: 10,028 bytes). 1 locales, 0 of them helper records",
+   "data: casemap           31,988 bytes (the full table: 31,988 bytes). Locales with data: und.",
+   "data: casemap/title     13,002 bytes (the full table: 13,002 bytes). Locales with data: und.",
+   "data: normalization     38,102 bytes (the full table: 38,102 bytes). Locales with data: und.",
+   "data: normalization/compat    26,964 bytes (the full table: 26,964 bytes). Locales with data: und.",
+   "data: properties/gc     22,784 bytes (the full table: 22,784 bytes). Locales with data: und.",
+   "data: properties/sc      7,024 bytes (the full table: 7,024 bytes). Locales with data: und.",
+   "data: segmentation/word    19,980 bytes (the full table: 39,884 bytes). Locales with data: und.",
+   "data: transliteration   355,070 bytes (the full table: 1,275,962 bytes). Locales with data: und.",
+   "data: in total         514,954 bytes"
+  ],
+  "data_bytes": 514954,
+  "kinds": [
+   "icu4s_casemap_title_v1",
+   "icu4s_casemap_v1",
+   "icu4s_locales_v1",
+   "icu4s_normalization_compat_v1",
+   "icu4s_normalization_v1",
+   "icu4s_properties_gc_v1",
+   "icu4s_properties_sc_v1",
+   "icu4s_segmentation_word_v1",
+   "icu4s_transliteration_v1"
+  ],
+  "static": {
+   "file": 1040520,
+   "content": 955603
+  },
+  "output": "Ελληνικά → Ellenika\nМосква → Moskva\n日本語 → ri ben yu\nÆrøskøbing → AEroskobing\n",
+  "shared": {
+   "library_file": 570256,
+   "library_content": 439985,
+   "app_file": 564504,
+   "app_content": 518368,
+   "same_output": true
+  }
+ },
+ "10-domains": {
+  "name": "10-domains",
+  "title": "IDNA and spoof checks",
+  "group": "scenario",
+  "products": [
+   "IDNA",
+   "Spoof"
+  ],
+  "apis": [
+   "DomainNameConverter().toASCII/toUnicode",
+   "SpoofChecker().areConfusable",
+   "SpoofChecker.skeleton",
+   "SpoofChecker.check"
+  ],
+  "config": {
+   "locales": []
+  },
+  "data": [
+   "data: the locales           40 bytes (the full list: 10,028 bytes). 1 locales, 0 of them helper records",
+   "data: idna              76,164 bytes (the full table: 76,164 bytes). Locales with data: und.",
+   "data: normalization     38,102 bytes (the full table: 38,102 bytes). Locales with data: und.",
+   "data: spoof             95,502 bytes (the full table: 95,502 bytes). Locales with data: und.",
+   "data: in total         209,808 bytes"
+  ],
+  "data_bytes": 209808,
+  "kinds": [
+   "icu4s_idna_v1",
+   "icu4s_locales_v1",
+   "icu4s_normalization_v1",
+   "icu4s_spoof_v1"
+  ],
+  "static": {
+   "file": 429304,
+   "content": 366106
+  },
+  "output": "xn--bcher-kva.example münchen.de\ntrue Hello\nfails the checks\n",
+  "shared": {
+   "library_file": 253008,
+   "library_content": 155852,
+   "app_file": 266848,
+   "app_content": 212237,
+   "same_output": true
+  }
+ },
+ "11-words": {
+  "name": "11-words",
+  "title": "Segmentation and case mapping",
+  "group": "scenario",
+  "products": [
+   "Segmentation",
+   "CaseMapping"
+  ],
+  "apis": [
+   "WordSegmenter(locale:).segments",
+   "LineSegmenter(locale:)",
+   "CaseMapper().uppercase(_:locale:)",
+   "TitlecaseMapper().titlecase(_:boundaries:locale:)"
+  ],
+  "config": {
+   "locales": [
+    "nl",
+    "en",
+    "de"
+   ]
+  },
+  "data": [
+   "data: the locales           76 bytes (the full list: 10,028 bytes). 5 locales, 1 of them helper records",
+   "data: casemap           31,988 bytes (the full table: 31,988 bytes). Locales with data: und.",
+   "data: casemap/title     13,002 bytes (the full table: 13,002 bytes). Locales with data: und.",
+   "data: segmentation/line    25,020 bytes (the full table: 74,836 bytes). Locales with data: und.",
+   "data: segmentation/word    19,980 bytes (the full table: 39,884 bytes). Locales with data: und.",
+   "data: in total          90,066 bytes"
+  ],
+  "data_bytes": 90066,
+  "kinds": [
+   "icu4s_casemap_title_v1",
+   "icu4s_casemap_v1",
+   "icu4s_locales_v1",
+   "icu4s_segmentation_line_v1",
+   "icu4s_segmentation_word_v1"
+  ],
+  "static": {
+   "file": 252680,
+   "content": 200018
+  },
+  "output": "[\"the\", \"quick\", \"ĳsselmeer\", \"fox\", \"it\", \"jumps\"]\nSTRASSE UND FLUSS\nThe Quick Ĳsselmeer Fox. It Jumps!\n7 line break opportunities\n",
+  "shared": {
+   "library_file": 188320,
+   "library_content": 108430,
+   "app_file": 136312,
+   "app_content": 93725,
+   "same_output": true
+  }
+ },
+ "12-languages": {
+  "name": "12-languages",
+  "title": "A language picker: display names",
+  "group": "scenario",
+  "products": [
+   "DisplayNames",
+   "LocaleNames"
+  ],
+  "apis": [
+   "LanguageNames.table.names(in:)",
+   "CodeNames.name(for:)",
+   "LocaleDisplayNames.tables.names(in:)",
+   "LocaleNamesFormatter.localeDisplayName"
+  ],
+  "config": {
+   "locales": [
+    "de"
+   ]
+  },
+  "data": [
+   "data: the locales          120 bytes (the full list: 10,028 bytes). 9 locales, 7 of them helper records",
+   "data: names/languages    17,852 bytes (the full table: 1,685,118 bytes). Locales with data: de und.",
+   "data: names/locales     23,924 bytes (the full table: 925,815 bytes). Locales with data: de und.",
+   "data: names/regions      5,890 bytes (the full table: 1,181,068 bytes). Locales with data: de.",
+   "data: names/scripts      3,543 bytes (the full table: 426,512 bytes). Locales with data: de.",
+   "data: in total          51,329 bytes"
+  ],
+  "data_bytes": 51329,
+  "kinds": [
+   "icu4s_locales_v1",
+   "icu4s_names_languages_v1",
+   "icu4s_names_locales_v1",
+   "icu4s_names_regions_v1",
+   "icu4s_names_scripts_v1"
+  ],
+  "static": {
+   "file": 338024,
+   "content": 274799
+  },
+  "output": "en Englisch\nfr Französisch\nja Japanisch\nsw Suaheli\nzh-Hant-TW Chinesisch (Traditionell, Taiwan)\nen-GB Englisch (Vereinigtes Königreich)\npt-BR Portugiesisch (Brasilien)\n",
+  "shared": {
+   "library_file": 310040,
+   "library_content": 222761,
+   "app_file": 101200,
+   "app_content": 53900,
+   "same_output": true
+  }
+ },
+ "13-old-file": {
+  "name": "13-old-file",
+  "title": "An old file: charset detection and converters",
+  "group": "scenario",
+  "products": [
+   "CharsetDetection",
+   "Converters"
+  ],
+  "apis": [
+   "CharsetDetector().detect",
+   "CharsetMatch.charset/.language",
+   "Converter(named:names:tables:)",
+   "Converter.decode"
+  ],
+  "config": {
+   "locales": []
+  },
+  "data": [
+   "data: the locales           40 bytes (the full list: 10,028 bytes). 1 locales, 0 of them helper records",
+   "data: charsetdetection    12,256 bytes (the full table: 12,256 bytes). Locales with data: und.",
+   "data: converters     5,123,984 bytes (the full table: 5,123,984 bytes). Locales with data: und.",
+   "data: converters/names    64,058 bytes (the full table: 64,058 bytes). Locales with data: und.",
+   "data: in total       5,200,338 bytes"
+  ],
+  "data_bytes": 5200338,
+  "kinds": [
+   "icu4s_charsetdetection_v1",
+   "icu4s_converters_names_v1",
+   "icu4s_converters_v1",
+   "icu4s_locales_v1"
+  ],
+  "static": {
+   "file": 5749592,
+   "content": 5646804
+  },
+  "output": "ISO-8859-1 de 45\nGrüße aus Köln, schöne Äpfel und Bären. Ça va? Où est la gare?\n",
+  "shared": {
+   "library_file": 554752,
+   "library_content": 444032,
+   "app_file": 5288480,
+   "app_content": 5205502,
+   "same_output": true
+  }
+ },
+ "14-properties": {
+  "name": "14-properties",
+  "title": "Unicode properties and sets",
+  "group": "scenario",
+  "products": [
+   "UnicodeProperties",
+   "UnicodeSets"
+  ],
+  "apis": [
+   "UnicodeSet(pattern:)",
+   "UnicodeSet.count/contains/pattern",
+   "EnumeratedProperty.script.value",
+   "BinaryProperty.alphabetic.contains"
+  ],
+  "config": {
+   "locales": []
+  },
+  "data": [
+   "data: the locales           40 bytes (the full list: 10,028 bytes). 1 locales, 0 of them helper records",
+   "data: properties/Alpha     6,296 bytes (the full table: 6,296 bytes). Locales with data: und.",
+   "data: properties/sc      7,024 bytes (the full table: 7,024 bytes). Locales with data: und.",
+   "data: unicodeset/patterns       312 bytes (the full table: 68 bytes). Locales with data: und.",
+   "data: in total          13,672 bytes"
+  ],
+  "data_bytes": 13672,
+  "kinds": [
+   "icu4s_locales_v1",
+   "icu4s_properties_Alpha_v1",
+   "icu4s_properties_sc_v1",
+   "icu4s_unicodeset_patterns_v1"
+  ],
+  "static": {
+   "file": 265416,
+   "content": 199399
+  },
+  "output": "123 true\ntrue false\n[µ]\n",
+  "shared": {
+   "library_file": 284536,
+   "library_content": 185365,
+   "app_file": 69632,
+   "app_content": 16438,
+   "same_output": true
+  }
+ },
+ "M1-date-names-collation-numbers": {
+  "name": "M1-date-names-collation-numbers",
+  "title": "M1: a date, display names, collation, numbers",
+  "group": "mixed",
+  "products": [
+   "DateTimeFormats",
+   "DisplayNames",
+   "Collation",
+   "Numbers",
+   "Currencies",
+   "Dates"
+  ],
+  "apis": [
+   "DateTimeFormatter",
+   "RegionNames.regions.names",
+   "LanguageNames.table.names(in:)",
+   "Collator.areInIncreasingOrder",
+   "DecimalFormatter",
+   "CurrencyFormatter"
+  ],
+  "config": {
+   "locales": [
+    "de"
+   ],
+   "keys": {
+    "zone": [
+     "Europe/Berlin"
+    ]
+   }
+  },
+  "data": [
+   "data: the locales          120 bytes (the full list: 10,028 bytes). 9 locales, 7 of them helper records",
+   "data: collation        601,840 bytes (the full table: 2,062,330 bytes). Locales with data: und.",
+   "data: currencies           184 bytes (the full table: 2,218,942 bytes). Locales with data: de und. Currencies: CHF.",
+   "data: dates/names        2,716 bytes (the full table: 527,831 bytes). Locales with data: de und. Calendars: gregorian.",
+   "data: dates/patterns     3,613 bytes (the full table: 214,297 bytes). Locales with data: de und. Calendars: gregorian.",
+   "data: names/languages    17,852 bytes (the full table: 1,685,118 bytes). Locales with data: de und.",
+   "data: names/regions      5,890 bytes (the full table: 1,181,068 bytes). Locales with data: de.",
+   "data: normalization     38,102 bytes (the full table: 38,102 bytes). Locales with data: und.",
+   "data: numbers              519 bytes (the full table: 55,224 bytes). Locales with data: de und.",
+   "data: plurals              146 bytes (the full table: 8,406 bytes). Locales with data: de und.",
+   "data: regions/preferences        68 bytes (the full table: 4,168 bytes). Locales with data: .",
+   "data: zones/names        1,225 bytes (the full table: 3,898,935 bytes). Locales with data: de und.",
+   "data: zones/rules        1,160 bytes (the full table: 131,028 bytes). Locales with data: und. Zones: 2.",
+   "data: in total         673,435 bytes"
+  ],
+  "data_bytes": 673435,
+  "kinds": [
+   "icu4s_collation_v1",
+   "icu4s_currencies_v1",
+   "icu4s_dates_names_v1",
+   "icu4s_dates_patterns_v1",
+   "icu4s_locales_v1",
+   "icu4s_names_languages_v1",
+   "icu4s_names_regions_v1",
+   "icu4s_normalization_v1",
+   "icu4s_numbers_v1",
+   "icu4s_plurals_v1",
+   "icu4s_regions_preferences_v1",
+   "icu4s_zones_names_v1",
+   "icu4s_zones_rules_v1"
+  ],
+  "static": {
+   "file": 1626456,
+   "content": 1484045
+  },
+  "output": "23. November 2025 um 14:33\n[\"Deutschland\", \"Frankreich\", \"Japan\", \"Österreich\", \"Schweiz\"]\nFranzösisch\n1.234.567,891 19,90 CHF\n",
+  "shared": {
+   "library_file": 1151752,
+   "library_content": 805357,
+   "app_file": 734160,
+   "app_content": 682614,
+   "same_output": true
+  }
+ },
+ "M2-units-relative-lists": {
+  "name": "M2-units-relative-lists",
+  "title": "M2: units, relative dates, lists",
+  "group": "mixed",
+  "products": [
+   "Units",
+   "RelativeDates",
+   "Lists"
+  ],
+  "apis": [
+   "UnitsFormatter",
+   "UnitConversion.tables.convert",
+   "RelativeTimeFormatter",
+   "ListPatternFormatter"
+  ],
+  "config": {
+   "locales": [
+    "de"
+   ]
+  },
+  "data": [
+   "data: the locales          120 bytes (the full list: 10,028 bytes). 9 locales, 7 of them helper records",
+   "data: dates/relative     7,526 bytes (the full table: 807,242 bytes). Locales with data: de und.",
+   "data: lists                314 bytes (the full table: 14,796 bytes). Locales with data: de und.",
+   "data: numbers              519 bytes (the full table: 55,224 bytes). Locales with data: de und.",
+   "data: plurals              146 bytes (the full table: 8,406 bytes). Locales with data: de und.",
+   "data: units              9,807 bytes (the full table: 3,120,651 bytes). Locales with data: de und. Units: celsius centimeter cubic-centimeter cubic-meter day gram hectare hour kilogram kilometer kilometer-per-hour meter microgram microsecond milligram millisecond minute nanosecond second square-centimeter square-kilometer square-meter tonne.",
+   "data: units/conversion    25,329 bytes (the full table: 25,329 bytes). Locales with data: und.",
+   "data: in total          43,761 bytes"
+  ],
+  "data_bytes": 43761,
+  "kinds": [
+   "icu4s_dates_relative_v1",
+   "icu4s_lists_v1",
+   "icu4s_locales_v1",
+   "icu4s_numbers_v1",
+   "icu4s_plurals_v1",
+   "icu4s_units_conversion_v1",
+   "icu4s_units_v1"
+  ],
+  "static": {
+   "file": 648640,
+   "content": 554235
+  },
+  "output": "5,2 km, 12 km und 0,8 km\nmorgen\n6.2137119223733395\n",
+  "shared": {
+   "library_file": 738336,
+   "library_content": 510329,
+   "app_file": 87304,
+   "app_content": 47099,
+   "same_output": true
+  }
+ },
+ "M3-translit-collation-segmentation": {
+  "name": "M3-translit-collation-segmentation",
+  "title": "M3: transliteration, collation, segmentation",
+  "group": "mixed",
+  "products": [
+   "Transliteration",
+   "Collation",
+   "Segmentation"
+  ],
+  "apis": [
+   "Transliterator(.cyrillicLatin)",
+   "Collator(locale: .ru)",
+   "WordSegmenter(locale:)"
+  ],
+  "config": {
+   "locales": [
+    "ru"
+   ]
+  },
+  "data": [
+   "data: the locales          108 bytes (the full list: 10,028 bytes). 8 locales, 6 of them helper records",
+   "data: casemap           31,988 bytes (the full table: 31,988 bytes). Locales with data: und.",
+   "data: casemap/title     13,002 bytes (the full table: 13,002 bytes). Locales with data: und.",
+   "data: collation        602,172 bytes (the full table: 2,062,330 bytes). Locales with data: ru und.",
+   "data: normalization     38,102 bytes (the full table: 38,102 bytes). Locales with data: und.",
+   "data: normalization/compat    26,964 bytes (the full table: 26,964 bytes). Locales with data: und.",
+   "data: segmentation/word    19,980 bytes (the full table: 39,884 bytes). Locales with data: und.",
+   "data: transliteration    34,610 bytes (the full table: 1,275,962 bytes). Locales with data: und.",
+   "data: in total         766,926 bytes"
+  ],
+  "data_bytes": 766926,
+  "kinds": [
+   "icu4s_casemap_title_v1",
+   "icu4s_casemap_v1",
+   "icu4s_collation_v1",
+   "icu4s_locales_v1",
+   "icu4s_normalization_compat_v1",
+   "icu4s_normalization_v1",
+   "icu4s_segmentation_word_v1",
+   "icu4s_transliteration_v1"
+  ],
+  "static": {
+   "file": 1464944,
+   "content": 1368188
+  },
+  "output": "[\"Kazanʹ\", \"Moskva\", \"Novosibirsk\", \"Sankt-Peterburg\"]\n10 word boundaries\n",
+  "shared": {
+   "library_file": 773096,
+   "library_content": 596726,
+   "app_file": 830880,
+   "app_content": 774709,
+   "same_output": true
+  }
+ },
+ "M4-money-messages-hebrew": {
+  "name": "M4-money-messages-hebrew",
+  "title": "M4: numbers, currencies, messages, a non-Gregorian calendar",
+  "group": "mixed",
+  "products": [
+   "Numbers",
+   "Currencies",
+   "MessageFormats",
+   "DateTimeFormats",
+   "Calendars",
+   "Dates"
+  ],
+  "apis": [
+   "CurrencyFormatter",
+   "MessageFormat plural",
+   "ZonedDateTime with Hebrew()",
+   "DateTimeFormatter(_:calendar: .hebrew, locale:)"
+  ],
+  "config": {
+   "locales": [
+    "he"
+   ],
+   "keys": {
+    "zone": [
+     "Asia/Jerusalem"
+    ]
+   }
+  },
+  "data": [
+   "data: the locales           76 bytes (the full list: 10,028 bytes). 5 locales, 3 of them helper records",
+   "data: currencies           213 bytes (the full table: 2,218,942 bytes). Locales with data: he und. Currencies: ILS.",
+   "data: dates/names        3,865 bytes (the full table: 527,831 bytes). Locales with data: he und. Calendars: gregorian hebrew.",
+   "data: dates/patterns     4,596 bytes (the full table: 214,297 bytes). Locales with data: he und. Calendars: gregorian hebrew.",
+   "data: numbers              568 bytes (the full table: 55,224 bytes). Locales with data: he und.",
+   "data: numbers/compact     4,024 bytes (the full table: 157,868 bytes). Locales with data: he und.",
+   "data: plurals              199 bytes (the full table: 8,406 bytes). Locales with data: he und.",
+   "data: regions/preferences        68 bytes (the full table: 4,168 bytes). Locales with data: .",
+   "data: zones/names          682 bytes (the full table: 3,898,935 bytes). Locales with data: he und.",
+   "data: zones/rules          726 bytes (the full table: 131,028 bytes). Locales with data: und. Zones: 1.",
+   "data: in total          15,017 bytes"
+  ],
+  "data_bytes": 15017,
+  "kinds": [
+   "icu4s_currencies_v1",
+   "icu4s_dates_names_v1",
+   "icu4s_dates_patterns_v1",
+   "icu4s_locales_v1",
+   "icu4s_numbers_compact_v1",
+   "icu4s_numbers_v1",
+   "icu4s_plurals_v1",
+   "icu4s_regions_preferences_v1",
+   "icu4s_zones_names_v1",
+   "icu4s_zones_rules_v1"
+  ],
+  "static": {
+   "file": 914992,
+   "content": 795430
+  },
+  "output": "3 פריטים: ‏249.90 ‏₪\n3 בכסלו 5786\n",
+  "shared": {
+   "library_file": 1118624,
+   "library_content": 780162,
+   "app_file": 72312,
+   "app_content": 19044,
+   "same_output": true
+  }
+ },
+ "M5-nearly-everything": {
+  "name": "M5-nearly-everything",
+  "title": "M5: nearly every module",
+  "group": "mixed",
+  "products": [
+   "DateTimeFormats",
+   "DisplayNames",
+   "LocaleNames",
+   "Collation",
+   "CollationSearch",
+   "Numbers",
+   "Currencies",
+   "CompactNumbers",
+   "Units",
+   "RelativeDates",
+   "Lists",
+   "MessageFormats",
+   "Normalization",
+   "Segmentation",
+   "CaseMapping",
+   "Bidi",
+   "Transliteration",
+   "IDNA",
+   "Spoof",
+   "UnicodeSets",
+   "CharsetDetection",
+   "Converters",
+   "AlphabeticIndexes",
+   "Dates"
+  ],
+  "apis": [
+   "one call of each module"
+  ],
+  "config": {
+   "locales": [
+    "de"
+   ],
+   "keys": {
+    "zone": [
+     "Europe/Berlin"
+    ]
+   }
+  },
+  "data": [
+   "data: the locales          120 bytes (the full list: 10,028 bytes). 9 locales, 7 of them helper records",
+   "data: alphaindex           419 bytes (the full table: 95,083 bytes). Locales with data: und.",
+   "data: bidi              19,568 bytes (the full table: 19,568 bytes). Locales with data: und.",
+   "data: casemap           31,988 bytes (the full table: 31,988 bytes). Locales with data: und.",
+   "data: casemap/title     13,002 bytes (the full table: 13,002 bytes). Locales with data: und.",
+   "data: charsetdetection    12,256 bytes (the full table: 12,256 bytes). Locales with data: und.",
+   "data: collation        601,840 bytes (the full table: 2,062,330 bytes). Locales with data: und.",
+   "data: converters     5,123,984 bytes (the full table: 5,123,984 bytes). Locales with data: und.",
+   "data: converters/names    64,058 bytes (the full table: 64,058 bytes). Locales with data: und.",
+   "data: currencies           153 bytes (the full table: 2,218,942 bytes). Locales with data: de und. Currencies: EUR.",
+   "data: dates/names        2,716 bytes (the full table: 527,831 bytes). Locales with data: de und. Calendars: gregorian.",
+   "data: dates/patterns     3,613 bytes (the full table: 214,297 bytes). Locales with data: de und. Calendars: gregorian.",
+   "data: dates/relative     7,526 bytes (the full table: 807,242 bytes). Locales with data: de und.",
+   "data: idna              76,164 bytes (the full table: 76,164 bytes). Locales with data: und.",
+   "data: lists                314 bytes (the full table: 14,796 bytes). Locales with data: de und.",
+   "data: names/languages    17,852 bytes (the full table: 1,685,118 bytes). Locales with data: de und.",
+   "data: names/locales     23,924 bytes (the full table: 925,815 bytes). Locales with data: de und.",
+   "data: names/regions      5,890 bytes (the full table: 1,181,068 bytes). Locales with data: de.",
+   "data: names/scripts      3,543 bytes (the full table: 426,512 bytes). Locales with data: de.",
+   "data: normalization     38,102 bytes (the full table: 38,102 bytes). Locales with data: und.",
+   "data: normalization/compat    26,964 bytes (the full table: 26,964 bytes). Locales with data: und.",
+   "data: numbers              519 bytes (the full table: 55,224 bytes). Locales with data: de und.",
+   "data: numbers/compact     3,331 bytes (the full table: 157,868 bytes). Locales with data: de und.",
+   "data: plurals              146 bytes (the full table: 8,406 bytes). Locales with data: de und.",
+   "data: regions/preferences        68 bytes (the full table: 4,168 bytes). Locales with data: .",
+   "data: segmentation/word    19,980 bytes (the full table: 39,884 bytes). Locales with data: und.",
+   "data: spoof             95,502 bytes (the full table: 95,502 bytes). Locales with data: und.",
+   "data: transliteration    44,852 bytes (the full table: 1,275,962 bytes). Locales with data: und.",
+   "data: unicodeset/patterns       262 bytes (the full table: 68 bytes). Locales with data: und.",
+   "data: units              5,708 bytes (the full table: 3,120,651 bytes). Locales with data: de und. Units: celsius centimeter cubic-centimeter cubic-meter day gram hectare hour kilogram kilometer kilometer-per-hour meter microgram microsecond milligram millisecond minute nanosecond second square-centimeter square-kilometer square-meter tonne.",
+   "data: zones/names        1,225 bytes (the full table: 3,898,935 bytes). Locales with data: de und.",
+   "data: zones/rules        1,160 bytes (the full table: 131,028 bytes). Locales with data: und. Zones: 2.",
+   "data: in total       6,246,749 bytes"
+  ],
+  "data_bytes": 6246749,
+  "kinds": [
+   "icu4s_alphaindex_v1",
+   "icu4s_bidi_v1",
+   "icu4s_casemap_title_v1",
+   "icu4s_casemap_v1",
+   "icu4s_charsetdetection_v1",
+   "icu4s_collation_v1",
+   "icu4s_converters_names_v1",
+   "icu4s_converters_v1",
+   "icu4s_currencies_v1",
+   "icu4s_dates_names_v1",
+   "icu4s_dates_patterns_v1",
+   "icu4s_dates_relative_v1",
+   "icu4s_idna_v1",
+   "icu4s_lists_v1",
+   "icu4s_locales_v1",
+   "icu4s_names_languages_v1",
+   "icu4s_names_locales_v1",
+   "icu4s_names_regions_v1",
+   "icu4s_names_scripts_v1",
+   "icu4s_normalization_compat_v1",
+   "icu4s_normalization_v1",
+   "icu4s_numbers_compact_v1",
+   "icu4s_numbers_v1",
+   "icu4s_plurals_v1",
+   "icu4s_regions_preferences_v1",
+   "icu4s_segmentation_word_v1",
+   "icu4s_spoof_v1",
+   "icu4s_transliteration_v1",
+   "icu4s_unicodeset_patterns_v1",
+   "icu4s_units_v1",
+   "icu4s_zones_names_v1",
+   "icu4s_zones_rules_v1"
+  ],
+  "static": {
+   "file": 8654736,
+   "content": 8402436
+  },
+  "output": "Sonntag, 23. November 2025\nJapanisch Portugiesisch (Brasilien)\n[\"Ofen\", \"Öl\", \"Zahl\"] true\n9,99 € 15.000\n3 kg in 2 Wochen\nA, B und C\n5 Tage\né 4 STRASSE\n1 Athḗna\nxn--bcher-kva.de paypal\n123 UTF-8\n€\nA\n",
+  "shared": {
+   "library_file": 2719768,
+   "library_content": 2147056,
+   "app_file": 6374856,
+   "app_content": 6261883,
+   "same_output": true
+  }
+ },
+ "L1-numbers": {
+  "name": "L1-numbers",
+  "title": "Growth ladder: numbers",
+  "group": "ladder",
+  "products": [
+   "Numbers"
+  ],
+  "apis": [
+   "+ numbers"
+  ],
+  "config": {
+   "locales": [
+    "de"
+   ],
+   "keys": {
+    "zone": [
+     "Europe/Berlin"
+    ]
+   }
+  },
+  "data": [
+   "data: the locales           88 bytes (the full list: 10,028 bytes). 6 locales, 4 of them helper records",
+   "data: numbers              515 bytes (the full table: 55,224 bytes). Locales with data: de und.",
+   "data: in total             603 bytes"
+  ],
+  "data_bytes": 603,
+  "kinds": [
+   "icu4s_locales_v1",
+   "icu4s_numbers_v1"
+  ],
+  "static": {
+   "file": 219864,
+   "content": 157037
+  },
+  "output": "1.234,5\n"
+ },
+ "L2-dates": {
+  "name": "L2-dates",
+  "title": "Growth ladder: numbers + dates",
+  "group": "ladder",
+  "products": [
+   "Numbers",
+   "DateTimeFormats",
+   "Dates"
+  ],
+  "apis": [
+   "+ dates"
+  ],
+  "config": {
+   "locales": [
+    "de"
+   ],
+   "keys": {
+    "zone": [
+     "Europe/Berlin"
+    ]
+   }
+  },
+  "data": [
+   "data: the locales          120 bytes (the full list: 10,028 bytes). 9 locales, 7 of them helper records",
+   "data: dates/names        2,716 bytes (the full table: 527,831 bytes). Locales with data: de und. Calendars: gregorian.",
+   "data: dates/patterns     3,613 bytes (the full table: 214,297 bytes). Locales with data: de und. Calendars: gregorian.",
+   "data: numbers              519 bytes (the full table: 55,224 bytes). Locales with data: de und.",
+   "data: regions/preferences        68 bytes (the full table: 4,168 bytes). Locales with data: .",
+   "data: zones/names        1,225 bytes (the full table: 3,898,935 bytes). Locales with data: de und.",
+   "data: zones/rules        1,160 bytes (the full table: 131,028 bytes). Locales with data: und. Zones: 2.",
+   "data: in total           9,421 bytes"
+  ],
+  "data_bytes": 9421,
+  "kinds": [
+   "icu4s_dates_names_v1",
+   "icu4s_dates_patterns_v1",
+   "icu4s_locales_v1",
+   "icu4s_numbers_v1",
+   "icu4s_regions_preferences_v1",
+   "icu4s_zones_names_v1",
+   "icu4s_zones_rules_v1"
+  ],
+  "static": {
+   "file": 680040,
+   "content": 574204
+  },
+  "output": "1.234,5\n23. November 2025\n"
+ },
+ "L3-display-names": {
+  "name": "L3-display-names",
+  "title": "Growth ladder: numbers + dates + display-names",
+  "group": "ladder",
+  "products": [
+   "Numbers",
+   "DateTimeFormats",
+   "DisplayNames",
+   "Dates"
+  ],
+  "apis": [
+   "+ display-names"
+  ],
+  "config": {
+   "locales": [
+    "de"
+   ],
+   "keys": {
+    "zone": [
+     "Europe/Berlin"
+    ]
+   }
+  },
+  "data": [
+   "data: the locales          120 bytes (the full list: 10,028 bytes). 9 locales, 7 of them helper records",
+   "data: dates/names        2,716 bytes (the full table: 527,831 bytes). Locales with data: de und. Calendars: gregorian.",
+   "data: dates/patterns     3,613 bytes (the full table: 214,297 bytes). Locales with data: de und. Calendars: gregorian.",
+   "data: names/languages    17,852 bytes (the full table: 1,685,118 bytes). Locales with data: de und.",
+   "data: numbers              519 bytes (the full table: 55,224 bytes). Locales with data: de und.",
+   "data: regions/preferences        68 bytes (the full table: 4,168 bytes). Locales with data: .",
+   "data: zones/names        1,225 bytes (the full table: 3,898,935 bytes). Locales with data: de und.",
+   "data: zones/rules        1,160 bytes (the full table: 131,028 bytes). Locales with data: und. Zones: 2.",
+   "data: in total          27,273 bytes"
+  ],
+  "data_bytes": 27273,
+  "kinds": [
+   "icu4s_dates_names_v1",
+   "icu4s_dates_patterns_v1",
+   "icu4s_locales_v1",
+   "icu4s_names_languages_v1",
+   "icu4s_numbers_v1",
+   "icu4s_regions_preferences_v1",
+   "icu4s_zones_names_v1",
+   "icu4s_zones_rules_v1"
+  ],
+  "static": {
+   "file": 733016,
+   "content": 617813
+  },
+  "output": "1.234,5\n23. November 2025\nFranzösisch\n"
+ },
+ "L4-collation": {
+  "name": "L4-collation",
+  "title": "Growth ladder: numbers + dates + display-names + collation",
+  "group": "ladder",
+  "products": [
+   "Numbers",
+   "DateTimeFormats",
+   "DisplayNames",
+   "Collation",
+   "Dates"
+  ],
+  "apis": [
+   "+ collation"
+  ],
+  "config": {
+   "locales": [
+    "de"
+   ],
+   "keys": {
+    "zone": [
+     "Europe/Berlin"
+    ]
+   }
+  },
+  "data": [
+   "data: the locales          120 bytes (the full list: 10,028 bytes). 9 locales, 7 of them helper records",
+   "data: collation        601,840 bytes (the full table: 2,062,330 bytes). Locales with data: und.",
+   "data: dates/names        2,716 bytes (the full table: 527,831 bytes). Locales with data: de und. Calendars: gregorian.",
+   "data: dates/patterns     3,613 bytes (the full table: 214,297 bytes). Locales with data: de und. Calendars: gregorian.",
+   "data: names/languages    17,852 bytes (the full table: 1,685,118 bytes). Locales with data: de und.",
+   "data: normalization     38,102 bytes (the full table: 38,102 bytes). Locales with data: und.",
+   "data: numbers              519 bytes (the full table: 55,224 bytes). Locales with data: de und.",
+   "data: regions/preferences        68 bytes (the full table: 4,168 bytes). Locales with data: .",
+   "data: zones/names        1,225 bytes (the full table: 3,898,935 bytes). Locales with data: de und.",
+   "data: zones/rules        1,160 bytes (the full table: 131,028 bytes). Locales with data: und. Zones: 2.",
+   "data: in total         667,215 bytes"
+  ],
+  "data_bytes": 667215,
+  "kinds": [
+   "icu4s_collation_v1",
+   "icu4s_dates_names_v1",
+   "icu4s_dates_patterns_v1",
+   "icu4s_locales_v1",
+   "icu4s_names_languages_v1",
+   "icu4s_normalization_v1",
+   "icu4s_numbers_v1",
+   "icu4s_regions_preferences_v1",
+   "icu4s_zones_names_v1",
+   "icu4s_zones_rules_v1"
+  ],
+  "static": {
+   "file": 1590904,
+   "content": 1451767
+  },
+  "output": "1.234,5\n23. November 2025\nFranzösisch\n[\"Ofen\", \"Öl\"]\n"
+ },
+ "L5-transliteration": {
+  "name": "L5-transliteration",
+  "title": "Growth ladder: numbers + dates + display-names + collation + transliteration",
+  "group": "ladder",
+  "products": [
+   "Numbers",
+   "DateTimeFormats",
+   "DisplayNames",
+   "Collation",
+   "Transliteration",
+   "Dates"
+  ],
+  "apis": [
+   "+ transliteration"
+  ],
+  "config": {
+   "locales": [
+    "de"
+   ],
+   "keys": {
+    "zone": [
+     "Europe/Berlin"
+    ]
+   }
+  },
+  "data": [
+   "data: the locales          120 bytes (the full list: 10,028 bytes). 9 locales, 7 of them helper records",
+   "data: casemap           31,988 bytes (the full table: 31,988 bytes). Locales with data: und.",
+   "data: casemap/title     13,002 bytes (the full table: 13,002 bytes). Locales with data: und.",
+   "data: collation        601,840 bytes (the full table: 2,062,330 bytes). Locales with data: und.",
+   "data: dates/names        2,716 bytes (the full table: 527,831 bytes). Locales with data: de und. Calendars: gregorian.",
+   "data: dates/patterns     3,613 bytes (the full table: 214,297 bytes). Locales with data: de und. Calendars: gregorian.",
+   "data: names/languages    17,852 bytes (the full table: 1,685,118 bytes). Locales with data: de und.",
+   "data: normalization     38,102 bytes (the full table: 38,102 bytes). Locales with data: und.",
+   "data: normalization/compat    26,964 bytes (the full table: 26,964 bytes). Locales with data: und.",
+   "data: numbers              519 bytes (the full table: 55,224 bytes). Locales with data: de und.",
+   "data: regions/preferences        68 bytes (the full table: 4,168 bytes). Locales with data: .",
+   "data: segmentation/word    19,980 bytes (the full table: 39,884 bytes). Locales with data: und.",
+   "data: transliteration    44,852 bytes (the full table: 1,275,962 bytes). Locales with data: und.",
+   "data: zones/names        1,225 bytes (the full table: 3,898,935 bytes). Locales with data: de und.",
+   "data: zones/rules        1,160 bytes (the full table: 131,028 bytes). Locales with data: und. Zones: 2.",
+   "data: in total         804,001 bytes"
+  ],
+  "data_bytes": 804001,
+  "kinds": [
+   "icu4s_casemap_title_v1",
+   "icu4s_casemap_v1",
+   "icu4s_collation_v1",
+   "icu4s_dates_names_v1",
+   "icu4s_dates_patterns_v1",
+   "icu4s_locales_v1",
+   "icu4s_names_languages_v1",
+   "icu4s_normalization_compat_v1",
+   "icu4s_normalization_v1",
+   "icu4s_numbers_v1",
+   "icu4s_regions_preferences_v1",
+   "icu4s_segmentation_word_v1",
+   "icu4s_transliteration_v1",
+   "icu4s_zones_names_v1",
+   "icu4s_zones_rules_v1"
+  ],
+  "static": {
+   "file": 2075808,
+   "content": 1925128
+  },
+  "output": "1.234,5\n23. November 2025\nFranzösisch\n[\"Ofen\", \"Öl\"]\nAthḗna\n"
+ },
+ "L6-bidi-segmentation": {
+  "name": "L6-bidi-segmentation",
+  "title": "Growth ladder: numbers + dates + display-names + collation + transliteration + bidi-segmentation",
+  "group": "ladder",
+  "products": [
+   "Numbers",
+   "DateTimeFormats",
+   "DisplayNames",
+   "Collation",
+   "Transliteration",
+   "Bidi",
+   "Segmentation",
+   "Dates"
+  ],
+  "apis": [
+   "+ bidi-segmentation"
+  ],
+  "config": {
+   "locales": [
+    "de"
+   ],
+   "keys": {
+    "zone": [
+     "Europe/Berlin"
+    ]
+   }
+  },
+  "data": [
+   "data: the locales          120 bytes (the full list: 10,028 bytes). 9 locales, 7 of them helper records",
+   "data: bidi              19,568 bytes (the full table: 19,568 bytes). Locales with data: und.",
+   "data: casemap           31,988 bytes (the full table: 31,988 bytes). Locales with data: und.",
+   "data: casemap/title     13,002 bytes (the full table: 13,002 bytes). Locales with data: und.",
+   "data: collation        601,840 bytes (the full table: 2,062,330 bytes). Locales with data: und.",
+   "data: dates/names        2,716 bytes (the full table: 527,831 bytes). Locales with data: de und. Calendars: gregorian.",
+   "data: dates/patterns     3,613 bytes (the full table: 214,297 bytes). Locales with data: de und. Calendars: gregorian.",
+   "data: names/languages    17,852 bytes (the full table: 1,685,118 bytes). Locales with data: de und.",
+   "data: normalization     38,102 bytes (the full table: 38,102 bytes). Locales with data: und.",
+   "data: normalization/compat    26,964 bytes (the full table: 26,964 bytes). Locales with data: und.",
+   "data: numbers              519 bytes (the full table: 55,224 bytes). Locales with data: de und.",
+   "data: regions/preferences        68 bytes (the full table: 4,168 bytes). Locales with data: .",
+   "data: segmentation/word    19,980 bytes (the full table: 39,884 bytes). Locales with data: und.",
+   "data: transliteration    44,852 bytes (the full table: 1,275,962 bytes). Locales with data: und.",
+   "data: zones/names        1,225 bytes (the full table: 3,898,935 bytes). Locales with data: de und.",
+   "data: zones/rules        1,160 bytes (the full table: 131,028 bytes). Locales with data: und. Zones: 2.",
+   "data: in total         823,569 bytes"
+  ],
+  "data_bytes": 823569,
+  "kinds": [
+   "icu4s_bidi_v1",
+   "icu4s_casemap_title_v1",
+   "icu4s_casemap_v1",
+   "icu4s_collation_v1",
+   "icu4s_dates_names_v1",
+   "icu4s_dates_patterns_v1",
+   "icu4s_locales_v1",
+   "icu4s_names_languages_v1",
+   "icu4s_normalization_compat_v1",
+   "icu4s_normalization_v1",
+   "icu4s_numbers_v1",
+   "icu4s_regions_preferences_v1",
+   "icu4s_segmentation_word_v1",
+   "icu4s_transliteration_v1",
+   "icu4s_zones_names_v1",
+   "icu4s_zones_rules_v1"
+  ],
+  "static": {
+   "file": 2129184,
+   "content": 1985142
+  },
+  "output": "1.234,5\n23. November 2025\nFranzösisch\n[\"Ofen\", \"Öl\"]\nAthḗna\n1 4\n"
+ },
+ "S1-M1-1-locales": {
+  "name": "S1-M1-1-locales",
+  "title": "M1 with 1 locale",
+  "group": "locales",
+  "products": [
+   "DateTimeFormats",
+   "DisplayNames",
+   "Collation",
+   "Numbers",
+   "Currencies",
+   "Dates"
+  ],
+  "apis": [
+   "M1's"
+  ],
+  "config": {
+   "locales": [
+    "de"
+   ],
+   "keys": {
+    "zone": [
+     "Europe/Berlin"
+    ]
+   }
+  },
+  "data": [
+   "data: the locales          120 bytes (the full list: 10,028 bytes). 9 locales, 7 of them helper records",
+   "data: collation        601,840 bytes (the full table: 2,062,330 bytes). Locales with data: und.",
+   "data: currencies           184 bytes (the full table: 2,218,942 bytes). Locales with data: de und. Currencies: CHF.",
+   "data: dates/names        2,716 bytes (the full table: 527,831 bytes). Locales with data: de und. Calendars: gregorian.",
+   "data: dates/patterns     3,613 bytes (the full table: 214,297 bytes). Locales with data: de und. Calendars: gregorian.",
+   "data: names/languages    17,852 bytes (the full table: 1,685,118 bytes). Locales with data: de und.",
+   "data: names/regions      5,890 bytes (the full table: 1,181,068 bytes). Locales with data: de.",
+   "data: normalization     38,102 bytes (the full table: 38,102 bytes). Locales with data: und.",
+   "data: numbers              519 bytes (the full table: 55,224 bytes). Locales with data: de und.",
+   "data: plurals              146 bytes (the full table: 8,406 bytes). Locales with data: de und.",
+   "data: regions/preferences        68 bytes (the full table: 4,168 bytes). Locales with data: .",
+   "data: zones/names        1,225 bytes (the full table: 3,898,935 bytes). Locales with data: de und.",
+   "data: zones/rules        1,160 bytes (the full table: 131,028 bytes). Locales with data: und. Zones: 2.",
+   "data: in total         673,435 bytes"
+  ],
+  "data_bytes": 673435,
+  "kinds": [
+   "icu4s_collation_v1",
+   "icu4s_currencies_v1",
+   "icu4s_dates_names_v1",
+   "icu4s_dates_patterns_v1",
+   "icu4s_locales_v1",
+   "icu4s_names_languages_v1",
+   "icu4s_names_regions_v1",
+   "icu4s_normalization_v1",
+   "icu4s_numbers_v1",
+   "icu4s_plurals_v1",
+   "icu4s_regions_preferences_v1",
+   "icu4s_zones_names_v1",
+   "icu4s_zones_rules_v1"
+  ],
+  "static": {
+   "file": 1626440,
+   "content": 1484029
+  },
+  "output": "23. November 2025 um 14:33\n[\"Deutschland\", \"Frankreich\", \"Japan\", \"Österreich\", \"Schweiz\"]\nFranzösisch\n1.234.567,891 19,90 CHF\n"
+ },
+ "S5-M1-5-locales": {
+  "name": "S5-M1-5-locales",
+  "title": "M1 with 5 locales",
+  "group": "locales",
+  "products": [
+   "DateTimeFormats",
+   "DisplayNames",
+   "Collation",
+   "Numbers",
+   "Currencies",
+   "Dates"
+  ],
+  "apis": [
+   "M1's"
+  ],
+  "config": {
+   "locales": [
+    "de",
+    "en",
+    "fr",
+    "es",
+    "it"
+   ],
+   "keys": {
+    "zone": [
+     "Europe/Berlin"
+    ]
+   }
+  },
+  "data": [
+   "data: the locales        2,244 bytes (the full list: 10,028 bytes). 221 locales, 215 of them helper records",
+   "data: collation        609,494 bytes (the full table: 2,062,330 bytes). Locales with data: es und.",
+   "data: currencies           488 bytes (the full table: 2,218,942 bytes). Locales with data: de en es fr it und. Currencies: CHF.",
+   "data: dates/names        9,819 bytes (the full table: 527,831 bytes). Locales with data: de en es fr it und. Calendars: gregorian.",
+   "data: dates/patterns     7,113 bytes (the full table: 214,297 bytes). Locales with data: de en es fr it und. Calendars: gregorian.",
+   "data: names/languages    60,126 bytes (the full table: 1,685,118 bytes). Locales with data: de en es fr it und.",
+   "data: names/regions     25,165 bytes (the full table: 1,181,068 bytes). Locales with data: de en es fr it.",
+   "data: normalization     38,102 bytes (the full table: 38,102 bytes). Locales with data: und.",
+   "data: numbers              913 bytes (the full table: 55,224 bytes). Locales with data: de en es fr it und.",
+   "data: plurals              702 bytes (the full table: 8,406 bytes). Locales with data: de en es fr it und.",
+   "data: regions/preferences        68 bytes (the full table: 4,168 bytes). Locales with data: .",
+   "data: zones/names        2,407 bytes (the full table: 3,898,935 bytes). Locales with data: de en es fr it und.",
+   "data: zones/rules        2,256 bytes (the full table: 131,028 bytes). Locales with data: und. Zones: 4.",
+   "data: in total         758,897 bytes"
+  ],
+  "data_bytes": 758897,
+  "kinds": [
+   "icu4s_collation_v1",
+   "icu4s_currencies_v1",
+   "icu4s_dates_names_v1",
+   "icu4s_dates_patterns_v1",
+   "icu4s_locales_v1",
+   "icu4s_names_languages_v1",
+   "icu4s_names_regions_v1",
+   "icu4s_normalization_v1",
+   "icu4s_numbers_v1",
+   "icu4s_plurals_v1",
+   "icu4s_regions_preferences_v1",
+   "icu4s_zones_names_v1",
+   "icu4s_zones_rules_v1"
+  ],
+  "static": {
+   "file": 1709000,
+   "content": 1569501
+  },
+  "output": "23. November 2025 um 14:33\n[\"Deutschland\", \"Frankreich\", \"Japan\", \"Österreich\", \"Schweiz\"]\nFranzösisch\n1.234.567,891 19,90 CHF\n"
+ },
+ "S20-M1-20-locales": {
+  "name": "S20-M1-20-locales",
+  "title": "M1 with 20 locales",
+  "group": "locales",
+  "products": [
+   "DateTimeFormats",
+   "DisplayNames",
+   "Collation",
+   "Numbers",
+   "Currencies",
+   "Dates"
+  ],
+  "apis": [
+   "M1's"
+  ],
+  "config": {
+   "locales": [
+    "de",
+    "en",
+    "fr",
+    "es",
+    "it",
+    "pt",
+    "nl",
+    "sv",
+    "da",
+    "nb",
+    "fi",
+    "pl",
+    "cs",
+    "ru",
+    "uk",
+    "tr",
+    "ja",
+    "zh",
+    "ko",
+    "ar"
+   ],
+   "keys": {
+    "zone": [
+     "Europe/Berlin"
+    ]
+   }
+  },
+  "data": [
+   "data: the locales        3,264 bytes (the full list: 10,028 bytes). 325 locales, 303 of them helper records",
+   "data: collation      1,172,098 bytes (the full table: 2,062,330 bytes). Locales with data: 16.",
+   "data: currencies         1,694 bytes (the full table: 2,218,942 bytes). Locales with data: 21. Currencies: CHF.",
+   "data: dates/names       34,492 bytes (the full table: 527,831 bytes). Locales with data: 21. Calendars: gregorian.",
+   "data: dates/patterns    19,393 bytes (the full table: 214,297 bytes). Locales with data: 21. Calendars: gregorian.",
+   "data: names/languages   243,238 bytes (the full table: 1,685,118 bytes). Locales with data: 21.",
+   "data: names/regions    109,613 bytes (the full table: 1,181,068 bytes). Locales with data: 20.",
+   "data: normalization     38,102 bytes (the full table: 38,102 bytes). Locales with data: und.",
+   "data: numbers            2,216 bytes (the full table: 55,224 bytes). Locales with data: 21.",
+   "data: plurals            1,747 bytes (the full table: 8,406 bytes). Locales with data: 21.",
+   "data: regions/preferences        68 bytes (the full table: 4,168 bytes). Locales with data: .",
+   "data: zones/names        6,874 bytes (the full table: 3,898,935 bytes). Locales with data: 21.",
+   "data: zones/rules        3,988 bytes (the full table: 131,028 bytes). Locales with data: und. Zones: 11.",
+   "data: in total       1,636,787 bytes"
+  ],
+  "data_bytes": 1636787,
+  "kinds": [
+   "icu4s_collation_v1",
+   "icu4s_currencies_v1",
+   "icu4s_dates_names_v1",
+   "icu4s_dates_patterns_v1",
+   "icu4s_locales_v1",
+   "icu4s_names_languages_v1",
+   "icu4s_names_regions_v1",
+   "icu4s_normalization_v1",
+   "icu4s_numbers_v1",
+   "icu4s_plurals_v1",
+   "icu4s_regions_preferences_v1",
+   "icu4s_zones_names_v1",
+   "icu4s_zones_rules_v1"
+  ],
+  "static": {
+   "file": 2585304,
+   "content": 2447389
+  },
+  "output": "23. November 2025 um 14:33\n[\"Deutschland\", \"Frankreich\", \"Japan\", \"Österreich\", \"Schweiz\"]\nFranzösisch\n1.234.567,891 19,90 CHF\n"
+ },
+ "SA-M1-all-locales": {
+  "name": "SA-M1-all-locales",
+  "title": "M1 with all locales",
+  "group": "locales",
+  "products": [
+   "DateTimeFormats",
+   "DisplayNames",
+   "Collation",
+   "Numbers",
+   "Currencies",
+   "RuleNumbers",
+   "Dates"
+  ],
+  "apis": [
+   "M1's"
+  ],
+  "config": {
+   "locales": [
+    "*"
+   ],
+   "keys": {
+    "zone": [
+     "Europe/Berlin"
+    ]
+   }
+  },
+  "data": [
+   "data: the locales       10,028 bytes (the full list: 10,028 bytes). 1000 locales, 0 of them helper records",
+   "data: collation      2,062,330 bytes (the full table: 2,062,330 bytes). Locales with data: 133.",
+   "data: currencies        14,297 bytes (the full table: 2,218,942 bytes). Locales with data: 214. Currencies: CHF.",
+   "data: dates/names      377,839 bytes (the full table: 527,831 bytes). Locales with data: 667. Calendars: gregorian.",
+   "data: dates/patterns   117,692 bytes (the full table: 214,297 bytes). Locales with data: 400. Calendars: gregorian.",
+   "data: names/languages 1,685,118 bytes (the full table: 1,685,118 bytes). Locales with data: 315.",
+   "data: names/regions  1,181,068 bytes (the full table: 1,181,068 bytes). Locales with data: 315.",
+   "data: normalization     38,102 bytes (the full table: 38,102 bytes). Locales with data: und.",
+   "data: numbers           55,224 bytes (the full table: 55,224 bytes). Locales with data: 349.",
+   "data: plurals            8,406 bytes (the full table: 8,406 bytes). Locales with data: 228.",
+   "data: regions/preferences        68 bytes (the full table: 4,168 bytes). Locales with data: .",
+   "data: zones/names       58,505 bytes (the full table: 3,898,935 bytes). Locales with data: 293.",
+   "data: zones/rules        7,977 bytes (the full table: 131,028 bytes). Locales with data: und. Zones: 32.",
+   "data: Numbering systems written by rules: armn armnlow cyrl ethi geor grek greklow hans hansfin hant hantfin jpan jpanfin taml (the app needs the product RuleNumbers).",
+   "data: in total       5,616,654 bytes"
+  ],
+  "data_bytes": 5616654,
+  "kinds": [
+   "icu4s_collation_v1",
+   "icu4s_currencies_v1",
+   "icu4s_dates_names_v1",
+   "icu4s_dates_patterns_v1",
+   "icu4s_locales_v1",
+   "icu4s_names_languages_v1",
+   "icu4s_names_regions_v1",
+   "icu4s_normalization_v1",
+   "icu4s_numbers_v1",
+   "icu4s_plurals_v1",
+   "icu4s_regions_preferences_v1",
+   "icu4s_zones_names_v1",
+   "icu4s_zones_rules_v1"
+  ],
+  "static": {
+   "file": 6648152,
+   "content": 6479629
+  },
+  "output": "23. November 2025 um 14:33\n[\"Deutschland\", \"Frankreich\", \"Japan\", \"Österreich\", \"Schweiz\"]\nFranzösisch\n1.234.567,891 19,90 CHF\n"
+ }
+}

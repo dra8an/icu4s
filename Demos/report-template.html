@@ -1,0 +1,113 @@
+<title>icu4s Demo Sizes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+  /* Layout: a measured report; one bar chart of each app's code and data, then the tables. */
+  :root {
+    --bg: #f6f7f9; --panel: #ffffff; --fg: #1a2330; --muted: #5b6878; --rule: #d9dee6;
+    --code: #2f5d8a; --data: #d08a2c; --accent: #2f5d8a;
+    --sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #11161d; --panel: #18202a; --fg: #e3e8ef; --muted: #98a4b3; --rule: #2a3442;
+      --code: #6fa3d6; --data: #e8a74e; --accent: #6fa3d6; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #11161d; --panel: #18202a; --fg: #e3e8ef; --muted: #98a4b3; --rule: #2a3442;
+    --code: #6fa3d6; --data: #e8a74e; --accent: #6fa3d6; color-scheme: dark;
+  }
+  body { background: var(--bg); color: var(--fg); font: 15px/1.55 var(--sans); }
+  main { max-width: 1180px; margin: 0 auto; padding-block: 32px 64px;
+         padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+         display: grid; gap: 36px; }
+  h1 { font-size: 30px; font-weight: 600; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+  h2 { font-size: 19px; font-weight: 600; margin: 0 0 6px; text-wrap: balance; }
+  p { margin: 0; max-width: 70ch; color: var(--muted); }
+  header { display: grid; gap: 10px; }
+  .meta { font: 12px var(--mono); color: var(--muted); }
+  section { display: grid; gap: 12px; min-width: 0; }
+  .legend { display: flex; gap: 18px; font-size: 13px; color: var(--muted); flex-wrap: wrap; }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; vertical-align: -1px; margin-right: 6px; }
+  .chart { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 16px; display: grid; gap: 6px; overflow-x: auto; }
+  .bar-row { display: grid; grid-template-columns: minmax(170px, 260px) 1fr minmax(150px, auto); gap: 12px; align-items: center; min-width: 560px; }
+  .bar-name { font: 12.5px var(--mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bar { display: flex; height: 14px; background: color-mix(in srgb, var(--rule) 45%, transparent); border-radius: 2px; overflow: hidden; }
+  .bar .code { width: var(--code); background: var(--code); }
+  .bar .data { width: var(--data); background: var(--data); }
+  .bar-value { font: 12.5px var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bar-value small { color: var(--muted); font-size: 11.5px; }
+  .table-wrap { overflow-x: auto; background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--rule); }
+  thead th { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 500; white-space: nowrap; }
+  tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+  td.num { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td.apis { min-width: 220px; }
+  td.kinds { min-width: 200px; font-size: 12px; }
+  code { font: 12px var(--mono); }
+  .demo { display: block; font: 500 12.5px var(--mono); white-space: nowrap; }
+  .sub { display: block; font-size: 12px; color: var(--muted); font-weight: 400; }
+  .notes { display: grid; gap: 6px; padding-left: 18px; margin: 0; color: var(--muted); max-width: 80ch; }
+</style>
+<main>
+  <header>
+    <h1>icu4s Demo Sizes</h1>
+    <p>Small apps, one for each scenario, built in release for macOS arm64 and stripped. Each one is measured with icu4s linked into the app, and again with icu4s as a shared library built only for that app. The data the data tool ships is always inside the app.</p>
+    <div class="meta">commit {{COMMIT}} · {{TOOLCHAIN}}</div>
+  </header>
+
+  <section>
+    <h2>Code and data in each app (static link)</h2>
+    <div class="legend"><span><i style="background:var(--code)"></i>code</span><span><i style="background:var(--data)"></i>data</span><span>content: the sum of the binary's sections, without the 16 KB page padding</span></div>
+    <div class="chart">
+{{BARS}}
+    </div>
+  </section>
+
+  <section>
+    <h2>Every demo</h2>
+    <p>Static: the app with icu4s in it (content, and the stripped file). Shared: the library that holds the demo's modules (all their public code, since a library exports it) and the app against it, with the data.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Demo</th><th>APIs used</th><th>Modules</th><th>Data</th><th>Data kinds</th><th>Static app</th><th>Shared library</th><th>Shared app</th><th>Shared total</th></tr></thead>
+      <tbody>
+{{ROWS}}
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>Growth ladder</h2>
+    <p>Each step adds modules to the step before, and calls one thing of each. Static links only.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Step</th><th>Modules</th><th>Data</th><th>Added data</th><th>Content</th><th>Added content</th></tr></thead>
+      <tbody>
+{{LADDER}}
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>M1 with more locales</h2>
+    <p>The same code (a date, display names, collation, a number and a currency), with the data of 1, 5, 20 and all locales.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Locales</th><th>Data</th><th>Content</th><th>File</th></tr></thead>
+      <tbody>
+{{SCALING}}
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>How it was measured</h2>
+    <ul class="notes">
+      <li>Demos/build.py writes each demo as a package of its own, runs the data tool, builds in release and strips the app (strip; the library with strip -x).</li>
+      <li>The shared library is a wrapper target of the demo that re-exports its modules, as a dynamic product; the shared app links it and keeps the data symbols for it.</li>
+      <li>Both apps run, and print the same text in every demo.</li>
+      <li>The Swift runtime is a system library and is counted in neither. The full tables are in Verification/demos-report.md.</li>
+    </ul>
+  </section>
+</main>

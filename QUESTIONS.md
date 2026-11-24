@@ -7,6 +7,43 @@ user says "not now", move it to "Deferred" with the date.
 
 Status: **answered** (a decision), **deferred** (the user said not now), **open** (not shown to the user yet).
 
+## Morning summary: the night of 2026-11-23
+
+All of A–G is done, F in part. 19 local commits (none pushed); decisions 168–180 for your review, each in DECISIONS.md.
+
+| Item | Result |
+|---|---|
+| A1 (q14) | ICU4C's smaller collation root as an opt-in (`"collation-root": ["implicithan"]`): −396 KB in a German or Chinese app; the tailorings are the same bytes on both roots (d168) |
+| A2 (q17) | `Collator.firstRange/lastRange/ranges/contains`; the matching ported from ICU4C's usearch; 532,535 lines the same as ICU4C (266 known: an ICU4C bug, filed in Docs/ICU4C-bugs) (d169) |
+| B3 (q19) | `quickCheck` and a faster `isNormalized` (NFC: 3,370 → 48 ns on German text); NFC_QC as data, 1,132 bytes (d170) |
+| B4 (q5) | FCD and FCC; Any-FCD, Any-FCC; transliteration differences 266 → 176 (d171) |
+| B5 (q33) | `DetectedCharset`, `DetectedLanguage`, plain `CharsetMatch`; every detected name opens a converter as in ICU4C (d172) |
+| B6 | one FNV-1a hash; 13 enumerated properties as range lists, 82 KB less data (d173) |
+| D9 | 30 missing tests ported; regcoll's TestICU21992 found a real bug (ICU-21992, fixed in ICU4C after your branch was ported): fixed, and filed for `port/collation` in Docs/Swift-Foundation-bugs (d174) |
+| D13 | code size: `-no_exported_symbols` saves only the export table; unused public code stays because Swift marks it `[no dead strip]`; Core costs every app 65 KB (q37) (d175) |
+| D14 | speed against ICU4C: collation compare 2.6×, segmentation 1.3–2.7×, numbers 1.5×, dates 1.3×; normalization 9–21× (q38) (d176) |
+| E15 (q4) | character names: module UnicodeNames, `\N{...}`, Any-Name, Name-Any; every code point the same as ICU4C; set differences 29 → 1, transliteration 176 → 56 (d177) |
+| E16 (q10) | a UnicodeSet in Swift's Regex: module UnicodeSetsRegex, the same as ICU4C's regex on 14 cases (d178) |
+| F17 | DocC: `Scripts/build-docs.sh`, coverage 946 of 3,279 public symbols, an overview page per module; the missing comments not written (d179) |
+| G18 | 33 demos and their report: `Verification/demos-report.md`, https://claude.ai/artifact/9iax7J3iZZs3XyQXxnPWJX; 2 bugs of the data tool fixed (d180) |
+| B7 | the whole `swift test` and `Scripts/verify-icu4c.sh`: all the same as committed |
+| Agents | C8 briefings (`Docs/Icu4Swift/Briefing-*-2026-11-24.md`), D10 patches for your branches (`Docs/Swift-Foundation-bugs/...`; the Chinese bug file names `port/chinese`, but only `port/chinese-main` lacks the fix), D11 14 ICU4C bug reports in Jira form (`Docs/ICU4C-bugs/Jira-reports-index-2026-11-24.md`), D12 group D briefs (`Docs/Icu4Swift/Group-D-briefs-2026-11-24.md`) |
+
+**The demos in one table** (static app content: code and data together; the reference app is 129.6 KB of file):
+
+| Demo | Data | App | Shared: library + app |
+|---|---|---|---|
+| 01 a date and time in a zone | 14 KB | 481 KB | 467 + 17 KB |
+| 02 prices | 7 KB | 230 KB | 223 + 9 KB |
+| 06 contacts (collation, index) | 625 KB | 904 KB | 267 + 640 KB |
+| 09 transliteration to ASCII | 503 KB | 933 KB | 430 + 506 KB |
+| 13 an old file (charsets, converters) | 5,079 KB | 5,515 KB | 434 + 5,084 KB |
+| M1 date, names, collation, numbers | 658 KB | 1,449 KB | 787 + 667 KB |
+| M5 nearly every module | 6,100 KB | 8,206 KB | 2,097 + 6,115 KB |
+| M1 with 1 / 5 / 20 / all locales | 658 / 741 / 1,598 / 5,485 KB | 1,449 / 1,533 / 2,390 / 6,328 KB | |
+
+New questions from the night: 37 (Core's 65 KB in every app), 38 (normalization's speed).
+
 ## Next session (2026-11-24): the large areas not started
 
 The user, 2026-11-23: "tomorrow we will address that large group". First: are these the user's own work (built by the user, for example in a branch of swift-foundation) or only decisions kept for the user (decision 130: "do not touch the tests that overlap the work on formatting and locales")? Then each, with a plan or a short design document; significant work goes on the overnight list.
@@ -35,7 +72,7 @@ Significant work that the user decided on, to be done in the next unattended ses
 | B4 (q5) | **Done (decision 171, P23): FCDNormalizer and ComposingNormalizer.fcc(), the same as ICU4C on 1,165,309 texts; Any-FCD and Any-FCC built (transliteration differences 266 → 176); +823 bytes for an app that only uses NFC.** FCD and FCC in the module Normalization (and so Any-FCD both ways and Any-FCC); ICU4C's FCD tests; the normalization and transliteration comparisons | 45–60 min |
 | B5 (q33, point 1) | **Done (decision 172, P24): `DetectedCharset`, `DetectedLanguage`, a `CharsetMatch` of plain values, the detector a final class (no copy code); all 33 names open the same converter as in ICU4C but the 4 IBM420/424 (none in ICU4C either); +4.6 KB for a detecting app.** CharsetDetection: a typed `DetectedCharset` and a `CharsetMatch` of plain values (no copy code); a check of which detected names open a converter (recorded; nothing about shipping converters) | 40 min |
 | B6 | **Done (decision 173, P25): one FNV-1a (it was written 8 times in Swift, 5 in Python); 13 enumerated properties as lists of ranges, Block 25,448 → 1,632 bytes, 82 KB less in all.** Findings: the FNV-1a hash written 7 times → Core's `TableReader.nameKey`; the property Block as a list of ranges instead of its 25.5 KB trie | 1–1.5 h |
-| B7 | At the end: the whole `swift test` and the whole `Scripts/verify-icu4c.sh` | 15 min |
+| B7 | **Done (P33): `swift test` passes (1 test fixed), `Scripts/verify-icu4c.sh` the same as committed in all 22 components.** At the end: the whole `swift test` and the whole `Scripts/verify-icu4c.sh` | 15 min |
 | C8 | Briefing notes for the next session's big areas (parsing, spell-out, the locale machinery, calendar objects, MF2): what ICU4C and ICU4X offer, what icu4s has toward it, the options with estimates, the audit tests each unlocks; with the compiled sizes and speed of ICU4C's LSTM models against its dictionaries (for q20). No code | 1.5–2 h |
 | D9 | **Done (decision 174, P26): 30 tests ported, 1 not applicable (missing 254 → 223); regcoll.cpp's TestICU21992 found a real bug, fixed.** Port a batch of the audit's "missing" tests (time-boxed) | 2–3 h |
 | D10 | Patches for the user's swift-foundation branches as files in `~/Projects/dra8an/Docs/Swift-Foundation-bugs/` (the fast Latin table, contractions before Hangul, the Chinese month-length assert); no git writes in that repository | 1–1.5 h |
@@ -47,7 +84,7 @@ Significant work that the user decided on, to be done in the next unattended ses
 | E16 (q10) | **Done (decision 178, P30): module UnicodeSetsRegex, UnicodeSet conforms to CustomConsumingRegexComponent; the same as ICU4C's regular expressions on 14 cases; +5.2 KB for an app that uses it.** The regex bridge: a UnicodeSet as a component of Swift's Regex (not a port of ICU4C's engine) | 1–1.5 h |
 | F17 | **Done in part (decision 179, P31): `Scripts/build-docs.sh` (40 archives in work/docs, an index page), `Verification/docs-coverage.txt` (3,279 public symbols written by hand, 946 with a comment: 29%), an overview page per module, 56 decision numbers moved from `///` to `//`; not done: the missing comments (the optional part, after the demos if time allows).** (If the user agrees) API documentation with DocC: `Scripts/build-docs.sh` (symbol graphs and `xcrun docc convert` into work/docs, no new package dependency); a coverage report; the missing `///` comments of the public API and an overview page per module; decision numbers moved from `///` to `//` comments | 2–4 h |
 
-| G18 | After A–F, the demos (the user, 2026-11-23: at least 10, different scenarios, "all without any input from me"): small runnable apps in a new `Demos/` folder (committed), one for each scenario: (1) a date and time in a locale and zone, (2) prices: currencies, compact numbers, percent, (3) relative dates, (4) units: conversion and mixed units, (5) messages with plurals and lists, (6) a contact list: collation and the alphabetic index, (7) search as you type: collation search and normalization, (8) bidi, (9) transliteration to ASCII, (10) IDNA and spoof checks, (11) segmentation and case mapping, (12) a language picker: display names, (13) an old file: charset detection and converters, (14) Unicode properties and sets. Mixed demos (the user: "modules that are not necessarily related ... to get a better feeling how the library size changes"): M1 date, display names, collation, numbers; M2 units, relative dates, lists; M3 transliteration, collation, segmentation; M4 numbers, currencies, messages, a non-Gregorian calendar; M5 nearly every module. A growth ladder (numbers, + dates, + display names, + collation, + transliteration, + bidi and segmentation; each step's added code and data), and M1 with 1, 5, 20 and all locales. The report (`Verification/demos-report.md`, a summary at the top of this file, and a private Artifact page): for each demo the APIs used, the modules linked, the data shipped (bytes, kinds, locales), the app statically linked (file and content), and the app with a shared library built only for it (a `.dynamic` product of a wrapper that re-exports the demo's modules, in the demo's own package; icu4s's Package.swift unchanged): the library and the app's executable, the data in the app in both cases; macOS arm64 release, stripped; the Swift runtime not counted (a system library). Protected: if A–F run long, F's optional part is cut, not the demos | 3–4.5 h |
+| G18 | **Done (decision 180, P32): 33 demos in `Demos/`, `Verification/demos-report.md`, the Artifact page https://claude.ai/artifact/9iax7J3iZZs3XyQXxnPWJX.** After A–F, the demos (the user, 2026-11-23: at least 10, different scenarios, "all without any input from me"): small runnable apps in a new `Demos/` folder (committed), one for each scenario: (1) a date and time in a locale and zone, (2) prices: currencies, compact numbers, percent, (3) relative dates, (4) units: conversion and mixed units, (5) messages with plurals and lists, (6) a contact list: collation and the alphabetic index, (7) search as you type: collation search and normalization, (8) bidi, (9) transliteration to ASCII, (10) IDNA and spoof checks, (11) segmentation and case mapping, (12) a language picker: display names, (13) an old file: charset detection and converters, (14) Unicode properties and sets. Mixed demos (the user: "modules that are not necessarily related ... to get a better feeling how the library size changes"): M1 date, display names, collation, numbers; M2 units, relative dates, lists; M3 transliteration, collation, segmentation; M4 numbers, currencies, messages, a non-Gregorian calendar; M5 nearly every module. A growth ladder (numbers, + dates, + display names, + collation, + transliteration, + bidi and segmentation; each step's added code and data), and M1 with 1, 5, 20 and all locales. The report (`Verification/demos-report.md`, a summary at the top of this file, and a private Artifact page): for each demo the APIs used, the modules linked, the data shipped (bytes, kinds, locales), the app statically linked (file and content), and the app with a shared library built only for it (a `.dynamic` product of a wrapper that re-exports the demo's modules, in the demo's own package; icu4s's Package.swift unchanged): the library and the app's executable, the data in the app in both cases; macOS arm64 release, stripped; the Swift runtime not counted (a system library). Protected: if A–F run long, F's optional part is cut, not the demos | 3–4.5 h |
 
 If all is done early: q20's dictionaries (3–4 h) and q31's ICU4X oracle (2–3 h) were offered and not chosen; they wait.
 

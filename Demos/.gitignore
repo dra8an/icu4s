@@ -1,0 +1,9 @@
+# Demos/build.py builds these: the build folders, the data the data tool writes (the placeholder stays), the logs.
+.build/
+*/Shared/.build/
+*/Sources/*Data/*.c
+!*/Sources/*Data/placeholder.c
+*/icu-data.manifest.json
+*/build.log
+*/Package.resolved
+*/Shared/Package.resolved

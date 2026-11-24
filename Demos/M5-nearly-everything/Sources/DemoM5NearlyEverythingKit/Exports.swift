@@ -1,0 +1,26 @@
+// The demo's modules, re-exported: the shared library of Demos/M5-nearly-everything/Shared.
+@_exported import AlphabeticIndexes
+@_exported import Bidi
+@_exported import CaseMapping
+@_exported import CharsetDetection
+@_exported import Collation
+@_exported import CollationSearch
+@_exported import CompactNumbers
+@_exported import Converters
+@_exported import Core
+@_exported import Currencies
+@_exported import DateTimeFormats
+@_exported import Dates
+@_exported import DisplayNames
+@_exported import IDNA
+@_exported import Lists
+@_exported import LocaleNames
+@_exported import MessageFormats
+@_exported import Normalization
+@_exported import Numbers
+@_exported import RelativeDates
+@_exported import Segmentation
+@_exported import Spoof
+@_exported import Transliteration
+@_exported import UnicodeSets
+@_exported import Units
