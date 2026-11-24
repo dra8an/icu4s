@@ -8,7 +8,7 @@ Lists	24	16 (66%)	3
 Normalization	33	26 (78%)	7
 Segmentation	47	17 (36%)	6
 CaseMapping	24	14 (58%)	4
-Collation	69	26 (37%)	3
+Collation	69	57 (82%)	3
 CollationSearch	7	6 (85%)	2
 Bidi	29	13 (44%)	10
 UnicodeProperties	140	137 (97%)	11
@@ -41,5 +41,5 @@ LocaleNames	24	21 (87%)	3
 Converters	140	128 (91%)	18
 Dates	479	336 (70%)	222
 DateTimeFormats	121	108 (89%)	42
-all	3279	1492 (45%)	784
+all	3279	1523 (46%)	784
 # and 4196 generated identifier constants (LocaleIdentifier.de, CurrencyIdentifier.eur, ...), not counted

@@ -14,6 +14,7 @@ extension CollationTypeTables: @unchecked @retroactive Sendable {}
 public struct Collator: Sendable {
     /// The settings of the comparison; nil: the locale's own (ICU4X's CollatorOptions, ICU4C's attributes).
     public struct Options: Sendable, Hashable {
+        /// How many levels of difference count (ICU4C's UCOL_STRENGTH).
         public enum Strength: Sendable, Hashable {
             /// Base letters only: "a" = "á" = "A".
             case primary
@@ -21,20 +22,41 @@ public struct Collator: Sendable {
             case secondary
             /// And case and variants: "a" < "A" (the default).
             case tertiary
+            /// And, with `ignoresPunctuation`, the spaces and punctuation that the first levels ignored.
             case quaternary
             /// And the code points, when all else is equal.
             case identical
         }
 
-        public enum CaseFirst: Sendable, Hashable { case off, lowerFirst, upperFirst }
+        /// Which case sorts first when two strings differ only in case (ICU4C's UCOL_CASE_FIRST).
+        public enum CaseFirst: Sendable, Hashable {
+            /// The order of the data: lowercase first in most locales.
+            case off
+            /// Lowercase first: "a" < "A".
+            case lowerFirst
+            /// Uppercase first: "A" < "a" (Danish does it).
+            case upperFirst
+        }
 
         /// Which characters "shifted" ignores: up to spaces, punctuation (the default), symbols, currency symbols.
-        public enum MaxVariable: Sendable, Hashable { case space, punctuation, symbol, currency }
+        public enum MaxVariable: Sendable, Hashable {
+            /// Spaces only.
+            case space
+            /// Spaces and punctuation (the default).
+            case punctuation
+            /// Spaces, punctuation and symbols.
+            case symbol
+            /// Spaces, punctuation, symbols and currency symbols.
+            case currency
+        }
 
+        /// How many levels of difference count; nil: the locale's (tertiary in most).
         public var strength: Strength?
         /// True: spaces and punctuation are ignored at the first levels ("shifted"; ICU4C's alternate handling).
         public var ignoresPunctuation: Bool?
+        /// Which characters `ignoresPunctuation` ignores; nil: the locale's (spaces and punctuation).
         public var maxVariable: MaxVariable?
+        /// Which case sorts first; nil: the locale's.
         public var caseFirst: CaseFirst?
         /// A level of case of its own, between accents and the rest.
         public var caseLevel: Bool?
@@ -43,6 +65,7 @@ public struct Collator: Sendable {
         /// Accents compared from the end of the string (French of Canada does it).
         public var backwardSecondary: Bool?
 
+        /// Options; each one that is nil is the locale's own.
         public init(strength: Strength? = nil, ignoresPunctuation: Bool? = nil, maxVariable: MaxVariable? = nil, caseFirst: CaseFirst? = nil,
                     caseLevel: Bool? = nil, numeric: Bool? = nil, backwardSecondary: Bool? = nil) {
             (self.strength, self.ignoresPunctuation, self.maxVariable, self.caseFirst) = (strength, ignoresPunctuation, maxVariable, caseFirst)
@@ -141,12 +164,46 @@ public struct Collator: Sendable {
     }
 
     /// The result of a comparison.
-    public enum Order: Sendable, Hashable { case ascending, same, descending }
+    public enum Order: Sendable, Hashable {
+        /// The first string sorts before the second.
+        case ascending
+        /// The strings are equal at the collator's strength.
+        case same
+        /// The first string sorts after the second.
+        case descending
+    }
 
     /// An order other than the locale's default (ICU4C's collation types, the "co" keyword: "de-u-co-phonebk"). A type
     /// that a locale does not have gives its default order, as in ICU4C. In the order of ICU4C's list (the data's keys).
     public enum CollationType: Int, Sendable, Hashable, CaseIterable {
-        case standard, compat, search, traditional, phonebook, emoji, eor, unihan, searchjl, phonetic, dictionary, pinyin, stroke, zhuyin
+        /// The locale's default order ("standard").
+        case standard
+        /// The order of an earlier version of the locale's rules ("compat": Arabic).
+        case compat
+        /// A special order for string search ("search").
+        case search
+        /// The traditional order ("trad": Spanish with "ch" and "ll" as letters).
+        case traditional
+        /// The phone book order ("phonebk": German "ä" as "ae").
+        case phonebook
+        /// Emoji in the order of CLDR's emoji list ("emoji").
+        case emoji
+        /// The European Ordering Rules ("eor", EN 13710).
+        case eor
+        /// Han characters by radical and stroke ("unihan").
+        case unihan
+        /// Korean search by the initial consonants ("searchjl").
+        case searchjl
+        /// A phonetic order ("phonetic": Lingala).
+        case phonetic
+        /// The dictionary order ("dict": Sinhala).
+        case dictionary
+        /// Chinese by pinyin ("pinyin").
+        case pinyin
+        /// Chinese by strokes ("stroke").
+        case stroke
+        /// Chinese by zhuyin ("zhuyin").
+        case zhuyin
 
         /// The type of a value of the keyword "co", in BCP 47 ("phonebk") or ICU4C's form ("phonebook"); nil for another.
         public init?(keyword: String) {
