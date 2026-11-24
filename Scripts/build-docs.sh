@@ -22,11 +22,13 @@ import glob, json, sys
 # The comments of every module of the package, by the symbol's precise identifier: a module's graph has the symbols
 # that it re-exports (Dates: CalendarCore's PlainDate, the calendars of CalendarComplex) without their comments, which
 # are in the graph of the module that declares them (found 2026-11-24: Dates showed 2% though PlainDate has a comment).
-comments, titles, requirements, refines = {}, {}, {}, {}
+comments, titles, requirements, refines, locations = {}, {}, {}, {}, {}
 for other in glob.glob(sys.argv[1] + "/*.symbols.json"):
     data = json.load(open(other))
     for symbol in data["symbols"]:
         titles[symbol["identifier"]["precise"]] = symbol["names"]["title"]
+        if symbol.get("location"):
+            locations.setdefault(symbol["identifier"]["precise"], symbol["location"])
         if symbol.get("docComment"):
             comments.setdefault(symbol["identifier"]["precise"], symbol["docComment"])
     for r in data["relationships"]:
@@ -45,6 +47,9 @@ for path in sys.argv[2:]:
     for symbol in graph["symbols"]:
         if not symbol.get("docComment") and symbol["identifier"]["precise"] in comments:
             symbol["docComment"] = comments[symbol["identifier"]["precise"]]
+        # Their source location too (Scripts/docs-missing.py lists by file).
+        if not symbol.get("location") and symbol["identifier"]["precise"] in locations:
+            symbol["location"] = locations[symbol["identifier"]["precise"]]
     # A member with no comment that implements a requirement of a protocol of this package gets the requirement's
     # comment, as Xcode's Quick Help shows it (the 19 calendars implement CalendarProtocol's requirements; DocC's
     # --enable-inherited-docs does not cover them).
