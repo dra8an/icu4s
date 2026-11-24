@@ -320,7 +320,8 @@ private func keyOrder(_ a: [UInt8], _ b: [UInt8]) -> Collator.Order {
             if ours == parts[3] { same += 1 } else { wrong.append(String(line)) }
         }
         #expect(wrong.isEmpty, "\(wrong.prefix(5))")
-        #expect(same == 4880)
+        // Every line: 10 locales, 8 sets of options, every string (64 since decision 174).
+        #expect(same == 10 * 8 * strings.count)
     }
 }
 
