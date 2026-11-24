@@ -7,6 +7,20 @@ user says "not now", move it to "Deferred" with the date.
 
 Status: **answered** (a decision), **deferred** (the user said not now), **open** (not shown to the user yet).
 
+## Next session (2026-11-24): the large areas not started
+
+The user, 2026-11-23: "tomorrow we will address that large group". First: are these the user's own work (built by the user, for example in a branch of swift-foundation) or only decisions kept for the user (decision 130: "do not touch the tests that overlap the work on formatting and locales")? Then each, with a plan or a short design document; significant work goes on the overnight list.
+
+| Area | Questions | Audit tests waiting |
+|---|---|---|
+| Parsing: numbers, dates, messages | 27 | 151 |
+| Spelled-out numbers (RBNF spellout, ordinal, duration) | 27 | 68 |
+| The locale machinery: a parsed locale type, building identifiers, likely subtags at run time, locale matching | 25, 30 | 176 |
+| Calendars as objects (add, roll, fields to time) and whether parsing is wanted | 29 | |
+| MessageFormat 2: the plan with an estimate (decided, decision 148; its names open at 9) | 9 | |
+
+Also waiting from 2026-11-23: question 19 (normalization: the quick check, now or overnight; leave NFKC_Casefold, UTS #46 mappings, UTF-8 and append functions) was shown and not answered.
+
 ## Overnight list
 
 Significant work that the user decided on, to be done in the next unattended session (the user, 2026-11-23: "lets place it in the list of things to do overnight, once I leave. We should do that with anything that's significant work"). In the order to do it.
@@ -59,6 +73,13 @@ Significant work that the user decided on, to be done in the next unattended ses
 | 20 | Segmentation: boundaries as `[String.Index]` or an iterator; dictionaries for Thai, Lao, Khmer, Burmese, Chinese, Japanese (ICU4C's are large; ICU4X has small LSTM models) — the cause of the 56 Thai transliteration differences; sentence exceptions after abbreviations | d126, §3 |
 | 21 | Case mapping: the locale at initialization or in each call; title casing of a text with word boundaries in a convenience module; not built: edits, case closure, simple mappings | d127, §4 |
 | 22 | Line breaking: read `-u-lb-` and `-u-lw-` from the identifier (every line-breaking app would ship the styles); ICU4X's keep-all | d128, §5 |
+
+### A3. Found in the overview of 2026-11-23 (not on any list before)
+
+| # | Question | From |
+|---|---|---|
+| 35 | Person names (ICU4C's PersonNameFormatter, from ICU 73; CLDR's personNames): wanted, and in what shape? | overview 2026-11-23 |
+| 36 | Duration formatting as a formatter of its own (ICU4X's DurationFormatter; ICU4C's MeasureFormat with durations, and the duration of RBNF): icu4s formats durations only as mixed units now | overview 2026-11-23 |
 
 ### C. Older open questions
 
