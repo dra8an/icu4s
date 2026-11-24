@@ -4,4 +4,19 @@ Lower, upper and title case, folding.
 
 ## Overview
 
-A module of icu4s, a modular ICU in Swift: an app links only the modules it imports, and the data tool gives it only the data its code names (see the README of the package). The decisions behind the module are in DECISIONS.md.
+Lowercase, uppercase, title case and case folding with the rules of the language, as ICU4C's ucasemap:
+Turkish dotless ı, the German ß, Dutch ĳ, Greek accents. `CaseMapper` maps a whole text; `TitlecaseMapper` puts the
+start of each segment in title case, with word boundaries from Segmentation or your own.
+
+```swift
+import CaseMapping
+
+print(CaseMapper().uppercase("Straße", locale: "de"))   // STRASSE
+print(CaseMapper().lowercase("TITLE", locale: "tr"))   // tıtle
+print(TitlecaseMapper().titlecaseSegment("ĳsselmeer", locale: "nl"))   // Ĳsselmeer
+```
+
+### Data
+
+The case properties (the kind casemap; title case also casemap/title), the same in every locale: the methods take
+the locale.

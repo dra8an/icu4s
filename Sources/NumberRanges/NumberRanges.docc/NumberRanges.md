@@ -4,4 +4,18 @@ Ranges of numbers with the small formatters: "3–5", "€3–5", "3–5 meters"
 
 ## Overview
 
-A module of icu4s, a modular ICU in Swift: an app links only the modules it imports, and the data tool gives it only the data its code names (see the README of the package). The decisions behind the module are in DECISIONS.md.
+Ranges of numbers with the small formatters, as ICU4C's NumberRangeFormatter: "3–5", "€3 – €5", "~5"; what both
+ends share is written once.
+
+```swift
+import Numbers
+import Currencies
+import NumberRanges
+
+print(DecimalFormatter(locale: .en).formatRange(DecimalNumber(3), DecimalNumber(5)))   // 3–5
+print(CurrencyFormatter(currency: .eur, locale: .en).formatRange(DecimalNumber(3), DecimalNumber(5)))   // €3 – €5
+```
+
+### Data
+
+The data of the formatter, and the range patterns of the locale (in numbers).

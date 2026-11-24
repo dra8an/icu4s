@@ -4,4 +4,18 @@ ICU4C's transliterators ("Greek-Latin", "Any-Latin; Latin-ASCII", rules), with I
 
 ## Overview
 
-A module of icu4s, a modular ICU in Swift: an app links only the modules it imports, and the data tool gives it only the data its code names (see the README of the package). The decisions behind the module are in DECISIONS.md.
+ICU4C's transliterators, with ICU4C's rules as data: between scripts ("Greek-Latin", "Any-Latin"), to ASCII
+("Latin-ASCII"), case and normalization forms, and your own rules.
+
+```swift
+import Transliteration
+
+let toASCII = try Transliterator([.anyLatin, .latinASCII])
+print(toASCII.transliterate("Ελληνικά"))   // Ellenika
+print(toASCII.transliterate("Москва"))   // Moskva
+```
+
+### Data
+
+The rules of the transliterators that the code names, and the properties, normalization and case data that their
+rules use.

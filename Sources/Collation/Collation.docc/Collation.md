@@ -1,7 +1,23 @@
 # ``Collation``
 
-The order of strings in a language: compare, sort keys (the engine of the user's collation branch, ICU4C's data). An app that does not sort Han text can take ICU4C's smaller root, 400 KB less: `{"keys": {"collation-root": ["implicithan"]}}` in `icu-data.json` (Han in code point order, as ICU4X's default).
+The order of strings in a language: compare, sort keys (ICU4C's order and data). An app that does not sort Han text can take ICU4C's smaller root, 400 KB less: `{"keys": {"collation-root": ["implicithan"]}}` in `icu-data.json` (Han in code point order, as ICU4X's default).
 
 ## Overview
 
-A module of icu4s, a modular ICU in Swift: an app links only the modules it imports, and the data tool gives it only the data its code names (see the README of the package). The decisions behind the module are in DECISIONS.md.
+Compares and sorts strings in the order of a language, as ICU4C's Collator and ICU4X's: "ä" after "a" in German,
+after "z" in Swedish. `Collator` has ICU4C's options (strength, ignoring punctuation, case first, numeric order) and
+collation types (phone book, pinyin, stroke, ...), and gives sort keys for sorting many strings.
+
+```swift
+import Collation
+
+let swedish = Collator(locale: .sv)
+print(["ä", "a", "z"].sorted(by: swedish.areInIncreasingOrder))   // ["a", "z", "ä"]
+print(Collator(locale: .de).compare("ä", "z"))   // ascending
+```
+
+### Data
+
+The root collation and the tailorings of the locales that the code names or the app's localizations (collation,
+normalization). The root is about 600 KB; an app that does not sort Han text can take ICU4C's smaller root, about
+400 KB less: `{"keys": {"collation-root": ["implicithan"]}}` in `icu-data.json`.

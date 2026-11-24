@@ -4,4 +4,19 @@ A unit of measure as a value, with ICU4C's operations on it (`MeasureUnit`: prod
 
 ## Overview
 
-A module of icu4s, a modular ICU in Swift: an app links only the modules it imports, and the data tool gives it only the data its code names (see the README of the package). The decisions behind the module are in DECISIONS.md.
+A unit of measure as a value, with ICU4C's operations on it (`MeasureUnit`): its parts, prefixes and powers,
+product, reciprocal, and the conversion between units.
+
+```swift
+import Core
+import Units
+import MeasureUnits
+
+let unit = UnitFormat.tables.unit(identifier: "meter-per-second")!
+print(unit.complexity)   // compound
+print(unit.reciprocal()?.identifier ?? "-")   // second-per-meter
+```
+
+### Data
+
+The units of the data (units) and, for conversion, their factors (units/conversion).

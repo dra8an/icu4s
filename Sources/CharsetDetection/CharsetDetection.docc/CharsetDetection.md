@@ -4,4 +4,18 @@ Which charset bytes are in.
 
 ## Overview
 
-A module of icu4s, a modular ICU in Swift: an app links only the modules it imports, and the data tool gives it only the data its code names (see the README of the package). The decisions behind the module are in DECISIONS.md.
+Which charset a text of bytes is in, as ICU4C's CharsetDetector: UTF-8 and UTF-16 and UTF-32, the ISO-8859 and
+windows code pages, the East Asian charsets and ISO-2022, each with a confidence, and for many the language of the
+text. Open the converter of the result with Converters.
+
+```swift
+import CharsetDetection
+
+let bytes = Array("Grüße aus Köln, schöne Äpfel und Bären.".unicodeScalars.map { UInt8(truncatingIfNeeded: $0.value) })
+let match = CharsetDetector().detect(bytes)!
+print(match.name, match.language?.code ?? "-", match.confidence)   // ISO-8859-1 de 69
+```
+
+### Data
+
+The tables of the recognizers (the kind charsetdetection), the same in every locale.

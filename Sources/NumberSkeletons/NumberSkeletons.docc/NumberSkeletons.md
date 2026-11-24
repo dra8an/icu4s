@@ -4,4 +4,17 @@ ICU4C's number skeletons ("percent .00", "compact-short currency/EUR") and the f
 
 ## Overview
 
-A module of icu4s, a modular ICU in Swift: an app links only the modules it imports, and the data tool gives it only the data its code names (see the README of the package). The decisions behind the module are in DECISIONS.md.
+The full settings of ICU4C's NumberFormatter (`NumberOptions`), from code, from a number skeleton
+("percent .00", "compact-short currency/EUR") or from a DecimalFormat pattern.
+
+```swift
+import Core
+import NumberSkeletons
+
+let formatter = NumberFormat.tables.formatter(NumberOptions(skeleton: "percent .00")!, in: .de)
+print(formatter.format(12.5))   // 12,50 %
+```
+
+### Data
+
+The numbers of the locale, and the data of the units, currencies and compact notation that the settings use.

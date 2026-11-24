@@ -4,4 +4,17 @@ Relative dates and times: "yesterday", "in 3 days", "last Monday", "2 hours ago"
 
 ## Overview
 
-A module of icu4s, a modular ICU in Swift: an app links only the modules it imports, and the data tool gives it only the data its code names (see the README of the package). The decisions behind the module are in DECISIONS.md.
+Relative dates and times, as ICU4C's RelativeDateTimeFormatter and ICU4X's RelativeTimeFormatter: "yesterday",
+"in 3 days", "last Monday", "2 hours ago", in 3 widths.
+
+```swift
+import Numbers
+import RelativeDates
+
+print(RelativeTimeFormatter(unit: .day, numeric: .auto, locale: .en).format(DecimalNumber(-1)))   // yesterday
+print(RelativeTimeFormatter(unit: .hour, locale: .de).format(DecimalNumber(3)))   // in 3 Stunden
+```
+
+### Data
+
+The relative texts of the locale (dates/relative), its numbers and plural rules.

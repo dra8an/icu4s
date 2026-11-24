@@ -4,4 +4,19 @@ The relative styles of the date format: "today", "yesterday, 10:30" (ICU4C's UDA
 
 ## Overview
 
-A module of icu4s, a modular ICU in Swift: an app links only the modules it imports, and the data tool gives it only the data its code names (see the README of the package). The decisions behind the module are in DECISIONS.md.
+Date formatting with relative days, as ICU4C's relative date styles: "yesterday, 2:33 PM", "today", "tomorrow"
+where the date is near, the style's date otherwise.
+
+```swift
+import Core
+import RelativeDateStyles
+
+let formatter = RelativeDateStyleFormat.tables.formatter(date: .long, time: .short, among: [.gregorian], inLocaleIdentifier: "en")!
+let now = 1_763_904_800.0
+print(formatter.format(secondsSince1970: now - 86_400, in: TimeZones.table.zone(.europe_berlin), now: now))   // yesterday, 2:33 PM
+```
+
+### Data
+
+The date names and patterns and the relative texts of the locale (dates/names, dates/patterns, dates/relative),
+and the rules of the zone.

@@ -4,4 +4,18 @@ The display names of languages, of scripts and of regions: "German", "Latin", "J
 
 ## Overview
 
-A module of icu4s, a modular ICU in Swift: an app links only the modules it imports, and the data tool gives it only the data its code names (see the README of the package). The decisions behind the module are in DECISIONS.md.
+The names of languages, scripts and regions in a locale: "Japanisch" for "ja" in German, "Cyrillic" for "Cyrl".
+`DisplayNameOptions` chooses the short forms and the capitalization.
+
+```swift
+import Core
+import DisplayNames
+
+print(LanguageNames.table.names(in: .de).name(for: "ja") ?? "-")   // Japanisch
+print(ScriptNames.table.names(in: .en).name(for: "Cyrl") ?? "-")   // Cyrillic
+```
+
+### Data
+
+The names of the kinds that the code uses (names/languages, names/scripts, names/regions) in the locales it names
+and the app's localizations.

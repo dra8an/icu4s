@@ -4,4 +4,19 @@ The character names of ICU4C (u_charName, u_charFromName): `CharacterNames().nam
 
 ## Overview
 
-A module of icu4s, a modular ICU in Swift: an app links only the modules it imports, and the data tool gives it only the data its code names (see the README of the package). The decisions behind the module are in DECISIONS.md.
+The names of the characters, as ICU4C's u_charName and u_charFromName: "LATIN SMALL LETTER E WITH ACUTE", the
+name aliases, the extended names ("<control-0009>"), and the lookup by a name, loosely as UAX #44 says.
+
+```swift
+import UnicodeNames
+
+let names = CharacterNames()
+print(names.name(of: "é") ?? "-")   // LATIN SMALL LETTER E WITH ACUTE
+print(names.scalar(named: "latin small letter a").map { String($0) } ?? "-")   // a
+```
+
+### Data
+
+The names of all characters (properties/na), about 338 KB. Only an app whose code makes a `CharacterNames` gets
+them; `install()` lets `\N{...}` in patterns and rules made at run time, and the Any-Name and Name-Any
+transliterators, read them.

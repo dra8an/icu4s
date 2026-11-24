@@ -4,4 +4,18 @@ NFC, NFD, NFKC, NFKD, and ICU4C's FCD and FCC; `quickCheck` and `isNormalized`.
 
 ## Overview
 
-A module of icu4s, a modular ICU in Swift: an app links only the modules it imports, and the data tool gives it only the data its code names (see the README of the package). The decisions behind the module are in DECISIONS.md.
+Unicode normalization: NFC, NFD, NFKC, NFKD, and ICU4C's FCD and FCC, with the quick check and `isNormalized`
+(UAX #15, ICU4C's Normalizer2).
+
+```swift
+import Normalization
+
+print(DecomposingNormalizer.nfd().normalize("é").unicodeScalars.count)   // 2
+print(ComposingNormalizer.nfc().normalize("e\u{301}").unicodeScalars.count)   // 1
+print(ComposingNormalizer.nfc().isNormalized("é"))   // true
+```
+
+### Data
+
+The decompositions and compositions (normalization; NFKC and NFKD also normalization/compat), the same in every
+locale.

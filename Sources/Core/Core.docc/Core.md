@@ -4,4 +4,17 @@ The core module `Core`: locales, tables, region names, digits.
 
 ## Overview
 
-A module of icu4s, a modular ICU in Swift: an app links only the modules it imports, and the data tool gives it only the data its code names (see the README of the package). The decisions behind the module are in DECISIONS.md.
+The base of every module: locale identifiers (`LocaleIdentifier`, `.de`), the reading of the app's data, the
+fallback of locales, region names, digits and numbering systems, and the plural categories. An app always links it.
+
+```swift
+import Core
+
+let regions = RegionNames.regions.names(in: .de)
+print(regions.name(for: "JP")?.name ?? "-")   // Japan
+print(regions["FR"] ?? "-")   // Frankreich
+```
+
+### Data
+
+The list of the app's locales, and the names of regions for the locales that the code names (names/regions).
