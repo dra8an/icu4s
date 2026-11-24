@@ -50,7 +50,7 @@ import Dates            // PlainDate and its arithmetic (added, until)
 import DateTimeFormats  // field sets, DateTimeFormatter, ZonedDateTime
 import Numbers          // DecimalNumber and its small formatters
 
-let day = try PlainDate(year: .extended(2025), month: .new(1), day: 5, calendar: Gregorian())
+let day = try PlainDate(year: 2025, month: 1, day: 5)                                  // Gregorian unless named
 DateTimeFormatter(.yearMonthDayWeekday(.long), locale: "de").format(day)                         // Sonntag, 5. Januar 2025
 DateTimeFormatter(.yearMonthDay(.short), locale: userLocale).format(day)                   // a string known only at run time
 let now = ZonedDateTime(secondsSince1970: seconds, zone: "Europe/Berlin", calendar: Gregorian())

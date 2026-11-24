@@ -177,3 +177,21 @@ public struct Japanese: GregorianBased, Sendable {
         return Gregorian().extendedYear(era: era, year: year)
     }
 }
+
+// The Gregorian calendar is the default of a date (the user, 2026-11-24, question 24c: "yes, 2 is reasonable"): a value
+// has no locale, so it never takes a locale's calendar; a caller who wants another calendar names it. Emitted into the
+// app that calls it.
+extension PlainDate where C == Gregorian {
+    /// A date in the Gregorian calendar from its year, month and day: `PlainDate(year: 2025, month: 1, day: 5)`. The
+    /// same as `PlainDate(year:month:day:calendar:overflow:)` with `Gregorian()`; for another calendar, name it.
+    ///
+    /// - Throws: `DateNewError`.
+    @_alwaysEmitIntoClient
+    public init(year: YearInput, month: Month, day: UInt8, overflow: Overflow = .constrain) throws {
+        try self.init(year: year, month: month, day: day, calendar: Gregorian(), overflow: overflow)
+    }
+
+    /// The Gregorian date of a day counted from the epoch of Rata Die.
+    @_alwaysEmitIntoClient
+    public static func fromRataDie(_ rd: RataDie) -> PlainDate<Gregorian> { fromRataDie(rd, calendar: Gregorian()) }
+}

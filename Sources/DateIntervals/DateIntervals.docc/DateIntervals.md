@@ -13,8 +13,8 @@ import Dates
 import DateTimeFormats
 import DateIntervals
 
-let first = try PlainDate(year: 2025, month: 1, day: 10, calendar: Gregorian())
-let second = try PlainDate(year: 2025, month: 1, day: 20, calendar: Gregorian())
+let first = try PlainDate(year: 2025, month: 1, day: 10)
+let second = try PlainDate(year: 2025, month: 1, day: 20)
 print(DateRangeFormatter(DateFieldSet.yearMonthDay(), locale: .en).format(first, second))   // Jan 10 – 20, 2025
 ```
 

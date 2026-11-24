@@ -439,6 +439,7 @@ them and each part is checked against ICU4C's output.
   `.auto` in RelativeTimeFormatter, and the plural form of NaN and ∞ ("other"). The overview pages and the README use
   plain numbers; the README had the field set names of before question 24a. The same overloads on `formatRange` (decimal, percent,
   compact, currency), NaN and infinity pairs compared in all identifiers.
+- 2026-11-24. Decision 184: `PlainDate(year:month:day:)` is Gregorian when no calendar is named.
 
 ## Data without the user's knowledge (plan of 2026-11-20, decision 112)
 
