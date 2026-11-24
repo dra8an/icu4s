@@ -161,17 +161,28 @@ public struct Tool {
         }
         // Only the objects of the app's own targets: the library's objects are not the app's code. (Each initializer of the
         // new API is @_alwaysEmitIntoClient, and the library's object has a copy of it too, with the data symbols in it.)
-        let targets = try appTargets()
-        let objects = Tool.objectFiles(under: scanPath).filter { path in
+        let objects = appObjects(Tool.objectFiles(under: scanPath), targets: try appTargets())
+        if objects.isEmpty { throw Stop("the build made no object files of the app's targets") }
+        return objects
+    }
+
+    /// The objects of the app's own targets among object files: the library's objects are not the app's code (and
+    /// name data symbols of their own). Also for --objects (the plugin passes the package's .build), which read all of
+    /// them before (found by Scripts/check-example.sh, decision 180).
+    func appObjects(_ all: [String], targets: Set<String>) -> [String] {
+        all.filter { path in
             let parts = path.split(separator: "/").map(String.init)
             if parts.contains("Products") { return false }
             return parts.contains { part in targets.contains { part == $0 + ".build" || part == $0 + "-t.build" || part == $0 + "-p.build" } }
         }
-        if objects.isEmpty { throw Stop("the build made no object files of the app's targets (\(targets.sorted(by: byBytes).joined(separator: ", ")))") }
-        return objects
     }
 
     /// The names of the targets of the app's package (`swift package describe`).
+    /// The targets of the app as the folders of its Sources (the standard layout), for the plugin.
+    func sourceTargets() -> Set<String> {
+        Set(((try? FileManager.default.contentsOfDirectory(atPath: package + "/Sources")) ?? []).filter { !$0.hasPrefix(".") })
+    }
+
     func appTargets() throws -> Set<String> {
         let result = try Tool.run(["swift", "package", "describe", "--type", "json"], directory: package)
         guard result.code == 0, let start = result.output.firstIndex(of: "{") else { throw Stop("swift package describe failed:\n" + result.output.suffix(500)) }
@@ -194,8 +205,10 @@ public struct Tool {
         // Source 1: the code.
         let objects: [String]
         if let folder = self.objects {
-            objects = Tool.objectFiles(under: folder)
-            if objects.isEmpty { throw Stop("no object files in \(folder)") }
+            // The targets from the folders of Sources: the plugin holds the package's lock, so `swift package describe`
+            // would wait for it forever.
+            objects = appObjects(Tool.objectFiles(under: folder), targets: sourceTargets())
+            if objects.isEmpty { throw Stop("no object files of the app's targets in \(folder)") }
         } else {
             objects = try compileApp(package + "/.build/icu-data-scan")
         }
@@ -228,6 +241,9 @@ public struct Tool {
             if name.hasPrefix(Registry.calendarFunctionPrefix) { continue }   // code of the library, not data
             // The hook of the numbering systems written by rules: every data set defines it (decision 91).
             if name == Registry.ruleNumbersHookSymbol || name == Registry.ruleNumbersFunctionSymbol { continue }
+            // The hook of the properties: every data set defines it too (decision 144; the plugin's build names it, found
+            // by Scripts/check-example.sh, decision 180).
+            if name == "icu4s_property_source_hook" { continue }
             if let kind = Registry.symbolKinds[name] {
                 try result.add(source: "code", kind: kind)
             } else if name.hasPrefix(Registry.localeSymbolPrefix) {
@@ -750,7 +766,12 @@ public struct Tool {
         // The hook of the properties (decision 144): the property tables of the data, for PropertySource.shipped.
         try Tool.write(Tool.propertyHook(smaller.tables.keys.filter { Registry.propertyKindSet.contains($0) }), target + "/property_source.c")
         report.append("\(Tool.padded("in total", 14)) \(Tool.right(Tool.grouped(total), 9)) bytes")
-        // A locale or a calendar has an anchor when the data has it. Code that names another one does not link.
+        // A locale or a calendar has an anchor when the data has it. Code that names another one does not link. A locale
+        // that the app asks for is in the data also when all its values are root's (German collation, English word
+        // breaks): found by the demos, decision 180.
+        for locale in manifest.locales.keys where locale != Manifest.all && smaller.locales.locales.contains(locale) {
+            localeAnchors.insert(locale)
+        }
         var anchors = Tool.note
         for locale in localeAnchors.sorted(by: byBytes) {
             anchors += "const char \(Registry.localeSymbolPrefix)\(locale.split(separator: "-").joined(separator: "_"))[] = \"\(locale)\";\n"
