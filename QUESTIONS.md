@@ -7,6 +7,14 @@ user says "not now", move it to "Deferred" with the date.
 
 Status: **answered** (a decision), **deferred** (the user said not now), **open** (not shown to the user yet).
 
+## Overnight list
+
+Significant work that the user decided on, to be done in the next unattended session (the user, 2026-11-23: "lets place it in the list of things to do overnight, once I leave. We should do that with anything that's significant work"). In the order to do it.
+
+| # | Work | From | Decided | Estimate |
+|---|---|---|---|---|
+| 14 | Collation's root data: offer ICU4C's smaller root `ucadata-implicithan.icu` (202,576 bytes against unihan's 601,740) beside the default, as option C: an app opts in with `"collationRoot": "implicithan"` in icu-data.json and gets only that root. Steps: (1) every tailoring (default and the 14 types) built against implicithan from ICU4C's rules (`ucol_openRules` on that root; ICU4C's own data build does the same with its implicithan option); (2) the kinds `collation/implicithan` and `collation/types/implicithan`; (3) the data tool (both, byte-identical) ships them under the same data symbols, so the module Collation is unchanged; (4) an ICU4C oracle on the implicithan root, the comparison in every locale with the 8 option sets and the types; tests; sizes of a German and a Chinese app. Start with a 15-minute probe: does ICU4C build the tailorings on the other root, what are the real saving and the cost for CJK | d129 q1 | Option C (the user, 2026-11-23) | 1.5–4 hours |
+
 ## Answered
 
 | # | Question | From | Answer |
@@ -43,7 +51,6 @@ Status: **answered** (a decision), **deferred** (the user said not now), **open*
 
 | # | Question | From |
 |---|---|---|
-| 14 | Collation root data: 602 KB in every app that collates (518 KB is ICU4C's "unihan" root); keep it, use the smaller "implicithan" root (about 400 KB less), or offer both | d129 q1 |
 | 15 | Should `Collator(locale:)` read the option keywords of the identifier (`-u-kn-`, `-u-kf-`, `-u-ka-`, `-u-ks-`) | d129 q2 |
 | 16 | The keyword `-u-co-`: `Collator(locale:)` does not read it, `Collator(type:locale:)` does; the right split? | d129 q3 |
 | 17 | A public search API (ICU4C's usearch): what shape, if any | d129 q4 |
