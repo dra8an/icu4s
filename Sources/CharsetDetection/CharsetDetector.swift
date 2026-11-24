@@ -12,15 +12,217 @@ import Glibc
 
 extension CharsetDetectionData: @unchecked @retroactive Sendable {}
 
-/// One result of detection (ICU4C's CharsetMatch): the name of the charset (ICU4C's: "UTF-8", "windows-1252",
-/// "Shift_JIS"), the language when the recognizer knows it, and the confidence (0 to 100).
+/// A charset that the detector knows (ICU4C's recognizers; decision 172). `name` is ICU4C's name of it, which the
+/// module Converters opens (`Converter(named:)`): all but the 4 IBM420 and IBM424 names, which ICU4C does not open either
+/// (Verification/charset-converters.txt). The raw values are the order of ICU4C's recognizers, 0 to 32.
+public enum DetectedCharset: UInt8, Sendable, Hashable {
+    /// UTF-8
+    case utf8
+    /// UTF-16BE
+    case utf16BigEndian
+    /// UTF-16LE
+    case utf16LittleEndian
+    /// UTF-32BE
+    case utf32BigEndian
+    /// UTF-32LE
+    case utf32LittleEndian
+    /// ISO-8859-1
+    case iso8859_1
+    /// windows-1252
+    case windows1252
+    /// ISO-8859-2
+    case iso8859_2
+    /// windows-1250
+    case windows1250
+    /// ISO-8859-5
+    case iso8859_5
+    /// ISO-8859-6
+    case iso8859_6
+    /// ISO-8859-7
+    case iso8859_7
+    /// windows-1253
+    case windows1253
+    /// ISO-8859-8-I
+    case iso8859_8I
+    /// ISO-8859-8
+    case iso8859_8
+    /// windows-1255
+    case windows1255
+    /// windows-1251
+    case windows1251
+    /// windows-1256
+    case windows1256
+    /// KOI8-R
+    case koi8R
+    /// ISO-8859-9
+    case iso8859_9
+    /// windows-1254
+    case windows1254
+    /// Shift_JIS
+    case shiftJIS
+    /// GB18030
+    case gb18030
+    /// EUC-JP
+    case eucJP
+    /// EUC-KR
+    case eucKR
+    /// Big5
+    case big5
+    /// ISO-2022-JP
+    case iso2022JP
+    /// ISO-2022-KR
+    case iso2022KR
+    /// ISO-2022-CN
+    case iso2022CN
+    /// IBM424_rtl
+    case ibm424RightToLeft
+    /// IBM424_ltr
+    case ibm424LeftToRight
+    /// IBM420_rtl
+    case ibm420RightToLeft
+    /// IBM420_ltr
+    case ibm420LeftToRight
+
+    /// ICU4C's name: "UTF-8", "windows-1252", "Shift_JIS".
+    public var name: String {
+        switch self {
+        case .utf8: "UTF-8"
+        case .utf16BigEndian: "UTF-16BE"
+        case .utf16LittleEndian: "UTF-16LE"
+        case .utf32BigEndian: "UTF-32BE"
+        case .utf32LittleEndian: "UTF-32LE"
+        case .iso8859_1: "ISO-8859-1"
+        case .windows1252: "windows-1252"
+        case .iso8859_2: "ISO-8859-2"
+        case .windows1250: "windows-1250"
+        case .iso8859_5: "ISO-8859-5"
+        case .iso8859_6: "ISO-8859-6"
+        case .iso8859_7: "ISO-8859-7"
+        case .windows1253: "windows-1253"
+        case .iso8859_8I: "ISO-8859-8-I"
+        case .iso8859_8: "ISO-8859-8"
+        case .windows1255: "windows-1255"
+        case .windows1251: "windows-1251"
+        case .windows1256: "windows-1256"
+        case .koi8R: "KOI8-R"
+        case .iso8859_9: "ISO-8859-9"
+        case .windows1254: "windows-1254"
+        case .shiftJIS: "Shift_JIS"
+        case .gb18030: "GB18030"
+        case .eucJP: "EUC-JP"
+        case .eucKR: "EUC-KR"
+        case .big5: "Big5"
+        case .iso2022JP: "ISO-2022-JP"
+        case .iso2022KR: "ISO-2022-KR"
+        case .iso2022CN: "ISO-2022-CN"
+        case .ibm424RightToLeft: "IBM424_rtl"
+        case .ibm424LeftToRight: "IBM424_ltr"
+        case .ibm420RightToLeft: "IBM420_rtl"
+        case .ibm420LeftToRight: "IBM420_ltr"
+        }
+    }
+}
+
+/// A language that the detector's recognizers know (decision 172). `code` is its language code.
+public enum DetectedLanguage: UInt8, Sendable, Hashable {
+    case ar
+    case cs
+    case da
+    case de
+    case el
+    case en
+    case es
+    case fr
+    case he
+    case hu
+    case it
+    case ja
+    case ko
+    case nl
+    case no
+    case pl
+    case pt
+    case ro
+    case ru
+    case sv
+    case tr
+    case zh
+
+    /// The language code: "en", "ja".
+    public var code: String {
+        switch self {
+        case .ar: "ar"
+        case .cs: "cs"
+        case .da: "da"
+        case .de: "de"
+        case .el: "el"
+        case .en: "en"
+        case .es: "es"
+        case .fr: "fr"
+        case .he: "he"
+        case .hu: "hu"
+        case .it: "it"
+        case .ja: "ja"
+        case .ko: "ko"
+        case .nl: "nl"
+        case .no: "no"
+        case .pl: "pl"
+        case .pt: "pt"
+        case .ro: "ro"
+        case .ru: "ru"
+        case .sv: "sv"
+        case .tr: "tr"
+        case .zh: "zh"
+        }
+    }
+
+    /// The language of a code of the detector's tables ("fr" in "ngrams_8859_1:fr").
+    init(code: String) {
+        switch code {
+        case "ar": self = .ar
+        case "cs": self = .cs
+        case "da": self = .da
+        case "de": self = .de
+        case "el": self = .el
+        case "en": self = .en
+        case "es": self = .es
+        case "fr": self = .fr
+        case "he": self = .he
+        case "hu": self = .hu
+        case "it": self = .it
+        case "ja": self = .ja
+        case "ko": self = .ko
+        case "nl": self = .nl
+        case "no": self = .no
+        case "pl": self = .pl
+        case "pt": self = .pt
+        case "ro": self = .ro
+        case "ru": self = .ru
+        case "sv": self = .sv
+        case "tr": self = .tr
+        case "zh": self = .zh
+        default: preconditionFailure("the charset detection data has an unknown language \(code)")
+        }
+    }
+}
+
+/// One result of detection (ICU4C's CharsetMatch): the charset, the language when the recognizer knows it, and the
+/// confidence (0 to 100). Plain values (decision 172).
 public struct CharsetMatch: Sendable, Hashable {
-    public let name: String
-    public let language: String?
+    public let charset: DetectedCharset
+    public let language: DetectedLanguage?
     public let confidence: Int
+
+    /// ICU4C's name of the charset (`charset.name`).
+    public var name: String { charset.name }
+
+    init(charset: DetectedCharset, language: DetectedLanguage?, confidence: Int) {
+        (self.charset, self.language, self.confidence) = (charset, language, confidence)
+    }
 }
 
 /// The tables of the kind charsetdetection, by name.
+@usableFromInline
 final class DetectionTables: @unchecked Sendable {
     let tables: [String: (base: UnsafeRawPointer, size: Int, count: Int)]
     let ngramsWithLanguage: [String: [(language: String, table: UnsafeRawPointer)]]
@@ -88,11 +290,14 @@ struct InputText {
 
 /// ICU4C's CharsetDetector (ucsdet_open): the recognizers of ICU4C, in its order. ICU4C's detectAll runs all of them,
 /// also IBM420 and IBM424, which it marks as off by default: the mark only changes the list of detectable charsets.
-public struct CharsetDetector: Sendable {
+// A final class of read-only state: an app copies a reference, with no copy code of the type (the rule on types in
+// CLAUDE.md; decision 172).
+public final class CharsetDetector: Sendable {
     let tables: DetectionTables
     /// Remove what looks like HTML or XML markup before the detection (ucsdet_enableInputFilter).
     public let stripTags: Bool
 
+    @usableFromInline
     init(tables: DetectionTables, stripTags: Bool) { (self.tables, self.stripTags) = (tables, stripTags) }
 
     /// The charsets that the bytes may be in, the most likely first (ICU4C's detectAll); empty when none.
@@ -105,29 +310,29 @@ public struct CharsetDetector: Sendable {
         add(utf16(text, bigEndian: false))
         add(utf32(text, bigEndian: true))
         add(utf32(text, bigEndian: false))
-        add(sbcsWithLanguages(text, "ngrams_8859_1", "charMap_8859_1", text.c1Bytes ? "windows-1252" : "ISO-8859-1"))
-        add(sbcsWithLanguages(text, "ngrams_8859_2", "charMap_8859_2", text.c1Bytes ? "windows-1250" : "ISO-8859-2"))
-        add(sbcs(text, "ngrams_8859_5_ru", "charMap_8859_5", "ISO-8859-5", "ru"))
-        add(sbcs(text, "ngrams_8859_6_ar", "charMap_8859_6", "ISO-8859-6", "ar"))
-        add(sbcs(text, "ngrams_8859_7_el", "charMap_8859_7", text.c1Bytes ? "windows-1253" : "ISO-8859-7", "el"))
-        add(sbcs(text, "ngrams_8859_8_I_he", "charMap_8859_8", text.c1Bytes ? "windows-1255" : "ISO-8859-8-I", "he"))
-        add(sbcs(text, "ngrams_8859_8_he", "charMap_8859_8", text.c1Bytes ? "windows-1255" : "ISO-8859-8", "he"))
-        add(sbcs(text, "ngrams_windows_1251", "charMap_windows_1251", "windows-1251", "ru"))
-        add(sbcs(text, "ngrams_windows_1256", "charMap_windows_1256", "windows-1256", "ar"))
-        add(sbcs(text, "ngrams_KOI8_R", "charMap_KOI8_R", "KOI8-R", "ru"))
-        add(sbcs(text, "ngrams_8859_9_tr", "charMap_8859_9", text.c1Bytes ? "windows-1254" : "ISO-8859-9", "tr"))
-        add(mbcs(text, "commonChars_sjis", "Shift_JIS", "ja", sjisNext))
-        add(mbcs(text, "commonChars_gb_18030", "GB18030", "zh", gb18030Next))
-        add(mbcs(text, "commonChars_euc_jp", "EUC-JP", "ja", eucNext))
-        add(mbcs(text, "commonChars_euc_kr", "EUC-KR", "ko", eucNext))
-        add(mbcs(text, "commonChars_big5", "Big5", "zh", big5Next))
-        add(iso2022(text, CharsetDetector.escapes2022JP, "ISO-2022-JP"))
-        add(iso2022(text, CharsetDetector.escapes2022KR, "ISO-2022-KR"))
-        add(iso2022(text, CharsetDetector.escapes2022CN, "ISO-2022-CN"))
-        add(sbcs(text, "ngrams_IBM424_he_rtl", "charMap_IBM424_he", "IBM424_rtl", "he"))
-        add(sbcs(text, "ngrams_IBM424_he_ltr", "charMap_IBM424_he", "IBM424_ltr", "he"))
-        add(sbcs(text, "ngrams_IBM420_ar_rtl", "charMap_IBM420_ar", "IBM420_rtl", "ar", ibm420: true))
-        add(sbcs(text, "ngrams_IBM420_ar_ltr", "charMap_IBM420_ar", "IBM420_ltr", "ar", ibm420: true))
+        add(sbcsWithLanguages(text, "ngrams_8859_1", "charMap_8859_1", text.c1Bytes ? .windows1252 : .iso8859_1))
+        add(sbcsWithLanguages(text, "ngrams_8859_2", "charMap_8859_2", text.c1Bytes ? .windows1250 : .iso8859_2))
+        add(sbcs(text, "ngrams_8859_5_ru", "charMap_8859_5", .iso8859_5, .ru))
+        add(sbcs(text, "ngrams_8859_6_ar", "charMap_8859_6", .iso8859_6, .ar))
+        add(sbcs(text, "ngrams_8859_7_el", "charMap_8859_7", text.c1Bytes ? .windows1253 : .iso8859_7, .el))
+        add(sbcs(text, "ngrams_8859_8_I_he", "charMap_8859_8", text.c1Bytes ? .windows1255 : .iso8859_8I, .he))
+        add(sbcs(text, "ngrams_8859_8_he", "charMap_8859_8", text.c1Bytes ? .windows1255 : .iso8859_8, .he))
+        add(sbcs(text, "ngrams_windows_1251", "charMap_windows_1251", .windows1251, .ru))
+        add(sbcs(text, "ngrams_windows_1256", "charMap_windows_1256", .windows1256, .ar))
+        add(sbcs(text, "ngrams_KOI8_R", "charMap_KOI8_R", .koi8R, .ru))
+        add(sbcs(text, "ngrams_8859_9_tr", "charMap_8859_9", text.c1Bytes ? .windows1254 : .iso8859_9, .tr))
+        add(mbcs(text, "commonChars_sjis", .shiftJIS, .ja, sjisNext))
+        add(mbcs(text, "commonChars_gb_18030", .gb18030, .zh, gb18030Next))
+        add(mbcs(text, "commonChars_euc_jp", .eucJP, .ja, eucNext))
+        add(mbcs(text, "commonChars_euc_kr", .eucKR, .ko, eucNext))
+        add(mbcs(text, "commonChars_big5", .big5, .zh, big5Next))
+        add(iso2022(text, CharsetDetector.escapes2022JP, .iso2022JP))
+        add(iso2022(text, CharsetDetector.escapes2022KR, .iso2022KR))
+        add(iso2022(text, CharsetDetector.escapes2022CN, .iso2022CN))
+        add(sbcs(text, "ngrams_IBM424_he_rtl", "charMap_IBM424_he", .ibm424RightToLeft, .he))
+        add(sbcs(text, "ngrams_IBM424_he_ltr", "charMap_IBM424_he", .ibm424LeftToRight, .he))
+        add(sbcs(text, "ngrams_IBM420_ar_rtl", "charMap_IBM420_ar", .ibm420RightToLeft, .ar, ibm420: true))
+        add(sbcs(text, "ngrams_IBM420_ar_ltr", "charMap_IBM420_ar", .ibm420LeftToRight, .ar, ibm420: true))
         // A stable sort by confidence, the highest first (uprv_sortArray with sortStable).
         return matches.enumerated().sorted { $0.element.confidence != $1.element.confidence ? $0.element.confidence > $1.element.confidence : $0.offset < $1.offset }.map(\.element)
     }
@@ -189,16 +394,16 @@ public struct CharsetDetector: Sendable {
         return Int(rawPercent * 300.0)
     }
 
-    func sbcs(_ text: InputText, _ ngrams: String, _ charMap: String, _ name: String, _ language: String, ibm420: Bool = false) -> CharsetMatch {
-        CharsetMatch(name: name, language: language, confidence: ngramConfidence(text, tables.ints(ngrams), tables.bytes(charMap), ibm420: ibm420))
+    func sbcs(_ text: InputText, _ ngrams: String, _ charMap: String, _ charset: DetectedCharset, _ language: DetectedLanguage, ibm420: Bool = false) -> CharsetMatch {
+        CharsetMatch(charset: charset, language: language, confidence: ngramConfidence(text, tables.ints(ngrams), tables.bytes(charMap), ibm420: ibm420))
     }
 
     /// CharsetRecog_8859_1 and _2: the best of the languages.
-    func sbcsWithLanguages(_ text: InputText, _ ngrams: String, _ charMap: String, _ name: String) -> CharsetMatch? {
+    func sbcsWithLanguages(_ text: InputText, _ ngrams: String, _ charMap: String, _ charset: DetectedCharset) -> CharsetMatch? {
         var best: CharsetMatch? = nil
         for (language, table) in tables.ngramsWithLanguage[ngrams] ?? [] {
             let confidence = ngramConfidence(text, table, tables.bytes(charMap), ibm420: false)
-            if confidence > (best?.confidence ?? -1) { best = CharsetMatch(name: name, language: language, confidence: confidence) }
+            if confidence > (best?.confidence ?? -1) { best = CharsetMatch(charset: charset, language: DetectedLanguage(code: language), confidence: confidence) }
         }
         return best
     }
@@ -271,7 +476,7 @@ public struct CharsetDetector: Sendable {
     }
 
     /// CharsetRecog_mbcs::match_mbcs, on the raw bytes.
-    func mbcs(_ text: InputText, _ common: String, _ name: String, _ language: String, _ next: NextChar) -> CharsetMatch {
+    func mbcs(_ text: InputText, _ common: String, _ charset: DetectedCharset, _ language: DetectedLanguage, _ next: NextChar) -> CharsetMatch {
         let (commonChars, commonCount) = tables.shorts(common)
         func isCommon(_ value: Int) -> Bool {
             let v = UInt16(truncatingIfNeeded: value)
@@ -286,7 +491,7 @@ public struct CharsetDetector: Sendable {
         }
         var doubleByte = 0, common = 0, bad = 0, total = 0
         var at = 0
-        func result(_ confidence: Int) -> CharsetMatch { CharsetMatch(name: name, language: language, confidence: confidence) }
+        func result(_ confidence: Int) -> CharsetMatch { CharsetMatch(charset: charset, language: language, confidence: confidence) }
         while let (value, error) = next(text.raw, &at) {
             total += 1
             if error {
@@ -335,7 +540,7 @@ public struct CharsetDetector: Sendable {
         if hasBOM && invalid == 0 { confidence = 100 } else if hasBOM && valid > invalid * 10 { confidence = 80 }
         else if valid > 3 && invalid == 0 { confidence = 100 } else if valid > 0 && invalid == 0 { confidence = 80 }
         else if valid == 0 && invalid == 0 { confidence = 15 } else if valid > invalid * 10 { confidence = 25 }
-        return CharsetMatch(name: "UTF-8", language: nil, confidence: confidence)
+        return CharsetMatch(charset: .utf8, language: nil, confidence: confidence)
     }
 
     func utf16(_ text: InputText, bigEndian: Bool) -> CharsetMatch {
@@ -356,7 +561,7 @@ public struct CharsetDetector: Sendable {
             i += 2
         }
         if toCheck < 4 && confidence < 100 { confidence = 0 }
-        return CharsetMatch(name: bigEndian ? "UTF-16BE" : "UTF-16LE", language: nil, confidence: confidence)
+        return CharsetMatch(charset: bigEndian ? .utf16BigEndian : .utf16LittleEndian, language: nil, confidence: confidence)
     }
 
     func utf32(_ text: InputText, bigEndian: Bool) -> CharsetMatch {
@@ -376,7 +581,7 @@ public struct CharsetDetector: Sendable {
         if hasBOM && invalid == 0 { confidence = 100 } else if hasBOM && valid > invalid * 10 { confidence = 80 }
         else if valid > 3 && invalid == 0 { confidence = 100 } else if valid > 0 && invalid == 0 { confidence = 80 }
         else if valid > invalid * 10 { confidence = 25 }
-        return CharsetMatch(name: bigEndian ? "UTF-32BE" : "UTF-32LE", language: nil, confidence: confidence)
+        return CharsetMatch(charset: bigEndian ? .utf32BigEndian : .utf32LittleEndian, language: nil, confidence: confidence)
     }
 
     // ------------------------------------------------------------------------------------------------ ISO-2022
@@ -390,7 +595,7 @@ public struct CharsetDetector: Sendable {
                                            [0x1B, 0x24, 0x2B, 0x4D], [0x1B, 0x4E], [0x1B, 0x4F]]
 
     /// CharsetRecog_2022::match_2022, on the bytes without markup.
-    func iso2022(_ text: InputText, _ escapes: [[UInt8]], _ name: String) -> CharsetMatch {
+    func iso2022(_ text: InputText, _ escapes: [[UInt8]], _ charset: DetectedCharset) -> CharsetMatch {
         let bytes = text.input
         var hits = 0, misses = 0, shifts = 0, i = 0
         scan: while i < bytes.count {
@@ -413,18 +618,23 @@ public struct CharsetDetector: Sendable {
             if bytes[i] == 0x0E || bytes[i] == 0x0F { shifts += 1 }
             i += 1
         }
-        guard hits > 0 else { return CharsetMatch(name: name, language: nil, confidence: 0) }
+        guard hits > 0 else { return CharsetMatch(charset: charset, language: nil, confidence: 0) }
         var quality = (100 * hits - 100 * misses) / (hits + misses)
         if hits + shifts < 5 { quality -= (5 - (hits + shifts)) * 10 }
-        return CharsetMatch(name: name, language: nil, confidence: max(quality, 0))
+        return CharsetMatch(charset: charset, language: nil, confidence: max(quality, 0))
     }
 }
 
 extension CharsetDetectionData {
     public func detector(stripTags: Bool = false) -> CharsetDetector {
+        CharsetDetector(tables: detectionTables(), stripTags: stripTags)
+    }
+
+    @usableFromInline
+    func detectionTables() -> DetectionTables {
         let table = TableReader(table: self.table, locales: self.locales, kind: 36, name: "charsetdetection")
         guard let root = table.locales.locale("und".utf8), let reference = table.reference(locale: root, key: 0) else { preconditionFailure("no charset detection data") }
-        return CharsetDetector(tables: DetectionTables(table.largeValue(reference)), stripTags: stripTags)
+        return DetectionTables(table.largeValue(reference))
     }
 }
 
@@ -432,5 +642,7 @@ extension CharsetDetectionData {
 
 extension CharsetDetector {
     @_alwaysEmitIntoClient
-    public init(stripTags: Bool = false) { self = CharsetDetectionData.table.detector(stripTags: stripTags) }
+    public convenience init(stripTags: Bool = false) {
+        self.init(tables: CharsetDetectionData.table.detectionTables(), stripTags: stripTags)
+    }
 }

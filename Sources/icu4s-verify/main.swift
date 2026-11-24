@@ -526,7 +526,7 @@ case "charsetdetection":
         let bytes = line.split(separator: " ").map { UInt8($0, radix: 16)! }
         for (name, detector) in detectors {
             let matches = detector.detectAll(bytes)
-            out += "\(number)\t\(name)\t\(matches.isEmpty ? "none" : matches.map { "\($0.name)|\($0.language ?? "")|\($0.confidence)" }.joined(separator: " "))\n"
+            out += "\(number)\t\(name)\t\(matches.isEmpty ? "none" : matches.map { "\($0.name)|\($0.language?.code ?? "")|\($0.confidence)" }.joined(separator: " "))\n"
         }
         if out.utf8.count > 1 << 16 { print(out, terminator: ""); out = "" }
     }
@@ -1155,6 +1155,14 @@ case "convert-between":
         } catch {
             print(line + "\t\t" + errors[error]!)
         }
+    }
+
+case "charset-converters":
+    // icu4s-verify charset-converters: for each charset that the detector names (decision 172), whether the module
+    // Converters opens it with the full data, and its canonical name (ICU4C's: Verification/oracle/icu_charset_converters.cpp).
+    for charset in (0...UInt8.max).compactMap(DetectedCharset.init(rawValue:)) {
+        let converter = Converter(named: charset.name, names: data.converterNames, tables: data.converterTables)
+        print("\(charset.name)\t\(converter.map { $0.name } ?? "none")")
     }
 
 case "converter-info":

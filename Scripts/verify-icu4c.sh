@@ -849,6 +849,13 @@ echo "== charsetdetection: detectAll of $(wc -l < $W/charset-inputs.txt | tr -d 
 $VERIFY charsetdetection < $W/charset-inputs.txt > $W/charset-swift.txt
 icu $W/icu_charsetdetection < $W/charset-inputs.txt > $W/charset-icu.txt
 python3 -I -B Verification/compare_exact.py $W/charset-swift.txt $W/charset-icu.txt --show 10
+# Which detected charsets open a converter, with the full data (decision 172); the list: Verification/charset-converters.txt.
+oracle icu_charset_converters.cpp "$I18N"
+echo "== charsetdetection: the converter of each of the 33 detected charsets (ucnv_open, ucnv_getName) =="
+$VERIFY charset-converters | sort > $W/cc-swift.txt
+icu $W/icu_charset_converters | sort > $W/cc-icu.txt
+python3 -I -B Verification/compare_exact.py $W/cc-swift.txt $W/cc-icu.txt --show 10
+cp $W/cc-swift.txt Verification/charset-converters.txt
 } | tee Verification/results/charsetdetection.txt
 }
 

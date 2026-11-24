@@ -33,6 +33,6 @@ private let detector = full.charsetDetectionData.detector()
     @Test func TestInputFilter() {
         let html = "<a> <lot> <of> <English> <inside> <the> <markup> Un très petit peu de Français. <to> <confuse> <the> <detector>"
         let filtered = full.charsetDetectionData.detector(stripTags: true).detect(Array(html.utf8.map { $0 }))
-        #expect(filtered?.language == "fr" || filtered?.name == "UTF-8")
+        #expect(filtered?.language == .fr || filtered?.charset == .utf8)
     }
 }

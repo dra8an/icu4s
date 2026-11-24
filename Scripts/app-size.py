@@ -97,6 +97,14 @@ print(nfc.normalize("Cafe\\u{301}"), nfc.isNormalized("Café"), nfc.quickCheck("
     "fcd": (["Normalization"], '''import Normalization
 print(FCDNormalizer.fcd().normalize("a\\u{301}\\u{316}"), ComposingNormalizer.fcc().normalize("a\\u{316}\\u{300}"))
 ''', None),
+    "charset-name": (["CharsetDetection"], '''import CharsetDetection
+let match = CharsetDetector().detect(Array("Grüße aus Köln".utf8))
+print(match?.name ?? "", match?.confidence ?? 0)
+''', None),
+    "charset": (["CharsetDetection"], '''import CharsetDetection
+let match = CharsetDetector().detect(Array("Grüße aus Köln".utf8))
+print(match?.charset == .utf8, match?.language?.code ?? "", match?.confidence ?? 0)
+''', None),
     "collation-search": (["Collation", "CollationSearch"], '''import Collation
 import CollationSearch
 let collator = Collator(locale: "de", options: Collator.Options(strength: .primary))

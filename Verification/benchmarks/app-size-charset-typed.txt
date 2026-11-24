@@ -1,0 +1,5 @@
+# Scripts/app-size.py at 49f58e2+
+# case	stripped	over reference	content	content over reference	data bytes	property kinds (bytes)
+reference	132640	+0	74990	+0	5986	0 kinds, 0 bytes
+charset-name	184864	+52224	129544	+54554	18242	0 kinds, 0 bytes
+charset	184912	+52272	129608	+54618	18242	0 kinds, 0 bytes
