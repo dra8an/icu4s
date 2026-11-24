@@ -42,7 +42,7 @@ Significant work that the user decided on, to be done in the next unattended ses
 | D11 | The 14 ICU4C bugs of `~/Projects/dra8an/Docs/ICU4C-bugs/` as reports ready to file (ICU's Jira form, minimal reproductions, checked again against ICU4C 80); nothing submitted | 1 h |
 | D12 | Group D: one paragraph for each "to check with you" point, with the facts and a recommendation | 1 h |
 | D13 | **Done (decision 175, P27; Verification/benchmarks/code-size-d13.md): `-no_exported_symbols` saves 5–45 KB of each file (the export table) and no code; Swift marks external symbols `[no dead strip]`, which is what keeps unused public code; module costs in a transliteration app; Core is 65 KB in every app, about 10 KB of it numbering-system digits.** Code size, measured only: what `-Wl,-no_exported_symbols` saves; what each module costs in a transliteration app | 45 min |
-| D14 | Speed against ICU4C: collation compare and sort keys, normalization, segmentation, number and date formatting | 1.5 h |
+| D14 | **Done (decision 176, P28; Verification/benchmarks/speed-icu4c.txt, Scripts/bench-icu4c.sh): collation compare 2.6–2.8× ICU4C's time, sort keys 1.7–2.3×, segmentation 1.3–2.7×, numbers 1.5×, dates 1.3×; normalization is the outlier (NFC 21×, NFD 9×, isNormalized of decomposed text 79×): question 38.** Speed against ICU4C: collation compare and sort keys, normalization, segmentation, number and date formatting | 1.5 h |
 | E15 (q4) | Character names: their own data kind (about 280 KB, only for apps that call them): u_charName and u_charFromName, `\N{...}` in sets and rules, Any-Name and Name-Any; the UnicodeSet and transliteration comparisons | 1.5–2 h |
 | E16 (q10) | The regex bridge: a UnicodeSet as a component of Swift's Regex (not a port of ICU4C's engine) | 1–1.5 h |
 | F17 | (If the user agrees) API documentation with DocC: `Scripts/build-docs.sh` (symbol graphs and `xcrun docc convert` into work/docs, no new package dependency); a coverage report; the missing `///` comments of the public API and an overview page per module; decision numbers moved from `///` to `//` comments | 2–4 h |
@@ -102,6 +102,7 @@ If all is done early: q20's dictionaries (3–4 h) and q31's ICU4X oracle (2–3
 | 35 | Person names (ICU4C's PersonNameFormatter, from ICU 73; CLDR's personNames): wanted, and in what shape? | overview 2026-11-23 |
 | 36 | Duration formatting as a formatter of its own (ICU4X's DurationFormatter; ICU4C's MeasureFormat with durations, and the duration of RBNF): icu4s formats durations only as mixed units now | overview 2026-11-23 |
 | 37 | Core in every app is 65 KB, about 10 KB of it the digits of numbering systems (roman, hebrew, by rules) that an app which only names a region does not use: split Core, or cut the path from locale identifiers to numbering systems? (measured: Verification/benchmarks/code-size-d13.md) | overnight D13, 2026-11-23 |
+| 38 | Normalization's speed: NFC 21×, NFD 9× and isNormalized of a decomposed text 79× ICU4C's time (the composer builds arrays and appends scalars one at a time; a "maybe" recomposes the whole text). A rewrite of the composing loop on ICU4C's model (a reordering buffer, recomposing only around a "maybe" segment): about 2–3 hours, so for the overnight list if wanted. Collation compare (2.6–2.8×) is the next one | overnight D14, 2026-11-23 |
 
 ### C. Older open questions
 

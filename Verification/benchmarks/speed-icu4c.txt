@@ -1,0 +1,19 @@
+# Scripts/bench-icu4c.sh: nanoseconds for one operation, the best of 3 runs; checksums are the outputs' lengths or
+# counts (equal when both write the same; word breaks differ: ICU4C breaks Japanese and Chinese with its dictionary)
+# operation	icu4s	ICU4C	icu4s/ICU4C	same output
+compare-en	24.8	9.4	2.64	yes
+sortkey-en	75.0	44.0	1.70	yes
+compare-de	24.8	9.4	2.64	yes
+sortkey-de	74.6	38.0	1.96	yes
+compare-ja	26.3	9.5	2.77	yes
+sortkey-ja	88.4	38.9	2.27	yes
+compare-zh	34.5	12.3	2.80	yes
+sortkey-zh	105.3	46.2	2.28	yes
+nfc	3229.1	156.1	20.69	yes
+nfd	1215.2	133.1	9.13	yes
+nfc-isNormalized	2542.6	32.1	79.21	yes
+grapheme	1692.1	838.3	2.02	yes
+word	1347.1	1033.9	1.30	no
+line	1192.8	437.9	2.72	yes
+number-de	150.2	103.2	1.46	yes
+date-de	329.0	256.4	1.28	yes

@@ -915,6 +915,50 @@ case "segment":
         print(out, terminator: "")
     }
 
+case "bench":
+    // icu4s-verify bench <strings file> <texts file>: the speed of the operations of Verification/oracle/icu_bench.cpp
+    // (decision 176), on the same inputs; each line: the operation, nanoseconds for one (the best of 5 runs), a checksum.
+    let strings = try! String(contentsOfFile: arguments[1], encoding: .utf8).split(separator: "\n").map(String.init)
+    let texts = try! String(contentsOfFile: arguments[2], encoding: .utf8).split(separator: "\n").map(String.init)
+    func run(_ name: String, _ count: Int, _ body: () -> Int) {
+        var best = Double.infinity, sum = 0
+        for _ in 0..<5 {
+            let start = ContinuousClock.now
+            sum = body()
+            let elapsed = ContinuousClock.now - start
+            best = min(best, Double(elapsed.components.seconds) * 1e9 + Double(elapsed.components.attoseconds) / 1e9)
+        }
+        print("\(name)\t\(String(format: "%.1f", best / Double(count)))\t\(sum)")
+    }
+    for locale in ["en", "de", "ja", "zh"] {
+        let c = data.collationTables.collator(inLocaleIdentifier: locale)
+        run("compare-\(locale)", strings.count * strings.count * 10) {
+            var s = 0
+            for _ in 0..<10 { for a in strings { for b in strings { switch c.compare(a, b) { case .ascending: s -= 1; case .same: break; case .descending: s += 1 } } } }
+            return s
+        }
+        run("sortkey-\(locale)", strings.count * 20) {
+            var s = 0
+            for _ in 0..<20 { for a in strings { s += c.sortKey(a).count } }
+            return s
+        }
+    }
+    let nfc = data.canonicalNormalization.composingNormalizer(), nfd = data.canonicalNormalization.decomposingNormalizer()
+    let all = texts + texts.map { nfd.normalize($0) }
+    run("nfc", all.count * 1000) { var s = 0; for _ in 0..<1000 { for t in all { s += nfc.normalize(t).utf16.count } }; return s }
+    run("nfd", all.count * 1000) { var s = 0; for _ in 0..<1000 { for t in all { s += nfd.normalize(t).utf16.count } }; return s }
+    run("nfc-isNormalized", all.count * 1000) { var s = 0; for _ in 0..<1000 { for t in all { s += nfc.isNormalized(t) ? 1 : 0 } }; return s }
+    let grapheme = data.graphemeSegmentation.segmenter(), word = data.wordSegmentation.segmenter(inLocaleIdentifier: "en")
+    let line = data.lineSegmentation.segmenter(inLocaleIdentifier: "en")
+    run("grapheme", texts.count * 1000) { var s = 0; for _ in 0..<1000 { for t in texts { s += grapheme.segment(t).count } }; return s }
+    run("word", texts.count * 1000) { var s = 0; for _ in 0..<1000 { for t in texts { s += word.segment(t).count } }; return s }
+    run("line", texts.count * 1000) { var s = 0; for _ in 0..<1000 { for t in texts { s += line.segment(t).count } }; return s }
+    let number = smallNumberFormatter("decimal off", locale: "de")
+    let decimals = (0..<2000).map { DecimalNumber("\($0 * 7919 - 5000000).\(String(format: "%02d", $0 % 100))")! }
+    run("number-de", 2000) { var s = 0; for d in decimals { s += number(d).utf16.count }; return s }
+    let dates = data.dateFormat.formatter(date: .medium, time: .short, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: "de")!
+    run("date-de", 2000) { var s = 0; for i in 0..<2000 { s += dates.format(secondsSince1970: 1_700_000_000 + Double(i) * 86400 * 3.7).utf16.count }; return s }
+
 case "time-properties":
     // icu4s-verify time-properties: nanoseconds of a value lookup over every code point (decision 173): sc and blk (lists
     // of ranges), gc and lb (tries).

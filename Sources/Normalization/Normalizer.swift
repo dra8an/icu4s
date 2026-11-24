@@ -23,6 +23,8 @@ public struct DecomposingNormalizer: Sendable {
 
     /// The text in the normalization form.
     public func normalize(_ text: String) -> String {
+        // A text the quick check says is in the form already is the result (ICU4C's normalize copies such a text too).
+        if checkText(text) == .yes { return text }
         var iterator = NFDIterator(norm: data, compat: compat, scalars: text.unicodeScalars)
         var out = String.UnicodeScalarView()
         while let c = iterator.next() { out.append(Unicode.Scalar(c).unsafelyUnwrapped) }
@@ -84,6 +86,8 @@ public struct ComposingNormalizer: Sendable {
 
     /// The text in the normalization form.
     public func normalize(_ text: String) -> String {
+        // A text the quick check says is in the form already is the result (ICU4C's normalize copies such a text too).
+        if checkText(text) == .yes { return text }
         var out = String.UnicodeScalarView()
         for c in composed(text) { out.append(Unicode.Scalar(c).unsafelyUnwrapped) }
         return String(out)
