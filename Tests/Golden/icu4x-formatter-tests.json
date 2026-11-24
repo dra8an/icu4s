@@ -1,0 +1,6122 @@
+[
+{
+"formatter": "decimal",
+"settings": "",
+"locale": "bn",
+"value": "1000007",
+"expected": "১০,০০,০০৭",
+"source": "components/decimal/src/lib.rs:29"
+},
+{
+"formatter": "decimal",
+"settings": "",
+"locale": "und",
+"value": "2000.50",
+"expected": "2,000.50",
+"source": "components/decimal/src/lib.rs:50"
+},
+{
+"formatter": "decimal",
+"settings": "",
+"locale": "th-u-nu-thai",
+"value": "1000007",
+"expected": "๑,๐๐๐,๐๐๗",
+"source": "components/decimal/src/lib.rs:71"
+},
+{
+"formatter": "decimal",
+"settings": "",
+"locale": "en",
+"value": "1234",
+"expected": "1,234",
+"source": "components/decimal/src/decimal_formatter.rs:268"
+},
+{
+"formatter": "decimal",
+"settings": "",
+"locale": "en-u-nu-arab",
+"value": "1234",
+"expected": "١,٢٣٤",
+"source": "components/decimal/src/decimal_formatter.rs:270"
+},
+{
+"formatter": "decimal",
+"settings": "",
+"locale": "ar-EG",
+"value": "1234",
+"expected": "١٬٢٣٤",
+"source": "components/decimal/src/decimal_formatter.rs:272"
+},
+{
+"formatter": "decimal",
+"settings": "",
+"locale": "ar-EG-u-nu-latn",
+"value": "1234",
+"expected": "1,234",
+"source": "components/decimal/src/decimal_formatter.rs:274"
+},
+{
+"formatter": "decimal",
+"settings": "",
+"locale": "ar-EG-u-nu-thai",
+"value": "1234",
+"expected": "๑٬๒๓๔",
+"source": "components/decimal/src/decimal_formatter.rs:276"
+},
+{
+"formatter": "decimal",
+"settings": "",
+"locale": "en-u-nu-wxyz",
+"value": "1234",
+"expected": "1,234",
+"source": "components/decimal/src/decimal_formatter.rs:278"
+},
+{
+"formatter": "decimal",
+"settings": "",
+"locale": "ar-EG-u-nu-wxyz",
+"value": "1234",
+"expected": "١٬٢٣٤",
+"source": "components/decimal/src/decimal_formatter.rs:279"
+},
+{
+"formatter": "percent",
+"settings": "standard",
+"locale": "en-US",
+"value": "12345.67",
+"expected": "12,345.67%",
+"source": "components/experimental/src/dimension/percent/format.rs:117"
+},
+{
+"formatter": "percent",
+"settings": "standard",
+"locale": "en-US",
+"value": "-12345.67",
+"expected": "-12,345.67%",
+"source": "components/experimental/src/dimension/percent/format.rs:122"
+},
+{
+"formatter": "percent",
+"settings": "approximate",
+"locale": "en-US",
+"value": "12345.67",
+"expected": "~12,345.67%",
+"source": "components/experimental/src/dimension/percent/format.rs:134"
+},
+{
+"formatter": "percent",
+"settings": "explicitSign",
+"locale": "en-US",
+"value": "12345.67",
+"expected": "+12,345.67%",
+"source": "components/experimental/src/dimension/percent/format.rs:145"
+},
+{
+"formatter": "percent",
+"settings": "standard",
+"locale": "tr",
+"value": "12345.67",
+"expected": "%12.345,67",
+"source": "components/experimental/src/dimension/percent/format.rs:155"
+},
+{
+"formatter": "percent",
+"settings": "standard",
+"locale": "tr",
+"value": "-12345.67",
+"expected": "-%12.345,67",
+"source": "components/experimental/src/dimension/percent/format.rs:160"
+},
+{
+"formatter": "percent",
+"settings": "approximate",
+"locale": "tr",
+"value": "12345.67",
+"expected": "~%12.345,67",
+"source": "components/experimental/src/dimension/percent/format.rs:172"
+},
+{
+"formatter": "percent",
+"settings": "explicitSign",
+"locale": "tr",
+"value": "12345.67",
+"expected": "+%12.345,67",
+"source": "components/experimental/src/dimension/percent/format.rs:183"
+},
+{
+"formatter": "percent",
+"settings": "standard",
+"locale": "blo",
+"value": "12345.67",
+"expected": "% 12 345,67",
+"source": "components/experimental/src/dimension/percent/format.rs:193"
+},
+{
+"formatter": "percent",
+"settings": "standard",
+"locale": "blo",
+"value": "-12345.67",
+"expected": "% -12 345,67",
+"source": "components/experimental/src/dimension/percent/format.rs:198"
+},
+{
+"formatter": "percent",
+"settings": "approximate",
+"locale": "blo",
+"value": "12345.67",
+"expected": "% ~12 345,67",
+"source": "components/experimental/src/dimension/percent/format.rs:210"
+},
+{
+"formatter": "percent",
+"settings": "explicitSign",
+"locale": "blo",
+"value": "12345.67",
+"expected": "% +12 345,67",
+"source": "components/experimental/src/dimension/percent/format.rs:221"
+},
+{
+"formatter": "relative",
+"settings": "long day always",
+"locale": "bn",
+"value": "55",
+"expected": "৫৫ দিনের মধ্যে",
+"source": "components/experimental/tests/relativetime/tests.rs:1160"
+},
+{
+"formatter": "relative",
+"settings": "long day always",
+"locale": "bn-u-nu-latn",
+"value": "55",
+"expected": "55 দিনের মধ্যে",
+"source": "components/experimental/tests/relativetime/tests.rs:1161"
+},
+{
+"formatter": "relative",
+"settings": "long day always",
+"locale": "en",
+"value": "1500",
+"expected": "in 1,500 days",
+"source": "components/experimental/tests/relativetime/tests.rs:1170"
+},
+{
+"formatter": "relative",
+"settings": "long day always grouping=min2",
+"locale": "en",
+"value": "1500",
+"expected": "in 1500 days",
+"source": "components/experimental/tests/relativetime/tests.rs:1177"
+},
+{
+"formatter": "relative",
+"settings": "long day always grouping=min2",
+"locale": "en",
+"value": "15000",
+"expected": "in 15,000 days",
+"source": "components/experimental/tests/relativetime/tests.rs:1178"
+},
+{
+"formatter": "relative",
+"settings": "long day auto grouping=never",
+"locale": "en",
+"value": "1",
+"expected": "tomorrow",
+"source": "components/experimental/tests/relativetime/tests.rs:1187"
+},
+{
+"formatter": "relative",
+"settings": "long day auto grouping=never",
+"locale": "en",
+"value": "15000",
+"expected": "in 15000 days",
+"source": "components/experimental/tests/relativetime/tests.rs:1188"
+},
+{
+"formatter": "relative",
+"settings": "long day auto",
+"locale": "en",
+"value": "-1",
+"expected": "yesterday",
+"source": "components/experimental/tests/relativetime/tests.rs:1205"
+},
+{
+"formatter": "relative",
+"settings": "long day auto",
+"locale": "en",
+"value": "5",
+"expected": "in 5 days",
+"source": "components/experimental/tests/relativetime/tests.rs:1212"
+},
+{
+"formatter": "relative",
+"settings": "long day auto",
+"locale": "en",
+"value": "-1234.5",
+"expected": "1,234.5 days ago",
+"source": "components/experimental/tests/relativetime/tests.rs:1220"
+},
+{
+"formatter": "relative",
+"settings": "long year always",
+"locale": "ar",
+"value": "-1",
+"expected": "قبل سنة واحدة",
+"source": "components/experimental/tests/relativetime/tests.rs:1235"
+},
+{
+"formatter": "relative",
+"settings": "long day auto",
+"locale": "en",
+"value": "0",
+"expected": "today",
+"source": "components/experimental/tests/relativetime/tests.rs:1252"
+},
+{
+"formatter": "relative",
+"settings": "long day auto",
+"locale": "en",
+"value": "-0",
+"expected": "0 days ago",
+"source": "components/experimental/tests/relativetime/tests.rs:1253"
+},
+{
+"formatter": "relative",
+"settings": "long day always",
+"locale": "en",
+"value": "0",
+"expected": "in 0 days",
+"source": "components/experimental/tests/relativetime/tests.rs:1254"
+},
+{
+"formatter": "relative",
+"settings": "long day always",
+"locale": "en",
+"value": "-0",
+"expected": "0 days ago",
+"source": "components/experimental/tests/relativetime/tests.rs:1255"
+},
+{
+"formatter": "relative",
+"settings": "long day auto",
+"locale": "en",
+"value": "1",
+"expected": "tomorrow",
+"source": "components/experimental/tests/relativetime/tests.rs:1259"
+},
+{
+"formatter": "relative",
+"settings": "long day auto",
+"locale": "en",
+"value": "1.0",
+"expected": "in 1.0 days",
+"source": "components/experimental/tests/relativetime/tests.rs:1260"
+},
+{
+"formatter": "compact",
+"settings": "short",
+"locale": "fr",
+"value": "35357670",
+"expected": "35 M",
+"source": "components/decimal/src/compact_formatter.rs:61"
+},
+{
+"formatter": "compact",
+"settings": "long",
+"locale": "fr",
+"value": "35357670",
+"expected": "35 millions",
+"source": "components/decimal/src/compact_formatter.rs:64"
+},
+{
+"formatter": "compact",
+"settings": "long",
+"locale": "ja",
+"value": "35357670",
+"expected": "3536万",
+"source": "components/decimal/src/compact_formatter.rs:67"
+},
+{
+"formatter": "compact",
+"settings": "long",
+"locale": "bn",
+"value": "35357670",
+"expected": "৩.৫ কোটি",
+"source": "components/decimal/src/compact_formatter.rs:71"
+},
+{
+"formatter": "compact",
+"settings": "long",
+"locale": "fr",
+"value": "1000",
+"expected": "mille",
+"source": "components/decimal/src/compact_formatter.rs:75"
+},
+{
+"formatter": "compact",
+"settings": "short",
+"locale": "sv",
+"value": "1234",
+"expected": "1,2 tn",
+"source": "components/decimal/src/compact_formatter.rs:105"
+},
+{
+"formatter": "compact",
+"settings": "long",
+"locale": "sv",
+"value": "1234",
+"expected": "1,2 tusen",
+"source": "components/decimal/src/compact_formatter.rs:190"
+},
+{
+"formatter": "compact",
+"settings": "short",
+"locale": "en",
+"value": "0",
+"expected": "0",
+"source": "components/decimal/src/compact_formatter.rs:275"
+},
+{
+"formatter": "compact",
+"settings": "short",
+"locale": "en",
+"value": "2",
+"expected": "2",
+"source": "components/decimal/src/compact_formatter.rs:276"
+},
+{
+"formatter": "compact",
+"settings": "short",
+"locale": "en",
+"value": "843",
+"expected": "843",
+"source": "components/decimal/src/compact_formatter.rs:277"
+},
+{
+"formatter": "compact",
+"settings": "short",
+"locale": "en",
+"value": "2207",
+"expected": "2.2K",
+"source": "components/decimal/src/compact_formatter.rs:278"
+},
+{
+"formatter": "compact",
+"settings": "short",
+"locale": "en",
+"value": "15127",
+"expected": "15K",
+"source": "components/decimal/src/compact_formatter.rs:279"
+},
+{
+"formatter": "compact",
+"settings": "short",
+"locale": "en",
+"value": "3010349",
+"expected": "3M",
+"source": "components/decimal/src/compact_formatter.rs:280"
+},
+{
+"formatter": "compact",
+"settings": "short",
+"locale": "en",
+"value": "-13132",
+"expected": "-13K",
+"source": "components/decimal/src/compact_formatter.rs:281"
+},
+{
+"formatter": "compact",
+"settings": "short",
+"locale": "en",
+"value": "+2500",
+"expected": "+2.5K",
+"source": "components/decimal/src/compact_formatter.rs:288"
+},
+{
+"formatter": "compact",
+"settings": "short",
+"locale": "en",
+"value": "999499.99",
+"expected": "999K",
+"source": "components/decimal/src/compact_formatter.rs:306"
+},
+{
+"formatter": "compact",
+"settings": "short",
+"locale": "en",
+"value": "999500.00",
+"expected": "1M",
+"source": "components/decimal/src/compact_formatter.rs:310"
+},
+{
+"formatter": "compact",
+"settings": "short",
+"locale": "en",
+"value": "1650",
+"expected": "1.6K",
+"source": "components/decimal/src/compact_formatter.rs:314"
+},
+{
+"formatter": "compact",
+"settings": "short",
+"locale": "en",
+"value": "1750",
+"expected": "1.8K",
+"source": "components/decimal/src/compact_formatter.rs:318"
+},
+{
+"formatter": "compact",
+"settings": "short",
+"locale": "en",
+"value": "1950",
+"expected": "2K",
+"source": "components/decimal/src/compact_formatter.rs:320"
+},
+{
+"formatter": "compact",
+"settings": "short",
+"locale": "en",
+"value": "-1172700",
+"expected": "-1.2M",
+"source": "components/decimal/src/compact_formatter.rs:323"
+},
+{
+"formatter": "compact",
+"settings": "short",
+"locale": "en",
+"value": "0.2222",
+"expected": "0.22",
+"source": "components/decimal/src/compact_formatter.rs:327"
+},
+{
+"formatter": "compact",
+"settings": "short",
+"locale": "en",
+"value": "999499.99",
+"expected": "999K",
+"source": "components/decimal/src/compact_formatter.rs:348"
+},
+{
+"formatter": "compact",
+"settings": "short",
+"locale": "en",
+"value": "1000000000000000",
+"expected": "1000T",
+"source": "components/decimal/src/compact_formatter.rs:658"
+},
+{
+"formatter": "compact",
+"settings": "short",
+"locale": "en",
+"value": "10000000000000000",
+"expected": "10,000T",
+"source": "components/decimal/src/compact_formatter.rs:659"
+},
+{
+"formatter": "compact",
+"settings": "short grouping=always",
+"locale": "en",
+"value": "1000000000000000",
+"expected": "1,000T",
+"source": "components/decimal/src/compact_formatter.rs:664"
+},
+{
+"formatter": "compact",
+"settings": "short grouping=always",
+"locale": "en",
+"value": "10000000000000000",
+"expected": "10,000T",
+"source": "components/decimal/src/compact_formatter.rs:665"
+},
+{
+"formatter": "compact",
+"settings": "short grouping=never",
+"locale": "en",
+"value": "1000000000000000",
+"expected": "1000T",
+"source": "components/decimal/src/compact_formatter.rs:670"
+},
+{
+"formatter": "compact",
+"settings": "short grouping=never",
+"locale": "en",
+"value": "10000000000000000",
+"expected": "10000T",
+"source": "components/decimal/src/compact_formatter.rs:671"
+},
+{
+"formatter": "compact",
+"settings": "long",
+"locale": "en",
+"value": "1000000000000000",
+"expected": "1000 trillion",
+"source": "components/decimal/src/compact_formatter.rs:676"
+},
+{
+"formatter": "compact",
+"settings": "long",
+"locale": "en",
+"value": "10000000000000000",
+"expected": "10,000 trillion",
+"source": "components/decimal/src/compact_formatter.rs:677"
+},
+{
+"formatter": "compact",
+"settings": "long grouping=always",
+"locale": "en",
+"value": "1000000000000000",
+"expected": "1,000 trillion",
+"source": "components/decimal/src/compact_formatter.rs:682"
+},
+{
+"formatter": "compact",
+"settings": "long grouping=always",
+"locale": "en",
+"value": "10000000000000000",
+"expected": "10,000 trillion",
+"source": "components/decimal/src/compact_formatter.rs:683"
+},
+{
+"formatter": "compact",
+"settings": "long grouping=never",
+"locale": "en",
+"value": "1000000000000000",
+"expected": "1000 trillion",
+"source": "components/decimal/src/compact_formatter.rs:688"
+},
+{
+"formatter": "compact",
+"settings": "long grouping=never",
+"locale": "en",
+"value": "10000000000000000",
+"expected": "10000 trillion",
+"source": "components/decimal/src/compact_formatter.rs:689"
+},
+{
+"formatter": "compact",
+"settings": "short",
+"locale": "ar",
+"value": "3000000",
+"expected": "3 مليون",
+"source": "components/decimal/src/compact_formatter.rs:743"
+},
+{
+"formatter": "compact",
+"settings": "short",
+"locale": "lo",
+"value": "12345",
+"expected": "12 ພັນ",
+"source": "components/decimal/src/compact_formatter.rs:759"
+},
+{
+"formatter": "compact",
+"settings": "short",
+"locale": "lo-u-nu-laoo",
+"value": "12345",
+"expected": "໑໒ພັນ",
+"source": "components/decimal/src/compact_formatter.rs:760"
+},
+{
+"formatter": "relative",
+"settings": "long second always",
+"locale": "en",
+"value": "-10",
+"expected": "10 seconds ago",
+"source": "components/experimental/tests/relativetime/tests.rs:53"
+},
+{
+"formatter": "relative",
+"settings": "long second always",
+"locale": "en",
+"value": "-2",
+"expected": "2 seconds ago",
+"source": "components/experimental/tests/relativetime/tests.rs:54"
+},
+{
+"formatter": "relative",
+"settings": "long second always",
+"locale": "en",
+"value": "-1",
+"expected": "1 second ago",
+"source": "components/experimental/tests/relativetime/tests.rs:55"
+},
+{
+"formatter": "relative",
+"settings": "long second always",
+"locale": "en",
+"value": "0",
+"expected": "in 0 seconds",
+"source": "components/experimental/tests/relativetime/tests.rs:56"
+},
+{
+"formatter": "relative",
+"settings": "long second always",
+"locale": "en",
+"value": "1",
+"expected": "in 1 second",
+"source": "components/experimental/tests/relativetime/tests.rs:57"
+},
+{
+"formatter": "relative",
+"settings": "long second always",
+"locale": "en",
+"value": "2",
+"expected": "in 2 seconds",
+"source": "components/experimental/tests/relativetime/tests.rs:58"
+},
+{
+"formatter": "relative",
+"settings": "long second always",
+"locale": "en",
+"value": "10",
+"expected": "in 10 seconds",
+"source": "components/experimental/tests/relativetime/tests.rs:59"
+},
+{
+"formatter": "relative",
+"settings": "long second always",
+"locale": "ar-EG",
+"value": "-10",
+"expected": "قبل ١٠ ثوانِ",
+"source": "components/experimental/tests/relativetime/tests.rs:62"
+},
+{
+"formatter": "relative",
+"settings": "long second always",
+"locale": "ar-EG",
+"value": "-2",
+"expected": "قبل ثانيتين",
+"source": "components/experimental/tests/relativetime/tests.rs:63"
+},
+{
+"formatter": "relative",
+"settings": "long second always",
+"locale": "ar-EG",
+"value": "-1",
+"expected": "قبل ثانية واحدة",
+"source": "components/experimental/tests/relativetime/tests.rs:64"
+},
+{
+"formatter": "relative",
+"settings": "long second always",
+"locale": "ar-EG",
+"value": "0",
+"expected": "خلال ٠ ثانية",
+"source": "components/experimental/tests/relativetime/tests.rs:65"
+},
+{
+"formatter": "relative",
+"settings": "long second always",
+"locale": "ar-EG",
+"value": "1",
+"expected": "خلال ثانية واحدة",
+"source": "components/experimental/tests/relativetime/tests.rs:66"
+},
+{
+"formatter": "relative",
+"settings": "long second always",
+"locale": "ar-EG",
+"value": "2",
+"expected": "خلال ثانيتين",
+"source": "components/experimental/tests/relativetime/tests.rs:67"
+},
+{
+"formatter": "relative",
+"settings": "long second always",
+"locale": "ar-EG",
+"value": "10",
+"expected": "خلال ١٠ ثوانٍ",
+"source": "components/experimental/tests/relativetime/tests.rs:68"
+},
+{
+"formatter": "relative",
+"settings": "long second auto",
+"locale": "en",
+"value": "-10",
+"expected": "10 seconds ago",
+"source": "components/experimental/tests/relativetime/tests.rs:76"
+},
+{
+"formatter": "relative",
+"settings": "long second auto",
+"locale": "en",
+"value": "-2",
+"expected": "2 seconds ago",
+"source": "components/experimental/tests/relativetime/tests.rs:77"
+},
+{
+"formatter": "relative",
+"settings": "long second auto",
+"locale": "en",
+"value": "-1",
+"expected": "1 second ago",
+"source": "components/experimental/tests/relativetime/tests.rs:78"
+},
+{
+"formatter": "relative",
+"settings": "long second auto",
+"locale": "en",
+"value": "0",
+"expected": "now",
+"source": "components/experimental/tests/relativetime/tests.rs:79"
+},
+{
+"formatter": "relative",
+"settings": "long second auto",
+"locale": "en",
+"value": "1",
+"expected": "in 1 second",
+"source": "components/experimental/tests/relativetime/tests.rs:80"
+},
+{
+"formatter": "relative",
+"settings": "long second auto",
+"locale": "en",
+"value": "2",
+"expected": "in 2 seconds",
+"source": "components/experimental/tests/relativetime/tests.rs:81"
+},
+{
+"formatter": "relative",
+"settings": "long second auto",
+"locale": "en",
+"value": "10",
+"expected": "in 10 seconds",
+"source": "components/experimental/tests/relativetime/tests.rs:82"
+},
+{
+"formatter": "relative",
+"settings": "long second auto",
+"locale": "ar-EG",
+"value": "-10",
+"expected": "قبل ١٠ ثوانِ",
+"source": "components/experimental/tests/relativetime/tests.rs:85"
+},
+{
+"formatter": "relative",
+"settings": "long second auto",
+"locale": "ar-EG",
+"value": "-2",
+"expected": "قبل ثانيتين",
+"source": "components/experimental/tests/relativetime/tests.rs:86"
+},
+{
+"formatter": "relative",
+"settings": "long second auto",
+"locale": "ar-EG",
+"value": "-1",
+"expected": "قبل ثانية واحدة",
+"source": "components/experimental/tests/relativetime/tests.rs:87"
+},
+{
+"formatter": "relative",
+"settings": "long second auto",
+"locale": "ar-EG",
+"value": "0",
+"expected": "الآن",
+"source": "components/experimental/tests/relativetime/tests.rs:88"
+},
+{
+"formatter": "relative",
+"settings": "long second auto",
+"locale": "ar-EG",
+"value": "1",
+"expected": "خلال ثانية واحدة",
+"source": "components/experimental/tests/relativetime/tests.rs:89"
+},
+{
+"formatter": "relative",
+"settings": "long second auto",
+"locale": "ar-EG",
+"value": "2",
+"expected": "خلال ثانيتين",
+"source": "components/experimental/tests/relativetime/tests.rs:90"
+},
+{
+"formatter": "relative",
+"settings": "long second auto",
+"locale": "ar-EG",
+"value": "10",
+"expected": "خلال ١٠ ثوانٍ",
+"source": "components/experimental/tests/relativetime/tests.rs:91"
+},
+{
+"formatter": "relative",
+"settings": "long minute always",
+"locale": "en",
+"value": "-10",
+"expected": "10 minutes ago",
+"source": "components/experimental/tests/relativetime/tests.rs:99"
+},
+{
+"formatter": "relative",
+"settings": "long minute always",
+"locale": "en",
+"value": "-2",
+"expected": "2 minutes ago",
+"source": "components/experimental/tests/relativetime/tests.rs:100"
+},
+{
+"formatter": "relative",
+"settings": "long minute always",
+"locale": "en",
+"value": "-1",
+"expected": "1 minute ago",
+"source": "components/experimental/tests/relativetime/tests.rs:101"
+},
+{
+"formatter": "relative",
+"settings": "long minute always",
+"locale": "en",
+"value": "0",
+"expected": "in 0 minutes",
+"source": "components/experimental/tests/relativetime/tests.rs:102"
+},
+{
+"formatter": "relative",
+"settings": "long minute always",
+"locale": "en",
+"value": "1",
+"expected": "in 1 minute",
+"source": "components/experimental/tests/relativetime/tests.rs:103"
+},
+{
+"formatter": "relative",
+"settings": "long minute always",
+"locale": "en",
+"value": "2",
+"expected": "in 2 minutes",
+"source": "components/experimental/tests/relativetime/tests.rs:104"
+},
+{
+"formatter": "relative",
+"settings": "long minute always",
+"locale": "en",
+"value": "10",
+"expected": "in 10 minutes",
+"source": "components/experimental/tests/relativetime/tests.rs:105"
+},
+{
+"formatter": "relative",
+"settings": "long minute always",
+"locale": "ar-EG",
+"value": "-10",
+"expected": "قبل ١٠ دقائق",
+"source": "components/experimental/tests/relativetime/tests.rs:108"
+},
+{
+"formatter": "relative",
+"settings": "long minute always",
+"locale": "ar-EG",
+"value": "-2",
+"expected": "قبل دقيقتين",
+"source": "components/experimental/tests/relativetime/tests.rs:109"
+},
+{
+"formatter": "relative",
+"settings": "long minute always",
+"locale": "ar-EG",
+"value": "-1",
+"expected": "قبل دقيقة واحدة",
+"source": "components/experimental/tests/relativetime/tests.rs:110"
+},
+{
+"formatter": "relative",
+"settings": "long minute always",
+"locale": "ar-EG",
+"value": "0",
+"expected": "خلال ٠ دقيقة",
+"source": "components/experimental/tests/relativetime/tests.rs:111"
+},
+{
+"formatter": "relative",
+"settings": "long minute always",
+"locale": "ar-EG",
+"value": "1",
+"expected": "خلال دقيقة واحدة",
+"source": "components/experimental/tests/relativetime/tests.rs:112"
+},
+{
+"formatter": "relative",
+"settings": "long minute always",
+"locale": "ar-EG",
+"value": "2",
+"expected": "خلال دقيقتين",
+"source": "components/experimental/tests/relativetime/tests.rs:113"
+},
+{
+"formatter": "relative",
+"settings": "long minute always",
+"locale": "ar-EG",
+"value": "10",
+"expected": "خلال ١٠ دقائق",
+"source": "components/experimental/tests/relativetime/tests.rs:114"
+},
+{
+"formatter": "relative",
+"settings": "long minute auto",
+"locale": "en",
+"value": "-10",
+"expected": "10 minutes ago",
+"source": "components/experimental/tests/relativetime/tests.rs:122"
+},
+{
+"formatter": "relative",
+"settings": "long minute auto",
+"locale": "en",
+"value": "-2",
+"expected": "2 minutes ago",
+"source": "components/experimental/tests/relativetime/tests.rs:123"
+},
+{
+"formatter": "relative",
+"settings": "long minute auto",
+"locale": "en",
+"value": "-1",
+"expected": "1 minute ago",
+"source": "components/experimental/tests/relativetime/tests.rs:124"
+},
+{
+"formatter": "relative",
+"settings": "long minute auto",
+"locale": "en",
+"value": "0",
+"expected": "this minute",
+"source": "components/experimental/tests/relativetime/tests.rs:125"
+},
+{
+"formatter": "relative",
+"settings": "long minute auto",
+"locale": "en",
+"value": "1",
+"expected": "in 1 minute",
+"source": "components/experimental/tests/relativetime/tests.rs:126"
+},
+{
+"formatter": "relative",
+"settings": "long minute auto",
+"locale": "en",
+"value": "2",
+"expected": "in 2 minutes",
+"source": "components/experimental/tests/relativetime/tests.rs:127"
+},
+{
+"formatter": "relative",
+"settings": "long minute auto",
+"locale": "en",
+"value": "10",
+"expected": "in 10 minutes",
+"source": "components/experimental/tests/relativetime/tests.rs:128"
+},
+{
+"formatter": "relative",
+"settings": "long minute auto",
+"locale": "ar-EG",
+"value": "-10",
+"expected": "قبل ١٠ دقائق",
+"source": "components/experimental/tests/relativetime/tests.rs:131"
+},
+{
+"formatter": "relative",
+"settings": "long minute auto",
+"locale": "ar-EG",
+"value": "-2",
+"expected": "قبل دقيقتين",
+"source": "components/experimental/tests/relativetime/tests.rs:132"
+},
+{
+"formatter": "relative",
+"settings": "long minute auto",
+"locale": "ar-EG",
+"value": "-1",
+"expected": "قبل دقيقة واحدة",
+"source": "components/experimental/tests/relativetime/tests.rs:133"
+},
+{
+"formatter": "relative",
+"settings": "long minute auto",
+"locale": "ar-EG",
+"value": "0",
+"expected": "هذه الدقيقة",
+"source": "components/experimental/tests/relativetime/tests.rs:134"
+},
+{
+"formatter": "relative",
+"settings": "long minute auto",
+"locale": "ar-EG",
+"value": "1",
+"expected": "خلال دقيقة واحدة",
+"source": "components/experimental/tests/relativetime/tests.rs:135"
+},
+{
+"formatter": "relative",
+"settings": "long minute auto",
+"locale": "ar-EG",
+"value": "2",
+"expected": "خلال دقيقتين",
+"source": "components/experimental/tests/relativetime/tests.rs:136"
+},
+{
+"formatter": "relative",
+"settings": "long minute auto",
+"locale": "ar-EG",
+"value": "10",
+"expected": "خلال ١٠ دقائق",
+"source": "components/experimental/tests/relativetime/tests.rs:137"
+},
+{
+"formatter": "relative",
+"settings": "long hour always",
+"locale": "en",
+"value": "-10",
+"expected": "10 hours ago",
+"source": "components/experimental/tests/relativetime/tests.rs:145"
+},
+{
+"formatter": "relative",
+"settings": "long hour always",
+"locale": "en",
+"value": "-2",
+"expected": "2 hours ago",
+"source": "components/experimental/tests/relativetime/tests.rs:146"
+},
+{
+"formatter": "relative",
+"settings": "long hour always",
+"locale": "en",
+"value": "-1",
+"expected": "1 hour ago",
+"source": "components/experimental/tests/relativetime/tests.rs:147"
+},
+{
+"formatter": "relative",
+"settings": "long hour always",
+"locale": "en",
+"value": "0",
+"expected": "in 0 hours",
+"source": "components/experimental/tests/relativetime/tests.rs:148"
+},
+{
+"formatter": "relative",
+"settings": "long hour always",
+"locale": "en",
+"value": "1",
+"expected": "in 1 hour",
+"source": "components/experimental/tests/relativetime/tests.rs:149"
+},
+{
+"formatter": "relative",
+"settings": "long hour always",
+"locale": "en",
+"value": "2",
+"expected": "in 2 hours",
+"source": "components/experimental/tests/relativetime/tests.rs:150"
+},
+{
+"formatter": "relative",
+"settings": "long hour always",
+"locale": "en",
+"value": "10",
+"expected": "in 10 hours",
+"source": "components/experimental/tests/relativetime/tests.rs:151"
+},
+{
+"formatter": "relative",
+"settings": "long hour always",
+"locale": "ar-EG",
+"value": "-10",
+"expected": "قبل ١٠ ساعات",
+"source": "components/experimental/tests/relativetime/tests.rs:154"
+},
+{
+"formatter": "relative",
+"settings": "long hour always",
+"locale": "ar-EG",
+"value": "-2",
+"expected": "قبل ساعتين",
+"source": "components/experimental/tests/relativetime/tests.rs:155"
+},
+{
+"formatter": "relative",
+"settings": "long hour always",
+"locale": "ar-EG",
+"value": "-1",
+"expected": "قبل ساعة واحدة",
+"source": "components/experimental/tests/relativetime/tests.rs:156"
+},
+{
+"formatter": "relative",
+"settings": "long hour always",
+"locale": "ar-EG",
+"value": "0",
+"expected": "خلال ٠ ساعة",
+"source": "components/experimental/tests/relativetime/tests.rs:157"
+},
+{
+"formatter": "relative",
+"settings": "long hour always",
+"locale": "ar-EG",
+"value": "1",
+"expected": "خلال ساعة واحدة",
+"source": "components/experimental/tests/relativetime/tests.rs:158"
+},
+{
+"formatter": "relative",
+"settings": "long hour always",
+"locale": "ar-EG",
+"value": "2",
+"expected": "خلال ساعتين",
+"source": "components/experimental/tests/relativetime/tests.rs:159"
+},
+{
+"formatter": "relative",
+"settings": "long hour always",
+"locale": "ar-EG",
+"value": "10",
+"expected": "خلال ١٠ ساعات",
+"source": "components/experimental/tests/relativetime/tests.rs:160"
+},
+{
+"formatter": "relative",
+"settings": "long hour auto",
+"locale": "en",
+"value": "-10",
+"expected": "10 hours ago",
+"source": "components/experimental/tests/relativetime/tests.rs:168"
+},
+{
+"formatter": "relative",
+"settings": "long hour auto",
+"locale": "en",
+"value": "-2",
+"expected": "2 hours ago",
+"source": "components/experimental/tests/relativetime/tests.rs:169"
+},
+{
+"formatter": "relative",
+"settings": "long hour auto",
+"locale": "en",
+"value": "-1",
+"expected": "1 hour ago",
+"source": "components/experimental/tests/relativetime/tests.rs:170"
+},
+{
+"formatter": "relative",
+"settings": "long hour auto",
+"locale": "en",
+"value": "0",
+"expected": "this hour",
+"source": "components/experimental/tests/relativetime/tests.rs:171"
+},
+{
+"formatter": "relative",
+"settings": "long hour auto",
+"locale": "en",
+"value": "1",
+"expected": "in 1 hour",
+"source": "components/experimental/tests/relativetime/tests.rs:172"
+},
+{
+"formatter": "relative",
+"settings": "long hour auto",
+"locale": "en",
+"value": "2",
+"expected": "in 2 hours",
+"source": "components/experimental/tests/relativetime/tests.rs:173"
+},
+{
+"formatter": "relative",
+"settings": "long hour auto",
+"locale": "en",
+"value": "10",
+"expected": "in 10 hours",
+"source": "components/experimental/tests/relativetime/tests.rs:174"
+},
+{
+"formatter": "relative",
+"settings": "long hour auto",
+"locale": "ar-EG",
+"value": "-10",
+"expected": "قبل ١٠ ساعات",
+"source": "components/experimental/tests/relativetime/tests.rs:177"
+},
+{
+"formatter": "relative",
+"settings": "long hour auto",
+"locale": "ar-EG",
+"value": "-2",
+"expected": "قبل ساعتين",
+"source": "components/experimental/tests/relativetime/tests.rs:178"
+},
+{
+"formatter": "relative",
+"settings": "long hour auto",
+"locale": "ar-EG",
+"value": "-1",
+"expected": "قبل ساعة واحدة",
+"source": "components/experimental/tests/relativetime/tests.rs:179"
+},
+{
+"formatter": "relative",
+"settings": "long hour auto",
+"locale": "ar-EG",
+"value": "0",
+"expected": "الساعة الحالية",
+"source": "components/experimental/tests/relativetime/tests.rs:180"
+},
+{
+"formatter": "relative",
+"settings": "long hour auto",
+"locale": "ar-EG",
+"value": "1",
+"expected": "خلال ساعة واحدة",
+"source": "components/experimental/tests/relativetime/tests.rs:181"
+},
+{
+"formatter": "relative",
+"settings": "long hour auto",
+"locale": "ar-EG",
+"value": "2",
+"expected": "خلال ساعتين",
+"source": "components/experimental/tests/relativetime/tests.rs:182"
+},
+{
+"formatter": "relative",
+"settings": "long hour auto",
+"locale": "ar-EG",
+"value": "10",
+"expected": "خلال ١٠ ساعات",
+"source": "components/experimental/tests/relativetime/tests.rs:183"
+},
+{
+"formatter": "relative",
+"settings": "long day always",
+"locale": "en",
+"value": "-10",
+"expected": "10 days ago",
+"source": "components/experimental/tests/relativetime/tests.rs:191"
+},
+{
+"formatter": "relative",
+"settings": "long day always",
+"locale": "en",
+"value": "-2",
+"expected": "2 days ago",
+"source": "components/experimental/tests/relativetime/tests.rs:192"
+},
+{
+"formatter": "relative",
+"settings": "long day always",
+"locale": "en",
+"value": "-1",
+"expected": "1 day ago",
+"source": "components/experimental/tests/relativetime/tests.rs:193"
+},
+{
+"formatter": "relative",
+"settings": "long day always",
+"locale": "en",
+"value": "0",
+"expected": "in 0 days",
+"source": "components/experimental/tests/relativetime/tests.rs:194"
+},
+{
+"formatter": "relative",
+"settings": "long day always",
+"locale": "en",
+"value": "1",
+"expected": "in 1 day",
+"source": "components/experimental/tests/relativetime/tests.rs:195"
+},
+{
+"formatter": "relative",
+"settings": "long day always",
+"locale": "en",
+"value": "2",
+"expected": "in 2 days",
+"source": "components/experimental/tests/relativetime/tests.rs:196"
+},
+{
+"formatter": "relative",
+"settings": "long day always",
+"locale": "en",
+"value": "10",
+"expected": "in 10 days",
+"source": "components/experimental/tests/relativetime/tests.rs:197"
+},
+{
+"formatter": "relative",
+"settings": "long day always",
+"locale": "ar-EG",
+"value": "-10",
+"expected": "قبل ١٠ أيام",
+"source": "components/experimental/tests/relativetime/tests.rs:200"
+},
+{
+"formatter": "relative",
+"settings": "long day always",
+"locale": "ar-EG",
+"value": "-2",
+"expected": "قبل يومين",
+"source": "components/experimental/tests/relativetime/tests.rs:201"
+},
+{
+"formatter": "relative",
+"settings": "long day always",
+"locale": "ar-EG",
+"value": "-1",
+"expected": "قبل يوم واحد",
+"source": "components/experimental/tests/relativetime/tests.rs:202"
+},
+{
+"formatter": "relative",
+"settings": "long day always",
+"locale": "ar-EG",
+"value": "0",
+"expected": "خلال ٠ يوم",
+"source": "components/experimental/tests/relativetime/tests.rs:203"
+},
+{
+"formatter": "relative",
+"settings": "long day always",
+"locale": "ar-EG",
+"value": "1",
+"expected": "خلال يوم واحد",
+"source": "components/experimental/tests/relativetime/tests.rs:204"
+},
+{
+"formatter": "relative",
+"settings": "long day always",
+"locale": "ar-EG",
+"value": "2",
+"expected": "خلال يومين",
+"source": "components/experimental/tests/relativetime/tests.rs:205"
+},
+{
+"formatter": "relative",
+"settings": "long day always",
+"locale": "ar-EG",
+"value": "10",
+"expected": "خلال ١٠ أيام",
+"source": "components/experimental/tests/relativetime/tests.rs:206"
+},
+{
+"formatter": "relative",
+"settings": "long day auto",
+"locale": "en",
+"value": "-10",
+"expected": "10 days ago",
+"source": "components/experimental/tests/relativetime/tests.rs:214"
+},
+{
+"formatter": "relative",
+"settings": "long day auto",
+"locale": "en",
+"value": "-2",
+"expected": "2 days ago",
+"source": "components/experimental/tests/relativetime/tests.rs:215"
+},
+{
+"formatter": "relative",
+"settings": "long day auto",
+"locale": "en",
+"value": "-1",
+"expected": "yesterday",
+"source": "components/experimental/tests/relativetime/tests.rs:216"
+},
+{
+"formatter": "relative",
+"settings": "long day auto",
+"locale": "en",
+"value": "0",
+"expected": "today",
+"source": "components/experimental/tests/relativetime/tests.rs:217"
+},
+{
+"formatter": "relative",
+"settings": "long day auto",
+"locale": "en",
+"value": "1",
+"expected": "tomorrow",
+"source": "components/experimental/tests/relativetime/tests.rs:218"
+},
+{
+"formatter": "relative",
+"settings": "long day auto",
+"locale": "en",
+"value": "2",
+"expected": "in 2 days",
+"source": "components/experimental/tests/relativetime/tests.rs:219"
+},
+{
+"formatter": "relative",
+"settings": "long day auto",
+"locale": "en",
+"value": "10",
+"expected": "in 10 days",
+"source": "components/experimental/tests/relativetime/tests.rs:220"
+},
+{
+"formatter": "relative",
+"settings": "long day auto",
+"locale": "ar-EG",
+"value": "-10",
+"expected": "قبل ١٠ أيام",
+"source": "components/experimental/tests/relativetime/tests.rs:223"
+},
+{
+"formatter": "relative",
+"settings": "long day auto",
+"locale": "ar-EG",
+"value": "-2",
+"expected": "أول أمس",
+"source": "components/experimental/tests/relativetime/tests.rs:224"
+},
+{
+"formatter": "relative",
+"settings": "long day auto",
+"locale": "ar-EG",
+"value": "-1",
+"expected": "أمس",
+"source": "components/experimental/tests/relativetime/tests.rs:225"
+},
+{
+"formatter": "relative",
+"settings": "long day auto",
+"locale": "ar-EG",
+"value": "0",
+"expected": "اليوم",
+"source": "components/experimental/tests/relativetime/tests.rs:226"
+},
+{
+"formatter": "relative",
+"settings": "long day auto",
+"locale": "ar-EG",
+"value": "1",
+"expected": "غدًا",
+"source": "components/experimental/tests/relativetime/tests.rs:227"
+},
+{
+"formatter": "relative",
+"settings": "long day auto",
+"locale": "ar-EG",
+"value": "2",
+"expected": "بعد الغد",
+"source": "components/experimental/tests/relativetime/tests.rs:228"
+},
+{
+"formatter": "relative",
+"settings": "long day auto",
+"locale": "ar-EG",
+"value": "10",
+"expected": "خلال ١٠ أيام",
+"source": "components/experimental/tests/relativetime/tests.rs:229"
+},
+{
+"formatter": "relative",
+"settings": "long week always",
+"locale": "en",
+"value": "-10",
+"expected": "10 weeks ago",
+"source": "components/experimental/tests/relativetime/tests.rs:237"
+},
+{
+"formatter": "relative",
+"settings": "long week always",
+"locale": "en",
+"value": "-2",
+"expected": "2 weeks ago",
+"source": "components/experimental/tests/relativetime/tests.rs:238"
+},
+{
+"formatter": "relative",
+"settings": "long week always",
+"locale": "en",
+"value": "-1",
+"expected": "1 week ago",
+"source": "components/experimental/tests/relativetime/tests.rs:239"
+},
+{
+"formatter": "relative",
+"settings": "long week always",
+"locale": "en",
+"value": "0",
+"expected": "in 0 weeks",
+"source": "components/experimental/tests/relativetime/tests.rs:240"
+},
+{
+"formatter": "relative",
+"settings": "long week always",
+"locale": "en",
+"value": "1",
+"expected": "in 1 week",
+"source": "components/experimental/tests/relativetime/tests.rs:241"
+},
+{
+"formatter": "relative",
+"settings": "long week always",
+"locale": "en",
+"value": "2",
+"expected": "in 2 weeks",
+"source": "components/experimental/tests/relativetime/tests.rs:242"
+},
+{
+"formatter": "relative",
+"settings": "long week always",
+"locale": "en",
+"value": "10",
+"expected": "in 10 weeks",
+"source": "components/experimental/tests/relativetime/tests.rs:243"
+},
+{
+"formatter": "relative",
+"settings": "long week always",
+"locale": "ar-EG",
+"value": "-10",
+"expected": "قبل ١٠ أسابيع",
+"source": "components/experimental/tests/relativetime/tests.rs:246"
+},
+{
+"formatter": "relative",
+"settings": "long week always",
+"locale": "ar-EG",
+"value": "-2",
+"expected": "قبل أسبوعين",
+"source": "components/experimental/tests/relativetime/tests.rs:247"
+},
+{
+"formatter": "relative",
+"settings": "long week always",
+"locale": "ar-EG",
+"value": "-1",
+"expected": "قبل أسبوع واحد",
+"source": "components/experimental/tests/relativetime/tests.rs:248"
+},
+{
+"formatter": "relative",
+"settings": "long week always",
+"locale": "ar-EG",
+"value": "0",
+"expected": "خلال ٠ أسبوع",
+"source": "components/experimental/tests/relativetime/tests.rs:249"
+},
+{
+"formatter": "relative",
+"settings": "long week always",
+"locale": "ar-EG",
+"value": "1",
+"expected": "خلال أسبوع واحد",
+"source": "components/experimental/tests/relativetime/tests.rs:250"
+},
+{
+"formatter": "relative",
+"settings": "long week always",
+"locale": "ar-EG",
+"value": "2",
+"expected": "خلال أسبوعين",
+"source": "components/experimental/tests/relativetime/tests.rs:251"
+},
+{
+"formatter": "relative",
+"settings": "long week always",
+"locale": "ar-EG",
+"value": "10",
+"expected": "خلال ١٠ أسابيع",
+"source": "components/experimental/tests/relativetime/tests.rs:252"
+},
+{
+"formatter": "relative",
+"settings": "long week auto",
+"locale": "en",
+"value": "-10",
+"expected": "10 weeks ago",
+"source": "components/experimental/tests/relativetime/tests.rs:260"
+},
+{
+"formatter": "relative",
+"settings": "long week auto",
+"locale": "en",
+"value": "-2",
+"expected": "2 weeks ago",
+"source": "components/experimental/tests/relativetime/tests.rs:261"
+},
+{
+"formatter": "relative",
+"settings": "long week auto",
+"locale": "en",
+"value": "-1",
+"expected": "last week",
+"source": "components/experimental/tests/relativetime/tests.rs:262"
+},
+{
+"formatter": "relative",
+"settings": "long week auto",
+"locale": "en",
+"value": "0",
+"expected": "this week",
+"source": "components/experimental/tests/relativetime/tests.rs:263"
+},
+{
+"formatter": "relative",
+"settings": "long week auto",
+"locale": "en",
+"value": "1",
+"expected": "next week",
+"source": "components/experimental/tests/relativetime/tests.rs:264"
+},
+{
+"formatter": "relative",
+"settings": "long week auto",
+"locale": "en",
+"value": "2",
+"expected": "in 2 weeks",
+"source": "components/experimental/tests/relativetime/tests.rs:265"
+},
+{
+"formatter": "relative",
+"settings": "long week auto",
+"locale": "en",
+"value": "10",
+"expected": "in 10 weeks",
+"source": "components/experimental/tests/relativetime/tests.rs:266"
+},
+{
+"formatter": "relative",
+"settings": "long week auto",
+"locale": "ar-EG",
+"value": "-10",
+"expected": "قبل ١٠ أسابيع",
+"source": "components/experimental/tests/relativetime/tests.rs:269"
+},
+{
+"formatter": "relative",
+"settings": "long week auto",
+"locale": "ar-EG",
+"value": "-2",
+"expected": "قبل أسبوعين",
+"source": "components/experimental/tests/relativetime/tests.rs:270"
+},
+{
+"formatter": "relative",
+"settings": "long week auto",
+"locale": "ar-EG",
+"value": "-1",
+"expected": "الأسبوع الماضي",
+"source": "components/experimental/tests/relativetime/tests.rs:271"
+},
+{
+"formatter": "relative",
+"settings": "long week auto",
+"locale": "ar-EG",
+"value": "0",
+"expected": "هذا الأسبوع",
+"source": "components/experimental/tests/relativetime/tests.rs:272"
+},
+{
+"formatter": "relative",
+"settings": "long week auto",
+"locale": "ar-EG",
+"value": "1",
+"expected": "الأسبوع القادم",
+"source": "components/experimental/tests/relativetime/tests.rs:273"
+},
+{
+"formatter": "relative",
+"settings": "long week auto",
+"locale": "ar-EG",
+"value": "2",
+"expected": "خلال أسبوعين",
+"source": "components/experimental/tests/relativetime/tests.rs:274"
+},
+{
+"formatter": "relative",
+"settings": "long week auto",
+"locale": "ar-EG",
+"value": "10",
+"expected": "خلال ١٠ أسابيع",
+"source": "components/experimental/tests/relativetime/tests.rs:275"
+},
+{
+"formatter": "relative",
+"settings": "long month always",
+"locale": "en",
+"value": "-10",
+"expected": "10 months ago",
+"source": "components/experimental/tests/relativetime/tests.rs:283"
+},
+{
+"formatter": "relative",
+"settings": "long month always",
+"locale": "en",
+"value": "-2",
+"expected": "2 months ago",
+"source": "components/experimental/tests/relativetime/tests.rs:284"
+},
+{
+"formatter": "relative",
+"settings": "long month always",
+"locale": "en",
+"value": "-1",
+"expected": "1 month ago",
+"source": "components/experimental/tests/relativetime/tests.rs:285"
+},
+{
+"formatter": "relative",
+"settings": "long month always",
+"locale": "en",
+"value": "0",
+"expected": "in 0 months",
+"source": "components/experimental/tests/relativetime/tests.rs:286"
+},
+{
+"formatter": "relative",
+"settings": "long month always",
+"locale": "en",
+"value": "1",
+"expected": "in 1 month",
+"source": "components/experimental/tests/relativetime/tests.rs:287"
+},
+{
+"formatter": "relative",
+"settings": "long month always",
+"locale": "en",
+"value": "2",
+"expected": "in 2 months",
+"source": "components/experimental/tests/relativetime/tests.rs:288"
+},
+{
+"formatter": "relative",
+"settings": "long month always",
+"locale": "en",
+"value": "10",
+"expected": "in 10 months",
+"source": "components/experimental/tests/relativetime/tests.rs:289"
+},
+{
+"formatter": "relative",
+"settings": "long month always",
+"locale": "ar-EG",
+"value": "-10",
+"expected": "قبل ١٠ أشهر",
+"source": "components/experimental/tests/relativetime/tests.rs:292"
+},
+{
+"formatter": "relative",
+"settings": "long month always",
+"locale": "ar-EG",
+"value": "-2",
+"expected": "قبل شهرين",
+"source": "components/experimental/tests/relativetime/tests.rs:293"
+},
+{
+"formatter": "relative",
+"settings": "long month always",
+"locale": "ar-EG",
+"value": "-1",
+"expected": "قبل شهر واحد",
+"source": "components/experimental/tests/relativetime/tests.rs:294"
+},
+{
+"formatter": "relative",
+"settings": "long month always",
+"locale": "ar-EG",
+"value": "0",
+"expected": "خلال ٠ شهر",
+"source": "components/experimental/tests/relativetime/tests.rs:295"
+},
+{
+"formatter": "relative",
+"settings": "long month always",
+"locale": "ar-EG",
+"value": "1",
+"expected": "خلال شهر واحد",
+"source": "components/experimental/tests/relativetime/tests.rs:296"
+},
+{
+"formatter": "relative",
+"settings": "long month always",
+"locale": "ar-EG",
+"value": "2",
+"expected": "خلال شهرين",
+"source": "components/experimental/tests/relativetime/tests.rs:297"
+},
+{
+"formatter": "relative",
+"settings": "long month always",
+"locale": "ar-EG",
+"value": "10",
+"expected": "خلال ١٠ أشهر",
+"source": "components/experimental/tests/relativetime/tests.rs:298"
+},
+{
+"formatter": "relative",
+"settings": "long month auto",
+"locale": "en",
+"value": "-10",
+"expected": "10 months ago",
+"source": "components/experimental/tests/relativetime/tests.rs:306"
+},
+{
+"formatter": "relative",
+"settings": "long month auto",
+"locale": "en",
+"value": "-2",
+"expected": "2 months ago",
+"source": "components/experimental/tests/relativetime/tests.rs:307"
+},
+{
+"formatter": "relative",
+"settings": "long month auto",
+"locale": "en",
+"value": "-1",
+"expected": "last month",
+"source": "components/experimental/tests/relativetime/tests.rs:308"
+},
+{
+"formatter": "relative",
+"settings": "long month auto",
+"locale": "en",
+"value": "0",
+"expected": "this month",
+"source": "components/experimental/tests/relativetime/tests.rs:309"
+},
+{
+"formatter": "relative",
+"settings": "long month auto",
+"locale": "en",
+"value": "1",
+"expected": "next month",
+"source": "components/experimental/tests/relativetime/tests.rs:310"
+},
+{
+"formatter": "relative",
+"settings": "long month auto",
+"locale": "en",
+"value": "2",
+"expected": "in 2 months",
+"source": "components/experimental/tests/relativetime/tests.rs:311"
+},
+{
+"formatter": "relative",
+"settings": "long month auto",
+"locale": "en",
+"value": "10",
+"expected": "in 10 months",
+"source": "components/experimental/tests/relativetime/tests.rs:312"
+},
+{
+"formatter": "relative",
+"settings": "long month auto",
+"locale": "ar-EG",
+"value": "-10",
+"expected": "قبل ١٠ أشهر",
+"source": "components/experimental/tests/relativetime/tests.rs:315"
+},
+{
+"formatter": "relative",
+"settings": "long month auto",
+"locale": "ar-EG",
+"value": "-2",
+"expected": "قبل شهرين",
+"source": "components/experimental/tests/relativetime/tests.rs:316"
+},
+{
+"formatter": "relative",
+"settings": "long month auto",
+"locale": "ar-EG",
+"value": "-1",
+"expected": "الشهر الماضي",
+"source": "components/experimental/tests/relativetime/tests.rs:317"
+},
+{
+"formatter": "relative",
+"settings": "long month auto",
+"locale": "ar-EG",
+"value": "0",
+"expected": "هذا الشهر",
+"source": "components/experimental/tests/relativetime/tests.rs:318"
+},
+{
+"formatter": "relative",
+"settings": "long month auto",
+"locale": "ar-EG",
+"value": "1",
+"expected": "الشهر القادم",
+"source": "components/experimental/tests/relativetime/tests.rs:319"
+},
+{
+"formatter": "relative",
+"settings": "long month auto",
+"locale": "ar-EG",
+"value": "2",
+"expected": "خلال شهرين",
+"source": "components/experimental/tests/relativetime/tests.rs:320"
+},
+{
+"formatter": "relative",
+"settings": "long month auto",
+"locale": "ar-EG",
+"value": "10",
+"expected": "خلال ١٠ أشهر",
+"source": "components/experimental/tests/relativetime/tests.rs:321"
+},
+{
+"formatter": "relative",
+"settings": "long quarter always",
+"locale": "en",
+"value": "-10",
+"expected": "10 quarters ago",
+"source": "components/experimental/tests/relativetime/tests.rs:329"
+},
+{
+"formatter": "relative",
+"settings": "long quarter always",
+"locale": "en",
+"value": "-2",
+"expected": "2 quarters ago",
+"source": "components/experimental/tests/relativetime/tests.rs:330"
+},
+{
+"formatter": "relative",
+"settings": "long quarter always",
+"locale": "en",
+"value": "-1",
+"expected": "1 quarter ago",
+"source": "components/experimental/tests/relativetime/tests.rs:331"
+},
+{
+"formatter": "relative",
+"settings": "long quarter always",
+"locale": "en",
+"value": "0",
+"expected": "in 0 quarters",
+"source": "components/experimental/tests/relativetime/tests.rs:332"
+},
+{
+"formatter": "relative",
+"settings": "long quarter always",
+"locale": "en",
+"value": "1",
+"expected": "in 1 quarter",
+"source": "components/experimental/tests/relativetime/tests.rs:333"
+},
+{
+"formatter": "relative",
+"settings": "long quarter always",
+"locale": "en",
+"value": "2",
+"expected": "in 2 quarters",
+"source": "components/experimental/tests/relativetime/tests.rs:334"
+},
+{
+"formatter": "relative",
+"settings": "long quarter always",
+"locale": "en",
+"value": "10",
+"expected": "in 10 quarters",
+"source": "components/experimental/tests/relativetime/tests.rs:335"
+},
+{
+"formatter": "relative",
+"settings": "long quarter always",
+"locale": "ar-EG",
+"value": "-10",
+"expected": "قبل ١٠ أرباع سنة",
+"source": "components/experimental/tests/relativetime/tests.rs:338"
+},
+{
+"formatter": "relative",
+"settings": "long quarter always",
+"locale": "ar-EG",
+"value": "-2",
+"expected": "قبل ربعي سنة",
+"source": "components/experimental/tests/relativetime/tests.rs:339"
+},
+{
+"formatter": "relative",
+"settings": "long quarter always",
+"locale": "ar-EG",
+"value": "-1",
+"expected": "قبل ربع سنة واحد",
+"source": "components/experimental/tests/relativetime/tests.rs:340"
+},
+{
+"formatter": "relative",
+"settings": "long quarter always",
+"locale": "ar-EG",
+"value": "0",
+"expected": "خلال ٠ ربع سنة",
+"source": "components/experimental/tests/relativetime/tests.rs:341"
+},
+{
+"formatter": "relative",
+"settings": "long quarter always",
+"locale": "ar-EG",
+"value": "1",
+"expected": "خلال ربع سنة واحد",
+"source": "components/experimental/tests/relativetime/tests.rs:342"
+},
+{
+"formatter": "relative",
+"settings": "long quarter always",
+"locale": "ar-EG",
+"value": "2",
+"expected": "خلال ربعي سنة",
+"source": "components/experimental/tests/relativetime/tests.rs:343"
+},
+{
+"formatter": "relative",
+"settings": "long quarter always",
+"locale": "ar-EG",
+"value": "10",
+"expected": "خلال ١٠ أرباع سنة",
+"source": "components/experimental/tests/relativetime/tests.rs:344"
+},
+{
+"formatter": "relative",
+"settings": "long quarter auto",
+"locale": "en",
+"value": "-10",
+"expected": "10 quarters ago",
+"source": "components/experimental/tests/relativetime/tests.rs:352"
+},
+{
+"formatter": "relative",
+"settings": "long quarter auto",
+"locale": "en",
+"value": "-2",
+"expected": "2 quarters ago",
+"source": "components/experimental/tests/relativetime/tests.rs:353"
+},
+{
+"formatter": "relative",
+"settings": "long quarter auto",
+"locale": "en",
+"value": "-1",
+"expected": "last quarter",
+"source": "components/experimental/tests/relativetime/tests.rs:354"
+},
+{
+"formatter": "relative",
+"settings": "long quarter auto",
+"locale": "en",
+"value": "0",
+"expected": "this quarter",
+"source": "components/experimental/tests/relativetime/tests.rs:355"
+},
+{
+"formatter": "relative",
+"settings": "long quarter auto",
+"locale": "en",
+"value": "1",
+"expected": "next quarter",
+"source": "components/experimental/tests/relativetime/tests.rs:356"
+},
+{
+"formatter": "relative",
+"settings": "long quarter auto",
+"locale": "en",
+"value": "2",
+"expected": "in 2 quarters",
+"source": "components/experimental/tests/relativetime/tests.rs:357"
+},
+{
+"formatter": "relative",
+"settings": "long quarter auto",
+"locale": "en",
+"value": "10",
+"expected": "in 10 quarters",
+"source": "components/experimental/tests/relativetime/tests.rs:358"
+},
+{
+"formatter": "relative",
+"settings": "long quarter auto",
+"locale": "ar-EG",
+"value": "-10",
+"expected": "قبل ١٠ أرباع سنة",
+"source": "components/experimental/tests/relativetime/tests.rs:361"
+},
+{
+"formatter": "relative",
+"settings": "long quarter auto",
+"locale": "ar-EG",
+"value": "-2",
+"expected": "قبل ربعي سنة",
+"source": "components/experimental/tests/relativetime/tests.rs:362"
+},
+{
+"formatter": "relative",
+"settings": "long quarter auto",
+"locale": "ar-EG",
+"value": "-1",
+"expected": "الربع الأخير",
+"source": "components/experimental/tests/relativetime/tests.rs:363"
+},
+{
+"formatter": "relative",
+"settings": "long quarter auto",
+"locale": "ar-EG",
+"value": "0",
+"expected": "هذا الربع",
+"source": "components/experimental/tests/relativetime/tests.rs:364"
+},
+{
+"formatter": "relative",
+"settings": "long quarter auto",
+"locale": "ar-EG",
+"value": "1",
+"expected": "الربع القادم",
+"source": "components/experimental/tests/relativetime/tests.rs:365"
+},
+{
+"formatter": "relative",
+"settings": "long quarter auto",
+"locale": "ar-EG",
+"value": "2",
+"expected": "خلال ربعي سنة",
+"source": "components/experimental/tests/relativetime/tests.rs:366"
+},
+{
+"formatter": "relative",
+"settings": "long quarter auto",
+"locale": "ar-EG",
+"value": "10",
+"expected": "خلال ١٠ أرباع سنة",
+"source": "components/experimental/tests/relativetime/tests.rs:367"
+},
+{
+"formatter": "relative",
+"settings": "long year always",
+"locale": "en",
+"value": "-10",
+"expected": "10 years ago",
+"source": "components/experimental/tests/relativetime/tests.rs:375"
+},
+{
+"formatter": "relative",
+"settings": "long year always",
+"locale": "en",
+"value": "-2",
+"expected": "2 years ago",
+"source": "components/experimental/tests/relativetime/tests.rs:376"
+},
+{
+"formatter": "relative",
+"settings": "long year always",
+"locale": "en",
+"value": "-1",
+"expected": "1 year ago",
+"source": "components/experimental/tests/relativetime/tests.rs:377"
+},
+{
+"formatter": "relative",
+"settings": "long year always",
+"locale": "en",
+"value": "0",
+"expected": "in 0 years",
+"source": "components/experimental/tests/relativetime/tests.rs:378"
+},
+{
+"formatter": "relative",
+"settings": "long year always",
+"locale": "en",
+"value": "1",
+"expected": "in 1 year",
+"source": "components/experimental/tests/relativetime/tests.rs:379"
+},
+{
+"formatter": "relative",
+"settings": "long year always",
+"locale": "en",
+"value": "2",
+"expected": "in 2 years",
+"source": "components/experimental/tests/relativetime/tests.rs:380"
+},
+{
+"formatter": "relative",
+"settings": "long year always",
+"locale": "en",
+"value": "10",
+"expected": "in 10 years",
+"source": "components/experimental/tests/relativetime/tests.rs:381"
+},
+{
+"formatter": "relative",
+"settings": "long year always",
+"locale": "ar-EG",
+"value": "-10",
+"expected": "قبل ١٠ سنوات",
+"source": "components/experimental/tests/relativetime/tests.rs:384"
+},
+{
+"formatter": "relative",
+"settings": "long year always",
+"locale": "ar-EG",
+"value": "-2",
+"expected": "قبل سنتين",
+"source": "components/experimental/tests/relativetime/tests.rs:385"
+},
+{
+"formatter": "relative",
+"settings": "long year always",
+"locale": "ar-EG",
+"value": "-1",
+"expected": "قبل سنة واحدة",
+"source": "components/experimental/tests/relativetime/tests.rs:386"
+},
+{
+"formatter": "relative",
+"settings": "long year always",
+"locale": "ar-EG",
+"value": "0",
+"expected": "خلال ٠ سنة",
+"source": "components/experimental/tests/relativetime/tests.rs:387"
+},
+{
+"formatter": "relative",
+"settings": "long year always",
+"locale": "ar-EG",
+"value": "1",
+"expected": "خلال سنة واحدة",
+"source": "components/experimental/tests/relativetime/tests.rs:388"
+},
+{
+"formatter": "relative",
+"settings": "long year always",
+"locale": "ar-EG",
+"value": "2",
+"expected": "خلال سنتين",
+"source": "components/experimental/tests/relativetime/tests.rs:389"
+},
+{
+"formatter": "relative",
+"settings": "long year always",
+"locale": "ar-EG",
+"value": "10",
+"expected": "خلال ١٠ سنوات",
+"source": "components/experimental/tests/relativetime/tests.rs:390"
+},
+{
+"formatter": "relative",
+"settings": "long year auto",
+"locale": "en",
+"value": "-10",
+"expected": "10 years ago",
+"source": "components/experimental/tests/relativetime/tests.rs:398"
+},
+{
+"formatter": "relative",
+"settings": "long year auto",
+"locale": "en",
+"value": "-2",
+"expected": "2 years ago",
+"source": "components/experimental/tests/relativetime/tests.rs:399"
+},
+{
+"formatter": "relative",
+"settings": "long year auto",
+"locale": "en",
+"value": "-1",
+"expected": "last year",
+"source": "components/experimental/tests/relativetime/tests.rs:400"
+},
+{
+"formatter": "relative",
+"settings": "long year auto",
+"locale": "en",
+"value": "0",
+"expected": "this year",
+"source": "components/experimental/tests/relativetime/tests.rs:401"
+},
+{
+"formatter": "relative",
+"settings": "long year auto",
+"locale": "en",
+"value": "1",
+"expected": "next year",
+"source": "components/experimental/tests/relativetime/tests.rs:402"
+},
+{
+"formatter": "relative",
+"settings": "long year auto",
+"locale": "en",
+"value": "2",
+"expected": "in 2 years",
+"source": "components/experimental/tests/relativetime/tests.rs:403"
+},
+{
+"formatter": "relative",
+"settings": "long year auto",
+"locale": "en",
+"value": "10",
+"expected": "in 10 years",
+"source": "components/experimental/tests/relativetime/tests.rs:404"
+},
+{
+"formatter": "relative",
+"settings": "long year auto",
+"locale": "ar-EG",
+"value": "-10",
+"expected": "قبل ١٠ سنوات",
+"source": "components/experimental/tests/relativetime/tests.rs:407"
+},
+{
+"formatter": "relative",
+"settings": "long year auto",
+"locale": "ar-EG",
+"value": "-2",
+"expected": "قبل سنتين",
+"source": "components/experimental/tests/relativetime/tests.rs:408"
+},
+{
+"formatter": "relative",
+"settings": "long year auto",
+"locale": "ar-EG",
+"value": "-1",
+"expected": "السنة الماضية",
+"source": "components/experimental/tests/relativetime/tests.rs:409"
+},
+{
+"formatter": "relative",
+"settings": "long year auto",
+"locale": "ar-EG",
+"value": "0",
+"expected": "السنة الحالية",
+"source": "components/experimental/tests/relativetime/tests.rs:410"
+},
+{
+"formatter": "relative",
+"settings": "long year auto",
+"locale": "ar-EG",
+"value": "1",
+"expected": "السنة القادمة",
+"source": "components/experimental/tests/relativetime/tests.rs:411"
+},
+{
+"formatter": "relative",
+"settings": "long year auto",
+"locale": "ar-EG",
+"value": "2",
+"expected": "خلال سنتين",
+"source": "components/experimental/tests/relativetime/tests.rs:412"
+},
+{
+"formatter": "relative",
+"settings": "long year auto",
+"locale": "ar-EG",
+"value": "10",
+"expected": "خلال ١٠ سنوات",
+"source": "components/experimental/tests/relativetime/tests.rs:413"
+},
+{
+"formatter": "relative",
+"settings": "short second always",
+"locale": "en",
+"value": "-10",
+"expected": "10 sec. ago",
+"source": "components/experimental/tests/relativetime/tests.rs:421"
+},
+{
+"formatter": "relative",
+"settings": "short second always",
+"locale": "en",
+"value": "-2",
+"expected": "2 sec. ago",
+"source": "components/experimental/tests/relativetime/tests.rs:422"
+},
+{
+"formatter": "relative",
+"settings": "short second always",
+"locale": "en",
+"value": "-1",
+"expected": "1 sec. ago",
+"source": "components/experimental/tests/relativetime/tests.rs:423"
+},
+{
+"formatter": "relative",
+"settings": "short second always",
+"locale": "en",
+"value": "0",
+"expected": "in 0 sec.",
+"source": "components/experimental/tests/relativetime/tests.rs:424"
+},
+{
+"formatter": "relative",
+"settings": "short second always",
+"locale": "en",
+"value": "1",
+"expected": "in 1 sec.",
+"source": "components/experimental/tests/relativetime/tests.rs:425"
+},
+{
+"formatter": "relative",
+"settings": "short second always",
+"locale": "en",
+"value": "2",
+"expected": "in 2 sec.",
+"source": "components/experimental/tests/relativetime/tests.rs:426"
+},
+{
+"formatter": "relative",
+"settings": "short second always",
+"locale": "en",
+"value": "10",
+"expected": "in 10 sec.",
+"source": "components/experimental/tests/relativetime/tests.rs:427"
+},
+{
+"formatter": "relative",
+"settings": "short second always",
+"locale": "ar-EG",
+"value": "-10",
+"expected": "قبل ١٠ ثوانٍ",
+"source": "components/experimental/tests/relativetime/tests.rs:430"
+},
+{
+"formatter": "relative",
+"settings": "short second always",
+"locale": "ar-EG",
+"value": "-2",
+"expected": "قبل ثانيتين",
+"source": "components/experimental/tests/relativetime/tests.rs:431"
+},
+{
+"formatter": "relative",
+"settings": "short second always",
+"locale": "ar-EG",
+"value": "-1",
+"expected": "قبل ثانية واحدة",
+"source": "components/experimental/tests/relativetime/tests.rs:432"
+},
+{
+"formatter": "relative",
+"settings": "short second always",
+"locale": "ar-EG",
+"value": "0",
+"expected": "خلال ٠ ثانية",
+"source": "components/experimental/tests/relativetime/tests.rs:433"
+},
+{
+"formatter": "relative",
+"settings": "short second always",
+"locale": "ar-EG",
+"value": "1",
+"expected": "خلال ثانية واحدة",
+"source": "components/experimental/tests/relativetime/tests.rs:434"
+},
+{
+"formatter": "relative",
+"settings": "short second always",
+"locale": "ar-EG",
+"value": "2",
+"expected": "خلال ثانيتين",
+"source": "components/experimental/tests/relativetime/tests.rs:435"
+},
+{
+"formatter": "relative",
+"settings": "short second always",
+"locale": "ar-EG",
+"value": "10",
+"expected": "خلال ١٠ ثوانٍ",
+"source": "components/experimental/tests/relativetime/tests.rs:436"
+},
+{
+"formatter": "relative",
+"settings": "short second auto",
+"locale": "en",
+"value": "-10",
+"expected": "10 sec. ago",
+"source": "components/experimental/tests/relativetime/tests.rs:444"
+},
+{
+"formatter": "relative",
+"settings": "short second auto",
+"locale": "en",
+"value": "-2",
+"expected": "2 sec. ago",
+"source": "components/experimental/tests/relativetime/tests.rs:445"
+},
+{
+"formatter": "relative",
+"settings": "short second auto",
+"locale": "en",
+"value": "-1",
+"expected": "1 sec. ago",
+"source": "components/experimental/tests/relativetime/tests.rs:446"
+},
+{
+"formatter": "relative",
+"settings": "short second auto",
+"locale": "en",
+"value": "0",
+"expected": "now",
+"source": "components/experimental/tests/relativetime/tests.rs:447"
+},
+{
+"formatter": "relative",
+"settings": "short second auto",
+"locale": "en",
+"value": "1",
+"expected": "in 1 sec.",
+"source": "components/experimental/tests/relativetime/tests.rs:448"
+},
+{
+"formatter": "relative",
+"settings": "short second auto",
+"locale": "en",
+"value": "2",
+"expected": "in 2 sec.",
+"source": "components/experimental/tests/relativetime/tests.rs:449"
+},
+{
+"formatter": "relative",
+"settings": "short second auto",
+"locale": "en",
+"value": "10",
+"expected": "in 10 sec.",
+"source": "components/experimental/tests/relativetime/tests.rs:450"
+},
+{
+"formatter": "relative",
+"settings": "short second auto",
+"locale": "ar-EG",
+"value": "-10",
+"expected": "قبل ١٠ ثوانٍ",
+"source": "components/experimental/tests/relativetime/tests.rs:453"
+},
+{
+"formatter": "relative",
+"settings": "short second auto",
+"locale": "ar-EG",
+"value": "-2",
+"expected": "قبل ثانيتين",
+"source": "components/experimental/tests/relativetime/tests.rs:454"
+},
+{
+"formatter": "relative",
+"settings": "short second auto",
+"locale": "ar-EG",
+"value": "-1",
+"expected": "قبل ثانية واحدة",
+"source": "components/experimental/tests/relativetime/tests.rs:455"
+},
+{
+"formatter": "relative",
+"settings": "short second auto",
+"locale": "ar-EG",
+"value": "0",
+"expected": "الآن",
+"source": "components/experimental/tests/relativetime/tests.rs:456"
+},
+{
+"formatter": "relative",
+"settings": "short second auto",
+"locale": "ar-EG",
+"value": "1",
+"expected": "خلال ثانية واحدة",
+"source": "components/experimental/tests/relativetime/tests.rs:457"
+},
+{
+"formatter": "relative",
+"settings": "short second auto",
+"locale": "ar-EG",
+"value": "2",
+"expected": "خلال ثانيتين",
+"source": "components/experimental/tests/relativetime/tests.rs:458"
+},
+{
+"formatter": "relative",
+"settings": "short second auto",
+"locale": "ar-EG",
+"value": "10",
+"expected": "خلال ١٠ ثوانٍ",
+"source": "components/experimental/tests/relativetime/tests.rs:459"
+},
+{
+"formatter": "relative",
+"settings": "short minute always",
+"locale": "en",
+"value": "-10",
+"expected": "10 min. ago",
+"source": "components/experimental/tests/relativetime/tests.rs:467"
+},
+{
+"formatter": "relative",
+"settings": "short minute always",
+"locale": "en",
+"value": "-2",
+"expected": "2 min. ago",
+"source": "components/experimental/tests/relativetime/tests.rs:468"
+},
+{
+"formatter": "relative",
+"settings": "short minute always",
+"locale": "en",
+"value": "-1",
+"expected": "1 min. ago",
+"source": "components/experimental/tests/relativetime/tests.rs:469"
+},
+{
+"formatter": "relative",
+"settings": "short minute always",
+"locale": "en",
+"value": "0",
+"expected": "in 0 min.",
+"source": "components/experimental/tests/relativetime/tests.rs:470"
+},
+{
+"formatter": "relative",
+"settings": "short minute always",
+"locale": "en",
+"value": "1",
+"expected": "in 1 min.",
+"source": "components/experimental/tests/relativetime/tests.rs:471"
+},
+{
+"formatter": "relative",
+"settings": "short minute always",
+"locale": "en",
+"value": "2",
+"expected": "in 2 min.",
+"source": "components/experimental/tests/relativetime/tests.rs:472"
+},
+{
+"formatter": "relative",
+"settings": "short minute always",
+"locale": "en",
+"value": "10",
+"expected": "in 10 min.",
+"source": "components/experimental/tests/relativetime/tests.rs:473"
+},
+{
+"formatter": "relative",
+"settings": "short minute always",
+"locale": "ar-EG",
+"value": "-10",
+"expected": "قبل ١٠ دقائق",
+"source": "components/experimental/tests/relativetime/tests.rs:476"
+},
+{
+"formatter": "relative",
+"settings": "short minute always",
+"locale": "ar-EG",
+"value": "-2",
+"expected": "قبل دقيقتين",
+"source": "components/experimental/tests/relativetime/tests.rs:477"
+},
+{
+"formatter": "relative",
+"settings": "short minute always",
+"locale": "ar-EG",
+"value": "-1",
+"expected": "قبل دقيقة واحدة",
+"source": "components/experimental/tests/relativetime/tests.rs:478"
+},
+{
+"formatter": "relative",
+"settings": "short minute always",
+"locale": "ar-EG",
+"value": "0",
+"expected": "خلال ٠ دقيقة",
+"source": "components/experimental/tests/relativetime/tests.rs:479"
+},
+{
+"formatter": "relative",
+"settings": "short minute always",
+"locale": "ar-EG",
+"value": "1",
+"expected": "خلال دقيقة واحدة",
+"source": "components/experimental/tests/relativetime/tests.rs:480"
+},
+{
+"formatter": "relative",
+"settings": "short minute always",
+"locale": "ar-EG",
+"value": "2",
+"expected": "خلال دقيقتين",
+"source": "components/experimental/tests/relativetime/tests.rs:481"
+},
+{
+"formatter": "relative",
+"settings": "short minute always",
+"locale": "ar-EG",
+"value": "10",
+"expected": "خلال ١٠ دقائق",
+"source": "components/experimental/tests/relativetime/tests.rs:482"
+},
+{
+"formatter": "relative",
+"settings": "short minute auto",
+"locale": "en",
+"value": "-10",
+"expected": "10 min. ago",
+"source": "components/experimental/tests/relativetime/tests.rs:490"
+},
+{
+"formatter": "relative",
+"settings": "short minute auto",
+"locale": "en",
+"value": "-2",
+"expected": "2 min. ago",
+"source": "components/experimental/tests/relativetime/tests.rs:491"
+},
+{
+"formatter": "relative",
+"settings": "short minute auto",
+"locale": "en",
+"value": "-1",
+"expected": "1 min. ago",
+"source": "components/experimental/tests/relativetime/tests.rs:492"
+},
+{
+"formatter": "relative",
+"settings": "short minute auto",
+"locale": "en",
+"value": "0",
+"expected": "this minute",
+"source": "components/experimental/tests/relativetime/tests.rs:493"
+},
+{
+"formatter": "relative",
+"settings": "short minute auto",
+"locale": "en",
+"value": "1",
+"expected": "in 1 min.",
+"source": "components/experimental/tests/relativetime/tests.rs:494"
+},
+{
+"formatter": "relative",
+"settings": "short minute auto",
+"locale": "en",
+"value": "2",
+"expected": "in 2 min.",
+"source": "components/experimental/tests/relativetime/tests.rs:495"
+},
+{
+"formatter": "relative",
+"settings": "short minute auto",
+"locale": "en",
+"value": "10",
+"expected": "in 10 min.",
+"source": "components/experimental/tests/relativetime/tests.rs:496"
+},
+{
+"formatter": "relative",
+"settings": "short minute auto",
+"locale": "ar-EG",
+"value": "-10",
+"expected": "قبل ١٠ دقائق",
+"source": "components/experimental/tests/relativetime/tests.rs:499"
+},
+{
+"formatter": "relative",
+"settings": "short minute auto",
+"locale": "ar-EG",
+"value": "-2",
+"expected": "قبل دقيقتين",
+"source": "components/experimental/tests/relativetime/tests.rs:500"
+},
+{
+"formatter": "relative",
+"settings": "short minute auto",
+"locale": "ar-EG",
+"value": "-1",
+"expected": "قبل دقيقة واحدة",
+"source": "components/experimental/tests/relativetime/tests.rs:501"
+},
+{
+"formatter": "relative",
+"settings": "short minute auto",
+"locale": "ar-EG",
+"value": "0",
+"expected": "هذه الدقيقة",
+"source": "components/experimental/tests/relativetime/tests.rs:502"
+},
+{
+"formatter": "relative",
+"settings": "short minute auto",
+"locale": "ar-EG",
+"value": "1",
+"expected": "خلال دقيقة واحدة",
+"source": "components/experimental/tests/relativetime/tests.rs:503"
+},
+{
+"formatter": "relative",
+"settings": "short minute auto",
+"locale": "ar-EG",
+"value": "2",
+"expected": "خلال دقيقتين",
+"source": "components/experimental/tests/relativetime/tests.rs:504"
+},
+{
+"formatter": "relative",
+"settings": "short minute auto",
+"locale": "ar-EG",
+"value": "10",
+"expected": "خلال ١٠ دقائق",
+"source": "components/experimental/tests/relativetime/tests.rs:505"
+},
+{
+"formatter": "relative",
+"settings": "short hour always",
+"locale": "en",
+"value": "-10",
+"expected": "10 hr. ago",
+"source": "components/experimental/tests/relativetime/tests.rs:513"
+},
+{
+"formatter": "relative",
+"settings": "short hour always",
+"locale": "en",
+"value": "-2",
+"expected": "2 hr. ago",
+"source": "components/experimental/tests/relativetime/tests.rs:514"
+},
+{
+"formatter": "relative",
+"settings": "short hour always",
+"locale": "en",
+"value": "-1",
+"expected": "1 hr. ago",
+"source": "components/experimental/tests/relativetime/tests.rs:515"
+},
+{
+"formatter": "relative",
+"settings": "short hour always",
+"locale": "en",
+"value": "0",
+"expected": "in 0 hr.",
+"source": "components/experimental/tests/relativetime/tests.rs:516"
+},
+{
+"formatter": "relative",
+"settings": "short hour always",
+"locale": "en",
+"value": "1",
+"expected": "in 1 hr.",
+"source": "components/experimental/tests/relativetime/tests.rs:517"
+},
+{
+"formatter": "relative",
+"settings": "short hour always",
+"locale": "en",
+"value": "2",
+"expected": "in 2 hr.",
+"source": "components/experimental/tests/relativetime/tests.rs:518"
+},
+{
+"formatter": "relative",
+"settings": "short hour always",
+"locale": "en",
+"value": "10",
+"expected": "in 10 hr.",
+"source": "components/experimental/tests/relativetime/tests.rs:519"
+},
+{
+"formatter": "relative",
+"settings": "short hour always",
+"locale": "ar-EG",
+"value": "-10",
+"expected": "قبل ١٠ ساعات",
+"source": "components/experimental/tests/relativetime/tests.rs:522"
+},
+{
+"formatter": "relative",
+"settings": "short hour always",
+"locale": "ar-EG",
+"value": "-2",
+"expected": "قبل ساعتين",
+"source": "components/experimental/tests/relativetime/tests.rs:523"
+},
+{
+"formatter": "relative",
+"settings": "short hour always",
+"locale": "ar-EG",
+"value": "-1",
+"expected": "قبل ساعة واحدة",
+"source": "components/experimental/tests/relativetime/tests.rs:524"
+},
+{
+"formatter": "relative",
+"settings": "short hour always",
+"locale": "ar-EG",
+"value": "0",
+"expected": "خلال ٠ ساعة",
+"source": "components/experimental/tests/relativetime/tests.rs:525"
+},
+{
+"formatter": "relative",
+"settings": "short hour always",
+"locale": "ar-EG",
+"value": "1",
+"expected": "خلال ساعة واحدة",
+"source": "components/experimental/tests/relativetime/tests.rs:526"
+},
+{
+"formatter": "relative",
+"settings": "short hour always",
+"locale": "ar-EG",
+"value": "2",
+"expected": "خلال ساعتين",
+"source": "components/experimental/tests/relativetime/tests.rs:527"
+},
+{
+"formatter": "relative",
+"settings": "short hour always",
+"locale": "ar-EG",
+"value": "10",
+"expected": "خلال ١٠ ساعات",
+"source": "components/experimental/tests/relativetime/tests.rs:528"
+},
+{
+"formatter": "relative",
+"settings": "short hour auto",
+"locale": "en",
+"value": "-10",
+"expected": "10 hr. ago",
+"source": "components/experimental/tests/relativetime/tests.rs:536"
+},
+{
+"formatter": "relative",
+"settings": "short hour auto",
+"locale": "en",
+"value": "-2",
+"expected": "2 hr. ago",
+"source": "components/experimental/tests/relativetime/tests.rs:537"
+},
+{
+"formatter": "relative",
+"settings": "short hour auto",
+"locale": "en",
+"value": "-1",
+"expected": "1 hr. ago",
+"source": "components/experimental/tests/relativetime/tests.rs:538"
+},
+{
+"formatter": "relative",
+"settings": "short hour auto",
+"locale": "en",
+"value": "0",
+"expected": "this hour",
+"source": "components/experimental/tests/relativetime/tests.rs:539"
+},
+{
+"formatter": "relative",
+"settings": "short hour auto",
+"locale": "en",
+"value": "1",
+"expected": "in 1 hr.",
+"source": "components/experimental/tests/relativetime/tests.rs:540"
+},
+{
+"formatter": "relative",
+"settings": "short hour auto",
+"locale": "en",
+"value": "2",
+"expected": "in 2 hr.",
+"source": "components/experimental/tests/relativetime/tests.rs:541"
+},
+{
+"formatter": "relative",
+"settings": "short hour auto",
+"locale": "en",
+"value": "10",
+"expected": "in 10 hr.",
+"source": "components/experimental/tests/relativetime/tests.rs:542"
+},
+{
+"formatter": "relative",
+"settings": "short hour auto",
+"locale": "ar-EG",
+"value": "-10",
+"expected": "قبل ١٠ ساعات",
+"source": "components/experimental/tests/relativetime/tests.rs:545"
+},
+{
+"formatter": "relative",
+"settings": "short hour auto",
+"locale": "ar-EG",
+"value": "-2",
+"expected": "قبل ساعتين",
+"source": "components/experimental/tests/relativetime/tests.rs:546"
+},
+{
+"formatter": "relative",
+"settings": "short hour auto",
+"locale": "ar-EG",
+"value": "-1",
+"expected": "قبل ساعة واحدة",
+"source": "components/experimental/tests/relativetime/tests.rs:547"
+},
+{
+"formatter": "relative",
+"settings": "short hour auto",
+"locale": "ar-EG",
+"value": "0",
+"expected": "الساعة الحالية",
+"source": "components/experimental/tests/relativetime/tests.rs:548"
+},
+{
+"formatter": "relative",
+"settings": "short hour auto",
+"locale": "ar-EG",
+"value": "1",
+"expected": "خلال ساعة واحدة",
+"source": "components/experimental/tests/relativetime/tests.rs:549"
+},
+{
+"formatter": "relative",
+"settings": "short hour auto",
+"locale": "ar-EG",
+"value": "2",
+"expected": "خلال ساعتين",
+"source": "components/experimental/tests/relativetime/tests.rs:550"
+},
+{
+"formatter": "relative",
+"settings": "short hour auto",
+"locale": "ar-EG",
+"value": "10",
+"expected": "خلال ١٠ ساعات",
+"source": "components/experimental/tests/relativetime/tests.rs:551"
+},
+{
+"formatter": "relative",
+"settings": "short day always",
+"locale": "en",
+"value": "-10",
+"expected": "10 days ago",
+"source": "components/experimental/tests/relativetime/tests.rs:559"
+},
+{
+"formatter": "relative",
+"settings": "short day always",
+"locale": "en",
+"value": "-2",
+"expected": "2 days ago",
+"source": "components/experimental/tests/relativetime/tests.rs:560"
+},
+{
+"formatter": "relative",
+"settings": "short day always",
+"locale": "en",
+"value": "-1",
+"expected": "1 day ago",
+"source": "components/experimental/tests/relativetime/tests.rs:561"
+},
+{
+"formatter": "relative",
+"settings": "short day always",
+"locale": "en",
+"value": "0",
+"expected": "in 0 days",
+"source": "components/experimental/tests/relativetime/tests.rs:562"
+},
+{
+"formatter": "relative",
+"settings": "short day always",
+"locale": "en",
+"value": "1",
+"expected": "in 1 day",
+"source": "components/experimental/tests/relativetime/tests.rs:563"
+},
+{
+"formatter": "relative",
+"settings": "short day always",
+"locale": "en",
+"value": "2",
+"expected": "in 2 days",
+"source": "components/experimental/tests/relativetime/tests.rs:564"
+},
+{
+"formatter": "relative",
+"settings": "short day always",
+"locale": "en",
+"value": "10",
+"expected": "in 10 days",
+"source": "components/experimental/tests/relativetime/tests.rs:565"
+},
+{
+"formatter": "relative",
+"settings": "short day always",
+"locale": "ar-EG",
+"value": "-10",
+"expected": "قبل ١٠ أيام",
+"source": "components/experimental/tests/relativetime/tests.rs:568"
+},
+{
+"formatter": "relative",
+"settings": "short day always",
+"locale": "ar-EG",
+"value": "-2",
+"expected": "قبل يومين",
+"source": "components/experimental/tests/relativetime/tests.rs:569"
+},
+{
+"formatter": "relative",
+"settings": "short day always",
+"locale": "ar-EG",
+"value": "-1",
+"expected": "قبل يوم واحد",
+"source": "components/experimental/tests/relativetime/tests.rs:570"
+},
+{
+"formatter": "relative",
+"settings": "short day always",
+"locale": "ar-EG",
+"value": "0",
+"expected": "خلال ٠ يوم",
+"source": "components/experimental/tests/relativetime/tests.rs:571"
+},
+{
+"formatter": "relative",
+"settings": "short day always",
+"locale": "ar-EG",
+"value": "1",
+"expected": "خلال يوم واحد",
+"source": "components/experimental/tests/relativetime/tests.rs:572"
+},
+{
+"formatter": "relative",
+"settings": "short day always",
+"locale": "ar-EG",
+"value": "2",
+"expected": "خلال يومين",
+"source": "components/experimental/tests/relativetime/tests.rs:573"
+},
+{
+"formatter": "relative",
+"settings": "short day always",
+"locale": "ar-EG",
+"value": "10",
+"expected": "خلال ١٠ أيام",
+"source": "components/experimental/tests/relativetime/tests.rs:574"
+},
+{
+"formatter": "relative",
+"settings": "short day auto",
+"locale": "en",
+"value": "-10",
+"expected": "10 days ago",
+"source": "components/experimental/tests/relativetime/tests.rs:582"
+},
+{
+"formatter": "relative",
+"settings": "short day auto",
+"locale": "en",
+"value": "-2",
+"expected": "2 days ago",
+"source": "components/experimental/tests/relativetime/tests.rs:583"
+},
+{
+"formatter": "relative",
+"settings": "short day auto",
+"locale": "en",
+"value": "-1",
+"expected": "yesterday",
+"source": "components/experimental/tests/relativetime/tests.rs:584"
+},
+{
+"formatter": "relative",
+"settings": "short day auto",
+"locale": "en",
+"value": "0",
+"expected": "today",
+"source": "components/experimental/tests/relativetime/tests.rs:585"
+},
+{
+"formatter": "relative",
+"settings": "short day auto",
+"locale": "en",
+"value": "1",
+"expected": "tomorrow",
+"source": "components/experimental/tests/relativetime/tests.rs:586"
+},
+{
+"formatter": "relative",
+"settings": "short day auto",
+"locale": "en",
+"value": "2",
+"expected": "in 2 days",
+"source": "components/experimental/tests/relativetime/tests.rs:587"
+},
+{
+"formatter": "relative",
+"settings": "short day auto",
+"locale": "en",
+"value": "10",
+"expected": "in 10 days",
+"source": "components/experimental/tests/relativetime/tests.rs:588"
+},
+{
+"formatter": "relative",
+"settings": "short day auto",
+"locale": "ar-EG",
+"value": "-10",
+"expected": "قبل ١٠ أيام",
+"source": "components/experimental/tests/relativetime/tests.rs:591"
+},
+{
+"formatter": "relative",
+"settings": "short day auto",
+"locale": "ar-EG",
+"value": "-2",
+"expected": "أول أمس",
+"source": "components/experimental/tests/relativetime/tests.rs:592"
+},
+{
+"formatter": "relative",
+"settings": "short day auto",
+"locale": "ar-EG",
+"value": "-1",
+"expected": "أمس",
+"source": "components/experimental/tests/relativetime/tests.rs:593"
+},
+{
+"formatter": "relative",
+"settings": "short day auto",
+"locale": "ar-EG",
+"value": "0",
+"expected": "اليوم",
+"source": "components/experimental/tests/relativetime/tests.rs:594"
+},
+{
+"formatter": "relative",
+"settings": "short day auto",
+"locale": "ar-EG",
+"value": "1",
+"expected": "غدًا",
+"source": "components/experimental/tests/relativetime/tests.rs:595"
+},
+{
+"formatter": "relative",
+"settings": "short day auto",
+"locale": "ar-EG",
+"value": "2",
+"expected": "بعد الغد",
+"source": "components/experimental/tests/relativetime/tests.rs:596"
+},
+{
+"formatter": "relative",
+"settings": "short day auto",
+"locale": "ar-EG",
+"value": "10",
+"expected": "خلال ١٠ أيام",
+"source": "components/experimental/tests/relativetime/tests.rs:597"
+},
+{
+"formatter": "relative",
+"settings": "short week always",
+"locale": "en",
+"value": "-10",
+"expected": "10 wk. ago",
+"source": "components/experimental/tests/relativetime/tests.rs:605"
+},
+{
+"formatter": "relative",
+"settings": "short week always",
+"locale": "en",
+"value": "-2",
+"expected": "2 wk. ago",
+"source": "components/experimental/tests/relativetime/tests.rs:606"
+},
+{
+"formatter": "relative",
+"settings": "short week always",
+"locale": "en",
+"value": "-1",
+"expected": "1 wk. ago",
+"source": "components/experimental/tests/relativetime/tests.rs:607"
+},
+{
+"formatter": "relative",
+"settings": "short week always",
+"locale": "en",
+"value": "0",
+"expected": "in 0 wk.",
+"source": "components/experimental/tests/relativetime/tests.rs:608"
+},
+{
+"formatter": "relative",
+"settings": "short week always",
+"locale": "en",
+"value": "1",
+"expected": "in 1 wk.",
+"source": "components/experimental/tests/relativetime/tests.rs:609"
+},
+{
+"formatter": "relative",
+"settings": "short week always",
+"locale": "en",
+"value": "2",
+"expected": "in 2 wk.",
+"source": "components/experimental/tests/relativetime/tests.rs:610"
+},
+{
+"formatter": "relative",
+"settings": "short week always",
+"locale": "en",
+"value": "10",
+"expected": "in 10 wk.",
+"source": "components/experimental/tests/relativetime/tests.rs:611"
+},
+{
+"formatter": "relative",
+"settings": "short week always",
+"locale": "ar-EG",
+"value": "-10",
+"expected": "قبل ١٠ أسابيع",
+"source": "components/experimental/tests/relativetime/tests.rs:614"
+},
+{
+"formatter": "relative",
+"settings": "short week always",
+"locale": "ar-EG",
+"value": "-2",
+"expected": "قبل أسبوعين",
+"source": "components/experimental/tests/relativetime/tests.rs:615"
+},
+{
+"formatter": "relative",
+"settings": "short week always",
+"locale": "ar-EG",
+"value": "-1",
+"expected": "قبل أسبوع واحد",
+"source": "components/experimental/tests/relativetime/tests.rs:616"
+},
+{
+"formatter": "relative",
+"settings": "short week always",
+"locale": "ar-EG",
+"value": "0",
+"expected": "خلال ٠ أسبوع",
+"source": "components/experimental/tests/relativetime/tests.rs:617"
+},
+{
+"formatter": "relative",
+"settings": "short week always",
+"locale": "ar-EG",
+"value": "1",
+"expected": "خلال أسبوع واحد",
+"source": "components/experimental/tests/relativetime/tests.rs:618"
+},
+{
+"formatter": "relative",
+"settings": "short week always",
+"locale": "ar-EG",
+"value": "2",
+"expected": "خلال ٢ أسبوعين",
+"source": "components/experimental/tests/relativetime/tests.rs:619"
+},
+{
+"formatter": "relative",
+"settings": "short week always",
+"locale": "ar-EG",
+"value": "10",
+"expected": "خلال ١٠ أسابيع",
+"source": "components/experimental/tests/relativetime/tests.rs:620"
+},
+{
+"formatter": "relative",
+"settings": "short week auto",
+"locale": "en",
+"value": "-10",
+"expected": "10 wk. ago",
+"source": "components/experimental/tests/relativetime/tests.rs:628"
+},
+{
+"formatter": "relative",
+"settings": "short week auto",
+"locale": "en",
+"value": "-2",
+"expected": "2 wk. ago",
+"source": "components/experimental/tests/relativetime/tests.rs:629"
+},
+{
+"formatter": "relative",
+"settings": "short week auto",
+"locale": "en",
+"value": "-1",
+"expected": "last wk.",
+"source": "components/experimental/tests/relativetime/tests.rs:630"
+},
+{
+"formatter": "relative",
+"settings": "short week auto",
+"locale": "en",
+"value": "0",
+"expected": "this wk.",
+"source": "components/experimental/tests/relativetime/tests.rs:631"
+},
+{
+"formatter": "relative",
+"settings": "short week auto",
+"locale": "en",
+"value": "1",
+"expected": "next wk.",
+"source": "components/experimental/tests/relativetime/tests.rs:632"
+},
+{
+"formatter": "relative",
+"settings": "short week auto",
+"locale": "en",
+"value": "2",
+"expected": "in 2 wk.",
+"source": "components/experimental/tests/relativetime/tests.rs:633"
+},
+{
+"formatter": "relative",
+"settings": "short week auto",
+"locale": "en",
+"value": "10",
+"expected": "in 10 wk.",
+"source": "components/experimental/tests/relativetime/tests.rs:634"
+},
+{
+"formatter": "relative",
+"settings": "short week auto",
+"locale": "ar-EG",
+"value": "-10",
+"expected": "قبل ١٠ أسابيع",
+"source": "components/experimental/tests/relativetime/tests.rs:637"
+},
+{
+"formatter": "relative",
+"settings": "short week auto",
+"locale": "ar-EG",
+"value": "-2",
+"expected": "قبل أسبوعين",
+"source": "components/experimental/tests/relativetime/tests.rs:638"
+},
+{
+"formatter": "relative",
+"settings": "short week auto",
+"locale": "ar-EG",
+"value": "-1",
+"expected": "الأسبوع الماضي",
+"source": "components/experimental/tests/relativetime/tests.rs:639"
+},
+{
+"formatter": "relative",
+"settings": "short week auto",
+"locale": "ar-EG",
+"value": "0",
+"expected": "هذا الأسبوع",
+"source": "components/experimental/tests/relativetime/tests.rs:640"
+},
+{
+"formatter": "relative",
+"settings": "short week auto",
+"locale": "ar-EG",
+"value": "1",
+"expected": "الأسبوع القادم",
+"source": "components/experimental/tests/relativetime/tests.rs:641"
+},
+{
+"formatter": "relative",
+"settings": "short week auto",
+"locale": "ar-EG",
+"value": "2",
+"expected": "خلال ٢ أسبوعين",
+"source": "components/experimental/tests/relativetime/tests.rs:642"
+},
+{
+"formatter": "relative",
+"settings": "short week auto",
+"locale": "ar-EG",
+"value": "10",
+"expected": "خلال ١٠ أسابيع",
+"source": "components/experimental/tests/relativetime/tests.rs:643"
+},
+{
+"formatter": "relative",
+"settings": "short month always",
+"locale": "en",
+"value": "-10",
+"expected": "10 mo. ago",
+"source": "components/experimental/tests/relativetime/tests.rs:651"
+},
+{
+"formatter": "relative",
+"settings": "short month always",
+"locale": "en",
+"value": "-2",
+"expected": "2 mo. ago",
+"source": "components/experimental/tests/relativetime/tests.rs:652"
+},
+{
+"formatter": "relative",
+"settings": "short month always",
+"locale": "en",
+"value": "-1",
+"expected": "1 mo. ago",
+"source": "components/experimental/tests/relativetime/tests.rs:653"
+},
+{
+"formatter": "relative",
+"settings": "short month always",
+"locale": "en",
+"value": "0",
+"expected": "in 0 mo.",
+"source": "components/experimental/tests/relativetime/tests.rs:654"
+},
+{
+"formatter": "relative",
+"settings": "short month always",
+"locale": "en",
+"value": "1",
+"expected": "in 1 mo.",
+"source": "components/experimental/tests/relativetime/tests.rs:655"
+},
+{
+"formatter": "relative",
+"settings": "short month always",
+"locale": "en",
+"value": "2",
+"expected": "in 2 mo.",
+"source": "components/experimental/tests/relativetime/tests.rs:656"
+},
+{
+"formatter": "relative",
+"settings": "short month always",
+"locale": "en",
+"value": "10",
+"expected": "in 10 mo.",
+"source": "components/experimental/tests/relativetime/tests.rs:657"
+},
+{
+"formatter": "relative",
+"settings": "short month always",
+"locale": "ar-EG",
+"value": "-10",
+"expected": "خلال ١٠ أشهر",
+"source": "components/experimental/tests/relativetime/tests.rs:660"
+},
+{
+"formatter": "relative",
+"settings": "short month always",
+"locale": "ar-EG",
+"value": "-2",
+"expected": "قبل شهرين",
+"source": "components/experimental/tests/relativetime/tests.rs:661"
+},
+{
+"formatter": "relative",
+"settings": "short month always",
+"locale": "ar-EG",
+"value": "-1",
+"expected": "قبل شهر واحد",
+"source": "components/experimental/tests/relativetime/tests.rs:662"
+},
+{
+"formatter": "relative",
+"settings": "short month always",
+"locale": "ar-EG",
+"value": "0",
+"expected": "خلال ٠ شهر",
+"source": "components/experimental/tests/relativetime/tests.rs:663"
+},
+{
+"formatter": "relative",
+"settings": "short month always",
+"locale": "ar-EG",
+"value": "1",
+"expected": "خلال شهر واحد",
+"source": "components/experimental/tests/relativetime/tests.rs:664"
+},
+{
+"formatter": "relative",
+"settings": "short month always",
+"locale": "ar-EG",
+"value": "2",
+"expected": "خلال شهرين",
+"source": "components/experimental/tests/relativetime/tests.rs:665"
+},
+{
+"formatter": "relative",
+"settings": "short month always",
+"locale": "ar-EG",
+"value": "10",
+"expected": "خلال ١٠ أشهر",
+"source": "components/experimental/tests/relativetime/tests.rs:666"
+},
+{
+"formatter": "relative",
+"settings": "short month auto",
+"locale": "en",
+"value": "-10",
+"expected": "10 mo. ago",
+"source": "components/experimental/tests/relativetime/tests.rs:674"
+},
+{
+"formatter": "relative",
+"settings": "short month auto",
+"locale": "en",
+"value": "-2",
+"expected": "2 mo. ago",
+"source": "components/experimental/tests/relativetime/tests.rs:675"
+},
+{
+"formatter": "relative",
+"settings": "short month auto",
+"locale": "en",
+"value": "-1",
+"expected": "last mo.",
+"source": "components/experimental/tests/relativetime/tests.rs:676"
+},
+{
+"formatter": "relative",
+"settings": "short month auto",
+"locale": "en",
+"value": "0",
+"expected": "this mo.",
+"source": "components/experimental/tests/relativetime/tests.rs:677"
+},
+{
+"formatter": "relative",
+"settings": "short month auto",
+"locale": "en",
+"value": "1",
+"expected": "next mo.",
+"source": "components/experimental/tests/relativetime/tests.rs:678"
+},
+{
+"formatter": "relative",
+"settings": "short month auto",
+"locale": "en",
+"value": "2",
+"expected": "in 2 mo.",
+"source": "components/experimental/tests/relativetime/tests.rs:679"
+},
+{
+"formatter": "relative",
+"settings": "short month auto",
+"locale": "en",
+"value": "10",
+"expected": "in 10 mo.",
+"source": "components/experimental/tests/relativetime/tests.rs:680"
+},
+{
+"formatter": "relative",
+"settings": "short month auto",
+"locale": "ar-EG",
+"value": "-10",
+"expected": "خلال ١٠ أشهر",
+"source": "components/experimental/tests/relativetime/tests.rs:683"
+},
+{
+"formatter": "relative",
+"settings": "short month auto",
+"locale": "ar-EG",
+"value": "-2",
+"expected": "قبل شهرين",
+"source": "components/experimental/tests/relativetime/tests.rs:684"
+},
+{
+"formatter": "relative",
+"settings": "short month auto",
+"locale": "ar-EG",
+"value": "-1",
+"expected": "الشهر الماضي",
+"source": "components/experimental/tests/relativetime/tests.rs:685"
+},
+{
+"formatter": "relative",
+"settings": "short month auto",
+"locale": "ar-EG",
+"value": "0",
+"expected": "هذا الشهر",
+"source": "components/experimental/tests/relativetime/tests.rs:686"
+},
+{
+"formatter": "relative",
+"settings": "short month auto",
+"locale": "ar-EG",
+"value": "1",
+"expected": "الشهر القادم",
+"source": "components/experimental/tests/relativetime/tests.rs:687"
+},
+{
+"formatter": "relative",
+"settings": "short month auto",
+"locale": "ar-EG",
+"value": "2",
+"expected": "خلال شهرين",
+"source": "components/experimental/tests/relativetime/tests.rs:688"
+},
+{
+"formatter": "relative",
+"settings": "short month auto",
+"locale": "ar-EG",
+"value": "10",
+"expected": "خلال ١٠ أشهر",
+"source": "components/experimental/tests/relativetime/tests.rs:689"
+},
+{
+"formatter": "relative",
+"settings": "short quarter always",
+"locale": "en",
+"value": "-10",
+"expected": "10 qtrs. ago",
+"source": "components/experimental/tests/relativetime/tests.rs:697"
+},
+{
+"formatter": "relative",
+"settings": "short quarter always",
+"locale": "en",
+"value": "-2",
+"expected": "2 qtrs. ago",
+"source": "components/experimental/tests/relativetime/tests.rs:698"
+},
+{
+"formatter": "relative",
+"settings": "short quarter always",
+"locale": "en",
+"value": "-1",
+"expected": "1 qtr. ago",
+"source": "components/experimental/tests/relativetime/tests.rs:699"
+},
+{
+"formatter": "relative",
+"settings": "short quarter always",
+"locale": "en",
+"value": "0",
+"expected": "in 0 qtrs.",
+"source": "components/experimental/tests/relativetime/tests.rs:700"
+},
+{
+"formatter": "relative",
+"settings": "short quarter always",
+"locale": "en",
+"value": "1",
+"expected": "in 1 qtr.",
+"source": "components/experimental/tests/relativetime/tests.rs:701"
+},
+{
+"formatter": "relative",
+"settings": "short quarter always",
+"locale": "en",
+"value": "2",
+"expected": "in 2 qtrs.",
+"source": "components/experimental/tests/relativetime/tests.rs:702"
+},
+{
+"formatter": "relative",
+"settings": "short quarter always",
+"locale": "en",
+"value": "10",
+"expected": "in 10 qtrs.",
+"source": "components/experimental/tests/relativetime/tests.rs:703"
+},
+{
+"formatter": "relative",
+"settings": "short quarter always",
+"locale": "ar-EG",
+"value": "-10",
+"expected": "قبل ١٠ أرباع سنة",
+"source": "components/experimental/tests/relativetime/tests.rs:706"
+},
+{
+"formatter": "relative",
+"settings": "short quarter always",
+"locale": "ar-EG",
+"value": "-2",
+"expected": "قبل ربعي سنة",
+"source": "components/experimental/tests/relativetime/tests.rs:707"
+},
+{
+"formatter": "relative",
+"settings": "short quarter always",
+"locale": "ar-EG",
+"value": "-1",
+"expected": "قبل ربع سنة واحد",
+"source": "components/experimental/tests/relativetime/tests.rs:708"
+},
+{
+"formatter": "relative",
+"settings": "short quarter always",
+"locale": "ar-EG",
+"value": "0",
+"expected": "خلال ٠ ربع سنة",
+"source": "components/experimental/tests/relativetime/tests.rs:709"
+},
+{
+"formatter": "relative",
+"settings": "short quarter always",
+"locale": "ar-EG",
+"value": "1",
+"expected": "خلال ربع سنة واحد",
+"source": "components/experimental/tests/relativetime/tests.rs:710"
+},
+{
+"formatter": "relative",
+"settings": "short quarter always",
+"locale": "ar-EG",
+"value": "2",
+"expected": "خلال ربعي سنة",
+"source": "components/experimental/tests/relativetime/tests.rs:711"
+},
+{
+"formatter": "relative",
+"settings": "short quarter always",
+"locale": "ar-EG",
+"value": "10",
+"expected": "خلال ١٠ أرباع سنة",
+"source": "components/experimental/tests/relativetime/tests.rs:712"
+},
+{
+"formatter": "relative",
+"settings": "short quarter auto",
+"locale": "en",
+"value": "-10",
+"expected": "10 qtrs. ago",
+"source": "components/experimental/tests/relativetime/tests.rs:720"
+},
+{
+"formatter": "relative",
+"settings": "short quarter auto",
+"locale": "en",
+"value": "-2",
+"expected": "2 qtrs. ago",
+"source": "components/experimental/tests/relativetime/tests.rs:721"
+},
+{
+"formatter": "relative",
+"settings": "short quarter auto",
+"locale": "en",
+"value": "-1",
+"expected": "last qtr.",
+"source": "components/experimental/tests/relativetime/tests.rs:722"
+},
+{
+"formatter": "relative",
+"settings": "short quarter auto",
+"locale": "en",
+"value": "0",
+"expected": "this qtr.",
+"source": "components/experimental/tests/relativetime/tests.rs:723"
+},
+{
+"formatter": "relative",
+"settings": "short quarter auto",
+"locale": "en",
+"value": "1",
+"expected": "next qtr.",
+"source": "components/experimental/tests/relativetime/tests.rs:724"
+},
+{
+"formatter": "relative",
+"settings": "short quarter auto",
+"locale": "en",
+"value": "2",
+"expected": "in 2 qtrs.",
+"source": "components/experimental/tests/relativetime/tests.rs:725"
+},
+{
+"formatter": "relative",
+"settings": "short quarter auto",
+"locale": "en",
+"value": "10",
+"expected": "in 10 qtrs.",
+"source": "components/experimental/tests/relativetime/tests.rs:726"
+},
+{
+"formatter": "relative",
+"settings": "short quarter auto",
+"locale": "ar-EG",
+"value": "-10",
+"expected": "قبل ١٠ أرباع سنة",
+"source": "components/experimental/tests/relativetime/tests.rs:729"
+},
+{
+"formatter": "relative",
+"settings": "short quarter auto",
+"locale": "ar-EG",
+"value": "-2",
+"expected": "قبل ربعي سنة",
+"source": "components/experimental/tests/relativetime/tests.rs:730"
+},
+{
+"formatter": "relative",
+"settings": "short quarter auto",
+"locale": "ar-EG",
+"value": "-1",
+"expected": "الربع الأخير",
+"source": "components/experimental/tests/relativetime/tests.rs:731"
+},
+{
+"formatter": "relative",
+"settings": "short quarter auto",
+"locale": "ar-EG",
+"value": "0",
+"expected": "هذا الربع",
+"source": "components/experimental/tests/relativetime/tests.rs:732"
+},
+{
+"formatter": "relative",
+"settings": "short quarter auto",
+"locale": "ar-EG",
+"value": "1",
+"expected": "الربع القادم",
+"source": "components/experimental/tests/relativetime/tests.rs:733"
+},
+{
+"formatter": "relative",
+"settings": "short quarter auto",
+"locale": "ar-EG",
+"value": "2",
+"expected": "خلال ربعي سنة",
+"source": "components/experimental/tests/relativetime/tests.rs:734"
+},
+{
+"formatter": "relative",
+"settings": "short quarter auto",
+"locale": "ar-EG",
+"value": "10",
+"expected": "خلال ١٠ أرباع سنة",
+"source": "components/experimental/tests/relativetime/tests.rs:735"
+},
+{
+"formatter": "relative",
+"settings": "short year always",
+"locale": "en",
+"value": "-10",
+"expected": "10 yr. ago",
+"source": "components/experimental/tests/relativetime/tests.rs:743"
+},
+{
+"formatter": "relative",
+"settings": "short year always",
+"locale": "en",
+"value": "-2",
+"expected": "2 yr. ago",
+"source": "components/experimental/tests/relativetime/tests.rs:744"
+},
+{
+"formatter": "relative",
+"settings": "short year always",
+"locale": "en",
+"value": "-1",
+"expected": "1 yr. ago",
+"source": "components/experimental/tests/relativetime/tests.rs:745"
+},
+{
+"formatter": "relative",
+"settings": "short year always",
+"locale": "en",
+"value": "0",
+"expected": "in 0 yr.",
+"source": "components/experimental/tests/relativetime/tests.rs:746"
+},
+{
+"formatter": "relative",
+"settings": "short year always",
+"locale": "en",
+"value": "1",
+"expected": "in 1 yr.",
+"source": "components/experimental/tests/relativetime/tests.rs:747"
+},
+{
+"formatter": "relative",
+"settings": "short year always",
+"locale": "en",
+"value": "2",
+"expected": "in 2 yr.",
+"source": "components/experimental/tests/relativetime/tests.rs:748"
+},
+{
+"formatter": "relative",
+"settings": "short year always",
+"locale": "en",
+"value": "10",
+"expected": "in 10 yr.",
+"source": "components/experimental/tests/relativetime/tests.rs:749"
+},
+{
+"formatter": "relative",
+"settings": "short year always",
+"locale": "ar-EG",
+"value": "-10",
+"expected": "قبل ١٠ سنوات",
+"source": "components/experimental/tests/relativetime/tests.rs:752"
+},
+{
+"formatter": "relative",
+"settings": "short year always",
+"locale": "ar-EG",
+"value": "-2",
+"expected": "قبل سنتين",
+"source": "components/experimental/tests/relativetime/tests.rs:753"
+},
+{
+"formatter": "relative",
+"settings": "short year always",
+"locale": "ar-EG",
+"value": "-1",
+"expected": "قبل سنة واحدة",
+"source": "components/experimental/tests/relativetime/tests.rs:754"
+},
+{
+"formatter": "relative",
+"settings": "short year always",
+"locale": "ar-EG",
+"value": "0",
+"expected": "خلال ٠ سنة",
+"source": "components/experimental/tests/relativetime/tests.rs:755"
+},
+{
+"formatter": "relative",
+"settings": "short year always",
+"locale": "ar-EG",
+"value": "1",
+"expected": "خلال سنة واحدة",
+"source": "components/experimental/tests/relativetime/tests.rs:756"
+},
+{
+"formatter": "relative",
+"settings": "short year always",
+"locale": "ar-EG",
+"value": "2",
+"expected": "خلال سنتين",
+"source": "components/experimental/tests/relativetime/tests.rs:757"
+},
+{
+"formatter": "relative",
+"settings": "short year always",
+"locale": "ar-EG",
+"value": "10",
+"expected": "خلال ١٠ سنوات",
+"source": "components/experimental/tests/relativetime/tests.rs:758"
+},
+{
+"formatter": "relative",
+"settings": "short year auto",
+"locale": "en",
+"value": "-10",
+"expected": "10 yr. ago",
+"source": "components/experimental/tests/relativetime/tests.rs:766"
+},
+{
+"formatter": "relative",
+"settings": "short year auto",
+"locale": "en",
+"value": "-2",
+"expected": "2 yr. ago",
+"source": "components/experimental/tests/relativetime/tests.rs:767"
+},
+{
+"formatter": "relative",
+"settings": "short year auto",
+"locale": "en",
+"value": "-1",
+"expected": "last yr.",
+"source": "components/experimental/tests/relativetime/tests.rs:768"
+},
+{
+"formatter": "relative",
+"settings": "short year auto",
+"locale": "en",
+"value": "0",
+"expected": "this yr.",
+"source": "components/experimental/tests/relativetime/tests.rs:769"
+},
+{
+"formatter": "relative",
+"settings": "short year auto",
+"locale": "en",
+"value": "1",
+"expected": "next yr.",
+"source": "components/experimental/tests/relativetime/tests.rs:770"
+},
+{
+"formatter": "relative",
+"settings": "short year auto",
+"locale": "en",
+"value": "2",
+"expected": "in 2 yr.",
+"source": "components/experimental/tests/relativetime/tests.rs:771"
+},
+{
+"formatter": "relative",
+"settings": "short year auto",
+"locale": "en",
+"value": "10",
+"expected": "in 10 yr.",
+"source": "components/experimental/tests/relativetime/tests.rs:772"
+},
+{
+"formatter": "relative",
+"settings": "short year auto",
+"locale": "ar-EG",
+"value": "-10",
+"expected": "قبل ١٠ سنوات",
+"source": "components/experimental/tests/relativetime/tests.rs:775"
+},
+{
+"formatter": "relative",
+"settings": "short year auto",
+"locale": "ar-EG",
+"value": "-2",
+"expected": "قبل سنتين",
+"source": "components/experimental/tests/relativetime/tests.rs:776"
+},
+{
+"formatter": "relative",
+"settings": "short year auto",
+"locale": "ar-EG",
+"value": "-1",
+"expected": "السنة الماضية",
+"source": "components/experimental/tests/relativetime/tests.rs:777"
+},
+{
+"formatter": "relative",
+"settings": "short year auto",
+"locale": "ar-EG",
+"value": "0",
+"expected": "السنة الحالية",
+"source": "components/experimental/tests/relativetime/tests.rs:778"
+},
+{
+"formatter": "relative",
+"settings": "short year auto",
+"locale": "ar-EG",
+"value": "1",
+"expected": "السنة القادمة",
+"source": "components/experimental/tests/relativetime/tests.rs:779"
+},
+{
+"formatter": "relative",
+"settings": "short year auto",
+"locale": "ar-EG",
+"value": "2",
+"expected": "خلال سنتين",
+"source": "components/experimental/tests/relativetime/tests.rs:780"
+},
+{
+"formatter": "relative",
+"settings": "short year auto",
+"locale": "ar-EG",
+"value": "10",
+"expected": "خلال ١٠ سنوات",
+"source": "components/experimental/tests/relativetime/tests.rs:781"
+},
+{
+"formatter": "relative",
+"settings": "narrow second always",
+"locale": "en",
+"value": "-10",
+"expected": "10s ago",
+"source": "components/experimental/tests/relativetime/tests.rs:789"
+},
+{
+"formatter": "relative",
+"settings": "narrow second always",
+"locale": "en",
+"value": "-2",
+"expected": "2s ago",
+"source": "components/experimental/tests/relativetime/tests.rs:790"
+},
+{
+"formatter": "relative",
+"settings": "narrow second always",
+"locale": "en",
+"value": "-1",
+"expected": "1s ago",
+"source": "components/experimental/tests/relativetime/tests.rs:791"
+},
+{
+"formatter": "relative",
+"settings": "narrow second always",
+"locale": "en",
+"value": "0",
+"expected": "in 0s",
+"source": "components/experimental/tests/relativetime/tests.rs:792"
+},
+{
+"formatter": "relative",
+"settings": "narrow second always",
+"locale": "en",
+"value": "1",
+"expected": "in 1s",
+"source": "components/experimental/tests/relativetime/tests.rs:793"
+},
+{
+"formatter": "relative",
+"settings": "narrow second always",
+"locale": "en",
+"value": "2",
+"expected": "in 2s",
+"source": "components/experimental/tests/relativetime/tests.rs:794"
+},
+{
+"formatter": "relative",
+"settings": "narrow second always",
+"locale": "en",
+"value": "10",
+"expected": "in 10s",
+"source": "components/experimental/tests/relativetime/tests.rs:795"
+},
+{
+"formatter": "relative",
+"settings": "narrow second always",
+"locale": "ar-EG",
+"value": "-10",
+"expected": "قبل ١٠ ثوانٍ",
+"source": "components/experimental/tests/relativetime/tests.rs:798"
+},
+{
+"formatter": "relative",
+"settings": "narrow second always",
+"locale": "ar-EG",
+"value": "-2",
+"expected": "قبل ثانيتين",
+"source": "components/experimental/tests/relativetime/tests.rs:799"
+},
+{
+"formatter": "relative",
+"settings": "narrow second always",
+"locale": "ar-EG",
+"value": "-1",
+"expected": "قبل ثانية واحدة",
+"source": "components/experimental/tests/relativetime/tests.rs:800"
+},
+{
+"formatter": "relative",
+"settings": "narrow second always",
+"locale": "ar-EG",
+"value": "0",
+"expected": "خلال ٠ ثانية",
+"source": "components/experimental/tests/relativetime/tests.rs:801"
+},
+{
+"formatter": "relative",
+"settings": "narrow second always",
+"locale": "ar-EG",
+"value": "1",
+"expected": "خلال ثانية واحدة",
+"source": "components/experimental/tests/relativetime/tests.rs:802"
+},
+{
+"formatter": "relative",
+"settings": "narrow second always",
+"locale": "ar-EG",
+"value": "2",
+"expected": "خلال ثانيتين",
+"source": "components/experimental/tests/relativetime/tests.rs:803"
+},
+{
+"formatter": "relative",
+"settings": "narrow second always",
+"locale": "ar-EG",
+"value": "10",
+"expected": "خلال ١٠ ثوانٍ",
+"source": "components/experimental/tests/relativetime/tests.rs:804"
+},
+{
+"formatter": "relative",
+"settings": "narrow second auto",
+"locale": "en",
+"value": "-10",
+"expected": "10s ago",
+"source": "components/experimental/tests/relativetime/tests.rs:812"
+},
+{
+"formatter": "relative",
+"settings": "narrow second auto",
+"locale": "en",
+"value": "-2",
+"expected": "2s ago",
+"source": "components/experimental/tests/relativetime/tests.rs:813"
+},
+{
+"formatter": "relative",
+"settings": "narrow second auto",
+"locale": "en",
+"value": "-1",
+"expected": "1s ago",
+"source": "components/experimental/tests/relativetime/tests.rs:814"
+},
+{
+"formatter": "relative",
+"settings": "narrow second auto",
+"locale": "en",
+"value": "0",
+"expected": "now",
+"source": "components/experimental/tests/relativetime/tests.rs:815"
+},
+{
+"formatter": "relative",
+"settings": "narrow second auto",
+"locale": "en",
+"value": "1",
+"expected": "in 1s",
+"source": "components/experimental/tests/relativetime/tests.rs:816"
+},
+{
+"formatter": "relative",
+"settings": "narrow second auto",
+"locale": "en",
+"value": "2",
+"expected": "in 2s",
+"source": "components/experimental/tests/relativetime/tests.rs:817"
+},
+{
+"formatter": "relative",
+"settings": "narrow second auto",
+"locale": "en",
+"value": "10",
+"expected": "in 10s",
+"source": "components/experimental/tests/relativetime/tests.rs:818"
+},
+{
+"formatter": "relative",
+"settings": "narrow second auto",
+"locale": "ar-EG",
+"value": "-10",
+"expected": "قبل ١٠ ثوانٍ",
+"source": "components/experimental/tests/relativetime/tests.rs:821"
+},
+{
+"formatter": "relative",
+"settings": "narrow second auto",
+"locale": "ar-EG",
+"value": "-2",
+"expected": "قبل ثانيتين",
+"source": "components/experimental/tests/relativetime/tests.rs:822"
+},
+{
+"formatter": "relative",
+"settings": "narrow second auto",
+"locale": "ar-EG",
+"value": "-1",
+"expected": "قبل ثانية واحدة",
+"source": "components/experimental/tests/relativetime/tests.rs:823"
+},
+{
+"formatter": "relative",
+"settings": "narrow second auto",
+"locale": "ar-EG",
+"value": "0",
+"expected": "الآن",
+"source": "components/experimental/tests/relativetime/tests.rs:824"
+},
+{
+"formatter": "relative",
+"settings": "narrow second auto",
+"locale": "ar-EG",
+"value": "1",
+"expected": "خلال ثانية واحدة",
+"source": "components/experimental/tests/relativetime/tests.rs:825"
+},
+{
+"formatter": "relative",
+"settings": "narrow second auto",
+"locale": "ar-EG",
+"value": "2",
+"expected": "خلال ثانيتين",
+"source": "components/experimental/tests/relativetime/tests.rs:826"
+},
+{
+"formatter": "relative",
+"settings": "narrow second auto",
+"locale": "ar-EG",
+"value": "10",
+"expected": "خلال ١٠ ثوانٍ",
+"source": "components/experimental/tests/relativetime/tests.rs:827"
+},
+{
+"formatter": "relative",
+"settings": "narrow minute always",
+"locale": "en",
+"value": "-10",
+"expected": "10m ago",
+"source": "components/experimental/tests/relativetime/tests.rs:835"
+},
+{
+"formatter": "relative",
+"settings": "narrow minute always",
+"locale": "en",
+"value": "-2",
+"expected": "2m ago",
+"source": "components/experimental/tests/relativetime/tests.rs:836"
+},
+{
+"formatter": "relative",
+"settings": "narrow minute always",
+"locale": "en",
+"value": "-1",
+"expected": "1m ago",
+"source": "components/experimental/tests/relativetime/tests.rs:837"
+},
+{
+"formatter": "relative",
+"settings": "narrow minute always",
+"locale": "en",
+"value": "0",
+"expected": "in 0m",
+"source": "components/experimental/tests/relativetime/tests.rs:838"
+},
+{
+"formatter": "relative",
+"settings": "narrow minute always",
+"locale": "en",
+"value": "1",
+"expected": "in 1m",
+"source": "components/experimental/tests/relativetime/tests.rs:839"
+},
+{
+"formatter": "relative",
+"settings": "narrow minute always",
+"locale": "en",
+"value": "2",
+"expected": "in 2m",
+"source": "components/experimental/tests/relativetime/tests.rs:840"
+},
+{
+"formatter": "relative",
+"settings": "narrow minute always",
+"locale": "en",
+"value": "10",
+"expected": "in 10m",
+"source": "components/experimental/tests/relativetime/tests.rs:841"
+},
+{
+"formatter": "relative",
+"settings": "narrow minute always",
+"locale": "ar-EG",
+"value": "-10",
+"expected": "قبل ١٠ دقائق",
+"source": "components/experimental/tests/relativetime/tests.rs:844"
+},
+{
+"formatter": "relative",
+"settings": "narrow minute always",
+"locale": "ar-EG",
+"value": "-2",
+"expected": "قبل دقيقتين",
+"source": "components/experimental/tests/relativetime/tests.rs:845"
+},
+{
+"formatter": "relative",
+"settings": "narrow minute always",
+"locale": "ar-EG",
+"value": "-1",
+"expected": "قبل دقيقة واحدة",
+"source": "components/experimental/tests/relativetime/tests.rs:846"
+},
+{
+"formatter": "relative",
+"settings": "narrow minute always",
+"locale": "ar-EG",
+"value": "0",
+"expected": "خلال ٠ دقيقة",
+"source": "components/experimental/tests/relativetime/tests.rs:847"
+},
+{
+"formatter": "relative",
+"settings": "narrow minute always",
+"locale": "ar-EG",
+"value": "1",
+"expected": "خلال دقيقة واحدة",
+"source": "components/experimental/tests/relativetime/tests.rs:848"
+},
+{
+"formatter": "relative",
+"settings": "narrow minute always",
+"locale": "ar-EG",
+"value": "2",
+"expected": "خلال دقيقتين",
+"source": "components/experimental/tests/relativetime/tests.rs:849"
+},
+{
+"formatter": "relative",
+"settings": "narrow minute always",
+"locale": "ar-EG",
+"value": "10",
+"expected": "خلال ١٠ دقائق",
+"source": "components/experimental/tests/relativetime/tests.rs:850"
+},
+{
+"formatter": "relative",
+"settings": "narrow minute auto",
+"locale": "en",
+"value": "-10",
+"expected": "10m ago",
+"source": "components/experimental/tests/relativetime/tests.rs:858"
+},
+{
+"formatter": "relative",
+"settings": "narrow minute auto",
+"locale": "en",
+"value": "-2",
+"expected": "2m ago",
+"source": "components/experimental/tests/relativetime/tests.rs:859"
+},
+{
+"formatter": "relative",
+"settings": "narrow minute auto",
+"locale": "en",
+"value": "-1",
+"expected": "1m ago",
+"source": "components/experimental/tests/relativetime/tests.rs:860"
+},
+{
+"formatter": "relative",
+"settings": "narrow minute auto",
+"locale": "en",
+"value": "0",
+"expected": "this minute",
+"source": "components/experimental/tests/relativetime/tests.rs:861"
+},
+{
+"formatter": "relative",
+"settings": "narrow minute auto",
+"locale": "en",
+"value": "1",
+"expected": "in 1m",
+"source": "components/experimental/tests/relativetime/tests.rs:862"
+},
+{
+"formatter": "relative",
+"settings": "narrow minute auto",
+"locale": "en",
+"value": "2",
+"expected": "in 2m",
+"source": "components/experimental/tests/relativetime/tests.rs:863"
+},
+{
+"formatter": "relative",
+"settings": "narrow minute auto",
+"locale": "en",
+"value": "10",
+"expected": "in 10m",
+"source": "components/experimental/tests/relativetime/tests.rs:864"
+},
+{
+"formatter": "relative",
+"settings": "narrow minute auto",
+"locale": "ar-EG",
+"value": "-10",
+"expected": "قبل ١٠ دقائق",
+"source": "components/experimental/tests/relativetime/tests.rs:867"
+},
+{
+"formatter": "relative",
+"settings": "narrow minute auto",
+"locale": "ar-EG",
+"value": "-2",
+"expected": "قبل دقيقتين",
+"source": "components/experimental/tests/relativetime/tests.rs:868"
+},
+{
+"formatter": "relative",
+"settings": "narrow minute auto",
+"locale": "ar-EG",
+"value": "-1",
+"expected": "قبل دقيقة واحدة",
+"source": "components/experimental/tests/relativetime/tests.rs:869"
+},
+{
+"formatter": "relative",
+"settings": "narrow minute auto",
+"locale": "ar-EG",
+"value": "0",
+"expected": "هذه الدقيقة",
+"source": "components/experimental/tests/relativetime/tests.rs:870"
+},
+{
+"formatter": "relative",
+"settings": "narrow minute auto",
+"locale": "ar-EG",
+"value": "1",
+"expected": "خلال دقيقة واحدة",
+"source": "components/experimental/tests/relativetime/tests.rs:871"
+},
+{
+"formatter": "relative",
+"settings": "narrow minute auto",
+"locale": "ar-EG",
+"value": "2",
+"expected": "خلال دقيقتين",
+"source": "components/experimental/tests/relativetime/tests.rs:872"
+},
+{
+"formatter": "relative",
+"settings": "narrow minute auto",
+"locale": "ar-EG",
+"value": "10",
+"expected": "خلال ١٠ دقائق",
+"source": "components/experimental/tests/relativetime/tests.rs:873"
+},
+{
+"formatter": "relative",
+"settings": "narrow hour always",
+"locale": "en",
+"value": "-10",
+"expected": "10h ago",
+"source": "components/experimental/tests/relativetime/tests.rs:881"
+},
+{
+"formatter": "relative",
+"settings": "narrow hour always",
+"locale": "en",
+"value": "-2",
+"expected": "2h ago",
+"source": "components/experimental/tests/relativetime/tests.rs:882"
+},
+{
+"formatter": "relative",
+"settings": "narrow hour always",
+"locale": "en",
+"value": "-1",
+"expected": "1h ago",
+"source": "components/experimental/tests/relativetime/tests.rs:883"
+},
+{
+"formatter": "relative",
+"settings": "narrow hour always",
+"locale": "en",
+"value": "0",
+"expected": "in 0h",
+"source": "components/experimental/tests/relativetime/tests.rs:884"
+},
+{
+"formatter": "relative",
+"settings": "narrow hour always",
+"locale": "en",
+"value": "1",
+"expected": "in 1h",
+"source": "components/experimental/tests/relativetime/tests.rs:885"
+},
+{
+"formatter": "relative",
+"settings": "narrow hour always",
+"locale": "en",
+"value": "2",
+"expected": "in 2h",
+"source": "components/experimental/tests/relativetime/tests.rs:886"
+},
+{
+"formatter": "relative",
+"settings": "narrow hour always",
+"locale": "en",
+"value": "10",
+"expected": "in 10h",
+"source": "components/experimental/tests/relativetime/tests.rs:887"
+},
+{
+"formatter": "relative",
+"settings": "narrow hour always",
+"locale": "ar-EG",
+"value": "-10",
+"expected": "قبل ١٠ ساعات",
+"source": "components/experimental/tests/relativetime/tests.rs:890"
+},
+{
+"formatter": "relative",
+"settings": "narrow hour always",
+"locale": "ar-EG",
+"value": "-2",
+"expected": "قبل ساعتين",
+"source": "components/experimental/tests/relativetime/tests.rs:891"
+},
+{
+"formatter": "relative",
+"settings": "narrow hour always",
+"locale": "ar-EG",
+"value": "-1",
+"expected": "قبل ساعة واحدة",
+"source": "components/experimental/tests/relativetime/tests.rs:892"
+},
+{
+"formatter": "relative",
+"settings": "narrow hour always",
+"locale": "ar-EG",
+"value": "0",
+"expected": "خلال ٠ ساعة",
+"source": "components/experimental/tests/relativetime/tests.rs:893"
+},
+{
+"formatter": "relative",
+"settings": "narrow hour always",
+"locale": "ar-EG",
+"value": "1",
+"expected": "خلال ساعة واحدة",
+"source": "components/experimental/tests/relativetime/tests.rs:894"
+},
+{
+"formatter": "relative",
+"settings": "narrow hour always",
+"locale": "ar-EG",
+"value": "2",
+"expected": "خلال ساعتين",
+"source": "components/experimental/tests/relativetime/tests.rs:895"
+},
+{
+"formatter": "relative",
+"settings": "narrow hour always",
+"locale": "ar-EG",
+"value": "10",
+"expected": "خلال ١٠ ساعات",
+"source": "components/experimental/tests/relativetime/tests.rs:896"
+},
+{
+"formatter": "relative",
+"settings": "narrow hour auto",
+"locale": "en",
+"value": "-10",
+"expected": "10h ago",
+"source": "components/experimental/tests/relativetime/tests.rs:904"
+},
+{
+"formatter": "relative",
+"settings": "narrow hour auto",
+"locale": "en",
+"value": "-2",
+"expected": "2h ago",
+"source": "components/experimental/tests/relativetime/tests.rs:905"
+},
+{
+"formatter": "relative",
+"settings": "narrow hour auto",
+"locale": "en",
+"value": "-1",
+"expected": "1h ago",
+"source": "components/experimental/tests/relativetime/tests.rs:906"
+},
+{
+"formatter": "relative",
+"settings": "narrow hour auto",
+"locale": "en",
+"value": "0",
+"expected": "this hour",
+"source": "components/experimental/tests/relativetime/tests.rs:907"
+},
+{
+"formatter": "relative",
+"settings": "narrow hour auto",
+"locale": "en",
+"value": "1",
+"expected": "in 1h",
+"source": "components/experimental/tests/relativetime/tests.rs:908"
+},
+{
+"formatter": "relative",
+"settings": "narrow hour auto",
+"locale": "en",
+"value": "2",
+"expected": "in 2h",
+"source": "components/experimental/tests/relativetime/tests.rs:909"
+},
+{
+"formatter": "relative",
+"settings": "narrow hour auto",
+"locale": "en",
+"value": "10",
+"expected": "in 10h",
+"source": "components/experimental/tests/relativetime/tests.rs:910"
+},
+{
+"formatter": "relative",
+"settings": "narrow hour auto",
+"locale": "ar-EG",
+"value": "-10",
+"expected": "قبل ١٠ ساعات",
+"source": "components/experimental/tests/relativetime/tests.rs:913"
+},
+{
+"formatter": "relative",
+"settings": "narrow hour auto",
+"locale": "ar-EG",
+"value": "-2",
+"expected": "قبل ساعتين",
+"source": "components/experimental/tests/relativetime/tests.rs:914"
+},
+{
+"formatter": "relative",
+"settings": "narrow hour auto",
+"locale": "ar-EG",
+"value": "-1",
+"expected": "قبل ساعة واحدة",
+"source": "components/experimental/tests/relativetime/tests.rs:915"
+},
+{
+"formatter": "relative",
+"settings": "narrow hour auto",
+"locale": "ar-EG",
+"value": "0",
+"expected": "الساعة الحالية",
+"source": "components/experimental/tests/relativetime/tests.rs:916"
+},
+{
+"formatter": "relative",
+"settings": "narrow hour auto",
+"locale": "ar-EG",
+"value": "1",
+"expected": "خلال ساعة واحدة",
+"source": "components/experimental/tests/relativetime/tests.rs:917"
+},
+{
+"formatter": "relative",
+"settings": "narrow hour auto",
+"locale": "ar-EG",
+"value": "2",
+"expected": "خلال ساعتين",
+"source": "components/experimental/tests/relativetime/tests.rs:918"
+},
+{
+"formatter": "relative",
+"settings": "narrow hour auto",
+"locale": "ar-EG",
+"value": "10",
+"expected": "خلال ١٠ ساعات",
+"source": "components/experimental/tests/relativetime/tests.rs:919"
+},
+{
+"formatter": "relative",
+"settings": "narrow day always",
+"locale": "en",
+"value": "-10",
+"expected": "10d ago",
+"source": "components/experimental/tests/relativetime/tests.rs:927"
+},
+{
+"formatter": "relative",
+"settings": "narrow day always",
+"locale": "en",
+"value": "-2",
+"expected": "2d ago",
+"source": "components/experimental/tests/relativetime/tests.rs:928"
+},
+{
+"formatter": "relative",
+"settings": "narrow day always",
+"locale": "en",
+"value": "-1",
+"expected": "1d ago",
+"source": "components/experimental/tests/relativetime/tests.rs:929"
+},
+{
+"formatter": "relative",
+"settings": "narrow day always",
+"locale": "en",
+"value": "0",
+"expected": "in 0d",
+"source": "components/experimental/tests/relativetime/tests.rs:930"
+},
+{
+"formatter": "relative",
+"settings": "narrow day always",
+"locale": "en",
+"value": "1",
+"expected": "in 1d",
+"source": "components/experimental/tests/relativetime/tests.rs:931"
+},
+{
+"formatter": "relative",
+"settings": "narrow day always",
+"locale": "en",
+"value": "2",
+"expected": "in 2d",
+"source": "components/experimental/tests/relativetime/tests.rs:932"
+},
+{
+"formatter": "relative",
+"settings": "narrow day always",
+"locale": "en",
+"value": "10",
+"expected": "in 10d",
+"source": "components/experimental/tests/relativetime/tests.rs:933"
+},
+{
+"formatter": "relative",
+"settings": "narrow day always",
+"locale": "ar-EG",
+"value": "-10",
+"expected": "قبل ١٠ أيام",
+"source": "components/experimental/tests/relativetime/tests.rs:936"
+},
+{
+"formatter": "relative",
+"settings": "narrow day always",
+"locale": "ar-EG",
+"value": "-2",
+"expected": "قبل يومين",
+"source": "components/experimental/tests/relativetime/tests.rs:937"
+},
+{
+"formatter": "relative",
+"settings": "narrow day always",
+"locale": "ar-EG",
+"value": "-1",
+"expected": "قبل يوم واحد",
+"source": "components/experimental/tests/relativetime/tests.rs:938"
+},
+{
+"formatter": "relative",
+"settings": "narrow day always",
+"locale": "ar-EG",
+"value": "0",
+"expected": "خلال ٠ يوم",
+"source": "components/experimental/tests/relativetime/tests.rs:939"
+},
+{
+"formatter": "relative",
+"settings": "narrow day always",
+"locale": "ar-EG",
+"value": "1",
+"expected": "خلال يوم واحد",
+"source": "components/experimental/tests/relativetime/tests.rs:940"
+},
+{
+"formatter": "relative",
+"settings": "narrow day always",
+"locale": "ar-EG",
+"value": "2",
+"expected": "خلال يومين",
+"source": "components/experimental/tests/relativetime/tests.rs:941"
+},
+{
+"formatter": "relative",
+"settings": "narrow day always",
+"locale": "ar-EG",
+"value": "10",
+"expected": "خلال ١٠ أيام",
+"source": "components/experimental/tests/relativetime/tests.rs:942"
+},
+{
+"formatter": "relative",
+"settings": "narrow day auto",
+"locale": "en",
+"value": "-10",
+"expected": "10d ago",
+"source": "components/experimental/tests/relativetime/tests.rs:950"
+},
+{
+"formatter": "relative",
+"settings": "narrow day auto",
+"locale": "en",
+"value": "-2",
+"expected": "2d ago",
+"source": "components/experimental/tests/relativetime/tests.rs:951"
+},
+{
+"formatter": "relative",
+"settings": "narrow day auto",
+"locale": "en",
+"value": "-1",
+"expected": "yesterday",
+"source": "components/experimental/tests/relativetime/tests.rs:952"
+},
+{
+"formatter": "relative",
+"settings": "narrow day auto",
+"locale": "en",
+"value": "0",
+"expected": "today",
+"source": "components/experimental/tests/relativetime/tests.rs:953"
+},
+{
+"formatter": "relative",
+"settings": "narrow day auto",
+"locale": "en",
+"value": "1",
+"expected": "tomorrow",
+"source": "components/experimental/tests/relativetime/tests.rs:954"
+},
+{
+"formatter": "relative",
+"settings": "narrow day auto",
+"locale": "en",
+"value": "2",
+"expected": "in 2d",
+"source": "components/experimental/tests/relativetime/tests.rs:955"
+},
+{
+"formatter": "relative",
+"settings": "narrow day auto",
+"locale": "en",
+"value": "10",
+"expected": "in 10d",
+"source": "components/experimental/tests/relativetime/tests.rs:956"
+},
+{
+"formatter": "relative",
+"settings": "narrow day auto",
+"locale": "ar-EG",
+"value": "-10",
+"expected": "قبل ١٠ أيام",
+"source": "components/experimental/tests/relativetime/tests.rs:959"
+},
+{
+"formatter": "relative",
+"settings": "narrow day auto",
+"locale": "ar-EG",
+"value": "-2",
+"expected": "أول أمس",
+"source": "components/experimental/tests/relativetime/tests.rs:960"
+},
+{
+"formatter": "relative",
+"settings": "narrow day auto",
+"locale": "ar-EG",
+"value": "-1",
+"expected": "أمس",
+"source": "components/experimental/tests/relativetime/tests.rs:961"
+},
+{
+"formatter": "relative",
+"settings": "narrow day auto",
+"locale": "ar-EG",
+"value": "0",
+"expected": "اليوم",
+"source": "components/experimental/tests/relativetime/tests.rs:962"
+},
+{
+"formatter": "relative",
+"settings": "narrow day auto",
+"locale": "ar-EG",
+"value": "1",
+"expected": "غدًا",
+"source": "components/experimental/tests/relativetime/tests.rs:963"
+},
+{
+"formatter": "relative",
+"settings": "narrow day auto",
+"locale": "ar-EG",
+"value": "2",
+"expected": "بعد الغد",
+"source": "components/experimental/tests/relativetime/tests.rs:964"
+},
+{
+"formatter": "relative",
+"settings": "narrow day auto",
+"locale": "ar-EG",
+"value": "10",
+"expected": "خلال ١٠ أيام",
+"source": "components/experimental/tests/relativetime/tests.rs:965"
+},
+{
+"formatter": "relative",
+"settings": "narrow week always",
+"locale": "en",
+"value": "-10",
+"expected": "10w ago",
+"source": "components/experimental/tests/relativetime/tests.rs:973"
+},
+{
+"formatter": "relative",
+"settings": "narrow week always",
+"locale": "en",
+"value": "-2",
+"expected": "2w ago",
+"source": "components/experimental/tests/relativetime/tests.rs:974"
+},
+{
+"formatter": "relative",
+"settings": "narrow week always",
+"locale": "en",
+"value": "-1",
+"expected": "1w ago",
+"source": "components/experimental/tests/relativetime/tests.rs:975"
+},
+{
+"formatter": "relative",
+"settings": "narrow week always",
+"locale": "en",
+"value": "0",
+"expected": "in 0w",
+"source": "components/experimental/tests/relativetime/tests.rs:976"
+},
+{
+"formatter": "relative",
+"settings": "narrow week always",
+"locale": "en",
+"value": "1",
+"expected": "in 1w",
+"source": "components/experimental/tests/relativetime/tests.rs:977"
+},
+{
+"formatter": "relative",
+"settings": "narrow week always",
+"locale": "en",
+"value": "2",
+"expected": "in 2w",
+"source": "components/experimental/tests/relativetime/tests.rs:978"
+},
+{
+"formatter": "relative",
+"settings": "narrow week always",
+"locale": "en",
+"value": "10",
+"expected": "in 10w",
+"source": "components/experimental/tests/relativetime/tests.rs:979"
+},
+{
+"formatter": "relative",
+"settings": "narrow week always",
+"locale": "ar-EG",
+"value": "-10",
+"expected": "قبل ١٠ أسابيع",
+"source": "components/experimental/tests/relativetime/tests.rs:982"
+},
+{
+"formatter": "relative",
+"settings": "narrow week always",
+"locale": "ar-EG",
+"value": "-2",
+"expected": "قبل أسبوعين",
+"source": "components/experimental/tests/relativetime/tests.rs:983"
+},
+{
+"formatter": "relative",
+"settings": "narrow week always",
+"locale": "ar-EG",
+"value": "-1",
+"expected": "قبل أسبوع واحد",
+"source": "components/experimental/tests/relativetime/tests.rs:984"
+},
+{
+"formatter": "relative",
+"settings": "narrow week always",
+"locale": "ar-EG",
+"value": "0",
+"expected": "خلال ٠ أسبوع",
+"source": "components/experimental/tests/relativetime/tests.rs:985"
+},
+{
+"formatter": "relative",
+"settings": "narrow week always",
+"locale": "ar-EG",
+"value": "1",
+"expected": "خلال أسبوع واحد",
+"source": "components/experimental/tests/relativetime/tests.rs:986"
+},
+{
+"formatter": "relative",
+"settings": "narrow week always",
+"locale": "ar-EG",
+"value": "2",
+"expected": "خلال أسبوعين",
+"source": "components/experimental/tests/relativetime/tests.rs:987"
+},
+{
+"formatter": "relative",
+"settings": "narrow week always",
+"locale": "ar-EG",
+"value": "10",
+"expected": "خلال ١٠ أسابيع",
+"source": "components/experimental/tests/relativetime/tests.rs:988"
+},
+{
+"formatter": "relative",
+"settings": "narrow week auto",
+"locale": "en",
+"value": "-10",
+"expected": "10w ago",
+"source": "components/experimental/tests/relativetime/tests.rs:996"
+},
+{
+"formatter": "relative",
+"settings": "narrow week auto",
+"locale": "en",
+"value": "-2",
+"expected": "2w ago",
+"source": "components/experimental/tests/relativetime/tests.rs:997"
+},
+{
+"formatter": "relative",
+"settings": "narrow week auto",
+"locale": "en",
+"value": "-1",
+"expected": "last wk.",
+"source": "components/experimental/tests/relativetime/tests.rs:998"
+},
+{
+"formatter": "relative",
+"settings": "narrow week auto",
+"locale": "en",
+"value": "0",
+"expected": "this wk.",
+"source": "components/experimental/tests/relativetime/tests.rs:999"
+},
+{
+"formatter": "relative",
+"settings": "narrow week auto",
+"locale": "en",
+"value": "1",
+"expected": "next wk.",
+"source": "components/experimental/tests/relativetime/tests.rs:1000"
+},
+{
+"formatter": "relative",
+"settings": "narrow week auto",
+"locale": "en",
+"value": "2",
+"expected": "in 2w",
+"source": "components/experimental/tests/relativetime/tests.rs:1001"
+},
+{
+"formatter": "relative",
+"settings": "narrow week auto",
+"locale": "en",
+"value": "10",
+"expected": "in 10w",
+"source": "components/experimental/tests/relativetime/tests.rs:1002"
+},
+{
+"formatter": "relative",
+"settings": "narrow week auto",
+"locale": "ar-EG",
+"value": "-10",
+"expected": "قبل ١٠ أسابيع",
+"source": "components/experimental/tests/relativetime/tests.rs:1005"
+},
+{
+"formatter": "relative",
+"settings": "narrow week auto",
+"locale": "ar-EG",
+"value": "-2",
+"expected": "قبل أسبوعين",
+"source": "components/experimental/tests/relativetime/tests.rs:1006"
+},
+{
+"formatter": "relative",
+"settings": "narrow week auto",
+"locale": "ar-EG",
+"value": "-1",
+"expected": "الأسبوع الماضي",
+"source": "components/experimental/tests/relativetime/tests.rs:1007"
+},
+{
+"formatter": "relative",
+"settings": "narrow week auto",
+"locale": "ar-EG",
+"value": "0",
+"expected": "هذا الأسبوع",
+"source": "components/experimental/tests/relativetime/tests.rs:1008"
+},
+{
+"formatter": "relative",
+"settings": "narrow week auto",
+"locale": "ar-EG",
+"value": "1",
+"expected": "الأسبوع القادم",
+"source": "components/experimental/tests/relativetime/tests.rs:1009"
+},
+{
+"formatter": "relative",
+"settings": "narrow week auto",
+"locale": "ar-EG",
+"value": "2",
+"expected": "خلال أسبوعين",
+"source": "components/experimental/tests/relativetime/tests.rs:1010"
+},
+{
+"formatter": "relative",
+"settings": "narrow week auto",
+"locale": "ar-EG",
+"value": "10",
+"expected": "خلال ١٠ أسابيع",
+"source": "components/experimental/tests/relativetime/tests.rs:1011"
+},
+{
+"formatter": "relative",
+"settings": "narrow month always",
+"locale": "en",
+"value": "-10",
+"expected": "10mo ago",
+"source": "components/experimental/tests/relativetime/tests.rs:1019"
+},
+{
+"formatter": "relative",
+"settings": "narrow month always",
+"locale": "en",
+"value": "-2",
+"expected": "2mo ago",
+"source": "components/experimental/tests/relativetime/tests.rs:1020"
+},
+{
+"formatter": "relative",
+"settings": "narrow month always",
+"locale": "en",
+"value": "-1",
+"expected": "1mo ago",
+"source": "components/experimental/tests/relativetime/tests.rs:1021"
+},
+{
+"formatter": "relative",
+"settings": "narrow month always",
+"locale": "en",
+"value": "0",
+"expected": "in 0mo",
+"source": "components/experimental/tests/relativetime/tests.rs:1022"
+},
+{
+"formatter": "relative",
+"settings": "narrow month always",
+"locale": "en",
+"value": "1",
+"expected": "in 1mo",
+"source": "components/experimental/tests/relativetime/tests.rs:1023"
+},
+{
+"formatter": "relative",
+"settings": "narrow month always",
+"locale": "en",
+"value": "2",
+"expected": "in 2mo",
+"source": "components/experimental/tests/relativetime/tests.rs:1024"
+},
+{
+"formatter": "relative",
+"settings": "narrow month always",
+"locale": "en",
+"value": "10",
+"expected": "in 10mo",
+"source": "components/experimental/tests/relativetime/tests.rs:1025"
+},
+{
+"formatter": "relative",
+"settings": "narrow month always",
+"locale": "ar-EG",
+"value": "-10",
+"expected": "قبل ١٠ أشهر",
+"source": "components/experimental/tests/relativetime/tests.rs:1028"
+},
+{
+"formatter": "relative",
+"settings": "narrow month always",
+"locale": "ar-EG",
+"value": "-2",
+"expected": "قبل شهرين",
+"source": "components/experimental/tests/relativetime/tests.rs:1029"
+},
+{
+"formatter": "relative",
+"settings": "narrow month always",
+"locale": "ar-EG",
+"value": "-1",
+"expected": "قبل شهر واحد",
+"source": "components/experimental/tests/relativetime/tests.rs:1030"
+},
+{
+"formatter": "relative",
+"settings": "narrow month always",
+"locale": "ar-EG",
+"value": "0",
+"expected": "خلال ٠ شهر",
+"source": "components/experimental/tests/relativetime/tests.rs:1031"
+},
+{
+"formatter": "relative",
+"settings": "narrow month always",
+"locale": "ar-EG",
+"value": "1",
+"expected": "خلال شهر واحد",
+"source": "components/experimental/tests/relativetime/tests.rs:1032"
+},
+{
+"formatter": "relative",
+"settings": "narrow month always",
+"locale": "ar-EG",
+"value": "2",
+"expected": "خلال شهرين",
+"source": "components/experimental/tests/relativetime/tests.rs:1033"
+},
+{
+"formatter": "relative",
+"settings": "narrow month always",
+"locale": "ar-EG",
+"value": "10",
+"expected": "خلال ١٠ أشهر",
+"source": "components/experimental/tests/relativetime/tests.rs:1034"
+},
+{
+"formatter": "relative",
+"settings": "narrow month auto",
+"locale": "en",
+"value": "-10",
+"expected": "10mo ago",
+"source": "components/experimental/tests/relativetime/tests.rs:1042"
+},
+{
+"formatter": "relative",
+"settings": "narrow month auto",
+"locale": "en",
+"value": "-2",
+"expected": "2mo ago",
+"source": "components/experimental/tests/relativetime/tests.rs:1043"
+},
+{
+"formatter": "relative",
+"settings": "narrow month auto",
+"locale": "en",
+"value": "-1",
+"expected": "last mo.",
+"source": "components/experimental/tests/relativetime/tests.rs:1044"
+},
+{
+"formatter": "relative",
+"settings": "narrow month auto",
+"locale": "en",
+"value": "0",
+"expected": "this mo.",
+"source": "components/experimental/tests/relativetime/tests.rs:1045"
+},
+{
+"formatter": "relative",
+"settings": "narrow month auto",
+"locale": "en",
+"value": "1",
+"expected": "next mo.",
+"source": "components/experimental/tests/relativetime/tests.rs:1046"
+},
+{
+"formatter": "relative",
+"settings": "narrow month auto",
+"locale": "en",
+"value": "2",
+"expected": "in 2mo",
+"source": "components/experimental/tests/relativetime/tests.rs:1047"
+},
+{
+"formatter": "relative",
+"settings": "narrow month auto",
+"locale": "en",
+"value": "10",
+"expected": "in 10mo",
+"source": "components/experimental/tests/relativetime/tests.rs:1048"
+},
+{
+"formatter": "relative",
+"settings": "narrow month auto",
+"locale": "ar-EG",
+"value": "-10",
+"expected": "قبل ١٠ أشهر",
+"source": "components/experimental/tests/relativetime/tests.rs:1051"
+},
+{
+"formatter": "relative",
+"settings": "narrow month auto",
+"locale": "ar-EG",
+"value": "-2",
+"expected": "قبل شهرين",
+"source": "components/experimental/tests/relativetime/tests.rs:1052"
+},
+{
+"formatter": "relative",
+"settings": "narrow month auto",
+"locale": "ar-EG",
+"value": "-1",
+"expected": "الشهر الماضي",
+"source": "components/experimental/tests/relativetime/tests.rs:1053"
+},
+{
+"formatter": "relative",
+"settings": "narrow month auto",
+"locale": "ar-EG",
+"value": "0",
+"expected": "هذا الشهر",
+"source": "components/experimental/tests/relativetime/tests.rs:1054"
+},
+{
+"formatter": "relative",
+"settings": "narrow month auto",
+"locale": "ar-EG",
+"value": "1",
+"expected": "الشهر القادم",
+"source": "components/experimental/tests/relativetime/tests.rs:1055"
+},
+{
+"formatter": "relative",
+"settings": "narrow month auto",
+"locale": "ar-EG",
+"value": "2",
+"expected": "خلال شهرين",
+"source": "components/experimental/tests/relativetime/tests.rs:1056"
+},
+{
+"formatter": "relative",
+"settings": "narrow month auto",
+"locale": "ar-EG",
+"value": "10",
+"expected": "خلال ١٠ أشهر",
+"source": "components/experimental/tests/relativetime/tests.rs:1057"
+},
+{
+"formatter": "relative",
+"settings": "narrow quarter always",
+"locale": "en",
+"value": "-10",
+"expected": "10q ago",
+"source": "components/experimental/tests/relativetime/tests.rs:1065"
+},
+{
+"formatter": "relative",
+"settings": "narrow quarter always",
+"locale": "en",
+"value": "-2",
+"expected": "2q ago",
+"source": "components/experimental/tests/relativetime/tests.rs:1066"
+},
+{
+"formatter": "relative",
+"settings": "narrow quarter always",
+"locale": "en",
+"value": "-1",
+"expected": "1q ago",
+"source": "components/experimental/tests/relativetime/tests.rs:1067"
+},
+{
+"formatter": "relative",
+"settings": "narrow quarter always",
+"locale": "en",
+"value": "0",
+"expected": "in 0q",
+"source": "components/experimental/tests/relativetime/tests.rs:1068"
+},
+{
+"formatter": "relative",
+"settings": "narrow quarter always",
+"locale": "en",
+"value": "1",
+"expected": "in 1q",
+"source": "components/experimental/tests/relativetime/tests.rs:1069"
+},
+{
+"formatter": "relative",
+"settings": "narrow quarter always",
+"locale": "en",
+"value": "2",
+"expected": "in 2q",
+"source": "components/experimental/tests/relativetime/tests.rs:1070"
+},
+{
+"formatter": "relative",
+"settings": "narrow quarter always",
+"locale": "en",
+"value": "10",
+"expected": "in 10q",
+"source": "components/experimental/tests/relativetime/tests.rs:1071"
+},
+{
+"formatter": "relative",
+"settings": "narrow quarter always",
+"locale": "ar-EG",
+"value": "-10",
+"expected": "قبل ١٠ أرباع سنة",
+"source": "components/experimental/tests/relativetime/tests.rs:1074"
+},
+{
+"formatter": "relative",
+"settings": "narrow quarter always",
+"locale": "ar-EG",
+"value": "-2",
+"expected": "قبل ربعي سنة",
+"source": "components/experimental/tests/relativetime/tests.rs:1075"
+},
+{
+"formatter": "relative",
+"settings": "narrow quarter always",
+"locale": "ar-EG",
+"value": "-1",
+"expected": "قبل ربع سنة واحد",
+"source": "components/experimental/tests/relativetime/tests.rs:1076"
+},
+{
+"formatter": "relative",
+"settings": "narrow quarter always",
+"locale": "ar-EG",
+"value": "0",
+"expected": "خلال ٠ ربع سنة",
+"source": "components/experimental/tests/relativetime/tests.rs:1077"
+},
+{
+"formatter": "relative",
+"settings": "narrow quarter always",
+"locale": "ar-EG",
+"value": "1",
+"expected": "خلال ربع سنة واحد",
+"source": "components/experimental/tests/relativetime/tests.rs:1078"
+},
+{
+"formatter": "relative",
+"settings": "narrow quarter always",
+"locale": "ar-EG",
+"value": "2",
+"expected": "خلال ربعي سنة",
+"source": "components/experimental/tests/relativetime/tests.rs:1079"
+},
+{
+"formatter": "relative",
+"settings": "narrow quarter always",
+"locale": "ar-EG",
+"value": "10",
+"expected": "خلال ١٠ أرباع سنة",
+"source": "components/experimental/tests/relativetime/tests.rs:1080"
+},
+{
+"formatter": "relative",
+"settings": "narrow quarter auto",
+"locale": "en",
+"value": "-10",
+"expected": "10q ago",
+"source": "components/experimental/tests/relativetime/tests.rs:1088"
+},
+{
+"formatter": "relative",
+"settings": "narrow quarter auto",
+"locale": "en",
+"value": "-2",
+"expected": "2q ago",
+"source": "components/experimental/tests/relativetime/tests.rs:1089"
+},
+{
+"formatter": "relative",
+"settings": "narrow quarter auto",
+"locale": "en",
+"value": "-1",
+"expected": "last qtr.",
+"source": "components/experimental/tests/relativetime/tests.rs:1090"
+},
+{
+"formatter": "relative",
+"settings": "narrow quarter auto",
+"locale": "en",
+"value": "0",
+"expected": "this qtr.",
+"source": "components/experimental/tests/relativetime/tests.rs:1091"
+},
+{
+"formatter": "relative",
+"settings": "narrow quarter auto",
+"locale": "en",
+"value": "1",
+"expected": "next qtr.",
+"source": "components/experimental/tests/relativetime/tests.rs:1092"
+},
+{
+"formatter": "relative",
+"settings": "narrow quarter auto",
+"locale": "en",
+"value": "2",
+"expected": "in 2q",
+"source": "components/experimental/tests/relativetime/tests.rs:1093"
+},
+{
+"formatter": "relative",
+"settings": "narrow quarter auto",
+"locale": "en",
+"value": "10",
+"expected": "in 10q",
+"source": "components/experimental/tests/relativetime/tests.rs:1094"
+},
+{
+"formatter": "relative",
+"settings": "narrow quarter auto",
+"locale": "ar-EG",
+"value": "-10",
+"expected": "قبل ١٠ أرباع سنة",
+"source": "components/experimental/tests/relativetime/tests.rs:1097"
+},
+{
+"formatter": "relative",
+"settings": "narrow quarter auto",
+"locale": "ar-EG",
+"value": "-2",
+"expected": "قبل ربعي سنة",
+"source": "components/experimental/tests/relativetime/tests.rs:1098"
+},
+{
+"formatter": "relative",
+"settings": "narrow quarter auto",
+"locale": "ar-EG",
+"value": "-1",
+"expected": "الربع الأخير",
+"source": "components/experimental/tests/relativetime/tests.rs:1099"
+},
+{
+"formatter": "relative",
+"settings": "narrow quarter auto",
+"locale": "ar-EG",
+"value": "0",
+"expected": "هذا الربع",
+"source": "components/experimental/tests/relativetime/tests.rs:1100"
+},
+{
+"formatter": "relative",
+"settings": "narrow quarter auto",
+"locale": "ar-EG",
+"value": "1",
+"expected": "الربع القادم",
+"source": "components/experimental/tests/relativetime/tests.rs:1101"
+},
+{
+"formatter": "relative",
+"settings": "narrow quarter auto",
+"locale": "ar-EG",
+"value": "2",
+"expected": "خلال ربعي سنة",
+"source": "components/experimental/tests/relativetime/tests.rs:1102"
+},
+{
+"formatter": "relative",
+"settings": "narrow quarter auto",
+"locale": "ar-EG",
+"value": "10",
+"expected": "خلال ١٠ أرباع سنة",
+"source": "components/experimental/tests/relativetime/tests.rs:1103"
+},
+{
+"formatter": "relative",
+"settings": "narrow year always",
+"locale": "en",
+"value": "-10",
+"expected": "10y ago",
+"source": "components/experimental/tests/relativetime/tests.rs:1111"
+},
+{
+"formatter": "relative",
+"settings": "narrow year always",
+"locale": "en",
+"value": "-2",
+"expected": "2y ago",
+"source": "components/experimental/tests/relativetime/tests.rs:1112"
+},
+{
+"formatter": "relative",
+"settings": "narrow year always",
+"locale": "en",
+"value": "-1",
+"expected": "1y ago",
+"source": "components/experimental/tests/relativetime/tests.rs:1113"
+},
+{
+"formatter": "relative",
+"settings": "narrow year always",
+"locale": "en",
+"value": "0",
+"expected": "in 0y",
+"source": "components/experimental/tests/relativetime/tests.rs:1114"
+},
+{
+"formatter": "relative",
+"settings": "narrow year always",
+"locale": "en",
+"value": "1",
+"expected": "in 1y",
+"source": "components/experimental/tests/relativetime/tests.rs:1115"
+},
+{
+"formatter": "relative",
+"settings": "narrow year always",
+"locale": "en",
+"value": "2",
+"expected": "in 2y",
+"source": "components/experimental/tests/relativetime/tests.rs:1116"
+},
+{
+"formatter": "relative",
+"settings": "narrow year always",
+"locale": "en",
+"value": "10",
+"expected": "in 10y",
+"source": "components/experimental/tests/relativetime/tests.rs:1117"
+},
+{
+"formatter": "relative",
+"settings": "narrow year always",
+"locale": "ar-EG",
+"value": "-10",
+"expected": "قبل ١٠ سنوات",
+"source": "components/experimental/tests/relativetime/tests.rs:1120"
+},
+{
+"formatter": "relative",
+"settings": "narrow year always",
+"locale": "ar-EG",
+"value": "-2",
+"expected": "قبل سنتين",
+"source": "components/experimental/tests/relativetime/tests.rs:1121"
+},
+{
+"formatter": "relative",
+"settings": "narrow year always",
+"locale": "ar-EG",
+"value": "-1",
+"expected": "قبل سنة واحدة",
+"source": "components/experimental/tests/relativetime/tests.rs:1122"
+},
+{
+"formatter": "relative",
+"settings": "narrow year always",
+"locale": "ar-EG",
+"value": "0",
+"expected": "خلال ٠ سنة",
+"source": "components/experimental/tests/relativetime/tests.rs:1123"
+},
+{
+"formatter": "relative",
+"settings": "narrow year always",
+"locale": "ar-EG",
+"value": "1",
+"expected": "خلال سنة واحدة",
+"source": "components/experimental/tests/relativetime/tests.rs:1124"
+},
+{
+"formatter": "relative",
+"settings": "narrow year always",
+"locale": "ar-EG",
+"value": "2",
+"expected": "خلال سنتين",
+"source": "components/experimental/tests/relativetime/tests.rs:1125"
+},
+{
+"formatter": "relative",
+"settings": "narrow year always",
+"locale": "ar-EG",
+"value": "10",
+"expected": "خلال ١٠ سنوات",
+"source": "components/experimental/tests/relativetime/tests.rs:1126"
+},
+{
+"formatter": "relative",
+"settings": "narrow year auto",
+"locale": "en",
+"value": "-10",
+"expected": "10y ago",
+"source": "components/experimental/tests/relativetime/tests.rs:1134"
+},
+{
+"formatter": "relative",
+"settings": "narrow year auto",
+"locale": "en",
+"value": "-2",
+"expected": "2y ago",
+"source": "components/experimental/tests/relativetime/tests.rs:1135"
+},
+{
+"formatter": "relative",
+"settings": "narrow year auto",
+"locale": "en",
+"value": "-1",
+"expected": "last yr.",
+"source": "components/experimental/tests/relativetime/tests.rs:1136"
+},
+{
+"formatter": "relative",
+"settings": "narrow year auto",
+"locale": "en",
+"value": "0",
+"expected": "this yr.",
+"source": "components/experimental/tests/relativetime/tests.rs:1137"
+},
+{
+"formatter": "relative",
+"settings": "narrow year auto",
+"locale": "en",
+"value": "1",
+"expected": "next yr.",
+"source": "components/experimental/tests/relativetime/tests.rs:1138"
+},
+{
+"formatter": "relative",
+"settings": "narrow year auto",
+"locale": "en",
+"value": "2",
+"expected": "in 2y",
+"source": "components/experimental/tests/relativetime/tests.rs:1139"
+},
+{
+"formatter": "relative",
+"settings": "narrow year auto",
+"locale": "en",
+"value": "10",
+"expected": "in 10y",
+"source": "components/experimental/tests/relativetime/tests.rs:1140"
+},
+{
+"formatter": "relative",
+"settings": "narrow year auto",
+"locale": "ar-EG",
+"value": "-10",
+"expected": "قبل ١٠ سنوات",
+"source": "components/experimental/tests/relativetime/tests.rs:1143"
+},
+{
+"formatter": "relative",
+"settings": "narrow year auto",
+"locale": "ar-EG",
+"value": "-2",
+"expected": "قبل سنتين",
+"source": "components/experimental/tests/relativetime/tests.rs:1144"
+},
+{
+"formatter": "relative",
+"settings": "narrow year auto",
+"locale": "ar-EG",
+"value": "-1",
+"expected": "السنة الماضية",
+"source": "components/experimental/tests/relativetime/tests.rs:1145"
+},
+{
+"formatter": "relative",
+"settings": "narrow year auto",
+"locale": "ar-EG",
+"value": "0",
+"expected": "السنة الحالية",
+"source": "components/experimental/tests/relativetime/tests.rs:1146"
+},
+{
+"formatter": "relative",
+"settings": "narrow year auto",
+"locale": "ar-EG",
+"value": "1",
+"expected": "السنة القادمة",
+"source": "components/experimental/tests/relativetime/tests.rs:1147"
+},
+{
+"formatter": "relative",
+"settings": "narrow year auto",
+"locale": "ar-EG",
+"value": "2",
+"expected": "خلال سنتين",
+"source": "components/experimental/tests/relativetime/tests.rs:1148"
+},
+{
+"formatter": "relative",
+"settings": "narrow year auto",
+"locale": "ar-EG",
+"value": "10",
+"expected": "خلال ١٠ سنوات",
+"source": "components/experimental/tests/relativetime/tests.rs:1149"
+},
+{
+"formatter": "units",
+"settings": "square-meter short",
+"locale": "en-US",
+"value": "1000",
+"expected": "1,000 m²",
+"source": "components/experimental/src/dimension/units/categorized_formatter.rs:455"
+},
+{
+"formatter": "units",
+"settings": "square-meter long",
+"locale": "en-US",
+"value": "1000",
+"expected": "1,000 m²",
+"source": "components/experimental/src/dimension/units/categorized_formatter.rs:465"
+},
+{
+"formatter": "units",
+"settings": "square-meter long",
+"locale": "fr-FR",
+"value": "1000",
+"expected": "1 000 mètres carrés",
+"source": "components/experimental/src/dimension/units/categorized_formatter.rs:475"
+},
+{
+"formatter": "units",
+"settings": "square-meter long",
+"locale": "ar-EG",
+"value": "1000",
+"expected": "١٬٠٠٠ متر مربع",
+"source": "components/experimental/src/dimension/units/categorized_formatter.rs:485"
+},
+{
+"formatter": "units",
+"settings": "square-meter short",
+"locale": "en-US",
+"value": "1000",
+"expected": "1,000 m²",
+"source": "components/experimental/src/dimension/units/categorized_formatter.rs:512"
+},
+{
+"formatter": "units",
+"settings": "square-meter long",
+"locale": "en-US",
+"value": "1000",
+"expected": "1,000 m²",
+"source": "components/experimental/src/dimension/units/categorized_formatter.rs:522"
+},
+{
+"formatter": "units",
+"settings": "square-meter long",
+"locale": "fr-FR",
+"value": "1000",
+"expected": "1 000 mètres carrés",
+"source": "components/experimental/src/dimension/units/categorized_formatter.rs:532"
+},
+{
+"formatter": "units",
+"settings": "square-meter long",
+"locale": "ar-EG",
+"value": "1000",
+"expected": "١٬٠٠٠ متر مربع",
+"source": "components/experimental/src/dimension/units/categorized_formatter.rs:542"
+},
+{
+"formatter": "units",
+"settings": "square-meter short",
+"locale": "en-US",
+"value": "1000",
+"expected": "1,000 m²",
+"source": "components/experimental/src/dimension/units/categorized_formatter.rs:576"
+},
+{
+"formatter": "units",
+"settings": "square-meter long",
+"locale": "en-US",
+"value": "1000",
+"expected": "1,000 m²",
+"source": "components/experimental/src/dimension/units/categorized_formatter.rs:586"
+},
+{
+"formatter": "units",
+"settings": "square-meter long",
+"locale": "fr-FR",
+"value": "1000",
+"expected": "1 000 mètres carrés",
+"source": "components/experimental/src/dimension/units/categorized_formatter.rs:596"
+},
+{
+"formatter": "units",
+"settings": "square-meter long",
+"locale": "ar-EG",
+"value": "1000",
+"expected": "١٬٠٠٠ متر مربع",
+"source": "components/experimental/src/dimension/units/categorized_formatter.rs:606"
+},
+{
+"formatter": "units",
+"settings": "second short",
+"locale": "en-US",
+"value": "1000",
+"expected": "1,000 sec",
+"source": "components/experimental/src/dimension/units/categorized_formatter.rs:632"
+},
+{
+"formatter": "units",
+"settings": "second long",
+"locale": "en-US",
+"value": "1000",
+"expected": "1,000 seconds",
+"source": "components/experimental/src/dimension/units/categorized_formatter.rs:642"
+},
+{
+"formatter": "units",
+"settings": "second long",
+"locale": "fr-FR",
+"value": "1000",
+"expected": "1 000 secondes",
+"source": "components/experimental/src/dimension/units/categorized_formatter.rs:652"
+},
+{
+"formatter": "units",
+"settings": "second long",
+"locale": "ar-EG",
+"value": "1000",
+"expected": "١٬٠٠٠ ثانية",
+"source": "components/experimental/src/dimension/units/categorized_formatter.rs:662"
+}
+]

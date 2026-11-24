@@ -426,6 +426,14 @@ them and each part is checked against ICU4C's output.
   `CurrencyFormatterICU4XTests` (66 cases from `Verification/icu4x_currency_cases.py`; 46 run, 2 follow ICU4C: the
   escudo's space before its empty symbol; 20 need the code, no-currency or accounting forms, which only the lower
   layer has).
+- 2026-11-24. ICU4X's tests of the other ICU4X-shaped formatters ported: `ICU4XFormatterTests` (765 cases from
+  `Verification/icu4x_formatter_cases.py`, each with the line of ICU4X's source that has its text): decimal 10,
+  percent 12, relative time 689, units 16, compact 38. 753 run (12 need grouping strategies that the small formatters
+  do not have); all pass, 9 with ICU4C's text where ICU4X differs (a numbering system without symbols of its own,
+  Anii's percent grouping, the long width of square meters in English), each checked with the ICU4C oracle. The
+  currency tests now take compact_format.rs too (121 cases; the 2 that the first reading missed are in), store ICU4C's
+  text with each case (from the oracle) and expect it, on the small formatter and on the lower layer; ICU4X differs
+  from ICU4C in 26 (pinned). One difference from ICU4C kept: the escudo's long name (known-differences.md).
 
 ## Data without the user's knowledge (plan of 2026-11-20, decision 112)
 
