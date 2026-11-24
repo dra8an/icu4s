@@ -223,6 +223,13 @@ echo "-- values that the data does not have: a zone, a unit, a locale"
 work/FieldSetApp/.build/release/DemoApp en-IN INR parsec Asia/Kolkata | tail -4
 echo "the app: $(stat -f%z work/FieldSetApp/.build/release/DemoApp) bytes"
 
+echo; echo "== 13. An app that lists a product it does not use (decision 181) =="
+copy_app UnusedProductApp
+sed -i '' 's|.product(name: "DatePatterns", package: "icu4s"), "DemoAppICUData"\]|.product(name: "DatePatterns", package: "icu4s"), .product(name: "Collation", package: "icu4s"), "DemoAppICUData"]|' work/UnusedProductApp/Package.swift
+NOTE=$(tool work/UnusedProductApp update | grep 'lists the product')
+echo "$NOTE" | cut -c1-200
+[ "$(echo "$NOTE" | grep -c 'the product Collation,')" = 1 ] || { echo "FAILED: no note of the unused product Collation"; FAILURES+=("no note of the unused product Collation"); }
+
 if [ ${#FAILURES[@]} -gt 0 ]; then
     echo
     echo "FAILED: ${#FAILURES[@]} of the builds did not do what they should:"

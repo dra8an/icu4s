@@ -173,6 +173,14 @@ struct Random {
 }
 
 @Suite struct ToolTests {
+    /// The module of a library's object file, in the layouts of both of SwiftPM's build systems (decision 181).
+    @Test func moduleOfObject() {
+        #expect(Tool.moduleOfObject(".build/out/Intermediates.noindex/icu4s.build/Debug/Bidi-t.build/Objects-normal/arm64/BidiAlgorithm.o") == "Bidi")
+        #expect(Tool.moduleOfObject(".build/arm64-apple-macosx/debug/Core.build/Table.swift.o") == "Core")
+        #expect(Tool.moduleOfObject(".build/out/Products/Debug/Core.o") == nil)
+        #expect(Tool.moduleOfObject("main.o") == nil)
+    }
+
     @Test func whatChanged() throws {
         let old = try Manifest(text: #"{"manifest": 1, "locales": {"de": ["code"], "ja": ["localizations"]}, "kinds": {"dates/names": {"sources": ["code"], "keys": {"calendar": ["gregorian"]}}}}"#)
         let new = try Manifest(text: #"{"manifest": 1, "locales": {"de": ["code"], "ja": ["code", "localizations"], "fr": ["code"]}, "kinds": {"dates/names": {"sources": ["code"], "keys": {"calendar": ["gregorian", "japanese"]}}, "names/regions": {"sources": ["code"]}}}"#)

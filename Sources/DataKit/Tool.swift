@@ -147,7 +147,8 @@ public struct Tool {
     }
 
     /// Compiles the package. A failure of the link is not an error here: the objects are what we read.
-    func compileApp(_ scanPath: String) throws -> [String] {
+    /// The objects of the app's targets, all objects of the build, and the products each target lists.
+    func compileApp(_ scanPath: String) throws -> (app: [String], all: [String], products: [String: [String]]) {
         let result = try Tool.run(["swift", "build", "--build-path", scanPath], directory: package)
         let output = Tool.plain(result.output)
         if result.code != 0 {
@@ -161,9 +162,11 @@ public struct Tool {
         }
         // Only the objects of the app's own targets: the library's objects are not the app's code. (Each initializer of the
         // new API is @_alwaysEmitIntoClient, and the library's object has a copy of it too, with the data symbols in it.)
-        let objects = appObjects(Tool.objectFiles(under: scanPath), targets: try appTargets())
+        let all = Tool.objectFiles(under: scanPath)
+        let described = try describe()
+        let objects = appObjects(all, targets: described.targets)
         if objects.isEmpty { throw Stop("the build made no object files of the app's targets") }
-        return objects
+        return (objects, all, described.products)
     }
 
     /// The objects of the app's own targets among object files: the library's objects are not the app's code (and
@@ -177,22 +180,99 @@ public struct Tool {
         }
     }
 
-    /// The names of the targets of the app's package (`swift package describe`).
     /// The targets of the app as the folders of its Sources (the standard layout), for the plugin.
     func sourceTargets() -> Set<String> {
         Set(((try? FileManager.default.contentsOfDirectory(atPath: package + "/Sources")) ?? []).filter { !$0.hasPrefix(".") })
     }
 
-    func appTargets() throws -> Set<String> {
+    func appTargets() throws -> Set<String> { try describe().targets }
+
+    /// The names of the targets of the app's package, and the products of other packages that each target lists
+    /// (`swift package describe`).
+    func describe() throws -> (targets: Set<String>, products: [String: [String]]) {
         let result = try Tool.run(["swift", "package", "describe", "--type", "json"], directory: package)
         guard result.code == 0, let start = result.output.firstIndex(of: "{") else { throw Stop("swift package describe failed:\n" + result.output.suffix(500)) }
         guard case .object(let root) = try JSON.parse(String(result.output[start...])), case .array(let targets)? = root["targets"] else {
             throw Stop("swift package describe: no targets")
         }
-        return Set(targets.compactMap { target -> String? in
-            if case .object(let fields) = target, case .string(let name)? = fields["name"] { return name }
-            return nil
-        })
+        var names: Set<String> = [], products: [String: [String]] = [:]
+        for target in targets {
+            guard case .object(let fields) = target, case .string(let name)? = fields["name"] else { continue }
+            names.insert(name)
+            if case .array(let listed)? = fields["product_dependencies"] {
+                products[name] = listed.compactMap { if case .string(let product) = $0 { return product }; return nil }
+            }
+        }
+        return (names, products)
+    }
+
+    /// The module of a library's object file: the last folder `<Module>-t.build` (or `<Module>.build`) in its path.
+    static func moduleOfObject(_ path: String) -> String? {
+        let parts = path.split(separator: "/").map(String.init)
+        if parts.contains("Products") { return nil }   // the objects of whole modules repeat the files' objects
+        guard let folder = parts.last(where: { $0.hasSuffix(".build") && $0 != ".build" }) else { return nil }
+        let module = folder.hasSuffix("-t.build") ? String(folder.dropLast(8)) : String(folder.dropLast(6))
+        return module.isEmpty ? nil : module
+    }
+
+    /// The modules that a module re-exports (`@_exported import M` in its sources; the build lists the sources in
+    /// `<Module>.SwiftFileList`, or `sources` in SwiftPM's older layout). An app can use a product only for them: the
+    /// product Dates is how an app gets `Gregorian` of the module CalendarComplex.
+    static func reexports(module: String, objects: [String]) -> Set<String> {
+        var found: Set<String> = []
+        for folder in Set(objects.map { ($0 as NSString).deletingLastPathComponent }) {
+            let candidates = [folder + "/\(module).SwiftFileList", folder + "/sources"]
+            guard let list = candidates.lazy.compactMap({ try? String(contentsOfFile: $0, encoding: .utf8) }).first else { continue }
+            for source in list.split(separator: "\n") {
+                guard let text = try? String(contentsOfFile: String(source).trimmingCharacters(in: .whitespaces), encoding: .utf8) else { continue }
+                for line in text.split(separator: "\n") where line.hasPrefix("@_exported import ") {
+                    // "@_exported import M", or "@_exported import struct M.Name"
+                    let words = line.split(separator: " ").dropFirst(2)
+                    if let name = (words.count > 1 ? words.dropFirst().first : words.first)?.split(separator: ".").first { found.insert(String(name)) }
+                }
+            }
+        }
+        return found
+    }
+
+    /// The products that a target of the app lists and that nothing in the app uses (decision 181).
+    /// swiftc marks every public symbol of a module "no dead strip", so an app keeps all public code of each module it
+    /// links, called or not: a product listed and not used costs the app the whole public code of its module.
+    /// Used: its module is reached (it defines a symbol that the app's code names, or that a reached module names), or
+    /// the app's code names a symbol of a module that the product re-exports.
+    func unusedProducts(appObjects: [String], libraryObjects: [String], products: [String: [String]]) throws -> [String] {
+        let byModule = Dictionary(grouping: libraryObjects.compactMap { path in Tool.moduleOfObject(path).map { ($0, path) } }, by: { $0.0 })
+            .mapValues { $0.map { $0.1 } }
+        let listed = Set(products.values.joined()).intersection(byModule.keys)
+        if listed.isEmpty { return [] }
+        // Each module's defined symbols and the symbols it names.
+        var definedIn: [String: String] = [:], names: [String: Set<String>] = [:]
+        func symbolName(_ line: Substring) -> String? { line.split(separator: " ").last.map(String.init) }
+        for (module, files) in byModule {
+            for line in try Tool.run(["nm", "-g", "-U", "-j"] + files).output.split(separator: "\n") where !line.hasSuffix(":") {
+                definedIn[String(line)] = module
+            }
+            names[module] = Set(try Tool.run(["nm", "-u"] + files).output.split(separator: "\n").compactMap(symbolName))
+        }
+        var reached: Set<String> = []
+        let named = Set(try Tool.run(["nm", "-u"] + appObjects).output.split(separator: "\n").compactMap(symbolName).compactMap { definedIn[$0] })
+        var work = Array(named)
+        while let module = work.popLast() {
+            guard reached.insert(module).inserted else { continue }
+            work += (names[module] ?? []).compactMap { definedIn[$0] }.filter { !reached.contains($0) }
+        }
+        var notes: [String] = []
+        for target in products.keys.sorted(by: byBytes) {
+            let unused = (products[target] ?? []).filter { product in
+                listed.contains(product) && !reached.contains(product)
+                    && Tool.reexports(module: product, objects: byModule[product] ?? []).isDisjoint(with: named)
+            }
+            if unused.isEmpty { continue }
+            notes.append("the target \(target) lists the product\(unused.count == 1 ? "" : "s") \(unused.joined(separator: ", ")), and nothing in the app "
+                + "calls into \(unused.count == 1 ? "that module" : "those modules"): an app keeps all public code of each module it links, "
+                + "used or not; remove \(unused.count == 1 ? "it" : "them") from the target's dependencies (and the import)")
+        }
+        return notes
     }
 
     // ---------------------------------------------------------------- collect
@@ -204,13 +284,17 @@ public struct Tool {
 
         // Source 1: the code.
         let objects: [String]
+        var libraryObjects: [String] = [], products: [String: [String]] = [:]
         if let folder = self.objects {
             // The targets from the folders of Sources: the plugin holds the package's lock, so `swift package describe`
-            // would wait for it forever.
+            // would wait for it forever. (So the plugin does not check for unused products either.)
             objects = appObjects(Tool.objectFiles(under: folder), targets: sourceTargets())
             if objects.isEmpty { throw Stop("no object files of the app's targets in \(folder)") }
         } else {
-            objects = try compileApp(package + "/.build/icu-data-scan")
+            let built = try compileApp(package + "/.build/icu-data-scan")
+            objects = built.app
+            libraryObjects = built.all.filter { !built.app.contains($0) }
+            products = built.products
         }
         // Not the objects of the data target itself: its hook of the properties names the property tables of the last
         // update (decision 144), which are not a need of the code.
@@ -500,6 +584,7 @@ public struct Tool {
         if runTimeLocale && result.locales.values.contains(where: { $0.contains("localizations") || $0.contains("configuration") }) {
             notes.append("the app takes locales at run time: it gets the locales of its localizations and of the configuration")
         }
+        notes += try unusedProducts(appObjects: objects, libraryObjects: libraryObjects, products: products)
         return (result, notes)
     }
 

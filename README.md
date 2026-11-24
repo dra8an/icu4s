@@ -35,7 +35,7 @@ swift run --package-path <icu4s> icu4s-data update --package . --data-target Dem
 swift build
 ```
 
-`update` compiles the app, reads which kinds, calendars and locales the code names, adds the localizations of the app and the file `icu-data.json`, writes `icu-data.manifest.json`, and writes the data. `check` does the same with no change of a file, for CI. Both are also a SwiftPM command: `swift package --allow-writing-to-package-directory icu-data update`.
+`update` compiles the app, reads which kinds, calendars and locales the code names, adds the localizations of the app and the file `icu-data.json`, writes `icu-data.manifest.json`, and writes the data. `check` does the same with no change of a file, for CI. Both are also a SwiftPM command: `swift package --allow-writing-to-package-directory icu-data update`. They also name each icu4s product that a target lists and the app does not use: an app keeps all public code of each module it links, called or not, so an unused product costs its whole module (decision 181; not in the SwiftPM command).
 
 The core module `Core` has the calendars that are built on the Gregorian calendar (Gregorian, ISO 8601, Buddhist, ROC, Japanese). An app that names another calendar (`.hebrew`, `.persian`, `.islamic_umalqura`, ...) adds the product `Calendars` to its dependencies.
 
