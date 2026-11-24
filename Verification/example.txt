@@ -490,3 +490,6 @@ the app: 2107640 bytes
 
 == 13. An app that lists a product it does not use (decision 181) ==
 note: the target DemoApp lists the product Collation, and nothing in the app calls into that module: an app keeps all public code of each module it links, used or not; remove it from the target's depe
+
+== 14. A package with 2 executables: one update reads the code of both (D1, 2026-11-24) ==
+the second app says: ￥1,500

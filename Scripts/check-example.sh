@@ -230,6 +230,23 @@ NOTE=$(tool work/UnusedProductApp update | grep 'lists the product')
 echo "$NOTE" | cut -c1-200
 [ "$(echo "$NOTE" | grep -c 'the product Collation,')" = 1 ] || { echo "FAILED: no note of the unused product Collation"; FAILURES+=("no note of the unused product Collation"); }
 
+echo; echo "== 14. A package with 2 executables: one update reads the code of both (D1, 2026-11-24) =="
+copy_app TwoAppsApp
+# No data yet, so that the first link of the scan build fails, as in a new package.
+find work/TwoAppsApp/Sources/DemoAppICUData -name '*.c' -delete; rm -f work/TwoAppsApp/icu-data.manifest.json
+echo '// The data tool writes the data here.' > work/TwoAppsApp/Sources/DemoAppICUData/placeholder.c
+mkdir -p work/TwoAppsApp/Sources/SecondApp
+cat > work/TwoAppsApp/Sources/SecondApp/main.swift <<'SWIFT'
+import Core
+import Numbers
+import Currencies
+print(CurrencyFormatter(currency: .jpy, locale: .ja).format(DecimalNumber(1500)))
+SWIFT
+perl -i -pe 's|^(\s+)\.target\(name: "DemoAppICUData"|$1.executableTarget(name: "SecondApp", dependencies: [.product(name: "Core", package: "icu4s"), .product(name: "Numbers", package: "icu4s"), .product(name: "Currencies", package: "icu4s"), "DemoAppICUData"]),\n$1.target(name: "DemoAppICUData"|' work/TwoAppsApp/Package.swift
+tool work/TwoAppsApp update | grep -E '^  \+ currency|^icu-data:' | cut -c1-120
+(cd work/TwoAppsApp && swift build 2>&1 | plain | grep -E 'error|Undefined' | head -3; exit "${PIPESTATUS[0]}") || { echo "FAILED: the build of work/TwoAppsApp"; FAILURES+=("the build of work/TwoAppsApp failed"); }
+echo "the second app says: $(work/TwoAppsApp/.build/debug/SecondApp)"
+
 if [ ${#FAILURES[@]} -gt 0 ]; then
     echo
     echo "FAILED: ${#FAILURES[@]} of the builds did not do what they should:"

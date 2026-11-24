@@ -152,9 +152,7 @@ public struct Tool {
         let result = try Tool.run(["swift", "build", "--build-path", scanPath], directory: package)
         let output = Tool.plain(result.output)
         if result.code != 0 {
-            let errors = output.split(separator: "\n").map(String.init).filter {
-                $0.contains("error:") && !$0.contains("linker command failed") && !$0.hasPrefix("error: Ld ") && !$0.contains("Build failed")
-            }
+            let errors = Tool.compileErrors(output)
             if !errors.isEmpty || !output.contains("Undefined symbols") {
                 let lines = errors.isEmpty ? Array(output.split(separator: "\n").map(String.init).suffix(10)) : Array(errors.prefix(10))
                 throw Stop("the app does not compile:\n" + lines.joined(separator: "\n"))
@@ -162,11 +160,34 @@ public struct Tool {
         }
         // Only the objects of the app's own targets: the library's objects are not the app's code. (Each initializer of the
         // new API is @_alwaysEmitIntoClient, and the library's object has a copy of it too, with the data symbols in it.)
-        let all = Tool.objectFiles(under: scanPath)
+        var all = Tool.objectFiles(under: scanPath)
         let described = try describe()
+        // A target that the build did not compile: in a package with several executables, the first link that fails
+        // (the data is not written yet) stops the build before the others are compiled, and their code would go
+        // unread (found by D1's example pages, 2026-11-24). Compile each such target alone (--target).
+        let compiled = Set(appObjects(all, targets: described.targets).compactMap { path in
+            path.split(separator: "/").map(String.init).compactMap { part -> String? in
+                for suffix in ["-t.build", "-p.build", ".build"] where part.hasSuffix(suffix) { return String(part.dropLast(suffix.count)) }
+                return nil
+            }.last
+        })
+        for target in described.targets.subtracting(compiled).sorted(by: byBytes) {
+            // An executable target is linked too, which fails as above; only an error of the compiler stops.
+            let single = try Tool.run(["swift", "build", "--build-path", scanPath, "--target", target], directory: package)
+            let errors = Tool.compileErrors(Tool.plain(single.output))
+            if single.code != 0 && !errors.isEmpty { throw Stop("the app does not compile:\n" + errors.prefix(10).joined(separator: "\n")) }
+        }
+        if !described.targets.subtracting(compiled).isEmpty { all = Tool.objectFiles(under: scanPath) }
         let objects = appObjects(all, targets: described.targets)
         if objects.isEmpty { throw Stop("the build made no object files of the app's targets") }
         return (objects, all, described.products)
+    }
+
+    /// The lines of a build's output that are errors of the compiler, not of the link.
+    static func compileErrors(_ output: String) -> [String] {
+        output.split(separator: "\n").map(String.init).filter {
+            $0.contains("error:") && !$0.contains("linker command failed") && !$0.hasPrefix("error: Ld ") && !$0.contains("Build failed")
+        }
     }
 
     /// The objects of the app's own targets among object files: the library's objects are not the app's code (and
