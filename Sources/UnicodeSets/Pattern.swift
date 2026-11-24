@@ -46,10 +46,9 @@ extension UnicodeSet {
         try self.init(pattern: pattern, resolved: UnicodeSetPatterns.table, properties: PropertySource.shipped)
     }
 
-    // Decision 144.
+    // Decisions 144 and 152 (not public).
     /// The set of a pattern: from the sets that the data tool resolved for the app's literal patterns when the data has
-    /// it, else read with the properties of a source. Only for `init(pattern:)`, which is emitted into the
-    /// app (decision 152: not public).
+    /// it, else read with the properties of a source. Only for `init(pattern:)`, which is emitted into the app.
     @usableFromInline
     package init(pattern: String, resolved: UnicodeSetPatterns, properties: PropertySource) throws {
         let reader = TableReader(table: resolved.table, locales: resolved.locales, kind: 52, name: "unicodeset/patterns")

@@ -8,8 +8,9 @@ import Core
 
 extension ListFormat: @unchecked @retroactive Sendable {}
 
-/// Writes a list of items: "a, b, and c" in English, "a, b y c" in Spanish. ICU4X's ListFormatter (named after CLDR's
-/// listPatterns, as DatePatternFormatter: Foundation has a ListFormatter, decision 116; the name of decision 167).
+// Decisions 116 and 167 (the name).
+/// Writes a list of items: "a, b, and c" in English, "a, b y c" in Spanish. ICU4X's ListFormatter, named after CLDR's
+/// listPatterns as DatePatternFormatter is (Foundation has a ListFormatter).
 public struct ListPatternFormatter: Sendable {
     /// What the list says of its items.
     public enum ListType: Sendable, Hashable {

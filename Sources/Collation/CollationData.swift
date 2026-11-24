@@ -33,8 +33,9 @@ internal import Synchronization
 
 // @unchecked: the buffer views are immutable after init and their memory is owned by `storage`, which the struct retains.
 // TODO: Keep the buffer views in one Sendable wrapper type for immutable buffers, so that only that type needs @unchecked Sendable and this one can drop it.
+// Decision 129 and the rule of CLAUDE.md.
 /// (icu4s: a final class, not the branch's struct: read-only data is a class of lets, so that an app has no copy code
-/// for it; decision 129 and the rule of CLAUDE.md.)
+/// for it.)
 package final class CollationData: @unchecked Sendable {
     // indexes[] slots (CollationDataReader::IX_*).
     private enum IX {
@@ -74,10 +75,11 @@ package final class CollationData: @unchecked Sendable {
     let unsafeBackward: UnsafeBufferPointer<UInt32>
     /// Fast Latin mini-CE table (CollationFastLatin format), empty if the data has none or carries an unsupported format version. Tailorings without their own fall back to the base's at the collator level, but only when `fastLatinFromBase`.
     let fastLatinTable: UnsafeBufferPointer<UInt16>
+    // Decision 129.
     /// True when the options word has the fast Latin version and the data has no table of its own: a tailoring then uses
     /// the base's table (CollationDataReader::read of ICU4C). With the version 0, the tailoring has no fast path at all
-    /// (en-US-POSIX, the search types): the base's table would give the root order. (icu4s, decision 129: the branch
-    /// took the base's table in both cases.)
+    /// (en-US-POSIX, the search types): the base's table would give the root order. (icu4s: the branch took the base's
+    /// table in both cases.)
     let fastLatinFromBase: Bool
 
     package enum ParseError: Error {

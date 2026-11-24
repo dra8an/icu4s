@@ -236,9 +236,10 @@ extension CollationTypeTables {
     }
 }
 
+// Decision 93.
 /// The value of a key for a locale, by ICU4C's fallback of collation data: the canonical identifier without its
-/// extensions, then each truncation ("az-IQ", "az", "und"), not the run-time fallbacks of the other data (az-IQ to az-Arab,
-/// decision 93). The data has an entry for every identifier of its list where this gives another value than ICU4C.
+/// extensions, then each truncation ("az-IQ", "az", "und"), not the run-time fallbacks of the other data (az-IQ to
+/// az-Arab). The data has an entry for every identifier of its list where this gives another value than ICU4C.
 func truncationLookup(_ table: TableReader, _ kind: String, _ locale: String, key: Int) -> UnsafeRawBufferPointer? {
     var candidate = LocaleKeywords(LocaleStart(table: table, kind: kind, identifier: locale).requested).base
     while true {

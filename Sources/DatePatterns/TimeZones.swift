@@ -64,8 +64,9 @@ public struct TimeZoneRules: Sendable {
         (signed32(types + 8 * index), signed32(types + 8 * index + 4))
     }
 
-    /// When the app's data has only the zone's recent rules (decision 115: a zone that the app takes at run time, beside
-    /// those of its regions), the first instant that they cover: 1 January of a year, 00:00 UTC. nil: the data has all the
+    // Decision 115.
+    /// When the app's data has only the zone's recent rules (a zone that the app takes at run time, beside those of its
+    /// regions), the first instant that they cover: 1 January of a year, 00:00 UTC. nil: the data has all the
     /// zone's history. Before that instant the zone has the rules that were in force at it, which may be wrong.
     public var rulesStartSecondsSince1970: Double? {
         guard bytes.u8(at + 9) == 1 else { return nil }
