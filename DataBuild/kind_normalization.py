@@ -11,6 +11,13 @@ normalization, key 0: the canonical data, a trie (below) whose value for a code 
 normalization, key 2: the compositions: u32 count of the BMP ones, u32 count of the others, then (u16 first, u16 second,
     u16 composite) for each BMP one, then (u32, u32, u32) for each other one; each list sorted by first and second. They
     are the canonical decompositions of 2 code points that compose again ("=" in nfc.txt). Hangul composes by arithmetic.
+normalization, key 3: the property NFC_QC, for the quick check (decision 170): u32 count of the code points that are
+    Maybe, u32 count of the ranges that are No, the u32 code points (sorted), the ranges (u32 first, u32 last; sorted).
+    Maybe: a code point that composes with the one before it (the second of a composition, the Hangul vowels and
+    trailing consonants), and a composite whose decomposition starts with one (U+113C5). No: a code point with a canonical
+    decomposition that does not compose back to itself (singletons, decompositions that start with a mark, composition
+    exclusions; ">" in nfc.txt). NFKC_QC is the same but No also for a compatibility decomposition (key 0 of
+    normalization/compat).
 normalization/compat, key 0: the compatibility data, a trie whose value is the offset (bits 5..31) and the length in
     UTF-16 units (0..4) of the full compatibility decomposition (NFKD), for the code points where it differs from the
     canonical one.
@@ -120,7 +127,19 @@ def build(folder):
     other = [pair for pair in pairs if max(pair) > 0xFFFF]
     compositions = (struct.pack("<2I", len(bmp), len(other)) + b"".join(struct.pack("<3H", *pair) for pair in bmp)
                     + b"".join(struct.pack("<3I", *pair) for pair in other))
-    return canonical_bytes, compat_bytes, compositions, (ccc, canonical, compat, pairs), values, compat_values
+    # NFC_QC: Maybe (composes with the one before; a composite that starts with one), No (does not compose back).
+    seconds = {pair[1] for pair in pairs} | set(range(0x1161, 0x1176)) | set(range(0x11A8, 0x11C3))
+    maybe = sorted(seconds | {cp for cp in composing if full_decomposition(cp, canonical)[0] in seconds})
+    no = sorted(cp for cp in canonical if cp not in composing and not HANGUL_FIRST <= cp <= HANGUL_LAST)
+    ranges = []
+    for cp in no:
+        if ranges and ranges[-1][1] == cp - 1:
+            ranges[-1][1] = cp
+        else:
+            ranges.append([cp, cp])
+    compositions_backward = (struct.pack("<2I", len(maybe), len(ranges)) + b"".join(struct.pack("<I", cp) for cp in maybe)
+                             + b"".join(struct.pack("<2I", *r) for r in ranges))
+    return canonical_bytes, compat_bytes, compositions, (ccc, canonical, compat, pairs), values, compat_values, compositions_backward
 
 
 class Normalization:
@@ -134,10 +153,11 @@ class Normalization:
         pass
 
     def finish(self, locales):
-        canonical, compat, compositions = build(self.folder)[:3]
+        built = build(self.folder)
+        canonical, compat, compositions, backward = built[0], built[1], built[2], built[6]
         self.compat = compat
         table = tables.Table(self.kind)
-        table.entries["und"] = {0: canonical, 2: compositions}
+        table.entries["und"] = {0: canonical, 2: compositions, 3: backward}
         print("normalization: canonical %d bytes, compositions %d bytes; normalization/compat: %d bytes" % (len(canonical), len(compositions), len(compat)))
         return table
 

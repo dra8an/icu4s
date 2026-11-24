@@ -174,3 +174,37 @@ private func check(_ c: [String], _ line: Substring, _ wrong: inout [String]) {
         #expect(scalars(nfkc.normalize("\u{02DA}\u{0339} \u{FB2C}\u{05B6}")) == scalars(" \u{0339}\u{030A} \u{05E9}\u{05B6}\u{05BC}\u{05C1}"))
     }
 }
+
+/// ICU4C's tests of the quick check (test/cintltst/cnormtst.c: TestQuickCheckResultNO, TestQuickCheckResultYES,
+/// TestQuickCheckResultMAYBE; decision 170). TestQuickCheckStringResult's texts are compared with ICU4C in
+/// Scripts/verify-icu4c.sh normalization, with the quick check of every code point and of NormalizationTest.txt's texts.
+struct QuickCheckTests {
+    private func check(_ values: [UInt32], _ form: (String) -> QuickCheckResult, _ want: QuickCheckResult, _ name: String) {
+        for value in values {
+            #expect(form(String(Unicode.Scalar(value)!)) == want, "\(name) U+\(String(value, radix: 16, uppercase: true))")
+        }
+    }
+
+    @Test func resultNo() {
+        check([0x00C5, 0x0407, 0x1E00, 0x1F57, 0x220C, 0x30AE, 0xAC00, 0xD7A3, 0xFB36, 0xFB4E], nfd.quickCheck, .no, "NFD")
+        check([0x0340, 0x0F93, 0x1F77, 0x1FBB, 0x1FEB, 0x2000, 0x232A, 0xF900, 0xFA1E, 0xFB4E], nfc.quickCheck, .no, "NFC")
+        check([0x00A0, 0x02E4, 0x1FDB, 0x24EA, 0x32FE, 0xAC00, 0xFB4E, 0xFA10, 0xFF3F, 0xFA2D], nfkd.quickCheck, .no, "NFKD")
+        check([0x00A0, 0x017F, 0x2000, 0x24EA, 0x32FE, 0x33FE, 0xFB4E, 0xFA10, 0xFF3F, 0xFA2D], nfkc.quickCheck, .no, "NFKC")
+    }
+
+    @Test func resultYes() {
+        let low = Array(UInt32(0)..<0xA0)
+        for (form, name) in [(nfd.quickCheck, "NFD"), (nfc.quickCheck, "NFC"), (nfkd.quickCheck, "NFKD"), (nfkc.quickCheck, "NFKC")] as [((String) -> QuickCheckResult, String)] {
+            check(low, form, .yes, name)
+        }
+        check([0x00C6, 0x017F, 0x0F74, 0x1000, 0x1E9A, 0x2261, 0x3075, 0x4000, 0x5000, 0xF000], nfd.quickCheck, .yes, "NFD")
+        check([0x0400, 0x0540, 0x0901, 0x1000, 0x1500, 0x1E9A, 0x3000, 0x4000, 0x5000, 0xF000], nfc.quickCheck, .yes, "NFC")
+        check([0x00AB, 0x02A0, 0x1000, 0x1027, 0x2FFB, 0x3FFF, 0x4FFF, 0xA000, 0xF000, 0xFA27], nfkd.quickCheck, .yes, "NFKD")
+        check([0x00B0, 0x0100, 0x0200, 0x0A02, 0x1000, 0x2010, 0x3030, 0x4000, 0xA000, 0xFA0E], nfkc.quickCheck, .yes, "NFKC")
+    }
+
+    @Test func resultMaybe() {
+        check([0x0306, 0x0654, 0x0BBE, 0x102E, 0x1161, 0x116A, 0x1173, 0x1175, 0x3099, 0x309A], nfc.quickCheck, .maybe, "NFC")
+        check([0x0300, 0x0654, 0x0655, 0x09D7, 0x0B3E, 0x0DCF, 0x0DDF, 0x102E, 0x11A8, 0x3099], nfkc.quickCheck, .maybe, "NFKC")
+    }
+}

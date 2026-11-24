@@ -915,6 +915,21 @@ case "segment":
         print(out, terminator: "")
     }
 
+case "time-normalized":
+    // icu4s-verify time-normalized: nanoseconds of isNormalized (NFC: the quick check, and the old way by composing; NFD)
+    // on two texts, 200,000 times each (decision 170; ICU4C's: the same texts with Normalizer2::isNormalized).
+    let nfc = data.canonicalNormalization.composingNormalizer(), nfd = data.canonicalNormalization.decomposingNormalizer()
+    for text in ["Grüße aus Köln, schöne Äpfel und Bären. The quick brown fox jumps over the lazy dog.",
+                 "Tiếng Việt có dấu: Hà Nội, Đà Nẵng, Huế; ἀρχὴ καὶ τέλος; 한국어 텍스트"] {
+        for (name, test) in [("NFC", { nfc.isNormalized(text) }), ("NFC by composing", { nfc.isNormalizedByComposing(text) }), ("NFD", { nfd.isNormalized(text) })] as [(String, () -> Bool)] {
+            let start = ContinuousClock.now
+            var count = 0
+            for _ in 0..<200_000 { if test() { count += 1 } }
+            let elapsed = ContinuousClock.now - start
+            print(name, Int(Double(elapsed.components.attoseconds) / 1e9 / 200_000 + Double(elapsed.components.seconds) * 1e9 / 200_000), "ns", count)
+        }
+    }
+
 case "normalize":
     // icu4s-verify normalize      standard input: one text on each line, as code points in hexadecimal separated by spaces
     // ("all": every code point alone, 0 to 10FFFF without the surrogates). Each line of the output: the text, then its
@@ -922,7 +937,16 @@ case "normalize":
     let forms = [data.canonicalNormalization.composingNormalizer().normalize, data.canonicalNormalization.decomposingNormalizer().normalize,
                  data.compatibilityNormalization.composingNormalizer().normalize, data.compatibilityNormalization.decomposingNormalizer().normalize]
     func hex(_ text: String) -> String { text.unicodeScalars.map { String($0.value, radix: 16, uppercase: true) }.joined(separator: " ") }
-    func line(_ text: String) -> String { hex(text) + "\t" + forms.map { hex($0(text)) }.joined(separator: "\t") + "\n" }
+    // Then the quick check of the text in each form (Y, N, M) and isNormalized (1, 0) in each (decision 170).
+    let checks = [data.canonicalNormalization.composingNormalizer().quickCheck, data.canonicalNormalization.decomposingNormalizer().quickCheck,
+                  data.compatibilityNormalization.composingNormalizer().quickCheck, data.compatibilityNormalization.decomposingNormalizer().quickCheck]
+    let normalized = [data.canonicalNormalization.composingNormalizer().isNormalized, data.canonicalNormalization.decomposingNormalizer().isNormalized,
+                      data.compatibilityNormalization.composingNormalizer().isNormalized, data.compatibilityNormalization.decomposingNormalizer().isNormalized]
+    func check(_ result: QuickCheckResult) -> String { switch result { case .yes: "Y"; case .no: "N"; case .maybe: "M" } }
+    func line(_ text: String) -> String {
+        hex(text) + "\t" + forms.map { hex($0(text)) }.joined(separator: "\t") + "\t" + checks.map { check($0(text)) }.joined(separator: "\t")
+            + "\t" + normalized.map { $0(text) ? "1" : "0" }.joined(separator: "\t") + "\n"
+    }
     while let input = readLine() {
         var out = ""
         if input == "all" {

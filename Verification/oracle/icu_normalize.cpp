@@ -1,6 +1,7 @@
 // Prints texts in the 4 normalization forms as ICU4C's Normalizer2 writes them, in the same form as "icu4s-verify
 // normalize". Standard input: one text on each line, as code points in hexadecimal separated by spaces; "all": every
-// code point alone (0 to 10FFFF without the surrogates). Each line of the output: the text, its NFC, NFD, NFKC, NFKD.
+// code point alone (0 to 10FFFF without the surrogates). Each line of the output: the text, its NFC, NFD, NFKC, NFKD,
+// then the quick check of the text in each form (Y, N, M: unorm2_quickCheck) and isNormalized (1, 0) in each (decision 170).
 
 #include <cstdio>
 #include <cstdlib>
@@ -31,6 +32,15 @@ int main() {
         for (const Normalizer2 *form : forms) {
             UErrorCode local = U_ZERO_ERROR;
             out += "\t" + hex(form->normalize(text, local));
+        }
+        for (const Normalizer2 *form : forms) {
+            UErrorCode local = U_ZERO_ERROR;
+            UNormalizationCheckResult check = form->quickCheck(text, local);
+            out += check == UNORM_YES ? "\tY" : check == UNORM_NO ? "\tN" : "\tM";
+        }
+        for (const Normalizer2 *form : forms) {
+            UErrorCode local = U_ZERO_ERROR;
+            out += form->isNormalized(text, local) ? "\t1" : "\t0";
         }
         printf("%s\n", out.c_str());
     };

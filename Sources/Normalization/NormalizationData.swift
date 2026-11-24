@@ -11,6 +11,7 @@ import Core
 /// Canonical decomposition (full NFD) and the canonical combining class: the kind normalization, key 0. A value is ccc
 /// (bits 0..7), lead ccc (8..15), the length of the decomposition in UTF-16 units (16..18; 7: a Hangul syllable, by
 /// arithmetic), its offset in the buffer (19..31); 0: inert.
+@usableFromInline
 package struct NormalizationData: Sendable {
     package let trie: CompactTrie
 
@@ -34,6 +35,14 @@ package struct NormalizationData: Sendable {
     /// True if `c` has a canonical decomposition (Hangul syllables included).
     @inline(__always)
     func hasDecomposition(_ c: UInt32) -> Bool { c >= 0xC0 && (value(c) >> 16) & 7 != 0 }
+
+    /// The ccc and whether `c` has a canonical decomposition, from one lookup: for the quick check, whose body is emitted
+    /// into the app that calls it (decision 170).
+    @usableFromInline
+    func cccAndDecomposition(_ c: UInt32) -> (ccc: UInt8, decomposes: Bool) {
+        let v = value(c)
+        return (c < 0x300 ? 0 : UInt8(truncatingIfNeeded: v), c >= 0xC0 && (v >> 16) & 7 != 0)
+    }
 
     /// The ccc of the first scalar of `c`'s full decomposition (`c`'s own ccc if it has none): "lccc". Not 0: the NFD of
     /// text that starts at `c` can depend on what comes before it.
@@ -83,12 +92,17 @@ package struct NormalizationData: Sendable {
 
 /// The full compatibility decomposition (NFKD) where it differs from the canonical one: the kind normalization/compat.
 /// A value is the offset (bits 5..31) and the length in UTF-16 units (0..4).
+@usableFromInline
 package struct CompatibilityData: Sendable {
     package let trie: CompactTrie
 
     /// True if `c` has a compatibility decomposition of its own.
     @inline(__always)
     func has(_ c: UInt32) -> Bool { c >= 0xA0 && trie.value(c) != 0 }
+
+    /// `has`, for the quick check (see NormalizationData.cccAndDecomposition).
+    @usableFromInline
+    func hasDecomposition(_ c: UInt32) -> Bool { has(c) }
 
     /// Appends the full compatibility decomposition of `c`. False when it has none of its own.
     @inline(__always)
@@ -149,6 +163,50 @@ package struct Compositions: @unchecked Sendable {
     }
 }
 
+/// The property NFC_QC (the kind normalization, key 3; decision 170): the code points that are Maybe (a sorted list) and
+/// the ranges that are No (sorted); the others are Yes.
+@usableFromInline
+package struct NFCQuickCheck: @unchecked Sendable {
+    @usableFromInline let base: UnsafeRawPointer
+    @usableFromInline let maybeCount: Int
+    @usableFromInline let noCount: Int
+
+    init(_ bytes: UnsafeRawBufferPointer) {
+        base = bytes.baseAddress!
+        maybeCount = Int(UInt32(littleEndian: base.loadUnaligned(as: UInt32.self)))
+        noCount = Int(UInt32(littleEndian: base.loadUnaligned(fromByteOffset: 4, as: UInt32.self)))
+        precondition(8 + 4 * maybeCount + 8 * noCount == bytes.count, "the normalization data has an unknown format")
+    }
+
+    // Emitted into the app that calls the quick check (decision 170).
+    @_alwaysEmitIntoClient
+    func read(_ at: Int) -> UInt32 { UInt32(littleEndian: base.loadUnaligned(fromByteOffset: at, as: UInt32.self)) }
+
+    /// NFC_QC=Maybe: the code point may compose with the one before it.
+    @_alwaysEmitIntoClient
+    func isMaybe(_ c: UInt32) -> Bool {
+        var low = 0, high = maybeCount - 1
+        while low <= high {
+            let middle = (low + high) / 2, value = read(8 + 4 * middle)
+            if value == c { return true }
+            if value < c { low = middle + 1 } else { high = middle - 1 }
+        }
+        return false
+    }
+
+    /// NFC_QC=No: the code point never stays in NFC.
+    @_alwaysEmitIntoClient
+    func isNo(_ c: UInt32) -> Bool {
+        let start = 8 + 4 * maybeCount
+        var low = 0, high = noCount - 1
+        while low <= high {
+            let middle = (low + high) / 2
+            if c < read(start + 8 * middle) { high = middle - 1 } else if c > read(start + 8 * middle + 4) { low = middle + 1 } else { return true }
+        }
+        return false
+    }
+}
+
 extension CanonicalNormalization: @unchecked @retroactive Sendable {}
 extension CompatibilityNormalization: @unchecked @retroactive Sendable {}
 
@@ -169,6 +227,10 @@ extension CanonicalNormalization {
     package var compositions: Compositions {
         Compositions(rootValue(TableReader(table: self.table, locales: self.locales, kind: 21, name: "normalization"), 2))
     }
+
+    package var quickCheck: NFCQuickCheck {
+        NFCQuickCheck(rootValue(TableReader(table: self.table, locales: self.locales, kind: 21, name: "normalization"), 3))
+    }
 }
 
 extension CompatibilityNormalization {
@@ -178,6 +240,10 @@ extension CompatibilityNormalization {
 
     package var compositions: Compositions {
         Compositions(rootValue(TableReader(table: self.canonical, locales: self.locales, kind: 21, name: "normalization"), 2))
+    }
+
+    package var quickCheck: NFCQuickCheck {
+        NFCQuickCheck(rootValue(TableReader(table: self.canonical, locales: self.locales, kind: 21, name: "normalization"), 3))
     }
 
     package var compatibility: CompatibilityData {
