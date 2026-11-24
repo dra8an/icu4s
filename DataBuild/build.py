@@ -399,10 +399,18 @@ def header(args):
     out += ["", "// The tables, one for each kind."]
     out += ["extern const uint8_t %s[];   // %s" % (SYMBOLS[kind], kind) for kind in full.tables]
     for swift_type, c_type, member, what, fields in VALUES:
-        members = " ".join("const uint8_t * _Nonnull %s;" % field for field, _ in fields)
+        # The documentation comments (`///`, `/** */`): Swift shows them on the imported types (D1, decision 179).
+        members = " ".join("/** The table of the kind %s. */ const uint8_t * _Nonnull %s;" % (kind, field) for field, kind in fields)
         symbols = ", ".join(SYMBOLS[kind] for _, kind in fields)
-        out += ["", "// %s: %s." % (what, ", ".join(kind for _, kind in fields)),
-                "typedef struct ICU4S_NAME(\"%s\") %s { %s const uint8_t * _Nonnull locales; } %s;" % (swift_type, c_type, members, c_type),
+        subject = what[0].lower() + what[1:] if what[1:2].islower() else what
+        kinds = ", ".join(kind for _, kind in fields)
+        out += ["", "// %s: %s." % (what, kinds),
+                "/// The app's data for %s (%s %s). The data tool writes the tables into the app; the functions of this" % (
+                    subject, "the kind" if len(fields) == 1 else "the kinds", kinds),
+                "/// type read them.",
+                "typedef struct ICU4S_NAME(\"%s\") %s { %s /** The list of the locales of the data, which every table shares. */ "
+                "const uint8_t * _Nonnull locales; } %s;" % (swift_type, c_type, members, c_type),
+                "/// The app's data for %s." % subject,
                 "static inline %s %s_%s(void) ICU4S_NAME(\"getter:%s.%s()\") { %s value = { %s, %s }; return value; }" % (
                     c_type, c_type, member, swift_type, member, c_type, symbols, LOCALE_LIST_SYMBOL)]
     out += ["", "// Numbering systems written by rules (\"hant\", \"armn\"; decision 91). The data of an app defines the hook: it",
@@ -431,8 +439,11 @@ def header(args):
             "hour, minute, second, millisecond, offset, relatedYear, daysInYear, daysInPreviousYear, firstWeekday, minimalDays, "
             "leapMonth; } icu4s_date_fields;",
             "typedef void (*icu4s_calendar_function)(double secondsSince1970, int32_t offset, icu4s_date_fields * _Nonnull fields);",
-            "typedef struct ICU4S_NAME(\"CalendarIdentifier\") icu4s_calendar { const char * _Nonnull identifier; "
-            "icu4s_calendar_function _Nonnull fields; } icu4s_calendar;"]
+            "/// A calendar that the code names: `.gregorian`, `.hebrew`. The data tool gives the app the data of the calendars",
+            "/// that its code names, and the app links the code of those calendars only.",
+            "typedef struct ICU4S_NAME(\"CalendarIdentifier\") icu4s_calendar { /** The calendar's CLDR identifier: \"gregorian\". */ "
+            "const char * _Nonnull identifier; /** The function of the library that computes the calendar's fields, for date "
+            "formatting. */ icu4s_calendar_function _Nonnull fields; } icu4s_calendar;"]
     for name in calendars:
         symbol = CALENDAR_SYMBOL + name.replace("-", "_")
         function = CALENDAR_FUNCTION + name.replace("-", "_")
@@ -446,7 +457,10 @@ def header(args):
         if len(symbols) != len(zones) or len({symbol.lower() for symbol in symbols}) != len(zones):
             sys.exit("2 time zones have the same symbol or the same Swift name")
         out += ["", "// The time zones: the values of the key \"zone\".",
-                "typedef struct ICU4S_NAME(\"TimeZoneIdentifier\") icu4s_zone { const char * _Nonnull identifier; } icu4s_zone;"]
+                "/// A time zone that the code names: `.europe_berlin`. The data tool gives the app the rules and names of the zones",
+                "/// that its code names.",
+                "typedef struct ICU4S_NAME(\"TimeZoneIdentifier\") icu4s_zone { /** The zone's identifier: \"Europe/Berlin\". */ "
+                "const char * _Nonnull identifier; } icu4s_zone;"]
         for zone in zones:
             symbol = ZONE_SYMBOL + zone_symbol(zone)
             out.append("extern const char %s[];" % symbol)
@@ -462,7 +476,10 @@ def header(args):
             sys.exit("2 transliterators have the same Swift name")
         out += ["", "// The transliterators: the values of the key \"id\" (decision 147). A value refers to an anchor that the data",
                 "// of the app defines for the transliterators it ships, so that the data tool sees which ones the app uses.",
-                "typedef struct ICU4S_NAME(\"TransliteratorIdentifier\") icu4s_transliterator { const char * _Nonnull identifier; } icu4s_transliterator;"]
+                "/// A transliterator that the code names: `.latinASCII`. The data tool gives the app the rules of the transliterators",
+                "/// that its code names.",
+                "typedef struct ICU4S_NAME(\"TransliteratorIdentifier\") icu4s_transliterator { /** The transliterator's identifier: "
+                "\"Latin-ASCII\". */ const char * _Nonnull identifier; } icu4s_transliterator;"]
         for identifier in ids:
             symbol = TRANSLITERATOR_SYMBOL + "%08x" % tables.transliteration_key(identifier.lower())
             out.append("extern const char %s[];   // %s" % (symbol, identifier))
@@ -470,7 +487,9 @@ def header(args):
                        % (symbol, names[identifier], symbol))
     if "currencies" in full.tables:
         out += ["", "// The currencies: the values of the key \"currency\".",
-                "typedef struct ICU4S_NAME(\"CurrencyIdentifier\") icu4s_currency { const char * _Nonnull code; } icu4s_currency;"]
+                "/// A currency that the code names: `.eur`. The data tool gives the app the data of the currencies that its code names.",
+                "typedef struct ICU4S_NAME(\"CurrencyIdentifier\") icu4s_currency { /** The currency's 3 letters (ISO 4217): \"EUR\". */ "
+                "const char * _Nonnull code; } icu4s_currency;"]
         for code in full.tables["currencies"].currencies():
             symbol = CURRENCY_SYMBOL + code
             out.append("extern const char %s[];" % symbol)
@@ -478,7 +497,10 @@ def header(args):
                        % (symbol, code.lower(), symbol))
     if "units" in full.tables:
         out += ["", "// The units of measure: the values of the key \"unit\".",
-                "typedef struct ICU4S_NAME(\"UnitIdentifier\") icu4s_unit { const char * _Nonnull identifier; } icu4s_unit;"]
+                "/// A unit of measure that the code names: `.meter`, `.kilometerPerHour`. The data tool gives the app the data of the",
+                "/// units that its code names.",
+                "typedef struct ICU4S_NAME(\"UnitIdentifier\") icu4s_unit { /** The unit's CLDR name: \"kilometer-per-hour\". */ "
+                "const char * _Nonnull identifier; } icu4s_unit;"]
         for name in sorted(unit.split("-", 1)[1] for unit in full.tables["units"].units()):
             # "kilometer-per-hour" is kilometerPerHour in Swift.
             parts = name.split("-")
@@ -488,7 +510,10 @@ def header(args):
             out.append("static inline icu4s_unit %s_value(void) ICU4S_NAME(\"getter:UnitIdentifier.%s()\") { icu4s_unit value = { %s }; return value; }"
                        % (symbol, member, symbol))
     out += ["", "// The locales.",
-            "typedef struct ICU4S_NAME(\"LocaleIdentifier\") icu4s_locale { const char * _Nonnull identifier; } icu4s_locale;"]
+            "/// A locale that the code names: `.de`, `.de_AT`, `.root`. The data tool gives the app the data of the locales that its",
+            "/// code names.",
+            "typedef struct ICU4S_NAME(\"LocaleIdentifier\") icu4s_locale { /** The locale's identifier: \"de-AT\". */ "
+            "const char * _Nonnull identifier; } icu4s_locale;"]
     for locale in locales:
         symbol = LOCALE_SYMBOL + locale.replace("-", "_")
         out.append("extern const char %s[];" % symbol)

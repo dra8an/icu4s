@@ -179,659 +179,1151 @@ extern const uint8_t icu4s_properties_age_v1[];   // properties/age
 extern const uint8_t icu4s_properties_na_v1[];   // properties/na
 
 // The display names of regions: names/regions.
-typedef struct ICU4S_NAME("RegionNames") icu4s_display_names { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_display_names;
+/// The app's data for the display names of regions (the kind names/regions). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("RegionNames") icu4s_display_names { /** The table of the kind names/regions. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_display_names;
+/// The app's data for the display names of regions.
 static inline icu4s_display_names icu4s_display_names_regions(void) ICU4S_NAME("getter:RegionNames.regions()") { icu4s_display_names value = { icu4s_names_regions_v1, icu4s_locales_v1 }; return value; }
 
 // Lists: a, b, and c: lists.
-typedef struct ICU4S_NAME("ListFormat") icu4s_list_format { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_list_format;
+/// The app's data for lists: a, b, and c (the kind lists). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("ListFormat") icu4s_list_format { /** The table of the kind lists. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_list_format;
+/// The app's data for lists: a, b, and c.
 static inline icu4s_list_format icu4s_list_format_table(void) ICU4S_NAME("getter:ListFormat.table()") { icu4s_list_format value = { icu4s_lists_v1, icu4s_locales_v1 }; return value; }
 
 // Normalization: NFC and NFD: normalization.
-typedef struct ICU4S_NAME("CanonicalNormalization") icu4s_canonical_normalization { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_canonical_normalization;
+/// The app's data for normalization: NFC and NFD (the kind normalization). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("CanonicalNormalization") icu4s_canonical_normalization { /** The table of the kind normalization. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_canonical_normalization;
+/// The app's data for normalization: NFC and NFD.
 static inline icu4s_canonical_normalization icu4s_canonical_normalization_table(void) ICU4S_NAME("getter:CanonicalNormalization.table()") { icu4s_canonical_normalization value = { icu4s_normalization_v1, icu4s_locales_v1 }; return value; }
 
 // Normalization: NFKC and NFKD: normalization, normalization/compat.
-typedef struct ICU4S_NAME("CompatibilityNormalization") icu4s_compatibility_normalization { const uint8_t * _Nonnull canonical; const uint8_t * _Nonnull compat; const uint8_t * _Nonnull locales; } icu4s_compatibility_normalization;
+/// The app's data for normalization: NFKC and NFKD (the kinds normalization, normalization/compat). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("CompatibilityNormalization") icu4s_compatibility_normalization { /** The table of the kind normalization. */ const uint8_t * _Nonnull canonical; /** The table of the kind normalization/compat. */ const uint8_t * _Nonnull compat; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_compatibility_normalization;
+/// The app's data for normalization: NFKC and NFKD.
 static inline icu4s_compatibility_normalization icu4s_compatibility_normalization_tables(void) ICU4S_NAME("getter:CompatibilityNormalization.tables()") { icu4s_compatibility_normalization value = { icu4s_normalization_v1, icu4s_normalization_compat_v1, icu4s_locales_v1 }; return value; }
 
 // Grapheme clusters: the characters that a user sees: segmentation/grapheme.
-typedef struct ICU4S_NAME("GraphemeSegmentation") icu4s_grapheme_segmentation { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_grapheme_segmentation;
+/// The app's data for grapheme clusters: the characters that a user sees (the kind segmentation/grapheme). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("GraphemeSegmentation") icu4s_grapheme_segmentation { /** The table of the kind segmentation/grapheme. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_grapheme_segmentation;
+/// The app's data for grapheme clusters: the characters that a user sees.
 static inline icu4s_grapheme_segmentation icu4s_grapheme_segmentation_table(void) ICU4S_NAME("getter:GraphemeSegmentation.table()") { icu4s_grapheme_segmentation value = { icu4s_segmentation_grapheme_v1, icu4s_locales_v1 }; return value; }
 
 // Words: segmentation/word.
-typedef struct ICU4S_NAME("WordSegmentation") icu4s_word_segmentation { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_word_segmentation;
+/// The app's data for words (the kind segmentation/word). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("WordSegmentation") icu4s_word_segmentation { /** The table of the kind segmentation/word. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_word_segmentation;
+/// The app's data for words.
 static inline icu4s_word_segmentation icu4s_word_segmentation_table(void) ICU4S_NAME("getter:WordSegmentation.table()") { icu4s_word_segmentation value = { icu4s_segmentation_word_v1, icu4s_locales_v1 }; return value; }
 
 // Sentences: segmentation/sentence.
-typedef struct ICU4S_NAME("SentenceSegmentation") icu4s_sentence_segmentation { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_sentence_segmentation;
+/// The app's data for sentences (the kind segmentation/sentence). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("SentenceSegmentation") icu4s_sentence_segmentation { /** The table of the kind segmentation/sentence. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_sentence_segmentation;
+/// The app's data for sentences.
 static inline icu4s_sentence_segmentation icu4s_sentence_segmentation_table(void) ICU4S_NAME("getter:SentenceSegmentation.table()") { icu4s_sentence_segmentation value = { icu4s_segmentation_sentence_v1, icu4s_locales_v1 }; return value; }
 
 // Lines: where a text may wrap: segmentation/line.
-typedef struct ICU4S_NAME("LineSegmentation") icu4s_line_segmentation { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_line_segmentation;
+/// The app's data for lines: where a text may wrap (the kind segmentation/line). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("LineSegmentation") icu4s_line_segmentation { /** The table of the kind segmentation/line. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_line_segmentation;
+/// The app's data for lines: where a text may wrap.
 static inline icu4s_line_segmentation icu4s_line_segmentation_table(void) ICU4S_NAME("getter:LineSegmentation.table()") { icu4s_line_segmentation value = { icu4s_segmentation_line_v1, icu4s_locales_v1 }; return value; }
 
 // Lines in the styles of ICU4C's lb and lw keywords: segmentation/line, segmentation/line/styles.
-typedef struct ICU4S_NAME("LineStyleSegmentation") icu4s_line_style_segmentation { const uint8_t * _Nonnull line; const uint8_t * _Nonnull styles; const uint8_t * _Nonnull locales; } icu4s_line_style_segmentation;
+/// The app's data for lines in the styles of ICU4C's lb and lw keywords (the kinds segmentation/line, segmentation/line/styles). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("LineStyleSegmentation") icu4s_line_style_segmentation { /** The table of the kind segmentation/line. */ const uint8_t * _Nonnull line; /** The table of the kind segmentation/line/styles. */ const uint8_t * _Nonnull styles; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_line_style_segmentation;
+/// The app's data for lines in the styles of ICU4C's lb and lw keywords.
 static inline icu4s_line_style_segmentation icu4s_line_style_segmentation_tables(void) ICU4S_NAME("getter:LineStyleSegmentation.tables()") { icu4s_line_style_segmentation value = { icu4s_segmentation_line_v1, icu4s_segmentation_line_styles_v1, icu4s_locales_v1 }; return value; }
 
 // Case mapping: lower case, upper case, folding: casemap.
-typedef struct ICU4S_NAME("CaseMapData") icu4s_case_map_data { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_case_map_data;
+/// The app's data for case mapping: lower case, upper case, folding (the kind casemap). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("CaseMapData") icu4s_case_map_data { /** The table of the kind casemap. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_case_map_data;
+/// The app's data for case mapping: lower case, upper case, folding.
 static inline icu4s_case_map_data icu4s_case_map_data_table(void) ICU4S_NAME("getter:CaseMapData.table()") { icu4s_case_map_data value = { icu4s_casemap_v1, icu4s_locales_v1 }; return value; }
 
 // The bidirectional algorithm (UAX #9): bidi.
-typedef struct ICU4S_NAME("BidiData") icu4s_bidi_data { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_bidi_data;
+/// The app's data for the bidirectional algorithm (UAX #9) (the kind bidi). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("BidiData") icu4s_bidi_data { /** The table of the kind bidi. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_bidi_data;
+/// The app's data for the bidirectional algorithm (UAX #9).
 static inline icu4s_bidi_data icu4s_bidi_data_table(void) ICU4S_NAME("getter:BidiData.table()") { icu4s_bidi_data value = { icu4s_bidi_v1, icu4s_locales_v1 }; return value; }
 
 // IDNA (UTS #46): idna, normalization.
-typedef struct ICU4S_NAME("IDNAData") icu4s_idna_data { const uint8_t * _Nonnull idna; const uint8_t * _Nonnull normalization; const uint8_t * _Nonnull locales; } icu4s_idna_data;
+/// The app's data for IDNA (UTS #46) (the kinds idna, normalization). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("IDNAData") icu4s_idna_data { /** The table of the kind idna. */ const uint8_t * _Nonnull idna; /** The table of the kind normalization. */ const uint8_t * _Nonnull normalization; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_idna_data;
+/// The app's data for IDNA (UTS #46).
 static inline icu4s_idna_data icu4s_idna_data_tables(void) ICU4S_NAME("getter:IDNAData.tables()") { icu4s_idna_data value = { icu4s_idna_v1, icu4s_normalization_v1, icu4s_locales_v1 }; return value; }
 
 // Spoof checking (UTS #39): spoof, normalization.
-typedef struct ICU4S_NAME("SpoofData") icu4s_spoof_data { const uint8_t * _Nonnull spoof; const uint8_t * _Nonnull normalization; const uint8_t * _Nonnull locales; } icu4s_spoof_data;
+/// The app's data for spoof checking (UTS #39) (the kinds spoof, normalization). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("SpoofData") icu4s_spoof_data { /** The table of the kind spoof. */ const uint8_t * _Nonnull spoof; /** The table of the kind normalization. */ const uint8_t * _Nonnull normalization; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_spoof_data;
+/// The app's data for spoof checking (UTS #39).
 static inline icu4s_spoof_data icu4s_spoof_data_tables(void) ICU4S_NAME("getter:SpoofData.tables()") { icu4s_spoof_data value = { icu4s_spoof_v1, icu4s_normalization_v1, icu4s_locales_v1 }; return value; }
 
 // The bidi skeletons of spoof checking (UTS #39; decision 154): bidi, properties/gc.
-typedef struct ICU4S_NAME("SpoofBidiData") icu4s_spoof_bidi_data { const uint8_t * _Nonnull bidi; const uint8_t * _Nonnull generalCategory; const uint8_t * _Nonnull locales; } icu4s_spoof_bidi_data;
+/// The app's data for the bidi skeletons of spoof checking (UTS #39; decision 154) (the kinds bidi, properties/gc). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("SpoofBidiData") icu4s_spoof_bidi_data { /** The table of the kind bidi. */ const uint8_t * _Nonnull bidi; /** The table of the kind properties/gc. */ const uint8_t * _Nonnull generalCategory; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_spoof_bidi_data;
+/// The app's data for the bidi skeletons of spoof checking (UTS #39; decision 154).
 static inline icu4s_spoof_bidi_data icu4s_spoof_bidi_data_tables(void) ICU4S_NAME("getter:SpoofBidiData.tables()") { icu4s_spoof_bidi_data value = { icu4s_bidi_v1, icu4s_properties_gc_v1, icu4s_locales_v1 }; return value; }
 
 // Charset detection: charsetdetection.
-typedef struct ICU4S_NAME("CharsetDetectionData") icu4s_charset_detection_data { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_charset_detection_data;
+/// The app's data for charset detection (the kind charsetdetection). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("CharsetDetectionData") icu4s_charset_detection_data { /** The table of the kind charsetdetection. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_charset_detection_data;
+/// The app's data for charset detection.
 static inline icu4s_charset_detection_data icu4s_charset_detection_data_table(void) ICU4S_NAME("getter:CharsetDetectionData.table()") { icu4s_charset_detection_data value = { icu4s_charsetdetection_v1, icu4s_locales_v1 }; return value; }
 
 // The gender of a list of persons: gender.
-typedef struct ICU4S_NAME("GenderData") icu4s_gender_data { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_gender_data;
+/// The app's data for the gender of a list of persons (the kind gender). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("GenderData") icu4s_gender_data { /** The table of the kind gender. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_gender_data;
+/// The app's data for the gender of a list of persons.
 static inline icu4s_gender_data icu4s_gender_data_table(void) ICU4S_NAME("getter:GenderData.table()") { icu4s_gender_data value = { icu4s_gender_v1, icu4s_locales_v1 }; return value; }
 
 // The sets of the literal patterns of an app (decision 144): unicodeset/patterns.
-typedef struct ICU4S_NAME("UnicodeSetPatterns") icu4s_unicodeset_patterns { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_unicodeset_patterns;
+/// The app's data for the sets of the literal patterns of an app (decision 144) (the kind unicodeset/patterns). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("UnicodeSetPatterns") icu4s_unicodeset_patterns { /** The table of the kind unicodeset/patterns. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_unicodeset_patterns;
+/// The app's data for the sets of the literal patterns of an app (decision 144).
 static inline icu4s_unicodeset_patterns icu4s_unicodeset_patterns_table(void) ICU4S_NAME("getter:UnicodeSetPatterns.table()") { icu4s_unicodeset_patterns value = { icu4s_unicodeset_patterns_v1, icu4s_locales_v1 }; return value; }
 
 // Transliteration: transliteration, normalization, normalization/compat, casemap, casemap/title, segmentation/word.
-typedef struct ICU4S_NAME("TransliterationData") icu4s_transliteration_data { const uint8_t * _Nonnull rules; const uint8_t * _Nonnull canonical; const uint8_t * _Nonnull compat; const uint8_t * _Nonnull casemap; const uint8_t * _Nonnull title; const uint8_t * _Nonnull word; const uint8_t * _Nonnull locales; } icu4s_transliteration_data;
+/// The app's data for transliteration (the kinds transliteration, normalization, normalization/compat, casemap, casemap/title, segmentation/word). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("TransliterationData") icu4s_transliteration_data { /** The table of the kind transliteration. */ const uint8_t * _Nonnull rules; /** The table of the kind normalization. */ const uint8_t * _Nonnull canonical; /** The table of the kind normalization/compat. */ const uint8_t * _Nonnull compat; /** The table of the kind casemap. */ const uint8_t * _Nonnull casemap; /** The table of the kind casemap/title. */ const uint8_t * _Nonnull title; /** The table of the kind segmentation/word. */ const uint8_t * _Nonnull word; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_transliteration_data;
+/// The app's data for transliteration.
 static inline icu4s_transliteration_data icu4s_transliteration_data_tables(void) ICU4S_NAME("getter:TransliterationData.tables()") { icu4s_transliteration_data value = { icu4s_transliteration_v1, icu4s_normalization_v1, icu4s_normalization_compat_v1, icu4s_casemap_v1, icu4s_casemap_title_v1, icu4s_segmentation_word_v1, icu4s_locales_v1 }; return value; }
 
 // StringPrep profile rfc3491: stringprep/rfc3491, stringprep/unicode32, properties/bc, normalization, normalization/compat.
-typedef struct ICU4S_NAME("StringPrepRFC3491") icu4s_stringprep_rfc3491 { const uint8_t * _Nonnull profile; const uint8_t * _Nonnull unicode32; const uint8_t * _Nonnull bidi; const uint8_t * _Nonnull canonical; const uint8_t * _Nonnull compat; const uint8_t * _Nonnull locales; } icu4s_stringprep_rfc3491;
+/// The app's data for stringPrep profile rfc3491 (the kinds stringprep/rfc3491, stringprep/unicode32, properties/bc, normalization, normalization/compat). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("StringPrepRFC3491") icu4s_stringprep_rfc3491 { /** The table of the kind stringprep/rfc3491. */ const uint8_t * _Nonnull profile; /** The table of the kind stringprep/unicode32. */ const uint8_t * _Nonnull unicode32; /** The table of the kind properties/bc. */ const uint8_t * _Nonnull bidi; /** The table of the kind normalization. */ const uint8_t * _Nonnull canonical; /** The table of the kind normalization/compat. */ const uint8_t * _Nonnull compat; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_stringprep_rfc3491;
+/// The app's data for stringPrep profile rfc3491.
 static inline icu4s_stringprep_rfc3491 icu4s_stringprep_rfc3491_tables(void) ICU4S_NAME("getter:StringPrepRFC3491.tables()") { icu4s_stringprep_rfc3491 value = { icu4s_stringprep_rfc3491_v1, icu4s_stringprep_unicode32_v1, icu4s_properties_bc_v1, icu4s_normalization_v1, icu4s_normalization_compat_v1, icu4s_locales_v1 }; return value; }
 
 // StringPrep profile rfc3530cs: stringprep/rfc3530cs, stringprep/unicode32, properties/bc, normalization, normalization/compat.
-typedef struct ICU4S_NAME("StringPrepRFC3530CS") icu4s_stringprep_rfc3530cs { const uint8_t * _Nonnull profile; const uint8_t * _Nonnull unicode32; const uint8_t * _Nonnull bidi; const uint8_t * _Nonnull canonical; const uint8_t * _Nonnull compat; const uint8_t * _Nonnull locales; } icu4s_stringprep_rfc3530cs;
+/// The app's data for stringPrep profile rfc3530cs (the kinds stringprep/rfc3530cs, stringprep/unicode32, properties/bc, normalization, normalization/compat). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("StringPrepRFC3530CS") icu4s_stringprep_rfc3530cs { /** The table of the kind stringprep/rfc3530cs. */ const uint8_t * _Nonnull profile; /** The table of the kind stringprep/unicode32. */ const uint8_t * _Nonnull unicode32; /** The table of the kind properties/bc. */ const uint8_t * _Nonnull bidi; /** The table of the kind normalization. */ const uint8_t * _Nonnull canonical; /** The table of the kind normalization/compat. */ const uint8_t * _Nonnull compat; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_stringprep_rfc3530cs;
+/// The app's data for stringPrep profile rfc3530cs.
 static inline icu4s_stringprep_rfc3530cs icu4s_stringprep_rfc3530cs_tables(void) ICU4S_NAME("getter:StringPrepRFC3530CS.tables()") { icu4s_stringprep_rfc3530cs value = { icu4s_stringprep_rfc3530cs_v1, icu4s_stringprep_unicode32_v1, icu4s_properties_bc_v1, icu4s_normalization_v1, icu4s_normalization_compat_v1, icu4s_locales_v1 }; return value; }
 
 // StringPrep profile rfc3530csci: stringprep/rfc3530csci, stringprep/unicode32, properties/bc, normalization, normalization/compat.
-typedef struct ICU4S_NAME("StringPrepRFC3530CSCI") icu4s_stringprep_rfc3530csci { const uint8_t * _Nonnull profile; const uint8_t * _Nonnull unicode32; const uint8_t * _Nonnull bidi; const uint8_t * _Nonnull canonical; const uint8_t * _Nonnull compat; const uint8_t * _Nonnull locales; } icu4s_stringprep_rfc3530csci;
+/// The app's data for stringPrep profile rfc3530csci (the kinds stringprep/rfc3530csci, stringprep/unicode32, properties/bc, normalization, normalization/compat). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("StringPrepRFC3530CSCI") icu4s_stringprep_rfc3530csci { /** The table of the kind stringprep/rfc3530csci. */ const uint8_t * _Nonnull profile; /** The table of the kind stringprep/unicode32. */ const uint8_t * _Nonnull unicode32; /** The table of the kind properties/bc. */ const uint8_t * _Nonnull bidi; /** The table of the kind normalization. */ const uint8_t * _Nonnull canonical; /** The table of the kind normalization/compat. */ const uint8_t * _Nonnull compat; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_stringprep_rfc3530csci;
+/// The app's data for stringPrep profile rfc3530csci.
 static inline icu4s_stringprep_rfc3530csci icu4s_stringprep_rfc3530csci_tables(void) ICU4S_NAME("getter:StringPrepRFC3530CSCI.tables()") { icu4s_stringprep_rfc3530csci value = { icu4s_stringprep_rfc3530csci_v1, icu4s_stringprep_unicode32_v1, icu4s_properties_bc_v1, icu4s_normalization_v1, icu4s_normalization_compat_v1, icu4s_locales_v1 }; return value; }
 
 // StringPrep profile rfc3530mixp: stringprep/rfc3530mixp, stringprep/unicode32, properties/bc, normalization, normalization/compat.
-typedef struct ICU4S_NAME("StringPrepRFC3530MIXP") icu4s_stringprep_rfc3530mixp { const uint8_t * _Nonnull profile; const uint8_t * _Nonnull unicode32; const uint8_t * _Nonnull bidi; const uint8_t * _Nonnull canonical; const uint8_t * _Nonnull compat; const uint8_t * _Nonnull locales; } icu4s_stringprep_rfc3530mixp;
+/// The app's data for stringPrep profile rfc3530mixp (the kinds stringprep/rfc3530mixp, stringprep/unicode32, properties/bc, normalization, normalization/compat). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("StringPrepRFC3530MIXP") icu4s_stringprep_rfc3530mixp { /** The table of the kind stringprep/rfc3530mixp. */ const uint8_t * _Nonnull profile; /** The table of the kind stringprep/unicode32. */ const uint8_t * _Nonnull unicode32; /** The table of the kind properties/bc. */ const uint8_t * _Nonnull bidi; /** The table of the kind normalization. */ const uint8_t * _Nonnull canonical; /** The table of the kind normalization/compat. */ const uint8_t * _Nonnull compat; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_stringprep_rfc3530mixp;
+/// The app's data for stringPrep profile rfc3530mixp.
 static inline icu4s_stringprep_rfc3530mixp icu4s_stringprep_rfc3530mixp_tables(void) ICU4S_NAME("getter:StringPrepRFC3530MIXP.tables()") { icu4s_stringprep_rfc3530mixp value = { icu4s_stringprep_rfc3530mixp_v1, icu4s_stringprep_unicode32_v1, icu4s_properties_bc_v1, icu4s_normalization_v1, icu4s_normalization_compat_v1, icu4s_locales_v1 }; return value; }
 
 // StringPrep profile rfc3722: stringprep/rfc3722, stringprep/unicode32, properties/bc, normalization, normalization/compat.
-typedef struct ICU4S_NAME("StringPrepRFC3722") icu4s_stringprep_rfc3722 { const uint8_t * _Nonnull profile; const uint8_t * _Nonnull unicode32; const uint8_t * _Nonnull bidi; const uint8_t * _Nonnull canonical; const uint8_t * _Nonnull compat; const uint8_t * _Nonnull locales; } icu4s_stringprep_rfc3722;
+/// The app's data for stringPrep profile rfc3722 (the kinds stringprep/rfc3722, stringprep/unicode32, properties/bc, normalization, normalization/compat). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("StringPrepRFC3722") icu4s_stringprep_rfc3722 { /** The table of the kind stringprep/rfc3722. */ const uint8_t * _Nonnull profile; /** The table of the kind stringprep/unicode32. */ const uint8_t * _Nonnull unicode32; /** The table of the kind properties/bc. */ const uint8_t * _Nonnull bidi; /** The table of the kind normalization. */ const uint8_t * _Nonnull canonical; /** The table of the kind normalization/compat. */ const uint8_t * _Nonnull compat; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_stringprep_rfc3722;
+/// The app's data for stringPrep profile rfc3722.
 static inline icu4s_stringprep_rfc3722 icu4s_stringprep_rfc3722_tables(void) ICU4S_NAME("getter:StringPrepRFC3722.tables()") { icu4s_stringprep_rfc3722 value = { icu4s_stringprep_rfc3722_v1, icu4s_stringprep_unicode32_v1, icu4s_properties_bc_v1, icu4s_normalization_v1, icu4s_normalization_compat_v1, icu4s_locales_v1 }; return value; }
 
 // StringPrep profile rfc3920node: stringprep/rfc3920node, stringprep/unicode32, properties/bc, normalization, normalization/compat.
-typedef struct ICU4S_NAME("StringPrepRFC3920NODE") icu4s_stringprep_rfc3920node { const uint8_t * _Nonnull profile; const uint8_t * _Nonnull unicode32; const uint8_t * _Nonnull bidi; const uint8_t * _Nonnull canonical; const uint8_t * _Nonnull compat; const uint8_t * _Nonnull locales; } icu4s_stringprep_rfc3920node;
+/// The app's data for stringPrep profile rfc3920node (the kinds stringprep/rfc3920node, stringprep/unicode32, properties/bc, normalization, normalization/compat). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("StringPrepRFC3920NODE") icu4s_stringprep_rfc3920node { /** The table of the kind stringprep/rfc3920node. */ const uint8_t * _Nonnull profile; /** The table of the kind stringprep/unicode32. */ const uint8_t * _Nonnull unicode32; /** The table of the kind properties/bc. */ const uint8_t * _Nonnull bidi; /** The table of the kind normalization. */ const uint8_t * _Nonnull canonical; /** The table of the kind normalization/compat. */ const uint8_t * _Nonnull compat; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_stringprep_rfc3920node;
+/// The app's data for stringPrep profile rfc3920node.
 static inline icu4s_stringprep_rfc3920node icu4s_stringprep_rfc3920node_tables(void) ICU4S_NAME("getter:StringPrepRFC3920NODE.tables()") { icu4s_stringprep_rfc3920node value = { icu4s_stringprep_rfc3920node_v1, icu4s_stringprep_unicode32_v1, icu4s_properties_bc_v1, icu4s_normalization_v1, icu4s_normalization_compat_v1, icu4s_locales_v1 }; return value; }
 
 // StringPrep profile rfc3920res: stringprep/rfc3920res, stringprep/unicode32, properties/bc, normalization, normalization/compat.
-typedef struct ICU4S_NAME("StringPrepRFC3920RES") icu4s_stringprep_rfc3920res { const uint8_t * _Nonnull profile; const uint8_t * _Nonnull unicode32; const uint8_t * _Nonnull bidi; const uint8_t * _Nonnull canonical; const uint8_t * _Nonnull compat; const uint8_t * _Nonnull locales; } icu4s_stringprep_rfc3920res;
+/// The app's data for stringPrep profile rfc3920res (the kinds stringprep/rfc3920res, stringprep/unicode32, properties/bc, normalization, normalization/compat). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("StringPrepRFC3920RES") icu4s_stringprep_rfc3920res { /** The table of the kind stringprep/rfc3920res. */ const uint8_t * _Nonnull profile; /** The table of the kind stringprep/unicode32. */ const uint8_t * _Nonnull unicode32; /** The table of the kind properties/bc. */ const uint8_t * _Nonnull bidi; /** The table of the kind normalization. */ const uint8_t * _Nonnull canonical; /** The table of the kind normalization/compat. */ const uint8_t * _Nonnull compat; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_stringprep_rfc3920res;
+/// The app's data for stringPrep profile rfc3920res.
 static inline icu4s_stringprep_rfc3920res icu4s_stringprep_rfc3920res_tables(void) ICU4S_NAME("getter:StringPrepRFC3920RES.tables()") { icu4s_stringprep_rfc3920res value = { icu4s_stringprep_rfc3920res_v1, icu4s_stringprep_unicode32_v1, icu4s_properties_bc_v1, icu4s_normalization_v1, icu4s_normalization_compat_v1, icu4s_locales_v1 }; return value; }
 
 // StringPrep profile rfc4011: stringprep/rfc4011, stringprep/unicode32, properties/bc, normalization, normalization/compat.
-typedef struct ICU4S_NAME("StringPrepRFC4011") icu4s_stringprep_rfc4011 { const uint8_t * _Nonnull profile; const uint8_t * _Nonnull unicode32; const uint8_t * _Nonnull bidi; const uint8_t * _Nonnull canonical; const uint8_t * _Nonnull compat; const uint8_t * _Nonnull locales; } icu4s_stringprep_rfc4011;
+/// The app's data for stringPrep profile rfc4011 (the kinds stringprep/rfc4011, stringprep/unicode32, properties/bc, normalization, normalization/compat). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("StringPrepRFC4011") icu4s_stringprep_rfc4011 { /** The table of the kind stringprep/rfc4011. */ const uint8_t * _Nonnull profile; /** The table of the kind stringprep/unicode32. */ const uint8_t * _Nonnull unicode32; /** The table of the kind properties/bc. */ const uint8_t * _Nonnull bidi; /** The table of the kind normalization. */ const uint8_t * _Nonnull canonical; /** The table of the kind normalization/compat. */ const uint8_t * _Nonnull compat; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_stringprep_rfc4011;
+/// The app's data for stringPrep profile rfc4011.
 static inline icu4s_stringprep_rfc4011 icu4s_stringprep_rfc4011_tables(void) ICU4S_NAME("getter:StringPrepRFC4011.tables()") { icu4s_stringprep_rfc4011 value = { icu4s_stringprep_rfc4011_v1, icu4s_stringprep_unicode32_v1, icu4s_properties_bc_v1, icu4s_normalization_v1, icu4s_normalization_compat_v1, icu4s_locales_v1 }; return value; }
 
 // StringPrep profile rfc4013: stringprep/rfc4013, stringprep/unicode32, properties/bc, normalization, normalization/compat.
-typedef struct ICU4S_NAME("StringPrepRFC4013") icu4s_stringprep_rfc4013 { const uint8_t * _Nonnull profile; const uint8_t * _Nonnull unicode32; const uint8_t * _Nonnull bidi; const uint8_t * _Nonnull canonical; const uint8_t * _Nonnull compat; const uint8_t * _Nonnull locales; } icu4s_stringprep_rfc4013;
+/// The app's data for stringPrep profile rfc4013 (the kinds stringprep/rfc4013, stringprep/unicode32, properties/bc, normalization, normalization/compat). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("StringPrepRFC4013") icu4s_stringprep_rfc4013 { /** The table of the kind stringprep/rfc4013. */ const uint8_t * _Nonnull profile; /** The table of the kind stringprep/unicode32. */ const uint8_t * _Nonnull unicode32; /** The table of the kind properties/bc. */ const uint8_t * _Nonnull bidi; /** The table of the kind normalization. */ const uint8_t * _Nonnull canonical; /** The table of the kind normalization/compat. */ const uint8_t * _Nonnull compat; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_stringprep_rfc4013;
+/// The app's data for stringPrep profile rfc4013.
 static inline icu4s_stringprep_rfc4013 icu4s_stringprep_rfc4013_tables(void) ICU4S_NAME("getter:StringPrepRFC4013.tables()") { icu4s_stringprep_rfc4013 value = { icu4s_stringprep_rfc4013_v1, icu4s_stringprep_unicode32_v1, icu4s_properties_bc_v1, icu4s_normalization_v1, icu4s_normalization_compat_v1, icu4s_locales_v1 }; return value; }
 
 // StringPrep profile rfc4505: stringprep/rfc4505, stringprep/unicode32, properties/bc, normalization, normalization/compat.
-typedef struct ICU4S_NAME("StringPrepRFC4505") icu4s_stringprep_rfc4505 { const uint8_t * _Nonnull profile; const uint8_t * _Nonnull unicode32; const uint8_t * _Nonnull bidi; const uint8_t * _Nonnull canonical; const uint8_t * _Nonnull compat; const uint8_t * _Nonnull locales; } icu4s_stringprep_rfc4505;
+/// The app's data for stringPrep profile rfc4505 (the kinds stringprep/rfc4505, stringprep/unicode32, properties/bc, normalization, normalization/compat). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("StringPrepRFC4505") icu4s_stringprep_rfc4505 { /** The table of the kind stringprep/rfc4505. */ const uint8_t * _Nonnull profile; /** The table of the kind stringprep/unicode32. */ const uint8_t * _Nonnull unicode32; /** The table of the kind properties/bc. */ const uint8_t * _Nonnull bidi; /** The table of the kind normalization. */ const uint8_t * _Nonnull canonical; /** The table of the kind normalization/compat. */ const uint8_t * _Nonnull compat; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_stringprep_rfc4505;
+/// The app's data for stringPrep profile rfc4505.
 static inline icu4s_stringprep_rfc4505 icu4s_stringprep_rfc4505_tables(void) ICU4S_NAME("getter:StringPrepRFC4505.tables()") { icu4s_stringprep_rfc4505 value = { icu4s_stringprep_rfc4505_v1, icu4s_stringprep_unicode32_v1, icu4s_properties_bc_v1, icu4s_normalization_v1, icu4s_normalization_compat_v1, icu4s_locales_v1 }; return value; }
 
 // StringPrep profile rfc4518: stringprep/rfc4518, stringprep/unicode32, properties/bc, normalization, normalization/compat.
-typedef struct ICU4S_NAME("StringPrepRFC4518") icu4s_stringprep_rfc4518 { const uint8_t * _Nonnull profile; const uint8_t * _Nonnull unicode32; const uint8_t * _Nonnull bidi; const uint8_t * _Nonnull canonical; const uint8_t * _Nonnull compat; const uint8_t * _Nonnull locales; } icu4s_stringprep_rfc4518;
+/// The app's data for stringPrep profile rfc4518 (the kinds stringprep/rfc4518, stringprep/unicode32, properties/bc, normalization, normalization/compat). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("StringPrepRFC4518") icu4s_stringprep_rfc4518 { /** The table of the kind stringprep/rfc4518. */ const uint8_t * _Nonnull profile; /** The table of the kind stringprep/unicode32. */ const uint8_t * _Nonnull unicode32; /** The table of the kind properties/bc. */ const uint8_t * _Nonnull bidi; /** The table of the kind normalization. */ const uint8_t * _Nonnull canonical; /** The table of the kind normalization/compat. */ const uint8_t * _Nonnull compat; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_stringprep_rfc4518;
+/// The app's data for stringPrep profile rfc4518.
 static inline icu4s_stringprep_rfc4518 icu4s_stringprep_rfc4518_tables(void) ICU4S_NAME("getter:StringPrepRFC4518.tables()") { icu4s_stringprep_rfc4518 value = { icu4s_stringprep_rfc4518_v1, icu4s_stringprep_unicode32_v1, icu4s_properties_bc_v1, icu4s_normalization_v1, icu4s_normalization_compat_v1, icu4s_locales_v1 }; return value; }
 
 // StringPrep profile rfc4518ci: stringprep/rfc4518ci, stringprep/unicode32, properties/bc, normalization, normalization/compat.
-typedef struct ICU4S_NAME("StringPrepRFC4518CI") icu4s_stringprep_rfc4518ci { const uint8_t * _Nonnull profile; const uint8_t * _Nonnull unicode32; const uint8_t * _Nonnull bidi; const uint8_t * _Nonnull canonical; const uint8_t * _Nonnull compat; const uint8_t * _Nonnull locales; } icu4s_stringprep_rfc4518ci;
+/// The app's data for stringPrep profile rfc4518ci (the kinds stringprep/rfc4518ci, stringprep/unicode32, properties/bc, normalization, normalization/compat). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("StringPrepRFC4518CI") icu4s_stringprep_rfc4518ci { /** The table of the kind stringprep/rfc4518ci. */ const uint8_t * _Nonnull profile; /** The table of the kind stringprep/unicode32. */ const uint8_t * _Nonnull unicode32; /** The table of the kind properties/bc. */ const uint8_t * _Nonnull bidi; /** The table of the kind normalization. */ const uint8_t * _Nonnull canonical; /** The table of the kind normalization/compat. */ const uint8_t * _Nonnull compat; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_stringprep_rfc4518ci;
+/// The app's data for stringPrep profile rfc4518ci.
 static inline icu4s_stringprep_rfc4518ci icu4s_stringprep_rfc4518ci_tables(void) ICU4S_NAME("getter:StringPrepRFC4518CI.tables()") { icu4s_stringprep_rfc4518ci value = { icu4s_stringprep_rfc4518ci_v1, icu4s_stringprep_unicode32_v1, icu4s_properties_bc_v1, icu4s_normalization_v1, icu4s_normalization_compat_v1, icu4s_locales_v1 }; return value; }
 
 // Message formatting: numbers, plurals, dates, currencies: dates/names, dates/patterns, numbers, regions/preferences, currencies, plurals, numbers/compact.
-typedef struct ICU4S_NAME("MessageFormatData") icu4s_message_format_data { const uint8_t * _Nonnull names; const uint8_t * _Nonnull patterns; const uint8_t * _Nonnull numbers; const uint8_t * _Nonnull regions; const uint8_t * _Nonnull currencies; const uint8_t * _Nonnull plurals; const uint8_t * _Nonnull compact; const uint8_t * _Nonnull locales; } icu4s_message_format_data;
+/// The app's data for message formatting: numbers, plurals, dates, currencies (the kinds dates/names, dates/patterns, numbers, regions/preferences, currencies, plurals, numbers/compact). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("MessageFormatData") icu4s_message_format_data { /** The table of the kind dates/names. */ const uint8_t * _Nonnull names; /** The table of the kind dates/patterns. */ const uint8_t * _Nonnull patterns; /** The table of the kind numbers. */ const uint8_t * _Nonnull numbers; /** The table of the kind regions/preferences. */ const uint8_t * _Nonnull regions; /** The table of the kind currencies. */ const uint8_t * _Nonnull currencies; /** The table of the kind plurals. */ const uint8_t * _Nonnull plurals; /** The table of the kind numbers/compact. */ const uint8_t * _Nonnull compact; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_message_format_data;
+/// The app's data for message formatting: numbers, plurals, dates, currencies.
 static inline icu4s_message_format_data icu4s_message_format_data_tables(void) ICU4S_NAME("getter:MessageFormatData.tables()") { icu4s_message_format_data value = { icu4s_dates_names_v1, icu4s_dates_patterns_v1, icu4s_numbers_v1, icu4s_regions_preferences_v1, icu4s_currencies_v1, icu4s_plurals_v1, icu4s_numbers_compact_v1, icu4s_locales_v1 }; return value; }
 
 // The alphabetic index: buckets of names: alphaindex, collation, normalization.
-typedef struct ICU4S_NAME("AlphabeticIndexData") icu4s_alphabetic_index_data { const uint8_t * _Nonnull buckets; const uint8_t * _Nonnull collation; const uint8_t * _Nonnull normalization; const uint8_t * _Nonnull locales; } icu4s_alphabetic_index_data;
+/// The app's data for the alphabetic index: buckets of names (the kinds alphaindex, collation, normalization). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("AlphabeticIndexData") icu4s_alphabetic_index_data { /** The table of the kind alphaindex. */ const uint8_t * _Nonnull buckets; /** The table of the kind collation. */ const uint8_t * _Nonnull collation; /** The table of the kind normalization. */ const uint8_t * _Nonnull normalization; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_alphabetic_index_data;
+/// The app's data for the alphabetic index: buckets of names.
 static inline icu4s_alphabetic_index_data icu4s_alphabetic_index_data_tables(void) ICU4S_NAME("getter:AlphabeticIndexData.tables()") { icu4s_alphabetic_index_data value = { icu4s_alphaindex_v1, icu4s_collation_v1, icu4s_normalization_v1, icu4s_locales_v1 }; return value; }
 
 // The alphabetic index with the labels of English added (decision 155): alphaindex/english, collation, normalization.
-typedef struct ICU4S_NAME("AlphabeticIndexEnglishData") icu4s_alphabetic_index_english_data { const uint8_t * _Nonnull buckets; const uint8_t * _Nonnull collation; const uint8_t * _Nonnull normalization; const uint8_t * _Nonnull locales; } icu4s_alphabetic_index_english_data;
+/// The app's data for the alphabetic index with the labels of English added (decision 155) (the kinds alphaindex/english, collation, normalization). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("AlphabeticIndexEnglishData") icu4s_alphabetic_index_english_data { /** The table of the kind alphaindex/english. */ const uint8_t * _Nonnull buckets; /** The table of the kind collation. */ const uint8_t * _Nonnull collation; /** The table of the kind normalization. */ const uint8_t * _Nonnull normalization; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_alphabetic_index_english_data;
+/// The app's data for the alphabetic index with the labels of English added (decision 155).
 static inline icu4s_alphabetic_index_english_data icu4s_alphabetic_index_english_data_tables(void) ICU4S_NAME("getter:AlphabeticIndexEnglishData.tables()") { icu4s_alphabetic_index_english_data value = { icu4s_alphaindex_english_v1, icu4s_collation_v1, icu4s_normalization_v1, icu4s_locales_v1 }; return value; }
 
 // Collation: the order of strings in a language: collation, normalization.
-typedef struct ICU4S_NAME("CollationTables") icu4s_collation_tables { const uint8_t * _Nonnull collation; const uint8_t * _Nonnull normalization; const uint8_t * _Nonnull locales; } icu4s_collation_tables;
+/// The app's data for collation: the order of strings in a language (the kinds collation, normalization). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("CollationTables") icu4s_collation_tables { /** The table of the kind collation. */ const uint8_t * _Nonnull collation; /** The table of the kind normalization. */ const uint8_t * _Nonnull normalization; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_collation_tables;
+/// The app's data for collation: the order of strings in a language.
 static inline icu4s_collation_tables icu4s_collation_tables_tables(void) ICU4S_NAME("getter:CollationTables.tables()") { icu4s_collation_tables value = { icu4s_collation_v1, icu4s_normalization_v1, icu4s_locales_v1 }; return value; }
 
 // Collation types other than the default: "de-u-co-phonebk", "zh-u-co-stroke": collation/types, collation, normalization.
-typedef struct ICU4S_NAME("CollationTypeTables") icu4s_collation_type_tables { const uint8_t * _Nonnull types; const uint8_t * _Nonnull collation; const uint8_t * _Nonnull normalization; const uint8_t * _Nonnull locales; } icu4s_collation_type_tables;
+/// The app's data for collation types other than the default: "de-u-co-phonebk", "zh-u-co-stroke" (the kinds collation/types, collation, normalization). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("CollationTypeTables") icu4s_collation_type_tables { /** The table of the kind collation/types. */ const uint8_t * _Nonnull types; /** The table of the kind collation. */ const uint8_t * _Nonnull collation; /** The table of the kind normalization. */ const uint8_t * _Nonnull normalization; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_collation_type_tables;
+/// The app's data for collation types other than the default: "de-u-co-phonebk", "zh-u-co-stroke".
 static inline icu4s_collation_type_tables icu4s_collation_type_tables_tables(void) ICU4S_NAME("getter:CollationTypeTables.tables()") { icu4s_collation_type_tables value = { icu4s_collation_types_v1, icu4s_collation_v1, icu4s_normalization_v1, icu4s_locales_v1 }; return value; }
 
 // Title case: casemap, casemap/title.
-typedef struct ICU4S_NAME("TitleCaseMapData") icu4s_title_case_map_data { const uint8_t * _Nonnull casemap; const uint8_t * _Nonnull title; const uint8_t * _Nonnull locales; } icu4s_title_case_map_data;
+/// The app's data for title case (the kinds casemap, casemap/title). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("TitleCaseMapData") icu4s_title_case_map_data { /** The table of the kind casemap. */ const uint8_t * _Nonnull casemap; /** The table of the kind casemap/title. */ const uint8_t * _Nonnull title; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_title_case_map_data;
+/// The app's data for title case.
 static inline icu4s_title_case_map_data icu4s_title_case_map_data_tables(void) ICU4S_NAME("getter:TitleCaseMapData.tables()") { icu4s_title_case_map_data value = { icu4s_casemap_v1, icu4s_casemap_title_v1, icu4s_locales_v1 }; return value; }
 
 // The display names of languages: names/languages.
-typedef struct ICU4S_NAME("LanguageNames") icu4s_language_names { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_language_names;
+/// The app's data for the display names of languages (the kind names/languages). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("LanguageNames") icu4s_language_names { /** The table of the kind names/languages. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_language_names;
+/// The app's data for the display names of languages.
 static inline icu4s_language_names icu4s_language_names_table(void) ICU4S_NAME("getter:LanguageNames.table()") { icu4s_language_names value = { icu4s_names_languages_v1, icu4s_locales_v1 }; return value; }
 
 // The display names of scripts: names/scripts.
-typedef struct ICU4S_NAME("ScriptNames") icu4s_script_names { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_script_names;
+/// The app's data for the display names of scripts (the kind names/scripts). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("ScriptNames") icu4s_script_names { /** The table of the kind names/scripts. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_script_names;
+/// The app's data for the display names of scripts.
 static inline icu4s_script_names icu4s_script_names_table(void) ICU4S_NAME("getter:ScriptNames.table()") { icu4s_script_names value = { icu4s_names_scripts_v1, icu4s_locales_v1 }; return value; }
 
 // The display name of a locale: English (United States): names/languages, names/scripts, names/regions, names/locales.
-typedef struct ICU4S_NAME("LocaleDisplayNames") icu4s_locale_display_names { const uint8_t * _Nonnull languages; const uint8_t * _Nonnull scripts; const uint8_t * _Nonnull regions; const uint8_t * _Nonnull names; const uint8_t * _Nonnull locales; } icu4s_locale_display_names;
+/// The app's data for the display name of a locale: English (United States) (the kinds names/languages, names/scripts, names/regions, names/locales). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("LocaleDisplayNames") icu4s_locale_display_names { /** The table of the kind names/languages. */ const uint8_t * _Nonnull languages; /** The table of the kind names/scripts. */ const uint8_t * _Nonnull scripts; /** The table of the kind names/regions. */ const uint8_t * _Nonnull regions; /** The table of the kind names/locales. */ const uint8_t * _Nonnull names; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_locale_display_names;
+/// The app's data for the display name of a locale: English (United States).
 static inline icu4s_locale_display_names icu4s_locale_display_names_tables(void) ICU4S_NAME("getter:LocaleDisplayNames.tables()") { icu4s_locale_display_names value = { icu4s_names_languages_v1, icu4s_names_scripts_v1, icu4s_names_regions_v1, icu4s_names_locales_v1, icu4s_locales_v1 }; return value; }
 
 // The names of months, days, quarters and eras: dates/names.
-typedef struct ICU4S_NAME("DateNames") icu4s_date_names { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_date_names;
+/// The app's data for the names of months, days, quarters and eras (the kind dates/names). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("DateNames") icu4s_date_names { /** The table of the kind dates/names. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_date_names;
+/// The app's data for the names of months, days, quarters and eras.
 static inline icu4s_date_names icu4s_date_names_table(void) ICU4S_NAME("getter:DateNames.table()") { icu4s_date_names value = { icu4s_dates_names_v1, icu4s_locales_v1 }; return value; }
 
 // Date formatting: dates/names, dates/patterns, numbers, regions/preferences.
-typedef struct ICU4S_NAME("DateFormat") icu4s_date_format { const uint8_t * _Nonnull names; const uint8_t * _Nonnull patterns; const uint8_t * _Nonnull numbers; const uint8_t * _Nonnull regions; const uint8_t * _Nonnull locales; } icu4s_date_format;
+/// The app's data for date formatting (the kinds dates/names, dates/patterns, numbers, regions/preferences). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("DateFormat") icu4s_date_format { /** The table of the kind dates/names. */ const uint8_t * _Nonnull names; /** The table of the kind dates/patterns. */ const uint8_t * _Nonnull patterns; /** The table of the kind numbers. */ const uint8_t * _Nonnull numbers; /** The table of the kind regions/preferences. */ const uint8_t * _Nonnull regions; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_date_format;
+/// The app's data for date formatting.
 static inline icu4s_date_format icu4s_date_format_tables(void) ICU4S_NAME("getter:DateFormat.tables()") { icu4s_date_format value = { icu4s_dates_names_v1, icu4s_dates_patterns_v1, icu4s_numbers_v1, icu4s_regions_preferences_v1, icu4s_locales_v1 }; return value; }
 
 // Time zones: zones/rules, zones/names.
-typedef struct ICU4S_NAME("TimeZones") icu4s_time_zones { const uint8_t * _Nonnull rules; const uint8_t * _Nonnull names; const uint8_t * _Nonnull locales; } icu4s_time_zones;
+/// The app's data for time zones (the kinds zones/rules, zones/names). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("TimeZones") icu4s_time_zones { /** The table of the kind zones/rules. */ const uint8_t * _Nonnull rules; /** The table of the kind zones/names. */ const uint8_t * _Nonnull names; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_time_zones;
+/// The app's data for time zones.
 static inline icu4s_time_zones icu4s_time_zones_table(void) ICU4S_NAME("getter:TimeZones.table()") { icu4s_time_zones value = { icu4s_zones_rules_v1, icu4s_zones_names_v1, icu4s_locales_v1 }; return value; }
 
 // Number formatting: numbers.
-typedef struct ICU4S_NAME("NumberFormat") icu4s_number_format { const uint8_t * _Nonnull numbers; const uint8_t * _Nonnull locales; } icu4s_number_format;
+/// The app's data for number formatting (the kind numbers). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("NumberFormat") icu4s_number_format { /** The table of the kind numbers. */ const uint8_t * _Nonnull numbers; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_number_format;
+/// The app's data for number formatting.
 static inline icu4s_number_format icu4s_number_format_tables(void) ICU4S_NAME("getter:NumberFormat.tables()") { icu4s_number_format value = { icu4s_numbers_v1, icu4s_locales_v1 }; return value; }
 
 // Number formatting in compact notation (1.2K): numbers, numbers/compact, plurals.
-typedef struct ICU4S_NAME("CompactNumberFormat") icu4s_compact_number_format { const uint8_t * _Nonnull numbers; const uint8_t * _Nonnull compact; const uint8_t * _Nonnull plurals; const uint8_t * _Nonnull locales; } icu4s_compact_number_format;
+/// The app's data for number formatting in compact notation (1.2K) (the kinds numbers, numbers/compact, plurals). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("CompactNumberFormat") icu4s_compact_number_format { /** The table of the kind numbers. */ const uint8_t * _Nonnull numbers; /** The table of the kind numbers/compact. */ const uint8_t * _Nonnull compact; /** The table of the kind plurals. */ const uint8_t * _Nonnull plurals; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_compact_number_format;
+/// The app's data for number formatting in compact notation (1.2K).
 static inline icu4s_compact_number_format icu4s_compact_number_format_tables(void) ICU4S_NAME("getter:CompactNumberFormat.tables()") { icu4s_compact_number_format value = { icu4s_numbers_v1, icu4s_numbers_compact_v1, icu4s_plurals_v1, icu4s_locales_v1 }; return value; }
 
 // Amounts of money: numbers, currencies, plurals.
-typedef struct ICU4S_NAME("CurrencyFormat") icu4s_currency_format { const uint8_t * _Nonnull numbers; const uint8_t * _Nonnull currencies; const uint8_t * _Nonnull plurals; const uint8_t * _Nonnull locales; } icu4s_currency_format;
+/// The app's data for amounts of money (the kinds numbers, currencies, plurals). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("CurrencyFormat") icu4s_currency_format { /** The table of the kind numbers. */ const uint8_t * _Nonnull numbers; /** The table of the kind currencies. */ const uint8_t * _Nonnull currencies; /** The table of the kind plurals. */ const uint8_t * _Nonnull plurals; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_currency_format;
+/// The app's data for amounts of money.
 static inline icu4s_currency_format icu4s_currency_format_tables(void) ICU4S_NAME("getter:CurrencyFormat.tables()") { icu4s_currency_format value = { icu4s_numbers_v1, icu4s_currencies_v1, icu4s_plurals_v1, icu4s_locales_v1 }; return value; }
 
 // Amounts of money in compact notation ($1.2K): numbers, currencies, plurals, numbers/compact.
-typedef struct ICU4S_NAME("CompactCurrencyFormat") icu4s_compact_currency_format { const uint8_t * _Nonnull numbers; const uint8_t * _Nonnull currencies; const uint8_t * _Nonnull plurals; const uint8_t * _Nonnull compact; const uint8_t * _Nonnull locales; } icu4s_compact_currency_format;
+/// The app's data for amounts of money in compact notation ($1.2K) (the kinds numbers, currencies, plurals, numbers/compact). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("CompactCurrencyFormat") icu4s_compact_currency_format { /** The table of the kind numbers. */ const uint8_t * _Nonnull numbers; /** The table of the kind currencies. */ const uint8_t * _Nonnull currencies; /** The table of the kind plurals. */ const uint8_t * _Nonnull plurals; /** The table of the kind numbers/compact. */ const uint8_t * _Nonnull compact; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_compact_currency_format;
+/// The app's data for amounts of money in compact notation ($1.2K).
 static inline icu4s_compact_currency_format icu4s_compact_currency_format_tables(void) ICU4S_NAME("getter:CompactCurrencyFormat.tables()") { icu4s_compact_currency_format value = { icu4s_numbers_v1, icu4s_currencies_v1, icu4s_plurals_v1, icu4s_numbers_compact_v1, icu4s_locales_v1 }; return value; }
 
 // Numbers with a unit of measure (5 meters): numbers, units, plurals.
-typedef struct ICU4S_NAME("UnitFormat") icu4s_unit_format { const uint8_t * _Nonnull numbers; const uint8_t * _Nonnull units; const uint8_t * _Nonnull plurals; const uint8_t * _Nonnull locales; } icu4s_unit_format;
+/// The app's data for numbers with a unit of measure (5 meters) (the kinds numbers, units, plurals). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("UnitFormat") icu4s_unit_format { /** The table of the kind numbers. */ const uint8_t * _Nonnull numbers; /** The table of the kind units. */ const uint8_t * _Nonnull units; /** The table of the kind plurals. */ const uint8_t * _Nonnull plurals; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_unit_format;
+/// The app's data for numbers with a unit of measure (5 meters).
 static inline icu4s_unit_format icu4s_unit_format_tables(void) ICU4S_NAME("getter:UnitFormat.tables()") { icu4s_unit_format value = { icu4s_numbers_v1, icu4s_units_v1, icu4s_plurals_v1, icu4s_locales_v1 }; return value; }
 
 // Numbers with a unit of measure in compact notation (5K meters): numbers, units, plurals, numbers/compact.
-typedef struct ICU4S_NAME("CompactUnitFormat") icu4s_compact_unit_format { const uint8_t * _Nonnull numbers; const uint8_t * _Nonnull units; const uint8_t * _Nonnull plurals; const uint8_t * _Nonnull compact; const uint8_t * _Nonnull locales; } icu4s_compact_unit_format;
+/// The app's data for numbers with a unit of measure in compact notation (5K meters) (the kinds numbers, units, plurals, numbers/compact). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("CompactUnitFormat") icu4s_compact_unit_format { /** The table of the kind numbers. */ const uint8_t * _Nonnull numbers; /** The table of the kind units. */ const uint8_t * _Nonnull units; /** The table of the kind plurals. */ const uint8_t * _Nonnull plurals; /** The table of the kind numbers/compact. */ const uint8_t * _Nonnull compact; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_compact_unit_format;
+/// The app's data for numbers with a unit of measure in compact notation (5K meters).
 static inline icu4s_compact_unit_format icu4s_compact_unit_format_tables(void) ICU4S_NAME("getter:CompactUnitFormat.tables()") { icu4s_compact_unit_format value = { icu4s_numbers_v1, icu4s_units_v1, icu4s_plurals_v1, icu4s_numbers_compact_v1, icu4s_locales_v1 }; return value; }
 
 // The conversion of units of measure: units, units/conversion.
-typedef struct ICU4S_NAME("UnitConversion") icu4s_unit_conversion { const uint8_t * _Nonnull units; const uint8_t * _Nonnull conversion; const uint8_t * _Nonnull locales; } icu4s_unit_conversion;
+/// The app's data for the conversion of units of measure (the kinds units, units/conversion). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("UnitConversion") icu4s_unit_conversion { /** The table of the kind units. */ const uint8_t * _Nonnull units; /** The table of the kind units/conversion. */ const uint8_t * _Nonnull conversion; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_unit_conversion;
+/// The app's data for the conversion of units of measure.
 static inline icu4s_unit_conversion icu4s_unit_conversion_tables(void) ICU4S_NAME("getter:UnitConversion.tables()") { icu4s_unit_conversion value = { icu4s_units_v1, icu4s_units_conversion_v1, icu4s_locales_v1 }; return value; }
 
 // Numbers with a unit of measure that are converted: mixed units (5 ft, 3 in), and the unit that a region prefers: numbers, units, plurals, units/conversion.
-typedef struct ICU4S_NAME("ConvertedUnitFormat") icu4s_converted_unit_format { const uint8_t * _Nonnull numbers; const uint8_t * _Nonnull units; const uint8_t * _Nonnull plurals; const uint8_t * _Nonnull conversion; const uint8_t * _Nonnull locales; } icu4s_converted_unit_format;
+/// The app's data for numbers with a unit of measure that are converted: mixed units (5 ft, 3 in), and the unit that a region prefers (the kinds numbers, units, plurals, units/conversion). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("ConvertedUnitFormat") icu4s_converted_unit_format { /** The table of the kind numbers. */ const uint8_t * _Nonnull numbers; /** The table of the kind units. */ const uint8_t * _Nonnull units; /** The table of the kind plurals. */ const uint8_t * _Nonnull plurals; /** The table of the kind units/conversion. */ const uint8_t * _Nonnull conversion; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_converted_unit_format;
+/// The app's data for numbers with a unit of measure that are converted: mixed units (5 ft, 3 in), and the unit that a region prefers.
 static inline icu4s_converted_unit_format icu4s_converted_unit_format_tables(void) ICU4S_NAME("getter:ConvertedUnitFormat.tables()") { icu4s_converted_unit_format value = { icu4s_numbers_v1, icu4s_units_v1, icu4s_plurals_v1, icu4s_units_conversion_v1, icu4s_locales_v1 }; return value; }
 
 // The plural rules: which form of a word goes with a number: plurals.
-typedef struct ICU4S_NAME("PluralRules") icu4s_plural_rules { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_plural_rules;
+/// The app's data for the plural rules: which form of a word goes with a number (the kind plurals). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PluralRules") icu4s_plural_rules { /** The table of the kind plurals. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_plural_rules;
+/// The app's data for the plural rules: which form of a word goes with a number.
 static inline icu4s_plural_rules icu4s_plural_rules_table(void) ICU4S_NAME("getter:PluralRules.table()") { icu4s_plural_rules value = { icu4s_plurals_v1, icu4s_locales_v1 }; return value; }
 
 // The tables of the converters between Unicode and other charsets: converters.
-typedef struct ICU4S_NAME("ConverterTables") icu4s_converter_tables { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_converter_tables;
+/// The app's data for the tables of the converters between Unicode and other charsets (the kind converters). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("ConverterTables") icu4s_converter_tables { /** The table of the kind converters. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_converter_tables;
+/// The app's data for the tables of the converters between Unicode and other charsets.
 static inline icu4s_converter_tables icu4s_converter_tables_table(void) ICU4S_NAME("getter:ConverterTables.table()") { icu4s_converter_tables value = { icu4s_converters_v1, icu4s_locales_v1 }; return value; }
 
 // The names of the converters: aliases, and the names in standards (IANA, MIME, ...): converters/names.
-typedef struct ICU4S_NAME("ConverterNames") icu4s_converter_names { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_converter_names;
+/// The app's data for the names of the converters: aliases, and the names in standards (IANA, MIME, ...) (the kind converters/names). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("ConverterNames") icu4s_converter_names { /** The table of the kind converters/names. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_converter_names;
+/// The app's data for the names of the converters: aliases, and the names in standards (IANA, MIME, ...).
 static inline icu4s_converter_names icu4s_converter_names_table(void) ICU4S_NAME("getter:ConverterNames.table()") { icu4s_converter_names value = { icu4s_converters_names_v1, icu4s_locales_v1 }; return value; }
 
 // Relative dates and times (yesterday, in 3 days, last Monday): dates/relative, numbers, plurals.
-typedef struct ICU4S_NAME("RelativeDateFormat") icu4s_relative_date_format { const uint8_t * _Nonnull relative; const uint8_t * _Nonnull numbers; const uint8_t * _Nonnull plurals; const uint8_t * _Nonnull locales; } icu4s_relative_date_format;
+/// The app's data for relative dates and times (yesterday, in 3 days, last Monday) (the kinds dates/relative, numbers, plurals). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("RelativeDateFormat") icu4s_relative_date_format { /** The table of the kind dates/relative. */ const uint8_t * _Nonnull relative; /** The table of the kind numbers. */ const uint8_t * _Nonnull numbers; /** The table of the kind plurals. */ const uint8_t * _Nonnull plurals; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_relative_date_format;
+/// The app's data for relative dates and times (yesterday, in 3 days, last Monday).
 static inline icu4s_relative_date_format icu4s_relative_date_format_tables(void) ICU4S_NAME("getter:RelativeDateFormat.tables()") { icu4s_relative_date_format value = { icu4s_dates_relative_v1, icu4s_numbers_v1, icu4s_plurals_v1, icu4s_locales_v1 }; return value; }
 
 // Date formatting with relative days (today, yesterday, 10:30): dates/names, dates/patterns, numbers, dates/relative, regions/preferences.
-typedef struct ICU4S_NAME("RelativeDateStyleFormat") icu4s_relative_date_style_format { const uint8_t * _Nonnull names; const uint8_t * _Nonnull patterns; const uint8_t * _Nonnull numbers; const uint8_t * _Nonnull relative; const uint8_t * _Nonnull regions; const uint8_t * _Nonnull locales; } icu4s_relative_date_style_format;
+/// The app's data for date formatting with relative days (today, yesterday, 10:30) (the kinds dates/names, dates/patterns, numbers, dates/relative, regions/preferences). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("RelativeDateStyleFormat") icu4s_relative_date_style_format { /** The table of the kind dates/names. */ const uint8_t * _Nonnull names; /** The table of the kind dates/patterns. */ const uint8_t * _Nonnull patterns; /** The table of the kind numbers. */ const uint8_t * _Nonnull numbers; /** The table of the kind dates/relative. */ const uint8_t * _Nonnull relative; /** The table of the kind regions/preferences. */ const uint8_t * _Nonnull regions; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_relative_date_style_format;
+/// The app's data for date formatting with relative days (today, yesterday, 10:30).
 static inline icu4s_relative_date_style_format icu4s_relative_date_style_format_tables(void) ICU4S_NAME("getter:RelativeDateStyleFormat.tables()") { icu4s_relative_date_style_format value = { icu4s_dates_names_v1, icu4s_dates_patterns_v1, icu4s_numbers_v1, icu4s_dates_relative_v1, icu4s_regions_preferences_v1, icu4s_locales_v1 }; return value; }
 
 // Date intervals (Jan 10 – 20, 2007): dates/names, dates/patterns, numbers, dates/intervals, regions/preferences.
-typedef struct ICU4S_NAME("DateIntervalFormat") icu4s_date_interval_format { const uint8_t * _Nonnull names; const uint8_t * _Nonnull patterns; const uint8_t * _Nonnull numbers; const uint8_t * _Nonnull intervals; const uint8_t * _Nonnull regions; const uint8_t * _Nonnull locales; } icu4s_date_interval_format;
+/// The app's data for date intervals (Jan 10 – 20, 2007) (the kinds dates/names, dates/patterns, numbers, dates/intervals, regions/preferences). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("DateIntervalFormat") icu4s_date_interval_format { /** The table of the kind dates/names. */ const uint8_t * _Nonnull names; /** The table of the kind dates/patterns. */ const uint8_t * _Nonnull patterns; /** The table of the kind numbers. */ const uint8_t * _Nonnull numbers; /** The table of the kind dates/intervals. */ const uint8_t * _Nonnull intervals; /** The table of the kind regions/preferences. */ const uint8_t * _Nonnull regions; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_date_interval_format;
+/// The app's data for date intervals (Jan 10 – 20, 2007).
 static inline icu4s_date_interval_format icu4s_date_interval_format_tables(void) ICU4S_NAME("getter:DateIntervalFormat.tables()") { icu4s_date_interval_format value = { icu4s_dates_names_v1, icu4s_dates_patterns_v1, icu4s_numbers_v1, icu4s_dates_intervals_v1, icu4s_regions_preferences_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Alphabetic: properties/Alpha.
-typedef struct ICU4S_NAME("PropertyAlphabetic") icu4s_property_alpha { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_alpha;
+/// The app's data for unicode property Alphabetic (the kind properties/Alpha). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyAlphabetic") icu4s_property_alpha { /** The table of the kind properties/Alpha. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_alpha;
+/// The app's data for unicode property Alphabetic.
 static inline icu4s_property_alpha icu4s_property_alpha_table(void) ICU4S_NAME("getter:PropertyAlphabetic.table()") { icu4s_property_alpha value = { icu4s_properties_Alpha_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property ASCII_Hex_Digit: properties/AHex.
-typedef struct ICU4S_NAME("PropertyAsciiHexDigit") icu4s_property_ahex { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_ahex;
+/// The app's data for unicode property ASCII_Hex_Digit (the kind properties/AHex). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyAsciiHexDigit") icu4s_property_ahex { /** The table of the kind properties/AHex. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_ahex;
+/// The app's data for unicode property ASCII_Hex_Digit.
 static inline icu4s_property_ahex icu4s_property_ahex_table(void) ICU4S_NAME("getter:PropertyAsciiHexDigit.table()") { icu4s_property_ahex value = { icu4s_properties_AHex_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Bidi_Control: properties/Bidi_C.
-typedef struct ICU4S_NAME("PropertyBidiControl") icu4s_property_bidi_c { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_bidi_c;
+/// The app's data for unicode property Bidi_Control (the kind properties/Bidi_C). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyBidiControl") icu4s_property_bidi_c { /** The table of the kind properties/Bidi_C. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_bidi_c;
+/// The app's data for unicode property Bidi_Control.
 static inline icu4s_property_bidi_c icu4s_property_bidi_c_table(void) ICU4S_NAME("getter:PropertyBidiControl.table()") { icu4s_property_bidi_c value = { icu4s_properties_Bidi_C_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Bidi_Mirrored: properties/Bidi_M.
-typedef struct ICU4S_NAME("PropertyBidiMirrored") icu4s_property_bidi_m { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_bidi_m;
+/// The app's data for unicode property Bidi_Mirrored (the kind properties/Bidi_M). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyBidiMirrored") icu4s_property_bidi_m { /** The table of the kind properties/Bidi_M. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_bidi_m;
+/// The app's data for unicode property Bidi_Mirrored.
 static inline icu4s_property_bidi_m icu4s_property_bidi_m_table(void) ICU4S_NAME("getter:PropertyBidiMirrored.table()") { icu4s_property_bidi_m value = { icu4s_properties_Bidi_M_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Dash: properties/Dash.
-typedef struct ICU4S_NAME("PropertyDash") icu4s_property_dash { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_dash;
+/// The app's data for unicode property Dash (the kind properties/Dash). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyDash") icu4s_property_dash { /** The table of the kind properties/Dash. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_dash;
+/// The app's data for unicode property Dash.
 static inline icu4s_property_dash icu4s_property_dash_table(void) ICU4S_NAME("getter:PropertyDash.table()") { icu4s_property_dash value = { icu4s_properties_Dash_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Default_Ignorable_Code_Point: properties/DI.
-typedef struct ICU4S_NAME("PropertyDefaultIgnorableCodePoint") icu4s_property_di { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_di;
+/// The app's data for unicode property Default_Ignorable_Code_Point (the kind properties/DI). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyDefaultIgnorableCodePoint") icu4s_property_di { /** The table of the kind properties/DI. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_di;
+/// The app's data for unicode property Default_Ignorable_Code_Point.
 static inline icu4s_property_di icu4s_property_di_table(void) ICU4S_NAME("getter:PropertyDefaultIgnorableCodePoint.table()") { icu4s_property_di value = { icu4s_properties_DI_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Deprecated: properties/Dep.
-typedef struct ICU4S_NAME("PropertyDeprecated") icu4s_property_dep { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_dep;
+/// The app's data for unicode property Deprecated (the kind properties/Dep). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyDeprecated") icu4s_property_dep { /** The table of the kind properties/Dep. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_dep;
+/// The app's data for unicode property Deprecated.
 static inline icu4s_property_dep icu4s_property_dep_table(void) ICU4S_NAME("getter:PropertyDeprecated.table()") { icu4s_property_dep value = { icu4s_properties_Dep_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Diacritic: properties/Dia.
-typedef struct ICU4S_NAME("PropertyDiacritic") icu4s_property_dia { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_dia;
+/// The app's data for unicode property Diacritic (the kind properties/Dia). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyDiacritic") icu4s_property_dia { /** The table of the kind properties/Dia. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_dia;
+/// The app's data for unicode property Diacritic.
 static inline icu4s_property_dia icu4s_property_dia_table(void) ICU4S_NAME("getter:PropertyDiacritic.table()") { icu4s_property_dia value = { icu4s_properties_Dia_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Extender: properties/Ext.
-typedef struct ICU4S_NAME("PropertyExtender") icu4s_property_ext { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_ext;
+/// The app's data for unicode property Extender (the kind properties/Ext). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyExtender") icu4s_property_ext { /** The table of the kind properties/Ext. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_ext;
+/// The app's data for unicode property Extender.
 static inline icu4s_property_ext icu4s_property_ext_table(void) ICU4S_NAME("getter:PropertyExtender.table()") { icu4s_property_ext value = { icu4s_properties_Ext_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Full_Composition_Exclusion: properties/Comp_Ex.
-typedef struct ICU4S_NAME("PropertyFullCompositionExclusion") icu4s_property_comp_ex { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_comp_ex;
+/// The app's data for unicode property Full_Composition_Exclusion (the kind properties/Comp_Ex). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyFullCompositionExclusion") icu4s_property_comp_ex { /** The table of the kind properties/Comp_Ex. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_comp_ex;
+/// The app's data for unicode property Full_Composition_Exclusion.
 static inline icu4s_property_comp_ex icu4s_property_comp_ex_table(void) ICU4S_NAME("getter:PropertyFullCompositionExclusion.table()") { icu4s_property_comp_ex value = { icu4s_properties_Comp_Ex_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Grapheme_Base: properties/Gr_Base.
-typedef struct ICU4S_NAME("PropertyGraphemeBase") icu4s_property_gr_base { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_gr_base;
+/// The app's data for unicode property Grapheme_Base (the kind properties/Gr_Base). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyGraphemeBase") icu4s_property_gr_base { /** The table of the kind properties/Gr_Base. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_gr_base;
+/// The app's data for unicode property Grapheme_Base.
 static inline icu4s_property_gr_base icu4s_property_gr_base_table(void) ICU4S_NAME("getter:PropertyGraphemeBase.table()") { icu4s_property_gr_base value = { icu4s_properties_Gr_Base_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Grapheme_Extend: properties/Gr_Ext.
-typedef struct ICU4S_NAME("PropertyGraphemeExtend") icu4s_property_gr_ext { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_gr_ext;
+/// The app's data for unicode property Grapheme_Extend (the kind properties/Gr_Ext). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyGraphemeExtend") icu4s_property_gr_ext { /** The table of the kind properties/Gr_Ext. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_gr_ext;
+/// The app's data for unicode property Grapheme_Extend.
 static inline icu4s_property_gr_ext icu4s_property_gr_ext_table(void) ICU4S_NAME("getter:PropertyGraphemeExtend.table()") { icu4s_property_gr_ext value = { icu4s_properties_Gr_Ext_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Grapheme_Link: properties/Gr_Link.
-typedef struct ICU4S_NAME("PropertyGraphemeLink") icu4s_property_gr_link { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_gr_link;
+/// The app's data for unicode property Grapheme_Link (the kind properties/Gr_Link). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyGraphemeLink") icu4s_property_gr_link { /** The table of the kind properties/Gr_Link. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_gr_link;
+/// The app's data for unicode property Grapheme_Link.
 static inline icu4s_property_gr_link icu4s_property_gr_link_table(void) ICU4S_NAME("getter:PropertyGraphemeLink.table()") { icu4s_property_gr_link value = { icu4s_properties_Gr_Link_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Hex_Digit: properties/Hex.
-typedef struct ICU4S_NAME("PropertyHexDigit") icu4s_property_hex { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_hex;
+/// The app's data for unicode property Hex_Digit (the kind properties/Hex). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyHexDigit") icu4s_property_hex { /** The table of the kind properties/Hex. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_hex;
+/// The app's data for unicode property Hex_Digit.
 static inline icu4s_property_hex icu4s_property_hex_table(void) ICU4S_NAME("getter:PropertyHexDigit.table()") { icu4s_property_hex value = { icu4s_properties_Hex_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Hyphen: properties/Hyphen.
-typedef struct ICU4S_NAME("PropertyHyphen") icu4s_property_hyphen { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_hyphen;
+/// The app's data for unicode property Hyphen (the kind properties/Hyphen). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyHyphen") icu4s_property_hyphen { /** The table of the kind properties/Hyphen. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_hyphen;
+/// The app's data for unicode property Hyphen.
 static inline icu4s_property_hyphen icu4s_property_hyphen_table(void) ICU4S_NAME("getter:PropertyHyphen.table()") { icu4s_property_hyphen value = { icu4s_properties_Hyphen_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property ID_Continue: properties/IDC.
-typedef struct ICU4S_NAME("PropertyIdContinue") icu4s_property_idc { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_idc;
+/// The app's data for unicode property ID_Continue (the kind properties/IDC). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyIdContinue") icu4s_property_idc { /** The table of the kind properties/IDC. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_idc;
+/// The app's data for unicode property ID_Continue.
 static inline icu4s_property_idc icu4s_property_idc_table(void) ICU4S_NAME("getter:PropertyIdContinue.table()") { icu4s_property_idc value = { icu4s_properties_IDC_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property ID_Start: properties/IDS.
-typedef struct ICU4S_NAME("PropertyIdStart") icu4s_property_ids { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_ids;
+/// The app's data for unicode property ID_Start (the kind properties/IDS). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyIdStart") icu4s_property_ids { /** The table of the kind properties/IDS. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_ids;
+/// The app's data for unicode property ID_Start.
 static inline icu4s_property_ids icu4s_property_ids_table(void) ICU4S_NAME("getter:PropertyIdStart.table()") { icu4s_property_ids value = { icu4s_properties_IDS_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Ideographic: properties/Ideo.
-typedef struct ICU4S_NAME("PropertyIdeographic") icu4s_property_ideo { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_ideo;
+/// The app's data for unicode property Ideographic (the kind properties/Ideo). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyIdeographic") icu4s_property_ideo { /** The table of the kind properties/Ideo. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_ideo;
+/// The app's data for unicode property Ideographic.
 static inline icu4s_property_ideo icu4s_property_ideo_table(void) ICU4S_NAME("getter:PropertyIdeographic.table()") { icu4s_property_ideo value = { icu4s_properties_Ideo_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property IDS_Binary_Operator: properties/IDSB.
-typedef struct ICU4S_NAME("PropertyIdsBinaryOperator") icu4s_property_idsb { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_idsb;
+/// The app's data for unicode property IDS_Binary_Operator (the kind properties/IDSB). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyIdsBinaryOperator") icu4s_property_idsb { /** The table of the kind properties/IDSB. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_idsb;
+/// The app's data for unicode property IDS_Binary_Operator.
 static inline icu4s_property_idsb icu4s_property_idsb_table(void) ICU4S_NAME("getter:PropertyIdsBinaryOperator.table()") { icu4s_property_idsb value = { icu4s_properties_IDSB_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property IDS_Trinary_Operator: properties/IDST.
-typedef struct ICU4S_NAME("PropertyIdsTrinaryOperator") icu4s_property_idst { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_idst;
+/// The app's data for unicode property IDS_Trinary_Operator (the kind properties/IDST). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyIdsTrinaryOperator") icu4s_property_idst { /** The table of the kind properties/IDST. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_idst;
+/// The app's data for unicode property IDS_Trinary_Operator.
 static inline icu4s_property_idst icu4s_property_idst_table(void) ICU4S_NAME("getter:PropertyIdsTrinaryOperator.table()") { icu4s_property_idst value = { icu4s_properties_IDST_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Join_Control: properties/Join_C.
-typedef struct ICU4S_NAME("PropertyJoinControl") icu4s_property_join_c { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_join_c;
+/// The app's data for unicode property Join_Control (the kind properties/Join_C). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyJoinControl") icu4s_property_join_c { /** The table of the kind properties/Join_C. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_join_c;
+/// The app's data for unicode property Join_Control.
 static inline icu4s_property_join_c icu4s_property_join_c_table(void) ICU4S_NAME("getter:PropertyJoinControl.table()") { icu4s_property_join_c value = { icu4s_properties_Join_C_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Logical_Order_Exception: properties/LOE.
-typedef struct ICU4S_NAME("PropertyLogicalOrderException") icu4s_property_loe { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_loe;
+/// The app's data for unicode property Logical_Order_Exception (the kind properties/LOE). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyLogicalOrderException") icu4s_property_loe { /** The table of the kind properties/LOE. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_loe;
+/// The app's data for unicode property Logical_Order_Exception.
 static inline icu4s_property_loe icu4s_property_loe_table(void) ICU4S_NAME("getter:PropertyLogicalOrderException.table()") { icu4s_property_loe value = { icu4s_properties_LOE_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Lowercase: properties/Lower.
-typedef struct ICU4S_NAME("PropertyLowercase") icu4s_property_lower { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_lower;
+/// The app's data for unicode property Lowercase (the kind properties/Lower). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyLowercase") icu4s_property_lower { /** The table of the kind properties/Lower. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_lower;
+/// The app's data for unicode property Lowercase.
 static inline icu4s_property_lower icu4s_property_lower_table(void) ICU4S_NAME("getter:PropertyLowercase.table()") { icu4s_property_lower value = { icu4s_properties_Lower_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Math: properties/Math.
-typedef struct ICU4S_NAME("PropertyMath") icu4s_property_math { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_math;
+/// The app's data for unicode property Math (the kind properties/Math). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyMath") icu4s_property_math { /** The table of the kind properties/Math. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_math;
+/// The app's data for unicode property Math.
 static inline icu4s_property_math icu4s_property_math_table(void) ICU4S_NAME("getter:PropertyMath.table()") { icu4s_property_math value = { icu4s_properties_Math_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Noncharacter_Code_Point: properties/NChar.
-typedef struct ICU4S_NAME("PropertyNoncharacterCodePoint") icu4s_property_nchar { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_nchar;
+/// The app's data for unicode property Noncharacter_Code_Point (the kind properties/NChar). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyNoncharacterCodePoint") icu4s_property_nchar { /** The table of the kind properties/NChar. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_nchar;
+/// The app's data for unicode property Noncharacter_Code_Point.
 static inline icu4s_property_nchar icu4s_property_nchar_table(void) ICU4S_NAME("getter:PropertyNoncharacterCodePoint.table()") { icu4s_property_nchar value = { icu4s_properties_NChar_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Quotation_Mark: properties/QMark.
-typedef struct ICU4S_NAME("PropertyQuotationMark") icu4s_property_qmark { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_qmark;
+/// The app's data for unicode property Quotation_Mark (the kind properties/QMark). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyQuotationMark") icu4s_property_qmark { /** The table of the kind properties/QMark. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_qmark;
+/// The app's data for unicode property Quotation_Mark.
 static inline icu4s_property_qmark icu4s_property_qmark_table(void) ICU4S_NAME("getter:PropertyQuotationMark.table()") { icu4s_property_qmark value = { icu4s_properties_QMark_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Radical: properties/Radical.
-typedef struct ICU4S_NAME("PropertyRadical") icu4s_property_radical { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_radical;
+/// The app's data for unicode property Radical (the kind properties/Radical). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyRadical") icu4s_property_radical { /** The table of the kind properties/Radical. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_radical;
+/// The app's data for unicode property Radical.
 static inline icu4s_property_radical icu4s_property_radical_table(void) ICU4S_NAME("getter:PropertyRadical.table()") { icu4s_property_radical value = { icu4s_properties_Radical_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Soft_Dotted: properties/SD.
-typedef struct ICU4S_NAME("PropertySoftDotted") icu4s_property_sd { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_sd;
+/// The app's data for unicode property Soft_Dotted (the kind properties/SD). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertySoftDotted") icu4s_property_sd { /** The table of the kind properties/SD. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_sd;
+/// The app's data for unicode property Soft_Dotted.
 static inline icu4s_property_sd icu4s_property_sd_table(void) ICU4S_NAME("getter:PropertySoftDotted.table()") { icu4s_property_sd value = { icu4s_properties_SD_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Terminal_Punctuation: properties/Term.
-typedef struct ICU4S_NAME("PropertyTerminalPunctuation") icu4s_property_term { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_term;
+/// The app's data for unicode property Terminal_Punctuation (the kind properties/Term). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyTerminalPunctuation") icu4s_property_term { /** The table of the kind properties/Term. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_term;
+/// The app's data for unicode property Terminal_Punctuation.
 static inline icu4s_property_term icu4s_property_term_table(void) ICU4S_NAME("getter:PropertyTerminalPunctuation.table()") { icu4s_property_term value = { icu4s_properties_Term_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Unified_Ideograph: properties/UIdeo.
-typedef struct ICU4S_NAME("PropertyUnifiedIdeograph") icu4s_property_uideo { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_uideo;
+/// The app's data for unicode property Unified_Ideograph (the kind properties/UIdeo). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyUnifiedIdeograph") icu4s_property_uideo { /** The table of the kind properties/UIdeo. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_uideo;
+/// The app's data for unicode property Unified_Ideograph.
 static inline icu4s_property_uideo icu4s_property_uideo_table(void) ICU4S_NAME("getter:PropertyUnifiedIdeograph.table()") { icu4s_property_uideo value = { icu4s_properties_UIdeo_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Uppercase: properties/Upper.
-typedef struct ICU4S_NAME("PropertyUppercase") icu4s_property_upper { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_upper;
+/// The app's data for unicode property Uppercase (the kind properties/Upper). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyUppercase") icu4s_property_upper { /** The table of the kind properties/Upper. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_upper;
+/// The app's data for unicode property Uppercase.
 static inline icu4s_property_upper icu4s_property_upper_table(void) ICU4S_NAME("getter:PropertyUppercase.table()") { icu4s_property_upper value = { icu4s_properties_Upper_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property White_Space: properties/WSpace.
-typedef struct ICU4S_NAME("PropertyWhiteSpace") icu4s_property_wspace { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_wspace;
+/// The app's data for unicode property White_Space (the kind properties/WSpace). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyWhiteSpace") icu4s_property_wspace { /** The table of the kind properties/WSpace. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_wspace;
+/// The app's data for unicode property White_Space.
 static inline icu4s_property_wspace icu4s_property_wspace_table(void) ICU4S_NAME("getter:PropertyWhiteSpace.table()") { icu4s_property_wspace value = { icu4s_properties_WSpace_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property XID_Continue: properties/XIDC.
-typedef struct ICU4S_NAME("PropertyXidContinue") icu4s_property_xidc { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_xidc;
+/// The app's data for unicode property XID_Continue (the kind properties/XIDC). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyXidContinue") icu4s_property_xidc { /** The table of the kind properties/XIDC. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_xidc;
+/// The app's data for unicode property XID_Continue.
 static inline icu4s_property_xidc icu4s_property_xidc_table(void) ICU4S_NAME("getter:PropertyXidContinue.table()") { icu4s_property_xidc value = { icu4s_properties_XIDC_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property XID_Start: properties/XIDS.
-typedef struct ICU4S_NAME("PropertyXidStart") icu4s_property_xids { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_xids;
+/// The app's data for unicode property XID_Start (the kind properties/XIDS). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyXidStart") icu4s_property_xids { /** The table of the kind properties/XIDS. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_xids;
+/// The app's data for unicode property XID_Start.
 static inline icu4s_property_xids icu4s_property_xids_table(void) ICU4S_NAME("getter:PropertyXidStart.table()") { icu4s_property_xids value = { icu4s_properties_XIDS_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Case_Sensitive: properties/Sensitive.
-typedef struct ICU4S_NAME("PropertyCaseSensitive") icu4s_property_sensitive { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_sensitive;
+/// The app's data for unicode property Case_Sensitive (the kind properties/Sensitive). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyCaseSensitive") icu4s_property_sensitive { /** The table of the kind properties/Sensitive. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_sensitive;
+/// The app's data for unicode property Case_Sensitive.
 static inline icu4s_property_sensitive icu4s_property_sensitive_table(void) ICU4S_NAME("getter:PropertyCaseSensitive.table()") { icu4s_property_sensitive value = { icu4s_properties_Sensitive_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Sentence_Terminal: properties/STerm.
-typedef struct ICU4S_NAME("PropertySentenceTerminal") icu4s_property_sterm { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_sterm;
+/// The app's data for unicode property Sentence_Terminal (the kind properties/STerm). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertySentenceTerminal") icu4s_property_sterm { /** The table of the kind properties/STerm. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_sterm;
+/// The app's data for unicode property Sentence_Terminal.
 static inline icu4s_property_sterm icu4s_property_sterm_table(void) ICU4S_NAME("getter:PropertySentenceTerminal.table()") { icu4s_property_sterm value = { icu4s_properties_STerm_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Variation_Selector: properties/VS.
-typedef struct ICU4S_NAME("PropertyVariationSelector") icu4s_property_vs { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_vs;
+/// The app's data for unicode property Variation_Selector (the kind properties/VS). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyVariationSelector") icu4s_property_vs { /** The table of the kind properties/VS. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_vs;
+/// The app's data for unicode property Variation_Selector.
 static inline icu4s_property_vs icu4s_property_vs_table(void) ICU4S_NAME("getter:PropertyVariationSelector.table()") { icu4s_property_vs value = { icu4s_properties_VS_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property NFD_Inert: properties/nfdinert.
-typedef struct ICU4S_NAME("PropertyNfdInert") icu4s_property_nfdinert { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_nfdinert;
+/// The app's data for unicode property NFD_Inert (the kind properties/nfdinert). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyNfdInert") icu4s_property_nfdinert { /** The table of the kind properties/nfdinert. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_nfdinert;
+/// The app's data for unicode property NFD_Inert.
 static inline icu4s_property_nfdinert icu4s_property_nfdinert_table(void) ICU4S_NAME("getter:PropertyNfdInert.table()") { icu4s_property_nfdinert value = { icu4s_properties_nfdinert_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property NFKD_Inert: properties/nfkdinert.
-typedef struct ICU4S_NAME("PropertyNfkdInert") icu4s_property_nfkdinert { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_nfkdinert;
+/// The app's data for unicode property NFKD_Inert (the kind properties/nfkdinert). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyNfkdInert") icu4s_property_nfkdinert { /** The table of the kind properties/nfkdinert. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_nfkdinert;
+/// The app's data for unicode property NFKD_Inert.
 static inline icu4s_property_nfkdinert icu4s_property_nfkdinert_table(void) ICU4S_NAME("getter:PropertyNfkdInert.table()") { icu4s_property_nfkdinert value = { icu4s_properties_nfkdinert_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property NFC_Inert: properties/nfcinert.
-typedef struct ICU4S_NAME("PropertyNfcInert") icu4s_property_nfcinert { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_nfcinert;
+/// The app's data for unicode property NFC_Inert (the kind properties/nfcinert). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyNfcInert") icu4s_property_nfcinert { /** The table of the kind properties/nfcinert. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_nfcinert;
+/// The app's data for unicode property NFC_Inert.
 static inline icu4s_property_nfcinert icu4s_property_nfcinert_table(void) ICU4S_NAME("getter:PropertyNfcInert.table()") { icu4s_property_nfcinert value = { icu4s_properties_nfcinert_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property NFKC_Inert: properties/nfkcinert.
-typedef struct ICU4S_NAME("PropertyNfkcInert") icu4s_property_nfkcinert { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_nfkcinert;
+/// The app's data for unicode property NFKC_Inert (the kind properties/nfkcinert). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyNfkcInert") icu4s_property_nfkcinert { /** The table of the kind properties/nfkcinert. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_nfkcinert;
+/// The app's data for unicode property NFKC_Inert.
 static inline icu4s_property_nfkcinert icu4s_property_nfkcinert_table(void) ICU4S_NAME("getter:PropertyNfkcInert.table()") { icu4s_property_nfkcinert value = { icu4s_properties_nfkcinert_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Segment_Starter: properties/segstart.
-typedef struct ICU4S_NAME("PropertySegmentStarter") icu4s_property_segstart { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_segstart;
+/// The app's data for unicode property Segment_Starter (the kind properties/segstart). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertySegmentStarter") icu4s_property_segstart { /** The table of the kind properties/segstart. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_segstart;
+/// The app's data for unicode property Segment_Starter.
 static inline icu4s_property_segstart icu4s_property_segstart_table(void) ICU4S_NAME("getter:PropertySegmentStarter.table()") { icu4s_property_segstart value = { icu4s_properties_segstart_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Pattern_Syntax: properties/Pat_Syn.
-typedef struct ICU4S_NAME("PropertyPatternSyntax") icu4s_property_pat_syn { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_pat_syn;
+/// The app's data for unicode property Pattern_Syntax (the kind properties/Pat_Syn). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyPatternSyntax") icu4s_property_pat_syn { /** The table of the kind properties/Pat_Syn. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_pat_syn;
+/// The app's data for unicode property Pattern_Syntax.
 static inline icu4s_property_pat_syn icu4s_property_pat_syn_table(void) ICU4S_NAME("getter:PropertyPatternSyntax.table()") { icu4s_property_pat_syn value = { icu4s_properties_Pat_Syn_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Pattern_White_Space: properties/Pat_WS.
-typedef struct ICU4S_NAME("PropertyPatternWhiteSpace") icu4s_property_pat_ws { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_pat_ws;
+/// The app's data for unicode property Pattern_White_Space (the kind properties/Pat_WS). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyPatternWhiteSpace") icu4s_property_pat_ws { /** The table of the kind properties/Pat_WS. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_pat_ws;
+/// The app's data for unicode property Pattern_White_Space.
 static inline icu4s_property_pat_ws icu4s_property_pat_ws_table(void) ICU4S_NAME("getter:PropertyPatternWhiteSpace.table()") { icu4s_property_pat_ws value = { icu4s_properties_Pat_WS_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property posix_alnum: properties/alnum.
-typedef struct ICU4S_NAME("PropertyPosixAlnum") icu4s_property_alnum { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_alnum;
+/// The app's data for unicode property posix_alnum (the kind properties/alnum). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyPosixAlnum") icu4s_property_alnum { /** The table of the kind properties/alnum. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_alnum;
+/// The app's data for unicode property posix_alnum.
 static inline icu4s_property_alnum icu4s_property_alnum_table(void) ICU4S_NAME("getter:PropertyPosixAlnum.table()") { icu4s_property_alnum value = { icu4s_properties_alnum_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property posix_blank: properties/blank.
-typedef struct ICU4S_NAME("PropertyPosixBlank") icu4s_property_blank { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_blank;
+/// The app's data for unicode property posix_blank (the kind properties/blank). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyPosixBlank") icu4s_property_blank { /** The table of the kind properties/blank. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_blank;
+/// The app's data for unicode property posix_blank.
 static inline icu4s_property_blank icu4s_property_blank_table(void) ICU4S_NAME("getter:PropertyPosixBlank.table()") { icu4s_property_blank value = { icu4s_properties_blank_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property posix_graph: properties/graph.
-typedef struct ICU4S_NAME("PropertyPosixGraph") icu4s_property_graph { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_graph;
+/// The app's data for unicode property posix_graph (the kind properties/graph). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyPosixGraph") icu4s_property_graph { /** The table of the kind properties/graph. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_graph;
+/// The app's data for unicode property posix_graph.
 static inline icu4s_property_graph icu4s_property_graph_table(void) ICU4S_NAME("getter:PropertyPosixGraph.table()") { icu4s_property_graph value = { icu4s_properties_graph_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property posix_print: properties/print.
-typedef struct ICU4S_NAME("PropertyPosixPrint") icu4s_property_print { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_print;
+/// The app's data for unicode property posix_print (the kind properties/print). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyPosixPrint") icu4s_property_print { /** The table of the kind properties/print. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_print;
+/// The app's data for unicode property posix_print.
 static inline icu4s_property_print icu4s_property_print_table(void) ICU4S_NAME("getter:PropertyPosixPrint.table()") { icu4s_property_print value = { icu4s_properties_print_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property posix_xdigit: properties/xdigit.
-typedef struct ICU4S_NAME("PropertyPosixXdigit") icu4s_property_xdigit { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_xdigit;
+/// The app's data for unicode property posix_xdigit (the kind properties/xdigit). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyPosixXdigit") icu4s_property_xdigit { /** The table of the kind properties/xdigit. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_xdigit;
+/// The app's data for unicode property posix_xdigit.
 static inline icu4s_property_xdigit icu4s_property_xdigit_table(void) ICU4S_NAME("getter:PropertyPosixXdigit.table()") { icu4s_property_xdigit value = { icu4s_properties_xdigit_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Cased: properties/Cased.
-typedef struct ICU4S_NAME("PropertyCased") icu4s_property_cased { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_cased;
+/// The app's data for unicode property Cased (the kind properties/Cased). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyCased") icu4s_property_cased { /** The table of the kind properties/Cased. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_cased;
+/// The app's data for unicode property Cased.
 static inline icu4s_property_cased icu4s_property_cased_table(void) ICU4S_NAME("getter:PropertyCased.table()") { icu4s_property_cased value = { icu4s_properties_Cased_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Case_Ignorable: properties/CI.
-typedef struct ICU4S_NAME("PropertyCaseIgnorable") icu4s_property_ci { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_ci;
+/// The app's data for unicode property Case_Ignorable (the kind properties/CI). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyCaseIgnorable") icu4s_property_ci { /** The table of the kind properties/CI. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_ci;
+/// The app's data for unicode property Case_Ignorable.
 static inline icu4s_property_ci icu4s_property_ci_table(void) ICU4S_NAME("getter:PropertyCaseIgnorable.table()") { icu4s_property_ci value = { icu4s_properties_CI_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Changes_When_Lowercased: properties/CWL.
-typedef struct ICU4S_NAME("PropertyChangesWhenLowercased") icu4s_property_cwl { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_cwl;
+/// The app's data for unicode property Changes_When_Lowercased (the kind properties/CWL). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyChangesWhenLowercased") icu4s_property_cwl { /** The table of the kind properties/CWL. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_cwl;
+/// The app's data for unicode property Changes_When_Lowercased.
 static inline icu4s_property_cwl icu4s_property_cwl_table(void) ICU4S_NAME("getter:PropertyChangesWhenLowercased.table()") { icu4s_property_cwl value = { icu4s_properties_CWL_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Changes_When_Uppercased: properties/CWU.
-typedef struct ICU4S_NAME("PropertyChangesWhenUppercased") icu4s_property_cwu { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_cwu;
+/// The app's data for unicode property Changes_When_Uppercased (the kind properties/CWU). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyChangesWhenUppercased") icu4s_property_cwu { /** The table of the kind properties/CWU. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_cwu;
+/// The app's data for unicode property Changes_When_Uppercased.
 static inline icu4s_property_cwu icu4s_property_cwu_table(void) ICU4S_NAME("getter:PropertyChangesWhenUppercased.table()") { icu4s_property_cwu value = { icu4s_properties_CWU_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Changes_When_Titlecased: properties/CWT.
-typedef struct ICU4S_NAME("PropertyChangesWhenTitlecased") icu4s_property_cwt { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_cwt;
+/// The app's data for unicode property Changes_When_Titlecased (the kind properties/CWT). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyChangesWhenTitlecased") icu4s_property_cwt { /** The table of the kind properties/CWT. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_cwt;
+/// The app's data for unicode property Changes_When_Titlecased.
 static inline icu4s_property_cwt icu4s_property_cwt_table(void) ICU4S_NAME("getter:PropertyChangesWhenTitlecased.table()") { icu4s_property_cwt value = { icu4s_properties_CWT_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Changes_When_Casefolded: properties/CWCF.
-typedef struct ICU4S_NAME("PropertyChangesWhenCasefolded") icu4s_property_cwcf { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_cwcf;
+/// The app's data for unicode property Changes_When_Casefolded (the kind properties/CWCF). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyChangesWhenCasefolded") icu4s_property_cwcf { /** The table of the kind properties/CWCF. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_cwcf;
+/// The app's data for unicode property Changes_When_Casefolded.
 static inline icu4s_property_cwcf icu4s_property_cwcf_table(void) ICU4S_NAME("getter:PropertyChangesWhenCasefolded.table()") { icu4s_property_cwcf value = { icu4s_properties_CWCF_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Changes_When_Casemapped: properties/CWCM.
-typedef struct ICU4S_NAME("PropertyChangesWhenCasemapped") icu4s_property_cwcm { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_cwcm;
+/// The app's data for unicode property Changes_When_Casemapped (the kind properties/CWCM). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyChangesWhenCasemapped") icu4s_property_cwcm { /** The table of the kind properties/CWCM. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_cwcm;
+/// The app's data for unicode property Changes_When_Casemapped.
 static inline icu4s_property_cwcm icu4s_property_cwcm_table(void) ICU4S_NAME("getter:PropertyChangesWhenCasemapped.table()") { icu4s_property_cwcm value = { icu4s_properties_CWCM_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Changes_When_NFKC_Casefolded: properties/CWKCF.
-typedef struct ICU4S_NAME("PropertyChangesWhenNFKCCasefolded") icu4s_property_cwkcf { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_cwkcf;
+/// The app's data for unicode property Changes_When_NFKC_Casefolded (the kind properties/CWKCF). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyChangesWhenNFKCCasefolded") icu4s_property_cwkcf { /** The table of the kind properties/CWKCF. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_cwkcf;
+/// The app's data for unicode property Changes_When_NFKC_Casefolded.
 static inline icu4s_property_cwkcf icu4s_property_cwkcf_table(void) ICU4S_NAME("getter:PropertyChangesWhenNFKCCasefolded.table()") { icu4s_property_cwkcf value = { icu4s_properties_CWKCF_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Emoji: properties/Emoji.
-typedef struct ICU4S_NAME("PropertyEmoji") icu4s_property_emoji { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_emoji;
+/// The app's data for unicode property Emoji (the kind properties/Emoji). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyEmoji") icu4s_property_emoji { /** The table of the kind properties/Emoji. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_emoji;
+/// The app's data for unicode property Emoji.
 static inline icu4s_property_emoji icu4s_property_emoji_table(void) ICU4S_NAME("getter:PropertyEmoji.table()") { icu4s_property_emoji value = { icu4s_properties_Emoji_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Emoji_Presentation: properties/EPres.
-typedef struct ICU4S_NAME("PropertyEmojiPresentation") icu4s_property_epres { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_epres;
+/// The app's data for unicode property Emoji_Presentation (the kind properties/EPres). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyEmojiPresentation") icu4s_property_epres { /** The table of the kind properties/EPres. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_epres;
+/// The app's data for unicode property Emoji_Presentation.
 static inline icu4s_property_epres icu4s_property_epres_table(void) ICU4S_NAME("getter:PropertyEmojiPresentation.table()") { icu4s_property_epres value = { icu4s_properties_EPres_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Emoji_Modifier: properties/EMod.
-typedef struct ICU4S_NAME("PropertyEmojiModifier") icu4s_property_emod { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_emod;
+/// The app's data for unicode property Emoji_Modifier (the kind properties/EMod). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyEmojiModifier") icu4s_property_emod { /** The table of the kind properties/EMod. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_emod;
+/// The app's data for unicode property Emoji_Modifier.
 static inline icu4s_property_emod icu4s_property_emod_table(void) ICU4S_NAME("getter:PropertyEmojiModifier.table()") { icu4s_property_emod value = { icu4s_properties_EMod_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Emoji_Modifier_Base: properties/EBase.
-typedef struct ICU4S_NAME("PropertyEmojiModifierBase") icu4s_property_ebase { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_ebase;
+/// The app's data for unicode property Emoji_Modifier_Base (the kind properties/EBase). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyEmojiModifierBase") icu4s_property_ebase { /** The table of the kind properties/EBase. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_ebase;
+/// The app's data for unicode property Emoji_Modifier_Base.
 static inline icu4s_property_ebase icu4s_property_ebase_table(void) ICU4S_NAME("getter:PropertyEmojiModifierBase.table()") { icu4s_property_ebase value = { icu4s_properties_EBase_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Emoji_Component: properties/EComp.
-typedef struct ICU4S_NAME("PropertyEmojiComponent") icu4s_property_ecomp { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_ecomp;
+/// The app's data for unicode property Emoji_Component (the kind properties/EComp). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyEmojiComponent") icu4s_property_ecomp { /** The table of the kind properties/EComp. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_ecomp;
+/// The app's data for unicode property Emoji_Component.
 static inline icu4s_property_ecomp icu4s_property_ecomp_table(void) ICU4S_NAME("getter:PropertyEmojiComponent.table()") { icu4s_property_ecomp value = { icu4s_properties_EComp_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Regional_Indicator: properties/RI.
-typedef struct ICU4S_NAME("PropertyRegionalIndicator") icu4s_property_ri { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_ri;
+/// The app's data for unicode property Regional_Indicator (the kind properties/RI). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyRegionalIndicator") icu4s_property_ri { /** The table of the kind properties/RI. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_ri;
+/// The app's data for unicode property Regional_Indicator.
 static inline icu4s_property_ri icu4s_property_ri_table(void) ICU4S_NAME("getter:PropertyRegionalIndicator.table()") { icu4s_property_ri value = { icu4s_properties_RI_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Prepended_Concatenation_Mark: properties/PCM.
-typedef struct ICU4S_NAME("PropertyPrependedConcatenationMark") icu4s_property_pcm { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_pcm;
+/// The app's data for unicode property Prepended_Concatenation_Mark (the kind properties/PCM). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyPrependedConcatenationMark") icu4s_property_pcm { /** The table of the kind properties/PCM. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_pcm;
+/// The app's data for unicode property Prepended_Concatenation_Mark.
 static inline icu4s_property_pcm icu4s_property_pcm_table(void) ICU4S_NAME("getter:PropertyPrependedConcatenationMark.table()") { icu4s_property_pcm value = { icu4s_properties_PCM_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Extended_Pictographic: properties/ExtPict.
-typedef struct ICU4S_NAME("PropertyExtendedPictographic") icu4s_property_extpict { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_extpict;
+/// The app's data for unicode property Extended_Pictographic (the kind properties/ExtPict). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyExtendedPictographic") icu4s_property_extpict { /** The table of the kind properties/ExtPict. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_extpict;
+/// The app's data for unicode property Extended_Pictographic.
 static inline icu4s_property_extpict icu4s_property_extpict_table(void) ICU4S_NAME("getter:PropertyExtendedPictographic.table()") { icu4s_property_extpict value = { icu4s_properties_ExtPict_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Basic_Emoji: properties/Basic_Emoji.
-typedef struct ICU4S_NAME("PropertyBasicEmoji") icu4s_property_basic_emoji { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_basic_emoji;
+/// The app's data for unicode property Basic_Emoji (the kind properties/Basic_Emoji). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyBasicEmoji") icu4s_property_basic_emoji { /** The table of the kind properties/Basic_Emoji. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_basic_emoji;
+/// The app's data for unicode property Basic_Emoji.
 static inline icu4s_property_basic_emoji icu4s_property_basic_emoji_table(void) ICU4S_NAME("getter:PropertyBasicEmoji.table()") { icu4s_property_basic_emoji value = { icu4s_properties_Basic_Emoji_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Emoji_Keycap_Sequence: properties/Emoji_Keycap_Sequence.
-typedef struct ICU4S_NAME("PropertyEmojiKeycapSequence") icu4s_property_emoji_keycap_sequence { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_emoji_keycap_sequence;
+/// The app's data for unicode property Emoji_Keycap_Sequence (the kind properties/Emoji_Keycap_Sequence). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyEmojiKeycapSequence") icu4s_property_emoji_keycap_sequence { /** The table of the kind properties/Emoji_Keycap_Sequence. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_emoji_keycap_sequence;
+/// The app's data for unicode property Emoji_Keycap_Sequence.
 static inline icu4s_property_emoji_keycap_sequence icu4s_property_emoji_keycap_sequence_table(void) ICU4S_NAME("getter:PropertyEmojiKeycapSequence.table()") { icu4s_property_emoji_keycap_sequence value = { icu4s_properties_Emoji_Keycap_Sequence_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property RGI_Emoji_Modifier_Sequence: properties/RGI_Emoji_Modifier_Sequence.
-typedef struct ICU4S_NAME("PropertyRgiEmojiModifierSequence") icu4s_property_rgi_emoji_modifier_sequence { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_rgi_emoji_modifier_sequence;
+/// The app's data for unicode property RGI_Emoji_Modifier_Sequence (the kind properties/RGI_Emoji_Modifier_Sequence). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyRgiEmojiModifierSequence") icu4s_property_rgi_emoji_modifier_sequence { /** The table of the kind properties/RGI_Emoji_Modifier_Sequence. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_rgi_emoji_modifier_sequence;
+/// The app's data for unicode property RGI_Emoji_Modifier_Sequence.
 static inline icu4s_property_rgi_emoji_modifier_sequence icu4s_property_rgi_emoji_modifier_sequence_table(void) ICU4S_NAME("getter:PropertyRgiEmojiModifierSequence.table()") { icu4s_property_rgi_emoji_modifier_sequence value = { icu4s_properties_RGI_Emoji_Modifier_Sequence_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property RGI_Emoji_Flag_Sequence: properties/RGI_Emoji_Flag_Sequence.
-typedef struct ICU4S_NAME("PropertyRgiEmojiFlagSequence") icu4s_property_rgi_emoji_flag_sequence { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_rgi_emoji_flag_sequence;
+/// The app's data for unicode property RGI_Emoji_Flag_Sequence (the kind properties/RGI_Emoji_Flag_Sequence). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyRgiEmojiFlagSequence") icu4s_property_rgi_emoji_flag_sequence { /** The table of the kind properties/RGI_Emoji_Flag_Sequence. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_rgi_emoji_flag_sequence;
+/// The app's data for unicode property RGI_Emoji_Flag_Sequence.
 static inline icu4s_property_rgi_emoji_flag_sequence icu4s_property_rgi_emoji_flag_sequence_table(void) ICU4S_NAME("getter:PropertyRgiEmojiFlagSequence.table()") { icu4s_property_rgi_emoji_flag_sequence value = { icu4s_properties_RGI_Emoji_Flag_Sequence_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property RGI_Emoji_Tag_Sequence: properties/RGI_Emoji_Tag_Sequence.
-typedef struct ICU4S_NAME("PropertyRgiEmojiTagSequence") icu4s_property_rgi_emoji_tag_sequence { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_rgi_emoji_tag_sequence;
+/// The app's data for unicode property RGI_Emoji_Tag_Sequence (the kind properties/RGI_Emoji_Tag_Sequence). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyRgiEmojiTagSequence") icu4s_property_rgi_emoji_tag_sequence { /** The table of the kind properties/RGI_Emoji_Tag_Sequence. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_rgi_emoji_tag_sequence;
+/// The app's data for unicode property RGI_Emoji_Tag_Sequence.
 static inline icu4s_property_rgi_emoji_tag_sequence icu4s_property_rgi_emoji_tag_sequence_table(void) ICU4S_NAME("getter:PropertyRgiEmojiTagSequence.table()") { icu4s_property_rgi_emoji_tag_sequence value = { icu4s_properties_RGI_Emoji_Tag_Sequence_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property RGI_Emoji_ZWJ_Sequence: properties/RGI_Emoji_ZWJ_Sequence.
-typedef struct ICU4S_NAME("PropertyRgiEmojiZWJSequence") icu4s_property_rgi_emoji_zwj_sequence { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_rgi_emoji_zwj_sequence;
+/// The app's data for unicode property RGI_Emoji_ZWJ_Sequence (the kind properties/RGI_Emoji_ZWJ_Sequence). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyRgiEmojiZWJSequence") icu4s_property_rgi_emoji_zwj_sequence { /** The table of the kind properties/RGI_Emoji_ZWJ_Sequence. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_rgi_emoji_zwj_sequence;
+/// The app's data for unicode property RGI_Emoji_ZWJ_Sequence.
 static inline icu4s_property_rgi_emoji_zwj_sequence icu4s_property_rgi_emoji_zwj_sequence_table(void) ICU4S_NAME("getter:PropertyRgiEmojiZWJSequence.table()") { icu4s_property_rgi_emoji_zwj_sequence value = { icu4s_properties_RGI_Emoji_ZWJ_Sequence_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property RGI_Emoji: properties/RGI_Emoji.
-typedef struct ICU4S_NAME("PropertyRgiEmoji") icu4s_property_rgi_emoji { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_rgi_emoji;
+/// The app's data for unicode property RGI_Emoji (the kind properties/RGI_Emoji). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyRgiEmoji") icu4s_property_rgi_emoji { /** The table of the kind properties/RGI_Emoji. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_rgi_emoji;
+/// The app's data for unicode property RGI_Emoji.
 static inline icu4s_property_rgi_emoji icu4s_property_rgi_emoji_table(void) ICU4S_NAME("getter:PropertyRgiEmoji.table()") { icu4s_property_rgi_emoji value = { icu4s_properties_RGI_Emoji_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property IDS_Unary_Operator: properties/IDSU.
-typedef struct ICU4S_NAME("PropertyIdsUnaryOperator") icu4s_property_idsu { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_idsu;
+/// The app's data for unicode property IDS_Unary_Operator (the kind properties/IDSU). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyIdsUnaryOperator") icu4s_property_idsu { /** The table of the kind properties/IDSU. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_idsu;
+/// The app's data for unicode property IDS_Unary_Operator.
 static inline icu4s_property_idsu icu4s_property_idsu_table(void) ICU4S_NAME("getter:PropertyIdsUnaryOperator.table()") { icu4s_property_idsu value = { icu4s_properties_IDSU_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property ID_Compat_Math_Start: properties/ID_Compat_Math_Start.
-typedef struct ICU4S_NAME("PropertyIdCompatMathStart") icu4s_property_id_compat_math_start { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_id_compat_math_start;
+/// The app's data for unicode property ID_Compat_Math_Start (the kind properties/ID_Compat_Math_Start). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyIdCompatMathStart") icu4s_property_id_compat_math_start { /** The table of the kind properties/ID_Compat_Math_Start. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_id_compat_math_start;
+/// The app's data for unicode property ID_Compat_Math_Start.
 static inline icu4s_property_id_compat_math_start icu4s_property_id_compat_math_start_table(void) ICU4S_NAME("getter:PropertyIdCompatMathStart.table()") { icu4s_property_id_compat_math_start value = { icu4s_properties_ID_Compat_Math_Start_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property ID_Compat_Math_Continue: properties/ID_Compat_Math_Continue.
-typedef struct ICU4S_NAME("PropertyIdCompatMathContinue") icu4s_property_id_compat_math_continue { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_id_compat_math_continue;
+/// The app's data for unicode property ID_Compat_Math_Continue (the kind properties/ID_Compat_Math_Continue). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyIdCompatMathContinue") icu4s_property_id_compat_math_continue { /** The table of the kind properties/ID_Compat_Math_Continue. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_id_compat_math_continue;
+/// The app's data for unicode property ID_Compat_Math_Continue.
 static inline icu4s_property_id_compat_math_continue icu4s_property_id_compat_math_continue_table(void) ICU4S_NAME("getter:PropertyIdCompatMathContinue.table()") { icu4s_property_id_compat_math_continue value = { icu4s_properties_ID_Compat_Math_Continue_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Modifier_Combining_Mark: properties/MCM.
-typedef struct ICU4S_NAME("PropertyModifierCombiningMark") icu4s_property_mcm { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_mcm;
+/// The app's data for unicode property Modifier_Combining_Mark (the kind properties/MCM). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyModifierCombiningMark") icu4s_property_mcm { /** The table of the kind properties/MCM. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_mcm;
+/// The app's data for unicode property Modifier_Combining_Mark.
 static inline icu4s_property_mcm icu4s_property_mcm_table(void) ICU4S_NAME("getter:PropertyModifierCombiningMark.table()") { icu4s_property_mcm value = { icu4s_properties_MCM_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Bidi_Class: properties/bc.
-typedef struct ICU4S_NAME("PropertyBidiClass") icu4s_property_bc { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_bc;
+/// The app's data for unicode property Bidi_Class (the kind properties/bc). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyBidiClass") icu4s_property_bc { /** The table of the kind properties/bc. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_bc;
+/// The app's data for unicode property Bidi_Class.
 static inline icu4s_property_bc icu4s_property_bc_table(void) ICU4S_NAME("getter:PropertyBidiClass.table()") { icu4s_property_bc value = { icu4s_properties_bc_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Block: properties/blk.
-typedef struct ICU4S_NAME("PropertyBlock") icu4s_property_blk { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_blk;
+/// The app's data for unicode property Block (the kind properties/blk). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyBlock") icu4s_property_blk { /** The table of the kind properties/blk. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_blk;
+/// The app's data for unicode property Block.
 static inline icu4s_property_blk icu4s_property_blk_table(void) ICU4S_NAME("getter:PropertyBlock.table()") { icu4s_property_blk value = { icu4s_properties_blk_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Canonical_Combining_Class: properties/ccc.
-typedef struct ICU4S_NAME("PropertyCanonicalCombiningClass") icu4s_property_ccc { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_ccc;
+/// The app's data for unicode property Canonical_Combining_Class (the kind properties/ccc). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyCanonicalCombiningClass") icu4s_property_ccc { /** The table of the kind properties/ccc. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_ccc;
+/// The app's data for unicode property Canonical_Combining_Class.
 static inline icu4s_property_ccc icu4s_property_ccc_table(void) ICU4S_NAME("getter:PropertyCanonicalCombiningClass.table()") { icu4s_property_ccc value = { icu4s_properties_ccc_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Decomposition_Type: properties/dt.
-typedef struct ICU4S_NAME("PropertyDecompositionType") icu4s_property_dt { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_dt;
+/// The app's data for unicode property Decomposition_Type (the kind properties/dt). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyDecompositionType") icu4s_property_dt { /** The table of the kind properties/dt. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_dt;
+/// The app's data for unicode property Decomposition_Type.
 static inline icu4s_property_dt icu4s_property_dt_table(void) ICU4S_NAME("getter:PropertyDecompositionType.table()") { icu4s_property_dt value = { icu4s_properties_dt_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property East_Asian_Width: properties/ea.
-typedef struct ICU4S_NAME("PropertyEastAsianWidth") icu4s_property_ea { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_ea;
+/// The app's data for unicode property East_Asian_Width (the kind properties/ea). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyEastAsianWidth") icu4s_property_ea { /** The table of the kind properties/ea. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_ea;
+/// The app's data for unicode property East_Asian_Width.
 static inline icu4s_property_ea icu4s_property_ea_table(void) ICU4S_NAME("getter:PropertyEastAsianWidth.table()") { icu4s_property_ea value = { icu4s_properties_ea_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property General_Category: properties/gc.
-typedef struct ICU4S_NAME("PropertyGeneralCategory") icu4s_property_gc { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_gc;
+/// The app's data for unicode property General_Category (the kind properties/gc). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyGeneralCategory") icu4s_property_gc { /** The table of the kind properties/gc. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_gc;
+/// The app's data for unicode property General_Category.
 static inline icu4s_property_gc icu4s_property_gc_table(void) ICU4S_NAME("getter:PropertyGeneralCategory.table()") { icu4s_property_gc value = { icu4s_properties_gc_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Joining_Group: properties/jg.
-typedef struct ICU4S_NAME("PropertyJoiningGroup") icu4s_property_jg { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_jg;
+/// The app's data for unicode property Joining_Group (the kind properties/jg). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyJoiningGroup") icu4s_property_jg { /** The table of the kind properties/jg. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_jg;
+/// The app's data for unicode property Joining_Group.
 static inline icu4s_property_jg icu4s_property_jg_table(void) ICU4S_NAME("getter:PropertyJoiningGroup.table()") { icu4s_property_jg value = { icu4s_properties_jg_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Joining_Type: properties/jt.
-typedef struct ICU4S_NAME("PropertyJoiningType") icu4s_property_jt { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_jt;
+/// The app's data for unicode property Joining_Type (the kind properties/jt). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyJoiningType") icu4s_property_jt { /** The table of the kind properties/jt. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_jt;
+/// The app's data for unicode property Joining_Type.
 static inline icu4s_property_jt icu4s_property_jt_table(void) ICU4S_NAME("getter:PropertyJoiningType.table()") { icu4s_property_jt value = { icu4s_properties_jt_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Line_Break: properties/lb.
-typedef struct ICU4S_NAME("PropertyLineBreak") icu4s_property_lb { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_lb;
+/// The app's data for unicode property Line_Break (the kind properties/lb). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyLineBreak") icu4s_property_lb { /** The table of the kind properties/lb. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_lb;
+/// The app's data for unicode property Line_Break.
 static inline icu4s_property_lb icu4s_property_lb_table(void) ICU4S_NAME("getter:PropertyLineBreak.table()") { icu4s_property_lb value = { icu4s_properties_lb_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Numeric_Type: properties/nt.
-typedef struct ICU4S_NAME("PropertyNumericType") icu4s_property_nt { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_nt;
+/// The app's data for unicode property Numeric_Type (the kind properties/nt). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyNumericType") icu4s_property_nt { /** The table of the kind properties/nt. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_nt;
+/// The app's data for unicode property Numeric_Type.
 static inline icu4s_property_nt icu4s_property_nt_table(void) ICU4S_NAME("getter:PropertyNumericType.table()") { icu4s_property_nt value = { icu4s_properties_nt_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Script: properties/sc.
-typedef struct ICU4S_NAME("PropertyScript") icu4s_property_sc { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_sc;
+/// The app's data for unicode property Script (the kind properties/sc). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyScript") icu4s_property_sc { /** The table of the kind properties/sc. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_sc;
+/// The app's data for unicode property Script.
 static inline icu4s_property_sc icu4s_property_sc_table(void) ICU4S_NAME("getter:PropertyScript.table()") { icu4s_property_sc value = { icu4s_properties_sc_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Hangul_Syllable_Type: properties/hst.
-typedef struct ICU4S_NAME("PropertyHangulSyllableType") icu4s_property_hst { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_hst;
+/// The app's data for unicode property Hangul_Syllable_Type (the kind properties/hst). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyHangulSyllableType") icu4s_property_hst { /** The table of the kind properties/hst. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_hst;
+/// The app's data for unicode property Hangul_Syllable_Type.
 static inline icu4s_property_hst icu4s_property_hst_table(void) ICU4S_NAME("getter:PropertyHangulSyllableType.table()") { icu4s_property_hst value = { icu4s_properties_hst_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property NFD_Quick_Check: properties/NFD_QC.
-typedef struct ICU4S_NAME("PropertyNfdQuickCheck") icu4s_property_nfd_qc { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_nfd_qc;
+/// The app's data for unicode property NFD_Quick_Check (the kind properties/NFD_QC). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyNfdQuickCheck") icu4s_property_nfd_qc { /** The table of the kind properties/NFD_QC. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_nfd_qc;
+/// The app's data for unicode property NFD_Quick_Check.
 static inline icu4s_property_nfd_qc icu4s_property_nfd_qc_table(void) ICU4S_NAME("getter:PropertyNfdQuickCheck.table()") { icu4s_property_nfd_qc value = { icu4s_properties_NFD_QC_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property NFKD_Quick_Check: properties/NFKD_QC.
-typedef struct ICU4S_NAME("PropertyNfkdQuickCheck") icu4s_property_nfkd_qc { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_nfkd_qc;
+/// The app's data for unicode property NFKD_Quick_Check (the kind properties/NFKD_QC). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyNfkdQuickCheck") icu4s_property_nfkd_qc { /** The table of the kind properties/NFKD_QC. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_nfkd_qc;
+/// The app's data for unicode property NFKD_Quick_Check.
 static inline icu4s_property_nfkd_qc icu4s_property_nfkd_qc_table(void) ICU4S_NAME("getter:PropertyNfkdQuickCheck.table()") { icu4s_property_nfkd_qc value = { icu4s_properties_NFKD_QC_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property NFC_Quick_Check: properties/NFC_QC.
-typedef struct ICU4S_NAME("PropertyNfcQuickCheck") icu4s_property_nfc_qc { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_nfc_qc;
+/// The app's data for unicode property NFC_Quick_Check (the kind properties/NFC_QC). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyNfcQuickCheck") icu4s_property_nfc_qc { /** The table of the kind properties/NFC_QC. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_nfc_qc;
+/// The app's data for unicode property NFC_Quick_Check.
 static inline icu4s_property_nfc_qc icu4s_property_nfc_qc_table(void) ICU4S_NAME("getter:PropertyNfcQuickCheck.table()") { icu4s_property_nfc_qc value = { icu4s_properties_NFC_QC_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property NFKC_Quick_Check: properties/NFKC_QC.
-typedef struct ICU4S_NAME("PropertyNfkcQuickCheck") icu4s_property_nfkc_qc { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_nfkc_qc;
+/// The app's data for unicode property NFKC_Quick_Check (the kind properties/NFKC_QC). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyNfkcQuickCheck") icu4s_property_nfkc_qc { /** The table of the kind properties/NFKC_QC. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_nfkc_qc;
+/// The app's data for unicode property NFKC_Quick_Check.
 static inline icu4s_property_nfkc_qc icu4s_property_nfkc_qc_table(void) ICU4S_NAME("getter:PropertyNfkcQuickCheck.table()") { icu4s_property_nfkc_qc value = { icu4s_properties_NFKC_QC_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Lead_Canonical_Combining_Class: properties/lccc.
-typedef struct ICU4S_NAME("PropertyLeadCanonicalCombiningClass") icu4s_property_lccc { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_lccc;
+/// The app's data for unicode property Lead_Canonical_Combining_Class (the kind properties/lccc). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyLeadCanonicalCombiningClass") icu4s_property_lccc { /** The table of the kind properties/lccc. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_lccc;
+/// The app's data for unicode property Lead_Canonical_Combining_Class.
 static inline icu4s_property_lccc icu4s_property_lccc_table(void) ICU4S_NAME("getter:PropertyLeadCanonicalCombiningClass.table()") { icu4s_property_lccc value = { icu4s_properties_lccc_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Trail_Canonical_Combining_Class: properties/tccc.
-typedef struct ICU4S_NAME("PropertyTrailCanonicalCombiningClass") icu4s_property_tccc { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_tccc;
+/// The app's data for unicode property Trail_Canonical_Combining_Class (the kind properties/tccc). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyTrailCanonicalCombiningClass") icu4s_property_tccc { /** The table of the kind properties/tccc. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_tccc;
+/// The app's data for unicode property Trail_Canonical_Combining_Class.
 static inline icu4s_property_tccc icu4s_property_tccc_table(void) ICU4S_NAME("getter:PropertyTrailCanonicalCombiningClass.table()") { icu4s_property_tccc value = { icu4s_properties_tccc_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Grapheme_Cluster_Break: properties/GCB.
-typedef struct ICU4S_NAME("PropertyGraphemeClusterBreak") icu4s_property_gcb { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_gcb;
+/// The app's data for unicode property Grapheme_Cluster_Break (the kind properties/GCB). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyGraphemeClusterBreak") icu4s_property_gcb { /** The table of the kind properties/GCB. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_gcb;
+/// The app's data for unicode property Grapheme_Cluster_Break.
 static inline icu4s_property_gcb icu4s_property_gcb_table(void) ICU4S_NAME("getter:PropertyGraphemeClusterBreak.table()") { icu4s_property_gcb value = { icu4s_properties_GCB_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Sentence_Break: properties/SB.
-typedef struct ICU4S_NAME("PropertySentenceBreak") icu4s_property_sb { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_sb;
+/// The app's data for unicode property Sentence_Break (the kind properties/SB). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertySentenceBreak") icu4s_property_sb { /** The table of the kind properties/SB. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_sb;
+/// The app's data for unicode property Sentence_Break.
 static inline icu4s_property_sb icu4s_property_sb_table(void) ICU4S_NAME("getter:PropertySentenceBreak.table()") { icu4s_property_sb value = { icu4s_properties_SB_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Word_Break: properties/WB.
-typedef struct ICU4S_NAME("PropertyWordBreak") icu4s_property_wb { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_wb;
+/// The app's data for unicode property Word_Break (the kind properties/WB). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyWordBreak") icu4s_property_wb { /** The table of the kind properties/WB. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_wb;
+/// The app's data for unicode property Word_Break.
 static inline icu4s_property_wb icu4s_property_wb_table(void) ICU4S_NAME("getter:PropertyWordBreak.table()") { icu4s_property_wb value = { icu4s_properties_WB_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Bidi_Paired_Bracket_Type: properties/bpt.
-typedef struct ICU4S_NAME("PropertyBidiPairedBracketType") icu4s_property_bpt { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_bpt;
+/// The app's data for unicode property Bidi_Paired_Bracket_Type (the kind properties/bpt). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyBidiPairedBracketType") icu4s_property_bpt { /** The table of the kind properties/bpt. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_bpt;
+/// The app's data for unicode property Bidi_Paired_Bracket_Type.
 static inline icu4s_property_bpt icu4s_property_bpt_table(void) ICU4S_NAME("getter:PropertyBidiPairedBracketType.table()") { icu4s_property_bpt value = { icu4s_properties_bpt_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Indic_Positional_Category: properties/InPC.
-typedef struct ICU4S_NAME("PropertyIndicPositionalCategory") icu4s_property_inpc { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_inpc;
+/// The app's data for unicode property Indic_Positional_Category (the kind properties/InPC). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyIndicPositionalCategory") icu4s_property_inpc { /** The table of the kind properties/InPC. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_inpc;
+/// The app's data for unicode property Indic_Positional_Category.
 static inline icu4s_property_inpc icu4s_property_inpc_table(void) ICU4S_NAME("getter:PropertyIndicPositionalCategory.table()") { icu4s_property_inpc value = { icu4s_properties_InPC_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Indic_Syllabic_Category: properties/InSC.
-typedef struct ICU4S_NAME("PropertyIndicSyllabicCategory") icu4s_property_insc { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_insc;
+/// The app's data for unicode property Indic_Syllabic_Category (the kind properties/InSC). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyIndicSyllabicCategory") icu4s_property_insc { /** The table of the kind properties/InSC. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_insc;
+/// The app's data for unicode property Indic_Syllabic_Category.
 static inline icu4s_property_insc icu4s_property_insc_table(void) ICU4S_NAME("getter:PropertyIndicSyllabicCategory.table()") { icu4s_property_insc value = { icu4s_properties_InSC_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Vertical_Orientation: properties/vo.
-typedef struct ICU4S_NAME("PropertyVerticalOrientation") icu4s_property_vo { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_vo;
+/// The app's data for unicode property Vertical_Orientation (the kind properties/vo). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyVerticalOrientation") icu4s_property_vo { /** The table of the kind properties/vo. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_vo;
+/// The app's data for unicode property Vertical_Orientation.
 static inline icu4s_property_vo icu4s_property_vo_table(void) ICU4S_NAME("getter:PropertyVerticalOrientation.table()") { icu4s_property_vo value = { icu4s_properties_vo_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Identifier_Status: properties/ID_Status.
-typedef struct ICU4S_NAME("PropertyIdentifierStatus") icu4s_property_id_status { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_id_status;
+/// The app's data for unicode property Identifier_Status (the kind properties/ID_Status). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyIdentifierStatus") icu4s_property_id_status { /** The table of the kind properties/ID_Status. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_id_status;
+/// The app's data for unicode property Identifier_Status.
 static inline icu4s_property_id_status icu4s_property_id_status_table(void) ICU4S_NAME("getter:PropertyIdentifierStatus.table()") { icu4s_property_id_status value = { icu4s_properties_ID_Status_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Indic_Conjunct_Break: properties/InCB.
-typedef struct ICU4S_NAME("PropertyIndicConjunctBreak") icu4s_property_incb { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_incb;
+/// The app's data for unicode property Indic_Conjunct_Break (the kind properties/InCB). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyIndicConjunctBreak") icu4s_property_incb { /** The table of the kind properties/InCB. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_incb;
+/// The app's data for unicode property Indic_Conjunct_Break.
 static inline icu4s_property_incb icu4s_property_incb_table(void) ICU4S_NAME("getter:PropertyIndicConjunctBreak.table()") { icu4s_property_incb value = { icu4s_properties_InCB_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Numeric_Value: properties/nv.
-typedef struct ICU4S_NAME("PropertyNumericValue") icu4s_property_nv { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_nv;
+/// The app's data for unicode property Numeric_Value (the kind properties/nv). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyNumericValue") icu4s_property_nv { /** The table of the kind properties/nv. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_nv;
+/// The app's data for unicode property Numeric_Value.
 static inline icu4s_property_nv icu4s_property_nv_table(void) ICU4S_NAME("getter:PropertyNumericValue.table()") { icu4s_property_nv value = { icu4s_properties_nv_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Script_Extensions: properties/scx.
-typedef struct ICU4S_NAME("PropertyScriptExtensions") icu4s_property_scx { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_scx;
+/// The app's data for unicode property Script_Extensions (the kind properties/scx). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyScriptExtensions") icu4s_property_scx { /** The table of the kind properties/scx. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_scx;
+/// The app's data for unicode property Script_Extensions.
 static inline icu4s_property_scx icu4s_property_scx_table(void) ICU4S_NAME("getter:PropertyScriptExtensions.table()") { icu4s_property_scx value = { icu4s_properties_scx_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property names: properties/names.
-typedef struct ICU4S_NAME("PropertyNameData") icu4s_property_names { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_names;
+/// The app's data for unicode property names (the kind properties/names). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyNameData") icu4s_property_names { /** The table of the kind properties/names. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_names;
+/// The app's data for unicode property names.
 static inline icu4s_property_names icu4s_property_names_table(void) ICU4S_NAME("getter:PropertyNameData.table()") { icu4s_property_names value = { icu4s_properties_names_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Age: properties/age.
-typedef struct ICU4S_NAME("PropertyAge") icu4s_property_age { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_age;
+/// The app's data for unicode property Age (the kind properties/age). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyAge") icu4s_property_age { /** The table of the kind properties/age. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_age;
+/// The app's data for unicode property Age.
 static inline icu4s_property_age icu4s_property_age_table(void) ICU4S_NAME("getter:PropertyAge.table()") { icu4s_property_age value = { icu4s_properties_age_v1, icu4s_locales_v1 }; return value; }
 
 // Unicode property Name: properties/na.
-typedef struct ICU4S_NAME("PropertyName") icu4s_property_na { const uint8_t * _Nonnull table; const uint8_t * _Nonnull locales; } icu4s_property_na;
+/// The app's data for unicode property Name (the kind properties/na). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PropertyName") icu4s_property_na { /** The table of the kind properties/na. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_property_na;
+/// The app's data for unicode property Name.
 static inline icu4s_property_na icu4s_property_na_table(void) ICU4S_NAME("getter:PropertyName.table()") { icu4s_property_na value = { icu4s_properties_na_v1, icu4s_locales_v1 }; return value; }
 
 // Numbering systems written by rules ("hant", "armn"; decision 91). The data of an app defines the hook: it
@@ -856,7 +1348,9 @@ extern icu4s_property_list icu4s_property_source_hook(void);
 // or the week rule of the calendar itself (ISO 8601: Monday, 4 days) in place of the rule of the locale.
 typedef struct icu4s_date_fields { int32_t era, year, extendedYear, month, monthName, day, weekday, dayOfYear, hour, minute, second, millisecond, offset, relatedYear, daysInYear, daysInPreviousYear, firstWeekday, minimalDays, leapMonth; } icu4s_date_fields;
 typedef void (*icu4s_calendar_function)(double secondsSince1970, int32_t offset, icu4s_date_fields * _Nonnull fields);
-typedef struct ICU4S_NAME("CalendarIdentifier") icu4s_calendar { const char * _Nonnull identifier; icu4s_calendar_function _Nonnull fields; } icu4s_calendar;
+/// A calendar that the code names: `.gregorian`, `.hebrew`. The data tool gives the app the data of the calendars
+/// that its code names, and the app links the code of those calendars only.
+typedef struct ICU4S_NAME("CalendarIdentifier") icu4s_calendar { /** The calendar's CLDR identifier: "gregorian". */ const char * _Nonnull identifier; /** The function of the library that computes the calendar's fields, for date formatting. */ icu4s_calendar_function _Nonnull fields; } icu4s_calendar;
 extern const char icu4s_calendar_buddhist[];
 extern void icu4s_fields_buddhist(double, int32_t, icu4s_date_fields * _Nonnull);
 static inline icu4s_calendar icu4s_calendar_buddhist_value(void) ICU4S_NAME("getter:CalendarIdentifier.buddhist()") { icu4s_calendar value = { icu4s_calendar_buddhist, icu4s_fields_buddhist }; return value; }
@@ -916,7 +1410,9 @@ extern void icu4s_fields_roc(double, int32_t, icu4s_date_fields * _Nonnull);
 static inline icu4s_calendar icu4s_calendar_roc_value(void) ICU4S_NAME("getter:CalendarIdentifier.roc()") { icu4s_calendar value = { icu4s_calendar_roc, icu4s_fields_roc }; return value; }
 
 // The time zones: the values of the key "zone".
-typedef struct ICU4S_NAME("TimeZoneIdentifier") icu4s_zone { const char * _Nonnull identifier; } icu4s_zone;
+/// A time zone that the code names: `.europe_berlin`. The data tool gives the app the rules and names of the zones
+/// that its code names.
+typedef struct ICU4S_NAME("TimeZoneIdentifier") icu4s_zone { /** The zone's identifier: "Europe/Berlin". */ const char * _Nonnull identifier; } icu4s_zone;
 extern const char icu4s_zone_ACT[];
 static inline icu4s_zone icu4s_zone_ACT_value(void) ICU4S_NAME("getter:TimeZoneIdentifier.act()") { icu4s_zone value = { icu4s_zone_ACT }; return value; }
 extern const char icu4s_zone_AET[];
@@ -2198,7 +2694,9 @@ static inline icu4s_zone icu4s_zone_Zulu_value(void) ICU4S_NAME("getter:TimeZone
 
 // The transliterators: the values of the key "id" (decision 147). A value refers to an anchor that the data
 // of the app defines for the transliterators it ships, so that the data tool sees which ones the app uses.
-typedef struct ICU4S_NAME("TransliteratorIdentifier") icu4s_transliterator { const char * _Nonnull identifier; } icu4s_transliterator;
+/// A transliterator that the code names: `.latinASCII`. The data tool gives the app the rules of the transliterators
+/// that its code names.
+typedef struct ICU4S_NAME("TransliteratorIdentifier") icu4s_transliterator { /** The transliterator's identifier: "Latin-ASCII". */ const char * _Nonnull identifier; } icu4s_transliterator;
 extern const char icu4s_translit_7c87a4e3[];   // ASCII-Latin
 static inline icu4s_transliterator icu4s_translit_7c87a4e3_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.asciiLatin()") { icu4s_transliterator value = { icu4s_translit_7c87a4e3 }; return value; }
 extern const char icu4s_translit_66399183[];   // Accents-Any
@@ -3717,7 +4215,8 @@ extern const char icu4s_translit_2b80b8be[];   // zu-zu_FONIPA
 static inline icu4s_transliterator icu4s_translit_2b80b8be_value(void) ICU4S_NAME("getter:TransliteratorIdentifier.zuZuFONIPA()") { icu4s_transliterator value = { icu4s_translit_2b80b8be }; return value; }
 
 // The currencies: the values of the key "currency".
-typedef struct ICU4S_NAME("CurrencyIdentifier") icu4s_currency { const char * _Nonnull code; } icu4s_currency;
+/// A currency that the code names: `.eur`. The data tool gives the app the data of the currencies that its code names.
+typedef struct ICU4S_NAME("CurrencyIdentifier") icu4s_currency { /** The currency's 3 letters (ISO 4217): "EUR". */ const char * _Nonnull code; } icu4s_currency;
 extern const char icu4s_currency_ADP[];
 static inline icu4s_currency icu4s_currency_ADP_value(void) ICU4S_NAME("getter:CurrencyIdentifier.adp()") { icu4s_currency value = { icu4s_currency_ADP }; return value; }
 extern const char icu4s_currency_AED[];
@@ -4334,7 +4833,9 @@ extern const char icu4s_currency_ZWR[];
 static inline icu4s_currency icu4s_currency_ZWR_value(void) ICU4S_NAME("getter:CurrencyIdentifier.zwr()") { icu4s_currency value = { icu4s_currency_ZWR }; return value; }
 
 // The units of measure: the values of the key "unit".
-typedef struct ICU4S_NAME("UnitIdentifier") icu4s_unit { const char * _Nonnull identifier; } icu4s_unit;
+/// A unit of measure that the code names: `.meter`, `.kilometerPerHour`. The data tool gives the app the data of the
+/// units that its code names.
+typedef struct ICU4S_NAME("UnitIdentifier") icu4s_unit { /** The unit's CLDR name: "kilometer-per-hour". */ const char * _Nonnull identifier; } icu4s_unit;
 extern const char icu4s_unit_acre[];
 static inline icu4s_unit icu4s_unit_acre_value(void) ICU4S_NAME("getter:UnitIdentifier.acre()") { icu4s_unit value = { icu4s_unit_acre }; return value; }
 extern const char icu4s_unit_acre_foot[];
@@ -4813,7 +5314,9 @@ extern const char icu4s_unit_year_person[];
 static inline icu4s_unit icu4s_unit_year_person_value(void) ICU4S_NAME("getter:UnitIdentifier.yearPerson()") { icu4s_unit value = { icu4s_unit_year_person }; return value; }
 
 // The locales.
-typedef struct ICU4S_NAME("LocaleIdentifier") icu4s_locale { const char * _Nonnull identifier; } icu4s_locale;
+/// A locale that the code names: `.de`, `.de_AT`, `.root`. The data tool gives the app the data of the locales that its
+/// code names.
+typedef struct ICU4S_NAME("LocaleIdentifier") icu4s_locale { /** The locale's identifier: "de-AT". */ const char * _Nonnull identifier; } icu4s_locale;
 extern const char icu4s_locale_af[];
 static inline icu4s_locale icu4s_locale_af_value(void) ICU4S_NAME("getter:LocaleIdentifier.af()") { icu4s_locale value = { icu4s_locale_af }; return value; }
 extern const char icu4s_locale_af_NA[];
