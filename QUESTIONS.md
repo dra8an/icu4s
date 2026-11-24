@@ -25,7 +25,7 @@ Also waiting from 2026-11-23: question 19 (normalization: the quick check, now o
 
 Significant work that the user decided on, to be done in the next unattended session (the user, 2026-11-23: "lets place it in the list of things to do overnight, once I leave. We should do that with anything that's significant work"). In the order to do it.
 
-**The plan of the night of 2026-11-23 (the user agreed: "that all looks great A-D and 15-16 E"; the big areas are left for the next session).** Rules: a local commit after each item, never push; decisions and results in DECISIONS.md, PROGRESS.md and here; an item that grows past its estimate or needs the user's judgment is stopped cleanly, recorded, and the next one taken; in the morning, a summary at the top of this file.
+**The plan of the night of 2026-11-23 (the user agreed: "that all looks great A-D and 15-16 E"; the big areas are left for the next session).** Rules: a local commit after each item, never push; decisions and results in DECISIONS.md, PROGRESS.md and here; when stuck or when a choice is the user's, make the decision (as the recommendations of the day did), record it in DECISIONS.md "made alone, for the user's review", and move on (the user, 2026-11-23: "if you get stuck, just make a decision and move on"); an item that runs far past its estimate is stopped cleanly, recorded, and the next one taken; in the morning, a summary at the top of this file.
 
 | # | Work | Estimate |
 |---|---|---|
