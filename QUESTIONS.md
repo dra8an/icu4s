@@ -14,6 +14,7 @@ Significant work that the user decided on, to be done in the next unattended ses
 | # | Work | From | Decided | Estimate |
 |---|---|---|---|---|
 | 14 | Collation's root data: offer ICU4C's smaller root `ucadata-implicithan.icu` (202,576 bytes against unihan's 601,740) beside the default, as option C: an app opts in with `"collationRoot": "implicithan"` in icu-data.json and gets only that root. Steps: (1) every tailoring (default and the 14 types) built against implicithan from ICU4C's rules (`ucol_openRules` on that root; ICU4C's own data build does the same with its implicithan option); (2) the kinds `collation/implicithan` and `collation/types/implicithan`; (3) the data tool (both, byte-identical) ships them under the same data symbols, so the module Collation is unchanged; (4) an ICU4C oracle on the implicithan root, the comparison in every locale with the 8 option sets and the types; tests; sizes of a German and a Chinese app. Start with a 15-minute probe: does ICU4C build the tailorings on the other root, what are the real saving and the cost for CJK | d129 q1 | Option C (the user, 2026-11-23) | 1.5–4 hours |
+| 17 | A public collation search API in the module CollationSearch (the engine of the user's branch, package-only now): `Collator.firstRange(of:in:)`, `lastRange(of:in:)`, `contains(_:in:)`, `ranges(of:in:)` (every match, not overlapping). Steps: (1) an ICU4C oracle on usearch_first, usearch_last and a usearch_next loop, patterns and texts in many locales, several strengths and shifted; (2) the comparison, fixing what differs (the branch's engine was made for Foundation's search: the places where a match may start and end may differ from usearch); (3) the public functions; (4) ICU4C's srchtest.cpp and usrchtst.c in part; the size of an app that searches | d129 q4 | Option A, with this shape (the user, 2026-11-23; decision 166) | 1.5–2.5 hours |
 
 ## Answered
 
@@ -53,7 +54,6 @@ Significant work that the user decided on, to be done in the next unattended ses
 
 | # | Question | From |
 |---|---|---|
-| 17 | A public search API (ICU4C's usearch): what shape, if any | d129 q4 |
 | 18 | Lists: the name (`ItemListFormatter` is a placeholder: `ListJoiner`, `ListPatternFormatter`); `[String]` or a generic sequence; field positions (not built) | d124, §1 |
 | 19 | Normalization: a quick check for `isNormalized` (faster, a few KB of data); not built: UTS #46 mappings, NFKC_Casefold, UTF-8 in place, appending | d125, §2 |
 | 20 | Segmentation: boundaries as `[String.Index]` or an iterator; dictionaries for Thai, Lao, Khmer, Burmese, Chinese, Japanese (ICU4C's are large; ICU4X has small LSTM models) — the cause of the 56 Thai transliteration differences; sentence exceptions after abbreviations | d126, §3 |
