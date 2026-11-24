@@ -19,7 +19,7 @@ IDNA	94	10 (10%)	31
 Spoof	75	13 (17%)	3
 SpoofBidi	13	5 (38%)	3
 AlphabeticIndexes	27	11 (40%)	3
-CharsetDetection	82	44 (53%)	13
+CharsetDetection	82	71 (86%)	13
 Genders	25	6 (24%)	8
 MessageFormats	24	10 (41%)	7
 StringPrep	47	33 (70%)	5
@@ -41,5 +41,5 @@ LocaleNames	24	21 (87%)	3
 Converters	140	128 (91%)	18
 Dates	479	336 (70%)	222
 DateTimeFormats	121	108 (89%)	42
-all	3279	1523 (46%)	784
+all	3279	1550 (47%)	784
 # and 4196 generated identifier constants (LocaleIdentifier.de, CurrencyIdentifier.eur, ...), not counted

@@ -127,27 +127,49 @@ public enum DetectedCharset: UInt8, Sendable, Hashable {
 // Decision 172.
 /// A language that the detector's recognizers know. `code` is its language code.
 public enum DetectedLanguage: UInt8, Sendable, Hashable {
+    /// Arabic.
     case ar
+    /// Czech.
     case cs
+    /// Danish.
     case da
+    /// German.
     case de
+    /// Greek.
     case el
+    /// English.
     case en
+    /// Spanish.
     case es
+    /// French.
     case fr
+    /// Hebrew.
     case he
+    /// Hungarian.
     case hu
+    /// Italian.
     case it
+    /// Japanese.
     case ja
+    /// Korean.
     case ko
+    /// Dutch.
     case nl
+    /// Norwegian.
     case no
+    /// Polish.
     case pl
+    /// Portuguese.
     case pt
+    /// Romanian.
     case ro
+    /// Russian.
     case ru
+    /// Swedish.
     case sv
+    /// Turkish.
     case tr
+    /// Chinese.
     case zh
 
     /// The language code: "en", "ja".
@@ -212,8 +234,12 @@ public enum DetectedLanguage: UInt8, Sendable, Hashable {
 /// One result of detection (ICU4C's CharsetMatch): the charset, the language when the recognizer knows it, and the
 /// confidence (0 to 100). Plain values.
 public struct CharsetMatch: Sendable, Hashable {
+    /// The charset.
     public let charset: DetectedCharset
+    /// The language of the text, when the charset's recognizer tells it (the single-byte and the East Asian charsets);
+    /// nil for the others (UTF-8, UTF-16, UTF-32, ISO-2022).
     public let language: DetectedLanguage?
+    /// How sure the detector is, 0 to 100.
     public let confidence: Int
 
     /// ICU4C's name of the charset (`charset.name`).
@@ -629,6 +655,8 @@ public final class CharsetDetector: Sendable {
 }
 
 extension CharsetDetectionData {
+    /// A detector over this data. `stripTags`: leave out what is inside "<" and ">" (HTML and XML markup), as ICU4C's
+    /// ucsdet_enableInputFilter.
     public func detector(stripTags: Bool = false) -> CharsetDetector {
         CharsetDetector(tables: detectionTables(), stripTags: stripTags)
     }
@@ -644,6 +672,8 @@ extension CharsetDetectionData {
 // One form of each initializer (decision 112).
 
 extension CharsetDetector {
+    /// A detector. `stripTags`: leave out what is inside "<" and ">" (HTML and XML markup), as ICU4C's
+    /// ucsdet_enableInputFilter.
     @_alwaysEmitIntoClient
     public convenience init(stripTags: Bool = false) {
         self.init(tables: CharsetDetectionData.table.detectionTables(), stripTags: stripTags)
