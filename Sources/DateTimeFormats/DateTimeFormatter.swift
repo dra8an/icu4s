@@ -13,7 +13,7 @@ import DatePatterns
 /// Formats dates and times with the fields of a field set, in a locale and a calendar.
 ///
 /// ```swift
-/// let formatter = DateFormat.tables.dateTimeFormatter(.ymd(.long), calendar: .gregorian, in: .de)
+/// let formatter = DateFormat.tables.dateTimeFormatter(.yearMonthDay(.long), calendar: .gregorian, in: .de)
 /// formatter.format(try PlainDate(year: .extended(2025), month: .new(1), day: 5, calendar: Gregorian()))   // "5. Januar 2025"
 /// ```
 ///

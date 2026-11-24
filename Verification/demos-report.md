@@ -1,6 +1,6 @@
 # The demos: what each one costs
 
-Made by `python3 -I -B Demos/build.py --shared` and `python3 -I -B Demos/report.py` (decision 180) at a8500dd, with Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1); macOS arm64, release, stripped. Each demo is a package of its own under `Demos/`; run one with `swift run -c release` in its folder after `Demos/build.py` has written its data.
+Made by `python3 -I -B Demos/build.py --shared` and `python3 -I -B Demos/report.py` (decision 180) at ec17e5b, with Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1); macOS arm64, release, stripped. Each demo is a package of its own under `Demos/`; run one with `swift run -c release` in its folder after `Demos/build.py` has written its data.
 
 - **Data**: the bytes the data tool writes into the app (the kinds and the locales the app's code and its `icu-data.json` name).
 - **Static app**: the app with icu4s linked into it, stripped: the file / its content (the sum of its sections; the file moves in steps of 16 KB pages). The data is inside it.
@@ -11,7 +11,7 @@ Made by `python3 -I -B Demos/build.py --shared` and `python3 -I -B Demos/report.
 
 | Demo | APIs used | Modules | Data | Static app (file / content) | Shared: library / app (content) | Shared total |
 |---|---|---|---|---|---|---|
-| **01-date-time** A date and a time in a locale and a time zone | `ZonedDateTime(secondsSince1970:zone:calendar:)`<br>`DateTimeFormatter(_:locale:)`<br>`DateFieldSet.ymde/.ymd .withTime()`<br>`TimeFieldSet.t().withZone(.genericLong)` | DateTimeFormats, Dates | 14.0 KB (dates/names 5.0 KB, dates/patterns 4.6 KB, numbers 0.6 KB, regions/preferences 0.1 KB, zones/names 1.4 KB, zones/rules 1.1 KB); locales: de, en | 580.2 KB / 481.0 KB | 467.4 KB / 16.5 KB | 483.9 KB |
+| **01-date-time** A date and a time in a locale and a time zone | `ZonedDateTime(secondsSince1970:zone:calendar:)`<br>`DateTimeFormatter(_:locale:)`<br>`DateFieldSet.yearMonthDayWeekday/.yearMonthDay .withTime()`<br>`TimeFieldSet.time().withZone(.genericLong)` | DateTimeFormats, Dates | 14.0 KB (dates/names 5.0 KB, dates/patterns 4.6 KB, numbers 0.6 KB, regions/preferences 0.1 KB, zones/names 1.4 KB, zones/rules 1.1 KB); locales: de, en | 580.2 KB / 481.0 KB | 467.4 KB / 16.5 KB | 483.9 KB |
 | **02-prices** Prices: currencies, compact numbers, percent | `DecimalNumber`<br>`CurrencyFormatter(currency:width:locale:)`<br>`CompactDecimalFormatter(locale:long:)`<br>`PercentFormatter(locale:)` | Numbers, Currencies, CompactNumbers | 6.9 KB (currencies 0.3 KB, numbers 0.6 KB, numbers/compact 4.2 KB, plurals 0.3 KB); locales: de, en | 301.3 KB / 229.6 KB | 222.7 KB / 9.0 KB | 231.7 KB |
 | **03-relative** Relative dates and times | `RelativeTimeFormatter(unit:width:numeric:locale:)` | RelativeDates | 14.6 KB (dates/relative 12.3 KB, numbers 0.6 KB, plurals 0.3 KB); locales: de, en | 447.7 KB / 360.7 KB | 346.7 KB / 16.1 KB | 362.9 KB |
 | **04-units** Units: conversion and mixed units | `UnitConversion.tables.convert(_:from:to:)`<br>`UnitsFormatter(unit:width:locale:)`<br>`UnitFormat.tables.format(measures:)` | Units | 33.3 KB (numbers 0.6 KB, plurals 0.3 KB, units 6.3 KB, units/conversion 24.7 KB); locales: de, en | 578.7 KB / 478.6 KB | 445.6 KB / 35.5 KB | 481.1 KB |

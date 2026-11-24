@@ -51,10 +51,10 @@ import DateTimeFormats  // field sets, DateTimeFormatter, ZonedDateTime
 import Numbers          // DecimalNumber and its small formatters
 
 let day = try PlainDate(year: .extended(2025), month: .new(1), day: 5, calendar: Gregorian())
-DateTimeFormatter(.ymde(.long), locale: "de").format(day)                         // Sonntag, 5. Januar 2025
-DateTimeFormatter(.ymd(.short), locale: userLocale).format(day)                   // a string known only at run time
+DateTimeFormatter(.yearMonthDayWeekday(.long), locale: "de").format(day)                         // Sonntag, 5. Januar 2025
+DateTimeFormatter(.yearMonthDay(.short), locale: userLocale).format(day)                   // a string known only at run time
 let now = ZonedDateTime(secondsSince1970: seconds, zone: "Europe/Berlin", calendar: Gregorian())
-DateTimeFormatter(TimeFieldSet.t().withZone(.genericLong), locale: "de").format(now)
+DateTimeFormatter(TimeFieldSet.time().withZone(.genericLong), locale: "de").format(now)
 var price = DecimalNumber("1234.5")!
 price.round(at: -2)                                                               // 1234.50
 DecimalFormatter(locale: "de").format(price)                                      // 1.234,50

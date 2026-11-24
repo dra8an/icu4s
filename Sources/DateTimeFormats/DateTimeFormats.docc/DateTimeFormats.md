@@ -5,15 +5,15 @@ Dates and times formatted by field sets, as ICU4X's DateTimeFormatter: the local
 ## Overview
 
 Dates and times formatted by field sets, as ICU4X's DateTimeFormatter: the code says which fields to show
-(`.ymde(.long)`, a time, a zone) and the locale chooses the pattern. `ZonedDateTime` is a moment in a time zone.
+(`.yearMonthDayWeekday(.long)`, a time, a zone) and the locale chooses the pattern. `ZonedDateTime` is a moment in a time zone.
 
 ```swift
 import Dates
 import DateTimeFormats
 
 let now = ZonedDateTime(secondsSince1970: 1_763_904_800, zone: "Europe/Berlin", calendar: Gregorian())
-print(DateTimeFormatter(DateFieldSet.ymde(.long).withTime(), locale: .de).format(now))   // Sonntag, 23. November 2025 um 14:33
-print(DateTimeFormatter(TimeFieldSet.t().withZone(.genericLong), locale: .en).format(now))   // 2:33 PM Central European Time
+print(DateTimeFormatter(DateFieldSet.yearMonthDayWeekday(.long).withTime(), locale: .de).format(now))   // Sonntag, 23. November 2025 um 14:33
+print(DateTimeFormatter(TimeFieldSet.time().withZone(.genericLong), locale: .en).format(now))   // 2:33 PM Central European Time
 ```
 
 ### Data

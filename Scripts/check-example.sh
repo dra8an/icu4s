@@ -205,9 +205,9 @@ cat >> work/FieldSetApp/Sources/DemoApp/main.swift <<'SWIFT'
 let given = Array(CommandLine.arguments.dropFirst())
 let (place, money, unit, zone) = given.count == 4 ? (given[0], given[1], given[2], given[3]) : ("de", "EUR", "meter", "Europe/Berlin")
 let day = try! PlainDate(year: .extended(2025), month: .new(1), day: 5, calendar: Gregorian())
-print("\(place) field set: " + DateTimeFormatter(.ymde(.long), locale: place).format(day))
+print("\(place) field set: " + DateTimeFormatter(.yearMonthDayWeekday(.long), locale: place).format(day))
 let zoned = ZonedDateTime(secondsSince1970: moment, zone: zone, calendar: Gregorian())
-print("\(place) zoned: " + DateTimeFormatter(TimeFieldSet.t().withZone(.genericLong), locale: place).format(zoned) + (zoned.isComplete ? "" : "   [the data has no zone \(zone)]"))
+print("\(place) zoned: " + DateTimeFormatter(TimeFieldSet.time().withZone(.genericLong), locale: place).format(zoned) + (zoned.isComplete ? "" : "   [the data has no zone \(zone)]"))
 var price = DecimalNumber("1234.5")!
 price.round(at: -2)
 print("\(place) number: " + DecimalFormatter(locale: place).format(price) + ", money: " + CurrencyFormatter(currency: money, locale: place).format(price))

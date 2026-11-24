@@ -20,39 +20,39 @@ private func formatter<FS: FieldSet>(_ fieldSet: FS, _ locale: String = "en-US")
     /// The example of Length.
     @Test func lengths() throws {
         let date = try gregorian(2000, 1, 1)
-        #expect(try formatter(DateFieldSet.ymd(.short)).format(date) == "1/1/00")
-        #expect(try formatter(DateFieldSet.ymd(.medium)).format(date) == "Jan 1, 2000")
-        #expect(try formatter(DateFieldSet.ymd(.long)).format(date) == "January 1, 2000")
+        #expect(try formatter(DateFieldSet.yearMonthDay(.short)).format(date) == "1/1/00")
+        #expect(try formatter(DateFieldSet.yearMonthDay(.medium)).format(date) == "Jan 1, 2000")
+        #expect(try formatter(DateFieldSet.yearMonthDay(.long)).format(date) == "January 1, 2000")
     }
 
     /// A field set by a leading dot, where the function takes any field set.
     @Test func leadingDot() throws {
         let date = try gregorian(2025, 1, 5)
-        #expect(full.dateFormat.dateTimeFormatter(.ymde(.long), calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: "de")?.format(date)
+        #expect(full.dateFormat.dateTimeFormatter(.yearMonthDayWeekday(.long), calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: "de")?.format(date)
                 == "Sonntag, 5. Januar 2025")
-        #expect(full.dateFormat.dateTimeFormatter(.ym(.long), calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: "en")?.format(date)
+        #expect(full.dateFormat.dateTimeFormatter(.yearMonth(.long), calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: "en")?.format(date)
                 == "January 2025")
-        #expect(full.dateFormat.dateTimeFormatter(.t(.hour), calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: "de")?
+        #expect(full.dateFormat.dateTimeFormatter(.time(.hour), calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: "de")?
             .format(try PlainTime(hour: 15)) == "15 Uhr")
     }
 
     /// The example of Alignment.
     @Test func alignment() throws {
         let date = try gregorian(2025, 1, 1)
-        #expect(try formatter(DateFieldSet.ymd(.short)).format(date) == "1/1/25")
-        #expect(try formatter(DateFieldSet.ymd(.short, alignment: .column)).format(date) == "01/01/25")
+        #expect(try formatter(DateFieldSet.yearMonthDay(.short)).format(date) == "1/1/25")
+        #expect(try formatter(DateFieldSet.yearMonthDay(.short, alignment: .column)).format(date) == "01/01/25")
     }
 
     /// The examples of YearStyle (Auto, Full, WithEra).
     @Test func yearStyles() throws {
         let ancient = try gregorian(-1000, 1, 1), now = try gregorian(2025, 1, 1)
-        let auto = try formatter(DateFieldSet.ymd(.short, yearStyle: .auto))
+        let auto = try formatter(DateFieldSet.yearMonthDay(.short, yearStyle: .auto))
         #expect(auto.format(ancient) == "1/1/1001 BC")
         #expect(auto.format(now) == "1/1/25")
-        let fullYear = try formatter(DateFieldSet.ymd(.short, yearStyle: .full))
+        let fullYear = try formatter(DateFieldSet.yearMonthDay(.short, yearStyle: .full))
         #expect(fullYear.format(ancient) == "1/1/1001 BC")
         #expect(fullYear.format(now) == "1/1/2025")
-        #expect(try formatter(DateFieldSet.ymd(.short, yearStyle: .withEra)).format(now) == "1/1/2025 AD")
+        #expect(try formatter(DateFieldSet.yearMonthDay(.short, yearStyle: .withEra)).format(now) == "1/1/2025 AD")
         // A year that needs its century: 1900 is not "00".
         #expect(auto.format(try gregorian(1900, 1, 1)) == "1/1/1900")
     }
@@ -68,22 +68,22 @@ private func formatter<FS: FieldSet>(_ fieldSet: FS, _ locale: String = "en-US")
             (.minuteOptional, ["7 AM", "7 AM", "7:12 AM"]),
         ]
         for (precision, texts) in expected {
-            let format = try formatter(TimeFieldSet.t(precision))
+            let format = try formatter(TimeFieldSet.time(precision))
             #expect(times.map(format.format) == texts.map { $0.replacingOccurrences(of: " ", with: "\u{202F}") }, "\(precision)")
         }
         // The example of SubsecondDigits: 4:12:20.54 PM.
-        #expect(try formatter(TimeFieldSet.t(.subsecond(digits: 2))).format(try PlainTime(hour: 16, minute: 12, second: 20, nanosecond: 543_200_000))
+        #expect(try formatter(TimeFieldSet.time(.subsecond(digits: 2))).format(try PlainTime(hour: 16, minute: 12, second: 20, nanosecond: 543_200_000))
                 == "4:12:20.54\u{202F}PM")
     }
 
     /// A date in another calendar is the same day in the calendar of the formatter; a ZonedDateTime is its local time.
     @Test func valuesAndZones() throws {
         let hebrew = try PlainDate(year: .extended(5785), month: .new(5), day: 1, calendar: Hebrew())
-        #expect(try formatter(DateFieldSet.ymd(.medium)).format(hebrew) == "Jan 30, 2025")
+        #expect(try formatter(DateFieldSet.yearMonthDay(.medium)).format(hebrew) == "Jan 30, 2025")
         let berlin = try #require(full.timeZones.zone(identifier: "Europe/Berlin"))
         let zoned = ZonedDateTime(secondsSince1970: 1_704_445_623, zone: berlin, calendar: Gregorian())
         #expect(zoned.dateTime.description == "gregorian: 2024-M01-5 10:07:03")
-        let withZone = try formatter(DateFieldSet.ymd(.medium).withTime(.minute).withZone(.specificLong), "de")
+        let withZone = try formatter(DateFieldSet.yearMonthDay(.medium).withTime(.minute).withZone(.specificLong), "de")
         #expect(withZone.format(zoned) == "05.01.2024, 10:07 Mitteleuropäische Normalzeit")
         // A local time that the zone skips (the clocks go forward at 2:00 on 31 March 2024) moves forward by the gap.
         let skipped = PlainDateTime(date: try gregorian(2024, 3, 31), time: try PlainTime(hour: 2, minute: 30))

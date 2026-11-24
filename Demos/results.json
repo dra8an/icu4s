@@ -10,8 +10,8 @@
   "apis": [
    "ZonedDateTime(secondsSince1970:zone:calendar:)",
    "DateTimeFormatter(_:locale:)",
-   "DateFieldSet.ymde/.ymd .withTime()",
-   "TimeFieldSet.t().withZone(.genericLong)"
+   "DateFieldSet.yearMonthDayWeekday/.yearMonthDay .withTime()",
+   "TimeFieldSet.time().withZone(.genericLong)"
   ],
   "config": {
    "locales": [

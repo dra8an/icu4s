@@ -15,7 +15,7 @@ import DateTimeFormats
 import Calendars
 
 let day = ZonedDateTime(secondsSince1970: 1_763_904_800, zone: "Asia/Jerusalem", calendar: Hebrew())
-print(DateTimeFormatter(DateFieldSet.ymd(.long), calendar: .hebrew, locale: .he).format(day))   // 3 בכסלו 5786
+print(DateTimeFormatter(DateFieldSet.yearMonthDay(.long), calendar: .hebrew, locale: .he).format(day))   // 3 בכסלו 5786
 ```
 
 ### Data

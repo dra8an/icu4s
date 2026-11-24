@@ -48,20 +48,20 @@ public func fieldSetFormatter(_ spec: String, calendar: String, locale: String) 
     }
     if kind == "zone" { return zoned(ZonedFieldSet.zone(zone!.0)) }
     if kind == "t" {
-        let set = TimeFieldSet.t(precision!, alignment: alignment)
+        let set = TimeFieldSet.time(precision!, alignment: alignment)
         if let zone { return zoned(set.withZone(zone.0)) }
         guard let formatter = made(set) else { return nil }
         return { formatter.format(local($0).time) }
     }
     let dateKind = kind.hasSuffix("t") ? String(kind.dropLast()) : kind
     let date: DateFieldSet? = switch dateKind {
-    case "d": .d(length, alignment: alignment)
-    case "md": .md(length, alignment: alignment)
-    case "ymd": .ymd(length, alignment: alignment, yearStyle: yearStyle)
-    case "de": .de(length, alignment: alignment)
-    case "mde": .mde(length, alignment: alignment)
-    case "ymde": .ymde(length, alignment: alignment, yearStyle: yearStyle)
-    case "e": .e(length)
+    case "d": .day(length, alignment: alignment)
+    case "md": .monthDay(length, alignment: alignment)
+    case "ymd": .yearMonthDay(length, alignment: alignment, yearStyle: yearStyle)
+    case "de": .dayWeekday(length, alignment: alignment)
+    case "mde": .monthDayWeekday(length, alignment: alignment)
+    case "ymde": .yearMonthDayWeekday(length, alignment: alignment, yearStyle: yearStyle)
+    case "e": .weekday(length)
     default: nil
     }
     if let date, let precision {
@@ -75,9 +75,9 @@ public func fieldSetFormatter(_ spec: String, calendar: String, locale: String) 
         return { formatter.format(local($0).date) }
     }
     let period: CalendarPeriodFieldSet = switch dateKind {
-    case "y": .y(length, alignment: alignment, yearStyle: yearStyle)
-    case "m": .m(length, alignment: alignment)
-    default: .ym(length, alignment: alignment, yearStyle: yearStyle)
+    case "y": .year(length, alignment: alignment, yearStyle: yearStyle)
+    case "m": .month(length, alignment: alignment)
+    default: .yearMonth(length, alignment: alignment, yearStyle: yearStyle)
     }
     guard let formatter = made(period) else { return nil }
     return { formatter.format(local($0).date) }
@@ -123,20 +123,20 @@ public func fieldSetRangeFormatter(_ spec: String, calendar: String, locale: Str
     }
     if kind == "zone" { return zoned(ZonedFieldSet.zone(zone!.0)) }
     if kind == "t" {
-        let set = TimeFieldSet.t(precision!, alignment: alignment)
+        let set = TimeFieldSet.time(precision!, alignment: alignment)
         if let zone { return zoned(set.withZone(zone.0)) }
         guard let formatter = made(set) else { return nil }
         return { formatter.format(local($0).time, local($1).time) }
     }
     let dateKind = kind.hasSuffix("t") ? String(kind.dropLast()) : kind
     let date: DateFieldSet? = switch dateKind {
-    case "d": .d(length, alignment: alignment)
-    case "md": .md(length, alignment: alignment)
-    case "ymd": .ymd(length, alignment: alignment, yearStyle: yearStyle)
-    case "de": .de(length, alignment: alignment)
-    case "mde": .mde(length, alignment: alignment)
-    case "ymde": .ymde(length, alignment: alignment, yearStyle: yearStyle)
-    case "e": .e(length)
+    case "d": .day(length, alignment: alignment)
+    case "md": .monthDay(length, alignment: alignment)
+    case "ymd": .yearMonthDay(length, alignment: alignment, yearStyle: yearStyle)
+    case "de": .dayWeekday(length, alignment: alignment)
+    case "mde": .monthDayWeekday(length, alignment: alignment)
+    case "ymde": .yearMonthDayWeekday(length, alignment: alignment, yearStyle: yearStyle)
+    case "e": .weekday(length)
     default: nil
     }
     if let date, let precision {
@@ -150,9 +150,9 @@ public func fieldSetRangeFormatter(_ spec: String, calendar: String, locale: Str
         return { formatter.format(local($0).date, local($1).date) }
     }
     let period: CalendarPeriodFieldSet = switch dateKind {
-    case "y": .y(length, alignment: alignment, yearStyle: yearStyle)
-    case "m": .m(length, alignment: alignment)
-    default: .ym(length, alignment: alignment, yearStyle: yearStyle)
+    case "y": .year(length, alignment: alignment, yearStyle: yearStyle)
+    case "m": .month(length, alignment: alignment)
+    default: .yearMonth(length, alignment: alignment, yearStyle: yearStyle)
     }
     guard let formatter = made(period) else { return nil }
     return { formatter.format(local($0).date, local($1).date) }

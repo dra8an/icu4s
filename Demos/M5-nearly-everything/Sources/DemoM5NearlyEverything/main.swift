@@ -26,7 +26,7 @@ import Converters
 import AlphabeticIndexes
 
 let now = ZonedDateTime(secondsSince1970: 1_763_904_800, zone: "Europe/Berlin", calendar: Gregorian())
-print(DateTimeFormatter(DateFieldSet.ymde(.long), locale: .de).format(now))
+print(DateTimeFormatter(DateFieldSet.yearMonthDayWeekday(.long), locale: .de).format(now))
 print(LanguageNames.table.names(in: .de).name(for: "ja") ?? "", LocaleDisplayNames.tables.names(in: .de).localeDisplayName("pt-BR") ?? "")
 let collator = Collator(locale: .de)
 print(["Öl", "Ofen", "Zahl"].sorted(by: collator.areInIncreasingOrder), Collator(locale: .de, options: Collator.Options(strength: .primary)).contains("ol", in: "Speiseöl"))

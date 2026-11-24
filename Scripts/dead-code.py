@@ -31,7 +31,7 @@ EXTRA_CASES = {
     "date": (["Dates", "DateTimeFormats"], '''import Dates
 import DateTimeFormats
 let day = try! PlainDate(year: .extended(2025), month: .new(1), day: 5, calendar: Gregorian())
-print(DateTimeFormatter(.ymd(.long), locale: place).format(day))
+print(DateTimeFormatter(.yearMonthDay(.long), locale: place).format(day))
 '''),
     "list": (["Lists"], '''import Lists
 print(ListPatternFormatter(locale: place).format(["a", "b", "c"]))
@@ -91,7 +91,7 @@ print(try! Transliterator("Greek-Latin").transliterate("Ελληνικά Αθή�
     "zoned": (["Dates", "DateTimeFormats"], '''import Dates
 import DateTimeFormats
 let now = ZonedDateTime(secondsSince1970: 1_704_445_623, zone: "Europe/Berlin", calendar: Gregorian())
-print(DateTimeFormatter(TimeFieldSet.t().withZone(.genericLong), locale: place).format(now))
+print(DateTimeFormatter(TimeFieldSet.time().withZone(.genericLong), locale: place).format(now))
 '''),
 }
 

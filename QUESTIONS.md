@@ -198,7 +198,7 @@ If all is done early: q20's dictionaries (3–4 h) and q31's ICU4X oracle (2–3
 | # | Question | From |
 |---|---|---|
 | 23 | B4: the lower layer (265 KB) and units (436 KB) grew; accept, or move the skeleton parser into the core | PROGRESS B4 |
-| 24 | The leftovers of decisions 110 and 111: field set names, Int and Double shortcuts, the default calendar Gregorian | d110, d111 |
+| 24 | **(a) answered 2026-11-24: descriptive Swift names** ("use Descriptive Swift names", then "yes, use these names"; done: `.yearMonthDay`, `.yearMonthDayWeekday`, `.monthDay`, `.dayWeekday`, `.monthDayWeekday`, `.weekday`, `.day`, `.year`, `.month`, `.yearMonth`, `.time`; the ICU4X names in the doc comments). (b) and (c) next. The leftovers of decisions 110 and 111: field set names, Int and Double shortcuts, the default calendar Gregorian | d110, d111 |
 | 25 | A public locale type (`LocaleIdentifier` as a parsed value); 176 waiting ICU4C tests need it | PROGRESS D2 |
 | 26 | The converters API | PROGRESS D2 |
 | 27 | The waiting tests of the audit: parsing, spelled-out numbers (decisions 43, 84, 97, 62) | PROGRESS D2 |

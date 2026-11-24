@@ -43,10 +43,10 @@ import DateTimeFormats
 
 // 2025-11-23 13:33:20 UTC
 let now = ZonedDateTime(secondsSince1970: 1_763_904_800, zone: "Europe/Berlin", calendar: Gregorian())
-print(DateTimeFormatter(DateFieldSet.ymde(.long).withTime(), locale: .de).format(now))
-print(DateTimeFormatter(DateFieldSet.ymd(.short).withTime(), locale: .en).format(now))
-print(DateTimeFormatter(TimeFieldSet.t().withZone(.genericLong), locale: .de).format(now))
-""", ["ZonedDateTime(secondsSince1970:zone:calendar:)", "DateTimeFormatter(_:locale:)", "DateFieldSet.ymde/.ymd .withTime()", "TimeFieldSet.t().withZone(.genericLong)"],
+print(DateTimeFormatter(DateFieldSet.yearMonthDayWeekday(.long).withTime(), locale: .de).format(now))
+print(DateTimeFormatter(DateFieldSet.yearMonthDay(.short).withTime(), locale: .en).format(now))
+print(DateTimeFormatter(TimeFieldSet.time().withZone(.genericLong), locale: .de).format(now))
+""", ["ZonedDateTime(secondsSince1970:zone:calendar:)", "DateTimeFormatter(_:locale:)", "DateFieldSet.yearMonthDayWeekday/.yearMonthDay .withTime()", "TimeFieldSet.time().withZone(.genericLong)"],
      config={"locales": ["de", "en"], "keys": {"zone": ["Europe/Berlin"]}})
 
 demo("02-prices", "Prices: currencies, compact numbers, percent", ["Numbers", "Currencies", "CompactNumbers"], """
@@ -207,7 +207,7 @@ import Numbers
 import Currencies
 
 let now = ZonedDateTime(secondsSince1970: 1_763_904_800, zone: "Europe/Berlin", calendar: Gregorian())
-print(DateTimeFormatter(DateFieldSet.ymd(.long).withTime(), locale: .de).format(now))
+print(DateTimeFormatter(DateFieldSet.yearMonthDay(.long).withTime(), locale: .de).format(now))
 let countries = RegionNames.regions.names(inLocaleIdentifier: "de")
 let names = ["FR", "AT", "JP", "DE", "CH"].map { countries[$0] ?? $0 }
 print(names.sorted(by: Collator(locale: .de).areInIncreasingOrder))
@@ -258,7 +258,7 @@ let total = CurrencyFormatter(currency: .ils, locale: .he).format(DecimalNumber(
 let message = try! MessageFormat("{items, plural, one {פריט אחד} other {# פריטים}}: {total}", locale: .he)
 print(try! message.format(named: ["items": .int(3), "total": .string(total)]))
 let day = ZonedDateTime(secondsSince1970: 1_763_904_800, zone: "Asia/Jerusalem", calendar: Hebrew())
-print(DateTimeFormatter(DateFieldSet.ymd(.long), calendar: .hebrew, locale: .he).format(day))
+print(DateTimeFormatter(DateFieldSet.yearMonthDay(.long), calendar: .hebrew, locale: .he).format(day))
 """, ["CurrencyFormatter", "MessageFormat plural", "ZonedDateTime with Hebrew()", "DateTimeFormatter(_:calendar: .hebrew, locale:)"],
      config={"locales": ["he"], "keys": {"zone": ["Asia/Jerusalem"]}}, group="mixed")
 
@@ -291,7 +291,7 @@ import Converters
 import AlphabeticIndexes
 
 let now = ZonedDateTime(secondsSince1970: 1_763_904_800, zone: "Europe/Berlin", calendar: Gregorian())
-print(DateTimeFormatter(DateFieldSet.ymde(.long), locale: .de).format(now))
+print(DateTimeFormatter(DateFieldSet.yearMonthDayWeekday(.long), locale: .de).format(now))
 print(LanguageNames.table.names(in: .de).name(for: "ja") ?? "", LocaleDisplayNames.tables.names(in: .de).localeDisplayName("pt-BR") ?? "")
 let collator = Collator(locale: .de)
 print(["Öl", "Ofen", "Zahl"].sorted(by: collator.areInIncreasingOrder), Collator(locale: .de, options: Collator.Options(strength: .primary)).contains("ol", in: "Speiseöl"))
@@ -310,7 +310,7 @@ print(AlphabeticIndex(locale: .de).label(of: "Ärger"))
 # The growth ladder: each step adds a module to the one before (static only).
 LADDER = [("L1-numbers", ["Numbers"], ["import Numbers"], ["print(DecimalFormatter(locale: .de).format(DecimalNumber(\"1234.5\")!))"]),
           ("L2-dates", ["DateTimeFormats"], ["import Core", "import DateTimeFormats"],
-           ["print(DateTimeFormatter(DateFieldSet.ymd(.long), locale: .de).format(ZonedDateTime(secondsSince1970: 1_763_904_800, zone: \"Europe/Berlin\", calendar: Gregorian())))"]),
+           ["print(DateTimeFormatter(DateFieldSet.yearMonthDay(.long), locale: .de).format(ZonedDateTime(secondsSince1970: 1_763_904_800, zone: \"Europe/Berlin\", calendar: Gregorian())))"]),
           ("L3-display-names", ["DisplayNames"], ["import DisplayNames"], ["print(LanguageNames.table.names(in: .de).name(for: \"fr\") ?? \"?\")"]),
           ("L4-collation", ["Collation"], ["import Collation"], ["print([\"Öl\", \"Ofen\"].sorted(by: Collator(locale: .de).areInIncreasingOrder))"]),
           ("L5-transliteration", ["Transliteration"], ["import Transliteration"], ["print(try! Transliterator(.greekLatin).transliterate(\"Αθήνα\"))"]),
