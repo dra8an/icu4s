@@ -24,6 +24,7 @@ import UnicodeProperties
 // Decision 152.
 /// A pattern that cannot be read: what is wrong, and where in the pattern.
 public struct UnicodeSetPatternError: Error, Sendable, Hashable {
+    /// What is wrong, in English.
     public let message: String
     /// The index in the pattern where reading stopped (the pattern's end index when the pattern ends too early).
     public let index: String.Index

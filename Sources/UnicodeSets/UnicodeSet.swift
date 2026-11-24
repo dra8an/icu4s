@@ -23,6 +23,7 @@ public struct UnicodeSet: Sendable, Hashable {
 
     // ------------------------------------------------------------------------------------------------ queries
 
+    /// True when the set has no code point and no string.
     public var isEmpty: Bool { list.isEmpty && strings.isEmpty }
 
     /// The ranges of code points, in order.
@@ -34,6 +35,7 @@ public struct UnicodeSet: Sendable, Hashable {
     /// The number of code points and strings (ICU4C's size()).
     public var count: Int { stride(from: 0, to: list.count, by: 2).reduce(strings.count) { $0 + Int(list[$1 + 1] - list[$1]) } }
 
+    /// Whether the set has the code point.
     public func contains(_ c: UInt32) -> Bool {
         var low = 0, high = list.count
         while low < high {
@@ -43,6 +45,7 @@ public struct UnicodeSet: Sendable, Hashable {
         return low & 1 == 1
     }
 
+    /// Whether the set has the code point.
     public func contains(_ scalar: Unicode.Scalar) -> Bool { contains(scalar.value) }
 
     /// A string of one code point is that code point; others are looked up among the strings.
@@ -74,12 +77,14 @@ public struct UnicodeSet: Sendable, Hashable {
 
     static func before(_ a: String, _ b: String) -> Bool { a.utf16.lexicographicallyPrecedes(b.utf16) }
 
+    /// Adds the code points of a range (those above U+10FFFF are left out).
     public mutating func insert(_ range: ClosedRange<UInt32>) {
         let high = min(range.upperBound, 0x10FFFF)
         guard range.lowerBound <= high else { return }
         list = UnicodeSet.merge(list, [range.lowerBound, high + 1]) { $0 || $1 }
     }
 
+    /// Adds a code point.
     public mutating func insert(_ scalar: Unicode.Scalar) { insert(scalar.value...scalar.value) }
 
     /// A string of one code point inserts that code point.
@@ -91,25 +96,30 @@ public struct UnicodeSet: Sendable, Hashable {
         strings.insert(string, at: at)
     }
 
+    /// Removes the code points of a range; the strings stay.
     public mutating func remove(_ range: ClosedRange<UInt32>) {
         list = UnicodeSet.merge(list, [range.lowerBound, min(range.upperBound, 0x10FFFF) + 1]) { $0 && !$1 }
     }
 
+    /// Adds the code points and strings of another set.
     public mutating func formUnion(_ other: UnicodeSet) {
         list = UnicodeSet.merge(list, other.list) { $0 || $1 }
         for string in other.strings { insert(string) }
     }
 
+    /// Keeps only the code points and strings that the other set has too.
     public mutating func formIntersection(_ other: UnicodeSet) {
         list = UnicodeSet.merge(list, other.list) { $0 && $1 }
         strings = strings.filter { s in other.strings.contains { $0.unicodeScalars.elementsEqual(s.unicodeScalars) } }
     }
 
+    /// Removes the code points and strings of another set.
     public mutating func subtract(_ other: UnicodeSet) {
         list = UnicodeSet.merge(list, other.list) { $0 && !$1 }
         strings = strings.filter { s in !other.strings.contains { $0.unicodeScalars.elementsEqual(s.unicodeScalars) } }
     }
 
+    /// Keeps the code points and strings that are in one of the two sets but not in both.
     public mutating func formSymmetricDifference(_ other: UnicodeSet) {
         list = UnicodeSet.merge(list, other.list) { $0 != $1 }
         for string in other.strings {
@@ -120,12 +130,18 @@ public struct UnicodeSet: Sendable, Hashable {
     /// The code points that are not in the set; the strings stay (ICU4C's complement()).
     public mutating func complement() { list = UnicodeSet.merge(list, [0, 0x110000]) { !$0 && $1 } }
 
+    /// Removes the strings; the code points stay.
     public mutating func removeAllStrings() { strings = [] }
 
+    /// The code points and strings of both sets.
     public func union(_ other: UnicodeSet) -> UnicodeSet { var copy = self; copy.formUnion(other); return copy }
+    /// The code points and strings that both sets have.
     public func intersection(_ other: UnicodeSet) -> UnicodeSet { var copy = self; copy.formIntersection(other); return copy }
+    /// This set without the code points and strings of the other.
     public func subtracting(_ other: UnicodeSet) -> UnicodeSet { var copy = self; copy.subtract(other); return copy }
+    /// The code points and strings that are in one of the two sets but not in both.
     public func symmetricDifference(_ other: UnicodeSet) -> UnicodeSet { var copy = self; copy.formSymmetricDifference(other); return copy }
+    /// The code points that are not in the set; the strings stay (ICU4C's complement()).
     public func complemented() -> UnicodeSet { var copy = self; copy.complement(); return copy }
 
     // Comparisons (decision 152), with the names of Swift's SetAlgebra (the set has code points and strings, so it does
