@@ -263,8 +263,10 @@ public struct Tool {
         }
         var notes: [String] = []
         for target in products.keys.sorted(by: byBytes) {
+            // Not RuleNumbers: the app's data reaches it through its hook (decision 91), when the data has a numbering
+            // system written by rules; that depends on the data that this update writes, not on the code.
             let unused = (products[target] ?? []).filter { product in
-                listed.contains(product) && !reached.contains(product)
+                product != "RuleNumbers" && listed.contains(product) && !reached.contains(product)
                     && Tool.reexports(module: product, objects: byModule[product] ?? []).isDisjoint(with: named)
             }
             if unused.isEmpty { continue }
