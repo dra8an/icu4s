@@ -24,7 +24,7 @@ Genders	25	6 (24%)	8
 MessageFormats	24	10 (41%)	7
 StringPrep	47	33 (70%)	5
 Transliteration	20	15 (75%)	6
-Calendars	14	2 (14%)	14
+Calendars	14	14 (100%)	14
 Numbers	129	76 (58%)	18
 CompactNumbers	10	3 (30%)	3
 Currencies	22	12 (54%)	3
@@ -39,7 +39,7 @@ DateIntervals	17	11 (64%)	4
 DisplayNames	30	19 (63%)	6
 LocaleNames	24	21 (87%)	3
 Converters	140	128 (91%)	18
-Dates	479	336 (70%)	222
+Dates	479	348 (72%)	222
 DateTimeFormats	121	108 (89%)	42
-all	3279	1635 (49%)	784
+all	3279	1659 (50%)	784
 # and 4196 generated identifier constants (LocaleIdentifier.de, CurrencyIdentifier.eur, ...), not counted

@@ -6,11 +6,16 @@
 public struct DateDuration: Sendable, Hashable {
     /// Whether the duration goes back in time.
     public var isNegative: Bool
+    /// The years.
     public var years: UInt32
+    /// The months.
     public var months: UInt32
+    /// The weeks.
     public var weeks: UInt32
+    /// The days.
     public var days: UInt64
 
+    /// A duration from its parts, all in one direction (`isNegative`).
     public init(isNegative: Bool = false, years: UInt32 = 0, months: UInt32 = 0, weeks: UInt32 = 0, days: UInt64 = 0) {
         self.isNegative = isNegative
         self.years = years
@@ -24,14 +29,17 @@ public struct DateDuration: Sendable, Hashable {
         DateDuration(isNegative: years < 0, years: years.magnitude)
     }
 
+    /// A number of months; negative for a duration back in time.
     public static func forMonths(_ months: Int32) -> DateDuration {
         DateDuration(isNegative: months < 0, months: months.magnitude)
     }
 
+    /// A number of weeks; negative for a duration back in time.
     public static func forWeeks(_ weeks: Int32) -> DateDuration {
         DateDuration(isNegative: weeks < 0, weeks: weeks.magnitude)
     }
 
+    /// A number of days; negative for a duration back in time.
     public static func forDays(_ days: Int64) -> DateDuration {
         DateDuration(isNegative: days < 0, days: days.magnitude)
     }
@@ -60,7 +68,14 @@ public struct DateDuration: Sendable, Hashable {
 
 /// The largest unit of the duration that `until` gives.
 public enum DateDurationUnit: Sendable, Hashable {
-    case years, months, weeks, days
+    /// Years, months and days: "1 year, 2 months, 3 days".
+    case years
+    /// Months and days: "14 months, 3 days".
+    case months
+    /// Weeks and days: "61 weeks, 2 days".
+    case weeks
+    /// Days only: "429 days".
+    case days
 }
 
 /// Why a duration could not be added to a date.
