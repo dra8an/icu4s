@@ -270,10 +270,10 @@ typedef struct ICU4S_NAME("SpoofData") icu4s_spoof_data { /** The table of the k
 static inline icu4s_spoof_data icu4s_spoof_data_tables(void) ICU4S_NAME("getter:SpoofData.tables()") { icu4s_spoof_data value = { icu4s_spoof_v1, icu4s_normalization_v1, icu4s_locales_v1 }; return value; }
 
 // The bidi skeletons of spoof checking (UTS #39; decision 154): bidi, properties/gc.
-/// The app's data for the bidi skeletons of spoof checking (UTS #39; decision 154) (the kinds bidi, properties/gc). The data tool writes the tables into the app; the functions of this
+/// The app's data for the bidi skeletons of spoof checking (UTS #39) (the kinds bidi, properties/gc). The data tool writes the tables into the app; the functions of this
 /// type read them.
 typedef struct ICU4S_NAME("SpoofBidiData") icu4s_spoof_bidi_data { /** The table of the kind bidi. */ const uint8_t * _Nonnull bidi; /** The table of the kind properties/gc. */ const uint8_t * _Nonnull generalCategory; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_spoof_bidi_data;
-/// The app's data for the bidi skeletons of spoof checking (UTS #39; decision 154).
+/// The app's data for the bidi skeletons of spoof checking (UTS #39).
 static inline icu4s_spoof_bidi_data icu4s_spoof_bidi_data_tables(void) ICU4S_NAME("getter:SpoofBidiData.tables()") { icu4s_spoof_bidi_data value = { icu4s_bidi_v1, icu4s_properties_gc_v1, icu4s_locales_v1 }; return value; }
 
 // Charset detection: charsetdetection.
@@ -291,10 +291,10 @@ typedef struct ICU4S_NAME("GenderData") icu4s_gender_data { /** The table of the
 static inline icu4s_gender_data icu4s_gender_data_table(void) ICU4S_NAME("getter:GenderData.table()") { icu4s_gender_data value = { icu4s_gender_v1, icu4s_locales_v1 }; return value; }
 
 // The sets of the literal patterns of an app (decision 144): unicodeset/patterns.
-/// The app's data for the sets of the literal patterns of an app (decision 144) (the kind unicodeset/patterns). The data tool writes the tables into the app; the functions of this
+/// The app's data for the sets of the literal patterns of an app (the kind unicodeset/patterns). The data tool writes the tables into the app; the functions of this
 /// type read them.
 typedef struct ICU4S_NAME("UnicodeSetPatterns") icu4s_unicodeset_patterns { /** The table of the kind unicodeset/patterns. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_unicodeset_patterns;
-/// The app's data for the sets of the literal patterns of an app (decision 144).
+/// The app's data for the sets of the literal patterns of an app.
 static inline icu4s_unicodeset_patterns icu4s_unicodeset_patterns_table(void) ICU4S_NAME("getter:UnicodeSetPatterns.table()") { icu4s_unicodeset_patterns value = { icu4s_unicodeset_patterns_v1, icu4s_locales_v1 }; return value; }
 
 // Transliteration: transliteration, normalization, normalization/compat, casemap, casemap/title, segmentation/word.
@@ -403,10 +403,10 @@ typedef struct ICU4S_NAME("AlphabeticIndexData") icu4s_alphabetic_index_data { /
 static inline icu4s_alphabetic_index_data icu4s_alphabetic_index_data_tables(void) ICU4S_NAME("getter:AlphabeticIndexData.tables()") { icu4s_alphabetic_index_data value = { icu4s_alphaindex_v1, icu4s_collation_v1, icu4s_normalization_v1, icu4s_locales_v1 }; return value; }
 
 // The alphabetic index with the labels of English added (decision 155): alphaindex/english, collation, normalization.
-/// The app's data for the alphabetic index with the labels of English added (decision 155) (the kinds alphaindex/english, collation, normalization). The data tool writes the tables into the app; the functions of this
+/// The app's data for the alphabetic index with the labels of English added (the kinds alphaindex/english, collation, normalization). The data tool writes the tables into the app; the functions of this
 /// type read them.
 typedef struct ICU4S_NAME("AlphabeticIndexEnglishData") icu4s_alphabetic_index_english_data { /** The table of the kind alphaindex/english. */ const uint8_t * _Nonnull buckets; /** The table of the kind collation. */ const uint8_t * _Nonnull collation; /** The table of the kind normalization. */ const uint8_t * _Nonnull normalization; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_alphabetic_index_english_data;
-/// The app's data for the alphabetic index with the labels of English added (decision 155).
+/// The app's data for the alphabetic index with the labels of English added.
 static inline icu4s_alphabetic_index_english_data icu4s_alphabetic_index_english_data_tables(void) ICU4S_NAME("getter:AlphabeticIndexEnglishData.tables()") { icu4s_alphabetic_index_english_data value = { icu4s_alphaindex_english_v1, icu4s_collation_v1, icu4s_normalization_v1, icu4s_locales_v1 }; return value; }
 
 // Collation: the order of strings in a language: collation, normalization.
