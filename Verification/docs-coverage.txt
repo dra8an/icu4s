@@ -10,7 +10,7 @@ Segmentation	47	39 (82%)	6
 CaseMapping	24	14 (58%)	4
 Collation	69	57 (82%)	3
 CollationSearch	7	6 (85%)	2
-Bidi	29	13 (44%)	10
+Bidi	29	24 (82%)	10
 UnicodeProperties	140	137 (97%)	11
 UnicodeSets	39	37 (94%)	5
 UnicodeNames	8	8 (100%)	2
@@ -18,9 +18,9 @@ UnicodeSetsRegex	6	2 (33%)	2
 IDNA	94	37 (39%)	31
 Spoof	75	32 (42%)	3
 SpoofBidi	13	5 (38%)	3
-AlphabeticIndexes	27	11 (40%)	3
+AlphabeticIndexes	27	20 (74%)	3
 CharsetDetection	82	71 (86%)	13
-Genders	25	6 (24%)	8
+Genders	25	17 (68%)	8
 MessageFormats	24	10 (41%)	7
 StringPrep	47	33 (70%)	5
 Transliteration	20	15 (75%)	6
@@ -41,5 +41,5 @@ LocaleNames	24	21 (87%)	3
 Converters	140	128 (91%)	18
 Dates	479	348 (72%)	222
 DateTimeFormats	121	108 (89%)	42
-all	3279	1659 (50%)	784
+all	3279	1690 (51%)	784
 # and 4196 generated identifier constants (LocaleIdentifier.de, CurrencyIdentifier.eur, ...), not counted

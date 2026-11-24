@@ -10,15 +10,30 @@ extension GenderData: @unchecked @retroactive Sendable {}
 
 /// The gender of a person, or of a list (ICU4C's UGender).
 public enum Gender: Int, Sendable, Hashable {
-    case male = 0, female, other
+    /// Male.
+    case male = 0
+    /// Female.
+    case female
+    /// Neither, mixed, or not known.
+    case other
 }
 
 /// The rule of a language for the gender of a list of persons (ICU4C's GenderInfo).
 public struct ListGender: Sendable, Hashable {
-    public enum Style: Sendable, Hashable { case neutral, mixedNeutral, maleTaints }
+    /// A language's rule (CLDR's genderList) for a list of more than one; a list of one has that person's gender.
+    public enum Style: Sendable, Hashable {
+        /// Always `.other` (English, German).
+        case neutral
+        /// Only women: `.female`; only men: `.male`; any other list: `.other` (Greek, Icelandic).
+        case mixedNeutral
+        /// Only women: `.female`; any other list: `.male` (French, Spanish).
+        case maleTaints
+    }
 
+    /// The language's rule.
     public let style: Style
 
+    /// The rule given directly, without data.
     public init(style: Style) { self.style = style }
 
     /// The gender of a list of persons of these genders (ICU4C's getListGender).
@@ -76,9 +91,11 @@ extension GenderData {
 // One form of each initializer (decision 112).
 
 extension ListGender {
+    /// The rule of a locale that the code names (`.de`): the data tool gives the app that locale's data.
     @_alwaysEmitIntoClient
     public init(locale: LocaleIdentifier) { self = GenderData.table.listGender(in: locale) }
 
+    /// The rule of a locale that is known only at run time (an identifier such as "de-AT").
     @_alwaysEmitIntoClient
     public init(locale: String) { self = GenderData.table.listGender(inLocaleIdentifier: locale) }
 }

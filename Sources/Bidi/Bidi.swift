@@ -33,22 +33,31 @@ package struct BidiProperties: @unchecked Sendable {
 
 /// The direction of the paragraphs of a text.
 public enum BidiDirection: Sendable, Hashable {
-    case leftToRight, rightToLeft
+    /// Every paragraph left to right (level 0).
+    case leftToRight
+    /// Every paragraph right to left (level 1).
+    case rightToLeft
     /// From the first strong letter of each paragraph (rules P2, P3); left to right when there is none.
     case auto
 }
 
 /// A paragraph: its range in the text (with its separator) and its level (0 left to right, 1 right to left).
 public struct BidiParagraph: Sendable, Hashable {
+    /// The paragraph in the text, with its separator.
     public let range: Range<String.Index>
+    /// The paragraph's level: 0 left to right, 1 right to left.
     public let level: UInt8
+    /// Whether the paragraph is right to left (an odd level).
     public var isRightToLeft: Bool { level & 1 == 1 }
 }
 
 /// A run of a line in visual order: a range of the text with one level; odd levels are shown right to left.
 public struct BidiRun: Sendable, Hashable {
+    /// The run in the text.
     public let range: Range<String.Index>
+    /// The run's embedding level: even levels are shown left to right, odd ones right to left.
     public let level: UInt8
+    /// Whether the run is shown right to left (an odd level).
     public var isRightToLeft: Bool { level & 1 == 1 }
 }
 
@@ -94,6 +103,7 @@ public struct BidiResolver: Sendable {
 public final class BidiText: Sendable {
     /// The text that was resolved.
     public let text: String
+    /// The paragraphs of the text, in order.
     public let paragraphs: [BidiParagraph]
     /// The start of each Unicode scalar, and the end of the text.
     let starts: [String.Index]
@@ -236,12 +246,14 @@ extension BidiProperties {
 extension BidiData {
     package var properties: BidiProperties { BidiProperties(table: table, locales: locales) }
 
+    /// A resolver over this data.
     public func resolver() -> BidiResolver { BidiResolver(properties: properties) }
 }
 
 // One form of each initializer (decision 112). The data does not depend on the locale.
 
 extension BidiResolver {
+    /// A resolver. The bidi data is the same in every locale.
     @_alwaysEmitIntoClient
     public init() { self = BidiData.table.resolver() }
 }

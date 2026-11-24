@@ -14,8 +14,16 @@ extension AlphabeticIndexEnglishData: @unchecked @retroactive Sendable {}
 /// The index of names of a locale (ICU4C's AlphabeticIndex with its defaults: the labels of the locale, "…" for
 /// underflow, inflow and overflow, at most 99 labels). One class reference: no copy code (the rule of CLAUDE.md).
 public struct AlphabeticIndex: Sendable {
+    /// What a bucket holds (ICU4C's UAlphabeticIndexLabelType).
     public enum LabelType: Int, Sendable, Hashable {
-        case normal = 0, underflow, inflow, overflow
+        /// The names that start with the bucket's letter: "A".
+        case normal = 0
+        /// The names that sort before the first letter ("…").
+        case underflow
+        /// The names between the letters of two scripts ("…").
+        case inflow
+        /// The names that sort after the last letter ("…").
+        case overflow
     }
 
     @usableFromInline
@@ -40,6 +48,7 @@ public struct AlphabeticIndex: Sendable {
 
     /// The labels of the visible buckets, in order.
     public var labels: [String] { state.labels }
+    /// What each visible bucket holds, in the order of `labels`.
     public var labelTypes: [LabelType] { state.labelTypes }
 
     /// The index of the visible bucket of a name (ICU4C's getBucketIndex: a binary search over the lower boundaries at
@@ -145,9 +154,11 @@ func makeIndex(_ locale: String, buckets: UnsafePointer<UInt8>, collation: Unsaf
 // One form of each initializer (decision 112).
 
 extension AlphabeticIndex {
+    /// The index of a locale that the code names (`.de`): the data tool gives the app that locale's data.
     @_alwaysEmitIntoClient
     public init(locale: LocaleIdentifier) { self = AlphabeticIndexData.tables.index(in: locale) }
 
+    /// The index of a locale that is known only at run time (an identifier such as "de-AT").
     @_alwaysEmitIntoClient
     public init(locale: String) { self = AlphabeticIndexData.tables.index(inLocaleIdentifier: locale) }
 
@@ -158,6 +169,7 @@ extension AlphabeticIndex {
     @_alwaysEmitIntoClient
     public init(addingEnglishLabelsTo locale: LocaleIdentifier) { self = AlphabeticIndexEnglishData.tables.index(in: locale) }
 
+    /// The index of a locale that is known only at run time (an identifier such as "de-AT"), with the labels of English added; see `init(addingEnglishLabelsTo:)`.
     @_alwaysEmitIntoClient
     public init(addingEnglishLabelsTo locale: String) { self = AlphabeticIndexEnglishData.tables.index(inLocaleIdentifier: locale) }
 }
