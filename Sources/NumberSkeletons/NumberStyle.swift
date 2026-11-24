@@ -12,7 +12,12 @@ import Numbers
 /// The styles of a locale for a number. The decimal style has at most 3 digits after the decimal point in most
 /// locales (the default settings of `NumberOptions` have 6); the percent style multiplies by 100.
 public enum NumberStyle: Int, Sendable {
-    case decimal = 0, percent = 1, scientific = 2
+    /// The decimal style: "1,234.567".
+    case decimal = 0
+    /// The percent style; the number is multiplied by 100: 0.12 is "12%".
+    case percent = 1
+    /// The scientific style: "1.234E3".
+    case scientific = 2
 }
 
 /// The styles of a locale for an amount of money.

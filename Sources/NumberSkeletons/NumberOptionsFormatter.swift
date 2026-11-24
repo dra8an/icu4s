@@ -10,7 +10,10 @@ import Plurals
 import Numbers
 import CompactNumbers
 
+/// A number formatter with every setting of ICU4C's NumberFormatter (`NumberOptions`), from settings, a number skeleton
+/// ("percent .00") or a DecimalFormat pattern.
 public struct NumberOptionsFormatter: Sendable, NumberPiecesWriter {
+    /// The settings of the formatter.
     public let options: NumberOptions
     /// The writer of the digits and the text around them.
     package let writer: NumberWriter
@@ -117,6 +120,7 @@ public struct NumberOptionsFormatter: Sendable, NumberPiecesWriter {
     /// The text of a number. Empty when it would have more than 999,999 digits before or after the decimal separator
     /// (a scale of 1e200000000), where ICU4C gives an error.
     public func format(_ value: Double) -> String { format(DecimalQuantity(value)) }
+    /// The text of a whole number.
     public func format(_ value: Int) -> String { format(DecimalQuantity(value)) }
 
     /// A number in decimal notation, with every digit of it: "1234567890.0123456789". nil when the text is not a number,

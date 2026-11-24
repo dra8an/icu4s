@@ -17,12 +17,15 @@ public enum RoundingMode: Sendable {
     case up
     /// To the nearest number; a half goes to the even digit. The default.
     case halfEven
+    /// To the nearest number; a half goes to the odd digit.
     case halfOdd
     /// To the nearest number; a half goes toward zero.
     case halfDown
     /// To the nearest number; a half goes away from zero.
     case halfUp
+    /// To the nearest number; a half goes toward positive infinity.
     case halfCeiling
+    /// To the nearest number; a half goes toward negative infinity.
     case halfFloor
 }
 

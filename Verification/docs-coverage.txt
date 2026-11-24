@@ -25,11 +25,11 @@ MessageFormats	24	10 (41%)	7
 StringPrep	47	33 (70%)	5
 Transliteration	20	15 (75%)	6
 Calendars	14	14 (100%)	14
-Numbers	129	97 (75%)	18
+Numbers	129	115 (89%)	18
 CompactNumbers	10	3 (30%)	3
 Currencies	22	12 (54%)	3
-NumberSkeletons	82	61 (74%)	12
-NumberRanges	28	13 (46%)	9
+NumberSkeletons	82	67 (81%)	12
+NumberRanges	28	14 (50%)	9
 RuleNumbers	2	2 (100%)	2
 Units	36	22 (61%)	3
 MeasureUnits	59	53 (89%)	4
@@ -41,5 +41,5 @@ LocaleNames	24	21 (87%)	3
 Converters	140	128 (91%)	18
 Dates	479	348 (72%)	222
 DateTimeFormats	121	108 (89%)	42
-all	3279	1722 (52%)	784
+all	3279	1747 (53%)	784
 # and 4196 generated identifier constants (LocaleIdentifier.de, CurrencyIdentifier.eur, ...), not counted

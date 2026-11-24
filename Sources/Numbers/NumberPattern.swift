@@ -223,15 +223,19 @@ public enum SignDisplay: Sendable {
     case auto
     /// A sign for every number: "+5", "-5", "+0".
     case always
+    /// No sign, also for a negative number: "5" for -5.
     case never
     /// A negative number in the form of accounting, when the locale has one: "(5)".
     case accounting
+    /// The accounting form for a negative number, and a plus sign for the others: "(5)", "+5", "+0".
     case accountingAlways
     /// A sign for every number but zero.
     case exceptZero
+    /// The accounting form for a negative number, and a plus sign for a positive one; none for zero.
     case accountingExceptZero
     /// As auto, but no sign for a negative number that rounds to zero.
     case negative
+    /// The accounting form for a negative number, but none for one that rounds to zero.
     case accountingNegative
 
     package var isAccounting: Bool {

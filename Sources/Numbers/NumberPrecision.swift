@@ -23,11 +23,13 @@ public enum NumberPrecision: Sendable, Equatable {
     /// in cash (the Swiss franc to 0.05). Only for a formatter with a currency.
     case currency(cash: Bool)
 
+    /// No digits after the decimal point: the number rounded to a whole number.
     public static let integer = NumberPrecision.fraction(min: 0, max: 0)
 }
 
 /// Where a number has group separators. The names are those of ICU4C.
 public enum NumberGrouping: Sendable {
+    /// No group separators: "1234567".
     case off
     /// As the locale has it, but not in a number with only 4 digits before the decimal point (and 5 in some locales).
     case min2
@@ -49,7 +51,9 @@ public enum CurrencyWidth: Sendable {
     case isoCode
     /// The name: "3.00 US dollars".
     case fullName
+    /// The formal symbol, where the locale has one: "NT$" for the New Taiwan dollar in Chinese of Taiwan.
     case formal
+    /// The variant symbol, where the locale has one: "TL" for the Turkish lira.
     case variant
     /// No symbol and no name: only the number, with the digits of the currency.
     case hidden

@@ -27,6 +27,7 @@ public struct DecimalFormatter: Sendable {
 
 /// Writes a number as a percentage: "12,345.67%". The number is not multiplied by 100. ICU4X's PercentFormatter.
 public struct PercentFormatter: Sendable {
+    /// How the sign is shown.
     public enum Display: Sendable, Hashable {
         /// The sign that the number has: "5%", "-5%".
         case standard
@@ -37,6 +38,7 @@ public struct PercentFormatter: Sendable {
     }
 
     package let writer: NumberWriter
+    /// How the sign is shown.
     public let display: Display
     package var pluralRanges: String { "" }
 
@@ -45,6 +47,7 @@ public struct PercentFormatter: Sendable {
         self.display = display
     }
 
+    /// The text of a number as a percentage: 12.5 is "12.5%" (the number is not multiplied by 100).
     public func format(_ number: DecimalNumber) -> String {
         switch display {
         case .standard: return writer.text(pieces(number.quantity, approximately: false))
@@ -73,6 +76,7 @@ public struct ScientificFormatter: Sendable {
         self.engineering = engineering
     }
 
+    /// The text of a number in scientific notation: 1234 is "1.234E3".
     public func format(_ number: DecimalNumber) -> String {
         // The notation has its own digits: the zeros that the number shows before and after its digits do not count.
         var value = number.quantity.unpadded
@@ -114,6 +118,7 @@ extension NumberFormat {
         DecimalFormatter(writer: writer(.decimal(grouping), String(cString: locale.identifier)))
     }
 
+    /// A formatter of numbers in a locale that is known only at run time (an identifier such as "de-AT").
     public func decimalFormatter(grouping: NumberGrouping = .auto, inLocaleIdentifier identifier: String) -> DecimalFormatter {
         DecimalFormatter(writer: writer(.decimal(grouping), identifier))
     }
@@ -123,6 +128,7 @@ extension NumberFormat {
         PercentFormatter(writer: writer(.percent, String(cString: locale.identifier)), display: display)
     }
 
+    /// A formatter of percentages in a locale that is known only at run time (an identifier such as "de-AT").
     public func percentFormatter(display: PercentFormatter.Display = .standard, inLocaleIdentifier identifier: String) -> PercentFormatter {
         PercentFormatter(writer: writer(.percent, identifier), display: display)
     }
@@ -132,6 +138,7 @@ extension NumberFormat {
         ScientificFormatter(writer: writer(NumberWriterRequest(), String(cString: locale.identifier)), engineering: engineering)
     }
 
+    /// A formatter of numbers in scientific notation in a locale that is known only at run time (an identifier such as "de-AT").
     public func scientificFormatter(engineering: Bool = false, inLocaleIdentifier identifier: String) -> ScientificFormatter {
         ScientificFormatter(writer: writer(NumberWriterRequest(), identifier), engineering: engineering)
     }
