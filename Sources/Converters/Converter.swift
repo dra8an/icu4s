@@ -86,19 +86,28 @@ public struct Converter: Sendable {
         return ({ MBCSToUnicode(table, gb18030: gb18030) }, { MBCSFromUnicode(table, gb18030: gb18030, useFallback: useFallback) })
     }
 
+    /// UTF-8. The substitute for a character that cannot be written is U+FFFD.
     public static let utf8 = Converter("UTF-8", substitute: [0xEF, 0xBF, 0xBD], ranges: noSurrogates, to: { UTF8ToUnicode() }, from: { UTF8FromUnicode() })
+    /// CESU-8: UTF-8 with a supplementary character as its two surrogates, 3 bytes each.
     public static let cesu8 = Converter("CESU-8", substitute: [0xEF, 0xBF, 0xBD], to: { UTF8ToUnicode(isCESU8: true) }, from: { UTF8FromUnicode(isCESU8: true) })
+    /// ISO-8859-1: the code points U+0000 to U+00FF as single bytes.
     public static let latin1 = Converter("ISO-8859-1", substitute: [0x1A], ranges: [0...0xFF], to: { Latin1ToUnicode(isASCII: false) }, from: { Latin1FromUnicode(isASCII: false) })
+    /// US-ASCII: the code points U+0000 to U+007F as single bytes.
     public static let ascii = Converter("US-ASCII", substitute: [0x1A], ranges: [0...0x7F], to: { Latin1ToUnicode(isASCII: true) }, from: { Latin1FromUnicode(isASCII: true) })
 
     /// UTF-16 with the byte order of a byte order mark, or else big endian. It writes the byte order of the machine, with a mark.
     public static let utf16 = Converter("UTF-16", substitute: platformIsLittleEndian ? [0xFD, 0xFF] : [0xFF, 0xFD], ranges: noSurrogates,
                                            to: { UTF16ToUnicode(.detect) }, from: { UTF16FromUnicode(bigEndian: !platformIsLittleEndian, mark: true) })
+    /// UTF-16, big endian, with no byte order mark.
     public static let utf16BE = Converter("UTF-16BE", substitute: [0xFF, 0xFD], ranges: noSurrogates, to: { UTF16ToUnicode(.big) }, from: { UTF16FromUnicode(bigEndian: true, mark: false) })
+    /// UTF-16, little endian, with no byte order mark.
     public static let utf16LE = Converter("UTF-16LE", substitute: [0xFD, 0xFF], ranges: noSurrogates, to: { UTF16ToUnicode(.little) }, from: { UTF16FromUnicode(bigEndian: false, mark: false) })
+    /// UTF-32 with the byte order of a byte order mark, or else big endian. It writes the byte order of the machine, with a mark.
     public static let utf32 = Converter("UTF-32", substitute: platformIsLittleEndian ? [0xFD, 0xFF, 0, 0] : [0, 0, 0xFF, 0xFD], ranges: noSurrogates,
                                            to: { UTF32ToUnicode(.detect) }, from: { UTF32FromUnicode(bigEndian: !platformIsLittleEndian, mark: true) })
+    /// UTF-32, big endian, with no byte order mark.
     public static let utf32BE = Converter("UTF-32BE", substitute: [0, 0, 0xFF, 0xFD], ranges: noSurrogates, to: { UTF32ToUnicode(.big) }, from: { UTF32FromUnicode(bigEndian: true, mark: false) })
+    /// UTF-32, little endian, with no byte order mark.
     public static let utf32LE = Converter("UTF-32LE", substitute: [0xFD, 0xFF, 0, 0], ranges: noSurrogates, to: { UTF32ToUnicode(.little) }, from: { UTF32FromUnicode(bigEndian: false, mark: false) })
 
     /// ICU4C's variants for the charsets of Java: "Unicode" (a byte order mark must be there), "UnicodeBig" and

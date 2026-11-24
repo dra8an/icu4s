@@ -6,9 +6,74 @@ import Core
 
 /// ICU4C's UConverterType, with its numbers.
 public enum ConverterType: Int, Sendable {
-    case sbcs = 0, dbcs, mbcs, latin1, utf8, utf16BigEndian, utf16LittleEndian, utf32BigEndian, utf32LittleEndian, ebcdicStateful, iso2022
-    case lmbcs1, lmbcs2, lmbcs3, lmbcs4, lmbcs5, lmbcs6, lmbcs8, lmbcs11, lmbcs16, lmbcs17, lmbcs18, lmbcs19
-    case hz, scsu, iscii, usASCII, utf7, bocu1, utf16, utf32, cesu8, imapMailbox, compoundText
+    /// A single-byte charset with a table (UCNV_SBCS): windows-1252, ISO-8859-5.
+    case sbcs = 0
+    /// A double-byte charset with a table (UCNV_DBCS).
+    case dbcs
+    /// A multi-byte charset with a table (UCNV_MBCS): Shift_JIS, GB18030, EUC-KR.
+    case mbcs
+    /// ISO-8859-1 (UCNV_LATIN_1).
+    case latin1
+    /// UTF-8 (UCNV_UTF8).
+    case utf8
+    /// UTF-16BE (UCNV_UTF16_BigEndian).
+    case utf16BigEndian
+    /// UTF-16LE (UCNV_UTF16_LittleEndian).
+    case utf16LittleEndian
+    /// UTF-32BE (UCNV_UTF32_BigEndian).
+    case utf32BigEndian
+    /// UTF-32LE (UCNV_UTF32_LittleEndian).
+    case utf32LittleEndian
+    /// An EBCDIC charset that switches between single and double bytes with shift codes (UCNV_EBCDIC_STATEFUL).
+    case ebcdicStateful
+    /// ISO-2022: ISO-2022-JP, -KR, -CN (UCNV_ISO_2022).
+    case iso2022
+    /// Lotus LMBCS, group 1 (UCNV_LMBCS_1).
+    case lmbcs1
+    /// Lotus LMBCS, group 2 (UCNV_LMBCS_2).
+    case lmbcs2
+    /// Lotus LMBCS, group 3 (UCNV_LMBCS_3).
+    case lmbcs3
+    /// Lotus LMBCS, group 4 (UCNV_LMBCS_4).
+    case lmbcs4
+    /// Lotus LMBCS, group 5 (UCNV_LMBCS_5).
+    case lmbcs5
+    /// Lotus LMBCS, group 6 (UCNV_LMBCS_6).
+    case lmbcs6
+    /// Lotus LMBCS, group 8 (UCNV_LMBCS_8).
+    case lmbcs8
+    /// Lotus LMBCS, group 11 (UCNV_LMBCS_11).
+    case lmbcs11
+    /// Lotus LMBCS, group 16 (UCNV_LMBCS_16).
+    case lmbcs16
+    /// Lotus LMBCS, group 17 (UCNV_LMBCS_17).
+    case lmbcs17
+    /// Lotus LMBCS, group 18 (UCNV_LMBCS_18).
+    case lmbcs18
+    /// Lotus LMBCS, group 19 (UCNV_LMBCS_19).
+    case lmbcs19
+    /// HZ, a 7-bit form of GB2312 (UCNV_HZ).
+    case hz
+    /// SCSU, the Standard Compression Scheme for Unicode (UCNV_SCSU).
+    case scsu
+    /// ISCII, the Indian scripts (UCNV_ISCII).
+    case iscii
+    /// US-ASCII (UCNV_US_ASCII).
+    case usASCII
+    /// UTF-7 (UCNV_UTF7).
+    case utf7
+    /// BOCU-1, the Binary Ordered Compression for Unicode (UCNV_BOCU1).
+    case bocu1
+    /// UTF-16 with a byte order mark (UCNV_UTF16).
+    case utf16
+    /// UTF-32 with a byte order mark (UCNV_UTF32).
+    case utf32
+    /// CESU-8 (UCNV_CESU8).
+    case cesu8
+    /// The modified UTF-7 of IMAP mailbox names (UCNV_IMAP_MAILBOX).
+    case imapMailbox
+    /// X11 Compound Text (UCNV_COMPOUND_TEXT).
+    case compoundText
 }
 
 /// The static data of a converter that these functions read.

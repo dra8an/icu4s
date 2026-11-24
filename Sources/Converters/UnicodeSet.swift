@@ -4,13 +4,18 @@
 /// The set that ucnv_getUnicodeSet fills: code points as ranges in rising order, and strings (of the extension
 /// tables: more than one code point that are one character of the charset), sorted.
 public struct ConverterUnicodeSet: Sendable, Equatable {
+    /// The code points of the set, as ranges in rising order.
     public var ranges: [ClosedRange<UInt32>]
+    /// The strings of the set, in UTF-16, sorted: more than one code point that are one character of the charset.
     public var strings: [[UInt16]]
 }
 
 /// Which set: ICU4C's UCNV_ROUNDTRIP_SET and UCNV_ROUNDTRIP_AND_FALLBACK_SET.
 public enum UnicodeSetKind: Sendable {
-    case roundtrip, roundtripAndFallback
+    /// What the converter writes and reads back the same (UCNV_ROUNDTRIP_SET).
+    case roundtrip
+    /// Also what it only writes, with a fallback mapping (UCNV_ROUNDTRIP_AND_FALLBACK_SET).
+    case roundtripAndFallback
 }
 
 /// The filters of ICU4C (UConverterSetFilter): which mappings of a table go to the set of a converter with states.

@@ -7,6 +7,8 @@
 
 import Core
 
+/// Which of some converters can convert all of a text (ICU4C's UConverterSelector): made from the converters and the
+/// code points to leave out, it gives, for a text, the names of the converters whose sets hold all its code points.
 public struct ConverterSelector: Sendable {
     /// The names of the converters, as they were given, in their order.
     public let names: [String]

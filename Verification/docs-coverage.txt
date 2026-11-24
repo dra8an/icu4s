@@ -38,8 +38,8 @@ RelativeDateStyles	6	3 (50%)	3
 DateIntervals	17	11 (64%)	4
 DisplayNames	30	19 (63%)	6
 LocaleNames	24	21 (87%)	3
-Converters	140	78 (55%)	18
+Converters	140	128 (91%)	18
 Dates	479	336 (70%)	222
 DateTimeFormats	121	108 (89%)	42
-all	3279	1442 (43%)	784
+all	3279	1492 (45%)	784
 # and 4196 generated identifier constants (LocaleIdentifier.de, CurrencyIdentifier.eur, ...), not counted

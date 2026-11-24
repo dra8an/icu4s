@@ -12,7 +12,10 @@ public enum ConversionError: Error, Sendable, Equatable {
     case invalidCharacter
     /// The input ends in the middle of a character (U_TRUNCATED_CHAR_FOUND).
     case truncatedCharacter
+    /// An escape sequence that is not valid in the charset (U_ILLEGAL_ESCAPE_SEQUENCE): in ISO-2022 and HZ, and a byte
+    /// order mark missing or of the other order in Java's variants of UTF-16.
     case illegalEscapeSequence
+    /// A valid escape sequence that the converter does not support (U_UNSUPPORTED_ESCAPE_SEQUENCE).
     case unsupportedEscapeSequence
 }
 
