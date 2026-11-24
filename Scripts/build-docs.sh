@@ -86,7 +86,8 @@ for m in modules:
     curated = sum(1 for e in entries if e["isCurated"])
     rows.append((m, len(entries), with_abstract, curated))
     total[0] += len(entries); total[1] += with_abstract; total[2] += curated
-    links.append('<li><a href="%s.doccarchive/documentation/%s/index.html">%s</a> (%d public symbols)</li>' % (m, m.lower(), m, len(entries)))
+    # The folder, not ".../index.html": DocC's page script reads the address and finds no page named index.html.
+    links.append('<li><a href="%s.doccarchive/documentation/%s/">%s</a> (%d public symbols)</li>' % (m, m.lower(), m, len(entries)))
 with open("Verification/docs-coverage.txt", "w") as f:
     f.write("# Scripts/build-docs.sh: the public symbols of each module, those with a documentation comment (an abstract) and\n")
     f.write("# those curated on a page of the module (DocC's experimental documentation coverage)\n")
