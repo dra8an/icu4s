@@ -813,6 +813,13 @@ echo "== unicodeset: the pattern, ranges and strings of $(wc -l < $W/unicodeset-
 $VERIFY unicodeset < $W/unicodeset-patterns.txt > $W/unicodeset-swift.txt
 icu $W/icu_unicodeset < $W/unicodeset-patterns.txt > $W/unicodeset-icu.txt
 python3 -I -B Verification/compare_exact.py $W/unicodeset-swift.txt $W/unicodeset-icu.txt --inputs $W/unicodeset-patterns.txt --show 12
+# A UnicodeSet in Swift's Regex (decision 178): "<set>+" on the cases of Verification/regex-set-cases.txt, against ICU4C's
+# regular expressions.
+oracle icu_regex_sets.cpp "$I18N"
+echo "== unicodeset: a set in Swift's Regex, $(grep -cv '^#' Verification/regex-set-cases.txt | tr -d ' ') cases, every match of <set>+ =="
+$VERIFY regex-sets Verification/regex-set-cases.txt > $W/rs-swift.txt
+icu $W/icu_regex_sets Verification/regex-set-cases.txt > $W/rs-icu.txt
+python3 -I -B Verification/compare_exact.py $W/rs-swift.txt $W/rs-icu.txt --show 10
 } | tee Verification/results/unicodeset.txt
 }
 

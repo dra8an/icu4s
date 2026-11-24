@@ -24,6 +24,8 @@ import Transliteration
 import MessageFormats
 import UnicodeProperties
 import UnicodeNames
+import UnicodeSetsRegex
+import RegexBuilder
 import UnicodeSets
 import DataKit
 import Plurals
@@ -915,6 +917,29 @@ case "segment":
             out += "\(locale)\tline\t\(number + 1)\t\(zip(utf16Offsets(text, line.segment(text)), lineStatuses).map { "\($0)/\($1)" }.joined(separator: " "))\n"
         }
         print(out, terminator: "")
+    }
+
+case "regex-sets":
+    // icu4s-verify regex-sets <cases file>: a UnicodeSet in Swift's Regex (decision 178), as Verification/oracle/icu_regex_sets.cpp:
+    // every match of Regex { OneOrMore(set) } (searched by Unicode scalars, as ICU4C), in UTF-16 code units.
+    var number = 0
+    for line in try! String(contentsOfFile: arguments[1], encoding: .utf8).split(separator: "\n") where !line.hasPrefix("#") {
+        number += 1
+        let fields = line.split(separator: "\t", maxSplits: 1).map(String.init)
+        // The text's \uXXXX escapes.
+        var text = ""
+        var rest = Substring(fields[1])
+        while let r = rest.range(of: "\\u") {
+            text += rest[..<r.lowerBound]
+            let hex = rest[r.upperBound...].prefix(4)
+            text.unicodeScalars.append(Unicode.Scalar(UInt32(hex, radix: 16)!)!)
+            rest = rest[rest.index(r.upperBound, offsetBy: 4)...]
+        }
+        text += rest
+        guard let set = try? UnicodeSet(pattern: fields[0], properties: data.propertySource) else { print("\(number)\tERROR"); continue }
+        let regex = Regex { OneOrMore(set) }.matchingSemantics(.unicodeScalar)
+        let matches = text.matches(of: regex).map { "\(text.utf16.distance(from: text.startIndex, to: $0.range.lowerBound))-\(text.utf16.distance(from: text.startIndex, to: $0.range.upperBound))" }
+        print("\(number)\t\(matches.isEmpty ? "none" : matches.joined(separator: ","))")
     }
 
 case "names":

@@ -122,6 +122,12 @@ print(try! Transliterator("Any-Name").transliterate("é"))
     "pattern-name-literal": (["UnicodeSets"], '''import UnicodeSets
 print(try! UnicodeSet(pattern: "[\\\\N{LATIN SMALL LETTER A}-\\\\N{LATIN SMALL LETTER Z}]").count)
 ''', []),
+    "regex-set": (["UnicodeSets", "UnicodeSetsRegex"], '''import UnicodeSets
+import UnicodeSetsRegex
+import RegexBuilder
+let greek = try! UnicodeSet(pattern: "[[:Greek:]&[:Letter:]]")
+print("Ελληνικά abc".matches(of: Regex { OneOrMore(greek) }).count)
+''', []),
     "collation-search": (["Collation", "CollationSearch"], '''import Collation
 import CollationSearch
 let collator = Collator(locale: "de", options: Collator.Options(strength: .primary))

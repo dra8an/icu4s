@@ -1,0 +1,16 @@
+# The cases of the comparison of UnicodeSet as a component of Swift's Regex with ICU4C's regular expressions (decision 178):
+# a set pattern, a tab, a text. Each finds every match of the set repeated ("<set>+"), by code points.
+[[:Greek:]&[:Letter:]]	Ελληνικά abc ἀρχή 123 Ω
+[a-z]	Hello World, é café naïve
+[:Mn:]	é ö́ ä नमस्ते
+[^\u0000-\u007F]	plain ÀBC def 日本語 😀 x
+[\p{Lu}\p{Nd}]	ÀBC def 42 ΩMEGA ٣٤
+[[:L:]-[a-z]]	aBcDé Ж ж 字
+[à-ä]	àáâãä aàb ä
+[\p{Script=Hangul}]	한국어 텍스트 ᄀ ᅡ 가
+[:Emoji:]	ok 😀 👍🏽 ❤️ 1#
+[\p{gc=Pd}\p{gc=Ps}\p{gc=Pe}]	(a-b) [c–d] {e—f}
+[[:Han:][:Hiragana:][:Katakana:]]	日本語のテキスト、カタカナ abc 中文
+[:White_Space:]	a b\u0009c d e
+[̀-ͯ]	à́b̂ c
+[:Cf:]	a​b‍c﻿d
