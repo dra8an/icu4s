@@ -47,6 +47,7 @@ read; nothing of them committed) until the user says.
 | StringPrep | prepare with the NamePrep profile | `usprep_prepare` |
 | Transliteration | Latin-ASCII, Any-Latin on Cyrillic and Greek, Greek-Latin, creating a transliterator | `Transliterator` |
 | Converters | decode and encode: ISO-8859-1, windows-1252, Shift_JIS, EUC-KR, GB18030, Big5, ISO-2022-JP, UTF-16 | `ucnv_toUChars`, `ucnv_fromUChars` |
+| Converter selector (group D point 63; the user, 2026-11-24) | which converters can encode a text: all converters and a few, short and long texts, opening the selector apart | `ucnvsel_open`, `ucnvsel_selectForString`, `ucnvsel_selectForUTF8` (ICU4C's trie of bit vectors against icu4s's ranges) |
 | Charset detection | detection on samples in several charsets | `ucsdet_detect` |
 | Numbers (en, de, ar, hi, ja) | decimal, currency, percent, compact short and long, scientific, skeleton, range, spelled out, ordinal | `LocalizedNumberFormatter`, `LocalizedNumberRangeFormatter`, `RuleBasedNumberFormat` |
 | Plurals | the plural category of numbers, in several locales | `PluralRules::select` |
