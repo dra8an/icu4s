@@ -15,7 +15,10 @@ extension SpoofBidiData: @unchecked @retroactive Sendable {}
 extension SpoofChecker {
     /// The direction of the paragraph in which identifiers are shown, for their bidi skeletons.
     public enum ParagraphDirection: Sendable, Hashable {
-        case leftToRight, rightToLeft
+        /// A left-to-right paragraph.
+        case leftToRight
+        /// A right-to-left paragraph.
+        case rightToLeft
     }
 
     /// The bidi skeleton of an identifier (uspoof_getBidiSkeleton): the skeleton of its text in visual order, in a
@@ -33,6 +36,7 @@ extension SpoofChecker {
 }
 
 extension SpoofBidiData {
+    /// The bidi skeleton of an identifier, with a checker's confusable data (uspoof_getBidiSkeleton).
     public func bidiSkeleton(_ id: String, direction: SpoofChecker.ParagraphDirection, checker: SpoofChecker) -> String {
         let text = BidiResolver(properties: BidiProperties(table: bidi, locales: locales))
             .resolve(id, direction: direction == .leftToRight ? .leftToRight : .rightToLeft)
@@ -44,6 +48,8 @@ extension SpoofBidiData {
         return checker.skeleton(visual)
     }
 
+    /// Whether two identifiers look alike in a paragraph of the direction (uspoof_areBidiConfusable): the confusable
+    /// checks that they fail.
     public func areBidiConfusable(_ id1: String, _ id2: String, direction: SpoofChecker.ParagraphDirection, checker: SpoofChecker) -> SpoofChecker.Checks {
         let same = bidiSkeleton(id1, direction: direction, checker: checker).unicodeScalars
             .elementsEqual(bidiSkeleton(id2, direction: direction, checker: checker).unicodeScalars)

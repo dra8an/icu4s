@@ -29,6 +29,8 @@ extension DateIntervalFormat {
     }
 }
 
+/// Formats a range of two moments with the pattern of a skeleton ("yMMMd": "Jan 10 – 20, 2007"), as ICU4C's
+/// DateIntervalFormat. Made by `DateIntervalFormat`'s `formatter(skeleton:...)`.
 public struct DateIntervalSkeletonFormatter: Sendable {
     /// The pattern for one greatest difference: the part for the first date and the part for the second date
     /// (PatternInfo of ICU4C). `laterFirst`: the first part is for the later date.

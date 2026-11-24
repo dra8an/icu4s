@@ -9,6 +9,7 @@ import DisplayNames
 
 /// The display names of one locale, with settings.
 public struct LocaleNamesFormatter: Sendable {
+    /// The settings of the names.
     public let options: DisplayNameOptions
     /// The locale that the caller asked for, in canonical form.
     public let requestedLocale: String

@@ -7,7 +7,9 @@ import UnicodeSets
 
 /// The direction of a transliterator (ICU4C's UTransDirection).
 public enum TransliterationDirection: Sendable, Hashable {
+    /// As the identifier says: Latin-Greek turns Latin into Greek.
     case forward
+    /// The other way: Latin-Greek in reverse turns Greek into Latin.
     case reverse
 }
 

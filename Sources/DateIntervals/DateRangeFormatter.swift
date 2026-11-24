@@ -11,6 +11,7 @@ import DatePatterns
 
 /// Formats a range of 2 dates or times with the fields of a field set, in a locale and a calendar.
 public struct DateRangeFormatter<FS: FieldSet>: Sendable {
+    /// The fields that the formatter shows.
     public let fieldSet: FS
     let variants: [Key: DateIntervalSkeletonFormatter]
 
@@ -82,11 +83,13 @@ extension DateRangeFormatter {
     }
 
     // One form of each initializer (decision 112; see Numbers/FormatterInitializers.swift).
+    /// A formatter of ranges in a locale that is known only at run time (an identifier such as "de-AT"), in a calendar that the code names (the Gregorian calendar by default).
     @_alwaysEmitIntoClient
     public init(_ fieldSet: FS, calendar: CalendarIdentifier = .gregorian, locale: String) {
         self = DateIntervalFormat.tables.dateRangeFormatter(fieldSet, calendar: calendar, inLocaleIdentifier: locale)
     }
 
+    /// A formatter of ranges in a locale and a calendar that the code names: the data tool gives the app their data.
     @_alwaysEmitIntoClient
     public init(_ fieldSet: FS, calendar: CalendarIdentifier = .gregorian, locale: LocaleIdentifier) {
         self = DateIntervalFormat.tables.dateRangeFormatter(fieldSet, calendar: calendar, in: locale)

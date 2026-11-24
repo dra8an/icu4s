@@ -8,6 +8,7 @@ import Core
 
 extension PluralRules: @unchecked @retroactive Sendable {}
 
+/// Which plural rules: for counts, or for places in an order.
 public enum PluralType: Int, Sendable {
     /// For a count: "1 day", "2 days".
     case cardinal = 0
@@ -182,6 +183,7 @@ public struct PluralRuleSet: Sendable {
     /// The categories that the locale has, "other" last.
     public var categories: [PluralCategory] { rules.categories }
 
+    /// The plural category of a whole number.
     public func category(for value: Int) -> PluralCategory { rules.category(PluralOperands(value)) }
 
     /// A Double has no zeros at its end: 1.0 is as 1. For "1.0" as it is written, see `category(forDecimal:)`.

@@ -104,6 +104,7 @@ public struct ListPatternFormatter: Sendable {
     @_alwaysEmitIntoClient
     public func format(_ items: some Sequence<String>) -> String { format(Array(items)) }
 
+    /// The text of a list of any sequence of items, with the range of each item in it; see `formatToParts(_:)`.
     @_alwaysEmitIntoClient
     public func formatToParts(_ items: some Sequence<String>) -> (text: String, items: [Range<String.Index>]) { formatToParts(Array(items)) }
 }
@@ -194,6 +195,7 @@ extension ListFormat {
         resolve(type, width, String(cString: locale.identifier))
     }
 
+    /// A list formatter in a locale that is known only at run time (an identifier such as "de-AT").
     public func formatter(_ type: ListPatternFormatter.ListType = .and, width: ListPatternFormatter.Width = .wide, inLocaleIdentifier identifier: String) -> ListPatternFormatter {
         resolve(type, width, identifier)
     }
@@ -228,11 +230,13 @@ let listStyles = ["standard", "standard-short", "standard-narrow", "or", "or-sho
 extension ListPatternFormatter {
     // One form of each initializer (decision 112): a locale that the code names (.de), or a string known at run time.
 
+    /// A list formatter in a locale that the code names (`.de`): "a, b und c".
     @_alwaysEmitIntoClient
     public init(_ type: ListType = .and, width: Width = .wide, locale: LocaleIdentifier) {
         self = ListFormat.table.formatter(type, width: width, in: locale)
     }
 
+    /// A list formatter in a locale that is known only at run time (an identifier such as "de-AT").
     @_alwaysEmitIntoClient
     public init(_ type: ListType = .and, width: Width = .wide, locale: String) {
         self = ListFormat.table.formatter(type, width: width, inLocaleIdentifier: locale)

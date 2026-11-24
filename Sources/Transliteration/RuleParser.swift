@@ -9,6 +9,7 @@ import UnicodeSets
 /// An error of a transliterator: an identifier that cannot be made, or rules that cannot be read (ICU4C's
 /// U_INVALID_ID and parse errors).
 public struct TransliterationError: Error, Sendable, Hashable {
+    /// What is wrong, in English.
     public let message: String
     /// Where in the rules that the caller gave the error is (`Transliterator(rules:)`); nil for an identifier, and for an
     /// error in the rules of the data or of a transliterator that the rules name.

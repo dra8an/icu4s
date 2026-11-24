@@ -14,6 +14,7 @@ import UnicodeSets
 
 @available(macOS 13.0, iOS 16.0, watchOS 9.0, tvOS 16.0, *)
 extension UnicodeSet: CustomConsumingRegexComponent {
+    /// The text that the set matched.
     public typealias RegexOutput = Substring
 
     public func consuming(_ input: String, startingAt index: String.Index, in bounds: Range<String.Index>) throws

@@ -26,6 +26,8 @@ extension RelativeDateStyleFormat {
     }
 }
 
+/// Formats a moment with a date style that says "today", "yesterday" or "tomorrow" where it can ("yesterday, 10:30"), as
+/// ICU4C's relative date styles (UDAT_FULL_RELATIVE, ...). Made by `formatter(date:time:...)`.
 public struct RelativeDateStyleFormatter: Sendable {
     /// The date style alone, the time style alone, and the glue of the date style (nil where there is none).
     let dateFormatter: DatePatternFormatter?, timeFormatter: DatePatternFormatter?

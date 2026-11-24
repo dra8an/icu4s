@@ -75,6 +75,7 @@ public struct CodePointSet: @unchecked Sendable {
         return low & 1 == 1
     }
 
+    /// Whether the code point has the property.
     public func contains(_ scalar: Unicode.Scalar) -> Bool { contains(scalar.value) }
 
     /// The ranges of code points that have the property, in order.
@@ -163,6 +164,7 @@ public struct CodePointMap: @unchecked Sendable {
         return rangeCount == 0 ? 0 : range(low).value
     }
 
+    /// The value of a code point.
     public func value(_ scalar: Unicode.Scalar) -> Int { value(scalar.value) }
 
     /// The ranges of code points with a value (from the list, or a walk over all code points).
@@ -202,6 +204,7 @@ public struct PropertyMap<Value: RawRepresentable & Sendable>: Sendable where Va
     @inline(__always)
     public func value(_ c: UInt32) -> Value { Value(rawValue: Int32(raw.value(c)))! }
 
+    /// The value of a code point.
     public func value(_ scalar: Unicode.Scalar) -> Value { value(scalar.value) }
 
     /// The ranges of code points with a value (a walk over all code points).

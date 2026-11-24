@@ -12,7 +12,9 @@ import Core
 public enum DisplayNameCapitalization: Sendable {
     /// As the data has the name. The default.
     case none
+    /// At the start of a sentence: with a capital letter.
     case beginningOfSentence
+    /// Inside a sentence: as the locale writes the name there (lowercase in many languages).
     case middleOfSentence
     /// In a list or a menu: a capital where the locale wants one there.
     case uiListOrMenu
@@ -27,10 +29,12 @@ public struct DisplayNameOptions: Sendable {
     public var dialectNames = false
     /// The short form of a name, where the locale has one: "US" for the United States.
     public var shortNames = false
+    /// Where the name is shown, for its first letter; as the data has it by default.
     public var capitalization = DisplayNameCapitalization.none
     /// For a code with no name: the code itself (true), or no name (false).
     public var substitute = true
 
+    /// The defaults of ICU4C.
     public init() {}
 }
 
@@ -193,6 +197,7 @@ public struct CodeNames: Sendable {
     let lookup: CodeNameLookup
     let find: @Sendable (CodeNameLookup, String) -> String?
 
+    /// The settings of the names.
     public var options: DisplayNameOptions { lookup.options }
     /// The locale that the caller asked for, in canonical form.
     public var requestedLocale: String { (lookup.languages ?? lookup.scripts ?? lookup.regions)!.requested }

@@ -8,7 +8,12 @@ import Core
 /// The result of a quick check (UAX #15's quick check; ICU4C's UNormalizationCheckResult): `yes` and `no` are
 /// certain; `maybe` means that only normalizing the text tells (a character that may compose with the one before it).
 public enum QuickCheckResult: Sendable, Hashable {
-    case yes, no, maybe
+    /// The text is in the form.
+    case yes
+    /// The text is not in the form.
+    case no
+    /// Only normalizing the text tells.
+    case maybe
 }
 
 /// Writes text in NFD or NFKD: every character decomposed, the combining marks in canonical order.
