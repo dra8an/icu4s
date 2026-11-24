@@ -22,16 +22,44 @@ import glob, json, sys
 # The comments of every module of the package, by the symbol's precise identifier: a module's graph has the symbols
 # that it re-exports (Dates: CalendarCore's PlainDate, the calendars of CalendarComplex) without their comments, which
 # are in the graph of the module that declares them (found 2026-11-24: Dates showed 2% though PlainDate has a comment).
-comments = {}
+comments, titles, requirements, refines = {}, {}, {}, {}
 for other in glob.glob(sys.argv[1] + "/*.symbols.json"):
-    for symbol in json.load(open(other))["symbols"]:
+    data = json.load(open(other))
+    for symbol in data["symbols"]:
+        titles[symbol["identifier"]["precise"]] = symbol["names"]["title"]
         if symbol.get("docComment"):
             comments.setdefault(symbol["identifier"]["precise"], symbol["docComment"])
+    for r in data["relationships"]:
+        if r["kind"] in ("requirementOf", "optionalRequirementOf"):
+            requirements.setdefault(r["target"], set()).add(r["source"])
+        elif r["kind"] == "inheritsFrom":
+            refines.setdefault(r["source"], set()).add(r["target"])
+def protocols(start):
+    seen, todo = set(), list(start)
+    while todo:
+        p = todo.pop()
+        if p not in seen: seen.add(p); todo += refines.get(p, ())
+    return seen
 for path in sys.argv[2:]:
     graph = json.load(open(path))
     for symbol in graph["symbols"]:
         if not symbol.get("docComment") and symbol["identifier"]["precise"] in comments:
             symbol["docComment"] = comments[symbol["identifier"]["precise"]]
+    # A member with no comment that implements a requirement of a protocol of this package gets the requirement's
+    # comment, as Xcode's Quick Help shows it (the 19 calendars implement CalendarProtocol's requirements; DocC's
+    # --enable-inherited-docs does not cover them).
+    conforms, members = {}, {}
+    for r in graph["relationships"]:
+        if r["kind"] == "conformsTo": conforms.setdefault(r["source"], set()).add(r["target"])
+        elif r["kind"] == "memberOf": members[r["source"]] = r["target"]
+    for symbol in graph["symbols"]:
+        if symbol.get("docComment"): continue
+        owner = members.get(symbol["identifier"]["precise"])
+        for protocol in protocols(conforms.get(owner, ())):
+            found = [comments[q] for q in requirements.get(protocol, ()) if titles.get(q) == symbol["names"]["title"] and q in comments]
+            if found:
+                symbol["docComment"] = found[0]
+                break
     gone = {s["identifier"]["precise"] for s in graph["symbols"] if s["pathComponents"][0].startswith("icu4s_")}
     graph["symbols"] = [s for s in graph["symbols"] if s["identifier"]["precise"] not in gone]
     graph["relationships"] = [r for r in graph["relationships"] if r["source"] not in gone and r["target"] not in gone]
