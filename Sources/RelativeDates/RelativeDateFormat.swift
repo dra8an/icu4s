@@ -433,7 +433,7 @@ public struct RelativeTimeFormatter: Sendable {
         let index = (past ? 6 : 0) + base.numbers.pluralCategory(of: magnitude).formIndex
         guard let before = texts.before[index] else { return "" }
         guard let after = texts.after[index] else { return base.adjusted(before) }
-        return base.adjusted(before + base.numbers.format(magnitude) + after)
+        return base.adjusted(before + texts.numberText(magnitude) + after)
     }
 }
 
@@ -447,8 +447,17 @@ final class RelativeUnitTexts: @unchecked Sendable {
     let after: [String?]
     /// The words for -2 to 2 (index: the number + 2).
     let words: [String?]
+    /// The number formatter that writes a DecimalNumber as it is, set once (S2, 2026-11-24: the large formatter was
+    /// copied on every call to set it).
+    private let numbers: NumberOptionsFormatter
+
+    /// The number's text, by the formatter used in place in this method of the class.
+    func numberText(_ number: DecimalNumber) -> String { numbers.format(number) }
 
     init(_ base: RelativeDateFormatter, _ unit: RelativeDateTimeUnit, words withWords: Bool) {
+        var asIs = base.numbers
+        asIs.writesAsIs = true
+        numbers = asIs
         let field = RelativeDateFormatter.dateTimeFields[unit.rawValue]
         var before = [String?](repeating: nil, count: 12), after = [String?](repeating: nil, count: 12)
         // PluralCategory.allCases: zero, one, two, few, many, other (the order of `formIndex`).
