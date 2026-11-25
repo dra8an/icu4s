@@ -340,4 +340,42 @@ private let names: PropertyNames = {
             #expect(set("properties/" + kindName).ranges == fromFile.ranges, "\(name)")
         }
     }
+    /// Properties of strings (u_stringHasBinaryProperty: a string has the property when the property's set contains it)
+    /// and the sets of the emoji properties of strings.
+    @Test func TestEmojiPropertiesOfStrings() {
+        let ideographic = pattern("[:Ideographic:]"), basic = pattern("[:Basic_Emoji:]")
+        let scotland = "\u{1F3F4}\u{E0067}\u{E0062}\u{E0073}\u{E0063}\u{E0074}\u{E007F}"
+        let pilot = "\u{1F469}\u{1F3FF}\u{200D}\u{2708}\u{FE0F}"
+        for (text, expected) in [("", false), ("L", false), ("\u{4E02}", true), ("\u{4E02}\u{4E02}", false), ("\u{1F6B2}", false), ("\u{23456}", true)] {
+            #expect(ideographic.contains(text) == expected, "Ideographic \(text)")
+        }
+        for (text, expected) in [("", false), ("L", false), ("\u{4E02}", false), ("\u{1F6B2}", true), ("\u{1F6B2}\u{1F6B2}", false), ("\u{23456}", false),
+                                 ("\u{23F1}", false), ("\u{23F1}\u{FE0F}", true), ("\u{1F43F}", false), ("\u{1F43F}\u{FE0F}", true), ("\u{1F43F}\u{FE0F}\u{FE0F}", false)] {
+            #expect(basic.contains(text) == expected, "Basic_Emoji \(text)")
+        }
+        let keycaps = pattern("[:Emoji_Keycap_Sequence:]"), modified = pattern("[:RGI_Emoji_Modifier_Sequence:]")
+        let flags = pattern("[:RGI_Emoji_Flag_Sequence:]"), tags = pattern("[:RGI_Emoji_Tag_Sequence:]")
+        let combos = pattern("[:RGI_Emoji_ZWJ_Sequence:]"), rgi = pattern("[:RGI_Emoji:]")
+        #expect(!keycaps.contains("4\u{FE0F}") && keycaps.contains("4\u{FE0F}\u{20E3}"))
+        #expect(!flags.contains("\u{1F1E7}") && flags.contains("\u{1F1E7}\u{1F1EA}"))
+        #expect(!tags.contains("\u{1F3F4}") && tags.contains(scotland))
+        #expect(!modified.contains("\u{1F6B4}") && modified.contains("\u{1F6B4}\u{1F3FD}"))
+        #expect(!combos.contains("\u{1F469}\u{1F3FF}\u{200D}") && combos.contains(pilot))
+        for (text, expected) in [("\u{23F1}", false), ("\u{23F1}\u{FE0F}", true), ("\u{1F43F}", false), ("\u{1F43F}\u{FE0F}", true), ("4\u{FE0F}", false),
+                                 ("4\u{FE0F}\u{20E3}", true), ("\u{1F1E7}", false), ("\u{1F1E7}\u{1F1EA}", true), ("\u{1F3F4}", true), (scotland, true),
+                                 ("\u{1F6B4}", true), ("\u{1F6B4}\u{1F3FD}", true), ("\u{1F469}\u{1F3FF}\u{200D}", false), (pilot, true)] {
+            #expect(rgi.contains(text) == expected, "RGI_Emoji \(text)")
+        }
+        var all = basic
+        for other in [keycaps, modified, flags, tags, combos] { all.formUnion(other) }
+        var basicOnlyCodePoints = basic, rgiOnlyCodePoints = rgi
+        basicOnlyCodePoints.removeAllStrings()
+        rgiOnlyCodePoints.removeAllStrings()
+        #expect(basic.count > 1000 && keycaps.count == 12 && modified.count > 600 && flags.count > 250 && tags.count >= 3 && combos.count > 1300)
+        #expect(rgi.count > 3000 && basicOnlyCodePoints.count > 1000 && !basic.multiCodePointStrings.isEmpty)
+        for set in [keycaps, modified, flags, tags, combos] { #expect(set.ranges.isEmpty) }
+        #expect(rgiOnlyCodePoints.count > 1000 && !rgi.multiCodePointStrings.isEmpty)
+        #expect(rgiOnlyCodePoints == basicOnlyCodePoints)
+        #expect(rgi.count == all.count && rgi == all)
+    }
 }
