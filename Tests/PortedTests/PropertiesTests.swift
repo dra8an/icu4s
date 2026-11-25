@@ -9,6 +9,7 @@ import Core
 import UnicodeProperties
 import UnicodeSets
 import Bidi
+import CaseMapping
 @testable import Numbers
 import DataKit
 import TestSupport
@@ -453,5 +454,33 @@ private func propertyPattern(_ text: String) -> UnicodeSet { try! UnicodeSet(pat
         let assigned = propertyPattern("[:Cn:]").complemented()
         #expect(mathBlocks.intersection(assigned) == mathBlocks.intersection(propertyPattern("[:Math:]")))
         #expect(propertyPattern("[:sc=Unknown:]") == propertyPattern("[[:Cn:][:Co:][:Cs:]]"))
+    }
+    /// Every line of CaseFolding.txt (ICU4C's source/data/unidata) against the full case folding, default and Turkic,
+    /// for the code points to U+1FFFF; the ones it does not name fold to themselves. (icu4s has no simple folding of one
+    /// code point, the S lines.)
+    @Test func TestCaseFolding() throws {
+        var common: [UInt32: [UInt32]] = [:], fullOnly: [UInt32: [UInt32]] = [:], turkic: [UInt32: [UInt32]] = [:]
+        let path = LoadedData.checkout + "/experiments/02-icu4c-manifest/work/src/icu4c/source/data/unidata/CaseFolding.txt"
+        for line in try String(contentsOfFile: path, encoding: .utf8).split(separator: "\n") where !line.hasPrefix("#") {
+            let fields = line.split(separator: ";").map { $0.trimmingCharacters(in: .whitespaces) }
+            guard fields.count >= 3, let c = UInt32(fields[0], radix: 16) else { continue }
+            let mapping = fields[2].split(separator: " ").compactMap { UInt32($0, radix: 16) }
+            switch fields[1] {
+            case "C": common[c] = mapping
+            case "F": fullOnly[c] = mapping
+            case "T": turkic[c] = mapping
+            default: break
+            }
+        }
+        #expect(common.count > 1000 && fullOnly.count > 100 && turkic.count == 2)
+        let mapper = full.caseMapData.caseMapper()
+        var wrong: [String] = []
+        for c: UInt32 in 0...0x1FFFF {
+            guard let scalar = Unicode.Scalar(c) else { continue }
+            let expected = fullOnly[c] ?? common[c] ?? [c]
+            if !mapper.fold(String(scalar)).unicodeScalars.map(\.value).elementsEqual(expected) { wrong.append(String(c, radix: 16)) }
+            if !mapper.fold(String(scalar), turkic: true).unicodeScalars.map(\.value).elementsEqual(turkic[c] ?? expected) { wrong.append("T " + String(c, radix: 16)) }
+        }
+        #expect(wrong.isEmpty, "\(wrong.prefix(8))")
     }
 }
