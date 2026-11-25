@@ -174,6 +174,10 @@ occur in ordinary text; ICU4C gives the decomposed form the same key as icu4s. T
 with ICU4C's keys of its boundaries. Not fixed: the run did not change existing modules (Docs/Swift-Foundation-bugs/port-collation/
 Contractions-before-a-Hangul-syllable-2026-11-21.md).
 
+## Collation: Vietnamese strings with a horn, a dot below and a circumflex (found 2026-11-25 by the collation monkey with the seed 5)
+
+O with a horn, a dot below and a circumflex in `vi`: ICU4C gives the precomposed forms (U+1EE2 U+0302, U+01A0 U+0323 U+0302) the primary weight of Ô and the decomposed forms (O U+031B U+0323 U+0302, U+1ECC U+031B U+0302) that of Ơ, though the four are the same text. The library gives all four Ơ, as the UCA's longest match (O + horn) does. ICU4C's bug, not copied (`~/Projects/dra8an/Docs/ICU4C-bugs/collation/Vietnamese-canonical-equivalents-sort-apart.md`). **Decided alone.** 8 lines of 720,000.
+
 ## Collation: text that is not FCD (found 2026-11-25 by the collation monkey)
 
 ICU4C's collators work with normalization off by default (UCOL_NORMALIZATION_MODE): they give canonically equivalent texts
