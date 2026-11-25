@@ -11,7 +11,7 @@ iSCSI and others: mapping, normalization and the prohibited and bidi checks.
 import Core
 import StringPrep
 
-print(try StringPrepRFC3491.tables.profile().prepare("Bücher.EXAMPLE"))   // bücher.example
+print(try StringPrepProfile.nameprep.prepare("Bücher.EXAMPLE"))   // bücher.example
 ```
 
 ### Data

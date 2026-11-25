@@ -5,84 +5,96 @@ import Core
 
 extension StringPrepRFC3491: @unchecked @retroactive Sendable {
     /// The profile of this data (data/sprep/rfc3491.txt of ICU4C).
-    public func profile() -> StringPrepProfile {
+    @usableFromInline
+    package func profile() -> StringPrepProfile {
         StringPrepProfile(profile: profile, unicode32: unicode32, bidi: bidi, canonical: canonical, compat: compat, locales: locales, kind: 38, name: "stringprep/rfc3491")
     }
 }
 
 extension StringPrepRFC3530CS: @unchecked @retroactive Sendable {
     /// The profile of this data (data/sprep/rfc3530cs.txt of ICU4C).
-    public func profile() -> StringPrepProfile {
+    @usableFromInline
+    package func profile() -> StringPrepProfile {
         StringPrepProfile(profile: profile, unicode32: unicode32, bidi: bidi, canonical: canonical, compat: compat, locales: locales, kind: 39, name: "stringprep/rfc3530cs")
     }
 }
 
 extension StringPrepRFC3530CSCI: @unchecked @retroactive Sendable {
     /// The profile of this data (data/sprep/rfc3530csci.txt of ICU4C).
-    public func profile() -> StringPrepProfile {
+    @usableFromInline
+    package func profile() -> StringPrepProfile {
         StringPrepProfile(profile: profile, unicode32: unicode32, bidi: bidi, canonical: canonical, compat: compat, locales: locales, kind: 40, name: "stringprep/rfc3530csci")
     }
 }
 
 extension StringPrepRFC3530MIXP: @unchecked @retroactive Sendable {
     /// The profile of this data (data/sprep/rfc3530mixp.txt of ICU4C).
-    public func profile() -> StringPrepProfile {
+    @usableFromInline
+    package func profile() -> StringPrepProfile {
         StringPrepProfile(profile: profile, unicode32: unicode32, bidi: bidi, canonical: canonical, compat: compat, locales: locales, kind: 41, name: "stringprep/rfc3530mixp")
     }
 }
 
 extension StringPrepRFC3722: @unchecked @retroactive Sendable {
     /// The profile of this data (data/sprep/rfc3722.txt of ICU4C).
-    public func profile() -> StringPrepProfile {
+    @usableFromInline
+    package func profile() -> StringPrepProfile {
         StringPrepProfile(profile: profile, unicode32: unicode32, bidi: bidi, canonical: canonical, compat: compat, locales: locales, kind: 42, name: "stringprep/rfc3722")
     }
 }
 
 extension StringPrepRFC3920NODE: @unchecked @retroactive Sendable {
     /// The profile of this data (data/sprep/rfc3920node.txt of ICU4C).
-    public func profile() -> StringPrepProfile {
+    @usableFromInline
+    package func profile() -> StringPrepProfile {
         StringPrepProfile(profile: profile, unicode32: unicode32, bidi: bidi, canonical: canonical, compat: compat, locales: locales, kind: 43, name: "stringprep/rfc3920node")
     }
 }
 
 extension StringPrepRFC3920RES: @unchecked @retroactive Sendable {
     /// The profile of this data (data/sprep/rfc3920res.txt of ICU4C).
-    public func profile() -> StringPrepProfile {
+    @usableFromInline
+    package func profile() -> StringPrepProfile {
         StringPrepProfile(profile: profile, unicode32: unicode32, bidi: bidi, canonical: canonical, compat: compat, locales: locales, kind: 44, name: "stringprep/rfc3920res")
     }
 }
 
 extension StringPrepRFC4011: @unchecked @retroactive Sendable {
     /// The profile of this data (data/sprep/rfc4011.txt of ICU4C).
-    public func profile() -> StringPrepProfile {
+    @usableFromInline
+    package func profile() -> StringPrepProfile {
         StringPrepProfile(profile: profile, unicode32: unicode32, bidi: bidi, canonical: canonical, compat: compat, locales: locales, kind: 45, name: "stringprep/rfc4011")
     }
 }
 
 extension StringPrepRFC4013: @unchecked @retroactive Sendable {
     /// The profile of this data (data/sprep/rfc4013.txt of ICU4C).
-    public func profile() -> StringPrepProfile {
+    @usableFromInline
+    package func profile() -> StringPrepProfile {
         StringPrepProfile(profile: profile, unicode32: unicode32, bidi: bidi, canonical: canonical, compat: compat, locales: locales, kind: 46, name: "stringprep/rfc4013")
     }
 }
 
 extension StringPrepRFC4505: @unchecked @retroactive Sendable {
     /// The profile of this data (data/sprep/rfc4505.txt of ICU4C).
-    public func profile() -> StringPrepProfile {
+    @usableFromInline
+    package func profile() -> StringPrepProfile {
         StringPrepProfile(profile: profile, unicode32: unicode32, bidi: bidi, canonical: canonical, compat: compat, locales: locales, kind: 47, name: "stringprep/rfc4505")
     }
 }
 
 extension StringPrepRFC4518: @unchecked @retroactive Sendable {
     /// The profile of this data (data/sprep/rfc4518.txt of ICU4C).
-    public func profile() -> StringPrepProfile {
+    @usableFromInline
+    package func profile() -> StringPrepProfile {
         StringPrepProfile(profile: profile, unicode32: unicode32, bidi: bidi, canonical: canonical, compat: compat, locales: locales, kind: 48, name: "stringprep/rfc4518")
     }
 }
 
 extension StringPrepRFC4518CI: @unchecked @retroactive Sendable {
     /// The profile of this data (data/sprep/rfc4518ci.txt of ICU4C).
-    public func profile() -> StringPrepProfile {
+    @usableFromInline
+    package func profile() -> StringPrepProfile {
         StringPrepProfile(profile: profile, unicode32: unicode32, bidi: bidi, canonical: canonical, compat: compat, locales: locales, kind: 49, name: "stringprep/rfc4518ci")
     }
 }

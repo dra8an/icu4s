@@ -53,6 +53,12 @@ converted units, `usage` required); `CalendarNames(for:locale:)`.
 bidi resolver, the case mappers, the spoof checker, the domain name converter, the list formatters, the list genders, and
 the normalizers (`ComposingNormalizer.nfc()` and the others are the API).
 
+**Found after (S1, 2026-11-24):** StringPrep's 12 `profile()` factories (its data types are named `StringPrepRFC3491` and
+so on, which the inventory missed) are `package` too; `StringPrepProfile.nameprep` and the other named profiles are the
+API, and the StringPrep page uses them. And a question: `ConverterSelector(names:excluding:kind:converterNames:tables:)`
+takes the data types as arguments (`ConverterNames.table`, `ConverterTables.table`): one-form initializers without them,
+as `Converter(named:)` has now.
+
 **Public symbols:** 2,742 → 2,622 (`Verification/docs-coverage.txt`; all with a comment).
 
 **Kept public, questions for the user** (not factories: each is a function of its own with no initializer to stand
