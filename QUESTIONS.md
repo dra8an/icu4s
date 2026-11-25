@@ -132,6 +132,18 @@ Decided alone during the run (for the user's review):
 - H2: percent stays in Numbers; the currency information functions stay (decision 186).
 - H1: the locale identifiers, keywords and canonicalization stay in Core (H0 measured 2.2 KB of them never called; every module reads identifiers) — decision 185.
 
+Questions found during S2 (choices for the user, not made alone):
+- UnicodeSet patterns: ICU4C caches the set of each property after its first use (a pattern 12 µs; icu4s 135 µs, as it
+  makes the set from the trie each time). A cache is state shared between threads, with a lock (the Synchronization
+  module's `Mutex`, macOS 15). Wanted?
+- `NumberOptionsFormatter` and `DatePatternFormatter` are large structs: read from a class from outside, they are
+  copied (fixed where they are read, by calling them from methods of the class). Their state as one final class (the
+  rule on types in CLAUDE.md) would end the copies everywhere; a refactor of NumberSkeletons and DatePatterns (about 20
+  fields and 20 places that change a copy each). Do it, in an unattended session?
+- Converters: a conversion holds its machine as an existential (`any FromUnicodeMachine`), boxed for each call: the
+  cost left in the stateful encodings (Big5 with substitutions, ISO-2022-JP 3.4–3.8×). Generic conversions would end it
+  but add code for each machine type (size). Leave as is?
+
 ## Morning summary: the night of 2026-11-23
 
 All of A–G is done, F in part. 19 local commits (none pushed); decisions 168–180 for your review, each in DECISIONS.md.
