@@ -479,8 +479,8 @@ the 2 files do not have the same lines: 1258 only ours, 1258 only theirs
 compared: 322742 (locales: 1000). The same: 322742. Different: 0
 
 ######## normalization
-== normalization: every code point alone, the texts of NormalizationTest.txt and of Verification/normalization-order-texts.txt, in NFC, NFD, NFKC, NFKD, FCD, FCC (the text, the quick check, isNormalized) ==
-texts compared: 1165309. Different: 0
+== normalization: every code point alone, the texts of NormalizationTest.txt, of Verification/normalization-order-texts.txt and 20,000 random ones (Verification/normalization_monkey_texts.py), in NFC, NFD, NFKC, NFKD, FCD, FCC (the text, the quick check, isNormalized) ==
+texts compared: 1183857. Different: 0
 
 ######## segmentation
 == segmentation: grapheme clusters, words, sentences, 24 texts (Verification/segment-texts.txt) ==

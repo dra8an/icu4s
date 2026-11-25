@@ -703,9 +703,11 @@ printf "en\nes\nes-MX\nhe\nde\nja\nar\nen-IN\n" | icu $W/icu_lists Verification/
 normalization() {
 oracle icu_normalize.cpp "$ICUUC"
 {
-echo "== normalization: every code point alone, the texts of NormalizationTest.txt and of Verification/normalization-order-texts.txt, in NFC, NFD, NFKC, NFKD, FCD, FCC (the text, the quick check, isNormalized) =="
+echo "== normalization: every code point alone, the texts of NormalizationTest.txt, of Verification/normalization-order-texts.txt and 20,000 random ones (Verification/normalization_monkey_texts.py), in NFC, NFD, NFKC, NFKD, FCD, FCC (the text, the quick check, isNormalized) =="
 # And texts with marks in and out of canonical order, for FCD and FCC (decision 171).
-{ echo all; { grep -v "^#\|^@" Tests/Golden/NormalizationTest.txt | cut -d';' -f1-5 | tr ';' '\n'; grep -v "^#" Verification/normalization-order-texts.txt; } | grep -v '^$' | sort -u; } > $W/normalize-input.txt
+# And random texts of the pools that composition and canonical order read (Verification/normalization_monkey_texts.py).
+python3 -I -B Verification/normalization_monkey_texts.py 20000 > Verification/normalization-monkey-texts.txt
+{ echo all; { grep -v "^#\|^@" Tests/Golden/NormalizationTest.txt | cut -d';' -f1-5 | tr ';' '\n'; grep -v "^#" Verification/normalization-order-texts.txt; grep -v "^#" Verification/normalization-monkey-texts.txt; } | grep -v '^$' | sort -u; } > $W/normalize-input.txt
 $VERIFY normalize < $W/normalize-input.txt > $W/normalize-swift.txt
 icu $W/icu_normalize < $W/normalize-input.txt > $W/normalize-icu.txt
 echo "texts compared: $(wc -l < $W/normalize-swift.txt | tr -d ' '). Different: $(paste -d'|' $W/normalize-swift.txt $W/normalize-icu.txt | awk -F'|' '$1 != $2' | wc -l | tr -d ' ')"
