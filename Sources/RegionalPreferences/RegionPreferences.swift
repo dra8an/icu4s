@@ -5,6 +5,9 @@
 // A cut of the data has the regions that the configuration of the app lists. With none, the table is empty, and
 // the keyword changes nothing.
 
+import CData
+import Core
+
 package struct RegionPreferences {
     let table: TableReader
     let root: Int?

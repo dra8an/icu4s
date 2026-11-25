@@ -5,6 +5,7 @@
 import Core
 import Plurals
 import Numbers
+import NumberingSystems
 
 /// Writes a number in compact notation: "1.2K", or long "1.2 thousand". The number is rounded as ICU4X and ICU4C do it:
 /// to a whole number of the unit, or to 2 significant digits. ICU4X's CompactDecimalFormatter.

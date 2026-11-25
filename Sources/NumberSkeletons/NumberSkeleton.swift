@@ -4,6 +4,7 @@
 
 import Core
 import Numbers
+import NumberingSystems
 
 extension NumberOptions {
     /// The settings that a number skeleton gives. nil for a skeleton with an error, and for a setting that

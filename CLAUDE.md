@@ -31,7 +31,8 @@ ICU 4 Swift: a modular, pure-Swift ICU. An app ships exactly the data it uses: d
 
 | Path | What |
 |---|---|
-| `Sources/Core` | the core module `Core`: locales, tables, region names, digits and numbering systems, the plural operands and forms, the simple formatter ("{0}") |
+| `Sources/Core` | the core module `Core`: locales, tables, region names, the plural operands and forms, the simple formatter ("{0}") |
+| `Sources/NumberingSystems`, `Sources/RegionalPreferences` | out of Core (decision 185, H1): the digits and numbering systems, and the region preferences (hour cycle, week, calendars); package API only, for the number and date modules |
 | `Sources/DatePatterns` | date formatting with patterns, the pattern generator, time zones, date names, the Gregorian-based calendars (decision 123) |
 | `Sources/Plurals` | the plural rules; on the core only, so that date formatting can use them without the numbers (decision 123) |
 | `Sources/Lists` | lists (decision 124); the new components of the unattended run follow the same layout |

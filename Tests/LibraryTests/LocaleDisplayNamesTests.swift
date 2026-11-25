@@ -12,6 +12,7 @@ import Currencies
 import NumberSkeletons
 import DataKit
 import TestSupport
+@testable import NumberingSystems
 
 @Suite struct LocaleDisplayNamesTests {
     func names(_ locale: String = "en", _ change: (inout DisplayNameOptions) -> Void = { _ in }) -> LocaleNamesFormatter {

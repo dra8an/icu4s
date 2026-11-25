@@ -7,6 +7,7 @@ import CompactNumbers
 import Core
 import Numbers
 import NumberSkeletons
+import NumberingSystems
 
 /// The unit data of a locale.
 package struct UnitData {

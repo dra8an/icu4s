@@ -5,6 +5,7 @@
 import Core
 import Numbers
 import NumberSkeletons
+import NumberingSystems
 
 /// How a range of numbers writes what both ends have (UNumberRangeCollapse of ICU4C): `auto` the unit and the
 /// currency, and an affix of more than one character; `none` nothing; `unit` the unit, the currency and the percent

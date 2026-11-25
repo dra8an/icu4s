@@ -2,6 +2,7 @@
 // A key is a numbering system (0: none), a set and an item (see DataBuild/tables.py).
 
 import CData
+import Core
 
 /// The digits of one numbering system, and the minus sign of the locale for it.
 package struct Digits: Sendable {

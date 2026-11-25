@@ -3,6 +3,8 @@
 
 import CData
 import Core
+import NumberingSystems
+import RegionalPreferences
 
 extension DateFormat: @unchecked @retroactive Sendable {}
 

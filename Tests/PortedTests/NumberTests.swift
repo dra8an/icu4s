@@ -11,6 +11,7 @@ import Testing
 @testable import NumberRanges
 import Units
 import TestSupport
+@testable import NumberingSystems
 
 /// Ranges of numbers against ICU4C (Tests/Golden/ranges-icu4c.txt: the skeletons and pairs of Verification/range-skeletons.txt
 /// and range-pairs.txt, each collapse and identity fallback, in en, de, ar). The comparison of all identifiers is in

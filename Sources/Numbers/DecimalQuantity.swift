@@ -4,6 +4,7 @@
 // and not 0.1, which the binary value of 0.15 (0.1499999...) would give.
 
 import Core
+import NumberingSystems
 
 /// How to round. The names are those of ICU4C.
 public enum RoundingMode: Sendable {

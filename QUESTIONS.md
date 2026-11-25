@@ -23,9 +23,11 @@ The user: "Lets go through last night work and check your decisions and open que
 |---|---|---|---|
 | 11-24 15:54 | start | the ping every 30 min (13 and 43 past), caffeinate, docs server stopped; 1.6 TB free | 920d1e1 |
 | 11-24 | H0 calendars | **the split works:** tried in a /tmp copy, the Gregorian family alone builds with 4 `package` words and imports, no copied code changed; a Gregorian-only app saves 59,888 bytes of file (21%), 52,220 of content. A proposal (a product for the other calendars); question 24c's `ZonedDateTime` default follows from it | a07913f |
-| 11-24 | H0 done | `Verification/benchmarks/separable-code.md`: 31 small apps measured (`Scripts/separable-code.py`); Core keeps 17–24 KB unused in every app (digits and numbering systems 12 KB, region preferences 6.5: H1's cuts); a UTF-8 app ships 248 KB of converters (3 products proposed); `UnitsFormatter` on the lower layer costs about 100 KB more than it needs; root cause found: every protocol conformance is kept whole, even with the measuring flag. All cuts are visible, so proposals | (this) |
+| 11-24 | H0 done | `Verification/benchmarks/separable-code.md`: 31 small apps measured (`Scripts/separable-code.py`); Core keeps 17–24 KB unused in every app (digits and numbering systems 12 KB, region preferences 6.5: H1's cuts); a UTF-8 app ships 248 KB of converters (3 products proposed); `UnitsFormatter` on the lower layer costs about 100 KB more than it needs; root cause found: every protocol conformance is kept whole, even with the measuring flag. All cuts are visible, so proposals | 5499b33 |
+| 11-24 | H1 Core split | `NumberingSystems` and `RegionalPreferences` out of Core (decision 185; package API only, invisible to apps): **−23.2 KB of code in every Unicode app and the reference app** (reference 58.7 → 35.4 KB), −7 to −8 KB in number apps, −2 KB in date apps (31 apps measured); clean builds: reference app content −27,163 bytes (−36%), decimal −7,582, currency −7,579, date +2,090; the locale-identifier cut skipped (2.2 KB, decided alone) | (this) |
 
-Decided alone during the run (for the user's review): none yet.
+Decided alone during the run (for the user's review):
+- H1: the locale identifiers, keywords and canonicalization stay in Core (H0 measured 2.2 KB of them never called; every module reads identifiers) — decision 185.
 
 ## Morning summary: the night of 2026-11-23
 

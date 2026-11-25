@@ -5,6 +5,7 @@ import CData
 import Core
 import Numbers
 import Plurals
+import NumberingSystems
 
 extension CompactNumberFormat: @unchecked @retroactive Sendable {}
 

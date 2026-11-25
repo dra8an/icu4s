@@ -5,6 +5,7 @@
 
 import CData
 import Core
+import NumberingSystems
 
 /// One row of the table of pattern letters: the letter, its field, how it shows the field
 /// (a number is above 0, a name is below 0), and the smallest count of letters for the row.

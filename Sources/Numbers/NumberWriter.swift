@@ -6,6 +6,7 @@
 // (NumberOptionsFormatter, the module NumberSkeletons) writes its text with it. The code of each step is here once.
 
 import Core
+import NumberingSystems
 
 /// What a writer is made for, beside its locale. Not copyable (the rule on types in CLAUDE.md): it is only passed into
 /// the writer's initializer, so the compiler writes no copy code for it.

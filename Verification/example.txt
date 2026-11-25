@@ -47,7 +47,7 @@ es-AR regions: Alemania, Japón, Estados Unidos   [the data is not complete for 
 es-AR date: viernes, 5 de enero de 2024, 10:07:03 a.m. hora estándar de Europa central   [the data is not complete for this locale]
 fr regions: (DE), (JP), (US)   [the data is not complete for this locale, used: und]
 fr date: 2024 M01 5, Fri 10:07:03 GMT+01:00   [the data is not complete for this locale]
-the app: 630520 bytes
+the app: 638456 bytes
 icu-data.manifest.json is what the app needs now.
 exit code: 0
 
@@ -175,7 +175,7 @@ error: Build failed
 -- with the product in the dependencies of the app
 Build complete!
 de date: Freitag, 24. Tevet 5784 AM
-the app: 1058168 bytes
+the app: 1082616 bytes
 
 == 8. An app that takes a time zone at run time ==
 -- with no list of zones
@@ -308,7 +308,7 @@ data: in total         321,909 bytes
 Build complete!
 Asia/Tokyo: 18:07 日本標準時
 America/New_York: 04:07 米国東部標準時
-the app: 895000 bytes
+the app: 902936 bytes
 
 == 9. An app that writes amounts of money ==
 -- the code names the currency .eur
@@ -321,7 +321,7 @@ data: in total          53,212 bytes
 Build complete!
 de money: 1.234,50 €
 de number: 1.234,5
-the app: 1182008 bytes
+the app: 1191448 bytes
 -- the code takes a currency at run time, with no list of currencies
 icu-data.manifest.json: written
   + currency JPY (kind currencies)
@@ -368,7 +368,7 @@ data: units              1,565 bytes (the full table: 3,120,651 bytes). Locales 
 data: in total          54,418 bytes
 Build complete!
 de unit: 120 km/h, 1,5 Meter
-the app: 1427592 bytes
+the app: 1437352 bytes
 -- the code takes a unit at run time, with no list of units
 icu-data.manifest.json: written
   + unit acre (kind units)
@@ -445,7 +445,7 @@ data: names/regions     28,095 bytes (the full table: 1,181,068 bytes). Locales 
 data: in total         122,005 bytes
 Build complete!
 de languages: Englisch, Französisch, Japanisch
-the app: 746232 bytes
+the app: 754168 bytes
 -- the code shows the name of a whole locale: 4 kinds of names
   + kind names/locales
   + kind names/scripts
@@ -456,7 +456,7 @@ data: names/scripts     18,748 bytes (the full table: 426,512 bytes). Locales wi
 data: in total         199,490 bytes
 Build complete!
 de locale: Chinesisch (Traditionell, Taiwan)
-the app: 1026840 bytes
+the app: 1034760 bytes
 
 == 12. An app of the new building blocks (decisions 108, 109, 112): one form of each call, values at run time ==
 -- nothing lists the values that the code takes at run time
@@ -486,7 +486,7 @@ en-IN field set: Sunday, January 5, 2025
 en-IN zoned: 2:37 PM GMT+05:30
 en-IN number: 1,234.50, money: INR 1,234.50
 en-IN unit: 5 parsec   [the data has no unit parsec]
-the app: 2107912 bytes
+the app: 2117768 bytes
 
 == 13. An app that lists a product it does not use (decision 181) ==
 note: the target DemoApp lists the product Collation, and nothing in the app calls into that module: an app keeps all public code of each module it links, used or not; remove it from the target's depe

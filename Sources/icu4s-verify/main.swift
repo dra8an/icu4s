@@ -43,6 +43,7 @@ import DisplayNames
 import LocaleNames
 import Converters
 import TestSupport
+import NumberingSystems
 
 let arguments = Array(CommandLine.arguments.dropFirst())
 let data = LoadedData.full

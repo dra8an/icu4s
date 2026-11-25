@@ -5,6 +5,7 @@
 // against ICU4C's NumberFormatter with the settings that write the same digits (Verification/formatter-cases.txt).
 
 import Core
+import NumberingSystems
 
 /// Writes a number with the symbols and the digits of a locale: "1,234.50", "-0,5". ICU4X's DecimalFormatter.
 public struct DecimalFormatter: Sendable {

@@ -6,6 +6,7 @@
 // A position is a power of 10: 0 is the ones, 2 the hundreds, -2 the hundredths.
 
 import Core
+import NumberingSystems
 
 /// A decimal number with the zeros that it shows.
 public struct DecimalNumber: Sendable, Hashable, CustomStringConvertible, LosslessStringConvertible {

@@ -7,6 +7,7 @@ import Testing
 @testable import CompactNumbers
 @testable import Currencies
 @testable import NumberSkeletons
+@testable import NumberingSystems
 import TestSupport
 
 @Suite struct NumberFormatTests {

@@ -6,6 +6,7 @@ import Testing
 @testable import DatePatterns
 import DataKit
 import TestSupport
+@testable import NumberingSystems
 
 /// Seconds from 1 January 1970 UTC of a date of the Gregorian calendar, for any year.
 func seconds(_ year: Int, _ month: Int, _ day: Int, _ hour: Int = 0, _ minute: Int = 0, _ second: Int = 0) -> Double {

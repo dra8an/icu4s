@@ -6,6 +6,7 @@ import CompactNumbers
 import Currencies
 import Core
 import Numbers
+import NumberingSystems
 
 extension CompactCurrencyFormat: @unchecked @retroactive Sendable {}
 

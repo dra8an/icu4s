@@ -7,6 +7,7 @@ import CData
 import Core
 import Numbers
 import NumberSkeletons
+import NumberingSystems
 
 extension ConversionData {
     struct Preference {

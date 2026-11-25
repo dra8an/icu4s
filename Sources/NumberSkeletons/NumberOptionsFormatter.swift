@@ -9,6 +9,7 @@ import Core
 import Plurals
 import Numbers
 import CompactNumbers
+import NumberingSystems
 
 /// A number formatter with every setting of ICU4C's NumberFormatter (`NumberOptions`), from settings, a number skeleton
 /// ("percent .00") or a DecimalFormat pattern.

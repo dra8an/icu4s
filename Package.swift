@@ -60,8 +60,12 @@ let package = Package(
         .target(name: "CalendarComplex", dependencies: ["CalendarCore", "CalendarSimple"], path: "Sources/CalendarEngines/CalendarComplex"),
         // The library. It has the calendars that are built on the Gregorian calendar.
         .target(name: "Core", dependencies: ["CData"]),
+        // Decision 185 (H1): the digits and numbering systems, and the region preferences, out of Core: an app that
+        // formats no numbers or dates does not carry them (about 19 KB of code; Verification/benchmarks/separable-code.md).
+        .target(name: "NumberingSystems", dependencies: ["Core", "CData"]),
+        .target(name: "RegionalPreferences", dependencies: ["Core", "CData"]),
         // Date formatting with patterns, the pattern generator, time zones, the Gregorian-based calendars (decision 123).
-        .target(name: "DatePatterns", dependencies: ["Core", "CData", "Plurals"]),
+        .target(name: "DatePatterns", dependencies: ["Core", "CData", "Plurals", "NumberingSystems", "RegionalPreferences"]),
         // The plural rules, above the core and below every formatter that chooses a text by the plural form (decision 123).
         .target(name: "Plurals", dependencies: ["Core", "CData"]),
         // Lists: "a, b, and c" (decision 124).
@@ -108,25 +112,25 @@ let package = Package(
         .target(name: "Calendars", dependencies: ["Core", "DatePatterns", "CData", "CalendarCore", "CalendarComplex"]),
         // Number formatting. An app adds this product when it formats numbers; an app that formats only
         // dates does not get this code (the linker keeps all public code of a module that an app links).
-        .target(name: "Numbers", dependencies: ["Core", "CData"]),
+        .target(name: "Numbers", dependencies: ["Core", "CData", "NumberingSystems"]),
         // The parts of number formatting that not every app needs (decision 117): each its own module, on the core of Numbers.
-        .target(name: "CompactNumbers", dependencies: ["Core", "CData", "Numbers", "Plurals"]),
-        .target(name: "Currencies", dependencies: ["Core", "CData", "Numbers", "Plurals"]),
-        .target(name: "NumberSkeletons", dependencies: ["Core", "CData", "Numbers", "CompactNumbers", "Currencies", "Plurals"]),
+        .target(name: "CompactNumbers", dependencies: ["Core", "CData", "Numbers", "Plurals", "NumberingSystems"]),
+        .target(name: "Currencies", dependencies: ["Core", "CData", "Numbers", "Plurals", "NumberingSystems"]),
+        .target(name: "NumberSkeletons", dependencies: ["Core", "CData", "Numbers", "CompactNumbers", "Currencies", "Plurals", "NumberingSystems"]),
         // Numbering systems written by rules ("hant", "armn"): the engine, a product of its own (decision 91). The data of
         // an app refers to it only when the app has such a system.
         .target(name: "RuleNumbers"),
         // Ranges of numbers ("3–5 kg"): a product of its own (decision 74).
-        .target(name: "NumberRanges", dependencies: ["Core", "Numbers", "CompactNumbers", "Currencies", "NumberSkeletons"]),
+        .target(name: "NumberRanges", dependencies: ["Core", "Numbers", "CompactNumbers", "Currencies", "NumberSkeletons", "NumberingSystems"]),
         // Numbers with a unit of measure. A product of its own, as number formatting is.
-        .target(name: "Units", dependencies: ["Core", "Numbers", "CompactNumbers", "NumberSkeletons", "CData"]),
+        .target(name: "Units", dependencies: ["Core", "Numbers", "CompactNumbers", "NumberSkeletons", "CData", "NumberingSystems"]),
         // Units as values, with ICU4C's operations on them (product, reciprocal, prefixes): a product of its own.
         .target(name: "MeasureUnits", dependencies: ["Core", "Units", "CData"]),
-        .target(name: "RelativeDates", dependencies: ["Core", "Numbers", "NumberSkeletons", "CData"]),
+        .target(name: "RelativeDates", dependencies: ["Core", "Numbers", "NumberSkeletons", "CData", "NumberingSystems"]),
         // The relative styles of the date format ("today, 10:30"), and date intervals ("Jan 10 – 20"): products of their
         // own, so that an app that formats only dates does not carry their code.
         .target(name: "RelativeDateStyles", dependencies: ["Core", "DatePatterns", "CData"]),
-        .target(name: "DateIntervals", dependencies: ["Core", "DatePatterns", "CData", "DateTimeFormats", "CalendarCore"]),
+        .target(name: "DateIntervals", dependencies: ["Core", "DatePatterns", "CData", "DateTimeFormats", "CalendarCore", "NumberingSystems"]),
         // The display names of languages, scripts and regions. A product of its own.
         .target(name: "DisplayNames", dependencies: ["Core", "CData"]),
         // The display name of a whole locale, and the reading of a locale identifier. A product of its own: an app
@@ -152,9 +156,9 @@ let package = Package(
         // For tests and for the comparison with ICU4C: the library on a data set that is loaded at run time.
         .target(name: "TestSupport", dependencies: ["Core", "UnicodeNames", "Transliteration", "StringPrep", "MessageFormats", "Genders", "CharsetDetection", "AlphabeticIndexes", "Spoof", "SpoofBidi", "IDNA", "UnicodeSets", "UnicodeProperties", "Bidi", "Collation", "CaseMapping", "Segmentation", "Normalization", "Lists", "DatePatterns", "Calendars", "Dates", "DateTimeFormats", "DateIntervals", "Numbers", "CompactNumbers", "Currencies", "NumberSkeletons", "NumberRanges", "RuleNumbers", "Units", "RelativeDates", "RelativeDateStyles", "DisplayNames", "LocaleNames", "Converters", "DataKit"]),
         // Prints what the library gives, in the form of the ICU4C programs of Verification/oracle.
-        .executableTarget(name: "icu4s-verify", dependencies: ["Core", "UnicodeSetsRegex", "UnicodeNames", "CollationSearch", "Transliteration", "StringPrep", "MessageFormats", "Genders", "CharsetDetection", "AlphabeticIndexes", "Spoof", "SpoofBidi", "IDNA", "UnicodeSets", "UnicodeProperties", "Bidi", "Collation", "CaseMapping", "Segmentation", "Normalization", "Lists", "DatePatterns", "Dates", "DateTimeFormats", "Numbers", "CompactNumbers", "Currencies", "NumberSkeletons", "NumberRanges", "Units", "MeasureUnits", "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters", "TestSupport", "Plurals"]),
+        .executableTarget(name: "icu4s-verify", dependencies: ["Core", "UnicodeSetsRegex", "UnicodeNames", "CollationSearch", "Transliteration", "StringPrep", "MessageFormats", "Genders", "CharsetDetection", "AlphabeticIndexes", "Spoof", "SpoofBidi", "IDNA", "UnicodeSets", "UnicodeProperties", "Bidi", "Collation", "CaseMapping", "Segmentation", "Normalization", "Lists", "DatePatterns", "Dates", "DateTimeFormats", "Numbers", "CompactNumbers", "Currencies", "NumberSkeletons", "NumberRanges", "Units", "MeasureUnits", "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters", "TestSupport", "Plurals", "NumberingSystems"]),
         .testTarget(name: "DataKitTests", dependencies: ["DataKit"]),
-        .testTarget(name: "LibraryTests", dependencies: ["Core", "Collation", "CaseMapping", "Segmentation", "Normalization", "Lists", "DatePatterns", "Dates", "DateTimeFormats", "Numbers", "CompactNumbers", "Currencies", "NumberSkeletons", "NumberRanges", "RuleNumbers", "Units", "MeasureUnits", "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters", "DataKit", "TestSupport", "Plurals"]),
-        .testTarget(name: "PortedTests", dependencies: ["Core", "UnicodeSetsRegex", "UnicodeNames", "Transliteration", "StringPrep", "MessageFormats", "Genders", "CharsetDetection", "AlphabeticIndexes", "Spoof", "SpoofBidi", "IDNA", "UnicodeSets", "UnicodeProperties", "Bidi", "CollationSearch", "Collation", "CaseMapping", "Segmentation", "Normalization", "Lists", "DatePatterns", "Dates", "DateTimeFormats", "Numbers", "CompactNumbers", "Currencies", "NumberSkeletons", "NumberRanges", "RuleNumbers", "Units", "MeasureUnits", "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters", "DataKit", "TestSupport"]),
+        .testTarget(name: "LibraryTests", dependencies: ["Core", "NumberingSystems", "Collation", "CaseMapping", "Segmentation", "Normalization", "Lists", "DatePatterns", "Dates", "DateTimeFormats", "Numbers", "CompactNumbers", "Currencies", "NumberSkeletons", "NumberRanges", "RuleNumbers", "Units", "MeasureUnits", "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters", "DataKit", "TestSupport", "Plurals"]),
+        .testTarget(name: "PortedTests", dependencies: ["NumberingSystems", "Core", "UnicodeSetsRegex", "UnicodeNames", "Transliteration", "StringPrep", "MessageFormats", "Genders", "CharsetDetection", "AlphabeticIndexes", "Spoof", "SpoofBidi", "IDNA", "UnicodeSets", "UnicodeProperties", "Bidi", "CollationSearch", "Collation", "CaseMapping", "Segmentation", "Normalization", "Lists", "DatePatterns", "Dates", "DateTimeFormats", "Numbers", "CompactNumbers", "Currencies", "NumberSkeletons", "NumberRanges", "RuleNumbers", "Units", "MeasureUnits", "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters", "DataKit", "TestSupport"]),
     ]
 )

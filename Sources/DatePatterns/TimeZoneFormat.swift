@@ -3,6 +3,7 @@
 
 import CData
 import Core
+import NumberingSystems
 
 /// The names of zones in one locale.
 struct ZoneNames: Sendable {
