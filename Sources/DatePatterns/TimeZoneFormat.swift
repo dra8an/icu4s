@@ -12,15 +12,36 @@ struct ZoneNames: Sendable {
     let start: Int?
     let strings: StringList?
     let digits: Digits
-    /// The region in the identifier of the locale: "GB" of "en-GB". nil when it has none.
-    let localeRegion: String?
+    /// The locale, in canonical form.
+    let locale: String
 
+    /// `locale`: an identifier in canonical form (the formatter's own).
     init(table: TableReader, locale: String, digits: Digits) {
         self.table = table
-        self.start = LocaleStart(table: table, kind: "zones/names", identifier: locale).start
+        self.locale = locale
+        // LocaleStart's search, for an identifier that is already canonical (the formatter's own): the longest prefix
+        // that the table has, else "und". Here, not in Core, so that only apps with zones carry it; LocaleStart would
+        // parse the identifier again on every call (S2, 2026-11-25).
+        var candidate = locale
+        var start = table.locales.locale(candidate.utf8)
+        while start == nil, let dash = candidate.lastIndex(of: "-") {
+            candidate = String(candidate[..<dash])
+            start = table.locales.locale(candidate.utf8)
+        }
+        if start == nil {
+            candidate = "und"
+            start = table.locales.locale(candidate.utf8)
+        }
+        if Recorder.isOn { Recorder.write("resolve\tzones/names\t\(locale)\t\(candidate)") }
+        self.start = start
         self.strings = table.section != 0 ? StringList(bytes: table.bytes, at: table.section) : nil
         self.digits = digits
-        self.localeRegion = locale.split(separator: "-").dropFirst().first {
+    }
+
+    /// The region in the identifier of the locale: "GB" of "en-GB". nil when it has none. Only the generic names need
+    /// it, so it is found there (S2, 2026-11-25).
+    var localeRegion: String? {
+        locale.split(separator: "-").dropFirst().first {
             ($0.utf8.count == 2 && $0.utf8.allSatisfy { ($0 | 0x20) >= 97 && ($0 | 0x20) <= 122 }) || ($0.utf8.count == 3 && $0.utf8.allSatisfy { $0 >= 48 && $0 <= 57 })
         }.map { $0.uppercased() }
     }
@@ -40,26 +61,57 @@ struct ZoneNames: Sendable {
     /// The identifier of CLDR for an identifier of the tz database: "Asia/Kolkata" is "Asia/Calcutta".
     func canonical(_ identifier: String) -> String { text(15, identifier) ?? identifier }
 
-    /// The metazone of a zone at a point in time: "Europe_Central" for "Europe/Berlin".
-    func metazone(of zone: String, at seconds: Double) -> String? {
+    /// The index of a name in the strings of the table (a zone's identifier), or nil.
+    func index(_ name: String) -> Int? { strings?.index(of: name) }
+
+    /// The index of a metazone ("+" and its name) in the strings, by a binary search on its bytes without making the
+    /// text "+name" (S2, 2026-11-25).
+    func metazoneIndex(_ name: Substring) -> Int? { strings?.index(of: "+" + name) }
+
+    /// The metazone of a zone at a point in time: "Europe_Central" for "Europe/Berlin". `zone`: its index in the strings.
+    func metazone(ofIndex zone: Int, at seconds: Double) -> Substring? {
         guard let periods = text(14, zone) else { return nil }
+        // "name" or "name,from,to" with ";" between, the numbers seconds from 1970 (empty: open). Read byte by byte
+        // (S2, 2026-11-25: split and Double(String) on every call).
         // A period with no start is from 1970, as in ICU4C: before it, a zone has no metazone unless CLDR says so.
         // A period with no end is to the end of the year 9999, as in ICU4C: after it, a zone has no metazone.
-        for period in periods.split(separator: ";") {
-            let parts = period.split(separator: ",", omittingEmptySubsequences: false)
-            let from = parts.count > 1 ? Double(parts[1]) ?? 0 : 0
-            let to = parts.count > 2 ? Double(parts[2]) ?? 253_402_300_740 : 253_402_300_740
-            if seconds >= from && seconds < to { return String(parts[0]) }
+        let bytes = periods.utf8
+        var i = bytes.startIndex
+        while i < bytes.endIndex {
+            let nameStart = i
+            while i < bytes.endIndex, bytes[i] != UInt8(ascii: ","), bytes[i] != UInt8(ascii: ";") { bytes.formIndex(after: &i) }
+            let nameEnd = i
+            var from = 0.0, to = 253_402_300_740.0
+            var field = 0
+            while i < bytes.endIndex, bytes[i] == UInt8(ascii: ","), field < 2 {
+                bytes.formIndex(after: &i)
+                var value = 0, negative = false, any = false
+                if i < bytes.endIndex, bytes[i] == UInt8(ascii: "-") { negative = true; bytes.formIndex(after: &i) }
+                while i < bytes.endIndex, bytes[i] >= 48, bytes[i] <= 57 { value = value * 10 + Int(bytes[i] - 48); any = true; bytes.formIndex(after: &i) }
+                if any { if field == 0 { from = Double(negative ? -value : value) } else { to = Double(negative ? -value : value) } }
+                field += 1
+            }
+            if seconds >= from && seconds < to { return periods[nameStart..<nameEnd] }
+            // To the next period.
+            while i < bytes.endIndex, bytes[i] != UInt8(ascii: ";") { bytes.formIndex(after: &i) }
+            if i < bytes.endIndex { bytes.formIndex(after: &i) }
         }
         return nil
+    }
+
+    /// The metazone of a zone at a point in time: "Europe_Central" for "Europe/Berlin".
+    func metazone(of zone: String, at seconds: Double) -> String? {
+        index(zone).flatMap { metazone(ofIndex: $0, at: seconds) }.map(String.init)
     }
 
     /// A name of a zone at a point in time: its own name, or the name of its metazone.
     /// Type: 0 long generic, 1 long standard, 2 long daylight, 3 short generic, 4 short standard, 5 short daylight.
     func name(of zone: String, type: Int, at seconds: Double) -> String? {
-        if let own = text(2 + type, zone) { return own }
-        guard let metazone = metazone(of: zone, at: seconds) else { return nil }
-        return text(8 + type, "+" + metazone)
+        // The zone's index once, for its own name and its metazones (S2, 2026-11-25).
+        guard let zoneIndex = index(zone) else { return nil }
+        if let own = text(2 + type, zoneIndex) { return own }
+        guard let metazone = metazone(ofIndex: zoneIndex, at: seconds), let metazoneIndex = metazoneIndex(metazone) else { return nil }
+        return text(8 + type, metazoneIndex)
     }
 
     /// The city of a zone: the name that the locale has for it, or else the last part of the identifier.
@@ -159,7 +211,7 @@ struct ZoneNames: Sendable {
     /// The parts of an offset pattern: "+HH:mm" is "+", hours, ":", minutes.
     private enum OffsetPart { case literal(String), hours, minutes, seconds }
 
-    private static func parts(_ pattern: String) -> [OffsetPart] {
+    private static func parts(_ pattern: Substring) -> [OffsetPart] {
         var parts: [OffsetPart] = [], literal = ""
         var last: Character?
         func flush() { if !literal.isEmpty { parts.append(.literal(literal)); literal = "" } }
@@ -189,8 +241,12 @@ struct ZoneNames: Sendable {
         // The offset 0 has a format of its own only when the locale gives one. CLDR 49 has none, and
         // ICU4C 80 then writes "GMT+0" and "GMT+00:00".
         if offset == 0, let zero = text(0, 2) { return zero }
-        let patterns = (text(0, 0) ?? "+HH:mm;-HH:mm").split(separator: ";", omittingEmptySubsequences: false).map(String.init)
-        let pattern = offset < 0 && patterns.count > 1 ? patterns[1] : patterns[0]
+        // The half of "+HH:mm;-HH:mm" for the sign, without splitting it into an array (S2, 2026-11-25).
+        let both = text(0, 0) ?? "+HH:mm;-HH:mm"
+        var pattern = Substring(both)
+        if let semicolon = both.utf8.firstIndex(of: UInt8(ascii: ";")) {
+            pattern = offset < 0 ? both[both.utf8.index(after: semicolon)...] : both[..<semicolon]
+        }
         let value = abs(offset)
         let hours = value / 3600, minutes = value / 60 % 60, seconds = value % 60
         var parts = ZoneNames.parts(pattern)
@@ -214,7 +270,10 @@ struct ZoneNames: Sendable {
             case .seconds: out += digits.text(seconds, minimum: 2)
             }
         }
-        return gmt.split(separator: "{0}", omittingEmptySubsequences: false).joined(separator: out)
+        // "{0}" is the offset (S2, 2026-11-25: a split by a text of 3 characters cost most of the time of a short name).
+        // The simple formatter that the date code already has: CLDR's GMT formats have one "{0}" and no apostrophe,
+        // so its quoting changes nothing.
+        return icuSimpleFormat(gmt, [out])
     }
 
     /// An offset from UTC in the form of ISO 8601: "+0100", "+01:00", "Z". The digits are those of ASCII.

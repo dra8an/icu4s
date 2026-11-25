@@ -173,3 +173,36 @@ Learned on the way (for the next steps):
   rows; code points in an array and Core's one-pass `string(fromScalars:)` were faster everywhere.
 - `Array(repeating:count:)` of a standard element type looks its type up at run time on every call: Core's
   `filledArray(_:count:)` does not.
+
+## Day 2, later (2026-11-25): rows for zone names
+
+New rows `date.zone.{short,long,generic,location}.{en,de,ja}`: the pattern letters z, zzzz, vvvv and VVVV in 8 zones
+(a formatter each, 125 moments each), the same work in `ICU4C/bench.cpp`; the benchmark's data configuration has the
+8 zones. They were the slowest date rows: short 6.1×, long 4.0×, location 4.6×, generic 2.6× ICU4C.
+
+| row | before (ns) | after (ns) | ICU4C bar (ns) | after / bar |
+|---|---|---|---|---|
+| date.zone.short.en | 1870 | 635 | 305 | 2.1 |
+| date.zone.long.en | 1280 | 434 | 316 | 1.4 |
+| date.zone.location.en | 977 | 586 | 211 | 2.8 |
+| date.zone.generic.en | 7858 | 6826 | 2976 | 2.3 |
+
+What changed (`Sources/DatePatterns/TimeZoneFormat.swift`; every output the same: the zones component and the hashes):
+- The names of zones found the start of the locale in their table on every call through LocaleStart, which parses
+  the identifier again: the formatter's identifier is already canonical, so ZoneNames searches the table's list
+  itself (in DatePatterns, not Core: a second initializer of LocaleStart cost 208 bytes in every app).
+- The metazone periods of a zone are read byte by byte, not with split and Double(String) (2.2× for the long names;
+  948 bytes).
+- A zone's index in the strings is found once for its own name and its metazones.
+- The GMT pattern ("GMT{0}") with Core's simple formatter, not a split by "{0}" (a loop of its own cost 2 KB); the
+  half of "+HH:mm;-HH:mm" as a Substring.
+- Size (content): +2.0 KB in an app with zones (`app-size-s2-zone-names-before-head.txt` → `-probe-c.txt`, the form
+  kept); every other app the same. A byte search for "+metazone" without making the text was 5% faster for 624
+  bytes: not kept.
+
+Left: the generic names spend most of their time finding whether the zone changes its offset within 184 days, by
+days (up to 368 offset lookups); ICU4C reads its transitions. A search over the transitions that gives the same
+result as the day steps (also under the final rules of a zone) is the next step.
+Bidi (2.6–2.7×): about 15 allocations a call (43% of the time with reference counting), where ICU4C reuses one
+UBiDi object; the resolver returns an immutable, Sendable result, so reusing buffers would be a change of the API
+(a question for the user).

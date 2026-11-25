@@ -18,6 +18,7 @@
 #include <unicode/brkiter.h>
 #include <unicode/coll.h>
 #include <unicode/datefmt.h>
+#include <unicode/smpdtfmt.h>
 #include <unicode/locid.h>
 #include <unicode/normalizer2.h>
 #include <unicode/numberformatter.h>
@@ -388,6 +389,35 @@ static void dateRows() {
             UnicodeString out; hash.add(made->format(0.0, out));
             return hash.value;
         }, nullptr);
+    }
+}
+
+// The names of time zones in a pattern: z, zzzz, vvvv, VVVV in 8 zones with a formatter each, 125 moments each (as
+// zoneNameRows in Swift).
+static void zoneNameRows() {
+    const char *zones[] = {"Europe/Berlin", "America/New_York", "America/Los_Angeles", "Asia/Kolkata", "Australia/Sydney", "America/Sao_Paulo",
+                           "Africa/Cairo", "America/Indiana/Knox"};
+    std::vector<UDate> moments;
+    for (int i = 0; i < 125; i++) { moments.push_back((631152000.0 + i * 1580123.0) * 1000.0); }
+    const char *forms[][2] = {{"short", "z"}, {"long", "zzzz"}, {"generic", "vvvv"}, {"location", "VVVV"}};
+    for (auto &form : forms) {
+        for (const char *name : {"en", "de", "ja"}) {
+            std::vector<std::unique_ptr<SimpleDateFormat>> formatters;
+            for (const char *zone : zones) {
+                UErrorCode status = U_ZERO_ERROR;
+                formatters.emplace_back(new SimpleDateFormat(UnicodeString(form[1]), Locale(name), status));
+                formatters.back()->adoptTimeZone(TimeZone::createTimeZone(zone));
+            }
+            row(std::string("date.zone.") + form[0] + "." + name, 8 * 125, [&] {
+                Hash hash;
+                for (auto &formatter : formatters) { for (UDate moment : moments) { UnicodeString out; hash.add(formatter->format(moment, out)); } }
+                return hash.value;
+            }, [&] {
+                uint64_t sum = 0;
+                for (auto &formatter : formatters) { for (UDate moment : moments) { UnicodeString out; sum += formatter->format(moment, out).length(); } }
+                return sum;
+            });
+        }
     }
 }
 
@@ -1039,6 +1069,7 @@ int main(int argc, char **argv) {
     caseRows(folder);
     numberRows();
     dateRows();
+    zoneNameRows();
     bidiRows(folder);
     propertyRows(folder);
     nameRows(folder);

@@ -134,3 +134,23 @@ func unitIdentifierRows() {
         return hash.value
     }
 }
+
+/// The names of time zones in a pattern (S2, 2026-11-25): the specific short and long names (z, zzzz), the generic long
+/// name (vvvv) and the generic location (VVVV), in 8 zones with a formatter each, 125 moments each. The same work as
+/// ICU4C/bench.cpp's rows of the same names.
+let zoneRowZones = ["Europe/Berlin", "America/New_York", "America/Los_Angeles", "Asia/Kolkata", "Australia/Sydney", "America/Sao_Paulo",
+                    "Africa/Cairo", "America/Indiana/Knox"]
+
+func zoneNameRows() {
+    let zones = zoneRowZones.map { TimeZoneRules(identifier: $0)! }
+    for (name, pattern) in [("short", "z"), ("long", "zzzz"), ("generic", "vvvv"), ("location", "VVVV")] {
+        for locale in ["en", "de", "ja"] {
+            let formatter = DatePatternFormatter(pattern: pattern, calendar: .gregorian, locale: locale)
+            measure("date.zone.\(name).\(locale)", items: zones.count * 125) {
+                var hash = OutputHash()
+                for zone in zones { for moment in benchMoments.prefix(125) { hash.add(formatter.format(secondsSince1970: moment, in: zone)) } }
+                return hash.value
+            }
+        }
+    }
+}

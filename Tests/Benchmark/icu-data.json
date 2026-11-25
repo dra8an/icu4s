@@ -1,2 +1,2 @@
 {"locales": ["und", "fr", "en", "de", "vi", "el", "ru", "ar", "he", "hi", "th", "ja", "zh", "ko", "sv", "tr", "en-GB"],
- "keys": {"currency": ["EUR"], "unit": ["meter", "kilometer", "foot", "yard", "mile"], "zone": ["Europe/Berlin"], "calendar": ["gregorian", "hebrew", "japanese", "chinese"], "numbering-system": ["hant", "armn", "jpan"]}}
+ "keys": {"currency": ["EUR"], "unit": ["meter", "kilometer", "foot", "yard", "mile"], "zone": ["Europe/Berlin", "America/New_York", "America/Los_Angeles", "Asia/Kolkata", "Australia/Sydney", "America/Sao_Paulo", "Africa/Cairo", "America/Indiana/Knox"], "calendar": ["gregorian", "hebrew", "japanese", "chinese"], "numbering-system": ["hant", "armn", "jpan"]}}

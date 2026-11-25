@@ -313,6 +313,10 @@ compared: 480000 (locales: 1000). The same: 476944. Different: 3056
     locales with a difference: 8. ku-AM 437, ku-AZ 437, ku-GE 437, ku-TM 437, ky-TR 429, sr-RO 327, sr-TR 327, sr-Cyrl-ME 225
     by style: d0t0 381, d0t1 336, d1t0 381, d1t1 336, d2t0 375, d2t1 240, d3t0 375, d3t1 240, t0 360, t1 32
 
+== zone monkey: the 20 forms, all 639 zones, 10 random points in time from 1880 to 2040 (Verification/zone_monkey_instants.py), every 20th identifier (known: decision 93; sh, known-differences.md) ==
+compared: 319500 (locales: 50). The same: 313110. Different: 6390
+    locales with a difference: 1. ku-AZ 6390
+
 == the generic names of a zone (VVVV, v, vvvv): all 639 zones, 3 points in time ==
 compared: 1917000 (locales: 1000). The same: 1902952. Different: 14048
     locales with a difference: 8. ku-AM 1758, ku-AZ 1758, ku-GE 1758, ku-TM 1758, ky-TR 1758, sr-RO 1758, sr-TR 1758, sr-Cyrl-ME 1742
