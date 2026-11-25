@@ -175,3 +175,60 @@ private func set(_ pattern: String) -> UnicodeSet { try! UnicodeSet(pattern: pat
         }
     }
 }
+
+/// More tests of ICU4C's usettest.cpp (the fallback of the run, 2026-11-25), with ICU4C's names and expected values.
+@Suite struct UnicodeSetTestMore {
+    /// ICU4C's expectPairs: the ranges as pairs of first and last code points.
+    private func pairs(_ s: UnicodeSet) -> [UInt32] { s.ranges.flatMap { [$0.lowerBound, $0.upperBound] } }
+
+    @Test func TestPatterns() {
+        func scalars(_ text: String) -> [UInt32] { text.unicodeScalars.map(\.value) }
+        #expect(pairs(set("[[a-m]&[d-z]&[k-y]]")) == scalars("km"))
+        #expect(pairs(set("[[a-z]-[m-y]-[d-r]]")) == scalars("aczz"))
+        #expect(pairs(set("[a\\-z]")) == scalars("--aazz"))
+        #expect(pairs(set("[-az]")) == scalars("--aazz"))
+        #expect(pairs(set("[az-]")) == scalars("--aazz"))
+        var last = set("[[[a-z]-[aeiou]i]]")
+        #expect(pairs(last) == scalars("bdfnptvz"))
+        // The complement (ICU4C's pairs end at U+FFFF, the end of its pairs of UTF-16 units; the set goes on to U+10FFFF).
+        last.complement()
+        #expect(pairs(last) == [0, 0x61, 0x65, 0x65, 0x6F, 0x6F, 0x75, 0x75, 0x7B, 0x10FFFF])
+    }
+
+    /// The pattern of a set with a string, with unprintable characters escaped: no crash.
+    @Test func Testj2268() {
+        var t = UnicodeSet()
+        t.insert("abc")
+        #expect(t.pattern == "[{abc}]")
+    }
+
+    @Test func TestSurrogate() throws {
+        for pattern in ["[abc\\uD800\\uDC00]", "[abc\\U00010000]"] {
+            let s = set(pattern)
+            for c: UInt32 in [0x61, 0x62, 0x63, 0x10000] { #expect(s.contains(c), "\(pattern)") }
+            // The surrogates of the pair, apart, are not in the set.
+            #expect(!s.contains(0xD800) && !s.contains(0xDC00))
+            #expect(s.count == 4)
+            #expect(try UnicodeSet(pattern: s.pattern, properties: source) == s)
+        }
+    }
+
+    /// Ends out of range are pinned to 0...U+10FFFF (with UInt32, a negative start cannot occur: only 0x110000 applies).
+    @Test func TestInvalidCodePoint() {
+        for (start, end, xstart, xend): (UInt32, UInt32, UInt32, UInt32) in [(0, 0x10FFFF, 0, 0x10FFFF), (8, 0x110000, 8, 0x10FFFF)] {
+            #expect(UnicodeSet(start...end).ranges == [xstart...xend])
+            var s = UnicodeSet()
+            s.insert(start...start)
+            s.insert(start...end)
+            #expect(s.ranges == [xstart...xend])
+            var retained = UnicodeSet(0...0x10FFFF)
+            retained.formIntersection(UnicodeSet(start...end))
+            #expect(retained.ranges == [xstart...xend])
+            var removed = UnicodeSet(0...0x10FFFF)
+            removed.remove(start...end)
+            removed.complement()
+            #expect(removed.ranges == [xstart...xend])
+        }
+        #expect(!UnicodeSet(0...0x10FFFF).contains(0x110000))
+    }
+}
