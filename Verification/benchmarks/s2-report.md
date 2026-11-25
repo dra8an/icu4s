@@ -120,16 +120,27 @@ UTF16.self)`). The changes, in the order they were made:
 
 ## What is left
 
-The rows still over 3× ICU4C at 21:38, and why:
+The rows still over 3× ICU4C at 22:42, and why:
 
 - `unicodeset.parse` (10×, 0.135 ms against 0.012 ms): ICU4C caches the set of each property after its first use; icu4s
-  makes it from the property's trie runs every time. A cache would be state shared between threads.
-- IDNA (2.8–4.2×): the Unicode path converts a name to UTF-16, maps, normalizes and checks it in several passes, each
-  with its arrays; ICU4C does it in place in one buffer. A one-pass rewrite of the Unicode path is the next step.
-- `collation.create` (3.5–3.9×): most of it is `canonicalLocale` in Core; the faster form cost 3.5 KB in every app and
-  was dropped (size first).
-- Big5 and ISO-2022-JP encode (3.6–3.9×): every call makes a conversion with its machine in an existential box and the
-  text's UTF-16. A conversion that reads UTF-8 and keeps no box needs a change of the machines' protocol.
+  makes it from the property's trie runs every time. A cache is state shared between threads (a lock): a question for
+  the user, not done alone.
+- IDNA (2.8–4×): the Unicode path converts a name to UTF-16, maps, normalizes and checks it in several passes, each with
+  its arrays; ICU4C does it in place in one buffer. Tried: the normalization on code points without a String (no gain).
+  Done: Punycode's arrays reserved, ASCII names on their bytes.
+- Big5 and ISO-2022-JP encode (3.4–3.8×): every call makes a conversion with its machine in an existential box and the
+  text's UTF-16. A conversion that reads UTF-8 and keeps no box needs a change of the machines' protocol, and code for
+  each machine type (size).
 
-Between 2× and 3×: bidi (2.8–3.0×, the resolution's arrays), StringPrep (2.2–2.9×), NFKC of decomposed Korean (2.9×),
-Russian lower and upper case (2.85×), ISO-2022-JP decode (2.6×), relative time (1.6–2.2×), messages (1.4–2.1×).
+Between 2× and 3×: bidi (2.5–2.7×, the algorithm's passes), Russian and Greek case (2.4–2.7×; the check of the output's
+UTF-8 when the String is made is a tenth of it, and Swift has no public way around it), NFKC of decomposed Korean
+(2.3×), StringPrep (2.1–2.6×), ISO-2022-JP decode (2.6×).
+
+Learned on the way (for the next steps):
+
+- A large struct stored in a class (NumberOptionsFormatter, DatePatternFormatter) is copied when it is read from
+  outside the class; called from a method of the class, it is used in place.
+- Strings built one scalar at a time (`String.UnicodeScalarView.append`) or from arrays of UTF-16 cost most of several
+  rows; code points in an array and Core's one-pass `string(fromScalars:)` were faster everywhere.
+- `Array(repeating:count:)` of a standard element type looks its type up at run time on every call: Core's
+  `filledArray(_:count:)` does not.
