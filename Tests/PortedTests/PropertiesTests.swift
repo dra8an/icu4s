@@ -3,6 +3,7 @@
 // part), and known values (ucdtest.cpp, cucdtst.c in part). Every property of every code point is compared with ICU4C
 // by Scripts/verify-icu4c.sh properties.
 
+import Foundation
 import Testing
 import Core
 import UnicodeProperties
@@ -312,5 +313,31 @@ private let names: PropertyNames = {
             if scripts.count != 1 || scripts[0].rawValue != Int32(sc.value(c)) { expected.insert(c...c) }
         }
         #expect(own == expected)
+    }
+    /// The binary properties of DerivedCoreProperties.txt and DerivedNormalizationProps.txt (ICU4C's source/data/unidata)
+    /// against the property sets, for every code point.
+    @Test func TestAdditionalProperties() throws {
+        let kinds = ["Math": "Math", "Alphabetic": "Alpha", "Lowercase": "Lower", "Uppercase": "Upper", "ID_Start": "IDS", "ID_Continue": "IDC",
+                     "XID_Start": "XIDS", "XID_Continue": "XIDC", "Default_Ignorable_Code_Point": "DI", "Full_Composition_Exclusion": "Comp_Ex",
+                     "Grapheme_Extend": "Gr_Ext", "Grapheme_Link": "Gr_Link", "Grapheme_Base": "Gr_Base", "Cased": "Cased", "Case_Ignorable": "CI",
+                     "Changes_When_Lowercased": "CWL", "Changes_When_Uppercased": "CWU", "Changes_When_Titlecased": "CWT",
+                     "Changes_When_Casefolded": "CWCF", "Changes_When_Casemapped": "CWCM", "Changes_When_NFKC_Casefolded": "CWKCF"]
+        var derived: [String: UnicodeSet] = [:]
+        let folder = LoadedData.checkout + "/experiments/02-icu4c-manifest/work/src/icu4c/source/data/unidata/"
+        for file in ["DerivedCoreProperties.txt", "DerivedNormalizationProps.txt"] {
+            for line in try String(contentsOfFile: folder + file, encoding: .utf8).split(separator: "\n") {
+                let content = line.split(separator: "#", maxSplits: 1, omittingEmptySubsequences: false)[0]
+                let fields = content.split(separator: ";").map { $0.trimmingCharacters(in: .whitespaces) }
+                guard fields.count >= 2, kinds[fields[1]] != nil else { continue }
+                let ends = fields[0].components(separatedBy: "..").compactMap { UInt32($0, radix: 16) }
+                guard let first = ends.first else { continue }
+                derived[fields[1], default: UnicodeSet()].insert(first...(ends.last ?? first))
+            }
+        }
+        #expect(derived.count == kinds.count)
+        for (name, kindName) in kinds {
+            let fromFile = derived[name] ?? UnicodeSet()
+            #expect(set("properties/" + kindName).ranges == fromFile.ranges, "\(name)")
+        }
     }
 }
