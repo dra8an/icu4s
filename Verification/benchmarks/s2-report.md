@@ -1,6 +1,6 @@
 # S2: speed at ICU4C's level, day 1 (2026-11-24)
 
-The state at 21:38 (commit c94b1d1 and the ISO-2022 setup class). The run summary atop QUESTIONS.md has a row for each step.
+The state at 21:38 (commit c94b1d1 and the ISO-2022 setup class); the night row at 22:42 (commit 87dc261), after the steps of the evening (collators, segmentation, date intervals, relative time, ranges, character names, spoof, lists, affixes; see the run summary). The run summary atop QUESTIONS.md has a row for each step.
 
 The speed work of the unattended run (QUESTIONS.md, Overnight list, S2; the user: "we need benchmarks for everything.
 Your big big overnight and maybe even multiple day task will be to get those benchmarks on ICU4C levels"). The method is
@@ -15,6 +15,7 @@ agree with ICU4C's, the tests pass, and the full `Scripts/verify-icu4c.sh` gives
 | S1 baseline (17:05) | 227 | 1.93 | 111 | 74 | 38 | 61 |
 | S2 midday (19:56) | 227 | 1.35 | 56 | 28 | 0 | 77 |
 | S2 evening (21:38) | 245 | 1.15 | 40 | 13 | 1 | 103 |
+| S2 night (22:42) | 245 | 1.00 | 26 | 9 | 1 | 123 |
 
 By component (the median ratio of its rows to ICU4C; a ratio below 1 is faster than ICU4C):
 
