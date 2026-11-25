@@ -73,4 +73,139 @@ private func run(_ fields: [String], _ locale: String) -> String {
         #expect(try format.format([.double(1273)]) == "There are 1,273 files.")
         #expect(throws: MessageFormatError.self) { _ = try full.messageFormatData.messageFormat("{0, plural, one {a}}", inLocaleIdentifier: "en", calendars: allCalendars, fallback: allCalendars[0], offsetFromUTC: 0) }
     }
+    // ---------------------------------------------------------------- tmsgfmt.cpp (fallback of the run, 2026-11-25)
+
+    private func message(_ pattern: String, _ locale: String = "en") throws -> MessageFormat {
+        try full.messageFormatData.messageFormat(pattern, inLocaleIdentifier: locale, calendars: allCalendars, fallback: allCalendars[0], offsetFromUTC: 0)
+    }
+
+    /// testBug1 checks ChoiceFormat alone, which icu4s does not have; the same limits in a choice argument.
+    @Test func testBug1() throws {
+        let format = try message("{0,choice,0.0#0.0<=Arg<1.0|1.0#1.0<=Arg<2.0|2.0#2.0<-Arg}")
+        #expect(try format.format([.int(1)]) == "1.0<=Arg<2.0")
+    }
+
+    @Test func sample() throws {
+        #expect(try message("There are {0} files on {1}").format([.string("abc"), .string("def")]) == "There are abc files on def")
+    }
+
+    @Test func testSimpleFormat() throws {
+        let format = try message("The disk \"{1}\" contains {0} file(s).")
+        #expect(try format.format([.int(0), .string("MyDisk")]) == "The disk \"MyDisk\" contains 0 file(s).")
+        #expect(try format.format([.int(1), .string("MyDisk")]) == "The disk \"MyDisk\" contains 1 file(s).")
+        #expect(try format.format([.int(12), .string("MyDisk")]) == "The disk \"MyDisk\" contains 12 file(s).")
+    }
+
+    @Test func testApostropheInPluralAndSelect() throws {
+        let format = try message("abc_{0,plural,other{#'#'#'{'#''}}_def_{1,select,other{sel'}'ect''}}_xyz")
+        #expect(try format.format([.int(3), .string("x")]) == "abc_3#3{3'_def_sel}ect'_xyz")
+    }
+
+    @Test func TestTrimArgumentName() throws {
+        #expect(try message("a { 0 , number , '#,#'#.0 } z").format([.int(2)]) == "a  #,#2.0  z")
+        #expect(try message("x { _oOo_ , number , integer } y").format(named: ["_oOo_": .int(3)]) == "x 3 y")
+    }
+
+    @Test func TestSelectOrdinal() throws {
+        let format = try message("{0,plural,one{1 file}other{# files}}, {0,selectordinal,one{#st file}two{#nd file}few{#rd file}other{#th file}}")
+        #expect(try format.format([.int(21)]) == "21 files, 21st file")
+        #expect(try format.format([.int(2)]) == "2 files, 2nd file")
+        #expect(try format.format([.int(1)]) == "1 file, 1st file")
+        #expect(try format.format([.int(3)]) == "3 files, 3rd file")
+    }
+
+    @Test func TestDecimals() throws {
+        let m = try message("{0,plural,one{one meter}other{# meters}}")
+        #expect(try m.format([.int(1)]) == "one meter")
+        #expect(try m.format([.double(1.5)]) == "1.5 meters")
+        let m0 = try message("{0,plural,one{one meter}other{{0} meters}}")
+        #expect(try m0.format([.int(1)]) == "one meter")
+        #expect(try m0.format([.double(1.5)]) == "1.5 meters")
+        let m1 = try message("{0,plural,offset:1 one{another meter}other{{0,number,00.#} meters}}")
+        #expect(try m1.format([.int(1)]) == "01 meters")
+        #expect(try m1.format([.int(2)]) == "another meter")
+        #expect(try m1.format([.double(2.5)]) == "02.5 meters")
+        let m2 = try message("{0,plural,offset:1 one{another meter}other{{0,number,0.0} meters}}")
+        #expect(try m2.format([.int(1)]) == "1.0 meters")
+        #expect(try m2.format([.int(2)]) == "2.0 meters")
+        #expect(try m2.format([.double(2.5)]) == "2.5 meters")
+    }
+
+    @Test func TestArgIsPrefixOfAnother() throws {
+        let mf1 = try message("{0,select,a{A}ab{AB}abc{ABC}other{?}}")
+        #expect(try mf1.format([.string("a")]) == "A")
+        #expect(try mf1.format([.string("ab")]) == "AB")
+        #expect(try mf1.format([.string("abc")]) == "ABC")
+        let named: [String: MessageArgument] = ["a": .string("A"), "aa": .string("AB"), "aaa": .string("ABC")]
+        #expect(try message("{a} {aa} {aaa}").format(named: named) == "A AB ABC")
+        #expect(try message("{aa} {aaa}").format(named: ["aa": .string("AB"), "aaa": .string("ABC")]) == "AB ABC")
+    }
+
+    @Test func testMsgFormatPlural() throws {
+        let t1 = try message("{0, plural, one{C''est # fichier} other{Ce sont # fichiers}} dans la liste.", "fr")
+        let t2 = try message("{argument, plural, one{C''est # fichier} other {Ce sont # fichiers}} dans la liste.", "fr")
+        #expect(try t1.format([.int(0)]) == "C'est 0 fichier dans la liste.")
+        #expect(try t2.format(named: ["argument": .int(0)]) == "C'est 0 fichier dans la liste.")
+        let t3 = try message("There {0, plural, one{is # zavod}few{are {0, number,###.0} zavoda} other{are # zavodov}} in the directory.", "uk")
+        let t4 = try message("There {argument, plural, one{is # zavod}few{are {argument, number,###.0} zavoda} other{are #zavodov}} in the directory.", "uk")
+        #expect(try t3.format([.int(4)]) == "There are 4,0 zavoda in the directory.")
+        #expect(try t4.format(named: ["argument": .int(4)]) == "There are 4,0 zavoda in the directory.")
+        // Nested formats.
+        let t5 = try message("{0, plural, one {{0, number,C''est #,##0.0# fichier}} other {Ce sont # fichiers}} dans la liste.", "fr")
+        #expect(try t5.format([.int(0)]) == "C'est 0,0 fichier dans la liste.")
+    }
+
+    @Test func testMsgFormatSelect() throws {
+        func check(_ pattern: String, _ locale: String, _ cases: [([MessageArgument], String)]) throws {
+            let format = try message(pattern, locale)
+            for (arguments, expected) in cases {
+                let made = try format.format(arguments)
+                #expect(made.unicodeScalars.elementsEqual(expected.unicodeScalars), "\(pattern): \(made)")
+            }
+        }
+        func s(_ text: String) -> MessageArgument { .string(text) }
+        try check("{0} est {1, select, female {all\u{E9}e} other {all\u{E9}}} \u{E0} Paris.", "fr", [
+            ([s("Kirti"), s("female")], "Kirti est all\u{E9}e \u{E0} Paris."),
+            ([s("Victor"), s("other")], "Victor est all\u{E9} \u{E0} Paris."),
+            ([s("Ash"), s("unknown")], "Ash est all\u{E9} \u{E0} Paris.")])
+        try check("{0} est {1, select, female {all\u{E9}e c''est} other {all\u{E9} c''est}} \u{E0} Paris.", "fr", [
+            ([s("Kirti"), s("female")], "Kirti est all\u{E9}e c'est \u{E0} Paris."),
+            ([s("Victor"), s("other")], "Victor est all\u{E9} c'est \u{E0} Paris."),
+            ([s("Ash"), s("male")], "Ash est all\u{E9} c'est \u{E0} Paris.")])
+        try check("{0, select , male {MALE FR company} female {FEMALE FR company} other {FR otherValue}} published new books.", "en", [
+            ([s("female")], "FEMALE FR company published new books."),
+            ([s("other")], "FR otherValue published new books."),
+            ([s("male")], "MALE FR company published new books.")])
+        try check("{0} est {1, select, female {{2,number,integer} all\u{E9}e} other {all\u{E9}}} \u{E0} Paris.", "fr", [
+            ([s("Kirti"), s("female"), .int(6)], "Kirti est 6 all\u{E9}e \u{E0} Paris."),
+            ([s("Kirti"), s("female"), .double(100.100)], "Kirti est 100 all\u{E9}e \u{E0} Paris."),
+            ([s("Kirti"), s("other"), .int(6)], "Kirti est all\u{E9} \u{E0} Paris.")])
+        try check("{0} {1, plural, one {est {2, select, female {all\u{E9}e} other {all\u{E9}}}} other {sont {2, select, female {all\u{E9}es} other {all\u{E9}s}}}} \u{E0} Paris.", "fr", [
+            ([s("Kirti"), .int(6), s("female")], "Kirti sont all\u{E9}es \u{E0} Paris."),
+            ([s("Kirti"), .int(1), s("female")], "Kirti est all\u{E9}e \u{E0} Paris."),
+            ([s("Ash"), .int(1), s("other")], "Ash est all\u{E9} \u{E0} Paris."),
+            ([s("Ash"), .int(5), s("other")], "Ash sont all\u{E9}s \u{E0} Paris.")])
+        let t6 = "{0} und {1, select, female {{2, plural, one {{3, select, female {ihre Freundin} other {ihr Freund}} } other {ihre {2, number, integer} {3, select, female {Freundinnen} other {Freunde}} } }} other{{2, plural, one {{3, select, female {seine Freundin} other {sein Freund}}} other {seine {2, number, integer} {3, select, female {Freundinnen} other {Freunde}}}}} } gingen nach Paris."
+        let t6Cases: [(String, Int, String, String)] = [
+            ("other", 1, "other", "Kirti und sein Freund gingen nach Paris."),
+            ("other", 6, "other", "Kirti und seine 6 Freunde gingen nach Paris."),
+            ("other", 1, "female", "Kirti und seine Freundin gingen nach Paris."),
+            ("other", 3, "female", "Kirti und seine 3 Freundinnen gingen nach Paris."),
+            ("female", 1, "female", "Kirti und ihre Freundin  gingen nach Paris."),
+            ("female", 5, "female", "Kirti und ihre 5 Freundinnen  gingen nach Paris."),
+            ("female", 1, "other", "Kirti und ihr Freund  gingen nach Paris."),
+            ("female", 5, "other", "Kirti und ihre 5 Freunde  gingen nach Paris."),
+            ("mixed", 1, "mixed", "Kirti und sein Freund gingen nach Paris."),
+            ("mixed", 1, "other", "Kirti und sein Freund gingen nach Paris."),
+            ("female", 1, "mixed", "Kirti und ihr Freund  gingen nach Paris."),
+            ("mixed", 5, "mixed", "Kirti und seine 5 Freunde gingen nach Paris."),
+            ("mixed", 5, "other", "Kirti und seine 5 Freunde gingen nach Paris."),
+            ("female", 5, "mixed", "Kirti und ihre 5 Freunde  gingen nach Paris.")]
+        try check(t6, "de", t6Cases.map { ([s("Kirti"), s($0.0), .int($0.1), s($0.2)], $0.3) })
+    }
+
+    /// U_PATTERN_SYNTAX_ERROR in ICU4C: an argument number that is too large.
+    @Test func TestNumberOverflow() throws {
+        #expect(throws: MessageFormatError.self) { _ = try message("{90000000000}") }
+    }
 }
