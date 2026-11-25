@@ -93,6 +93,13 @@ The kinds `names/languages`, `names/scripts`, `names/regions` and `names/locales
 
 `Scripts/verify-icu4c.sh` compares 2,726 items (the name of each of the 960 locales and of 200 identifiers with special parts or unusual forms, of each language, script, region, variant, key and key value that English has a name for, and codes with no name) with 8 settings, and 2,428 items of the older functions (`uloc_getDisplayName` and its parts), in the 960 locales: 23,258,880 names. 36 differ, all in `sr-Cyrl-ME`: the name of a currency in the name of a locale ("en-u-cu-usd") is Latin in ICU4C and Cyrillic here, the difference of the currency data that section "Number formatting" describes.
 
+**Dialect names of a locale with a script and a region** (from 2026-11-24, group D point 50b; the user: "yes, fix it in
+icu4s overnight"): with `dialectNames`, icu4s gives the name of language and script when there is none of all 3 parts,
+as CLDR and ICU4J ("zh-Hant-TW": "Traditional Chinese (Taiwan)"); ICU4C 80 looks only for the name of all 3 parts
+("Chinese (Traditional, Taiwan)"), because `LocaleDisplayNamesImpl::localeDisplayName` does not empty its buffer
+between the lookups (Docs/ICU4C-bugs/display-names/Dialect-names-buffer-not-cleared.md). 30,236 names of the comparison
+differ only in this (26 identifiers, the 2 dialect settings, in 765 locales; 44 of them in sr-Cyrl-ME).
+
 A code of 3 letters in an identifier ("eng-USA") becomes the code of 2 letters by CLDR's aliases; ICU4C has 2 older lists in its code. 2 languages and 52 regions differ (decision 51); `Verification/three_letter_codes.py` prints them. These codes are not in the comparison above.
 
 One thing is the same as ICU4C 80 and not as CLDR describes it: with dialect names, a locale with a script and a region gets a dialect name only for all 3 parts (decision 50).

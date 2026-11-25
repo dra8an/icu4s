@@ -33,8 +33,9 @@ import TestSupport
     @Test func dialectNamesAndShortNames() {
         let dialect = names { $0.dialectNames = true }
         #expect(dialect.localeDisplayName("en-GB") == "British English" && dialect.localeDisplayName("es-419") == "Latin American Spanish")
-        // As ICU4C 80: with a script and a region, only a name for all 3 parts counts.
-        #expect(dialect.localeDisplayName("zh-Hant-TW") == "Chinese (Traditional, Taiwan)")
+        // As CLDR and ICU4J, not ICU4C 80 (the user, 2026-11-24, group D point 50b): with a script and a region, the name
+        // of language and script counts when there is none of all 3 parts.
+        #expect(dialect.localeDisplayName("zh-Hant-TW") == "Traditional Chinese (Taiwan)")
         let short = names { $0.shortNames = true }
         #expect(short.localeDisplayName("en-GB") == "English (UK)" && short.localeDisplayName("en-US") == "English (US)")
         #expect(short.regionDisplayName("US") == "US" && names().regionDisplayName("US") == "United States")
@@ -147,6 +148,7 @@ import TestSupport
     @Test func againstICU4C() {
         var sets: [String: LocaleNamesFormatter] = [:]
         var same = 0, different: [String] = []
+        var dialectDiffers = 0
         for line in golden("locale-names-icu4c.txt") {
             let fields = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
             let key = fields[0] + "\t" + fields[1]
@@ -187,9 +189,17 @@ import TestSupport
             case "key": text = names.keyDisplayName(item[1])
             default: text = names.keyValueDisplayName(key: item[1], value: item[2])
             }
-            if (text ?? "NULL") == fields[3] { same += 1 } else if different.count < 5 { different.append("\(line): \(text ?? "NULL")") }
+            // The known difference (group D point 50b): ICU4C's dialect name of a locale with a script and a region
+            // ("Chinese (Traditional, Taiwan)"; icu4s: "Traditional Chinese (Taiwan)").
+            let subtags = item.count > 1 ? item[1].split(whereSeparator: { $0 == "_" || $0 == "-" }) : []
+            let dialectWithScriptAndRegion = fields[1].hasPrefix("dialect") && item[0] == "locale" && subtags.count >= 3
+                && subtags[1].count == 4 && subtags[1].allSatisfy(\.isLetter)
+            if (text ?? "NULL") == fields[3] { same += 1 }
+            else if dialectWithScriptAndRegion { dialectDiffers += 1 }
+            else if different.count < 5 { different.append("\(line): \(text ?? "NULL")") }
         }
-        #expect(different == [] && same == 45_795)
+        #expect(different == [])
+        #expect(same + dialectDiffers == 45_795, "\(same) + \(dialectDiffers)")
     }
 }
 

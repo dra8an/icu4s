@@ -123,13 +123,14 @@ public struct LocaleNamesFormatter: Sendable {
         var hasScript = !parts.script.isEmpty, hasRegion = !parts.region.isEmpty
         var result: String?
         if options.dialectNames {
-            // As ICU4C 80: for a locale with a script and a region, only the name of all 3 parts is looked for
-            // (its code does not empty the text of the first key before it makes the next ones).
-            if hasScript && hasRegion {
-                if let found = localeIdName(language + "_" + parts.script + "_" + parts.region, substitute: false) {
-                    result = found
-                    (hasScript, hasRegion) = (false, false)
-                }
+            // The name of language, script and region; else of language and script; else of language and region:
+            // the first that has one, as CLDR and ICU4J ("zh-Hant-TW": "Traditional Chinese (Taiwan)"). Not as ICU4C 80,
+            // which for a locale with a script and a region looks only for the name of all 3 parts (its code does not
+            // empty the text of the first key before it makes the next ones): the user, 2026-11-24, group D point 50b,
+            // "yes, fix it in icu4s overnight" (Docs/ICU4C-bugs/display-names/Dialect-names-buffer-not-cleared.md).
+            if hasScript && hasRegion, let found = localeIdName(language + "_" + parts.script + "_" + parts.region, substitute: false) {
+                result = found
+                (hasScript, hasRegion) = (false, false)
             } else if hasScript, let found = localeIdName(language + "_" + parts.script, substitute: false) {
                 result = found
                 hasScript = false

@@ -395,8 +395,8 @@ names/regions: compared 256961 values. The same: 256959. Different: 2 {'only ICU
 names/locales: compared 150783 values. The same: 150783. Different: 0 
 
 == display names: 2726 items with 8 settings, 2428 items of the older functions ==
-compared: 24228000 (locales: 1000). The same: 24081483. Different: 146517
-    locales with a difference: 8. ku-AM 22498, ku-AZ 22498, ku-GE 22498, ku-TM 22498, sr-RO 19494, sr-TR 19494, ky-TR 17501, sr-Cyrl-ME 36
+compared: 24228000 (locales: 1000). The same: 24051247. Different: 176753
+    locales with a difference: 765. ku-AM 22498, ku-AZ 22498, ku-GE 22498, ku-TM 22498, sr-RO 19494, sr-TR 19494, ky-TR 17501, sr-Cyrl-ME 80, en 50, en-001 50, en-150 50, en-AE 50, en-AG 50, en-AI 50, en-AS 50, en-AT 50, en-AU 50, en-BB 50, en-BE 50, en-BI 50, en-BM 50, en-BS 50, en-BW 50, en-BZ 50,
     by style: key calendar 52, key cf 56, key colAlternate 56, key colBackwards 56, key colCaseFirst 56, key colCaseLevel 56, key colNormalization 56, key colNumeric 56, key colReorder 56, key colStrength 56, key collation 56, key currency 52, key d0 56, key dx 56, key em 56, key fw 56, key h0 56, k
 codes of 3 letters, languages: ICU4C 182, the pack 183. The same: 181. Different: 2
     only ICU4C: 
