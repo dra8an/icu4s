@@ -58,12 +58,18 @@ enum CS {
 }
 
 /// What an ISO-2022 converter is: its kind, its version, and the tables of its character sets by ICU4C's numbers.
-struct ISO2022Setup: Sendable {
+/// What an ISO-2022 converter reads and never changes: a final class, so that each machine holds one reference (S2,
+/// 2026-11-24: a struct with a string and the tables, copied into every machine).
+final class ISO2022Setup: Sendable {
     enum Kind: Sendable { case jp, kr, cn }
     let kind: Kind, version: Int, name: String
     let tables: CharsetTables
     /// ISO-2022-KR: the converter of its bytes (ibm-949, or for version 1 icu-internal-25546).
     let korean: MBCSTable?
+
+    init(kind: Kind, version: Int, name: String, tables: CharsetTables, korean: MBCSTable?) {
+        (self.kind, self.version, self.name, self.tables, self.korean) = (kind, version, name, tables, korean)
+    }
 
     /// The canonical names of the tables that an ISO-2022 converter reads (also for the tool, which cuts them).
     static func tableNames(_ kind: Kind, _ version: Int) -> [Int: String] {

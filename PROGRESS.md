@@ -465,6 +465,9 @@ them and each part is checked against ICU4C's output.
   (`Verification/public-api-h3.md`).
 - [x] S0, S1 (2026-11-24). `Tests/Benchmark/method.md`; the benchmark package, 227 rows, the baseline
   `Verification/benchmarks/speed-icu4c.txt`; the data tool's calendar cut fixed on the way (decision 188).
+- [ ] S2 (from 2026-11-24, until the user returns). Speed at ICU4C's level, component by component, outputs unchanged
+  (each step a row of QUESTIONS.md's run summary and a commit; `Verification/benchmarks/s2-report.md`). Day 1: median
+  ratio 1.93 → 1.15, rows over 3× 74 → 13, at or below ICU4C 61 → 103 of 245; every full verify the same.
 - [x] H2 (2026-11-24, decision 186). `ScientificFormatter.format` emitted into its caller: −1.3 KB in number apps; the rest
   of H2's list measured and left, with the reasons.
 - [x] B4 (closed 2026-11-24, question 23, into H0 of the overnight list: the premise is gone, Units is built on the lower layer throughout; H0 measures whether UnitsFormatter can be built on the core writer). The lower layer (265 KB) and units (436 KB) grew. Found (2026-11-20): each module emits its own copies of the same specializations of the standard library (33 functions, 16 KB in the skeleton app: splitting strings, growing arrays, sets of strings), which one module shared, and the interfaces between the engine and the modules add about 8.5 KB (protocol witnesses, closures). Units depends on NumberSkeletons only for the precision skeletons of the unit preferences. Waiting for the user: accept, or move the skeleton parser into the core.

@@ -1,0 +1,134 @@
+# S2: speed at ICU4C's level, day 1 (2026-11-24)
+
+The state at 21:38 (commit c94b1d1 and the ISO-2022 setup class). The run summary atop QUESTIONS.md has a row for each step.
+
+The speed work of the unattended run (QUESTIONS.md, Overnight list, S2; the user: "we need benchmarks for everything.
+Your big big overnight and maybe even multiple day task will be to get those benchmarks on ICU4C levels"). The method is
+`Tests/Benchmark/method.md`: the same work and inputs on both sides, the bar ICU4C as a Swift app calls it. The rows are
+in `speed-icu4c.txt` (rerun with `bash Tests/Benchmark/run.sh`). Every change keeps the outputs: the hashes of all rows
+agree with ICU4C's, the tests pass, and the full `Scripts/verify-icu4c.sh` gives the committed results.
+
+## The numbers
+
+| | Rows | Median ratio | Over 2× | Over 3× | Over 5× | At or below 1× |
+|---|---:|---:|---:|---:|---:|---:|
+| S1 baseline (17:05) | 227 | 1.93 | 111 | 74 | 38 | 61 |
+| S2 midday (19:56) | 227 | 1.35 | 56 | 28 | 0 | 77 |
+| S2 evening (21:38) | 245 | 1.15 | 40 | 13 | 1 | 103 |
+
+By component (the median ratio of its rows to ICU4C; a ratio below 1 is faster than ICU4C):
+
+| Component | Rows | S1 | 19:56 | 21:38 | Range at 21:38 |
+|---|---:|---:|---:|---:|---|
+| alphaindex | 5 | 1.26 | 1.25 | 1.31 | 0.76–1.94 |
+| bidi | 2 | 6.38 | 3.37 | 2.91 | 2.84–2.98 |
+| case | 10 | 6.86 | 1.92 | 1.83 | 1.10–2.85 |
+| collation | 20 | 1.03 | 1.00 | 1.02 | 0.19–3.87 |
+| converter | 16 | 5.10 | 1.79 | 1.21 | 0.46–3.90 |
+| date | 27 | 1.13 | 1.15 | 1.13 | 0.82–2.41 |
+| detection | 1 | 1.02 | 1.03 | 1.03 | 1.03–1.03 |
+| gender | 4 | 6.52 | 0.15 | 0.15 | 0.15–0.15 |
+| idna | 8 | 5.12 | 3.68 | 3.63 | 2.81–4.18 |
+| list | 8 | 1.23 | 1.21 | 1.14 | 0.85–1.40 |
+| message | 4 | 4.60 | 4.52 | 2.04 | 1.42–2.12 |
+| names | 10 | 1.46 | 1.48 | 0.55 | 0.17–1.78 |
+| normalization | 28 | 1.01 | 0.90 | 0.94 | 0.24–2.91 |
+| number | 29 | 1.61 | 1.13 | 0.99 | 0.48–1.94 |
+| plural | 5 | 2.30 | 0.63 | 0.33 | 0.12–0.34 |
+| property | 15 | 0.71 | 0.69 | 0.64 | 0.28–0.74 |
+| relative | 4 | 6.79 | 2.49 | 1.93 | 1.55–2.18 |
+| segmentation | 24 | 2.35 | 1.69 | 1.54 | 0.37–1.84 |
+| selector | 2 | 2.04 | 1.18 | 1.24 | 0.70–1.78 |
+| spoof | 3 | 5.46 | 1.93 | 1.76 | 1.07–1.87 |
+| stringprep | 3 | 4.93 | 3.20 | 2.75 | 2.21–2.93 |
+| translit | 5 | 1.93 | 1.70 | 1.63 | 0.42–1.69 |
+| unicodeset | 4 | – | – | 1.00 | 0.70–10.47 |
+| units | 8 | 2.94 | 2.33 | 1.57 | 0.75–1.73 |
+
+The rows added in S2 (number ranges, UnicodeSets, code names, collation search, relative date styles) have no S1 value. Every row's outputs agree with ICU4C's but the 4 known differences of dictionary segmentation (Thai, Japanese, Chinese).
+
+## What changed, by component
+
+Most of the time was not in the algorithms but around them: arrays made and grown on every call, strings built one
+scalar at a time, texts converted to UTF-16 and back, formatters and patterns made again for every call, large structs
+copied, and generic string functions of the standard library (`replacing`, `split` by characters, `String(decoding:as:
+UTF16.self)`). The changes, in the order they were made:
+
+- **Case mapping**: lower and upper case on the UTF-8 of a text; a code point without an exception maps by its delta;
+  the text as code points (the context of SpecialCasing) only for a conditional case; Turkish and Lithuanian I, i, J,
+  j without it where the result is fixed or the next character is ASCII. +3.0 KB in a case-mapping app.
+- **Relative time**: a formatter makes its unit's 12 patterns and its `.auto` words once.
+- **Converters**: no offsets for `encode` and `decode`; `MBCSTable` a final class; no copy of the input when nothing is
+  kept; a direct `encode` and `decode` for tables of 1 to 4 bytes and for ISO-8859-1, US-ASCII and UTF-16BE/LE, which
+  share their table lookups with the machines and start the full conversion again at anything they do not map
+  plainly, and hand the rest of a text to the conversion; ISO-2022 without arrays per character, its state in plain
+  fields and its setup a final class; the selector with a mask per code point below U+0800. A converter app is about
+  4 KB smaller than before S2.
+- **Normalization**: a composite is searched for only when the second character is NFC_QC=Maybe; the quick check of
+  `normalize` stops at the first Maybe; the result written as UTF-8 in one pass; the decomposition written straight
+  into one array with the marks ordered in place (ICU4C's ReorderingBuffer), and the composition in place in it; the
+  composite search without branches. An NFC app 0.7 KB smaller than before S2.
+- **IDNA, spoof, StringPrep**: UTF-16 made and read in one pass; spoof replacements read in place; IDNA names of ASCII
+  on their bytes (one generic ASCII path for bytes and UTF-16); decoded labels checked with the NFC quick check;
+  nameprep normalizes a text of Unicode 3.2 at once; Punycode's arrays reserved.
+- **Segmentation**: the arrays reserved once; the boundaries mapped straight to indexes.
+- **Numbers**: the writer makes its affixes for the 3 sign types once; compact numbers keep their patterns by place
+  and their affixes per formatter (`CompactData` a final class); a units formatter no longer copies the large struct
+  of its lower layer on every call; plural operands without parsing a text (Clinger's fast path); number ranges split
+  their pattern by scalars. +1.1 KB in a number app.
+- **Core**: `icuSimpleFormat` appends runs and values as strings (every app 198 bytes smaller); `PluralCategory.
+  formIndex` where `allCases.firstIndex(of:)` made an array; helpers for UTF-8 and UTF-16 emitted into the modules that
+  use them (a `package` function of Core would cost every app).
+- **Dates**: the formatters of a date interval's parts and of the relative date styles' joined patterns made once.
+- **Locale names**: the bracket replacement only where a text has a bracket.
+- **Messages**: the argument names made once; the argument formatters read in place (a large struct in an enum was
+  copied several times per call); the output reserved and made a String in one pass. 1,181 → 544 ns; +3.9 KB in a
+  message app.
+- **Properties and sets**: the binary searches of range lists and inversion lists without branches.
+- **Bidi**: a paragraph without explicit formatting characters is one isolating run sequence; one trie lookup for the
+  class, the bracket type and the mirror; the reordered text in one pass; the visual runs by rule L2 on runs, not on
+  every offset. +2.1 KB in a bidi app.
+- **UnicodeSets**: a set of an enumerated property from the runs of its trie (ICU4C's ucptrie_getRange) instead of a
+  lookup of every code point: a pattern 14.8 ms → 0.135 ms. +2.1–2.4 KB in a property or pattern app.
+- **The benchmark itself**: four rows measured the benchmark's own work, not the library's (the text of a gender or a
+  plural category made by reflection; the segmentation offsets joined from an array of strings). They now do what the
+  C++ side does. New rows for the components that had none: number ranges, UnicodeSets, code names, collation search,
+  relative date styles. `BENCH_LOOP=<seconds>` keeps a row running for a profiler (`sample <pid> 3`).
+
+## Tried and dropped
+
+- An ASCII path for `canonicalLocale` (collators made 35% faster): +3.5 KB in every app.
+- A filter of the NFC_QC=Maybe list (Hindi quick check 25% faster): +1.2 KB in every NFC app.
+- Core's table lookups without branches: no gain.
+- Returning the input of an ASCII IDNA name that does not change: no gain.
+- The argument formatters of MessageFormat in a class box (messages 12% faster): +2.1 KB in a message app.
+- The case mapper's outputs as code point arrays: no gain for Greek upper case, +3.4 KB.
+- Reading the pinned UTF-8 in the normalizers, and room for the NFD engine's buffers at once: slower or within noise.
+- Runs as ranges in bidi without the explicit-characters path: no gain.
+- A first `icuSimpleFormat` on bytes: its validation of non-ASCII output made Japanese lists slower (the kept version
+  appends strings).
+
+## Found on the way
+
+- An array made with a count (`Array(unsafeUninitializedCapacity:)`, `Array(repeating:count:)`) of an element type that
+  the standard library prespecializes looks its type up at run time on every call (about 40 ns); an empty array with
+  `reserveCapacity` does not.
+- `@_alwaysEmitIntoClient` on a method needs its type to be `@usableFromInline`; without it the method is neither in the
+  module nor in its callers (a link error, not a compile error).
+- While a full verify runs, timings are about 5% slower: close calls were decided by A/B runs back to back.
+
+## What is left
+
+The rows still over 3× ICU4C at 21:38, and why:
+
+- `unicodeset.parse` (10×, 0.135 ms against 0.012 ms): ICU4C caches the set of each property after its first use; icu4s
+  makes it from the property's trie runs every time. A cache would be state shared between threads.
+- IDNA (2.8–4.2×): the Unicode path converts a name to UTF-16, maps, normalizes and checks it in several passes, each
+  with its arrays; ICU4C does it in place in one buffer. A one-pass rewrite of the Unicode path is the next step.
+- `collation.create` (3.5–3.9×): most of it is `canonicalLocale` in Core; the faster form cost 3.5 KB in every app and
+  was dropped (size first).
+- Big5 and ISO-2022-JP encode (3.6–3.9×): every call makes a conversion with its machine in an existential box and the
+  text's UTF-16. A conversion that reads UTF-8 and keeps no box needs a change of the machines' protocol.
+
+Between 2× and 3×: bidi (2.8–3.0×, the resolution's arrays), StringPrep (2.2–2.9×), NFKC of decomposed Korean (2.9×),
+Russian lower and upper case (2.85×), ISO-2022-JP decode (2.6×), relative time (1.6–2.2×), messages (1.4–2.1×).
