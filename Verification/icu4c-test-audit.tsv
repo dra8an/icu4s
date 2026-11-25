@@ -1618,19 +1618,19 @@ intltest	transapi.cpp	TestClone	not applicable	Checks that clone keeps getID, IC
 intltest	transapi.cpp	TestNullTransliterator	ported	PortedTests/TransliteratorAPITests.swift
 intltest	transapi.cpp	TestRegisterUnregister	not built	Checks registerInstance and unregister of a rules-made TestA-TestB; registering transliterators at run time is not built (decisions 142, 159) (read 2026-11-23)
 intltest	transapi.cpp	TestUnicodeFunctor	not applicable	Checks that a UnicodeFunctor subclass returns null from toMatcher and toReplacer, ICU4C class API (decision 101) (read 2026-11-23)
-intltest	transrt.cpp	TestCyrillic	missing	Round-trip test of Latin-Cyrillic over all characters of its source and target sets (Cyrillic of Unicode 3.2); icu4s has Latin-Cyrillic both ways (decision 142), and the translit comparison checks each direction on 30 texts but not the round trip over every character (read 2026-11-23)
-intltest	transrt.cpp	TestHiragana	missing	Round-trip test of Latin-Hiragana over all Latin and Hiragana characters; icu4s has it both ways (decision 142), and the translit comparison checks each direction on 30 texts but not the round trip over every character (read 2026-11-23)
-intltest	transrt.cpp	TestKatakana	missing	Round-trip test of Latin-Katakana over all Latin and Katakana characters (iteration marks and halfwidth excluded); icu4s has it both ways (decision 142), and the translit comparison checks each direction on 30 texts but not the round trip over every character (read 2026-11-23)
-intltest	transrt.cpp	TestJamo	missing	Round-trip test of Latin-Jamo over Latin and the conjoining jamo; icu4s has it both ways (decision 142), and the translit comparison checks each direction on 30 texts but not the round trip over every character (read 2026-11-23)
-intltest	transrt.cpp	TestHangul	missing	Round-trip test of Latin-Hangul over Latin and pairs of Hangul syllables; icu4s has it both ways (decision 142), and the translit comparison checks each direction on 30 texts but not the round trip over every character (read 2026-11-23)
-intltest	transrt.cpp	TestGreek	missing	Round-trip test of Latin-Greek over Latin and the Greek letters of Unicode 4.0 (with exclusions); icu4s has it both ways (decision 142), and the translit comparison checks each direction on 30 texts but not the round trip over every character (read 2026-11-23)
-intltest	transrt.cpp	TestGreekUNGEGN	missing	Round-trip test of Latin-Greek/UNGEGN over Latin and Greek letters; icu4s has the variant both ways (decision 142), and the translit comparison checks each direction on 30 texts but not the round trip over every character (read 2026-11-23)
-intltest	transrt.cpp	Testel	missing	Round-trip test of Latin-el (the locale bundle el) over Latin and Greek letters; icu4s has the el bundle and its fallback (decision 142), and the translit comparison checks the available identifiers on 30 texts but not this round trip (read 2026-11-23)
-intltest	transrt.cpp	TestDevanagariLatin	missing	Checks that a filtered compound with Bengali-InterIndic;InterIndic-Gujarati has an inverse, then a round-trip test of Latin-Devanagari over Latin and Devanagari; icu4s has these (decision 142), and the translit comparison checks each direction on 30 texts but not the round trip over every character (read 2026-11-23)
-intltest	transrt.cpp	TestInterIndic	missing	Round-trip tests of the inter-Indic transliterators (5 pairs in quick mode, all in exhaustive) over their source and target sets of Unicode 4.1; icu4s has them (decision 142), and the translit comparison checks each direction on 30 texts but not the round trip over every character (read 2026-11-23)
-intltest	transrt.cpp	TestHebrew	missing	Round-trip test of Latin-Hebrew over Latin and Hebrew of Unicode 4.0; icu4s has it both ways (decision 142), and the translit comparison checks each direction on 30 texts but not the round trip over every character (read 2026-11-23)
-intltest	transrt.cpp	TestArabic	missing	Round-trip test of Latin-Arabic over Latin and a list of Arabic characters; icu4s has it both ways (decision 142), and the translit comparison checks each direction on 30 texts but not the round trip over every character (read 2026-11-23)
-intltest	transrt.cpp	TestHan	missing	Checks that Han-Latin leaves no Han in the Chinese exemplar characters, that Latin-NumericPinyin leaves no tone marks, and that its inverse gives the pinyin back; icu4s has these transliterators (decision 142), and the translit comparison checks them on 30 texts, not on the exemplar characters (read 2026-11-23)
+intltest	transrt.cpp	TestCyrillic	ported	PortedTests/TransliteratorRoundTripTests.swift
+intltest	transrt.cpp	TestHiragana	ported	PortedTests/TransliteratorRoundTripTests.swift
+intltest	transrt.cpp	TestKatakana	ported	PortedTests/TransliteratorRoundTripTests.swift
+intltest	transrt.cpp	TestJamo	ported	PortedTests/TransliteratorRoundTripTests.swift
+intltest	transrt.cpp	TestHangul	ported	PortedTests/TransliteratorRoundTripTests.swift
+intltest	transrt.cpp	TestGreek	ported	PortedTests/TransliteratorRoundTripTests.swift
+intltest	transrt.cpp	TestGreekUNGEGN	ported	PortedTests/TransliteratorRoundTripTests.swift
+intltest	transrt.cpp	Testel	ported	PortedTests/TransliteratorRoundTripTests.swift
+intltest	transrt.cpp	TestDevanagariLatin	ported	PortedTests/TransliteratorRoundTripTests.swift
+intltest	transrt.cpp	TestInterIndic	ported	PortedTests/TransliteratorRoundTripTests.swift
+intltest	transrt.cpp	TestHebrew	ported	PortedTests/TransliteratorRoundTripTests.swift
+intltest	transrt.cpp	TestArabic	ported	PortedTests/TransliteratorRoundTripTests.swift
+intltest	transrt.cpp	TestHan	ported	PortedTests/TransliteratorRoundTripTests.swift
 intltest	transtst.cpp	TestInstantiation	ported	PortedTests/TransliterationTests.swift
 intltest	transtst.cpp	TestSimpleRules	ported	PortedTests/TransliterationTests.swift
 intltest	transtst.cpp	TestRuleBasedInverse	ported	PortedTests/TransliterationTests.swift
