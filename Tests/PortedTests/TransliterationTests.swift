@@ -119,3 +119,186 @@ private func expect(_ ruleText: String, _ source: String, _ expected: String, so
         }
     }
 }
+
+/// Rules read in a direction.
+private func rules(_ text: String, _ direction: TransliterationDirection) throws -> Transliterator {
+    try Transliterator(rules: text, direction: direction, data: full.transliterationData, properties: full.propertySource)
+}
+
+/// More tests of ICU4C's transtst.cpp (the fallback of the run, 2026-11-25), with ICU4C's names and expected values.
+/// Transliterators that ICU4C builds from objects (CompoundTransliterator, adoptFilter) are made from the identifiers
+/// that name the same thing.
+@Suite struct TransliteratorTestMore {
+    @Test func TestRuleBasedInverse() throws {
+        let text = "abc>zyx;ab>yz;bc>zx;ca>xy;a>x;b>y;c>z;abc<zyx;ab<yz;bc<zx;ca<xy;a<x;b<y;c<z;"
+        let forward = try rules(text, .forward), reverse = try rules(text, .reverse)
+        for (a, b) in [("a", "x"), ("abcacab", "zyxxxyy"), ("caccb", "xyzzy")] {
+            expect(forward, a, b)
+            expect(reverse, b, a)
+        }
+    }
+
+    @Test func TestCompoundKana() throws {
+        expect(try id("Latin-Hiragana;Hiragana-Latin"), "aaaaa", "aaaaa")
+    }
+
+    @Test func TestCompoundHex() throws {
+        let a = try id("Any-Hex"), b = try id("Hex-Any")
+        expect(a, "01", "\\u0030\\u0031")
+        expect(b, "\\u0030\\u0031", "01")
+        expect(try id("Any-Hex;Hex-Any"), "abcde", "abcde")
+        let hex = a.transliterate("abcde")
+        expect(try id("Hex-Any;Any-Hex"), hex, hex)
+    }
+
+    /// ICU4C adopts a filter that skips "c"; here the filter is in the identifier.
+    @Test func TestFiltering() throws {
+        expect(try id("[^c]Any-Hex"), "abcde", "\\u0061\\u0062c\\u0064\\u0065")
+    }
+
+    @Test func TestInlineSet() {
+        expect("{ [:Ll:] } x > y; [:Ll:] > z;", "aAbxq", "zAyzz")
+        expect("a[0-9]b > qrs", "1a7b9", "1qrs9")
+        expect("$digit = [0-9];$alpha = [a-zA-Z];$alphanumeric = [$digit $alpha];$special = [^$alphanumeric];$alphanumeric > '-';$special > '*';",
+               "thx-1138", "---*----")
+    }
+
+    @Test func TestPatternQuoting() {
+        expect("\u{4E01}>'[male adult]'", "\u{4E01}", "[male adult]")
+    }
+
+    /// Greek-Latin without marks on sigma-upsilon-nu, and small rules in reverse. (ICU4C also checks the case of the
+    /// Greek month names in Latin, with DateFormatSymbols: not ported.)
+    @Test func TestJ277() throws {
+        let gl = try id("Greek-Latin; NFD; [:M:]Remove; NFC")
+        let syn = "\u{3C3}\u{3C5}\u{3BD}", sayn = "\u{3C3}\u{3B1}\u{3C5}\u{3BD}"
+        expect(gl, syn, "syn")
+        expect(gl, sayn, "saun")
+        let mini = try rules("$alpha   = \u{3B1};$nu      = \u{3BD};$sigma   = \u{3C3};$ypsilon = \u{3C5};$vowel   = [aeiouAEIOU$alpha$ypsilon];s <>           $sigma;a <>           $alpha;u <>  $vowel { $ypsilon;y <>           $ypsilon;n <>           $nu;", .reverse)
+        expect(mini, syn, "syn")
+        expect(mini, sayn, "saun")
+    }
+
+    @Test func TestJ243() throws {
+        expect(try id("Hex-Any"), "\\u0041+\\U00000042,U+0043uU+0044z", "A+B,CuDz")
+    }
+
+    @Test func TestJ329() {
+        #expect((try? rules("a > b; c > d")) != nil)
+        #expect((try? rules("a > b; no operator; c > d")) == nil)
+    }
+
+    @Test func TestArbitraryVariableValues() {
+        expect("$abe = ab;$pat = x[yY]z;$ll  = [a-z];$llZ = [$ll];$llY = [$ll Y];$emp = ;$abe > ABE;$pat > END;$llZ > 1;$llY > 2;7$emp 8 > 9;",
+               "ab xYzxyz stY78", "ABE ENDEND 1129")
+    }
+
+    @Test func TestHiraganaKatakana() throws {
+        let hk = try id("Hiragana-Katakana"), kh = try id("Katakana-Hiragana")
+        expect(hk, "\u{3042}\u{3090}\u{3099}\u{3092}\u{3050}", "\u{30A2}\u{30F8}\u{30F2}\u{30B0}")
+        expect(kh, "\u{30A2}\u{30F8}\u{30F2}\u{30B0}", "\u{3042}\u{3090}\u{3099}\u{3092}\u{3050}")
+        expect(kh, "\u{30DC}\u{30F6}\u{30C0}\u{30FC}\u{30F3}\u{30FC}", "\u{307C}\u{3051}\u{3060}\u{3042}\u{3093}\u{30FC}")
+    }
+}
+
+/// The error of rules that cannot be read; nil when they can.
+private func ruleError(_ text: String) -> TransliterationError? {
+    do { _ = try Transliterator(rules: text, data: full.transliterationData, properties: full.propertySource); return nil } catch { return error as? TransliterationError }
+}
+
+@Suite struct TransliteratorTestMore2 {
+    @Test func TestInterIndic() throws {
+        let dg = try id("Devanagari-Gujarati")
+        #expect(dg.identifier == "Devanagari-Gujarati")
+        expect(dg, "\u{901}\u{90B}\u{925}", "\u{A81}\u{A8B}\u{AA5}")
+    }
+
+    @Test func TestFilterIDs() throws {
+        let cases = [("[aeiou]Any-Hex", "[aeiou]Hex-Any", "quizzical", "q\\u0075\\u0069zz\\u0069c\\u0061l"),
+                     ("[aeiou]Any-Hex;[^5]Hex-Any", "[^5]Any-Hex;[aeiou]Hex-Any", "quizzical", "q\\u0075izzical"),
+                     ("[abc]Null", "[abc]Null", "xyz", "xyz")]
+        for (identifier, inverse, source, expected) in cases {
+            let t = try id(identifier)
+            expect(t, source, expected)
+            #expect(t.identifier == identifier)
+            #expect(try t.inverse().identifier == inverse, "\(identifier)")
+        }
+    }
+
+    @Test func TestLiberalizedID() throws {
+        for (identifier, expected) in [("latin-greek", nil), ("  Null  ", "Null"), (" Latin[a-z]-Greek  ", "[a-z]Latin-Greek"), ("  null  ; latin-greek  ", nil)] as [(String, String?)] {
+            let t = try id(identifier)
+            if let expected { #expect(t.identifier == expected, "\(identifier)") }
+        }
+    }
+
+    /// Latin-Hangul in reverse is Hangul-Latin (JB#912); a compound with an invalid source-target fails.
+    @Test func TestCreateInstance() throws {
+        #expect(try id("Latin-Hangul", .reverse).identifier == "Hangul-Latin")
+        for identifier in ["InvalidSource-InvalidTarget", "Hex-Any;InvalidSource-InvalidTarget", "InvalidSource-InvalidTarget;Hex-Any"] {
+            for direction in [TransliterationDirection.forward, .reverse] { #expect((try? id(identifier, direction)) == nil, "\(identifier)") }
+        }
+    }
+
+    @Test func TestRemove() throws {
+        let t = try id("Remove[abc]")
+        expect(t, "Able bodied baker's cats", "Ale odied ker's ts")
+        let copy = t
+        expect(copy, "Able bodied baker's cats", "Ale odied ker's ts")
+    }
+
+    /// The case with a position that limits the range is ICU4C's incremental API (not built).
+    @Test func TestContext() {
+        expect("ab{c} > z;", "xadabdabcy", "xadabdabzy")
+    }
+
+    @Test func TestNullInverse() throws {
+        #expect(try id("Null").inverse().identifier == "Null")
+    }
+
+    @Test func TestAliasInverseID() throws {
+        #expect(try id("Latin-Hangul").inverse().identifier == "Hangul-Latin")
+    }
+
+    @Test func TestCompoundInverseID() throws {
+        #expect(try id("Latin-Jamo;NFC(NFD)").inverse().identifier == "NFD(NFC);Jamo-Latin")
+    }
+
+    @Test func TestCompoundInverse() throws {
+        #expect(try id("Greek-Latin; Title()", .reverse).identifier == "(Title);Latin-Greek")
+    }
+
+    @Test func TestUndefinedVariable() {
+        #expect(ruleError("$initial } a <> \u{1161};") != nil)
+    }
+
+    @Test func TestEmptyContext() {
+        expect(" { a } > b;", "xay a ", "xby b ")
+    }
+
+    @Test func TestNFDChainRBT() throws {
+        expect(try rules("::NFD; aa > Q; a > q;"), "aa", "Q")
+    }
+
+    @Test func TestTitleAccents() throws {
+        expect(try id("Title"), "a\u{300}b can't abe", "A\u{300}b Can't Abe")
+    }
+
+    /// A set on the output side is an error.
+    @Test func TestOutputSet() {
+        #expect(ruleError("$set = [a-cm-n]; b > $set;") != nil)
+    }
+
+    /// "a}b{c>d;" is an error, in the rule (ICU4C's parse error context holds it).
+    @Test func TestInvalidPostContext() {
+        let text = "a}b{c>d;"
+        let error = ruleError(text)
+        #expect(error != nil)
+        if let index = error?.index { #expect(index <= text.endIndex) }
+    }
+
+    /// An anchored rule does not mask the plain one.
+    @Test func TestAnchorMasking() {
+        #expect(ruleError("^a > Q; a > q;") == nil)
+    }
+}
