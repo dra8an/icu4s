@@ -1,0 +1,12 @@
+# The bytes of each module in the app (the sizes of its symbols in the linker's map, by object file)
+# reference
+Core	39129
+BenchICUData	5986
+other	2200
+Bench	544
+# nfc
+BenchICUData	44088
+Core	39137
+Normalization	32739
+other	2712
+Bench	676
