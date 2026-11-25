@@ -176,3 +176,47 @@ fileprivate struct SplitMix {
         #expect(PluralOperands.value([], 3) == 0)
     }
 }
+
+/// `icuSimpleFormat` on UTF-8 bytes (S2, 2026-11-24) against the algorithm on scalars that it replaced (kept here as
+/// the reference): random formats of marks, digits, quotes and characters outside ASCII.
+@Suite struct SimpleFormatTests {
+    static func byScalars(_ format: String, _ values: [String]) -> String {
+        var out = ""
+        let scalars = Array(format.unicodeScalars)
+        var index = 0, quoted = false
+        while index < scalars.count {
+            let scalar = scalars[index]
+            let next: UnicodeScalar? = index + 1 < scalars.count ? scalars[index + 1] : nil
+            if quoted {
+                if scalar == "'" { quoted = false } else { out.unicodeScalars.append(scalar) }
+                index += 1
+            } else if scalar == "'", next == "'" {
+                out += "'"
+                index += 2
+            } else if scalar == "'", next == "{" || next == "}" {
+                quoted = true
+                index += 1
+            } else if scalar == "{", index + 2 < scalars.count, scalars[index + 2] == "}", let digit = next, digit.value >= 48, digit.value <= 57,
+                      Int(digit.value) - 48 < values.count {
+                out += values[Int(digit.value) - 48]
+                index += 3
+            } else {
+                out.unicodeScalars.append(scalar)
+                index += 1
+            }
+        }
+        return out
+    }
+
+    @Test func bytesGiveWhatScalarsGive() {
+        var random = SplitMix(state: 2411_3)
+        let pieces = ["{", "}", "'", "0", "1", "2", "9", "a", " ", "é", "😀", "{0}", "{1}", "''", "'{'", "\u{301}"]
+        let values = ["X", "", "çà", "😀😀", "{0}"]
+        for _ in 0..<50_000 {
+            let format = (0..<random.below(10)).map { _ in pieces[random.below(pieces.count)] }.joined()
+            let given = Array(values.prefix(random.below(4)))
+            let made = icuSimpleFormat(format, given), expected = Self.byScalars(format, given)
+            #expect(made.unicodeScalars.elementsEqual(expected.unicodeScalars), "\(format) \(given)")
+        }
+    }
+}
