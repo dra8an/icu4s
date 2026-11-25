@@ -214,4 +214,4 @@ The likely scripts in the data have the languages of the Latin script only when 
 | What | Why |
 |---|---|
 | The calendar `generic` | ICU4C has no such calendar |
-| Stand-alone am/pm and the other day periods as names | ICU4C has no function that gives them. The pattern letter B is compared through the time formats of `zh-Hant`. |
+| Stand-alone am/pm and the other day periods as names | ICU4C has no function that gives them. The pattern letters B and b are compared at every hour in every identifier (since 2026-11-25, `Scripts/verify-icu4c.sh dates`). |
