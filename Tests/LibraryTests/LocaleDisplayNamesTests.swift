@@ -174,13 +174,6 @@ import TestSupport
                                        omittingEmptySubsequences: false).map(String.init)
             let text: String?
             switch item[0] {
-            case "uname": text = names.displayName(ofLocaleIdentifier: item[1])
-            case "ulanguage": text = names.displayLanguage(ofLocaleIdentifier: item[1])
-            case "uscript": text = names.displayScript(ofLocaleIdentifier: item[1])
-            case "ucountry": text = names.displayRegion(ofLocaleIdentifier: item[1])
-            case "uvariant": text = names.displayVariant(ofLocaleIdentifier: item[1])
-            case "ukeyword": text = names.displayKeyword(item[1])
-            case "uvalue": text = names.displayKeywordValue(ofLocaleIdentifier: item[2], keyword: item[1])
             case "locale": text = names.localeDisplayName(item[1])
             case "language": text = names.languageDisplayName(item[1])
             case "script": text = names.scriptDisplayName(item[1])
@@ -199,24 +192,6 @@ import TestSupport
             else if different.count < 5 { different.append("\(line): \(text ?? "NULL")") }
         }
         #expect(different == [])
-        #expect(same + dialectDiffers == 45_795, "\(same) + \(dialectDiffers)")
-    }
-}
-
-/// The older functions of ICU4C (uloc_getDisplayName and its parts).
-@Suite struct OlderLocaleDisplayNamesTests {
-    @Test func theOlderFunctions() {
-        let english = full.localeDisplayNames.names(inLocaleIdentifier: "en")
-        #expect(english.displayName(ofLocaleIdentifier: "zh-Hans-CN") == "Chinese (Simplified, China)")
-        // A script alone has its stand-alone name.
-        #expect(english.displayScript(ofLocaleIdentifier: "zh-Hans-CN") == "Simplified Han" && english.displayLanguage(ofLocaleIdentifier: "zh-Hans-CN") == "Chinese")
-        #expect(english.displayRegion(ofLocaleIdentifier: "zh-Hans-CN") == "China" && english.displayVariant(ofLocaleIdentifier: "no_NO_NY") == "NY")
-        #expect(english.displayRegion(ofLocaleIdentifier: "it") == "" && english.displayScript(ofLocaleIdentifier: "it") == "")
-        // A keyword is "key=value" here.
-        #expect(english.displayName(ofLocaleIdentifier: "en@calendar=gregorian") == "English (Calendar=Gregorian Calendar)")
-        #expect(english.displayKeyword("calendar") == "Calendar" && english.displayKeywordValue(ofLocaleIdentifier: "en@calendar=gregorian", keyword: "calendar") == "Gregorian Calendar")
-        #expect(english.displayKeywordValue(ofLocaleIdentifier: "en", keyword: "calendar") == "")
-        // A code with no name is the code; what ICU4C does not take has no name.
-        #expect(english.displayName(ofLocaleIdentifier: "xx_YY") == "xx (YY)" && english.displayName(ofLocaleIdentifier: "en@=b") == nil)
+        #expect(same + dialectDiffers == 37_800, "\(same) + \(dialectDiffers)")
     }
 }

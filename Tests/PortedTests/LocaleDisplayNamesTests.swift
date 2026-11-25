@@ -29,31 +29,24 @@ private func displayNames(_ locale: String, _ change: (inout DisplayNameOptions)
 private func cases(_ test: String) -> [(display: String, function: String, argument: String, expected: String)] {
     golden("locale-display-tests.tsv").compactMap { line in
         let fields = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
-        return fields.count == 5 && fields[0] == test ? (fields[1], fields[2], fields[3], fields[4]) : nil
+        return fields.count == 5 && fields[0] == test && !fields[2].hasPrefix("u") ? (fields[1], fields[2], fields[3], fields[4]) : nil
     }
 }
 
-/// One function of the older set, as a case names it.
-private func older(_ names: LocaleNamesFormatter, _ function: String, _ argument: String) -> String? {
+/// One function of LocaleDisplayNames, as a case names it. The cases of ICU4C's older functions (uloc_getDisplayName and
+/// its parts: "uname", "ulanguage", ...) are left out: icu4s does not have them (decision 52; the user, 2026-11-24).
+private func function(_ names: LocaleNamesFormatter, _ function: String, _ argument: String) -> String? {
     switch function {
-    case "uname": return names.displayName(ofLocaleIdentifier: argument)
-    case "ulanguage": return names.displayLanguage(ofLocaleIdentifier: argument)
-    case "uscript": return names.displayScript(ofLocaleIdentifier: argument)
-    case "ucountry": return names.displayRegion(ofLocaleIdentifier: argument)
-    case "uvariant": return names.displayVariant(ofLocaleIdentifier: argument)
-    case "ukeyword": return names.displayKeyword(argument)
     case "region": return names.regionDisplayName(argument)
     case "locale": return names.localeDisplayName(argument)
-    default:
-        precondition(function.hasPrefix("uvalue "))
-        return names.displayKeywordValue(ofLocaleIdentifier: argument, keyword: String(function.dropFirst(7)))
+    default: preconditionFailure("not a function of LocaleDisplayNames: \(function)")
     }
 }
 
 /// The cases of a test that are not as ICU4C's file says: "display function argument: text".
 private func wrong(_ test: String) -> [String] {
     cases(test).compactMap { one in
-        let text = older(displayNames(one.display), one.function, one.argument)
+        let text = function(displayNames(one.display), one.function, one.argument)
         return text == one.expected ? nil : "\(one.display) \(one.function) \(one.argument): \(text ?? "nil"), expected \(one.expected)"
     }
 }
@@ -174,41 +167,14 @@ private func wrong(_ test: String) -> [String] {
     }
 }
 
-/// The display name tests of intltest/loctest.cpp.
-@Suite struct LocaleTestDisplayNames {
-    /// 8 locales in English, French, Catalan and Greek: the names of the language, the script, the region, the
-    /// variant and the locale. (Not here: the names in the default locale of the process.)
-    @Test func TestDisplayNames() {
-        #expect(wrong("loctest.cpp TestDisplayNames") == [] && cases("loctest.cpp TestDisplayNames").count == 160)
-        #expect(displayNames("en_US").displayRegion(ofLocaleIdentifier: "fr_FR") != "" && displayNames("en_US").displayScript(ofLocaleIdentifier: "zh_Hant") != "")
-    }
-
-    @Test func TestSimpleDisplayNames() {
-        let names = displayNames("en_US")
-        for (code, name) in zip(["he", "id", "iu", "ug", "yi", "za"], ["Hebrew", "Indonesian", "Inuktitut", "Uyghur", "Yiddish", "Zhuang"]) {
-            #expect(names.displayLanguage(ofLocaleIdentifier: code) == name)
-        }
-    }
-}
-
 /// The display name tests of cintltst/cloctst.c.
 @Suite struct LocaleCTestDisplayNames {
-    /// 9 locales in 4 languages; a language with no name; a locale with 2 keywords; a pattern that is not the
-    /// default one. (Not here: the sizes of the buffers of the C functions.)
-    @Test func TestDisplayNames() {
-        #expect(wrong("cloctst.c TestDisplayNames") == [] && cases("cloctst.c TestDisplayNames").count == 185)
-        // An unknown language is its code; a name with one unknown part is still a name.
-        #expect(displayNames("rr").displayLanguage(ofLocaleIdentifier: "qq") == "qq")
-        #expect(displayNames("en_US").displayName(ofLocaleIdentifier: "qq_US_POSIX") == "qq (United States, Computer)")
-    }
 
-    @Test func TestGetDisplayScriptPreFlighting21160() {
-        #expect(displayNames("de").displayScript(ofLocaleIdentifier: "und-Latn") == "Lateinisch")
-    }
 
-    /// The name of a region with brackets, alone and in the name of a locale, with both sets of functions.
+    /// The name of a region with brackets, alone and in the name of a locale (the cases of LocaleDisplayNames; those of
+    /// the older functions uloc_getDisplay* are not applicable: icu4s does not have them, decision 52).
     @Test func TestDisplayNameBrackets() {
-        #expect(wrong("cloctst.c TestDisplayNameBrackets") == [] && cases("cloctst.c TestDisplayNameBrackets").count == 20)
+        #expect(wrong("cloctst.c TestDisplayNameBrackets") == [] && cases("cloctst.c TestDisplayNameBrackets").count == 10)
     }
 
     @Test func TestIllegalArgumentWhenNoDataWithNoSubstitute() {
@@ -218,75 +184,18 @@ private func wrong(_ test: String) -> [String] {
         #expect(names.keyValueDisplayName(key: "ca", value: "zz") == nil)
     }
 
-    @Test func TestSimpleDisplayNames() {
-        let codes = ["he", "id", "iu", "ug", "yi", "za", "419"], expected = ["Hebrew", "Indonesian", "Inuktitut", "Uyghur", "Yiddish", "Zhuang", "419"]
-        for index in 0..<7 {
-            #expect(displayNames(index == 6 ? "zh_Hant" : "en_US").displayLanguage(ofLocaleIdentifier: codes[index]) == expected[index])
-        }
-    }
 
-    @Test func TestDisplayKeywords() {
-        #expect(wrong("cloctst.c TestDisplayKeywords") == [] && cases("cloctst.c TestDisplayKeywords").count == 3)
-    }
 
-    @Test func TestDisplayKeywordValues() {
-        #expect(wrong("cloctst.c TestDisplayKeywordValues") == [] && cases("cloctst.c TestDisplayKeywordValues").count == 12)
-    }
 
-    /// A language with no name is its code. (ICU4C also says so with a warning; here the caller compares.)
-    @Test func TestDisplayNameWarning() {
-        #expect(displayNames("kl").displayLanguage(ofLocaleIdentifier: "qqq") == "qqq")
-    }
 
-    /// An old identifier ("iw_IL", "en_BU") has the names of the new one, in every locale.
-    @Test func TestDisplayName() {
-        let pairs = cases("cloctst.c TestDisplayName")
-        var different: [String] = []
-        for locale in full.data.locales.locales {
-            let names = full.localeDisplayNames.names(inLocaleIdentifier: locale)
-            for pair in pairs {
-                let old = String(pair.function.dropFirst(5)), new = pair.argument
-                guard let parts = LocaleParts(new) else { continue }
-                // As the C test: where the locale has a name for the new code.
-                if let newRegion = names.displayRegion(ofLocaleIdentifier: new), newRegion.unicodeScalars.count != parts.region.unicodeScalars.count,
-                   names.displayRegion(ofLocaleIdentifier: old) != newRegion {
-                    different.append("\(locale) region \(old)")
-                }
-                if let newLanguage = names.displayLanguage(ofLocaleIdentifier: new), newLanguage.unicodeScalars.count != parts.language.unicodeScalars.count,
-                   names.displayLanguage(ofLocaleIdentifier: old) != newLanguage {
-                    different.append("\(locale) language \(old)")
-                }
-            }
-        }
-        #expect(different == [] && pairs.count == 12)
-    }
 }
 
 /// cloctst.c: display name tests found by the audit of 2026-11-19.
 @Suite struct LocaleCTestDisplayNamesMore {
-    /// Variants of any length and with empty parts, in the name of a locale and alone.
-    @Test func TestVariantParsing() {
-        let custom = "en_US_De Anza_Cupertino_California_United States_Earth"
-        #expect(displayNames("en_US").displayVariant(ofLocaleIdentifier: custom) == "DE ANZA_CUPERTINO_CALIFORNIA_UNITED STATES_EARTH")
-        #expect(displayNames("en_US").displayName(ofLocaleIdentifier: custom) == "English (United States, DE ANZA_CUPERTINO_CALIFORNIA_UNITED STATES_EARTH)")
-        // The display locale NULL of the C test is the default locale of ICU4C's test run, en_US.
-        let names = displayNames("en_US")
-        #expect(names.displayVariant(ofLocaleIdentifier: "fr_FR_foo") == "FOO")
-        #expect(names.displayVariant(ofLocaleIdentifier: "fr_FR__foo") == "_FOO")
-        #expect(names.displayVariant(ofLocaleIdentifier: "fr_FR_foo_") == "FOO_")
-        #expect(names.displayVariant(ofLocaleIdentifier: "fr_FR__foo_") == "_FOO_")
-    }
 
-    @Test func TestBadLocaleIDs() {
-        #expect(displayNames("en").displayName(ofLocaleIdentifier: "-9223372036854775808") == "Unknown language (9223372036854775808)")
-    }
 
-    /// ICU-21449: the name of the language of "/" in the locale "/" ends.
-    @Test func TestBug21449InfiniteLoop() {
-        _ = displayNames("/").displayLanguage(ofLocaleIdentifier: "/")
-    }
 
-    /// LocaleDisplayNames with dialect names and short names, and the older functions, for old and new codes.
+    /// LocaleDisplayNames with dialect names and short names, for old and new codes.
     @Test func TestUldnNameVariants() {
         enum Kind { case uldnLocale, uldnLanguage, ulocLocale, ulocLanguage }
         typealias Item = (String, Kind, String)
@@ -334,18 +243,19 @@ private func wrong(_ test: String) -> [String] {
         var count = 0
         for (locale, dialect, short, items) in runs {
             let names = displayNames(locale) { $0.dialectNames = dialect; $0.shortNames = short }
-            for (code, kind, expected) in items {
+            // The items of the older functions (uloc_getDisplayName, uloc_getDisplayLanguage) are not applicable: icu4s
+            // does not have them (decision 52).
+            for (code, kind, expected) in items where kind == .uldnLocale || kind == .uldnLanguage {
                 let got: String?
                 switch kind {
                 case .uldnLocale: got = names.localeDisplayName(code.replacing("_", with: "-"))
                 case .uldnLanguage: got = names.languageDisplayName(code)
-                case .ulocLocale: got = displayNames(locale).displayName(ofLocaleIdentifier: code)
-                case .ulocLanguage: got = displayNames(locale).displayLanguage(ofLocaleIdentifier: code)
+                case .ulocLocale, .ulocLanguage: continue
                 }
                 #expect(got == expected, "\(locale) dialect \(dialect) short \(short) \(code) \(kind)")
                 count += 1
             }
         }
-        #expect(count == 66)
+        #expect(count == 54)
     }
 }

@@ -738,14 +738,14 @@ intltest	loctest.cpp	TestBug11421	not applicable	the C++ object API of ICU4C (cl
 intltest	loctest.cpp	TestBasicGetters	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
 intltest	loctest.cpp	TestVariantLengthLimit	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
 intltest	loctest.cpp	TestSimpleResourceInfo	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-intltest	loctest.cpp	TestDisplayNames	ported	PortedTests/LocaleDisplayNamesTests.swift
+intltest	loctest.cpp	TestDisplayNames	not applicable	by design (decision 52; the user, 2026-11-24: "yes, drop it"): ICU4C's older locale display functions (uloc_getDisplayName and its parts, Locale::getDisplay*); icu4s has only LocaleDisplayNames (LocaleNamesFormatter), which covers the same names
 intltest	loctest.cpp	TestSimpleObjectStuff	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
 intltest	loctest.cpp	TestPOSIXParsing	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
 intltest	loctest.cpp	TestGetAvailableLocales	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
 intltest	loctest.cpp	TestDataDirectory	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
 intltest	loctest.cpp	TestISO3Fallback	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
 intltest	loctest.cpp	TestGetLangsAndCountries	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-intltest	loctest.cpp	TestSimpleDisplayNames	ported	PortedTests/LocaleDisplayNamesTests.swift
+intltest	loctest.cpp	TestSimpleDisplayNames	not applicable	by design (decision 52; the user, 2026-11-24: "yes, drop it"): ICU4C's older locale display functions (uloc_getDisplayName and its parts, Locale::getDisplay*); icu4s has only LocaleDisplayNames (LocaleNamesFormatter), which covers the same names
 intltest	loctest.cpp	TestUninstalledISO3Names	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
 intltest	loctest.cpp	TestAtypicalLocales	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
 intltest	loctest.cpp	TestThaiCurrencyFormat	ported	PortedTests/LocaleTests.swift
@@ -756,7 +756,7 @@ intltest	loctest.cpp	Test4143951	ported	PortedTests/LocaleTests.swift
 intltest	loctest.cpp	Test4147315	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
 intltest	loctest.cpp	Test4147317	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
 intltest	loctest.cpp	Test4147552	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-intltest	loctest.cpp	TestVariantParsing	ported	PortedTests/LocaleDisplayNamesTests.swift
+intltest	loctest.cpp	TestVariantParsing	not applicable	by design (decision 52; the user, 2026-11-24: "yes, drop it"): ICU4C's older locale display functions (uloc_getDisplayName and its parts, Locale::getDisplay*); icu4s has only LocaleDisplayNames (LocaleNamesFormatter), which covers the same names
 intltest	loctest.cpp	Test20639_DeprecatesISO3Language	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
 intltest	loctest.cpp	Test4105828	ported	PortedTests/LocaleTests.swift
 intltest	loctest.cpp	TestSetIsBogus	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
@@ -2245,28 +2245,28 @@ cintltst	cloctst.c	TestNullDefault	not applicable	C-only behaviour: buffer sizes
 cintltst	cloctst.c	TestPrefixes	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
 cintltst	cloctst.c	TestVariantLengthLimit	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
 cintltst	cloctst.c	TestSimpleResourceInfo	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-cintltst	cloctst.c	TestDisplayNames	ported	PortedTests/LocaleDisplayNamesTests.swift
-cintltst	cloctst.c	TestGetDisplayScriptPreFlighting21160	ported	PortedTests/LocaleDisplayNamesTests.swift
+cintltst	cloctst.c	TestDisplayNames	not applicable	by design (decision 52; the user, 2026-11-24: "yes, drop it"): ICU4C's older locale display functions (uloc_getDisplayName and its parts, Locale::getDisplay*); icu4s has only LocaleDisplayNames (LocaleNamesFormatter), which covers the same names
+cintltst	cloctst.c	TestGetDisplayScriptPreFlighting21160	not applicable	by design (decision 52; the user, 2026-11-24: "yes, drop it"): ICU4C's older locale display functions (uloc_getDisplayName and its parts, Locale::getDisplay*); icu4s has only LocaleDisplayNames (LocaleNamesFormatter), which covers the same names
 cintltst	cloctst.c	TestGetAvailableLocales	not applicable	the locales installed with ICU4C's data; in icu4s the list depends on the app's cut
 cintltst	cloctst.c	TestGetAvailableLocalesByType	not applicable	the locales installed with ICU4C's data; in icu4s the list depends on the app's cut
 cintltst	cloctst.c	TestDataDirectory	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
 cintltst	cloctst.c	TestISOFunctions	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
 cintltst	cloctst.c	TestISO3Fallback	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
 cintltst	cloctst.c	TestUninstalledISO3Names	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-cintltst	cloctst.c	TestSimpleDisplayNames	ported	PortedTests/LocaleDisplayNamesTests.swift
-cintltst	cloctst.c	TestVariantParsing	ported	PortedTests/LocaleDisplayNamesTests.swift
+cintltst	cloctst.c	TestSimpleDisplayNames	not applicable	by design (decision 52; the user, 2026-11-24: "yes, drop it"): ICU4C's older locale display functions (uloc_getDisplayName and its parts, Locale::getDisplay*); icu4s has only LocaleDisplayNames (LocaleNamesFormatter), which covers the same names
+cintltst	cloctst.c	TestVariantParsing	not applicable	by design (decision 52; the user, 2026-11-24: "yes, drop it"): ICU4C's older locale display functions (uloc_getDisplayName and its parts, Locale::getDisplay*); icu4s has only LocaleDisplayNames (LocaleNamesFormatter), which covers the same names
 cintltst	cloctst.c	TestKeywordVariants	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
 cintltst	cloctst.c	TestKeywordVariantParsing	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
 cintltst	cloctst.c	TestCanonicalization	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
 cintltst	cloctst.c	TestCanonicalizationBuffer	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
 cintltst	cloctst.c	TestKeywordSet	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
 cintltst	cloctst.c	TestKeywordSetError	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
-cintltst	cloctst.c	TestDisplayKeywords	ported	PortedTests/LocaleDisplayNamesTests.swift
+cintltst	cloctst.c	TestDisplayKeywords	not applicable	by design (decision 52; the user, 2026-11-24: "yes, drop it"): ICU4C's older locale display functions (uloc_getDisplayName and its parts, Locale::getDisplay*); icu4s has only LocaleDisplayNames (LocaleNamesFormatter), which covers the same names
 cintltst	cloctst.c	TestCanonicalization21749StackUseAfterScope	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
-cintltst	cloctst.c	TestDisplayKeywordValues	ported	PortedTests/LocaleDisplayNamesTests.swift
+cintltst	cloctst.c	TestDisplayKeywordValues	not applicable	by design (decision 52; the user, 2026-11-24: "yes, drop it"): ICU4C's older locale display functions (uloc_getDisplayName and its parts, Locale::getDisplay*); icu4s has only LocaleDisplayNames (LocaleNamesFormatter), which covers the same names
 cintltst	cloctst.c	TestGetBaseName	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
 cintltst	cloctst.c	TestGetLocale	not applicable	the locales installed with ICU4C's data; in icu4s the list depends on the app's cut
-cintltst	cloctst.c	TestDisplayNameWarning	ported	PortedTests/LocaleDisplayNamesTests.swift
+cintltst	cloctst.c	TestDisplayNameWarning	not applicable	by design (decision 52; the user, 2026-11-24: "yes, drop it"): ICU4C's older locale display functions (uloc_getDisplayName and its parts, Locale::getDisplay*); icu4s has only LocaleDisplayNames (LocaleNamesFormatter), which covers the same names
 cintltst	cloctst.c	Test21157CorrectTerminating	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
 cintltst	cloctst.c	TestNonexistentLanguageExemplars	not built	exemplar characters (ulocdata): icu4s has no such data yet
 cintltst	cloctst.c	TestLocDataErrorCodeChaining	not built	exemplar characters (ulocdata): icu4s has no such data yet
@@ -2277,7 +2277,7 @@ cintltst	cloctst.c	TestDateFormat	waiting	a public locale type (open): Locale's 
 cintltst	cloctst.c	TestCollation	not built	collation (not in icu4s)
 cintltst	cloctst.c	TestULocale	not applicable	ICU4C's resource bundles (ures_*): icu4s has its own data format
 cintltst	cloctst.c	TestUResourceBundle	not applicable	ICU4C's resource bundles (ures_*): icu4s has its own data format
-cintltst	cloctst.c	TestDisplayName	ported	PortedTests/LocaleDisplayNamesTests.swift
+cintltst	cloctst.c	TestDisplayName	not applicable	by design (decision 52; the user, 2026-11-24: "yes, drop it"): ICU4C's older locale display functions (uloc_getDisplayName and its parts, Locale::getDisplay*); icu4s has only LocaleDisplayNames (LocaleNamesFormatter), which covers the same names
 cintltst	cloctst.c	TestAcceptLanguage	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
 cintltst	cloctst.c	TestGetLocaleForLCID	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
 cintltst	cloctst.c	TestOrientation	not built	the direction of a locale's script: icu4s has no such data yet
@@ -2298,11 +2298,11 @@ cintltst	cloctst.c	TestToUnicodeLocaleKey	waiting	a public locale type (open): L
 cintltst	cloctst.c	TestToLegacyKey	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
 cintltst	cloctst.c	TestToUnicodeLocaleType	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
 cintltst	cloctst.c	TestToLegacyType	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-cintltst	cloctst.c	TestBadLocaleIDs	ported	PortedTests/LocaleDisplayNamesTests.swift
+cintltst	cloctst.c	TestBadLocaleIDs	not applicable	by design (decision 52; the user, 2026-11-24: "yes, drop it"): ICU4C's older locale display functions (uloc_getDisplayName and its parts, Locale::getDisplay*); icu4s has only LocaleDisplayNames (LocaleNamesFormatter), which covers the same names
 cintltst	cloctst.c	TestBug20370	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
 cintltst	cloctst.c	TestBug20321UnicodeLocaleKey	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
 cintltst	cloctst.c	TestUsingDefaultWarning	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
-cintltst	cloctst.c	TestBug21449InfiniteLoop	ported	PortedTests/LocaleDisplayNamesTests.swift
+cintltst	cloctst.c	TestBug21449InfiniteLoop	not applicable	by design (decision 52; the user, 2026-11-24: "yes, drop it"): ICU4C's older locale display functions (uloc_getDisplayName and its parts, Locale::getDisplay*); icu4s has only LocaleDisplayNames (LocaleNamesFormatter), which covers the same names
 cintltst	cloctst.c	TestBug23031VaPosix	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
 cintltst	cloctst.c	TestBug23031VaPosixManyExtensions	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
 cintltst	cloctst.c	TestBug23031VaPosixManyVariants	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory

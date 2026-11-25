@@ -1419,13 +1419,6 @@ case "localenames":
                 if parts[0].hasPrefix("u") && name != "std" { continue }
                 let text: String?
                 switch parts[0] {
-                case "uname": text = names.displayName(ofLocaleIdentifier: parts[1])
-                case "ulanguage": text = names.displayLanguage(ofLocaleIdentifier: parts[1])
-                case "uscript": text = names.displayScript(ofLocaleIdentifier: parts[1])
-                case "ucountry": text = names.displayRegion(ofLocaleIdentifier: parts[1])
-                case "uvariant": text = names.displayVariant(ofLocaleIdentifier: parts[1])
-                case "ukeyword": text = names.displayKeyword(parts[1])
-                case "uvalue": text = names.displayKeywordValue(ofLocaleIdentifier: parts[2], keyword: parts[1])
                 case "locale": text = names.localeDisplayName(parts[1])
                 case "language": text = names.languageDisplayName(parts[1])
                 case "script": text = names.scriptDisplayName(parts[1])
