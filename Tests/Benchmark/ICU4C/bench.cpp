@@ -706,6 +706,16 @@ static void unitRows() {
             }, nullptr);
         }
     }
+    // Meters for the usage "road" (the units of the region and their conversion).
+    for (const char *name : {"en-US", "en-GB", "de"}) {
+        using namespace number;
+        LocalizedNumberFormatter formatter = NumberFormatter::withLocale(Locale(name)).unit(MeasureUnit::getMeter()).usage("road");
+        row(std::string("units.road.") + name, (int)values.size(), [&] {
+            Hash hash;
+            for (auto &value : values) { UErrorCode e = U_ZERO_ERROR; hash.add(formatter.formatDecimal(value, e).toString(e)); }
+            return hash.value;
+        }, nullptr);
+    }
 }
 
 static void listRows(const std::string &folder) {

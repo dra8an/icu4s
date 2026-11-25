@@ -4,6 +4,7 @@
 import Core
 import Numbers
 import Units
+import NumberSkeletons
 import Lists
 import LocaleNames
 import AlphabeticIndexes
@@ -26,6 +27,15 @@ func unitRows() {
                 for value in values { hash.add(formatter.format(value)) }
                 return hash.value
             }
+        }
+    }
+    // Meters for the usage "road" (the units of the region and their conversion, MeasureUnits; ICU4C's usage()).
+    for locale in ["en-US", "en-GB", "de"] {
+        let formatter = NumberOptionsFormatter(unitIdentifier: "meter", usage: "road", locale: locale)
+        measure("units.road.\(locale)", items: benchNumbers.count) {
+            var hash = OutputHash()
+            for text in benchNumbers { hash.add(formatter.format(decimal: text) ?? "") }
+            return hash.value
         }
     }
 }
