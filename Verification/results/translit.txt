@@ -20,3 +20,13 @@ compared: 46996 lines. The same: 46940. Different: 56
     ICU4C:  Any-byn_Latn/Tekie_Alibekit	12	සිංහල භාෂාව; p̣hās̄ʹā thịy s̄wạs̄dī khrạb krungthephmh̄ānkhr; ພາສາລາວ; ភាសាខ្មែរ; myanmarbharsar; བོད་སྐད་
     ours:   Any-byn_Latn/Xaleget	12	සිංහල භාෂාව; p̣hās̄ʹāthịy s̄wạs̄dīkhrạb krungthephmh̄ānkhr; ພາສາລາວ; ភាសាខ្មែរ; myanmarbharsar; བོད་སྐད་
     ICU4C:  Any-byn_Latn/Xaleget	12	සිංහල භාෂාව; p̣hās̄ʹā thịy s̄wạs̄dī khrạb krungthephmh̄ānkhr; ພາສາລາວ; ភាសាខ្មែរ; myanmarbharsar; བོད་སྐད་
+== translit monkey: every transliterator, forward and reverse, on 200 random texts (Verification/translit_monkey_texts.py) ==
+compared: 303200 lines. The same: 303144. Different: 56
+    ours:   Any-Any	8	||฾chdh̄ỵh̄
+    ICU4C:  Any-Any	8	||฾chd h̄ỵh̄
+    ours:   Any-Latin	8	||฾chdh̄ỵh̄
+    ICU4C:  Any-Latin	8	||฾chd h̄ỵh̄
+    ours:   Any-Latn	8	||฾chdh̄ỵh̄
+    ICU4C:  Any-Latn	8	||฾chd h̄ỵh̄
+    ours:   Any-am_Latn/BGN	8	||฾chdh̄ỵh̄
+    ICU4C:  Any-am_Latn/BGN	8	||฾chd h̄ỵh̄

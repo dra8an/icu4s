@@ -904,6 +904,12 @@ icu $W/icu_translit $W/translit-ids.txt Verification/translit-texts.txt > $W/tra
 $VERIFY translit $W/translit-ids.txt Verification/translit-texts.txt reverse >> $W/translit-swift.txt
 icu $W/icu_translit $W/translit-ids.txt Verification/translit-texts.txt reverse >> $W/translit-icu.txt
 python3 -I -B Verification/compare_exact.py $W/translit-swift.txt $W/translit-icu.txt --show 10
+# Random texts of the scripts the transliterators read (Verification/translit_monkey_texts.py).
+python3 -I -B Verification/translit_monkey_texts.py 200 > Verification/translit-monkey-texts.txt
+echo "== translit monkey: every transliterator, forward and reverse, on $(grep -cv '^#' Verification/translit-monkey-texts.txt) random texts (Verification/translit_monkey_texts.py) =="
+{ $VERIFY translit $W/translit-ids.txt Verification/translit-monkey-texts.txt; $VERIFY translit $W/translit-ids.txt Verification/translit-monkey-texts.txt reverse; } > $W/translit-monkey-swift.txt 2> /dev/null
+{ icu $W/icu_translit $W/translit-ids.txt Verification/translit-monkey-texts.txt; icu $W/icu_translit $W/translit-ids.txt Verification/translit-monkey-texts.txt reverse; } > $W/translit-monkey-icu.txt
+python3 -I -B Verification/compare_exact.py $W/translit-monkey-swift.txt $W/translit-monkey-icu.txt --show 4
 } | tee Verification/results/translit.txt
 }
 
