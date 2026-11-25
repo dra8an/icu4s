@@ -257,7 +257,13 @@ package final class NumberWriter: Sendable {
 
     package func withAffixes(_ pieces: NumberPieces, _ inner: String) -> String {
         let (prefix, suffix) = affixes(pieces, inner)
-        return prefix + inner + suffix
+        // One text with its room reserved, and nothing joined that is empty (S2, 2026-11-24: two new texts).
+        if prefix.isEmpty { return suffix.isEmpty ? inner : inner + suffix }
+        var text = prefix
+        text.reserveCapacity(prefix.utf8.count + inner.utf8.count + suffix.utf8.count)
+        text += inner
+        text += suffix
+        return text
     }
 
     /// The set "not a symbol and not a separator" of CLDR's rule for the space after a currency.
