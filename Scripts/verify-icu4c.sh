@@ -530,6 +530,11 @@ echo "== plural rules: the category of $(wc -l < Verification/plural-numbers.txt
 $VERIFY plurals Verification/plural-numbers.txt < $W/locales.txt > $W/plurals-swift.txt
 icu $W/icu_plurals Verification/plural-numbers.txt < $W/locales.txt > $W/plurals-icu.txt
 python3 -I -B Verification/compare_lines.py $W/plurals-swift.txt $W/plurals-icu.txt | cut -c1-300
+echo "== plural monkey: $(wc -l < Verification/plural-monkey-numbers.txt | tr -d ' ') random decimal numbers (Verification/plural_monkey_numbers.py), cardinal and ordinal, every identifier =="
+python3 -I -B Verification/plural_monkey_numbers.py 600 > Verification/plural-monkey-numbers.txt
+$VERIFY plurals Verification/plural-monkey-numbers.txt < $W/locales.txt > $W/plural-monkey-swift.txt
+icu $W/icu_plurals Verification/plural-monkey-numbers.txt < $W/locales.txt > $W/plural-monkey-icu.txt
+python3 -I -B Verification/compare_lines.py $W/plural-monkey-swift.txt $W/plural-monkey-icu.txt | cut -c1-300
 } | tee Verification/results/numbers.txt
 python3 -I -B Verification/write_goldens.py numbers $W
 # The cases of ICU4C's number formatter test (intltest/numbertest_api.cpp), for its port.
