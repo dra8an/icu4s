@@ -348,16 +348,17 @@ extension DecimalQuantity {
     /// What the plural rules look at, for the number as it will be written. With an exponent that a notation took
     /// out of the number, the digits are those of the whole number (1.2 with the exponent 6 is 1200000).
     package func pluralOperands() -> PluralOperands {
-        var digits: [UInt8] = []
-        if !isZeroish {
+        // The digits in a buffer on the stack (S2, 2026-11-24: an array for every number).
+        let count = isZeroish ? 0 : max(0, magnitude - lowerDisplayMagnitudeOfDigits + 1)
+        return withUnsafeTemporaryAllocation(of: UInt8.self, capacity: max(count, 1)) { buffer in
             var magnitude = self.magnitude
-            digits.reserveCapacity(max(0, magnitude - lowerDisplayMagnitudeOfDigits + 1))
-            while magnitude >= lowerDisplayMagnitudeOfDigits {
-                digits.append(digit(magnitude))
+            for k in 0..<count {
+                buffer[k] = digit(magnitude)
                 magnitude -= 1
             }
+            return PluralOperands(digits: UnsafeBufferPointer(rebasing: buffer[0..<count]),
+                                  scale: (isZeroish ? 0 : lowerDisplayMagnitudeOfDigits) + exponent,
+                                  visibleFraction: max(0, -lowerDisplayMagnitude - exponent), exponent: exponent)
         }
-        return PluralOperands(digits: digits, scale: (isZeroish ? 0 : lowerDisplayMagnitudeOfDigits) + exponent,
-                              visibleFraction: max(0, -lowerDisplayMagnitude - exponent), exponent: exponent)
     }
 }

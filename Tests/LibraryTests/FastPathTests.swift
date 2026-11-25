@@ -170,11 +170,11 @@ fileprivate struct SplitMix {
             let scale = random.below(60) - 30
             let text = String(decoding: digits.map { $0 + 48 }, as: UTF8.self) + "e\(scale)"
             let expected = Double(text) ?? 0
-            let made = PluralOperands.value(digits, scale)
+            let made = digits.withUnsafeBufferPointer { PluralOperands.value($0, scale) }
             if made.bitPattern != expected.bitPattern { wrong.append(text) }
         }
         #expect(wrong.isEmpty, "\(wrong.prefix(5))")
-        #expect(PluralOperands.value([], 3) == 0)
+        #expect([UInt8]().withUnsafeBufferPointer { PluralOperands.value($0, 3) } == 0)
     }
 }
 

@@ -18,7 +18,7 @@ public enum PluralType: Int, Sendable {
 
 extension PluralOperands {
     package init(_ value: Int) {
-        self.init(digits: Array(String(value.magnitude).utf8).map { $0 - 48 }, scale: 0, visibleFraction: 0)
+        self = Array(String(value.magnitude).utf8).map { $0 - 48 }.withUnsafeBufferPointer { PluralOperands(digits: $0, scale: 0, visibleFraction: 0) }
     }
 
     /// A number in decimal notation, with the digits after the decimal point as they are written: "1.50" has 2.
@@ -49,13 +49,13 @@ extension PluralOperands {
         var significant = Array(digits.drop { $0 == 0 })
         var shift = 0
         while let last = significant.last, last == 0 { significant.removeLast(); shift += 1 }
-        self.init(digits: significant, scale: scale + shift, visibleFraction: max(0, -scale))
+        self = significant.withUnsafeBufferPointer { PluralOperands(digits: $0, scale: scale + shift, visibleFraction: max(0, -scale)) }
     }
 
     /// A Double, with its shortest digits and no zeros at the end.
     package init(_ value: Double) {
         if value.isNaN || value.isInfinite {
-            self.init(digits: [], scale: 0, visibleFraction: 0)
+            self.init(digits: UnsafeBufferPointer(start: nil, count: 0), scale: 0, visibleFraction: 0)
             n = value.magnitude
         } else {
             self.init(decimal: "\(value.magnitude)")!

@@ -38,7 +38,7 @@ public struct PluralOperands: Sendable {
     /// gives it. With at most 15 digits and a power of 10 from -22 to 22, both numbers are exact in a Double and one
     /// multiplication or division rounds correctly (Clinger's fast path); else the text is parsed (S2, 2026-11-24: it
     /// was parsed for every number).
-    static func value(_ digits: [UInt8], _ scale: Int) -> Double {
+    static func value(_ digits: UnsafeBufferPointer<UInt8>, _ scale: Int) -> Double {
         if digits.isEmpty { return 0 }
         if digits.count <= 15 && scale >= -22 && scale <= 22 {
             var m: UInt64 = 0
@@ -51,8 +51,9 @@ public struct PluralOperands: Sendable {
     }
 
     /// From the digits of a number, the most significant first, and the power of 10 of the last digit.
-    /// `visibleFraction`: the digits after the decimal point that the text of the number shows.
-    package init(digits: [UInt8], scale: Int, visibleFraction: Int, exponent: Int = 0) {
+    /// `visibleFraction`: the digits after the decimal point that the text of the number shows. The digits are read in
+    /// place (S2, 2026-11-24: the caller made an array of them for every number).
+    package init(digits: UnsafeBufferPointer<UInt8>, scale: Int, visibleFraction: Int, exponent: Int = 0) {
         n = PluralOperands.value(digits, scale)
         func digit(_ magnitude: Int) -> UInt64 {
             let index = digits.count - 1 - (magnitude - scale)
