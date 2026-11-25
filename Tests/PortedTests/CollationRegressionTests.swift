@@ -99,3 +99,61 @@ struct CollationRegressionTests {
         #expect(c.compare(a, b) == sortKeyOrder(c, a, b), "\(c.compare(a, b)) \(c.sortKey(a).map { String($0, radix: 16) }) \(c.sortKey(b).map { String($0, radix: 16) })")
     }
 }
+
+/// ICU4X's own collator tests (components/collator/tests/tests.rs, ICU4X at d39c574), the ones that are not ports of
+/// ICU4C's tests (those are in CollationTests and the files of CollationRegressionTests). Not ported: the ones on UTF-16
+/// with unpaired surrogates (test_middle_contraction_markers, test_unpaired_surrogates: a String cannot hold them),
+/// Latin-1 input, and ICU4X's resolved options.
+struct ICU4XCollatorTests {
+    private func collator(_ locale: String = "und", _ options: Collator.Options = Collator.Options()) -> Collator {
+        full.collationTables.collator(options, inLocaleIdentifier: locale)
+    }
+
+    @Test func burmese() {
+        #expect(collator("my", Collator.Options(strength: .tertiary)).compare("", "\u{102D}\u{102F}\u{1037}") == .ascending)
+    }
+
+    /// The merge separator U+FFFE compares less than any other character, even U+0000 (ICU4X issue 6811).
+    @Test func fffeIssue6811() {
+        let c = collator("und", Collator.Options(strength: .identical))
+        #expect(c.compare("\u{FFFE}\u{1}", "\u{1}\u{FFFE}") == .ascending)
+        #expect(c.compare("\u{FFFE}\u{0}", "\u{0}\u{FFFE}") == .ascending)
+    }
+
+    /// A number of 511 digits against one of 510: "Less", as ICU4C (ICU4X: "a shared design bug").
+    @Test func numericZeros() {
+        var options = Collator.Options()
+        options.numeric = true
+        let left = "1" + String(repeating: "0", count: 510), right = "2" + String(repeating: "0", count: 509)
+        #expect(collator("und", options).compare(left, right) == .ascending)
+    }
+
+    /// The emoji collation (the keyword co: the tables of the collation types; the tables of the locales alone ignore it).
+    @Test func emoji() {
+        let c = full.collationTypeTables.collator(Collator.Options(strength: .secondary), inLocaleIdentifier: "und-u-co-emoji")
+        #expect(c.compare("😀", "😃") == .ascending)
+        #expect(c.compare("😀", "🔴") == .ascending)
+        // Without the type, root's order, as ICU4C's root collator: the red circle first.
+        #expect(collator("und", Collator.Options(strength: .secondary)).compare("😀", "🔴") == .descending)
+    }
+
+    @Test func identicalPrefixRootBuilder() {
+        let c = collator("und", Collator.Options(strength: .tertiary))
+        #expect(c.compare("\u{0CC8}\u{0CC6}\u{0CC2}\u{0CD6}", "\u{0CC8}\u{0CC6}\u{0CC2}\u{0CD5}") == .ascending)
+        #expect(c.compare("\u{0DC6}\u{0DD9}\u{0DCF}\u{AAF2}", "\u{0DC6}\u{0DD9}\u{0DCF}\u{0DCA}") == .ascending)
+    }
+
+    @Test func shiftedMaxVariableCurrency() {
+        #expect(collator("und", Collator.Options(ignoresPunctuation: true, maxVariable: .currency)).compare("", " ") == .same)
+    }
+
+    @Test func cantillation() {
+        #expect(collator("und", Collator.Options(strength: .quaternary)).compare("\u{05D3}\u{05D7}\u{05D9}\u{05AD}", "\u{05D3}\u{05D7}\u{05D9}") == .same)
+        #expect(collator("und", Collator.Options(strength: .identical)).compare("\u{05D3}\u{05D7}\u{05D9}\u{05AD}", "\u{05D3}\u{05D7}\u{05D9}") == .descending)
+    }
+
+    /// fi-FI has no data of its own: fi's.
+    @Test func regionFallback() {
+        #expect(collator("fi-FI").compare("ä", "z") == .descending)
+    }
+}
