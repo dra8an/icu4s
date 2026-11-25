@@ -46,15 +46,47 @@ public struct Converter: Sendable {
     var unicodeSetMaker: @Sendable (UnicodeSetKind) -> ConverterUnicodeSet
     /// The static data that ucnv_getType and the like read.
     let info: ConverterInfo
-    /// How `encode` writes a text straight from its UTF-8 when it can (S2, 2026-11-24); nil: always the conversion.
+    /// How `encode` and `decode` write a text straight from or to its UTF-8 when they can (S2, 2026-11-24); nil: always
+    /// the conversion.
     var directEncoding: DirectEncoding?
 
-    /// The algorithmic encodings that `encode` writes straight from the UTF-8 of a text.
+    /// The algorithmic encodings that `encode` and `decode` write straight from or to the UTF-8 of a text.
     enum DirectEncoding: Sendable {
         /// Each code point up to `highest` as one byte (ISO-8859-1, US-ASCII); a higher one: the conversion, with its callback.
         case latin1(highest: UInt32)
         /// UTF-16 in a byte order, without a byte order mark: every code point of a String has its units.
         case utf16(bigEndian: Bool)
+    }
+
+    /// The text of bytes by a direct encoding; nil where the conversion is needed (a byte out of range, a surrogate alone
+    /// or an odd count of bytes in UTF-16).
+    static func decode(_ bytes: [UInt8], _ direct: DirectEncoding) -> String? {
+        var failed = false
+        let text = String(unsafeUninitializedCapacity: 3 * bytes.count) { buffer -> Int in
+            var n = 0, i = 0
+            switch direct {
+            case .latin1(let highest):
+                for byte in bytes {
+                    if UInt32(byte) > highest { failed = true; return 0 }
+                    n = encodeUTF8(UInt32(byte), buffer.baseAddress!, n)
+                }
+            case .utf16(let bigEndian):
+                if bytes.count % 2 != 0 { failed = true; return 0 }
+                func unit(_ at: Int) -> UInt32 { bigEndian ? UInt32(bytes[at]) << 8 | UInt32(bytes[at + 1]) : UInt32(bytes[at + 1]) << 8 | UInt32(bytes[at]) }
+                while i < bytes.count {
+                    var c = unit(i)
+                    i += 2
+                    if c & 0xF800 == 0xD800 {
+                        guard c <= 0xDBFF, i < bytes.count, unit(i) & 0xFC00 == 0xDC00 else { failed = true; return 0 }
+                        c = 0x10000 + ((c - 0xD800) << 10) + (unit(i) - 0xDC00)
+                        i += 2
+                    }
+                    n = encodeUTF8(c, buffer.baseAddress!, n)
+                }
+            }
+            return n
+        }
+        return failed ? nil : text
     }
 
     /// `text` by a direct encoding; nil where the conversion is needed (a code point out of range, UTF-8 that is not
@@ -212,6 +244,9 @@ public struct Converter: Sendable {
 
     /// The text of bytes in the charset. With the callback `.stop`, input that cannot be converted is an error.
     public func decode(_ bytes: [UInt8]) throws(ConversionError) -> String {
+        // A table of 1 to 4 bytes whose characters all map plainly: straight to UTF-8 (S2).
+        if let table = mbcs, let text = table.decodeMapped(bytes) { return text }
+        if let directEncoding, let text = Converter.decode(bytes, directEncoding) { return text }
         var conversion = toUnicode(), out = UnicodeOutput(keepsOffsets: false)
         out.units.reserveCapacity(bytes.count)
         if let error = conversion.convert(bytes, flush: true, into: &out).error { throw error }

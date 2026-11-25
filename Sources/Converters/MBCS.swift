@@ -261,6 +261,53 @@ package final class MBCSTable: @unchecked Sendable {
         return (value, length)
     }
 
+    /// The UTF-16 unit of a final entry of the state table whose action is validDirect16, or valid16 with a unit below
+    /// U+FFFE at `offset` (the offset of the character so far) plus the entry's; nil for any other entry.
+    @inline(__always)
+    func directUnit(_ entry: UInt32, _ offset: Int) -> UInt16? {
+        switch Int((entry >> 20) & 0xf) {
+        case MBCS.validDirect16:
+            return UInt16(entry & 0xffff)
+        case MBCS.valid16:
+            let c = unicodeCodeUnits.u16(2 * (offset + Int(entry & 0xffff)))
+            return c < 0xfffe ? UInt16(c) : nil
+        default:
+            return nil
+        }
+    }
+
+    /// The text of bytes in a table of 1 to 4 bytes when every character is one that `directUnit` gives and is not a
+    /// surrogate, written straight as UTF-8 (the fast path of `Converter.decode`, S2, 2026-11-24); nil at the first
+    /// other one (the conversion then starts again from the start, with the callback) or at a character cut at the end.
+    func decodeMapped(_ bytes: [UInt8]) -> String? {
+        guard outputType == MBCS.output1 || outputType == MBCS.output2 || outputType == MBCS.output3 || outputType == MBCS.output4,
+              dbcsOnlyState == 0 else { return nil }
+        var failed = false
+        let text = String(unsafeUninitializedCapacity: 3 * bytes.count) { buffer -> Int in
+            var n = 0, state = 0, offset = 0, inCharacter = false
+            for byte in bytes {
+                let entry = stateTable[state * 256 + Int(byte)]
+                if entry & 0x80000000 == 0 {
+                    state = Int(entry >> 24)
+                    offset += Int(entry & 0xffffff)
+                    inCharacter = true
+                    continue
+                }
+                guard let unit = directUnit(entry, offset), unit & 0xF800 != 0xD800 else {
+                    failed = true
+                    return 0
+                }
+                n = encodeUTF8(UInt32(unit), buffer.baseAddress!, n)
+                state = Int((entry >> 24) & 0x7f)
+                offset = 0
+                inCharacter = false
+            }
+            if inCharacter || state != 0 { failed = true }
+            return failed ? 0 : n
+        }
+        return failed ? nil : text
+    }
+
     /// A text in the table's bytes when the table maps every character of it by `simpleBytes`, read from its UTF-8
     /// (the fast path of `Converter.encode`, S2, 2026-11-24: no machine, no conversion and no UTF-16); nil at the first
     /// other character (the conversion then starts again from the start, with the callback), or when the UTF-8 is not
@@ -637,63 +684,67 @@ struct MBCSToUnicode: ToUnicodeMachine {
             let action = Int((entry >> 20) & 0xf)
             let at = charStart >= 0 ? offsetOf(charStart) : -1
             var done = false
-            switch action {
-            case MBCS.valid16:
-                offset += Int(entry & 0xffff)
-                let c = table.unicodeCodeUnits.u16(2 * offset)
-                if c < 0xfffe {
-                    out.append(UInt16(c), at)
-                    done = true
-                } else if c == 0xfffe {
-                    let fallback = table.fallback(offset)
-                    if fallback != 0xfffe {
-                        out.append(UInt16(fallback), at)
+            // The units of validDirect16 and valid16 (shared with the direct decode of `Converter.decode`); the switch
+            // has the rest.
+            if let unit = table.directUnit(entry, offset) {
+                out.append(unit, at)
+                done = true
+            } else {
+                switch action {
+                case MBCS.valid16:
+                    offset += Int(entry & 0xffff)
+                    let c = table.unicodeCodeUnits.u16(2 * offset)
+                    if c < 0xfffe {
+                        out.append(UInt16(c), at)
                         done = true
+                    } else if c == 0xfffe {
+                        let fallback = table.fallback(offset)
+                        if fallback != 0xfffe {
+                            out.append(UInt16(fallback), at)
+                            done = true
+                        }
+                    } else {
+                        error = .illegalCharacter
                     }
-                } else {
+                case MBCS.valid16Pair:
+                    offset += Int(entry & 0xffff)
+                    let c = table.unicodeCodeUnits.u16(2 * offset)
+                    if c < 0xd800 {
+                        out.append(UInt16(c), at)
+                        done = true
+                    } else if c <= 0xdfff {
+                        // A roundtrip or fallback surrogate pair (fallbacks to Unicode are always used).
+                        out.append(UInt16(c & 0xdbff), at)
+                        out.append(UInt16(table.unicodeCodeUnits.u16(2 * (offset + 1))), at)
+                        done = true
+                    } else if c & 0xfffe == 0xe000 {
+                        out.append(UInt16(table.unicodeCodeUnits.u16(2 * (offset + 1))), at)
+                        done = true
+                    } else if c == 0xffff {
+                        error = .illegalCharacter
+                    }
+                case MBCS.validDirect20, MBCS.fallbackDirect20:
+                    entry &= 0xfffff
+                    out.append(UInt16(0xd800 | (entry >> 10)), at)
+                    out.append(UInt16(0xdc00 | (entry & 0x3ff)), at)
+                    done = true
+                case MBCS.changeOnly:
+                    if table.dbcsOnlyState == 0 {
+                        done = true
+                    } else {
+                        state = mode
+                        error = .illegalCharacter
+                    }
+                case MBCS.fallbackDirect16:
+                    out.append(UInt16(entry & 0xffff), at)
+                    done = true
+                case MBCS.unassigned:
+                    break
+                case MBCS.illegal:
                     error = .illegalCharacter
+                default:
+                    done = true
                 }
-            case MBCS.validDirect16:
-                out.append(UInt16(entry & 0xffff), at)
-                done = true
-            case MBCS.valid16Pair:
-                offset += Int(entry & 0xffff)
-                let c = table.unicodeCodeUnits.u16(2 * offset)
-                if c < 0xd800 {
-                    out.append(UInt16(c), at)
-                    done = true
-                } else if c <= 0xdfff {
-                    // A roundtrip or fallback surrogate pair (fallbacks to Unicode are always used).
-                    out.append(UInt16(c & 0xdbff), at)
-                    out.append(UInt16(table.unicodeCodeUnits.u16(2 * (offset + 1))), at)
-                    done = true
-                } else if c & 0xfffe == 0xe000 {
-                    out.append(UInt16(table.unicodeCodeUnits.u16(2 * (offset + 1))), at)
-                    done = true
-                } else if c == 0xffff {
-                    error = .illegalCharacter
-                }
-            case MBCS.validDirect20, MBCS.fallbackDirect20:
-                entry &= 0xfffff
-                out.append(UInt16(0xd800 | (entry >> 10)), at)
-                out.append(UInt16(0xdc00 | (entry & 0x3ff)), at)
-                done = true
-            case MBCS.changeOnly:
-                if table.dbcsOnlyState == 0 {
-                    done = true
-                } else {
-                    state = mode
-                    error = .illegalCharacter
-                }
-            case MBCS.fallbackDirect16:
-                out.append(UInt16(entry & 0xffff), at)
-                done = true
-            case MBCS.unassigned:
-                break
-            case MBCS.illegal:
-                error = .illegalCharacter
-            default:
-                done = true
             }
             offset = 0
             if done {

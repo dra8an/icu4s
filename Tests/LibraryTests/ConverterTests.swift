@@ -187,7 +187,8 @@ import TestSupport
         #expect(checked > 10_000 && direct > checked / 10, "\(checked) texts, \(direct) by the direct path")
     }
 
-    /// The direct encodings of ISO-8859-1, US-ASCII, UTF-16BE and UTF-16LE against the conversion.
+    /// The direct encodings of ISO-8859-1, US-ASCII, UTF-16BE and UTF-16LE against the conversion, both ways (the bytes
+    /// to decode with a byte left out or put in at times).
     @Test func algorithmicDirectEncodeGivesWhatTheConversionGives() {
         var state: UInt64 = 1124
         func next(_ n: Int) -> Int {
@@ -204,8 +205,47 @@ import TestSupport
                 let text = String(scalars)
                 #expect((try? converter.encode(text)) == (try? converter.encodeUnits(Array(text.utf16))), "\(converter.name) \(text.unicodeScalars.map { String($0.value, radix: 16) })")
                 if Converter.encode(text, converter.directEncoding!) != nil { direct += 1 }
+                if let bytes = try? converter.encodeUnits(Array(text.utf16)) {
+                    var changed = bytes
+                    if next(3) == 0, !changed.isEmpty { changed.remove(at: next(changed.count)) }
+                    if next(4) == 0 { changed.insert(UInt8(next(256)), at: next(changed.count + 1)) }
+                    let viaDecode = try? converter.decode(changed)
+                    let viaConversion = (try? converter.decodeUnits(changed)).map { String(decoding: $0, as: UTF16.self) }
+                    #expect(viaDecode == viaConversion, "\(converter.name) decode \(changed.map { String($0, radix: 16) })")
+                }
             }
         }
         #expect(direct > 3_000)
+    }
+
+    /// The direct decode of tables of 1 to 4 bytes against the conversion: the bytes of random mapped texts, some with
+    /// random bytes in them (illegal and unassigned sequences, characters cut at the end).
+    @Test func directDecodeGivesWhatTheConversionGives() {
+        let names = full.converterNames, tables = full.converterTables
+        var state: UInt64 = 2411
+        func next(_ n: Int) -> Int {
+            state = state &* 6364136223846793005 &+ 1442695040888963407
+            return Int((state >> 33) % UInt64(n))
+        }
+        var checked = 0, direct = 0
+        for name in names.allNames {
+            guard let converter = Converter(named: name, names: names, tables: tables), let table = converter.mbcs,
+                  [MBCS.output1, MBCS.output2, MBCS.output3, MBCS.output4].contains(table.outputType) else { continue }
+            let mapped = converter.unicodeSet(.roundtrip).ranges.flatMap { $0.lowerBound...min($0.upperBound, $0.lowerBound + 40) }
+                .filter { $0 < 0x10000 && Unicode.Scalar($0) != nil }
+            guard !mapped.isEmpty else { continue }
+            for _ in 0..<40 {
+                var scalars = String.UnicodeScalarView()
+                for _ in 0..<next(12) { scalars.append(Unicode.Scalar(mapped[next(mapped.count)])!) }
+                guard var bytes = try? converter.encode(String(scalars)) else { continue }
+                if next(3) == 0 { for _ in 0..<(1 + next(3)) { bytes.insert(UInt8(next(256)), at: next(bytes.count + 1)) } }
+                let viaDecode = try? converter.decode(bytes)
+                let viaConversion = (try? converter.decodeUnits(bytes)).map { String(decoding: $0, as: UTF16.self) }
+                #expect(viaDecode == viaConversion, "\(name): \(bytes.map { String($0, radix: 16) })")
+                if table.decodeMapped(bytes) != nil { direct += 1 }
+                checked += 1
+            }
+        }
+        #expect(checked > 5_000 && direct > checked / 3, "\(checked) texts, \(direct) by the direct path")
     }
 }
