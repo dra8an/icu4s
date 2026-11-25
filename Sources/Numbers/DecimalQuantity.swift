@@ -85,7 +85,10 @@ package struct DecimalQuantity: Sendable {
         if value.isInfinite { isInfinite = true; return }
         if value == 0 { return }
         // The description of a Double in Swift is these digits: "123.456", "1e-05", "1.5e+20".
-        guard let (digits, scale) = Array("\(value.magnitude)".utf8).withUnsafeBufferPointer({ DecimalQuantity.mantissa($0) }) else { return }
+        // The text read in place (most are small strings, kept without memory of their own: S2, 2026-11-24).
+        let text = "\(value.magnitude)"
+        guard let (digits, scale) = text.utf8.withContiguousStorageIfAvailable({ DecimalQuantity.mantissa($0) })
+                ?? Array(text.utf8).withUnsafeBufferPointer({ DecimalQuantity.mantissa($0) }) else { return }
         (self.digits, self.scale) = (digits, scale)
         compact()
     }
