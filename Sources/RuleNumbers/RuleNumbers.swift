@@ -421,7 +421,10 @@ struct RuleNumbers: Sendable {
 
     /// The digits of a whole number that is not below 0, also above the range of Int64 ("1e+20" is 21 digits).
     static func wholeDigits(_ value: Double) -> String {
-        if value < 9.2e18 { return String(Int64(value)) }
+        // Below 2^53 every whole Double is its own shortest form; above it ICU4C's DecimalFormat writes the shortest digits
+        // that give the Double back ("…712,830" for 147453316292712832), as `description` does (found 2026-11-25 by a
+        // monkey of the numbers written by rules: armn, taml and their decimal fallback beyond their range).
+        if value < 9_007_199_254_740_992 { return String(Int64(value)) }
         var text = "\(value)"
         var exponent = 0
         if let e = text.firstIndex(where: { $0 == "e" || $0 == "E" }) {

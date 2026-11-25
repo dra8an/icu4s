@@ -13,4 +13,12 @@ import Testing
         #expect(rules.format(Int64(-1)) == "−a" && rules.format(1.2) == "a,b" && rules.format(2.12) == "b,a b")
         #expect(rules.format(Int64(100)) == "c" && rules.format(Int64(10000)) == "xk" && rules.format(Int64(10001)) == "xka")
     }
+
+    /// The digits of a whole Double for a decimal fallback: above 2^53 the shortest digits that give it back, as ICU4C's
+    /// DecimalFormat (found 2026-11-25 by the rule number monkey: armn's fallback beyond its range).
+    @Test func wholeDigitsOfLargeDoubles() {
+        #expect(RuleNumbers.wholeDigits(147_453_316_292_712_823) == "147453316292712830")
+        #expect(RuleNumbers.wholeDigits(9_007_199_254_740_991) == "9007199254740991")
+        #expect(RuleNumbers.wholeDigits(1e20) == "100000000000000000000")
+    }
 }
