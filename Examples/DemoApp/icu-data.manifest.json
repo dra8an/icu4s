@@ -31,9 +31,6 @@
       ]
     },
     "regions/preferences": {
-      "keys": {
-        "region": []
-      },
       "sources": [
         "code"
       ]
