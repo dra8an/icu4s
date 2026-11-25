@@ -85,6 +85,8 @@ Mixed units and the unit of a region for a usage: 38 number skeletons with 13 nu
 
 **A unit that does not exist in a skeleton** (`unit/foobar`, `numbertest_api.cpp` unitUsageErrorCodes): ICU4C rejects the skeleton when it reads it (U_NUMBER_SKELETON_SYNTAX_ERROR). icu4s reads skeletons in `Numbers`, which does not know the units of the data, so the skeleton is read, and the error comes when the formatter is made (it has no unit of that name). Same result for an app, one step later.
 
+**`unit/generic` in a skeleton** (found 2026-11-25 by the unit monkey, `Verification/units_monkey_skeletons.py`): CLDR's unit temperature-generic ("°") is the one unit with names that is not in the conversion table of units.xml, so ICU4C's identifier parser (MeasureUnit::forIdentifier) does not know "generic" and rejects `unit/generic` (`measure-unit/temperature-generic` works). The library finds a unit by its names as well, so `unit/generic` writes "1°". The unit monkey's other 62,916 of 63,000 lines are the same; these 84 (14 per locale) are the only difference. Not changed: rejecting it would take a path that knows where a unit came from, for no gain to an app.
+
 ## Display names: the data
 
 The kinds `names/languages`, `names/scripts`, `names/regions` and `names/locales`, compared value by value with ICU4C's data files (`lang/*.txt`, `region/*.txt`, the context transforms of `locales/*.txt`): 897,566 values the same for the 960 identifiers. 2 values are in ICU4C's data and not in the pack: the short name of Hong Kong in `oc-ES` and of the United States in `sw-KE`. Both are the same as the plain name of the region there, so a text is the same with or without them.
