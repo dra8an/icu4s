@@ -43,8 +43,36 @@ public struct ListPatternFormatter: Sendable {
     /// The text of the list. No items: an empty text; 1 item: the item.
     public func format(_ items: [String]) -> String {
         guard var text = items.first else { return "" }
-        for i in items.indices.dropFirst() { text = icuSimpleFormat(pattern(joining: i, of: items), [text, items[i]]) }
+        for i in items.indices.dropFirst() {
+            let joining = pattern(joining: i, of: items)
+            if !ListPatternFormatter.appendJoined(&text, joining, items[i]) { text = icuSimpleFormat(joining, [text, items[i]]) }
+        }
         return text
+    }
+
+    /// A pattern that starts with "{0}", has "{1}" once and no other "{" or quote ("{0}, {1}", as most): the text so far
+    /// extended in place with the rest of the pattern and the item (S2, 2026-11-24: each join made a new text and an
+    /// array of the two). False for any other pattern, which `icuSimpleFormat` writes.
+    static func appendJoined(_ text: inout String, _ pattern: String, _ item: String) -> Bool {
+        // The UTF-8 offset of "{1}", when the pattern is such a pattern.
+        let place = pattern.utf8.withContiguousStorageIfAvailable { b -> Int? in
+            guard b.count >= 6, b[0] == UInt8(ascii: "{"), b[1] == UInt8(ascii: "0"), b[2] == UInt8(ascii: "}") else { return nil }
+            var found: Int? = nil
+            for k in 3..<b.count {
+                if b[k] == UInt8(ascii: "'") { return nil }
+                if b[k] == UInt8(ascii: "{") {
+                    guard found == nil, k + 2 < b.count, b[k + 1] == UInt8(ascii: "1"), b[k + 2] == UInt8(ascii: "}") else { return nil }
+                    found = k
+                }
+            }
+            return found
+        } ?? nil
+        guard let place else { return false }
+        let start = pattern.utf8.startIndex
+        text += pattern[pattern.utf8.index(start, offsetBy: 3)..<pattern.utf8.index(start, offsetBy: place)]
+        text += item
+        text += pattern[pattern.utf8.index(start, offsetBy: place + 3)...]
+        return true
     }
 
     /// The pattern that joins the text so far ({0}) and the item at `i` ({1}), as ICU4C's ListFormatter: "two" for 2

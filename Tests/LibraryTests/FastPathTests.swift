@@ -11,6 +11,7 @@ import TestSupport
 @testable import Normalization
 @testable import Collation
 import Numbers
+@testable import Lists
 
 private let mapper = full.caseMapData.caseMapper()
 
@@ -277,5 +278,25 @@ fileprivate struct SplitMix {
             #expect((a == b) == expected, "\(a) \(b)")
         }
         #expect(compared > 40_000 && equal > 10_000, "\(compared) compared, \(equal) equal")
+    }
+}
+
+/// The in-place join of lists (S2, 2026-11-24) against the simple formatter, on the patterns it takes and on those it
+/// must leave to the formatter.
+@Suite struct ListJoinTests {
+    @Test func inPlaceJoinIsTheSimpleFormat() {
+        let patterns = ["{0}, {1}", "{0} and {1}", "{0}、{1}", "{0}{1}", "{0} y {1}", "{0}, {1}.", "{1} {0}", "'{0}' {1}", "x{0}{1}",
+                        "{0} {1} {0}", "{0}{1", "{0", "{0}{2}", "{0} '{1}'", "{0} {{1}", "", "{1}", "{0}"]
+        var joined = 0
+        for pattern in patterns {
+            for (text, item) in [("a", "b"), ("", "c"), ("日本", "東京"), ("x{0}", "{1}y")] {
+                var inPlace = text
+                if ListPatternFormatter.appendJoined(&inPlace, pattern, item) {
+                    joined += 1
+                    #expect(inPlace.unicodeScalars.elementsEqual(icuSimpleFormat(pattern, [text, item]).unicodeScalars), "\(pattern)")
+                }
+            }
+        }
+        #expect(joined == 24, "\(joined) joins in place")
     }
 }
