@@ -149,7 +149,9 @@ public struct DomainNameConverter: Sendable {
 
     /// The mapping and normalization of ICU4C's "uts46" normalizer.
     func normalize(_ units: ArraySlice<UInt16>) -> [UInt16] {
-        var mapped = String.UnicodeScalarView()
+        // The code points, then the String in one pass (S2: appending to a UnicodeScalarView one at a time is slow).
+        var mapped: [UInt32] = []
+        mapped.reserveCapacity(units.count)
         var i = units.startIndex
         while i < units.endIndex {
             var c = UInt32(units[i])
@@ -160,14 +162,14 @@ public struct DomainNameConverter: Sendable {
             }
             let value = data.mapping.value(c)
             if value & 1 == 0 {
-                mapped.append(Unicode.Scalar(c) ?? "\u{FFFD}")
+                mapped.append(Unicode.Scalar(c) == nil ? 0xFFFD : c)
             } else {
-                var codePoints: [UInt32] = []
-                data.mapping.appendUnits(Int(value >> 8), Int((value >> 1) & 0x7F), to: &codePoints)
-                for d in codePoints { mapped.append(Unicode.Scalar(d) ?? "\u{FFFD}") }
+                let before = mapped.count
+                data.mapping.appendUnits(Int(value >> 8), Int((value >> 1) & 0x7F), to: &mapped)
+                for k in before..<mapped.count where Unicode.Scalar(mapped[k]) == nil { mapped[k] = 0xFFFD }
             }
         }
-        return utf16Units(of: nfc.normalize(String(mapped)))
+        return utf16Units(of: nfc.normalize(string(fromScalars: mapped)))
     }
 
     func isNormalized(_ units: [UInt16]) -> Bool {
