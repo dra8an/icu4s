@@ -20,6 +20,11 @@ package struct BidiProperties: @unchecked Sendable {
     /// 0 none, 1 opening, 2 closing.
     @inline(__always)
     package func bracketType(_ c: UInt32) -> UInt8 { UInt8((trie.value(c) >> 5) & 3) }
+    /// The class, the paired-bracket type and Bidi_Mirroring_Glyph of a code point, from one lookup.
+    func classBracketTypeAndMirror(_ c: UInt32) -> (BidiClass, UInt8, UInt32) {
+        let value = trie.value(c)
+        return (BidiClass(rawValue: UInt8(value & 0x1F)) ?? .L, UInt8((value >> 5) & 3), UInt32(Int32(bitPattern: c) &+ (Int32(bitPattern: value) >> 8)))
+    }
 
     /// Bidi_Mirroring_Glyph, else the code point itself.
     @inline(__always)
@@ -84,11 +89,13 @@ public struct BidiResolver: Sendable {
         while i < scalars.endIndex {
             starts.append(i)
             let c = scalars[i].value
-            classes.append(properties.bidiClass(c))
-            let type = properties.bracketType(c)
+            // The class, the paired-bracket type and the mirror from one lookup (S2, 2026-11-24: up to three of the
+            // same value).
+            let (bidiClass, type, mirrored) = properties.classBracketTypeAndMirror(c)
+            classes.append(bidiClass)
             types.append(type)
             // The key of a pair: the closing bracket, with U+2329, U+232A as U+3008, U+3009 (their canonical equivalents).
-            var key = type == 1 ? properties.mirror(c) : c
+            var key = type == 1 ? mirrored : c
             if key == 0x2329 { key = 0x3008 } else if key == 0x232A { key = 0x3009 }
             keys.append(key)
             scalars.formIndex(after: &i)

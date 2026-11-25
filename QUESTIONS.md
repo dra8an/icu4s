@@ -67,6 +67,7 @@ The user: "Lets go through last night work and check your decisions and open que
 | 11-24 | S2 locale names | the replacement of the brackets in the parts of a locale name only when a text has the first scalar of one (the generic `replacing` ran twice on every part): **locale display names 1.36–1.72× → 0.80–0.88× ICU4C (faster)** | (this) |
 | 11-24 | S2 Greek upper case | tried and dropped: the outputs of the case mapper as code point arrays (Greek upper case unchanged at 2.4×, +3.4 KB in a case app). The two temporary size measurements of this and of the message box were deleted from `Verification/benchmarks` (my own files of minutes before; the rule allows deleting only old build folders in the project: from now on such measurements run in the /tmp worktree) | (none) |
 | 11-24 | S2 segmentation benchmark | the benchmark's text of the boundaries appended to one string, as the ICU4C side does (it mapped to an array of strings and joined them: its own time): segmentation 1.5–1.85× ICU4C (was 1.6–2.1×); no library change | (this) |
+| 11-24 | S2 bidi lookups | the class, the paired-bracket type and the mirror of a character from one lookup of the trie (it was up to three of the same value) | (this) |
 
 Decided alone during the run (for the user's review):
 - S2 plural operands: +176 bytes of Core in every app for a plural value without parsing text (plural selection 1.8× faster, relative time 1.3×).
