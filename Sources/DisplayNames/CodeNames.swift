@@ -106,15 +106,35 @@ package struct CodeNameLookup: Sendable {
     package func adjusted(_ text: String, capital: Bool) -> String {
         guard let first = text.unicodeScalars.first, first.properties.isLowercase,
               options.capitalization == .beginningOfSentence || capital else { return text }
-        var scalars = text.unicodeScalars
-        scalars.removeFirst()
-        // The rules of the locale: the Turkish and Azerbaijani i, the Dutch ij.
-        if first == "i" && (language == "tr" || language == "az") { return "\u{130}" + String(scalars) }
-        if language == "nl", first == "i", scalars.first == "j" {
-            scalars.removeFirst()
-            return "IJ" + String(scalars)
+        // When the first letter is lowercase, ICU4C titlecases the start of each sentence (u_strToTitle with a sentence
+        // break iterator): also the letter after a sentence terminal that is not a full stop ("?", "!", the Myanmar "၊"
+        // that shn writes between the parts) and spaces ("sh (…၊ measure=metric)" is "Sh (…၊ Measure=metric)"). A full
+        // stop ends a sentence only before a capital letter (Unicode's rules SB6-8), so it never starts one here. Closing
+        // marks after the terminal are not looked at: no name of CLDR has them there. Found 2026-11-25 by the name
+        // monkey in every display locale.
+        var result = String.UnicodeScalarView()
+        var atStart = true, afterTerminal = false, dutchI = false
+        for scalar in text.unicodeScalars {
+            let properties = scalar.properties
+            if afterTerminal && !properties.isWhitespace { (atStart, afterTerminal) = (true, false) }
+            if dutchI && scalar == "j" {
+                result.append("J")
+            } else if atStart && properties.isLowercase {
+                // The rules of the locale: the Turkish and Azerbaijani i, the Dutch ij.
+                if scalar == "i" && (language == "tr" || language == "az") {
+                    result.append("\u{130}")
+                } else {
+                    result.append(contentsOf: properties.titlecaseMapping.unicodeScalars)
+                }
+                (atStart, dutchI) = (false, scalar == "i" && language == "nl")
+                continue
+            } else {
+                result.append(scalar)
+            }
+            (atStart, dutchI) = (false, false)
+            if properties.isSentenceTerminal && scalar != "." { afterTerminal = true }
         }
-        return first.properties.titlecaseMapping + String(scalars)
+        return String(result)
     }
 
     /// "en-GB" as "en_GB", "zh-hant" as "zh_Hant": the usual form of a code with more parts.

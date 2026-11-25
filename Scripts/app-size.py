@@ -94,6 +94,12 @@ import DatePatterns
 let formatter = DateIntervalSkeletonFormatter(skeleton: "yMMMd", among: [.gregorian], locale: CommandLine.arguments.last!)!
 print(formatter.format(fromSecondsSince1970: 0, toSecondsSince1970: 259_200, in: TimeZoneRules(.gmt)))
 ''', []),
+    "locale-names": (["LocaleNames", "DisplayNames"], '''import LocaleNames
+import DisplayNames
+var options = DisplayNameOptions()
+options.capitalization = .beginningOfSentence
+print(LocaleNamesFormatter(options, locale: CommandLine.arguments.last!).localeDisplayName("sh-u-ms-metric") ?? "-")
+''', []),
     "gender": (["Genders"], '''import Genders
 print(ListGender(locale: "fr").gender(of: [.female, .male]))
 ''', []),

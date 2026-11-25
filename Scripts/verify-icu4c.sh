@@ -682,9 +682,9 @@ $VERIFY localenames Verification/locale-name-items.txt < $W/locales.txt > $W/lna
 icu $W/icu_locale_names Verification/locale-name-items.txt < $W/locales.txt > $W/lnames-icu.txt
 python3 -I -B Verification/compare_lines.py $W/lnames-swift.txt $W/lnames-icu.txt | head -3 | cut -c1-300
 # The codes of 3 letters in an identifier ("eng-USA"): CLDR's aliases and the 2 lists in ICU4C's code.
-echo "== name monkey: $(wc -l < Verification/name-monkey-items.txt | tr -d ' ') random identifiers (Verification/name_monkey_items.py: deprecated and unknown codes, numeric regions, variants, -u-, -t-, -x-), 8 settings, 16 display locales (known: dialect names with a script and a region, D50b) =="
+echo "== name monkey: $(wc -l < Verification/name-monkey-items.txt | tr -d ' ') random identifiers (Verification/name_monkey_items.py: deprecated and unknown codes, numeric regions, variants, -u-, -t-, -x-), 8 settings, 17 display locales (shn: its separator ends a sentence) (known: dialect names with a script and a region, D50b) =="
 python3 -I -B Verification/name_monkey_items.py 800 > Verification/name-monkey-items.txt
-printf "en\nde\nfr\nja\nzh-Hant\nar\nru\nes-419\nhi\nsr-Latn\nko\npt\nfa\nhe\nth\nund\n" > $W/name-monkey-locales.txt
+printf "en\nde\nfr\nja\nzh-Hant\nar\nru\nes-419\nhi\nsr-Latn\nko\npt\nfa\nhe\nth\nund\nshn\n" > $W/name-monkey-locales.txt
 $VERIFY localenames Verification/name-monkey-items.txt < $W/name-monkey-locales.txt > $W/name-monkey-swift.txt
 icu $W/icu_locale_names Verification/name-monkey-items.txt < $W/name-monkey-locales.txt > $W/name-monkey-icu.txt
 python3 -I -B Verification/compare_lines.py $W/name-monkey-swift.txt $W/name-monkey-icu.txt | head -3 | cut -c1-300

@@ -89,6 +89,13 @@ import TestSupport
         #expect(names("cs") { $0.capitalization = .uiListOrMenu }.languageDisplayName("de") == "Němčina")
         #expect(names("cs") { $0.capitalization = .beginningOfSentence }.languageDisplayName("de") == "Němčina")
         #expect(names("cs") { $0.capitalization = .middleOfSentence }.languageDisplayName("de") == "němčina")
+        // A name with a small first letter gets a capital at the start of each sentence, as ICU4C titlecases it with a
+        // sentence break iterator: shn writes "၊" (a sentence terminal) between the parts. ICU4C's texts.
+        let shn = names("shn") { $0.capitalization = .beginningOfSentence }
+        #expect(shn.localeDisplayName("sh-u-co-pinyin-ms-metric")?.unicodeScalars.elementsEqual("Sh (ၸႅၵ်ႇၶပ်ႉ ပိၼ်းယိၼ်း၊ Measure=metric)".unicodeScalars) == true)
+        #expect(shn.localeDisplayName("sh-CN-abcdefgh-u-hc-h11")?.unicodeScalars.elementsEqual("Sh (ၶႄႇ၊ ABCDEFGH၊ Hours=h11)".unicodeScalars) == true)
+        // A name that starts with a capital or a letter without case is left as it is, all of it.
+        #expect(shn.localeDisplayName("sr-Kore-u-hc-h23")?.unicodeScalars.contains("h") == true)
     }
 
     /// The parts of an identifier, as ICU4C's Locale has them (the same identifiers are compared with ICU4C in againstICU4C).
