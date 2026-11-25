@@ -757,6 +757,20 @@ python3 -I -B Verification/converters_icu_data.py --aliases $ICU_DATA/mappings/c
 echo
 echo "== the tables of the converters with a mapping table, with ICU4C's .cnv files =="
 python3 -I -B Verification/converters_icu_data.py $ICU_DATA/mappings ${ICU_CNV:-experiments/02-icu4c-manifest/work/build-full/data/out/build/icudt80l} --show 10
+echo
+echo "== converter monkey, tables: 200 random texts from each converter's own repertoire and 200 random byte sequences of its own (Verification/converter_monkey_cases.py), random callbacks and pieces =="
+python3 -I -B Verification/converter_monkey_cases.py $ICU_DATA/mappings 200 > $W/convert-monkey-cases.txt
+$VERIFY convert < $W/convert-monkey-cases.txt > $W/convert-monkey-swift.txt
+icu $W/icu_convert < $W/convert-monkey-cases.txt > $W/convert-monkey-icu.txt
+python3 -I -B Verification/compare_conversions.py $W/convert-monkey-swift.txt $W/convert-monkey-icu.txt --show 10 | cut -c1-300
+echo "== converter monkey, states: 150 random texts for each of ${#STATEFUL[@]} converters with states (Verification/converter_monkey_stateful.py), and ICU4C's bytes for them back, whole and changed =="
+python3 -I -B Verification/converter_monkey_stateful.py $ICU_DATA/mappings 150 "${STATEFUL[@]}" > $W/convert-monkey-states1.txt
+icu $W/icu_convert < $W/convert-monkey-states1.txt > $W/convert-monkey-states1-icu.txt
+python3 -I -B Verification/converter_cases.py --back $W/convert-monkey-states1-icu.txt > $W/convert-monkey-states2.txt
+cat $W/convert-monkey-states1.txt $W/convert-monkey-states2.txt > $W/convert-monkey-states.txt
+$VERIFY convert < $W/convert-monkey-states.txt > $W/convert-monkey-states-swift.txt
+icu $W/icu_convert < $W/convert-monkey-states.txt > $W/convert-monkey-states-icu.txt
+python3 -I -B Verification/compare_conversions.py $W/convert-monkey-states-swift.txt $W/convert-monkey-states-icu.txt --show 10 | cut -c1-300
 } | tee Verification/results/converters.txt
 python3 -I -B Verification/write_goldens.py converters $W
 # The cases of ICU4C's data-driven conversion test (testdata/conversion.txt), for its port.
