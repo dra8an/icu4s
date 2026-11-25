@@ -44,6 +44,7 @@ public struct DecimalNumber: Sendable, Hashable, CustomStringConvertible, Lossle
         case roundTrip
     }
 
+    @usableFromInline
     package private(set) var quantity: DecimalQuantity
 
     package init(quantity: DecimalQuantity) {

@@ -30,6 +30,7 @@ public enum RoundingMode: Sendable {
     case halfFloor
 }
 
+@usableFromInline
 package struct DecimalQuantity: Sendable {
     /// The digits, the least significant first, with no zero at either end. Empty: the value is zero.
     private(set) var digits: [UInt8] = []
@@ -41,9 +42,11 @@ package struct DecimalQuantity: Sendable {
     package var isInfinite = false
     package var isNaN = false
     /// The fewest digits to show before and after the decimal point.
+    @usableFromInline
     package var minInteger = 0
     package var minFraction = 0
     /// The exponent that a notation took out of the number (scientific, compact), for the plural rules.
+    @usableFromInline
     package var exponent = 0
 
     package var precision: Int { digits.count }
@@ -318,6 +321,7 @@ package struct DecimalQuantity: Sendable {
 
     /// The number without the zeros that it shows before and after its digits: for a notation that moves the digits
     /// (scientific, compact), which has digits of its own.
+    @usableFromInline
     package var unpadded: DecimalQuantity {
         var copy = self
         copy.minInteger = 0

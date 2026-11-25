@@ -33,6 +33,7 @@ package struct NumberWriterRequest: ~Copyable {
 }
 
 /// Writes numbers in a locale. A class: a formatter that holds one is copied as one reference.
+@usableFromInline
 package final class NumberWriter: Sendable {
     /// The locale that the caller asked for, in canonical form.
     package let requestedLocale: String
@@ -134,6 +135,7 @@ package final class NumberWriter: Sendable {
     /// than the writer's (a compact pattern; the name of a currency in the pattern). `sign`: the sign display, where a
     /// plus sign of the number counts as `.always`. `perMille`: the percent sign of the pattern is a per mille sign;
     /// `dropCurrencySigns`: the currency signs of the pattern are left out.
+    @usableFromInline
     package func pieces(_ value: DecimalQuantity, pattern given: NumberPattern? = nil, affixSymbols givenSymbols: NumberAffixSymbols? = nil,
                         sign display: SignDisplay = .auto, approximately: Bool = false, perMille: Bool = false,
                         dropCurrencySigns: Bool = false, decimalSeparatorAlways: Bool = false) -> NumberPieces {
@@ -185,6 +187,7 @@ package final class NumberWriter: Sendable {
     }
 
     /// One number from its pieces, with padding to a width (Padder::padAndApply of ICU4C) when `padding` is given.
+    @usableFromInline
     package func assemble(_ pieces: NumberPieces, padding: (width: Int, text: String, position: Int)? = nil) -> String {
         var number = pieces.number + pieces.exponent
         let joining = pieces.outerPattern
@@ -260,6 +263,7 @@ package final class NumberWriter: Sendable {
     /// gives one digit more. Sets the exponent of the number, and gives the text of the exponent ("E-3"); "" for a number
     /// that is not finite. `zeroFraction`: for 0 with `requireMinInteger`, the digits after the decimal point to show
     /// instead of rounding (a pattern like "00.000E0").
+    @usableFromInline
     package func scientific(_ value: inout DecimalQuantity, interval: Int, requireMinInteger: Bool, zeroFraction: Int?,
                             minExponentDigits: Int, exponentSign: SignDisplay, round: (inout DecimalQuantity) -> Void) -> String {
         var exponent = 0
@@ -304,6 +308,7 @@ package final class NumberWriter: Sendable {
 
 /// RoundingImpl::apply of ICU4C: rounds a number for a precision, and sets the zeros that it shows after the decimal
 /// point. The precision of a currency (`.currency`) is resolved by the caller, which knows the currency.
+@usableFromInline
 package func applyPrecision(_ precision: NumberPrecision, to value: inout DecimalQuantity, mode: RoundingMode, hideTrailingZerosIfWhole: Bool) {
     if value.isNaN || value.isInfinite { return }
     let noLimit = Int.min
@@ -410,8 +415,12 @@ extension NumbersTable {
 /// The pieces of one formatted number, as ICU4C's NumberFormatterImpl has them before it joins them: the digits, the
 /// exponent (the inner modifier), the prefix and the suffix of the pattern (the middle one), the pattern of a unit or a
 /// currency name (the outer one).
+@usableFromInline
 package struct NumberPieces {
-    package var number = "", exponent = ""
+    package var number = ""
+    @usableFromInline
+    package var exponent = ""
+    @usableFromInline
     package var exponentValue: Int?
     package var prefix = "", suffix = ""
     package var prefixEndsWithCurrency = false, suffixStartsWithCurrency = false
@@ -427,6 +436,7 @@ package struct NumberPieces {
     package var outerPattern: String? { outer.flatMap { $0[outerCategory] } }
     /// The number has more digits before or after the decimal separator than ICU4C writes (kMaxFormattedDigits):
     /// ICU4C gives U_ILLEGAL_ARGUMENT_ERROR, and the library no text.
+    @usableFromInline
     package var tooManyDigits = false
     package static let maxDigits = 999_999
 

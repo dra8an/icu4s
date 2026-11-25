@@ -69,7 +69,8 @@ public struct PercentFormatter: Sendable {
 /// Writes a number in scientific notation, with the digits that it shows: 1.50 is "1.50E0", 0.00120 "1.20E-3", 1500
 /// "1.5E3". `engineering`: the exponent is a multiple of 3 (12345 is "12.345E3").
 public struct ScientificFormatter: Sendable {
-    package let writer: NumberWriter
+    @usableFromInline package let writer: NumberWriter
+    @usableFromInline
     let engineering: Bool
 
     package init(writer: NumberWriter, engineering: Bool) {
@@ -78,6 +79,9 @@ public struct ScientificFormatter: Sendable {
     }
 
     /// The text of a number in scientific notation: 1234 is "1.234E3".
+    // Emitted into the app that calls it (H2, 2026-11-24): an app that writes no scientific notation does not carry it
+    // (2.9 KB of code in every number app; Verification/benchmarks/separable-code.md).
+    @_alwaysEmitIntoClient
     public func format(_ number: DecimalNumber) -> String {
         // The notation has its own digits: the zeros that the number shows before and after its digits do not count.
         var value = number.quantity.unpadded
@@ -103,6 +107,7 @@ extension DecimalNumber {
 
     /// The digits from the highest that is not 0 down to the lowest that is not 0, or to the lowest shown after the
     /// decimal point: 3 for "1.50", 2 for "1500", 1 for "0".
+    @usableFromInline
     var significantDigitsShown: Int {
         if isZero { return 1 }
         let lowest = shownMagnitudes.lowerBound < 0 ? Swift.min(nonzeroMagnitudeEnd, shownMagnitudes.lowerBound) : nonzeroMagnitudeEnd
