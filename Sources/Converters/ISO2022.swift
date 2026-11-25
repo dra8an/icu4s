@@ -134,7 +134,32 @@ extension MBCSTable {
 
 /// The state of the shifts: the character set of G0 to G3 and which one is in use (ISO2022State).
 struct ISO2022State: Sendable {
-    var cs = [0, 0, 0, 0], g = 0, prevG = 0
+    var cs = CharsetSlots(), g = 0, prevG = 0
+}
+
+/// The character sets of G0 to G3, as 4 plain fields (S2, 2026-11-24: an array, made with each machine and copied when
+/// it changed).
+struct CharsetSlots: Sendable {
+    private var g0 = 0, g1 = 0, g2 = 0, g3 = 0
+
+    subscript(_ index: Int) -> Int {
+        get {
+            switch index {
+            case 0: return g0
+            case 1: return g1
+            case 2: return g2
+            default: return g3
+            }
+        }
+        set {
+            switch index {
+            case 0: g0 = newValue
+            case 1: g1 = newValue
+            case 2: g2 = newValue
+            default: g3 = newValue
+            }
+        }
+    }
 }
 
 // MARK: - To Unicode
