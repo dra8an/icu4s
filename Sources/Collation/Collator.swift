@@ -78,6 +78,8 @@ public struct Collator: Sendable {
         /// values: an option given as an argument wins. A value that ICU4C refuses (its ucol_open fails) is ignored, as
         /// are "-u-kk-" (the text is always normalized, which gives the same order) and "-u-kr-" (reordering is not built).
         static func keywords(of identifier: String) -> Options {
+            // No "@" and no part of one letter ("-u-"): no keywords, without parsing the identifier (S2, 2026-11-24).
+            if !hasKeywords(identifier) { return Options() }
             let values = LocaleKeywords(identifier).values
             func value(_ key: String, _ legacy: String) -> String? { values[key] ?? values[legacy] }
             func flag(_ key: String, _ legacy: String) -> Bool? {
@@ -302,8 +304,9 @@ extension CollationTypeTables {
 /// extensions, then each truncation ("az-IQ", "az", "und"), not the run-time fallbacks of the other data (az-IQ to
 /// az-Arab). The data has an entry for every identifier of its list where this gives another value than ICU4C.
 func truncationLookup(_ table: TableReader, _ kind: String, _ locale: String, key: Int) -> UnsafeRawBufferPointer? {
-    // The canonical identifier has no keywords: it is its own base.
-    var candidate = LocaleStart(table: table, kind: kind, identifier: locale).requested
+    // The canonical identifier has no keywords: it is its own base. An identifier in the canonical form already is
+    // taken as it is (S2, 2026-11-24: canonicalLocale was most of making a collator).
+    var candidate = isCanonical(locale) ? locale : LocaleStart(table: table, kind: kind, identifier: locale).requested
     while true {
         if let index = table.locales.locale(candidate.utf8), let reference = table.reference(locale: index, key: key) {
             return table.largeValue(reference)
@@ -359,4 +362,47 @@ extension Collator {
     public init(type: CollationType?, locale: String, options: Options = Options()) {
         self = CollationTypeTables.tables.collator(options, type: type, inLocaleIdentifier: locale)
     }
+}
+
+/// True when an identifier has keywords: an "@", or a part of one letter after the first (an extension, as "-u-").
+func hasKeywords(_ identifier: String) -> Bool {
+    var length = 0, isFirst = true
+    for byte in identifier.utf8 {
+        if byte == UInt8(ascii: "@") { return true }
+        if byte == UInt8(ascii: "-") || byte == UInt8(ascii: "_") {
+            if !isFirst && length == 1 { return true }
+            (isFirst, length) = (false, 0)
+        } else {
+            length += 1
+        }
+    }
+    return !isFirst && length == 1
+}
+
+/// True when canonicalLocale gives the identifier back as it is: a language of 2 or 3 lowercase letters (not "root"), then
+/// parts after "-" that are a script of 4 letters with the first in uppercase, a region of 2 uppercase letters or of 3
+/// digits.
+func isCanonical(_ identifier: String) -> Bool {
+    // Each part's length and the kinds of its bytes, checked at its end: bit 0 lowercase letter, 1 uppercase, 2 digit.
+    var part = 0, length = 0, firstKind = 0, restKinds = 0
+    func partIsCanonical() -> Bool {
+        if part == 0 { return (length == 2 || length == 3) && (firstKind | restKinds) == 1 }
+        switch length {
+        case 4: return firstKind == 2 && restKinds == 1
+        case 2: return (firstKind | restKinds) == 2
+        case 3: return (firstKind | restKinds) == 4
+        default: return false
+        }
+    }
+    for byte in identifier.utf8 {
+        if byte == UInt8(ascii: "-") {
+            guard partIsCanonical() else { return false }
+            (part, length, firstKind, restKinds) = (part + 1, 0, 0, 0)
+            continue
+        }
+        let kind = byte >= 0x61 && byte <= 0x7A ? 1 : byte >= 0x41 && byte <= 0x5A ? 2 : byte >= 0x30 && byte <= 0x39 ? 4 : 8
+        if length == 0 { firstKind = kind } else { restKinds |= kind }
+        length += 1
+    }
+    return partIsCanonical()
 }

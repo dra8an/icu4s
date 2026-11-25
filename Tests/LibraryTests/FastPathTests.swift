@@ -9,6 +9,7 @@ import Testing
 @testable import CaseMapping
 import TestSupport
 @testable import Normalization
+@testable import Collation
 
 private let mapper = full.caseMapData.caseMapper()
 
@@ -218,5 +219,33 @@ fileprivate struct SplitMix {
             let made = icuSimpleFormat(format, given), expected = Self.byScalars(format, given)
             #expect(made.unicodeScalars.elementsEqual(expected.unicodeScalars), "\(format) \(given)")
         }
+    }
+}
+
+/// The shortcuts of making a collator: an identifier without keywords skips their parse, and one in the canonical form
+/// skips canonicalLocale. Both against the full functions, on the locales of the data with changes of case and of the
+/// separator, keywords and extensions added.
+@Suite struct CollatorIdentifierTests {
+    @Test func shortcutsAgreeWithTheFullParse() {
+        var identifiers = ["en", "de-AT", "zh-Hant-TW", "sr-Latn", "es-419", "root", "EN", "en_US", "en-us", "de-u-co-phonebk",
+                           "de@collation=phonebook", "en-x-private", "a", "", "-", "en-", "und", "ja-JP-u-ca-japanese", "sl-rozaj",
+                           "zh-hant", "zh-HANT", "i-klingon", "en-US-POSIX", "en-a-bc"]
+        let (table, locales) = full.table("collation")
+        let list = TableReader(table: table, locales: locales, kind: 30, name: "collation").locales
+        for index in 0..<list.count {
+            let line = list.name(index)
+            identifiers += [line, line.uppercased(), line.lowercased(), String(line.map { $0 == "-" ? "_" : $0 }), line + "-u-kn-true",
+                            line + "@colStrength=primary"]
+        }
+        var canonical = 0
+        for identifier in identifiers {
+            // "No keywords" must be right; a yes only takes the full parse (an extension of other keys, "-x-").
+            if !hasKeywords(identifier) { #expect(LocaleKeywords(identifier).values.isEmpty, "\(identifier)") }
+            if isCanonical(identifier) {
+                canonical += 1
+                #expect(canonicalLocale(identifier) == identifier, "\(identifier)")
+            }
+        }
+        #expect(canonical > 100, "\(canonical) canonical identifiers")
     }
 }
