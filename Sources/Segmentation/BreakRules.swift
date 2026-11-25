@@ -123,6 +123,7 @@ package struct BreakRules: @unchecked Sendable {
     /// of the segment that ends there; 0 for the start). As the calls of RuleBasedBreakIterator::next() from the start.
     package func boundaries(_ text: [UInt32]) -> [(offset: Int, status: Int)] {
         var result = [(offset: 0, status: 0)]
+        result.reserveCapacity(text.count + 1)   // at most one boundary after each scalar (S2)
         var lookAheadMatches = [Int](repeating: -1, count: max(lookAheadResultsSize, 1))
         var position = 0
         while position < text.count {

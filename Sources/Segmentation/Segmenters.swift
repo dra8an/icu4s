@@ -13,6 +13,9 @@ extension LineStyleSegmentation: @unchecked @retroactive Sendable {}
 /// The code points of a text, and the index of each in the text (and the end).
 private func scalarsAndIndexes(_ text: String) -> ([UInt32], [String.Index]) {
     var values: [UInt32] = [], indexes: [String.Index] = []
+    // At most one scalar for each byte of UTF-8: the arrays do not grow on the way (S2).
+    values.reserveCapacity(text.utf8.count)
+    indexes.reserveCapacity(text.utf8.count + 1)
     var index = text.unicodeScalars.startIndex
     for scalar in text.unicodeScalars {
         values.append(scalar.value)
@@ -21,6 +24,14 @@ private func scalarsAndIndexes(_ text: String) -> ([UInt32], [String.Index]) {
     }
     indexes.append(text.endIndex)
     return (values, indexes)
+}
+
+/// The boundaries of a text by some rules (its start and the end of each segment), without their statuses: one array
+/// less than `segment(_:_:)` and a map (S2).
+private func boundaryIndexes(_ text: String, _ rules: BreakRules) -> [String.Index] {
+    let (values, indexes) = scalarsAndIndexes(text)
+    if values.isEmpty { return [text.startIndex] }
+    return rules.boundaries(values).map { indexes[$0.offset] }
 }
 
 /// The boundaries of a text by some rules: its start, the end of each segment, and the rule status of each.
@@ -36,7 +47,7 @@ public struct GraphemeClusterSegmenter: Sendable {
     let rules: BreakRules
 
     /// The boundaries: the start of the text, then the end of each cluster.
-    public func segment(_ text: String) -> [String.Index] { Segmentation.segment(text, rules).map(\.index) }
+    public func segment(_ text: String) -> [String.Index] { boundaryIndexes(text, rules) }
 
     /// The rule statuses of the segments, as ICU4C's getRuleStatus gives them (for a check against ICU4C).
     package func ruleStatuses(_ text: String) -> [Int] { Segmentation.segment(text, rules).dropFirst().map(\.status) }
@@ -72,7 +83,7 @@ public struct WordSegmenter: Sendable {
     let rules: BreakRules
 
     /// The boundaries: the start of the text, then the end of each segment.
-    public func segment(_ text: String) -> [String.Index] { Segmentation.segment(text, rules).map(\.index) }
+    public func segment(_ text: String) -> [String.Index] { boundaryIndexes(text, rules) }
 
     /// The segments, each with its type.
     public func segments(_ text: String) -> [(range: Range<String.Index>, type: WordType)] {
@@ -89,7 +100,7 @@ public struct SentenceSegmenter: Sendable {
     let rules: BreakRules
 
     /// The boundaries: the start of the text, then the end of each sentence.
-    public func segment(_ text: String) -> [String.Index] { Segmentation.segment(text, rules).map(\.index) }
+    public func segment(_ text: String) -> [String.Index] { boundaryIndexes(text, rules) }
 
     /// The rule statuses of the sentences (ICU4C's UBRK_SENTENCE_TERM 0, UBRK_SENTENCE_SEP 100), for a check against ICU4C.
     package func ruleStatuses(_ text: String) -> [Int] { Segmentation.segment(text, rules).dropFirst().map(\.status) }
@@ -113,7 +124,7 @@ public struct LineSegmenter: Sendable {
     let rules: BreakRules
 
     /// The boundaries: the start of the text, then each position where a line may end.
-    public func segment(_ text: String) -> [String.Index] { Segmentation.segment(text, rules).map(\.index) }
+    public func segment(_ text: String) -> [String.Index] { boundaryIndexes(text, rules) }
 
     /// The rule statuses (ICU4C's UBRK_LINE_SOFT 0, UBRK_LINE_HARD 100: after a line break character), for a check.
     package func ruleStatuses(_ text: String) -> [Int] { Segmentation.segment(text, rules).dropFirst().map(\.status) }

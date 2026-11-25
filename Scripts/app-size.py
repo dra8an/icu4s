@@ -86,6 +86,9 @@ print(RelativeTimeFormatter(unit: .day, numeric: .auto, locale: CommandLine.argu
 let converter = Converter(named: CommandLine.arguments.last!)!
 print(try! converter.encode("Grüße"), try! converter.decode([0x47, 0x72, 0xFC]))
 ''', []),
+    "words": (["Segmentation"], '''import Segmentation
+print(WordSegmenter(locale: "en").segment(CommandLine.arguments.last!).count)
+''', []),
     "gender": (["Genders"], '''import Genders
 print(ListGender(locale: "fr").gender(of: [.female, .male]))
 ''', []),
