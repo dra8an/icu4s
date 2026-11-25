@@ -108,6 +108,27 @@ public struct CaseMapper: Sendable {
                             scalarIndex += 1
                             continue
                         }
+                        // The rules of Turkish and Lithuanian for I, i and J that need no context: before an ASCII
+                        // character or at the end, the walks of SpecialCasing (isFollowedByDotAbove, isFollowedByMoreAbove)
+                        // stop at once (no ASCII character is an accent), so no text of code points is made (S2).
+                        // Only a lowercased I (Turkish) or I and J (Lithuanian) depend on what follows; the other cases of
+                        // I, i, J and j are fixed.
+                        let turkish = locale == .turkish
+                        let dependsOnNext = !upper && (b == 0x49 || (!turkish && b == 0x4A))
+                        if !dependsOnNext || i + 1 == count || source[i + 1] < 0x80 {
+                            let mapped: UInt32
+                            if turkish && upper && b == 0x69 {
+                                mapped = 0x130
+                            } else if turkish && !upper && b == 0x49 {
+                                mapped = 0x131
+                            } else {
+                                mapped = UInt32(upper ? (b &- 0x61 < 26 ? b &- 0x20 : b) : (b &- 0x41 < 26 ? b &+ 0x20 : b))
+                            }
+                            n = encodeUTF8(mapped, out, n)
+                            i += 1
+                            scalarIndex += 1
+                            continue
+                        }
                     }
                     let (c, length) = decodeValidUTF8(source, i)
                     if n + 12 > capacity { return nil }
