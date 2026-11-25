@@ -299,3 +299,69 @@ struct FCDTests {
         }
     }
 }
+
+/// ICU4X's normalizer tests (components/normalizer/tests/tests.rs, ICU4X at d39c574): the texts of test_nfd_basic,
+/// test_nfkd_basic, test_nfc_basic, test_nfkc_basic, test_accented_digraph and test_ddd. The rest of the file tests
+/// ICU4X's Rust API (UTF-8 and UTF-16 errors, owned forms) or NormalizationTest.txt, which NormalizationConformance runs.
+@Suite struct ICU4XNormalizerTests {
+    @Test func basic() {
+        let cases: [(String, String, String)] = [
+        ("nfd", "\u{E4}", "a\u{308}"),
+        ("nfd", "\u{C4}", "A\u{308}"),
+        ("nfd", "\u{1EC7}", "e\u{323}\u{302}"),
+        ("nfd", "\u{1EC6}", "E\u{323}\u{302}"),
+        ("nfd", "\u{1D15E}", "\u{1D157}\u{1D165}"),
+        ("nfd", "\u{2126}", "\u{3A9}"),
+        ("nfd", "\u{FF8D}\u{FF9E}", "\u{FF8D}\u{FF9E}"),
+        ("nfd", "\u{FF8D}\u{FF9F}", "\u{FF8D}\u{FF9F}"),
+        ("nfd", "\u{FB01}", "\u{FB01}"),
+        ("nfd", "\u{FDFA}", "\u{FDFA}"),
+        ("nfd", "\u{320E}", "\u{320E}"),
+        ("nfd", "\u{345}", "\u{345}"),
+        ("nfkd", "\u{E4}", "a\u{308}"),
+        ("nfkd", "\u{C4}", "A\u{308}"),
+        ("nfkd", "\u{1EC7}", "e\u{323}\u{302}"),
+        ("nfkd", "\u{1EC6}", "E\u{323}\u{302}"),
+        ("nfkd", "\u{1D15E}", "\u{1D157}\u{1D165}"),
+        ("nfkd", "\u{2126}", "\u{3A9}"),
+        ("nfkd", "\u{FF8D}\u{FF9E}", "\u{30D8}\u{3099}"),
+        ("nfkd", "\u{FF8D}\u{FF9F}", "\u{30D8}\u{309A}"),
+        ("nfkd", "\u{FB01}", "fi"),
+        ("nfkd", "\u{FDFA}", "\u{635}\u{644}\u{649} \u{627}\u{644}\u{644}\u{647} \u{639}\u{644}\u{64A}\u{647} \u{648}\u{633}\u{644}\u{645}"),
+        ("nfkd", "\u{320E}", "(\u{1100}\u{1161})"),
+        ("nfkd", "\u{345}", "\u{345}"),
+        ("nfc", "a\u{308}", "\u{E4}"),
+        ("nfc", "A\u{308}", "\u{C4}"),
+        ("nfc", "e\u{323}\u{302}", "\u{1EC7}"),
+        ("nfc", "E\u{323}\u{302}", "\u{1EC6}"),
+        ("nfc", "\u{1D15E}", "\u{1D157}\u{1D165}"),
+        ("nfc", "\u{2126}", "\u{3A9}"),
+        ("nfc", "\u{FF8D}\u{FF9E}", "\u{FF8D}\u{FF9E}"),
+        ("nfc", "\u{FF8D}\u{FF9F}", "\u{FF8D}\u{FF9F}"),
+        ("nfc", "\u{FB01}", "\u{FB01}"),
+        ("nfc", "\u{FDFA}", "\u{FDFA}"),
+        ("nfc", "\u{320E}", "\u{320E}"),
+        ("nfc", "\u{345}", "\u{345}"),
+        ("nfkc", "a\u{308}", "\u{E4}"),
+        ("nfkc", "A\u{308}", "\u{C4}"),
+        ("nfkc", "e\u{323}\u{302}", "\u{1EC7}"),
+        ("nfkc", "E\u{323}\u{302}", "\u{1EC6}"),
+        ("nfkc", "\u{1D15E}", "\u{1D157}\u{1D165}"),
+        ("nfkc", "\u{2126}", "\u{3A9}"),
+        ("nfkc", "\u{FF8D}\u{FF9E}", "\u{30D9}"),
+        ("nfkc", "\u{FF8D}\u{FF9F}", "\u{30DA}"),
+        ("nfkc", "\u{FB01}", "fi"),
+        ("nfkc", "\u{FDFA}", "\u{635}\u{644}\u{649} \u{627}\u{644}\u{644}\u{647} \u{639}\u{644}\u{64A}\u{647} \u{648}\u{633}\u{644}\u{645}"),
+        ("nfkc", "\u{320E}", "(\u{AC00})"),
+        ("nfkc", "\u{345}", "\u{345}"),
+        ("nfkd", "\u{1C4}\u{323}", "DZ\u{323}\u{30C}"),
+        ("nfkd", "DZ\u{30C}\u{323}", "DZ\u{323}\u{30C}"),
+        ("nfd", "\u{DDD}\u{334}", "\u{DD9}\u{DCF}\u{334}\u{DCA}"),
+        ]
+        #expect(cases.count == 51)
+        for (form, input, output) in cases {
+            let made = form == "nfd" ? nfd.normalize(input) : form == "nfkd" ? nfkd.normalize(input) : form == "nfc" ? nfc.normalize(input) : nfkc.normalize(input)
+            #expect(made.unicodeScalars.elementsEqual(output.unicodeScalars), "\(form) \(input.unicodeScalars.map { String($0.value, radix: 16) })")
+        }
+    }
+}
