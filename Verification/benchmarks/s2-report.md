@@ -17,6 +17,8 @@ agree with ICU4C's, the tests pass, and the full `Scripts/verify-icu4c.sh` gives
 | S2 evening (21:38) | 245 | 1.15 | 40 | 13 | 1 | 103 |
 | S2 night (22:42) | 245 | 1.00 | 26 | 9 | 1 | 123 |
 | S2 end of day 1 (23:48) | 253 | 0.99 | 22 | 7 | 1 | 132 |
+| S2 day 2 (11-25 02:00), the rows of day 1 | 255 | 1.00 | 19 | 8 | 1 | 128 |
+| S2 day 2, with the 3 new rows of numbers by rules | 258 | 1.02 | 22 | 11 | 4 | 128 |
 
 By component (the median ratio of its rows to ICU4C; a ratio below 1 is faster than ICU4C):
 
@@ -48,6 +50,32 @@ By component (the median ratio of its rows to ICU4C; a ratio below 1 is faster t
 | units | 8 | 2.94 | 2.33 | 1.57 | 0.75–1.73 |
 
 The rows added in S2 (number ranges, UnicodeSets, code names, collation search, relative date styles) have no S1 value. Every row's outputs agree with ICU4C's but the 4 known differences of dictionary segmentation (Thai, Japanese, Chinese).
+
+## Day 2 (2026-11-25)
+
+The day's runs: the full verify and full tests the same as committed; the speed file rerun at 01:10 (median 1.00, the moves
+within the run-to-run noise), and again after the steps below. Most of the day went to the fallback (the ICU4C test audit:
+223 missing tests → 0; three bugs fixed on the way, see QUESTIONS.md). The steps of S2:
+
+- **Normalization**: the conjoining jamo of Hangul (U+1100–U+11FF: class 0, no decomposition) skip the trie in both
+  passes: NFC of decomposed Korean 190 → 146 ns, NFKC 213 → 150 ns (+332 bytes in an NFC app); the composition writes in
+  the array's buffer (no uniqueness check per write): decomposed Vietnamese −8%, Korean −6% (−84 bytes).
+- **Case mapping**: a letter already in the wanted case is copied before the exception path. о, в, с, т, д have
+  exceptions (their case closure with U+1C80...), so most Russian letters took the slow path: lower ru 82 → 62 ns
+  (2.6× → 1.95×), lower el 100 → 69 ns (+148 bytes).
+- **Unit identifiers** (a new row, MeasureUnit(identifier:)): 15.7× ICU4C. The token reader made an array of each of ~50
+  texts for every token and 14 "powN-" strings: compared in place, 7,025 → 2,010 ns (4.5×; −160 bytes in a units app).
+- **Numbers written by rules** (new rows): the outputs agree, but 41–209× ICU4C: RuleNumbers' C hook gets the rules' text
+  and parses it on every call. A cache or a prepared engine are design choices: a question for the user.
+- Tried and dropped: the NFC_QC=Maybe search without branches, Punycode's loops on the buffer, UTrie2.get emitted into
+  its callers (all no gain or slower).
+- Size: the example apps are 2.7–10.5 KB larger than before S2 (11-24 17:31). A currency app's machine code is +3.3 KB
+  over all of S2, about the sum of the steps; its file +17.5 KB because one step crossed a 16 KB page edge.
+
+What is left needs a choice of the user (QUESTIONS.md, "Questions found during S2"): the UnicodeSet property cache
+(unicodeset.parse 11×), converters' existential machines (Big5, ISO-2022-JP 3.4–3.8×), the normalization data as one
+lookup (the quick check under NFC/NFKC of Hindi 1.9–2.0×, StringPrep, IDNA), numbers by rules (41–209×). IDNA (2.7–3.4×)
+and bidi (2.6×) spend their time in the algorithms' passes, spread over many lines.
 
 ## What changed, by component
 
