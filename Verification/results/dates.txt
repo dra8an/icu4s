@@ -25,6 +25,17 @@ compared: 200117 values (locales: 1000). The same: 200114. Different: 3 {'anothe
 == date monkey: 300 random patterns in random calendars (Verification/date_monkey_patterns.py), 12 points in time, the locales of Verification/date-monkey-locales.txt ==
 compared: 36000 (locales: 10). The same: 36000. Different: 0
 
+== extreme points in time: ±infinity, ±1e300, ±9.3e18, ±9.2e15, ±8.64e15, ±1.8e14, ±1e12 seconds and 5e-324, every calendar, en ar ja (known: the Hebrew year limit and the Chinese astronomy before 180,000 years ago, known-differences.md) ==
+compared: 810 (the keys as numbers). Different: 72, in: chinese dangi hebrew
+
+== calendar monkey: every date field (G y-MM-dd r U l F D w W e c Y) of the 18 calendars at 3,000 random points from 1600 to 2400 (Verification/calendar_monkey_instants.py), en (known: r in ethiopic-amete-alem, ICU4C's bug, known-differences.md) ==
+compared: 54000 (locales: 1). The same: 51000. Different: 3000
+    locales with a difference: 1. en 3000
+
+== day periods: B and b in 3 widths at every hour and at noon, every identifier (known: decision 93; ar-LY and ar-SA's wide night, known-differences.md) ==
+compared: 150000 (locales: 1000). The same: 149464. Different: 536
+    locales with a difference: 9. ky-TR 150, sr-RO 81, sr-TR 81, ku-AM 54, ku-AZ 54, ku-GE 54, ku-TM 54, ar-LY 4, ar-SA 4
+
 == skeleton monkey: 500 random skeletons (Verification/date_monkey_skeletons.py), the best pattern: Gregorian in every identifier; 15 other calendars in every 25th ==
 (known: the 7 identifiers of decision 93; es-419 and its children in the other calendars, known-differences.md)
 compared: 500000 (locales: 1000). The same: 497889. Different: 2111
@@ -44,6 +55,10 @@ compared: 1716000 (locales: 1000). The same: 1705748. Different: 10252
 compared: 768000 (locales: 1000). The same: 762706. Different: 5294
     locales with a difference: 8. ky-TR 768, sr-RO 768, sr-TR 768, ku-AM 738, ku-AZ 738, ku-GE 738, ku-TM 738, ur-IN 38
     by style: day 636, hour 660, minute 660, month 660, quarter 660, second 660, week 698, year 660
+
+== relative time monkey: 120 random numbers (Verification/relative_time_monkey_numbers.py), 3 widths, 8 units, numeric always and auto, every 5th identifier (known: the 7 identifiers of decision 93, ur-IN's week texts) ==
+compared: 1152000 (locales: 200). The same: 1134780. Different: 17220
+    locales with a difference: 3. sr-RO 5760, ku-AZ 5730, ku-TM 5730
 
 == the relative date styles (UDAT_*_RELATIVE): 4 date styles, 3 time styles, 4 capitalizations, 7 days around today ==
 compared: 336000 (locales: 1000). The same: 333840. Different: 2160

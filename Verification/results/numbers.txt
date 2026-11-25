@@ -24,6 +24,10 @@ compared: 691200 (locales: 6). The same: 690816. Different: 384
     locales with a difference: 6. ar 64, de 64, en 64, fr 64, hi 64, ja 64
     by style: all 96, auto 96, none 96, unit 96
 
+== malformed skeletons: 3000 odd and malformed skeletons (Verification/number_malformed_skeletons.py) × 5 numbers, en ar ja (known: a negative increment, known-differences.md) ==
+compared: 44985 (locales: 3). The same: 44670. Different: 315
+    locales with a difference: 3. ar 105, en 105, ja 105
+
 == number value monkey: 300 random decimal numbers (Verification/number_monkey_values.py: up to 30 digits, exponents -30 to 30, halves, near powers of ten) × 64 skeletons, en de ar hi ja fr ==
 compared: 113400 (locales: 6). The same: 113400. Different: 0
 
