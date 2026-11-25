@@ -3,9 +3,13 @@
 // testAreBidiConfusable on the module SpoofBidi (decision 154). The comparison with ICU4C's
 // spoof checker (checks, skeletons, areConfusable) is Scripts/verify-icu4c.sh spoof.
 
+import Foundation
 import Testing
 import Core
 import Spoof
+import Normalization
+import UnicodeProperties
+import DataKit
 import SpoofBidi
 import TestSupport
 
@@ -71,5 +75,64 @@ private func same(_ a: String, _ b: String) -> Bool { a.unicodeScalars.elementsE
         #expect(data.areBidiConfusable("J-2", "J\u{200F}2\u{2013}\u{200F}", direction: .leftToRight, checker: checker) == .singleScriptConfusable)
         // Not confusable without the reordering: their plain skeletons differ.
         #expect(checker.areConfusable("J-2", "J\u{200F}2\u{2013}\u{200F}") == [])
+    }
+}
+
+/// More tests of ICU4C's itspoof.cpp (the fallback of the run, 2026-11-25), with ICU4C's names and expected values.
+@Suite struct IntlTestSpoofMore {
+    @Test func testSpoofAPI() {
+        #expect(checker.check("xyz").checks == [])
+        #expect(checker.areConfusable("cxs", "\u{441}\u{445}\u{455}") == [.mixedScriptConfusable, .wholeScriptConfusable])
+        #expect(same(checker.skeleton("I1l0O"), "lllOO"))
+        // Persian "behrooz" and "update" (the same letters with a ZWNJ).
+        #expect(checker.areConfusable("\u{628}\u{647}\u{631}\u{648}\u{632}", "\u{628}\u{647}\u{200C}\u{631}\u{648}\u{632}") == .singleScriptConfusable)
+    }
+
+    @Test func testInvisible() {
+        #expect(checker.check("abcd\u{301}ef").checks == [])
+        #expect(checker.check("abcd\u{301}\u{302}\u{301}ef").checks == .invisible)
+        #expect(checker.check("abcd\u{E1}\u{301}xyz").checks == .invisible)
+    }
+
+    @Test func testBug8654() {
+        #expect(checker.check("B\u{C1}\u{301}").checks.contains(.invisible))
+    }
+
+    @Test func testBug13314_MixedNumbers() {
+        #expect(checker.areConfusable("\u{F99C}", "\u{5217}") == .singleScriptConfusable)
+        #expect(checker.check("3\u{21C}").checks == [])
+    }
+
+    @Test func testBug13328_MixedCombiningMarks() {
+        #expect(checker.check("a\u{F84}").checks == .restrictionLevel)
+    }
+
+    /// Every line of confusables.txt: the skeleton of a source that is NFD and not default ignorable is the NFD of its
+    /// target. (ICU4C passes the line's table type; since Unicode 9 the file has only MA lines, one skeleton.)
+    @Test func testConfData() throws {
+        let path = LoadedData.checkout + "/experiments/02-icu4c-manifest/work/src/icu4c/source/data/unidata/confusables.txt"
+        let text = try String(contentsOfFile: path, encoding: .utf8)
+        let nfd = full.canonicalNormalization.decomposingNormalizer()
+        let row = Registry.propertyKinds.first { $0.kind == "properties/DI" }!
+        let (table, locales) = full.table(row.kind)
+        let ignorable = CodePointSet(table, locales, kind: row.code, name: row.kind, property: row.property)
+        func hex(_ field: Substring) -> String {
+            String(String.UnicodeScalarView(field.split(separator: " ").map { Unicode.Scalar(UInt32($0, radix: 16)!)! }))
+        }
+        var checked = 0, failures = 0
+        for line in text.split(separator: "\n") {
+            guard let first = line.unicodeScalars.first, first.properties.isASCIIHexDigit else { continue }
+            let fields = line.split(separator: "#", maxSplits: 1)[0].split(separator: ";").map { $0.trimmingCharacters(in: .whitespaces)[...] }
+            guard fields.count >= 3 else { continue }
+            let from = hex(fields[0])
+            if !same(nfd.normalize(from), from) || ignorable.contains(from.unicodeScalars.first!.value) { continue }
+            checked += 1
+            if !same(checker.skeleton(from), nfd.normalize(hex(fields[1]))) {
+                failures += 1
+                if failures <= 5 { Issue.record("\(line)") }
+            }
+        }
+        #expect(failures == 0, "\(failures) of \(checked)")
+        #expect(checked > 6000, "\(checked)")
     }
 }
