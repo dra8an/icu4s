@@ -1,0 +1,14 @@
+ckb-IR	persian
+fa	persian
+ja-JP-traditional	japanese
+lrc	persian
+lrc-IQ	gregorian
+mzn	persian
+ps	persian
+ps-PK	gregorian
+shn-TH	buddhist
+th	buddhist
+th-TH-traditional	buddhist
+und	gregorian
+uz-Arab	persian
+uz-Arab-AF	gregorian

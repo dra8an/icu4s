@@ -1,19 +1,7 @@
 == messageformat: 106 cases (Verification/messageformat-cases.txt) in every locale ==
-compared: 106000 lines. The same: 105902. Different: 98
-    ours:   az-IR	83	AP 1402 Aban 23
-    ICU4C:  az-IR	83	1402 Aban 23
-    ours:   az-IR	106	AP 1402 Tir 31 04:26
-    ICU4C:  az-IR	106	1402 Tir 31 04:26
+compared: 106000 lines. The same: 105916. Different: 84
     ours:   ckb-IR	106	٣١ی Tirی ١٤٠٢ ٠٤:٢٦
     ICU4C:  ckb-IR	106	٣١ی پووشپەڕی ١٤٠٢ ٠٤:٢٦
-    ours:   kk-AF	83	Aban 23، 1402 AP
-    ICU4C:  kk-AF	83	1402 23- Aban
-    ours:   kk-AF	106	Tir 31، 1402 AP, 04:26
-    ICU4C:  kk-AF	106	1402 31- Tir, 04:26
-    ours:   kk-IR	83	Aban 23، 1402 AP
-    ICU4C:  kk-IR	83	1402 23- Aban
-    ours:   kk-IR	106	Tir 31، 1402 AP, 04:26
-    ICU4C:  kk-IR	106	1402 31- Tir, 04:26
     ours:   ku-AM	11	2023-11-14 22:13
     ICU4C:  ku-AM	11	11/14/23, 22:13
     ours:   ku-AM	76	2023-11-14
@@ -24,33 +12,45 @@ compared: 106000 lines. The same: 105902. Different: 98
     ICU4C:  ku-AM	78	November 14, 2023
     ours:   ku-AM	79	2023 M11 14, Tue
     ICU4C:  ku-AM	79	Tuesday, November 14, 2023
+    ours:   ku-AM	80	2023 M11 14
+    ICU4C:  ku-AM	80	Nov 14, 2023
+    ours:   ku-AM	83	2023 M11 14
+    ICU4C:  ku-AM	83	Nov 14, 2023
+    ours:   ku-AM	87	2023-11-14
+    ICU4C:  ku-AM	87	11/14/23
+    ours:   ku-AM	103	A x B 2 C 2023-11-14 22:13
+    ICU4C:  ku-AM	103	A x B 2 C 11/14/23, 22:13
+    ours:   ku-AM	105	2023-07-22 04:26:40
+    ICU4C:  ku-AM	105	7/22/23 04:26:40
+    ours:   ku-AM	106	2023 M07 22 04:26
+    ICU4C:  ku-AM	106	Jul 22, 2023, 04:26
 == messageformat monkey: 1939 random cases (Verification/messageformat_monkey_cases.py), 6 locales ==
 compared: 11634 lines. The same: 11634. Different: 0
 == messageformat in the time zone Europe/Berlin ==
-compared: 106000 lines. The same: 105902. Different: 98
-    ours:   az-IR	83	AP 1402 Aban 23
-    ICU4C:  az-IR	83	1402 Aban 23
-    ours:   az-IR	106	AP 1402 Tir 31 06:26
-    ICU4C:  az-IR	106	1402 Tir 31 06:26
+compared: 106000 lines. The same: 105916. Different: 84
     ours:   ckb-IR	106	٣١ی Tirی ١٤٠٢ ٠٦:٢٦
     ICU4C:  ckb-IR	106	٣١ی پووشپەڕی ١٤٠٢ ٠٦:٢٦
-    ours:   kk-AF	83	Aban 23، 1402 AP
-    ICU4C:  kk-AF	83	1402 23- Aban
-    ours:   kk-AF	106	Tir 31، 1402 AP, 06:26
-    ICU4C:  kk-AF	106	1402 31- Tir, 06:26
-    ours:   kk-IR	83	Aban 23، 1402 AP
-    ICU4C:  kk-IR	83	1402 23- Aban
+    ours:   ku-AM	11	2023-11-14 23:13
+    ICU4C:  ku-AM	11	11/14/23, 23:13
+    ours:   ku-AM	76	2023-11-14
+    ICU4C:  ku-AM	76	11/14/23
+    ours:   ku-AM	77	2023 M11 14
+    ICU4C:  ku-AM	77	Nov 14, 2023
+    ours:   ku-AM	78	2023 M11 14
+    ICU4C:  ku-AM	78	November 14, 2023
+    ours:   ku-AM	79	2023 M11 14, Tue
+    ICU4C:  ku-AM	79	Tuesday, November 14, 2023
 == messageformat in the time zone America/Los_Angeles ==
-compared: 106000 lines. The same: 105904. Different: 96
-    ours:   az-IR	83	AP 1402 Aban 23
-    ICU4C:  az-IR	83	1402 Aban 23
-    ours:   az-IR	106	AP 1402 Tir 30 21:26
-    ICU4C:  az-IR	106	1402 Tir 30 21:26
+compared: 106000 lines. The same: 105918. Different: 82
     ours:   ckb-IR	106	٣٠ی Tirی ١٤٠٢ ٢١:٢٦
     ICU4C:  ckb-IR	106	٣٠ی پووشپەڕی ١٤٠٢ ٢١:٢٦
-    ours:   kk-AF	83	Aban 23، 1402 AP
-    ICU4C:  kk-AF	83	1402 23- Aban
-    ours:   kk-AF	106	Tir 30، 1402 AP, 21:26
-    ICU4C:  kk-AF	106	1402 30- Tir, 21:26
-    ours:   kk-IR	83	Aban 23، 1402 AP
-    ICU4C:  kk-IR	83	1402 23- Aban
+    ours:   ku-AM	11	2023-11-14 14:13
+    ICU4C:  ku-AM	11	11/14/23, 14:13
+    ours:   ku-AM	76	2023-11-14
+    ICU4C:  ku-AM	76	11/14/23
+    ours:   ku-AM	77	2023 M11 14
+    ICU4C:  ku-AM	77	Nov 14, 2023
+    ours:   ku-AM	78	2023 M11 14
+    ICU4C:  ku-AM	78	November 14, 2023
+    ours:   ku-AM	79	2023 M11 14, Tue
+    ICU4C:  ku-AM	79	Tuesday, November 14, 2023

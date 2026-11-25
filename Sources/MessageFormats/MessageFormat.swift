@@ -467,6 +467,20 @@ extension MessageFormatData {
             case "date", "time":
                 if trimmed.hasPrefix("::") {
                     let skeleton = String(trimmed.dropFirst(2))
+                    // ICU4C's createInstanceForSkeleton: its pattern generator takes the patterns of the calendar that
+                    // the identifier names, else of the calendar that the locale's data names (calendar/default: "fa"
+                    // Persian), else the Gregorian ones, also where the region's calendar formats the date: "az-IR"
+                    // (Persian) has "y MMM d", not "G y MMM d". Found 2026-11-25 by the MessageFormat monkey in every
+                    // identifier.
+                    let table = TableReader(table: self.names, locales: self.locales, kind: 2, name: "dates/names")
+                    let patternCalendar = LocaleKeywords(locale)["ca"] != nil ? calendar
+                        : table.find(from: LocaleStart(table: table, kind: "dates/names", identifier: locale).start, key: 8).map { table.string($0.reference) } ?? "gregorian"
+                    if patternCalendar != calendar,
+                       let pattern = dateFormat.formatter(skeleton: skeleton, calendarIdentifier: patternCalendar, among: calendars, inLocaleIdentifier: locale)?.pattern,
+                       let formatter = dateFormat.formatter(pattern: pattern, calendarIdentifier: calendar, among: calendars, inLocaleIdentifier: locale) {
+                        formatters[index] = .date(formatter)
+                        continue
+                    }
                     formatters[index] = .date(dateFormat.formatter(skeleton: skeleton, calendarIdentifier: calendar, among: calendars, inLocaleIdentifier: locale)
                         ?? dateFormat.formatter(skeleton: skeleton, calendar: fallback, inLocaleIdentifier: locale))
                 } else {

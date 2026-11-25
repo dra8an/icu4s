@@ -8,6 +8,7 @@
 The file of locales lists the locales to ship, one on each line. The default is
 icu-locales.txt: the locales that ICU ships (decided on 2026-11-16).
 icu-locale-aliases.txt: the alias locales of ICU, each with the locale that it is another name for.
+icu-calendar-defaults.txt: the locales of ICU with calendar/default in their data, each with that calendar.
 
 Each kind is a class in kind_<name>.py with read(locale, root element of the CLDR file)
 and finish(list of locales), which gives its table. To add a kind: write its class, add it
@@ -262,6 +263,12 @@ def pack(args):
     # 2 values of a locale are from its region, and ICU4C takes the region of the identifier that the caller
     # gave. So an alias has an entry where the region of its own identifier gives another value.
     names, zones = finished["dates/names"], finished["zones/names"]
+    # The calendar of ICU4C's pattern generator for an identifier that names none (DataBuild/icu-calendar-defaults.txt,
+    # from ICU4C's data: CLDR's files do not have it).
+    for line in open(args.calendar_defaults, encoding="utf-8").read().splitlines():
+        locale, calendar = line.split("\t")
+        if locale in locales.parents and locale != "und":   # root's is "gregorian", as no value
+            names.entries.setdefault(locale, {})[tables.PATTERN_CALENDAR_KEY] = calendar
     plurals_kind = next(kind for kind in kinds if kind.kind == "plurals")
     for alias in aliases:
         names.entries.setdefault(alias, {})[tables.ALIAS_KEY] = "1"
@@ -545,6 +552,7 @@ if __name__ == "__main__":
     parser.add_argument("--collation", default="work/icu-collation", help="ICU4C's collation data (Scripts/get-icu-collation.sh)")
     parser.add_argument("--locales", default=os.path.join(HERE, "icu-locales.txt"))
     parser.add_argument("--aliases", default=os.path.join(HERE, "icu-locale-aliases.txt"))
+    parser.add_argument("--calendar-defaults", default=os.path.join(HERE, "icu-calendar-defaults.txt"))
     parser.add_argument("--pack")
     parser.add_argument("--out")
     arguments = parser.parse_args()

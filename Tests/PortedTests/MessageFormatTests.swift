@@ -94,6 +94,15 @@ private func run(_ fields: [String], _ locale: String) -> String {
         #expect(try message("{0,plural,one{T} other{{0,number,percent}}}").format([.double(0.01)]) == "T")
     }
 
+    /// A date skeleton takes the patterns of the calendar that ICU4C's pattern generator uses: the one the identifier
+    /// names, else the default of the locale's data ("ps": Persian), else the Gregorian ones, while the region's
+    /// calendar formats the date (found by the message monkey in every identifier, 2026-11-25; ICU4C's results).
+    @Test func dateSkeletonInTheRegionsCalendar() throws {
+        #expect(try message("{0,date,::yMMMd}|{0,date,medium}", "az-IR").format([.date(secondsSince1970: 541_665_755)]) == "1365 Esfand 11|AP 1365 Esfand 11")
+        #expect(try message("{0,date,::yMMMd}|{0,date,medium}", "ps").format([.date(secondsSince1970: 541_665_755)]).unicodeScalars.elementsEqual("AP ۱۳۶۵ کب ۱۱|AP ۱۳۶۵ کب ۱۱".unicodeScalars))
+        #expect(try message("{0,date,::yMMMd}|{0,date,medium}", "uz-AF").format([.date(secondsSince1970: 541_665_755)]).unicodeScalars.elementsEqual("۱۳۶۵ Esfand ۱۱|AP ۱۳۶۵ Esfand ۱۱".unicodeScalars))
+    }
+
     @Test func sample() throws {
         #expect(try message("There are {0} files on {1}").format([.string("abc"), .string("def")]) == "There are abc files on def")
     }

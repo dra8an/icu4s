@@ -386,6 +386,8 @@ CAPITALIZATION_USAGES = ["month-format-except-narrow", "month-standalone-except-
                          "day-standalone-except-narrow", "day-narrow", "era-name", "era-abbr", "era-narrow", "zone-long", "zone-short",
                          "metazone-long", "metazone-short"]
 ALIAS_KEY = 7              # dates/names: calendar 0, set 0, item 7: "1" in a record that is another name of its parent
+PATTERN_CALENDAR_KEY = 8   # dates/names: calendar 0, set 0, item 8: the calendar whose patterns ICU4C's pattern generator takes when the
+                           # identifier names none (calendar/default of ICU4C's data: "persian" for "fa"; root: "gregorian")
 RELATIVE_CAPITALIZATION_KEY = 6   # dates/names: calendar 0, set 0, item 6: the capitalization of relative day names
 FIELD_NAMES = ["era", "year", "quarter", "month", "week", "weekOfMonth", "weekday", "dayOfYear", "weekdayOfMonth", "day",
                "dayperiod", "hour", "minute", "second", None, "zone"]
