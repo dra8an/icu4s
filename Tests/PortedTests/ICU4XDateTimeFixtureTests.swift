@@ -8,7 +8,7 @@ import Testing
 import Core
 @testable import DateTimeFormats
 import Dates
-import DatePatterns
+@testable import DatePatterns
 import TestSupport
 
 private struct FixtureCase: CustomStringConvertible {
@@ -167,5 +167,46 @@ private let differences: [String: String] = [
         for line in wrong { print("DIFF " + line) }
         #expect(wrong.isEmpty, "\(wrong.prefix(5))")
         #expect(count == 18)
+    }
+}
+
+/// ICU4X's tests of single pattern fields (components/datetime/tests/patterns/tests: time_zones.json, dayperiods.json),
+/// on DatePatternFormatter with a pattern. The cases are in Tests/Golden/icu4x-datetime-patterns.tsv
+/// (Verification/icu4x_datetime_pattern_cases.py), each with ICU4C 80's text from the oracles, which is the bar: ICU4X
+/// differs from it in about a third (its "midnight" for b, the UTC names of a zone without identifier, the generic
+/// names of zones that keep standard time all year, ...). Not run: a case without an ICU4C text (an offset with no zone
+/// identifier), and a case whose offset the zone does not have at that time (ICU4X gives a zone an offset of its
+/// choosing; icu4s and ICU4C take it from the zone's rules).
+@Suite struct ICU4XDateTimePatternTests {
+    @Test func patterns() throws {
+        var wrong: [String] = [], run = 0, notRun = 0, icu4xDiffers = 0
+        for line in golden("icu4x-datetime-patterns.tsv") {
+            let f = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
+            let (locale, local, offsetText, zoneName, pattern, icu4x, icu4c) = (f[1], f[2], f[3], f[4], f[5], f[6], f[7])
+            guard icu4c != "-" else { notRun += 1; continue }
+            let numbers = local.split(whereSeparator: { "-T:".contains($0) }).map(String.init)
+            let date = try PlainDate(year: .extended(Int32(numbers[0])!), month: .new(UInt8(numbers[1])!), day: UInt8(numbers[2])!, calendar: Gregorian())
+            let localSeconds = Int((date.rataDie.dayNumber - RataDie.unixEpoch.dayNumber) * 86_400) + Int(numbers[3])! * 3600 + Int(numbers[4])! * 60
+                + Int(numbers[5].split(separator: ".")[0])!
+            let formatter = try #require(full.dateFormat.formatter(pattern: pattern, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: locale))
+            let made: String
+            if !zoneName.isEmpty {
+                // A zone that the data does not have ("EST6EDT", which ICU4C does not have either): the unknown zone, as ICU4C.
+                let zone = try #require(full.timeZones.zone(identifier: zoneName) ?? full.timeZones.zone(identifier: "Etc/Unknown"), "\(zoneName)")
+                let offset = offsetText.isEmpty ? { let o = zone.offset(atLocalSeconds: localSeconds); return o.standard + o.daylight }() : Int(offsetText)!
+                let seconds = Double(localSeconds - offset)
+                let rules = zone.offset(atSecondsSince1970: seconds)
+                guard rules.standard + rules.daylight == offset else { notRun += 1; continue }
+                made = formatter.format(secondsSince1970: seconds, in: zone)
+            } else {
+                made = formatter.format(secondsSince1970: Double(localSeconds))
+            }
+            run += 1
+            if icu4x != icu4c { icu4xDiffers += 1 }
+            if !made.unicodeScalars.elementsEqual(icu4c.unicodeScalars) { wrong.append("\(locale) \(local) [\(zoneName)] \(pattern): \(made) | ICU4C \(icu4c)") }
+        }
+        #expect(wrong.isEmpty, "\(wrong.prefix(8))")
+        #expect(run + notRun == 327, "\(run) \(notRun)")
+        print("ICU4X patterns: \(run) run, ICU4X differs from ICU4C in \(icu4xDiffers), \(notRun) not run")
     }
 }

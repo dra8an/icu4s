@@ -442,6 +442,11 @@ them and each part is checked against ICU4C's output.
   Chinese ("27", ICU4X "廿七"), nine fraction digits that stop at the millisecond. Left out as ICU4X's own test leaves them:
   the cases with only the older "components" options; and the cases of the files with zones, which ICU4X's test puts in
   zones of its own making.
+  And ICU4X's tests of single pattern fields (`components/datetime/tests/patterns/tests`: time zones in 20 forms and day
+  periods), 327 cases with ICU4C's text from the oracles (`Verification/icu4x_datetime_pattern_cases.py`): the 255 that
+  run are all ICU4C's text (ICU4X differs from ICU4C in 40 of them: its "midnight" for b, a zone without identifier as
+  UTC, the generic names of zones in standard time all year, "UK Time", the Serbian offset with a period, ...); not run:
+  20 offsets without a zone identifier (ICU4C formats zones), 52 offsets that the zone does not have at that time.
 - 2026-11-24. Decision 183: `format(_: Int)` and `format(_: Double)` on the 7 small formatters (emitted into the app;
   NaN and the infinities as ICU4C writes them, compared in all identifiers). Fixed on the way: "today" for NaN with
   `.auto` in RelativeTimeFormatter, and the plural form of NaN and ∞ ("other"). The overview pages and the README use
