@@ -431,6 +431,13 @@ $VERIFY format-zones gregorian $W/style-zones.txt 1704445623 1720958400 0 217414
 icu $W/icu_format_zones gregorian $W/style-zones.txt 1704445623 1720958400 0 2174149845 < $W/locales.txt > $W/format-zones-icu.txt
 python3 -I -B Verification/compare_lines.py $W/format-zones-swift.txt $W/format-zones-icu.txt | cut -c1-300
 echo
+echo "== zone monkey: the 20 forms, all $(wc -l < $W/zones.txt | tr -d ' ') zones, 10 random points in time from 1880 to 2040 (Verification/zone_monkey_instants.py), every 20th identifier (known: decision 93; sh, known-differences.md) =="
+awk 'NR%20==1' $W/locales.txt > $W/zone-monkey-locales.txt
+ZONE_MONKEY_INSTANTS=$(python3 -I -B Verification/zone_monkey_instants.py 10)
+$VERIFY zones "$ZONE_PATTERN" $W/zones.txt $ZONE_MONKEY_INSTANTS < $W/zone-monkey-locales.txt > $W/zone-monkey-swift.txt
+icu $W/icu_zones "$ZONE_PATTERN" $W/zones.txt $ZONE_MONKEY_INSTANTS < $W/zone-monkey-locales.txt > $W/zone-monkey-icu.txt
+python3 -I -B Verification/compare_lines.py $W/zone-monkey-swift.txt $W/zone-monkey-icu.txt | head -2 | cut -c1-300
+echo
 echo "== the generic names of a zone (VVVV, v, vvvv): all $(wc -l < $W/zones.txt | tr -d ' ') zones, 3 points in time =="
 $VERIFY zones "VVVV | v | vvvv" $W/zones.txt 1704445623 1720958400 688546800 < $W/locales.txt > $W/generic-swift.txt
 icu $W/icu_zones "VVVV | v | vvvv" $W/zones.txt 1704445623 1720958400 688546800 < $W/locales.txt > $W/generic-icu.txt

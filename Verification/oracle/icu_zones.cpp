@@ -35,11 +35,19 @@ int main(int argc, char **argv) {
                                             pattern.getBuffer(), pattern.length(), &status);
             if (U_FAILURE(status)) { fprintf(stderr, "%s: %s\n", icuLocale.c_str(), u_errorName(status)); return 1; }
             for (double seconds : instants) {
-                UChar buffer[512];
+                // A text longer than the buffer (the 20 forms in a script outside the first plane, such as Adlam, has 2
+                // UTF-16 units a letter) is formatted again into a buffer of its length: reading past the buffer gave
+                // broken texts (found 2026-11-25 by the zone monkey).
+                std::vector<UChar> buffer(512);
                 status = U_ZERO_ERROR;
-                int32_t length = udat_format(format, seconds * 1000.0, buffer, 512, nullptr, &status);
+                int32_t length = udat_format(format, seconds * 1000.0, buffer.data(), static_cast<int32_t>(buffer.size()), nullptr, &status);
+                if (status == U_BUFFER_OVERFLOW_ERROR) {
+                    buffer.resize(length + 1);
+                    status = U_ZERO_ERROR;
+                    length = udat_format(format, seconds * 1000.0, buffer.data(), static_cast<int32_t>(buffer.size()), nullptr, &status);
+                }
                 std::string utf8;
-                UnicodeString(buffer, length).toUTF8String(utf8);
+                UnicodeString(buffer.data(), length).toUTF8String(utf8);
                 printf("%s\t%s\t%s\t%.0f\t%s\n", locale, zone.c_str(), argv[1], seconds, utf8.c_str());
             }
             udat_close(format);

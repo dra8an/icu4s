@@ -42,7 +42,7 @@ int main(int argc, char **argv) {
                     for (int day = -3; day <= 3; day++) {
                         UChar buffer[256];
                         status = U_ZERO_ERROR;
-                        int32_t length = udat_format(format, (today + day * 86400.0 + 37800.0) * 1000.0, buffer, 256, nullptr, &status);
+                        int32_t length = udat_format(format, (today + day * 86400.0 + 37800.0) * 1000.0, buffer, 256, nullptr, &status); if (status == U_BUFFER_OVERFLOW_ERROR) { fprintf(stderr, "a text longer than the buffer\n"); exit(1); }
                         std::string utf8;
                         UnicodeString(buffer, length).toUTF8String(utf8);
                         char styles[32];

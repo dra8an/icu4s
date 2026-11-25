@@ -53,7 +53,7 @@ int main(int argc, char **argv) {
         for (double seconds : instants) {
             UChar buffer[512];
             status = U_ZERO_ERROR;
-            int32_t length = udat_format(format, seconds * 1000.0, buffer, 512, nullptr, &status);
+            int32_t length = udat_format(format, seconds * 1000.0, buffer, 512, nullptr, &status); if (status == U_BUFFER_OVERFLOW_ERROR) { fprintf(stderr, "a text longer than the buffer\n"); exit(1); }
             std::string utf8;
             UnicodeString(buffer, length).toUTF8String(utf8);
             printf("%s\t%s\t%s\t%.0f\t%s\n", locale, calendar, argv[2], seconds, utf8.c_str());

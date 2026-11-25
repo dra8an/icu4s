@@ -4,6 +4,7 @@
 // separator U+001F. A name that is empty is left out.
 
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
 #include <string>
 
@@ -56,7 +57,7 @@ int main(int argc, char **argv) {
                 for (int32_t i = set.first; i < count; i++) {
                     UChar buffer[256];
                     status = U_ZERO_ERROR;
-                    int32_t length = udat_getSymbols(format, set.type, i, buffer, 256, &status);
+                    int32_t length = udat_getSymbols(format, set.type, i, buffer, 256, &status); if (status == U_BUFFER_OVERFLOW_ERROR) { fprintf(stderr, "a text longer than the buffer\n"); exit(1); }
                     item(line, i - set.first, UnicodeString(buffer, length));
                 }
                 puts(line.c_str());

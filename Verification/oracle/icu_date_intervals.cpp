@@ -3,6 +3,7 @@
 // capital at the start of a sentence. Standard input: one locale on each line. For each skeleton and each pair of
 // points in time below (each with another greatest difference): locale, skeleton, the number of the pair, text.
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
 #include <string>
 #include "unicode/udateintervalformat.h"
@@ -40,7 +41,7 @@ int main(int argc, char **argv) {
             for (size_t p = 0; p < sizeof(PAIRS) / sizeof(PAIRS[0]); p++) {
                 UChar buffer[512];
                 status = U_ZERO_ERROR;
-                int32_t length = udtitvfmt_format(format, PAIRS[p][0], PAIRS[p][1], buffer, 512, nullptr, &status);
+                int32_t length = udtitvfmt_format(format, PAIRS[p][0], PAIRS[p][1], buffer, 512, nullptr, &status); if (status == U_BUFFER_OVERFLOW_ERROR) { fprintf(stderr, "a text longer than the buffer\n"); exit(1); }
                 std::string utf8;
                 if (U_FAILURE(status)) { utf8 = std::string("error ") + u_errorName(status); }
                 else { UnicodeString(buffer, length).toUTF8String(utf8); }
