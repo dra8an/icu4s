@@ -22,7 +22,8 @@ The user: "Lets go through last night work and check your decisions and open que
 | When | Item | Result | Commit |
 |---|---|---|---|
 | 11-24 15:54 | start | the ping every 30 min (13 and 43 past), caffeinate, docs server stopped; 1.6 TB free | 920d1e1 |
-| 11-24 | H0 calendars | **the split works:** tried in a /tmp copy, the Gregorian family alone builds with 4 `package` words and imports, no copied code changed; a Gregorian-only app saves 59,888 bytes of file (21%), 52,220 of content. A proposal (a product for the other calendars); question 24c's `ZonedDateTime` default follows from it | (next) |
+| 11-24 | H0 calendars | **the split works:** tried in a /tmp copy, the Gregorian family alone builds with 4 `package` words and imports, no copied code changed; a Gregorian-only app saves 59,888 bytes of file (21%), 52,220 of content. A proposal (a product for the other calendars); question 24c's `ZonedDateTime` default follows from it | a07913f |
+| 11-24 | H0 done | `Verification/benchmarks/separable-code.md`: 31 small apps measured (`Scripts/separable-code.py`); Core keeps 17–24 KB unused in every app (digits and numbering systems 12 KB, region preferences 6.5: H1's cuts); a UTF-8 app ships 248 KB of converters (3 products proposed); `UnitsFormatter` on the lower layer costs about 100 KB more than it needs; root cause found: every protocol conformance is kept whole, even with the measuring flag. All cuts are visible, so proposals | (this) |
 
 Decided alone during the run (for the user's review): none yet.
 

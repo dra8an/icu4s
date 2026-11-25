@@ -90,6 +90,30 @@ compact notation: a units app carries the currency and compact code. The other s
 to `UnitConversions`); an app of `UnitsFormatter` alone would drop NumberSkeletons, Currencies and CompactNumbers:
 about 100 KB of code (an estimate; measured when built). A visible change of products.
 
+## The other areas (the largest parts never called, and the cut that would drop them)
+
+| Area | Never called in the app | What it is | Cut (and who decides) |
+|---|---|---|---|
+| Numbers (decimal app) | 8.2 KB `DecimalFormatters.swift`, 2.5 KB of `NumberWriter` | `ScientificFormatter` (2.9 KB) and `PercentFormatter` (2.1 KB) with their factories, the writer's scientific path | H2: scientific notation in a module of its own (rarely used); percent stays (common, small) |
+| Numbers (message, skeleton apps) | 17.5 KB `NumberStyle.swift`, 11.0 KB `Currency.swift`, 8.1 KB `CompactNotation.swift` | the style formatter (ICU4C's NumberFormat styles) and currency and compact code that the lower layer links | H2 and the units proposal: the lower layer links currencies and compact notation only through the settings that need them |
+| Date formatting (date, zoned) | 14.7 KB `DateFormat.swift` (9.7 KB of it the skeleton factories), 3.9 `CalendarTable` | `DatePatternFormatter`'s skeleton and pattern API, which a `DateTimeFormatter` app does not call | H3/D4: the pattern layer (`DatePatternFormatter`, skeletons, preferred calendars) as its own product, the field-set formatter on a smaller core (the user's design: modern API plus a low-level option, kept) |
+| Dates in a formatting app | 7.8 KB `DateArithmetic.swift`, 6.5 CalendarCore | the arithmetic (`added`, `until`), linked because the app imports `Dates` for `Gregorian()` | follows from the calendar split: with the Gregorian default in `DateTimeFormats` (question 24c), a formatting app needs no `Dates` |
+| Collation (alphaindex) | 24.8 KB `RootCollator.swift`, 11.8 `CollationFastLatin`, 6.3 `CollationElements` | the root-only collator and the fast Latin path, which the tailored collator of an alphabetic index does not use | a proposal: the root collator in its own module, or behind the tailored one (decision 168's opt-in root is related) |
+| Collation (a comparison) | 7.4 KB `SortKey.swift`, 5.1 `ScratchBuffers` | sort keys, which a comparison does not make | a proposal: sort keys as their own product (small) |
+| Normalization (nfc) | 4.5 KB `Normalizer.swift`, 3.6 `NFDIterator` | the decomposing and compatibility normalizers | small; leave |
+| Unicode properties | 11.5 KB `Properties.swift`, 5.3 generated | the property maps and ranges an app that asks one property does not use | H3 (public API audit): which of `PropertySource`'s members need to be public |
+| Spoof, case mapping | 7.2 KB, 8.2 KB | the other checks, title casing in a lowercase app | small; leave |
+
+## What H0 does alone, and what goes to the user
+
+- **Done alone, nothing visible:** none of the cuts above is invisible: each moves public symbols to another module (an
+  app's imports change) or makes them `package`. So H0 changes no code; H1 (Core) and H2 (Numbers) are the user's
+  plan of the night and follow with their own measurements.
+- **For the user (the morning summary lists them):** the calendar split (a product for the other calendars, measured
+  −52 KB content on a Gregorian app), the converters in 3 products (about −180 KB of code on a UTF-8 app, estimated), the
+  units formatter on the core writer (about −100 KB, estimated), the date pattern layer as its own product, the root
+  collator and sort keys.
+
 Rule for what H0 does alone: only what no app can see (internal, a move inside the library). A new product, a split of a
 product, or a changed public API is a proposal for the user.
 
