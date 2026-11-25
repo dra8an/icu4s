@@ -88,15 +88,17 @@ public struct MessageFormat: Sendable {
     /// Formats with numbered arguments ("{0}", "{1}").
     public func format(_ arguments: [MessageArgument]) throws -> String {
         var out: [UInt16] = []
+        out.reserveCapacity(state.pattern.msg.count + 32)
         try format(0, nil, { name, number in number.flatMap { $0 >= 0 && $0 < arguments.count ? arguments[$0] : nil } }, &out)
-        return String(decoding: out, as: UTF16.self)
+        return string(fromUTF16: out)
     }
 
     /// Formats with named arguments ("{name}").
     public func format(named arguments: [String: MessageArgument]) throws -> String {
         var out: [UInt16] = []
+        out.reserveCapacity(state.pattern.msg.count + 32)
         try format(0, nil, { name, _ in arguments[name] }, &out)
-        return String(decoding: out, as: UTF16.self)
+        return string(fromUTF16: out)
     }
 
     /// ICU4C's PluralSelectorContext.
