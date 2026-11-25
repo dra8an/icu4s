@@ -261,6 +261,15 @@ import TestSupport
         numberFormatter(skeleton: skeleton, locale: locale)?.format(decimal: number)
     }
 
+    /// Found by the usage monkey (2026-11-25): a mass in stones beyond 64 bits trapped (an Int conversion of the clamped
+    /// whole number); ICU4C's int64 overflows there ("-2 st, ..."), the library writes the right size.
+    @Test func mixedUnitBeyond64Bits() throws {
+        let text = try #require(format("unit/earth-mass usage/person", "1", "en-GB"))
+        #expect(text == "940,460,515,871,804,400,000,000 st, 0 lb")
+        // Below 2^53 as before, as ICU4C: 100 kg in stones and pounds.
+        #expect(format("unit/kilogram usage/person", "100", "en-GB") == "15 st, 10 lb")
+    }
+
     /// Found by the currency monkey (2026-11-25): the Omani rial sign U+20C4 (Unicode 17, newer than the standard
     /// library's tables) is a currency sign, so no space goes between it and the digits (ICU4C 80: "\u{20C4}1,000").
     @Test func newCurrencySigns() {

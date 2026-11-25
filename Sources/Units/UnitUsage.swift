@@ -118,8 +118,14 @@ struct MixedUnitPatterns: Sendable {
                 let category = formatter.pluralCategory(ofRounded: quantity, precision: precision)
                 items.append(icuSimpleFormat(pattern(index, category), ["{0}"]))
             } else {
-                let number = Int(index > 0 ? abs(values[index]) : values[index])
-                items.append(icuSimpleFormat(pattern(index, formatter.pluralCategory(of: number)), [integers.format(number)]))
+                let value = index > 0 ? abs(values[index]) : values[index]
+                if let number = Int(exactly: value) {
+                    items.append(icuSimpleFormat(pattern(index, formatter.pluralCategory(of: number)), [integers.format(number)]))
+                } else {
+                    // A whole number beyond Int (an earth mass in stones): from the Double, never a trap.
+                    let category = formatter.pluralCategory(ofRounded: value, precision: .integer)
+                    items.append(icuSimpleFormat(pattern(index, category), [integers.format(value)]))
+                }
             }
         }
         return (quantity, joined(items))

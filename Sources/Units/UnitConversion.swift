@@ -460,13 +460,15 @@ struct ComplexUnitsConverter: Sendable {
             quantity *= -1
             sign = -1
         }
-        var whole = [Int64](repeating: 0, count: converters.count - 1)
+        // The whole numbers as Doubles: below 2^53 the same as ICU4C's int64 numbers; above, about right where ICU4C's
+        // overflow and the library's Int conversion trapped (an earth mass in stones: found 2026-11-25 by the usage monkey).
+        var whole = [Double](repeating: 0, count: converters.count - 1)
         for index in converters.indices {
             quantity = converters[index].convert(quantity)
             if index < converters.count - 1 {
-                let floored: Int64 = quantity.isNaN ? 0 : ComplexUnitsConverter.floor(quantity * (1 + Double.ulpOfOne))
+                let floored = quantity.isNaN || quantity.isInfinite ? 0 : (quantity * (1 + Double.ulpOfOne)).rounded(.down)
                 whole[index] = floored
-                let rest = quantity - Double(floored)
+                let rest = quantity - floored
                 quantity = rest < 0 ? 0 : rest
             }
         }
@@ -475,15 +477,15 @@ struct ComplexUnitsConverter: Sendable {
             quantity = round(quantity)
             let last = converters.count - 1
             if last > 0 {
-                var carry = ComplexUnitsConverter.floor(converters[last].convertInverse(quantity) * (1 + Double.ulpOfOne))
+                var carry = (converters[last].convertInverse(quantity) * (1 + Double.ulpOfOne)).rounded(.down)
                 if carry > 0 {
-                    quantity -= converters[last].convert(Double(carry))
+                    quantity -= converters[last].convert(carry)
                     whole[last - 1] += carry
                     var place = last - 1
                     while place > 0 {
-                        carry = ComplexUnitsConverter.floor(converters[place].convertInverse(Double(whole[place])) * (1 + Double.ulpOfOne))
+                        carry = (converters[place].convertInverse(whole[place]) * (1 + Double.ulpOfOne)).rounded(.down)
                         if carry <= 0 { break }
-                        whole[place] -= Int64(converters[place].convert(Double(carry)).rounded())
+                        whole[place] -= converters[place].convert(carry).rounded()
                         whole[place - 1] += carry
                         place -= 1
                     }
@@ -492,15 +494,11 @@ struct ComplexUnitsConverter: Sendable {
         }
         var values = [Double](repeating: 0, count: converters.count)
         for index in converters.indices {
-            values[units[index].index] = index < converters.count - 1 ? Double(whole[index]) * sign : quantity * sign
+            values[units[index].index] = index < converters.count - 1 ? whole[index] * sign : quantity * sign
         }
         return (values, units[converters.count - 1].index)
     }
 
-    static func floor(_ value: Double) -> Int64 {
-        let floored = value.rounded(.down)
-        return floored >= 9.2e18 ? Int64.max : floored <= -9.2e18 ? Int64.min : Int64(floored)
-    }
 }
 
 extension UnitConversion {

@@ -35,6 +35,10 @@ compared: 930000 (locales: 200). The same: 928537. Different: 1463
 compared: 63000 (locales: 6). The same: 62916. Different: 84
     locales with a difference: 6. ar 14, de 14, en 14, fr 14, hi 14, ja 14
 
+== usage monkey: 400 random skeletons with a usage (Verification/usage_monkey_skeletons.py: units of each category of CLDR's preferences, its usages and others) × 16 numbers × 18 locales (known: masses beyond 64 bits in stones, known-differences.md) ==
+compared: 115200 (locales: 18). The same: 115110. Different: 90
+    locales with a difference: 2. en-GB 45, en-GB-u-mu-fahrenhe 45
+
 == number monkey: 1000 random skeletons (Verification/number_monkey_skeletons.py) × 15 numbers, en de ar hi ja fr ==
 compared: 90000 (locales: 6). The same: 90000. Different: 0
 

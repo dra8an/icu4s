@@ -48,3 +48,8 @@ the alias table: 63970 bytes, ICU4C's: 63970 bytes. The same.
 
 == the tables of the converters with a mapping table, with ICU4C's .cnv files ==
 converters with a mapping table: 190. the same 190. Bytes that are the same: 5121628
+
+== converter monkey, tables: 200 random texts from each converter's own repertoire and 200 random byte sequences of its own (Verification/converter_monkey_cases.py), random callbacks and pieces ==
+compared: 76000 conversions (converters: 190). The same: 76000. Different: 0
+== converter monkey, states: 150 random texts for each of 36 converters with states (Verification/converter_monkey_stateful.py), and ICU4C's bytes for them back, whole and changed ==
+compared: 346355 conversions (converters: 36). The same: 346355. Different: 0

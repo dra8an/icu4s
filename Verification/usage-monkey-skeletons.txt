@@ -1,0 +1,400 @@
+unit/acre usage/default .0#
+unit/acre usage/default rounding-mode-floor
+unit/acre usage/floor unit-width-full-name
+unit/acre usage/geograph
+unit/acre usage/geograph .00
+unit/acre usage/geograph unit-width-narrow
+unit/acre usage/land
+unit/acre usage/land @@@
+unit/acre usage/land unit-width-full-name
+unit/astronomical-unit usage/land
+unit/astronomical-unit usage/visiblty precision-integer
+unit/atmosphere usage/baromtrc .00
+unit/atmosphere usage/baromtrc rounding-mode-floor
+unit/atmosphere usage/baromtrc sign-always
+unit/atmosphere usage/baromtrc unit-width-full-name
+unit/atmosphere usage/baromtrc unit-width-narrow
+unit/atmosphere usage/default .0#
+unit/atmosphere usage/default precision-integer
+unit/atmosphere usage/default sign-always
+unit/atmosphere usage/engine
+unit/atmosphere usage/media unit-width-full-name
+unit/atmosphere usage/person-height @@@
+unit/bar usage/baromtrc precision-unlimited
+unit/bar usage/baromtrc unit-width-full-name
+unit/bar usage/default
+unit/bar usage/default .00
+unit/bar usage/default @@@
+unit/bar usage/default precision-unlimited
+unit/bar usage/person
+unit/bar usage/vehicle unit-width-full-name
+unit/barrel usage/default precision-integer
+unit/barrel usage/oil @@@
+unit/beaufort usage/default @@@
+unit/beaufort usage/default precision-integer
+unit/beaufort usage/default rounding-mode-floor
+unit/beaufort usage/default unit-width-narrow
+unit/beaufort usage/person sign-always
+unit/beaufort usage/person-age unit-width-full-name
+unit/beaufort usage/snowfall .00
+unit/beaufort usage/snowfall @@@
+unit/beaufort usage/snowfall sign-always
+unit/beaufort usage/snowfall unit-width-narrow
+unit/beaufort usage/wind @@@
+unit/beaufort usage/wind precision-integer
+unit/beaufort usage/wind precision-unlimited
+unit/british-thermal-unit usage/default sign-always
+unit/british-thermal-unit usage/default unit-width-narrow
+unit/british-thermal-unit usage/food precision-integer
+unit/british-thermal-unit usage/food sign-always
+unit/british-thermal-unit-it usage/default .0#
+unit/british-thermal-unit-it usage/default .00
+unit/british-thermal-unit-it usage/food .0#
+unit/british-thermal-unit-it usage/food rounding-mode-floor
+unit/british-thermal-unit-it usage/food unit-width-full-name
+unit/bu-jp usage/default
+unit/bu-jp usage/default unit-width-full-name
+unit/bu-jp usage/geograph .00
+unit/bu-jp usage/geograph precision-integer
+unit/bu-jp usage/geograph unit-width-full-name
+unit/bu-jp usage/land precision-unlimited
+unit/bu-jp usage/land sign-always
+unit/bu-jp usage/snowfall
+unit/calorie usage/default @@@
+unit/calorie usage/default precision-integer
+unit/calorie usage/default precision-unlimited
+unit/calorie usage/default sign-always
+unit/calorie usage/default unit-width-full-name
+unit/calorie usage/food @@@
+unit/calorie usage/food precision-integer
+unit/calorie-it usage/default
+unit/calorie-it usage/default sign-always
+unit/calorie-it usage/food
+unit/calorie-it usage/food .0#
+unit/calorie-it usage/food .00
+unit/calorie-it usage/food unit-width-full-name
+unit/carat usage/person unit-width-full-name
+unit/celsius usage/default
+unit/celsius usage/default .00
+unit/celsius usage/default @@@
+unit/celsius usage/default rounding-mode-floor
+unit/celsius usage/default unit-width-full-name
+unit/celsius usage/engine .00
+unit/celsius usage/weather precision-unlimited
+unit/chain usage/person-height sign-always
+unit/chain usage/rainfall
+unit/cho usage/baromtrc rounding-mode-floor
+unit/cho usage/default precision-integer
+unit/cho usage/floor .00
+unit/cho usage/land .0#
+unit/cho usage/land precision-integer
+unit/cup usage/default @@@
+unit/cup usage/oil unit-width-full-name
+unit/cup-imperial usage/vehicle unit-width-full-name
+unit/cup-jp usage/oil precision-integer
+unit/dalton usage/default
+unit/day usage/default
+unit/day usage/default @@@
+unit/day usage/default precision-unlimited
+unit/day usage/default unit-width-narrow
+unit/day usage/media rounding-mode-floor
+unit/day usage/media sign-always
+unit/day usage/media unit-width-narrow
+unit/day usage/person-age precision-integer
+unit/day-person usage/default
+unit/day-person usage/default .0#
+unit/day-person usage/default .00
+unit/day-person usage/default sign-always
+unit/day-person usage/person-age .0#
+unit/dessert-spoon usage/default .0#
+unit/dessert-spoon-imperial usage/default unit-width-full-name
+unit/dram usage/fluid @@@
+unit/drop usage/oil unit-width-narrow
+unit/dunam usage/default .0#
+unit/dunam usage/default .00
+unit/dunam usage/floor
+unit/dunam usage/floor rounding-mode-floor
+unit/dunam usage/food @@@
+unit/dunam usage/land .0#
+unit/dunam usage/media
+unit/dyne usage/default .00
+unit/dyne usage/default @@@
+unit/dyne usage/default precision-integer
+unit/dyne usage/default sign-always
+unit/dyne usage/default unit-width-full-name
+unit/earth-mass usage/person
+unit/earth-mass usage/person .0#
+unit/earth-mass usage/visiblty .00
+unit/earth-radius usage/road
+unit/electronvolt usage/default .0#
+unit/electronvolt usage/default @@@
+unit/electronvolt usage/default precision-unlimited
+unit/electronvolt usage/default unit-width-full-name
+unit/electronvolt usage/food
+unit/electronvolt usage/food .0#
+unit/electronvolt usage/food sign-always
+unit/fahrenheit usage/default
+unit/fahrenheit usage/default .0#
+unit/fahrenheit usage/default precision-integer
+unit/fahrenheit usage/land unit-width-full-name
+unit/fahrenheit usage/weather unit-width-full-name
+unit/fahrenheit usage/weather unit-width-narrow
+unit/fluid-ounce usage/oil unit-width-full-name
+unit/fluid-ounce-imperial usage/vehicle .00
+unit/fluid-ounce-metric usage/default @@@
+unit/fluid-ounce-metric usage/default unit-width-narrow
+unit/fluid-ounce-metric usage/vehicle unit-width-narrow
+unit/foodcalorie usage/default unit-width-narrow
+unit/foodcalorie usage/food
+unit/foodcalorie usage/food precision-unlimited
+unit/foodcalorie usage/food sign-always
+unit/foodcalorie usage/weather unit-width-full-name
+unit/foot usage/default sign-always
+unit/foot usage/vehicle precision-unlimited
+unit/fortnight usage/media
+unit/fortnight usage/media @@@
+unit/fortnight usage/media unit-width-narrow
+unit/fortnight usage/person-age .00
+unit/fortnight usage/vehicle @@@
+unit/fun usage/default
+unit/fun usage/default unit-width-narrow
+unit/gallon usage/oil sign-always
+unit/gasoline-energy-density usage/baromtrc
+unit/gasoline-energy-density usage/baromtrc precision-integer
+unit/gasoline-energy-density usage/baromtrc rounding-mode-floor
+unit/gasoline-energy-density usage/default .00
+unit/gasoline-energy-density usage/default precision-integer
+unit/gasoline-energy-density usage/person precision-integer
+unit/gasoline-energy-density usage/person-age precision-integer
+unit/gasoline-energy-density usage/road sign-always
+unit/grain usage/person rounding-mode-floor
+unit/gram usage/default @@@
+unit/gram usage/person precision-integer
+unit/gram usage/person unit-width-full-name
+unit/hectare usage/default
+unit/hectare usage/default .0#
+unit/hectare usage/floor
+unit/hectare usage/floor .0#
+unit/hectare usage/geograph
+unit/hectare usage/geograph @@@
+unit/hectare usage/land rounding-mode-floor
+unit/hectare usage/land sign-always
+unit/horsepower usage/default .0#
+unit/horsepower usage/default unit-width-full-name
+unit/horsepower usage/engine
+unit/horsepower usage/engine rounding-mode-floor
+unit/horsepower usage/person-age sign-always
+unit/hour usage/default
+unit/hour usage/default precision-integer
+unit/hour usage/default precision-unlimited
+unit/hour usage/default unit-width-full-name
+unit/hour usage/default unit-width-narrow
+unit/hour usage/media .00
+unit/hour usage/person-height precision-unlimited
+unit/inch usage/focal-length @@@
+unit/inch usage/rainfall precision-unlimited
+unit/inch usage/rainfall unit-width-full-name
+unit/inch usage/snowfall unit-width-full-name
+unit/jigger usage/default .0#
+unit/jigger usage/vehicle precision-unlimited
+unit/jo-jp usage/rainfall precision-unlimited
+unit/joule usage/default @@@
+unit/joule usage/default sign-always
+unit/joule usage/food sign-always
+unit/joule usage/rainfall .0#
+unit/kelvin usage/default
+unit/kelvin usage/default .0#
+unit/kelvin usage/default precision-integer
+unit/kelvin usage/default sign-always
+unit/kelvin usage/default unit-width-full-name
+unit/kelvin usage/default unit-width-narrow
+unit/kelvin usage/fluid .0#
+unit/kelvin usage/fluid precision-integer
+unit/kelvin usage/weather
+unit/kelvin usage/weather precision-unlimited
+unit/ken usage/default unit-width-narrow
+unit/ken usage/focal-length precision-integer
+unit/ken usage/person precision-integer
+unit/ken usage/person sign-always
+unit/ken usage/person-height precision-integer
+unit/ken usage/rainfall unit-width-narrow
+unit/kilogram usage/person
+unit/kilogram usage/person @@@
+unit/kilogram usage/person rounding-mode-floor
+unit/kilogram-force usage/default
+unit/kilogram-force usage/default precision-integer
+unit/kilogram-force usage/default precision-unlimited
+unit/kilogram-force usage/default rounding-mode-floor
+unit/kilogram-force usage/default sign-always
+unit/knot usage/default
+unit/knot usage/default .0#
+unit/knot usage/default .00
+unit/knot usage/default unit-width-full-name
+unit/knot usage/rainfall @@@
+unit/knot usage/rainfall sign-always
+unit/knot usage/rainfall unit-width-narrow
+unit/knot usage/snowfall .0#
+unit/knot usage/wind precision-integer
+unit/kosaji usage/default
+unit/kosaji usage/oil
+unit/kosaji usage/oil unit-width-narrow
+unit/kosaji usage/vehicle precision-integer
+unit/light-speed usage/floor sign-always
+unit/light-speed usage/rainfall
+unit/light-speed usage/rainfall precision-integer
+unit/light-speed usage/rainfall rounding-mode-floor
+unit/light-speed usage/snowfall precision-unlimited
+unit/light-speed usage/wind
+unit/light-year usage/focal-length unit-width-narrow
+unit/light-year usage/rainfall
+unit/light-year usage/road .00
+unit/light-year usage/visiblty .0#
+unit/meter usage/person precision-integer
+unit/meter usage/person-height
+unit/meter usage/vehicle precision-integer
+unit/mile usage/default @@@
+unit/mile usage/rainfall precision-integer
+unit/mile-scandinavian usage/person unit-width-narrow
+unit/mile-scandinavian usage/rainfall precision-integer
+unit/minute usage/default
+unit/minute usage/default .00
+unit/minute usage/default precision-unlimited
+unit/minute usage/default rounding-mode-floor
+unit/minute usage/default unit-width-full-name
+unit/minute usage/media unit-width-narrow
+unit/minute usage/person-age .0#
+unit/minute usage/person-age unit-width-narrow
+unit/nautical-mile usage/default precision-integer
+unit/nautical-mile usage/snowfall
+unit/nautical-mile usage/snowfall unit-width-narrow
+unit/newton usage/default
+unit/newton usage/default @@@
+unit/newton usage/default unit-width-full-name
+unit/newton usage/default unit-width-narrow
+unit/osaji usage/fluid .0#
+unit/osaji usage/oil precision-unlimited
+unit/ounce usage/default sign-always
+unit/ounce usage/person
+unit/ounce usage/person .0#
+unit/ounce-troy usage/person
+unit/parsec usage/default unit-width-narrow
+unit/pascal usage/baromtrc
+unit/pascal usage/baromtrc .0#
+unit/pascal usage/baromtrc rounding-mode-floor
+unit/pascal usage/baromtrc unit-width-full-name
+unit/pascal usage/baromtrc unit-width-narrow
+unit/pascal usage/default .0#
+unit/pascal usage/default precision-unlimited
+unit/pascal usage/default sign-always
+unit/pascal usage/engine @@@
+unit/pinch usage/default .00
+unit/pint usage/default .0#
+unit/pint-imperial usage/default .00
+unit/pint-imperial usage/fluid unit-width-narrow
+unit/point usage/rainfall .0#
+unit/point usage/rainfall unit-width-full-name
+unit/pound usage/default .0#
+unit/pound-force usage/default
+unit/pound-force usage/default .00
+unit/pound-force usage/default @@@
+unit/pound-force usage/default precision-integer
+unit/pound-force usage/default unit-width-full-name
+unit/pound-force usage/default unit-width-narrow
+unit/pound-force usage/person-age unit-width-narrow
+unit/poundal usage/default
+unit/poundal usage/default precision-unlimited
+unit/poundal usage/default rounding-mode-floor
+unit/poundal usage/default unit-width-full-name
+unit/quart usage/default
+unit/quart-imperial usage/vehicle sign-always
+unit/rankine usage/default
+unit/rankine usage/default .00
+unit/rankine usage/default precision-integer
+unit/rankine usage/default unit-width-full-name
+unit/rankine usage/land
+unit/rankine usage/weather .0#
+unit/rankine usage/weather .00
+unit/rankine usage/weather precision-unlimited
+unit/rankine usage/weather rounding-mode-floor
+unit/ri-jp usage/person-height precision-unlimited
+unit/sai usage/default unit-width-full-name
+unit/se-jp usage/default
+unit/se-jp usage/floor precision-integer
+unit/se-jp usage/geograph .00
+unit/se-jp usage/geograph precision-integer
+unit/se-jp usage/oil .00
+unit/se-jp usage/weather
+unit/second usage/default
+unit/second usage/default @@@
+unit/second usage/default precision-integer
+unit/second usage/default sign-always
+unit/second usage/default unit-width-full-name
+unit/second usage/default unit-width-narrow
+unit/second usage/media .0#
+unit/second usage/media unit-width-full-name
+unit/second usage/media unit-width-narrow
+unit/second usage/person-age
+unit/second usage/person-age unit-width-narrow
+unit/shaku usage/vehicle rounding-mode-floor
+unit/shaku-cloth usage/default unit-width-narrow
+unit/shaku-cloth usage/person
+unit/shaku-length usage/default .0#
+unit/shaku-length usage/road .00
+unit/slug usage/person unit-width-narrow
+unit/solar-luminosity usage/default .0#
+unit/solar-luminosity usage/default .00
+unit/solar-luminosity usage/default @@@
+unit/solar-luminosity usage/default precision-integer
+unit/solar-luminosity usage/default sign-always
+unit/solar-luminosity usage/default unit-width-full-name
+unit/solar-luminosity usage/engine
+unit/solar-luminosity usage/engine .0#
+unit/solar-luminosity usage/engine unit-width-narrow
+unit/solar-mass usage/default sign-always
+unit/solar-mass usage/person unit-width-full-name
+unit/solar-radius usage/default @@@
+unit/stone usage/default precision-integer
+unit/stone usage/default sign-always
+unit/stone usage/person .0#
+unit/sun usage/default @@@
+unit/sun usage/visiblty precision-integer
+unit/sun usage/visiblty unit-width-narrow
+unit/teaspoon usage/default @@@
+unit/teaspoon usage/fluid precision-unlimited
+unit/to-jp usage/fluid unit-width-narrow
+unit/ton usage/default
+unit/ton usage/person
+unit/ton usage/person @@@
+unit/tonne usage/default unit-width-full-name
+unit/tonne usage/geograph @@@
+unit/tonne usage/person sign-always
+unit/watt usage/default @@@
+unit/watt usage/default unit-width-narrow
+unit/watt usage/engine precision-integer
+unit/watt usage/engine precision-unlimited
+unit/watt usage/engine rounding-mode-floor
+unit/watt usage/engine unit-width-full-name
+unit/watt usage/fluid sign-always
+unit/week usage/default
+unit/week usage/default @@@
+unit/week usage/default precision-integer
+unit/week usage/default rounding-mode-floor
+unit/week usage/default unit-width-full-name
+unit/week usage/fluid unit-width-narrow
+unit/week usage/media precision-integer
+unit/week usage/media sign-always
+unit/week usage/person-age .0#
+unit/week-person usage/default
+unit/week-person usage/default precision-unlimited
+unit/week-person usage/focal-length rounding-mode-floor
+unit/week-person usage/media
+unit/week-person usage/media sign-always
+unit/week-person usage/person @@@
+unit/week-person usage/person-age
+unit/week-person usage/person-age .0#
+unit/week-person usage/person-age @@@
+unit/week-person usage/person-age rounding-mode-floor
+unit/week-person usage/person-age sign-always
+unit/week-person usage/rainfall .0#
+unit/yard usage/person-height
+unit/yard usage/rainfall

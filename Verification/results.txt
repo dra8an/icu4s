@@ -356,6 +356,10 @@ compared: 930000 (locales: 200). The same: 928537. Different: 1463
 compared: 63000 (locales: 6). The same: 62916. Different: 84
     locales with a difference: 6. ar 14, de 14, en 14, fr 14, hi 14, ja 14
 
+== usage monkey: 400 random skeletons with a usage (Verification/usage_monkey_skeletons.py: units of each category of CLDR's preferences, its usages and others) × 16 numbers × 18 locales (known: masses beyond 64 bits in stones, known-differences.md) ==
+compared: 115200 (locales: 18). The same: 115110. Different: 90
+    locales with a difference: 2. en-GB 45, en-GB-u-mu-fahrenhe 45
+
 == number monkey: 1000 random skeletons (Verification/number_monkey_skeletons.py) × 15 numbers, en de ar hi ja fr ==
 compared: 90000 (locales: 6). The same: 90000. Different: 0
 
@@ -496,6 +500,11 @@ the alias table: 63970 bytes, ICU4C's: 63970 bytes. The same.
 
 == the tables of the converters with a mapping table, with ICU4C's .cnv files ==
 converters with a mapping table: 190. the same 190. Bytes that are the same: 5121628
+
+== converter monkey, tables: 200 random texts from each converter's own repertoire and 200 random byte sequences of its own (Verification/converter_monkey_cases.py), random callbacks and pieces ==
+compared: 76000 conversions (converters: 190). The same: 76000. Different: 0
+== converter monkey, states: 150 random texts for each of 36 converters with states (Verification/converter_monkey_stateful.py), and ICU4C's bytes for them back, whole and changed ==
+compared: 346355 conversions (converters: 36). The same: 346355. Different: 0
 
 ######## lists
 == lists: 9 styles, 36 cases (Verification/list-cases.txt) ==
