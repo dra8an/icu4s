@@ -30,11 +30,42 @@ public struct DecomposingNormalizer: Sendable {
     public func normalize(_ text: String) -> String {
         // A text the quick check says is in the form already is the result (ICU4C's normalize copies such a text too).
         if checkText(text) == .yes { return text }
-        var iterator = NFDIterator(norm: data, compat: compat, scalars: text.unicodeScalars)
-        var values: [UInt32] = []
-        values.reserveCapacity(text.utf8.count)
-        while let c = iterator.next() { values.append(c) }
-        return string(fromScalars: values)
+        return string(fromScalars: decomposed(text))
+    }
+
+    /// The scalars of a text in this form: each character's full decomposition (for NFKD the compatibility one where it
+    /// has one), and each run of combining marks in canonical order, a stable sort by class (UAX #15). Written straight
+    /// into one array, each mark moved back past the marks of a higher class, as ICU4C's ReorderingBuffer (S2,
+    /// 2026-11-24: the NFD iterator, made for the collation's compares, made and freed four arrays for each text).
+    func decomposed(_ text: String) -> [UInt32] {
+        var out: [UInt32] = []
+        out.reserveCapacity(text.utf8.count)
+        for scalar in text.unicodeScalars {
+            let c = scalar.value
+            let start = out.count
+            if let compat, compat.has(c) {
+                _ = compat.appendDecomposition(of: c, to: &out)
+            } else if data.hasDecomposition(c) {
+                _ = data.appendDecomposition(of: c, to: &out)
+            } else if data.isInert(c) {
+                // Class 0 and no decomposition: nothing to order.
+                out.append(c)
+                continue
+            } else {
+                out.append(c)
+            }
+            for k in start..<out.count {
+                let mark = out[k], markClass = data.ccc(mark)
+                guard markClass != 0 else { continue }
+                var j = k
+                while j > 0 && data.ccc(out[j - 1]) > markClass {
+                    out[j] = out[j - 1]
+                    j -= 1
+                }
+                out[j] = mark
+            }
+        }
+        return out
     }
 
     /// True when the text is in the normalization form already: the quick check, which is certain for NFD and NFKD.
@@ -168,13 +199,14 @@ public struct ComposingNormalizer: Sendable {
     /// The canonical composition of the decomposed text (the reference algorithm of UAX #15): a mark composes with the
     /// last starter when nothing between them blocks it (a mark of the same or a higher combining class).
     func composed(_ text: String) -> [UInt32] {
-        var iterator = NFDIterator(norm: decomposing.data, compat: decomposing.compat, scalars: text.unicodeScalars)
-        var result: [UInt32] = []
-        result.reserveCapacity(text.utf8.count)
+        // Composed in place: the scalars kept are written over the decomposed ones, never ahead of the one read.
+        var result = decomposing.decomposed(text)
+        var kept = 0
         // The last starter, and the class of the last scalar kept after it (0: the starter itself; -1: none yet).
         var starter = -1
         var lastClass = -1
-        while let c = iterator.next() {
+        for index in result.indices {
+            let c = result[index]
             let chClass = Int(decomposing.data.ccc(c))
             // Only a character that may combine with the one before (NFC_QC=Maybe, all from U+0300; the same set for
             // NFKC) is ever the second of a composite: the others skip the search (S2, 2026-11-24; a test checks that
@@ -185,14 +217,16 @@ public struct ComposingNormalizer: Sendable {
                 continue
             }
             if chClass == 0 {
-                starter = result.count
+                starter = kept
             } else if contiguous {
                 // FCC: a mark that stays blocks the starter (ICU4C's recompose with onlyContiguous).
                 starter = -1
             }
             lastClass = chClass
-            result.append(c)
+            result[kept] = c
+            kept += 1
         }
+        result.removeLast(result.count - kept)
         return result
     }
 }
