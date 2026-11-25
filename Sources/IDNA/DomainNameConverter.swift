@@ -642,6 +642,9 @@ enum Punycode {
         guard src.count <= 1000 else { return nil }
         var codePoints: [Int] = []
         var dest: [UInt16] = []
+        // Reserved (S2, 2026-11-24): a label's code points, and its Punycode (about twice the units of a label).
+        codePoints.reserveCapacity(src.count)
+        dest.reserveCapacity(2 * src.count + 1)
         var j = 0
         while j < src.count {
             let c = src[j]
