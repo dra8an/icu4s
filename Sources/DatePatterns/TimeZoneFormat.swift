@@ -283,10 +283,10 @@ extension DatePatternFormatter {
             let type = (long ? 1 : 4) + (context.daylight != 0 ? 1 : 0)
             return names.name(of: names.canonical(zone.identifier), type: type, at: context.seconds)
         }
-        switch Character(UnicodeScalar(letter)) {
-        case "z":
+        switch letter {   // on the byte (S2, 2026-11-24: a Character compares grapheme clusters)
+        case UInt8(ascii: "z"):
             return count < 4 ? specific(long: false) ?? gmt(short: true) : specific(long: true) ?? gmt(short: false)
-        case "v":
+        case UInt8(ascii: "v"):
             guard count == 1 || count == 4 else { return "" }
             if let names, let zone = context.zone {
                 let canonical = names.canonical(zone.identifier)
@@ -297,13 +297,13 @@ extension DatePatternFormatter {
                 }
             }
             return gmt(short: count == 1)
-        case "Z":
+        case UInt8(ascii: "Z"):
             if count < 4 { return ZoneNames.iso8601(context.offset, extended: false, zulu: false, short: false, seconds: true) }
             if count == 4 { return gmt(short: false) }
             return ZoneNames.iso8601(context.offset, extended: true, zulu: true, short: false, seconds: true)
-        case "O":
+        case UInt8(ascii: "O"):
             return gmt(short: count < 4)
-        case "X", "x":
+        case UInt8(ascii: "X"), UInt8(ascii: "x"):
             let zulu = letter == UInt8(ascii: "X")
             switch count {
             case 1: return ZoneNames.iso8601(context.offset, extended: false, zulu: zulu, short: true, seconds: false)
@@ -312,7 +312,7 @@ extension DatePatternFormatter {
             case 4: return ZoneNames.iso8601(context.offset, extended: false, zulu: zulu, short: false, seconds: true)
             default: return ZoneNames.iso8601(context.offset, extended: true, zulu: zulu, short: false, seconds: true)
             }
-        case "V":
+        case UInt8(ascii: "V"):
             guard let names, let zone = context.zone else { return gmt(short: false) }
             let canonical = names.canonical(zone.identifier)
             switch count {

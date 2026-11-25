@@ -399,31 +399,33 @@ public struct DatePatternFormatter: Sendable {
     }
 
     private func text(of letter: UInt8, _ count: Int, _ fields: DateFields) -> String {
-        let digits = fieldDigits[letter] ?? self.digits
-        switch Character(UnicodeScalar(letter)) {
-        case "G":
+        // The digits of the field: the dictionary only when it has entries (S2, 2026-11-24: hashed for every field).
+        let digits = fieldDigits.isEmpty ? self.digits : fieldDigits[letter] ?? self.digits
+        // On the byte (S2, 2026-11-24: a switch on a Character compares grapheme clusters).
+        switch letter {
+        case UInt8(ascii: "G"):
             // The era of the Chinese calendar is a cycle of 60 years. It has no name: ICU4C writes its number.
             if names.calendar == "chinese" || names.calendar == "dangi" { return digits.text(fields.era) }
             return names.name(type: 3, .format, width(min(count, 5)), item: fields.era) ?? ""
-        case "l":
+        case UInt8(ascii: "l"):
             // An old letter for the leap month of the Chinese calendar. ICU4C reads it and writes nothing.
             return ""
-        case "U":
+        case UInt8(ascii: "U"):
             // The name of the year in its cycle of 60 years. A calendar with no such names: the year, as for "y".
             if let name = names.name(names.calendarCode << 8 | 40, fields.year - 1) { return name }
             return text(of: UInt8(ascii: "y"), count, fields)
-        case "y":
+        case UInt8(ascii: "y"):
             // In Hebrew letters, a year of the current thousand is written without the 5000, as ICU4C does.
             if digits.system == "hebr", fields.year > 5000, fields.year < 6000 { return digits.text(fields.year - 5000) }
             // 2 letters: the last 2 digits. A year below 1 keeps its sign, as in ICU4C. Numbers by a rule (roman) have
             // no maximum of digits in ICU4C, so they show the whole year.
             if count == 2, digits.isPositional { return (fields.year < 0 ? digits.minusSign : "") + digits.text(abs(fields.year) % 100, minimum: 2) }
             return digits.signed(fields.year, minimum: count)
-        case "u":
+        case UInt8(ascii: "u"):
             return digits.signed(fields.extendedYear, minimum: count)
-        case "r":
+        case UInt8(ascii: "r"):
             return digits.signed(fields.relatedYear, minimum: count)
-        case "M", "L":
+        case UInt8(ascii: "M"), UInt8(ascii: "L"):
             let standalone = letter == UInt8(ascii: "L")
             let month = count <= 2 ? digits.text(fields.month, minimum: count)
                 : names.name(type: 0, standalone ? .standalone : .format, width(min(count, 5)), item: fields.monthName ?? fields.month - 1) ?? ""
@@ -433,7 +435,7 @@ public struct DatePatternFormatter: Sendable {
             let set = count <= 2 ? 47 : (standalone ? 44 : 41) + (count == 3 ? 1 : count == 4 ? 0 : 2)
             guard let pattern = names.name(names.calendarCode << 8 | set, 0) else { return month }
             return DatePattern.combine(glue: pattern, date: "", time: month)
-        case "d":
+        case UInt8(ascii: "d"):
             guard count >= 3, fields.day >= 1 else { return digits.text(fields.day, minimum: count) }
             // The day as a name ("1st", "1er"), in the locales that have such names: the name of the day itself, or
             // else the pattern for the plural category of the day as an ordinal number, or else for "other".
@@ -444,36 +446,36 @@ public struct DatePatternFormatter: Sendable {
             let index = category.formIndex
             guard let pattern = [names.name(group, index), names.name(group, 5)].compactMap({ $0 }).first(where: { !$0.isEmpty }) else { return number }
             return DatePattern.combine(glue: pattern, date: "", time: number)
-        case "D":
+        case UInt8(ascii: "D"):
             return digits.text(fields.dayOfYear, minimum: count)
-        case "E":
+        case UInt8(ascii: "E"):
             return names.name(type: 1, .format, width(count), item: fields.weekday) ?? ""
-        case "e", "c":
+        case UInt8(ascii: "e"), UInt8(ascii: "c"):
             // 1 or 2 letters: the number of the day in the week of the locale, from 1. ICU4C pads "ee" to 2 digits
             // but not "cc".
             if count <= 2 {
                 return digits.text(Weeks(fields, effectiveWeekRule(fields)).localWeekday, minimum: letter == UInt8(ascii: "c") ? 1 : count)
             }
             return names.name(type: 1, letter == UInt8(ascii: "e") ? .format : .standalone, width(count), item: fields.weekday) ?? ""
-        case "Y":
+        case UInt8(ascii: "Y"):
             // The year of the week: the last days of a year can be in the first week of the next year.
             let year = Weeks(fields, effectiveWeekRule(fields)).yearOfWeek
             return count == 2 && digits.isPositional ? digits.text(abs(year) % 100, minimum: 2) : digits.signed(year, minimum: count)
-        case "w":
+        case UInt8(ascii: "w"):
             return digits.text(Weeks(fields, effectiveWeekRule(fields)).weekOfYear, minimum: count)
-        case "W":
+        case UInt8(ascii: "W"):
             return digits.text(Weeks(fields, effectiveWeekRule(fields)).weekOfMonth, minimum: count)
-        case "F":
+        case UInt8(ascii: "F"):
             return digits.text((fields.day - 1) / 7 + 1, minimum: count)
-        case "Q", "q":
+        case UInt8(ascii: "Q"), UInt8(ascii: "q"):
             // ICU4C: its index of the month / 3. In the Hebrew calendar that index is the item of the month's name
             // (Adar is 6 also in a common year, Elul 12, so Elul is in quarter 5); Adar II has the name item 13 and the index 6.
             let quarter = (fields.monthName.map { $0 == 13 ? 6 : $0 } ?? fields.month - 1) / 3
             if count <= 2 { return digits.text(quarter + 1, minimum: count) }
             return names.name(type: 2, letter == UInt8(ascii: "Q") ? .format : .standalone, width(min(count, 5)), item: quarter) ?? ""
-        case "a":
+        case UInt8(ascii: "a"):
             return names.name(type: 4, .format, width(min(count, 5)), item: fields.hour < 12 ? 0 : 1) ?? ""
-        case "b":
+        case UInt8(ascii: "b"):
             // "noon" when the time, as the pattern shows it, is 12:00. ICU4C does not write "midnight".
             let wide: NameWidth = count <= 3 ? .abbreviated : count == 5 ? .narrow : .wide
             if fields.hour == 12, !hasMinute || fields.minute == 0, !hasSecond || fields.second == 0,
@@ -481,7 +483,7 @@ public struct DatePatternFormatter: Sendable {
                 return noon
             }
             return text(of: UInt8(ascii: "a"), count, fields)
-        case "B":
+        case UInt8(ascii: "B"):
             // The day period of the hour by the rule of the locale: "in the morning", "at night".
             guard let rule = dayPeriodRule else { return text(of: UInt8(ascii: "a"), count, fields) }
             let wide: NameWidth = count <= 3 ? .abbreviated : count == 5 ? .narrow : .wide
@@ -497,23 +499,23 @@ public struct DatePatternFormatter: Sendable {
                 name = item >= 2 ? names.name(type: 4, .format, wide, item: item) : nil
             }
             return name ?? text(of: UInt8(ascii: "a"), count, fields)
-        case "h":
+        case UInt8(ascii: "h"):
             return digits.text(fields.hour % 12 == 0 ? 12 : fields.hour % 12, minimum: count)
-        case "H":
+        case UInt8(ascii: "H"):
             return digits.text(fields.hour, minimum: count)
-        case "K":
+        case UInt8(ascii: "K"):
             return digits.text(fields.hour % 12, minimum: count)
-        case "k":
+        case UInt8(ascii: "k"):
             return digits.text(fields.hour == 0 ? 24 : fields.hour, minimum: count)
-        case "m":
+        case UInt8(ascii: "m"):
             return digits.text(fields.minute, minimum: count)
-        case "s":
+        case UInt8(ascii: "s"):
             return digits.text(fields.second, minimum: count)
-        case "S":
+        case UInt8(ascii: "S"):
             // The first digits of the fraction of the second, cut, not rounded.
             let three = digits.text(fields.millisecond, minimum: 3)
             return count <= 3 ? String(three.prefix(count)) : three + digits.text(0, minimum: count - 3)
-        case "A":
+        case UInt8(ascii: "A"):
             return digits.text(((fields.hour * 60 + fields.minute) * 60 + fields.second) * 1000 + fields.millisecond, minimum: count)
         default:
             return ""

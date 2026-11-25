@@ -1,0 +1,5 @@
+# Scripts/app-size.py at 49510d3+
+# case	stripped	over reference	content	content over reference	data bytes	property kinds (bytes)
+reference	96528	+0	47945	+0	5986	0 kinds, 0 bytes
+interval	579136	+482608	484559	+436614	22330	0 kinds, 0 bytes
+relative	443744	+347216	368256	+320311	14201	0 kinds, 0 bytes
