@@ -231,4 +231,111 @@ private func set(_ pattern: String) -> UnicodeSet { try! UnicodeSet(pattern: pat
         }
         #expect(!UnicodeSet(0...0x10FFFF).contains(0x110000))
     }
+    /// The empty string in a set (ICU-13702); icu4s has no remove of one string, span or iterator (their parts are left out).
+    @Test func TestEmptyString() {
+        var s = set("[{}]")
+        #expect(s.contains("") && s.count == 1 && !s.isEmpty)
+        s.removeAllStrings()
+        #expect(!s.contains("") && s.count == 0 && s.isEmpty)
+        s.insert("")
+        #expect(s.contains(""))
+        s.removeAllStrings()
+        #expect(!s.contains(""))
+        s.insert("")
+        #expect(s.contains("") && s.multiCodePointStrings == [""])
+    }
+
+    /// [^...] and its equivalents are a code point complement, without strings (ICU-21524).
+    @Test func TestPatternCodePointComplement() {
+        let simple = set("[^abc{ch}]")
+        #expect(simple.count == 0x110000 - 3 && simple.multiCodePointStrings.isEmpty && !simple.contains(0x61))
+        for pattern in ["[:^Basic_Emoji:]", "[:Basic_Emoji=No:]"] {
+            let notBasic = set(pattern)
+            #expect(notBasic.count > 1000 && notBasic.multiCodePointStrings.isEmpty && !notBasic.contains(0x1F6B2), "\(pattern)")
+        }
+    }
+
+    /// The pattern of sets with surrogate ranges parses back to the same set (ICU-11891).
+    @Test func TestPatternWithSurrogates() throws {
+        func roundTrip(_ s: UnicodeSet) throws {
+            #expect(try UnicodeSet(pattern: s.pattern, properties: source) == s, "\(s.pattern)")
+        }
+        var surrogates = UnicodeSet()
+        surrogates.insert(0xD000...0xD82F)   // a range that ends with a lead surrogate
+        surrogates.insert(0xD83A...0xD83A)   // a lead surrogate
+        surrogates.insert(0xDC00...0xDFFF)   // a range of trail surrogates
+        try roundTrip(surrogates)
+        surrogates.insert(0xDBFF...0xDBFF)
+        surrogates.remove(0xDC01...0xDC03)
+        surrogates.insert(0x10AFFE...0x10FFFF)
+        try roundTrip(surrogates)
+        surrogates.insert(0...0x6789)   // shorter as a complement
+        try roundTrip(surrogates)
+        try roundTrip(set("[\\uD83A \\uDC00-\\uDFFF]"))
+    }
+    @Test func TestToPattern() throws {
+        func roundTrips(_ s: UnicodeSet) -> Bool { (try? UnicodeSet(pattern: s.pattern, properties: source)) == s }
+        for pattern in ["[[:latin:]&[:greek:]]", "[[:latin:]-[:greek:]]", "[:nonspacing mark:]"] { #expect(roundTrips(set(pattern)), "\(pattern)") }
+        // Syntax characters and white space (ICU4C: u_isalpha, u_isspace), alone and in ranges.
+        var failed: [UInt32] = []
+        for c: UInt32 in 0...0x10FFFF {
+            guard let scalar = Unicode.Scalar(c) else { continue }
+            if (c <= 0xFF && !scalar.properties.isAlphabetic) || scalar.properties.isWhitespace {
+                if c != 0 && !roundTrips(UnicodeSet(c...c)) { failed.append(c) }
+                if !roundTrips(UnicodeSet(0...c)) || (c <= 0xFFFF && !roundTrips(UnicodeSet(c...0xFFFF))) { failed.append(c) }
+            }
+        }
+        #expect(failed.isEmpty, "\(failed.prefix(5).map { String($0, radix: 16) })")
+        // Multi-character strings.
+        func expectPattern(_ s: UnicodeSet, _ pattern: String, _ inside: [String], _ outside: [String]) {
+            #expect(s.pattern == pattern, "\(s.pattern)")
+            for string in inside { #expect(s.contains(string), "\(string)") }
+            for string in outside { #expect(!s.contains(string), "\(string)") }
+            #expect(roundTrips(s))
+        }
+        var s = set("[a-z {aa} {ab}]")
+        expectPattern(s, "[a-z{aa}{ab}]", ["aa", "ab"], ["ac"])
+        s.insert("ac")
+        expectPattern(s, "[a-z{aa}{ab}{ac}]", ["aa", "ab", "ac"], ["xy"])
+        s = set("[a-z {\\{l} {r\\}}]")
+        expectPattern(s, "[a-z{r\\}}{\\{l}]", ["{l", "r}"], ["xy"])
+        s.insert("[]")
+        expectPattern(s, "[a-z{\\[\\]}{r\\}}{\\{l}]", ["{l", "r}", "[]"], ["xy"])
+        s = set("[a-z {\\u4E01\\u4E02}{\\n\\r}]")
+        // ICU4C expects "{\\u4E01\\u4E02}" from toPattern with unprintable characters escaped; icu4s's pattern is ICU4C's
+        // toPattern(escapeUnprintable: false), which escapes only what must always be escaped (controls).
+        expectPattern(s, "[a-z{\\u000A\\u000D}{\u{4E01}\u{4E02}}]", ["\u{4E01}\u{4E02}", "\n\r"], [])
+        s = UnicodeSet()
+        s.insert("abc")
+        s.insert("abc")
+        expectPattern(s, "[{abc}]", ["abc"], ["ab"])
+        // JB#3400: for 2 characters, [ab] rather than [a-b].
+        #expect(UnicodeSet(0x61...0x62).pattern == "[ab]")
+    }
+
+    /// Every pair of sets of the code points 0 to 6 (bit i: code point i) against the same operations on the bits, and
+    /// the pattern of each set back to the set (ICU4C's limit of 128).
+    @Test func TestExhaustive() throws {
+        func set(_ bits: Int) -> UnicodeSet {
+            var s = UnicodeSet()
+            for i in 0..<32 where bits & (1 << i) != 0 { s.insert(UInt32(i)...UInt32(i)) }
+            return s
+        }
+        func bits(_ s: UnicodeSet) -> Int { (0..<32).reduce(0) { s.contains(UInt32($1)) ? $0 | 1 << $1 : $0 } }
+        func canonical(_ s: UnicodeSet) -> Bool {
+            zip(s.ranges, s.ranges.dropFirst()).allSatisfy { $0.upperBound + 1 < $1.lowerBound }
+        }
+        var wrong = 0
+        for i in 0..<128 {
+            let x = set(i)
+            if bits(x.complemented()) != ~i & 0xFFFF_FFFF || !canonical(x.complemented()) { wrong += 1 }
+            if (try? UnicodeSet(pattern: x.pattern, properties: source)) != x { wrong += 1 }
+            for j in 0..<128 {
+                let y = set(j)
+                for (made, expected) in [(x.union(y), i | j), (x.symmetricDifference(y), i ^ j), (x.intersection(y), i & j), (x.subtracting(y), i & ~j)]
+                    where bits(made) != expected || !canonical(made) { wrong += 1 }
+            }
+        }
+        #expect(wrong == 0)
+    }
 }
