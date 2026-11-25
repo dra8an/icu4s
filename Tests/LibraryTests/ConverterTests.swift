@@ -186,4 +186,26 @@ import TestSupport
         // The direct path is taken for most texts (8 of 9 characters are mapped), so the comparison covers it.
         #expect(checked > 10_000 && direct > checked / 10, "\(checked) texts, \(direct) by the direct path")
     }
+
+    /// The direct encodings of ISO-8859-1, US-ASCII, UTF-16BE and UTF-16LE against the conversion.
+    @Test func algorithmicDirectEncodeGivesWhatTheConversionGives() {
+        var state: UInt64 = 1124
+        func next(_ n: Int) -> Int {
+            state = state &* 6364136223846793005 &+ 1442695040888963407
+            return Int((state >> 33) % UInt64(n))
+        }
+        let pool: [UInt32] = [0x41, 0x7A, 0x7F, 0x80, 0xA0, 0xE9, 0xFF, 0x100, 0x20AC, 0xFEFF, 0xFFFD, 0x10000, 0x1F600, 0x10FFFF, 0x0, 0xD7FF, 0xE000]
+        var direct = 0
+        for converter in [Converter.latin1, .ascii, .utf16BE, .utf16LE] {
+            #expect(converter.directEncoding != nil, "\(converter.name)")
+            for _ in 0..<3_000 {
+                var scalars = String.UnicodeScalarView()
+                for _ in 0..<next(10) { scalars.append(Unicode.Scalar(pool[next(pool.count)])!) }
+                let text = String(scalars)
+                #expect((try? converter.encode(text)) == (try? converter.encodeUnits(Array(text.utf16))), "\(converter.name) \(text.unicodeScalars.map { String($0.value, radix: 16) })")
+                if Converter.encode(text, converter.directEncoding!) != nil { direct += 1 }
+            }
+        }
+        #expect(direct > 3_000)
+    }
 }

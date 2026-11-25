@@ -46,13 +46,60 @@ public struct Converter: Sendable {
     var unicodeSetMaker: @Sendable (UnicodeSetKind) -> ConverterUnicodeSet
     /// The static data that ucnv_getType and the like read.
     let info: ConverterInfo
+    /// How `encode` writes a text straight from its UTF-8 when it can (S2, 2026-11-24); nil: always the conversion.
+    var directEncoding: DirectEncoding?
+
+    /// The algorithmic encodings that `encode` writes straight from the UTF-8 of a text.
+    enum DirectEncoding: Sendable {
+        /// Each code point up to `highest` as one byte (ISO-8859-1, US-ASCII); a higher one: the conversion, with its callback.
+        case latin1(highest: UInt32)
+        /// UTF-16 in a byte order, without a byte order mark: every code point of a String has its units.
+        case utf16(bigEndian: Bool)
+    }
+
+    /// `text` by a direct encoding; nil where the conversion is needed (a code point out of range, UTF-8 that is not
+    /// contiguous).
+    static func encode(_ text: String, _ direct: DirectEncoding) -> [UInt8]? {
+        text.utf8.withContiguousStorageIfAvailable { bytes -> [UInt8]? in
+            var out: [UInt8] = []
+            var i = 0
+            switch direct {
+            case .latin1(let highest):
+                out.reserveCapacity(bytes.count)
+                while i < bytes.count {
+                    let (c, length) = decodeValidUTF8(bytes, i)
+                    if c > highest { return nil }
+                    out.append(UInt8(c))
+                    i += length
+                }
+            case .utf16(let bigEndian):
+                out.reserveCapacity(2 * bytes.count)
+                func write(_ unit: UInt32) {
+                    out.append(UInt8(bigEndian ? unit >> 8 : unit & 0xFF))
+                    out.append(UInt8(bigEndian ? unit & 0xFF : unit >> 8))
+                }
+                while i < bytes.count {
+                    let (c, length) = decodeValidUTF8(bytes, i)
+                    if c < 0x10000 {
+                        write(c)
+                    } else {
+                        write(0xD7C0 + (c >> 10))
+                        write(0xDC00 | (c & 0x3FF))
+                    }
+                    i += length
+                }
+            }
+            return out
+        } ?? nil
+    }
 
     /// All code points; all but the surrogates (a form of Unicode that has no place for a surrogate alone).
     static let complete: [ClosedRange<UInt32>] = [0...0x10FFFF], noSurrogates: [ClosedRange<UInt32>] = [0...0xD7FF, 0xE000...0x10FFFF]
 
     init(_ name: String, substitute: [UInt8], substituteText: String? = nil, ranges: [ClosedRange<UInt32>] = Converter.complete,
-         to: @escaping @Sendable () -> any ToUnicodeMachine, from: @escaping @Sendable () -> any FromUnicodeMachine) {
+         to: @escaping @Sendable () -> any ToUnicodeMachine, from: @escaping @Sendable () -> any FromUnicodeMachine, direct: DirectEncoding? = nil) {
         (self.name, self.substitute, self.substituteText, toUnicodeMachine, fromUnicodeMachine) = (name, substitute, substituteText, to, from)
+        directEncoding = direct
         unicodeSetMaker = { _ in ConverterUnicodeSet(ranges: ranges, strings: []) }
         info = ConverterInfo.fixed(named: name) ?? ConverterInfo(type: .mbcs, minCharSize: 1, maxCharSize: 4, codepage: 0, platform: 0)
         mbcs = nil
@@ -91,17 +138,17 @@ public struct Converter: Sendable {
     /// CESU-8: UTF-8 with a supplementary character as its two surrogates, 3 bytes each.
     public static let cesu8 = Converter("CESU-8", substitute: [0xEF, 0xBF, 0xBD], to: { UTF8ToUnicode(isCESU8: true) }, from: { UTF8FromUnicode(isCESU8: true) })
     /// ISO-8859-1: the code points U+0000 to U+00FF as single bytes.
-    public static let latin1 = Converter("ISO-8859-1", substitute: [0x1A], ranges: [0...0xFF], to: { Latin1ToUnicode(isASCII: false) }, from: { Latin1FromUnicode(isASCII: false) })
+    public static let latin1 = Converter("ISO-8859-1", substitute: [0x1A], ranges: [0...0xFF], to: { Latin1ToUnicode(isASCII: false) }, from: { Latin1FromUnicode(isASCII: false) }, direct: .latin1(highest: 0xFF))
     /// US-ASCII: the code points U+0000 to U+007F as single bytes.
-    public static let ascii = Converter("US-ASCII", substitute: [0x1A], ranges: [0...0x7F], to: { Latin1ToUnicode(isASCII: true) }, from: { Latin1FromUnicode(isASCII: true) })
+    public static let ascii = Converter("US-ASCII", substitute: [0x1A], ranges: [0...0x7F], to: { Latin1ToUnicode(isASCII: true) }, from: { Latin1FromUnicode(isASCII: true) }, direct: .latin1(highest: 0x7F))
 
     /// UTF-16 with the byte order of a byte order mark, or else big endian. It writes the byte order of the machine, with a mark.
     public static let utf16 = Converter("UTF-16", substitute: platformIsLittleEndian ? [0xFD, 0xFF] : [0xFF, 0xFD], ranges: noSurrogates,
                                            to: { UTF16ToUnicode(.detect) }, from: { UTF16FromUnicode(bigEndian: !platformIsLittleEndian, mark: true) })
     /// UTF-16, big endian, with no byte order mark.
-    public static let utf16BE = Converter("UTF-16BE", substitute: [0xFF, 0xFD], ranges: noSurrogates, to: { UTF16ToUnicode(.big) }, from: { UTF16FromUnicode(bigEndian: true, mark: false) })
+    public static let utf16BE = Converter("UTF-16BE", substitute: [0xFF, 0xFD], ranges: noSurrogates, to: { UTF16ToUnicode(.big) }, from: { UTF16FromUnicode(bigEndian: true, mark: false) }, direct: .utf16(bigEndian: true))
     /// UTF-16, little endian, with no byte order mark.
-    public static let utf16LE = Converter("UTF-16LE", substitute: [0xFD, 0xFF], ranges: noSurrogates, to: { UTF16ToUnicode(.little) }, from: { UTF16FromUnicode(bigEndian: false, mark: false) })
+    public static let utf16LE = Converter("UTF-16LE", substitute: [0xFD, 0xFF], ranges: noSurrogates, to: { UTF16ToUnicode(.little) }, from: { UTF16FromUnicode(bigEndian: false, mark: false) }, direct: .utf16(bigEndian: false))
     /// UTF-32 with the byte order of a byte order mark, or else big endian. It writes the byte order of the machine, with a mark.
     public static let utf32 = Converter("UTF-32", substitute: platformIsLittleEndian ? [0xFD, 0xFF, 0, 0] : [0, 0, 0xFF, 0xFD], ranges: noSurrogates,
                                            to: { UTF32ToUnicode(.detect) }, from: { UTF32FromUnicode(bigEndian: !platformIsLittleEndian, mark: true) })
@@ -175,6 +222,7 @@ public struct Converter: Sendable {
     public func encode(_ text: String) throws(ConversionError) -> [UInt8] {
         // A table of one or two bytes that maps every character: straight from the UTF-8 (S2).
         if let table = mbcs, fromUnicodeWithFallback == nil, let bytes = table.encodeMapped(text, useFallback: useFallback) { return bytes }
+        if let directEncoding, let bytes = Converter.encode(text, directEncoding) { return bytes }
         var conversion = fromUnicode(), out = BytesOutput(keepsOffsets: false)
         out.bytes.reserveCapacity(text.utf8.count)
         if let error = conversion.convert(utf16Units(of: text), flush: true, into: &out).error { throw error }
