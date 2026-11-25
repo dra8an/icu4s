@@ -135,6 +135,14 @@ public struct NumberOptionsFormatter: Sendable, NumberPiecesWriter {
     /// where ICU4C gives an error (U_ILLEGAL_ARGUMENT_ERROR).
     public func format(decimal text: String) -> String? { DecimalQuantity(decimal: text).flatMap(formatChecked) }
 
+    /// The scale of the settings (a percentage's ×100, a skeleton's `scale/` and `%x100`), as the formatter applies it
+    /// before rounding (also for the plural selection of a message, which ICU4C makes on the number as it is formatted).
+    package func scale(_ value: inout DecimalQuantity) {
+        if value.isNaN || value.isInfinite { return }
+        value.adjustMagnitude(options.scalePowerOfTen)
+        if let factor = options.scaleFactor.flatMap(DecimalQuantity.init(decimal:)) { value.multiply(by: factor) }
+    }
+
     // ------------------------------------------------------------ rounding
 
     /// RoundingImpl::apply of ICU4C, with the precision of the settings, of a conversion, of compact notation or of the
@@ -240,10 +248,7 @@ public struct NumberOptionsFormatter: Sendable, NumberPiecesWriter {
             return plain.pieces(DecimalQuantity(converted.value), approximately: approximately)
         }
         var value = input
-        if !value.isNaN && !value.isInfinite {
-            value.adjustMagnitude(options.scalePowerOfTen)
-            if let factor = options.scaleFactor.flatMap(DecimalQuantity.init(decimal:)) { value.multiply(by: factor) }
-        }
+        scale(&value)
         var exponentText = ""
         var pattern = writer.pattern
         // Whether the pattern and the symbols are still the writer's own: then the writer's affixes, made once, count (S2).

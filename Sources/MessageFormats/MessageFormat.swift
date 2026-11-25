@@ -318,13 +318,15 @@ public struct MessageFormat: Sendable {
         return rules.rules.category(PluralOperands(context.number.doubleValue ?? 0)).rawValue
     }
 
-    /// The plural operands of a number as a decimal format rounds it.
+    /// The plural operands of a number as a decimal format scales and rounds it (ICU4C selects on the formatted number:
+    /// 0.02 as a percentage is 2%, "two" in English ordinals).
     func roundedOperands(_ f: NumberOptionsFormatter, _ number: MessageArgument) -> PluralOperands {
         var quantity: DecimalQuantity
         switch number {
         case .int(let n): quantity = DecimalQuantity(n)
         default: quantity = DecimalQuantity(number.doubleValue ?? 0)
         }
+        f.scale(&quantity)
         f.round(&quantity)
         return quantity.pluralOperands()
     }

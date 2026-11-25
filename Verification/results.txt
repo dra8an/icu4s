@@ -599,6 +599,8 @@ compared: 106000 lines. The same: 105902. Different: 98
     ICU4C:  ku-AM	78	November 14, 2023
     ours:   ku-AM	79	2023 M11 14, Tue
     ICU4C:  ku-AM	79	Tuesday, November 14, 2023
+== messageformat monkey: 1939 random cases (Verification/messageformat_monkey_cases.py), 6 locales ==
+compared: 11634 lines. The same: 11634. Different: 0
 == messageformat in the time zone Europe/Berlin ==
 compared: 106000 lines. The same: 105902. Different: 98
     ours:   az-IR	83	AP 1402 Aban 23

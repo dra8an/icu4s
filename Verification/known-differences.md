@@ -169,6 +169,11 @@ normalization on. 29 of 1,500 random strings were such texts; the comparison wri
 
 ## MessageFormat (decision 139)
 
+- A pattern with a named argument (`{e}`) formatted with positional arguments (`format(_ arguments:)`): icu4s writes the
+  argument as `{e}`, as for any missing argument; ICU4C's `format(const Formattable*, int32_t, ...)` gives every named
+  argument the first argument's value, with U_USING_DEFAULT_WARNING ("x{e}y" with 1 is "x1y"). Found 2026-11-25 by the
+  message monkey's minimizer; not in the comparison's cases (they name named arguments).
+
 `Scripts/verify-icu4c.sh messageformat` (103 cases in every locale; 106 since decision 157, the 3 new ones at a moment of summer time): 75 lines differ, 98 since decision 157 (the 23 new lines are of the same kinds; the passes in the time zones Europe/Berlin and America/Los_Angeles have the same lines, no other). The count before was 67 in the 7 identifiers, 7 in the date code below, and 1 in `zh-TH` (from the date code too: its Buddhist calendar's patterns, icu4s "佛曆2566年11月14日" with the era, ICU4C "2566年11月14日"; and in the time of the new cases "4:26" against ICU4C's "04:26"; see the patterns of other calendars above). Earlier this paragraph said: 68 are in the 7 identifiers of decision 93 (the date and compact number data of those identifiers). 7 come from the existing date code, which the run did not change: the skeleton yMMMd in the Persian calendar (az-IR, kk-AF, kk-IR, ku-IR, uz-AF, uz-Arab-AF: icu4s's pattern has the era, "AP 1402 Aban 23"; ICU4C's "1402 Aban 23"), and the skeleton jmm in root (icu4s 24 hours "22:13", ICU4C "10:13 PM").
 
 ## UnicodeSet (decisions 133, 162)

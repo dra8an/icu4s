@@ -950,6 +950,12 @@ $VERIFY messageformat Verification/messageformat-cases.txt < $W/locales.txt > $W
 icu $W/icu_messageformat Verification/messageformat-cases.txt < $W/locales.txt > $W/messageformat-icu.txt
 python3 -I -B Verification/compare_exact.py $W/messageformat-swift.txt $W/messageformat-icu.txt --show 12
 printf "en\nde\nru\nar\n" | icu $W/icu_messageformat Verification/messageformat-cases.txt > Tests/Golden/messageformat-icu4c.txt
+# Random patterns and arguments (Verification/messageformat_monkey_cases.py) in 6 locales.
+python3 -I -B Verification/messageformat_monkey_cases.py 2000 > Verification/messageformat-monkey-cases.txt
+echo "== messageformat monkey: $(grep -cv '^#' Verification/messageformat-monkey-cases.txt) random cases (Verification/messageformat_monkey_cases.py), 6 locales =="
+printf "en\nde\nru\nar\nja\nfr\n" | $VERIFY messageformat Verification/messageformat-monkey-cases.txt > $W/messageformat-monkey-swift.txt
+printf "en\nde\nru\nar\nja\nfr\n" | icu $W/icu_messageformat Verification/messageformat-monkey-cases.txt > $W/messageformat-monkey-icu.txt
+python3 -I -B Verification/compare_exact.py $W/messageformat-monkey-swift.txt $W/messageformat-monkey-icu.txt --show 8
 # In a time zone with summer time (decision 157): Europe/Berlin and America/Los_Angeles.
 for zone in Europe/Berlin America/Los_Angeles; do
 echo "== messageformat in the time zone $zone =="
