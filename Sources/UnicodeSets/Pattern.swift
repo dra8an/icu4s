@@ -740,12 +740,9 @@ struct PatternParser {
             property = p == generalCategory ? generalCategoryMask : p
             switch property {
             case 0..<0x1000:
-                // A binary property: yes or no.
-                switch PropertyNames.loose(value) {
-                case "y", "yes", "t", "true": wanted = 1
-                case "n", "no", "f", "false": wanted = 0
-                default: throw error("a value of a binary property: \(value)")
-                }
+                // A binary property: yes or no (the names of PropertyNames).
+                guard let v = valueNumber(value, of: property) else { throw error("a value of a binary property: \(value)") }
+                wanted = v
             case 0x1000..<0x2000, generalCategoryMask:
                 if let v = valueNumber(value, of: property) {
                     wanted = v

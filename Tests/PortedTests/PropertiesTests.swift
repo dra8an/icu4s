@@ -379,3 +379,44 @@ private let names: PropertyNames = {
         #expect(rgi.count == all.count && rgi == all)
     }
 }
+
+/// More tests of ICU4C's cucdtst.c (with cucdapi.c, the C API of the properties; the fallback of the run, 2026-11-25),
+/// with ICU4C's names and expected values; the buffer and error-code parts of the C API are left out (decision 101).
+@Suite struct CUnicodeTest {
+    private let extensions: ScriptExtensions = {
+        let x = kind("properties/scx")
+        return ScriptExtensions(x.table, x.locales, kind: x.code, name: "properties/scx")
+    }()
+    private let sc = map("properties/sc")
+
+    /// uscript_getScriptExtensions: the extensions, else the Script itself.
+    private func scriptExtensions(_ c: UInt32) -> [Script] { extensions.scripts(c) ?? [Script(rawValue: Int32(sc.value(c)))!] }
+
+    @Test func TestBinaryValues() {
+        for value in ["N", "No", "F", "False"] { #expect(names.value(named: value, of: .alphabetic) == 0, "\(value)") }
+        for value in ["Y", "Yes", "T", "True"] { #expect(names.value(named: value, of: .alphabetic) == 1, "\(value)") }
+    }
+
+    /// uscript_hasScript: whether a script is among a code point's Script_Extensions.
+    @Test func TestHasScript() {
+        let cases: [(UInt32, [Script: Bool])] = [
+            (0x063F, [.common: false, .arabic: true, .syriac: false, .thaana: false]),
+            (0x0640, [.common: false, .arabic: true, .syriac: true, .thaana: false]),
+            (0x0650, [.inherited: false, .arabic: true, .syriac: true, .thaana: false]),
+            (0x0660, [.common: false, .arabic: true, .syriac: false, .thaana: true]),
+            (0xFDF2, [.common: false, .arabic: true, .syriac: false, .thaana: true])]
+        for (c, expected) in cases {
+            for (script, has) in expected { #expect(scriptExtensions(c).contains(script) == has, "\(String(c, radix: 16)) \(script)") }
+        }
+        #expect(!scriptExtensions(0x0640).contains { $0.rawValue == 0xAFFE })
+    }
+
+    @Test func TestGetScriptExtensions() {
+        #expect(scriptExtensions(0x063F) == [.arabic])   // only a Script, no Script_Extensions
+        let tatweel = scriptExtensions(0x0640)
+        #expect(tatweel.count >= 3 && tatweel.contains(.arabic) && tatweel.contains(.syriac) && tatweel.contains(.mandaic))
+        #expect(scriptExtensions(0xFDF2) == [.arabic, .thaana])
+        let middleDot = scriptExtensions(0xFF65)
+        #expect(middleDot.count == 6 && middleDot.first == .bopomofo && middleDot.last == .yi)
+    }
+}

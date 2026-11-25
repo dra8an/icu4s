@@ -315,7 +315,16 @@ public final class PropertyNames: Sendable {
     /// The value of a value name of a property, with ICU4C's numbers ("Lu", "Uppercase_Letter" of the general category:
     /// `GeneralCategory.uppercaseLetter.rawValue`); nil when unknown.
     public func value(named name: String, of property: Property) -> Int? {
-        valueByName[Int(property.rawValue)]?[PropertyNames.loose(name)]
+        // A binary property's values (Unicode 5.1's aliases, as ICU4C's u_getPropertyValueEnum; found 2026-11-25 by
+        // cucdtst.c TestBinaryValues): N, No, F, False and Y, Yes, T, True.
+        if property.rawValue < 0x1000 {
+            switch PropertyNames.loose(name) {
+            case "y", "yes", "t", "true": return 1
+            case "n", "no", "f", "false": return 0
+            default: return nil
+            }
+        }
+        return valueByName[Int(property.rawValue)]?[PropertyNames.loose(name)]
     }
 
     /// The names of a property: short name first ("" when it has none), then the long name and the other aliases.
