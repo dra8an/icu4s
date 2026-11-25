@@ -31,7 +31,10 @@ private func scalarsAndIndexes(_ text: String) -> ([UInt32], [String.Index]) {
 private func boundaryIndexes(_ text: String, _ rules: BreakRules) -> [String.Index] {
     let (values, indexes) = scalarsAndIndexes(text)
     if values.isEmpty { return [text.startIndex] }
-    return rules.boundaries(values).map { indexes[$0.offset] }
+    var result: [String.Index] = []
+    result.reserveCapacity(values.count + 1)
+    rules.forEachBoundary(values) { offset, _ in result.append(indexes[offset]) }
+    return result
 }
 
 /// The boundaries of a text by some rules: its start, the end of each segment, and the rule status of each.

@@ -122,16 +122,29 @@ package struct BreakRules: @unchecked Sendable {
     /// The boundaries of a text, as offsets in its code points from 0 to the end, each with its rule status (the status
     /// of the segment that ends there; 0 for the start). As the calls of RuleBasedBreakIterator::next() from the start.
     package func boundaries(_ text: [UInt32]) -> [(offset: Int, status: Int)] {
-        var result = [(offset: 0, status: 0)]
-        result.reserveCapacity(text.count + 1)   // at most one boundary after each scalar (S2)
-        var lookAheadMatches = [Int](repeating: -1, count: max(lookAheadResultsSize, 1))
+        // Reserved before the first element: at most one boundary after each scalar (S2).
+        var result: [(offset: Int, status: Int)] = []
+        result.reserveCapacity(text.count + 1)
+        forEachBoundary(text) { result.append(($0, $1)) }
+        return result
+    }
+
+    /// `boundaries`, each given to `visit` as it is found (for the segmenters, which keep only the indexes: S2,
+    /// 2026-11-24, the boundaries were made into an array and mapped into another).
+    @inline(__always)
+    package func forEachBoundary(_ text: [UInt32], _ visit: (_ offset: Int, _ status: Int) -> Void) {
+        // An empty array with reserved room, then appends: an array made with a count looks its type up at run time on
+        // every call (S2, 2026-11-24).
+        var lookAheadMatches: [Int] = []
+        lookAheadMatches.reserveCapacity(max(lookAheadResultsSize, 1))
+        for _ in 0..<max(lookAheadResultsSize, 1) { lookAheadMatches.append(-1) }
+        visit(0, 0)
         var position = 0
         while position < text.count {
             let (next, tags) = handleNext(text, from: position, &lookAheadMatches)
-            result.append((next, status(tags)))
+            visit(next, status(tags))
             position = next
         }
-        return result
     }
 
     /// RuleBasedBreakIterator::handleNext of ICU4C: the next boundary after `initial`, and the index of its tags.
