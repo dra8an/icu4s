@@ -2,6 +2,7 @@
 # of a skeleton (eras, years, quarters, months, weeks, days, day periods, hours with j, J and C, minutes, seconds,
 # fractions, zones) at a random width, in a random order (the generator orders them). One on each line. Seeded.
 # Usage: python3 -I -B Verification/date_monkey_skeletons.py <count> > Verification/date-monkey-skeletons.txt
+import os
 import random, sys
 
 FIELDS = {"G": 5, "y": 4, "Y": 4, "u": 4, "U": 5, "r": 3, "Q": 5, "q": 5, "M": 5, "L": 5, "w": 2, "W": 1, "d": 2, "D": 3, "F": 1,
@@ -13,7 +14,7 @@ COMMON = "yMdEjhHmsaGQ"
 def main():
     count = int(sys.argv[1])
     # Another seed for a run with other random inputs: --seed N (the committed lists use the default).
-    seed = int(sys.argv[sys.argv.index("--seed") + 1]) if "--seed" in sys.argv else 20261125
+    seed = int(sys.argv[sys.argv.index("--seed") + 1]) if "--seed" in sys.argv else int(os.environ.get("MONKEY_SEED", "20261125"))
     rng = random.Random(seed)
     letters = sorted(FIELDS)
     seen = set()

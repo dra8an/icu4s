@@ -2,6 +2,7 @@
 # each group (notation, unit, unit width, precision, rounding mode, integer width, scale, grouping, sign display,
 # decimal separator, numbering system), in random order. Seeded.
 # Usage: python3 -I -B Verification/number_monkey_skeletons.py <count> > Verification/number-monkey-skeletons.txt
+import os
 import random, sys
 
 GROUPS = [
@@ -22,7 +23,7 @@ GROUPS = [
 def main():
     count = int(sys.argv[1])
     # Another seed for a run with other random inputs: --seed N (the committed lists use the default).
-    seed = int(sys.argv[sys.argv.index("--seed") + 1]) if "--seed" in sys.argv else 20261125
+    seed = int(sys.argv[sys.argv.index("--seed") + 1]) if "--seed" in sys.argv else int(os.environ.get("MONKEY_SEED", "20261125"))
     rng = random.Random(seed)
     seen = set()
     while len(seen) < count:

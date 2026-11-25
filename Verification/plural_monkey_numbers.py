@@ -2,11 +2,14 @@
 # to 7 after it (zeros at the end kept: "1.50" has 2 fraction digits, which the rules see), small numbers more often,
 # since the rules look at the last digits and at small values. One on each line. Seeded.
 # Usage: python3 -I -B Verification/plural_monkey_numbers.py <count> > Verification/plural-monkey-numbers.txt
+import os
 import random, sys
 
 def main():
     count = int(sys.argv[1])
-    rng = random.Random(20261125)
+    # Another seed for a run with other random inputs: the environment variable MONKEY_SEED (the committed lists use
+    # the default).
+    rng = random.Random(int(os.environ.get("MONKEY_SEED", "20261125")))
     seen = set()
     while len(seen) < count:
         r = rng.random()

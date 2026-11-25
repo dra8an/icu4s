@@ -3,6 +3,7 @@
 # and jamo, kana, Han), at times with a combining mark, a digit, punctuation, a space or an emoji first; and some
 # empty names. One on each line (NUL-free). Seeded.
 # Usage: python3 -I -B Verification/alphaindex_monkey_names.py <count> > Verification/alphaindex-monkey-names.txt
+import os
 import random, sys
 
 RANGES = [(0x41, 0x5A), (0x61, 0x7A), (0xC0, 0xFF), (0x100, 0x17F), (0x391, 0x3C9), (0x400, 0x45F), (0x5D0, 0x5EA), (0x627, 0x64A),
@@ -12,7 +13,9 @@ FIRST = ["", "", "", "", "1", "9", "'", "(", " ", "-", "́", "😀", "_", "Æ", 
 
 def main():
     count = int(sys.argv[1])
-    rng = random.Random(20261125)
+    # Another seed for a run with other random inputs: the environment variable MONKEY_SEED (the committed lists use
+    # the default).
+    rng = random.Random(int(os.environ.get("MONKEY_SEED", "20261125")))
     seen = set()
     while len(seen) < count:
         if rng.random() < 0.02:

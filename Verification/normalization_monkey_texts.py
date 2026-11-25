@@ -5,6 +5,7 @@
 # vowels, composition exclusions (U+0958), singletons (U+2126, U+212B), Greek with accents and U+0344, compatibility
 # characters (ligatures, width, super- and subscripts, fractions, squared words, U+FDFA). Seeded.
 # Usage: python3 -I -B Verification/normalization_monkey_texts.py <count> > Verification/normalization-monkey-texts.txt
+import os
 import random, sys
 
 def r(a, b): return list(range(a, b + 1))
@@ -24,7 +25,9 @@ POOLS = [
 
 def main():
     count = int(sys.argv[1])
-    rng = random.Random(20261125)
+    # Another seed for a run with other random inputs: the environment variable MONKEY_SEED (the committed lists use
+    # the default).
+    rng = random.Random(int(os.environ.get("MONKEY_SEED", "20261125")))
     print("# Verification/normalization_monkey_texts.py %d: random texts, code points in hexadecimal" % count)
     for _ in range(count):
         print(" ".join("%04X" % rng.choice(rng.choice(POOLS)) for _ in range(rng.randint(1, 12))))

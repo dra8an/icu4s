@@ -4,6 +4,7 @@
 # select and choice, nested two levels deep; a few are malformed (an unclosed brace, a stray one, an unknown type), to
 # compare the errors. Arguments: 0 a double, 1 a text, 2 a date, 3 an integer. Seeded.
 # Usage: python3 -I -B Verification/messageformat_monkey_cases.py <count> > Verification/messageformat-monkey-cases.txt
+import os
 import random, sys
 
 TEXTS = ["Hello", " ", "a", "b c", "x-y", "''", "'{'", "'}'", "'#'", "'{0}'", "it''s", "don't", "'|'", "#", ",", ":", "=", "€", "ü", "日本", "—", "'abc'"]
@@ -43,7 +44,9 @@ def message(rng, depth):
 
 def main():
     count = int(sys.argv[1])
-    rng = random.Random(20261125)
+    # Another seed for a run with other random inputs: the environment variable MONKEY_SEED (the committed lists use
+    # the default).
+    rng = random.Random(int(os.environ.get("MONKEY_SEED", "20261125")))
     print("# Verification/messageformat_monkey_cases.py %d: random patterns and arguments (form of messageformat-cases.txt)" % count)
     numbers = ["0", "1", "2", "3", "5", "11", "21", "100", "1.5", "0.25", "-1", "-0.5", "1234.567", "1000000"]
     for _ in range(count):

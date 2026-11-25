@@ -2,6 +2,7 @@
 # identifier built from CLDR's simple units (the long units of en.xml, without their category) with SI and binary
 # prefixes, powers (square, cubic, pow4 to pow9), products, "per" and mixed units ("-and-"). One on each line. Seeded.
 # Usage: python3 -I -B Verification/units_monkey_skeletons.py <en.xml of CLDR> <count> > Verification/units-monkey-skeletons.txt
+import os
 import random, sys
 import xml.etree.ElementTree as ET
 
@@ -16,7 +17,9 @@ def main():
     count = int(sys.argv[2])
     units = sorted({u.get("type").split("-", 1)[1] for ul in root.iter("unitLength") if ul.get("type") == "long" for u in ul.findall("unit")})
     simple = [u for u in units if "-per-" not in u and not u.startswith(("square-", "cubic-"))]
-    rng = random.Random(20261125)
+    # Another seed for a run with other random inputs: the environment variable MONKEY_SEED (the committed lists use
+    # the default).
+    rng = random.Random(int(os.environ.get("MONKEY_SEED", "20261125")))
 
     def single():
         # A simple unit, at times with a prefix and a power.

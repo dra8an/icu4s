@@ -3,6 +3,7 @@
 # ([:L:], [:^Lu:], \p{...}, \P{...}, \N{...}, values with "="), set operations (&, -, and the union by sequence),
 # negation and spaces; some patterns are not valid, and both must reject them. One on each line. Seeded.
 # Usage: python3 -I -B Verification/unicodeset_monkey_patterns.py <count> > Verification/unicodeset-monkey-patterns.txt
+import os
 import random, sys
 
 CHARS = ["a", "b", "z", "A", "Z", "0", "9", "é", "ß", "Σ", "σ", "ς", "ﬀ", "İ", "ı", "あ", "漢", "😀", "\\u0041", "\\x{1F600}", "\\U0001F600",
@@ -44,7 +45,9 @@ def expression(rng, depth=0):
 
 def main():
     count = int(sys.argv[1])
-    rng = random.Random(20261125)
+    # Another seed for a run with other random inputs: the environment variable MONKEY_SEED (the committed lists use
+    # the default).
+    rng = random.Random(int(os.environ.get("MONKEY_SEED", "20261125")))
     seen = set()
     while len(seen) < count:
         pattern = expression(rng) if rng.random() < 0.9 else prop(rng)

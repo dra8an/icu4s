@@ -3,6 +3,7 @@
 # an item for LocaleDisplayNames ("locale"; ICU4C's older functions are not in the library, D52). One item on each line.
 # Seeded.
 # Usage: python3 -I -B Verification/name_monkey_items.py <count> > Verification/name-monkey-items.txt
+import os
 import random, sys
 
 LANGUAGES = ["en", "de", "fr", "zh", "ja", "sr", "pt", "es", "ar", "hi", "yue", "nds", "gsw", "iw", "in", "sh", "mo", "tl", "no", "nb",
@@ -18,7 +19,9 @@ KEYWORDS = ["-u-ca-japanese", "-u-ca-islamic-umalqura", "-u-co-phonebk", "-u-co-
 
 def main():
     count = int(sys.argv[1])
-    rng = random.Random(20261125)
+    # Another seed for a run with other random inputs: the environment variable MONKEY_SEED (the committed lists use
+    # the default).
+    rng = random.Random(int(os.environ.get("MONKEY_SEED", "20261125")))
     seen = set()
     while len(seen) < count:
         parts = [rng.choice(LANGUAGES)]

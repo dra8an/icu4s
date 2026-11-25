@@ -5,6 +5,7 @@
 # ones). Left out: surrogates, the scripts that ICU4C breaks with dictionaries (the ranges that Tests/PortedTests/SegmentationTests.swift
 # leaves out, and every code point of those scripts in ppucd.txt), and "\" (the texts file's escapes). Seeded: the same texts each run.
 # Usage: python3 -I -B Verification/segment_monkey_texts.py <ppucd.txt> <count> > Verification/segment-monkey-texts.txt
+import os
 import random, sys
 
 PROPS = ["GCB", "WB", "SB", "lb"]
@@ -71,7 +72,9 @@ def main():
     path, count = sys.argv[1], int(sys.argv[2])
     sets = classes(path)
     pools = [(p, v, cs) for p in PROPS for v, cs in sorted(sets[p].items()) if cs]
-    rng = random.Random(20261125)
+    # Another seed for a run with other random inputs: the environment variable MONKEY_SEED (the committed lists use
+    # the default).
+    rng = random.Random(int(os.environ.get("MONKEY_SEED", "20261125")))
     print("# Verification/segment_monkey_texts.py %d: random texts from %d classes of %s (ICU4C's ppucd.txt)" % (count, len(pools), ", ".join(PROPS)))
     for _ in range(count):
         out = []

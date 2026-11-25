@@ -4,6 +4,7 @@
 # Dutch IJ, Armenian ech-yiwn, titlecase digraphs, ligatures, case-ignorable characters between letters, and the
 # letters of other cased scripts. No CR or LF (one text on each line). Seeded: the same texts each run.
 # Usage: python3 -I -B Verification/casemap_monkey_texts.py <count> > Verification/casemap-monkey-texts.txt
+import os
 import random, sys
 
 def r(a, b): return list(range(a, b + 1))
@@ -29,7 +30,9 @@ STRINGS = ["ij", "IJ", "Ij", "iJ", "í́j", "ÍJ", "Եւ", "եւ", "i̇", "İ",
 
 def main():
     count = int(sys.argv[1])
-    rng = random.Random(20261125)
+    # Another seed for a run with other random inputs: the environment variable MONKEY_SEED (the committed lists use
+    # the default).
+    rng = random.Random(int(os.environ.get("MONKEY_SEED", "20261125")))
     for _ in range(count):
         out = []
         for _ in range(rng.randint(1, 20)):

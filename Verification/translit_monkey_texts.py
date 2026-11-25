@@ -4,6 +4,7 @@
 # syllables and jamo, kana with voicing and the long mark, Han, Ethiopic, Canadian syllabics, Ogham, Runic), with
 # digits, spaces, punctuation, case and marks. No backslash, CR or LF; no "#" first. Seeded: the same texts each run.
 # Usage: python3 -I -B Verification/translit_monkey_texts.py <count> > Verification/translit-monkey-texts.txt
+import os
 import random, sys
 
 def r(a, b): return list(range(a, b + 1))
@@ -28,7 +29,9 @@ POOLS = [
 
 def main():
     count = int(sys.argv[1])
-    rng = random.Random(20261125)
+    # Another seed for a run with other random inputs: the environment variable MONKEY_SEED (the committed lists use
+    # the default).
+    rng = random.Random(int(os.environ.get("MONKEY_SEED", "20261125")))
     print("# Verification/translit_monkey_texts.py %d: random texts (the comparison of transliteration with ICU4C)" % count)
     for _ in range(count):
         pool = rng.choice(POOLS)   # mostly one script, as real text, with others mixed in

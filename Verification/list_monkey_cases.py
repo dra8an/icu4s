@@ -3,6 +3,7 @@
 # 8, 11, 11 000; Hebrew "ו" before a non-Hebrew item; Italian, Catalan), and plain words, numbers, empty items, braces,
 # quotes and spaces. One list on each line, items separated by "|"; "(none)" is no items. Seeded.
 # Usage: python3 -I -B Verification/list_monkey_cases.py <count> > Verification/list-monkey-cases.txt
+import os
 import random, sys
 
 WORDS = ["a", "b", "casa", "iglesia", "Iglesia", "IGLESIA", "hijo", "Hijo", "hielo", "hierba", "hiato", "hi", "h", "i", "y", "Y", "ya",
@@ -12,7 +13,9 @@ WORDS = ["a", "b", "casa", "iglesia", "Iglesia", "IGLESIA", "hijo", "Hijo", "hie
 
 def main():
     count = int(sys.argv[1])
-    rng = random.Random(20261125)
+    # Another seed for a run with other random inputs: the environment variable MONKEY_SEED (the committed lists use
+    # the default).
+    rng = random.Random(int(os.environ.get("MONKEY_SEED", "20261125")))
     seen = set()
     while len(seen) < count:
         n = rng.choice([0, 1, 2, 2, 2, 3, 3, 4, 5, 7])

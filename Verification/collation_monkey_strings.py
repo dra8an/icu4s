@@ -7,6 +7,7 @@
 # normalization off (its default) defines its result only for FCD text; icu4s normalizes every text (known-differences.md).
 # Seeded: the same strings each run.
 # Usage: python3 -I -B Verification/collation_monkey_strings.py <count> > Verification/collation-monkey-strings.txt
+import os
 import random, sys, unicodedata
 
 def r(a, b): return list(range(a, b + 1))
@@ -32,7 +33,9 @@ STRINGS = ["ch", "Ch", "CH", "ll", "Ll", "dz", "dž", "cs", "ng", "aa", "Aa", "i
 
 def main():
     count = int(sys.argv[1])
-    rng = random.Random(20261125)
+    # Another seed for a run with other random inputs: the environment variable MONKEY_SEED (the committed lists use
+    # the default).
+    rng = random.Random(int(os.environ.get("MONKEY_SEED", "20261125")))
     for _ in range(count):
         out = []
         for _ in range(rng.randint(1, 10)):

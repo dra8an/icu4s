@@ -4,6 +4,7 @@
 # Writes the skeletons and the numbers (whole, decimal, negative, small, large, near the limits of the preferences).
 # Seeded.
 # Usage: python3 -I -B Verification/usage_monkey_skeletons.py <units.xml> <count> <skeletons out> <numbers out>
+import os
 import random, sys
 import xml.etree.ElementTree as ET
 
@@ -24,7 +25,9 @@ def main():
         if quantity: units.setdefault(quantity, []).append(c.get("source"))
     # The categories of the preferences that are quantities with units ("year-duration" takes the units of duration).
     categories = sorted(c for c in usages if c in units or c == "year-duration")
-    rng = random.Random(20261125)
+    # Another seed for a run with other random inputs: the environment variable MONKEY_SEED (the committed lists use
+    # the default).
+    rng = random.Random(int(os.environ.get("MONKEY_SEED", "20261125")))
     seen = set()
     while len(seen) < count:
         category = rng.choice(categories)

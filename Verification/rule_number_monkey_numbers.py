@@ -5,10 +5,13 @@ shortest ones.
 
     python3 -I -B Verification/rule_number_monkey_numbers.py <count> > Verification/rule-number-monkey-numbers.txt
 """
+import os
 import random, sys
 
 count = int(sys.argv[1]) if len(sys.argv) > 1 else 2000
-r = random.Random(31)
+# Another seed for a run with other random inputs: the environment variable MONKEY_SEED (the committed lists use
+# the default).
+r = random.Random(int(os.environ.get("MONKEY_SEED", "31")))
 out = []
 for _ in range(count):
     k = r.random()

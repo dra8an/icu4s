@@ -4,6 +4,7 @@
 # literals and quoted text between them; and a line of the instants (seconds since 1970, from the years 1000 to 3000).
 # Seeded.
 # Usage: python3 -I -B Verification/date_monkey_patterns.py <count> > Verification/date-monkey-patterns.txt
+import os
 import random, sys
 
 FIELDS = {"G": 5, "y": 4, "Y": 4, "u": 4, "U": 5, "r": 3, "Q": 5, "q": 5, "M": 5, "L": 5, "w": 2, "W": 1, "d": 2, "D": 3, "F": 1,
@@ -15,7 +16,7 @@ CALENDARS = ["gregorian", "gregorian", "gregorian", "japanese", "buddhist", "roc
 def main():
     count = int(sys.argv[1])
     # Another seed for a run with other random inputs: --seed N (the committed lists use the default).
-    seed = int(sys.argv[sys.argv.index("--seed") + 1]) if "--seed" in sys.argv else 20261125
+    seed = int(sys.argv[sys.argv.index("--seed") + 1]) if "--seed" in sys.argv else int(os.environ.get("MONKEY_SEED", "20261125"))
     rng = random.Random(seed)
     print("# Verification/date_monkey_patterns.py %d" % count)
     print("instants\t" + " ".join(str(rng.randint(-30610224000, 32503680000)) for _ in range(8)) + " 0 1700000000 -1 951782400")

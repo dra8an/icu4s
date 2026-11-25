@@ -22,7 +22,9 @@ def units(code_points):
 
 def main():
     folder, count = sys.argv[1], int(sys.argv[2])
-    rng = random.Random(20261125)
+    # Another seed for a run with other random inputs: the environment variable MONKEY_SEED (the committed lists use
+    # the default).
+    rng = random.Random(int(os.environ.get("MONKEY_SEED", "20261125")))
     out = []
     for name in sorted(f[:-4] for f in os.listdir(folder) if f.endswith(".ucm")):
         to_unicode, from_unicode = [], []

@@ -2,6 +2,7 @@
 # close, of either sign, reversed, at the edges of compact forms (999 and 1000, 1.2 million), large and small. One pair
 # on each line, two numbers with a space. Seeded.
 # Usage: python3 -I -B Verification/range_monkey_pairs.py <count> > Verification/range-monkey-pairs.txt
+import os
 import random, sys
 
 def number(rng):
@@ -17,7 +18,9 @@ def text(value):
 
 def main():
     count = int(sys.argv[1])
-    rng = random.Random(20261125)
+    # Another seed for a run with other random inputs: the environment variable MONKEY_SEED (the committed lists use
+    # the default).
+    rng = random.Random(int(os.environ.get("MONKEY_SEED", "20261125")))
     seen = set()
     while len(seen) < count:
         a = number(rng)

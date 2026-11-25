@@ -2,12 +2,15 @@
 # from a file), cut at random places, with random bytes changed, inserted or removed, two of them joined (encodings
 # that mix), and HTML tags put in. One input on each line, as hexadecimal bytes. Seeded.
 # Usage: python3 -I -B Verification/charset_monkey_inputs.py <inputs file> <count> > Verification/charset-monkey-inputs.txt
+import os
 import random, sys
 
 def main():
     inputs = [bytes(int(h, 16) for h in line.split()) for line in open(sys.argv[1]) if line.strip()]
     count = int(sys.argv[2])
-    rng = random.Random(20261125)
+    # Another seed for a run with other random inputs: the environment variable MONKEY_SEED (the committed lists use
+    # the default).
+    rng = random.Random(int(os.environ.get("MONKEY_SEED", "20261125")))
     out = []
     for _ in range(count):
         data = bytearray(rng.choice(inputs))

@@ -12,7 +12,9 @@ LINE = re.compile(r"^<U([0-9A-Fa-f]{4,6})>\s+\\x[0-9A-Fa-f]{2}\\x[0-9A-Fa-f]{2}"
 
 def main():
     folder, count, converters = sys.argv[1], int(sys.argv[2]), sys.argv[3:]
-    rng = random.Random(20261125)
+    # Another seed for a run with other random inputs: the environment variable MONKEY_SEED (the committed lists use
+    # the default).
+    rng = random.Random(int(os.environ.get("MONKEY_SEED", "20261125")))
     pools = []
     for table in TABLES:
         found = [int(m.group(1), 16) for m in map(LINE.match, open(os.path.join(folder, table + ".ucm"), encoding="latin-1")) if m]

@@ -2,6 +2,7 @@
 # -30 to 30 and either sign, values that end in 5 (halfway for rounding) and ones near powers of ten; and a fixed list
 # of skeletons that round, scale, abbreviate and write them in many ways. Seeded.
 # Usage: python3 -I -B Verification/number_monkey_values.py <count> <numbers file> <skeletons file>
+import os
 import random, sys
 
 SKELETONS = [
@@ -21,7 +22,9 @@ SKELETONS = [
 
 def main():
     count = int(sys.argv[1])
-    rng = random.Random(20261125)
+    # Another seed for a run with other random inputs: the environment variable MONKEY_SEED (the committed lists use
+    # the default).
+    rng = random.Random(int(os.environ.get("MONKEY_SEED", "20261125")))
     values = set()
     while len(values) < count:
         r = rng.random()
