@@ -707,7 +707,9 @@ enum Punycode {
             if src[j] == 0x2D { break }
         }
         let basicLength = j
+        // Reserved (S2, 2026-11-24): at most one code point for each unit of the label.
         var output: [Int] = []
+        output.reserveCapacity(src.count)
         for k in 0..<basicLength {
             guard src[k] < 0x80 else { return nil }
             output.append(Int(src[k]))
@@ -741,6 +743,7 @@ enum Punycode {
             i += 1
         }
         var units: [UInt16] = []
+        units.reserveCapacity(2 * output.count)
         for c in output {
             if c < 0x10000 { units.append(UInt16(c)) } else {
                 units.append(UInt16(0xD800 + ((c - 0x10000) >> 10)))
