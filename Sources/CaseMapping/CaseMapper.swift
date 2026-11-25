@@ -51,7 +51,13 @@ public struct CaseMapper: Sendable {
     /// The text in upper case. `locale`: the language decides the rules ("el": no accents; "tr": i is İ).
     public func uppercase(_ text: String, locale: String = "und") -> String {
         let caseLocale = CaseLocale(locale)
-        if caseLocale == .greek { return greekUppercase(text.unicodeScalars.map(\.value)) }
+        if caseLocale == .greek {
+            // The code points with room reserved (S2, 2026-11-24: `map` counted the scalars first).
+            var values: [UInt32] = []
+            values.reserveCapacity(text.utf8.count)
+            for scalar in text.unicodeScalars { values.append(scalar.value) }
+            return greekUppercase(values)
+        }
         return mapUTF8(text, caseLocale, upper: true) ?? uppercaseByCodePoints(text, caseLocale)
     }
 
