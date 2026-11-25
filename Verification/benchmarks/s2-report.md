@@ -16,6 +16,7 @@ agree with ICU4C's, the tests pass, and the full `Scripts/verify-icu4c.sh` gives
 | S2 midday (19:56) | 227 | 1.35 | 56 | 28 | 0 | 77 |
 | S2 evening (21:38) | 245 | 1.15 | 40 | 13 | 1 | 103 |
 | S2 night (22:42) | 245 | 1.00 | 26 | 9 | 1 | 123 |
+| S2 end of day 1 (23:48) | 253 | 0.99 | 22 | 7 | 1 | 132 |
 
 By component (the median ratio of its rows to ICU4C; a ratio below 1 is faster than ICU4C):
 
