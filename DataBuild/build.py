@@ -299,6 +299,12 @@ def pack(args):
                     break
             if zones.lookup(locales, alias, 8)[0] != wanted:
                 zones.entries.setdefault(alias, {})[8] = wanted
+            # The region for the units of a usage, the same way (ICU4C takes it from the locale that the alias names:
+            # "ars" writes a barometric pressure in hectopascals as "ar-SA", not in millibars as "ar", whose region is
+            # EG; found 2026-11-25 by the usage monkey in every identifier).
+            units = finished["units"]
+            if wanted and units.lookup(locales, alias, tables.unit_key(7, 0, 0))[0] != wanted:
+                units.entries.setdefault(alias, {})[tables.unit_key(7, 0, 0)] = wanted
     # The names of the weekdays and the date-time pattern for relative dates, as the finished date kinds give them
     # (after the alias records, which take the pattern of the calendar of their own region: "kk-AF" is Persian).
     next(kind for kind in kinds if kind.kind == "dates/relative").add_from_dates(finished["dates/names"], finished["dates/patterns"], locales)
