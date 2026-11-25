@@ -42,6 +42,9 @@ public struct DecomposingNormalizer: Sendable {
         out.reserveCapacity(text.utf8.count)
         for scalar in text.unicodeScalars {
             let c = scalar.value
+            // The conjoining jamo of Hangul (U+1100...U+11FF): class 0, no decomposition (canonical or compatibility), no
+            // lookup (S2, 2026-11-25: the lookups were a fifth of NFC of decomposed Korean).
+            if c >= 0x1100 && c <= 0x11FF { out.append(c); continue }
             let start = out.count
             if let compat, compat.has(c) {
                 _ = compat.appendDecomposition(of: c, to: &out)
@@ -223,7 +226,8 @@ public struct ComposingNormalizer: Sendable {
         var lastClass = -1
         for index in result.indices {
             let c = result[index]
-            let chClass = Int(decomposing.data.ccc(c))
+            // The conjoining jamo of Hangul have class 0 (no lookup).
+            let chClass = c >= 0x1100 && c <= 0x11FF ? 0 : Int(decomposing.data.ccc(c))
             // Only a character that may combine with the one before (NFC_QC=Maybe, all from U+0300; the same set for
             // NFKC) is ever the second of a composite: the others skip the search (S2, 2026-11-24; a test checks that
             // every second of the data's composites is Maybe).
