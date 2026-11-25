@@ -51,7 +51,8 @@ func numberRows() {
         }
         measure("plural.select.\(locale)", items: values.count) {
             var hash = OutputHash()
-            for value in values { hash.add("\(rules.category(for: value))") }
+            // The keyword (rawValue), as the ICU4C side hashes it ("\(category)" goes through reflection).
+            for value in values { hash.add(rules.category(for: value).rawValue) }
             return hash.value
         }
     }
