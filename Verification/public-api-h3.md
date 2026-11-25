@@ -10,7 +10,67 @@ everywhere, then the lower layer `package`. Changes an app could see beyond thes
 |---|---|---|
 | `isComplete` | 18 properties `package`; the demo app and the example check no longer print it; README; decision 112's amendment done | 1ebff5c |
 | A | 10 `requestedLocale`/`locale` properties `package` | 1ebff5c |
-| B | the 20 C hooks (`icu4sFieldsHebrew` and the other calendars, `icu4sRuleNumbersFormat`) `internal`: an internal `@_cdecl` function keeps its external C symbol (`nm -m`: "external [no dead strip]"), so the data's C code and a shared library still link it; it is gone from the Swift API and the docs. No size change (the C symbol was and is kept). | 42aa2d6 |
+| B | the 20 C hooks (`icu4sFieldsHebrew` and the other calendars, `icu4sRuleNumbersFormat`) are `@_spi(DataHooks) public`: still public symbols, so the data's C code links them (and a shared library exports them), but a plain `import` does not show them and DocC leaves them out. Size unchanged. (Tried first: `internal`; in a debug build the C symbol of an internal `@_cdecl` function stays external, but in a release build it does not, and the example apps failed to link (`_icu4s_fields_gregorian` undefined); found by `Scripts/check-example.sh`.) | 42aa2d6, (this) |
+
+## D. One-form initializers, then the lower layer `package` (done; each new initializer for the user's review)
+
+The factories on the data's C types (`NumberFormat.tables.formatter(...)`, `DateNames.table.names(for:in:)`, ...) are
+now `@usableFromInline package`: an app does not see them, and the initializers (`@_alwaysEmitIntoClient`, compiled into
+the app) call them by name, so the data tool still sees which data the app uses and whether its locale comes at run time
+(`inLocaleIdentifier:`, `zone(identifier:`, ...). Every initializer calls exactly the factory it replaces, so an app
+references the same data tables as before (the number layer's 4 tables stay apart: `compact:` and `currency:` choose
+the table, never one initializer for all). Done by a generator from the factories' own declarations and comments
+(`/tmp`, not kept: the result is in the sources).
+
+**63 new initializers on 15 types** (2 forms each, a locale the code names and one known at run time, as decision 112):
+
+| Type | New | Initializers (defaults left out here) |
+|---|---:|---|
+| `Converter` | 2 | `init?(named name: String)`<br>`init?(named name: String, swapLFNL: Bool)` |
+| `LocalizedNames` | 2 | `init(locale: LocaleIdentifier)`<br>`init(locale: String)` |
+| `DateIntervalSkeletonFormatter` | 1 | `init?(skeleton: String, capitalization: DateCapitalization, calendarIdentifier: String, among calendars: [CalendarIdentifier], locale: String)` |
+| `DateRangeFormatter` | 1 | `init?(_ fieldSet: FS, calendarIdentifier: String, among calendars: [CalendarIdentifier], locale: String)` |
+| `DatePatternFormatter` | 9 | `init(date: DateStyle?, time: DateStyle?, calendar: CalendarIdentifier, locale: LocaleIdentifier)`<br>`init(date: DateStyle?, time: DateStyle?, calendar: CalendarIdentifier, locale: String)`<br>`init?(date: DateStyle?, time: DateStyle?, calendarIdentifier: String, among calendars: [CalendarIdentifier], locale: LocaleIdentifier)`<br>`init?(date: DateStyle?, time: DateStyle?, calendarIdentifier: String, among calendars: [CalendarIdentifier], locale: String)`<br>`init(skeleton: String, options: SkeletonOptions, calendar: CalendarIdentifier, locale: LocaleIdentifier)`<br>`init(skeleton: String, options: SkeletonOptions, calendar: CalendarIdentifier, locale: String)`<br>`init?(skeleton: String, options: SkeletonOptions, calendarIdentifier: String, among calendars: [CalendarIdentifier], locale: String)`<br>`init(pattern: String, calendar: CalendarIdentifier, locale: String, numbering: String?)`<br>`init?(pattern: String, calendarIdentifier: String, among calendars: [CalendarIdentifier], locale: String, numbering: String?)` |
+| `CalendarNames` | 4 | `init(for calendar: CalendarIdentifier, locale: LocaleIdentifier)`<br>`init(for calendar: CalendarIdentifier, locale: String)`<br>`init?(forCalendarIdentifier calendar: String, locale: LocaleIdentifier)`<br>`init?(forCalendarIdentifier calendar: String, locale: String)` |
+| `TimeZoneRules` | 2 | `init(_ identifier: TimeZoneIdentifier)`<br>`init?(identifier: String)` |
+| `DateTimeFormatter` | 1 | `init?(_ fieldSet: FS, calendarIdentifier: String, among calendars: [CalendarIdentifier], locale: String)` |
+| `CodeNames` | 6 | `init(languages options: DisplayNameOptions, locale: LocaleIdentifier)`<br>`init(languages options: DisplayNameOptions, locale: String)`<br>`init(scripts options: DisplayNameOptions, locale: LocaleIdentifier)`<br>`init(scripts options: DisplayNameOptions, locale: String)`<br>`init(regions options: DisplayNameOptions, locale: LocaleIdentifier)`<br>`init(regions options: DisplayNameOptions, locale: String)` |
+| `LocaleNamesFormatter` | 2 | `init(_ options: DisplayNameOptions), locale: LocaleIdentifier)`<br>`init(_ options: DisplayNameOptions), locale: String)` |
+| `MeasureUnit` | 1 | `init?(identifier: String)` |
+| `NumberOptionsFormatter` | 27 | `init(currency: CurrencyIdentifier, _ options: NumberOptions), locale: LocaleIdentifier)`<br>`init(currency: CurrencyIdentifier, _ options: NumberOptions), locale: String)`<br>`init(currencyCode: String?, _ options: NumberOptions), locale: LocaleIdentifier)`<br>`init(currencyCode: String?, _ options: NumberOptions), locale: String)`<br>`init(compact options: NumberOptions, locale: LocaleIdentifier)`<br>`init(compact options: NumberOptions, locale: String)`<br>`init(currency: CurrencyIdentifier, compact options: NumberOptions, locale: LocaleIdentifier)`<br>`init(currency: CurrencyIdentifier, compact options: NumberOptions, locale: String)`<br>`init(currencyCode: String?, compact options: NumberOptions, locale: LocaleIdentifier)`<br>`init(currencyCode: String?, compact options: NumberOptions, locale: String)`<br>`init(_ options: NumberOptions), locale: LocaleIdentifier)`<br>`init(_ options: NumberOptions), locale: String)`<br>`init(style: NumberStyle, locale: LocaleIdentifier)`<br>`init(style: NumberStyle, locale: String)`<br>`init?(pattern: String, locale: LocaleIdentifier)`<br>`init?(pattern: String, locale: String)`<br>`init(style: CurrencyStyle, currency: CurrencyIdentifier, locale: LocaleIdentifier)`<br>`init(style: CurrencyStyle, currencyCode: String, locale: String)`<br>`init?(pattern: String, currencyCode: String, locale: String)`<br>`init(unit: UnitIdentifier, _ options: NumberOptions), locale: LocaleIdentifier)`<br>`init(unit: UnitIdentifier, _ options: NumberOptions), locale: String)`<br>`init(unitIdentifier: String?, _ options: NumberOptions), locale: LocaleIdentifier)`<br>`init(unitIdentifier: String?, _ options: NumberOptions), locale: String)`<br>`init(unit: UnitIdentifier, compact options: NumberOptions, locale: LocaleIdentifier)`<br>`init(unitIdentifier: String?, compact options: NumberOptions, locale: String)`<br>`init(unitIdentifier: String?, usage: String?, _ options: NumberOptions), locale: String)`<br>`init(unitIdentifier: String?, usage: String?, _ options: NumberOptions), locale: LocaleIdentifier)` |
+| `PluralRuleSet` | 2 | `init(_ type: PluralType, locale: LocaleIdentifier)`<br>`init(_ type: PluralType, locale: String)` |
+| `RelativeDateStyleFormatter` | 1 | `init?(date: DateStyle?, time: DateStyle?, capitalization: DateCapitalization, calendarIdentifier: String, among calendars: [CalendarIdentifier], locale: String)` |
+| `RelativeDateFormatter` | 2 | `init(style: RelativeDateStyle, capitalization: RelativeCapitalization, numberOptions: NumberOptions?, locale: String)`<br>`init(style: RelativeDateStyle, capitalization: RelativeCapitalization, numberOptions: NumberOptions?, locale: LocaleIdentifier)` |
+
+Labels chosen alone (for review): `CodeNames(languages:locale:)`, `(scripts:locale:)`, `(regions:locale:)` (3 tables,
+one result type; the options are required so that the 3 cannot be confused); `NumberOptionsFormatter(compact:locale:)`
+and `(currency:compact:locale:)` (the compact tables); `NumberOptionsFormatter(unitIdentifier:usage:_:locale:)` (the
+converted units, `usage` required); `CalendarNames(for:locale:)`.
+
+**Factories made `package` whose types had initializers already:** `decimalFormatter`, `percentFormatter`,
+`scientificFormatter`, `compactDecimalFormatter`, `currencyFormatter`, `unitsFormatter`, `relativeTimeFormatter`,
+`dateTimeFormatter`, `dateRangeFormatter`, `messageFormat`, the collators, the alphabetic indexes, the segmenters, the
+bidi resolver, the case mappers, the spoof checker, the domain name converter, the list formatters, the list genders, and
+the normalizers (`ComposingNormalizer.nfc()` and the others are the API).
+
+**Public symbols:** 2,742 → 2,622 (`Verification/docs-coverage.txt`; all with a comment).
+
+**Kept public, questions for the user** (not factories: each is a function of its own with no initializer to stand
+for it; hiding them takes functionality away):
+
+| Data type | Functions | Note |
+|---|---|---|
+| `CurrencyFormat` | `currencyCode(ofRegion:)`, `localCurrencyCode(inLocaleIdentifier:)`, `displayName(ofCurrencyCode:inLocaleIdentifier:)` | could be static functions of `CurrencyFormatter` or a `Currency` value |
+| `TimeZones` | `hasRules`, `offset`, `totalOffset` | could be members of `TimeZoneRules` |
+| `DateFormat` | `calendarIdentifier(ofLocaleIdentifier:)`, `preferredCalendarIdentifiers` | the locale's calendars (decision 71's function) |
+| `ConverterNames` | `aliases`, `canonicalName` (2), `isAmbiguous`, `isAmbiguousToOpen`, `standardName`, `standardNames` | ICU4C's ucnv_ name functions |
+| `CollationTables` | `compare`, `sortKey`, `areInIncreasingOrder` | shortcuts; `Collator` has them: could go |
+| `ListFormat` | `format`, `formatToParts` | shortcuts; `ListPatternFormatter` has them: could go |
+| `UnitFormat`, `UnitConversion` | `format`, `formatNumeric`, `displayName`; `convert`, `quantity` | the demos use `convert` and `format` |
+| `SpoofBidiData` | `areBidiConfusable`, `bidiSkeleton` | |
+| `AlphabeticIndexData` | `bucketIndex`, `label` | |
+| `RegionNames` (Core) | `name`, the subscript | |
+| the Unicode properties (76) | `PropertyAlphabetic.table.alphabetic`, ... | the property API itself |
 
 ## C. The calendar engines: a proposal (not changed)
 

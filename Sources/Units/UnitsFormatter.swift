@@ -44,22 +44,26 @@ public struct UnitsFormatter: Sendable {
 
 extension UnitFormat {
     /// A formatter of numbers with a unit that the code names (`.meter`).
-    public func unitsFormatter(unit: UnitIdentifier, width: UnitsFormatter.Width = .short, in locale: LocaleIdentifier) -> UnitsFormatter {
+    @usableFromInline
+    package func unitsFormatter(unit: UnitIdentifier, width: UnitsFormatter.Width = .short, in locale: LocaleIdentifier) -> UnitsFormatter {
         UnitsFormatter(base: resolve(String(cString: unit.identifier), unitsOptions(width), String(cString: locale.identifier)), unit: String(cString: unit.identifier))
     }
 
     /// A formatter of numbers with a unit that the code names, in a locale that is known only at run time (an identifier such as "de-AT").
-    public func unitsFormatter(unit: UnitIdentifier, width: UnitsFormatter.Width = .short, inLocaleIdentifier identifier: String) -> UnitsFormatter {
+    @usableFromInline
+    package func unitsFormatter(unit: UnitIdentifier, width: UnitsFormatter.Width = .short, inLocaleIdentifier identifier: String) -> UnitsFormatter {
         UnitsFormatter(base: resolve(String(cString: unit.identifier), unitsOptions(width), identifier), unit: String(cString: unit.identifier))
     }
 
     /// A formatter of numbers with a unit that is known only at run time ("meter", "kilometer-per-hour").
-    public func unitsFormatter(unitIdentifier: String, width: UnitsFormatter.Width = .short, in locale: LocaleIdentifier) -> UnitsFormatter {
+    @usableFromInline
+    package func unitsFormatter(unitIdentifier: String, width: UnitsFormatter.Width = .short, in locale: LocaleIdentifier) -> UnitsFormatter {
         UnitsFormatter(base: resolve(unitIdentifier, unitsOptions(width), String(cString: locale.identifier)), unit: unitIdentifier)
     }
 
     /// A formatter of numbers with a unit known only at run time, in a locale that is known only at run time (an identifier such as "de-AT").
-    public func unitsFormatter(unitIdentifier: String, width: UnitsFormatter.Width = .short, inLocaleIdentifier identifier: String) -> UnitsFormatter {
+    @usableFromInline
+    package func unitsFormatter(unitIdentifier: String, width: UnitsFormatter.Width = .short, inLocaleIdentifier identifier: String) -> UnitsFormatter {
         UnitsFormatter(base: resolve(unitIdentifier, unitsOptions(width), identifier), unit: unitIdentifier)
     }
 

@@ -11,7 +11,7 @@ dialect names where the locale has them ("British English").
 import Core
 import LocaleNames
 
-print(LocaleDisplayNames.tables.names(in: .en).localeDisplayName("zh-Hant-TW") ?? "-")   // Chinese (Traditional, Taiwan)
+print(LocaleNamesFormatter(locale: .en).localeDisplayName("zh-Hant-TW") ?? "-")   // Chinese (Traditional, Taiwan)
 ```
 
 ### Data

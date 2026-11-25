@@ -298,12 +298,14 @@ extension NumberFormat {
     // them the app uses (see the same note in DateFormat.swift).
 
     /// A formatter of numbers in a locale that the code names.
-    public func formatter(_ options: NumberOptions = NumberOptions(), in locale: LocaleIdentifier) -> NumberOptionsFormatter {
+    @usableFromInline
+    package func formatter(_ options: NumberOptions = NumberOptions(), in locale: LocaleIdentifier) -> NumberOptionsFormatter {
         resolve(options, String(cString: locale.identifier))
     }
 
     /// A formatter of numbers in a locale that is known only at run time.
-    public func formatter(_ options: NumberOptions = NumberOptions(), inLocaleIdentifier identifier: String) -> NumberOptionsFormatter {
+    @usableFromInline
+    package func formatter(_ options: NumberOptions = NumberOptions(), inLocaleIdentifier identifier: String) -> NumberOptionsFormatter {
         resolve(options, identifier)
     }
 
@@ -318,4 +320,20 @@ extension NumberFormat {
 package final class NumberFormatterBox: Sendable {
     package let value: NumberOptionsFormatter
     package init(_ value: NumberOptionsFormatter) { self.value = value }
+}
+
+// One form of each initializer (decision 112 (a); overnight H3 (D), 2026-11-24: the factories on the data's
+// types are `package`, the initializers are the API).
+extension NumberOptionsFormatter {
+    /// A formatter of numbers in a locale that the code names.
+    @_alwaysEmitIntoClient
+    public init(_ options: NumberOptions = NumberOptions(), locale: LocaleIdentifier) {
+        self = NumberFormat.tables.formatter(options, in: locale)
+    }
+
+    /// A formatter of numbers in a locale that is known only at run time.
+    @_alwaysEmitIntoClient
+    public init(_ options: NumberOptions = NumberOptions(), locale: String) {
+        self = NumberFormat.tables.formatter(options, inLocaleIdentifier: locale)
+    }
 }

@@ -65,10 +65,12 @@ public struct ListGender: Sendable, Hashable {
 
 extension GenderData {
     /// The rule of a locale that the code names.
-    public func listGender(in locale: LocaleIdentifier) -> ListGender { listGender(String(cString: locale.identifier)) }
+    @usableFromInline
+    package func listGender(in locale: LocaleIdentifier) -> ListGender { listGender(String(cString: locale.identifier)) }
 
     /// The rule of a locale that is known only at run time.
-    public func listGender(inLocaleIdentifier identifier: String) -> ListGender { listGender(identifier) }
+    @usableFromInline
+    package func listGender(inLocaleIdentifier identifier: String) -> ListGender { listGender(identifier) }
 
     /// The locale and its truncations, as ICU4C's GenderInfo::loadInstance; neutral when none has a rule.
     func listGender(_ locale: String) -> ListGender {

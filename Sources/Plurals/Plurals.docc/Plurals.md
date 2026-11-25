@@ -11,7 +11,7 @@ Russian "1 файл", "3 файла", "5 файлов"), for counts and for plac
 import Core
 import Plurals
 
-let russian = PluralRules.table.rules(in: .ru)
+let russian = PluralRuleSet(locale: .ru)
 print(russian.category(for: 1), russian.category(for: 3), russian.category(for: 5), russian.category(for: 1.5))   // one few many other
 ```
 

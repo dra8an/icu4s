@@ -278,15 +278,39 @@ extension ConvertedUnitFormat {
     ///   the region of the locale prefers for a road. The usages are those of CLDR: "default", "person-height",
     ///   "road", "weather", "vehicle-fuel", …
     /// The data of the app must have the units that the numbers are written in: the configuration lists them.
-    public func formatter(unitIdentifier: String?, usage: String? = nil, _ options: NumberOptions = NumberOptions(),
+    @usableFromInline
+    package func formatter(unitIdentifier: String?, usage: String? = nil, _ options: NumberOptions = NumberOptions(),
                           inLocaleIdentifier identifier: String) -> NumberOptionsFormatter {
         convertedUnitFormatter(unitIdentifier, usage: usage, options, identifier, numbers: self.numbers, units: self.units, plurals: self.plurals,
                                conversion: self.conversion, locales: self.locales)
     }
 
     /// The same, in a locale that the code names.
-    public func formatter(unitIdentifier: String?, usage: String? = nil, _ options: NumberOptions = NumberOptions(), in locale: LocaleIdentifier) -> NumberOptionsFormatter {
+    @usableFromInline
+    package func formatter(unitIdentifier: String?, usage: String? = nil, _ options: NumberOptions = NumberOptions(), in locale: LocaleIdentifier) -> NumberOptionsFormatter {
         convertedUnitFormatter(unitIdentifier, usage: usage, options, String(cString: locale.identifier), numbers: self.numbers, units: self.units,
                                plurals: self.plurals, conversion: self.conversion, locales: self.locales)
+    }
+}
+
+// One form of each initializer (decision 112 (a); overnight H3 (D), 2026-11-24: the factories on the data's
+// types are `package`, the initializers are the API).
+extension NumberOptionsFormatter {
+    /// A formatter of numbers with a unit that is converted, with a unit and a locale that are known only at run time.
+    /// - A mixed unit: `formatter(unitIdentifier: "foot-and-inch", …).format(5.25)` is "5 ft, 3 in"; the number is of
+    ///   the largest part.
+    /// - A usage: `formatter(unitIdentifier: "meter", usage: "road", …)` writes a number of meters in the unit that
+    ///   the region of the locale prefers for a road. The usages are those of CLDR: "default", "person-height",
+    ///   "road", "weather", "vehicle-fuel", …
+    /// The data of the app must have the units that the numbers are written in: the configuration lists them.
+    @_alwaysEmitIntoClient
+    public init(unitIdentifier: String?, usage: String?, _ options: NumberOptions = NumberOptions(), locale: String) {
+        self = ConvertedUnitFormat.tables.formatter(unitIdentifier: unitIdentifier, usage: usage, options, inLocaleIdentifier: locale)
+    }
+
+    /// The same, in a locale that the code names.
+    @_alwaysEmitIntoClient
+    public init(unitIdentifier: String?, usage: String?, _ options: NumberOptions = NumberOptions(), locale: LocaleIdentifier) {
+        self = ConvertedUnitFormat.tables.formatter(unitIdentifier: unitIdentifier, usage: usage, options, in: locale)
     }
 }

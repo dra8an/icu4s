@@ -296,12 +296,14 @@ extension CaseMapData {
     }
 
     /// A case mapper over this data.
-    public func caseMapper() -> CaseMapper { CaseMapper(properties: properties) }
+    @usableFromInline
+    package func caseMapper() -> CaseMapper { CaseMapper(properties: properties) }
 }
 
 extension TitleCaseMapData {
     /// A title case mapper over this data.
-    public func titlecaseMapper() -> TitlecaseMapper {
+    @usableFromInline
+    package func titlecaseMapper() -> TitlecaseMapper {
         let caseTable = TableReader(table: self.casemap, locales: self.locales, kind: 26, name: "casemap")
         let titleTable = TableReader(table: self.title, locales: self.locales, kind: 27, name: "casemap/title")
         guard let root = caseTable.locales.locale("und".utf8), let caseReference = caseTable.reference(locale: root, key: 0),

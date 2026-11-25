@@ -148,6 +148,16 @@ extension DateTimeFormatter {
         self = DateFormat.tables.dateTimeFormatter(fieldSet, calendar: calendar, in: locale)
     }
 
+    /// A formatter of a field set with a calendar known only at run time (`calendarIdentifier`, "hebrew"), one of
+    /// `calendars` that the code names (each brings its code and data), in a locale that is known only at run time; nil
+    /// when the identifier is none of them.
+    @_alwaysEmitIntoClient
+    public init?(_ fieldSet: FS, calendarIdentifier: String, among calendars: [CalendarIdentifier], locale: String) {
+        guard let made = DateFormat.tables.dateTimeFormatter(fieldSet, calendarIdentifier: calendarIdentifier, among: calendars,
+                                                             inLocaleIdentifier: locale) else { return nil }
+        self = made
+    }
+
 }
 
 extension DateFormat {
@@ -155,18 +165,21 @@ extension DateFormat {
     // calendars that the code names; a locale that the code names (`in:`) or one known at run time (`inLocaleIdentifier:`).
 
     /// A formatter of a field set with a calendar and a locale that the code names.
-    public func dateTimeFormatter<FS: FieldSet>(_ fieldSet: FS, calendar: CalendarIdentifier, in locale: LocaleIdentifier) -> DateTimeFormatter<FS> {
+    @usableFromInline
+    package func dateTimeFormatter<FS: FieldSet>(_ fieldSet: FS, calendar: CalendarIdentifier, in locale: LocaleIdentifier) -> DateTimeFormatter<FS> {
         fieldSetFormatter(fieldSet, calendar, String(cString: locale.identifier))
     }
 
     /// A formatter of a field set with a calendar that the code names, in a locale known only at run time.
-    public func dateTimeFormatter<FS: FieldSet>(_ fieldSet: FS, calendar: CalendarIdentifier, inLocaleIdentifier identifier: String) -> DateTimeFormatter<FS> {
+    @usableFromInline
+    package func dateTimeFormatter<FS: FieldSet>(_ fieldSet: FS, calendar: CalendarIdentifier, inLocaleIdentifier identifier: String) -> DateTimeFormatter<FS> {
         fieldSetFormatter(fieldSet, calendar, identifier)
     }
 
     /// A formatter of a field set with a calendar known only at run time, one of the calendars that the code names; nil
     /// when the identifier is none of them.
-    public func dateTimeFormatter<FS: FieldSet>(_ fieldSet: FS, calendarIdentifier: String, among calendars: [CalendarIdentifier],
+    @usableFromInline
+    package func dateTimeFormatter<FS: FieldSet>(_ fieldSet: FS, calendarIdentifier: String, among calendars: [CalendarIdentifier],
                                                 inLocaleIdentifier identifier: String) -> DateTimeFormatter<FS>? {
         chosen(calendarIdentifier, calendars).map { fieldSetFormatter(fieldSet, $0, identifier) }
     }

@@ -441,47 +441,107 @@ extension NumberOptions {
 
 extension NumberFormat {
     /// A formatter for a style of a locale that the code names.
-    public func formatter(style: NumberStyle, in locale: LocaleIdentifier) -> NumberOptionsFormatter {
+    @usableFromInline
+    package func formatter(style: NumberStyle, in locale: LocaleIdentifier) -> NumberOptionsFormatter {
         var options = NumberOptions()
         options.useStyle(style.rawValue)
         return resolve(options, String(cString: locale.identifier))
     }
 
     /// A formatter for a style of a locale that is known only at run time.
-    public func formatter(style: NumberStyle, inLocaleIdentifier identifier: String) -> NumberOptionsFormatter {
+    @usableFromInline
+    package func formatter(style: NumberStyle, inLocaleIdentifier identifier: String) -> NumberOptionsFormatter {
         var options = NumberOptions()
         options.useStyle(style.rawValue)
         return resolve(options, identifier)
     }
 
     /// A formatter for a number pattern ("#,##0.00"), with the symbols of a locale that the code names. nil for a pattern with an error.
-    public func formatter(pattern: String, in locale: LocaleIdentifier) -> NumberOptionsFormatter? {
+    @usableFromInline
+    package func formatter(pattern: String, in locale: LocaleIdentifier) -> NumberOptionsFormatter? {
         NumberOptions(pattern: pattern).map { resolve($0, String(cString: locale.identifier)) }
     }
 
     /// A formatter for a number pattern, with the symbols of a locale that is known only at run time.
-    public func formatter(pattern: String, inLocaleIdentifier identifier: String) -> NumberOptionsFormatter? {
+    @usableFromInline
+    package func formatter(pattern: String, inLocaleIdentifier identifier: String) -> NumberOptionsFormatter? {
         NumberOptions(pattern: pattern).map { resolve($0, identifier) }
     }
 }
 
 extension CurrencyFormat {
     /// A formatter for a currency style of a locale, with a currency and a locale that the code names.
-    public func formatter(style: CurrencyStyle, currency: CurrencyIdentifier, in locale: LocaleIdentifier) -> NumberOptionsFormatter {
+    @usableFromInline
+    package func formatter(style: CurrencyStyle, currency: CurrencyIdentifier, in locale: LocaleIdentifier) -> NumberOptionsFormatter {
         var options = NumberOptions()
         options.useStyle(style.rawValue)
         return resolve(String(cString: currency.code), options, String(cString: locale.identifier))
     }
 
     /// A formatter for a currency style of a locale, with a currency and a locale that are known only at run time.
-    public func formatter(style: CurrencyStyle, currencyCode: String, inLocaleIdentifier identifier: String) -> NumberOptionsFormatter {
+    @usableFromInline
+    package func formatter(style: CurrencyStyle, currencyCode: String, inLocaleIdentifier identifier: String) -> NumberOptionsFormatter {
         var options = NumberOptions()
         options.useStyle(style.rawValue)
         return resolve(currencyCode, options, identifier)
     }
 
     /// A formatter for a pattern with a currency sign ("¤ #,##0.00"), with a currency and a locale that are known only at run time.
-    public func formatter(pattern: String, currencyCode: String, inLocaleIdentifier identifier: String) -> NumberOptionsFormatter? {
+    @usableFromInline
+    package func formatter(pattern: String, currencyCode: String, inLocaleIdentifier identifier: String) -> NumberOptionsFormatter? {
         NumberOptions(pattern: pattern).map { resolve(currencyCode, $0, identifier) }
+    }
+}
+
+// One form of each initializer (decision 112 (a); overnight H3 (D), 2026-11-24: the factories on the data's
+// types are `package`, the initializers are the API).
+extension NumberOptionsFormatter {
+    /// A formatter for a style of a locale that the code names.
+    @_alwaysEmitIntoClient
+    public init(style: NumberStyle, locale: LocaleIdentifier) {
+        self = NumberFormat.tables.formatter(style: style, in: locale)
+    }
+
+    /// A formatter for a style of a locale that is known only at run time.
+    @_alwaysEmitIntoClient
+    public init(style: NumberStyle, locale: String) {
+        self = NumberFormat.tables.formatter(style: style, inLocaleIdentifier: locale)
+    }
+
+    /// A formatter for a number pattern ("#,##0.00"), with the symbols of a locale that the code names. nil for a pattern with an error.
+    @_alwaysEmitIntoClient
+    public init?(pattern: String, locale: LocaleIdentifier) {
+        guard let made = NumberFormat.tables.formatter(pattern: pattern, in: locale) else { return nil }
+        self = made
+    }
+
+    /// A formatter for a number pattern, with the symbols of a locale that is known only at run time.
+    @_alwaysEmitIntoClient
+    public init?(pattern: String, locale: String) {
+        guard let made = NumberFormat.tables.formatter(pattern: pattern, inLocaleIdentifier: locale) else { return nil }
+        self = made
+    }
+}
+
+// One form of each initializer (decision 112 (a); overnight H3 (D), 2026-11-24: the factories on the data's
+// types are `package`, the initializers are the API).
+extension NumberOptionsFormatter {
+    /// A formatter for a currency style of a locale, with a currency and a locale that the code names.
+    @_alwaysEmitIntoClient
+    public init(style: CurrencyStyle, currency: CurrencyIdentifier, locale: LocaleIdentifier) {
+        self = CurrencyFormat.tables.formatter(style: style, currency: currency, in: locale)
+    }
+
+    /// A formatter for a currency style of a locale, with a currency and a locale that are known only at run time.
+    @_alwaysEmitIntoClient
+    public init(style: CurrencyStyle, currencyCode: String, locale: String) {
+        self = CurrencyFormat.tables.formatter(style: style, currencyCode: currencyCode, inLocaleIdentifier: locale)
+    }
+
+    /// A formatter for a pattern with a currency sign ("¤ #,##0.00"), with a currency and a locale that are known only at run time.
+    @_alwaysEmitIntoClient
+    public init?(pattern: String, currencyCode: String, locale: String) {
+        guard let made = CurrencyFormat.tables.formatter(pattern: pattern, currencyCode: currencyCode, inLocaleIdentifier: locale) else { return nil }
+        self = made
     }
 }

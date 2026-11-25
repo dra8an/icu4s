@@ -12,9 +12,9 @@ days, and the Gregorian calendar with those built on it (Buddhist, Japanese, ROC
 import Core
 import DatePatterns
 
-let formatter = DateFormat.tables.formatter(date: .long, time: .short, calendar: .gregorian, in: .de)
-print(formatter.format(secondsSince1970: 1_763_904_800, in: TimeZones.table.zone(.europe_berlin)))   // 23. November 2025 um 14:33
-print(DateNames.table.names(for: .gregorian, in: .de).months().prefix(3))   // ["Januar", "Februar", "März"]
+let formatter = DatePatternFormatter(date: .long, time: .short, calendar: .gregorian, locale: .de)
+print(formatter.format(secondsSince1970: 1_763_904_800, in: TimeZoneRules(.europe_berlin)))   // 23. November 2025 um 14:33
+print(CalendarNames(for: .gregorian, locale: .de).months().prefix(3))   // ["Januar", "Februar", "März"]
 ```
 
 ### Data

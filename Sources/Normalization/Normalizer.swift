@@ -262,36 +262,42 @@ extension CanonicalNormalization {
     // Decision 171.
     /// FCD.
     @_alwaysEmitIntoClient
-    public func fcdNormalizer() -> FCDNormalizer {
+    @usableFromInline
+    package func fcdNormalizer() -> FCDNormalizer {
         FCDNormalizer(decomposing: decomposingNormalizer())
     }
 
     // Decision 171.
     /// FCC: NFC with contiguous composition only.
     @_alwaysEmitIntoClient
-    public func contiguousComposingNormalizer() -> ComposingNormalizer {
+    @usableFromInline
+    package func contiguousComposingNormalizer() -> ComposingNormalizer {
         composingNormalizer().withContiguousComposition()
     }
 
     /// NFC.
-    public func composingNormalizer() -> ComposingNormalizer {
+    @usableFromInline
+    package func composingNormalizer() -> ComposingNormalizer {
         ComposingNormalizer(data: data, compat: nil, compositions: compositions, quickChecks: quickCheck)
     }
 
     /// NFD.
-    public func decomposingNormalizer() -> DecomposingNormalizer {
+    @usableFromInline
+    package func decomposingNormalizer() -> DecomposingNormalizer {
         DecomposingNormalizer(data: data, compat: nil)
     }
 }
 
 extension CompatibilityNormalization {
     /// NFKC.
-    public func composingNormalizer() -> ComposingNormalizer {
+    @usableFromInline
+    package func composingNormalizer() -> ComposingNormalizer {
         ComposingNormalizer(data: data, compat: compatibility, compositions: compositions, quickChecks: quickCheck)
     }
 
     /// NFKD.
-    public func decomposingNormalizer() -> DecomposingNormalizer {
+    @usableFromInline
+    package func decomposingNormalizer() -> DecomposingNormalizer {
         DecomposingNormalizer(data: data, compat: compatibility)
     }
 }

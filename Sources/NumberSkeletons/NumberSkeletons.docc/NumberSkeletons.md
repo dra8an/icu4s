@@ -11,7 +11,7 @@ The full settings of ICU4C's NumberFormatter (`NumberOptions`), from code, from 
 import Core
 import NumberSkeletons
 
-let formatter = NumberFormat.tables.formatter(NumberOptions(skeleton: "percent .00")!, in: .de)
+let formatter = NumberOptionsFormatter(NumberOptions(skeleton: "percent .00")!, locale: .de)
 print(formatter.format(12.5))   // 12,50 %
 ```
 

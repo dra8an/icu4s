@@ -14,7 +14,7 @@ import Core
 import NumberSkeletons
 import RuleNumbers
 
-let chinese = NumberFormat.tables.formatter(style: .decimal, inLocaleIdentifier: "zh-u-nu-hant")
+let chinese = NumberOptionsFormatter(style: .decimal, locale: "zh-u-nu-hant")
 print(chinese.format(1234))   // 一千二百三十四
 ```
 

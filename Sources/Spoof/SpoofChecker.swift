@@ -319,7 +319,8 @@ public struct SpoofChecker: Sendable {
 
 extension SpoofData {
     /// A spoof checker over this data; by default all checks, highly restrictive, every character allowed.
-    public func spoofChecker(checks: SpoofChecker.Checks = .all, restrictionLevel: SpoofChecker.RestrictionLevel = .highlyRestrictive,
+    @usableFromInline
+    package func spoofChecker(checks: SpoofChecker.Checks = .all, restrictionLevel: SpoofChecker.RestrictionLevel = .highlyRestrictive,
                              allowedCharacters: [ClosedRange<UInt32>]? = nil) -> SpoofChecker {
         let table = TableReader(table: self.spoof, locales: self.locales, kind: 34, name: "spoof")
         guard let root = table.locales.locale("und".utf8), let reference = table.reference(locale: root, key: 0) else { preconditionFailure("no spoof data") }

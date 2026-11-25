@@ -11,8 +11,8 @@ The names of languages, scripts and regions in a locale: "Japanisch" for "ja" in
 import Core
 import DisplayNames
 
-print(LanguageNames.table.names(in: .de).name(for: "ja") ?? "-")   // Japanisch
-print(ScriptNames.table.names(in: .en).name(for: "Cyrl") ?? "-")   // Cyrillic
+print(CodeNames(languages: DisplayNameOptions(), locale: .de).name(for: "ja") ?? "-")   // Japanisch
+print(CodeNames(scripts: DisplayNameOptions(), locale: .en).name(for: "Cyrl") ?? "-")   // Cyrillic
 ```
 
 ### Data

@@ -138,22 +138,26 @@ extension DateNames {
     // takes an identifier at run time needs a list of the locales or calendars to ship.
 
     /// The names of a calendar and a locale that the code names, for example `.gregorian` and `.de`.
-    public func names(for calendar: CalendarIdentifier, in locale: LocaleIdentifier) -> CalendarNames {
+    @usableFromInline
+    package func names(for calendar: CalendarIdentifier, in locale: LocaleIdentifier) -> CalendarNames {
         named(calendar, String(cString: locale.identifier))
     }
 
     /// The names of a calendar that the code names, in a locale that is known only at run time.
-    public func names(for calendar: CalendarIdentifier, inLocaleIdentifier identifier: String) -> CalendarNames {
+    @usableFromInline
+    package func names(for calendar: CalendarIdentifier, inLocaleIdentifier identifier: String) -> CalendarNames {
         named(calendar, identifier)
     }
 
     /// The names of a calendar that is known only at run time. The result is nil when the data does not have the calendar.
-    public func names(forCalendarIdentifier calendar: String, in locale: LocaleIdentifier) -> CalendarNames? {
+    @usableFromInline
+    package func names(forCalendarIdentifier calendar: String, in locale: LocaleIdentifier) -> CalendarNames? {
         resolve(calendar, String(cString: locale.identifier))
     }
 
     /// The names of a calendar and a locale that are known only at run time. The result is nil when the data does not have the calendar.
-    public func names(forCalendarIdentifier calendar: String, inLocaleIdentifier identifier: String) -> CalendarNames? {
+    @usableFromInline
+    package func names(forCalendarIdentifier calendar: String, inLocaleIdentifier identifier: String) -> CalendarNames? {
         resolve(calendar, identifier)
     }
 
@@ -191,3 +195,33 @@ let calendarCodes: [String: Int] = [
     "islamic-civil": 12, "islamic-rgsa": 13, "islamic-tbla": 14, "islamic-umalqura": 15,
     "iso8601": 16, "japanese": 17, "persian": 18, "roc": 19,
 ]
+
+// One form of each initializer (decision 112 (a); overnight H3 (D), 2026-11-24: the factories on the data's
+// types are `package`, the initializers are the API).
+extension CalendarNames {
+    /// The names of a calendar and a locale that the code names, for example `.gregorian` and `.de`.
+    @_alwaysEmitIntoClient
+    public init(for calendar: CalendarIdentifier, locale: LocaleIdentifier) {
+        self = DateNames.table.names(for: calendar, in: locale)
+    }
+
+    /// The names of a calendar that the code names, in a locale that is known only at run time.
+    @_alwaysEmitIntoClient
+    public init(for calendar: CalendarIdentifier, locale: String) {
+        self = DateNames.table.names(for: calendar, inLocaleIdentifier: locale)
+    }
+
+    /// The names of a calendar that is known only at run time. The result is nil when the data does not have the calendar.
+    @_alwaysEmitIntoClient
+    public init?(forCalendarIdentifier calendar: String, locale: LocaleIdentifier) {
+        guard let made = DateNames.table.names(forCalendarIdentifier: calendar, in: locale) else { return nil }
+        self = made
+    }
+
+    /// The names of a calendar and a locale that are known only at run time. The result is nil when the data does not have the calendar.
+    @_alwaysEmitIntoClient
+    public init?(forCalendarIdentifier calendar: String, locale: String) {
+        guard let made = DateNames.table.names(forCalendarIdentifier: calendar, inLocaleIdentifier: locale) else { return nil }
+        self = made
+    }
+}

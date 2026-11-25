@@ -657,7 +657,8 @@ public final class CharsetDetector: Sendable {
 extension CharsetDetectionData {
     /// A detector over this data. `stripTags`: leave out what is inside "<" and ">" (HTML and XML markup), as ICU4C's
     /// ucsdet_enableInputFilter.
-    public func detector(stripTags: Bool = false) -> CharsetDetector {
+    @usableFromInline
+    package func detector(stripTags: Bool = false) -> CharsetDetector {
         CharsetDetector(tables: detectionTables(), stripTags: stripTags)
     }
 

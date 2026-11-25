@@ -252,12 +252,14 @@ final class CollatorState: Sendable {
 
 extension CollationTables {
     /// A collator for a locale that the code names.
-    public func collator(_ options: Collator.Options = Collator.Options(), in locale: LocaleIdentifier) -> Collator {
+    @usableFromInline
+    package func collator(_ options: Collator.Options = Collator.Options(), in locale: LocaleIdentifier) -> Collator {
         collator(options, String(cString: locale.identifier))
     }
 
     /// A collator for a locale that is known only at run time.
-    public func collator(_ options: Collator.Options = Collator.Options(), inLocaleIdentifier identifier: String) -> Collator {
+    @usableFromInline
+    package func collator(_ options: Collator.Options = Collator.Options(), inLocaleIdentifier identifier: String) -> Collator {
         collator(options, identifier)
     }
 
@@ -269,13 +271,15 @@ extension CollationTables {
 
 extension CollationTypeTables {
     /// A collator for a collation type in a locale that the code names.
-    public func collator(_ options: Collator.Options = Collator.Options(), type: Collator.CollationType, in locale: LocaleIdentifier) -> Collator {
+    @usableFromInline
+    package func collator(_ options: Collator.Options = Collator.Options(), type: Collator.CollationType, in locale: LocaleIdentifier) -> Collator {
         collator(options, type, String(cString: locale.identifier))
     }
 
     /// A collator for a locale that is known only at run time; the type nil: the one of its keyword "co"
     /// ("de-u-co-phonebk", "de@collation=phonebook"), else the default.
-    public func collator(_ options: Collator.Options = Collator.Options(), type: Collator.CollationType? = nil, inLocaleIdentifier identifier: String) -> Collator {
+    @usableFromInline
+    package func collator(_ options: Collator.Options = Collator.Options(), type: Collator.CollationType? = nil, inLocaleIdentifier identifier: String) -> Collator {
         collator(options, type ?? LocaleKeywords(identifier).values["co"].flatMap(Collator.CollationType.init(keyword:)), identifier)
     }
 

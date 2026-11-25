@@ -133,13 +133,15 @@ public enum RelativeCapitalization: Sendable {
 extension RelativeDateFormat {
     /// A formatter of relative dates in a locale that is known only at run time. `numberOptions`: how the number is
     /// written (as ICU4C's NumberFormat that a caller gives); by default the decimal format of the locale.
-    public func formatter(style: RelativeDateStyle = .long, capitalization: RelativeCapitalization = .none,
+    @usableFromInline
+    package func formatter(style: RelativeDateStyle = .long, capitalization: RelativeCapitalization = .none,
                           numberOptions: NumberOptions? = nil, inLocaleIdentifier identifier: String) -> RelativeDateFormatter {
         RelativeDateFormatter(tables: self, style: style, capitalization: capitalization, numberOptions: numberOptions, locale: identifier)
     }
 
     /// A formatter of relative dates in a locale that the code names.
-    public func formatter(style: RelativeDateStyle = .long, capitalization: RelativeCapitalization = .none,
+    @usableFromInline
+    package func formatter(style: RelativeDateStyle = .long, capitalization: RelativeCapitalization = .none,
                           numberOptions: NumberOptions? = nil, in locale: LocaleIdentifier) -> RelativeDateFormatter {
         RelativeDateFormatter(tables: self, style: style, capitalization: capitalization, numberOptions: numberOptions,
                                  locale: String(cString: locale.identifier))
@@ -423,13 +425,15 @@ public struct RelativeTimeFormatter: Sendable {
 
 extension RelativeDateFormat {
     /// A formatter of one unit of relative time in a locale that the code names.
-    public func relativeTimeFormatter(unit: RelativeTimeFormatter.Unit, width: RelativeDateStyle = .long, numeric: RelativeTimeFormatter.Numeric = .always,
+    @usableFromInline
+    package func relativeTimeFormatter(unit: RelativeTimeFormatter.Unit, width: RelativeDateStyle = .long, numeric: RelativeTimeFormatter.Numeric = .always,
                                       in locale: LocaleIdentifier) -> RelativeTimeFormatter {
         RelativeTimeFormatter(base: formatter(style: width, in: locale), unit: unit, numeric: numeric)
     }
 
     /// A formatter of one unit of relative time in a locale that is known only at run time.
-    public func relativeTimeFormatter(unit: RelativeTimeFormatter.Unit, width: RelativeDateStyle = .long, numeric: RelativeTimeFormatter.Numeric = .always,
+    @usableFromInline
+    package func relativeTimeFormatter(unit: RelativeTimeFormatter.Unit, width: RelativeDateStyle = .long, numeric: RelativeTimeFormatter.Numeric = .always,
                                       inLocaleIdentifier identifier: String) -> RelativeTimeFormatter {
         RelativeTimeFormatter(base: formatter(style: width, inLocaleIdentifier: identifier), unit: unit, numeric: numeric)
     }
@@ -455,4 +459,21 @@ extension RelativeTimeFormatter {
     /// The text of a Double that is not a number or infinite, as the formatter writes a number.
     @usableFromInline
     func format(nonFinite value: Double) -> String { format(DecimalNumber(quantity: DecimalQuantity(value))) }
+}
+
+// One form of each initializer (decision 112 (a); overnight H3 (D), 2026-11-24: the factories on the data's
+// types are `package`, the initializers are the API).
+extension RelativeDateFormatter {
+    /// A formatter of relative dates in a locale that is known only at run time. `numberOptions`: how the number is
+    /// written (as ICU4C's NumberFormat that a caller gives); by default the decimal format of the locale.
+    @_alwaysEmitIntoClient
+    public init(style: RelativeDateStyle = .long, capitalization: RelativeCapitalization = .none, numberOptions: NumberOptions? = nil, locale: String) {
+        self = RelativeDateFormat.tables.formatter(style: style, capitalization: capitalization, numberOptions: numberOptions, inLocaleIdentifier: locale)
+    }
+
+    /// A formatter of relative dates in a locale that the code names.
+    @_alwaysEmitIntoClient
+    public init(style: RelativeDateStyle = .long, capitalization: RelativeCapitalization = .none, numberOptions: NumberOptions? = nil, locale: LocaleIdentifier) {
+        self = RelativeDateFormat.tables.formatter(style: style, capitalization: capitalization, numberOptions: numberOptions, in: locale)
+    }
 }

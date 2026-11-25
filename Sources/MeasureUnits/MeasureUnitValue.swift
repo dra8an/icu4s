@@ -193,9 +193,22 @@ public struct MeasureUnit: Equatable, Sendable {
 extension UnitFormat {
     /// A unit from its identifier (MeasureUnit::forIdentifier of ICU4C): a unit of the data, or one made of them ("" is
     /// no unit). nil for a text that is no unit identifier.
-    public func unit(identifier: String) -> MeasureUnit? {
+    @usableFromInline
+    package func unit(identifier: String) -> MeasureUnit? {
         if identifier.isEmpty { return .dimensionless }
         let data = UnitData(table: TableReader(table: self.units, locales: self.locales, kind: 10, name: "units"), locale: "und")
         return MeasureUnitImpl(identifier, data: data).map(MeasureUnit.init)
+    }
+}
+
+// One form of each initializer (decision 112 (a); overnight H3 (D), 2026-11-24: the factories on the data's
+// types are `package`, the initializers are the API).
+extension MeasureUnit {
+    /// A unit from its identifier (MeasureUnit::forIdentifier of ICU4C): a unit of the data, or one made of them ("" is
+    /// no unit). nil for a text that is no unit identifier.
+    @_alwaysEmitIntoClient
+    public init?(identifier: String) {
+        guard let made = UnitFormat.tables.unit(identifier: identifier) else { return nil }
+        self = made
     }
 }

@@ -520,52 +520,61 @@ extension DateFormat {
     // calendars to choose from (`among: [.gregorian, .japanese]`); these are the calendars that ship.
 
     /// A formatter for a date style, a time style, or both, with a calendar and a locale that the code names.
-    public func formatter(date: DateStyle? = nil, time: DateStyle? = nil, calendar: CalendarIdentifier, in locale: LocaleIdentifier) -> DatePatternFormatter {
+    @usableFromInline
+    package func formatter(date: DateStyle? = nil, time: DateStyle? = nil, calendar: CalendarIdentifier, in locale: LocaleIdentifier) -> DatePatternFormatter {
         named(date, time, nil, calendar, String(cString: locale.identifier))
     }
 
     /// A formatter with a calendar that the code names, in a locale that is known only at run time.
-    public func formatter(date: DateStyle? = nil, time: DateStyle? = nil, calendar: CalendarIdentifier, inLocaleIdentifier identifier: String) -> DatePatternFormatter {
+    @usableFromInline
+    package func formatter(date: DateStyle? = nil, time: DateStyle? = nil, calendar: CalendarIdentifier, inLocaleIdentifier identifier: String) -> DatePatternFormatter {
         named(date, time, nil, calendar, identifier)
     }
 
     /// A formatter with a calendar that is known only at run time, one of the calendars that the code names.
     /// The result is nil when the identifier is none of them.
-    public func formatter(date: DateStyle? = nil, time: DateStyle? = nil, calendarIdentifier: String, among calendars: [CalendarIdentifier], in locale: LocaleIdentifier) -> DatePatternFormatter? {
+    @usableFromInline
+    package func formatter(date: DateStyle? = nil, time: DateStyle? = nil, calendarIdentifier: String, among calendars: [CalendarIdentifier], in locale: LocaleIdentifier) -> DatePatternFormatter? {
         chosen(calendarIdentifier, calendars).flatMap { resolve(date, time, nil, $0, String(cString: locale.identifier)) }
     }
 
     /// A formatter with a calendar and a locale that are known only at run time. The calendar is one of the
     /// calendars that the code names. The result is nil when the identifier is none of them.
-    public func formatter(date: DateStyle? = nil, time: DateStyle? = nil, calendarIdentifier: String, among calendars: [CalendarIdentifier], inLocaleIdentifier identifier: String) -> DatePatternFormatter? {
+    @usableFromInline
+    package func formatter(date: DateStyle? = nil, time: DateStyle? = nil, calendarIdentifier: String, among calendars: [CalendarIdentifier], inLocaleIdentifier identifier: String) -> DatePatternFormatter? {
         chosen(calendarIdentifier, calendars).flatMap { resolve(date, time, nil, $0, identifier) }
     }
 
     /// A formatter for a skeleton: the fields to show, in any order, for example "yMMMd" or "jm".
     /// The pattern is the best one that the locale has for these fields: "d. MMM y" in German.
-    public func formatter(skeleton: String, options: SkeletonOptions = [], calendar: CalendarIdentifier, in locale: LocaleIdentifier) -> DatePatternFormatter {
+    @usableFromInline
+    package func formatter(skeleton: String, options: SkeletonOptions = [], calendar: CalendarIdentifier, in locale: LocaleIdentifier) -> DatePatternFormatter {
         named(nil, nil, nil, calendar, String(cString: locale.identifier), choose: DateFormat.best(skeleton, options))
     }
 
     /// A formatter for a skeleton, in a locale that is known only at run time.
-    public func formatter(skeleton: String, options: SkeletonOptions = [], calendar: CalendarIdentifier, inLocaleIdentifier identifier: String) -> DatePatternFormatter {
+    @usableFromInline
+    package func formatter(skeleton: String, options: SkeletonOptions = [], calendar: CalendarIdentifier, inLocaleIdentifier identifier: String) -> DatePatternFormatter {
         named(nil, nil, nil, calendar, identifier, choose: DateFormat.best(skeleton, options))
     }
 
     /// A formatter for a skeleton, with a calendar that is known only at run time, one of the calendars that the code names.
-    public func formatter(skeleton: String, options: SkeletonOptions = [], calendarIdentifier: String, among calendars: [CalendarIdentifier], inLocaleIdentifier identifier: String) -> DatePatternFormatter? {
+    @usableFromInline
+    package func formatter(skeleton: String, options: SkeletonOptions = [], calendarIdentifier: String, among calendars: [CalendarIdentifier], inLocaleIdentifier identifier: String) -> DatePatternFormatter? {
         chosen(calendarIdentifier, calendars).flatMap { resolve(nil, nil, nil, $0, identifier, choose: DateFormat.best(skeleton, options)) }
     }
 
     /// A formatter for a pattern in the syntax of CLDR, for example "d MMM y". `numbering`: numbering systems for the
     /// fields of the pattern, as ICU4C's override of SimpleDateFormat: "hanidec" for every number, "y=hanidec;M=hans"
     /// for the fields of single letters.
-    public func formatter(pattern: String, calendar: CalendarIdentifier, inLocaleIdentifier identifier: String, numbering: String? = nil) -> DatePatternFormatter {
+    @usableFromInline
+    package func formatter(pattern: String, calendar: CalendarIdentifier, inLocaleIdentifier identifier: String, numbering: String? = nil) -> DatePatternFormatter {
         named(nil, nil, pattern, calendar, identifier, numbering: numbering)
     }
 
     /// A formatter for a pattern, with a calendar that is known only at run time, one of the calendars that the code names.
-    public func formatter(pattern: String, calendarIdentifier: String, among calendars: [CalendarIdentifier], inLocaleIdentifier identifier: String,
+    @usableFromInline
+    package func formatter(pattern: String, calendarIdentifier: String, among calendars: [CalendarIdentifier], inLocaleIdentifier identifier: String,
                           numbering: String? = nil) -> DatePatternFormatter? {
         chosen(calendarIdentifier, calendars).flatMap { resolve(nil, nil, pattern, $0, identifier, numbering: numbering) }
     }
@@ -730,5 +739,72 @@ extension DateFormat {
         let system = numbers.system(keyword: LocaleKeywords(locale)["nu"], from: numbersPlace.start)
         return DatePatternFormatter(pattern: pattern, names: names, digits: numbers.digits(of: system, from: numbersPlace.start), fieldDigits: fieldDigits,
                                 calendarFunction: calendar.fields, isComplete: names.isComplete && place.isComplete && numbersPlace.isComplete)
+    }
+}
+
+// One form of each initializer (decision 112 (a); overnight H3 (D), 2026-11-24: the factories on the data's
+// types are `package`, the initializers are the API).
+extension DatePatternFormatter {
+    /// A formatter for a date style, a time style, or both, with a calendar and a locale that the code names.
+    @_alwaysEmitIntoClient
+    public init(date: DateStyle? = nil, time: DateStyle? = nil, calendar: CalendarIdentifier, locale: LocaleIdentifier) {
+        self = DateFormat.tables.formatter(date: date, time: time, calendar: calendar, in: locale)
+    }
+
+    /// A formatter with a calendar that the code names, in a locale that is known only at run time.
+    @_alwaysEmitIntoClient
+    public init(date: DateStyle? = nil, time: DateStyle? = nil, calendar: CalendarIdentifier, locale: String) {
+        self = DateFormat.tables.formatter(date: date, time: time, calendar: calendar, inLocaleIdentifier: locale)
+    }
+
+    /// A formatter with a calendar that is known only at run time, one of the calendars that the code names.
+    /// The result is nil when the identifier is none of them.
+    @_alwaysEmitIntoClient
+    public init?(date: DateStyle? = nil, time: DateStyle? = nil, calendarIdentifier: String, among calendars: [CalendarIdentifier], locale: LocaleIdentifier) {
+        guard let made = DateFormat.tables.formatter(date: date, time: time, calendarIdentifier: calendarIdentifier, among: calendars, in: locale) else { return nil }
+        self = made
+    }
+
+    /// A formatter with a calendar and a locale that are known only at run time. The calendar is one of the
+    /// calendars that the code names. The result is nil when the identifier is none of them.
+    @_alwaysEmitIntoClient
+    public init?(date: DateStyle? = nil, time: DateStyle? = nil, calendarIdentifier: String, among calendars: [CalendarIdentifier], locale: String) {
+        guard let made = DateFormat.tables.formatter(date: date, time: time, calendarIdentifier: calendarIdentifier, among: calendars, inLocaleIdentifier: locale) else { return nil }
+        self = made
+    }
+
+    /// A formatter for a skeleton: the fields to show, in any order, for example "yMMMd" or "jm".
+    /// The pattern is the best one that the locale has for these fields: "d. MMM y" in German.
+    @_alwaysEmitIntoClient
+    public init(skeleton: String, options: SkeletonOptions = [], calendar: CalendarIdentifier, locale: LocaleIdentifier) {
+        self = DateFormat.tables.formatter(skeleton: skeleton, options: options, calendar: calendar, in: locale)
+    }
+
+    /// A formatter for a skeleton, in a locale that is known only at run time.
+    @_alwaysEmitIntoClient
+    public init(skeleton: String, options: SkeletonOptions = [], calendar: CalendarIdentifier, locale: String) {
+        self = DateFormat.tables.formatter(skeleton: skeleton, options: options, calendar: calendar, inLocaleIdentifier: locale)
+    }
+
+    /// A formatter for a skeleton, with a calendar that is known only at run time, one of the calendars that the code names.
+    @_alwaysEmitIntoClient
+    public init?(skeleton: String, options: SkeletonOptions = [], calendarIdentifier: String, among calendars: [CalendarIdentifier], locale: String) {
+        guard let made = DateFormat.tables.formatter(skeleton: skeleton, options: options, calendarIdentifier: calendarIdentifier, among: calendars, inLocaleIdentifier: locale) else { return nil }
+        self = made
+    }
+
+    /// A formatter for a pattern in the syntax of CLDR, for example "d MMM y". `numbering`: numbering systems for the
+    /// fields of the pattern, as ICU4C's override of SimpleDateFormat: "hanidec" for every number, "y=hanidec;M=hans"
+    /// for the fields of single letters.
+    @_alwaysEmitIntoClient
+    public init(pattern: String, calendar: CalendarIdentifier, locale: String, numbering: String? = nil) {
+        self = DateFormat.tables.formatter(pattern: pattern, calendar: calendar, inLocaleIdentifier: locale, numbering: numbering)
+    }
+
+    /// A formatter for a pattern, with a calendar that is known only at run time, one of the calendars that the code names.
+    @_alwaysEmitIntoClient
+    public init?(pattern: String, calendarIdentifier: String, among calendars: [CalendarIdentifier], locale: String, numbering: String? = nil) {
+        guard let made = DateFormat.tables.formatter(pattern: pattern, calendarIdentifier: calendarIdentifier, among: calendars, inLocaleIdentifier: locale, numbering: numbering) else { return nil }
+        self = made
     }
 }

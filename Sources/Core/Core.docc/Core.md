@@ -10,7 +10,7 @@ fallback of locales, region names, digits and numbering systems, and the plural 
 ```swift
 import Core
 
-let regions = RegionNames.regions.names(in: .de)
+let regions = LocalizedNames(locale: .de)
 print(regions.name(for: "JP")?.name ?? "-")   // Japan
 print(regions["FR"] ?? "-")   // Frankreich
 ```

@@ -20,16 +20,16 @@ func show(_ names: CalendarNames, _ locale: String) {
     print("\(locale) \(names.calendar): \(months) | \(days) | \(eras)")
 }
 
-let berlin = TimeZones.table.zone(.europe_berlin)
+let berlin = TimeZoneRules(.europe_berlin)
 
 func show(_ formatter: DatePatternFormatter, _ locale: String) {
     print("\(locale) date: \(formatter.format(secondsSince1970: moment, in: berlin))")
 }
 
-show(RegionNames.regions.names(in: .de), "de")
-show(DateNames.table.names(for: .gregorian, in: .de), "de")
-show(DateFormat.tables.formatter(date: .full, time: .full, calendar: .gregorian, in: .de), "de")
+show(LocalizedNames(locale: .de), "de")
+show(CalendarNames(for: .gregorian, locale: .de), "de")
+show(DatePatternFormatter(date: .full, time: .full, calendar: .gregorian, locale: .de), "de")
 for identifier in CommandLine.arguments.dropFirst() {
-    show(RegionNames.regions.names(inLocaleIdentifier: identifier), identifier)
-    show(DateFormat.tables.formatter(date: .full, time: .full, calendar: .gregorian, inLocaleIdentifier: identifier), identifier)
+    show(LocalizedNames(locale: identifier), identifier)
+    show(DatePatternFormatter(date: .full, time: .full, calendar: .gregorian, locale: identifier), identifier)
 }

@@ -247,7 +247,8 @@ extension BidiData {
     package var properties: BidiProperties { BidiProperties(table: table, locales: locales) }
 
     /// A resolver over this data.
-    public func resolver() -> BidiResolver { BidiResolver(properties: properties) }
+    @usableFromInline
+    package func resolver() -> BidiResolver { BidiResolver(properties: properties) }
 }
 
 // One form of each initializer (decision 112). The data does not depend on the locale.

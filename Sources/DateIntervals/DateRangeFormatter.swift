@@ -95,22 +95,34 @@ extension DateRangeFormatter {
         self = DateIntervalFormat.tables.dateRangeFormatter(fieldSet, calendar: calendar, in: locale)
     }
 
+    /// A formatter of ranges with a calendar known only at run time (`calendarIdentifier`), one of `calendars` that the
+    /// code names, in a locale that is known only at run time; nil when the identifier is none of them.
+    @_alwaysEmitIntoClient
+    public init?(_ fieldSet: FS, calendarIdentifier: String, among calendars: [CalendarIdentifier], locale: String) {
+        guard let made = DateIntervalFormat.tables.dateRangeFormatter(fieldSet, calendarIdentifier: calendarIdentifier, among: calendars,
+                                                                      inLocaleIdentifier: locale) else { return nil }
+        self = made
+    }
+
 }
 
 extension DateIntervalFormat {
     /// A formatter of ranges with a field set, a calendar and a locale that the code names.
-    public func dateRangeFormatter<FS: FieldSet>(_ fieldSet: FS, calendar: CalendarIdentifier, in locale: LocaleIdentifier) -> DateRangeFormatter<FS> {
+    @usableFromInline
+    package func dateRangeFormatter<FS: FieldSet>(_ fieldSet: FS, calendar: CalendarIdentifier, in locale: LocaleIdentifier) -> DateRangeFormatter<FS> {
         rangeFormatter(fieldSet, calendar, String(cString: locale.identifier))
     }
 
     /// A formatter of ranges with a calendar that the code names, in a locale known only at run time.
-    public func dateRangeFormatter<FS: FieldSet>(_ fieldSet: FS, calendar: CalendarIdentifier, inLocaleIdentifier identifier: String) -> DateRangeFormatter<FS> {
+    @usableFromInline
+    package func dateRangeFormatter<FS: FieldSet>(_ fieldSet: FS, calendar: CalendarIdentifier, inLocaleIdentifier identifier: String) -> DateRangeFormatter<FS> {
         rangeFormatter(fieldSet, calendar, identifier)
     }
 
     /// A formatter of ranges with a calendar known only at run time, one of the calendars that the code names; nil when
     /// the identifier is none of them.
-    public func dateRangeFormatter<FS: FieldSet>(_ fieldSet: FS, calendarIdentifier: String, among calendars: [CalendarIdentifier],
+    @usableFromInline
+    package func dateRangeFormatter<FS: FieldSet>(_ fieldSet: FS, calendarIdentifier: String, among calendars: [CalendarIdentifier],
                                                  inLocaleIdentifier identifier: String) -> DateRangeFormatter<FS>? {
         dateFormat.chosen(calendarIdentifier, calendars).map { rangeFormatter(fieldSet, $0, identifier) }
     }

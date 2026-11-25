@@ -129,16 +129,19 @@ func rules(_ table: UnsafePointer<UInt8>, _ locales: UnsafePointer<UInt8>, kind:
 
 extension GraphemeSegmentation {
     /// Grapheme clusters are the same in every locale.
-    public func segmenter() -> GraphemeClusterSegmenter {
+    @usableFromInline
+    package func segmenter() -> GraphemeClusterSegmenter {
         GraphemeClusterSegmenter(rules: rules(self.table, self.locales, kind: 23, name: "segmentation/grapheme", locale: "und"))
     }
 }
 
 extension WordSegmentation {
     /// A word segmenter for a locale that the code names (`.de`).
-    public func segmenter(in locale: LocaleIdentifier) -> WordSegmenter { segmenter(String(cString: locale.identifier)) }
+    @usableFromInline
+    package func segmenter(in locale: LocaleIdentifier) -> WordSegmenter { segmenter(String(cString: locale.identifier)) }
     /// A word segmenter for a locale that is known only at run time.
-    public func segmenter(inLocaleIdentifier identifier: String) -> WordSegmenter { segmenter(identifier) }
+    @usableFromInline
+    package func segmenter(inLocaleIdentifier identifier: String) -> WordSegmenter { segmenter(identifier) }
     func segmenter(_ locale: String) -> WordSegmenter {
         WordSegmenter(rules: rules(self.table, self.locales, kind: 24, name: "segmentation/word", locale: locale))
     }
@@ -146,9 +149,11 @@ extension WordSegmentation {
 
 extension SentenceSegmentation {
     /// A sentence segmenter for a locale that the code names (`.de`).
-    public func segmenter(in locale: LocaleIdentifier) -> SentenceSegmenter { segmenter(String(cString: locale.identifier)) }
+    @usableFromInline
+    package func segmenter(in locale: LocaleIdentifier) -> SentenceSegmenter { segmenter(String(cString: locale.identifier)) }
     /// A sentence segmenter for a locale that is known only at run time.
-    public func segmenter(inLocaleIdentifier identifier: String) -> SentenceSegmenter { segmenter(identifier) }
+    @usableFromInline
+    package func segmenter(inLocaleIdentifier identifier: String) -> SentenceSegmenter { segmenter(identifier) }
     func segmenter(_ locale: String) -> SentenceSegmenter {
         SentenceSegmenter(rules: rules(self.table, self.locales, kind: 25, name: "segmentation/sentence", locale: locale))
     }
@@ -156,9 +161,11 @@ extension SentenceSegmentation {
 
 extension LineSegmentation {
     /// The locale's default style of line breaking.
-    public func segmenter(in locale: LocaleIdentifier) -> LineSegmenter { segmenter(String(cString: locale.identifier)) }
+    @usableFromInline
+    package func segmenter(in locale: LocaleIdentifier) -> LineSegmenter { segmenter(String(cString: locale.identifier)) }
     /// The locale's default style of line breaking, for a locale that is known only at run time.
-    public func segmenter(inLocaleIdentifier identifier: String) -> LineSegmenter { segmenter(identifier) }
+    @usableFromInline
+    package func segmenter(inLocaleIdentifier identifier: String) -> LineSegmenter { segmenter(identifier) }
     func segmenter(_ locale: String) -> LineSegmenter {
         LineSegmenter(rules: rules(self.table, self.locales, kind: 28, name: "segmentation/line", locale: locale))
     }
@@ -167,12 +174,14 @@ extension LineSegmentation {
 extension LineStyleSegmentation {
     /// A style of line breaking: ICU4C's keywords lb (loose, normal, strict) and lw=phrase (phrases: only Japanese and
     /// Korean have them). A style that the data does not have for the locale gives the default style.
-    public func segmenter(strictness: LineSegmenter.Strictness, phrases: Bool = false, in locale: LocaleIdentifier) -> LineSegmenter {
+    @usableFromInline
+    package func segmenter(strictness: LineSegmenter.Strictness, phrases: Bool = false, in locale: LocaleIdentifier) -> LineSegmenter {
         segmenter(strictness, phrases, String(cString: locale.identifier))
     }
 
     /// A style of line breaking, for a locale that is known only at run time.
-    public func segmenter(strictness: LineSegmenter.Strictness, phrases: Bool = false, inLocaleIdentifier identifier: String) -> LineSegmenter {
+    @usableFromInline
+    package func segmenter(strictness: LineSegmenter.Strictness, phrases: Bool = false, inLocaleIdentifier identifier: String) -> LineSegmenter {
         segmenter(strictness, phrases, identifier)
     }
 

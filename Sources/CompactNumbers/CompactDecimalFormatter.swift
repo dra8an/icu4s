@@ -45,12 +45,14 @@ public struct CompactDecimalFormatter: Sendable {
 
 extension CompactNumberFormat {
     /// A formatter of numbers in compact notation: short ("1.2K") or long ("1.2 thousand").
-    public func compactDecimalFormatter(long: Bool = false, in locale: LocaleIdentifier) -> CompactDecimalFormatter {
+    @usableFromInline
+    package func compactDecimalFormatter(long: Bool = false, in locale: LocaleIdentifier) -> CompactDecimalFormatter {
         compactDecimalFormatter(long, String(cString: locale.identifier))
     }
 
     /// A formatter of numbers in compact notation in a locale that is known only at run time (an identifier such as "de-AT").
-    public func compactDecimalFormatter(long: Bool = false, inLocaleIdentifier identifier: String) -> CompactDecimalFormatter {
+    @usableFromInline
+    package func compactDecimalFormatter(long: Bool = false, inLocaleIdentifier identifier: String) -> CompactDecimalFormatter {
         compactDecimalFormatter(long, identifier)
     }
 

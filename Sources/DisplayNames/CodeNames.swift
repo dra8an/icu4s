@@ -216,12 +216,14 @@ extension ScriptNames: @unchecked @retroactive Sendable {}
 
 extension LanguageNames {
     /// The names of languages in a locale that the code names.
-    public func names(_ options: DisplayNameOptions = DisplayNameOptions(), in locale: LocaleIdentifier) -> CodeNames {
+    @usableFromInline
+    package func names(_ options: DisplayNameOptions = DisplayNameOptions(), in locale: LocaleIdentifier) -> CodeNames {
         resolve(options, String(cString: locale.identifier))
     }
 
     /// The names of languages in a locale that is known only at run time.
-    public func names(_ options: DisplayNameOptions = DisplayNameOptions(), inLocaleIdentifier identifier: String) -> CodeNames {
+    @usableFromInline
+    package func names(_ options: DisplayNameOptions = DisplayNameOptions(), inLocaleIdentifier identifier: String) -> CodeNames {
         resolve(options, identifier)
     }
 
@@ -233,12 +235,14 @@ extension LanguageNames {
 
 extension ScriptNames {
     /// The names of scripts in a locale that the code names.
-    public func names(_ options: DisplayNameOptions = DisplayNameOptions(), in locale: LocaleIdentifier) -> CodeNames {
+    @usableFromInline
+    package func names(_ options: DisplayNameOptions = DisplayNameOptions(), in locale: LocaleIdentifier) -> CodeNames {
         resolve(options, String(cString: locale.identifier))
     }
 
     /// The names of scripts in a locale that is known only at run time.
-    public func names(_ options: DisplayNameOptions = DisplayNameOptions(), inLocaleIdentifier identifier: String) -> CodeNames {
+    @usableFromInline
+    package func names(_ options: DisplayNameOptions = DisplayNameOptions(), inLocaleIdentifier identifier: String) -> CodeNames {
         resolve(options, identifier)
     }
 
@@ -250,17 +254,67 @@ extension ScriptNames {
 
 extension RegionNames {
     /// The names of regions, with settings (the short names, a capital letter for a menu), in a locale that the code names.
-    public func regionNames(_ options: DisplayNameOptions, in locale: LocaleIdentifier) -> CodeNames {
+    @usableFromInline
+    package func regionNames(_ options: DisplayNameOptions, in locale: LocaleIdentifier) -> CodeNames {
         resolveRegions(options, String(cString: locale.identifier))
     }
 
     /// The names of regions, with settings, in a locale that is known only at run time.
-    public func regionNames(_ options: DisplayNameOptions, inLocaleIdentifier identifier: String) -> CodeNames {
+    @usableFromInline
+    package func regionNames(_ options: DisplayNameOptions, inLocaleIdentifier identifier: String) -> CodeNames {
         resolveRegions(options, identifier)
     }
 
     func resolveRegions(_ options: DisplayNameOptions, _ locale: String) -> CodeNames {
         CodeNames(lookup: CodeNameLookup(regions: TableReader(table: self.table, locales: self.locales, kind: 1, name: "names/regions"), locale: locale, options: options),
                      find: { $0.regionDisplayName($1) })
+    }
+}
+
+// One form of each initializer (decision 112 (a); overnight H3 (D), 2026-11-24: the factories on the data's
+// types are `package`, the initializers are the API).
+extension CodeNames {
+    /// The names of languages in a locale that the code names.
+    @_alwaysEmitIntoClient
+    public init(languages options: DisplayNameOptions, locale: LocaleIdentifier) {
+        self = LanguageNames.table.names(options, in: locale)
+    }
+
+    /// The names of languages in a locale that is known only at run time.
+    @_alwaysEmitIntoClient
+    public init(languages options: DisplayNameOptions, locale: String) {
+        self = LanguageNames.table.names(options, inLocaleIdentifier: locale)
+    }
+}
+
+// One form of each initializer (decision 112 (a); overnight H3 (D), 2026-11-24: the factories on the data's
+// types are `package`, the initializers are the API).
+extension CodeNames {
+    /// The names of scripts in a locale that the code names.
+    @_alwaysEmitIntoClient
+    public init(scripts options: DisplayNameOptions, locale: LocaleIdentifier) {
+        self = ScriptNames.table.names(options, in: locale)
+    }
+
+    /// The names of scripts in a locale that is known only at run time.
+    @_alwaysEmitIntoClient
+    public init(scripts options: DisplayNameOptions, locale: String) {
+        self = ScriptNames.table.names(options, inLocaleIdentifier: locale)
+    }
+}
+
+// One form of each initializer (decision 112 (a); overnight H3 (D), 2026-11-24: the factories on the data's
+// types are `package`, the initializers are the API).
+extension CodeNames {
+    /// The names of regions, with settings (the short names, a capital letter for a menu), in a locale that the code names.
+    @_alwaysEmitIntoClient
+    public init(regions options: DisplayNameOptions, locale: LocaleIdentifier) {
+        self = RegionNames.regions.regionNames(options, in: locale)
+    }
+
+    /// The names of regions, with settings, in a locale that is known only at run time.
+    @_alwaysEmitIntoClient
+    public init(regions options: DisplayNameOptions, locale: String) {
+        self = RegionNames.regions.regionNames(options, inLocaleIdentifier: locale)
     }
 }

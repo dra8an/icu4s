@@ -87,10 +87,12 @@ public struct AlphabeticIndex: Sendable {
 
 extension AlphabeticIndexData {
     /// The index of a locale that the code names.
-    public func index(in locale: LocaleIdentifier) -> AlphabeticIndex { index(String(cString: locale.identifier)) }
+    @usableFromInline
+    package func index(in locale: LocaleIdentifier) -> AlphabeticIndex { index(String(cString: locale.identifier)) }
 
     /// The index of a locale that is known only at run time.
-    public func index(inLocaleIdentifier identifier: String) -> AlphabeticIndex { index(identifier) }
+    @usableFromInline
+    package func index(inLocaleIdentifier identifier: String) -> AlphabeticIndex { index(identifier) }
 
     func index(_ locale: String) -> AlphabeticIndex {
         makeIndex(locale, buckets: buckets, collation: collation, normalization: normalization, locales: locales, kind: 35, name: "alphaindex")
@@ -99,10 +101,12 @@ extension AlphabeticIndexData {
 
 extension AlphabeticIndexEnglishData {
     /// The index of a locale that the code names, with the labels of English added.
-    public func index(in locale: LocaleIdentifier) -> AlphabeticIndex { index(String(cString: locale.identifier)) }
+    @usableFromInline
+    package func index(in locale: LocaleIdentifier) -> AlphabeticIndex { index(String(cString: locale.identifier)) }
 
     /// The index of a locale that is known only at run time, with the labels of English added.
-    public func index(inLocaleIdentifier identifier: String) -> AlphabeticIndex { index(identifier) }
+    @usableFromInline
+    package func index(inLocaleIdentifier identifier: String) -> AlphabeticIndex { index(identifier) }
 
     func index(_ locale: String) -> AlphabeticIndex {
         makeIndex(locale, buckets: buckets, collation: collation, normalization: normalization, locales: locales, kind: 53, name: "alphaindex/english")

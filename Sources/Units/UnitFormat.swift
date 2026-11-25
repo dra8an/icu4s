@@ -151,22 +151,26 @@ extension UnitFormat {
     // The width of the unit is the setting `currencyWidth`: `.short` "5 m" (the default), `.narrow` "5m", `.fullName` "5 meters".
 
     /// A formatter of numbers with a unit that the code names, in a locale that the code names.
-    public func formatter(unit: UnitIdentifier, _ options: NumberOptions = NumberOptions(), in locale: LocaleIdentifier) -> NumberOptionsFormatter {
+    @usableFromInline
+    package func formatter(unit: UnitIdentifier, _ options: NumberOptions = NumberOptions(), in locale: LocaleIdentifier) -> NumberOptionsFormatter {
         resolve(String(cString: unit.identifier), options, String(cString: locale.identifier))
     }
 
     /// A formatter of numbers with a unit that the code names, in a locale that is known only at run time.
-    public func formatter(unit: UnitIdentifier, _ options: NumberOptions = NumberOptions(), inLocaleIdentifier identifier: String) -> NumberOptionsFormatter {
+    @usableFromInline
+    package func formatter(unit: UnitIdentifier, _ options: NumberOptions = NumberOptions(), inLocaleIdentifier identifier: String) -> NumberOptionsFormatter {
         resolve(String(cString: unit.identifier), options, identifier)
     }
 
     /// A formatter of numbers with a unit that is known only at run time. `unitIdentifier`: nil when the settings already have a unit.
-    public func formatter(unitIdentifier: String?, _ options: NumberOptions = NumberOptions(), in locale: LocaleIdentifier) -> NumberOptionsFormatter {
+    @usableFromInline
+    package func formatter(unitIdentifier: String?, _ options: NumberOptions = NumberOptions(), in locale: LocaleIdentifier) -> NumberOptionsFormatter {
         resolve(unitIdentifier, options, String(cString: locale.identifier))
     }
 
     /// A formatter of numbers with a unit and a locale that are known only at run time.
-    public func formatter(unitIdentifier: String?, _ options: NumberOptions = NumberOptions(), inLocaleIdentifier identifier: String) -> NumberOptionsFormatter {
+    @usableFromInline
+    package func formatter(unitIdentifier: String?, _ options: NumberOptions = NumberOptions(), inLocaleIdentifier identifier: String) -> NumberOptionsFormatter {
         resolve(unitIdentifier, options, identifier)
     }
 
@@ -274,13 +278,15 @@ extension UnitFormat {
 
 extension CompactUnitFormat {
     /// A formatter of numbers in compact notation with a unit that the code names ("5K meters").
-    public func formatter(unit: UnitIdentifier, _ options: NumberOptions = NumberOptions(), in locale: LocaleIdentifier) -> NumberOptionsFormatter {
+    @usableFromInline
+    package func formatter(unit: UnitIdentifier, _ options: NumberOptions = NumberOptions(), in locale: LocaleIdentifier) -> NumberOptionsFormatter {
         resolve(String(cString: unit.identifier), options, String(cString: locale.identifier))
     }
 
     /// A formatter of numbers in compact notation with a unit that is known only at run time. `unitIdentifier`: nil
     /// when the settings already have a unit.
-    public func formatter(unitIdentifier: String?, _ options: NumberOptions = NumberOptions(), inLocaleIdentifier identifier: String) -> NumberOptionsFormatter {
+    @usableFromInline
+    package func formatter(unitIdentifier: String?, _ options: NumberOptions = NumberOptions(), inLocaleIdentifier identifier: String) -> NumberOptionsFormatter {
         resolve(unitIdentifier, options, identifier)
     }
 
@@ -288,5 +294,50 @@ extension CompactUnitFormat {
         var options = given
         if case .compact = options.notation {} else { options.notation = .compact(long: false) }
         return unitFormatter(unit, options, locale, numbers: self.numbers, units: self.units, plurals: self.plurals, compact: self.compact, locales: self.locales)
+    }
+}
+
+// One form of each initializer (decision 112 (a); overnight H3 (D), 2026-11-24: the factories on the data's
+// types are `package`, the initializers are the API).
+extension NumberOptionsFormatter {
+    /// A formatter of numbers with a unit that the code names, in a locale that the code names.
+    @_alwaysEmitIntoClient
+    public init(unit: UnitIdentifier, _ options: NumberOptions = NumberOptions(), locale: LocaleIdentifier) {
+        self = UnitFormat.tables.formatter(unit: unit, options, in: locale)
+    }
+
+    /// A formatter of numbers with a unit that the code names, in a locale that is known only at run time.
+    @_alwaysEmitIntoClient
+    public init(unit: UnitIdentifier, _ options: NumberOptions = NumberOptions(), locale: String) {
+        self = UnitFormat.tables.formatter(unit: unit, options, inLocaleIdentifier: locale)
+    }
+
+    /// A formatter of numbers with a unit that is known only at run time. `unitIdentifier`: nil when the settings already have a unit.
+    @_alwaysEmitIntoClient
+    public init(unitIdentifier: String?, _ options: NumberOptions = NumberOptions(), locale: LocaleIdentifier) {
+        self = UnitFormat.tables.formatter(unitIdentifier: unitIdentifier, options, in: locale)
+    }
+
+    /// A formatter of numbers with a unit and a locale that are known only at run time.
+    @_alwaysEmitIntoClient
+    public init(unitIdentifier: String?, _ options: NumberOptions = NumberOptions(), locale: String) {
+        self = UnitFormat.tables.formatter(unitIdentifier: unitIdentifier, options, inLocaleIdentifier: locale)
+    }
+}
+
+// One form of each initializer (decision 112 (a); overnight H3 (D), 2026-11-24: the factories on the data's
+// types are `package`, the initializers are the API).
+extension NumberOptionsFormatter {
+    /// A formatter of numbers in compact notation with a unit that the code names ("5K meters").
+    @_alwaysEmitIntoClient
+    public init(unit: UnitIdentifier, compact options: NumberOptions, locale: LocaleIdentifier) {
+        self = CompactUnitFormat.tables.formatter(unit: unit, options, in: locale)
+    }
+
+    /// A formatter of numbers in compact notation with a unit that is known only at run time. `unitIdentifier`: nil
+    /// when the settings already have a unit.
+    @_alwaysEmitIntoClient
+    public init(unitIdentifier: String?, compact options: NumberOptions, locale: String) {
+        self = CompactUnitFormat.tables.formatter(unitIdentifier: unitIdentifier, options, inLocaleIdentifier: locale)
     }
 }

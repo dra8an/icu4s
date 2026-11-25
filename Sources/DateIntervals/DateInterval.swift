@@ -21,7 +21,8 @@ extension DateIntervalFormat {
 
     /// A formatter of intervals for a skeleton ("yMMMd", "hm"), in a calendar among those that the code names and a
     /// locale that is known only at run time. nil: the calendar is none of them.
-    public func formatter(skeleton: String, capitalization: DateCapitalization = .none, calendarIdentifier: String = "gregorian",
+    @usableFromInline
+    package func formatter(skeleton: String, capitalization: DateCapitalization = .none, calendarIdentifier: String = "gregorian",
                           among calendars: [CalendarIdentifier], inLocaleIdentifier identifier: String) -> DateIntervalSkeletonFormatter? {
         let format = dateFormat
         guard let calendar = format.chosen(calendarIdentifier, calendars) else { return nil }
@@ -774,5 +775,17 @@ extension DateIntervalSkeletonFormatter {
             if more > 0 { adjusted += Array(repeating: previous, count: more) }
         }
         return adjusted
+    }
+}
+
+// One form of each initializer (decision 112 (a); overnight H3 (D), 2026-11-24: the factories on the data's
+// types are `package`, the initializers are the API).
+extension DateIntervalSkeletonFormatter {
+    /// A formatter of intervals for a skeleton ("yMMMd", "hm"), in a calendar among those that the code names and a
+    /// locale that is known only at run time. nil: the calendar is none of them.
+    @_alwaysEmitIntoClient
+    public init?(skeleton: String, capitalization: DateCapitalization = .none, calendarIdentifier: String = "gregorian", among calendars: [CalendarIdentifier], locale: String) {
+        guard let made = DateIntervalFormat.tables.formatter(skeleton: skeleton, capitalization: capitalization, calendarIdentifier: calendarIdentifier, among: calendars, inLocaleIdentifier: locale) else { return nil }
+        self = made
     }
 }

@@ -16,7 +16,8 @@ extension RelativeDateStyleFormat {
 
     /// A formatter of the relative date style with an optional time style, in a calendar among those that the code
     /// names and a locale that is known only at run time. nil: the calendar is none of them.
-    public func formatter(date: DateStyle?, time: DateStyle? = nil, capitalization: DateCapitalization = .none,
+    @usableFromInline
+    package func formatter(date: DateStyle?, time: DateStyle? = nil, capitalization: DateCapitalization = .none,
                           calendarIdentifier: String = "gregorian", among calendars: [CalendarIdentifier],
                           inLocaleIdentifier identifier: String) -> RelativeDateStyleFormatter? {
         let format = dateFormat
@@ -95,5 +96,17 @@ public struct RelativeDateStyleFormatter: Sendable {
         let date = relativeDay.isEmpty ? datePattern : "'" + relativeDay.split(separator: "'", omittingEmptySubsequences: false).joined(separator: "''") + "'"
         let combined = icuSimpleFormat(glue, [timePattern, date])
         return dateFormatter.replacingPattern(combined, adding: timeFormatter.fieldDigits).format(secondsSince1970: seconds, in: zone)
+    }
+}
+
+// One form of each initializer (decision 112 (a); overnight H3 (D), 2026-11-24: the factories on the data's
+// types are `package`, the initializers are the API).
+extension RelativeDateStyleFormatter {
+    /// A formatter of the relative date style with an optional time style, in a calendar among those that the code
+    /// names and a locale that is known only at run time. nil: the calendar is none of them.
+    @_alwaysEmitIntoClient
+    public init?(date: DateStyle?, time: DateStyle? = nil, capitalization: DateCapitalization = .none, calendarIdentifier: String = "gregorian", among calendars: [CalendarIdentifier], locale: String) {
+        guard let made = RelativeDateStyleFormat.tables.formatter(date: date, time: time, capitalization: capitalization, calendarIdentifier: calendarIdentifier, among: calendars, inLocaleIdentifier: locale) else { return nil }
+        self = made
     }
 }

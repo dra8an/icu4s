@@ -351,14 +351,16 @@ extension MessageFormatData {
     /// A formatter of a pattern in a locale. Dates are in the locale's calendar when it is one of `calendars`, else in
     /// `fallback` (the app names the calendars: each brings its code), in `timeZone` when given, else at `offsetFromUTC`
     /// seconds from UTC (ICU4C: the default time zone).
-    public func messageFormat(_ pattern: String, in locale: LocaleIdentifier, calendars: [CalendarIdentifier], fallback: CalendarIdentifier,
+    @usableFromInline
+    package func messageFormat(_ pattern: String, in locale: LocaleIdentifier, calendars: [CalendarIdentifier], fallback: CalendarIdentifier,
                               offsetFromUTC: Int, timeZone: TimeZoneRules?) throws -> MessageFormat {
         try messageFormat(pattern, inLocaleIdentifier: String(cString: locale.identifier), calendars: calendars, fallback: fallback,
                           offsetFromUTC: offsetFromUTC, timeZone: timeZone)
     }
 
     /// The same for a locale that is known only at run time.
-    public func messageFormat(_ pattern: String, inLocaleIdentifier locale: String, calendars: [CalendarIdentifier], fallback: CalendarIdentifier,
+    @usableFromInline
+    package func messageFormat(_ pattern: String, inLocaleIdentifier locale: String, calendars: [CalendarIdentifier], fallback: CalendarIdentifier,
                               offsetFromUTC: Int, timeZone: TimeZoneRules? = nil) throws -> MessageFormat {
         let parsed = try MessagePattern(pattern)
         let numberFormat = NumberFormat(numbers: self.numbers, locales: self.locales)

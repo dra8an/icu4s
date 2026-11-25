@@ -47,12 +47,14 @@ extension RegionNames {
     // the app show which of the 2 the app uses. The manifest tool reads that.
 
     /// The names in a locale that the code names, for example `.de`.
-    public func names(in locale: LocaleIdentifier) -> LocalizedNames {
+    @usableFromInline
+    package func names(in locale: LocaleIdentifier) -> LocalizedNames {
         resolve(String(cString: locale.identifier))
     }
 
     /// The names in a locale that is known only at run time.
-    public func names(inLocaleIdentifier identifier: String) -> LocalizedNames {
+    @usableFromInline
+    package func names(inLocaleIdentifier identifier: String) -> LocalizedNames {
         resolve(identifier)
     }
 
@@ -60,5 +62,21 @@ extension RegionNames {
         let table = TableReader(table: self.table, locales: self.locales, kind: 1, name: "names/regions")
         let place = LocaleStart(table: table, kind: "names/regions", identifier: identifier)
         return LocalizedNames(table: table, start: place.start, requestedLocale: place.requested, locale: place.source, isComplete: place.isComplete)
+    }
+}
+
+// One form of each initializer (decision 112 (a); overnight H3 (D), 2026-11-24: the factories on the data's
+// types are `package`, the initializers are the API).
+extension LocalizedNames {
+    /// The names in a locale that the code names, for example `.de`.
+    @_alwaysEmitIntoClient
+    public init(locale: LocaleIdentifier) {
+        self = RegionNames.regions.names(in: locale)
+    }
+
+    /// The names in a locale that is known only at run time.
+    @_alwaysEmitIntoClient
+    public init(locale: String) {
+        self = RegionNames.regions.names(inLocaleIdentifier: locale)
     }
 }

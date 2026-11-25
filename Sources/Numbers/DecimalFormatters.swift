@@ -120,32 +120,38 @@ extension NumberFormat {
     // only at run time (the data tool reads which of them the app calls).
 
     /// A formatter of numbers, with groups as `grouping` says (the default: as the locale has them).
-    public func decimalFormatter(grouping: NumberGrouping = .auto, in locale: LocaleIdentifier) -> DecimalFormatter {
+    @usableFromInline
+    package func decimalFormatter(grouping: NumberGrouping = .auto, in locale: LocaleIdentifier) -> DecimalFormatter {
         DecimalFormatter(writer: writer(.decimal(grouping), String(cString: locale.identifier)))
     }
 
     /// A formatter of numbers in a locale that is known only at run time (an identifier such as "de-AT").
-    public func decimalFormatter(grouping: NumberGrouping = .auto, inLocaleIdentifier identifier: String) -> DecimalFormatter {
+    @usableFromInline
+    package func decimalFormatter(grouping: NumberGrouping = .auto, inLocaleIdentifier identifier: String) -> DecimalFormatter {
         DecimalFormatter(writer: writer(.decimal(grouping), identifier))
     }
 
     /// A formatter of percentages.
-    public func percentFormatter(display: PercentFormatter.Display = .standard, in locale: LocaleIdentifier) -> PercentFormatter {
+    @usableFromInline
+    package func percentFormatter(display: PercentFormatter.Display = .standard, in locale: LocaleIdentifier) -> PercentFormatter {
         PercentFormatter(writer: writer(.percent, String(cString: locale.identifier)), display: display)
     }
 
     /// A formatter of percentages in a locale that is known only at run time (an identifier such as "de-AT").
-    public func percentFormatter(display: PercentFormatter.Display = .standard, inLocaleIdentifier identifier: String) -> PercentFormatter {
+    @usableFromInline
+    package func percentFormatter(display: PercentFormatter.Display = .standard, inLocaleIdentifier identifier: String) -> PercentFormatter {
         PercentFormatter(writer: writer(.percent, identifier), display: display)
     }
 
     /// A formatter of numbers in scientific notation.
-    public func scientificFormatter(engineering: Bool = false, in locale: LocaleIdentifier) -> ScientificFormatter {
+    @usableFromInline
+    package func scientificFormatter(engineering: Bool = false, in locale: LocaleIdentifier) -> ScientificFormatter {
         ScientificFormatter(writer: writer(NumberWriterRequest(), String(cString: locale.identifier)), engineering: engineering)
     }
 
     /// A formatter of numbers in scientific notation in a locale that is known only at run time (an identifier such as "de-AT").
-    public func scientificFormatter(engineering: Bool = false, inLocaleIdentifier identifier: String) -> ScientificFormatter {
+    @usableFromInline
+    package func scientificFormatter(engineering: Bool = false, inLocaleIdentifier identifier: String) -> ScientificFormatter {
         ScientificFormatter(writer: writer(NumberWriterRequest(), identifier), engineering: engineering)
     }
 

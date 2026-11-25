@@ -202,11 +202,13 @@ extension ConverterTables: @unchecked @retroactive Sendable {}
 
 extension ConverterTables {
     /// A converter with a mapping table, by ICU4C's name of it ("ibm-1252_P100-2000"). nil: the data does not have it.
-    public func converter(named name: String) -> Converter? { converter(named: name, swapLFNL: false) }
+    @usableFromInline
+    package func converter(named name: String) -> Converter? { converter(named: name, swapLFNL: false) }
 
     /// With `swapLFNL`: ICU4C's option swaplfnl, for EBCDIC with LF and NL the other way round; the name of the
     /// converter then ends with ",swaplfnl". On a table where it does not apply, the option is left out, as in ICU4C.
-    public func converter(named name: String, swapLFNL: Bool) -> Converter? {
+    @usableFromInline
+    package func converter(named name: String, swapLFNL: Bool) -> Converter? {
         let reader = TableReader(table: self.table, locales: self.locales, kind: 15, name: "converters")
         let root = LocaleStart(table: reader, kind: "converters", identifier: "und").start
         func data(_ name: String) -> RawBytes? {
@@ -287,3 +289,21 @@ extension Converter {
     }
 }
 
+// One form of each initializer (decision 112 (a); overnight H3 (D), 2026-11-24: the factories on the data's
+// types are `package`, the initializers are the API).
+extension Converter {
+    /// A converter with a mapping table, by ICU4C's name of it ("ibm-1252_P100-2000"). nil: the data does not have it.
+    @_alwaysEmitIntoClient
+    public init?(named name: String) {
+        guard let made = ConverterTables.table.converter(named: name) else { return nil }
+        self = made
+    }
+
+    /// With `swapLFNL`: ICU4C's option swaplfnl, for EBCDIC with LF and NL the other way round; the name of the
+    /// converter then ends with ",swaplfnl". On a table where it does not apply, the option is left out, as in ICU4C.
+    @_alwaysEmitIntoClient
+    public init?(named name: String, swapLFNL: Bool) {
+        guard let made = ConverterTables.table.converter(named: name, swapLFNL: swapLFNL) else { return nil }
+        self = made
+    }
+}

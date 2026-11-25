@@ -262,7 +262,8 @@ extension TimeZones {
     // which of them the app uses: a zone that is known only at run time needs a list of the zones to ship.
 
     /// A time zone that the code names, for example `.europe_berlin`.
-    public func zone(_ identifier: TimeZoneIdentifier) -> TimeZoneRules {
+    @usableFromInline
+    package func zone(_ identifier: TimeZoneIdentifier) -> TimeZoneRules {
         let name = String(cString: identifier.identifier)
         guard let zone = resolve(name) else {
             // The app linked the anchor of the zone, so its data target says that it has the zone.
@@ -272,7 +273,8 @@ extension TimeZones {
     }
 
     /// A time zone by its identifier, known only at run time. nil when the data does not have the zone.
-    public func zone(identifier: String) -> TimeZoneRules? {
+    @usableFromInline
+    package func zone(identifier: String) -> TimeZoneRules? {
         resolve(identifier)
     }
 
@@ -290,5 +292,22 @@ extension TimeZones {
         guard table.section != 0 else { return [] }
         let names = StringList(bytes: table.bytes, at: table.section)
         return (0..<names.count).map { String(decoding: names.string($0), as: UTF8.self) }
+    }
+}
+
+// One form of each initializer (decision 112 (a); overnight H3 (D), 2026-11-24: the factories on the data's
+// types are `package`, the initializers are the API).
+extension TimeZoneRules {
+    /// A time zone that the code names, for example `.europe_berlin`.
+    @_alwaysEmitIntoClient
+    public init(_ identifier: TimeZoneIdentifier) {
+        self = TimeZones.table.zone(identifier)
+    }
+
+    /// A time zone by its identifier, known only at run time. nil when the data does not have the zone.
+    @_alwaysEmitIntoClient
+    public init?(identifier: String) {
+        guard let made = TimeZones.table.zone(identifier: identifier) else { return nil }
+        self = made
     }
 }

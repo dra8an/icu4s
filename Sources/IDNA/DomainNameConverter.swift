@@ -711,7 +711,8 @@ enum Punycode {
 
 extension IDNAData {
     /// A converter over this data, with `.default` options unless others are given.
-    public func converter(options: DomainNameConverter.Options = .default) -> DomainNameConverter {
+    @usableFromInline
+    package func converter(options: DomainNameConverter.Options = .default) -> DomainNameConverter {
         let table = TableReader(table: self.idna, locales: self.locales, kind: 33, name: "idna")
         guard let root = table.locales.locale("und".utf8), let reference = table.reference(locale: root, key: 0) else { preconditionFailure("no idna data") }
         let nfc = CanonicalNormalization(table: self.normalization, locales: self.locales).composingNormalizer()

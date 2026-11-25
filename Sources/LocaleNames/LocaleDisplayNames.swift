@@ -183,12 +183,14 @@ extension LocaleDisplayNames: @unchecked @retroactive Sendable {}
 
 extension LocaleDisplayNames {
     /// The display names in a locale that the code names.
-    public func names(_ options: DisplayNameOptions = DisplayNameOptions(), in locale: LocaleIdentifier) -> LocaleNamesFormatter {
+    @usableFromInline
+    package func names(_ options: DisplayNameOptions = DisplayNameOptions(), in locale: LocaleIdentifier) -> LocaleNamesFormatter {
         resolve(options, String(cString: locale.identifier))
     }
 
     /// The display names in a locale that is known only at run time.
-    public func names(_ options: DisplayNameOptions = DisplayNameOptions(), inLocaleIdentifier identifier: String) -> LocaleNamesFormatter {
+    @usableFromInline
+    package func names(_ options: DisplayNameOptions = DisplayNameOptions(), inLocaleIdentifier identifier: String) -> LocaleNamesFormatter {
         resolve(options, identifier)
     }
 
@@ -198,5 +200,21 @@ extension LocaleDisplayNames {
                        regions: TableReader(table: self.regions, locales: self.locales, kind: 1, name: "names/regions"),
                        names: TableReader(table: self.names, locales: self.locales, kind: 14, name: "names/locales"),
                        locale: locale, options: options)
+    }
+}
+
+// One form of each initializer (decision 112 (a); overnight H3 (D), 2026-11-24: the factories on the data's
+// types are `package`, the initializers are the API).
+extension LocaleNamesFormatter {
+    /// The display names in a locale that the code names.
+    @_alwaysEmitIntoClient
+    public init(_ options: DisplayNameOptions = DisplayNameOptions(), locale: LocaleIdentifier) {
+        self = LocaleDisplayNames.tables.names(options, in: locale)
+    }
+
+    /// The display names in a locale that is known only at run time.
+    @_alwaysEmitIntoClient
+    public init(_ options: DisplayNameOptions = DisplayNameOptions(), locale: String) {
+        self = LocaleDisplayNames.tables.names(options, inLocaleIdentifier: locale)
     }
 }

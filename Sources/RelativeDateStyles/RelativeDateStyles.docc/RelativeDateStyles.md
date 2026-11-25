@@ -11,9 +11,9 @@ where the date is near, the style's date otherwise.
 import Core
 import RelativeDateStyles
 
-let formatter = RelativeDateStyleFormat.tables.formatter(date: .long, time: .short, among: [.gregorian], inLocaleIdentifier: "en")!
+let formatter = RelativeDateStyleFormatter(date: .long, time: .short, among: [.gregorian], locale: "en")!
 let now = 1_763_904_800.0
-print(formatter.format(secondsSince1970: now - 86_400, in: TimeZones.table.zone(.europe_berlin), now: now))   // yesterday, 2:33 PM
+print(formatter.format(secondsSince1970: now - 86_400, in: TimeZoneRules(.europe_berlin), now: now))   // yesterday, 2:33 PM
 ```
 
 ### Data

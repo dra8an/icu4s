@@ -198,22 +198,26 @@ public struct CurrencyFormatter: Sendable {
 
 extension CurrencyFormat {
     /// A formatter of amounts in a currency that the code names (`.eur`).
-    public func currencyFormatter(currency: CurrencyIdentifier, width: CurrencyFormatter.Width = .short, in locale: LocaleIdentifier) -> CurrencyFormatter {
+    @usableFromInline
+    package func currencyFormatter(currency: CurrencyIdentifier, width: CurrencyFormatter.Width = .short, in locale: LocaleIdentifier) -> CurrencyFormatter {
         currencyFormatter(String(cString: currency.code), width, String(cString: locale.identifier))
     }
 
     /// A formatter of amounts in a currency that the code names, in a locale that is known only at run time (an identifier such as "de-AT").
-    public func currencyFormatter(currency: CurrencyIdentifier, width: CurrencyFormatter.Width = .short, inLocaleIdentifier identifier: String) -> CurrencyFormatter {
+    @usableFromInline
+    package func currencyFormatter(currency: CurrencyIdentifier, width: CurrencyFormatter.Width = .short, inLocaleIdentifier identifier: String) -> CurrencyFormatter {
         currencyFormatter(String(cString: currency.code), width, identifier)
     }
 
     /// A formatter of amounts in a currency that is known only at run time ("EUR").
-    public func currencyFormatter(currencyCode: String, width: CurrencyFormatter.Width = .short, in locale: LocaleIdentifier) -> CurrencyFormatter {
+    @usableFromInline
+    package func currencyFormatter(currencyCode: String, width: CurrencyFormatter.Width = .short, in locale: LocaleIdentifier) -> CurrencyFormatter {
         currencyFormatter(currencyCode, width, String(cString: locale.identifier))
     }
 
     /// A formatter of amounts in a currency known only at run time, in a locale that is known only at run time (an identifier such as "de-AT").
-    public func currencyFormatter(currencyCode: String, width: CurrencyFormatter.Width = .short, inLocaleIdentifier identifier: String) -> CurrencyFormatter {
+    @usableFromInline
+    package func currencyFormatter(currencyCode: String, width: CurrencyFormatter.Width = .short, inLocaleIdentifier identifier: String) -> CurrencyFormatter {
         currencyFormatter(currencyCode, width, identifier)
     }
 

@@ -12,14 +12,14 @@ A modular ICU in Swift. An app ships only the data that it uses: the kinds of da
 import Core           // locales, region names
 import DatePatterns   // date names, date formatting with patterns, time zones
 
-let regions = RegionNames.regions.names(in: .de)
+let regions = LocalizedNames(locale: .de)
 regions["JP"]                     // "Japan"
 
-let names = DateNames.table.names(for: .gregorian, in: .de)
+let names = CalendarNames(for: .gregorian, locale: .de)
 names.months()                    // Januar, Februar, März, ...
 
-let formatter = DateFormat.tables.formatter(date: .full, time: .full, calendar: .gregorian, in: .de)
-let berlin = TimeZones.table.zone(.europe_berlin)
+let formatter = DatePatternFormatter(date: .full, time: .full, calendar: .gregorian, locale: .de)
+let berlin = TimeZoneRules(.europe_berlin)
 formatter.format(secondsSince1970: 1_704_445_623, in: berlin)
 // Freitag, 5. Januar 2024 um 10:07:03 Mitteleuropäische Normalzeit
 ```
@@ -39,9 +39,9 @@ swift build
 
 The core module `Core` has the calendars that are built on the Gregorian calendar (Gregorian, ISO 8601, Buddhist, ROC, Japanese). An app that names another calendar (`.hebrew`, `.persian`, `.islamic_umalqura`, ...) adds the product `Calendars` to its dependencies.
 
-The names of languages, scripts and regions are the product `DisplayNames`: `LanguageNames.table.names(in: .de)["fr"]` for a list of languages (the app then has only the names of languages in its data). The name of a whole locale ("Chinese (Traditional, Taiwan)") is the product `LocaleNames`: `LocaleDisplayNames.tables.names(in: .de).localeDisplayName("zh-Hant-TW")`.
+The names of languages, scripts and regions are the product `DisplayNames`: `CodeNames(languages: DisplayNameOptions(), locale: .de)["fr"]` for a list of languages (the app then has only the names of languages in its data). The name of a whole locale ("Chinese (Traditional, Taiwan)") is the product `LocaleNames`: `LocaleNamesFormatter(locale: .de).localeDisplayName("zh-Hant-TW")`.
 
-Numbers with a unit of measure are the product `Units` (`UnitFormat.tables.formatter(unit: .meter, in: .de)`); units as values with ICU4C's operations on them (`MeasureUnit`: product, reciprocal, prefixes) are the product `MeasureUnits`. Number formatting is the product `Numbers`: an app that formats numbers adds it to its dependencies and writes `import Numbers`. Compact numbers ("1.2K") are the product `CompactNumbers`, amounts of money `Currencies`, and the lower layer's skeletons, patterns and styles `NumberSkeletons`: each is a module of its own, so that an app carries only the code that it uses (decision 117). A formatter is made from settings (`NumberOptions`, or a number skeleton of ICU), from a style of the locale (`formatter(style: .percent, in: .de)`), or from a number pattern (`formatter(pattern: "#,##0.00", in: .de)`). Ranges of numbers ("3–5 kg", "~5") are the product `NumberRanges`: `import NumberRanges` adds `formatRange` to a formatter. The numbering systems that are written by rules (`hant` 一千二百三十四, `armn`, `ethi`, ...) need the product `RuleNumbers` when the app's data has one of them; the data tool says so, and the link fails without it.
+Numbers with a unit of measure are the product `Units` (`NumberOptionsFormatter(unit: .meter, locale: .de)`); units as values with ICU4C's operations on them (`MeasureUnit`: product, reciprocal, prefixes) are the product `MeasureUnits`. Number formatting is the product `Numbers`: an app that formats numbers adds it to its dependencies and writes `import Numbers`. Compact numbers ("1.2K") are the product `CompactNumbers`, amounts of money `Currencies`, and the lower layer's skeletons, patterns and styles `NumberSkeletons`: each is a module of its own, so that an app carries only the code that it uses (decision 117). A formatter is made from settings (`NumberOptions`, or a number skeleton of ICU), from a style of the locale (`formatter(style: .percent, in: .de)`), or from a number pattern (`formatter(pattern: "#,##0.00", in: .de)`). Ranges of numbers ("3–5 kg", "~5") are the product `NumberRanges`: `import NumberRanges` adds `formatRange` to a formatter. The numbering systems that are written by rules (`hant` 一千二百三十四, `armn`, `ethi`, ...) need the product `RuleNumbers` when the app's data has one of them; the data tool says so, and the link fails without it.
 
 The simple building blocks of decisions 108 and 109 sit on top of these formatters, which stay as the lower layer. Each has one form of call, the same for a value written in the code and one known only at run time; the data tool finds what the app needs (decision 112):
 
@@ -66,11 +66,11 @@ A field set says which fields to show (`.yearMonthDay`, `.monthDayWeekday`, `.ti
 
 The data tool reads the locales of the app's localizations, of its code and of `icu-data.json`. For a currency, a unit or a zone that the code takes at run time, it ships those of the regions of these locales and says so; listing them in `icu-data.json` is an optimization, never a requirement. A value that the data does not have still gives a text (a currency's code, a unit's identifier; a zone whose rules the data does not have is UTC); the data tool's notes at build time say which values the data does not have.
 
-A numbering system written by rules ("hant": 一千二百三十四, "armn", ...) is asked for by a locale's keyword ("zh-u-nu-hant"), which the code cannot name as a value, so its rules ship only when `icu-data.json` lists it: `{"keys": {"numbering-system": ["hant"]}}`, with the product RuleNumbers among the app's dependencies (the tool says so when the app lists RuleNumbers and no system). The formatter of a locale's style uses it (`NumberFormat.tables.formatter(style: .decimal, inLocaleIdentifier: "zh-u-nu-hant")`), as ICU4C's NumberFormat; the small formatters write Latin digits, as ICU4C's NumberFormatter.
+A numbering system written by rules ("hant": 一千二百三十四, "armn", ...) is asked for by a locale's keyword ("zh-u-nu-hant"), which the code cannot name as a value, so its rules ship only when `icu-data.json` lists it: `{"keys": {"numbering-system": ["hant"]}}`, with the product RuleNumbers among the app's dependencies (the tool says so when the app lists RuleNumbers and no system). The formatter of a locale's style uses it (`NumberOptionsFormatter(style: .decimal, locale: "zh-u-nu-hant")`), as ICU4C's NumberFormat; the small formatters write Latin digits, as ICU4C's NumberFormatter.
 
 The library depends on nothing but the Swift standard library and the C library (decision 114): no Foundation.
 
-Relative dates ("in 3 days", "yesterday") are the product `RelativeDates`; the relative styles of the date format ("today, 10:30") are the product `RelativeDateStyles`; date intervals ("Jan 10 – 20, 2007") are the product `DateIntervals` (`DateIntervalFormat.tables.formatter(skeleton: "yMMMd", among: [.gregorian], inLocaleIdentifier: "de")`). Each is a product of its own because the linker keeps all public code of a module that an app links.
+Relative dates ("in 3 days", "yesterday") are the product `RelativeDates`; the relative styles of the date format ("today, 10:30") are the product `RelativeDateStyles`; date intervals ("Jan 10 – 20, 2007") are the product `DateIntervals` (`DateIntervalSkeletonFormatter(skeleton: "yMMMd", among: [.gregorian], locale: "de")`). Each is a product of its own because the linker keeps all public code of a module that an app links.
 
 Code that names a locale or a calendar that the data does not have does not link. `Verification/example.txt` shows each case.
 

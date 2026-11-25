@@ -12,7 +12,7 @@ import Core
 import Units
 import MeasureUnits
 
-let unit = UnitFormat.tables.unit(identifier: "meter-per-second")!
+let unit = MeasureUnit(identifier: "meter-per-second")!
 print(unit.complexity)   // compound
 print(unit.reciprocal()?.identifier ?? "-")   // second-per-meter
 ```

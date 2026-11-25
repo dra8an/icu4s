@@ -195,12 +195,14 @@ public struct PluralRuleSet: Sendable {
 
 extension PluralRules {
     /// The rules of a locale that the code names.
-    public func rules(_ type: PluralType = .cardinal, in locale: LocaleIdentifier) -> PluralRuleSet {
+    @usableFromInline
+    package func rules(_ type: PluralType = .cardinal, in locale: LocaleIdentifier) -> PluralRuleSet {
         resolve(type, String(cString: locale.identifier))
     }
 
     /// The rules of a locale that is known only at run time.
-    public func rules(_ type: PluralType = .cardinal, inLocaleIdentifier identifier: String) -> PluralRuleSet {
+    @usableFromInline
+    package func rules(_ type: PluralType = .cardinal, inLocaleIdentifier identifier: String) -> PluralRuleSet {
         resolve(type, identifier)
     }
 
@@ -209,5 +211,21 @@ extension PluralRules {
         let place = LocaleStart(table: table, kind: "plurals", identifier: locale)
         let text = table.find(from: place.start, key: type.rawValue).map { table.string($0.reference) } ?? ""
         return PluralRuleSet(rules: CompiledPluralRules(text), requestedLocale: place.requested, isComplete: place.isComplete)
+    }
+}
+
+// One form of each initializer (decision 112 (a); overnight H3 (D), 2026-11-24: the factories on the data's types are
+// `package`, the initializers are the API).
+extension PluralRuleSet {
+    /// The plural rules of a locale that the code names (`.ru`): the data tool gives the app that locale's rules.
+    @_alwaysEmitIntoClient
+    public init(_ type: PluralType = .cardinal, locale: LocaleIdentifier) {
+        self = PluralRules.table.rules(type, in: locale)
+    }
+
+    /// The plural rules of a locale that is known only at run time (an identifier such as "de-AT").
+    @_alwaysEmitIntoClient
+    public init(_ type: PluralType = .cardinal, locale: String) {
+        self = PluralRules.table.rules(type, inLocaleIdentifier: locale)
     }
 }
