@@ -85,6 +85,15 @@ private func run(_ fields: [String], _ locale: String) -> String {
         #expect(try format.format([.int(1)]) == "1.0<=Arg<2.0")
     }
 
+    /// A plural chooses its case on the number as the "other" case's number argument formats it, scale included (found by
+    /// the message monkey, 2026-11-25; ICU4C's results): 0.02 as a percentage is 2% ("two"), 1.5 is 150% ("other").
+    @Test func pluralSelectionOnScaledNumber() throws {
+        let format = try message("{0,selectordinal,two{T} other{{0,number,percent}}}")
+        #expect(try format.format([.double(0.02)]) == "T")
+        #expect(try format.format([.double(1.5)]) == "150%")
+        #expect(try message("{0,plural,one{T} other{{0,number,percent}}}").format([.double(0.01)]) == "T")
+    }
+
     @Test func sample() throws {
         #expect(try message("There are {0} files on {1}").format([.string("abc"), .string("def")]) == "There are abc files on def")
     }
