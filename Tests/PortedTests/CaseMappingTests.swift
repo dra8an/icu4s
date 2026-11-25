@@ -88,6 +88,43 @@ private func titled(_ text: String, _ locale: String, _ type: Int, _ options: St
         #expect(same(titled("ijssel igloo IJMUIDEN", "", -1, ""), "Ijssel Igloo Ijmuiden"))
         #expect(same(titled("ijssel igloo IJMUIDEN", "nl", -1, ""), "IJssel Igloo IJmuiden"))
     }
+
+    /// ICU4X's test_dutch (components/casemap/tests/conversions.rs, ICU4X at d39c574): one segment in Dutch, with the
+    /// rest in lower case and unchanged; ICU4C's u_strToTitle gives the same 24 texts (checked 2026-11-25).
+    @Test func icu4xDutch() {
+        let cases: [(String, String)] = [
+            ("ijssel", "IJssel"),
+            ("igloo", "Igloo"),
+            ("ij", "IJ"),
+            ("IJ", "IJ"),
+            ("\u{ED}j\u{301}", "\u{CD}J\u{301}"),
+            ("\u{CD}J\u{301}", "\u{CD}J\u{301}"),
+            ("\u{ED}J\u{301}", "\u{CD}J\u{301}"),
+            ("Ij\u{301}", "Ij\u{301}"),
+            ("ij\u{301}", "Ij\u{301}"),
+            ("\u{EF}j\u{301}", "\u{CF}j\u{301}"),
+            ("\u{ED}j\u{308}", "\u{CD}j\u{308}"),
+            ("\u{ED}j\u{301}\u{1D16E}", "\u{CD}j\u{301}\u{1D16E}"),
+            ("\u{ED}j\u{1ABE}", "\u{CD}j\u{1ABE}"),
+            ("ijabc", "IJabc"),
+            ("IJabc", "IJabc"),
+            ("\u{ED}j\u{301}abc", "\u{CD}J\u{301}abc"),
+            ("\u{CD}J\u{301}abc", "\u{CD}J\u{301}abc"),
+            ("\u{ED}J\u{301}abc", "\u{CD}J\u{301}abc"),
+            ("Ij\u{301}abc", "Ij\u{301}abc"),
+            ("ij\u{301}abc", "Ij\u{301}abc"),
+            ("\u{EF}j\u{301}abc", "\u{CF}j\u{301}abc"),
+            ("\u{ED}jabc\u{308}", "\u{CD}jabc\u{308}"),
+            ("\u{ED}j\u{301}abc\u{1D16E}", "\u{CD}J\u{301}abc\u{1D16E}"),
+            ("\u{ED}jabc\u{1ABE}", "\u{CD}jabc\u{1ABE}"),
+        ]
+        #expect(cases.count == 24)
+        for trailing in [TitlecaseMapper.TrailingCase.unchanged, .lower] {
+            for (input, output) in cases {
+                #expect(same(titles.titlecaseSegment(input, locale: "nl", trailingCase: trailing), output), "\(input)")
+            }
+        }
+    }
 }
 
 /// ICU4C's results for the texts of Verification/casemap-texts.txt in 8 locales (Tests/Golden/casemap-icu4c.txt, written by
