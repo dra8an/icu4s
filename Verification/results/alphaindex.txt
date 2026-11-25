@@ -1,2 +1,4 @@
 == alphaindex: the labels of every locale, alone and with the labels of English, the buckets of 57 names (Verification/alphaindex-names.txt) in both, and the names as records in sections ==
 compared: 147216 lines. The same: 147216. Different: 0
+== alphaindex monkey: 400 random names (Verification/alphaindex_monkey_names.py: many scripts, marks, digits, punctuation, empty), every identifier ==
+compared: 831216 lines. The same: 831216. Different: 0

@@ -982,6 +982,11 @@ echo "== alphaindex: the labels of every locale, alone and with the labels of En
 $VERIFY alphaindex Verification/alphaindex-names.txt < $W/locales.txt > $W/alphaindex-swift.txt
 icu $W/icu_alphaindex Verification/alphaindex-names.txt < $W/locales.txt > $W/alphaindex-icu.txt
 python3 -I -B Verification/compare_exact.py $W/alphaindex-swift.txt $W/alphaindex-icu.txt --show 10
+echo "== alphaindex monkey: $(wc -l < Verification/alphaindex-monkey-names.txt | tr -d ' ') random names (Verification/alphaindex_monkey_names.py: many scripts, marks, digits, punctuation, empty), every identifier =="
+python3 -I -B Verification/alphaindex_monkey_names.py 400 > Verification/alphaindex-monkey-names.txt
+$VERIFY alphaindex Verification/alphaindex-monkey-names.txt < $W/locales.txt > $W/alphaindex-monkey-swift.txt
+icu $W/icu_alphaindex Verification/alphaindex-monkey-names.txt < $W/locales.txt > $W/alphaindex-monkey-icu.txt
+python3 -I -B Verification/compare_exact.py $W/alphaindex-monkey-swift.txt $W/alphaindex-monkey-icu.txt --show 10
 } | tee Verification/results/alphaindex.txt
 }
 
