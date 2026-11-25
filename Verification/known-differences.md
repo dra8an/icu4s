@@ -176,7 +176,7 @@ Contractions-before-a-Hangul-syllable-2026-11-21.md).
 
 ## Collation: Vietnamese strings with a horn, a dot below and a circumflex (found 2026-11-25 by the collation monkey with the seed 5)
 
-O with a horn, a dot below and a circumflex in `vi`: ICU4C gives the precomposed forms (U+1EE2 U+0302, U+01A0 U+0323 U+0302) the primary weight of Ô and the decomposed forms (O U+031B U+0323 U+0302, U+1ECC U+031B U+0302) that of Ơ, though the four are the same text. The library gives all four Ơ, as the UCA's longest match (O + horn) does. ICU4C's bug, not copied (`~/Projects/dra8an/Docs/ICU4C-bugs/collation/Vietnamese-canonical-equivalents-sort-apart.md`). **Decided alone.** 8 lines of 720,000.
+O with a horn, a dot below and a circumflex in `vi`: ICU4C gives the precomposed forms (U+1EE2 U+0302, U+01A0 U+0323 U+0302) the primary weight of Ô and the decomposed forms (O U+031B U+0323 U+0302, U+1ECC U+031B U+0302) that of Ơ, though the four are the same text. The library gives all four Ơ, as the UCA's longest match (O + horn) does. ICU4C's bug, not copied (`~/Projects/dra8an/Docs/ICU4C-bugs/collation/Vietnamese-canonical-equivalents-sort-apart.md`). **Decided alone.** 8 lines of 720,000. The same in `lt` (seed 6): U+1E57 U+0301 (ṗ + acute) keeps the dot above's secondary weight in ICU4C, p U+0307 U+0301 drops it, as the lt tailoring wants; the library drops it in both, 7 lines.
 
 ## Collation: text that is not FCD (found 2026-11-25 by the collation monkey)
 
