@@ -5,6 +5,7 @@
 // words in the scripts that ICU4C breaks with dictionaries (not built); custom rules; ICU4C's monkey tests and object API.
 // The comparison of every locale: Scripts/verify-icu4c.sh segmentation.
 
+import Foundation
 import Testing
 import Core
 import Segmentation
@@ -139,4 +140,85 @@ private func hasDictionaryScript(_ text: String) -> Bool {
         #expect(wrong.isEmpty, "\(wrong.prefix(5))")
         #expect(count == 8 * 24 * 4)
     }
+}
+
+/// More tests of ICU4C's rbbitst.cpp (the fallback of the run, 2026-11-25), with ICU4C's names and expected values. The
+/// positions are UTF-16 offsets, as in ICU4C.
+@Suite struct RBBITestMore {
+    private let word = full.wordSegmentation.segmenter(inLocaleIdentifier: "en")
+
+    @Test func TestEndBehaviour() {
+        let text = "boo."
+        #expect(utf16(text, word.segment(text)) == [0, 3, 4])
+    }
+
+    /// A soft hyphen after the period: the sentence ends after the space (6), then at the end (10).
+    @Test func TestBug5775() {
+        let text = "One.\u{AD} Two."
+        #expect(utf16(text, full.sentenceSegmentation.segmenter(inLocaleIdentifier: "en").segment(text)) == [0, 6, 10])
+    }
+
+    @Test func TestBug13447() {
+        let text = "1234"
+        let segments = word.segments(text)
+        #expect(segments.count == 1 && segments.first?.type == .number)
+        #expect(utf16(text, word.segment(text)) == [0, 4])
+    }
+
+    /// A number of 1,000,000 digits with spaces among its first 20 characters: no boundary 5 before its end, without
+    /// taking long.
+    @Test func TestBug13692() {
+        var scalars = [Unicode.Scalar](repeating: "3", count: 1_000_000)
+        for i in stride(from: 0, to: 20, by: 2) { scalars[i] = " " }
+        let text = String(String.UnicodeScalarView(scalars))
+        let boundaries = utf16(text, word.segment(text))
+        #expect(!boundaries.contains(1_000_000 - 5))
+        #expect(boundaries.last == 1_000_000)
+    }
+
+    /// Every emoji sequence of ICU4C's test/testdata/emoji-test.txt: no grapheme, word or line boundary inside it (en).
+    @Test func TestEmoji() throws {
+        let path = LoadedData.checkout + "/experiments/02-icu4c-manifest/work/src/icu4c/source/test/testdata/emoji-test.txt"
+        let file = try String(contentsOfFile: path, encoding: .utf8)
+        let line = full.lineSegmentation.segmenter(inLocaleIdentifier: "en")
+        var checked = 0, failures = 0
+        for row in file.split(separator: "\n") {
+            let field = row.split(separator: ";", maxSplits: 1, omittingEmptySubsequences: false)[0].trimmingCharacters(in: .whitespaces)
+            guard let first = field.unicodeScalars.first, first.properties.isASCIIHexDigit, row.contains(";") else { continue }
+            guard let emoji = text(field[...]) else { continue }
+            checked += 1
+            let whole = [0, emoji.utf16.count]
+            for (name, boundaries) in [("char", grapheme.segment(emoji)), ("word", word.segment(emoji)), ("line", line.segment(emoji))]
+            where utf16(emoji, boundaries) != whole {
+                failures += 1
+                if failures <= 5 { Issue.record("\(field): \(name) \(utf16(emoji, boundaries))") }
+            }
+        }
+        #expect(failures == 0, "\(failures) of \(checked)")
+        #expect(checked == 3377, "\(checked)")  // the lines of the file
+    }
+}
+
+/// rbbitst.cpp's TestWordBreaks, TestLineBreaks and TestSentBreaks: ICU4C compares its en break iterators with the test's
+/// reference implementations (the monkeys) on fixed texts; here the boundaries of the same texts are compared with
+/// ICU4C's (Tests/Golden/rbbitst-break-lists.tsv, from Verification/rbbitst_break_lists.sh). A text with a lone surrogate
+/// is left out (a Swift string cannot hold one).
+@Suite struct RBBITestBreakLists {
+    private func check(_ test: String, _ segment: (String) -> [String.Index]) throws {
+        let golden = try String(contentsOfFile: LoadedData.checkout + "/Tests/Golden/rbbitst-break-lists.tsv", encoding: .utf8)
+        var checked = 0, skipped = 0
+        for row in golden.split(separator: "\n") where row.hasPrefix("rbbitst.cpp:\(test)\t") {
+            let fields = row.split(separator: "\t", omittingEmptySubsequences: false)
+            let units = fields[1].split(separator: " ").map { UInt16($0, radix: 16)! }
+            guard let text = String(validating: units, as: UTF16.self) else { skipped += 1; continue }
+            checked += 1
+            let expected = fields[2].split(separator: " ").map { Int($0)! }
+            #expect(utf16(text, segment(text)) == expected, "\(fields[1])")
+        }
+        #expect(checked > 0, "\(test): \(checked) checked, \(skipped) with a lone surrogate")
+    }
+
+    @Test func TestWordBreaks() throws { try check("TestWordBreaks", full.wordSegmentation.segmenter(inLocaleIdentifier: "en").segment) }
+    @Test func TestLineBreaks() throws { try check("TestLineBreaks", full.lineSegmentation.segmenter(inLocaleIdentifier: "en").segment) }
+    @Test func TestSentBreaks() throws { try check("TestSentBreaks", full.sentenceSegmentation.segmenter(inLocaleIdentifier: "en").segment) }
 }
