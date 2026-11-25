@@ -8,6 +8,7 @@ import Testing
 import Core
 import UnicodeProperties
 import UnicodeSets
+import Bidi
 @testable import Numbers
 import DataKit
 import TestSupport
@@ -138,14 +139,16 @@ private let names: PropertyNames = {
 
 /// More tests of ICU4C's ucdtest.cpp (class UnicodeTest; the fallback of the run, 2026-11-25), with ICU4C's names and
 /// expected values. Sets of a value are the ranges of the property's map.
-@Suite struct UnicodeTest {
-    private static let source = PropertySource(Registry.propertyKinds.map { row in
-        let (table, locales) = full.table(row.kind)
-        return (row.property, row.code, row.kind, row.type, table, locales)
-    })
+private let patternSource = PropertySource(Registry.propertyKinds.map { row in
+    let (table, locales) = full.table(row.kind)
+    return (row.property, row.code, row.kind, row.type, table, locales)
+})
 
-    /// A UnicodeSet of a pattern, with every property of the data.
-    private func pattern(_ text: String) -> UnicodeSet { try! UnicodeSet(pattern: text, properties: UnicodeTest.source) }
+/// A UnicodeSet of a pattern, with every property of the data.
+private func propertyPattern(_ text: String) -> UnicodeSet { try! UnicodeSet(pattern: text, properties: patternSource) }
+
+@Suite struct UnicodeTest {
+    private func pattern(_ text: String) -> UnicodeSet { propertyPattern(text) }
 
     private func size(_ m: CodePointMap, _ value: Int) -> Int { m.ranges(of: value).reduce(0) { $0 + $1.count } }
 
@@ -418,5 +421,37 @@ private let names: PropertyNames = {
         #expect(scriptExtensions(0xFDF2) == [.arabic, .thaana])
         let middleDot = scriptExtensions(0xFF65)
         #expect(middleDot.count == 6 && middleDot.first == .bopomofo && middleDot.last == .yi)
+    }
+    /// u_isMirrored, u_charMirror (Bidi_Mirroring_Glyph, from the Bidi module's properties) and u_getBidiPairedBracket.
+    @Test func TestMirroring() {
+        let (table, locales) = full.table("bidi")
+        let bidi = BidiProperties(table: table, locales: locales)
+        let mirrored = set("properties/Bidi_M")
+        for c: UInt32 in [0x28, 0xBB, 0x2045, 0x232A] { #expect(mirrored.contains(c), "\(String(c, radix: 16))") }
+        for c: UInt32 in [0x27, 0x61, 0x284, 0x3400] { #expect(!mirrored.contains(c), "\(String(c, radix: 16))") }
+        let mirrors: [(UInt32, UInt32)] = [(0x3C, 0x3E), (0x5D, 0x5B), (0x208D, 0x208E), (0x3017, 0x3016), (0xBB, 0xAB), (0x2215, 0x29F5), (0x29F5, 0x2215),
+                                           (0x2E, 0x2E), (0x6F3, 0x6F3), (0x301C, 0x301C), (0xA4AB, 0xA4AB),
+                                           (0x2018, 0x2018), (0x201B, 0x201B), (0x301D, 0x301D)]   // Unicode Corrigendum #6
+        for (c, mirror) in mirrors { #expect(bidi.mirror(c) == mirror, "\(String(c, radix: 16))") }
+        // Bidi_Mirroring_Glyph round-trips; the paired bracket is the mirror where bpt is not None, else the character.
+        let bpt = map("properties/bpt")
+        for range in mirrored.ranges {
+            for c in range {
+                let mirror = bidi.mirror(c)
+                #expect(bidi.mirror(mirror) == c, "\(String(c, radix: 16))")
+                let pairedBracket = bpt.value(c) == 0 ? c : mirror
+                #expect(bidi.bracketType(c) == 0 ? pairedBracket == c : pairedBracket == mirror)
+            }
+        }
+    }
+    /// The relations of property sets that ICU4C checks (the others it only logs).
+    @Test func TestConsistency() {
+        let cf = propertyPattern("[:Cf:]")
+        #expect(cf.isDisjoint(with: propertyPattern("[:Dash:]")))
+        #expect(cf.isDisjoint(with: propertyPattern("[:Alphabetic:]")))
+        let mathBlocks = propertyPattern("[[:block=Mathematical Operators:][:block=Miscellaneous Mathematical Symbols-A:][:block=Miscellaneous Mathematical Symbols-B:][:block=Supplemental Mathematical Operators:][:block=Mathematical Alphanumeric Symbols:]]")
+        let assigned = propertyPattern("[:Cn:]").complemented()
+        #expect(mathBlocks.intersection(assigned) == mathBlocks.intersection(propertyPattern("[:Math:]")))
+        #expect(propertyPattern("[:sc=Unknown:]") == propertyPattern("[[:Cn:][:Co:][:Cs:]]"))
     }
 }
