@@ -37,12 +37,18 @@ public struct UnicodeSet: Sendable, Hashable {
 
     /// Whether the set has the code point.
     public func contains(_ c: UInt32) -> Bool {
-        var low = 0, high = list.count
-        while low < high {
-            let middle = (low + high) / 2
-            if list[middle] <= c { low = middle + 1 } else { high = middle }
+        // The number of boundaries at or below c, odd inside a range: a binary search without branches for the last
+        // of them (S2, 2026-11-24).
+        list.withUnsafeBufferPointer { bounds in
+            guard !bounds.isEmpty else { return false }
+            var low = 0, n = bounds.count
+            while n > 1 {
+                let half = n / 2
+                low = bounds[low + half] <= c ? low + half : low
+                n -= half
+            }
+            return (bounds[low] <= c ? low + 1 : 0) & 1 == 1
         }
-        return low & 1 == 1
     }
 
     /// Whether the set has the code point.

@@ -66,13 +66,17 @@ public struct CodePointSet: @unchecked Sendable {
 
     /// True when the code point has the property (u_hasBinaryProperty).
     public func contains(_ c: UInt32) -> Bool {
-        // The number of boundaries at or below c: odd inside a range.
-        var low = 0, high = count
-        while low < high {
-            let middle = (low + high) / 2
-            if bound(middle) <= c { low = middle + 1 } else { high = middle }
+        // The number of boundaries at or below c: odd inside a range. A binary search without branches (the compare
+        // picks the half; S2, 2026-11-24): the last boundary at or below c.
+        guard count > 0 else { return false }
+        var low = 0, n = count
+        while n > 1 {
+            let half = n / 2
+            low = bound(low + half) <= c ? low + half : low
+            n -= half
         }
-        return low & 1 == 1
+        let atOrBelow = bound(low) <= c ? low + 1 : 0
+        return atOrBelow & 1 == 1
     }
 
     /// Whether the code point has the property.
@@ -155,13 +159,15 @@ public struct CodePointMap: @unchecked Sendable {
     @inline(__always)
     public func value(_ c: UInt32) -> Int {
         if let trie { return Int(trie.value(c)) }
-        // The last range that starts at or before the code point.
-        var low = 0, high = rangeCount - 1
-        while low < high {
-            let middle = (low + high + 1) / 2
-            if range(middle).first <= c { low = middle } else { high = middle - 1 }
+        // The last range that starts at or before the code point, by a binary search without branches (S2, 2026-11-24).
+        guard rangeCount > 0 else { return 0 }
+        var low = 0, n = rangeCount
+        while n > 1 {
+            let half = n / 2
+            low = range(low + half).first <= c ? low + half : low
+            n -= half
         }
-        return rangeCount == 0 ? 0 : range(low).value
+        return range(low).value
     }
 
     /// The value of a code point.
