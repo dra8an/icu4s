@@ -1798,12 +1798,6 @@ spooftest.c	TestUSpoofCAPI	missing	The C API test: serialization, get/setChecks,
 ulistfmttest.c	TestUList21871_A	not built	formatted values (ulistfmt_formatStringsToResult) of lists: not built (decision 124)
 ulistfmttest.c	TestUList21871_B	not built	formatted values (ulistfmt_formatStringsToResult) of lists: not built (decision 124)
 
-spreptst.c	Test_nfs4_cs_prep_data	missing	not ported one by one; its kind of result is compared with ICU4C: every code point and 20,000 random texts in the 12 profiles (Scripts/verify-icu4c.sh stringprep)
-spreptst.c	Test_nfs4_cis_prep_data	missing	not ported one by one; its kind of result is compared with ICU4C: every code point and 20,000 random texts in the 12 profiles (Scripts/verify-icu4c.sh stringprep)
-spreptst.c	Test_nfs4_mixed_prep_data	missing	not ported one by one; its kind of result is compared with ICU4C: every code point and 20,000 random texts in the 12 profiles (Scripts/verify-icu4c.sh stringprep)
-spreptst.c	Test_nfs4_cs_prep	missing	not ported one by one; its kind of result is compared with ICU4C: every code point and 20,000 random texts in the 12 profiles (Scripts/verify-icu4c.sh stringprep)
-spreptst.c	Test_nfs4_cis_prep	missing	not ported one by one; its kind of result is compared with ICU4C: every code point and 20,000 random texts in the 12 profiles (Scripts/verify-icu4c.sh stringprep)
-spreptst.c	Test_nfs4_mixed_prep	missing	not ported one by one; its kind of result is compared with ICU4C: every code point and 20,000 random texts in the 12 profiles (Scripts/verify-icu4c.sh stringprep)
 spreptst.c	TestBEAMWarning	not applicable	by design (decision 101): ICU4C's C API with a null profile
 spreptst.c	TestCoverage	not applicable	by design (decision 101): ICU4C's C API (usprep_openByType with bad types, buffers)
 cpdtrtst.cpp	TestConstruction	missing	Mostly object API (CompoundTransliterator constructors, copy constructor, getCount, equal getID; decision 101), but its Jitterbug 914 case checks that Latin-Hangul made in reverse has the identifier Hangul-Latin, a result icu4s's identifier gives; the same case is in transtst.cpp TestCreateInstance and TestAliasInverseID, and the translit comparison does not compare identifiers (read 2026-11-23)
