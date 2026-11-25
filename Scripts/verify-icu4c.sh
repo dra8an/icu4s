@@ -128,6 +128,21 @@ grep -v "^#\|^instants" Verification/date-monkey-patterns.txt | while IFS=$'\t' 
 done
 python3 -I -B Verification/compare_lines.py $W/date-monkey-swift.txt $W/date-monkey-icu.txt --show 10 | cut -c1-300
 echo
+echo "== skeleton monkey: $(wc -l < Verification/date-monkey-skeletons.txt | tr -d ' ') random skeletons (Verification/date_monkey_skeletons.py), the best pattern: Gregorian in every identifier; 15 other calendars in every 25th =="
+echo "(known: the 7 identifiers of decision 93; es-419 and its children in the other calendars, known-differences.md)"
+python3 -I -B Verification/date_monkey_skeletons.py 500 > Verification/date-monkey-skeletons.txt
+$VERIFY skeletons gregorian Verification/date-monkey-skeletons.txt < $W/locales.txt > $W/skeleton-monkey-swift.txt
+icu $W/icu_skeletons gregorian Verification/date-monkey-skeletons.txt < $W/locales.txt > $W/skeleton-monkey-icu.txt
+python3 -I -B Verification/compare_lines.py $W/skeleton-monkey-swift.txt $W/skeleton-monkey-icu.txt | head -2 | cut -c1-300
+awk 'NR%25==1' $W/locales.txt > $W/skeleton-monkey-locales.txt
+for CALENDAR in buddhist japanese roc hebrew chinese dangi islamic islamic-civil islamic-umalqura persian indian coptic ethiopic ethiopic-amete-alem iso8601; do
+    $VERIFY skeletons $CALENDAR Verification/date-monkey-skeletons.txt < $W/skeleton-monkey-locales.txt
+done > $W/skeleton-monkey-calendars-swift.txt
+for CALENDAR in buddhist japanese roc hebrew chinese dangi islamic islamic-civil islamic-umalqura persian indian coptic ethiopic ethiopic-amete-alem iso8601; do
+    icu $W/icu_skeletons $CALENDAR Verification/date-monkey-skeletons.txt < $W/skeleton-monkey-locales.txt
+done > $W/skeleton-monkey-calendars-icu.txt
+python3 -I -B Verification/compare_lines.py $W/skeleton-monkey-calendars-swift.txt $W/skeleton-monkey-calendars-icu.txt | head -2 | cut -c1-300
+echo
 echo "== relative dates (RelativeDateTimeFormatter): 4 functions, 3 styles and the capital, numbers and offsets =="
 $VERIFY relative < $W/locales.txt > $W/relative-swift.txt
 icu $W/icu_relative < $W/locales.txt > $W/relative-icu.txt
