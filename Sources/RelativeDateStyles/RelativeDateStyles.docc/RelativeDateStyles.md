@@ -9,6 +9,7 @@ where the date is near, the style's date otherwise.
 
 ```swift
 import Core
+import DatePatterns
 import RelativeDateStyles
 
 let formatter = RelativeDateStyleFormatter(date: .long, time: .short, among: [.gregorian], locale: "en")!
