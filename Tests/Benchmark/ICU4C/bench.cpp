@@ -1001,6 +1001,20 @@ static void ruleNumberRows() {
     }
 }
 
+// Unit identifiers read and written in their canonical form.
+static void unitIdentifierRows() {
+    const char *identifiers[] = {"meter", "kilometer-per-hour", "square-meter", "meter-per-square-second", "meter-kilogram-per-square-second", "cubic-centimeter", "liter-per-100-kilometer", "milligram-ofglucose-per-deciliter", "pound-force-foot", "kilowatt-hour-per-100-kilometer", "per-second", "megabyte", "square-kilometer-per-hour", "joule-per-kelvin", "mile-per-gallon-imperial", "nanosecond"};
+    row("units.identifier", (int)(sizeof(identifiers) / sizeof(identifiers[0])), [&] {
+        Hash hash;
+        for (auto identifier : identifiers) {
+            UErrorCode e = U_ZERO_ERROR;
+            MeasureUnit unit = MeasureUnit::forIdentifier(identifier, e);
+            hash.add(U_SUCCESS(e) ? UnicodeString(unit.getIdentifier()) : UnicodeString(u"-"));
+        }
+        return hash.value;
+    }, nullptr);
+}
+
 static void relativeDateStyleRows() {
     // Today at noon (UTC), and 3 days before and after (as the Swift side): the relative styles compare with the real today.
     double noon = std::floor((double)time(nullptr) / 86400) * 86400 + 43200;
@@ -1048,5 +1062,6 @@ int main(int argc, char **argv) {
     collationSearchRows(folder);
     relativeDateStyleRows();
     ruleNumberRows();
+    unitIdentifierRows();
     return 0;
 }

@@ -218,9 +218,15 @@ extension MeasureUnitImpl {
         var afterPer = false
         var justSawPer = false
 
+        // The UTF-8 of the text compared in place (S2, 2026-11-25: an array of each of ~50 texts for every token made
+        // reading an identifier 15× ICU4C).
         func starts(_ text: String, at start: Int) -> Bool {
-            let bytes = Array(text.utf8)
-            return start + bytes.count <= source.count && source[start..<start + bytes.count].elementsEqual(bytes)
+            var i = start
+            for byte in text.utf8 {
+                if i >= source.count || source[i] != byte { return false }
+                i += 1
+            }
+            return true
         }
 
         /// The longest token at the place (ICU4C has one trie for all tokens). nil: no token.
@@ -237,7 +243,14 @@ extension MeasureUnitImpl {
             take("per-", .initialPer)
             take("square-", .power(2))
             take("cubic-", .power(3))
-            for power in 2...15 { take("pow\(power)-", .power(power)) }
+            // "pow2-" to "pow15-", read by their digits (not 14 texts made for each token).
+            if starts("pow", at: start) {
+                var i = start + 3, power = 0
+                while i < source.count, i < start + 5, source[i] >= 48, source[i] <= 57 { power = power * 10 + Int(source[i] - 48); i += 1 }
+                if i > start + 3, i < source.count, source[i] == 45, (2...15).contains(power), source[start + 3] != 48, i - start + 1 > (best?.length ?? 0) {
+                    best = (i - start + 1, .power(power))
+                }
+            }
             // A simple unit or an old name: the longest text up to a "-" or the end that the data has.
             var ends = [source.count]
             for place in stride(from: source.count - 1, through: start + 1, by: -1) where source[place] == 45 { ends.append(place) }

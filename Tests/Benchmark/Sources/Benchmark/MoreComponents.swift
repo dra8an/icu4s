@@ -14,6 +14,7 @@ import RelativeDateStyles
 import DatePatterns
 import NumberSkeletons
 import RuleNumbers
+import MeasureUnits
 
 func numberRangeRows() {
     let values = benchNumbers.map { DecimalNumber($0)! }
@@ -119,5 +120,17 @@ func ruleNumberRows() {
             for value in benchNumbers { hash.add(formatter.format(decimal: value) ?? "-") }
             return hash.value
         }
+    }
+}
+
+/// Unit identifiers read and written in their canonical form (MeasureUnits, ICU4C's MeasureUnit::forIdentifier and
+/// getIdentifier).
+let unitIdentifiers = ["meter", "kilometer-per-hour", "square-meter", "meter-per-square-second", "meter-kilogram-per-square-second", "cubic-centimeter", "liter-per-100-kilometer", "milligram-ofglucose-per-deciliter", "pound-force-foot", "kilowatt-hour-per-100-kilometer", "per-second", "megabyte", "square-kilometer-per-hour", "joule-per-kelvin", "mile-per-gallon-imperial", "nanosecond"]
+
+func unitIdentifierRows() {
+    measure("units.identifier", items: unitIdentifiers.count) {
+        var hash = OutputHash()
+        for identifier in unitIdentifiers { hash.add(MeasureUnit(identifier: identifier)?.identifier ?? "-") }
+        return hash.value
     }
 }
