@@ -7,6 +7,7 @@ import Foundation
 import Testing
 import Core
 import Spoof
+import UnicodeSets
 import Normalization
 import UnicodeProperties
 import DataKit
@@ -134,5 +135,38 @@ private func same(_ a: String, _ b: String) -> Bool { a.unicodeScalars.elementsE
         }
         #expect(failures == 0, "\(failures) of \(checked)")
         #expect(checked > 6000, "\(checked)")
+    }
+}
+
+/// ICU4C's C API test of spoof checking (test/cintltst/spooftest.c: TestUSpoofCAPI; the fallback of the run, 2026-11-25):
+/// its results with the default checker, allowed locales (as the allowed characters of their scripts), allowed
+/// characters, areConfusable and skeletons. (Serialization, clones, get/setChecks, the UTF-8 variants, preflighting and
+/// the inclusion and recommended sets are object API or not built.)
+@Suite struct SpoofCAPITest {
+    private let goodLatin = "uz", scMixed = "s\u{441}", scLatin = "sc", goodCyrl = "\u{438}\u{43B}", goodGreek = "\u{3C0}\u{3C6}"
+    private let lllLatinA = "lI1", lllLatinB = "\u{FF29}\u{217C}\u{196}", hanHiragana = "\u{3086}\u{308A} \u{77F3}\u{7530}"
+
+    @Test func TestUSpoofCAPI() throws {
+        // uspoof_check with the default checker (USPOOF_SINGLE_SCRIPT is USPOOF_RESTRICTION_LEVEL since ICU 58).
+        #expect(checker.check(goodLatin).checks == [])
+        #expect(checker.check(hanHiragana).checks == [])
+        #expect(checker.check(scMixed).checks == .restrictionLevel)
+        // Allowed locales en and ru_RU: the characters of Latin and Cyrillic (and Common, Inherited) pass, Greek does not.
+        let latinCyrillic = try UnicodeSet(pattern: "[[:Latin:][:Cyrillic:][:Common:][:Inherited:]]", properties: full.propertySource).ranges
+        let locales = full.spoofData.spoofChecker(checks: .characterNotAllowed, allowedCharacters: latinCyrillic)
+        #expect(locales.check(goodLatin).checks == [])
+        #expect(locales.check(goodGreek).checks == .characterNotAllowed)
+        #expect(locales.check(goodCyrl).checks == [])
+        // All characters allowed but "z": the Latin identifier fails the limit and so the restriction level.
+        let withoutZ = full.spoofData.spoofChecker(allowedCharacters: [0...0x79, 0x7B...0x10FFFF])
+        #expect(withoutZ.check(goodLatin).checks == [.characterNotAllowed, .restrictionLevel])
+        #expect(withoutZ.check(goodGreek).checks == [])
+        // areConfusable.
+        #expect(checker.areConfusable(scLatin, scMixed) == .mixedScriptConfusable)
+        #expect(checker.areConfusable(goodGreek, scLatin) == [])
+        #expect(checker.areConfusable(lllLatinA, lllLatinB) == .singleScriptConfusable)
+        // The skeleton of "lI1" is "lll", and so is its bidi skeleton in a left-to-right paragraph.
+        #expect(same(checker.skeleton(lllLatinA), "lll"))
+        #expect(same(full.spoofBidiData.bidiSkeleton(lllLatinA, direction: .leftToRight, checker: checker), "lll"))
     }
 }

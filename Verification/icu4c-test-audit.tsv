@@ -2576,7 +2576,7 @@ cintltst	reapits.c	TestRefreshInput	not built	ICU4C's regular expressions are no
 cintltst	reapits.c	TestBug8421	not built	ICU4C's regular expressions are not ported; Swift's own Regex is measured on regextst.txt (decision 143)
 cintltst	reapits.c	TestBug10815	not built	ICU4C's regular expressions are not ported; Swift's own Regex is measured on regextst.txt (decision 143)
 cintltst	spooftest.c	TestOpenFromSource	not built	Builds a checker with uspoof_openFromSource from confusables.txt and confusablesWholeScript.txt and checks it works; building checkers from other confusables data is not built (decisions 135, 154) (read 2026-11-23)
-cintltst	spooftest.c	TestUSpoofCAPI	missing	The C API test: serialization, get/setChecks, get/setAllowedChars, clone, allowed locales, UTF-8 variants, check2 result objects, buffer preflighting and the inclusion/recommended sets are object API or not built (decisions 101, 135, 154; allowed locales question 30), but it also checks results icu4s has: check of uz, a Han-Hiragana text and "s\u0441", areConfusable and areBidiConfusable of 3 pairs, and the skeleton and bidi skeleton of "lI1" (lll); the spoof comparison covers these kinds of result on random identifiers, not these cases (read 2026-11-23)
+cintltst	spooftest.c	TestUSpoofCAPI	ported	PortedTests/SpoofTests.swift
 cintltst	spreptst.c	Test_nfs4_cs_prep_data	ported	PortedTests/StringPrepTests.swift
 cintltst	spreptst.c	Test_nfs4_cis_prep_data	ported	PortedTests/StringPrepTests.swift
 cintltst	spreptst.c	Test_nfs4_mixed_prep_data	ported	PortedTests/StringPrepTests.swift
