@@ -6,6 +6,8 @@
 // or before a separator the paragraph level (L1). UAX #9 leaves their levels open (5.2), but they decide where these
 // characters go in a reordered text, as the bidi skeletons of spoof checking read it (decision 154).
 
+import Core
+
 /// The bidi classes, in the order of ICU4C's UCharDirection (the values of the data, DataBuild/kind_bidi.py).
 package enum BidiClass: UInt8, Sendable {
     case L = 0, R, EN, ES, ET, AN, CS, B, S, WS, ON, LRE, LRO, AL, RLE, RLO, PDF, NSM, BN, FSI, LRI, RLI, PDI
@@ -35,12 +37,12 @@ package struct BidiBrackets {
 
     package init(types: [UInt8], keys: [UInt32]) { (self.types, self.keys) = (types, keys) }
 
-    package static func none(_ count: Int) -> BidiBrackets { BidiBrackets(types: [UInt8](repeating: 0, count: count), keys: []) }
+    package static func none(_ count: Int) -> BidiBrackets { BidiBrackets(types: filledArray(UInt8(0), count: count), keys: []) }
 }
 
 /// The resolved levels of a text and its paragraphs (start, end, level).
 package func resolveBidi(_ original: [BidiClass], brackets: BidiBrackets, paragraphLevel: UInt8?) -> (levels: [UInt8], paragraphs: [(start: Int, end: Int, level: UInt8)]) {
-    var levels = [UInt8](repeating: 0, count: original.count)
+    var levels = filledArray(UInt8(0), count: original.count)
     var paragraphs: [(start: Int, end: Int, level: UInt8)] = []
     var start = 0
     // P1: a paragraph ends after each paragraph separator.
@@ -93,8 +95,8 @@ private func resolveParagraph(_ original: [BidiClass], _ brackets: BidiBrackets,
     }
 
     // BD9: the matching PDI of each isolate initiator, and which PDIs match one.
-    var matchingPDI = [Int](repeating: -1, count: count)
-    var matched = [Bool](repeating: false, count: count)
+    var matchingPDI = filledArray(-1, count: count)
+    var matched = filledArray(false, count: count)
     var openers: [Int] = []
     for i in 0..<count {
         let c = orig(i)
@@ -124,7 +126,7 @@ private func resolveParagraph(_ original: [BidiClass], _ brackets: BidiBrackets,
         let level = stack[stack.count - 1].level
         return odd ? (level + 1) | 1 : (level + 2) & ~1
     }
-    var levelsHere = [UInt8](repeating: paragraphLevel, count: count)
+    var levelsHere = filledArray(paragraphLevel, count: count)
     for i in 0..<count {
         let c = orig(i)
         switch c {
@@ -204,8 +206,8 @@ private func resolveParagraph(_ original: [BidiClass], _ brackets: BidiBrackets,
     }
 
     // The previous and next characters that X9 leaves, for sos and eos.
-    var previousKept = [Int](repeating: -1, count: count)
-    var nextKept = [Int](repeating: -1, count: count)
+    var previousKept = filledArray(-1, count: count)
+    var nextKept = filledArray(-1, count: count)
     var last = -1
     for i in 0..<count {
         previousKept[i] = last

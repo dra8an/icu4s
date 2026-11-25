@@ -133,11 +133,7 @@ package struct BreakRules: @unchecked Sendable {
     /// 2026-11-24, the boundaries were made into an array and mapped into another).
     @inline(__always)
     package func forEachBoundary(_ text: [UInt32], _ visit: (_ offset: Int, _ status: Int) -> Void) {
-        // An empty array with reserved room, then appends: an array made with a count looks its type up at run time on
-        // every call (S2, 2026-11-24).
-        var lookAheadMatches: [Int] = []
-        lookAheadMatches.reserveCapacity(max(lookAheadResultsSize, 1))
-        for _ in 0..<max(lookAheadResultsSize, 1) { lookAheadMatches.append(-1) }
+        var lookAheadMatches = filledArray(-1, count: max(lookAheadResultsSize, 1))
         visit(0, 0)
         var position = 0
         while position < text.count {
