@@ -453,6 +453,15 @@ them and each part is checked against ICU4C's output.
   20 integer digits keep the last 18, 20 fraction digits all count (ICU4X: 18). One rule not run: a rule of samples
   alone holds for every number in ICU4X and ICU4C, but the library reads rules only from CLDR's data, which has none;
   reading it cost 800 bytes in every app with plural rules (`numbers-5d8dd91-changed.txt`), so not kept.
+  Later the same day (the fallback of the run): more of ICU4X's tests, each case checked against ICU4C where ICU4X's
+  text is another. Plural categories.json (8); casemap's Dutch titlecasing (24, `StringCaseTests.icu4xDutch`); the
+  normalizer's texts (51, `ICU4XNormalizerTests`); the collator's own tests (8, `ICU4XCollatorTests`: a `-u-co-` needs
+  the collation type tables); relative time (672, `ICU4XRelativeTimeTests`, all the same in ICU4C); display names (28 of
+  31: CLDR's menu names are not built); units (non-convertible pairs and unparsable identifiers; ICU4C reads
+  "meter-per-second-per-second"); datetime simple_test.rs's length tables (48; 9 are ICU4C's pattern generator's, which
+  takes "y/M/d" for zh's numeric long date); date ranges (`ICU4XDateRangeTests`, the first tests of DateRangeFormatter;
+  ICU4C's DateIntervalFormat texts where ICU4X differs, and hc=c12/c24 unknown to ICU4C 80); and the fixtures with
+  "components" options as skeletons (40 texts, all ICU4C's; 18 also ICU4X's and tested).
 - 2026-11-24. Decision 183: `format(_: Int)` and `format(_: Double)` on the 7 small formatters (emitted into the app;
   NaN and the infinities as ICU4C writes them, compared in all identifiers). Fixed on the way: "today" for NaN with
   `.auto` in RelativeTimeFormatter, and the plural form of NaN and ∞ ("other"). The overview pages and the README use
