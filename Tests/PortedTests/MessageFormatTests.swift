@@ -243,6 +243,69 @@ private func run(_ fields: [String], _ locale: String) -> String {
 
     @Test func TestMessageFormatTimeSkeleton() throws { try dateTimeSkeletons("time") }
 
+    /// The test's default zone is America/Los_Angeles: in January 1970, 8 hours behind UTC.
+    @Test func PatternTest() throws {
+        let arguments: [MessageArgument] = [.double(1), .double(3456), .string("Disk"), .date(secondsSince1970: 1_000_000)]
+        let cases: [(String, String)] = [
+            ("Quotes '', '{', 'a' {0} '{0}'", "Quotes ', {, 'a' 1 {0}"),
+            ("Quotes '', '{', 'a' {0,number} '{0}'", "Quotes ', {, 'a' 1 {0}"),
+            ("'{'1,number,'#',##} {1,number,'#',##}", "{1,number,'#',##} #34,56"),
+            ("There are {1} files on {2} at {3}.", "There are 3,456 files on Disk at 1/12/70, 5:46\u{202F}AM."),
+            ("On {2}, there are {1} files, with {0,number,currency}.", "On Disk, there are 3,456 files, with $1.00."),
+            ("'{1,number,percent}', {1,number,percent},", "{1,number,percent}, 345,600%,"),
+            ("'{1,date,full}', {1,date,full},", "{1,date,full}, Wednesday, December 31, 1969,"),
+            ("'{3,date,full}', {3,date,full},", "{3,date,full}, Monday, January 12, 1970,"),
+            ("'{1,number,#,##}' {1,number,#,##}", "{1,number,#,##} 34,56")]
+        for (pattern, expected) in cases {
+            let format = try full.messageFormatData.messageFormat(pattern, inLocaleIdentifier: "en-US", calendars: allCalendars, fallback: allCalendars[0],
+                                                                  offsetFromUTC: -8 * 3600)
+            let made = try format.format(arguments)
+            #expect(made.unicodeScalars.elementsEqual(expected.unicodeScalars), "\(pattern): \(made)")
+        }
+    }
+
+    /// A message in the test's default zone, America/Los_Angeles.
+    private func messageInLosAngeles(_ pattern: String, _ locale: String) throws -> MessageFormat {
+        let zone = try #require(full.timeZones.zone(identifier: "America/Los_Angeles"))
+        return try full.messageFormatData.messageFormat(pattern, inLocaleIdentifier: locale, calendars: allCalendars, fallback: allCalendars[0],
+                                                        offsetFromUTC: 0, timeZone: zone)
+    }
+
+    /// The static MessageFormat::format in the default locale en_US.
+    @Test func testStaticFormat() throws {
+        let format = try messageInLosAngeles("At {1,time} on {1,date}, there was {2} on planet {0,number,integer}.", "en-US")
+        let made = try format.format([.int(7), .date(secondsSince1970: 8.71068e8), .string("a disturbance in the Force")])
+        #expect(made.unicodeScalars.elementsEqual("At 12:20:00\u{202F}PM on Aug 8, 1997, there was a disturbance in the Force on planet 7.".unicodeScalars), "\(made)")
+    }
+
+    @Test func TestUnlimitedArgsAndSubformats() throws {
+        let format = try messageInLosAngeles("On {0,date} (aka {0,date,short}, aka {0,date,long}) "
+            + "at {0,time} (aka {0,time,short}, aka {0,time,long}) "
+            + "there were {1,number} werjes "
+            + "(a {3,number,percent} increase over {2,number}) "
+            + "despite the {4}''s efforts "
+            + "and to delight of {5}, {6}, {7}, {8}, {9}, and {10} {11}.", "en-US")
+        let arguments: [MessageArgument] = [.date(secondsSince1970: 1e10), .int(1303), .int(1202), .double(1303.0 / 1202 - 1), .string("Glimmung"),
+                                            .string("the printers"), .string("Nick"), .string("his father"), .string("his mother"),
+                                            .string("the spiddles"), .string("of course"), .string("Horace")]
+        let expected = "On Nov 20, 2286 (aka 11/20/86, aka November 20, 2286) "
+            + "at 9:46:40\u{202F}AM (aka 9:46\u{202F}AM, aka 9:46:40\u{202F}AM PST) "
+            + "there were 1,303 werjes "
+            + "(a 8% increase over 1,202) "
+            + "despite the Glimmung's efforts "
+            + "and to delight of the printers, Nick, his father, "
+            + "his mother, the spiddles, and of course Horace."
+        let made = try format.format(arguments)
+        #expect(made.unicodeScalars.elementsEqual(expected.unicodeScalars), "\(made)")
+    }
+
+    /// The keywords in upper case, in the default locale tr (where "I" is not the capital of "i").
+    @Test func TestTurkishCasing() throws {
+        let format = try messageInLosAngeles("At {1,TIME} on {1,DATE,SHORT}, there was {2} on planet {0,NUMBER,INTEGER}.", "tr")
+        let made = try format.format([.int(7), .date(secondsSince1970: 8.71068e8), .string("a disturbance in the Force")])
+        #expect(made == "At 12:20:00 on 8.08.1997, there was a disturbance in the Force on planet 7.")
+    }
+
     /// U_PATTERN_SYNTAX_ERROR in ICU4C: an argument number that is too large.
     @Test func TestNumberOverflow() throws {
         #expect(throws: MessageFormatError.self) { _ = try message("{90000000000}") }
