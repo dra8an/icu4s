@@ -67,7 +67,9 @@ public struct StringPrepProfile: @unchecked Sendable {
     /// The same, with ICU4C's offset in the error.
     package func prepareReportingOffset(_ text: String, allowUnassigned: Bool = false) throws(StringPrepFailure) -> String {
         // usprep_map.
-        var mapped: [UInt16] = []
+        // The mapped code points, then the String in one pass (S2, 2026-11-24: UTF-16, with arrays for each mapping).
+        var mapped: [UInt32] = []
+        mapped.reserveCapacity(text.utf8.count)
         var at = 0
         for scalar in text.unicodeScalars {
             let c = scalar.value
@@ -77,21 +79,22 @@ public struct StringPrepProfile: @unchecked Sendable {
             defer { at += length }
             if type == 1 && !allowUnassigned { throw StringPrepFailure(error: .unassigned(scalar), offset: at) }
             if type == 3 {
-                var units: [UInt32] = []
-                trie.appendUnits(Int(value >> 8), Int((value >> 3) & 0x1F), to: &units)
-                for u in units { mapped += Unicode.Scalar(u).map { Array(String($0).utf16) } ?? [UInt16(u)] }
+                let first = mapped.count
+                trie.appendUnits(Int(value >> 8), Int((value >> 3) & 0x1F), to: &mapped)
+                // A code point that is not a scalar (a surrogate) is U+FFFD in the String, as its UTF-16 unit was.
+                for k in first..<mapped.count where Unicode.Scalar(mapped[k]) == nil { mapped[k] = 0xFFFD }
                 continue
             }
-            mapped += scalar.utf16
+            mapped.append(c)
         }
         // The filtered NFKC: spans of code points of Unicode 3.2 are normalized, the others stay (FilteredNormalizer2).
         // A text that is all of Unicode 3.2 (as most are) is one span: normalized at once (S2, 2026-11-24: the spans were
         // built one scalar at a time and the text went through UTF-16 and back).
-        let mappedText = string(fromUTF16: mapped)
+        let mappedText = string(fromScalars: mapped)
         let result: String
         if flags & 1 == 0 {
             result = mappedText
-        } else if mappedText.unicodeScalars.allSatisfy({ unicode32.contains($0.value) }) {
+        } else if mapped.allSatisfy({ unicode32.contains($0) }) {
             result = nfkc.normalize(mappedText)
         } else {
             var normalized: [UInt16] = []
