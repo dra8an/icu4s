@@ -9,6 +9,7 @@ import UnicodeProperties
 import UnicodeNames
 import IDNA
 import Spoof
+import SpoofBidi
 import StringPrep
 import Transliteration
 import Converters
@@ -109,6 +110,15 @@ func spoofRows(_ folder: String) {
         measure("spoof.skeleton.\(locale)", items: lines.count) {
             var hash = OutputHash()
             for line in lines { hash.add(spoof.skeleton(line)) }
+            return hash.value
+        }
+    }
+    // The bidi skeleton (SpoofBidi; uspoof_getBidiSkeletonUTF8) in a left-to-right paragraph.
+    for locale in ["ar", "he"] {
+        let lines = corpus(folder, locale)
+        measure("spoof.bidiskeleton.\(locale)", items: lines.count) {
+            var hash = OutputHash()
+            for line in lines { hash.add(spoof.bidiSkeleton(line, direction: .leftToRight)) }
             return hash.value
         }
     }

@@ -534,6 +534,15 @@ static void spoofRows(const std::string &folder) {
             return sum;
         });
     }
+    // The bidi skeleton in a left-to-right paragraph.
+    for (const char *locale : {"ar", "he"}) {
+        auto lines = corpus(folder, locale);
+        row(std::string("spoof.bidiskeleton.") + locale, (int)lines.size(), [&] {
+            Hash hash; char out[4096];
+            for (auto &line : lines) { UErrorCode e = U_ZERO_ERROR; int32_t n = uspoof_getBidiSkeletonUTF8(spoof, UBIDI_LTR, line.data(), (int32_t)line.size(), out, 4096, &e); hash.add(out, std::max(n, 0)); }
+            return hash.value;
+        }, nullptr);
+    }
     uspoof_close(spoof);
 }
 
