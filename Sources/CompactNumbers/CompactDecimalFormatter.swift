@@ -15,6 +15,9 @@ public struct CompactDecimalFormatter: Sendable {
     let compact: CompactData?
     let pluralRules: CompiledPluralRules?
     package let pluralRanges: String
+    /// The prefix and the suffix of each compact pattern for each sign type, made once (S2, 2026-11-24: they were made
+    /// from the pattern for every number), in the places of `compact.patterns`.
+    let affixes: CompactAffixes?
 
     /// The text of a number in compact notation: 1234 is "1.2K", or with `long` "1.2 thousand".
     public func format(_ number: DecimalNumber) -> String {
@@ -24,18 +27,21 @@ public struct CompactDecimalFormatter: Sendable {
 
     package func pieces(_ input: DecimalQuantity, approximately: Bool) -> NumberPieces {
         var value = input
-        var pattern = writer.pattern, omitsNumber = false
+        // The compact pattern, and its affixes made once; nil: the writer's own pattern.
+        var pattern: NumberPattern?, made: [NumberWriter.Affix]?, omitsNumber = false
         // As the lower layer: the rounding of compact notation, or the default one when there are no patterns.
         let precision = compact == nil ? NumberPrecision.fraction(min: 0, max: 6) : compactPrecision
         let round: (inout DecimalQuantity) -> Void = { applyPrecision(precision, to: &$0, mode: .halfEven, hideTrailingZerosIfWhole: false) }
         if let compact, !value.isNaN, !value.isInfinite {
-            let found = compact.apply(&value, round: round, rules: pluralRules)
-            if let parsed = found.pattern { (pattern, omitsNumber) = (parsed, found.omitsNumber) }
+            if let (row, column) = compact.move(&value, round: round, rules: pluralRules), let parsed = compact.patterns[row][column] {
+                // A pattern with no place for the number ("mille" for exactly 1000 in French): the text alone.
+                (pattern, made, omitsNumber) = (parsed, affixes?.values[row][column], parsed.positive.integerTotal == 0)
+            }
         } else {
             round(&value)
         }
         value.minInteger = max(value.minInteger, 1)
-        var pieces = writer.pieces(value, pattern: pattern, approximately: approximately)
+        var pieces = writer.pieces(value, pattern: pattern, approximately: approximately, affixes: made)
         if omitsNumber { pieces.number = "" }
         return pieces
     }
@@ -65,7 +71,8 @@ extension CompactNumberFormat {
         let compact = CompactData(table: table, start: LocaleStart(table: table, kind: "numbers/compact", identifier: locale).start,
                                   system: writer.numberingSystem, long: long, currency: false)
         let plurals = compact == nil ? nil : pluralRulesAndRanges(TableReader(table: self.plurals, locales: self.locales, kind: 7, name: "plurals"), locale: locale)
-        return CompactDecimalFormatter(writer: writer, compact: compact, pluralRules: plurals?.rules, pluralRanges: plurals?.ranges ?? "")
+        return CompactDecimalFormatter(writer: writer, compact: compact, pluralRules: plurals?.rules, pluralRanges: plurals?.ranges ?? "",
+                                       affixes: compact.map { CompactAffixes($0, writer) })
     }
 }
 
@@ -110,4 +117,14 @@ extension CompactDecimalFormatter {
     /// The text of a Double that is not a number or infinite, as the formatter writes a number.
     @usableFromInline
     func format(nonFinite value: Double) -> String { format(DecimalNumber(quantity: DecimalQuantity(value))) }
+}
+
+/// The affixes of each compact pattern of a formatter for each sign type (`NumberWriter.affixes`), in the places of
+/// `CompactData.patterns`; made with the formatter, then only read.
+final class CompactAffixes: Sendable {
+    let values: [[[NumberWriter.Affix]?]]
+
+    init(_ compact: CompactData, _ writer: NumberWriter) {
+        values = compact.patterns.map { forms in forms.map { $0.map { NumberWriter.affixes($0, writer.affixSymbols) } } }
+    }
 }

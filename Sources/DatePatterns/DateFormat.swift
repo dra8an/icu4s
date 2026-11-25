@@ -430,7 +430,7 @@ public struct DatePatternFormatter: Sendable {
             if let name = names.name(group, 100 + fields.day), !name.isEmpty { return name }
             let number = digits.text(fields.day)
             let category = names.ordinalRules()?.category(PluralOperands(fields.day)) ?? .other
-            let index = PluralCategory.allCases.firstIndex(of: category) ?? 5
+            let index = category.formIndex
             guard let pattern = [names.name(group, index), names.name(group, 5)].compactMap({ $0 }).first(where: { !$0.isEmpty }) else { return number }
             return DatePattern.combine(glue: pattern, date: "", time: number)
         case "D":

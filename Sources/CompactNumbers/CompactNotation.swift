@@ -9,16 +9,17 @@ import NumberingSystems
 
 extension CompactNumberFormat: @unchecked @retroactive Sendable {}
 
-/// The compact patterns of one locale, one numbering system and one style.
-struct CompactData: Sendable {
-    /// For each magnitude (3 is 1000) and each plural form: the pattern. The forms: zero, one, two, few, many, other,
-    /// then "exactly 0" and "exactly 1".
-    var patterns: [[String?]] = []
+/// The compact patterns of one locale, one numbering system and one style. Made once, then only read (a final class:
+/// S2, 2026-11-24; it was a struct copied with each formatter, and each pattern was found by its text in a dictionary).
+final class CompactData: Sendable {
+    /// For each magnitude (3 is 1000) and each plural form: the text of the pattern ("0": no compact form).
+    let texts: [[String?]]
+    /// For each magnitude (3 is 1000) and each plural form: the pattern, read; nil for none and for "0" (no compact form).
+    /// The forms: zero, one, two, few, many, other, then "exactly 0" and "exactly 1".
+    let patterns: [[NumberPattern?]]
     /// For each magnitude: by how many powers of 10 the number is moved ("00K" at the magnitude 4: by -3).
-    var multipliers: [Int] = []
-    var largestMagnitude = 0
-    /// Each pattern, read.
-    var parsed: [String: NumberPattern] = [:]
+    let multipliers: [Int]
+    let largestMagnitude: Int
 
     static let maxDigits = 20
 
@@ -75,12 +76,15 @@ struct CompactData: Sendable {
                 if patterns[magnitude].contains(where: { $0 != nil }) { largest = magnitude }
             }
             if !isEmpty {
-                self.patterns = patterns
-                self.multipliers = multipliers
-                largestMagnitude = largest
+                // Each text read once: the same text is at many places.
+                var parsed: [String: NumberPattern] = [:]
                 for text in Set(patterns.flatMap { $0 }.compactMap { $0 }) where text != "0" {
                     if let pattern = NumberPattern(text) { parsed[text] = pattern }
                 }
+                texts = patterns
+                self.patterns = patterns.map { forms in forms.map { $0.flatMap { parsed[$0] } } }
+                self.multipliers = multipliers
+                largestMagnitude = largest
                 return
             }
         }
@@ -91,21 +95,24 @@ struct CompactData: Sendable {
         magnitude < 0 ? 0 : multipliers[min(magnitude, largestMagnitude)]
     }
 
-    /// The pattern for a number that is already moved and rounded. nil: no compact form at this magnitude.
-    func pattern(_ magnitude: Int, _ value: DecimalQuantity, _ rules: CompiledPluralRules?) -> String? {
+    /// The place (magnitude, form) of the pattern for a number that is already moved and rounded. nil: no compact form
+    /// at this magnitude (no pattern, or "0").
+    func place(_ magnitude: Int, _ value: DecimalQuantity, _ rules: CompiledPluralRules?) -> (row: Int, column: Int)? {
         guard magnitude >= 0 else { return nil }
-        let forms = patterns[min(magnitude, largestMagnitude)]
+        let row = min(magnitude, largestMagnitude)
+        let forms = texts[row]
         let operands = value.pluralOperands()
         // A whole number that is exactly 0 or 1 can have a pattern of its own.
-        var text: String?
+        var column: Int?
         if value.lowerDisplayMagnitudeOfDigits >= 0 {
-            if operands.i == 0 { text = forms[6] } else if operands.i == 1 && !value.isNegative { text = forms[7] }
+            if operands.i == 0, forms[6] != nil { column = 6 } else if operands.i == 1 && !value.isNegative, forms[7] != nil { column = 7 }
         }
-        if text == nil {
+        if column == nil {
             let category = rules?.category(operands) ?? .other
-            text = forms[PluralCategory.allCases.firstIndex(of: category) ?? 5] ?? forms[5]
+            column = forms[category.formIndex] != nil ? category.formIndex : forms[5] != nil ? 5 : nil
         }
-        return text == "0" ? nil : text
+        guard let column, forms[column] != "0" else { return nil }
+        return (row, column)
     }
 }
 
@@ -113,6 +120,13 @@ extension CompactData: CompactFacts {
     /// CompactHandler of ICU4C: the number is moved by the zeros of the pattern for its magnitude ("00K": by 3), then
     /// rounded; when the rounding gives one digit more (999,999 is 1,000K), moved again for the next magnitude.
     func apply(_ value: inout DecimalQuantity, round: (inout DecimalQuantity) -> Void, rules: CompiledPluralRules?) -> (pattern: NumberPattern?, omitsNumber: Bool) {
+        guard let (row, column) = move(&value, round: round, rules: rules), let parsed = patterns[row][column] else { return (nil, false) }
+        // A pattern with no place for the number ("mille" for exactly 1000 in French): the text alone.
+        return (parsed, parsed.positive.integerTotal == 0)
+    }
+
+    /// Moves the number for its magnitude and rounds it (see `apply`); the place of its pattern in `patterns`.
+    func move(_ value: inout DecimalQuantity, round: (inout DecimalQuantity) -> Void, rules: CompiledPluralRules?) -> (row: Int, column: Int)? {
         var magnitude = 0, compactExponent = 0
         defer { value.exponent = compactExponent }
         if value.isZeroish {
@@ -134,9 +148,7 @@ extension CompactData: CompactFacts {
             compactExponent = -chosen
         }
         value.exponent = 0
-        guard let text = pattern(magnitude, value, rules), let parsed = parsed[text] else { return (nil, false) }
-        // A pattern with no place for the number ("mille" for exactly 1000 in French): the text alone.
-        return (parsed, parsed.positive.integerTotal == 0)
+        return place(magnitude, value, rules)
     }
 }
 

@@ -430,7 +430,7 @@ public struct RelativeTimeFormatter: Sendable {
             let digit = Int(magnitude.digit(at: 0)) * (past ? -1 : 1)
             if (-2...2).contains(digit), let word = texts.words[digit + 2] { return word }
         }
-        let index = (past ? 6 : 0) + RelativeUnitTexts.formIndex(base.numbers.pluralCategory(of: magnitude))
+        let index = (past ? 6 : 0) + base.numbers.pluralCategory(of: magnitude).formIndex
         guard let before = texts.before[index] else { return "" }
         guard let after = texts.after[index] else { return base.adjusted(before) }
         return base.adjusted(before + base.numbers.format(magnitude) + after)
@@ -451,7 +451,7 @@ final class RelativeUnitTexts: @unchecked Sendable {
     init(_ base: RelativeDateFormatter, _ unit: RelativeDateTimeUnit, words withWords: Bool) {
         let field = RelativeDateFormatter.dateTimeFields[unit.rawValue]
         var before = [String?](repeating: nil, count: 12), after = [String?](repeating: nil, count: 12)
-        // PluralCategory.allCases: zero, one, two, few, many, other (the order of formIndex).
+        // PluralCategory.allCases: zero, one, two, few, many, other (the order of `formIndex`).
         let forms = PluralCategory.allCases
         for index in 0..<12 {
             guard let pattern = base.pattern(field, future: index < 6, forms[index % 6]) else { continue }
@@ -471,18 +471,6 @@ final class RelativeUnitTexts: @unchecked Sendable {
             }
         }
         self.words = words
-    }
-
-    @inline(__always)
-    static func formIndex(_ category: PluralCategory) -> Int {
-        switch category {
-        case .zero: 0
-        case .one: 1
-        case .two: 2
-        case .few: 3
-        case .many: 4
-        case .other: 5
-        }
     }
 }
 

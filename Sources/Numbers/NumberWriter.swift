@@ -59,7 +59,18 @@ package final class NumberWriter: Sendable {
     /// The prefix and the suffix of the writer's own pattern and symbols for each sign type (positive, positive with a
     /// sign, negative), with no approximately sign, per mille or dropped currency signs: made once, as ICU4C makes its
     /// modifiers (S2, 2026-11-24: they were made from the pattern for every number). Index: 2 × sign + (0 prefix, 1 suffix).
-    let defaultAffixes: [(text: String, startsWithCurrency: Bool, endsWithCurrency: Bool, hasCurrency: Bool, hasPercent: Bool)]
+    let defaultAffixes: [Affix]
+    /// A prefix or a suffix, with where its currency is (see `NumberPattern.affixText`).
+    @usableFromInline
+    package typealias Affix = (text: String, startsWithCurrency: Bool, endsWithCurrency: Bool, hasCurrency: Bool, hasPercent: Bool)
+
+    /// The prefix and the suffix of a pattern with some symbols for each sign type, as `defaultAffixes` has them: for a
+    /// formatter that makes the affixes of its other patterns once (compact notation).
+    package static func affixes(_ pattern: NumberPattern, _ symbols: NumberAffixSymbols) -> [Affix] {
+        [pattern.affixText(prefix: true, .positive, symbols), pattern.affixText(prefix: false, .positive, symbols),
+         pattern.affixText(prefix: true, .positiveWithSign, symbols), pattern.affixText(prefix: false, .positiveWithSign, symbols),
+         pattern.affixText(prefix: true, .negative, symbols), pattern.affixText(prefix: false, .negative, symbols)]
+    }
     /// The table of numbers and where the locale starts in it, for what only some formatters look up (the range pattern).
     package let numbers: NumbersTable
     package let localeStart: Int?
@@ -131,9 +142,7 @@ package final class NumberWriter: Sendable {
         }
         self.numbers = numbers
         localeStart = place.start
-        defaultAffixes = [pattern.affixText(prefix: true, .positive, ownAffixSymbols), pattern.affixText(prefix: false, .positive, ownAffixSymbols),
-                          pattern.affixText(prefix: true, .positiveWithSign, ownAffixSymbols), pattern.affixText(prefix: false, .positiveWithSign, ownAffixSymbols),
-                          pattern.affixText(prefix: true, .negative, ownAffixSymbols), pattern.affixText(prefix: false, .negative, ownAffixSymbols)]
+        defaultAffixes = NumberWriter.affixes(pattern, ownAffixSymbols)
     }
 
     // ------------------------------------------------------------ the pieces of a number
@@ -146,7 +155,7 @@ package final class NumberWriter: Sendable {
     @usableFromInline
     package func pieces(_ value: DecimalQuantity, pattern given: NumberPattern? = nil, affixSymbols givenSymbols: NumberAffixSymbols? = nil,
                         sign display: SignDisplay = .auto, approximately: Bool = false, perMille: Bool = false,
-                        dropCurrencySigns: Bool = false, decimalSeparatorAlways: Bool = false) -> NumberPieces {
+                        dropCurrencySigns: Bool = false, decimalSeparatorAlways: Bool = false, affixes givenAffixes: [Affix]? = nil) -> NumberPieces {
         let pattern = given ?? self.pattern
         let affixSymbols = givenSymbols ?? self.affixSymbols
         var number = "", tooManyDigits = false
@@ -181,10 +190,11 @@ package final class NumberWriter: Sendable {
         // NaN counts as a zero (Signum of ICU4C): "-NaN" with auto and always, "NaN" with except-zero.
         let sign = NumberPattern.signType(value.plusSign && display == .auto ? .always : display, negative: value.isNegative,
                                           zero: value.isZeroish && !value.isInfinite)
-        let prefix, suffix: (text: String, startsWithCurrency: Bool, endsWithCurrency: Bool, hasCurrency: Bool, hasPercent: Bool)
-        if given == nil && givenSymbols == nil && !approximately && !perMille && !dropCurrencySigns {
+        let prefix, suffix: Affix
+        // The affixes made once: the writer's own for its own pattern, or those the caller made for `given` (`affixes`).
+        if let made = given == nil ? defaultAffixes : givenAffixes, givenSymbols == nil && !approximately && !perMille && !dropCurrencySigns {
             let at = 2 * (sign == .positive ? 0 : sign == .positiveWithSign ? 1 : 2)
-            (prefix, suffix) = (defaultAffixes[at], defaultAffixes[at + 1])
+            (prefix, suffix) = (made[at], made[at + 1])
         } else {
             prefix = pattern.affixText(prefix: true, sign, approximately: approximately, perMilleReplacesPercent: perMille, dropCurrencySigns: dropCurrencySigns, affixSymbols)
             suffix = pattern.affixText(prefix: false, sign, approximately: approximately, perMilleReplacesPercent: perMille, dropCurrencySigns: dropCurrencySigns, affixSymbols)

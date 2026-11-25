@@ -67,7 +67,7 @@ struct CurrencyData: CurrencyFacts {
 
     /// The name for a plural form: of the form, or else of "other", or else the name with no number, or else the 3 letters.
     func name(_ category: PluralCategory) -> String {
-        pluralNames[PluralCategory.allCases.firstIndex(of: category) ?? 5] ?? pluralNames[5] ?? displayName ?? code
+        pluralNames[category.formIndex] ?? pluralNames[5] ?? displayName ?? code
     }
 
     /// The pattern of the name with a number for each plural form: the locale's pattern for a number and a name ("{0} {1}")
@@ -77,7 +77,7 @@ struct CurrencyData: CurrencyFacts {
     }
 
     func unitPattern(_ category: PluralCategory) -> String? {
-        unitPatterns[PluralCategory.allCases.firstIndex(of: category) ?? 5] ?? unitPatterns[5]
+        unitPatterns[category.formIndex] ?? unitPatterns[5]
     }
 
     /// The precision of the currency: its digits, or an increment (the Swiss franc in cash: 0.05).
@@ -188,7 +188,7 @@ public struct CurrencyFormatter: Sendable {
         if width == .long {
             pieces.outer = currency.namePatterns
             let category = value.isNaN || value.isInfinite ? .other : pluralRules?.category(value.pluralOperands()) ?? .other
-            pieces.outerCategory = PluralCategory.allCases.firstIndex(of: category) ?? 5
+            pieces.outerCategory = category.formIndex
         }
         return pieces
     }

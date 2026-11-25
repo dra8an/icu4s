@@ -162,11 +162,11 @@ import TestSupport
             CompactData(table: table, start: LocaleStart(table: table, kind: "numbers/compact", identifier: locale).start, system: "latn", long: long, currency: false)
         }
         let english = try #require(data("en", long: false))
-        #expect(english.patterns[3][5] == "0K" && english.patterns[5][5] == "000K" && english.multipliers[3] == -3 && english.multipliers[5] == -3 && english.largestMagnitude == 14)
+        #expect(english.texts[3][5] == "0K" && english.texts[5][5] == "000K" && english.multipliers[3] == -3 && english.multipliers[5] == -3 && english.largestMagnitude == 14)
         #expect(english.multiplier(2) == 0 && english.multiplier(30) == -12)
         // Konkani: the long pattern for "one" is the short pattern, as CLDR's "inherit" mark says.
         let konkani = try #require(data("kok", long: true))
-        #expect(konkani.patterns[3][1] == "0हज" && konkani.patterns[3][5] == "0 हजार")
+        #expect(konkani.texts[3][1] == "0हज" && konkani.texts[3][5] == "0 हजार")
         // Asturian has long patterns up to 10 to the power 8: a larger number has the pattern of that magnitude.
         #expect(try #require(data("ast", long: true)).largestMagnitude == 8)
     }

@@ -70,3 +70,19 @@ public protocol PluralOperandsConvertible {
     /// The number's operands for the plural rules.
     var pluralOperands: PluralOperands { get }
 }
+
+extension PluralCategory {
+    /// The index of the form in `allCases` (zero 0, one 1, two 2, few 3, many 4, other 5), without making that array
+    /// (S2, 2026-11-24). Emitted into the modules that use it: a package member of Core would be in every app.
+    @_alwaysEmitIntoClient
+    package var formIndex: Int {
+        switch self {
+        case .zero: 0
+        case .one: 1
+        case .two: 2
+        case .few: 3
+        case .many: 4
+        case .other: 5
+        }
+    }
+}
