@@ -211,7 +211,9 @@ public struct ComposingNormalizer: Sendable {
             // Only a character that may combine with the one before (NFC_QC=Maybe, all from U+0300; the same set for
             // NFKC) is ever the second of a composite: the others skip the search (S2, 2026-11-24; a test checks that
             // every second of the data's composites is Maybe).
-            if starter >= 0, lastClass < chClass || lastClass == 0, c >= 0x300, quickChecks.isMaybe(c),
+            // The vowels and trailing consonants of Hangul (all Maybe) by their ranges, before the search of the Maybe list.
+            if starter >= 0, lastClass < chClass || lastClass == 0, c >= 0x300,
+               (c >= 0x1161 && c <= 0x1175) || (c >= 0x11A8 && c <= 0x11C2) || quickChecks.isMaybe(c),
                let composite = compositions.composite(result[starter], c) {
                 result[starter] = composite
                 continue

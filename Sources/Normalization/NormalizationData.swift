@@ -158,9 +158,19 @@ package struct Compositions: @unchecked Sendable {
             return first + (second - 0x11A7)
         }
         if first <= 0xFFFF && second <= 0xFFFF {
-            return search(count: bmpCount, at: 8, size: 6, first, second) { at in
-                UInt32(UInt16(littleEndian: self.base.loadUnaligned(fromByteOffset: at, as: UInt16.self)))
+            // The pairs of the BMP as one key, first << 16 | second, in a binary search without branches (the
+            // compare picks the half): S2, 2026-11-24, the search with two compares per step was a quarter of NFC.
+            guard bmpCount > 0 else { return nil }
+            func u16(_ at: Int) -> UInt32 { UInt32(UInt16(littleEndian: base.loadUnaligned(fromByteOffset: at, as: UInt16.self))) }
+            func key(_ index: Int) -> UInt32 { u16(8 + 6 * index) << 16 | u16(8 + 6 * index + 2) }
+            let wanted = first << 16 | second
+            var low = 0, count = bmpCount
+            while count > 1 {
+                let half = count / 2
+                low = key(low + half) <= wanted ? low + half : low
+                count -= half
             }
+            return key(low) == wanted ? u16(8 + 6 * low + 4) : nil
         }
         return search(count: otherCount, at: 8 + 6 * bmpCount, size: 12, first, second) { at in
             UInt32(littleEndian: self.base.loadUnaligned(fromByteOffset: at, as: UInt32.self))
