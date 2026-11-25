@@ -1,0 +1,672 @@
+en	long	second	always	-10	10 seconds ago
+en	long	second	always	-2	2 seconds ago
+en	long	second	always	-1	1 second ago
+en	long	second	always	0	in 0 seconds
+en	long	second	always	1	in 1 second
+en	long	second	always	2	in 2 seconds
+en	long	second	always	10	in 10 seconds
+ar-EG	long	second	always	-10	قبل ١٠ ثوانِ
+ar-EG	long	second	always	-2	قبل ثانيتين
+ar-EG	long	second	always	-1	قبل ثانية واحدة
+ar-EG	long	second	always	0	خلال ٠ ثانية
+ar-EG	long	second	always	1	خلال ثانية واحدة
+ar-EG	long	second	always	2	خلال ثانيتين
+ar-EG	long	second	always	10	خلال ١٠ ثوانٍ
+en	long	second	auto	-10	10 seconds ago
+en	long	second	auto	-2	2 seconds ago
+en	long	second	auto	-1	1 second ago
+en	long	second	auto	0	now
+en	long	second	auto	1	in 1 second
+en	long	second	auto	2	in 2 seconds
+en	long	second	auto	10	in 10 seconds
+ar-EG	long	second	auto	-10	قبل ١٠ ثوانِ
+ar-EG	long	second	auto	-2	قبل ثانيتين
+ar-EG	long	second	auto	-1	قبل ثانية واحدة
+ar-EG	long	second	auto	0	الآن
+ar-EG	long	second	auto	1	خلال ثانية واحدة
+ar-EG	long	second	auto	2	خلال ثانيتين
+ar-EG	long	second	auto	10	خلال ١٠ ثوانٍ
+en	long	minute	always	-10	10 minutes ago
+en	long	minute	always	-2	2 minutes ago
+en	long	minute	always	-1	1 minute ago
+en	long	minute	always	0	in 0 minutes
+en	long	minute	always	1	in 1 minute
+en	long	minute	always	2	in 2 minutes
+en	long	minute	always	10	in 10 minutes
+ar-EG	long	minute	always	-10	قبل ١٠ دقائق
+ar-EG	long	minute	always	-2	قبل دقيقتين
+ar-EG	long	minute	always	-1	قبل دقيقة واحدة
+ar-EG	long	minute	always	0	خلال ٠ دقيقة
+ar-EG	long	minute	always	1	خلال دقيقة واحدة
+ar-EG	long	minute	always	2	خلال دقيقتين
+ar-EG	long	minute	always	10	خلال ١٠ دقائق
+en	long	minute	auto	-10	10 minutes ago
+en	long	minute	auto	-2	2 minutes ago
+en	long	minute	auto	-1	1 minute ago
+en	long	minute	auto	0	this minute
+en	long	minute	auto	1	in 1 minute
+en	long	minute	auto	2	in 2 minutes
+en	long	minute	auto	10	in 10 minutes
+ar-EG	long	minute	auto	-10	قبل ١٠ دقائق
+ar-EG	long	minute	auto	-2	قبل دقيقتين
+ar-EG	long	minute	auto	-1	قبل دقيقة واحدة
+ar-EG	long	minute	auto	0	هذه الدقيقة
+ar-EG	long	minute	auto	1	خلال دقيقة واحدة
+ar-EG	long	minute	auto	2	خلال دقيقتين
+ar-EG	long	minute	auto	10	خلال ١٠ دقائق
+en	long	hour	always	-10	10 hours ago
+en	long	hour	always	-2	2 hours ago
+en	long	hour	always	-1	1 hour ago
+en	long	hour	always	0	in 0 hours
+en	long	hour	always	1	in 1 hour
+en	long	hour	always	2	in 2 hours
+en	long	hour	always	10	in 10 hours
+ar-EG	long	hour	always	-10	قبل ١٠ ساعات
+ar-EG	long	hour	always	-2	قبل ساعتين
+ar-EG	long	hour	always	-1	قبل ساعة واحدة
+ar-EG	long	hour	always	0	خلال ٠ ساعة
+ar-EG	long	hour	always	1	خلال ساعة واحدة
+ar-EG	long	hour	always	2	خلال ساعتين
+ar-EG	long	hour	always	10	خلال ١٠ ساعات
+en	long	hour	auto	-10	10 hours ago
+en	long	hour	auto	-2	2 hours ago
+en	long	hour	auto	-1	1 hour ago
+en	long	hour	auto	0	this hour
+en	long	hour	auto	1	in 1 hour
+en	long	hour	auto	2	in 2 hours
+en	long	hour	auto	10	in 10 hours
+ar-EG	long	hour	auto	-10	قبل ١٠ ساعات
+ar-EG	long	hour	auto	-2	قبل ساعتين
+ar-EG	long	hour	auto	-1	قبل ساعة واحدة
+ar-EG	long	hour	auto	0	الساعة الحالية
+ar-EG	long	hour	auto	1	خلال ساعة واحدة
+ar-EG	long	hour	auto	2	خلال ساعتين
+ar-EG	long	hour	auto	10	خلال ١٠ ساعات
+en	long	day	always	-10	10 days ago
+en	long	day	always	-2	2 days ago
+en	long	day	always	-1	1 day ago
+en	long	day	always	0	in 0 days
+en	long	day	always	1	in 1 day
+en	long	day	always	2	in 2 days
+en	long	day	always	10	in 10 days
+ar-EG	long	day	always	-10	قبل ١٠ أيام
+ar-EG	long	day	always	-2	قبل يومين
+ar-EG	long	day	always	-1	قبل يوم واحد
+ar-EG	long	day	always	0	خلال ٠ يوم
+ar-EG	long	day	always	1	خلال يوم واحد
+ar-EG	long	day	always	2	خلال يومين
+ar-EG	long	day	always	10	خلال ١٠ أيام
+en	long	day	auto	-10	10 days ago
+en	long	day	auto	-2	2 days ago
+en	long	day	auto	-1	yesterday
+en	long	day	auto	0	today
+en	long	day	auto	1	tomorrow
+en	long	day	auto	2	in 2 days
+en	long	day	auto	10	in 10 days
+ar-EG	long	day	auto	-10	قبل ١٠ أيام
+ar-EG	long	day	auto	-2	أول أمس
+ar-EG	long	day	auto	-1	أمس
+ar-EG	long	day	auto	0	اليوم
+ar-EG	long	day	auto	1	غدًا
+ar-EG	long	day	auto	2	بعد الغد
+ar-EG	long	day	auto	10	خلال ١٠ أيام
+en	long	week	always	-10	10 weeks ago
+en	long	week	always	-2	2 weeks ago
+en	long	week	always	-1	1 week ago
+en	long	week	always	0	in 0 weeks
+en	long	week	always	1	in 1 week
+en	long	week	always	2	in 2 weeks
+en	long	week	always	10	in 10 weeks
+ar-EG	long	week	always	-10	قبل ١٠ أسابيع
+ar-EG	long	week	always	-2	قبل أسبوعين
+ar-EG	long	week	always	-1	قبل أسبوع واحد
+ar-EG	long	week	always	0	خلال ٠ أسبوع
+ar-EG	long	week	always	1	خلال أسبوع واحد
+ar-EG	long	week	always	2	خلال أسبوعين
+ar-EG	long	week	always	10	خلال ١٠ أسابيع
+en	long	week	auto	-10	10 weeks ago
+en	long	week	auto	-2	2 weeks ago
+en	long	week	auto	-1	last week
+en	long	week	auto	0	this week
+en	long	week	auto	1	next week
+en	long	week	auto	2	in 2 weeks
+en	long	week	auto	10	in 10 weeks
+ar-EG	long	week	auto	-10	قبل ١٠ أسابيع
+ar-EG	long	week	auto	-2	قبل أسبوعين
+ar-EG	long	week	auto	-1	الأسبوع الماضي
+ar-EG	long	week	auto	0	هذا الأسبوع
+ar-EG	long	week	auto	1	الأسبوع القادم
+ar-EG	long	week	auto	2	خلال أسبوعين
+ar-EG	long	week	auto	10	خلال ١٠ أسابيع
+en	long	month	always	-10	10 months ago
+en	long	month	always	-2	2 months ago
+en	long	month	always	-1	1 month ago
+en	long	month	always	0	in 0 months
+en	long	month	always	1	in 1 month
+en	long	month	always	2	in 2 months
+en	long	month	always	10	in 10 months
+ar-EG	long	month	always	-10	قبل ١٠ أشهر
+ar-EG	long	month	always	-2	قبل شهرين
+ar-EG	long	month	always	-1	قبل شهر واحد
+ar-EG	long	month	always	0	خلال ٠ شهر
+ar-EG	long	month	always	1	خلال شهر واحد
+ar-EG	long	month	always	2	خلال شهرين
+ar-EG	long	month	always	10	خلال ١٠ أشهر
+en	long	month	auto	-10	10 months ago
+en	long	month	auto	-2	2 months ago
+en	long	month	auto	-1	last month
+en	long	month	auto	0	this month
+en	long	month	auto	1	next month
+en	long	month	auto	2	in 2 months
+en	long	month	auto	10	in 10 months
+ar-EG	long	month	auto	-10	قبل ١٠ أشهر
+ar-EG	long	month	auto	-2	قبل شهرين
+ar-EG	long	month	auto	-1	الشهر الماضي
+ar-EG	long	month	auto	0	هذا الشهر
+ar-EG	long	month	auto	1	الشهر القادم
+ar-EG	long	month	auto	2	خلال شهرين
+ar-EG	long	month	auto	10	خلال ١٠ أشهر
+en	long	quarter	always	-10	10 quarters ago
+en	long	quarter	always	-2	2 quarters ago
+en	long	quarter	always	-1	1 quarter ago
+en	long	quarter	always	0	in 0 quarters
+en	long	quarter	always	1	in 1 quarter
+en	long	quarter	always	2	in 2 quarters
+en	long	quarter	always	10	in 10 quarters
+ar-EG	long	quarter	always	-10	قبل ١٠ أرباع سنة
+ar-EG	long	quarter	always	-2	قبل ربعي سنة
+ar-EG	long	quarter	always	-1	قبل ربع سنة واحد
+ar-EG	long	quarter	always	0	خلال ٠ ربع سنة
+ar-EG	long	quarter	always	1	خلال ربع سنة واحد
+ar-EG	long	quarter	always	2	خلال ربعي سنة
+ar-EG	long	quarter	always	10	خلال ١٠ أرباع سنة
+en	long	quarter	auto	-10	10 quarters ago
+en	long	quarter	auto	-2	2 quarters ago
+en	long	quarter	auto	-1	last quarter
+en	long	quarter	auto	0	this quarter
+en	long	quarter	auto	1	next quarter
+en	long	quarter	auto	2	in 2 quarters
+en	long	quarter	auto	10	in 10 quarters
+ar-EG	long	quarter	auto	-10	قبل ١٠ أرباع سنة
+ar-EG	long	quarter	auto	-2	قبل ربعي سنة
+ar-EG	long	quarter	auto	-1	الربع الأخير
+ar-EG	long	quarter	auto	0	هذا الربع
+ar-EG	long	quarter	auto	1	الربع القادم
+ar-EG	long	quarter	auto	2	خلال ربعي سنة
+ar-EG	long	quarter	auto	10	خلال ١٠ أرباع سنة
+en	long	year	always	-10	10 years ago
+en	long	year	always	-2	2 years ago
+en	long	year	always	-1	1 year ago
+en	long	year	always	0	in 0 years
+en	long	year	always	1	in 1 year
+en	long	year	always	2	in 2 years
+en	long	year	always	10	in 10 years
+ar-EG	long	year	always	-10	قبل ١٠ سنوات
+ar-EG	long	year	always	-2	قبل سنتين
+ar-EG	long	year	always	-1	قبل سنة واحدة
+ar-EG	long	year	always	0	خلال ٠ سنة
+ar-EG	long	year	always	1	خلال سنة واحدة
+ar-EG	long	year	always	2	خلال سنتين
+ar-EG	long	year	always	10	خلال ١٠ سنوات
+en	long	year	auto	-10	10 years ago
+en	long	year	auto	-2	2 years ago
+en	long	year	auto	-1	last year
+en	long	year	auto	0	this year
+en	long	year	auto	1	next year
+en	long	year	auto	2	in 2 years
+en	long	year	auto	10	in 10 years
+ar-EG	long	year	auto	-10	قبل ١٠ سنوات
+ar-EG	long	year	auto	-2	قبل سنتين
+ar-EG	long	year	auto	-1	السنة الماضية
+ar-EG	long	year	auto	0	السنة الحالية
+ar-EG	long	year	auto	1	السنة القادمة
+ar-EG	long	year	auto	2	خلال سنتين
+ar-EG	long	year	auto	10	خلال ١٠ سنوات
+en	short	second	always	-10	10 sec. ago
+en	short	second	always	-2	2 sec. ago
+en	short	second	always	-1	1 sec. ago
+en	short	second	always	0	in 0 sec.
+en	short	second	always	1	in 1 sec.
+en	short	second	always	2	in 2 sec.
+en	short	second	always	10	in 10 sec.
+ar-EG	short	second	always	-10	قبل ١٠ ثوانٍ
+ar-EG	short	second	always	-2	قبل ثانيتين
+ar-EG	short	second	always	-1	قبل ثانية واحدة
+ar-EG	short	second	always	0	خلال ٠ ثانية
+ar-EG	short	second	always	1	خلال ثانية واحدة
+ar-EG	short	second	always	2	خلال ثانيتين
+ar-EG	short	second	always	10	خلال ١٠ ثوانٍ
+en	short	second	auto	-10	10 sec. ago
+en	short	second	auto	-2	2 sec. ago
+en	short	second	auto	-1	1 sec. ago
+en	short	second	auto	0	now
+en	short	second	auto	1	in 1 sec.
+en	short	second	auto	2	in 2 sec.
+en	short	second	auto	10	in 10 sec.
+ar-EG	short	second	auto	-10	قبل ١٠ ثوانٍ
+ar-EG	short	second	auto	-2	قبل ثانيتين
+ar-EG	short	second	auto	-1	قبل ثانية واحدة
+ar-EG	short	second	auto	0	الآن
+ar-EG	short	second	auto	1	خلال ثانية واحدة
+ar-EG	short	second	auto	2	خلال ثانيتين
+ar-EG	short	second	auto	10	خلال ١٠ ثوانٍ
+en	short	minute	always	-10	10 min. ago
+en	short	minute	always	-2	2 min. ago
+en	short	minute	always	-1	1 min. ago
+en	short	minute	always	0	in 0 min.
+en	short	minute	always	1	in 1 min.
+en	short	minute	always	2	in 2 min.
+en	short	minute	always	10	in 10 min.
+ar-EG	short	minute	always	-10	قبل ١٠ دقائق
+ar-EG	short	minute	always	-2	قبل دقيقتين
+ar-EG	short	minute	always	-1	قبل دقيقة واحدة
+ar-EG	short	minute	always	0	خلال ٠ دقيقة
+ar-EG	short	minute	always	1	خلال دقيقة واحدة
+ar-EG	short	minute	always	2	خلال دقيقتين
+ar-EG	short	minute	always	10	خلال ١٠ دقائق
+en	short	minute	auto	-10	10 min. ago
+en	short	minute	auto	-2	2 min. ago
+en	short	minute	auto	-1	1 min. ago
+en	short	minute	auto	0	this minute
+en	short	minute	auto	1	in 1 min.
+en	short	minute	auto	2	in 2 min.
+en	short	minute	auto	10	in 10 min.
+ar-EG	short	minute	auto	-10	قبل ١٠ دقائق
+ar-EG	short	minute	auto	-2	قبل دقيقتين
+ar-EG	short	minute	auto	-1	قبل دقيقة واحدة
+ar-EG	short	minute	auto	0	هذه الدقيقة
+ar-EG	short	minute	auto	1	خلال دقيقة واحدة
+ar-EG	short	minute	auto	2	خلال دقيقتين
+ar-EG	short	minute	auto	10	خلال ١٠ دقائق
+en	short	hour	always	-10	10 hr. ago
+en	short	hour	always	-2	2 hr. ago
+en	short	hour	always	-1	1 hr. ago
+en	short	hour	always	0	in 0 hr.
+en	short	hour	always	1	in 1 hr.
+en	short	hour	always	2	in 2 hr.
+en	short	hour	always	10	in 10 hr.
+ar-EG	short	hour	always	-10	قبل ١٠ ساعات
+ar-EG	short	hour	always	-2	قبل ساعتين
+ar-EG	short	hour	always	-1	قبل ساعة واحدة
+ar-EG	short	hour	always	0	خلال ٠ ساعة
+ar-EG	short	hour	always	1	خلال ساعة واحدة
+ar-EG	short	hour	always	2	خلال ساعتين
+ar-EG	short	hour	always	10	خلال ١٠ ساعات
+en	short	hour	auto	-10	10 hr. ago
+en	short	hour	auto	-2	2 hr. ago
+en	short	hour	auto	-1	1 hr. ago
+en	short	hour	auto	0	this hour
+en	short	hour	auto	1	in 1 hr.
+en	short	hour	auto	2	in 2 hr.
+en	short	hour	auto	10	in 10 hr.
+ar-EG	short	hour	auto	-10	قبل ١٠ ساعات
+ar-EG	short	hour	auto	-2	قبل ساعتين
+ar-EG	short	hour	auto	-1	قبل ساعة واحدة
+ar-EG	short	hour	auto	0	الساعة الحالية
+ar-EG	short	hour	auto	1	خلال ساعة واحدة
+ar-EG	short	hour	auto	2	خلال ساعتين
+ar-EG	short	hour	auto	10	خلال ١٠ ساعات
+en	short	day	always	-10	10 days ago
+en	short	day	always	-2	2 days ago
+en	short	day	always	-1	1 day ago
+en	short	day	always	0	in 0 days
+en	short	day	always	1	in 1 day
+en	short	day	always	2	in 2 days
+en	short	day	always	10	in 10 days
+ar-EG	short	day	always	-10	قبل ١٠ أيام
+ar-EG	short	day	always	-2	قبل يومين
+ar-EG	short	day	always	-1	قبل يوم واحد
+ar-EG	short	day	always	0	خلال ٠ يوم
+ar-EG	short	day	always	1	خلال يوم واحد
+ar-EG	short	day	always	2	خلال يومين
+ar-EG	short	day	always	10	خلال ١٠ أيام
+en	short	day	auto	-10	10 days ago
+en	short	day	auto	-2	2 days ago
+en	short	day	auto	-1	yesterday
+en	short	day	auto	0	today
+en	short	day	auto	1	tomorrow
+en	short	day	auto	2	in 2 days
+en	short	day	auto	10	in 10 days
+ar-EG	short	day	auto	-10	قبل ١٠ أيام
+ar-EG	short	day	auto	-2	أول أمس
+ar-EG	short	day	auto	-1	أمس
+ar-EG	short	day	auto	0	اليوم
+ar-EG	short	day	auto	1	غدًا
+ar-EG	short	day	auto	2	بعد الغد
+ar-EG	short	day	auto	10	خلال ١٠ أيام
+en	short	week	always	-10	10 wk. ago
+en	short	week	always	-2	2 wk. ago
+en	short	week	always	-1	1 wk. ago
+en	short	week	always	0	in 0 wk.
+en	short	week	always	1	in 1 wk.
+en	short	week	always	2	in 2 wk.
+en	short	week	always	10	in 10 wk.
+ar-EG	short	week	always	-10	قبل ١٠ أسابيع
+ar-EG	short	week	always	-2	قبل أسبوعين
+ar-EG	short	week	always	-1	قبل أسبوع واحد
+ar-EG	short	week	always	0	خلال ٠ أسبوع
+ar-EG	short	week	always	1	خلال أسبوع واحد
+ar-EG	short	week	always	2	خلال ٢ أسبوعين
+ar-EG	short	week	always	10	خلال ١٠ أسابيع
+en	short	week	auto	-10	10 wk. ago
+en	short	week	auto	-2	2 wk. ago
+en	short	week	auto	-1	last wk.
+en	short	week	auto	0	this wk.
+en	short	week	auto	1	next wk.
+en	short	week	auto	2	in 2 wk.
+en	short	week	auto	10	in 10 wk.
+ar-EG	short	week	auto	-10	قبل ١٠ أسابيع
+ar-EG	short	week	auto	-2	قبل أسبوعين
+ar-EG	short	week	auto	-1	الأسبوع الماضي
+ar-EG	short	week	auto	0	هذا الأسبوع
+ar-EG	short	week	auto	1	الأسبوع القادم
+ar-EG	short	week	auto	2	خلال ٢ أسبوعين
+ar-EG	short	week	auto	10	خلال ١٠ أسابيع
+en	short	month	always	-10	10 mo. ago
+en	short	month	always	-2	2 mo. ago
+en	short	month	always	-1	1 mo. ago
+en	short	month	always	0	in 0 mo.
+en	short	month	always	1	in 1 mo.
+en	short	month	always	2	in 2 mo.
+en	short	month	always	10	in 10 mo.
+ar-EG	short	month	always	-10	خلال ١٠ أشهر
+ar-EG	short	month	always	-2	قبل شهرين
+ar-EG	short	month	always	-1	قبل شهر واحد
+ar-EG	short	month	always	0	خلال ٠ شهر
+ar-EG	short	month	always	1	خلال شهر واحد
+ar-EG	short	month	always	2	خلال شهرين
+ar-EG	short	month	always	10	خلال ١٠ أشهر
+en	short	month	auto	-10	10 mo. ago
+en	short	month	auto	-2	2 mo. ago
+en	short	month	auto	-1	last mo.
+en	short	month	auto	0	this mo.
+en	short	month	auto	1	next mo.
+en	short	month	auto	2	in 2 mo.
+en	short	month	auto	10	in 10 mo.
+ar-EG	short	month	auto	-10	خلال ١٠ أشهر
+ar-EG	short	month	auto	-2	قبل شهرين
+ar-EG	short	month	auto	-1	الشهر الماضي
+ar-EG	short	month	auto	0	هذا الشهر
+ar-EG	short	month	auto	1	الشهر القادم
+ar-EG	short	month	auto	2	خلال شهرين
+ar-EG	short	month	auto	10	خلال ١٠ أشهر
+en	short	quarter	always	-10	10 qtrs. ago
+en	short	quarter	always	-2	2 qtrs. ago
+en	short	quarter	always	-1	1 qtr. ago
+en	short	quarter	always	0	in 0 qtrs.
+en	short	quarter	always	1	in 1 qtr.
+en	short	quarter	always	2	in 2 qtrs.
+en	short	quarter	always	10	in 10 qtrs.
+ar-EG	short	quarter	always	-10	قبل ١٠ أرباع سنة
+ar-EG	short	quarter	always	-2	قبل ربعي سنة
+ar-EG	short	quarter	always	-1	قبل ربع سنة واحد
+ar-EG	short	quarter	always	0	خلال ٠ ربع سنة
+ar-EG	short	quarter	always	1	خلال ربع سنة واحد
+ar-EG	short	quarter	always	2	خلال ربعي سنة
+ar-EG	short	quarter	always	10	خلال ١٠ أرباع سنة
+en	short	quarter	auto	-10	10 qtrs. ago
+en	short	quarter	auto	-2	2 qtrs. ago
+en	short	quarter	auto	-1	last qtr.
+en	short	quarter	auto	0	this qtr.
+en	short	quarter	auto	1	next qtr.
+en	short	quarter	auto	2	in 2 qtrs.
+en	short	quarter	auto	10	in 10 qtrs.
+ar-EG	short	quarter	auto	-10	قبل ١٠ أرباع سنة
+ar-EG	short	quarter	auto	-2	قبل ربعي سنة
+ar-EG	short	quarter	auto	-1	الربع الأخير
+ar-EG	short	quarter	auto	0	هذا الربع
+ar-EG	short	quarter	auto	1	الربع القادم
+ar-EG	short	quarter	auto	2	خلال ربعي سنة
+ar-EG	short	quarter	auto	10	خلال ١٠ أرباع سنة
+en	short	year	always	-10	10 yr. ago
+en	short	year	always	-2	2 yr. ago
+en	short	year	always	-1	1 yr. ago
+en	short	year	always	0	in 0 yr.
+en	short	year	always	1	in 1 yr.
+en	short	year	always	2	in 2 yr.
+en	short	year	always	10	in 10 yr.
+ar-EG	short	year	always	-10	قبل ١٠ سنوات
+ar-EG	short	year	always	-2	قبل سنتين
+ar-EG	short	year	always	-1	قبل سنة واحدة
+ar-EG	short	year	always	0	خلال ٠ سنة
+ar-EG	short	year	always	1	خلال سنة واحدة
+ar-EG	short	year	always	2	خلال سنتين
+ar-EG	short	year	always	10	خلال ١٠ سنوات
+en	short	year	auto	-10	10 yr. ago
+en	short	year	auto	-2	2 yr. ago
+en	short	year	auto	-1	last yr.
+en	short	year	auto	0	this yr.
+en	short	year	auto	1	next yr.
+en	short	year	auto	2	in 2 yr.
+en	short	year	auto	10	in 10 yr.
+ar-EG	short	year	auto	-10	قبل ١٠ سنوات
+ar-EG	short	year	auto	-2	قبل سنتين
+ar-EG	short	year	auto	-1	السنة الماضية
+ar-EG	short	year	auto	0	السنة الحالية
+ar-EG	short	year	auto	1	السنة القادمة
+ar-EG	short	year	auto	2	خلال سنتين
+ar-EG	short	year	auto	10	خلال ١٠ سنوات
+en	narrow	second	always	-10	10s ago
+en	narrow	second	always	-2	2s ago
+en	narrow	second	always	-1	1s ago
+en	narrow	second	always	0	in 0s
+en	narrow	second	always	1	in 1s
+en	narrow	second	always	2	in 2s
+en	narrow	second	always	10	in 10s
+ar-EG	narrow	second	always	-10	قبل ١٠ ثوانٍ
+ar-EG	narrow	second	always	-2	قبل ثانيتين
+ar-EG	narrow	second	always	-1	قبل ثانية واحدة
+ar-EG	narrow	second	always	0	خلال ٠ ثانية
+ar-EG	narrow	second	always	1	خلال ثانية واحدة
+ar-EG	narrow	second	always	2	خلال ثانيتين
+ar-EG	narrow	second	always	10	خلال ١٠ ثوانٍ
+en	narrow	second	auto	-10	10s ago
+en	narrow	second	auto	-2	2s ago
+en	narrow	second	auto	-1	1s ago
+en	narrow	second	auto	0	now
+en	narrow	second	auto	1	in 1s
+en	narrow	second	auto	2	in 2s
+en	narrow	second	auto	10	in 10s
+ar-EG	narrow	second	auto	-10	قبل ١٠ ثوانٍ
+ar-EG	narrow	second	auto	-2	قبل ثانيتين
+ar-EG	narrow	second	auto	-1	قبل ثانية واحدة
+ar-EG	narrow	second	auto	0	الآن
+ar-EG	narrow	second	auto	1	خلال ثانية واحدة
+ar-EG	narrow	second	auto	2	خلال ثانيتين
+ar-EG	narrow	second	auto	10	خلال ١٠ ثوانٍ
+en	narrow	minute	always	-10	10m ago
+en	narrow	minute	always	-2	2m ago
+en	narrow	minute	always	-1	1m ago
+en	narrow	minute	always	0	in 0m
+en	narrow	minute	always	1	in 1m
+en	narrow	minute	always	2	in 2m
+en	narrow	minute	always	10	in 10m
+ar-EG	narrow	minute	always	-10	قبل ١٠ دقائق
+ar-EG	narrow	minute	always	-2	قبل دقيقتين
+ar-EG	narrow	minute	always	-1	قبل دقيقة واحدة
+ar-EG	narrow	minute	always	0	خلال ٠ دقيقة
+ar-EG	narrow	minute	always	1	خلال دقيقة واحدة
+ar-EG	narrow	minute	always	2	خلال دقيقتين
+ar-EG	narrow	minute	always	10	خلال ١٠ دقائق
+en	narrow	minute	auto	-10	10m ago
+en	narrow	minute	auto	-2	2m ago
+en	narrow	minute	auto	-1	1m ago
+en	narrow	minute	auto	0	this minute
+en	narrow	minute	auto	1	in 1m
+en	narrow	minute	auto	2	in 2m
+en	narrow	minute	auto	10	in 10m
+ar-EG	narrow	minute	auto	-10	قبل ١٠ دقائق
+ar-EG	narrow	minute	auto	-2	قبل دقيقتين
+ar-EG	narrow	minute	auto	-1	قبل دقيقة واحدة
+ar-EG	narrow	minute	auto	0	هذه الدقيقة
+ar-EG	narrow	minute	auto	1	خلال دقيقة واحدة
+ar-EG	narrow	minute	auto	2	خلال دقيقتين
+ar-EG	narrow	minute	auto	10	خلال ١٠ دقائق
+en	narrow	hour	always	-10	10h ago
+en	narrow	hour	always	-2	2h ago
+en	narrow	hour	always	-1	1h ago
+en	narrow	hour	always	0	in 0h
+en	narrow	hour	always	1	in 1h
+en	narrow	hour	always	2	in 2h
+en	narrow	hour	always	10	in 10h
+ar-EG	narrow	hour	always	-10	قبل ١٠ ساعات
+ar-EG	narrow	hour	always	-2	قبل ساعتين
+ar-EG	narrow	hour	always	-1	قبل ساعة واحدة
+ar-EG	narrow	hour	always	0	خلال ٠ ساعة
+ar-EG	narrow	hour	always	1	خلال ساعة واحدة
+ar-EG	narrow	hour	always	2	خلال ساعتين
+ar-EG	narrow	hour	always	10	خلال ١٠ ساعات
+en	narrow	hour	auto	-10	10h ago
+en	narrow	hour	auto	-2	2h ago
+en	narrow	hour	auto	-1	1h ago
+en	narrow	hour	auto	0	this hour
+en	narrow	hour	auto	1	in 1h
+en	narrow	hour	auto	2	in 2h
+en	narrow	hour	auto	10	in 10h
+ar-EG	narrow	hour	auto	-10	قبل ١٠ ساعات
+ar-EG	narrow	hour	auto	-2	قبل ساعتين
+ar-EG	narrow	hour	auto	-1	قبل ساعة واحدة
+ar-EG	narrow	hour	auto	0	الساعة الحالية
+ar-EG	narrow	hour	auto	1	خلال ساعة واحدة
+ar-EG	narrow	hour	auto	2	خلال ساعتين
+ar-EG	narrow	hour	auto	10	خلال ١٠ ساعات
+en	narrow	day	always	-10	10d ago
+en	narrow	day	always	-2	2d ago
+en	narrow	day	always	-1	1d ago
+en	narrow	day	always	0	in 0d
+en	narrow	day	always	1	in 1d
+en	narrow	day	always	2	in 2d
+en	narrow	day	always	10	in 10d
+ar-EG	narrow	day	always	-10	قبل ١٠ أيام
+ar-EG	narrow	day	always	-2	قبل يومين
+ar-EG	narrow	day	always	-1	قبل يوم واحد
+ar-EG	narrow	day	always	0	خلال ٠ يوم
+ar-EG	narrow	day	always	1	خلال يوم واحد
+ar-EG	narrow	day	always	2	خلال يومين
+ar-EG	narrow	day	always	10	خلال ١٠ أيام
+en	narrow	day	auto	-10	10d ago
+en	narrow	day	auto	-2	2d ago
+en	narrow	day	auto	-1	yesterday
+en	narrow	day	auto	0	today
+en	narrow	day	auto	1	tomorrow
+en	narrow	day	auto	2	in 2d
+en	narrow	day	auto	10	in 10d
+ar-EG	narrow	day	auto	-10	قبل ١٠ أيام
+ar-EG	narrow	day	auto	-2	أول أمس
+ar-EG	narrow	day	auto	-1	أمس
+ar-EG	narrow	day	auto	0	اليوم
+ar-EG	narrow	day	auto	1	غدًا
+ar-EG	narrow	day	auto	2	بعد الغد
+ar-EG	narrow	day	auto	10	خلال ١٠ أيام
+en	narrow	week	always	-10	10w ago
+en	narrow	week	always	-2	2w ago
+en	narrow	week	always	-1	1w ago
+en	narrow	week	always	0	in 0w
+en	narrow	week	always	1	in 1w
+en	narrow	week	always	2	in 2w
+en	narrow	week	always	10	in 10w
+ar-EG	narrow	week	always	-10	قبل ١٠ أسابيع
+ar-EG	narrow	week	always	-2	قبل أسبوعين
+ar-EG	narrow	week	always	-1	قبل أسبوع واحد
+ar-EG	narrow	week	always	0	خلال ٠ أسبوع
+ar-EG	narrow	week	always	1	خلال أسبوع واحد
+ar-EG	narrow	week	always	2	خلال أسبوعين
+ar-EG	narrow	week	always	10	خلال ١٠ أسابيع
+en	narrow	week	auto	-10	10w ago
+en	narrow	week	auto	-2	2w ago
+en	narrow	week	auto	-1	last wk.
+en	narrow	week	auto	0	this wk.
+en	narrow	week	auto	1	next wk.
+en	narrow	week	auto	2	in 2w
+en	narrow	week	auto	10	in 10w
+ar-EG	narrow	week	auto	-10	قبل ١٠ أسابيع
+ar-EG	narrow	week	auto	-2	قبل أسبوعين
+ar-EG	narrow	week	auto	-1	الأسبوع الماضي
+ar-EG	narrow	week	auto	0	هذا الأسبوع
+ar-EG	narrow	week	auto	1	الأسبوع القادم
+ar-EG	narrow	week	auto	2	خلال أسبوعين
+ar-EG	narrow	week	auto	10	خلال ١٠ أسابيع
+en	narrow	month	always	-10	10mo ago
+en	narrow	month	always	-2	2mo ago
+en	narrow	month	always	-1	1mo ago
+en	narrow	month	always	0	in 0mo
+en	narrow	month	always	1	in 1mo
+en	narrow	month	always	2	in 2mo
+en	narrow	month	always	10	in 10mo
+ar-EG	narrow	month	always	-10	قبل ١٠ أشهر
+ar-EG	narrow	month	always	-2	قبل شهرين
+ar-EG	narrow	month	always	-1	قبل شهر واحد
+ar-EG	narrow	month	always	0	خلال ٠ شهر
+ar-EG	narrow	month	always	1	خلال شهر واحد
+ar-EG	narrow	month	always	2	خلال شهرين
+ar-EG	narrow	month	always	10	خلال ١٠ أشهر
+en	narrow	month	auto	-10	10mo ago
+en	narrow	month	auto	-2	2mo ago
+en	narrow	month	auto	-1	last mo.
+en	narrow	month	auto	0	this mo.
+en	narrow	month	auto	1	next mo.
+en	narrow	month	auto	2	in 2mo
+en	narrow	month	auto	10	in 10mo
+ar-EG	narrow	month	auto	-10	قبل ١٠ أشهر
+ar-EG	narrow	month	auto	-2	قبل شهرين
+ar-EG	narrow	month	auto	-1	الشهر الماضي
+ar-EG	narrow	month	auto	0	هذا الشهر
+ar-EG	narrow	month	auto	1	الشهر القادم
+ar-EG	narrow	month	auto	2	خلال شهرين
+ar-EG	narrow	month	auto	10	خلال ١٠ أشهر
+en	narrow	quarter	always	-10	10q ago
+en	narrow	quarter	always	-2	2q ago
+en	narrow	quarter	always	-1	1q ago
+en	narrow	quarter	always	0	in 0q
+en	narrow	quarter	always	1	in 1q
+en	narrow	quarter	always	2	in 2q
+en	narrow	quarter	always	10	in 10q
+ar-EG	narrow	quarter	always	-10	قبل ١٠ أرباع سنة
+ar-EG	narrow	quarter	always	-2	قبل ربعي سنة
+ar-EG	narrow	quarter	always	-1	قبل ربع سنة واحد
+ar-EG	narrow	quarter	always	0	خلال ٠ ربع سنة
+ar-EG	narrow	quarter	always	1	خلال ربع سنة واحد
+ar-EG	narrow	quarter	always	2	خلال ربعي سنة
+ar-EG	narrow	quarter	always	10	خلال ١٠ أرباع سنة
+en	narrow	quarter	auto	-10	10q ago
+en	narrow	quarter	auto	-2	2q ago
+en	narrow	quarter	auto	-1	last qtr.
+en	narrow	quarter	auto	0	this qtr.
+en	narrow	quarter	auto	1	next qtr.
+en	narrow	quarter	auto	2	in 2q
+en	narrow	quarter	auto	10	in 10q
+ar-EG	narrow	quarter	auto	-10	قبل ١٠ أرباع سنة
+ar-EG	narrow	quarter	auto	-2	قبل ربعي سنة
+ar-EG	narrow	quarter	auto	-1	الربع الأخير
+ar-EG	narrow	quarter	auto	0	هذا الربع
+ar-EG	narrow	quarter	auto	1	الربع القادم
+ar-EG	narrow	quarter	auto	2	خلال ربعي سنة
+ar-EG	narrow	quarter	auto	10	خلال ١٠ أرباع سنة
+en	narrow	year	always	-10	10y ago
+en	narrow	year	always	-2	2y ago
+en	narrow	year	always	-1	1y ago
+en	narrow	year	always	0	in 0y
+en	narrow	year	always	1	in 1y
+en	narrow	year	always	2	in 2y
+en	narrow	year	always	10	in 10y
+ar-EG	narrow	year	always	-10	قبل ١٠ سنوات
+ar-EG	narrow	year	always	-2	قبل سنتين
+ar-EG	narrow	year	always	-1	قبل سنة واحدة
+ar-EG	narrow	year	always	0	خلال ٠ سنة
+ar-EG	narrow	year	always	1	خلال سنة واحدة
+ar-EG	narrow	year	always	2	خلال سنتين
+ar-EG	narrow	year	always	10	خلال ١٠ سنوات
+en	narrow	year	auto	-10	10y ago
+en	narrow	year	auto	-2	2y ago
+en	narrow	year	auto	-1	last yr.
+en	narrow	year	auto	0	this yr.
+en	narrow	year	auto	1	next yr.
+en	narrow	year	auto	2	in 2y
+en	narrow	year	auto	10	in 10y
+ar-EG	narrow	year	auto	-10	قبل ١٠ سنوات
+ar-EG	narrow	year	auto	-2	قبل سنتين
+ar-EG	narrow	year	auto	-1	السنة الماضية
+ar-EG	narrow	year	auto	0	السنة الحالية
+ar-EG	narrow	year	auto	1	السنة القادمة
+ar-EG	narrow	year	auto	2	خلال سنتين
+ar-EG	narrow	year	auto	10	خلال ١٠ سنوات
