@@ -1,5 +1,5 @@
-"""Writes Tests/Golden/icu4x-plurals.tsv: ICU4X's plural fixtures (components/plurals/tests/fixtures: operands.json and
-rules.json), for Tests/PortedTests/ICU4XPluralTests.swift.
+"""Writes Tests/Golden/icu4x-plurals.tsv: ICU4X's plural fixtures (components/plurals/tests/fixtures: operands.json,
+rules.json and categories.json), for Tests/PortedTests/ICU4XPluralTests.swift.
     python3 -I -B Verification/icu4x_plural_cases.py [<icu4x checkout>] > Tests/Golden/icu4x-plurals.tsv
 Lines: "operands", the number in decimal notation (the "from_test" cases as from × 10^pow10, their digits kept), and ICU4X's
 i, v, w, f, t ("" for c where the case has none); "rule", the rule, the operands as "i=1,f=2" or a number in decimal
@@ -31,5 +31,7 @@ def main():
         value = ",".join("%s=%s" % kv for kv in value.items()) if isinstance(value, dict) else str(value)
         output = case["output"]
         print("\t".join(["rule", case["rule"], value, "true" if output is True else "false" if output is False else str(output)]))
+    for case in json.load(open(os.path.join(folder, "categories.json"), encoding="utf-8")):
+        print("\t".join(["categories", case["langid"], case["plural_type"].lower(), " ".join(case["categories"])]))
 
 main()

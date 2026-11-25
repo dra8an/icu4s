@@ -60,3 +60,11 @@ rule	n % 10 = 1 and n % 100 != 11, 71, 91	91	false
 rule	n % 0 = 1	1	false
 rule	c = 0 and i != 0 and i % 1000000 = 0 and v = 0 or c != 0..5 @integer 1000000, 1e6, 2e6, 3e6, 4e6, 5e6, 6e6, … @decimal 1.0000001e6, 1.1e6, 2.0000001e6, 2.1e6, 3.0000001e6, 3.1e6, …	1	false
 rule	e = 0 and i != 0 and i % 1000000 = 0 and v = 0 or e != 0..5 @integer 1000000, 1e6, 2e6, 3e6, 4e6, 5e6, 6e6, … @decimal 1.0000001e6, 1.1e6, 2.0000001e6, 2.1e6, 3.0000001e6, 3.1e6, …	1	false
+categories	ar	cardinal	zero one two few many other
+categories	ar	ordinal	other
+categories	en	cardinal	one other
+categories	en	ordinal	one two few other
+categories	fr	cardinal	one many other
+categories	fr	ordinal	one other
+categories	ja	cardinal	other
+categories	ja	ordinal	other

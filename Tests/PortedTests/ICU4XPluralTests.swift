@@ -1,5 +1,5 @@
-// ICU4X's plural fixtures (components/plurals/tests/fixtures: operands.json and rules.json, ICU4X at d39c574): the
-// operands of numbers in decimal notation, and rules on operands. The cases are in Tests/Golden/icu4x-plurals.tsv
+// ICU4X's plural fixtures (components/plurals/tests/fixtures: operands.json, rules.json and categories.json, ICU4X at
+// d39c574): the operands of numbers in decimal notation, rules on operands, and the categories of locales. The cases are in Tests/Golden/icu4x-plurals.tsv
 // (Verification/icu4x_plural_cases.py).
 
 import Testing
@@ -66,5 +66,16 @@ private let operandDifferences: [String: [String]] = [
             if applies != expected { wrong.append("\(f[1]) with \(f[2]): \(applies) | ICU4X \(f[3])") }
         }
         #expect(wrong.isEmpty, "\(wrong.prefix(5))")
+    }
+
+    /// The categories of a locale's cardinal and ordinal rules, in CLDR's order with "other" last.
+    @Test func categories() {
+        var count = 0
+        for f in cases where f[0] == "categories" {
+            let rules = full.pluralRules.rules(f[2] == "ordinal" ? .ordinal : .cardinal, inLocaleIdentifier: f[1])
+            #expect(rules.categories.map(\.rawValue).joined(separator: " ") == f[3], "\(f[1]) \(f[2])")
+            count += 1
+        }
+        #expect(count == 8)
     }
 }
