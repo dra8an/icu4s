@@ -1,0 +1,400 @@
+Afar
+Abkhazian
+Acehnese
+Acoli
+Adangme
+Adyghe
+Avestan
+Tunisian Arabic
+Afrikaans
+Afrihili
+Aghem
+Ainu
+Akan
+Akkadian
+Alabama
+Aleut
+Gheg Albanian
+Southern Altai
+Amharic
+Aragonese
+Old English
+Obolo
+Angika
+Western Apache
+Arabic
+Modern Standard Arabic
+Aramaic
+Mapuche
+Araona
+Arapaho
+Algerian Arabic
+Najdi Arabic
+Arabic, Najdi
+Arawak
+Moroccan Arabic
+Egyptian Arabic
+Assamese
+Asu
+American Sign Language
+Asturian
+Atikamekw
+Avaric
+Kotava
+Awadhi
+Aymara
+Azerbaijani
+Azeri
+Bashkir
+Baluchi
+Balinese
+Bavarian
+Basaa
+Bamun
+Batak Toba
+Ghomala
+Belarusian
+Beja
+Bemba
+Betawi
+Bena
+Bafut
+Badaga
+Bulgarian
+Haryanvi
+Western Balochi
+Bhojpuri
+Bislama
+Bikol
+Bini
+Banjar
+Kom
+Siksiká
+Anii
+Tai Dam
+Bambara
+Bangla
+Tibetan
+Bishnupriya
+Bakhtiari
+Luri Bakhtiari
+Breton
+Braj
+Brahui
+Bodo
+Bosnian
+Akoose
+Buriat
+Buginese
+Bulu
+Blin
+Medumba
+Catalan
+Caddo
+Carib
+Cayuga
+Atsam
+Chakma
+Chechen
+Cebuano
+Chiga
+Chamorro
+Chibcha
+Chagatai
+Chuukese
+Mari
+Chinook Jargon
+Choctaw
+Chipewyan
+Cherokee
+Cheyenne
+Chickasaw
+Central Kurdish
+Kurdish
+Central
+Kurdish, Central
+Kurdish, Sorani
+Chilcotin
+Corsican
+Coptic
+Capiznon
+Cree
+Woods Cree
+Michif
+Crimean Tatar
+Southern East Cree
+Plains Cree
+Northern East Cree
+Moose Cree
+Carolina Algonquian
+Seselwa Creole French
+Czech
+Kashubian
+Swampy Cree
+Church Slavic
+Chuvash
+Welsh
+Danish
+Dakota
+Dargwa
+Taita
+German
+Austrian German
+Swiss High German
+Delaware
+Slave
+Dogrib
+Dinka
+Zarma
+Dogri
+Lower Sorbian
+Central Dusun
+Duala
+Middle Dutch
+Divehi
+Jola-Fonyi
+Dyula
+Dzongkha
+Dazaga
+Embu
+Ewe
+Efik
+Emilian
+Ancient Egyptian
+Ekajuk
+Greek
+Elamite
+English
+Australian English
+Canadian English
+British English
+UK English
+American English
+US English
+Middle English
+Esperanto
+Spanish
+Latin American Spanish
+European Spanish
+Mexican Spanish
+Central Yupik
+Estonian
+Basque
+Ewondo
+Extremaduran
+Persian
+Dari
+Fang
+Fanti
+Fula
+Finnish
+Filipino
+Tornedalen Finnish
+Fijian
+Faroese
+Fon
+French
+Canadian French
+Swiss French
+Cajun French
+Middle French
+Old French
+Arpitan
+Northern Frisian
+Eastern Frisian
+Friulian
+Western Frisian
+Irish
+Ga
+Gagauz
+Gan Chinese
+Gayo
+Gbaya
+Zoroastrian Dari
+Scottish Gaelic
+Geez
+Gilbertese
+Galician
+Gilaki
+Middle High German
+Guarani
+Old High German
+Gondi
+Gorontalo
+Gothic
+Grebo
+Ancient Greek
+Swiss German
+Gujarati
+Wayuu
+Frafra
+Gusii
+Manx
+Gwichʼin
+Hausa
+Haida
+Hakka Chinese
+Hawaiian
+Southern Haida
+Hebrew
+Hindi
+Hindi (Latin)
+Hinglish
+Fiji Hindi
+Hiligaynon
+Hittite
+Hmong
+Hmong Njua
+Hiri Motu
+Croatian
+Upper Sorbian
+Xiang Chinese
+Haitian Creole
+Hungarian
+Hupa
+Halkomelem
+Armenian
+Herero
+Interlingua
+Iban
+Ibibio
+Indonesian
+Interlingue
+Igbo
+Sichuan Yi
+Inupiaq
+Western Canadian Inuktitut
+Iloko
+Ingush
+Ido
+Icelandic
+Italian
+Inuktitut
+Ingrian
+Japanese
+Jamaican Creole English
+Lojban
+Ngomba
+Machame
+Judeo-Persian
+Judeo-Arabic
+Jutish
+Javanese
+Georgian
+Kara-Kalpak
+Kabyle
+Kachin
+Jju
+Kamba
+Kawi
+Kabardian
+Kanembu
+Tyap
+Makonde
+Kabuverdianu
+Qʼeqchiʼ
+Kenyang
+Koro
+Kongo
+Kaingang
+Khasi
+Khotanese
+Koyra Chiini
+Khowar
+Kikuyu
+Kirmanjki
+Kuanyama
+Kazakh
+Kako
+Kalaallisut
+Kalenjin
+Khmer
+Kimbundu
+Kannada
+Korean
+Komi-Permyak
+Konkani
+Kosraean
+Kpelle
+Kanuri
+Karachay-Balkar
+Krio
+Kinaray-a
+Karelian
+Kurukh
+Kashmiri
+Shambala
+Bafia
+Colognian
+Kurmanji
+Kumyk
+Kutenai
+Komi
+Cornish
+Kwakʼwala
+Kuvi
+Kyrgyz
+Kirghiz
+Latin
+Ladino
+Langi
+Western Panjabi
+Lamba
+Luxembourgish
+Lezghian
+Lingua Franca Nova
+Ganda
+Limburgish
+Ligurian
+Lillooet
+Livonian
+Lakota
+Ladin
+Lombard
+Lingala
+Lao
+Mongo
+Louisiana Creole
+Lozi
+Northern Luri
+Saamia
+Lithuanian
+Latgalian
+Luba-Katanga
+Luba-Lulua
+Luiseno
+Lunda
+Luo
+Mizo
+Luyia
+Latvian
+Literary Chinese
+Laz
+Madurese
+Mafa
+Magahi
+Maithili
+Makasar
+Mandingo
+Masai
+Maba
+Moksha
+Mandar
+Mende
+Meru
+Morisyen
+Malagasy
+Middle Irish
+Makhuwa-Meetto
+Metaʼ
+Marshallese
+Māori
+Mi'kmaw
+Mandaic
+Minangkabau
+Macedonian
+Malayalam
+Mongolian
+Manchu
+Manipuri
+Innu-aimun

@@ -1,0 +1,5 @@
+# Tests/Benchmark/run.sh builds these: the build folder, the data the data tool writes (the header stays).
+.build/
+Sources/BenchmarkData/*.c
+icu-data.manifest.json
+Package.resolved
