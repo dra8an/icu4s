@@ -348,3 +348,97 @@ private func ruleError(_ text: String) -> TransliterationError? {
         expect("{q} ([a-d])+ > '(' $1 ')';", "ddqcba", "dd(a)cba")
     }
 }
+
+@Suite struct TransliteratorTestMore4 {
+    @Test func TestLocaleInstantiation() throws {
+        expect(try id("ru_RU-Latin"), "\u{430}", "a")
+        expect(try id("en-el"), "a", "\u{3B1}")
+    }
+
+    @Test func TestLocaleResource() throws {
+        for (identifier, source, expected) in [("Latin-el", "b", "\u{3BC}\u{3C0}"), ("Latin-Greek", "b", "\u{3B2}"), ("Greek-Latin/UNGEGN", "\u{3B2}", "v"),
+                                               ("el-Latin", "\u{3B2}", "v"), ("Greek-Latin", "\u{3B2}", "b")] {
+            expect(try id(identifier), source, expected)
+        }
+    }
+
+    /// The error of "d << b" on the third line is in that rule; a rule masked by an earlier one ("a>x" before "ab>y") is
+    /// an error (U_RULE_MASK_ERROR).
+    @Test func TestParseError() {
+        let text = "a > b;\n# more stuff\nd << b;"
+        let error = ruleError(text)
+        #expect(error != nil)
+        if let index = error?.index { #expect(index >= text.range(of: "d << b")!.lowerBound, "\(text[index...])") }
+        #expect(ruleError("a>x;\n# more stuff\nab>y;") != nil)
+    }
+
+    @Test func TestEscape() throws {
+        expect(try id("Hex-Any"), "\\x{40}\\U00000031&#x32;&#81;", "@12Q")
+        expect(try id("Any-Hex/C"), "A\u{10BEEF}\u{FEED}", "\\u0041\\U0010BEEF\\uFEED")
+        expect(try id("Any-Hex/Java"), "A\u{10BEEF}\u{FEED}", "\\u0041\\uDBEF\\uDEEF\\uFEED")
+        expect(try id("Any-Hex/Perl"), "A\u{10BEEF}\u{FEED}", "\\x{41}\\x{10BEEF}\\x{FEED}")
+    }
+
+    /// A back-reference without a segment is an error (and &hex/unicode and &name, which the second rules use).
+    @Test func TestInvalidBackRef() {
+        #expect(ruleError(". > $1;") != nil)
+        #expect(ruleError("(.) <> &hex/unicode($1) &name($1); . > $1; [{}] >\u{20};") != nil)
+    }
+
+    @Test func TestMulticharStringSet() {
+        expect("       [{aa}]       > x;         a          > y;       [b{bc}]      > z;[{gd}] { e          > q;         e } [{fg}] > r;",
+               "a aa ab bc d gd de gde gdefg ddefg", "y x yz z d gd de gdq gdqfg ddrfg")
+        expect("    [a {ab} {abc}]    > x;           b          > y;           c          > z; q [t {st} {rst}] { e > p;",
+               "a ab abc qte qste qrste", "x x x qtp qstp qrstp")
+    }
+
+    @Test func TestAnyX() throws {
+        expect(try id("Any-Latin"), "greek:\u{3B1}\u{3B2}\u{3BA}\u{391}\u{392}\u{39A} hiragana:\u{3042}\u{3076}\u{304F} cyrillic:\u{430}\u{431}\u{446}",
+               "greek:abkABK hiragana:abuku cyrillic:abc")
+    }
+}
+
+@Suite struct TransliteratorTestMore5 {
+    /// Devanagari-Gurmukhi of U+0902 after each vowel (tippi U+0A02) and after each consonant (bindi U+0A70).
+    @Test func TestGurmukhiDevanagari() throws {
+        let t = try id("Devanagari-Gurmukhi")
+        let vowels = Array(0x905...0x90A) + [0x90F, 0x910, 0x913, 0x914] + Array(0x93E...0x942) + [0x947, 0x948, 0x94B, 0x94C, 0x94D]
+        for c in vowels {
+            expect(t, String(Unicode.Scalar(UInt32(c))!) + "\u{902}", String(Unicode.Scalar(UInt32(c + 0x100))!) + "\u{A02}")
+        }
+        for c in Array(0x915...0x928) + Array(0x92A...0x930) {
+            expect(t, String(Unicode.Scalar(UInt32(c))!) + "\u{902}", String(Unicode.Scalar(UInt32(c + 0x100))!) + "\u{A70}")
+        }
+    }
+
+    @Test func TestHalfwidthFullwidth() throws {
+        let h = "\u{FFE9}\u{FFEA}\u{FFEB}\u{FFEC}\u{61}\u{FF71}\u{AF}\u{20}", f = "\u{2190}\u{2191}\u{2192}\u{2193}\u{FF41}\u{30A2}\u{FFE3}\u{3000}"
+        expect(try id("Halfwidth-Fullwidth"), h, f)
+        expect(try id("Fullwidth-Halfwidth"), f, h)
+    }
+
+    /// The arrows U+2192, U+2190, U+2194 in rules. (The second case, U+2206 as "&" with &Name, needs the character
+    /// names in rules: not built.)
+    @Test func TestAlternateSyntax() {
+        expect("a \u{2192} x; b \u{2190} y; c \u{2194} z", "abc", "xbz")
+    }
+
+    /// Rule sets with :: blocks (BEGIN_END_TEST_CASES), and the last one in reverse.
+    @Test func TestBeginEnd() throws {
+        let cases: [(String, String, String)] = [
+        ("abc > xy;aba > z;", "abc ababc aba", "xy zbc z"),
+        ("abc > xy;::Null;aba > z;", "abc ababc aba", "xy abxy z"),
+        ("::Upper;ABC > xy;AB > x;C > z;::Upper;XYZ > p;XY > q;Z > r;::Upper;", "abccabaacababcbc", "PXAARXQBR"),
+        ("$ws = [[:Separator:][\\u0009-\\u000C]$];$delim = [\\-$ws];$ws $delim* > ' ';'-' $delim* > '-';", "e   e - e---e-  e", "e e e-e-e"),
+        ("::Null;$ws = [[:Separator:][\\u0009-\\u000C]$];$delim = [\\-$ws];$ws $delim* > ' ';'-' $delim* > '-';", "e   e - e---e-  e", "e e e-e-e"),
+        ("$ws = [[:Separator:][\\u0009-\\u000C]$];$delim = [\\-$ws];$ws $delim* > ' ';'-' $delim* > '-';::Null;", "e   e - e---e-  e", "e e e-e-e"),
+        ("$ws = [[:Separator:][\\u0009-\\u000C]$];$delim = [\\-$ws];::Null;$ws $delim* > ' ';'-' $delim* > '-';", "e   e - e---e-  e", "e e e-e-e"),
+        ("$ws = [[:Separator:][\\u0009-\\u000C]$];$delim = [\\-$ws];$ab = [ab];::Null;$ws $delim* > ' ';'-' $delim* > '-';::Null;$ab { ' ' } $ab > '-';c { ' ' > ;::Null;'a-a' > a\\%|a;", "e   e - e---e-  e", "e e e-e-e"),
+        ("$ws = [[:Separator:][\\u0009-\\u000C]$];$delim = [\\-$ws];$ab = [ab];::Null;$ws $delim* > ' ';'-' $delim* > '-';::Null;$ab { ' ' } $ab > '-';c { ' ' > ;::Null;'a-a' > a\\%|a;", "a    a    a    a", "a%a%a%a"),
+        ("$ws = [[:Separator:][\\u0009-\\u000C]$];$delim = [\\-$ws];$ab = [ab];::Null;$ws $delim* > ' ';'-' $delim* > '-';::Null;$ab { ' ' } $ab > '-';c { ' ' > ;::Null;'a-a' > a\\%|a;", "a a-b c b a", "a%a-b cb-a"),
+        ("::[abc];abc > xy;::Null;aba > yz;::Upper;", "abc xy ababc xyz aba", "XY xy ABXY xyz YZ"),
+        ("::[abc];abc <> xy;::Null;aba <> yz;::Upper(Lower);::([XYZ]);", "abc xy ababc xyz aba", "XY xy ABXY xyz YZ")]
+        for (ruleText, source, expected) in cases { expect(ruleText, source, expected) }
+        expect(try rules(cases[11].0, .reverse), "xy XY XYZ yz YZ", "xy abc xaba yz aba")
+    }
+}
