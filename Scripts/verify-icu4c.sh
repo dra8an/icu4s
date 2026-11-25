@@ -854,6 +854,12 @@ echo "== idna: $(wc -l < $W/idna-inputs.txt | tr -d ' ') texts (the sources of I
 $VERIFY idna < $W/idna-inputs.txt > $W/idna-swift.txt
 icu $W/icu_idna < $W/idna-inputs.txt > $W/idna-icu.txt
 python3 -I -B Verification/compare_exact.py $W/idna-swift.txt $W/idna-icu.txt --inputs $W/idna-inputs.txt --show 12
+# Random domain names (Verification/idna_monkey_inputs.py): bidi, deviations, contextual rules, Punycode, separators.
+python3 -I -B Verification/idna_monkey_inputs.py 8000 > Verification/idna-monkey-inputs.txt
+echo "== idna monkey: $(wc -l < Verification/idna-monkey-inputs.txt | tr -d ' ') random names (Verification/idna_monkey_inputs.py), 4 functions, 5 sets of options =="
+$VERIFY idna < Verification/idna-monkey-inputs.txt > $W/idna-monkey-swift.txt
+icu $W/icu_idna < Verification/idna-monkey-inputs.txt > $W/idna-monkey-icu.txt
+python3 -I -B Verification/compare_exact.py $W/idna-monkey-swift.txt $W/idna-monkey-icu.txt --inputs Verification/idna-monkey-inputs.txt --show 12
 } | tee Verification/results/idna.txt
 }
 

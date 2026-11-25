@@ -1,2 +1,4 @@
 == idna: 6394 texts (the sources of IdnaTestV2.txt), 4 functions, 5 sets of options ==
 compared: 127880 lines. The same: 127880. Different: 0
+== idna monkey: 7694 random names (Verification/idna_monkey_inputs.py), 4 functions, 5 sets of options ==
+compared: 153880 lines. The same: 153880. Different: 0
