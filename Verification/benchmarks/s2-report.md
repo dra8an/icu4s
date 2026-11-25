@@ -208,6 +208,10 @@ the day steps of a zone with daylight saving (a walk over the transitions that g
 The city of a zone without a name in the locale ("Los_Angeles" → "Los Angeles", two splits and a join): from its
 bytes, location 586 → 483 ns for +600 bytes (`app-size-s2-zone-city-after.txt`); a form that splits only names with
 "_" was larger and slower (`-after2.txt`). Neither kept.
+The day steps of a zone with daylight saving under its final rules (current dates) by weeks, then by days in the
+week of the change (the same day: the final rules' changes are months apart): generic names of all zones at 2024–2025
+dates 1.21 → 1.00 s for 255,600 texts, the same output, for +568 bytes (`app-size-s2-zone-weeks-after.txt`). Not kept,
+as the city above (size first).
 Bidi (2.6–2.7×): about 15 allocations a call (43% of the time with reference counting), where ICU4C reuses one
 UBiDi object; the resolver returns an immutable, Sendable result, so reusing buffers would be a change of the API
 (a question for the user).
