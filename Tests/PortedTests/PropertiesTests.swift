@@ -550,4 +550,23 @@ private func propertyPattern(_ text: String) -> UnicodeSet { try! UnicodeSet(pat
             if let value { #expect(abs((numbers.value(c) ?? .nan) - value) < 0.000001, "\(String(c, radix: 16))") } else { #expect(numbers.value(c) == nil, "\(String(c, radix: 16))") }
         }
     }
+    /// uscript_getCode of script names: short names, long names in any case, the bounds, bogus names and names that are
+    /// also language tags. (The locales of ICU4C's test, which give a locale's likely script, have no counterpart here.)
+    @Test func TestUScriptCodeAPI() {
+        let cases: [(String, Script?)] = [
+            ("Hani", .han), ("Hang", .hangul), ("Hebr", .hebrew), ("Hira", .hiragana), ("Knda", .kannada), ("Kana", .katakana), ("Khmr", .khmer),
+            ("Lao", .lao), ("Latn", .latin), ("Mlym", .malayalam), ("Mong", .mongolian),
+            ("CYRILLIC", .cyrillic), ("DESERET", .deseret), ("DEVANAGARI", .devanagari), ("ETHIOPIC", .ethiopic), ("GEORGIAN", .georgian),
+            ("GOTHIC", .gothic), ("GREEK", .greek), ("GUJARATI", .gujarati), ("COMMON", .common), ("INHERITED", .inherited),
+            ("malayalam", .malayalam), ("mongolian", .mongolian), ("myanmar", .myanmar), ("ogham", .ogham), ("old-italic", .oldItalic),
+            ("oriya", .oriya), ("runic", .runic), ("sinhala", .sinhala), ("syriac", .syriac), ("tamil", .tamil),
+            ("telugu", .telugu), ("thaana", .thaana), ("thai", .thai), ("tibetan", .tibetan),
+            ("tagb", .tagbanwa), ("arabic", .arabic),
+            ("asfdasd", nil), ("5464", nil), ("12235", nil),
+            ("zyyy", .common), ("YI", .yi),
+            ("han", .han), ("mro", .mro), ("nko", .nko), ("old-hungarian", .oldHungarian), ("new-tai-lue", .newTaiLue)]
+        for (name, expected) in cases {
+            #expect(names.value(named: name, of: .script).flatMap { Script(rawValue: Int32($0)) } == expected, "\(name)")
+        }
+    }
 }
