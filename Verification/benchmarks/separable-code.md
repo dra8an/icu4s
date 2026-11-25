@@ -135,6 +135,44 @@ The same arithmetic exists several times, from different sources:
   gives another day for some months"). The Islamic astronomical engine in `CalendarComplex` is not the one that
   formatting uses.
 
-### Can the Gregorian family stand alone?
+### Can the Gregorian family stand alone? Yes: tried in a copy, it builds and saves 52 KB
 
-(Measurements of the `plaindate` and `date` cases follow below when the build is done.)
+**Why it matters.** A Gregorian-only app (`plaindate`: a date and one month added) ships 47.6 KB of calendar-engine
+code, and only 2.3 KB of it counts as never called: Chinese 12.1 KB, fixed-month 10.7, Hebrew 7.3, astronomy 7.0 are
+kept because each calendar is a public type conforming to `CalendarProtocol` (root 2 above). Nothing inside the module
+can drop them; only a module the app does not link.
+
+**The attempt** (in a copy of the repository under /tmp, 2026-11-24; the project was not changed): a second module
+`CalendarOther` with the Chinese, fixed-month and Hebrew families, the astronomy and `_CalendarUtility`;
+`CalendarComplex` keeps the Gregorian family, the eras, `_CalendarGregorian` and the shims; `Calendars` (formatting of
+the other calendars) depends on both; `Dates` re-exports `CalendarComplex` only. What it took:
+
+- 4 access words: `Calendar`, `Calendar.Identifier`, `Calendar.SearchDirection` and `GregorianCalendarError` in the
+  hand-written `Upstream/Shims.swift` become `package`, and the wrapper `final class _CalendarGregorian` (written by
+  `Scripts/sync-calendars.py`, not the copied text) becomes `package`; its `isLeapYear` already was.
+- 3 import lines at the top of each moved `Upstream/` file (the script would write them, as it writes the header).
+- No line of the copied swift-foundation code changed, nothing copied, no logic touched.
+
+Result: the whole library builds; only the tests that use `Hebrew()` and the others through `Dates` need the new import.
+
+| The Gregorian-only app (same source, same data, clean release, stripped) | File | Content | Code |
+|---|---:|---:|---:|
+| today | 283,840 | 208,002 | 151.4 KB |
+| with the split | 223,952 | 155,782 | 114.7 KB |
+| saved | **59,888 (21%)** | **52,220 (25%)** | 36.7 KB |
+
+The calendar engines in that app: 48.3 KB today, 11.7 KB with the split.
+
+**What the user's concern is, and what it is not.** The overlap is real (the Gregorian days computed in 4 places, 2
+astronomies, neither complete for every use), and it is a reason to reconcile that code some day; but it does not
+block this split, because the dependencies run one way only (the other families use 2 Gregorian helpers and the shims;
+the Gregorian family uses nothing of theirs). A finer split is harder: the fixed-month calendars (Indian, Persian) use
+the astronomy file's 2 Gregorian helpers, so Chinese and fixed-month stay together unless those helpers move; Hebrew
+alone needs only `_CalendarUtility` and could be a third module.
+
+**Proposal (for the user, a visible change):** `Dates` (and so `PlainDate`, `Gregorian`, `Iso`, `Buddhist`, `Roc`,
+`Japanese`) without the other engines, and a product for the others (for example `OtherCalendars`: `Hebrew`,
+`ChineseCalendar`, `Coptic`, `Persian`, `Indian`, the Islamic calendars), which an app that names them adds; the
+formatting product `Calendars` depends on it. `Scripts/sync-calendars.py` writes the moved files to the new folder with
+their imports. After that the open part of question 24c can be done without cost: `DateTimeFormats` can depend on the
+small `CalendarComplex`, so `ZonedDateTime` gets the Gregorian default too.

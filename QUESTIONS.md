@@ -17,6 +17,15 @@ The user: "Lets go through last night work and check your decisions and open que
 5. **Done 2026-11-24: the Chinese bug.** The user: the Chinese calendar is in upstream `main`, the feature branches are obsolete. Checked read-only against upstream `main`: still there (the same assert; the year and astronomy code the same as icu4s's copy); a debug build stops from about year 88,838 on and −110,793 back (wider than recorded). The bug file and the README updated; still accepted (decision 107).
 6. Then the go for the run until Monday: the 30-minute retry timer (CronCreate) and `caffeinate`.
 
+## Run summary: 2026-11-24 (15:54) to Monday 2026-11-30 (kept current; newest last)
+
+| When | Item | Result | Commit |
+|---|---|---|---|
+| 11-24 15:54 | start | the ping every 30 min (13 and 43 past), caffeinate, docs server stopped; 1.6 TB free | 920d1e1 |
+| 11-24 | H0 calendars | **the split works:** tried in a /tmp copy, the Gregorian family alone builds with 4 `package` words and imports, no copied code changed; a Gregorian-only app saves 59,888 bytes of file (21%), 52,220 of content. A proposal (a product for the other calendars); question 24c's `ZonedDateTime` default follows from it | (next) |
+
+Decided alone during the run (for the user's review): none yet.
+
 ## Morning summary: the night of 2026-11-23
 
 All of A–G is done, F in part. 19 local commits (none pushed); decisions 168–180 for your review, each in DECISIONS.md.
