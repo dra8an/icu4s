@@ -500,6 +500,10 @@ package struct PatternGenerator {
     /// The simple formatter of ICU with any number of arguments: "{0} ({2}: {1})".
     static func simpleFormat(_ format: String, _ values: [String]) -> String { icuSimpleFormat(format, values) }
 
+    /// The field of a pattern letter in ICU4C's order (0 the era, 10 the day period, 11 the hour, 12 the minute, 13 the
+    /// second, 14 the fraction, 15 the zone); nil for a letter that is not a field.
+    package static func field(of letter: UInt8) -> Int? { rows.first { $0.letter == letter }?.field }
+
     /// getBestPattern of ICU4C.
     package func bestPattern(_ skeletonText: String, options: SkeletonOptions = []) -> String {
         let (text, usesCapitalJ) = mapped(skeletonText)

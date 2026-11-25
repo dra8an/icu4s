@@ -181,6 +181,9 @@ func seconds(_ year: Int, _ month: Int, _ day: Int, _ hour: Int = 0, _ minute: I
         #expect(hebrew.format(secondsSince1970: -12_900_171_379) == "000007")
         let dangi = try #require(full.dateFormat.formatter(pattern: "ddd", calendarIdentifier: "dangi", among: allCalendars, inLocaleIdentifier: "en"))
         #expect(dangi.format(secondsSince1970: 1_700_000_000) == "2nd")
+        // "YY" of a year of the week below 0 keeps its sign, as "yy" does (ICU4C: -1 is "-01").
+        let weekYear = try #require(full.dateFormat.formatter(pattern: "YY|yy", calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: "en"))
+        #expect(weekYear.format(secondsSince1970: -62_198_755_200) == "-01|02" && weekYear.format(secondsSince1970: -64_000_000_000) == "-59|60")
     }
 
     /// The pattern letters b (noon) and B (the day period of the hour, by the rule of the locale).

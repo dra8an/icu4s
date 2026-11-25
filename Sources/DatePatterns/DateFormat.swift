@@ -408,6 +408,13 @@ public struct DatePatternFormatter: Sendable {
         fields.monthName.map { $0 == 13 ? 6 : $0 } ?? fields.month - 1
     }
 
+    /// A year (y) or a year of the week (Y). 2 letters: the last 2 digits; a year below 0 keeps its sign, as in ICU4C
+    /// (-1 is "-01"). Numbers by a rule (roman) have no maximum of digits in ICU4C, so they show the whole year.
+    private func year(_ value: Int, _ count: Int, _ digits: Digits) -> String {
+        if count == 2, digits.isPositional { return (value < 0 ? digits.minusSign : "") + digits.text(abs(value) % 100, minimum: 2) }
+        return digits.signed(value, minimum: count)
+    }
+
     private func width(_ count: Int) -> NameWidth {
         count == 4 ? .wide : count == 5 ? .narrow : count == 6 ? .short : .abbreviated
     }
@@ -432,10 +439,7 @@ public struct DatePatternFormatter: Sendable {
         case UInt8(ascii: "y"):
             // In Hebrew letters, a year of the current thousand is written without the 5000, as ICU4C does.
             if digits.system == "hebr", fields.year > 5000, fields.year < 6000 { return digits.text(fields.year - 5000) }
-            // 2 letters: the last 2 digits. A year below 1 keeps its sign, as in ICU4C. Numbers by a rule (roman) have
-            // no maximum of digits in ICU4C, so they show the whole year.
-            if count == 2, digits.isPositional { return (fields.year < 0 ? digits.minusSign : "") + digits.text(abs(fields.year) % 100, minimum: 2) }
-            return digits.signed(fields.year, minimum: count)
+            return year(fields.year, count, digits)
         case UInt8(ascii: "u"):
             return digits.signed(fields.extendedYear, minimum: count)
         case UInt8(ascii: "r"):
@@ -478,7 +482,7 @@ public struct DatePatternFormatter: Sendable {
         case UInt8(ascii: "Y"):
             // The year of the week: the last days of a year can be in the first week of the next year.
             let year = Weeks(fields, effectiveWeekRule(fields)).yearOfWeek
-            return count == 2 && digits.isPositional ? digits.text(abs(year) % 100, minimum: 2) : digits.signed(year, minimum: count)
+            return self.year(year, count, digits)
         case UInt8(ascii: "w"):
             return digits.text(Weeks(fields, effectiveWeekRule(fields)).weekOfYear, minimum: count)
         case UInt8(ascii: "W"):

@@ -143,6 +143,12 @@ for CALENDAR in buddhist japanese roc hebrew chinese dangi islamic islamic-civil
 done > $W/skeleton-monkey-calendars-icu.txt
 python3 -I -B Verification/compare_lines.py $W/skeleton-monkey-calendars-swift.txt $W/skeleton-monkey-calendars-icu.txt | head -2 | cut -c1-300
 echo
+echo "== interval monkey: the $(wc -l < Verification/date-monkey-skeletons.txt | tr -d ' ') random skeletons of the skeleton monkey as intervals, the 11 pairs, America/Los_Angeles, every 10th identifier =="
+awk 'NR%10==3' $W/locales.txt > $W/interval-monkey-locales.txt
+$VERIFY intervals gregorian America/Los_Angeles $(cat Verification/date-monkey-skeletons.txt) < $W/interval-monkey-locales.txt > $W/interval-monkey-swift.txt
+icu $W/icu_date_intervals gregorian America/Los_Angeles $(cat Verification/date-monkey-skeletons.txt) < $W/interval-monkey-locales.txt > $W/interval-monkey-icu.txt
+python3 -I -B Verification/compare_lines.py $W/interval-monkey-swift.txt $W/interval-monkey-icu.txt --show 10 | cut -c1-300
+echo
 echo "== relative dates (RelativeDateTimeFormatter): 4 functions, 3 styles and the capital, numbers and offsets =="
 $VERIFY relative < $W/locales.txt > $W/relative-swift.txt
 icu $W/icu_relative < $W/locales.txt > $W/relative-icu.txt

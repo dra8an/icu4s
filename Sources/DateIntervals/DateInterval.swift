@@ -110,13 +110,16 @@ public struct DateIntervalSkeletonFormatter: Sendable {
             captured.generator = PatternGenerator(patterns: patterns, patternsStart: start, names: names, numbers: numbers,
                                                   numbersStart: numbersStart, calendarCode: names.calendarCode)
             (captured.patterns, captured.start, captured.calendarCode) = (patterns, start, names.calendarCode)
-            return captured.generator.bestPattern(skeleton)
+            // The pattern of the skeleton as the matcher keeps it, as ICU4C's createInstanceForSkeleton (its cache).
+            return captured.generator.bestPattern(DateIntervalSkeletonFormatter.matcherSkeleton(skeleton))
         }), let patterns = captured.patterns else { return nil }
         base.capitalization = capitalization
         self.base = base
         self.capitalization = capitalization
         let generator = captured.generator
-        func best(_ text: String) -> String { generator.bestPattern(text) }
+        // Every best pattern of ICU4C's interval formatter is DateFormat::getBestPattern, which caches it under the
+        // skeleton as the matcher keeps it and makes it from that skeleton.
+        func best(_ text: String) -> String { generator.bestPattern(DateIntervalSkeletonFormatter.matcherSkeleton(text)) }
 
         if base.calendar == "japanese", locale.split(whereSeparator: { $0 == "-" || $0 == "_" }).first == "ja" {
             gannen = format.resolve(nil, nil, "y\u{5E74}", calendar, locale)?.fieldDigits[UInt8(ascii: "y")]
@@ -555,6 +558,36 @@ extension DateIntervalSkeletonFormatter {
             }
             return extend && !extended.0.isEmpty
         }
+    }
+
+    /// staticGetSkeleton of ICU4C (DateTimeMatcher::set and PtnSkeleton::getSkeleton): the skeleton as the matcher keeps
+    /// it. One run of letters for each field, the last one given, in the order of the fields; seconds added to minutes
+    /// with a fraction; with an hour of 24 (and with j, J or C) no day period. ICU4C's DateFormat::getBestPattern caches
+    /// its best pattern under this skeleton and makes the pattern from it: "jjjjh" is "h" ("2 AM"), "jjjjjEa" is
+    /// "Ejjjjj" (a narrow day period).
+    static func matcherSkeleton(_ text: String) -> String {
+        let dayPeriod = 10, hour = 11, minute = 12, second = 13, fraction = 14
+        var letters = [UInt8](repeating: 0, count: 16), lengths = [Int](repeating: 0, count: 16)
+        let bytes = Array(text.utf8)
+        var index = 0, quoted = false
+        while index < bytes.count {
+            let byte = bytes[index]
+            var end = index + 1
+            if byte == UInt8(ascii: "'") {
+                quoted.toggle()
+            } else if !quoted {
+                while end < bytes.count, bytes[end] == byte { end += 1 }
+                if let field = PatternGenerator.field(of: byte) { (letters[field], lengths[field]) = (byte, end - index) }
+            }
+            index = end
+        }
+        if lengths[minute] > 0 && lengths[fraction] > 0 && lengths[second] == 0 { (letters[second], lengths[second]) = (UInt8(ascii: "s"), 1) }
+        if lengths[hour] > 0 && letters[hour] != UInt8(ascii: "h") && letters[hour] != UInt8(ascii: "K") { lengths[dayPeriod] = 0 }
+        var out: [UInt8] = []
+        for field in 0..<16 {
+            for _ in 0..<lengths[field] { out.append(letters[field]) }
+        }
+        return String(decoding: out, as: UTF8.self)
     }
 
     /// normalizeHourMetacharacters: j, J and C, and the hour letters, become the hour and the day period of the locale.

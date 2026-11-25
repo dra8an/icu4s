@@ -102,7 +102,7 @@ print(try! MessageFormat("{n, plural, one {# file} other {# files}}", locale: "e
 ''', []),
     "message-zone": (["MessageFormats", "DatePatterns"], '''import MessageFormats
 import DatePatterns
-let zone = TimeZones.table.zone(.america_los_angeles)
+let zone = TimeZoneRules(.america_los_angeles)
 print(try! MessageFormat("{0, time, short}", locale: "en", timeZone: zone).format([.date(secondsSince1970: 1_690_000_000)]))
 ''', []),
     "saslprep": (["StringPrep"], '''import StringPrep

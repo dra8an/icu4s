@@ -29,6 +29,16 @@ compared: 200117 values (locales: 1000). The same: 200114. Different: 3 {'anothe
 == date monkey: 300 random patterns in random calendars (Verification/date_monkey_patterns.py), 12 points in time, the locales of Verification/date-monkey-locales.txt ==
 compared: 36000 (locales: 10). The same: 36000. Different: 0
 
+== skeleton monkey: 500 random skeletons (Verification/date_monkey_skeletons.py), the best pattern: Gregorian in every identifier; 15 other calendars in every 25th ==
+(known: the 7 identifiers of decision 93; es-419 and its children in the other calendars, known-differences.md)
+compared: 500000 (locales: 1000). The same: 497889. Different: 2111
+    locales with a difference: 7. ku-AM 402, ku-AZ 402, ku-GE 402, ku-TM 402, ky-TR 211, sr-RO 146, sr-TR 146
+compared: 300000 (locales: 40). The same: 293710. Different: 6290
+    locales with a difference: 2. ku-TM 6147, es-JP 143
+
+== interval monkey: the 500 random skeletons of the skeleton monkey as intervals, the 11 pairs, America/Los_Angeles, every 10th identifier ==
+compared: 550000 (locales: 100). The same: 550000. Different: 0
+
 == relative dates (RelativeDateTimeFormatter): 4 functions, 3 styles and the capital, numbers and offsets ==
 compared: 1716000 (locales: 1000). The same: 1705748. Different: 10252
     locales with a difference: 8. ky-TR 1576, sr-RO 1576, sr-TR 1576, ku-AM 1374, ku-AZ 1374, ku-GE 1374, ku-TM 1374, ur-IN 28

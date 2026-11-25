@@ -299,10 +299,12 @@ extension DatePatternFormatter {
             return gmt(short: count == 1)
         case UInt8(ascii: "Z"):
             if count < 4 { return ZoneNames.iso8601(context.offset, extended: false, zulu: false, short: false, seconds: true) }
-            if count == 4 { return gmt(short: false) }
+            // 5: ISO 8601 extended; 4, and 6 or more (as ICU4C): the long GMT form.
+            if count != 5 { return gmt(short: false) }
             return ZoneNames.iso8601(context.offset, extended: true, zulu: true, short: false, seconds: true)
         case UInt8(ascii: "O"):
-            return gmt(short: count < 4)
+            // Only 1 and 4 letters: other widths write nothing in ICU4C.
+            return count == 1 || count == 4 ? gmt(short: count == 1) : ""
         case UInt8(ascii: "X"), UInt8(ascii: "x"):
             let zulu = letter == UInt8(ascii: "X")
             switch count {
@@ -310,9 +312,11 @@ extension DatePatternFormatter {
             case 2: return ZoneNames.iso8601(context.offset, extended: false, zulu: zulu, short: false, seconds: false)
             case 3: return ZoneNames.iso8601(context.offset, extended: true, zulu: zulu, short: false, seconds: false)
             case 4: return ZoneNames.iso8601(context.offset, extended: false, zulu: zulu, short: false, seconds: true)
-            default: return ZoneNames.iso8601(context.offset, extended: true, zulu: zulu, short: false, seconds: true)
+            case 5: return ZoneNames.iso8601(context.offset, extended: true, zulu: zulu, short: false, seconds: true)
+            default: return ""   // 6 letters or more: nothing, as in ICU4C
             }
         case UInt8(ascii: "V"):
+            guard count <= 4 else { return "" }   // 5 letters or more: nothing, as in ICU4C
             guard let names, let zone = context.zone else { return gmt(short: false) }
             let canonical = names.canonical(zone.identifier)
             switch count {

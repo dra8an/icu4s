@@ -32,6 +32,37 @@ import TestSupport
         #expect(count == 2288)
     }
 
+    /// Found by the interval monkey (2026-11-25), each as ICU4C 80 writes it: every best pattern of ICU4C's interval
+    /// formatter is made from the skeleton as its matcher keeps it (DateFormat::getBestPattern's cache), so "jjjjaaaaa"
+    /// has an abbreviated day period and "jjjjja" a narrow one; "OOO" writes nothing; "YY" of a year below 0 has its sign.
+    @Test func fromTheMonkey() throws {
+        let data = LoadedData.full
+        let zone = try #require(data.timeZones.zone(identifier: "America/Los_Angeles"))
+        func text(_ locale: String, _ skeleton: String, _ pair: Int) throws -> String {
+            let formatter = try #require(data.dateIntervalFormat.formatter(skeleton: skeleton, capitalization: .none, among: allCalendars,
+                                                                           inLocaleIdentifier: locale))
+            return formatter.format(fromSecondsSince1970: intervalPairs[pair].from / 1000, toSecondsSince1970: intervalPairs[pair].to / 1000, in: zone)
+        }
+        let cases: [(String, String, Int, String)] = [
+            ("en", "jjjjaaaaaeeeeA", 0, "Wednesday, 2\u{202F}AM (second: 7810123)"),
+            ("en", "MMMMjjjjjwEEEEEEa", 0, "2 (month: January) at 2\u{202F}a"),
+            ("ceb", "DDDeeeeejjbbbbb", 6, "10 M \u{251C}Day Of Year: 010\u{2524}, 2\u{202F}AM\u{2009}\u{2013}\u{2009}13 S \u{251C}Day Of Year: 013\u{2524}, 2\u{202F}AM"),
+            ("en", "OOO", 0, ""),
+            ("en", "OOOh", 0, "2\u{202F}AM "),
+            ("en", "YY", 9, "\u{2019}-01\u{2009}\u{2013}\u{2009}\u{2019}07"),
+        ]
+        for (locale, skeleton, pair, expected) in cases {
+            let result = try text(locale, skeleton, pair)
+            #expect(result.unicodeScalars.elementsEqual(expected.unicodeScalars), "\(locale) \(skeleton) \(pair): \(result)")
+        }
+        // The skeleton as the matcher keeps it (staticGetSkeleton): the last run of each field, in the order of the fields.
+        #expect(DateIntervalSkeletonFormatter.matcherSkeleton("jjjjh") == "h")
+        #expect(DateIntervalSkeletonFormatter.matcherSkeleton("MMMMjjjjjwEEEEEEa") == "MMMMwEEEEEEjjjjj")
+        #expect(DateIntervalSkeletonFormatter.matcherSkeleton("hm") == "hm")
+        #expect(DateIntervalSkeletonFormatter.matcherSkeleton("Hma") == "Hm")
+        #expect(DateIntervalSkeletonFormatter.matcherSkeleton("aaaahm") == "aaaahm")
+    }
+
     /// The steps of ICU4C that work on patterns, with values worked out from dtitvfmt.cpp.
     @Test func patternSteps() {
         func units(_ text: String) -> [UInt16] { Array(text.utf16) }
