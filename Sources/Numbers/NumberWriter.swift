@@ -234,7 +234,7 @@ package final class NumberWriter: Sendable {
         }
         var text = withAffixes(pieces, number)
         if let joining { text = icuSimpleFormat(joining, [text]) }
-        return before + text + after
+        return before.isEmpty && after.isEmpty ? text : before + text + after
     }
 
     /// The prefix and the suffix around a text, with a space between a currency and a digit when the currency does not

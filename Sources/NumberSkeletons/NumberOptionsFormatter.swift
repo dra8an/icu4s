@@ -296,7 +296,8 @@ public struct NumberOptionsFormatter: Sendable, NumberPiecesWriter {
         pieces.outerCategory = PluralCategory.allCases.firstIndex(of: category) ?? 5
         if let currency, options.currencyWidth == .fullName { pieces.outer = currency.namePatterns }
         if let convertedPattern { pieces.outer = Array(repeating: convertedPattern, count: 6) }
-        if let unitPatterns { pieces.outer = (0..<6).map { unitPatterns[$0] ?? unitPatterns[5] } }
+        // The units formatter gives a pattern for each form ("other" for the forms without one).
+        if let unitPatterns { pieces.outer = unitPatterns }
         return pieces
     }
 

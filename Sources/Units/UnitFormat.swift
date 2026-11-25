@@ -137,7 +137,8 @@ func unitFormatter(_ unit: String?, _ given: NumberOptions, _ locale: String, nu
     }
     formatter.missing.removeAll { $0 == "units" }
     if let patterns = data.patterns(of: name, width: options.currencyWidth.unitWidth, locale: locale) {
-        formatter.unitPatterns = patterns
+        // Each form without a pattern takes the pattern of "other", here once (S2, 2026-11-24: for every number).
+        formatter.unitPatterns = (0..<6).map { patterns[$0] ?? patterns[5] }
     } else {
         formatter.missing.append("the unit \(name)")
     }

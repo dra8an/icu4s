@@ -351,6 +351,7 @@ extension DecimalQuantity {
         var digits: [UInt8] = []
         if !isZeroish {
             var magnitude = self.magnitude
+            digits.reserveCapacity(max(0, magnitude - lowerDisplayMagnitudeOfDigits + 1))
             while magnitude >= lowerDisplayMagnitudeOfDigits {
                 digits.append(digit(magnitude))
                 magnitude -= 1
