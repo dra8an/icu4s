@@ -9,7 +9,14 @@ struct OutputHash {
     var value: UInt64 = 0xcbf2_9ce4_8422_2325
     mutating func add(_ text: String) {
         if printOutputs { print(text) }
-        for byte in text.utf8 { value = (value ^ UInt64(byte)) &* 0x100_0000_01b3 }
+        // The bytes in place, as the C++ side reads its buffer (S2, 2026-11-24: the iterator of the UTF-8 view was up
+        // to a sixth of a short row's time).
+        let done: Void? = text.utf8.withContiguousStorageIfAvailable { bytes in
+            var value = self.value
+            for byte in bytes { value = (value ^ UInt64(byte)) &* 0x100_0000_01b3 }
+            self.value = value
+        }
+        if done == nil { for byte in text.utf8 { value = (value ^ UInt64(byte)) &* 0x100_0000_01b3 } }
         value = (value ^ 0xFF) &* 0x100_0000_01b3
     }
     mutating func add(_ bytes: [UInt8]) {
