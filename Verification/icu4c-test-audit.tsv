@@ -297,11 +297,11 @@ intltest	convtest.cpp	TestGetUnicodeSet2	ported	PortedTests/ConvTestOtherTests.s
 intltest	convtest.cpp	TestDefaultIgnorableCallback	ported	PortedTests/ConvTestOtherTests.swift
 intltest	convtest.cpp	TestUTF8ToUTF8Overflow	ported	PortedTests/ConvTestOtherTests.swift
 intltest	convtest.cpp	TestUTF8ToUTF8Streaming	ported	PortedTests/ConvTestOtherTests.swift
-intltest	cpdtrtst.cpp	TestConstruction	missing	Mostly object API (CompoundTransliterator constructors, copy constructor, getCount, equal getID; decision 101), but its Jitterbug 914 case checks that Latin-Hangul made in reverse has the identifier Hangul-Latin, a result icu4s's identifier gives; the same case is in transtst.cpp TestCreateInstance and TestAliasInverseID, and the translit comparison does not compare identifiers (read 2026-11-23)
+intltest	cpdtrtst.cpp	TestConstruction	ported	PortedTests/TransliteratorAPITests.swift
 intltest	cpdtrtst.cpp	TestCloneEqual	not applicable	Checks CompoundTransliterator's copy constructor, operator= and clone by comparing getID and getCount, ICU4C object API (decision 101) (read 2026-11-23)
 intltest	cpdtrtst.cpp	TestGetCount	not applicable	Checks CompoundTransliterator::getCount of several compounds and that getTargetSet/getSourceSet return non-empty sets; getCount is object API (decision 101) and source and target sets are not built (decisions 142, 159) (read 2026-11-23)
 intltest	cpdtrtst.cpp	TestGetSetAdoptTransliterator	not applicable	Checks getTransliterator(i).getID of each child and setTransliterators/adoptTransliterators replacing the children of a mutable CompoundTransliterator, ICU4C object API (decision 101) (read 2026-11-23)
-intltest	cpdtrtst.cpp	TestTransliterate	missing	Checks results of compound identifiers (Any-Hex;Hex-Any;Any-Hex, Latin-Cyrillic;Cyrillic-Latin, Latin-Greek;Greek-Latin, Hiragana-Katakana and its compounds, Latin-Katakana;Katakana-Latin) on given texts; icu4s has compounds (decision 142), and the translit comparison runs each ICU4C identifier alone on its 30 texts, not these inputs (read 2026-11-23)
+intltest	cpdtrtst.cpp	TestTransliterate	ported	PortedTests/TransliteratorAPITests.swift
 intltest	displayoptions_test.cpp	testDisplayOptionsDefault	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
 intltest	displayoptions_test.cpp	testDisplayOptionsEachElement	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
 intltest	displayoptions_test.cpp	testDisplayOptionsUpdating	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
@@ -647,9 +647,9 @@ intltest	itutil.cpp	TestLocalXyzPointerNull	not applicable	by design (decision 1
 intltest	itutil.cpp	TestLocalXyzStdUniquePtr	not applicable	by design (decision 140): ICU4C's string, UTF and utility API (Swift's String, Character and the standard library have these; icu4s works on String)
 intltest	itutil.cpp	TestEnumSet	not applicable	by design (decision 140): ICU4C's string, UTF and utility API (Swift's String, Character and the standard library have these; icu4s works on String)
 intltest	itutil.cpp	TestStringView	not applicable	by design (decision 140): ICU4C's string, UTF and utility API (Swift's String, Character and the standard library have these; icu4s works on String)
-intltest	jamotest.cpp	TestJamo	missing	It checks Latin-Jamo and Jamo-Latin on 36 romanized Korean words and their round trips, results the module Transliteration gives (decision 142); not ported, Scripts/verify-icu4c.sh translit compares every transliterator of ICU4C both ways on 30 texts, not these words, and the keyboard half of its expect() needs incremental transliteration (question 6, deferred) (read 2026-11-23)
-intltest	jamotest.cpp	TestRealText	missing	It checks the round trip Hangul-Jamo, Jamo-Latin, Latin-Jamo, Jamo-Hangul of the Korean words of "What is Unicode", results the module Transliteration gives (decision 142; the CompoundTransliterator built from objects is the same as a compound identifier); not ported, and Scripts/verify-icu4c.sh translit compares every transliterator of ICU4C both ways on 30 texts, not these words (read 2026-11-23)
-intltest	jamotest.cpp	TestPiecemeal	missing	Despite its name it is not incremental: it checks NFD, NFC, Latin-Jamo, Jamo-Latin, Hangul-Latin, Latin-Hangul and 3 compound identifiers on one syllable, results the module Transliteration gives (decision 142); not ported, Scripts/verify-icu4c.sh translit compares every transliterator of ICU4C both ways on 30 texts, not these words, and the keyboard half of its expect() needs incremental transliteration (question 6, deferred) (read 2026-11-23)
+intltest	jamotest.cpp	TestJamo	ported	PortedTests/TransliteratorAPITests.swift
+intltest	jamotest.cpp	TestRealText	ported	PortedTests/TransliteratorAPITests.swift
+intltest	jamotest.cpp	TestPiecemeal	ported	PortedTests/TransliteratorAPITests.swift
 intltest	listformattertest.cpp	TestRoot	ported	PortedTests/ListFormatterTests.swift
 intltest	listformattertest.cpp	TestBogus	covered	named in PortedTests/ListFormatterTests.swift
 intltest	listformattertest.cpp	TestEnglish	ported	PortedTests/ListFormatterTests.swift
@@ -1603,19 +1603,19 @@ intltest	tmsgfmt.cpp	TestMessageFormatNumberSkeleton	ported	PortedTests/MessageF
 intltest	tmsgfmt.cpp	TestMessageFormatDateSkeleton	ported	PortedTests/MessageFormatTests.swift
 intltest	tmsgfmt.cpp	TestMessageFormatTimeSkeleton	ported	PortedTests/MessageFormatTests.swift
 intltest	tmsgfmt.cpp	TestNumberOverflow	ported	PortedTests/MessageFormatTests.swift
-intltest	transapi.cpp	TestgetInverse	missing	Checks the identifiers of createInverse for Katakana-Latin, Latin-Devanagari and 6 pairs such as Halfwidth-Fullwidth and Any-Hex; icu4s has inverse() and identifier (decision 142), and the translit comparison does not compare identifiers (read 2026-11-23)
-intltest	transapi.cpp	TestgetID	missing	Checks that every available identifier (but Thai) makes a transliterator whose getID is that identifier, plus getAvailableID wrap-around and clone; the list of available identifiers and clone are not built or object API (decisions 101, 159), but the canonical identifier is a result icu4s's identifier gives for the 758 identifiers that the translit comparison makes, without comparing them (read 2026-11-23)
+intltest	transapi.cpp	TestgetInverse	ported	PortedTests/TransliteratorAPITests.swift
+intltest	transapi.cpp	TestgetID	ported	PortedTests/TransliteratorAPITests.swift
 intltest	transapi.cpp	TestGetDisplayName	not built	Checks the English display names of 9 transliterators (Any to Hex Escape, Greek to Latin, ...); display names are not built (decisions 142, 159) (read 2026-11-23)
-intltest	transapi.cpp	TestTransliterate1	missing	Checks whole-string results of Any-Hex, Hex-Any, Latin-Devanagari (bh\u0101rata, conjuncts) and Devanagari-Latin, then callEverything (clone, toRules, source and target sets, not built or object API); icu4s has these transliterators (decision 142), and the translit comparison runs each ICU4C identifier alone on its 30 texts, not these inputs (read 2026-11-23)
+intltest	transapi.cpp	TestTransliterate1	ported	PortedTests/TransliteratorAPITests.swift
 intltest	transapi.cpp	TestTransliterate2	not built	Checks transliterating a range [start, limit) of a string in place (and start > limit doing nothing), with the extracted substring transliterated whole as the other half; transliterating a range of a string is not built (decision 159) (read 2026-11-23)
 intltest	transapi.cpp	TestTransliterate3	not built	Checks Any-Hex applied to successive ranges [start, limit) of one string in place; transliterating a range of a string is not built (decision 159) (read 2026-11-23)
 intltest	transapi.cpp	TestSimpleKeyboardTransliterator	not built	Checks transliterate with a UTransPosition and an insertion, finishTransliteration, and invalid positions; incremental (keyboard) transliteration is not built (question 6, deferred) (read 2026-11-23)
 intltest	transapi.cpp	TestKeyboardTransliterator1	not built	Checks Any-Hex fed by insertions (strings and characters) with finishTransliteration; incremental (keyboard) transliteration is not built (question 6, deferred) (read 2026-11-23)
 intltest	transapi.cpp	TestKeyboardTransliterator2	not built	Checks Any-Hex and Latin-Devanagari fed by insertions at given positions with finishTransliteration; incremental (keyboard) transliteration is not built (question 6, deferred) (read 2026-11-23)
 intltest	transapi.cpp	TestKeyboardTransliterator3	not built	Checks transliterate with a UTransPosition (context and start) then finishTransliteration; incremental transliteration of a position is not built (question 6, deferred; a range, decision 159) (read 2026-11-23)
-intltest	transapi.cpp	TestGetAdoptFilter	missing	Checks getFilter/adoptFilter (object API, decision 101) and the results of Any-Hex with custom filters that skip a/A/c/C, e/l and o/w; those results are transformed strings icu4s gives with a filter in the identifier ("[^aAcC] Any-Hex"), as the ported TestCompoundFilter does, and the translit comparison runs each ICU4C identifier alone on its 30 texts, not these inputs (read 2026-11-23)
+intltest	transapi.cpp	TestGetAdoptFilter	ported	PortedTests/TransliteratorAPITests.swift
 intltest	transapi.cpp	TestClone	not applicable	Checks that clone keeps getID, ICU4C object API (decision 101) (read 2026-11-23)
-intltest	transapi.cpp	TestNullTransliterator	missing	Checks that Any-Null leaves a text unchanged and returns the limit for the range [0, length), and finishTransliteration's start; the range return value and finishTransliteration are not built (decision 159, question 6), and the result itself (Any-Null on a text) is covered by the translit comparison, which runs Any-Null on its 30 texts (read 2026-11-23)
+intltest	transapi.cpp	TestNullTransliterator	ported	PortedTests/TransliteratorAPITests.swift
 intltest	transapi.cpp	TestRegisterUnregister	not built	Checks registerInstance and unregister of a rules-made TestA-TestB; registering transliterators at run time is not built (decisions 142, 159) (read 2026-11-23)
 intltest	transapi.cpp	TestUnicodeFunctor	not applicable	Checks that a UnicodeFunctor subclass returns null from toMatcher and toReplacer, ICU4C class API (decision 101) (read 2026-11-23)
 intltest	transrt.cpp	TestCyrillic	missing	Round-trip test of Latin-Cyrillic over all characters of its source and target sets (Cyrillic of Unicode 3.2); icu4s has Latin-Cyrillic both ways (decision 142), and the translit comparison checks each direction on 30 texts but not the round trip over every character (read 2026-11-23)
@@ -1717,11 +1717,11 @@ intltest	transtst.cpp	TestHalfwidthFullwidth	ported	PortedTests/TransliterationT
 intltest	transtst.cpp	TestThai	not built	Checks Any-Latin on a Thai paragraph against an expected romanization that depends on ICU4C's Thai dictionary of word breaks; the Thai dictionary is not built (decision 142, question 20), which causes the 56 known Thai differences (read 2026-11-23)
 intltest	transtst.cpp	TestAny	ported	PortedTests/TransliterationTests.swift
 intltest	transtst.cpp	TestBasicTransliteratorEvenWithoutData	ported	PortedTests/TransliterationTests.swift
-intltest	trnserr.cpp	TestTransliteratorErrors	missing	Checks out-of-bounds ranges and positions (not built: ranges, decision 159; incremental, question 6), and also that a bogus identifier fails, that the inverse of an unregistered rules-made Bogus-Latin fails, and that malformed rules fail; icu4s throws for those 3 (decisions 142, 159), which the translit comparison does not test (read 2026-11-23)
-intltest	trnserr.cpp	TestUnicodeSetErrors	missing	Checks that the bad pattern "[[:L:]-[0x0300-0x0400]" is refused by applyPattern and the constructor (and that a new set is empty); icu4s's UnicodeSet(pattern:) throws for bad patterns (decision 152), a UnicodeSets test rather than a transliteration one (read 2026-11-23)
+intltest	trnserr.cpp	TestTransliteratorErrors	ported	PortedTests/TransliteratorAPITests.swift
+intltest	trnserr.cpp	TestUnicodeSetErrors	ported	PortedTests/TransliteratorAPITests.swift
 intltest	trnserr.cpp	TestRBTErrors	not built	Checks that a rules-made transliterator, registered and then unregistered, can no longer be made; registering at run time is not built (decisions 142, 159) (read 2026-11-23)
 intltest	trnserr.cpp	TestCoverage	not applicable	Checks that the default Transliterator::clone of a stub subclass returns null, ICU4C class API (decision 101) (read 2026-11-23)
-intltest	trnserr.cpp	test23365Initialization	missing	Checks that rules of control characters (U+1C00, U+0000, U+0001, U+1818, $, +) are refused without a crash (ICU4C: U_MEMORY_ALLOCATION_ERROR); icu4s's rules parser should throw for them too (decision 142), which the translit comparison does not test (read 2026-11-23)
+intltest	trnserr.cpp	test23365Initialization	ported	PortedTests/TransliteratorAPITests.swift
 intltest	tsdtfmsy.cpp	TestSymbols	not applicable	no expected text: the test only logs, or checks that nothing crashes in C++
 intltest	tsdtfmsy.cpp	TestGetMonths	not applicable	no expected text: the test only logs, or checks that nothing crashes in C++
 intltest	tsdtfmsy.cpp	TestGetMonths2	not applicable	no expected text: the test only logs, or checks that nothing crashes in C++
