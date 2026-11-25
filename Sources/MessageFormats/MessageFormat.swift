@@ -64,11 +64,17 @@ public struct MessageFormat: Sendable {
         let offsetFromUTC: Int
         /// When given, dates are in this zone (its offset at each moment), not at `offsetFromUTC`.
         let timeZone: TimeZoneRules?
+        /// The name of the argument of each part that names one ("" for the other parts), made once (S2, 2026-11-24:
+        /// the name was made from the pattern's UTF-16 for every argument of every call).
+        let argumentNames: [String]
 
         init(pattern: MessagePattern, locale: String, formatters: [Int: ArgumentFormatter], defaultNumber: NumberOptionsFormatter,
              defaultDate: DatePatternFormatter?, cardinal: PluralRuleSet, ordinal: PluralRuleSet, offsetFromUTC: Int, timeZone: TimeZoneRules?) {
             (self.pattern, self.locale, self.formatters, self.defaultNumber, self.defaultDate) = (pattern, locale, formatters, defaultNumber, defaultDate)
             (self.cardinal, self.ordinal, self.offsetFromUTC, self.timeZone) = (cardinal, ordinal, offsetFromUTC, timeZone)
+            argumentNames = pattern.parts.indices.map { i in
+                i > 0 && pattern.parts[i - 1].type == .argStart ? pattern.substring(pattern.parts[i]) : ""
+            }
         }
     }
 
@@ -150,7 +156,7 @@ public struct MessageFormat: Sendable {
             let argType = part.argType
             i += 1
             let namePart = pattern.parts[i]
-            let argName = pattern.substring(namePart)
+            let argName = state.argumentNames[i]
             let value = argument(argName, namePart.type == .argNumber ? namePart.value : nil)
             i += 1
             if value == nil {
