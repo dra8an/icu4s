@@ -45,14 +45,14 @@
    "icu4s_zones_rules_v1"
   ],
   "static": {
-   "file": 594120,
-   "content": 492572
+   "file": 594376,
+   "content": 494654
   },
   "output": "Sonntag, 23. November 2025 um 14:33\n11/23/25, 2:33 PM\n14:33 Mitteleuropäische Zeit\n",
   "shared": {
-   "library_file": 702864,
-   "library_content": 478614,
-   "app_file": 70400,
+   "library_file": 704016,
+   "library_content": 480696,
+   "app_file": 70448,
    "app_content": 16916,
    "same_output": true
   }
@@ -95,13 +95,13 @@
    "icu4s_plurals_v1"
   ],
   "static": {
-   "file": 308536,
-   "content": 235082
+   "file": 308424,
+   "content": 227163
   },
   "output": "1.234,50 €\n1,234.50 US dollars\n1.2M\n2,5 Millionen\n12,5 %\n",
   "shared": {
-   "library_file": 373136,
-   "library_content": 228000,
+   "library_file": 356128,
+   "library_content": 220081,
    "app_file": 52312,
    "app_content": 9227,
    "same_output": true
@@ -138,13 +138,13 @@
    "icu4s_plurals_v1"
   ],
   "static": {
-   "file": 458472,
-   "content": 369349
+   "file": 441912,
+   "content": 361579
   },
   "output": "yesterday\nin 3 Tagen\nvor 2 Std.\n",
   "shared": {
-   "library_file": 555360,
-   "library_content": 355059,
+   "library_file": 538512,
+   "library_content": 347273,
    "app_file": 68112,
    "app_content": 16528,
    "same_output": true
@@ -194,13 +194,13 @@
    "icu4s_units_v1"
   ],
   "static": {
-   "file": 592552,
-   "content": 490073
+   "file": 575976,
+   "content": 482515
   },
   "output": "160,9 km/h\n2 Liter\n5 ft, 10 in\n",
   "shared": {
-   "library_file": 671968,
-   "library_content": 456295,
+   "library_file": 655088,
+   "library_content": 448737,
    "app_file": 85848,
    "app_content": 36327,
    "same_output": true
@@ -250,13 +250,13 @@
    "icu4s_regions_preferences_v1"
   ],
   "static": {
-   "file": 690696,
-   "content": 586982
+   "file": 691112,
+   "content": 588780
   },
   "output": "1 Datei in Bilder\n12 Dateien in Dokumente\nAnna, Ben und Clara\ntea, coffee, or water\n",
   "shared": {
-   "library_file": 806624,
-   "library_content": 569458,
+   "library_file": 807504,
+   "library_content": 571264,
    "app_file": 69952,
    "app_content": 20517,
    "same_output": true
@@ -296,13 +296,13 @@
    "icu4s_normalization_v1"
   ],
   "static": {
-   "file": 994504,
-   "content": 925414
+   "file": 959320,
+   "content": 898426
   },
   "output": "Abel, Ärger, Bach, Ćosić, Mueller, Müller, Öztürk, Zoe\nA [\"Abel\", \"Ärger\"]\nB [\"Bach\"]\nC [\"Ćosić\"]\nM [\"Mueller\", \"Müller\"]\nO [\"Öztürk\"]\nZ [\"Zoe\"]\n",
   "shared": {
-   "library_file": 385136,
-   "library_content": 273060,
+   "library_file": 346720,
+   "library_content": 246004,
    "app_file": 714192,
    "app_content": 654852,
    "same_output": true
@@ -340,13 +340,13 @@
    "icu4s_normalization_v1"
   ],
   "static": {
-   "file": 994760,
-   "content": 931504
+   "file": 975560,
+   "content": 904412
   },
   "output": "muller [\"Müller\", \"Müller\"]\nMÜLLER [\"Müller\", \"Müller\"]\nludensch [\"Lüdensch\"]\n",
   "shared": {
-   "library_file": 401152,
-   "library_content": 291448,
+   "library_file": 378672,
+   "library_content": 264248,
    "app_file": 697000,
    "app_content": 642389,
    "same_output": true
@@ -378,13 +378,13 @@
    "icu4s_locales_v1"
   ],
   "static": {
-   "file": 187920,
-   "content": 130229
+   "file": 168736,
+   "content": 103129
   },
   "output": "Order 123 םולש done\n[\"LTR: Order \", \"LTR: 123\", \"RTL: שלום \", \"LTR:  done\"]\n",
   "shared": {
-   "library_file": 189008,
-   "library_content": 110301,
+   "library_file": 150112,
+   "library_content": 83101,
    "app_file": 68696,
    "app_content": 21966,
    "same_output": true
@@ -430,13 +430,13 @@
    "icu4s_transliteration_v1"
   ],
   "static": {
-   "file": 1040520,
-   "content": 955603
+   "file": 989096,
+   "content": 928671
   },
   "output": "Ελληνικά → Ellenika\nМосква → Moskva\n日本語 → ri ben yu\nÆrøskøbing → AEroskobing\n",
   "shared": {
-   "library_file": 570256,
-   "library_content": 439985,
+   "library_file": 532144,
+   "library_content": 413017,
    "app_file": 564504,
    "app_content": 518368,
    "same_output": true
@@ -474,13 +474,13 @@
    "icu4s_spoof_v1"
   ],
   "static": {
-   "file": 429304,
-   "content": 366106
+   "file": 410200,
+   "content": 339038
   },
   "output": "xn--bcher-kva.example münchen.de\ntrue Hello\nfails the checks\n",
   "shared": {
-   "library_file": 253008,
-   "library_content": 155852,
+   "library_file": 230640,
+   "library_content": 128660,
    "app_file": 266848,
    "app_content": 212237,
    "same_output": true
@@ -524,13 +524,13 @@
    "icu4s_segmentation_word_v1"
   ],
   "static": {
-   "file": 252680,
-   "content": 200018
+   "file": 233496,
+   "content": 172942
   },
   "output": "[\"the\", \"quick\", \"ĳsselmeer\", \"fox\", \"it\", \"jumps\"]\nSTRASSE UND FLUSS\nThe Quick Ĳsselmeer Fox. It Jumps!\n7 line break opportunities\n",
   "shared": {
-   "library_file": 188320,
-   "library_content": 108430,
+   "library_file": 149408,
+   "library_content": 81256,
    "app_file": 136312,
    "app_content": 93725,
    "same_output": true
@@ -545,9 +545,9 @@
    "LocaleNames"
   ],
   "apis": [
-   "LanguageNames.table.names(in:)",
+   "CodeNames(languages: DisplayNameOptions(), locale:)",
    "CodeNames.name(for:)",
-   "LocaleDisplayNames.tables.names(in:)",
+   "LocaleNamesFormatter(locale:)",
    "LocaleNamesFormatter.localeDisplayName"
   ],
   "config": {
@@ -572,13 +572,13 @@
    "icu4s_names_scripts_v1"
   ],
   "static": {
-   "file": 338024,
-   "content": 274799
+   "file": 302168,
+   "content": 247703
   },
   "output": "en Englisch\nfr Französisch\nja Japanisch\nsw Suaheli\nzh-Hant-TW Chinesisch (Traditionell, Taiwan)\nen-GB Englisch (Vereinigtes Königreich)\npt-BR Portugiesisch (Brasilien)\n",
   "shared": {
-   "library_file": 310040,
-   "library_content": 222761,
+   "library_file": 270936,
+   "library_content": 195545,
    "app_file": 101200,
    "app_content": 53900,
    "same_output": true
@@ -616,13 +616,13 @@
    "icu4s_locales_v1"
   ],
   "static": {
-   "file": 5749592,
-   "content": 5646804
+   "file": 5730936,
+   "content": 5619816
   },
   "output": "ISO-8859-1 de 45\nGrüße aus Köln, schöne Äpfel und Bären. Ça va? Où est la gare?\n",
   "shared": {
-   "library_file": 554752,
-   "library_content": 444032,
+   "library_file": 516416,
+   "library_content": 416984,
    "app_file": 5288480,
    "app_content": 5205502,
    "same_output": true
@@ -660,13 +660,13 @@
    "icu4s_unicodeset_patterns_v1"
   ],
   "static": {
-   "file": 265416,
-   "content": 199399
+   "file": 246600,
+   "content": 172391
   },
   "output": "123 true\ntrue false\n[µ]\n",
   "shared": {
-   "library_file": 284536,
-   "library_content": 185365,
+   "library_file": 262520,
+   "library_content": 158285,
    "app_file": 69632,
    "app_content": 16438,
    "same_output": true
@@ -687,7 +687,7 @@
   "apis": [
    "DateTimeFormatter",
    "RegionNames.regions.names",
-   "LanguageNames.table.names(in:)",
+   "CodeNames(languages: DisplayNameOptions(), locale:)",
    "Collator.areInIncreasingOrder",
    "DecimalFormatter",
    "CurrencyFormatter"
@@ -735,14 +735,14 @@
    "icu4s_zones_rules_v1"
   ],
   "static": {
-   "file": 1626456,
-   "content": 1484045
+   "file": 1626952,
+   "content": 1485335
   },
   "output": "23. November 2025 um 14:33\n[\"Deutschland\", \"Frankreich\", \"Japan\", \"Österreich\", \"Schweiz\"]\nFranzösisch\n1.234.567,891 19,90 CHF\n",
   "shared": {
-   "library_file": 1151752,
-   "library_content": 805357,
-   "app_file": 734160,
+   "library_file": 1152776,
+   "library_content": 806663,
+   "app_file": 734176,
    "app_content": 682614,
    "same_output": true
   }
@@ -788,13 +788,13 @@
    "icu4s_units_v1"
   ],
   "static": {
-   "file": 648640,
-   "content": 554235
+   "file": 648624,
+   "content": 546777
   },
   "output": "5,2 km, 12 km und 0,8 km\nmorgen\n6.2137119223733395\n",
   "shared": {
-   "library_file": 738336,
-   "library_content": 510329,
+   "library_file": 721584,
+   "library_content": 502879,
    "app_file": 87304,
    "app_content": 47099,
    "same_output": true
@@ -842,13 +842,13 @@
    "icu4s_transliteration_v1"
   ],
   "static": {
-   "file": 1464944,
-   "content": 1368188
+   "file": 1446576,
+   "content": 1341256
   },
   "output": "[\"Kazanʹ\", \"Moskva\", \"Novosibirsk\", \"Sankt-Peterburg\"]\n10 word boundaries\n",
   "shared": {
-   "library_file": 773096,
-   "library_content": 596726,
+   "library_file": 751512,
+   "library_content": 569758,
    "app_file": 830880,
    "app_content": 774709,
    "same_output": true
@@ -909,14 +909,14 @@
    "icu4s_zones_rules_v1"
   ],
   "static": {
-   "file": 914992,
-   "content": 795430
+   "file": 915504,
+   "content": 797228
   },
   "output": "3 פריטים: ‏249.90 ‏₪\n3 בכסלו 5786\n",
   "shared": {
-   "library_file": 1118624,
-   "library_content": 780162,
-   "app_file": 72312,
+   "library_file": 1119792,
+   "library_content": 781960,
+   "app_file": 72328,
    "app_content": 19044,
    "same_output": true
   }
@@ -1035,14 +1035,14 @@
    "icu4s_zones_rules_v1"
   ],
   "static": {
-   "file": 8654736,
-   "content": 8402436
+   "file": 8655344,
+   "content": 8404638
   },
   "output": "Sonntag, 23. November 2025\nJapanisch Portugiesisch (Brasilien)\n[\"Ofen\", \"Öl\", \"Zahl\"] true\n9,99 € 15.000\n3 kg in 2 Wochen\nA, B und C\n5 Tage\né 4 STRASSE\n1 Athḗna\nxn--bcher-kva.de paypal\n123 UTF-8\n€\nA\n",
   "shared": {
-   "library_file": 2719768,
-   "library_content": 2147056,
-   "app_file": 6374856,
+   "library_file": 2721144,
+   "library_content": 2149258,
+   "app_file": 6374888,
    "app_content": 6261883,
    "same_output": true
   }
@@ -1078,8 +1078,8 @@
    "icu4s_numbers_v1"
   ],
   "static": {
-   "file": 219864,
-   "content": 157037
+   "file": 219672,
+   "content": 148471
   },
   "output": "1.234,5\n"
  },
@@ -1126,8 +1126,8 @@
    "icu4s_zones_rules_v1"
   ],
   "static": {
-   "file": 680040,
-   "content": 574204
+   "file": 680472,
+   "content": 575310
   },
   "output": "1.234,5\n23. November 2025\n"
  },
@@ -1177,8 +1177,8 @@
    "icu4s_zones_rules_v1"
   ],
   "static": {
-   "file": 733016,
-   "content": 617813
+   "file": 733448,
+   "content": 618919
   },
   "output": "1.234,5\n23. November 2025\nFranzösisch\n"
  },
@@ -1233,8 +1233,8 @@
    "icu4s_zones_rules_v1"
   ],
   "static": {
-   "file": 1590904,
-   "content": 1451767
+   "file": 1591336,
+   "content": 1452865
   },
   "output": "1.234,5\n23. November 2025\nFranzösisch\n[\"Ofen\", \"Öl\"]\n"
  },
@@ -1300,8 +1300,8 @@
    "icu4s_zones_rules_v1"
   ],
   "static": {
-   "file": 2075808,
-   "content": 1925128
+   "file": 2076240,
+   "content": 1926234
   },
   "output": "1.234,5\n23. November 2025\nFranzösisch\n[\"Ofen\", \"Öl\"]\nAthḗna\n"
  },
@@ -1371,8 +1371,8 @@
    "icu4s_zones_rules_v1"
   ],
   "static": {
-   "file": 2129184,
-   "content": 1985142
+   "file": 2129616,
+   "content": 1986240
   },
   "output": "1.234,5\n23. November 2025\nFranzösisch\n[\"Ofen\", \"Öl\"]\nAthḗna\n1 4\n"
  },
@@ -1434,8 +1434,8 @@
    "icu4s_zones_rules_v1"
   ],
   "static": {
-   "file": 1626440,
-   "content": 1484029
+   "file": 1626936,
+   "content": 1485319
   },
   "output": "23. November 2025 um 14:33\n[\"Deutschland\", \"Frankreich\", \"Japan\", \"Österreich\", \"Schweiz\"]\nFranzösisch\n1.234.567,891 19,90 CHF\n"
  },
@@ -1501,8 +1501,8 @@
    "icu4s_zones_rules_v1"
   ],
   "static": {
-   "file": 1709000,
-   "content": 1569501
+   "file": 1709496,
+   "content": 1570791
   },
   "output": "23. November 2025 um 14:33\n[\"Deutschland\", \"Frankreich\", \"Japan\", \"Österreich\", \"Schweiz\"]\nFranzösisch\n1.234.567,891 19,90 CHF\n"
  },
@@ -1583,8 +1583,8 @@
    "icu4s_zones_rules_v1"
   ],
   "static": {
-   "file": 2585304,
-   "content": 2447389
+   "file": 2585784,
+   "content": 2448679
   },
   "output": "23. November 2025 um 14:33\n[\"Deutschland\", \"Frankreich\", \"Japan\", \"Österreich\", \"Schweiz\"]\nFranzösisch\n1.234.567,891 19,90 CHF\n"
  },
@@ -1648,8 +1648,8 @@
    "icu4s_zones_rules_v1"
   ],
   "static": {
-   "file": 6648152,
-   "content": 6479629
+   "file": 6648632,
+   "content": 6480919
   },
   "output": "23. November 2025 um 14:33\n[\"Deutschland\", \"Frankreich\", \"Japan\", \"Österreich\", \"Schweiz\"]\nFranzösisch\n1.234.567,891 19,90 CHF\n"
  }

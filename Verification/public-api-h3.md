@@ -101,3 +101,18 @@ generic over it.
 
 **Recommendation:** 1 and 2 (no change of the engines' code or of the protocol); 3 only with the user's swift-foundation
 work, if it goes that way there too.
+
+## Measured on the demos (after H1, H2 and H3, against the demos of the night before; `Demos/build.py --shared`)
+
+Content in bytes, static app and shared (library + app); every demo prints the same in both builds, so the C hooks as
+SPI link from a shared library too.
+
+| Demos | Static | Shared |
+|---|---:|---:|
+| the Unicode and text apps (06 contacts, 07 search, 08 bidi, 09 ascii, 10 domains, 11 words, 12 languages, 13 old file, 14 properties, M3) | −26,932 to −27,100 each | −26,968 to −27,216 each |
+| the number apps (02 prices, 03 relative, 04 units, M2, L1) | −7,458 to −8,566 | −7,450 to −7,919 |
+| the date apps (01, 05, M1, M4, M5, L2–L6, S1–SA) | +1,098 to +2,202 | +1,306 to +2,202 |
+
+The gains are H1's (Core); H3 changes no size (hiding is not removing). The date apps pay about 1–2 KB for the two
+modules they now link (`NumberingSystems`, `RegionalPreferences`).
+
