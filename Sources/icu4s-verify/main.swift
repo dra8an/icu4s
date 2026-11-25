@@ -339,6 +339,8 @@ case "numbers":
                     if number.hasPrefix("d:") {
                         let value = number.dropFirst(2)
                         text = formatter.format(value == "NaN" ? Double.nan : value == "Infinity" ? .infinity : value == "-Infinity" ? -.infinity : Double(value)!)
+                        // The Double function's error is an empty text (a number always has digits).
+                        if text.isEmpty { text = "ERROR" }
                     } else {
                         text = formatter.format(decimal: number) ?? "ERROR"
                     }
@@ -1192,6 +1194,8 @@ case "patterns":
                     if number.hasPrefix("d:") {
                         let value = number.dropFirst(2)
                         text = formatter.format(value == "NaN" ? Double.nan : value == "Infinity" ? .infinity : value == "-Infinity" ? -.infinity : Double(value)!)
+                        // The Double function's error is an empty text (a number always has digits).
+                        if text.isEmpty { text = "ERROR" }
                     } else {
                         text = formatter.format(decimal: number) ?? "ERROR"
                     }

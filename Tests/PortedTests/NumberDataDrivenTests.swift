@@ -49,7 +49,7 @@ import TestSupport
 
     static let roundingModes: [String: RoundingMode] = [
         "ceiling": .ceiling, "floor": .floor, "down": .down, "up": .up, "halfEven": .halfEven, "halfDown": .halfDown,
-        "halfUp": .halfUp, "halfOdd": .halfOdd, "halfCeiling": .halfCeiling, "halfFloor": .halfFloor,
+        "halfUp": .halfUp, "halfOdd": .halfOdd, "halfCeiling": .halfCeiling, "halfFloor": .halfFloor, "unnecessary": .unnecessary,
     ]
 
     /// The text of a number with every digit: 2 numbers with the same text are the same number.
@@ -196,26 +196,30 @@ import TestSupport
 
 /// dcfmtest.cpp of ICU4C with testdata/dcfmtest.txt: a pattern with the symbols of en-US, a rounding mode, a decimal
 /// number as text, the text. ICU4C formats each case twice (a Formattable and a StringPiece of the number): both are
-/// the decimal number here. The mode "unnecessary" (an error where rounding changes the number, "Inexact") is not in
-/// the library: its exact cases are formatted with the default mode, which gives the same text; the 4 "Inexact"
-/// cases are not run. The "parse" line is not run.
+/// the decimal number here. The mode "unnecessary" gives an error where rounding changes the number ("Inexact"): no
+/// text here. The "parse" line is not run.
 @Suite struct DecimalFormatDataDrivenTests {
     @Test func DataDrivenTests() throws {
         let text = try String(contentsOfFile: LoadedData.checkout + "/Tests/Golden/dcfmtest.txt", encoding: .utf8)
         let modes: [String: RoundingMode] = ["ceiling": .ceiling, "floor": .floor, "down": .down, "up": .up, "halfeven": .halfEven,
                                                 "halfdown": .halfDown, "halfup": .halfUp, "halfodd": .halfOdd, "halfceiling": .halfCeiling,
-                                                "halffloor": .halfFloor]
+                                                "halffloor": .halfFloor, "unnecessary": .unnecessary]
         let line = /^\s*format\s+(\S+)\s+([a-z]+)\s+"([^"]*)"\s+"([^"]*)"/
-        var run = 0, skipped = 0
+        var run = 0, inexact = 0
         for (number, row) in text.split(separator: "\n", omittingEmptySubsequences: false).enumerated() {
             guard let match = try line.firstMatch(in: String(row)) else { continue }
             let (pattern, mode, input, expected) = (String(match.1), String(match.2), String(match.3), String(match.4))
-            if expected == "Inexact" { skipped += 1; continue }
             var format = try DecimalFormatModel(pattern, "en-US")
             if let rounding = modes[mode] { format.properties.roundingMode = rounding }
-            #expect(format.format(decimal: input) == expected, "line \(number + 1): \(pattern) \(mode) \(input)")
+            let result = format.format(decimal: input)
+            if expected == "Inexact" {
+                #expect(result == "ERROR", "line \(number + 1): \(pattern) \(mode) \(input): \(result)")   // the model's text for nil
+                inexact += 1
+                continue
+            }
+            #expect(result == expected, "line \(number + 1): \(pattern) \(mode) \(input)")
             run += 1
         }
-        #expect(run == 1486 && skipped == 4)
+        #expect(run == 1486 && inexact == 4)
     }
 }

@@ -1,0 +1,64 @@
+
+compact-short
+compact-long
+scientific
+engineering
+scientific/+ee/sign-always
+E0
+EE0
+precision-integer
+.00
+.0#
+.##
+@@@
+@@#
+@@@@@@@@
+@@*
+.00/@@@r
+.##/@@@s
+.00*
+precision-increment/0.05
+precision-increment/5
+precision-increment/0.0025
+precision-increment/50
+rounding-mode-half-even .0
+rounding-mode-half-up .0
+rounding-mode-half-down .0
+rounding-mode-ceiling .0
+rounding-mode-floor .0
+rounding-mode-up .0
+rounding-mode-down .0
+rounding-mode-half-odd .0
+rounding-mode-half-ceiling .0
+rounding-mode-half-floor .0
+rounding-mode-unnecessary
+currency/USD
+currency/JPY
+currency/EUR unit-width-full-name
+currency/CHF precision-currency-cash
+percent
+percent scale/100
+permille
+scale/0.001
+scale/1000 .0
+integer-width/00
+integer-width/*000
+integer-width-trunc
+integer-width/##0
+group-off
+group-min2
+group-on-aligned
+group-thousands
+sign-always
+sign-except-zero
+sign-accounting currency/USD
+sign-accounting-always currency/EUR
+sign-negative
+decimal-always
+compact-short currency/USD
+compact-long .00
+unit/kilometer unit-width-full-name
+measure-unit/length-meter compact-short
+numbering-system/arab
+latin compact-long
+precision-integer/@##

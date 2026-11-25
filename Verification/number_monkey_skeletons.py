@@ -10,7 +10,7 @@ GROUPS = [
     ["unit-width-narrow", "unit-width-short", "unit-width-full-name", "unit-width-iso-code", "unit-width-hidden"],
     ["precision-integer", ".00", ".0#", ".##", "@@", "@@@#", "@#", ".00/@@@", ".#/@@@+", "precision-increment/0.05", "precision-increment/5", "precision-increment/0.50",
      "precision-currency-standard", "precision-currency-cash", "precision-unlimited", ".00*", "@@*", ".0/w"],
-    ["rounding-mode-half-up", "rounding-mode-down", "rounding-mode-up", "rounding-mode-ceiling", "rounding-mode-floor", "rounding-mode-half-even", "rounding-mode-half-down", "rounding-mode-half-odd", "rounding-mode-half-ceiling", "rounding-mode-half-floor"],
+    ["rounding-mode-half-up", "rounding-mode-unnecessary", "rounding-mode-down", "rounding-mode-up", "rounding-mode-ceiling", "rounding-mode-floor", "rounding-mode-half-even", "rounding-mode-half-down", "rounding-mode-half-odd", "rounding-mode-half-ceiling", "rounding-mode-half-floor"],
     ["integer-width/00", "integer-width/*000", "integer-width/##0", "integer-width-trunc", "integer-width/+0"],
     ["scale/100", "scale/0.5", "scale/1E3", "scale/-1"],
     ["group-off", "group-min2", "group-auto", "group-on-aligned", "group-thousands"],

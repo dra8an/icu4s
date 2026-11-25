@@ -124,15 +124,15 @@ public struct NumberOptionsFormatter: Sendable, NumberPiecesWriter {
         self.missing = missing
     }
 
-    /// The text of a number. Empty when it would have more than 999,999 digits before or after the decimal separator
-    /// (a scale of 1e200000000), where ICU4C gives an error.
+    /// The text of a number. Empty where ICU4C gives an error: when it would have more than 999,999 digits before or
+    /// after the decimal separator (a scale of 1e200000000), or when the rounding mode `unnecessary` would round it.
     public func format(_ value: Double) -> String { format(DecimalQuantity(value)) }
-    /// The text of a whole number.
+    /// The text of a whole number. Empty where ICU4C gives an error, as for a Double.
     public func format(_ value: Int) -> String { format(DecimalQuantity(value)) }
 
     /// A number in decimal notation, with every digit of it: "1234567890.0123456789". nil when the text is not a number,
-    /// or when the number would have more than 999,999 digits before or after the decimal separator ("1e220000000"),
-    /// where ICU4C gives an error (U_ILLEGAL_ARGUMENT_ERROR).
+    /// when the number would have more than 999,999 digits before or after the decimal separator ("1e220000000"), or
+    /// when the rounding mode `unnecessary` would round it: where ICU4C gives an error.
     public func format(decimal text: String) -> String? { DecimalQuantity(decimal: text).flatMap(formatChecked) }
 
     /// The scale of the settings (a percentage's ×100, a skeleton's `scale/` and `%x100`), as the formatter applies it

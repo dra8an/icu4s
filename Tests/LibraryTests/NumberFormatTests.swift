@@ -260,6 +260,22 @@ import TestSupport
         numberFormatter(skeleton: skeleton, locale: locale)?.format(decimal: number)
     }
 
+    /// The rounding mode unnecessary (ICU4C 80's output): a number is written as it is when the precision keeps all of
+    /// its digits (the default: 6 after the decimal point), else no text (U_FORMAT_INEXACT_ERROR); a Double gives "".
+    @Test func roundingModeUnnecessary() throws {
+        #expect(format("rounding-mode-unnecessary", "1.5", "en") == "1.5")
+        #expect(format("rounding-mode-unnecessary", "-166778.3703", "en") == "-166,778.3703")
+        #expect(format("rounding-mode-unnecessary", "0.1234567", "en") == nil)
+        #expect(format("rounding-mode-unnecessary .00", "-32.040", "en") == "-32.04")
+        #expect(format("rounding-mode-unnecessary .00", "-32.045", "en") == nil)
+        #expect(format("rounding-mode-unnecessary precision-increment/0.05", "1.15", "en") == "1.15")
+        #expect(format("rounding-mode-unnecessary precision-increment/0.05", "1.17", "en") == nil)
+        #expect(format("rounding-mode-unnecessary @@@", "1230", "en") == "1,230")
+        #expect(format("rounding-mode-unnecessary @@@", "1231", "en") == nil)
+        let formatter = try #require(numberFormatter(skeleton: "rounding-mode-unnecessary", locale: "en"))
+        #expect(formatter.format(0.1) == "0.1" && formatter.format(0.1234567) == "")
+    }
+
     /// A zero keeps its sign when it is scaled: ICU4C's multiplyBy leaves a zero as it is.
     @Test func zeroKeepsItsSignWhenScaled() {
         #expect(format("scale/-1", "0", "en") == "0")

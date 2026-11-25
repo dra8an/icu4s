@@ -1,6 +1,6 @@
 unit/meter-per-second integer-width-trunc group-thousands
 sign-negative @@@# unit-width-hidden integer-width-trunc
-rounding-mode-half-down precision-unlimited group-min2 decimal-always
+rounding-mode-half-even precision-unlimited group-min2 decimal-always
 group-off decimal-auto sign-negative
 latin group-thousands unit-width-short
 scale/100 unit/kilometer group-thousands rounding-mode-half-up engineering
@@ -19,9 +19,9 @@ group-on-aligned
 engineering .#/@@@+
 scale/-1 group-off
 permille
-measure-unit/length-meter group-min2 integer-width/*000 sign-auto rounding-mode-half-ceiling
+measure-unit/length-meter group-min2 integer-width/*000 sign-auto rounding-mode-half-odd
 sign-auto unit-width-narrow integer-width/*000 numbering-system/deva
-rounding-mode-half-even
+rounding-mode-floor
 currency/EUR integer-width-trunc latin .00
 permille scale/1E3 sign-except-zero
 unit-width-narrow currency/USD scientific/sign-always numbering-system/arab
@@ -29,19 +29,19 @@ precision-increment/0.50 integer-width/##0 numbering-system/arab
 group-off .00 integer-width/*000 compact-long unit-width-short scale/-1
 decimal-always unit-width-narrow integer-width/+0
 scale/-1 decimal-always unit-width-narrow
-integer-width/##0 sign-accounting unit-width-iso-code numbering-system/deva rounding-mode-up
+integer-width/##0 sign-accounting unit-width-iso-code numbering-system/deva rounding-mode-down
 latin integer-width-trunc group-thousands
 unit/kilogram .00* unit-width-iso-code scientific
 group-off unit-width-hidden
 group-on-aligned sign-auto scientific/sign-always
-rounding-mode-half-odd scientific
+rounding-mode-half-down scientific
 sign-never
 @# numbering-system/arab
 scale/100 group-thousands integer-width-trunc measure-unit/length-meter unit-width-short
-unit/kilogram rounding-mode-half-even scale/-1 integer-width/*000
+unit/kilogram rounding-mode-floor scale/-1 integer-width/*000
 scale/100 unit-width-hidden integer-width/+0
 scale/-1 engineering group-auto
-scale/100 integer-width/*000 latin rounding-mode-down group-on-aligned
+scale/100 integer-width/*000 latin rounding-mode-unnecessary group-on-aligned
 scale/0.5 unit/celsius group-off
 group-on-aligned numbering-system/deva integer-width-trunc unit/meter-per-second decimal-always
 sign-auto compact-long integer-width/+0 unit-width-full-name
@@ -55,84 +55,84 @@ sign-negative decimal-always compact-long group-auto
 decimal-always .#/@@@+ percent sign-accounting
 numbering-system/arab scientific/sign-always decimal-auto
 scale/0.5 sign-accounting
-numbering-system/arab rounding-mode-half-ceiling decimal-always
+numbering-system/arab rounding-mode-half-odd decimal-always
 decimal-always group-thousands sign-auto
-sign-always decimal-auto unit-width-short currency/USD rounding-mode-ceiling notation-simple .0/w
+sign-always decimal-auto unit-width-short currency/USD rounding-mode-up notation-simple .0/w
 decimal-auto group-thousands scientific integer-width/*000
 unit-width-short group-on-aligned compact-short precision-currency-standard
 notation-simple unit-width-hidden
 sign-auto unit/celsius decimal-always notation-simple
 integer-width/+0
-scale/1E3 unit-width-full-name group-on-aligned rounding-mode-half-floor
+scale/1E3 unit-width-full-name group-on-aligned rounding-mode-half-ceiling
 unit-width-narrow numbering-system/deva decimal-always integer-width/+0
-rounding-mode-half-up scale/100 latin integer-width-trunc precision-increment/5 sign-never group-thousands
-numbering-system/arab scale/0.5
-unit/meter-per-second
-precision-currency-standard scale/-1 latin
-group-on-aligned engineering integer-width/*000
-rounding-mode-half-even sign-negative .00*
-.#/@@@+ numbering-system/deva integer-width/+0
-group-auto latin unit-width-iso-code scale/-1 sign-except-zero
-unit-width-full-name precision-increment/5
-unit/celsius scientific/*ee decimal-auto scale/100
-integer-width-trunc sign-accounting .## numbering-system/deva unit-width-short
-decimal-auto precision-integer
+integer-width/##0 group-off sign-auto precision-increment/5 decimal-always rounding-mode-half-floor
+scale/0.5 numbering-system/arab compact-short
+unit-width-iso-code sign-auto integer-width/+0 group-on-aligned
+precision-integer group-on-aligned
+group-auto scientific/sign-always latin precision-increment/5
+unit-width-hidden group-auto
+scientific/sign-always unit-width-hidden numbering-system/deva
+unit/kilogram latin scale/-1 rounding-mode-ceiling precision-increment/0.05
+engineering latin
+decimal-auto scale/1E3 .00
+rounding-mode-half-floor numbering-system/deva sign-accounting unit/kilogram
+numbering-system/deva permille rounding-mode-half-up
 scale/-1 .00 integer-width/*000 sign-never unit-width-hidden latin
 latin sign-accounting-always
 group-thousands numbering-system/arab unit-width-hidden permille
 unit-width-full-name @@@# sign-negative
-rounding-mode-half-odd unit-width-iso-code decimal-always
-numbering-system/deva sign-auto rounding-mode-ceiling
+rounding-mode-half-down unit-width-iso-code decimal-always
+numbering-system/deva sign-auto rounding-mode-up
 unit/kilogram scale/0.5
 unit-width-narrow latin
 scale/1E3 unit-width-iso-code decimal-always
 sign-except-zero permille compact-long @@@# scale/100
 decimal-auto sign-accounting scale/1E3 group-thousands unit/kilogram unit-width-narrow
-rounding-mode-half-ceiling unit-width-narrow integer-width/##0 scale/100 @@@#
+rounding-mode-half-odd unit-width-narrow integer-width/##0 scale/100 @@@#
 sign-accounting integer-width/00 notation-simple scale/100 numbering-system/deva
 scientific/sign-always .0/w currency/EUR decimal-always sign-except-zero
-notation-simple rounding-mode-half-even
+notation-simple rounding-mode-floor
 rounding-mode-half-up integer-width/+0 group-min2 sign-never unit/celsius
 integer-width/+0 sign-always scale/-1
-permille rounding-mode-half-odd numbering-system/deva
+permille rounding-mode-half-down numbering-system/deva
 .0/w group-auto
 unit-width-short precision-increment/5
 unit-width-short latin notation-simple sign-always
 sign-auto
-@@ scale/-1 rounding-mode-half-floor notation-simple
+@@ scale/-1 rounding-mode-half-ceiling notation-simple
 group-min2 decimal-always engineering/+eee .00*
 scientific/*ee unit-width-hidden decimal-auto
 @@ scale/0.5 notation-simple unit-width-narrow
 rounding-mode-half-floor
-compact-long sign-except-zero numbering-system/arab integer-width/+0
-sign-negative rounding-mode-up .0/w
-sign-except-zero rounding-mode-half-floor decimal-auto
+permille sign-except-zero numbering-system/arab scale/1E3
+sign-negative rounding-mode-down .0/w
+sign-except-zero rounding-mode-half-ceiling decimal-auto
 unit-width-iso-code engineering/+eee
 integer-width/00 scale/0.5
 sign-auto scale/1E3 scientific decimal-auto currency/EUR
 group-thousands
-unit-width-narrow sign-accounting-except-zero engineering rounding-mode-ceiling integer-width/+0
+unit-width-narrow sign-accounting-except-zero engineering rounding-mode-up integer-width/+0
 integer-width/+0 unit-width-narrow
 unit-width-short group-min2
 group-min2 integer-width-trunc percent .##
 latin unit-width-full-name decimal-auto
 sign-negative unit-width-hidden group-off scale/-1
-unit-width-hidden numbering-system/arab rounding-mode-half-floor
+unit-width-hidden numbering-system/arab rounding-mode-half-ceiling
 integer-width/00 group-min2 scale/100 decimal-auto unit-width-short sign-negative
 percent precision-increment/5 unit-width-narrow
 @# unit-width-iso-code numbering-system/arab engineering/+eee decimal-always
-unit-width-narrow @@@# scale/0.5 rounding-mode-ceiling sign-except-zero
+unit-width-narrow @@@# scale/0.5 rounding-mode-up sign-except-zero
 @@* sign-accounting currency/EUR integer-width/*000
-currency/EUR group-off rounding-mode-half-even
+currency/EUR group-off rounding-mode-floor
 sign-except-zero decimal-always rounding-mode-half-up currency/USD
-rounding-mode-half-even compact-long precision-currency-standard
+rounding-mode-floor compact-long precision-currency-standard
 precision-increment/0.05 integer-width/+0 decimal-auto
 compact-long unit-width-short integer-width/##0
 group-thousands unit-width-iso-code engineering
 numbering-system/deva decimal-auto scale/100
 unit-width-iso-code precision-unlimited scale/100
 scientific/sign-always .0/w scale/100 latin
-latin rounding-mode-half-down
+latin rounding-mode-half-even
 permille integer-width/##0 sign-accounting-always latin scale/100
 scientific/sign-always scale/100
 scientific/*ee @@* sign-auto
@@ -143,95 +143,96 @@ integer-width/+0 scientific/sign-always sign-negative currency/USD unit-width-is
 permille latin unit-width-full-name engineering
 decimal-always precision-increment/0.05 numbering-system/arab unit-width-narrow scientific/sign-always
 currency/USD scale/-1
-scale/1E3 rounding-mode-half-even percent @@
+scale/1E3 rounding-mode-floor percent @@
 sign-negative latin precision-currency-cash
 precision-currency-cash group-off integer-width/+0 decimal-auto
 precision-currency-standard
 integer-width/*000 precision-increment/5 measure-unit/length-meter group-auto
 unit-width-short numbering-system/deva sign-except-zero
 notation-simple
-unit-width-narrow rounding-mode-ceiling
+unit-width-narrow rounding-mode-up
 percent
-integer-width/+0 rounding-mode-up scale/0.5 sign-always decimal-auto
-scale/-1 decimal-always rounding-mode-floor measure-unit/length-meter precision-currency-cash integer-width/*000 scientific/*ee
-numbering-system/arab compact-short
-decimal-always currency/USD unit-width-iso-code
-group-auto numbering-system/deva
-numbering-system/arab unit-width-full-name integer-width-trunc scale/100 scientific
-integer-width/*000 .0/w decimal-auto sign-always
+integer-width/+0 rounding-mode-down scale/0.5 sign-always decimal-auto
+group-on-aligned scale/0.5 numbering-system/arab precision-currency-cash scientific/*ee measure-unit/length-meter rounding-mode-half-floor
+compact-long
+precision-increment/0.05 rounding-mode-half-even scientific
+decimal-auto
+precision-increment/0.05 sign-never unit-width-iso-code measure-unit/length-meter rounding-mode-floor group-on-aligned
+decimal-always engineering rounding-mode-half-odd scale/0.5 numbering-system/deva
 scale/-1 decimal-auto precision-unlimited compact-short
 group-min2 integer-width-trunc sign-never @@@#
 .#/@@@+ integer-width/*000 sign-always scale/100
 scale/0.5 latin
 percent group-on-aligned
 integer-width-trunc precision-currency-standard decimal-auto unit-width-narrow sign-except-zero
-scientific/*ee decimal-auto integer-width/*000 rounding-mode-half-down group-off
+scientific/*ee decimal-auto integer-width/*000 rounding-mode-half-even group-off
 .0/w sign-except-zero decimal-auto numbering-system/deva
 decimal-auto latin permille
 unit/celsius decimal-always unit-width-narrow sign-never scale/1E3
 integer-width/00
 @@@# unit-width-iso-code group-min2 numbering-system/deva
-group-thousands rounding-mode-half-floor sign-accounting-negative unit-width-iso-code
-integer-width/##0 compact-long sign-always rounding-mode-floor unit-width-full-name scale/-1
-unit-width-short .00/@@@ rounding-mode-floor unit/kilogram decimal-always
+group-thousands rounding-mode-half-ceiling sign-accounting-negative unit-width-iso-code
+integer-width/##0 compact-long sign-always rounding-mode-ceiling unit-width-full-name scale/-1
+unit-width-short .00/@@@ rounding-mode-ceiling unit/kilogram decimal-always
 unit-width-hidden numbering-system/deva
 unit-width-hidden engineering/+eee latin sign-accounting-always
 scientific/sign-always .00/@@@
-sign-negative .00* integer-width/00 rounding-mode-floor
+sign-negative .00* integer-width/00 rounding-mode-ceiling
 unit-width-hidden unit/celsius decimal-auto
-rounding-mode-half-odd decimal-auto numbering-system/arab currency/JPY unit-width-hidden scale/100
-unit-width-iso-code integer-width/##0 rounding-mode-up unit/meter-per-second numbering-system/arab
-rounding-mode-half-ceiling numbering-system/deva decimal-auto
-scale/100 rounding-mode-half-odd unit/meter-per-second
-rounding-mode-floor unit-width-full-name decimal-always integer-width/00
-unit-width-narrow compact-short group-thousands numbering-system/arab unit/kilometer rounding-mode-half-odd
-integer-width/+0 rounding-mode-ceiling scientific latin unit/kilometer sign-accounting-except-zero unit-width-narrow
-unit/meter-per-second numbering-system/deva
-latin unit-width-full-name
-sign-accounting-negative notation-simple unit/celsius precision-integer scale/1E3
-latin
-precision-increment/0.50
-@@ permille rounding-mode-half-down scientific/sign-always
-sign-auto integer-width/00 precision-increment/0.50 unit-width-narrow
-integer-width/*000 .#/@@@+ percent notation-simple group-on-aligned unit-width-full-name rounding-mode-half-ceiling
-sign-accounting group-off .00/@@@ rounding-mode-half-floor
-decimal-always integer-width/00 sign-auto
-unit-width-iso-code decimal-always
-measure-unit/length-meter group-off integer-width/00
-group-min2 latin rounding-mode-half-ceiling
-scale/-1 integer-width/##0 compact-long
-sign-accounting group-off decimal-auto engineering/+eee numbering-system/deva
-decimal-auto rounding-mode-half-even
-unit-width-short scale/-1 sign-accounting-negative
-latin .00/@@@ sign-negative
+rounding-mode-half-down decimal-auto numbering-system/arab currency/JPY unit-width-hidden scale/100
+unit-width-iso-code integer-width/##0 rounding-mode-down unit/meter-per-second numbering-system/arab
+rounding-mode-half-odd numbering-system/deva decimal-auto
+scale/100 rounding-mode-half-down unit/meter-per-second
+rounding-mode-ceiling unit-width-full-name decimal-always integer-width/00
+rounding-mode-half-floor unit-width-narrow compact-short unit/kilometer
+group-thousands unit-width-short numbering-system/deva rounding-mode-unnecessary precision-currency-cash scale/0.5
+unit-width-short rounding-mode-half-down
+unit-width-iso-code integer-width/##0
+unit-width-short decimal-auto rounding-mode-half-odd scale/100 precision-unlimited
+scientific/sign-always
+scientific/*ee
+scale/100 numbering-system/arab unit-width-hidden
+decimal-auto currency/EUR unit-width-iso-code
+scale/0.5 decimal-auto sign-accounting-except-zero numbering-system/arab .0# measure-unit/length-meter compact-short
+unit/meter-per-second unit-width-iso-code scientific/sign-always
+rounding-mode-unnecessary decimal-always scientific/sign-always unit/kilogram integer-width/*000
+permille rounding-mode-half-odd integer-width/00 numbering-system/deva sign-auto
+integer-width/##0 decimal-always currency/JPY
+decimal-always compact-short
+latin .00/@@@ integer-width/00
+group-min2
+sign-auto scale/100 group-min2
+decimal-auto unit-width-full-name precision-unlimited group-auto
+precision-currency-standard integer-width-trunc
+integer-width/+0 scientific/sign-always sign-negative
 scale/0.5 unit-width-hidden group-auto latin
-rounding-mode-floor group-auto unit-width-iso-code
+rounding-mode-ceiling group-auto unit-width-iso-code
 integer-width/00 engineering decimal-auto
-precision-increment/5 unit-width-narrow rounding-mode-half-floor
+rounding-mode-half-floor unit-width-narrow precision-increment/5
 sign-accounting-always group-thousands unit/celsius engineering/+eee decimal-always
-permille decimal-always rounding-mode-half-odd numbering-system/arab group-off
-decimal-auto numbering-system/deva group-min2
-latin sign-accounting-except-zero decimal-always
-scale/1E3 integer-width/00 sign-except-zero
-unit-width-hidden group-on-aligned unit/meter-per-second
-integer-width-trunc latin decimal-auto scale/-1
-unit/celsius integer-width-trunc decimal-always unit-width-narrow sign-auto
-precision-increment/5 group-min2 numbering-system/arab scale/-1
-scale/-1
-group-thousands scientific/sign-always unit/celsius
-sign-accounting-negative
-group-thousands precision-increment/5
-decimal-auto sign-auto integer-width-trunc unit-width-short group-on-aligned
-integer-width/00 unit/meter-per-second sign-negative compact-short
+decimal-auto group-off rounding-mode-half-floor numbering-system/arab permille
+numbering-system/deva sign-accounting-always integer-width/##0
+unit/meter-per-second scale/0.5
+scale/1E3 rounding-mode-floor
+compact-short
+latin scale/-1 scientific group-on-aligned
+unit-width-hidden sign-accounting-always
+group-on-aligned rounding-mode-unnecessary latin @@*
+sign-accounting-negative integer-width/##0 unit/celsius decimal-always precision-integer
+scale/-1 scientific/sign-always
+sign-auto unit-width-hidden
+sign-negative rounding-mode-floor
+@# sign-accounting-except-zero scale/-1 decimal-always
+unit-width-iso-code percent scale/100 scientific/sign-always decimal-auto
 unit-width-full-name sign-except-zero
 scale/-1 scientific/sign-always precision-currency-standard integer-width/##0 sign-accounting-except-zero decimal-auto
-compact-short sign-negative rounding-mode-half-down scale/-1 group-on-aligned
-rounding-mode-ceiling group-min2 scale/1E3 decimal-always sign-never
+compact-short sign-negative rounding-mode-half-even scale/-1 group-on-aligned
+rounding-mode-up group-min2 scale/1E3 decimal-always sign-never
 unit-width-hidden scale/1E3 decimal-always group-auto
 unit-width-hidden currency/EUR
 unit/celsius sign-never latin
 group-thousands compact-long currency/EUR scale/1E3 integer-width/00 sign-auto
-unit/meter-per-second integer-width/##0 unit-width-iso-code scientific rounding-mode-down sign-accounting-except-zero
+unit/meter-per-second integer-width/##0 unit-width-iso-code scientific rounding-mode-unnecessary sign-accounting-except-zero
 scale/-1 .0/w decimal-always group-off
 unit-width-hidden decimal-auto .0# sign-auto
 .00/@@@ compact-short sign-except-zero
@@ -240,12 +241,12 @@ sign-except-zero percent integer-width/+0 scale/-1 compact-long latin
 scale/1E3 scientific/sign-always
 numbering-system/arab sign-except-zero decimal-always unit-width-full-name scale/100
 scale/100 sign-auto decimal-always
-compact-long integer-width/00 unit-width-short rounding-mode-half-floor
+compact-long integer-width/00 unit-width-short rounding-mode-half-ceiling
 scale/0.5 sign-negative latin group-min2
 currency/JPY scale/0.5 integer-width/##0 latin
-rounding-mode-half-ceiling
-rounding-mode-up percent
-engineering/+eee rounding-mode-half-floor
+rounding-mode-half-odd
+rounding-mode-down percent
+engineering/+eee rounding-mode-half-ceiling
 precision-currency-standard integer-width/+0 decimal-auto sign-auto
 unit/kilometer precision-increment/0.50 unit-width-short
 sign-accounting-always decimal-auto group-off unit-width-hidden
@@ -256,7 +257,7 @@ integer-width-trunc numbering-system/deva compact-short currency/USD precision-c
 integer-width/##0 numbering-system/arab compact-long
 engineering precision-currency-cash decimal-auto
 .#/@@@+ percent group-auto integer-width/##0 sign-auto unit-width-short
-group-on-aligned unit-width-hidden rounding-mode-half-ceiling
+group-on-aligned unit-width-hidden rounding-mode-half-odd
 precision-integer permille unit-width-full-name integer-width/+0 scientific/sign-always
 decimal-auto sign-never unit-width-hidden group-off
 decimal-always numbering-system/deva @@*
@@ -264,64 +265,63 @@ scale/1E3 unit-width-iso-code
 group-auto decimal-always
 .00* decimal-always integer-width/##0 group-on-aligned
 latin @@
-rounding-mode-half-floor integer-width-trunc latin .0/w
-scale/1E3 integer-width/*000 unit/kilogram decimal-auto unit-width-full-name
-@@@#
-integer-width/+0 unit-width-full-name sign-negative
-group-min2 numbering-system/deva scale/-1 unit-width-short
-compact-short rounding-mode-down .0# decimal-auto
-currency/EUR rounding-mode-floor numbering-system/arab unit-width-full-name
-currency/USD integer-width/##0 group-min2
-decimal-auto unit-width-narrow sign-auto unit/meter-per-second
-group-off precision-increment/0.05
-integer-width/*000 numbering-system/arab unit-width-short group-auto unit/meter-per-second sign-auto
-rounding-mode-ceiling group-min2
-group-off @@ sign-never scale/0.5 scientific/sign-always integer-width-trunc
-sign-accounting-always scale/0.5 integer-width/##0 rounding-mode-ceiling
-scale/0.5 decimal-always currency/USD scientific/*ee
-sign-always latin integer-width-trunc
-engineering/+eee group-on-aligned
+.0/w rounding-mode-half-floor
+decimal-auto sign-accounting currency/JPY @@
+unit-width-short precision-increment/0.50 currency/EUR scale/0.5
+precision-increment/5 scale/1E3
+integer-width/*000 numbering-system/arab decimal-auto
+group-off scale/100 precision-integer unit-width-iso-code
+scale/1E3 integer-width/*000 sign-except-zero
+integer-width/##0 currency/EUR decimal-auto .#/@@@+
+scale/100 integer-width-trunc
+sign-except-zero compact-short rounding-mode-half-down
+decimal-always group-off sign-accounting-except-zero
+integer-width/00 unit-width-full-name .0/w group-on-aligned
+rounding-mode-up decimal-always
+scientific unit-width-iso-code integer-width/00 decimal-auto rounding-mode-unnecessary @#
+currency/JPY scientific precision-integer group-thousands decimal-always
+sign-never currency/EUR rounding-mode-down
+decimal-auto unit/kilometer group-min2 rounding-mode-half-ceiling
+.00*
 unit-width-iso-code group-min2
 decimal-always sign-always group-auto percent
-sign-auto integer-width/##0 rounding-mode-ceiling
-.0/w rounding-mode-up decimal-always numbering-system/deva
-decimal-auto
+sign-auto integer-width/##0 rounding-mode-up
+.0/w rounding-mode-down decimal-always numbering-system/deva
 .0# decimal-always group-on-aligned latin sign-auto scale/0.5
 unit-width-iso-code latin engineering
 compact-short measure-unit/length-meter sign-negative
 unit-width-hidden scale/100 decimal-always numbering-system/arab integer-width-trunc unit/kilometer
 group-auto decimal-auto .0/w
 group-auto
-unit-width-iso-code rounding-mode-floor engineering/+eee precision-currency-cash
+unit-width-iso-code rounding-mode-ceiling engineering/+eee precision-currency-cash
 decimal-always compact-short @@ currency/EUR numbering-system/deva
-unit/meter-per-second rounding-mode-down
-sign-accounting-always rounding-mode-half-down percent compact-short
-group-auto unit-width-narrow
-scale/0.5 sign-auto unit/kilogram
-unit-width-full-name precision-unlimited scale/-1 numbering-system/arab group-min2
-sign-accounting-always
-currency/JPY unit-width-full-name decimal-always rounding-mode-half-up
-unit-width-hidden percent scale/100 integer-width/##0 .00* compact-short
-integer-width/00 decimal-always sign-accounting-except-zero compact-long measure-unit/length-meter
-precision-increment/5 numbering-system/deva rounding-mode-half-floor integer-width-trunc scientific/sign-always scale/-1
+unit/meter-per-second rounding-mode-unnecessary
+percent compact-short rounding-mode-half-floor
+unit-width-iso-code integer-width/00 numbering-system/deva
+decimal-always unit-width-hidden group-min2 latin compact-short
+notation-simple rounding-mode-down precision-currency-cash group-off
+unit-width-hidden decimal-always latin
+scale/0.5 numbering-system/arab percent
+sign-accounting-negative compact-long rounding-mode-unnecessary integer-width/##0 group-auto
+group-on-aligned sign-accounting rounding-mode-unnecessary latin engineering
+integer-width-trunc scale/-1 rounding-mode-half-ceiling precision-increment/5 numbering-system/deva
 numbering-system/deva integer-width/00
-scale/1E3 rounding-mode-ceiling group-on-aligned sign-always decimal-auto
+scale/1E3 rounding-mode-up group-on-aligned sign-always decimal-auto
 group-min2 decimal-auto latin
 scale/100 decimal-always unit/celsius sign-negative
 scale/-1 unit-width-narrow integer-width-trunc
 notation-simple currency/USD decimal-auto
-scale/1E3 unit/celsius rounding-mode-down engineering integer-width/00 .00 group-thousands
-rounding-mode-half-floor sign-accounting-except-zero
+scale/1E3 unit/celsius rounding-mode-unnecessary engineering integer-width/00 .00 group-thousands
+rounding-mode-half-ceiling sign-accounting-except-zero
 sign-negative scale/1E3
-group-off unit-width-iso-code rounding-mode-half-down decimal-always latin
+group-off unit-width-iso-code rounding-mode-half-even decimal-always latin
 latin group-thousands compact-short
-permille rounding-mode-half-down compact-long
+permille rounding-mode-half-even compact-long
 latin sign-accounting unit-width-iso-code group-off
 scientific unit-width-hidden decimal-always
-precision-increment/0.50 scientific/sign-always rounding-mode-half-ceiling integer-width/+0
+precision-increment/0.50 scientific/sign-always rounding-mode-half-odd integer-width/+0
 unit/meter-per-second notation-simple scale/0.5 unit-width-iso-code
-.00*
-sign-negative scale/0.5 permille rounding-mode-up
+sign-negative scale/0.5 permille rounding-mode-down
 scale/100 group-min2
 latin unit-width-narrow currency/USD decimal-auto sign-never .0#
 currency/JPY scientific/sign-always unit-width-narrow decimal-auto
@@ -331,20 +331,21 @@ numbering-system/arab integer-width/00 currency/JPY group-on-aligned notation-si
 scientific/*ee latin integer-width-trunc
 scale/-1 numbering-system/deva integer-width/##0 sign-accounting-always unit-width-full-name .0#
 sign-always integer-width-trunc engineering/+eee
-rounding-mode-up scale/1E3 sign-never integer-width/00
-sign-except-zero rounding-mode-half-odd integer-width/*000 precision-unlimited
-decimal-auto unit-width-full-name unit/meter-per-second rounding-mode-half-odd
-engineering rounding-mode-floor scale/1E3
+rounding-mode-down scale/1E3 sign-never integer-width/00
+sign-except-zero rounding-mode-half-down integer-width/*000 precision-unlimited
+decimal-auto unit-width-full-name unit/meter-per-second rounding-mode-half-down
+engineering rounding-mode-ceiling scale/1E3
 decimal-auto measure-unit/length-meter scale/100 engineering
 scale/-1 sign-accounting-except-zero
 percent sign-auto scientific
 sign-accounting precision-currency-standard
 sign-negative integer-width/+0 decimal-always precision-currency-standard unit-width-short
+latin
 numbering-system/arab sign-always decimal-always integer-width/+0
 unit-width-narrow sign-never scale/-1 decimal-auto
 numbering-system/deva scale/1E3 measure-unit/length-meter group-min2
 scale/0.5 notation-simple unit-width-iso-code .0/w
-decimal-auto rounding-mode-half-ceiling scale/1E3
+decimal-auto rounding-mode-half-odd scale/1E3
 unit-width-iso-code
 latin rounding-mode-half-up
 group-off integer-width/*000
@@ -352,17 +353,17 @@ decimal-auto unit-width-full-name notation-simple integer-width-trunc latin
 unit/celsius decimal-auto
 precision-increment/0.05
 scale/0.5 group-auto
-rounding-mode-up compact-short
-.00* rounding-mode-half-even
+rounding-mode-down compact-short
+.00* rounding-mode-floor
 integer-width/*000 unit-width-iso-code group-auto percent
-latin rounding-mode-down decimal-always @#
-rounding-mode-floor scale/0.5 unit-width-full-name group-auto .00
+latin rounding-mode-unnecessary decimal-always @#
+rounding-mode-ceiling scale/0.5 unit-width-full-name group-auto .00
 scale/100 unit-width-hidden integer-width/*000 sign-auto latin decimal-auto
-unit/meter-per-second rounding-mode-down unit-width-narrow precision-increment/0.50 numbering-system/arab scale/1E3
-sign-always precision-increment/0.50 rounding-mode-half-down group-on-aligned
+unit/meter-per-second rounding-mode-unnecessary unit-width-narrow precision-increment/0.50 numbering-system/arab scale/1E3
+sign-always precision-increment/0.50 rounding-mode-half-even group-on-aligned
 unit-width-narrow integer-width/##0
 sign-accounting group-thousands decimal-auto @@* unit/meter-per-second
-rounding-mode-ceiling group-on-aligned scale/-1 unit-width-narrow
+rounding-mode-up group-on-aligned scale/-1 unit-width-narrow
 precision-unlimited scale/100
 group-min2 sign-accounting-always precision-currency-standard decimal-auto scale/-1
 notation-simple sign-accounting-negative latin group-on-aligned
@@ -370,20 +371,20 @@ integer-width/+0 measure-unit/length-meter unit-width-narrow group-min2 scale/0.
 measure-unit/length-meter precision-increment/0.05
 integer-width/*000 unit/kilogram .##
 unit/kilometer precision-currency-standard numbering-system/deva
-decimal-auto unit-width-hidden rounding-mode-ceiling scale/-1
+decimal-auto unit-width-hidden rounding-mode-up scale/-1
 unit-width-hidden
 sign-never scale/100
-.00/@@@ rounding-mode-half-ceiling integer-width/##0 group-on-aligned engineering measure-unit/length-meter
-rounding-mode-half-down decimal-always engineering group-min2 precision-increment/0.50 unit-width-iso-code
+.00/@@@ rounding-mode-half-odd integer-width/##0 group-on-aligned engineering measure-unit/length-meter
+rounding-mode-half-even decimal-always engineering group-min2 precision-increment/0.50 unit-width-iso-code
 group-off
 decimal-auto numbering-system/arab integer-width-trunc currency/JPY sign-accounting-negative
 sign-accounting-always unit-width-short
-sign-accounting-always rounding-mode-down percent unit-width-hidden
+sign-accounting-always rounding-mode-unnecessary percent unit-width-hidden
 numbering-system/arab percent
 .00 scale/0.5 integer-width-trunc
-engineering rounding-mode-half-even
+engineering rounding-mode-floor
 engineering sign-except-zero integer-width/+0
-scientific/*ee unit-width-hidden decimal-auto rounding-mode-up @@
+scientific/*ee unit-width-hidden decimal-auto rounding-mode-down @@
 currency/JPY scale/-1 group-on-aligned latin
 scale/100 compact-short
 unit/kilogram latin
@@ -394,21 +395,20 @@ engineering .00 integer-width/+0
 sign-accounting precision-unlimited decimal-always
 precision-integer scale/0.5 sign-accounting-except-zero
 numbering-system/deva integer-width/##0 scale/0.5 @@@# group-min2
-scale/100 rounding-mode-half-even scientific/*ee numbering-system/deva
-group-on-aligned rounding-mode-half-ceiling .## numbering-system/deva unit-width-hidden
-group-min2
+scale/100 rounding-mode-floor scientific/*ee numbering-system/deva
+group-on-aligned rounding-mode-half-odd .## numbering-system/deva unit-width-hidden
 decimal-always integer-width-trunc
 group-off notation-simple
-rounding-mode-half-down integer-width/+0
+rounding-mode-half-even integer-width/+0
 scale/100 sign-never numbering-system/arab
 latin decimal-auto sign-accounting scale/100 .##
-group-min2 rounding-mode-half-even decimal-always unit-width-full-name scientific
-.00/@@@ group-off rounding-mode-floor unit-width-short
+sign-except-zero rounding-mode-half-floor decimal-always unit-width-full-name scientific
+.00/@@@ group-off rounding-mode-ceiling unit-width-short
 .00 group-min2 numbering-system/arab
 scale/1E3 currency/EUR compact-long
 unit/celsius sign-accounting scientific/*ee integer-width/+0
 group-auto integer-width/*000 scientific/*ee
-precision-unlimited decimal-auto integer-width/##0 rounding-mode-half-ceiling
+precision-unlimited decimal-auto integer-width/##0 rounding-mode-half-odd
 numbering-system/deva precision-increment/0.50 group-on-aligned
 scale/1E3 decimal-always precision-increment/5 unit/meter-per-second unit-width-narrow sign-negative numbering-system/deva
 permille scale/1E3 scientific numbering-system/deva
@@ -417,87 +417,90 @@ currency/EUR
 unit-width-full-name sign-accounting-negative
 scale/1E3 sign-negative
 compact-long scale/-1 .00 sign-always
-latin rounding-mode-floor integer-width-trunc
-rounding-mode-half-floor decimal-auto
+latin rounding-mode-ceiling integer-width-trunc
+rounding-mode-half-ceiling decimal-auto
+scale/-1
 sign-negative scale/100 group-off
-decimal-auto precision-currency-cash rounding-mode-half-odd
+decimal-auto precision-currency-cash rounding-mode-half-down
 scale/0.5 numbering-system/deva unit-width-hidden rounding-mode-half-up sign-except-zero
-rounding-mode-half-even unit-width-full-name sign-auto
+rounding-mode-floor unit-width-full-name sign-auto
 unit/kilogram
 sign-auto precision-increment/0.05
 decimal-auto unit/kilometer
-group-min2 integer-width-trunc sign-accounting-negative rounding-mode-half-ceiling unit-width-full-name precision-currency-standard scale/0.5
+group-min2 integer-width-trunc sign-accounting-negative rounding-mode-half-odd unit-width-full-name precision-currency-standard scale/0.5
 sign-accounting-except-zero integer-width/00 permille group-min2
 engineering integer-width/##0 sign-accounting-always
 unit-width-short latin sign-accounting-except-zero compact-long
 engineering
-decimal-auto @@ scale/0.5 rounding-mode-half-odd engineering
-numbering-system/deva rounding-mode-half-ceiling permille
-decimal-always integer-width/00
-sign-negative integer-width-trunc rounding-mode-half-odd scientific unit-width-full-name
-precision-increment/5 rounding-mode-ceiling decimal-always latin scale/100
-integer-width/##0 scientific decimal-auto sign-always
-numbering-system/arab scientific unit-width-short
-integer-width/+0 precision-increment/5 engineering unit-width-narrow scale/-1
-unit-width-short integer-width/*000 currency/USD
-group-auto scale/100 decimal-always permille
-decimal-auto rounding-mode-floor currency/EUR group-auto
-rounding-mode-half-floor scale/1E3
-compact-long integer-width/*000 rounding-mode-half-ceiling
-decimal-auto .#/@@@+
-decimal-always rounding-mode-up unit-width-full-name .0#
-rounding-mode-half-even scientific/sign-always integer-width/00 sign-accounting latin decimal-always
+decimal-auto @@ scale/0.5 rounding-mode-half-down engineering
+rounding-mode-half-floor permille sign-except-zero scale/1E3 numbering-system/deva
+integer-width/*000 unit-width-short scientific/sign-always numbering-system/deva decimal-auto group-auto
+group-min2 decimal-always scale/1E3 unit-width-narrow
+latin group-auto .00 unit-width-hidden measure-unit/length-meter engineering
+group-min2 rounding-mode-half-odd
+integer-width/##0 latin rounding-mode-half-up group-off sign-negative .00/@@@
+decimal-always integer-width/##0 scale/0.5 @#
+integer-width/+0 decimal-always numbering-system/deva rounding-mode-half-floor
+sign-except-zero compact-long
+scale/-1 precision-increment/5
+integer-width/+0 latin
+unit/celsius unit-width-short
+sign-except-zero
+decimal-always rounding-mode-down unit-width-full-name .0#
+rounding-mode-floor scientific/sign-always integer-width/00 sign-accounting latin decimal-always
 scale/-1 decimal-always sign-except-zero group-min2
-rounding-mode-half-odd precision-unlimited sign-except-zero unit/kilometer decimal-always
+rounding-mode-half-down precision-unlimited sign-except-zero unit/kilometer decimal-always
 currency/EUR @@ sign-except-zero unit-width-narrow scale/-1
 sign-accounting-negative compact-long group-min2
 latin integer-width/*000
-rounding-mode-half-ceiling numbering-system/deva scale/0.5 group-min2 compact-short decimal-auto unit/meter-per-second
-rounding-mode-half-ceiling scale/1E3 precision-currency-standard decimal-always group-off integer-width/##0
-decimal-always group-off unit-width-iso-code currency/USD precision-increment/5
-group-min2 scale/-1
-rounding-mode-half-floor decimal-auto currency/EUR latin
-latin @@ decimal-always scale/100 integer-width/+0 currency/USD
-integer-width/+0 latin decimal-always .00*
-group-min2 unit-width-short precision-currency-cash sign-accounting-except-zero
-@@@# sign-accounting-except-zero integer-width/00 scientific
-unit/meter-per-second rounding-mode-half-even scale/-1 unit-width-full-name engineering/+eee numbering-system/arab
-sign-never decimal-auto
-sign-accounting-except-zero scientific/sign-always
-sign-accounting-always unit-width-narrow
-group-min2 scale/1E3 rounding-mode-half-ceiling
-sign-except-zero numbering-system/deva group-min2 unit-width-narrow
-rounding-mode-half-down sign-accounting group-auto decimal-always
-group-on-aligned @@
-numbering-system/deva unit/kilometer
-decimal-auto numbering-system/arab scientific/sign-always
-scale/1E3 latin sign-never precision-unlimited unit-width-short integer-width/##0
-.## group-thousands currency/USD
-precision-increment/0.05 scale/100 integer-width/+0
-group-min2 unit-width-iso-code decimal-always rounding-mode-ceiling
-.0/w unit-width-narrow group-thousands
-integer-width/+0 numbering-system/arab rounding-mode-half-down
-integer-width/##0 rounding-mode-half-even numbering-system/arab
-scale/-1 unit/kilogram
-decimal-auto sign-accounting-always
-group-thousands decimal-always precision-increment/0.50 numbering-system/deva sign-accounting-except-zero
-notation-simple unit-width-narrow scale/100
-scientific/*ee
-group-on-aligned unit/kilometer
-unit-width-narrow rounding-mode-down currency/JPY .0# compact-long
-scale/100 numbering-system/deva sign-auto scientific/*ee
-unit-width-iso-code sign-always
-scale/0.5 integer-width-trunc
-.00* group-thousands rounding-mode-half-ceiling integer-width/##0
-integer-width/00 precision-increment/0.05 decimal-auto rounding-mode-up
-sign-auto rounding-mode-ceiling decimal-always unit-width-hidden numbering-system/arab
-integer-width-trunc group-off sign-except-zero rounding-mode-half-even
+rounding-mode-half-odd numbering-system/deva scale/0.5 group-min2 compact-short decimal-auto unit/meter-per-second
+decimal-always precision-currency-standard group-off rounding-mode-half-floor
+integer-width/##0 scale/-1 group-auto rounding-mode-half-down
+scientific .00/@@@
+numbering-system/deva
+integer-width/*000 scientific/sign-always rounding-mode-half-up sign-accounting-negative
+unit/kilogram numbering-system/deva scientific/*ee decimal-always rounding-mode-half-up group-min2 integer-width/##0
+unit/kilometer group-thousands compact-long numbering-system/deva
+integer-width/*000 engineering sign-accounting decimal-auto
+latin sign-accounting .00* integer-width/+0 scale/1E3 unit/kilogram
+rounding-mode-half-odd decimal-auto scale/-1 group-auto
+precision-integer latin
+scale/100 group-on-aligned
+integer-width-trunc sign-accounting-except-zero latin measure-unit/length-meter
+.00/@@@ group-min2
+unit-width-short engineering/+eee decimal-always scale/-1 measure-unit/length-meter
+rounding-mode-unnecessary compact-short precision-increment/0.50 decimal-auto
+unit-width-short scientific
+.00* group-auto sign-accounting-negative
+unit-width-short unit/kilometer
+decimal-auto scale/-1 integer-width/*000 sign-negative currency/JPY unit-width-narrow
+integer-width/##0 group-off @@@#
+sign-except-zero latin rounding-mode-half-up
+decimal-always rounding-mode-ceiling group-on-aligned
+decimal-always latin unit-width-short
+numbering-system/deva unit/kilogram
+integer-width/*000 numbering-system/deva scale/-1
+rounding-mode-unnecessary numbering-system/deva sign-accounting-negative decimal-auto
+unit-width-hidden numbering-system/arab
+decimal-always unit-width-short integer-width/##0
+unit-width-short unit/meter-per-second sign-always rounding-mode-ceiling
+scale/1E3
+group-on-aligned decimal-always latin unit-width-iso-code
+compact-long sign-accounting-negative group-on-aligned
+scale/0.5 integer-width/+0 rounding-mode-unnecessary
+rounding-mode-floor unit-width-hidden integer-width/*000 group-off
+latin rounding-mode-half-down
+numbering-system/arab decimal-auto
+group-thousands scientific .00* integer-width/##0 rounding-mode-half-odd
+integer-width/00 unit-width-hidden decimal-auto rounding-mode-up
+sign-auto rounding-mode-up decimal-always unit-width-hidden numbering-system/arab
+integer-width-trunc group-off sign-except-zero rounding-mode-floor
 currency/JPY decimal-auto latin scale/-1 precision-increment/5
 sign-always unit-width-short decimal-auto
 unit/kilogram scale/0.5 integer-width/##0 engineering/+eee
-group-min2 rounding-mode-down numbering-system/deva decimal-auto integer-width/00 currency/EUR
+group-min2 rounding-mode-unnecessary numbering-system/deva decimal-auto integer-width/00 currency/EUR
 engineering sign-accounting-always group-thousands
-scientific group-off unit/kilogram rounding-mode-half-even
+scientific group-off unit/kilogram rounding-mode-floor
 unit-width-hidden decimal-auto scale/100
 decimal-auto sign-always unit-width-short scientific/sign-always
 decimal-auto integer-width/##0 unit-width-iso-code sign-accounting group-off
@@ -506,10 +509,10 @@ integer-width/##0 latin group-auto scientific/sign-always unit-width-narrow
 unit-width-narrow
 scale/0.5 sign-always unit/meter-per-second integer-width/00
 unit-width-narrow group-thousands scientific
-rounding-mode-half-ceiling precision-increment/5 integer-width/+0 engineering/+eee
-integer-width-trunc rounding-mode-ceiling
+rounding-mode-half-odd precision-increment/5 integer-width/+0 engineering/+eee
+integer-width-trunc rounding-mode-up
 scientific/*ee measure-unit/length-meter sign-accounting-always
-decimal-always scientific group-min2 .#/@@@+ rounding-mode-ceiling scale/0.5
+decimal-always scientific group-min2 .#/@@@+ rounding-mode-up scale/0.5
 integer-width/00 precision-currency-cash
 group-on-aligned unit-width-short decimal-always integer-width/##0 latin precision-unlimited rounding-mode-half-up
 engineering scale/1E3 sign-accounting-negative unit-width-iso-code
@@ -519,335 +522,340 @@ measure-unit/length-meter group-on-aligned engineering integer-width/##0
 decimal-auto scale/0.5 group-thousands
 group-min2 decimal-auto
 unit/celsius unit-width-narrow scientific
-precision-increment/5 currency/EUR numbering-system/arab rounding-mode-half-even integer-width/+0
+precision-increment/5 currency/EUR numbering-system/arab rounding-mode-floor integer-width/+0
 precision-unlimited scale/-1 group-off
-integer-width/00 rounding-mode-up .0/w
+integer-width/00 rounding-mode-down .0/w
 unit-width-full-name compact-long
 scale/0.5 decimal-auto
-numbering-system/deva
-rounding-mode-half-odd sign-accounting
+rounding-mode-half-down sign-accounting
 numbering-system/arab sign-negative compact-long
 notation-simple .0#
 precision-increment/0.50 sign-always unit-width-hidden latin
 .## scale/0.5 notation-simple integer-width/*000
 decimal-always group-auto scale/-1
-unit-width-iso-code rounding-mode-ceiling sign-accounting-always
+unit-width-iso-code rounding-mode-up sign-accounting-always
 numbering-system/deva group-auto integer-width/+0 decimal-always
 sign-always decimal-always
 notation-simple unit-width-iso-code
-precision-increment/5 unit-width-iso-code rounding-mode-half-down
+precision-increment/5 unit-width-iso-code rounding-mode-half-even
 latin sign-never engineering/+eee
-currency/EUR rounding-mode-ceiling scale/0.5
-sign-auto decimal-auto
-.00/@@@ compact-short
-latin decimal-auto scale/1E3
-.00/@@@ scale/0.5 numbering-system/arab compact-long integer-width/+0
-notation-simple latin decimal-auto permille
-numbering-system/arab integer-width/+0 unit/kilometer
+scale/0.5 rounding-mode-half-floor currency/EUR integer-width/+0
+group-auto scale/0.5 integer-width/00
+currency/JPY decimal-always
+group-off scale/1E3
+integer-width/+0 unit-width-hidden numbering-system/arab scale/0.5
+@@* numbering-system/deva currency/JPY rounding-mode-down
+unit/meter-per-second
+numbering-system/arab scale/0.5 unit-width-iso-code
 unit-width-iso-code scale/0.5
 group-auto notation-simple .##
-sign-auto latin rounding-mode-half-ceiling
-sign-auto scale/1E3 rounding-mode-down
+sign-auto latin rounding-mode-half-odd
+sign-auto scale/1E3 rounding-mode-unnecessary
 decimal-auto scientific/sign-always unit-width-iso-code
 scale/1E3 numbering-system/arab decimal-auto precision-integer
-precision-currency-cash integer-width/##0 sign-never rounding-mode-half-down
+precision-currency-cash integer-width/##0 sign-never rounding-mode-half-even
 scale/100 decimal-always group-min2
 precision-unlimited sign-accounting-negative scale/0.5
 notation-simple latin group-auto
 latin decimal-auto precision-integer sign-accounting-always group-min2
-.#/@@@+ rounding-mode-half-down
+.#/@@@+ rounding-mode-half-even
 decimal-auto unit-width-iso-code scientific group-off unit/kilometer
-decimal-auto numbering-system/arab unit-width-narrow group-thousands rounding-mode-up integer-width/*000
+decimal-auto numbering-system/arab unit-width-narrow group-thousands rounding-mode-down integer-width/*000
 integer-width/+0 group-auto scale/-1 .00* rounding-mode-half-up
 unit-width-iso-code sign-accounting-always scientific
 integer-width-trunc decimal-always group-off .0/w unit-width-full-name
 group-auto unit-width-full-name precision-increment/5 integer-width-trunc sign-accounting
 unit/kilogram scientific scale/0.5
-scale/1E3 rounding-mode-half-down decimal-always group-min2 numbering-system/deva
+scale/1E3 rounding-mode-half-even decimal-always group-min2 numbering-system/deva
 precision-integer decimal-always compact-long
 sign-never numbering-system/deva scale/0.5 integer-width/+0
 numbering-system/deva group-off scientific
-unit/kilogram rounding-mode-half-down .00/@@@ notation-simple latin unit-width-narrow
-group-min2 sign-except-zero rounding-mode-down
+unit/kilogram rounding-mode-half-even .00/@@@ notation-simple latin unit-width-narrow
+group-min2 sign-except-zero rounding-mode-unnecessary
 unit-width-hidden measure-unit/length-meter rounding-mode-half-up
 sign-always decimal-always unit-width-hidden @@*
 @@
 .00 rounding-mode-half-up engineering unit/kilometer
 decimal-auto integer-width/##0
 scale/0.5 group-thousands
-decimal-auto group-auto .00 rounding-mode-down
+decimal-auto group-auto .00 rounding-mode-unnecessary
 unit-width-full-name integer-width/*000
 scale/1E3 integer-width/00 currency/EUR
-scale/1E3 rounding-mode-half-floor decimal-auto
+scale/1E3 rounding-mode-half-ceiling decimal-auto
 scientific/sign-always scale/0.5 decimal-always integer-width-trunc group-min2
 precision-integer scale/100 integer-width/00 unit-width-narrow engineering numbering-system/arab
 scientific/sign-always unit-width-narrow @# group-off sign-never
 compact-long @@@# numbering-system/deva
 decimal-auto latin measure-unit/length-meter
-notation-simple integer-width/##0 currency/JPY rounding-mode-half-down
+notation-simple integer-width/##0 currency/JPY rounding-mode-half-even
 unit/meter-per-second decimal-always scale/1E3 sign-accounting-always .00
 sign-accounting-always scale/0.5
 integer-width-trunc scale/1E3 numbering-system/arab decimal-always
 scale/1E3 unit-width-narrow engineering/+eee
 sign-negative unit/celsius group-min2 numbering-system/deva
-numbering-system/arab rounding-mode-down sign-negative
-permille compact-short decimal-always latin
-integer-width-trunc .00/@@@ scientific/*ee group-off latin scale/1E3
-latin unit-width-full-name scale/-1 group-auto sign-except-zero
-rounding-mode-floor unit/meter-per-second
-compact-long decimal-always integer-width/*000 numbering-system/arab
-sign-always group-min2 unit-width-hidden integer-width/*000
-integer-width-trunc unit/kilometer
-numbering-system/arab
-integer-width-trunc scientific @@ unit-width-narrow latin
-numbering-system/arab decimal-always sign-accounting .00/@@@ scale/100 integer-width/+0
-unit-width-full-name group-off
-sign-accounting-always precision-unlimited rounding-mode-down
+decimal-auto rounding-mode-half-floor
+unit-width-short .## compact-long
+sign-negative decimal-always integer-width/*000 unit-width-full-name engineering/+eee group-on-aligned
+numbering-system/deva decimal-auto unit-width-iso-code
+unit-width-iso-code scale/-1 decimal-auto
+integer-width/00 rounding-mode-up sign-accounting-always
+integer-width/*000 scientific/sign-always currency/JPY
+compact-short integer-width-trunc rounding-mode-half-even decimal-auto
+rounding-mode-half-floor unit-width-full-name
+group-on-aligned unit/celsius integer-width/*000 rounding-mode-half-up
+sign-accounting-always decimal-always rounding-mode-up numbering-system/arab scale/0.5
+unit/celsius .#/@@@+ sign-never
+sign-accounting-always precision-unlimited rounding-mode-unnecessary
 scale/100 precision-unlimited rounding-mode-half-up unit-width-narrow
-scale/0.5 scientific/*ee .00/@@@ sign-accounting-except-zero group-thousands currency/USD rounding-mode-floor
+scale/0.5 scientific/*ee .00/@@@ sign-accounting-except-zero group-thousands currency/USD rounding-mode-ceiling
 decimal-auto precision-increment/5
 decimal-always integer-width/##0 sign-except-zero precision-currency-cash engineering
 numbering-system/arab unit-width-short
-@@* unit/meter-per-second rounding-mode-ceiling sign-accounting-except-zero
+@@* unit/meter-per-second rounding-mode-up sign-accounting-except-zero
 integer-width-trunc unit/kilometer compact-short unit-width-hidden group-off
 .0/w unit-width-short currency/USD decimal-auto integer-width/+0
-unit-width-full-name rounding-mode-half-ceiling compact-long unit/meter-per-second
-scientific/sign-always rounding-mode-half-floor scale/1E3 decimal-always group-off
+unit-width-full-name rounding-mode-half-odd compact-long unit/meter-per-second
+scientific/sign-always rounding-mode-half-ceiling scale/1E3 decimal-always group-off
 decimal-always currency/EUR scale/-1 integer-width/00 .00*
-precision-integer group-thousands compact-short permille rounding-mode-half-down
+precision-integer group-thousands compact-short permille rounding-mode-half-even
 numbering-system/arab unit-width-hidden decimal-auto precision-increment/5
-rounding-mode-half-even numbering-system/deva
+rounding-mode-half-floor sign-negative decimal-auto
 scale/0.5 sign-accounting group-auto engineering decimal-auto numbering-system/arab
 precision-increment/0.50 percent
 @@@# group-thousands numbering-system/arab
-scale/-1 scientific/sign-always
 compact-long group-auto
 unit/kilogram scale/-1 compact-long decimal-auto
 unit/celsius scale/100 group-auto integer-width-trunc sign-always
 .00* integer-width/##0
-rounding-mode-half-floor engineering latin
+rounding-mode-half-ceiling engineering latin
 .00/@@@ scale/1E3
 decimal-always unit/kilometer sign-accounting-except-zero unit-width-iso-code
-rounding-mode-half-ceiling unit-width-hidden scale/1E3
+rounding-mode-half-odd unit-width-hidden scale/1E3
 unit-width-narrow decimal-auto @#
-engineering/+eee rounding-mode-up decimal-always unit-width-narrow scale/1E3
-sign-auto unit/meter-per-second rounding-mode-down group-auto
+engineering/+eee rounding-mode-down decimal-always unit-width-narrow scale/1E3
+sign-auto unit/meter-per-second rounding-mode-unnecessary group-auto
 scale/-1 unit-width-hidden precision-integer currency/JPY
 .#/@@@+ scientific/*ee scale/-1
 scale/100 decimal-auto group-off latin precision-currency-cash
 decimal-auto @@@#
 latin scale/-1 decimal-auto sign-always
+numbering-system/arab
 scale/0.5 .0/w
-integer-width/00 rounding-mode-half-ceiling
+integer-width/00 rounding-mode-half-odd
 decimal-auto permille
 numbering-system/deva precision-increment/0.50 integer-width/00 engineering
 integer-width/00 unit-width-iso-code scale/0.5 sign-accounting-always
 @@ integer-width/00
-decimal-always .00* scientific/sign-always rounding-mode-half-floor group-min2 numbering-system/deva
+numbering-system/deva .00* scientific/sign-always rounding-mode-half-floor sign-never
 latin currency/EUR engineering/+eee integer-width-trunc
 currency/JPY scale/-1 decimal-auto
 integer-width/*000 numbering-system/deva decimal-always
 .## sign-never unit-width-iso-code integer-width/##0 latin
 integer-width/00 group-on-aligned unit/kilometer decimal-auto sign-except-zero
-scale/1E3 rounding-mode-floor scientific/sign-always group-on-aligned numbering-system/arab
+scale/1E3 rounding-mode-ceiling scientific/sign-always group-on-aligned numbering-system/arab
 sign-auto compact-short decimal-auto currency/USD group-thousands
-rounding-mode-half-ceiling unit/kilogram integer-width/##0 scale/0.5 group-off
+rounding-mode-half-odd unit/kilogram integer-width/##0 scale/0.5 group-off
 decimal-auto measure-unit/length-meter unit-width-narrow
-rounding-mode-down decimal-always integer-width/00 engineering/+eee
+rounding-mode-unnecessary decimal-always integer-width/00 engineering/+eee
 sign-except-zero group-min2 unit/celsius unit-width-iso-code
-decimal-always rounding-mode-down integer-width/*000 scientific/*ee
+decimal-always rounding-mode-unnecessary integer-width/*000 scientific/*ee
 unit-width-full-name decimal-auto currency/USD sign-except-zero engineering/+eee
 @@* unit-width-hidden scientific
-rounding-mode-half-floor latin decimal-auto
+rounding-mode-half-ceiling latin decimal-auto
 integer-width/*000 @@* numbering-system/arab
 sign-accounting-always precision-currency-cash
 integer-width/##0 .00/@@@ latin
 scale/0.5 latin decimal-always
 compact-short unit/meter-per-second
-integer-width/00 rounding-mode-up
+integer-width/00 rounding-mode-down
+rounding-mode-floor numbering-system/deva
 scientific decimal-auto scale/0.5 percent
-rounding-mode-up percent unit-width-hidden integer-width/*000
+rounding-mode-down percent unit-width-hidden integer-width/*000
 sign-accounting .## numbering-system/deva measure-unit/length-meter unit-width-full-name
 unit-width-full-name scientific/sign-always decimal-always
 integer-width/*000 decimal-always group-on-aligned
 sign-accounting-always group-off unit/celsius unit-width-narrow .#/@@@+
-engineering rounding-mode-half-floor
+engineering rounding-mode-half-ceiling
 decimal-always scale/-1 engineering/+eee
-rounding-mode-floor sign-accounting-negative
-numbering-system/arab sign-accounting
-unit-width-narrow integer-width-trunc rounding-mode-down sign-accounting-except-zero currency/USD
-decimal-auto scale/1E3 sign-accounting-except-zero group-min2 unit/kilogram
-unit-width-narrow unit/kilometer numbering-system/arab scale/100 group-min2
-compact-short rounding-mode-down integer-width-trunc scale/0.5 @@@# numbering-system/arab
+rounding-mode-half-floor decimal-auto
+rounding-mode-half-down unit/kilometer
+latin decimal-always group-min2
+scale/-1 unit-width-narrow numbering-system/arab compact-long precision-unlimited
+rounding-mode-half-down @@ unit-width-full-name integer-width-trunc group-auto
+compact-short integer-width/*000 sign-accounting rounding-mode-unnecessary
+compact-short decimal-always integer-width/*000 rounding-mode-half-even .0#
 numbering-system/deva unit/meter-per-second
 unit-width-hidden latin integer-width-trunc
-integer-width/##0 precision-unlimited engineering group-thousands rounding-mode-half-floor
+integer-width/##0 precision-unlimited engineering group-thousands rounding-mode-half-ceiling
 numbering-system/deva unit/meter-per-second decimal-auto
 decimal-auto scale/0.5 sign-except-zero
 currency/USD group-min2 engineering/+eee sign-always
-decimal-auto rounding-mode-floor sign-always
-rounding-mode-half-odd decimal-auto
-group-on-aligned integer-width/##0 permille numbering-system/arab
-integer-width/##0 numbering-system/arab
-compact-long integer-width/00 group-thousands decimal-auto
-currency/JPY sign-accounting-negative
-group-auto unit-width-full-name notation-simple currency/EUR
-decimal-auto group-min2 unit-width-full-name
-unit-width-full-name decimal-auto group-thousands @@@#
-integer-width/##0 unit-width-hidden permille
-@@* measure-unit/length-meter group-off
-latin .0# engineering
-integer-width/##0 compact-long unit-width-narrow sign-accounting
-rounding-mode-half-even unit-width-hidden
-latin group-off
-sign-always rounding-mode-half-ceiling @@*
-scale/100 numbering-system/arab integer-width/*000 group-on-aligned decimal-always rounding-mode-half-down
-currency/EUR scientific rounding-mode-half-odd
+decimal-auto rounding-mode-ceiling sign-always
+group-off rounding-mode-half-even
+decimal-auto group-thousands sign-negative integer-width/*000 unit-width-iso-code
+unit-width-short
+precision-currency-standard permille rounding-mode-half-even
+scale/1E3 integer-width/*000 engineering/+eee
+group-auto rounding-mode-half-ceiling integer-width/00
+group-min2 scale/1E3 rounding-mode-half-ceiling unit-width-iso-code
+integer-width/00 scale/-1 scientific/*ee sign-except-zero
+rounding-mode-half-ceiling unit-width-full-name sign-except-zero numbering-system/arab
+integer-width/00 unit-width-full-name
+unit-width-hidden sign-negative scientific/sign-always integer-width/00
+rounding-mode-up scale/-1 group-auto
+numbering-system/arab unit-width-hidden
+sign-always scale/1E3 integer-width/+0
+scale/100 numbering-system/arab integer-width/*000 group-on-aligned decimal-always rounding-mode-half-even
+currency/EUR scientific rounding-mode-half-down
 sign-negative
 integer-width/*000 unit/celsius numbering-system/deva sign-auto compact-long
 scientific unit-width-full-name scale/-1
-unit-width-short rounding-mode-ceiling group-min2 percent
-sign-negative scale/1E3 rounding-mode-half-down @@ latin currency/EUR
+unit-width-short rounding-mode-up group-min2 percent
+sign-negative scale/1E3 rounding-mode-half-even @@ latin currency/EUR
 .## unit/kilometer sign-negative scale/0.5 latin group-on-aligned unit-width-narrow
 unit-width-full-name currency/USD sign-auto
 decimal-always unit-width-hidden
 integer-width/+0 group-auto
-rounding-mode-half-down decimal-auto
+rounding-mode-half-even decimal-auto
 scale/-1 sign-negative precision-currency-standard
-scale/100 notation-simple rounding-mode-half-odd
-group-off numbering-system/deva decimal-always
-integer-width/+0 compact-long scale/-1
-compact-short integer-width-trunc decimal-always
-unit-width-narrow integer-width/##0 currency/JPY
-unit/celsius scale/-1 sign-accounting-negative scientific .00
-decimal-always rounding-mode-half-ceiling numbering-system/deva
-scientific/sign-always rounding-mode-half-down numbering-system/arab
+notation-simple rounding-mode-half-floor
+numbering-system/arab sign-never
+.## sign-accounting-always
+engineering/+eee rounding-mode-half-floor
+rounding-mode-half-ceiling decimal-always
+group-thousands scientific/*ee numbering-system/arab scale/0.5 sign-auto
+scale/0.5 engineering/+eee
+integer-width/+0 sign-accounting-negative
+precision-currency-cash decimal-always
 integer-width/00 compact-long
 scale/0.5 group-on-aligned
 group-on-aligned measure-unit/length-meter engineering .0# numbering-system/deva
 measure-unit/length-meter numbering-system/deva
 scale/1E3 percent group-off
-notation-simple integer-width-trunc rounding-mode-half-floor sign-accounting-negative unit/celsius unit-width-short
+rounding-mode-half-ceiling
+notation-simple integer-width-trunc rounding-mode-half-ceiling sign-accounting-negative unit/celsius unit-width-short
 unit-width-iso-code group-off
 percent scale/0.5
 sign-always unit-width-full-name numbering-system/arab currency/USD scale/-1 integer-width/*000
+sign-accounting-negative
 group-min2 sign-negative @# integer-width-trunc
 currency/USD group-off precision-currency-standard compact-long numbering-system/arab integer-width/*000
 decimal-always .0# scale/-1 sign-accounting-except-zero
 integer-width/00 sign-accounting-always group-min2 @@
 latin sign-accounting-except-zero scale/100 integer-width/*000 unit-width-iso-code
-sign-accounting rounding-mode-half-even
+sign-accounting rounding-mode-floor
 numbering-system/deva unit-width-full-name
 group-min2 scale/0.5 engineering currency/EUR unit-width-full-name
-latin unit-width-short rounding-mode-down
-rounding-mode-half-up scale/-1 unit-width-narrow numbering-system/arab decimal-always measure-unit/length-meter
-rounding-mode-half-even sign-auto unit-width-full-name integer-width/*000 decimal-always
+latin unit-width-short rounding-mode-unnecessary
+unit-width-narrow decimal-always rounding-mode-half-floor integer-width/+0 numbering-system/arab scale/-1 measure-unit/length-meter
+rounding-mode-floor sign-auto unit-width-full-name integer-width/*000 decimal-always
 sign-accounting integer-width/00 notation-simple group-off unit-width-full-name
-unit-width-narrow rounding-mode-half-ceiling scale/-1 latin
+unit-width-narrow rounding-mode-half-odd scale/-1 latin
 sign-auto currency/EUR group-thousands integer-width/00
 scientific integer-width/00 .00/@@@
 precision-increment/0.50 compact-short unit-width-short permille
 decimal-always unit/kilogram scale/100 group-thousands latin integer-width/*000
-rounding-mode-half-floor currency/USD numbering-system/arab
-unit-width-narrow rounding-mode-up sign-negative unit/celsius
+rounding-mode-half-ceiling currency/USD numbering-system/arab
+unit-width-narrow rounding-mode-down sign-negative unit/celsius
 group-thousands scale/0.5 numbering-system/deva
 .0# decimal-auto scale/100 group-on-aligned numbering-system/arab integer-width-trunc
 scale/100 scientific/*ee decimal-always group-on-aligned
 unit-width-hidden sign-accounting-negative scientific/*ee group-auto
 scale/-1 sign-accounting-always @@@#
-rounding-mode-half-down scientific/*ee scale/-1 decimal-auto unit-width-short
+rounding-mode-half-even scientific/*ee scale/-1 decimal-auto unit-width-short
 decimal-always group-thousands scale/100
 scale/0.5 numbering-system/arab notation-simple decimal-always
 compact-short group-thousands decimal-auto measure-unit/length-meter
 scale/0.5 measure-unit/length-meter unit-width-narrow decimal-auto
 unit-width-short percent numbering-system/arab scale/0.5
 integer-width/+0 group-off unit-width-narrow engineering latin
-unit-width-iso-code integer-width/+0 rounding-mode-ceiling decimal-always
+unit-width-iso-code integer-width/+0 rounding-mode-up decimal-always
 decimal-always group-on-aligned
 decimal-always integer-width/##0
 integer-width/##0 scale/1E3
-group-off @# rounding-mode-up decimal-auto
+group-off @# rounding-mode-down decimal-auto
 scale/100 unit/kilogram engineering latin
 integer-width/*000 engineering/+eee scale/1E3 precision-unlimited sign-always
 precision-increment/5 rounding-mode-half-up currency/USD sign-auto
-rounding-mode-half-floor numbering-system/deva
+rounding-mode-half-ceiling numbering-system/deva
 sign-never scale/-1 permille
 permille integer-width/*000 sign-negative latin
 precision-integer group-on-aligned latin
-rounding-mode-ceiling group-thousands decimal-always integer-width/00
+rounding-mode-up group-thousands decimal-always integer-width/00
 precision-unlimited decimal-always
-@# rounding-mode-ceiling numbering-system/arab unit/kilometer
+@# rounding-mode-up numbering-system/arab unit/kilometer
 group-on-aligned numbering-system/deva unit/kilogram
 sign-accounting-negative scale/1E3 unit-width-iso-code group-thousands unit/celsius precision-increment/0.50
 numbering-system/deva precision-currency-standard
 decimal-always integer-width/##0 scale/100
 numbering-system/deva decimal-always group-min2
 scale/100
-group-auto unit-width-hidden precision-increment/0.50 currency/USD rounding-mode-half-down integer-width/00
+group-auto unit-width-hidden precision-increment/0.50 currency/USD rounding-mode-half-even integer-width/00
 group-min2 integer-width/00 currency/JPY precision-increment/0.05
 unit-width-full-name group-thousands integer-width/##0 decimal-auto sign-never scale/-1
 decimal-auto engineering
-scale/1E3 decimal-auto integer-width/##0 rounding-mode-up sign-accounting
-latin rounding-mode-half-even scientific/sign-always precision-increment/5 unit-width-short currency/USD decimal-always
+scale/1E3 decimal-auto integer-width/##0 rounding-mode-down sign-accounting
+latin rounding-mode-floor scientific/sign-always precision-increment/5 unit-width-short currency/USD decimal-always
 integer-width/00 decimal-auto engineering/+eee
-scale/-1 integer-width-trunc rounding-mode-half-ceiling decimal-always @#
+decimal-always integer-width/00
+scale/-1 integer-width-trunc rounding-mode-half-odd decimal-always @#
 group-off integer-width/+0 .00
 latin unit-width-iso-code measure-unit/length-meter
-precision-increment/5 numbering-system/arab rounding-mode-up notation-simple integer-width-trunc scale/-1
+precision-increment/5 numbering-system/arab rounding-mode-down notation-simple integer-width-trunc scale/-1
 precision-currency-cash currency/JPY sign-negative
 scale/100 decimal-always unit-width-short
 integer-width/+0 currency/EUR
 decimal-always numbering-system/deva notation-simple
-decimal-auto rounding-mode-half-odd integer-width/00 scientific/*ee
+decimal-auto rounding-mode-half-down integer-width/00 scientific/*ee
 @@ compact-long group-min2
 .00 scale/1E3 integer-width/##0 engineering permille group-min2
-rounding-mode-half-odd decimal-auto unit-width-narrow engineering
+rounding-mode-half-down decimal-auto unit-width-narrow engineering
 integer-width/##0 decimal-auto
 latin integer-width/*000 sign-accounting-always
 numbering-system/deva .0/w group-on-aligned
 scale/100 sign-accounting-except-zero decimal-auto
-compact-long rounding-mode-half-odd unit-width-narrow numbering-system/deva scale/0.5
+compact-long rounding-mode-half-down unit-width-narrow numbering-system/deva scale/0.5
 precision-increment/5 sign-accounting-except-zero
 scientific
 precision-currency-standard numbering-system/deva sign-accounting-except-zero scale/-1 group-min2
-sign-always unit-width-narrow .0# group-on-aligned latin rounding-mode-up
-rounding-mode-up decimal-auto
-engineering/+eee numbering-system/deva scale/-1 rounding-mode-floor
-integer-width-trunc unit/celsius
-group-on-aligned numbering-system/arab sign-accounting-always measure-unit/length-meter
-precision-increment/5 unit-width-iso-code group-off
-numbering-system/arab group-on-aligned sign-accounting-always scale/-1
-compact-long integer-width/##0 decimal-auto rounding-mode-ceiling
-@# scale/-1
-integer-width/##0 rounding-mode-up
+sign-always unit-width-narrow .0# group-on-aligned latin rounding-mode-down
+decimal-auto rounding-mode-half-floor scale/-1
+group-thousands integer-width/##0
+decimal-always group-off
+scale/100 rounding-mode-up decimal-always
+numbering-system/deva measure-unit/length-meter integer-width/00
+scale/-1 group-min2 rounding-mode-half-odd decimal-always
+decimal-auto integer-width/##0 rounding-mode-up
+compact-long scale/-1 @#
+integer-width/##0 rounding-mode-down
 latin integer-width/*000 scientific/*ee
-rounding-mode-half-ceiling scale/-1
-precision-unlimited scale/0.5 numbering-system/arab rounding-mode-half-ceiling sign-auto integer-width/*000
-unit-width-short measure-unit/length-meter rounding-mode-up
+rounding-mode-half-odd scale/-1
+precision-unlimited scale/0.5 numbering-system/arab rounding-mode-half-odd sign-auto integer-width/*000
+unit-width-short measure-unit/length-meter rounding-mode-down
 sign-accounting-negative .00 unit-width-short
 engineering/+eee group-auto currency/JPY decimal-auto sign-always
-unit-width-iso-code decimal-auto rounding-mode-half-odd
+unit-width-iso-code decimal-auto rounding-mode-half-down
 numbering-system/arab precision-currency-cash
 rounding-mode-half-up decimal-always
 rounding-mode-half-up decimal-auto integer-width-trunc group-off scale/1E3 scientific/*ee
-rounding-mode-ceiling sign-negative @@ decimal-auto scale/-1
+rounding-mode-up sign-negative @@ decimal-auto scale/-1
 currency/EUR scientific/*ee unit-width-short
-rounding-mode-half-odd unit-width-iso-code .00
+rounding-mode-half-down unit-width-iso-code .00
 @# scale/-1 decimal-auto integer-width/##0
 notation-simple unit-width-narrow decimal-auto integer-width-trunc
 integer-width-trunc precision-integer
-rounding-mode-down unit/kilogram
-rounding-mode-half-down currency/JPY decimal-auto integer-width/+0
+rounding-mode-unnecessary unit/kilogram
+rounding-mode-half-even currency/JPY decimal-auto integer-width/+0
 integer-width/*000 engineering
 permille scale/0.5 integer-width-trunc decimal-auto
 permille group-off
-group-min2 rounding-mode-up sign-accounting-always
-scale/1E3 .0/w decimal-auto unit-width-iso-code compact-short rounding-mode-half-floor
+group-min2 rounding-mode-down sign-accounting-always
+scale/1E3 .0/w decimal-auto unit-width-iso-code compact-short rounding-mode-half-ceiling
 decimal-always scientific/sign-always @@@# scale/100 latin sign-negative group-min2
-decimal-auto group-thousands rounding-mode-up scale/-1
+decimal-auto group-thousands rounding-mode-down scale/-1
 group-off engineering/+eee sign-accounting-except-zero scale/1E3
-notation-simple currency/JPY rounding-mode-half-odd unit-width-short
-rounding-mode-half-ceiling currency/EUR integer-width/+0 engineering
+notation-simple currency/JPY rounding-mode-half-down unit-width-short
+rounding-mode-half-odd currency/EUR integer-width/+0 engineering
 integer-width/*000 decimal-auto unit-width-hidden
 currency/EUR scientific group-off integer-width-trunc
 unit-width-full-name sign-accounting-always
@@ -855,54 +863,54 @@ latin scale/-1 group-off precision-increment/0.50
 integer-width/##0 sign-except-zero scale/1E3 group-auto
 decimal-auto scale/100 compact-long
 percent notation-simple sign-accounting-always group-off
-rounding-mode-ceiling scale/-1 latin decimal-always
+rounding-mode-up scale/-1 latin decimal-always
 decimal-auto engineering scale/0.5 group-auto sign-accounting-always integer-width/00
 decimal-auto scientific/*ee
 notation-simple decimal-auto currency/USD
 scale/100 scientific/*ee group-thousands integer-width/00 sign-never unit-width-short
 rounding-mode-half-up integer-width/##0 unit-width-full-name decimal-always
 permille scale/0.5 decimal-always sign-always
-rounding-mode-half-floor scale/100
+rounding-mode-half-ceiling scale/100
 sign-accounting-always scale/100
 scale/0.5 numbering-system/arab .00/@@@
 scientific integer-width/*000 rounding-mode-half-up permille decimal-always
 decimal-always latin
 decimal-auto unit/kilometer .##
-scale/0.5 integer-width-trunc engineering rounding-mode-half-ceiling
+scale/0.5 integer-width-trunc engineering rounding-mode-half-odd
 permille unit-width-narrow integer-width/00 decimal-always
 unit-width-full-name
-unit/celsius numbering-system/deva rounding-mode-up decimal-always
+unit/celsius numbering-system/deva rounding-mode-down decimal-always
 decimal-always precision-unlimited
 group-on-aligned .## decimal-always scientific
-rounding-mode-half-floor numbering-system/deva measure-unit/length-meter
-rounding-mode-half-odd group-min2 decimal-always unit/meter-per-second scale/-1
-unit-width-iso-code scale/0.5 rounding-mode-up .00 group-thousands decimal-auto integer-width/*000
+rounding-mode-half-ceiling numbering-system/deva measure-unit/length-meter
+unit/meter-per-second latin scale/1E3 rounding-mode-half-floor
+scientific scale/0.5 rounding-mode-half-up .00* group-min2 sign-never integer-width/*000
 unit-width-short scale/100 sign-accounting-always
-decimal-auto sign-never rounding-mode-half-ceiling
-scientific/sign-always scale/1E3 unit/kilometer rounding-mode-half-up integer-width/*000
+decimal-auto sign-never rounding-mode-half-odd
+scientific/sign-always scale/1E3 unit/kilometer rounding-mode-half-floor integer-width/*000
 group-min2 unit/celsius unit-width-narrow
 permille sign-negative
-rounding-mode-half-floor @@*
+rounding-mode-half-ceiling @@*
 decimal-auto scale/0.5 currency/JPY sign-never
 currency/EUR latin decimal-always group-auto
 sign-negative notation-simple
 scientific scale/-1 decimal-auto sign-accounting-except-zero latin
 scientific scale/1E3 measure-unit/length-meter integer-width/*000 numbering-system/deva
-integer-width/+0 rounding-mode-floor unit-width-narrow
-decimal-auto rounding-mode-half-ceiling percent
+integer-width/+0 rounding-mode-ceiling unit-width-narrow
+decimal-auto rounding-mode-half-odd percent
 group-off integer-width-trunc latin unit-width-iso-code
 sign-accounting-always percent
-decimal-always rounding-mode-down numbering-system/deva integer-width/00
-group-thousands rounding-mode-floor decimal-auto scale/1E3
-decimal-auto unit-width-full-name rounding-mode-half-odd latin scale/100
+decimal-always rounding-mode-unnecessary numbering-system/deva integer-width/00
+group-thousands rounding-mode-ceiling decimal-auto scale/1E3
+decimal-auto unit-width-full-name rounding-mode-half-down latin scale/100
 latin @@* unit-width-narrow
 group-thousands integer-width/*000
 integer-width/##0 currency/USD
 integer-width/00 sign-accounting unit-width-full-name
-rounding-mode-up sign-accounting-negative
-@@* rounding-mode-half-odd scale/1E3 engineering/+eee numbering-system/arab
-engineering/+eee unit-width-iso-code rounding-mode-half-down
-sign-always integer-width/*000 group-on-aligned .00* rounding-mode-half-floor
+rounding-mode-down sign-accounting-negative
+@@* rounding-mode-half-down scale/1E3 engineering/+eee numbering-system/arab
+engineering/+eee unit-width-iso-code rounding-mode-half-even
+sign-always integer-width/*000 group-on-aligned .00* rounding-mode-half-ceiling
 integer-width/*000 .0/w decimal-always
 scale/100 engineering/+eee sign-accounting-always
 compact-short scale/-1 sign-accounting .##
@@ -911,31 +919,32 @@ scale/1E3 engineering numbering-system/arab sign-except-zero
 decimal-auto sign-except-zero
 latin scale/-1
 .0# scientific/sign-always group-on-aligned unit-width-full-name integer-width/+0
-rounding-mode-floor unit-width-narrow scale/100 scientific/sign-always numbering-system/arab
-scale/-1 unit-width-hidden currency/USD sign-negative precision-increment/5
-decimal-auto numbering-system/arab sign-except-zero percent precision-unlimited
-latin group-thousands integer-width/*000 scale/1E3
-decimal-auto compact-short integer-width/*000 rounding-mode-ceiling
-precision-currency-standard measure-unit/length-meter
-scale/100 rounding-mode-half-odd numbering-system/deva integer-width-trunc
-integer-width/00 group-min2 sign-except-zero rounding-mode-ceiling
+rounding-mode-half-floor unit-width-narrow scientific/sign-always
+compact-short currency/JPY
+scientific/*ee group-thousands @@* rounding-mode-floor
+.00 latin scientific integer-width-trunc
+decimal-always numbering-system/deva precision-currency-standard
+rounding-mode-down scale/-1 numbering-system/arab decimal-always
+.00 engineering unit-width-hidden scale/-1
+integer-width-trunc notation-simple scale/100 .## numbering-system/deva
+integer-width/00 group-min2 sign-except-zero rounding-mode-up
 group-off decimal-always scale/-1 numbering-system/deva @@@#
-decimal-auto scale/-1 rounding-mode-up
+decimal-auto scale/-1 rounding-mode-down
 unit/kilogram group-thousands precision-currency-cash compact-short numbering-system/arab scale/100
-rounding-mode-up scientific/*ee numbering-system/arab sign-accounting unit/meter-per-second
-unit/kilometer scale/1E3
+sign-accounting numbering-system/arab scientific/*ee rounding-mode-half-floor integer-width/##0 unit/meter-per-second
+engineering/+eee integer-width/##0
 integer-width/*000 numbering-system/arab permille .0#
 latin compact-short group-auto sign-always @@
-scale/-1 rounding-mode-half-odd
-numbering-system/arab group-auto integer-width/00 currency/JPY decimal-auto rounding-mode-down
+scale/-1 rounding-mode-half-down
+numbering-system/arab group-auto integer-width/00 currency/JPY decimal-auto rounding-mode-unnecessary
 sign-accounting-except-zero integer-width/+0 unit/kilogram
 unit-width-short .00* scale/1E3 numbering-system/deva decimal-always
 unit-width-iso-code sign-always compact-short
 unit-width-full-name decimal-always group-auto scale/100
 scale/100 rounding-mode-half-up latin group-on-aligned percent
 sign-accounting-except-zero decimal-always scale/-1
-scale/0.5 rounding-mode-down .00 compact-long decimal-auto
-rounding-mode-ceiling integer-width/##0 unit-width-iso-code latin
+scale/0.5 rounding-mode-unnecessary .00 compact-long decimal-auto
+rounding-mode-up integer-width/##0 unit-width-iso-code latin
 integer-width/+0 scale/100
 group-auto integer-width/+0 decimal-auto unit-width-hidden unit/kilogram
 scientific/*ee group-on-aligned decimal-auto
@@ -947,23 +956,22 @@ unit/celsius unit-width-narrow precision-currency-standard engineering/+eee
 unit-width-short group-thousands sign-always latin decimal-auto
 unit/kilogram scientific/*ee decimal-always sign-accounting-except-zero
 scale/0.5 unit-width-narrow integer-width/00 engineering decimal-always sign-accounting-except-zero
-scientific/sign-always rounding-mode-half-down scale/-1 latin
+scientific/sign-always rounding-mode-half-even scale/-1 latin
 unit-width-iso-code measure-unit/length-meter sign-never
 .0/w unit-width-hidden scale/-1 integer-width/+0 currency/USD
-.## integer-width/##0 rounding-mode-half-even scale/1E3 sign-auto scientific/*ee
-rounding-mode-down currency/USD
+.## integer-width/##0 rounding-mode-floor scale/1E3 sign-auto scientific/*ee
+rounding-mode-unnecessary currency/USD
 unit/celsius .0/w decimal-auto integer-width-trunc
 scale/0.5 numbering-system/arab group-min2
 engineering scale/1E3 numbering-system/arab group-on-aligned decimal-auto
 scale/1E3 numbering-system/arab permille
-scale/1E3 numbering-system/arab rounding-mode-half-odd group-min2
-rounding-mode-half-even decimal-always
-measure-unit/length-meter .00 rounding-mode-floor integer-width/##0 decimal-auto
-scientific/*ee sign-accounting-always
-decimal-auto sign-accounting numbering-system/arab
-unit-width-iso-code integer-width-trunc
-unit-width-full-name scale/100 group-auto sign-negative
-scientific/*ee currency/EUR group-on-aligned @# integer-width/00 rounding-mode-half-down
+sign-accounting rounding-mode-half-floor
+currency/JPY scale/100 sign-except-zero group-auto rounding-mode-floor
+numbering-system/arab unit-width-full-name
+rounding-mode-half-ceiling latin decimal-always
+currency/JPY rounding-mode-half-even group-on-aligned
+unit-width-short group-off sign-negative decimal-auto
+scientific/*ee currency/EUR group-on-aligned @# integer-width/00 rounding-mode-half-even
 scale/-1 decimal-auto
 numbering-system/deva sign-accounting-always
 group-auto .00 unit-width-hidden currency/JPY sign-auto rounding-mode-half-up
@@ -972,9 +980,10 @@ currency/EUR engineering/+eee
 precision-integer decimal-always unit/celsius
 sign-always unit-width-full-name compact-short @@@# decimal-auto
 integer-width-trunc group-min2 scale/-1 decimal-auto scientific/sign-always
+precision-increment/0.50
 numbering-system/deva decimal-always
 sign-never group-thousands latin compact-short integer-width/*000
-rounding-mode-half-ceiling integer-width/00 latin group-thousands currency/EUR
+rounding-mode-half-odd integer-width/00 latin group-thousands currency/EUR
 unit-width-iso-code scientific/sign-always integer-width/+0
 scale/0.5 group-auto decimal-always
 sign-accounting-negative numbering-system/deva
@@ -982,19 +991,10 @@ sign-accounting-negative numbering-system/deva
 decimal-auto integer-width/##0 sign-accounting-except-zero unit/meter-per-second
 percent sign-accounting-negative
 measure-unit/length-meter unit-width-iso-code
-numbering-system/arab rounding-mode-half-ceiling precision-increment/5 integer-width-trunc decimal-always unit/kilometer unit-width-full-name
+numbering-system/arab rounding-mode-half-odd precision-increment/5 integer-width-trunc decimal-always unit/kilometer unit-width-full-name
 integer-width/+0 engineering/+eee
 currency/EUR unit-width-full-name
-latin rounding-mode-half-down currency/JPY unit-width-full-name
+latin rounding-mode-half-even currency/JPY unit-width-full-name
 unit-width-full-name group-auto
 decimal-auto sign-accounting-except-zero precision-currency-cash
-numbering-system/arab rounding-mode-half-ceiling
-numbering-system/deva @@ integer-width/##0 sign-auto unit-width-full-name group-on-aligned
-compact-long
-percent unit-width-narrow
-percent numbering-system/deva rounding-mode-half-odd
-scale/0.5 rounding-mode-up decimal-always group-thousands
-numbering-system/arab unit-width-short precision-increment/0.05 notation-simple
-scale/-1 numbering-system/arab precision-integer
-unit/meter-per-second integer-width/00 unit-width-iso-code
-rounding-mode-down numbering-system/arab decimal-auto
+numbering-system/arab rounding-mode-half-odd

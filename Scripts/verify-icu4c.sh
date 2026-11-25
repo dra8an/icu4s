@@ -463,6 +463,12 @@ icu $W/icu_rule_numbers Verification/rule-systems.txt Verification/rule-numbers.
 python3 -I -B Verification/compare_lines.py $W/rules-swift.txt $W/rules-icu.txt | cut -c1-300
 awk -F'\t' '$1=="en" || $1=="de"' $W/rules-icu.txt > Tests/Golden/rule-numbers-icu4c.txt
 echo
+echo "== number value monkey: $(wc -l < Verification/number-monkey-values.txt | tr -d ' ') random decimal numbers (Verification/number_monkey_values.py: up to 30 digits, exponents -30 to 30, halves, near powers of ten) × $(wc -l < Verification/number-monkey-value-skeletons.txt | tr -d ' ') skeletons, en de ar hi ja fr =="
+python3 -I -B Verification/number_monkey_values.py 300 Verification/number-monkey-values.txt Verification/number-monkey-value-skeletons.txt
+printf "en\nde\nar\nhi\nja\nfr\n" | $VERIFY numbers Verification/number-monkey-value-skeletons.txt Verification/number-monkey-values.txt > $W/number-values-swift.txt
+printf "en\nde\nar\nhi\nja\nfr\n" | icu $W/icu_numbers Verification/number-monkey-value-skeletons.txt Verification/number-monkey-values.txt > $W/number-values-icu.txt
+python3 -I -B Verification/compare_lines.py $W/number-values-swift.txt $W/number-values-icu.txt --show 10 | cut -c1-300
+echo
 echo "== unit monkey: $(wc -l < Verification/units-monkey-skeletons.txt | tr -d ' ') random unit skeletons (Verification/units_monkey_skeletons.py: prefixes, powers, products, per, mixed) × $(wc -l < Verification/units-monkey-numbers.txt | tr -d ' ') numbers, en de ar hi ja fr (known: unit/generic, 84 lines) =="
 python3 -I -B Verification/units_monkey_skeletons.py work/cldr/common/main/en.xml 1500 > Verification/units-monkey-skeletons.txt
 printf "en\nde\nar\nhi\nja\nfr\n" | $VERIFY numbers Verification/units-monkey-skeletons.txt Verification/units-monkey-numbers.txt > $W/units-monkey-swift.txt

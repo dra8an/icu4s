@@ -206,7 +206,8 @@ package final class NumberWriter: Sendable {
         pieces.hasCurrency = prefix.hasCurrency || suffix.hasCurrency
         pieces.hasPercent = prefix.hasPercent || suffix.hasPercent
         pieces.quantity = value
-        pieces.tooManyDigits = tooManyDigits
+        // A number that the mode `unnecessary` would have had to round: an error, and no text, as too many digits.
+        pieces.tooManyDigits = tooManyDigits || value.isInexact
         return pieces
     }
 

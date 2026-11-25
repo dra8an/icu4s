@@ -28,6 +28,9 @@ public enum RoundingMode: Sendable {
     case halfCeiling
     /// To the nearest number; a half goes toward negative infinity.
     case halfFloor
+    /// No rounding: a number that would have to be rounded is not written (the formatter returns nil), as ICU4C's
+    /// UNUM_ROUND_UNNECESSARY. A number with no more digits than the precision allows is written as it is.
+    case unnecessary
 }
 
 @usableFromInline
@@ -43,6 +46,9 @@ package struct DecimalQuantity: Sendable {
     /// is not zero (ICU4C chooses the sign before it applies the integer width: 1 with integer-width-trunc and
     /// sign-except-zero is "+0").
     package var wasCutToZero = false
+    /// True when a rounding with the mode `unnecessary` had to drop digits that were not zero: the number cannot be
+    /// written (ICU4C's U_FORMAT_INEXACT_ERROR).
+    package var isInexact = false
     package var isInfinite = false
     package var isNaN = false
     /// The fewest digits to show before and after the decimal point.
@@ -226,6 +232,7 @@ package struct DecimalQuantity: Sendable {
         case .halfOdd: return section == .lower || (section == .midpoint && !isEven)
         case .halfCeiling: return section == .lower || (section == .midpoint && isNegative)
         case .halfFloor: return section == .lower || (section == .midpoint && !isNegative)
+        case .unnecessary: return true   // the caller has marked the number inexact
         }
     }
 
@@ -256,6 +263,8 @@ package struct DecimalQuantity: Sendable {
         let isEven = nickel
             ? trailing < 2 || trailing > 7 || (trailing == 2 && section != .upper) || (trailing == 7 && section == .upper)
             : trailing % 2 == 0
+        // Digits are kept without zeros at the end, so digits are dropped here that are not all zero.
+        if mode == .unnecessary { isInexact = true }
         let down = DecimalQuantity.roundsDown(mode, isEven: isEven, isNegative: isNegative, section)
         if position >= digits.count {
             digits = []

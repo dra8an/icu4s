@@ -48,6 +48,7 @@ extension NumberOptions {
         "rounding-mode-ceiling": .ceiling, "rounding-mode-floor": .floor, "rounding-mode-down": .down, "rounding-mode-up": .up,
         "rounding-mode-half-even": .halfEven, "rounding-mode-half-odd": .halfOdd, "rounding-mode-half-ceiling": .halfCeiling,
         "rounding-mode-half-floor": .halfFloor, "rounding-mode-half-down": .halfDown, "rounding-mode-half-up": .halfUp,
+        "rounding-mode-unnecessary": .unnecessary,
     ]
     private static let groupings: [String: NumberGrouping] = [
         "group-off": .off, "group-min2": .min2, "group-auto": .auto, "group-on-aligned": .onAligned, "group-thousands": .thousands,
