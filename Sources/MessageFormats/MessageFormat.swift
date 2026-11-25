@@ -56,7 +56,9 @@ public struct MessageFormat: Sendable {
     final class State: @unchecked Sendable {
         let pattern: MessagePattern
         let locale: String
-        let formatters: [Int: ArgumentFormatter]
+        /// The formatter of each part that starts an argument with one, by the part's index (read in place: S2, 2026-11-24,
+        /// the copies of a formatter for each call were a fifth of a message's time).
+        let formatters: [ArgumentFormatter?]
         let defaultNumber: NumberOptionsFormatter
         let defaultDate: DatePatternFormatter?
         let cardinal: PluralRuleSet
@@ -70,7 +72,10 @@ public struct MessageFormat: Sendable {
 
         init(pattern: MessagePattern, locale: String, formatters: [Int: ArgumentFormatter], defaultNumber: NumberOptionsFormatter,
              defaultDate: DatePatternFormatter?, cardinal: PluralRuleSet, ordinal: PluralRuleSet, offsetFromUTC: Int, timeZone: TimeZoneRules?) {
-            (self.pattern, self.locale, self.formatters, self.defaultNumber, self.defaultDate) = (pattern, locale, formatters, defaultNumber, defaultDate)
+            (self.pattern, self.locale, self.defaultNumber, self.defaultDate) = (pattern, locale, defaultNumber, defaultDate)
+            var byIndex = [ArgumentFormatter?](repeating: nil, count: pattern.parts.count)
+            for (index, formatter) in formatters { byIndex[index] = formatter }
+            self.formatters = byIndex
             (self.cardinal, self.ordinal, self.offsetFromUTC, self.timeZone) = (cardinal, ordinal, offsetFromUTC, timeZone)
             argumentNames = pattern.parts.indices.map { i in
                 i > 0 && pattern.parts[i - 1].type == .argStart ? pattern.substring(pattern.parts[i]) : ""
@@ -101,7 +106,9 @@ public struct MessageFormat: Sendable {
         let number: MessageArgument
         let offset: Double
         var numberArgIndex = -1
-        var formatter: ArgumentFormatter?
+        /// The formatter of the number: the index of its part in `State.formatters`; -1: the locale's decimal format;
+        /// nil: not chosen yet.
+        var formatterIndex: Int?
         var numberString: [UInt16] = []
         var forReplaceNumber = false
 
@@ -117,14 +124,30 @@ public struct MessageFormat: Sendable {
         return formatter.format(secondsSince1970: seconds, offsetFromUTC: state.offsetFromUTC)
     }
 
-    func formatNumber(_ formatter: ArgumentFormatter, _ argument: MessageArgument) throws -> [UInt16] {
-        switch (formatter, argument) {
-        case (.number(let f, _), .double(let d)): return Array(f.format(d).utf16)
-        case (.number(let f, _), .int(let i)): return Array(f.format(i).utf16)
-        case (.date(let f), .date(let s)): return Array(formatDate(f, s).utf16)
-        case (.date(let f), .double(let ms)): return Array(formatDate(f, ms / 1000).utf16)
-        case (.date(let f), .int(let ms)): return Array(formatDate(f, Double(ms) / 1000).utf16)
+    func formatNumber(_ f: NumberOptionsFormatter, _ argument: MessageArgument) throws -> [UInt16] {
+        switch argument {
+        case .double(let d): return Array(f.format(d).utf16)
+        case .int(let i): return Array(f.format(i).utf16)
         default: throw MessageFormatError.illegalArgument
+        }
+    }
+
+    func formatDate(_ f: DatePatternFormatter, _ argument: MessageArgument) throws -> [UInt16] {
+        switch argument {
+        case .date(let s): return Array(formatDate(f, s).utf16)
+        case .double(let ms): return Array(formatDate(f, ms / 1000).utf16)
+        case .int(let ms): return Array(formatDate(f, Double(ms) / 1000).utf16)
+        default: throw MessageFormatError.illegalArgument
+        }
+    }
+
+    /// An argument with the formatter of the part at `index` (-1: the locale's decimal format), read in place.
+    func formatArgument(at index: Int, _ argument: MessageArgument) throws -> [UInt16] {
+        if index < 0 { return try formatNumber(state.defaultNumber, argument) }
+        switch state.formatters[index] {
+        case .number(let f, _)?: return try formatNumber(f, argument)
+        case .date(let f)?: return try formatDate(f, argument)
+        case nil: throw MessageFormatError.illegalArgument
         }
     }
 
@@ -141,9 +164,9 @@ public struct MessageFormat: Sendable {
             if part.type == .replaceNumber {
                 let context = plural!
                 if context.forReplaceNumber {
-                    out += context.numberString.isEmpty ? try formatNumber(context.formatter!, context.number) : context.numberString
+                    out += context.numberString.isEmpty ? try formatArgument(at: context.formatterIndex!, context.number) : context.numberString
                 } else {
-                    out += try formatNumber(.number(state.defaultNumber, isDecimalFormat: true), context.number)
+                    out += try formatNumber(state.defaultNumber, context.number)
                 }
                 i += 1
                 continue
@@ -163,15 +186,15 @@ public struct MessageFormat: Sendable {
                 out += "{\(argName)}".utf16
             } else if let context = plural, context.numberArgIndex == i - 2 {
                 if context.offset == 0 {
-                    out += context.numberString.isEmpty ? try formatNumber(context.formatter!, context.number) : context.numberString
+                    out += context.numberString.isEmpty ? try formatArgument(at: context.formatterIndex!, context.number) : context.numberString
                 } else {
-                    out += try formatNumber(context.formatter!, value!)
+                    out += try formatArgument(at: context.formatterIndex!, value!)
                 }
-            } else if let formatter = state.formatters[i - 2] {
-                out += try formatNumber(formatter, value!)
+            } else if state.formatters[i - 2] != nil {
+                out += try formatArgument(at: i - 2, value!)
             } else if argType == .none {
                 switch value! {
-                case .double, .int: out += try formatNumber(.number(state.defaultNumber, isDecimalFormat: true), value!)
+                case .double, .int: out += try formatNumber(state.defaultNumber, value!)
                 case .date(let s):
                     guard let df = state.defaultDate else { throw MessageFormatError.notBuilt("the locale's calendar for a date") }
                     out += formatDate(df, s).utf16
@@ -269,23 +292,28 @@ public struct MessageFormat: Sendable {
     func select(_ context: PluralContext, ordinal: Bool) throws -> String {
         let otherIndex = findOtherSubMessage(context.startIndex)
         context.numberArgIndex = findFirstPluralNumberArg(otherIndex, context.argName)
-        if context.numberArgIndex > 0, let formatter = state.formatters[context.numberArgIndex] { context.formatter = formatter }
-        if context.formatter == nil {
-            context.formatter = .number(state.defaultNumber, isDecimalFormat: true)
+        if context.numberArgIndex > 0, state.formatters[context.numberArgIndex] != nil { context.formatterIndex = context.numberArgIndex }
+        if context.formatterIndex == nil {
+            context.formatterIndex = -1
             context.forReplaceNumber = true
         }
-        context.numberString = try formatNumber(context.formatter!, context.number)
+        let index = context.formatterIndex!
+        context.numberString = try formatArgument(at: index, context.number)
         let rules = ordinal ? state.ordinal : state.cardinal
-        if case .number(let f, true) = context.formatter! {
-            var quantity: DecimalQuantity
-            switch context.number {
-            case .int(let n): quantity = DecimalQuantity(n)
-            default: quantity = DecimalQuantity(context.number.doubleValue ?? 0)
-            }
-            f.round(&quantity)
-            return rules.rules.category(quantity.pluralOperands()).rawValue
-        }
+        if index < 0 { return rules.rules.category(roundedOperands(state.defaultNumber, context.number)).rawValue }
+        if case .number(let f, true)? = state.formatters[index] { return rules.rules.category(roundedOperands(f, context.number)).rawValue }
         return rules.rules.category(PluralOperands(context.number.doubleValue ?? 0)).rawValue
+    }
+
+    /// The plural operands of a number as a decimal format rounds it.
+    func roundedOperands(_ f: NumberOptionsFormatter, _ number: MessageArgument) -> PluralOperands {
+        var quantity: DecimalQuantity
+        switch number {
+        case .int(let n): quantity = DecimalQuantity(n)
+        default: quantity = DecimalQuantity(number.doubleValue ?? 0)
+        }
+        f.round(&quantity)
+        return quantity.pluralOperands()
     }
 
     func findPluralSubMessage(_ start: Int, _ context: PluralContext, _ number: Double, ordinal: Bool) throws -> Int {
