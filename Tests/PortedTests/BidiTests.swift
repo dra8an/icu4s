@@ -188,3 +188,118 @@ private func expected(_ levels: [UInt8], _ order: [Int], _ removed: [Bool]) -> (
         #expect(visual.unicodeScalars.elementsEqual("A\u{5D1}\u{1DB10}\u{300}\u{5D0}B".unicodeScalars))
     }
 }
+
+/// The exemplar character of each bidi class in cbididat.c's charFromDirProp (ES is "+" since Unicode 4.0.1), by
+/// UCharDirection.
+private let charFromDirProp: [UInt32] = [0x61, 0x5D0, 0x30, 0x2B, 0x25, 0x660, 0x2C, 0xA, 0x9, 0x20, 0x26, 0x202A, 0x202D, 0x627, 0x202B, 0x202E,
+                                         0x202C, 0x308, 0x200C, 0x2068, 0x2066, 0x2067, 0x2069]
+
+/// ICU4C's pseudo-characters of cbiditst.c (buildPseudoTables): ASCII that stands for characters of each bidi class.
+private func pseudoToScalar(_ c: Character) -> Unicode.Scalar {
+    let columns = Array("0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz")
+    let special: [Character: UInt32] = ["`": 0x300, "@": 0x200E, "&": 0x200F, "_": 0x1F, "|": 0x2029, "[": 0x202A, "]": 0x202B, "^": 0x202C,
+                                        "{": 0x202D, "}": 0x202E, "~": 0x7F]
+    if let value = special[c] { return Unicode.Scalar(value)! }
+    if let i = columns.firstIndex(of: c) {
+        switch i {
+        case 0..<6: return Unicode.Scalar(0x30 + UInt32(i))!
+        case 6..<10: return Unicode.Scalar(0x666 + UInt32(i - 6))!
+        case 10..<16: return Unicode.Scalar(0x631 + UInt32(i - 10))!
+        case 16..<32: return Unicode.Scalar(0x5D7 + UInt32(i - 16))!
+        case 32..<36: return Unicode.Scalar(0x5CC + UInt32(i - 32))!
+        default: return Unicode.Scalar(0x61 + UInt32(i - 36))!
+        }
+    }
+    return c.unicodeScalars.first!
+}
+
+/// The pseudo-character of a scalar (u16ToPseudo): the inverse of pseudoToScalar.
+private func scalarToPseudo(_ s: Unicode.Scalar) -> Character {
+    let all = Array("0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz`@&_|[]^{}~ !\"#$%'()*+,-./:;<=>?\\")
+    return all.first { pseudoToScalar($0) == s } ?? "?"
+}
+
+@Suite struct CBiDiTestMore {
+    /// cbididat.c's 23 cases (Tests/Golden/cbiditst-tests.tsv, from Verification/cbiditst_tests.sh): the direction, the
+    /// paragraph level, the levels and the visual map of the text or of its line. The cases with a paragraph level
+    /// that icu4s has no direction for (UBIDI_DEFAULT_RTL, explicit levels 2 and up, overrides) are left out.
+    @Test func testBidi() throws {
+        let golden = try String(contentsOfFile: LoadedData.checkout + "/Tests/Golden/cbiditst-tests.tsv", encoding: .utf8)
+        var checked = 0
+        for row in golden.split(separator: "\n") where !row.hasPrefix("#") {
+            let f = row.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
+            let numbers = { (i: Int) in f[i].split(separator: " ").map { Int($0)! } }
+            let direction: BidiDirection
+            switch Int(f[3])! {
+            case 0: direction = .leftToRight
+            case 1: direction = .rightToLeft
+            case 254: direction = .auto
+            default: continue
+            }
+            checked += 1
+            let text = String(String.UnicodeScalarView(numbers(2).map { Unicode.Scalar(charFromDirProp[$0])! }))
+            let resolved = resolver.resolve(text, direction: direction)
+            let (start, limit) = (Int(f[4])!, Int(f[5])!)
+            let line = start == -1 ? 0..<resolved.count : start..<limit
+            let levels = resolved.lineLevels(line).map(Int.init)
+            // ICU4C's ubidi_getDirection: of a whole text, the paragraph levels count too (an L at level 2 in an RTL paragraph is
+            // MIXED); of a line, only its levels.
+            let directionLevels = start == -1 ? levels + resolved.paragraphs.map { Int($0.level) } : levels
+            let lineDirection = directionLevels.allSatisfy { $0 & 1 == 0 } ? 0 : directionLevels.allSatisfy { $0 & 1 == 1 } ? 1 : 2
+            // ICU4C's shortcut (bidiconf.cpp's checkLevels allows it): a text of one direction gets the paragraph level
+            // everywhere, where icu4s gives the levels of UAX #9 (known-differences.md); the order is the same.
+            let shortcut = lineDirection == Int(f[6])! && lineDirection != 2 && Set(numbers(8)).count == 1
+            #expect(levels == numbers(8) || shortcut, "case \(f[1]): levels")
+            let indexes = Array(text.unicodeScalars.indices) + [text.endIndex]
+            let visual = resolved.visualOrder(indexes[line.lowerBound]..<indexes[line.upperBound]).map { resolved.offset($0) - line.lowerBound }
+            // ICU4C's ubidi_getVisualIndex: the visual position of each character.
+            var visualIndex = [Int](repeating: 0, count: visual.count)
+            for (position, logical) in visual.enumerated() { visualIndex[logical] = position }
+            #expect(visualIndex == numbers(9), "case \(f[1]): visual map")
+            #expect(lineDirection == Int(f[6])!, "case \(f[1]): direction")
+            // The paragraph level (of a line, ICU4C's line object has a level of its own: object API).
+            if start == -1 { #expect(Int(resolved.paragraphs.first?.level ?? 0) == Int(f[7])!, "case \(f[1]): paragraph level") }
+        }
+        #expect(checked >= 18, "\(checked)")
+    }
+
+    /// The first part: writeReordered with mirroring of 12 pseudo-character texts with a default LTR paragraph. (The
+    /// other parts use OUTPUT_REVERSE, INSERT_LRM_FOR_NUMERIC, REMOVE_BIDI_CONTROLS and caller levels: not built.)
+    @Test func testReorder() {
+        let logical = ["del(KC)add(K.C.&)", "del(QDVT) add(BVDL)", "del(PQ)add(R.S.)T)U.&", "del(LV)add(L.V.) L.V.&", "day  0  R  DPDHRVR dayabbr",
+                       "day  1  H  DPHPDHDA dayabbr", "day  2   L  DPBLENDA dayabbr", "day  3  J  DPJQVM  dayabbr", "day  4   I  DPIQNF    dayabbr",
+                       "day  5  M  DPMEG  dayabbr", "helloDPMEG", "hello WXY"]
+        let visual = ["del(CK)add(&.C.K)", "del(TVDQ) add(LDVB)", "del(QP)add(S.R.)&.U(T", "del(VL)add(V.L.) &.V.L", "day  0  RVRHDPD  R dayabbr",
+                      "day  1  ADHDPHPD  H dayabbr", "day  2   ADNELBPD  L dayabbr", "day  3  MVQJPD  J  dayabbr", "day  4   FNQIPD  I    dayabbr",
+                      "day  5  GEMPD  M  dayabbr", "helloGEMPD", "hello YXW"]
+        for (source, expected) in zip(logical, visual) {
+            let text = String(String.UnicodeScalarView(source.map(pseudoToScalar)))
+            let reordered = resolver.resolve(text, direction: .auto).reordered(text.startIndex..<text.endIndex, mirroring: true)
+            #expect(String(reordered.unicodeScalars.map(scalarToPseudo)) == expected, "\(source)")
+        }
+    }
+
+    /// The paragraphs of a text of 11 (U+001C, CR, LF, CR LF), with and without a separator at the end; their levels
+    /// LTR, RTL and auto; the separator at the end of a paragraph at the paragraph's level; text2 (RTL, ordered LTR
+    /// paragraphs). (orderParagraphsLTR as an option, DEFAULT_RTL, levels 22 and 23, inverse mode and explicit levels are
+    /// not built.)
+    @Test func testMultipleParagraphs() {
+        var text = "__ABC\u{1C}__\u{5D0}DE\u{1C}__123\u{1C}\r\nFG\r\rHI\r\n\r\n\n\nJK\u{1C}"
+        let bounds = [0, 6, 12, 18, 20, 23, 24, 28, 30, 31, 32, 35]
+        let resolved = resolver.resolve(text, direction: .leftToRight)
+        let offsets = resolved.paragraphs.map { resolved.offset($0.range.lowerBound) } + [resolved.count]
+        #expect(offsets == bounds)
+        // The last paragraph without its separator.
+        text.unicodeScalars.removeLast()
+        text.unicodeScalars.append("L")
+        #expect(resolver.resolve(text, direction: .leftToRight).paragraphs.count == 11)
+        // The level of each paragraph: LTR, RTL, auto.
+        for (direction, levels) in [(BidiDirection.leftToRight, [UInt8](repeating: 0, count: 11)), (.rightToLeft, [UInt8](repeating: 1, count: 11)),
+                                    (.auto, [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0])] {
+            #expect(resolver.resolve(text, direction: direction).paragraphs.map(\.level) == levels, "\(direction)")
+        }
+        // RTL: the separators of the paragraphs at 26..<32 have level 1.
+        let rtl = resolver.resolve(text, direction: .rightToLeft)
+        #expect((26..<32).allSatisfy { rtl.lineLevels(0..<rtl.count)[$0] == 1 })
+    }
+}

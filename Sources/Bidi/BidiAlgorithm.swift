@@ -41,14 +41,23 @@ package struct BidiBrackets {
 }
 
 /// The resolved levels of a text and its paragraphs (start, end, level).
-package func resolveBidi(_ original: [BidiClass], brackets: BidiBrackets, paragraphLevel: UInt8?) -> (levels: [UInt8], paragraphs: [(start: Int, end: Int, level: UInt8)]) {
+/// `carriageReturnsBeforeLineFeeds`: the offsets of the CRs that an LF follows, in order; as ICU4C, such a CR does not end a
+/// paragraph (CR LF is one paragraph separator).
+package func resolveBidi(_ original: [BidiClass], brackets: BidiBrackets, paragraphLevel: UInt8?,
+                         carriageReturnsBeforeLineFeeds: [Int] = []) -> (levels: [UInt8], paragraphs: [(start: Int, end: Int, level: UInt8)]) {
     var levels = filledArray(UInt8(0), count: original.count)
     var paragraphs: [(start: Int, end: Int, level: UInt8)] = []
-    var start = 0
+    var start = 0, nextCR = 0
     // P1: a paragraph ends after each paragraph separator.
     while start < original.count {
         var end = start
-        while end < original.count && original[end] != .B { end += 1 }
+        while end < original.count {
+            if original[end] == .B {
+                while nextCR < carriageReturnsBeforeLineFeeds.count && carriageReturnsBeforeLineFeeds[nextCR] < end { nextCR += 1 }
+                if nextCR == carriageReturnsBeforeLineFeeds.count || carriageReturnsBeforeLineFeeds[nextCR] != end { break }
+            }
+            end += 1
+        }
         if end < original.count { end += 1 }
         let level = paragraphLevel ?? (firstStrong(original, start, end, stopAtPDI: false) == .R ? 1 : 0)
         resolveParagraph(original, brackets, start, end, level, &levels)

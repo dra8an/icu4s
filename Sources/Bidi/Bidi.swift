@@ -86,9 +86,12 @@ public struct BidiResolver: Sendable {
         keys.reserveCapacity(bound)
         let scalars = text.unicodeScalars
         var i = scalars.startIndex
+        var crlf: [Int] = [], previous: UInt32 = 0
         while i < scalars.endIndex {
             starts.append(i)
             let c = scalars[i].value
+            if c == 0x0A && previous == 0x0D { crlf.append(starts.count - 2) }
+            previous = c
             // The class, the paired-bracket type and the mirror from one lookup (S2, 2026-11-24: up to three of the
             // same value).
             let (bidiClass, type, mirrored) = properties.classBracketTypeAndMirror(c)
@@ -102,7 +105,7 @@ public struct BidiResolver: Sendable {
         }
         starts.append(scalars.endIndex)
         let level: UInt8? = direction == .leftToRight ? 0 : direction == .rightToLeft ? 1 : nil
-        let resolved = resolveBidi(classes, brackets: BidiBrackets(types: types, keys: keys), paragraphLevel: level)
+        let resolved = resolveBidi(classes, brackets: BidiBrackets(types: types, keys: keys), paragraphLevel: level, carriageReturnsBeforeLineFeeds: crlf)
         return BidiText(text: text, starts: starts, classes: classes, levels: resolved.levels,
                         paragraphs: resolved.paragraphs.map { ($0.start..<$0.end, $0.level) }, properties: properties)
     }
