@@ -8,6 +8,8 @@ import Foundation
 import Testing
 import Core
 import Bidi
+import UnicodeProperties
+import DataKit
 import TestSupport
 
 private let testData = LoadedData.checkout + "/experiments/02-icu4c-manifest/work/src/icu4c/source/test/testdata/"
@@ -125,5 +127,64 @@ private func expected(_ levels: [UInt8], _ order: [Int], _ removed: [Bool]) -> (
         // A line of part of the text: only its runs.
         let line = string.startIndex..<hebrew.upperBound
         #expect(text.runs(line).map { String(string[$0.range]) } == ["ab ", "\u{05D0}\u{05B7}\u{05D1}"])
+    }
+}
+
+/// Tests of ICU4C's cbiditst.c (the C API of the bidi algorithm; the fallback of the run, 2026-11-25), with ICU4C's names
+/// and expected values, on BidiResolver and BidiText.
+@Suite struct CBiDiTest {
+    /// One exemplar character of each bidi class has that class (cbididat.c's charFromDirProp; ES is "+" since Unicode 4.0.1).
+    @Test func testCharFromDirProp() {
+        let row = Registry.propertyKinds.first { $0.kind == "properties/bc" }!
+        let (table, locales) = full.table(row.kind)
+        let bc = CodePointMap(table, locales, kind: row.code, name: row.kind, property: row.property)
+        let exemplars: [UInt32] = [0x61, 0x5D0, 0x30, 0x2B, 0x25, 0x660, 0x2C, 0xA, 0x9, 0x20, 0x26, 0x202A, 0x202D, 0x627, 0x202B, 0x202E,
+                                   0x202C, 0x308, 0x200C, 0x2068, 0x2066, 0x2067, 0x2069]
+        for (direction, c) in exemplars.enumerated() { #expect(bc.value(c) == direction, "\(String(c, radix: 16))") }
+    }
+
+    /// ubidi_getBaseDirection: the direction of the first strong character. icu4s has no NEUTRAL: a text without a strong
+    /// character has the paragraph level 0 (as ICU4C's UBIDI_DEFAULT_LTR).
+    @Test func testGetBaseDirection() {
+        let cases: [(String, UInt8?)] = [
+            ("a\u{627}2\u{6F3}a4", 0), ("\u{661}\u{627}\u{662}\u{6F3}a\u{664}", 1), ("\u{5EA}\u{627}\u{662}\u{6F3}a\u{664}", 1),
+            ("\u{698}\u{67E}\u{686}\u{6AF}", 1), ("\u{590}\u{5D5}\u{5EA}\u{5F1}", 1), ("qaf", 0), ("\u{663}qaf", 0), ("1\u{698}\u{67E}\u{686}\u{6AF}", 1),
+            ("", nil), ("\u{10000}", 0), ("123", nil), ("\u{663}\u{664}\u{665}", nil), ("q\u{590}\u{5D5}\u{5EA}\u{5F1}", 0), ("123\u{5F1}", 1)]
+        for (text, expected) in cases {
+            let level = resolver.resolve(text, direction: .auto).paragraphs.first?.level ?? 0
+            #expect(level == (expected ?? 0), "\(text.unicodeScalars.map { String($0.value, radix: 16) })")
+        }
+    }
+
+    /// About 40 nested pairs of brackets (the bracket stack of rule N0, BD16): resolved without an error.
+    @Test func testBracketOverflow() {
+        let text = String(repeating: "(", count: 41) + "a)(\u{5D0}" + String(repeating: ")", count: 41)
+        let resolved = resolver.resolve(text, direction: .auto)
+        #expect(resolved.paragraphs.first?.level == 0)
+        #expect(resolved.reordered(text.startIndex..<text.endIndex).unicodeScalars.count == text.unicodeScalars.count)
+    }
+
+    /// Texts of Arabic mathematical alphabetic symbols (U+1EE00 block, class AL) with a default LTR paragraph: written
+    /// in visual order, each is the text reversed.
+    @Test func testReorderArabicMathSymbols() {
+        let logical = [
+            "\u{1EE00}\u{1EE01}\u{1EE02}\u{1EE03}\u{20}\u{1EE24}\u{1EE05}\u{1EE06}\u{20}\u{1EE07}\u{1EE08}\u{1EE09}\u{20}\u{1EE0A}\u{1EE0B}\u{1EE0C}\u{1EE0D}\u{20}\u{1EE0E}\u{1EE0F}\u{1EE10}\u{1EE11}\u{20}\u{1EE12}\u{1EE13}\u{1EE14}\u{1EE15}\u{20}\u{1EE16}\u{1EE17}\u{1EE18}\u{20}\u{1EE19}\u{1EE1A}\u{1EE1B}",
+            "\u{1EE80}\u{1EE81}\u{1EE82}\u{1EE83}\u{20}\u{1EE84}\u{1EE85}\u{1EE86}\u{20}\u{1EE87}\u{1EE88}\u{1EE89}\u{20}\u{1EE8B}\u{1EE8C}\u{1EE8D}\u{20}\u{1EE8E}\u{1EE8F}\u{1EE90}\u{1EE91}\u{20}\u{1EE92}\u{1EE93}\u{1EE94}\u{1EE95}\u{20}\u{1EE96}\u{1EE97}\u{1EE98}\u{20}\u{1EE99}\u{1EE9A}\u{1EE9B}",
+            "\u{1EEA1}\u{1EEA2}\u{1EEA3}\u{20}\u{1EEA5}\u{1EEA6}\u{20}\u{1EEA7}\u{1EEA8}\u{1EEA9}\u{20}\u{1EEAB}\u{1EEAC}\u{1EEAD}\u{20}\u{1EEAE}\u{1EEAF}\u{1EEB0}\u{1EEB1}\u{20}\u{1EEB2}\u{1EEB3}\u{1EEB4}\u{1EEB5}\u{20}\u{1EEB6}\u{1EEB7}\u{1EEB8}\u{20}\u{1EEB9}\u{1EEBA}\u{1EEBB}",
+            "\u{1EE21}\u{1EE22}\u{20}\u{1EE27}\u{1EE29}\u{20}\u{1EE2A}\u{1EE2B}\u{1EE2C}\u{1EE2D}\u{20}\u{1EE2E}\u{1EE2F}\u{1EE30}\u{1EE31}\u{20}\u{1EE32}\u{1EE34}\u{1EE35}\u{20}\u{1EE36}\u{1EE37}\u{20}\u{1EE39}\u{1EE3B}",
+            "\u{1EE42}\u{1EE47}\u{1EE49}\u{1EE4B}\u{20}\u{1EE4D}\u{1EE4E}\u{1EE4F}\u{20}\u{1EE51}\u{1EE52}\u{1EE54}\u{1EE57}\u{20}\u{1EE59}\u{1EE5B}\u{1EE5D}\u{1EE5F}"]
+        for text in logical {
+            let visual = resolver.resolve(text, direction: .auto).reordered(text.startIndex..<text.endIndex, mirroring: true)
+            #expect(visual.unicodeScalars.elementsEqual(text.unicodeScalars.reversed()))
+        }
+    }
+
+    /// UBIDI_KEEP_BASE_COMBINING with UBIDI_DO_MIRRORING: the combining mark stays after its mirrored base (U+221D to
+    /// U+1DB10) in the reversed run.
+    @Test func testUBidiWriteReorderedReverseMirrorCombining() {
+        let text = "A\u{5D0}\u{221D}\u{300}\u{5D1}B"
+        let resolved = resolver.resolve(text, direction: .auto)
+        let visual = resolved.reordered(0..<resolved.count, mirroring: true, isCombining: { $0 == 0x300 })
+        #expect(visual.unicodeScalars.elementsEqual("A\u{5D1}\u{1DB10}\u{300}\u{5D0}B".unicodeScalars))
     }
 }
