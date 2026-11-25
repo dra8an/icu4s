@@ -14,6 +14,11 @@ public struct ConverterSelector: Sendable {
     public let names: [String]
     /// For each converter: the ranges of its set, with the excluded code points, sorted and joined.
     let ranges: [[ClosedRange<UInt32>]]
+    /// For each code point below U+0800: the converters that have it, a bit for each (with at most 64 converters; else
+    /// empty). ICU4C's selector has such a mask for every code point in a trie (S2, 2026-11-24: each converter's ranges
+    /// were searched for each distinct code point).
+    let lowMasks: [UInt64]
+    static let lowLimit: UInt32 = 0x800
 
     /// ucnvsel_open: a selector for the converters of these names (all available converters, if nil), with their
     /// round-trip sets or their sets with fallbacks. Excluded code points are taken to be in every set. Strings in a
@@ -31,7 +36,13 @@ public struct ConverterSelector: Sendable {
 
     /// A selector from the sets of the converters, made already.
     package init(names: [String], sets: [[ClosedRange<UInt32>]], excluding excluded: [ClosedRange<UInt32>]) {
-        (self.names, self.ranges) = (names, sets.map { ConverterSelector.joined($0 + excluded) })
+        let ranges = sets.map { ConverterSelector.joined($0 + excluded) }
+        (self.names, self.ranges) = (names, ranges)
+        lowMasks = names.count > 64 ? [] : (0..<ConverterSelector.lowLimit).map { c in
+            var mask: UInt64 = 0
+            for i in ranges.indices where ConverterSelector.contains(ranges[i], c) { mask |= 1 << UInt64(i) }
+            return mask
+        }
     }
 
     static func joined(_ ranges: [ClosedRange<UInt32>]) -> [ClosedRange<UInt32>] {
@@ -56,9 +67,27 @@ public struct ConverterSelector: Sendable {
     }
 
     /// The converters (by their names, in their order) whose sets have all these code points.
-    func select(codePoints: [UInt32]) -> [String] {
-        let distinct = Array(Set(codePoints))
-        return names.indices.filter { i in distinct.allSatisfy { ConverterSelector.contains(ranges[i], $0) } }.map { names[$0] }
+    func select<S: Sequence<UInt32>>(codePoints: S) -> [String] {
+        guard !lowMasks.isEmpty else {
+            let distinct = Array(Set(codePoints))
+            return names.indices.filter { i in distinct.allSatisfy { ConverterSelector.contains(ranges[i], $0) } }.map { names[$0] }
+        }
+        // The converters that are left: a code point removes those that do not have it; none left ends the search.
+        var left: UInt64 = names.count == 64 ? ~0 : (1 << UInt64(names.count)) - 1
+        for c in codePoints {
+            if c < ConverterSelector.lowLimit {
+                left &= lowMasks[Int(c)]
+            } else {
+                var each = left
+                while each != 0 {
+                    let i = each.trailingZeroBitCount
+                    if !ConverterSelector.contains(ranges[i], c) { left &= ~(1 << UInt64(i)) }
+                    each &= each - 1
+                }
+            }
+            if left == 0 { break }
+        }
+        return names.indices.filter { left >> UInt64($0) & 1 == 1 }.map { names[$0] }
     }
 
     /// ucnvsel_selectForString: the converters that can convert all of the UTF-16 text. A lone surrogate is taken as
@@ -79,7 +108,7 @@ public struct ConverterSelector: Sendable {
     }
 
     /// The converters that can convert all of the text.
-    public func select(_ text: String) -> [String] { select(codePoints: text.unicodeScalars.map(\.value)) }
+    public func select(_ text: String) -> [String] { select(codePoints: text.unicodeScalars.lazy.map(\.value)) }
 
     /// ucnvsel_selectForUTF8: the converters that can convert all of the UTF-8 text. Bytes that are not well-formed
     /// UTF-8 are left out, as in ICU4C (its trie gives them a value with all converters).
