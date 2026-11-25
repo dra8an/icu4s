@@ -13,6 +13,10 @@ names/locales: compared 150783 values. The same: 150783. Different: 0
 compared: 21800000 (locales: 1000). The same: 21633249. Different: 166751
     locales with a difference: 765. ku-AM 21067, ku-AZ 21067, ku-GE 21067, ku-TM 21067, sr-RO 18063, sr-TR 18063, ky-TR 16089, sr-Cyrl-ME 76, en 50, en-001 50, en-150 50, en-AE 50, en-AG 50, en-AI 50, en-AS 50, en-AT 50, en-AU 50, en-BB 50, en-BE 50, en-BI 50, en-BM 50, en-BS 50, en-BW 50, en-BZ 50,
     by style: key calendar 52, key cf 56, key colAlternate 56, key colBackwards 56, key colCaseFirst 56, key colCaseLevel 56, key colNormalization 56, key colNumeric 56, key colReorder 56, key colStrength 56, key collation 56, key currency 52, key d0 56, key dx 56, key em 56, key fw 56, key h0 56, k
+== name monkey: 800 random identifiers (Verification/name_monkey_items.py: deprecated and unknown codes, numeric regions, variants, -u-, -t-, -x-), 8 settings, 16 display locales (known: dialect names with a script and a region, D50b) ==
+compared: 102400 (locales: 16). The same: 102254. Different: 146
+    locales with a difference: 15. en 16, es-419 16, fa 12, fr 12, hi 12, ru 12, sr-Latn 12, th 12, ar 8, de 8, ja 8, zh-Hant 8, he 4, pt 4, ko 2
+    by style: locale ar-Hant-001-pinyin-u-lb-strict 30, locale en-Deva-US 18, locale en-Zzzz-GB-u-ca-gregory-co-standard 18, locale es-Abcd-MX-1234-u-co-pinyin-x-private 18, locale es-Jpan-MX 18, locale hi-Latn-PT-u-hc-h23 8, locale hi-Latn-SU-1234-u-kn 8, locale zh-Hant-YU 28
 codes of 3 letters, languages: ICU4C 182, the pack 183. The same: 181. Different: 2
     only ICU4C: 
     only the pack: mol=ro

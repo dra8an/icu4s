@@ -132,11 +132,13 @@ extension CurrencyFormat {
         return currencyCode(ofRegion: String(region))
     }
 
-    /// The name of a currency in a locale: "US Dollar" for "USD" (in any case of letters). nil for a currency that
-    /// has no name there.
+    /// The name of a currency in a locale: "US Dollar" for "USD" (in any case of letters). A currency that the locale
+    /// (or its parents, root included) has with a symbol and no name: its code in capital letters, as ICU4C's data has
+    /// it ("EUR" in root). nil for a currency that the locale does not have at all.
     public func displayName(ofCurrencyCode code: String, inLocaleIdentifier locale: String) -> String? {
         let table = TableReader(table: self.currencies, locales: self.locales, kind: 9, name: "currencies")
-        return CurrencyData(table: table, start: LocaleStart(table: table, kind: "currencies", identifier: locale).start, code: code).displayName
+        let currency = CurrencyData(table: table, start: LocaleStart(table: table, kind: "currencies", identifier: locale).start, code: code)
+        return currency.displayName ?? (currency.symbols[0] != nil ? currency.code : nil)
     }
 
     /// The symbols and the names of a currency in a locale: the symbol, the narrow, formal and variant symbols,

@@ -24,8 +24,9 @@ public struct LocaleNamesFormatter: Sendable {
     let open: String, close: String, replaceOpen: String, replaceClose: String
     /// For each usage (languages, script, territory, variant, key, keyValue): a capital in the context.
     let capitalize: [Bool]
-    /// For the value of the keyword "currency": the name of a currency ("US Dollar" for "USD") in the locale.
-    /// nil: the code. (The names of currencies are data of another kind; an app that wants them here gives them.)
+    /// For the value of the keyword "currency": the name of a currency ("US Dollar" for "USD") in the locale, or nil for
+    /// a currency without a name (then the name of the locale has "Currency: xyz"). When this is not set: the code in
+    /// capital letters. (The names of currencies are data of another kind; an app that wants them here gives them.)
     public var currencyName: (@Sendable (String) -> String?)?
 
     static let usages = (language: 0, script: 1, territory: 2, variant: 3, key: 4, keyValue: 5)
@@ -102,8 +103,11 @@ public struct LocaleNamesFormatter: Sendable {
     func keyValueName(key: String, value: String) -> String? {
         if key == "currency" {
             // The name of the currency, from the caller (the data of currencies is not a part of the display names).
-            // A currency with no name: its code in capital letters, as ICU4C.
-            return currencyName?(value) ?? value.uppercased()
+            // Without the names of currencies: the code in capital letters. A currency that the names do not have
+            // (not even root): the value as it is given, which the name of the locale then writes as "Currency: xyz",
+            // as ICU4C (ucurr_getName gives back its input; found 2026-11-25 by the name monkey).
+            guard let currencyName else { return value.uppercased() }
+            return currencyName(value) ?? value
         }
         if options.shortNames, let found = name(group: 3, key + "/" + value) { return found }
         return name(group: 2, key + "/" + value) ?? (options.substitute ? value : nil)

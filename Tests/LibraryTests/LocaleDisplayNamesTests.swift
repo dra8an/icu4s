@@ -51,6 +51,12 @@ import TestSupport
         var withCurrencies = english
         withCurrencies.currencyName = { full.currencyFormat.displayName(ofCurrencyCode: $0, inLocaleIdentifier: "en") }
         #expect(withCurrencies.localeDisplayName("en_US@currency=EUR") == "English (United States, Euro)" && withCurrencies.localeDisplayName("en-u-cu-usd") == "English (US Dollar)")
+        // A currency that has no name at all is written as given, in the form "key: value" (ICU4C 80, found by the
+        // name monkey 2026-11-25); root has the code as the name of the currencies it lists.
+        #expect(withCurrencies.localeDisplayName("en-u-cu-xyz") == "English (Currency: xyz)")
+        var root = names("und")
+        root.currencyName = { full.currencyFormat.displayName(ofCurrencyCode: $0, inLocaleIdentifier: "und") }
+        #expect(root.localeDisplayName("en-u-cu-eur") == "en (EUR)" && root.localeDisplayName("en-u-cu-zwd") == "en (currency=zwd)")
     }
 
     @Test func theNamesOfTheParts() {
