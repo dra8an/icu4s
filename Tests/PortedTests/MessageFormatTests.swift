@@ -204,6 +204,45 @@ private func run(_ fields: [String], _ locale: String) -> String {
         try check(t6, "de", t6Cases.map { ([s("Kirti"), s($0.0), .int($0.1), s($0.2)], $0.3) })
     }
 
+    @Test func TestMessageFormatNumberSkeleton() throws {
+        let cases: [(String, String, Double, String)] = [
+            ("{0,number,::percent}", "en", 50, "50%"),
+            ("{0,number,::percent scale/100}", "en", 0.5, "50%"),
+            ("{0,number,   ::   percent   scale/100   }", "en", 0.5, "50%"),
+            ("{0,number,::currency/USD}", "en", 23, "$23.00"),
+            ("{0,number,::precision-integer}", "en", 514.23, "514"),
+            ("{0,number,::.000}", "en", 514.23, "514.230"),
+            ("{0,number,::.}", "en", 514.23, "514"),
+            ("{0,number,::}", "fr", 514.23, "514,23"),
+            ("Cost: {0,number,::currency/EUR}.", "en", 4.3, "Cost: \u{20AC}4.30."),
+            ("{0,number,'::'0.00}", "en", 50, "::50.00")]   // a pattern literal
+        for (pattern, locale, value, expected) in cases {
+            let made = try message(pattern, locale).format([.double(value)])
+            #expect(made.unicodeScalars.elementsEqual(expected.unicodeScalars), "\(pattern): \(made)")
+        }
+    }
+
+    /// LocaleTest::date(2021, November, 23, 16:42:55) in the zone of the test; here at the offset 0.
+    private static let skeletonDate = MessageArgument.date(secondsSince1970: 1_637_685_775)
+
+    private func dateTimeSkeletons(_ kind: String) throws {
+        let cases: [(String, String, String)] = [
+            ("{0,\(kind),::MMMMd}", "en", "November 23"),
+            ("{0,\(kind),::yMMMMdjm}", "en", "November 23, 2021 at 4:42\u{202F}PM"),
+            ("{0,\(kind),   ::   yMMMMd   }", "en", "November 23, 2021"),
+            ("{0,\(kind),::yMMMMd}", "fr", "23 novembre 2021"),
+            ("Expiration: {0,\(kind),::yMMM}!", "en", "Expiration: Nov 2021!"),
+            ("{0,\(kind),'::'yMMMMd}", "en", "::2021November23")]   // a pattern literal
+        for (pattern, locale, expected) in cases {
+            let made = try message(pattern, locale).format([MessageFormatTest.skeletonDate])
+            #expect(made.unicodeScalars.elementsEqual(expected.unicodeScalars), "\(pattern): \(made)")
+        }
+    }
+
+    @Test func TestMessageFormatDateSkeleton() throws { try dateTimeSkeletons("date") }
+
+    @Test func TestMessageFormatTimeSkeleton() throws { try dateTimeSkeletons("time") }
+
     /// U_PATTERN_SYNTAX_ERROR in ICU4C: an argument number that is too large.
     @Test func TestNumberOverflow() throws {
         #expect(throws: MessageFormatError.self) { _ = try message("{90000000000}") }
