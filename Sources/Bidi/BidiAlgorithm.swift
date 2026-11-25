@@ -81,6 +81,17 @@ private func resolveParagraph(_ original: [BidiClass], _ brackets: BidiBrackets,
     let count = end - start
     func orig(_ i: Int) -> BidiClass { original[start + i] }
 
+    // Without explicit formatting characters (embeddings, overrides, PDF, isolates, BN), as most text is: every
+    // character has the paragraph level (X1-X8), X9 removes none, and the paragraph is one isolating run sequence with
+    // sos and eos from the paragraph level. The same steps as below, without their stack, runs and sequences (S2,
+    // 2026-11-24).
+    if !original[start..<end].contains(where: { $0.isRemovedByX9 || $0.isIsolateInitiator || $0 == .PDI }) {
+        let edge: BidiClass = paragraphLevel & 1 == 1 ? .R : .L
+        resolveSequence(Array(0..<count), level: paragraphLevel, sos: edge, eos: edge, &types, orig, brackets, start)
+        for i in 0..<count { levels[start + i] = implicitLevel(types[i], paragraphLevel) }
+        return
+    }
+
     // BD9: the matching PDI of each isolate initiator, and which PDIs match one.
     var matchingPDI = [Int](repeating: -1, count: count)
     var matched = [Bool](repeating: false, count: count)
@@ -217,14 +228,7 @@ private func resolveParagraph(_ original: [BidiClass], _ brackets: BidiBrackets,
         let eos: BidiClass = max(level, after) & 1 == 1 ? .R : .L
         resolveSequence(sequence, level: level, sos: sos, eos: eos, &types, orig, brackets, start)
         // I1, I2.
-        for i in sequence {
-            let t = types[i]
-            if level & 1 == 0 {
-                if t == .R { levelsHere[i] = level + 1 } else if t == .AN || t == .EN { levelsHere[i] = level + 2 } else { levelsHere[i] = level }
-            } else {
-                levelsHere[i] = (t == .L || t == .EN || t == .AN) ? level + 1 : level
-            }
-        }
+        for i in sequence { levelsHere[i] = implicitLevel(types[i], level) }
     }
 
     // The characters that X9 removed: the level of the character after them, else (at the end) the paragraph level, as
@@ -234,6 +238,13 @@ private func resolveParagraph(_ original: [BidiClass], _ brackets: BidiBrackets,
         if orig(i).isRemovedByX9 { levelsHere[i] = next } else { next = levelsHere[i] }
     }
     for i in 0..<count { levels[start + i] = levelsHere[i] }
+}
+
+/// I1, I2: the level of a character of a resolved type in a sequence of a level.
+@inline(__always)
+private func implicitLevel(_ t: BidiClass, _ level: UInt8) -> UInt8 {
+    if level & 1 == 0 { return t == .R ? level + 1 : t == .AN || t == .EN ? level + 2 : level }
+    return t == .L || t == .EN || t == .AN ? level + 1 : level
 }
 
 /// W1-W7, N0-N2 on an isolating run sequence (indices into the paragraph).

@@ -73,6 +73,12 @@ public struct BidiResolver: Sendable {
         var classes: [BidiClass] = []
         var types: [UInt8] = []
         var keys: [UInt32] = []
+        // At most one scalar for each byte of UTF-8: the arrays do not grow on the way (S2).
+        let bound = text.utf8.count
+        starts.reserveCapacity(bound + 1)
+        classes.reserveCapacity(bound)
+        types.reserveCapacity(bound)
+        keys.reserveCapacity(bound)
         let scalars = text.unicodeScalars
         var i = scalars.startIndex
         while i < scalars.endIndex {
@@ -198,10 +204,12 @@ public final class BidiText: Sendable {
     package func reordered(_ line: Range<Int>, mirroring: Bool, isCombining: ((UInt32) -> Bool)? = nil,
                            acrossParagraphs: Bool = false) -> String {
         let scalars = text.unicodeScalars
-        var out = String.UnicodeScalarView()
+        // The code points, then the String in one pass (S2: appending to a UnicodeScalarView one at a time is slow).
+        var out: [UInt32] = []
+        out.reserveCapacity(line.count)
         for run in runOffsets(line, acrossParagraphs: acrossParagraphs) {
             if run.level & 1 == 0 {
-                for i in run.range { out.append(scalars[starts[i]]) }
+                for i in run.range { out.append(scalars[starts[i]].value) }
                 continue
             }
             var end = run.range.upperBound
@@ -214,12 +222,12 @@ public final class BidiText: Sendable {
                 for i in start..<end {
                     var scalar = scalars[starts[i]]
                     if mirroring && i == start, let mirrored = Unicode.Scalar(properties.mirror(scalar.value)) { scalar = mirrored }
-                    out.append(scalar)
+                    out.append(scalar.value)
                 }
                 end = start
             }
         }
-        return String(out)
+        return string(fromScalars: out)
     }
 
     /// The offsets of the Unicode scalars of a line in visual order.
