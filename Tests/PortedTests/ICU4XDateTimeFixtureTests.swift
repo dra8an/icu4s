@@ -223,3 +223,38 @@ private let differences: [String: String] = [
         print("ICU4X patterns: \(run) run, ICU4X differs from ICU4C in \(icu4xDiffers), \(notRun) not run")
     }
 }
+
+/// ICU4X's fixtures with "components" options (ICU4X's components bag, which is an ICU skeleton: era long "GGGG", week
+/// of year "w", ...), on DatePatternFormatter with that skeleton: the 18 texts where ICU4X and ICU4C 80 agree (checked
+/// 2026-11-25 with the oracles). Of the other 22 of the 40, 17 are where ICU4X matches the components its own way and
+/// icu4s gives ICU4C's text (the week fields: "Yw" has no pattern in ICU4C's pattern generator; "js" is "8 AM (second:
+/// 7)"; a weekday with the week-based year), and 5 have an offset with no zone (not run).
+@Suite struct ICU4XDateTimeComponentsTests {
+    @Test func components() throws {
+        let cases: [(String, String, String, String, Double, String)] = [
+            ("components-exact-matches.json #28", "en", "gregorian", "ms", 1578385507, "25:07"),
+            ("components-partial-matches.json #0", "en", "gregorian", "m", 1041321907, "5"),
+            ("components-partial-matches.json #2", "en", "gregorian", "GGGG", 1041321907, "Anno Domini"),
+            ("components-partial-matches.json #2", "fr", "gregorian", "GGGG", 1041321907, "apr\u{E8}s J\u{E9}sus-Christ"),
+            ("components-partial-matches.json #7", "en", "gregorian", "F", 1641716707, "2"),
+            ("components-width-differences.json #8", "en", "gregorian", "yMMMMMd", 1578385507, "J 7, 2020"),
+            ("components-width-differences.json #8", "en-u-ca-buddhist", "buddhist", "yMMMMMd", 1578385507, "J 7, 2563 BE"),
+            ("components-width-differences.json #8", "fr", "gregorian", "yMMMMMd", 1578385507, "7 J 2020"),
+            ("components-width-differences.json #8", "en-u-ca-coptic", "coptic", "yMMMMMd", 1578385507, "4 28, 1736 AM"),
+            ("components-width-differences.json #8", "fr-u-ca-coptic", "coptic", "yMMMMMd", 1578385507, "28 4 1736 ap. D."),
+            ("japanese.json #0", "en-u-ca-japanese", "japanese", "GGGGy", 1582157520, "2 Reiwa"),
+            ("japanese.json #1", "en-u-ca-japanese", "japanese", "GGGGy", 1266624720, "22 Heisei"),
+            ("japanese.json #2", "en-u-ca-japanese", "japanese", "GGGGy", -1352677680, "2 Sh\u{14D}wa"),
+            ("japanese.json #3", "en-u-ca-japanese", "japanese", "GGGGy", -1826063280, "45 Meiji"),
+            ("japanese.json #4", "en-u-ca-japanese", "japanese", "GGGGy", -1812152880, "1 Taish\u{14D}"),
+            ("japanese.json #5", "en-u-ca-japanese", "japanese", "GGGGy", -2204668080, "33 Meiji"),
+            ("japanese.json #6", "en-u-ca-japanese", "japanese", "GGGGy", -5360341680, "1800 Anno Domini"),
+            ("japanese.json #7", "en-u-ca-japanese", "japanese", "GGGGy", -11671775280, "1600 Anno Domini"),
+        ]
+        #expect(cases.count == 18)
+        for (name, locale, calendar, skeleton, seconds, expected) in cases {
+            let formatter = try #require(full.dateFormat.formatter(skeleton: skeleton, calendarIdentifier: calendar, among: allCalendars, inLocaleIdentifier: locale))
+            #expect(formatter.format(secondsSince1970: seconds).unicodeScalars.elementsEqual(expected.unicodeScalars), "\(name) \(locale)")
+        }
+    }
+}
