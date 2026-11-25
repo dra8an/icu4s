@@ -159,7 +159,13 @@ public struct LocaleNamesFormatter: Sendable {
             guard let found = variantName(parts.variant) else { return nil }
             append(found)
         }
-        func plain(_ text: String) -> String { text.replacing(open, with: replaceOpen).replacing(close, with: replaceClose) }
+        // A text without the first scalar of either bracket cannot match them, also by characters: most names have none,
+        // and the generic search is slow (S2, 2026-11-24).
+        let (openFirst, closeFirst) = (open.unicodeScalars.first, close.unicodeScalars.first)
+        func plain(_ text: String) -> String {
+            guard text.unicodeScalars.contains(where: { $0 == openFirst || $0 == closeFirst }) else { return text }
+            return text.replacing(open, with: replaceOpen).replacing(close, with: replaceClose)
+        }
         remainder = plain(remainder)
         for (key, value) in parts.keywords {
             let keyText = plain(keyName(key) ?? ""), valueText = plain(keyValueName(key: key, value: value) ?? "")
