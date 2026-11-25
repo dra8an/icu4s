@@ -100,6 +100,8 @@ Mixed units and the unit of a region for a usage: 38 number skeletons with 13 nu
 
 **A negative rounding increment in a skeleton** (`precision-increment/-5`, found 2026-11-25 by malformed skeletons, `Verification/number_malformed_skeletons.py`): ICU4C takes it and writes "-0" for 1 (and "-0E0", "-0%" with other settings); the library rejects the skeleton, as an increment is a positive number. 315 of 44,985 lines of that comparison.
 
+**A per unit whose second part's name keeps a "{0}"** (found 2026-11-25 by the unit monkey in every identifier): `unit/fortnight-per-hectoacre-foot unit-width-narrow` in `ha` and its 3 children. Both read "hectoacre-foot" as hecto-acre × foot, and ha's narrow foot has no letters ("{0}′"), so the name of the second part is "hek⋅{0}" in both (the same text in both for `unit/hectoacre-foot`). In the per pattern ICU4C drops that "{0}" ("1 fw/hek⋅"), and the library fills it ("1 fw/hek⋅1 fw"). Neither is a real name; not changed. 28 lines of 7,000,000.
+
 **`unit/generic` in a skeleton** (found 2026-11-25 by the unit monkey, `Verification/units_monkey_skeletons.py`): CLDR's unit temperature-generic ("°") is the one unit with names that is not in the conversion table of units.xml, so ICU4C's identifier parser (MeasureUnit::forIdentifier) does not know "generic" and rejects `unit/generic` (`measure-unit/temperature-generic` works). The library finds a unit by its names as well, so `unit/generic` writes "1°". The unit monkey's other 62,916 of 63,000 lines are the same; these 84 (14 per locale) are the only difference. Not changed: rejecting it would take a path that knows where a unit came from, for no gain to an app.
 
 ## Display names: the data
