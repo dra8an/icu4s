@@ -68,8 +68,10 @@ extension NumberPiecesWriter {
         let middleSame = a.prefix == b.prefix && a.suffix == b.suffix
         let outerSame = (a.outer == nil) == (b.outer == nil)
         if !innerSame || !middleSame || !outerSame { return range(a, b, collapse) }
-        // equal before rounding, equal after rounding, or not equal.
-        let equality = equalBeforeRounding ? 2 : a.number == b.number && a.exponent == b.exponent ? 1 : 0
+        // equal before rounding, equal after rounding, or not equal. The sign counts, as in ICU4C's DecimalQuantity ==
+        // (with sign-never, 5 and -5 are written alike but are a range).
+        let equality = equalBeforeRounding ? 2
+            : a.number == b.number && a.exponent == b.exponent && a.quantity.isNegative == b.quantity.isNegative ? 1 : 0
         switch (identityFallback, equality) {
         case (.range, _), (.approximately, 0), (.approximatelyOrSingleValue, 0), (.singleValue, 0):
             return range(a, b, collapse)
@@ -125,6 +127,9 @@ extension NumberPiecesWriter {
         if collapseInner { collapsed("", a.exponent) } else { one += a.exponent; two += b.exponent }
         // The affixes, with the space between a currency and a digit.
         if collapseMiddle {
+            // A pattern with no digits (French "mille") writes no number: applied around the range, it takes away all
+            // that is inside it, as ICU4C's MutablePatternModifier::apply does for a pattern without a body.
+            if a.number.isEmpty { block = "" }
             let inside = block ?? one + infix + two + rangeSuffix
             let around = writer.affixes(a, inside)
             collapsed(around.prefix, around.suffix)

@@ -7,6 +7,7 @@ import Testing
 @testable import CompactNumbers
 @testable import Currencies
 @testable import NumberSkeletons
+import NumberRanges
 @testable import NumberingSystems
 import TestSupport
 
@@ -258,6 +259,26 @@ import TestSupport
 @Suite struct NumberMonkeyFindings {
     private func format(_ skeleton: String, _ number: String, _ locale: String) -> String? {
         numberFormatter(skeleton: skeleton, locale: locale)?.format(decimal: number)
+    }
+
+    /// Found by the range monkey (2026-11-25), as ICU4C 80 writes them: 1001 and -1001 are not identical in sign-never
+    /// (the sign counts, as in DecimalQuantity ==); a per mille sign is not collapsed with `unit` (only a currency or a
+    /// percent is); a pattern with no digits ("mille") takes away the inside of a collapsed range.
+    @Test func ranges() throws {
+        func range(_ skeleton: String, _ locale: String, _ a: Double, _ b: Double, _ collapse: RangeCollapse, _ fallback: RangeIdentityFallback) throws -> String {
+            try #require(numberFormatter(skeleton: skeleton, locale: locale)).formatRange(a, b, collapse: collapse, identityFallback: fallback)
+        }
+        let cases: [(String, String, Double, Double, RangeCollapse, RangeIdentityFallback, String)] = [
+            ("sign-never", "en", 1001, -1001, .auto, .singleValue, "1,001\u{2013}1,001"),
+            ("permille", "en", 1, 5, .unit, .range, "1\u{2030} \u{2013} 5\u{2030}"),
+            ("permille", "fr", 1, 5, .auto, .range, "1\u{2013}5\u{A0}\u{2030}"),
+            ("compact-long", "fr", 1001, 1001.01, .auto, .range, "mille"),
+            ("compact-long", "fr", 1001, 1001.01, .none, .range, "mille \u{2013} mille"),
+        ]
+        for (skeleton, locale, a, b, collapse, fallback, expected) in cases {
+            let text = try range(skeleton, locale, a, b, collapse, fallback)
+            #expect(text.unicodeScalars.elementsEqual(expected.unicodeScalars), "\(locale) \(skeleton) \(a) \(b): \(text)")
+        }
     }
 
     /// The rounding mode unnecessary (ICU4C 80's output): a number is written as it is when the precision keeps all of

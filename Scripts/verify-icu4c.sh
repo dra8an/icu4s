@@ -463,6 +463,13 @@ icu $W/icu_rule_numbers Verification/rule-systems.txt Verification/rule-numbers.
 python3 -I -B Verification/compare_lines.py $W/rules-swift.txt $W/rules-icu.txt | cut -c1-300
 awk -F'\t' '$1=="en" || $1=="de"' $W/rules-icu.txt > Tests/Golden/rule-numbers-icu4c.txt
 echo
+echo "== range monkey: the first 120 skeletons of the number monkey × 4 collapses × 4 identity fallbacks × $(wc -l < Verification/range-monkey-pairs.txt | tr -d ' ') random pairs (Verification/range_monkey_pairs.py), en de ar hi ja fr (known: 384 lines of ICU4C's approximate digits of a scaled double, known-differences.md) =="
+python3 -I -B Verification/range_monkey_pairs.py 60 > Verification/range-monkey-pairs.txt
+head -120 Verification/number-monkey-skeletons.txt > $W/range-monkey-skeletons.txt
+printf "en\nde\nar\nhi\nja\nfr\n" | $VERIFY ranges $W/range-monkey-skeletons.txt Verification/range-monkey-pairs.txt > $W/range-monkey-swift.txt
+printf "en\nde\nar\nhi\nja\nfr\n" | icu $W/icu_ranges $W/range-monkey-skeletons.txt Verification/range-monkey-pairs.txt > $W/range-monkey-icu.txt
+python3 -I -B Verification/compare_lines.py $W/range-monkey-swift.txt $W/range-monkey-icu.txt | head -3 | cut -c1-300
+echo
 echo "== number value monkey: $(wc -l < Verification/number-monkey-values.txt | tr -d ' ') random decimal numbers (Verification/number_monkey_values.py: up to 30 digits, exponents -30 to 30, halves, near powers of ten) × $(wc -l < Verification/number-monkey-value-skeletons.txt | tr -d ' ') skeletons, en de ar hi ja fr =="
 python3 -I -B Verification/number_monkey_values.py 300 Verification/number-monkey-values.txt Verification/number-monkey-value-skeletons.txt
 printf "en\nde\nar\nhi\nja\nfr\n" | $VERIFY numbers Verification/number-monkey-value-skeletons.txt Verification/number-monkey-values.txt > $W/number-values-swift.txt

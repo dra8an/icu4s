@@ -347,11 +347,11 @@ extension NumberPattern {
             case "+": out += symbols.plus
             case "~": out += symbols.approximately
             case "%":
+                // A per mille sign is not a percent (ICU4C's own field: a range collapses a percent, not a per mille).
                 out += perMilleReplacesPercent ? symbols.perMille : symbols.percent
-                hasPercent = true
+                hasPercent = !perMilleReplacesPercent
             case "\u{2030}":
                 out += symbols.perMille
-                hasPercent = true
             case "\u{A4}":
                 hasCurrency = true
                 var count = 1
