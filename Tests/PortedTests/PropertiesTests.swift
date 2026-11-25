@@ -7,6 +7,7 @@ import Testing
 import Core
 import UnicodeProperties
 import UnicodeSets
+@testable import Numbers
 import DataKit
 import TestSupport
 
@@ -237,5 +238,79 @@ private let names: PropertyNames = {
         let alpha = pattern("[:Alphabetic:]")
         for value in ["N", "No", "F", "False"] { #expect(pattern("[:Alphabetic=\(value):]").complemented() == alpha, "\(value)") }
         for value in ["Y", "Yes", "T", "True"] { #expect(pattern("[:Alphabetic=\(value):]") == alpha, "\(value)") }
+    }
+    @Test func TestEmojiProperties() {
+        #expect(!set("properties/Emoji").contains(0x20) && set("properties/Emoji").contains(0x1F320))
+        #expect(pattern("[:Emoji:]").count > 700)
+        #expect(set("properties/EPres").contains(0x1F320))       // shooting star: Emoji_Presentation
+        #expect(set("properties/EMod").contains(0x1F3FF))        // Fitzpatrick 6: Emoji_Modifier
+        #expect(set("properties/EBase").contains(0x1F64B))       // happy person: Emoji_Modifier_Base
+        #expect(set("properties/EComp").contains(0x2A))          // asterisk: Emoji_Component
+        #expect(set("properties/ExtPict").contains(0xA9))        // copyright: Extended_Pictographic
+    }
+
+    /// [:Pattern_Syntax:] and [:Pattern_White_Space:] against the lists of ranges of ICU4C's test, and the white space
+    /// against the Numbers module's isPatternWhiteSpace (ICU4C: its internal PatternProps).
+    @Test func TestPatternProperties() {
+        let syntax = pattern("[:Pattern_Syntax:]"), whiteSpace = pattern("[:Pattern_White_Space:]")
+        let syntaxList = pattern("[!-/\\:-@\\[-\\^`\\{-~"
+            + "\\u00A1-\\u00A7\\u00A9\\u00AB\\u00AC\\u00AE\\u00B0\\u00B1\\u00B6\\u00BB\\u00BF\\u00D7\\u00F7"
+            + "\\u2010-\\u2027\\u2030-\\u203E\\u2041-\\u2053\\u2055-\\u205E\\u2190-\\u245F\\u2500-\\u2775"
+            + "\\u2794-\\u2BFF\\u2E00-\\u2E7F\\u3001-\\u3003\\u3008-\\u3020\\u3030\\uFD3E\\uFD3F\\uFE45\\uFE46]")
+        let whiteSpaceList = pattern("[\\u0009-\\u000D\\ \\u0085\\u200E\\u200F\\u2028\\u2029]")
+        #expect(syntax == syntaxList)
+        #expect(whiteSpace == whiteSpaceList)
+        var byFunction = UnicodeSet()
+        for c: UInt32 in 0...0xFFFF where NumberWriter.isPatternWhiteSpace(Unicode.Scalar(c) ?? " ") && Unicode.Scalar(c) != nil {
+            byFunction.insert(c...c)
+        }
+        #expect(byFunction == whiteSpace)
+    }
+    /// Every binary property: in at the first and the last code point of its set, out just before and after.
+    @Test func TestBinaryCharacterProperties() {
+        for row in Registry.propertyKinds where row.type == "binary" {
+            let s = set(row.kind)
+            guard let first = s.ranges.first, let last = s.ranges.last else {
+                #expect(!s.contains(0x20) && !s.contains(0x61) && !s.contains(0x4E00), "\(row.kind)")
+                continue
+            }
+            if first.lowerBound > 0 { #expect(!s.contains(first.lowerBound - 1), "\(row.kind)") }
+            #expect(s.contains(first.lowerBound) && s.contains(last.upperBound), "\(row.kind)")
+            if last.upperBound < 0x10FFFF { #expect(!s.contains(last.upperBound + 1), "\(row.kind)") }
+        }
+    }
+
+    /// Every enumerated property: the value of its first run in the middle of it, of the run with U+5000 at its end, and
+    /// of U+0061, against the value of the code point (ICU4C: u_getIntPropertyMap and ucpmap_getRange).
+    @Test func TestIntCharacterProperties() {
+        for row in Registry.propertyKinds where row.type == "int" {
+            let m = map(row.kind)
+            var runs: [(first: UInt32, last: UInt32, value: Int)] = []
+            m.forEachRun { runs.append(($0, $1, $2)) }
+            guard let first = runs.first, let later = runs.first(where: { $0.first <= 0x5000 && 0x5000 <= $0.last }) else {
+                Issue.record("no runs: \(row.kind)")
+                continue
+            }
+            #expect(m.value(first.last / 2) == first.value, "\(row.kind)")
+            #expect(m.value(later.last) == later.value, "\(row.kind)")
+            #expect(runs.first(where: { $0.first <= 0x61 && 0x61 <= $0.last })?.value == m.value(0x61), "\(row.kind)")
+        }
+    }
+
+    /// The code points that have Script_Extensions of their own: those whose extensions are not just their Script
+    /// (ICU4C: its internal uprv_addScriptExtensionsCodePoints, compared over most assigned code points).
+    @Test func TestScriptExtensionsCodePoints() {
+        let x = kind("properties/scx")
+        let extensions = ScriptExtensions(x.table, x.locales, kind: x.code, name: "properties/scx")
+        let sc = map("properties/sc")
+        let mostAssigned = pattern("[[^[:C:][:Unified_Ideograph:]][:Cf:]]")
+        var own = UnicodeSet(), expected = UnicodeSet()
+        for c: UInt32 in 0...0x10FFFF {
+            if extensions.scripts(c) != nil { own.insert(c...c) }
+            guard mostAssigned.contains(c) else { continue }
+            let scripts = extensions.scripts(c) ?? [Script(rawValue: Int32(sc.value(c)))!]
+            if scripts.count != 1 || scripts[0].rawValue != Int32(sc.value(c)) { expected.insert(c...c) }
+        }
+        #expect(own == expected)
     }
 }
