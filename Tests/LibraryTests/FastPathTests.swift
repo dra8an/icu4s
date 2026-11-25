@@ -1,11 +1,14 @@
-// The fast path of lower and upper case on UTF-8 (S2, 2026-11-24) against the path one code point at a time that it
-// replaced: random texts of the code points whose mappings have exceptions or conditions (SpecialCasing), with ASCII,
-// combining marks and other cased letters, in every language with rules of its own. Both must give the same code points.
+// The fast paths of the speed work (S2, from 2026-11-24), each against the path it replaced or against its condition:
+// lower and upper case on UTF-8 against the path one code point at a time (random texts of the code points whose
+// mappings have exceptions or conditions, with ASCII, combining marks and other cased letters, in every language with
+// rules of its own); Core's UTF-8 and UTF-16 helpers against the standard library; the condition of the composing
+// normalizer's shortcut. The direct encode of the converters is tested in ConverterTests.swift.
 
 import Testing
 @testable import Core
 @testable import CaseMapping
 import TestSupport
+@testable import Normalization
 
 private let mapper = full.caseMapData.caseMapper()
 
@@ -128,5 +131,27 @@ fileprivate struct SplitMix {
             #expect(made.utf8.elementsEqual(expected.utf8), "\(units.map { String($0, radix: 16) })")
         }
         #expect(string(fromUTF16: []).isEmpty)
+    }
+}
+
+/// The composing normalizer looks for a composite only when the second character is NFC_QC=Maybe (S2, 2026-11-24).
+/// That is exact only if every second of the data's composites is Maybe, and all are from U+0300 on.
+@Suite struct CompositionSecondsTests {
+    @Test func everySecondOfACompositeIsMaybe() {
+        let nfc = full.canonicalNormalization.composingNormalizer()
+        let table = nfc.compositions, checks = nfc.quickChecks
+        var seconds: [UInt32] = []
+        for k in 0..<table.bmpCount {
+            seconds.append(UInt32(UInt16(littleEndian: table.base.loadUnaligned(fromByteOffset: 8 + 6 * k + 2, as: UInt16.self))))
+        }
+        for k in 0..<table.otherCount {
+            seconds.append(UInt32(littleEndian: table.base.loadUnaligned(fromByteOffset: 8 + 6 * table.bmpCount + 12 * k + 4, as: UInt32.self)))
+        }
+        #expect(seconds.count > 900)
+        let wrong = seconds.filter { $0 < 0x300 || !checks.isMaybe($0) }
+        #expect(wrong.isEmpty, "\(wrong.map { String($0, radix: 16) })")
+        // Hangul is composed by its own rule, not by the table: its vowels and trailing consonants must be Maybe too.
+        for c in UInt32(0x1161)...0x1175 { #expect(checks.isMaybe(c)) }
+        for c in UInt32(0x11A8)...0x11C2 { #expect(checks.isMaybe(c)) }
     }
 }

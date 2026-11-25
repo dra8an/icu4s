@@ -92,3 +92,14 @@ package func string(fromUTF16 units: [UInt16]) -> String {
         return n
     }
 }
+
+/// A String of code points (each a valid scalar), written as UTF-8 in one pass (appending to a UnicodeScalarView one
+/// scalar at a time is slow; S2, 2026-11-24).
+@_alwaysEmitIntoClient
+package func string(fromScalars values: [UInt32]) -> String {
+    String(unsafeUninitializedCapacity: 4 * values.count) { buffer in
+        var n = 0
+        for c in values { n = encodeUTF8(c, buffer.baseAddress!, n) }
+        return n
+    }
+}

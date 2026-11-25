@@ -31,9 +31,10 @@ public struct DecomposingNormalizer: Sendable {
         // A text the quick check says is in the form already is the result (ICU4C's normalize copies such a text too).
         if checkText(text) == .yes { return text }
         var iterator = NFDIterator(norm: data, compat: compat, scalars: text.unicodeScalars)
-        var out = String.UnicodeScalarView()
-        while let c = iterator.next() { out.append(Unicode.Scalar(c).unsafelyUnwrapped) }
-        return String(out)
+        var values: [UInt32] = []
+        values.reserveCapacity(text.utf8.count)
+        while let c = iterator.next() { values.append(c) }
+        return string(fromScalars: values)
     }
 
     /// True when the text is in the normalization form already: the quick check, which is certain for NFD and NFKD.
@@ -94,9 +95,7 @@ public struct ComposingNormalizer: Sendable {
     public func normalize(_ text: String) -> String {
         // A text the quick check says is in the form already is the result (ICU4C's normalize copies such a text too).
         if checkText(text) == .yes { return text }
-        var out = String.UnicodeScalarView()
-        for c in composed(text) { out.append(Unicode.Scalar(c).unsafelyUnwrapped) }
-        return String(out)
+        return string(fromScalars: composed(text))
     }
 
     /// True when the text is in the normalization form already: the quick check, and when it says `maybe`, the
@@ -166,12 +165,17 @@ public struct ComposingNormalizer: Sendable {
     func composed(_ text: String) -> [UInt32] {
         var iterator = NFDIterator(norm: decomposing.data, compat: decomposing.compat, scalars: text.unicodeScalars)
         var result: [UInt32] = []
+        result.reserveCapacity(text.utf8.count)
         // The last starter, and the class of the last scalar kept after it (0: the starter itself; -1: none yet).
         var starter = -1
         var lastClass = -1
         while let c = iterator.next() {
             let chClass = Int(decomposing.data.ccc(c))
-            if starter >= 0, lastClass < chClass || lastClass == 0, let composite = compositions.composite(result[starter], c) {
+            // Only a character that may combine with the one before (NFC_QC=Maybe, all from U+0300; the same set for
+            // NFKC) is ever the second of a composite: the others skip the search (S2, 2026-11-24; a test checks that
+            // every second of the data's composites is Maybe).
+            if starter >= 0, lastClass < chClass || lastClass == 0, c >= 0x300, quickChecks.isMaybe(c),
+               let composite = compositions.composite(result[starter], c) {
                 result[starter] = composite
                 continue
             }
