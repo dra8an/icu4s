@@ -59,18 +59,18 @@ internal enum HebrewArithmetic {
         var wd = days % 7
         if wd < 0 { wd &+= 7 }
 
+        // The 3 rules exclude each other, as in ICU4C's HebrewCalendar startOfYear: Gatarad and Betutakpat look at the
+        // weekday of the molad itself, not at a day that Lo ADU has moved it to. (Before 2026-11-25 Lo ADU's shift chained
+        // into Betutakpat: 106 years of 1 to 20,000 began a day late, 5462 and 5807 among them, so the year before them
+        // had 385 days and they 354; checked against Reingold and Dershowitz's arithmetic calendar and ICU4C.)
         if wd == 2 || wd == 4 || wd == 6 {
             // Lo ADU Rosh: postpone Sun/Wed/Fri RH by 1 day.
             days &+= 1
-            wd = days % 7
-            if wd < 0 { wd &+= 7 }
-        }
-        // Separate `if` (not else-if) — Lo ADU's shift can chain into Betutakpat.
-        if wd == 1 && frac > 15 &* 1080 &+ 204 && !isLeapYear(year) {
-            // Gatarad: common year, molad after 9:11:20.6 AM Tuesday → prevent 356-day year.
+        } else if wd == 1 && frac >= 15 &* 1080 &+ 204 && !isLeapYear(year) {
+            // Gatarad: common year, molad at or after 9:11:20.6 AM Tuesday → prevent 356-day year.
             days &+= 2
-        } else if wd == 0 && frac > 21 &* 1080 &+ 589 && isLeapYear(year &- 1) {
-            // Betutakpat: year after leap, molad after 15:32:43.6 AM Monday → prevent 382-day year.
+        } else if wd == 0 && frac >= 21 &* 1080 &+ 589 && isLeapYear(year &- 1) {
+            // Betutakpat: year after leap, molad at or after 15:32:43.6 AM Monday → prevent 382-day year.
             days &+= 1
         }
         return days

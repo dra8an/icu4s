@@ -148,6 +148,17 @@ different = sorted({k[1] for k in ours if ours[k] != icu.get(k)})
 print("compared: %d (the keys as numbers). Different: %d, in: %s" % (len(ours), sum(ours[k] != icu.get(k) for k in ours), " ".join(different) or "none"))
 PYEND
 echo
+echo "== calendar monkey: every date field (G y-MM-dd r U l F D w W e c Y) of the 18 calendars at 3,000 random points from 1600 to 2400 (Verification/calendar_monkey_instants.py), en (known: r in ethiopic-amete-alem, ICU4C's bug, known-differences.md) =="
+python3 -I -B Verification/calendar_monkey_instants.py 3000 > Verification/calendar-monkey-instants.txt
+CALENDAR_INSTANTS=$(cat Verification/calendar-monkey-instants.txt)
+for C in gregorian iso8601 buddhist roc japanese coptic ethiopic ethiopic-amete-alem indian persian hebrew islamic-civil islamic-tbla islamic-umalqura islamic islamic-rgsa chinese dangi; do
+    echo en | $VERIFY pattern $C "G y-MM-dd r U l F D w W e c Y" $CALENDAR_INSTANTS
+done > $W/calendar-monkey-swift.txt
+for C in gregorian iso8601 buddhist roc japanese coptic ethiopic ethiopic-amete-alem indian persian hebrew islamic-civil islamic-tbla islamic-umalqura islamic islamic-rgsa chinese dangi; do
+    echo en | icu $W/icu_pattern $C "G y-MM-dd r U l F D w W e c Y" $CALENDAR_INSTANTS
+done > $W/calendar-monkey-icu.txt
+python3 -I -B Verification/compare_lines.py $W/calendar-monkey-swift.txt $W/calendar-monkey-icu.txt | head -2 | cut -c1-300
+echo
 echo "== day periods: B and b in 3 widths at every hour and at noon, every identifier (known: decision 93; ar-LY and ar-SA's wide night, known-differences.md) =="
 PERIOD_INSTANTS=$(python3 -c 'print(" ".join(str(1700006400 + h * 3600 + 600) for h in range(24)) + " 1700049600")')
 for P in B BBBB BBBBB b bbbb bbbbb; do $VERIFY pattern gregorian $P $PERIOD_INSTANTS < $W/locales.txt; done > $W/periods-swift.txt

@@ -420,3 +420,16 @@ func seconds(_ year: Int, _ month: Int, _ day: Int, _ hour: Int = 0, _ minute: I
         #expect(Digits.chineseDay(0) == "〇" && Digits.chineseDay(45) == "卌五" && Digits.chineseDay(57) == "五十七" && Digits.chineseDay(100) == nil)
     }
 }
+
+/// Found by a calendar monkey (2026-11-25: 10,000 random days from 1600 to 2400 in 18 calendars against ICU4C): the
+/// Hebrew calendar began 106 of the years 1 to 20,000 a day late (the engine from swift-foundation let Lo ADU's
+/// postponement chain into Betutakpat). The last and first days of 5806/5807 (2046) and 5461/5462 (1701), ICU4C 80's text.
+@Suite struct HebrewYearStarts {
+    @Test func yearsThatBeganADayLate() throws {
+        let f = try #require(full.dateFormat.formatter(pattern: "y-MM-dd D", calendarIdentifier: "hebrew", among: allCalendars, inLocaleIdentifier: "en"))
+        #expect(f.format(secondsSince1970: 2_421_921_600) == "5806-13-29 384")
+        #expect(f.format(secondsSince1970: 2_422_008_000) == "5807-01-01 1")
+        #expect(f.format(secondsSince1970: -8_465_083_200) == "5461-13-29 384")
+        #expect(f.format(secondsSince1970: -8_464_996_800) == "5462-01-01 1")
+    }
+}
