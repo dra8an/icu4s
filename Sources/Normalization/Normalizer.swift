@@ -163,13 +163,19 @@ public struct ComposingNormalizer: Sendable {
     /// `stopAtMaybe`: `maybe` at the first Maybe (for `normalize`, which only asks whether the text is all Yes: the
     /// rest of the text need not be read; S2, 2026-11-24).
     func checkText(_ text: String, stopAtMaybe: Bool = false) -> QuickCheckResult {
+        checkScalars(text.unicodeScalars, stopAtMaybe: stopAtMaybe)
+    }
+
+    /// `checkText` of code points (for IDNA, which has a label's code points: S2, 2026-11-24).
+    @_alwaysEmitIntoClient
+    package func checkScalars<Scalars: Sequence>(_ scalars: Scalars, stopAtMaybe: Bool = false) -> QuickCheckResult where Scalars.Element: CodePointValue {
         let data = decomposing.data
         var lastClass: UInt8 = 0
         // FCC: the trail ccc of the character before, when its own ccc is 0 (a mark below it does not compose with it).
         var lastTrail: UInt8 = 0
         var result = QuickCheckResult.yes
-        for scalar in text.unicodeScalars {
-            let c = scalar.value
+        for element in scalars {
+            let c = element.codePoint
             // Below U+0300 every code point stays in NFC (no mark; the letters with a decomposition compose again), and in
             // NFKC but the few with a compatibility decomposition.
             if c < 0x300 {
@@ -391,4 +397,20 @@ extension DecomposingNormalizer {
     /// NFKD: compatibility decomposition.
     @_alwaysEmitIntoClient
     public static func nfkd() -> DecomposingNormalizer { CompatibilityNormalization.tables.decomposingNormalizer() }
+}
+
+/// A scalar or a code point, for the quick check of a String's scalars and of an array of code points (S2, 2026-11-24).
+@usableFromInline
+package protocol CodePointValue {
+    var codePoint: UInt32 { get }
+}
+
+extension Unicode.Scalar: CodePointValue {
+    @inlinable
+    package var codePoint: UInt32 { value }
+}
+
+extension UInt32: CodePointValue {
+    @inlinable
+    package var codePoint: UInt32 { self }
 }

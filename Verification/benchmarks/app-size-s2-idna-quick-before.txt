@@ -1,0 +1,6 @@
+# Scripts/app-size.py at 1a10220+
+# case	stripped	over reference	content	content over reference	data bytes	property kinds (bytes)
+reference	96528	+0	47945	+0	5986	0 kinds, 0 bytes
+nfc	184656	+88128	118117	+70172	44088	0 kinds, 0 bytes
+nfc-check	184704	+88176	119889	+71944	44088	0 kinds, 0 bytes
+idna	290976	+194448	227909	+179964	120252	0 kinds, 0 bytes

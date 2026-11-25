@@ -169,6 +169,21 @@ public struct DomainNameConverter: Sendable {
                 for k in before..<mapped.count where Unicode.Scalar(mapped[k]) == nil { mapped[k] = 0xFFFD }
             }
         }
+        // Code points that the quick check says are in NFC (as most labels): their UTF-16 at once, without the String
+        // and its NFC (S2, 2026-11-24).
+        if nfc.checkScalars(mapped, stopAtMaybe: true) == .yes {
+            var units: [UInt16] = []
+            units.reserveCapacity(mapped.count)
+            for c in mapped {
+                if c < 0x10000 {
+                    units.append(UInt16(c))
+                } else {
+                    units.append(UInt16(0xD7C0 + (c >> 10)))
+                    units.append(UInt16(0xDC00 | (c & 0x3FF)))
+                }
+            }
+            return units
+        }
         return utf16Units(of: nfc.normalize(string(fromScalars: mapped)))
     }
 
