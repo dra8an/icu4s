@@ -390,7 +390,7 @@ The user's direction (decision 101; the document `~/Projects/dra8an/Docs/Icu4Swi
 - [x] D1. Check the user's understanding of ICU4C and ICU4X (calendars, date formatting, numbers) and write the direction down.
 - [ ] D2. The user's answers to the open questions of the document. Answered: 1, arithmetic as ICU4X and Temporal (decision 102); field sets for dates (decision 108); a number value with small formatters (decision 109). Open: converters, the waiting tests of the audit (locale type, parsing, spelled-out numbers).
 - [ ] D3. Measure where ICU4C's add and Temporal's add differ (single-field adds against one duration, leap months, the difference of 2 dates): no longer needed for the decision; to do for `known-differences.md` when the arithmetic is in.
-- [ ] D4. A design of the public API of each component on the agreed principles, with the current API mapped to it; then the changes, one component at a time.
+- [x] D4 (2026-11-24, overnight). A design of the public API of each component on the agreed principles, with the current API mapped to it: `~/Projects/dra8an/Docs/Icu4Swift/API by component 2026-11-24.md`. The changes, one component at a time, wait for the user's review; then D5.
 - [ ] D5. The audit of ICU4C's tests again: the tests of ICU4C's object APIs become "not applicable by design".
 
 ## Calendar arithmetic (plan of 2026-11-19, decision 102)
