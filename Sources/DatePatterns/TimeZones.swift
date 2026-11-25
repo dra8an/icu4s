@@ -124,6 +124,9 @@ public struct TimeZoneRules: Sendable {
     /// the time of the change, and the daylight saving before it. nil when the offset did not change.
     /// The search is by days: 2 changes in one day count as one.
     func previousChange(atOrBefore time: Int, days: Int) -> (time: Int, daylightBefore: Int)? {
+        // No change possible in the days searched: no search (S2, 2026-11-25: a zone without daylight saving looked up
+        // its offset on each of the days).
+        guard mayChange(after: time - days * 86_400, upTo: time) else { return nil }
         var later = time, laterOffset = offset(atSecondsSince1970: Double(time))
         for _ in 0..<days {
             let earlier = later - 86_400
@@ -140,6 +143,7 @@ public struct TimeZoneRules: Sendable {
     /// The first change of the offset after a time, not more than `days` days after it:
     /// the time of the change, and the daylight saving after it.
     func nextChange(after time: Int, days: Int) -> (time: Int, daylightAfter: Int)? {
+        guard mayChange(after: time, upTo: time + days * 86_400) else { return nil }
         var earlier = time, earlierOffset = offset(atSecondsSince1970: Double(time))
         for _ in 0..<days {
             let later = earlier + 86_400
@@ -151,6 +155,20 @@ public struct TimeZoneRules: Sendable {
             (earlier, earlierOffset) = (later, laterOffset)
         }
         return nil
+    }
+
+    /// Whether the offset can change after `from` up to `to`: a transition of the table in that time, or the final
+    /// rules there (a zone has final rules only with daylight saving, which changes twice a year). False means the
+    /// offset is the same all through it.
+    private func mayChange(after from: Int, upTo to: Int) -> Bool {
+        if hasFinalRule, to >= GregorianCalendar.daysFromCivil(signed32(finalRule + 4), 1, 1) * 86_400 { return true }
+        // The first transition after `from`.
+        var low = 0, high = transitionCount - 1, first = transitionCount
+        while low <= high {
+            let index = (low + high) / 2
+            if transition(index) > from { first = index; high = index - 1 } else { low = index + 1 }
+        }
+        return first < transitionCount && transition(first) <= to
     }
 
     /// The first second after `low` with the offset that `high` has.

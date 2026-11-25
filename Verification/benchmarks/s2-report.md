@@ -200,9 +200,11 @@ What changed (`Sources/DatePatterns/TimeZoneFormat.swift`; every output the same
   kept); every other app the same. A byte search for "+metazone" without making the text was 5% faster for 624
   bytes: not kept.
 
-Left: the generic names spend most of their time finding whether the zone changes its offset within 184 days, by
-days (up to 368 offset lookups); ICU4C reads its transitions. A search over the transitions that gives the same
-result as the day steps (also under the final rules of a zone) is the next step.
+The generic names spend most of their time finding whether the zone changes its offset within 184 days, by days (up
+to 368 offset lookups); ICU4C reads its transitions. First step: no search when the offset cannot change in those
+days (no transition of the table in them, and no final rules, which a zone has only with daylight saving): generic
+6826 → 4573 ns (1.5× ICU4C), +580 bytes (`app-size-s2-zone-generic-after.txt`), the zones component the same. Left:
+the day steps of a zone with daylight saving (a walk over the transitions that gives the same result as the steps).
 Bidi (2.6–2.7×): about 15 allocations a call (43% of the time with reference counting), where ICU4C reuses one
 UBiDi object; the resolver returns an immutable, Sendable result, so reusing buffers would be a change of the API
 (a question for the user).
