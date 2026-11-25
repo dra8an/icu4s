@@ -235,6 +235,16 @@ let five = ["de", "en", "ja", "sv", "es-MX"]
         #expect(dates.entries["ja"]?[0] != nil)
     }
 
+    /// Decision 188: a calendar's cut keeps its sets above the 40 sets of names: the year names of a cycle (set 40), the
+    /// leap month patterns (41-47). They were left out of every app's data before 2026-11-24.
+    @Test func calendarCutKeepsTheYearNamesAndLeapPatterns() {
+        let chinese = Registry.calendars["chinese"]!
+        let dates = full.tables["dates/names"]!.cutCalendars(["chinese"])
+        let kept = Set(dates.entries.values.flatMap { $0.keys.map { $0 >> 16 } })
+        #expect(kept.contains { $0 >> 8 == chinese && $0 & 255 == 40 })
+        #expect(kept.contains { $0 >> 8 == chinese && (41...47).contains($0 & 255) })
+    }
+
     /// A cut of converters by any name of ICU4C: aliases, options, "x-"; an extension-only converter brings its base.
     @Test func converterCutByAnyName() {
         let aliases = full.tables["converters/names"]!.entries["und"]![0]!

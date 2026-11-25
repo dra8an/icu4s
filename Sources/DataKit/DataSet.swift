@@ -148,7 +148,10 @@ public struct Table: Equatable, Sendable {
     public func cutCalendars(_ asked: [String]) -> Table {
         let codes = Set(asked.compactMap { Registry.calendars[$0] }).intersection(calendars)
         var reached = Set(0..<256)   // calendar 0: what belongs to no calendar
-        var groups = codes.flatMap { calendar in (0..<40).map { calendar << 8 | $0 } }
+        // Every set of the calendar (the low 8 bits): not only the 40 sets of names, also the names of the years of a
+        // cycle (40), the leap month patterns (41-47) and the day of a month (48), which a cut to 0..<40 left out of every
+        // app (found 2026-11-24 by Tests/Benchmark: an app with the Chinese calendar wrote "1989(6)" for "1989(ji-si)").
+        var groups = codes.flatMap { calendar in (0..<256).map { calendar << 8 | $0 } }
         while let start = groups.popLast() {
             var group: Int? = start
             while let current = group, !reached.contains(current) {

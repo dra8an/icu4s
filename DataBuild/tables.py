@@ -575,7 +575,9 @@ class Table:
     def cut_calendars(self, asked):
         """dates/names: the table with these calendars, and the sets that their fallbacks reach."""
         asked = {CALENDARS[name] for name in asked} & self.calendars
-        groups = [calendar << 8 | a_set for calendar in asked for a_set in range(40)]
+        # Every set of the calendar (the low 8 bits), with the year names (40), the leap month patterns (41-47) and the
+        # day of a month (48): a cut to range(40) left them out of every app (found 2026-11-24 by Tests/Benchmark).
+        groups = [calendar << 8 | a_set for calendar in asked for a_set in range(256)]
         reached = set(range(256))   # calendar 0: what belongs to no calendar
         while groups:
             group = groups.pop()
