@@ -148,7 +148,7 @@ import TestSupport
     }
 }
 
-/// The direct path of `encode` for single- and double-byte tables (S2, 2026-11-24) against the full conversion
+/// The direct path of `encode` for tables of 1 to 4 bytes (S2, 2026-11-24) against the full conversion
 /// (`encodeUnits`, which always takes it): every converter with such a table, random texts of characters that it maps,
 /// mixed with others that it does not (the direct path then gives up), with and without fallbacks.
 @Suite struct ConverterDirectEncodeTests {
@@ -162,7 +162,7 @@ import TestSupport
         var checked = 0, direct = 0
         for name in names.allNames {
             guard var converter = Converter(named: name, names: names, tables: tables), let table = converter.mbcs,
-                  table.outputType == MBCS.output1 || table.outputType == MBCS.output2 else { continue }
+                  [MBCS.output1, MBCS.output2, MBCS.output3, MBCS.output4].contains(table.outputType) else { continue }
             let mapped = converter.unicodeSet(.roundtrip).ranges.flatMap { $0.lowerBound...min($0.upperBound, $0.lowerBound + 40) }
                 .filter { $0 < 0x10000 && Unicode.Scalar($0) != nil }
             guard !mapped.isEmpty else { continue }

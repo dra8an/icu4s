@@ -232,7 +232,7 @@ package final class MBCSTable: @unchecked Sendable {
     }
     func singleResult(_ c: UInt32) -> UInt32 { result(singleIndex(c)) }
 
-    /// The bytes of a code point in a table of one byte (output1) or of one and two bytes (output2), with the
+    /// The bytes of a code point in a table of one byte (output1) or of one to two, three or four bytes (output2, 3, 4), with the
     /// fallbacks when `useFallback` (ucnv_MBCSFromUnicodeWithOffsets for these types): the value and its length; nil
     /// for any other table, or for a code point that the table does not map (the machine then tries the extension,
     /// GB 18030 and the callback). The machine and `encodeMapped` both use it.
@@ -242,11 +242,23 @@ package final class MBCSTable: @unchecked Sendable {
             let result = singleResult(c)
             return result >= (useFallback ? 0x800 : 0xc00) ? (result & 0xff, 1) : nil
         }
-        guard outputType == MBCS.output2 else { return nil }
         let stage2Entry = stage2(c)
-        let value = value2(stage2Entry, c)
+        let value: UInt32, length: Int
+        switch outputType {
+        case MBCS.output2:
+            value = value2(stage2Entry, c)
+            length = value <= 0xff ? 1 : 2
+        case MBCS.output3:
+            value = value3(stage2Entry, c)
+            length = value <= 0xff ? 1 : value <= 0xffff ? 2 : 3
+        case MBCS.output4:
+            value = value4(stage2Entry, c)
+            length = value <= 0xff ? 1 : value <= 0xffff ? 2 : value <= 0xffffff ? 3 : 4
+        default:
+            return nil
+        }
         guard stage2Entry & (1 << (16 + (c & 0xf))) != 0 || ((useFallback || MBCS.isPrivateUse(c)) && value != 0) else { return nil }
-        return (value, value <= 0xff ? 1 : 2)
+        return (value, length)
     }
 
     /// A text in the table's bytes when the table maps every character of it by `simpleBytes`, read from its UTF-8
@@ -254,7 +266,7 @@ package final class MBCSTable: @unchecked Sendable {
     /// other character (the conversion then starts again from the start, with the callback), or when the UTF-8 is not
     /// contiguous.
     func encodeMapped(_ text: String, useFallback: Bool) -> [UInt8]? {
-        guard outputType == MBCS.output1 || outputType == MBCS.output2 else { return nil }
+        guard outputType == MBCS.output1 || outputType == MBCS.output2 || outputType == MBCS.output3 || outputType == MBCS.output4 else { return nil }
         return text.utf8.withContiguousStorageIfAvailable { bytes -> [UInt8]? in
             var out: [UInt8] = []
             out.reserveCapacity(bytes.count)
@@ -262,8 +274,7 @@ package final class MBCSTable: @unchecked Sendable {
             while i < bytes.count {
                 let (c, length) = decodeValidUTF8(bytes, i)
                 guard c < 0x10000, let (value, count) = simpleBytes(c, useFallback: useFallback) else { return nil }
-                if count == 2 { out.append(UInt8(value >> 8)) }
-                out.append(UInt8(value & 0xff))
+                for k in stride(from: count - 1, through: 0, by: -1) { out.append(UInt8((value >> UInt32(8 * k)) & 0xff)) }
                 i += length
             }
             return out
@@ -939,7 +950,7 @@ struct MBCSFromUnicode: FromUnicodeMachine {
                 }
             }
             if !unassignedNow {
-                if outputType == MBCS.output1 || outputType == MBCS.output2 {
+                if outputType == MBCS.output1 || outputType == MBCS.output2 || outputType == MBCS.output3 || outputType == MBCS.output4 {
                     if let (mapped, count) = table.simpleBytes(cp, useFallback: useFallback) {
                         (value, length) = (mapped, count)
                     } else {
@@ -980,12 +991,6 @@ struct MBCSFromUnicode: FromUnicodeMachine {
                         } else {
                             length = 2
                         }
-                    case MBCS.output3:
-                        value = table.value3(stage2Entry, cp)
-                        length = value <= 0xff ? 1 : value <= 0xffff ? 2 : 3
-                    case MBCS.output4:
-                        value = table.value4(stage2Entry, cp)
-                        length = value <= 0xff ? 1 : value <= 0xffff ? 2 : value <= 0xffffff ? 3 : 4
                     case MBCS.output3EUC:
                         value = table.value2(stage2Entry, cp)
                         if value <= 0xff {

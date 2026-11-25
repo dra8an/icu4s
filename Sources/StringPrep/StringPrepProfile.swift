@@ -85,28 +85,33 @@ public struct StringPrepProfile: @unchecked Sendable {
             mapped += scalar.utf16
         }
         // The filtered NFKC: spans of code points of Unicode 3.2 are normalized, the others stay (FilteredNormalizer2).
-        var normalized: [UInt16]
-        if flags & 1 != 0 {
-            normalized = []
+        // A text that is all of Unicode 3.2 (as most are) is one span: normalized at once (S2, 2026-11-24: the spans were
+        // built one scalar at a time and the text went through UTF-16 and back).
+        let mappedText = string(fromUTF16: mapped)
+        let result: String
+        if flags & 1 == 0 {
+            result = mappedText
+        } else if mappedText.unicodeScalars.allSatisfy({ unicode32.contains($0.value) }) {
+            result = nfkc.normalize(mappedText)
+        } else {
+            var normalized: [UInt16] = []
             var span = String.UnicodeScalarView(), inside: Bool? = nil
             func flush() {
                 if inside == true { normalized += nfkc.normalize(String(span)).utf16 } else { normalized += String(span).utf16 }
                 span = String.UnicodeScalarView()
             }
-            for scalar in string(fromUTF16: mapped).unicodeScalars {
+            for scalar in mappedText.unicodeScalars {
                 let member = unicode32.contains(scalar.value)
                 if inside != nil && member != inside { flush() }
                 inside = member
                 span.append(scalar)
             }
             flush()
-        } else {
-            normalized = mapped
+            result = string(fromUTF16: normalized)
         }
         // The prohibited code points and the bidi check (RFC 3454 section 6).
         var firstDirection = -1, direction = -1, leftToRight = false, rightToLeft = false, rtlPosition = -1, ltrPosition = -1
         var index = 0
-        let result = string(fromUTF16: normalized)
         for scalar in result.unicodeScalars {
             let c = scalar.value
             index += scalar.utf16.count
