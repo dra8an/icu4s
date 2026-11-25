@@ -118,6 +118,16 @@ echo
 echo "== dates/relative: the texts of relative dates, with the fields of ICU4C's locale files =="
 python3 -I -B Verification/relative_dates_icu_data.py Data/full.pack $ICU_DATA/locales --show 11
 echo
+echo "== date monkey: $(grep -vc '^#\|^instants' Verification/date-monkey-patterns.txt) random patterns in random calendars (Verification/date_monkey_patterns.py), 12 points in time, the locales of Verification/date-monkey-locales.txt =="
+python3 -I -B Verification/date_monkey_patterns.py 300 > Verification/date-monkey-patterns.txt
+MONKEY_INSTANTS=$(grep "^instants" Verification/date-monkey-patterns.txt | cut -f2)
+: > $W/date-monkey-swift.txt; : > $W/date-monkey-icu.txt
+grep -v "^#\|^instants" Verification/date-monkey-patterns.txt | while IFS=$'\t' read -r CAL PAT; do
+    $VERIFY pattern "$CAL" "$PAT" $MONKEY_INSTANTS < Verification/date-monkey-locales.txt >> $W/date-monkey-swift.txt
+    icu $W/icu_pattern "$CAL" "$PAT" $MONKEY_INSTANTS < Verification/date-monkey-locales.txt >> $W/date-monkey-icu.txt
+done
+python3 -I -B Verification/compare_lines.py $W/date-monkey-swift.txt $W/date-monkey-icu.txt --show 10 | cut -c1-300
+echo
 echo "== relative dates (RelativeDateTimeFormatter): 4 functions, 3 styles and the capital, numbers and offsets =="
 $VERIFY relative < $W/locales.txt > $W/relative-swift.txt
 icu $W/icu_relative < $W/locales.txt > $W/relative-icu.txt

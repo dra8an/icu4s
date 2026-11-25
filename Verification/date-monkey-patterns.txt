@@ -1,0 +1,302 @@
+# Verification/date_monkey_patterns.py 300
+instants	-9094539004 5693693110 3908366577 -20316422259 2327521717 -12900171379 12089983881 27168003305 0 1700000000 -1 951782400
+islamic	uuuuu
+chinese	uuuuuu AAAAAAAAAA/yyyyyy'o''clock'dd '' DD/WWW
+coptic	SSSSS (ddd rrr
+hebrew	YYY-WW-eeeeeeeeR
+islamic-civil	a EEEEEEEss
+islamic-umalqura	kkkk-YYYYY/A, DDD qqq
+indian	rrrr:q-kk
+chinese	aaaaaaae s '' ggg
+gregorian	LLLLL.E:hh-H
+islamic-umalqura	B dddd 'at' cc r'o''clock'MM
+islamic-civil	SSSSSS) r (BBBBBB-YYYY'o''clock'GGGGGGG
+japanese	WWW) uuuuuu:ggggggg) aaaa:mmmm.d
+dangi	SS hhh '' BBBB '' rrrr''GGGG, ccccccc
+persian	hh-bbbbb, aaa
+islamic-civil	KKKK) YYYYYY (UUUUUUU.YYYYYY '' rr
+persian	AA''kk '' LLLLhhh
+islamic-civil	BB eeeee 'at' mmm.g '' ee
+ethiopic	gggg/aa'o''clock'HHHH ccccccc'o''clock'ss aaaaaa
+islamic-civil	UUUUUUU ggg
+dangi	w HHH
+islamic-umalqura	h/mmmm (YYYYYY.bb LLLLL
+islamic-umalqura	FFF''EE QQQQQ''H
+islamic	uuuuuu
+gregorian	wwww) aaaj
+japanese	EEEEEE (gg''BBBBB
+persian	ssss-gggggg 'at' GGGGGG-UU 'at' K
+islamic	mmm.ww WWW, aaa) qqqqqqq) BBB
+persian	eeeeeeee (KK
+islamic	ssss/KKKK.uuuuuu '' a LLL rrrr
+coptic	gggggggg/qqq (AAAAAA:MMMMM 'at' hh
+roc	QQQQQQ'o''clock'AAAAAA
+persian	kkk, Hhhhh
+dangi	SSSSSSSS.uuuuu-uuuu''MR
+hebrew	MMMMMM
+chinese	Y.G'o''clock'ccccc
+buddhist	eeeeeee 'at' yyy BBBBBB) BBBBBB''q/LL
+hebrew	GGGGG-MMMM'o''clock'qqqq
+indian	UUUU (d SSSSSSh.ss:F
+roc	A
+japanese	qqqq/YYYY '' ccccc
+gregorian	GGGG'o''clock'SSS W (aaaa WWW (EEEEE
+dangi	hhhh) hhh/SSSS
+gregorian	r) mmmm
+dangi	BBBB) HHHHaaa/ddd, LLLLLL.a
+japanese	Lh:HHHH
+gregorian	aaa rr-F
+persian	mm, KKKK uuuuuu QQQQ.dd'o''clock'wJ
+roc	yyy) gg'o''clock'e ccccccc 'at' kkk
+ethiopic	hh:DDDDD''AAAAAAA
+gregorian	MM 'at' s-WW''mmm/EEEE '' mm
+buddhist	qqqqqq 'at' U
+buddhist	rrr:WWW
+japanese	HHH.F-hhhUUUU
+japanese	ss, YYYY LLL (bbbbb:s, yyyyyy
+chinese	mmP
+ethiopic	YY
+indian	dd) www
+chinese	w) kk (L-eeeeee:mmm
+gregorian	E '' mmmm, DDDH'o''clock'MMMM
+islamic-umalqura	DDD) b, KK FF
+roc	BBBBBB 'at' cccccc 'at' gggggggg''DDDDD
+indian	rrrr) aaa (hh/m
+roc	DDD''www 'at' gggggg'o''clock'AAAAAAAAA''dddd/BBBBBB
+gregorian	Hmm''LLLLLLL
+chinese	QQQQQ mmLLLL/kkk
+islamic	qqqqqqq) HHHH:F-mmmm hh ggggg
+coptic	yyyyy
+ethiopic	qqq-kk
+japanese	m:aaaaaa '' yyyddd '' BBBBB'o''clock'eeeeeee
+islamic-civil	b r
+islamic-civil	bb.MMMM
+chinese	hhhh:aaaaaa '' ggg.UU '' kkk) ccc
+gregorian	cc) H L (mmP
+hebrew	cccccccc
+buddhist	ssss'o''clock'D:sbbbbb W (BBBB
+dangi	m:H
+islamic-umalqura	aaaaaaa'o''clock'ww) M''aaaaaaa
+gregorian	rr HH) wwww 'at' b
+chinese	cc
+indian	SSSSS '' EE''LLLLLL
+chinese	ccc''cLL eeeeee
+islamic-umalqura	SS (MMMMMMM:FFF
+chinese	w) y (yyyy''bbbbb.y/hhh
+buddhist	HHHH'o''clock'BBBB'o''clock'w
+islamic-civil	uuu/yyyyy
+japanese	MMMUUUUUU''D/s
+persian	LL.uuuu
+persian	LL''rr''FFhh '' m
+gregorian	q
+coptic	KKKK'o''clock'WW) D
+gregorian	qqqq
+coptic	cccc-SSS
+gregorian	W''ccccc/bbbbbbb
+islamic	h 'at' w
+roc	QQ, q
+islamic-umalqura	WWW
+islamic	AAA.LLLLLL''qqqq (h-YY/DD
+ethiopic	rrrr-DD
+islamic	SSSSSSSShhhh
+dangi	WW/ssss, SSSS 'at' AAAAAAAAA (ss
+islamic-civil	g 'at' uuuuu
+ethiopic	LL, aaaaaa '' AAAAAAAA
+roc	GGGGG-DDDcccc:qqqqq
+persian	BBBC
+persian	w
+coptic	KK''cc yyyyy/dd) LLLLLL''KKK
+gregorian	EEEEE KK
+gregorian	UUUUU 'at' eeeeeee
+indian	EEEEEE
+islamic-civil	ggggggggg
+ethiopic	mm
+gregorian	QQ UU.hh '' cc QQQQQ
+coptic	ss BBBBB''GGGGGHH-UUUC
+islamic-umalqura	ddddaaaa
+ethiopic	b AAAAAAAAA
+indian	AAA
+dangi	SAAAAAAAAAA (M/aa
+chinese	wwww (s:bbF
+hebrew	wwww) mmm-bbbbbbb DDD
+roc	r '' AAAAAA) hhh/rrrrr''HHHl
+islamic-umalqura	SSS.HHHH a) MM
+islamic-umalqura	qqqq m BBBBBBB
+gregorian	FFF yy/yyy
+japanese	LLLL, L-yyyyy
+gregorian	K (M
+chinese	WWW a''LLL) KKKK
+indian	FFF''AAAAAAAAA
+coptic	QQQQQQQ/ww''LLL'o''clock'mmmm (EEEEE
+gregorian	bbbbbbb YYYYY
+islamic-civil	rrrr/bbbbbbb) ggggggggg.EEEEEE (SSSSS
+indian	F (m.kkkk'o''clock'AAAAAAAA (ssss
+gregorian	MMM Fwwww, rrr
+persian	MMM
+indian	GGGGG, a
+gregorian	LLLLL''d '' aaaaa
+islamic-umalqura	WW'o''clock'QQQQQ'o''clock'MM
+persian	D '' hhhh
+gregorian	DDDDD (yy-WWW '' yyy
+dangi	dddd FFF/AAA
+buddhist	GGGGGG
+dangi	yyy'o''clock'qqqqqq
+dangi	SSSS/QQQQQQ, hhhh/aaaaaa'o''clock'ccccccc, LL
+ethiopic	AAAAAAAA.rrr r'o''clock'yyyy, ggggggggg/kkk
+dangi	rr:mm-YYYYY (EEEEEEEE:LLLLLL'o''clock'ssss
+gregorian	GGGGGG-DDD cc/D.q
+persian	KKKK) yyyyy (AAA
+gregorian	aaaa
+gregorian	uuuuu
+gregorian	dd '' F''aaaaa) KKK ggggggggg
+hebrew	ddd
+buddhist	www, EEEE (F:e) Q
+gregorian	eeeeeee) rrrrr/ggggggggg
+islamic	aaaaaaa
+islamic-civil	yy, MM uu (DDD.QQQ
+gregorian	FFF''YYYYY.ggggg''rrrr
+ethiopic	aaaa:SSSSSS Q (w''yyy
+coptic	UU
+dangi	s'o''clock'bbbbbb-DD:KKKK, hhhh
+japanese	GGGGGFFF (DDDDD (cccccc
+hebrew	F
+gregorian	HHcc mmmm.hhhhB
+japanese	rrr-HHH''DDDD, AAAA (h '' mm
+japanese	b''cc
+gregorian	w''DDDD uuu (dddd:M '' qqqq
+japanese	ddd w 'at' aaa.MMM
+islamic-civil	G
+islamic	H '' uuuu''F
+gregorian	B
+islamic-umalqura	m
+buddhist	d) eeeeee
+ethiopic	WWW MMMM
+dangi	FF.k/qqqqqqq H c, ggg
+chinese	YY
+buddhist	yy
+gregorian	c''MMMMMMM (w/LLL
+dangi	WW:LL''ssss (LLLLLLL, ccccc
+roc	MMMMMMM qqqqqqq/kkkk HHH) gggg
+chinese	ddd
+gregorian	kEE
+islamic-civil	EEEEE
+chinese	DDDDD, mmmm
+dangi	aaaa
+coptic	q w 'at' A
+islamic-civil	UUUU.GGGGG FFSSSSSSC
+hebrew	KKK) cccccccc''eee''hhh, u/aa
+islamic-civil	F
+gregorian	qqqqqqq 'at' qqq (YYYYYY '' SSSSS
+islamic-umalqura	uuuuuuaaa, HH '' rrrr
+gregorian	QQ-y/AAAAA (w, WWW
+gregorian	HHH''DDDD/kkkk.DDDaaaa qqqj
+gregorian	rrrrr
+persian	UUUUaaaaa-uuuu) BBBBBB
+gregorian	bbbbbbb.FF) DDDDD.ssss
+islamic-umalqura	dddd (S
+ethiopic	sss '' gggg:kk KK-mmmmC
+gregorian	LLLLL
+hebrew	AAAAAAA (wLLLLL bbbb/SSSSSSSS'o''clock'AA
+ethiopic	hh '' KK '' hhh '' YYR
+gregorian	uuuuu, sss-K
+chinese	mmm 'at' DD yy-UUUUUQQQQQ EEEEE
+islamic-umalqura	AAAA:ggggggg
+roc	UUUUUU/LLLLL-mm
+gregorian	LLLLLL.ddd
+chinese	M '' qq '' kk/eeeeee
+islamic	LL '' WWW '' k DDDD 'at' LL
+gregorian	aaaa '' KKKK (QQ''SSSSSSSSmm '' QQQQ
+roc	s '' EE, FFUUUU SSSSSSS
+chinese	dd''bbbbb
+hebrew	QQQQ EEEEE LLLLLLKK g.eeeeee
+ethiopic	dd''hh''e.SSSSSSSS
+chinese	MM
+japanese	ggggggggg
+persian	rrrr
+indian	DDDDD (ww (H
+indian	G '' yyyyyy '' kkk''KKKK (yyyyyy
+ethiopic	BBBBB 'at' eeeeeeeuuuuu-KKK''c.UUUUU
+islamic	ww 'at' cccccc
+japanese	YYYYYY 'at' ggggg
+chinese	BBB '' EEEEE
+buddhist	YYY
+persian	HH, DD 'at' W) LLLLL WWW'o''clock'cccccccc
+gregorian	ccccccc'o''clock'A
+ethiopic	yyyyyy '' ww
+islamic-civil	YYYYYYj
+roc	MMMM, kk
+dangi	kk-eeeeeee''SS/ggg (EEEEEEEE
+islamic-umalqura	Y) HHHH'o''clock'ccc''DD.DDD '' F
+hebrew	WWW, b
+roc	G) B '' AAAAA QQQQQQ) cAAAAAAAJ
+islamic-umalqura	SSSggggggg (F 'at' EEEE
+islamic	sssHH, GG.FF w) aaaaaa
+roc	m WWW
+chinese	ww
+dangi	GGGGGGG''KKK
+japanese	bbbbbbsss'o''clock'eeeeeeee '' LL''QQ
+japanese	KK
+persian	GGGG/FFF, uu, KK''HH
+ethiopic	A
+coptic	ssss/dd www:dd.uuuuuu bb
+gregorian	UUU WWW
+persian	k b.ggggggg
+gregorian	aaa:wwww
+gregorian	GGGGGGG.mm 'at' UUUUUU
+gregorian	rrr (qq 'at' cccccccc
+islamic-umalqura	cccccc''KKKK-k '' D 'at' H '' hhh
+islamic-umalqura	HHH'o''clock'UUU 'at' qqqqqMMMMMMM''mmm
+islamic-civil	k''SSSSSS:S) SS:YYYY
+gregorian	BBB'o''clock'LLLLL (GG '' EEEEEEEE) SS
+islamic-civil	YYY 'at' u '' hh
+buddhist	qqq, dddd
+gregorian	WYYYYYY
+gregorian	BBBBBB''BBBBB/HH:m-FFF''yyy
+persian	bbb'o''clock'FFF:eeeeeeee '' S) BBBB
+roc	cccccccc:bbb (hhh''mm 'at' ggggg, EEEEEE
+buddhist	rrr u
+japanese	K '' eeeee/mmmm/uu:KKKK
+buddhist	kdddd/FF
+gregorian	kkk
+roc	www 'at' mmmm
+hebrew	uuuuuu 'at' rrrr
+islamic-umalqura	UUUUUUU.SSSSSSSS (hh, GGGG
+islamic	uuuuu/YYYYSS.HHH-mm
+japanese	HHHH 'at' YYYY-yyyyy
+japanese	r.mmm (yyyyy
+buddhist	bbbbbbb) sss cccccccc.bbbb
+chinese	EEEEE''mmmm 'at' GGGGG
+gregorian	GGGGGG''Wmmmm''qqqqqqq 'at' B (QQj
+persian	ggggggg/UUUU (SSSSS
+gregorian	m
+islamic	rr.uuu (EEEEE''MM
+dangi	u) mm h EE F, qqq
+coptic	WWW''b, EEEEEEEE 'at' UUU
+roc	uuuu
+dangi	AAAAAAAAA/KK, www
+indian	eeeee.AAAAAAAAAA) HH AAAAAAAAAAMMMMMMM
+japanese	ugggg
+gregorian	yyyyyy, HHHH
+coptic	W''eee
+ethiopic	EEEEE
+persian	bbbbbbb/ccccccc:ee
+ethiopic	qqqqqqq
+islamic-civil	YYY '' uuuu-qq GGG LLLLLL
+islamic-umalqura	AAAAA-FF BBB ssss (FFF
+chinese	qq''HHH'o''clock'SSSSSSS) QQQQQ
+islamic	kkk
+indian	WW (dddd-qqqqqq 'at' hhh '' YYY
+indian	www:EEE YY Md 'at' HHHH
+islamic	QQQQQQQ-SSSSS '' YYYY HHHH 'at' D
+coptic	MMMMM (UUU (cccccc L''rrrrl
+islamic	sss'o''clock'aaa'o''clock'ww
+chinese	yy
+islamic-civil	hhAAA
+indian	bbbbbb 'at' dd GGGGGG''LLSSSSSS
+indian	KKK-LLl
+roc	qq) KKKK, DDDDD (QQQQQQQ''HHH E
+indian	LLLLLL (kkkuuuuuu:LLLLL, cc:kJ
+gregorian	HHHhh-eeee''Wbbbbbb
+ethiopic	ggggggggg dddd) KKKK (MMMMMMM''cc KKK
+gregorian	UUU www
+japanese	gggggggg

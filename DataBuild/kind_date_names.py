@@ -147,6 +147,14 @@ def read_fallbacks(calendars):
             if target[0][0] != "calendar" or target[0][1] not in by_name:
                 sys.exit("an alias that leaves the calendars: %s" % alias.get("path"))
             fallbacks[tables.CALENDARS[name] << 8 | a_set] = tables.CALENDARS[target[0][1]] << 8 | set_of_path(target[1:])
+    # The names of the days of the month ("1st"): CLDR 49's root links every calendar's to the Gregorian ones but the
+    # dangi calendar's, which has none. ICU4C falls back to the Gregorian calendar at run time for what a calendar lacks,
+    # so a calendar with neither its own nor a link gets the Gregorian ones (found 2026-11-25 by the date monkey: "ddd"
+    # in dangi is "2nd" in ICU4C).
+    for name, calendar in by_name.items():
+        key = tables.CALENDARS[name] << 8 | tables.DAY_OF_MONTH_SET
+        if name != "gregorian" and key not in fallbacks and calendar.find("dayOfMonths") is None:
+            fallbacks[key] = tables.CALENDARS["gregorian"] << 8 | tables.DAY_OF_MONTH_SET
     return fallbacks
 
 

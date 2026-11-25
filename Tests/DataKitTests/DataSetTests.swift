@@ -27,7 +27,7 @@ func groups(_ calendars: [String]) -> [Int] {
         #expect(full.tables["names/regions"]!.entries.count == 315)
         #expect(full.tables["dates/names"]!.calendars.count == 19)
         // 509 aliases of root, and 3 inheritances: the eras of the Japanese calendar, in 3 widths.
-        #expect(full.tables["dates/names"]!.fallbacks.count == 581)
+        #expect(full.tables["dates/names"]!.fallbacks.count == 582)
         #expect(full.tables["dates/patterns"]!.calendars.count == 19)
         #expect(full.tables["dates/patterns"]!.strings.contains("yMMMd"))
         #expect(full.tables["dates/patterns"]!.strings == full.tables["dates/patterns"]!.strings.sorted { $0.utf8.lexicographicallyPrecedes($1.utf8) })

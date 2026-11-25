@@ -150,7 +150,7 @@ public struct DatePatternFormatter: Sendable {
     /// The week rule of the locale, for the pattern letters Y, w, W, e and c.
     let weekRule: (firstWeekday: Int, minimalDays: Int)
 
-    static let supported = Set("GyYuUrMLldDFwWEecQqabBhHKkmsSAzZOXxVv".utf8)
+    static let supported = Set("GyYuUrMLldDFgwWEecQqabBhHKkmsSAzZOXxVv".utf8)
 
     /// The week fields of a date, as ICU4C computes them.
     struct Weeks {
@@ -314,7 +314,8 @@ public struct DatePatternFormatter: Sendable {
             switch item {
             case .literal(let text): out += text
             case .field(let letter, let count):
-                var text = DatePatternFormatter.isZoneLetter(letter) ? zoneText(letter, count, zone) : self.text(of: letter, count, fields)
+                var text = DatePatternFormatter.isZoneLetter(letter) ? zoneText(letter, count, zone)
+                    : letter == UInt8(ascii: "g") ? julianDay(count, zone) : self.text(of: letter, count, fields)
                 if first && capitalizes(letter, count, capitalization) { text = DatePatternFormatter.titlecased(text, language: names.requestedLocale) }
                 first = false
                 out += text
@@ -394,6 +395,19 @@ public struct DatePatternFormatter: Sendable {
     }
 
     /// The width of a name for a count of letters: 4 is wide, 5 is narrow, 6 is short, less is abbreviated.
+    /// The pattern letter g: the Julian day number of the local date (ICU4C's UCAL_JULIAN_DAY: 1970-01-01 is 2440588).
+    private func julianDay(_ count: Int, _ zone: ZoneContext) -> String {
+        let day = ((zone.seconds + Double(zone.offset)) / 86_400).rounded(.down)
+        let digits = fieldDigits.isEmpty ? self.digits : fieldDigits[UInt8(ascii: "g")] ?? self.digits
+        return digits.signed(Int(day) + 2_440_588, minimum: count)
+    }
+
+    /// ICU4C's index of the month (UCAL_MONTH), from 0. In the Hebrew calendar it is the item of the month's name: Adar is
+    /// 6 also in a common year and Elul 12; Adar II has the name item 13 and the index 6.
+    private func monthIndex(_ fields: DateFields) -> Int {
+        fields.monthName.map { $0 == 13 ? 6 : $0 } ?? fields.month - 1
+    }
+
     private func width(_ count: Int) -> NameWidth {
         count == 4 ? .wide : count == 5 ? .narrow : count == 6 ? .short : .abbreviated
     }
@@ -406,7 +420,8 @@ public struct DatePatternFormatter: Sendable {
         case UInt8(ascii: "G"):
             // The era of the Chinese calendar is a cycle of 60 years. It has no name: ICU4C writes its number.
             if names.calendar == "chinese" || names.calendar == "dangi" { return digits.text(fields.era) }
-            return names.name(type: 3, .format, width(min(count, 5)), item: fields.era) ?? ""
+            // 6 letters and more: abbreviated, as ICU4C (only 4 and 5 are other widths).
+            return names.name(type: 3, .format, width(count > 5 ? 3 : count), item: fields.era) ?? ""
         case UInt8(ascii: "l"):
             // An old letter for the leap month of the Chinese calendar. ICU4C reads it and writes nothing.
             return ""
@@ -427,7 +442,10 @@ public struct DatePatternFormatter: Sendable {
             return digits.signed(fields.relatedYear, minimum: count)
         case UInt8(ascii: "M"), UInt8(ascii: "L"):
             let standalone = letter == UInt8(ascii: "L")
+            // 6 letters and more: the number with that many digits, as ICU4C: of its index of the month, where 1 or 2
+            // letters count the months.
             let month = count <= 2 ? digits.text(fields.month, minimum: count)
+                : count > 5 ? digits.text(monthIndex(fields) + 1, minimum: count)
                 : names.name(type: 0, standalone ? .standalone : .format, width(min(count, 5)), item: fields.monthName ?? fields.month - 1) ?? ""
             guard fields.isLeapMonth else { return month }
             // A leap month of the Chinese calendar: the pattern of the locale around the number or the name ("闰{0}", "{0}bis").
@@ -468,13 +486,12 @@ public struct DatePatternFormatter: Sendable {
         case UInt8(ascii: "F"):
             return digits.text((fields.day - 1) / 7 + 1, minimum: count)
         case UInt8(ascii: "Q"), UInt8(ascii: "q"):
-            // ICU4C: its index of the month / 3. In the Hebrew calendar that index is the item of the month's name
-            // (Adar is 6 also in a common year, Elul 12, so Elul is in quarter 5); Adar II has the name item 13 and the index 6.
-            let quarter = (fields.monthName.map { $0 == 13 ? 6 : $0 } ?? fields.month - 1) / 3
+            // ICU4C: its index of the month / 3 (in the Hebrew calendar Elul is in quarter 5).
+            let quarter = monthIndex(fields) / 3
             if count <= 2 { return digits.text(quarter + 1, minimum: count) }
             return names.name(type: 2, letter == UInt8(ascii: "Q") ? .format : .standalone, width(min(count, 5)), item: quarter) ?? ""
         case UInt8(ascii: "a"):
-            return names.name(type: 4, .format, width(min(count, 5)), item: fields.hour < 12 ? 0 : 1) ?? ""
+            return names.name(type: 4, .format, width(count > 5 ? 3 : count), item: fields.hour < 12 ? 0 : 1) ?? ""
         case UInt8(ascii: "b"):
             // "noon" when the time, as the pattern shows it, is 12:00. ICU4C does not write "midnight".
             let wide: NameWidth = count <= 3 ? .abbreviated : count == 5 ? .narrow : .wide

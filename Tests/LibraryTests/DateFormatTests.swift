@@ -169,9 +169,18 @@ func seconds(_ year: Int, _ month: Int, _ day: Int, _ hour: Int = 0, _ minute: I
         // The name of a year in a cycle: a calendar with no such names has the year, as ICU4C does.
         let cyclic = try #require(full.dateFormat.formatter(pattern: "H U", calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: "en"))
         #expect(cyclic.unsupportedFields.isEmpty && cyclic.format(secondsSince1970: 0) == "0 1970")
-        // A letter with no code: it writes nothing, and the formatter says so.
-        let other = try #require(full.dateFormat.formatter(pattern: "H g", calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: "en"))
-        #expect(other.unsupportedFields == ["g"] && other.format(secondsSince1970: 0) == "0 ")
+        // A letter with no code: it writes nothing, and the formatter says so (ICU4C writes nothing too).
+        let other = try #require(full.dateFormat.formatter(pattern: "H J", calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: "en"))
+        #expect(other.unsupportedFields == ["J"] && other.format(secondsSince1970: 0) == "0 ")
+        // Found by the date monkey (2026-11-25), each as ICU4C writes it: g is the Julian day; 6 letters and more of
+        // G and a are abbreviated, of M the number with that many digits (in the Hebrew calendar ICU4C's index of the
+        // month: Adar in a common year is 7); the dangi calendar has the Gregorian names of the days ("2nd").
+        let julian = try #require(full.dateFormat.formatter(pattern: "g gggggggg GGGGGG aaaaaa MMMMMM", calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: "en"))
+        #expect(julian.unsupportedFields.isEmpty && julian.format(secondsSince1970: 1_700_000_000) == "2460263 02460263 AD PM 000011")
+        let hebrew = try #require(full.dateFormat.formatter(pattern: "MMMMMM", calendarIdentifier: "hebrew", among: allCalendars, inLocaleIdentifier: "de"))
+        #expect(hebrew.format(secondsSince1970: -12_900_171_379) == "000007")
+        let dangi = try #require(full.dateFormat.formatter(pattern: "ddd", calendarIdentifier: "dangi", among: allCalendars, inLocaleIdentifier: "en"))
+        #expect(dangi.format(secondsSince1970: 1_700_000_000) == "2nd")
     }
 
     /// The pattern letters b (noon) and B (the day period of the hour, by the rule of the locale).

@@ -1,0 +1,10 @@
+en
+de
+ja
+ar
+fa
+he
+zh
+ru
+hi
+th

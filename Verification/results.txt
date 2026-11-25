@@ -26,6 +26,9 @@ compared: 200117 values (locales: 1000). The same: 200114. Different: 3 {'anothe
     ur-IN week width 2 item 21: ours '{0} ہفتوں میں', ICU4C '{0} ہفتے میں'
     ur-IN week width 1 item 21: ours '{0} ہفتوں میں', ICU4C '{0} ہفتے میں'
 
+== date monkey: 300 random patterns in random calendars (Verification/date_monkey_patterns.py), 12 points in time, the locales of Verification/date-monkey-locales.txt ==
+compared: 36000 (locales: 10). The same: 36000. Different: 0
+
 == relative dates (RelativeDateTimeFormatter): 4 functions, 3 styles and the capital, numbers and offsets ==
 compared: 1716000 (locales: 1000). The same: 1705748. Different: 10252
     locales with a difference: 8. ky-TR 1576, sr-RO 1576, sr-TR 1576, ku-AM 1374, ku-AZ 1374, ku-GE 1374, ku-TM 1374, ur-IN 28
