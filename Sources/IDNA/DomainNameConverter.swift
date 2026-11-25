@@ -190,7 +190,65 @@ public struct DomainNameConverter: Sendable {
         return nfc.isNormalized(string(fromUTF16: units))
     }
 
+    /// The ASCII fast path of UTS46::processUnicode on code units (UTF-16, or the UTF-8 bytes of an ASCII text): the
+    /// units it maps go to `dest`. True when it reached the end of `src` (the errors are in `info`); false where the
+    /// Unicode path must go on from `labelStart` and `i` (a unit above 0x7F, an "xn--" label, a disallowed character).
+    /// One function for both kinds of units (S2, 2026-11-24).
+    func asciiPath<Unit: FixedWidthInteger>(_ src: UnsafeBufferPointer<Unit>, _ dest: inout [Unit], _ info: inout Info, _ isLabel: Bool,
+                                            _ toASCII: Bool, _ labelStart: inout Int, _ i: inout Int) -> Bool {
+        let disallowNonLDHDot = options.contains(.useSTD3Rules)
+        while true {
+            if i == src.count {
+                if toASCII {
+                    if i - labelStart > 63 { info.labelErrors |= DomainNameErrors.labelTooLong.rawValue }
+                    if !isLabel && i >= 254 && (i > 254 || labelStart < i) { info.errors |= DomainNameErrors.domainNameTooLong.rawValue }
+                }
+                info.errors |= info.labelErrors
+                return true
+            }
+            let c = src[i]
+            if c > 0x7F { return false }
+            let cData = DomainNameConverter.asciiData[Int(c)]
+            if cData > 0 {
+                dest.append(c + 0x20)
+            } else if cData < 0 && disallowNonLDHDot {
+                return false
+            } else {
+                dest.append(c)
+                if c == 0x2D {
+                    if i == labelStart + 3 && src[i - 1] == 0x2D {
+                        i += 1
+                        return false
+                    }
+                    if i == labelStart { info.labelErrors |= DomainNameErrors.leadingHyphen.rawValue }
+                    if i + 1 == src.count || src[i + 1] == 0x2E { info.labelErrors |= DomainNameErrors.trailingHyphen.rawValue }
+                } else if c == 0x2E {
+                    if isLabel {
+                        i += 1
+                        return false
+                    }
+                    if i == labelStart { info.labelErrors |= DomainNameErrors.emptyLabel.rawValue }
+                    if toASCII && i - labelStart > 63 { info.labelErrors |= DomainNameErrors.labelTooLong.rawValue }
+                    info.errors |= info.labelErrors
+                    info.labelErrors = 0
+                    labelStart = i + 1
+                }
+            }
+            i += 1
+        }
+    }
+
     func process(_ text: String, isLabel: Bool, toASCII: Bool) -> DomainNameResult {
+        // A text whose path is ASCII to its end: on its UTF-8 bytes, with no UTF-16 (S2, 2026-11-24); else the path
+        // below from the start.
+        if !text.isEmpty, let fast = text.utf8.withContiguousStorageIfAvailable({ bytes -> DomainNameResult? in
+            guard !bytes.contains(where: { $0 >= 0x80 }) else { return nil }   // before anything is allocated
+            var info = Info(), dest: [UInt8] = [], labelStart = 0, i = 0
+            dest.reserveCapacity(bytes.count)
+            guard asciiPath(bytes, &dest, &info, isLabel, toASCII, &labelStart, &i) else { return nil }
+            return DomainNameResult(text: String(decoding: dest, as: UTF8.self), errors: DomainNameErrors(rawValue: info.errors),
+                                    isTransitionalDifferent: info.isTransDiff)
+        }), let fast { return fast }
         let src = utf16Units(of: text)
         var info = Info()
         var dest: [UInt16] = []
@@ -202,49 +260,9 @@ public struct DomainNameConverter: Sendable {
             info.errors |= DomainNameErrors.emptyLabel.rawValue
             return result()
         }
-        // The ASCII fast path.
-        let disallowNonLDHDot = options.contains(.useSTD3Rules)
         var labelStart = 0
         var i = 0
-        while true {
-            if i == src.count {
-                if toASCII {
-                    if i - labelStart > 63 { info.labelErrors |= DomainNameErrors.labelTooLong.rawValue }
-                    if !isLabel && i >= 254 && (i > 254 || labelStart < i) { info.errors |= DomainNameErrors.domainNameTooLong.rawValue }
-                }
-                info.errors |= info.labelErrors
-                return result()
-            }
-            let c = src[i]
-            if c > 0x7F { break }
-            let cData = DomainNameConverter.asciiData[Int(c)]
-            if cData > 0 {
-                dest.append(c + 0x20)
-            } else if cData < 0 && disallowNonLDHDot {
-                break
-            } else {
-                dest.append(c)
-                if c == 0x2D {
-                    if i == labelStart + 3 && src[i - 1] == 0x2D {
-                        i += 1
-                        break
-                    }
-                    if i == labelStart { info.labelErrors |= DomainNameErrors.leadingHyphen.rawValue }
-                    if i + 1 == src.count || src[i + 1] == 0x2E { info.labelErrors |= DomainNameErrors.trailingHyphen.rawValue }
-                } else if c == 0x2E {
-                    if isLabel {
-                        i += 1
-                        break
-                    }
-                    if i == labelStart { info.labelErrors |= DomainNameErrors.emptyLabel.rawValue }
-                    if toASCII && i - labelStart > 63 { info.labelErrors |= DomainNameErrors.labelTooLong.rawValue }
-                    info.errors |= info.labelErrors
-                    info.labelErrors = 0
-                    labelStart = i + 1
-                }
-            }
-            i += 1
-        }
+        if src.withUnsafeBufferPointer({ asciiPath($0, &dest, &info, isLabel, toASCII, &labelStart, &i) }) { return result() }
         info.errors |= info.labelErrors
         processUnicode(src, labelStart, i, isLabel, toASCII, &dest, &info)
         if info.isBiDi && info.errors & DomainNameConverter.severeErrors == 0 && (!info.isOkBiDi || (labelStart > 0 && !DomainNameConverter.isASCIIOkBiDi(dest, labelStart))) {
