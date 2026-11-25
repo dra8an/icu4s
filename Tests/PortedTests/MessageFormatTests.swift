@@ -335,3 +335,85 @@ private func run(_ fields: [String], _ locale: String) -> String {
         #expect(throws: MessageFormatError.self) { _ = try message("{90000000000}") }
     }
 }
+
+/// The tests of ICU4C's msfmrgts.cpp (MessageFormat regressions), with ICU4C's names and expected values; ChoiceFormat
+/// alone is a choice argument here, and the parts about parsing (not built, decision 139) are left out.
+@Suite struct MessageFormatRegressionTest {
+    private func message(_ pattern: String, _ locale: String = "en-US") throws -> MessageFormat {
+        try full.messageFormatData.messageFormat(pattern, inLocaleIdentifier: locale, calendars: allCalendars, fallback: allCalendars[0], offsetFromUTC: 0)
+    }
+
+    @Test func Test4074764() throws {
+        let arguments: [MessageArgument] = [.string("BUG"), .date(secondsSince1970: 0)]
+        #expect(try message("Message with param:{0}").format(arguments) == "Message with param:BUG")
+        #expect(try message("Message without param").format([]) == "Message without param")
+        #expect(try message("Message without param").format(arguments) == "Message without param")
+    }
+
+    @Test func Test4031438() throws {
+        #expect(try message("Impossible {1} has occurred -- status code is {0} and message is {2}.").format([.int(7)])
+                == "Impossible {1} has occurred -- status code is 7 and message is {2}.")
+        #expect(try message("Double '' Quotes {0} test and quoted '{1}' test plus 'other {2} stuff'.").format([.int(7)])
+                == "Double ' Quotes 7 test and quoted {1} test plus 'other {2} stuff'.")
+    }
+
+    /// Limits out of order (3, 1, 2): 5 is "Two", the last that the number reaches.
+    @Test func Test4106660() throws {
+        #expect(try message("{0,choice,3#Three|1#One|2#Two}").format([.double(5)]) == "Two")
+    }
+
+    @Test func Test4114743() throws {
+        #expect(throws: MessageFormatError.self) { _ = try message("ab { '}' de") }
+    }
+
+    @Test func Test4113018() throws {
+        #expect(throws: MessageFormatError.self) { _ = try message("format: {0, xxxYYY}") }
+    }
+
+    /// ICU4C only checks that these numbers format without an error.
+    @Test func Test4106661() throws {
+        let format = try message("{0,choice,-1#are negative| 0#are no or fraction | 1#is one |1.0<is 1+ |2#are two |2<are more than 2.}")
+        for value in [-Double.infinity, -1, 0, 0.9, 1, 1.5, 2, 2.1, Double.nan, Double.infinity] { _ = try format.format([.double(value)]) }
+    }
+
+    /// The infinity sign in a choice's limits is accepted (ICU4C formats ±∞, NaN and other numbers without an error).
+    @Test func Test4094906() throws {
+        let format = try message("{0,choice,-\u{221E}<are negative|0<are no or fraction|1#is one|1<is 1+|\u{221E}<are many.}")
+        for value in [-Double.infinity, -1, 0, 0.9, 1, 1.5, 2, 2.1, Double.nan, Double.infinity] { _ = try format.format([.double(value)]) }
+        #expect(try format.format([.double(1)]) == "is one")
+    }
+
+    @Test func Test4118594() throws {
+        #expect(try message("{0,number,#.##}, {0,number,#.#}").format([.double(3.1415)]) == "3.14, 3.1")
+    }
+
+    @Test func Test4142938() throws {
+        let format = try message("''Vous'' {0,choice,0#n''|1#}avez s\u{E9}lectionn\u{E9} {0,choice,0#aucun|1#{0}} client{0,choice,0#s|1#|2#s} personnel{0,choice,0#s|1#|2#s}.")
+        #expect(try format.format([.int(0)]) == "'Vous' n'avez s\u{E9}lectionn\u{E9} aucun clients personnels.")
+        let one = try format.format([.int(1)]), two = try format.format([.int(2)])
+        #expect(one.hasPrefix("'Vous' avez s\u{E9}lectionn\u{E9} ") && one.hasSuffix(" client personnel."), "\(one)")
+        #expect(two.hasPrefix("'Vous' avez s\u{E9}lectionn\u{E9} ") && two.hasSuffix(" clients personnels."), "\(two)")
+    }
+
+    /// 30,000 nested choice arguments: an error, not a crash (U_INDEX_OUTOFBOUNDS_ERROR in ICU4C; the parser stops past
+    /// 255 levels, as ICU4C's). Also the deepest pattern that is allowed, 255 levels, parses and formats. Run on a thread
+    /// with the main thread's stack (8 MB), as ICU4C's tests run: in a debug build each level takes about 2.6 KB of stack,
+    /// more than a 512 KB thread of the test runner has for 200 levels (a finding in QUESTIONS.md).
+    @Test func TestICU22798() throws {
+        @Sendable func nested(_ levels: Int) -> String {
+            String(repeating: "A{0,choice,0#", count: levels) + "text" + String(repeating: "}a", count: levels)
+        }
+        nonisolated(unsafe) var tooDeepThrows = false, deepestText: String?
+        let done = DispatchSemaphore(value: 0)
+        let thread = Thread {
+            tooDeepThrows = (try? self.message(nested(30_000))) == nil
+            deepestText = try? self.message(nested(255)).format([.int(0)])
+            done.signal()
+        }
+        thread.stackSize = 8 << 20
+        thread.start()
+        done.wait()
+        #expect(tooDeepThrows)
+        #expect(deepestText == String(repeating: "A", count: 255) + "text" + String(repeating: "a", count: 255))
+    }
+}
