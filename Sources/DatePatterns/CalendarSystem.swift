@@ -59,14 +59,14 @@ enum CalendarSystem {
 /// For date formatting: the fields (era, year, month, day, ...) of a moment in the Gregorian calendar. Date
 /// formatting calls it through its C symbol; an app does not call it.
 @_cdecl("icu4s_fields_gregorian")
-public func icu4sFieldsGregorian(_ seconds: Double, _ offset: Int32, _ out: UnsafeMutablePointer<icu4s_date_fields>) {
+func icu4sFieldsGregorian(_ seconds: Double, _ offset: Int32, _ out: UnsafeMutablePointer<icu4s_date_fields>) {
     out.pointee = CalendarSystem.gregorian(seconds, Int(offset)).c
 }
 
 /// For date formatting: the fields (era, year, month, day, ...) of a moment in the ISO 8601 calendar. Date
 /// formatting calls it through its C symbol; an app does not call it.
 @_cdecl("icu4s_fields_iso8601")
-public func icu4sFieldsISO8601(_ seconds: Double, _ offset: Int32, _ out: UnsafeMutablePointer<icu4s_date_fields>) {
+func icu4sFieldsISO8601(_ seconds: Double, _ offset: Int32, _ out: UnsafeMutablePointer<icu4s_date_fields>) {
     // The weeks of ISO 8601 start on Monday, and the first week of a year has 4 days of it, in every locale.
     var fields = CalendarSystem.gregorian(seconds, Int(offset))
     fields.weekRule = (1, 4)
@@ -75,14 +75,14 @@ public func icu4sFieldsISO8601(_ seconds: Double, _ offset: Int32, _ out: Unsafe
 
 /// CLDR has patterns and names for a calendar "generic". It has no rules of its own: the fields are Gregorian.
 @_cdecl("icu4s_fields_generic")
-public func icu4sFieldsGeneric(_ seconds: Double, _ offset: Int32, _ out: UnsafeMutablePointer<icu4s_date_fields>) {
+func icu4sFieldsGeneric(_ seconds: Double, _ offset: Int32, _ out: UnsafeMutablePointer<icu4s_date_fields>) {
     out.pointee = CalendarSystem.gregorian(seconds, Int(offset)).c
 }
 
 /// For date formatting: the fields (era, year, month, day, ...) of a moment in the Buddhist calendar. Date
 /// formatting calls it through its C symbol; an app does not call it.
 @_cdecl("icu4s_fields_buddhist")
-public func icu4sFieldsBuddhist(_ seconds: Double, _ offset: Int32, _ out: UnsafeMutablePointer<icu4s_date_fields>) {
+func icu4sFieldsBuddhist(_ seconds: Double, _ offset: Int32, _ out: UnsafeMutablePointer<icu4s_date_fields>) {
     // One era, which starts 543 years before the year 1.
     var fields = CalendarSystem.gregorian(seconds, Int(offset))
     fields.era = 0
@@ -93,7 +93,7 @@ public func icu4sFieldsBuddhist(_ seconds: Double, _ offset: Int32, _ out: Unsaf
 /// For date formatting: the fields (era, year, month, day, ...) of a moment in the Republic of China (Minguo) calendar. Date
 /// formatting calls it through its C symbol; an app does not call it.
 @_cdecl("icu4s_fields_roc")
-public func icu4sFieldsROC(_ seconds: Double, _ offset: Int32, _ out: UnsafeMutablePointer<icu4s_date_fields>) {
+func icu4sFieldsROC(_ seconds: Double, _ offset: Int32, _ out: UnsafeMutablePointer<icu4s_date_fields>) {
     // The era 1 starts in 1912. Before it, the years count back from 1.
     var fields = CalendarSystem.gregorian(seconds, Int(offset))
     let year = fields.extendedYear
@@ -105,7 +105,7 @@ public func icu4sFieldsROC(_ seconds: Double, _ offset: Int32, _ out: UnsafeMuta
 /// For date formatting: the fields (era, year, month, day, ...) of a moment in the Japanese calendar. Date
 /// formatting calls it through its C symbol; an app does not call it.
 @_cdecl("icu4s_fields_japanese")
-public func icu4sFieldsJapanese(_ seconds: Double, _ offset: Int32, _ out: UnsafeMutablePointer<icu4s_date_fields>) {
+func icu4sFieldsJapanese(_ seconds: Double, _ offset: Int32, _ out: UnsafeMutablePointer<icu4s_date_fields>) {
     var fields = CalendarSystem.gregorian(seconds, Int(offset))
     let year = fields.extendedYear
     for start in CalendarSystem.japaneseEras.reversed() where (year, fields.month, fields.day) >= (start.year, start.month, start.day) {

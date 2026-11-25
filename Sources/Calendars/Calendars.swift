@@ -60,7 +60,7 @@ func islamicRelatedYear(_ year: Int32) -> Int32 {
 /// For date formatting: the fields (era, year, month, day, ...) of a moment in the Coptic calendar. Date
 /// formatting calls it through its C symbol; an app does not call it.
 @_cdecl("icu4s_fields_coptic")
-public func icu4sFieldsCoptic(_ seconds: Double, _ offset: Int32, _ out: UnsafeMutablePointer<icu4s_date_fields>) {
+func icu4sFieldsCoptic(_ seconds: Double, _ offset: Int32, _ out: UnsafeMutablePointer<icu4s_date_fields>) {
     // The era 1 is from the year 1. Before it, the years count back from 1.
     var fields = fields(Coptic(), seconds, offset, related: 284).fields
     fields.era = fields.extendedYear > 0 ? 1 : 0
@@ -71,7 +71,7 @@ public func icu4sFieldsCoptic(_ seconds: Double, _ offset: Int32, _ out: UnsafeM
 /// For date formatting: the fields (era, year, month, day, ...) of a moment in the Ethiopian (Amete Mihret) calendar. Date
 /// formatting calls it through its C symbol; an app does not call it.
 @_cdecl("icu4s_fields_ethiopic")
-public func icu4sFieldsEthiopic(_ seconds: Double, _ offset: Int32, _ out: UnsafeMutablePointer<icu4s_date_fields>) {
+func icu4sFieldsEthiopic(_ seconds: Double, _ offset: Int32, _ out: UnsafeMutablePointer<icu4s_date_fields>) {
     // The era 1 (of the incarnation) is from the year 1. Before it, the era 0 counts 5500 years more.
     var fields = fields(Ethiopian(), seconds, offset, related: 8).fields
     fields.era = fields.extendedYear > 0 ? 1 : 0
@@ -82,7 +82,7 @@ public func icu4sFieldsEthiopic(_ seconds: Double, _ offset: Int32, _ out: Unsaf
 /// For date formatting: the fields (era, year, month, day, ...) of a moment in the Ethiopian Amete Alem calendar. Date
 /// formatting calls it through its C symbol; an app does not call it.
 @_cdecl("icu4s_fields_ethiopic_amete_alem")
-public func icu4sFieldsEthiopicAmeteAlem(_ seconds: Double, _ offset: Int32, _ out: UnsafeMutablePointer<icu4s_date_fields>) {
+func icu4sFieldsEthiopicAmeteAlem(_ seconds: Double, _ offset: Int32, _ out: UnsafeMutablePointer<icu4s_date_fields>) {
     // One era, 5500 years before the era of the incarnation. The year with no era counts from it too, as in ICU4C.
     var fields = fields(Ethiopian(), seconds, offset, related: 8).fields
     fields.era = 0
@@ -94,21 +94,21 @@ public func icu4sFieldsEthiopicAmeteAlem(_ seconds: Double, _ offset: Int32, _ o
 /// For date formatting: the fields (era, year, month, day, ...) of a moment in the Indian national calendar. Date
 /// formatting calls it through its C symbol; an app does not call it.
 @_cdecl("icu4s_fields_indian")
-public func icu4sFieldsIndian(_ seconds: Double, _ offset: Int32, _ out: UnsafeMutablePointer<icu4s_date_fields>) {
+func icu4sFieldsIndian(_ seconds: Double, _ offset: Int32, _ out: UnsafeMutablePointer<icu4s_date_fields>) {
     out.pointee = fields(Indian(), seconds, offset, related: 79).fields
 }
 
 /// For date formatting: the fields (era, year, month, day, ...) of a moment in the Persian calendar. Date
 /// formatting calls it through its C symbol; an app does not call it.
 @_cdecl("icu4s_fields_persian")
-public func icu4sFieldsPersian(_ seconds: Double, _ offset: Int32, _ out: UnsafeMutablePointer<icu4s_date_fields>) {
+func icu4sFieldsPersian(_ seconds: Double, _ offset: Int32, _ out: UnsafeMutablePointer<icu4s_date_fields>) {
     out.pointee = fields(Persian(), seconds, offset, related: 622).fields
 }
 
 /// For date formatting: the fields (era, year, month, day, ...) of a moment in the Hebrew calendar. Date
 /// formatting calls it through its C symbol; an app does not call it.
 @_cdecl("icu4s_fields_hebrew")
-public func icu4sFieldsHebrew(_ seconds: Double, _ offset: Int32, _ out: UnsafeMutablePointer<icu4s_date_fields>) {
+func icu4sFieldsHebrew(_ seconds: Double, _ offset: Int32, _ out: UnsafeMutablePointer<icu4s_date_fields>) {
     var (fields, date) = fields(Hebrew(), seconds, offset, related: -3760)
     // The names of CLDR: 1 to 5, then Adar I (a leap month, item 5), Adar (item 6), and Nisan to Elul (items 7 to 12).
     // In a leap year Adar has the name Adar II (item 13). The number of a month is its place in the year.
@@ -127,21 +127,21 @@ public func icu4sFieldsHebrew(_ seconds: Double, _ offset: Int32, _ out: UnsafeM
 /// For date formatting: the fields (era, year, month, day, ...) of a moment in the tabular Islamic (civil) calendar. Date
 /// formatting calls it through its C symbol; an app does not call it.
 @_cdecl("icu4s_fields_islamic_civil")
-public func icu4sFieldsIslamicCivil(_ seconds: Double, _ offset: Int32, _ out: UnsafeMutablePointer<icu4s_date_fields>) {
+func icu4sFieldsIslamicCivil(_ seconds: Double, _ offset: Int32, _ out: UnsafeMutablePointer<icu4s_date_fields>) {
     out.pointee = islamic(IslamicCivil(), seconds, offset)
 }
 
 /// For date formatting: the fields (era, year, month, day, ...) of a moment in the tabular Islamic (Thursday epoch) calendar. Date
 /// formatting calls it through its C symbol; an app does not call it.
 @_cdecl("icu4s_fields_islamic_tbla")
-public func icu4sFieldsIslamicTbla(_ seconds: Double, _ offset: Int32, _ out: UnsafeMutablePointer<icu4s_date_fields>) {
+func icu4sFieldsIslamicTbla(_ seconds: Double, _ offset: Int32, _ out: UnsafeMutablePointer<icu4s_date_fields>) {
     out.pointee = islamic(IslamicTabular(), seconds, offset)
 }
 
 /// For date formatting: the fields (era, year, month, day, ...) of a moment in the Umm al-Qura Islamic calendar. Date
 /// formatting calls it through its C symbol; an app does not call it.
 @_cdecl("icu4s_fields_islamic_umalqura")
-public func icu4sFieldsIslamicUmalqura(_ seconds: Double, _ offset: Int32, _ out: UnsafeMutablePointer<icu4s_date_fields>) {
+func icu4sFieldsIslamicUmalqura(_ seconds: Double, _ offset: Int32, _ out: UnsafeMutablePointer<icu4s_date_fields>) {
     out.pointee = islamic(IslamicUmmAlQura(), seconds, offset)
 }
 
@@ -150,13 +150,13 @@ public func icu4sFieldsIslamicUmalqura(_ seconds: Double, _ offset: Int32, _ out
 /// For date formatting: the fields (era, year, month, day, ...) of a moment in the Islamic calendar. Date
 /// formatting calls it through its C symbol; an app does not call it.
 @_cdecl("icu4s_fields_islamic")
-public func icu4sFieldsIslamic(_ seconds: Double, _ offset: Int32, _ out: UnsafeMutablePointer<icu4s_date_fields>) {
+func icu4sFieldsIslamic(_ seconds: Double, _ offset: Int32, _ out: UnsafeMutablePointer<icu4s_date_fields>) {
     out.pointee = IslamicByMoon.fields(seconds, offset)
 }
 
 /// In ICU4C this calendar has the rules of "islamic".
 @_cdecl("icu4s_fields_islamic_rgsa")
-public func icu4sFieldsIslamicRGSA(_ seconds: Double, _ offset: Int32, _ out: UnsafeMutablePointer<icu4s_date_fields>) {
+func icu4sFieldsIslamicRGSA(_ seconds: Double, _ offset: Int32, _ out: UnsafeMutablePointer<icu4s_date_fields>) {
     out.pointee = IslamicByMoon.fields(seconds, offset)
 }
 
@@ -166,13 +166,13 @@ public func icu4sFieldsIslamicRGSA(_ seconds: Double, _ offset: Int32, _ out: Un
 /// For date formatting: the fields (era, year, month, day, ...) of a moment in the Chinese calendar. Date
 /// formatting calls it through its C symbol; an app does not call it.
 @_cdecl("icu4s_fields_chinese")
-public func icu4sFieldsChinese(_ seconds: Double, _ offset: Int32, _ out: UnsafeMutablePointer<icu4s_date_fields>) {
+func icu4sFieldsChinese(_ seconds: Double, _ offset: Int32, _ out: UnsafeMutablePointer<icu4s_date_fields>) {
     out.pointee = ChineseByMoon.chinese.fields(seconds, offset)
 }
 
 /// For date formatting: the fields (era, year, month, day, ...) of a moment in the Korean (Dangi) calendar. Date
 /// formatting calls it through its C symbol; an app does not call it.
 @_cdecl("icu4s_fields_dangi")
-public func icu4sFieldsDangi(_ seconds: Double, _ offset: Int32, _ out: UnsafeMutablePointer<icu4s_date_fields>) {
+func icu4sFieldsDangi(_ seconds: Double, _ offset: Int32, _ out: UnsafeMutablePointer<icu4s_date_fields>) {
     out.pointee = ChineseByMoon.dangi.fields(seconds, offset)
 }

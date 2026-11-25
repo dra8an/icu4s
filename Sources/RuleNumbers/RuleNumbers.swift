@@ -11,7 +11,7 @@
 /// minus sign, with a tab between them. Writes the text and a 0 into `out` when it has room; returns the length of
 /// the text in bytes, or -1 for rules that cannot be read.
 @_cdecl("icu4s_rule_numbers_format")
-public func icu4sRuleNumbersFormat(_ rules: UnsafePointer<CChar>, _ symbols: UnsafePointer<CChar>, _ value: Double,
+func icu4sRuleNumbersFormat(_ rules: UnsafePointer<CChar>, _ symbols: UnsafePointer<CChar>, _ value: Double,
                                    _ out: UnsafeMutablePointer<CChar>?, _ capacity: Int32) -> Int32 {
     let parts = String(cString: symbols).split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
     let given = RuleNumbers.Symbols(decimal: parts.count > 0 ? parts[0] : ".", group: parts.count > 1 ? parts[1] : ",", minus: parts.count > 2 ? parts[2] : "-")
