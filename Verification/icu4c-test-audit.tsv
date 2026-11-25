@@ -1332,7 +1332,7 @@ intltest	rbbitst.cpp	TestWordBoundary	not applicable	It checks that next() advan
 intltest	rbbitst.cpp	TestLineBreaks	ported	PortedTests/SegmentationTests.swift
 intltest	rbbitst.cpp	TestSentBreaks	ported	PortedTests/SegmentationTests.swift
 intltest	rbbitst.cpp	TestExtended	ported	PortedTests/SegmentationTests.swift
-intltest	rbbitst.cpp	TestMonkey	missing	It compares ICU4C's char, word, line and sentence boundaries of random texts with the test's own reference implementations of UAX #29 and #14 (the monkeys); these are results the module Segmentation gives (decision 126), not ported (it needs the monkeys ported), and Scripts/verify-icu4c.sh segmentation compares this kind of result (boundaries and rule statuses) in every locale, on other texts and Unicode's *BreakTest.txt files run in SegmentationTests (read 2026-11-23)
+intltest	rbbitst.cpp	TestMonkey	ported	PortedTests/SegmentationTests.swift
 intltest	rbbitst.cpp	TestBug3818	not built	It checks Thai word boundaries (following(0) and following(1) give 4), which come from ICU4C's Thai dictionary, not built (question 20) (read 2026-11-23)
 intltest	rbbitst.cpp	TestDebug	not built	It rebuilds a RuleBasedBreakIterator from getRules() of the character iterator; icu4s has no rule source and no rule compiler, only ICU4C's compiled tables (decision 126) (read 2026-11-23)
 intltest	rbbitst.cpp	TestBug5775	ported	PortedTests/SegmentationTests.swift

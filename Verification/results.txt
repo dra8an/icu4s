@@ -485,6 +485,8 @@ texts compared: 1165309. Different: 0
 ######## segmentation
 == segmentation: grapheme clusters, words, sentences, 24 texts (Verification/segment-texts.txt) ==
 compared: 96000 (locales: 1000). The same: 96000. Different: 0
+== segmentation monkey: 2000 random texts (Verification/segment_monkey_texts.py), en ==
+compared: 8004 (locales: 1). The same: 8004. Different: 0
 
 ######## casemap
 == casemap: every code point alone in root; 13 texts (Verification/casemap-texts.txt) in every locale; 5 forms ==

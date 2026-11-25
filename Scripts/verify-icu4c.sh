@@ -721,6 +721,13 @@ $VERIFY segment Verification/segment-texts.txt < $W/locales.txt > $W/segment-swi
 icu $W/icu_segment Verification/segment-texts.txt < $W/locales.txt > $W/segment-icu.txt
 python3 -I -B Verification/compare_lines.py $W/segment-swift.txt $W/segment-icu.txt --show 10
 printf "en\nen-US-POSIX\nel\nde\nar\nhe\nru\nhi\n" | icu $W/icu_segment Verification/segment-texts.txt > Tests/Golden/segment-icu4c.txt
+# ICU4C's monkey tests (rbbitst.cpp TestMonkey) on icu4s: random texts of the classes of the break properties, in en.
+python3 -I -B Verification/segment_monkey_texts.py $ICU_DATA/unidata/ppucd.txt 2000 > Verification/segment-monkey-texts.txt
+echo "== segmentation monkey: $(grep -cv '^#' Verification/segment-monkey-texts.txt | tr -d ' ') random texts (Verification/segment_monkey_texts.py), en =="
+echo en | $VERIFY segment Verification/segment-monkey-texts.txt > $W/segment-monkey-swift.txt
+echo en | icu $W/icu_segment Verification/segment-monkey-texts.txt > $W/segment-monkey-icu.txt
+python3 -I -B Verification/compare_lines.py $W/segment-monkey-swift.txt $W/segment-monkey-icu.txt --show 10
+cp $W/segment-monkey-icu.txt Tests/Golden/segment-monkey-icu4c.txt
 } | tee Verification/results/segmentation.txt
 }
 

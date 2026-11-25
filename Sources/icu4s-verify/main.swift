@@ -908,8 +908,27 @@ case "segment":
     // Grapheme clusters, words, sentences, lines (the locale's default style) of each text (one on each line, with \n for a line break), in each locale (see
     // Verification/oracle/icu_segment.cpp). Each line of the output: locale, kind, the number of the text, the boundaries
     // as offsets in UTF-16 units (with the rule status of each for words: offset/status).
-    let texts = try! String(contentsOfFile: arguments[1], encoding: .utf8).split(separator: "\n").map {
-        $0.replacingOccurrences(of: "\\r", with: "\r").replacingOccurrences(of: "\\n", with: "\n").replacingOccurrences(of: "\\t", with: "\t")
+    // The escapes are read by Unicode scalars, as the oracle reads them by bytes: replacingOccurrences compares characters,
+    // and misses "\\n" when a combining character follows the "n" (2026-11-25, found by the monkey texts).
+    let texts = try! String(contentsOfFile: arguments[1], encoding: .utf8).split(separator: "\n").map { line -> String in
+        var out = String.UnicodeScalarView(), escaped = false
+        for c in line.unicodeScalars {
+            if escaped {
+                switch c {
+                case "n": out.append("\n")
+                case "r": out.append("\r")
+                case "t": out.append("\t")
+                default: out.append("\\"); out.append(c)
+                }
+                escaped = false
+            } else if c == "\\" {
+                escaped = true
+            } else {
+                out.append(c)
+            }
+        }
+        if escaped { out.append("\\") }
+        return String(out)
     }
     func utf16Offsets(_ text: String, _ indexes: [String.Index]) -> [Int] { indexes.map { text.utf16.distance(from: text.startIndex, to: $0) } }
     let grapheme = data.graphemeSegmentation.segmenter()

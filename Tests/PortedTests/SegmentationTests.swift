@@ -222,3 +222,54 @@ private func hasDictionaryScript(_ text: String) -> Bool {
     @Test func TestLineBreaks() throws { try check("TestLineBreaks", full.lineSegmentation.segmenter(inLocaleIdentifier: "en").segment) }
     @Test func TestSentBreaks() throws { try check("TestSentBreaks", full.sentenceSegmentation.segmenter(inLocaleIdentifier: "en").segment) }
 }
+
+/// rbbitst.cpp's TestMonkey: ICU4C compares its break iterators with the test's reference implementations of UAX #29 and
+/// UAX #14 (the monkeys) on random texts. Here random texts made the way the monkeys make theirs (each character a random
+/// member of a random class of the break properties; Verification/segment_monkey_texts.py, without the dictionary scripts)
+/// are compared with ICU4C's boundaries and rule statuses in en (Tests/Golden/segment-monkey-icu4c.txt, written by
+/// Scripts/verify-icu4c.sh segmentation).
+@Suite struct RBBIMonkeyTest {
+    /// A line of the texts file: "\n", "\r", "\t" are escapes, read by scalars.
+    private func unescape(_ line: Substring) -> String {
+        var out = String.UnicodeScalarView(), escaped = false
+        for c in line.unicodeScalars {
+            if escaped {
+                switch c {
+                case "n": out.append("\n")
+                case "r": out.append("\r")
+                case "t": out.append("\t")
+                default: out.append("\\"); out.append(c)
+                }
+                escaped = false
+            } else if c == "\\" { escaped = true } else { out.append(c) }
+        }
+        if escaped { out.append("\\") }
+        return String(out)
+    }
+
+    @Test func TestMonkey() throws {
+        let texts = try String(contentsOfFile: LoadedData.checkout + "/Verification/segment-monkey-texts.txt", encoding: .utf8).split(separator: "\n").map(unescape)
+        let golden = try String(contentsOfFile: LoadedData.checkout + "/Tests/Golden/segment-monkey-icu4c.txt", encoding: .utf8).split(separator: "\n")
+        let word = full.wordSegmentation.segmenter(inLocaleIdentifier: "en"), sentence = full.sentenceSegmentation.segmenter(inLocaleIdentifier: "en")
+        let line = full.lineSegmentation.segmenter(inLocaleIdentifier: "en")
+        var checked = 0, failures = 0
+        for row in golden {
+            let f = row.split(separator: "\t", omittingEmptySubsequences: false)
+            let text = texts[Int(f[2])! - 1]
+            let made: String
+            switch f[1] {
+            case "grapheme": made = utf16(text, grapheme.segment(text)).map(String.init).joined(separator: " ")
+            case "word": made = zip(utf16(text, word.segment(text)), [0] + word.ruleStatuses(text)).map { "\($0)/\($1)" }.joined(separator: " ")
+            case "sentence": made = utf16(text, sentence.segment(text)).map(String.init).joined(separator: " ")
+            default: made = zip(utf16(text, line.segment(text)), [0] + line.ruleStatuses(text)).map { "\($0)/\($1)" }.joined(separator: " ")
+            }
+            checked += 1
+            if made != f[3] {
+                failures += 1
+                if failures <= 5 { Issue.record("\(f[1]) \(f[2]): \(made) / ICU4C \(f[3])") }
+            }
+        }
+        #expect(failures == 0, "\(failures) of \(checked)")
+        #expect(checked == 8004, "\(checked)")
+    }
+}
