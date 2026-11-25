@@ -68,6 +68,8 @@ The data tool reads the locales of the app's localizations, of its code and of `
 
 A numbering system written by rules ("hant": 一千二百三十四, "armn", ...) is asked for by a locale's keyword ("zh-u-nu-hant"), which the code cannot name as a value, so its rules ship only when `icu-data.json` lists it: `{"keys": {"numbering-system": ["hant"]}}`, with the product RuleNumbers among the app's dependencies (the tool says so when the app lists RuleNumbers and no system). The formatter of a locale's style uses it (`NumberOptionsFormatter(style: .decimal, locale: "zh-u-nu-hant")`), as ICU4C's NumberFormat; the small formatters write Latin digits, as ICU4C's NumberFormatter.
 
+The region preferences of a locale's keyword rg ("en-US-u-rg-gbzzzz": 24 hours, Monday first) need the preferences of that region: an app that takes locales at run time gets those of all regions (4 KB) unless `icu-data.json` lists some (`{"keys": {"region": ["GB", "US"]}}`), and the tool says so in a note; an app whose locales are all fixed gets none.
+
 The library depends on nothing but the Swift standard library and the C library (decision 114): no Foundation.
 
 Relative dates ("in 3 days", "yesterday") are the product `RelativeDates`; the relative styles of the date format ("today, 10:30") are the product `RelativeDateStyles`; date intervals ("Jan 10 – 20, 2007") are the product `DateIntervals` (`DateIntervalSkeletonFormatter(skeleton: "yMMMd", among: [.gregorian], locale: "de")`). Each is a product of its own because the linker keeps all public code of a module that an app links.

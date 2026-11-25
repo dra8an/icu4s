@@ -533,9 +533,19 @@ public struct Tool {
                 + "system written by rules ship only when it is listed, for example {\"keys\": {\"numbering-system\": [\"hant\", \"roman\"]}}")
         }
 
-        // The regions go to the kind of region preferences.
+        // The regions go to the kind of region preferences. With "*", the kind has no list of regions: it gets all. And
+        // when the code takes locales at run time and the configuration lists no region, all of them too (4,168 bytes;
+        // group D point 73, the user, 2026-11-24: "yes, ship all regions when taking locales at runtime"), so that a
+        // locale's "-u-rg-" keyword, and an identifier outside the data with a region subtag (decision 80), work with no
+        // configuration. An app with fixed locales gets none, as before; listed regions still win.
+        let allRegionsAtRunTime = runTimeLocale && listedRegions.isEmpty
+        if allRegionsAtRunTime && result.kinds.keys.contains(where: { Registry.regionKinds.contains($0) }) {
+            notes.append("the app takes locales at run time: it gets the preferences of all regions (4 KB), so that a locale's "
+                + "\"-u-rg-\" keyword works; list the regions in \(Tool.configurationFile) to ship fewer, for example "
+                + "{\"keys\": {\"region\": [\"GB\", \"US\"]}}")
+        }
         for kind in result.kinds.keys.sorted(by: byBytes) where Registry.regionKinds.contains(kind) {
-            if !listedRegions.contains(Manifest.all) {   // with "*", the kind has no list of regions: it gets all
+            if !listedRegions.contains(Manifest.all) && !allRegionsAtRunTime {
                 var keys = result.kinds[kind]!.keys ?? [:]
                 keys["region"] = Set(listedRegions).sorted(by: byBytes)
                 result.kinds[kind]!.keys = keys

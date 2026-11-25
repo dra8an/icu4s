@@ -266,6 +266,22 @@ echo '{"keys": {"numbering-system": ["klingon"]}}' > work/RuleSystemApp/icu-data
 echo "-- a name that is not a numbering system"
 tool work/RuleSystemApp update 2>&1 | grep -E 'not a numbering system' | cut -c1-120
 
+echo; echo "== 16. An app that takes a locale at run time with the keyword rg, and lists no region (group D point 73, 2026-11-24) =="
+copy_app RegionKeywordApp
+cat >> work/RegionKeywordApp/Sources/DemoApp/main.swift <<'SWIFT'
+import Dates
+import DateTimeFormats
+// The locale at run time: en-US with the region preferences of Great Britain (24 hours).
+let rgLocale = CommandLine.arguments.last ?? "en-US-u-rg-gbzzzz"
+print("rg time: " + DateTimeFormatter(TimeFieldSet.time(), locale: rgLocale).format(try! PlainTime(hour: 14, minute: 30)))
+SWIFT
+perl -i -pe 's|\.product\(name: "DatePatterns", package: "icu4s"\), "DemoAppICUData"\]|.product(name: "DatePatterns", package: "icu4s"), .product(name: "Dates", package: "icu4s"), .product(name: "DateTimeFormats", package: "icu4s"), "DemoAppICUData"]|' work/RegionKeywordApp/Package.swift
+echo "-- the note, and all regions ship"
+tool work/RegionKeywordApp update | grep -E 'preferences of all regions|regions/preferences' | cut -c1-140
+build work/RegionKeywordApp
+work/RegionKeywordApp/.build/release/DemoApp en-US-u-rg-gbzzzz | grep '^rg time'
+[ "$(work/RegionKeywordApp/.build/release/DemoApp en-US-u-rg-gbzzzz | grep '^rg time')" = "rg time: 14:30" ] || { echo "FAILED: rg"; FAILURES+=("the keyword rg did not work with no region listed"); }
+
 if [ ${#FAILURES[@]} -gt 0 ]; then
     echo
     echo "FAILED: ${#FAILURES[@]} of the builds did not do what they should:"

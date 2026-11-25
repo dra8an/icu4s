@@ -35,6 +35,7 @@ The user: "Lets go through last night work and check your decisions and open que
 | 11-24 | D50b dialect names | icu4s no longer copies ICU4C's buffer bug: "zh-Hant-TW" with dialect names is "Traditional Chinese (Taiwan)" as CLDR and ICU4J; the names comparison rerun: 30,236 names now differ from ICU4C, all of this kind (26 identifiers; the plan's 8,095 was low); known-differences.md; the tests of LocaleNames | 8fee825 |
 | 11-24 | D52 older display names | `LocaleDisplayNamesOlder.swift` gone; 13 ported tests "not applicable", 2 keep their `LocaleDisplayNames` cases; 2,428 comparison items gone; **a LocaleNames app −42,228 bytes of content** (estimate was 7 KB) | 2b7c90d |
 | 11-24 | D60 converter quirks | 2 ICU4C bugs written up with a small program against ICU4C 80 and Jira drafts (`Docs/ICU4C-bugs/converters/`): ISO-2022-CN-CNS writes "中文abc" as `1A 1A 61 62 63` (`choiceCount` never set; one-line fix), compound text drops U+0F40 with U_ZERO_ERROR (no callback); icu4s keeps copying both; README and Jira index (now 17) updated | (Docs) |
+| 11-24 | D73 all regions at run time | the data tool ships all region preferences (4,168 bytes) when locales come at run time and no region is listed, with a note; example case 16 (`en-US-u-rg-gbzzzz` → "14:30"), README | (this) |
 
 Decided alone during the run (for the user's review):
 - D10: no patch of the Chinese month-length bug for upstream `main` (a rewrite of the user's reworked code; the bug is accepted).
