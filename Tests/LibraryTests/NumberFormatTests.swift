@@ -280,6 +280,14 @@ import TestSupport
         #expect(format("unit/kilogram usage/person", "100", "en-GB") == "15 st, 10 lb")
     }
 
+    /// Found by the unit monkey in every identifier (2026-11-25): pt-PT has its own power patterns with no gender, and
+    /// ICU4C takes them for a feminine unit too, not pt's feminine ones. ICU4C 80's texts.
+    @Test func powerOfAFeminineUnitInAChildLocale() {
+        #expect(format("unit/cubic-cup-metric unit-width-full-name", "1", "pt-PT") == "1 chávena métrica cúbico")
+        #expect(format("unit/square-cup-metric unit-width-full-name", "2", "pt-PT") == "2 chávenas métricas quadrados")
+        #expect(format("unit/cubic-cup-metric unit-width-full-name", "1", "pt") == "1 xícara métrica cúbica")
+    }
+
     /// Found by the currency monkey (2026-11-25): the Omani rial sign U+20C4 (Unicode 17, newer than the standard
     /// library's tables) is a currency sign, so no space goes between it and the digits (ICU4C 80: "\u{20C4}1,000").
     @Test func newCurrencySigns() {

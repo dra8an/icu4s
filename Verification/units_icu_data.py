@@ -99,7 +99,15 @@ def main():
         if locale not in cache:
             parent = parents[locale]
             base = dict(resolved(entries, parent, cache)) if parent else {}
-            base.update(entries.get(locale, {}))
+            own = entries.get(locale, {})
+            base.update(own)
+            # A pattern with a gender is looked for in the table of its plural form and case of the first locale that
+            # has that table, as ICU4C's LongNameHandler does: a locale's own pattern with no gender stands for the
+            # genders that it does not have itself ("pt-PT": "{0} cúbico" for a feminine unit too, not pt's "{0} cúbica").
+            for key in [key for key in base if key >> 6 & 7 and key & 63 < 6]:
+                plain = key & ~(7 << 6)
+                if key not in own and plain in own:
+                    base[key] = own[plain]
             cache[locale] = base
         return cache[locale]
 

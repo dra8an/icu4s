@@ -315,6 +315,21 @@ class Units:
                         self.skipped["inherit"] += 1
                 else:
                     self.skipped["inherit"] += 1
+            # A power with a gender: ICU4C looks for the gender in the table of the plural form (and case) of the first
+            # locale that has one, and else takes that table's form with no gender; it does not go on to the parents.
+            # So a locale with its own pattern with no gender has it for every gender that a parent has another
+            # pattern for ("pt-PT": "{0} cúbico" for "chávena métrica", feminine, not pt's "{0} cúbica"; found 2026-11-25
+            # by the unit monkey in every identifier).
+            for a_key in [a_key for a_key in out if a_key >> 6 & 7 == 0 and a_key & 63 < 6]:
+                for gender in genders:
+                    gendered = a_key | (tables.UNIT_GENDERS.index(gender) + 1) << 6
+                    if gendered in out:
+                        continue
+                    above = next((final[step][gendered] for step in list(locales.chain(locale))[1:] if gendered in final.get(step, {})), None)
+                    if above is not None and above != out[a_key]:
+                        out[gendered] = out[a_key]
+                        self.skipped.setdefault("gender of the plain form", 0)
+                        self.skipped["gender of the plain form"] += 1
             final[locale] = out
         self.own = final
         root = self.own.setdefault("und", {})
