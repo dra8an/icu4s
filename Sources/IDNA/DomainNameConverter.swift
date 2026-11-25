@@ -176,6 +176,7 @@ public struct DomainNameConverter: Sendable {
         let src = utf16Units(of: text)
         var info = Info()
         var dest: [UInt16] = []
+        dest.reserveCapacity(src.count)   // the ASCII path writes as many units as it reads (S2: dest grew several times)
         func result() -> DomainNameResult {
             DomainNameResult(text: string(fromUTF16: dest), errors: DomainNameErrors(rawValue: info.errors), isTransitionalDifferent: info.isTransDiff)
         }
