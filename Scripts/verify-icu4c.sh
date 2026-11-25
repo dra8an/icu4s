@@ -998,6 +998,11 @@ echo "== charsetdetection: detectAll of $(wc -l < $W/charset-inputs.txt | tr -d 
 $VERIFY charsetdetection < $W/charset-inputs.txt > $W/charset-swift.txt
 icu $W/icu_charsetdetection < $W/charset-inputs.txt > $W/charset-icu.txt
 python3 -I -B Verification/compare_exact.py $W/charset-swift.txt $W/charset-icu.txt --show 10
+python3 -I -B Verification/charset_monkey_inputs.py $W/charset-inputs.txt 3000 > Verification/charset-monkey-inputs.txt
+echo "== charsetdetection monkey: $(wc -l < Verification/charset-monkey-inputs.txt | tr -d ' ') mutated inputs (Verification/charset_monkey_inputs.py: cuts, changed and inserted bytes, two encodings joined, tags), 2 settings =="
+$VERIFY charsetdetection < Verification/charset-monkey-inputs.txt > $W/charset-monkey-swift.txt
+icu $W/icu_charsetdetection < Verification/charset-monkey-inputs.txt > $W/charset-monkey-icu.txt
+python3 -I -B Verification/compare_exact.py $W/charset-monkey-swift.txt $W/charset-monkey-icu.txt --show 10
 # Which detected charsets open a converter, with the full data (decision 172); the list: Verification/charset-converters.txt.
 oracle icu_charset_converters.cpp "$I18N"
 echo "== charsetdetection: the converter of each of the 33 detected charsets (ucnv_open, ucnv_getName) =="

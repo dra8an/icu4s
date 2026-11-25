@@ -1,4 +1,6 @@
 == charsetdetection: detectAll of 2343 inputs (Verification/charset_inputs.py), 2 settings ==
 compared: 4686 lines. The same: 4686. Different: 0
+== charsetdetection monkey: 2944 mutated inputs (Verification/charset_monkey_inputs.py: cuts, changed and inserted bytes, two encodings joined, tags), 2 settings ==
+compared: 5888 lines. The same: 5888. Different: 0
 == charsetdetection: the converter of each of the 33 detected charsets (ucnv_open, ucnv_getName) ==
 compared: 33 lines. The same: 33. Different: 0
