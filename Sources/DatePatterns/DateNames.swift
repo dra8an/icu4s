@@ -38,12 +38,12 @@ public struct CalendarNames: Sendable {
     /// The calendar, for example "gregorian".
     public let calendar: String
     /// The locale that the caller asked for, in canonical form.
-    public let requestedLocale: String
+    package let requestedLocale: String
     /// The locale of the data that the names start from. It is "und" when the data has nothing for the language.
-    public let locale: String
+    package let locale: String
     /// True when the names are the same as the full data gives for the locale that the caller asked for.
     /// False when the data does not have the locale, or when a cut removed a part of its data.
-    public let isComplete: Bool
+    package let isComplete: Bool
     /// The keywords of the identifier that the caller gave (`-u-hc-`, `-u-fw-`, ...).
     var keywords = LocaleKeywords("")
     /// The week rule and the hour cycle of the region of the keyword rg, when the data has it.

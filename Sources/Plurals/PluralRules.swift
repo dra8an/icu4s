@@ -176,9 +176,9 @@ package struct CompiledPluralRules: Sendable {
 public struct PluralRuleSet: Sendable {
     package let rules: CompiledPluralRules
     /// The locale that the caller asked for, in canonical form.
-    public let requestedLocale: String
+    package let requestedLocale: String
     /// True when the data has the rules that the full data has for the locale.
-    public let isComplete: Bool
+    package let isComplete: Bool
 
     /// The categories that the locale has, "other" last.
     public var categories: [PluralCategory] { rules.categories }

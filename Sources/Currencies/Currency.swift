@@ -263,7 +263,7 @@ extension CurrencyFormatter {
 extension CurrencyFormatter {
     /// Whether the data has all that the full data has for the locale and the currency; a currency that the data does
     /// not have is written with its code.
-    public var isComplete: Bool { writer.isComplete }
+    package var isComplete: Bool { writer.isComplete }
 }
 
 // The Int and Double overloads (the user, 2026-11-24, question 24b: wrapping a number in DecimalNumber on a known

@@ -85,7 +85,7 @@ extension CompactDecimalFormatter {
 extension CompactDecimalFormatter {
     /// Whether the data has all that the full data has for the locale, the compact patterns too (without them the
     /// number is written in simple notation).
-    public var isComplete: Bool { writer.isComplete && compact != nil }
+    package var isComplete: Bool { writer.isComplete && compact != nil }
 }
 
 // The Int and Double overloads (the user, 2026-11-24, question 24b: wrapping a number in DecimalNumber on a known

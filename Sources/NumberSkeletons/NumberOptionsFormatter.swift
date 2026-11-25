@@ -19,9 +19,9 @@ public struct NumberOptionsFormatter: Sendable, NumberPiecesWriter {
     /// The writer of the digits and the text around them.
     package let writer: NumberWriter
     /// The locale that the caller asked for, in canonical form.
-    public var requestedLocale: String { writer.requestedLocale }
+    package var requestedLocale: String { writer.requestedLocale }
     /// True when the data has all that the full data has for the locale.
-    public var isComplete: Bool { writer.isComplete }
+    package var isComplete: Bool { writer.isComplete }
     /// The numbering system of the digits, for example "latn".
     public var numberingSystem: String { writer.numberingSystem }
 

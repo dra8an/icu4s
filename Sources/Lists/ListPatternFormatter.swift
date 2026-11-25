@@ -36,9 +36,9 @@ public struct ListPatternFormatter: Sendable {
     @usableFromInline let patterns: ListPatterns
 
     /// The locale that the caller asked for, in canonical form.
-    public var requestedLocale: String { patterns.requestedLocale }
+    package var requestedLocale: String { patterns.requestedLocale }
     /// True when the data has all that the full data has for the locale.
-    public var isComplete: Bool { patterns.isComplete }
+    package var isComplete: Bool { patterns.isComplete }
 
     /// The text of the list. No items: an empty text; 1 item: the item.
     public func format(_ items: [String]) -> String {

@@ -33,7 +33,7 @@ public struct UnitsFormatter: Sendable {
 
     /// Whether the data has all that the full data has for the locale and the unit. A unit that the data does not have
     /// is written with its identifier ("5 parsec").
-    public var isComplete: Bool { base.isComplete && base.missing.isEmpty }
+    package var isComplete: Bool { base.isComplete && base.missing.isEmpty }
 
     /// The text of a number of the unit: "5 m". A unit that the data does not have is written with its identifier.
     public func format(_ number: DecimalNumber) -> String {

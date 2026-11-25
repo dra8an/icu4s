@@ -35,7 +35,7 @@ tool Examples/DemoApp check; echo "exit code: $?"
 
 echo; echo "== 2. The code starts to use the Japanese calendar, and nobody runs the update =="
 copy_app StaleApp
-echo 'show(DateNames.table.names(for: .japanese, in: .ja))' >> work/StaleApp/Sources/DemoApp/main.swift
+echo 'show(DateNames.table.names(for: .japanese, in: .ja), "ja")' >> work/StaleApp/Sources/DemoApp/main.swift
 echo "-- the normal build"
 build_fails work/StaleApp
 echo "-- the check for CI"
@@ -50,7 +50,7 @@ copy_app RunTimeApp
 cat >> work/RunTimeApp/Sources/DemoApp/main.swift <<'SWIFT'
 for calendar in ["japanese", "hebrew"] {
     if let names = DateNames.table.names(forCalendarIdentifier: calendar, inLocaleIdentifier: "ja") {
-        show(names)
+        show(names, "ja")
     } else {
         print("\(calendar): the data does not have this calendar")
     }
@@ -87,7 +87,7 @@ echo "the debug build says: $(work/MixedApp/.build/debug/DemoApp 2>&1 | grep -o 
 
 echo; echo "== 7. An app that names a calendar of the product Calendars =="
 copy_app HebrewApp
-echo 'show(DateFormat.tables.formatter(date: .full, calendar: .hebrew, in: .de))' >> work/HebrewApp/Sources/DemoApp/main.swift
+echo 'show(DateFormat.tables.formatter(date: .full, calendar: .hebrew, in: .de), "de")' >> work/HebrewApp/Sources/DemoApp/main.swift
 tool work/HebrewApp update | grep -E '^  [+~]|in total'
 echo "-- without the product: the function of the calendar is missing"
 build_fails work/HebrewApp
@@ -207,12 +207,12 @@ let (place, money, unit, zone) = given.count == 4 ? (given[0], given[1], given[2
 let day = try! PlainDate(year: .extended(2025), month: .new(1), day: 5, calendar: Gregorian())
 print("\(place) field set: " + DateTimeFormatter(.yearMonthDayWeekday(.long), locale: place).format(day))
 let zoned = ZonedDateTime(secondsSince1970: moment, zone: zone, calendar: Gregorian())
-print("\(place) zoned: " + DateTimeFormatter(TimeFieldSet.time().withZone(.genericLong), locale: place).format(zoned) + (zoned.isComplete ? "" : "   [the data has no zone \(zone)]"))
+print("\(place) zoned: " + DateTimeFormatter(TimeFieldSet.time().withZone(.genericLong), locale: place).format(zoned))
 var price = DecimalNumber("1234.5")!
 price.round(at: -2)
 print("\(place) number: " + DecimalFormatter(locale: place).format(price) + ", money: " + CurrencyFormatter(currency: money, locale: place).format(price))
 let units = UnitsFormatter(unit: unit, width: .long, locale: place)
-print("\(place) unit: " + units.format(DecimalNumber(5)) + (units.isComplete ? "" : "   [the data has no unit \(unit)]"))
+print("\(place) unit: " + units.format(DecimalNumber(5)))
 SWIFT
 echo "-- nothing lists the values that the code takes at run time"
 tool work/FieldSetApp update | grep -E '^note|^data: (currencies|units|zones|dates)|in total' | cut -c1-200

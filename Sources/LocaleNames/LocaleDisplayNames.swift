@@ -12,9 +12,9 @@ public struct LocaleNamesFormatter: Sendable {
     /// The settings of the names.
     public let options: DisplayNameOptions
     /// The locale that the caller asked for, in canonical form.
-    public let requestedLocale: String
+    package let requestedLocale: String
     /// True when the data has all that the full data has for the locale, in each of its 4 kinds.
-    public let isComplete: Bool
+    package let isComplete: Bool
 
     /// The names of languages, scripts and regions; the names of the other parts of an identifier.
     let codes: CodeNameLookup

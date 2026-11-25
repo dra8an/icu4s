@@ -200,9 +200,9 @@ public struct CodeNames: Sendable {
     /// The settings of the names.
     public var options: DisplayNameOptions { lookup.options }
     /// The locale that the caller asked for, in canonical form.
-    public var requestedLocale: String { (lookup.languages ?? lookup.scripts ?? lookup.regions)!.requested }
+    package var requestedLocale: String { (lookup.languages ?? lookup.scripts ?? lookup.regions)!.requested }
     /// True when the data has all that the full data has for the locale.
-    public var isComplete: Bool { (lookup.languages ?? lookup.scripts ?? lookup.regions)!.isComplete }
+    package var isComplete: Bool { (lookup.languages ?? lookup.scripts ?? lookup.regions)!.isComplete }
 
     /// The name of a code: "German" for "de", "Latin" for "Latn", "Japan" for "JP". For a code with no name:
     /// the code, or nil when the settings ask for that.

@@ -128,7 +128,7 @@ extension DateTimeFormatter {
     }
 
     /// Whether the data has all that the full data has for the locale.
-    public var isComplete: Bool { variants.values.allSatisfy(\.isComplete) }
+    package var isComplete: Bool { variants.values.allSatisfy(\.isComplete) }
 
     // One form of each initializer (decision 112; see Numbers/FormatterInitializers.swift): the locale as a string (known
     // at run time or not) or a value that the code names; the calendar a value that the code names, the Gregorian calendar

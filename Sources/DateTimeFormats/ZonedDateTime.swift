@@ -28,7 +28,7 @@ public struct ZonedDateTime<C: CalendarProtocol>: Sendable {
     /// Whether the app's data has the zone's rules at the instant: false for a zone that the data does not have (the
     /// offset is then 0, UTC), and for an instant before the recent rules of a zone that the data has only from a year on
     ///.
-    public var isComplete: Bool { zone?.hasRules(atSecondsSince1970: secondsSince1970) ?? false }
+    package var isComplete: Bool { zone?.hasRules(atSecondsSince1970: secondsSince1970) ?? false }
 
     // MARK: - From an instant
 

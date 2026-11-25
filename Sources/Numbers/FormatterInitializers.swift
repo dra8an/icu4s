@@ -60,15 +60,15 @@ extension ScientificFormatter {
 extension DecimalFormatter {
     /// Whether the data has all that the full data has for the locale; if not, the locale's parent's or root's data
     /// writes the numbers.
-    public var isComplete: Bool { writer.isComplete }
+    package var isComplete: Bool { writer.isComplete }
 }
 extension PercentFormatter {
     /// Whether the data has all that the full data has for the locale; if not, the locale's parent's or root's data
     /// writes the numbers.
-    public var isComplete: Bool { writer.isComplete }
+    package var isComplete: Bool { writer.isComplete }
 }
 extension ScientificFormatter {
     /// Whether the data has all that the full data has for the locale; if not, the locale's parent's or root's data
     /// writes the numbers.
-    public var isComplete: Bool { writer.isComplete }
+    package var isComplete: Bool { writer.isComplete }
 }

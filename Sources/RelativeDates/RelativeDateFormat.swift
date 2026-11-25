@@ -158,7 +158,7 @@ public struct RelativeDateFormatter: Sendable {
     /// The language of the locale, for the rules of title case.
     let language: String
     /// True when the texts are those that the full data gives for the locale.
-    public let isComplete: Bool
+    package let isComplete: Bool
 
     // The keys of the kind: field << 16 | width << 8 | item (DataBuild/kind_relative_dates.py).
     static let fields = ["era", "year", "quarter", "month", "week", "weekOfMonth", "day", "dayOfYear", "weekday", "weekdayOfMonth",
@@ -380,7 +380,7 @@ public struct RelativeTimeFormatter: Sendable {
     public let numeric: Numeric
 
     /// Whether the data has all that the full data has for the locale.
-    public var isComplete: Bool { base.isComplete }
+    package var isComplete: Bool { base.isComplete }
 
     // One form of each initializer (decision 112; see Numbers/FormatterInitializers.swift).
     /// A formatter for one unit in a locale that is known only at run time (an identifier such as "de-AT").

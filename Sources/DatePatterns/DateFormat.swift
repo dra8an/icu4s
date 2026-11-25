@@ -121,9 +121,9 @@ public struct DatePatternFormatter: Sendable {
     /// The calendar, for example "gregorian".
     public let calendar: String
     /// The locale that the caller asked for, in canonical form.
-    public let requestedLocale: String
+    package let requestedLocale: String
     /// True when the patterns, the names and the numbers are the same as the full data gives for the locale.
-    public let isComplete: Bool
+    package let isComplete: Bool
     /// The numbering system of the numbers, for example "latn".
     public var numberingSystem: String { digits.system }
     /// The letters of the pattern that this version does not format yet. Their place in the result is empty.
