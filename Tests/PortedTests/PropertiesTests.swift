@@ -6,6 +6,7 @@
 import Testing
 import Core
 import UnicodeProperties
+import UnicodeSets
 import DataKit
 import TestSupport
 
@@ -130,5 +131,111 @@ private let names: PropertyNames = {
             if next != 0x110000 { wrong.append("\(row.kind): the runs end at \(next)") }
         }
         #expect(wrong.isEmpty, "\(wrong.prefix(5))")
+    }
+}
+
+/// More tests of ICU4C's ucdtest.cpp (class UnicodeTest; the fallback of the run, 2026-11-25), with ICU4C's names and
+/// expected values. Sets of a value are the ranges of the property's map.
+@Suite struct UnicodeTest {
+    private static let source = PropertySource(Registry.propertyKinds.map { row in
+        let (table, locales) = full.table(row.kind)
+        return (row.property, row.code, row.kind, row.type, table, locales)
+    })
+
+    /// A UnicodeSet of a pattern, with every property of the data.
+    private func pattern(_ text: String) -> UnicodeSet { try! UnicodeSet(pattern: text, properties: UnicodeTest.source) }
+
+    private func size(_ m: CodePointMap, _ value: Int) -> Int { m.ranges(of: value).reduce(0) { $0 + $1.count } }
+
+    @Test func TestIndicPositionalCategory() {
+        let inpc = map("properties/InPC")
+        let na = size(inpc, Int(IndicPositionalCategory.notApplicable.rawValue))
+        #expect(1_000_000 <= na && na <= 0x10FFFF - 500)
+        let vol = size(inpc, Int(IndicPositionalCategory.visualOrderLeft.rawValue))
+        #expect(19 <= vol && vol <= 100)
+        #expect(inpc.value(0x08FF) == Int(IndicPositionalCategory.notApplicable.rawValue))
+        #expect(inpc.value(0x0900) == Int(IndicPositionalCategory.top.rawValue))
+        #expect(inpc.value(0x10A06) == Int(IndicPositionalCategory.overstruck.rawValue))
+    }
+
+    @Test func TestIndicSyllabicCategory() {
+        let insc = map("properties/InSC")
+        let other = size(insc, Int(IndicSyllabicCategory.other.rawValue))
+        #expect(1_000_000 <= other && other <= 0x10FFFF - 500)
+        let avagraha = size(insc, Int(IndicSyllabicCategory.avagraha.rawValue))
+        #expect(16 <= avagraha && avagraha <= 100)
+        #expect(insc.value(0x08FF) == Int(IndicSyllabicCategory.other.rawValue))
+        #expect(insc.value(0x0900) == Int(IndicSyllabicCategory.bindu.rawValue))
+        #expect(insc.value(0x11065) == Int(IndicSyllabicCategory.brahmiJoiningNumber.rawValue))
+    }
+
+    @Test func TestVerticalOrientation() {
+        let vo = map("properties/vo")
+        let r = size(vo, Int(VerticalOrientation.rotated.rawValue)), u = size(vo, Int(VerticalOrientation.upright.rawValue))
+        let tu = size(vo, Int(VerticalOrientation.transformedUpright.rawValue))
+        #expect(0xB0000 <= r && r <= 0xD0000)
+        #expect(0x40000 <= u && u <= 0x60000)
+        #expect(147 <= tu && tu <= 300)
+        #expect(vo.value(0x0E01) == Int(VerticalOrientation.rotated.rawValue))
+        #expect(vo.value(0x3008) == Int(VerticalOrientation.transformedRotated.rawValue))
+        #expect(vo.value(0x33333) == Int(VerticalOrientation.upright.rawValue))
+    }
+
+    /// U+3000 and U+3012 have the Script_Extensions {Common} (no list of their own: their Script).
+    @Test func TestDefaultScriptExtensions() {
+        let x = kind("properties/scx")
+        let extensions = ScriptExtensions(x.table, x.locales, kind: x.code, name: "properties/scx")
+        let sc = map("properties/sc")
+        for c: UInt32 in [0x3000, 0x3012] {
+            #expect((extensions.scripts(c) ?? [Script(rawValue: Int32(sc.value(c)))!]) == [.common], "\(String(c, radix: 16))")
+        }
+    }
+
+    @Test func TestIDSUnaryOperator() {
+        let idsu = set("properties/IDSU")
+        for (c, expected): (UInt32, Bool) in [(0x2FFC, false), (0x2FFD, false), (0x2FFE, true), (0x2FFF, true), (0x3000, false), (0x3001, false)] {
+            #expect(idsu.contains(c) == expected, "\(String(c, radix: 16))")
+        }
+        #expect(idsu.ranges.reduce(0) { $0 + $1.count } == 2)
+    }
+    @Test func TestIDCompatMath() {
+        let start = set("properties/ID_Compat_Math_Start"), cont = set("properties/ID_Compat_Math_Continue")
+        for (c, expected): (UInt32, Bool) in [(0xB1, false), (0xB2, true), (0xB3, true), (0xB4, false), (0x207F, false), (0x2080, true), (0x208E, true),
+                                              (0x208F, false), (0x2201, false), (0x2202, true), (0x1D6C1, true), (0x1D7C3, true), (0x1D7C4, false)] {
+            #expect(cont.contains(c) == expected, "continue \(String(c, radix: 16))")
+        }
+        for (c, expected): (UInt32, Bool) in [(0xB2, false), (0x2080, false), (0x2201, false), (0x2202, true), (0x1D6C1, true), (0x1D7C3, true), (0x1D7C4, false)] {
+            #expect(start.contains(c) == expected, "start \(String(c, radix: 16))")
+        }
+        let startSet = pattern("[:ID_Compat_Math_Start:]"), continueSet = pattern("[:ID_Compat_Math_Continue:]")
+        #expect(startSet.count == 13 && continueSet.count == 43 && continueSet.isSuperset(of: startSet))
+    }
+
+    @Test func TestIDStatus() {
+        let status = map("properties/ID_Status")
+        let allowed = Int(IdentifierStatus.allowed.rawValue), restricted = Int(IdentifierStatus.restricted.rawValue)
+        let cases: [(UInt32, Int)] = [(0x2F, restricted), (0x30, allowed), (0x3A, allowed), (0x3B, restricted), (0x03B1, allowed), (0x03D9, restricted),
+                                      (0xAC00, allowed), (0xD800, restricted), (0xFE73, restricted), (0x1B03A, restricted), (0x30B3, allowed),
+                                      (0x29D98, allowed), (0x10FFFF, restricted)]
+        let allowedSet = pattern("[:Identifier_Status=Allowed:]")
+        #expect(allowedSet.count >= 33_791)
+        for (c, expected) in cases {
+            #expect(status.value(c) == expected, "\(String(c, radix: 16))")
+            #expect(allowedSet.contains(c) == (expected == allowed), "\(String(c, radix: 16))")
+        }
+    }
+
+    @Test func TestBidiPairedBracketType() {
+        let bpt = pattern("[:^bpt=n:]")
+        #expect(!bpt.isEmpty)
+        #expect(pattern("[:Bidi_M:]").isSuperset(of: bpt) && pattern("[:bc=ON:]").isSuperset(of: bpt))
+        #expect(pattern("[:Ps:]").isSuperset(of: pattern("[:bpt=o:]")) && pattern("[:Pe:]").isSuperset(of: pattern("[:bpt=c:]")))
+    }
+
+    /// The binary values of Unicode 5.1: N, No, F, False and Y, Yes, T, True.
+    @Test func TestBinaryValues() {
+        let alpha = pattern("[:Alphabetic:]")
+        for value in ["N", "No", "F", "False"] { #expect(pattern("[:Alphabetic=\(value):]").complemented() == alpha, "\(value)") }
+        for value in ["Y", "Yes", "T", "True"] { #expect(pattern("[:Alphabetic=\(value):]") == alpha, "\(value)") }
     }
 }
