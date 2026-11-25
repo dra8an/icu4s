@@ -426,7 +426,8 @@ public struct DatePatternFormatter: Sendable {
         switch letter {
         case UInt8(ascii: "G"):
             // The era of the Chinese calendar is a cycle of 60 years. It has no name: ICU4C writes its number.
-            if names.calendar == "chinese" || names.calendar == "dangi" { return digits.text(fields.era) }
+            // A cycle before the first (far in the past) has the minus sign of the locale, as a number in ICU4C.
+            if names.calendar == "chinese" || names.calendar == "dangi" { return digits.signed(fields.era, minimum: 1) }
             // 6 letters and more: abbreviated, as ICU4C (only 4 and 5 are other widths).
             return names.name(type: 3, .format, width(count > 5 ? 3 : count), item: fields.era) ?? ""
         case UInt8(ascii: "l"):

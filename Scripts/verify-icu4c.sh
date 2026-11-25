@@ -128,6 +128,26 @@ grep -v "^#\|^instants" Verification/date-monkey-patterns.txt | while IFS=$'\t' 
 done
 python3 -I -B Verification/compare_lines.py $W/date-monkey-swift.txt $W/date-monkey-icu.txt --show 10 | cut -c1-300
 echo
+echo "== extreme points in time: ±infinity, ±1e300, ±9.3e18, ±9.2e15, ±8.64e15, ±1.8e14, ±1e12 seconds and 5e-324, every calendar, en ar ja (known: the Hebrew year limit and the Chinese astronomy before 180,000 years ago, known-differences.md) =="
+EXTREME="inf -inf 1e300 -1e300 9.3e18 -9.3e18 9.2e15 -9.2e15 5e-324 8.64e15 -8.64e15 1e12 -1e12 1.8e14 -1.8e14"
+: > $W/extreme-swift.txt; : > $W/extreme-icu.txt
+for CALENDAR in gregorian japanese buddhist roc hebrew chinese dangi islamic islamic-civil islamic-umalqura islamic-tbla islamic-rgsa persian indian coptic ethiopic ethiopic-amete-alem iso8601; do
+    printf "en\nar\nja\n" | $VERIFY pattern $CALENDAR "G y-MM-dd HH:mm:ss.SSS EEEE w D" $EXTREME >> $W/extreme-swift.txt
+    printf "en\nar\nja\n" | icu $W/icu_pattern $CALENDAR "G y-MM-dd HH:mm:ss.SSS EEEE w D" $EXTREME >> $W/extreme-icu.txt
+done
+python3 -I -B - $W/extreme-swift.txt $W/extreme-icu.txt <<'PYEND'
+import sys
+def load(path):
+    out = {}
+    for line in open(path, encoding="utf-8"):
+        f = line.rstrip("\n").split("\t")
+        out[(f[0], f[1], float(f[3]))] = f[4]
+    return out
+ours, icu = load(sys.argv[1]), load(sys.argv[2])
+different = sorted({k[1] for k in ours if ours[k] != icu.get(k)})
+print("compared: %d (the keys as numbers). Different: %d, in: %s" % (len(ours), sum(ours[k] != icu.get(k) for k in ours), " ".join(different) or "none"))
+PYEND
+echo
 echo "== skeleton monkey: $(wc -l < Verification/date-monkey-skeletons.txt | tr -d ' ') random skeletons (Verification/date_monkey_skeletons.py), the best pattern: Gregorian in every identifier; 15 other calendars in every 25th =="
 echo "(known: the 7 identifiers of decision 93; es-419 and its children in the other calendars, known-differences.md)"
 python3 -I -B Verification/date_monkey_skeletons.py 500 > Verification/date-monkey-skeletons.txt
