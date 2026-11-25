@@ -314,7 +314,7 @@ public struct DatePatternFormatter: Sendable {
             switch item {
             case .literal(let text): out += text
             case .field(let letter, let count):
-                var text = DatePatternFormatter.zoneLetters.contains(letter) ? zoneText(letter, count, zone) : self.text(of: letter, count, fields)
+                var text = DatePatternFormatter.isZoneLetter(letter) ? zoneText(letter, count, zone) : self.text(of: letter, count, fields)
                 if first && capitalizes(letter, count, capitalization) { text = DatePatternFormatter.titlecased(text, language: names.requestedLocale) }
                 first = false
                 out += text
@@ -384,7 +384,14 @@ public struct DatePatternFormatter: Sendable {
         return copy
     }
 
-    static let zoneLetters = Set("zZOvVXx".utf8)
+    /// A letter of a time zone field: z, Z, O, v, V, X, x (by a switch; S2, 2026-11-24: a set hashed the letter of every
+    /// field).
+    static func isZoneLetter(_ letter: UInt8) -> Bool {
+        switch letter {
+        case UInt8(ascii: "z"), UInt8(ascii: "Z"), UInt8(ascii: "O"), UInt8(ascii: "v"), UInt8(ascii: "V"), UInt8(ascii: "X"), UInt8(ascii: "x"): return true
+        default: return false
+        }
+    }
 
     /// The width of a name for a count of letters: 4 is wide, 5 is narrow, 6 is short, less is abbreviated.
     private func width(_ count: Int) -> NameWidth {
