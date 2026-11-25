@@ -4,7 +4,8 @@
 import PackageDescription
 
 let products = ["Core", "Collation", "Normalization", "Segmentation", "CaseMapping", "Numbers", "Currencies", "CompactNumbers",
-                "Plurals", "DatePatterns"]
+                "Plurals", "DatePatterns", "Bidi", "UnicodeProperties", "UnicodeNames", "IDNA", "Spoof", "StringPrep", "Transliteration",
+                "Converters", "CharsetDetection"]
 let package = Package(
     name: "Benchmark",
     platforms: [.macOS("27.0")],

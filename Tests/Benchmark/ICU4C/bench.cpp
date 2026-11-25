@@ -27,6 +27,18 @@
 #include <unicode/unistr.h>
 #include <unicode/ustring.h>
 #include <unicode/utext.h>
+#include <unicode/translit.h>
+#include <unicode/ubidi.h>
+#include <unicode/uchar.h>
+#include <unicode/ucnv.h>
+#include <unicode/ucnvsel.h>
+#include <unicode/ucsdet.h>
+#include <unicode/uidna.h>
+#include <unicode/uset.h>
+#include <unicode/uspoof.h>
+#include <unicode/usprep.h>
+#include <unicode/utf8.h>
+#include <algorithm>
 
 using namespace icu;
 
@@ -334,6 +346,305 @@ static void dateRows() {
     }
 }
 
+// --- Bidi, properties, names, IDNA, spoof, StringPrep, transliteration, converters, selector, detection ---
+
+static const char *corpusLocales[] = {"en", "de", "vi", "el", "ru", "ar", "he", "hi", "th", "ja", "zh", "ko"};
+
+static void bidiRows(const std::string &folder) {
+    UErrorCode status = U_ZERO_ERROR;
+    UBiDi *bidi = ubidi_open();
+    for (const char *locale : {"ar", "he"}) {
+        std::vector<std::string> lines;
+        for (auto &line : corpus(folder, locale)) { lines.push_back("Item " + line + " (code 2025) end"); }
+        auto wide = utf16(lines);
+        row(std::string("bidi.reorder.") + locale, (int)lines.size(), [&] {
+            Hash hash; UChar out[4096];
+            for (auto &line : lines) {
+                UnicodeString text = fromUTF8(line); UErrorCode e = U_ZERO_ERROR;
+                ubidi_setPara(bidi, text.getBuffer(), text.length(), UBIDI_LTR, nullptr, &e);
+                int32_t n = ubidi_writeReordered(bidi, out, 4096, UBIDI_DO_MIRRORING, &e);
+                hash.add(UnicodeString(out, n));
+            }
+            return hash.value;
+        }, [&] {
+            uint64_t sum = 0; UChar out[4096];
+            for (auto &text : wide) {
+                UErrorCode e = U_ZERO_ERROR;
+                ubidi_setPara(bidi, text.getBuffer(), text.length(), UBIDI_LTR, nullptr, &e);
+                sum += ubidi_writeReordered(bidi, out, 4096, UBIDI_DO_MIRRORING, &e);
+            }
+            return sum;
+        });
+    }
+    ubidi_close(bidi);
+    (void)status;
+}
+
+static std::vector<UChar32> allScalars(const std::string &folder) {
+    std::vector<UChar32> out;
+    for (const char *locale : corpusLocales) {
+        for (auto &line : corpus(folder, locale)) {
+            int32_t i = 0, n = (int32_t)line.size(); UChar32 c;
+            while (i < n) { U8_NEXT(line.data(), i, n, c); out.push_back(c); }
+        }
+    }
+    return out;
+}
+
+static void propertyRows(const std::string &folder) {
+    auto scalars = allScalars(folder);
+    struct P { const char *name; UProperty property; };
+    P properties[] = {{"gc.trie", UCHAR_GENERAL_CATEGORY}, {"sc.ranges", UCHAR_SCRIPT}, {"blk.ranges", UCHAR_BLOCK},
+        {"bc.ranges", UCHAR_BIDI_CLASS}, {"ccc.ranges", UCHAR_CANONICAL_COMBINING_CLASS}, {"lccc.ranges", UCHAR_LEAD_CANONICAL_COMBINING_CLASS},
+        {"ea.ranges", UCHAR_EAST_ASIAN_WIDTH}, {"nt.ranges", UCHAR_NUMERIC_TYPE}, {"vo.ranges", UCHAR_VERTICAL_ORIENTATION},
+        {"incb.ranges", UCHAR_INDIC_CONJUNCT_BREAK}, {"nfcqc.ranges", UCHAR_NFC_QUICK_CHECK}, {"nfdqc.ranges", UCHAR_NFD_QUICK_CHECK},
+        {"nfkcqc.ranges", UCHAR_NFKC_QUICK_CHECK}, {"nfkdqc.ranges", UCHAR_NFKD_QUICK_CHECK}};
+    for (auto &p : properties) {
+        row(std::string("property.") + p.name, (int)scalars.size(), [&] {
+            Hash hash;
+            for (UChar32 c : scalars) { hash.add(std::to_string(u_getIntPropertyValue(c, p.property))); }
+            return hash.value;
+        }, nullptr);
+    }
+    row("property.alpha.trie", (int)scalars.size(), [&] {
+        Hash hash;
+        for (UChar32 c : scalars) { hash.add(u_hasBinaryProperty(c, UCHAR_ALPHABETIC) ? "1" : "0"); }
+        return hash.value;
+    }, nullptr);
+}
+
+static void nameRows(const std::string &folder) {
+    auto all = allScalars(folder);
+    std::sort(all.begin(), all.end());
+    all.erase(std::unique(all.begin(), all.end()), all.end());
+    std::vector<std::string> found;
+    for (UChar32 c : all) { char buf[256]; UErrorCode e = U_ZERO_ERROR; int32_t n = u_charName(c, U_UNICODE_CHAR_NAME, buf, 256, &e); found.push_back(std::string(buf, std::max(n, 0))); }
+    row("names.name", (int)all.size(), [&] {
+        Hash hash; char buf[256];
+        for (UChar32 c : all) { UErrorCode e = U_ZERO_ERROR; int32_t n = u_charName(c, U_UNICODE_CHAR_NAME, buf, 256, &e); hash.add(buf, std::max(n, 0)); }
+        return hash.value;
+    }, nullptr);
+    row("names.scalar", (int)found.size(), [&] {
+        Hash hash;
+        for (auto &name : found) {
+            UErrorCode e = U_ZERO_ERROR; UChar32 c = u_charFromName(U_UNICODE_CHAR_NAME, name.c_str(), &e);
+            hash.add(std::to_string(U_FAILURE(e) || name.empty() ? -1 : c));
+        }
+        return hash.value;
+    }, nullptr);
+}
+
+static std::vector<std::string> domains(const std::string &folder, const char *locale) {
+    std::vector<std::string> out;
+    for (auto line : corpus(folder, locale)) { std::replace(line.begin(), line.end(), ' ', '-'); out.push_back(line + ".example"); }
+    return out;
+}
+
+static void idnaRows(const std::string &folder) {
+    UErrorCode status = U_ZERO_ERROR;
+    UIDNA *idna = uidna_openUTS46(UIDNA_CHECK_BIDI | UIDNA_CHECK_CONTEXTJ | UIDNA_NONTRANSITIONAL_TO_ASCII | UIDNA_NONTRANSITIONAL_TO_UNICODE, &status);
+    for (const char *locale : {"de", "ru", "ar", "ja"}) {
+        auto names = domains(folder, locale);
+        std::vector<std::string> ascii;
+        for (auto &name : names) {
+            char out[1024]; UIDNAInfo info = UIDNA_INFO_INITIALIZER; UErrorCode e = U_ZERO_ERROR;
+            int32_t n = uidna_nameToASCII_UTF8(idna, name.data(), (int32_t)name.size(), out, 1024, &info, &e);
+            ascii.push_back(std::string(out, std::max(n, 0)));
+        }
+        row(std::string("idna.toascii.") + locale, (int)names.size(), [&] {
+            Hash hash; char out[1024];
+            for (auto &name : names) {
+                UIDNAInfo info = UIDNA_INFO_INITIALIZER; UErrorCode e = U_ZERO_ERROR;
+                int32_t n = uidna_nameToASCII_UTF8(idna, name.data(), (int32_t)name.size(), out, 1024, &info, &e);
+                hash.add(out, std::max(n, 0));
+            }
+            return hash.value;
+        }, nullptr);
+        row(std::string("idna.tounicode.") + locale, (int)ascii.size(), [&] {
+            Hash hash; char out[1024];
+            for (auto &name : ascii) {
+                UIDNAInfo info = UIDNA_INFO_INITIALIZER; UErrorCode e = U_ZERO_ERROR;
+                int32_t n = uidna_nameToUnicodeUTF8(idna, name.data(), (int32_t)name.size(), out, 1024, &info, &e);
+                hash.add(out, std::max(n, 0));
+            }
+            return hash.value;
+        }, nullptr);
+    }
+    uidna_close(idna);
+}
+
+static void spoofRows(const std::string &folder) {
+    UErrorCode status = U_ZERO_ERROR;
+    USpoofChecker *spoof = uspoof_open(&status);
+    for (const char *locale : {"en", "ru", "el"}) {
+        auto lines = corpus(folder, locale);
+        auto wide = utf16(lines);
+        row(std::string("spoof.skeleton.") + locale, (int)lines.size(), [&] {
+            Hash hash; char out[4096];
+            for (auto &line : lines) { UErrorCode e = U_ZERO_ERROR; int32_t n = uspoof_getSkeletonUTF8(spoof, 0, line.data(), (int32_t)line.size(), out, 4096, &e); hash.add(out, std::max(n, 0)); }
+            return hash.value;
+        }, [&] {
+            uint64_t sum = 0; UChar out[4096];
+            for (auto &text : wide) { UErrorCode e = U_ZERO_ERROR; sum += uspoof_getSkeleton(spoof, 0, text.getBuffer(), text.length(), out, 4096, &e); }
+            return sum;
+        });
+    }
+    uspoof_close(spoof);
+}
+
+static void stringPrepRows(const std::string &folder) {
+    UErrorCode status = U_ZERO_ERROR;
+    UStringPrepProfile *nameprep = usprep_openByType(USPREP_RFC3491_NAMEPREP, &status);
+    for (const char *locale : {"de", "ru", "ja"}) {
+        auto lines = corpus(folder, locale);
+        auto wide = utf16(lines);
+        row(std::string("stringprep.nameprep.") + locale, (int)lines.size(), [&] {
+            Hash hash; UChar out[4096];
+            for (auto &line : lines) {
+                UnicodeString text = fromUTF8(line); UErrorCode e = U_ZERO_ERROR;
+                int32_t n = usprep_prepare(nameprep, text.getBuffer(), text.length(), out, 4096, USPREP_DEFAULT, nullptr, &e);
+                if (U_FAILURE(e)) { hash.add("error"); } else { hash.add(UnicodeString(out, n)); }
+            }
+            return hash.value;
+        }, [&] {
+            uint64_t sum = 0; UChar out[4096];
+            for (auto &text : wide) { UErrorCode e = U_ZERO_ERROR; sum += usprep_prepare(nameprep, text.getBuffer(), text.length(), out, 4096, USPREP_DEFAULT, nullptr, &e); }
+            return sum;
+        });
+    }
+    usprep_close(nameprep);
+}
+
+static void transliterationRows(const std::string &folder) {
+    UErrorCode status = U_ZERO_ERROR;
+    std::unique_ptr<Transliterator> toASCII(Transliterator::createInstance("Any-Latin; Latin-ASCII", UTRANS_FORWARD, status));
+    for (const char *locale : {"ru", "el", "hi", "ar"}) {
+        auto lines = corpus(folder, locale);
+        auto wide = utf16(lines);
+        row(std::string("translit.any-latin-ascii.") + locale, (int)lines.size(), [&] {
+            Hash hash;
+            for (auto &line : lines) { UnicodeString text = fromUTF8(line); toASCII->transliterate(text); hash.add(text); }
+            return hash.value;
+        }, [&] {
+            uint64_t sum = 0;
+            for (auto &text : wide) { UnicodeString copy(text); toASCII->transliterate(copy); sum += copy.length(); }
+            return sum;
+        });
+    }
+    row("translit.create.any-latin-ascii", 1, [&] {
+        Hash hash; UErrorCode e = U_ZERO_ERROR;
+        std::unique_ptr<Transliterator> made(Transliterator::createInstance("Any-Latin; Latin-ASCII", UTRANS_FORWARD, e));
+        UnicodeString text = UnicodeString::fromUTF8("Москва"); made->transliterate(text); hash.add(text);
+        return hash.value;
+    }, nullptr);
+}
+
+static void converterRows(const std::string &folder) {
+    const char *cases[][2] = {{"windows-1252", "de"}, {"Shift_JIS", "ja"}, {"EUC-KR", "ko"}, {"GB18030", "zh"}, {"Big5", "zh"},
+                              {"ISO-2022-JP", "ja"}, {"UTF-16LE", "ru"}, {"ISO-8859-1", "en"}};
+    for (auto &c : cases) {
+        UErrorCode status = U_ZERO_ERROR;
+        UConverter *converter = ucnv_open(c[0], &status);
+        auto lines = corpus(folder, c[1]);
+        auto wide = utf16(lines);
+        std::vector<std::string> bytes;
+        for (auto &text : wide) {
+            char out[8192]; UErrorCode e = U_ZERO_ERROR;
+            int32_t n = ucnv_fromUChars(converter, out, 8192, text.getBuffer(), text.length(), &e);
+            bytes.push_back(std::string(out, std::max(n, 0)));
+        }
+        row(std::string("converter.encode.") + c[0], (int)lines.size(), [&] {
+            Hash hash; char out[8192];
+            for (auto &line : lines) { UnicodeString text = fromUTF8(line); UErrorCode e = U_ZERO_ERROR; int32_t n = ucnv_fromUChars(converter, out, 8192, text.getBuffer(), text.length(), &e); hash.add(out, std::max(n, 0)); }
+            return hash.value;
+        }, [&] {
+            uint64_t sum = 0; char out[8192];
+            for (auto &text : wide) { UErrorCode e = U_ZERO_ERROR; sum += ucnv_fromUChars(converter, out, 8192, text.getBuffer(), text.length(), &e); }
+            return sum;
+        });
+        row(std::string("converter.decode.") + c[0], (int)bytes.size(), [&] {
+            Hash hash; UChar out[8192];
+            for (auto &line : bytes) { UErrorCode e = U_ZERO_ERROR; int32_t n = ucnv_toUChars(converter, out, 8192, line.data(), (int32_t)line.size(), &e); hash.add(UnicodeString(out, std::max(n, 0))); }
+            return hash.value;
+        }, [&] {
+            uint64_t sum = 0; UChar out[8192];
+            for (auto &line : bytes) { UErrorCode e = U_ZERO_ERROR; sum += ucnv_toUChars(converter, out, 8192, line.data(), (int32_t)line.size(), &e); }
+            return sum;
+        });
+        ucnv_close(converter);
+    }
+}
+
+static const char *selectorNames[] = {"UTF-8", "ISO-8859-1", "windows-1252", "windows-1251", "KOI8-R", "Shift_JIS", "EUC-KR", "GB18030",
+                                      "Big5", "ISO-2022-JP", "ISO-8859-7", "windows-1256", "ISO-8859-8", "TIS-620"};
+
+static std::string selection(UEnumeration *names) {
+    std::vector<std::string> list; UErrorCode e = U_ZERO_ERROR; const char *name;
+    while ((name = uenum_next(names, nullptr, &e)) != nullptr) { list.push_back(name); }
+    uenum_close(names);
+    std::sort(list.begin(), list.end());
+    std::string out;
+    for (auto &n : list) { if (!out.empty()) { out += ","; } out += n; }
+    return out;
+}
+
+static void selectorRows(const std::string &folder) {
+    std::vector<std::string> lines;
+    for (const char *locale : corpusLocales) { for (auto &l : corpus(folder, locale)) { lines.push_back(l); } }
+    auto wide = utf16(lines);
+    UErrorCode status = U_ZERO_ERROR;
+    UConverterSelector *selector = ucnvsel_open(selectorNames, 14, nullptr, UCNV_ROUNDTRIP_SET, &status);
+    row("selector.select", (int)lines.size(), [&] {
+        Hash hash;
+        for (auto &line : lines) { UErrorCode e = U_ZERO_ERROR; hash.add(selection(ucnvsel_selectForUTF8(selector, line.data(), (int32_t)line.size(), &e))); }
+        return hash.value;
+    }, [&] {
+        uint64_t sum = 0;
+        for (auto &text : wide) { UErrorCode e = U_ZERO_ERROR; UEnumeration *names = ucnvsel_selectForString(selector, text.getBuffer(), text.length(), &e); sum += uenum_count(names, &e); uenum_close(names); }
+        return sum;
+    });
+    row("selector.create", 1, [&] {
+        Hash hash; UErrorCode e = U_ZERO_ERROR;
+        UConverterSelector *made = ucnvsel_open(selectorNames, 14, nullptr, UCNV_ROUNDTRIP_SET, &e);
+        hash.add(selection(ucnvsel_selectForUTF8(made, "abc", 3, &e)));
+        ucnvsel_close(made);
+        return hash.value;
+    }, nullptr);
+    ucnvsel_close(selector);
+}
+
+static void detectionRows(const std::string &folder) {
+    const char *cases[][2] = {{"windows-1252", "de"}, {"windows-1251", "ru"}, {"Shift_JIS", "ja"}, {"EUC-KR", "ko"}, {"GB18030", "zh"},
+                              {"windows-1256", "ar"}, {"ISO-8859-8", "he"}, {"ISO-8859-7", "el"}};
+    std::vector<std::string> samples;
+    for (auto &c : cases) {
+        UErrorCode status = U_ZERO_ERROR;
+        UConverter *converter = ucnv_open(c[0], &status);
+        auto lines = corpus(folder, c[1]);
+        for (size_t start = 0; start < lines.size(); start += 20) {
+            std::string joined;
+            for (size_t i = start; i < std::min(start + 20, lines.size()); i++) { if (i > start) { joined += "\n"; } joined += lines[i]; }
+            UnicodeString text = fromUTF8(joined); char out[16384]; UErrorCode e = U_ZERO_ERROR;
+            int32_t n = ucnv_fromUChars(converter, out, 16384, text.getBuffer(), text.length(), &e);
+            samples.push_back(std::string(out, std::max(n, 0)));
+        }
+        ucnv_close(converter);
+    }
+    UErrorCode status = U_ZERO_ERROR;
+    UCharsetDetector *detector = ucsdet_open(&status);
+    row("detection.detect", (int)samples.size(), [&] {
+        Hash hash;
+        for (auto &sample : samples) {
+            UErrorCode e = U_ZERO_ERROR;
+            ucsdet_setText(detector, sample.data(), (int32_t)sample.size(), &e);
+            const UCharsetMatch *match = ucsdet_detect(detector, &e);
+            hash.add(match ? ucsdet_getName(match, &e) : "none");
+        }
+        return hash.value;
+    }, nullptr);
+    ucsdet_close(detector);
+}
+
 int main(int argc, char **argv) {
     std::string folder = argc > 1 ? argv[1] : "Corpora";
     for (int i = 2; i < argc; i++) { filters.push_back(argv[i]); }
@@ -343,5 +654,15 @@ int main(int argc, char **argv) {
     caseRows(folder);
     numberRows();
     dateRows();
+    bidiRows(folder);
+    propertyRows(folder);
+    nameRows(folder);
+    idnaRows(folder);
+    spoofRows(folder);
+    stringPrepRows(folder);
+    transliterationRows(folder);
+    converterRows(folder);
+    selectorRows(folder);
+    detectionRows(folder);
     return 0;
 }
