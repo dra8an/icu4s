@@ -184,19 +184,25 @@ public final class BidiText: Sendable {
     /// The runs of a line in visual order as offsets of Unicode scalars. Across paragraphs, the line is ordered as one
     /// (ICU4C's runs of a paragraph object of several paragraphs); else each paragraph by itself.
     package func runOffsets(_ line: Range<Int>, acrossParagraphs: Bool = false) -> [(range: Range<Int>, level: UInt8)] {
-        let levels = lineLevels(line)
-        let order = acrossParagraphs ? Bidi.visualOrder(levels).map { $0 + line.lowerBound } : visualOrder(line)
+        var visual: [(range: Range<Int>, level: UInt8)] = []
+        if acrossParagraphs {
+            visualRuns(lineLevels(line)[...], offset: line.lowerBound, into: &visual)
+        } else {
+            for paragraph in paragraphOffsets where paragraph.range.overlaps(line) {
+                let part = max(line.lowerBound, paragraph.range.lowerBound)..<min(line.upperBound, paragraph.range.upperBound)
+                visualRuns(Bidi.lineLevels(levels[part], classes[part], paragraphLevel: paragraph.level)[...], offset: part.lowerBound, into: &visual)
+            }
+        }
+        // A run: consecutive offsets in the same direction, with the same level (the runs of two paragraphs may join).
         var runs: [(range: Range<Int>, level: UInt8)] = []
-        var k = 0
-        while k < order.count {
-            let level = levels[order[k] - line.lowerBound]
-            var j = k + 1
-            // A run: consecutive offsets in the same direction, with the same level.
-            let step = level & 1 == 1 ? -1 : 1
-            while j < order.count && order[j] == order[j - 1] + step && levels[order[j] - line.lowerBound] == level { j += 1 }
-            let low = min(order[k], order[j - 1]), high = max(order[k], order[j - 1])
-            runs.append((low..<(high + 1), level))
-            k = j
+        runs.reserveCapacity(visual.count)
+        for run in visual {
+            if let last = runs.last, last.level == run.level,
+               run.level & 1 == 0 ? last.range.upperBound == run.range.lowerBound : run.range.upperBound == last.range.lowerBound {
+                runs[runs.count - 1].range = min(last.range.lowerBound, run.range.lowerBound)..<max(last.range.upperBound, run.range.upperBound)
+            } else {
+                runs.append(run)
+            }
         }
         return runs
     }

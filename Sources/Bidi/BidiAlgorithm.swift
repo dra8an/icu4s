@@ -411,6 +411,44 @@ package func lineLevels(_ levels: ArraySlice<UInt8>, _ classes: ArraySlice<BidiC
 }
 
 /// L2: the logical indices of a line in visual order, from its levels.
+/// The runs of a line's levels in visual order, appended to `runs`: rule L2 on the runs of one level, as ICU4C's
+/// ubidi_getRuns (S2, 2026-11-24: the visual order of every offset was made, and the runs found again in it). Each run is
+/// a range of offsets (from `offset`) and its level; a run at an odd level is read backwards.
+package func visualRuns(_ levels: ArraySlice<UInt8>, offset: Int, into runs: inout [(range: Range<Int>, level: UInt8)]) {
+    guard !levels.isEmpty else { return }
+    // The runs in logical order, written at the end of `runs`, then reordered there.
+    let base = runs.count
+    var highest: UInt8 = 0, lowestOdd: UInt8 = .max
+    var start = levels.startIndex
+    for i in levels.indices where i + 1 == levels.endIndex || levels[i + 1] != levels[i] {
+        let level = levels[i]
+        runs.append(((start - levels.startIndex + offset)..<(i + 1 - levels.startIndex + offset), level))
+        highest = max(highest, level)
+        if level & 1 == 1 { lowestOdd = min(lowestOdd, level) }
+        start = i + 1
+    }
+    // From the highest level to the lowest odd one: each sequence of runs at that level or higher reversed.
+    var level = highest
+    while level >= lowestOdd && level > 0 {
+        var i = base
+        while i < runs.count {
+            if runs[i].level >= level {
+                var low = i
+                while i < runs.count && runs[i].level >= level { i += 1 }
+                var high = i - 1
+                while low < high {
+                    runs.swapAt(low, high)
+                    low += 1
+                    high -= 1
+                }
+            } else {
+                i += 1
+            }
+        }
+        level -= 1
+    }
+}
+
 package func visualOrder(_ levels: [UInt8]) -> [Int] {
     var order = Array(0..<levels.count)
     guard let highest = levels.max() else { return order }
