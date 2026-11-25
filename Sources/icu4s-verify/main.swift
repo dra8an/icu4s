@@ -912,24 +912,22 @@ case "segment":
     // as offsets in UTF-16 units (with the rule status of each for words: offset/status).
     // The escapes are read by Unicode scalars, as the oracle reads them by bytes: replacingOccurrences compares characters,
     // and misses "\\n" when a combining character follows the "n" (2026-11-25, found by the monkey texts).
+    // As the oracle reads them: a backslash before n, r or t is that control character; any other backslash is itself,
+    // and the character after it is read on its own (2026-11-25: "\\\\r" was read as 2 backslashes and "r" here, as a
+    // backslash and a carriage return by the oracle).
     let texts = try! String(contentsOfFile: arguments[1], encoding: .utf8).split(separator: "\n").map { line -> String in
-        var out = String.UnicodeScalarView(), escaped = false
-        for c in line.unicodeScalars {
-            if escaped {
-                switch c {
-                case "n": out.append("\n")
-                case "r": out.append("\r")
-                case "t": out.append("\t")
-                default: out.append("\\"); out.append(c)
-                }
-                escaped = false
-            } else if c == "\\" {
-                escaped = true
+        var out = String.UnicodeScalarView()
+        let scalars = Array(line.unicodeScalars)
+        var i = 0
+        while i < scalars.count {
+            if scalars[i] == "\\", i + 1 < scalars.count, let control = ["n": "\n", "r": "\r", "t": "\t"][scalars[i + 1]] as Unicode.Scalar? {
+                out.append(control)
+                i += 2
             } else {
-                out.append(c)
+                out.append(scalars[i])
+                i += 1
             }
         }
-        if escaped { out.append("\\") }
         return String(out)
     }
     func utf16Offsets(_ text: String, _ indexes: [String.Index]) -> [Int] { indexes.map { text.utf16.distance(from: text.startIndex, to: $0) } }
