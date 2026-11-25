@@ -230,7 +230,7 @@ public struct RelativeDateFormatter: Sendable {
         guard direction == .last || direction == .next else { return nil }
         let (number, form) = numberAndForm(quantity)
         guard let pattern = pattern(RelativeDateFormatter.relativeFields[unit.rawValue], future: direction == .next, form) else { return nil }
-        return adjusted(pattern.replacingFirst("{0}", with: number))
+        return adjusted(pattern.replacingFirstPlaceholder(with: number))
     }
 
     /// "yesterday", "next Tuesday", "this year", "now" (formatAbsoluteImpl). nil for `.now` with a direction that is
@@ -261,7 +261,7 @@ public struct RelativeDateFormatter: Sendable {
         let future = offset.sign == .plus
         let (number, form) = numberAndForm(abs(offset))
         guard let pattern = pattern(RelativeDateFormatter.dateTimeFields[unit.rawValue], future: future, form) else { return "" }
-        return pattern.replacingFirst("{0}", with: number)
+        return pattern.replacingFirstPlaceholder(with: number)
     }
 
     /// A relative date and a time in one text: "yesterday, 3:50" (combineDateAndTime), with the pattern of the
@@ -313,18 +313,31 @@ public struct RelativeDateFormatter: Sendable {
 }
 
 extension String {
-    /// The text with the first place holder replaced (SimpleModifier::formatAsPrefixSuffix of a "{0}" pattern).
-    func replacingFirst(_ placeholder: String, with value: String) -> String {
-        let text = Array(unicodeScalars), wanted = Array(placeholder.unicodeScalars)
-        guard text.count >= wanted.count else { return self }
-        for start in 0...(text.count - wanted.count) where Array(text[start..<(start + wanted.count)]) == wanted {
-            var result = String.UnicodeScalarView()
-            result.append(contentsOf: text[..<start])
-            result.append(contentsOf: value.unicodeScalars)
-            result.append(contentsOf: text[(start + wanted.count)...])
-            return String(result)
+    /// The text with the first "{0}" replaced (SimpleModifier::formatAsPrefixSuffix of a "{0}" pattern).
+    func replacingFirstPlaceholder(with value: String) -> String {
+        guard let (before, after) = splitAtFirstPlaceholder() else { return self }
+        return before + value + after
+    }
+
+    /// The text before and after the first "{0}"; nil when there is none. The bytes of the UTF-8 are compared: an ASCII
+    /// byte is never inside a character of more than one byte, so this is the match by code points (not by characters,
+    /// where "{0}" followed by a combining mark would not match).
+    func splitAtFirstPlaceholder() -> (before: String, after: String)? {
+        let bytes = utf8
+        var index = bytes.startIndex
+        while index != bytes.endIndex {
+            if bytes[index] == 0x7B {
+                var next = bytes.index(after: index)
+                if next != bytes.endIndex && bytes[next] == 0x30 {
+                    bytes.formIndex(after: &next)
+                    if next != bytes.endIndex && bytes[next] == 0x7D {
+                        return (String(self[..<index]), String(self[bytes.index(after: next)...]))
+                    }
+                }
+            }
+            bytes.formIndex(after: &index)
         }
-        return self
+        return nil
     }
 }
 
@@ -398,8 +411,12 @@ public struct RelativeTimeFormatter: Sendable {
     }
 
 
+    /// The unit's patterns and words, made once (S2, 2026-11-24: they were read from the data on every call).
+    let texts: RelativeUnitTexts
+
     init(base: RelativeDateFormatter, unit: Unit, numeric: Numeric) {
         (self.base, self.unit, self.numeric) = (base, unit, numeric)
+        texts = RelativeUnitTexts(base, unit.dateTimeUnit, words: numeric == .auto)
     }
 
     /// The text for a number of the unit: "in 3 days" for 3, "3 days ago" for -3 (a negative number, also -0, is in the
@@ -411,15 +428,61 @@ public struct RelativeTimeFormatter: Sendable {
         let finite = !value.quantity.isNaN && !value.quantity.isInfinite
         if numeric == .auto && finite && magnitude.shownMagnitudes == 0...0 && !(past && magnitude.isZero) {
             let digit = Int(magnitude.digit(at: 0)) * (past ? -1 : 1)
-            if (-2...2).contains(digit) {
-                let text = base.format(offset: Double(digit), unit.dateTimeUnit)
-                // A word of the locale, not the numeric text.
-                if text != base.formatNumeric(Double(digit), unit.dateTimeUnit) { return text }
+            if (-2...2).contains(digit), let word = texts.words[digit + 2] { return word }
+        }
+        let index = (past ? 6 : 0) + RelativeUnitTexts.formIndex(base.numbers.pluralCategory(of: magnitude))
+        guard let before = texts.before[index] else { return "" }
+        guard let after = texts.after[index] else { return base.adjusted(before) }
+        return base.adjusted(before + base.numbers.format(magnitude) + after)
+    }
+}
+
+/// The texts of one unit of a RelativeTimeFormatter, made once from the data: the 12 patterns (the future, then the past;
+/// the plural forms zero, one, two, few, many, other, each falling back to other as `pattern` does) split at the first
+/// "{0}", and with `.auto` the locale's words for -2 to 2 (nil where the text is the numeric one).
+final class RelativeUnitTexts: @unchecked Sendable {
+    /// The text before the number; nil where the locale has no pattern.
+    let before: [String?]
+    /// The text after the number; nil where the pattern has no "{0}" (it is written as it is).
+    let after: [String?]
+    /// The words for -2 to 2 (index: the number + 2).
+    let words: [String?]
+
+    init(_ base: RelativeDateFormatter, _ unit: RelativeDateTimeUnit, words withWords: Bool) {
+        let field = RelativeDateFormatter.dateTimeFields[unit.rawValue]
+        var before = [String?](repeating: nil, count: 12), after = [String?](repeating: nil, count: 12)
+        // PluralCategory.allCases: zero, one, two, few, many, other (the order of formIndex).
+        let forms = PluralCategory.allCases
+        for index in 0..<12 {
+            guard let pattern = base.pattern(field, future: index < 6, forms[index % 6]) else { continue }
+            if let (head, tail) = pattern.splitAtFirstPlaceholder() {
+                (before[index], after[index]) = (head, tail)
+            } else {
+                before[index] = pattern
             }
         }
-        let field = RelativeDateFormatter.dateTimeFields[unit.dateTimeUnit.rawValue]
-        guard let pattern = base.pattern(field, future: !past, base.numbers.pluralCategory(of: magnitude)) else { return "" }
-        return base.adjusted(pattern.replacingFirst("{0}", with: base.numbers.format(magnitude)))
+        (self.before, self.after) = (before, after)
+        // A word of the locale, not the numeric text.
+        var words = [String?](repeating: nil, count: 5)
+        if withWords {
+            for digit in -2...2 {
+                let text = base.format(offset: Double(digit), unit)
+                if text != base.formatNumeric(Double(digit), unit) { words[digit + 2] = text }
+            }
+        }
+        self.words = words
+    }
+
+    @inline(__always)
+    static func formIndex(_ category: PluralCategory) -> Int {
+        switch category {
+        case .zero: 0
+        case .one: 1
+        case .two: 2
+        case .few: 3
+        case .many: 4
+        case .other: 5
+        }
     }
 }
 

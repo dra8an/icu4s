@@ -10,7 +10,7 @@ import Numbers
 import CompactNumbers
 import Currencies
 import NumberSkeletons
-import RelativeDates
+@testable import RelativeDates
 import TestSupport
 
 @Suite struct RelativeDateTests {
@@ -215,5 +215,21 @@ import TestSupport
         }
         #expect(wrong.isEmpty, "\(wrong.prefix(5))")
         #expect(count == 3072)
+    }
+}
+
+/// The split of a pattern at its first "{0}" (S2, 2026-11-24): by code points, so "{0}" before a combining mark matches.
+@Suite struct PlaceholderSplitTests {
+    @Test func splitAtFirstPlaceholder() {
+        let cases: [(String, (String, String)?)] = [
+            ("in {0} days", ("in ", " days")), ("через {0} дня", ("через ", " дня")), ("{0}\u{301} x", ("", "\u{301} x")),
+            ("{0}", ("", "")), ("a {0} b {0}", ("a ", " b {0}")), ("é{0}", ("é", "")), ("no number", nil), ("{0", nil), ("{1}", nil), ("", nil),
+        ]
+        for (pattern, expected) in cases {
+            let split = pattern.splitAtFirstPlaceholder()
+            #expect(split?.before.unicodeScalars.elementsEqual(expected?.0.unicodeScalars ?? "".unicodeScalars) ?? (expected == nil), "\(pattern)")
+            #expect(split?.after.unicodeScalars.elementsEqual(expected?.1.unicodeScalars ?? "".unicodeScalars) ?? (expected == nil), "\(pattern)")
+        }
+        #expect("{0}\u{301} x".replacingFirstPlaceholder(with: "3").unicodeScalars.elementsEqual("3\u{301} x".unicodeScalars))
     }
 }

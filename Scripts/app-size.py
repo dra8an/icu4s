@@ -79,6 +79,9 @@ for section in index.sections(of: ["Ärger", "Zoe", "Bach"], name: { $0 }) where
 let mapper = CaseMapper()
 print(mapper.lowercase(CommandLine.arguments.last!, locale: "tr"), mapper.uppercase("straße"))
 ''', []),
+    "relative": (["RelativeDates"], '''import RelativeDates
+print(RelativeTimeFormatter(unit: .day, numeric: .auto, locale: CommandLine.arguments.last!).format(-1))
+''', []),
     "gender": (["Genders"], '''import Genders
 print(ListGender(locale: "fr").gender(of: [.female, .male]))
 ''', []),
