@@ -1660,12 +1660,12 @@ intltest	transtst.cpp	TestNameMap	not built	Checks Any-Name[^abc], Name-Any and 
 intltest	transtst.cpp	TestLiberalizedID	ported	PortedTests/TransliterationTests.swift
 intltest	transtst.cpp	TestCreateInstance	ported	PortedTests/TransliterationTests.swift
 intltest	transtst.cpp	TestNormalizationTransliterator	missing	Checks NFD, NFC, NFKD and NFKC on the normalizer's canonical and compatibility tables, and NFD; [x]Remove; icu4s has these built-ins (decision 142), and the translit comparison runs them on its 30 texts, not on these cases (read 2026-11-23)
-intltest	transtst.cpp	TestCompoundRBT	missing	Checks rules with ::Hex-Any, ::Any-Lower, rules and ::[^t]Any-Upper on a text, toRules of those rules and of "Greek-Latin; Latin-Cyrillic" (not built, decisions 142, 159), and the identifiers Upper(Lower);(NFKC) and its inverse NFKC();Lower(Upper); icu4s has the result and the identifiers (decision 142), which the translit comparison does not cover (read 2026-11-23)
+intltest	transtst.cpp	TestCompoundRBT	ported	PortedTests/TransliterationTests.swift
 intltest	transtst.cpp	TestCompoundFilter	ported	PortedTests/TransliterationTests.swift
 intltest	transtst.cpp	TestRemove	ported	PortedTests/TransliterationTests.swift
 intltest	transtst.cpp	TestToRules	not built	Checks toRules of rules-made transliterators (escaped and not) and UnicodeSet toPattern of sets made from patterns; toRules is not built (decisions 142, 159), and icu4s's UnicodeSet pattern does not keep the pattern it was made from (read 2026-11-23)
 intltest	transtst.cpp	TestContext	ported	PortedTests/TransliterationTests.swift
-intltest	transtst.cpp	TestSupplemental	missing	Checks rules with supplementary characters in variables, sets and segments, Any-Hex variants (Unicode, C, Perl, Java, XML, XML10) and Remove on supplementary characters, and Any-Name (not built, question 4); icu4s has the rest (decision 142), and the translit comparison runs each ICU4C identifier alone on its 30 texts, not these inputs (read 2026-11-23)
+intltest	transtst.cpp	TestSupplemental	ported	PortedTests/TransliterationTests.swift
 intltest	transtst.cpp	TestQuantifier	ported	PortedTests/TransliterationTests.swift
 intltest	transtst.cpp	TestSTV	not built	Checks the lists of available sources, targets and variants, registerInstance and unregister of 3 identifiers and that the lists reflect the removal; the lists of available identifiers and registering are not built (decision 159) (read 2026-11-23)
 intltest	transtst.cpp	TestCompoundInverse	ported	PortedTests/TransliterationTests.swift
@@ -1690,14 +1690,14 @@ intltest	transtst.cpp	TestParseError	ported	PortedTests/TransliterationTests.swi
 intltest	transtst.cpp	TestOutputSet	ported	PortedTests/TransliterationTests.swift
 intltest	transtst.cpp	TestVariableRange	ported	PortedTests/TransliterationTests.swift
 intltest	transtst.cpp	TestInvalidPostContext	ported	PortedTests/TransliterationTests.swift
-intltest	transtst.cpp	TestIDForms	missing	Checks 19 identifier forms (case, empty source, variants, trailing slash, invalid forms) for success, their identifiers and the identifiers of their inverses; icu4s has the identifier parser, identifier and inverse() (decision 142), and the ported TestInverse has only the NFC case (read 2026-11-23)
+intltest	transtst.cpp	TestIDForms	ported	PortedTests/TransliterationTests.swift
 intltest	transtst.cpp	TestToRulesMark	missing	Checks rules with :: filters and inverse IDs forward (a-acute to alpha-acute) and in reverse, then toRules of both (not built, decision 159); icu4s has the results (decision 142), and the translit comparison runs each ICU4C identifier alone on its 30 texts, not these inputs (read 2026-11-23)
 intltest	transtst.cpp	TestEscape	ported	PortedTests/TransliterationTests.swift
 intltest	transtst.cpp	TestAnchorMasking	ported	PortedTests/TransliterationTests.swift
 intltest	transtst.cpp	TestDisplayName	not built	Checks English display names of Any-Hex, Any-Hex/Perl and NFC and of their inverses; display names are not built (decisions 142, 159) (read 2026-11-23)
-intltest	transtst.cpp	TestSpecialCases	missing	Checks NFD/NFC/NFKD/NFKC, Title, Upper, Lower (Deseret, dotted I, LJ), forms of s in Greek-Latin and Latin-Greek (also UNGEGN), and 3 registered rule sets (registering is not built, decision 159, but their rules can be made directly); icu4s has the rest (decision 142), and the translit comparison runs each ICU4C identifier alone on its 30 texts, not these inputs (read 2026-11-23)
+intltest	transtst.cpp	TestSpecialCases	ported	PortedTests/TransliterationTests.swift
 intltest	transtst.cpp	TestIncrementalProgress	not built	For each available source, target and variant, checks that incremental transliteration of a text makes progress and that finishTransliteration completes it, and that inverses exist; incremental transliteration (question 6, deferred) and the available lists (decision 159) are not built (read 2026-11-23)
-intltest	transtst.cpp	TestSurrogateCasing	missing	Checks u_totitle, u_strToUpper and u_strToLower on Deseret letters (supplementary case mapping), not transliteration; icu4s's CaseMapping has these (decision 127), and whether the casemap comparison covers Deseret was not checked (read 2026-11-23)
+intltest	transtst.cpp	TestSurrogateCasing	ported	PortedTests/TransliterationTests.swift
 intltest	transtst.cpp	TestFunction	ported	PortedTests/TransliterationTests.swift
 intltest	transtst.cpp	TestInvalidBackRef	ported	PortedTests/TransliterationTests.swift
 intltest	transtst.cpp	TestMulticharStringSet	ported	PortedTests/TransliterationTests.swift
@@ -1706,7 +1706,7 @@ intltest	transtst.cpp	TestAnyX	ported	PortedTests/TransliterationTests.swift
 intltest	transtst.cpp	TestSourceTargetSet	not built	Checks getSourceSet and getTargetSet of a rules-made transliterator; source and target sets are not built (decisions 142, 159) (read 2026-11-23)
 intltest	transtst.cpp	TestGurmukhiDevanagari	ported	PortedTests/TransliterationTests.swift
 intltest	transtst.cpp	TestPatternWhiteSpace	ported	PortedTests/TransliterationTests.swift
-intltest	transtst.cpp	TestAllCodepoints	missing	Checks that "[:Script:];NFD" can be made for the long and short name of the script of every code point; icu4s has filtered compounds with property sets (decisions 142, 144), and the translit comparison does not make these identifiers (read 2026-11-23)
+intltest	transtst.cpp	TestAllCodepoints	ported	PortedTests/TransliterationTests.swift
 intltest	transtst.cpp	TestBoilerplate	not applicable	Checks that each built-in transliterator's getDynamicClassID equals its class's static class ID, ICU4C RTTI (decision 101) (read 2026-11-23)
 intltest	transtst.cpp	TestAlternateSyntax	ported	PortedTests/TransliterationTests.swift
 intltest	transtst.cpp	TestBeginEnd	ported	PortedTests/TransliterationTests.swift
@@ -1715,8 +1715,8 @@ intltest	transtst.cpp	TestRegisterAlias	not built	Checks registerAlias of Any-Ca
 intltest	transtst.cpp	TestRuleStripping	not applicable	Checks utrans_stripRules, an internal C function of ICU4C (rbt_pars.h, @internal) that strips comments from rule text into a buffer for building data; it is no API of icu4s, whose data holds the rules as ICU4C's runtime reads them (decision 142) (read 2026-11-23)
 intltest	transtst.cpp	TestHalfwidthFullwidth	ported	PortedTests/TransliterationTests.swift
 intltest	transtst.cpp	TestThai	not built	Checks Any-Latin on a Thai paragraph against an expected romanization that depends on ICU4C's Thai dictionary of word breaks; the Thai dictionary is not built (decision 142, question 20), which causes the 56 known Thai differences (read 2026-11-23)
-intltest	transtst.cpp	TestAny	missing	Makes Any-Latin and runs it on 5 alphabetic letters of every script, only logging the result (no assertion); icu4s has Any-Latin (decision 142), and the translit comparison runs it on 30 texts of many scripts (read 2026-11-23)
-intltest	transtst.cpp	TestBasicTransliteratorEvenWithoutData	missing	Checks results of NFD, NFC, NFKD, NFKC, Hex-Any, Lower, [:^L:]Remove and 5 compounds of them on one text, and that 4 :: rule sets parse; icu4s has these built-ins (decision 142), and the translit comparison runs each ICU4C identifier alone on its 30 texts, not these inputs (read 2026-11-23)
+intltest	transtst.cpp	TestAny	ported	PortedTests/TransliterationTests.swift
+intltest	transtst.cpp	TestBasicTransliteratorEvenWithoutData	ported	PortedTests/TransliterationTests.swift
 intltest	trnserr.cpp	TestTransliteratorErrors	missing	Checks out-of-bounds ranges and positions (not built: ranges, decision 159; incremental, question 6), and also that a bogus identifier fails, that the inverse of an unregistered rules-made Bogus-Latin fails, and that malformed rules fail; icu4s throws for those 3 (decisions 142, 159), which the translit comparison does not test (read 2026-11-23)
 intltest	trnserr.cpp	TestUnicodeSetErrors	missing	Checks that the bad pattern "[[:L:]-[0x0300-0x0400]" is refused by applyPattern and the constructor (and that a new set is empty); icu4s's UnicodeSet(pattern:) throws for bad patterns (decision 152), a UnicodeSets test rather than a transliteration one (read 2026-11-23)
 intltest	trnserr.cpp	TestRBTErrors	not built	Checks that a rules-made transliterator, registered and then unregistered, can no longer be made; registering at run time is not built (decisions 142, 159) (read 2026-11-23)

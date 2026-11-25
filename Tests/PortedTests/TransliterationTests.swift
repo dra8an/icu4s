@@ -5,6 +5,10 @@
 import Testing
 import Core
 import Transliteration
+import Normalization
+import CaseMapping
+import UnicodeSets
+import Foundation
 import TestSupport
 
 private func rules(_ text: String) throws -> Transliterator {
@@ -440,5 +444,136 @@ private func ruleError(_ text: String) -> TransliterationError? {
         ("::[abc];abc <> xy;::Null;aba <> yz;::Upper(Lower);::([XYZ]);", "abc xy ababc xyz aba", "XY xy ABXY xyz YZ")]
         for (ruleText, source, expected) in cases { expect(ruleText, source, expected) }
         expect(try rules(cases[11].0, .reverse), "xy XY XYZ yz YZ", "xy abc xaba yz aba")
+    }
+}
+
+@Suite struct TransliteratorTestMore6 {
+    private let dee = "\u{1043C}", DEE = "\u{10414}"  // Deseret small and capital letter DEE
+
+    /// Normalization, case and Greek-Latin special cases. The cases whose expected value is empty compare with the
+    /// normalizer or the case mapper (en-US), as ICU4C does. ICU4C registers transliterators of its own (Any-Dev1, Any-Dev2,
+    /// Greek-Latin/FAKE: object API); here their rules run as rules.
+    @Test func TestSpecialCases() throws {
+        let mapper = full.caseMapData.caseMapper()
+        let normalizers: [String: (String) -> String] = [
+            "NFD": full.canonicalNormalization.decomposingNormalizer().normalize, "NFC": full.canonicalNormalization.composingNormalizer().normalize,
+            "NFKD": full.compatibilityNormalization.decomposingNormalizer().normalize, "NFKC": full.compatibilityNormalization.composingNormalizer().normalize]
+        let text = "a\u{300} \u{E0} \u{1100}\u{1161} \u{FF76}\u{FF9E}\u{3D3}"
+        for name in ["NFD", "NFC", "NFKD", "NFKC"] { expect(try id(name), text, normalizers[name]!(text)) }
+        expect(try id("Greek-Latin/UNGEGN"), "(\u{3BC}\u{3C0})", "(b)")
+        expect("[^[:L:][:M:]] { \u{3BC}\u{3C0} > b ; \u{3BC}\u{3C0} } [^[:L:][:M:]] > b ; [^[:L:][:M:]] { [\u{39C}\u{3BC}][\u{3A0}\u{3C0}] > B ; [\u{39C}\u{3BC}][\u{3A0}\u{3C0}] } [^[:L:][:M:]] > B ;",
+               "(\u{3BC}\u{3C0})", "(b)")
+        expect("::NFD; x > X; y > Y; ::Null; XY > Z; ::NFC;", "xy", "Z")
+        let cased = "ab'cD \u{FB00}i\u{131}I\u{130} \u{1C7}\u{1C8}\u{1C9} " + dee + DEE
+        expect(try id("Title"), "ab'cD ffi\u{131}I\u{130} \u{1C7}\u{1C8}\u{1C9} " + dee + DEE, "Ab'cd Ffi\u{131}ii\u{307} \u{1C8}\u{1C9}\u{1C9} " + DEE + dee)
+        expect(try id("Upper"), cased, "AB'CD FFIII\u{130} \u{1C7}\u{1C7}\u{1C7} " + DEE + DEE)
+        expect(try id("Lower"), cased, "ab'cd \u{FB00}i\u{131}ii\u{307} \u{1C9}\u{1C9}\u{1C9} " + dee + dee)
+        expect(try id("Upper"), cased, mapper.uppercase(cased, locale: "en-US"))
+        expect(try id("Lower"), cased, mapper.lowercase(cased, locale: "en-US"))
+        for name in ["Greek-Latin/UNGEGN", "Greek-Latin"] { expect(try id(name), "\u{3C3} \u{3C3}\u{3C2} \u{3C2}\u{3C3}", "s ss s\u{331}s\u{331}") }
+        for name in ["Latin-Greek/UNGEGN", "Latin-Greek"] { expect(try id(name), "s ss s\u{331}s\u{331}", "\u{3C3} \u{3C3}\u{3C2} \u{3C2}\u{3C3}") }
+        expect(try id("Upper"), "tat\u{2B9}\u{E2}na", "TAT\u{2B9}\u{C2}NA")
+        expect(try id("Lower"), "TAT\u{2B9}\u{C2}NA", "tat\u{2B9}\u{E2}na")
+        expect(try id("Title"), "tat\u{2B9}\u{E2}na", "Tat\u{2B9}\u{E2}na")
+    }
+
+    /// The case mapping of Deseret (supplementary) letters: title, upper, lower.
+    @Test func TestSurrogateCasing() {
+        let mapper = full.caseMapData.caseMapper(), titles = full.titleCaseMapData.titlecaseMapper()
+        #expect(Array(titles.titlecaseSegment(dee).unicodeScalars) == Array(DEE.unicodeScalars))
+        #expect(Array(mapper.uppercase(dee + DEE).unicodeScalars) == Array((DEE + DEE).unicodeScalars))
+        #expect(Array(mapper.lowercase(dee + DEE).unicodeScalars) == Array((dee + dee).unicodeScalars))
+    }
+
+    /// Identifier forms: their identifiers and their inverses' identifiers; the invalid forms fail.
+    @Test func TestIDForms() throws {
+        let valid: [(String, String?, String)] = [("NFC", nil, "NFD"), ("nfd", nil, "NFC"), ("Any-NFKD", nil, "Any-NFKC"), ("Null", nil, "Null"),
+            ("-nfkc", "nfkc", "NFKD"), ("-nfkc/", "nfkc", "NFKD"), ("Latin-Greek/UNGEGN", nil, "Greek-Latin/UNGEGN"),
+            ("Greek/UNGEGN-Latin", "Greek-Latin/UNGEGN", "Latin-Greek/UNGEGN"), ("Bengali-Devanagari/", "Bengali-Devanagari", "Devanagari-Bengali")]
+        for (identifier, expected, inverse) in valid {
+            let t = try id(identifier)
+            #expect(t.identifier == (expected ?? identifier), "\(identifier)")
+            #expect(try t.inverse().identifier == inverse, "\(identifier)")
+        }
+        for identifier in ["Source-", "Source/Variant-", "Source-/Variant", "/Variant", "/Variant-", "-/Variant", "-/", "-", "/"] {
+            #expect((try? id(identifier)) == nil, "\(identifier)")
+        }
+    }
+}
+
+/// The script values of ppucd.txt: short name, long name.
+private func scriptNames() throws -> [(String, String)] {
+    let path = LoadedData.checkout + "/experiments/02-icu4c-manifest/work/src/icu4c/source/data/unidata/ppucd.txt"
+    return try String(contentsOfFile: path, encoding: .utf8).split(separator: "\n").filter { $0.hasPrefix("value;sc;") }.map {
+        let fields = $0.split(separator: ";")
+        return (String(fields[2]), String(fields[3]))
+    }
+}
+
+@Suite struct TransliteratorTestMore7 {
+    /// Rules with :: blocks and a filtered Upper; the inverse identifier of "Upper(Lower);(NFKC)". (ICU4C's toRules is
+    /// not built.)
+    @Test func TestCompoundRBT() throws {
+        expect(try rules("::Hex-Any;\n::Any-Lower;\na > '.A.';\nb > '.B.';\n::[^t]Any-Upper;"), "\\u0043at in the hat, bat on the mat",
+               "C.A.t IN tHE H.A.t, .B..A.t ON tHE M.A.t")
+        let t = try id("Upper(Lower);(NFKC)")
+        #expect(t.identifier == "Upper(Lower);(NFKC)")
+        #expect(try t.inverse().identifier == "NFKC();Lower(Upper)")
+    }
+
+    /// Supplementary characters in variables, sets and segments, and the Hex forms. (Any-Name needs the character names
+    /// in transliterators: not built.)
+    @Test func TestSupplemental() throws {
+        expect("$a=\u{10300}; $s=[\u{10300}-\u{10323}];a > $a; $s > i;", "ab\u{1030F}x", "\u{10300}bix")
+        expect("$a=[a-z\u{10300}-\u{10323}];$b=[A-Z\u{10400}-\u{1044D}];($a)($b) > $2 $1;",
+               "aB\u{10300}\u{10400}c\u{10401}\u{10301}D", "Ba\u{10400}\u{10300}\u{10401}cD\u{10301}")
+        expect("$a=[a\u{10300}-\u{10323}];$a {x} > | @ \u{10400};{$a} [^\\u0000-\\uFFFF] > y;", "kax\u{10300}xm", "ky\u{10400}y\u{10400}m")
+        let text = "\u{10330}\u{10FF00}\u{E0061}\u{A0}"
+        for (identifier, expected) in [("Any-Hex/Unicode", "U+10330U+10FF00U+E0061U+00A0"), ("Any-Hex/C", "\\U00010330\\U0010FF00\\U000E0061\\u00A0"),
+                                       ("Any-Hex/Perl", "\\x{10330}\\x{10FF00}\\x{E0061}\\x{A0}"), ("Any-Hex/Java", "\\uD800\\uDF30\\uDBFF\\uDF00\\uDB40\\uDC61\\u00A0"),
+                                       ("Any-Hex/XML", "&#x10330;&#x10FF00;&#xE0061;&#xA0;"), ("Any-Hex/XML10", "&#66352;&#1113856;&#917601;&#160;"),
+                                       ("[\\U000E0000-\\U000E0FFF] Remove", "\u{10330}\u{10FF00}\u{A0}")] {
+            let t = try id(identifier)
+            expect(t, text, expected)
+            // Not in ICU4C's test: the inverse (Hex-Any) gives the text back.
+            if identifier.hasPrefix("Any-Hex") { expect(try t.inverse(), expected, text) }
+        }
+    }
+
+    /// "[:Script:];NFD" with the long and the short name of every script that has code points.
+    @Test func TestAllCodepoints() throws {
+        var made = 0
+        for (short, long) in try scriptNames() {
+            guard let set = try? UnicodeSet(pattern: "[:sc=\(short):]", properties: full.propertySource), !set.isEmpty else { continue }
+            for name in Set([short, long]) {
+                #expect((try? id("[:\(name):];NFD")) != nil, "\(name)")
+                made += 1
+            }
+        }
+        #expect(made > 250, "\(made)")
+    }
+
+    /// Any-Latin on 5 alphabetic letters of every script (ICU4C only runs it, without a check of the result).
+    @Test func TestAny() throws {
+        var text = ""
+        for (short, _) in try scriptNames() {
+            guard let set = try? UnicodeSet(pattern: "[[:sc=\(short):]&[:alphabetic:]]", properties: full.propertySource) else { continue }
+            for c in set.ranges.lazy.flatMap({ $0 }).prefix(5) { text.unicodeScalars.append(Unicode.Scalar(c)!) }
+        }
+        #expect(text.unicodeScalars.count > 500)
+        #expect(!(try id("Any-Latin")).transliterate(text).isEmpty)
+    }
+
+    @Test func TestBasicTransliteratorEvenWithoutData() throws {
+        let text = "\u{124}e\u{301} \u{FB01}nd x"
+        let cases = [("NFD", "H\u{302}e\u{301} \u{FB01}nd x"), ("NFC", "\u{124}\u{E9} \u{FB01}nd x"), ("NFKD", "H\u{302}e\u{301} find x"),
+                     ("NFKC", "\u{124}\u{E9} find x"), ("Hex-Any", "\u{124}e\u{301} \u{FB01}nd x"), ("Lower", "\u{125}e\u{301} \u{FB01}nd x"),
+                     ("[:^L:]Remove", "\u{124}e\u{FB01}ndx"), ("NFD; [x]Remove", "H\u{302}e\u{301} \u{FB01}nd "), ("Lower; NFKD;", "h\u{302}e\u{301} find x"),
+                     ("Lower; NFKD; [:^L:]Remove; NFC;", "hefindx"), ("[:Nonspacing Mark:] Remove;", "\u{124}e \u{FB01}nd x"),
+                     ("NFD; [:Nonspacing Mark:] Remove; NFC;", "He \u{FB01}nd x")]
+        for (identifier, expected) in cases { expect(try id(identifier), text, expected) }
+        for ruleText in ["::Lower; ::NFKD;", "::Lower; ::NFKD; ::[:^L:]Remove; ::NFC;", "::[:Nonspacing Mark:] Remove;", "::NFD; ::[:Nonspacing Mark:] Remove; ::NFC;"] {
+            #expect((try? rules(ruleText)) != nil, "\(ruleText)")
+        }
     }
 }
