@@ -220,6 +220,8 @@ public struct ComposingNormalizer: Sendable {
     func composed(_ text: String) -> [UInt32] {
         // Composed in place: the scalars kept are written over the decomposed ones, never ahead of the one read.
         var result = decomposing.decomposed(text)
+        // In the array's buffer: no check of uniqueness at each write (S2, 2026-11-25).
+        let kept = result.withUnsafeMutableBufferPointer { result -> Int in
         var kept = 0
         // The last starter, and the class of the last scalar kept after it (0: the starter itself; -1: none yet).
         var starter = -1
@@ -247,6 +249,8 @@ public struct ComposingNormalizer: Sendable {
             lastClass = chClass
             result[kept] = c
             kept += 1
+        }
+        return kept
         }
         result.removeLast(result.count - kept)
         return result
