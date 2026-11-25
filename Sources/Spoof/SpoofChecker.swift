@@ -31,14 +31,16 @@ struct SpoofTables: @unchecked Sendable {
     func key(_ i: Int) -> UInt32 { UInt32(littleEndian: keys.loadUnaligned(fromByteOffset: 4 * i, as: UInt32.self)) }
 
     /// SpoofData::confusableLookup: the mapping of a code point, else the code point.
-    func confusable(_ c: UInt32, into out: inout String.UnicodeScalarView) {
-        var low = 0, high = count
-        while low < high {
-            let middle = (low + high) / 2
-            let k = key(middle) >> 8
-            if k < c { low = middle + 1 } else { high = middle }
+    /// The code points go to an array (S2, 2026-11-24: appended to a String's scalars one at a time), found by a binary
+    /// search without branches (the last key at or below the code point).
+    func confusable(_ c: UInt32, into out: inout [UInt32]) {
+        var low = 0, n = count
+        while n > 1 {
+            let half = n / 2
+            low = key(low + half) >> 8 <= c ? low + half : low
+            n -= half
         }
-        guard low < count, key(low) >> 8 == c else { out.append(Unicode.Scalar(c) ?? "\u{FFFD}"); return }
+        guard count > 0, key(low) >> 8 == c else { out.append(Unicode.Scalar(c) == nil ? 0xFFFD : c); return }
         let length = Int(key(low) & 0xFF)
         let offset = Int(UInt16(littleEndian: offsets.loadUnaligned(fromByteOffset: 2 * low, as: UInt16.self)))
         // The UTF-16 of the replacement, read in place: a surrogate pair is one scalar (S2: it went through an array
@@ -52,7 +54,7 @@ struct SpoofTables: @unchecked Sendable {
                 u = 0x10000 + ((u - 0xD800) << 10) + (unit(k) - 0xDC00)
                 k += 1
             }
-            out.append(Unicode.Scalar(u) ?? "\u{FFFD}")
+            out.append(Unicode.Scalar(u) == nil ? 0xFFFD : u)
         }
     }
 
@@ -192,11 +194,13 @@ public struct SpoofChecker: Sendable {
     /// The skeleton (uspoof_getSkeleton): NFD, each code point but the default ignorable ones replaced by its
     /// prototype, NFD again. 2 identifiers are confusable when their skeletons are the same.
     public func skeleton(_ id: String) -> String {
-        var out = String.UnicodeScalarView()
-        for scalar in nfd.normalize(id).unicodeScalars where !tables.isDefaultIgnorable(scalar.value) {
+        var out: [UInt32] = []
+        let decomposed = nfd.normalize(id)
+        out.reserveCapacity(decomposed.utf8.count)
+        for scalar in decomposed.unicodeScalars where !tables.isDefaultIgnorable(scalar.value) {
             tables.confusable(scalar.value, into: &out)
         }
-        return nfd.normalize(String(out))
+        return nfd.normalize(string(fromScalars: out))
     }
 
     /// uspoof_areConfusable: 0 when the skeletons differ; else single-script, or mixed-script (and whole-script) confusable.
@@ -310,9 +314,9 @@ public struct SpoofChecker: Sendable {
 
     func isIllegalCombiningDotLead(_ c: UInt32) -> Bool {
         if isIllegalCombiningDotLeadNoLookup(c) { return true }
-        var out = String.UnicodeScalarView()
+        var out: [UInt32] = []
         tables.confusable(c, into: &out)
-        guard let last = out.last?.value else { return false }
+        guard let last = out.last else { return false }
         return last != c && isIllegalCombiningDotLeadNoLookup(last)
     }
 
