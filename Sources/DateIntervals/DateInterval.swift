@@ -63,7 +63,9 @@ public struct DateIntervalSkeletonFormatter: Sendable {
     let made: Made
 
     final class Made: @unchecked Sendable {
-        let parts: [(first: DatePatternFormatter?, second: DatePatternFormatter?)]
+        /// The formatters of the two parts of each field's pattern, in two arrays: an element is used in place (S2,
+        /// 2026-11-24: a pair in one array was copied whole to read one of them).
+        let firsts: [DatePatternFormatter?], seconds: [DatePatternFormatter?]
         let date: DatePatternFormatter?, time: DatePatternFormatter?
         let fallbackParts: (texts: [String], zeroFirst: Bool)
         let glueParts: (texts: [String], zeroFirst: Bool)?
@@ -72,8 +74,8 @@ public struct DateIntervalSkeletonFormatter: Sendable {
         /// the part has no first formatter. The formatters are used in place, through optional chaining on the array
         /// (S2, 2026-11-24: the pair of large structs was copied out for every interval).
         func partText(_ field: Int, _ capitalization: DateCapitalization, _ x: (DateFields, ZoneContext), _ y: (DateFields, ZoneContext)) -> String? {
-            guard var out = parts[field].first?.format(x.0, x.1, capitalization: capitalization) else { return nil }
-            if let tail = parts[field].second?.format(y.0, y.1, capitalization: .none) { out += tail }
+            guard var out = firsts[field]?.format(x.0, x.1, capitalization: capitalization) else { return nil }
+            if let tail = seconds[field]?.format(y.0, y.1, capitalization: .none) { out += tail }
             return out
         }
 
@@ -82,7 +84,7 @@ public struct DateIntervalSkeletonFormatter: Sendable {
                 pattern == f.base.pattern ? f.base : f.base.applyingPattern(pattern, gannen: f.gannen)
             }
             func formatter(_ units: [UInt16]) -> DatePatternFormatter? { units.isEmpty ? nil : formatter(String(decoding: units, as: UTF16.self)) }
-            parts = f.parts.map { (formatter($0.first), formatter($0.second)) }
+            (firsts, seconds) = (f.parts.map { formatter($0.first) }, f.parts.map { formatter($0.second) })
             (date, time) = (f.datePattern.map(formatter), f.timePattern.map(formatter))
             fallbackParts = DateIntervalSkeletonFormatter.twoParts(f.fallback)
             glueParts = f.glue.map(DateIntervalSkeletonFormatter.twoParts)
@@ -192,7 +194,7 @@ public struct DateIntervalSkeletonFormatter: Sendable {
         }
         let (x, y) = part.laterFirst ? (b, a) : (a, b)
         if let out = made.partText(field, capitalization, x, y) { return out }
-        return fallbackFormat(made.parts[field].second!, sameDay, a, b)
+        return fallbackFormat(made.seconds[field]!, sameDay, a, b)
     }
 
     /// One date with a formatter of a pattern; `capitalize`: with the capitalization of the formatter (else none).
