@@ -447,6 +447,12 @@ them and each part is checked against ICU4C's output.
   run are all ICU4C's text (ICU4X differs from ICU4C in 40 of them: its "midnight" for b, a zone without identifier as
   UTC, the generic names of zones in standard time all year, "UK Time", the Serbian offset with a period, ...); not run:
   20 offsets without a zone identifier (ICU4C formats zones), 52 offsets that the zone does not have at that time.
+  And ICU4X's plural fixtures (`components/plurals/tests/fixtures`): `ICU4XPluralTests`, 39 operand cases and 23 rule
+  cases (`Verification/icu4x_plural_cases.py`): all pass; 4 operands follow ICU4C, not ICU4X (checked with a small
+  program on the oracle's ICU4C): "2e3" is 2000 (scientific notation, as DecimalNumber; ICU4X: CLDR's compact exponent),
+  20 integer digits keep the last 18, 20 fraction digits all count (ICU4X: 18). One rule not run: a rule of samples
+  alone holds for every number in ICU4X and ICU4C, but the library reads rules only from CLDR's data, which has none;
+  reading it cost 800 bytes in every app with plural rules (`numbers-5d8dd91-changed.txt`), so not kept.
 - 2026-11-24. Decision 183: `format(_: Int)` and `format(_: Double)` on the 7 small formatters (emitted into the app;
   NaN and the infinities as ICU4C writes them, compared in all identifiers). Fixed on the way: "today" for NaN with
   `.auto` in RelativeTimeFormatter, and the plural form of NaN and ∞ ("other"). The overview pages and the README use

@@ -1,0 +1,62 @@
+operands	0	0	0	0	0	0	0
+operands	2	2	0	0	0	0	0
+operands	57	57	0	0	0	0	0
+operands	987	987	0	0	0	0	0
+operands	1234567	1234567	0	0	0	0	0
+operands	-1000000	1000000	0	0	0	0	0
+operands	0.23	0	2	2	23	23	0
+operands	0.230	0	3	2	230	23	0
+operands	23.00	23	2	0	0	0	0
+operands	0.0203000	0	7	4	203000	203	0
+operands	123.45	123	2	2	45	45	0
+operands	-1234.567	1234	3	3	567	567	0
+operands	2.813829837982735	2	15	15	813829837982735	813829837982735	0
+operands	2.0	2	1	0	0	0	0
+operands	2e3	2	0	0	0	0	3
+operands	2.0e12	2	1	0	0	0	12
+operands	0	0	0	0	0	0	0
+operands	2	2	0	0	0	0	0
+operands	57	57	0	0	0	0	0
+operands	987	987	0	0	0	0	0
+operands	1234567	1234567	0	0	0	0	0
+operands	-10	10	0	0	0	0	0
+operands	-1000000	1000000	0	0	0	0	0
+operands	0	0	0	0	0	0	0
+operands	2	2	0	0	0	0	0
+operands	57	57	0	0	0	0	0
+operands	987	987	0	0	0	0	0
+operands	1234567	1234567	0	0	0	0	0
+operands	-10	10	0	0	0	0	0
+operands	-1000000	1000000	0	0	0	0	0
+operands	25.00	25	2	0	0	0	
+operands	2500	2500	0	0	0	0	
+operands	-12.3450	12	4	3	3450	345	
+operands	12.3450	12	4	3	3450	345	
+operands	0.01	0	2	2	1	1	
+operands	0.0123450	0	7	6	123450	12345	
+operands	0	0	0	0	0	0	
+operands	98765430100000000000	1765430100000000000	0	0	0	0	
+operands	0.00000000009876543010	0	18	17	98765430	9876543	
+rule	n = 1	i=1	true
+rule	i = 2..4, 15 and v = 0	3.5	false
+rule	n % 10 = 0 or n % 10 = 5..9 or n % 100 = 11..14	i=5	true
+rule	i ! 10		ExpectedOperator
+rule	i #		ExpectedOperator
+rule	n != 10 and f = 0 and t = 0 and v = 0 and w = 0	i=10	false
+rule	 @integer 1, 2, … @decimal 1.3~1.5	i=1	true
+rule	w = 1	w=1	true
+rule	t = 1	t=2	false
+rule	f = 1	f=1	true
+rule	f = 2 or	f=2	ExpectedAndCondition
+rule	f = 2 and	f=2	ExpectedRelation
+rule	2 = 2	f=2	ExpectedOperand
+rule	n = f	f=2	ExpectedValue
+rule	n = 1	1.2	false
+rule	n = 1..3	1.2	false
+rule	n = 1, 2, 3	1.2	false
+rule	n % 10 = 1 and n % 100 != 11	21	true
+rule	n % 10 = 1 and n % 100 != 11, 71, 91	11	false
+rule	n % 10 = 1 and n % 100 != 11, 71, 91	91	false
+rule	n % 0 = 1	1	false
+rule	c = 0 and i != 0 and i % 1000000 = 0 and v = 0 or c != 0..5 @integer 1000000, 1e6, 2e6, 3e6, 4e6, 5e6, 6e6, … @decimal 1.0000001e6, 1.1e6, 2.0000001e6, 2.1e6, 3.0000001e6, 3.1e6, …	1	false
+rule	e = 0 and i != 0 and i % 1000000 = 0 and v = 0 or e != 0..5 @integer 1000000, 1e6, 2e6, 3e6, 4e6, 5e6, 6e6, … @decimal 1.0000001e6, 1.1e6, 2.0000001e6, 2.1e6, 3.0000001e6, 3.1e6, …	1	false
