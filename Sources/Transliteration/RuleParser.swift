@@ -178,7 +178,9 @@ final class RuleParser: UnicodeSetSymbols {
     func dotStandInCharacter() throws -> UInt32 {
         if let dotStandIn { return dotStandIn }
         var at = 0
-        let set = try UnicodeSet(pattern: Array("[^[:Zp:][:Zl:]\r\n$]".unicodeScalars), at: &at, properties: engine.properties, symbols: nil, resolver: engine.resolvedSet)
+        // ICU4C's DOT_SET: the escapes \r and \n (a backslash and a letter), not the characters, which a set pattern skips
+        // as white space.
+        let set = try UnicodeSet(pattern: Array("[^[:Zp:][:Zl:]\\r\\n$]".unicodeScalars), at: &at, properties: engine.properties, symbols: nil, resolver: engine.resolvedSet)
         let c = try generateStandIn(.set(SetMatcher(set)))
         dotStandIn = c
         return c

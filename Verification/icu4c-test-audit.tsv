@@ -1651,7 +1651,7 @@ intltest	transtst.cpp	TestCursorOffset	ported	PortedTests/TransliterationTests.s
 intltest	transtst.cpp	TestArbitraryVariableValues	ported	PortedTests/TransliterationTests.swift
 intltest	transtst.cpp	TestPositionHandling	not built	Checks rules run with given contextStart, contextLimit, start and limit and then finishTransliteration (J474); transliterating a range with context is not built (decision 159, incremental question 6) (read 2026-11-23)
 intltest	transtst.cpp	TestHiraganaKatakana	ported	PortedTests/TransliterationTests.swift
-intltest	transtst.cpp	TestCopyJ476	missing	Checks that a clone of a rules-made transliterator works after the original is deleted (object API, decision 101), with the result of the rules "a>A;b>B;'foo'+>'bar'" on "abcfoofoo" (ABcbar), a result icu4s gives; the translit comparison runs each ICU4C identifier alone on its 30 texts, not these inputs (read 2026-11-23)
+intltest	transtst.cpp	TestCopyJ476	ported	PortedTests/TransliterationTests.swift
 intltest	transtst.cpp	TestAnchors	ported	PortedTests/TransliterationTests.swift
 intltest	transtst.cpp	TestInterIndic	ported	PortedTests/TransliterationTests.swift
 intltest	transtst.cpp	TestFilterIDs	ported	PortedTests/TransliterationTests.swift
@@ -1675,10 +1675,10 @@ intltest	transtst.cpp	TestAliasInverseID	ported	PortedTests/TransliterationTests
 intltest	transtst.cpp	TestCompoundInverseID	ported	PortedTests/TransliterationTests.swift
 intltest	transtst.cpp	TestUndefinedVariable	ported	PortedTests/TransliterationTests.swift
 intltest	transtst.cpp	TestEmptyContext	ported	PortedTests/TransliterationTests.swift
-intltest	transtst.cpp	TestCompoundFilterID	missing	Checks that multiple or misplaced global filters are refused and that compounds with global and inverse filters, as identifiers and as :: rules, give the right results in both directions; icu4s has these (decision 142), and the translit comparison runs each ICU4C identifier alone on its 30 texts, not these inputs (read 2026-11-23)
-intltest	transtst.cpp	TestPropertySet	missing	Checks \p{Lu} and \p{ANY} in rules and a segment over line ends; icu4s's rules have property sets (decisions 142, 144), and the translit comparison runs each ICU4C identifier alone on its 30 texts, not these inputs (read 2026-11-23)
-intltest	transtst.cpp	TestNewEngine	missing	Checks Latin-Hiragana leaving Katakana alone, a compound of a_to_A, NFD and A_to_b under the filter [:Ll:] (built from objects; countElements/getElement are object API), and two rules with segments and a cursor; icu4s gives these results with identifiers and rules (decision 142), and the translit comparison runs each ICU4C identifier alone on its 30 texts, not these inputs (read 2026-11-23)
-intltest	transtst.cpp	TestQuantifiedSegment	missing	Checks quantified segments ([abc]+ inside and around a segment, with pre- and post-context) on 4 texts, and toRules of 2 rules (not built, decision 159); icu4s has the results (decision 142), and the translit comparison runs each ICU4C identifier alone on its 30 texts, not these inputs (read 2026-11-23)
+intltest	transtst.cpp	TestCompoundFilterID	ported	PortedTests/TransliterationTests.swift
+intltest	transtst.cpp	TestPropertySet	ported	PortedTests/TransliterationTests.swift
+intltest	transtst.cpp	TestNewEngine	ported	PortedTests/TransliterationTests.swift
+intltest	transtst.cpp	TestQuantifiedSegment	ported	PortedTests/TransliterationTests.swift
 intltest	transtst.cpp	TestDevanagariLatinRT	missing	Checks Latin-Devanagari and Devanagari-Latin on 52 word pairs both ways; icu4s has both (decision 142), and the translit comparison runs each ICU4C identifier alone on its 30 texts, not these inputs (read 2026-11-23)
 intltest	transtst.cpp	TestTeluguLatinRT	missing	Checks Latin-Telugu and Telugu-Latin on word pairs both ways; icu4s has both (decision 142), and the translit comparison runs each ICU4C identifier alone on its 30 texts, not these inputs (read 2026-11-23)
 intltest	transtst.cpp	TestCompoundLatinRT	missing	Checks that Latin-Devanagari;Devanagari-Latin, Devanagari-Latin;Latin-Devanagari and Latin-Telugu;Telugu-Latin give 17 Sanskrit words back; icu4s has these compounds (decision 142), and the translit comparison runs each ICU4C identifier alone on its 30 texts, not these inputs (read 2026-11-23)

@@ -302,3 +302,49 @@ private func ruleError(_ text: String) -> TransliterationError? {
         #expect(ruleError("^a > Q; a > q;") == nil)
     }
 }
+
+@Suite struct TransliteratorTestMore3 {
+    /// A copy works after the original is gone.
+    @Test func TestCopyJ476() throws {
+        var copy: Transliterator? = nil
+        do {
+            let t1 = try rules("a>A;b>B;'foo'+>'bar'")
+            copy = t1
+            expect(t1, "abcfoofoo", "ABcbar")
+        }
+        expect(copy!, "abcfoofoo", "ABcbar")
+    }
+
+    /// Multiple or misplaced global filters are refused; compounds with a global and an inverse filter, as identifiers and
+    /// as rules.
+    @Test func TestCompoundFilterID() throws {
+        #expect((try? id("[abc]; [abc]")) == nil)
+        #expect((try? id("Latin-Greek; [abc];")) == nil)
+        expect(try id("[b]; Latin-Greek; Upper; ([xyz])"), "abc", "a\u{392}c")
+        expect(try id("[b]; (Lower); Latin-Greek; Upper(); ([\u{392}])", .reverse), "\u{391}\u{392}\u{393}", "\u{391}b\u{393}")
+        expect(try rules("#\n::[b]; ::Latin-Greek; ::Upper; ::([xyz]);", .forward), "abc", "a\u{392}c")
+        expect(try rules("#\n::[b]; ::(Lower); ::Latin-Greek; ::Upper(); ::([\u{392}]);", .reverse), "\u{391}\u{392}\u{393}", "\u{391}b\u{393}")
+    }
+
+    @Test func TestPropertySet() {
+        expect("a>A; \\p{Lu}>x; \\p{ANY}>y;", "abcDEF", "Ayyxxx")
+        expect("(.+)>'[' $1 ']';", " a stitch \n in time \r saves 9", "[ a stitch ]\n[ in time ]\r[ saves 9]")
+    }
+
+    /// ICU4C builds a compound of a_to_A, NFD and A_to_b under the filter [:Ll:] from objects; here it is the same as rules.
+    @Test func TestNewEngine() throws {
+        expect(try id("Latin-Hiragana"), "a\u{3042}\u{30A2}", "\u{3042}\u{3042}\u{30A2}")
+        expect(try rules("::[:Ll:]; a > A; ::NFD; A > b;"), "aAaA", "bAbA")
+        expect("$smooth = x; $macron = q; [:^L:] { ([aeiouyAEIOUY] $macron?) } [^aeiouyAEIOUY$smooth$macron] > | $1 $smooth ;", "a", "ax")
+        expect("$ddot = \u{308} ;$lcgvowel = [\u{3B1}\u{3B5}\u{3B7}\u{3B9}\u{3BF}\u{3C5}\u{3C9}] ;$rough = \u{314} ;($lcgvowel+ $ddot?) $rough > h | $1 ;\u{3B1} <> a ;$rough <> h ;",
+               "\u{3B1}\u{314}", "ha")
+    }
+
+    /// Quantified segments. (ICU4C's toRules of two of the rules is not built.)
+    @Test func TestQuantifiedSegment() {
+        expect("([abc]+) > x $1 x;", "cba", "xcbax")
+        expect("([abc])+ > x $1 x;", "cba", "xax")
+        expect("([abc])+ { q > x $1 x;", "cbaq", "cbaxax")
+        expect("{q} ([a-d])+ > '(' $1 ')';", "ddqcba", "dd(a)cba")
+    }
+}
