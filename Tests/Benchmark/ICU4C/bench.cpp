@@ -46,6 +46,11 @@
 #include <unicode/uidna.h>
 #include <unicode/uset.h>
 #include <unicode/uspoof.h>
+#include <unicode/numberrangeformatter.h>
+#include <unicode/uniset.h>
+#include <unicode/usearch.h>
+#include <unicode/utf8.h>
+#include <ctime>
 #include <unicode/usprep.h>
 #include <unicode/utf8.h>
 #include <algorithm>
@@ -846,6 +851,128 @@ static void moreDateRows() {
     }
 }
 
+// --- The components that had no rows (S2): number ranges, UnicodeSet, code names, collation search, relative date styles ---
+
+static void numberRangeRows() {
+    auto values = benchNumbers();
+    for (const char *name : {"en", "de", "ar", "ja"}) {
+        using namespace number;
+        LocalizedNumberRangeFormatter formatter = NumberRangeFormatter::withLocale(Locale(name));
+        row(std::string("number.range.") + name, (int)values.size() - 1, [&] {
+            Hash hash;
+            for (size_t i = 0; i + 1 < values.size(); i++) {
+                UErrorCode e = U_ZERO_ERROR;
+                Formattable a(StringPiece(values[i]), e), b(StringPiece(values[i + 1]), e);
+                hash.add(formatter.formatFormattableRange(a, b, e).toString(e));
+            }
+            return hash.value;
+        }, nullptr);
+    }
+}
+
+static const char *setPatterns[] = {"[[:Greek:]&[:Lu:]]", "[\\p{L}-[a-z]]", "[[:Han:][:Hiragana:][:Katakana:]]", "[a-zα-ω\\u0400-\\u04FF]", "[^[:Cc:][:Zs:]]"};
+
+static void unicodeSetRows(const std::string &folder) {
+    row("unicodeset.parse", 5, [&] {
+        Hash hash;
+        for (const char *pattern : setPatterns) {
+            UErrorCode e = U_ZERO_ERROR;
+            UnicodeSet set(UnicodeString::fromUTF8(pattern), e);
+            hash.add(U_FAILURE(e) ? std::string("-1") : std::to_string(set.size()));
+        }
+        return hash.value;
+    }, nullptr);
+    UErrorCode status = U_ZERO_ERROR;
+    UnicodeSet letters(UnicodeString(u"[[:L:]-[:Latin:]]"), status);
+    letters.freeze();
+    for (const char *name : {"en", "ru", "ja"}) {
+        auto lines = corpus(folder, name);
+        row(std::string("unicodeset.contains.") + name, (int)lines.size(), [&] {
+            Hash hash;
+            for (auto &line : lines) {
+                int count = 0;
+                int32_t i = 0, n = (int32_t)line.size();
+                const uint8_t *bytes = (const uint8_t *)line.data();
+                while (i < n) { UChar32 c; U8_NEXT(bytes, i, n, c); if (letters.contains(c)) { count++; } }
+                hash.add(std::to_string(count));
+            }
+            return hash.value;
+        }, nullptr);
+    }
+}
+
+static const char *languageCodes[] = {"en", "de", "fr", "ja", "zh", "ar", "ru", "pt", "es", "hi", "sw", "yue", "nds", "gsw", "haw", "tlh"};
+static const char *regionCodes[] = {"US", "DE", "JP", "FR", "BR", "IN", "CN", "RU", "EG", "419", "001", "150", "GB", "TW", "HK", "ZA"};
+static const char *scriptCodes[] = {"Latn", "Cyrl", "Arab", "Hans", "Hant", "Jpan", "Deva", "Grek", "Hebr", "Thai", "Kore", "Ethi"};
+
+static void codeNameRows() {
+    for (const char *name : {"en", "de", "ja", "ar"}) {
+        std::unique_ptr<LocaleDisplayNames> names(LocaleDisplayNames::createInstance(Locale(name)));
+        row(std::string("names.codes.") + name, 16 + 16 + 12, [&] {
+            Hash hash; UnicodeString out;
+            for (const char *code : languageCodes) { names->languageDisplayName(code, out); hash.add(out); }
+            for (const char *code : regionCodes) { names->regionDisplayName(code, out); hash.add(out); }
+            for (const char *code : scriptCodes) { names->scriptDisplayName(code, out); hash.add(out); }
+            return hash.value;
+        }, nullptr);
+    }
+}
+
+// The text searched for in each line: the third and fourth code points of the next line (as searchPatterns in Swift).
+static std::vector<std::string> searchPatterns(const std::vector<std::string> &lines) {
+    std::vector<std::string> out;
+    for (size_t k = 0; k < lines.size(); k++) {
+        const std::string &next = lines[(k + 1) % lines.size()];
+        std::vector<int32_t> starts;
+        int32_t i = 0, n = (int32_t)next.size();
+        const uint8_t *bytes = (const uint8_t *)next.data();
+        while (i < n) { starts.push_back(i); UChar32 c; U8_NEXT(bytes, i, n, c); }
+        starts.push_back(n);
+        out.push_back(starts.size() >= 5 ? next.substr(starts[2], starts[4] - starts[2]) : std::string("a"));
+    }
+    return out;
+}
+
+static void collationSearchRows(const std::string &folder) {
+    for (const char *name : {"en", "de", "ru"}) {
+        auto lines = corpus(folder, name);
+        auto patterns = searchPatterns(lines);
+        UErrorCode status = U_ZERO_ERROR;
+        UCollator *collator = ucol_open(name, &status);
+        ucol_setStrength(collator, UCOL_PRIMARY);
+        UnicodeString first = UnicodeString::fromUTF8(lines[0]), firstPattern = UnicodeString::fromUTF8(patterns[0]);
+        UStringSearch *search = usearch_openFromCollator(firstPattern.getBuffer(), firstPattern.length(), first.getBuffer(), first.length(), collator, nullptr, &status);
+        row(std::string("collation.search.") + name, (int)lines.size(), [&] {
+            Hash hash;
+            for (size_t k = 0; k < lines.size(); k++) {
+                UErrorCode e = U_ZERO_ERROR;
+                UnicodeString text = UnicodeString::fromUTF8(lines[k]), pattern = UnicodeString::fromUTF8(patterns[k]);
+                usearch_setText(search, text.getBuffer(), text.length(), &e);
+                usearch_setPattern(search, pattern.getBuffer(), pattern.length(), &e);
+                int32_t at = usearch_first(search, &e);
+                if (at == USEARCH_DONE || U_FAILURE(e)) { hash.add("-"); } else { hash.add(UnicodeString(text, at, usearch_getMatchedLength(search))); }
+            }
+            return hash.value;
+        }, nullptr);
+        usearch_close(search);
+        ucol_close(collator);
+    }
+}
+
+static void relativeDateStyleRows() {
+    // Today at noon (UTC), and 3 days before and after (as the Swift side): the relative styles compare with the real today.
+    double noon = std::floor((double)time(nullptr) / 86400) * 86400 + 43200;
+    for (const char *name : {"en", "de", "ja"}) {
+        std::unique_ptr<DateFormat> format(DateFormat::createDateTimeInstance(DateFormat::kLongRelative, DateFormat::kShort, Locale(name)));
+        format->adoptTimeZone(TimeZone::createTimeZone(u"GMT"));
+        row(std::string("date.relative.") + name, 7, [&] {
+            Hash hash;
+            for (int d = -3; d <= 3; d++) { UnicodeString out; format->format((noon + d * 86400.0) * 1000.0, out); hash.add(out); }
+            return hash.value;
+        }, nullptr);
+    }
+}
+
 int main(int argc, char **argv) {
     std::string folder = argc > 1 ? argv[1] : "Corpora";
     for (int i = 2; i < argc; i++) { filters.push_back(argv[i]); }
@@ -873,5 +1000,10 @@ int main(int argc, char **argv) {
     genderRows();
     messageRows();
     moreDateRows();
+    numberRangeRows();
+    unicodeSetRows(folder);
+    codeNameRows();
+    collationSearchRows(folder);
+    relativeDateStyleRows();
     return 0;
 }
