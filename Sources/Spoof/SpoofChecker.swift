@@ -41,9 +41,19 @@ struct SpoofTables: @unchecked Sendable {
         guard low < count, key(low) >> 8 == c else { out.append(Unicode.Scalar(c) ?? "\u{FFFD}"); return }
         let length = Int(key(low) & 0xFF)
         let offset = Int(UInt16(littleEndian: offsets.loadUnaligned(fromByteOffset: 2 * low, as: UInt16.self)))
-        var units: [UInt16] = []
-        for k in 0..<length { units.append(UInt16(littleEndian: buffer.loadUnaligned(fromByteOffset: 2 * (offset + k), as: UInt16.self))) }
-        out.append(contentsOf: String(decoding: units, as: UTF16.self).unicodeScalars)
+        // The UTF-16 of the replacement, read in place: a surrogate pair is one scalar (S2: it went through an array
+        // and a String).
+        func unit(_ k: Int) -> UInt32 { UInt32(UInt16(littleEndian: buffer.loadUnaligned(fromByteOffset: 2 * (offset + k), as: UInt16.self))) }
+        var k = 0
+        while k < length {
+            var u = unit(k)
+            k += 1
+            if u & 0xFC00 == 0xD800, k < length, unit(k) & 0xFC00 == 0xDC00 {
+                u = 0x10000 + ((u - 0xD800) << 10) + (unit(k) - 0xDC00)
+                k += 1
+            }
+            out.append(Unicode.Scalar(u) ?? "\u{FFFD}")
+        }
     }
 
     func flags(_ c: UInt32) -> UInt32 { properties.value(c) & 0x3FF }

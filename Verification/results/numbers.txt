@@ -27,11 +27,11 @@ compared: 11704000 (locales: 1000). The same: 11672133. Different: 31867
     locales with a difference: 1000. ky-TR 9886, ku-AM 2606, ku-AZ 2606, ku-GE 2606, ku-TM 2606, sr-RO 1169, sr-TR 1169, sr-Cyrl-ME 531, ccp 360, ccp-BD 360, ccp-IN 360, ff-Adlm 360, ff-Adlm-BF 360, ff-Adlm-CM 360, ff-Adlm-GH 360, ff-Adlm-GM 360, ff-Adlm-GN 360, ff-Adlm-GW 360, ff-Adlm-LR 360, ff-Ad
 of them known: 5712 (an exponent in digits outside of the first plane) + 3006 (a very large number to an increment) + 528 (the currency and unit names of sr-Cyrl-ME) + 22621 (the fallback of the 7 identifiers of decision 93). Not known: 0
 
-== the formatters of a DecimalNumber: 930 cases (formatter, number) ==
-compared: 930000 (locales: 1000). The same: 926480. Different: 3520
-    locales with a difference: 24. ky-TR 787, ku-AM 477, ku-AZ 477, ku-GE 477, ku-TM 477, sr-RO 271, sr-TR 271, sr-Cyrl-ME 251, ccp 2, ccp-BD 2, ccp-IN 2, ff-Adlm 2, ff-Adlm-BF 2, ff-Adlm-CM 2, ff-Adlm-GH 2, ff-Adlm-GM 2, ff-Adlm-GN 2, ff-Adlm-GW 2, ff-Adlm-LR 2, ff-Adlm-MR 2, ff-Adlm-NE 2, ff-Adlm-
-    by style: +0 138, +5 138, -0 138, -0..0 18, -1.50 152, -1234.5000 160, -5 138, -5..5 18, 0 138, 0.00120 152, 0.5 150, 0042 147, 0042..7 20, 0042.10 150, 1 138, 1..5 18, 1.50 152, 1.50..2 23, 1.5e3 158, 1234 158, 1234..12345 30, 12345 159, 1234567.891 160, 123456789012345678901234.5 192, 1500 158
-of them known: 32 (an exponent in digits outside of the first plane) + 0 (a very large number to an increment) + 251 (the currency and unit names of sr-Cyrl-ME) + 3237 (the fallback of the 7 identifiers of decision 93). Not known: 0
+== the formatters of a DecimalNumber: 1071 cases (formatter, number) ==
+compared: 1071000 (locales: 1000). The same: 1066969. Different: 4031
+    locales with a difference: 24. ky-TR 890, ku-AM 552, ku-AZ 552, ku-GE 552, ku-TM 552, sr-RO 307, sr-TR 307, sr-Cyrl-ME 287, ccp 2, ccp-BD 2, ccp-IN 2, ff-Adlm 2, ff-Adlm-BF 2, ff-Adlm-CM 2, ff-Adlm-GH 2, ff-Adlm-GM 2, ff-Adlm-GN 2, ff-Adlm-GW 2, ff-Adlm-LR 2, ff-Adlm-MR 2, ff-Adlm-NE 2, ff-Adlm-
+    by style: +0 138, +5 138, -0 138, -0..0 18, -1.50 152, -1234.5000 160, -5 138, -5..5 18, -Infinity 146, -Infinity..Infinity 18, 0 138, 0.00120 152, 0.5 150, 0042 147, 0042..7 20, 0042.10 150, 1 138, 1..5 18, 1..NaN 23, 1.50 152, 1.50..2 23, 1.5e3 158, 1234 158, 1234..12345 30, 12345 159, 1234567
+of them known: 32 (an exponent in digits outside of the first plane) + 0 (a very large number to an increment) + 287 (the currency and unit names of sr-Cyrl-ME) + 3712 (the fallback of the 7 identifiers of decision 93). Not known: 0
 
 == number patterns and styles: 73 patterns and styles, 88 numbers ==
 compared: 6424000 (locales: 1000). The same: 6410358. Different: 13642

@@ -116,7 +116,9 @@ public struct DomainNameConverter: Sendable {
     public func toASCII(_ name: String) -> DomainNameResult {
         // UTS46::nameToASCII: a name of more than 253 ASCII characters (not counting a trailing dot) is too long.
         let result = process(name, isLabel: false, toASCII: true)
-        let units = Array(result.text.utf16)
+        // A text has at least as many UTF-8 bytes as UTF-16 units: a shorter one needs no check (S2).
+        guard result.text.utf8.count >= 254 else { return result }
+        let units = utf16Units(of: result.text)
         if units.count >= 254 && !result.errors.contains(.domainNameTooLong) && units.allSatisfy({ $0 < 0x80 }) && (units.count > 254 || units[253] != 0x2E) {
             return DomainNameResult(text: result.text, errors: result.errors.union(.domainNameTooLong), isTransitionalDifferent: result.isTransitionalDifferent)
         }
@@ -165,17 +167,17 @@ public struct DomainNameConverter: Sendable {
                 for d in codePoints { mapped.append(Unicode.Scalar(d) ?? "\u{FFFD}") }
             }
         }
-        return Array(nfc.normalize(String(mapped)).utf16)
+        return utf16Units(of: nfc.normalize(String(mapped)))
     }
 
     func isNormalized(_ units: [UInt16]) -> Bool { normalize(units[...]) == units }
 
     func process(_ text: String, isLabel: Bool, toASCII: Bool) -> DomainNameResult {
-        let src = Array(text.utf16)
+        let src = utf16Units(of: text)
         var info = Info()
         var dest: [UInt16] = []
         func result() -> DomainNameResult {
-            DomainNameResult(text: String(decoding: dest, as: UTF16.self), errors: DomainNameErrors(rawValue: info.errors), isTransitionalDifferent: info.isTransDiff)
+            DomainNameResult(text: string(fromUTF16: dest), errors: DomainNameErrors(rawValue: info.errors), isTransitionalDifferent: info.isTransDiff)
         }
         if src.isEmpty {
             info.errors |= DomainNameErrors.emptyLabel.rawValue

@@ -93,7 +93,7 @@ public struct StringPrepProfile: @unchecked Sendable {
                 if inside == true { normalized += nfkc.normalize(String(span)).utf16 } else { normalized += String(span).utf16 }
                 span = String.UnicodeScalarView()
             }
-            for scalar in String(decoding: mapped, as: UTF16.self).unicodeScalars {
+            for scalar in string(fromUTF16: mapped).unicodeScalars {
                 let member = unicode32.contains(scalar.value)
                 if inside != nil && member != inside { flush() }
                 inside = member
@@ -106,7 +106,7 @@ public struct StringPrepProfile: @unchecked Sendable {
         // The prohibited code points and the bidi check (RFC 3454 section 6).
         var firstDirection = -1, direction = -1, leftToRight = false, rightToLeft = false, rtlPosition = -1, ltrPosition = -1
         var index = 0
-        let result = String(decoding: normalized, as: UTF16.self)
+        let result = string(fromUTF16: normalized)
         for scalar in result.unicodeScalars {
             let c = scalar.value
             index += scalar.utf16.count
