@@ -255,12 +255,20 @@ public struct Converter: Sendable {
 
     /// A text as bytes in the charset. With the callback `.stop`, a character that the charset does not have is an error.
     public func encode(_ text: String) throws(ConversionError) -> [UInt8] {
-        // A table of one or two bytes that maps every character: straight from the UTF-8 (S2).
-        if let table = mbcs, fromUnicodeWithFallback == nil, let bytes = table.encodeMapped(text, useFallback: useFallback) { return bytes }
-        if let directEncoding, let bytes = Converter.encode(text, directEncoding) { return bytes }
-        var conversion = fromUnicode(), out = BytesOutput(keepsOffsets: false)
+        // A table of one to four bytes: straight from the UTF-8 up to the first character it does not map plainly; the
+        // conversion of the rest goes on from there (S2).
+        var rest = text
+        var out = BytesOutput(keepsOffsets: false)
+        if let table = mbcs, fromUnicodeWithFallback == nil, let (bytes, end) = table.encodeMapped(text, useFallback: useFallback) {
+            if end == text.utf8.count { return bytes }
+            rest = String(text.utf8[text.utf8.index(text.utf8.startIndex, offsetBy: end)...])!
+            out.bytes = bytes
+        } else if let directEncoding, let bytes = Converter.encode(text, directEncoding) {
+            return bytes
+        }
+        var conversion = fromUnicode()
         out.bytes.reserveCapacity(text.utf8.count)
-        if let error = conversion.convert(utf16Units(of: text), flush: true, into: &out).error { throw error }
+        if let error = conversion.convert(utf16Units(of: rest), flush: true, into: &out).error { throw error }
         return out.bytes
     }
 

@@ -150,7 +150,7 @@ import TestSupport
 
 /// The direct path of `encode` for tables of 1 to 4 bytes (S2, 2026-11-24) against the full conversion
 /// (`encodeUnits`, which always takes it): every converter with such a table, random texts of characters that it maps,
-/// mixed with others that it does not (the direct path then gives up), with and without fallbacks.
+/// mixed with others that it does not (the conversion then goes on from the first of them), with and without fallbacks.
 @Suite struct ConverterDirectEncodeTests {
     @Test func directEncodeGivesWhatTheConversionGives() {
         let names = full.converterNames, tables = full.converterTables
@@ -178,7 +178,7 @@ import TestSupport
                     let text = String(scalars)
                     let viaEncode = try? converter.encode(text), viaConversion = try? converter.encodeUnits(Array(text.utf16))
                     #expect(viaEncode == viaConversion, "\(name) fallback \(fallback): \(text.unicodeScalars.map { String($0.value, radix: 16) })")
-                    if table.encodeMapped(text, useFallback: fallback) != nil { direct += 1 }
+                    if let (_, end) = table.encodeMapped(text, useFallback: fallback), end > 0 { direct += 1 }
                     checked += 1
                 }
             }

@@ -308,24 +308,26 @@ package final class MBCSTable: @unchecked Sendable {
         return failed ? nil : text
     }
 
-    /// A text in the table's bytes when the table maps every character of it by `simpleBytes`, read from its UTF-8
-    /// (the fast path of `Converter.encode`, S2, 2026-11-24: no machine, no conversion and no UTF-16); nil at the first
-    /// other character (the conversion then starts again from the start, with the callback), or when the UTF-8 is not
+    /// The bytes of a text in the table, read from its UTF-8, up to the first character that the table does not map by
+    /// `simpleBytes` (the fast path of `Converter.encode`, S2, 2026-11-24: no machine, no conversion and no UTF-16), and
+    /// the UTF-8 offset of that character (the count of the UTF-8 when there is none): the conversion goes on from there,
+    /// with the callback. A table of these outputs keeps no state between characters, so the conversion of the rest
+    /// gives what the conversion of the whole text gives there. nil: the table has another output, or the UTF-8 is not
     /// contiguous.
-    func encodeMapped(_ text: String, useFallback: Bool) -> [UInt8]? {
+    func encodeMapped(_ text: String, useFallback: Bool) -> (bytes: [UInt8], end: Int)? {
         guard outputType == MBCS.output1 || outputType == MBCS.output2 || outputType == MBCS.output3 || outputType == MBCS.output4 else { return nil }
-        return text.utf8.withContiguousStorageIfAvailable { bytes -> [UInt8]? in
+        return text.utf8.withContiguousStorageIfAvailable { bytes -> (bytes: [UInt8], end: Int) in
             var out: [UInt8] = []
             out.reserveCapacity(bytes.count)
             var i = 0
             while i < bytes.count {
                 let (c, length) = decodeValidUTF8(bytes, i)
-                guard c < 0x10000, let (value, count) = simpleBytes(c, useFallback: useFallback) else { return nil }
+                guard c < 0x10000, let (value, count) = simpleBytes(c, useFallback: useFallback) else { break }
                 for k in stride(from: count - 1, through: 0, by: -1) { out.append(UInt8((value >> UInt32(8 * k)) & 0xff)) }
                 i += length
             }
-            return out
-        } ?? nil
+            return (out, i)
+        }
     }
     /// A 16-bit result from Unicode, at its place.
     func result(_ index: Int) -> UInt32 {
@@ -913,10 +915,14 @@ struct MBCSFromUnicode: FromUnicodeMachine {
 
     mutating func fromUnicode(_ source: [UInt16], _ position: inout Int, flush: Bool, _ out: inout BytesOutput) -> ConversionError? {
         let first = position
-        var input = joined(replay, source, from: position)
-        var base = replay.count
+        // Nothing kept from the last call: the source itself from `position` on, so that the call after each callback
+        // does not copy the rest of the text (S2, 2026-11-24: a text with many unmapped characters, as Chinese in Big5,
+        // was copied once for each of them). `base` is then `position`, and an offset is the index itself.
+        let inPlace = replay.isEmpty && preFromUFirstCP < 0
+        var input = inPlace ? source : joined(replay, source, from: position)
+        var base = inPlace ? position : replay.count
         replay = []
-        var index = 0
+        var index = inPlace ? position : 0
         func offsetOf(_ at: Int) -> Int { at >= base ? first + at - base : -1 }
         func finish(_ at: Int, _ machine: inout MBCSFromUnicode, _ position: inout Int) {
             if at >= base {
