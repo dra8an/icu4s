@@ -483,4 +483,71 @@ private func propertyPattern(_ text: String) -> UnicodeSet { try! UnicodeSet(pat
         }
         #expect(wrong.isEmpty, "\(wrong.prefix(8))")
     }
+    /// Numeric_Type and the numeric value of code points (UnicodeData.txt, DerivedNumericValues.txt).
+    @Test func TestNumericProperties() {
+        let k = kind("properties/nv")
+        let numbers = NumericValues(k.table, k.locales, kind: k.code, name: "properties/nv")
+        let types = map("properties/nt")
+        let cases: [(UInt32, Int, Double?)] = [
+            (0x0F33, 3, -1.0/2.0),
+            (0x0C66, 1, 0),
+            (0x96f6, 3, 0),
+            (0xa833, 3, 1.0/16.0),
+            (0x2152, 3, 1.0/10.0),
+            (0x2151, 3, 1.0/9.0),
+            (0x1245f, 3, 1.0/8.0),
+            (0x2150, 3, 1.0/7.0),
+            (0x2159, 3, 1.0/6.0),
+            (0x09f6, 3, 3.0/16.0),
+            (0x2155, 3, 1.0/5.0),
+            (0x00BD, 3, 1.0/2.0),
+            (0x0031, 1, 1.0),
+            (0x4e00, 3, 1.0),
+            (0x58f1, 3, 1.0),
+            (0x10320, 3, 1.0),
+            (0x0F2B, 3, 3.0/2.0),
+            (0x00B2, 2, 2.0),
+            (0x5f10, 3, 2.0),
+            (0x1813, 1, 3.0),
+            (0x5f0e, 3, 3.0),
+            (0x2173, 3, 4.0),
+            (0x8086, 3, 4.0),
+            (0x278E, 2, 5.0),
+            (0x1D7F2, 1, 6.0),
+            (0x247A, 2, 7.0),
+            (0x7396, 3, 9.0),
+            (0x1372, 3, 10.0),
+            (0x216B, 3, 12.0),
+            (0x16EE, 3, 17.0),
+            (0x249A, 3, 19.0),
+            (0x303A, 3, 30.0),
+            (0x5345, 3, 30.0),
+            (0x32B2, 3, 37.0),
+            (0x1375, 3, 40.0),
+            (0x10323, 3, 50.0),
+            (0x0BF1, 3, 100.0),
+            (0x964c, 3, 100.0),
+            (0x217E, 3, 500.0),
+            (0x2180, 3, 1000.0),
+            (0x4edf, 3, 1000.0),
+            (0x2181, 3, 5000.0),
+            (0x137C, 3, 10000.0),
+            (0x4e07, 3, 10000.0),
+            (0x12432, 3, 216000.0),
+            (0x12433, 3, 432000.0),
+            (0x16B5E, 3, 1000000.0),
+            (0x4ebf, 3, 100000000.0),
+            (0x16B61, 3, 1000000000000.0),
+            (0x61, 0, nil),
+            (0x3000, 0, nil),
+            (0xfffe, 0, nil),
+            (0x10301, 0, nil),
+            (0xe0033, 0, nil),
+            (0x10ffff, 0, nil),
+            (0x110000, 0, nil)]
+        for (c, type, value) in cases {
+            #expect(types.value(c) == type, "\(String(c, radix: 16))")
+            if let value { #expect(abs((numbers.value(c) ?? .nan) - value) < 0.000001, "\(String(c, radix: 16))") } else { #expect(numbers.value(c) == nil, "\(String(c, radix: 16))") }
+        }
+    }
 }
