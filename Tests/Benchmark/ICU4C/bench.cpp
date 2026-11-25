@@ -979,6 +979,28 @@ static void collationSearchRows(const std::string &folder) {
     }
 }
 
+// Numbers written by rules: NumberFormat of a locale whose numbering system has no digits (RuleBasedNumberFormat).
+static void ruleNumberRows() {
+    auto values = benchNumbers();
+    const char *kinds[][2] = {{"zh-hant", "zh@numbers=hant"}, {"en-armn", "en@numbers=armn"}, {"ja-jpan", "ja@numbers=jpan"}};
+    for (auto &kind : kinds) {
+        UErrorCode status = U_ZERO_ERROR;
+        std::unique_ptr<NumberFormat> format(NumberFormat::createInstance(Locale(kind[1]), status));
+        row(std::string("number.rule.") + kind[0], (int)values.size(), [&] {
+            Hash hash;
+            for (auto &value : values) {
+                UErrorCode e = U_ZERO_ERROR;
+                Formattable number(StringPiece(value), e);
+                UnicodeString out;
+                FieldPosition position;
+                format->format(number, out, position, e);
+                hash.add(out);
+            }
+            return hash.value;
+        }, nullptr);
+    }
+}
+
 static void relativeDateStyleRows() {
     // Today at noon (UTC), and 3 days before and after (as the Swift side): the relative styles compare with the real today.
     double noon = std::floor((double)time(nullptr) / 86400) * 86400 + 43200;
@@ -1025,5 +1047,6 @@ int main(int argc, char **argv) {
     codeNameRows();
     collationSearchRows(folder);
     relativeDateStyleRows();
+    ruleNumberRows();
     return 0;
 }

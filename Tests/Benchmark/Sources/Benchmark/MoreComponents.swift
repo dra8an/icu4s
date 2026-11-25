@@ -12,6 +12,8 @@ import Collation
 import CollationSearch
 import RelativeDateStyles
 import DatePatterns
+import NumberSkeletons
+import RuleNumbers
 
 func numberRangeRows() {
     let values = benchNumbers.map { DecimalNumber($0)! }
@@ -101,6 +103,20 @@ func relativeDateStyleRows() {
         measure("date.relative.\(locale)", items: moments.count) {
             var hash = OutputHash()
             for moment in moments { hash.add(formatter.format(secondsSince1970: moment, in: zone, now: Date().timeIntervalSince1970)) }
+            return hash.value
+        }
+    }
+}
+
+/// Numbers written by rules (RuleNumbers, ICU4C's RuleBasedNumberFormat in NumberFormat): the decimal style of a locale
+/// whose numbering system has no digits. (Not hebr or roman: the library writes those by hand for dates, not in a
+/// number style; known-differences.md.)
+func ruleNumberRows() {
+    for (name, locale) in [("zh-hant", "zh-u-nu-hant"), ("en-armn", "en-u-nu-armn"), ("ja-jpan", "ja-u-nu-jpan")] {
+        let formatter = NumberOptionsFormatter(style: .decimal, locale: locale)
+        measure("number.rule.\(name)", items: benchNumbers.count) {
+            var hash = OutputHash()
+            for value in benchNumbers { hash.add(formatter.format(decimal: value) ?? "-") }
             return hash.value
         }
     }
