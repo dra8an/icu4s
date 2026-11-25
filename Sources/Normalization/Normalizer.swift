@@ -94,7 +94,7 @@ public struct ComposingNormalizer: Sendable {
     /// The text in the normalization form.
     public func normalize(_ text: String) -> String {
         // A text the quick check says is in the form already is the result (ICU4C's normalize copies such a text too).
-        if checkText(text) == .yes { return text }
+        if checkText(text, stopAtMaybe: true) == .yes { return text }
         return string(fromScalars: composed(text))
     }
 
@@ -119,7 +119,9 @@ public struct ComposingNormalizer: Sendable {
     }
 
     @_alwaysEmitIntoClient
-    func checkText(_ text: String) -> QuickCheckResult {
+    /// `stopAtMaybe`: `maybe` at the first Maybe (for `normalize`, which only asks whether the text is all Yes: the
+    /// rest of the text need not be read; S2, 2026-11-24).
+    func checkText(_ text: String, stopAtMaybe: Bool = false) -> QuickCheckResult {
         let data = decomposing.data
         var lastClass: UInt8 = 0
         // FCC: the trail ccc of the character before, when its own ccc is 0 (a mark below it does not compose with it).
@@ -146,7 +148,10 @@ public struct ComposingNormalizer: Sendable {
             if decomposing.compat?.hasDecomposition(c) ?? false { return .no }
             // NFC_QC of the data: No (a decomposition that does not compose back), Maybe (may compose with the one before).
             if decomposes && quickChecks.isNo(c) { return .no }
-            if quickChecks.isMaybe(c) { result = .maybe }
+            if quickChecks.isMaybe(c) {
+                if stopAtMaybe { return .maybe }
+                result = .maybe
+            }
         }
         return result
     }
