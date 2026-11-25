@@ -7,6 +7,7 @@
 
 #include <chrono>
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
 #include <fstream>
 #include <functional>
@@ -28,6 +29,15 @@
 #include <unicode/ustring.h>
 #include <unicode/utext.h>
 #include <unicode/translit.h>
+#include <unicode/alphaindex.h>
+#include <unicode/dtitvfmt.h>
+#include <unicode/gender.h>
+#include <unicode/listformatter.h>
+#include <unicode/locdspnm.h>
+#include <unicode/msgfmt.h>
+#include <unicode/measunit.h>
+#include <unicode/reldatefmt.h>
+#include <cmath>
 #include <unicode/ubidi.h>
 #include <unicode/uchar.h>
 #include <unicode/ucnv.h>
@@ -50,8 +60,8 @@ struct Hash {
         for (size_t i = 0; i < count; i++) { value = (value ^ (uint8_t)bytes[i]) * 0x100000001b3ULL; }
         value = (value ^ 0xFF) * 0x100000001b3ULL;
     }
-    void add(const std::string &text) { add(text.data(), text.size()); }
-    void add(const char *text) { add(text, strlen(text)); }
+    void add(const std::string &text) { if (getenv("BENCH_PRINT")) { printf("%s\n", text.c_str()); } add(text.data(), text.size()); }
+    void add(const char *text) { add(std::string(text)); }
     void add(const UnicodeString &text) { std::string utf8; text.toUTF8String(utf8); add(utf8); }
 };
 
@@ -645,6 +655,168 @@ static void detectionRows(const std::string &folder) {
     ucsdet_close(detector);
 }
 
+// --- Units, lists, display names, alphabetic index, genders, messages, more dates ---
+
+static void unitRows() {
+    auto values = benchNumbers();
+    for (const char *name : {"en", "de", "ar", "ja"}) {
+        using namespace number;
+        struct W { const char *name; UNumberUnitWidth width; };
+        for (W w : {W{"short", UNUM_UNIT_WIDTH_SHORT}, W{"long", UNUM_UNIT_WIDTH_FULL_NAME}}) {
+            LocalizedNumberFormatter formatter = NumberFormatter::withLocale(Locale(name)).unit(MeasureUnit::getMeter()).unitWidth(w.width);
+            row(std::string("units.meter.") + w.name + "." + name, (int)values.size(), [&] {
+                Hash hash;
+                for (auto &value : values) { UErrorCode e = U_ZERO_ERROR; hash.add(formatter.formatDecimal(value, e).toString(e)); }
+                return hash.value;
+            }, nullptr);
+        }
+    }
+}
+
+static void listRows(const std::string &folder) {
+    for (const char *name : {"en", "de", "ar", "ja"}) {
+        auto words = corpus(folder, name);
+        UErrorCode status = U_ZERO_ERROR;
+        std::unique_ptr<ListFormatter> formatter(ListFormatter::createInstance(Locale(name), ULISTFMT_TYPE_AND, ULISTFMT_WIDTH_WIDE, status));
+        for (int size : {3, 5}) {
+            std::vector<std::vector<std::string>> lists;
+            for (size_t start = 0; start + size < words.size(); start += size) { lists.push_back(std::vector<std::string>(words.begin() + start, words.begin() + start + size)); }
+            row(std::string("list.and") + std::to_string(size) + "." + name, (int)lists.size(), [&] {
+                Hash hash;
+                for (auto &list : lists) {
+                    UnicodeString items[5];
+                    for (int i = 0; i < size; i++) { items[i] = fromUTF8(list[i]); }
+                    UnicodeString out; UErrorCode e = U_ZERO_ERROR;
+                    hash.add(formatter->format(items, size, out, e));
+                }
+                return hash.value;
+            }, nullptr);
+        }
+    }
+}
+
+static void displayNameRows() {
+    std::vector<std::string> ids;
+    for (const char *language : {"en", "de", "fr", "zh_Hant", "ja", "ar", "sr_Latn", "pt", "es", "hi"}) {
+        for (const char *region : {"", "_US", "_AT", "_TW", "_BR", "_419"}) { ids.push_back(std::string(language) + region); }
+    }
+    for (const char *name : {"en", "de", "ja", "ar"}) {
+        std::unique_ptr<LocaleDisplayNames> names(LocaleDisplayNames::createInstance(Locale(name)));
+        row(std::string("names.locale.") + name, (int)ids.size(), [&] {
+            Hash hash;
+            for (auto &id : ids) { UnicodeString out; hash.add(names->localeDisplayName(id.c_str(), out)); }
+            return hash.value;
+        }, nullptr);
+    }
+}
+
+static void alphabeticIndexRows(const std::string &folder) {
+    for (const char *name : {"en", "de", "ru", "ja", "zh"}) {
+        UErrorCode status = U_ZERO_ERROR;
+        AlphabeticIndex index(Locale(name), status);
+        std::unique_ptr<AlphabeticIndex::ImmutableIndex> immutable(index.buildImmutableIndex(status));
+        auto names = corpus(folder, name);
+        row(std::string("alphaindex.bucket.") + name, (int)names.size(), [&] {
+            Hash hash;
+            for (auto &n : names) {
+                UErrorCode e = U_ZERO_ERROR;
+                int32_t bucket = immutable->getBucketIndex(fromUTF8(n), e);
+                hash.add(immutable->getBucket(bucket)->getLabel());
+            }
+            return hash.value;
+        }, nullptr);
+    }
+}
+
+static void genderRows() {
+    std::vector<std::vector<UGender>> lists = {{UGENDER_MALE}, {UGENDER_FEMALE}, {UGENDER_OTHER}, {UGENDER_MALE, UGENDER_MALE},
+        {UGENDER_FEMALE, UGENDER_FEMALE}, {UGENDER_MALE, UGENDER_FEMALE}, {UGENDER_FEMALE, UGENDER_OTHER},
+        {UGENDER_MALE, UGENDER_MALE, UGENDER_FEMALE}, {UGENDER_FEMALE, UGENDER_FEMALE, UGENDER_FEMALE}};
+    const char *words[] = {"male", "female", "other"};
+    for (const char *name : {"en", "fr", "ar", "he"}) {
+        UErrorCode status = U_ZERO_ERROR;
+        const GenderInfo *info = GenderInfo::getInstance(Locale(name), status);
+        row(std::string("gender.list.") + name, (int)lists.size(), [&] {
+            Hash hash;
+            for (auto &list : lists) { UErrorCode e = U_ZERO_ERROR; hash.add(words[info->getListGender(list.data(), (int32_t)list.size(), e)]); }
+            return hash.value;
+        }, nullptr);
+    }
+}
+
+static void messageRows() {
+    for (const char *name : {"en", "de", "ru", "ar"}) {
+        UErrorCode status = U_ZERO_ERROR;
+        MessageFormat message(UnicodeString::fromUTF8("{count, plural, one {# file} other {# files}} in {folder}"), Locale(name), status);
+        UnicodeString names[] = {"count", "folder"};
+        row(std::string("message.plural.") + name, 1000, [&] {
+            Hash hash;
+            for (int count = 0; count < 1000; count++) {
+                Formattable args[] = {Formattable((int32_t)count), Formattable("Pictures")};
+                UnicodeString out; UErrorCode e = U_ZERO_ERROR;
+                message.format(names, args, 2, out, e);
+                hash.add(out);
+            }
+            return hash.value;
+        }, nullptr);
+    }
+}
+
+static void moreDateRows() {
+    std::unique_ptr<TimeZone> berlin(TimeZone::createTimeZone("Europe/Berlin")), gmt(TimeZone::createTimeZone("GMT"));
+    std::vector<UDate> moments, days;
+    for (int i = 0; i < 1000; i++) {
+        double seconds = 631152000.0 + i * 1580123.0;
+        moments.push_back(seconds * 1000.0);
+        days.push_back(std::floor(seconds / 86400.0) * 86400000.0);
+    }
+    for (const char *name : {"en", "de", "ar", "ja"}) {
+        Locale locale(name);
+        UErrorCode status = U_ZERO_ERROR;
+        std::unique_ptr<DateFormat> skeleton(DateFormat::createInstanceForSkeleton(UnicodeString("yMMMd"), locale, status));
+        skeleton->setTimeZone(*berlin);
+        row(std::string("date.skeleton.yMMMd.") + name, (int)moments.size(), [&] {
+            Hash hash;
+            for (UDate moment : moments) { UnicodeString out; hash.add(skeleton->format(moment, out)); }
+            return hash.value;
+        }, nullptr);
+        std::unique_ptr<DateIntervalFormat> interval(DateIntervalFormat::createInstance(UnicodeString("yMMMd"), locale, status));
+        interval->setTimeZone(*gmt);
+        row(std::string("date.interval.yMMMd.") + name, (int)days.size() - 1, [&] {
+            Hash hash;
+            for (size_t i = 0; i + 1 < days.size(); i++) {
+                DateInterval range(days[i], days[i + 1]); UnicodeString out; FieldPosition position(FieldPosition::DONT_CARE); UErrorCode e = U_ZERO_ERROR;
+                hash.add(interval->format(&range, out, position, e));
+            }
+            return hash.value;
+        }, nullptr);
+        RelativeDateTimeFormatter relative(locale, status);
+        row(std::string("relative.day.auto.") + name, 101, [&] {
+            Hash hash;
+            for (int offset = -50; offset <= 50; offset++) {
+                UnicodeString out; UErrorCode e = U_ZERO_ERROR;
+                // As ICU4X (and icu4s): a single digit with numeric auto takes the locale's word where it has one.
+                if (offset >= -9 && offset <= 9) { relative.format((double)offset, UDAT_REL_UNIT_DAY, out, e); }
+                else { relative.formatNumeric((double)offset, UDAT_REL_UNIT_DAY, out, e); }
+                hash.add(out);
+            }
+            return hash.value;
+        }, nullptr);
+    }
+    for (const char *calendar : {"hebrew", "japanese", "chinese"}) {
+        for (const char *name : {"en", "ja"}) {
+            Locale locale((std::string(name) + "@calendar=" + calendar).c_str());
+            std::unique_ptr<DateFormat> formatter(DateFormat::createDateInstance(DateFormat::kLong, locale));
+            formatter->setTimeZone(*berlin);
+            row(std::string("date.calendar.") + calendar + "." + name, (int)moments.size(), [&] {
+                Hash hash;
+                for (UDate moment : moments) { UnicodeString out; hash.add(formatter->format(moment, out)); }
+                return hash.value;
+            }, nullptr);
+        }
+    }
+}
+
 int main(int argc, char **argv) {
     std::string folder = argc > 1 ? argv[1] : "Corpora";
     for (int i = 2; i < argc; i++) { filters.push_back(argv[i]); }
@@ -664,5 +836,12 @@ int main(int argc, char **argv) {
     converterRows(folder);
     selectorRows(folder);
     detectionRows(folder);
+    unitRows();
+    listRows(folder);
+    displayNameRows();
+    alphabeticIndexRows(folder);
+    genderRows();
+    messageRows();
+    moreDateRows();
     return 0;
 }

@@ -8,6 +8,7 @@ import Foundation
 struct OutputHash {
     var value: UInt64 = 0xcbf2_9ce4_8422_2325
     mutating func add(_ text: String) {
+        if printOutputs { print(text) }
         for byte in text.utf8 { value = (value ^ UInt64(byte)) &* 0x100_0000_01b3 }
         value = (value ^ 0xFF) &* 0x100_0000_01b3
     }
@@ -17,6 +18,9 @@ struct OutputHash {
     }
     mutating func add(_ number: Int) { add(String(number)) }
 }
+
+/// With BENCH_PRINT in the environment, every output is printed (to compare the outputs of a row whose hashes differ).
+let printOutputs = ProcessInfo.processInfo.environment["BENCH_PRINT"] != nil
 
 /// The rows to run: all, or those whose names start with one of the arguments after the corpora folder.
 nonisolated(unsafe) var filters: [String] = []
