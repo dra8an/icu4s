@@ -205,6 +205,9 @@ to 368 offset lookups); ICU4C reads its transitions. First step: no search when 
 days (no transition of the table in them, and no final rules, which a zone has only with daylight saving): generic
 6826 → 4573 ns (1.5× ICU4C), +580 bytes (`app-size-s2-zone-generic-after.txt`), the zones component the same. Left:
 the day steps of a zone with daylight saving (a walk over the transitions that gives the same result as the steps).
+The city of a zone without a name in the locale ("Los_Angeles" → "Los Angeles", two splits and a join): from its
+bytes, location 586 → 483 ns for +600 bytes (`app-size-s2-zone-city-after.txt`); a form that splits only names with
+"_" was larger and slower (`-after2.txt`). Neither kept.
 Bidi (2.6–2.7×): about 15 allocations a call (43% of the time with reference counting), where ICU4C reuses one
 UBiDi object; the resolver returns an immutable, Sendable result, so reusing buffers would be a change of the API
 (a question for the user).
