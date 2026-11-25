@@ -139,6 +139,17 @@ public struct CaseMapper: Sendable {
                     let (c, length) = decodeValidUTF8(source, i)
                     if n + 12 > capacity { return nil }
                     let p = properties.props(c)
+                    // A letter of the case wanted already (lower when lowercasing, upper when uppercasing) stays, with or
+                    // without an exception: the rules that depend on context or language (final sigma, Turkish and
+                    // Lithuanian I) map letters of the other case (S2, 2026-11-25: о, в, с, т have exceptions, their
+                    // closure with U+1C80..., and took the slow path; Scripts/verify-icu4c.sh casemap checks every code point).
+                    if p & CaseProperties.typeMask == (upper ? CaseProperties.upper : CaseProperties.lower) {
+                        for k in 0..<length { out[n + k] = source[i + k] }
+                        n += length
+                        i += length
+                        scalarIndex += 1
+                        continue
+                    }
                     if p & CaseProperties.exception == 0 {
                         let changes = upper ? p & CaseProperties.typeMask == CaseProperties.lower : p & 2 != 0
                         if changes {
