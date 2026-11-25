@@ -170,7 +170,23 @@ public struct DomainNameConverter: Sendable {
         return utf16Units(of: nfc.normalize(String(mapped)))
     }
 
-    func isNormalized(_ units: [UInt16]) -> Bool { normalize(units[...]) == units }
+    func isNormalized(_ units: [UInt16]) -> Bool {
+        // When the mapping keeps every code point, `normalize` is NFC of the text itself: it is normalized when it is in
+        // NFC, which the quick check says without the round trip through strings (S2, 2026-11-24). A surrogate alone,
+        // or a code point that the mapping changes: the round trip.
+        var i = 0
+        while i < units.count {
+            var c = UInt32(units[i])
+            i += 1
+            if c & 0xF800 == 0xD800 {
+                guard c <= 0xDBFF, i < units.count, units[i] & 0xFC00 == 0xDC00 else { return normalize(units[...]) == units }
+                c = 0x10000 + ((c - 0xD800) << 10) + UInt32(units[i] - 0xDC00)
+                i += 1
+            }
+            if data.mapping.value(c) & 1 != 0 { return normalize(units[...]) == units }
+        }
+        return nfc.isNormalized(string(fromUTF16: units))
+    }
 
     func process(_ text: String, isLabel: Bool, toASCII: Bool) -> DomainNameResult {
         let src = utf16Units(of: text)
