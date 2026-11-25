@@ -1,0 +1,5 @@
+1
+-2.5
+d:NaN
+d:Infinity
+1e400

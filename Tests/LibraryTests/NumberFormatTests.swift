@@ -261,6 +261,16 @@ import TestSupport
         numberFormatter(skeleton: skeleton, locale: locale)?.format(decimal: number)
     }
 
+    /// Found by malformed skeletons (2026-11-25), each rejected by ICU4C 80 too: an empty option, "%x100" with another
+    /// scale, a usage with a unit that is not a unit of measure (an error when the formatter is made, as ICU4C's when it
+    /// formats).
+    @Test func malformedSkeletons() {
+        #expect(NumberOptions(skeleton: "integer-width/") == nil && NumberOptions(skeleton: "precision-increment/") == nil)
+        #expect(NumberOptions(skeleton: "scale/0 %x100") == nil && NumberOptions(skeleton: "%x100") != nil)
+        #expect(numberFormatter(skeleton: "% usage/road", locale: "en") == nil && numberFormatter(skeleton: ".00 usage/road", locale: "en") == nil)
+        #expect(numberFormatter(skeleton: "unit/meter usage/road", locale: "en") != nil)
+    }
+
     /// Found by the usage monkey (2026-11-25): a mass in stones beyond 64 bits trapped (an Int conversion of the clamped
     /// whole number); ICU4C's int64 overflows there ("-2 st, ..."), the library writes the right size.
     @Test func mixedUnitBeyond64Bits() throws {

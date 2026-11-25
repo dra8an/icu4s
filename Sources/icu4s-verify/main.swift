@@ -297,7 +297,9 @@ case "ranges":
                     for pair in pairs {
                         let ends = pair.split(separator: " ").map(String.init)
                         var text = "ERROR"
-                        if let formatter, formatter.missing.isEmpty || !formatter.options.isUnitOfMeasure {
+                        // A formatter that misses something gives ERROR; a number that is not a unit of measure is written all the same,
+                        // unless it has a usage: a usage with no unit of measure is an error, as in ICU4C.
+                        if let formatter, formatter.missing.isEmpty || (!formatter.options.isUnitOfMeasure && formatter.options.usage == nil) {
                             text = formatter.formatRange(Double(ends[0])!, Double(ends[1])!, collapse: collapse, identityFallback: fallback)
                         }
                         out += "\(locale)\t\(skeleton)\t\(collapseName)\t\(fallbackName)\t\(pair)\t\(text)\n"
@@ -335,7 +337,9 @@ case "numbers":
             }
             for number in numbers {
                 var text = "ERROR"
-                if let formatter, formatter.missing.isEmpty || !formatter.options.isUnitOfMeasure {
+                // A formatter that misses something gives ERROR; a number that is not a unit of measure is written all the same,
+                // unless it has a usage: a usage with no unit of measure is an error, as in ICU4C.
+                if let formatter, formatter.missing.isEmpty || (!formatter.options.isUnitOfMeasure && formatter.options.usage == nil) {
                     if number.hasPrefix("d:") {
                         let value = number.dropFirst(2)
                         text = formatter.format(value == "NaN" ? Double.nan : value == "Infinity" ? .infinity : value == "-Infinity" ? -.infinity : Double(value)!)

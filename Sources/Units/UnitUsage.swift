@@ -196,8 +196,11 @@ func convertedUnitFormatter(_ unit: String?, usage given: String?, _ given2: Num
     if let given { options.usage = given }
     let unitData = UnitData(table: TableReader(table: units, locales: locales, kind: 10, name: "units"), locale: locale)
     let data = ConversionData(table: TableReader(table: conversion, locales: locales, kind: 11, name: "units/conversion"), units: unitData)
-    // A usage with no unit: an error, as in ICU4C (U_ILLEGAL_ARGUMENT_ERROR when a number is formatted).
-    if options.usage != nil, case .none = options.unit {
+    // A usage with no unit of measure (none, a percentage, a currency): an error, as in ICU4C (U_ILLEGAL_ARGUMENT_ERROR when
+    // a number is formatted; the percentage and the currency found 2026-11-25 by malformed skeletons).
+    var hasMeasure = false
+    if case .measure = options.unit { hasMeasure = true }
+    if options.usage != nil, !hasMeasure {
         var formatter = unitFormatter(nil, options, locale, numbers: numbers, units: units, plurals: plurals, compact: nil, locales: locales)
         formatter.missing.append("a unit for the usage \(options.usage!)")
         return formatter

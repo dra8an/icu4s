@@ -14,9 +14,10 @@ extension NumberOptions {
         var seen: Set<String> = []
         for token in skeleton.split(whereSeparator: { $0 == " " || $0 == "\t" || $0 == "\n" }) {
             let parts = token.split(separator: "/", omittingEmptySubsequences: false).map(String.init)
-            guard let stem = parts.first, !stem.isEmpty, let kind = apply(stem, Array(parts.dropFirst())) else { return nil }
-            // A setting can be in a skeleton only once.
-            guard seen.insert(kind).inserted else { return nil }
+            // An empty option ("integer-width/") is an error, as in ICU4C (found 2026-11-25 by malformed skeletons).
+            guard let stem = parts.first, !stem.isEmpty, !parts.dropFirst().contains(""), let kind = apply(stem, Array(parts.dropFirst())) else { return nil }
+            // A setting can be in a skeleton only once; "%x100" gives the unit and the scale.
+            guard seen.insert(kind).inserted, stem != "%x100" || seen.insert("scale").inserted else { return nil }
         }
         guard withinLimits else { return nil }
     }

@@ -504,6 +504,12 @@ printf "en\nde\nar\nhi\nja\nfr\n" | $VERIFY ranges $W/range-monkey-skeletons.txt
 printf "en\nde\nar\nhi\nja\nfr\n" | icu $W/icu_ranges $W/range-monkey-skeletons.txt Verification/range-monkey-pairs.txt > $W/range-monkey-icu.txt
 python3 -I -B Verification/compare_lines.py $W/range-monkey-swift.txt $W/range-monkey-icu.txt | head -3 | cut -c1-300
 echo
+echo "== malformed skeletons: $(wc -l < Verification/number-malformed-skeletons.txt | tr -d ' ') odd and malformed skeletons (Verification/number_malformed_skeletons.py) × $(wc -l < Verification/number-malformed-numbers.txt | tr -d ' ') numbers, en ar ja (known: a negative increment, known-differences.md) =="
+python3 -I -B Verification/number_malformed_skeletons.py 3000 > Verification/number-malformed-skeletons.txt
+printf "en\nar\nja\n" | $VERIFY numbers Verification/number-malformed-skeletons.txt Verification/number-malformed-numbers.txt > $W/malformed-swift.txt
+printf "en\nar\nja\n" | icu $W/icu_numbers Verification/number-malformed-skeletons.txt Verification/number-malformed-numbers.txt > $W/malformed-icu.txt
+python3 -I -B Verification/compare_lines.py $W/malformed-swift.txt $W/malformed-icu.txt | head -2 | cut -c1-300
+echo
 echo "== number value monkey: $(wc -l < Verification/number-monkey-values.txt | tr -d ' ') random decimal numbers (Verification/number_monkey_values.py: up to 30 digits, exponents -30 to 30, halves, near powers of ten) × $(wc -l < Verification/number-monkey-value-skeletons.txt | tr -d ' ') skeletons, en de ar hi ja fr =="
 python3 -I -B Verification/number_monkey_values.py 300 Verification/number-monkey-values.txt Verification/number-monkey-value-skeletons.txt
 printf "en\nde\nar\nhi\nja\nfr\n" | $VERIFY numbers Verification/number-monkey-value-skeletons.txt Verification/number-monkey-values.txt > $W/number-values-swift.txt
