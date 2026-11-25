@@ -89,6 +89,11 @@ print(try! converter.encode("Grüße"), try! converter.decode([0x47, 0x72, 0xFC]
     "words": (["Segmentation"], '''import Segmentation
 print(WordSegmenter(locale: "en").segment(CommandLine.arguments.last!).count)
 ''', []),
+    "interval": (["DateIntervals", "DatePatterns"], '''import DateIntervals
+import DatePatterns
+let formatter = DateIntervalSkeletonFormatter(skeleton: "yMMMd", among: [.gregorian], locale: CommandLine.arguments.last!)!
+print(formatter.format(fromSecondsSince1970: 0, toSecondsSince1970: 259_200, in: TimeZoneRules(.gmt)))
+''', []),
     "gender": (["Genders"], '''import Genders
 print(ListGender(locale: "fr").gender(of: [.female, .male]))
 ''', []),

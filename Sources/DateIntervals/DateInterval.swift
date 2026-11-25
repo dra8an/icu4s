@@ -58,6 +58,32 @@ public struct DateIntervalSkeletonFormatter: Sendable {
     let capitalization: DateCapitalization
     /// The numbering of the year as "元" for the Japanese calendar of ja; nil otherwise.
     let gannen: Digits?
+    /// The formatters of the patterns of the parts, of the date and time patterns, and the pieces of the fallback and
+    /// glue patterns, made once (S2, 2026-11-24: a formatter was made from its pattern for every interval).
+    let made: Made
+
+    final class Made: @unchecked Sendable {
+        let parts: [(first: DatePatternFormatter?, second: DatePatternFormatter?)]
+        let date: DatePatternFormatter?, time: DatePatternFormatter?
+        let fallbackParts: (texts: [String], zeroFirst: Bool)
+        let glueParts: (texts: [String], zeroFirst: Bool)?
+
+        init(_ f: DateIntervalSkeletonFormatter.Partial) {
+            func formatter(_ pattern: String) -> DatePatternFormatter {
+                pattern == f.base.pattern ? f.base : f.base.applyingPattern(pattern, gannen: f.gannen)
+            }
+            func formatter(_ units: [UInt16]) -> DatePatternFormatter? { units.isEmpty ? nil : formatter(String(decoding: units, as: UTF16.self)) }
+            parts = f.parts.map { (formatter($0.first), formatter($0.second)) }
+            (date, time) = (f.datePattern.map(formatter), f.timePattern.map(formatter))
+            fallbackParts = DateIntervalSkeletonFormatter.twoParts(f.fallback)
+            glueParts = f.glue.map(DateIntervalSkeletonFormatter.twoParts)
+        }
+    }
+
+    /// What `Made` is made from.
+    struct Partial {
+        let base: DatePatternFormatter, parts: [Part], datePattern: String?, timePattern: String?, glue: String?, fallback: String, gannen: Digits?
+    }
 
     init?(format: DateFormat, intervals: UnsafePointer<UInt8>, skeleton: String, capitalization: DateCapitalization,
           calendar: CalendarIdentifier, locale: String) {
@@ -109,6 +135,8 @@ public struct DateIntervalSkeletonFormatter: Sendable {
         self.datePattern = builder.datePattern
         self.timePattern = builder.timePattern
         self.glue = glue
+        made = Made(Partial(base: base, parts: builder.parts, datePattern: builder.datePattern, timePattern: builder.timePattern, glue: glue,
+                            fallback: fallback, gannen: gannen))
     }
 
     /// The text of an interval between two points in time in a time zone (seconds from 1 January 1970 UTC).
@@ -132,48 +160,46 @@ public struct DateIntervalSkeletonFormatter: Sendable {
         let (first, second) = (values(a.0), values(b.0))
         guard let field = (0..<9).first(where: { first[$0] != second[$0] }) else {
             // The same in all fields down to the millisecond: one date.
-            return text(base.pattern, true, a)
+            return text(base, true, a)
         }
         let sameDay = field >= DateIntervalSkeletonFormatter.amPm
         let part = parts[field]
         if part.first.isEmpty && part.second.isEmpty {
             if DateIntervalSkeletonFormatter.isFieldUnitIgnored(Array(base.pattern.utf16), field) {
                 // The greatest difference is smaller than the smallest field of the pattern.
-                return text(base.pattern, true, a)
+                return text(base, true, a)
             }
-            return fallbackFormat(base.pattern, sameDay, a, b)
+            return fallbackFormat(base, sameDay, a, b)
         }
-        if part.first.isEmpty {
-            return fallbackFormat(String(decoding: part.second, as: UTF16.self), sameDay, a, b)
-        }
+        let formatters = made.parts[field]
+        guard let first = formatters.first else { return fallbackFormat(formatters.second!, sameDay, a, b) }
         let (x, y) = part.laterFirst ? (b, a) : (a, b)
-        var out = text(String(decoding: part.first, as: UTF16.self), true, x)
-        if !part.second.isEmpty { out += text(String(decoding: part.second, as: UTF16.self), false, y) }
+        var out = text(first, true, x)
+        if let second = formatters.second { out += text(second, false, y) }
         return out
     }
 
-    /// One date with a pattern; `capitalize`: with the capitalization of the formatter (else none).
-    private func text(_ pattern: String, _ capitalize: Bool, _ value: (DateFields, ZoneContext)) -> String {
-        var formatter = pattern == base.pattern ? base : base.applyingPattern(pattern, gannen: gannen)
+    /// One date with a formatter of a pattern; `capitalize`: with the capitalization of the formatter (else none).
+    private func text(_ formatter: DatePatternFormatter, _ capitalize: Bool, _ value: (DateFields, ZoneContext)) -> String {
+        var formatter = formatter
         formatter.capitalization = capitalize ? capitalization : .none
         return formatter.format(value.0, value.1)
     }
 
     /// fallbackFormatRange: the two dates in the fallback pattern of the locale.
-    private func range(_ pattern: String, _ capitalize: Bool, _ a: (DateFields, ZoneContext), _ b: (DateFields, ZoneContext)) -> String {
-        let (t, zeroFirst) = DateIntervalSkeletonFormatter.twoParts(fallback)
-        return zeroFirst ? t[0] + text(pattern, capitalize, a) + t[1] + text(pattern, false, b) + t[2]
-                         : t[0] + text(pattern, capitalize, b) + t[1] + text(pattern, false, a) + t[2]
+    private func range(_ formatter: DatePatternFormatter, _ capitalize: Bool, _ a: (DateFields, ZoneContext), _ b: (DateFields, ZoneContext)) -> String {
+        let (t, zeroFirst) = made.fallbackParts
+        return zeroFirst ? t[0] + text(formatter, capitalize, a) + t[1] + text(formatter, false, b) + t[2]
+                         : t[0] + text(formatter, capitalize, b) + t[1] + text(formatter, false, a) + t[2]
     }
 
     /// fallbackFormat: on the same day with a date and a time, the date once and the range of the times.
-    private func fallbackFormat(_ pattern: String, _ sameDay: Bool, _ a: (DateFields, ZoneContext), _ b: (DateFields, ZoneContext)) -> String {
-        guard sameDay, let datePattern, let timePattern, let glue else { return range(pattern, true, a, b) }
-        let (t, timeFirst) = DateIntervalSkeletonFormatter.twoParts(glue)
+    private func fallbackFormat(_ formatter: DatePatternFormatter, _ sameDay: Bool, _ a: (DateFields, ZoneContext), _ b: (DateFields, ZoneContext)) -> String {
+        guard sameDay, let date = made.date, let time = made.time, let (t, timeFirst) = made.glueParts else { return range(formatter, true, a, b) }
         if timeFirst {
-            return t[0] + range(timePattern, true, a, b) + t[1] + text(datePattern, false, a) + t[2]
+            return t[0] + range(time, true, a, b) + t[1] + text(date, false, a) + t[2]
         }
-        return t[0] + text(datePattern, true, a) + t[1] + range(timePattern, false, a, b) + t[2]
+        return t[0] + text(date, true, a) + t[1] + range(time, false, a, b) + t[2]
     }
 
     /// The texts before, between and after the 2 arguments of a pattern of SimpleFormatter, and whether {0} comes first.
