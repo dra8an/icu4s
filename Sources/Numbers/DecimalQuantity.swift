@@ -85,43 +85,80 @@ package struct DecimalQuantity: Sendable {
         if value.isInfinite { isInfinite = true; return }
         if value == 0 { return }
         // The description of a Double in Swift is these digits: "123.456", "1e-05", "1.5e+20".
-        self.set(Array("\(value.magnitude)".utf8))
+        guard let (digits, scale) = Array("\(value.magnitude)".utf8).withUnsafeBufferPointer({ DecimalQuantity.mantissa($0) }) else { return }
+        (self.digits, self.scale) = (digits, scale)
+        compact()
     }
 
     /// A number in decimal notation: "-12.50", "1e-7". nil when the text is not a number.
     package init?(decimal text: String) {
-        var bytes = Array(text.utf8)
-        if bytes.first == UInt8(ascii: "-") { isNegative = true; bytes.removeFirst() } else if bytes.first == UInt8(ascii: "+") { bytes.removeFirst() }
-        if bytes == Array("NaN".utf8) { isNaN = true; isNegative = false; return }
-        if bytes == Array("Infinity".utf8) || bytes == Array("inf".utf8) { isInfinite = true; return }
-        guard !bytes.isEmpty, set(bytes) else { return nil }
+        // The bytes read in place (S2, 2026-11-24: the text, its mantissa and the digits were each made into an array).
+        guard let read = text.utf8.withContiguousStorageIfAvailable({ DecimalQuantity.read($0) }) ?? Array(text.utf8).withUnsafeBufferPointer({ DecimalQuantity.read($0) }) else {
+            return nil
+        }
+        switch read {
+        case .nan: isNaN = true
+        case .infinity(let negative): (isInfinite, isNegative) = (true, negative)
+        case .number(let negative, let digits, let scale):
+            (isNegative, self.digits, self.scale) = (negative, digits, scale)
+            compact()
+        }
     }
 
-    /// Reads "digits[.digits][e[+-]digits]". False when the text is not of this form.
-    @discardableResult private mutating func set(_ bytes: [UInt8]) -> Bool {
-        var mantissa: [UInt8] = [], fraction = 0, seenPoint = false, exponent = 0, index = 0, seenDigit = false
-        while index < bytes.count {
-            let byte = bytes[index]
+    /// What a decimal text says: a number (its sign, its digits from the last, the power of 10 of the last), NaN or an
+    /// infinity.
+    private enum Read {
+        case number(negative: Bool, digits: [UInt8], scale: Int)
+        case nan
+        case infinity(negative: Bool)
+    }
+
+    /// Reads "[+-]digits[.digits][e[+-]digits]", "NaN", "Infinity" and "inf"; nil for any other text.
+    private static func read(_ all: UnsafeBufferPointer<UInt8>) -> Read? {
+        var start = 0, negative = false
+        if let first = all.first, first == UInt8(ascii: "-") || first == UInt8(ascii: "+") { (start, negative) = (1, first == UInt8(ascii: "-")) }
+        let bytes = UnsafeBufferPointer(rebasing: all[start...])
+        func isText(_ word: StaticString) -> Bool {
+            bytes.count == word.utf8CodeUnitCount && (bytes.isEmpty || memcmp(bytes.baseAddress!, word.utf8Start, bytes.count) == 0)
+        }
+        if isText("NaN") { return .nan }
+        if isText("Infinity") || isText("inf") { return .infinity(negative: negative) }
+        guard let (digits, scale) = mantissa(bytes) else { return nil }
+        return .number(negative: negative, digits: digits, scale: scale)
+    }
+
+    /// Reads "digits[.digits][e[+-]digits]": the digits from the last, written once, and the power of 10 of the last.
+    /// nil when the text is not of this form.
+    private static func mantissa(_ bytes: UnsafeBufferPointer<UInt8>) -> (digits: [UInt8], scale: Int)? {
+        var end = 0, count = 0, fraction = 0, seenPoint = false
+        while end < bytes.count {
+            let byte = bytes[end]
             if byte >= 48 && byte <= 57 {
-                mantissa.append(byte - 48)
+                count += 1
                 if seenPoint { fraction += 1 }
-                seenDigit = true
             } else if byte == UInt8(ascii: "."), !seenPoint {
                 seenPoint = true
             } else if byte == UInt8(ascii: "e") || byte == UInt8(ascii: "E") {
-                guard let value = decimalInteger(bytes[(index + 1)...]) else { return false }
-                exponent = value
                 break
             } else {
-                return false
+                return nil
             }
-            index += 1
+            end += 1
         }
-        guard seenDigit else { return false }
-        digits = mantissa.reversed()
-        scale = exponent - fraction
-        compact()
-        return true
+        guard count > 0 else { return nil }
+        var exponent = 0
+        if end < bytes.count {
+            guard let value = decimalInteger(Array(bytes[(end + 1)...])[...]) else { return nil }
+            exponent = value
+        }
+        var digits: [UInt8] = []
+        digits.reserveCapacity(count)
+        var k = end
+        while k > 0 {
+            k -= 1
+            if bytes[k] != UInt8(ascii: ".") { digits.append(bytes[k] - 48) }
+        }
+        return (digits, exponent - fraction)
     }
 
     /// Takes the zeros away from both ends. The value zero has no digits and the scale 0.

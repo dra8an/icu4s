@@ -335,7 +335,8 @@ static void numberRows() {
         Kind kinds[] = {{"decimal", NumberFormatter::withLocale(locale)},
                         {"percent", NumberFormatter::withLocale(locale).unit(NoUnit::percent())},
                         {"currency", NumberFormatter::withLocale(locale).unit(CurrencyUnit(u"EUR", *new UErrorCode(U_ZERO_ERROR)))},
-                        {"compact", NumberFormatter::withLocale(locale).notation(Notation::compactShort())}};
+                        {"compact", NumberFormatter::withLocale(locale).notation(Notation::compactShort())},
+                        {"options", NumberFormatter::withLocale(locale).sign(UNUM_SIGN_ALWAYS).precision(Precision::fixedFraction(2))}};
         for (auto &kind : kinds) {
             row(std::string("number.") + kind.name + "." + name, (int)values.size(), [&] {
                 Hash hash;

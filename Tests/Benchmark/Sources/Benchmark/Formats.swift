@@ -6,6 +6,7 @@ import Core
 import Numbers
 import Currencies
 import CompactNumbers
+import NumberSkeletons
 import Plurals
 import DatePatterns
 
@@ -37,6 +38,16 @@ func numberRows() {
         measure("number.currency.\(locale)", items: values.count) {
             var hash = OutputHash()
             for value in values { hash.add(currency.format(value)) }
+            return hash.value
+        }
+        // The formatter of number options (NumberSkeletons, ICU4C's NumberFormatter): sign always, 2 fraction digits.
+        var options = NumberOptions()
+        options.sign = .always
+        options.precision = .fraction(min: 2, max: 2)
+        let optionsFormatter = NumberOptionsFormatter(options, locale: locale)
+        measure("number.options.\(locale)", items: benchNumbers.count) {
+            var hash = OutputHash()
+            for text in benchNumbers { hash.add(optionsFormatter.format(decimal: text) ?? "") }
             return hash.value
         }
         measure("number.compact.\(locale)", items: values.count) {
