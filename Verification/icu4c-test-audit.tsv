@@ -1631,7 +1631,7 @@ intltest	transrt.cpp	TestInterIndic	missing	Round-trip tests of the inter-Indic 
 intltest	transrt.cpp	TestHebrew	missing	Round-trip test of Latin-Hebrew over Latin and Hebrew of Unicode 4.0; icu4s has it both ways (decision 142), and the translit comparison checks each direction on 30 texts but not the round trip over every character (read 2026-11-23)
 intltest	transrt.cpp	TestArabic	missing	Round-trip test of Latin-Arabic over Latin and a list of Arabic characters; icu4s has it both ways (decision 142), and the translit comparison checks each direction on 30 texts but not the round trip over every character (read 2026-11-23)
 intltest	transrt.cpp	TestHan	missing	Checks that Han-Latin leaves no Han in the Chinese exemplar characters, that Latin-NumericPinyin leaves no tone marks, and that its inverse gives the pinyin back; icu4s has these transliterators (decision 142), and the translit comparison checks them on 30 texts, not on the exemplar characters (read 2026-11-23)
-intltest	transtst.cpp	TestInstantiation	missing	Walks the available identifiers (StringEnumeration against getAvailableID), makes each, gets its display name, round-trips toRules, and checks that a bogus identifier fails; the enumeration, display names and toRules are not built or object API (decisions 101, 159), and what icu4s has (making every ICU4C identifier, refusing a bogus one) is covered by the translit comparison, which makes all 758 (read 2026-11-23)
+intltest	transtst.cpp	TestInstantiation	ported	PortedTests/TransliterationTests.swift
 intltest	transtst.cpp	TestSimpleRules	ported	PortedTests/TransliterationTests.swift
 intltest	transtst.cpp	TestRuleBasedInverse	ported	PortedTests/TransliterationTests.swift
 intltest	transtst.cpp	TestKeyboard	not built	Checks rules fed one insertion at a time with finishTransliteration (keyboardAux); incremental (keyboard) transliteration is not built (question 6, deferred) (read 2026-11-23)
@@ -1659,7 +1659,7 @@ intltest	transtst.cpp	TestCaseMap	ported	PortedTests/TransliterationTests.swift
 intltest	transtst.cpp	TestNameMap	not built	Checks Any-Name[^abc], Name-Any and their round trip with \N{...} names; character names (Any-Name, Name-Any) are not built (question 4, deferred) (read 2026-11-23)
 intltest	transtst.cpp	TestLiberalizedID	ported	PortedTests/TransliterationTests.swift
 intltest	transtst.cpp	TestCreateInstance	ported	PortedTests/TransliterationTests.swift
-intltest	transtst.cpp	TestNormalizationTransliterator	missing	Checks NFD, NFC, NFKD and NFKC on the normalizer's canonical and compatibility tables, and NFD; [x]Remove; icu4s has these built-ins (decision 142), and the translit comparison runs them on its 30 texts, not on these cases (read 2026-11-23)
+intltest	transtst.cpp	TestNormalizationTransliterator	ported	PortedTests/TransliterationTests.swift
 intltest	transtst.cpp	TestCompoundRBT	ported	PortedTests/TransliterationTests.swift
 intltest	transtst.cpp	TestCompoundFilter	ported	PortedTests/TransliterationTests.swift
 intltest	transtst.cpp	TestRemove	ported	PortedTests/TransliterationTests.swift
@@ -1679,10 +1679,10 @@ intltest	transtst.cpp	TestCompoundFilterID	ported	PortedTests/TransliterationTes
 intltest	transtst.cpp	TestPropertySet	ported	PortedTests/TransliterationTests.swift
 intltest	transtst.cpp	TestNewEngine	ported	PortedTests/TransliterationTests.swift
 intltest	transtst.cpp	TestQuantifiedSegment	ported	PortedTests/TransliterationTests.swift
-intltest	transtst.cpp	TestDevanagariLatinRT	missing	Checks Latin-Devanagari and Devanagari-Latin on 52 word pairs both ways; icu4s has both (decision 142), and the translit comparison runs each ICU4C identifier alone on its 30 texts, not these inputs (read 2026-11-23)
-intltest	transtst.cpp	TestTeluguLatinRT	missing	Checks Latin-Telugu and Telugu-Latin on word pairs both ways; icu4s has both (decision 142), and the translit comparison runs each ICU4C identifier alone on its 30 texts, not these inputs (read 2026-11-23)
-intltest	transtst.cpp	TestCompoundLatinRT	missing	Checks that Latin-Devanagari;Devanagari-Latin, Devanagari-Latin;Latin-Devanagari and Latin-Telugu;Telugu-Latin give 17 Sanskrit words back; icu4s has these compounds (decision 142), and the translit comparison runs each ICU4C identifier alone on its 30 texts, not these inputs (read 2026-11-23)
-intltest	transtst.cpp	TestSanskritLatinRT	missing	Checks Latin-Devanagari and Devanagari-Latin on Sanskrit word pairs both ways; icu4s has both (decision 142), and the translit comparison runs each ICU4C identifier alone on its 30 texts, not these inputs (read 2026-11-23)
+intltest	transtst.cpp	TestDevanagariLatinRT	ported	PortedTests/TransliterationTests.swift
+intltest	transtst.cpp	TestTeluguLatinRT	ported	PortedTests/TransliterationTests.swift
+intltest	transtst.cpp	TestCompoundLatinRT	ported	PortedTests/TransliterationTests.swift
+intltest	transtst.cpp	TestSanskritLatinRT	ported	PortedTests/TransliterationTests.swift
 intltest	transtst.cpp	TestLocaleInstantiation	ported	PortedTests/TransliterationTests.swift
 intltest	transtst.cpp	TestTitleAccents	ported	PortedTests/TransliterationTests.swift
 intltest	transtst.cpp	TestLocaleResource	ported	PortedTests/TransliterationTests.swift
@@ -1691,7 +1691,7 @@ intltest	transtst.cpp	TestOutputSet	ported	PortedTests/TransliterationTests.swif
 intltest	transtst.cpp	TestVariableRange	ported	PortedTests/TransliterationTests.swift
 intltest	transtst.cpp	TestInvalidPostContext	ported	PortedTests/TransliterationTests.swift
 intltest	transtst.cpp	TestIDForms	ported	PortedTests/TransliterationTests.swift
-intltest	transtst.cpp	TestToRulesMark	missing	Checks rules with :: filters and inverse IDs forward (a-acute to alpha-acute) and in reverse, then toRules of both (not built, decision 159); icu4s has the results (decision 142), and the translit comparison runs each ICU4C identifier alone on its 30 texts, not these inputs (read 2026-11-23)
+intltest	transtst.cpp	TestToRulesMark	ported	PortedTests/TransliterationTests.swift
 intltest	transtst.cpp	TestEscape	ported	PortedTests/TransliterationTests.swift
 intltest	transtst.cpp	TestAnchorMasking	ported	PortedTests/TransliterationTests.swift
 intltest	transtst.cpp	TestDisplayName	not built	Checks English display names of Any-Hex, Any-Hex/Perl and NFC and of their inverses; display names are not built (decisions 142, 159) (read 2026-11-23)

@@ -577,3 +577,183 @@ private func scriptNames() throws -> [(String, String)] {
         }
     }
 }
+
+@Suite struct TransliteratorTestMore8 {
+    /// NFD, NFC, NFKD and NFKC: input, decomposed, composed.
+    @Test func TestNormalizationTransliterator() throws {
+        let canon: [(String, String, String)] = [
+        ("cat", "cat", "cat"),
+        ("\u{E0}ardvark", "a\u{300}ardvark", "\u{E0}ardvark"),
+        ("\u{1E0A}", "D\u{307}", "\u{1E0A}"),
+        ("D\u{307}", "D\u{307}", "\u{1E0A}"),
+        ("\u{1E0C}\u{307}", "D\u{323}\u{307}", "\u{1E0C}\u{307}"),
+        ("\u{1E0A}\u{323}", "D\u{323}\u{307}", "\u{1E0C}\u{307}"),
+        ("D\u{307}\u{323}", "D\u{323}\u{307}", "\u{1E0C}\u{307}"),
+        ("\u{1E10}\u{307}\u{323}", "D\u{327}\u{323}\u{307}", "\u{1E10}\u{323}\u{307}"),
+        ("D\u{307}\u{328}\u{323}", "D\u{328}\u{323}\u{307}", "\u{1E0C}\u{328}\u{307}"),
+        ("\u{1E14}", "E\u{304}\u{300}", "\u{1E14}"),
+        ("\u{112}\u{300}", "E\u{304}\u{300}", "\u{1E14}"),
+        ("\u{C8}\u{304}", "E\u{300}\u{304}", "\u{C8}\u{304}"),
+        ("\u{212B}", "A\u{30A}", "\u{C5}"),
+        ("\u{C5}", "A\u{30A}", "\u{C5}"),
+        ("\u{FD}ffin", "y\u{301}ffin", "\u{FD}ffin"),
+        ("\u{FD}\u{FB03}n", "y\u{301}\u{FB03}n", "\u{FD}\u{FB03}n"),
+        ("Henry IV", "Henry IV", "Henry IV"),
+        ("Henry \u{2163}", "Henry \u{2163}", "Henry \u{2163}"),
+        ("\u{30AC}", "\u{30AB}\u{3099}", "\u{30AC}"),
+        ("\u{30AB}\u{3099}", "\u{30AB}\u{3099}", "\u{30AC}"),
+        ("\u{FF76}\u{FF9E}", "\u{FF76}\u{FF9E}", "\u{FF76}\u{FF9E}"),
+        ("\u{30AB}\u{FF9E}", "\u{30AB}\u{FF9E}", "\u{30AB}\u{FF9E}"),
+        ("\u{FF76}\u{3099}", "\u{FF76}\u{3099}", "\u{FF76}\u{3099}"),
+        ("A\u{300}\u{316}", "A\u{316}\u{300}", "\u{C0}\u{316}")]
+        let compat: [(String, String, String)] = [
+        ("\u{FB4F}", "\u{5D0}\u{5DC}", "\u{5D0}\u{5DC}"),
+        ("\u{FD}ffin", "y\u{301}ffin", "\u{FD}ffin"),
+        ("\u{FD}\u{FB03}n", "y\u{301}ffin", "\u{FD}ffin"),
+        ("Henry IV", "Henry IV", "Henry IV"),
+        ("Henry \u{2163}", "Henry IV", "Henry IV"),
+        ("\u{30AC}", "\u{30AB}\u{3099}", "\u{30AC}"),
+        ("\u{30AB}\u{3099}", "\u{30AB}\u{3099}", "\u{30AC}"),
+        ("\u{FF76}\u{3099}", "\u{30AB}\u{3099}", "\u{30AC}")]
+        let (nfd, nfc, nfkd, nfkc) = (try id("NFD"), try id("NFC"), try id("NFKD"), try id("NFKC"))
+        for (source, decomposed, composed) in canon { expect(nfd, source, decomposed); expect(nfc, source, composed) }
+        for (source, decomposed, composed) in compat { expect(nfkd, source, decomposed); expect(nfkc, source, composed) }
+        expect(try id("NFD; [x]Remove"), "\u{10D}x", "c\u{30C}")
+    }
+
+    /// Every identifier of ICU4C's getAvailableIDs (work/verify/translit-ids.txt, written by Scripts/verify-icu4c.sh
+    /// translit) can be made. (ICU4C also checks its enumeration and display names: object API.)
+    @Test func TestInstantiation() throws {
+        let ids = try String(contentsOfFile: LoadedData.checkout + "/work/verify/translit-ids.txt", encoding: .utf8).split(separator: "\n").map(String.init)
+        #expect(ids.count > 700)
+        for identifier in ids { #expect((try? id(identifier)) != nil, "\(identifier)") }
+    }
+
+    /// Rules with :: filters and inverse identifiers, forward (a-acute to alpha-acute) and in reverse. (toRules is not
+    /// built.)
+    @Test func TestToRulesMark() throws {
+        let text = "::[[:Latin:][:Mark:]];::NFKD (NFC);::Lower (Lower);a <> \u{3B1};::NFKC (NFD);::Upper (Lower);::Lower ();::([[:Greek:][:Mark:]]);"
+        expect(try rules(text, .forward), "\u{E1}", "\u{3AC}")
+        expect(try rules(text, .reverse), "\u{3AC}", "\u{E1}")
+    }
+
+    @Test func TestDevanagariLatinRT() throws {
+        let (latinToDev, devToLatin) = (try id("Latin-Devanagari"), try id("Devanagari-Latin"))
+        for (latin, devanagari) in [
+        ("bh\u{101}rata", "\u{92D}\u{93E}\u{930}\u{924}"),
+        ("kra", "\u{915}\u{94D}\u{930}"),
+        ("k\u{1E63}a", "\u{915}\u{94D}\u{937}"),
+        ("khra", "\u{916}\u{94D}\u{930}"),
+        ("gra", "\u{917}\u{94D}\u{930}"),
+        ("\u{1E45}ra", "\u{919}\u{94D}\u{930}"),
+        ("cra", "\u{91A}\u{94D}\u{930}"),
+        ("chra", "\u{91B}\u{94D}\u{930}"),
+        ("j\u{F1}a", "\u{91C}\u{94D}\u{91E}"),
+        ("jhra", "\u{91D}\u{94D}\u{930}"),
+        ("\u{F1}ra", "\u{91E}\u{94D}\u{930}"),
+        ("\u{1E6D}ya", "\u{91F}\u{94D}\u{92F}"),
+        ("\u{1E6D}hra", "\u{920}\u{94D}\u{930}"),
+        ("\u{1E0D}ya", "\u{921}\u{94D}\u{92F}"),
+        ("\u{1E0D}hya", "\u{922}\u{94D}\u{92F}"),
+        ("\u{1E5B}hra", "\u{922}\u{93C}\u{94D}\u{930}"),
+        ("\u{1E47}ra", "\u{923}\u{94D}\u{930}"),
+        ("tta", "\u{924}\u{94D}\u{924}"),
+        ("thra", "\u{925}\u{94D}\u{930}"),
+        ("dda", "\u{926}\u{94D}\u{926}"),
+        ("dhra", "\u{927}\u{94D}\u{930}"),
+        ("nna", "\u{928}\u{94D}\u{928}"),
+        ("pra", "\u{92A}\u{94D}\u{930}"),
+        ("phra", "\u{92B}\u{94D}\u{930}"),
+        ("bra", "\u{92C}\u{94D}\u{930}"),
+        ("bhra", "\u{92D}\u{94D}\u{930}"),
+        ("mra", "\u{92E}\u{94D}\u{930}"),
+        ("\u{1E49}ra", "\u{929}\u{94D}\u{930}"),
+        ("yra", "\u{92F}\u{94D}\u{930}"),
+        ("\u{1E8F}ra", "\u{92F}\u{93C}\u{94D}\u{930}"),
+        ("vra", "\u{935}\u{94D}\u{930}"),
+        ("\u{15B}ra", "\u{936}\u{94D}\u{930}"),
+        ("\u{1E63}ra", "\u{937}\u{94D}\u{930}"),
+        ("sra", "\u{938}\u{94D}\u{930}"),
+        ("hma", "\u{939}\u{94D}\u{92E}"),
+        ("\u{1E6D}\u{1E6D}a", "\u{91F}\u{94D}\u{91F}"),
+        ("\u{1E6D}\u{1E6D}ha", "\u{91F}\u{94D}\u{920}"),
+        ("\u{1E6D}h\u{1E6D}ha", "\u{920}\u{94D}\u{920}"),
+        ("\u{1E0D}\u{1E0D}a", "\u{921}\u{94D}\u{921}"),
+        ("\u{1E0D}\u{1E0D}ha", "\u{921}\u{94D}\u{922}"),
+        ("\u{1E6D}ya", "\u{91F}\u{94D}\u{92F}"),
+        ("\u{1E6D}hya", "\u{920}\u{94D}\u{92F}"),
+        ("\u{1E0D}ya", "\u{921}\u{94D}\u{92F}"),
+        ("\u{1E0D}hya", "\u{922}\u{94D}\u{92F}"),
+        ("hya", "\u{939}\u{94D}\u{92F}"),
+        ("\u{15B}r\u{325}", "\u{936}\u{943}"),
+        ("\u{15B}ca", "\u{936}\u{94D}\u{91A}"),
+        ("\u{115}", "\u{90D}"),
+        ("san\u{304}j\u{12B}b s\u{113}nagupta", "\u{938}\u{902}\u{91C}\u{940}\u{92C}\u{94D} \u{938}\u{947}\u{928}\u{917}\u{941}\u{92A}\u{94D}\u{924}"),
+        ("\u{101}nand vaddir\u{101}ju", "\u{906}\u{928}\u{902}\u{926}\u{94D} \u{935}\u{926}\u{94D}\u{926}\u{93F}\u{930}\u{93E}\u{91C}\u{941}"),
+        ("\u{101}", "\u{906}"),
+        ("a", "\u{905}")] { expect(latinToDev, latin, devanagari); expect(devToLatin, devanagari, latin) }
+    }
+
+    @Test func TestTeluguLatinRT() throws {
+        let (latinToTelugu, teluguToLatin) = (try id("Latin-Telugu"), try id("Telugu-Latin"))
+        for (latin, telugu) in [
+        ("raghur\u{101}m vi\u{15B}van\u{101}dha", "\u{C30}\u{C18}\u{C41}\u{C30}\u{C3E}\u{C2E}\u{C4D} \u{C35}\u{C3F}\u{C36}\u{C4D}\u{C35}\u{C28}\u{C3E}\u{C27}"),
+        ("\u{101}nand vaddir\u{101}ju", "\u{C06}\u{C28}\u{C02}\u{C26}\u{C4D} \u{C35}\u{C26}\u{C4D}\u{C26}\u{C3F}\u{C30}\u{C3E}\u{C1C}\u{C41}"),
+        ("r\u{101}j\u{12B}v ka\u{15B}arab\u{101}da", "\u{C30}\u{C3E}\u{C1C}\u{C40}\u{C35}\u{C4D} \u{C15}\u{C36}\u{C30}\u{C2C}\u{C3E}\u{C26}"),
+        ("san\u{304}j\u{12B}v ka\u{15B}arab\u{101}da", "\u{C38}\u{C02}\u{C1C}\u{C40}\u{C35}\u{C4D} \u{C15}\u{C36}\u{C30}\u{C2C}\u{C3E}\u{C26}"),
+        ("san\u{304}j\u{12B}b sen'gupta", "\u{C38}\u{C02}\u{C1C}\u{C40}\u{C2C}\u{C4D} \u{C38}\u{C46}\u{C28}\u{C4D}\u{C17}\u{C41}\u{C2A}\u{C4D}\u{C24}"),
+        ("amar\u{113}ndra hanum\u{101}nula", "\u{C05}\u{C2E}\u{C30}\u{C47}\u{C02}\u{C26}\u{C4D}\u{C30} \u{C39}\u{C28}\u{C41}\u{C2E}\u{C3E}\u{C28}\u{C41}\u{C32}"),
+        ("ravi kum\u{101}r vi\u{15B}van\u{101}dha", "\u{C30}\u{C35}\u{C3F} \u{C15}\u{C41}\u{C2E}\u{C3E}\u{C30}\u{C4D} \u{C35}\u{C3F}\u{C36}\u{C4D}\u{C35}\u{C28}\u{C3E}\u{C27}"),
+        ("\u{101}ditya kandr\u{113}gula", "\u{C06}\u{C26}\u{C3F}\u{C24}\u{C4D}\u{C2F} \u{C15}\u{C02}\u{C26}\u{C4D}\u{C30}\u{C47}\u{C17}\u{C41}\u{C32}"),
+        ("\u{15B}r\u{12B}dhar ka\u{1E47}\u{1E6D}ama\u{15B}e\u{1E6D}\u{1E6D}i", "\u{C36}\u{C4D}\u{C30}\u{C40}\u{C27}\u{C30}\u{C4D} \u{C15}\u{C02}\u{C1F}\u{C2E}\u{C36}\u{C46}\u{C1F}\u{C4D}\u{C1F}\u{C3F}"),
+        ("m\u{101}dhav de\u{15B}e\u{1E6D}\u{1E6D}i", "\u{C2E}\u{C3E}\u{C27}\u{C35}\u{C4D} \u{C26}\u{C46}\u{C36}\u{C46}\u{C1F}\u{C4D}\u{C1F}\u{C3F}")] { expect(latinToTelugu, latin, telugu); expect(teluguToLatin, telugu, latin) }
+    }
+
+    @Test func TestSanskritLatinRT() throws {
+        let (latinToDev, devToLatin) = (try id("Latin-Devanagari"), try id("Devanagari-Latin"))
+        for (latin, devanagari) in [
+        ("rmk\u{1E63}\u{113}t", "\u{930}\u{94D}\u{92E}\u{94D}\u{915}\u{94D}\u{937}\u{947}\u{924}\u{94D}"),
+        ("\u{15B}r\u{12B}mad", "\u{936}\u{94D}\u{930}\u{940}\u{92E}\u{926}\u{94D}"),
+        ("bhagavadg\u{12B}t\u{101}", "\u{92D}\u{917}\u{935}\u{926}\u{94D}\u{917}\u{940}\u{924}\u{93E}"),
+        ("adhy\u{101}ya", "\u{905}\u{927}\u{94D}\u{92F}\u{93E}\u{92F}"),
+        ("arjuna", "\u{905}\u{930}\u{94D}\u{91C}\u{941}\u{928}"),
+        ("vi\u{1E63}\u{101}da", "\u{935}\u{93F}\u{937}\u{93E}\u{926}"),
+        ("y\u{14D}ga", "\u{92F}\u{94B}\u{917}"),
+        ("dhr\u{325}tar\u{101}\u{1E63}\u{1E6D}ra", "\u{927}\u{943}\u{924}\u{930}\u{93E}\u{937}\u{94D}\u{91F}\u{94D}\u{930}"),
+        ("uv\u{101}cr\u{325}", "\u{909}\u{935}\u{93E}\u{91A}\u{943}"),
+        ("dharmak\u{1E63}\u{113}tr\u{113}", "\u{927}\u{930}\u{94D}\u{92E}\u{915}\u{94D}\u{937}\u{947}\u{924}\u{94D}\u{930}\u{947}"),
+        ("kuruk\u{1E63}\u{113}tr\u{113}", "\u{915}\u{941}\u{930}\u{941}\u{915}\u{94D}\u{937}\u{947}\u{924}\u{94D}\u{930}\u{947}"),
+        ("samav\u{113}t\u{101}", "\u{938}\u{92E}\u{935}\u{947}\u{924}\u{93E}"),
+        ("yuyutsava\u{1E25}", "\u{92F}\u{941}\u{92F}\u{941}\u{924}\u{94D}\u{938}\u{935}\u{903}"),
+        ("m\u{101}mak\u{101}\u{1E25}", "\u{92E}\u{93E}\u{92E}\u{915}\u{93E}\u{903}"),
+        ("kimakurvata", "\u{915}\u{93F}\u{92E}\u{915}\u{941}\u{930}\u{94D}\u{935}\u{924}"),
+        ("san\u{304}java", "\u{938}\u{902}\u{91C}\u{935}")] { expect(latinToDev, latin, devanagari); expect(devToLatin, devanagari, latin) }
+    }
+
+    @Test func TestCompoundLatinRT() throws {
+        let devToLatinToDev = try id("Devanagari-Latin;Latin-Devanagari"), latinToDevToLatin = try id("Latin-Devanagari;Devanagari-Latin")
+        let latinToTelToLatin = try id("Latin-Telugu;Telugu-Latin")
+        _ = try id("Devanagari-Telugu;Telugu-Devanagari")
+        for (latin, devanagari) in [
+        ("rmk\u{1E63}\u{113}t", "\u{930}\u{94D}\u{92E}\u{94D}\u{915}\u{94D}\u{937}\u{947}\u{924}\u{94D}"),
+        ("\u{15B}r\u{12B}mad", "\u{936}\u{94D}\u{930}\u{940}\u{92E}\u{926}\u{94D}"),
+        ("bhagavadg\u{12B}t\u{101}", "\u{92D}\u{917}\u{935}\u{926}\u{94D}\u{917}\u{940}\u{924}\u{93E}"),
+        ("adhy\u{101}ya", "\u{905}\u{927}\u{94D}\u{92F}\u{93E}\u{92F}"),
+        ("arjuna", "\u{905}\u{930}\u{94D}\u{91C}\u{941}\u{928}"),
+        ("vi\u{1E63}\u{101}da", "\u{935}\u{93F}\u{937}\u{93E}\u{926}"),
+        ("y\u{14D}ga", "\u{92F}\u{94B}\u{917}"),
+        ("dhr\u{325}tar\u{101}\u{1E63}\u{1E6D}ra", "\u{927}\u{943}\u{924}\u{930}\u{93E}\u{937}\u{94D}\u{91F}\u{94D}\u{930}"),
+        ("uv\u{101}cr\u{325}", "\u{909}\u{935}\u{93E}\u{91A}\u{943}"),
+        ("dharmak\u{1E63}\u{113}tr\u{113}", "\u{927}\u{930}\u{94D}\u{92E}\u{915}\u{94D}\u{937}\u{947}\u{924}\u{94D}\u{930}\u{947}"),
+        ("kuruk\u{1E63}\u{113}tr\u{113}", "\u{915}\u{941}\u{930}\u{941}\u{915}\u{94D}\u{937}\u{947}\u{924}\u{94D}\u{930}\u{947}"),
+        ("samav\u{113}t\u{101}", "\u{938}\u{92E}\u{935}\u{947}\u{924}\u{93E}"),
+        ("yuyutsava\u{1E25}", "\u{92F}\u{941}\u{92F}\u{941}\u{924}\u{94D}\u{938}\u{935}\u{903}"),
+        ("m\u{101}mak\u{101}\u{1E25}", "\u{92E}\u{93E}\u{92E}\u{915}\u{93E}\u{903}"),
+        ("kimakurvata", "\u{915}\u{93F}\u{92E}\u{915}\u{941}\u{930}\u{94D}\u{935}\u{924}"),
+        ("san\u{304}java", "\u{938}\u{902}\u{91C}\u{935}")] {
+            expect(devToLatinToDev, devanagari, devanagari)
+            expect(latinToDevToLatin, latin, latin)
+            expect(latinToTelToLatin, latin, latin)
+        }
+    }
+}
