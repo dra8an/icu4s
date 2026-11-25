@@ -4,20 +4,22 @@
 // Only pointers and numbers: a copy is a copy of its bytes (the rule on types in CLAUDE.md).
 
 /// A trie of the values of code points, and its buffer of UTF-16 units.
+@usableFromInline
 package struct CompactTrie: @unchecked Sendable {
-    let base: UnsafeRawPointer
-    let limit: UInt32
-    let topShift: UInt32
-    let dataShift: UInt32
+    // @usableFromInline: read by `forEachRun`, which is emitted into the modules that call it.
+    @usableFromInline let base: UnsafeRawPointer
+    @usableFromInline let limit: UInt32
+    @usableFromInline let topShift: UInt32
+    @usableFromInline let dataShift: UInt32
     /// The data entries have 4 bits, 2 in a byte (a trie of at most 16 values).
-    let nibbles: Bool
+    @usableFromInline let nibbles: Bool
     // Decision 145.
     /// The data entries have 8 bits (a trie of at most 256 values).
-    let eight: Bool
-    let valuesAt: Int
-    let topAt: Int
-    let middleAt: Int
-    let dataAt: Int
+    @usableFromInline let eight: Bool
+    @usableFromInline let valuesAt: Int
+    @usableFromInline let topAt: Int
+    @usableFromInline let middleAt: Int
+    @usableFromInline let dataAt: Int
     let bufferAt: Int
 
     /// The trie in the bytes of a value of the data.
@@ -38,19 +40,82 @@ package struct CompactTrie: @unchecked Sendable {
         precondition(bufferAt + 2 * u32(28) == bytes.count, "the normalization data has an unknown format")
     }
 
-    @inline(__always)
-    private func u16(_ at: Int) -> Int { Int(UInt16(littleEndian: base.loadUnaligned(fromByteOffset: at, as: UInt16.self))) }
+    @_alwaysEmitIntoClient @inline(__always)
+    func u16(_ at: Int) -> Int { Int(UInt16(littleEndian: base.loadUnaligned(fromByteOffset: at, as: UInt16.self))) }
 
-    /// The value of a code point; 0 from `limit` on.
-    @inline(__always)
-    package func value(_ c: UInt32) -> UInt32 {
-        guard c < limit else { return 0 }
+    /// The index into the values of a data entry.
+    @_alwaysEmitIntoClient @inline(__always)
+    func dataIndex(_ entry: Int) -> Int {
+        nibbles ? Int(base.load(fromByteOffset: dataAt + entry / 2, as: UInt8.self) >> UInt8(4 * (entry & 1)) & 15)
+            : eight ? Int(base.load(fromByteOffset: dataAt + entry, as: UInt8.self)) : u16(dataAt + 2 * entry)
+    }
+
+    /// The value at an index of the values.
+    @_alwaysEmitIntoClient @inline(__always)
+    func value(atIndex data: Int) -> UInt32 { UInt32(littleEndian: base.loadUnaligned(fromByteOffset: valuesAt + 4 * data, as: UInt32.self)) }
+
+    /// The first data entry of the block of a code point below `limit`.
+    @_alwaysEmitIntoClient @inline(__always)
+    func blockEntry(_ c: UInt32) -> Int {
         let top = u16(topAt + 2 * Int(c >> topShift))
         let middle = u16(middleAt + 2 * ((top << Int(topShift - dataShift)) + Int((c >> dataShift) & ((1 << (topShift - dataShift)) - 1))))
-        let entry = (middle << Int(dataShift)) + Int(c & ((1 << dataShift) - 1))
-        let data = nibbles ? Int(base.load(fromByteOffset: dataAt + entry / 2, as: UInt8.self) >> UInt8(4 * (entry & 1)) & 15)
-            : eight ? Int(base.load(fromByteOffset: dataAt + entry, as: UInt8.self)) : u16(dataAt + 2 * entry)
-        return UInt32(littleEndian: base.loadUnaligned(fromByteOffset: valuesAt + 4 * data, as: UInt32.self))
+        return middle << Int(dataShift)
+    }
+
+    /// The value of a code point; 0 from `limit` on.
+    @usableFromInline @inline(__always)
+    package func value(_ c: UInt32) -> UInt32 {
+        guard c < limit else { return 0 }
+        return value(atIndex: dataIndex(blockEntry(c) + Int(c & ((1 << dataShift) - 1))))
+    }
+
+    /// The runs of code points of the same value, in order, all of 0...0x10FFFF (ICU4C's ucptrie_getRange): a data block
+    /// whose entries all have one value is one step (a block that repeats the one before is not checked again) (S2, 2026-11-24: a set of a property was
+    /// made by a lookup of every code point, 15 ms).
+    @_alwaysEmitIntoClient
+    package func forEachRun(_ visit: (_ first: UInt32, _ last: UInt32, _ value: UInt32) -> Void) {
+        let blockSize = 1 << Int(dataShift)
+        // The last block seen and its one data index (-1: several): the blocks that repeat (whole planes of one value)
+        // come one after another.
+        var lastEntry = -1, lastKnown = -1
+        var start: UInt32 = 0, current = value(0)
+        func step(_ c: UInt32, _ value: UInt32) {
+            if value != current {
+                visit(start, c - 1, current)
+                (start, current) = (c, value)
+            }
+        }
+        var c: UInt32 = 0
+        while c < limit {
+            if c + UInt32(blockSize) > limit {
+                // A last block that `limit` cuts: the code points from `limit` on have 0.
+                for x in c..<limit { step(x, value(x)) }
+                c = limit
+                break
+            }
+            let entry = blockEntry(c)
+            let known: Int
+            if entry == lastEntry {
+                known = lastKnown
+            } else {
+                let first = dataIndex(entry)
+                var same = true
+                for k in 1..<blockSize where dataIndex(entry + k) != first {
+                    same = false
+                    break
+                }
+                known = same ? first : -1
+                (lastEntry, lastKnown) = (entry, known)
+            }
+            if known >= 0 {
+                step(c, value(atIndex: known))
+            } else {
+                for k in 0..<UInt32(blockSize) { step(c + k, value(atIndex: dataIndex(entry + Int(k)))) }
+            }
+            c += UInt32(blockSize)
+        }
+        if c <= 0x10FFFF { step(c, 0) }
+        visit(start, 0x10FFFF, current)
     }
 
     /// Appends the code points of `count` UTF-16 units of the buffer, from `offset` on.

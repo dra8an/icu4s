@@ -857,11 +857,14 @@ struct PatternParser {
             map = m
             test = { $0 == wanted }
         }
+        // By runs of one value (S2, 2026-11-24: a lookup of every code point, 15 ms for a set).
         var list: [UInt32] = []
         var inside = false
-        for c in UInt32(0)...0x10FFFF where test(map.value(c)) != inside {
-            list.append(c)
-            inside.toggle()
+        map.forEachRun { first, _, value in
+            if test(value) != inside {
+                list.append(first)
+                inside.toggle()
+            }
         }
         if inside { list.append(0x110000) }
         return UnicodeSet(list: list)

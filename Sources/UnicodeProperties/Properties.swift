@@ -179,13 +179,24 @@ public struct CodePointMap: @unchecked Sendable {
             return result
         }
         var result: [ClosedRange<UInt32>] = []
-        var start: UInt32? = nil
-        for c in UInt32(0)...0x110000 {
-            let inside = c <= 0x10FFFF && value(c) == wanted
-            if inside, start == nil { start = c }
-            if !inside, let s = start { result.append(s...(c - 1)); start = nil }
+        forEachRun { first, last, value in
+            guard value == wanted else { return }
+            // Runs of one value are never next to each other, but a run of another value may lie between two of this one.
+            if let previous = result.last, previous.upperBound &+ 1 == first { result[result.count - 1] = previous.lowerBound...last } else { result.append(first...last) }
         }
         return result
+    }
+
+    /// The runs of code points of the same value, in order, over all of 0...0x10FFFF (from the list, or the trie's
+    /// blocks).
+    package func forEachRun(_ visit: (_ first: UInt32, _ last: UInt32, _ value: Int) -> Void) {
+        if let trie {
+            trie.forEachRun { visit($0, $1, Int($2)) }
+            return
+        }
+        for i in 0..<rangeCount {
+            visit(range(i).first, i + 1 < rangeCount ? range(i + 1).first - 1 : 0x10FFFF, range(i).value)
+        }
     }
 }
 

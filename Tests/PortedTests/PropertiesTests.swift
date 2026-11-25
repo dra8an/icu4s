@@ -109,3 +109,26 @@ private let names: PropertyNames = {
         }
     }
 }
+
+/// The runs of a property's values (S2, 2026-11-24: sets of a property are made from them, not from a lookup of every
+/// code point) against the value of each code point, for every enumerated property of the data: in order, covering all
+/// code points, each run of one value, two runs next to each other of different values.
+@Suite struct PropertyRunsTests {
+    @Test func runsAreTheValuesOfEachCodePoint() {
+        var wrong: [String] = []
+        for row in Registry.propertyKinds where row.type == "int" {
+            let m = map(row.kind)
+            var next: UInt32 = 0, previous: Int? = nil
+            m.forEachRun { first, last, value in
+                if first != next || last < first || value == previous { wrong.append("\(row.kind): run \(first)...\(last)") }
+                for c in first...last where m.value(c) != value {
+                    wrong.append("\(row.kind): U+\(String(c, radix: 16)) \(m.value(c)) in a run of \(value)")
+                    break
+                }
+                (next, previous) = (last &+ 1, value)
+            }
+            if next != 0x110000 { wrong.append("\(row.kind): the runs end at \(next)") }
+        }
+        #expect(wrong.isEmpty, "\(wrong.prefix(5))")
+    }
+}
