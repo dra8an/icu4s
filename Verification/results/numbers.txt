@@ -19,6 +19,22 @@ compared: 882000 (locales: 1000). The same: 881940. Different: 60
     locales with a difference: 1. ky-TR 60
     by style: -2.5 4, 0.001 4, 0.25 4, 0.5 4, 1.5 4, 1000000.01 4, 100000000 3, 1000000000 3, 1000000000000 3, 10000000000000000 3, 1000000000000000000 3, 100000000000000000000 3, 12.3456789 4, 1234.567 4, 123456789 3, 3.14159 4, 999999999999 3
 
+== range monkey: the first 120 skeletons of the number monkey × 4 collapses × 4 identity fallbacks × 60 random pairs (Verification/range_monkey_pairs.py), en de ar hi ja fr (known: 384 lines of ICU4C's approximate digits of a scaled double, known-differences.md) ==
+compared: 691200 (locales: 6). The same: 690816. Different: 384
+    locales with a difference: 6. ar 64, de 64, en 64, fr 64, hi 64, ja 64
+    by style: all 96, auto 96, none 96, unit 96
+
+== number value monkey: 300 random decimal numbers (Verification/number_monkey_values.py: up to 30 digits, exponents -30 to 30, halves, near powers of ten) × 64 skeletons, en de ar hi ja fr ==
+compared: 113400 (locales: 6). The same: 113400. Different: 0
+
+== currency monkey: 930 skeletons (Verification/currency_monkey_skeletons.py: every currency of CLDR and 4 unknown codes, 3 random widths each, cash, compact, accounting) × 5 numbers, every 5th identifier (known: the identifiers of decision 93; the escudo with its name in pt-CV and pt-MO, known-differences.md) ==
+compared: 930000 (locales: 200). The same: 928537. Different: 1463
+    locales with a difference: 3. ku-GE 1453, pt-CV 5, pt-MO 5
+
+== unit monkey: 1500 random unit skeletons (Verification/units_monkey_skeletons.py: prefixes, powers, products, per, mixed) × 7 numbers, en de ar hi ja fr (known: unit/generic, 84 lines) ==
+compared: 63000 (locales: 6). The same: 62916. Different: 84
+    locales with a difference: 6. ar 14, de 14, en 14, fr 14, hi 14, ja 14
+
 == number monkey: 1000 random skeletons (Verification/number_monkey_skeletons.py) × 15 numbers, en de ar hi ja fr ==
 compared: 90000 (locales: 6). The same: 90000. Different: 0
 
@@ -51,3 +67,5 @@ compared: 1676 (locales: 1676). The same: 1676. Different: 0
 
 == plural rules: the category of 255 numbers, cardinal and ordinal ==
 compared: 510000 (locales: 1000). The same: 510000. Different: 0
+== plural monkey: 600 random decimal numbers (Verification/plural_monkey_numbers.py), cardinal and ordinal, every identifier ==
+compared: 1200000 (locales: 1000). The same: 1200000. Different: 0

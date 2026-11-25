@@ -269,6 +269,9 @@ package final class NumberWriter: Sendable {
 
     /// The set "not a symbol and not a separator" of CLDR's rule for the space after a currency.
     static func isNoSymbolOrSpace(_ scalar: Unicode.Scalar) -> Bool {
+        // The currency signs of ICU4C 80's Unicode data that the standard library's older tables do not have yet (the
+        // rufiyaa, UAE dirham and Omani rial signs, in CLDR's symbols); found 2026-11-25 by the currency monkey.
+        if (0x20C2...0x20C4).contains(scalar.value) { return false }
         switch scalar.properties.generalCategory {
         case .mathSymbol, .currencySymbol, .modifierSymbol, .otherSymbol, .spaceSeparator, .lineSeparator, .paragraphSeparator: return false
         default: return true

@@ -483,6 +483,13 @@ printf "en\nde\nar\nhi\nja\nfr\n" | $VERIFY numbers Verification/number-monkey-v
 printf "en\nde\nar\nhi\nja\nfr\n" | icu $W/icu_numbers Verification/number-monkey-value-skeletons.txt Verification/number-monkey-values.txt > $W/number-values-icu.txt
 python3 -I -B Verification/compare_lines.py $W/number-values-swift.txt $W/number-values-icu.txt --show 10 | cut -c1-300
 echo
+echo "== currency monkey: $(wc -l < Verification/currency-monkey-skeletons.txt | tr -d ' ') skeletons (Verification/currency_monkey_skeletons.py: every currency of CLDR and 4 unknown codes, 3 random widths each, cash, compact, accounting) × $(wc -l < Verification/currency-monkey-numbers.txt | tr -d ' ') numbers, every 5th identifier (known: the identifiers of decision 93; the escudo with its name in pt-CV and pt-MO, known-differences.md) =="
+python3 -I -B Verification/currency_monkey_skeletons.py work/cldr/common/main/en.xml > Verification/currency-monkey-skeletons.txt
+awk 'NR%5==2' $W/locales.txt > $W/currency-monkey-locales.txt
+$VERIFY numbers Verification/currency-monkey-skeletons.txt Verification/currency-monkey-numbers.txt < $W/currency-monkey-locales.txt > $W/currency-monkey-swift.txt
+icu $W/icu_numbers Verification/currency-monkey-skeletons.txt Verification/currency-monkey-numbers.txt < $W/currency-monkey-locales.txt > $W/currency-monkey-icu.txt
+python3 -I -B Verification/compare_lines.py $W/currency-monkey-swift.txt $W/currency-monkey-icu.txt | head -2 | cut -c1-300
+echo
 echo "== unit monkey: $(wc -l < Verification/units-monkey-skeletons.txt | tr -d ' ') random unit skeletons (Verification/units_monkey_skeletons.py: prefixes, powers, products, per, mixed) × $(wc -l < Verification/units-monkey-numbers.txt | tr -d ' ') numbers, en de ar hi ja fr (known: unit/generic, 84 lines) =="
 python3 -I -B Verification/units_monkey_skeletons.py work/cldr/common/main/en.xml 1500 > Verification/units-monkey-skeletons.txt
 printf "en\nde\nar\nhi\nja\nfr\n" | $VERIFY numbers Verification/units-monkey-skeletons.txt Verification/units-monkey-numbers.txt > $W/units-monkey-swift.txt

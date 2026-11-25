@@ -1,0 +1,930 @@
+currency/ADP precision-currency-cash
+currency/ADP unit-width-short
+currency/ADP unit-width-full-name precision-integer
+currency/AED unit-width-short
+currency/AED unit-width-formal compact-short
+currency/AED unit-width-full-name .000
+currency/AFA compact-short
+currency/AFA unit-width-variant
+currency/AFA unit-width-iso-code
+currency/AFN unit-width-iso-code
+currency/AFN unit-width-formal
+currency/AFN unit-width-variant precision-currency-cash
+currency/ALK unit-width-iso-code sign-accounting
+currency/ALK unit-width-full-name precision-currency-cash
+currency/ALK unit-width-formal sign-accounting
+currency/ALL unit-width-formal sign-accounting
+currency/ALL unit-width-hidden
+currency/ALL unit-width-short sign-accounting
+currency/AMD unit-width-hidden
+currency/AMD unit-width-full-name .000
+currency/AMD unit-width-variant
+currency/ANG unit-width-full-name precision-currency-cash
+currency/ANG unit-width-hidden .000
+currency/ANG unit-width-variant
+currency/AOA unit-width-full-name
+currency/AOA unit-width-short
+currency/AOA unit-width-hidden
+currency/AOK unit-width-variant
+currency/AOK unit-width-formal sign-accounting
+currency/AOK unit-width-iso-code .000
+currency/AON unit-width-full-name compact-short
+currency/AON unit-width-hidden
+currency/AON unit-width-iso-code
+currency/AOR unit-width-short
+currency/AOR compact-short
+currency/AOR unit-width-hidden sign-accounting
+currency/ARA unit-width-iso-code precision-integer
+currency/ARA unit-width-variant
+currency/ARA unit-width-full-name precision-currency-cash
+currency/ARL unit-width-full-name .000
+currency/ARL unit-width-short .000
+currency/ARL unit-width-hidden
+currency/ARM
+currency/ARM unit-width-variant
+currency/ARM unit-width-iso-code precision-currency-cash
+currency/ARP unit-width-hidden sign-accounting
+currency/ARP unit-width-short
+currency/ARP unit-width-iso-code
+currency/ARS unit-width-variant precision-currency-cash
+currency/ARS unit-width-formal precision-currency-cash
+currency/ARS unit-width-iso-code precision-currency-cash
+currency/ATS
+currency/ATS unit-width-short
+currency/ATS unit-width-iso-code
+currency/AUD .000
+currency/AUD unit-width-iso-code
+currency/AUD unit-width-full-name
+currency/AWG precision-currency-cash
+currency/AWG unit-width-formal compact-short
+currency/AWG unit-width-short sign-accounting
+currency/AZM unit-width-formal
+currency/AZM unit-width-short precision-currency-cash
+currency/AZM .000
+currency/AZN unit-width-variant precision-currency-cash
+currency/AZN unit-width-formal sign-accounting
+currency/AZN unit-width-narrow precision-integer
+currency/BAD unit-width-variant .000
+currency/BAD unit-width-formal .000
+currency/BAD unit-width-full-name precision-integer
+currency/BAM unit-width-hidden
+currency/BAM unit-width-short
+currency/BAM unit-width-iso-code sign-accounting
+currency/BAN unit-width-narrow sign-accounting
+currency/BAN
+currency/BAN unit-width-formal precision-integer
+currency/BBD unit-width-hidden precision-integer
+currency/BBD unit-width-iso-code
+currency/BBD unit-width-narrow precision-integer
+currency/BDT unit-width-iso-code
+currency/BDT unit-width-short precision-currency-cash
+currency/BDT unit-width-formal
+currency/BEC unit-width-hidden
+currency/BEC unit-width-short precision-integer
+currency/BEC unit-width-variant precision-currency-cash
+currency/BEF unit-width-hidden precision-integer
+currency/BEF unit-width-variant sign-accounting
+currency/BEF unit-width-full-name .000
+currency/BEL unit-width-full-name sign-accounting
+currency/BEL unit-width-short .000
+currency/BEL
+currency/BGL unit-width-narrow
+currency/BGL unit-width-iso-code compact-short
+currency/BGL unit-width-formal .000
+currency/BGM unit-width-iso-code precision-integer
+currency/BGM unit-width-variant
+currency/BGM
+currency/BGN .000
+currency/BGN unit-width-iso-code sign-accounting
+currency/BGN unit-width-short sign-accounting
+currency/BGO
+currency/BGO unit-width-iso-code sign-accounting
+currency/BGO unit-width-variant sign-accounting
+currency/BHD unit-width-full-name
+currency/BHD unit-width-short precision-currency-cash
+currency/BHD unit-width-hidden precision-integer
+currency/BIF unit-width-narrow
+currency/BIF unit-width-iso-code
+currency/BIF unit-width-full-name .000
+currency/BMD unit-width-hidden
+currency/BMD unit-width-narrow
+currency/BMD unit-width-full-name precision-currency-cash
+currency/BND unit-width-full-name
+currency/BND unit-width-short
+currency/BND unit-width-narrow precision-currency-cash
+currency/BOB unit-width-formal
+currency/BOB unit-width-full-name compact-short
+currency/BOB unit-width-short precision-integer
+currency/BOL unit-width-hidden precision-currency-cash
+currency/BOL unit-width-formal
+currency/BOL unit-width-short compact-short
+currency/BOP unit-width-formal precision-integer
+currency/BOP unit-width-iso-code
+currency/BOP unit-width-short
+currency/BOV unit-width-narrow precision-currency-cash
+currency/BOV
+currency/BOV unit-width-short precision-currency-cash
+currency/BRB unit-width-formal compact-short
+currency/BRB
+currency/BRB unit-width-hidden compact-short
+currency/BRC unit-width-full-name sign-accounting
+currency/BRC unit-width-hidden
+currency/BRC unit-width-variant
+currency/BRE sign-accounting
+currency/BRE unit-width-short
+currency/BRE unit-width-hidden
+currency/BRL unit-width-formal precision-integer
+currency/BRL precision-currency-cash
+currency/BRL unit-width-iso-code sign-accounting
+currency/BRN unit-width-hidden precision-currency-cash
+currency/BRN unit-width-narrow precision-integer
+currency/BRN unit-width-formal
+currency/BRR unit-width-hidden precision-integer
+currency/BRR unit-width-narrow sign-accounting
+currency/BRR sign-accounting
+currency/BRZ unit-width-short
+currency/BRZ .000
+currency/BRZ unit-width-full-name compact-short
+currency/BSD compact-short
+currency/BSD unit-width-short
+currency/BSD unit-width-formal .000
+currency/BTN unit-width-full-name precision-currency-cash
+currency/BTN unit-width-formal
+currency/BTN unit-width-variant .000
+currency/BUK unit-width-variant .000
+currency/BUK unit-width-hidden compact-short
+currency/BUK unit-width-formal precision-currency-cash
+currency/BWP unit-width-variant .000
+currency/BWP unit-width-short
+currency/BWP unit-width-formal
+currency/BYB unit-width-iso-code .000
+currency/BYB unit-width-short compact-short
+currency/BYB .000
+currency/BYN unit-width-iso-code
+currency/BYN unit-width-variant sign-accounting
+currency/BYN unit-width-short precision-integer
+currency/BYR unit-width-iso-code
+currency/BYR unit-width-hidden .000
+currency/BYR unit-width-full-name
+currency/BZD unit-width-formal
+currency/BZD unit-width-hidden sign-accounting
+currency/BZD unit-width-variant precision-integer
+currency/CAD unit-width-short sign-accounting
+currency/CAD unit-width-hidden
+currency/CAD unit-width-formal precision-currency-cash
+currency/CDF unit-width-narrow precision-integer
+currency/CDF unit-width-formal compact-short
+currency/CDF unit-width-variant precision-integer
+currency/CHE unit-width-variant .000
+currency/CHE unit-width-full-name sign-accounting
+currency/CHE unit-width-short precision-currency-cash
+currency/CHF unit-width-variant
+currency/CHF unit-width-iso-code
+currency/CHF unit-width-short sign-accounting
+currency/CHW unit-width-iso-code precision-currency-cash
+currency/CHW precision-currency-cash
+currency/CHW unit-width-short compact-short
+currency/CLE unit-width-hidden
+currency/CLE
+currency/CLE unit-width-short compact-short
+currency/CLF unit-width-full-name precision-integer
+currency/CLF unit-width-variant .000
+currency/CLF unit-width-narrow sign-accounting
+currency/CLP
+currency/CLP unit-width-hidden
+currency/CLP unit-width-formal compact-short
+currency/CNH unit-width-iso-code precision-integer
+currency/CNH unit-width-narrow
+currency/CNH unit-width-hidden compact-short
+currency/CNY unit-width-short compact-short
+currency/CNY unit-width-iso-code .000
+currency/CNY unit-width-narrow precision-integer
+currency/COP unit-width-formal precision-currency-cash
+currency/COP unit-width-variant precision-integer
+currency/COP unit-width-iso-code precision-integer
+currency/COU unit-width-narrow sign-accounting
+currency/COU
+currency/COU unit-width-short sign-accounting
+currency/CRC unit-width-full-name
+currency/CRC unit-width-hidden
+currency/CRC unit-width-narrow
+currency/CSD unit-width-variant
+currency/CSD precision-currency-cash
+currency/CSD unit-width-hidden
+currency/CSK unit-width-formal compact-short
+currency/CSK unit-width-variant .000
+currency/CSK unit-width-full-name .000
+currency/CUC unit-width-iso-code
+currency/CUC unit-width-formal
+currency/CUC unit-width-narrow precision-integer
+currency/CUP unit-width-formal
+currency/CUP unit-width-hidden precision-integer
+currency/CUP unit-width-narrow
+currency/CVE unit-width-hidden precision-integer
+currency/CVE unit-width-full-name
+currency/CVE compact-short
+currency/CYP unit-width-variant .000
+currency/CYP sign-accounting
+currency/CYP unit-width-short compact-short
+currency/CZK unit-width-formal
+currency/CZK unit-width-narrow compact-short
+currency/CZK unit-width-variant
+currency/DDM precision-integer
+currency/DDM unit-width-variant
+currency/DDM unit-width-formal
+currency/DEM unit-width-variant .000
+currency/DEM unit-width-hidden .000
+currency/DEM unit-width-narrow sign-accounting
+currency/DJF unit-width-iso-code
+currency/DJF unit-width-hidden compact-short
+currency/DJF unit-width-short sign-accounting
+currency/DKK unit-width-hidden compact-short
+currency/DKK compact-short
+currency/DKK unit-width-narrow sign-accounting
+currency/DOP unit-width-iso-code
+currency/DOP precision-integer
+currency/DOP unit-width-formal precision-currency-cash
+currency/DZD unit-width-variant
+currency/DZD unit-width-short sign-accounting
+currency/DZD unit-width-iso-code .000
+currency/ECS unit-width-iso-code precision-currency-cash
+currency/ECS
+currency/ECS unit-width-narrow
+currency/ECV unit-width-hidden
+currency/ECV unit-width-full-name
+currency/ECV precision-currency-cash
+currency/EEK unit-width-hidden
+currency/EEK sign-accounting
+currency/EEK unit-width-formal .000
+currency/EGP unit-width-formal
+currency/EGP unit-width-iso-code
+currency/EGP unit-width-variant
+currency/ERN unit-width-narrow compact-short
+currency/ERN unit-width-full-name
+currency/ERN unit-width-iso-code
+currency/ESA .000
+currency/ESA unit-width-iso-code compact-short
+currency/ESA unit-width-full-name
+currency/ESB unit-width-iso-code precision-currency-cash
+currency/ESB unit-width-narrow precision-integer
+currency/ESB unit-width-short
+currency/ESP
+currency/ESP unit-width-full-name .000
+currency/ESP unit-width-formal compact-short
+currency/ETB unit-width-full-name precision-currency-cash
+currency/ETB unit-width-hidden precision-integer
+currency/ETB sign-accounting
+currency/EUR unit-width-iso-code precision-currency-cash
+currency/EUR unit-width-short
+currency/EUR precision-integer
+currency/FIM unit-width-iso-code .000
+currency/FIM precision-integer
+currency/FIM unit-width-narrow
+currency/FJD unit-width-iso-code
+currency/FJD unit-width-short compact-short
+currency/FJD unit-width-narrow precision-integer
+currency/FKP unit-width-variant
+currency/FKP unit-width-formal
+currency/FKP unit-width-narrow precision-integer
+currency/FRF unit-width-full-name
+currency/FRF unit-width-short
+currency/FRF unit-width-variant precision-currency-cash
+currency/GBP unit-width-iso-code precision-integer
+currency/GBP unit-width-formal sign-accounting
+currency/GBP unit-width-full-name .000
+currency/GEK unit-width-narrow precision-currency-cash
+currency/GEK unit-width-variant
+currency/GEK unit-width-formal .000
+currency/GEL unit-width-hidden sign-accounting
+currency/GEL precision-integer
+currency/GEL unit-width-short
+currency/GHC unit-width-short sign-accounting
+currency/GHC unit-width-variant
+currency/GHC unit-width-formal
+currency/GHS
+currency/GHS unit-width-formal precision-currency-cash
+currency/GHS unit-width-narrow
+currency/GIP unit-width-hidden .000
+currency/GIP unit-width-narrow precision-currency-cash
+currency/GIP unit-width-short
+currency/GMD unit-width-iso-code
+currency/GMD unit-width-full-name precision-currency-cash
+currency/GMD unit-width-variant compact-short
+currency/GNF unit-width-narrow sign-accounting
+currency/GNF unit-width-hidden precision-integer
+currency/GNF unit-width-iso-code compact-short
+currency/GNS unit-width-formal
+currency/GNS unit-width-short
+currency/GNS unit-width-narrow precision-integer
+currency/GQE unit-width-short precision-currency-cash
+currency/GQE
+currency/GQE unit-width-hidden compact-short
+currency/GRD unit-width-hidden .000
+currency/GRD unit-width-short
+currency/GRD compact-short
+currency/GTQ precision-currency-cash
+currency/GTQ unit-width-narrow
+currency/GTQ unit-width-variant
+currency/GWE unit-width-formal sign-accounting
+currency/GWE precision-integer
+currency/GWE unit-width-full-name
+currency/GWP unit-width-hidden sign-accounting
+currency/GWP unit-width-iso-code .000
+currency/GWP unit-width-variant .000
+currency/GYD unit-width-narrow
+currency/GYD unit-width-formal
+currency/GYD unit-width-variant precision-integer
+currency/HKD unit-width-variant sign-accounting
+currency/HKD unit-width-hidden precision-currency-cash
+currency/HKD unit-width-full-name compact-short
+currency/HNL unit-width-narrow precision-integer
+currency/HNL unit-width-iso-code
+currency/HNL unit-width-formal compact-short
+currency/HRD unit-width-formal sign-accounting
+currency/HRD unit-width-full-name
+currency/HRD unit-width-hidden precision-integer
+currency/HRK unit-width-iso-code
+currency/HRK sign-accounting
+currency/HRK unit-width-formal precision-currency-cash
+currency/HTG unit-width-narrow precision-currency-cash
+currency/HTG unit-width-formal compact-short
+currency/HTG unit-width-variant compact-short
+currency/HUF
+currency/HUF unit-width-full-name
+currency/HUF unit-width-short compact-short
+currency/IDR unit-width-hidden sign-accounting
+currency/IDR unit-width-short precision-currency-cash
+currency/IDR unit-width-formal precision-currency-cash
+currency/IEP unit-width-full-name
+currency/IEP unit-width-hidden
+currency/IEP unit-width-variant precision-currency-cash
+currency/ILP unit-width-variant
+currency/ILP
+currency/ILP unit-width-formal compact-short
+currency/ILR unit-width-variant
+currency/ILR unit-width-short precision-currency-cash
+currency/ILR unit-width-hidden .000
+currency/ILS unit-width-short precision-currency-cash
+currency/ILS unit-width-variant
+currency/ILS unit-width-hidden
+currency/INR unit-width-short
+currency/INR unit-width-full-name precision-integer
+currency/INR unit-width-formal .000
+currency/IQD unit-width-iso-code sign-accounting
+currency/IQD unit-width-formal
+currency/IQD unit-width-hidden precision-integer
+currency/IRR unit-width-narrow
+currency/IRR unit-width-hidden
+currency/IRR unit-width-iso-code
+currency/ISJ unit-width-variant
+currency/ISJ unit-width-short sign-accounting
+currency/ISJ unit-width-narrow compact-short
+currency/ISK unit-width-variant sign-accounting
+currency/ISK unit-width-narrow .000
+currency/ISK unit-width-hidden precision-integer
+currency/ITL unit-width-hidden
+currency/ITL unit-width-formal sign-accounting
+currency/ITL unit-width-iso-code precision-integer
+currency/JMD unit-width-full-name sign-accounting
+currency/JMD unit-width-iso-code
+currency/JMD unit-width-formal precision-currency-cash
+currency/JOD unit-width-full-name
+currency/JOD unit-width-hidden precision-currency-cash
+currency/JOD unit-width-iso-code
+currency/JPY unit-width-narrow
+currency/JPY unit-width-short
+currency/JPY
+currency/KES precision-integer
+currency/KES unit-width-iso-code precision-currency-cash
+currency/KES unit-width-full-name precision-integer
+currency/KGS unit-width-narrow
+currency/KGS
+currency/KGS unit-width-full-name precision-integer
+currency/KHR unit-width-full-name precision-integer
+currency/KHR unit-width-variant
+currency/KHR precision-currency-cash
+currency/KMF unit-width-short
+currency/KMF unit-width-narrow precision-integer
+currency/KMF unit-width-formal precision-currency-cash
+currency/KPW .000
+currency/KPW unit-width-short .000
+currency/KPW unit-width-variant
+currency/KRH unit-width-iso-code .000
+currency/KRH compact-short
+currency/KRH unit-width-hidden sign-accounting
+currency/KRO unit-width-hidden
+currency/KRO unit-width-variant
+currency/KRO unit-width-formal precision-currency-cash
+currency/KRW unit-width-full-name .000
+currency/KRW unit-width-variant
+currency/KRW unit-width-hidden compact-short
+currency/KWD unit-width-narrow
+currency/KWD
+currency/KWD unit-width-iso-code precision-currency-cash
+currency/KYD unit-width-formal
+currency/KYD unit-width-short
+currency/KYD unit-width-variant compact-short
+currency/KZT unit-width-formal precision-integer
+currency/KZT .000
+currency/KZT unit-width-hidden
+currency/LAK
+currency/LAK unit-width-formal
+currency/LAK unit-width-short sign-accounting
+currency/LBP unit-width-hidden sign-accounting
+currency/LBP unit-width-narrow
+currency/LBP unit-width-short compact-short
+currency/LKR unit-width-variant sign-accounting
+currency/LKR unit-width-narrow
+currency/LKR unit-width-formal
+currency/LRD unit-width-hidden sign-accounting
+currency/LRD unit-width-iso-code
+currency/LRD unit-width-variant compact-short
+currency/LSL unit-width-iso-code precision-currency-cash
+currency/LSL unit-width-full-name sign-accounting
+currency/LSL precision-currency-cash
+currency/LTL unit-width-hidden precision-integer
+currency/LTL unit-width-formal
+currency/LTL
+currency/LTT unit-width-short compact-short
+currency/LTT unit-width-narrow
+currency/LTT unit-width-hidden sign-accounting
+currency/LUC unit-width-hidden precision-integer
+currency/LUC unit-width-short
+currency/LUC unit-width-variant
+currency/LUF unit-width-iso-code .000
+currency/LUF unit-width-variant
+currency/LUF precision-currency-cash
+currency/LUL unit-width-iso-code .000
+currency/LUL unit-width-narrow compact-short
+currency/LUL unit-width-short .000
+currency/LVL unit-width-variant compact-short
+currency/LVL unit-width-hidden precision-currency-cash
+currency/LVL unit-width-iso-code precision-currency-cash
+currency/LVR unit-width-short precision-currency-cash
+currency/LVR unit-width-hidden
+currency/LVR unit-width-formal
+currency/LYD unit-width-hidden
+currency/LYD unit-width-full-name precision-currency-cash
+currency/LYD precision-integer
+currency/MAD unit-width-narrow precision-integer
+currency/MAD unit-width-short precision-integer
+currency/MAD unit-width-hidden .000
+currency/MAF unit-width-narrow precision-currency-cash
+currency/MAF unit-width-variant precision-integer
+currency/MAF .000
+currency/MCF unit-width-narrow sign-accounting
+currency/MCF unit-width-variant
+currency/MCF unit-width-full-name precision-currency-cash
+currency/MDC unit-width-full-name
+currency/MDC unit-width-narrow precision-currency-cash
+currency/MDC unit-width-short .000
+currency/MDL unit-width-iso-code compact-short
+currency/MDL unit-width-full-name compact-short
+currency/MDL
+currency/MGA
+currency/MGA unit-width-variant .000
+currency/MGA unit-width-narrow
+currency/MGF unit-width-short precision-currency-cash
+currency/MGF unit-width-formal sign-accounting
+currency/MGF unit-width-hidden
+currency/MKD unit-width-short
+currency/MKD unit-width-variant
+currency/MKD precision-integer
+currency/MKN unit-width-narrow
+currency/MKN unit-width-hidden
+currency/MKN unit-width-short sign-accounting
+currency/MLF unit-width-iso-code precision-integer
+currency/MLF unit-width-formal
+currency/MLF unit-width-hidden precision-currency-cash
+currency/MMK unit-width-hidden
+currency/MMK unit-width-narrow
+currency/MMK unit-width-short compact-short
+currency/MNT unit-width-full-name .000
+currency/MNT unit-width-variant precision-currency-cash
+currency/MNT unit-width-formal
+currency/MOP unit-width-full-name
+currency/MOP unit-width-hidden sign-accounting
+currency/MOP unit-width-variant .000
+currency/MRO unit-width-hidden compact-short
+currency/MRO unit-width-full-name precision-integer
+currency/MRO unit-width-short compact-short
+currency/MRU unit-width-iso-code precision-integer
+currency/MRU unit-width-variant
+currency/MRU unit-width-formal sign-accounting
+currency/MTL unit-width-full-name
+currency/MTL unit-width-hidden compact-short
+currency/MTL precision-currency-cash
+currency/MTP precision-currency-cash
+currency/MTP unit-width-full-name sign-accounting
+currency/MTP unit-width-iso-code sign-accounting
+currency/MUR unit-width-iso-code .000
+currency/MUR unit-width-narrow
+currency/MUR unit-width-variant .000
+currency/MVP unit-width-hidden precision-currency-cash
+currency/MVP unit-width-full-name
+currency/MVP unit-width-narrow sign-accounting
+currency/MVR unit-width-full-name compact-short
+currency/MVR unit-width-hidden
+currency/MVR unit-width-iso-code
+currency/MWK sign-accounting
+currency/MWK unit-width-short precision-integer
+currency/MWK unit-width-hidden
+currency/MXN precision-integer
+currency/MXN unit-width-iso-code precision-currency-cash
+currency/MXN unit-width-formal precision-currency-cash
+currency/MXP unit-width-narrow compact-short
+currency/MXP precision-currency-cash
+currency/MXP unit-width-iso-code compact-short
+currency/MXV unit-width-full-name .000
+currency/MXV unit-width-short
+currency/MXV unit-width-formal
+currency/MYR unit-width-iso-code
+currency/MYR
+currency/MYR unit-width-narrow precision-currency-cash
+currency/MZE unit-width-variant precision-integer
+currency/MZE unit-width-iso-code
+currency/MZE unit-width-full-name
+currency/MZM sign-accounting
+currency/MZM unit-width-hidden precision-currency-cash
+currency/MZM unit-width-iso-code precision-integer
+currency/MZN precision-currency-cash
+currency/MZN unit-width-formal sign-accounting
+currency/MZN unit-width-iso-code
+currency/NAD unit-width-short .000
+currency/NAD unit-width-variant sign-accounting
+currency/NAD unit-width-formal
+currency/NGN unit-width-narrow sign-accounting
+currency/NGN unit-width-full-name
+currency/NGN unit-width-hidden
+currency/NIC
+currency/NIC unit-width-short
+currency/NIC unit-width-iso-code
+currency/NIO
+currency/NIO unit-width-hidden precision-currency-cash
+currency/NIO unit-width-iso-code precision-currency-cash
+currency/NLG unit-width-full-name
+currency/NLG unit-width-hidden sign-accounting
+currency/NLG unit-width-short .000
+currency/NOK unit-width-short .000
+currency/NOK unit-width-iso-code precision-integer
+currency/NOK unit-width-full-name
+currency/NPR unit-width-formal
+currency/NPR unit-width-narrow
+currency/NPR unit-width-iso-code
+currency/NZD unit-width-hidden
+currency/NZD precision-integer
+currency/NZD unit-width-variant precision-integer
+currency/OMR unit-width-formal
+currency/OMR unit-width-variant
+currency/OMR unit-width-iso-code compact-short
+currency/PAB unit-width-narrow
+currency/PAB unit-width-short compact-short
+currency/PAB unit-width-full-name precision-integer
+currency/PEI unit-width-hidden
+currency/PEI unit-width-variant precision-integer
+currency/PEI unit-width-iso-code
+currency/PEN unit-width-short precision-currency-cash
+currency/PEN .000
+currency/PEN unit-width-variant precision-integer
+currency/PES unit-width-formal
+currency/PES unit-width-narrow
+currency/PES unit-width-iso-code compact-short
+currency/PGK unit-width-full-name
+currency/PGK unit-width-variant
+currency/PGK unit-width-iso-code sign-accounting
+currency/PHP unit-width-formal precision-currency-cash
+currency/PHP unit-width-short sign-accounting
+currency/PHP unit-width-iso-code
+currency/PKR unit-width-variant sign-accounting
+currency/PKR unit-width-narrow
+currency/PKR unit-width-full-name sign-accounting
+currency/PLN unit-width-full-name .000
+currency/PLN unit-width-iso-code
+currency/PLN unit-width-formal .000
+currency/PLZ unit-width-narrow
+currency/PLZ unit-width-variant
+currency/PLZ unit-width-short sign-accounting
+currency/PTE unit-width-iso-code
+currency/PTE unit-width-variant
+currency/PTE unit-width-full-name
+currency/PYG precision-currency-cash
+currency/PYG unit-width-variant sign-accounting
+currency/PYG unit-width-full-name sign-accounting
+currency/QAR unit-width-short
+currency/QAR unit-width-iso-code compact-short
+currency/QAR sign-accounting
+currency/RHD unit-width-narrow
+currency/RHD unit-width-variant compact-short
+currency/RHD unit-width-formal compact-short
+currency/ROL unit-width-hidden
+currency/ROL unit-width-narrow precision-currency-cash
+currency/ROL unit-width-short
+currency/RON unit-width-narrow precision-currency-cash
+currency/RON unit-width-variant
+currency/RON unit-width-hidden compact-short
+currency/RSD .000
+currency/RSD unit-width-narrow precision-integer
+currency/RSD unit-width-hidden
+currency/RUB unit-width-hidden compact-short
+currency/RUB compact-short
+currency/RUB unit-width-iso-code precision-currency-cash
+currency/RUR unit-width-hidden
+currency/RUR unit-width-iso-code
+currency/RUR unit-width-narrow
+currency/RWF unit-width-hidden sign-accounting
+currency/RWF unit-width-variant compact-short
+currency/RWF unit-width-full-name precision-currency-cash
+currency/SAR unit-width-iso-code precision-integer
+currency/SAR unit-width-short
+currency/SAR unit-width-formal compact-short
+currency/SBD unit-width-variant
+currency/SBD unit-width-full-name .000
+currency/SBD unit-width-narrow precision-integer
+currency/SCR unit-width-variant precision-integer
+currency/SCR compact-short
+currency/SCR unit-width-iso-code sign-accounting
+currency/SDD unit-width-narrow compact-short
+currency/SDD unit-width-short sign-accounting
+currency/SDD unit-width-variant
+currency/SDG unit-width-full-name
+currency/SDG unit-width-variant sign-accounting
+currency/SDG unit-width-formal precision-integer
+currency/SDP
+currency/SDP unit-width-full-name precision-integer
+currency/SDP unit-width-variant precision-integer
+currency/SEK unit-width-iso-code
+currency/SEK unit-width-short precision-currency-cash
+currency/SEK .000
+currency/SGD unit-width-short precision-integer
+currency/SGD unit-width-variant
+currency/SGD unit-width-hidden
+currency/SHP unit-width-iso-code .000
+currency/SHP unit-width-short precision-integer
+currency/SHP unit-width-full-name precision-currency-cash
+currency/SIT unit-width-short .000
+currency/SIT unit-width-iso-code
+currency/SIT unit-width-narrow compact-short
+currency/SKK unit-width-variant compact-short
+currency/SKK unit-width-hidden
+currency/SKK unit-width-short .000
+currency/SLE unit-width-short sign-accounting
+currency/SLE unit-width-narrow precision-integer
+currency/SLE compact-short
+currency/SLL unit-width-formal compact-short
+currency/SLL unit-width-iso-code precision-currency-cash
+currency/SLL unit-width-hidden precision-currency-cash
+currency/SOS unit-width-formal
+currency/SOS unit-width-narrow .000
+currency/SOS precision-integer
+currency/SRD unit-width-hidden precision-currency-cash
+currency/SRD precision-currency-cash
+currency/SRD unit-width-iso-code precision-integer
+currency/SRG unit-width-formal
+currency/SRG unit-width-hidden sign-accounting
+currency/SRG unit-width-variant .000
+currency/SSP unit-width-narrow compact-short
+currency/SSP unit-width-hidden
+currency/SSP unit-width-formal
+currency/STD unit-width-iso-code
+currency/STD unit-width-variant
+currency/STD unit-width-short precision-integer
+currency/STN unit-width-short
+currency/STN unit-width-narrow compact-short
+currency/STN unit-width-hidden sign-accounting
+currency/SUR unit-width-full-name
+currency/SUR unit-width-short precision-integer
+currency/SUR unit-width-variant compact-short
+currency/SVC unit-width-hidden precision-integer
+currency/SVC unit-width-formal
+currency/SVC unit-width-variant compact-short
+currency/SYP unit-width-full-name compact-short
+currency/SYP unit-width-formal
+currency/SYP unit-width-iso-code .000
+currency/SZL unit-width-formal
+currency/SZL unit-width-variant
+currency/SZL unit-width-short .000
+currency/THB unit-width-short compact-short
+currency/THB unit-width-formal sign-accounting
+currency/THB unit-width-variant precision-currency-cash
+currency/TJR unit-width-hidden precision-integer
+currency/TJR unit-width-formal
+currency/TJR unit-width-narrow precision-currency-cash
+currency/TJS unit-width-hidden
+currency/TJS unit-width-variant .000
+currency/TJS unit-width-iso-code precision-integer
+currency/TMM unit-width-iso-code precision-integer
+currency/TMM unit-width-formal
+currency/TMM unit-width-variant compact-short
+currency/TMT unit-width-short
+currency/TMT unit-width-formal sign-accounting
+currency/TMT unit-width-narrow
+currency/TND unit-width-narrow
+currency/TND unit-width-short sign-accounting
+currency/TND
+currency/TOP unit-width-narrow sign-accounting
+currency/TOP precision-currency-cash
+currency/TOP unit-width-variant precision-integer
+currency/TPE precision-integer
+currency/TPE unit-width-narrow
+currency/TPE unit-width-short .000
+currency/TRL unit-width-hidden
+currency/TRL unit-width-full-name
+currency/TRL
+currency/TRY unit-width-formal precision-currency-cash
+currency/TRY unit-width-variant
+currency/TRY
+currency/TTD unit-width-hidden compact-short
+currency/TTD unit-width-iso-code
+currency/TTD unit-width-narrow precision-currency-cash
+currency/TWD compact-short
+currency/TWD unit-width-hidden sign-accounting
+currency/TWD unit-width-iso-code precision-currency-cash
+currency/TZS unit-width-iso-code precision-currency-cash
+currency/TZS unit-width-narrow
+currency/TZS
+currency/UAH unit-width-variant sign-accounting
+currency/UAH unit-width-iso-code
+currency/UAH precision-integer
+currency/UAK unit-width-narrow precision-integer
+currency/UAK unit-width-hidden compact-short
+currency/UAK unit-width-short
+currency/UGS unit-width-full-name .000
+currency/UGS
+currency/UGS unit-width-variant compact-short
+currency/UGX unit-width-full-name
+currency/UGX unit-width-narrow
+currency/UGX unit-width-short
+currency/USD unit-width-narrow sign-accounting
+currency/USD unit-width-short sign-accounting
+currency/USD unit-width-variant compact-short
+currency/USN unit-width-formal .000
+currency/USN unit-width-full-name sign-accounting
+currency/USN unit-width-narrow compact-short
+currency/USS unit-width-variant .000
+currency/USS unit-width-formal precision-integer
+currency/USS precision-integer
+currency/UYI unit-width-formal
+currency/UYI unit-width-hidden sign-accounting
+currency/UYI unit-width-short
+currency/UYP unit-width-narrow .000
+currency/UYP unit-width-iso-code
+currency/UYP unit-width-short precision-integer
+currency/UYU unit-width-full-name
+currency/UYU unit-width-hidden precision-currency-cash
+currency/UYU unit-width-variant
+currency/UYW unit-width-short .000
+currency/UYW unit-width-full-name
+currency/UYW unit-width-narrow .000
+currency/UZS unit-width-iso-code
+currency/UZS unit-width-full-name
+currency/UZS unit-width-narrow sign-accounting
+currency/VEB unit-width-variant
+currency/VEB
+currency/VEB unit-width-hidden compact-short
+currency/VED unit-width-full-name
+currency/VED unit-width-iso-code
+currency/VED unit-width-narrow
+currency/VEF unit-width-variant .000
+currency/VEF unit-width-short
+currency/VEF unit-width-formal
+currency/VES unit-width-hidden sign-accounting
+currency/VES unit-width-full-name precision-currency-cash
+currency/VES precision-currency-cash
+currency/VND unit-width-iso-code precision-integer
+currency/VND unit-width-hidden
+currency/VND
+currency/VNN unit-width-full-name
+currency/VNN unit-width-variant
+currency/VNN unit-width-formal
+currency/VUV unit-width-short
+currency/VUV
+currency/VUV unit-width-narrow
+currency/WST unit-width-short
+currency/WST unit-width-variant
+currency/WST .000
+currency/XAF unit-width-narrow .000
+currency/XAF unit-width-variant precision-integer
+currency/XAF unit-width-short compact-short
+currency/XAG unit-width-narrow compact-short
+currency/XAG unit-width-iso-code
+currency/XAG unit-width-full-name precision-integer
+currency/XAU unit-width-iso-code .000
+currency/XAU .000
+currency/XAU unit-width-variant sign-accounting
+currency/XBA unit-width-formal
+currency/XBA unit-width-short
+currency/XBA unit-width-variant
+currency/XBB sign-accounting
+currency/XBB unit-width-narrow sign-accounting
+currency/XBB unit-width-hidden precision-currency-cash
+currency/XBC
+currency/XBC unit-width-iso-code precision-currency-cash
+currency/XBC unit-width-full-name
+currency/XBD unit-width-iso-code
+currency/XBD precision-integer
+currency/XBD unit-width-variant
+currency/XCD
+currency/XCD unit-width-hidden sign-accounting
+currency/XCD unit-width-formal precision-currency-cash
+currency/XCG unit-width-narrow sign-accounting
+currency/XCG unit-width-variant .000
+currency/XCG unit-width-iso-code
+currency/XDR unit-width-short
+currency/XDR unit-width-full-name compact-short
+currency/XDR unit-width-formal .000
+currency/XEU unit-width-hidden .000
+currency/XEU unit-width-formal sign-accounting
+currency/XEU unit-width-narrow
+currency/XFO unit-width-iso-code precision-currency-cash
+currency/XFO unit-width-variant
+currency/XFO
+currency/XFU
+currency/XFU unit-width-narrow
+currency/XFU unit-width-formal compact-short
+currency/XOF unit-width-iso-code
+currency/XOF precision-currency-cash
+currency/XOF unit-width-full-name
+currency/XPD unit-width-short
+currency/XPD unit-width-narrow compact-short
+currency/XPD unit-width-full-name
+currency/XPF unit-width-iso-code
+currency/XPF unit-width-short .000
+currency/XPF unit-width-variant
+currency/XPT unit-width-variant compact-short
+currency/XPT unit-width-full-name
+currency/XPT unit-width-hidden .000
+currency/XRE unit-width-iso-code compact-short
+currency/XRE unit-width-variant sign-accounting
+currency/XRE unit-width-narrow compact-short
+currency/XSU unit-width-iso-code compact-short
+currency/XSU unit-width-variant .000
+currency/XSU
+currency/XTS unit-width-full-name precision-currency-cash
+currency/XTS unit-width-iso-code
+currency/XTS unit-width-short
+currency/XUA unit-width-short sign-accounting
+currency/XUA
+currency/XUA unit-width-iso-code
+currency/XXX unit-width-full-name
+currency/XXX unit-width-narrow
+currency/XXX unit-width-formal
+currency/YDD compact-short
+currency/YDD unit-width-hidden .000
+currency/YDD unit-width-variant
+currency/YER unit-width-formal
+currency/YER unit-width-narrow precision-integer
+currency/YER precision-currency-cash
+currency/YUD compact-short
+currency/YUD unit-width-full-name compact-short
+currency/YUD unit-width-variant compact-short
+currency/YUM .000
+currency/YUM unit-width-hidden
+currency/YUM unit-width-variant
+currency/YUN unit-width-full-name .000
+currency/YUN unit-width-hidden precision-integer
+currency/YUN unit-width-formal precision-integer
+currency/YUR unit-width-hidden
+currency/YUR unit-width-short
+currency/YUR unit-width-narrow precision-integer
+currency/ZAL unit-width-formal compact-short
+currency/ZAL unit-width-short sign-accounting
+currency/ZAL precision-currency-cash
+currency/ZAR unit-width-formal .000
+currency/ZAR unit-width-variant
+currency/ZAR unit-width-iso-code compact-short
+currency/ZMK unit-width-short compact-short
+currency/ZMK unit-width-variant .000
+currency/ZMK
+currency/ZMW unit-width-full-name precision-currency-cash
+currency/ZMW sign-accounting
+currency/ZMW unit-width-narrow precision-integer
+currency/ZRN unit-width-hidden .000
+currency/ZRN unit-width-variant sign-accounting
+currency/ZRN unit-width-short compact-short
+currency/ZRZ unit-width-hidden .000
+currency/ZRZ unit-width-full-name .000
+currency/ZRZ sign-accounting
+currency/ZWD unit-width-short
+currency/ZWD unit-width-narrow precision-integer
+currency/ZWD unit-width-iso-code
+currency/ZWG unit-width-formal precision-currency-cash
+currency/ZWG unit-width-iso-code precision-currency-cash
+currency/ZWG unit-width-short
+currency/ZWL unit-width-iso-code compact-short
+currency/ZWL
+currency/ZWL unit-width-formal
+currency/ZWR unit-width-variant
+currency/ZWR unit-width-iso-code precision-currency-cash
+currency/ZWR unit-width-short sign-accounting
+currency/XXX unit-width-narrow precision-integer
+currency/XXX unit-width-full-name sign-accounting
+currency/XXX unit-width-short
+currency/XTS unit-width-iso-code precision-integer
+currency/XTS unit-width-formal
+currency/XTS unit-width-full-name sign-accounting
+currency/ABC
+currency/ABC unit-width-narrow
+currency/ABC unit-width-variant sign-accounting
+currency/ZZZ unit-width-narrow .000
+currency/ZZZ unit-width-full-name .000
+currency/ZZZ unit-width-variant precision-currency-cash

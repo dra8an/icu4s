@@ -261,6 +261,13 @@ import TestSupport
         numberFormatter(skeleton: skeleton, locale: locale)?.format(decimal: number)
     }
 
+    /// Found by the currency monkey (2026-11-25): the Omani rial sign U+20C4 (Unicode 17, newer than the standard
+    /// library's tables) is a currency sign, so no space goes between it and the digits (ICU4C 80: "\u{20C4}1,000").
+    @Test func newCurrencySigns() {
+        #expect(format("currency/OMR unit-width-variant", "1", "af")?.unicodeScalars.elementsEqual("\u{20C4}1,000".unicodeScalars) == true)
+        #expect(format("currency/OMR unit-width-variant", "-2.5", "en-ID")?.unicodeScalars.elementsEqual("-\u{20C4}2,500".unicodeScalars) == true)
+    }
+
     /// Found by the range monkey (2026-11-25), as ICU4C 80 writes them: 1001 and -1001 are not identical in sign-never
     /// (the sign counts, as in DecimalQuantity ==); a per mille sign is not collapsed with `unit` (only a currency or a
     /// percent is); a pattern with no digits ("mille") takes away the inside of a collapsed range.
