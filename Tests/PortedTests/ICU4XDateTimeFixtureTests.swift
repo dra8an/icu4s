@@ -128,6 +128,19 @@ private let differences: [String: String] = [
     "components.json #2 zh-u-ca-chinese-hc-h23": "2023癸卯年闰二月2星期四 14:15:07",
     // Nine digits of the second: ICU4C (and icu4s) keep the milliseconds; ICU4X its nanoseconds (07.0123 is .012300000).
     "components.json #5 en-u-hc-h23": "14:15:07.012000000",
+    // simple_test.rs: the pattern of a field set is ICU4C's pattern generator's for the skeleton of the date pattern of the
+    // length; ICU4X takes the locale's own date pattern where the set is all of it. zh's long and medium date patterns are
+    // numeric ("y年M月d日"): the skeleton yMd, whose best pattern is "y/M/d". hi's long one with the weekday: ICU4C's
+    // "EEEE, d MMMM y", ICU4X's full date pattern "EEEE, d MMMM, y".
+    "simple_test.rs EXPECTED_DATETIME #0 hi": "शुक्रवार, 22 दिसंबर 2023 को 9:22:53 pm बजे",
+    "simple_test.rs EXPECTED_DATETIME #1 hi": "शुक्रवार, 22 दिसंबर 2023 को 9:22 pm बजे",
+    "simple_test.rs EXPECTED_DATETIME #2 zh": "2023/12/22 21:22:53",
+    "simple_test.rs EXPECTED_DATETIME #3 zh": "2023/12/22 21:22",
+    "simple_test.rs EXPECTED_DATETIME #4 zh": "2023/12/22 21:22:53",
+    "simple_test.rs EXPECTED_DATETIME #5 zh": "2023/12/22 21:22",
+    "simple_test.rs EXPECTED_DATE #0 hi": "शुक्रवार, 22 दिसंबर 2023",
+    "simple_test.rs EXPECTED_DATE #1 zh": "2023/12/22",
+    "simple_test.rs EXPECTED_DATE #2 zh": "2023/12/22",
 ]
 
 @Suite struct ICU4XDateTimeFixtureTests {
@@ -141,7 +154,7 @@ private let differences: [String: String] = [
             if !made.unicodeScalars.elementsEqual(expected.unicodeScalars) { wrong.append("\(c): \(made) | expected \(expected)") }
         }
         #expect(wrong.isEmpty, "\(wrong.prefix(5))")
-        #expect(fixtureCases.count == 110 && used == differences.count)
+        #expect(fixtureCases.count == 158 && used == differences.count)
     }
 }
 

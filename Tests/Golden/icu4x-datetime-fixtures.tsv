@@ -108,3 +108,51 @@ components_with_zones.json	3	en-u-hc-h23	2020-01-21T08:25:07.000+05:00	YMDE	long
 components_with_zones.json	4	en-u-hc-h23	2020-01-21T08:25:07.000+05:00	YMDE	long	second			LocalizedOffsetShort	Tuesday, January 21, 2020 at 08:25:07 GMT+5
 components_with_zones.json	6	zh-u-hc-h23	2020-01-21T08:25:07.000+05:00	YMDE	long	second			SpecificShort	2020年1月21日星期二 GMT+5 08:25:07
 components_with_zones.json	7	cv-u-hc-h23	2020-01-21T08:25:07.000+05:00	YMDE	long	second			SpecificShort	2020, кӑрлач, 21, ытлари кун, 08:25:07 (GMT+5)
+simple_test.rs EXPECTED_DATETIME	0	en	2023-12-22T21:22:53.000	YMDE	long	second				Friday, December 22, 2023 at 9:22:53 PM
+simple_test.rs EXPECTED_DATETIME	0	fr	2023-12-22T21:22:53.000	YMDE	long	second				vendredi 22 décembre 2023 à 21:22:53
+simple_test.rs EXPECTED_DATETIME	0	zh	2023-12-22T21:22:53.000	YMDE	long	second				2023年12月22日星期五 21:22:53
+simple_test.rs EXPECTED_DATETIME	0	hi	2023-12-22T21:22:53.000	YMDE	long	second				शुक्रवार, 22 दिसंबर, 2023 को 9:22:53 pm बजे
+simple_test.rs EXPECTED_DATETIME	1	en	2023-12-22T21:22:53.000	YMDE	long	minute				Friday, December 22, 2023 at 9:22 PM
+simple_test.rs EXPECTED_DATETIME	1	fr	2023-12-22T21:22:53.000	YMDE	long	minute				vendredi 22 décembre 2023 à 21:22
+simple_test.rs EXPECTED_DATETIME	1	zh	2023-12-22T21:22:53.000	YMDE	long	minute				2023年12月22日星期五 21:22
+simple_test.rs EXPECTED_DATETIME	1	hi	2023-12-22T21:22:53.000	YMDE	long	minute				शुक्रवार, 22 दिसंबर, 2023 को 9:22 pm बजे
+simple_test.rs EXPECTED_DATETIME	2	en	2023-12-22T21:22:53.000	YMD	long	second				December 22, 2023 at 9:22:53 PM
+simple_test.rs EXPECTED_DATETIME	2	fr	2023-12-22T21:22:53.000	YMD	long	second				22 décembre 2023 à 21:22:53
+simple_test.rs EXPECTED_DATETIME	2	zh	2023-12-22T21:22:53.000	YMD	long	second				2023年12月22日 21:22:53
+simple_test.rs EXPECTED_DATETIME	2	hi	2023-12-22T21:22:53.000	YMD	long	second				22 दिसंबर, 2023 को 9:22:53 pm बजे
+simple_test.rs EXPECTED_DATETIME	3	en	2023-12-22T21:22:53.000	YMD	long	minute				December 22, 2023 at 9:22 PM
+simple_test.rs EXPECTED_DATETIME	3	fr	2023-12-22T21:22:53.000	YMD	long	minute				22 décembre 2023 à 21:22
+simple_test.rs EXPECTED_DATETIME	3	zh	2023-12-22T21:22:53.000	YMD	long	minute				2023年12月22日 21:22
+simple_test.rs EXPECTED_DATETIME	3	hi	2023-12-22T21:22:53.000	YMD	long	minute				22 दिसंबर, 2023 को 9:22 pm बजे
+simple_test.rs EXPECTED_DATETIME	4	en	2023-12-22T21:22:53.000	YMD	medium	second				Dec 22, 2023, 9:22:53 PM
+simple_test.rs EXPECTED_DATETIME	4	fr	2023-12-22T21:22:53.000	YMD	medium	second				22 déc. 2023, 21:22:53
+simple_test.rs EXPECTED_DATETIME	4	zh	2023-12-22T21:22:53.000	YMD	medium	second				2023年12月22日 21:22:53
+simple_test.rs EXPECTED_DATETIME	4	hi	2023-12-22T21:22:53.000	YMD	medium	second				22 दिस॰ 2023, 9:22:53 pm
+simple_test.rs EXPECTED_DATETIME	5	en	2023-12-22T21:22:53.000	YMD	medium	minute				Dec 22, 2023, 9:22 PM
+simple_test.rs EXPECTED_DATETIME	5	fr	2023-12-22T21:22:53.000	YMD	medium	minute				22 déc. 2023, 21:22
+simple_test.rs EXPECTED_DATETIME	5	zh	2023-12-22T21:22:53.000	YMD	medium	minute				2023年12月22日 21:22
+simple_test.rs EXPECTED_DATETIME	5	hi	2023-12-22T21:22:53.000	YMD	medium	minute				22 दिस॰ 2023, 9:22 pm
+simple_test.rs EXPECTED_DATETIME	6	en	2023-12-22T21:22:53.000	YMD	short	second				12/22/23, 9:22:53 PM
+simple_test.rs EXPECTED_DATETIME	6	fr	2023-12-22T21:22:53.000	YMD	short	second				22/12/2023 21:22:53
+simple_test.rs EXPECTED_DATETIME	6	zh	2023-12-22T21:22:53.000	YMD	short	second				2023/12/22 21:22:53
+simple_test.rs EXPECTED_DATETIME	6	hi	2023-12-22T21:22:53.000	YMD	short	second				22/12/23, 9:22:53 pm
+simple_test.rs EXPECTED_DATETIME	7	en	2023-12-22T21:22:53.000	YMD	short	minute				12/22/23, 9:22 PM
+simple_test.rs EXPECTED_DATETIME	7	fr	2023-12-22T21:22:53.000	YMD	short	minute				22/12/2023 21:22
+simple_test.rs EXPECTED_DATETIME	7	zh	2023-12-22T21:22:53.000	YMD	short	minute				2023/12/22 21:22
+simple_test.rs EXPECTED_DATETIME	7	hi	2023-12-22T21:22:53.000	YMD	short	minute				22/12/23, 9:22 pm
+simple_test.rs EXPECTED_DATE	0	en	2023-12-22T21:22:53.000	YMDE	long					Friday, December 22, 2023
+simple_test.rs EXPECTED_DATE	0	fr	2023-12-22T21:22:53.000	YMDE	long					vendredi 22 décembre 2023
+simple_test.rs EXPECTED_DATE	0	zh	2023-12-22T21:22:53.000	YMDE	long					2023年12月22日星期五
+simple_test.rs EXPECTED_DATE	0	hi	2023-12-22T21:22:53.000	YMDE	long					शुक्रवार, 22 दिसंबर, 2023
+simple_test.rs EXPECTED_DATE	1	en	2023-12-22T21:22:53.000	YMD	long					December 22, 2023
+simple_test.rs EXPECTED_DATE	1	fr	2023-12-22T21:22:53.000	YMD	long					22 décembre 2023
+simple_test.rs EXPECTED_DATE	1	zh	2023-12-22T21:22:53.000	YMD	long					2023年12月22日
+simple_test.rs EXPECTED_DATE	1	hi	2023-12-22T21:22:53.000	YMD	long					22 दिसंबर, 2023
+simple_test.rs EXPECTED_DATE	2	en	2023-12-22T21:22:53.000	YMD	medium					Dec 22, 2023
+simple_test.rs EXPECTED_DATE	2	fr	2023-12-22T21:22:53.000	YMD	medium					22 déc. 2023
+simple_test.rs EXPECTED_DATE	2	zh	2023-12-22T21:22:53.000	YMD	medium					2023年12月22日
+simple_test.rs EXPECTED_DATE	2	hi	2023-12-22T21:22:53.000	YMD	medium					22 दिस॰ 2023
+simple_test.rs EXPECTED_DATE	3	en	2023-12-22T21:22:53.000	YMD	short					12/22/23
+simple_test.rs EXPECTED_DATE	3	fr	2023-12-22T21:22:53.000	YMD	short					22/12/2023
+simple_test.rs EXPECTED_DATE	3	zh	2023-12-22T21:22:53.000	YMD	short					2023/12/22
+simple_test.rs EXPECTED_DATE	3	hi	2023-12-22T21:22:53.000	YMD	short					22/12/23
