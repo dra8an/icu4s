@@ -304,14 +304,18 @@ public struct DatePatternFormatter: Sendable {
         format(fields, ZoneContext(zone: nil, seconds: 0, offset: fields.offset, daylight: 0))
     }
 
-    package func format(_ fields: DateFields, _ zone: ZoneContext) -> String {
+    package func format(_ fields: DateFields, _ zone: ZoneContext) -> String { format(fields, zone, capitalization: capitalization) }
+
+    /// `format` with another capitalization, without a copy of the formatter to set it (S2, 2026-11-24: the interval
+    /// formatter copied this large struct for every date it wrote).
+    package func format(_ fields: DateFields, _ zone: ZoneContext, capitalization: DateCapitalization) -> String {
         var out = "", first = true
         for item in items {
             switch item {
             case .literal(let text): out += text
             case .field(let letter, let count):
                 var text = DatePatternFormatter.zoneLetters.contains(letter) ? zoneText(letter, count, zone) : self.text(of: letter, count, fields)
-                if first && capitalizes(letter, count) { text = DatePatternFormatter.titlecased(text, language: names.requestedLocale) }
+                if first && capitalizes(letter, count, capitalization) { text = DatePatternFormatter.titlecased(text, language: names.requestedLocale) }
                 first = false
                 out += text
             }
@@ -321,7 +325,7 @@ public struct DatePatternFormatter: Sendable {
 
     /// Whether the first field gets a capital (SimpleDateFormat::subFormat): always at the start of a sentence; in a list
     /// or menu and alone, as the locale's contextTransforms say for the usage type of the field.
-    func capitalizes(_ letter: UInt8, _ count: Int) -> Bool {
+    func capitalizes(_ letter: UInt8, _ count: Int, _ capitalization: DateCapitalization) -> Bool {
         switch capitalization {
         case .none: return false
         case .beginningOfSentence: return true

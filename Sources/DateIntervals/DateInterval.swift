@@ -68,6 +68,15 @@ public struct DateIntervalSkeletonFormatter: Sendable {
         let fallbackParts: (texts: [String], zeroFirst: Bool)
         let glueParts: (texts: [String], zeroFirst: Bool)?
 
+        /// The text of two dates by the formatters of the part of a field (the first with the capitalization); nil when
+        /// the part has no first formatter. The formatters are used in place, through optional chaining on the array
+        /// (S2, 2026-11-24: the pair of large structs was copied out for every interval).
+        func partText(_ field: Int, _ capitalization: DateCapitalization, _ x: (DateFields, ZoneContext), _ y: (DateFields, ZoneContext)) -> String? {
+            guard var out = parts[field].first?.format(x.0, x.1, capitalization: capitalization) else { return nil }
+            if let tail = parts[field].second?.format(y.0, y.1, capitalization: .none) { out += tail }
+            return out
+        }
+
         init(_ f: DateIntervalSkeletonFormatter.Partial) {
             func formatter(_ pattern: String) -> DatePatternFormatter {
                 pattern == f.base.pattern ? f.base : f.base.applyingPattern(pattern, gannen: f.gannen)
@@ -154,11 +163,21 @@ public struct DateIntervalSkeletonFormatter: Sendable {
     }
 
     func format(_ a: (DateFields, ZoneContext), _ b: (DateFields, ZoneContext)) -> String {
-        func values(_ f: DateFields) -> [Int] {
-            [f.era, f.year, f.month, f.day, f.hour < 12 ? 0 : 1, f.hour % 12, f.minute, f.second, f.millisecond]
+        // The fields from the era down, compared without arrays (S2, 2026-11-24).
+        func value(_ f: DateFields, _ field: Int) -> Int {
+            switch field {
+            case 0: return f.era
+            case 1: return f.year
+            case 2: return f.month
+            case 3: return f.day
+            case 4: return f.hour < 12 ? 0 : 1
+            case 5: return f.hour % 12
+            case 6: return f.minute
+            case 7: return f.second
+            default: return f.millisecond
+            }
         }
-        let (first, second) = (values(a.0), values(b.0))
-        guard let field = (0..<9).first(where: { first[$0] != second[$0] }) else {
+        guard let field = (0..<9).first(where: { value(a.0, $0) != value(b.0, $0) }) else {
             // The same in all fields down to the millisecond: one date.
             return text(base, true, a)
         }
@@ -171,19 +190,14 @@ public struct DateIntervalSkeletonFormatter: Sendable {
             }
             return fallbackFormat(base, sameDay, a, b)
         }
-        let formatters = made.parts[field]
-        guard let first = formatters.first else { return fallbackFormat(formatters.second!, sameDay, a, b) }
         let (x, y) = part.laterFirst ? (b, a) : (a, b)
-        var out = text(first, true, x)
-        if let second = formatters.second { out += text(second, false, y) }
-        return out
+        if let out = made.partText(field, capitalization, x, y) { return out }
+        return fallbackFormat(made.parts[field].second!, sameDay, a, b)
     }
 
     /// One date with a formatter of a pattern; `capitalize`: with the capitalization of the formatter (else none).
     private func text(_ formatter: DatePatternFormatter, _ capitalize: Bool, _ value: (DateFields, ZoneContext)) -> String {
-        var formatter = formatter
-        formatter.capitalization = capitalize ? capitalization : .none
-        return formatter.format(value.0, value.1)
+        formatter.format(value.0, value.1, capitalization: capitalize ? capitalization : .none)
     }
 
     /// fallbackFormatRange: the two dates in the fallback pattern of the locale.
