@@ -1,19 +1,232 @@
-# Scripts/bench-icu4c.sh: nanoseconds for one operation, the best of 3 runs; checksums are the outputs' lengths or
-# counts (equal when both write the same; word breaks differ: ICU4C breaks Japanese and Chinese with its dictionary)
-# operation	icu4s	ICU4C	icu4s/ICU4C	same output
-compare-en	24.8	9.4	2.64	yes
-sortkey-en	75.0	44.0	1.70	yes
-compare-de	24.8	9.4	2.64	yes
-sortkey-de	74.6	38.0	1.96	yes
-compare-ja	26.3	9.5	2.77	yes
-sortkey-ja	88.4	38.9	2.27	yes
-compare-zh	34.5	12.3	2.80	yes
-sortkey-zh	105.3	46.2	2.28	yes
-nfc	3229.1	156.1	20.69	yes
-nfd	1215.2	133.1	9.13	yes
-nfc-isNormalized	2542.6	32.1	79.21	yes
-grapheme	1692.1	838.3	2.02	yes
-word	1347.1	1033.9	1.30	no
-line	1192.8	437.9	2.72	yes
-number-de	150.2	103.2	1.46	yes
-date-de	329.0	256.4	1.28	yes
+# Tests/Benchmark/run.sh (Tests/Benchmark/method.md), 2026-11-24, commit aeb65b0
+# Apple M5 Max, macOS 27.2.1; Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1); ICU4C 80
+# nanoseconds for one operation, the best of 7 rounds; bar: ICU4C as a Swift app calls it (UTF-8 API, or with the
+# conversion); context: ICU4C on UTF-16 made ahead of time; same: the hashes of all outputs agree
+# row	icu4s	bar	context	icu4s/bar	icu4s/context	same
+collation.compare.en	13.9	54.2	9.2	0.26	1.51	yes
+collation.sortkey.en	93.2	88.0	62.7	1.06	1.49	yes
+collation.create.en	990.1	224.0	224.0	4.42	4.42	yes
+collation.compare.de	11.3	52.7	8.7	0.21	1.30	yes
+collation.sortkey.de	98.4	95.7	63.9	1.03	1.54	yes
+collation.create.de	978.7	213.6	213.6	4.58	4.58	yes
+collation.compare.ja	79.3	77.0	25.1	1.03	3.16	yes
+collation.sortkey.ja	227.1	115.6	91.3	1.96	2.49	yes
+collation.create.ja	931.8	222.5	222.5	4.19	4.19	yes
+collation.compare.zh	16.3	63.8	15.9	0.26	1.03	yes
+collation.sortkey.zh	129.2	69.0	49.5	1.87	2.61	yes
+collation.create.zh	942.5	211.9	211.9	4.45	4.45	yes
+collation.branch.compare.ascii	9.5	48.6	5.4	0.20	1.76	yes
+collation.branch.compare.latin	9.5	50.2	5.1	0.19	1.86	yes
+collation.branch.compare.cjk	13.9	70.7	21.5	0.20	0.65	yes
+collation.branch.compare.paths	15.4	55.7	18.4	0.28	0.84	yes
+collation.branch.compare.thai	56.3	78.9	26.7	0.71	2.11	yes
+normalization.nfc.composed.en	19.5	52.7	12.6	0.37	1.55	yes
+normalization.nfc.decomposed.en	21.7	52.8	12.7	0.41	1.71	yes
+normalization.nfkc.composed.en	19.3	52.6	12.6	0.37	1.53	yes
+normalization.nfkc.decomposed.en	21.5	52.8	12.8	0.41	1.68	yes
+normalization.nfd.composed.en	17.7	53.6	12.4	0.33	1.43	yes
+normalization.nfkd.composed.en	17.6	53.0	12.9	0.33	1.36	yes
+normalization.isnfc.composed.en	11.6	43.5	7.9	0.27	1.47	yes
+normalization.nfc.composed.vi	44.5	59.3	16.0	0.75	2.78	yes
+normalization.nfc.decomposed.vi	920.0	101.0	45.6	9.11	20.18	yes
+normalization.nfkc.composed.vi	48.7	60.0	16.1	0.81	3.02	yes
+normalization.nfkc.decomposed.vi	930.7	99.0	45.2	9.40	20.59	yes
+normalization.nfd.composed.vi	370.1	88.0	23.8	4.21	15.55	yes
+normalization.nfkd.composed.vi	375.7	88.1	23.7	4.26	15.85	yes
+normalization.isnfc.composed.vi	30.0	46.6	11.7	0.64	2.56	yes
+normalization.nfc.composed.hi	194.5	74.4	16.9	2.61	11.51	yes
+normalization.nfc.decomposed.hi	194.9	73.8	16.8	2.64	11.60	yes
+normalization.nfkc.composed.hi	228.3	73.1	16.7	3.12	13.67	yes
+normalization.nfkc.decomposed.hi	234.4	73.4	16.6	3.19	14.12	yes
+normalization.nfd.composed.hi	64.7	75.6	16.9	0.86	3.83	yes
+normalization.nfkd.composed.hi	87.8	75.4	17.1	1.16	5.13	yes
+normalization.isnfc.composed.hi	161.9	57.1	12.6	2.84	12.85	yes
+normalization.nfc.composed.ko	24.4	57.1	12.7	0.43	1.92	yes
+normalization.nfc.decomposed.ko	439.6	88.9	27.3	4.94	16.10	yes
+normalization.nfkc.composed.ko	24.8	57.3	12.9	0.43	1.92	yes
+normalization.nfkc.decomposed.ko	505.0	88.1	27.2	5.73	18.57	yes
+normalization.nfd.composed.ko	480.6	145.8	32.4	3.30	14.83	yes
+normalization.nfkd.composed.ko	487.9	144.1	33.1	3.39	14.74	yes
+normalization.isnfc.composed.ko	11.2	46.3	9.0	0.24	1.24	yes
+segmentation.grapheme.en	671.1	219.4	93.7	3.06	7.16	yes
+segmentation.word.en	382.1	123.0	56.4	3.11	6.77	yes
+segmentation.line.en	346.0	119.4	55.0	2.90	6.29	yes
+segmentation.sentence.en	337.7	113.5	51.7	2.98	6.53	yes
+segmentation.grapheme.ar	726.8	290.7	106.0	2.50	6.86	yes
+segmentation.word.ar	391.5	159.8	59.3	2.45	6.60	yes
+segmentation.line.ar	384.8	157.4	57.2	2.44	6.73	yes
+segmentation.sentence.ar	356.4	148.7	54.8	2.40	6.50	yes
+segmentation.grapheme.hi	490.9	211.8	79.2	2.32	6.20	yes
+segmentation.word.hi	356.4	152.0	54.8	2.34	6.50	yes
+segmentation.line.hi	348.1	149.1	53.4	2.33	6.52	yes
+segmentation.sentence.hi	336.3	142.6	50.2	2.36	6.70	yes
+segmentation.grapheme.th	565.9	245.2	93.1	2.31	6.08	yes
+segmentation.word.th	341.5	357.8	219.2	0.95	1.56	known difference
+segmentation.line.th	336.3	353.3	219.0	0.95	1.54	known difference
+segmentation.sentence.th	330.1	141.7	48.9	2.33	6.75	yes
+segmentation.grapheme.ja	482.0	202.8	71.9	2.38	6.70	yes
+segmentation.word.ja	318.0	595.1	403.5	0.53	0.79	known difference
+segmentation.line.ja	484.6	206.7	74.9	2.34	6.47	yes
+segmentation.sentence.ja	310.2	128.5	45.5	2.41	6.82	yes
+segmentation.grapheme.zh	390.1	166.1	58.5	2.35	6.67	yes
+segmentation.word.zh	280.4	444.3	297.3	0.63	0.94	known difference
+segmentation.line.zh	386.4	169.7	60.7	2.28	6.37	yes
+segmentation.sentence.zh	281.0	117.8	41.2	2.39	6.82	yes
+case.upper.en	214.2	31.7	22.2	6.76	9.65	yes
+case.lower.en	189.8	17.6	21.4	10.78	8.87	yes
+case.upper.de	228.7	32.9	23.8	6.95	9.61	yes
+case.lower.de	203.2	17.1	21.6	11.88	9.41	yes
+case.upper.el	251.1	94.6	57.0	2.65	4.41	yes
+case.lower.el	254.2	40.4	34.9	6.29	7.28	yes
+case.upper.ru	277.0	62.6	32.8	4.42	8.45	yes
+case.lower.ru	251.2	31.0	27.5	8.10	9.13	yes
+case.upper.tr	202.6	36.8	25.6	5.51	7.91	yes
+case.lower.tr	180.6	18.6	22.2	9.71	8.14	yes
+number.decimal.en	195.9	165.7	108.7	1.18	1.80	yes
+number.percent.en	230.9	168.1	109.2	1.37	2.11	yes
+number.currency.en	309.0	168.5	109.0	1.83	2.83	yes
+number.compact.en	342.1	162.6	114.4	2.10	2.99	yes
+number.create.decimal.en	2851.1	5522.0	5522.0	0.52	0.52	yes
+plural.select.en	376.7	163.9	163.9	2.30	2.30	yes
+number.decimal.de	196.6	160.8	106.2	1.22	1.85	yes
+number.percent.de	301.4	167.5	107.1	1.80	2.81	yes
+number.currency.de	325.6	171.8	108.5	1.90	3.00	yes
+number.compact.de	473.7	166.7	115.4	2.84	4.10	yes
+number.create.decimal.de	2382.6	5337.8	5337.8	0.45	0.45	yes
+plural.select.de	381.6	164.8	164.8	2.32	2.32	yes
+number.decimal.ar	265.5	165.6	106.8	1.60	2.49	yes
+number.percent.ar	311.2	181.3	108.9	1.72	2.86	yes
+number.currency.ar	372.0	181.6	109.5	2.05	3.40	yes
+number.compact.ar	550.3	269.3	207.9	2.04	2.65	yes
+number.create.decimal.ar	2559.4	5158.1	5158.1	0.50	0.50	yes
+plural.select.ar	371.7	473.8	473.8	0.78	0.78	yes
+number.decimal.hi	206.3	170.2	109.8	1.21	1.88	yes
+number.percent.hi	271.3	168.5	109.9	1.61	2.47	yes
+number.currency.hi	317.0	169.8	110.6	1.87	2.87	yes
+number.compact.hi	448.4	206.5	150.5	2.17	2.98	yes
+number.create.decimal.hi	2518.5	5025.4	5025.4	0.50	0.50	yes
+plural.select.hi	372.0	232.1	232.1	1.60	1.60	yes
+number.decimal.ja	200.9	160.9	105.8	1.25	1.90	yes
+number.percent.ja	233.9	164.7	106.5	1.42	2.20	yes
+number.currency.ja	320.2	166.0	108.7	1.93	2.95	yes
+number.compact.ja	393.8	167.7	117.6	2.35	3.35	yes
+number.create.decimal.ja	2369.8	5290.6	5290.6	0.45	0.45	yes
+plural.select.ja	384.4	155.6	155.6	2.47	2.47	yes
+date.pattern.long-short.en	525.7	373.6	284.9	1.41	1.85	yes
+date.create.long-short.en	4800.9	5420.2	5420.2	0.89	0.89	yes
+date.pattern.long-short.de	430.3	356.2	272.5	1.21	1.58	yes
+date.create.long-short.de	4534.6	5423.3	5423.3	0.84	0.84	yes
+date.pattern.long-short.ar	532.0	375.6	275.8	1.42	1.93	yes
+date.create.long-short.ar	4711.9	5484.1	5484.1	0.86	0.86	yes
+date.pattern.long-short.hi	569.0	439.4	314.0	1.29	1.81	yes
+date.create.long-short.hi	5355.3	5398.2	5398.2	0.99	0.99	yes
+date.pattern.long-short.ja	394.3	339.4	268.0	1.16	1.47	yes
+date.create.long-short.ja	4731.3	5368.1	5368.1	0.88	0.88	yes
+bidi.reorder.ar	2707.8	435.2	251.1	6.22	10.78	yes
+bidi.reorder.he	2543.7	388.9	234.0	6.54	10.87	yes
+property.gc.trie	22.3	37.7	37.7	0.59	0.59	yes
+property.sc.ranges	35.2	37.9	37.9	0.93	0.93	yes
+property.blk.ranges	27.5	38.0	38.0	0.72	0.72	yes
+property.bc.ranges	32.5	37.7	37.7	0.86	0.86	yes
+property.ccc.ranges	28.1	38.5	38.5	0.73	0.73	yes
+property.lccc.ranges	27.9	39.4	39.4	0.71	0.71	yes
+property.ea.ranges	27.7	37.6	37.6	0.74	0.74	yes
+property.nt.ranges	26.3	37.1	37.1	0.71	0.71	yes
+property.vo.ranges	25.4	38.7	38.7	0.66	0.66	yes
+property.incb.ranges	28.1	37.5	37.5	0.75	0.75	yes
+property.nfcqc.ranges	25.4	39.2	39.2	0.65	0.65	yes
+property.nfdqc.ranges	27.4	39.5	39.5	0.69	0.69	yes
+property.nfkcqc.ranges	28.0	39.6	39.6	0.71	0.71	yes
+property.nfkdqc.ranges	29.7	39.4	39.4	0.75	0.75	yes
+property.alpha.trie	15.1	36.6	36.6	0.41	0.41	yes
+names.name	139.7	83.7	83.7	1.67	1.67	yes
+names.scalar	1977.0	11927.8	11927.8	0.17	0.17	yes
+idna.toascii.de	375.0	40.4	40.4	9.28	9.28	yes
+idna.tounicode.de	329.8	40.6	40.6	8.12	8.12	yes
+idna.toascii.ru	1163.4	263.4	263.4	4.42	4.42	yes
+idna.tounicode.ru	1322.6	255.8	255.8	5.17	5.17	yes
+idna.toascii.ar	1207.0	265.0	265.0	4.55	4.55	yes
+idna.tounicode.ar	1382.7	266.8	266.8	5.18	5.18	yes
+idna.toascii.ja	1014.0	209.9	209.9	4.83	4.83	yes
+idna.tounicode.ja	1245.2	245.8	245.8	5.07	5.07	yes
+spoof.skeleton.en	334.5	287.3	268.6	1.16	1.25	yes
+spoof.skeleton.ru	2194.7	359.0	322.4	6.11	6.81	yes
+spoof.skeleton.el	2130.2	390.1	359.7	5.46	5.92	yes
+stringprep.nameprep.de	700.9	142.3	62.9	4.93	11.14	yes
+stringprep.nameprep.ru	886.9	154.3	66.5	5.75	13.34	yes
+stringprep.nameprep.ja	707.5	144.1	63.0	4.91	11.23	yes
+translit.any-latin-ascii.ru	2901.8	1690.9	1562.7	1.72	1.86	yes
+translit.any-latin-ascii.el	4452.8	2296.3	2179.4	1.94	2.04	yes
+translit.any-latin-ascii.hi	4137.8	2143.3	2028.5	1.93	2.04	yes
+translit.any-latin-ascii.ar	4385.0	2143.6	2008.2	2.05	2.18	yes
+translit.create.any-latin-ascii	22812.8	62895.5	62895.5	0.36	0.36	yes
+converter.encode.windows-1252	216.6	33.2	14.6	6.52	14.84	yes
+converter.decode.windows-1252	567.8	77.2	14.9	7.35	38.11	yes
+converter.encode.Shift_JIS	239.4	35.1	18.6	6.82	12.87	yes
+converter.decode.Shift_JIS	412.2	83.5	18.9	4.94	21.81	yes
+converter.encode.EUC-KR	223.0	31.4	17.3	7.10	12.89	yes
+converter.decode.EUC-KR	367.4	80.8	17.0	4.55	21.61	yes
+converter.encode.GB18030	210.3	33.7	21.3	6.24	9.87	yes
+converter.decode.GB18030	338.1	76.9	16.0	4.40	21.13	yes
+converter.encode.Big5	303.9	50.3	38.9	6.04	7.81	yes
+converter.decode.Big5	350.2	82.0	16.2	4.27	21.62	yes
+converter.encode.ISO-2022-JP	876.0	70.5	49.0	12.43	17.88	yes
+converter.decode.ISO-2022-JP	572.0	119.6	51.4	4.78	11.13	yes
+converter.encode.UTF-16LE	205.1	40.8	15.5	5.03	13.23	yes
+converter.decode.UTF-16LE	331.4	84.2	14.1	3.94	23.50	yes
+converter.encode.ISO-8859-1	139.0	26.9	12.5	5.17	11.12	yes
+converter.decode.ISO-8859-1	208.2	74.7	10.3	2.79	20.21	yes
+selector.select	859.1	249.8	47.8	3.44	17.97	yes
+selector.create	6710416.5	10642958.0	10642958.0	0.63	0.63	yes
+detection.detect	20600.3	20228.1	20228.1	1.02	1.02	yes
+units.meter.short.en	549.9	191.9	191.9	2.87	2.87	yes
+units.meter.long.en	630.5	197.8	197.8	3.19	3.19	yes
+units.meter.short.de	546.0	189.0	189.0	2.89	2.89	yes
+units.meter.long.de	617.3	196.8	196.8	3.14	3.14	yes
+units.meter.short.ar	637.8	517.9	517.9	1.23	1.23	yes
+units.meter.long.ar	635.1	516.8	516.8	1.23	1.23	yes
+units.meter.short.ja	545.2	182.1	182.1	2.99	2.99	yes
+units.meter.long.ja	638.3	202.3	202.3	3.16	3.16	yes
+list.and3.en	296.2	262.1	262.1	1.13	1.13	yes
+list.and5.en	589.7	401.7	401.7	1.47	1.47	yes
+list.and3.de	293.0	268.5	268.5	1.09	1.09	yes
+list.and5.de	590.6	406.6	406.6	1.45	1.45	yes
+list.and3.ar	335.7	331.8	331.8	1.01	1.01	yes
+list.and5.ar	665.8	526.4	526.4	1.26	1.26	yes
+list.and3.ja	290.1	242.5	242.5	1.20	1.20	yes
+list.and5.ja	578.5	408.5	408.5	1.42	1.42	yes
+names.locale.en	1152.9	857.9	857.9	1.34	1.34	yes
+names.locale.de	1220.0	876.0	876.0	1.39	1.39	yes
+names.locale.ja	1321.9	865.9	865.9	1.53	1.53	yes
+names.locale.ar	1534.2	895.0	895.0	1.71	1.71	yes
+alphaindex.bucket.en	118.0	93.6	93.6	1.26	1.26	yes
+alphaindex.bucket.de	122.3	97.9	97.9	1.25	1.25	yes
+alphaindex.bucket.ru	264.5	142.8	142.8	1.85	1.85	yes
+alphaindex.bucket.ja	224.8	127.3	127.3	1.77	1.77	yes
+alphaindex.bucket.zh	140.5	187.3	187.3	0.75	0.75	yes
+gender.list.en	274.7	39.8	39.8	6.90	6.90	yes
+gender.list.fr	284.8	44.2	44.2	6.44	6.44	yes
+gender.list.ar	287.5	44.0	44.0	6.53	6.53	yes
+gender.list.he	287.2	44.2	44.2	6.50	6.50	yes
+message.plural.en	1188.1	241.1	241.1	4.93	4.93	yes
+message.plural.de	1182.3	240.9	240.9	4.91	4.91	yes
+message.plural.ru	1202.3	280.2	280.2	4.29	4.29	yes
+message.plural.ar	1188.7	369.9	369.9	3.21	3.21	yes
+date.skeleton.yMMMd.en	219.5	237.1	237.1	0.93	0.93	yes
+date.interval.yMMMd.en	1074.6	330.7	330.7	3.25	3.25	yes
+relative.day.auto.en	1052.7	148.3	148.3	7.10	7.10	yes
+date.skeleton.yMMMd.de	242.1	249.5	249.5	0.97	0.97	yes
+date.interval.yMMMd.de	996.3	342.1	342.1	2.91	2.91	yes
+relative.day.auto.de	1101.6	150.2	150.2	7.33	7.33	yes
+date.skeleton.yMMMd.ar	295.3	253.7	253.7	1.16	1.16	yes
+date.interval.yMMMd.ar	1073.3	351.8	351.8	3.05	3.05	yes
+relative.day.auto.ar	1221.9	219.3	219.3	5.57	5.57	yes
+date.skeleton.yMMMd.ja	233.2	265.5	265.5	0.88	0.88	yes
+date.interval.yMMMd.ja	1174.9	356.9	356.9	3.29	3.29	yes
+relative.day.auto.ja	838.2	129.1	129.1	6.49	6.49	yes
+date.calendar.hebrew.en	373.7	333.6	333.6	1.12	1.12	yes
+date.calendar.hebrew.ja	407.5	358.2	358.2	1.14	1.14	yes
+date.calendar.japanese.en	353.2	282.7	282.7	1.25	1.25	yes
+date.calendar.japanese.ja	290.4	294.8	294.8	0.99	0.99	yes
+date.calendar.chinese.en	13312.2	12608.5	12608.5	1.06	1.06	yes
+date.calendar.chinese.ja	13155.6	15733.2	15733.2	0.84	0.84	yes

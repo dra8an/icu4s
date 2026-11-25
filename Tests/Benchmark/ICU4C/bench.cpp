@@ -161,6 +161,35 @@ static void collationRows(const std::string &folder) {
     }
 }
 
+// The 5 corpora of the user's branch port/collation, from BENCH_BRANCH_CORPORA (see Text.swift).
+static void branchCollationRows() {
+    const char *folder = getenv("BENCH_BRANCH_CORPORA");
+    if (!folder) { return; }
+    UErrorCode status = U_ZERO_ERROR;
+    std::unique_ptr<Collator> collator(Collator::createInstance(Locale("en"), status));
+    collator->setAttribute(UCOL_NORMALIZATION_MODE, UCOL_ON, status);
+    UCollator *ucol = collator->toUCollator();
+    for (const char *name : {"ascii", "latin", "cjk", "paths", "thai"}) {
+        std::ifstream in(std::string(folder) + "/collation-" + name + ".txt");
+        std::vector<std::string> lines;
+        for (std::string line; std::getline(in, line);) { if (!line.empty()) { lines.push_back(line); } }
+        if (lines.empty()) { continue; }
+        auto wide = utf16(lines);
+        row(std::string("collation.branch.compare.") + name, (int)lines.size() - 1, [&] {
+            Hash hash; UErrorCode e = U_ZERO_ERROR;
+            for (size_t i = 0; i + 1 < lines.size(); i++) {
+                int r = ucol_strcollUTF8(ucol, lines[i].data(), (int32_t)lines[i].size(), lines[i + 1].data(), (int32_t)lines[i + 1].size(), &e);
+                hash.add(r < 0 ? "-1" : r > 0 ? "1" : "0");
+            }
+            return hash.value;
+        }, [&] {
+            uint64_t sink = 0;
+            for (size_t i = 0; i + 1 < wide.size(); i++) { sink += (uint64_t)(collator->compare(wide[i], wide[i + 1]) + 1); }
+            return sink;
+        });
+    }
+}
+
 // --- Normalization ---
 
 static void normalizationRows(const std::string &folder) {
@@ -821,6 +850,7 @@ int main(int argc, char **argv) {
     std::string folder = argc > 1 ? argv[1] : "Corpora";
     for (int i = 2; i < argc; i++) { filters.push_back(argv[i]); }
     collationRows(folder);
+    branchCollationRows();
     normalizationRows(folder);
     segmentationRows(folder);
     caseRows(folder);

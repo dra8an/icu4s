@@ -10,6 +10,15 @@ W=work/bench
 mkdir -p $W
 swift build --product icu4s-data > /dev/null
 (cd Tests/Benchmark && "$ROOT/.build/debug/icu4s-data" update --package . --data-target BenchmarkData > /dev/null && swift build -c release 2>&1 | grep -E "error|warning: var" || true)
+# The collation corpora of the user's branch port/collation, read (git show; nothing written there) into work/.
+SF=../swift-foundation
+if git -C $SF rev-parse --verify -q origin/port/collation > /dev/null; then
+    mkdir -p $W/branch-corpora
+    for c in ascii latin cjk paths thai; do
+        git -C $SF show origin/port/collation:Benchmarks/Benchmarks/Internationalization/Resources/collation-$c.txt > $W/branch-corpora/collation-$c.txt
+    done
+    export BENCH_BRANCH_CORPORA=$ROOT/$W/branch-corpora
+fi
 c++ -std=c++17 -O2 -o $W/icu_bench Tests/Benchmark/ICU4C/bench.cpp -I$ICU/include -L$ICU/lib -licui18n -licuuc -licudata
 Tests/Benchmark/.build/release/Benchmark Tests/Benchmark/Corpora "$@" > $W/swift.txt
 DYLD_LIBRARY_PATH=$ICU/lib $W/icu_bench Tests/Benchmark/Corpora "$@" > $W/icu.txt

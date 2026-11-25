@@ -14,6 +14,7 @@ if arguments.count == 4, arguments[1] == "--sortkey" {
 let folder = arguments.count > 1 ? arguments[1] : "Corpora"
 filters = Array(arguments.dropFirst(2))
 collationRows(folder)
+branchCollationRows()
 normalizationRows(folder)
 segmentationRows(folder)
 caseRows(folder)

@@ -2,6 +2,7 @@
 // Verification/benchmarks/benchmark-plan.md). Each row's outputs are defined so that ICU4C/bench.cpp can give the same
 // bytes: a comparison as "-1", "0", "1"; a boundary as its offset in UTF-8 bytes.
 
+import Foundation
 import Core
 import Collation
 import Normalization
@@ -31,6 +32,29 @@ func collationRows(_ folder: String) {
         measure("collation.create.\(locale)", items: 1) {
             var hash = OutputHash()
             hash.add(Collator(locale: locale).compare("a", "b") == .ascending ? "-1" : "x")
+            return hash.value
+        }
+    }
+}
+
+/// The 5 corpora of the user's swift-foundation branch port/collation (ascii, latin, cjk, paths, thai), which run.sh
+/// reads from that repository into work/bench/branch-corpora (BENCH_BRANCH_CORPORA): compared in "en", each line with
+/// the next, as the branch's own benchmark does.
+func branchCollationRows() {
+    guard let folder = ProcessInfo.processInfo.environment["BENCH_BRANCH_CORPORA"] else { return }
+    let collator = Collator(locale: "en")
+    for name in ["ascii", "latin", "cjk", "paths", "thai"] {
+        guard let text = try? String(contentsOfFile: folder + "/collation-" + name + ".txt", encoding: .utf8) else { continue }
+        let lines = text.split(separator: "\n").map(String.init)
+        measure("collation.branch.compare.\(name)", items: lines.count - 1) {
+            var hash = OutputHash()
+            for i in 0..<(lines.count - 1) {
+                switch collator.compare(lines[i], lines[i + 1]) {
+                case .ascending: hash.add("-1")
+                case .same: hash.add("0")
+                case .descending: hash.add("1")
+                }
+            }
             return hash.value
         }
     }
