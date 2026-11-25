@@ -95,7 +95,14 @@ func normalizationRows(_ folder: String) {
 
 /// The boundaries of a text as offsets in UTF-8 bytes, joined by spaces.
 func offsets(_ text: String, _ boundaries: [String.Index]) -> String {
-    boundaries.map { String(text.utf8.distance(from: text.startIndex, to: $0)) }.joined(separator: " ")
+    // Appended to one string, as the ICU4C side does (a map and a join made an array of strings: the benchmark's time,
+    // not the library's).
+    var out = ""
+    for boundary in boundaries {
+        if !out.isEmpty { out += " " }
+        out += String(text.utf8.distance(from: text.startIndex, to: boundary))
+    }
+    return out
 }
 
 func segmentationRows(_ folder: String) {
