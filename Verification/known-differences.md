@@ -149,6 +149,15 @@ occur in ordinary text; ICU4C gives the decomposed form the same key as icu4s. T
 with ICU4C's keys of its boundaries. Not fixed: the run did not change existing modules (Docs/Swift-Foundation-bugs/port-collation/
 Contractions-before-a-Hangul-syllable-2026-11-21.md).
 
+## Collation: text that is not FCD (found 2026-11-25 by the collation monkey)
+
+ICU4C's collators work with normalization off by default (UCOL_NORMALIZATION_MODE): they give canonically equivalent texts
+the same key only when the text is FCD, and its documentation leaves the result for other text open. A text whose marks
+need canonical reordering across characters ("\uFF71\u0304\u0338": U+0338, class 1, after U+0304, class 230) gets
+another sort key in ICU4C than its NFD; icu4s works on NFD and gives both the NFD's key, as ICU4C does with
+normalization on. 29 of 1,500 random strings were such texts; the comparison writes its random strings as FCD
+(`Verification/collation_monkey_strings.py`), and then all 720,000 lines are the same.
+
 ## Collation search (decision 169)
 
 - The last match (`lastRange(of:in:)`, ICU4C's usearch_last) at the very end of the text ends after a contraction there;

@@ -759,6 +759,13 @@ echo "== collation: the sort keys of $(wc -l < Verification/collation-strings.tx
 $VERIFY collate Verification/collation-strings.txt < $W/locales.txt > $W/collate-swift.txt
 icu $W/icu_collation Verification/collation-strings.txt < $W/locales.txt > $W/collate-icu.txt
 python3 -I -B Verification/compare_lines.py $W/collate-swift.txt $W/collate-icu.txt --show 10
+# Random FCD strings of the pools that tailorings and options read (Verification/collation_monkey_strings.py), in 60
+# locales with tailorings.
+python3 -I -B Verification/collation_monkey_strings.py 1500 > Verification/collation-monkey-strings.txt
+echo "== collation monkey: $(wc -l < Verification/collation-monkey-strings.txt | tr -d ' ') random strings (Verification/collation_monkey_strings.py), 8 sets of options, $(wc -l < Verification/collation-monkey-locales.txt | tr -d ' ') locales =="
+$VERIFY collate Verification/collation-monkey-strings.txt < Verification/collation-monkey-locales.txt > $W/collate-monkey-swift.txt
+icu $W/icu_collation Verification/collation-monkey-strings.txt < Verification/collation-monkey-locales.txt > $W/collate-monkey-icu.txt
+python3 -I -B Verification/compare_lines.py $W/collate-monkey-swift.txt $W/collate-monkey-icu.txt --show 10
 echo "== collation types: the same, for $(wc -l < Verification/collation-type-locales.txt | tr -d ' ') identifiers with the keyword co (Verification/collation-type-locales.txt) =="
 $VERIFY collate Verification/collation-strings.txt < Verification/collation-type-locales.txt > $W/collate-types-swift.txt
 icu $W/icu_collation Verification/collation-strings.txt < Verification/collation-type-locales.txt > $W/collate-types-icu.txt

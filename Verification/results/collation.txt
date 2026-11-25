@@ -1,5 +1,7 @@
 == collation: the sort keys of 64 strings (Verification/collation-strings.txt), 8 sets of options, in every locale ==
 compared: 512000 (locales: 1000). The same: 512000. Different: 0
+== collation monkey: 1500 random strings (Verification/collation_monkey_strings.py), 8 sets of options, 60 locales ==
+compared: 720000 (locales: 60). The same: 720000. Different: 0
 == collation types: the same, for 459 identifiers with the keyword co (Verification/collation-type-locales.txt) ==
 compared: 235008 (locales: 459). The same: 235008. Different: 0
 == collation keywords: the same, for 30 identifiers with option keywords (-u-ks-, -u-kn-, ...; Verification/collation-keyword-locales.txt; decision 164) ==
