@@ -399,10 +399,7 @@ struct RuleNumbers: Sendable {
         let groups = parts[0].split(separator: ",").map(\.count)
         let primary = groups.count > 1 ? groups[groups.count - 1] : 0
         let secondary = groups.count > 2 ? groups[groups.count - 2] : primary
-        let scale = pow10(fractionDigits)
-        var scaled = (abs(number) * scale).rounded(.toNearestOrEven)
-        if !scaled.isFinite { scaled = 0 }
-        var digits = RuleNumbers.wholeDigits(scaled)
+        var digits = RuleNumbers.scaledDigits(number, fraction: fractionDigits)
         if digits.count <= fractionDigits { digits = String(repeating: "0", count: fractionDigits - digits.count + 1) + digits }
         let integer = Array(digits.dropLast(fractionDigits)), fraction = String(digits.suffix(fractionDigits))
         var out = ""
@@ -417,14 +414,12 @@ struct RuleNumbers: Sendable {
         return (number < 0 ? symbols.minus : "") + out
     }
 
-    func pow10(_ count: Int) -> Double { (0..<count).reduce(1.0) { value, _ in value * 10 } }
-
-    /// The digits of a whole number that is not below 0, also above the range of Int64 ("1e+20" is 21 digits).
-    static func wholeDigits(_ value: Double) -> String {
-        // Below 2^53 every whole Double is its own shortest form; above it ICU4C's DecimalFormat writes the shortest digits
-        // that give the Double back ("…712,830" for 147453316292712832), as `description` does (found 2026-11-25 by a
-        // monkey of the numbers written by rules: armn, taml and their decimal fallback beyond their range).
-        if value < 9_007_199_254_740_992 { return String(Int64(value)) }
+    /// The digits of |number| × 10^fraction, rounded half to even, as ICU4C's DecimalFormat rounds: on the shortest
+    /// decimal digits that give the Double back, not in binary (found 2026-11-25 by the rule number monkey with another
+    /// seed: 65538.275 is "65,538.28", 39.005 is "39.00"; and above 2^53 "…712,830" for 147453316292712832, not "…832").
+    static func scaledDigits(_ number: Double, fraction: Int) -> String {
+        let value = abs(number)
+        guard value.isFinite, value > 0 else { return "0" }
         var text = "\(value)"
         var exponent = 0
         if let e = text.firstIndex(where: { $0 == "e" || $0 == "E" }) {
@@ -432,10 +427,25 @@ struct RuleNumbers: Sendable {
             text = String(text[..<e])
         }
         let parts = text.split(separator: ".", omittingEmptySubsequences: false)
-        var digits = String(parts[0]) + (parts.count > 1 ? String(parts[1]) : "")
-        let point = parts[0].count + exponent
-        if digits.count < point { digits += String(repeating: "0", count: point - digits.count) }
-        return String(digits.prefix(point))
+        var digits = Array((String(parts[0]) + (parts.count > 1 ? String(parts[1]) : "")).utf8)
+        // The number of digits before the point of the scaled value.
+        let point = parts[0].count + exponent + fraction
+        guard point >= 0 else { return "0" }
+        if digits.count < point { digits += Array(repeating: UInt8(ascii: "0"), count: point - digits.count) }
+        var kept = Array(digits[..<point])
+        let rest = digits[point...]
+        // Half to even: up when the rest is above a half, or a half exactly and the last kept digit is odd.
+        if let first = rest.first, first >= UInt8(ascii: "5") {
+            let above = first > UInt8(ascii: "5") || rest.dropFirst().contains { $0 != UInt8(ascii: "0") }
+            let odd = (kept.last.map { ($0 - UInt8(ascii: "0")) % 2 == 1 }) ?? false
+            if above || odd {
+                var index = kept.count - 1
+                while index >= 0 && kept[index] == UInt8(ascii: "9") { kept[index] = UInt8(ascii: "0"); index -= 1 }
+                if index >= 0 { kept[index] += 1 } else { kept.insert(UInt8(ascii: "1"), at: 0) }
+            }
+        }
+        let result = String(decoding: kept.drop { $0 == UInt8(ascii: "0") }, as: UTF8.self)
+        return result.isEmpty ? "0" : result
     }
 }
 

@@ -38,9 +38,16 @@ int main(int argc, char **argv) {
         for (int w = 0; w < 3; w++) {
             for (const std::string &number : numbers) {
                 std::string text = number[0] == '-' || number[0] == '+' ? number.substr(1) : number;
-                size_t point = text.find('.');
-                int integerDigits = (int)(point == std::string::npos ? text.size() : point);
-                int fractionDigits = point == std::string::npos ? 0 : (int)(text.size() - point - 1);
+                // The digits as written, with an exponent applied ("1.5e2" is 150, no fraction digits; found 2026-11-25 when
+                // the monkey's other seed wrote one): the mantissa's digits moved by the exponent.
+                size_t e = text.find_first_of("eE");
+                int exponent = e == std::string::npos ? 0 : atoi(text.c_str() + e + 1);
+                std::string mantissa = e == std::string::npos ? text : text.substr(0, e);
+                size_t point = mantissa.find('.');
+                int integerDigits = (int)(point == std::string::npos ? mantissa.size() : point) + exponent;
+                int fractionDigits = (point == std::string::npos ? 0 : (int)(mantissa.size() - point - 1)) - exponent;
+                if (integerDigits < 1) integerDigits = 1;
+                if (fractionDigits < 0) fractionDigits = 0;
                 UErrorCode status = U_ZERO_ERROR;
                 NumberFormat *format = NumberFormat::createInstance(icuLocale, status);
                 format->setMinimumIntegerDigits(integerDigits);

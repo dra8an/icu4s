@@ -17,8 +17,18 @@ import Testing
     /// The digits of a whole Double for a decimal fallback: above 2^53 the shortest digits that give it back, as ICU4C's
     /// DecimalFormat (found 2026-11-25 by the rule number monkey: armn's fallback beyond its range).
     @Test func wholeDigitsOfLargeDoubles() {
-        #expect(RuleNumbers.wholeDigits(147_453_316_292_712_823) == "147453316292712830")
-        #expect(RuleNumbers.wholeDigits(9_007_199_254_740_991) == "9007199254740991")
-        #expect(RuleNumbers.wholeDigits(1e20) == "100000000000000000000")
+        #expect(RuleNumbers.scaledDigits(147_453_316_292_712_823, fraction: 0) == "147453316292712830")
+        #expect(RuleNumbers.scaledDigits(9_007_199_254_740_991, fraction: 0) == "9007199254740991")
+        #expect(RuleNumbers.scaledDigits(1e20, fraction: 0) == "100000000000000000000")
+    }
+
+    /// Rounding to the pattern's fraction digits, half to even on the decimal digits, as ICU4C (the rule number monkey,
+    /// another seed, 2026-11-25).
+    @Test func roundingOnDecimalDigits() {
+        #expect(RuleNumbers.scaledDigits(65538.275, fraction: 2) == "6553828")
+        #expect(RuleNumbers.scaledDigits(39.005, fraction: 2) == "3900")
+        #expect(RuleNumbers.scaledDigits(0.5, fraction: 0) == "0" && RuleNumbers.scaledDigits(1.5, fraction: 0) == "2")
+        #expect(RuleNumbers.scaledDigits(9.995, fraction: 2) == "1000" && RuleNumbers.scaledDigits(0.004, fraction: 2) == "0")
+        #expect(RuleNumbers.scaledDigits(-2.25, fraction: 1) == "22" && RuleNumbers.scaledDigits(1e-7, fraction: 2) == "0")
     }
 }
