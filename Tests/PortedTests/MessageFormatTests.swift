@@ -417,3 +417,76 @@ private func run(_ fields: [String], _ locale: String) -> String {
         #expect(deepestText == String(repeating: "A", count: 255) + "text" + String(repeating: "a", count: 255))
     }
 }
+
+/// The tests of ICU4C's cmsgtst.c (the C API of MessageFormat: u_formatMessage, umsg_format), with ICU4C's names and
+/// expected values; the zone is America/Los_Angeles, as ctest_setTimeZone sets it. The parse halves of the round trips
+/// are not built (decision 139).
+@Suite struct CMessageFormatTest {
+    private func message(_ pattern: String, _ locale: String = "en-US") throws -> MessageFormat {
+        let zone = try #require(full.timeZones.zone(identifier: "America/Los_Angeles"))
+        return try full.messageFormatData.messageFormat(pattern, inLocaleIdentifier: locale, calendars: allCalendars, fallback: allCalendars[0],
+                                                        offsetFromUTC: 0, timeZone: zone)
+    }
+
+    private func check(_ made: String, _ expected: String) {
+        #expect(made.unicodeScalars.elementsEqual(expected.unicodeScalars), "\(made)")
+    }
+
+    @Test func MessageFormatTest() throws {
+        let arguments: [MessageArgument] = [.int(1), .double(3456), .date(secondsSince1970: 1_000_000)]
+        let cases: [(String, String)] = [
+            ("Quotes '', '{', a {0,number,integer} '{'0}", "Quotes ', {, a 1 {0}"),
+            ("You deposited {0,number,integer} times an amount of {1,number,currency} on {2,date,short}",
+             "You deposited 1 times an amount of $3,456.00 on 1/12/70"),
+            ("'{'2,time,full}, for {1, number }, {0,number,integer} is {2,time,full} and full date is {2,date,full}",
+             "{2,time,full}, for 3,456, 1 is 5:46:40\u{202F}AM Pacific Standard Time and full date is Monday, January 12, 1970"),
+            ("'{'1,number,percent} for {0,number,integer} is {1,number,percent}", "{1,number,percent} for 1 is 345,600%")]
+        for (pattern, expected) in cases { check(try message(pattern).format(arguments), expected) }
+    }
+
+    @Test func TestSampleMessageFormat() throws {
+        check(try message("There are {0} files on {1,date}").format([.string("abc"), .date(secondsSince1970: 837_039_928.046)]),
+              "There are abc files on Jul 10, 1996")
+        check(try message("The disk \"{0}\" contains {1,number,integer} file(s)").format([.string("MyDisk"), .int(23)]),
+              "The disk \"MyDisk\" contains 23 file(s)")
+        check(try message("You made a {0} of {1,number,currency}").format([.string("deposit"), .double(500)]), "You made a deposit of $500.00")
+    }
+
+    /// 1999-03-18 at midnight in Los Angeles (UTC-8).
+    private func formatThePlanet() throws {
+        let made = try message("On {0, date, long}, there was a {1} on planet {2,number,integer}")
+            .format([.date(secondsSince1970: 921_744_000), .string("disturbance in force"), .int(7)])
+        check(made, "On March 18, 1999, there was a disturbance in force on planet 7")
+    }
+
+    @Test func TestSampleFormatAndParse() throws { try formatThePlanet() }
+
+    @Test func TestSampleFormatAndParseWithError() throws { try formatThePlanet() }
+
+    @Test func TestNewFormatAndParseAPI() throws { try formatThePlanet() }
+
+    @Test func TestMsgFormatChoice() throws {
+        let format = try message("The disk {1} contains {0,choice,0#no files|1#one file|1<{0,number} files}")
+        check(try format.format([.double(100), .string("MyDisk")]), "The disk MyDisk contains 100 files")
+        check(try format.format([.double(0), .string("MyDisk")]), "The disk MyDisk contains no files")
+        check(try format.format([.double(1), .string("MyDisk")]), "The disk MyDisk contains one file")
+    }
+
+    /// The date 12:34:56.789 after the epoch: "12:mm:ss.SSS" writes it the same in any zone of whole hours.
+    @Test func TestJ904() throws {
+        let made = try message("Number {1,number,#0.000}, String {0}, Date {2,date,12:mm:ss.SSS}", "nl")
+            .format([.string("foo"), .double(1 / 7.0), .date(secondsSince1970: (789.0 + 1000 * (56 + 60 * (34 + 60 * 12))) / 1000)])
+        check(made, "Number 0,143, String foo, Date 12:34:56.789")
+    }
+
+    @Test func TestMessageWithUnusedArgNumber() throws {
+        check(try message("abc {1} def", "en").format([.string("x"), .string("y")]), "abc y def")
+    }
+
+    @Test func TestMsgFormatSelect() throws {
+        check(try message("{0} est {1, select, female {all\u{E9}e} other {all\u{E9}}} \u{E0} Paris.", "fr").format([.string("Kirti"), .string("female")]),
+              "Kirti est all\u{E9}e \u{E0} Paris.")
+        check(try message("{0} est {1, select, female {{2,number,integer} all\u{E9}e} other {all\u{E9}}} \u{E0} Paris.", "fr")
+                .format([.string("Noname"), .string("other"), .int(6)]), "Noname est all\u{E9} \u{E0} Paris.")
+    }
+}

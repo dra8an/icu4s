@@ -2309,20 +2309,20 @@ cintltst	cloctst.c	TestBug23031VaPosixManyVariants	not applicable	C-only behavio
 cintltst	cloctst.c	TestExcessivelyLongIDs	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
 cintltst	cloctst.c	TestUldnNameVariants	ported	PortedTests/LocaleDisplayNamesTests.swift
 cintltst	cmsgtst.c	OpenMessageFormatTest	not applicable	It checks the C API umsg_open, umsg_clone, umsg_setLocale and umsg_getLocale, umsg_applyPattern and umsg_toPattern, object and C-wrapper APIs by design (decision 101) (read 2026-11-23)
-cintltst	cmsgtst.c	MessageFormatTest	missing	Through the C API (u_formatMessage, u_formatMessageWithError, umsg_format with buffer preflighting and umsg_parse: not applicable by decision 101 and not built by decision 139) it checks 5 en_US patterns with apostrophes, integer, currency, percent and dates in America/Los_Angeles, results icu4s produces except the zone name "Pacific Standard Time" of {2,time,full} (decision 157); not ported, and the comparison with ICU4C covers the other kinds (read 2026-11-23)
-cintltst	cmsgtst.c	TestSampleMessageFormat	missing	Through u_formatMessage it checks 3 en_US messages (a string and a medium date, an integer, a currency), results icu4s produces; not ported, and the comparison with ICU4C covers these kinds (read 2026-11-23)
-cintltst	cmsgtst.c	TestSampleFormatAndParse	missing	Through u_formatMessage it checks "On {0, date, long}, there was a {1} on planet {2,number,integer}" in en_US for 1999-03-18 in America/Los_Angeles, a result icu4s produces, then parses it back with u_parseMessage (not built, decision 139); the format part is not ported, and the comparison with ICU4C covers dates and integers (read 2026-11-23)
-cintltst	cmsgtst.c	TestSampleFormatAndParseWithError	missing	The same format and parse round trip as TestSampleFormatAndParse through u_formatMessageWithError and u_parseMessageWithError: the formatted "On March 18, 1999, ..." is a result icu4s produces, the parse is not built (decision 139); not ported, and the comparison with ICU4C covers dates and integers (read 2026-11-23)
-cintltst	cmsgtst.c	TestNewFormatAndParseAPI	missing	The same format and parse round trip as TestSampleFormatAndParse through umsg_open, umsg_format and umsg_parse: the formatted "On March 18, 1999, ..." is a result icu4s produces, the parse is not built (decision 139); not ported, and the comparison with ICU4C covers dates and integers (read 2026-11-23)
-cintltst	cmsgtst.c	TestMsgFormatChoice	missing	Through u_formatMessage it checks "The disk {1} contains {0,choice,0#no files|1#one file|1<{0,number} files}" in en_US for 100, 0 and 1, results icu4s produces; not ported, and the comparison with ICU4C covers choice arguments (read 2026-11-23)
+cintltst	cmsgtst.c	MessageFormatTest	ported	PortedTests/MessageFormatTests.swift
+cintltst	cmsgtst.c	TestSampleMessageFormat	ported	PortedTests/MessageFormatTests.swift
+cintltst	cmsgtst.c	TestSampleFormatAndParse	ported	PortedTests/MessageFormatTests.swift
+cintltst	cmsgtst.c	TestSampleFormatAndParseWithError	ported	PortedTests/MessageFormatTests.swift
+cintltst	cmsgtst.c	TestNewFormatAndParseAPI	ported	PortedTests/MessageFormatTests.swift
+cintltst	cmsgtst.c	TestMsgFormatChoice	ported	PortedTests/MessageFormatTests.swift
 cintltst	cmsgtst.c	TestParseMessage	not built	It parses 2 texts with u_parseMessage (a string and a currency, an integer and a string), and parsing is not built (decision 139) (read 2026-11-23)
 cintltst	cmsgtst.c	TestMessageFormatWithValist	not applicable	It runs MessageFormatTest's 5 cases through u_vformatMessage, the va_list variant of the C API, by design (decision 101); the cases themselves are those of MessageFormatTest (read 2026-11-23)
 cintltst	cmsgtst.c	TestParseMessageWithValist	not applicable	It runs TestParseMessage's 2 cases through u_vparseMessage, the va_list variant of the C API (decision 101), and parsing itself is not built (decision 139) (read 2026-11-23)
-cintltst	cmsgtst.c	TestJ904	missing	Through u_formatMessage it checks "Number {1,number,#0.000}, String {0}, Date {2,date,12:mm:ss.SSS}" in nl ("Number 0,143, String foo, Date 12:34:56.789"), a result icu4s produces; not ported, and the comparison with ICU4C covers number and date patterns (read 2026-11-23)
+cintltst	cmsgtst.c	TestJ904	ported	PortedTests/MessageFormatTests.swift
 cintltst	cmsgtst.c	MessageLength	not applicable	It checks that u_formatMessage uses only the given pattern length (6 of "123{0}456{0}" gives "123abc"), the C API's length argument, which a Swift string does not have, by design (decision 101) (read 2026-11-23)
-cintltst	cmsgtst.c	TestMessageWithUnusedArgNumber	missing	Through u_formatMessage it checks that "abc {1} def" with 2 arguments gives "abc y def" (the bug was in the C varargs wrapper with an unused argument number), a result icu4s produces; not ported, and the comparison with ICU4C covers arguments out of order but not an unused one (read 2026-11-23)
+cintltst	cmsgtst.c	TestMessageWithUnusedArgNumber	ported	PortedTests/MessageFormatTests.swift
 cintltst	cmsgtst.c	TestErrorChaining	not applicable	It checks that umsg_* functions keep an incoming error code and give U_ILLEGAL_ARGUMENT_ERROR for null arguments, C error-code handling by design (decision 101) (read 2026-11-23)
-cintltst	cmsgtst.c	TestMsgFormatSelect	missing	Through u_formatMessage it checks 2 fr select patterns, one with a nested integer, results icu4s produces; not ported, and the comparison with ICU4C covers select and nesting (read 2026-11-23)
+cintltst	cmsgtst.c	TestMsgFormatSelect	ported	PortedTests/MessageFormatTests.swift
 cintltst	cnmdptst.c	TestPatterns	ported	PortedTests/NumberFormatTests.swift
 cintltst	cnmdptst.c	TestQuotes	ported	PortedTests/NumberFormatTests.swift
 cintltst	cnmdptst.c	TestExponential	ported	PortedTests/NumberFormatTests.swift
