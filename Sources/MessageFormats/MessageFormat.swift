@@ -69,6 +69,11 @@ public struct MessageFormat: Sendable {
         /// The name of the argument of each part that names one ("" for the other parts), made once (S2, 2026-11-24:
         /// the name was made from the pattern's UTF-16 for every argument of every call).
         let argumentNames: [String]
+        /// The pattern as a String, and the index in it of each UTF-16 offset of the pattern (and of its end): the runs of
+        /// text between the parts are appended as substrings of it (S2, 2026-11-24: the message was written as UTF-16
+        /// and made a String at the end). A part's limits are never inside a surrogate pair.
+        let text: String
+        let textIndexes: [String.Index]
 
         init(pattern: MessagePattern, locale: String, formatters: [Int: ArgumentFormatter], defaultNumber: NumberOptionsFormatter,
              defaultDate: DatePatternFormatter?, cardinal: PluralRuleSet, ordinal: PluralRuleSet, offsetFromUTC: Int, timeZone: TimeZoneRules?) {
@@ -77,6 +82,12 @@ public struct MessageFormat: Sendable {
             for (index, formatter) in formatters { byIndex[index] = formatter }
             self.formatters = byIndex
             (self.cardinal, self.ordinal, self.offsetFromUTC, self.timeZone) = (cardinal, ordinal, offsetFromUTC, timeZone)
+            text = String(decoding: pattern.msg, as: UTF16.self)
+            var indexes: [String.Index] = []
+            indexes.reserveCapacity(pattern.msg.count + 1)
+            for index in text.utf16.indices { indexes.append(index) }
+            indexes.append(text.endIndex)
+            textIndexes = indexes
             argumentNames = pattern.parts.indices.map { i in
                 i > 0 && pattern.parts[i - 1].type == .argStart ? pattern.substring(pattern.parts[i]) : ""
             }
@@ -87,18 +98,18 @@ public struct MessageFormat: Sendable {
 
     /// Formats with numbered arguments ("{0}", "{1}").
     public func format(_ arguments: [MessageArgument]) throws -> String {
-        var out: [UInt16] = []
-        out.reserveCapacity(state.pattern.msg.count + 32)
+        var out = ""
+        out.reserveCapacity(state.text.utf8.count + 32)
         try format(0, nil, { name, number in number.flatMap { $0 >= 0 && $0 < arguments.count ? arguments[$0] : nil } }, &out)
-        return string(fromUTF16: out)
+        return out
     }
 
     /// Formats with named arguments ("{name}").
     public func format(named arguments: [String: MessageArgument]) throws -> String {
-        var out: [UInt16] = []
-        out.reserveCapacity(state.pattern.msg.count + 32)
+        var out = ""
+        out.reserveCapacity(state.text.utf8.count + 32)
         try format(0, nil, { name, _ in arguments[name] }, &out)
-        return string(fromUTF16: out)
+        return out
     }
 
     /// ICU4C's PluralSelectorContext.
@@ -111,7 +122,7 @@ public struct MessageFormat: Sendable {
         /// The formatter of the number: the index of its part in `State.formatters`; -1: the locale's decimal format;
         /// nil: not chosen yet.
         var formatterIndex: Int?
-        var numberString: [UInt16] = []
+        var numberString = ""
         var forReplaceNumber = false
 
         init(_ start: Int, _ name: String, _ argument: MessageArgument, _ offset: Double) {
@@ -126,25 +137,25 @@ public struct MessageFormat: Sendable {
         return formatter.format(secondsSince1970: seconds, offsetFromUTC: state.offsetFromUTC)
     }
 
-    func formatNumber(_ f: NumberOptionsFormatter, _ argument: MessageArgument) throws -> [UInt16] {
+    func formatNumber(_ f: NumberOptionsFormatter, _ argument: MessageArgument) throws -> String {
         switch argument {
-        case .double(let d): return Array(f.format(d).utf16)
-        case .int(let i): return Array(f.format(i).utf16)
+        case .double(let d): return f.format(d)
+        case .int(let i): return f.format(i)
         default: throw MessageFormatError.illegalArgument
         }
     }
 
-    func formatDate(_ f: DatePatternFormatter, _ argument: MessageArgument) throws -> [UInt16] {
+    func formatDate(_ f: DatePatternFormatter, _ argument: MessageArgument) throws -> String {
         switch argument {
-        case .date(let s): return Array(formatDate(f, s).utf16)
-        case .double(let ms): return Array(formatDate(f, ms / 1000).utf16)
-        case .int(let ms): return Array(formatDate(f, Double(ms) / 1000).utf16)
+        case .date(let s): return formatDate(f, s)
+        case .double(let ms): return formatDate(f, ms / 1000)
+        case .int(let ms): return formatDate(f, Double(ms) / 1000)
         default: throw MessageFormatError.illegalArgument
         }
     }
 
     /// An argument with the formatter of the part at `index` (-1: the locale's decimal format), read in place.
-    func formatArgument(at index: Int, _ argument: MessageArgument) throws -> [UInt16] {
+    func formatArgument(at index: Int, _ argument: MessageArgument) throws -> String {
         if index < 0 { return try formatNumber(state.defaultNumber, argument) }
         switch state.formatters[index] {
         case .number(let f, _)?: return try formatNumber(f, argument)
@@ -153,14 +164,14 @@ public struct MessageFormat: Sendable {
         }
     }
 
-    func format(_ msgStart: Int, _ plural: PluralContext?, _ argument: (String, Int?) -> MessageArgument?, _ out: inout [UInt16]) throws {
+    func format(_ msgStart: Int, _ plural: PluralContext?, _ argument: (String, Int?) -> MessageArgument?, _ out: inout String) throws {
         let pattern = state.pattern
         let msg = pattern.msg
         var prevIndex = pattern.parts[msgStart].limit
         var i = msgStart + 1
         while true {
             let part = pattern.parts[i]
-            out += msg[prevIndex..<part.index]
+            if prevIndex < part.index { out += state.text[state.textIndexes[prevIndex]..<state.textIndexes[part.index]] }
             if part.type == .msgLimit { return }
             prevIndex = part.limit
             if part.type == .replaceNumber {
@@ -185,7 +196,7 @@ public struct MessageFormat: Sendable {
             let value = argument(argName, namePart.type == .argNumber ? namePart.value : nil)
             i += 1
             if value == nil {
-                out += "{\(argName)}".utf16
+                out += "{\(argName)}"
             } else if let context = plural, context.numberArgIndex == i - 2 {
                 if context.offset == 0 {
                     out += context.numberString.isEmpty ? try formatArgument(at: context.formatterIndex!, context.number) : context.numberString
@@ -199,8 +210,8 @@ public struct MessageFormat: Sendable {
                 case .double, .int: out += try formatNumber(state.defaultNumber, value!)
                 case .date(let s):
                     guard let df = state.defaultDate else { throw MessageFormatError.notBuilt("the locale's calendar for a date") }
-                    out += formatDate(df, s).utf16
-                case .string(let s): out += s.utf16
+                    out += formatDate(df, s)
+                case .string(let s): out += s
                 }
             } else if argType == .choice {
                 guard let number = value!.doubleValue else { throw MessageFormatError.illegalArgument }
