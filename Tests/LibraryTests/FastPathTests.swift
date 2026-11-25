@@ -155,3 +155,24 @@ fileprivate struct SplitMix {
         for c in UInt32(0x11A8)...0x11C2 { #expect(checks.isMaybe(c)) }
     }
 }
+
+/// The value of plural operands without parsing text (S2, 2026-11-24): the same Double as parsing the digits' text,
+/// for random digits and powers of 10, at the edges of the fast path too.
+@Suite struct PluralOperandsValueTests {
+    @Test func valueIsTheParsedText() {
+        var random = SplitMix(state: 2411_24)
+        var wrong: [String] = []
+        for _ in 0..<200_000 {
+            let count = 1 + random.below(18)
+            var digits = (0..<count).map { _ in UInt8(random.below(10)) }
+            if random.below(4) == 0 { digits[0] = 0 }
+            let scale = random.below(60) - 30
+            let text = String(decoding: digits.map { $0 + 48 }, as: UTF8.self) + "e\(scale)"
+            let expected = Double(text) ?? 0
+            let made = PluralOperands.value(digits, scale)
+            if made.bitPattern != expected.bitPattern { wrong.append(text) }
+        }
+        #expect(wrong.isEmpty, "\(wrong.prefix(5))")
+        #expect(PluralOperands.value([], 3) == 0)
+    }
+}
