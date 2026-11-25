@@ -75,6 +75,10 @@ print(AlphabeticIndex(addingEnglishLabelsTo: "de").label(of: "Ärger"))
 let index = AlphabeticIndex(locale: "de")
 for section in index.sections(of: ["Ärger", "Zoe", "Bach"], name: { $0 }) where !section.items.isEmpty { print(section.label, section.items) }
 ''', []),
+    "casemap": (["CaseMapping"], '''import CaseMapping
+let mapper = CaseMapper()
+print(mapper.lowercase(CommandLine.arguments.last!, locale: "tr"), mapper.uppercase("straße"))
+''', []),
     "gender": (["Genders"], '''import Genders
 print(ListGender(locale: "fr").gender(of: [.female, .male]))
 ''', []),

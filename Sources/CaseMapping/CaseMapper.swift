@@ -27,9 +27,16 @@ public struct CaseMapper: Sendable {
 
     /// The text in lower case. `locale`: the language decides the rules ("tr": İ is i, I is ı).
     public func lowercase(_ text: String, locale: String = "und") -> String {
+        let caseLocale = CaseLocale(locale)
+        return mapUTF8(text, caseLocale, upper: false) ?? lowercaseByCodePoints(text, caseLocale)
+    }
+
+    /// The lower case of a text one code point at a time, each with the whole text as context (the path before the fast
+    /// path on UTF-8, which the tests compare with it).
+    func lowercaseByCodePoints(_ text: String, _ locale: CaseLocale) -> String {
         let values = text.unicodeScalars.map(\.value)
         var out = String.UnicodeScalarView()
-        lowercase(values, 0, values.count, CaseLocale(locale), into: &out)
+        lowercase(values, 0, values.count, locale, into: &out)
         return String(out)
     }
 
@@ -43,13 +50,19 @@ public struct CaseMapper: Sendable {
 
     /// The text in upper case. `locale`: the language decides the rules ("el": no accents; "tr": i is İ).
     public func uppercase(_ text: String, locale: String = "und") -> String {
-        let values = text.unicodeScalars.map(\.value)
         let caseLocale = CaseLocale(locale)
-        if caseLocale == .greek { return greekUppercase(values) }
+        if caseLocale == .greek { return greekUppercase(text.unicodeScalars.map(\.value)) }
+        return mapUTF8(text, caseLocale, upper: true) ?? uppercaseByCodePoints(text, caseLocale)
+    }
+
+    /// The upper case (not Greek) of a text one code point at a time, each with the whole text as context (the path
+    /// before the fast path on UTF-8, which the tests compare with it).
+    func uppercaseByCodePoints(_ text: String, _ locale: CaseLocale) -> String {
+        let values = text.unicodeScalars.map(\.value)
         var out = String.UnicodeScalarView()
         for index in 0..<values.count {
             let context = CaseContext(text: values, start: index, limit: index + 1, lower: 0, upper: values.count)
-            appendResult(properties.toUpperOrTitle(values[index], context, caseLocale, upper: true), values[index], to: &out)
+            appendResult(properties.toUpperOrTitle(values[index], context, locale, upper: true), values[index], to: &out)
         }
         return String(out)
     }
@@ -59,6 +72,108 @@ public struct CaseMapper: Sendable {
         var out = String.UnicodeScalarView()
         for scalar in text.unicodeScalars { appendResult(properties.toFullFolding(scalar.value, turkic: turkic), scalar.value, to: &out) }
         return String(out)
+    }
+
+    // ------------------------------------------------------------ lower and upper case on UTF-8 (the fast path)
+
+    /// Lower or upper case (not Greek upper case) of the UTF-8 of a text into a temporary buffer: a code point without an
+    /// exception maps by its delta, as ucase_toFullLower/ucase_toFullUpper do; the text as code points (the context of
+    /// SpecialCasing) is made only for a code point with a conditional special case. Nil (the caller then maps one code
+    /// point at a time) when the text's UTF-8 is not contiguous, or when the output would not fit in 3 times the
+    /// text's UTF-8 and 16 bytes.
+    func mapUTF8(_ original: String, _ locale: CaseLocale, upper: Bool) -> String? {
+        // A native string's UTF-8 is contiguous; any other (bridged) takes the path by code points (nil). withUTF8 would
+        // bring the code that copies a string into the app.
+        return original.utf8.withContiguousStorageIfAvailable { source -> String? in
+            let count = source.count
+            if count == 0 { return "" }
+            let capacity = count * 3 + 16
+            return withUnsafeTemporaryAllocation(of: UInt8.self, capacity: capacity) { buffer -> String? in
+                let out = buffer.baseAddress!
+                var n = 0
+                var i = 0
+                var scalarIndex = 0
+                var values: [UInt32]? = nil
+                // ASCII letters with rules of their own: Turkish I and i, Lithuanian I and J.
+                let special = locale == .turkish || locale == .lithuanian
+                while i < count {
+                    let b = source[i]
+                    if b < 0x80 {
+                        if n >= capacity { return nil }
+                        let isI = b | 0x20 == 0x69 || b | 0x20 == 0x6A
+                        if !(special && isI) {
+                            if upper { out[n] = b &- 0x61 < 26 ? b &- 0x20 : b } else { out[n] = b &- 0x41 < 26 ? b &+ 0x20 : b }
+                            n += 1
+                            i += 1
+                            scalarIndex += 1
+                            continue
+                        }
+                    }
+                    // One code point.
+                    var c: UInt32
+                    var length: Int
+                    if b < 0x80 {
+                        c = UInt32(b); length = 1
+                    } else if b < 0xE0 {
+                        c = UInt32(b & 0x1F) << 6 | UInt32(source[i + 1] & 0x3F); length = 2
+                    } else if b < 0xF0 {
+                        c = UInt32(b & 0x0F) << 12 | UInt32(source[i + 1] & 0x3F) << 6 | UInt32(source[i + 2] & 0x3F); length = 3
+                    } else {
+                        c = UInt32(b & 0x07) << 18 | UInt32(source[i + 1] & 0x3F) << 12 | UInt32(source[i + 2] & 0x3F) << 6 | UInt32(source[i + 3] & 0x3F)
+                        length = 4
+                    }
+                    if n + 12 > capacity { return nil }
+                    let p = properties.props(c)
+                    if p & CaseProperties.exception == 0 {
+                        let changes = upper ? p & CaseProperties.typeMask == CaseProperties.lower : p & 2 != 0
+                        if changes {
+                            n = CaseMapper.writeUTF8(UInt32(Int32(c) + CaseProperties.delta(p)), out, n)
+                        } else {
+                            for k in 0..<length { out[n + k] = source[i + k] }
+                            n += length
+                        }
+                    } else {
+                        var context: CaseContext? = nil
+                        if properties.exc(Int(p >> 4)) & CaseProperties.conditionalSpecial != 0 {
+                            if values == nil { values = original.unicodeScalars.map(\.value) }
+                            context = CaseContext(text: values!, start: scalarIndex, limit: scalarIndex + 1, lower: 0, upper: values!.count)
+                        }
+                        let result = upper ? properties.toUpperOrTitle(c, context, locale, upper: true) : properties.toFullLower(c, context, locale)
+                        switch result {
+                        case .unchanged:
+                            for k in 0..<length { out[n + k] = source[i + k] }
+                            n += length
+                        case .code(let value):
+                            n = CaseMapper.writeUTF8(value, out, n)
+                        case .text(let mapped):
+                            if n + 4 * mapped.count > capacity { return nil }
+                            for value in mapped { n = CaseMapper.writeUTF8(value, out, n) }
+                        }
+                    }
+                    i += length
+                    scalarIndex += 1
+                }
+                return String(decoding: UnsafeBufferPointer(start: out, count: n), as: UTF8.self)
+            }
+        } ?? nil
+    }
+
+    /// Writes the UTF-8 of a code point at `n`; returns the offset after it.
+    @inline(__always)
+    static func writeUTF8(_ c: UInt32, _ out: UnsafeMutablePointer<UInt8>, _ n: Int) -> Int {
+        if c < 0x80 {
+            out[n] = UInt8(c)
+            return n + 1
+        } else if c < 0x800 {
+            out[n] = UInt8(0xC0 | c >> 6); out[n + 1] = UInt8(0x80 | c & 0x3F)
+            return n + 2
+        } else if c < 0x10000 {
+            out[n] = UInt8(0xE0 | c >> 12); out[n + 1] = UInt8(0x80 | (c >> 6) & 0x3F); out[n + 2] = UInt8(0x80 | c & 0x3F)
+            return n + 3
+        }
+        out[n] = UInt8(0xF0 | c >> 18); out[n + 1] = UInt8(0x80 | (c >> 12) & 0x3F)
+        out[n + 2] = UInt8(0x80 | (c >> 6) & 0x3F); out[n + 3] = UInt8(0x80 | c & 0x3F)
+        return n + 4
     }
 
     // ------------------------------------------------------------ Greek (GreekUpper of ICU4C)

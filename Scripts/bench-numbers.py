@@ -37,7 +37,7 @@ CASES = {
     "scientific": (["Numbers"], 'ScientificFormatter(locale: place)', "f.format(n)"),
     "units": (["Numbers", "Units"], 'UnitsFormatter(unit: "meter", locale: place)', "f.format(n)"),
     # The lower layer: the formatter of a skeleton, with the number as a decimal text (it has no DecimalNumber).
-    "skeleton": (["Numbers", "NumberSkeletons"], 'NumberFormat.tables.formatter(NumberOptions(skeleton: ".00 group-auto")!, inLocaleIdentifier: place)',
+    "skeleton": (["Numbers", "NumberSkeletons"], 'NumberOptionsFormatter(NumberOptions(skeleton: ".00 group-auto")!, locale: place)',
                  'f.format(decimal: n.description) ?? ""'),
 }
 ALL = ["decimal", "percent", "currency", "compact", "scientific", "units", "skeleton"]
@@ -48,7 +48,7 @@ import Core
 
 let place = CommandLine.arguments.count > 2 ? CommandLine.arguments[2] : "de"
 // What every app does, the reference too: a name of a region.
-print(RegionNames.regions.names(inLocaleIdentifier: place)["JP"] ?? "?")
+print(LocalizedNames(locale: place)["JP"] ?? "?")
 {body}
 '''
 

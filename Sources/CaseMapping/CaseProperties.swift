@@ -10,15 +10,23 @@ import Core
 enum CaseLocale: Sendable {
     case root, turkish, lithuanian, greek, dutch, armenian
 
-    /// ucase_getCaseLocale of ICU4C: by the language of the locale identifier, in any case.
+    /// ucase_getCaseLocale of ICU4C: by the language of the locale identifier, in any case (read from its UTF-8, with no
+    /// new string).
     init(_ identifier: String) {
-        let language = identifier.prefix { $0 != "-" && $0 != "_" && $0 != "@" }.lowercased()
-        switch language {
-        case "tr", "tur", "az", "aze": self = .turkish
-        case "lt", "lit": self = .lithuanian
-        case "el", "ell": self = .greek
-        case "nl", "nld": self = .dutch
-        case "hy", "hye": self = .armenian
+        var key: UInt32 = 0
+        var length = 0
+        for byte in identifier.utf8 {
+            if byte == 0x2D || byte == 0x5F || byte == 0x40 { break }
+            length += 1
+            if length > 3 { self = .root; return }
+            key = key << 8 | UInt32(byte >= 0x41 && byte <= 0x5A ? byte | 0x20 : byte)
+        }
+        switch key {
+        case 0x7472, 0x747572, 0x617A, 0x617A65: self = .turkish        // tr, tur, az, aze
+        case 0x6C74, 0x6C6974: self = .lithuanian                        // lt, lit
+        case 0x656C, 0x656C6C: self = .greek                             // el, ell
+        case 0x6E6C, 0x6E6C64: self = .dutch                             // nl, nld
+        case 0x6879, 0x687965: self = .armenian                          // hy, hye
         default: self = .root
         }
     }

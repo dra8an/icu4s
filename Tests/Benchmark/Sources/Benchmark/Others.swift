@@ -80,11 +80,14 @@ func alphabeticIndexRows(_ folder: String) {
 func genderRows() {
     let lists: [[Gender]] = [[.male], [.female], [.other], [.male, .male], [.female, .female], [.male, .female],
                              [.female, .other], [.male, .male, .female], [.female, .female, .female]]
+    // The word of each gender from a table, as the ICU4C side does ("\(gender)" goes through reflection: the time of the
+    // benchmark, not of the library).
+    let words = ["male", "female", "other"]
     for locale in ["en", "fr", "ar", "he"] {
         let listGender = ListGender(locale: locale)
         measure("gender.list.\(locale)", items: lists.count) {
             var hash = OutputHash()
-            for list in lists { hash.add("\(listGender.gender(of: list))") }
+            for list in lists { hash.add(words[listGender.gender(of: list).rawValue]) }
             return hash.value
         }
     }
