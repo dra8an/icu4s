@@ -622,3 +622,68 @@ private func propertyPattern(_ text: String) -> UnicodeSet { try! UnicodeSet(pat
         #expect(wrong.isEmpty, "\(wrong.prefix(8))")
     }
 }
+
+/// ucdtest.cpp's TestPropertiesUsingPpucd (the fallback of the run, 2026-11-25): the sets of some properties against
+/// ICU4C's ppucd.txt, read as ICU4C's PreparsedUCD (tools/toolutil/ppucd.cpp) reads it: a block line starts from the
+/// defaults, a cp line inside a block from the block's values, an unassigned line inside a block from the defaults (it
+/// changes every value the block set that now differs). Each line adds its range to a set when the property then has the
+/// value, and removes it when it has another; a binary property is "Name" (yes) or "-Name" (no).
+@Suite struct UnicodeTestPpucd {
+    @Test func TestPropertiesUsingPpucd() throws {
+        let path = LoadedData.checkout + "/experiments/02-icu4c-manifest/work/src/icu4c/source/data/unidata/ppucd.txt"
+        let text = try String(contentsOfFile: path, encoding: .utf8)
+        // The property as ppucd.txt names it, the value (nil: binary yes), and the set's pattern in icu4s.
+        let props: [(String, String?, String)] = [
+            ("IDSU", nil, "[:IDS_Unary_Operator:]"), ("ID_Compat_Math_Start", nil, "[:ID_Compat_Math_Start:]"),
+            ("ID_Compat_Math_Continue", nil, "[:ID_Compat_Math_Continue:]"),
+            ("NFD_QC", "N", "[:NFD_QC=N:]"), ("NFKD_QC", "N", "[:NFKD_QC=N:]"), ("NFC_QC", "N", "[:NFC_QC=N:]"), ("NFKC_QC", "N", "[:NFKC_QC=N:]"),
+            ("NFC_QC", "M", "[:NFC_QC=M:]"), ("NFKC_QC", "M", "[:NFKC_QC=M:]"),
+            ("InCB", "None", "[:InCB=None:]"), ("InCB", "Consonant", "[:InCB=Consonant:]"), ("InCB", "Extend", "[:InCB=Extend:]"),
+            ("InCB", "Linker", "[:InCB=Linker:]"), ("MCM", nil, "[:Modifier_Combining_Mark:]")]
+        // The value of a property on a line: "Y"/"N" for a binary one; nil when the line does not give it.
+        func explicit(_ fields: ArraySlice<Substring>, _ name: String, binary: Bool) -> String? {
+            for field in fields {
+                if binary {
+                    if field == name { return "Y" }
+                    if field == "-" + name { return "N" }
+                } else if field.hasPrefix(name + "=") {
+                    return String(field.dropFirst(name.count + 1))
+                }
+            }
+            return nil
+        }
+        var sets = [UnicodeSet](repeating: UnicodeSet(), count: props.count)
+        var defaults = [String?](repeating: nil, count: props.count), block = defaults
+        var blockSet = Set<Int>(), blockRange: ClosedRange<UInt32>? = nil
+        for line in text.split(separator: "\n") {
+            let fields = line.split(separator: "#", maxSplits: 1, omittingEmptySubsequences: false)[0].split(separator: ";", omittingEmptySubsequences: false)
+            guard fields.count >= 2, ["defaults", "block", "cp", "unassigned"].contains(fields[0]) else { continue }
+            let bounds = fields[1].components(separatedBy: "..").map { UInt32($0, radix: 16)! }
+            let range = bounds[0]...(bounds.last!)
+            let given = props.map { explicit(fields.dropFirst(2), $0.0, binary: $0.1 == nil) }
+            let inside = blockRange.map { $0.contains(range.lowerBound) && $0.contains(range.upperBound) } ?? false
+            var values = given, changed = Set(given.indices.filter { given[$0] != nil })
+            switch fields[0] {
+            case "defaults":
+                for i in props.indices { values[i] = given[i] ?? (props[i].1 == nil ? "N" : nil) }
+                defaults = values
+            case "block":
+                for i in props.indices { values[i] = given[i] ?? defaults[i] }
+                (block, blockSet, blockRange) = (values, changed, range)
+            case "cp":
+                for i in props.indices { values[i] = given[i] ?? (inside ? block[i] : defaults[i]) }
+            default:  // unassigned
+                for i in props.indices { values[i] = given[i] ?? defaults[i] }
+                if inside { changed = changed.union(blockSet).filter { values[$0] != block[$0] } }
+            }
+            for i in changed {
+                if values[i] == (props[i].1 ?? "Y") { sets[i].formUnion(UnicodeSet(range)) } else { sets[i].subtract(UnicodeSet(range)) }
+            }
+        }
+        for (i, (name, value, pattern)) in props.enumerated() {
+            let icu4s = propertyPattern(pattern)
+            #expect(!sets[i].isEmpty, "\(name)")
+            #expect(icu4s.ranges == sets[i].ranges, "\(name)=\(value ?? "Yes"): ppucd-icu4s \(sets[i].subtracting(icu4s).ranges.prefix(5)), icu4s-ppucd \(icu4s.subtracting(sets[i]).ranges.prefix(5))")
+        }
+    }
+}

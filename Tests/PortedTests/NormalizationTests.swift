@@ -6,6 +6,9 @@
 import Testing
 import Core
 import Normalization
+import UnicodeSets
+import UnicodeProperties
+import DataKit
 import TestSupport
 
 private let nfc = full.canonicalNormalization.composingNormalizer()
@@ -251,6 +254,48 @@ struct FCDTests {
             let made = fcd.normalize(text(values))
             #expect(fcd.isNormalized(made))
             if want == .yes { #expect(made.unicodeScalars.elementsEqual(text(values).unicodeScalars)) }
+        }
+    }
+}
+
+/// tstnorm.cpp's TestSkippable (the fallback of the run, 2026-11-25): the NF*_Inert sets equal the sets ICU4C's
+/// initExpectedSkippables derives from the quick-check properties, ccc and the Hangul syllable type, with the NFC
+/// characters taken out that combine with a following NFC_QC=Maybe character.
+@Suite struct BasicNormalizerTest {
+    @Test func TestSkippable() throws {
+        let source = PropertySource(Registry.propertyKinds.map { row in
+            let (table, locales) = full.table(row.kind)
+            return (row.property, row.code, row.kind, row.type, table, locales)
+        })
+        func set(_ pattern: String) throws -> UnicodeSet { try UnicodeSet(pattern: pattern, properties: source) }
+        let row = Registry.propertyKinds.first { $0.kind == "properties/tccc" }!
+        let (table, locales) = full.table(row.kind)
+        let tccc = CodePointMap(table, locales, kind: row.code, name: row.kind, property: row.property)
+        let cccRow = Registry.propertyKinds.first { $0.kind == "properties/ccc" }!
+        let (cccTable, cccLocales) = full.table(cccRow.kind)
+        let ccc = CodePointMap(cccTable, cccLocales, kind: cccRow.code, name: cccRow.kind, property: cccRow.property)
+
+        var expectedNFC = try set("[[:NFC_QC=Yes:]&[:ccc=0:]-[:HST=LV:]]"), expectedNFKC = try set("[[:NFKC_QC=Yes:]&[:ccc=0:]-[:HST=LV:]]")
+        let combineBack = try set("[:NFC_QC=Maybe:]").ranges.flatMap { $0 }.map { ($0, ccc.value($0)) }
+        let unsure = expectedNFC.subtracting(try set("[[:C:][:Unified_Ideograph:][:HST=LVT:]]"))
+        for range in unsure.ranges {
+            for c in range {
+                let first = String(Unicode.Scalar(c)!)
+                let trailing = tccc.value(c)
+                for (c2, cc2) in combineBack where trailing == 0 || cc2 != 0 {
+                    if !nfc.isNormalized(first + String(Unicode.Scalar(c2)!)) {
+                        expectedNFC.subtract(UnicodeSet(c...c))
+                        expectedNFKC.subtract(UnicodeSet(c...c))
+                        break
+                    }
+                }
+            }
+        }
+        let cases = [("NFD", "[:NFD_Inert:]", try set("[[:NFD_QC=Yes:]&[:ccc=0:]]")), ("NFKD", "[:NFKD_Inert:]", try set("[[:NFKD_QC=Yes:]&[:ccc=0:]]")),
+                     ("NFC", "[:NFC_Inert:]", expectedNFC), ("NFKC", "[:NFKC_Inert:]", expectedNFKC)]
+        for (name, pattern, expected) in cases {
+            let skip = try set(pattern)
+            #expect(skip.ranges == expected.ranges, "\(name): skip-expect \(skip.subtracting(expected).ranges.prefix(5)), expect-skip \(expected.subtracting(skip).ranges.prefix(5))")
         }
     }
 }
