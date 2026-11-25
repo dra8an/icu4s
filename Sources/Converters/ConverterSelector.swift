@@ -87,7 +87,14 @@ public struct ConverterSelector: Sendable {
             }
             if left == 0 { break }
         }
-        return names.indices.filter { left >> UInt64($0) & 1 == 1 }.map { names[$0] }
+        // The names of the converters left, in their order, in one array (S2, 2026-11-24: a filter and a map).
+        var result: [String] = []
+        result.reserveCapacity(left.nonzeroBitCount)
+        while left != 0 {
+            result.append(names[left.trailingZeroBitCount])
+            left &= left - 1
+        }
+        return result
     }
 
     /// ucnvsel_selectForString: the converters that can convert all of the UTF-16 text. A lone surrogate is taken as
