@@ -15,3 +15,8 @@ compared: 324000 (locales: 1000). The same: 322742. Different: 1258
 == lists: the place of each item (FormattedList's element fields; decision 167), the same cases ==
 the 2 files do not have the same lines: 1258 only ours, 1258 only theirs
 compared: 322742 (locales: 1000). The same: 322742. Different: 0
+== list monkey: 400 random lists (Verification/list_monkey_cases.py), 9 styles, the texts and the places of the items (known: the 7 identifiers of decision 93) ==
+compared: 3600000 (locales: 1000). The same: 3586495. Different: 13505
+    locales with a difference: 7. sr-RO 3285, sr-TR 3285, ky-TR 2555, ku-AM 1095, ku-AZ 1095, ku-GE 1095, ku-TM 1095
+the 2 files do not have the same lines: 13505 only ours, 13505 only theirs
+compared: 3586495 (locales: 1000). The same: 3586495. Different: 0

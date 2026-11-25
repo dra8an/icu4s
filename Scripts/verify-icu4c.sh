@@ -763,6 +763,14 @@ echo "== lists: the place of each item (FormattedList's element fields; decision
 $VERIFY lists Verification/list-cases.txt parts < $W/locales.txt > $W/lists-parts-swift.txt
 icu $W/icu_lists Verification/list-cases.txt parts < $W/locales.txt > $W/lists-parts-icu.txt
 python3 -I -B Verification/compare_lines.py $W/lists-parts-swift.txt $W/lists-parts-icu.txt --show 10
+echo "== list monkey: $(wc -l < Verification/list-monkey-cases.txt | tr -d ' ') random lists (Verification/list_monkey_cases.py), 9 styles, the texts and the places of the items (known: the 7 identifiers of decision 93) =="
+python3 -I -B Verification/list_monkey_cases.py 400 > Verification/list-monkey-cases.txt
+$VERIFY lists Verification/list-monkey-cases.txt < $W/locales.txt > $W/list-monkey-swift.txt
+icu $W/icu_lists Verification/list-monkey-cases.txt < $W/locales.txt > $W/list-monkey-icu.txt
+python3 -I -B Verification/compare_lines.py $W/list-monkey-swift.txt $W/list-monkey-icu.txt | head -2 | cut -c1-300
+$VERIFY lists Verification/list-monkey-cases.txt parts < $W/locales.txt > $W/list-monkey-parts-swift.txt
+icu $W/icu_lists Verification/list-monkey-cases.txt parts < $W/locales.txt > $W/list-monkey-parts-icu.txt
+python3 -I -B Verification/compare_lines.py $W/list-monkey-parts-swift.txt $W/list-monkey-parts-icu.txt | head -2 | cut -c1-300
 # The golden file of the Swift tests: ICU4C's lists in some locales.
 printf "en\nes\nes-MX\nhe\nde\nja\nar\nen-IN\n" | icu $W/icu_lists Verification/list-cases.txt > Tests/Golden/lists-icu4c.txt
 } | tee Verification/results/lists.txt
