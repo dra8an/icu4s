@@ -3,5 +3,7 @@ compared: 5012 lines. The same: 5011. Different: 1
     input:  [a\U00020001\U00020400{ab}{b\uD840}{\uDC00a}]
     ours:   4754	error
     ICU4C:  4754	[a𠀁𠐀{ab}{b\uD840}{\uDC00a}]|61-61,20001-20001,20400-20400|61 62,62 D840,DC00 61
+== unicodeset monkey: 10000 random patterns (Verification/unicodeset_monkey_patterns.py: nested sets, operations, properties in every form, escapes, strings; some not valid) ==
+compared: 10000 lines. The same: 10000. Different: 0
 == unicodeset: a set in Swift's Regex, 14 cases, every match of <set>+ ==
 compared: 14 lines. The same: 14. Different: 0

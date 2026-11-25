@@ -932,6 +932,11 @@ echo "== unicodeset: the pattern, ranges and strings of $(wc -l < $W/unicodeset-
 $VERIFY unicodeset < $W/unicodeset-patterns.txt > $W/unicodeset-swift.txt
 icu $W/icu_unicodeset < $W/unicodeset-patterns.txt > $W/unicodeset-icu.txt
 python3 -I -B Verification/compare_exact.py $W/unicodeset-swift.txt $W/unicodeset-icu.txt --inputs $W/unicodeset-patterns.txt --show 12
+echo "== unicodeset monkey: $(wc -l < Verification/unicodeset-monkey-patterns.txt | tr -d ' ') random patterns (Verification/unicodeset_monkey_patterns.py: nested sets, operations, properties in every form, escapes, strings; some not valid) =="
+python3 -I -B Verification/unicodeset_monkey_patterns.py 10000 > Verification/unicodeset-monkey-patterns.txt
+$VERIFY unicodeset < Verification/unicodeset-monkey-patterns.txt > $W/unicodeset-monkey-swift.txt
+icu $W/icu_unicodeset < Verification/unicodeset-monkey-patterns.txt > $W/unicodeset-monkey-icu.txt
+python3 -I -B Verification/compare_exact.py $W/unicodeset-monkey-swift.txt $W/unicodeset-monkey-icu.txt --inputs Verification/unicodeset-monkey-patterns.txt --show 10
 # A UnicodeSet in Swift's Regex (decision 178): "<set>+" on the cases of Verification/regex-set-cases.txt, against ICU4C's
 # regular expressions.
 oracle icu_regex_sets.cpp "$I18N"
