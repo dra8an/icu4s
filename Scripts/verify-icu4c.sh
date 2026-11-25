@@ -742,6 +742,13 @@ $VERIFY casemap Verification/casemap-texts.txt < $W/locales.txt > $W/casemap-swi
 icu $W/icu_casemap Verification/casemap-texts.txt < $W/locales.txt > $W/casemap-icu.txt
 python3 -I -B Verification/compare_lines.py $W/casemap-swift.txt $W/casemap-icu.txt --show 10
 printf "en\ntr\naz\nlt\nel\nnl\nhy\nde\n" | icu $W/icu_casemap Verification/casemap-texts.txt > Tests/Golden/casemap-icu4c.txt
+# Random texts of the pools that the rules of context and language read (Verification/casemap_monkey_texts.py), in the
+# locales whose rules differ.
+python3 -I -B Verification/casemap_monkey_texts.py 3000 > Verification/casemap-monkey-texts.txt
+echo "== casemap monkey: $(wc -l < Verification/casemap-monkey-texts.txt | tr -d ' ') random texts (Verification/casemap_monkey_texts.py), 10 locales, 5 forms =="
+printf "und\nen\ntr\naz\nlt\nel\nnl\nhy\nde\nru\n" | $VERIFY casemap Verification/casemap-monkey-texts.txt > $W/casemap-monkey-swift.txt
+printf "und\nen\ntr\naz\nlt\nel\nnl\nhy\nde\nru\n" | icu $W/icu_casemap Verification/casemap-monkey-texts.txt > $W/casemap-monkey-icu.txt
+python3 -I -B Verification/compare_lines.py $W/casemap-monkey-swift.txt $W/casemap-monkey-icu.txt --show 10
 } | tee Verification/results/casemap.txt
 }
 

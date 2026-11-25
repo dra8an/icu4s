@@ -492,6 +492,8 @@ compared: 8004 (locales: 1). The same: 8004. Different: 0
 == casemap: every code point alone in root; 13 texts (Verification/casemap-texts.txt) in every locale; 5 forms ==
 compared: 5560320 (locales: 1). The same: 5560320. Different: 0
 compared: 65000 (locales: 1000). The same: 65000. Different: 0
+== casemap monkey: 3000 random texts (Verification/casemap_monkey_texts.py), 10 locales, 5 forms ==
+compared: 150000 (locales: 10). The same: 150000. Different: 0
 
 ######## collation
 == collation: the sort keys of 64 strings (Verification/collation-strings.txt), 8 sets of options, in every locale ==
