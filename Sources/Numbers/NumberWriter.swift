@@ -56,6 +56,10 @@ package final class NumberWriter: Sendable {
     package let minGrouping: Int
     /// The writer is for an amount of money: the separators of money, and a space between a currency and a digit.
     package let hasCurrency: Bool
+    /// The prefix and the suffix of the writer's own pattern and symbols for each sign type (positive, positive with a
+    /// sign, negative), with no approximately sign, per mille or dropped currency signs: made once, as ICU4C makes its
+    /// modifiers (S2, 2026-11-24: they were made from the pattern for every number). Index: 2 × sign + (0 prefix, 1 suffix).
+    let defaultAffixes: [(text: String, startsWithCurrency: Bool, endsWithCurrency: Bool, hasCurrency: Bool, hasPercent: Bool)]
     /// The table of numbers and where the locale starts in it, for what only some formatters look up (the range pattern).
     package let numbers: NumbersTable
     package let localeStart: Int?
@@ -94,8 +98,9 @@ package final class NumberWriter: Sendable {
             if let group = currency.ownGroup { symbols[14] = group }
         }
         self.symbols = symbols
-        affixSymbols = NumberAffixSymbols(minus: symbols[5], plus: symbols[4], percent: symbols[3], perMille: symbols[9], approximately: symbols[6],
-                                          currency: currency.map { [$0.symbol(request.currencyWidth), $0.code, $0.name(.other)] } ?? ["\u{A4}", "XXX", "XXX"])
+        let ownAffixSymbols = NumberAffixSymbols(minus: symbols[5], plus: symbols[4], percent: symbols[3], perMille: symbols[9], approximately: symbols[6],
+                                              currency: currency.map { [$0.symbol(request.currencyWidth), $0.code, $0.name(.other)] } ?? ["\u{A4}", "XXX", "XXX"])
+        affixSymbols = ownAffixSymbols
         // The pattern gives the places of the signs and the sizes of the groups: the pattern of the currency itself, or
         // the pattern for the kind of number.
         let item = request.patternItem
@@ -126,6 +131,9 @@ package final class NumberWriter: Sendable {
         }
         self.numbers = numbers
         localeStart = place.start
+        defaultAffixes = [pattern.affixText(prefix: true, .positive, ownAffixSymbols), pattern.affixText(prefix: false, .positive, ownAffixSymbols),
+                          pattern.affixText(prefix: true, .positiveWithSign, ownAffixSymbols), pattern.affixText(prefix: false, .positiveWithSign, ownAffixSymbols),
+                          pattern.affixText(prefix: true, .negative, ownAffixSymbols), pattern.affixText(prefix: false, .negative, ownAffixSymbols)]
     }
 
     // ------------------------------------------------------------ the pieces of a number
@@ -173,8 +181,14 @@ package final class NumberWriter: Sendable {
         // NaN counts as a zero (Signum of ICU4C): "-NaN" with auto and always, "NaN" with except-zero.
         let sign = NumberPattern.signType(value.plusSign && display == .auto ? .always : display, negative: value.isNegative,
                                           zero: value.isZeroish && !value.isInfinite)
-        let prefix = pattern.affixText(prefix: true, sign, approximately: approximately, perMilleReplacesPercent: perMille, dropCurrencySigns: dropCurrencySigns, affixSymbols)
-        let suffix = pattern.affixText(prefix: false, sign, approximately: approximately, perMilleReplacesPercent: perMille, dropCurrencySigns: dropCurrencySigns, affixSymbols)
+        let prefix, suffix: (text: String, startsWithCurrency: Bool, endsWithCurrency: Bool, hasCurrency: Bool, hasPercent: Bool)
+        if given == nil && givenSymbols == nil && !approximately && !perMille && !dropCurrencySigns {
+            let at = 2 * (sign == .positive ? 0 : sign == .positiveWithSign ? 1 : 2)
+            (prefix, suffix) = (defaultAffixes[at], defaultAffixes[at + 1])
+        } else {
+            prefix = pattern.affixText(prefix: true, sign, approximately: approximately, perMilleReplacesPercent: perMille, dropCurrencySigns: dropCurrencySigns, affixSymbols)
+            suffix = pattern.affixText(prefix: false, sign, approximately: approximately, perMilleReplacesPercent: perMille, dropCurrencySigns: dropCurrencySigns, affixSymbols)
+        }
         var pieces = NumberPieces()
         pieces.number = number
         (pieces.prefix, pieces.suffix) = (prefix.text, suffix.text)

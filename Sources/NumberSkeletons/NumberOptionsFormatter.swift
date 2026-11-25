@@ -18,6 +18,9 @@ public struct NumberOptionsFormatter: Sendable, NumberPiecesWriter {
     public let options: NumberOptions
     /// The writer of the digits and the text around them.
     package let writer: NumberWriter
+    /// The writer's pattern has the long name of the currency ("¤¤¤"), which depends on the plural form of the number:
+    /// looked for once (S2, 2026-11-24: on every call).
+    let patternHasCurrencyName: Bool
     /// The locale that the caller asked for, in canonical form.
     package var requestedLocale: String { writer.requestedLocale }
     /// True when the data has all that the full data has for the locale.
@@ -99,6 +102,9 @@ public struct NumberOptionsFormatter: Sendable, NumberPiecesWriter {
         request.groupingAsDecimalFormat = options.groupingAsDecimalFormat
         request.patternGrouping = options.patternGrouping
         writer = NumberWriter(numbers: numbers, locale: locale, request)
+        let pattern = writer.pattern
+        patternHasCurrencyName = [pattern.positive.prefix, pattern.positive.suffix, pattern.negative?.prefix ?? "", pattern.negative?.suffix ?? ""]
+            .contains(where: { $0.contains("\u{A4}\u{A4}\u{A4}") })
         // Compact notation.
         var compact: (any CompactFacts)?, pluralRules: CompiledPluralRules?
         if case .compact(let long) = options.notation, let makeCompact {
@@ -185,16 +191,22 @@ public struct NumberOptionsFormatter: Sendable, NumberPiecesWriter {
     /// A DecimalNumber as it is (see `writesAsIs`); a formatter whose own settings round (compact notation) rounds it.
     /// `approximately`: with the approximately sign of the locale ("~5%").
     package func format(_ number: DecimalNumber, asIs: Bool = true, approximately: Bool = false) -> String {
-        var copy = self
-        copy.writesAsIs = asIs
         // A notation that moves the digits (scientific, compact) has its own digits: the zeros that the number shows
         // before and after its digits do not count.
         let quantity = asIs ? number.quantity : number.quantity.unpadded
+        // The copy of this large struct only when the setting differs (S2, 2026-11-24: it was made on every call).
+        if writesAsIs == asIs { return formatted(quantity, approximately: approximately) }
+        var copy = self
+        copy.writesAsIs = asIs
+        return copy.formatted(quantity, approximately: approximately)
+    }
+
+    private func formatted(_ quantity: DecimalQuantity, approximately: Bool) -> String {
         if approximately {
-            let made = copy.pieces(quantity, approximately: true)
-            return made.tooManyDigits ? "" : copy.assemble(made)
+            let made = pieces(quantity, approximately: true)
+            return made.tooManyDigits ? "" : assemble(made)
         }
-        return copy.format(quantity)
+        return format(quantity)
     }
 
     /// The text, or nil for a number with too many digits (see `NumberPieces.maxDigits`).
@@ -234,6 +246,8 @@ public struct NumberOptionsFormatter: Sendable, NumberPiecesWriter {
         }
         var exponentText = ""
         var pattern = writer.pattern
+        // Whether the pattern and the symbols are still the writer's own: then the writer's affixes, made once, count (S2).
+        var ownPattern = true, ownSymbols = true
         var omitsNumber = false
         // The name of a currency depends on the plural form of the number as it is rounded, before a compact notation moves it.
         var nameOperands: PluralOperands?
@@ -244,12 +258,12 @@ public struct NumberOptionsFormatter: Sendable, NumberPiecesWriter {
         }
         // A pattern with the name of the currency in it ("#,##0.00 ¤¤¤"): the name in the plural form of the rounded number.
         var affixSymbols = writer.affixSymbols
-        if let currency, [pattern.positive.prefix, pattern.positive.suffix, pattern.negative?.prefix ?? "", pattern.negative?.suffix ?? ""]
-            .contains(where: { $0.contains("\u{A4}\u{A4}\u{A4}") }) {
+        if let currency, patternHasCurrencyName {
             var copy = value
             round(&copy)
             let category = copy.isNaN || copy.isInfinite ? .other : pluralRules?.category(copy.pluralOperands()) ?? .other
             affixSymbols = affixSymbols.withCurrencyName(currency.name(category))
+            ownSymbols = false
         }
         switch options.notation {
         case .simple:
@@ -258,7 +272,7 @@ public struct NumberOptionsFormatter: Sendable, NumberPiecesWriter {
             // The module CompactNumbers moves and rounds the number, and gives the pattern for it.
             guard let compact, !value.isNaN, !value.isInfinite else { round(&value); break }
             let found = compact.apply(&value, round: { self.round(&$0) }, rules: pluralRules)
-            if let parsed = found.pattern { (pattern, omitsNumber) = (parsed, found.omitsNumber) }
+            if let parsed = found.pattern { (pattern, omitsNumber, ownPattern) = (parsed, found.omitsNumber, false) }
         case .scientific(let engineering, let minExponentDigits, let exponentSign):
             var zeroFraction: Int?
             if case .significant(let minSignificant, _)? = options.precision {
@@ -271,7 +285,7 @@ public struct NumberOptionsFormatter: Sendable, NumberPiecesWriter {
         // The width of the whole part.
         value.minInteger = max(value.minInteger, options.minIntegerDigits)
         if let maximum = options.maxIntegerDigits { value.applyMaxInteger(maximum) }
-        var pieces = writer.pieces(value, pattern: pattern, affixSymbols: affixSymbols, sign: options.sign, approximately: approximately,
+        var pieces = writer.pieces(value, pattern: ownPattern ? nil : pattern, affixSymbols: ownSymbols ? nil : affixSymbols, sign: options.sign, approximately: approximately,
                                    perMille: options.unit == .permille, dropCurrencySigns: currency != nil && options.currencyWidth == .hidden,
                                    decimalSeparatorAlways: options.decimalSeparatorAlways)
         (pieces.exponent, pieces.exponentValue) = (exponentText, exponentText.isEmpty ? nil : value.exponent)

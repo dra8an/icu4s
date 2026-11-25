@@ -27,7 +27,11 @@ public struct UnitsFormatter: Sendable {
     public let unit: String
 
     init(base: NumberOptionsFormatter, unit: String) {
-        storage = NumberFormatterBox(base)
+        // `format` writes a DecimalNumber as it is: the setting is made once here (S2, 2026-11-24: the lower layer
+        // copied itself on every call to set it).
+        var asIs = base
+        asIs.writesAsIs = true
+        storage = NumberFormatterBox(asIs)
         self.unit = unit
     }
 
@@ -37,8 +41,8 @@ public struct UnitsFormatter: Sendable {
 
     /// The text of a number of the unit: "5 m". A unit that the data does not have is written with its identifier.
     public func format(_ number: DecimalNumber) -> String {
-        let text = base.format(number)
-        return base.missing.isEmpty ? text : text + " " + unit
+        let text = storage.value.format(number)
+        return storage.value.missing.isEmpty ? text : text + " " + unit
     }
 }
 
