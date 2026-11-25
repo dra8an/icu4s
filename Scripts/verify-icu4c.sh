@@ -162,6 +162,13 @@ icu $W/icu_relative_time Verification/relative-time-numbers.txt < $W/locales.txt
 python3 -I -B Verification/compare_lines.py $W/reltime-swift.txt $W/reltime-icu.txt | cut -c1-300
 awk -F'\t' '$1=="en" || $1=="de" || $1=="ar" || $1=="pl"' $W/reltime-icu.txt > Tests/Golden/relative-time-icu4c.txt
 echo
+echo "== relative time monkey: $(wc -l < Verification/relative-time-monkey-numbers.txt | tr -d ' ') random numbers (Verification/relative_time_monkey_numbers.py), 3 widths, 8 units, numeric always and auto, every 5th identifier (known: the 7 identifiers of decision 93, ur-IN's week texts) =="
+python3 -I -B Verification/relative_time_monkey_numbers.py 120 > Verification/relative-time-monkey-numbers.txt
+awk 'NR%5==1' $W/locales.txt > $W/reltime-monkey-locales.txt
+$VERIFY relative-time Verification/relative-time-monkey-numbers.txt < $W/reltime-monkey-locales.txt > $W/reltime-monkey-swift.txt
+icu $W/icu_relative_time Verification/relative-time-monkey-numbers.txt < $W/reltime-monkey-locales.txt > $W/reltime-monkey-icu.txt
+python3 -I -B Verification/compare_lines.py $W/reltime-monkey-swift.txt $W/reltime-monkey-icu.txt | head -2 | cut -c1-300
+echo
 echo "== the relative date styles (UDAT_*_RELATIVE): 4 date styles, 3 time styles, 4 capitalizations, 7 days around today =="
 NOW=$(date +%s)
 $VERIFY relative-styles $NOW < $W/locales.txt > $W/relstyles-swift.txt
