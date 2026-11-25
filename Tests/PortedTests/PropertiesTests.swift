@@ -600,4 +600,25 @@ private func propertyPattern(_ text: String) -> UnicodeSet { try! UnicodeSet(pat
         #expect(checked > 280_000)
         #expect(wrong.isEmpty, "\(wrong.prefix(8))")
     }
+    /// The table of TestAdditionalProperties (binary and enumerated properties of 320 code points), as ICU4C's numbers:
+    /// Tests/Golden/cucdtst-additional-properties.tsv, made from the test's own table by
+    /// Verification/cucdtst_additional_properties.sh (compiled against ICU4C's headers).
+    @Test func TestAdditionalProperties() {
+        var wrong: [String] = [], checked = 0
+        for line in golden("cucdtst-additional-properties.tsv") {
+            let f = line.split(separator: "\t").map(String.init)
+            guard f.count == 4, let c = UInt32(f[1], radix: 16), let property = Int(f[2]), let value = Int(f[3]) else { continue }
+            // An undefined UProperty (the last 2 rows) gives 0 in ICU4C; here it has no data.
+            guard let row = Registry.propertyKinds.first(where: { $0.property == property && ($0.type == "binary" || $0.type == "int") }) else {
+                if value != 0 { wrong.append("no property \(property)") }
+                checked += 1
+                continue
+            }
+            let made = row.type == "binary" ? (set(row.kind).contains(c) ? 1 : 0) : map(row.kind).value(c)
+            if made != value { wrong.append("\(row.kind) U+\(f[1]): \(made) != \(value)") }
+            checked += 1
+        }
+        #expect(checked == 320)
+        #expect(wrong.isEmpty, "\(wrong.prefix(8))")
+    }
 }
