@@ -1,0 +1,18 @@
+lengths.json	0	en	2020-02-20T00:12:00.000	medium	medium	Feb 20, 2020, 12:12:00 AM
+lengths.json	0	en-u-ca-buddhist	2020-02-20T00:12:00.000	medium	medium	Feb 20, 2563 BE, 12:12:00 AM
+lengths.json	0	en-u-ca-japanese	2020-02-20T00:12:00.000	medium	medium	Feb 20, 2 Reiwa, 12:12:00 AM
+lengths.json	1	en	2000-01-30T22:15:11.000	short	short	1/30/00, 10:15 PM
+lengths.json	2	en	2045-02-01T18:45:10.000	long		February 1, 2045
+lengths.json	2	en-u-ca-buddhist	2045-02-01T18:45:10.000	long		February 1, 2588 BE
+lengths.json	2	en-u-ca-japanese	2045-02-01T18:45:10.000	long		February 1, 27 Reiwa
+lengths.json	2	ja-u-ca-japanese	2045-02-01T18:45:10.000	long		令和27年2月1日
+lengths.json	3	en	2045-02-01T18:45:10.000		medium	6:45:10 PM
+lengths.json	4	ru	2020-03-21T08:25:07.000	medium	short	21 мар. 2020 г., 08:25
+lengths.json	4	ru-u-ca-buddhist	2020-03-21T08:25:07.000	medium	short	21 мар. 2563 г. BE, 08:25
+lengths.json	4	ja-u-ca-japanese	2020-03-21T08:25:07.000	medium	short	令和2年3月21日 8:25
+lengths_with_preferences.json	0	en-u-hc-h12	2020-02-20T00:12:00.000	medium	medium	Feb 20, 2020, 12:12:00 AM
+lengths_with_preferences.json	1	en-u-hc-h11	2020-02-20T00:12:00.000	medium	medium	Feb 20, 2020, 0:12:00 AM
+lengths_with_preferences.json	2	en-u-hc-h23	2020-02-20T00:12:00.000	medium	medium	Feb 20, 2020, 00:12:00
+lengths_with_preferences.json	3	ja-u-hc-h11	2020-02-20T00:12:00.000	full	medium	2020年2月20日木曜日 午前0:12:00
+lengths_with_preferences.json	4	ja-u-hc-h12	2020-02-20T00:12:00.000	full	medium	2020年2月20日木曜日 午前12:12:00
+lengths_with_preferences.json	5	ja-u-hc-h23	2020-02-20T00:12:00.000	full	medium	2020年2月20日木曜日 0:12:00

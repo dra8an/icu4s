@@ -1,0 +1,110 @@
+components-combine-datetime.json	0	en-u-hc-h12	2020-01-07T08:25:07.000	YMDE	medium	minute				Tue, Jan 7, 2020, 8:25 AM
+components-combine-datetime.json	1	en-u-hc-h12	2020-01-07T08:25:07.000	YMDE	long	minute				Tuesday, January 7, 2020 at 8:25 AM
+components-exact-matches.json	0	en	2020-01-07T08:25:07.000	Y	short		full			2020
+components-exact-matches.json	1	en	2020-01-07T08:25:07.000	YM	short		full			1/2020
+components-exact-matches.json	2	en	2020-01-07T08:25:07.000	YMD	short		full			1/7/2020
+components-exact-matches.json	3	en	2020-01-07T08:25:07.000	YMDE	short		full			Tue, 1/7/2020
+components-exact-matches.json	4	en	2020-01-07T08:25:07.000	YM	medium					Jan 2020
+components-exact-matches.json	5	en	2020-01-07T08:25:07.000	YMD	medium					Jan 7, 2020
+components-exact-matches.json	6	en	2020-01-07T08:25:07.000	YMDE	medium					Tue, Jan 7, 2020
+components-exact-matches.json	7	en	2020-01-07T08:25:07.000	YM	long					January 2020
+components-exact-matches.json	8	en	2020-01-07T08:25:07.000	M	medium					Jan
+components-exact-matches.json	9	en	2020-01-07T08:25:07.000	MD	short					1/7
+components-exact-matches.json	10	en	2020-01-07T08:25:07.000	MDE	short					Tue, 1/7
+components-exact-matches.json	11	en	2020-01-07T08:25:07.000	M	medium					Jan
+components-exact-matches.json	12	en	2020-01-07T08:25:07.000	MD	medium					Jan 7
+components-exact-matches.json	13	en	2020-01-07T08:25:07.000	MDE	medium					Tue, Jan 7
+components-exact-matches.json	14	en	2020-01-07T08:25:07.000	MD	long					January 7
+components-exact-matches.json	15	en	2020-01-07T08:25:07.000	D	short					7
+components-exact-matches.json	16	en	2020-01-07T08:25:07.000	DE	medium					7 Tue
+components-exact-matches.json	17	en	2020-01-07T08:25:07.000	E	medium					Tue
+components-exact-matches.json	18	en	2020-01-07T08:25:07.000	E	medium	minute				Tue 8:25 AM
+components-exact-matches.json	19	en	2020-01-07T08:25:07.000	E	medium	second				Tue 8:25:07 AM
+components-exact-matches.json	20	en-u-hc-h23	2020-01-07T08:25:07.000	E	medium	minute				Tue, 08:25
+components-exact-matches.json	21	en-u-hc-h23	2020-01-07T08:25:07.000	E	medium	second				Tue, 08:25:07
+components-exact-matches.json	22	en-u-hc-h12	2020-01-07T08:25:07.000		short	hour				8 AM
+components-exact-matches.json	23	en-u-hc-h12	2020-01-07T08:25:07.000		short	minute				8:25 AM
+components-exact-matches.json	24	en-u-hc-h12	2020-01-07T08:25:07.000		short	second				8:25:07 AM
+components-exact-matches.json	25	en-u-hc-h23	2020-01-07T08:25:07.000		short	hour				08
+components-exact-matches.json	26	en-u-hc-h23	2020-01-07T08:25:07.000		short	minute				08:25
+components-exact-matches.json	27	en-u-hc-h23	2020-01-07T08:25:07.000		short	second				08:25:07
+components-width-differences.json	0	en	2020-01-07T08:25:07.000	Y	short					’20
+components-width-differences.json	1	en	2020-01-07T08:25:07.000	Y	medium		withEra			2020 AD
+components-width-differences.json	1	en-u-ca-buddhist	2020-01-07T08:25:07.000	Y	medium		withEra			2563 BE
+components-width-differences.json	1	en-u-ca-coptic	2020-01-07T08:25:07.000	Y	medium		withEra			1736 AM
+components-width-differences.json	1	fr-u-ca-coptic	2020-01-07T08:25:07.000	Y	medium		withEra			1736 ap. D.
+components-width-differences.json	1	en-u-ca-ethiopic	2020-01-07T08:25:07.000	Y	medium		withEra			2012 AM
+components-width-differences.json	1	fr-u-ca-ethiopic	2020-01-07T08:25:07.000	Y	medium		withEra			2012 AM
+components-width-differences.json	1	fr-u-ca-ethioaa	2020-01-07T08:25:07.000	Y	medium		withEra			7512 AA
+components-width-differences.json	4	en	2020-01-07T08:25:07.000	YMD	short		full			1/7/2020
+components-width-differences.json	4	en-u-ca-buddhist	2020-01-07T08:25:07.000	YMD	short		full			1/7/2563 BE
+components-width-differences.json	4	fr	2020-01-07T08:25:07.000	YMD	short		full			07/01/2020
+components-width-differences.json	4	en-u-ca-coptic	2020-01-07T08:25:07.000	YMD	short		full			4/28/1736 AM
+components-width-differences.json	4	fr-u-ca-coptic	2020-01-07T08:25:07.000	YMD	short		full			28/04/1736 ap. D.
+components-width-differences.json	5	en	2020-01-07T08:25:07.000	YMD	short			column		01/07/20
+components-width-differences.json	5	en-u-ca-buddhist	2020-01-07T08:25:07.000	YMD	short			column		01/07/2563 BE
+components-width-differences.json	5	fr	2020-01-07T08:25:07.000	YMD	short			column		07/01/2020
+components-width-differences.json	5	en-u-ca-coptic	2020-01-07T08:25:07.000	YMD	short			column		04/28/1736 AM
+components-width-differences.json	5	fr-u-ca-coptic	2020-01-07T08:25:07.000	YMD	short			column		28/04/1736 ap. D.
+components-width-differences.json	6	en	2020-01-07T08:25:07.000	YMD	medium					Jan 7, 2020
+components-width-differences.json	6	en-u-ca-buddhist	2020-01-07T08:25:07.000	YMD	medium					Jan 7, 2563 BE
+components-width-differences.json	6	fr	2020-01-07T08:25:07.000	YMD	medium					7 janv. 2020
+components-width-differences.json	6	en-u-ca-coptic	2020-01-07T08:25:07.000	YMD	medium					Kiahk 28, 1736 AM
+components-width-differences.json	6	fr-u-ca-coptic	2020-01-07T08:25:07.000	YMD	medium					28 kya. 1736 ap. D.
+components-width-differences.json	7	en	2020-01-07T08:25:07.000	YMD	long					January 7, 2020
+components-width-differences.json	7	en-u-ca-buddhist	2020-01-07T08:25:07.000	YMD	long					January 7, 2563 BE
+components-width-differences.json	7	fr	2020-01-07T08:25:07.000	YMD	long					7 janvier 2020
+components-width-differences.json	7	en-u-ca-coptic	2020-01-07T08:25:07.000	YMD	long					Kiahk 28, 1736 AM
+components-width-differences.json	7	fr-u-ca-coptic	2020-01-07T08:25:07.000	YMD	long					28 kyahk 1736 ap. D.
+components.json	0	en-u-hc-h23	2020-01-21T08:25:07.000	YMDE	long	second	withEra			Tuesday, January 21, 2020 AD at 08:25:07
+components.json	0	en-u-ca-buddhist-hc-h23	2020-01-21T08:25:07.000	YMDE	long	second	withEra			Tuesday, January 21, 2563 BE at 08:25:07
+components.json	0	en-u-ca-chinese-hc-h23	2020-01-21T08:25:07.000	YMDE	long	second	withEra			Tuesday, Twelfth Month 27, 2019(ji-hai) at 08:25:07
+components.json	0	zh-u-ca-chinese-hc-h23	2020-01-21T08:25:07.000	YMDE	long	second	withEra			2019己亥年腊月廿七星期二 08:25:07
+components.json	0	en-u-ca-japanese-hc-h23	2020-01-21T08:25:07.000	YMDE	long	second	withEra			Tuesday, January 21, 2 Reiwa at 08:25:07
+components.json	0	ja-u-ca-japanese-hc-h23	2020-01-21T08:25:07.000	YMDE	long	second	withEra			令和2年1月21日火曜日 8:25:07
+components.json	0	en-u-ca-coptic-hc-h23	2020-01-21T08:25:07.000	YMDE	long	second	withEra			Tuesday, Toba 12, 1736 AM at 08:25:07
+components.json	0	fr-u-ca-coptic-hc-h23	2020-01-21T08:25:07.000	YMDE	long	second	withEra			mardi 12 toubah 1736 ap. D. à 08:25:07
+components.json	0	en-u-ca-dangi-hc-h23	2020-01-21T08:25:07.000	YMDE	long	second	withEra			Tuesday, Twelfth Month 27, 2019(ji-hai) at 08:25:07
+components.json	0	fr-u-ca-dangi-hc-h23	2020-01-21T08:25:07.000	YMDE	long	second	withEra			2019(ji-hai) shí’èryuè 27, mardi à 08:25:07
+components.json	0	ko-u-ca-dangi-hc-h23	2020-01-21T08:25:07.000	YMDE	long	second	withEra			2019년(기해년) 12월 27일 화요일 08:25:07
+components.json	0	en-u-ca-indian-hc-h23	2020-01-21T08:25:07.000	YMDE	long	second	withEra			Tuesday, Magha 1, 1941 Śaka at 08:25:07
+components.json	0	en-u-ca-islamic-civil-hc-h23	2020-01-21T08:25:07.000	YMDE	long	second	withEra			Tuesday, Jumada I 25, 1441 AH at 08:25:07
+components.json	0	fr-u-ca-islamic-civil-hc-h23	2020-01-21T08:25:07.000	YMDE	long	second	withEra			mardi 25 joumada al oula 1441 AH à 08:25:07
+components.json	0	en-u-ca-islamic-umalqura-hc-h23	2020-01-21T08:25:07.000	YMDE	long	second	withEra			Tuesday, Jumada I 26, 1441 AH at 08:25:07
+components.json	0	fr-u-ca-islamic-umalqura-hc-h23	2020-01-21T08:25:07.000	YMDE	long	second	withEra			mardi 26 joumada al oula 1441 AH à 08:25:07
+components.json	0	en-u-ca-islamic-tbla-hc-h23	2020-01-21T08:25:07.000	YMDE	long	second	withEra			Tuesday, Jumada I 26, 1441 AH at 08:25:07
+components.json	0	fr-u-ca-islamic-tbla-hc-h23	2020-01-21T08:25:07.000	YMDE	long	second	withEra			mardi 26 joumada al oula 1441 AH à 08:25:07
+components.json	0	en-u-ca-persian-hc-h23	2020-01-21T08:25:07.000	YMDE	long	second	withEra			Tuesday, Bahman 1, 1398 AP at 08:25:07
+components.json	0	fr-u-ca-persian-hc-h23	2020-01-21T08:25:07.000	YMDE	long	second	withEra			mardi 1 bahman 1398 A. P. à 08:25:07
+components.json	0	en-u-ca-hebrew-hc-h23	2020-01-21T08:25:07.000	YMDE	long	second	withEra			Tuesday, 24 Tevet 5780 AM at 08:25:07
+components.json	0	fr-u-ca-hebrew-hc-h23	2020-01-21T08:25:07.000	YMDE	long	second	withEra			mardi 24 téveth 5780 A. M. à 08:25:07
+components.json	0	en-u-ca-ethiopic-hc-h23	2020-01-21T08:25:07.000	YMDE	long	second	withEra			Tuesday, Ter 12, 2012 AM at 08:25:07
+components.json	0	fr-u-ca-ethiopic-hc-h23	2020-01-21T08:25:07.000	YMDE	long	second	withEra			mardi 12 ter 2012 AM à 08:25:07
+components.json	0	fr-u-ca-ethioaa-hc-h23	2020-01-21T08:25:07.000	YMDE	long	second	withEra			mardi 12 ter 7512 AA à 08:25:07
+components.json	0	en-u-ca-roc-hc-h23	2020-01-21T08:25:07.000	YMDE	long	second	withEra			Tuesday, January 21, 109 Minguo at 08:25:07
+components.json	0	fr-u-ca-roc-hc-h23	2020-01-21T08:25:07.000	YMDE	long	second	withEra			mardi 21 janvier 109 RdC à 08:25:07
+components.json	0	zh-u-ca-roc-hc-h23	2020-01-21T08:25:07.000	YMDE	long	second	withEra			民国109年1月21日星期二 08:25:07
+components.json	1	en-u-ca-chinese-hc-h23	2023-03-10T14:15:07.123	YMDE	long	second	withEra			Friday, Second Month 19, 2023(gui-mao) at 14:15:07
+components.json	1	zh-u-ca-chinese-hc-h23	2023-03-10T14:15:07.123	YMDE	long	second	withEra			2023癸卯年二月十九星期五 14:15:07
+components.json	2	en-u-ca-chinese-hc-h23	2023-03-23T14:15:07.123	YMDE	long	second	withEra			Thursday, Second Monthbis 2, 2023(gui-mao) at 14:15:07
+components.json	2	zh-u-ca-chinese-hc-h23	2023-03-23T14:15:07.123	YMDE	long	second	withEra			2023癸卯年闰二月初二星期四 14:15:07
+components.json	3	en-u-ca-hebrew-hc-h23	2011-04-03T14:15:07.123	YMDE	long	second	withEra			Sunday, 28 Adar II 5771 AM at 14:15:07
+components.json	3	fr-u-ca-hebrew-hc-h23	2011-04-03T14:15:07.123	YMDE	long	second	withEra			dimanche 28 adar II 5771 A. M. à 14:15:07
+components.json	4	en-u-hc-h23	2022-05-03T14:15:07.123			second				14:15:07
+components.json	5	en-u-hc-h23	2022-05-03T14:15:07.0123			subsecond9				14:15:07.012300000
+components_hour_cycle.json	0	en-u-hc-h11	2020-01-07T00:25:07.000		short	minute				0:25 AM
+components_hour_cycle.json	1	en-u-hc-h12	2020-01-07T00:25:07.000		short	minute				12:25 AM
+components_hour_cycle.json	2	en-u-hc-h23	2020-01-07T00:25:07.000		short	minute				00:25
+components_hour_cycle.json	3	ar-EG-u-hc-h11	2020-01-07T00:25:07.000		short	minute				٠:٢٥ ص
+components_hour_cycle.json	4	ar-EG-u-hc-h12	2020-01-07T00:25:07.000		short	minute				١٢:٢٥ ص
+components_hour_cycle.json	5	ar-EG-u-hc-h23	2020-01-07T00:25:07.000		short	minute				٠٠:٢٥
+components_hour_cycle.json	6	en-u-hc-h11	2002-12-31T00:05:07.000		short	hour				0 AM
+components_hour_cycle.json	7	en-u-hc-h12	2002-12-31T00:05:07.000		short	hour				12 AM
+components_hour_cycle.json	8	en-u-hc-h23	2002-12-31T00:05:07.000		short	hour				00
+components_with_zones.json	0	en-u-hc-h23	2020-01-21T08:25:07.000+05:00	YMDE	long	second			GenericShort	Tuesday, January 21, 2020 at 08:25:07 GMT+5
+components_with_zones.json	1	en-u-hc-h23	2020-01-21T08:25:07.000+05:00	YMDE	long	second			GenericShort	Tuesday, January 21, 2020 at 08:25:07 GMT+5
+components_with_zones.json	2	en-u-hc-h23	2020-01-21T08:25:07.000+05:00	YMDE	long	second			GenericShort	Tuesday, January 21, 2020 at 08:25:07 GMT+5
+components_with_zones.json	3	en-u-hc-h23	2020-01-21T08:25:07.000+05:00	YMDE	long	second			GenericShort	Tuesday, January 21, 2020 at 08:25:07 GMT+5
+components_with_zones.json	4	en-u-hc-h23	2020-01-21T08:25:07.000+05:00	YMDE	long	second			LocalizedOffsetShort	Tuesday, January 21, 2020 at 08:25:07 GMT+5
+components_with_zones.json	6	zh-u-hc-h23	2020-01-21T08:25:07.000+05:00	YMDE	long	second			SpecificShort	2020年1月21日星期二 GMT+5 08:25:07
+components_with_zones.json	7	cv-u-hc-h23	2020-01-21T08:25:07.000+05:00	YMDE	long	second			SpecificShort	2020, кӑрлач, 21, ытлари кун, 08:25:07 (GMT+5)
