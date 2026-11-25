@@ -65,7 +65,7 @@ Scripts/get-icu-translit.sh                           # ICU4C's transliterators 
 python3 -I -B DataBuild/build.py pack --cldr work/cldr/common --out Data/full.pack                  # after a change in DataBuild
 python3 -I -B DataBuild/build.py header --pack Data/full.pack --out Sources/CData/include/CData.h
 python3 -I -B DataBuild/cut_reference.py              # Tests/Golden/cuts.json: the reference cuts that both tools must match
-Scripts/verify-icu4c.sh [component...]                # the comparison with ICU4C, one or more components; none: all (~10 min)
+Scripts/verify-icu4c.sh [component...]                # the comparison with ICU4C, one or more components; none: all (~45 min since the monkeys of 2026-11-25)
 Scripts/verify-icu4c.sh --list                        # the components: dates (1.5 min), zones (1.5), numbers (2.5), units (2), names (3), converters (4.5), lists (3 s), normalization (20 s), segmentation (3 s), casemap (35 s), collation (10 s), bidi (5 s), properties (5 s), unicodeset (15 s), idna (5 s), spoof (5 s), alphaindex (5 s), charsetdetection (5 s), gender (2 s), messageformat (10 s), stringprep (3 s), translit (9 s)
 Scripts/build-docs.sh                                 # DocC for every module into work/docs, Verification/docs-coverage.txt; exit code 1 when public symbols without a comment grew
 python3 -I -B Scripts/check-doc-examples.py [Module...]  # builds and runs each overview page's example as shown (~1 min); exit code 1 when one does not build or prints other than its comments
