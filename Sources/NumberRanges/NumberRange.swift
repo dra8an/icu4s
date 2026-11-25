@@ -101,8 +101,7 @@ extension NumberPiecesWriter {
             }
         }
         // The range pattern: the text before {0}, between the 2, after {1} (SimpleModifier::formatTwoArgPattern).
-        let marked = icuSimpleFormat(writer.rangePattern, ["\u{F0000}", "\u{F0001}"])
-        let parts = marked.split(omittingEmptySubsequences: false, whereSeparator: { $0 == "\u{F0000}" || $0 == "\u{F0001}" }).map(String.init)
+        let parts = markedParts(icuSimpleFormat(writer.rangePattern, ["\u{F0000}", "\u{F0001}"]))
         let rangePrefix = parts.first ?? "", rangeSuffix = parts.count > 2 ? parts[2] : ""
         var infix = parts.count > 1 ? parts[1] : ""
         // A space on both sides of the infix when something is written twice.
@@ -135,8 +134,7 @@ extension NumberPiecesWriter {
         }
         // The unit or the currency name; when collapsed, in the plural form of the range (StandardPluralRanges::resolve).
         func split(_ pattern: String) -> (String, String) {
-            let marked = icuSimpleFormat(pattern, ["\u{F0000}"])
-            let halves = marked.split(separator: "\u{F0000}", maxSplits: 1, omittingEmptySubsequences: false).map(String.init)
+            let halves = markedParts(icuSimpleFormat(pattern, ["\u{F0000}"]))
             return (halves[0], halves.count > 1 ? halves[1] : "")
         }
         if collapseOuter {
@@ -161,6 +159,23 @@ extension NumberPiecesWriter {
         }
         return 5
     }
+}
+
+/// The texts of a marked pattern between the marks U+F0000 and U+F0001, by scalars (S2, 2026-11-24: the split by
+/// characters was a sixth of a range's time). A mark is a private use character: it is never part of a character with
+/// the text next to it.
+private func markedParts(_ marked: String) -> [String] {
+    var parts: [String] = [], current = String.UnicodeScalarView()
+    for scalar in marked.unicodeScalars {
+        if scalar.value == 0xF0000 || scalar.value == 0xF0001 {
+            parts.append(String(current))
+            current = String.UnicodeScalarView()
+        } else {
+            current.append(scalar)
+        }
+    }
+    parts.append(String(current))
+    return parts
 }
 
 extension NumberWriter {
