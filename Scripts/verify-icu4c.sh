@@ -432,6 +432,12 @@ icu $W/icu_rule_numbers Verification/rule-systems.txt Verification/rule-numbers.
 python3 -I -B Verification/compare_lines.py $W/rules-swift.txt $W/rules-icu.txt | cut -c1-300
 awk -F'\t' '$1=="en" || $1=="de"' $W/rules-icu.txt > Tests/Golden/rule-numbers-icu4c.txt
 echo
+echo "== number monkey: $(wc -l < Verification/number-monkey-skeletons.txt | tr -d ' ') random skeletons (Verification/number_monkey_skeletons.py) × $(wc -l < Verification/number-monkey-numbers.txt | tr -d ' ') numbers, en de ar hi ja fr =="
+python3 -I -B Verification/number_monkey_skeletons.py 1000 > Verification/number-monkey-skeletons.txt
+printf "en\nde\nar\nhi\nja\nfr\n" | $VERIFY numbers Verification/number-monkey-skeletons.txt Verification/number-monkey-numbers.txt > $W/number-monkey-swift.txt
+printf "en\nde\nar\nhi\nja\nfr\n" | icu $W/icu_numbers Verification/number-monkey-skeletons.txt Verification/number-monkey-numbers.txt > $W/number-monkey-icu.txt
+python3 -I -B Verification/compare_lines.py $W/number-monkey-swift.txt $W/number-monkey-icu.txt --show 10
+echo
 echo "== the limits of the settings: 0 to 3 and 996 to 1002 digits of fraction, significant and integer digits (ICU4C: at most 999), in en =="
 echo en | $VERIFY numbers Verification/limit-skeletons.txt Verification/limit-numbers.txt > $W/limits-swift.txt
 echo en | icu $W/icu_numbers Verification/limit-skeletons.txt Verification/limit-numbers.txt > $W/limits-icu.txt

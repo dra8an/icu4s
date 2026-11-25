@@ -39,6 +39,10 @@ package struct DecimalQuantity: Sendable {
     package var isNegative = false
     /// A plus sign (DecimalNumber's sign `.positive`): the formatter writes it as with the sign display `.always`.
     package var plusSign = false
+    /// True when `applyMaxInteger` cut a number that was not zero to zero: its sign is still shown as for a number that
+    /// is not zero (ICU4C chooses the sign before it applies the integer width: 1 with integer-width-trunc and
+    /// sign-except-zero is "+0").
+    package var wasCutToZero = false
     package var isInfinite = false
     package var isNaN = false
     /// The fewest digits to show before and after the decimal point.
@@ -197,11 +201,13 @@ package struct DecimalQuantity: Sendable {
         if maximum <= scale {
             digits = []
             scale = 0
+            wasCutToZero = true
             return
         }
         if maximum <= magnitude {
             digits.removeLast(magnitude - maximum + 1)
             compact()
+            wasCutToZero = digits.isEmpty
         }
     }
 
@@ -331,8 +337,9 @@ package struct DecimalQuantity: Sendable {
     /// Multiplies by another number, digit by digit: the result is exact.
     package mutating func multiply(by other: DecimalQuantity) {
         guard !isNaN, !isInfinite, !other.isNaN, !other.isInfinite else { return }
-        if other.isNegative { isNegative.toggle() }
+        // A zero keeps its sign (ICU4C's multiplyBy returns at once for a zero: -0 with scale/-1 is "-0").
         if digits.isEmpty { return }
+        if other.isNegative { isNegative.toggle() }
         if other.digits.isEmpty {
             digits = []
             scale = 0

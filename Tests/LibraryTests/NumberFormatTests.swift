@@ -253,3 +253,32 @@ import TestSupport
         }
     }
 }
+
+/// Found by the number monkey (Verification/number_monkey_skeletons.py, 2026-11-25), with ICU4C's results.
+@Suite struct NumberMonkeyFindings {
+    private func format(_ skeleton: String, _ number: String, _ locale: String) -> String? {
+        numberFormatter(skeleton: skeleton, locale: locale)?.format(decimal: number)
+    }
+
+    /// A zero keeps its sign when it is scaled: ICU4C's multiplyBy leaves a zero as it is.
+    @Test func zeroKeepsItsSignWhenScaled() {
+        #expect(format("scale/-1", "0", "en") == "0")
+        #expect(format("scale/-1", "-0", "en") == "-0")
+        #expect(format("scale/-1", "1", "en") == "-1")
+    }
+
+    /// The sign is chosen before the integer width cuts the number: 1 cut to nothing is still positive.
+    @Test func signBeforeIntegerWidth() {
+        let skeleton = "unit-width-narrow integer-width-trunc rounding-mode-down sign-accounting-except-zero currency/USD"
+        #expect(format(skeleton, "1", "en") == "+$.00")
+        #expect(format(skeleton, "-1", "en") == "($.00)")
+    }
+
+    /// The plural rules are tried in ICU4C's order (by the names of the categories): French 5E-2 is "many" (e != 0..5)
+    /// before "one" (i = 0,1).
+    @Test func pluralRulesInICU4COrder() {
+        #expect(format("decimal-auto unit-width-iso-code scientific group-off unit/kilometer", "0.05", "fr") == "5E-2\u{A0}kilomètres")
+        #expect(format("decimal-auto unit-width-iso-code scientific group-off unit/kilometer", "1", "fr") == "1E0\u{A0}kilomètre")
+        #expect(format("group-min2 scale/0.5 engineering currency/EUR unit-width-full-name", "1", "fr") == "500,00E-3 euros")
+    }
+}

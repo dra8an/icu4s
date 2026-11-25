@@ -189,7 +189,7 @@ package final class NumberWriter: Sendable {
         }
         // NaN counts as a zero (Signum of ICU4C): "-NaN" with auto and always, "NaN" with except-zero.
         let sign = NumberPattern.signType(value.plusSign && display == .auto ? .always : display, negative: value.isNegative,
-                                          zero: value.isZeroish && !value.isInfinite)
+                                          zero: value.isZeroish && !value.isInfinite && !value.wasCutToZero)
         let prefix, suffix: Affix
         // The affixes made once: the writer's own for its own pattern, or those the caller made for `given` (`affixes`).
         if let made = given == nil ? defaultAffixes : givenAffixes, givenSymbols == nil && !approximately && !perMille && !dropCurrencySigns {

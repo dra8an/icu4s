@@ -19,6 +19,9 @@ compared: 882000 (locales: 1000). The same: 881940. Different: 60
     locales with a difference: 1. ky-TR 60
     by style: -2.5 4, 0.001 4, 0.25 4, 0.5 4, 1.5 4, 1000000.01 4, 100000000 3, 1000000000 3, 1000000000000 3, 10000000000000000 3, 1000000000000000000 3, 100000000000000000000 3, 12.3456789 4, 1234.567 4, 123456789 3, 3.14159 4, 999999999999 3
 
+== number monkey: 1000 random skeletons (Verification/number_monkey_skeletons.py) × 15 numbers, en de ar hi ja fr ==
+compared: 90000 (locales: 6). The same: 90000. Different: 0
+
 == the limits of the settings: 0 to 3 and 996 to 1002 digits of fraction, significant and integer digits (ICU4C: at most 999), in en ==
 compared: 392 (locales: 1). The same: 392. Different: 0
 

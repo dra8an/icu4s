@@ -241,6 +241,7 @@ public struct DecimalNumber: Sendable, Hashable, CustomStringConvertible, Lossle
     public mutating func setMaxPosition(_ position: Int) {
         let lower = Swift.min(-quantity.minFraction, 0)
         quantity.applyMaxInteger(position)
+        quantity.wasCutToZero = false   // the number is now the cut one (ICU4X's set_max_position)
         quantity.minInteger = Swift.max(position, 0)
         quantity.minFraction = Swift.max(0, -lower, -position)
     }

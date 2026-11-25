@@ -75,8 +75,12 @@ package struct CompiledPluralRules: Sendable {
         var ranges: [(low: Double, high: Double)] = []
     }
 
-    /// For each category with a rule: conditions joined by "or", each of them relations joined by "and".
+    /// For each category with a rule: conditions joined by "or", each of them relations joined by "and". In the order
+    /// ICU4C tries them, by the names of the categories ("few", "many", "one", ...: its resource tables sort their keys),
+    /// which decides where two rules overlap: French 1E-7 (i = 0, e = -7) is "many" (e != 0..5) before "one" (i = 0,1).
     let rules: [(category: PluralCategory, conditions: [[Relation]])]
+    /// The categories in the order of the rules' text (CLDR's), with "other".
+    package let categories: [PluralCategory]
 
     /// "one:i = 1 and v = 0;few:n % 10 = 2..4". A rule that the reader cannot read never applies.
     package init(_ text: String) {
@@ -98,7 +102,13 @@ package struct CompiledPluralRules: Sendable {
             }
             if readable { rules.append((category, conditions)) }
         }
-        self.rules = rules
+        self.categories = rules.map(\.0) + [.other]
+        // By a fixed list of the names in order, not a sort (a sort brings its generic code into every app: +7 KB).
+        var ordered: [(PluralCategory, [[Relation]])] = []
+        for category in [PluralCategory.few, .many, .one, .other, .two, .zero] {
+            for rule in rules where rule.0 == category { ordered.append(rule) }
+        }
+        self.rules = ordered
     }
 
     /// "n % 100 != 11..14,20": the operand, a modulus, the relation, the values and ranges.
@@ -141,7 +151,6 @@ package struct CompiledPluralRules: Sendable {
         return result.ranges.isEmpty ? nil : result
     }
 
-    package var categories: [PluralCategory] { rules.map(\.category) + [.other] }
 
     package func category(_ operands: PluralOperands) -> PluralCategory {
         for (category, conditions) in rules {
