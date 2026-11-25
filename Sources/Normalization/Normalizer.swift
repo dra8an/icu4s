@@ -45,27 +45,37 @@ public struct DecomposingNormalizer: Sendable {
             let start = out.count
             if let compat, compat.has(c) {
                 _ = compat.appendDecomposition(of: c, to: &out)
-            } else if data.hasDecomposition(c) {
-                _ = data.appendDecomposition(of: c, to: &out)
-            } else if data.isInert(c) {
-                // Class 0 and no decomposition: nothing to order.
-                out.append(c)
-                continue
             } else {
-                out.append(c)
+                // One lookup gives the decomposition and the class (S2, 2026-11-24: up to 3 lookups of it).
+                let value = c < 0xC0 ? 0 : data.value(c)
+                if (value >> 16) & 7 != 0 {
+                    _ = data.appendDecomposition(of: c, to: &out)
+                } else {
+                    out.append(c)
+                    // No decomposition: class 0 needs no order; a mark moves back past those of a higher class.
+                    let markClass = c < 0x300 ? 0 : UInt8(truncatingIfNeeded: value)
+                    if markClass != 0 { moveBack(&out, start, markClass) }
+                    continue
+                }
             }
             for k in start..<out.count {
-                let mark = out[k], markClass = data.ccc(mark)
-                guard markClass != 0 else { continue }
-                var j = k
-                while j > 0 && data.ccc(out[j - 1]) > markClass {
-                    out[j] = out[j - 1]
-                    j -= 1
-                }
-                out[j] = mark
+                let markClass = data.ccc(out[k])
+                if markClass != 0 { moveBack(&out, k, markClass) }
             }
         }
         return out
+    }
+
+    /// Moves the mark at `k` back past the marks before it of a higher class (a stable sort by class).
+    @inline(__always)
+    private func moveBack(_ out: inout [UInt32], _ k: Int, _ markClass: UInt8) {
+        let mark = out[k]
+        var j = k
+        while j > 0 && data.ccc(out[j - 1]) > markClass {
+            out[j] = out[j - 1]
+            j -= 1
+        }
+        out[j] = mark
     }
 
     /// True when the text is in the normalization form already: the quick check, which is certain for NFD and NFKD.
