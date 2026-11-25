@@ -302,7 +302,8 @@ extension CollationTypeTables {
 /// extensions, then each truncation ("az-IQ", "az", "und"), not the run-time fallbacks of the other data (az-IQ to
 /// az-Arab). The data has an entry for every identifier of its list where this gives another value than ICU4C.
 func truncationLookup(_ table: TableReader, _ kind: String, _ locale: String, key: Int) -> UnsafeRawBufferPointer? {
-    var candidate = LocaleKeywords(LocaleStart(table: table, kind: kind, identifier: locale).requested).base
+    // The canonical identifier has no keywords: it is its own base.
+    var candidate = LocaleStart(table: table, kind: kind, identifier: locale).requested
     while true {
         if let index = table.locales.locale(candidate.utf8), let reference = table.reference(locale: index, key: key) {
             return table.largeValue(reference)
