@@ -41,8 +41,7 @@ extension NumberOptionsFormatter {
                             identityFallback: RangeIdentityFallback = .approximately) -> String {
         let (a, b) = (DecimalQuantity(first), DecimalQuantity(second))
         // A number with more than 999,999 digits (a large scale): ICU4C gives an error, the library an empty text.
-        if pieces(a, approximately: false).tooManyDigits || pieces(b, approximately: false).tooManyDigits { return "" }
-        return formatRange(a, b, equalBeforeRounding: first == second, collapse: collapse, identityFallback: identityFallback)
+        return formatRange(a, b, equalBeforeRounding: first == second, collapse: collapse, identityFallback: identityFallback) ?? ""
     }
 
     /// A range of 2 numbers written in decimal notation ("1.5", "1e21"). nil for a text that is not a number.
@@ -50,7 +49,6 @@ extension NumberOptionsFormatter {
                             identityFallback: RangeIdentityFallback = .approximately) -> String? {
         guard let a = DecimalQuantity(decimal: first), let b = DecimalQuantity(decimal: second) else { return nil }
         // A number with more than 999,999 digits before or after the decimal separator: an error in ICU4C, nil here.
-        if pieces(a, approximately: false).tooManyDigits || pieces(b, approximately: false).tooManyDigits { return nil }
         return formatRange(a, b, equalBeforeRounding: a.doubleValue == b.doubleValue && first == second, collapse: collapse, identityFallback: identityFallback)
     }
 }
@@ -59,10 +57,12 @@ extension NumberOptionsFormatter {
 // formatters (decision 117), with one implementation.
 extension NumberPiecesWriter {
 
-    /// NumberRangeFormatterImpl::format of ICU4C.
+    /// NumberRangeFormatterImpl::format of ICU4C. nil: a number with too many digits (`NumberPieces.maxDigits`), checked
+    /// here on the pieces of the range (S2, 2026-11-24: the callers made the pieces of both numbers once more to check).
     func formatRange(_ first: DecimalQuantity, _ second: DecimalQuantity, equalBeforeRounding: Bool, collapse: RangeCollapse,
-                     identityFallback: RangeIdentityFallback) -> String {
+                     identityFallback: RangeIdentityFallback) -> String? {
         let a = pieces(first, approximately: false), b = pieces(second, approximately: false)
+        if a.tooManyDigits || b.tooManyDigits { return nil }
         // Different modifiers: a range.
         let innerSame = a.exponentValue == b.exponentValue && a.exponent.isEmpty == b.exponent.isEmpty
         let middleSame = a.prefix == b.prefix && a.suffix == b.suffix

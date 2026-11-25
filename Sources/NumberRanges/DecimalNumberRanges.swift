@@ -21,11 +21,10 @@ extension NumberPiecesWriter {
     func formatRange(_ first: DecimalNumber, _ second: DecimalNumber, asIs: Bool, collapse: RangeCollapse,
                      identityFallback: RangeIdentityFallback) -> String {
         let (a, b) = asIs ? (first.quantity, second.quantity) : (first.quantity.unpadded, second.quantity.unpadded)
-        if pieces(a, approximately: false).tooManyDigits || pieces(b, approximately: false).tooManyDigits { return "" }
         // Written as they are, 2 numbers are equal when they are shown the same ("5" and "5.0" are a range, "5–5.0");
         // rounded by the notation, when their values are.
         let equal = asIs ? first == second : a.hasSameValue(as: b)
-        return formatRange(a, b, equalBeforeRounding: equal, collapse: collapse, identityFallback: identityFallback)
+        return formatRange(a, b, equalBeforeRounding: equal, collapse: collapse, identityFallback: identityFallback) ?? ""
     }
 }
 

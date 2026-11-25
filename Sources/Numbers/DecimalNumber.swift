@@ -291,7 +291,20 @@ public struct DecimalNumber: Sendable, Hashable, CustomStringConvertible, Lossle
         return text
     }
 
-    public static func == (lhs: DecimalNumber, rhs: DecimalNumber) -> Bool { lhs.description == rhs.description }
+    public static func == (lhs: DecimalNumber, rhs: DecimalNumber) -> Bool {
+        // The same as comparing the descriptions, without making them (S2, 2026-11-24): the sign gives the first
+        // character; then each shown position from the highest gives its digit, with "." before the position -1.
+        guard lhs.sign == rhs.sign else { return false }
+        let a = lhs.shownMagnitudes, b = rhs.shownMagnitudes
+        guard a.count == b.count else { return false }
+        var p = a.upperBound, q = b.upperBound
+        while p >= a.lowerBound {
+            if (p == -1) != (q == -1) || lhs.quantity.digit(p) != rhs.quantity.digit(q) { return false }
+            p -= 1
+            q -= 1
+        }
+        return true
+    }
 
     public func hash(into hasher: inout Hasher) { hasher.combine(description) }
 }

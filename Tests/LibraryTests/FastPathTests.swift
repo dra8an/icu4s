@@ -10,6 +10,7 @@ import Testing
 import TestSupport
 @testable import Normalization
 @testable import Collation
+import Numbers
 
 private let mapper = full.caseMapData.caseMapper()
 
@@ -247,5 +248,34 @@ fileprivate struct SplitMix {
             }
         }
         #expect(canonical > 100, "\(canonical) canonical identifiers")
+    }
+}
+
+/// `DecimalNumber ==` without the descriptions (S2, 2026-11-24): the same answer as comparing them, on random numbers with
+/// signs, zeros before and after, and points, in pairs that are often shown alike.
+@Suite struct DecimalNumberEqualityTests {
+    @Test func equalityIsThatOfTheDescriptions() {
+        var random = SplitMix(state: 2024_11_24)
+        func text() -> String {
+            let signs = ["", "-", "+"]
+            var t = signs[random.below(3)]
+            for _ in 0..<random.below(4) { t += "0" }
+            for _ in 0..<(1 + random.below(3)) { t += String(random.below(3)) }
+            if random.below(2) == 0 {
+                t += "."
+                for _ in 0..<random.below(4) { t += String(random.below(3)) }
+            }
+            return t
+        }
+        var compared = 0, equal = 0
+        for _ in 0..<50_000 {
+            let first = text()
+            guard let a = DecimalNumber(first), let b = DecimalNumber(random.below(3) == 0 ? first : text()) else { continue }
+            compared += 1
+            let expected = a.description == b.description
+            if expected { equal += 1 }
+            #expect((a == b) == expected, "\(a) \(b)")
+        }
+        #expect(compared > 40_000 && equal > 10_000, "\(compared) compared, \(equal) equal")
     }
 }
