@@ -236,7 +236,7 @@ extension ConverterTables {
             }
             let locale = kind == .jp ? "ja" : kind == .kr ? "ko" : "zh"
             let korean = kind == .kr ? tables[0] : nil
-            let setup = ISO2022Setup(kind: kind, version: version, name: "ISO_2022,locale=\(locale),version=\(version)", tables: tables, korean: korean)
+            let setup = ISO2022Setup(kind: kind, version: version, name: "ISO_2022,locale=\(locale),version=\(version)", tables: CharsetTables(tables), korean: korean)
             let substitute = kind == .kr && version == 1 ? korean!.subChar : [0x1A]
             var converter = Converter(setup.name, substitute: substitute, ranges: [], to: { ISO2022ToUnicode(setup) },
                                          from: { ISO2022FromUnicode(setup, useFallback: false) })

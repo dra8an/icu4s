@@ -240,7 +240,7 @@ extension ISO2022Setup {
         case .kr:
             korean!.addUnicodeSet(&builder, kind)
         }
-        for (number, table) in tables where !(self.kind == .kr && number == 0) {
+        for (number, table) in tables.pairs where !(self.kind == .kr && number == 0) {
             let filter: SetFilter
             if self.kind == .jp && number == CS.jisx208 {
                 filter = .shiftJIS

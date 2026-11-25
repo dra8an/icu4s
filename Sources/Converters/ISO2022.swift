@@ -3,6 +3,40 @@
 // come from the tables of other converters (`ISO2022Setup`), which an app with ISO-2022 gets with it.
 
 /// ICU4C's numbers of the character sets (StateEnum).
+/// The tables of an ISO-2022 converter by ICU4C's numbers of its character sets, in an array (S2, 2026-11-24: a
+/// dictionary was hashed for each character); nil for a number that has none, as the dictionary gave.
+struct CharsetTables: Sendable {
+    private let list: [MBCSTable?]
+
+    init(_ tables: [Int: MBCSTable]) {
+        var list = [MBCSTable?](repeating: nil, count: (tables.keys.max() ?? -1) + 1)
+        for (number, table) in tables { list[number] = table }
+        self.list = list
+    }
+
+    subscript(_ number: Int) -> MBCSTable? { number >= 0 && number < list.count ? list[number] : nil }
+
+    /// The numbers that have a table, with it, in rising order.
+    var pairs: [(number: Int, table: MBCSTable)] { list.indices.compactMap { i in list[i].map { (i, $0) } } }
+}
+
+/// The character sets to try for one character, in their order: up to 10 numbers below 64 in one word, so that no
+/// array is made for each character (S2, 2026-11-24: the arrays were most of the time of ISO-2022-JP from Unicode).
+struct CharsetChoices {
+    private var bits: UInt64 = 0
+    private(set) var count = 0
+
+    init(_ values: Int...) { for value in values { append(value) } }
+
+    mutating func append(_ value: Int) {
+        precondition(count < 10 && value >= 0 && value < 64)
+        bits |= UInt64(value) << UInt64(6 * count)
+        count += 1
+    }
+
+    subscript(_ index: Int) -> Int { Int((bits >> UInt64(6 * index)) & 0x3F) }
+}
+
 enum CS {
     static let ascii = 0, iso88591 = 1, iso88597 = 2, jisx201 = 3, jisx208 = 4, jisx212 = 5, gb2312 = 6, ksc5601 = 7, hwkana7bit = 8
     static let gb2312_1 = 1, isoIR165 = 2, cns11643 = 3, cns11643_0 = 0x20, cns11643_1 = 0x21, cns11643_2 = 0x22
@@ -27,7 +61,7 @@ enum CS {
 struct ISO2022Setup: Sendable {
     enum Kind: Sendable { case jp, kr, cn }
     let kind: Kind, version: Int, name: String
-    let tables: [Int: MBCSTable]
+    let tables: CharsetTables
     /// ISO-2022-KR: the converter of its bytes (ibm-949, or for version 1 icu-internal-25546).
     let korean: MBCSTable?
 
@@ -744,7 +778,7 @@ struct ISO2022FromUnicode: FromUnicodeMachine {
         func place(_ back: Int) -> Int { at - back >= first ? at - back : -1 }
         if CS.isControl(c) { return .illegalCharacter }
         let version = setup.version
-        var choices: [Int] = []
+        var choices = CharsetChoices()
         var mask = CS.jpMasks[version]
         if version == 3 || version == 4 { choices.append(CS.hwkana7bit) }
         mask &= ~CS.mask(CS.hwkana7bit)
@@ -760,7 +794,8 @@ struct ISO2022FromUnicode: FromUnicodeMachine {
         }
         var cs = 0, g = 0, length = 0, target: UInt32 = 0
         var useFallback = self.useFallback
-        for cs0 in choices where length <= 0 {
+        for k in 0..<choices.count where length <= 0 {
+            let cs0 = choices[k]
             switch cs0 {
             case CS.ascii:
                 if c <= 0x7f { (target, length, cs, g) = (c, 1, cs0, 0) }
@@ -821,27 +856,41 @@ struct ISO2022FromUnicode: FromUnicodeMachine {
         }
         guard length != 0 else { return .invalidCharacter }
         length = abs(length)
-        var bytes: [UInt8] = []
-        if state.g == 1 && g == 0 {
-            bytes.append(0x0F)
+        // The bytes go straight to the output (S2, 2026-11-24: they were gathered in an array for each character); how
+        // many there are says which offset they have.
+        var count = length
+        let shiftIn = state.g == 1 && g == 0
+        if shiftIn {
             state.g = 0
+            count += 1
         }
-        if cs != state.cs[g] {
-            bytes += CS.jpEscapes[cs]
+        let escape: [UInt8]? = cs != state.cs[g] ? CS.jpEscapes[cs] : nil
+        if let escape {
             state.cs[g] = cs
+            count += escape.count
         }
+        var shiftOut = false, singleShift = false
         if g != state.g {
             if g == 1 {
-                bytes.append(0x0E)
+                shiftOut = true
                 state.g = 1
+                count += 1
             } else {
-                bytes += [0x1B, 0x4E]
+                singleShift = true
+                count += 2
             }
         }
-        bytes += length == 1 ? [UInt8(target & 0xff)] : [UInt8(target >> 8 & 0xff), UInt8(target & 0xff)]
         if c == 0x0D || c == 0x0A { state.cs[2] = 0 }
-        let index = bytes.count == 1 ? place(1) : place(c > 0xffff ? 2 : 1)
-        for byte in bytes { out.append(byte, index) }
+        let index = count == 1 ? place(1) : place(c > 0xffff ? 2 : 1)
+        if shiftIn { out.append(0x0F, index) }
+        if let escape { for byte in escape { out.append(byte, index) } }
+        if shiftOut { out.append(0x0E, index) }
+        if singleShift {
+            out.append(0x1B, index)
+            out.append(0x4E, index)
+        }
+        if length == 2 { out.append(UInt8(target >> 8 & 0xff), index) }
+        out.append(UInt8(target & 0xff), index)
         return nil
     }
 
@@ -926,24 +975,25 @@ struct ISO2022FromUnicode: FromUnicodeMachine {
             }
             if c == 0x0D || c == 0x0A { state = ISO2022State() }
         } else {
-            var choices: [Int] = []
+            var choices = CharsetChoices()
             var first = state.cs[1]
             if first == 0 { first = CS.gb2312_1 }
             switch setup.version {
-            case 0: choices = [first, first == CS.gb2312_1 ? CS.cns11643_1 : CS.gb2312_1]
+            case 0: choices = CharsetChoices(first, first == CS.gb2312_1 ? CS.cns11643_1 : CS.gb2312_1)
             case 1:
                 switch first {
-                case CS.gb2312_1: choices = [first, CS.cns11643_1, CS.isoIR165]
-                case CS.isoIR165: choices = [first, CS.gb2312_1, CS.cns11643_1]
-                default: choices = [first, CS.gb2312_1, CS.isoIR165]
+                case CS.gb2312_1: choices = CharsetChoices(first, CS.cns11643_1, CS.isoIR165)
+                case CS.isoIR165: choices = CharsetChoices(first, CS.gb2312_1, CS.cns11643_1)
+                default: choices = CharsetChoices(first, CS.gb2312_1, CS.isoIR165)
                 }
             default:
                 // ICU4C sets the choices of version 2 but not their count: no character set is tried.
-                choices = []
+                choices = CharsetChoices()
             }
             var cs = 0, g = 0, length = 0, target: UInt32 = 0
             var useFallback = self.useFallback
-            for cs0 in choices where length <= 0 && cs0 > 0 {
+            for k in 0..<choices.count where length <= 0 && choices[k] > 0 {
+                let cs0 = choices[k]
                 if cs0 >= CS.cns11643_0 {
                     let (length2, value) = setup.tables[CS.cns11643]!.fromUChar32ISO2022(c, useFallback: useFallback, threeBytes: true)
                     if length2 == 3 || (length2 == -3 && length == 0) {
