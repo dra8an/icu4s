@@ -14,7 +14,7 @@ everywhere, then the lower layer `package`. Changes an app could see beyond thes
 
 ## C. The calendar engines: a proposal (not changed)
 
-The engines are the user's design (icu-swift, then swift-foundation; decisions 103–105). They have 297 public
+The engines are the user's design (icu-swift, then swift-foundation; decisions 103–105). They have 277 public
 declarations: `CalendarProtocol` and its 16 requirements, the `DateInner` types of each family
 (`GregorianDateInner`, `ChineseDateInner`, `FixedMonthDateInner`, `HebrewDateInner`), `YearInfo` and `MonthInfo` with
 their parts, `RataDie` with its arithmetic, `Location`, `DateStatus`, `GregorianArithmetic` and `JulianArithmetic`
