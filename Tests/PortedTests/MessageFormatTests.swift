@@ -1,7 +1,7 @@
 // Tests of the module MessageFormats (decision 139): ICU4C's output for the cases of Verification/messageformat-cases.txt
-// in 4 locales (Tests/Golden/messageformat-icu4c.txt, written by Scripts/verify-icu4c.sh messageformat), and cases in the
-// manner of ICU4C's tmsgfmt.cpp (TestPattern, TestSimpleFormat in part). Every case in every locale is compared with
-// ICU4C by Scripts/verify-icu4c.sh messageformat.
+// in 4 locales (Tests/Golden/messageformat-icu4c.txt, written by Scripts/verify-icu4c.sh messageformat), and the tests of
+// ICU4C's tmsgfmt.cpp, each with ICU4C's name and expected values (the parts about ICU4C's object API left out). Every
+// case of the golden file in every locale is compared with ICU4C by Scripts/verify-icu4c.sh messageformat.
 
 import Foundation
 import Testing
@@ -304,6 +304,30 @@ private func run(_ fields: [String], _ locale: String) -> String {
         let format = try messageInLosAngeles("At {1,TIME} on {1,DATE,SHORT}, there was {2} on planet {0,NUMBER,INTEGER}.", "tr")
         let made = try format.format([.int(7), .date(secondsSince1970: 8.71068e8), .string("a disturbance in the Force")])
         #expect(made == "At 12:20:00 on 8.08.1997, there was a disturbance in the Force on planet 7.")
+    }
+
+    /// ICU4C sets a ChoiceFormat as the second format of the pattern (the one of {0}) with setFormat, an object API
+    /// (decision 101); here the same choice in the argument.
+    @Test func testMsgFormatChoice() throws {
+        let format = try message("The disk \"{1}\" contains {0,choice,0#no files|1#one file|2#{0,number} files}.")
+        #expect(try format.format([.int(0), .string("MyDisk")]) == "The disk \"MyDisk\" contains no files.")
+        #expect(try format.format([.int(1), .string("MyDisk")]) == "The disk \"MyDisk\" contains one file.")
+        #expect(try format.format([.int(1273), .string("MyDisk")]) == "The disk \"MyDisk\" contains 1,273 files.")
+    }
+
+    /// The results of testSetLocale in English and German (the locale is set on an object there, decision 101): a
+    /// language without a region writes the unknown currency, "¤" and "XXX".
+    @Test func testSetLocale() throws {
+        let pattern = "At <time> on {1,date}, you made a {2} of {0,number,currency}."
+        let arguments: [MessageArgument] = [.double(456.83), .date(secondsSince1970: 8.71068e8), .string("deposit")]
+        #expect(try message(pattern, "en").format(arguments) == "At <time> on Aug 8, 1997, you made a deposit of \u{A4}456.83.")
+        #expect(try message(pattern, "de").format(arguments) == "At <time> on 08.08.1997, you made a deposit of 456,83\u{A0}XXX.")
+    }
+
+    /// testFormat: the format of an array of arguments (a single argument that is not an array is an error of ICU4C's
+    /// object API, decision 101).
+    @Test func testFormat() throws {
+        #expect(try message("On {0,date}, it began.").format([.date(secondsSince1970: 8.71068e8)]) == "On Aug 8, 1997, it began.")
     }
 
     /// U_PATTERN_SYNTAX_ERROR in ICU4C: an argument number that is too large.
