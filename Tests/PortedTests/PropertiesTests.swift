@@ -569,4 +569,35 @@ private func propertyPattern(_ text: String) -> UnicodeSet { try! UnicodeSet(pat
             #expect(names.value(named: name, of: .script).flatMap { Script(rawValue: Int32($0)) } == expected, "\(name)")
         }
     }
+    /// Every line of UnicodeData.txt (ICU4C's source/data/unidata): the general category, the canonical combining class,
+    /// the bidi class, the decomposition type and Bidi_Mirrored. The ranges ("<CJK Ideograph, First>" to "Last") are
+    /// checked for each code point, but for the decomposition type (Hangul syllables have theirs by algorithm).
+    @Test func TestUnicodeData() throws {
+        let gc = map("properties/gc"), ccc = map("properties/ccc"), bc = map("properties/bc"), dt = map("properties/dt")
+        let mirrored = set("properties/Bidi_M")
+        let path = LoadedData.checkout + "/experiments/02-icu4c-manifest/work/src/icu4c/source/data/unidata/UnicodeData.txt"
+        var wrong: [String] = [], checked = 0, rangeStart: UInt32?
+        for line in try String(contentsOfFile: path, encoding: .utf8).split(separator: "\n") {
+            let f = line.split(separator: ";", omittingEmptySubsequences: false).map(String.init)
+            guard f.count >= 10, let c = UInt32(f[0], radix: 16) else { continue }
+            if f[1].hasSuffix(", First>") { rangeStart = c; continue }
+            let codePoints = f[1].hasSuffix(", Last>") ? (rangeStart ?? c)...c : c...c
+            let category = names.value(named: f[2], of: .generalCategory), bidi = names.value(named: f[4], of: .bidiClass)
+            var type = names.value(named: "none", of: .decompositionType)
+            if !f[5].isEmpty {
+                type = f[5].hasPrefix("<") ? names.value(named: String(f[5].dropFirst().prefix { $0 != ">" }), of: .decompositionType)
+                                           : names.value(named: "canonical", of: .decompositionType)
+            }
+            for code in codePoints {
+                checked += 1
+                if gc.value(code) != category { wrong.append("gc \(f[0])") }
+                if ccc.value(code) != Int(f[3]) { wrong.append("ccc \(f[0])") }
+                if bc.value(code) != bidi { wrong.append("bc \(f[0])") }
+                if codePoints.count == 1 && dt.value(code) != type { wrong.append("dt \(f[0])") }
+                if mirrored.contains(code) != (f[9] == "Y") { wrong.append("Bidi_M \(f[0])") }
+            }
+        }
+        #expect(checked > 280_000)
+        #expect(wrong.isEmpty, "\(wrong.prefix(8))")
+    }
 }
