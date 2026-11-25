@@ -109,25 +109,13 @@ public struct CaseMapper: Sendable {
                             continue
                         }
                     }
-                    // One code point.
-                    var c: UInt32
-                    var length: Int
-                    if b < 0x80 {
-                        c = UInt32(b); length = 1
-                    } else if b < 0xE0 {
-                        c = UInt32(b & 0x1F) << 6 | UInt32(source[i + 1] & 0x3F); length = 2
-                    } else if b < 0xF0 {
-                        c = UInt32(b & 0x0F) << 12 | UInt32(source[i + 1] & 0x3F) << 6 | UInt32(source[i + 2] & 0x3F); length = 3
-                    } else {
-                        c = UInt32(b & 0x07) << 18 | UInt32(source[i + 1] & 0x3F) << 12 | UInt32(source[i + 2] & 0x3F) << 6 | UInt32(source[i + 3] & 0x3F)
-                        length = 4
-                    }
+                    let (c, length) = decodeValidUTF8(source, i)
                     if n + 12 > capacity { return nil }
                     let p = properties.props(c)
                     if p & CaseProperties.exception == 0 {
                         let changes = upper ? p & CaseProperties.typeMask == CaseProperties.lower : p & 2 != 0
                         if changes {
-                            n = CaseMapper.writeUTF8(UInt32(Int32(c) + CaseProperties.delta(p)), out, n)
+                            n = encodeUTF8(UInt32(Int32(c) + CaseProperties.delta(p)), out, n)
                         } else {
                             for k in 0..<length { out[n + k] = source[i + k] }
                             n += length
@@ -144,10 +132,10 @@ public struct CaseMapper: Sendable {
                             for k in 0..<length { out[n + k] = source[i + k] }
                             n += length
                         case .code(let value):
-                            n = CaseMapper.writeUTF8(value, out, n)
+                            n = encodeUTF8(value, out, n)
                         case .text(let mapped):
                             if n + 4 * mapped.count > capacity { return nil }
-                            for value in mapped { n = CaseMapper.writeUTF8(value, out, n) }
+                            for value in mapped { n = encodeUTF8(value, out, n) }
                         }
                     }
                     i += length
@@ -158,23 +146,6 @@ public struct CaseMapper: Sendable {
         } ?? nil
     }
 
-    /// Writes the UTF-8 of a code point at `n`; returns the offset after it.
-    @inline(__always)
-    static func writeUTF8(_ c: UInt32, _ out: UnsafeMutablePointer<UInt8>, _ n: Int) -> Int {
-        if c < 0x80 {
-            out[n] = UInt8(c)
-            return n + 1
-        } else if c < 0x800 {
-            out[n] = UInt8(0xC0 | c >> 6); out[n + 1] = UInt8(0x80 | c & 0x3F)
-            return n + 2
-        } else if c < 0x10000 {
-            out[n] = UInt8(0xE0 | c >> 12); out[n + 1] = UInt8(0x80 | (c >> 6) & 0x3F); out[n + 2] = UInt8(0x80 | c & 0x3F)
-            return n + 3
-        }
-        out[n] = UInt8(0xF0 | c >> 18); out[n + 1] = UInt8(0x80 | (c >> 12) & 0x3F)
-        out[n + 2] = UInt8(0x80 | (c >> 6) & 0x3F); out[n + 3] = UInt8(0x80 | c & 0x3F)
-        return n + 4
-    }
 
     // ------------------------------------------------------------ Greek (GreekUpper of ICU4C)
 

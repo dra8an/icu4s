@@ -50,17 +50,28 @@ public enum ConversionCallback: Sendable, Equatable {
     case escape(ConversionEscape = .icu)
 }
 
+/// The input of a machine's call: what it kept from the last call, then the source from `position`. With nothing kept
+/// and from the start, the source itself, with no copy (S2, 2026-11-24: the copy was made on every call).
+@inline(__always)
+func joined<Element>(_ kept: [Element], _ source: [Element], from position: Int) -> [Element] {
+    kept.isEmpty && position == 0 ? source : kept + source[position...]
+}
+
 /// The result of a conversion to Unicode, with the place of each unit.
 package struct UnicodeOutput: Sendable {
     package var units: [UInt16] = []
-    /// For each unit: the index in the input of the first byte of its character. -1: not known.
+    /// For each unit: the index in the input of the first byte of its character. -1: not known. Empty when the
+    /// output keeps no offsets.
     package var offsets: [Int32] = []
+    /// False: no offsets are written (`decode` and `decodeUnits` need none; S2, 2026-11-24: they cost an array and an
+    /// append for each unit).
+    package let keepsOffsets: Bool
 
-    package init() {}
+    package init(keepsOffsets: Bool = true) { self.keepsOffsets = keepsOffsets }
 
     package mutating func append(_ unit: UInt16, _ offset: Int) {
         units.append(unit)
-        offsets.append(Int32(max(offset, -1)))
+        if keepsOffsets { offsets.append(Int32(max(offset, -1))) }
     }
 
     /// A code point as 1 or 2 units.
@@ -77,14 +88,17 @@ package struct UnicodeOutput: Sendable {
 /// The result of a conversion from Unicode, with the place of each byte.
 package struct BytesOutput: Sendable {
     package var bytes: [UInt8] = []
-    /// For each byte: the index in the input of the first unit of its character. -1: not known.
+    /// For each byte: the index in the input of the first unit of its character. -1: not known. Empty when the output
+    /// keeps no offsets.
     package var offsets: [Int32] = []
+    /// False: no offsets are written (`encode` and `encodeUnits` need none).
+    package let keepsOffsets: Bool
 
-    package init() {}
+    package init(keepsOffsets: Bool = true) { self.keepsOffsets = keepsOffsets }
 
     package mutating func append(_ byte: UInt8, _ offset: Int) {
         bytes.append(byte)
-        offsets.append(Int32(max(offset, -1)))
+        if keepsOffsets { offsets.append(Int32(max(offset, -1))) }
     }
 }
 
@@ -195,7 +209,7 @@ package struct ToUnicodeConversion: Sendable {
             end = end < source.count ? end + 1 : end
             var copy = self
             copy.stopAfterOutput = true
-            var out = UnicodeOutput()
+            var out = UnicodeOutput(keepsOffsets: false)
             let (error, consumed) = copy.convert(Array(source[position..<end]), flush: end == source.count, into: &out)
             copy.stopAfterOutput = false
             let units = out.units
@@ -222,7 +236,7 @@ package struct ToUnicodeConversion: Sendable {
             let callStart = position, before = out.units.count
             var problem = machine.toUnicode(source, &position, flush: flush, &out)
             let written = out.units.count - before
-            if stale > 0 && written > 0 {
+            if stale > 0 && written > 0 && out.keepsOffsets {
                 let count = min(stale, written)
                 let moved = Array(out.offsets[before..<(before + written - count)])
                 for k in 0..<count { out.offsets[before + k] = Int32(callStart) }
@@ -317,7 +331,7 @@ package struct FromUnicodeConversion: Sendable {
 
     /// A text that a callback writes: through the charset, and what it cannot convert as substitution bytes.
     mutating func write(_ units: [UInt16], _ offset: Int, into out: inout BytesOutput) {
-        var inner = BytesOutput()
+        var inner = BytesOutput(keepsOffsets: false)
         let kept = callback
         callback = .substitute()
         _ = convert(units, flush: false, into: &inner)
@@ -336,7 +350,7 @@ package struct FromUnicodeConversion: Sendable {
             let callStart = position, before = out.bytes.count
             var problem = machine.fromUnicode(source, &position, flush: flush, &out)
             let written = out.bytes.count - before
-            if stale > 0 && written > 0 {
+            if stale > 0 && written > 0 && out.keepsOffsets {
                 let count = min(stale, written)
                 let moved = Array(out.offsets[before..<(before + written - count)])
                 for k in 0..<count { out.offsets[before + k] = Int32(callStart) }

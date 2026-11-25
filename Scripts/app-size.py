@@ -82,6 +82,10 @@ print(mapper.lowercase(CommandLine.arguments.last!, locale: "tr"), mapper.upperc
     "relative": (["RelativeDates"], '''import RelativeDates
 print(RelativeTimeFormatter(unit: .day, numeric: .auto, locale: CommandLine.arguments.last!).format(-1))
 ''', []),
+    "converter": (["Converters"], '''import Converters
+let converter = Converter(named: CommandLine.arguments.last!)!
+print(try! converter.encode("Grüße"), try! converter.decode([0x47, 0x72, 0xFC]))
+''', []),
     "gender": (["Genders"], '''import Genders
 print(ListGender(locale: "fr").gender(of: [.female, .male]))
 ''', []),

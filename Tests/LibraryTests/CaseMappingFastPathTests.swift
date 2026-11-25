@@ -3,7 +3,7 @@
 // combining marks and other cased letters, in every language with rules of its own. Both must give the same code points.
 
 import Testing
-import Core
+@testable import Core
 @testable import CaseMapping
 import TestSupport
 
@@ -88,5 +88,45 @@ fileprivate struct SplitMix {
                                              ("nld", .dutch), ("hy", .armenian), ("hye", .armenian), ("und", .root), ("", .root), ("trk", .root),
                                              ("t", .root), ("turk", .root), ("en-tr", .root), ("fr", .root), ("i̇tr", .root)]
         for (identifier, expected) in cases { #expect(CaseLocale(identifier) == expected, "\(identifier)") }
+    }
+}
+
+/// Core's reading of a String's UTF-8 (S2): `utf16Units(of:)` gives what `Array(text.utf16)` gives, and
+/// `decodeValidUTF8` the code points, on random texts of 1-, 2-, 3- and 4-byte characters.
+@Suite struct UTF8DecodingTests {
+    @Test func utf16UnitsAndCodePoints() {
+        var random = SplitMix(state: 1124)
+        let starts: [UInt32] = [0x20, 0xA0, 0x400, 0x800, 0x3040, 0xE000, 0xFFF0, 0x10000, 0x1F600, 0x10FF00]
+        for _ in 0..<5_000 {
+            var scalars = String.UnicodeScalarView()
+            for _ in 0..<random.below(20) {
+                let start = starts[random.below(starts.count)]
+                if let scalar = Unicode.Scalar(start + UInt32(random.below(0xF0))) { scalars.append(scalar) }
+            }
+            let text = String(scalars)
+            #expect(utf16Units(of: text) == Array(text.utf16))
+            let decoded = text.utf8.withContiguousStorageIfAvailable { bytes -> [UInt32] in
+                var out: [UInt32] = [], i = 0
+                while i < bytes.count { let (c, length) = decodeValidUTF8(bytes, i); out.append(c); i += length }
+                return out
+            }
+            #expect(decoded == text.unicodeScalars.map(\.value))
+        }
+        #expect(utf16Units(of: "").isEmpty)
+    }
+
+    /// `string(fromUTF16:)` gives what `String(decoding:as: UTF16.self)` gives, also for surrogates alone (U+FFFD).
+    @Test func stringFromUTF16() {
+        var random = SplitMix(state: 241124)
+        let pieces: [UInt16] = [0x41, 0x7F, 0x80, 0x7FF, 0x800, 0xD7FF, 0xD800, 0xDBFF, 0xDC00, 0xDFFF, 0xE000, 0xFFFD, 0xFFFF]
+        for _ in 0..<20_000 {
+            var units: [UInt16] = []
+            for _ in 0..<random.below(12) {
+                units.append(random.below(3) == 0 ? pieces[random.below(pieces.count)] : UInt16(truncatingIfNeeded: random.next()))
+            }
+            let made = string(fromUTF16: units), expected = String(decoding: units, as: UTF16.self)
+            #expect(made.utf8.elementsEqual(expected.utf8), "\(units.map { String($0, radix: 16) })")
+        }
+        #expect(string(fromUTF16: []).isEmpty)
     }
 }

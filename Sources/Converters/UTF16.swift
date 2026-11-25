@@ -31,7 +31,7 @@ struct UTF16ToUnicode: ToUnicodeMachine {
     mutating func toUnicode(_ source: [UInt8], _ position: inout Int, flush: Bool, _ out: inout UnicodeOutput) -> ConversionError? {
         // The bytes that earlier pieces left, and the new ones.
         let base = pending.count + unread.count, first = position
-        let input = pending + unread + source[position...]
+        let input = joined(pending + unread, source, from: position)
         (pending, unread) = ([], [])
         var index = 0
         /// The bytes up to `index` are done: the place in the source, and what is left of the earlier bytes.
@@ -172,7 +172,7 @@ struct UTF32ToUnicode: ToUnicodeMachine {
 
     mutating func toUnicode(_ source: [UInt8], _ position: inout Int, flush: Bool, _ out: inout UnicodeOutput) -> ConversionError? {
         let base = pending.count, first = position
-        let input = pending + source[position...]
+        let input = joined(pending, source, from: position)
         pending = []
         var index = 0
         func offset(_ at: Int) -> Int { at >= base ? first + at - base : -1 }

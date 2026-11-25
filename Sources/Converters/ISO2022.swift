@@ -238,7 +238,7 @@ struct ISO2022ToUnicode: ToUnicodeMachine {
 
     mutating func toUnicode(_ source: [UInt8], _ position: inout Int, flush: Bool, _ out: inout UnicodeOutput) -> ConversionError? {
         let first = position
-        let input = replay + source[position...]
+        let input = joined(replay, source, from: position)
         let base = replay.count
         replay = []
         var at = 0, extra: [UInt8] = []
@@ -250,7 +250,7 @@ struct ISO2022ToUnicode: ToUnicodeMachine {
         case .kr: error = setup.version == 1 ? toUnicodeKRIBM(input, &at, &extra, flush: flush, &out) : toUnicodeKR(input, &at, &extra, &out)
         }
         // The offsets are places in `input`: to places in the source; the replayed bytes have none.
-        for k in unitsBefore..<out.units.count where out.offsets[k] >= 0 {
+        for k in unitsBefore..<out.units.count where out.keepsOffsets && out.offsets[k] >= 0 {
             let o = Int(out.offsets[k])
             out.offsets[k] = o >= base ? Int32(first + o - base) : -1
         }

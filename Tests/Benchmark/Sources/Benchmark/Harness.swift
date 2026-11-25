@@ -31,6 +31,11 @@ func measure(_ name: String, items: Int, _ body: () -> UInt64) {
     guard filters.isEmpty || filters.contains(where: { name.hasPrefix($0) }) else { return }
     let clock = ContinuousClock()
     var hash: UInt64 = 0
+    // With BENCH_LOOP=<seconds>, the row runs that long first, for a profiler (`sample <pid>`) to watch.
+    if let loop = ProcessInfo.processInfo.environment["BENCH_LOOP"].flatMap(Double.init) {
+        let end = clock.now.advanced(by: .milliseconds(Int(loop * 1000)))
+        while clock.now < end { hash = body() }
+    }
     let first = clock.measure { hash = body() }
     let seconds = Double(first.components.seconds) + Double(first.components.attoseconds) * 1e-18
     let repeats = max(1, Int((0.010 / max(seconds, 1e-9)).rounded(.up)))

@@ -165,15 +165,19 @@ public struct Converter: Sendable {
 
     /// The text of bytes in the charset. With the callback `.stop`, input that cannot be converted is an error.
     public func decode(_ bytes: [UInt8]) throws(ConversionError) -> String {
-        var conversion = toUnicode(), out = UnicodeOutput()
+        var conversion = toUnicode(), out = UnicodeOutput(keepsOffsets: false)
+        out.units.reserveCapacity(bytes.count)
         if let error = conversion.convert(bytes, flush: true, into: &out).error { throw error }
-        return String(decoding: out.units, as: UTF16.self)
+        return string(fromUTF16: out.units)
     }
 
     /// A text as bytes in the charset. With the callback `.stop`, a character that the charset does not have is an error.
     public func encode(_ text: String) throws(ConversionError) -> [UInt8] {
-        var conversion = fromUnicode(), out = BytesOutput()
-        if let error = conversion.convert(Array(text.utf16), flush: true, into: &out).error { throw error }
+        // A table of one or two bytes that maps every character: straight from the UTF-8 (S2).
+        if let table = mbcs, fromUnicodeWithFallback == nil, let bytes = table.encodeMapped(text, useFallback: useFallback) { return bytes }
+        var conversion = fromUnicode(), out = BytesOutput(keepsOffsets: false)
+        out.bytes.reserveCapacity(text.utf8.count)
+        if let error = conversion.convert(utf16Units(of: text), flush: true, into: &out).error { throw error }
         return out.bytes
     }
 
@@ -185,14 +189,16 @@ public struct Converter: Sendable {
 
     /// The UTF-16 code units of bytes in the charset (ucnv_toUChars), which may hold a surrogate alone.
     public func decodeUnits(_ bytes: [UInt8]) throws(ConversionError) -> [UInt16] {
-        var conversion = toUnicode(), out = UnicodeOutput()
+        var conversion = toUnicode(), out = UnicodeOutput(keepsOffsets: false)
+        out.units.reserveCapacity(bytes.count)
         if let error = conversion.convert(bytes, flush: true, into: &out).error { throw error }
         return out.units
     }
 
     /// UTF-16 code units as bytes in the charset (ucnv_fromUChars).
     public func encodeUnits(_ units: [UInt16]) throws(ConversionError) -> [UInt8] {
-        var conversion = fromUnicode(), out = BytesOutput()
+        var conversion = fromUnicode(), out = BytesOutput(keepsOffsets: false)
+        out.bytes.reserveCapacity(2 * units.count)
         if let error = conversion.convert(units, flush: true, into: &out).error { throw error }
         return out.bytes
     }
@@ -274,7 +280,7 @@ extension ConverterTables {
             converter.unicodeSetMaker = { StatefulSets.hz(gb, $0) }
             return converter
         }
-        guard let bytes = data(name), var table = MBCSTable(bytes, base: data) else { return nil }
+        guard let bytes = data(name), let table = MBCSTable(bytes, base: data) else { return nil }
         if swapLFNL && table.swapLFNL() { return Converter(table: table, name: name + ",swaplfnl") }
         return Converter(table: table, name: name)
     }

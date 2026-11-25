@@ -60,7 +60,7 @@ struct ISCIIToUnicode: ToUnicodeMachine {
         var u = unit
         if u > 0xA0 && u != ISCII.zwj && u != ISCII.zwnj && u != ISCII.dandaU && u != ISCII.doubleDandaU { u += delta }
         out.units.append(UInt16(truncatingIfNeeded: u))
-        out.offsets.append(Int32(place >= 0 ? first + place : place))
+        if out.keepsOffsets { out.offsets.append(Int32(place >= 0 ? first + place : place)) }
     }
 
     mutating func toUnicode(_ source: [UInt8], _ position: inout Int, flush: Bool, _ out: inout UnicodeOutput) -> ConversionError? {
@@ -275,7 +275,7 @@ struct ISCIIFromUnicode: FromUnicodeMachine {
         var offset = place
         func append(_ byte: UInt32) {
             out.bytes.append(UInt8(truncatingIfNeeded: byte))
-            out.offsets.append(Int32(offset >= 0 ? first + offset : offset))
+            if out.keepsOffsets { out.offsets.append(Int32(offset >= 0 ? first + offset : offset)) }
         }
         if value <= 0xFF {
             append(value)

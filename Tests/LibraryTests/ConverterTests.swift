@@ -147,3 +147,43 @@ import TestSupport
         #expect(try Converter(named: "HZ-GB-2312", names: names, tables: tables)!.encode("a中b") == Array("~}a~{VP~}b".utf8))
     }
 }
+
+/// The direct path of `encode` for single- and double-byte tables (S2, 2026-11-24) against the full conversion
+/// (`encodeUnits`, which always takes it): every converter with such a table, random texts of characters that it maps,
+/// mixed with others that it does not (the direct path then gives up), with and without fallbacks.
+@Suite struct ConverterDirectEncodeTests {
+    @Test func directEncodeGivesWhatTheConversionGives() {
+        let names = full.converterNames, tables = full.converterTables
+        var state: UInt64 = 2026_11_24
+        func next(_ n: Int) -> Int {
+            state = state &* 6364136223846793005 &+ 1442695040888963407
+            return Int((state >> 33) % UInt64(n))
+        }
+        var checked = 0, direct = 0
+        for name in names.allNames {
+            guard var converter = Converter(named: name, names: names, tables: tables), let table = converter.mbcs,
+                  table.outputType == MBCS.output1 || table.outputType == MBCS.output2 else { continue }
+            let mapped = converter.unicodeSet(.roundtrip).ranges.flatMap { $0.lowerBound...min($0.upperBound, $0.lowerBound + 40) }
+                .filter { $0 < 0x10000 && Unicode.Scalar($0) != nil }
+            guard !mapped.isEmpty else { continue }
+            let others: [UInt32] = [0x20AC, 0x4E00, 0xAC00, 0x1F600, 0x10400, 0xFFFD, 0x0301, 0xE000, 0xFEFF, 0x00A0]
+            for fallback in [false, true] {
+                converter.useFallback = fallback
+                for _ in 0..<60 {
+                    var scalars = String.UnicodeScalarView()
+                    for _ in 0..<next(16) {
+                        let c = next(8) == 0 ? others[next(others.count)] : mapped[next(mapped.count)]
+                        scalars.append(Unicode.Scalar(c)!)
+                    }
+                    let text = String(scalars)
+                    let viaEncode = try? converter.encode(text), viaConversion = try? converter.encodeUnits(Array(text.utf16))
+                    #expect(viaEncode == viaConversion, "\(name) fallback \(fallback): \(text.unicodeScalars.map { String($0.value, radix: 16) })")
+                    if table.encodeMapped(text, useFallback: fallback) != nil { direct += 1 }
+                    checked += 1
+                }
+            }
+        }
+        // The direct path is taken for most texts (8 of 9 characters are mapped), so the comparison covers it.
+        #expect(checked > 10_000 && direct > checked / 10, "\(checked) texts, \(direct) by the direct path")
+    }
+}

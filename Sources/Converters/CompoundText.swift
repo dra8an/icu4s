@@ -63,9 +63,11 @@ struct CompoundTextToUnicode: ToUnicodeMachine {
         defer {
             position = at
             // ICU4C's offsets: zeros, those of the table converter from the start of the call, and the start added.
-            for k in before..<out.units.count {
-                let v = k - before < written.count ? Int(written[k - before]) : 0
-                out.offsets[k] = Int32(v >= 0 ? v + callStart : v)
+            if out.keepsOffsets {
+                for k in before..<out.units.count {
+                    let v = k - before < written.count ? Int(written[k - before]) : 0
+                    out.offsets[k] = Int32(v >= 0 ? v + callStart : v)
+                }
             }
         }
         loop: while at < source.count {
@@ -120,7 +122,7 @@ struct CompoundTextToUnicode: ToUnicodeMachine {
                 error = machine.toUnicode(Array(source[0..<end]), &at, flush: flush, &out)
                 (pending, offset, mode) = (machine.pending, machine.offset, machine.mode)
                 // The offsets of the table converter, relative to its piece, written where the last ones ended.
-                for o in out.offsets[unitsBefore...] {
+                for o in out.keepsOffsets ? out.offsets[unitsBefore...] : [] {
                     let value = o >= 0 ? o - Int32(segmentStart) : o
                     if cursor < written.count { written[cursor] = value } else { written.append(value) }
                     cursor += 1
