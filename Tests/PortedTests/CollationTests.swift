@@ -11,7 +11,11 @@ import Testing
 import Core
 import Collation
 import Normalization
+import UnicodeSets
+import UnicodeProperties
+import DataKit
 import TestSupport
+import Foundation
 
 private let root = full.collationTables.collator(inLocaleIdentifier: "und")
 
@@ -352,5 +356,223 @@ private func keyOrder(_ a: [UInt8], _ b: [UInt8]) -> Collator.Order {
         let typed = full.collationTypeTables.collator(type: nil, inLocaleIdentifier: "de-u-co-phonebk")
         #expect(plain.sortKey("Müller") == standard.sortKey("Müller"))
         #expect(typed.sortKey("Müller") != standard.sortKey("Müller"))
+    }
+}
+
+/// Tests of ICU4C's apicoll.cpp (the fallback of the run, 2026-11-25), with ICU4C's names and expected values: the
+/// results the Collator gives (ICU4C's CollationKey objects, display names, rules and setters are object API).
+@Suite struct CollationAPITest {
+    private func english(_ strength: Collator.Options.Strength? = nil) -> Collator {
+        full.collationTables.collator(Collator.Options(strength: strength), inLocaleIdentifier: "en")
+    }
+
+    @Test func TestProperty() {
+        let col = english()
+        #expect(col.compare("ab", "abc") == .ascending)
+        #expect(col.compare("ab", "AB") == .ascending)
+        #expect(col.compare("blackbird", "black-bird") == .descending)
+        #expect(col.compare("black bird", "black-bird") == .ascending)
+        #expect(col.compare("Hello", "hello") == .descending)
+        #expect(col.compare("", "") == .same)
+        #expect(col.compare("ab\u{E4}", "ab\u{DF}") == .ascending)
+        // ICU4C's compare with a length: the prefixes.
+        #expect(col.compare("ab", "ab") == .same)
+        #expect(col.compare("ab", "AB") == .ascending)
+        #expect(col.compare("a", "A") == .ascending)
+        #expect(col.compare("ab", "Aa") == .descending)
+        #expect(col.compare("black", "black") == .same)
+        #expect(col.compare("black bird", "black-bird") == .ascending)
+        #expect(col.compare("Hello", "hello") == .descending)
+    }
+
+    @Test func TestCompare() {
+        #expect(english().compare("Abcda", "abcda") == .descending)
+        #expect(english(.secondary).compare("Abcda", "abcda") == .same)
+        #expect(english(.primary).compare("Abcda", "abcda") == .same)
+    }
+
+    /// The keys: the empty string's is 01 01 00, a string of completely ignorable characters has the same key, and
+    /// "Abcda" > "abcda" = "abcda".
+    @Test func TestCollationKey() {
+        let col = english(.tertiary)
+        #expect(col.sortKey("") == [1, 1, 0])
+        #expect(col.sortKey("\u{1}\u{34F}") == [1, 1, 0])
+        let (k1, k2, k3) = (col.sortKey("Abcda"), col.sortKey("abcda"), col.sortKey("abcda"))
+        #expect(k1 != k2 && k2 == k3)
+        #expect(keyOrder(k1, k3) == .descending && keyOrder([1, 1, 0], k1) == .ascending)
+    }
+
+    /// At identical strength "Abcda" > "abcda"; at secondary they are equal, and the secondary key is the identical
+    /// key's start.
+    @Test func TestSortKey() {
+        let identical = english(.identical), secondary = english(.secondary)
+        let (i1, i2, i3) = (identical.sortKey("Abcda"), identical.sortKey("abcda"), identical.sortKey("abcda"))
+        #expect(keyOrder(i1, i2) == .descending && keyOrder(i2, i1) == .ascending && i2 == i3)
+        let (s1, s2, s3) = (secondary.sortKey("Abcda"), secondary.sortKey("abcda"), secondary.sortKey("abcda"))
+        #expect(s1 == s2 && s2 == s3)
+        #expect(Array(i2.prefix(s2.count - 1)) == Array(s2.dropLast()))
+    }
+
+    /// Root with maxVariable currency and shifted: "" = "$", "" = "€", "$" < "0". (ICU4C's error for the group "others"
+    /// cannot happen: MaxVariable has only the 4 groups.)
+    @Test func TestMaxVariable() {
+        let col = full.collationTables.collator(Collator.Options(ignoresPunctuation: true, maxVariable: .currency), inLocaleIdentifier: "und")
+        #expect(col.compare("", "$") == .same)
+        #expect(col.compare("", "\u{20AC}") == .same)
+        #expect(col.compare("$", "0") == .ascending)
+    }
+}
+
+/// More tests of ICU4C's collationtest.cpp (the fallback of the run, 2026-11-25), with ICU4C's names. ICU4C reads the
+/// engine's collation elements (internalGetCEs, the collation iterator); here the same facts are read from root sort
+/// keys: a primary, then 01, the common secondary 05, 01, the common tertiary 05, 00.
+@Suite struct CollationTestMore {
+    private let properties = PropertySource(Registry.propertyKinds.map { row in
+        let (table, locales) = full.table(row.kind)
+        return (row.property, row.code, row.kind, row.type, table, locales)
+    })
+
+    /// U+FFFE has the merge separator primary (02), U+FFFF the largest primary (FF FF).
+    @Test func TestMinMax() {
+        #expect(root.sortKey("\u{FFFE}\u{FFFF}").starts(with: [0x02, 0xFF, 0xFF, 0x01]))
+    }
+
+    /// Core Han, other Han and unassigned code points each have one implicit weight with common secondary and tertiary
+    /// weights, ascending in code point order for some Han characters and the unassigned ones. (Surrogates are left out.)
+    @Test func TestImplicits() throws {
+        let coreHan = try UnicodeSet(pattern: "[\\p{unified_ideograph}&[\\p{Block=CJK_Unified_Ideographs}\\p{Block=CJK_Compatibility_Ideographs}]]", properties: properties)
+        let otherHan = try UnicodeSet(pattern: "[\\p{unified ideograph}-[\\p{Block=CJK_Unified_Ideographs}\\p{Block=CJK_Compatibility_Ideographs}]]", properties: properties)
+        let unassigned = try UnicodeSet(pattern: "[[:Cn:][:Co:]]", properties: properties).subtracting(UnicodeSet(0xFFFE...0xFFFF))
+        let inOrder = try UnicodeSet(pattern: "[\u{4E00}-\u{4E16}\u{4E18}-\u{4E2B}\u{4E2D}-\u{4E3C}\u{4E3E}-\u{4E48}\u{4E4A}-\u{4E60}\u{4E63}-\u{4E8F}\u{4E91}-\u{4F63}\u{4F65}-\u{503A}\u{503C}-\u{50F1}\u{50F3}-\u{50F6}]", properties: properties).union(unassigned)
+        var prev: UInt32 = 0, prevPrimary: [UInt8] = [], checked = 0, failures = 0
+        for (name, set) in [("core Han", coreHan), ("Han extensions", otherHan), ("unassigned", unassigned)] {
+            #expect(set.count > 1000, "\(name)")
+            for range in set.ranges {
+                for c in range {
+                    let key = root.sortKey(String(Unicode.Scalar(c)!))
+                    let primary = Array(key.dropLast(5))
+                    checked += 1
+                    if Array(key.suffix(5)) != [1, 5, 1, 5, 0] || primary.isEmpty || primary.first! <= 2 || primary.contains(where: { $0 <= 1 }) {
+                        failures += 1
+                        if failures <= 5 { Issue.record("\(name): U+\(String(c, radix: 16)) key \(key)") }
+                    } else if inOrder.contains(c) && inOrder.contains(prev) && !prevPrimary.lexicographicallyPrecedes(primary) {
+                        failures += 1
+                        if failures <= 5 { Issue.record("\(name): U+\(String(c, radix: 16)) not after U+\(String(prev, radix: 16))") }
+                    }
+                    (prev, prevPrimary) = (c, primary)
+                }
+            }
+        }
+        #expect(failures == 0, "\(failures) of \(checked)")
+    }
+
+    /// A collator for a very long malformed identifier with a collation keyword: no crash.
+    @Test func TestLongLocale() {
+        let id = "sie__1G_C_CEIE_CEZCX_CSUE_E_EIESZNI2_GB_LM_LMCSUE_LMCSX_LVARIANT_MMCSIE_STEU_SU1GCEIE_SU6G_SU6SU6G_U_UBGE_UC_UCEZCSI_UCIE_UZSIU_VARIANT_X@collation=bcs-ukvsz"
+        #expect(full.collationTypeTables.collator(type: nil, inLocaleIdentifier: id).compare("a", "b") == .ascending)
+    }
+
+    /// Collators for en and for a long tag with -t- and -u-co-private-unihan: no hang.
+    @Test func TestHang22414() {
+        for id in ["en", "sr-Latn-TH-t-su-BM-u-co-private-unihan-x-lvariant-zxsuhc-vss-vjf-0-kn-uaktmtca-uce66u-vtcb1ik-ubsuuuk8-u3iucls-ue38925l-vau30i-u6uccttg-u1iuylik-u-ueein-zzzz"] {
+            #expect(full.collationTypeTables.collator(type: nil, inLocaleIdentifier: id).compare("a", "b") == .ascending, "\(id)")
+        }
+    }
+
+    /// In every locale at identical strength, canonically equivalent strings compare equal (the cases without a lone
+    /// surrogate: 2 of 4).
+    @Test func TestColItrInfiniteLoop22511() throws {
+        let cases = [("\u{100}\u{32A}\u{1E0}\u{11100}\u{31C}", "A\u{304}\u{32A}\u{1E0}\u{11100}\u{31C}"),
+                     ("\u{105D2}\u{F82}\u{1D16D}\u{344}", "\u{105D2}\u{F82}\u{1D16D}\u{308}\u{301}")]
+        let locales = try String(contentsOfFile: LoadedData.checkout + "/work/verify/locales.txt", encoding: .utf8).split(separator: "\n").map(String.init)
+        #expect(locales.count > 500)
+        for locale in locales {
+            let collator = full.collationTables.collator(Collator.Options(strength: .identical), inLocaleIdentifier: locale)
+            for (a, b) in cases { #expect(collator.compare(a, b) == .same, "\(locale)") }
+        }
+    }
+}
+
+// The tables of thcoll.cpp's TestCornerCases, TestReordering and TestInvalidThai.
+private let thaiCornerCases: [(String, Collator.Order, String)] = [
+    ("\u{E01}", .ascending, "\u{E01}\u{E01}"),
+    ("\u{E01}\u{E32}", .ascending, "\u{E01}\u{E49}\u{E32}"),
+    ("\u{E01}\u{E32}", .ascending, "\u{E01}\u{E32}\u{E4C}"),
+    ("\u{E01}\u{E32}\u{E01}\u{E49}\u{E32}", .ascending, "\u{E01}\u{E48}\u{E32}\u{E01}\u{E49}\u{E32}"),
+    ("\u{E01}\u{E32}", .same, "\u{E01}\u{E32}-"),
+    ("\u{E01}\u{E32}-", .ascending, "\u{E01}\u{E32}\u{E01}\u{E32}"),
+    ("\u{E01}\u{E32}", .same, "\u{E01}\u{E32}\u{E46}"),
+    ("\u{E01}\u{E32}\u{E46}", .ascending, "\u{E01}\u{E32}\u{E01}\u{E32}"),
+    ("\u{E24}\u{E29}\u{E35}", .ascending, "\u{E24}\u{E45}\u{E29}\u{E35}"),
+    ("\u{E26}\u{E29}\u{E35}", .ascending, "\u{E26}\u{E45}\u{E29}\u{E35}"),
+    ("\u{E40}\u{E01}\u{E2D}", .ascending, "\u{E40}\u{E01}\u{E34}"),
+    ("\u{E01}\u{E32}\u{E01}\u{E48}\u{E32}", .ascending, "\u{E01}\u{E49}\u{E32}\u{E01}\u{E32}"),
+    ("\u{E01}.\u{E01}.", .ascending, "\u{E01}\u{E32}")]
+
+private let thaiReorderingCases: [(String, Collator.Order, String)] = [
+    ("\u{E41}c\u{301}", .same, "\u{E41}\u{107}"),
+    ("\u{E41}\u{1D7CE}", .ascending, "\u{E41}\u{1D7CF}"),
+    ("\u{E41}\u{1D15F}", .same, "\u{E41}\u{1D158}\u{1D165}"),
+    ("\u{E41}\u{2F802}", .same, "\u{E41}\u{4E41}"),
+    ("\u{E41}\u{301}", .same, "\u{E41}\u{301}"),
+    ("\u{E41}\u{301}\u{316}", .same, "\u{E41}\u{316}\u{301}"),
+    ("\u{E24}\u{E41}", .same, "\u{E41}\u{E24}"),
+    ("\u{E3F}\u{E3F}\u{E24}\u{E41}", .same, "\u{E3F}\u{E3F}\u{E41}\u{E24}"),
+    ("abc\u{E41}c\u{301}", .same, "abc\u{E41}\u{107}"),
+    ("abc\u{E41}\u{1D000}", .ascending, "abc\u{E41}\u{1D001}"),
+    ("abc\u{E41}\u{1D15F}", .same, "abc\u{E41}\u{1D158}\u{1D165}"),
+    ("abc\u{E41}\u{2F802}", .same, "abc\u{E41}\u{4E41}"),
+    ("abc\u{E41}\u{301}", .same, "abc\u{E41}\u{301}"),
+    ("abc\u{E41}\u{301}\u{316}", .same, "abc\u{E41}\u{316}\u{301}"),
+    ("\u{E41}c\u{301}abc", .same, "\u{E41}\u{107}abc"),
+    ("\u{E41}\u{1D000}abc", .ascending, "\u{E41}\u{1D001}abc"),
+    ("\u{E41}\u{1D15F}abc", .same, "\u{E41}\u{1D158}\u{1D165}abc"),
+    ("\u{E41}\u{2F802}abc", .same, "\u{E41}\u{4E41}abc"),
+    ("\u{E41}\u{301}abc", .same, "\u{E41}\u{301}abc"),
+    ("\u{E41}\u{301}\u{316}abc", .same, "\u{E41}\u{316}\u{301}abc"),
+    ("abc\u{E41}c\u{301}abc", .same, "abc\u{E41}\u{107}abc"),
+    ("abc\u{E41}\u{1D000}abc", .ascending, "abc\u{E41}\u{1D001}abc"),
+    ("abc\u{E41}\u{1D15F}abc", .same, "abc\u{E41}\u{1D158}\u{1D165}abc"),
+    ("abc\u{E41}\u{2F802}abc", .same, "abc\u{E41}\u{4E41}abc"),
+    ("abc\u{E41}\u{301}abc", .same, "abc\u{E41}\u{301}abc"),
+    ("abc\u{E41}\u{301}\u{316}abc", .same, "abc\u{E41}\u{316}\u{301}abc")]
+
+private let invalidThai = ["\u{E44}\u{E01}\u{E44}\u{E01}", "\u{E44}\u{E01}\u{E01}\u{E44}", "\u{E01}\u{E44}\u{E01}\u{E44}", "\u{E01}\u{E01}\u{E44}\u{E44}", "\u{E44}\u{E44}\u{E01}\u{E01}", "\u{E01}\u{E44}\u{E44}\u{E01}"]
+
+/// More tests of ICU4C's thcoll.cpp (the fallback of the run, 2026-11-25), with ICU4C's names and expected values.
+/// ICU4C's compareArray checks compare and the sort keys, both ways.
+@Suite struct CollationThaiTestMore {
+    private func compareArray(_ collator: Collator, _ cases: [(String, Collator.Order, String)]) {
+        let reversed: [Collator.Order: Collator.Order] = [.ascending: .descending, .descending: .ascending, .same: .same]
+        for (a, order, b) in cases {
+            #expect(collator.compare(a, b) == order, "\(a) \(order) \(b)")
+            #expect(collator.compare(b, a) == reversed[order], "\(b) \(reversed[order]!) \(a)")
+            #expect(keyOrder(collator.sortKey(a), collator.sortKey(b)) == order, "keys: \(a) \(order) \(b)")
+        }
+    }
+
+    /// Shorter words first, tone marks and other marks after letters, hyphens and the repetition mark ignored, ฤๅ and ฦๅ,
+    /// reordered vowels.
+    @Test func TestCornerCases() {
+        compareArray(full.collationTables.collator(inLocaleIdentifier: "th"), thaiCornerCases)
+    }
+
+    /// Misplaced prevowels: sorted by code units, the strings are in a consistent order of the Thai collator. (ICU4C also
+    /// runs a CollationElementIterator back and forth: object API.)
+    @Test func TestInvalidThai() {
+        let collator = full.collationTables.collator(inLocaleIdentifier: "th_TH")
+        let sorted = invalidThai.sorted { $0.utf16.lexicographicallyPrecedes($1.utf16) }
+        for i in sorted.indices {
+            for j in (i + 1)..<sorted.count { #expect(collator.compare(sorted[i], sorted[j]) != .descending, "\(i) \(j)") }
+        }
+        // The order of the sorted list, as one list: no cycle.
+        #expect(Set(invalidThai.sorted(by: collator.areInIncreasingOrder)).count == invalidThai.count)
+    }
+
+    /// At secondary strength around the prevowel U+0E41: compositions, supplementary characters, canonical reordering,
+    /// the contraction of ฤ. (The last part, a collator from the rules "& c < ab", needs a rule builder that icu4s does
+    /// not have.)
+    @Test func TestReordering() {
+        compareArray(full.collationTables.collator(Collator.Options(strength: .secondary), inLocaleIdentifier: "th"), thaiReorderingCases)
     }
 }
