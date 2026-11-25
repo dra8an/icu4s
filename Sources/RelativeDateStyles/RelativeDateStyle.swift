@@ -37,6 +37,15 @@ public struct RelativeDateStyleFormatter: Sendable {
     let days: [Int: String]
     let capitalization: DateCapitalization
     let format: DateFormat, calendar: CalendarIdentifier, locale: String
+    /// With a date and a time style: the formatter of the joined pattern for each day that has a text, and for the
+    /// others; made once (S2, 2026-11-24: a formatter was made from the joined pattern for every moment).
+    let joined: Joined?
+
+    final class Joined: @unchecked Sendable {
+        let byDay: [Int: DatePatternFormatter]
+        let otherDays: DatePatternFormatter
+        init(byDay: [Int: DatePatternFormatter], otherDays: DatePatternFormatter) { (self.byDay, self.otherDays) = (byDay, otherDays) }
+    }
 
     init?(format: DateFormat, relative: UnsafePointer<UInt8>, date: DateStyle?, time: DateStyle?, capitalization: DateCapitalization,
           calendar: CalendarIdentifier, locale: String) {
@@ -61,6 +70,35 @@ public struct RelativeDateStyleFormatter: Sendable {
             if let found = table.find(from: start, key: 7 << 16 | (4 + offset)) { days[offset] = table.string(found.reference) }
         }
         self.days = days
+        if let dateFormatter, let timeFormatter, let glue {
+            func make(_ day: String) -> DatePatternFormatter {
+                RelativeDateStyleFormatter.joinedFormatter(day, dateFormatter, timeFormatter, glue, capitalization, locale)
+            }
+            joined = Joined(byDay: days.mapValues(make), otherDays: make(""))
+        } else {
+            joined = nil
+        }
+    }
+
+    /// The formatter of a date and a time joined by the glue, with the text of the day ("" for none) in the place of
+    /// the date pattern, quoted; the capital on the day's text where it starts the result, else on the date's first
+    /// field. The fields keep the numbering systems of both styles.
+    static func joinedFormatter(_ day: String, _ dateFormatter: DatePatternFormatter, _ timeFormatter: DatePatternFormatter, _ glue: String,
+                                _ capitalization: DateCapitalization, _ locale: String) -> DatePatternFormatter {
+        var relativeDay = day
+        var context = capitalization
+        if !relativeDay.isEmpty, glue.hasPrefix("{1}") {
+            // At the start of a sentence; in a list or menu or alone as the locale's contextTransforms/relative say.
+            let flags = dateFormatter.relativeCapitalization
+            if capitalization == .beginningOfSentence || (capitalization == .uiListOrMenu && flags & 1 != 0) || (capitalization == .standalone && flags & 2 != 0) {
+                relativeDay = DatePatternFormatter.titlecased(relativeDay, language: locale)
+            }
+            context = .none
+        }
+        var formatter = dateFormatter
+        formatter.capitalization = context
+        let date = relativeDay.isEmpty ? dateFormatter.pattern : "'" + relativeDay.split(separator: "'", omittingEmptySubsequences: false).joined(separator: "''") + "'"
+        return formatter.replacingPattern(icuSimpleFormat(glue, [timeFormatter.pattern, date]), adding: timeFormatter.fieldDigits)
     }
 
     /// The text of a point in time in a zone, with "now" for the day difference (ICU4C takes the clock).
@@ -69,7 +107,9 @@ public struct RelativeDateStyleFormatter: Sendable {
             let pinned = DatePatternFormatter.pinned(value)
             return Int(((pinned + Double(zone.totalOffset(atSecondsSince1970: pinned))) / 86_400).rounded(.down))
         }
-        var relativeDay = days[localDay(seconds) - localDay(now)] ?? ""
+        let dayOffset = localDay(seconds) - localDay(now)
+        if let joined { return (joined.byDay[dayOffset] ?? joined.otherDays).format(secondsSince1970: seconds, in: zone) }
+        var relativeDay = days[dayOffset] ?? ""
         let datePattern = dateFormatter?.pattern
         let timePattern = timeFormatter?.pattern
         // The capital: on the relative text where it starts the result; else the date format capitalizes its first field.
@@ -82,20 +122,14 @@ public struct RelativeDateStyleFormatter: Sendable {
             }
             context = .none
         }
-        guard let datePattern, var dateFormatter else {
+        guard datePattern != nil, var dateFormatter else {
             var formatter = timeFormatter!
             formatter.capitalization = context
             return formatter.format(secondsSince1970: seconds, in: zone)
         }
         dateFormatter.capitalization = context
-        guard let timePattern, let glue, let timeFormatter else {
-            return relativeDay.isEmpty ? dateFormatter.format(secondsSince1970: seconds, in: zone) : relativeDay
-        }
-        // With a time: the relative text, quoted, in the place of the date pattern. The fields keep the numbering
-        // systems of both styles.
-        let date = relativeDay.isEmpty ? datePattern : "'" + relativeDay.split(separator: "'", omittingEmptySubsequences: false).joined(separator: "''") + "'"
-        let combined = icuSimpleFormat(glue, [timePattern, date])
-        return dateFormatter.replacingPattern(combined, adding: timeFormatter.fieldDigits).format(secondsSince1970: seconds, in: zone)
+        // A date style alone (with a time style, `joined` has the formatters).
+        return relativeDay.isEmpty ? dateFormatter.format(secondsSince1970: seconds, in: zone) : relativeDay
     }
 }
 
