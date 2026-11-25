@@ -338,4 +338,38 @@ private func set(_ pattern: String) -> UnicodeSet { try! UnicodeSet(pattern: pat
         }
         #expect(wrong == 0)
     }
+    /// The parts of TestAPI that icu4s has (serialization, USet casts, span and the string forms of complement and
+    /// retain are not built): emptiness, the count, ranges as subsets, and the inversion list operations.
+    @Test func TestAPI() {
+        var s = UnicodeSet()
+        #expect(s.isEmpty && s.ranges.isEmpty)
+        s.insert(0x61...0x61)
+        #expect(!s.isEmpty && s.count == 1)
+        s = UnicodeSet()
+        #expect(s.isEmpty && s.count == 0)
+        s.insert(0x61...0x61)
+        s.insert(0x31...0x39)
+        #expect(s.count == 10)
+        // contains(first, last): each range of the set, and not one more at either end.
+        s = set("[A-Y 1-8 b-d l-y]")
+        for range in s.ranges {
+            #expect(s.isSuperset(of: UnicodeSet(range)))
+            #expect(!s.isSuperset(of: UnicodeSet((range.lowerBound - 1)...range.upperBound)))
+            #expect(!s.isSuperset(of: UnicodeSet(range.lowerBound...(range.upperBound + 1))))
+        }
+        // The ported InversionList test.
+        let a = UnicodeSet(3...10), b = UnicodeSet(7...15)
+        var c = a.union(b)
+        #expect(c == UnicodeSet(3...15))
+        c.complement()
+        var expected = UnicodeSet(0...2)
+        expected.insert(16...0x10FFFF)
+        #expect(c == expected)
+        c.complement()
+        #expect(c == UnicodeSet(3...15))
+        c = a.symmetricDifference(b)   // complementAll
+        expected = UnicodeSet(3...6)
+        expected.insert(11...15)
+        #expect(c == expected)
+    }
 }

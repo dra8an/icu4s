@@ -1917,40 +1917,40 @@ intltest	usetheaderonlytest.cpp	TestUSetCodePointIterator	not applicable	It test
 intltest	usetheaderonlytest.cpp	TestUSetRangeIterator	not applicable	It tests the header-only C++ wrapper that iterates the ranges of a USet (range-for, copies, increments), ICU4C's object API by design (decision 101); icu4s's sets give ranges as an array. (read 2026-11-23)
 intltest	usetheaderonlytest.cpp	TestUSetStringIterator	not applicable	It tests the header-only C++ wrapper that iterates the strings of a USet (range-for, copies, increments), ICU4C's object API by design (decision 101); icu4s's sets give strings as an array. (read 2026-11-23)
 intltest	usetheaderonlytest.cpp	TestUSetElementIterator	not applicable	It tests the header-only C++ wrapper that iterates all elements of a USet (range-for, copies, increments), ICU4C's object API by design (decision 101); icu4s's sets give ranges and strings as arrays. (read 2026-11-23)
-intltest	usettest.cpp	TestPatterns	missing	It checks the ranges of patterns with intersection, difference and hyphens, and a complement; icu4s has these (decision 133), not ported, and the unicodeset comparison covers the ranges of such patterns. (read 2026-11-23)
+intltest	usettest.cpp	TestPatterns	ported	PortedTests/UnicodeSetTests.swift
 intltest	usettest.cpp	TestAddRemove	ported	PortedTests/UnicodeSetTests.swift
 intltest	usettest.cpp	TestCategories	ported	PortedTests/UnicodeSetTests.swift
 intltest	usettest.cpp	TestCloneEqualHash	not applicable	It tests the copy constructor, operator=, clone and hashCode of UnicodeSet, ICU4C's object API by design (decision 101); its pattern check (\p{Lowercase Letter} equals [:Ll:]) is covered by the unicodeset comparison. (read 2026-11-23)
 intltest	usettest.cpp	TestMinimalRep	ported	Tests/PortedTests/UnicodeSetPropertyTests.swift (overnight D9, decision 174)
-intltest	usettest.cpp	TestAPI	missing	It checks isEmpty, count, contains of a range, union, complement, symmetric difference, complement/remove/retain with strings, containsNone/containsSome, plus serialize, USet casts and span; icu4s has most of it (decisions 133, 152), its containsNone/containsSome part runs in TestContainsAllNoneSome, serialization and casts are not applicable and span not built (decision 152), and the comparison covers patterns only. (read 2026-11-23)
+intltest	usettest.cpp	TestAPI	ported	PortedTests/UnicodeSetTests.swift
 intltest	usettest.cpp	TestScriptSet	ported	Tests/PortedTests/UnicodeSetPropertyTests.swift (overnight D9, decision 174)
 intltest	usettest.cpp	TestPropertySet	ported	Tests/PortedTests/UnicodeSetPropertyTests.swift (overnight D9, decision 174); the patterns with \N{} and lone surrogates left out (Verification/usettest_cases.py)
 intltest	usettest.cpp	TestClone	not applicable	It tests the copy constructor of UnicodeSet and the copy's containment, ICU4C's clone API by design (decision 101); Swift's sets are values. (read 2026-11-23)
-intltest	usettest.cpp	TestExhaustive	missing	It checks union, symmetric difference, intersection, difference and complement on every pair of 128 small sets against the same on bits, minimal ranges, toPattern round trips and serialization; icu4s has the operations (decision 133), not ported (TestExhaustiveComparisons uses the same bits for comparisons only), serialization is not applicable, and the comparison covers patterns only. (read 2026-11-23)
-intltest	usettest.cpp	TestToPattern	missing	It checks that toPattern round-trips syntax characters, white space, strings with escapes, and prefers [ab] to [a-b]; icu4s has pattern (decision 133), not ported, and the unicodeset comparison compares the generated pattern of every pattern. (read 2026-11-23)
+intltest	usettest.cpp	TestExhaustive	ported	PortedTests/UnicodeSetTests.swift
+intltest	usettest.cpp	TestToPattern	ported	PortedTests/UnicodeSetTests.swift
 intltest	usettest.cpp	TestIndexOf	not built	It checks charAt and indexOf (the code point at a position of the set and the position of a code point); icu4s's UnicodeSet has no positional access (not in the API of decisions 133 and 152; no decision names it). (read 2026-11-23)
 intltest	usettest.cpp	TestStrings	ported	PortedTests/UnicodeSetTests.swift
-intltest	usettest.cpp	Testj2268	missing	It checks that toPattern with escapeUnprintable of a set with the string "abc" does not crash (no assertion); icu4s writes strings in its pattern (decision 133), not ported, and the unicodeset comparison covers patterns with strings. (read 2026-11-23)
+intltest	usettest.cpp	Testj2268	ported	PortedTests/UnicodeSetTests.swift
 intltest	usettest.cpp	TestCloseOver	not built	It checks closeOver with USET_CASE_INSENSITIVE, USET_ADD_CASE_MAPPINGS and USET_SIMPLE_CASE_INSENSITIVE, and case-insensitive patterns; case closure is not built (decision 152, question 21). (read 2026-11-23)
 intltest	usettest.cpp	TestCloseOverSimpleCaseFolding	not built	It checks closeOver with USET_SIMPLE_CASE_INSENSITIVE against simple case folding; case closure is not built (decision 152, question 21). (read 2026-11-23)
 intltest	usettest.cpp	TestCloseOverLargeSets	not built	It checks closeOver of large sets with the 3 case closure options; case closure is not built (decision 152, question 21). (read 2026-11-23)
 intltest	usettest.cpp	TestEscapePattern	ported	PortedTests/UnicodeSetTests.swift
-intltest	usettest.cpp	TestInvalidCodePoint	missing	It checks that range operations pin out-of-range ends (-1, 0x110000) to 0..10FFFF and that contains of an invalid code point is false; icu4s's insert and remove clamp the upper end as ICU4C (negative values cannot occur with UInt32), not ported, and the comparison does not cover it. (read 2026-11-23)
+intltest	usettest.cpp	TestInvalidCodePoint	ported	PortedTests/UnicodeSetTests.swift
 intltest	usettest.cpp	TestSymbolTable	not built	It checks patterns with variables ($us) read from a symbol table, and their generated patterns; symbol tables are not public API (decisions 133, 152; package only, for transliteration rules). (read 2026-11-23)
 intltest	usettest.cpp	TestLookupSymbolTable	not built	It checks patterns with variables from a custom SymbolTable (lookup, lookupSet, parseReference traces, errors, regenerated patterns); symbol tables are not public API (decisions 133, 152; package only, for transliteration rules). (read 2026-11-23)
-intltest	usettest.cpp	TestSurrogate	missing	It checks that [abc𐀀] and [abc\U00010000] give the same 4 code points and round-trip; icu4s joins escaped surrogate pairs (decision 133), not ported, and the unicodeset comparison covers surrogate patterns. (read 2026-11-23)
+intltest	usettest.cpp	TestSurrogate	ported	PortedTests/UnicodeSetTests.swift
 intltest	usettest.cpp	TestPosixClasses	ported	Tests/PortedTests/UnicodeSetPropertyTests.swift (overnight D9, decision 174); [:blank:] left out
 intltest	usettest.cpp	TestIteration	not applicable	It tests UnicodeSetIterator (next, isString, getCodepoint, getString, reset), ICU4C's iterator object API by design (decision 101). (read 2026-11-23)
 intltest	usettest.cpp	TestFreezable	not applicable	It tests freezing and cloneAsThawed of UnicodeSet, ICU4C's object API by design (decision 101; freezing not built, decision 152). (read 2026-11-23)
 intltest	usettest.cpp	TestSpan	not built	It checks span and spanBack of sets over UTF-16 and UTF-8 strings with every span condition; spans are not built (decision 152). (read 2026-11-23)
 intltest	usettest.cpp	TestStringSpan	not built	It checks span and spanBack of sets with strings (overlapping strings in UTF-16 and UTF-8); spans are not built (decision 152). (read 2026-11-23)
-intltest	usettest.cpp	TestPatternWithSurrogates	missing	It checks that toPattern of sets with lead and trail surrogate ranges parses back to the same set (ICU-11891); icu4s writes ICU4C's order around lead surrogates (decision 133), not ported, and the unicodeset comparison covers surrogate patterns. (read 2026-11-23)
+intltest	usettest.cpp	TestPatternWithSurrogates	ported	PortedTests/UnicodeSetTests.swift
 intltest	usettest.cpp	TestIntOverflow	covered	named in PortedTests/UnicodeSetTests.swift
 intltest	usettest.cpp	TestUnusedCcc	ported	PortedTests/UnicodeSetTests.swift
 intltest	usettest.cpp	TestDeepPattern	ported	PortedTests/UnicodeSetTests.swift
-intltest	usettest.cpp	TestEmptyString	missing	It checks the empty string in a set ([{}], insert, remove, complement, removeAllStrings, contains) and that span ignores it; icu4s has strings in sets (decision 133), not ported, the iterator and frozen parts are not applicable and span not built (decision 152); the comparison covers [{}]. (read 2026-11-23)
+intltest	usettest.cpp	TestEmptyString	ported	PortedTests/UnicodeSetTests.swift
 intltest	usettest.cpp	TestSkipToStrings	not applicable	It tests UnicodeSetIterator's skipToStrings, nextRange and reset, ICU4C's iterator object API by design (decision 101). (read 2026-11-23)
-intltest	usettest.cpp	TestPatternCodePointComplement	missing	It checks that [^...], [:^Basic_Emoji:] and [:Basic_Emoji=No:] remove the strings, and that toPattern does not use the complement form when there are strings; icu4s has this (decision 133; applyIntPropertyValue and applyPropertyAlias are not separate API, decision 152), not ported, and the unicodeset comparison covers such patterns. (read 2026-11-23)
+intltest	usettest.cpp	TestPatternCodePointComplement	ported	PortedTests/UnicodeSetTests.swift
 intltest	usettest.cpp	TestCodePointIterator	not applicable	It tests the C++ range-for iterator over the code points of a UnicodeSet (codePoints()), ICU4C's iterator object API by design (decision 101). (read 2026-11-23)
 intltest	usettest.cpp	TestRangeIterator	not applicable	It tests the C++ range-for iterator over the ranges of a UnicodeSet (ranges()), ICU4C's iterator object API by design (decision 101); icu4s's ranges is an array. (read 2026-11-23)
 intltest	usettest.cpp	TestStringIterator	not applicable	It tests the C++ range-for iterator over the strings of a UnicodeSet (strings()), ICU4C's iterator object API by design (decision 101); icu4s's multiCodePointStrings is an array. (read 2026-11-23)
