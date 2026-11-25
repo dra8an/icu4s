@@ -1,0 +1,4 @@
+# Scripts/app-size.py at dbe9a4f+
+# case	stripped	over reference	content	content over reference	data bytes	property kinds (bytes)
+reference	96528	+0	47945	+0	5986	0 kinds, 0 bytes
+translit-name	1008064	+911536	943642	+895697	496990	1 kinds, 338564 bytes

@@ -137,19 +137,28 @@ public struct CharacterNames: @unchecked Sendable {
     /// The name stored at an offset: its length, then the words (a hyphen joins 2 words; else a space).
     private func decode(_ at: Int) -> String {
         let length = u8(at)
-        var out: [UInt8] = []
-        var i = at + 1, previousHyphen = true
-        while i < at + 1 + length {
-            var number = u8(i)
-            i += 1
-            if number >= 0xC0 { number = (number & 0x3F) << 8 | u8(i); i += 1 }
-            let (wordAt, wordLength) = word(number)
-            let isHyphen = wordLength == 1 && u8(wordAt) == 0x2D
-            if !isHyphen && !previousHyphen { out.append(0x20) }
-            out.append(contentsOf: UnsafeRawBufferPointer(start: base + wordAt, count: wordLength))
-            previousHyphen = isHyphen
+        // In a buffer on the stack (S2, 2026-11-24: an array that grew a word at a time). A name has at most `length`
+        // words, each of at most 255 bytes and a space: the buffer has room for that.
+        let capacity = length * 256
+        return withUnsafeTemporaryAllocation(of: UInt8.self, capacity: max(capacity, 1)) { out in
+            var n = 0, i = at + 1, previousHyphen = true
+            while i < at + 1 + length {
+                var number = u8(i)
+                i += 1
+                if number >= 0xC0 { number = (number & 0x3F) << 8 | u8(i); i += 1 }
+                let (wordAt, wordLength) = word(number)
+                let isHyphen = wordLength == 1 && u8(wordAt) == 0x2D
+                if !isHyphen && !previousHyphen {
+                    out[n] = 0x20
+                    n += 1
+                }
+                UnsafeMutableRawBufferPointer(rebasing: UnsafeMutableRawBufferPointer(out)[n..<(n + wordLength)])
+                    .copyMemory(from: UnsafeRawBufferPointer(start: base + wordAt, count: wordLength))
+                n += wordLength
+                previousHyphen = isHyphen
+            }
+            return String(decoding: UnsafeBufferPointer(rebasing: out[0..<n]), as: UTF8.self)
         }
-        return String(decoding: out, as: UTF8.self)
     }
 
     /// The correction alias of a character (ICU4C's U_CHAR_NAME_ALIAS), when it has one.
