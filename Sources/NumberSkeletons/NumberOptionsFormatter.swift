@@ -287,6 +287,10 @@ public struct NumberOptionsFormatter: Sendable, NumberPiecesWriter {
                                              zeroFraction: zeroFraction, minExponentDigits: minExponentDigits, exponentSign: exponentSign,
                                              round: { self.round(&$0) })
         }
+        // The plural form is chosen before the width of the whole part cuts digits, as ICU4C (IntegerWidth applies when the
+        // number is written): "1" with integer-width-trunc in scientific notation is "0E0 meter" (found 2026-11-25 by the
+        // number monkey with another seed).
+        let operands = pluralRules == nil || value.isNaN || value.isInfinite ? nil : nameOperands ?? value.pluralOperands()
         // The width of the whole part.
         value.minInteger = max(value.minInteger, options.minIntegerDigits)
         if let maximum = options.maxIntegerDigits { value.applyMaxInteger(maximum) }
@@ -297,7 +301,7 @@ public struct NumberOptionsFormatter: Sendable, NumberPiecesWriter {
         if omitsNumber { (pieces.number, pieces.exponent) = ("", "") }
         // The name of the currency, with the pattern of the locale for a number and a name: "{0} {1}"; or the pattern of
         // a unit of measure ("{0} meters"); for each plural form, and the form of this number.
-        let category = value.isNaN || value.isInfinite ? .other : pluralRules?.category(nameOperands ?? value.pluralOperands()) ?? .other
+        let category = operands.map { pluralRules!.category($0) } ?? .other
         pieces.outerCategory = PluralCategory.allCases.firstIndex(of: category) ?? 5
         if let currency, options.currencyWidth == .fullName { pieces.outer = currency.namePatterns }
         if let convertedPattern { pieces.outer = Array(repeating: convertedPattern, count: 6) }

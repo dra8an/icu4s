@@ -12,7 +12,9 @@ COMMON = "yMdEjhHmsaGQ"
 
 def main():
     count = int(sys.argv[1])
-    rng = random.Random(20261125)
+    # Another seed for a run with other random inputs: --seed N (the committed lists use the default).
+    seed = int(sys.argv[sys.argv.index("--seed") + 1]) if "--seed" in sys.argv else 20261125
+    rng = random.Random(seed)
     letters = sorted(FIELDS)
     seen = set()
     while len(seen) < count:

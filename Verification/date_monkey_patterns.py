@@ -14,7 +14,9 @@ CALENDARS = ["gregorian", "gregorian", "gregorian", "japanese", "buddhist", "roc
 
 def main():
     count = int(sys.argv[1])
-    rng = random.Random(20261125)
+    # Another seed for a run with other random inputs: --seed N (the committed lists use the default).
+    seed = int(sys.argv[sys.argv.index("--seed") + 1]) if "--seed" in sys.argv else 20261125
+    rng = random.Random(seed)
     print("# Verification/date_monkey_patterns.py %d" % count)
     print("instants\t" + " ".join(str(rng.randint(-30610224000, 32503680000)) for _ in range(8)) + " 0 1700000000 -1 951782400")
     for _ in range(count):

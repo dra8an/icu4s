@@ -280,6 +280,16 @@ import TestSupport
         #expect(format("unit/kilogram usage/person", "100", "en-GB") == "15 st, 10 lb")
     }
 
+    /// Found by the number monkey with another seed (2026-11-25): the plural form is chosen before integer-width cuts the
+    /// digits, also in scientific notation, as ICU4C. ICU4C 80's texts (in ar the form "one" of a meter has no number).
+    @Test func pluralFormBeforeIntegerWidth() {
+        let skeleton = "integer-width-trunc unit-width-full-name scientific measure-unit/length-meter"
+        #expect(format(skeleton, "1", "en") == "0E0 meter")
+        #expect(format(skeleton, "21", "en") == ".1E1 meters")
+        #expect(format(skeleton, "1", "ar") == "متر")
+        #expect(format("integer-width-trunc unit-width-full-name measure-unit/length-meter", "1", "en") == "0 meter")
+    }
+
     /// Found by the unit monkey in every identifier (2026-11-25): pt-PT has its own power patterns with no gender, and
     /// ICU4C takes them for a feminine unit too, not pt's feminine ones. ICU4C 80's texts.
     @Test func powerOfAFeminineUnitInAChildLocale() {
