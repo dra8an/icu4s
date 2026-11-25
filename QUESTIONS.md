@@ -225,6 +225,10 @@ Decided alone during the run (for the user's review):
 - H1: the locale identifiers, keywords and canonicalization stay in Core (H0 measured 2.2 KB of them never called; every module reads identifiers) — decision 185.
 
 Questions found during S2 (choices for the user, not made alone):
+- A rule for small trades of size for speed (2026-11-25): the run dropped changes of about 0.5 KB in the apps that use
+  them for 15–20% (zone names: the city of a zone +600 bytes for 18%, week steps +568 bytes for 17%; the "+metazone"
+  search +624 bytes for 5%) and kept ones of 0.6–2 KB for 1.5–3× (zone names +2.0 KB, generic names +580 bytes). Is a
+  rule wanted, e.g. "keep when the gain is at least X% per KB in the apps that use it", or each case by the user?
 - UnicodeSet patterns: ICU4C caches the set of each property after its first use (a pattern 12 µs; icu4s 135 µs, as it
   makes the set from the trie each time). A cache is state shared between threads, with a lock (the Synchronization
   module's `Mutex`, macOS 15). Wanted?
