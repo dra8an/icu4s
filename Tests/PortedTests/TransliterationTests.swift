@@ -782,3 +782,22 @@ private func scriptNames() throws -> [(String, String)] {
         #expect(t.transliterate("ab") == String(repeating: "x", count: 33) + "ab")
     }
 }
+
+/// CLDR's transliteration test cases that ICU4X carries (components/experimental/tests/transliterate/data/fixtures,
+/// ICU4X at d39c574), with the ICU identifier of each -t- locale: Tests/Golden/icu4x-translit-fixtures.tsv
+/// (Verification/icu4x_translit_cases.py). ICU4C 80 gives the same texts.
+@Suite struct ICU4XTransliterationFixtures {
+    @Test func cldrCases() throws {
+        var transliterators: [String: Transliterator] = [:]
+        var wrong: [String] = [], count = 0
+        for line in golden("icu4x-translit-fixtures.tsv") {
+            let f = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
+            if transliterators[f[0]] == nil { transliterators[f[0]] = try id(f[0]) }
+            let made = transliterators[f[0]]!.transliterate(f[1])
+            if !made.unicodeScalars.elementsEqual(f[2].unicodeScalars) { wrong.append("\(f[0]) \(f[1]): \(made) | \(f[2])") }
+            count += 1
+        }
+        #expect(count == 1919)
+        #expect(wrong.isEmpty, "\(wrong.prefix(5))")
+    }
+}
