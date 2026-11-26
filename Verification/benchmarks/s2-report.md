@@ -147,6 +147,11 @@ UTF16.self)`). The changes, in the order they were made:
   module nor in its callers (a link error, not a compile error).
 - While a full verify runs, timings are about 5% slower: close calls were decided by A/B runs back to back.
 
+MessageFormat with a plural (1.7× ICU4C, 2026-11-25): the time is spread (reference counting, allocation, the number
+formatting of the selection, the hash of named arguments). An ASCII path for the keyword compare of `MessagePattern.matches`
+(it made UTF-16 of each String) was 3% faster for +416 bytes in a message app (`app-size-s2-msgmatch-before/after.txt`):
+not kept, as the other small trades.
+
 ## What is left
 
 The rows still over 3× ICU4C at 22:42, and why:
