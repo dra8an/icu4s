@@ -20,7 +20,8 @@ struct Segments {
 
     init(_ count: Int) { bounds = Array(repeating: -1, count: 2 * (count + 1)) }
 
-    mutating func reset() { for i in bounds.indices { bounds[i] = -1 } }
+    /// Forgets the matches of the slots of one rule, as ICU4C resets the segments of the rule it tries.
+    mutating func reset(_ slots: Range<Int>) { for slot in slots { (bounds[2 * slot], bounds[2 * slot + 1]) = (-1, -1) } }
 }
 
 /// What a stand-in stands for (ICU4C's UnicodeFunctor).
@@ -77,7 +78,7 @@ enum Functor {
         switch self {
         case .string(let matcher):
             // StringMatcher::replace: the text that the segment matched.
-            let start = segments.bounds[2 * matcher.segment], limit = segments.bounds[2 * matcher.segment + 1]
+            let start = segments.bounds[2 * matcher.slot], limit = segments.bounds[2 * matcher.slot + 1]
             return start >= 0 && start != limit ? Array(text[start..<limit]) : []
         case .function(let instance, let replacer):
             // FunctionReplacer::replace: the output of the replacer, transliterated alone.
@@ -160,12 +161,15 @@ final class SetMatcher: @unchecked Sendable {
     }
 }
 
-/// A sequence of code points and stand-ins (ICU4C's StringMatcher); a segment "( )" when `segment` > 0.
+/// A sequence of code points and stand-ins (ICU4C's StringMatcher); a segment "( )" when `slot` > 0. The slot is where
+/// a match keeps what the segment matched: one of its own in the rule set, as ICU4C keeps it in the segment's object (a
+/// segment in a variable's definition does not change the "$1" of a rule that uses the variable; found 2026-11-26 by
+/// the rule monkey with MONKEY_SEED=18).
 final class StringMatcher: @unchecked Sendable {
     let pattern: [UInt32]
-    let segment: Int
+    let slot: Int
 
-    init(_ pattern: [UInt32], segment: Int) { (self.pattern, self.segment) = (pattern, segment) }
+    init(_ pattern: [UInt32], slot: Int) { (self.pattern, self.slot) = (pattern, slot) }
 
     func matches(_ text: [UInt32], _ offset: inout Int, _ limit: Int, _ data: Lookup, _ segments: inout Segments) -> MatchDegree {
         var cursor = offset
@@ -181,9 +185,9 @@ final class StringMatcher: @unchecked Sendable {
                     return .mismatch
                 }
             }
-            if segment > 0 && segments.bounds[2 * segment] < 0 {
-                segments.bounds[2 * segment] = cursor + 1
-                segments.bounds[2 * segment + 1] = offset + 1
+            if slot > 0 && segments.bounds[2 * slot] < 0 {
+                segments.bounds[2 * slot] = cursor + 1
+                segments.bounds[2 * slot + 1] = offset + 1
             }
         } else {
             for keyChar in pattern {
@@ -196,9 +200,9 @@ final class StringMatcher: @unchecked Sendable {
                     return .mismatch
                 }
             }
-            if segment > 0 {
-                segments.bounds[2 * segment] = offset
-                segments.bounds[2 * segment + 1] = cursor
+            if slot > 0 {
+                segments.bounds[2 * slot] = offset
+                segments.bounds[2 * slot + 1] = cursor
             }
         }
         offset = cursor
@@ -249,16 +253,20 @@ final class TransliterationRule: @unchecked Sendable {
     let key: StringMatcher?
     let postContext: StringMatcher?
     let output: StringReplacer
+    /// The capture slots of the segments of this rule (not those of the variables it uses).
+    let firstSlot: Int, slotLimit: Int
 
-    init(_ input: [UInt32], ante: Int, post: Int, output: [UInt32], cursor: Int, cursorOffset: Int, anchorStart: Bool, anchorEnd: Bool) {
+    init(_ input: [UInt32], ante: Int, post: Int, output: [UInt32], cursor: Int, cursorOffset: Int, anchorStart: Bool, anchorEnd: Bool,
+         slots: Range<Int>) {
         pattern = input
+        (firstSlot, slotLimit) = (slots.lowerBound, slots.upperBound)
         anteContextLength = max(ante, 0)
         keyLength = post < 0 ? input.count - anteContextLength : post - anteContextLength
         flags = (anchorStart ? anchorStartFlag : 0) | (anchorEnd ? anchorEndFlag : 0)
-        anteContext = anteContextLength > 0 ? StringMatcher(Array(input[0..<anteContextLength]), segment: 0) : nil
-        key = keyLength > 0 ? StringMatcher(Array(input[anteContextLength..<(anteContextLength + keyLength)]), segment: 0) : nil
+        anteContext = anteContextLength > 0 ? StringMatcher(Array(input[0..<anteContextLength]), slot: 0) : nil
+        key = keyLength > 0 ? StringMatcher(Array(input[anteContextLength..<(anteContextLength + keyLength)]), slot: 0) : nil
         let postLength = input.count - keyLength - anteContextLength
-        postContext = postLength > 0 ? StringMatcher(Array(input[(anteContextLength + keyLength)...]), segment: 0) : nil
+        postContext = postLength > 0 ? StringMatcher(Array(input[(anteContextLength + keyLength)...]), slot: 0) : nil
         let cursorPosition = cursor < 0 ? output.count : cursor
         self.output = StringReplacer(output, cursor: cursorPosition + cursorOffset)
     }
@@ -291,7 +299,7 @@ final class TransliterationRule: @unchecked Sendable {
 
     /// TransliterationRule::matchAndReplace (not incremental).
     func matchAndReplace(_ text: inout [UInt32], _ pos: inout Position, _ data: Lookup, _ segments: inout Segments) -> MatchDegree {
-        segments.reset()
+        segments.reset(firstSlot..<slotLimit)
         let anteLimit = pos.contextStart - 1
         var oText = pos.start - 1
         if let anteContext {

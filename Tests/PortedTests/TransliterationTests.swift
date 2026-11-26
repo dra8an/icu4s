@@ -805,6 +805,14 @@ private func scriptNames() throws -> [(String, String)] {
         #expect(stale.transliterate("aα") == "x")
     }
 
+    /// A segment in a variable's definition keeps its match apart: "$1" of a rule that uses the variable is the rule's
+    /// own first segment, as ICU4C (found by the rule monkey with MONKEY_SEED=18). ICU4C 80's texts.
+    @Test func segmentOfAVariableIsNotTheRulesSegment() throws {
+        let t = try rules("$w = ('a b'); ('x')* $w > '[' $1 ']';")
+        #expect(t.transliterate("aaa bbb ccc") == "aa[]bb ccc")
+        #expect(t.transliterate("xa b") == "[x]")
+    }
+
     /// An ante context that ends with a character above U+FFFF matches. ICU4C's never does: it compares the context's
     /// last UTF-16 unit with the first unit of the character before the key (an ICU4C bug, not copied,
     /// known-differences.md).

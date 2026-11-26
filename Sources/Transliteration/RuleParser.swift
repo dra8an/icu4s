@@ -101,7 +101,8 @@ final class RuleParser: UnicodeSetSymbols {
     var variableLimit: UInt32 = 0xF900
     var segmentStandins: [UInt32] = []
     var segmentObjects: [StringMatcher?] = []
-    var maximumSegments = 0
+    /// The capture slots given out so far (one for each segment of the rule set), and the first of the rule being parsed.
+    var captureSlots = 0, ruleSlotStart = 0
     var undefinedVariableName = ""
     var dotStandIn: UInt32? = nil
     var ruleStart = 0
@@ -191,7 +192,6 @@ final class RuleParser: UnicodeSetSymbols {
         guard segmentObjects[segment - 1] == nil, variables[index] == nil else { throw error("an internal error of segments") }
         segmentObjects[segment - 1] = matcher
         variables[index] = .string(matcher)
-        maximumSegments = max(maximumSegments, segment)
     }
 
     func dotStandInCharacter() throws -> UInt32 {
@@ -300,7 +300,7 @@ final class RuleParser: UnicodeSetSymbols {
                 throw error("a compound filter that is not first (forward) or last (reverse)")
             }
         }
-        let shared = Variables(variables, segmentCount: maximumSegments)
+        let shared = Variables(variables, segmentCount: captureSlots)
         let data = try finished.map { try RuleData(rules: $0.rules, variablesBase: $0.base, variables: shared) }
         if idBlocks.count == 1 && idBlocks[0].isEmpty { idBlocks.removeAll() }
         return ParsedRules(idBlocks: idBlocks, data: data, compoundFilter: compoundFilter)
@@ -388,6 +388,7 @@ final class RuleParser: UnicodeSetSymbols {
     func parseRule(_ start: Int, _ limit: Int) throws -> Int {
         segmentStandins = []
         segmentObjects = []
+        ruleSlotStart = captureSlots
         var left = RuleHalf(), right = RuleHalf()
         undefinedVariableName = ""
         var pos = try parseHalf(&left, start, limit)
@@ -441,7 +442,8 @@ final class RuleParser: UnicodeSetSymbols {
             throw error("a malformed rule")
         }
         currentRules!.append(TransliterationRule(left.text, ante: left.ante, post: left.post, output: right.text, cursor: right.cursor,
-                                                 cursorOffset: right.cursorOffset, anchorStart: left.anchorStart, anchorEnd: left.anchorEnd))
+                                                 cursorOffset: right.cursorOffset, anchorStart: left.anchorStart, anchorEnd: left.anchorEnd,
+                                                 slots: (ruleSlotStart + 1)..<(captureSlots + 1)))
         return pos
     }
 
@@ -533,7 +535,8 @@ final class RuleParser: UnicodeSetSymbols {
                 let segment = half.nextSegmentNumber
                 half.nextSegmentNumber += 1
                 pos = try parseSection(&half, pos, limit, &buffer, illegalSegment, isSegment: true)
-                let matcher = StringMatcher(Array(buffer[segmentStart...]), segment: segment)
+                captureSlots += 1
+                let matcher = StringMatcher(Array(buffer[segmentStart...]), slot: captureSlots)
                 try setSegmentObject(segment, matcher)
                 buffer.removeSubrange(segmentStart...)
                 buffer.append(try segmentStandIn(segment))
@@ -588,7 +591,7 @@ final class RuleParser: UnicodeSetSymbols {
                     (qStart, qLimit) = (buffer.count - 1, buffer.count)
                 }
                 guard qStart >= 0 else { throw error("a misplaced quantifier") }
-                let matcher = Functor.string(StringMatcher(Array(buffer[qStart..<qLimit]), segment: 0))
+                let matcher = Functor.string(StringMatcher(Array(buffer[qStart..<qLimit]), slot: 0))
                 let (minimum, maximum) = c == 0x2B ? (1, quantifierMaximum) : c == 0x3F ? (0, 1) : (0, quantifierMaximum)
                 buffer.removeSubrange(qStart...)
                 buffer.append(try generateStandIn(.quantifier(matcher, minimum: minimum, maximum: maximum)))
