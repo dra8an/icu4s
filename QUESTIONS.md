@@ -33,18 +33,21 @@ The user: "Lets go through last night work and check your decisions and open que
 - **An operator at the very end of the rules** (`a >`) is refused, as ICU4C (the rule monkey on 40 more seeds).
 - **Two number range fixes (numbers on 20 seeds):** a hidden currency is not a unit to collapse; ends cut alike by
   integer-width are a range when they must show other digits, as ICU4C.
+- **A spoof fix (bidi skeleton):** a line of one parity is one run, so a mark keeps its base, as ICU4C.
+- **Eight more input generators take `MONKEY_SEED`:** before, seeded runs repeated their inputs.
 - **A trap fixed:** a transliteration rule set (a quantifier after a segment) made `Transliterator(rules:)` trap; now an
   error, as ICU4C.
 - **Other library fixes toward ICU4C** (each with a test): MessageFormat date skeletons use the pattern generator's
   calendar (az-IR "1365 Esfand 11"); ars's units region; shn's capitals at each sentence; pt-PT power genders; rule
   numbers' rounding and digits; the plural form before integer-width; percent before per mille in a pattern; `\pL` in
   rules; the runaway guard in UTF-16 units.
-- **11 more ICU4C bugs found, not copied** (decided alone, in known-differences.md), with Jira drafts #18–27 in
+- **12 more ICU4C bugs found, not copied** (decided alone, in known-differences.md), with Jira drafts #18–28 in
   `~/Projects/dra8an/Docs/ICU4C-bugs/`: the bogus-locale crash of NumberFormatter (high), mixed units beyond 64 bits,
   canonically equivalent strings sorting apart in vi and lt, the Amete Alem related year, negative Persian/Islamic leap
   years, Adar II as month 14, a quantifier on a trailing surrogate, Hex-Any skipping the escape after a surrogate pair (#24), floor rounding to significant digits of a double
   just below a power of ten (99.99999999999999 → 90; #25, medium), an ante context with a character above U+FFFF
-  before the key or a set that never matches (#26), an UNNECESSARY rounding error for the double 4418.6 (#27).
+  before the key or a set that never matches (#26), an UNNECESSARY rounding error for the double 4418.6 (#27), an FSI's direction read past
+  its paragraph (#28).
 - **Coverage:** every monkey once on all 1,000 identifiers; the full verify with 7 other random seeds; new monkeys
   (calendars, transliteration rules, number patterns); CLDR's own test data (transforms 280,352 cases, decimals, datetime
   skeletons, display names: all as ICU4C but known differences); more ICU4X tests ported. A full verify run now takes
@@ -286,6 +289,7 @@ The user: "Lets go through last night work and check your decisions and open que
 | 11-26 10:50 | The dates component on 7 seeds (100–106), parked | Estimate 80 min; seeds took 7–29 min each (the slow ones in the identifiers-outside-the-data section), so the loop was stopped at seed 107 past twice the estimate. Seeds 100–106: only known classes (the 7 locales with deprecated regions, es-JP and ku-TM, Adar II as month 14 in seed 101). Files restored | (this) |
 | 11-26 11:35 | The converters component on 10 seeds (110–119) | 45 min. The stateful converters (36, 150 random texts each): about 347,000 conversions a seed, all as ICU4C; the table monkey as committed. Files restored. Also: the 40 overview-page examples all build and print what they say | (this) |
 | 11-26 12:15 | The zones and names components on 10 seeds (120–129) | 43 min. Zones (the zone monkey: the 20 forms, every zone, 10 random instants): all as ICU4C. Names (the name monkey's random identifiers): 496 lines differ, all in the dialect styles (D50b: dialect names follow CLDR). Files restored | (this) |
+| 11-26 13:20 | Eight generators take `MONKEY_SEED`; bidi, charset detection, spoof, StringPrep on 20 seeds: **a spoof fix, an ICU4C bug** | Bidi, charset detection, converter cases, malformed number skeletons, spoof and StringPrep inputs ignored the seed: every seeded run repeated them. Now they take it (the default inputs the same, checked). On seeds 130–149: (1) spoof's bidi skeleton swapped two marks (2 lines in 2 seeds): an unclosed FSI that resolves right to left makes levels 1 and 3, and the library's KEEP_BASE_COMBINING stopped at the run's edge; ICU4C, when all levels have one parity, makes the line one run, so a mark keeps the base before it. **Fixed** as ICU4C (+196 bytes in the spoof-bidi and bidi apps, `app-size-s2-spoofbidi-parity-*.txt`; a first version with a Set was +2.5 KB); test `bidiSkeletonOfAMarkAfterAnIsolate`; spoof all the same on the seeds tried. (2) Bidi: besides the 2 known classes, 7 lines: ICU4C reads an FSI's direction past the end of its paragraph ("FSI , PS alef" right to left: the comma level 1; UAX #9 and icu4s: 2): **an ICU4C bug, not copied** (public API reproduction; known-differences.md, Docs/ICU4C-bugs/bidi file + README row, Jira draft #28). Charset detection and StringPrep: all as ICU4C | (this) |
 | 11-25 | Zone offset monkey: **all the same** | All 639 zones at 2,000 random instants from 1850 to 2100 (offset, 1,278,000 lines) and 2,000 from 1600–1850 and 2100–2400 (offset and long name, 1,278,000 lines): 0 differences | (this) |
 | 11-25 | Interval monkey in the 15 other calendars: **only known differences** | 500 skeletons × 11 pairs × 15 calendars × every 25th identifier (220,000 lines, once; it ran in the Gregorian calendar before): the differences only in ku-TM (decision 93) | (this) |
 | 11-25 | Full `swift test` + full `Scripts/verify-icu4c.sh` after the day's fixes | swift test: 1,177 tests pass (961 + 187 + 29). verify: every component as committed, with the new checks' results (calendar monkey: only the Amete Alem related year; day periods: only the known; the name monkey with shn: only D50b's dialect names). The run took 44 minutes (11:00–11:44), more than CLAUDE.md's ~10: the monkeys added since. `formatters-icu4c.txt` came out in another order with the same lines: the committed one kept | (this) |

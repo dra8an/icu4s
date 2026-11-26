@@ -60,6 +60,15 @@ private func same(_ a: String, _ b: String) -> Bool { a.unicodeScalars.elementsE
         #expect(checker.check("aα").checks.contains(.restrictionLevel))
     }
 
+    /// A line whose levels all have the same parity is one run, as ICU4C's ubidi makes it: a combining mark at the
+    /// start of a higher run keeps the base before it (an unclosed FSI that resolves right to left, then U+0308). Found
+    /// by the spoof monkey with other seeds (2026-11-26). ICU4C 80's skeleton.
+    @Test func bidiSkeletonOfAMarkAfterAnIsolate() {
+        let id = "\u{5BA}\u{2068}\u{308}\u{2013}\u{62C}\u{634}\u{64B}"
+        #expect(same(full.spoofBidiData.bidiSkeleton(id, direction: .rightToLeft, checker: checker),
+                     "\u{633}\u{6DB}\u{301}\u{301}\u{62C}\u{2D}\u{307}\u{308}"))
+    }
+
     /// testBidiSkeleton: the bidi skeletons of 2 identifiers in both directions (as ICU4C's CHECK_BIDI_SKELETON).
     @Test func testBidiSkeleton() {
         let data = full.spoofBidiData

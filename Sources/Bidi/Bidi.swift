@@ -223,7 +223,17 @@ public final class BidiText: Sendable {
         // The code points, then the String in one pass (S2: appending to a UnicodeScalarView one at a time is slow).
         var out: [UInt32] = []
         out.reserveCapacity(line.count)
-        for run in runOffsets(line, acrossParagraphs: acrossParagraphs) {
+        // As ICU4C: when all levels of the line have the same parity, its direction is plain LTR or RTL and the line is
+        // one run (the visual order is the same), so a combining character at the start of a higher run keeps its base
+        // in the run before it ("\u{2068}\u{308}..." right to left, found 2026-11-26 by the spoof monkey with other seeds).
+        var runs = runOffsets(line, acrossParagraphs: acrossParagraphs)
+        if runs.count > 1, isCombining != nil {
+            let parity = runs[0].level & 1
+            var same = true
+            for run in runs where run.level & 1 != parity { same = false }
+            if same { runs = [(line, parity)] }
+        }
+        for run in runs {
             if run.level & 1 == 0 {
                 for i in run.range { out.append(scalars[starts[i]].value) }
                 continue
