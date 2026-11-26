@@ -442,4 +442,12 @@ func seconds(_ year: Int, _ month: Int, _ day: Int, _ hour: Int = 0, _ minute: I
                                                        among: allCalendars, inLocaleIdentifier: "en"))
         #expect(f.format(secondsSince1970: 1_700_000_000) == "0080000000|0000000000000|0000002023|0000000011")
     }
+
+    /// A leap month of the Chinese calendar with 6 letters M or more is a number with the locale's pattern for a number
+    /// ("{0}bis"), not its narrow one ("{0}b"): found with MONKEY_SEED=10. ICU4C 80's texts.
+    @Test func leapMonthAsANumber() throws {
+        let f = try #require(full.dateFormat.formatter(pattern: "MMMMMMM|LLLLLL|MM|MMMMM", calendarIdentifier: "chinese",
+                                                       among: allCalendars, inLocaleIdentifier: "en"))
+        #expect(f.format(secondsSince1970: -9_893_067_529) == "0000005bis|000005bis|05bis|5b")
+    }
 }

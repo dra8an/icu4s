@@ -454,8 +454,9 @@ public struct DatePatternFormatter: Sendable {
                 : names.name(type: 0, standalone ? .standalone : .format, width(min(count, 5)), item: fields.monthName ?? fields.month - 1) ?? ""
             guard fields.isLeapMonth else { return month }
             // A leap month of the Chinese calendar: the pattern of the locale around the number or the name ("闰{0}", "{0}bis").
-            // The sets: 41 to 43 in a date (wide, abbreviated, narrow), 44 to 46 alone, 47 for a number.
-            let set = count <= 2 ? 47 : (standalone ? 44 : 41) + (count == 3 ? 1 : count == 4 ? 0 : 2)
+            // The sets: 41 to 43 in a date (wide, abbreviated, narrow), 44 to 46 alone, 47 for a number (also with 6
+            // letters and more, as ICU4C).
+            let set = count <= 2 || count > 5 ? 47 : (standalone ? 44 : 41) + (count == 3 ? 1 : count == 4 ? 0 : 2)
             guard let pattern = names.name(names.calendarCode << 8 | set, 0) else { return month }
             return DatePattern.combine(glue: pattern, date: "", time: month)
         case UInt8(ascii: "d"):
