@@ -25,17 +25,20 @@ The user: "Lets go through last night work and check your decisions and open que
   `~/Projects/dra8an/Docs/Swift-Foundation-bugs/main/`.
 - **Two date pattern fixes (seeds 9, 10):** a number field has at most 10 digits; a Chinese leap month with 6+ letters M
   takes the pattern for a number ("5bis"), as ICU4C.
+- **A rule parser fix (seed 17, 2026-11-26):** a quantifier after a variable or quote counts the buffer in UTF-16
+  units, as ICU4C; a rule set ICU4C accepts was refused.
 - **A trap fixed:** a transliteration rule set (a quantifier after a segment) made `Transliterator(rules:)` trap; now an
   error, as ICU4C.
 - **Other library fixes toward ICU4C** (each with a test): MessageFormat date skeletons use the pattern generator's
   calendar (az-IR "1365 Esfand 11"); ars's units region; shn's capitals at each sentence; pt-PT power genders; rule
   numbers' rounding and digits; the plural form before integer-width; percent before per mille in a pattern; `\pL` in
   rules; the runaway guard in UTF-16 units.
-- **9 more ICU4C bugs found, not copied** (decided alone, in known-differences.md), with Jira drafts #18–25 in
+- **10 more ICU4C bugs found, not copied** (decided alone, in known-differences.md), with Jira drafts #18–26 in
   `~/Projects/dra8an/Docs/ICU4C-bugs/`: the bogus-locale crash of NumberFormatter (high), mixed units beyond 64 bits,
   canonically equivalent strings sorting apart in vi and lt, the Amete Alem related year, negative Persian/Islamic leap
   years, Adar II as month 14, a quantifier on a trailing surrogate, Hex-Any skipping the escape after a surrogate pair (#24), floor rounding to significant digits of a double
-  just below a power of ten (99.99999999999999 → 90; #25, medium).
+  just below a power of ten (99.99999999999999 → 90; #25, medium), an ante context ending above U+FFFF
+  that never matches (#26).
 - **Coverage:** every monkey once on all 1,000 identifiers; the full verify with 7 other random seeds; new monkeys
   (calendars, transliteration rules, number patterns); CLDR's own test data (transforms 280,352 cases, decimals, datetime
   skeletons, display names: all as ICU4C but known differences); more ICU4X tests ported. A full verify run now takes
@@ -264,6 +267,7 @@ The user: "Lets go through last night work and check your decisions and open que
 | 11-25 | Full verify with `MONKEY_SEED=15` | 49 min. Only known classes (D50b names, lt collation, mixed units, the escudo row, Thai, the rule classes). Files restored | (this) |
 | 11-25 | Full verify with `MONKEY_SEED=16` | 50 min. Only known classes (D50b names, also "Hindi (Latin)" with a region; lt collation; the escudo row; the rule classes). Files restored. Seeds 2–16 done: 4 fixes in the library, 3 ICU4C bugs (#23–25) from them | (this) |
 | 11-26 00:46 | Day-3 cycle | `swift test` all pass (966 + 194 + 29 tests); full `Scripts/verify-icu4c.sh` (default seed, 49 min): every result file the same as committed; `Tests/Benchmark/run.sh`: 271 rows, 267 with the same output as ICU4C, timings within noise of the day before (±6%, two rows of code not changed ±14%); disk 1.6 TiB free | (this) |
+| 11-26 | Full verify with `MONKEY_SEED=17`: **a parser fix, an ICU4C bug** | 50 min. One rule set refused by icu4s only, which the comparison script had counted as known (it looked only for an emoji in the rule). Cause: a quantifier takes the last quote or variable when the buffer ends where it ended; ICU4C never clears that end and counts in UTF-16 units, the library counted code points, so `$x1* ... } \x{1F600} [abc]+` collapsed the whole pattern. **Fixed**: the ends in UTF-16 units, the range from the (possibly stale) start to the buffer's end, as ICU4C (+560 bytes in a transliteration app, `app-size-s2-translit-utf16-*.txt`; tests `quantifierAfterAVariableInUTF16Units`). The script's emoji class now needs a quantifier right after the emoji; that showed one more real difference (seed 13): **an ICU4C bug, not copied**: an ante context that ends with a character above U+FFFF never matches (`😀 { a > x;` leaves "😀a"; reproduced with the public API; test `anteContextEndingAboveTheBMP`; known-differences.md, Docs/ICU4C-bugs file + README row, Jira draft #26; a class of its own in the script). Seeds 9, 13, 17 and the default: every rule set the same or in a checked class. Lesson: escapes `\uXXXX` typed in a command are turned into characters before the shell sees them (even in quoted heredocs): test files with escapes are written with `chr(92)` | (this) |
 | 11-25 | Zone offset monkey: **all the same** | All 639 zones at 2,000 random instants from 1850 to 2100 (offset, 1,278,000 lines) and 2,000 from 1600–1850 and 2100–2400 (offset and long name, 1,278,000 lines): 0 differences | (this) |
 | 11-25 | Interval monkey in the 15 other calendars: **only known differences** | 500 skeletons × 11 pairs × 15 calendars × every 25th identifier (220,000 lines, once; it ran in the Gregorian calendar before): the differences only in ku-TM (decision 93) | (this) |
 | 11-25 | Full `swift test` + full `Scripts/verify-icu4c.sh` after the day's fixes | swift test: 1,177 tests pass (961 + 187 + 29). verify: every component as committed, with the new checks' results (calendar monkey: only the Amete Alem related year; day periods: only the known; the name monkey with shn: only D50b's dialect names). The run took 44 minutes (11:00–11:44), more than CLAUDE.md's ~10: the monkeys added since. `formatters-icu4c.txt` came out in another order with the same lines: the committed one kept | (this) |

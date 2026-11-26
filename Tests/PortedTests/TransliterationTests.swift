@@ -791,6 +791,27 @@ private func scriptNames() throws -> [(String, String)] {
         let roundTrip = try rules(":: Any-Hex ; :: Hex-Any ;")
         #expect(roundTrip.transliterate("😀abc").unicodeScalars.elementsEqual("😀abc".unicodeScalars))
     }
+
+    /// A quantifier takes the last quote or variable when the buffer ends where it ended, counted in UTF-16 units as
+    /// ICU4C (which never clears that end, so a later piece can bring the buffer back to it): from the start of that
+    /// quote or variable to the end of the buffer. Found by the rule monkey with MONKEY_SEED=17 (counted in code points,
+    /// the first rule set was refused and the second matched "a" alone). ICU4C 80's texts.
+    @Test func quantifierAfterAVariableInUTF16Units() throws {
+        let refused = try rules("$x1 = ßa bı \\u0301; $x1* \\u0020 \\p{Greek} } \\x{1F600} [abc]+ > x;")
+        #expect(refused.transliterate("ßabı\u{301} α😀ab").unicodeScalars.elementsEqual("x😀ab".unicodeScalars))
+        let stale = try rules("$x1 = \\x{1F600}; [a-c] $x1* \\p{Greek}+ > x;")
+        #expect(stale.transliterate("abc") == "abc")
+        #expect(stale.transliterate("a😀😀αβ") == "x")
+        #expect(stale.transliterate("aα") == "x")
+    }
+
+    /// An ante context that ends with a character above U+FFFF matches. ICU4C's never does: it compares the context's
+    /// last UTF-16 unit with the first unit of the character before the key (an ICU4C bug, not copied,
+    /// known-differences.md).
+    @Test func anteContextEndingAboveTheBMP() throws {
+        #expect(try rules("😀 { a > x;").transliterate("😀a") == "😀x")
+        #expect(try rules("😀 b { a > x;").transliterate("😀ba") == "😀bx")
+    }
 }
 
 /// CLDR's transliteration test cases that ICU4X carries (components/experimental/tests/transliterate/data/fixtures,

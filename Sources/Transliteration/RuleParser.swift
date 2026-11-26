@@ -37,6 +37,25 @@ private let illegalSegment: Set<UInt32> = [0x7B, 0x7D, 0x7C, 0x40]
 private let illegalFunction: Set<UInt32> = [0x5E, 0x28, 0x2E, 0x2A, 0x2B, 0x3F, 0x7B, 0x7D, 0x7C, 0x40]
 private let quantifierMaximum = 0x7FFF_FFFF
 
+/// The length of a rule buffer in UTF-16 units (a stand-in is one unit, a character above U+FFFF two), as ICU4C counts it.
+private func utf16Length(_ buffer: [UInt32]) -> Int {
+    var length = buffer.count
+    for c in buffer where c > 0xFFFF { length += 1 }
+    return length
+}
+
+/// The index in a rule buffer of the character at a UTF-16 offset (of the character that holds it, when the offset is
+/// inside a character above U+FFFF); -1 for a negative offset.
+private func indexOfUTF16Offset(_ offset: Int, in buffer: [UInt32]) -> Int {
+    guard offset >= 0 else { return -1 }
+    var units = 0
+    for (index, c) in buffer.enumerated() {
+        units += c > 0xFFFF ? 2 : 1
+        if units > offset { return index }
+    }
+    return buffer.count
+}
+
 /// One side of a rule (ICU4C's RuleHalf).
 private struct RuleHalf {
     var text: [UInt32] = []
@@ -440,7 +459,13 @@ final class RuleParser: UnicodeSetSymbols {
     private func parseSection(_ half: inout RuleHalf, _ pos: Int, _ limit: Int, _ buffer: inout [UInt32], _ illegal: Set<UInt32>,
                               isSegment: Bool) throws -> Int {
         var pos = pos
-        var quoteStart = -1, quoteLimit = -1, variableStart = -1, variableLimitInBuffer = -1
+        var quoteStart = -1, quoteLimit = -1
+        // The ends of the last quote and variable as ICU4C keeps them: in UTF-16 units of the buffer. A quantifier takes
+        // that quote or variable when the buffer ends there; ICU4C never clears them, so a later piece that brings the
+        // buffer back to the same length takes the old range again. Counted in code points, a character above U+FFFF
+        // before the quantifier made that happen where ICU4C's count differs (found 2026-11-26 by the rule monkey with
+        // MONKEY_SEED=17: "$x1* ... } \x{1F600} [abc]+" collapsed the whole pattern, and the rule set was refused).
+        var quoteStartUTF16 = -1, quoteLimitUTF16 = -1, variableStartUTF16 = -1, variableLimitUTF16 = -1
         let bufferStart = buffer.count
         var done = false
         while pos < limit && !done {
@@ -478,6 +503,7 @@ final class RuleParser: UnicodeSetSymbols {
                     pos += 1
                 } else {
                     quoteStart = buffer.count
+                    quoteStartUTF16 = utf16Length(buffer)
                     while true {
                         guard iq >= 0 else { throw error("an unterminated quote") }
                         buffer += rule[pos..<iq]
@@ -489,6 +515,7 @@ final class RuleParser: UnicodeSetSymbols {
                         }
                     }
                     quoteLimit = buffer.count
+                    quoteLimitUTF16 = utf16Length(buffer)
                     for q in quoteStart..<quoteLimit where !checkVariableRange(buffer[q]) {
                         throw error("a character in the variable range")
                     }
@@ -541,19 +568,22 @@ final class RuleParser: UnicodeSetSymbols {
                         break
                     }
                     pos = end
-                    variableStart = buffer.count
+                    variableStartUTF16 = utf16Length(buffer)
                     try appendVariableDefinition(name, &buffer)
-                    variableLimitInBuffer = buffer.count
+                    variableLimitUTF16 = utf16Length(buffer)
                 }
             case 0x2E:
                 buffer.append(try dotStandInCharacter())
             case 0x2A, 0x2B, 0x3F:
                 if isSegment && buffer.count == bufferStart { throw error("a misplaced quantifier") }
                 let qStart: Int, qLimit: Int
-                if buffer.count == quoteLimit {
-                    (qStart, qLimit) = (quoteStart, quoteLimit)
-                } else if buffer.count == variableLimitInBuffer {
-                    (qStart, qLimit) = (variableStart, variableLimitInBuffer)
+                // As ICU4C: from the start of the quote or variable (its UTF-16 offset, which may be stale) to the end of
+                // the buffer.
+                let length = utf16Length(buffer)
+                if length == quoteLimitUTF16 {
+                    (qStart, qLimit) = (indexOfUTF16Offset(quoteStartUTF16, in: buffer), buffer.count)
+                } else if length == variableLimitUTF16 {
+                    (qStart, qLimit) = (indexOfUTF16Offset(variableStartUTF16, in: buffer), buffer.count)
                 } else {
                     (qStart, qLimit) = (buffer.count - 1, buffer.count)
                 }

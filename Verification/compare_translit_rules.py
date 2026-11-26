@@ -1,12 +1,18 @@
 """Compares the rule monkey's outputs (icu4s-verify translit-rules and icu_translit rules): for each rule set, whether
 both refuse it, one does, or they give other texts; the known differences (known-differences.md, "Transliteration
-rules") are counted apart: a quantifier after a character above U+FFFF, Hex-Any after a surrogate pair, and a cursor
-before the replaced text ("@ |").
+rules") are counted apart: a quantifier after a character above U+FFFF, an ante context that ends with one, Hex-Any
+after a surrogate pair, and a cursor before the replaced text ("@ |").
 
     python3 -I -B Verification/compare_translit_rules.py <ours> <icu4c> <rules> [--show N]
 """
 import collections
+import re
 import sys
+
+# A character above U+FFFF (the monkey's U+1F600, in its three spellings) with a quantifier right after it.
+# The same character as the last of an ante context (right before "{"), which ICU4C never matches.
+EMOJI_BEFORE_KEY = re.compile(r"(\\x\{1F600\}|\\U0001F600|\U0001F600)\s*\{")
+QUANTIFIED_EMOJI = re.compile(r"(\\x\{1F600\}|\\U0001F600|\U0001F600)\s*[*+?]")
 
 
 def load(path):
@@ -36,8 +42,12 @@ def main():
             kinds["the same"] += 1
             continue
         rule = rules[number - 1]
-        if "\\x{1F600}" in rule or "\\U0001F600" in rule or "😀" in rule:
+        # Only a quantifier right after the character (a variable that holds it, quantified, is ICU4C's correct case): a
+        # looser test hid a real difference on 2026-11-26 (a refused rule set with the character in a post context).
+        if QUANTIFIED_EMOJI.search(rule):
             kind += " (known: a quantifier after a character above U+FFFF)"
+        elif EMOJI_BEFORE_KEY.search(rule):
+            kind += " (known: an ante context ending above U+FFFF)"
         elif "Hex-Any" in rule:
             kind += " (known: Hex-Any after a surrogate pair)"
         elif "@" in rule:
