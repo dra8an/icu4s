@@ -474,6 +474,16 @@ them and each part is checked against ICU4C's output.
   64 bits, canonically equivalent strings in vi and lt collation, the Amete Alem related year, negative Persian/Islamic
   leap years, Adar II as month 14, the quantifier on a trailing surrogate. Crash hunts (3,000 random identifiers through
   19 formatters; intervals at extreme instants): no trap.
+  2026-11-25 evening to 2026-11-26 morning: the full verify with seeds 8–19, then single monkeys on many seeds
+  (transliteration rules on 86 seeds and an extended variant on 40, number patterns 40, date patterns 21, units and
+  usages 40, 15 fast components 20). Fixes: a date number field has at most 10 digits; a Chinese leap month with 6+ M
+  takes the numeric leap pattern; the rule parser counts a quantifier's quote or variable in UTF-16 units as ICU4C,
+  takes a leading quantifier as an empty one, and refuses an operator at the end of the rules; each segment keeps its
+  match in a slot of its own (a variable's segment no longer overwrites $1; any-latin-ascii 5% faster). ICU4C bugs
+  not copied (Jira drafts #24–26): Hex-Any skips the escape after a surrogate pair; floor rounding to significant
+  digits of a double just below a power of ten (99.99999999999999 → 90); an ante context with a character above U+FFFF
+  before the key or a set never matches. The translit oracle prints U+0000. Day-3 cycle: tests, verify, benchmarks all
+  as before.
 - 2026-11-24. Decision 183: `format(_: Int)` and `format(_: Double)` on the 7 small formatters (emitted into the app;
   NaN and the infinities as ICU4C writes them, compared in all identifiers). Fixed on the way: "today" for NaN with
   `.auto` in RelativeTimeFormatter, and the plural form of NaN and ∞ ("other"). The overview pages and the README use
