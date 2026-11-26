@@ -813,6 +813,13 @@ private func scriptNames() throws -> [(String, String)] {
         #expect(t.transliterate("xa b") == "[x]")
     }
 
+    /// A quantifier with nothing before it quantifies the empty text, as ICU4C, which accepts such a rule (found by the
+    /// rule monkey with MONKEY_SEED=19; the library refused it). ICU4C 80's texts.
+    @Test func quantifierWithNothingBeforeIt() throws {
+        #expect(try rules("* 'a b' > y;").transliterate("xa b") == "xy")
+        #expect(try rules("x { * a > y;").transliterate("xa b") == "xy b")
+    }
+
     /// An ante context that ends with a character above U+FFFF matches. ICU4C's never does: it compares the context's
     /// last UTF-16 unit with the first unit of the character before the key (an ICU4C bug, not copied,
     /// known-differences.md).

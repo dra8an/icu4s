@@ -590,10 +590,12 @@ final class RuleParser: UnicodeSetSymbols {
                 } else {
                     (qStart, qLimit) = (buffer.count - 1, buffer.count)
                 }
-                guard qStart >= 0 else { throw error("a misplaced quantifier") }
-                let matcher = Functor.string(StringMatcher(Array(buffer[qStart..<qLimit]), slot: 0))
+                // A quantifier with nothing before it (at the start of a half or of a context: "* 'a b' >") quantifies the
+                // empty text, as ICU4C (which takes the range -1..<0, pinned to an empty pattern, and keeps the buffer);
+                // found 2026-11-26 by the rule monkey with MONKEY_SEED=19, the library refused it.
+                let matcher = Functor.string(StringMatcher(qStart < 0 ? [] : Array(buffer[qStart..<qLimit]), slot: 0))
                 let (minimum, maximum) = c == 0x2B ? (1, quantifierMaximum) : c == 0x3F ? (0, 1) : (0, quantifierMaximum)
-                buffer.removeSubrange(qStart...)
+                if qStart >= 0 { buffer.removeSubrange(qStart...) }
                 buffer.append(try generateStandIn(.quantifier(matcher, minimum: minimum, maximum: maximum)))
             case 0x29:
                 done = true
