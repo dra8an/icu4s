@@ -757,3 +757,28 @@ private func scriptNames() throws -> [(String, String)] {
         }
     }
 }
+
+/// Found by the rule monkey (2026-11-25: random rule sets against ICU4C's Transliterator::createFromRules). ICU4C 80's
+/// results.
+@Suite struct TransliterationRuleMonkeyFindings {
+    /// "\p" without "{" starts a set in ICU4C, which the set's parser refuses: an error, not a "p".
+    @Test func propertyWithoutBrace() {
+        #expect(throws: (any Error).self) { _ = try rules("\\pL > x;") }
+        #expect(throws: (any Error).self) { _ = try rules("\\pp{Greek} > x;") }
+        #expect((try? rules("\\p{L} > x;")) != nil)
+    }
+
+    /// A quantifier that collapses more of the pattern than the context marks saw: an error, as ICU4C's
+    /// TransliterationRule (it was a trap).
+    @Test func contextPastTheEndOfThePattern() {
+        #expect(throws: (any Error).self) { _ = try rules("$x1 = ŉız (bßİ); { $x1+ c \\  } (aŉ)+ > ß;") }
+    }
+
+    /// The guard against rules that never end counts UTF-16 code units, as ICU4C: 16 passes for each, so 33 "x" for
+    /// an emoji (2 units) and 33 for "ab".
+    @Test func loopLimitInCodeUnits() throws {
+        let t = try rules("b* > x;")
+        #expect(t.transliterate("😀") == String(repeating: "x", count: 33) + "😀")
+        #expect(t.transliterate("ab") == String(repeating: "x", count: 33) + "ab")
+    }
+}

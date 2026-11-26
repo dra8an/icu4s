@@ -1098,6 +1098,12 @@ echo "== translit monkey: every transliterator, forward and reverse, on $(grep -
 { $VERIFY translit $W/translit-ids.txt Verification/translit-monkey-texts.txt; $VERIFY translit $W/translit-ids.txt Verification/translit-monkey-texts.txt reverse; } > $W/translit-monkey-swift.txt 2> /dev/null
 { icu $W/icu_translit $W/translit-ids.txt Verification/translit-monkey-texts.txt; icu $W/icu_translit $W/translit-ids.txt Verification/translit-monkey-texts.txt reverse; } > $W/translit-monkey-icu.txt
 python3 -I -B Verification/compare_exact.py $W/translit-monkey-swift.txt $W/translit-monkey-icu.txt --show 4
+echo
+echo "== translit rule monkey: 3,000 random rule sets (Verification/translit_rule_monkey.py) on $(grep -cv '^#' Verification/translit-rule-monkey-texts.txt) texts: Transliterator(rules:) and ICU4C's createFromRules (known: a quantifier after a character above U+FFFF, a cursor before the replaced text) =="
+python3 -I -B Verification/translit_rule_monkey.py 3000 > Verification/translit-rule-monkey.txt
+$VERIFY translit-rules Verification/translit-rule-monkey.txt Verification/translit-rule-monkey-texts.txt > $W/translit-rules-swift.txt
+icu $W/icu_translit rules Verification/translit-rule-monkey.txt Verification/translit-rule-monkey-texts.txt > $W/translit-rules-icu.txt
+python3 -I -B Verification/compare_translit_rules.py $W/translit-rules-swift.txt $W/translit-rules-icu.txt Verification/translit-rule-monkey.txt
 } | tee Verification/results/translit.txt
 }
 

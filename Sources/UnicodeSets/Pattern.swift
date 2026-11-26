@@ -92,11 +92,14 @@ extension UnicodeSet {
         at = parser.at
     }
 
-    /// True when a set starts at `at` (ICU4C's resemblesPattern): "[" and one more character, "[:", "\\p{", "\\P{".
+    /// True when a set starts at `at` (ICU4C's resemblesPattern): "[" and one more character; or, with at least 5
+    /// characters from `at`, "[:", "\\p", "\\P" or "\\N" (the set's parser then refuses "\\pL": a transliteration rule
+    /// with it is an error, as in ICU4C; found 2026-11-25 by the rule monkey).
     package static func resemblesPattern(_ text: [Unicode.Scalar], _ at: Int) -> Bool {
-        var parser = PatternParser(text, PropertySource([]))
-        parser.at = at
-        return (at + 1 < text.count && text[at] == "[") || parser.atProperty()
+        guard at + 1 < text.count else { return false }
+        if text[at] == "[" { return true }
+        guard at + 5 <= text.count, text[at] == "\\" else { return false }
+        return text[at + 1] == "p" || text[at + 1] == "P" || text[at + 1] == "N"
     }
 }
 

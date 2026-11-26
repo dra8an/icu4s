@@ -710,6 +710,28 @@ case "translit":
         print(out, terminator: ""); out = ""
     }
 
+case "translit-rules":
+    // icu4s-verify translit-rules <rules> <texts>     each line of <rules> a rule set: for each text "<line>\t<n>\t<result>",
+    // or "<line>\t0\tERROR" when the rules do not parse (see Verification/oracle/icu_translit.cpp, rules)
+    let rules = try! String(contentsOfFile: CommandLine.arguments[2], encoding: .utf8).split(separator: "\n", omittingEmptySubsequences: false).map(String.init)
+    let texts = try! String(contentsOfFile: CommandLine.arguments[3], encoding: .utf8).split(separator: "\n").filter { !$0.hasPrefix("#") }
+        .map { unescapedText(String($0)) }
+    let translitData = data.transliterationData
+    let properties = data.propertySource
+    var out = ""
+    for (r, rule) in rules.enumerated() where r < rules.count - 1 || !rule.isEmpty {
+        guard let t = try? Transliterator(rules: rule, data: translitData, properties: properties) else {
+            out += "\(r + 1)\t0\tERROR\n"
+            continue
+        }
+        for (i, text) in texts.enumerated() {
+            let result = t.transliterate(text).replacingOccurrences(of: "\t", with: "\\t").replacingOccurrences(of: "\n", with: "\\n")
+            out += "\(r + 1)\t\(i + 1)\t\(result)\n"
+        }
+        if out.utf8.count > 1 << 16 { print(out, terminator: ""); out = "" }
+    }
+    print(out, terminator: "")
+
 case "stringprep":
     // icu4s-verify stringprep      standard input: one text on each line (see Verification/oracle/icu_stringprep.cpp)
     let files = ["rfc3491", "rfc3530cs", "rfc3530csci", "rfc3530mixp", "rfc3722", "rfc3920node", "rfc3920res", "rfc4011", "rfc4013", "rfc4505", "rfc4518", "rfc4518ci"]

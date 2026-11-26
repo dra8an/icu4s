@@ -65,7 +65,11 @@ final class RuleBased: Body, @unchecked Sendable {
 
     override func handle(_ text: inout [UInt32], _ pos: inout Position) {
         var loopCount = 0
-        let loopLimit = (pos.limit - pos.start) << 4
+        // ICU4C's guard against rules that never end (an empty match, "a* > x"): 16 passes for each code unit of the text in
+        // UTF-16, which counts a scalar above U+FFFF twice (found 2026-11-25 by the rule monkey: "😀" gets 33 "x", not 17).
+        var units = 0
+        for index in pos.start..<pos.limit { units += text[index] > 0xFFFF ? 2 : 1 }
+        let loopLimit = units << 4
         var segments = Segments(data.segmentCount)
         while pos.start < pos.limit && loopCount <= loopLimit && data.transliterate(&text, &pos, &segments) {
             loopCount += 1

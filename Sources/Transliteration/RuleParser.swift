@@ -415,6 +415,12 @@ final class RuleParser: UnicodeSetSymbols {
             || right.anchorEnd || !left.text.allSatisfy(isMatcher) || !right.text.allSatisfy(isReplacer) || left.ante > left.post {
             throw error("a malformed rule")
         }
+        // TransliterationRule's checks of ICU4C (U_ILLEGAL_ARGUMENT_ERROR): a context or a cursor past the end of its half.
+        // A quantifier can collapse more of the pattern than the context marks saw ("$v+ c } (a)+" when the length after
+        // the segment is that of the variable's end again); it was a trap (found 2026-11-25 by the rule monkey).
+        if left.ante > left.text.count || left.post > left.text.count || right.cursor > right.text.count {
+            throw error("a malformed rule")
+        }
         currentRules!.append(TransliterationRule(left.text, ante: left.ante, post: left.post, output: right.text, cursor: right.cursor,
                                                  cursorOffset: right.cursorOffset, anchorStart: left.anchorStart, anchorEnd: left.anchorEnd))
         return pos

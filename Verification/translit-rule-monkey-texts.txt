@@ -1,0 +1,10 @@
+# The texts of the transliteration rule monkey (Verification/translit_rule_monkey.py), with ICU's escapes.
+abc
+xyz abc
+aaa bbb ccc
+Écoleß ΑΒΓ αβγ
+İıIi
+ábé́
+x1 y2 z3
+😀abc😀
+ǅuǆ ŉ
