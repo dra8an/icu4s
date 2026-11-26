@@ -152,6 +152,11 @@ formatting of the selection, the hash of named arguments). An ASCII path for the
 (it made UTF-16 of each String) was 3% faster for +416 bytes in a message app (`app-size-s2-msgmatch-before/after.txt`):
 not kept, as the other small trades.
 
+The alphabetic index (1.8× ICU4C): its bucket is found with the full primary sort key of the name, ICU4C's with
+comparisons that stop at the first difference. The time is the collation's (sort keys: NFD, CEs, the key writer). A key
+of the name's first characters would give the same bucket for most names, but the names of the corpus are 9 characters
+on average (little to save), and a cut inside a contraction is a risk in the collation's design: not done.
+
 ## What is left
 
 The rows still over 3× ICU4C at 22:42, and why:
