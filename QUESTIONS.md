@@ -17,41 +17,43 @@ The user: "Lets go through last night work and check your decisions and open que
 5. **Done 2026-11-24: the Chinese bug.** The user: the Chinese calendar is in upstream `main`, the feature branches are obsolete. Checked read-only against upstream `main`: still there (the same assert; the year and astronomy code the same as icu4s's copy); a debug build stops from about year 88,838 on and −110,793 back (wider than recorded). The bug file and the README updated; still accepted (decision 107).
 6. Then the go for the run until Monday: the 30-minute retry timer (CronCreate) and `caffeinate`.
 
-## Highlights of 2026-11-25 (for a first look; the rows of the run summary below have the details)
+## Highlights of 2026-11-25 and 2026-11-26 (for a first look; the rows of the run summary below have the details)
 
 - **A bug in the user's swift-foundation Hebrew calendar (upstream `main`, #1953):** 106 of the years 1–20,000 begin a
   day late (Lo ADU's postponement chained into Betutakpat); the nearest is 5807 (Rosh Hashanah 2046-10-01, the code says
   10-02). Fixed in icu4s; a patch for swift-foundation (applies cleanly, not applied) and the bug file in
   `~/Projects/dra8an/Docs/Swift-Foundation-bugs/main/`.
-- **Two date pattern fixes (seeds 9, 10):** a number field has at most 10 digits; a Chinese leap month with 6+ letters M
-  takes the pattern for a number ("5bis"), as ICU4C.
-- **A rule parser fix (seed 17, 2026-11-26):** a quantifier after a variable or quote counts the buffer in UTF-16
-  units, as ICU4C; a rule set ICU4C accepts was refused.
-- **A segment fix (seed 18):** a segment inside a variable no longer overwrites the rule's `$1` (each segment
-  keeps its match apart, as ICU4C); transliteration about 5% faster on the way.
-- **A leading quantifier (seed 19):** `* 'a b' >` is accepted and quantifies the empty text, as ICU4C.
-- **An operator at the very end of the rules** (`a >`) is refused, as ICU4C (the rule monkey on 40 more seeds).
-- **Two number range fixes (numbers on 20 seeds):** a hidden currency is not a unit to collapse; ends cut alike by
-  integer-width are a range when they must show other digits, as ICU4C.
-- **A spoof fix (bidi skeleton):** a line of one parity is one run, so a mark keeps its base, as ICU4C.
-- **Eight more input generators take `MONKEY_SEED`:** before, seeded runs repeated their inputs.
 - **A trap fixed:** a transliteration rule set (a quantifier after a segment) made `Transliterator(rules:)` trap; now an
   error, as ICU4C.
-- **Other library fixes toward ICU4C** (each with a test): MessageFormat date skeletons use the pattern generator's
-  calendar (az-IR "1365 Esfand 11"); ars's units region; shn's capitals at each sentence; pt-PT power genders; rule
-  numbers' rounding and digits; the plural form before integer-width; percent before per mille in a pattern; `\pL` in
-  rules; the runaway guard in UTF-16 units.
+- **Library fixes toward ICU4C, each with a test** (found by the random comparisons, most with other seeds):
+  - dates: a number field has at most 10 digits; a Chinese leap month with 6+ letters M takes the pattern for a number
+    ("5bis"); MessageFormat date skeletons use the pattern generator's calendar (az-IR "1365 Esfand 11");
+  - transliteration rules: a quantifier after a variable or quote counts the buffer in UTF-16 units (a rule set ICU4C
+    accepts was refused); a segment inside a variable no longer overwrites the rule's `$1` (transliteration 5% faster
+    on the way); a leading quantifier (`* 'a b' >`) is accepted; an operator at the very end of the rules (`a >`) is
+    refused; `\pL` is an error; the runaway guard counts UTF-16 units;
+  - numbers: in a range, a hidden currency is not a unit to collapse, and ends cut alike by integer-width are a range
+    when they must show other digits; the plural form is chosen before integer-width; percent wins over per mille in a
+    pattern; rule numbers round half-even on decimal digits;
+  - spoof: in a bidi skeleton a line of one parity is one run, so a mark keeps its base;
+  - data: ars's units region; shn's capitals at each sentence; pt-PT power genders.
 - **12 more ICU4C bugs found, not copied** (decided alone, in known-differences.md), with Jira drafts #18–28 in
-  `~/Projects/dra8an/Docs/ICU4C-bugs/`: the bogus-locale crash of NumberFormatter (high), mixed units beyond 64 bits,
-  canonically equivalent strings sorting apart in vi and lt, the Amete Alem related year, negative Persian/Islamic leap
-  years, Adar II as month 14, a quantifier on a trailing surrogate, Hex-Any skipping the escape after a surrogate pair (#24), floor rounding to significant digits of a double
-  just below a power of ten (99.99999999999999 → 90; #25, medium), an ante context with a character above U+FFFF
-  before the key or a set that never matches (#26), an UNNECESSARY rounding error for the double 4418.6 (#27), an FSI's direction read past
-  its paragraph (#28).
-- **Coverage:** every monkey once on all 1,000 identifiers; the full verify with 7 other random seeds; new monkeys
-  (calendars, transliteration rules, number patterns); CLDR's own test data (transforms 280,352 cases, decimals, datetime
-  skeletons, display names: all as ICU4C but known differences); more ICU4X tests ported. A full verify run now takes
-  ~45 minutes.
+  `~/Projects/dra8an/Docs/ICU4C-bugs/`, each reproduced with ICU4C's public API:
+  - medium or high: the bogus-locale crash of NumberFormatter (#18, high); floor rounding to significant digits of a
+    double just below a power of ten (99.99999999999999 → 90; #25, medium);
+  - low: mixed units beyond 64 bits (#19); canonically equivalent strings sorting apart in vi and lt (#20); the Amete
+    Alem related year (#21); negative Persian/Islamic leap years (#22); Adar II as month 14 (#23); Hex-Any skipping the
+    escape after a surrogate pair (#24); an ante context with a character above U+FFFF before the key or a set that
+    never matches (#26); an UNNECESSARY rounding error for the double 4418.6 (#27); an FSI's direction read past its
+    paragraph (#28); a quantifier on a trailing surrogate (no draft yet).
+- **Decided alone, to review:** ICU4C's heuristic for Doubles under `rounding-mode-unnecessary` (digits past the 15th
+  taken as noise) is not copied; the rest in the decided-alone list below.
+- **Coverage:** the full verify with 20 random seeds (2–20 and the default); single components and monkeys on up to
+  140 more (the transliteration rule monkey on 86 seeds, and an extended one with functions, anchors and cursor offsets
+  on 40); eight more generators now take `MONKEY_SEED`; new monkeys (calendars, transliteration rules, number
+  patterns); CLDR's own test data (transforms 280,352 cases, decimals, datetime skeletons, display names: all as ICU4C
+  but known differences); more ICU4X tests ported; the day-3 cycle (tests, verify, benchmarks) as before. A full verify
+  run takes ~45 minutes.
 - **Waiting on the user:** the questions found during S2 (a rule for small size-for-speed trades; the UnicodeSet cache;
   rule numbers' prepared engines; NFC_QC in the normalization data); the decided-alone list below.
 
