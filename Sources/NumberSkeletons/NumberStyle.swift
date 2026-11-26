@@ -141,8 +141,9 @@ package struct DecimalFormatProperties: Sendable {
         }
         (positivePrefixPattern, positiveSuffixPattern) = (positive.prefix, positive.suffix)
         (negativePrefixPattern, negativeSuffixPattern) = (pattern.negative?.prefix, pattern.negative?.suffix)
-        // A percentage is multiplied by 100.
-        magnitudeMultiplier = positive.hasPerMilleSign ? 3 : positive.hasPercentSign ? 2 : 0
+        // A percentage is multiplied by 100, a per mille by 1000; with both signs, the percent counts (as ICU4C's
+        // PatternParser::patternInfoToProperties; found 2026-11-25 by the number pattern monkey: "‰##0€%").
+        magnitudeMultiplier = positive.hasPercentSign ? 2 : positive.hasPerMilleSign ? 3 : 0
     }
 
     // The setters of DecimalFormat (i18n/decimfmt.cpp): of a least and a most that do not agree, the last one set counts.

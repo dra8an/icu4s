@@ -354,6 +354,26 @@ case "numbers":
         }
         print(out, terminator: "")
     }
+case "number-patterns":
+    // icu4s-verify number-patterns <patterns> <numbers>     standard input: one locale on each line
+    // Each line: locale, the number of the pattern (its line), the number, the text; "ERROR" for a pattern that does not
+    // parse or a formatter that misses something (see Verification/oracle/icu_number_patterns.cpp).
+    let patterns = try! String(contentsOfFile: CommandLine.arguments[2], encoding: .utf8).split(separator: "\n", omittingEmptySubsequences: false).map(String.init)
+    let numbers = try! String(contentsOfFile: CommandLine.arguments[3], encoding: .utf8).split(separator: "\n").map(String.init)
+    while let locale = readLine() {
+        var out = ""
+        for (p, pattern) in patterns.enumerated() where p < patterns.count - 1 || !pattern.isEmpty {
+            let formatter = data.numberFormat.formatter(pattern: pattern, inLocaleIdentifier: locale)
+            for number in numbers {
+                var text = "ERROR"
+                if let formatter, formatter.missing.isEmpty { text = formatter.format(decimal: number) ?? "ERROR" }
+                out += "\(locale)\t\(p + 1)\t\(number)\t\(text)\n"
+            }
+            if out.utf8.count > 1 << 16 { print(out, terminator: ""); out = "" }
+        }
+        print(out, terminator: "")
+    }
+
 case "formatters":
     // icu4s-verify formatters <cases file>     standard input: one locale on each line
     // A case: the formatter ("decimal off", "percent approximate", "currency EUR long", "units meter short"), the

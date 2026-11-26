@@ -280,6 +280,14 @@ import TestSupport
         #expect(format("unit/kilogram usage/person", "100", "en-GB") == "15 st, 10 lb")
     }
 
+    /// Found by the number pattern monkey (2026-11-25): a pattern with both a per mille and a percent sign is multiplied by
+    /// 100, as ICU4C's DecimalFormat (the percent counts). ICU4C 80's texts.
+    @Test func percentBeforePerMilleInAPattern() throws {
+        let formatter = try #require(full.numberFormat.formatter(pattern: "‰##0€%", inLocaleIdentifier: "en"))
+        #expect(formatter.format(decimal: "1") == "‰100€%")
+        #expect(formatter.format(decimal: "-2.25") == "-‰225€%")
+    }
+
     /// Found by the number monkey with another seed (2026-11-25): the plural form is chosen before integer-width cuts the
     /// digits, also in scientific notation, as ICU4C. ICU4C 80's texts (in ar the form "one" of a meter has no number).
     @Test func pluralFormBeforeIntegerWidth() {

@@ -514,6 +514,13 @@ icu $W/icu_rule_numbers Verification/rule-systems.txt Verification/rule-numbers.
 python3 -I -B Verification/compare_lines.py $W/rules-swift.txt $W/rules-icu.txt | cut -c1-300
 awk -F'\t' '$1=="en" || $1=="de"' $W/rules-icu.txt > Tests/Golden/rule-numbers-icu4c.txt
 echo
+echo "== number pattern monkey: 2,000 random DecimalFormat patterns (Verification/number_pattern_monkey.py) × $(wc -l < Verification/number-pattern-monkey-numbers.txt | tr -d ' ') numbers, en de ar hi fr: NumberOptionsFormatter(pattern:) and ICU4C's DecimalFormat =="
+oracle icu_number_patterns.cpp "$I18N"
+python3 -I -B Verification/number_pattern_monkey.py 2000 > Verification/number-pattern-monkey.txt
+printf "en\nde\nar\nhi\nfr\n" | $VERIFY number-patterns Verification/number-pattern-monkey.txt Verification/number-pattern-monkey-numbers.txt > $W/number-patterns-swift.txt
+printf "en\nde\nar\nhi\nfr\n" | icu $W/icu_number_patterns Verification/number-pattern-monkey.txt Verification/number-pattern-monkey-numbers.txt > $W/number-patterns-icu.txt
+python3 -I -B Verification/compare_lines.py $W/number-patterns-swift.txt $W/number-patterns-icu.txt | head -2 | cut -c1-300
+echo
 echo "== rule number monkey: $(wc -l < Verification/rule-systems.txt | tr -d ' ') systems × 2,000 random numbers (Verification/rule_number_monkey_numbers.py), en ja zh-Hant =="
 python3 -I -B Verification/rule_number_monkey_numbers.py 2000 > Verification/rule-number-monkey-numbers.txt
 printf "en\nja\nzh-Hant\n" | $VERIFY rule-numbers Verification/rule-systems.txt Verification/rule-number-monkey-numbers.txt > $W/rule-monkey-swift.txt
