@@ -720,6 +720,13 @@ $VERIFY localenames Verification/locale-name-items.txt < $W/locales.txt > $W/lna
 icu $W/icu_locale_names Verification/locale-name-items.txt < $W/locales.txt > $W/lnames-icu.txt
 python3 -I -B Verification/compare_lines.py $W/lnames-swift.txt $W/lnames-icu.txt | head -3 | cut -c1-300
 # The codes of 3 letters in an identifier ("eng-USA"): CLDR's aliases and the 2 lists in ICU4C's code.
+# CLDR's locale display name tests, when a CLDR checkout is next to the project (read only).
+CLDR_CHECKOUT=${CLDR_CHECKOUT:-$HOME/Projects/dra8an/cldr}
+if [ -f "$CLDR_CHECKOUT/common/testData/localeIdentifiers/localeDisplayName.txt" ]; then
+    echo "== CLDR's locale display name tests ($CLDR_CHECKOUT/common/testData/localeIdentifiers/localeDisplayName.txt; Verification/compare_cldr_display_names.py) (known: dialect names with a script and a region, D50b, where icu4s follows CLDR) =="
+    python3 -I -B Verification/compare_cldr_display_names.py "$CLDR_CHECKOUT" $VERIFY $ICU/lib $W/icu_locale_names $W | head -3 | cut -c1-300
+    echo
+fi
 echo "== name monkey: $(wc -l < Verification/name-monkey-items.txt | tr -d ' ') random identifiers (Verification/name_monkey_items.py: deprecated and unknown codes, numeric regions, variants, -u-, -t-, -x-), 8 settings, 17 display locales (shn: its separator ends a sentence) (known: dialect names with a script and a region, D50b) =="
 python3 -I -B Verification/name_monkey_items.py 800 > Verification/name-monkey-items.txt
 printf "en\nde\nfr\nja\nzh-Hant\nar\nru\nes-419\nhi\nsr-Latn\nko\npt\nfa\nhe\nth\nund\nshn\n" > $W/name-monkey-locales.txt
