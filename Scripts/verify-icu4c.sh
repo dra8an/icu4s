@@ -154,6 +154,9 @@ if [ -d "$CLDR_CHECKOUT/common/testData/datetime" ]; then
     echo "== CLDR's datetime skeleton tests ($CLDR_CHECKOUT/common/testData/datetime/skeletons*.tsv; Verification/compare_cldr_skeletons.py) (known: kn in the other calendars) =="
     python3 -I -B Verification/compare_cldr_skeletons.py "$CLDR_CHECKOUT" $VERIFY $ICU/lib $W/icu_skeletons $W | head -6 | cut -c1-300
     echo
+    echo "== CLDR's datetime.json: the cases with a skeleton (Verification/compare_cldr_datetime.py) =="
+    python3 -I -B Verification/compare_cldr_datetime.py "$CLDR_CHECKOUT" $VERIFY $ICU/lib $W $W | head -6 | cut -c1-300
+    echo
 fi
 echo "== calendar monkey: every date field (G y-MM-dd r U l F D w W e c Y) of the 18 calendars at 3,000 random points from 1600 to 2400 (Verification/calendar_monkey_instants.py), en (known: r in ethiopic-amete-alem, ICU4C's bug, known-differences.md) =="
 python3 -I -B Verification/calendar_monkey_instants.py 3000 > Verification/calendar-monkey-instants.txt
