@@ -1,6 +1,7 @@
 """Compares the rule monkey's outputs (icu4s-verify translit-rules and icu_translit rules): for each rule set, whether
 both refuse it, one does, or they give other texts; the known differences (known-differences.md, "Transliteration
-rules") are counted apart: a quantifier after a character above U+FFFF, and a cursor before the replaced text ("@ |").
+rules") are counted apart: a quantifier after a character above U+FFFF, Hex-Any after a surrogate pair, and a cursor
+before the replaced text ("@ |").
 
     python3 -I -B Verification/compare_translit_rules.py <ours> <icu4c> <rules> [--show N]
 """
@@ -37,6 +38,8 @@ def main():
         rule = rules[number - 1]
         if "\\x{1F600}" in rule or "\\U0001F600" in rule or "😀" in rule:
             kind += " (known: a quantifier after a character above U+FFFF)"
+        elif "Hex-Any" in rule:
+            kind += " (known: Hex-Any after a surrogate pair)"
         elif "@" in rule:
             kind += " (known: a cursor before the replaced text)"
         kinds[kind] += 1

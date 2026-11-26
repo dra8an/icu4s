@@ -23,16 +23,17 @@ The user: "Lets go through last night work and check your decisions and open que
   day late (Lo ADU's postponement chained into Betutakpat); the nearest is 5807 (Rosh Hashanah 2046-10-01, the code says
   10-02). Fixed in icu4s; a patch for swift-foundation (applies cleanly, not applied) and the bug file in
   `~/Projects/dra8an/Docs/Swift-Foundation-bugs/main/`.
+- **A date pattern fix (seed 9):** a number field has at most 10 digits, as ICU4C's.
 - **A trap fixed:** a transliteration rule set (a quantifier after a segment) made `Transliterator(rules:)` trap; now an
   error, as ICU4C.
 - **Other library fixes toward ICU4C** (each with a test): MessageFormat date skeletons use the pattern generator's
   calendar (az-IR "1365 Esfand 11"); ars's units region; shn's capitals at each sentence; pt-PT power genders; rule
   numbers' rounding and digits; the plural form before integer-width; percent before per mille in a pattern; `\pL` in
   rules; the runaway guard in UTF-16 units.
-- **7 more ICU4C bugs found, not copied** (decided alone, in known-differences.md), with Jira drafts #18–23 in
+- **8 more ICU4C bugs found, not copied** (decided alone, in known-differences.md), with Jira drafts #18–24 in
   `~/Projects/dra8an/Docs/ICU4C-bugs/`: the bogus-locale crash of NumberFormatter (high), mixed units beyond 64 bits,
   canonically equivalent strings sorting apart in vi and lt, the Amete Alem related year, negative Persian/Islamic leap
-  years, Adar II as month 14, a quantifier on a trailing surrogate.
+  years, Adar II as month 14, a quantifier on a trailing surrogate, Hex-Any skipping the escape after a surrogate pair (#24).
 - **Coverage:** every monkey once on all 1,000 identifiers; the full verify with 7 other random seeds; new monkeys
   (calendars, transliteration rules, number patterns); CLDR's own test data (transforms 280,352 cases, decimals, datetime
   skeletons, display names: all as ICU4C but known differences); more ICU4X tests ported. A full verify run now takes
@@ -252,6 +253,7 @@ The user: "Lets go through last night work and check your decisions and open que
 | 11-25 | Calendars against independent algorithms | The calendar monkey's 10,000 days (1600–2400) in Coptic, Ethiopic, Indian national and Islamic civil, against Reingold and Dershowitz's arithmetic (written in Python, as for the Hebrew bug): ICU4C (and so icu4s, the same in all) right on all 40,000 | (this) |
 | 11-25 | Full verify with `MONKEY_SEED=8` | 29 min. Only known differences (scaled doubles in ranges, unit/generic, D50b names, the two known classes of transliteration rules: 18 + 2 of 3,000). Files restored | (this) |
 | 11-25 | Full verify with `MONKEY_SEED=9`, **one fix** | 49 min. New: a number field of a date pattern had as many digits as letters; ICU4C's SimpleDateFormat writes at most 10 (its maxIntCount; also the zeros after the milliseconds of S): "AAAAAAAAAAAAAAA" is 10 digits. **Fixed** (+60 bytes in a date app, `app-size-s2-pad10-*.txt`); both seeds of the date monkey all the same; test `DateNumberFieldWidth`. Else only known differences (one transliteration rule set to look at). Files restored | (this) |
+| 11-25 | Seed 9's one rule set: **an ICU4C bug, not copied** | `Hex-Any` skips the escape after a surrogate pair written as two escapes (`\uD83D\uDE00\u0061\u0062` → "😀\u0061b"; reproduced with the built-in Hex-Any through the public API), so Any-Hex; Hex-Any is no round trip above U+FFFF. icu4s reads every escape (test `hexAnyAfterASurrogatePair`). known-differences.md, the comparison script's class, Docs/ICU4C-bugs file + README row, Jira draft #24 | (this) |
 | 11-25 | Zone offset monkey: **all the same** | All 639 zones at 2,000 random instants from 1850 to 2100 (offset, 1,278,000 lines) and 2,000 from 1600–1850 and 2100–2400 (offset and long name, 1,278,000 lines): 0 differences | (this) |
 | 11-25 | Interval monkey in the 15 other calendars: **only known differences** | 500 skeletons × 11 pairs × 15 calendars × every 25th identifier (220,000 lines, once; it ran in the Gregorian calendar before): the differences only in ku-TM (decision 93) | (this) |
 | 11-25 | Full `swift test` + full `Scripts/verify-icu4c.sh` after the day's fixes | swift test: 1,177 tests pass (961 + 187 + 29). verify: every component as committed, with the new checks' results (calendar monkey: only the Amete Alem related year; day periods: only the known; the name monkey with shn: only D50b's dialect names). The run took 44 minutes (11:00–11:44), more than CLAUDE.md's ~10: the monkeys added since. `formatters-icu4c.txt` came out in another order with the same lines: the committed one kept | (this) |

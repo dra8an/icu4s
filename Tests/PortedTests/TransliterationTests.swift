@@ -781,6 +781,16 @@ private func scriptNames() throws -> [(String, String)] {
         #expect(t.transliterate("😀") == String(repeating: "x", count: 33) + "😀")
         #expect(t.transliterate("ab") == String(repeating: "x", count: 33) + "ab")
     }
+
+    /// Hex-Any reads every escape after a surrogate pair written as two escapes, so Any-Hex; Hex-Any gives back the
+    /// text. ICU4C skips the escape after the pair ("😀\\u0061b"; not copied, known-differences.md).
+    @Test func hexAnyAfterASurrogatePair() throws {
+        let t = try id("Hex-Any")
+        #expect(t.transliterate("\\uD83D\\uDE00\\u0061\\u0062").unicodeScalars.elementsEqual("😀ab".unicodeScalars))
+        #expect(t.transliterate("\\uD83D\\uDE00\\uD83D\\uDE00\\u0061").unicodeScalars.elementsEqual("😀😀a".unicodeScalars))
+        let roundTrip = try rules(":: Any-Hex ; :: Hex-Any ;")
+        #expect(roundTrip.transliterate("😀abc").unicodeScalars.elementsEqual("😀abc".unicodeScalars))
+    }
 }
 
 /// CLDR's transliteration test cases that ICU4X carries (components/experimental/tests/transliterate/data/fixtures,
