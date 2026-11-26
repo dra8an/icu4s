@@ -14,6 +14,9 @@ count = int(sys.argv[1]) if len(sys.argv) > 1 else 2000
 # Another seed for a run with other random inputs: the environment variable MONKEY_SEED (the committed list uses the
 # default).
 rng = random.Random(int(os.environ.get("MONKEY_SEED", "20261125")))
+# MONKEY_EXTENDED=1 adds pieces the committed list does not have (2026-11-26): the dot, the end anchor, functions
+# (&Any-Upper($1)), cursor offsets (@@), and IDs with a reverse part. Without it the output is the same as before.
+EXTENDED = os.environ.get("MONKEY_EXTENDED") == "1"
 
 LETTERS = list("abcxyz") + ["é", "ß", "α", "ı", "İ", "ŉ", "ǅ"]
 SETS = ["[a-c]", "[^a]", "[:L:]", "[:^Lu:]", "[[a-z]-[aeiou]]", "\\p{Greek}", "[[a-z]&[aeiou]]", "[abc]", "[:Mn:]",
@@ -45,6 +48,8 @@ def pattern(variables):
             piece = rng.choice(variables)
         else:
             piece = "(" + literal() + ")"
+        if EXTENDED and rng.random() < 0.08:
+            piece = "."
         if rng.random() < 0.25:
             piece += rng.choice(["+", "*", "?"])
         parts.append(piece)
@@ -58,6 +63,11 @@ def output(segments):
     text = literal()
     if segments and rng.random() < 0.3:
         text += " $" + str(rng.randint(1, segments))
+    if EXTENDED and rng.random() < 0.15:
+        inner = (" $" + str(rng.randint(1, segments))) if segments and rng.random() < 0.6 else " " + literal()
+        text += " &" + rng.choice(["Any-Upper", "Any-Lower", "Any-Title", "Latin-Greek", "Any-Hex", "Null", "[a-c] Any-Upper"]) + "(" + inner + " )"
+    if EXTENDED and rng.random() < 0.1:
+        text = rng.choice(["@@ |", "@@@|", "| @@", "|@@@"]) + " " + text if rng.random() < 0.5 else text + " " + rng.choice(["| @@", "|@@@", "@|"])
     if rng.random() < 0.2:
         text = rng.choice(["|", "| @", "@ |"]) + " " + text if rng.random() < 0.5 else text + " |"
     return text
@@ -68,6 +78,8 @@ def rule(variables):
     segments = left.count("(") - left.count("'('")
     if rng.random() < 0.3:
         left = (pattern(variables) + " { " if rng.random() < 0.6 else "^ ") + left + (" } " + pattern(variables) if rng.random() < 0.6 else "")
+    if EXTENDED and rng.random() < 0.1:
+        left += " $"
     arrow = rng.choice([">", ">", ">", "<", "<>", "→", "↔"])
     right = output(segments) if arrow != "<" else pattern(variables)
     if arrow in ("<>", "↔"):
@@ -85,6 +97,9 @@ def rule_set():
         variables.append(name)
     for _ in range(rng.randint(1, 5)):
         if rng.random() < 0.15:
+            if EXTENDED and rng.random() < 0.4:
+                lines.append(":: " + rng.choice(["Any-Upper (Any-Lower)", "(Lower)", "Latin-Greek (Greek-Latin)", "[a-c] Upper ([x-z] Lower)", "Null (Any-Hex)", "NFD (NFC)"]) + " ;")
+                continue
             lines.append(":: " + rng.choice(IDS) + " ;")
         else:
             lines.append(rule(variables))

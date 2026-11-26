@@ -10,11 +10,12 @@ import re
 import sys
 
 # A character above U+FFFF (the monkey's U+1F600, in its three spellings) with a quantifier right after it.
-# The same character in an ante context with only sets, segments' parentheses and items that may match nothing (with *
-# or ?) between it and "{": ICU4C's reverse match of a set or of the key stops on the character's leading surrogate and
+# The same character in an ante context with only sets, segments' parentheses, quantifiers and items or groups that may
+# match nothing (with * or ?) between it and "{" (with the character optional, ICU4C can match where the library does
+# not): ICU4C's reverse match of a set or of the key stops on the character's leading surrogate and
 # then compares its trailing one, so the context never matches.
 EMOJI = re.compile(r"\\x\{1F600\}|\\U0001F600|\U0001F600")
-SKIPPABLE = re.compile(r"\s+|[()]|\\p\{\w+\}|(\\u[0-9A-Fa-f]{4}|'[^']*'|[^\s{}()\[\];'])[*?]")
+SKIPPABLE = re.compile(r"\([^()]*\)[*?]|\s+|[()]|[*+?]|\\p\{\w+\}|(\\u[0-9A-Fa-f]{4}|'[^']*'|[^\s{}()\[\];'])[*?]")
 
 
 def without_sets(text):

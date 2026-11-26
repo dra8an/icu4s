@@ -1138,11 +1138,17 @@ if [ -d "$CLDR_CHECKOUT/common/testData/transforms" ]; then
     python3 -I -B Verification/compare_cldr_transforms.py $W/cldr-transform-cases.tsv $VERIFY $ICU/lib $W/icu_translit $W | head -6 | cut -c1-300
     echo
 fi
-echo "== translit rule monkey: 3,000 random rule sets (Verification/translit_rule_monkey.py) on $(grep -cv '^#' Verification/translit-rule-monkey-texts.txt) texts: Transliterator(rules:) and ICU4C's createFromRules (known: a quantifier after a character above U+FFFF, a cursor before the replaced text) =="
+echo "== translit rule monkey: 3,000 random rule sets (Verification/translit_rule_monkey.py) on $(grep -cv '^#' Verification/translit-rule-monkey-texts.txt) texts: Transliterator(rules:) and ICU4C's createFromRules (known: a quantifier after a character above U+FFFF, an ante context with one before the key or a set, Hex-Any after a surrogate pair, a cursor before the replaced text) =="
 python3 -I -B Verification/translit_rule_monkey.py 3000 > Verification/translit-rule-monkey.txt
 $VERIFY translit-rules Verification/translit-rule-monkey.txt Verification/translit-rule-monkey-texts.txt > $W/translit-rules-swift.txt
 icu $W/icu_translit rules Verification/translit-rule-monkey.txt Verification/translit-rule-monkey-texts.txt > $W/translit-rules-icu.txt
 python3 -I -B Verification/compare_translit_rules.py $W/translit-rules-swift.txt $W/translit-rules-icu.txt Verification/translit-rule-monkey.txt
+echo
+echo "== translit rule monkey, extended: 3,000 more rule sets with the dot, the end anchor, functions, cursor offsets and reverse IDs (MONKEY_EXTENDED=1) =="
+MONKEY_EXTENDED=1 python3 -I -B Verification/translit_rule_monkey.py 3000 > Verification/translit-rule-monkey-extended.txt
+$VERIFY translit-rules Verification/translit-rule-monkey-extended.txt Verification/translit-rule-monkey-texts.txt > $W/translit-rules-ext-swift.txt
+icu $W/icu_translit rules Verification/translit-rule-monkey-extended.txt Verification/translit-rule-monkey-texts.txt > $W/translit-rules-ext-icu.txt
+python3 -I -B Verification/compare_translit_rules.py $W/translit-rules-ext-swift.txt $W/translit-rules-ext-icu.txt Verification/translit-rule-monkey-extended.txt
 } | tee Verification/results/translit.txt
 }
 
