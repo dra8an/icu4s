@@ -3,7 +3,7 @@
 # digits, settings given twice ("scale/0 %x100"), a usage without a unit, and stray characters. Both must reject the
 # same ones and write the others alike. One on each line. Seeded.
 # Usage: python3 -I -B Verification/number_malformed_skeletons.py <count> > Verification/number-malformed-skeletons.txt
-import random, sys
+import os, random, sys
 
 TOKENS = ["precision-integer", ".00", ".#", "@@", "@#", ".0*", "@@@r", "@@@s", "precision-increment/", "precision-increment/0.0x", "precision-increment/-5",
           "scale/", "scale/abc", "scale/1e999", "scale/0", "measure-unit/", "unit/", "unit/-", "unit/meter-per-", "currency/", "currency/eu", "currency/EURO",
@@ -15,7 +15,7 @@ TOKENS = ["precision-integer", ".00", ".#", "@@", "@#", ".0*", "@@@r", "@@@s", "
 
 def main():
     count = int(sys.argv[1])
-    rng = random.Random(20261125)
+    rng = random.Random(int(os.environ.get("MONKEY_SEED", 0)) * 1000003 + 20261125)
     out = set()
     while len(out) < count:
         out.add(" ".join(rng.choice(TOKENS) for _ in range(rng.randint(1, 4))).strip())

@@ -5,13 +5,14 @@ no converter has.
 
     python3 converter_names_cases.py <convrtrs.txt> > names.txt
 """
+import os
 import random
 import re
 import sys
 
 
 def main():
-    rng = random.Random(20261118)
+    rng = random.Random(int(os.environ.get("MONKEY_SEED", 0)) * 1000003 + 20261118)
     names = []
     for line in open(sys.argv[1], encoding="utf-8"):
         line = line.split("#")[0]

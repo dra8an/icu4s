@@ -5,6 +5,7 @@ points.
 
     python3 -I -B Verification/bidi_texts.py [count] > work/verify/bidi-texts.txt
 """
+import os
 import random
 import sys
 
@@ -31,7 +32,7 @@ POOL = [
 
 def main():
     count = int(sys.argv[1]) if len(sys.argv) > 1 else 20000
-    rng = random.Random(20261121)
+    rng = random.Random(int(os.environ.get("MONKEY_SEED", 0)) * 1000003 + 20261121)
     weights = [w for w, _ in POOL]
     for _ in range(count):
         length = rng.randint(1, 24)

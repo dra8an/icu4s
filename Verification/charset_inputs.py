@@ -5,6 +5,7 @@ hexadecimal bytes.
 
     python3 -I -B Verification/charset_inputs.py > work/verify/charset-inputs.txt
 """
+import os
 import random
 
 TEXTS = {
@@ -41,7 +42,7 @@ ENCODINGS = ["utf-8", "utf-8-sig", "utf-16-be", "utf-16-le", "utf-16", "utf-32-b
 
 
 def main():
-    rng = random.Random(20261121)
+    rng = random.Random(int(os.environ.get("MONKEY_SEED", 0)) * 1000003 + 20261121)
     out = []
     for language, text in TEXTS.items():
         for encoding in ENCODINGS:

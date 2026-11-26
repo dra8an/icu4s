@@ -8,6 +8,7 @@ combining marks of the 3 categories (Mn, Mc, Me) and bidi controls, with their p
 
     python3 -I -B Verification/spoof_inputs.py [count] > work/verify/spoof-inputs.txt
 """
+import os
 import random
 import sys
 
@@ -33,7 +34,7 @@ POOLS = [
 
 def main():
     count = int(sys.argv[1]) if len(sys.argv) > 1 else 5000
-    rng = random.Random(20261121)
+    rng = random.Random(int(os.environ.get("MONKEY_SEED", 0)) * 1000003 + 20261121)
     reverse = {}
     for line in open(CONFUSABLES, encoding="utf-8-sig"):
         data = line.split("#", 1)[0].strip()
@@ -70,7 +71,7 @@ BIDI_POOLS = [
 
 
 def bidi(reverse, count):
-    rng = random.Random(20261123)
+    rng = random.Random(int(os.environ.get("MONKEY_SEED", 0)) * 1000003 + 20261123)
     ids = []
     for _ in range(count):
         pools = [BIDI_POOLS[0]] + rng.sample(BIDI_POOLS[1:], rng.choice([1, 2, 3, 4]))

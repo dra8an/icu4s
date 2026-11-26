@@ -11,6 +11,7 @@ own form, which bytes by chance do not give.
 A line: the converter, "to" or "from", the callback, the size of the pieces, the input in hex.
 The inputs are made with a fixed seed, so the file is the same each time.
 """
+import os
 import random
 import sys
 
@@ -33,7 +34,7 @@ def units(text):
 
 
 def back(path):
-    rng = random.Random(20261118)
+    rng = random.Random(int(os.environ.get("MONKEY_SEED", 0)) * 1000003 + 20261118)
     out = []
     seen = set()
     for line in open(path, encoding="utf-8"):
@@ -61,7 +62,7 @@ def main():
     if sys.argv[1] == "--back":
         back(sys.argv[2])
         return
-    rng = random.Random(20261117)
+    rng = random.Random(int(os.environ.get("MONKEY_SEED", 0)) * 1000003 + 20261117)
     out = []
     unit_inputs = [units(text) for text in TEXTS]
     # Surrogates with no partner, in every place; a lead surrogate at the end.
