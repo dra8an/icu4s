@@ -17,6 +17,29 @@ The user: "Lets go through last night work and check your decisions and open que
 5. **Done 2026-11-24: the Chinese bug.** The user: the Chinese calendar is in upstream `main`, the feature branches are obsolete. Checked read-only against upstream `main`: still there (the same assert; the year and astronomy code the same as icu4s's copy); a debug build stops from about year 88,838 on and −110,793 back (wider than recorded). The bug file and the README updated; still accepted (decision 107).
 6. Then the go for the run until Monday: the 30-minute retry timer (CronCreate) and `caffeinate`.
 
+## Highlights of 2026-11-25 (for a first look; the rows of the run summary below have the details)
+
+- **A bug in the user's swift-foundation Hebrew calendar (upstream `main`, #1953):** 106 of the years 1–20,000 begin a
+  day late (Lo ADU's postponement chained into Betutakpat); the nearest is 5807 (Rosh Hashanah 2046-10-01, the code says
+  10-02). Fixed in icu4s; a patch for swift-foundation (applies cleanly, not applied) and the bug file in
+  `~/Projects/dra8an/Docs/Swift-Foundation-bugs/main/`.
+- **A trap fixed:** a transliteration rule set (a quantifier after a segment) made `Transliterator(rules:)` trap; now an
+  error, as ICU4C.
+- **Other library fixes toward ICU4C** (each with a test): MessageFormat date skeletons use the pattern generator's
+  calendar (az-IR "1365 Esfand 11"); ars's units region; shn's capitals at each sentence; pt-PT power genders; rule
+  numbers' rounding and digits; the plural form before integer-width; percent before per mille in a pattern; `\pL` in
+  rules; the runaway guard in UTF-16 units.
+- **7 more ICU4C bugs found, not copied** (decided alone, in known-differences.md), with Jira drafts #18–23 in
+  `~/Projects/dra8an/Docs/ICU4C-bugs/`: the bogus-locale crash of NumberFormatter (high), mixed units beyond 64 bits,
+  canonically equivalent strings sorting apart in vi and lt, the Amete Alem related year, negative Persian/Islamic leap
+  years, Adar II as month 14, a quantifier on a trailing surrogate.
+- **Coverage:** every monkey once on all 1,000 identifiers; the full verify with 7 other random seeds; new monkeys
+  (calendars, transliteration rules, number patterns); CLDR's own test data (transforms 280,352 cases, decimals, datetime
+  skeletons, display names: all as ICU4C but known differences); more ICU4X tests ported. A full verify run now takes
+  ~45 minutes.
+- **Waiting on the user:** the questions found during S2 (a rule for small size-for-speed trades; the UnicodeSet cache;
+  rule numbers' prepared engines; NFC_QC in the normalization data); the decided-alone list below.
+
 ## Run summary: 2026-11-24 (15:54) to Monday 2026-11-30 (kept current; newest last)
 
 | When | Item | Result | Commit |
