@@ -37,7 +37,7 @@ The user: "Lets go through last night work and check your decisions and open que
     pattern; rule numbers round half-even on decimal digits;
   - spoof: in a bidi skeleton a line of one parity is one run, so a mark keeps its base;
   - data: ars's units region; shn's capitals at each sentence; pt-PT power genders.
-- **12 more ICU4C bugs found, not copied** (decided alone, in known-differences.md), with Jira drafts #18–28 in
+- **12 more ICU4C bugs found, not copied** (decided alone, in known-differences.md), with Jira drafts #18–29 in
   `~/Projects/dra8an/Docs/ICU4C-bugs/`, each reproduced with ICU4C's public API:
   - medium or high: the bogus-locale crash of NumberFormatter (#18, high); floor rounding to significant digits of a
     double just below a power of ten (99.99999999999999 → 90; #25, medium);
@@ -45,7 +45,7 @@ The user: "Lets go through last night work and check your decisions and open que
     Alem related year (#21); negative Persian/Islamic leap years (#22); Adar II as month 14 (#23); Hex-Any skipping the
     escape after a surrogate pair (#24); an ante context with a character above U+FFFF before the key or a set that
     never matches (#26); an UNNECESSARY rounding error for the double 4418.6 (#27); an FSI's direction read past its
-    paragraph (#28); a quantifier on a trailing surrogate (no draft yet).
+    paragraph (#28); a quantifier on a trailing surrogate (#29).
 - **Decided alone, to review:** ICU4C's heuristic for Doubles under `rounding-mode-unnecessary` (digits past the 15th
   taken as noise) is not copied; the rest in the decided-alone list below.
 - **Coverage:** the full verify with 20 random seeds (2–20 and the default); single components and monkeys on up to
