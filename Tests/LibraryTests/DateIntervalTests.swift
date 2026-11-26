@@ -49,6 +49,9 @@ import TestSupport
             ("ceb", "DDDeeeeejjbbbbb", 6, "10 M \u{251C}Day Of Year: 010\u{2524}, 2\u{202F}AM\u{2009}\u{2013}\u{2009}13 S \u{251C}Day Of Year: 013\u{2524}, 2\u{202F}AM"),
             ("en", "OOO", 0, ""),
             ("en", "OOOh", 0, "2\u{202F}AM "),
+            // The hour letters apart ("kaCC": k, a, CC): the day period's start fell before the text, a trap (MONKEY_SEED=22).
+            ("en", "kaCC", 0, "2\u{202F}AM"),
+            ("en", "dkkaaaCCCC", 0, "10, 2\u{202F}AM"),
             ("en", "YY", 9, "\u{2019}-01\u{2009}\u{2013}\u{2009}\u{2019}07"),
         ]
         for (locale, skeleton, pair, expected) in cases {

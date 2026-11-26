@@ -636,7 +636,11 @@ extension DateIntervalSkeletonFormatter {
         }
         result.replaceSubrange(hourStart..<(hourStart + hourLength), with: replacement)
         if dayStart > hourStart { dayStart += replacement.count - hourLength }
-        result.removeSubrange(dayStart..<(dayStart + dayLength))
+        // As ICU4C's UnicodeString::remove, which pins its start and length to the text: the hour letters need not be
+        // together ("kaCC": k, a, CC), and then the day period's start can fall before the text (it was a trap; found
+        // 2026-11-26 by the interval monkey with MONKEY_SEED=22: "dkkaaaCCCC").
+        let start = min(max(dayStart, 0), result.count)
+        result.removeSubrange(start..<(start + min(max(dayLength, 0), result.count - start)))
         return result
     }
 

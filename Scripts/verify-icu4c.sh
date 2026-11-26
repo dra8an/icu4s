@@ -68,7 +68,17 @@ SAMPLE_ZONES="Europe/Berlin Europe/London America/New_York America/Los_Angeles A
 ZONE_INSTANTS="1704445623 1720958400 0 -2194711200 1143961200 688546800 2174149845"
 
 swift build -c release --product icu4s-verify 2>&1 | grep -E "error|Build complete" || true
-VERIFY=.build/release/icu4s-verify
+# The library's tool, through a function that writes down every run that does not end well (a trap, exit code 133):
+# the components run in pipelines, where set -e does not stop the script, so a trap went by unseen (2026-11-26, the
+# interval monkey with MONKEY_SEED=22). The list is printed at the end, and the script then fails.
+: > $W/crashes.txt
+verify_tool() {
+    local status=0
+    .build/release/icu4s-verify "$@" || status=$?
+    if [ $status -ne 0 ]; then echo "exit $status: icu4s-verify $*" | cut -c1-300 >> $W/crashes.txt; fi
+    return 0
+}
+VERIFY=verify_tool
 # An oracle: built when it is not there or its source is newer. $2: the libraries of ICU4C that it needs.
 oracle() {
     local source=Verification/oracle/$1
@@ -1220,3 +1230,9 @@ done
 } > Verification/results.txt
 echo
 echo "Verification/results.txt: $(echo $ALL | wc -w | tr -d ' ') components; this run: $COMPONENTS"
+if [ -s $W/crashes.txt ]; then
+    echo
+    echo "######## THE LIBRARY'S TOOL DID NOT END WELL $(wc -l < $W/crashes.txt | tr -d ' ') TIMES ($W/crashes.txt):"
+    head -20 $W/crashes.txt
+    exit 1
+fi
