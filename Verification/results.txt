@@ -359,6 +359,12 @@ compared: 882000 (locales: 1000). The same: 881940. Different: 60
     locales with a difference: 1. ky-TR 60
     by style: -2.5 4, 0.001 4, 0.25 4, 0.5 4, 1.5 4, 1000000.01 4, 100000000 3, 1000000000 3, 1000000000000 3, 10000000000000000 3, 1000000000000000000 3, 100000000000000000000 3, 12.3456789 4, 1234.567 4, 123456789 3, 3.14159 4, 999999999999 3
 
+== number pattern monkey: 2,000 random DecimalFormat patterns (Verification/number_pattern_monkey.py) × 16 numbers, en de ar hi fr: NumberOptionsFormatter(pattern:) and ICU4C's DecimalFormat ==
+compared: 160000 (locales: 5). The same: 160000. Different: 0
+
+== rule number monkey: 14 systems × 2,000 random numbers (Verification/rule_number_monkey_numbers.py), en ja zh-Hant ==
+compared: 67158 (locales: 3). The same: 67158. Different: 0
+
 == range monkey: the first 120 skeletons of the number monkey × 4 collapses × 4 identity fallbacks × 60 random pairs (Verification/range_monkey_pairs.py), en de ar hi ja fr (known: 384 lines of ICU4C's approximate digits of a scaled double, known-differences.md) ==
 compared: 691200 (locales: 6). The same: 690816. Different: 384
     locales with a difference: 6. ar 64, de 64, en 64, fr 64, hi 64, ja 64
