@@ -544,9 +544,11 @@ printf "en\nja\nzh-Hant\n" | $VERIFY rule-numbers Verification/rule-systems.txt 
 printf "en\nja\nzh-Hant\n" | icu $W/icu_rule_numbers Verification/rule-systems.txt Verification/rule-number-monkey-numbers.txt > $W/rule-monkey-icu.txt
 python3 -I -B Verification/compare_lines.py $W/rule-monkey-swift.txt $W/rule-monkey-icu.txt | head -2 | cut -c1-300
 echo
-echo "== range monkey: the first 120 skeletons of the number monkey × 4 collapses × 4 identity fallbacks × $(wc -l < Verification/range-monkey-pairs.txt | tr -d ' ') random pairs (Verification/range_monkey_pairs.py), en de ar hi ja fr (known: 384 lines of ICU4C's approximate digits of a scaled double, known-differences.md) =="
+echo "== range monkey: the first 120 skeletons of the number monkey × 4 collapses × 4 identity fallbacks × $(wc -l < Verification/range-monkey-pairs.txt | tr -d ' ') random pairs (Verification/range_monkey_pairs.py), en de ar hi ja fr (known: 288 lines of ICU4C's approximate digits of a scaled double; with other seeds, rounding-mode-unnecessary on a Double both ways, known-differences.md) =="
 python3 -I -B Verification/range_monkey_pairs.py 60 > Verification/range-monkey-pairs.txt
-head -120 Verification/number-monkey-skeletons.txt > $W/range-monkey-skeletons.txt
+# The skeletons of this run's number monkey (made here: its section comes later, and the file would be the last run's).
+python3 -I -B Verification/number_monkey_skeletons.py 1000 > $W/number-monkey-skeletons-for-ranges.txt
+head -120 $W/number-monkey-skeletons-for-ranges.txt > $W/range-monkey-skeletons.txt
 printf "en\nde\nar\nhi\nja\nfr\n" | $VERIFY ranges $W/range-monkey-skeletons.txt Verification/range-monkey-pairs.txt > $W/range-monkey-swift.txt
 printf "en\nde\nar\nhi\nja\nfr\n" | icu $W/icu_ranges $W/range-monkey-skeletons.txt Verification/range-monkey-pairs.txt > $W/range-monkey-icu.txt
 python3 -I -B Verification/compare_lines.py $W/range-monkey-swift.txt $W/range-monkey-icu.txt | head -3 | cut -c1-300

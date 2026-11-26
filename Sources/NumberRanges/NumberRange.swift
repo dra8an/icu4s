@@ -36,7 +36,8 @@ public enum RangeIdentityFallback: Sendable {
 
 extension NumberOptionsFormatter {
     /// A range of 2 numbers: "3–5", "$3–5", "3–5 meters", "~5" (NumberRangeFormatter of ICU4C, with this formatter for
-    /// both numbers).
+    /// both numbers). Empty where ICU4C gives an error: when a number would have more than 999,999 digits, or when the
+    /// rounding mode `unnecessary` would round one.
     public func formatRange(_ first: Double, _ second: Double, collapse: RangeCollapse = .auto,
                             identityFallback: RangeIdentityFallback = .approximately) -> String {
         let (a, b) = (DecimalQuantity(first), DecimalQuantity(second))
@@ -68,10 +69,13 @@ extension NumberPiecesWriter {
         let middleSame = a.prefix == b.prefix && a.suffix == b.suffix
         let outerSame = (a.outer == nil) == (b.outer == nil)
         if !innerSame || !middleSame || !outerSame { return range(a, b, collapse) }
-        // equal before rounding, equal after rounding, or not equal. The sign counts, as in ICU4C's DecimalQuantity ==
-        // (with sign-never, 5 and -5 are written alike but are a range).
+        // equal before rounding, equal after rounding, or not equal. As ICU4C's DecimalQuantity ==: the sign counts (with
+        // sign-never, 5 and -5 are written alike but are a range), and so do the digits the number must show (its lReqPos
+        // and rReqPos: with @@*, 7.2 and 3729.2 cut by integer-width-trunc are both ".2", but 7.2 needs a fraction digit
+        // for its 2 significant digits and 3729.2 does not, so they are a range; found 2026-11-26 by the range monkey).
         let equality = equalBeforeRounding ? 2
-            : a.number == b.number && a.exponent == b.exponent && a.quantity.isNegative == b.quantity.isNegative ? 1 : 0
+            : a.number == b.number && a.exponent == b.exponent && a.quantity.isNegative == b.quantity.isNegative
+                && a.quantity.minInteger == b.quantity.minInteger && a.quantity.minFraction == b.quantity.minFraction ? 1 : 0
         switch (identityFallback, equality) {
         case (.range, _), (.approximately, 0), (.approximatelyOrSingleValue, 0), (.singleValue, 0):
             return range(a, b, collapse)

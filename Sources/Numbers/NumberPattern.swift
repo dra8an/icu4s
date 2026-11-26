@@ -353,11 +353,14 @@ extension NumberPattern {
             case "\u{2030}":
                 out += symbols.perMille
             case "\u{A4}":
-                hasCurrency = true
                 var count = 1
                 while index < scalars.count, scalars[index] == "\u{A4}" { count += 1; index += 1 }
                 // 4 or more signs: U+FFFD (MutablePatternModifier::getSymbol of ICU4C).
-                if !dropCurrencySigns { out += count <= 3 ? symbols.currency[count - 1] : "\u{FFFD}" }
+                let symbol = dropCurrencySigns ? "" : count <= 3 ? symbols.currency[count - 1] : "\u{FFFD}"
+                out += symbol
+                // As ICU4C's currency field: only for a symbol that is written (with unit-width-hidden it is empty, and a
+                // range does not collapse it as a unit; found 2026-11-26 by the range monkey, seeds 84, 85, 94).
+                if !symbol.isEmpty { hasCurrency = true }
             default: out.unicodeScalars.append(scalar)
             }
         }

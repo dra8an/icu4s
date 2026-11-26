@@ -309,6 +309,22 @@ import TestSupport
         #expect(format("measure-unit/volume-cup-jp usage/default rounding-mode-floor", "0.001", "de-DE") == "0,099 cm³")
     }
 
+    /// Found by the range monkey with other seeds (2026-11-26). The collapse "unit" needs a currency that is written
+    /// (unit-width-hidden writes none); the ends compare as ICU4C's DecimalQuantity ==, also the digits each must show;
+    /// rounding-mode-unnecessary with a Double that needs no rounding is no error. ICU4C 80's texts, but the last: ICU4C
+    /// gives an error for 4418.6 as a double, not as a decimal (an ICU4C bug, not copied, known-differences.md).
+    @Test func rangeMonkeyFindings() throws {
+        let hidden = try #require(numberFormatter(skeleton: "unit-width-hidden currency/USD", locale: "en"))
+        #expect(hidden.formatRange(-3.83, -3.43, collapse: .unit) == "-3.83 – -3.43")
+        let cut = try #require(numberFormatter(skeleton: "decimal-always @@* integer-width-trunc", locale: "en"))
+        #expect(cut.formatRange(7.2, 3729.2) == ".2–.2")
+        #expect(cut.formatRange(4418.6, 4419.6, identityFallback: .singleValue) == ".6")
+        let unnecessary = try #require(numberFormatter(skeleton: ".## rounding-mode-unnecessary", locale: "en"))
+        #expect(unnecessary.formatRange(4418.6, 4419.6) == "4,418.6–4,419.6")
+        #expect(unnecessary.format(4418.6) == "4,418.6")
+        #expect(unnecessary.formatRange(3, 4) == "3–4")
+    }
+
     /// Found by the unit monkey in every identifier (2026-11-25): pt-PT has its own power patterns with no gender, and
     /// ICU4C takes them for a feminine unit too, not pt's feminine ones. ICU4C 80's texts.
     @Test func powerOfAFeminineUnitInAChildLocale() {

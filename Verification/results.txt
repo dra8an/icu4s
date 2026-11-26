@@ -380,9 +380,9 @@ compared: 160000 (locales: 5). The same: 160000. Different: 0
 compared: 67158 (locales: 3). The same: 67158. Different: 0
 
 == range monkey: the first 120 skeletons of the number monkey × 4 collapses × 4 identity fallbacks × 60 random pairs (Verification/range_monkey_pairs.py), en de ar hi ja fr (known: 384 lines of ICU4C's approximate digits of a scaled double, known-differences.md) ==
-compared: 691200 (locales: 6). The same: 690816. Different: 384
-    locales with a difference: 6. ar 64, de 64, en 64, fr 64, hi 64, ja 64
-    by style: all 96, auto 96, none 96, unit 96
+compared: 691200 (locales: 6). The same: 690912. Different: 288
+    locales with a difference: 6. ar 48, de 48, en 48, fr 48, hi 48, ja 48
+    by style: all 72, auto 72, none 72, unit 72
 
 == malformed skeletons: 3000 odd and malformed skeletons (Verification/number_malformed_skeletons.py) × 5 numbers, en ar ja (known: a negative increment, known-differences.md) ==
 compared: 44985 (locales: 3). The same: 44670. Different: 315

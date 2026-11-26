@@ -301,6 +301,8 @@ case "ranges":
                         // unless it has a usage: a usage with no unit of measure is an error, as in ICU4C.
                         if let formatter, formatter.missing.isEmpty || (!formatter.options.isUnitOfMeasure && formatter.options.usage == nil) {
                             text = formatter.formatRange(Double(ends[0])!, Double(ends[1])!, collapse: collapse, identityFallback: fallback)
+                            // An empty text is the library's error (rounding-mode-unnecessary, too many digits), as numbers prints it.
+                            if text.isEmpty { text = "ERROR" }
                         }
                         out += "\(locale)\t\(skeleton)\t\(collapseName)\t\(fallbackName)\t\(pair)\t\(text)\n"
                     }
