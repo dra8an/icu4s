@@ -521,6 +521,13 @@ icu $W/icu_rule_numbers Verification/rule-systems.txt Verification/rule-numbers.
 python3 -I -B Verification/compare_lines.py $W/rules-swift.txt $W/rules-icu.txt | cut -c1-300
 awk -F'\t' '$1=="en" || $1=="de"' $W/rules-icu.txt > Tests/Golden/rule-numbers-icu4c.txt
 echo
+# CLDR's decimal formatting tests, when a CLDR checkout is next to the project (read only).
+CLDR_CHECKOUT=${CLDR_CHECKOUT:-$HOME/Projects/dra8an/cldr}
+if [ -d "$CLDR_CHECKOUT/common/testData/decimal" ]; then
+    echo "== CLDR's decimal formatting tests ($CLDR_CHECKOUT/common/testData/decimal; Verification/compare_cldr_decimals.py) =="
+    python3 -I -B Verification/compare_cldr_decimals.py "$CLDR_CHECKOUT" $VERIFY $ICU/lib $W/icu_numbers $W | head -6 | cut -c1-300
+    echo
+fi
 echo "== number pattern monkey: 2,000 random DecimalFormat patterns (Verification/number_pattern_monkey.py) × $(wc -l < Verification/number-pattern-monkey-numbers.txt | tr -d ' ') numbers, en de ar hi fr: NumberOptionsFormatter(pattern:) and ICU4C's DecimalFormat =="
 oracle icu_number_patterns.cpp "$I18N"
 python3 -I -B Verification/number_pattern_monkey.py 2000 > Verification/number-pattern-monkey.txt

@@ -28,7 +28,8 @@ c = collections.Counter(); ex = collections.defaultdict(list)
 for src, loc, cal, sk, exp in cases:
     o, i = ours.get((loc, cal, sk)), icu.get((loc, cal, sk))
     c["cases"] += 1; c["ours=ICU4C"] += o == i; c["ICU4C=CLDR"] += i == exp; c["ours=CLDR"] += o == exp
+    c["missing"] += o is None or i is None
     if o != i: ex["ours≠ICU4C"].append((loc, cal, sk, o, i, exp))
     elif i != exp: ex["both≠CLDR"].append((loc, cal, sk, o, i, exp))
-print("cases: %d. icu4s = ICU4C: %d. ICU4C = CLDR's pattern: %d (CLDR's generator and newer data)" % (c["cases"], c["ours=ICU4C"], c["ICU4C=CLDR"]))
+print("cases: %d. icu4s = ICU4C: %d. ICU4C = CLDR's pattern: %d (CLDR's generator and newer data). Not run: %d" % (c["cases"], c["ours=ICU4C"], c["ICU4C=CLDR"], c["missing"]))
 for x in ex["ours≠ICU4C"][:8]: print("    icu4s ≠ ICU4C:", x)
