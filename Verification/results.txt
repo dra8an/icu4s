@@ -755,5 +755,8 @@ compared: 303200 lines. The same: 303144. Different: 56
     ours:   Any-am_Latn/BGN	8	||฾chdh̄ỵh̄
     ICU4C:  Any-am_Latn/BGN	8	||฾chd h̄ỵh̄
 
+== CLDR's transform tests (/Users/draganm5studio/Projects/dra8an/cldr/common/testData/transforms; Verification/cldr_transform_cases.py, compare_cldr_transforms.py) ==
+cases: 280352 (transliterators: 284). icu4s = ICU4C: 280352. ICU4C = CLDR's expected text: 280135 (the checkout can be newer than the data)
+
 == translit rule monkey: 3,000 random rule sets (Verification/translit_rule_monkey.py) on 9 texts: Transliterator(rules:) and ICU4C's createFromRules (known: a quantifier after a character above U+FFFF, a cursor before the replaced text) ==
 rule sets: 3000. both refuse: 1000, other texts (known: a cursor before the replaced text): 3, other texts (known: a quantifier after a character above U+FFFF): 9, the same: 1988

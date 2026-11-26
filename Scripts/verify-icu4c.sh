@@ -148,6 +148,13 @@ different = sorted({k[1] for k in ours if ours[k] != icu.get(k)})
 print("compared: %d (the keys as numbers). Different: %d, in: %s" % (len(ours), sum(ours[k] != icu.get(k) for k in ours), " ".join(different) or "none"))
 PYEND
 echo
+# CLDR's datetime skeleton tests, when a CLDR checkout is next to the project (read only).
+CLDR_CHECKOUT=${CLDR_CHECKOUT:-$HOME/Projects/dra8an/cldr}
+if [ -d "$CLDR_CHECKOUT/common/testData/datetime" ]; then
+    echo "== CLDR's datetime skeleton tests ($CLDR_CHECKOUT/common/testData/datetime/skeletons*.tsv; Verification/compare_cldr_skeletons.py) (known: kn in the other calendars) =="
+    python3 -I -B Verification/compare_cldr_skeletons.py "$CLDR_CHECKOUT" $VERIFY $ICU/lib $W/icu_skeletons $W | head -6 | cut -c1-300
+    echo
+fi
 echo "== calendar monkey: every date field (G y-MM-dd r U l F D w W e c Y) of the 18 calendars at 3,000 random points from 1600 to 2400 (Verification/calendar_monkey_instants.py), en (known: r in ethiopic-amete-alem, ICU4C's bug, known-differences.md) =="
 python3 -I -B Verification/calendar_monkey_instants.py 3000 > Verification/calendar-monkey-instants.txt
 CALENDAR_INSTANTS=$(cat Verification/calendar-monkey-instants.txt)
@@ -1106,6 +1113,14 @@ echo "== translit monkey: every transliterator, forward and reverse, on $(grep -
 { icu $W/icu_translit $W/translit-ids.txt Verification/translit-monkey-texts.txt; icu $W/icu_translit $W/translit-ids.txt Verification/translit-monkey-texts.txt reverse; } > $W/translit-monkey-icu.txt
 python3 -I -B Verification/compare_exact.py $W/translit-monkey-swift.txt $W/translit-monkey-icu.txt --show 4
 echo
+# CLDR's transform tests, when a CLDR checkout is next to the project (its common/testData; read only).
+CLDR_CHECKOUT=${CLDR_CHECKOUT:-$HOME/Projects/dra8an/cldr}
+if [ -d "$CLDR_CHECKOUT/common/testData/transforms" ]; then
+    echo "== CLDR's transform tests ($CLDR_CHECKOUT/common/testData/transforms; Verification/cldr_transform_cases.py, compare_cldr_transforms.py) =="
+    python3 -I -B Verification/cldr_transform_cases.py "$CLDR_CHECKOUT" $W/translit-ids.txt > $W/cldr-transform-cases.tsv 2> /dev/null
+    python3 -I -B Verification/compare_cldr_transforms.py $W/cldr-transform-cases.tsv $VERIFY $ICU/lib $W/icu_translit $W | head -6 | cut -c1-300
+    echo
+fi
 echo "== translit rule monkey: 3,000 random rule sets (Verification/translit_rule_monkey.py) on $(grep -cv '^#' Verification/translit-rule-monkey-texts.txt) texts: Transliterator(rules:) and ICU4C's createFromRules (known: a quantifier after a character above U+FFFF, a cursor before the replaced text) =="
 python3 -I -B Verification/translit_rule_monkey.py 3000 > Verification/translit-rule-monkey.txt
 $VERIFY translit-rules Verification/translit-rule-monkey.txt Verification/translit-rule-monkey-texts.txt > $W/translit-rules-swift.txt
