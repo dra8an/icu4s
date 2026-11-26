@@ -433,3 +433,13 @@ func seconds(_ year: Int, _ month: Int, _ day: Int, _ hour: Int = 0, _ minute: I
         #expect(f.format(secondsSince1970: -8_464_996_800) == "5462-01-01 1")
     }
 }
+
+/// Found by the date monkey with another seed (2026-11-25): a number field has at most 10 digits, as ICU4C's
+/// SimpleDateFormat (its maxIntCount), also the zeros after the milliseconds. ICU4C 80's texts.
+@Suite struct DateNumberFieldWidth {
+    @Test func tenDigitsAtMost() throws {
+        let f = try #require(full.dateFormat.formatter(pattern: "AAAAAAAAAAAAAAA|SSSSSSSSSSSSSSS|yyyyyyyyyyyyyyyy|MMMMMMMMMMMM", calendarIdentifier: "gregorian",
+                                                       among: allCalendars, inLocaleIdentifier: "en"))
+        #expect(f.format(secondsSince1970: 1_700_000_000) == "0080000000|0000000000000|0000002023|0000000011")
+    }
+}

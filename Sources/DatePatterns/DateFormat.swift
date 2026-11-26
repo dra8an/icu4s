@@ -399,7 +399,7 @@ public struct DatePatternFormatter: Sendable {
     private func julianDay(_ count: Int, _ zone: ZoneContext) -> String {
         let day = ((zone.seconds + Double(zone.offset)) / 86_400).rounded(.down)
         let digits = fieldDigits.isEmpty ? self.digits : fieldDigits[UInt8(ascii: "g")] ?? self.digits
-        return digits.signed(Int(day) + 2_440_588, minimum: count)
+        return digits.signed(Int(day) + 2_440_588, minimum: min(count, 10))
     }
 
     /// ICU4C's index of the month (UCAL_MONTH), from 0. In the Hebrew calendar it is the item of the month's name: Adar is
@@ -412,7 +412,7 @@ public struct DatePatternFormatter: Sendable {
     /// (-1 is "-01"). Numbers by a rule (roman) have no maximum of digits in ICU4C, so they show the whole year.
     private func year(_ value: Int, _ count: Int, _ digits: Digits) -> String {
         if count == 2, digits.isPositional { return (value < 0 ? digits.minusSign : "") + digits.text(abs(value) % 100, minimum: 2) }
-        return digits.signed(value, minimum: count)
+        return digits.signed(value, minimum: min(count, 10))
     }
 
     private func width(_ count: Int) -> NameWidth {
@@ -442,15 +442,15 @@ public struct DatePatternFormatter: Sendable {
             if digits.system == "hebr", fields.year > 5000, fields.year < 6000 { return digits.text(fields.year - 5000) }
             return year(fields.year, count, digits)
         case UInt8(ascii: "u"):
-            return digits.signed(fields.extendedYear, minimum: count)
+            return digits.signed(fields.extendedYear, minimum: min(count, 10))
         case UInt8(ascii: "r"):
-            return digits.signed(fields.relatedYear, minimum: count)
+            return digits.signed(fields.relatedYear, minimum: min(count, 10))
         case UInt8(ascii: "M"), UInt8(ascii: "L"):
             let standalone = letter == UInt8(ascii: "L")
             // 6 letters and more: the number with that many digits, as ICU4C: of its index of the month, where 1 or 2
             // letters count the months.
-            let month = count <= 2 ? digits.text(fields.month, minimum: count)
-                : count > 5 ? digits.text(monthIndex(fields) + 1, minimum: count)
+            let month = count <= 2 ? digits.text(fields.month, minimum: min(count, 10))
+                : count > 5 ? digits.text(monthIndex(fields) + 1, minimum: min(count, 10))
                 : names.name(type: 0, standalone ? .standalone : .format, width(min(count, 5)), item: fields.monthName ?? fields.month - 1) ?? ""
             guard fields.isLeapMonth else { return month }
             // A leap month of the Chinese calendar: the pattern of the locale around the number or the name ("闰{0}", "{0}bis").
@@ -459,7 +459,7 @@ public struct DatePatternFormatter: Sendable {
             guard let pattern = names.name(names.calendarCode << 8 | set, 0) else { return month }
             return DatePattern.combine(glue: pattern, date: "", time: month)
         case UInt8(ascii: "d"):
-            guard count >= 3, fields.day >= 1 else { return digits.text(fields.day, minimum: count) }
+            guard count >= 3, fields.day >= 1 else { return digits.text(fields.day, minimum: min(count, 10)) }
             // The day as a name ("1st", "1er"), in the locales that have such names: the name of the day itself, or
             // else the pattern for the plural category of the day as an ordinal number, or else for "other".
             let group = names.calendarCode << 8 | 48
@@ -470,7 +470,7 @@ public struct DatePatternFormatter: Sendable {
             guard let pattern = [names.name(group, index), names.name(group, 5)].compactMap({ $0 }).first(where: { !$0.isEmpty }) else { return number }
             return DatePattern.combine(glue: pattern, date: "", time: number)
         case UInt8(ascii: "D"):
-            return digits.text(fields.dayOfYear, minimum: count)
+            return digits.text(fields.dayOfYear, minimum: min(count, 10))
         case UInt8(ascii: "E"):
             return names.name(type: 1, .format, width(count), item: fields.weekday) ?? ""
         case UInt8(ascii: "e"), UInt8(ascii: "c"):
@@ -485,15 +485,15 @@ public struct DatePatternFormatter: Sendable {
             let year = Weeks(fields, effectiveWeekRule(fields)).yearOfWeek
             return self.year(year, count, digits)
         case UInt8(ascii: "w"):
-            return digits.text(Weeks(fields, effectiveWeekRule(fields)).weekOfYear, minimum: count)
+            return digits.text(Weeks(fields, effectiveWeekRule(fields)).weekOfYear, minimum: min(count, 10))
         case UInt8(ascii: "W"):
-            return digits.text(Weeks(fields, effectiveWeekRule(fields)).weekOfMonth, minimum: count)
+            return digits.text(Weeks(fields, effectiveWeekRule(fields)).weekOfMonth, minimum: min(count, 10))
         case UInt8(ascii: "F"):
-            return digits.text((fields.day - 1) / 7 + 1, minimum: count)
+            return digits.text((fields.day - 1) / 7 + 1, minimum: min(count, 10))
         case UInt8(ascii: "Q"), UInt8(ascii: "q"):
             // ICU4C: its index of the month / 3 (in the Hebrew calendar Elul is in quarter 5).
             let quarter = monthIndex(fields) / 3
-            if count <= 2 { return digits.text(quarter + 1, minimum: count) }
+            if count <= 2 { return digits.text(quarter + 1, minimum: min(count, 10)) }
             return names.name(type: 2, letter == UInt8(ascii: "Q") ? .format : .standalone, width(min(count, 5)), item: quarter) ?? ""
         case UInt8(ascii: "a"):
             return names.name(type: 4, .format, width(count > 5 ? 3 : count), item: fields.hour < 12 ? 0 : 1) ?? ""
@@ -522,23 +522,25 @@ public struct DatePatternFormatter: Sendable {
             }
             return name ?? text(of: UInt8(ascii: "a"), count, fields)
         case UInt8(ascii: "h"):
-            return digits.text(fields.hour % 12 == 0 ? 12 : fields.hour % 12, minimum: count)
+            return digits.text(fields.hour % 12 == 0 ? 12 : fields.hour % 12, minimum: min(count, 10))
         case UInt8(ascii: "H"):
-            return digits.text(fields.hour, minimum: count)
+            return digits.text(fields.hour, minimum: min(count, 10))
         case UInt8(ascii: "K"):
-            return digits.text(fields.hour % 12, minimum: count)
+            return digits.text(fields.hour % 12, minimum: min(count, 10))
         case UInt8(ascii: "k"):
-            return digits.text(fields.hour == 0 ? 24 : fields.hour, minimum: count)
+            return digits.text(fields.hour == 0 ? 24 : fields.hour, minimum: min(count, 10))
         case UInt8(ascii: "m"):
-            return digits.text(fields.minute, minimum: count)
+            return digits.text(fields.minute, minimum: min(count, 10))
         case UInt8(ascii: "s"):
-            return digits.text(fields.second, minimum: count)
+            return digits.text(fields.second, minimum: min(count, 10))
         case UInt8(ascii: "S"):
-            // The first digits of the fraction of the second, cut, not rounded.
+            // The first digits of the fraction of the second, cut, not rounded. As every number field of ICU4C's
+            // SimpleDateFormat, a number of at most 10 digits (its maxIntCount): the zeros after the milliseconds too
+            // (found 2026-11-25 by the date monkey with another seed: "AAAAAAAAAAAAAAA" has 10 digits, not 15).
             let three = digits.text(fields.millisecond, minimum: 3)
-            return count <= 3 ? String(three.prefix(count)) : three + digits.text(0, minimum: count - 3)
+            return count <= 3 ? String(three.prefix(count)) : three + digits.text(0, minimum: min(count - 3, 10))
         case UInt8(ascii: "A"):
-            return digits.text(((fields.hour * 60 + fields.minute) * 60 + fields.second) * 1000 + fields.millisecond, minimum: count)
+            return digits.text(((fields.hour * 60 + fields.minute) * 60 + fields.second) * 1000 + fields.millisecond, minimum: min(count, 10))
         default:
             return ""
         }
