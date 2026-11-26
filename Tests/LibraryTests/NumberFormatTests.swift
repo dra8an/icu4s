@@ -298,6 +298,17 @@ import TestSupport
         #expect(format("integer-width-trunc unit-width-full-name measure-unit/length-meter", "1", "en") == "0 meter")
     }
 
+    /// Found by the unit-usage monkey with another seed (2026-11-25): floor rounding to significant digits of a Double
+    /// just below a power of ten keeps its digits. ICU4C 80 gives "90" and "0.09 cm³" (it takes the magnitude of the
+    /// Double's approximate digits; an ICU4C bug, not copied, known-differences.md); these are its texts for the same
+    /// digits as a decimal string.
+    @Test func floorOfADoubleBelowAPowerOfTen() throws {
+        let twoDigits = try #require(numberFormatter(skeleton: "@@ rounding-mode-floor", locale: "en"))
+        #expect(twoDigits.format(99.99999999999999) == "99")
+        #expect(twoDigits.format(0.09999999999999999) == "0.099")
+        #expect(format("measure-unit/volume-cup-jp usage/default rounding-mode-floor", "0.001", "de-DE") == "0,099 cm³")
+    }
+
     /// Found by the unit monkey in every identifier (2026-11-25): pt-PT has its own power patterns with no gender, and
     /// ICU4C takes them for a feminine unit too, not pt's feminine ones. ICU4C 80's texts.
     @Test func powerOfAFeminineUnitInAChildLocale() {
