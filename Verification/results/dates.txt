@@ -28,6 +28,17 @@ compared: 36000 (locales: 10). The same: 36000. Different: 0
 == extreme points in time: ±infinity, ±1e300, ±9.3e18, ±9.2e15, ±8.64e15, ±1.8e14, ±1e12 seconds and 5e-324, every calendar, en ar ja (known: the Hebrew year limit and the Chinese astronomy before 180,000 years ago, known-differences.md) ==
 compared: 810 (the keys as numbers). Different: 72, in: chinese dangi hebrew
 
+== CLDR's datetime skeleton tests (/Users/draganm5studio/Projects/dra8an/cldr/common/testData/datetime/skeletons*.tsv; Verification/compare_cldr_skeletons.py) (known: kn in the other calendars) ==
+cases: 21182. icu4s = ICU4C: 21175. ICU4C = CLDR's pattern: 18812 (CLDR's generator and newer data). Not run: 0
+    icu4s ≠ ICU4C: ('kn', 'japanese', 'jjm', 'h:mm a', 'hh:mm a', 'h:mm a')
+    icu4s ≠ ICU4C: ('kn', 'buddhist', 'jjm', 'h:mm a', 'hh:mm a', 'h:mm a')
+    icu4s ≠ ICU4C: ('kn', 'coptic', 'jjjjm', 'h:mm aaaa', 'hh:mm aaaa', 'h:mm aaaa')
+    icu4s ≠ ICU4C: ('kn', 'ethiopic', 'hmszzzzz', 'h:mm:ss a zzzzz', 'hh:mm:ss a zzzzz', 'h:mm:ss a zzzzz')
+    icu4s ≠ ICU4C: ('kn', 'indian', 'hmszzzzz', 'h:mm:ss a zzzzz', 'hh:mm:ss a zzzzz', 'h:mm:ss a zzzzz')
+
+== CLDR's datetime.json: the cases with a skeleton (Verification/compare_cldr_datetime.py) ==
+cases with a skeleton: 240 (and 72 with lengths only, not run). icu4s = ICU4C: 240. ICU4C = CLDR's text: 179. Not run: 0
+
 == calendar monkey: every date field (G y-MM-dd r U l F D w W e c Y) of the 18 calendars at 3,000 random points from 1600 to 2400 (Verification/calendar_monkey_instants.py), en (known: r in ethiopic-amete-alem, ICU4C's bug, known-differences.md) ==
 compared: 54000 (locales: 1). The same: 51000. Different: 3000
     locales with a difference: 1. en 3000
