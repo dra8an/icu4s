@@ -43,7 +43,10 @@ int main(int argc, char **argv) {
                 std::string o, e;
                 s.toUTF8String(o);
                 for (char c : o) { if (c == '\t') e += "\\t"; else if (c == '\n') e += "\\n"; else e += c; }
-                printf("%zu\t%zu\t%s\n", r + 1, i + 1, e.c_str());
+                // fwrite, not %s: a text can hold U+0000 (the rule "a > \0;"), which %s would cut.
+                printf("%zu\t%zu\t", r + 1, i + 1);
+                fwrite(e.data(), 1, e.size(), stdout);
+                printf("\n");
             }
             delete t;
         }
@@ -67,7 +70,9 @@ int main(int argc, char **argv) {
             std::string o, e;
             s.toUTF8String(o);
             for (char c : o) { if (c == '\t') e += "\\t"; else if (c == '\n') e += "\\n"; else e += c; }
-            printf("%s\t%zu\t%s\n", id.c_str(), i + 1, e.c_str());
+            printf("%s\t%zu\t", id.c_str(), i + 1);
+            fwrite(e.data(), 1, e.size(), stdout);
+            printf("\n");
         }
         delete t;
     }

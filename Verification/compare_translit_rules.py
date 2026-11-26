@@ -1,6 +1,6 @@
 """Compares the rule monkey's outputs (icu4s-verify translit-rules and icu_translit rules): for each rule set, whether
 both refuse it, one does, or they give other texts; the known differences (known-differences.md, "Transliteration
-rules") are counted apart: a quantifier after a character above U+FFFF, an ante context that ends with one, Hex-Any
+rules") are counted apart: a quantifier after a character above U+FFFF, an ante context with one before the key or a set, Hex-Any
 after a surrogate pair, and a cursor before the replaced text ("@ |").
 
     python3 -I -B Verification/compare_translit_rules.py <ours> <icu4c> <rules> [--show N]
@@ -10,8 +10,49 @@ import re
 import sys
 
 # A character above U+FFFF (the monkey's U+1F600, in its three spellings) with a quantifier right after it.
-# The same character as the last of an ante context (right before "{"), which ICU4C never matches.
-EMOJI_BEFORE_KEY = re.compile(r"(\\x\{1F600\}|\\U0001F600|\U0001F600)\s*\{")
+# The same character in an ante context with only sets, segments' parentheses and items that may match nothing (with *
+# or ?) between it and "{": ICU4C's reverse match of a set or of the key stops on the character's leading surrogate and
+# then compares its trailing one, so the context never matches.
+EMOJI = re.compile(r"\\x\{1F600\}|\\U0001F600|\U0001F600")
+SKIPPABLE = re.compile(r"\s+|[()]|\\p\{\w+\}|(\\u[0-9A-Fa-f]{4}|'[^']*'|[^\s{}()\[\];'])[*?]")
+
+
+def without_sets(text):
+    """The text with its sets "[...]" (also nested) taken out."""
+    out, depth = [], 0
+    for c in text:
+        if c == "[":
+            depth += 1
+        elif c == "]" and depth > 0:
+            depth -= 1
+        elif depth == 0:
+            out.append(c)
+    return "".join(out)
+
+
+def emoji_in_ante_context(rules):
+    variables = {}
+    for rule in rules.split(";"):
+        # Variables written out, longest name first (their definitions in the order of the rules).
+        for name in sorted(variables, key=len, reverse=True):
+            rule = rule.replace(name, variables[name])
+        definition = re.match(r"\s*(\$\w+)\s*=(.*)", rule)
+        if definition:
+            variables[definition.group(1)] = definition.group(2)
+            continue
+        # The escapes first, whose braces are not the context's: the character itself, and a property as a set.
+        rule = re.sub(r"\\[pP]\{[^}]*\}", "[P]", EMOJI.sub("\U0001F600", rule))
+        left = re.split(r"[<>\u2190\u2192\u2194]", rule)[0]
+        if "{" not in left:
+            continue
+        ante = left[:left.index("{")]
+        for m in EMOJI.finditer(ante):
+            rest = without_sets(ante[m.end():])
+            if not SKIPPABLE.sub("", rest):
+                return True
+    return False
+
+
 QUANTIFIED_EMOJI = re.compile(r"(\\x\{1F600\}|\\U0001F600|\U0001F600)\s*[*+?]")
 
 
@@ -46,8 +87,8 @@ def main():
         # looser test hid a real difference on 2026-11-26 (a refused rule set with the character in a post context).
         if QUANTIFIED_EMOJI.search(rule):
             kind += " (known: a quantifier after a character above U+FFFF)"
-        elif EMOJI_BEFORE_KEY.search(rule):
-            kind += " (known: an ante context ending above U+FFFF)"
+        elif emoji_in_ante_context(rule):
+            kind += " (known: an ante context with a character above U+FFFF)"
         elif "Hex-Any" in rule:
             kind += " (known: Hex-Any after a surrogate pair)"
         elif "@" in rule:

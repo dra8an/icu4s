@@ -392,8 +392,11 @@ final class RuleParser: UnicodeSetSymbols {
         var left = RuleHalf(), right = RuleHalf()
         undefinedVariableName = ""
         var pos = try parseHalf(&left, start, limit)
+        // As ICU4C: the left half must end before the limit, so an operator that is the last character of the rules
+        // ("a >", "<", ":: Null ; >") is a missing operator too (found 2026-11-26 by the rule monkey, seeds 30, 33, 46).
+        guard pos < limit else { throw error("a rule without an operator") }
         pos -= 1
-        guard pos < limit, pos >= start, operators.contains(rule[pos]) else { throw error("a rule without an operator") }
+        guard pos >= start, operators.contains(rule[pos]) else { throw error("a rule without an operator") }
         var op = rule[pos]
         pos += 1
         if op == 0x3C && pos < limit && rule[pos] == 0x3E {

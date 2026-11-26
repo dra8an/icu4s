@@ -820,12 +820,23 @@ private func scriptNames() throws -> [(String, String)] {
         #expect(try rules("x { * a > y;").transliterate("xa b") == "xy b")
     }
 
-    /// An ante context that ends with a character above U+FFFF matches. ICU4C's never does: it compares the context's
-    /// last UTF-16 unit with the first unit of the character before the key (an ICU4C bug, not copied,
-    /// known-differences.md).
+    /// An operator that is the last character of the rules is a missing operator, as ICU4C's (found by the rule monkey,
+    /// seeds 30, 33, 46); with anything after it, also a ";" alone, the rule is good.
+    @Test func operatorAtTheEndOfTheRules() throws {
+        for text in ["a >", "<", ":: Null ; >", "a > b; :: ([abc]) >"] {
+            #expect(throws: (any Error).self) { _ = try rules(text) }
+        }
+        #expect(try rules("a > ;").transliterate("abc") == "bc")
+        #expect(try rules("a > b").transliterate("abc") == "bbc")
+    }
+
+    /// An ante context with a character above U+FFFF right before the key, or before a set, matches. ICU4C's never does:
+    /// after the key's start or a set it stands on the leading surrogate of that character and compares the pattern's
+    /// trailing one (an ICU4C bug, not copied, known-differences.md).
     @Test func anteContextEndingAboveTheBMP() throws {
         #expect(try rules("😀 { a > x;").transliterate("😀a") == "😀x")
         #expect(try rules("😀 b { a > x;").transliterate("😀ba") == "😀bx")
+        #expect(try rules("😀 [abc] { b > x;").transliterate("😀ab") == "😀ax")
     }
 }
 
