@@ -462,6 +462,18 @@ them and each part is checked against ICU4C's output.
   takes "y/M/d" for zh's numeric long date); date ranges (`ICU4XDateRangeTests`, the first tests of DateRangeFormatter;
   ICU4C's DateIntervalFormat texts where ICU4X differs, and hc=c12/c24 unknown to ICU4C 80); and the fixtures with
   "components" options as skeletons (40 texts, all ICU4C's; 18 also ICU4X's and tested).
+  The rest of the day (fallback of the run): every monkey once on all 1,000 identifiers, then the full verify with other
+  random seeds (`MONKEY_SEED`, seeds 2–7), new monkeys (calendars, transliteration rules, number patterns) and CLDR's own
+  test data (transforms 280,352 cases, decimals 8,925, datetime skeletons 21,182, display names 3,433, datetime.json 240;
+  in the verify script when a CLDR checkout is next to the project). Fixes found by them: a Hebrew calendar bug of the
+  swift-foundation engine (106 of 20,000 years a day late; a patch for swift-foundation in the Docs bug folder), a trap
+  in the transliteration rule parser, MessageFormat date skeletons in the pattern generator's calendar (calendar/default
+  of ICU4C's data), ars's units region, shn's sentence titlecasing, pt-PT power genders, rule numbers' rounding and
+  digits, the plural form before integer-width, percent before per mille in a pattern, \pL in rules, the runaway guard in
+  UTF-16 units. ICU4C bugs found and not copied (Jira drafts #18–23 in Docs): the bogus-locale crash, mixed units beyond
+  64 bits, canonically equivalent strings in vi and lt collation, the Amete Alem related year, negative Persian/Islamic
+  leap years, Adar II as month 14, the quantifier on a trailing surrogate. Crash hunts (3,000 random identifiers through
+  19 formatters; intervals at extreme instants): no trap.
 - 2026-11-24. Decision 183: `format(_: Int)` and `format(_: Double)` on the 7 small formatters (emitted into the app;
   NaN and the infinities as ICU4C writes them, compared in all identifiers). Fixed on the way: "today" for NaN with
   `.auto` in RelativeTimeFormatter, and the plural form of NaN and ∞ ("other"). The overview pages and the README use
