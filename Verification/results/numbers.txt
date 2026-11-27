@@ -28,7 +28,7 @@ compared: 160000 (locales: 5). The same: 160000. Different: 0
 == rule number monkey: 14 systems × 2,000 random numbers (Verification/rule_number_monkey_numbers.py), en ja zh-Hant ==
 compared: 67158 (locales: 3). The same: 67158. Different: 0
 
-== range monkey: the first 120 skeletons of the number monkey × 4 collapses × 4 identity fallbacks × 60 random pairs (Verification/range_monkey_pairs.py), en de ar hi ja fr (known: 384 lines of ICU4C's approximate digits of a scaled double, known-differences.md) ==
+== range monkey: the first 120 skeletons of the number monkey × 4 collapses × 4 identity fallbacks × 60 random pairs (Verification/range_monkey_pairs.py), en de ar hi ja fr (known: 288 lines of ICU4C's approximate digits of a scaled double; with other seeds, rounding-mode-unnecessary on a Double both ways, known-differences.md) ==
 compared: 691200 (locales: 6). The same: 690912. Different: 288
     locales with a difference: 6. ar 48, de 48, en 48, fr 48, hi 48, ja 48
     by style: all 72, auto 72, none 72, unit 72

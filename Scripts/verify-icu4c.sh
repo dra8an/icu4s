@@ -79,6 +79,8 @@ verify_tool() {
     return 0
 }
 VERIFY=verify_tool
+# The tool's path, for the scripts that run it themselves (a shell function is not a program for them).
+VERIFY_BIN=.build/release/icu4s-verify
 # An oracle: built when it is not there or its source is newer. $2: the libraries of ICU4C that it needs.
 oracle() {
     local source=Verification/oracle/$1
@@ -162,10 +164,10 @@ echo
 CLDR_CHECKOUT=${CLDR_CHECKOUT:-$HOME/Projects/dra8an/cldr}
 if [ -d "$CLDR_CHECKOUT/common/testData/datetime" ]; then
     echo "== CLDR's datetime skeleton tests ($CLDR_CHECKOUT/common/testData/datetime/skeletons*.tsv; Verification/compare_cldr_skeletons.py) (known: kn in the other calendars) =="
-    python3 -I -B Verification/compare_cldr_skeletons.py "$CLDR_CHECKOUT" $VERIFY $ICU/lib $W/icu_skeletons $W | head -6 | cut -c1-300
+    python3 -I -B Verification/compare_cldr_skeletons.py "$CLDR_CHECKOUT" $VERIFY_BIN $ICU/lib $W/icu_skeletons $W | head -6 | cut -c1-300
     echo
     echo "== CLDR's datetime.json: the cases with a skeleton (Verification/compare_cldr_datetime.py) =="
-    python3 -I -B Verification/compare_cldr_datetime.py "$CLDR_CHECKOUT" $VERIFY $ICU/lib $W $W | head -6 | cut -c1-300
+    python3 -I -B Verification/compare_cldr_datetime.py "$CLDR_CHECKOUT" $VERIFY_BIN $ICU/lib $W $W | head -6 | cut -c1-300
     echo
 fi
 echo "== calendar monkey: every date field (G y-MM-dd r U l F D w W e c Y) of the 18 calendars at 3,000 random points from 1600 to 2400 (Verification/calendar_monkey_instants.py), en (known: r in ethiopic-amete-alem, ICU4C's bug, known-differences.md) =="
@@ -538,7 +540,7 @@ echo
 CLDR_CHECKOUT=${CLDR_CHECKOUT:-$HOME/Projects/dra8an/cldr}
 if [ -d "$CLDR_CHECKOUT/common/testData/decimal" ]; then
     echo "== CLDR's decimal formatting tests ($CLDR_CHECKOUT/common/testData/decimal; Verification/compare_cldr_decimals.py) =="
-    python3 -I -B Verification/compare_cldr_decimals.py "$CLDR_CHECKOUT" $VERIFY $ICU/lib $W/icu_numbers $W | head -6 | cut -c1-300
+    python3 -I -B Verification/compare_cldr_decimals.py "$CLDR_CHECKOUT" $VERIFY_BIN $ICU/lib $W/icu_numbers $W | head -6 | cut -c1-300
     echo
 fi
 echo "== number pattern monkey: 2,000 random DecimalFormat patterns (Verification/number_pattern_monkey.py) × $(wc -l < Verification/number-pattern-monkey-numbers.txt | tr -d ' ') numbers, en de ar hi fr: NumberOptionsFormatter(pattern:) and ICU4C's DecimalFormat =="
@@ -739,7 +741,7 @@ python3 -I -B Verification/compare_lines.py $W/lnames-swift.txt $W/lnames-icu.tx
 CLDR_CHECKOUT=${CLDR_CHECKOUT:-$HOME/Projects/dra8an/cldr}
 if [ -f "$CLDR_CHECKOUT/common/testData/localeIdentifiers/localeDisplayName.txt" ]; then
     echo "== CLDR's locale display name tests ($CLDR_CHECKOUT/common/testData/localeIdentifiers/localeDisplayName.txt; Verification/compare_cldr_display_names.py) (known: dialect names with a script and a region, D50b, where icu4s follows CLDR) =="
-    python3 -I -B Verification/compare_cldr_display_names.py "$CLDR_CHECKOUT" $VERIFY $ICU/lib $W/icu_locale_names $W | head -3 | cut -c1-300
+    python3 -I -B Verification/compare_cldr_display_names.py "$CLDR_CHECKOUT" $VERIFY_BIN $ICU/lib $W/icu_locale_names $W | head -3 | cut -c1-300
     echo
 fi
 echo "== name monkey: $(wc -l < Verification/name-monkey-items.txt | tr -d ' ') random identifiers (Verification/name_monkey_items.py: deprecated and unknown codes, numeric regions, variants, -u-, -t-, -x-), 8 settings, 17 display locales (shn: its separator ends a sentence) (known: dialect names with a script and a region, D50b) =="
@@ -1147,7 +1149,7 @@ CLDR_CHECKOUT=${CLDR_CHECKOUT:-$HOME/Projects/dra8an/cldr}
 if [ -d "$CLDR_CHECKOUT/common/testData/transforms" ]; then
     echo "== CLDR's transform tests ($CLDR_CHECKOUT/common/testData/transforms; Verification/cldr_transform_cases.py, compare_cldr_transforms.py) =="
     python3 -I -B Verification/cldr_transform_cases.py "$CLDR_CHECKOUT" $W/translit-ids.txt > $W/cldr-transform-cases.tsv 2> /dev/null
-    python3 -I -B Verification/compare_cldr_transforms.py $W/cldr-transform-cases.tsv $VERIFY $ICU/lib $W/icu_translit $W | head -6 | cut -c1-300
+    python3 -I -B Verification/compare_cldr_transforms.py $W/cldr-transform-cases.tsv $VERIFY_BIN $ICU/lib $W/icu_translit $W | head -6 | cut -c1-300
     echo
 fi
 echo "== translit rule monkey: 3,000 random rule sets (Verification/translit_rule_monkey.py) on $(grep -cv '^#' Verification/translit-rule-monkey-texts.txt) texts: Transliterator(rules:) and ICU4C's createFromRules (known: a quantifier after a character above U+FFFF, an ante context with one before the key or a set, Hex-Any after a surrogate pair, a cursor before the replaced text) =="
