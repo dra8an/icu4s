@@ -484,6 +484,16 @@ them and each part is checked against ICU4C's output.
   digits of a double just below a power of ten (99.99999999999999 → 90); an ante context with a character above U+FFFF
   before the key or a set never matches. The translit oracle prints U+0000. Day-3 cycle: tests, verify, benchmarks all
   as before.
+  2026-11-26 day to 2026-11-27 morning: single components on many seeds (numbers, dates, converters, zones and names,
+  the fast ones), eight more input generators take MONKEY_SEED, then the full verify with seeds 21–33. Fixes: number
+  ranges (a hidden currency is not a unit to collapse; ends compare as ICU4C's DecimalQuantity ==, with the digits each
+  must show); spoof's bidi skeleton (a line of one parity is one run); a trap in date intervals (hour letters apart,
+  "kaCC"). The verify script now records every bad exit of icu4s-verify (work/verify/crashes.txt) and fails: the
+  interval trap had cut the dates component short in 13 earlier runs, which were run again (no new difference); a
+  regression of that wrapper (the CLDR comparisons ran nothing) was fixed the same night. ICU4C bugs not copied (Jira
+  drafts #27–29): UNNECESSARY rounding of the double 4418.6; an FSI's direction read past its paragraph; the quantifier
+  on a trailing surrogate (its draft). Decided alone: ICU4C's Double heuristic under UNNECESSARY not copied. Day-4
+  cycle: tests (972 + 195 + 29), verify, benchmarks all as before.
 - 2026-11-24. Decision 183: `format(_: Int)` and `format(_: Double)` on the 7 small formatters (emitted into the app;
   NaN and the infinities as ICU4C writes them, compared in all identifiers). Fixed on the way: "today" for NaN with
   `.auto` in RelativeTimeFormatter, and the plural form of NaN and ∞ ("other"). The overview pages and the README use
