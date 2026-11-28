@@ -9,7 +9,8 @@ import collections
 import re
 import sys
 
-# A character above U+FFFF (the monkey's U+1F600, in its three spellings) with a quantifier right after it.
+# A character above U+FFFF (the monkey's U+1F600, in its three spellings) with a quantifier right after it (a context
+# mark between them does not change what ICU4C quantifies: the last code unit).
 # The same character in an ante context with only sets, segments' parentheses, quantifiers and items or groups that may
 # match nothing (with * or ?) between it and "{" (with the character optional, ICU4C can match where the library does
 # not): ICU4C's reverse match of a set or of the key stops on the character's leading surrogate and
@@ -54,7 +55,7 @@ def emoji_in_ante_context(rules):
     return False
 
 
-QUANTIFIED_EMOJI = re.compile(r"(\\x\{1F600\}|\\U0001F600|\U0001F600)\s*[*+?]")
+QUANTIFIED_EMOJI = re.compile(r"(\\x\{1F600\}|\\U0001F600|\U0001F600)[\s{}]*[*+?]")
 
 
 def load(path):
