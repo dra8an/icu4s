@@ -38,7 +38,7 @@ The user: "Lets go through last night work and check your decisions and open que
     pattern; rule numbers round half-even on decimal digits;
   - spoof: in a bidi skeleton a line of one parity is one run, so a mark keeps its base;
   - data: ars's units region; shn's capitals at each sentence; pt-PT power genders.
-- **12 more ICU4C bugs found, not copied** (decided alone, in known-differences.md), with Jira drafts #18–29 in
+- **13 more ICU4C bugs found, not copied** (decided alone, in known-differences.md), with Jira drafts #18–30 in
   `~/Projects/dra8an/Docs/ICU4C-bugs/`, each reproduced with ICU4C's public API:
   - medium or high: the bogus-locale crash of NumberFormatter (#18, high); floor rounding to significant digits of a
     double just below a power of ten (99.99999999999999 → 90; #25, medium);
@@ -46,7 +46,8 @@ The user: "Lets go through last night work and check your decisions and open que
     Alem related year (#21); negative Persian/Islamic leap years (#22); Adar II as month 14 (#23); Hex-Any skipping the
     escape after a surrogate pair (#24); an ante context with a character above U+FFFF before the key or a set that
     never matches (#26); an UNNECESSARY rounding error for the double 4418.6 (#27); an FSI's direction read past its
-    paragraph (#28); a quantifier on a trailing surrogate (#29).
+    paragraph (#28); a quantifier on a trailing surrogate (#29); numeric ucol_strcoll disagreeing with the sort
+    keys after an equal prefix (#30).
 - **Decided alone, to review:** ICU4C's heuristic for Doubles under `rounding-mode-unnecessary` (digits past the 15th
   taken as noise) is not copied; the rest in the decided-alone list below.
 - **Coverage:** the full verify with 20 random seeds (2–20 and the default); single components and monkeys on up to
@@ -324,6 +325,7 @@ The user: "Lets go through last night work and check your decisions and open que
 | 11-27 15:25 | Full verify with `MONKEY_SEED=43` | 49 min, exit 0, no crash, every results file complete. Only known classes (ranges 768 scale, 576 unnecessary; bidi 71 auto paragraphs, 5 brackets; the usual others). Files restored | (this) |
 | 11-27 16:15 | Full verify with `MONKEY_SEED=44` | 49 min, exit 0, no crash, every results file complete. Only known classes (ranges 864 scale, 576 unnecessary; bidi 76 auto paragraphs, 6 brackets; the usual others). Files restored | (this) |
 | 11-27 17:05 | Full verify with `MONKEY_SEED=45` | 49 min, exit 0, no crash, every results file complete. Only known classes (ranges 672 scale; bidi 71 auto paragraphs, 13 brackets; the usual others). Files restored | (this) |
+| 11-27 18:00 | Full verify with `MONKEY_SEED=46`: **an ICU4C collation bug, not copied** | 49 min, exit 0, no crash, every section run. New: one string of the collation monkey in 44 locales with the option numeric: ICU4C's ucol_strcoll of "٦१x" (Arabic-Indic 6, Devanagari 1) and "٦S" is -1 in tailored locales (ar, da, ja, ...) while its own sort keys say 1 (root, en: 1 both ways); icu4s's comparison and keys say 1. Reproduced with the public API; cause: after the equal prefix, `CollationData::isDigit` asks the tailoring's CE32 (a fallback, not DIGIT_TAG), so ICU4C does not back up into the number. Test `numericDigitsOfTwoScriptsAfterAnEqualPrefix`; known-differences.md, Docs/ICU4C-bugs/collation file + README row, Jira draft #30. Else only known classes (ranges 672 scale, 480 unnecessary; bidi 78 auto paragraphs, 1 bracket). Files restored | (this) |
 | 11-25 | Zone offset monkey: **all the same** | All 639 zones at 2,000 random instants from 1850 to 2100 (offset, 1,278,000 lines) and 2,000 from 1600–1850 and 2100–2400 (offset and long name, 1,278,000 lines): 0 differences | (this) |
 | 11-25 | Interval monkey in the 15 other calendars: **only known differences** | 500 skeletons × 11 pairs × 15 calendars × every 25th identifier (220,000 lines, once; it ran in the Gregorian calendar before): the differences only in ku-TM (decision 93) | (this) |
 | 11-25 | Full `swift test` + full `Scripts/verify-icu4c.sh` after the day's fixes | swift test: 1,177 tests pass (961 + 187 + 29). verify: every component as committed, with the new checks' results (calendar monkey: only the Amete Alem related year; day periods: only the known; the name monkey with shn: only D50b's dialect names). The run took 44 minutes (11:00–11:44), more than CLAUDE.md's ~10: the monkeys added since. `formatters-icu4c.txt` came out in another order with the same lines: the committed one kept | (this) |

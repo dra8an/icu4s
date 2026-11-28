@@ -479,6 +479,19 @@ private func keyOrder(_ a: [UInt8], _ b: [UInt8]) -> Collator.Order {
         }
     }
 
+    /// With numeric collation, a comparison agrees with the sort keys also where digits of two scripts follow an equal
+    /// prefix: "٦१x" (Arabic-Indic 6, Devanagari 1) after "٦S" in ar, da and ja, as their keys say. ICU4C's
+    /// ucol_strcoll there says before (it does not back up into the number: an ICU4C bug, not copied,
+    /// known-differences.md; found 2026-11-27 by the collation monkey with MONKEY_SEED=46).
+    @Test func numericDigitsOfTwoScriptsAfterAnEqualPrefix() {
+        let a = "\u{666}\u{967}x", b = "\u{666}S"
+        for locale in ["ar", "da", "ja", "und"] {
+            let collator = full.collationTables.collator(Collator.Options(numeric: true), inLocaleIdentifier: locale)
+            #expect(collator.compare(a, b) == .descending, "\(locale)")
+            #expect(!collator.sortKey(a).lexicographicallyPrecedes(collator.sortKey(b)), "\(locale)")
+        }
+    }
+
     /// In every locale at identical strength, canonically equivalent strings compare equal (the cases without a lone
     /// surrogate: 2 of 4).
     @Test func TestColItrInfiniteLoop22511() throws {

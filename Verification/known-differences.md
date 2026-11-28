@@ -164,6 +164,10 @@ The comparison with ICU4C's ubidi (`Scripts/verify-icu4c.sh bidi`, 60,000 lines)
 
 Not differences: ICU4C's ubidi_getLevels gives the paragraph level for every character when all the levels of the text have the same parity (it sets the direction to LTR or RTL), and a line object does it too; the order is the same. The comparison applies that to both sides (`Verification/compare_bidi.py`).
 
+## Collation: numeric comparison after an equal prefix (found 2026-11-27)
+
+The collation monkey with `MONKEY_SEED=46` (1 string in 44 locales, the option numeric): "٦१x" (Arabic-Indic 6, Devanagari 1) against "٦S". ICU4C's ucol_strcoll says before in tailored locales (ar, da, ja, ...) although its own sort keys say after (root and en: after both ways). After the equal prefix U+0666 it backs up into a number only when the next character is a digit by `CollationData::isDigit`, which asks the tailoring's CE32: for an untailored digit that is a fallback, not DIGIT_TAG, so the comparison starts again inside the number. The library's comparison agrees with the sort keys. An ICU4C bug, not copied (`~/Projects/dra8an/Docs/ICU4C-bugs/collation/Numeric-strcoll-disagrees-with-sort-keys-after-an-equal-prefix.md`, Jira draft #30).
+
 ## Collation: the option keywords of an identifier (decision 164)
 
 `Collator(locale:)` reads `-u-ks-`, `-u-ka-`, `-u-kv-`, `-u-kf-`, `-u-kc-`, `-u-kn-`, `-u-kb-` and ICU4C's legacy `@colStrength=...` forms, as ICU4C does (the comparison: 30 identifiers with keywords, 14,640 lines, the same). Where icu4s differs by design: a value that ICU4C refuses (`-u-ks-bogus`, `-u-kv-digit`) and the deprecated `@colHiraganaQuaternary=...` and `@variableTop=...` make ICU4C's `ucol_open` fail; icu4s has no failure there and ignores them. `-u-kr-` (script reordering) is read by ICU4C and not built in icu4s (decision 129), so it is ignored. `-u-kk-` (normalization check) is ignored: icu4s always normalizes, which gives the same order.
