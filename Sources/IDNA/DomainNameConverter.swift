@@ -48,6 +48,25 @@ public struct DomainNameErrors: OptionSet, Sendable, Hashable {
 
 /// The result of an IDNA conversion: the text, the errors, and whether transitional processing would give another text
 /// (ICU4C's IDNAInfo).
+/// The code points of valid UTF-16 (a pair is one code point), for the quick check of NFC without an array.
+struct UTF16CodePoints: Sequence, IteratorProtocol {
+    let units: ArraySlice<UInt16>
+    var at: Int
+
+    init(units: ArraySlice<UInt16>) { (self.units, at) = (units, units.startIndex) }
+
+    mutating func next() -> UInt32? {
+        guard at < units.endIndex else { return nil }
+        var c = UInt32(units[at])
+        at += 1
+        if c & 0xFC00 == 0xD800, at < units.endIndex, units[at] & 0xFC00 == 0xDC00 {
+            c = 0x10000 + ((c - 0xD800) << 10) + UInt32(units[at] - 0xDC00)
+            at += 1
+        }
+        return c
+    }
+}
+
 public struct DomainNameResult: Sendable, Hashable {
     /// The converted name; with errors, the text that ICU4C gives too.
     public let text: String
@@ -152,6 +171,22 @@ public struct DomainNameConverter: Sendable {
         // ASCII: the mapping lowercases A to Z and keeps the rest (IDNATests checks it against the data), and ASCII is in
         // NFC (S2, 2026-11-28: the "xn--" labels of toUnicode went through the trie and the quick check).
         if !units.contains(where: { $0 >= 0x80 }) { return units.map { $0 >= 0x41 && $0 <= 0x5A ? $0 + 0x20 : $0 } }
+        // Code points that the mapping keeps (no lone surrogate, which becomes U+FFFD), in NFC by the quick check, as most
+        // labels: the units as they are, with no array of code points and no new UTF-16 (S2, 2026-11-29). Else the
+        // mapping below.
+        var keeps = true
+        var k = units.startIndex
+        while k < units.endIndex {
+            var c = UInt32(units[k])
+            k += 1
+            if c & 0xF800 == 0xD800 {
+                guard c & 0x400 == 0, k < units.endIndex, units[k] & 0xFC00 == 0xDC00 else { keeps = false; break }
+                c = 0x10000 + ((c - 0xD800) << 10) + UInt32(units[k] - 0xDC00)
+                k += 1
+            }
+            if data.mapping.value(c) & 1 != 0 { keeps = false; break }
+        }
+        if keeps, nfc.checkScalars(UTF16CodePoints(units: units), stopAtMaybe: true) == .yes { return Array(units) }
         // The code points, then the String in one pass (S2: appending to a UnicodeScalarView one at a time is slow).
         var mapped: [UInt32] = []
         mapped.reserveCapacity(units.count)
@@ -219,6 +254,18 @@ public struct DomainNameConverter: Sendable {
     /// One function for both kinds of units (S2, 2026-11-24).
     func asciiPath<Unit: FixedWidthInteger>(_ src: UnsafeBufferPointer<Unit>, _ dest: inout [Unit], _ info: inout Info, _ isLabel: Bool,
                                             _ toASCII: Bool, _ labelStart: inout Int, _ i: inout Int) -> Bool {
+        // What the path maps is always the units it went over with A to Z lowercased (asciiData 1 is A to Z): written
+        // in one go when it stops.
+        let start = i
+        let reachedEnd = asciiScan(src, &info, isLabel, toASCII, &labelStart, &i)
+        dest.append(contentsOf: src[start..<i].lazy.map { $0 >= 0x41 && $0 <= 0x5A ? $0 + 0x20 : $0 })
+        return reachedEnd
+    }
+
+    /// The checks of the ASCII fast path from `i` on, with no output: true when it reached the end of `src`; else `i`
+    /// stops where the Unicode path must go on.
+    func asciiScan<Unit: FixedWidthInteger>(_ src: UnsafeBufferPointer<Unit>, _ info: inout Info, _ isLabel: Bool,
+                                            _ toASCII: Bool, _ labelStart: inout Int, _ i: inout Int) -> Bool {
         let disallowNonLDHDot = options.contains(.useSTD3Rules)
         while true {
             if i == src.count {
@@ -233,11 +280,9 @@ public struct DomainNameConverter: Sendable {
             if c > 0x7F { return false }
             let cData = DomainNameConverter.asciiData[Int(c)]
             if cData > 0 {
-                dest.append(c + 0x20)
             } else if cData < 0 && disallowNonLDHDot {
                 return false
             } else {
-                dest.append(c)
                 if c == 0x2D {
                     if i == labelStart + 3 && src[i - 1] == 0x2D {
                         i += 1
@@ -266,17 +311,27 @@ public struct DomainNameConverter: Sendable {
         // below from the start.
         if !text.isEmpty, let fast = text.utf8.withContiguousStorageIfAvailable({ bytes -> DomainNameResult? in
             guard !bytes.contains(where: { $0 >= 0x80 }) else { return nil }   // before anything is allocated
-            var info = Info(), dest: [UInt8] = [], labelStart = 0, i = 0
-            dest.reserveCapacity(bytes.count)
-            if asciiPath(bytes, &dest, &info, isLabel, toASCII, &labelStart, &i) {
-                return DomainNameResult(text: String(decoding: dest, as: UTF8.self), errors: DomainNameErrors(rawValue: info.errors),
-                                        isTransitionalDifferent: info.isTransDiff)
+            var info = Info(), labelStart = 0, i = 0
+            if asciiScan(bytes, &info, isLabel, toASCII, &labelStart, &i) {
+                // The text with A to Z lowercased, written into the String itself: no array (S2, 2026-11-29: the array
+                // and the String were 2 of the allocations that were a third of toASCII); a text with no capital is
+                // the result as it is.
+                let errors = DomainNameErrors(rawValue: info.errors)
+                guard bytes.contains(where: { $0 >= 0x41 && $0 <= 0x5A }) else {
+                    return DomainNameResult(text: text, errors: errors, isTransitionalDifferent: info.isTransDiff)
+                }
+                let lowered = String(unsafeUninitializedCapacity: bytes.count) { buffer in
+                    for k in 0..<bytes.count { let b = bytes[k]; buffer[k] = b >= 0x41 && b <= 0x5A ? b + 0x20 : b }
+                    return bytes.count
+                }
+                return DomainNameResult(text: lowered, errors: errors, isTransitionalDifferent: info.isTransDiff)
             }
             // An ASCII text that the ASCII path stopped in (an "xn--" label): its UTF-16 units are its bytes, at the same
             // places, so the Unicode path goes on from there (S2, 2026-11-28: the ASCII path ran again on UTF-16).
             let src = bytes.map(UInt16.init)
-            var dest16 = dest.map(UInt16.init)
+            var dest16: [UInt16] = []
             dest16.reserveCapacity(src.count)
+            dest16.append(contentsOf: src[..<i].lazy.map { $0 >= 0x41 && $0 <= 0x5A ? $0 + 0x20 : $0 })
             return finish(src, &dest16, &info, labelStart, i, isLabel, toASCII)
         }), let fast { return fast }
         let src = utf16Units(of: text)
@@ -430,11 +485,10 @@ public struct DomainNameConverter: Sendable {
                     if destLabelLength > 63 { info.labelErrors |= DomainNameErrors.labelTooLong.rawValue }
                     return destLabelLength
                 } else if oredChars >= 0x80 {
-                    guard let encoded = Punycode.encode(label) else {
+                    guard let punycode = Punycode.encode(label, prefix: [0x78, 0x6E, 0x2D, 0x2D]) else {
                         info.labelErrors |= DomainNameErrors.labelTooLong.rawValue
                         return destLabelLength
                     }
-                    let punycode: [UInt16] = [0x78, 0x6E, 0x2D, 0x2D] + encoded
                     if punycode.count > 63 { info.labelErrors |= DomainNameErrors.labelTooLong.rawValue }
                     return replace(punycode)
                 } else if label.count > 63 {
@@ -673,63 +727,69 @@ enum Punycode {
     }
 
     /// nil for an error (ICU4C's U_INPUT_TOO_LONG_ERROR, U_INVALID_CHAR_FOUND, U_INTERNAL_PROGRAM_ERROR).
-    static func encode(_ src: [UInt16]) -> [UInt16]? {
+    /// `prefix` is written before the Punycode ("xn--"), into the same array (S2, 2026-11-29: the prefix was joined to
+    /// the result in a second array).
+    static func encode(_ src: [UInt16], prefix: [UInt16] = []) -> [UInt16]? {
         guard src.count <= 1000 else { return nil }
-        var codePoints: [Int] = []
-        var dest: [UInt16] = []
-        // Reserved (S2, 2026-11-24): a label's code points, and its Punycode (about twice the units of a label).
-        codePoints.reserveCapacity(src.count)
-        dest.reserveCapacity(2 * src.count + 1)
-        var j = 0
-        while j < src.count {
-            let c = src[j]
-            if c < 0x80 {
-                codePoints.append(0)
-                dest.append(c)
-            } else if c & 0xF800 != 0xD800 {
-                codePoints.append(Int(c))
-            } else if c & 0x400 == 0, j + 1 < src.count, src[j + 1] & 0xFC00 == 0xDC00 {
-                codePoints.append(0x10000 + ((Int(c) - 0xD800) << 10) + (Int(src[j + 1]) - 0xDC00))
-                j += 1
-            } else {
-                return nil
-            }
-            j += 1
-        }
-        let basicLength = dest.count
-        if basicLength > 0 { dest.append(0x2D) }
-        var n = initialN, delta = 0, bias = initialBias
-        var handled = basicLength
-        while handled < codePoints.count {
-            var m = 0x7FFFFFFF
-            for q in codePoints where n <= q && q < m { m = q }
-            if m - n > (0x7FFFFFFF - handled - delta) / (handled + 1) { return nil }
-            delta += (m - n) * (handled + 1)
-            n = m
-            for q0 in codePoints {
-                if q0 < n {
-                    delta += 1
-                } else if q0 == n {
-                    var q = delta
-                    var k = base
-                    while true {
-                        var t = k - bias
-                        if t < tMin { t = tMin } else if k >= bias + tMax { t = tMax }
-                        if q < t { break }
-                        dest.append(digitToBasic(t + (q - t) % (base - t)))
-                        q = (q - t) / (base - t)
-                        k += base
-                    }
-                    dest.append(digitToBasic(q))
-                    bias = adaptBias(delta, handled + 1, handled == basicLength)
-                    delta = 0
-                    handled += 1
+        // The label's code points in temporary memory (S2, 2026-11-29: an array of them was made for each label).
+        return withUnsafeTemporaryAllocation(of: Int.self, capacity: max(1, src.count)) { codePoints -> [UInt16]? in
+            var count = 0
+            var dest: [UInt16] = prefix
+            // Reserved (S2, 2026-11-24): its Punycode (about twice the units of a label).
+            dest.reserveCapacity(prefix.count + 2 * src.count + 1)
+            var j = 0
+            while j < src.count {
+                let c = src[j]
+                if c < 0x80 {
+                    codePoints[count] = 0
+                    dest.append(c)
+                } else if c & 0xF800 != 0xD800 {
+                    codePoints[count] = Int(c)
+                } else if c & 0x400 == 0, j + 1 < src.count, src[j + 1] & 0xFC00 == 0xDC00 {
+                    codePoints[count] = 0x10000 + ((Int(c) - 0xD800) << 10) + (Int(src[j + 1]) - 0xDC00)
+                    j += 1
+                } else {
+                    return nil
                 }
+                count += 1
+                j += 1
             }
-            delta += 1
-            n += 1
+            let all = UnsafeBufferPointer(rebasing: codePoints[..<count])
+            let basicLength = dest.count - prefix.count
+            if basicLength > 0 { dest.append(0x2D) }
+            var n = initialN, delta = 0, bias = initialBias
+            var handled = basicLength
+            while handled < count {
+                var m = 0x7FFFFFFF
+                for q in all where n <= q && q < m { m = q }
+                if m - n > (0x7FFFFFFF - handled - delta) / (handled + 1) { return nil }
+                delta += (m - n) * (handled + 1)
+                n = m
+                for q0 in all {
+                    if q0 < n {
+                        delta += 1
+                    } else if q0 == n {
+                        var q = delta
+                        var k = base
+                        while true {
+                            var t = k - bias
+                            if t < tMin { t = tMin } else if k >= bias + tMax { t = tMax }
+                            if q < t { break }
+                            dest.append(digitToBasic(t + (q - t) % (base - t)))
+                            q = (q - t) / (base - t)
+                            k += base
+                        }
+                        dest.append(digitToBasic(q))
+                        bias = adaptBias(delta, handled + 1, handled == basicLength)
+                        delta = 0
+                        handled += 1
+                    }
+                }
+                delta += 1
+                n += 1
+            }
+            return dest
         }
-        return dest
     }
 
     /// nil for an error.
