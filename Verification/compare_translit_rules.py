@@ -16,7 +16,8 @@ import sys
 # not): ICU4C's reverse match of a set or of the key stops on the character's leading surrogate and
 # then compares its trailing one, so the context never matches.
 EMOJI = re.compile(r"\\x\{1F600\}|\\U0001F600|\U0001F600")
-SKIPPABLE = re.compile(r"\([^()]*\)[*?]|\s+|[()]|[*+?]|\\p\{\w+\}|(\\u[0-9A-Fa-f]{4}|'[^']*'|[^\s{}()\[\];'])[*?]")
+# An escaped character with a quantifier ("\\'?") may match nothing too (2026-11-29, seed 90).
+SKIPPABLE = re.compile(r"\([^()]*\)[*?]|\s+|[()]|[*+?]|\\p\{\w+\}|(\\u[0-9A-Fa-f]{4}|\\[^u\s]|'[^']*'|[^\s{}()\[\];'])[*?]")
 
 
 def top_level_index(text, characters):
