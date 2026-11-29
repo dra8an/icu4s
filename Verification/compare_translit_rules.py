@@ -20,15 +20,22 @@ SKIPPABLE = re.compile(r"\([^()]*\)[*?]|\s+|[()]|[*+?]|\\p\{\w+\}|(\\u[0-9A-Fa-f
 
 
 def without_sets(text):
-    """The text with its sets "[...]" (also nested) taken out."""
-    out, depth = [], 0
+    """The text with its sets "[...]" (also nested) and "." (any character, a set too; not quoted or escaped) taken
+    out (2026-11-28, seed 77: `.* 😀 . { . > ŉ;` is the ante context class with the set "." after the character)."""
+    out, depth, quoted, previous = [], 0, False, ""
     for c in text:
-        if c == "[":
+        if c == "'" and depth == 0:
+            quoted = not quoted
+            out.append(c)
+        elif quoted:
+            out.append(c)
+        elif c == "[":
             depth += 1
         elif c == "]" and depth > 0:
             depth -= 1
-        elif depth == 0:
+        elif depth == 0 and not (c == "." and previous != "\\"):
             out.append(c)
+        previous = c
     return "".join(out)
 
 
