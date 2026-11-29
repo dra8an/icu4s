@@ -118,7 +118,26 @@ struct ZoneNames: Sendable {
     func exemplarCity(of zone: String) -> String? {
         if let city = text(1, zone) { return city }
         guard zone.contains("/"), !zone.hasPrefix("Etc/"), !zone.hasPrefix("SystemV/") else { return nil }
-        return zone.split(separator: "/").last.map { $0.split(separator: "_").joined(separator: " ") }
+        // The last part between "/" that is not empty, its "_" as spaces (runs of them as one, none at the ends), as a
+        // split on "/", then on "_", joined with " " gave; on the bytes (S2, 2026-11-28: the splits made arrays).
+        let bytes = Array(zone.utf8)
+        var end = bytes.count
+        while end > 0, bytes[end - 1] == 0x2F { end -= 1 }
+        guard end > 0 else { return nil }
+        var start = end
+        while start > 0, bytes[start - 1] != 0x2F { start -= 1 }
+        var out: [UInt8] = []
+        var space = false
+        for byte in bytes[start..<end] {
+            if byte == 0x5F {
+                space = !out.isEmpty
+            } else {
+                if space { out.append(0x20) }
+                space = false
+                out.append(byte)
+            }
+        }
+        return String(decoding: out, as: UTF8.self)
     }
 
     // ------------------------------------------------------------ generic names
