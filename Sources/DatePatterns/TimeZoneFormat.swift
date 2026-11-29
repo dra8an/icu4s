@@ -61,6 +61,17 @@ struct ZoneNames: Sendable {
     /// The identifier of CLDR for an identifier of the tz database: "Asia/Kolkata" is "Asia/Calcutta".
     func canonical(_ identifier: String) -> String { text(15, identifier) ?? identifier }
 
+    /// The index in the strings of `canonical(identifier)`: one search when the zone is not an alias, where `canonical`
+    /// and then `index` searched twice for the same text (S2, 2026-11-28). nil when the strings do not have it.
+    func canonicalIndex(_ identifier: String) -> Int? { canonicalNameAndIndex(identifier).index }
+
+    /// `canonical(identifier)` and its index in the strings, with one search when the zone is not an alias.
+    func canonicalNameAndIndex(_ identifier: String) -> (name: String, index: Int?) {
+        guard let found = index(identifier) else { return (identifier, nil) }
+        if let alias = text(15, found) { return (alias, index(alias)) }
+        return (identifier, found)
+    }
+
     /// The index of a name in the strings of the table (a zone's identifier), or nil.
     func index(_ name: String) -> Int? { strings?.index(of: name) }
 
@@ -109,14 +120,22 @@ struct ZoneNames: Sendable {
     func name(of zone: String, type: Int, at seconds: Double) -> String? {
         // The zone's index once, for its own name and its metazones (S2, 2026-11-25).
         guard let zoneIndex = index(zone) else { return nil }
+        return name(ofIndex: zoneIndex, type: type, at: seconds)
+    }
+
+    /// `name(of:type:at:)` for the index of the zone in the strings.
+    func name(ofIndex zoneIndex: Int, type: Int, at seconds: Double) -> String? {
         if let own = text(2 + type, zoneIndex) { return own }
         guard let metazone = metazone(ofIndex: zoneIndex, at: seconds), let metazoneIndex = metazoneIndex(metazone) else { return nil }
         return text(8 + type, metazoneIndex)
     }
 
     /// The city of a zone: the name that the locale has for it, or else the last part of the identifier.
-    func exemplarCity(of zone: String) -> String? {
-        if let city = text(1, zone) { return city }
+    func exemplarCity(of zone: String) -> String? { exemplarCity(of: zone, index: index(zone)) }
+
+    /// `exemplarCity(of:)` with the zone's index in the strings (nil: the strings do not have it).
+    func exemplarCity(of zone: String, index zoneIndex: Int?) -> String? {
+        if let zoneIndex, let city = text(1, zoneIndex) { return city }
         guard zone.contains("/"), !zone.hasPrefix("Etc/"), !zone.hasPrefix("SystemV/") else { return nil }
         // The last part between "/" that is not empty, its "_" as spaces (runs of them as one, none at the ends), as a
         // split on "/", then on "_", joined with " " gave; on the bytes (S2, 2026-11-28: the splits made arrays).
@@ -144,8 +163,11 @@ struct ZoneNames: Sendable {
     // The rules are those of the class TZGNCore of ICU4C (i18n/tzgnames.cpp).
 
     /// The region of a zone ("DE"), and whether the zone stands for the whole region. nil for a zone in no region.
-    func region(of zone: String) -> (code: String, primary: Bool)? {
-        guard let value = text(18, zone) else { return nil }
+    func region(of zone: String) -> (code: String, primary: Bool)? { index(zone).flatMap { region(ofIndex: $0) } }
+
+    /// `region(of:)` by the zone's index in the strings.
+    func region(ofIndex zoneIndex: Int) -> (code: String, primary: Bool)? {
+        guard let value = text(18, zoneIndex) else { return nil }
         return value.hasSuffix("!") ? (String(value.dropLast()), true) : (value, false)
     }
 
@@ -167,9 +189,12 @@ struct ZoneNames: Sendable {
 
     /// The name of a zone by its place: "Germany Time" for a zone that stands for its region, or else
     /// "Los Angeles Time" with the city of the zone. nil for a zone in no region.
-    func genericLocation(of zone: String) -> String? {
-        guard let region = region(of: zone) else { return nil }
-        let place = region.primary ? regionName(region.code) : exemplarCity(of: zone) ?? ""
+    func genericLocation(of zone: String) -> String? { genericLocation(of: zone, index: index(zone)) }
+
+    /// `genericLocation(of:)` with the zone's index in the strings, found once (S2, 2026-11-28).
+    func genericLocation(of zone: String, index zoneIndex: Int?) -> String? {
+        guard let zoneIndex, let region = region(ofIndex: zoneIndex) else { return nil }
+        let place = region.primary ? regionName(region.code) : exemplarCity(of: zone, index: zoneIndex) ?? ""
         return PatternGenerator.simpleFormat(text(0, 3) ?? "{0}", [place])
     }
 
@@ -231,21 +256,24 @@ struct ZoneNames: Sendable {
     private enum OffsetPart { case literal(String), hours, minutes, seconds }
 
     private static func parts(_ pattern: Substring) -> [OffsetPart] {
-        var parts: [OffsetPart] = [], literal = ""
-        var last: Character?
-        func flush() { if !literal.isEmpty { parts.append(.literal(literal)); literal = "" } }
+        // On the UTF-8 bytes: the letters and the quote are ASCII (S2, 2026-11-28: by Characters, and a String grown
+        // one Character at a time, it was 40% of a short zone name in the GMT format).
+        var parts: [OffsetPart] = [], literal: [UInt8] = []
+        parts.reserveCapacity(5)
+        var last: UInt8 = 0
+        func flush() { if !literal.isEmpty { parts.append(.literal(String(decoding: literal, as: UTF8.self))); literal.removeAll(keepingCapacity: true) } }
         var quoted = false
-        for character in pattern {
-            if character == "'" { quoted.toggle(); last = nil; continue }
-            if !quoted, character == "H" || character == "m" || character == "s" {
-                if last != character {
+        for byte in pattern.utf8 {
+            if byte == UInt8(ascii: "'") { quoted.toggle(); last = 0; continue }
+            if !quoted, byte == UInt8(ascii: "H") || byte == UInt8(ascii: "m") || byte == UInt8(ascii: "s") {
+                if last != byte {
                     flush()
-                    parts.append(character == "H" ? .hours : character == "m" ? .minutes : .seconds)
+                    parts.append(byte == UInt8(ascii: "H") ? .hours : byte == UInt8(ascii: "m") ? .minutes : .seconds)
                 }
-                last = character
+                last = byte
             } else {
-                literal.append(character)
-                last = nil
+                literal.append(byte)
+                last = 0
             }
         }
         flush()
@@ -359,7 +387,8 @@ extension DatePatternFormatter {
         func specific(long: Bool) -> String? {
             guard let names, let zone = context.zone else { return nil }
             let type = (long ? 1 : 4) + (context.daylight != 0 ? 1 : 0)
-            return names.name(of: names.canonical(zone.identifier), type: type, at: context.seconds)
+            guard let zoneIndex = names.canonicalIndex(zone.identifier) else { return nil }
+            return names.name(ofIndex: zoneIndex, type: type, at: context.seconds)
         }
         switch letter {   // on the byte (S2, 2026-11-24: a Character compares grapheme clusters)
         case UInt8(ascii: "z"):
@@ -396,12 +425,13 @@ extension DatePatternFormatter {
         case UInt8(ascii: "V"):
             guard count <= 4 else { return "" }   // 5 letters or more: nothing, as in ICU4C
             guard let names, let zone = context.zone else { return gmt(short: false) }
-            let canonical = names.canonical(zone.identifier)
+            // The canonical identifier and its index, searched once (S2, 2026-11-28).
+            let canonical = names.canonicalNameAndIndex(zone.identifier)
             switch count {
-            case 1: return names.text(16, canonical) ?? "unk"
+            case 1: return canonical.index.flatMap { names.text(16, $0) } ?? "unk"
             case 2: return zone.identifier
-            case 3: return names.exemplarCity(of: canonical) ?? names.exemplarCity(of: "Etc/Unknown") ?? "Unknown"
-            default: return names.genericLocation(of: canonical) ?? gmt(short: false)
+            case 3: return names.exemplarCity(of: canonical.name, index: canonical.index) ?? names.exemplarCity(of: "Etc/Unknown") ?? "Unknown"
+            default: return names.genericLocation(of: canonical.name, index: canonical.index) ?? gmt(short: false)
             }
         default:
             return ""
