@@ -196,7 +196,7 @@ extension UnitFormat {
     @usableFromInline
     package func unit(identifier: String) -> MeasureUnit? {
         if identifier.isEmpty { return .dimensionless }
-        let data = UnitData(table: TableReader(table: self.units, locales: self.locales, kind: 10, name: "units"), locale: "und")
+        let data = UnitData(rootOf: TableReader(table: self.units, locales: self.locales, kind: 10, name: "units"))
         return MeasureUnitImpl(identifier, data: data).map(MeasureUnit.init)
     }
 }

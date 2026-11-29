@@ -369,6 +369,9 @@ public final class PropertySource: @unchecked Sendable {
     }
     private static let namesCache = Mutex<[Int: PropertyNames]>([:])
 
+    /// The address of a property's data (for UnicodeSets' kept lists of property values, which are found by it).
+    package func tableAddress(_ property: Int) -> Int? { entries[property].map { Int(bitPattern: $0.table) } }
+
     package func set(_ property: Int) -> CodePointSet? {
         guard let e = entries[property], e.type == "binary" else { return nil }
         return CodePointSet(e.table, e.locales, kind: e.code, name: e.kind, property: property)

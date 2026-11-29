@@ -64,6 +64,10 @@ package struct SingleUnit: Sendable {
 
 /// A unit: one simple unit, a compound unit ("meter-per-second"), or a mixed unit ("foot-and-inch").
 package struct MeasureUnitImpl: Sendable {
+    /// The most dashes in the name of a simple unit or an old name of CLDR ("british-thermal-unit-it",
+    /// "meter-per-second-squared"): the parser tries no longer names. MeasureUnitTests reads units.xml and checks it.
+    static let dashesInNames = 3
+
     package var singles: [SingleUnit] = []
     /// The number of "per-100-kilometer". 0: none.
     package var constantDenominator: UInt64 = 0
@@ -201,7 +205,7 @@ extension MeasureUnitImpl {
         case constant(UInt64)
     }
 
-    private enum Token {
+    private enum Token: Sendable {
         case prefix(UnitPrefix)
         case per, times, and
         case initialPer
@@ -209,6 +213,23 @@ extension MeasureUnitImpl {
         case simple(name: String, quantity: Int, index: Int)
         case oldName(replacement: String)
         case constant(UInt64)
+    }
+
+    /// The prefixes and the fixed tokens of an identifier ("kilo", "-per-", "square-"), their bytes one after the other
+    /// (`ends[i]` is where token i's bytes end). Made once; the parser's loop reads only plain numbers.
+    private final class FixedTokens: Sendable {
+        let bytes: [UInt8], ends: [Int], tokens: [Token]
+        init(_ list: [(String, Token)]) {
+            var bytes: [UInt8] = [], ends: [Int] = []
+            for (text, _) in list {
+                bytes += text.utf8
+                ends.append(bytes.count)
+            }
+            (self.bytes, self.ends, tokens) = (bytes, ends, list.map(\.1))
+        }
+        static let all = FixedTokens(UnitPrefix.all.map { ($0.name, Token.prefix($0)) } + [
+            ("-per-", .per), ("-", .times), ("-and-", .and), ("per-", .initialPer), ("square-", .power(2)), ("cubic-", .power(3)),
+        ])
     }
 
     private struct Parser {
@@ -233,16 +254,22 @@ extension MeasureUnitImpl {
         mutating func nextToken() -> Token? {
             let start = index
             var best: (length: Int, token: Token)?
-            func take(_ text: String, _ token: Token) {
-                if starts(text, at: start), text.utf8.count > (best?.length ?? 0) { best = (text.utf8.count, token) }
+            // The prefixes and the fixed tokens whose first byte is the one here (S2, 2026-11-28: all 30 texts were
+            // tried at every place).
+            if start < source.count {
+                let fixed = FixedTokens.all
+                var tokenStart = 0, found = -1, foundLength = 0
+                for (i, tokenEnd) in fixed.ends.enumerated() {
+                    let length = tokenEnd - tokenStart
+                    if fixed.bytes[tokenStart] == source[start], length > foundLength, source.count - start >= length {
+                        var k = 1
+                        while k < length, source[start + k] == fixed.bytes[tokenStart + k] { k += 1 }
+                        if k == length { (found, foundLength) = (i, length) }
+                    }
+                    tokenStart = tokenEnd
+                }
+                if found >= 0 { best = (foundLength, fixed.tokens[found]) }
             }
-            for prefix in UnitPrefix.all { take(prefix.name, .prefix(prefix)) }
-            take("-per-", .per)
-            take("-", .times)
-            take("-and-", .and)
-            take("per-", .initialPer)
-            take("square-", .power(2))
-            take("cubic-", .power(3))
             // "pow2-" to "pow15-", read by their digits (not 14 texts made for each token).
             if starts("pow", at: start) {
                 var i = start + 3, power = 0
@@ -251,10 +278,19 @@ extension MeasureUnitImpl {
                     best = (i - start + 1, .power(power))
                 }
             }
-            // A simple unit or an old name: the longest text up to a "-" or the end that the data has.
-            var ends = [source.count]
-            for place in stride(from: source.count - 1, through: start + 1, by: -1) where source[place] == 45 { ends.append(place) }
-            for end in ends where end - start > (best?.length ?? 0) {
+            // A simple unit or an old name: the longest text up to a "-" or the end that the data has. The names of CLDR
+            // have at most `MeasureUnitImpl.dashesInNames` dashes, so only the ends up to the one after that many are tried
+            // (S2, 2026-11-28: every "-" of the rest was tried, two lookups each, 4.6× ICU4C, which has one trie).
+            // No name starts with "-" (MeasureUnitTests checks it): at a "-" only the fixed tokens are tried.
+            var ends: [Int] = []
+            var dashes = 0
+            var place = start + 1
+            while place < source.count, source[start] != 45, dashes <= MeasureUnitImpl.dashesInNames {
+                if source[place] == 45 { ends.append(place); dashes += 1 }
+                place += 1
+            }
+            if place == source.count, start < source.count, source[start] != 45, dashes <= MeasureUnitImpl.dashesInNames { ends.append(source.count) }
+            for end in ends.reversed() where end - start > (best?.length ?? 0) {
                 let text = String(decoding: source[start..<end], as: UTF8.self)
                 let number = UnitData.number(text)
                 if let found = data.text(UnitData.key(number, 1, UnitData.simple)) {

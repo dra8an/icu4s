@@ -167,6 +167,13 @@ print(Collator(locale: "zh").compare("北京", "上海"))
     "collation-zh-implicithan": (["Collation"], '''import Collation
 print(Collator(locale: "zh").compare("北京", "上海"))
 ''', {"locales": ["zh"], "keys": {"collation-root": ["implicithan"]}}),
+    "unit-identifier": (["MeasureUnits"], '''import MeasureUnits
+print(MeasureUnit(identifier: CommandLine.arguments.last!)?.identifier ?? "-")
+''', []),
+    "rule-numbers": (["NumberSkeletons", "RuleNumbers"], '''import NumberSkeletons
+import RuleNumbers
+print(NumberOptionsFormatter(style: .decimal, locale: "zh-u-nu-hant").format(decimal: "1234.5") ?? "")
+''', []),
     "list": (["Lists"], '''import Lists
 print(ListPatternFormatter(locale: "de").format(["Anna", "Ben", "Clara"]))
 ''', []),

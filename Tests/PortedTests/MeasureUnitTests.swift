@@ -25,6 +25,26 @@ import TestSupport
         #expect(checked == 54)
     }
 
+    /// The parser tries simple units and old names of at most `dashesInNames` dashes, and none at a "-" (S2,
+    /// 2026-11-28): no name of CLDR's units.xml (convertUnit sources, unitAlias types) has more, or starts with one.
+    @Test func namesHaveFewDashes() throws {
+        let xml = try String(contentsOfFile: LoadedData.checkout + "/work/cldr/common/supplemental/units.xml", encoding: .utf8)
+        var names: [Substring] = []
+        for line in xml.split(separator: "\n") {
+            // The attributes are quoted with ' or ".
+            for mark in ["<convertUnit source=", "<unitAlias type="] {
+                guard let range = line.range(of: mark), range.upperBound < line.endIndex else { continue }
+                let quote = line[range.upperBound]
+                names.append(line[line.index(after: range.upperBound)...].prefix { $0 != quote })
+            }
+        }
+        #expect(names.count > 150)
+        let most = names.map { $0.filter { $0 == "-" }.count }.max() ?? 0
+        #expect(most <= MeasureUnitImpl.dashesInNames)
+        #expect(most == MeasureUnitImpl.dashesInNames)
+        #expect(!names.contains { $0.hasPrefix("-") })
+    }
+
     @Test func TestInvalidIdentifiers() {
         var checked = 0
         for line in golden("measfmttest-identifiers.tsv") where line.hasPrefix("invalid\t") {

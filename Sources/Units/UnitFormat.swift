@@ -21,6 +21,14 @@ package struct UnitData {
         start = LocaleStart(table: table, kind: "units", identifier: locale).start
     }
 
+    /// The root's data (what unit identifiers are read with): found directly, as `init(table:locale: "und")` finds it
+    /// (S2, 2026-11-28: the locale's canonical form and its lookup were a fifth of the time of an identifier). When the
+    /// data tool records what an app uses, through `LocaleStart`, which writes it.
+    package init(rootOf table: TableReader) {
+        self.table = table
+        start = Recorder.isOn ? LocaleStart(table: table, kind: "units", identifier: "und").start : table.locales.locale("und".utf8)
+    }
+
     /// The number of a unit in a key, from its letters ("meter"): as unit_number() of the data build.
     static func number(_ name: String) -> Int {
         let value = TableReader.fnv1a(name)

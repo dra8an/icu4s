@@ -18,6 +18,7 @@ package protocol UnicodeSetSymbols {
     func lookup(_ name: String) -> [Unicode.Scalar]?
 }
 
+internal import Synchronization
 import Core
 import UnicodeProperties
 
@@ -36,6 +37,14 @@ public struct UnicodeSetPatternError: Error, Sendable, Hashable {
 package struct PatternFailure: Error {
     package let message: String
     package let offset: Int
+}
+
+/// The inversion list of an enumerated property's value, made once (see `PatternParser.values`).
+final class KeptList: Sendable {
+    let data: Int, property: Int, value: Int
+    let list: [UInt32]
+    init(data: Int, property: Int, value: Int, list: [UInt32]) { (self.data, self.property, self.value, self.list) = (data, property, value, list) }
+    static let all = Mutex<[KeptList]>([])
 }
 
 extension UnicodeSet {
@@ -833,27 +842,48 @@ struct PatternParser {
             }
             return result
         }
+        // The list of an enumerated property's value is made once for each data (S2, 2026-11-28: it was made from the
+        // property's trie for every pattern, 10× ICU4C, which keeps the set of each property and value after its first
+        // use: CharacterProperties). Found by the address of the property's data, the property and the value.
+        let data = properties.tableAddress(property == generalCategoryMask ? 0x1005 : property == scriptExtensions ? 0x100A : property)
+        if let data, let list = KeptList.all.withLock({ $0.first { $0.data == data && $0.property == property && $0.value == wanted }?.list }) {
+            return UnicodeSet(list: list)
+        }
+        guard let list = listOfValue(property, wanted) else {
+            throw error(property == generalCategoryMask ? "no data for the general category"
+                        : property == scriptExtensions ? "no data for the script extensions" : "no data for the property \(property)")
+        }
+        // A bound, for patterns made at run time with many values (a few dozen in the patterns of an app).
+        if let data { KeptList.all.withLock { if $0.count < 512 { $0.append(KeptList(data: data, property: property, value: wanted, list: list)) } } }
+        return UnicodeSet(list: list)
+    }
+
+    /// The inversion list of the code points whose value of an enumerated property is the wanted one (nil: no data).
+    func listOfValue(_ property: Int, _ wanted: Int) -> [UInt32]? {
+        let generalCategoryMask = 0x2000, scriptExtensions = 0x7000
         let map: CodePointMap
         let test: (Int) -> Bool
         if property == generalCategoryMask {
-            guard let m = properties.map(0x1005) else { throw error("no data for the general category") }
+            guard let m = properties.map(0x1005) else { return nil }
             map = m
             test = { wanted & (1 << $0) != 0 }
         } else if property == scriptExtensions {
-            guard let m = properties.map(0x100A), let extensions = properties.scriptExtensions else { throw error("no data for the script extensions") }
-            var set = UnicodeSet()
-            var start: UInt32? = nil
+            guard let m = properties.map(0x100A), let extensions = properties.scriptExtensions else { return nil }
+            var list: [UInt32] = []
+            var inside = false
             for c in UInt32(0)...0x110000 {
-                var inside = false
+                var now = false
                 if c <= 0x10FFFF {
-                    if let scripts = extensions.scriptCodes(c) { inside = scripts.contains(wanted) } else { inside = m.value(c) == wanted }
+                    if let scripts = extensions.scriptCodes(c) { now = scripts.contains(wanted) } else { now = m.value(c) == wanted }
                 }
-                if inside, start == nil { start = c }
-                if !inside, let s = start { set.insert(s...(c - 1)); start = nil }
+                if now != inside {
+                    list.append(c)
+                    inside = now
+                }
             }
-            return set
+            return list
         } else {
-            guard let m = properties.map(property) else { throw error("no data for the property \(property)") }
+            guard let m = properties.map(property) else { return nil }
             map = m
             test = { $0 == wanted }
         }
@@ -867,6 +897,6 @@ struct PatternParser {
             }
         }
         if inside { list.append(0x110000) }
-        return UnicodeSet(list: list)
+        return list
     }
 }

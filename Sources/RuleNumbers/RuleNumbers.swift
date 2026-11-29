@@ -10,18 +10,65 @@
 /// `rules`: the text of the rules (UTF-8, ends with 0). `symbols`: the decimal separator, the group separator and the
 /// minus sign, with a tab between them. Writes the text and a 0 into `out` when it has room; returns the length of
 /// the text in bytes, or -1 for rules that cannot be read.
+internal import Synchronization
+#if canImport(Darwin)
+import Darwin
+#elseif canImport(Glibc)
+import Glibc
+#endif
+
 @_cdecl("icu4s_rule_numbers_format")
 @_spi(DataHooks) public func icu4sRuleNumbersFormat(_ rules: UnsafePointer<CChar>, _ symbols: UnsafePointer<CChar>, _ value: Double,
                                    _ out: UnsafeMutablePointer<CChar>?, _ capacity: Int32) -> Int32 {
-    let parts = String(cString: symbols).split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
-    let given = RuleNumbers.Symbols(decimal: parts.count > 0 ? parts[0] : ".", group: parts.count > 1 ? parts[1] : ",", minus: parts.count > 2 ? parts[2] : "-")
-    guard let engine = RuleNumbers(String(cString: rules), symbols: given) else { return -1 }
-    let text = Array(engine.format(value).utf8)
-    if let out, Int(capacity) > text.count {
-        for (index, byte) in text.enumerated() { out[index] = CChar(bitPattern: byte) }
-        out[text.count] = 0
+    guard let engine = PreparedRuleNumbers.engine(rules, symbols) else { return -1 }
+    // The UTF-8 of the scalars, written straight into `out` (and counted past its end).
+    var count = 0
+    for scalar in engine.scalars(value) {
+        for byte in UTF8.encode(scalar)! {
+            if let out, count + 1 < Int(capacity) { out[count] = CChar(bitPattern: byte) }
+            count += 1
+        }
     }
-    return Int32(text.count)
+    if let out, count < Int(capacity) { out[count] = 0 }
+    return Int32(count)
+}
+
+/// The engines of the rules that have been read, kept for the life of the process (a few: one for each numbering system
+/// and set of symbols an app uses). Reading the rules was 90% of the time of a number (S2, 2026-11-28: zh-u-nu-hant
+/// was 127× ICU4C, which keeps its RuleBasedNumberFormat in the formatter). Found by the bytes of the rules and the
+/// symbols, as the hook gets them.
+enum PreparedRuleNumbers {
+    final class Entry: Sendable {
+        let rules: [UInt8], symbols: [UInt8]
+        let engine: RuleNumbers?
+        init(rules: [UInt8], symbols: [UInt8], engine: RuleNumbers?) { (self.rules, self.symbols, self.engine) = (rules, symbols, engine) }
+    }
+
+    static let entries = Mutex<[Entry]>([])
+
+    /// The bytes of a C string, without its 0.
+    static func bytes(_ text: UnsafePointer<CChar>) -> UnsafeBufferPointer<UInt8> {
+        UnsafeBufferPointer(start: UnsafeRawPointer(text).assumingMemoryBound(to: UInt8.self), count: strlen(text))
+    }
+
+    /// Whether the bytes are the same (memcmp: the rules are a few KB, compared for every number).
+    static func same(_ kept: [UInt8], _ given: UnsafeBufferPointer<UInt8>) -> Bool {
+        kept.count == given.count && kept.withUnsafeBufferPointer { memcmp($0.baseAddress!, given.baseAddress!, given.count) == 0 }
+    }
+
+    /// The engine of the rules with the symbols (nil for rules that cannot be read), read once.
+    static func engine(_ rules: UnsafePointer<CChar>, _ symbols: UnsafePointer<CChar>) -> RuleNumbers? {
+        let rulesBytes = bytes(rules), symbolsBytes = bytes(symbols)
+        if let entry = entries.withLock({ list in list.first { same($0.rules, rulesBytes) && same($0.symbols, symbolsBytes) } }) {
+            return entry.engine
+        }
+        let parts = String(decoding: symbolsBytes, as: UTF8.self).split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
+        let given = RuleNumbers.Symbols(decimal: parts.count > 0 ? parts[0] : ".", group: parts.count > 1 ? parts[1] : ",", minus: parts.count > 2 ? parts[2] : "-")
+        let entry = Entry(rules: Array(rulesBytes), symbols: Array(symbolsBytes), engine: RuleNumbers(String(decoding: rulesBytes, as: UTF8.self), symbols: given))
+        // A bound on the list, for rules that an app makes by itself (never more than a few in the data).
+        entries.withLock { list in if list.count < 32 { list.append(entry) } }
+        return entry.engine
+    }
 }
 
 /// The rules of one numbering system, read from their text.
@@ -37,7 +84,20 @@ struct RuleNumbers: Sendable {
     enum Target: Sendable {
         case own                // the rule set of the rule
         case set(Int)           // another rule set, by its index
-        case pattern(String)    // a decimal pattern ("#,##0")
+        case pattern(DecimalPattern)    // a decimal pattern ("#,##0")
+    }
+
+    /// A decimal pattern of a rule, read when the rules are read: "#,##0", "#,##,##0" (another size for the groups
+    /// after the first), "#,##0.00" (2 fraction digits).
+    struct DecimalPattern: Sendable {
+        var fractionDigits = 0, primary = 0, secondary = 0
+        init(_ pattern: String) {
+            let parts = pattern.split(separator: ".", omittingEmptySubsequences: false)
+            fractionDigits = parts.count > 1 ? parts[1].count : 0
+            let groups = parts[0].split(separator: ",").map(\.count)
+            primary = groups.count > 1 ? groups[groups.count - 1] : 0
+            secondary = groups.count > 2 ? groups[groups.count - 2] : primary
+        }
     }
 
     enum Kind: Sendable { case multiplier, modulus, same, absolute, integral, fraction }
@@ -217,7 +277,7 @@ struct RuleNumbers: Sendable {
                 guard let index = names.firstIndex(of: inner) else { return false }
                 target = .set(index)
             } else if inner.hasPrefix("#") || inner.hasPrefix("0") {
-                target = .pattern(inner)
+                target = .pattern(DecimalPattern(inner))
             }
             var substitution = Substitution(kind: .same, position: start, target: target)
             switch (mark, rule.kind) {
@@ -246,34 +306,50 @@ struct RuleNumbers: Sendable {
     // MARK: Formatting
 
     /// A whole number in the first rule set.
-    func format(_ number: Int64) -> String { format(number, set: 0, depth: 0) }
+    func format(_ number: Int64) -> String {
+        var out: [Unicode.Scalar] = []
+        format(number, set: 0, depth: 0, into: &out)
+        return String(String.UnicodeScalarView(out))
+    }
 
     /// A number in the first rule set; a fraction with the fraction rule ("x.x").
     func format(_ number: Double) -> String {
-        guard number.isFinite else { return number.isNaN ? "NaN" : (number < 0 ? symbols.minus : "") + "∞" }
-        return format(number, set: 0, depth: 0)
+        String(String.UnicodeScalarView(scalars(number)))
     }
 
-    func format(_ number: Int64, set index: Int, depth: Int) -> String {
+    /// The text of a number as Unicode scalars (what `format` writes).
+    func scalars(_ number: Double) -> [Unicode.Scalar] {
+        guard number.isFinite else { return Array((number.isNaN ? "NaN" : (number < 0 ? symbols.minus : "") + "∞").unicodeScalars) }
+        var out: [Unicode.Scalar] = []
+        out.reserveCapacity(32)
+        format(number, set: 0, depth: 0, into: &out)
+        return out
+    }
+
+    // The steps below append to one array of scalars, as ICU4C's rules write into one UnicodeString (S2, 2026-11-28:
+    // each step made a String of its own, and the allocations were most of the time of a number; a slice of a rule's
+    // text is copied into the array, where a String took it scalar by scalar).
+
+    func format(_ number: Int64, set index: Int, depth: Int, into out: inout [Unicode.Scalar]) {
         // A rule set with no rule for the number writes nothing, as in ICU4C.
-        guard depth < 64, let rule = normalRule(number, sets[index]) else { return "" }
-        return apply(rule, set: index, int: number, depth: depth)
+        guard depth < 64, let rule = normalRule(number, sets[index]) else { return }
+        apply(rule, set: index, int: number, depth: depth, into: &out)
     }
 
-    func format(_ number: Double, set index: Int, depth: Int) -> String {
+    func format(_ number: Double, set index: Int, depth: Int, into out: inout [Unicode.Scalar]) {
         let set = sets[index]
-        guard depth < 64 else { return String(number) }
+        guard depth < 64 else { out.append(contentsOf: String(number).unicodeScalars); return }
         // NFRuleSet::findDoubleRule.
-        if number < 0, let negative = set.negative { return apply(negative, set: index, double: number, depth: depth) }
+        if number < 0, let negative = set.negative { return apply(negative, set: index, double: number, depth: depth, into: &out) }
         if number != number.rounded(.down) {
-            if number < 1, let proper = set.properFraction { return apply(proper, set: index, double: number, depth: depth) }
-            if let improper = set.improperFraction { return apply(improper, set: index, double: number, depth: depth) }
+            if number < 1, let proper = set.properFraction { return apply(proper, set: index, double: number, depth: depth, into: &out) }
+            if let improper = set.improperFraction { return apply(improper, set: index, double: number, depth: depth, into: &out) }
         }
-        if let master = set.master { return apply(master, set: index, double: number, depth: depth) }
+        if let master = set.master { return apply(master, set: index, double: number, depth: depth, into: &out) }
         // The rule of the whole number (util64_fromDouble of ICU4C: at most 2^54 - 1); the substitutions get the
         // number itself.
-        guard let rule = normalRule(RuleNumbers.whole(number + 0.5), set) else { return "" }
-        return apply(rule, set: index, double: number, depth: depth)
+        guard let rule = normalRule(RuleNumbers.whole(number + 0.5), set) else { return }
+        apply(rule, set: index, double: number, depth: depth, into: &out)
     }
 
     /// NFRuleSet::findNormalRule: the rule with the largest base that is not above the number.
@@ -295,75 +371,77 @@ struct RuleNumbers: Sendable {
     }
 
     /// NFRule::doFormat for a whole number.
-    func apply(_ rule: Rule, set index: Int, int number: Int64, depth: Int) -> String {
-        assemble(rule) { substitution in
+    func apply(_ rule: Rule, set index: Int, int number: Int64, depth: Int, into out: inout [Unicode.Scalar]) {
+        assemble(rule, into: &out) { substitution, out in
             switch substitution.kind {
-            case .multiplier: return self.write(number / substitution.divisor, substitution.target, set: index, depth: depth)
+            case .multiplier: self.write(number / substitution.divisor, substitution.target, set: index, depth: depth, into: &out)
             case .modulus:
                 let rest = number % substitution.divisor
-                if let before = substitution.ruleBefore { return self.apply(self.sets[index].rules[before], set: index, int: rest, depth: depth + 1) }
-                return self.write(rest, substitution.target, set: index, depth: depth)
-            case .absolute: return self.write(number < 0 ? -number : number, substitution.target, set: index, depth: depth)
-            case .same, .integral: return self.write(number, substitution.target, set: index, depth: depth)
-            case .fraction: return ""
+                if let before = substitution.ruleBefore { return self.apply(self.sets[index].rules[before], set: index, int: rest, depth: depth + 1, into: &out) }
+                self.write(rest, substitution.target, set: index, depth: depth, into: &out)
+            case .absolute: self.write(number < 0 ? -number : number, substitution.target, set: index, depth: depth, into: &out)
+            case .same, .integral: self.write(number, substitution.target, set: index, depth: depth, into: &out)
+            case .fraction: break
             }
         }
     }
 
     /// NFRule::doFormat for a number that may have a fraction.
-    func apply(_ rule: Rule, set index: Int, double number: Double, depth: Int) -> String {
-        assemble(rule) { substitution in
+    func apply(_ rule: Rule, set index: Int, double number: Double, depth: Int, into out: inout [Unicode.Scalar]) {
+        assemble(rule, into: &out) { substitution, out in
             switch substitution.kind {
             case .multiplier:
                 let divisor = Double(substitution.divisor)
                 let value = substitution.target.isPattern ? number / divisor : (number / divisor).rounded(.down)
-                return self.write(value, substitution.target, set: index, depth: depth)
+                self.write(value, substitution.target, set: index, depth: depth, into: &out)
             case .modulus:
                 let value = number.truncatingRemainder(dividingBy: Double(substitution.divisor))
-                if let before = substitution.ruleBefore { return self.apply(self.sets[index].rules[before], set: index, double: value, depth: depth + 1) }
-                return self.write(value, substitution.target, set: index, depth: depth)
-            case .absolute: return self.write(abs(number), substitution.target, set: index, depth: depth)
-            case .same: return self.write(number, substitution.target, set: index, depth: depth)
-            case .integral: return self.write(number.rounded(.down), substitution.target, set: index, depth: depth)
+                if let before = substitution.ruleBefore { return self.apply(self.sets[index].rules[before], set: index, double: value, depth: depth + 1, into: &out) }
+                self.write(value, substitution.target, set: index, depth: depth, into: &out)
+            case .absolute: self.write(abs(number), substitution.target, set: index, depth: depth, into: &out)
+            case .same: self.write(number, substitution.target, set: index, depth: depth, into: &out)
+            case .integral: self.write(number.rounded(.down), substitution.target, set: index, depth: depth, into: &out)
             case .fraction:
-                guard substitution.byDigits else { return self.write(number - number.rounded(.down), substitution.target, set: index, depth: depth) }
+                guard substitution.byDigits else { return self.write(number - number.rounded(.down), substitution.target, set: index, depth: depth, into: &out) }
                 // FractionalPartSubstitution: the digits after the decimal point of the number, one by one.
                 let digits = RuleNumbers.fractionDigits(number)
                 let target = substitution.target.setIndex ?? index
-                if digits.isEmpty { return self.format(Int64(0), set: target, depth: depth + 1) }
-                return digits.map { self.format(Int64($0), set: target, depth: depth + 1) }.joined(separator: substitution.spaces ? " " : "")
+                if digits.isEmpty { return self.format(Int64(0), set: target, depth: depth + 1, into: &out) }
+                for (i, digit) in digits.enumerated() {
+                    if i > 0 && substitution.spaces { out.append(" ") }
+                    self.format(Int64(digit), set: target, depth: depth + 1, into: &out)
+                }
             }
         }
     }
 
     /// The text of a rule with the text of each substitution at its place.
-    func assemble(_ rule: Rule, _ value: (Substitution) -> String) -> String {
-        var out = String.UnicodeScalarView()
+    func assemble(_ rule: Rule, into out: inout [Unicode.Scalar],
+                  _ value: (Substitution, inout [Unicode.Scalar]) -> Void) {
         var from = 0
         for substitution in rule.substitutions {
             out.append(contentsOf: rule.text[from..<substitution.position])
-            out.append(contentsOf: value(substitution).unicodeScalars)
+            value(substitution, &out)
             from = substitution.position
         }
         out.append(contentsOf: rule.text[from...])
-        return String(out)
     }
 
-    func write(_ number: Int64, _ target: Target, set index: Int, depth: Int) -> String {
+    func write(_ number: Int64, _ target: Target, set index: Int, depth: Int, into out: inout [Unicode.Scalar]) {
         switch target {
-        case .own: return format(number, set: index, depth: depth + 1)
-        case .set(let other): return format(number, set: other, depth: depth + 1)
-        case .pattern(let pattern): return decimal(Double(number), pattern)
+        case .own: format(number, set: index, depth: depth + 1, into: &out)
+        case .set(let other): format(number, set: other, depth: depth + 1, into: &out)
+        case .pattern(let pattern): decimal(Double(number), pattern, into: &out)
         }
     }
 
-    func write(_ number: Double, _ target: Target, set index: Int, depth: Int) -> String {
+    func write(_ number: Double, _ target: Target, set index: Int, depth: Int, into out: inout [Unicode.Scalar]) {
         // NFSubstitution::doSubstitution(double): a whole number takes the rules for whole numbers.
-        if case .pattern(let pattern) = target { return decimal(number, pattern) }
+        if case .pattern(let pattern) = target { return decimal(number, pattern, into: &out) }
         let set = target.setIndex ?? index
         // A whole number takes the rules for whole numbers, at most 2^54 - 1 (util64_fromDouble of ICU4C).
-        if number == number.rounded(.down) { return format(RuleNumbers.whole(number), set: set, depth: depth + 1) }
-        return format(number, set: set, depth: depth + 1)
+        if number == number.rounded(.down) { return format(RuleNumbers.whole(number), set: set, depth: depth + 1, into: &out) }
+        format(number, set: set, depth: depth + 1, into: &out)
     }
 
     /// util64_fromDouble of ICU4C: the whole part of a number, within ±(2^54 - 1).
@@ -391,27 +469,32 @@ struct RuleNumbers: Sendable {
         return after.prefix(20).compactMap { $0.wholeNumberValue }
     }
 
-    /// A number in a decimal pattern of a rule: "#,##0", "#,##,##0" (another size for the groups after the first),
-    /// "#,##0.00" (2 fraction digits, rounded half even). Latin digits, the separators of the locale.
-    func decimal(_ number: Double, _ pattern: String) -> String {
-        let parts = pattern.split(separator: ".", omittingEmptySubsequences: false)
-        let fractionDigits = parts.count > 1 ? parts[1].count : 0
-        let groups = parts[0].split(separator: ",").map(\.count)
-        let primary = groups.count > 1 ? groups[groups.count - 1] : 0
-        let secondary = groups.count > 2 ? groups[groups.count - 2] : primary
-        var digits = RuleNumbers.scaledDigits(number, fraction: fractionDigits)
-        if digits.count <= fractionDigits { digits = String(repeating: "0", count: fractionDigits - digits.count + 1) + digits }
-        let integer = Array(digits.dropLast(fractionDigits)), fraction = String(digits.suffix(fractionDigits))
-        var out = ""
-        for (index, digit) in integer.enumerated() {
-            let left = integer.count - index
-            if index > 0, primary > 0 {
-                if left == primary || (left > primary && (left - primary) % secondary == 0) { out += symbols.group }
-            }
-            out.append(digit)
+    /// A number in a decimal pattern of a rule (rounded half even to its fraction digits). Latin digits, the
+    /// separators of the locale.
+    func decimal(_ number: Double, _ pattern: DecimalPattern, into out: inout [Unicode.Scalar]) {
+        let fractionDigits = pattern.fractionDigits, primary = pattern.primary, secondary = pattern.secondary
+        // A whole number below 2^53 with no fraction digits: its digits as they are (the shortest form of the Double is
+        // the number itself); else the decimal digits of the Double, rounded.
+        var digits: [UInt8]
+        if fractionDigits == 0, number == number.rounded(.down), abs(number) < 9_007_199_254_740_992 {
+            digits = Array(String(Int64(abs(number))).utf8)
+        } else {
+            digits = Array(RuleNumbers.scaledDigits(number, fraction: fractionDigits).utf8)
         }
-        if fractionDigits > 0 { out += symbols.decimal + fraction }
-        return (number < 0 ? symbols.minus : "") + out
+        if digits.count <= fractionDigits { digits = Array(repeating: UInt8(ascii: "0"), count: fractionDigits - digits.count + 1) + digits }
+        if number < 0 { out.append(contentsOf: symbols.minus.unicodeScalars) }
+        let integerCount = digits.count - fractionDigits
+        for index in 0..<integerCount {
+            let left = integerCount - index
+            if index > 0, primary > 0 {
+                if left == primary || (left > primary && (left - primary) % secondary == 0) { out.append(contentsOf: symbols.group.unicodeScalars) }
+            }
+            out.append(Unicode.Scalar(digits[index]))
+        }
+        if fractionDigits > 0 {
+            out.append(contentsOf: symbols.decimal.unicodeScalars)
+            for index in integerCount..<digits.count { out.append(Unicode.Scalar(digits[index])) }
+        }
     }
 
     /// The digits of |number| × 10^fraction, rounded half to even, as ICU4C's DecimalFormat rounds: on the shortest
