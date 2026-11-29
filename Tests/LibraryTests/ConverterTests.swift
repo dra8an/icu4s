@@ -150,7 +150,9 @@ import TestSupport
 
 /// The direct path of `encode` for tables of 1 to 4 bytes (S2, 2026-11-24) against the full conversion
 /// (`encodeUnits`, which always takes it): every converter with such a table, random texts of characters that it maps,
-/// mixed with others that it does not (the conversion then goes on from the first of them), with and without fallbacks.
+/// mixed with others that it does not (in a table without an extension, each of them is converted alone and the direct
+/// path goes on after it, 2026-11-28; else the conversion goes on from the first of them), with and without fallbacks,
+/// with each callback.
 @Suite struct ConverterDirectEncodeTests {
     @Test func directEncodeGivesWhatTheConversionGives() {
         let names = full.converterNames, tables = full.converterTables
@@ -167,9 +169,11 @@ import TestSupport
                 .filter { $0 < 0x10000 && Unicode.Scalar($0) != nil }
             guard !mapped.isEmpty else { continue }
             let others: [UInt32] = [0x20AC, 0x4E00, 0xAC00, 0x1F600, 0x10400, 0xFFFD, 0x0301, 0xE000, 0xFEFF, 0x00A0]
+            let callbacks: [ConversionCallback] = [.substitute(), .substitute(), .stop, .skip(), .escape(.icu), .escape(.xmlHex), .escape(.java)]
             for fallback in [false, true] {
                 converter.useFallback = fallback
                 for _ in 0..<60 {
+                    converter.fromUnicodeCallback = callbacks[next(callbacks.count)]
                     var scalars = String.UnicodeScalarView()
                     for _ in 0..<next(16) {
                         let c = next(8) == 0 ? others[next(others.count)] : mapped[next(mapped.count)]
@@ -177,7 +181,7 @@ import TestSupport
                     }
                     let text = String(scalars)
                     let viaEncode = try? converter.encode(text), viaConversion = try? converter.encodeUnits(Array(text.utf16))
-                    #expect(viaEncode == viaConversion, "\(name) fallback \(fallback): \(text.unicodeScalars.map { String($0.value, radix: 16) })")
+                    #expect(viaEncode == viaConversion, "\(name) fallback \(fallback) \(converter.fromUnicodeCallback): \(text.unicodeScalars.map { String($0.value, radix: 16) })")
                     if let (_, end) = table.encodeMapped(text, useFallback: fallback), end > 0 { direct += 1 }
                     checked += 1
                 }

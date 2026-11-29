@@ -315,19 +315,39 @@ package final class MBCSTable: @unchecked Sendable {
     /// gives what the conversion of the whole text gives there. nil: the table has another output, or the UTF-8 is not
     /// contiguous.
     func encodeMapped(_ text: String, useFallback: Bool) -> (bytes: [UInt8], end: Int)? {
-        guard outputType == MBCS.output1 || outputType == MBCS.output2 || outputType == MBCS.output3 || outputType == MBCS.output4 else { return nil }
+        guard isStatelessOutput else { return nil }
         return text.utf8.withContiguousStorageIfAvailable { bytes -> (bytes: [UInt8], end: Int) in
             var out: [UInt8] = []
             out.reserveCapacity(bytes.count)
-            var i = 0
-            while i < bytes.count {
-                let (c, length) = decodeValidUTF8(bytes, i)
-                guard c < 0x10000, let (value, count) = simpleBytes(c, useFallback: useFallback) else { break }
-                for k in stride(from: count - 1, through: 0, by: -1) { out.append(UInt8((value >> UInt32(8 * k)) & 0xff)) }
-                i += length
-            }
-            return (out, i)
+            let end = encodeMapped(bytes, from: 0, useFallback: useFallback, into: &out)
+            return (out, end)
         }
+    }
+
+    /// The substitution bytes for a character that has none (ucnv_MBCSWriteSub, before the shift bytes): <subchar1> for a
+    /// character below U+0100 (in a table with an extension: when the extension asked for it), else <subchar>.
+    func substituteBytes(subChar: [UInt8], subChar1: UInt8, firstUnit: UInt16, useSubChar1: Bool) -> [UInt8] {
+        subChar1 != 0 && (ext != nil ? useSubChar1 : firstUnit <= 0xff) ? [subChar1] : subChar
+    }
+
+    /// Tables of 1 to 4 bytes with no shift state: what `encodeMapped` works on.
+    var isStatelessOutput: Bool {
+        outputType == MBCS.output1 || outputType == MBCS.output2 || outputType == MBCS.output3 || outputType == MBCS.output4
+    }
+
+    /// The bytes of the UTF-8 from `start` that map plainly, appended to `out`, up to the first that does not: its index
+    /// is the result (`bytes.count` at the end).
+    /// Inlined: on a local array its appends need no check that the array is unique (8% of `encode` on mapped text).
+    @inline(__always)
+    func encodeMapped(_ bytes: UnsafeBufferPointer<UInt8>, from start: Int, useFallback: Bool, into out: inout [UInt8]) -> Int {
+        var i = start
+        while i < bytes.count {
+            let (c, length) = decodeValidUTF8(bytes, i)
+            guard c < 0x10000, let (value, count) = simpleBytes(c, useFallback: useFallback) else { break }
+            for k in stride(from: count - 1, through: 0, by: -1) { out.append(UInt8((value >> UInt32(8 * k)) & 0xff)) }
+            i += length
+        }
+        return i
     }
     /// A 16-bit result from Unicode, at its place.
     func result(_ index: Int) -> UInt32 {
@@ -495,16 +515,26 @@ struct ExtensionTable {
         return start < limit && u == at(start) ? start : -1
     }
 
+    /// The value of a code point in the stage tables from Unicode (UCNV_EXT_FROM_U): 0 none; below 0x1f0000 the index of
+    /// a section of the sequences that start with it; else its own mapping.
+    func fromUValue(_ c: UInt32) -> UInt32 {
+        let index = Int(c >> 10)
+        if index >= self.index(11) { return 0 }
+        let stage12 = array(10), stage3 = array(13), stage3b = array(15)
+        let i2 = stage12.u16(2 * index) + Int((c >> 4) & 0x3f)
+        return stage3b.u32(4 * stage3.u16(2 * ((stage12.u16(2 * i2) << 2) + Int(c & 0xf))))
+    }
+
+    /// True when a sequence of more than one code point may start with `c` (a match can take the characters after it).
+    func startsSequences(_ c: UInt32) -> Bool {
+        let value = fromUValue(c)
+        return value != 0 && value < 0x1f0000
+    }
+
     /// ucnv_extMatchFromU: >1 the match length (2 for the first code point alone), 1 a request for <subchar1>,
     /// 0 no match, <0 a partial match.
     func matchFromU(firstCP: UInt32, pre: [UInt16], src: ArraySlice<UInt16>, useFallback: Bool, flush: Bool) -> (Int, UInt32) {
-        var index = Int(firstCP >> 10)
-        if index >= self.index(11) { return (0, 0) }
-        let stage12 = array(10), stage3 = array(13), stage3b = array(15)
-        // UCNV_EXT_FROM_U(stage12, stage3, s1Index, c)
-        let i2 = stage12.u16(2 * index) + Int((firstCP >> 4) & 0x3f)
-        index = stage3.u16(2 * ((stage12.u16(2 * i2) << 2) + Int(firstCP & 0xf)))
-        var value = stage3b.u32(4 * index)
+        var value = fromUValue(firstCP), index = 0
         if value == 0 { return (0, 0) }
         var matchValue: UInt32 = 0, matchLength = 0
         if value < 0x1f0000 {
@@ -887,12 +917,7 @@ struct MBCSFromUnicode: FromUnicodeMachine {
     var leavesStaleOffset: Bool { table.outputType == MBCS.output1 && table.unicodeMask & (MBCS.hasSupplementary | MBCS.hasSurrogates) == 0 }
 
     mutating func writeSubstitute(subChar: [UInt8], subChar1: UInt8, invalid: [UInt16], offset: Int, out: inout BytesOutput) -> Bool {
-        var bytes: [UInt8]
-        if subChar1 != 0 && (table.ext != nil ? useSubChar1 : invalid[0] <= 0xff) {
-            bytes = [subChar1]
-        } else {
-            bytes = subChar
-        }
+        var bytes = table.substituteBytes(subChar: subChar, subChar1: subChar1, firstUnit: invalid[0], useSubChar1: useSubChar1)
         useSubChar1 = false
         if table.outputType == MBCS.output2SISO {
             if bytes.count == 1 {

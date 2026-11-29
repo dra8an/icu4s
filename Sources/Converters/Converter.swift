@@ -22,7 +22,7 @@ public struct Converter: Sendable {
     /// fallbacks to Unicode are always used, as in ICU4C.
     public var useFallback = false {
         didSet {
-            if let table = mbcs { fromUnicodeMachine = Converter.machines(table, useFallback: useFallback, name: name).1 }
+            if let table = mbcs { fromUnicodeMachine = Converter.machines(table, useFallback: useFallback, gb18030: isGB18030).1 }
             if let withFallback = fromUnicodeWithFallback {
                 let use = useFallback
                 fromUnicodeMachine = { withFallback(use) }
@@ -33,6 +33,9 @@ public struct Converter: Sendable {
     var fromUnicodeWithFallback: (@Sendable (Bool) -> any FromUnicodeMachine)?
     /// The tables of a converter with a mapping table.
     let mbcs: MBCSTable?
+    /// ICU4C's option for GB 18030 (a table whose name has "gb18030" or "GB18030"): its 4-byte sequences that are ranges
+    /// of code points, and all code points but the surrogates in its set.
+    let isGB18030: Bool
 
     let toUnicodeMachine: @Sendable () -> any ToUnicodeMachine
     var fromUnicodeMachine: @Sendable () -> any FromUnicodeMachine
@@ -135,6 +138,7 @@ public struct Converter: Sendable {
         unicodeSetMaker = { _ in ConverterUnicodeSet(ranges: ranges, strings: []) }
         info = ConverterInfo.fixed(named: name) ?? ConverterInfo(type: .mbcs, minCharSize: 1, maxCharSize: 4, codepage: 0, platform: 0)
         mbcs = nil
+        isGB18030 = false
     }
 
     /// A converter with a mapping table.
@@ -143,8 +147,9 @@ public struct Converter: Sendable {
         mbcs = table
         info = ConverterInfo(table: table)
         substitute = table.subChar
+        isGB18030 = name.contains("gb18030") || name.contains("GB18030")
         // The option for GB 18030 (ucnv_MBCSGetUnicodeSet): all but the surrogates.
-        if name.contains("gb18030") || name.contains("GB18030") {
+        if isGB18030 {
             unicodeSetMaker = { _ in ConverterUnicodeSet(ranges: Converter.noSurrogates, strings: []) }
         } else {
             unicodeSetMaker = { kind in
@@ -153,15 +158,13 @@ public struct Converter: Sendable {
                 return builder.set
             }
         }
-        let machines = Converter.machines(table, useFallback: false, name: name)
+        let machines = Converter.machines(table, useFallback: false, gb18030: isGB18030)
         (toUnicodeMachine, fromUnicodeMachine) = (machines.0, machines.1)
         substitute1 = table.subChar1
     }
 
-    static func machines(_ table: MBCSTable, useFallback: Bool, name: String)
+    static func machines(_ table: MBCSTable, useFallback: Bool, gb18030: Bool)
         -> (@Sendable () -> any ToUnicodeMachine, @Sendable () -> any FromUnicodeMachine) {
-        // ICU4C's option for GB 18030: its 4-byte sequences that are ranges of code points.
-        let gb18030 = name.contains("gb18030") || name.contains("GB18030")
         return ({ MBCSToUnicode(table, gb18030: gb18030) }, { MBCSFromUnicode(table, gb18030: gb18030, useFallback: useFallback) })
     }
 
@@ -261,6 +264,11 @@ public struct Converter: Sendable {
         var out = BytesOutput(keepsOffsets: false)
         if let table = mbcs, fromUnicodeWithFallback == nil, let (bytes, end) = table.encodeMapped(text, useFallback: useFallback) {
             if end == text.utf8.count { return bytes }
+            // A character that does not map plainly is one the machine converts alone (a table with no shift states has
+            // no state before or after it), and the fast path goes on after it, up to one with which a sequence of the
+            // extension table may start (S2, 2026-11-28: Big5 on Chinese text with characters it does not have went the
+            // slow way to the end, 3.8×).
+            if let done = try encodeByCharacters(text, table, bytes, end) { return done }
             rest = String(text.utf8[text.utf8.index(text.utf8.startIndex, offsetBy: end)...])!
             out.bytes = bytes
         } else if let directEncoding, let bytes = Converter.encode(text, directEncoding) {
@@ -269,6 +277,52 @@ public struct Converter: Sendable {
         var conversion = fromUnicode()
         out.bytes.reserveCapacity(text.utf8.count)
         if let error = conversion.convert(utf16Units(of: rest), flush: true, into: &out).error { throw error }
+        return out.bytes
+    }
+
+    /// `encode` on a table with no shift states: the plain characters by the fast path; a character of the BMP that the
+    /// table and its extension do not have, with the callback `.substitute` and no substitute text, as the machine
+    /// writes it (nothing for a default ignorable, else `substituteBytes`); each other character by the machine alone;
+    /// from a character with which a sequence of the extension may start, the rest by the machine. nil: the text has no
+    /// contiguous UTF-8.
+    func encodeByCharacters(_ text: String, _ table: MBCSTable, _ start: [UInt8], _ end: Int) throws(ConversionError) -> [UInt8]? {
+        var conversion: FromUnicodeConversion? = nil   // made for the first character that needs the machine
+        var out = BytesOutput(keepsOffsets: false)
+        out.bytes = start
+        out.bytes.reserveCapacity(text.utf8.count)
+        let ext = table.ext.map { ExtensionTable(cx: $0) }
+        var substitutes = false
+        if case .substitute = fromUnicodeCallback, substituteText == nil { substitutes = true }
+        // The machine of GB 18030 writes its ranges of code points where the table has nothing.
+        if isGB18030 { substitutes = false }
+        let failure: ConversionError?? = text.utf8.withContiguousStorageIfAvailable { bytes -> ConversionError? in
+            var i = end
+            while i < bytes.count {
+                let (c, length) = decodeValidUTF8(bytes, i)
+                if let ext, ext.startsSequences(c) {
+                    var machine = conversion ?? fromUnicode()
+                    machine.reset()
+                    let rest = utf16Units(of: String(decoding: UnsafeBufferPointer(rebasing: bytes[i...]), as: UTF8.self))
+                    return machine.convert(rest, flush: true, into: &out).error
+                }
+                // simpleBytes had nothing for it (that stopped encodeMapped): unassigned unless the extension maps it.
+                let match = c < 0x10000 && substitutes ? ext.map { $0.matchFromU(firstCP: c, pre: [], src: [], useFallback: useFallback, flush: true).0 } ?? 0 : 2
+                if match < 2 {
+                    if !isDefaultIgnorable(c) {
+                        out.bytes += table.substituteBytes(subChar: substitute, subChar1: substitute1, firstUnit: UInt16(c), useSubChar1: match == 1)
+                    }
+                } else {
+                    if conversion == nil { conversion = fromUnicode() }
+                    conversion!.reset()
+                    let units: [UInt16] = c < 0x10000 ? [UInt16(c)] : [UInt16(0xD7C0 + (c >> 10)), UInt16(0xDC00 | (c & 0x3FF))]
+                    if let error = conversion!.convert(units, flush: true, into: &out).error { return error }
+                }
+                i = table.encodeMapped(bytes, from: i + length, useFallback: useFallback, into: &out.bytes)
+            }
+            return nil
+        }
+        guard let failure else { return nil }
+        if let error = failure { throw error }
         return out.bytes
     }
 
