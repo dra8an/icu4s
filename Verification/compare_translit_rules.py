@@ -95,6 +95,10 @@ def main():
             kind += " (known: Hex-Any after a surrogate pair)"
         elif "@" in rule:
             kind += " (known: a cursor before the replaced text)"
+        elif "|" in rule and kind == "other texts" and [i for i in b if a.get(i) != b[i]] == [1]:
+            # ICU4C's StringReplacer takes its complex path on the first replacement of each rule, which puts a cursor
+            # inside the output before the straight text (ICU4C bug #31): only the first text of a rule set differs.
+            kind += " (known: a cursor inside the output, at ICU4C's first replacement)"
         kinds[kind] += 1
         if "known" not in kind and len(examples) < show:
             examples.append("    %d %r" % (number, rule[:200]))
