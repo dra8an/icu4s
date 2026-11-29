@@ -19,6 +19,27 @@ EMOJI = re.compile(r"\\x\{1F600\}|\\U0001F600|\U0001F600")
 SKIPPABLE = re.compile(r"\([^()]*\)[*?]|\s+|[()]|[*+?]|\\p\{\w+\}|(\\u[0-9A-Fa-f]{4}|'[^']*'|[^\s{}()\[\];'])[*?]")
 
 
+def top_level_index(text, characters):
+    """The index of the first of `characters` outside sets "[...]", quotes and escapes, or None."""
+    depth, quoted, escaped = 0, False, False
+    for i, c in enumerate(text):
+        if escaped:
+            escaped = False
+        elif c == "\\":
+            escaped = True
+        elif c == "'":
+            quoted = not quoted
+        elif quoted:
+            pass
+        elif c == "[":
+            depth += 1
+        elif c == "]" and depth > 0:
+            depth -= 1
+        elif depth == 0 and c in characters:
+            return i
+    return None
+
+
 def without_sets(text):
     """The text with its sets "[...]" (also nested) and "." (any character, a set too; not quoted or escaped) taken
     out (2026-11-28, seed 77: `.* 😀 . { . > ŉ;` is the ante context class with the set "." after the character)."""
@@ -51,10 +72,14 @@ def emoji_in_ante_context(rules):
             continue
         # The escapes first, whose braces are not the context's: the character itself, and a property as a set.
         rule = re.sub(r"\\[pP]\{[^}]*\}", "[P]", EMOJI.sub("\U0001F600", rule))
-        left = re.split(r"[<>\u2190\u2192\u2194]", rule)[0]
-        if "{" not in left:
+        # The operator and the context mark outside sets, quotes and escapes (2026-11-28, seed 80: a quoted '>' and the
+        # "{" of the set [{ab}c] were taken for them).
+        operator = top_level_index(rule, "<>\u2190\u2192\u2194")
+        left = rule if operator is None else rule[:operator]
+        mark = top_level_index(left, "{")
+        if mark is None:
             continue
-        ante = left[:left.index("{")]
+        ante = left[:mark]
         for m in EMOJI.finditer(ante):
             rest = without_sets(ante[m.end():])
             if not SKIPPABLE.sub("", rest):
