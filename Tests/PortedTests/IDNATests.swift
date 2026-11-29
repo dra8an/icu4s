@@ -5,7 +5,7 @@
 import Foundation
 import Testing
 import Core
-import IDNA
+@testable import IDNA
 import TestSupport
 
 private let testData = LoadedData.checkout + "/experiments/02-icu4c-manifest/work/src/icu4c/source/test/testdata/"
@@ -91,6 +91,22 @@ private func unescape(_ text: String) -> String? {
     }
 
     /// TestSomeCases in part: known results.
+    /// The ASCII path of `normalize` (S2, 2026-11-28): the mapping of the data lowercases A to Z and keeps every other
+    /// ASCII character.
+    @Test func asciiMapping() {
+        let p = full.idnaData.converter()
+        for c in UInt32(0)..<0x80 {
+            let value = p.data.mapping.value(c)
+            if (0x41...0x5A).contains(c) {
+                var mapped: [UInt32] = []
+                p.data.mapping.appendUnits(Int(value >> 8), Int((value >> 1) & 0x7F), to: &mapped)
+                #expect(value & 1 != 0 && mapped == [c + 0x20], "\(c)")
+            } else {
+                #expect(value & 1 == 0, "\(c)")
+            }
+        }
+    }
+
     @Test func someCases() {
         let p = full.idnaData.converter()
         #expect(p.toASCII("www.eXample.cOm").text == "www.example.com")

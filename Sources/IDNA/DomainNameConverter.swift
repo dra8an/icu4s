@@ -149,6 +149,9 @@ public struct DomainNameConverter: Sendable {
 
     /// The mapping and normalization of ICU4C's "uts46" normalizer.
     func normalize(_ units: ArraySlice<UInt16>) -> [UInt16] {
+        // ASCII: the mapping lowercases A to Z and keeps the rest (IDNATests checks it against the data), and ASCII is in
+        // NFC (S2, 2026-11-28: the "xn--" labels of toUnicode went through the trie and the quick check).
+        if !units.contains(where: { $0 >= 0x80 }) { return units.map { $0 >= 0x41 && $0 <= 0x5A ? $0 + 0x20 : $0 } }
         // The code points, then the String in one pass (S2: appending to a UnicodeScalarView one at a time is slow).
         var mapped: [UInt32] = []
         mapped.reserveCapacity(units.count)
@@ -192,6 +195,8 @@ public struct DomainNameConverter: Sendable {
         // NFC, which the quick check says without the round trip through strings (S2, 2026-11-24). A surrogate alone,
         // or a code point that the mapping changes: the round trip.
         var i = 0
+        var points: [UInt32] = []
+        points.reserveCapacity(units.count)
         while i < units.count {
             var c = UInt32(units[i])
             i += 1
@@ -201,7 +206,10 @@ public struct DomainNameConverter: Sendable {
                 i += 1
             }
             if data.mapping.value(c) & 1 != 0 { return normalize(units[...]) == units }
+            points.append(c)
         }
+        // The quick check's yes is NFC (most labels), without the String (S2, 2026-11-28); else the full check.
+        if nfc.checkScalars(points, stopAtMaybe: true) == .yes { return true }
         return nfc.isNormalized(string(fromUTF16: units))
     }
 
@@ -260,9 +268,16 @@ public struct DomainNameConverter: Sendable {
             guard !bytes.contains(where: { $0 >= 0x80 }) else { return nil }   // before anything is allocated
             var info = Info(), dest: [UInt8] = [], labelStart = 0, i = 0
             dest.reserveCapacity(bytes.count)
-            guard asciiPath(bytes, &dest, &info, isLabel, toASCII, &labelStart, &i) else { return nil }
-            return DomainNameResult(text: String(decoding: dest, as: UTF8.self), errors: DomainNameErrors(rawValue: info.errors),
-                                    isTransitionalDifferent: info.isTransDiff)
+            if asciiPath(bytes, &dest, &info, isLabel, toASCII, &labelStart, &i) {
+                return DomainNameResult(text: String(decoding: dest, as: UTF8.self), errors: DomainNameErrors(rawValue: info.errors),
+                                        isTransitionalDifferent: info.isTransDiff)
+            }
+            // An ASCII text that the ASCII path stopped in (an "xn--" label): its UTF-16 units are its bytes, at the same
+            // places, so the Unicode path goes on from there (S2, 2026-11-28: the ASCII path ran again on UTF-16).
+            let src = bytes.map(UInt16.init)
+            var dest16 = dest.map(UInt16.init)
+            dest16.reserveCapacity(src.count)
+            return finish(src, &dest16, &info, labelStart, i, isLabel, toASCII)
         }), let fast { return fast }
         let src = utf16Units(of: text)
         var info = Info()
@@ -278,12 +293,17 @@ public struct DomainNameConverter: Sendable {
         var labelStart = 0
         var i = 0
         if src.withUnsafeBufferPointer({ asciiPath($0, &dest, &info, isLabel, toASCII, &labelStart, &i) }) { return result() }
+        return finish(src, &dest, &info, labelStart, i, isLabel, toASCII)
+    }
+
+    /// The Unicode path of `process` from where the ASCII path stopped (`labelStart`, `i`), and the result.
+    func finish(_ src: [UInt16], _ dest: inout [UInt16], _ info: inout Info, _ labelStart: Int, _ i: Int, _ isLabel: Bool, _ toASCII: Bool) -> DomainNameResult {
         info.errors |= info.labelErrors
         processUnicode(src, labelStart, i, isLabel, toASCII, &dest, &info)
         if info.isBiDi && info.errors & DomainNameConverter.severeErrors == 0 && (!info.isOkBiDi || (labelStart > 0 && !DomainNameConverter.isASCIIOkBiDi(dest, labelStart))) {
             info.errors |= DomainNameErrors.bidi.rawValue
         }
-        return result()
+        return DomainNameResult(text: string(fromUTF16: dest), errors: DomainNameErrors(rawValue: info.errors), isTransitionalDifferent: info.isTransDiff)
     }
 
     func processUnicode(_ src: [UInt16], _ start: Int, _ mappingStart: Int, _ isLabel: Bool, _ toASCII: Bool, _ dest: inout [UInt16], _ info: inout Info) {
@@ -713,9 +733,13 @@ enum Punycode {
     }
 
     /// nil for an error.
-    static func decode(_ src: ArraySlice<UInt16>) -> [UInt16]? {
-        let src = Array(src)
-        guard src.count <= 2000 else { return nil }
+    static func decode(_ slice: ArraySlice<UInt16>) -> [UInt16]? {
+        guard slice.count <= 2000 else { return nil }
+        // The slice's units from 0 (S2, 2026-11-28: no copy of the label).
+        return slice.withUnsafeBufferPointer { src -> [UInt16]? in decode(src) }
+    }
+
+    static func decode(_ src: UnsafeBufferPointer<UInt16>) -> [UInt16]? {
         var j = src.count
         while j > 0 {
             j -= 1
