@@ -134,11 +134,11 @@ struct LMBCSToUnicode: ToUnicodeMachine {
             if byte >= LMBCS.doubleOptGroupStart {
                 guard enough(2) else { return (0xffff, .truncatedCharacter) }
                 if Int(source[at]) == byte {
-                    let unit = table.simpleGetNextUChar([source[at + 1]])
+                    let unit = table.simpleGetNextUChar(source[at + 1], count: 1)
                     at += 2
                     return (unit & 0xffff, nil)
                 }
-                let unit = table.simpleGetNextUChar([source[at], source[at + 1]])
+                let unit = table.simpleGetNextUChar(source[at], source[at + 1], count: 2)
                 at += 2
                 return (unit & 0xffff, nil)
             }
@@ -146,16 +146,16 @@ struct LMBCSToUnicode: ToUnicodeMachine {
             let next = source[at]
             at += 1
             if next >= 0x80 { return (table.stateTable[Int(next)] & 0xffff, nil) }
-            return (setup.tables[LMBCS.groupExcept]!.simpleGetNextUChar([UInt8(byte), next]) & 0xffff, nil)
+            return (setup.tables[LMBCS.groupExcept]!.simpleGetNextUChar(UInt8(byte), next, count: 2) & 0xffff, nil)
         }
         // A byte of 0x80 and more: the optimization group.
         let table = setup.tables[setup.optGroup]!
         if setup.optGroup >= LMBCS.doubleOptGroupStart {
             if table.stateTable[byte] & 0x80000000 != 0 {
-                return (table.simpleGetNextUChar([UInt8(byte)]) & 0xffff, nil)
+                return (table.simpleGetNextUChar(UInt8(byte), count: 1) & 0xffff, nil)
             }
             guard enough(1) else { return (0xffff, .truncatedCharacter) }
-            let unit = table.simpleGetNextUChar([UInt8(byte), source[at]])
+            let unit = table.simpleGetNextUChar(UInt8(byte), source[at], count: 2)
             at += 1
             return (unit & 0xffff, nil)
         }

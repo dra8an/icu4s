@@ -447,7 +447,7 @@ struct ISO2022ToUnicode: ToUnicodeMachine {
         let leadIsOk = (0x21...0x7e).contains(char), trailIsOk = (0x21...0x7e).contains(trailByte)
         if leadIsOk && trailIsOk {
             at += 1
-            var bytes: [UInt8]
+            var bytes: (UInt8, UInt8)
             if cs == CS.jisx208 {
                 // _2022ToSJIS.
                 var c1 = UInt8(char), c2 = UInt8(trailByte)
@@ -459,14 +459,14 @@ struct ISO2022ToUnicode: ToUnicodeMachine {
                 }
                 c1 >>= 1
                 c1 = c1 <= 0x2f ? c1 + 0x70 : c1 <= 0x3f ? c1 + 0xb0 : 0
-                bytes = [c1, c2]
+                bytes = (c1, c2)
             } else {
                 var value = (char << 8) | trailByte
                 if cs == CS.ksc5601 { value += 0x8080 }
-                bytes = [UInt8(value >> 8 & 0xff), UInt8(value & 0xff)]
+                bytes = (UInt8(value >> 8 & 0xff), UInt8(value & 0xff))
             }
             char = (char << 8) | trailByte
-            unit = setup.tables[cs]!.simpleGetNextUChar(bytes)
+            unit = setup.tables[cs]!.simpleGetNextUChar(bytes.0, bytes.1, count: 2)
         } else if !(trailIsOk || CS.isControl(trailByte)) {
             at += 1
             char = 0x10000 | (char << 8) | trailByte
@@ -523,14 +523,14 @@ struct ISO2022ToUnicode: ToUnicodeMachine {
                 let leadIsOk = (0x21...0x7e).contains(char), trailIsOk = (0x21...0x7e).contains(trailByte)
                 if leadIsOk && trailIsOk {
                     at += 1
-                    unit = table.simpleGetNextUChar([UInt8(char + 0x80), UInt8(trailByte + 0x80)])
+                    unit = table.simpleGetNextUChar(UInt8(char + 0x80), UInt8(trailByte + 0x80), count: 2)
                     char = (char << 8) | trailByte
                 } else if !(trailIsOk || CS.isControl(trailByte)) {
                     at += 1
                     char = ((char << 8) | trailByte) & 0xffff
                 }
             } else if char <= 0x7f {
-                unit = table.simpleGetNextUChar([UInt8(char)])
+                unit = table.simpleGetNextUChar(UInt8(char), count: 1)
             }
             if unit < 0xfffe {
                 out.append(UInt16(unit), at - (char <= 0xff ? 1 : 2))
@@ -618,9 +618,9 @@ struct ISO2022ToUnicode: ToUnicodeMachine {
                     at += 1
                     let cs = state.cs[state.g]
                     if cs >= CS.cns11643_0 {
-                        unit = setup.tables[CS.cns11643]!.simpleGetNextUChar([UInt8(0x80 + cs - CS.cns11643_0), UInt8(char), UInt8(trailByte)])
+                        unit = setup.tables[CS.cns11643]!.simpleGetNextUChar(UInt8(0x80 + cs - CS.cns11643_0), UInt8(char), UInt8(trailByte), count: 3)
                     } else {
-                        unit = setup.tables[cs].map { $0.simpleGetNextUChar([UInt8(char), UInt8(trailByte)]) } ?? 0xffff
+                        unit = setup.tables[cs].map { $0.simpleGetNextUChar(UInt8(char), UInt8(trailByte), count: 2) } ?? 0xffff
                     }
                     char = (char << 8) | trailByte
                 } else if !(trailIsOk || CS.isControl(trailByte)) {

@@ -69,7 +69,7 @@ struct HZToUnicode: ToUnicodeMachine {
                 unit = 0xFFFF
                 let leadIsOk = (0x21...0x7D).contains(first), trailIsOk = (0x21...0x7E).contains(byte)
                 if leadIsOk && trailIsOk {
-                    unit = gb.simpleGetNextUChar([first + 0x80, byte + 0x80])
+                    unit = gb.simpleGetNextUChar(first + 0x80, byte + 0x80, count: 2)
                     errorBytes = [first, byte]
                 } else if trailIsOk {
                     at -= 1

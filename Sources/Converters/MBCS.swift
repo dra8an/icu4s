@@ -131,17 +131,19 @@ package final class MBCSTable: @unchecked Sendable {
 
     /// ucnv_MBCSSimpleGetNextUChar: the code point of exactly these bytes; 0xfffe: unassigned, 0xffff: illegal.
     /// (The converters with states read the bytes of their character sets with it.)
-    func simpleGetNextUChar(_ bytes: [UInt8]) -> UInt32 {
-        guard !bytes.isEmpty else { return 0xffff }
+    /// The bytes are values, not an array (S2, 2026-11-28: an array of 1 to 3 bytes was made for each character of
+    /// ISO-2022, HZ and LMBCS): `count` of `b0`, `b1`, `b2`.
+    func simpleGetNextUChar(_ b0: UInt8, _ b1: UInt8 = 0, _ b2: UInt8 = 0, count: Int) -> UInt32 {
+        guard count > 0 else { return 0xffff }
         var offset = 0, state = dbcsOnlyState, i = 0
         var c: UInt32
         while true {
-            let entry = stateTable[state * 256 + Int(bytes[i])]
+            let entry = stateTable[state * 256 + Int(i == 0 ? b0 : i == 1 ? b1 : b2)]
             i += 1
             if entry & 0x80000000 == 0 {
                 state = Int(entry >> 24)
                 offset += Int(entry & 0xffffff)
-                if i == bytes.count { return 0xffff }
+                if i == count { return 0xffff }
                 continue
             }
             let action = Int((entry >> 20) & 0xf)
@@ -175,11 +177,12 @@ package final class MBCSTable: @unchecked Sendable {
             }
             break
         }
-        if i != bytes.count { return 0xffff }
+        if i != count { return 0xffff }
         if c == 0xfffe, let ext {
             // ucnv_extSimpleMatchToU.
+            let bytes = Array([b0, b1, b2].prefix(count))   // only here, where the table has no value
             let (match, value) = ExtensionTable(cx: ext).matchToU(sisoState: -1, pre: bytes, src: [], flush: true)
-            return match == bytes.count && value <= 0x2fffff ? value - 0x1f0000 : 0xfffe
+            return match == count && value <= 0x2fffff ? value - 0x1f0000 : 0xfffe
         }
         return c
     }
