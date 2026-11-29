@@ -147,7 +147,11 @@ public struct NumberOptionsFormatter: Sendable, NumberPiecesWriter {
 
     /// RoundingImpl::apply of ICU4C, with the precision of the settings, of a conversion, of compact notation or of the
     /// currency.
-    package func round(_ value: inout DecimalQuantity) {
+    package func round(_ value: inout DecimalQuantity) { round(&value, convertedPrecision: convertedPrecision) }
+
+    /// `round` with the precision of a conversion given (no copy of the formatter to set it: S2, 2026-11-28, the copies
+    /// were 14% of a number with a usage).
+    func round(_ value: inout DecimalQuantity, convertedPrecision: NumberPrecision?) {
         if writesAsIs { return }
         var precision = convertedPrecision ?? options.precision ?? .fraction(min: 0, max: 6)
         if options.precision == nil && convertedPrecision == nil {
@@ -165,20 +169,16 @@ public struct NumberOptionsFormatter: Sendable, NumberPiecesWriter {
 
     /// A number as the formatter rounds it, for a conversion that needs it before the number is written.
     package func rounded(_ value: Double, precision: NumberPrecision?) -> Double {
-        var copy = self
-        copy.convertedPrecision = precision
         var quantity = DecimalQuantity(value)
-        copy.round(&quantity)
+        round(&quantity, convertedPrecision: precision)
         return quantity.doubleValue
     }
 
     /// The plural form of a number as the formatter rounds it; "other" for a number that is not finite.
     package func pluralCategory(ofRounded value: Double, precision: NumberPrecision?) -> PluralCategory {
         if value.isNaN || value.isInfinite { return .other }
-        var copy = self
-        copy.convertedPrecision = precision
         var quantity = DecimalQuantity(value)
-        copy.round(&quantity)
+        round(&quantity, convertedPrecision: precision)
         return pluralRules?.category(quantity.pluralOperands()) ?? .other
     }
 
@@ -222,15 +222,21 @@ public struct NumberOptionsFormatter: Sendable, NumberPiecesWriter {
         if let rules, let text = Digits.byRules(input.doubleValue, rules: rules.text, symbols: rules.symbols) { return text }
         if let byHand, let whole = Int(exactly: input.doubleValue), whole >= 0 { return byHand.text(whole) }
         if let unitConversion {
+            // The converted number, as the formatter without its conversion and unit patterns would write it with the
+            // conversion's pattern and precision (S2, 2026-11-28: a copy of the formatter with those changed was made
+            // for each number).
             let converted = unitConversion(input.doubleValue, self)
-            var plain = self
-            plain.unitConversion = nil
-            plain.unitPatterns = nil
-            plain.convertedPattern = converted.pattern
-            plain.convertedPrecision = converted.precision
-            return plain.formatChecked(DecimalQuantity(converted.value))
+            return formatChecked(DecimalQuantity(converted.value), pattern: converted.pattern, precision: converted.precision, unitPatterns: nil)
         }
         let made = pieces(input, approximately: false)
+        return made.tooManyDigits ? nil : assemble(made)
+    }
+
+    /// `formatChecked` of a converted number, with its pattern, its precision and the unit patterns given.
+    private func formatChecked(_ input: DecimalQuantity, pattern: String?, precision: NumberPrecision?, unitPatterns: [String?]?) -> String? {
+        if let rules, let text = Digits.byRules(input.doubleValue, rules: rules.text, symbols: rules.symbols) { return text }
+        if let byHand, let whole = Int(exactly: input.doubleValue), whole >= 0 { return byHand.text(whole) }
+        let made = pieces(input, approximately: false, pattern: pattern, precision: precision, unitPatterns: unitPatterns)
         return made.tooManyDigits ? nil : assemble(made)
     }
 
@@ -240,13 +246,17 @@ public struct NumberOptionsFormatter: Sendable, NumberPiecesWriter {
     package func pieces(_ input: DecimalQuantity, approximately: Bool = false) -> NumberPieces {
         if let unitConversion {
             let converted = unitConversion(input.doubleValue, self)
-            var plain = self
-            plain.unitConversion = nil
-            plain.unitPatterns = nil
-            plain.convertedPattern = converted.pattern
-            plain.convertedPrecision = converted.precision
-            return plain.pieces(DecimalQuantity(converted.value), approximately: approximately)
+            return pieces(DecimalQuantity(converted.value), approximately: approximately, pattern: converted.pattern, precision: converted.precision,
+                          unitPatterns: nil)
         }
+        return pieces(input, approximately: approximately, pattern: convertedPattern, precision: convertedPrecision, unitPatterns: unitPatterns)
+    }
+
+    /// `pieces` with the pattern and precision of a conversion and the unit patterns given, not read from the formatter
+    /// (so that a converted number needs no copy of the formatter).
+    private func pieces(_ input: DecimalQuantity, approximately: Bool, pattern convertedPattern: String?, precision convertedPrecision: NumberPrecision?,
+                        unitPatterns: [String?]?) -> NumberPieces {
+        func round(_ value: inout DecimalQuantity) { self.round(&value, convertedPrecision: convertedPrecision) }
         var value = input
         scale(&value)
         var exponentText = ""
@@ -276,7 +286,7 @@ public struct NumberOptionsFormatter: Sendable, NumberPiecesWriter {
         case .compact:
             // The module CompactNumbers moves and rounds the number, and gives the pattern for it.
             guard let compact, !value.isNaN, !value.isInfinite else { round(&value); break }
-            let found = compact.apply(&value, round: { self.round(&$0) }, rules: pluralRules)
+            let found = compact.apply(&value, round: { round(&$0) }, rules: pluralRules)
             if let parsed = found.pattern { (pattern, omitsNumber, ownPattern) = (parsed, found.omitsNumber, false) }
         case .scientific(let engineering, let minExponentDigits, let exponentSign):
             var zeroFraction: Int?
@@ -285,7 +295,7 @@ public struct NumberOptionsFormatter: Sendable, NumberPiecesWriter {
             }
             exponentText = writer.scientific(&value, interval: options.scientificInterval ?? (engineering ? 3 : 1), requireMinInteger: options.requireMinInteger,
                                              zeroFraction: zeroFraction, minExponentDigits: minExponentDigits, exponentSign: exponentSign,
-                                             round: { self.round(&$0) })
+                                             round: { round(&$0) })
         }
         // The plural form is chosen before the width of the whole part cuts digits, as ICU4C (IntegerWidth applies when the
         // number is written): "1" with integer-width-trunc in scientific notation is "0E0 meter" (found 2026-11-25 by the
