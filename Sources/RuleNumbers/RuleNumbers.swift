@@ -72,10 +72,13 @@ enum PreparedRuleNumbers {
 }
 
 /// The rules of one numbering system, read from their text.
-struct RuleNumbers: Sendable {
+/// The rules of a numbering system, read once (made by `PreparedRuleNumbers`, kept for the process): a final class
+/// with only constants, as the project's rule for read-only state (S2, 2026-11-28: as a struct, each engine, rule set and
+/// rule that was read was copied, with its arrays retained).
+final class RuleNumbers: Sendable {
     /// The symbols of the locale for a decimal pattern of a rule: the decimal and group separators, the minus sign.
-    struct Symbols: Sendable {
-        var decimal = ".", group = ",", minus = "-"
+    final class Symbols: Sendable {
+        let decimal: String, group: String, minus: String
         init(decimal: String = ".", group: String = ",", minus: String = "-") {
             (self.decimal, self.group, self.minus) = (decimal, group, minus)
         }
@@ -116,7 +119,8 @@ struct RuleNumbers: Sendable {
 
     enum RuleKind: Sendable { case normal, negative, improperFraction, properFraction, master }
 
-    struct Rule: Sendable {
+    /// A rule while the rules are read.
+    struct RuleDraft {
         var kind = RuleKind.normal
         var base: Int64 = 0
         var radix: Int64 = 10
@@ -125,22 +129,47 @@ struct RuleNumbers: Sendable {
         var substitutions: [Substitution] = []
 
         var divisor: Int64 { RuleNumbers.power(radix, exponent) }
+    }
+
+    /// A rule set while the rules are read.
+    struct RuleSetDraft {
+        var name: String
+        var rules: [RuleDraft] = []
+        var negative: RuleDraft?, improperFraction: RuleDraft?, properFraction: RuleDraft?, master: RuleDraft?
+    }
+
+    /// A rule, read.
+    final class Rule: Sendable {
+        let kind: RuleKind, base: Int64, radix: Int64, exponent: Int, divisor: Int64
+        let text: [Unicode.Scalar]
+        let substitutions: [Substitution]
+
+        init(_ draft: RuleDraft) {
+            (kind, base, radix, exponent, divisor) = (draft.kind, draft.base, draft.radix, draft.exponent, draft.divisor)
+            (text, substitutions) = (draft.text, draft.substitutions)
+        }
 
         /// NFRule::shouldRollBack: an exact multiple of the divisor takes the rule before, when this rule's base is not one.
         func rollsBack(_ number: Int64) -> Bool {
             guard radix != 0, substitutions.contains(where: { $0.kind == .modulus }) else { return false }
-            let divisor = self.divisor
             return divisor != 0 && number % divisor == 0 && base % divisor != 0
         }
     }
 
-    struct RuleSet: Sendable {
-        var name: String
-        var rules: [Rule] = []
-        var negative: Rule?, improperFraction: Rule?, properFraction: Rule?, master: Rule?
+    /// A rule set, read.
+    final class RuleSet: Sendable {
+        let name: String
+        let rules: [Rule]
+        let negative: Rule?, improperFraction: Rule?, properFraction: Rule?, master: Rule?
+
+        init(_ draft: RuleSetDraft) {
+            (name, rules) = (draft.name, draft.rules.map(Rule.init))
+            (negative, improperFraction) = (draft.negative.map(Rule.init), draft.improperFraction.map(Rule.init))
+            (properFraction, master) = (draft.properFraction.map(Rule.init), draft.master.map(Rule.init))
+        }
     }
 
-    var sets: [RuleSet] = []
+    let sets: [RuleSet]
     let symbols: Symbols
 
     /// The rules of a system: rule sets "%name:" each with its rules ("10: ժ[>>];"). The first set is the one that
@@ -170,13 +199,15 @@ struct RuleNumbers: Sendable {
         }
         guard !bodies.isEmpty else { return nil }
         let names = bodies.map(\.0)
+        var drafts: [RuleSetDraft] = []
         for (name, body) in bodies {
-            var set = RuleSet(name: name)
+            var set = RuleSetDraft(name: name)
             for description in body.split(separator: ";", omittingEmptySubsequences: true) {
                 guard RuleNumbers.add(String(description), to: &set, names: names) else { return nil }
             }
-            sets.append(set)
+            drafts.append(set)
         }
+        sets = drafts.map(RuleSet.init)
     }
 
     // MARK: Reading the rules
@@ -201,7 +232,7 @@ struct RuleNumbers: Sendable {
 
     /// One rule ("10: ժ[>>]", "x.x: <<点>>>", "10000/1000: <<千[>>]"), as NFRule::makeRules: a rule with optional text
     /// whose base is a multiple of its divisor is 2 rules, the exact multiple without the text, the rest with it.
-    static func add(_ description: String, to set: inout RuleSet, names: [String]) -> Bool {
+    static func add(_ description: String, to set: inout RuleSetDraft, names: [String]) -> Bool {
         guard let colon = description.firstIndex(of: ":") else { return false }
         let head = description[..<colon].trimmingCharacters(in: " ")
         // The text after the colon, without the spaces before it (by Unicode scalars: a space and a combining mark
@@ -209,7 +240,7 @@ struct RuleNumbers: Sendable {
         var scalars = Array(description[description.index(after: colon)...].unicodeScalars)
         while scalars.first == " " { scalars.removeFirst() }
         if scalars.first == "'" { scalars.removeFirst() }
-        var rule = Rule()
+        var rule = RuleDraft()
         switch head {
         case "-x": rule.kind = .negative
         case "x.x": rule.kind = .improperFraction
@@ -247,7 +278,7 @@ struct RuleNumbers: Sendable {
     }
 
     /// NFRule::extractSubstitutions: at most 2 substitutions, each taken out of the text.
-    static func extract(_ given: [Unicode.Scalar], into rule: inout Rule, names: [String], predecessor: Int?) -> Bool {
+    static func extract(_ given: [Unicode.Scalar], into rule: inout RuleDraft, names: [String], predecessor: Int?) -> Bool {
         var text = given
         rule.substitutions = []
         for _ in 0..<2 {
@@ -453,20 +484,23 @@ struct RuleNumbers: Sendable {
 
     /// The digits after the decimal point of the shortest decimal form of a number, rounded to 20 digits.
     static func fractionDigits(_ number: Double) -> [Int] {
-        var text = "\(abs(number))"
-        var exponent = 0
-        if let e = text.firstIndex(where: { $0 == "e" || $0 == "E" }) {
-            exponent = Int(text[text.index(after: e)...]) ?? 0
-            text = String(text[..<e])
+        // On the UTF-8 of the shortest form ("1234.5", "1e-05", "1.5e+20"), not its Characters (S2, 2026-11-28: a
+        // Character's digit value is a Unicode property lookup, a third of the time of a number of zh-hant).
+        let text = Array("\(abs(number))".utf8)
+        var end = text.count, exponent = 0
+        if let e = text.firstIndex(where: { $0 == UInt8(ascii: "e") || $0 == UInt8(ascii: "E") }) {
+            exponent = Int(String(decoding: text[(e + 1)...], as: UTF8.self)) ?? 0
+            end = e
         }
-        let parts = text.split(separator: ".", omittingEmptySubsequences: false)
-        let whole = Array(parts[0]), fraction = parts.count > 1 ? Array(parts[1]) : []
-        var digits = whole + fraction
-        var point = whole.count + exponent
-        if point < 0 { digits = Array(repeating: "0", count: -point) + digits; point = 0 }
+        let dot = text[..<end].firstIndex(of: UInt8(ascii: "."))
+        let wholeCount = dot ?? end
+        var digits = Array(text[..<wholeCount])
+        if let dot { digits += text[(dot + 1)..<end] }
+        var point = wholeCount + exponent
+        if point < 0 { digits = Array(repeating: UInt8(ascii: "0"), count: -point) + digits; point = 0 }
         var after = point < digits.count ? Array(digits[point...]) : []
-        while after.last == "0" { after.removeLast() }
-        return after.prefix(20).compactMap { $0.wholeNumberValue }
+        while after.last == UInt8(ascii: "0") { after.removeLast() }
+        return after.prefix(20).compactMap { $0 >= 0x30 && $0 <= 0x39 ? Int($0 - 0x30) : nil }
     }
 
     /// A number in a decimal pattern of a rule (rounded half even to its fraction digits). Latin digits, the
