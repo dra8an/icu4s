@@ -177,14 +177,26 @@ struct ZoneNames: Sendable {
     /// The zone that a metazone has for a region, or else for the world.
     func referenceZone(of metazone: String, region: String) -> String? {
         guard let pairs = text(17, "+" + metazone) else { return nil }
-        var world: String?
-        for pair in pairs.split(separator: ";") {
-            let parts = pair.split(separator: "=", maxSplits: 1)
-            guard parts.count == 2 else { continue }
-            if parts[0] == region { return String(parts[1]) }
-            if parts[0] == "001" { world = String(parts[1]) }
+        // "region=zone;region=zone", read on the bytes (S2, 2026-11-28: two splits into Substrings on each call were 44%
+        // of a generic name). As the splits read it: empty pairs and pairs with no "=" are left out, the first "="
+        // divides, and the first pair of the region wins, else the last pair of the world ("001").
+        let bytes = Array(pairs.utf8), wanted = Array(region.utf8)
+        var world: Range<Int>?
+        var pairStart = 0
+        while pairStart < bytes.count {
+            var pairEnd = pairStart
+            while pairEnd < bytes.count, bytes[pairEnd] != UInt8(ascii: ";") { pairEnd += 1 }
+            var equals = pairStart
+            while equals < pairEnd, bytes[equals] != UInt8(ascii: "=") { equals += 1 }
+            if equals > pairStart, equals + 1 < pairEnd {   // the splits drop empty parts
+                if bytes[pairStart..<equals].elementsEqual(wanted) { return String(decoding: bytes[(equals + 1)..<pairEnd], as: UTF8.self) }
+                if equals - pairStart == 3, bytes[pairStart] == 0x30, bytes[pairStart + 1] == 0x30, bytes[pairStart + 2] == 0x31 {
+                    world = (equals + 1)..<pairEnd
+                }
+            }
+            pairStart = pairEnd + 1
         }
-        return world
+        return world.map { String(decoding: bytes[$0], as: UTF8.self) }
     }
 
     /// The name of a zone by its place: "Germany Time" for a zone that stands for its region, or else
