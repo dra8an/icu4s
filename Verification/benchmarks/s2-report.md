@@ -225,3 +225,33 @@ as the city above (size first).
 Bidi (2.6–2.7×): about 15 allocations a call (43% of the time with reference counting), where ICU4C reuses one
 UBiDi object; the resolver returns an immutable, Sendable result, so reusing buffers would be a change of the API
 (a question for the user).
+
+## Day 5 (2026-11-28): the slowest rows, on the user's instruction
+
+The user, on 2026-11-28: "if you run out of stuff before monday. focus on the modules that you marked as the
+slowest". Each change keeps every output (the benchmark's hashes, the tests, the components of the verify), and
+each is measured for size (`app-size-s2-*.txt` of that day). Against ICU4C with the conversion (the bar):
+
+| Row | Before | After | ICU4C | Ratio before → after | What changed |
+|---|---:|---:|---:|---|---|
+| number.rule.zh-hant | 95,659 | 1,194 | 750 | 127× → 1.6× | prepared engines kept (decided alone), one buffer of scalars, decimal patterns read once, fraction digits on bytes, final classes |
+| number.rule.ja-jpan | 27,915 | 1,058 | 681 | 41× → 1.55× | the same |
+| number.rule.en-armn | 77,411 | 848 | 362 | 214× → 2.3× | the same |
+| unicodeset.parse | 122,870 | 3,331 | 11,965 | 10× → 0.28× | the list of each property value kept (decided alone) |
+| units.identifier | 2,085 | 918 | 423 | 4.6× → 2.2× | fixed tokens as bytes, the root data directly, names tried up to 3 dashes ahead, values read as bytes |
+| converter.encode.Big5 | 200 | 89 | 51 | 3.8× → 1.7× | the substitute written by the fast path; the machine only for the rest |
+| idna.tounicode.ru | 887 | 728 | 252 | 3.5× → 2.9× | the UTF-16 path goes on where the ASCII path stopped; ASCII normalized without the trie |
+| date.zone.location.de | 653 | 535 | 225 | 2.9× → 2.4× | a zone's city from its identifier on the bytes |
+
+(Nanoseconds for one item, release builds; "before" from the morning's runs, "after" under a verify's load, so a
+little slow.)
+
+Left, with the reason:
+- ISO-2022-JP (3.4× encode, 2.6× decode): 37% of a call is the machine made for it (an existential box and its
+  destroy) and the UTF-16 array of the text: the open question of the converters' machines.
+- IDNA toASCII (2.5–3.1×): Punycode's loops, the mapping trie and the NFC quick check, as ICU4C's; nothing cheap left.
+- Bidi (2.5–2.6×): the reference algorithm's passes over an index array, where ICU4C has one table-driven pass;
+  a rewrite of the resolver, not done in an unattended run.
+- StringPrep nameprep (2.5×): a lookup in each of several structures for each code point, where ICU4C has one trie;
+  a hint for the Unicode 3.2 set would save about 13% for a new function in every app with properties: not done.
+- A faster binary search of Core's string lists: 8–11% on zone names for +312 bytes in every app: not kept.
