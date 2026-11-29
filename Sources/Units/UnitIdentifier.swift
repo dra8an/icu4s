@@ -291,21 +291,15 @@ extension MeasureUnitImpl {
             }
             if place == source.count, start < source.count, source[start] != 45, dashes <= MeasureUnitImpl.dashesInNames { ends.append(source.count) }
             for end in ends.reversed() where end - start > (best?.length ?? 0) {
-                let text = String(decoding: source[start..<end], as: UTF8.self)
-                let number = UnitData.number(text)
-                if let found = data.text(UnitData.key(number, 1, UnitData.simple)) {
-                    let fields = found.split(separator: " ")
-                    if fields.count == 3, fields[2] == text, let quantity = Int(fields[0]), let place = Int(fields[1]) {
-                        best = (end - start, .simple(name: text, quantity: quantity, index: place))
-                        break
-                    }
+                let name = source[start..<end]
+                let number = UnitData.number(bytes: name)
+                if let found = data.text(UnitData.key(number, 1, UnitData.simple)), let (quantity, place) = UnitData.simpleFields(found, name: name) {
+                    best = (end - start, .simple(name: String(decoding: name, as: UTF8.self), quantity: quantity, index: place))
+                    break
                 }
-                if let found = data.text(UnitData.key(number, 1, UnitData.oldName)) {
-                    let fields = found.split(separator: " ")
-                    if fields.count == 2, fields[0] == text {
-                        best = (end - start, .oldName(replacement: String(fields[1])))
-                        break
-                    }
+                if let found = data.text(UnitData.key(number, 1, UnitData.oldName)), let replacement = UnitData.oldNameReplacement(found, name: name) {
+                    best = (end - start, .oldName(replacement: replacement))
+                    break
                 }
             }
             if let best {

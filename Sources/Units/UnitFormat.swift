@@ -30,9 +30,39 @@ package struct UnitData {
     }
 
     /// The number of a unit in a key, from its letters ("meter"): as unit_number() of the data build.
-    static func number(_ name: String) -> Int {
-        let value = TableReader.fnv1a(name)
-        return 64 + Int((value ^ (value >> 16)) & 0xFFFF) % 65472
+    static func number(_ name: String) -> Int { fold(TableReader.fnv1a(name)) }
+
+    /// `number` of the UTF-8 of a name (a small String: CLDR's unit names have at most 15 bytes, which need no memory).
+    static func number(bytes: ArraySlice<UInt8>) -> Int { number(String(decoding: bytes, as: UTF8.self)) }
+
+    private static func fold(_ value: UInt32) -> Int { 64 + Int((value ^ (value >> 16)) & 0xFFFF) % 65472 }
+
+    /// The numbers of a simple unit's value, "<quantity> <index> <name>", when its name is `name` (read as bytes: S2,
+    /// 2026-11-28, a split of the value into Substrings was a quarter of the time of an identifier).
+    static func simpleFields(_ value: String, name: ArraySlice<UInt8>) -> (quantity: Int, index: Int)? {
+        var rest = value.utf8[...]
+        func number() -> Int? {
+            var n = 0, digits = 0
+            while let b = rest.first, b != 0x20 {
+                guard b >= 0x30, b <= 0x39, digits < 9 else { return nil }
+                (n, digits) = (n * 10 + Int(b - 0x30), digits + 1)
+                rest = rest.dropFirst()
+            }
+            guard digits > 0, rest.first == 0x20 else { return nil }
+            rest = rest.dropFirst()
+            return n
+        }
+        guard let quantity = number(), let index = number(), rest.elementsEqual(name) else { return nil }
+        return (quantity, index)
+    }
+
+    /// The replacement in an old name's value, "<old name> <replacement>", when the old name is `name`.
+    static func oldNameReplacement(_ value: String, name: ArraySlice<UInt8>) -> String? {
+        let utf8 = value.utf8
+        guard let space = utf8.firstIndex(of: 0x20), utf8[..<space].elementsEqual(name) else { return nil }
+        let rest = utf8[utf8.index(after: space)...]
+        guard !rest.isEmpty, !rest.contains(0x20) else { return nil }
+        return String(Substring(rest))
     }
 
     static func key(_ unit: Int, _ width: Int, _ form: Int, case aCase: Int = 0, gender: Int = 0) -> Int {

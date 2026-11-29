@@ -1,0 +1,5 @@
+# Scripts/app-size.py at dedd5fc+
+# case	stripped	over reference	content	content over reference	data bytes	property kinds (bytes)
+reference	96528	+0	47945	+0	5986	0 kinds, 0 bytes
+unit-identifier	581456	+484928	475464	+427519	6743	0 kinds, 0 bytes
+list	116688	+20160	64320	+16375	6324	0 kinds, 0 bytes
