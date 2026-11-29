@@ -56,8 +56,10 @@ The user: "Lets go through last night work and check your decisions and open que
   UnicodeSet parsing 10× (the cache, an open question), unit identifiers 4.6×, Big5 and ISO-2022-JP encoding and IDNA
   toUnicode 3.4–3.8×. (The "0.99" of the S2 report is its end of day 1, on 253 rows.) **Since then (2026-11-28, the
   user's instruction):** rule numbers 1.55–2.3× (decided alone: a cache of prepared engines), UnicodeSet parsing 0.28×
-  (decided alone: the cache), unit identifiers 2.2×, Big5 encoding 1.7×, IDNA toUnicode 2.8–3.0×; ISO-2022-JP left at
-  the open question of the converters' machines.
+  (decided alone: the cache), unit identifiers 2.2×, Big5 encoding 1.7×, IDNA toUnicode 2.8–3.0×, ISO-2022-JP decoding
+  2.3× (its encoding left at the open question of the converters' machines); and beyond the list: generic zone names
+  (vvvv) 0.9×, the other zone names 9–18% faster, units with a usage 1.1×. Left over 2.5×: IDNA toASCII, bidi,
+  StringPrep (`Verification/benchmarks/s2-report.md`, day 5).
 - **Decided alone, to review:** ICU4C's heuristic for Doubles under `rounding-mode-unnecessary` (digits past the 15th
   taken as noise) is not copied; the rest in the decided-alone list below.
 - **Coverage:** the full verify with 20 random seeds (2–20 and the default); single components and monkeys on up to
