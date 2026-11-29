@@ -17,7 +17,7 @@ The user: "Lets go through last night work and check your decisions and open que
 5. **Done 2026-11-24: the Chinese bug.** The user: the Chinese calendar is in upstream `main`, the feature branches are obsolete. Checked read-only against upstream `main`: still there (the same assert; the year and astronomy code the same as icu4s's copy); a debug build stops from about year 88,838 on and −110,793 back (wider than recorded). The bug file and the README updated; still accepted (decision 107).
 6. Then the go for the run until Monday: the 30-minute retry timer (CronCreate) and `caffeinate`.
 
-## Highlights of 2026-11-25 and 2026-11-26 (for a first look; the rows of the run summary below have the details)
+## Highlights of the run, 2026-11-25 to 2026-11-28 (for a first look; the rows of the run summary below have the details)
 
 - **A bug in the user's swift-foundation Hebrew calendar (upstream `main`, #1953):** 106 of the years 1–20,000 begin a
   day late (Lo ADU's postponement chained into Betutakpat); the nearest is 5807 (Rosh Hashanah 2046-10-01, the code says
